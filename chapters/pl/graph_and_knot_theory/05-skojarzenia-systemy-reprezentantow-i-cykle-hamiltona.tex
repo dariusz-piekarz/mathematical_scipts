@@ -8,6 +8,7 @@ wyborów. Na końcu rozdziału wrócimy do przechodzenia po grafach,
 ale zamiast wszystkich \emph{krawędzi} spróbujemy odwiedzić
 wszystkie \emph{wierzchołki} dokładnie raz. Takie jest
 zasadnicze rozróżnienie między teorią Eulera i Hamiltona.
+Przez ścieżkę rozumiemy w tym rozdziale drogę prostą.
 
 \section{Skojarzenia i ścieżki powiększające}
 \label{sec:tg-matchings}
@@ -21,7 +22,8 @@ pewnej krawędzi z $M$, a w przeciwnym razie jest
 \emph{wolny}. Skojarzenie jest \emph{maksymalne}, gdy
 nie można dodać do niego kolejnej krawędzi bez
 naruszenia warunku; jest \emph{największe}, gdy ma
-największą możliwą liczbę krawędzi. Jest \emph{doskonałe},
+największą możliwą liczbę krawędzi. Liczbę krawędzi
+największego skojarzenia oznaczamy przez $\nu(G)$. Jest \emph{doskonałe},
 gdy każdy wierzchołek jest skojarzony. Dopuszczamy
 skojarzenie puste; w grafie zerowym jest ono doskonałe,
 a w grafie o nieparzystej liczbie wierzchołków
@@ -29,7 +31,7 @@ skojarzenie doskonałe nie istnieje, ponieważ każda
 krawędź skojarzenia pokrywa dokładnie dwa różne wierzchołki.
 \end{definicja}
 
-Maksymalność nie oznacza największej liczności.
+Maksymalność względem inkluzji nie oznacza największej liczności.
 Przykładowo w ścieżce czterowierzchołkowej $a-b-c-d$
 skojarzenie $\{bc\}$ jest maksymalne, lecz nie największe:
 $\{ab,cd\}$ ma dwie krawędzie.
@@ -354,11 +356,13 @@ To daje nierówność odwrotną.
 \label{sec:tg-konig}
 
 \begin{definicja}[Pokrycie wierzchołkowe]
-Dla grafu $G=(V,E)$ zbiór $C\subseteq V$ nazywamy
+Dla skończonego grafu prostego $G=(V,E)$
+zbiór $C\subseteq V$ nazywamy
 \emph{pokryciem wierzchołkowym}, jeśli każda krawędź
 ma co najmniej jeden koniec w $C$.
 Najmniejszą możliwą liczność takiego zbioru
-oznaczamy przez $\tau_V(G)$.
+oznaczamy przez $\tau_V(G)$; minimum istnieje,
+gdyż całe $V$ jest pokryciem wierzchołkowym.
 \end{definicja}
 
 Każde pokrycie wierzchołkowe musi zawierać przynajmniej
@@ -425,7 +429,8 @@ pokrycie o mocy $|M|=\nu(G)$, otrzymujemy równość.
 \end{proof}
 
 \begin{uwaga}
-Twierdzenie Bergego charakteryzuje największe skojarzenia
+Twierdzenie Berge'a o ścieżkach powiększających
+charakteryzuje największe skojarzenia
 w dowolnym skończonym grafie prostym przez brak ścieżek
 powiększających. W grafach dwudzielnych twierdzenie Halla
 i wzór na deficyt opisują przeszkodę przez sąsiedztwa
@@ -434,6 +439,187 @@ skojarzenia za pomocą najmniejszego pokrycia wierzchołkowego. W dalszej częś
 podobne idee będą wyrażane przez rząd macierzy,
 przekroje i przepływy, a później przez grupy homologii.
 \end{uwaga}
+
+\begin{przyklad}[Konstrukcja pokrycia z największego skojarzenia]
+\label{ex:gw-konig-cover}
+Niech $A=\{a_1,a_2,a_3\}$ i
+$B=\{b_1,b_2,b_3\}$. Krawędzie to
+$a_1b_1$, $a_2b_1$, $a_3b_2$, $a_3b_3$.
+Skojarzenie $M=\{a_1b_1,a_3b_3\}$
+ma moc dwa i jest największe:
+zbiór $\{a_1,a_2\}$ ma jednego sąsiada,
+więc twierdzenie Halla wyklucza
+skojarzenie pokrywające całe $A$.
+Wzór na deficyt Halla ze stwierdzenia
+\ref{prop:tg-hall-def} pokazuje również, że
+wartość deficytu wynosi dokładnie jeden.
+Zbiór wolnych wierzchołków lewej części
+to $A_0=\{a_2\}$. W orientacji z dowodu
+twierdzenia \ref{thm:tg-konig} istnieje droga
+$a_2\to b_1\to a_1$, a stąd nie ma
+dalszych wyjściowych łuków.
+Zatem $Z_A=\{a_1,a_2\}$ oraz $Z_B=\{b_1\}$.
+Pokrycie jest równe
+\[
+C=(A\setminus Z_A)\cup Z_B=\{a_3,b_1\}.
+\]
+Rzeczywiście każda krawędź ma koniec w $C$,
+a $|C|=|M|=2$, więc pokrycie jest najmniejsze.
+Nie każdy zbiór końców skojarzenia jest
+minimalnym pokryciem: wybór $\{a_1,b_3\}$
+nie pokrywa na przykład krawędzi $a_2b_1$.
+\end{przyklad}
+
+\begin{stwierdzenie}[Końce maksymalnego skojarzenia]
+\label{prop:gw-maximal-matching-cover}
+Jeżeli $M$ jest skojarzeniem maksymalnym
+w skończonym grafie prostym $G=(V,E)$,
+to zbiór $C$ wszystkich końców jego krawędzi
+jest pokryciem wierzchołkowym oraz
+\[
+\nu(G)\leq \tau_V(G)\leq 2|M|.
+\]
+\end{stwierdzenie}
+\begin{proof}
+Gdyby pewna krawędź grafu miała oba końce
+poza $C$, byłyby to wierzchołki wolne
+względem $M$. Moglibyśmy dołączyć tę
+krawędź do $M$ bez naruszenia własności
+skojarzenia, sprzecznie z maksymalnością.
+Zatem $C$ jest pokryciem. Ponieważ
+krawędzie skojarzenia są parami rozłączne
+w końcach, $|C|=2|M|$. Minimalność
+liczby $\tau_V(G)$ daje prawą nierówność.
+Lewą nierówność uzasadniliśmy na początku
+sekcji: każda krawędź skojarzenia największego
+wymaga odrębnego wierzchołka pokrycia.
+\end{proof}
+
+\subsection{Pokrycia krawędziowe i zbiory niezależne}
+\label{sec:gw-edge-cover}
+
+\begin{definicja}[Pokrycie krawędziowe]
+\label{def:gw-edge-cover}
+Niech $G=(V,E)$ będzie skończonym grafem prostym
+bez wierzchołków izolowanych. Pokryciem krawędziowym
+nazywamy zbiór $F\subseteq E$, którego każda
+krawędź pokrywa swoje dwa końce, a każdy wierzchołek
+$V$ jest końcem przynajmniej jednej krawędzi $F$.
+Najmniejszą moc takiego zbioru oznaczamy
+przez $\tau_E(G)$. Minimum istnieje, ponieważ
+całe $E$ jest pokryciem krawędziowym.
+Dla grafu zerowego przyjmujemy $\tau_E(G)=0$.
+Graf z izolowanym wierzchołkiem nie ma pokrycia
+krawędziowego, dlatego nie obejmuje go ta definicja.
+\end{definicja}
+
+\begin{twierdzenie}[Identyczność Gallai o pokryciu krawędziowym]
+\label{thm:gw-edge-cover-gallai}
+Jeżeli $G$ jest skończonym grafem prostym bez
+wierzchołków izolowanych, to
+\[
+\nu(G)+\tau_E(G)=|V(G)|.
+\]
+\end{twierdzenie}
+\begin{proof}
+Niech $M$ będzie skojarzeniem największym.
+Jego krawędzie pokrywają dokładnie $2|M|$
+wierzchołków. Dla każdego z $|V|-2|M|$
+wolnych wierzchołków wybieramy jedną
+krawędź incydentną z tym wierzchołkiem
+(istnieje z założenia). Suma tych krawędzi
+i $M$ jest pokryciem krawędziowym o co najwyżej
+$|M|+|V|-2|M|=|V|-\nu(G)$ krawędziach.
+Stąd $\tau_E(G)\leq|V|-\nu(G)$.
+
+Odwrotnie, niech $F$ będzie pokryciem
+krawędziowym o najmniejszej mocy.
+Rozważamy graf $H=(V,F)$. Jeżeli pewna
+krawędź $uv\in F$ miałaby oba końce
+o stopniu co najmniej dwa w $H$,
+moglibyśmy usunąć ją z $F$, nie pozostawiając
+żadnego wierzchołka bez pokrycia.
+Przeczyłoby to minimalności mocy $F$.
+Zatem każda krawędź $H$ ma co najmniej
+jeden koniec stopnia jeden. W każdej
+niepustej składowej nie może istnieć
+cykl (wszystkie jego krawędzie miałyby
+oba końce stopnia co najmniej dwa)
+i nie może istnieć droga prosta długości
+trzy, bo jej środkowa krawędź
+miałaby tę samą własność.
+Składowa jest więc drzewem o średnicy
+co najwyżej dwa, czyli gwiazdą,
+w tym ewentualnie pojedynczą krawędzią.
+Aby uzasadnić tę ostatnią klasyfikację:
+w drzewie o co najmniej trzech
+wierzchołkach istnieje droga $a-b-c$.
+Gdyby inny wierzchołek $x$ nie był
+sąsiadem $b$, jego droga do $b$ miałaby
+długość co najmniej dwa. Dołączając
+od $b$ drogę do jednego z $a,c$,
+który nie leży na tej drodze,
+otrzymalibyśmy drogę długości co najmniej
+trzy, sprzecznie ze średnicą.
+W $H$ nie ma izolowanych wierzchołków
+z definicji pokrycia, więc każda
+składowa zawiera krawędź.
+
+Jeżeli $H$ ma $k$ składowych, to jako las
+ma $|F|=|V|-k$ krawędzi. Wybieramy
+jedną krawędź z każdej składowej; daje to
+skojarzenie o $k$ krawędziach w $G$.
+Zatem $\nu(G)\geq k=|V|-\tau_E(G)$,
+co wraz z pierwszą nierównością daje
+żądaną identyczność. Dla grafu zerowego
+obie liczby są równe zero.
+\end{proof}
+
+\begin{stwierdzenie}[Dopełnienie pokrycia wierzchołkowego]
+\label{prop:gw-vertex-cover-independent}
+Niech $\alpha(G)$ oznacza największą
+liczność zbioru niezależnego w skończonym
+grafie prostym $G=(V,E)$ (zbioru
+wierzchołków, którego żadne dwa elementy
+nie są połączone krawędzią).
+Wtedy
+\[
+\alpha(G)+\tau_V(G)=|V|.
+\]
+\end{stwierdzenie}
+\begin{proof}
+Zbiór $C\subseteq V$ jest pokryciem
+wierzchołkowym dokładnie wtedy, gdy żadna
+krawędź nie ma obu końców w $V\setminus C$.
+Jest to równoważne niezależności
+$V\setminus C$. Przejście do dopełnienia
+jest bijekcją między zbiorami pokryć
+a zbiorami niezależnymi, przy czym
+$|C|+|V\setminus C|=|V|$.
+Minimalizując pierwszą liczność,
+maksymalizujemy drugą, otrzymując wzór.
+\end{proof}
+
+\begin{przyklad}[Trójkąt i gwiazda]
+W trójkącie $K_3$ największe skojarzenie
+ma moc jeden, pokrycie wierzchołkowe
+ma co najmniej dwa wierzchołki,
+a pokrycie krawędziowe ma co najmniej
+dwie krawędzie. Istotnie, jedna
+krawędź nie pokrywa wszystkich trzech
+wierzchołków, a dwie dowolne krawędzie
+już pokrywają. Mamy
+$\nu(K_3)=1<\tau_V(K_3)=2$ i
+$\nu(K_3)+\tau_E(K_3)=3$.
+W gwieździe $K_{1,m}$ dla $m\geq1$
+największe skojarzenie ma moc jeden,
+pokrycie wierzchołkowe można wybrać
+jako sam środek, natomiast do pokrycia
+krawędziowego trzeba wziąć wszystkie
+$m$ krawędzi, ponieważ liście mają
+stopień jeden. Stąd $\nu=\tau_V=1$,
+$\tau_E=m$ i $\alpha=m$.
+\end{przyklad}
 
 \section{Ścieżki i cykle Hamiltona}
 \label{sec:tg-hamilton}
@@ -451,9 +637,12 @@ Hamiltona długości zero, lecz graf zerowy nie ma
 \end{definicja}
 
 Obecność cyklu Eulera i Hamiltona to dwa różne warunki.
+Tutaj rozpatrujemy grafy nieskierowane; osobne
+twierdzenia dla turniejów wykazano w rozdziale
+\ref{ch:gw-directed-structures}.
 Cykl Eulera przechodzi przez wszystkie krawędzie,
 a cykl Hamiltona przez wszystkie wierzchołki.
-Cykl $C_n$ spełnia oba warunki. Dwa trójkąty o jednym
+Cykl $C_n$ dla $n\geq3$ spełnia oba warunki. Dwa trójkąty o jednym
 wspólnym wierzchołku mają cykl Eulera, ale nie mają
 cyklu Hamiltona: usunięcie wspólnego wierzchołka
 rozspaja graf, podczas gdy usunięcie dowolnego
@@ -467,7 +656,7 @@ zawierającą wszystkie pozostałe wierzchołki.
  \draw[tgTree] (a)--(b)--(c)--(a);
  \draw[tgAccent] (c)--(d)--(e)--(c);
  \node[font=\footnotesize,text=tgNavy] at (0,-.65)
-   {Euler: tak. Hamilton: nie (wierzchołek rozcinający $c$).};
+   {Euler: tak. Hamilton: nie (punkt artykulacji $c$).};
 \end{tikzpicture}
 \end{center}
 
@@ -509,7 +698,7 @@ co najmniej jedną składową $C-S$.
 Stąd $c(G-S)\le c(C-S)\le |S|$.
 \end{proof}
 
-\begin{przyklad}[Brak wierzchołków rozcinających nie wystarcza]
+\begin{przyklad}[Brak punktów artykulacji nie wystarcza]
 Rozważmy graf pełny dwudzielny $G=K_{2,3}$,
 o częściach $A=\{a_1,a_2\}$ i $B=\{b_1,b_2,b_3\}$.
 Usunięcie dowolnego wierzchołka daje $K_{1,3}$
@@ -518,7 +707,7 @@ Istotnie, w każdym z nich wierzchołki z różnych
 części są sąsiadami, a dwa wierzchołki z tej samej
 części łączy ścieżka długości dwa przez dowolny
 wierzchołek drugiej części. Graf $G$ nie ma więc
-wierzchołków rozcinających.
+punktów artykulacji.
 Jednak dla $S=A$ graf $G-S$ składa się z trzech
 izolowanych wierzchołków, czyli
 $c(G-S)=3>2=|S|$.
