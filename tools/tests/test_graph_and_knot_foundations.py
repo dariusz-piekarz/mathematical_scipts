@@ -1189,8 +1189,12 @@ def test_hodge_projection():
 def test_source_consistency():
     catalog=json.loads((ROOT/"catalog/books.json").read_text(encoding="utf-8"))
     book=next(x for x in catalog["books"] if x["id"]=="graph_and_knot_theory")
-    # The final applications and index chapters were intentionally removed.
-    assert len(book["chapters"])==42
+    # New chapters are inserted in the approved reading order.
+    entrypoint=(ROOT/book["entrypoint"]).read_text(encoding="utf-8")
+    inputs=re.findall(r"\\input\{\.\./\.\./(chapters/pl/graph_and_knot_theory/[^}]+)\}",entrypoint)
+    assert inputs==book["chapters"]
+    assert len(inputs)==len(set(inputs))
+    assert set(inputs)=={str(p.relative_to(ROOT)) for p in (ROOT/"chapters/pl/graph_and_knot_theory").glob("*.tex")}
     intro=(ROOT/"chapters/pl/graph_and_knot_theory/01-podstawy-teorii-grafow.tex").read_text(encoding="utf-8")
     assert "dopuszczamy także $V=\\varnothing$" in intro
     assert "jeśli $V\\ne\\varnothing$ oraz każda para" in intro
