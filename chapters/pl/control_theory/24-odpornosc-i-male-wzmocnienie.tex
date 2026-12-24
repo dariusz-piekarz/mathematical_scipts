@@ -1,0 +1,688 @@
+\chapter{Odporność układów i twierdzenie o małym wzmocnieniu}
+\label{ch:ts24-robustness}
+\index{odporność układu}
+\index{twierdzenie o małym wzmocnieniu}
+\index{norma!H-infinity@$H^\infty$}
+\index{niepewność modelu}
+
+\noindent\textbf{Cel rozdziału.}
+W poprzednich rozdziałach rozpatrywaliśmy stabilność
+układu o ustalonych współczynnikach. W zastosowaniach
+model może być tylko przybliżony. Będziemy badać
+warunki, przy których połączenie pozostaje stabilne
+dla całej rodziny dopuszczalnych perturbacji.
+Kluczowe znaczenie ma norma operatora opisującego
+przepływ sygnału przez nominalną pętlę.
+
+\section{Niepewność modelu i odporność}
+\label{sec:ts24-uncertainty}
+
+Niech \(\mathcal P\) będzie rodziną modeli, \(P_0\in
+\mathcal P\) modelem nominalnym, a \(Q\) ustalonym
+regulatorem. Odporna stabilność oznacza tutaj
+stabilność wewnętrzną dobrze określonej pętli
+dla każdego \(P\in\mathcal P\), z uwzględnieniem
+stanów modelu i regulatora.
+Odporna jakość działania wymaga dodatkowo
+wspólnego oszacowania odpowiedzi na zaburzenia,
+np. ograniczenia wzmocnienia od wybranego wejścia
+zewnętrznego do wybranego wyjścia.
+Stabilność w jednym punkcie rodziny nie implikuje
+żadnej z tych dwóch własności dla całej rodziny.
+
+W przypadku ciągłych liniowych układów
+skończenie wymiarowych będziemy przyjmować
+właściwe wymierne transmitancje (licznik nie ma
+większego stopnia od mianownika w każdym elemencie).
+Transmitancję nazywamy stabilną, gdy nie ma biegunów
+w domkniętej prawej półpłaszczyźnie.
+Z Rozdziału~\ref{ch:ts10-stability} wiemy,
+że stabilna transmitancja nie musi oznaczać
+wewnętrznej stabilności dowolnej realizacji.
+Przy rozważaniu niepewności należy zatem określić
+także klasę realizacji, a nie tylko funkcje przejścia.
+
+Przykładami opisów niepewności są:
+\begin{itemize}
+ \item niepewność parametryczna: macierz
+ \(A=A(\theta)\) zależy od nieznanego
+ \(\theta\) ze zadanego zbioru;
+ \item niepewność addytywna w przypadku skalarnym:
+ \(P=P_0+W\Delta\);
+ \item niepewność multiplikatywna w przypadku
+ skalarnym: \(P=P_0(1+W\Delta)\).
+\end{itemize}
+W dwóch ostatnich przypadkach \(W\) jest znaną
+wagą częstotliwościową, a \(\Delta\) dopuszczalną
+niepewnością, której normę ograniczymy.
+Dla układów wielowymiarowych kolejność mnożenia
+transmitancji ma znaczenie; odpowiednie schematy
+zależą od tego, przy którym porcie umieszczono
+perturbację.
+
+\section{Normy wzmocnienia operatorów}
+\label{sec:ts24-operator-norm}
+
+Niech \(X,Y\) będą przestrzeniami Banacha, a
+\(M:X\to Y\) ograniczonym operatorem liniowym.
+Jego norma indukowana to
+\[
+ \|M\|_{X\to Y}=\sup_{u\in X,\ u\ne0}
+                 \frac{\|Mu\|_Y}{\|u\|_X}.
+\]
+Dla sygnałów ciągłych stosujemy w szczególności
+\(X=L^p([0,\infty),\lambda_1;\mathbb K^m)\),
+\(Y=L^p([0,\infty),\lambda_1;\mathbb K^q)\)
+dla \(p=2,\infty\), gdzie \(\mathbb K=\mathbb R\)
+lub \(\mathbb C\), a w przestrzeniach wartości
+stosujemy normę euklidesową.
+Norma dla \(p=2\) mierzy stosunek pierwiastków
+z energii sygnałów, norma dla \(p=\infty\)
+stosunek kresów istotnych ich amplitud.
+Na ogół normy te mają różne wartości.
+
+\begin{definicja}[Przyczynowość operatora sygnałowego]
+\label{def:ts24-causal}
+Dla \(t\ge0\) oznaczmy przez \(E_t\) obcięcie
+sygnału przez mnożenie przez funkcję
+charakterystyczną \(\chi_{[0,t]}\) (na odpowiedniej
+przestrzeni wejść lub wyjść).
+Operator \(M\) nazywamy przyczynowym,
+gdy \(E_t M=E_t M E_t\) dla każdego \(t\ge0\).
+\end{definicja}
+Warunek mówi, że wartości wyjścia do chwili \(t\)
+nie zależą od wejścia po chwili \(t\).
+Suma i złożenie przyczynowych operatorów
+liniowych są przyczynowe.
+Istotnie dla złożenia \(MN\) mamy
+\(E_t MN=E_t M E_t N=E_t M E_t N E_t=E_t MN E_t\),
+zaś dla sumy wynika to z liniowości.
+Granica operatorów przyczynowych w normie
+operatorowej jest przyczynowa, ponieważ
+\(E_t\) jest ograniczonym operatorem o normie
+nie większej od jedności.
+
+\section{Twierdzenie o małym wzmocnieniu}
+\label{sec:ts24-smallgain}
+
+Niech \(M:X\to Y\), \(\Delta:Y\to X\)
+będą ograniczonymi operatorami liniowymi,
+a \(X,Y\) przestrzeniami Banacha.
+Rozważamy sprzężenie
+\[
+ y=Mu+e_y,\qquad u=-\Delta y+e_u ,
+ \qquad e_y\in Y,\quad e_u\in X.
+\]
+Znaki w sprzężeniu nie wpływają na poniższy
+warunek normowy, ponieważ norma operatora
+i jego przeciwnego jest taka sama.
+
+\begin{twierdzenie}[Twierdzenie o małym wzmocnieniu]
+\label{thm:ts24-smallgain}
+Jeżeli \(a=\|M\|_{X\to Y}\),
+\(b=\|\Delta\|_{Y\to X}\) i \(ab<1\), to dla
+każdej pary \((e_u,e_y)\) istnieje dokładnie jedna
+para \((u,y)\in X\times Y\) spełniająca równania
+sprzężenia. Ponadto
+\[
+ \|y\|_Y\le\frac{a\|e_u\|_X+\|e_y\|_Y}{1-ab},
+ \qquad
+ \|u\|_X\le\frac{\|e_u\|_X+b\|e_y\|_Y}{1-ab}.
+\]
+Dla przestrzeni sygnałowych z poprzedniej sekcji,
+jeżeli \(M,\Delta\) są przyczynowe, to otrzymany
+operator od \((e_u,e_y)\) do \((u,y)\)
+także jest przyczynowy w obu składowych.
+\end{twierdzenie}
+\begin{proof}
+Podstawiając równanie na \(u\) do równania
+na \(y\), dostajemy
+\[
+ (I_Y+M\Delta)y=M e_u+e_y.
+\]
+Operator \(M\Delta:Y\to Y\) ma normę
+nie większą niż \(ab<1\).
+Szereg Neumanna
+\[
+ R=\sum_{k=0}^{\infty}(-M\Delta)^k
+\]
+jest bezwzględnie zbieżny w przestrzeni
+ograniczonych operatorów na \(Y\), która jest
+zupełna. Dla sumy częściowej \(R_N\) mamy
+\((I_Y+M\Delta)R_N=R_N(I_Y+M\Delta)
+=I_Y-(-M\Delta)^{N+1}\).
+Przechodząc do granicy otrzymujemy dwustronną
+odwrotność \(R\) z \(\|R\|\le(1-ab)^{-1}\).
+Zatem
+\[
+ y=R(M e_u+e_y),\qquad u=e_u-\Delta y
+\]
+jest jedyną parą spełniającą oba równania.
+Pierwsze oszacowanie wynika z normy \(R\).
+Podstawiając je do \(\|u\|\le\|e_u\|+b\|y\|\)
+uzyskujemy drugie.
+Jeżeli \(M,\Delta\) są przyczynowe, każdy składnik
+szeregu i jego suma częściowa są przyczynowe.
+Domkniętość w normie operatorowej daje
+przyczynowość \(R\), a stąd obu operatorów
+wyznaczających \(u,y\).
+\end{proof}
+
+Wniosek można również stosować do operatorów
+nieliniowych, jeżeli są globalnie lipschitzowskie
+na całych przestrzeniach Banacha, ze stałymi
+\(a,b\), i odwzorowują zero na zero.
+Wówczas dla ustalonych wejść zewnętrznych
+odwzorowanie \(y\mapsto M(e_u-\Delta y)+e_y\)
+ma stałą Lipschitza nie większą niż \(ab<1\).
+Twierdzenie Banacha o punkcie stałym zapewnia
+istnienie i jednoznaczność rozwiązania,
+a z nierówności
+\(\|y\|\le a\|u\|+\|e_y\|\),
+\(\|u\|\le b\|y\|+\|e_u\|\)
+otrzymujemy te same oszacowania.
+Przyczynowość w przypadku nieliniowym zachodzi
+przy tej samej definicji: iteracje zaczynające
+się od zera są przyczynowymi funkcjami
+wejść zewnętrznych (co wynika z indukcji
+i definicji), zaś ich granice w normie
+zachowują przyczynowość dzięki ograniczoności
+\(E_t\).
+
+\begin{przyklad}[Oszacowanie w pętli dwóch operatorów]
+\label{prz:ts24-smallgain}
+Niech \(M\) będzie operatorem przyczynowego
+splotu z jądrem \(h(t)=\tfrac12e^{-t}\) dla \(t\ge0\)
+na skalarnych sygnałach \(L^\infty\).
+Z Twierdzenia~\ref{thm:ts10-gain}
+\[
+ a=\|M\|_{\infty\to\infty}
+   =\int_0^\infty\tfrac12e^{-t}\,\mathrm dt
+   =\tfrac12.
+\]
+Niech \(\Delta\) będzie dowolnym przyczynowym
+ograniczonym operatorem liniowym o normie
+\(b\le1\). Z Twierdzenia~\ref{thm:ts24-smallgain}
+\[
+ \|y\|_\infty\le\|e_u\|_\infty+2\|e_y\|_\infty.
+\]
+Jest to wspólny warunek dla całej klasy perturbacji,
+nie dla jednej ustalonej transmitancji.
+\end{przyklad}
+
+Ścisła nierówność jest ważna: dla
+\(X=Y=\mathbb R\), \(M=1\), \(\Delta=-1\)
+mamy \(ab=1\), a przy \(e_y=e_u=0\) każda
+para \(u=y\) spełnia równania, więc nie ma
+jednoznaczności. Z drugiej strony dla
+\(M=\Delta=2\) mamy \(ab=4\), lecz
+\(I+M\Delta=5\) jest odwracalny.
+Warunek małego wzmocnienia jest warunkiem
+dostatecznym dla ustalonych operatorów,
+a nie koniecznym dla każdej indywidualnej pętli.
+
+\section{Norma \texorpdfstring{$H^\infty$}{H-infinity} i energia sygnału}
+\label{sec:ts24-hinfty}
+
+Rozważmy transmitancję
+\[
+ G(s)=D+C(sI_n-A)^{-1}B
+\]
+stabilnej realizacji ciągłej, gdzie
+\(A\in\mathbb K^{n\times n}\) jest macierzą Hurwitza,
+\(B\in\mathbb K^{n\times m}\),
+\(C\in\mathbb K^{q\times n}\),
+\(D\in\mathbb K^{q\times m}\).
+Przy zerowym stanie początkowym
+odpowiedni operator wejścia--wyjścia ma postać
+\[
+ (Gu)(t)=D u(t)+
+   \int_{[0,t]} C e^{(t-\tau)A}B u(\tau)
+                         \,\mathrm d\lambda_1(\tau).
+\]
+Ten sam symbol \(G\) oznacza tu transmitancję
+i wyznaczony przez nią operator sygnałowy,
+co rozstrzyga argument.
+Dla macierzy zespolonej \(H\) oznaczmy
+przez \(\sigma_{\max}(H)\) jej największą
+wartość osobliwą, równą normie indukowanej
+przez normy euklidesowe.
+
+\begin{definicja}[Norma \(H^\infty\) stabilnej transmitancji]
+\label{def:ts24-hinf}
+Dla właściwej stabilnej macierzy funkcji
+wymiernych przyjmujemy
+\[
+ \|G\|_{H^\infty}:=\sup_{\operatorname{Re}s>0}
+                       \sigma_{\max}(G(s)).
+\]
+\end{definicja}
+
+\begin{lemat}[Norma na brzegu półpłaszczyzny]
+\label{lem:ts24-boundary}
+Dla takiej transmitancji zachodzi
+\[
+ \|G\|_{H^\infty}=
+   \sup_{\omega\in\mathbb R}\sigma_{\max}(G(i\omega)).
+\]
+\end{lemat}
+\begin{proof}
+Transmitancja jest holomorficzna w prawej
+półpłaszczyźnie i ciągła na jej domknięciu.
+Ma skończoną granicę \(D\) przy \(|s|\to\infty\),
+ponieważ jest właściwa.
+Dla jednostkowych \(u\in\mathbb C^m\),
+\(v\in\mathbb C^q\) funkcja
+\[
+ F(z)=v^*G\left(\frac{1+z}{1-z}\right)u,\qquad |z|<1,
+\]
+jest holomorficzna na dysku i ciągła na jego
+domknięciu, po określeniu \(F(1)=v^*Du\).
+Odwzorowanie ułamkowo-liniowe prowadzi
+dysk na prawą półpłaszczyznę, a okrąg
+bez \(1\) na oś urojoną.
+Z zasady maksimum modułu na brzegu
+(\atlasref{AZ1-10::az1:cor:maximum-modulus-boundary}{wniosek o
+maksimum modułu}, AZ1-10) wynika
+\[
+ |v^*G(s)u|
+ \le\sup_{\omega\in\mathbb R}\|G(i\omega)\|.
+\]
+Także wartość \(v^*Du\) jest ograniczona
+prawą stroną, ponieważ \(G(i\omega)\to D\)
+przy \(|\omega|\to\infty\).
+Biorąc supremum po jednostkowych \(u,v\),
+dostajemy nierówność w jedną stronę.
+Odwrotna wynika z ciągłości \(G\) do brzegu,
+przez granicę \(s=\varepsilon+i\omega\)
+dla \(\varepsilon\downarrow0\).
+\end{proof}
+
+\begin{twierdzenie}[Norma \(H^\infty\) jako indukowana norma \(L^2\)]
+\label{thm:ts24-hinf-gain}
+Dla realizacji z macierzą \(A\) Hurwitza
+i zerowym stanem początkowym
+\[
+ \|G\|_{L^2\to L^2}=\|G\|_{H^\infty}.
+\]
+Jeżeli macierze są rzeczywiste, wynik jest
+prawdziwy również dla rzeczywistych sygnałów.
+\end{twierdzenie}
+\begin{proof}
+Przedłużmy wejście przez zero na ujemną półprostą
+i oznaczmy przez
+\(h(t)=Ce^{tA}B\chi_{[0,\infty)}(t)\)
+całkowalne macierzowe jądro na \(\mathbb R\).
+Całkowalność wynika z wykładniczego zaniku
+\(e^{tA}\). Dla \(u\in L^1\cap L^2\) na półprostej,
+przedłużenie wyjścia przez zero jest równe
+\(Du+h*u\) na całej prostej.
+Splot należy do \(L^1\cap L^2\):
+nierówność trójkąta dla całek daje
+\[
+ \|h*u\|_{L^p(\mathbb R)}\le
+ \left(\int_{\mathbb R}\|h(\tau)\|\,
+                        \mathrm d\lambda_1(\tau)\right)
+ \|u\|_{L^p(\mathbb R)},\qquad p=1,2.
+\]
+Dla \(p=2\) ta nierówność wynika także
+bezpośrednio z nierówności Cauchy'ego--Schwarza
+z wagą \(\|h(\tau)\|\), po podniesieniu
+do kwadratu i zastosowaniu twierdzenia Tonellego.
+
+Przy unitarnej normalizacji transformacji Fouriera
+\[
+ \widehat u(\omega)=\frac{1}{\sqrt{2\pi}}
+   \int_{\mathbb R}e^{-i\omega t}u(t)
+                       \,\mathrm d\lambda_1(t)
+\]
+dla funkcji z \(L^1\cap L^2\) zastosowanie
+twierdzenia Fubiniego w splocie daje
+\[
+ \widehat{Gu}(\omega)=
+ \left(D+\int_{[0,\infty)}Ce^{tA}B e^{-i\omega t}
+             \,\mathrm d\lambda_1(t)\right)\widehat u(\omega)
+ =G(i\omega)\widehat u(\omega).
+\]
+Całka po prawej jest bezwzględnie zbieżna,
+a jej wartość wynika z całkowania wykładniczej
+macierzy \(e^{(A-i\omega I_n)t}\).
+Z twierdzenia Plancherela
+(\atlasref{DT-11::thm:plancherel22}{twierdzenie Plancherela},
+DT-11) i zgodności z transformatą całkową
+(\atlasref{DT-11::prop:dt-fourier-l1-l2-compat}{stwierdzenie
+o zgodności}, DT-11) otrzymujemy
+\[
+ \|Gu\|_{L^2}^2
+  =\int_{\mathbb R}\|G(i\omega)\widehat u(\omega)\|^2
+                     \,\mathrm d\lambda_1(\omega)
+  \le \|G\|_{H^\infty}^2\|u\|_{L^2}^2,
+\]
+gdzie normy czasowe na półprostej są równe
+normom przedłużeń przez zero.
+Z gęstości \(L^1\cap L^2\) w \(L^2\)
+(np. przez obcięcie czasu i amplitudy)
+oraz ograniczoności splotu dostajemy
+oszacowanie dla wszystkich wejść \(L^2\).
+
+Dla odwrotnej nierówności ustalmy
+\(\omega\in\mathbb R\) i jednostkowy
+\(v\in\mathbb C^m\).
+Niech \(u_T(t)=e^{i\omega t}v\chi_{[0,T]}(t)\).
+Ma normę \(\sqrt T\). Na \([0,T]\) rozwiązanie
+równania stanu przy zerowym początku wynosi
+\[
+ x_T(t)=e^{i\omega t}z-e^{tA}z,\qquad
+ z=(i\omega I_n-A)^{-1}Bv .
+\]
+Można to sprawdzić przez różniczkowanie
+i podstawienie \(t=0\). Wyjście na tym przedziale
+jest zatem równe
+\(e^{i\omega t}G(i\omega)v-Ce^{tA}z\).
+Drugi składnik ma normę \(L^2([0,T],\lambda_1)\)
+ograniczoną niezależnie od \(T\), przez
+wykładniczy zanik macierzy \(A\).
+Z odwrotnej nierówności trójkąta wynika
+\[
+ \frac{\|Gu_T\|_{L^2}}{\sqrt T}
+ \ge \|G(i\omega)v\|-
+       \frac{\|Ce^{(\cdot)A}z\|_{L^2([0,\infty),\lambda_1)}}{\sqrt T}.
+\]
+Przechodząc do granicy \(T\to\infty\), otrzymujemy
+\(\|G\|_{L^2\to L^2}\ge\|G(i\omega)v\|\).
+Bierzemy supremum po \(v,\omega\) i stosujemy
+Lemat~\ref{lem:ts24-boundary}.
+
+Jeżeli macierze są rzeczywiste, norma
+zespolonego przedłużenia operatora \(G\) na \(L^2\)
+jest równa jego normie rzeczywistej.
+Istotnie dla \(u=a+ib\) z
+rzeczywistymi \(a,b\) mamy
+\(\|Gu\|^2=\|Ga\|^2+\|Gb\|^2\) i
+\(\|u\|^2=\|a\|^2+\|b\|^2\).
+Stąd norma zespolona nie przekracza rzeczywistej,
+a odwrotna nierówność jest oczywista
+przez zawężenie zbioru wejść.
+\end{proof}
+
+\begin{przyklad}[Różnica między normami \(L^2\) i \(L^\infty\)]
+\label{prz:ts24-gains}
+Dla \(G(s)=1/(s+1)\) oba wzmocnienia wynoszą
+\(1\). Rzeczywiście \(|G(i\omega)|\le1\)
+z równością w \(0\), zaś norma dla \(L^\infty\)
+wynosi całkę z modułu jądra \(e^{-t}\).
+Natomiast dla \(H(s)=(s-1)/(s+1)=1-2/(s+1)\)
+mamy \(|H(i\omega)|=1\) dla wszystkich
+\(\omega\in\mathbb R\) i
+\[
+ \|H\|_{L^2\to L^2}=1,\qquad
+ \|H\|_{L^\infty\to L^\infty}
+   =1+\int_0^\infty 2e^{-t}\,\mathrm dt=3
+\]
+na mocy Twierdzenia~\ref{thm:ts10-gain}.
+Właściwość energetyczna nie jest zatem
+oszacowaniem maksymalnej amplitudy.
+\end{przyklad}
+
+\section{Małe wzmocnienie a stabilność wewnętrzna}
+\label{sec:ts24-internal}
+
+Twierdzenie~\ref{thm:ts24-smallgain} dotyczy
+operatorów wejścia--wyjścia. Dla sprzężonych
+stabilnych realizacji skończenie wymiarowych
+można wywnioskować stabilność wszystkich stanów.
+
+\begin{twierdzenie}[Częstotliwościowe kryterium małego wzmocnienia]
+\label{thm:ts24-internal}
+Niech \(M(s)\in\mathbb K(s)^{q\times m}\) i
+\(\Delta(s)\in\mathbb K(s)^{m\times q}\)
+będą transmitancjami właściwych układów ciągłych,
+których macierze stanu \(A_M,A_\Delta\)
+są Hurwitza. Jeżeli
+\[
+ \|M\|_{H^\infty}\|\Delta\|_{H^\infty}<1,
+\]
+to ich ujemne sprzężenie
+\(y=Mu+e_y,\ u=-\Delta y+e_u\)
+jest dobrze określone algebraicznie
+i wewnętrznie wykładniczo stabilne.
+W szczególności istnieją stabilne właściwe
+transmitancje dla wszystkich par wejść i wyjść
+w tym połączeniu.
+\end{twierdzenie}
+\begin{proof}
+Niech \(D_M,D_\Delta\) oznaczają macierze
+bezpośredniego przejścia. Ponieważ
+\(\|D_M\|\le\|M\|_{H^\infty}\) i
+\(\|D_\Delta\|\le\|\Delta\|_{H^\infty}\)
+(z granicy przy nieskończonej częstotliwości),
+\(\|D_\Delta D_M\|<1\).
+Macierz \(I_m+D_\Delta D_M\) jest odwracalna
+przez szereg Neumanna. Warunek z
+Twierdzenia~\ref{thm:ts10-wellposed}
+jest spełniony. Można zatem jednoznacznie
+wyeliminować algebraiczne równania portów
+i uzyskać macierz zamkniętego układu
+\(A_{\rm cl}\) dwóch stanów.
+
+Przypuśćmy, że \(A_{\rm cl}\) ma wartość
+własną \(s\) z \(\operatorname{Re}s\ge0\).
+Niech \((x_M,x_\Delta)\ne0\) będzie
+odpowiadającym jej zespolonym wektorem własnym,
+a \(u,y\) amplitudami portów wyznaczonymi
+algebraicznie przez ten wektor przy
+zerowych wejściach zewnętrznych.
+Równania stanu dają
+\[
+ (sI-A_M)x_M=B_Mu,\qquad
+ (sI-A_\Delta)x_\Delta=B_\Delta y .
+\]
+Obie macierze po lewej są odwracalne, więc
+równania wyjść przybierają postać
+\(y=M(s)u,\ u=-\Delta(s)y\).
+Stąd \((I_q+M(s)\Delta(s))y=0\).
+Z Lematu~\ref{lem:ts24-boundary}
+i postawionej nierówności wynika
+\(\|M(s)\Delta(s)\|<1\) również
+na osi urojonej.
+Macierz \(I_q+M(s)\Delta(s)\) ma więc
+odwrotność i \(y=0\). Wtedy \(u=0\),
+a odwracalność obu rezolwent daje
+\(x_M=x_\Delta=0\), wbrew wyborowi
+wektora własnego.
+Wobec tego \(A_{\rm cl}\) jest Hurwitza,
+co dowodzi stabilności wewnętrznej.
+Stabilność funkcji przejścia od wszystkich
+wejść zewnętrznych do portów wynika
+z wzorów dobrze określonej realizacji
+i braku biegunów w domkniętej prawej półpłaszczyźnie.
+\end{proof}
+
+Powyższy dowód nie wymaga minimalności obu
+realizacji. Wymaga natomiast stabilności
+ich macierzy stanu. Jeżeli podana jest tylko
+stabilna funkcja przejścia, lecz realizacja
+zawiera ukryte niestabilne mody, tej hipotezy
+nie można pominąć.
+Dla nieliniowych operatorów sygnałowych
+także nie przechodzimy automatycznie
+od ograniczoności portów do stabilności stanu.
+
+\section{Niepewność addytywna i multiplikatywna}
+\label{sec:ts24-sensitivity}
+
+Niech \(P_0,Q\) będą skalarnymi, właściwymi
+transmitancjami. Zakładamy, że nominalna pętla
+ujemnego sprzężenia \(u=e-Qy,\ y=P_0u\)
+jest dobrze określona i wewnętrznie stabilna.
+Definiujemy nominalne funkcje czułości
+\[
+ S=(1+P_0Q)^{-1},\qquad T=P_0QS .
+\]
+Zachodzi \(S+T=1\). Dla niezależnych wstrzyknięć
+na wejściu obiektu oraz na wejściu regulatora
+nominalna stabilność wewnętrzna zapewnia,
+że \(S,T,P_0S,QS\) są stabilne i właściwe.
+Na przykład dla
+\(u=d_u-Q(y+d_y)\), \(y=P_0u\) mamy
+\(u=S d_u-QS d_y\), \(y=P_0S d_u-T d_y\).
+Nie zakładamy więc osobno stabilności otwartych
+transmitancji \(P_0,Q\).
+
+Rozważajmy realizację perturbacji jako dodatkowego
+układu o macierzy stanu Hurwitza, z transmitancją
+\(\Delta\) i \(\|\Delta\|_{H^\infty}\le1\).
+Waga \(W\) także ma stabilną realizację.
+Nie zastępujemy całej pętli dowolną
+realizacją transmitancji po algebraicznym
+skracaniu czynników. Zachowujemy jej stany.
+
+\begin{twierdzenie}[Odporność na niepewność addytywną]
+\label{thm:ts24-additive}
+Dla wariantu \(P=P_0+W\Delta\), realizowanego
+przez równoległe połączenie \(P_0\) i \(W\Delta\),
+warunek
+\[
+ \|WQS\|_{H^\infty}<1
+\]
+zapewnia wewnętrzną stabilność dobrze
+określonej pętli dla każdej perturbacji
+z powyższej klasy.
+\end{twierdzenie}
+\begin{proof}
+Niech \(z=u,\ w=\Delta z\). Wówczas
+\(y=P_0u+Ww\) oraz \(u=e-Qy\),
+więc
+\[
+ z=S e-WQS w.
+\]
+Uruchamiając nominalną zamkniętą dynamikę
+z dodatkowym sygnałem \(w\), otrzymujemy
+układ o transmitancji od \(w\) do \(-z\)
+równej \(M=WQS\), dla \(e=0\).
+Jego realizacja ma macierz Hurwitza,
+gdyż waga \(W\) jest stabilnym dodatkowym
+układem, którego wyjście wymusza
+nominalną wewnętrznie stabilną pętlę,
+ale jego stan nie jest wymuszany przez
+stan pętli przy niezależnym \(w\).
+Macierz stanu takiego połączenia jest
+blokowo trójkątna z obydwoma stabilnymi
+blokami diagonalnymi. Po dołączeniu
+\(w=\Delta z\) otrzymujemy (po zmianie
+znaku jednego portu) sprzężenie ujemne
+układów \(M\) i \(\Delta\).
+Twierdzenie~\ref{thm:ts24-internal} daje
+dobrą określoność i wewnętrzną stabilność,
+łącznie ze stanami wagi i perturbacji.
+\end{proof}
+
+\begin{twierdzenie}[Odporność na niepewność multiplikatywną]
+\label{thm:ts24-multiplicative}
+Dla wariantu \(P=P_0(1+W\Delta)\),
+realizowanego przez dodanie \(W\Delta u\)
+do wejścia obiektu \(P_0\),
+warunek
+\[
+ \|WT\|_{H^\infty}<1
+\]
+zapewnia wewnętrzną stabilność dobrze
+określonej pętli dla każdej perturbacji
+z rozważanej klasy.
+\end{twierdzenie}
+\begin{proof}
+Niech \(z=u,\ w=\Delta z\).
+W tym przypadku \(y=P_0(u+Ww)\).
+Z równania \(u=e-Qy\) otrzymujemy
+\[
+ z=S e-WT w.
+\]
+Przy niezależnym \(w\) waga \(W\) jest
+połączona kaskadowo z nominalną pętlą
+przez wejście obiektu. Z wewnętrznej
+stabilności nominalnej pętli i wagi
+wynika, tak jak w dowodzie poprzedniego
+twierdzenia, że realizacja operatora
+od \(w\) do \(-z\) przy \(e=0\)
+jest stabilna. Jej transmitancją jest \(WT\).
+Z Twierdzenia~\ref{thm:ts24-internal}
+stosowanego do tego operatora i \(\Delta\)
+otrzymujemy tezę.
+\end{proof}
+
+Warunki dla obu modeli niepewności są różne.
+Dla perturbacji addytywnej sprawdzamy
+\(WQS\), a dla multiplikatywnej \(WT\).
+W przypadku rzeczywistych, wymiernych
+perturbacji o dodatkowych ograniczeniach
+normowe warunki dostateczne nie muszą
+wyznaczać dokładnego kresu dopuszczalnej
+niepewności.
+
+\begin{przyklad}[Dokładna odporność w prostej rodzinie]
+\label{prz:ts24-weight}
+Niech \(P_0(s)=1/(s+1)\), \(Q(s)=k>0\) oraz
+\(W(s)=w\ge0\) będzie stałą wagą w modelu
+multiplikatywnym. Nominalna pętla jest
+wewnętrznie stabilna, a
+\[
+ S(s)=\frac{s+1}{s+1+k},\qquad
+ T(s)=\frac{k}{s+1+k},\qquad
+ \|WT\|_{H^\infty}=\frac{wk}{1+k}.
+\]
+Warunek małego wzmocnienia ma postać
+\(w<(1+k)/k\). Dla perturbacji stałej
+\(\Delta(s)=\delta\in[-1,1]\) zamknięta
+dynamika ma biegun
+\[
+ s=-1-k(1+w\delta).
+\]
+Jest on ujemny dla wszystkich \(\delta\)
+dokładnie wtedy, gdy \(w<(1+k)/k\).
+W tym szczególnym przykładzie próg jest zatem
+ostry nawet w podklasie perturbacji stałych.
+Przy równości skrajna wartość \(\delta=-1\)
+daje biegun w zerze, co nie zapewnia
+wewnętrznej stabilności asymptotycznej.
+\end{przyklad}
+
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}[x=1.6cm,y=3.0cm,>=Latex,font=\small]
+ \draw[->,gray!80] (0,0)--(5.2,0) node[right] {$\omega$};
+ \draw[->,gray!80] (0,0)--(0,1.42) node[above] {$|W T(i\omega)|$};
+ \foreach \x in {1,2,3,4,5}{\draw (\x,0)--(\x,-.025) node[below] {$\x$};}
+ \draw[dashed,gray] (0,1)--(5,1) node[right] {$1$};
+ \draw[blue!75!black,thick,domain=0:5,samples=100,smooth]
+  plot (\x,{1.5/sqrt(9+\x*\x)});
+ \draw[teal!80!black,thick,domain=0:5,samples=100,smooth]
+  plot (\x,{3/sqrt(9+\x*\x)});
+ \draw[red!75!black,thick,domain=0:5,samples=100,smooth]
+  plot (\x,{3.9/sqrt(9+\x*\x)});
+ \node[blue!75!black,right] at (4,.30) {$w=0{,}75$};
+ \node[teal!80!black,right] at (3,.71) {$w=1{,}5$};
+ \node[red!75!black,right] at (2.1,1.09) {$w=1{,}95$};
+\end{tikzpicture}
+\caption{Krzywe modułu ważonej funkcji czułości
+\(WT=2w/(s+3)\) z Przykładu~\ref{prz:ts24-weight}
+dla \(k=2\). Warunek odporności wymaga, aby
+krzywa w całości pozostawała poniżej poziomu \(1\).}
+\label{fig:ts24-smallgain}
+\end{figure}
+
+\section{Podsumowanie i dalsze pytania}
+\label{sec:ts24-summary}
+
+Twierdzenie o małym wzmocnieniu daje
+odporność przez ograniczenie normy iloczynu
+operatorów w pętli. W przypadku liniowych
+stabilnych układów ciągłych norma indukowana
+na \(L^2\) jest normą \(H^\infty\),
+co pozwala sprawdzać warunek częstotliwościowo.
+Nie jest to norma indukowana na \(L^\infty\).
+W modelach niepewności addytywnej
+i multiplikatywnej pojawiają się różne
+ważone nominalne funkcje czułości.
+W kolejnym rozdziale przejdziemy od analizy
+wzmocnienia ustalonego układu do jego
+minimalizacji za pomocą projektowania regulatora.
