@@ -1,0 +1,686 @@
+\chapter{Stabilność wewnętrzna i BIBO}
+\label{ch:ts10-stability}
+\index{stabilność!wewnętrzna}
+\index{stabilność!wejście--wyjście}
+\index{stabilność!BIBO}
+\index{sprzężenie zwrotne!wewnętrzna stabilność}
+
+\noindent\textbf{Cel rozdziału.}
+W Rozdziale~\ref{ch:lin28-transfer} uzyskaliśmy oszacowania
+odpowiedzi przy stabilnej macierzy stanu i wskazaliśmy
+możliwość ukrycia niestabilnego trybu przez transmitancję.
+Teraz wykażemy konieczne i dostateczne warunki stabilności
+wejście--wyjście, wyznaczymy dokładną normę odpowiedniego
+operatora dla normy maksimum oraz rozróżnimy stabilność
+pojedynczej transmitancji od stabilności wewnętrznej całej
+pętli sprzężenia zwrotnego.
+
+Niech \(n,m,p\) będą dodatnimi liczbami całkowitymi,
+\(\mathbb K\in\{\mathbb R,\mathbb C\}\) oraz
+\[
+ A\in\mathbb K^{n\times n},\quad B\in\mathbb K^{n\times m},
+ \quad C\in\mathbb K^{p\times n},\quad D\in\mathbb K^{p\times m}.
+\]
+Rozpatrujemy układ liniowy stacjonarny
+\(x'=Ax+Bu\), \(y=Cx+Du\) lub
+\(x_{k+1}=Ax_k+Bu_k\), \(y_k=Cx_k+Du_k\).
+W czasie ciągłym sterowania są lokalnie przedziałami ciągłe
+w sensie Definicji~\ref{def:lin25-cont-system}; całki są
+całkami Riemanna i niewłaściwymi Riemanna na półosi.
+Dla sygnału wektorowego \(v(t)\) przyjmujemy
+\(\|v\|_\infty=\sup_{t\ge0}\max_i|v_i(t)|\);
+dla ciągu analogicznie \(\sup_{k\ge0}\max_i|v_{i,k}|\).
+Wartość może być nieskończona.
+Normę euklidesową oznaczamy nadal przez \(\|\cdot\|_2\).
+W skończenie wymiarowej przestrzeni obie normy wektorowe
+są równoważne, zatem ograniczoność sygnału nie zależy od
+tego wyboru; dokładna wartość wzmocnienia zależy jednak
+od przyjętej normy.
+
+\section{Stabilność wewnętrzna i ograniczone odpowiedzi}
+\label{sec:ts10-internal}
+
+\begin{definicja}[Stabilność wewnętrzna układu stacjonarnego]
+\label{def:ts10-internal}
+Układ liniowy nazywamy wewnętrznie wykładniczo stabilnym,
+jeżeli jego równanie stanu przy zerowym wejściu spełnia
+\[
+ \|e^{tA}\|_2\le M e^{-\alpha t}\quad(t\ge0)
+\]
+dla pewnych \(M\ge1\), \(\alpha>0\) w czasie ciągłym,
+lub
+\[
+ \|A^k\|_2\le Mr^k\quad(k\ge0)
+\]
+dla pewnych \(M\ge1\), \(0<r<1\) w czasie dyskretnym.
+\end{definicja}
+
+W skończenie wymiarowym przypadku stacjonarnym warunek
+ten jest równoważny stabilności spektralnej:
+wszystkie wartości własne \(A\) mają ujemne części
+rzeczywiste lub, odpowiednio, \(\rho(A)<1\).
+Implikację od stabilności spektralnej do oszacowania
+wykładniczego udowodniliśmy w
+Rozdziale~\ref{ch:lin22-sylvester}
+oraz Lemacie~\ref{lem:lin23-powers}.
+Odwrotnie, dla wektora własnego \(v\ne0\)
+o wartości własnej \(\lambda\) z oszacowania wynika
+\(e^{t\operatorname{Re}\lambda}\le Me^{-\alpha t}\)
+lub \(|\lambda|^k\le Mr^k\).
+Przechodząc do granicy po wyciągnięciu odpowiedniego
+pierwiastka w czasie dyskretnym, a w czasie ciągłym
+dzieląc logarytm nierówności przez \(t>0\), uzyskujemy
+\(\operatorname{Re}\lambda\le-\alpha\) lub \(|\lambda|\le r\).
+W przypadku rzeczywistym ten sam argument stosujemy
+do zespolenia macierzy.
+
+\begin{definicja}[Stabilność wejście--wyjście]
+\label{def:ts10-bibo}
+Układ jest stabilny BIBO (ang. \emph{bounded input, bounded output}),
+jeżeli przy zerowym stanie początkowym każde ograniczone
+dopuszczalne wejście daje ograniczone wyjście.
+Mówimy, że układ ma skończone wzmocnienie w normie maksimum,
+jeżeli istnieje skończone \(\gamma\ge0\) takie, że
+\[
+ \|y\|_\infty\le\gamma\|u\|_\infty
+\]
+dla każdego takiego wejścia.
+Najmniejszą możliwą wartość \(\gamma\) nazywamy
+normą operatora wejście--wyjście; dopuszczamy wartość
+\(+\infty\), gdy nie istnieje skończona stała.
+\end{definicja}
+
+\begin{stwierdzenie}[Wewnętrzna stabilność a pełny stan]
+\label{prop:ts10-full-state}
+Jeżeli układ jest wewnętrznie wykładniczo stabilny,
+to dla każdego stanu początkowego i ograniczonego wejścia
+cały stan oraz wyjście są ograniczone na półosi.
+W szczególności zachodzi stabilność BIBO.
+\end{stwierdzenie}
+\begin{proof}
+Aby oszacować pełny stan, wybieramy \(C=I_n\), \(D=0\),
+czyli obserwujemy pełny stan.
+Twierdzenie~\ref{thm:lin28-bibo}
+w czasie ciągłym i Wniosek~\ref{cor:lin28-discrete-bibo}
+w czasie dyskretnym stosują się, ponieważ stabilność
+spektralną oraz ograniczoność wejścia już mamy.
+Dają ograniczenie normy stanu przez skończone
+stałe zależne od normy wejścia i stanu początkowego.
+Dla rzeczywistego wyjścia \(y=Cx+Du\) ograniczoność
+wynika z liniowości i ograniczoności obu macierzy.
+Równoważność norm w skończonym wymiarze pozwala
+przejść do normy maksimum.
+\end{proof}
+
+\section{Kryterium całkowalności odpowiedzi impulsowej}
+\label{sec:ts10-kernel}
+
+Niech \(h(t)=Ce^{tA}B\) dla \(t\ge0\) i macierze
+\(h_0=D\), \(h_k=CA^{k-1}B\) dla całkowitych \(k\ge1\).
+Są to jądra odpowiedzi ze
+Stwierdzenia~\ref{thm:lin28-convolution}.
+Wszystkie elementy \(h_{ij}(t)\) są ciągłe na półosi.
+
+\begin{twierdzenie}[Dokładna norma wejście--wyjście]
+\label{thm:ts10-gain}
+Dla układu ciągłego przy zerowym stanie początkowym
+norma operatora wejście--wyjście w normie maksimum wynosi
+\[
+ \Gamma_{\mathrm c}=
+ \max_{1\le i\le p}
+ \left(\sum_{j=1}^m|D_{ij}|+
+       \sum_{j=1}^m\int_0^\infty|h_{ij}(t)|\,\mathrm dt\right).
+\]
+Układ jest stabilny BIBO wtedy i tylko wtedy,
+gdy \(\Gamma_{\mathrm c}<\infty\), czyli wszystkie elementy
+\(h_{ij}\) są bezwzględnie całkowalne.
+W czasie dyskretnym analogicznie
+\[
+ \Gamma_{\mathrm d}=
+ \max_{1\le i\le p}
+       \sum_{j=1}^m\sum_{k=0}^\infty |(h_k)_{ij}|,
+\]
+a stabilność BIBO jest równoważna \(\Gamma_{\mathrm d}<\infty\).
+W szczególności w obu przypadkach definicja BIBO
+poprzez pojedyncze ograniczone wejścia jest równoważna
+istnieniu jednej wspólnej skończonej stałej wzmocnienia.
+\end{twierdzenie}
+\begin{proof}
+\emph{Czas ciągły: norma w ustalonej chwili.}
+Dla wejścia o \(\|u\|_\infty\le1\) wzór na splot
+daje dla \(T\ge0\)
+\[
+ |y_i(T)|\le
+ \sum_{j=1}^m|D_{ij}|+
+ \sum_{j=1}^m\int_0^T |h_{ij}(T-r)|\,\mathrm dr.
+\]
+Po zamianie zmiennej \(t=T-r\) otrzymujemy częściową
+wartość wierszową
+\(g_i(T)=\sum_j|D_{ij}|+\sum_j\int_0^T|h_{ij}(t)|\,\mathrm dt\).
+Pokażemy, że jest to supremum po wszystkich ciągłych
+ograniczonych wejściach o normie najwyżej jeden.
+Dla ustalonego wiersza \(i\), chwili \(T>0\)
+i liczby \(\varepsilon>0\) określmy najpierw
+\[
+ u_j(r)=\frac{\overline{h_{ij}(T-r)}}{|h_{ij}(T-r)|+\varepsilon}
+     \qquad(0\le r\le T).
+\]
+Nad \(\mathbb R\) sprzężenie nie zmienia współczynników.
+Każdy z tych sygnałów jest ciągły i ma moduł najwyżej 1.
+W całce iloczyn \(h_{ij}(T-r)u_j(r)\) jest rzeczywisty,
+nieujemny i różni się od \(|h_{ij}(T-r)|\) o najwyżej
+\(\varepsilon\). Wartość całki różni się więc od sumy
+modułów o najwyżej \(mT\varepsilon\).
+
+Aby uwzględnić człon bezpośredni, wybierzmy
+\[
+ w_j=\begin{cases}
+ \overline{D_{ij}}/|D_{ij}|,&D_{ij}\ne0,\\
+ 0,&D_{ij}=0.
+ \end{cases}
+\]
+Na ostatnim przedziale \([T-\delta,T]\), gdzie \(0<\delta<T\),
+zastąpmy \(u_j\) ciągłą interpolacją liniową od
+\(u_j(T-\delta)\) do \(w_j\), a po chwili \(T\) przedłużmy
+wejście stałą \(w_j\).
+Norma nie rośnie, ponieważ kula jednostkowa jest wypukła.
+Zmiana wartości całki splotu ma moduł nie większy od
+\[
+ 2\sum_{j=1}^m\int_0^\delta |h_{ij}(t)|\,\mathrm dt.
+\]
+Ostatni wyraz dąży do zera, gdy \(\delta\downarrow0\),
+dzięki ciągłości jądra w zerze.
+Człon bezpośredni ma teraz wartość rzeczywistą
+\(\sum_j|D_{ij}|\). Biorąc najpierw małe \(\varepsilon\),
+a potem małe \(\delta\), możemy uzyskać
+\(|y_i(T)|\) dowolnie blisko \(g_i(T)\).
+Dla \(T=0\) samo stałe wejście o wartościach \(w_j\)
+daje tę wartość bez składnika całkowego.
+Zatem dla operatora wartości wyjścia w chwili \(T\)
+jego norma w przestrzeni ciągłych ograniczonych wejść
+jest dokładnie \(\max_i g_i(T)\).
+To samo supremum uzyskujemy w szerszej klasie
+dopuszczalnych wejść przedziałami ciągłych.
+
+\emph{Czas ciągły: konieczność wspólnego ograniczenia.}
+Przestrzeń
+\(E=C_b([0,\infty);\mathbb K^m)\) ciągłych ograniczonych funkcji
+z normą maksimum jest zupełna:
+ciąg typu Cauchy'ego zbiega jednostajnie do ograniczonej
+funkcji, a granica jednostajna funkcji ciągłych jest ciągła.
+Dla ustalonego \(T\) odwzorowanie
+\(T_T\colon E\to\mathbb K^p\), \(T_Tu=y(T)\), jest liniowe
+i ograniczone, co wykazano wyżej.
+Jeśli układ jest stabilny BIBO, to dla każdego \(u\in E\)
+rodzina \(\{T_Tu:T\ge0\}\) jest ograniczona.
+Z
+\atlasref{FA-10::cor:uniform-boundedness}{klasycznej zasady
+jednostajnej ograniczoności} (FA-10), zastosowanej do
+przestrzeni zupełnej \(E\) oraz skończenie wymiarowej
+przeciwdziedziny \(\mathbb K^p\), wynika
+\(\sup_{T\ge0}\|T_T\|<\infty\).
+Funkcje \(g_i(T)\) są niemalejące, a zbiór wierszy
+jest skończony. Dlatego
+\[
+ \sup_{T\ge0}\|T_T\|=
+ \max_{1\le i\le p}\lim_{T\to\infty}g_i(T)
+ =\Gamma_{\mathrm c}.
+\]
+Jest ona skończona. Odwrotnie, gdy \(\Gamma_{\mathrm c}<\infty\),
+początkowe oszacowanie daje wspólną stałą wzmocnienia
+dla wszystkich dopuszczalnych ograniczonych wejść.
+
+\emph{Czas dyskretny.}
+W chwili \(N\ge0\) mamy
+\[
+ y_{i,N}=\sum_{k=0}^N\sum_{j=1}^m
+               (h_k)_{ij}\,u_{j,N-k}.
+\]
+Dla wejść o normie najwyżej jeden moduł jest nie większy
+od \(g_i(N)=\sum_{j=1}^m\sum_{k=0}^N|(h_k)_{ij}|\).
+Wybierając każdy \(u_{j,N-k}\) jako
+sprzężoną fazę współczynnika \((h_k)_{ij}\) (zero
+dla współczynnika zerowego), zyskujemy dokładnie
+\(g_i(N)\); wejście przedłużamy zerami.
+Odwzorowanie \(T_N\) wartości wyjścia w chwili \(N\)
+ma więc normę \(\max_i g_i(N)\) na zupełnej
+przestrzeni \(\ell^\infty(\mathbb N_0;\mathbb K^m)\).
+Zupełność wynika, tak jak powyżej, z jednostajnego
+granicznego ciągu. Z zasady jednostajnej ograniczoności
+oraz monotoniczności skończonych sum otrzymujemy
+konieczność \(\Gamma_{\mathrm d}<\infty\); dostateczność
+wynika z oszacowania trójkąta.
+\end{proof}
+
+\begin{przyklad}[Dokładne wzmocnienie skalarne]
+\label{prz:ts10-scalar-gain}
+Niech w modelu ciągłym \(A=-2\), \(B=3\), \(C=1\),
+\(D=-1/2\). Jądro wynosi \(h(t)=3e^{-2t}\).
+Wtedy z Twierdzenia~\ref{thm:ts10-gain}
+\[
+ \Gamma_{\mathrm c}=\frac12+\int_0^\infty 3e^{-2t}\,\mathrm dt
+ =2.
+\]
+Dla wejścia stale równego 1 wyjście dąży jedynie do
+\(3/2-1/2=1\), więc nie zawsze stałe wejście daje
+największe wzmocnienie. Wybierając wejście równe 1
+przez długi czas, a równe \(-1\) w chwili pomiaru (z dopuszczalną zmianą wartości w tym punkcie),
+uzyskujemy składowe odpowiedzi splotowej i bezpośredniej
+o tym samym znaku. W klasie ciągłych ograniczonych wejść
+stosujemy krótką interpolację, jak w dowodzie.
+\end{przyklad}
+
+\begin{przyklad}[Dokładna norma od zmiennego znaku impulsu]
+\label{prz:ts10-discrete-gain}
+Niech w modelu dyskretnym \(A=-1/2\), \(B=C=D=1\).
+Wtedy \(h_0=1\), \(h_k=(-1/2)^{k-1}\) dla
+całkowitych \(k\ge1\). Mamy
+\[
+ \Gamma_{\mathrm d}=1+\sum_{k=1}^\infty(1/2)^{k-1}=3.
+\]
+Dla ustalonej chwili pomiaru \(N\ge1\) wybieramy
+\(u_N=1\) i \(u_{N-k}=(-1)^{k-1}\) dla \(1\le k\le N\),
+a dalsze wejścia równe zero.
+Z zerowego stanu początkowego otrzymujemy
+\[
+ y_N=1+\sum_{k=1}^N(1/2)^{k-1}=3-2^{1-N},
+ \qquad \|u\|_\infty=1.
+\]
+Wybierając dowolnie duże \(N\), uzyskujemy wzmocnienie
+dowolnie bliskie dokładnej normie 3.
+Ten sam układ przy wejściu stale równym 1 ma
+\(x_k=\tfrac23(1-(-1/2)^k)\), więc
+\(y_k=1+x_k\to 5/3=G(1)\). Wartość transmitancji
+przy częstotliwości zerowej nie jest w ogólności
+normą operatora wejście--wyjście.
+\end{przyklad}
+
+\section{Bieguny transmitancji i realizacja minimalna}
+\label{sec:ts10-poles}
+
+\begin{definicja}[Stabilna właściwa funkcja wymierna]
+\label{def:ts10-stable-transfer}
+Właściwą macierzową funkcję wymierną \(G\) nazywamy
+stabilną w czasie ciągłym, gdy każdy biegun któregokolwiek
+elementu \(G\) ma ujemną część rzeczywistą,
+a w czasie dyskretnym -- gdy wszystkie takie bieguny
+mają moduł mniejszy niż jeden.
+Punkty usuwalne nie są biegunami.
+Macierz stała jest stabilna w obu rodzajach czasu.
+\end{definicja}
+
+\begin{twierdzenie}[Kryterium biegunów dla stabilności BIBO]
+\label{thm:ts10-poles}
+Układ liniowy stacjonarny jest stabilny BIBO
+dokładnie wtedy, gdy jego funkcja przejścia
+\[
+ G(z)=D+C(zI_n-A)^{-1}B
+\]
+jest stabilną właściwą macierzową funkcją wymierną
+w danym rodzaju czasu.
+\end{twierdzenie}
+\begin{proof}
+\emph{Konieczność w czasie ciągłym.}
+W obliczeniach transformaty zespolamy macierze rzeczywiste. Z Twierdzenia~\ref{thm:ts10-gain} wynika bezwzględna
+całkowalność każdego elementu \(h_{ij}(t)\).
+Dla \(\operatorname{Re}z\ge0\) całka macierzowa
+\[
+ F(z)=D+\int_0^\infty e^{-zt}h(t)\,\mathrm dt
+\]
+jest zbieżna bezwzględnie, a moduły jej elementów
+są wspólnie ograniczone przez odpowiednie sumy
+\(|D_{ij}|+\int_0^\infty|h_{ij}(t)|\,\mathrm dt\).
+Na otwartej półpłaszczyźnie \(\operatorname{Re}z>0\)
+funkcja jest holomorficzna: całki po skończonych
+przedziałach definiują tam funkcje holomorficzne
+(różniczkowanie pod znakiem całki jest uzasadnione
+ciągłością na przedziale skończonym), a ich ogony
+są jednostajnie ograniczone przez ogony całek modułu
+niezależnie od \(z\) w tej półpłaszczyźnie.
+Z \atlasref{AZ1-11::az1:thm:weierstrass-holomorphic-limit}{twierdzenia Weierstrassa o granicy funkcji holomorficznych} (AZ1-11) wynika holomorficzność granicy.
+Dla \(\operatorname{Re}z>\|A\|_2\) bezpośrednie
+scałkowanie pochodnej macierzy \(e^{-zt}e^{tA}\) daje
+\[
+ (zI_n-A)\int_0^\infty e^{-zt}e^{tA}\,\mathrm dt=I_n,
+\]
+ponieważ macierz pod znakiem całki zanika wykładniczo
+w nieskończoności.
+Zatem \(F(z)=G(z)\) w tej półpłaszczyźnie.
+Na mocy \atlasref{AZ1-09::az1:thm:identity-principle}{zasady identyczności funkcji holomorficznych} (AZ1-09)
+równość zachodzi na otwartej prawej półpłaszczyźnie
+po usunięciu skończenie wielu możliwych biegunów
+(jest ona nadal spójna).
+Biegun wewnątrz lub na brzegu tej półpłaszczyzny
+prowadziłby do nieograniczoności pewnego elementu
+\(G\) przy dążeniu do niego z prawej, co jest sprzeczne
+z powyższym jednostajnym ograniczeniem \(F\).
+Wszystkie bieguny znajdują się zatem w lewej półpłaszczyźnie.
+
+\emph{Konieczność w czasie dyskretnym.}
+Absolutna sumowalność elementów \(h_k\) daje macierz
+\[
+ F(z)=\sum_{k=0}^\infty h_k z^{-k}\qquad(|z|\ge1).
+\]
+Szereg jest jednostajnie bezwzględnie zbieżny na tym
+zbiorze. Częściowe sumy są holomorficzne dla \(|z|>1\),
+więc na mocy
+\atlasref{AZ1-11::az1:thm:weierstrass-holomorphic-limit}{twierdzenia Weierstrassa}
+granica \(F\) jest tam holomorficzna; ograniczoność
+wynika z sumy modułów. W obszarze \(|z|>\max(1,\|A\|_2)\)
+rozwinięcie rezolwenty z Twierdzenia~\ref{thm:lin28-z}
+daje \(F(z)=G(z)\).
+Jak wyżej, z zasady identyczności wynika
+równość na spójnym obszarze \(|z|>1\) bez możliwych
+biegunów. Żaden element \(G\) nie może mieć bieguna
+w \(|z|\ge1\), gdyż wówczas byłby nieograniczony
+przy dążeniu do bieguna z obszaru \(|z|>1\).
+Otrzymujemy warunek dyskretny.
+
+\emph{Dostateczność w obu rodzajach czasu.}
+Zastosujmy Twierdzenie~\ref{thm:lin27-reduction}
+do trójki \((A,B,C)\), pozostawiając niezmienione \(D\).
+Z Twierdzenia~\ref{thm:lin27-hankel-rank}
+i Wniosku~\ref{cor:lin28-markov}
+otrzymujemy minimalną realizację tej samej funkcji \(G\),
+z tymi samymi odpowiedziami przy zerowym stanie początkowym.
+Jeżeli ma wymiar zero, odpowiedź jest po prostu \(y=Du\).
+W przeciwnym razie, na mocy
+Twierdzenia~\ref{thm:lin28-minimal-poles}
+i Stwierdzenia~\ref{prop:lin28-rational},
+zbiór wartości własnych jej macierzy stanu jest
+dokładnie zbiorem biegunów \(G\).
+Stabilność funkcji przejścia oznacza więc stabilność
+spektralną tej macierzy. Stwierdzenie~\ref{prop:ts10-full-state}
+daje stabilność BIBO minimalnej realizacji, a zatem
+także pierwotnego układu.
+\end{proof}
+
+\begin{wniosek}[Realizacja minimalna i stabilność wewnętrzna]
+\label{cor:ts10-minimal}
+Jeżeli realizacja jest minimalna, stabilność BIBO
+i stabilność wewnętrzna są równoważne.
+Bez minimalności zachodzi zawsze implikacja od
+stabilności wewnętrznej do BIBO, lecz nie odwrotnie.
+\end{wniosek}
+\begin{proof}
+Dla minimalnej realizacji o dodatnim wymiarze
+zbiór wartości własnych macierzy stanu jest zbiorem
+biegunów transmitancji. Zastosowanie
+Twierdzenia~\ref{thm:ts10-poles} i spektralnego
+kryterium stabilności wewnętrznej daje równoważność.
+Realizacja zerowymiarowa jest stabilna w obu sensach.
+Implikacja dla dowolnej realizacji wynika ze
+Stwierdzenia~\ref{prop:ts10-full-state}.
+Kontrprzykład ukrytego niestabilnego stanu został
+podany w Przykładzie~\ref{prz:lin28-hidden-mode}.
+\end{proof}
+
+\begin{przyklad}[Biegun na brzegu obszaru stabilności]
+\label{prz:ts10-boundary}
+Dla układu ciągłego \(A=0,B=C=1,D=0\)
+mamy \(G(z)=1/z\). Przy \(u(t)=1\), \(x(0)=0\)
+stan i wyjście wynoszą \(t\), więc brak stabilności BIBO.
+Układ jednorodny \(x'=0\) jest stabilny w sensie Lapunowa,
+ale nie asymptotycznie stabilny.
+Dla dyskretnego układu \(A=1,B=C=1,D=0\)
+transmitancja to \(G(z)=1/(z-1)\) i przy \(u_k=1\),
+\(x_0=0\), indukcja daje \(y_k=x_k=k\).
+Warunek biegunowy jest ścisły: brzeg półpłaszczyzny
+lub okrąg jednostkowy nie mogą zawierać biegunów.
+\end{przyklad}
+
+\section{Dobrze określone dynamiczne sprzężenie zwrotne}
+\label{sec:ts10-feedback}
+
+W Rozdziale~\ref{ch:ts00-introduction} omówiliśmy
+statyczne sprzężenie od wyjścia. Zajmiemy się teraz
+połączeniem dwóch układów, z których każdy może
+mieć własny stan. Będziemy odróżniać stabilność
+odpowiedzi między wybranymi portami od stabilności
+wszystkich wewnętrznych sygnałów i stanów.
+
+\begin{definicja}[Połączenie dwóch układów]
+\label{def:ts10-interconnect}
+Niech układ \(P\) ma realizację
+\((A_P,B_P,C_P,D_P)\) z wejściem \(u_P\in\mathbb K^m\)
+i wyjściem \(y_P\in\mathbb K^p\), a układ \(Q\)
+realizację \((A_Q,B_Q,C_Q,D_Q)\), z wejściem
+\(u_Q\in\mathbb K^p\) i wyjściem \(y_Q\in\mathbb K^m\).
+Oba są ciągłe albo oba dyskretne i mają odpowiednio
+dodatnie, skończone wymiary stanu \(n_P,n_Q\).
+Połączmy je w pętli
+\[
+ u_P=d_P-y_Q,\qquad u_Q=d_Q+y_P,
+\]
+gdzie \(d_P\in\mathbb K^m\), \(d_Q\in\mathbb K^p\)
+są niezależnymi wejściami zewnętrznymi w obu portach.
+Zdefiniujmy kolumny
+\[
+ X=\begin{pmatrix}x_P\\x_Q\end{pmatrix},\quad
+ w=\begin{pmatrix}u_P\\u_Q\end{pmatrix},\quad
+ v=\begin{pmatrix}y_P\\y_Q\end{pmatrix},\quad
+ d=\begin{pmatrix}d_P\\d_Q\end{pmatrix}
+\]
+i macierze blokowo diagonalne
+\(A_0=\operatorname{diag}(A_P,A_Q)\),
+\(B_0=\operatorname{diag}(B_P,B_Q)\),
+\(C_0=\operatorname{diag}(C_P,C_Q)\),
+\(D_0=\operatorname{diag}(D_P,D_Q)\).
+Niech \(J\colon\mathbb K^{p+m}\to\mathbb K^{m+p}\)
+będzie odwzorowaniem \(J(y_P,y_Q)=(-y_Q,y_P)\).
+Wówczas \(v=C_0X+D_0w\) i \(w=d+Jv\).
+\end{definicja}
+
+\begin{twierdzenie}[Warunek dobrej określoności]
+\label{thm:ts10-wellposed}
+Połączenie z Definicji~\ref{def:ts10-interconnect}
+jest dobrze określone algebraicznie dla wszystkich
+\(X,d\) (istnieją jedyne \(w,v\)) wtedy i tylko wtedy,
+gdy macierz \(M=I_{m+p}-JD_0\) jest odwracalna.
+Równoważnie \(I_m+D_QD_P\) jest odwracalna.
+Wówczas macierze realizacji o wejściu \(d\), wyjściu
+\(v\) i stanie \(X\) to
+\[
+ \begin{aligned}
+ A_{\rm cl}&=A_0+B_0M^{-1}JC_0,&
+ B_{\rm cl}&=B_0M^{-1},\\
+ C_{\rm cl}&=(I_{p+m}-D_0J)^{-1}C_0,&
+ D_{\rm cl}&=D_0M^{-1}.
+ \end{aligned}
+\]
+\end{twierdzenie}
+\begin{proof}
+Podstawienie \(v=C_0X+D_0w\) do \(w=d+Jv\)
+prowadzi do równania \(Mw=d+JC_0X\).
+Warunek dobrej określoności jest równoważny
+odwracalności \(M\) (konieczność już dla \(X=0\),
+dowolnego \(d\)). Macierz ta ma postać
+\[
+ M=\begin{pmatrix}I_m&D_Q\\-D_P&I_p\end{pmatrix}.
+\]
+W równaniu jednorodnym
+\(u_P+D_Qu_Q=0\), \(-D_Pu_P+u_Q=0\)
+druga równość daje \(u_Q=D_Pu_P\), a pierwsza
+\((I_m+D_QD_P)u_P=0\).
+Zatem jądro \(M\) jest zerowe dokładnie wtedy,
+gdy jądro \(I_m+D_QD_P\) jest zerowe, co dla
+macierzy kwadratowych jest równoważne odwracalności.
+
+Dalej \(w=M^{-1}d+M^{-1}JC_0X\). Po podstawieniu
+do równania stanu (ciągłego lub dyskretnego)
+dostajemy \(A_{\rm cl}\) i \(B_{\rm cl}\).
+Dla wyjścia
+\[
+ v=(I_{p+m}+D_0M^{-1}J)C_0X+D_0M^{-1}d.
+\]
+Sprawdzamy przez mnożenie, że
+\[
+ (I_{p+m}-D_0J)(I_{p+m}+D_0M^{-1}J)=I_{p+m},
+\]
+gdyż \(M=I_{m+p}-JD_0\); wyrazy inne niż identyczność
+redukują się do \(D_0(MM^{-1}-I_{m+p})J=0\).
+Kwadratowa macierz \(I_{p+m}-D_0J\) jest więc
+odwracalna i ma wskazaną odwrotność.
+To daje dwa pozostałe wzory.
+\end{proof}
+
+\begin{uwaga}[Wewnętrzne sygnały i stany]
+\label{rem:ts10-internals}
+Jeżeli \(A_{\rm cl}\) jest spektralnie stabilna,
+cała pętla jest wewnętrznie wykładniczo stabilna.
+Z ograniczonych wejść \(d\) i dowolnego stanu
+początkowego uzyskujemy wówczas ograniczone stany
+obu członów, ograniczone wyjścia \(v\) i ograniczone
+wejścia wewnętrzne \(w=d+Jv\).
+Nie wystarcza natomiast sprawdzenie jednej wybranej
+funkcji przejścia z jednego portu do jednego wyjścia.
+\end{uwaga}
+
+\section{Stabilność wszystkich portów a stabilność wewnętrzna}
+\label{sec:ts10-feedback-minimal}
+
+\begin{twierdzenie}[Minimalność połączenia i kryterium stabilności]
+\label{thm:ts10-feedback-minimal}
+Jeżeli oba człony połączenia z
+Definicji~\ref{def:ts10-interconnect} są minimalnymi
+realizacjami, a połączenie jest dobrze określone,
+to realizacja \((A_{\rm cl},B_{\rm cl},C_{\rm cl},D_{\rm cl})\)
+z Twierdzenia~\ref{thm:ts10-wellposed} jest minimalna.
+W konsekwencji pętla jest wewnętrznie wykładniczo
+stabilna dokładnie wtedy, gdy dla każdego ograniczonego
+wejścia \(d=(d_P,d_Q)\) przy zerowym stanie początkowym
+wszystkie wyjścia \(v=(y_P,y_Q)\) są ograniczone.
+Równoważnie wszystkie elementy macierzowej funkcji
+przejścia od \(d\) do \(v\) są stabilne.
+\end{twierdzenie}
+\begin{proof}
+Minimalność obu członów oznacza ich sterowalność
+i obserwowalność na mocy
+Twierdzenia~\ref{thm:lin27-hankel-rank}.
+Otwarty układ blokowo diagonalny \((A_0,B_0,C_0)\)
+jest sterowalny: wektory ze zbioru
+\(\{A_0^k B_0 w:k\ge0,\ w\in\mathbb K^{m+p}\}\)
+zawierają niezależnie generatory obu przestrzeni
+osiągalnych, przez wybór wejścia w jednym z dwóch
+portów. Jest również obserwowalny, ponieważ
+\(C_0A_0^kX=0\) dla wszystkich \(k\ge0\) wymusza
+zerowanie obu ciągów obserwacji, a przez obserwowalność
+obu członów otrzymujemy \(X=0\).
+
+Macierze \(B_0\) i \(B_{\rm cl}=B_0M^{-1}\) mają
+ten sam obraz. Z
+\(A_{\rm cl}=A_0+B_0M^{-1}JC_0\) oraz
+Stwierdzenia~\ref{prop:ts09-reach-invariance}
+wynika, że sterowalność nie ulega zmianie.
+Dla obserwowalności zapiszmy
+\(A_{\rm cl}=A_0+LC_0\), gdzie \(L=B_0M^{-1}J\).
+Największa podprzestrzeń niezmiennicza zawarta
+w \(\ker C_0\) jest taka sama dla \(A_0\)
+i \(A_0+LC_0\), ponieważ na każdym wektorze tej
+podprzestrzeni \(LC_0x=0\). Jest to podprzestrzeń
+nieobserwowalna (Lemat~\ref{lem:lin25-unobservable-invariant}
+i Definicja~\ref{def:lin25-observable}).
+Ponadto \(C_{\rm cl}=(I_{p+m}-D_0J)^{-1}C_0\)
+ma to samo jądro co \(C_0\).
+Zatem obserwowalność także nie ulega zmianie.
+Otrzymujemy minimalną realizację.
+Z Wniosku~\ref{cor:ts10-minimal} i
+Twierdzenia~\ref{thm:ts10-poles}
+wynikają obie równoważności stabilności.
+\end{proof}
+
+\begin{przyklad}[Stabilna odpowiedź z jednego portu ukrywa biegun]
+\label{prz:ts10-feedback-hidden}
+W czasie ciągłym rozważmy skalarne transmitancje
+\[
+ P(z)=\frac1{z-1},
+ \qquad Q(z)=\frac{z-1}{z+1}=1-\frac2{z+1}.
+\]
+Oba człony mają minimalne realizacje:
+dla \(P\) są to \(A_P=B_P=C_P=1,D_P=0\),
+a dla \(Q\) -- \(A_Q=-1,B_Q=1,C_Q=-2,D_Q=1\).
+Połączenie z Definicji~\ref{def:ts10-interconnect}
+jest dobrze określone, ponieważ \(1+D_QD_P=1\).
+Równania stanu po podstawieniu wejść wynoszą
+\[
+ \begin{aligned}
+ x_P'&=2x_Q+d_P-d_Q,\\
+ x_Q'&=x_P-x_Q+d_Q.
+ \end{aligned}
+\]
+Zatem
+\[
+ A_{\rm cl}=\begin{pmatrix}0&2\\1&-1\end{pmatrix},
+ \qquad \chi_{A_{\rm cl}}(z)=(z-1)(z+2).
+\]
+Pętla nie jest wewnętrznie stabilna.
+Jednak dla zerowych stanów początkowych i \(d_P=0\),
+transmitancja od \(d_Q\) do \(y_P\) jest równa
+\[
+ -\frac{P(z)Q(z)}{1+P(z)Q(z)}=-\frac1{z+2}.
+\]
+Wzór wynika z \(y_P=P(d_P-y_Q)\),
+\(y_Q=Q(d_Q+y_P)\) w zapisie transformatowym,
+a następnie z rozwiązania równania
+\((1+PQ)y_P=Pd_P-PQd_Q\).
+Ta pojedyncza transmitancja jest stabilna.
+Natomiast od \(d_P\) do \(y_P\) mamy
+\[
+ \frac{P(z)}{1+P(z)Q(z)}
+ =\frac{z+1}{(z-1)(z+2)},
+\]
+z biegunem \(z=1\).
+Badanie tylko pierwszego portu ukryło niestabilny
+tryb, choć same człony były minimalne.
+\end{przyklad}
+
+\begin{przyklad}[Stabilność wszystkich portów przy nieminimalnym członie]
+\label{prz:ts10-nonminimal-interconnect}
+Niech pierwszy układ ma stan \((x_1,x_2)\) i macierze
+\[
+ A_P=\operatorname{diag}(1,-1),\qquad
+ B_P=\begin{pmatrix}0\\1\end{pmatrix},\qquad
+ C_P=(0,1),\quad D_P=0.
+\]
+Drugi układ niech ma \(A_Q=-2,B_Q=C_Q=1,D_Q=0\).
+Połączenie jest dobrze określone, ponieważ oba
+człony bezpośrednie są zerowe.
+Z równań \(u_P=d_P-y_Q\), \(u_Q=d_Q+y_P\)
+dostajemy
+\[
+ x_1'=x_1,\qquad
+ \begin{pmatrix}x_2'\\x_Q'\end{pmatrix}
+ =\begin{pmatrix}-1&-1\\1&-2\end{pmatrix}
+  \begin{pmatrix}x_2\\x_Q\end{pmatrix}
+  +\begin{pmatrix}d_P\\d_Q\end{pmatrix}.
+\]
+Macierz widocznej części ma wielomian charakterystyczny
+\(z^2+3z+3\), którego oba pierwiastki
+\((-3\pm i\sqrt3)/2\) mają ujemne części rzeczywiste.
+Wyjścia portów to \(y_P=x_2,y_Q=x_Q\), więc
+z ograniczonych \(d_P,d_Q\) otrzymujemy ograniczone
+wyjścia. Jednak \(x_1(t)=e^t x_1(0)\) jest niezależna
+od całej pętli, a jego moduł rośnie nieograniczenie dla niezerowej danej początkowej.
+Wszystkie porty spełniają warunek BIBO, a pętla nie jest
+wewnętrznie stabilna. Pierwszy człon nie jest minimalny,
+co wyjaśnia rolę tego założenia w
+Twierdzeniu~\ref{thm:ts10-feedback-minimal}.
+\end{przyklad}
+
+\section{Podsumowanie}
+\label{sec:ts10-summary}
+
+Stabilność wewnętrzna wymaga zaniku całego stanu,
+a stabilność BIBO dotyczy odpowiedzi od zerowego stanu
+początkowego. Dla układu stacjonarnego BIBO jest
+równoważna bezwzględnej całkowalności lub sumowalności
+jądra oraz stabilności wszystkich biegunów transmitancji.
+Przy realizacji minimalnej oznacza to stabilność
+wewnętrzną. W dynamicznej pętli najpierw trzeba
+sprawdzić dobrą określoność połączenia, a dopiero
+potem stabilność. Stabilność jednej wybranej
+transmitancji zamkniętej nie zastępuje kryterium
+dla wszystkich portów.
+W następnym rozdziale przedstawimy kryteria algebraiczne,
+które pozwalają badać położenie pierwiastków wielomianu
+charakterystycznego bez jawnego wyznaczania ich wartości.
