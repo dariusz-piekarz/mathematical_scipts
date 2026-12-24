@@ -1228,8 +1228,14 @@ function appendAtlasChapterPlots(container,source,moduleId){
       const line=hits[0];
       let start=line;
       while(!paragraphLine&&start>0&&!/\\begin\{(?:definicja|twierdzenie|stwierdzenie|lemat|przyklad|zadanie|wniosek|uwaga|figure)\}/.test(lines[start-1]))start--;
+      const headingLabel=typeof label==='string'&&/^(?:sec|subsec|ch):/.test(label);
+      if(headingLabel){
+        start=line;
+        while(start>0&&!/^\s*\\(?:chapter|section|subsection|subsubsection|paragraph)\*?(?:\s*\[|\s*\{)/.test(lines[start-1]))start--;
+      }
       if(!start)continue;
-      const candidates=(paragraphLine?[...container.querySelectorAll('p[data-source-line]')]:blocks).filter(el=>Number(el.dataset.sourceLine)===start);
+      const pool=headingLabel?[...container.querySelectorAll('h2[data-source-line],h3[data-source-line],h4[data-source-line]')]:paragraphLine?[...container.querySelectorAll('p[data-source-line]')]:blocks;
+      const candidates=pool.filter(el=>Number(el.dataset.sourceLine)===start);
       if(candidates.length!==1)continue;
       const anchor=candidates[0], host=document.createElement('div');
       // Move a listing's existing card to the explicit local anchor. Keep the
