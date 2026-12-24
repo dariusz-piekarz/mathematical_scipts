@@ -33,3 +33,6 @@
 ## Kontrole końcowe
 - Context scan 0; Reader 59 dokumentów, 1471 etykiet, 1225/1225 odsyłaczy, zero błędów, ostrzeżeń i duplikatów. Strict 59/59. Nowe modele 579 PASS, wcześniejsze 2732 PASS.
 - Pełny lokalny PDF 681 stron, 4570050 B. Ostatni przebieg gw20e.log bez ostrzeżeń, overfull/underfull i błędów. Obejrzano wszystkie rendery rozdziału wraz z granicą kolejnego (fizyczne 522–540); w ostatnim przebiegu usunięto stronę zawierającą jedynie dwa wiersze ostatniej uwagi. Ilustracje i tablice bez kolizji.
+
+## Rewalidacja delty
+- CI 51688908460/job 159782219872: testy 579 i legacy PASS, strict wykrył 1 zapis ręcznego numeru rozdziału w cytowaniu zewnętrznego źródła Thurstona („rozdział 1”), nie błąd matematyczny. Poprzedni lokalny zapis strict był zbyt optymistyczny: sprawdzono licznik terminologii, ale pominięto kod wyjścia. Zmieniono wyłącznie cytowanie na „część I, s. 4”; zachowano numerację i treść matematyczną. Izolowany strict po korekcie: kod wyjścia 0, manual_chapter_numbers 0. Zmiana rewalidowana jako delta R3/S3, bez powtarzania audytów matematycznych.
