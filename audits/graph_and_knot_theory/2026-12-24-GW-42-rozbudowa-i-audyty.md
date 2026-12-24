@@ -25,3 +25,6 @@ E3: G(4,1/2), zależność G(n,m), G(3,p), próg K3 i K4, gęstszy podgraf H, tr
 Niezależne testy nowe: 4396 par graf/parametr dokładnej enumeracji G(n,p) dla n≤5, 60 dokładnych testów rozmiarów składowych i drzew, rozkład stopni i kowariancje; 70 porównań skończonostanowego obciętego BFS z rozkładem Poissona. 375 realizacji n=2000, c=0.6,1,1.5,2,3 (wyłącznie ilustracja numeryczna, nie dowód asymptotyki), średnie L1/n=0.0098,0.0737,0.5817,0.7978,0.9413 oraz L2/n=0.0070,0.0312,0.0086,0.0037,0.0015. PASS. Stary test: 38268 ważonych enumeracji G(n,p), 36 Ramsey, 190 G(n,m), 12 H, 3800 sprzężeń, rekurencja spójności i testy progowe PASS.
 
 Reader: 48 źródeł, 1053 etykiety, 850/850 odsyłaczy, zero błędów; strict i context_scan PASS. Końcowy samodzielny skład 525 stron, 3678365 B, zero ostrzeżeń/overfull/underfull (naprawiono zakładkę PDF dla tytułu z p=c/n), kontrola wizualna fizycznych 201–214, szczególnie krzywej θ na 214. Dedykowany CI do odbioru po zapisie na ITER6.
+
+## Odbiór techniczny na ITER6
+Źródło eee0a9f4307797c0715376eee7662280432059f4, blob 79e8c2dfffc76917d3e38a5e5ffe8adf0d4b729b. Dedicated CI 51646875820 job 159642891278 PASS (nowe modele, stare modele, strict — wszystkie wykonane); canonical 51646875800, language 51646875810, notation 51646875794, scope 51646875949, routers 51646876290/51646876280 PASS.
