@@ -4,7 +4,7 @@ Data: 24 XII 2026. Kolejność zatwierdzona przez Dariusza: najpierw ukończyć 
 ## Audyt zakresu Atlasu przed rozpoczęciem
 Sprawdzono catalog/books.json na ITER6 i sekcje źródeł. Nie ma samodzielnych skryptów geometrii wypukłej lub analizy wypukłej.
 - GMK-42/43/45: przestrzenie afiniczne, kombinacje afiniczne, współrzędne barycentryczne, sympleksy, objętość i rzuty. W GWY wykorzystać jako podstawę; bez powielania geometrii afinicznej.
-- AL-12/13: geometria euklidesowa, ortogonalność i rzuty. FA-05/06/07/09: seminormy, funkcjonał Minkowskiego, twierdzenie Hahna–Banacha, separacja, polary, twierdzenie bipolarne, twierdzenie Kreina–Milmana. Rozwinąć ich geometryczną treść w skończonym wymiarze, a twierdzenia ogólne wykorzystywać przez dokładne odsyłacze.
+- AL-12/13: geometria euklidesowa, ortogonalność i rzuty. FA-05/06/07/09: seminormy, funkcjonał Minkowskiego, twierdzenie Hahna–Banacha, separacja, zbiory polarne, twierdzenie bipolarne, twierdzenie Kreina–Milmana. Rozwinąć ich geometryczną treść w skończonym wymiarze, a twierdzenia ogólne wykorzystywać przez dokładne odsyłacze.
 - FA-26: jednostajna wypukłość, refleksywność i twierdzenie Milmana–Pettisa. Zachować właściciela, nie powtarzać pełnych dowodów w GWY/AWY.
 - AM1-26 i AM2-20: wypukłość funkcji rzeczywistych, nierówność Jensena, kryteria różniczkowe, silna wypukłość. AM2-26: ekstrema związane, mnożniki Lagrange'a i ograniczenia nierównościowe. Podstawy w AWY zwięźle ujednolicić, rozbudować tylko nowe zagadnienia.
 - FSG (function_space_geometry)-04: funkcjonały wypukłe, metoda bezpośrednia, subgradienty i odwzorowania proksymalne. Pozostawić istniejący rozdział i docelowo dodać wzajemne odsyłacze, nie usuwać jego zastosowań do geometrii funkcjonalnej.
@@ -18,7 +18,7 @@ Sprawdzono catalog/books.json na ITER6 i sekcje źródeł. Nie ma samodzielnych 
 2. Wnętrze względne, domknięcie i brzeg. Zbiory wypukłe niepełnego wymiaru, lokalna struktura, zbiory otwarte i domknięte.
 3. Stożki i kierunki recesji. Stożek wypukły, stożki polarne i dualne, przestrzeń liniowości, ograniczoność.
 4. Odległość od zbioru, rzuty i hiperpłaszczyzny podpierające. Twierdzenia o separacji, charakterystyka przez półprzestrzenie, dowody geometryczne w R^n.
-5. Funkcja podparcia, funkcjonał Minkowskiego i polary. Dualność biegunowa, twierdzenie bipolarne, dualne normy; odsyłacz do FA.
+5. Funkcja podparcia, funkcjonał Minkowskiego i zbiory polarne. Dualność biegunowa, twierdzenie bipolarne, dualne normy; odsyłacz do FA.
 6. Ściany, punkty ekstremalne i eksponowane. Twierdzenia Minkowskiego i Straszewicza, relacja do twierdzenia Kreina–Milmana.
 ### B. Geometria kombinatoryczna i wielościany
 7. Twierdzenia Carathéodory'ego i Radona. Reprezentacje wypukłe, ostrość wymiaru, rozkłady zbiorów punktów.
