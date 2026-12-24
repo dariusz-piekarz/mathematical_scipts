@@ -1,4 +1,4 @@
-\chapter{Minimalne drzewa rozpinające: algorytmy Prima, Kruskala i DSU}
+\chapter{Minimalne drzewa rozpinające: algorytmy Prima, Kruskala, Borůvki i DSU}
 \label{ch:tg-mst}
 
 W rozdziale \ref{ch:tg-bfs-dfs} skonstruowaliśmy drzewa
@@ -23,14 +23,16 @@ Pojęcia drzewa rozpinającego oraz przekroju $\delta_G(S)$
 zostały zdefiniowane w rozdziale \ref{ch:tg-drzewa}.
 Zbiór krawędzi nazywamy \emph{lasem}, jeśli podgraf,
 który wyznacza na zbiorze wszystkich wierzchołków,
-nie zawiera cyklu.
+nie zawiera cyklu. Jeżeli wykonujemy działania zbiorowe
+na drzewach, lasach lub cyklach, utożsamiamy
+je z odpowiednimi zbiorami krawędzi.
 
 \begin{definicja}[Minimalne drzewo i minimalny las rozpinający]
 \label{def:tg-mst}
-Jeżeli $G$ jest niepusty i spójny, \emph{minimalnym drzewem
+Jeżeli $G$ ma niepusty zbiór wierzchołków i jest spójny, \emph{minimalnym drzewem
 rozpinającym} (MST, od \emph{minimum spanning tree})
 nazywamy drzewo rozpinające $T$ o najmniejszej
-możliwej wartości $w(E(T))$.
+możliwej wartości $w(T)$.
 
 Dla dowolnego $G$ \emph{minimalnym lasem rozpinającym}
 (MSF, od \emph{minimum spanning forest}) nazywamy las
@@ -53,9 +55,11 @@ krawędzi.
 Każda składowa skończonego grafu ma drzewo rozpinające,
 a takich drzew jest skończenie wiele.
 Wybierzmy w każdej składowej drzewo o najmniejszej sumie wag.
-Ich suma rozłączna daje MSF. Drzewo na $n_i$ wierzchołkach
+Ich suma rozłączna daje MSF. Jeżeli $n_i$ jest liczbą
+wierzchołków $i$-tej składowej, to drzewo na $n_i$ wierzchołkach
 ma $n_i-1$ krawędzi. Sumując po $c$ składowych,
-otrzymujemy $\sum_i(n_i-1)=n-c$.
+otrzymujemy $\sum_{i=1}^{c}(n_i-1)=n-c$,
+z konwencją pustej sumy dla $c=0$.
 \end{proof}
 
 \begin{uwaga}[Wagi ujemne nie stanowią problemu]
@@ -163,7 +167,7 @@ który w każdej składowej spójnej $G$
 jest drzewem rozpinającym.
 Dla każdej krawędzi $e=\{u,v\}\notin T$
 oznaczmy przez $P_T(u,v)$
-jedyną drogę łączącą jej końce
+zbiór krawędzi jedynej drogi łączącej jej końce
 w odpowiednim drzewie lasu $T$; dla $e=\{u,v\}$
 piszemy również $P_T(e):=P_T(u,v)$.
 Maksimum jest określone, gdyż $u\ne v$.
@@ -265,6 +269,91 @@ Warunek działa również przy
 wagach ujemnych, zerowych
 i powtarzających się.
 \end{uwaga}
+
+\begin{stwierdzenie}[Zapytania o maksymalną wagę na drodze drzewowej]
+\label{prop:gw-mst-path-maximum}
+Niech $T$ będzie lasem rozpinającym każdą składową $G$,
+a wagi $w:E\to\mathbb R$ będą dowolne. Dla dowolnych
+różnych wierzchołków $u,v$ w jednej składowej
+niech $P_T(u,v)$ oznacza zbiór krawędzi ich jedynej drogi w $T$.
+Po przygotowaniu danych w czasie i pamięci
+$O(n(1+\log(n+1)))$ można dla dowolnych
+różnych wierzchołków $u,v$ w jednej składowej
+obliczyć maksimum wagi na drodze $P_T(u,v)$
+w czasie $O(1+\log(n+1))$.
+Zatem można sprawdzić kryterium
+\ref{thm:tg-mst-certificate} dla wszystkich
+krawędzi w czasie $O((n+m)\log(n+1))$
+dla $n\geq1$.
+\end{stwierdzenie}
+\begin{proof}
+Ukorzeniamy każde drzewo lasu $T$.
+Dla $n\geq1$ ustalamy $L=\lfloor\log_2 n\rfloor$.
+Wyznaczamy rodziców i głębokości, a dla
+korzenia $r$ przyjmujemy $p(r)=r$.
+Jak w twierdzeniu \ref{thm:gw-lca-binary-lifting}
+z rozdziału \ref{ch:gw-balanced-search-structures}
+budujemy tablice przodków
+$A_j(v)=p^{2^j}(v)$ dla $0\leq j\leq L$.
+Równocześnie zapisujemy $B_j(v)$ jako
+maksimum wag krawędzi przebytych podczas
+$2^j$ kolejnych przejść do rodzica,
+przy czym po osiągnięciu korzenia
+dalsze fikcyjne przejścia nie dodają
+żadnych krawędzi:
+\[
+B_0(v)=
+\begin{cases}
+w(vp(v)),&v\ne p(v),\\
+-\infty,&v=p(v),
+\end{cases}
+\quad
+B_{j+1}(v)=\max\{B_j(v),B_j(A_j(v))\}
+\quad(0\leq j<L).
+\]
+Rekurencja wynika z rozkładu $2^{j+1}$
+przejść na dwa bloki długości $2^j$,
+zatem indukcyjnie wszystkie zapisy
+są poprawne. Koszt budowy wynosi
+$O(n(L+1))$, ponieważ jedna para
+$(A_j(v),B_j(v))$ wymaga stałej liczby
+operacji i odczytów wcześniej
+obliczonych danych.
+
+Dla zapytania $(u,v)$ w ramach jednej
+składowej obliczamy najniższego
+wspólnego przodka $z$ metodą z
+twierdzenia \ref{thm:gw-lca-binary-lifting}.
+Droga $P_T(u,v)$ jest sumą
+rozłącznych odcinków krawędzi
+od $u$ do $z$ i od $v$ do $z$.
+Dla każdego z tych odcinków
+rozpisujemy liczbę jego krawędzi
+(różnicę głębokości) na potęgi dwójki
+i wykonujemy skoki $A_j$ zgodnie z bitami.
+Maksimum na odcinku jest maksimum
+odpowiednich wartości $B_j$; dla
+pustego odcinka przyjmujemy $-\infty$.
+Skoki nie wychodzą powyżej $z$,
+więc pobrane wartości są dokładnie
+maksimami rozłącznych fragmentów
+rzeczywistej drogi. Maksimum
+dwóch uzyskanych wartości jest
+maksimum na całej drodze.
+Używamy najwyżej $O(L+1)$ skoków
+i porównań. Przy różnych $u,v$
+cała droga jest niepusta,
+więc jej maksimum jest skończone.
+
+Po liniowej kontroli na listach sąsiedztwa
+(z identyfikatorami krawędzi w $E$), że podany $T$
+jest lasem rozpinającym, wykonujemy
+co najwyżej jedno takie zapytanie
+dla każdej krawędzi $e\notin T$.
+Koszt razem z przygotowaniem danych
+wynosi $O((n+m)\log(n+1))$.
+Dla pustego grafu kontrola jest trywialna.
+\end{proof}
 
 \begin{wniosek}[Luka optymalności i odporność jednoznacznego MSF]
 \label{cor:tg-mst-stability-gap}
@@ -425,10 +514,10 @@ $e=\{u,v\}$. Dodajemy $e$ dokładnie wtedy,
 gdy $u$ i $v$ należą do różnych składowych
 lasu $(V,F)$. Krawędzie tworzące cykl pomijamy.
 
-\begin{twierdzenie}[Poprawność Kruskala]
+\begin{twierdzenie}[Poprawność algorytmu Kruskala]
 \label{thm:tg-mst-kruskal}
-Dla każdego skończonego nieskierowanego
-grafu ważonego algorytm Kruskala zwraca MSF,
+Dla każdego skończonego prostego nieskierowanego
+grafu z rzeczywistymi wagami algorytm Kruskala zwraca MSF,
 także jeśli graf jest niespójny albo
 ma ujemne bądź powtarzające się wagi.
 \end{twierdzenie}
@@ -481,7 +570,7 @@ oraz $|T|=n-c=|F|$ wynika $F=T$.
 \section{Struktura DSU: zbiory rozłączne}
 \label{sec:tg-mst-dsu}
 
-W Kruskalu trzeba szybko sprawdzać,
+W algorytmie Kruskala trzeba szybko sprawdzać,
 czy końce krawędzi są już połączone.
 Służy do tego DSU (ang. \emph{disjoint-set union}),
 zwane również strukturą \emph{union--find}.
@@ -587,10 +676,10 @@ analizy amortyzowanej i nie
 jest tu przedstawiany.
 Udowodnione wyżej ograniczenie
 logarytmiczne wystarcza
-do oszacowania Kruskala.
+do oszacowania kosztu algorytmu Kruskala.
 \end{uwaga}
 
-\begin{stwierdzenie}[Złożoność Kruskala z DSU]
+\begin{stwierdzenie}[Złożoność algorytmu Kruskala z DSU]
 \label{prop:tg-mst-kruskal-cost}
 Dla grafu o $n$ wierzchołkach
 i $m$ krawędziach algorytm Kruskala
@@ -647,10 +736,10 @@ od kolejnego nieodwiedzonego
 wierzchołka i powtarzamy
 procedurę, otrzymując MSF.
 
-\begin{twierdzenie}[Poprawność Prima]
+\begin{twierdzenie}[Poprawność algorytmu Prima]
 \label{thm:tg-mst-prim}
 Dla dowolnego skończonego
-nieskierowanego grafu ważonego
+prostego nieskierowanego grafu z rzeczywistymi wagami
 algorytm Prima, uruchomiony
 kolejno na wszystkich
 składowych spójnych,
@@ -663,7 +752,9 @@ utrzymujemy drzewo $F$
 rozpinające zbiór
 już odwiedzonych wierzchołków
 $S$. Dla $S=\{r\}$ jest ono
-puste. Każda wybierana
+puste (w sensie zbioru krawędzi) i z twierdzenia
+\ref{prop:tg-mst-existence} zawiera się w pewnym MSF.
+Każda wybierana
 krawędź łączy $S$ z
 $V\setminus S$, więc
 nie tworzy cyklu.
@@ -696,9 +787,9 @@ do każdej składowej, otrzymujemy MSF; dla grafu
 pustego wynikiem jest pusty las.
 \end{proof}
 
-\begin{stwierdzenie}[Złożoność Prima]
+\begin{stwierdzenie}[Złożoność algorytmu Prima]
 \label{prop:tg-mst-prim-cost}
-Wariant Prima z listami
+Wariant algorytmu Prima z listami
 sąsiedztwa i kopcem
 krawędzi, dopuszczającym
 wpisy nieaktualne,
@@ -731,6 +822,303 @@ potencjalnych korzeniach kosztują $O(n)$ czasu,
 również dla $m=0$. Kopiec zajmuje $O(m)$ pamięci,
 a tablice i wynikowy las $O(n)$.
 \end{proof}
+
+\section{Algorytm Borůvki}
+\label{sec:gw-mst-boruvka}
+
+W algorytmie Kruskala rozpatrujemy krawędzie
+w całym uporządkowanym zbiorze, a w algorytmie
+Prima rozwijamy pojedyncze drzewo.
+Algorytm Borůvki rozpoczyna od wszystkich
+wierzchołków jako oddzielnych składowych
+lasu i w jednej fazie wybiera
+najlżejszą krawędź wychodzącą z każdej
+jeszcze niezamkniętej składowej.
+Przy remisach trzeba rozstrzygać je
+spójnie; niezależne lokalne wybory
+mogłyby utworzyć cykl.
+
+\begin{lemat}[Wspólne rozstrzygnięcie remisów]
+\label{lem:gw-mst-lex}
+Ustalmy porządek liniowy $\prec$ na $E$,
+w którym $w(e)<w(f)$ implikuje $e\prec f$;
+krawędzie o równych wagach
+porządkujemy według ustalonych
+różnych identyfikatorów. Istnieje jeden
+wybrany minimalny las rozpinający $T_\prec$
+taki, że dla każdego zbioru $S\subseteq V$
+z $\delta_G(S)\ne\varnothing$,
+pierwsza względem $\prec$ krawędź
+$\delta_G(S)$ należy do $T_\prec$.
+\end{lemat}
+\begin{proof}
+Każdy MSF ma dokładnie $n-c$ krawędzi,
+gdzie $c$ jest liczbą składowych $G$.
+Ustawmy krawędzie każdego MSF na liście
+rosnącej względem $\prec$ i wybierzmy
+MSF o leksykograficznie najmniejszej
+liście. Istnieje on i jest jedyny,
+bo rodzinę MSF stanowią skończenie
+liczne, różne zbiory o tej samej
+liczności. Oznaczmy go przez $T_\prec$.
+
+Niech $e$ będzie pierwszą krawędzią
+niepustego przekroju $\delta_G(S)$.
+Gdyby $e\notin T_\prec$, to dodanie
+jej do drzewa $T_\prec$ w odpowiedniej
+składowej tworzyłoby cykl zawierający
+inną krawędź $f$ tego samego przekroju.
+Mamy $e\prec f$, a więc $w(e)\leq w(f)$.
+Zastępując $f$ przez $e$,
+otrzymujemy las rozpinający o wadze
+nie większej od wagi $T_\prec$.
+Gdyby była ściśle mniejsza,
+przeczyłoby to minimalności wagi.
+Jeżeli jest równa, nowy las jest
+MSF, ale jego lista krawędzi
+jest leksykograficznie mniejsza:
+pozycja pierwszej różnicy
+odpowiada dodaniu wcześniejszej
+krawędzi $e$ zamiast późniejszej
+$f$. To przeczy wyborowi $T_\prec$.
+Zatem $e\in T_\prec$.
+\end{proof}
+
+\begin{twierdzenie}[Poprawność algorytmu Borůvki]
+\label{thm:gw-mst-boruvka}
+Niech $G=(V,E)$ będzie skończonym
+grafem prostym nieskierowanym
+z rzeczywistymi wagami. W następującej
+procedurze ustalamy jeden wspólny
+porządek $\prec$ z lematu
+\ref{lem:gw-mst-lex}:
+\begin{enumerate}
+\item Zaczynamy od $F=\varnothing$.
+\item W każdej fazie wyznaczamy składowe
+$(V,F)$. Dla każdej składowej o zbiorze
+wierzchołków $S$, z której wychodzi
+krawędź do $V\setminus S$, wybieramy
+pierwszą krawędź tego przekroju
+w porządku $\prec$.
+Wszystkie wybory wykonujemy względem
+tego samego lasu $F$ na początku fazy.
+\item Jeżeli nie wybrano żadnej krawędzi,
+kończymy. W przeciwnym razie do
+$F$ dołączamy zbiór wszystkich wybranych
+krawędzi (każdą co najwyżej raz)
+i przechodzimy do następnej fazy.
+\end{enumerate}
+Procedura zwraca minimalny las
+rozpinający; nie powstaje w niej cykl.
+\end{twierdzenie}
+\begin{proof}
+Niech $T_\prec$ będzie wybranym
+lasem z lematu \ref{lem:gw-mst-lex}.
+Początkowo $F\subseteq T_\prec$.
+Zakładając tę inkluzję na początku
+fazy, zauważamy, że każda wybrana
+krawędź jest pierwszą krawędzią
+pewnego niepustego przekroju
+w porządku $\prec$, a więc należy
+do $T_\prec$. Po dołączeniu całego
+zbioru wybranych krawędzi nadal
+$F\subseteq T_\prec$. W szczególności
+$F$ pozostaje lasem i wybory z
+różnych składowych nie powodują cyklu.
+Gdy jedna krawędź zostanie wskazana
+przez obie sąsiednie składowe,
+dołączamy ją tylko raz, zgodnie
+z operacją sumy zbiorów.
+
+Każda niepusta faza dołącza
+przynajmniej jedną krawędź
+spoza $F$, ponieważ żadna
+krawędź $F$ nie przekracza
+granicy składowej $(V,F)$.
+Procedura kończy się
+po skończonej liczbie kroków,
+gdyż $E$ jest skończony.
+Jeżeli nie ma żadnej krawędzi
+wychodzącej z którejkolwiek
+składowej $(V,F)$, to każda
+składowa $G$ jest zawarta
+w jednej składowej $(V,F)$:
+w przeciwnym razie droga
+łącząca dwie takie części
+zawierałaby krawędź wychodzącą
+z jednej z nich.
+Ponieważ $F\subseteq E$, odwrotne
+zawieranie składowych jest
+automatyczne. Las $F$ rozpina
+więc wszystkie właściwe składowe.
+Z inkluzji $F\subseteq T_\prec$
+i równości liczby krawędzi
+($n-c$) wynika $F=T_\prec$.
+Otrzymujemy MSF.
+\end{proof}
+
+\begin{twierdzenie}[Liczba faz i złożoność algorytmu Borůvki]
+\label{thm:gw-mst-boruvka-cost}
+Dla $n\geq1$ algorytm Borůvki
+wykonuje co najwyżej
+$\lceil\log_2 n\rceil$ niepustych faz
+i jedną końcową kontrolę.
+Przy reprezentacji listowej i
+tablicy aktualnych numerów składowych
+można go wykonać w czasie
+$O((n+m)\log(n+1))$ oraz pamięci
+$O(n+m)$.
+\end{twierdzenie}
+\begin{proof}
+Rozpatrzmy jedną składową spójną
+oryginalnego grafu $G$, która na
+początku fazy zawiera $k\geq2$
+składowych $(V,F)$. Każda z nich
+ma przynajmniej jedną krawędź
+do innej z tych składowych,
+ponieważ oryginalna składowa
+$G$ jest spójna. Po zakończeniu
+wyborów traktujemy stare składowe
+jako wierzchołki pomocniczego
+grafu, a wybrane krawędzie jako
+krawędzie między nimi.
+Każdy z tych $k$ wierzchołków
+jest incydentny przynajmniej
+z jedną wybraną krawędzią.
+Zatem każda składowa
+pomocniczego grafu zawiera
+co najmniej dwa stare
+wierzchołki, a liczba
+nowych składowych $(V,F)$
+wewnątrz tej składowej $G$
+wynosi co najwyżej
+$\lfloor k/2\rfloor$.
+Jeżeli składowa została już
+rozpięta, nie wybiera żadnej
+kolejnej krawędzi.
+Stąd po $\lceil\log_2 n\rceil$
+fazach każda pierwotna
+składowa jest w pełni rozpięta.
+Dla $n=1$ nie ma niepustych
+faz; dla $n=0$ algorytm
+kończy się natychmiast.
+
+Na początku każdej fazy liczymy
+składowe lasu $(V,F)$ przez DFS
+lub BFS (jest lasem i ma co
+najwyżej $n-1$ krawędzi).
+Wyznaczamy tablicę
+$\mathrm{comp}[v]$ z numerem
+składowej każdego wierzchołka,
+w czasie $O(n)$.
+Następnie przeglądamy wszystkie
+$m$ krawędzi: jeżeli
+$\mathrm{comp}[u]\ne\mathrm{comp}[v]$,
+porównujemy ją z dotychczasową
+najlepszą krawędzią obu składowych.
+Każde porównanie wymaga stałej
+liczby operacji (porównanie
+wag, a przy równości identyfikatorów).
+Po przejrzeniu $E$ dołączamy
+wybrane krawędzie do $F$,
+używając tablicy zaznaczeń
+identyfikatorów, by nie
+wstawiać tej samej krawędzi
+dwukrotnie. Lista wybranych
+ma co najwyżej $n$ pozycji.
+Koszt fazy to $O(n+m)$,
+a tablice składowych, najlepszych
+wyborów, listy sąsiedztwa
+i zapis lasu zajmują
+$O(n+m)$ pamięci.
+Mnożąc przez liczbę faz
+i dodając końcowy przegląd,
+otrzymujemy podaną złożoność.
+\end{proof}
+
+\begin{przyklad}[Faza z równymi wagami]
+Niech $G$ będzie trójkątem o wierzchołkach
+$a,b,c$ i trzech krawędziach wagi $1$.
+Ustalmy porządek $ab\prec bc\prec ac$.
+Na początku każda składowa składa się
+z jednego wierzchołka. Składowa $\{a\}$
+wybiera $ab$, składowa $\{b\}$ także
+$ab$, zaś $\{c\}$ wybiera $bc$.
+Dołączamy obie różne krawędzie
+$ab,bc$; jedna faza rozpina graf
+o koszcie $2$.
+Gdyby każda składowa niezależnie
+rozstrzygała remis, mogłyby zostać
+wybrane kolejno $ab,bc,ac$ przez
+$a,b,c$. Jednoczesne dołączenie
+wszystkich trzech utworzyłoby cykl.
+Wspólny porządek z lematu
+\ref{lem:gw-mst-lex} wyklucza
+taką sytuację.
+\end{przyklad}
+
+\begin{przyklad}[Dwie fazy na czterech wierzchołkach]
+Niech graf na $\{a,b,c,d\}$ ma
+krawędzie $ab,cd$ o wagach $1,2$,
+$bc$ o wadze $3$ oraz $ad$ o wadze $5$.
+W pierwszej fazie $a,b$ wybierają
+$ab$, a $c,d$ wybierają $cd$.
+Otrzymujemy dwie składowe
+$\{a,b\}$ i $\{c,d\}$.
+W drugiej fazie obie wybierają
+$bc$ o wadze $3$, ponieważ
+druga krawędź przekroju to
+$ad$ o wadze $5$. Wynikowy
+MST ma koszt $1+2+3=6$.
+\end{przyklad}
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[scale=.85]
+\foreach \offset/\stage in {0/1,5.1/2}{
+  \begin{scope}[xshift=\offset cm]
+    \node[tgVertex] (a) at (0,1.8) {$a$};
+    \node[tgVertex] (b) at (0,0) {$b$};
+    \node[tgVertex] (c) at (2.8,0) {$c$};
+    \node[tgVertex] (d) at (2.8,1.8) {$d$};
+    \draw[blue,very thick] (a)--node[left] {$1$}(b);
+    \draw[blue,very thick] (c)--node[right] {$2$}(d);
+    \draw[gray,dashed] (a)--node[above] {$5$}(d);
+    \ifnum\stage=1
+      \draw[gray,dashed] (b)--node[below] {$3$}(c);
+      \node at (1.4,-.9) {Po fazie 1};
+    \else
+      \draw[blue,very thick] (b)--node[below] {$3$}(c);
+      \node at (1.4,-.9) {Po fazie 2};
+    \fi
+  \end{scope}
+}
+\end{tikzpicture}
+\caption{Algorytm Borůvki: po pierwszej fazie istnieją dwie
+składowe lasu (niebieskie krawędzie); w drugiej fazie
+łączą się przez najlżejszą krawędź przekroju.}
+\label{fig:gw-mst-boruvka-phases}
+\end{figure}
+
+Dla porównania, wszystkie trzy warianty potrzebują
+$O(n+m)$ pamięci. Algorytm Kruskala
+można stosować bez budowania list sąsiedztwa,
+gdy wejściem jest lista krawędzi;
+jego koszt obejmuje sortowanie
+i zapytania do DSU (stwierdzenie
+\ref{prop:tg-mst-kruskal-cost}).
+Algorytm Prima wykorzystuje listy sąsiedztwa
+i kolejkę priorytetową o koszcie łącznym
+$O(n+m\log(m+1))$
+(stwierdzenie \ref{prop:tg-mst-prim-cost}).
+Algorytm Borůvki nie wymaga globalnego sortowania:
+w opisanej implementacji wykonuje co najwyżej
+$\lceil\log_2 n\rceil$ niepustych faz
+dla $n\geq1$. Wybory poszczególnych
+składowych w obrębie jednej fazy można
+wyznaczać niezależnie, lecz następna faza
+zależy od zakończenia poprzedniej.
+
 
 \section{Przykłady, remisy i kontrola wyników}
 \label{sec:tg-mst-examples}
@@ -809,17 +1197,23 @@ rozpinające cały $G$,
 bo $G$ jest niespójny.
 \end{przyklad}
 
-\begin{uwaga}[Dlaczego własność przekroju łączy oba algorytmy]
+\begin{uwaga}[Dlaczego własność przekroju łączy trzy algorytmy]
 Algorytm Kruskala wybiera najlżejszą
 krawędź przekroju jednej
 z aktualnych składowych lasu,
 a algorytm Prima -- najlżejszą krawędź
 przekroju zbioru już
 odwiedzonych wierzchołków.
-Różnią się kolejnością,
+Algorytm Borůvki wybiera jednocześnie
+pierwsze krawędzie przekrojów wszystkich
+aktualnych składowych, z ustalonym
+wspólnym porządkiem remisów.
+Algorytmy różnią się kolejnością,
 lecz podstawą poprawności
-obu metod jest to samo
+wszystkich trzech metod jest to samo
 twierdzenie \ref{thm:tg-mst-cut}.
+Dalsze uogólnienie na systemy niezależności
+wyjaśni algorytm zachłanny również poza grafami.
 W następnym module
 własności przekroju
 pojawią się ponownie
