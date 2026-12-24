@@ -274,3 +274,10 @@ PASS. Rewalidacja pojedynczego odsyłacza GW05 PASS.
 Historyczny globalny workflow 51634042394 na korekcie
 fda2b843 nadal trwa w momencie niniejszego odbioru;
 nie przypisujemy mu PASS. Odbiór całego skryptu oddzielnie.
+
+Uzupełnienie 18:35 CET: historyczny globalny workflow
+51634042394 po naprawie czterech integracyjnych asercji
+zakończony PASS. Scope 159600182490 PASS, structural-audit
+159600697309 PASS (33 kroki), full-book-pdf celowo
+pominięty. Nie jest to produkcyjny odbiór całego 65-rozdziałowego
+skryptu; potwierdza rewalidację historycznych modeli.

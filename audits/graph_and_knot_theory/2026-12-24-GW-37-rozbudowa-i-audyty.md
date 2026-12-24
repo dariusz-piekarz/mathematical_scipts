@@ -171,3 +171,7 @@ Zamieniono je na „dopisujemy na stos” / „dopisania” /
 przykładów. Dokładny lokalny context_scan: 0 finding.
 Dwa kolejne składy tylko GW: 483 strony,
 3427079 bajtów, zero ostrzeżeń. Rewalidacja delty.
+
+Odbiór zdalny b442a5a5a1f990496915aaf42f7c0185c222cf6a: GW37 51635466814 models 159604942322 PASS; canonical 51635466806, notation 51635466576, language 51635466681, scoped routers 2/3 51635467166, 3/3 51635467274 PASS. Po siedmiu korektach leksykalnych delta ponownie przyjęta.
+Dedykowany job wykonał wszystkie trzy rzeczywiste kroki testów.
+Formalne zakończenie GW37.
