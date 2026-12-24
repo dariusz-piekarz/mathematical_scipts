@@ -1,8 +1,9 @@
 \chapter{Przechodzenie po wszystkich krawędziach: teoria Eulera}
 \label{ch:tg-euler}
 
-Pierwsze dwa rozdziały dotyczyły przede wszystkim spójności i istnienia
-dróg. Teraz stawiamy inne pytanie: czy można przejść przez \emph{każdą
+W rozdziałach \ref{ch:tg-podstawy} i \ref{ch:tg-drzewa}
+rozpatrywaliśmy
+spójność i istnienie dróg. Teraz stawiamy inne pytanie: czy można przejść przez \emph{każdą
 krawędź dokładnie raz}? Problem ma historyczne źródło w zagadnieniu
 mostów królewieckich. Prowadzi do kryterium całkowicie wyrażonego
 przez stopnie wierzchołków, a także do konstruktywnego algorytmu.
@@ -287,21 +288,113 @@ Dla multigrafu nieskierowanego orientacja zachowuje odrębne
 identyfikatory krawędzi i przypisuje każdej z nich
 uporządkowaną parę jej końców. Pętla daje łuk od
 wierzchołka do niego samego.
-Stopień wejściowy $d^-(v)$ jest liczbą łuków kończących się
-w $v$, a stopień wyjściowy $d^+(v)$ jest liczbą łuków
-zaczynających się w $v$, z uwzględnieniem krotności.
+Dla $v\in V$ definiujemy stopień wejściowy i wyjściowy przez
+\[
+d^-(v)=|\{a\in A:\partial_+(a)=v\}|,\qquad
+d^+(v)=|\{a\in A:\partial_-(a)=v\}|.
+\]
+Liczymy różne łuki także wtedy, gdy ich początki
+i końce są jednakowe.
 Pętla wnosi po jednym do obu stopni.
 \end{definicja}
 
-Dla multigrafów skierowanych rozważamy spacery zgodne
-z kierunkami łuków. Skierowany szlak Eulera to taki
-spacer, który wykorzystuje każdy łuk dokładnie raz.
-Dla zbioru pustego łuków przyjmujemy tę samą konwencję
-co w przypadku nieskierowanym: szlak długości zero istnieje
-dokładnie wtedy, gdy zbiór wierzchołków jest niepusty. Graf skierowany nazywamy \emph{silnie spójnym}, gdy
-ma niepusty zbiór wierzchołków i każde dwa wierzchołki
-można połączyć skierowanymi drogami w obie strony. Przez spójność \emph{słabą} rozumiemy spójność
-grafu otrzymanego po zapomnieniu kierunków łuków.
+\begin{definicja}[Spacery skierowane i dwa rodzaje spójności]
+\label{def:gw-directed-connectivity}
+Niech $D=(V,A,\partial_-,\partial_+)$ będzie skończonym
+multigrafem skierowanym. Spacerem skierowanym długości
+$k\geq0$ nazywamy ciąg $v_0,a_1,v_1,\ldots,a_k,v_k$,
+gdzie $v_i\in V$, $a_i\in A$, a dla $1\leq i\leq k$
+zachodzi $\partial_-(a_i)=v_{i-1}$ i
+$\partial_+(a_i)=v_i$. Skierowany szlak, odpowiednio
+skierowana droga prosta, to spacer skierowany bez
+powtarzających się łuków, odpowiednio wierzchołków.
+Grafem nieskierowanym otrzymanym przez zapomnienie kierunków
+jest multigraf o zbiorach $V,A$, którego końcami $a\in A$
+są $\partial_-(a),\partial_+(a)$; zachowujemy krotności
+i pętle.
+
+Mówimy, że $D$ jest \emph{słabo spójny}, jeżeli otrzymany
+w ten sposób multigraf nieskierowany jest spójny.
+Graf $D$ jest \emph{silnie spójny}, gdy $V\neq\varnothing$
+i dla każdych $u,v\in V$ istnieje skierowana droga
+prosta od $u$ do $v$. Dla $u=v$ jest to droga długości
+zero. Słabo spójne składowe to składowe spójne grafu
+nieskierowanego otrzymanego przez zapomnienie kierunków,
+wyposażone w pierwotne kierunki łuków.
+\end{definicja}
+
+Usuwanie części spaceru między powtórzeniami wierzchołków
+daje skierowaną drogę prostą o tych samych końcach:
+jeżeli spacer zawiera $v_i=v_j$ dla $i<j$, możemy
+usunąć fragment od $v_i$ do $v_j$, po czym każdy
+pozostały łuk ma nadal właściwy początek i koniec.
+Długość maleje o $j-i$, więc proces się kończy.
+
+Skierowany szlak Eulera jest skierowanym szlakiem
+wykorzystującym każdy łuk dokładnie raz.
+Dla pustego zbioru łuków przyjmujemy tę samą
+konwencję co dla grafów nieskierowanych: szlak
+długości zero istnieje dokładnie wtedy, gdy
+zbiór wierzchołków jest niepusty.
+
+\begin{przyklad}[Słaba a silna spójność]
+Graf skierowany z wierzchołkami $u,v$ i jedynym łukiem
+$u\to v$ jest słabo spójny, ponieważ po zapomnieniu
+kierunku dostajemy jeden odcinek. Nie jest silnie spójny:
+nie istnieje spacer skierowany od $v$ do $u$.
+Po dodaniu przeciwnego łuku $v\to u$ otrzymujemy graf
+silnie spójny. Ten nowy graf nie jest orientacją
+nieskierowanego grafu prostego z jedną krawędzią,
+ponieważ zawiera dwa łuki o przeciwnych kierunkach.
+\end{przyklad}
+
+\begin{lemat}[Bilans łuków na przekroju]
+\label{lem:gw-directed-cut-balance}
+Dla skończonego multigrafu skierowanego $D$ i
+$S\subseteq V$ oznaczmy przez $\delta^+(S)$ zbiór łuków
+o początku w $S$ i końcu w $V\setminus S$, a przez
+$\delta^-(S)$ zbiór łuków o początku w $V\setminus S$
+i końcu w $S$. Wówczas
+\[
+\sum_{v\in S}(d^+(v)-d^-(v))
+=|\delta^+(S)|-|\delta^-(S)|.
+\]
+\end{lemat}
+\begin{proof}
+Łuk o obu końcach w $S$ wnosi do lewej strony
+jedno dodatnie i jedno ujemne wystąpienie, więc daje
+wkład zero. Dotyczy to także pętli. Łuk o obu końcach
+poza $S$ nie występuje w sumie. Łuk wychodzący z $S$
+wnosi $1$, a wchodzący do $S$ wnosi $-1$.
+Sumowanie tych wkładów po wszystkich łukach daje
+prawą stronę, z zachowaniem krotności łuków.
+\end{proof}
+
+\begin{stwierdzenie}[Równowaga stopni a silna spójność]
+\label{prop:gw-balanced-digraph-strong}
+Niech $D$ będzie skończonym multigrafem
+skierowanym o niepustym zbiorze wierzchołków, w którym $d^+(v)=d^-(v)$ dla każdego
+$v\in V$. Wówczas $D$ jest silnie spójny wtedy
+i tylko wtedy, gdy jest słabo spójny.
+\end{stwierdzenie}
+\begin{proof}
+Silna spójność implikuje słabą po zapomnieniu kierunków.
+Załóżmy słabą spójność i wybierzmy $u\in V$.
+Niech $S$ będzie zbiorem wierzchołków osiągalnych
+z $u$ za pomocą spacerów skierowanych, w tym $u$.
+Z definicji nie istnieje łuk z $S$ na zewnątrz $S$,
+gdyż jego dopisanie do spaceru z $u$ dałoby
+osiągalność końca. Lemat \ref{lem:gw-directed-cut-balance}
+i równość stopni wymuszają $|\delta^-(S)|=|\delta^+(S)|=0$.
+Gdyby $S\neq V$, słaba spójność zapewniałaby
+nieskierowaną drogę od $u$ do pewnego wierzchołka
+poza $S$, zatem krawędź przekraczającą ten przekrój.
+Jej pierwotny łuk należałby do $\delta^+(S)\cup\delta^-(S)$,
+co jest niemożliwe. Stąd $S=V$. Ponieważ $u$ było
+dowolne, każde dwa wierzchołki można połączyć
+skierowanym spacerem, a po usunięciu powtórzeń
+skierowaną drogą prostą.
+\end{proof}
 
 \begin{twierdzenie}[Skierowane obiegi Eulera]
 \label{thm:tg-euler-directed-circuit}
@@ -352,13 +445,8 @@ Iteracja kończy się po wykorzystaniu wszystkich łuków.
 W warunku (i) twierdzenia
 \ref{thm:tg-euler-directed-circuit} wystarcza słaba
 spójność nośnika łuków, o ile zachodzi (ii).
-Wówczas nośnik jest automatycznie silnie spójny:
-każde dwa jego różne wierzchołki występują
-na otrzymanym zamkniętym szlaku, więc idąc
-po nim cyklicznie otrzymujemy skierowany spacer
-w każdą stronę. Usuwanie fragmentów między
-powtórzeniami wierzchołków zachowuje kierunki
-pozostałych łuków i prowadzi do skierowanych dróg.
+Wówczas nośnik jest automatycznie silnie spójny
+na mocy stwierdzenia \ref{prop:gw-balanced-digraph-strong}.
 Nie dotyczy to wierzchołków izolowanych.
 Konstrukcję Hierholzera można przeprowadzić
 w czasie $O(|V|+|A|)$, stosując wcześniej opisane
@@ -418,6 +506,27 @@ to $a_*$, prowadzący od $t$ do $s$. Po usunięciu tego
 szlak od $s$ do $t$. Każdy pierwotny łuk występuje w nim
 dokładnie raz, co kończy dowód.
 \end{proof}
+
+\begin{przyklad}[Otwarty szlak z łukami równoległymi i pętlą]
+\label{ex:gw-directed-open-euler}
+Niech $D$ ma trzy wierzchołki $s,u,t$ i pięć łuków
+$a_1:s\to u$, $a_2:s\to u$, $a_3:u\to s$,
+$a_4:u\to u$ oraz $a_5:u\to t$.
+Wierzchołki mają kolejno stopnie
+$(d^+,d^-)=(2,1),(3,3),(0,1)$, a nośnik
+jest słabo spójny. Zatem istnieje skierowany szlak
+Eulera od $s$ do $t$, na przykład
+\[
+(s,a_1,u,a_3,s,a_2,u,a_4,u,a_5,t).
+\]
+Mimo istnienia takiego szlaku $D$ nie jest silnie
+spójny, gdyż z $t$ nie wychodzi żaden łuk. Nie można
+więc w kryterium szlaku o różnych końcach zastąpić
+słabej spójności silną. Łuk dołączany w dowodzie
+twierdzenia \ref{thm:tg-euler-directed-trail},
+prowadzący od $t$ do $s$, daje zamknięty obieg,
+a jego nośnik jest już silnie spójny.
+\end{przyklad}
 
 \begin{stwierdzenie}[Orientacja eulerowska]
 Niech $G$ będzie skończonym nieskierowanym multigrafem.
@@ -542,3 +651,21 @@ silnie spójny graf skierowany.
 \end{tikzpicture}
 \end{center}
 
+
+\begin{przyklad}[Konstrukcja silnej orientacji z drzewa DFS]
+Niech $G$ ma zbiór wierzchołków $\{1,2,3,4\}$ i krawędzie
+$12,23,34,41,13$. Nie ma mostów, ponieważ każda krawędź
+należy do pewnego cyklu prostego: cztery pierwsze
+do cyklu $(1,2,3,4,1)$, a ostatnia do cyklu $(1,2,3,1)$.
+Wybieramy $1$ jako korzeń i przeglądamy sąsiadów
+w porządku rosnącym. DFS odkrywa kolejno $1,2,3,4$,
+zatem jego drzewo ma krawędzie $12,23,34$.
+Orientujemy je od korzenia: $1\to2\to3\to4$.
+Pozostałe krawędzie kierujemy od potomka do przodka:
+$4\to1$ oraz $3\to1$.
+Cykl skierowany $1\to2\to3\to4\to1$ przechodzi
+przez wszystkie wierzchołki. Z każdego z nich można
+dojść nim do każdego innego, więc orientacja jest
+silnie spójna. Dodatkowy łuk $3\to1$ nie niszczy
+tej własności.
+\end{przyklad}
