@@ -1,0 +1,37 @@
+name: Graph and knot theory - GW08 Laplacian and heat
+on:
+  push:
+    branches: [biblioteka-matematyczna-iteracja-6]
+    paths:
+      - 'chapters/pl/graph_and_knot_theory/08-laplasjan-grafu-dyskretna-teoria-hodge-a-i-twierdzenie-kirchho.tex'
+      - 'tools/tests/test_graph_and_knot_gw08.py'
+      - '.github/workflows/graph-and-knot-gw08.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  models:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python3 -m pip install numpy scipy
+      - run: python3 tools/tests/test_graph_and_knot_gw08.py
+      - run: |
+          python3 - <<'PY'
+          import sys
+          sys.path.insert(0,"tools/tests")
+          import test_graph_and_knot_topology_laplacian_planarity as m
+          count=0
+          for n in range(1,6):
+              edges=m.edge_pairs(n)
+              for mask in range(1<<len(edges)):
+                  m.audit_kirchhoff(n,[e for j,e in enumerate(edges) if mask>>j&1])
+                  count+=1
+          print("Kirchhoff/Dirichlet/Thomson",count)
+          for f in (m.audit_rooted_forests,m.audit_rayleigh_equality,m.audit_dirichlet_boundary,m.audit_hodge_spectra):
+              print(f.__name__,f())
+          PY
+      - run: python3 tools/tests/test_graph_and_knot_global.py --strict
