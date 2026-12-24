@@ -33,3 +33,10 @@
 ## Kontrole końcowe
 - Context scan 0; Reader 59 dokumentów, 1460 etykiet, 1218/1218 odsyłaczy, 0 błędów, ostrzeżeń i duplikatów. Strict 59/59, zero błędów strukturalnych i terminologicznych. 127 sześcianów dwupasmowych, 31 Lee, 4 porównania trójpasmowe PASS.
 - Lokalny pełny PDF 677 stron, 4546508 B. Dwa końcowe przebiegi gw61d/e bez ostrzeżeń/overfull/underfull; render stron fizycznych 513–522 obejrzany, poprawny rysunek, wszystkie macierze i granica następnego rozdziału.
+
+## Odbiór formalny 25 XII
+- Commit źródłowy 1f53cac7dca75fe223aed82c48ca2361727e67ff, blob 87a588f8361588468673f58a48f1528499742fc2.
+- GW61 51687430266 models 159777297434, notation/Polish/scope/routery 1/3–3/3 PASS; full GW PDF/renderer 159777994040, structural 159777993991, algorytmy PDF 159777877044 i finite 159777876939 PASS. Manifesty AL/AA/ALG stale (potwierdzono logami), TS manifest PASS.
+- Canonical 51687430035 PASS; Reader 1218/1218, 1460 etykiet, zero błędów.
+- Lokalny PDF 677 stron, 4546508 B bez ostrzeżeń; wizualnie 513–522 PASS; zdalny pełny GW PDF/renderer 159777994040 PASS.
+- Pełne 2M, 2DG-01, E3/R3/S3; 8 dowodów, 7 przykładów, 1 ilustracja, 127 sześcianów, 31 Lee, 4 trójpasmowe PASS.
