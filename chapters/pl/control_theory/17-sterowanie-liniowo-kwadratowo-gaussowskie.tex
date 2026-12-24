@@ -1,0 +1,970 @@
+\chapter{Sterowanie liniowo-kwadratowo-gaussowskie}
+\label{ch:ts17-lqg}
+\index{sterowanie!liniowo-kwadratowo-gaussowskie}
+\index{regulator LQG}
+\index{zasada separacji!probabilistyczna}
+
+\noindent\textbf{Cel rozdziału.}
+Połączymy optymalną regulację liniowo-kwadratową
+z Rozdziałów~\ref{ch:lin24-riccati} i~\ref{ch:lin26-general-riccati}
+oraz filtrację z Rozdziału~\ref{ch:ts16-kalman}.
+W przeciwieństwie do deterministycznej zasady separacji
+udowodnimy tutaj wynik o optymalności w problemie
+z szumem i częściową obserwacją stanu.
+Ważne jest rozróżnienie między skończonym kosztem na
+ograniczonym horyzoncie a średnim kosztem stacjonarnym,
+gdy szum działa w każdym kroku.
+
+\section{Sformułowanie dyskretnego problemu LQG}
+\label{sec:ts17-model}
+
+Rozważmy układ i informację z
+Definicji~\ref{def:ts16-gaussian-model},
+\[
+ x_{k+1}=Ax_k+Bu_k+w_k,\qquad y_k=Cx_k+v_k.
+\]
+Używamy tej samej kolejności pomiaru i sterowania,
+tego samego stanu początkowego
+\(x_0\sim\mathcal N(\overline x_0,P_0^-)\),
+szumów wycentrowanych o kowariancjach \(Q\ge0\), \(R>0\)
+oraz niezależności całej ich rodziny.
+Sterowania \(u_k\in L^2(\Omega;\mathbb R^m)\)
+mają być \(\mathcal Y_k\)-mierzalne.
+Nie zakładamy z góry ich liniowej zależności
+od obserwacji.
+
+Aby odróżnić koszt od kowariancji szumu, oznaczmy
+przez \(Q_c,F\in\mathbb R^{n\times n}\) oraz
+\(R_c\in\mathbb R^{m\times m}\) symetryczne macierze
+\(Q_c\ge0\), \(F\ge0\), \(R_c>0\).
+Dla skończonego horyzontu \(N\ge1\) minimalizujemy
+oczekiwaną wartość kosztu
+\begin{equation}
+ J_{N,F}(u)=\mathbb E\left[
+ \sum_{k=0}^{N-1}(x_k^TQ_cx_k+u_k^TR_cu_k)+x_N^TFx_N
+ \right].
+ \label{eq:ts17-cost}
+\end{equation}
+Jest on skończony dla wszystkich przyjętych sterowań
+przez ich całkowalność z kwadratem i rekurencję stanu.
+
+W problemie bez szumów i z dostępem do całego stanu
+macierze skończonego horyzontu można wyznaczyć
+wstecz przez rekurencję Riccatiego (por.
+Wniosek~\ref{cor:lin24-discrete-terminal}).
+Dla \(k=N-1,\ldots,0\) oznaczmy
+\[
+ \begin{aligned}
+ S_N&=F,\\
+ M_k&=R_c+B^TS_{k+1}B,\\
+ L_k&=M_k^{-1}B^TS_{k+1}A,\\
+ S_k&=Q_c+A^TS_{k+1}A-
+      A^TS_{k+1}B M_k^{-1}B^TS_{k+1}A.
+ \end{aligned}
+\]
+Macierze \(S_k\) są symetryczne i nieujemnie określone,
+a \(M_k\) są dodatnio określone, również gdy \(Q_c\)
+jest tylko nieujemnie określona. Istotnie indukcyjnie
+dla \(S_{k+1}\ge0\) macierz \(M_k>0\), a uzupełnienie
+do kwadratu daje identyczność
+\begin{equation}
+ \begin{aligned}
+ x^TQ_cx+u^TR_cu+(Ax+Bu)^TS_{k+1}(Ax+Bu)
+ &=x^TS_kx+(u+L_kx)^TM_k(u+L_kx).
+ \end{aligned}
+ \label{eq:ts17-square}
+\end{equation}
+Podstawienie \(u=-L_kx\) i nieujemność lewej strony
+dają \(x^TS_kx\ge0\) dla każdego \(x\).
+
+\section{Probabilistyczna zasada separacji}
+\label{sec:ts17-separation}
+
+\begin{twierdzenie}[Identyczność kosztu przy szumie stanu]
+\label{thm:ts17-cost-identity}
+Dla wszystkich dopuszczalnych sterowań zachodzi
+\[
+ \begin{aligned}
+ J_{N,F}(u)=&\ \mathbb E[x_0^TS_0x_0]
+      +\sum_{k=0}^{N-1}\operatorname{tr}(S_{k+1}Q)\\
+ &+\sum_{k=0}^{N-1}
+       \mathbb E[(u_k+L_kx_k)^TM_k(u_k+L_kx_k)] .
+ \end{aligned}
+\]
+\end{twierdzenie}
+\begin{proof}
+Dla każdego \(k\) szum \(w_k\) jest wycentrowany
+i niezależny od \((x_k,u_k)\), ponieważ sterowanie
+jest mierzalne względem \(\mathcal Y_k\), a szum
+stanu działa po tym pomiarze.
+Rozwinięcie kwadratu stanu następnego kroku daje
+\[
+ \begin{aligned}
+ \mathbb E[x_{k+1}^TS_{k+1}x_{k+1}]
+ &=\mathbb E[(Ax_k+Bu_k)^TS_{k+1}(Ax_k+Bu_k)]\\
+ &\qquad+\operatorname{tr}(S_{k+1}Q).
+ \end{aligned}
+\]
+Składnik mieszany znika przez niezależność i
+\(\mathbb E w_k=0\); ostatnia wartość oczekiwana
+jest śladem macierzy iloczynu, ponieważ
+\(\mathbb E[w_k w_k^T]=Q\).
+Podstawiamy do identyczności \eqref{eq:ts17-square}
+i sumujemy po \(k=0,\ldots,N-1\).
+Składniki \(\mathbb E[x_k^TS_kx_k]\) skracają się
+teleskopowo z wyjątkiem stanu początkowego i końcowego.
+Ponieważ \(S_N=F\), otrzymujemy żądany wzór.
+\end{proof}
+
+\begin{twierdzenie}[Skończony LQG i zasada pewności równoważnej]
+\label{thm:ts17-lqg-finite}
+Niech \(\widehat x_k^+=\mathbb E[x_k\mid\mathcal Y_k]\)
+oraz \(P_k^+\) będą estymatą i kowariancją obliczonymi
+przez dyskretny filtr Kalmana
+(Twierdzenie~\ref{thm:ts16-filter}).
+Optymalna reguła sterowania ma postać
+\[
+ u_k^*=-L_k\widehat x_k^+,\qquad 0\le k<N.
+\]
+Oczekiwany koszt optymalny wynosi
+\[
+ \begin{aligned}
+ J_{N,F}^*={}&
+ \overline x_0^TS_0\overline x_0+
+ \operatorname{tr}(S_0P_0^-)
+ +\sum_{k=0}^{N-1}\operatorname{tr}(S_{k+1}Q)\\
+ &+\sum_{k=0}^{N-1}
+       \operatorname{tr}(L_k^TM_kL_kP_k^+).
+ \end{aligned}
+\]
+Każde sterowanie osiągające tę wartość spełnia
+\(u_k=-L_k\widehat x_k^+\) prawie na pewno
+w każdym kroku na swojej realizowanej trajektorii.
+\end{twierdzenie}
+\begin{proof}
+Z Twierdzenia~\ref{thm:ts16-filter} wynika, że
+\(x_k=\widehat x_k^++e_k^+\), gdzie
+\(\mathbb E[e_k^+\mid\mathcal Y_k]=0\) oraz
+\(\mathbb E[e_k^+(e_k^+)^T]=P_k^+\).
+Ponieważ \(u_k\) i \(\widehat x_k^+\) są
+\(\mathcal Y_k\)-mierzalne, mieszany składnik
+kwadratu z Twierdzenia~\ref{thm:ts17-cost-identity}
+ma średnią zero:
+\[
+ \mathbb E[(u_k+L_k\widehat x_k^+)^TM_kL_ke_k^+]
+ =0 .
+\]
+Można to uzyskać przez własność warunkowej wartości
+oczekiwanej dla mierzalnych czynników, korzystając
+z całkowalności z nierówności Cauchy'ego--Schwarza.
+Zatem
+\[
+ \begin{aligned}
+ &\mathbb E[(u_k+L_kx_k)^TM_k(u_k+L_kx_k)]\\
+ &\quad=\mathbb E[(u_k+L_k\widehat x_k^+)^TM_k
+                    (u_k+L_k\widehat x_k^+)]\\
+ &\qquad\quad+\operatorname{tr}(L_k^TM_kL_kP_k^+).
+ \end{aligned}
+\]
+Istotą zasady separacji jest fakt, że kowariancje
+\(P_k^+\) wyznacza deterministyczna rekurencja
+filtru Kalmana, niezależna od wybranej dopuszczalnej
+reguły sterowania. Zatem wszystkie składniki kosztu
+poza kwadratami estymowanego stanu są takie same
+dla każdej dopuszczalnej polityki.
+Macierze \(M_k>0\), więc te kwadraty są nieujemne
+i znikają dokładnie dla \(u_k=-L_k\widehat x_k^+\)
+prawie na pewno. Taka reguła jest dopuszczalna:
+filtr korzysta z informacji \(\mathcal Y_k\),
+a wszystkie zmienne są całkowalne z kwadratem,
+co wynika indukcyjnie z liniowych rekurencji
+od stanu początkowego i szumów.
+Zatem minimum jest osiągane równocześnie we wszystkich
+krokach przez podaną regułę. Ostatni wzór na koszt
+wynika z
+\(\mathbb E[x_0^TS_0x_0]=\overline x_0^TS_0\overline x_0+
+\operatorname{tr}(S_0P_0^-)\).
+\end{proof}
+
+Zasada pewności równoważnej polega na podstawieniu
+warunkowej estymaty stanu do tej samej reguły
+liniowo-kwadratowej, którą otrzymalibyśmy przy
+dokładnej znajomości stanu.
+Nie wynika stąd, że koszt jest taki sam jak przy
+pełnej informacji: ostatnia suma w
+Twierdzeniu~\ref{thm:ts17-lqg-finite} wyraża koszt
+niedoskonałej estymacji.
+
+Na Rysunku~\ref{fig:ts17-lqg-scheme} przedstawiono
+kolejność przekazywania informacji w jednym kroku
+dyskretnego regulatora.
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[>=Latex,node distance=12mm,
+ box/.style={draw,rounded corners=2pt,align=center,
+ minimum height=13mm,minimum width=29mm,font=\small}]
+ \node[box,fill=blue!8] (plant) {Obiekt\\$x_k\mapsto x_{k+1}$};
+ \node[box,fill=teal!8,right=of plant] (filter)
+ {Filtr Kalmana\\$\widehat x_k^+$};
+ \node[box,fill=orange!12,right=of filter] (control)
+ {Regulator\\$-L_k\widehat x_k^+$};
+ \draw[->,thick] (plant)--node[above,inner sep=2pt] {$y_k$} (filter);
+ \draw[->,thick] (filter)--node[above,inner sep=2pt] {$\widehat x_k^+$} (control);
+ \draw[->,thick] (control.south)--++(0,-.8) -| node[pos=.25,below] {$u_k$} (plant.south);
+ \draw[->] ($(filter.south)+(0,-.8)$)--(filter.south)
+   node[midway,right,font=\scriptsize] {do predykcji};
+ \fill ($(filter.south)+(0,-.8)$) circle[radius=1.5pt];
+ \draw[->] ($(plant.north)+(-.45,.65)$)--($(plant.north)+(-.45,0)$)
+ node[pos=0,above] {$w_k$};
+ \draw[->] ($(plant.north)+(.45,.65)$)--($(plant.north)+(.45,0)$)
+ node[pos=0,above] {$v_k$};
+ \node[font=\scriptsize,align=center] at ($(filter.north)+(0,.6)$)
+ {$P_k^-,P_k^+$ z filtru};
+ \node[font=\scriptsize,align=center] at ($(control.north)+(0,.6)$)
+ {$L_k$ z równania Riccatiego};
+\end{tikzpicture}
+\caption{Regulator LQG: pomiar \(y_k\) jest wykonywany
+przed wyznaczeniem \(u_k\). Obiekt wykorzystuje to
+sterowanie dopiero w przejściu do \(x_{k+1}\), a filtr
+w predykcji do kroku \(k+1\).}
+\label{fig:ts17-lqg-scheme}
+\end{figure}
+
+\begin{przyklad}[Jedno sterowanie po zaszumionym pomiarze]
+\label{prz:ts17-one-step}
+Dla \(A=B=C=1\), \(\overline x_0=0\),
+\(P_0^-=1\), \(Q=R=1\), \(N=1\), \(Q_c=0\),
+\(R_c=F=1\), minimalizujemy
+\(\mathbb E[u_0^2+x_1^2]\).
+Filtr daje \(K_0=1/2\), \(\widehat x_0^+=y_0/2\)
+oraz \(P_0^+=1/2\).
+Z kolei \(S_1=1\), \(M_0=2\), \(L_0=1/2\),
+\(S_0=1/2\).
+Reguła optymalna to \(u_0=-y_0/4\), a koszt wynosi
+\[
+ J^*=\tfrac12+1+
+       \left(\tfrac12\right)^2\cdot2\cdot\tfrac12
+     =\tfrac74 .
+\]
+Niezależna kontrola: \(u_0=-(x_0+v_0)/4\),
+\(x_1=3x_0/4-v_0/4+w_0\), zatem ze średnich
+i niezależności
+\(\mathbb E u_0^2=1/8\) i
+\(\mathbb E x_1^2=9/16+1/16+1=13/8\).
+Łącznie koszt jest równy \(7/4\).
+\end{przyklad}
+
+\section{Stacjonarny regulator LQG i stabilność}
+\label{sec:ts17-stationary}
+
+Załóżmy, że para \((A,B)\) jest stabilizowalna,
+\((Q_c^{1/2},A)\) jest wykrywalna,
+\((C,A)\) jest wykrywalna i \((A,Q^{1/2})\)
+jest stabilizowalna, wszystkie w czasie dyskretnym.
+Wówczas Twierdzenie~\ref{thm:lin26-dare}
+oraz Twierdzenie~\ref{thm:ts16-steady}
+zapewniają stacjonarne macierze sterowania
+\(S=S^T\ge0\) i predykcji \(P=P^T\ge0\).
+Niech
+\[
+ M=R_c+B^TSB,\quad L=M^{-1}B^TSA,\qquad
+ K=PC^T(CPC^T+R)^{-1}.
+\]
+Macierze \(A-BL\) oraz \(A(I_n-KC)\)
+są macierzami Schura.
+Stacjonarny regulator z filtrem o stałym wzmocnieniu
+realizujemy przez równania
+\[
+ \begin{aligned}
+ \widehat x_k^+&=\widehat x_k^-+K(y_k-C\widehat x_k^-),\\
+ u_k&=-L\widehat x_k^+,\\
+ \widehat x_{k+1}^-&=A\widehat x_k^++Bu_k ,
+ \end{aligned}
+\]
+z \(\widehat x_0^-=\overline x_0\).
+Jeżeli początkowa kowariancja jest równa \(P\),
+to estymator jest dokładnie filtrem Kalmana
+w każdym kroku. Dla innej kowariancji jest to
+estymator o stacjonarnym wzmocnieniu, a niekoniecznie
+dokładna warunkowa wartość oczekiwana na początku
+przebiegu.
+
+\begin{twierdzenie}[Separacja widmowa stacjonarnego LQG]
+\label{thm:ts17-stability}
+Dla powyższego regulatora niech
+\(e_k^-=x_k-\widehat x_k^-\) i
+\(Z_k=(x_k^T,(e_k^-)^T)^T\in\mathbb R^{2n}\).
+Układ zamknięty jest dany przez
+\[
+ Z_{k+1}=\mathcal A Z_k+N_w w_k+N_v v_k,
+\]
+gdzie
+\[
+ \mathcal A=\begin{pmatrix}
+ A-BL&BL(I_n-KC)\\
+ 0&A(I_n-KC)
+ \end{pmatrix},\quad
+ N_w=\begin{pmatrix}I_n\\I_n\end{pmatrix},\quad
+ N_v=\begin{pmatrix}-BLK\\-AK\end{pmatrix}.
+\]
+Macierz \(\mathcal A\) jest Schura.
+W przypadku opisanych niezależnych, wycentrowanych
+szumów, średnia stanu rozszerzonego dąży do zera,
+a jego kowariancja dąży do jedynego nieujemnie
+określonego rozwiązania dyskretnego równania Lapunowa
+\[
+ \Sigma=\mathcal A\Sigma\mathcal A^T+
+ N_wQN_w^T+N_vRN_v^T .
+\]
+Dolny prawy blok \(\Sigma\) jest równy \(P\).
+\end{twierdzenie}
+\begin{proof}
+Błąd po korekcji spełnia
+\(e_k^+=(I_n-KC)e_k^- -Kv_k\).
+Ponieważ \(u_k=-L(x_k-e_k^+)\),
+równanie stanu zamkniętego daje
+\[
+ x_{k+1}=(A-BL)x_k+BL(I_n-KC)e_k^-
+         -BLKv_k+w_k .
+\]
+Równanie błędu predykcji to
+\[
+ e_{k+1}^-=Ae_k^++w_k=A(I_n-KC)e_k^- -AKv_k+w_k.
+\]
+Połączenie dwóch równań daje macierze z tezy.
+Macierz \(\mathcal A\) jest blokowo górnotrójkątna,
+więc jej wielomian charakterystyczny jest iloczynem
+wielomianów charakterystycznych obu bloków diagonalnych.
+Oba bloki są macierzami Schura z twierdzeń o
+stacjonarnych równaniach Riccatiego.
+Przejście od współrzędnych \((x_k,\widehat x_k^-)\)
+do \((x_k,e_k^-)\) jest odwracalne, co dowodzi
+stabilności wewnętrznej realizacji jednorodnej.
+
+W chwili \(k\) wektor \(Z_k\) jest funkcją
+stanu początkowego i szumów sprzed kroku \(k\);
+w szczególności nie zależy od nowych \(w_k,v_k\),
+które są od niego niezależne.
+Średnie spełniają zatem
+\(\mathbb E Z_{k+1}=\mathcal A\mathbb E Z_k\), a
+kowariancje spełniają liniową rekurencję
+\[
+ \Sigma_{k+1}=\mathcal A\Sigma_k\mathcal A^T+\Omega,
+ \qquad \Omega=N_wQN_w^T+N_vRN_v^T\ge0 .
+\]
+Pisząc
+\[
+ \Sigma_k=\mathcal A^k\Sigma_0(\mathcal A^T)^k+
+ \sum_{j=0}^{k-1}\mathcal A^j\Omega(\mathcal A^T)^j,
+\]
+widzimy, że pierwszy składnik zanika, a szereg
+zbiega bezwzględnie w normie z uwagi na stabilność
+spektralną \(\mathcal A\).
+Jego granica jest nieujemnie określona i spełnia
+podane równanie Lapunowa. Jednoznaczność wynika
+z Twierdzenia~\ref{thm:lin23-lyapunov} lub z
+faktu, że różnica dwóch rozwiązań
+\(H=\mathcal A H\mathcal A^T\) jest równa
+\(\mathcal A^k H(\mathcal A^T)^k\to0\).
+Średnia zanika z tego samego powodu.
+Dolny prawy blok granicznej kowariancji jest
+jedynym rozwiązaniem równania kowariancji błędu
+predykcji przy stałym wzmocnieniu:
+\[
+ P'=A(I_n-KC)P'(I_n-KC)^TA^T+Q+AKRK^TA^T .
+\]
+Macierz \(P\) spełnia to równanie na mocy
+postaci Josepha i stacjonarnego równania Riccatiego;
+blok \(A(I_n-KC)\) jest Schura, więc rozwiązanie
+jest jednoznaczne. Stąd \(P'=P\).
+\end{proof}
+
+Stabilność w obecności szumu nie oznacza,
+że stan dąży prawie na pewno albo w średniej
+kwadratowej do zera. Twierdzenie daje stabilność
+jednorodnej dynamiki, ograniczoność drugich
+momentów i zbieżność kowariancji. Jeśli
+\(\Omega\ne0\), graniczna kowariancja jest na ogół
+niezerowa, niezależnie od początkowego stanu.
+
+\section{Średni koszt stacjonarny}
+\label{sec:ts17-average}
+
+W modelu z ciągle działającym szumem suma
+oczekiwanych kosztów etapowych na nieskończonym
+horyzoncie może być nieskończona dla każdego
+sterowania. Dla takiego problemu rozważamy średni
+koszt na krok
+\[
+ \overline J(u)=\limsup_{N\to\infty}
+ \frac1N\mathbb E\sum_{k=0}^{N-1}
+ (x_k^TQ_cx_k+u_k^TR_cu_k).
+\]
+Nie dodajemy do tej definicji kosztu końcowego.
+Niech \(P^+=P-PC^T(CPC^T+R)^{-1}CP\) będzie
+stacjonarną kowariancją po korekcji.
+
+\begin{twierdzenie}[Optymalność średniego kosztu regulatora LQG]
+\label{thm:ts17-average}
+Przy założeniach Twierdzenia~\ref{thm:ts17-stability}
+stacjonarny regulator LQG osiąga średni koszt
+\[
+ \overline J_*=
+ \operatorname{tr}(SQ)+\operatorname{tr}(L^TMLP^+).
+\]
+Jest optymalny w klasie dopuszczalnych sterowań
+spełniających
+\[
+ \lim_{N\to\infty}\frac1N\mathbb E[x_N^TSx_N]=0.
+\]
+Jeżeli ponadto \(Q_c>0\), regulator jest optymalny
+względem wszystkich dopuszczalnych dyskretnych polityk
+całkowalnych z kwadratem w każdej chwili, bez
+powyższego dodatkowego warunku.
+\end{twierdzenie}
+\begin{proof}
+Dla dowolnego dopuszczalnego sterowania zastosujmy
+Twierdzenie~\ref{thm:ts17-cost-identity} z tym samym
+\(S\) w każdym kroku (stacjonarne równanie Riccatiego)
+i kosztem końcowym \(F=S\). Po odjęciu kosztu
+końcowego dostajemy dla sumy kosztów etapowych
+\(J_N\):
+\[
+ J_N(u)=\mathbb E[x_0^TSx_0]-\mathbb E[x_N^TSx_N]
+       +N\operatorname{tr}(SQ)
+       +\sum_{k=0}^{N-1}\mathbb E[(u_k+Lx_k)^TM(u_k+Lx_k)].
+\]
+Dla tego dowolnego sterowania korzystamy z dokładnego
+filtru Kalmana, o rekurencji niezależnej od polityki.
+Jak w Twierdzeniu~\ref{thm:ts17-lqg-finite},
+\[
+ \mathbb E[(u_k+Lx_k)^TM(u_k+Lx_k)]
+ \ge \operatorname{tr}(L^TMLP_k^+).
+\]
+Z Twierdzenia~\ref{thm:ts16-steady} mamy
+\(P_k^-\to P\), a ciągłość korekcji przy \(R>0\)
+daje \(P_k^+\to P^+\).
+Średnie arytmetyczne śladów zbiegają do
+\(\operatorname{tr}(L^TMLP^+)\).
+Po podzieleniu identyczności przez \(N\)
+i użyciu warunku na koszt końcowy otrzymujemy
+dolne ograniczenie \(\overline J(u)\ge\overline J_*\).
+
+Dla stacjonarnego regulatora z
+Twierdzenia~\ref{thm:ts17-stability} drugie momenty stanu
+są ograniczone, a zatem spełnia on warunek na koszt
+końcowy. Ponadto \(u_k+Lx_k=Le_k^+\).
+Graniczna kowariancja \(e_k^-\) jest równa \(P\),
+a jego średnia dąży do zera. Z równania korekcji
+\(e_k^+=(I_n-KC)e_k^- -Kv_k\), przez niezależność
+szumu pomiaru, kowariancja \(e_k^+\) dąży do
+\((I_n-KC)P(I_n-KC)^T+KRK^T=P^+\), a średnia
+również zanika. Stąd
+\[
+ \mathbb E[(u_k+Lx_k)^TM(u_k+Lx_k)]
+ \longrightarrow\operatorname{tr}(L^TMLP^+).
+\]
+Dzieląc identyczność kosztu przez \(N\) i przechodząc
+do granicy średnich arytmetycznych, otrzymujemy
+równość z podaną wartością.
+
+Pozostaje przypadek \(Q_c>0\) bez dodatkowego warunku.
+Jeżeli pewne sterowanie ma nieskończony średni
+koszt, nierówność jest trywialna. Jeżeli średni koszt
+jest skończony, z \(Q_c\ge c I_n\) dla pewnego \(c>0\)
+wnioskujemy, że
+\[
+ \limsup_{N\to\infty}\frac1N
+       \sum_{k=0}^{N-1}\mathbb E\|x_k\|^2<\infty .
+\]
+Musi więc istnieć ciąg \(N_j\to\infty\) taki, że
+\(\mathbb E\|x_{N_j}\|^2/N_j\to0\).
+W przeciwnym razie dolna granica tych ilorazów
+byłaby dodatnia, a sumowanie nierówności
+\(\mathbb E\|x_k\|^2\ge\varepsilon k\) od pewnego
+indeksu dawałoby nieograniczoną średnią.
+Dla tego podciągu
+\(\mathbb E[x_{N_j}^TSx_{N_j}]/N_j\to0\).
+Stosujemy wcześniej otrzymaną dolną nierówność
+wzdłuż \(N_j\); granica górna po wszystkich horyzontach
+jest przynajmniej równa \(\overline J_*\).
+Stacjonarny regulator tę wartość osiąga.
+\end{proof}
+
+\begin{przyklad}[Dokładna średnia kosztu skalarnego LQG]
+\label{prz:ts17-average}
+Niech \(A=B=C=1\), \(Q=R=Q_c=R_c=1\).
+Oba stacjonarne rozwiązania (sterowania i predykcji)
+są równe \(\phi=(1+\sqrt5)/2\), ponieważ
+spełniają to samo równanie \(\phi^2=\phi+1\).
+Wzmocnienia to
+\[
+ L=K=\frac\phi{1+\phi}=\phi-1,
+ \qquad M=1+\phi=\phi^2,\qquad P^+=\phi-1.
+\]
+Mamy \(L^2M=1\). Średni koszt optymalny wynosi więc
+\[
+ \overline J_*=\phi+\phi-1=\sqrt5 .
+\]
+W szczególności suma kosztów na nieskończonym
+horyzoncie dla optymalnego sterowania nie jest
+skończona. Odpowiednią skończoną wielkością jest
+średni koszt na krok.
+\end{przyklad}
+
+\section{Ciągły problem LQG}
+\label{sec:ts17-continuous}
+
+Rozważmy ciągły model z
+Rozdziału~\ref{ch:ts16-kalman},
+\[
+ \begin{aligned}
+ \mathrm dx_t&=(Ax_t+Bu_t)\,\mathrm dt+G\,\mathrm dW_t,\\
+ \mathrm dY_t&=Cx_t\,\mathrm dt+R^{1/2}\,\mathrm dV_t,
+ \qquad Y_0=0,
+ \end{aligned}
+\]
+z \(Q=GG^T\ge0\), \(R>0\), niezależnymi wektorowymi
+procesami Wienera, gaussowskim niezależnym stanem
+początkowym o średniej \(\overline x_0\) i kowariancji
+\(P_0\ge0\). Na skończonym horyzoncie \([0,T]\)
+dopuszczamy losowe sterowanie progresywnie mierzalne
+względem informacji z obserwacji, spełniające
+\[
+ \mathbb E\int_{[0,T]}\|u_t\|^2\,\mathrm d\lambda_1(t)<\infty.
+\]
+Poniżej precyzujemy warunek informacyjny zapewniający,
+że znane sterowanie nie wprowadza dodatkowej informacji
+o szumie i stanie. Jest on istotny dla ciągłego
+sprzężenia zwrotnego.
+
+Niech \((x_t^0,Y_t^0)\) oznacza procesy z tym samym
+stanem początkowym i szumami, lecz z zerowym wejściem.
+Dla danego sterowania definiujemy jego znaną składową
+\[
+ z_t=\int_{[0,t]} e^{(t-s)A}Bu_s\,\mathrm d\lambda_1(s).
+\]
+Całka jest zwykłą całką Lebesgue'a po czasie,
+ścieżkowo dobrze określoną prawie na pewno
+dzięki całkowalności z kwadratem.
+Z liniowości równań wynika
+\[
+ x_t=x_t^0+z_t,\qquad
+ Y_t=Y_t^0+\int_{[0,t]}Cz_s\,\mathrm d\lambda_1(s).
+\]
+Oznaczmy przez \(\mathcal Y_t^0\) i \(\mathcal Y_t\)
+uzupełnione \(\sigma\)-ciała generowane odpowiednio
+przez \(Y^0_s\) i \(Y_s\) dla \(0\le s\le t\).
+Przyjmujemy, że dla dopuszczalnych realizacji
+sterowania mamy
+\begin{equation}
+ \mathcal Y_t^0=\mathcal Y_t\qquad(0\le t\le T).
+ \label{eq:ts17-info}
+\end{equation}
+Oznacza to, że informacja jest dokładnie informacją
+obserwacji po odjęciu znanego wpływu sterowania.
+Jeżeli sterowanie jest progresywnie mierzalne
+względem \(\mathcal Y_t\), to automatycznie
+\(\mathcal Y_t^0\subseteq\mathcal Y_t\).
+Odwrotna inkluzja ma miejsce, gdy sterowanie jest
+także progresywnie mierzalne względem
+\(\mathcal Y_t^0\), ponieważ z tej informacji można
+odtworzyć znany składnik \(z_s\) i wyjście \(Y_s\).
+Warunek ten eliminuje niejednoznaczne, źle określone
+sprzężenia informacyjne. Pokażemy, że skonstruowany
+poniżej optymalny regulator go spełnia.
+
+\begin{lemat}[Znane sterowanie nie zmienia kowariancji estymacji]
+\label{lem:ts17-cont-info}
+Przy powyższym warunku informacyjnym
+\[
+ \widehat x_t=\mathbb E[x_t\mid\mathcal Y_t]
+ =\widehat x_t^0+z_t,qquad
+ \widehat x_t^0=\mathbb E[x_t^0\mid\mathcal Y_t^0].
+\]
+Błąd \(x_t-\widehat x_t\) jest niezależny od informacji
+\(\mathcal Y_t\) i ma kowariancję \(P_t\) z ciągłego
+równania Riccatiego filtru
+(Twierdzenie~\ref{thm:ts16-cont-cov}).
+Estymator spełnia
+\[
+ \mathrm d\widehat x_t=(A\widehat x_t+Bu_t)\,\mathrm dt+
+ K_t(\mathrm dY_t-C\widehat x_t\,\mathrm dt),
+ \qquad K_t=P_tC^TR^{-1}.
+\]
+\end{lemat}
+\begin{proof}
+Równość sigma-ciał i mierzalność znanego \(z_t\)
+dają pierwszą identyczność przez liniowość
+warunkowej wartości oczekiwanej.
+Błąd jest dokładnie \(x_t^0-\widehat x_t^0\);
+z Twierdzenia~\ref{thm:ts16-kalman-bucy} dla
+deterministycznego zerowego wejścia jest niezależny
+od \(\mathcal Y_t^0=\mathcal Y_t\) i ma kowariancję
+\(P_t\).
+Odwzorowanie \(t\mapsto z_t\) jest absolutnie ciągłe
+i spełnia równanie \(\mathrm dz_t=(Az_t+Bu_t)\,\mathrm dt\)
+prawie wszędzie. Dodajemy to równanie do równania
+filtru dla \(\widehat x_t^0\) i korzystamy z
+\(\mathrm dY_t^0=\mathrm dY_t-Cz_t\,\mathrm dt\).
+\end{proof}
+
+Niech \(Q_c,F\ge0\) i \(R_c>0\) będą macierzami
+kosztu o rozmiarach jak w problemie dyskretnym.
+Minimalizujemy
+\[
+ J_{T,F}(u)=\mathbb E\left[x_T^TFx_T+
+     \int_{[0,T]}(x_t^TQ_cx_t+u_t^TR_cu_t)
+           \,\mathrm d\lambda_1(t)\right].
+\]
+Niech \(S(t)\) będzie rozwiązaniem wstecznego
+równania Riccatiego
+\[
+ -\dot S(t)=A^TS(t)+S(t)A-
+ S(t)BR_c^{-1}B^TS(t)+Q_c,\qquad S(T)=F,
+\]
+i \(L(t)=R_c^{-1}B^TS(t)\).
+Istnienie, jednoznaczność i nieujemna określoność
+wynikają także dla \(Q_c\ge0\) z
+Twierdzenia~\ref{thm:ts16-cont-cov}, zastosowanego
+po odwróceniu czasu do macierzy \(A^T\),
+\(C=B^T\), \(R=R_c\), \(Q=Q_c\)
+i kowariancji początkowej \(F\).
+Jest to ta sama algebraiczna konstrukcja co
+we Wniosku~\ref{cor:lin24-cont-terminal}.
+
+\begin{twierdzenie}[Ciągłe LQG i optymalne sprzężenie od estymaty]
+\label{thm:ts17-cont-finite}
+W opisanej klasie dopuszczalnych sterowań
+optymalną regułą jest
+\(
+ u_t^*=-L(t)\widehat x_t
+\).
+Oczekiwany koszt optymalny jest równy
+\[
+ \begin{aligned}
+ J_{T,F}^*={}&
+ \overline x_0^TS(0)\overline x_0+
+ \operatorname{tr}(S(0)P_0)
+ +\int_0^T\operatorname{tr}(S(t)Q)\,\mathrm dt\\
+ &+\int_0^T
+       \operatorname{tr}(L(t)^TR_cL(t)P_t)\,\mathrm dt .
+ \end{aligned}
+\]
+Każde sterowanie optymalne spełnia tę samą
+regułę prawie wszędzie względem miary
+\(\lambda_1\otimes\mathbb P\) na \([0,T]\times\Omega\),
+z odpowiednią estymatą na swojej trajektorii.
+\end{twierdzenie}
+\begin{proof}
+Z macierzowego wzoru zmienności stałych dla części
+deterministycznej i stochastycznej wynika, że
+\(\mathbb E\int_{[0,T]}\|x_t\|^2\,\mathrm d\lambda_1(t)<\infty\)
+i \(\mathbb E\|x_T\|^2<\infty\).
+Istotnie jądro \(e^{(t-s)A}\) jest ograniczone
+dla \(0\le s\le t\le T\); dla części z \(u\)
+stosujemy nierówność Cauchy'ego--Schwarza względem
+czasu, a dla szumu izometrię Wienera.
+Macierz \(S(t)\) jest ograniczona na zwartym
+przedziale. Wielowymiarowy wzór Itô
+(\atlasref{P3-03::th:ito-multi}{wielowymiarowy wzór Itô}, P3-03)
+zastosowany do funkcji
+\(x^TS(t)x\) daje
+\[
+ \begin{aligned}
+ \mathrm d(x_t^TS(t)x_t)={}&
+ \bigl(x_t^T(\dot S+A^TS+SA)x_t
+       +2x_t^TSBu_t+\operatorname{tr}(SQ)\bigr)\,\mathrm dt\\
+ &+2x_t^TS(t)G\,\mathrm dW_t .
+ \end{aligned}
+\]
+Całka stochastyczna po \([0,T]\) ma średnią 0,
+ponieważ podcałkowy wiersz jest adaptowany
+i całkowalny z kwadratem (z poprzedniego oszacowania).
+Dodając koszt etapowy i podstawiając równanie
+Riccatiego, dostajemy identyczność
+\[
+ \begin{aligned}
+ J_{T,F}(u)={}&
+ \mathbb E[x_0^TS(0)x_0]
+ +\int_0^T\operatorname{tr}(S(t)Q)\,\mathrm dt\\
+ &+\mathbb E\int_{[0,T]}
+ (u_t+L(t)x_t)^TR_c(u_t+L(t)x_t)\,\mathrm d\lambda_1(t).
+ \end{aligned}
+\]
+Rozwinięcie kwadratu z \(x_t=\widehat x_t+e_t\)
+i Lemat~\ref{lem:ts17-cont-info} pokazują, że
+\[
+ \begin{aligned}
+ &\mathbb E[(u_t+L(t)x_t)^TR_c(u_t+L(t)x_t)]\\
+ &\qquad=\mathbb E[(u_t+L(t)\widehat x_t)^TR_c
+                         (u_t+L(t)\widehat x_t)]\\
+ &\hspace{35mm}+\operatorname{tr}(L(t)^TR_cL(t)P_t).
+ \end{aligned}
+\]
+Składnik mieszany znika przez warunkowe centrowanie
+błędu; wszystkie składniki są całkowalne
+na skończonym przedziale dzięki powyższym
+ograniczeniom i ograniczoności macierzy.
+Stosujemy Fubiniego, a dla nieujemnych kwadratów
+również twierdzenie Tonellego.
+Macierze \(P_t\) nie zależą od dopuszczalnego
+sterowania, więc minimalizacja sprowadza się
+do wyzerowania nieujemnego kwadratu estymowanego
+stanu dla prawie wszystkich \((t,\omega)\).
+
+Sprawdzimy dopuszczalność konstrukcji.
+Z liniowego ciągłego filtru dla \(\widehat x_t^0\)
+oraz równania
+\[
+ \dot z_t=(A-BL(t))z_t-BL(t)\widehat x_t^0,
+ \qquad z_0=0,
+\]
+otrzymujemy ciągły proces \(z_t\) adaptowany
+do \(\mathcal Y_t^0\). Określmy
+\(u_t^*=-L(t)(\widehat x_t^0+z_t)\).
+Jego całkowalność z kwadratem na skończonym
+horyzoncie wynika z liniowego wzoru zmienności stałych,
+ograniczoności deterministycznych macierzy i
+skończonych drugich momentów filtru.
+Z konstrukcji \(z_t\) jest wymuszoną częścią stanu
+z wejścia \(u^*\); określmy \(Y_t\) przez wzór z
+\(Y_t^0+\int_{[0,t]}Cz_s\,\mathrm d\lambda_1(s)\).
+Proces \(\widehat x_t^0+z_t\) spełnia zatem
+\[
+ \mathrm d(\widehat x_t^0+z_t)
+  =(A-BL(t)-K_tC)(\widehat x_t^0+z_t)\,\mathrm dt
+       +K_t\,\mathrm dY_t .
+\]
+Jest to liniowe równanie o deterministycznych
+współczynnikach i jednoznacznym warunku początkowym
+\(\overline x_0\). Jego rozwiązanie jest adaptowane
+do \(\mathcal Y_t\), jak w dowodzie
+Twierdzenia~\ref{thm:ts16-kalman-bucy}.
+Wynika stąd także adaptacja \(u_t^*\) względem
+\(\mathcal Y_t\). Proces jest ciągły, więc
+progresywnie mierzalny. Obie inkluzje sigma-ciał
+w warunku \eqref{eq:ts17-info} wynikają z tej podwójnej
+adaptacji. Zatem reguła jest dopuszczalna i
+\(\widehat x_t^0+z_t=\widehat x_t\) na mocy
+Lematu~\ref{lem:ts17-cont-info}.
+Reguła zeruje kwadrat i osiąga minimum.
+Ponieważ \(R_c>0\), również każda inna optymalna
+realizacja musi wyzerować ten kwadrat prawie
+wszędzie względem miary iloczynowej.
+\end{proof}
+
+\begin{przyklad}[Ciągły proces błądzący z regulacją]
+\label{prz:ts17-cont}
+Rozważmy skalarne równania
+\(\mathrm dx_t=u_t\,\mathrm dt+\mathrm dW_t\),
+\(\mathrm dY_t=x_t\,\mathrm dt+\mathrm dV_t\),
+z \(x_0=0\), \(Q_c=R_c=F=1\), \(T>0\).
+Równanie Riccatiego sterowania ma postać
+\(-\dot S=1-S^2\), \(S(T)=1\), więc
+\(S(t)=1\) oraz \(L(t)=1\).
+Z Przykładu~\ref{prz:ts16-cont-scalar}
+kowariancja filtru dla zerowej początkowej kowariancji
+wynosi \(P_t=\tanh t\).
+
+Regulator w pętli ma postać \(u_t=-\widehat x_t\), gdzie
+\[
+ \mathrm d\widehat x_t=-\widehat x_t\,\mathrm dt+
+ \tanh t\,(\mathrm dY_t-\widehat x_t\,\mathrm dt),
+ \qquad \widehat x_0=0 .
+\]
+Optymalny koszt z Twierdzenia~\ref{thm:ts17-cont-finite}
+wynosi
+\[
+ J_{T,1}^*=\int_0^T1\,\mathrm dt+
+               \int_0^T\tanh t\,\mathrm dt
+           =T+\log(\cosh T).
+\]
+Koszt rośnie wraz z czasem działania szumu. Iloraz
+\(J_{T,1}^*/T\) dąży do 2 przy \(T\to\infty\):
+\(\log(\cosh T)=T-\log 2+\log(1+e^{-2T})\).
+\end{przyklad}
+
+\section{Stacjonarny ciągły LQG}
+\label{sec:ts17-cont-steady}
+
+Załóżmy teraz w czasie ciągłym stabilizowalność
+\((A,B)\), wykrywalność \((Q_c^{1/2},A)\),
+wykrywalność \((C,A)\) i stabilizowalność
+\((A,Q^{1/2})\). Z Twierdzenia~\ref{thm:lin26-care}
+i jego dualnego zastosowania otrzymujemy jedyne
+nieujemnie określone rozwiązania stacjonarne
+\(S,P\) odpowiednio dla sterowania i filtru:
+\[
+ \begin{aligned}
+ A^TS+SA-SBR_c^{-1}B^TS+Q_c&=0,\\
+ AP+PA^T-PC^TR^{-1}CP+Q&=0.
+ \end{aligned}
+\]
+Macierze \(A-BL\), \(A-KC\) są macierzami Hurwitza,
+gdzie \(L=R_c^{-1}B^TS\), \(K=PC^TR^{-1}\).
+Stacjonarny regulator realizujemy za pomocą
+\[
+ u_t=-L\widehat x_t,\qquad
+ \mathrm d\widehat x_t=(A\widehat x_t+Bu_t)\,\mathrm dt+
+                        K(\mathrm dY_t-C\widehat x_t\,\mathrm dt).
+\]
+Przy dowolnej początkowej kowariancji \(P_0\ge0\)
+regulator o stałych wzmocnieniach jest dopuszczalny
+w opisanej klasie informacyjnej. Konstrukcja jest
+identyczna jak w dowodzie
+Twierdzenia~\ref{thm:ts17-cont-finite}: zaczynamy
+od liniowego estymatora dla \(Y^0\) o stałym
+wzmocnieniu \(K\), dodajemy znaną część wymuszenia
+i rozwiązujemy liniowe równanie zamknięte.
+Nie wymaga to, żeby estymator stacjonarny był
+od początku dokładną warunkową średnią.
+
+\begin{twierdzenie}[Ciągły średni koszt i stabilność LQG]
+\label{thm:ts17-cont-avg}
+Przy powyższych założeniach stacjonarny regulator
+ma wykładniczo stabilną dynamikę jednorodną
+i ograniczone drugie momenty stanu. Średni koszt
+na jednostkę czasu wynosi
+\[
+ \overline J_*^{\rm c}
+ =\operatorname{tr}(SQ)+\operatorname{tr}(L^TR_cLP).
+\]
+Jest to najmniejsza wartość
+\[
+ \overline J^{\rm c}(u)=\limsup_{T\to\infty}
+ \frac1T\mathbb E\int_{[0,T]}
+   (x_t^TQ_cx_t+u_t^TR_cu_t)\,\mathrm d\lambda_1(t)
+\]
+dla sterowań dopuszczalnych na każdym skończonym
+horyzoncie, spełniających
+\(\mathbb E[x_T^TSx_T]/T\to0\).
+Gdy \(Q_c>0\), jest to minimum w klasie wszystkich
+dopuszczalnych sterowań lokalnie całkowalnych z kwadratem,
+bez dodatkowego warunku granicznego.
+\end{twierdzenie}
+\begin{proof}
+Najpierw rozliczmy zbieżność dokładnej kowariancji
+filtru \(P_t\) z Twierdzenia~\ref{thm:ts16-cont-cov}.
+Oznaczmy \(H=C^TR^{-1}C\ge0\).
+Dla dwóch rozwiązań \(P_1(t),P_2(t)\) tego równania
+niech \(D(t)=P_2(t)-P_1(t)\).
+Odejmowanie równań daje
+\[
+ \dot D=(A-P_2H)D+D(A-P_2H)^T+DHD .
+\]
+Jeżeli \(D(0)\ge0\), to ze wzoru zmienności stałych
+dla równania macierzowego z macierzą fundamentalną
+\(\Psi(t,s)\) układu \(A-P_2(t)H\) mamy
+\[
+ D(t)=\Psi(t,0)D(0)\Psi(t,0)^T+
+ \int_0^t\Psi(t,s)D(s)HD(s)\Psi(t,s)^T\,\mathrm ds\ge0 ,
+\]
+gdyż \(D(s)\) jest symetryczna i \(H\ge0\).
+To dowodzi monotoniczności względem początkowej
+kowariancji, bez uprzedniego założenia znaku \(D(t)\).
+W szczególności rozwiązanie \(P_t^{(0)}\) od
+zerowej wartości początkowej jest dolnym
+ograniczeniem \(P_t\), a z dualnego
+Twierdzenia~\ref{thm:lin26-care} mamy
+\(P_t^{(0)}\to P\).
+Dla różnicy \(E_t=P_t-P\) ze stałym rozwiązaniem
+stacjonarnym zachodzi
+\[
+ \dot E=(A-PH)E+E(A-PH)^T-EHE.
+\]
+Całkując liniowe równanie z dodatkowym
+nieujemnym po zmianie znaku wymuszeniem, otrzymujemy
+\[
+ E_t\le e^{t(A-PH)}(P_0-P)e^{t(A-PH)^T}.
+\]
+Macierz \(A-PH=A-KC\) jest Hurwitza, więc prawa
+strona zbiega do zera w normie.
+Dolny i górny kres dają \(P_t\to P\), jak w
+dyskretnym dowodzie zbieżności przez polaryzację.
+
+Dla stacjonarnej realizacji błąd \(e_t=x_t-\widehat x_t\)
+i stan \(x_t\) spełniają wspólne równanie
+\[
+ \mathrm d\begin{pmatrix}x_t\\e_t\end{pmatrix}
+ =\begin{pmatrix}A-BL&BL\\0&A-KC\end{pmatrix}
+  \begin{pmatrix}x_t\\e_t\end{pmatrix}\mathrm dt
+ +\begin{pmatrix}G\\G\end{pmatrix}\mathrm dW_t
+ +\begin{pmatrix}0\\-KR^{1/2}\end{pmatrix}\mathrm dV_t .
+\]
+Macierz jednorodnej dynamiki jest blokowo górnotrójkątna,
+z blokami Hurwitza. Jej wykładnicza macierz zanika
+wykładniczo. Wzór zmienności stałych i izometria
+Wienera dają, analogicznie do
+Twierdzenia~\ref{thm:ts17-stability}, zanikanie średniej
+i zbieżność kowariancji do jedynego nieujemnie
+określonego rozwiązania ciągłego równania Lapunowa.
+W szczególności kowariancja błędu estymatora
+stacjonarnego dąży do \(P\), ponieważ \(P\)
+spełnia równanie
+\[
+ (A-KC)P+P(A-KC)^T+Q+KRK^T=0
+\]
+i \(A-KC\) jest Hurwitza. Drugie momenty są
+ograniczone, w szczególności zanika iloraz kosztu
+końcowego i czasu.
+
+Dla dowolnego dopuszczalnego sterowania stosujemy
+identyczność z Twierdzenia~\ref{thm:ts17-cont-finite}
+ze stałą macierzą \(S(t)=S\) i po odjęciu kosztu
+końcowego. Suma spodziewanego kosztu etapowego
+na \([0,T]\) wynosi wtedy
+\[
+ \begin{aligned}
+ J_T(u)=&\ \mathbb E[x_0^TSx_0]-\mathbb E[x_T^TSx_T]
+ +T\operatorname{tr}(SQ)\\
+ &+\mathbb E\int_{[0,T]}
+  (u_t+Lx_t)^TR_c(u_t+Lx_t)\,\mathrm d\lambda_1(t).
+ \end{aligned}
+\]
+Przez korekcję z Lematu~\ref{lem:ts17-cont-info}
+dla dowolnej takiej polityki ostatnia całka jest
+co najmniej równa
+\(\int_0^T\operatorname{tr}(L^TR_cLP_t)\,\mathrm dt\),
+gdzie \(P_t\) jest dokładną kowariancją filtru.
+Z udowodnionej zbieżności \(P_t\to P\) średnia
+tej całki dąży do \(\operatorname{tr}(L^TR_cLP)\).
+Po podzieleniu identyczności przez \(T\) otrzymujemy
+dolną granicę przy warunku na koszt końcowy.
+Regulator stacjonarny spełnia ten warunek, a dla
+niego \(u_t+Lx_t=Le_t\).
+Ostatni integrand w identyczności kosztu ma wówczas
+średnią dążącą do \(\operatorname{tr}(L^TR_cLP)\),
+więc dolna granica jest osiągana.
+Jeżeli \(Q_c>0\) i średni koszt pewnej polityki jest
+skończony, z ograniczoności
+\(T^{-1}\mathbb E\int_{[0,T]}\|x_t\|^2\,\mathrm d\lambda_1(t)\)
+wynika istnienie ciągu \(T_j\to\infty\) z
+\(\mathbb E\|x_{T_j}\|^2/T_j\to0\); inaczej całkowanie
+dolnego oszacowania \(\mathbb E\|x_t\|^2\ge\varepsilon t\)
+dla wszystkich dostatecznie dużych \(t\) prowadziłoby
+do sprzeczności. Stosujemy dolną nierówność wzdłuż
+tego ciągu i bierzemy granicę górną po wszystkich
+\(T\). Polityki o nieskończonym średnim koszcie nie
+mogą być lepsze od regulatora stacjonarnego.
+\end{proof}
+
+\section{Podsumowanie}
+\label{sec:ts17-summary}
+
+Zasada separacji dla LQG jest przede wszystkim
+twierdzeniem o optymalności: deterministyczne
+równanie Riccatiego określa sprzężenie zwrotne,
+a filtr Kalmana dostarcza estymaty stanu i jego
+kowariancji błędu. Koszt niedoskonałej obserwacji
+jest dodatkowym, jawnym składnikiem wartości
+oczekiwanej. Przy odpowiednich stabilizowalności
+i wykrywalności dwa stacjonarne rozwiązania Riccatiego
+dają stabilną realizację jednorodną
+regulatora dyskretnego lub ciągłego, a przy trwałym szumie naturalnym kryterium
+jest średni koszt na krok. W czasie ciągłym podobna
+konstrukcja wymaga właściwego określenia informacji
+oraz rachunku stochastycznego. Kolejny rozdział
+podejmuje ogólne problemy sterowania optymalnego
+i zasadę maksimum Pontriagina.
