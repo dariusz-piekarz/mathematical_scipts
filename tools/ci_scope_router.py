@@ -434,6 +434,7 @@ def route(before,after,changed,*,rtpc_validation_unchanged=False,alias_delta=Non
                    '.github/workflows/graph-and-knot-gw12.yml',
                    '.github/workflows/graph-and-knot-gw13.yml',
                    '.github/workflows/graph-and-knot-gw14.yml',
+                   '.github/workflows/graph-and-knot-gw15.yml',
                    '.github/workflows/graph-and-knot-gw37.yml',
                    '.github/workflows/graph-and-knot-gw38.yml',
                    '.github/workflows/graph-and-knot-gw39.yml',
