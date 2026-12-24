@@ -20,3 +20,5 @@ Niezależne dokładne modele: 350 losowych obrotów ważonych multigrafów z pę
 Reader 52 dokumenty, 1197 etykiet, 972/972 odsyłaczy, zero ostrzeżeń/duplikatów/błędów, strict/context_scan PASS.
 
 Końcowy skład lokalny 577 stron, 3988008 B, zero ostrzeżeń/overfull/underfull; sprawdzono 14/14 fizycznych stron 323–336, schematy na 326, 328, 332 i 336. Dedykowany CI do odbioru z dokładnego źródłowego SHA.
+
+Odbiór techniczny SHA 565cd3bbfff9cba522af5e2891166014bcfc18df, blob c889f5956d9414a5aa875f9975e1e525b65dbb4f: GW11 51660018250 job 159686675046 PASS; canonical 51660018574, notation 51660018281, language 51660018311, scope 51660018293, routers 51660018484/51660018565 PASS. Dedykowany job wykonał test nowy, historyczne modele powierzchni/duali oraz strict; canonical wykonał indeks i kontrolę regresji odsyłaczy. Skład lokalny 577 stron; brak konieczności ponawiania produkcyjnego składu innych książek.
