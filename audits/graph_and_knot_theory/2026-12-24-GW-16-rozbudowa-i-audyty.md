@@ -20,3 +20,6 @@ PASS: 340 modeli pełnych sklejeń boków (w tym wszystkie 120 parowań/orientac
 ## Reader i skład
 
 5 sekcji merytorycznych plus bibliografia, 6 dowodów, 4 przykłady, 1 ilustracja. Reader 54 dokumenty, 1282 etykiety, 1055/1055 odsyłaczy i brak ostrzeżeń/duplikatów/błędów, strict/context_scan PASS. Końcowy skład 615 stron, 4211958 B, zero ostrzeżeń/overfull/underfull; 8/8 fizycznych stron GW16 410–417 obejrzanych, rysunek zawiasu 417. Dedykowane CI do odbioru z dokładnego źródłowego SHA.
+
+## Odbiór formalny
+Źródło `47a0f1b062a1f6169a697d8a33cdb72bb4bbe6c7`, blob `ff068e23c8908b71b23357144f3a8866069221a7`. Dedykowany GW16 51669887477 job 159719349450 (nowe modele, legacy Hodge, strict PASS), canonical 51669887632, notacja 51669887481, język 51669887471, mapa 51669887447, routery 51669887642/51669887784, scope 51669887505 PASS. Kontrolny skład po 35 jednostkach: 615 stron, lokalny SHA256 72cc1bf9b45ad08310628b6c03ad765f3460f59c5c5e54f6facd81cef6aab0d2.
