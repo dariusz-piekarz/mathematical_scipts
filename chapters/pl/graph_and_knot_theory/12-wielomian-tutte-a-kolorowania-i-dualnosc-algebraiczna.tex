@@ -4,7 +4,8 @@
 Graf planarny daje jednocześnie obraz geometryczny i zbiór danych
 kombinatorycznych. Wielomian Tutte'a jest niezmiennikiem, który
 łączy liczenie drzew rozpinających, kolorowania, przepływy
-i dualność grafów płaskich. Zaczniemy od definicji przez
+i dualność grafów płaskich. Powiążemy go również
+z matroidami z rozdziału \ref{ch:gw-matroids}. Zaczniemy od definicji przez
 sumowanie po wszystkich podzbiorach krawędzi, a następnie
 wyprowadzimy rekurencyjny algorytm obliczania tego wielomianu.
 Bez dodatkowych uproszczeń liczba gałęzi rekurencji może
@@ -162,7 +163,7 @@ $T_G=yT_{G\setminus e}$.
 
 Każda z powyższych rekurencji zmniejsza liczbę krawędzi
 o jeden, a więc pozwala obliczyć wielomian po skończonej
-liczbie kroków. Jednoznaczność wynika z indukcji:
+liczbie kroków. Jednoznaczność wynika z indukcji względem liczby krawędzi:
 jeśli dwa przyporządkowania grafom wielomianów spełniają
 te reguły i zgadzają się dla grafów bez krawędzi,
 to dla grafu o $m>0$ krawędziach wybieramy tę samą
@@ -225,7 +226,7 @@ pozostawia most, a kontrakcja pozostawia jedną pętlę,
 więc $T_{C_2}=x+y$. Dla $n\ge3$ usunięcie krawędzi
 cyklu daje drzewo z $n-1$ krawędziami, a kontrakcja
 daje $C_{n-1}$. Stąd $T_{C_n}=x^{n-1}+T_{C_{n-1}}$
-i przez indukcję
+i przez indukcję względem $n$
 \[
  T_{C_n}(x,y)=\sum_{j=1}^{n-1}x^j+y,\qquad n\ge2.
 \]
@@ -269,6 +270,278 @@ Zatem $T_{\Theta}=T_{C_2}+y^2=x+y+y^2$.
 {\footnotesize Rekurencja Tutte'a dla trójkąta: usunięcie krawędzi
 daje drzewo, kontrakcja daje dwie krawędzie równoległe.}
 \end{center}
+
+\section{Matroidowa interpretacja wielomianu Tutte'a}
+\label{sec:gw-tutte-matroid}
+
+Rząd $r_G(A)$ w definicji wielomianu Tutte'a
+jest dokładnie rzędem zbioru $A$ w matroidzie
+grafowym. W rozdziale \ref{ch:gw-matroids}
+udowodniliśmy aksjomaty i własności matroidów,
+w tym ogólną funkcję rzędu, dualność
+i operacje usuwania oraz kontrakcji.
+Teraz wykorzystamy je do obliczania wielomianów.
+
+\begin{definicja}[Wielomian Tutte'a matroidu]
+\label{def:gw-matroid-tutte}
+Niech $M=(E,\mathcal I)$ będzie skończonym
+matroidem o funkcji rzędu $r=r_M$.
+Definiujemy
+\[
+T_M(x,y)=\sum_{A\subseteq E}
+(x-1)^{r(E)-r(A)}(y-1)^{|A|-r(A)}.
+\]
+Wykładniki są nieujemne, gdyż
+$r(A)\leq r(E)$ oraz $r(A)\leq|A|$.
+Zatem $T_M\in\mathbb Z[x,y]$.
+\end{definicja}
+
+\begin{stwierdzenie}[Matroid grafowy a wielomian grafu]
+\label{prop:gw-tutte-graphic}
+Dla skończonego multigrafu $G$ zachodzi
+$T_G(x,y)=T_{M(G)}(x,y)$, gdzie $M(G)$
+jest matroidem grafowym na zbiorze krawędzi:
+jego niezależne zbiory są lasami,
+z pętlą jako cyklem długości jeden.
+\end{stwierdzenie}
+\begin{proof}
+Dla grafu prostego z twierdzenia
+\ref{thm:gw-matroid-graphic} funkcja rzędu
+wynosi $r_{M(G)}(A)=|V|-k_G(A)$.
+Argument rozszerza się na multigraf:
+dla dowolnego $A$ wybieramy las rozpinający
+składowe $(V,A)$ z osobnego traktowania
+krawędzi równoległych.
+Żaden większy niezależny zbiór w $A$
+nie istnieje, ponieważ każdy las ma
+liczbę krawędzi równą różnicy liczby
+wierzchołków i liczby jego składowych.
+Aksjomat wymiany dla lasów pozostaje
+prawdziwy: jeśli las $I$ ma mniej
+krawędzi niż las $J$, a każda krawędź
+$J$ miałaby końce w jednej składowej
+$(V,I)$, to liczba krawędzi $J$
+nie mogłaby przekroczyć sumy maksymalnych
+liczb krawędzi lasów w tych składowych,
+czyli $|I|$. Zatem pewna krawędź $J$
+łączy różne składowe $(V,I)$ i można
+dołączyć ją do $I$ bez cyklu.
+Pętle nigdy nie są niezależne.
+Otrzymujemy matroid grafowy multigrafu
+z tą samą funkcją rzędu.
+Podstawiając ją do definicji
+\ref{def:gw-matroid-tutte}, dostajemy
+$r(E)-r(A)=k_G(A)-k_G(E)$ oraz
+$|A|-r(A)=\nu_G(A)$, a więc dokładnie
+wielomian z definicji \ref{def:tg-tutte}.
+\end{proof}
+
+\begin{twierdzenie}[Usunięcie i kontrakcja matroidu w wielomianie Tutte'a]
+\label{thm:gw-tutte-matroid-recursion}
+Niech $M$ będzie skończonym matroidem,
+a $e\in E$ jego elementem.
+Jeśli $e$ jest pętlą, elementem obligatoryjnym
+(ang. \emph{coloop}) lub nie jest żadnym z nich
+(w sensie stwierdzenia \ref{prop:gw-matroid-loops}),
+to odpowiednio zachodzi
+\[
+\begin{aligned}
+T_M&=yT_{M\setminus e} && \text{dla pętli},\\
+T_M&=xT_{M/e} && \text{dla elementu obligatoryjnego},\\
+T_M&=T_{M\setminus e}+T_{M/e}
+&& \text{w pozostałych przypadkach}.
+\end{aligned}
+\]
+Dla matroidu na pustym zbiorze $T_M=1$.
+\end{twierdzenie}
+\begin{proof}
+Oznaczmy $E'=E\setminus\{e\}$ oraz $r=r_M$.
+Parujemy w definicji składniki odpowiadające
+$A\subseteq E'$ oraz $A\cup\{e\}$.
+Z twierdzenia \ref{thm:gw-matroid-minors}
+$r_{M\setminus e}(A)=r(A)$ i
+$r_{M/e}(A)=r(A\cup\{e\})-r(\{e\})$.
+
+Jeśli $e$ jest pętlą, to $r(A\cup\{e\})=r(A)$,
+ponieważ żaden niezależny zbiór nie zawiera $e$.
+Mamy również $r(E')=r(E)$.
+Parowane składniki różnią się przez czynnik
+$y-1$ (rośnie $|A|-r(A)$). Ich suma to $y$
+razy składnik $T_{M\setminus e}$.
+
+Jeśli $e$ jest elementem obligatoryjnym,
+to dla wszystkich $A\subseteq E'$
+mamy $r(A\cup\{e\})=r(A)+1$.
+Rozszerzamy bazę $A$ do bazy $E$,
+która musi zawierać $e$. Dołączenie $e$
+do bazy $A$ zachowuje więc niezależność,
+a wzrost rzędu nie może przekraczać jednego.
+Stąd $r_{M/e}(A)=r(A)$ i $r_{M/e}(E')=r(E)-1$.
+Parowane składniki mają tę samą
+potęgę $y-1$, a wykładniki przy $x-1$
+różnią się o jeden. Ich suma to
+$x$ razy składnik $T_{M/e}$.
+
+Jeśli $e$ nie jest pętlą ani elementem
+obligatoryjnym, mamy $r(\{e\})=1$
+oraz $r(E')=r(E)$.
+Składniki bez $e$ odpowiadają więc
+$T_{M\setminus e}$. Dla $A\cup\{e\}$
+wykładniki są
+\[
+\begin{aligned}
+r(E)-r(A\cup\{e\})
+ &=r_{M/e}(E')-r_{M/e}(A),\\
+|A|+1-r(A\cup\{e\})
+ &=|A|-r_{M/e}(A).
+\end{aligned}
+\]
+Są to dokładnie składniki $T_{M/e}$.
+Sumujemy i otrzymujemy rekurencję.
+Na pustym zbiorze jedyny składnik jest równy jeden.
+\end{proof}
+
+\begin{twierdzenie}[Dualność wielomianu Tutte'a matroidu]
+\label{thm:gw-tutte-matroid-dual}
+Dla dowolnego skończonego matroidu $M$ zachodzi
+\[
+T_{M^*}(x,y)=T_M(y,x).
+\]
+\end{twierdzenie}
+\begin{proof}
+Z twierdzenia \ref{thm:gw-matroid-dual}
+mamy
+$r_{M^*}(A)=|A|-r_M(E)+r_M(E\setminus A)$.
+W szczególności $r_{M^*}(E)=|E|-r_M(E)$.
+Dla $B=E\setminus A$ otrzymujemy
+\[
+\begin{aligned}
+r_{M^*}(E)-r_{M^*}(A)&=|B|-r_M(B),\\
+|A|-r_{M^*}(A)&=r_M(E)-r_M(B).
+\end{aligned}
+\]
+Zatem składnik odpowiadający $A$ w $T_{M^*}(x,y)$
+jest równy składnikowi odpowiadającemu $B$ w
+$T_M(y,x)$. Dopełnienie jest bijekcją rodzin
+podzbiorów $E$, co daje tezę.
+\end{proof}
+
+\begin{definicja}[Aktywność wewnętrzna i zewnętrzna bazy]
+\label{def:gw-tutte-activity}
+Ustalmy liniowy porządek $<$ na zbiorze
+elementów skończonego matroidu $M$.
+Dla bazy $B$ element $b\in B$ nazywamy
+wewnętrznie aktywnym, jeżeli nie istnieje
+$f\in E\setminus B$ taki, że $f<b$
+i $(B\setminus\{b\})\cup\{f\}$ jest bazą.
+Element $f\in E\setminus B$ nazywamy
+zewnętrznie aktywnym, jeżeli nie istnieje
+$b\in B$ taki, że $b<f$
+i $(B\setminus\{b\})\cup\{f\}$ jest bazą.
+Liczby elementów aktywnych obu rodzajów
+oznaczamy odpowiednio przez $i(B)$ i $a(B)$.
+\end{definicja}
+
+\begin{twierdzenie}[Rozwinięcie wielomianu Tutte'a według baz]
+\label{thm:gw-tutte-activity}
+Dla każdego skończonego matroidu $M$
+i dowolnego liniowego porządku jego elementów
+zachodzi
+\[
+T_M(x,y)=\sum_{B\in\mathcal B(M)}
+x^{i(B)}y^{a(B)}.
+\]
+gdzie $\mathcal B(M)$ jest rodziną baz matroidu $M$.
+W szczególności współczynniki wielomianu
+są nieujemnymi liczbami całkowitymi,
+a prawa strona nie zależy od wybranego porządku.
+\end{twierdzenie}
+\begin{proof}
+Prowadzimy indukcję względem liczby elementów.
+Dla pustego zbioru jest jedna pusta baza,
+a obie aktywności są zerowe.
+Niech $e$ będzie największym elementem w porządku.
+Jeżeli $e$ jest pętlą, żadna baza go nie zawiera
+i w każdej jest zewnętrznie aktywny,
+bo nie można go wymienić za żaden element bazy.
+Usunięcie $e$ zachowuje bazy oraz aktywności
+wszystkich pozostałych elementów: pętla
+nie jest użyteczną wymianą.
+Suma aktywności dla $M$ jest więc równa
+$y$ razy odpowiednia suma dla $M\setminus e$.
+
+Jeżeli $e$ jest elementem obligatoryjnym,
+należy do każdej bazy i jest wewnętrznie aktywny,
+ponieważ żadna wymiana nie może go usunąć.
+Bazy $M/e$ to dokładnie zbiory $B\setminus\{e\}$
+dla baz $B$ matroidu $M$: w definicji kontrakcji
+niezależność oznacza możliwość dołączenia do $\{e\}$.
+Wymiany innych elementów baz odpowiadają
+sobie przed i po kontrakcji.
+Element $e$ jest największy, więc nie może być
+mniejszym elementem bazy w teście zewnętrznej
+aktywności pozostałych elementów.
+Suma aktywności dla $M$ jest zatem
+$x$ razy odpowiednia suma dla $M/e$.
+
+Jeśli $e$ nie jest pętlą ani elementem obligatoryjnym,
+bazy niezawierające $e$ są dokładnie bazami usunięcia
+$M\setminus e$ (rząd pozostał niezmieniony).
+W każdej takiej bazie $B$ element $e$
+nie jest zewnętrznie aktywny:
+obwód fundamentalny $C_B(e)$
+z twierdzenia \ref{thm:gw-matroid-circuits}
+zawiera pewien $b\in B$, ponieważ $e$ nie jest pętlą.
+Wtedy $(B\setminus\{b\})\cup\{e\}$ jest bazą,
+a $b<e$. Dla innych elementów aktywność
+nie zmienia się przy usunięciu $e$,
+bo wymiana z $e$ nie jest wymianą
+na mniejszy element spoza bazy, a inne
+wymiany są zachowane.
+
+Bazy zawierające $e$ odpowiadają dokładnie
+bazom $M/e$ przez usunięcie $e$.
+W każdej takiej bazie $B$ element $e$
+nie jest wewnętrznie aktywny:
+istnieje baza $B'$ niezawierająca $e$,
+bo $e$ nie jest obligatoryjny. Aksjomat
+wymiany baz z twierdzenia
+\ref{thm:gw-matroid-bases} daje element
+$f\in B'\setminus B$ taki, że
+$(B\setminus\{e\})\cup\{f\}$ jest bazą.
+Mamy $f<e$. Dla innych elementów aktywność
+zachowuje się po kontrakcji, ponieważ
+wymiany między pozostałymi elementami
+odpowiadają sobie, a $e$ nie może być
+mniejszym elementem do wymiany ze względu
+na swą maksymalność w porządku.
+Zatem suma aktywności dla $M$ jest sumą
+odpowiednich wyrażeń dla $M\setminus e$ i $M/e$.
+
+We wszystkich przypadkach otrzymaliśmy
+reguły z twierdzenia
+\ref{thm:gw-tutte-matroid-recursion}.
+Z założenia indukcyjnego liczą one
+wielomiany mniejszych matroidów, więc suma
+aktywności jest $T_M$.
+\end{proof}
+
+\begin{przyklad}[Aktywności trzech baz trójkąta]
+W matroidzie grafowym trójkąta $U_{2,3}$
+przyjmijmy porządek $1<2<3$.
+Baza $\{1,2\}$ ma dwa elementy wewnętrznie
+aktywne i żaden zewnętrznie aktywny, więc
+daje $x^2$. Baza $\{1,3\}$ ma jeden element
+wewnętrznie aktywny (1) i żaden zewnętrznie
+aktywny, więc daje $x$.
+W bazie $\{2,3\}$ żaden element nie jest
+wewnętrznie aktywny, gdyż można go wymienić
+na 1. Element 1 jest zewnętrznie aktywny,
+więc ta baza daje $y$.
+Suma to $x^2+x+y$, zgodnie z rekurencją
+grafową, ale każdy składnik liczy teraz
+konkretną bazę ze wskazanymi aktywnościami.
+\end{przyklad}
 
 \section{Drzewa rozpinające jako specjalizacja wielomianu}
 \label{sec:tg-tutte-trees}
@@ -377,7 +650,7 @@ spełniających $c(u)\ne c(v)$ dla każdej krawędzi $uv$.
 Gdy $G$ ma pętlę, przyjmujemy $P_G(q)=0$.
 \end{definicja}
 
-\begin{twierdzenie}[Wzór włączeń i wyłączeń]
+\begin{twierdzenie}[Zasada włączeń i wyłączeń dla kolorowań]
 \label{thm:tg-chromatic-inclusion}
 Dla dowolnego skończonego multigrafu $G=(V,E)$ i każdej
 liczby całkowitej $q\ge1$ zachodzi
@@ -535,6 +808,35 @@ między zbiorami wszystkich podzbiorów krawędzi obu grafów.
 Sumowanie daje $T_{G^*}(x,y)=T_G(y,x)$.
 Argument obejmuje także $m=0$: obydwa grafy mają po jednym
 wierzchołku, a jedyny składnik sumy jest równy jeden.
+\end{proof}
+
+\begin{wniosek}[Dualny matroid grafu płaskiego]
+\label{cor:gw-planar-matroid-dual}
+Dla skończonego spójnego grafu płaskiego
+$G\subset S^2$ zachodzi
+$M(G^*)\cong M(G)^*$ przez przyporządkowanie
+$e^*\leftrightarrow e$.
+\end{wniosek}
+\begin{proof}
+Używamy oznaczeń dowodu twierdzenia
+\ref{thm:tg-tutte-dual}.
+Dla $A\subseteq E(G)$ oznaczmy $B=E(G)\setminus A$.
+W tym dowodzie wykazaliśmy
+$k_{G^*}(\{e^*:e\in B\})=1+\nu_G(A)$ oraz $f=m-n+2$.
+Zatem rząd w matroidzie grafowym dualu wynosi
+\[
+\begin{aligned}
+r_{M(G^*)}(\{e^*:e\in B\})
+&= f-(1+\nu_G(A))\\
+&=m-n+1-|A|+r_{M(G)}(A)\\
+&=|B|-r_{M(G)}(E)+r_{M(G)}(E\setminus B).
+\end{aligned}
+\]
+Ostatni wzór to rząd zbioru $B$ w matroidzie
+$M(G)^*$ z twierdzenia \ref{thm:gw-matroid-dual}.
+Funkcja rzędu wyznacza rodzinę zbiorów niezależnych
+przez warunek $r(I)=|I|$,
+więc matroidy są izomorficzne.
 \end{proof}
 
 \begin{przyklad}[Trójkąt i trzy krawędzie równoległe]
@@ -846,9 +1148,6 @@ kolorowania. Równość z twierdzenia
 zatem bez dodatkowych warunków na wyższy rodzaj.
 \end{uwaga}
 
-% Zachowujemy końcowy przykład i literaturę na tej samej stronie,
-% zamiast pozostawiać osobną stronę z krótką bibliografią.
-\pagebreak[4]
 \begin{przyklad}[Przepływy na grafie theta]
 Graf theta z trzema równoległymi krawędziami, zanurzony
 komórkowo w sferze, ma jako graf dualny trójkąt. Dlatego
@@ -862,6 +1161,213 @@ Wybieramy $j_1\ne0$ na $q-1$ sposobów, następnie
 $j_2\ne0,-j_1$ na $q-2$ sposoby; wtedy
 $j_3=-(j_1+j_2)$ jest jednoznacznie wyznaczone i niezerowe.
 Zgodność z rachunkiem dualnym jest całkowita.
+\end{przyklad}
+
+\section{Wielomian charakterystyczny matroidu i dalsze specjalizacje}
+\label{sec:gw-tutte-characteristic}
+
+\begin{definicja}[Wielomian charakterystyczny matroidu]
+\label{def:gw-matroid-characteristic}
+Dla skończonego matroidu $M$ o zbiorze elementów
+$E$ i funkcji rzędu $r$ definiujemy
+\[
+\Xi_M(q)=\sum_{A\subseteq E}(-1)^{|A|}
+q^{r(E)-r(A)}\in\mathbb Z[q].
+\]
+\end{definicja}
+
+\begin{twierdzenie}[Wielomian charakterystyczny a Tutte'a]
+\label{thm:gw-tutte-characteristic}
+Dla każdego skończonego matroidu $M$
+zachodzi identyczność
+\[
+\Xi_M(q)=(-1)^{r(E)}T_M(1-q,0).
+\]
+\end{twierdzenie}
+\begin{proof}
+Podstawiamy $x=1-q$, $y=0$ do definicji
+\ref{def:gw-matroid-tutte}. Składnik dla
+$A\subseteq E$ po pomnożeniu przez $(-1)^{r(E)}$
+ma postać
+\[
+(-1)^{r(E)+r(E)-r(A)+|A|-r(A)}
+q^{r(E)-r(A)}
+=(-1)^{|A|}q^{r(E)-r(A)}.
+\]
+Sumowanie daje dokładnie $\Xi_M(q)$.
+\end{proof}
+
+\begin{wniosek}[Kolorowania i przepływy jako wielomiany charakterystyczne]
+\label{cor:gw-tutte-characteristic-graph}
+Niech $G=(V,E)$ będzie skończonym multigrafem,
+a $c=k_G(E)$ liczbą jego składowych.
+Wówczas
+\[
+P_G(q)=q^c\Xi_{M(G)}(q),
+\qquad
+F_G(q)=\Xi_{M(G)^*}(q).
+\]
+\end{wniosek}
+\begin{proof}
+Pierwsza równość wynika z twierdzeń
+\ref{thm:tg-chrom-tutte},
+\ref{prop:gw-tutte-graphic} oraz
+\ref{thm:gw-tutte-characteristic}, ponieważ
+$r_{M(G)}(E)=|V|-c$.
+Dla drugiej używamy dualności matroidowej
+i faktu, że $r_{M(G)^*}(E)=|E|-r_{M(G)}(E)=\nu_G(E)$.
+Zatem
+\[
+\Xi_{M(G)^*}(q)
+=(-1)^{\nu_G(E)}T_{M(G)^*}(1-q,0)
+=(-1)^{\nu_G(E)}T_G(0,1-q)=F_G(q)
+\]
+na mocy twierdzeń \ref{thm:gw-tutte-matroid-dual}
+oraz \ref{thm:tg-flow-tutte}.
+\end{proof}
+
+Warto zauważyć, że przepływy nigdzie
+niezerowe odpowiadają wielomianowi
+charakterystycznemu matroidu dualnego.
+Ta zależność ma sens również dla grafu
+nieplanarnego, którego matroid dualny
+nie musi pochodzić od grafu dualnego
+pewnego zanurzenia w sferze.
+
+\begin{stwierdzenie}[Liczenie niezależnych zbiorów, baz i zbiorów rozpinających]
+Dla skończonego matroidu $M$
+wartości $T_M(2,1)$, $T_M(1,1)$ i $T_M(1,2)$
+liczą odpowiednio zbiory niezależne,
+bazy oraz zbiory rozpinające (czyli zbiory
+$A$ z $r(A)=r(E)$).
+\end{stwierdzenie}
+\begin{proof}
+Przy $y=1$ w definicji pozostają dokładnie
+zbiory z $|A|-r(A)=0$, tj. niezależne.
+Dla $x=1$ pozostają dokładnie zbiory
+z $r(E)-r(A)=0$, tj. rozpinające.
+Jeśli obie zmienne są równe 1, oba warunki
+muszą zachodzić, co charakteryzuje bazy.
+W pozostałej zmiennej podstawienie 2
+daje podstawę każdej potęgi równą 1.
+Każdy pozostający składnik daje więc jeden.
+\end{proof}
+
+\section{Wielomian podgrafów i niezawodność}
+\label{sec:gw-tutte-reliability}
+
+\begin{definicja}[Wielomian podgrafów rozpinających]
+Niech $G=(V,E)$ będzie skończonym multigrafem.
+Określamy dwuzmiennowy wielomian
+\[
+Z_G(q,v)=\sum_{A\subseteq E}q^{k_G(A)}v^{|A|}
+\in\mathbb Z[q,v].
+\]
+Jest on nazywany również wielomianem
+Fortuina--Kasteleyna (jednorodną funkcją podziału
+modelu losowych klastrów).
+\end{definicja}
+
+\begin{twierdzenie}[Związek z wielomianem Tutte'a]
+\label{thm:gw-random-cluster}
+Dla $n=|V|$, $c=k_G(E)$ zachodzi
+\[
+Z_G(q,v)=q^c v^{n-c}T_G(1+q/v,1+v)
+\]
+jako identyczność w pierścieniu funkcji wymiernych,
+a po wymnożeniu prawa strona jest wielomianem.
+Dla $q\in\mathbb N$, $q\geq1$ mamy ponadto
+\[
+Z_G(q,v)=
+\sum_{\sigma\colon V\to\{1,\ldots,q\}}
+\prod_{uv\in E}\bigl(1+v\,\mathbf1_{\{\sigma(u)=\sigma(v)\}}\bigr).
+\]
+\end{twierdzenie}
+\begin{proof}
+Po podstawieniu do wielomianu Tutte'a
+składnik dla $A\subseteq E$ jest równy
+\[
+q^cv^{n-c}(q/v)^{k_G(A)-c}v^{|A|-n+k_G(A)}
+=q^{k_G(A)}v^{|A|}.
+\]
+To daje pierwszą identyczność,
+którą w punkcie $v=0$ rozumiemy
+przez uzyskany wielomian.
+
+Rozwijając iloczyn w drugiej formule,
+dla każdej krawędzi wybieramy składnik 1
+lub $v\,\mathbf1_{\{\sigma(u)=\sigma(v)\}}$.
+Zbiór wybranych krawędzi oznaczamy przez $A$.
+Sumowanie po funkcjach $\sigma$ pozostawia
+dla tego $A$ dokładnie $q^{k_G(A)}$ funkcji:
+kolor jest stały na każdej składowej
+$(V,A)$, niezależnie między składowymi.
+Zatem prawa strona jest równa $Z_G(q,v)$.
+Pętle odpowiadają wskaźnikowi zawsze równemu 1,
+co nie zmienia argumentu.
+\end{proof}
+
+Dla $v=-1$ drugi wzór jest dokładnie
+liczbą poprawnych kolorowań, czyli
+$Z_G(q,-1)=P_G(q)$. Dla $v=1$ każdy
+podzbiór krawędzi otrzymuje wagę
+$ q^{k_G(A)}$. Wagi można rozszerzyć
+na zależne od krawędzi przez zastąpienie
+$v^{|A|}$ iloczynem $\prod_{e\in A}v_e$,
+ale tu pozostaniemy przy jednej wadze.
+
+\begin{twierdzenie}[Niezawodność połączeń w grafie]
+\label{thm:gw-tutte-reliability}
+Niech $G=(V,E)$ ma $n$ wierzchołków,
+$m$ krawędzi i $c$ składowych.
+Każda krawędź pozostaje niezależnie od innych
+w grafie z prawdopodobieństwem $p\in(0,1)$.
+Niech $R_G(p)$ będzie prawdopodobieństwem, że
+żadna z pierwotnych składowych nie zostanie rozspójniona
+przez usunięcie nieczynnych krawędzi.
+Wtedy
+\[
+R_G(p)=p^{n-c}(1-p)^{m-n+c}
+T_G\left(1,\frac{1}{1-p}\right).
+\]
+Dla spójnego $G$ jest to prawdopodobieństwo
+spójności pozostałego podgrafu rozpinającego.
+\end{twierdzenie}
+\begin{proof}
+Dla $A\subseteq E$ prawdopodobieństwo,
+że zbiór czynnych krawędzi jest dokładnie $A$,
+wynosi $p^{|A|}(1-p)^{m-|A|}$
+z niezależności.
+Podgraf nie łączy różnych pierwotnych składowych,
+więc zdarzenie z tezy zachodzi dokładnie dla
+$k_G(A)=c$. W sumie definiującej
+$T_G(1,1/(1-p))$ pozostają właśnie te składniki
+i mają wartości
+$(p/(1-p))^{\nu_G(A)}$.
+Dla nich $\nu_G(A)=|A|-n+c$. Po przemnożeniu
+przez czynnik przed wielomianem otrzymujemy
+$p^{|A|}(1-p)^{m-|A|}$.
+Sumujemy po wszystkich dopuszczalnych $A$.
+Wartości dla $p=0,1$ odczytujemy z wyjściowego
+wielomianu prawdopodobieństwa: przy $p=1$
+wszystkie składowe są zachowane, przy $p=0$
+zdarzenie zachodzi dokładnie wtedy,
+gdy każda składowa jest jednopunktowa
+(co obejmuje również graf zerowy).
+\end{proof}
+
+\begin{przyklad}[Niezawodność trójkąta]
+Na cyklu $C_3$ spójność po losowych
+usunięciach oznacza zachowanie co najmniej
+dwóch krawędzi. Wobec niezależności
+$R_{C_3}(p)=3p^2(1-p)+p^3=3p^2-2p^3$.
+Z wielomianu $T_{C_3}(x,y)=x^2+x+y$
+otrzymujemy również
+\[
+p^2(1-p)\left(2+\frac{1}{1-p}\right)
+=3p^2-2p^3.
+\]
+Obie metody dają tę samą funkcję niezawodności.
 \end{przyklad}
 
 \section*{Dalsza geometria i literatura}
