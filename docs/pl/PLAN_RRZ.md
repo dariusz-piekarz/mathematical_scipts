@@ -29,7 +29,7 @@ Decyzja Dariusza: osobny, porządny wykład, bez dublowania rozwiniętej teorii 
 | RRZ-15 | Liniowe równania wyższych rzędów, wrońskian, redukcja rzędu, równania Eulera–Cauchy’ego | odbiór matematyczny i standardy zakończone |
 | RRZ-16 | Szeregi, punkty regularne i osobliwe, metoda Frobeniusa, równania Bessela, Legendre’a i Airy’ego | odbiór matematyczny i standardy zakończone |
 | RRZ-17 | Teoria Floqueta, monodromia i stabilność układów nieautonomicznych | odbiór matematyczny i standardy zakończone |
-| RRZ-18 | Liniowe zagadnienia brzegowe, funkcja Greena i alternatywa Fredholma | plan |
+| RRZ-18 | Liniowe zagadnienia brzegowe, funkcja Greena i alternatywa Fredholma | odbiór matematyczny i standardy zakończone |
 | RRZ-19 | Zagadnienie Sturma–Liouville’a, widmo, ortogonalność, kompletność i oscylacje | plan |
 | RRZ-20 | Nieliniowe zagadnienia brzegowe, strzelanie i podstawy metod wariacyjnych | plan |
 | RRZ-21 | Przepływy, portrety fazowe, zbiory niezmiennicze i graniczne | plan |
