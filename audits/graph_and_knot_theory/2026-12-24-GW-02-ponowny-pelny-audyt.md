@@ -98,3 +98,7 @@ Lokalna kompilacja wyłącznie GW, dwa kolejne przebiegi:
 431 stron, 3127961 bajtów; zero ostrzeżeń i przepełnień.
 Odbiór wizualny stron 33, 35–37, 40–41: poprawny układ,
 rysunki przy właściwych fragmentach, bez nakładania treści.
+
+Odbiór zdalny źródła 7c9432ecd8361f2b508629ed674ebe453227e347: GW02 51621716971 PASS (tree-models 159558943447, browser 159558943891); canonical 51621716866, notacja 51621716808, język 51621716943 PASS.
+Oba zadania dedykowanego workflow wykonały rzeczywiste kroki
+testów modelu i przeglądarki. Zakończenie GW02.
