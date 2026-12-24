@@ -32,3 +32,9 @@ Data 24 XII 2026. Pełny zakres rozdziału: 14 sekcji, 2 nowe podsekcje (kod Gau
 - Język: „zanurzenie”=embedding, „immersja”, „identyczność”, „rozwłóknienie” zamiast „rozwarstwienia”, indukcja względem. Oznaczenia lokalnej orientacji i epsilon zgodne w całym materiale. Brak całek w rozdziale. Context scan zero.
 - Reader 56 dokumentów; 1126/1126 odsyłaczy, 1357 etykiet, zero ostrzeżeń/niejednoznaczności/duplikatów. Strict 56/56.
 - Pełny lokalny PDF GW: 643 strony, 4371089 B. Dwa końcowe przebiegi bez błędów i ostrzeżeń. Wizualnie sprawdzono wszystkie fizyczne strony 449–481 (cały GW18 i początek GW19), siedem rysunków, nową tabelę cykli, kod i wzory; bez nowych usterek.
+
+## Odbiór formalny
+Źródłowy commit ITER6 81e1ba75fd6e4a84f7bfbdabe39f1e1cbd578bca, blob 5331b0ff7cbe10228c3ea1ab0bec0bab3fe57412; osiem ścieżek zdalnie zweryfikowanych.
+- Dedykowane CI GW18 51680406075, job 159754185637: 3720 nowych przypadków, historyczne niezależne modele Hodge/Cayley/Bass–Serre/knot, strict PASS.
+- Canonical 51680406213, job 159754186223 PASS; notation 51680406103, język 51680406207, scope 51680406132, routery 2/3 51680406287 i 3/3 51680406298 PASS. Zmiana zakresowo sklasyfikowana bez ponownego pełnego PDF CI; pełny lokalny PDF i wizualna kontrola całego rozdziału wykonane.
+- Status accepted/verified/E3; O nieoceniane.
