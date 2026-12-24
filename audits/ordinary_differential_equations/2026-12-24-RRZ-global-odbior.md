@@ -6,3 +6,6 @@
 
 ## Delta po bramce terminologicznej
 Globalna bramka notacji 51484933165 wskazała trzy przypadki `embedding-context` (RRZ04, RRZ08, RRZ14), w których słowo „włączenie” oznaczało dodanie punktu do przedziału, przedłużenie rozwiązania do końca lub rozpoczęcie wymuszenia, a nie osadzenie. Zastąpiono je odpowiednimi jednoznacznymi sformułowaniami, bez zmiany matematyki. Zaktualizowano manifest i świadectwa blobów tylko zmienionych rozdziałów. Odbiór wcześniejszego testu 51484933184 / 159106336954: 5 ilustracji, 10 przebiegów przeglądarkowych desktop/mobile PASS (pliki i kotwice, sterowanie, brak błędów JS i przepełnień poziomych). Ponowna bramka notacji oczekuje.
+
+## Delta resolvera i Reader
+Canonical 51484933264 ujawnił trzy nierozwiązane odsyłacze RRZ-26. Właściwe etykiety istnieją w źródłach TOP-22 i TOP-04 (sprawdzono literalnie w plikach AT o numerach 22 i 04); właściciel w aktualnym parserze to TOP, a AT jest historycznym kluczem wykresów. Zmieniono wyłącznie identyfikator właściciela, nie treść twierdzeń. Dodano profil preambuły RRZ do Reader na podstawie kanonicznego przedziału przed `begin{document}` w książce. Dedykowane CI 51484933184 / 159106337152: manifest i PDF 34 rozdziałów PASS; lokalny skład finalny 264 strony. Ponowny resolver oczekuje.
