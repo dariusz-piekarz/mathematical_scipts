@@ -1,0 +1,20 @@
+name: Graph and knot theory - GW10 planar and general coloring
+on:
+  push:
+    branches: [biblioteka-matematyczna-iteracja-6]
+    paths:
+      - 'chapters/pl/graph_and_knot_theory/10-kryteria-planarnosci-podzialy-krawedzi-i-kolorowanie.tex'
+      - 'tools/tests/test_graph_and_knot_gw10.py'
+      - '.github/workflows/graph-and-knot-gw10.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  models:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: python3 tools/tests/test_graph_and_knot_gw10.py
+      - run: python3 tools/tests/test_graph_and_knot_kuratowski_proof.py
+      - run: python3 -c 'import sys; sys.path.insert(0,"tools/tests"); import test_graph_and_knot_planar_surface_tutte as m; print(m.test_outerplanar_and_five_color())'
+      - run: python3 tools/tests/test_graph_and_knot_global.py --strict

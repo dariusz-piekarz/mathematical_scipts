@@ -841,8 +841,8 @@ a więc planarnymi;
 można by je narysować
 w rozłącznych dyskach,
 otrzymując zanurzenie $G$.
-Gdyby miał wierzchołek
-rozcinający, moglibyśmy
+Gdyby miał punkt
+artykulacji, moglibyśmy
 podzielić go na właściwe
 podgrafy $G_1,G_2$
 mające tylko ten jeden
@@ -950,7 +950,7 @@ planarność $G$,
 kolejną sprzeczność.
 To dowodzi trójspójności.
 
-\emph{Krok 3: kurczymy
+\emph{Krok 3: kontraktujemy
 odpowiednią krawędź.}
 Ponieważ $G\not\cong K_4$,
 z lematu
@@ -1245,7 +1245,7 @@ kryteriów grafowych
 zapobiega błędnemu kołu.
 \end{uwaga}
 
-\begin{twierdzenie}[Wagner -- sformułowanie przez minory]
+\begin{twierdzenie}[Twierdzenie Wagnera o planarności przez minory]
 \label{thm:tg-wagner}
 Skończony graf prosty $G$ jest planarny wtedy i tylko wtedy,
 gdy nie zawiera $K_5$ ani $K_{3,3}$ jako minora.
@@ -1421,7 +1421,7 @@ Ustalmy zanurzenie z wszystkimi wierzchołkami na brzegu
 ściany zewnętrznej. Jeśli $n=2$, mamy co najwyżej jedną
 krawędź, czyli $m\le1=2n-3$. Przyjmijmy $n\ge3$.
 Najpierw uzupełnimy graf do grafu dwuspójnego bez zmiany
-zbioru wierzchołków. Jeśli istnieje wierzchołek rozcinający
+zbioru wierzchołków. Jeśli istnieje punkt artykulacji
 $v$, obchód brzegu zewnętrznego odwiedza $v$ co najmniej
 dwukrotnie. Każda składowa $G-v$ zawiera wierzchołki występujące
 w tym obchodzie. Ponieważ obchód jest cykliczny,
@@ -1446,7 +1446,7 @@ dodanie krawędzi nie może rozspójnić grafu.
 Nieujemna całkowita suma
 $\sum_{u\in V(G)}(c(G-u)-1)$, gdzie $c$ oznacza
 liczbę składowych, maleje więc ściśle. Proces kończy
-się przy braku wierzchołków rozcinających. Otrzymany
+się przy braku punktów artykulacji. Otrzymany
 graf jest dwuspójny ($n\ge3$), nadal zewnętrznie
 planarny i ma ten sam zbiór wierzchołków.
 Na mocy lematu \ref{lem:tg-kuratowski-face-cycle}
@@ -1539,6 +1539,7 @@ a nie dowolnego grafu zewnętrznie planarnego.
 \label{sec:tg-five-color}
 
 \begin{definicja}[Poprawne kolorowanie]
+\label{def:gw-vertex-coloring}
 Niech $G=(V,E)$ będzie skończonym grafem prostym,
 a $q\ge1$ liczbą całkowitą.
 \emph{Poprawnym $q$-kolorowaniem wierzchołków} nazywamy
@@ -1744,7 +1745,8 @@ oddziela sąsiadów o kolorach 2 i 4.
 \end{center}
 
 \begin{uwaga}[Twierdzenie o czterech kolorach]
-Wynik silniejszy mówi, że każdemu skończonemu prostemu grafowi planarnemu
+Twierdzenie o czterech kolorach jest tutaj wynikiem zewnętrznym:
+każdemu skończonemu prostemu grafowi planarnemu
 wystarczają cztery kolory. Warunek wykluczający pętle
 jest istotny: wierzchołek z pętlą nie może otrzymać
 koloru różnego od własnego. Jego znany dowód korzysta
@@ -1755,6 +1757,616 @@ w pełni elementarny i ilustruje znaczenie twierdzenia Jordana.
 \end{uwaga}
 
 
-% ============================================================
-% Iteracja 4, rozdział 11
-% ============================================================
+\section{Kolorowanie zachłanne i twierdzenie Brooksa}
+\label{sec:gw-brooks}
+
+Dla skończonego grafu prostego o niepustym zbiorze
+wierzchołków oznaczmy przez $\Delta(G)$ jego
+maksymalny stopień.
+
+\begin{stwierdzenie}[Kolorowanie zachłanne]
+\label{prop:gw-greedy-color}
+Dla skończonego grafu prostego $G$ o niepustym
+zbiorze wierzchołków zachodzi
+$\chi(G)\leq\Delta(G)+1$.
+Jeżeli $G$ jest spójny i pewien wierzchołek
+ma stopień mniejszy od $\Delta(G)$, to
+$\chi(G)\leq\Delta(G)$.
+\end{stwierdzenie}
+\begin{proof}
+Ustalamy dowolną kolejność wierzchołków
+i kolorujemy je od pierwszego do ostatniego,
+wybierając przy każdym kolor niewystępujący
+na już pokolorowanych sąsiadach.
+Zawsze co najwyżej $\Delta(G)$ kolorów jest
+zabronionych, więc $\Delta(G)+1$ wystarcza.
+
+Dla drugiej tezy niech $v$ ma stopień mniejszy
+od $\Delta(G)$. Porządkujemy wierzchołki według
+nierosnących odległości grafowych od $v$,
+kończąc na $v$. Każdy wcześniejszy wierzchołek
+ma sąsiada na najkrótszej ścieżce do $v$,
+który jest pokolorowany później. Ma więc
+co najwyżej $\Delta(G)-1$ już pokolorowanych
+sąsiadów. Ostatni wierzchołek $v$ ma wszystkich
+sąsiadów mniej niż $\Delta(G)$.
+W każdym kroku spośród $\Delta(G)$ kolorów
+przynajmniej jeden jest dostępny.
+\end{proof}
+
+\begin{lemat}[Dwa niesąsiadujące wierzchołki]
+\label{lem:gw-brooks-pair}
+Niech $G$ będzie skończonym prostym grafem
+dwuspójnym o minimalnym stopniu co najmniej trzy,
+który nie jest pełny. Istnieją różne niesąsiadujące
+wierzchołki $a,b$ o wspólnym sąsiedzie $v$,
+dla których $G-\{a,b\}$ jest spójny.
+\end{lemat}
+\begin{proof}
+Jeżeli $G$ jest trójspójny, wybieramy najkrótszą
+ścieżkę pomiędzy dwoma niesąsiadującymi
+wierzchołkami. Jej pierwsze trzy
+wierzchołki $a,v,b$ tworzą ścieżkę bez krawędzi
+$ab$, gdyż taka krawędź skróciłaby ścieżkę.
+Usunięcie $a,b$ nie narusza spójności.
+
+Załóżmy teraz, że $G$ nie jest trójspójny.
+Minimalny stopień co najmniej trzy daje
+$|V(G)|\geq4$. Z dwuspójności wynika, że
+istnieje para $v,w$ taka, iż $G-\{v,w\}$
+jest niespójny. Graf $H=G-v$ jest spójny,
+a $w$ jest jego punktem artykulacji.
+Drzewo bloków i punktów artykulacji
+z twierdzenia \ref{thm:gw-block-cut-tree}
+ma co najmniej dwa liście, które są blokami
+(każdy punkt artykulacji należy do co najmniej
+dwóch bloków). Wybierzmy dwa różne bloki
+końcowe $B_1,B_2$ oraz ich jedyne punkty
+artykulacji $q_1,q_2$ (mogą być równe).
+Dla każdego $i\in\{1,2\}$ wierzchołek $v$
+ma sąsiada w $B_i\setminus\{q_i\}$:
+w przeciwnym razie usunięcie $q_i$ w $G$
+odcięłoby niepustą resztę tego bloku,
+wbrew dwuspójności.
+Wybierzmy takich sąsiadów $a\in B_1\setminus\{q_1\}$
+i $b\in B_2\setminus\{q_2\}$.
+Są różni i niesąsiadujący, ponieważ każda
+krawędź $H$ należy do bloku, a wierzchołek
+niebędący punktem artykulacji należy do
+dokładnie jednego bloku.
+
+Usunięcie $a$ z bloku $B_1$ oraz $b$ z bloku
+$B_2$ zachowuje spójność pozostałych części
+tych bloków: blok dwuspójny zachowuje spójność
+po usunięciu jednego wierzchołka, a blok będący
+mostem pozostaje jednym wierzchołkiem $q_i$.
+Oba punkty przyłączenia $q_1,q_2$ pozostają,
+inne bloki są nienaruszone, więc $H-\{a,b\}$
+jest spójny przez strukturę drzewa bloków.
+Wreszcie $v$ ma co najmniej trzech sąsiadów
+w $G$, zatem ma jeszcze sąsiada w $H-\{a,b\}$.
+Dołączenie $v$ daje spójny $G-\{a,b\}$.
+\end{proof}
+
+\begin{twierdzenie}[Twierdzenie Brooksa o liczbie chromatycznej]
+\label{thm:gw-brooks}
+Niech $G$ będzie skończonym spójnym grafem prostym
+o niepustym zbiorze wierzchołków. Jeśli nie jest
+grafem pełnym ani cyklem nieparzystym, to
+\[
+\chi(G)\leq\Delta(G).
+\]
+\end{twierdzenie}
+\begin{proof}
+Jeżeli $\Delta(G)\leq1$, graf spójny jest
+jednym wierzchołkiem albo jedną krawędzią,
+czyli grafem pełnym (wyjątki).
+Jeżeli $\Delta(G)=2$, graf jest ścieżką lub cyklem:
+zaczynamy w wierzchołku stopnia 1, jeśli istnieje,
+i przechodzimy bez zawracania aż do drugiego końca;
+gdy wszystkie stopnie wynoszą 2, wracamy do
+początku i otrzymujemy cykl. W obu przypadkach
+spójność wyklucza dodatkowe wierzchołki.
+Ścieżka i cykl parzysty są dwudzielne, więc
+dwa kolory wystarczają, a cykl nieparzysty
+jest wyłączony z tezy.
+
+Niech odtąd $\Delta=\Delta(G)\geq3$.
+Jeżeli $G$ nie jest regularny, ma wierzchołek
+stopnia mniejszego od $\Delta$ i stosujemy
+stwierdzenie \ref{prop:gw-greedy-color}.
+Załóżmy zatem, że $G$ jest $\Delta$-regularny.
+Jeżeli ma punkt artykulacji $v$, rozważmy
+podgrafy indukowane przez poszczególne składowe
+grafu $G-v$ wraz z $v$.
+Każdy z tych podgrafów jest spójny i
+stopień $v$ w każdym z nich jest mniejszy od $\Delta$:
+w każdej z co najmniej dwóch składowych
+$v$ ma co najmniej jednego sąsiada.
+Stosujemy zachłanną kolejność z drugiej części
+stwierdzenia \ref{prop:gw-greedy-color},
+z paletą $\Delta$ kolorów i korzeniem $v$;
+wszystkie pozostałe stopnie są co najwyżej $\Delta$.
+Permutując nazwy kolorów w każdym podgrafie,
+uzgadniamy kolor $v$. Nie ma krawędzi między
+różnymi składowymi grafu $G-v$, więc otrzymujemy
+kolorowanie całego $G$.
+
+Pozostaje przypadek grafu regularnego
+i dwuspójnego. Z lematu \ref{lem:gw-brooks-pair}
+wybieramy niesąsiadujące $a,b$ o wspólnym
+sąsiedzie $v$, przy czym $G-\{a,b\}$ jest spójny.
+Najpierw obu $a,b$ nadajemy ten sam kolor.
+Następnie pozostałe wierzchołki kolorujemy
+w kolejności nierosnącej odległości od $v$
+w spójnym grafie $G-\{a,b\}$.
+Każdy wierzchołek poza ostatnim $v$ ma jeszcze
+niepokolorowanego sąsiada na najkrótszej
+ścieżce do $v$, więc widzi co najwyżej
+$\Delta-1$ już pokolorowanych sąsiadów.
+Dla ostatniego $v$ wszyscy sąsiedzi są
+pokolorowani, lecz $a,b$ mają ten sam kolor,
+zatem widzi on co najwyżej $\Delta-1$
+różnych kolorów. W każdym kroku wystarcza
+paleta $\Delta$ kolorów.
+\end{proof}
+
+\begin{przyklad}[Ostrość wyjątków twierdzenia Brooksa]
+Dla grafu pełnego $K_n$ mamy $\Delta=n-1$ i $\chi=n$,
+gdyż każda para wierzchołków jest sąsiednia.
+Dla cyklu nieparzystego $C_{2k+1}$, $k\geq1$,
+zachodzi $\Delta=2$ i $\chi=3$:
+dwukolorowanie wymagałoby naprzemiennych kolorów,
+co jest niemożliwe przy nieparzystej długości;
+trzy kolory wystarczają ze stwierdzenia
+\ref{prop:gw-greedy-color}.
+Tych wyjątków nie można usunąć.
+\end{przyklad}
+
+\section{Kolorowanie krawędzi i graf liniowy}
+\label{sec:gw-edge-coloring}
+
+\begin{definicja}[Indeks chromatyczny]
+\label{def:gw-edge-color}
+Niech $G=(V,E)$ będzie skończonym grafem
+nieskierowanym bez pętli (dopuszczamy
+krawędzie równoległe).
+Poprawnym kolorowaniem krawędzi przy użyciu
+$q$ kolorów nazywamy funkcję
+$c\colon E\to\{1,\ldots,q\}$, dla której
+dwie różne krawędzie o wspólnym końcu
+mają różne kolory. Najmniejszą liczbę kolorów
+oznaczamy przez $\chi'(G)$ i nazywamy
+indeksem chromatycznym. Dla $E=\varnothing$
+przyjmujemy $\chi'(G)=0$.
+\end{definicja}
+
+Każda klasa koloru jest skojarzeniem
+w sensie rozdziału \ref{ch:tg-skojarzenia}.
+Dla grafu o co najmniej jednym wierzchołku
+$\chi'(G)\geq\Delta(G)$, ponieważ wszystkie
+krawędzie incydentne z wierzchołkiem
+maksymalnego stopnia wymagają różnych kolorów.
+W multigrafie bez pętli stopnie liczą
+krawędzie równoległe oddzielnie.
+
+Przypomnijmy graf liniowy $L(G)$ z definicji
+\ref{def:gw-line-graph}: jego wierzchołkami są
+krawędzie $G$, a dwie różne krawędzie są w nim
+sąsiednie wtedy i tylko wtedy, gdy mają wspólny koniec.
+Tę samą definicję stosujemy także do multigrafu
+bez pętli; każda z krawędzi równoległych pozostaje
+odrębnym wierzchołkiem grafu liniowego.
+
+
+\begin{stwierdzenie}[Kolorowania grafu liniowego]
+Dla skończonego grafu bez pętli zachodzi
+$\chi'(G)=\chi(L(G))$.
+Jeżeli $G$ jest prosty i ma co najmniej jedną krawędź,
+to $\Delta(L(G))\leq2\Delta(G)-2$,
+a w konsekwencji $\chi'(G)\leq2\Delta(G)-1$.
+\end{stwierdzenie}
+\begin{proof}
+Funkcja określona na krawędziach $G$ jest
+tą samą funkcją na wierzchołkach $L(G)$.
+Warunki poprawności są identyczne przez
+definicję sąsiedztwa grafu liniowego;
+stąd równość minimalnych liczb kolorów
+(także dla pustego zbioru krawędzi).
+Dla prostego grafu $G$ na mocy stwierdzenia
+\ref{prop:gw-line-graph-count} stopień wierzchołka
+$e=uv$ w grafie liniowym wynosi
+$d_G(u)+d_G(v)-2$, ponieważ pozostałe krawędzie
+przy $u$ i przy $v$ są parami różne.
+Otrzymujemy oszacowanie stopni i stosujemy
+stwierdzenie \ref{prop:gw-greedy-color}.
+\end{proof}
+
+\begin{twierdzenie}[Twierdzenie Kőniga o kolorowaniu krawędzi]
+\label{thm:gw-konig-edge-color}
+Dla skończonego dwudzielnego multigrafu
+bez pętli $G$ o niepustym zbiorze wierzchołków
+zachodzi $\chi'(G)=\Delta(G)$.
+\end{twierdzenie}
+\begin{proof}
+Dolne oszacowanie jest oczywiste.
+Ustalmy $D=\Delta(G)$. Jeśli $D=0$, nie ma
+krawędzi. Dla $D\geq1$ będziemy kolorować
+krawędzie kolejno, zawsze używając palety
+$\{1,\ldots,D\}$.
+Rozważmy niepokolorowaną krawędź $xy$
+i poprawne kolorowanie wszystkich krawędzi,
+które już rozpatrzyliśmy.
+Ponieważ $xy$ pozostaje bez koloru, każdy z $x,y$
+ma co najwyżej $D-1$ pokolorowanych krawędzi
+incydentnych. Istnieją więc kolory $\alpha,\beta$
+brakujące odpowiednio przy $x,y$. Jeżeli pewien
+kolor brakuje przy obu końcach, nadajemy go $xy$.
+
+W przeciwnym razie $\alpha\ne\beta$,
+$\beta$ występuje przy $x$, a $\alpha$ przy $y$.
+Rozpatrzmy podgraf pokolorowanych krawędzi
+o kolorach $\alpha,\beta$. Przy każdym wierzchołku
+jest co najwyżej jedna krawędź każdego koloru,
+więc jego składowe są ścieżkami, cyklami
+(także cyklami z dwóch krawędzi równoległych)
+lub izolowanymi wierzchołkami.
+Wierzchołek $x$ jest końcem ścieżki, której
+pierwsza krawędź ma kolor $\beta$.
+Gdyby $y$ należał do tej samej składowej,
+byłby jej drugim końcem (brakuje przy nim $\beta$),
+a ostatnia krawędź miałaby kolor $\alpha$.
+Ścieżka o naprzemiennych kolorach, zaczynająca się
+od $\beta$ i kończąca na $\alpha$, ma parzystą
+długość. Przeczy to dwudzielności, gdyż $x,y$
+należą do przeciwnych klas (łączy je $xy$).
+
+Zamieniamy kolory $\alpha,\beta$ na całej
+składowej zawierającej $x$.
+Poprawność jest zachowana: każda krawędź
+o jednym z tych kolorów incydentna z wierzchołkiem
+składowej sama należy do składowej, więc
+nie może pojawić się konflikt na jej granicy.
+Teraz $\beta$ brakuje przy $x$, a przy $y$
+nadal go brakuje, bo jego składowa nie została
+zmieniona. Kolorujemy $xy$ kolorem $\beta$.
+Powtarzając procedurę, kolorujemy wszystkie krawędzie.
+\end{proof}
+
+\section{Twierdzenie Vizinga o indeksie chromatycznym}
+\label{sec:gw-vizing}
+
+Dla ogólnego grafu prostego $\Delta$ kolorów
+nie zawsze wystarcza, lecz wystarczy
+o jeden więcej. Przed dowodem wprowadzimy
+operację, która pozwala przenosić miejsce
+niepokolorowanej krawędzi.
+
+\begin{definicja}[Wachlarz Vizinga]
+\label{def:gw-vizing-fan}
+Niech wszystkie krawędzie skończonego grafu prostego
+poza jedną krawędzią $xy$ mają poprawne kolory
+z ustalonej palety $C$. Mówimy, że kolor brakuje
+przy wierzchołku, jeżeli żadna pokolorowana
+krawędź incydentna z nim nie ma tego koloru.
+Wachlarzem przy $x$ nazywamy ciąg parami różnych
+sąsiadów $y_0=y,y_1,\ldots,y_k$ taki, że
+dla $i=1,\ldots,k$ kolor krawędzi $xy_i$
+brakuje przy $y_{i-1}$.
+\end{definicja}
+
+\begin{lemat}[Przesunięcie kolorów w wachlarzu]
+\label{lem:gw-vizing-rotation}
+Dla wachlarza z definicji \ref{def:gw-vizing-fan}
+oraz $j\in\{0,\ldots,k\}$ można przenieść
+miejsce niepokolorowanej krawędzi z $xy_0$
+na $xy_j$, nie zmieniając pozostałych
+krawędzi poza tym prefiksem wachlarza
+ani zbioru kolorów występujących przy $x$.
+\end{lemat}
+\begin{proof}
+Dla $i=1,\ldots,j$ przenosimy kolor z
+$xy_i$ na aktualnie niepokolorowaną krawędź
+$xy_{i-1}$, pozostawiając $xy_i$ niepokolorowaną.
+W chwili przenoszenia ten kolor nie występuje
+na innych krawędziach przy $x$, ponieważ
+kolorowanie przed operacją jest poprawne.
+Przy $y_{i-1}$ brakowało go przed rozpoczęciem
+procedury, a od tego czasu jedyną zmianą
+przy $y_{i-1}$ mogło być usunięcie
+koloru z krawędzi $xy_{i-1}$.
+Prostota grafu i różność sąsiadów gwarantują,
+że wcześniejsze przeniesienia nie modyfikują
+innych krawędzi przy tym wierzchołku.
+Zatem nie powstaje konflikt koloru.
+Każdy krok jedynie przenosi kolor między
+krawędziami przy $x$, więc zbiór tych kolorów
+nie zmienia się. Po $j$ krokach zachodzi teza.
+Dla $j=0$ nic nie robimy.
+\end{proof}
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[x=1.0cm,y=1cm]
+\begin{scope}[shift={(-3,0)}]
+\node[tgBlueVertex] (x) at (0,0) {$x$};
+\foreach \j/\ang in {0/65,1/108,2/151,3/194}{
+ \node[tgVertex] (a\j) at (\ang:1.75) {$y_{\j}$};
+}
+\draw[dashed,thick] (x)--(a0);
+\draw[blue,thick] (x)--node[above right]{$c_1$}(a1);
+\draw[teal,thick] (x)--node[above]{$c_2$}(a2);
+\draw[red,thick] (x)--node[below]{$c_3$}(a3);
+\node[font=\footnotesize] at (0,-1.2) {przed przesunięciem};
+\end{scope}
+\draw[->,thick] (-.85,.3)--(.6,.3);
+\begin{scope}[shift={(3.1,0)}]
+\node[tgBlueVertex] (x) at (0,0) {$x$};
+\foreach \j/\ang in {0/65,1/108,2/151,3/194}{
+ \node[tgVertex] (a\j) at (\ang:1.75) {$y_{\j}$};
+}
+\draw[blue,thick] (x)--node[right]{$c_1$}(a0);
+\draw[teal,thick] (x)--node[above right]{$c_2$}(a1);
+\draw[red,thick] (x)--node[above]{$c_3$}(a2);
+\draw[dashed,thick] (x)--(a3);
+\node[font=\footnotesize] at (0,-1.2) {po przesunięciu};
+\end{scope}
+\end{tikzpicture}
+\caption{Przesunięcie pełnego wachlarza o trzech
+pokolorowanych krawędziach. Kolor $c_i$ brakuje
+przed przesunięciem przy $y_{i-1}$, a linia przerywana
+oznacza krawędź bez koloru.}
+\label{fig:gw-vizing-fan}
+\end{figure}
+
+\begin{twierdzenie}[Twierdzenie Vizinga]
+\label{thm:gw-vizing}
+Dla skończonego grafu prostego o niepustym
+zbiorze wierzchołków zachodzi
+\[
+\Delta(G)\leq\chi'(G)\leq\Delta(G)+1.
+\]
+\end{twierdzenie}
+\begin{proof}
+Dolne oszacowanie wynika z definicji.
+Ustalmy paletę $C=\{1,\ldots,\Delta+1\}$,
+gdzie $\Delta=\Delta(G)$.
+Prowadzimy indukcję względem liczby krawędzi,
+trzymając paletę ustaloną dla grafu $G$
+(czyli dla każdego podgrafu stopień maksymalny
+jest co najwyżej $\Delta$).
+Graf bez krawędzi ma puste kolorowanie.
+Po usunięciu jednej krawędzi $xy$ i zastosowaniu
+założenia indukcyjnego wszystkie pozostałe
+krawędzie są poprawnie pokolorowane.
+Przy każdym wierzchołku brakuje co najmniej
+jednego koloru, ponieważ stopień nie przekracza
+$\Delta$.
+
+Zaczynając od $y_0=y$, budujemy wachlarz
+przy $x$, którego nie da się przedłużyć: dopisujemy
+nowego sąsiada, jeśli kolor krawędzi
+łączącej go z $x$ brakuje przy ostatnim
+wierzchołku obecnego wachlarza.
+Skończoność grafu gwarantuje zakończenie
+tej procedury, a jej wynik można wybrać
+tak, że nie da się go przedłużyć.
+Niech $y_k$ będzie ostatnim wierzchołkiem
+i niech $\beta$ będzie kolorem brakującym przy nim,
+a $\alpha$ kolorem brakującym przy $x$.
+Jeżeli $\beta$ brakuje również przy $x$,
+przesuwamy wachlarz aż do $y_k$ na mocy
+lematu \ref{lem:gw-vizing-rotation}.
+Kolor $\beta$ nadal brakuje przy $x$ i $y_k$
+(przy $y_k$ usunięto tylko kolor z $xy_k$).
+Nadajemy go niepokolorowanej krawędzi i kończymy.
+
+W przeciwnym razie przy $x$ jest dokładnie
+jedna krawędź koloru $\beta$. Jej drugi koniec
+musi należeć do wachlarza, bo inaczej
+moglibyśmy go dopisać za $y_k$, wbrew
+maksymalności. Zatem jest to $xy_j$
+dla pewnego $1\leq j\leq k$.
+Kolor $\beta$ brakuje też przy $y_{j-1}$
+z definicji wachlarza; wierzchołki
+$y_{j-1}$ i $y_k$ są różne.
+
+W podgrafie pokolorowanych krawędzi o kolorach
+$\alpha,\beta$ składowa zawierająca $x$
+jest ścieżką, gdyż $\alpha$ brakuje przy $x$,
+a $\beta$ występuje przy nim dokładnie raz.
+Zamieniamy te dwa kolory na całej ścieżce.
+Jak w dowodzie twierdzenia
+\ref{thm:gw-konig-edge-color} nie tworzy to
+konfliktów: żadna krawędź o jednym z tych kolorów
+nie łączy składowej z jej dopełnieniem.
+Po zamianie kolor $\beta$ brakuje przy $x$,
+a krawędź $xy_j$ ma kolor $\alpha$.
+Żadna inna krawędź wachlarza nie zmieniła koloru,
+gdyż pierwotnie ani $\alpha$, ani kolejny $\beta$
+nie występowały przy $x$.
+
+Rozpatrzmy dwa przypadki. Jeżeli $y_{j-1}$
+nie należy do zamienianej ścieżki, to nadal
+brakuje przy nim $\beta$. Prefiks
+$y_0,\ldots,y_{j-1}$ jest nadal wachlarzem:
+wszystkie jego kolory były różne od
+$\alpha,\beta$, więc ich brak przy właściwych
+poprzednikach nie został zmieniony.
+Przesuwamy prefiks, po czym kolorujemy
+$xy_{j-1}$ kolorem $\beta$.
+
+Jeżeli natomiast $y_{j-1}$ należy do ścieżki,
+musi być jej drugim końcem: przed zamianą
+brakowało przy nim $\beta$, w składowej nie
+może być więc wierzchołkiem stopnia dwa.
+Po zamianie brakuje przy nim $\alpha$, a więc
+nowy kolor $\alpha$ krawędzi $xy_j$
+brakuje przy jej poprzedniku $y_{j-1}$.
+Wszystkie pozostałe warunki wachlarza
+są zachowane, bo dotyczą kolorów różnych
+od dwóch zamienianych. Wierzchołek $y_k$
+nie należy do tej ścieżki: również brakowało
+przy nim $\beta$, a byłby innym końcem tej
+samej ścieżki niż $x$ i $y_{j-1}$. Przy $y_k$
+nadal brakuje $\beta$. Przesuwamy zatem
+cały wachlarz i nadajemy $xy_k$ kolor $\beta$.
+
+W obu przypadkach otrzymaliśmy poprawne
+kolorowanie wszystkich krawędzi
+przy użyciu $\Delta+1$ kolorów.
+To kończy dowód przez indukcję.
+\end{proof}
+
+\begin{uwaga}[Dwie klasy Vizinga]
+Grafy proste z $\chi'(G)=\Delta(G)$
+nazywamy grafami pierwszej klasy (Vizinga),
+a grafy z $\chi'(G)=\Delta(G)+1$ grafami
+drugiej klasy. Twierdzenie
+\ref{thm:gw-konig-edge-color}
+pokazuje, że grafy dwudzielne należą do pierwszej
+klasy. Na cyklu nieparzystym naprzemienne
+kolorowanie krawędzi dwoma kolorami jest niemożliwe,
+więc ma on indeks chromatyczny trzy
+i należy do drugiej klasy.
+\end{uwaga}
+
+\begin{przyklad}[Indeks chromatyczny grafu pełnego]
+\label{ex:gw-complete-edge-color}
+Dla $n\geq2$ zachodzi
+\[
+\chi'(K_n)=
+\begin{cases}
+n-1,&n\text{ parzyste},\\
+n,&n\text{ nieparzyste}.
+\end{cases}
+\]
+Jeżeli $n$ jest nieparzyste, każde skojarzenie
+ma co najwyżej $(n-1)/2$ krawędzi.
+Przy $n(n-1)/2$ krawędziach potrzeba więc
+co najmniej $n$ kolorów, a twierdzenie
+\ref{thm:gw-vizing} daje dokładnie tyle.
+
+Dla $n=2r$ oznaczmy wierzchołki przez
+$\infty$ oraz elementy $\mathbb Z/(2r-1)\mathbb Z$.
+Dla każdego $a$ w tej grupie bierzemy skojarzenie
+złożone z krawędzi $\{\infty,a\}$ oraz
+$\{a+j,a-j\}$ dla $j=1,\ldots,r-1$,
+gdzie rachunki w argumentach wykonujemy modulo $2r-1$.
+Jest to skojarzenie doskonałe: wszystkie niezerowe
+reszty modulo $2r-1$ rozkładają się na pary $\pm j$.
+Każda krawędź między dwiema różnymi resztami $u,v$
+występuje w dokładnie jednym takim skojarzeniu,
+wyznaczonym przez jedyne rozwiązanie $2a=u+v$
+w grupie o nieparzystym rzędzie.
+Zwróćmy uwagę, że $u-a$ jest niezerowe,
+a $v-a=-(u-a)$, więc para należy do skojarzenia
+o tym indeksie. Krawędź z $\infty$ występuje
+w skojarzeniu oznaczonym przez jej drugi koniec.
+Otrzymaliśmy $2r-1$ rozłącznych skojarzeń
+pokrywających cały graf, czyli poprawne
+kolorowanie tyloma kolorami.
+Dla $r=1$ grupą jest grupa trywialna
+i jedyne skojarzenie zawiera jedyną krawędź.
+Dolne oszacowanie $\chi'\geq\Delta=2r-1$
+kończy obliczenie.
+\end{przyklad}
+
+\section{Kolorowania listowe}
+\label{sec:gw-list-coloring}
+
+\begin{definicja}[Kolorowanie z list]
+\label{def:gw-list-color}
+Niech $G=(V,E)$ będzie skończonym grafem prostym.
+Każdemu wierzchołkowi $v$ przypisujemy
+skończoną listę $A_v$ dopuszczalnych kolorów.
+Poprawnym kolorowaniem z list nazywamy
+funkcję $c\colon V\to\bigcup_{v\in V}A_v$,
+dla której $c(v)\in A_v$ oraz $c(u)\ne c(v)$
+dla każdej krawędzi $uv$.
+Graf jest $k$-wybieralny, jeśli takie kolorowanie
+istnieje dla każdego przyporządkowania list
+o co najmniej $k$ kolorach w każdej z nich.
+Najmniejszą taką dodatnią liczbę $k$ dla grafu
+niepustego oznaczamy $\chi_\ell(G)$ i nazywamy
+listową liczbą chromatyczną.
+Dla grafu zerowego przyjmujemy $\chi_\ell(G)=0$.
+\end{definicja}
+
+\begin{definicja}[Zdegenerowanie grafu]
+Graf prosty $G$ jest $d$-zdegenerowany
+dla liczby całkowitej $d\geq0$, jeżeli każdy
+jego niepusty podgraf ma wierzchołek stopnia
+co najwyżej $d$ w tym podgrafie.
+\end{definicja}
+
+\begin{twierdzenie}[Kolorowanie listowe]
+\label{thm:gw-list-degenerate}
+Jeżeli skończony graf prosty jest $d$-zdegenerowany,
+to $\chi_\ell(G)\leq d+1$.
+Dla dowolnego niepustego grafu zachodzi ponadto
+$\chi(G)\leq\chi_\ell(G)\leq\Delta(G)+1$.
+\end{twierdzenie}
+\begin{proof}
+Kolejno usuwamy wierzchołek stopnia
+co najwyżej $d$ w aktualnym niepustym podgrafie.
+Skończoność gwarantuje, że otrzymamy kolejność
+wszystkich wierzchołków. Kolorujemy je w
+odwrotnej kolejności. Gdy ponownie umieszczamy
+wierzchołek w grafie, ma on nie więcej niż
+$d$ już pokolorowanych sąsiadów: są to
+sąsiedzi pozostający w podgrafie w chwili jego
+usunięcia. Lista o co najmniej $d+1$ kolorach
+zawiera więc kolor niewystępujący na tych
+sąsiadach. Otrzymujemy poprawne kolorowanie
+dla dowolnych takich list.
+W każdym podgrafie stopień jest co najwyżej
+$\Delta(G)$, zatem $G$ jest $\Delta(G)$-zdegenerowany.
+Dolna nierówność wynika z przypisania wszystkim
+wierzchołkom identycznej palety $k$ kolorów.
+\end{proof}
+
+\begin{wniosek}[Kolorowania listowe grafów planarnych]
+Każdy skończony prosty graf planarny jest
+6-wybieralny, a każdy skończony prosty graf
+zewnętrznie planarny jest 3-wybieralny.
+\end{wniosek}
+\begin{proof}
+Planarność i zewnętrzna planarność przechodzą
+na podgrafy. Lemat \ref{lem:tg-planar-small-degree}
+daje w niepustych podgrafach planarnych stopień
+co najwyżej 5, a lemat
+\ref{lem:tg-outerplanar-degree-two} w podgrafach
+zewnętrznie planarnych stopień co najwyżej 2.
+Stosujemy twierdzenie \ref{thm:gw-list-degenerate}.
+\end{proof}
+
+\begin{przyklad}[Graf dwudzielny, który nie jest 2-wybieralny]
+\label{ex:gw-k33-list}
+Niech $G=K_{3,3}$. W każdej z dwóch klas
+dwudzielności przypisujemy trzem wierzchołkom
+odpowiednio listy
+$\{1,2\},\{1,3\},\{2,3\}$.
+Żadna pojedyncza liczba ze zbioru
+$\{1,2,3\}$ nie należy do wszystkich trzech
+list jednej klasy. W każdej klasie trzeba
+więc użyć przynajmniej dwóch różnych kolorów.
+Ponieważ wszystkie wierzchołki jednej klasy
+są sąsiadami wszystkich wierzchołków drugiej,
+zbiory użytych kolorów klas muszą być rozłączne.
+Potrzebne byłyby co najmniej cztery różne kolory,
+choć dostępne są tylko trzy. Sprzeczność.
+Mamy $\chi(G)=2$, ale $\chi_\ell(G)>2$.
+\end{przyklad}
+
+\begin{uwaga}[Zakres twierdzeń o kolorowaniach]
+Kolorowanie grafu liniowego odpowiada kolorowaniu
+krawędzi, a nie kolorowaniu ścian grafu planarnego.
+Kolorowanie listowe ma silniejsze wymagania
+niż zwykłe kolorowanie, dlatego nie wolno
+przenosić automatycznie twierdzeń o zwykłej
+liczbie chromatycznej na listową.
+Twierdzenie Brooksa dotyczy wierzchołków,
+a twierdzenia Kőniga i Vizinga dotyczą krawędzi;
+warunek prostoty jest w twierdzeniu Vizinga istotny.
+\end{uwaga}
