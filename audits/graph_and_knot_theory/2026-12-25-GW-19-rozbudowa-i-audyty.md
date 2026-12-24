@@ -27,3 +27,10 @@ Data 25 XII 2026. Pełny zakres rozdziału: 4 sekcje, 1 nowa podsekcja, 5 defini
 - R3: poprawiono kalkę „podpisany” na laplasjan/graf z wagami ze znakami; pełne nazwy, identyczność, orientacje, rozpiętość. S3: brak całek, kontrola znaków w eta/epsilon, t i A, pętli, matryc i sum. Context scan zero. Reader 57 dokumentów, 1401 etykiet, 1162/1162 rozwiązanych odsyłaczy, zero błędów i ostrzeżeń. Strict 57/57.
 
 - Pełny lokalny PDF: 660 stron, 4456129 B, dwa końcowe przebiegi bez ostrzeżeń i błędów; przegląd renderów stron fizycznych 493–505 (cały GW19 i początek kolejnego rozdziału): poprawne granice, położenie rysunków, brak obcięcia i kolizji.
+
+## Odbiór formalny 25 XII
+- Commit źródłowy ac550d2693352358a5b26933eb801a9066c19732, blob de68d791c351334331aa0d446309c4e9b084219b.
+- GW19 51684322622, models 159767063627; notation, Polish, scope and routers 2/3–3/3 PASS. Structural jobs not triggered by this change; local strict 57/57 PASS.
+- Canonical 51684322332 PASS; Reader 1162/1162, 1401 etykiet, zero błędów.
+- Lokalny PDF 660 stron, 4456129 B bez ostrzeżeń; wizualnie 493–505 PASS.
+- Pełne 2M, 2DG-01, E3/R3/S3; 13 dowodów, 5 przykładów, 2 ilustracje; 839 nowych i 1030 wcześniejszych testów PASS.
