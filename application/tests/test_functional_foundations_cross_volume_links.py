@@ -27,8 +27,8 @@ EXPECTED = {
     "FA-12": {"ME-14::thm:riesz-fischer-14", "ME-15::thm:dual-lp-15",
               "ME-21::thm:compact-riesz-21"},
     "RTPC-17": {"AM1-20::ma1:thm:linear-approximation"},
-    "RTPC-18": {"LA-08::def:lin8-wieloliniowe", "AM1-23::ma1:thm:taylor-peano"},
-    "RTPC-21": {"AM1-29::ma1:def:riemann-sum"},
+    "RTPC-18": {"LA-08::def:lin8-wieloliniowe", "AM1-24::ma1:thm:taylor-peano"},
+    "RTPC-21": {"AM1-30::ma1:def:riemann-sum"},
     "FSG-04": {"AM1-25::ma1:def:convex-function"},
     "FA-19": {"PDE-07::def:pde7-distribution"},
     "FA-20": {"PDE-07::def:pde7-derivative"},
@@ -47,8 +47,8 @@ class FunctionalFoundationsCrossVolumeLinks(unittest.TestCase):
         am1_owners = {
             "AM1-25::ma1:thm:convex-support": "AM1-26",
             "AM1-25::ma1:def:convex-function": "AM1-26",
-            "AM1-29::ma1:def:riemann-sum": "AM1-30",
-            "AM1-23::ma1:thm:taylor-peano": "AM1-24",
+            "AM1-30::ma1:def:riemann-sum": "AM1-30",
+            "AM1-24::ma1:thm:taylor-peano": "AM1-24",
             "AM1-20::ma1:thm:linear-approximation": "AM1-21"
         }
         required.update((src, lab, am1_owners[lab]) for src, lab, _ in original_am1)
