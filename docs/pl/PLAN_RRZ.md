@@ -43,7 +43,7 @@ Decyzja Dariusza: osobny, porządny wykład, bez dublowania rozwiniętej teorii 
 | RRZ-29 | Układy zachowawcze i rozpraszające, równania Lagrange’a i Hamiltona, całki pierwsze, separatrysy | odbiór matematyczny i standardy zakończone |
 | RRZ-30 | Jawna i niejawna metoda Eulera: zgodność, stabilność, zbieżność, błąd globalny | odbiór matematyczny i standardy zakończone |
 | RRZ-31 | Metody Rungego–Kutty, rząd, estymacja błędu i adaptacja kroku | odbiór matematyczny i standardy zakończone |
-| RRZ-32 | Metody Adamsa i BDF, warunki Dahlquista | plan |
+| RRZ-32 | Metody Adamsa i BDF, warunki Dahlquista | odbiór matematyczny i standardy zakończone |
 | RRZ-33 | Sztywność, A-stabilność, L-stabilność, metody symplektyczne | plan |
 | RRZ-34 | Numeryczne zagadnienia brzegowe i praktyczne porównanie metod | plan |
 
