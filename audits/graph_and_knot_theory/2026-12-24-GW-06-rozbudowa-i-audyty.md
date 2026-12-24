@@ -9,3 +9,6 @@ DG-01 ×2: typy pierścienia/modułu/przestrzeni, określono dziedzinę K i Z, o
 
 Modele: 1699 grafów z losowanymi orientacjami, 6796 przypadków rzędu nad F2,F3,F5,F7 i baz fundamentalnych przekrojów. Historyczne izolowane funkcje z foundations: TU 75/3040, bazy całkowite 75/150/654, ekstremalne przepływy 75/1279/418, całkowity obraz brzegu 75/760/59808/12728, ortogonalność 1099/59809/340, rzuty Hodge'a 75/4165. PASS.
 Reader 48 źródeł, 1062 etykiety, 863/863 odsyłaczy, strict i context_scan PASS. Lokalny skład 529 stron 3707337 B zero ostrzeżeń/overfull/underfull, viz fizyczne 229–235. Dedykowany CI do odbioru po zapisie.
+
+## Odbiór techniczny na ITER6
+Źródło dd9f04560bdda6cc3cf3f852c4909ef0f8fb351b, blob 3ef916f75c882f854c6aab699f6cca7cc3e77b28. Dedicated GW06 51648459367 job 159648207539: wszystkie kroki (nowe modele, 6 historycznych funkcji, strict) wykonane PASS. Canonical 51648459363, language 51648459326, notation 51648459338, scope 51648459376, routers 51648459494/51648459511 PASS.
