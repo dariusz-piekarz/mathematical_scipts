@@ -31,7 +31,7 @@ Decyzja Dariusza: osobny, porządny wykład, bez dublowania rozwiniętej teorii 
 | RRZ-17 | Teoria Floqueta, monodromia i stabilność układów nieautonomicznych | odbiór matematyczny i standardy zakończone |
 | RRZ-18 | Liniowe zagadnienia brzegowe, funkcja Greena i alternatywa Fredholma | odbiór matematyczny i standardy zakończone |
 | RRZ-19 | Zagadnienie Sturma–Liouville’a, widmo, ortogonalność, kompletność i oscylacje | odbiór matematyczny i standardy zakończone |
-| RRZ-20 | Nieliniowe zagadnienia brzegowe, strzelanie i podstawy metod wariacyjnych | plan |
+| RRZ-20 | Nieliniowe zagadnienia brzegowe, strzelanie i podstawy metod wariacyjnych | odbiór matematyczny i standardy zakończone |
 | RRZ-21 | Przepływy, portrety fazowe, zbiory niezmiennicze i graniczne | plan |
 | RRZ-22 | Równowagi, linearyzacja i klasyfikacja osobliwości | plan |
 | RRZ-23 | Stabilność Lapunowa i zasada LaSalle'a | plan |
