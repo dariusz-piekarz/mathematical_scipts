@@ -268,3 +268,9 @@ katalogu i master, unikalnością i istnieniem źródeł.
 Cztery funkcje integracji PASS przy 45 rozdziałach.
 Pozostałe modele i ich asercje matematyczne bez zmian.
 Automatyczny odbiór historyczny korekty w toku.
+Formalny odbiór rozdziału GW46 na podstawie dedykowanego
+CI/models/browser, canonical, R/J i lokalnego pełnego składu:
+PASS. Rewalidacja pojedynczego odsyłacza GW05 PASS.
+Historyczny globalny workflow 51634042394 na korekcie
+fda2b843 nadal trwa w momencie niniejszego odbioru;
+nie przypisujemy mu PASS. Odbiór całego skryptu oddzielnie.
