@@ -137,3 +137,7 @@ PASS. Lokalny skład końcowy tylko GW po dwóch przebiegach:
 462 strony, 3303222 bajty, zero ostrzeżeń i przepełnień.
 Odbiór wizualny fizycznych 82–93, w tym nowy diagram
 na stronie 92: czytelny układ, brak kolizji.
+
+Odbiór zdalny e1c9ab90d9a078201059172982c4fd6f0e475029: GW04 51629739570 models 159585829208 PASS; canonical 51629739682, notation 51629739737, language 51629739552, scope contract 51629739629 and scoped routers 2/3 51629739777, 3/3 51629739703 PASS.
+Dedykowany job wykonał oba kroki testów, nie były pominięte.
+Formalne zakończenie GW04.
