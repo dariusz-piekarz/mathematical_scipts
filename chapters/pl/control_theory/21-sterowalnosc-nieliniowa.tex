@@ -1,0 +1,741 @@
+\chapter{Sterowalność nieliniowa i nawiasy Liego}
+\label{ch:ts21-nonlinear-control}
+\index{sterowalność!nieliniowa}
+\index{warunek rzędu}
+\index{twierdzenie Chow--Rashevskiego}
+\index{nawias Liego}
+
+\noindent\textbf{Cel rozdziału.}
+W układzie liniowym sterowalność wynika z odpowiedniej
+rangi macierzy złożonej z \(B,AB,\ldots\).
+Dla układów nieliniowych rolę nowych kierunków
+ruchu mogą pełnić nawiasy Liego pól sterujących.
+Wyprowadzimy geometryczny mechanizm ich powstawania
+i udowodnimy warunek sterowalności dla układów
+bez dryfu. Oddzielnie rozliczymy ograniczenia tych
+wyników dla ogólnych układów z dryfem oraz możliwość
+wykorzystania sterowalnej linearyzacji wokół równowagi.
+
+\section{Pojęcia lokalnej osiągalności}
+\label{sec:ts21-local}
+
+Niech \(M\) będzie gładką rozmaitością bez brzegu
+wymiaru \(n\ge1\), a
+\(X_0,X_1,\ldots,X_m\), \(m\ge1\), gładkimi polami
+wektorowymi na \(M\).
+Układ afiniczny względem sterowania ma postać
+\begin{equation}
+ \dot x(t)=X_0(x(t))+\sum_{j=1}^m u_j(t)X_j(x(t)),
+ \label{eq:ts21-affine}
+\end{equation}
+gdzie \(u=(u_1,\ldots,u_m)\) przyjmuje wartości w
+ustalonym zbiorze \(U\subset\mathbb R^m\).
+Pole \(X_0\) nazywamy dryfem.
+W szczególności gdy \(X_0=0\), układ jest bez dryfu.
+W części geometrycznej dopuszczamy sterowania
+przedziałami stałe, przyjmujące skończenie wiele
+wartości w \(U\) na rozpatrywanym horyzoncie.
+Rozwiązania uzyskujemy jako skończone złożenia
+lokalnych przepływów odpowiednich pól.
+
+\begin{definicja}[Lokalna osiągalność w małym czasie]
+\label{def:ts21-local}
+Dla \(x_0\in M\), otwartego otoczenia \(W\subset M\)
+punktu \(x_0\) i \(T>0\) przez
+\(\mathcal R_{\le T}(x_0;W)\) oznaczamy zbiór punktów
+osiągalnych z \(x_0\) w pewnym czasie \(t\in[0,T]\)
+przez dopuszczalne trajektorie zawarte w \(W\).
+Przez \(\mathcal R_T(x_0;W)\) oznaczamy analogiczny
+zbiór dla dokładnego czasu \(T\).
+Mówimy, że układ ma lokalną dostępność z \(x_0\)
+w małym czasie, jeśli dla każdego \(W,T\) zbiór
+\(\mathcal R_{\le T}(x_0;W)\) ma niepuste wnętrze
+w \(M\).
+Mówimy, że układ jest lokalnie sterowalny w małym
+czasie z \(x_0\) (ang. \emph{small-time local
+controllability}, STLC), jeśli dla każdego \(W,T\)
+punkt \(x_0\) należy do wnętrza
+\(\mathcal R_{\le T}(x_0;W)\).
+\end{definicja}
+
+Jeśli możliwe jest oczekiwanie w punkcie, osiągalność
+w czasie co najwyżej \(T\) można zamienić na osiągalność
+w czasie dokładnie \(T\), przez dodanie odpowiedniego
+okresu oczekiwania. Bez założenia o takiej możliwości
+nie utożsamiamy obu pojęć. Lokalna dostępność nie
+oznacza lokalnej sterowalności: wnętrze może znajdować
+się tylko po jednej stronie punktu początkowego.
+
+Dla pola \(X\) jego lokalny przepływ oznaczamy
+\(\Phi_t^X\). Twierdzenie o lokalnym przepływie
+(\atlasref{DG-02::thm:przeplyw}{twierdzenie o przepływie
+gładkiego pola}, DG-02) zapewnia gładką zależność
+od czasu i punktu, odwracalność lokalnych odwzorowań,
+\((\Phi_t^X)^{-1}=\Phi_{-t}^X\) na właściwych
+dziedzinach. W układzie bez dryfu, gdy
+\(\pm e_i\in U\), przepływ pola \(X_i\) przez czas
+dodatni realizujemy sterowaniem \(e_i\), a przez
+czas ujemny sterowaniem \(-e_i\) przez dodatnią
+długość czasu. Gdy \(0\in U\), w każdym stanie
+można także oczekiwać.
+
+\section{Nawias Liego i komutator przepływów}
+\label{sec:ts21-bracket}
+
+Dla dwóch gładkich pól \(X,Y\) na \(M\) korzystamy
+z nawiasu Liego jako komutatora derywacji
+\([X,Y]g=X(Yg)-Y(Xg)\) na funkcjach gładkich.
+W lokalnych współrzędnych
+(\atlasref{DG-02::eq:nawias-wspolrzedne}{wzór
+współrzędnościowy nawiasu Liego}, DG-02)
+\[
+ [X,Y](x)=DY(x)X(x)-DX(x)Y(x).
+\]
+Poza współrzędnymi jest to pole wektorowe,
+nie zależy od wyboru mapy.
+
+\begin{stwierdzenie}[Komutator małych przepływów]
+\label{prop:ts21-commutator}
+Dla gładkich pól \(X,Y\), we współrzędnych wokół
+ustalonego punktu \(x\), i dostatecznie małego
+\(|t|\), zachodzi
+\[
+ \Phi_{-t}^Y\circ\Phi_{-t}^X\circ\Phi_t^Y\circ\Phi_t^X(x)
+ =x+t^2[X,Y](x)+O(t^3).
+\]
+Reszta jest jednostajna dla \(x\) w dostatecznie
+małym zwartym otoczeniu, na którym wszystkie
+przepływy są określone.
+\end{stwierdzenie}
+\begin{proof}
+Rozwinięcia lokalnych przepływów wynikające
+z równania różniczkowego mają postać
+\[
+ \Phi_t^X(x)=x+tX(x)+\tfrac12t^2 DX(x)X(x)+O(t^3),
+quad
+ \Phi_t^Y(x)=x+tY(x)+\tfrac12t^2 DY(x)Y(x)+O(t^3).
+\]
+Jednostajność reszt wynika z gładkości przepływów
+i ograniczoności ich trzecich pochodnych czasowych
+na dostatecznie małym zwartym otoczeniu.
+Po złożeniu pierwszych dwóch przepływów (najpierw
+\(X\), potem \(Y\)) otrzymujemy, z pominięciem
+reszty \(O(t^3)\),
+\[
+ x+t(X+Y)+t^2(\tfrac12DX\,X+DY\,X+\tfrac12DY\,Y).
+\]
+W każdym składniku pochodne i wartości pól obliczamy
+w \(x\). Po zastosowaniu \(\Phi_{-t}^X\)
+wykorzystujemy
+\(
+ X(x+t(X+Y)+O(t^2))=X(x)+tDX(X+Y)+O(t^2)
+\)
+i dostajemy
+\[
+ x+tY+t^2(DY\,X-DX\,Y+\tfrac12 DY\,Y)+O(t^3).
+\]
+Ostatni przepływ \(\Phi_{-t}^Y\) usuwa wyraz
+pierwszego rzędu i składnik
+\(\tfrac12t^2DY\,Y\) po uwzględnieniu własnego
+wyrazu drugiego rzędu. Pozostaje
+\(t^2(DY\,X-DX\,Y)\), czyli żądany nawias.
+\end{proof}
+
+W układzie bez dryfu z symetrycznymi sterowaniami
+ruch odpowiadający komutatorowi trwa \(4|t|\)
+i tworzy przesunięcie rzędu \(t^2\) w nowym kierunku.
+Odwrócenie porządku dwóch pól zmienia znak nawiasu.
+Nie jest to stwierdzenie, że nawias jest po prostu
+dodatkowym sterowaniem: jest przybliżonym efektem
+złożenia dopuszczalnych ruchów.
+
+\begin{definicja}[Algebra Liego pól sterujących]
+\label{def:ts21-lie}
+Niech \(\mathfrak L\) będzie najmniejszą rzeczywistą
+przestrzenią liniową gładkich pól wektorowych
+na \(M\), zawierającą \(X_1,\ldots,X_m\)
+i zamkniętą na nawias Liego.
+Jej wartością w punkcie \(x\) nazywamy podprzestrzeń
+\[
+ \mathfrak L(x)=\{Y(x):Y\in\mathfrak L\}\subset T_xM .
+\]
+Warunek pełnego rzędu nawiasów Liego w punkcie
+\(x\) oznacza \(\mathfrak L(x)=T_xM\).
+\end{definicja}
+
+\begin{lemat}[Generowanie przez zagnieżdżone nawiasy]
+\label{lem:ts21-words}
+Przestrzeń \(\mathfrak L\) jest rozpięta przez pola
+\(X_i\) oraz wszystkie pola postaci
+\[
+ [X_{i_1},[X_{i_2},\ldots,[X_{i_r},X_j]\ldots]],
+ \qquad r\ge1 .
+\]
+\end{lemat}
+\begin{proof}
+Każde pole z tej listy należy do \(\mathfrak L\).
+Niech \(V\) będzie ich liniową otoczką.
+Przez definicję \(V\) jest zamknięta na operacje
+\(Z\mapsto[X_i,Z]\).
+Udowodnimy, że jest zamknięta na nawias dowolnych
+dwóch słów z listy, indukcyjnie względem
+długości pierwszego słowa.
+Dla generatora \(X_i\) wynika to z poprzedniej
+obserwacji. Niech pierwsze słowo będzie postaci
+\([X_i,Z]\), gdzie \(Z\) ma mniejszą długość,
+a \(Y\) niech będzie drugim słowem. Z identyczności
+Jacobiego:
+\[
+ [[X_i,Z],Y]=[X_i,[Z,Y]]-[Z,[X_i,Y]] .
+\]
+Z założenia indukcyjnego \([Z,Y]\) jest kombinacją
+słów, więc pierwszy składnik należy do \(V\).
+Ponieważ \([X_i,Y]\) także jest słowem, drugi
+składnik należy do \(V\) na mocy tego samego
+założenia indukcyjnego.
+Dwuliniowość rozszerza to na całe \(V\).
+Zatem \(V\) jest algebrą Liego zawierającą
+generatory, więc z minimalności jest równa
+\(\mathfrak L\).
+\end{proof}
+
+\section{Warunek rzędu i twierdzenie Chow--Rashevskiego}
+\label{sec:ts21-chow}
+
+Udowodnimy twierdzenie o lokalnej sterowalności
+bez konstruowania formalnych ruchów wzdłuż
+każdego nawiasu jako nowych wejść. Zamiast tego
+wykorzystamy pola wypchnięte przez skończone
+złożenia oryginalnych przepływów.
+
+Niech \(x_0\in M\) i \(\varepsilon>0\).
+\(\varepsilon\)-krótkim słowem przepływów nazywamy
+lokalny dyfeomorfizm
+\[
+ \psi=\Phi_{t_l}^{X_{i_l}}\circ\cdots\circ
+       \Phi_{t_1}^{X_{i_1}},\qquad
+ \sum_{j=1}^l|t_j|<\varepsilon,
+\]
+dla którego \(\psi^{-1}\) jest określone w
+otoczeniu \(x_0\); dopuszczamy także identyczność.
+Niech
+\[
+ D_\varepsilon(x_0)=
+ \operatorname{span}_{\mathbb R}
+ \{(\psi_*X_i)(x_0):\psi\ \text{takie słowo},                          1\le i\le m\}.
+\]
+Każdy wektor po prawej leży w tej samej
+skończenie wymiarowej przestrzeni \(T_{x_0}M\).
+
+\begin{lemat}[Nawiasy wygenerowane przez krótkie przepływy]
+\label{lem:ts21-short-span}
+Dla każdego \(\varepsilon>0\) zachodzi
+\(\mathfrak L(x_0)\subset D_\varepsilon(x_0)\).
+\end{lemat}
+\begin{proof}
+Dla gładkich pól mamy
+\[
+ \frac{\mathrm d}{\mathrm dt}
+ \big|_{t=0}(\Phi_t^X)_*Y=-[X,Y],
+\]
+w sensie gładkich pól na dostatecznie małym otoczeniu.
+Jest to wersja twierdzenia o pochodnej Liego
+(\atlasref{DG-02::thm:lie-nawias}{pochodna Liego
+i nawias}, DG-02), ponieważ wypchnięcie przez
+\(\Phi_t^X\) jest cofnięciem przez \(\Phi_{-t}^X\).
+Znak można też sprawdzić wprost, różniczkując
+\(D\Phi_t^X(\Phi_{-t}^X(x))Y(\Phi_{-t}^X(x))\)
+w chwili 0.
+
+Weźmy dowolną skończoną listę generatorów
+\(X_{i_1},\ldots,X_{i_r},X_j\).
+Dla \(t=(t_1,\ldots,t_r)\) w dostatecznie małym
+otoczeniu zera wszystkie złożenia lokalnych
+przepływów i ich odwrotności są określone w
+odpowiednich otoczeniach punktu \(x_0\).
+Funkcja wektorowa
+\[
+ F(t)=((\Phi_{t_1}^{X_{i_1}})_*\cdots
+       (\Phi_{t_r}^{X_{i_r}})_*X_j)(x_0)
+       \in T_{x_0}M
+\]
+jest gładka; wypchnięcia składają się w
+wypchnięcie przez złożony dyfeomorfizm.
+O ile \(\sum|t_i|<\varepsilon\), mamy
+\(F(t)\in D_\varepsilon(x_0)\).
+Jej mieszana pochodna
+\(\partial_{t_1}\cdots\partial_{t_r}F(0)\)
+należy również do \(D_\varepsilon(x_0)\):
+można ją uzyskać jako granicę mieszanych
+ilorazów różnicowych złożonych z wartości
+\(F(t)\) w dostatecznie małym otoczeniu,
+a podprzestrzeń skończenie wymiarowa jest domknięta.
+Różniczkując kolejne wypchnięcia i korzystając
+z powyższej identyczności, otrzymujemy
+\[
+ \partial_{t_1}\cdots\partial_{t_r}F(0)
+ =(-1)^r[X_{i_1},[X_{i_2},\ldots,[X_{i_r},X_j]\ldots]](x_0).
+\]
+Dla \(r=0\) otrzymujemy generator \(X_j(x_0)\)
+ze słowa identycznościowego.
+Wszystkie zagnieżdżone nawiasy należą zatem do
+\(D_\varepsilon(x_0)\). Z Lematu~\ref{lem:ts21-words}
+wynika teza.
+\end{proof}
+
+\begin{twierdzenie}[Lokalne twierdzenie Chow--Rashevskiego]
+\label{thm:ts21-chow}
+Niech układ \eqref{eq:ts21-affine} będzie bez dryfu
+oraz niech \(0,\pm e_1,\ldots,\pm e_m\in U\).
+Jeśli w punkcie \(x_0\) zachodzi
+\(\mathfrak L(x_0)=T_{x_0}M\), to dla każdego otwartego
+otoczenia \(W\) punktu \(x_0\) i każdego \(T>0\)
+zbiór \(\mathcal R_T(x_0;W)\) zawiera otoczenie
+\(x_0\). W szczególności układ jest lokalnie
+sterowalny w małym czasie z \(x_0\).
+\end{twierdzenie}
+\begin{proof}
+Wybierzmy mapę wokół \(x_0\) i małą domkniętą
+kulę we współrzędnych o środku odpowiadającym
+\(x_0\), której przeciwobraz przez mapę zawiera się
+w \(W\). Niech \(r>0\) będzie jej promieniem.
+Współrzędnościowe normy wszystkich pól
+\(X_1,\ldots,X_m\) mają na tej kuli wspólne
+ograniczenie \(M_0\).
+Każdy czasowy przebieg złożony z tych pól
+i ich przeciwnych o łącznym czasie \(<r/(M_0+1)\),
+rozpoczynający się w \(x_0\), nie może wyjść z kuli:
+do pierwszej chwili wyjścia jego długość we
+współrzędnych byłaby mniejsza niż \(r\).
+
+Ustalmy \(0<T'<\min(T,r/(M_0+1))\) i
+\(0<\varepsilon<T'/(4n)\).
+Z Lematu~\ref{lem:ts21-short-span} i warunku rzędu
+wynika \(D_\varepsilon(x_0)=T_{x_0}M\).
+Możemy więc wybrać \(n\) pól
+\(Y_j=(\psi_j)_* X_{i_j}\), \(j=1,\ldots,n\),
+o wartościach w \(x_0\) tworzących bazę
+\(T_{x_0}M\), gdzie \(\psi_j\) są
+\(\varepsilon\)-krótkimi słowami.
+Każde \(Y_j\) jest gładkim polem w pewnym
+otoczeniu \(x_0\).
+
+Rozważmy gładkie odwzorowanie z małego otoczenia
+zera w \(\mathbb R^n\)
+\[
+ \Gamma(s_1,\ldots,s_n)=
+ \Phi_{s_n}^{Y_n}\circ\cdots\circ
+ \Phi_{s_1}^{Y_1}(x_0).
+\]
+Zachodzi \(\Gamma(0)=x_0\), a różniczka w 0
+przenosi \(j\)-ty wektor standardowy na
+\(Y_j(x_0)\), gdyż pozostałe przepływy w
+parametrze 0 są identycznościami.
+Różniczka jest izomorfizmem.
+Twierdzenie o funkcji odwrotnej, zastosowane
+w wybranej mapie, daje otoczenie \(x_0\)
+zawarte w obrazie dowolnego dostatecznie małego
+otoczenia zera.
+
+Przepływ pola wypchniętego jest sprzężeniem:
+\[
+ \Phi_s^{Y_j}=\psi_j\circ\Phi_s^{X_{i_j}}\circ\psi_j^{-1}
+\]
+na odpowiedniej wspólnej dziedzinie.
+Wynika to z różniczkowania prawej strony
+względem \(s\): prędkość wynosi \((\psi_j)_*X_{i_j}\),
+a wartość początkowa jest tożsama z punktem
+startowym. Jednoznaczność krzywych całkowych
+daje proponowany wzór. Każde takie sprzężenie
+można zrealizować przez dopuszczalne sterowania
+w czasie mniejszym niż \(2\varepsilon+|s_j|\),
+wykonując kolejno słowo odwrotne, przepływ
+generatora i słowo pierwotne.
+Zmniejszamy otoczenie parametrów tak, by
+\(\sum_j|s_j|<T'/2\) i wszystkie złożenia
+lokalnych przepływów były określone.
+Łączny czas jest wówczas mniejszy niż
+\(2n\varepsilon+T'/2<T'\).
+Z wcześniejszego oszacowania długości wynika,
+że trajektoria pozostaje w wybranej kuli,
+a więc w \(W\).
+Każdy punkt z uzyskanego otoczenia \(x_0\)
+jest zatem osiągalny w czasie mniejszym od \(T\).
+Dodając oczekiwanie z \(u=0\) przez pozostały czas,
+otrzymujemy dokładnie zbiór osiągalny w chwili \(T\).
+\end{proof}
+
+\begin{wniosek}[Globalne twierdzenie Chow--Rashevskiego]
+\label{cor:ts21-global}
+Jeżeli \(M\) jest spójna, a warunek
+\(\mathfrak L(x)=T_xM\) zachodzi w każdym jej
+punkcie, to w warunkach
+Twierdzenia~\ref{thm:ts21-chow} dla dowolnych
+\(x,y\in M\) istnieje skończony czas i sterowanie
+przedziałami stałe prowadzące z \(x\) do \(y\).
+\end{wniosek}
+\begin{proof}
+Złożenie dopuszczalnych ruchów jest dopuszczalne.
+Ponieważ ruchy wykorzystywane w dowodzie są
+przepływami pól \(\pm X_i\), każdy z nich jest
+odwracalny przez wykonanie ruchu przeciwnego.
+Relacja „jest osiągalny przez skończone złożenie
+takich ruchów” jest więc relacją równoważności
+(identyczność daje zwrotność, odwrotności symetrię,
+złożenia przechodniość).
+Z Twierdzenia~\ref{thm:ts21-chow} każda klasa
+zawiera otoczenie każdego swego punktu, więc
+jest otwarta. Jej dopełnienie jako suma innych
+klas też jest otwarte. Ponieważ \(M\) jest spójna,
+istnieje dokładnie jedna klasa równoważności.
+\end{proof}
+
+\section{Przykłady geometryczne i ograniczenia warunku rzędu}
+\label{sec:ts21-geometric-examples}
+
+\begin{przyklad}[Trzy kierunki z dwóch generatorów]
+\label{prz:ts21-heisenberg}
+Na \(\mathbb R^3\), ze współrzędnymi \((x,y,z)\),
+rozważmy pola
+\[
+ X=\partial_x,\qquad Y=\partial_y+x\partial_z,
+\]
+i układ bez dryfu \(\dot q=uX(q)+vY(q)\),
+\((u,v)\in[-1,1]^2\).
+Obliczamy
+\([X,Y]=\partial_z\). W każdym punkcie wektory
+\(X,Y,[X,Y]\) rozpinają całe \(\mathbb R^3\),
+bo ich współczynniki w bazie współrzędnościowej
+tworzą macierz trójkątną z identycznością na
+przekątnej.
+Twierdzenia~\ref{thm:ts21-chow} i~\ref{cor:ts21-global}
+dają sterowalność lokalną i globalną.
+
+Przepływy są tutaj jawne:
+\[
+ \Phi_a^X(x,y,z)=(x+a,y,z),\qquad
+ \Phi_b^Y(x,y,z)=(x,y+b,z+xb).
+\]
+Dla \(a,b>0\) wykonajmy ruchy \(X\) przez czas
+\(a\), \(Y\) przez \(b\), \(-X\) przez \(a\)
+i \(-Y\) przez \(b\).
+Ze stanu \((0,0,0)\) przechodzimy kolejno przez
+\[
+ (a,0,0),\quad(a,b,ab),\quad(0,b,ab),\quad(0,0,ab).
+\]
+Dwa pierwsze współrzędne wracają do zera, natomiast
+trzecia zmienia się dokładnie o \(ab\).
+Odwrócenie porządku pola \(X\) i \(Y\) zmienia
+znak uzyskanej wartości.
+Rysunek~\ref{fig:ts21-commutator} przedstawia ten
+przebieg dla \(a=b=1\).
+
+Dla dowolnego sterowania z podanego pudełka
+i początku w zerze mamy
+\(
+ |x(t)|\le t
+\), zatem \(|\dot z(t)|=|x(t)v(t)|\le t\)
+niemal wszędzie. Stąd
+\[
+ |z(T)|\le\int_0^T t\,\mathrm dt=T^2/2.
+\]
+Widać, że lokalna osiągalność w pełnym wymiarze
+nie oznacza jednakowego rzędu przyrostów
+we wszystkich kierunkach przy \(T\downarrow0\).
+\end{przyklad}
+
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}[x={(3.05cm,0cm)},y={(1.0cm,1.05cm)},
+                    z={(0cm,2.4cm)},>=Latex,font=\small]
+ \coordinate (O) at (0,0,0);
+ \coordinate (A) at (1,0,0);
+ \coordinate (B) at (1,1,1);
+ \coordinate (C) at (0,1,1);
+ \coordinate (D) at (0,0,1);
+ \filldraw[fill=gray!12,draw=gray!55,dashed]
+  (0,0,0)--(1,0,0)--(1,1,0)--(0,1,0)--cycle;
+ \draw[->,gray!80] (0,0,0)--(1.45,0,0) node[right] {$x$};
+ \draw[->,gray!80] (0,0,0)--(0,1.45,0) node[above right] {$y$};
+ \draw[->,gray!80] (0,0,0)--(0,0,1.38) node[above] {$z$};
+ \draw[dashed,gray] (1,1,0)--(B) (0,1,0)--(C);
+ \draw[very thick,blue!75!black,->] (O)--(A)
+       node[midway,below] {$X$};
+ \draw[very thick,orange!85!black,->] (A)--(B)
+       node[midway,right] {$Y$};
+ \draw[very thick,blue!75!black,->] (B)--(C)
+       node[midway,above] {$-X$};
+ \draw[very thick,orange!85!black,->] (C)--(D)
+       node[midway,above left] {$-Y$};
+ \foreach \P in {O,A,B,C,D}{\fill[black] (\P) circle[radius=1.6pt];}
+ \node[below left] at (O) {$(0,0,0)$};
+ \node[below right] at (A) {$(1,0,0)$};
+ \node[right] at (B) {$(1,1,1)$};
+ \node[above left] at (C) {$(0,1,1)$};
+ \node[left] at (D) {$(0,0,1)$};
+\end{tikzpicture}
+\caption{Komutator przepływów w Przykładzie~\ref{prz:ts21-heisenberg}.
+Rzut czterech ruchów na płaszczyznę \((x,y)\)
+zamyka kwadrat, ale przestrzenny stan końcowy
+ma trzecią współrzędną równą 1.}
+\label{fig:ts21-commutator}
+\end{figure}
+
+\begin{stwierdzenie}[Przeszkoda wynikająca z rozkładu inwolutywnego]
+\label{prop:ts21-frobenius}
+Niech pola sterujące układu bez dryfu będą na
+pewnym otoczeniu \(x_0\) styczne do gładkiego
+inwolutywnego rozkładu \(\mathcal D\) stałego rzędu
+\(r<n\). Wtedy układ nie jest lokalnie dostępny
+z \(x_0\) w małym czasie.
+\end{stwierdzenie}
+\begin{proof}
+Z lokalnego twierdzenia Frobeniusa
+(\atlasref{DG-02::prop:frobenius-lokalny}{lokalne
+twierdzenie Frobeniusa}, DG-02) istnieje mapa
+wokół \(x_0\), w której
+\(\mathcal D=\operatorname{span}(\partial_1,\ldots,\partial_r)\).
+W tej mapie wszystkie ostatnie \(n-r\) składowe
+każdego pola sterującego znikają identycznie.
+Dlatego w każdym dopuszczalnym przebiegu, pozostającym
+w tym otoczeniu, ostatnie współrzędne są stałe
+(ich pochodne są zerowe).
+Zbiór osiągalny zawiera się w podrozmaitości
+o ustalonych ostatnich współrzędnych, która ma
+puste wnętrze w \(M\). Wybieramy to otoczenie
+w Definicji~\ref{def:ts21-local}.
+\end{proof}
+
+\begin{przyklad}[Gładki układ sterowalny mimo braku pełnego rzędu w punkcie]
+\label{prz:ts21-flat}
+Na \(\mathbb R^2\) rozważmy
+\[
+ X=\partial_x,\qquad Y=a(x)\partial_y,\qquad
+ a(x)=\begin{cases}\exp(-1/x^2),&x>0,\\0,&x\le0.\end{cases}
+\]
+Funkcja \(a\) jest gładka: dla \(x>0\) każda
+jej pochodna jest iloczynem \(\exp(-1/x^2)\)
+i wielomianu w \(1/x\), a wszystkie takie
+iloczyny dążą do 0 przy \(x\downarrow0\).
+Kolejne przedłużone pochodne mają zatem wartość
+0 w zerze.
+
+Nawias \([X,Y]=a'(x)\partial_y\), a dalsze nawiasy
+z \(X\) różniczkują funkcję \(a\); nawiasy dwóch
+pól postaci \(b(x)\partial_y,c(x)\partial_y\)
+znikają. Na mocy Lematu~\ref{lem:ts21-words}
+każde pole w algebrze generowanej przez \(X,Y\)
+jest kombinacją \(X\) i pól
+\(a^{(j)}(x)\partial_y\).
+W punkcie \((0,0)\) wszystkie drugie składniki
+znikają, więc rząd wynosi 1.
+
+Mimo to przy \((u,v)\in[-1,1]^2\)
+układ \(\dot x=u\), \(\dot y=a(x)v\) jest
+lokalnie sterowalny w małym czasie z zera.
+Dla otoczenia \(W\) zera wybierzmy mały prostokąt
+zawarty w \(W\). Dla danego \(T>0\) wybieramy
+\(\delta>0\) wewnątrz tego prostokąta i tak małe,
+aby \(2\delta<T/2\).
+Idziemy najpierw poziomo do \((\delta,0)\),
+potem pionowo wzdłuż \(x=\delta\) do
+\((\delta,y_f)\), a na końcu poziomo do
+\((x_f,y_f)\). Czas tej drogi nie przekracza
+\[
+ 2\delta+|x_f|+|y_f|/a(\delta).
+\]
+Dla wszystkich \((x_f,y_f)\) w dostatecznie małym
+otoczeniu 0 jest on mniejszy niż \(T\), a wszystkie
+odcinki pozostają w \(W\).
+Pozostały czas można odczekać z \(u=v=0\).
+Warunek pełnego rzędu nawiasów Liego w samym
+punkcie jest zatem wystarczający, ale nie jest
+w kategorii gładkiej warunkiem koniecznym.
+\end{przyklad}
+
+\begin{przyklad}[Dryf i nierównoważność dostępności ze sterowalnością]
+\label{prz:ts21-drift}
+Niech w \(\mathbb R^2\)
+\[
+ \dot x=1,\qquad \dot y=u,\qquad u\in[-1,1].
+\]
+Pole dryfu \(X_0=\partial_x\) i pole sterujące
+\(X_1=\partial_y\) rozpinają przestrzeń styczną
+w każdym punkcie.
+Ze stanu \((0,0)\) po czasie \(t\ge0\)
+otrzymujemy dokładnie punkty \((t,y)\) o
+\(|y|\le t\). Dla dowolnego \(T>0\) i dowolnego
+otoczenia zera zbiór osiągalny w czasie co
+najwyżej \(T\) ma więc niepuste wnętrze:
+zawiera dostatecznie mały otwarty trójkąt
+\(0<x<\varepsilon,\ |y|<x\).
+Jednak nie zawiera otoczenia zera, gdyż
+\(x\) nigdy nie jest ujemne.
+Układ ma lokalną dostępność, lecz nie lokalną
+sterowalność w małym czasie.
+Twierdzenie~\ref{thm:ts21-chow} wymaga braku
+dryfu i odwracalności ruchów; nie można po
+prostu dodać pola dryfu do listy generatorów
+i zastosować tego samego wniosku.
+\end{przyklad}
+
+\section{Sterowalność linearyzacji w punkcie równowagi}
+\label{sec:ts21-linearization}
+
+Rozważmy teraz układ \eqref{eq:ts21-affine}
+z dryfem, a także stałą parę \((x_*,u_*)\) taką,
+że
+\[
+ X_0(x_*)+\sum_{i=1}^m(u_*)_i X_i(x_*)=0,
+ \qquad u_*\in\operatorname{int}U .
+\]
+Przyjmijmy współrzędne lokalnej mapy wokół
+\(x_*\), w których punkt równowagi odpowiada 0,
+oraz oznaczmy prawą stronę przez \(f(x,u)\).
+Macierze linearyzacji w równowadze to
+\[
+ A=D_xf(0,u_*),\qquad B=D_u f(0,u_*).
+\]
+Gładka zmiana współrzędnych przekształca tę parę
+do \((SAS^{-1},SB)\) z odwracalną macierzą
+różniczki \(S\), ponieważ \(f(0,u_*)=0\).
+Warunek pełnego rzędu macierzy sterowalności nie
+zależy więc od wybranej mapy.
+
+\begin{twierdzenie}[Sterowalna linearyzacja i lokalna sterowalność]
+\label{thm:ts21-linearization}
+Jeśli para \((A,B)\) linearyzacji w powyższej równowadze
+jest sterowalna w czasie ciągłym, to dla każdego
+\(T>0\) i każdego otwartego otoczenia \(W\) punktu
+\(x_*\) zbiór osiągalny w czasie dokładnie \(T\)
+z \(x_*\), po trajektoriach zawartych w \(W\),
+zawiera otoczenie \(x_*\).
+Wystarczają do tego sterowania przedziałami stałe.
+\end{twierdzenie}
+\begin{proof}
+Pracujemy we współrzędnych \(x_*=0\).
+Dla ustalonego \(T>0\) gramian
+\[
+ W_T=\int_0^T e^{(T-s)A}BB^Te^{(T-s)A^T}\,\mathrm ds
+\]
+jest dodatnio określony z
+Twierdzenia~\ref{thm:lin25-gramian}.
+Dla standardowych wektorów bazowych \(e_j\)
+w \(\mathbb R^n\) określmy ciągłe funkcje
+\[
+ v_j(s)=B^Te^{(T-s)A^T}W_T^{-1}e_j\in\mathbb R^m,
+ \qquad 0\le s\le T.
+\]
+Z definicji gramianu mamy
+\[
+ \int_0^T e^{(T-s)A}Bv_j(s)\,\mathrm ds=e_j .
+\]
+Przybliżmy wszystkie \(v_j\) jednostajnie przez
+funkcje przedziałami stałe \(\widetilde v_j\)
+na wspólnym skończonym podziale \([0,T]\).
+Macierz o kolumnach
+\[
+ c_j=\int_0^T e^{(T-s)A}B\widetilde v_j(s)\,\mathrm ds
+\]
+może być dowolnie bliska identyczności, ponieważ
+macierzowy czynnik podcałkowy jest ograniczony na
+\([0,T]\). Wybieramy przybliżenia tak, aby
+macierz \(C_0=(c_1,\ldots,c_n)\) była odwracalna.
+
+Dla parametru \(a=(a_1,\ldots,a_n)\) bliskiego 0
+zdefiniujmy
+\[
+ u_a(s)=u_*+\sum_{j=1}^n a_j\widetilde v_j(s).
+\]
+Przy dostatecznie małej normie \(a\) wszystkie
+wartości leżą w \(U\), bo \(u_*\) jest punktem
+wewnętrznym, a funkcje \(\widetilde v_j\) są
+ograniczone.
+Na każdym podprzedziale to sterowanie jest stałe
+i zależy gładko od \(a\).
+Przez dołączenie parametru jako stałej dodatkowej
+zmiennej \(\dot a=0\) otrzymujemy gładkie
+autonomiczne pole na iloczynie obszaru
+współrzędnych i małego otoczenia 0 parametrów.
+Twierdzenie o lokalnych przepływach i skończone
+ich składanie daje gładką zależność stanu
+końcowego od \(a\) w pobliżu 0. Ponieważ dla
+\(a=0\) całe rozwiązanie pozostaje w punkcie
+równowagi, po zmniejszeniu otoczenia parametrów
+trajektorie istnieją na całym \([0,T]\) i
+pozostają w wybranym otoczeniu \(W\):
+wynika to z ciągłości przepływu na każdym z
+kolejnych zwartych przedziałów czasu i
+skończonej liczby podprzedziałów.
+
+Niech \(G(a)\) oznacza współrzędne stanu końcowego.
+Mamy \(G(0)=0\).
+Różniczkując równanie stanu po \(a_j\) w zerze
+na poszczególnych podprzedziałach, otrzymujemy
+równanie wariacyjne
+\[
+ \dot z_j(s)=Az_j(s)+B\widetilde v_j(s),\qquad z_j(0)=0 .
+\]
+Pochodne sklejamy ciągle na końcach podprzedziałów
+na mocy gładkiej zależności przepływów.
+Zatem \(z_j(T)=c_j\) i \(DG(0)=C_0\) jest
+odwracalna. Twierdzenie o funkcji odwrotnej
+daje otoczenie zera w obrazie \(G\).
+Każdy taki stan końcowy jest więc rzeczywiście
+osiągalny w czasie \(T\) przez skonstruowane
+sterowanie przedziałami stałe o trajektorii
+zawartej w \(W\).
+\end{proof}
+
+Twierdzenie zapewnia dostateczny warunek
+sterowalności układu nieliniowego wokół równowagi.
+Nie jest on konieczny: w przykładzie
+\ref{prz:ts21-heisenberg} w zerze i przy zerowym
+sterowaniu linearyzacja ma \(A=0\) i dwa kierunki
+wejściowe, więc rząd macierzy sterowalności
+wynosi 2, chociaż pełny układ nieliniowy jest
+lokalnie sterowalny w wymiarze 3.
+
+\begin{przyklad}[Sterowalna linearyzacja nieliniowego oscylatora]
+\label{prz:ts21-linearization}
+Rozważmy układ
+\[
+ \dot x_1=x_2,\qquad \dot x_2=\sin x_1+u,
+ \qquad u\in[-1,1].
+\]
+Punkt \((x_1,x_2)=(0,0)\) przy \(u_*=0\)
+jest równowagą, a linearyzacja ma macierze
+\[
+ A=\begin{pmatrix}0&1\\1&0\end{pmatrix},
+ \qquad B=\begin{pmatrix}0\\1\end{pmatrix}.
+\]
+Macierz \([B,AB]\) ma wyznacznik \(-1\),
+więc para jest sterowalna. Z
+Twierdzenia~\ref{thm:ts21-linearization} wynika
+lokalna sterowalność nieliniowego układu
+w dowolnie małym czasie i otoczeniu zera.
+Warto zauważyć, że niekontrolowana linearyzacja
+ma dodatnią wartość własną 1, czyli nie jest
+stabilna, lecz sterowalność i stabilność
+autonomiczna są odrębnymi własnościami.
+\end{przyklad}
+
+\section{Podsumowanie}
+\label{sec:ts21-summary}
+
+W układzie bez dryfu i z możliwością odwracania
+ruchów nawiasy Liego określają nowe kierunki
+osiągalne przez składanie przepływów. Pełny rząd
+algebry Liego pozwala skonstruować otwarte
+otoczenie osiągalne w dowolnie małym czasie,
+a na spójnej rozmaitości z warunkiem pełnego
+rzędu w każdym punkcie daje globalną
+sterowalność. Dla gładkich pól warunek ten nie
+jest konieczny w pojedynczym punkcie.
+Układy z dryfem wymagają innych kryteriów:
+lokalną sterowalność przy równowadze zapewnia
+sterowalna linearyzacja, ale sama dostępność
+nie oznacza możliwości powrotu do lokalnego
+otoczenia. W następnym rozdziale zajmiemy się
+linearyzacją przez sprzężenie zwrotne i
+stabilizacją układów nieliniowych.
