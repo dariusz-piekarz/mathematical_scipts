@@ -22,12 +22,14 @@ Następnie udowodnimy istnienie,
 dodatnią określoność i jednoznaczność
 rozwiązań stabilizujących
 przy jawnych, wystarczających
-założeniach. Nie będziemy
-zakładać ogólnych twierdzeń
-o sterowalności ani wykrywalności,
-które należą do odrębnej teorii.
+założeniach. W tym rozdziale przyjmujemy dodatnio określony
+koszt stanu i, w problemie nieskończonego horyzontu,
+stabilność macierzy otwartej pętli. W
+Rozdziale~\ref{ch:lin26-general-riccati} osłabimy te warunki,
+korzystając ze stabilizowalności i wykrywalności z
+Rozdziału~\ref{ch:lin25-control}.
 
-W całym rozdziale \(n,m\ge1\).
+W całym rozdziale \(n,m\ge1\) są liczbami całkowitymi.
 Macierze \(A\in\operatorname{Mat}_{n\times n}(\mathbb C)\),
 \(B\in\operatorname{Mat}_{n\times m}(\mathbb C)\),
 \(Q\in\operatorname{Mat}_{n\times n}(\mathbb C)\)
@@ -40,10 +42,19 @@ Dla macierzy hermitowskich
 \(P_1\le P_2\) oznacza,
 że \(P_2-P_1\) jest
 nieujemnie określona.
-Wszystkie twierdzenia pozostają
-ważne nad \(\mathbb R\)
-po zastąpieniu sprzężenia
-transpozycją.
+W normach wektorowych stosujemy normę euklidesową,
+a w macierzowych normę operatorową. Całki na przedziałach
+skończonych są całkami Riemanna, na półosi -- niewłaściwymi
+całkami Riemanna. Sterowania ciągłego czasu są przedziałami
+ciągłe w sensie Definicji~\ref{def:lin25-cont-system}
+(na półosi: na każdym skończonym przedziale).
+Przez \(J_\infty\) rozumiemy granicę nieujemnych kosztów
+na rosnących horyzontach, a \(V_\infty\) jest jej infimum
+po dopuszczalnych sterowaniach. Koszt może być równy \(+\infty\).
+Wyniki obowiązują nad \(\mathbb R\) po zastąpieniu sprzężenia
+transpozycją: działania algebraiczne zachowują rzeczywistość,
+a rzeczywiste równania różniczkowe i ich warunki początkowe
+mają rzeczywiste rozwiązania na mocy jednoznaczności. Ponadto granice rzeczywistych rozwiązań macierzowych pozostają rzeczywiste.
 
 \section{Minimalizacja formy kwadratowej}
 \label{sec:lin24-square}
@@ -99,8 +110,8 @@ Założenia te są silniejsze
 niż konieczne w ogólnej teorii
 sterowania, ale pozwalają
 przedstawić kompletne dowody
-bez odwołań do nieomówionych
-kryteriów sterowalności.
+bez używania słabszych założeń stabilizowalności i wykrywalności,
+które wykorzystamy w następnym rozdziale.
 \end{uwaga}
 
 \section{Czas dyskretny: problem o skończonym horyzoncie}
@@ -108,6 +119,7 @@ kryteriów sterowalności.
 
 \begin{definicja}[Dyskretny problem LQR]
 \label{def:lin24-discrete-cost}
+Skrót LQR oznacza liniowo-kwadratowe zadanie regulacji (ang. \emph{linear--quadratic regulator}).
 Niech \(n,m\ge1\) będą liczbami całkowitymi,
 \(A\in\operatorname{Mat}_{n\times n}(\mathbb C)\),
 \(B\in\operatorname{Mat}_{n\times m}(\mathbb C)\),
@@ -164,10 +176,10 @@ Ponadto
 \]
 zaś infimum w definicji
 \(V_N\) jest osiągane.
-Na pierwszym kroku problemu
-o horyzoncie \(N+1\)
-optymalny wybór sterowania
-jest jednoznaczny i wynosi
+Dla całego horyzontu \(N\) istnieje dokładnie jeden
+optymalny ciąg sterowań (dla \(N=0\) jest to ciąg pusty).
+Na pierwszym kroku problemu o horyzoncie \(N+1\)
+optymalny wybór wynosi
 \[
  u_0=-K_Nx_0,\qquad
  K_N=(R+B^*P_NB)^{-1}B^*P_NA.
@@ -233,22 +245,55 @@ sterowanie z osiągającymi
 minimum sterowaniami pozostałego
 horyzontu, otrzymujemy
 osiągnięcie infimum.
-Indukcja jest zakończona.
+Jednoznaczność pierwszego sterowania oraz jednoznaczność
+pozostałych \(N\) sterowań z założenia indukcyjnego
+dowodzą jednoznaczności całego ciągu.
+Indukcja jest zakończona. Dla horyzontu \(N\ge1\) uzyskujemy
+więc w każdym kroku \(k=0,\ldots,N-1\) regułę
+\[
+ u_k=-K_{N-1-k}x_k,\qquad x_{k+1}=Ax_k+Bu_k,
+\]
+gdzie macierze \(K_j\) są podane w tezie.
+\end{proof}
+
+\begin{wniosek}[Dyskretny koszt końcowy]
+\label{cor:lin24-discrete-terminal}
+Niech dodatkowo \(F=F^*\ge0\) będzie macierzą stopnia \(n\), a \(x_0\in\mathbb C^n\).
+Dla horyzontu \(N\ge0\) rozważmy koszt
+\[
+ J_{N,F}(x_0;u)=
+ \sum_{k=0}^{N-1}(x_k^*Qx_k+u_k^*Ru_k)+x_N^*Fx_N.
+\]
+Jeżeli w rekurencji z Twierdzenia~\ref{thm:lin24-dare-recursion}
+przyjmiemy \(P_0=F\), to optymalna wartość wynosi \(x_0^*P_Nx_0\),
+a jedyny optymalny ciąg otrzymujemy ze sprzężenia
+\(u_k=-K_{N-1-k}x_k\), gdzie
+\(K_j=(R+B^*P_jB)^{-1}B^*P_jA\).
+\end{wniosek}
+\begin{proof}
+Dla \(N=0\) koszt ma wartość \(x_0^*Fx_0\).
+Zakładając uzyskany wzór dla \(N\), pierwszy krok
+problemu o horyzoncie \(N+1\) sprowadza się do minimalizacji
+\[
+ x^*Qx+u^*Ru+(Ax+Bu)^*P_N(Ax+Bu)
+ \qquad(u\in\mathbb C^m).
+\]
+Ponieważ \(P_N\ge0\), macierz \(R+B^*P_NB\) jest dodatnio
+określona. Lemat~\ref{lem:lin24-square} daje tę samą
+rekurencję i jedyne minimum, osiągane przy \(u=-K_Nx\).
+Z nieujemności wszystkich składników kosztu wynika
+\(P_{N+1}\ge0\). Indukcja daje wzór na wartość oraz regułę
+i jednoznaczność całego ciągu. W przeciwieństwie do przypadku
+\(F=0\) nie wnioskujemy stąd o monotoniczności \(P_N\).
 \end{proof}
 
 \begin{stwierdzenie}[Monotoniczność wartości optymalnych]
 \label{prop:lin24-discrete-mono}
-Przy założeniach
-Twierdzenia~\ref{thm:lin24-dare-recursion}
-dla każdego \(N\ge0\)
-zachodzi \(P_N\le P_{N+1}\).
-Jeżeli dodatkowo \(A\)
-jest macierzą Schura
-w sensie
-Definicji~\ref{def:lin23-schur},
-to istnieje macierz \(W=W^*>0\)
-taka, że \(P_N\le W\)
-dla wszystkich \(N\ge0\).
+Niech \((P_N)_{N\ge0}\) będzie ciągiem macierzy z
+Twierdzenia~\ref{thm:lin24-dare-recursion}. Wtedy
+\(P_N\le P_{N+1}\) dla każdego \(N\ge0\).
+Jeśli ponadto \(\rho(A)<1\) (Definicja~\ref{def:lin23-schur}),
+to jest ograniczony z góry przez pewną macierz \(W=W^*>0\).
 \end{stwierdzenie}
 \begin{proof}
 Dla dowolnego sterowania
@@ -315,7 +360,7 @@ jest odwracalna.
 Gdy \(P\ge0\), macierz ta
 jest automatycznie
 dodatnio określona.
-Dla takiego rozwiązania
+Dla każdego hermitowskiego rozwiązania o odwracalnym \(R+B^*PB\)
 definiujemy
 \[
  K=(R+B^*PB)^{-1}B^*PA,
@@ -394,7 +439,7 @@ Odwracanie macierzy
 jest ciągłe na zbiorze
 macierzy odwracalnych:
 można to sprawdzić
-z tożsamości
+z identyczności
 \(M_N^{-1}-M^{-1}
  =M_N^{-1}(M-M_N)M^{-1}\),
 przy czym odwrotności \(M_N^{-1}\)
@@ -409,7 +454,7 @@ Oznaczmy
 Uzupełnienie kwadratu
 z Lematu~\ref{lem:lin24-square},
 wstawione do równania DARE,
-daje tożsamość
+daje identyczność
 \[
  P=Q+K^*RK+(A-BK)^*P(A-BK).
 \]
@@ -513,7 +558,7 @@ Jeśli natomiast
 jest dowolnym hermitowskim
 rozwiązaniem DARE,
 to \(\widetilde M>0\).
-Ta sama tożsamość
+Ta sama identyczność
 \[
  \widetilde P
  =Q+\widetilde K^*R\widetilde K+
@@ -564,7 +609,7 @@ daje, dla każdego \(x,u\),
  =(u+Kx)^*M(u+Kx),
 \]
 gdzie \(M=R+B^*PB>0\).
-Zsumowanie tej tożsamości
+Zsumowanie tej identyczności
 dla \(k=0,\ldots,N-1\)
 daje
 \[
@@ -576,13 +621,9 @@ daje
 \]
 Jeżeli \(J_\infty(x_0;u)<\infty\),
 to dodatnia określoność \(Q\)
-implikuje \(\sum_k\|x_k\|_2^2<\infty\),
+implikuje \(\sum_{k=0}^\infty\|x_k\|_2^2<\infty\),
 a zatem \(\|x_N\|_2\to0\).
-Nie potrzebujemy tu osobnego
-twierdzenia o stabilnym splocie:
-każdy z wyrazów nieujemnego
-zbieżnego szeregu \(\|x_k\|_2^2\)
-musi dążyć do zera.
+Każdy z wyrazów zbieżnego szeregu musi dążyć do zera.
 Dlatego po przejściu do granicy
 otrzymujemy
 \[
@@ -634,7 +675,7 @@ Riccatiego sprowadza się do
 Ma dwa pierwiastki:
 \(p=1\) i \(p=-7/8\).
 Pierwszy daje
-\(K=(1+p)^{-1}pa=1/4\)
+\(K=(1+p)^{-1}pA=1/4\)
 i \(A_{\mathrm{cl}}=1/4\),
 więc jest stabilizujący.
 Drugi jest ujemny,
@@ -718,7 +759,8 @@ i \(x_0\in\mathbb C^n\) mamy
 Infimum jest osiągane przez
 sterowanie optymalne,
 jednoznaczne prawie wszędzie,
-które na \([0,T]\) ma postać
+które ma ciągłego reprezentanta jednoznacznego punktowo
+w klasie sterowań ciągłych. Reprezentant ten ma na \([0,T]\) postać
 \[
  u_*(s)=-R^{-1}B^*S(T-s)x_*(s),
  \qquad
@@ -738,7 +780,7 @@ przestrzeni rzeczywistej
 macierzy zespolonych.
 Z twierdzenia o istnieniu
 i jednoznaczności dla
-równań różniczkowych
+równań różniczkowych zwyczajnych
 otrzymujemy jedyne
 rozwiązanie lokalne.
 Jeżeli \(S(t)\)
@@ -893,6 +935,67 @@ przedłuża się na
 cały przedział \([0,\infty)\).
 \end{proof}
 
+\begin{wniosek}[Ciągły koszt końcowy i równanie wsteczne]
+\label{cor:lin24-cont-terminal}
+Niech \(F=F^*\ge0\) będzie macierzą stopnia \(n\), \(T>0\) oraz \(x_0\in\mathbb C^n\). Rozważmy koszt
+\[
+ J_{T,F}(x_0;u)=x(T)^*Fx(T)+
+ \int_0^T(x(t)^*Qx(t)+u(t)^*Ru(t))\,\mathrm dt.
+\]
+Niech \(S_F\) rozwiązuje różniczkowe równanie Riccatiego
+z Twierdzenia~\ref{thm:lin24-dre} z warunkiem \(S_F(0)=F\).
+Rozwiązanie istnieje jednoznacznie na \([0,\infty)\), jest
+hermitowskie i nieujemnie określone.
+Macierz \(P(t)=S_F(T-t)\) dla \(t\in[0,T]\) spełnia
+\[
+ -P'(t)=A^*P(t)+P(t)A-P(t)BR^{-1}B^*P(t)+Q,
+ \qquad P(T)=F.
+\]
+Wartość optymalna to \(x_0^*P(0)x_0\).
+Optymalne sterowanie
+\[
+ u_*(t)=-R^{-1}B^*P(t)x_*(t)
+\]
+jest jedyne z dokładnością do równości prawie wszędzie.
+\end{wniosek}
+\begin{proof}
+Lokalne istnienie i jednoznaczność oraz hermitowskość
+wynikają z tego samego argumentu co w dowodzie
+Twierdzenia~\ref{thm:lin24-dre}, ponieważ \(F=F^*\).
+Dla każdego \(T\) w przedziale istnienia podstawiamy
+\(P(t)=S_F(T-t)\) i różniczkujemy funkcję \(x(t)^*P(t)x(t)\).
+Rachunek uzupełniania kwadratu z poprzedniego dowodu daje
+\[
+ \begin{aligned}
+ J_{T,F}(x_0;u)
+ &=x_0^*P(0)x_0\\
+ &\quad+\int_0^T
+   (u(t)+R^{-1}B^*P(t)x(t))^*R
+   (u(t)+R^{-1}B^*P(t)x(t))\,\mathrm dt.
+ \end{aligned}
+\]
+Tym razem wartość brzegowa \(x(T)^*P(T)x(T)=x(T)^*Fx(T)\)
+jest wliczona w koszt. Liniowe równanie
+\(x_*'=(A-BR^{-1}B^*P(t))x_*\), z warunkiem
+\(x_*(0)=x_0\), ma jedyne rozwiązanie na \([0,T]\).
+Odpowiadające mu ciągłe sterowanie zeruje całkę;
+każdy inny minimizator musi zerować tę samą nieujemną funkcję
+prawie wszędzie, więc spełnia to samo równanie stanu
+na przedziałach ciągłości. Jednoznaczność trajektorii
+daje jednoznaczność sterowania prawie wszędzie.
+Ponieważ koszt jest nieujemny, \(S_F(T)=P(0)\ge0\).
+Wybierając sterowanie zerowe, dla wszystkich takich \(T\)
+otrzymujemy w porządku hermitowskim
+\[
+ 0\le S_F(T)\le e^{TA^*}Fe^{TA}
+       +\int_0^T e^{tA^*}Qe^{tA}\,\mathrm dt.
+\]
+Prawa strona jest ograniczona na każdym skończonym przedziale
+czasu, a zatem rozwiązanie nie może eksplodować w skończonym
+czasie. Kryterium przedłużania rozwiązania z dowodu
+Twierdzenia~\ref{thm:lin24-dre} daje istnienie globalne.
+\end{proof}
+
 \begin{uwaga}[Jednoznaczność sterowań a punkty nieciągłości]
 \label{rem:lin24-ae}
 Jeżeli sterowania traktujemy
@@ -906,10 +1009,11 @@ Dlatego jednoznaczność
 optymalnego sterowania
 oznacza jednoznaczność
 \emph{prawie wszędzie}.
-Można zamiast tego
-pracować z klasami
-sterowań całkowalnych
-z kwadratem. Optymalne
+Możliwa jest również teoria z klasami sterowań
+\(L^2([0,T],\lambda_1;\mathbb C^m)\); wówczas stosuje się całki
+Lebesgue'a i rozwiązania absolutnie ciągłe (Uwaga~\ref{rem:lin28-integrable}).
+W niniejszym rozdziale dowody pozostają przy sterowaniach
+przedziałami ciągłych. Optymalne
 sprzężenie z
 Twierdzenia~\ref{thm:lin24-dre}
 ma reprezentanta ciągłego.
@@ -955,7 +1059,7 @@ stabilną w czasie ciągłym
 w sensie
 Definicji~\ref{def:lin22-hurwitz}.
 Niech \(B\) będzie dowolną
-macierzą stopnia \(n\times m\),
+macierzą rozmiaru \(n\times m\),
 a \(Q=Q^*>0\) i \(R=R^*>0\).
 Wówczas rozwiązanie \(S(t)\)
 z Twierdzenia~\ref{thm:lin24-dre}
@@ -1115,7 +1219,7 @@ w CARE daje dla
 każdego \(x\in\mathbb C^n\),
 \(u\in\mathbb C^m\)
 i trajektorii \(x'=Ax+Bu\)
-tożsamość
+identyczność
 \[
  x^*Qx+u^*Ru+
  \frac{\mathrm d}{\mathrm dt}
@@ -1186,59 +1290,57 @@ daje więc \(\widetilde P=P\).
 
 \begin{wniosek}[Optymalność nieskończonego horyzontu ciągłego]
 \label{cor:lin24-cont-opt}
-Przy założeniach
-Twierdzenia~\ref{thm:lin24-care-existence}
-niech \(P\) będzie
-stabilizującym rozwiązaniem CARE,
-a \(K=R^{-1}B^*P\).
-Dla każdego \(x_0\in\mathbb C^n\)
-wśród wszystkich lokalnie
-przedziałami ciągłych
-sterowań \(u\colon[0,\infty)\to\mathbb C^m\)
-o skończonym koszcie
+Niech \(P\) będzie stabilizującym rozwiązaniem ciągłego
+algebraicznego równania Riccatiego z
+Twierdzenia~\ref{thm:lin24-care-existence}, a \(K=R^{-1}B^*P\).
+Ustalmy \(x_0\in\mathbb C^n\).
+Rozpatrujemy lokalnie przedziałami ciągłe sterowania
+\(u\colon[0,\infty)\to\mathbb C^m\) o skończonym koszcie
 \[
  J_\infty(x_0;u)
  =\int_0^\infty
      (x(t)^*Qx(t)+u(t)^*Ru(t))
      \,\mathrm dt,
- \qquad x'=Ax+Bu,\quad x(0)=x_0,
+ \qquad x'=Ax+Bu,\quad x(0)=x_0.
 \]
-jedynym (z dokładnością do
+Jedynym (z dokładnością do
 równości prawie wszędzie)
 sterowaniem minimalizującym
 jest \(u_*(t)=-Kx_*(t)\),
-gdzie \(x_*'=(A-BK)x_*\).
+gdzie \(x_*'=(A-BK)x_*\) i \(x_*(0)=x_0\).
 Koszt minimalny wynosi
 \(x_0^*Px_0\).
 \end{wniosek}
 \begin{proof}
 Dla dowolnej trajektorii
 \(x'=Ax+Bu\)
-tożsamość uzupełnienia
+identyczność uzupełnienia
 kwadratu wyprowadzona
 w dowodzie
 Twierdzenia~\ref{thm:lin24-care-existence}
 daje po całkowaniu
 \[
  \begin{aligned}
- \int_0^T(x^*Qx+u^*Ru)\,\mathrm dt
+ \int_0^T(x(t)^*Qx(t)+u(t)^*Ru(t))\,\mathrm dt
  &=x_0^*Px_0-x(T)^*Px(T)\\
  &\quad+\int_0^T
-          (u+Kx)^*R(u+Kx)\,\mathrm dt.
+          (u(t)+Kx(t))^*R(u(t)+Kx(t))\,\mathrm dt.
  \end{aligned}
 \]
 Jeżeli koszt na nieskończonym
 horyzoncie jest skończony,
 to z dodatniej określoności
 \(Q\) i \(R\) wynikają
-\(x,u\in L^2(0,\infty)\).
+\(x\in L^2((0,\infty),\lambda_1;\mathbb C^n)\) i \(u\in L^2((0,\infty),\lambda_1;\mathbb C^m)\).
 Z równania \(x'=Ax+Bu\)
 dostajemy również
-\(x'\in L^2(0,\infty)\).
+\(x'\in L^2((0,\infty),\lambda_1;\mathbb C^n)\).
 Uzasadnijmy, że \(x(t)\to0\).
-Ponieważ \(x\in L^2\),
-istnieje ciąg \(T_j\to\infty\)
-taki, że \(x(T_j)\to0\).
+Ponieważ \(x\) jest całkowalna z kwadratem i ciągła, dla
+każdego całkowitego \(j\ge1\) istnieje \(T_j\ge j\) takie,
+że \(\|x(T_j)\|_2<1/j\). W przeciwnym razie norma na całej
+półosi od \(j\) byłaby ograniczona od dołu przez \(1/j\),
+co przeczyłoby całkowalności z kwadratem.
 Dla ustalonego \(t\ge0\)
 i \(T_j>t\)
 całkowanie pochodnej
@@ -1268,7 +1370,7 @@ a w szczególności
 \(x(T)^*Px(T)\to0\).
 
 Przechodząc do granicy
-w tożsamości kosztu,
+w identyczności kosztu,
 mamy
 \[
  J_\infty(x_0;u)
@@ -1413,6 +1515,38 @@ charakter rozwiązania
 w obu rodzajach czasu.
 \end{przyklad}
 
+\begin{przyklad}[Wpływ kosztu końcowego na rozwiązanie]
+\label{prz:lin24-terminal}
+W czasie dyskretnym niech \(A=B=Q=R=1\), \(F=2\)
+oraz \(N=1\). Wówczas koszt pojedynczego kroku to
+\[
+ J_{1,F}(x_0;u_0)=|x_0|^2+|u_0|^2+2|x_0+u_0|^2.
+\]
+Uzupełniając kwadrat, otrzymujemy
+\[
+ J_{1,F}(x_0;u_0)=\frac53|x_0|^2+
+                3\left|u_0+\frac23x_0\right|^2.
+\]
+Zatem \(P_1=5/3\), \(K_0=2/3\) i \(P_1<P_0=2\).
+Wynik jest zgodny z Wnioskiem~\ref{cor:lin24-discrete-terminal},
+a zarazem pokazuje, że monotoniczność przy dowolnym koszcie
+końcowym nie musi zachodzić.
+
+W czasie ciągłym rozważmy \(A=0\), \(B=Q=R=1\),
+\(F=2\). Równanie w zmiennej długości pozostałego horyzontu to
+\(S_F'(t)=1-S_F(t)^2\), \(S_F(0)=2\).
+Jego rozwiązaniem jest
+\[
+ S_F(t)=\frac{2+\tanh t}{1+2\tanh t},\qquad t\ge0.
+\]
+Bezpośrednie różniczkowanie potwierdza równanie i warunek
+początkowy. Mamy \(S_F(t)>1\), więc funkcja jest malejąca
+i dąży do 1. Na horyzoncie \(T\) koszt minimalny to
+\(S_F(T)|x_0|^2\), a sprzężenie to
+\(u_*(t)=-S_F(T-t)x_*(t)\), zgodnie z
+Wnioskiem~\ref{cor:lin24-cont-terminal}.
+\end{przyklad}
+
 \begin{uwaga}[Zakres twierdzeń i możliwe uogólnienia]
 \label{rem:lin24-limits}
 Założyliśmy stabilność
@@ -1430,10 +1564,9 @@ pary \((A,B)\)
 i \emph{wykrywalności}
 odpowiednio dobranej pary
 związanej z macierzą \(Q\).
-W tym rozdziale nie używamy
-tych kryteriów bez dowodu,
-ponieważ należą do dalszej
-teorii sterowania liniowego.
+Są to pojęcia z Rozdziału~\ref{ch:lin25-control}.
+W Rozdziale~\ref{ch:lin26-general-riccati} udowodnimy
+szersze twierdzenia, dopuszczając również \(Q\ge0\).
 \end{uwaga}
 
 \section{Podsumowanie}
