@@ -200,10 +200,10 @@ class CrossVolumeReadingReferencesTest(unittest.TestCase):
                        "TOP-26::def:nearby-vanishing-xiv",
                        "TOP-26::thm:picard-lefschetz-xiv"},
         }
-        modules = set(expected) | {canonical_owner(lab.split("::", 1)[0])
-                                   for labels in expected.values() for lab in labels}
+        modules = set(expected) | {expected_owner(src, *lab.split("::", 1))
+                                   for src, labels in expected.items() for lab in labels}
         prefixes = {"algebraic_geometry": "ALG", "abstract_algebra": "AA",
-                    "algebraic_topology": "TOP"}
+                    "algebraic_topology": "TOP", "commutative_algebra": "AP"}
         books = json.loads((ROOT / "catalog/books.json").read_text(encoding="utf-8"))["books"]
         with tempfile.TemporaryDirectory() as temp:
             root = Path(temp) / "pl"
@@ -230,7 +230,7 @@ class CrossVolumeReadingReferencesTest(unittest.TestCase):
                     " WHERE r.command='atlasref' AND r.source_document LIKE 'ALG-%'"
                 ).fetchall()
                 required = {(src, reading_literal(src, *lab.split("::", 1)),
-                             canonical_owner(lab.split("::", 1)[0]))
+                             expected_owner(src, *lab.split("::", 1)))
                             for src, labels in expected.items() for lab in labels}
                 actual = {(r["source_document"], r["target_label"], r["target_document"])
                           for r in rows}
@@ -250,7 +250,8 @@ class CrossVolumeReadingReferencesTest(unittest.TestCase):
                         self.assertIn(r["source_kind"], {"section", "subsection"})
                         self.assertIsNotNone(r["target_kind"])
                 for prefix, domain in [("AA", "algebra abstrakcyjna"),
-                                       ("TOP", "topologia algebraiczna")]:
+                                       ("TOP", "topologia algebraiczna"),
+                                       ("AP", "algebra przemienna")]:
                     pairs = {(src, dst) for src, _, dst in required
                              if dst.startswith(prefix + "-")}
                     for left, right in [("geometria algebraiczna", domain),
