@@ -160,3 +160,14 @@ Skład tylko GW, końcowe dwa przebiegi: 483 strony,
 Odbiór wizualny fizycznych 116–130, tekst i rysunki
 czytelne, bez kolizji. Dedicated GW37 modele i struktura;
 jawne wejście scope nie uruchamia obcych PDF.
+
+Odbiór zdalny 6ec8afe0ffcfe34cad17263b931bec1daec9942f:
+dedykowany GW37 51634768731 PASS, canonical 51634768694
+PASS, język 51634768745 PASS, scope contract 51634768828
+PASS. Gate notacji 51634768776 wskazał siedem kontekstów
+„wkładać/włożyć” dotyczących stosu, nie zanurzenia.
+Zamieniono je na „dopisujemy na stos” / „dopisania” /
+„dopisane”, bez modyfikacji dowodów, algorytmu lub
+przykładów. Dokładny lokalny context_scan: 0 finding.
+Dwa kolejne składy tylko GW: 483 strony,
+3427079 bajtów, zero ostrzeżeń. Rewalidacja delty.
