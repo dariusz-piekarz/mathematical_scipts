@@ -31,3 +31,11 @@ Data 24 XII 2026. Nowy rozdział po GW-17, przed GW-18. 6 sekcji, 3 definicje, 4
 - S3 dwie zagnieżdżone całki w dowodzie H²; zakresy 0..r i 0..π, zmienne u i θ, klasyczne różniczki du i dθ. Miara pola wynika z elementu pola w biegunowych współrzędnych hiperbolicznych. Context scan GW57 zero; Reader 56 dokumentów, 1346 etykiet, 1116/1116 rozwiązanych odsyłaczy, zero ostrzeżeń/niejednoznaczności/duplikatów. Strict 56/56; brak błędów blokujących.
 - Formalny odbiór po dedykowanych i zakresowych CI. 
 - Pełny lokalny PDF GW: 639 stron, 4350017 B, końcowy przebieg bez ostrzeżeń i błędów; oględziny 437–449 (koniec GW17, cały GW57 i początek GW18): wszystkie wzory, odsyłacze i rysunek czytelne. Delta GW17 wyłącznie etykieta niewidoczna w składzie; exact Reader rozwiązał nowy odsyłacz do twierdzenia.
+
+## Odbiór formalny
+Źródłowy commit ITER6 9617aac350968f4a86e2e40143d50f0d871d3b25; blob GW57 0e0b8fea0626b1ad9c2556f171adb7d137d0a87c, delta GW17 3d232d093e29061f03f802bb71cac73def24cc61. Zdalnie zweryfikowano 12 ścieżek.
+- Dedykowane GW57 51679108641, job 159749879640 modele/strict PASS; GW17 delta 51679108623 job 159749879718 PASS. Tylko etykieta w GW17, nie powtarzano dwóch audytów matematycznych.
+- Canonical 51679108750 job 159749879965 PASS; notation 51679108597, Polish 51679108617, scope 51679108618 PASS; routery 1/3 51679108818, 2/3 51679108915, 3/3 51679108853 PASS.
+- Pełny zakres GW: graph-global full PDF/renderer 159750437372 i structural audit 159750437446 PASS; graph-algorithms 159750508688 PDF oraz 159750508726 finite models PASS.
+- Niezależne wcześniejsze błędy: stale algebraic_geometry_manifest.json (159749879661), abstract_algebra_manifest.json (159749879894), linear_algebra_manifest.json (159749879795); TS manifest PASS. Globalny test aplikacji 51679108654 był jeszcze w toku przy formalizacji zakresowej. Nie zgłaszamy pełnego globalnego odbioru aplikacji.
+- Status accepted/verified/E3 w zakresie GW57 i delty GW17; O nieoceniane.
