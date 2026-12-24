@@ -14,6 +14,8 @@ GROUPS = {
     "fa": ("functional_analysis",),
     "me": ("measure_theory",),
     "pde": ("partial_differential_equations",),
+    # RRZ has its own source/manifest push/PR workflow.
+    "rrz": ("ordinary_differential_equations",),
     "gmt": ("geometric_measure_theory",),
     "ha": ("harmonic_analysis",),
     "aa": ("abstract_algebra",),
