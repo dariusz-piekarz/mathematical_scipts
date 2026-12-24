@@ -27,3 +27,10 @@
 - R3 polszczyzna, pełne nazwy, indukcja względem, identyczność, niezdegenerowany. Usunięto dwuznaczne „włączamy”, „jednowymiarową” na „jednozmienną”. S3: brak całek, brak sklejonych komend quad; notacja zgodna z GW18. Context scan zero. Reader 58 dokumentów, 1430 etykiet, 1204/1204 odsyłaczy, zero błędów/ostrzeżeń. Strict 58/58, brak nieścisłości strukturalnych i powtórzeń. Zintegrowano nowy rozdział po GW19 w pliku książki i katalogu.
 
 - Dwa końcowe przebiegi pełnego składu, ostatni bez ostrzeżeń i błędów; PDF 668 stron, 4498498 B. Obejrzano rendery fizycznych stron 505–513: cały GW60, obie ilustracje, przejście do GW20, brak kolizji, obcięcia i zbędnej strony z samą końcową uwagą.
+
+## Odbiór formalny 25 XII
+- Commit źródłowy ee4c779414c22cc3bdc72d74c705a409990540eb, blob 10b7dbfb81f051be59e92447549a64148583f33f.
+- GW60 51685738228, models 159771738557; notation, Polish, scope, routery 1/3–3/3 PASS; full GW PDF/renderer 159772294122, structural 159772294125, algorytmy PDF 159772313905 i finite 159772313929 PASS. Manifesty AL/AA/ALG stale (niezależne), TS manifest PASS.
+- Canonical 51685738013 PASS; Reader 1204/1204, 1430 etykiet, zero błędów.
+- Lokalny PDF 668 stron, 4498498 B bez ostrzeżeń; wizualnie 505–513 PASS; zdalny pełny GW PDF/renderer 159772294122 PASS.
+- Pełne 2M, 2DG-01, E3/R3/S3; 16 dowodów, 3 przykłady, 2 ilustracje; 2327 grup kontroli dokładnych PASS.
