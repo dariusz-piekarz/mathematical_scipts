@@ -17,13 +17,19 @@ stabilność odpowiedzi wejście--wyjście nie zawsze pociąga
 za sobą stabilność wszystkich zmiennych stanu.
 
 W całym rozdziale przyjmujemy
-\(n,m,p\ge1\), \(A\in\mathbb C^{n\times n}\),
+że \(n,m,p\) są dodatnimi liczbami całkowitymi, \(A\in\mathbb C^{n\times n}\),
 \(B\in\mathbb C^{n\times m}\),
 \(C\in\mathbb C^{p\times n}\) i
 \(D\in\mathbb C^{p\times m}\).
 W normach wektorowych stosujemy normę euklidesową,
 a w macierzowych odpowiadającą jej normę operatorową.
 Symbol \(I\) oznacza macierz jednostkową odpowiedniego rozmiaru.
+Przez \(\sigma(A)\) oznaczamy widmo macierzy, a przez \(\rho(A)\)
+jej promień spektralny. Dopuszczamy realizację zerowymiarową z
+\(G=D\), \(y=Du\). Wszystkie całki są całkami Riemanna
+(na półosi -- niewłaściwymi), o ile nie podajemy miary
+Lebesgue'a \(\lambda_1\). Przestrzenie \(L^1,L^\infty\)
+na przedziałach rozpatrujemy względem tej miary.
 
 \section{Rozwiązanie z warunkiem początkowym}
 \label{sec:lin28-variation}
@@ -43,63 +49,60 @@ Zagadnienie
 \]
 ma dokładnie jedno rozwiązanie klasy \(C^1\).
 Dla każdego \(t\in[0,T]\) jest nim
-\[
+\begin{equation}
  x(t)=e^{tA}x_0+
         \int_0^t e^{(t-\tau)A}Bu(\tau)\,\mathrm d\tau.
- \tag{28.1}\label{eq:lin28-variation}
-\]
+ \label{eq:lin28-variation}
+\end{equation}
 Jeżeli \(y(t)=Cx(t)+Du(t)\), to
-\[
+\begin{equation}
  y(t)=Ce^{tA}x_0+Du(t)+
        \int_0^t Ce^{(t-\tau)A}Bu(\tau)\,\mathrm d\tau.
- \tag{28.2}\label{eq:lin28-output}
-\]
+ \label{eq:lin28-output}
+\end{equation}
 \end{twierdzenie}
 \begin{proof}
-Dla dowolnego rozwiązania połóżmy
-\(v(t)=e^{-tA}x(t)\).
-Macierze \(A\) i \(e^{-tA}\) komutują, ponieważ
-wykładnik jest granicą wielomianów w \(A\).
-Reguła różniczkowania iloczynu daje
+Lemat~\ref{lem:lin25-variation} stosuje się, ponieważ sterowanie
+ciągłe jest w szczególności przedziałami ciągłe na \([0,T]\).
+Daje jednoznaczne rozwiązanie i wzór~\eqref{eq:lin28-variation}.
+Funkcja podcałkowa jest ciągła, jej pochodna względem \(t\)
+jest ciągła, więc reguła Leibniza daje
 \[
- v'(t)=-Ae^{-tA}x(t)+e^{-tA}(Ax(t)+Bu(t))
-      =e^{-tA}Bu(t).
+ x'(t)=Ae^{tA}x_0+Bu(t)+
+   \int_0^t Ae^{(t-\tau)A}Bu(\tau)\,\mathrm d\tau.
 \]
-Po scałkowaniu od \(0\) do \(t\), skorzystaniu
-z \(v(0)=x_0\) i pomnożeniu przez \(e^{tA}\)
-otrzymujemy wzór~\eqref{eq:lin28-variation};
-zastosowaliśmy przy tym
-\(e^{tA}e^{-\tau A}=e^{(t-\tau)A}\).
-Zatem każde rozwiązanie musi mieć wskazaną postać.
-
-Odwrotnie, całkowana funkcja jest ciągła
-w obu zmiennych, więc prawą stronę
-\eqref{eq:lin28-variation} można różniczkować
-względem \(t\) na mocy reguły Leibniza.
-Pochodna całki jest równa
-\[
- Bu(t)+\int_0^t Ae^{(t-\tau)A}Bu(\tau)\,\mathrm d\tau.
-\]
-Po dodaniu pochodnej \(e^{tA}x_0\)
-dostajemy \(x'=Ax+Bu\);
-dla \(t=0\) całka znika, zatem \(x(0)=x_0\).
-Istnienie i jednoznaczność zostały udowodnione.
+Prawa strona jest ciągła na \([0,T]\) (z pochodnymi jednostronnymi
+na końcach), zatem \(x\) jest klasy \(C^1\).
 Wstawienie wzoru na \(x\) do \(y=Cx+Du\)
 daje~\eqref{eq:lin28-output}.
 \end{proof}
 
 \begin{uwaga}[Wymuszenia całkowalne]
 \label{rem:lin28-integrable}
-Jeśli \(u\in L^1([0,T];\mathbb C^m)\), całka
-w~\eqref{eq:lin28-variation} nadal istnieje.
-Wzór definiuje jedyne rozwiązanie absolutnie ciągłe,
-spełniające równanie stanu prawie wszędzie
-oraz warunek początkowy.
-Istotnie, funkcja \(v(t)=x_0+\int_0^t e^{-\tau A}Bu(\tau)
-\,\mathrm d\tau\) jest absolutnie ciągła;
-stosuje się do niej regułę iloczynu prawie wszędzie,
-a dowód jednoznaczności przebiega jak wyżej.
-Jest to użyteczne dla wymuszeń przedziałami stałych.
+Jeśli \(u\in L^1([0,T],\lambda_1;\mathbb C^m)\), zamiast
+całki Riemanna używamy całki względem miary Lebesgue'a:
+\[
+ x(t)=e^{tA}x_0+
+      \int_{[0,t]}e^{(t-\tau)A}Bu(\tau)\,\mathrm d\lambda_1(\tau).
+\]
+Jest ona skończona, gdyż wykładnik macierzowy jest ograniczony
+na zwartym przedziale. Wzór nie zależy od reprezentanta \(u\)
+i definiuje jedyne absolutnie ciągłe rozwiązanie
+\(x\colon[0,T]\to\mathbb C^n\), spełniające równanie stanu
+prawie wszędzie i warunek początkowy. Rzeczywiście,
+\[
+ v(t)=x_0+\int_{[0,t]} e^{-\tau A}Bu(\tau)\,\mathrm d\lambda_1(\tau)
+\]
+jest absolutnie ciągła, a jej pochodna to \(e^{-tA}Bu(t)\)
+prawie wszędzie na mocy podstawowego twierdzenia rachunku
+całkowego dla całki Lebesgue'a. Funkcja \(x(t)=e^{tA}v(t)\)
+jest zatem absolutnie ciągła i spełnia równanie prawie wszędzie.
+Dla dowolnego innego rozwiązania \(\widetilde x\)
+pochodna \(e^{-tA}\widetilde x(t)\) jest taka sama prawie wszędzie,
+a wartość w zerze równa \(x_0\). Absolutna ciągłość dowodzi
+równości obu funkcji na całym przedziale.
+Wyjście \(y=Cx+Du\) określone jest wówczas prawie wszędzie;
+dla wymuszeń przedziałami ciągłych oba zapisy całki są zgodne.
 \end{uwaga}
 
 \begin{twierdzenie}[Rozwiązanie rekurencji z wymuszeniem]
@@ -110,14 +113,14 @@ oraz dowolnego ciągu \(u_k\in\mathbb C^m\),
 \(x_{k+1}=Ax_k+Bu_k\), \(y_k=Cx_k+Du_k\)
 ma dokładnie jedno rozwiązanie. Dla \(k\ge0\)
 zachodzi
-\[
+\begin{equation}
  \begin{aligned}
  x_k&=A^kx_0+\sum_{j=0}^{k-1}A^{k-1-j}Bu_j,\\
  y_k&=CA^kx_0+Du_k+
        \sum_{j=0}^{k-1}CA^{k-1-j}Bu_j.
  \end{aligned}
- \tag{28.3}\label{eq:lin28-discrete}
-\]
+ \label{eq:lin28-discrete}
+\end{equation}
 Suma z górnym indeksem \(k-1=-1\)
 jest z definicji pusta i równa zeru.
 \end{twierdzenie}
@@ -144,22 +147,23 @@ Rekurencja jednoznacznie wyznacza każdy kolejny stan.
 Dla układu ciągłego definiujemy
 \(h(t)=Ce^{tA}B\) dla \(t\ge0\).
 W układzie dyskretnym określamy
-\(h_0=D\) oraz \(h_k=CA^{k-1}B\) dla \(k\ge1\).
+\(h_0=D\) oraz \(h_k=CA^{k-1}B\) dla całkowitych \(k\ge1\).
 Macierz \(D\) nazywamy
 \emph{członem bezpośrednim} (przeniesieniem bezpośrednim).
 \end{definicja}
 
 \begin{twierdzenie}[Odpowiedź przy zerowym stanie początkowym]
 \label{thm:lin28-convolution}
-Jeżeli \(x_0=0\), to dla ciągłego, ciągle wymuszanego
-układu i dla dyskretnego układu zachodzą odpowiednio
-\[
+Jeżeli \(x_0=0\), to dla układu ciągłego z ciągłym
+sterowaniem \(u\colon[0,T]\to\mathbb C^m\), \(T>0\),
+i dla układu dyskretnego z dowolnym ciągiem wejść zachodzą odpowiednio
+\begin{equation}
  y(t)=Du(t)+\int_0^t h(t-\tau)u(\tau)\,\mathrm d\tau,
  \qquad
  y_k=\sum_{j=0}^{k}h_{k-j}u_j.
- \tag{28.4}\label{eq:lin28-convolution}
-\]
-W szczególności przy wejściu dyskretnym
+ \label{eq:lin28-convolution}
+\end{equation}
+Równości zachodzą dla wszystkich \(t\in[0,T]\) i całkowitych \(k\ge0\), odpowiednio. W szczególności przy wejściu dyskretnym
 \(u_0=w\in\mathbb C^m\), \(u_k=0\) dla \(k\ge1\),
 odpowiedź ma postać
 \(y_0=Dw\), \(y_k=CA^{k-1}Bw\) dla \(k\ge1\).
@@ -178,9 +182,8 @@ w sumie pozostaje tylko składnik z \(j=0\).
 \begin{uwaga}[Impuls Diraca i skok wyjścia]
 \label{rem:lin28-dirac}
 Formalny zapis ciągłej odpowiedzi impulsowej
-to \(D\delta_0+h\), gdzie \(\delta_0\)
-jest deltą Diraca. Nie jest to zwykła funkcja,
-jeśli \(D\ne0\). Dokładne znaczenie podają
+to \(D\delta_0+\widetilde h\), gdzie \(\delta_0\)
+jest miarą Diraca w zerze (\(\delta_0(E)=1\), gdy \(0\in E\), a \(0\) w przeciwnym razie, dla zbiorów borelowskich \(E\subseteq\mathbb R\)), a \(\widetilde h(t)=h(t)\) dla \(t\ge0\) i \(\widetilde h(t)=0\) dla \(t<0\). Ściślej można tak opisać macierzową miarę lokalnie skończoną \(D\delta_0+\widetilde h\,\lambda_1\) na osi rzeczywistej. Nie jest ona reprezentowana wyłącznie przez zwykłą gęstość, jeśli \(D\ne0\). Dokładne znaczenie podają
 wzory~\eqref{eq:lin28-convolution}:
 człon \(Du(t)\) działa natychmiastowo,
 a pozostała część jest całką splotową.
@@ -213,14 +216,14 @@ początkowego i odpowiedź na wymuszenie.
 Dla opisanej na początku rozdziału
 czwórki macierzy \((A,B,C,D)\)
 definiujemy funkcję wymierną
-\[
+\begin{equation}
  G(\zeta)=D+C(\zeta I-A)^{-1}B,
  \qquad \zeta\in\mathbb C\setminus\sigma(A).
- \tag{28.5}\label{eq:lin28-transfer}
-\]
+ \label{eq:lin28-transfer}
+\end{equation}
 W kontekście ciągłym argument oznaczamy przez \(s\),
 a w dyskretnym przez \(z\).
-Wartości funkcji leżą w \(\mathbb C^{p\times m}\).
+Wartości funkcji leżą w \(\mathbb C^{p\times m}\); utożsamiamy przedłużenia wymierne, nawet gdy pierwotne dziedziny wynikające z rozmiaru realizacji są różne.
 W punktach \(\sigma(A)\) poszczególne elementy
 macierzy \(G\) mogą mieć przedłużenia holomorficzne;
 nie zakładamy, że każdy taki punkt jest biegunem \(G\).
@@ -239,20 +242,27 @@ istnieją całki
  Y(s)=\int_0^\infty e^{-st}y(t)\,\mathrm dt,
 \]
 oraz zachodzi równość
-\[
+\begin{equation}
  Y(s)=G(s)U(s).
- \tag{28.6}\label{eq:lin28-laplace}
-\]
+ \label{eq:lin28-laplace}
+\end{equation}
 \end{twierdzenie}
 \begin{proof}
-Ponieważ macierz \(A\) jest skończona,
-z szeregu wykładniczego wynika oszacowanie
+Z szeregu wykładniczego macierzy wynika oszacowanie
 \(\|e^{tA}\|\le e^{t\|A\|}\) dla \(t\ge0\).
-Wzór~\eqref{eq:lin28-variation} i zwartość nośnika
+Wzór z Lematu~\ref{lem:lin25-variation} i zwartość nośnika
 \(u\) dają \(\|x(t)\|\le K e^{t\|A\|}\)
 dla pewnego \(K>0\). Zatem przy
-\(\operatorname{Re}s>\|A\|\) możemy zastosować
-transformatę Laplace'a i całkowanie przez części:
+\(\operatorname{Re}s>\|A\|\) bezwzględnie zbieżne są całki
+\[
+ X(s)=\int_0^\infty e^{-st}x(t)\,\mathrm dt,qquad
+ \int_0^\infty e^{-st}x'(t)\,\mathrm dt.
+\]
+Dla drugiej korzystamy z równania \(x'=Ax+Bu\) na przedziałach
+ciągłości sterowania. Z Lematu~\ref{lem:lin25-variation} wynika,
+że \(x\) jest ciągła i przedziałami różniczkowalna;
+całkowanie przez części na kolejnych przedziałach daje
+(wartości brzegowe w punktach podziału skracają się):
 \[
  \int_0^\infty e^{-st}x'(t)\,\mathrm dt
    =sX(s)-x(0)=sX(s).
@@ -284,16 +294,16 @@ szeregi
 \]
 są zbieżne i zachodzi \(Y(z)=G(z)U(z)\).
 Ponadto dla \(|z|>\|A\|\)
-\[
+\begin{equation}
  G(z)=D+\sum_{j=0}^\infty CA^jB\,z^{-j-1}.
- \tag{28.7}\label{eq:lin28-laurent}
-\]
+ \label{eq:lin28-laurent}
+\end{equation}
 \end{twierdzenie}
 \begin{proof}
 Przy skończenie wielu niezerowych wejściach
 \eqref{eq:lin28-discrete} daje
 \(\|x_k\|\le K(1+\|A\|)^k\) z pewnym \(K>0\);
-stąd szeregi dla \(X(z)=\sum x_k z^{-k}\)
+stąd szeregi dla \(X(z)=\sum_{k=0}^\infty x_k z^{-k}\)
 i \(Y(z)\) są zbieżne przy dostatecznie dużym \(|z|\).
 Ponieważ \(x_0=0\), bezwzględna zbieżność
 umożliwia przesunięcie indeksu:
@@ -318,11 +328,11 @@ prowadzi do~\eqref{eq:lin28-laurent}.
 
 \begin{wniosek}[Parametry Markowa z transmitancji]
 \label{cor:lin28-markov}
-Dla \(i=1,2\) niech \(n_i\ge1\),
+Dla \(i=1,2\) niech \(n_i\ge0\),
 \(A_i\in\mathbb C^{n_i\times n_i}\),
 \(B_i\in\mathbb C^{n_i\times m}\),
 \(C_i\in\mathbb C^{p\times n_i}\),
-\(D_i\in\mathbb C^{p\times m}\), gdzie \(m,p\ge1\).
+\(D_i\in\mathbb C^{p\times m}\), gdzie \(n_1,n_2,m,p\) są całkowite, a \(m,p\ge1\). Dla wymiaru zerowego przyjmujemy \(G_i=D_i\) i parametry Markowa równe zeru.
 Ich wymierne funkcje przejścia są jednakowe
 dokładnie wtedy, gdy \(D_1=D_2\) oraz
 \(C_1A_1^kB_1=C_2A_2^kB_2\)
@@ -345,21 +355,48 @@ wszędzie, gdzie obie są określone.
 Równoważność z odpowiedziami czasowymi
 wynika z~\eqref{eq:lin28-convolution}
 i szeregu \(Ce^{tA}B=\sum_{k\ge0}t^kCA^kB/k!\).
-Dla odwrotnej implikacji wystarczy
-użyć dyskretnego wejścia impulsowego:
-jego kolejne wyjścia odczytują \(D\)
-oraz wszystkie \(CA^kB\).
+Dla odwrotnej implikacji w czasie dyskretnym wystarczy
+użyć wejścia impulsowego: jego kolejne wyjścia odczytują
+\(D\) oraz wszystkie \(CA^kB\).
+W czasie ciągłym wybieramy kolejno stałe wymuszenia
+\(u(t)=w\) dla wszystkich \(w\in\mathbb C^m\) na ustalonym
+\([0,T]\), \(T>0\). Z wartości \(y(0)=Dw\) otrzymujemy
+równość członów bezpośrednich. Po ich odjęciu równość pozostałych
+wyjść wyznacza wszystkie parametry Markowa na mocy
+Lematu~\ref{lem:lin27-markov-output}.
 \end{proof}
+
+\begin{uwaga}[Transformacja przy niezerowym stanie początkowym]
+\label{rem:lin28-initial-transform}
+Jeżeli zamiast \(x_0=0\) przyjmiemy dowolne \(x_0\in\mathbb C^n\)
+i zachowamy pozostałe założenia obu twierdzeń o transformacjach,
+to wyjścia nie są już wyznaczone przez samo \(GU\).
+W czasie ciągłym całkowanie przez części daje
+\((sI-A)X(s)=x_0+BU(s)\), stąd
+\[
+ Y(s)=C(sI-A)^{-1}x_0+G(s)U(s).
+\]
+W czasie dyskretnym przesunięcie indeksu daje
+\(\sum_{k=0}^\infty x_{k+1}z^{-k}=z(X(z)-x_0)\),
+skąd
+\[
+ Y(z)=zC(zI-A)^{-1}x_0+G(z)U(z).
+\]
+Obie równości zachodzą na wskazanych wcześniej obszarach
+bezwzględnej zbieżności odpowiednich całek i szeregów.
+\end{uwaga}
 
 \section{Bieguny, wartości własne i realizacje}
 \label{sec:lin28-poles}
 
 \begin{stwierdzenie}[Wymierność i możliwe bieguny]
 \label{prop:lin28-rational}
-Każdy współczynnik macierzy \(G\)
-jest funkcją wymierną właściwą:
+Każdy element macierzy \(G\)
+jest funkcją wymierną właściwą (w postaci skróconej stopień
+licznika nie przekracza stopnia mianownika, z konwencją \(\deg0=-\infty\); ściśle właściwą
+nazywamy funkcję o granicy zero przy nieskończoności):
 jego granica przy \(|\zeta|\to\infty\)
-jest równa odpowiedniemu współczynnikowi \(D\).
+jest równa odpowiedniemu elementowi macierzy \(D\).
 Każdy biegun elementu \(G\) jest
 wartością własną \(A\), ale odwrotna
 implikacja bez dodatkowych założeń jest fałszywa.
@@ -384,6 +421,51 @@ licznika i mianownika wykaże
 Przykład~\ref{prz:lin28-hidden-mode}.
 \end{proof}
 
+\begin{twierdzenie}[Bieguny realizacji minimalnej]
+\label{thm:lin28-minimal-poles}
+Jeżeli \((A,B,C)\) jest sterowalna i obserwowalna, to
+każda wartość własna \(A\) jest biegunem co najmniej
+jednego elementu macierzy funkcji przejścia \(G\).
+\end{twierdzenie}
+\begin{proof}
+Ustalmy \(\lambda\in\sigma(A)\). Niech \(V_\lambda=\ker(A-\lambda I)^n\)
+i niech \(P\) będzie rzutem na \(V_\lambda\) wzdłuż sumy
+pozostałych uogólnionych przestrzeni własnych. Rozkład na te
+podprzestrzenie jest bezpośredni i \(A\)-niezmienniczy
+(z Rozdziału~\ref{ch:lin17-jordan}), zatem \(AP=PA\).
+Na \(V_\lambda\) mamy \(A=\lambda I+N\), gdzie
+\(N=(A-\lambda I)|_{V_\lambda}\) i \(N^n=0\).
+Dla \(\zeta\ne\lambda\) odwrotność tego bloku jest równa
+\[
+ ((\zeta-\lambda)I-N)^{-1}
+ =\sum_{j=0}^{n-1}\frac{N^j}{(\zeta-\lambda)^{j+1}},
+\]
+co sprawdza się przez pomnożenie obydwu stron przez
+\((\zeta-\lambda)I-N\).
+Odwrotność pozostałego bloku jest holomorficzna w otoczeniu
+\(\lambda\), ponieważ \(\lambda\) nie należy do jego widma.
+Gdyby wszystkie elementy \(G\) przedłużały się
+holomorficznie przez \(\lambda\), wszystkie współczynniki
+ich części głównych musiałyby zniknąć:
+\[
+ C N^jPB=0,\qquad j=0,\ldots,n-1.
+\]
+Tutaj \(N^jPB\) jest odwzorowaniem z \(\mathbb C^m\)
+do \(V_\lambda\subseteq\mathbb C^n\).
+Sterowalność daje
+\[
+ V_\lambda=P\mathcal R(A,B)
+ =\operatorname{span}\{A^kPBu:k\ge0,\ u\in\mathbb C^m\}.
+\]
+Ponieważ \(A|_{V_\lambda}=\lambda I+N\), z wzoru dwumianowego
+każdy \(A^kPBu\) jest kombinacją wektorów \(N^jPBu\)
+dla \(0\le j<n\). Podane wyżej zanikanie implikuje
+\(C|_{V_\lambda}=0\).
+Podprzestrzeń \(V_\lambda\ne\{0\}\) jest \(A\)-niezmiennicza,
+więc \(CA^kv=0\) dla każdego \(v\in V_\lambda\) i \(k\ge0\).
+Jest to sprzeczne z obserwowalnością.
+\end{proof}
+
 \begin{przyklad}[Niewidoczny niestabilny stan]
 \label{prz:lin28-hidden-mode}
 Niech
@@ -400,9 +482,10 @@ wartość własna \(1\) nie jest biegunem
 funkcji przejścia. Pierwszego stanu
 ani nie można osiągnąć z wejścia,
 ani nie widać go na wyjściu.
-Przy zerowym stanie początkowym odpowiedź
-na każde ograniczone wymuszenie jest ograniczona,
-natomiast niezerowy początkowy pierwszy stan
+W modelu ciągłym przy zerowym stanie początkowym odpowiedź
+na każde ograniczone przedziałami ciągłe wymuszenie jest ograniczona:
+\(|y(t)|\le\sup_{s\ge0}|u(s)|(1-e^{-t})\), na mocy wzoru splotowego.
+Natomiast niezerowy początkowy pierwszy stan
 rośnie jak \(e^t\).
 Realizacja jednowymiarowa
 \(A_{\min}=-1\), \(B_{\min}=C_{\min}=1\), \(D=0\)
@@ -411,7 +494,7 @@ daje tę samą funkcję przejścia.
 
 \begin{twierdzenie}[Realizacja skalarnej funkcji właściwej]
 \label{thm:lin28-companion}
-Niech \(n\ge1\) i niech
+Niech \(n\ge1\) będzie liczbą całkowitą i niech
 \[
  p(\zeta)=\zeta^n+a_{n-1}\zeta^{n-1}
       +\cdots+a_1\zeta+a_0,\qquad
@@ -424,7 +507,7 @@ przy czym \(p\) jest moniczny i \(\deg q<n\)
 Dla dowolnego \(d\in\mathbb C\)
 funkcja \(g(\zeta)=d+q(\zeta)/p(\zeta)\)
 posiada realizację wymiaru \(n\):
-\[
+\begin{equation}
  A=\begin{pmatrix}
  0&1&0&\cdots&0\\
  0&0&1&\ddots&\vdots\\
@@ -435,8 +518,8 @@ posiada realizację wymiaru \(n\):
  \quad B=e_n,\quad
  C=\begin{pmatrix}b_0&b_1&\cdots&b_{n-1}\end{pmatrix},
  \quad D=d.
- \tag{28.8}\label{eq:lin28-companion}
-\]
+ \label{eq:lin28-companion}
+\end{equation}
 Przy \(n=1\) należy rozumieć \(A=(-a_0)\).
 Para \((A,B)\) jest zawsze sterowalna.
 Realizacja jest minimalna dokładnie wtedy,
@@ -453,7 +536,10 @@ Bezpośrednie mnożenie macierzy w
 pierwsze \(n-1\) współrzędnych są zerowe,
 a ostatnia to
 \(a_0+a_1\zeta+\cdots+a_{n-1}\zeta^{n-1}+\zeta^n\).
-Jeżeli \(p(\zeta)\ne0\), to
+Jeżeli \(p(\zeta)\ne0\), macierz \(\zeta I-A\) jest odwracalna:
+każde rozwiązanie równania \((\zeta I-A)w=0\) spełnia
+\(w_j=\zeta^{j-1}w_1\) dla \(1\le j\le n\), a ostatni
+wiersz wymusza \(p(\zeta)w_1=0\), czyli \(w=0\). Zatem
 \((\zeta I-A)^{-1}B=v(\zeta)/p(\zeta)\),
 a zatem \(C(\zeta I-A)^{-1}B=q(\zeta)/p(\zeta)\).
 Daje to żądaną funkcję \(g\).
@@ -467,13 +553,13 @@ tworzą macierz trójkątną z jedynkami
 na przekątnej: w \(A^kB\) współczynnik
 przy \(e_{n-k}\) jest równy \(1\),
 a przy \(e_j\) dla \(j<n-k\) jest zerowy.
-Macierz sterowalności ma więc rangę \(n\).
+Macierz sterowalności ma więc rząd \(n\).
 
 W celu sprawdzenia obserwowalności
-stosujemy kryterium PBH z
+stosujemy kryterium Popowa--Belevitcha--Hautusa z
 Wniosku~\ref{cor:lin25-pbh-observe}.
 Każda wartość własna \(\lambda\) jest zerem
-\(p\), a wektor \(v(\lambda)\ne0\)
+\(p\), co wynika z poprzedniego rachunku jądra, a wektor \(v(\lambda)\ne0\)
 spełnia \(Av(\lambda)=\lambda v(\lambda)\).
 Ponadto każde rozwiązanie
 \((A-\lambda I)w=0\) jest wielokrotnością
@@ -496,7 +582,7 @@ Jeśli \(q=0\), wzór nadal daje realizację,
 lecz nie jest ona minimalna: funkcję
 stałą \(g=d\) realizuje układ bez stanów,
 z samym członem bezpośrednim \(D=d\).
-Jeżeli \(q/p\) skraca się do
+Jeżeli \(q/p\) (dla \(q\ne0\)) skraca się do
 \(\widetilde q/\widetilde p\) z
 \(\gcd(\widetilde q,\widetilde p)=1\),
 to powyższa konstrukcja dla
@@ -510,6 +596,75 @@ biegunów poszczególnych elementów nie
 zastępuje rzędu macierzy Hankela
 z Twierdzenia~\ref{thm:lin27-hankel-rank}.
 \end{uwaga}
+
+\begin{twierdzenie}[Realizacja właściwej macierzowej funkcji wymiernej]
+\label{thm:lin28-matrix-realization}
+Niech \(p,m\ge1\) będą całkowite, a
+\(G=(g_{ij})_{1\le i\le p,\,1\le j\le m}\) niech będzie
+macierzą właściwych funkcji wymiernych zespolonych.
+Istnieje skończenie wymiarowa realizacja
+\[
+ G(\zeta)=D+C(\zeta I-A)^{-1}B
+\]
+jako identyczność funkcji wymiernych. Można ją wybrać minimalną,
+co oznacza, że jej wymiar stanu jest najmniejszy wśród
+wszystkich realizacji \(G\).
+\end{twierdzenie}
+\begin{proof}
+Niech \(D=\lim_{|\zeta|\to\infty}G(\zeta)\), a
+\(f_{ij}=g_{ij}-D_{ij}\). Każda \(f_{ij}\) jest ściśle
+właściwa. Oznaczmy przez \(E\) zbiór par \((i,j)\),
+dla których \(f_{ij}\not\equiv0\). Dla każdej takiej pary
+z Twierdzenia~\ref{thm:lin28-companion} istnieją macierze
+\(A_{ij}\in\mathbb C^{d_{ij}\times d_{ij}}\),
+\(b_{ij}\in\mathbb C^{d_{ij}\times1}\) i
+\(c_{ij}\in\mathbb C^{1\times d_{ij}}\), gdzie \(d_{ij}\ge1\),
+realizujące \(f_{ij}(\zeta)=c_{ij}(\zeta I-A_{ij})^{-1}b_{ij}\).
+Na przestrzeni
+\(V=\bigoplus_{(i,j)\in E}\mathbb C^{d_{ij}}\)
+określamy odwzorowania liniowe
+\[
+ \begin{aligned}
+ A\colon V&\to V, & (Ax)_{ij}&=A_{ij}x_{ij},\\
+ B\colon\mathbb C^m&\to V, & (Bu)_{ij}&=b_{ij}u_j,\\
+ C\colon V&\to\mathbb C^p, & (Cx)_i&=\sum_{j:(i,j)\in E}c_{ij}x_{ij}.
+ \end{aligned}
+\]
+Dla \(\zeta\) spoza sumy widm bloków odwrotność
+\(\zeta I-A\) działa blokowo, więc
+\[
+ (C(\zeta I-A)^{-1}Bu)_i
+ =\sum_{j:(i,j)\in E} f_{ij}(\zeta)u_j.
+\]
+Stąd otrzymujemy \(G\) na wspólnym obszarze określoności
+i jako funkcję wymierną. Gdy \(E=\varnothing\), wystarcza
+realizacja zerowymiarowa. W pozostałych przypadkach
+stosujemy redukcję z Twierdzenia~\ref{thm:lin27-reduction}
+do trójki \((A,B,C)\), nie zmieniając \(D\).
+Zachowane zostają parametry Markowa, zatem na mocy
+Wniosku~\ref{cor:lin28-markov} także funkcja przejścia.
+Twierdzenie~\ref{thm:lin27-hankel-rank} gwarantuje najmniejszy
+wymiar wśród trójek o tych samych parametrach, a więc także
+wśród realizacji \(G\).
+\end{proof}
+
+\begin{przyklad}[Wspólny biegun i wymiar realizacji]
+\label{prz:lin28-mimo-rank}
+Rozważmy dwie macierze transmitancji (obie o rozmiarze
+\(2\times 2\))
+\[
+ G_1(\zeta)=\frac1{\zeta+1}\begin{pmatrix}1&1\\1&1\end{pmatrix},
+ \qquad G_2(\zeta)=\frac1{\zeta+1}I_2.
+\]
+Pierwszą realizuje układ jednowymiarowy z
+\(A=(-1)\), \(B=(1,1)\), \(C=(1,1)^\mathsf T\), \(D=0_{2\times2}\).
+Nie jest stała, więc wymiar jeden jest minimalny.
+Drugą realizuje układ z \(A=-I_2\), \(B=C=I_2\),
+\(D=0_{2\times2}\). Każda jej realizacja ma
+\(CB=I_2\) (pierwszy parametr Markowa), a więc wymiar
+stanu co najmniej dwa. Obie mają ten sam pojedynczy biegun,
+ale różne minimalne wymiary realizacji.
+\end{przyklad}
 
 \begin{przyklad}[Realizacja i odpowiedź impulsowa]
 \label{prz:lin28-companion}
@@ -531,11 +686,13 @@ Rozkład na ułamki proste ma postać
  \frac{2s+3}{(s+1)(s+2)}
  =\frac1{s+1}+\frac1{s+2}.
 \]
-Jądro odpowiedzi impulsowej jest zatem
-\(h(t)=e^{-t}+e^{-2t}\) dla \(t\ge0\):
-potwierdza to jednoznaczność transformaty
-Laplace'a, można też bezpośrednio
-obliczyć \(Ce^{tA}B\).
+Jądro odpowiedzi impulsowej możemy obliczyć bezpośrednio.
+Z twierdzenia Cayleya--Hamiltona mamy \(A^2+3A+2I_2=0\),
+więc \(h(t)=Ce^{tA}B\) spełnia \(h''+3h'+2h=0\).
+Z \(CB=2\) i \(CAB=-3\) wynika \(h(0)=2\), \(h'(0)=-3\).
+Funkcja \(e^{-t}+e^{-2t}\) spełnia to równanie i oba warunki,
+zatem z jednoznaczności zagadnienia początkowego
+\(h(t)=e^{-t}+e^{-2t}\) dla \(t\ge0\).
 Dla wejścia \(u(t)=1\) i \(x_0=0\) otrzymujemy
 \[
  y(t)=\int_0^t(e^{-(t-\tau)}+e^{-2(t-\tau)})
@@ -560,42 +717,37 @@ takie, że dla wszystkich \(t\ge0\)
 \(\|e^{tA}\|\le Me^{-\alpha t}\).
 Dla dowolnego \(x_0\in\mathbb C^n\)
 i ograniczonej funkcji
-\(u\in L^\infty([0,\infty);\mathbb C^m)\)
+\(u\in L^\infty([0,\infty),\lambda_1;\mathbb C^m)\)
 odpowiedź wyznaczona wzorem
-\eqref{eq:lin28-output} spełnia
+\eqref{eq:lin28-output}, z całką Lebesgue'a zgodnie z Uwagą~\ref{rem:lin28-integrable}, spełnia
 dla prawie wszystkich \(t\ge0\)
-\[
+\begin{equation}
  \|y(t)\|\le
  M\|C\|e^{-\alpha t}\|x_0\|
  +\left(\|D\|+\frac{M\|C\|\|B\|}{\alpha}\right)
      \|u\|_{L^\infty}.
- \tag{28.9}\label{eq:lin28-bibo}
-\]
+ \label{eq:lin28-bibo}
+\end{equation}
 \end{twierdzenie}
 \begin{proof}
-Rozkład Jordana (Rozdział~\ref{ch:lin17-jordan})
-wyraża \(e^{tA}\), po zmianie bazy,
-jako sumę bloków zawierających
-\(e^{\lambda t}t^j/j!\)
-dla \(0\le j<n\). Jeżeli
-\(\beta=-\max_{\lambda\in\sigma(A)}
-\operatorname{Re}\lambda>0\),
-to dla \(\alpha=\beta/2\)
-wszystkie funkcje
-\(t^je^{-\beta t/2}\) są ograniczone
-na \([0,\infty)\).
-Po uwzględnieniu norm macierzy zmiany
-bazy dostajemy wspólne \(M>0\)
-takie, że \(\|e^{tA}\|\le Me^{-\alpha t}\).
+Z Twierdzenia~\ref{thm:lin22-lyapunov} istnieje dodatnio
+określona macierz \(P\) spełniająca
+\(A^*P+PA=-I_n\), ponieważ wszystkie wartości własne \(A\)
+mają ujemne części rzeczywiste. Wniosek~\ref{cor:ts01-exp-rate}
+dla \(Q=I_n\) daje wskazane oszacowanie, na przykład
+\(M=\sqrt{\lambda_{\max}(P)/\lambda_{\min}(P)}\) i
+\(\alpha=1/(2\lambda_{\max}(P))\).
 
 Dla całkowej części~\eqref{eq:lin28-output}
-nierówność trójkąta i podmultiplikatywność
+nierówność trójkąta i submultiplikatywność
 normy dają
 \[
- \left\|\int_0^t Ce^{(t-\tau)A}Bu(\tau)
- \,\mathrm d\tau\right\|
- \le M\|C\|\|B\|\|u\|_{L^\infty}
-       \int_0^t e^{-\alpha(t-\tau)}\,\mathrm d\tau.
+ \begin{aligned}
+ \left\|\int_{[0,t]} Ce^{(t-\tau)A}Bu(\tau)
+ \,\mathrm d\lambda_1(\tau)\right\|
+ &\le M\|C\|\|B\|\|u\|_{L^\infty}
+       \int_{[0,t]} e^{-\alpha(t-\tau)}\,\mathrm d\lambda_1(\tau).
+ \end{aligned}
 \]
 Ostatnia całka jest równa
 \((1-e^{-\alpha t})/\alpha\le1/\alpha\).
@@ -613,21 +765,17 @@ Jeżeli \(\rho(A)<1\), to istnieją
 \(k\ge0\). Dla każdego ograniczonego
 ciągu wejść i każdego stanu początkowego
 zachodzi
-\[
+\begin{equation}
  \|y_k\|\le
  M\|C\|r^k\|x_0\|+
  \left(\|D\|+\frac{M\|C\|\|B\|}{1-r}\right)
  \sup_{j\ge0}\|u_j\|.
- \tag{28.10}\label{eq:lin28-discrete-bibo}
-\]
+ \label{eq:lin28-discrete-bibo}
+\end{equation}
 \end{wniosek}
 \begin{proof}
-Dla każdego \(r\) z \(\rho(A)<r<1\)
-rozkład Jordana i ograniczoność
-\(k^j(\rho(A)/r)^k\) (dla niezerowych
-wartości własnych) dają oszacowanie
-\(\|A^k\|\le Mr^k\); bloki nilpotentne
-znikają dla dostatecznie dużych \(k\).
+Dla każdego \(r\) z \(\rho(A)<r<1\) oszacowanie
+\(\|A^k\|\le Mr^k\) wynika z Lematu~\ref{lem:lin23-powers}.
 Wstawiamy je do~\eqref{eq:lin28-discrete}
 i korzystamy z
 \(\sum_{j=0}^{k-1}r^{k-1-j}
@@ -649,6 +797,34 @@ nie może wystąpić, co tłumaczy rolę
 kryteriów Kalmana i macierzy Hankela.
 \end{uwaga}
 
+\begin{przyklad}[Ostry współczynnik wzmocnienia w czasie dyskretnym]
+\label{prz:lin28-discrete-step}
+Niech \(A=1/2\), \(B=1\), \(C=2\) i \(D=1\).
+Funkcja przejścia i odpowiedź impulsowa to
+\[
+ G(z)=1+\frac{2}{z-1/2},\qquad
+ h_0=1,\quad h_k=2(1/2)^{k-1}\quad(k\ge1).
+\]
+Przy dowolnym ograniczonym ciągu sterowań i stanie \(x_0=0\)
+mamy
+\[
+ |y_k|\le
+ \sum_{j=0}^k|h_j|\sup_{l\ge0}|u_l|
+ \le 5\sup_{l\ge0}|u_l|,
+\]
+ponieważ \(\sum_{j=1}^\infty 2(1/2)^{j-1}=4\).
+Wybierzmy teraz \(u_k=1\) dla każdego \(k\ge0\).
+Bezpośrednio z rekurencji (lub wzoru na sumę geometryczną)
+\[
+ x_k=2(1-2^{-k}),\qquad y_k=5-4\cdot2^{-k}
+ \qquad(k\ge0).
+\]
+Zatem \(\sup_{k\ge0}|y_k|=5\) przy
+\(\sup_{k\ge0}|u_k|=1\); współczynnik 5 jest optymalny.
+Dla przykładu wartość \(G(1)=5\) zgadza się z granicą
+odpowiedzi na wymuszenie jednostkowe.
+\end{przyklad}
+
 \section{Podsumowanie i powiązania}
 \label{sec:lin28-summary}
 Dynamikę z warunkiem początkowym
@@ -661,8 +837,8 @@ wymierną macierz \(G\).
 Parametry Markowa stanowią współczynniki
 rozwinięcia \(G\) przy nieskończoności;
 minimalny wymiar realizacji jest związany
-z rangą macierzy Hankela z
+z rzędem macierzy Hankela z
 Rozdziału~\ref{ch:lin27-realizations}.
-W kolejnym rozdziale wrócimy
-do geometrii podprzestrzeni,
-zaczynając od grassmannianów.
+W następnym rozdziale wykorzystamy równania stanu
+do wyprowadzenia równań Riccatiego i konstrukcji
+sterowania minimalizującego koszt kwadratowy.
