@@ -110,7 +110,7 @@ ze względu na brak polish.ldf; rdzeń źródeł i preambuła niezmienione.
 | GW-06 | `9cd9314442765961d06ac4d87cadc618a6119ca5` |
 | GW-07 | `d51753fcaecbb95c169c78ed82bfdef554ec5884` |
 | GW-08 | `57df9406335a6e807d0149a85672878138173d53` |
-| GW-09 | `f5b1d7c648b6e66d019a25cea5213915ac468126` |
+| GW-09 | `86d9f50a4f164804653b6347a677fec1b24a4ca6` |
 | GW-10 | `a28675185fcc264d66240784d3f01e3c82a4d00c` |
 | GW-11 | `aec238e0f7571a254a706f39c9171022b78e0bd8` |
 | GW-12 | `3f0af990f0fbc146e158e1d5d675675420d4bac5` |
@@ -120,13 +120,13 @@ ze względu na brak polish.ldf; rdzeń źródeł i preambuła niezmienione.
 | GW-16 | `e088e9d200e68edad8f05546b50d575629fc3ab5` |
 | GW-17 | `e2ae98c1f7c358c96c6ab933809b4db0f37533dc` |
 | GW-18 | `342bbd1a211e73939c027de5e78afb5f42afa49a` |
-| GW-19 | `a4fcf8e4b9446421537bcc77b1478bd19769960d` |
+| GW-19 | `359114abf5a7921af738b261f7324fc35fb2fc59` |
 | GW-20 | `397d3cc3247b61f313229d9ed995536565c16e35` |
 | GW-21 | `b9c501a9e867efdfe4eff2aabe51213e5bc3875e` |
-| GW-22 | `d2b0058a57d5f23b691875729d149cba3eb40577` |
+| GW-22 | `48c2c4e127d6dcf619b6ba90f0fbf3d03a9d1131` |
 | GW-23 | `900958823d9a5816725f7739177aac6f24506374` |
-| GW-24 | `4e5b5a1ad377d46eeb2e54ee7976e9191e6ad6a5` |
-| GW-25 | `91858b592b7743aee468123c7424da97b17a787b` |
+| GW-24 | `5535b287579c0ee07afcff381349c08cf654e7bb` |
+| GW-25 | `09476875e78427f397cec61238d1828d1378e925` |
 | GW-26 | `8caad898f394896bcbbdc5938bf0a7fe03c90c34` |
 | GW-27 | `b33979c1b2d29392e0bec27f602bc2785b60f541` |
 | GW-28 | `f7f714db067795df5823013ab8f4353f6498c854` |
@@ -143,3 +143,12 @@ ze względu na brak polish.ldf; rdzeń źródeł i preambuła niezmienione.
 | GW-41 | `44a1049e550afc7e8f4a61837e972260d8ba7642` |
 | GW-42 | `0f915525de0ad73f409ad619e4a61228eb5b66ee` |
 | GW-43 | `c5d851e8bd7db4e49c78265ce6e43e613cd31f12` |
+
+Uzupełniające E3: wszystkie 194 jawne przykłady, raport
+2026-12-24-GW-E3-odbior-przykladow.md. Pięć drobnych korekt,
+w tym explicite uzasadnienie rzędu macierzy w GW-24.
+Poprzedni pełny produkcyjny odbiór 51614730615 (scope,
+structural-audit, full-book-pdf i Reader figures PASS) dotyczył
+commitu e4a50d5ee5ba60f6a1598c73c518604eb7d3dc67, przed tymi
+pięcioma korektami. Końcowy lokalny skład po delcie: 426 stron,
+bez ostrzeżeń; powtórny produkcyjny odbiór na nowym blobie.
