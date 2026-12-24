@@ -139,3 +139,7 @@ PASS. Lokalny skład końcowy tylko GW po dwóch przebiegach:
 464 strony, 3313446 bajtów, zero ostrzeżeń i przepełnień.
 Odbiór wizualny fizycznych 94–102: czytelny układ,
 niezmienione rysunki przy właściwych fragmentach.
+
+Odbiór zdalny 356dc8f985bc4c61c6340fea6eac9d8cbbc86729: GW05 51630685238 models 159588939889 PASS; canonical 51630685175, notation 51630685200, language 51630685094, scope contract 51630685267 and scoped routers 2/3 51630685558, 3/3 51630685284 PASS.
+Dedykowany job wykonał oba kroki testów, nie były pominięte.
+Formalne zakończenie GW05.
