@@ -1,4 +1,4 @@
-from playwright.sync_api import sync_playwright
+"""Standalone browser smoke test for RRZ interactive illustrations."""
 from pathlib import Path
 root=Path(__file__).resolve().parents[2]
 p=root/'application/frontend/plots'
@@ -39,30 +39,39 @@ anchors={
  "rrz_33_oscillator.html":("33","\\begin{przyklad}[Oscylator harmoniczny]"),
  "rrz_34_bvp.html":("34","\\label{rrz:thm:fd-error}")
 }
-preview=(root/"application/frontend/preview.js").read_text(encoding="utf-8")
-for name,(chapter,anchor) in anchors.items():
- source=next((root/"chapters/pl/ordinary_differential_equations").glob(chapter+"-*.tex")).read_text(encoding="utf-8")
- assert source.count(anchor)==1, (name,anchor)
- assert name in preview, name
-with sync_playwright() as pw:
- b=pw.chromium.launch(headless=True,args=['--no-sandbox','--disable-dev-shm-usage'])
- for name, changes in cases.items():
-  new = name in ['rrz_14_resonance.html', 'rrz_17_floquet.html', 'rrz_18_green.html', 'rrz_19_sturm_modes.html', 'rrz_20_bratu.html', 'rrz_22_imaginary_spectrum.html', 'rrz_23_damped_pendulum.html', 'rrz_25_center_manifold.html', 'rrz_29_pendulum_separatrix.html', 'rrz_31_adaptive_step.html', 'rrz_32_multistep_modes.html']
-  for width in [1024,390]:
-   page=b.new_page(viewport={'width':width,'height':750});err=[];page.on('pageerror',lambda e:err.append(str(e)))
-   page.goto((p/name).as_uri());page.wait_for_function("document.querySelector('#plot')._fullData?.length>0",timeout=20000)
-   def check():
-    assert not err,err
-    assert page.evaluate("document.querySelector('#plot')._fullData.every(t=>t.x?.length>0 && t.y?.length>0)")
-    assert page.evaluate("document.querySelector('#info').textContent.length>10")
-    assert page.evaluate("document.documentElement.scrollWidth <= innerWidth+2")
-   check()
-   for id,v in changes:
-    old = page.evaluate("JSON.stringify(document.querySelector('#plot').data)") if new else None
-    page.locator('#'+id).evaluate('(el,v)=>{el.value=v;el.dispatchEvent(new Event("input",{bubbles:true}))}',v)
-    if new:
-     page.wait_for_function("old=>JSON.stringify(document.querySelector('#plot').data)!==old", arg=old, timeout=20000)
-    page.wait_for_timeout(200);check()
-   page.close()
-   print(name,width,'PASS')
- b.close()
+
+
+def main():
+    from playwright.sync_api import sync_playwright
+
+    preview=(root/"application/frontend/preview.js").read_text(encoding="utf-8")
+    for name,(chapter,anchor) in anchors.items():
+     source=next((root/"chapters/pl/ordinary_differential_equations").glob(chapter+"-*.tex")).read_text(encoding="utf-8")
+     assert source.count(anchor)==1, (name,anchor)
+     assert name in preview, name
+    with sync_playwright() as pw:
+     b=pw.chromium.launch(headless=True,args=['--no-sandbox','--disable-dev-shm-usage'])
+     for name, changes in cases.items():
+      new = name in ['rrz_14_resonance.html', 'rrz_17_floquet.html', 'rrz_18_green.html', 'rrz_19_sturm_modes.html', 'rrz_20_bratu.html', 'rrz_22_imaginary_spectrum.html', 'rrz_23_damped_pendulum.html', 'rrz_25_center_manifold.html', 'rrz_29_pendulum_separatrix.html', 'rrz_31_adaptive_step.html', 'rrz_32_multistep_modes.html']
+      for width in [1024,390]:
+       page=b.new_page(viewport={'width':width,'height':750});err=[];page.on('pageerror',lambda e:err.append(str(e)))
+       page.goto((p/name).as_uri());page.wait_for_function("document.querySelector('#plot')._fullData?.length>0",timeout=20000)
+       def check():
+        assert not err,err
+        assert page.evaluate("document.querySelector('#plot')._fullData.every(t=>t.x?.length>0 && t.y?.length>0)")
+        assert page.evaluate("document.querySelector('#info').textContent.length>10")
+        assert page.evaluate("document.documentElement.scrollWidth <= innerWidth+2")
+       check()
+       for id,v in changes:
+        old = page.evaluate("JSON.stringify(document.querySelector('#plot').data)") if new else None
+        page.locator('#'+id).evaluate('(el,v)=>{el.value=v;el.dispatchEvent(new Event("input",{bubbles:true}))}',v)
+        if new:
+         page.wait_for_function("old=>JSON.stringify(document.querySelector('#plot').data)!==old", arg=old, timeout=20000)
+        page.wait_for_timeout(200);check()
+       page.close()
+       print(name,width,'PASS')
+     b.close()
+
+
+if __name__ == "__main__":
+    main()
