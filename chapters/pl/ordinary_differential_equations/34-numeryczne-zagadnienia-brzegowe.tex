@@ -1,0 +1,306 @@
+\chapter{Numeryczne zagadnienia brzegowe}
+\label{rrz:ch:numerical-bvp}
+
+Metody całkowania zagadnień początkowych służą
+także metodzie strzelania omówionej w twierdzeniu \ref{rrz:thm:shooting}.
+W zagadnieniach brzegowych często korzystniej jest
+przybliżać rozwiązanie na całym przedziale naraz.
+Omówimy metodę różnic skończonych, jej stabilność,
+zbieżność oraz podstawy nieliniowej dyskretyzacji
+i kolokacji.
+
+\section{Różnice skończone dla liniowego zagadnienia Dirichleta}
+
+Niech $a,b\in\R$, $a<b$, $c,g\in C([a,b],\R)$,
+$c(t)\ge0$, $A,B\in\R$. Rozważamy zadanie
+\begin{equation}
+ -u''(t)+c(t)u(t)=g(t),\quad a<t<b,
+ \qquad u(a)=A,\quad u(b)=B.
+ \label{rrz:eq:bvp-num}
+\end{equation}
+Istnienie i jednoznaczność rozwiązania klasy $C^2([a,b],\R)$ wynika z twierdzenia \ref{rrz:thm:bvp-variational}, stosując potencjał $V(t,z)=c(t)z^2/2$, wypukły względem $z$, i prawą stronę $g$.
+Dla $N\in\mathbb N$, $N\ge2$, $h=(b-a)/N$, $t_i=a+ih$
+($i=0,\ldots,N$) przyjmujemy $U_0=A$, $U_N=B$
+i szukamy $U_1,\ldots,U_{N-1}\in\R$ spełniających
+\begin{equation}
+ (L_h U)_i:=-\frac{U_{i+1}-2U_i+U_{i-1}}{h^2}
+               +c(t_i)U_i=g(t_i),
+ \quad 1\le i\le N-1.
+ \label{rrz:eq:bvp-fd}
+\end{equation}
+Operator $L_h:\R^{N+1}\to\R^{N-1}$ jest liniowy. Jest to liniowy układ trójdiagonalny. Po przeniesieniu
+zadanych wartości brzegowych na prawą stronę,
+macierz $M\in\R^{(N-1)\times(N-1)}$ ma na przekątnej
+$2/h^2+c(t_i)$, a na obu sąsiednich przekątnych
+$-1/h^2$. Wektor prawej strony składa się z $g(t_i)$,
+uzupełnionych o $A/h^2$ w pierwszej i $B/h^2$
+w ostatniej współrzędnej (gdy $N=2$, oba składniki
+dodajemy do tej samej współrzędnej).
+
+\begin{lemat}[Dyskretna zasada maksimum]
+\label{rrz:lem:fd-max}
+Jeśli $V\in\R^{N+1}$, $V_0,V_N\ge0$ oraz
+$(L_h V)_i\ge0$ we wszystkich węzłach wewnętrznych,
+to $V_i\ge0$ dla wszystkich $i$.
+\end{lemat}
+\begin{proof}
+Załóżmy, że $m=\min_{0\le i\le N}V_i<0$. Minimum osiąga się w pewnym węźle wewnętrznym $i$.
+Wtedy $V_{i-1},V_{i+1}\ge m$ i
+\[
+ (L_hV)_i=\frac{2m-V_{i-1}-V_{i+1}}{h^2}
+            +c(t_i)m\le0.
+\]
+Wszystkie składniki po prawej są niedodatnie,
+więc z założenia muszą się zerować. Stąd
+$V_{i-1}=V_{i+1}=m$ oraz $c(t_i)m=0$.
+Indukcyjnie w lewo: jeśli $V_j=m$ dla wewnętrznego $j$, to powyższe rozumowanie daje $V_{j-1}=m$. Po skończonej liczbie kroków dochodzimy do węzła $0$,
+w którym wartość musiałaby być równa $m<0$.
+To przeczy założeniu.
+\end{proof}
+
+\begin{twierdzenie}[Istnienie, jednoznaczność i stabilność]
+\label{rrz:thm:fd-stability}
+Układ \eqref{rrz:eq:bvp-fd} ma dokładnie jedno rozwiązanie.
+Ponadto dla wektora $V\in\R^{N+1}$ o dowolnych wartościach
+brzegowych zachodzi
+\[
+ \max_i|V_i|\le \max(|V_0|,|V_N|)
+   +\frac{(b-a)^2}{8}\max_{1\le i<N}|(L_hV)_i|.
+\]
+\end{twierdzenie}
+\begin{proof}
+Jeśli $Mv=0$ dla $v\in\R^{N-1}$, rozszerzamy $v$ do wektora $V\in\R^{N+1}$ przez $V_0=V_N=0$. Wtedy $L_hV=0$. Stosując lemat \ref{rrz:lem:fd-max}
+do $V$ i $-V$, otrzymujemy $V=0$.
+Odwzorowanie liniowe $M:\R^{N-1}\to\R^{N-1}$ jest więc różnowartościowe, a z równości wymiarów także na. To daje istnienie i jednoznaczność.
+
+Niech $K=\max(|V_0|,|V_N|)$,
+$D=\max_{1\le i<N}|(L_h V)_i|$ i
+$w(t)=(t-a)(b-t)/2$. Wielomian $w$
+jest nieujemny na $[a,b]$, zeruje się na obu końcach
+i $-w''=1$. Różnica centralna drugiego rzędu
+dla wielomianu kwadratowego jest dokładna:
+$w(t+h)-2w(t)+w(t-h)=-h^2$, stąd
+$(L_hw)_i=1+c(t_i)w(t_i)\ge1$
+(oznaczamy przez $L_hw$ działanie na próbkach $w$).
+Dla wektora $W_i=K+Dw(t_i)$ mamy
+$(L_hW)_i=c(t_i)K+D(L_hw)_i\ge D$.
+Oba wektory $W+V$ i $W-V$ mają nieujemny brzeg, gdyż $W_0=W_N=K$, oraz $(L_h(W\pm V))_i\ge D-|(L_hV)_i|\ge0$. Z lematu wynika, że $|V_i|\le W_i$. Maksimum $w$ wynosi
+$(b-a)^2/8$, co kończy dowód.
+\end{proof}
+
+\section{Zbieżność drugiego rzędu}
+
+\begin{twierdzenie}
+\label{rrz:thm:fd-error}
+Jeżeli rozwiązanie \eqref{rrz:eq:bvp-num} należy do
+$C^4([a,b],\R)$, to przy dokładnych danych brzegowych
+rozwiązanie dyskretne spełnia
+\[
+ \max_{0\le i\le N}|U_i-u(t_i)|
+ \le \frac{(b-a)^2h^2}{96}
+      \max_{t\in[a,b]}|u^{(4)}(t)|.
+\]
+\end{twierdzenie}
+\begin{proof}
+Dla $1\le i<N$ rozwijamy $u(t_i\pm h)$
+wzorem Taylora do rzędu trzy z resztą rzędu cztery.
+Istnieją $\xi_i^+\in(t_i,t_i+h)$,
+$\xi_i^-\in(t_i-h,t_i)$ takie, że
+\[
+ u(t_i\pm h)
+ =u(t_i)\pm hu'(t_i)+\frac{h^2}{2}u''(t_i)
+ \pm\frac{h^3}{6}u'''(t_i)
+ +\frac{h^4}{24}u^{(4)}(\xi_i^\pm).
+\]
+Po dodaniu i odjęciu $2u(t_i)$ dostajemy
+\[
+ \left|\frac{u(t_i+h)-2u(t_i)+u(t_i-h)}{h^2}
+       -u''(t_i)\right|
+ \le\frac{h^2}{12}\max_{[a,b]}|u^{(4)}|.
+\]
+Niech $V_i=U_i-u(t_i)$. Na brzegu $V_0=V_N=0$.
+Z równania ciągłego i dyskretnego
+$(L_hV)_i=(u(t_i+h)-2u(t_i)+u(t_i-h))/h^2-u''(t_i)$; ma więc moduł
+ograniczony przez ostatnią prawą stronę.
+Twierdzenie \ref{rrz:thm:fd-stability} daje żądany wynik.
+\end{proof}
+
+\begin{przyklad}[Dokładna postać błędu]
+Dla $-u''=12t^2$ na $[0,1]$ z $u(0)=u(1)=0$
+rozwiązaniem jest $u(t)=t-t^4$.
+Wzór
+$(t+h)^4-2t^4+(t-h)^4=12t^2h^2+2h^4$
+daje $(L_hu)_i=12t_i^2+2h^2$.
+Błąd dyskretny $V_i=U_i-u(t_i)$ ma więc
+$L_hV=-2h^2$ i zerowy brzeg. Ponieważ
+$w(t)=t(1-t)/2$ spełnia $L_hw=1$,
+jednoznaczność daje $V_i=-h^2t_i(1-t_i)$.
+Dla parzystego $N$ maksimum modułu wynosi $h^2/4$.
+Przy $N=4$ otrzymujemy błąd $1/64$ i $U_2=27/64=0{,}421875$;
+a przy $N=8$ błąd $1/256$ i $U_4=111/256=0{,}43359375$. Dla nieparzystego $N$ maksimum wynosi $h^2(1-h^2)/4$ (dwa węzły najbliższe $1/2$ mają odległość $h/2$).
+Oszacowanie z twierdzenia \ref{rrz:thm:fd-error}
+dla parzystego $N$ jest w tym przypadku osiągnięte, gdyż $|u^{(4)}|=24$.
+\end{przyklad}
+
+\section{Zagadnienie nieliniowe i metoda Newtona}
+
+Niech $g,A,B$ i siatka będą jak w sekcji pierwszej, a $F:[a,b]\times\R\to\R$ będzie ciągła
+z ciągłą pochodną $F_u\ge0$. Rozważamy
+$-u''+F(t,u)=g(t)$ z danymi Dirichleta. Istnienie i jednoznaczność rozwiązania ciągłego klasy $C^2$ wynika z twierdzenia \ref{rrz:thm:bvp-variational} dla potencjału $W(t,z)=\int_0^z F(t,s)\,\mathrm ds$ (całka Riemanna z orientacją dla $z<0$); potencjał jest ciągły przez lokalną jednostajną ciągłość $F$, ma pochodną $W_z=F$ i jest wypukły względem $z$, gdyż $F_u\ge0$.
+Dla wektora węzłów wewnętrznych $U\in\R^{N-1}$,
+po ustaleniu $U_0=A$, $U_N=B$,
+definiujemy odwzorowanie $\mathcal F_h:\R^{N-1}\to\R^{N-1}$:
+\[
+ (\mathcal F_h(U))_i
+ =-\frac{U_{i+1}-2U_i+U_{i-1}}{h^2}
+   +F(t_i,U_i)-g(t_i),\quad 1\le i<N.
+\]
+\begin{twierdzenie}
+Dyskretne równanie $\mathcal F_h(U)=0$ ma dokładnie jedno
+rozwiązanie. Jeśli rozwiązanie ciągłe należy do $C^4$,
+to błąd spełnia takie samo oszacowanie jak w twierdzeniu
+\ref{rrz:thm:fd-error}.
+\end{twierdzenie}
+\begin{proof}
+Dla dwóch wektorów $U,W$ uzupełnionych o identyczne wartości
+brzegowe twierdzenie o wartości średniej daje
+$F(t_i,U_i)-F(t_i,W_i)=c_i(U_i-W_i)$ dla pewnego $c_i\ge0$,
+przy czym dla równych argumentów można wziąć
+$c_i=F_u(t_i,U_i)$. Dyskretna zasada maksimum działa
+tak samo dla dowolnych nieujemnych liczb $c_i$ jak
+dla próbek funkcji ciągłej, ponieważ dowody wykorzystują tylko $c_i\ge0$. Oznaczmy przez $L_{h,c}$ operator z sekcji pierwszej z wartościami $c_i$ w miejsce $c(t_i)$. Stąd jednoznaczność. Dla różnicy rozwiązania dyskretnego i próbek rozwiązania dokładnego $V_i=U_i-u(t_i)$ mamy $V_0=V_N=0$, a z obu równań $(L_{h,c}V)_i=(u(t_i+h)-2u(t_i)+u(t_i-h))/h^2-u''(t_i)$. Argument Taylora i oszacowanie stabilności dają żądaną granicę.
+
+Dla istnienia rozważmy funkcję $E_h:\R^{N-1}\to\R$ klasy $C^1$
+\[
+ E_h(U)=\frac{1}{2h^2}\sum_{i=1}^{N}(U_i-U_{i-1})^2
+       +\sum_{i=1}^{N-1}\int_0^{U_i}
+                (F(t_i,s)-g(t_i))\,\mathrm ds.
+\]
+Całka jest całką Riemanna względem $s$, z orientacją
+gdy $U_i<0$. Pochodna względem $U_i$ wynosi $(U_i-U_{i-1})/h^2-(U_{i+1}-U_i)/h^2+F(t_i,U_i)-g(t_i)=(\mathcal F_h(U))_i$, z różniczkowania sumy kwadratów i twierdzenia Newtona--Leibniza.
+Ponieważ $F(t_i,\cdot)$ jest niemalejąca,
+$\int_0^{U_i}(F(t_i,s)-g(t_i))\,\mathrm ds
+\ge (F(t_i,0)-g(t_i))U_i$ dla każdego znaku $U_i$
+(dla ujemnego $U_i$ całka ma odwróconą orientację).
+Pierwszy składnik jest koercywny kwadratowo:
+$|U_i-A|^2=|\sum_{j=1}^i(U_j-U_{j-1})|^2
+\le N\sum_{j=1}^N(U_j-U_{j-1})^2$.
+Zatem dla ustalonych $h,N$ pierwszy składnik rośnie
+co najmniej kwadratowo w normie maksimum wektora $U$. Dokładniej dla $r=\|U\|_\infty\ge|A|$ i $C_0=\sum_{i=1}^{N-1}|F(t_i,0)-g(t_i)|$ wybieramy indeks realizujący $r$ i korzystamy z nierówności Cauchy'ego--Schwarza powyżej, otrzymując
+$E_h(U)\ge(r-|A|)^2/(2Nh^2)-C_0r$. Otrzymujemy $E_h(U)\to+\infty$
+gdy $\|U\|\to\infty$. Funkcja jest ciągła, więc osiąga
+minimum na dostatecznie dużej domkniętej kuli, poza którą $E_h(U)>E_h(0)$, a z
+koercywności jest to minimum globalne w całej przestrzeni.
+Warunek konieczny minimum daje $\nabla E_h(U)=0$,
+czyli żądane równanie.
+\end{proof}
+
+Macierz pochodnej $D\mathcal F_h(U)$ jest trójdiagonalna:
+na przekątnej $2/h^2+F_u(t_i,U_i)$, na sąsiednich
+przekątnych $-1/h^2$. Jest odwracalna na mocy
+dyskretnej zasady maksimum. W normie maksimum i indukowanej normie operatorowej iteracja Newtona przyjmuje
+postać: rozwiąż
+$D\mathcal F_h(U^{(r)})\Delta^{(r)}
+=-\mathcal F_h(U^{(r)})$, a następnie
+$U^{(r+1)}=U^{(r)}+\Delta^{(r)}$.
+Jeżeli dodatkowo $F_u$ jest lokalnie lipschitzowska
+względem $u$ (dla każdego węzła $t_i$), to dla ustalonej
+siatki i przybliżenia początkowego dostatecznie bliskiego
+rozwiązaniu $U^*$ iteracja jest lokalnie zbieżna
+kwadratowo. Istotnie w małej kuli odwrotności pochodnych
+mają wspólne ograniczenie $M$ dzięki ciągłości i
+odwracalności, a pochodna jest lipschitzowska ze
+stałą $K$. Dla $e=U-U^*$ rozwinięcie pierwszego rzędu
+z resztą całkową daje
+\[
+ \mathcal F_h(U^*)-\mathcal F_h(U)+D\mathcal F_h(U)e
+ =\int_0^1
+   [D\mathcal F_h(U)-D\mathcal F_h(U-se)]e\,\mathrm ds .
+\]
+Norma całki Riemanna po $s$ jest co najwyżej
+$K\|e\|^2/2$. Z równania Newtona wynika $D\mathcal F_h(U)(U_+-U^*)=\mathcal F_h(U^*)-\mathcal F_h(U)+D\mathcal F_h(U)e$, więc
+$\|U_+-U^*\|\le MK\|e\|^2/2$.
+Wybierając kulę o promieniu dostatecznie małym, aby
+$MK\|e\|/2\le1/2$, otrzymujemy pozostawanie w kuli
+i zbieżność. Nie wynika stąd zbieżność z dowolnych
+danych początkowych ani jednostajne stałe względem $h$.
+
+\begin{przyklad}[Jeden węzeł wewnętrzny]
+Dla równania $-u''+u^3=1$ na $[0,1]$, zerowego brzegu,
+$N=2$, $h=1/2$, mamy jedną niewiadomą $U$:
+$8U+U^3=1$. Funkcja po lewej jest ściśle rosnąca
+i ma zakres $\R$. Start $U^{(0)}=0$ daje
+$U^{(1)}=1/8$, następnie
+$U^{(2)}=1/8-(1/512)/(8+3/64)=1/8-1/4120$
+$\approx0{,}124757$.
+Reszta drugiego kroku wynosi około $2{,}208\cdot10^{-8}$; pochodna funkcji reszty $8+3U^2\ge8$ daje przez twierdzenie o wartości średniej błąd względem dokładnego pierwiastka najwyżej $2{,}760\cdot10^{-9}$. Ta reszta jednak
+mierzy dokładność rozwiązania układu dyskretnego, nie błąd
+względem rozwiązania ciągłego.
+\end{przyklad}
+
+\section{Kolokacja, strzelanie i dobór dyskretyzacji}
+
+W metodzie kolokacji zamiast samych wartości węzłowych
+szuka się funkcji z ustalonej skończeniewymiarowej
+przestrzeni, np. wielomianów określonego stopnia
+lub funkcji odcinkami wielomianowych.
+Przy warunkach Dirichleta przybliżenie ma postać
+\[
+ u_h(t)=\frac{A(b-t)+B(t-a)}{b-a}
+       +\sum_{j=1}^m\eta_j\phi_j(t),
+\]
+gdzie $m\in\mathbb N$, $m\ge1$, $\phi_j\in C^2([a,b],\R)$ są liniowo niezależne,
+$\phi_j(a)=\phi_j(b)=0$, a $\eta_j\in\R$.
+W parami różnych punktach kolokacji $s_i\in(a,b)$ ($1\le i\le m$)
+narzucamy $-u_h''(s_i)+c(s_i)u_h(s_i)=g(s_i)$.
+Otrzymujemy układ $K\eta=r$ o macierzy $K\in\R^{m\times m}$,
+$K_{ij}=-\phi_j''(s_i)+c(s_i)\phi_j(s_i)$ i $r_i=g(s_i)-c(s_i)\ell(s_i)$, gdzie $\ell(t)=(A(b-t)+B(t-a))/(b-a)$ ma $\ell''=0$.
+Sama niezależność funkcji bazowych nie gwarantuje
+odwracalności tej macierzy; stabilność i zbieżność
+wymagają osobnego sprawdzenia dla danego wyboru
+przestrzeni oraz węzłów.
+
+\newpage
+\begin{przyklad}
+Dla $-u''=1$ na $[0,1]$, $u(0)=u(1)=0$,
+wybieramy $\phi_1(t)=t(1-t)$ i $s_1=1/2$.
+Warunek kolokacji $2\eta_1=1$ daje
+$u_h(t)=t(1-t)/2$, w tym szczególnym przypadku
+dokładne rozwiązanie. Dla bazy
+$\phi_1(t)=t(1-t)(t-1/2)$ w tej samej kolokacji
+$\phi_1''(1/2)=0$, więc równanie staje się $0=1$
+i nie ma rozwiązania. Dobór bazy oraz punktów ma
+zatem znaczenie już przy jednej niewiadomej.
+\end{przyklad}
+
+Metoda strzelania polega na zmianie brakujących
+danych początkowych i dopasowaniu wartości na drugim końcu.
+Dla $u''=\mu^2u$ na $[0,b]$, $b>0$, $\mu>0$, $u(0)=0$ i
+$u'(0)=v$, rozwiązanie to $u(t)=v\sinh(\mu t)/\mu$.
+Zmiana początkowego nachylenia o $\delta v$ powoduje
+zmianę wartości końcowej o $\delta v\sinh(\mu b)/\mu$,
+która rośnie wykładniczo przy ustalonym $b>0$ i $\mu\to\infty$ lub ustalonym $\mu>0$ i $b\to\infty$. Dopasowanie $u(b)=B$ wymaga dokładnie $v=B\mu/\sinh(\mu b)$.
+Przy strzelaniu mogą być wzmacniane perturbacje
+w trakcie całkowania, nawet gdy rozwiązanie samego
+zagadnienia brzegowego jest dobrze uwarunkowane
+w normie maksimum (dla $-u''+\mu^2u=g$ działa ciągła zasada maksimum z lematu \ref{rrz:lem:bvp-maximum}: dla różnicy rozwiązań $e$ z perturbacją prawej strony $\delta g$ i brzegów $\delta A,\delta B$ bierzemy $K=\max(|\delta A|,|\delta B|)$, $D=\max_{[0,b]}|\delta g|$. Funkcje $K+D/\mu^2\pm e$ mają nieujemne brzegi, a operator $-d^2/dt^2+\mu^2$ daje na nich co najmniej $D-|\delta g|\ge0$. Stosując lemat do funkcji przeciwnych, otrzymujemy $\|e\|_\infty\le K+D/\mu^2$).
+Różnice skończone i kolokacja narzucają warunki
+na obu końcach jednocześnie, unikając konieczności
+propagowania wyłącznie od lewego końca; nie gwarantują
+jednak automatycznie dobrego uwarunkowania wszystkich
+dyskretyzacji.
+
+W praktyce porównujemy wyniki na coraz gęstszych siatkach,
+sprawdzamy resztę równań oraz warunki brzegowe.
+Przy metodzie rzędu drugiego i gładkim rozwiązaniu
+różnica przybliżeń dla kroków $h$ i $h/2$ we wspólnych
+węzłach powinna asymptotycznie odzwierciedlać błąd,
+jeżeli występuje wspólne jednostajne rozwinięcie
+$U_i^h-u(t_i)=h^2 w(t_i)+o(h^2)$ oraz
+$U_{2i}^{h/2}-u(t_i)=h^2 w(t_i)/4+o(h^2)$.
+Odejmując, otrzymujemy $U_{2i}^{h/2}-u(t_i)=(U_i^h-U_{2i}^{h/2})/3+o(h^2)$. Nie wynika to z samego oszacowania rzędu drugiego. W przykładzie z wielomianem czwartego stopnia identyczność zachodzi bez reszty.
+Dla dowolnego przybliżenia $W$ z dokładnym brzegiem i dokładnego rozwiązania dyskretnego $U^*$, argument wartości średniej i zasada maksimum dają
+$\|W-U^*\|_\infty\le (b-a)^2\|\mathcal F_h(W)\|_\infty/8$.
+Do tego błędu algebraicznego należy dodać błąd dyskretyzacji. Sama mała reszta układu nie wystarcza: kontrola błędu
+względem rozwiązania ciągłego wynika z połączenia
+zgodności dyskretyzacji i jej stabilności.
