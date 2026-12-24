@@ -37,8 +37,10 @@ W drugą wybieramy punkt $p\in S^2\setminus\iota(|G|)$
 (taki punkt istnieje, ponieważ obrazy wierzchołków
 i domkniętych krawędzi są domkniętymi zbiorami
 o pustym wnętrzu w powierzchni; dla pętli stosujemy
-twierdzenie Jordana, a dla łuków lokalne prostowanie) 
-i identyfikujemy $S^2\setminus\{p\}$ z $\mathbb R^2$.
+twierdzenie Jordana, a dla łuków lokalne prostowanie). Następnie
+identyfikujemy $S^2\setminus\{p\}$ z $\mathbb R^2$.
+W uzasadnieniu użyliśmy, że skończona suma domkniętych
+zbiorów o pustym wnętrzu ma puste wnętrze.
 Na sferze żadna ściana nie jest wyróżniona jako zewnętrzna.
 \end{uwaga}
 
@@ -196,8 +198,9 @@ to $c$ się nie zmienia i $f$ rośnie o jeden.
 Wnętrze nowej krawędzi leży w jednej dotychczasowej
 ścianie, więc tylko ta ściana może zostać podzielona.
 Zatem w drugim przypadku dzieli się ona dokładnie na
-dwie ściany. To uzasadnia krok indukcyjny często
-stosowany w kombinatorycznym dowodzie wzoru Eulera.
+dwie ściany. Ten argument opisuje krok dowodu
+przez indukcję względem liczby dodanych krawędzi,
+jeżeli wzór Eulera dowodzimy metodą kombinatoryczną.
 \end{uwaga}
 
 
@@ -329,8 +332,8 @@ przechodzi od danej incydencji do kolejnej w porządku
 cyklicznym wokół wierzchołka. Natychmiastowy powrót
 tą samą krawędzią wymaga, aby była ona jedyną
 incydencją przy tym wierzchołku.
-W przypadku grafu spójnego oznaczałoby to, że graf jest
-pojedynczą krawędzią $K_2$; wyklucza to $n\ge3$.
+W przypadku grafu spójnego oznaczałoby to, że graf składa się
+wyłącznie z pojedynczej krawędzi $K_2$; wyklucza to $n\ge3$.
 Zatem każda długość jest co najmniej trzy.
 
 W grafie dwudzielnym dowolny zamknięty spacer przechodzi
@@ -504,6 +507,99 @@ nie wystarczyłoby do wykrycia nieplanarności $K_{3,3}$.
 Nieplanarność tych grafów wynika z dowodów liczbowych, nie z wyglądu rysunków.}
 \end{center}
 
+\section{Lokalna postać wzoru Eulera}
+\label{sec:gw-euler-local}
+
+Wzór Eulera pozwala przypisać wierzchołkom liczby,
+których suma zależy wyłącznie od powierzchni.
+Poniższa konstrukcja jest kombinatoryczna, a nie
+metryczna. Będzie punktem wyjścia dla defektów
+kątowych w dyskretnej geometrii powierzchni.
+
+\begin{definicja}[Kombinatoryczna krzywizna wierzchołka grafu płaskiego]
+\label{def:gw-euler-curvature}
+Niech $G=(V,E)$ będzie skończonym spójnym grafem prostym
+o co najmniej dwóch wierzchołkach, zanurzonym w sferze.
+Dla każdej ściany $F$ oznaczmy przez $d(F)>0$
+długość jej jedynego obchodu ścianowego,
+licząc wystąpienia krawędzi z krotnościami.
+Dla $v\in V$ niech $c(v,F)$ będzie liczbą
+wystąpień wierzchołka $v$ jako początkowego
+wierzchołka skierowanej krawędzi w obchodzie $F$.
+Definiujemy
+\[
+\kappa_E(v)=1-\frac{d_G(v)}2+
+\sum_{F}\frac{c(v,F)}{d(F)},
+\]
+gdzie suma biegnie po wszystkich ścianach
+rozpatrywanego zanurzenia.
+\end{definicja}
+
+Przy założeniu spójności i $|V|\geq2$ graf
+ma co najmniej jedną krawędź i nie ma wierzchołków
+izolowanych, a każdej ścianie odpowiada jeden
+niepusty obchód. Definicja uwzględnia
+także mosty i powtarzające się wierzchołki
+w obchodzie. Każde skierowane wystąpienie wychodzące z $v$
+należy do dokładnie jednego obchodu, zatem
+$\sum_Fc(v,F)=d_G(v)$. Jeżeli wszystkie obchody są
+cyklami prostymi, to $c(v,F)$ wynosi 1 lub 0
+w zależności od tego, czy $v$ leży na brzegu $F$.
+
+\begin{twierdzenie}[Suma kombinatorycznych krzywizn na sferze]
+\label{thm:gw-euler-curvature}
+W założeniach definicji \ref{def:gw-euler-curvature}
+zachodzi
+\[
+\sum_{v\in V}\kappa_E(v)=2.
+\]
+\end{twierdzenie}
+\begin{proof}
+Dla ustalonej ściany $F$ liczymy początki kolejnych
+skierowanych krawędzi jej obchodu. Każde
+wystąpienie krawędzi ma dokładnie jeden początek,
+stąd $\sum_{v\in V}c(v,F)=d(F)$.
+Z kolei suma stopni wierzchołków wynosi $2m$.
+Po zsumowaniu definicji i zamianie kolejności
+dwóch sum skończonych otrzymujemy
+\[
+\sum_{v\in V}\kappa_E(v)
+=n-m+\sum_F\frac{\sum_{v\in V}c(v,F)}{d(F)}
+=n-m+f.
+\]
+Wzór Eulera \ref{thm:tg-euler-plane} dla grafu
+spójnego daje $n-m+f=2$.
+\end{proof}
+
+\begin{przyklad}[Czworościan i sześcian]
+W zanurzeniu grafu czworościanu w sferze
+wszystkie wierzchołki mają stopień 3, a z każdego
+wychodzą trzy naroża ścian trójkątnych.
+Dla każdego wierzchołka
+$\kappa_E(v)=1-3/2+3/3=1/2$;
+suma po czterech wierzchołkach wynosi 2.
+Dla grafu sześcianu suma przy każdym wierzchołku
+pochodzi z trzech kwadratów, więc
+$\kappa_E(v)=1-3/2+3/4=1/4$.
+Suma po ośmiu wierzchołkach również wynosi 2.
+\end{przyklad}
+
+Jeżeli obchody ścian są cyklami prostymi
+i interpretujemy każdą ścianę stopnia $k$
+jako foremny euklidesowy wielokąt o kątach
+$\pi(1-2/k)$, to suma tych kątów przy wierzchołku
+$v$ wynosi $\pi d_G(v)-2\pi\sum_F c(v,F)/d(F)$.
+Różnica $2\pi$ i tej sumy to $2\pi\kappa_E(v)$.
+Sama definicja \ref{def:gw-euler-curvature}
+nie wymaga jednak takiej geometrii ani nie
+gwarantuje żadnego zanurzenia izometrycznego
+w przestrzeni euklidesowej.
+W dyskretnej geometrii powierzchni rozwiniemy
+interpretację rzeczywistych defektów kątowych
+i jej związek z twierdzeniem Gaussa--Bonneta.
+Nie utożsamiamy tej krzywizny z pojęciami
+z rozdziału \ref{ch:gw-discrete-curvature}.
+
 \section{Kolorowanie ścian i graf dwudzielny w planie}
 \label{sec:tg-planarne-color}
 
@@ -532,8 +628,10 @@ Zbiór krawędzi grafu można rozłożyć na rozłączne
 krawędziowo cykle proste (wliczając pętle i cykle
 z dwóch krawędzi równoległych). Istotnie, w każdej
 niepustej składowej krawędziowej istnieje zamknięty
-szlak Eulera. Fragment pomiędzy pierwszym powtórzeniem
-wierzchołka daje cykl prosty. Usuwamy jego krawędzie,
+szlak Eulera. Wybieramy pierwszy wierzchołek szlaku, który powtarza
+jeden z wcześniej odwiedzonych wierzchołków; fragment
+od jego wcześniejszego wystąpienia do tego powtórzenia
+jest cyklem prostym. Usuwamy jego krawędzie,
 co zmniejsza stopnie należących do niego wierzchołków
 o dwa. Powtarzamy aż do wyczerpania krawędzi.
 Jeżeli graf nie ma krawędzi, rodzina cykli jest pusta.
@@ -617,7 +715,3 @@ co ilustruje poprzednie stwierdzenie.
 Ściany trójkątne mają kolor $A$, a zewnętrzna kolor $B$.}
 \end{center}
 
-
-% ============================================================
-% Iteracja 4, rozdział 10
-% ============================================================

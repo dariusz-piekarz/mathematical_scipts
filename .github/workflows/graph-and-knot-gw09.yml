@@ -1,0 +1,19 @@
+name: Graph and knot theory - GW09 Euler and planar faces
+on:
+  push:
+    branches: [biblioteka-matematyczna-iteracja-6]
+    paths:
+      - 'chapters/pl/graph_and_knot_theory/09-grafy-planarne-sciany-i-wzor-eulera.tex'
+      - 'tools/tests/test_graph_and_knot_gw09.py'
+      - '.github/workflows/graph-and-knot-gw09.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  models:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: python3 tools/tests/test_graph_and_knot_gw09.py
+      - run: python3 -c 'import sys; sys.path.insert(0,"tools/tests"); import test_graph_and_knot_topology_laplacian_planarity as m; [print(f.__name__,f()) for f in (m.audit_planarity,m.audit_multigraph_faces,m.audit_planar_girth,m.audit_nested_faces)]'
+      - run: python3 tools/tests/test_graph_and_knot_global.py --strict
