@@ -633,7 +633,7 @@ const ATLAS_CHAPTER_PLOT_TITLES=Object.freeze({
   "d4_e8.html":"Kraty A₄, D₄ i E₈: macierze przecięcia",
   "gw_25_kirby_basis_archive.html":"Rachunek Kirby’ego: zmiana bazy i macierz przecięcia",
   "gw_dijkstra.html":"Algorytm Dijkstry",
-  "gw_astar.html":"A* i Dijkstra",
+  "gw_astar.html":"Algorytmy A* i Dijkstry",
   "gw_coloring.html":"Kolorowanie zachłanne grafu",
   "gw_40_dinic.html":"Algorytm Dinica",
   "gw_40_edmonds_karp.html":"Algorytm Edmondsa–Karpa",

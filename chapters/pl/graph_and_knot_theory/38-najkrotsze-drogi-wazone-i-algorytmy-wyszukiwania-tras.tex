@@ -1,4 +1,4 @@
-\chapter{Najkrótsze drogi ważone: Dijkstra, Bellman--Ford, A* i hierarchie kontrakcji}
+\chapter{Najkrótsze drogi ważone i algorytmy wyszukiwania tras}
 \label{ch:tg-shortest-paths}
 
 W rozdziale \ref{ch:tg-bfs-dfs} algorytm BFS wyznacza
@@ -91,8 +91,25 @@ ustalamy jego odległość na stałe i relaksujemy
 wszystkie wychodzące łuki. W implementacji
 z powielanymi wpisami w kopcu pomijamy
 wpisy nieaktualne i wierzchołki już ustalone.
+Wersję z powielanymi wpisami można zapisać następująco:
+\begin{enumerate}
+\item Ustawiamy $d[s]=0$, $d[v]=+\infty$ dla $v\ne s$,
+      $p[v]=\mathrm{NIL}$ dla $v\in V$ oraz $S=\varnothing$.
+      Kolejka zawiera początkowo tylko parę $(0,s)$.
+\item Dopóki kolejka nie jest pusta, pobieramy parę
+      $(k,u)$ o najmniejszym kluczu $k$. Pomijamy
+      ją, jeżeli $u\in S$ albo $k\ne d[u]$.
+      W przeciwnym razie dołączamy $u$ do $S$.
+\item Dla każdego łuku $u\to v$ z $v\notin S$,
+      jeżeli $d[u]+w(u,v)<d[v]$, ustawiamy
+      $d[v]=d[u]+w(u,v)$, $p[v]=u$ i wstawiamy
+      $(d[v],v)$ do kolejki. Powtarzamy krok 2.
+\end{enumerate}
+Jeśli interesuje nas jedynie odległość do $t\in V$,
+możemy zakończyć już po dołączeniu $t$ do $S$,
+nie zaś przy pierwszym odkryciu $t$.
 
-\begin{twierdzenie}[Poprawność Dijkstry]
+\begin{twierdzenie}[Poprawność algorytmu Dijkstry]
 \label{thm:tg-weighted-dijkstra}
 Dla skończonego grafu skierowanego
 o nieujemnych wagach i źródła $s\in V$ po ustaleniu
@@ -133,14 +150,14 @@ pewnej ścieżce z $s$.
 \begin{uwaga}[Odtwarzanie ścieżek i wagi zerowe]
 \label{rem:tg-dijkstra-parents}
 Jeżeli wszystkie wagi są równe jeden, odległości
-obliczone przez Dijkstrę są odległościami BFS
+obliczone przez algorytm Dijkstry są odległościami BFS
 (twierdzenie \ref{thm:tg-bfs-correct} i uwaga
 \ref{rem:tg-bfs-directed}); BFS nie potrzebuje
 wtedy kolejki priorytetowej.
 Dla ogólnych nieujemnych wag rodzica zmieniamy
 wyłącznie przy ścisłej poprawie etykiety, zgodnie
 z definicją \ref{def:tg-weighted-relax}.
-W Dijkstrze etykieta ustalonego wierzchołka jest
+W algorytmie Dijkstry etykieta ustalonego wierzchołka jest
 już optymalna, więc nie może ulec ścisłej poprawie.
 Każdy rodzic został ustalony wcześniej niż jego
 dziecko; relaksacje wykonujemy bowiem tylko z
@@ -155,7 +172,7 @@ Sam spadek wartości $d$ nie byłby poprawnym
 argumentem przy krawędziach o wadze zero.
 \end{uwaga}
 
-\begin{stwierdzenie}[Koszt Dijkstry]
+\begin{stwierdzenie}[Koszt algorytmu Dijkstry]
 \label{prop:tg-weighted-dijkstra-cost}
 Dla list sąsiedztwa i kopca binarnego
 z powielanymi wpisami otrzymujemy
@@ -204,14 +221,14 @@ chociaż istnieje droga o mniejszej liczbie łuków.}
 \label{fig:tg-weighted-sample}
 \end{figure}
 
-\section{Bellman--Ford i cykle o ujemnej wadze}
+\section{Algorytm Bellmana--Forda i cykle o ujemnej wadze}
 \label{sec:tg-weighted-bellman}
 
 Dopuszczamy wagi ujemne. Po inicjalizacji
 relaksujemy wszystkie łuki $n-1$ razy,
 a następnie wykonujemy dodatkową kontrolę.
 
-\begin{twierdzenie}[Bellman--Ford]
+\begin{twierdzenie}[Algorytm Bellmana--Forda]
 \label{thm:tg-weighted-bellman}
 Niech $D=(V,A)$ będzie skończonym grafem skierowanym
 o rzeczywistych wagach, $s\in V$ i $n=|V|$, $m=|A|$.
@@ -395,17 +412,22 @@ $c$; przeszukanie z $Z$ wyznacza
 również wszystkie dalsze wierzchołki.
 \end{przyklad}
 
-\begin{przyklad}
-Dla łuków $s\to a$ o wadze $3$,
-$s\to b$ o wadze $7$, $a\to b$
-o wadze $-5$ i $b\to t$ o wadze $2$
-mamy $\delta(s,b)=-2$ i $\delta(s,t)=0$.
-Dijkstra nie spełnia tutaj swoich założeń, choć w tym
-przykładzie może zwrócić poprawny wynik. Nie jest to
-kontrprzykład do poprawności algorytmu dla wag ujemnych.
+\begin{przyklad}[Dlaczego nie dopuszczamy ujemnych wag w algorytmie Dijkstry]
+\label{ex:gw-dijkstra-negative}
+Niech łuki $s\to a$, $s\to b$, $b\to a$ i $a\to t$
+mają odpowiednio wagi $2,5,-4,2$. Graf jest acykliczny,
+ale waga jednego łuku jest ujemna.
+Po ustaleniu $s$ algorytm Dijkstry ustala $a$ z
+etykietą $2$ i odkrywa $t$ z etykietą $4$.
+Następnie ustala $t$ przed $b$, a późniejsza
+relaksacja $b\to a$ nie zmieni etykiety już ustalonego $a$.
+Algorytm zwraca więc $4$, choć ścieżka
+$s\to b\to a\to t$ ma koszt $5-4+2=3=\delta(s,t)$.
+Algorytm Bellmana--Forda, który dopuszcza wielokrotne
+relaksacje, wyznacza prawidłowe odległości.
 \end{przyklad}
 
-\section{Floyd--Warshall: wszystkie pary}
+\section{Algorytm Floyda--Warshalla: wszystkie pary}
 \label{sec:tg-weighted-floyd}
 
 Przy numeracji wierzchołków $1,\ldots,n$
@@ -419,7 +441,7 @@ d^{(k)}_{ij}=
 d^{(k-1)}_{ik}+d^{(k-1)}_{kj}\}.
 \]
 
-\begin{twierdzenie}[Floyd--Warshall]
+\begin{twierdzenie}[Algorytm Floyda--Warshalla]
 \label{thm:tg-weighted-floyd}
 Jeżeli nie ma cykli ujemnych,
 to $d^{(n)}_{ij}=\delta(i,j)$.
@@ -494,8 +516,29 @@ Dla heurystyki spójnej
 możemy trwale zamknąć
 wierzchołek po pierwszym
 pobraniu z aktualnym kluczem.
+Dokładniej, dla ustalonego źródła $s\in V$:
+\begin{enumerate}
+\item Ustawiamy $g[s]=0$, $g[v]=+\infty$ dla $v\ne s$,
+      $p[v]=\mathrm{NIL}$ dla $v\in V$ oraz $S=\varnothing$.
+      Wstawiamy do kolejki $(h(s),s)$.
+\item Pobieramy parę $(k,u)$ o najmniejszym kluczu.
+      Pomijamy wpis, jeśli $k\ne g[u]+h(u)$ albo $u\in S$.
+      Jeżeli $u=t$, zwracamy $g[t]$. W przeciwnym
+      razie dołączamy $u$ do $S$.
+\item Dla każdego łuku $u\to v$ sprawdzamy ścisłą
+      poprawę $g[u]+w(u,v)<g[v]$. W wersji bez
+      ponownego otwierania pomijamy $v\in S$.
+      Po poprawie ustawiamy $g[v]=g[u]+w(u,v)$,
+      $p[v]=u$, usuwamy $v$ z $S$, jeśli do niego
+      należy, i wstawiamy $(g[v]+h(v),v)$ do kolejki.
+      Wracamy do kroku 2.
+\end{enumerate}
+Jeżeli kolejka jest pusta przed pobraniem $t$,
+zwracamy informację o braku drogi. Wersja z ponownym
+otwieraniem różni się wyłącznie tym, że nie pomijamy
+zamkniętego $v$ przy sprawdzaniu ścisłej poprawy.
 
-\begin{twierdzenie}[Poprawność A*]
+\begin{twierdzenie}[Poprawność algorytmu A*]
 \label{thm:tg-weighted-astar}
 Niech $D=(V,A)$ będzie skończonym grafem skierowanym,
 $s,t\in V$, wagi będą nieujemne, a $h$
@@ -516,7 +559,7 @@ $P$ od $s$ do $v$ zachodzi
 $w_h(P)=w(P)+h(v)-h(s)$.
 Zatem najkrótsze drogi nie
 zmieniają się po redukcji.
-Klucz Dijkstry dla wag
+Klucz algorytmu Dijkstry dla wag
 $w_h$ jest równy
 $g(v)+h(v)-h(s)$,
 czyli kluczowi A*
@@ -547,10 +590,10 @@ Nie wolno automatycznie
 stosować wariantu
 bez ponownych otwarć.
 Dla $h\equiv0$ A*
-redukuje się do Dijkstry.
+redukuje się do algorytmu Dijkstry.
 \end{uwaga}
 
-\begin{twierdzenie}[A* z ponownym otwieraniem]
+\begin{twierdzenie}[Algorytm A* z ponownym otwieraniem]
 \label{thm:tg-weighted-astar-reopen}
 Niech $D=(V,A)$ będzie skończonym grafem skierowanym
 o nieujemnych wagach, $s,t\in V$, a $h$ heurystyką
@@ -633,6 +676,29 @@ i zwraca koszt $13$, realizowany przez
 $s\to b\to a\to t$.
 \end{przyklad}
 
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[>=Stealth,scale=.9]
+\node[tgBlueVertex] (s) at (0,0) {$s$};
+\node[tgVertex] (a) at (3,1.4) {$a$};
+\node[tgVertex] (b) at (3,-1.4) {$b$};
+\node[tgTealVertex] (t) at (6,0) {$t$};
+\draw[->,tgGhost] (s)--node[above left,font=\small] {$4$} (a);
+\draw[->,tgTree] (s)--node[below left,font=\small] {$2$} (b);
+\draw[->,tgTree] (b)--node[left,font=\small] {$1$} (a);
+\draw[->,tgTree] (a)--node[above right,font=\small] {$10$} (t);
+\draw[->,tgGhost] (b)--node[below right,font=\small] {$30$} (t);
+\node[above=4pt of a,font=\small] {$h(a)=0$};
+\node[below=4pt of b,font=\small] {$h(b)=10$};
+\node[left=4pt of s,font=\small] {$h(s)=0$};
+\node[right=4pt of t,font=\small] {$h(t)=0$};
+\end{tikzpicture}
+\caption{Dopuszczalna, niespójna heurystyka z przykładu
+\ref{ex:tg-astar-reopen}. Poprawna ścieżka (wyróżniona)
+wymaga ponownego otwarcia wierzchołka $a$.}
+\label{fig:gw-astar-reopen}
+\end{figure}
+
 \begin{przyklad}[Heurystyka euklidesowa]
 Jeżeli wierzchołki mają
 pozycje $x_v\in\mathbb R^2$
@@ -684,8 +750,8 @@ zachodzi równość
 z zachowaniem wartości $+\infty$
 dla par niepołączonych drogą.
 \end{enumerate}
-Dlatego jednorazowy Bellman--Ford
-i po jednym uruchomieniu Dijkstry
+Dlatego jednorazowy przebieg algorytmu Bellmana--Forda
+i po jednym uruchomieniu algorytmu Dijkstry
 dla każdego $s\in V$
 wyznaczają wszystkie odległości.
 Przy listach sąsiedztwa i kopcu
@@ -695,7 +761,7 @@ $O(n(n+m)\log(n+1))$ dla $n\ge2$;
 pamięć pomocnicza to $O(n+m)$
 poza macierzą $n^2$ wyników.
 Jeżeli występuje cykl ujemny,
-wstępny Bellman--Ford wykrywa
+wstępny przebieg algorytmu Bellmana--Forda wykrywa
 go i nie stosujemy algorytmu
 Johnsona w tej postaci.
 \end{twierdzenie}
@@ -742,16 +808,16 @@ W ten sposób otrzymujemy (iii).
 
 W rozszerzonym grafie jest
 $n+1$ wierzchołków i $m+n$
-łuków, więc wstępny
-Bellman--Ford wykonuje
+łuków, więc wstępny przebieg
+algorytmu Bellmana--Forda wykonuje
 $O(n(n+m))$ operacji.
 Kolejne $n$ przebiegów
-Dijkstry dla nieujemnych wag
+algorytmu Dijkstry dla nieujemnych wag
 $w_p$ zajmuje
 $O(n(n+m)\log(n+1))$ czasu.
 Potrzebujemy list sąsiedztwa,
 potencjałów i jednej
-kolejki Dijkstry, czyli
+kolejki priorytetowej algorytmu Dijkstry, czyli
 $O(n+m)$ pamięci roboczej;
 zapis wszystkich wyników
 zajmuje dodatkowo $O(n^2)$.
@@ -782,7 +848,7 @@ zgodnie z drogą $s\to a\to b$.
 \label{sec:tg-weighted-bidir}
 
 Dla zapytania $s\to t$
-prowadzimy Dijkstrę
+uruchamiamy algorytm Dijkstry
 od $s$ po zwykłych
 łukach oraz od $t$
 po łukach odwróconych.
@@ -963,7 +1029,7 @@ grafu zachodzi
 \min_{x\in V}
 \{d_\uparrow(s,x)+d_\uparrow(t,x)\}.
 \]
-Dwie Dijkstry po
+Dwa uruchomienia algorytmu Dijkstry po
 łukach rosnącej rangi,
 z $s$ oraz z $t$,
 pozwalają obliczyć
@@ -1043,18 +1109,18 @@ tej samej sieci drogowej.
 
 \begin{itemize}[leftmargin=2em,itemsep=3pt]
 \item \textbf{BFS}: koszty jednostkowe, graf nieważony.
-\item \textbf{Dijkstra}: nieujemne wagi, jedno źródło
+\item \textbf{Algorytm Dijkstry}: nieujemne wagi, jedno źródło
       albo pojedyncza para wierzchołków.
-\item \textbf{Bellman--Ford}: dopuszczalne wagi ujemne,
+\item \textbf{Algorytm Bellmana--Forda}: dopuszczalne wagi ujemne,
       wyznaczanie odległości i wykrywanie osiągalnych cykli ujemnych.
-\item \textbf{Floyd--Warshall}: odległości między
+\item \textbf{Algorytm Floyda--Warshalla}: odległości między
       wszystkimi parami wierzchołków.
-\item \textbf{Johnson}: wszystkie pary, także wagi ujemne,
+\item \textbf{Algorytm Johnsona}: wszystkie pary, także wagi ujemne,
       pod warunkiem braku cykli ujemnych.
-\item \textbf{A*}: jedno zapytanie do celu, nieujemne
+\item \textbf{Algorytm A*}: jedno zapytanie do celu, nieujemne
       wagi i dopuszczalna heurystyka; przy heurystyce
       niespójnej konieczne jest ponowne otwieranie.
-\item \textbf{Dijkstra dwukierunkowy}: jedna para wierzchołków,
+\item \textbf{Dwukierunkowy algorytm Dijkstry}: jedna para wierzchołków,
       nieujemne wagi i przeszukiwanie wsteczne.
 \item \textbf{CH}: wiele zapytań na wstępnie przygotowanej
       sieci o dodatnich wagach; czas przygotowania
