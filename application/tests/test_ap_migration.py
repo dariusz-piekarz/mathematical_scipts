@@ -229,7 +229,7 @@ class CommutativeAlgebraMigrationTests(unittest.TestCase):
                 self.assertEqual((result.status, result.owner), ("alias_resolved", target))
         for document, label in (("ALG-15", "ga:lem:normal-affine-local"), ("AP-18", "ga:cor:local-regular-dvr"), ("ALG-04", "wn:krzywa-dvr")):
             self.assertEqual(self.owners.count(Owner(document, label)), 1)
-        for document, count in (("ALG-04", 83), ("ALG-15", 64), ("ALG-17", 17), ("AP-15", 12)):
+        for document, count in (("ALG-04", 85), ("ALG-15", 64), ("ALG-17", 17), ("AP-15", 12)):
             self.assertEqual(sum(o.document_id == document for o in self.owners), count)
         archive = ROOT / "archive/pl/algebraic_geometry/pre-ap-15"
         for filename, expected in (
@@ -430,7 +430,7 @@ class CommutativeAlgebraMigrationTests(unittest.TestCase):
                 self.assertEqual(self.owners.count(target), 1)
                 result = resolve("ALG-22", old.occurrence_id, self.owners, aliases=self.aliases)
                 self.assertEqual((result.status, result.owner), ("alias_resolved", target))
-        for document, count in (("ALG-04", 83), ("ALG-12", 33), ("AP-22", 35)):
+        for document, count in (("ALG-04", 85), ("ALG-12", 33), ("AP-22", 35)):
             self.assertEqual(sum(o.document_id == document for o in self.owners), count)
         for label in ("ga:def:smooth-standard", "ga:thm:smooth-flat-geometric",
                       "ga:st:smooth-base-change", "ga:st:smooth-composition",
