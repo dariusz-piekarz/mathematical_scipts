@@ -423,6 +423,7 @@ def route(before,after,changed,*,rtpc_validation_unchanged=False,alias_delta=Non
             reference_test_books |= all_books & HAAR_READER_TESTS[p]
             reasons[p]='registered_haar_reader_regression'
         elif p in {'.github/workflows/graph-and-knot-gw03.yml',
+                   '.github/workflows/graph-and-knot-gw04.yml',
                    '.github/workflows/graph-and-knot-gw45.yml',
                    'application/frontend/plots/gw_45_tournament_path.html'} and 'graph_and_knot_theory' in all_books:
             reference_test_books.add('graph_and_knot_theory')

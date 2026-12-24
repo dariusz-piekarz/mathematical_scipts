@@ -7,6 +7,9 @@ potrzebujemy często informacji silniejszej: \emph{ile wzajemnie
 niezależnych ścieżek} łączy dwa punkty? Twierdzenie Mengera
 wiąże odpowiedź z najmniejszą liczbą krawędzi albo wierzchołków,
 które trzeba usunąć, aby przerwać połączenie.
+Przez ścieżkę rozumiemy w tym rozdziale drogę prostą.
+To samo dotyczy ścieżek skierowanych w sieciach
+przepływowych.
 
 \section{Przekroje krawędziowe i separatory wierzchołkowe}
 \label{sec:tg-cuts}
@@ -68,7 +71,7 @@ minimalizując stopień dostajemy $\lambda(G)\le\delta(G)$.
 
 \begin{definicja}[Separator wierzchołkowy]
 Niech $s,t$ będą różnymi \emph{niesąsiadującymi} wierzchołkami
-grafu prostego $G=(V,E)$. Zbiór $U\subseteq V\setminus\{s,t\}$
+skończonego grafu prostego $G=(V,E)$. Zbiór $U\subseteq V\setminus\{s,t\}$
 nazywamy \emph{separatorem wierzchołkowym $s,t$}, jeśli
 w $G-U$ nie istnieje ścieżka z $s$ do $t$.
 Liczbę $\kappa_G(s,t)$ definiujemy jako najmniejszą
@@ -110,13 +113,19 @@ a nie od sposobu przecięcia linii na rysunku.}
 \begin{definicja}[Sieć i przepływ]
 \emph{Siecią przepływową} nazywamy skończony graf skierowany
 $D=(V,A)$ bez pętli, z dwoma różnymi wyróżnionymi wierzchołkami
-$s,t$ i funkcją \emph{przepustowości}
+$s,t\in V$ i funkcją \emph{przepustowości}
 $c:A\to\mathbb R_{\ge0}$.
 \emph{Przepływem} jest funkcja $f:A\to\mathbb R_{\ge0}$
 spełniająca $0\le f(a)\le c(a)$ dla wszystkich łuków oraz
-\emph{równowagę} $\sum_{a=(u,v)}f(a)=\sum_{a=(v,w)}f(a)$
-dla każdego $v\notin\{s,t\}$. Jego \emph{wartość} to
-$|f|:=\sum_{a=(s,w)}f(a)-\sum_{a=(u,s)}f(a)$.
+\emph{równowagę}
+\[
+\sum_{(u,v)\in A}f(u,v)=\sum_{(v,w)\in A}f(v,w)
+\qquad(v\in V\setminus\{s,t\}).
+\]
+Jego \emph{wartość} to
+\[
+|f|:=\sum_{(s,w)\in A}f(s,w)-\sum_{(u,s)\in A}f(u,s).
+\]
 Dla $S\subseteq V$ z $s\in S$ i $t\notin S$ definiujemy
 pojemność przekroju
 $c(S,V\setminus S):=\sum_{(u,v)\in A,\,u\in S,\,v\notin S}c(u,v)$.
@@ -126,8 +135,9 @@ W tej i następnych definicjach sumujemy po łukach
 wskazanej orientacji. Jeśli w sieci są oba łuki $u\to v$
 i $v\to u$, traktujemy je jako różne elementy.
 Symbol $|f|$ oznacza wartość przepływu, a nie jej wartość
-bezwzględną. W szczególności dla dowolnego przepływu
-dopuszczalnego wartość ta może być ujemna.
+bezwzględną. W szczególności dopuszczalny przepływ może mieć
+ujemną wartość (np. jednostkowy przepływ od $t$ do $s$
+po jedynym łuku $t\to s$ o przepustowości $1$).
 
 \begin{lemat}[Wartość przepływu przez przekrój]
 \label{lem:tg-cutbound}
@@ -287,12 +297,15 @@ a zielone strzałki pokazują dwa niezależne jednostkowe przepływy.}
 \label{sec:tg-menger-edges}
 
 \begin{definicja}[Ścieżki krawędziowo rozłączne]
-Niech $s,t$ będą różnymi wierzchołkami grafu prostego $G$.
+Niech $s,t$ będą różnymi wierzchołkami skończonego grafu prostego $G=(V,E)$.
 Dwie ścieżki $s$--$t$ są \emph{krawędziowo rozłączne},
 jeżeli nie mają żadnej wspólnej krawędzi; mogą natomiast
 mieć wspólne wierzchołki pośrednie. Oznaczmy przez
 $\rho_E(s,t)$ maksymalną liczność rodziny parami
-krawędziowo rozłącznych ścieżek $s$--$t$.
+krawędziowo rozłącznych ścieżek $s$--$t$,
+z dopuszczeniem rodziny pustej. Minimum separatorów
+istnieje, ponieważ całe $E$ jest separatorem,
+a zbiór krawędzi jest skończony.
 Niech $\lambda_G(s,t)$ oznacza minimalną moc separatora
 krawędziowego $s,t$.
 \end{definicja}
@@ -394,7 +407,7 @@ liczbę krawędzi rozspajających graf.
 \label{sec:tg-menger-vertices}
 
 \begin{definicja}[Ścieżki wewnętrznie rozłączne]
-Niech $s,t$ będą różnymi wierzchołkami grafu $G$.
+Niech $s,t$ będą różnymi wierzchołkami skończonego grafu prostego $G=(V,E)$.
 Parami różne ścieżki $P_1,\dots,P_k$ z $s$ do $t$ nazywamy
 \emph{wewnętrznie wierzchołkowo rozłącznymi}, jeżeli
 żadne dwie z nich nie mają wspólnego wierzchołka
@@ -719,3 +732,535 @@ Dwie kopie $K_4$ połączone jednym mostem mają
 $\kappa=\lambda=1$ (spójność i nierówności Whitneya)
 oraz $\delta=3$.
 \end{przyklad}
+
+\section{Punkty artykulacji i bloki}
+\label{sec:gw-blocks}
+
+Twierdzenie Mengera opisuje liczbę niezależnych
+dróg między wierzchołkami. W przypadku spójności
+wierzchołkowej równej jeden istnieje dodatkowo
+bardzo uporządkowana struktura globalna:
+graf rozkłada się na bloki połączone wzdłuż
+punktów artykulacji. W całej sekcji $G=(V,E)$
+jest skończonym grafem prostym, a przez $G[S]$
+dla $S\subseteq V$ rozumiemy podgraf indukowany
+przez $S$. Dla uproszczenia blok $G[B]$ będziemy
+także oznaczać przez jego zbiór wierzchołków $B$.
+
+\begin{definicja}[Punkt artykulacji, graf dwuspójny i blok]
+\label{def:gw-block}
+Wierzchołek $v\in V$ jest \emph{punktem artykulacji},
+jeżeli liczba składowych spójnych grafu $G-v$
+jest większa niż liczba składowych $G$.
+Graf nazywamy \emph{wierzchołkowo dwuspójnym}
+(lub krótko dwuspójnym), jeżeli ma przynajmniej
+trzy wierzchołki, jest spójny i nie ma punktów
+artykulacji.
+Blokiem grafu $G$ nazywamy podgraf $G[B]$,
+gdzie $B\subseteq V$ jest maksymalnym względem
+inkluzji niepustym zbiorem takim, że $G[B]$
+jest spójny i nie ma punktów artykulacji.
+Dopuszczamy bloki jednowierzchołkowe i bloki $K_2$,
+które same nie są grafami dwuspójnymi w przyjętym
+znaczeniu.
+\end{definicja}
+
+Jeżeli $G$ jest spójny i ma co najmniej trzy
+wierzchołki, warunek braku punktów artykulacji
+jest równoważny warunkowi, że $G-v$ jest spójny
+dla każdego $v\in V$. Grafy $K_1$ i $K_2$
+nie mają punktów artykulacji, ale nie są
+dwuspójne, ponieważ spójność wierzchołkowa
+z poprzedniej definicji spójności jest dla nich
+równa odpowiednio $0$ i $1$.
+
+\begin{wniosek}[Dwuspójność i niezależne drogi]
+\label{cor:gw-biconnected-menger}
+Dla skończonego grafu prostego o przynajmniej
+trzech wierzchołkach następujące warunki
+są równoważne:
+\begin{enumerate}
+\item graf jest dwuspójny;
+\item $\kappa(G)\geq2$;
+\item każdą parę różnych wierzchołków łączą
+co najmniej dwie różne, wewnętrznie wierzchołkowo
+rozłączne drogi proste.
+\end{enumerate}
+\end{wniosek}
+\begin{proof}
+Dla niespójnego grafu wszystkie trzy warunki
+są fałszywe, więc możemy założyć spójność.
+Przy co najmniej trzech wierzchołkach usunięcie
+jednego wierzchołka pozostawia co najmniej dwa.
+Z definicji $\kappa(G)$ warunek (ii) jest zatem
+równoważny temu, że usunięcie jednego wierzchołka
+nie rozspaja grafu, czyli (i). Równoważność
+(ii) i (iii) wynika z globalnej wersji
+wierzchołkowej twierdzenia Mengera,
+wniosku \ref{cor:tg-menger-global-vertex}.
+\end{proof}
+
+\begin{lemat}[Połączenie podgrafów bez punktów artykulacji]
+\label{lem:gw-block-union}
+Niech $B,C\subseteq V$ będą niepustymi zbiorami
+takimi, że $G[B]$ i $G[C]$ są spójne i nie mają
+punktów artykulacji. Jeżeli $|B\cap C|\geq2$,
+to $G[B\cup C]$ jest spójny i nie ma punktów
+artykulacji.
+\end{lemat}
+\begin{proof}
+Graf $G[B\cup C]$ jest spójny, gdyż oba
+podgrafy są spójne i mają wspólny wierzchołek.
+Niech $v\in B\cup C$. Każdy z grafów
+$G[B\setminus\{v\}]$ i $G[C\setminus\{v\}]$
+ma niepusty zbiór wierzchołków, ponieważ
+$|B|,|C|\geq2$. Jest spójny na mocy
+założenia o braku punktu artykulacji,
+a jeśli $v$ do danego zbioru nie należy,
+spójność tego podgrafu pozostaje bez zmian.
+Ponieważ po usunięciu $v$ zachowany jest
+co najmniej jeden wspólny wierzchołek,
+unia obu grafów jest spójna. Graf
+indukowany $G[(B\cup C)\setminus\{v\}]$
+zawiera tę unię i ma dokładnie jej zbiór
+wierzchołków, zatem też jest spójny.
+Wobec dowolności $v$ nie ma punktów artykulacji.
+\end{proof}
+
+\begin{twierdzenie}[Rozkład krawędzi na bloki]
+\label{thm:gw-block-decomposition}
+W skończonym grafie prostym $G$ zachodzi:
+\begin{enumerate}
+\item każde dwa różne bloki mają najwyżej
+jeden wspólny wierzchołek;
+\item każda krawędź należy do dokładnie
+jednego bloku, a każdy wierzchołek
+należy do co najmniej jednego bloku;
+\item blok jednowierzchołkowy odpowiada
+wierzchołkowi izolowanemu;
+\item blok o dwóch wierzchołkach jest
+dokładnie blokiem wyznaczonym przez most;
+\item każdy blok o przynajmniej trzech
+wierzchołkach jest dwuspójny, a każdy cykl
+prosty grafu zawiera się w bloku.
+\end{enumerate}
+\end{twierdzenie}
+\begin{proof}
+Jeżeli dwa bloki miałyby co najmniej dwa
+wspólne wierzchołki, lemat \ref{lem:gw-block-union}
+dawałby większy podgraf indukowany spójny
+bez punktów artykulacji. Maksymalność
+wymuszałaby równość obu zbiorów, co przeczy
+ich różności. Dla dowolnej krawędzi $uv$
+graf indukowany przez $\{u,v\}$ jest $K_2$,
+więc jest spójny i nie ma punktów artykulacji.
+Przez skończoność $V$ można rozszerzyć
+$\{u,v\}$ do maksymalnego zbioru o tych
+własnościach. Z pierwszej części wynika,
+że krawędź $uv$ nie może należeć do
+innego bloku. Podobnie sam zbiór $\{u\}$
+rozszerza się do pewnego bloku.
+Jeżeli $u$ ma sąsiada $v$, podgraf $G[\{u,v\}]$
+jest spójny bez punktów artykulacji, a więc
+$\{u\}$ nie jest maksymalny. Jeżeli $u$
+jest izolowany, nie można go wraz z innym
+wierzchołkiem zawrzeć w spójnym podgrafie,
+więc tworzy blok jednowierzchołkowy.
+
+Każdy podgraf indukowany przez wierzchołki
+cyklu prostego w $G$ jest spójny i nie ma
+punktów artykulacji: po usunięciu
+dowolnego wierzchołka wciąż zawiera drogę
+prostą po wszystkich pozostałych
+wierzchołkach cyklu. Zatem przez skończoność
+można rozszerzyć go do bloku.
+Jeśli krawędź $uv$ nie jest mostem, należy
+do pewnego cyklu prostego na mocy
+charakteryzacji mostu w rozdziale
+\ref{ch:tg-drzewa}. Z unikalności bloku
+zawierającego tę krawędź oraz faktu,
+że cykl w grafie prostym ma przynajmniej
+trzy wierzchołki, wynika, że blok $uv$
+ma przynajmniej trzy wierzchołki.
+Odwrotnie, jeśli blok $B$ zawierający
+$uv$ ma przynajmniej trzy wierzchołki,
+jest dwuspójny z definicji. Na mocy
+wniosku \ref{cor:gw-biconnected-menger}
+w $G[B]$ istnieją dwie różne wewnętrznie
+rozłączne drogi z $u$ do $v$. Co najmniej
+jedna z nich jest różna od drogi długości
+jeden po $uv$ i zatem nie zawiera $uv$.
+Krawędź $uv$ należy więc do cyklu prostego
+i nie jest mostem w $G$. Wynika stąd
+charakteryzacja bloków dwuwierzchołkowych
+i domknięcie wszystkich punktów.
+\end{proof}
+
+\subsection{Punkty artykulacji jako miejsca sklejania bloków}
+\label{sec:gw-block-articulation}
+
+\begin{twierdzenie}[Wspólne wierzchołki bloków]
+\label{thm:gw-block-articulation}
+Wierzchołek skończonego grafu prostego $G$
+jest punktem artykulacji wtedy i tylko wtedy,
+gdy należy do co najmniej dwóch różnych bloków.
+\end{twierdzenie}
+\begin{proof}
+Wszystkie bloki zawierające ten sam
+wierzchołek leżą w jego składowej spójnej.
+Możemy więc rozpatrzyć tę składową i
+założyć, że $G$ jest spójny.
+
+Niech $v$ będzie punktem artykulacji.
+Wybieramy dwie różne składowe $G-v$,
+a w każdej sąsiada $v$; taki sąsiad
+istnieje, bo graf $G$ jest spójny
+i droga od dowolnego wierzchołka składowej
+do $v$ kończy się krawędzią z tej składowej.
+Krawędzie łączące $v$ z tymi sąsiadami
+należą do pewnych bloków na mocy
+twierdzenia \ref{thm:gw-block-decomposition}.
+Nie mogą to być ten sam blok, ponieważ
+po usunięciu $v$ pozostałe wierzchołki
+tego bloku trzeba byłoby połączyć
+w jego podgrafie, a wybrani sąsiedzi
+leżą w dwóch różnych składowych $G-v$.
+
+Odwrotnie, niech $v$ należy do różnych
+bloków $B,C$, które mają wspólny wyłącznie
+wierzchołek $v$. Bloki są co najmniej
+dwuwierzchołkowe (blok jednoelementowy
+to izolowany wierzchołek).
+Gdyby $G-v$ był spójny, istniałaby
+droga prosta w $G-v$ od pewnego wierzchołka
+$a\in B\setminus\{v\}$ do
+$b\in C\setminus\{v\}$. Wybieramy
+najkrótszą spośród wszystkich takich dróg
+$P$; jej wewnętrzne wierzchołki są
+poza $B\cup C$, bo inaczej można by
+skrócić drogę wybierając inny początek
+lub koniec. Niech
+$S=B\cup C\cup V(P)$, gdzie $V(P)$
+oznacza zbiór wierzchołków drogi $P$.
+
+Wykażemy, że $G[S]$ jest spójny bez
+punktów artykulacji. Spójność wynika
+ze wspólnego wierzchołka $v$ i dołączenia
+drogi $P$ między blokami. Po usunięciu
+$v$ oba podgrafy $G[B-v]$, $G[C-v]$
+(piszemy tu $B-v=B\setminus\{v\}$)
+są niepuste i spójne; łączy je $P$.
+Po usunięciu dowolnego $w\ne v$
+oba bloki bez $w$ pozostają spójne
+i zawierają $v$. Jeżeli usunięto
+wewnętrzny wierzchołek $P$, pozostała
+część drogi rozpada się na dwa
+fragmenty, każdy dołączony do jednego
+z bloków. Jeśli usunięto koniec,
+reszta drogi pozostaje dołączona
+do drugiego bloku. Jeśli $w$ nie leży
+na drodze, cała droga pozostaje.
+W każdym przypadku $G[S\setminus\{w\}]$
+jest spójny. Otrzymaliśmy spójny podgraf
+indukowany bez artykulacji na zbiorze
+ściśle większym niż $B$, sprzecznie
+z maksymalnością bloku. Wobec tego
+$G-v$ jest niespójny i $v$ jest punktem
+artykulacji.
+\end{proof}
+
+\subsection{Drzewo bloków i punktów artykulacji}
+\label{sec:gw-block-cut-tree}
+
+\begin{definicja}[Graf bloków i punktów artykulacji]
+\label{def:gw-block-cut-tree}
+Niech $\mathcal B$ będzie rodziną zbiorów
+wierzchołków bloków grafu $G$, a $Q$
+zbiorem jego punktów artykulacji.
+Definiujemy prosty graf dwudzielny
+$\mathcal T(G)$ o dwóch rozłącznych klasach
+wierzchołków $\{(0,B):B\in\mathcal B\}$
+i $\{(1,q):q\in Q\}$. Krawędź
+$\{(0,B),(1,q)\}$ występuje dokładnie
+wtedy, gdy $q\in B$. Dla przejrzystości
+wierzchołki $(0,B)$ i $(1,q)$ będziemy
+oznaczać przez $B$ i $q$, pamiętając,
+że są to elementy dwóch różnych klas.
+\end{definicja}
+
+\begin{twierdzenie}[Drzewo bloków i punktów artykulacji]
+\label{thm:gw-block-cut-tree}
+Jeżeli $G$ jest niepustym spójnym grafem
+prostym, to $\mathcal T(G)$ jest drzewem.
+Dla dowolnego skończonego grafu prostego
+$\mathcal T(G)$ jest lasem, o jednej
+składowej odpowiadającej każdej składowej
+spójnej $G$.
+\end{twierdzenie}
+\begin{proof}
+Załóżmy, że $G$ jest spójny i $V\ne\varnothing$.
+Każdy wierzchołek grafu $G$ należy do co
+najmniej jednego bloku, więc $\mathcal T(G)$
+ma przynajmniej jeden wierzchołek.
+Dla dwóch bloków $B,B'$ wybieramy
+wierzchołki $u\in B$, $v\in B'$
+i drogę prostą (lub długości zero)
+z $u$ do $v$ w $G$.
+Każda krawędź drogi należy do jednego
+bloku. Jeżeli dwie kolejne krawędzie
+należą do różnych bloków, wspólny
+wierzchołek tych krawędzi należy
+do obu bloków, więc jest punktem
+artykulacji na mocy twierdzenia
+\ref{thm:gw-block-articulation}.
+To samo dotyczy dołączenia bloku $B$
+na początku i $B'$ na końcu, jeśli
+różnią się od bloków pierwszej i
+ostatniej krawędzi. W przypadku drogi
+długości zero, albo $B=B'$, albo
+wspólny wierzchołek $u=v$ jest
+punktem artykulacji.
+Z tych sąsiedztw budujemy spacer od
+$B$ do $B'$ w $\mathcal T(G)$.
+Każdy punkt artykulacji ma sąsiada
+wśród bloków. Graf $\mathcal T(G)$
+jest zatem spójny.
+
+Gdyby $\mathcal T(G)$ zawierał cykl
+prosty, to miałby on naprzemienną postać
+\[
+B_1,q_1,B_2,q_2,\ldots,B_k,q_k,B_1,
+\qquad k\geq2,
+\]
+gdzie bloki $B_i$ są parami różne,
+a punkty artykulacji $q_i$ parami różne.
+Dla każdego $i$ (z indeksami modulo $k$)
+mamy $q_i\in B_i\cap B_{i+1}$.
+Niech $S=\bigcup_{i=1}^{k}B_i$.
+Graf $G[S]$ jest spójny, ponieważ
+bloki są spójne i kolejne bloki
+mają wspólne wierzchołki.
+Każdy blok cyklu ma co najmniej
+dwa wierzchołki, gdyż zawiera
+różne punkty $q_{i-1}$ i $q_i$.
+Po usunięciu dowolnego $v\in S$
+każdy $G[B_i\setminus\{v\}]$ jest
+nadal niepusty i spójny.
+Co najwyżej jeden ze wskazanych
+wspólnych wierzchołków $q_1,\ldots,q_k$
+został usunięty. Zatem zachowane
+połączenia między kolejnymi blokami
+tworzą spójny układ: cykl indeksów
+bloków lub ścieżkę indeksów
+po usunięciu jednego połączenia
+(dla $k=2$ pozostaje przynajmniej
+jedno połączenie).
+W konsekwencji graf $G[S\setminus\{v\}]$
+jest spójny. Graf $G[S]$ nie ma punktów
+artykulacji, a zawiera różne bloki,
+więc przeczy ich maksymalności.
+Cykl nie istnieje i $\mathcal T(G)$
+jest drzewem.
+
+Jeżeli $G$ nie jest spójny, każdy blok
+znajduje się w jednej składowej spójnej
+$G$, a punkt artykulacji należy do
+bloków wyłącznie ze swojej składowej.
+Konstrukcja rozkłada się więc na
+drzewa dla kolejnych składowych.
+Dla pustego zbioru wierzchołków
+otrzymujemy las pusty.
+\end{proof}
+
+\begin{przyklad}[Trzy bloki połączone mostem]
+Niech $G$ składa się z trójkąta $abc$,
+trójkąta $def$ i jednej krawędzi $cd$.
+Jego bloki to $B_1=\{a,b,c\}$,
+$B_2=\{c,d\}$ i $B_3=\{d,e,f\}$.
+Pierwszy i trzeci są dwuspójne, a drugi
+jest blokiem mostu $cd$. Punkty artykulacji
+to $c,d$, gdyż ich usunięcie rozdziela
+graf, natomiast usunięcie pozostałych
+wierzchołków pozostawia go spójnym.
+Drzewo bloków ma postać drogi
+$B_1-c-B_2-d-B_3$.
+\end{przyklad}
+
+\begin{center}
+\begin{tikzpicture}[font=\small,line cap=round]
+\node[circle,draw] (a) at (-3,0) {$a$};
+\node[circle,draw] (b) at (-2,1) {$b$};
+\node[circle,draw,fill=orange!20] (c) at (-1,0) {$c$};
+\node[circle,draw,fill=orange!20] (d) at (1,0) {$d$};
+\node[circle,draw] (e) at (2,1) {$e$};
+\node[circle,draw] (f) at (3,0) {$f$};
+\draw[blue!70!black,thick] (a)--(b)--(c)--(a);
+\draw[teal!80!black,thick] (d)--(e)--(f)--(d);
+\draw[orange!80!black,thick] (c)--(d);
+\node[draw,rounded corners] (B1) at (-2.8,-1.7) {$B_1$};
+\node[circle,draw,fill=orange!20] (C1) at (-1.4,-1.7) {$c$};
+\node[draw,rounded corners] (B2) at (0,-1.7) {$B_2$};
+\node[circle,draw,fill=orange!20] (C2) at (1.4,-1.7) {$d$};
+\node[draw,rounded corners] (B3) at (2.8,-1.7) {$B_3$};
+\draw[thick] (B1)--(C1)--(B2)--(C2)--(B3);
+\end{tikzpicture}
+
+{\footnotesize Trzy bloki: dwa cykle i most $cd$;
+poniżej odpowiadające im drzewo bloków i punktów artykulacji.}
+\end{center}
+
+\subsection{Separatory jednowierzchołkowe i przynależność do bloków}
+
+\begin{definicja}[Reprezentant wierzchołka w drzewie bloków]
+\label{def:gw-block-representative}
+Niech $G$ będzie skończonym spójnym grafem prostym
+o niepustym zbiorze wierzchołków.
+Definiujemy odwzorowanie
+$r:V\to V(\mathcal T(G))$ następująco:
+dla punktu artykulacji $v$ przyjmujemy
+$r(v)=(1,v)$, natomiast w przeciwnym razie
+$r(v)=(0,B)$, gdzie $B$ jest jedynym
+blokiem zawierającym $v$.
+Jest to dobrze określone na mocy
+twierdzeń \ref{thm:gw-block-decomposition}
+i \ref{thm:gw-block-articulation}.
+\end{definicja}
+
+\begin{twierdzenie}[Separatory w drzewie bloków]
+\label{thm:gw-block-cut-separation}
+Niech $G$ będzie skończonym spójnym
+grafem prostym, $u,v\in V$ będą różne,
+a $q\in V\setminus\{u,v\}$
+punktem artykulacji. Wówczas $q$
+rozdziela $u$ i $v$ (czyli w $G-q$
+nie ma drogi od $u$ do $v$) wtedy
+i tylko wtedy, gdy jedyna droga prosta
+w $\mathcal T(G)$ od $r(u)$ do $r(v)$
+zawiera wierzchołek $(1,q)$.
+Jeśli $r(u)=r(v)$, za drogę przyjmujemy
+spacer długości zero.
+\end{twierdzenie}
+\begin{proof}
+Najpierw załóżmy istnienie drogi z $u$
+do $v$ w $G-q$. Każdej krawędzi tej
+drogi przypisujemy jej jedyny blok
+na mocy twierdzenia \ref{thm:gw-block-decomposition}.
+Jeżeli bloki kolejnych krawędzi różnią się,
+ich wspólny wierzchołek na drodze jest
+punktem artykulacji innym niż $q$.
+Wtedy w $\mathcal T(G)$ możemy przejść
+od jednego bloku do drugiego przez
+wierzchołek odpowiadający temu punktowi.
+Na początku, jeśli $u$ jest punktem
+artykulacji, łączymy $r(u)$ z blokiem
+pierwszej krawędzi; jeśli nim nie jest,
+ten blok już jest równy $r(u)$.
+Analogicznie dla $v$.
+W rezultacie otrzymujemy spacer
+od $r(u)$ do $r(v)$ w
+$\mathcal T(G)-(1,q)$. W drzewie
+każdy spacer między wierzchołkami
+zawiera jedyną drogę prostą między
+nimi (usuwamy fragmenty pomiędzy
+powtórzeniami). Zatem ta droga nie
+zawiera $(1,q)$.
+
+Załóżmy teraz, że droga w drzewie
+od $r(u)$ do $r(v)$ nie zawiera $(1,q)$.
+Kolejno odwiedzane w niej bloki
+można połączyć w $G-q$ przez punkty
+artykulacji znajdujące się między
+nimi na liście drogi.
+W każdym bloku $B$ na tej liście
+graf $G[B\setminus\{q\}]$ jest
+spójny, jeżeli $q\in B$ i
+$|B|\geq2$, a gdy $q\notin B$
+pozostaje spójnym grafem $G[B]$.
+Blok jednowierzchołkowy nie może
+zawierać $q$, ponieważ jego jedyny
+wierzchołek jest izolowany i nie jest
+punktem artykulacji.
+Możemy więc w każdym z tych podgrafów
+połączyć wejściowy z wyjściowym
+wierzchołkiem, przyjmując na początku
+$u$ i na końcu $v$. Jeżeli reprezentanci
+są tym samym wierzchołkiem drzewa,
+to jest on blokiem (różne punkty
+artykulacji mają różne reprezentanty)
+i wystarczy droga wewnątrz tego
+bloku z pominięciem $q$.
+Po złożeniu uzyskujemy spacer
+od $u$ do $v$ w $G-q$, czyli istnieje
+też droga prosta. Wniosek wynika
+z obu implikacji.
+\end{proof}
+
+\begin{wniosek}[Dwa wierzchołki i wspólny blok]
+\label{cor:gw-block-common}
+W skończonym spójnym grafie prostym
+dwa różne wierzchołki $u,v$ należą do
+wspólnego bloku wtedy i tylko wtedy,
+gdy żaden wierzchołek
+$q\in V\setminus\{u,v\}$ nie jest
+ich separatorem wierzchołkowym.
+W tym stwierdzeniu pytamy o istnienie
+separatora jednowierzchołkowego także
+dla sąsiadujących końców, nie definiujemy
+dla nich liczby $\kappa_G(u,v)$.
+\end{wniosek}
+\begin{proof}
+Jeżeli $u,v$ należą do wspólnego bloku
+$B$, usunięcie dowolnego wierzchołka
+różnego od $u,v$ zachowuje spójność
+$G[B]$ po ewentualnym usunięciu
+tego wierzchołka. Zatem nie może ich
+rozdzielić.
+
+Odwrotnie, załóżmy że żaden wierzchołek
+różny od $u,v$ nie rozdziela tej pary.
+Jeżeli $r(u)=r(v)$, są one w tym samym
+bloku. Jeżeli reprezentanci są różni,
+droga w drzewie bloków między nimi
+nie może przechodzić przez punkt
+artykulacji różny od $u$ i $v$ na mocy
+twierdzenia \ref{thm:gw-block-cut-separation}.
+Graf drzewa bloków jest dwudzielny:
+gdyby na takiej drodze były dwa lub
+więcej wierzchołków reprezentujących
+bloki, musiałby między nimi wystąpić
+wewnętrzny wierzchołek reprezentujący
+punkt artykulacji różny od końców $u,v$.
+Zatem droga zawiera dokładnie jeden
+wierzchołek reprezentujący blok
+(jeśli reprezentanci są różni, przynajmniej
+jeden taki wierzchołek występuje).
+Gdy reprezentant końca jest blokiem,
+ten jedyny blok zawiera dany koniec.
+Gdy reprezentant jest punktem artykulacji,
+jego sąsiedztwo z jedynym blokiem na drodze
+oznacza przynależność końca do tego bloku.
+Oba wierzchołki należą zatem do wspólnego
+bloku.
+\end{proof}
+
+\begin{przyklad}[Separator widoczny w drzewie bloków]
+W przykładzie dwóch trójkątów połączonych
+mostem $cd$, wierzchołek $a$ jest
+reprezentowany przez $B_1$, wierzchołek
+$f$ przez $B_3$. Jedyna droga w drzewie
+bloków pomiędzy reprezentantami przechodzi
+przez $c$ i $d$. Są to dokładnie punkty
+artykulacji rozdzielające $a$ i $f$.
+Natomiast $a,b$ należą do tego samego
+bloku, więc żaden inny
+wierzchołek nie rozdziela tej pary.
+\end{przyklad}
+
+Algorytmiczne wyznaczanie punktów artykulacji
+i bloków za pomocą przeszukiwania w głąb
+omówimy przy DFS. Powyższa struktura
+wyjaśnia, dlaczego samo wyznaczanie
+mostów nie wystarcza do opisu spójności
+wierzchołkowej: dwa cykle o wspólnym
+wierzchołku nie mają mostu, ale mają
+punkt artykulacji.
