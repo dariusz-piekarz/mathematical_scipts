@@ -1,0 +1,721 @@
+\chapter{Linie pierwiastkowe i regulatory PID}
+\label{ch:ts13-root-locus}
+\index{linie pierwiastkowe}
+\index{regulator!PID}
+\index{regulator!PI}
+\index{regulator!PD}
+
+\noindent\textbf{Cel rozdziału.}
+Z Twierdzenia~\ref{thm:ts12-closed-polynomial} wiemy,
+jak wyznaczyć wielomian charakterystyczny pętli.
+Chcemy opisać zmianę położenia jego pierwiastków wraz ze
+zmianą dodatniego wzmocnienia. Następnie zastosujemy
+to podejście do prostych regulatorów proporcjonalnych,
+całkujących i różniczkujących, z rozliczeniem realizowalności
+i warunków stabilności wewnętrznej.
+
+\section{Linie pierwiastkowe i warunki przynależności}
+\label{sec:ts13-locus}
+
+W pierwszej części rozdziału rozważamy rzeczywiste wielomiany
+\(a,b\in\mathbb R[s]\), przy czym \(a\) jest moniczny
+stopnia \(n\ge1\), \(b\) ma stopień \(m<n\) i niezerowy
+współczynnik wiodący \(c\), oraz \(a,b\) są względnie
+pierwsze. Wielomian zamkniętej pętli z parametrem
+\(k\ge0\) zapisujemy w postaci
+\[
+ p_k(s)=a(s)+k b(s).
+\]
+Jest on moniczny stopnia \(n\) dla każdego skończonego
+\(k\). Dla dodatnich parametrów odpowiada ujemnemu
+sprzężeniu z transmitancją pętli \(L_k(s)=k b(s)/a(s)\).
+Jeśli została ona utworzona przez skrócenie transmitancji
+układów składowych, trzeba oddzielnie rozliczyć skrócony
+czynnik, jak w Wniosku~\ref{cor:ts12-uncancelled}.
+
+\begin{definicja}[Linie pierwiastkowe]
+\label{def:ts13-locus}
+Miejscem geometrycznym pierwiastków (liniami pierwiastkowymi)
+rodziny \(p_k\) nazywamy zbiór
+\[
+ \mathcal R=\{s\in\mathbb C:\exists k\ge0\quad p_k(s)=0\}.
+\]
+Wersja z parametrem zachowuje także informację o wartości
+\(k\) i krotności pierwiastka w każdym punkcie.
+\end{definicja}
+
+Dla \(k=0\) pierwiastkami są dokładnie bieguny
+nieskracalnej transmitancji \(b/a\). Przy \(k>0\)
+żaden z nich nie jest wspólnym pierwiastkiem \(a,b\),
+na mocy względnej pierwszości.
+
+\begin{twierdzenie}[Warunek argumentu i modułu]
+\label{thm:ts13-angle-magnitude}
+Dla \(s\in\mathbb C\) takiego, że \(a(s)b(s)\ne0\),
+następujące warunki są równoważne:
+\begin{enumerate}
+ \item \(p_k(s)=0\) dla pewnego \(k>0\);
+ \item \(b(s)/a(s)\) jest ujemną liczbą rzeczywistą;
+ \item \(\arg(b(s)/a(s))\equiv\pi\pmod{2\pi}\).
+\end{enumerate}
+W takim punkcie parametr jest jednoznacznie dany przez
+\[
+ k=\frac{|a(s)|}{|b(s)|}=-\frac{a(s)}{b(s)}>0.
+\]
+\end{twierdzenie}
+\begin{proof}
+Równanie \(a(s)+k b(s)=0\) jest równoważne
+\(k b(s)/a(s)=-1\). Dla \(k>0\) jest to możliwe
+dokładnie wtedy, gdy iloraz \(b(s)/a(s)\) ma argument
+\(\pi\) modulo \(2\pi\), czyli jest ściśle ujemny.
+Wówczas przejście do modułów daje jedyną wartość
+\(k=|a(s)|/|b(s)|\), która spełnia także warunek argumentu.
+\end{proof}
+
+\begin{stwierdzenie}[Reguła osi rzeczywistej]
+\label{prop:ts13-real-axis}
+Niech \(x\in\mathbb R\) nie będzie zerem \(a\) ani \(b\).
+Niech \(N(x)\) będzie łączną liczbą rzeczywistych zer
+obu wielomianów większych od \(x\), liczoną z krotnościami.
+Wówczas \(x\) należy do \(\mathcal R\) dla parametru
+dodatniego wtedy i tylko wtedy, gdy
+\[
+ \operatorname{sgn}(c)(-1)^{N(x)}=-1.
+\]
+W szczególności dla \(c>0\) liczba \(N(x)\) musi być
+nieparzysta.
+\end{stwierdzenie}
+\begin{proof}
+W rozkładzie rzeczywistego wielomianu na czynniki
+liniowe i pary sprzężone każdy czynnik związany z parą
+\(u\pm iv\), \(v\ne0\), ma na osi rzeczywistej dodatnią
+wartość \((x-u)^2+v^2\). Rzeczywisty czynnik \(x-r\)
+jest ujemny wtedy i tylko wtedy, gdy \(r>x\).
+Ponieważ \(a\) jest moniczny, a współczynnik wiodący
+\(b\) wynosi \(c\), znak \(b(x)/a(x)\) to
+\(\operatorname{sgn}(c)(-1)^{N(x)}\) (odwrócenie znaku
+czynnika mianownika daje ten sam znak). Stosujemy
+Twierdzenie~\ref{thm:ts13-angle-magnitude}.
+\end{proof}
+
+Względna pierwszość wyklucza zera licznika jako
+pierwiastki dla skończonego parametru: jeśli \(b(s)=0\),
+to \(p_k(s)=a(s)\ne0\). Natomiast przy wzroście
+wzmocnienia część pierwiastków będzie dążyła właśnie
+do tych zer.
+
+\section{Granice gałęzi i asymptoty}
+\label{sec:ts13-asymptotes}
+Oznaczmy \(r=n-m>0\). Liczymy wszystkie zera i bieguny
+z krotnościami, również nierzeczywiste.
+
+\begin{twierdzenie}[Granice pierwiastków dla dużego wzmocnienia]
+\label{thm:ts13-asymptotes}
+Niech \(p_1,\ldots,p_n\) będą pierwiastkami \(a\),
+a \(z_1,\ldots,z_m\) pierwiastkami \(b\); dla \(m=0\)
+druga lista jest pusta. Zdefiniujmy
+\[
+ \sigma=\frac{\sum_{j=1}^n p_j-\sum_{j=1}^m z_j}{r}
+ \in\mathbb R .
+\]
+Przy \(k\to\infty\) dokładnie \(m\) pierwiastków
+\(p_k\) dąży do zer \(b\) z zachowaniem ich krotności.
+Pozostałe \(r\) pierwiastków można dla dostatecznie
+dużego \(k\) oznaczyć przez \(s_1(k),\ldots,s_r(k)\)
+tak, że
+\[
+ s_j(k)=\sigma+k^{1/r}\mu_j+O(k^{-1/r}),
+ \qquad \mu_j^r=-c,
+\]
+gdzie \(\mu_1,\ldots,\mu_r\) są wszystkimi różnymi
+pierwiastkami równania \(\mu^r=-c\).
+Dla \(c>0\) kąty kierunków asymptot to
+\[
+ \frac{(2j+1)\pi}{r},\qquad j=0,\ldots,r-1 .
+\]
+Dla \(c<0\) kąty wynoszą \(2j\pi/r\).
+\end{twierdzenie}
+\begin{proof}
+Na domkniętych, parami rozłącznych małych dyskach
+wokół różnych zer wielomianu \(b\) funkcje
+\(p_k/k=b+a/k\) zbiegają jednostajnie do \(b\).
+Wybieramy brzegi omijające zera \(b\) i dla dużego
+\(k\) stosujemy
+\atlasref{AZ1-17::az1:cor:rouche-disc}{twierdzenie Rouchégo
+na dyskach} (AZ1-17): każdy dysk zawiera liczbę
+pierwiastków równą krotności odpowiedniego zera \(b\).
+Dyski można brać o dowolnie małych promieniach,
+co daje zbieżność dokładnie \(m\) pierwiastków,
+gdy pokażemy, że pozostałe uciekają do nieskończoności.
+Jeżeli \(m=0\), ten krok jest pusty.
+
+Niech \(\rho=k^{1/r}\) i rozważmy wielomian
+w zmiennej \(w=s/\rho\):
+\[
+ \rho^{-n}p_k(\rho w)=
+ \rho^{-n}a(\rho w)+\rho^{-m}b(\rho w).
+\]
+Jego współczynniki zbiegają do współczynników
+\(w^n+c w^m=w^m(w^r+c)\).
+Niezerowe pierwiastki \(\mu_j\) tego ostatniego
+wielomianu są proste. Ponownie stosując twierdzenie
+Rouchégo na rozłącznych małych dyskach wokół nich,
+otrzymujemy dla dużego \(k\) po jednym pierwiastku
+\(w_j\) z \(w_j\to\mu_j\).
+Stąd \(s_j=\rho w_j\) dążą modułem do nieskończoności.
+Mamy już łącznie \(m+r=n\) pierwiastków.
+
+Aby uzyskać dokładniejsze asymptoty, zapiszmy
+\(a(s)=s^n+A_1s^{n-1}+O(s^{n-2})\) i
+\(b(s)=c(s^m+B_1s^{m-1}+O(s^{m-2}))\)
+przy \(|s|\to\infty\), z \(B_1=0\) dla \(m=0\);
+w przypadku stopnia 0 lub 1 znikające składniki
+interpretujemy jako zero. Wzory Viète’a dają
+\(A_1=-\sum p_j\), \(B_1=-\sum z_j\).
+Dzielenie wielomianów w nieskończoności daje jednostajnie
+względem argumentu \(s\)
+\[
+ \frac{a(s)}{b(s)}=\frac1c\bigl(s^r+(A_1-B_1)s^{r-1}
+ +O(s^{r-2})\bigr).
+\]
+Dla \(s_j=\rho w_j\) równanie \(a(s_j)/b(s_j)=-k\)
+przyjmuje po podzieleniu przez \(\rho^r/c\) postać
+\[
+ w_j^r+c+(A_1-B_1)\rho^{-1}w_j^{r-1}
+ +O(\rho^{-2})=0.
+\]
+Ponieważ \(w_j\to\mu_j\ne0\), czynnik
+\((w_j^r-\mu_j^r)/(w_j-\mu_j)\), przedłużony
+w punkcie \(w_j=\mu_j\), dąży do
+\(r\mu_j^{r-1}\ne0\). Z równania wnioskujemy
+\(w_j-\mu_j=O(\rho^{-1})\).
+Rozwinięcie potęgi wokół \(\mu_j\) daje teraz
+\[
+ r\mu_j^{r-1}(w_j-\mu_j)
+ +(A_1-B_1)\rho^{-1}\mu_j^{r-1}+O(\rho^{-2})=0.
+\]
+Dzielimy przez \(r\mu_j^{r-1}\) i mnożymy przez
+\(\rho\), otrzymując
+\(s_j=\rho\mu_j-(A_1-B_1)/r+O(\rho^{-1})\).
+Środkowy wyraz to \(\sigma\) ze wzorów Viète’a;
+jest rzeczywisty z uwagi na sprzężenie zespolone
+pierwiastków. Kąty wynikają z równania \(\mu^r=-c\).
+\end{proof}
+
+Przez asymptotę rozumiemy tu skierowaną półprostą
+\(\{\sigma+t\mu_j:t\ge0\}\); odległość odpowiedniego
+pierwiastka od punktu \(\sigma+k^{1/r}\mu_j\) tej
+półprostej dąży do zera.
+
+\section{Punkty wielokrotne i przecięcia osi urojonej}
+\label{sec:ts13-crossings}
+
+\begin{stwierdzenie}[Kandydaci na punkty wielokrotne]
+\label{prop:ts13-breakaway}
+Dla \(k>0\) pierwiastek \(s_0\) wielomianu \(p_k\)
+jest wielokrotny wtedy i tylko wtedy, gdy
+\[
+ k=-\frac{a(s_0)}{b(s_0)}>0,\qquad
+ a'(s_0)b(s_0)-a(s_0)b'(s_0)=0,
+\]
+przy czym \(b(s_0)\ne0\).
+\end{stwierdzenie}
+\begin{proof}
+Wielokrotność oznacza jednoczesne równania
+\(p_k(s_0)=p_k'(s_0)=0\).
+Względna pierwszość gwarantuje \(b(s_0)\ne0\).
+Pierwsze równanie wyznacza \(k=-a(s_0)/b(s_0)\).
+Po podstawieniu do drugiego i pomnożeniu przez
+\(b(s_0)\) otrzymujemy drugie żądane równanie.
+Każdy krok jest odwracalny.
+\end{proof}
+
+W szczególności wielokrotne pierwiastki odpowiadają
+punktom krytycznym funkcji wymiernej \(-a/b\),
+których wartość jest dodatnią rzeczywistą.
+Dla prostego pierwiastka \(s_0\) w parametrze \(k_0\)
+twierdzenie Rouchégo na małym dysku, jak w
+Twierdzeniu~\ref{thm:ts13-asymptotes}, zapewnia
+dla bliskich \(k\) jedyny prosty pierwiastek \(s(k)\)
+w tym dysku. Możliwość wyboru dowolnie małego dysku
+zapewnia ciągłość w \(k_0\).
+Równanie \(p_k(s(k))=0\) możemy zapisać jako
+\[
+ (s(k)-s_0)h(s(k))=-(k-k_0)b(s(k)),
+ \qquad h(s)=\frac{p_{k_0}(s)}{s-s_0},
+\]
+gdzie \(h\) jest wielomianem, a
+\(h(s_0)=p_{k_0}'(s_0)\ne0\).
+Dla \(k\ne k_0\) dostajemy
+\[
+ \frac{s(k)-s_0}{k-k_0}=-\frac{b(s(k))}{h(s(k))}
+ \longrightarrow -\frac{b(s_0)}{a'(s_0)+k_0b'(s_0)}.
+\]
+Prawa strona jest pochodną \(s'(k_0)\).
+Tę samą konstrukcję przeprowadzamy dla pobliskich prostych
+pierwiastków, otrzymując lokalnie ciągłą pochodną.
+Jeżeli \(s_0\) leży na osi urojonej i
+\(\operatorname{Re}s'(k_0)\ne0\), to znak tej części
+rzeczywistej określa kierunek przejścia przez oś dla
+rosnącego parametru. Przy zerowej pochodnej części
+rzeczywistej trzeba zbadać wyższe rzędy.
+
+\begin{stwierdzenie}[Kandydaci na zmianę stabilności]
+\label{prop:ts13-imag-axis}
+Przy \(k>0\) wielomian \(p_k\) ma pierwiastek na osi
+urojonej dokładnie wtedy, gdy dla pewnego
+\(\omega\ge0\)
+\[
+ b(i\omega)\ne0,\quad
+ \operatorname{Im}(a(i\omega)\overline{b(i\omega)})=0,
+ \quad
+ k=-\frac{\operatorname{Re}(a(i\omega)\overline{b(i\omega)})}
+ {|b(i\omega)|^2}>0 .
+\]
+Liczba pierwiastków w otwartej prawej półpłaszczyźnie
+jest stała na każdym przedziale parametrów wolnym
+od takich wartości krytycznych.
+\end{stwierdzenie}
+\begin{proof}
+Wielomiany mają współczynniki rzeczywiste, więc
+pierwiastek \(-i\omega\) pociąga za sobą \(i\omega\).
+Z równania \(a(i\omega)+kb(i\omega)=0\) i względnej
+pierwszości wynika, że \(b(i\omega)\ne0\).
+Po pomnożeniu przez \(\overline{b(i\omega)}\)
+i porównaniu części rzeczywistej i urojonej otrzymujemy
+podane warunki; odwrócenie kroków daje dostateczność.
+Wreszcie \(p_k\) jest moniczny stałego stopnia i jego
+współczynniki są ciągłe w \(k\), więc stosujemy
+Lemat~\ref{lem:ts11-root-count} na przedziale bez
+pierwiastków na osi urojonej.
+\end{proof}
+
+\section{Przykłady wyznaczania linii pierwiastkowych}
+\label{sec:ts13-examples}
+
+\begin{przyklad}[Dwa bieguny bez zer]
+\label{prz:ts13-quadratic}
+Niech \(a(s)=s(s+2)\), \(b(s)=1\).
+Dla \(k\ge0\) pierwiastki wynoszą
+\[
+ s_{1,2}(k)=-1\pm\sqrt{1-k},
+\]
+gdzie dla \(k>1\) zapis oznacza parę
+\(-1\pm i\sqrt{k-1}\).
+Zaczynają się w 0 i \(-2\), następnie dla \(0<k<1\)
+poruszają się po odcinku \((-2,0)\) w stronę \(-1\).
+W punkcie \(k=1\) powstaje pierwiastek podwójny,
+po czym para porusza się wzdłuż prostej
+\(\operatorname{Re}s=-1\).
+Pętla jest stabilna dla każdego \(k>0\), a przy
+\(k=0\) ma pierwiastek na osi urojonej.
+Punkt wielokrotny wynika także z \(a'(s)=2s+2=0\)
+oraz \(k=-a(-1)=1\). Asymptoty z
+Twierdzenia~\ref{thm:ts13-asymptotes} mają wspólny
+początek \(-1\) i kąty \(\pi/2,3\pi/2\).
+\end{przyklad}
+
+\begin{przyklad}[Trzy rzeczywiste bieguny]
+\label{prz:ts13-cubic}
+Weźmy \(a(s)=(s+1)(s+2)(s+3)\), \(b(s)=1\).
+Przesunięcie \(t=s+2\) daje
+\(a(s)=t^3-t\).
+Z reguły osi rzeczywistej linie pierwiastkowe dla
+\(k>0\) występują na \((-\infty,-3)\) i \((-2,-1)\).
+Równanie \(a'(s)=0\) ma dwa rozwiązania
+\(s=-2\pm1/\sqrt3\). Tylko punkt o znaku dodatnim, tj.
+\(s_0=-2+1/\sqrt3\), daje dodatnie
+\[
+ k_0=-a(s_0)=\frac{2}{3\sqrt3}.
+\]
+Asymptoty mają wspólny początek \(-2\) i kąty
+\(\pi/3,\pi,5\pi/3\).
+
+Dla pierwiastka nierzeczywistego piszemy
+\(s=-2+x+iy\), gdzie \(x,y\in\mathbb R\), \(y\ne0\).
+Równanie \((x+iy)^3-(x+iy)+k=0\) po porównaniu
+części daje
+\[
+ y^2=3x^2-1,\qquad k=8x^3-2x .
+\]
+Z warunku \(y^2>0\) wynika \(|x|>1/\sqrt3\),
+a znak \(k\) jest znakiem \(x\). Gałęzie
+nierzeczywiste dla \(k>0\) to więc
+\[
+ s=-2+x\pm i\sqrt{3x^2-1},\qquad x>1/\sqrt3 .
+\]
+Ponadto pochodna \(24x^2-2\) jest dodatnia na
+tym przedziale; rosnący \(k\) odpowiada rosnącemu
+\(x\). Gałęzie przecinają oś urojoną przy \(x=2\),
+czyli dla \(s=\pm i\sqrt{11}\) oraz \(k=60\).
+Wielomian charakterystyczny
+\[
+ s^3+6s^2+11s+6+k
+\]
+jest wielomianem Hurwitza dokładnie dla \(0\le k<60\)
+na mocy Twierdzenia~\ref{thm:ts11-hurwitz}.
+Wartość graniczna daje rozkład
+\((s+6)(s^2+11)\). Rysunek~\ref{fig:ts13-root-locus}
+przedstawia gałęzie i asymptoty.
+\end{przyklad}
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[x=1.0cm,y=1.0cm,>=Latex,font=\small]
+ \clip (-5.85,-3.85) rectangle (2.05,3.85);
+ \draw[->,gray!70] (-5.6,0)--(1.7,0) node[above left] {$\operatorname{Re}s$};
+ \draw[->,gray!70] (0,-3.7)--(0,3.72) node[right] {$\operatorname{Im}s$};
+ \draw[dashed,gray] (-2,0)--(-5.65,0);
+ \draw[dashed,gray] (-2,0)--(.18,3.775);
+ \draw[dashed,gray] (-2,0)--(.18,-3.775);
+ \draw[very thick,blue!75!black,->] (-3,0)--(-5.45,0);
+ \draw[very thick,blue!75!black,->] (-2,0)--(-1.435,0);
+ \draw[very thick,blue!75!black,->] (-1,0)--(-1.420,0);
+ \draw[very thick,blue!75!black,->,domain=0:3.58,samples=90,smooth,variable=\t]
+   plot ({-2+sqrt((1+\t^2)/3)},{\t});
+ \draw[very thick,blue!75!black,->,domain=0:3.58,samples=90,smooth,variable=\t]
+   plot ({-2+sqrt((1+\t^2)/3)},{-\t});
+ \foreach \x in {-3,-2,-1} {
+   \draw[thick] (\x-.075,-.075)--(\x+.075,.075)
+      (\x-.075,.075)--(\x+.075,-.075);
+   \node[below=2pt] at (\x,0) {$\x$};
+ }
+ \fill[red!80!black] (0,{sqrt(11)}) circle[radius=1.7pt]
+   node[right] {$i\sqrt{11}$};
+ \fill[red!80!black] (0,{-sqrt(11)}) circle[radius=1.7pt]
+   node[right] {$-i\sqrt{11}$};
+ \fill[blue!75!black] ({-2+1/sqrt(3)},0) circle[radius=1.5pt];
+ \node[above left] at ({-2+1/sqrt(3)},0) {$s_0$};
+\end{tikzpicture}
+\caption{Linie pierwiastkowe dla \(a(s)=(s+1)(s+2)(s+3)\),
+\(b(s)=1\) i \(k\ge0\). Niebieskie gałęzie wskazują
+kierunek wzrostu parametru, krzyżyki oznaczają bieguny
+pętli otwartej, a szare linie są asymptotami.}
+\label{fig:ts13-root-locus}
+\end{figure}
+
+\section{Regulatory proporcjonalne, całkujące i różniczkujące}
+\label{sec:ts13-pid}
+
+Niech \(r(t)\) oznacza zadaną wartość skalarną,
+\(y(t)\) wyjście układu, a \(e(t)=r(t)-y(t)\) uchyb.
+Regulator ma wejście \(e\) i wyjście \(u\) podawane
+na wejście układu regulowanego. Wszystkie współczynniki
+regulatora są rzeczywiste. Rozróżniamy idealne wzory
+operatorowe od właściwych funkcji wymiernych
+posiadających skończenie wymiarowe realizacje stanu.
+
+\begin{definicja}[Regulator PID w postaci równoległej]
+\label{def:ts13-pid}
+Idealny regulator proporcjonalno-całkująco-różniczkujący
+(PID) dla dostatecznie gładkiego uchybu ma postać
+\[
+ u(t)=k_Pe(t)+k_I\left(\xi_0+
+      \int_0^t e(\tau)\,\mathrm d\tau\right)+k_D e'(t),
+\]
+gdzie \(k_P,k_I,k_D,\xi_0\in\mathbb R\).
+Wyłączenie członu całkującego i różniczkującego daje
+regulator proporcjonalny (P). Wyłączenie tylko członu
+różniczkującego daje regulator
+proporcjonalno-całkujący (PI), a wyłączenie tylko
+całkującego daje regulator proporcjonalno-różniczkujący (PD).
+Formalna transmitancja idealnego regulatora dla
+zerowych warunków początkowych ma postać
+\[
+ Q_{\rm ideal}(s)=k_P+\frac{k_I}{s}+k_Ds.
+\]
+\end{definicja}
+
+Przy ciągłym uchybie całka w definicji jest zwykłą
+całką Riemanna i wprowadza stan \(\xi\) spełniający
+\(\dot\xi=e\).
+W członie różniczkującym, jeśli stosujemy transformatę
+Laplace'a do uchybu różniczkowalnego i odpowiedniego
+rzędu wykładniczego wraz z jego pochodną,
+otrzymujemy \(sE(s)-e(0)\); wzór na transmitancję
+dotyczy zerowych danych początkowych.
+Jeśli \(k_D\ne0\), funkcja \(Q_{\rm ideal}\) nie jest
+właściwa i nie może mieć standardowej realizacji
+postaci \(D+C(sI-A)^{-1}B\).
+Istotnie ta ostatnia ma skończoną granicę \(D\)
+w nieskończoności.
+Zatem idealne różniczkowanie nie jest samodzielnym
+członem dynamicznym tego typu.
+
+\begin{definicja}[Regulator PID z filtrem członu różniczkującego]
+\label{def:ts13-filtered}
+Dla \(T_f>0\) definiujemy właściwą funkcję wymierną
+\[
+ Q(s)=k_P+\frac{k_I}{s}+\frac{k_Ds}{1+T_fs}.
+\]
+Regulator z niezerowym członem różniczkującym ma
+ograniczoną granicę modułu transmitancji w dużych
+częstotliwościach, bo \(Q(\infty)=k_P+k_D/T_f\).
+\end{definicja}
+
+\begin{twierdzenie}[Realizacja filtrowanego regulatora PID]
+\label{thm:ts13-pid-realization}
+Regulator z Definicji~\ref{def:ts13-filtered} ma realizację
+\[
+ \begin{aligned}
+ \dot\xi&=e,& \dot v&=(e-v)/T_f,\\
+ u&=k_Pe+k_I\xi+\frac{k_D}{T_f}(e-v).
+ \end{aligned}
+\]
+Jeśli \(k_I k_D\ne0\), jest to minimalna
+realizacja dwuwymiarowa. W przypadku \(k_I=0\) stan
+\(\xi\) pomijamy, a w przypadku \(k_D=0\) pomijamy
+stan \(v\); po takim usunięciu niepotrzebnych stanów
+otrzymujemy minimalną realizację.
+\end{twierdzenie}
+\begin{proof}
+Dla zerowych danych początkowych transmitancje
+z \(e\) do \(\xi\), \(v\) wynoszą odpowiednio
+\(1/s\) oraz \(1/(1+T_fs)\).
+Stąd transmitancja z \(e\) do \(e-v\) to
+\(T_fs/(1+T_fs)\), a podany wzór na \(u\) daje
+funkcję \(Q\).
+Macierze realizacji są równe
+\[
+ A_Q=\begin{pmatrix}0&0\\0&-1/T_f\end{pmatrix},\quad
+ B_Q=\begin{pmatrix}1\\1/T_f\end{pmatrix},\quad
+ C_Q=\begin{pmatrix}k_I&-k_D/T_f\end{pmatrix},\quad
+ D_Q=k_P+k_D/T_f .
+\]
+Wyznacznik macierzy sterowalności
+\([B_Q,A_QB_Q]\) wynosi \(-1/T_f^2\ne0\).
+Wyznacznik macierzy obserwowalności
+o wierszach \(C_Q,C_QA_Q\) wynosi
+\(k_Ik_D/T_f^2\). Dla niezerowych obu współczynników
+realizacja jest sterowalna i obserwowalna, więc
+minimalna na mocy Twierdzenia~\ref{thm:lin27-hankel-rank}.
+Gdy człon znika, odpowiadający mu stan nie wpływa
+na wyjście, a jego usunięcie nie zmienia transmitancji.
+Pozostały stan, o ile istnieje, ma niezerowy
+współczynnik wejścia i wyjścia, zatem jest sterowalny
+i obserwowalny. Dla obu współczynników zerowych
+otrzymujemy człon statyczny bez stanu.
+\end{proof}
+
+W szczególności nie należy pozostawiać w modelu
+nieobserwowalnego całkowania o zerowym współczynniku
+\(k_I\) i bez sprawdzenia ogłaszać stabilności
+wewnętrznej realizacji. Filtrowany człon różniczkujący
+ma moduł \(|k_D|\omega/\sqrt{1+T_f^2\omega^2}\),
+który dąży do \(|k_D|/T_f\). Zmniejszając \(T_f\),
+zwiększamy tę granicę; nie otrzymujemy więc
+bezkosztowego przybliżenia idealnego różniczkowania
+w całym zakresie częstotliwości.
+
+\section{Stabilność pętli z regulatorem PID i uchyb ustalony}
+\label{sec:ts13-pid-feedback}
+
+Niech \(P\) będzie właściwą skalarną funkcją przejścia
+obiektu regulowanego o minimalnej realizacji, a \(Q\)
+właściwą funkcją przejścia regulatora, również w realizacji
+minimalnej. Układ jest połączony przez \(e=r-y\), \(u=Qe\),
+\(y=Pu\) (w ostatnich dwóch zapisach chodzi o
+transmitancje przy zerowych stanach początkowych).
+Dla układu jednorodnego \(r=0\) zmiana znaku stanu
+i wejścia oraz wyjścia regulatora sprowadza połączenie
+do Definicji~\ref{def:ts10-interconnect}. Stąd obowiązują
+warunki dobrej określoności \(1+D_PD_Q\ne0\)
+i Twierdzenie~\ref{thm:ts12-closed-polynomial}.
+W szczególności gdy \(P\) jest ściśle właściwa,
+\(D_P=0\), więc ten warunek jest automatyczny.
+
+Przy dobrze określonej pętli transmitancja od wartości
+zadanej do wyjścia oraz do uchybu wynoszą
+\[
+ T(s)=\frac{P(s)Q(s)}{1+P(s)Q(s)},\qquad
+ S(s)=\frac{1}{1+P(s)Q(s)}.
+\]
+Wynikają one bezpośrednio z równań
+\(y=PQ(r-y)\) dla zerowych stanów początkowych.
+Stabilność \(T,S\) nie daje bez dodatkowych założeń
+stabilności wewnętrznej całej pętli
+(por. Przykład~\ref{prz:ts12-cancellation}).
+
+\begin{twierdzenie}[Zanik uchybu stałej wartości zadanej przy całkowaniu]
+\label{thm:ts13-integral-tracking}
+Niech właściwy regulator z niezerowym członem całkującym
+\(k_I\ne0\) ma realizację z
+Twierdzenia~\ref{thm:ts13-pid-realization},
+z zachowanym stanem \(\xi\) spełniającym \(\dot\xi=e\).
+Załóżmy, że połączenie z liniowym stacjonarnym obiektem
+regulowanym jest dobrze określone oraz wewnętrznie
+wykładniczo stabilne. Dla każdej stałej wartości zadanej
+\(r(t)=r_0\) i dowolnych skończonych stanów początkowych
+zachodzi \(\lim_{t\to\infty}e(t)=0\).
+\end{twierdzenie}
+\begin{proof}
+Dobrze określona pętla ma postać skończenie wymiarowego
+układu liniowego
+\[
+ \dot X=A_{\rm cl}X+B_r r_0,\qquad
+ e=C_eX+D_e r_0,
+\]
+dla pewnych rzeczywistych macierzy o zgodnych wymiarach.
+Jeśli \(N\) jest łącznym wymiarem stanu, to
+\(A_{\rm cl}\in\mathbb R^{N\times N}\),
+\(B_r\in\mathbb R^{N\times1}\),
+\(C_e\in\mathbb R^{1\times N}\), \(D_e\in\mathbb R\).
+Stabilność wykładnicza oznacza, że wszystkie wartości
+własne \(A_{\rm cl}\) leżą w lewej półpłaszczyźnie;
+w szczególności \(A_{\rm cl}\) jest odwracalna.
+Jedyny stan równowagi dla tej stałej wartości zadanej
+to \(X_*=-A_{\rm cl}^{-1}B_r r_0\).
+Odejmując równanie równowagi od równania stanu,
+otrzymujemy \(X(t)-X_*=e^{tA_{\rm cl}}(X(0)-X_*)\to0\).
+Zatem \(e(t)\) dąży do uchybu równowagi.
+Jednak w równowadze składowa \(\xi\) jest stała,
+a jej równanie brzmi \(\dot\xi=e\); wobec tego
+uchyb równowagi jest zerowy.
+\end{proof}
+
+Wniosek nie mówi, że sam człon całkujący zapewnia
+stabilność. Jest ona założeniem tezy.
+Na przykład jeżeli obiekt ma zero w 0 i zeruje
+wkład członu całkującego do transmitancji pętli,
+trzeba sprawdzić, czy nie pozostał niestabilny lub
+graniczny stan wewnętrzny.
+
+\begin{przyklad}[Regulacja proporcjonalna i PI]
+\label{prz:ts13-pi}
+Rozważmy obiekt \(\dot x=-ax+u\), \(y=x\), \(a>0\).
+Dla regulatora proporcjonalnego \(u=k_P(r_0-x)\),
+\(k_P\ge0\), równanie stanu zamkniętego wynosi
+\[
+ \dot x=-(a+k_P)x+k_Pr_0.
+\]
+Jest stabilne, a równowaga wynosi
+\(x_*=k_Pr_0/(a+k_P)\). Uchyb ustalony to
+\(a r_0/(a+k_P)\), na ogół niezerowy.
+Dla regulatora PI z \(k_I>0\), \(k_P\ge0\) mamy
+\[
+ \begin{pmatrix}\dot x\\\dot\xi\end{pmatrix}
+ =
+ \begin{pmatrix}-(a+k_P)&k_I\\-1&0\end{pmatrix}
+ \begin{pmatrix}x\\\xi\end{pmatrix}
+ +\begin{pmatrix}k_P\\1\end{pmatrix}r_0 .
+\]
+Wielomian charakterystyczny
+\(s^2+(a+k_P)s+k_I\) jest Hurwitza: oba współczynniki
+są dodatnie, co dla kwadratowego wielomianu wynika
+z kryterium Hurwitza
+(Twierdzenie~\ref{thm:ts11-hurwitz}).
+Stan równowagi spełnia \(x_*=r_0\) oraz
+\(k_I\xi_*=ar_0\), a uchyb jest zerowy zgodnie
+z Twierdzeniem~\ref{thm:ts13-integral-tracking}.
+\end{przyklad}
+
+\begin{przyklad}[Filtrowany regulator PID drugiego rzędu obiektu]
+\label{prz:ts13-full-pid}
+Niech obiekt ma transmitancję \(P(s)=1/(s+1)^2\)
+oraz minimalną realizację drugiego rzędu.
+Weźmy \(k_P=2\), \(k_I=k_D=1\), \(T_f=1/2\).
+Z Twierdzenia~\ref{thm:ts13-pid-realization}
+regulator ma minimalną realizację dwuwymiarową.
+Jego transmitancja to
+\[
+ Q(s)=\frac{2s^2+(5/2)s+1}{s(1+s/2)}
+      =\frac{4s^2+5s+2}{s(s+2)}.
+\]
+Licznik nie znika ani w 0, ani w \(-2\), więc jest
+względnie pierwszy z mianownikiem. Transmitancja obiektu
+jest ściśle właściwa, zatem sprzężenie jest dobrze
+określone. Wniosek~\ref{cor:ts12-uncancelled} daje
+wielomian charakterystyczny
+\[
+ p(s)=(s+1)^2s(s+2)+4s^2+5s+2
+      =s^4+4s^3+9s^2+7s+2 .
+\]
+Wyznaczniki Hurwitza wynoszą
+\[
+ \Delta_1=4,\quad \Delta_2=29,\quad
+ \Delta_3=171,\quad \Delta_4=342 .
+\]
+Wszystkie są dodatnie, a zatem pełna realizacja
+zamknięta jest wewnętrznie wykładniczo stabilna.
+Dla stałej wartości zadanej uchyb dąży do 0.
+\end{przyklad}
+
+\section{Ograniczenia sygnału i stan całkujący}
+\label{sec:ts13-saturation}
+
+W praktycznej realizacji wartość sterowania może podlegać
+ograniczeniu \(|u|\le U\), gdzie \(U>0\).
+Dla skalarnego żądania \(v\) rozważmy funkcję
+\[
+ \operatorname{sat}_U(v)=\max(-U,\min(U,v)).
+\]
+Zastąpienie liniowej zależności sterowania przez
+\(u=\operatorname{sat}_U(v)\) prowadzi do układu
+nieliniowego, nieopisywanego globalnie jedną transmitancją.
+W szczególności Twierdzenie~\ref{thm:ts13-integral-tracking}
+nie może być od razu zastosowane do tego układu.
+
+\begin{przyklad}[Narastanie stanu całkującego przy niedostępnej wartości zadanej]
+\label{prz:ts13-windup}
+Niech \(a,U,k_I>0\) i rozważmy
+\[
+ \dot x=-ax+u,\qquad
+ u=\operatorname{sat}_U(k_I\xi),\qquad
+ \dot\xi=r_0-x,
+\]
+ze stałą wartością zadaną \(r_0>U/a\) oraz
+\(x(0)\le U/a\).
+Prawa strona jest ciągła i globalnie lipschitzowska
+na \(\mathbb R^2\), ponieważ operacje minimum i maksimum
+ze stałą są 1-lipschitzowskie, a zatem
+\[
+ |\operatorname{sat}_U(k_I\xi)-\operatorname{sat}_U(k_I\eta)|
+ \le k_I|\xi-\eta|.
+\]
+Z \atlasref{RRZ-06::rrz:cor:picard-global}{globalnego
+twierdzenia o istnieniu i jednoznaczności rozwiązania}
+(RRZ-06) otrzymujemy jedno rozwiązanie dla wszystkich
+\(t\ge0\), przy arbitralnym skończonym \(\xi(0)\).
+Dla każdego \(t\ge0\) wzór na rozwiązanie równania
+liniowego przy zadanym ograniczonym wejściu daje
+\[
+ x(t)=e^{-at}x(0)+\int_0^t e^{-a(t-\tau)}
+ u(\tau)\,\mathrm d\tau
+ \le e^{-at}x(0)+\frac U a(1-e^{-at})\le\frac U a .
+\]
+Stąd \(\dot\xi\ge r_0-U/a>0\), czyli
+\[
+ \xi(t)\ge\xi(0)+(r_0-U/a)t\longrightarrow+\infty .
+\]
+Wartość zadana jest niedostępna przy ograniczeniu wejścia,
+a całkujący stan rośnie pomimo ograniczenia wyjścia
+regulatora. Jest to mechanizm narastania stanu
+całkującego (ang. \emph{integrator windup}).
+\end{przyklad}
+
+Jednym ze sposobów modyfikacji regulatora w tym
+przypadku jest wprowadzenie sprzężenia zapobiegającego
+narastaniu stanu całkującego, np. równania
+\(\dot\xi=e+\kappa(u-v)\) z \(\kappa>0\) i
+\(u=\operatorname{sat}_U(v)\).
+Jeśli ograniczenie nie działa, dodatkowy składnik
+jest zerowy; gdy \(v>U\), ma znak ujemny.
+To wyjaśnia kierunek korekty, nie stanowi jednak
+ogólnego dowodu stabilności zmodyfikowanego nieliniowego
+układu. Tematy sterowania z ograniczeniami i stabilności
+nieliniowej rozpatrzymy oddzielnie.
+
+\section{Podsumowanie}
+\label{sec:ts13-summary}
+
+Linie pierwiastkowe opisują geometrię pierwiastków
+w zależności od wzmocnienia. Warunek argumentu określa
+punkty zbioru, a warunek modułu rekonstruuje parametr.
+Asymptoty i warunki wielokrotności uzupełniają ten opis,
+podczas gdy oś urojona wyznacza możliwe granice stabilności.
+Regulatory PID wymagają odróżnienia idealnego
+różniczkowania od właściwej realizacji oraz rozliczenia
+wszystkich stanów zamkniętej pętli. Człon całkujący
+zapewnia zanik stałego uchybu przy założeniu stabilności
+wewnętrznej; nie gwarantuje jej, zwłaszcza gdy występują
+ograniczenia sygnału.
