@@ -31,3 +31,9 @@ Data 24 XII 2026. Pełny zakres rozdziału. Rozszerzenie istniejącego rozdział
 - Całki: brak w całym rozdziale. Sprawdzono konwencje składania dróg, orientacje i typy krawędzi; prawą i lewą translację; element grupy versus jego klasę boczną. Context scan: zero.
 - Odbiór lokalny: Reader 55 dokumentów, 1317 etykiet, 1083/1083 odsyłaczy rozwiązanych; strict zero błędów blokujących, 55/55 źródeł. CI oczekuje po commicie. 
 - Skład pełnego GW: 628 stron, 4285214 B, dwa końcowe przebiegi bez ostrzeżeń i błędów. Oględziny wszystkich stron fizycznych 426–438 (GW17 i początek kolejnego rozdziału): czytelne wzory, rysunki, odsyłacze i składy wyświetlane.
+
+## Odbiór formalny
+Źródłowy commit ITER6 0fb86b3b028e3c5d0a51b42e9a61cf50748d59db, blob 2b1c7b21ab621c136cfaa8591ef5563a8b02b6f5; 8 ścieżek zdalnie zweryfikowanych.
+- Dedykowane CI GW17 51677513135, job 159744597600: modele i strict PASS; 8007 przypadków testowych.
+- Canonical 51677513191, job 159744598270: indeks, provenance i bramka nowych odsyłaczy PASS. Notacja 51677513147, język 51677513124, zakres 51677513122, routery 2/3 51677513475 i 3/3 51677513415 PASS. Routery w tej delcie sklasyfikowały zmianę jako rozbudowę rozdziału, bez ponawiania niezwiązanych pełnych składów CI.
+- Pełny lokalny PDF 628 stron i sprawdzone strony zmienionego rozdziału. Dawne dowody niepełne zastąpiono pełnym dowodem fundamentalnego twierdzenia Bassa–Serre'a. Stan verified, accepted, E3; O nieoceniane.
