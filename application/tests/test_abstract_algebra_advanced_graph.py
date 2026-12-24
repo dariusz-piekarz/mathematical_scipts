@@ -18,12 +18,13 @@ class AdvancedAlgebraGraphTest(unittest.TestCase):
         if not canonical.is_dir():
             self.skipTest("canonical repository chapters not available")
         expected = (
-            ("AA-38", "ALG-04", "tw:noether-norm"),
-            ("AA-39", "ALG-04", "tw:dim-trdeg"),
-            ("AA-40", "ALG-03", "tw:normalize-cusp"),
+            ("ALG-04", "AP-08", "tw:noether-norm"),
+            ("ALG-04", "AP-09", "tw:dim-trdeg"),
+            ("AP-09", "ALG-03", "tw:normalize-cusp"),
             ("AA-52", "LA-31", "prz:lin31-spin3"),
             ("LA-31", "AA-52", "aa:st:binary-quaternions"),
         )
+        expected_counts = {("ALG-04", "AP-09", "tw:dim-trdeg"): 2}
         # These two sources now use the current qualified chapter IDs.
         # Preserve historical owner lookup for the reused AA/LA identifiers.
         current_literals = {
@@ -63,8 +64,9 @@ class AdvancedAlgebraGraphTest(unittest.TestCase):
                             "AND command='atlasref' AND target_label=?",
                             (source, literal),
                         ).fetchall()
-                        self.assertEqual(len(rows), 1)
+                        self.assertEqual(len(rows), expected_counts.get((original_source, original_target, label), 1))
                         status, owner, entity = rows[0]
+                        self.assertTrue(all(row == rows[0] for row in rows))
                         self.assertEqual(status, reference_status(literal, target))
                         self.assertEqual(owner, target)
                         self.assertIsNotNone(entity)
