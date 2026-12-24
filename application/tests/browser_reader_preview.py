@@ -774,7 +774,9 @@ with sync_playwright() as pw:
     for orientation in (0,1,0):
         sign = 1-2*orientation
         frame.locator('select, input[type=range]').evaluate("""(el,v)=>{el.value=String(v);el.dispatchEvent(new Event(el.tagName==='SELECT'?'change':'input',{bubbles:true}));}""",orientation)
-        frame.locator('#plot .gtitle').filter(has_text=f'całka = {sign*2*math.pi:.5f}').wait_for(timeout=15000)
+        wait_for_plot(host)
+        assert f'całka = {sign*2*math.pi:.5f}' in plot.evaluate("el => el.layout.title.text")
+        frame.locator('#plot .gtitle').wait_for(timeout=15000)
         check = plot.evaluate("""(el,sign)=>{
             const d=el.data[2],p=el.data[3];let error=0;
             for(let k=0;k<d.x.length;k+=7){
@@ -800,7 +802,9 @@ with sync_playwright() as pw:
         a=math.radians(angle)
         expected=sign*(math.cos(a)-math.sin(a))
         if abs(expected)<1e-12: expected=0
-        frame.locator('#plot .gtitle').filter(has_text=f'Strumień = {expected:.5f}').wait_for(timeout=15000)
+        wait_for_plot(host)
+        assert f'Strumień = {expected:.5f}' in plot.evaluate("el => el.layout.title.text")
+        frame.locator('#plot .gtitle').wait_for(timeout=15000)
         check=plot.evaluate("""(el,params)=>{
             const [angle,sign]=params,a=angle*Math.PI/180,d=el.data[0],n=el.data[2];let error=0;
             for(let i=0;i<d.z.length;i++)for(let j=0;j<d.z[i].length;j++){
