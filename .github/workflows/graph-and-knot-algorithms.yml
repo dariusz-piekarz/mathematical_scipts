@@ -128,20 +128,21 @@ jobs:
           root = Path('books/pl')
           source = (root / 'graph_and_knot_theory.tex').read_text(encoding='utf-8')
           matches = re.findall(r'\\input\{../../chapters/pl/graph_and_knot_theory/[^}]+\}', source)
-          assert len(matches) == 42
+          import json
+          listed = next(b["chapters"] for b in json.loads(
+              Path("catalog/books.json").read_text(encoding="utf-8"))["books"]
+              if b["id"] == "graph_and_knot_theory")
+          assert [item[len('\\input{../../'):-1] for item in matches] == listed
+          ids = [Path(path).name.split("-", 1)[0] for path in listed]
+          assert len(ids) == len(set(ids))
           marker = matches[0]
           preamble = source.split(marker, 1)[0]
-          # Include historical chapter 06 after the algorithmic block:
-          # chapter 05 now explicitly refers forward to its incidence algebra.
-          chosen = matches[:14]
-          assert '06-macierze-incydencji-cykle-i-przekroje' in chosen[-1]
-          assert '37-algorytmiczne-przeszukiwanie-grafow-bfs-dfs' in chosen[-8]
-          assert '38-najkrotsze-drogi-wazone-i-algorytmy-wyszukiwania-tras' in chosen[-7]
-          assert '39-minimalne-drzewa-rozpinajace-prim-kruskal-dsu' in chosen[-6]
-          assert '40-algorytmy-przeplywowe-ford-fulkerson-edmonds-karp-dinic' in chosen[-5]
-          assert '41-twierdzenia-mantela-turana-i-ramseya' in chosen[-4]
-          assert '42-grafy-losowe-i-metoda-probabilistyczna' in chosen[-3]
-          assert '43-ekspandery-widmo-laplasjanu-i-spacery-losowe' in chosen[-2]
+          # Include the chapter on incidence algebra (GW-06) after the
+          # algorithmic block, irrespective of interleaved new chapter IDs.
+          required_ids = ['37', '38', '39', '40', '41', '42', '43', '06']
+          positions = [ids.index(chapter_id) for chapter_id in required_ids]
+          assert positions == sorted(positions)
+          chosen = matches[:positions[-1] + 1]
           # Extend the prefix, preserving actual chapter numbering, until
           # all real label dependencies are included. Never silence warnings.
           import runpy

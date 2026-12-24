@@ -1,0 +1,1030 @@
+\chapter{Grafy skierowane, kondensacja i turnieje}
+\label{ch:gw-directed-structures}
+
+W rozdziale \ref{ch:tg-euler} wprowadziliśmy
+multigrafy skierowane, skierowane spacery i pojęcia
+słabej oraz silnej spójności. Teraz rozłożymy dowolny
+multigraf skierowany na części silnie spójne,
+a następnie zbadamy acykliczne grafy skierowane
+i szczególną klasę orientacji grafów pełnych.
+Strukturalne wyniki o acykliczności i kondensacji
+będą podstawą późniejszych algorytmów grafowych.
+
+\section{Osiągalność i silnie spójne składowe}
+\label{sec:gw-scc}
+
+Niech $D=(V,A,\partial_-,\partial_+)$ będzie skończonym
+multigrafem skierowanym, zgodnie z konwencją
+rozdziału \ref{ch:tg-euler}. Dopuszczamy pętle,
+łuki równoległe i pusty zbiór wierzchołków.
+Jeżeli ograniczamy się do grafu bez pętli
+i łuków równoległych tego samego kierunku,
+zapisujemy go jako $(V,A)$ z
+$A\subseteq\{(u,v)\in V\times V:u\ne v\}$.
+Dopuszczamy w nim dwa przeciwne łuki między
+różnymi wierzchołkami. Taki graf będziemy nazywać
+grafem skierowanym prostym.
+
+\begin{definicja}[Osiągalność i silnie spójna składowa]
+\label{def:gw-scc}
+Dla $u,v\in V$ piszemy $u\rightsquigarrow v$,
+gdy istnieje skierowany spacer od $u$ do $v$
+(w szczególności $u\rightsquigarrow u$ przez
+spacer długości zero). Definiujemy relację
+$u\sim v$, jeżeli zarazem $u\rightsquigarrow v$
+i $v\rightsquigarrow u$. Klasę tej relacji równoważności
+nazywamy \emph{silnie spójną składową} grafu $D$.
+Przez składową rozumiemy także podgraf indukowany
+przez odpowiadającą jej klasę, gdy mowa o łukach.
+\end{definicja}
+
+\begin{stwierdzenie}[Rozkład na silnie spójne składowe]
+\label{prop:gw-scc-partition}
+Relacja $\sim$ jest relacją równoważności na $V$.
+Każdy podgraf indukowany przez klasę tej relacji
+jest silnie spójny i maksymalny pod względem inkluzji
+zbiorów wierzchołków wśród silnie spójnych podgrafów
+indukowanych. Każdy silnie spójny podgraf indukowany
+zawiera się w dokładnie jednej takiej składowej.
+\end{stwierdzenie}
+\begin{proof}
+Zwrotność relacji wynika ze spaceru długości zero,
+symetria z definicji, a przechodniość ze składania
+skierowanych spacerów: jeżeli $u\sim v$ i $v\sim w$,
+to $u\rightsquigarrow v\rightsquigarrow w$
+oraz $w\rightsquigarrow v\rightsquigarrow u$,
+więc $u\sim w$.
+
+Niech $C$ będzie klasą relacji oraz $u,v\in C$.
+Istnieje skierowany spacer z $u$ do $v$.
+Każdy wierzchołek $z$ na tym spacerze spełnia
+$u\rightsquigarrow z\rightsquigarrow v
+\rightsquigarrow u$, skąd $z\sim u$.
+Cały spacer znajduje się więc w indukowanym
+podgrafie $D[C]$. Analogicznie istnieje spacer
+z $v$ do $u$ w $D[C]$. Skracanie spacerów
+do dróg prostych zachowuje ich wierzchołki,
+zatem $D[C]$ jest silnie spójny.
+
+Jeżeli $D[S]$ jest silnie spójny dla $S\subseteq V$,
+to $S\ne\varnothing$ i dla każdych $u,v\in S$
+drogi w $D[S]$ są też drogami w $D$. Wszystkie
+elementy $S$ są zatem w jednej klasie, jedynej
+z powodu rozłączności klas równoważności.
+W szczególności żadnego $D[C]$ nie można powiększyć
+do większego silnie spójnego podgrafu indukowanego.
+Jeśli $V=\varnothing$, relacja równoważności
+ma zero klas, a stwierdzenia o składowych
+pozostają prawdziwe.
+\end{proof}
+
+\begin{przyklad}[Składowe słabe i silne]
+Niech $V=\{a,b,c,d,e\}$, a łuki to
+$a\to b$, $b\to a$, $b\to c$,
+$c\to d$, $d\to c$ i $d\to e$.
+Graf jest słabo spójny, lecz ma trzy
+silnie spójne składowe: $\{a,b\}$, $\{c,d\}$,
+$\{e\}$. Żadna droga z $e$ do pozostałych
+wierzchołków nie istnieje, a z $c,d$ nie można
+wrócić do $a,b$. Jednoelementowa składowa
+$\{e\}$ nie musi zawierać pętli.
+\end{przyklad}
+
+\subsection{Graf kondensacji}
+\label{sec:gw-condensation}
+
+\begin{definicja}[Graf kondensacji]
+\label{def:gw-condensation}
+Niech $\mathcal{C}=V/{\sim}$ będzie zbiorem
+silnie spójnych składowych multigrafu skierowanego $D$.
+\emph{Graf kondensacji} $\mathcal{K}(D)$ to prosty
+graf skierowany o zbiorze wierzchołków $\mathcal{C}$,
+w którym dla różnych $C,C'\in\mathcal{C}$
+występuje łuk $C\to C'$ wtedy i tylko wtedy,
+gdy w $D$ istnieje łuk $a$ spełniający
+$\partial_-(a)\in C$, $\partial_+(a)\in C'$.
+Łuki wewnątrz jednej składowej pomijamy,
+a równoległe łuki między dwiema składowymi
+zastępujemy jednym łukiem.
+\end{definicja}
+
+\begin{lemat}[Osiągalność składowych]
+\label{lem:gw-condensation-reach}
+Dla $C,C'\in\mathcal{C}$ następujące
+warunki są równoważne:
+\begin{enumerate}
+\item istnieje skierowany spacer od $C$ do $C'$
+w grafie kondensacji;
+\item istnieją $u\in C$ i $v\in C'$ takie, że
+$u\rightsquigarrow v$ w $D$;
+\item dla wszystkich $u\in C$ i $v\in C'$ zachodzi
+$u\rightsquigarrow v$ w $D$.
+\end{enumerate}
+\end{lemat}
+\begin{proof}
+Jeżeli $C=C'$, wszystkie warunki zachodzą
+na mocy silnej spójności składowej i spaceru
+długości zero w grafie kondensacji.
+Rozważmy dowolny spacer $C=C_0,C_1,\ldots,C_k=C'$
+w grafie kondensacji dla $k\geq1$.
+Dla każdego jego łuku $C_i\to C_{i+1}$
+wybieramy odpowiadający mu łuk w $D$ od
+$u_i\in C_i$ do $v_{i+1}\in C_{i+1}$.
+Dla dowolnych $u\in C$, $v\in C'$ możemy w $D$
+połączyć $u$ z $u_0$ wewnątrz $C_0$,
+a w każdej pośredniej składowej $C_i$ połączyć
+$v_i$ z $u_i$ wewnątrz tej składowej, oraz
+$v_k$ z $v$ w $C_k$. Po złożeniu tych spacerów
+z wybranymi łukami powstaje skierowany spacer
+od $u$ do $v$. Zatem (i) implikuje (iii).
+Wynikanie (iii) $\Rightarrow$ (ii) jest oczywiste,
+gdyż składowe są niepuste.
+
+Jeżeli (ii) zachodzi, przypisujemy każdemu
+wierzchołkowi spaceru w $D$ jego klasę równoważności.
+Kolejne wierzchołki spaceru w różnych klasach
+wyznaczają łuk w grafie kondensacji. Usuwając
+kolejne powtórzenia tej samej klasy, otrzymujemy
+spacer w grafie kondensacji łączący $C$ i $C'$.
+Daje to (i).
+\end{proof}
+
+\begin{definicja}[Cykl skierowany i acykliczność]
+\label{def:gw-dag}
+Cykl skierowany jest niepustym skierowanym
+zamkniętym szlakiem, którego wierzchołki
+poza powtórzeniem początku na końcu
+są parami różne. Pętla jest cyklem długości
+jeden, a para przeciwnie skierowanych łuków
+tworzy cykl długości dwa.
+Graf skierowany nazywamy acyklicznym
+(ang. directed acyclic graph, DAG), jeżeli
+nie zawiera cyklu skierowanego.
+\end{definicja}
+
+Każdy niepusty zamknięty spacer skierowany zawiera
+cykl skierowany: bierzemy najkrótszy jego niepusty
+zamknięty fragment. Gdyby miał powtórzony wierzchołek
+inny niż powrót do początku, między dwoma
+powtórzeniami znalazłby się krótszy niepusty
+zamknięty fragment. Wszystkie jego łuki są różne,
+gdyż ich początki (poza końcowym powtórzeniem)
+są różne. Jest więc cyklem w przyjętym sensie.
+
+\begin{twierdzenie}[Acykliczność grafu kondensacji]
+\label{thm:gw-condensation-dag}
+Graf $\mathcal{K}(D)$ jest acykliczny.
+\end{twierdzenie}
+\begin{proof}
+Gdyby w grafie kondensacji istniał cykl skierowany
+$C_0\to C_1\to\cdots\to C_{k-1}\to C_0$,
+to $k\geq2$, gdyż kondensacja nie ma pętli,
+a składowe $C_0,C_1$ byłyby różne.
+Z tego cyklu istnieją skierowane spacery
+z $C_0$ do $C_1$ i z $C_1$ do $C_0$.
+Lemat \ref{lem:gw-condensation-reach} daje
+wtedy $u\rightsquigarrow v$ i $v\rightsquigarrow u$
+dla dowolnych $u\in C_0$, $v\in C_1$.
+Stąd $u\sim v$, co przeczy różności składowych.
+\end{proof}
+
+\begin{center}
+\begin{tikzpicture}[font=\small,>=Stealth]
+\node[circle,draw] (a) at (-2,0) {$a$};
+\node[circle,draw] (b) at (-.9,0) {$b$};
+\node[circle,draw] (c) at (.6,0) {$c$};
+\node[circle,draw] (d) at (1.7,0) {$d$};
+\node[circle,draw] (e) at (3.2,0) {$e$};
+\draw[->,teal!80!black] (a) to[bend left=22] (b);
+\draw[->,teal!80!black] (b) to[bend left=22] (a);
+\draw[->,teal!80!black] (c) to[bend left=22] (d);
+\draw[->,teal!80!black] (d) to[bend left=22] (c);
+\draw[->,thick] (b)--(c) (d)--(e);
+\draw[dashed,teal!80!black] (-1.45,0) ellipse (1.05 and .65);
+\draw[dashed,teal!80!black] (1.15,0) ellipse (1.05 and .65);
+\draw[dashed,teal!80!black] (3.2,0) ellipse (.55 and .65);
+\draw[->,thick] (.6,-.9)--(.6,-1.6);
+\node[draw,rounded corners] (C1) at (-1.45,-2.1) {$\{a,b\}$};
+\node[draw,rounded corners] (C2) at (.6,-2.1) {$\{c,d\}$};
+\node[draw,rounded corners] (C3) at (2.65,-2.1) {$\{e\}$};
+\draw[->,thick] (C1)--(C2) (C2)--(C3);
+\end{tikzpicture}
+
+{\footnotesize Kondensacja multigrafu skierowanego:
+silnie spójne składowe stają się jego wierzchołkami.}
+\end{center}
+
+\begin{wniosek}[Słaba spójność kondensacji]
+\label{cor:gw-condensation-weak}
+Graf $D$ jest słabo spójny wtedy i tylko wtedy,
+gdy $\mathcal{K}(D)$ jest słabo spójny.
+\end{wniosek}
+\begin{proof}
+Dla grafu zerowego obie strony są fałszywe
+na podstawie konwencji spójności.
+W przeciwnym razie, jeśli $D$ jest słabo spójny,
+dowolny nieskierowany spacer między wierzchołkami
+z dwóch składowych daje spacer w nieskierowanym
+grafie kondensacji, po usunięciu kolejnych
+powtórzeń składowych.
+Odwrotnie, nieskierowana droga w kondensacji
+odpowiada ciągowi łuków między kolejnymi
+składowymi $D$ (niekoniecznie skierowanych
+wzdłuż drogi). Każda składowa jest silnie,
+a więc słabo spójna. Możemy połączyć
+w jej wnętrzu końce odpowiadających łuków,
+zapominając o kierunkach, i uzyskać spacer
+nieskierowany w $D$ między dowolnymi wybranymi
+wierzchołkami składowych początkowej i końcowej.
+Graf $D$ daje więc spójny nieskierowany multigraf.
+\end{proof}
+
+\begin{stwierdzenie}[Porządek częściowy składowych]
+\label{prop:gw-scc-poset}
+Relacja $C\preceq C'$ oznaczająca osiągalność
+$C'$ z $C$ w grafie kondensacji jest porządkiem
+częściowym na zbiorze $\mathcal{C}$.
+\end{stwierdzenie}
+\begin{proof}
+Zwrotność i przechodniość wynikają odpowiednio
+ze spaceru długości zero i składania spacerów.
+Gdy $C\preceq C'$ i $C'\preceq C$, lemat
+\ref{lem:gw-condensation-reach} daje wzajemną
+osiągalność wierzchołków $u\in C$ i $v\in C'$,
+więc należą do jednej klasy $C=C'$. Relacja
+jest zatem antysymetryczna.
+\end{proof}
+
+\begin{uwaga}[Kondensacja a iloraz]
+Kondensacja nie jest dowolnym ilorazem przez
+partycję wierzchołków. Na przykład skierowana
+droga $a\to b\to c$ jest acykliczna, ale
+po utożsamieniu $a$ i $c$ powstają dwa
+przeciwne łuki między klasami $\{a,c\}$ i
+$\{b\}$. Acykliczność kondensacji wynika
+z konkretnej relacji wzajemnej osiągalności.
+\end{uwaga}
+
+\section{Acykliczne grafy skierowane i porządek topologiczny}
+\label{sec:gw-dag-order}
+
+\begin{definicja}[Źródło, ujście i porządek topologiczny]
+\label{def:gw-topological-order}
+W multigrafie skierowanym $D$ nazywamy wierzchołek
+źródłem, jeżeli $d^-(v)=0$, a ujściem,
+jeżeli $d^+(v)=0$. Wierzchołek izolowany
+jest zarówno źródłem, jak i ujściem.
+Dla $n=|V|$ \emph{porządkiem topologicznym}
+nazywamy listę $(v_1,\ldots,v_n)$ wszystkich
+wierzchołków bez powtórzeń, taką że dla każdego
+łuku $a$ od $v_i$ do $v_j$ zachodzi $i<j$.
+Graf zerowy ma jeden porządek topologiczny:
+listę pustą.
+\end{definicja}
+
+\begin{lemat}[Źródła i ujścia w acyklicznym grafie]
+\label{lem:gw-dag-source-sink}
+Każdy skończony acykliczny graf skierowany
+o niepustym zbiorze wierzchołków ma co najmniej jedno źródło
+i co najmniej jedno ujście.
+\end{lemat}
+\begin{proof}
+Przeciwne założenie o braku źródła oznacza,
+że dla każdego wierzchołka istnieje dochodzący
+do niego łuk. Wybieramy $v_0\in V$, potem
+$v_1\in V$ oraz łuk $v_1\to v_0$;
+następnie $v_2\to v_1$ i tak dalej.
+Ponieważ $V$ jest skończony, dla pewnych
+$i<j$ zachodzi $v_i=v_j$. Wtedy fragment
+$v_j\to v_{j-1}\to\cdots\to v_i=v_j$
+jest niepustym zamkniętym spacerem skierowanym,
+który zawiera cykl skierowany, sprzecznie
+z założeniem. Istnieje więc źródło.
+Analogicznie, odwracając kierunki wszystkich
+łuków, otrzymujemy istnienie ujścia.
+\end{proof}
+
+\begin{twierdzenie}[Charakteryzacja przez porządek topologiczny]
+\label{thm:gw-dag-topological-order}
+Skończony multigraf skierowany jest acykliczny
+wtedy i tylko wtedy, gdy ma porządek topologiczny.
+\end{twierdzenie}
+\begin{proof}
+Jeżeli lista topologiczna istnieje, wzdłuż
+każdego łuku indeks wierzchołka rośnie ściśle.
+Nie może więc istnieć niepusty skierowany
+zamknięty spacer, a tym bardziej cykl.
+
+Odwrotnie, dowodzimy przez indukcję względem
+$n=|V|$. Dla $n=0$ listą jest lista pusta.
+Jeżeli $n>0$, lemat \ref{lem:gw-dag-source-sink}
+zapewnia istnienie źródła $v$. Podgraf indukowany
+przez $V\setminus\{v\}$ pozostaje acykliczny,
+gdyż każdy jego cykl byłby również cyklem
+w pierwotnym grafie. Z założenia indukcyjnego
+ma porządek topologiczny. Dopisujemy $v$
+na początek tej listy. Nie ma łuków kończących
+się w $v$, wszystkie wychodzące z $v$ prowadzą
+do wierzchołków umieszczonych później,
+a wszystkie pozostałe łuki spełniają
+warunek na mocy indukcji.
+\end{proof}
+
+\begin{przyklad}[Niejednoznaczność porządku]
+Niech graf ma łuki $a\to b$, $a\to c$,
+$b\to d$, $c\to d$ i zbiór wierzchołków
+$\{a,b,c,d\}$.
+Istnieją dwa porządki topologiczne:
+$(a,b,c,d)$ oraz $(a,c,b,d)$.
+Wierzchołek $a$ jest jedynym źródłem,
+$d$ jedynym ujściem, lecz między $b$ i $c$
+nie ma skierowanej drogi w żadną stronę.
+Jedyność źródła i ujścia nie wystarcza do
+jedyności porządku topologicznego.
+\end{przyklad}
+
+\begin{stwierdzenie}[Jedyność porządku topologicznego]
+\label{prop:gw-topological-unique}
+Niech $(v_1,\ldots,v_n)$ będzie porządkiem
+topologicznym acyklicznego multigrafu.
+Porządek ten jest jedyny wtedy i tylko wtedy,
+gdy dla każdego $1\leq i<n$ istnieje łuk
+$v_i\to v_{i+1}$.
+\end{stwierdzenie}
+\begin{proof}
+Jeżeli dla pewnego $i$ nie ma takiego łuku,
+nie ma też łuku $v_{i+1}\to v_i$,
+bo przeczyłby danemu porządkowi topologicznemu.
+Zamieniamy miejscami sąsiednie wierzchołki
+$v_i,v_{i+1}$. Nie zmienia się wzajemna
+kolejność żadnej innej pary wierzchołków;
+oni zaś nie są połączeni łukiem.
+Zatem nowa lista jest innym porządkiem
+topologicznym.
+
+Jeżeli każdy taki łuk istnieje, każdy porządek
+topologiczny musi ustawić $v_i$ przed
+$v_{i+1}$ dla wszystkich $1\leq i<n$.
+Przechodniość kolejności na liście wymusza
+całą listę $(v_1,\ldots,v_n)$.
+Dla $n=0$ i $n=1$ warunek łuków jest
+pusty i jedyność także zachodzi.
+\end{proof}
+
+\begin{center}
+\begin{tikzpicture}[font=\small,>=Stealth]
+\node[circle,draw] (a) at (0,0) {$a$};
+\node[circle,draw] (b) at (1.6,.8) {$b$};
+\node[circle,draw] (c) at (1.6,-.8) {$c$};
+\node[circle,draw] (d) at (3.2,0) {$d$};
+\draw[->,thick] (a)--(b) (a)--(c) (b)--(d) (c)--(d);
+\node[align=center] at (5.0,0) {$a,b,c,d$\\lub\\$a,c,b,d$};
+\end{tikzpicture}
+
+{\footnotesize Dwa porządki topologiczne. Przestawienie
+$b,c$ nie narusza żadnego kierunku łuku.}
+\end{center}
+
+\subsection{Osiągalność w DAG i porządki częściowe}
+
+\begin{stwierdzenie}[DAG jako reprezentacja porządku częściowego]
+\label{prop:gw-dag-poset}
+Dla skończonego multigrafu skierowanego $D$ następujące
+warunki są równoważne:
+\begin{enumerate}
+\item $D$ jest acykliczny;
+\item $D$ nie ma pętli, a relacja osiągalności
+na $V$ jest antysymetryczna.
+\end{enumerate}
+W przypadku acyklicznym osiągalność jest
+porządkiem częściowym, a jego liniowe rozszerzenia
+są dokładnie porządkami topologicznymi $D$.
+\end{stwierdzenie}
+\begin{proof}
+Jeżeli $D$ jest acykliczny, nie ma pętli.
+Gdyby dla różnych $u,v$ zachodziło
+$u\rightsquigarrow v$ i $v\rightsquigarrow u$,
+złożenie spacerów dałoby niepusty spacer
+zamknięty i w konsekwencji cykl skierowany.
+Acykliczność implikuje więc antysymetrię.
+Odwrotnie, w grafie bez pętli każdy cykl
+skierowany zawiera przynajmniej dwa różne
+wierzchołki wzajemnie osiągalne; jeśli
+osiągalność jest antysymetryczna, taki cykl
+nie istnieje.
+
+Osiągalność zawsze jest zwrotna i przechodnia,
+a w DAG dodatkowo antysymetryczna, czyli
+jest porządkiem częściowym. Jeżeli lista
+jest porządkiem topologicznym, to indeksy
+rosną ściśle wzdłuż każdej niepustej drogi
+z $u$ do $v$; porządek na liście rozszerza
+osiągalność. Odwrotnie, każdy porządek liniowy
+rozszerzający osiągalność ustawia początek
+każdego łuku przed jego końcem, gdyż
+w DAG nie ma pętli. Jego lista jest więc
+porządkiem topologicznym.
+\end{proof}
+
+\begin{uwaga}[Pętla a antysymetria]
+Nie wolno opuścić warunku braku pętli w punkcie (ii).
+Graf z jednym wierzchołkiem $v$ i pętlą $v\to v$
+ma antysymetryczną relację osiągalności, lecz
+nie jest acykliczny.
+\end{uwaga}
+
+\begin{definicja}[Pokrycie w porządku częściowym]
+\label{def:gw-poset-cover-edge}
+Niech $(P,\leq)$ będzie skończonym zbiorem
+częściowo uporządkowanym, a $u<v$ oznacza
+$u\leq v$ oraz $u\ne v$. Mówimy, że $v$
+pokrywa $u$, gdy $u<v$ oraz nie istnieje
+$w\in P$ takie, że $u<w<v$.
+Graf pokryć jest prostym grafem skierowanym
+o zbiorze wierzchołków $P$, z łukami
+$u\to v$ dokładnie dla par pokryć.
+\end{definicja}
+
+\begin{twierdzenie}[Domknięcie i redukcja przechodnia DAG]
+\label{thm:gw-dag-transitive-reduction}
+Niech $D$ będzie prostym acyklicznym grafem
+skierowanym na zbiorze $V$. Niech $\leq$ będzie
+jego porządkiem osiągalności, a $H$ grafem
+pokryć tego porządku.
+\begin{enumerate}
+\item $H$ jest podgrafem $D$ o zbiorze
+wierzchołków $V$ i tej samej osiągalności.
+\item Każdy podgraf $D'$ grafu $D$ o zbiorze
+wierzchołków $V$ i tej samej osiągalności
+zawiera wszystkie łuki $H$.
+\end{enumerate}
+Zatem $H$ jest jedynym najmniejszym
+(pod względem inkluzji zbiorów łuków) takim
+podgrafem; nazywa się redukcją przechodnią $D$.
+Prosty skierowany graf o łukach
+$u\to v$ dokładnie wtedy, gdy $u<v$,
+nazywa się domknięciem przechodnim $D$
+bez pętli.
+\end{twierdzenie}
+\begin{proof}
+Niech $v$ pokrywa $u$.
+W $D$ istnieje droga skierowana z $u$ do $v$.
+Gdyby miała długość co najmniej dwa,
+dowolny wewnętrzny wierzchołek $w$ tej drogi
+dawałby $u<w<v$, sprzecznie z pokryciem.
+Istnieje więc łuk $u\to v$ w $D$.
+Wszystkie łuki $H$ są łukami $D$.
+
+Pokażemy, że każdy $u<v$ można połączyć
+ciągiem pokryć. Dowodzimy indukcyjnie
+względem liczby elementów zbioru
+$\{w\in V:u<w<v\}$. Jeśli zbiór
+jest pusty, $v$ pokrywa $u$. W przeciwnym
+razie wybieramy element $w$ tego zbioru.
+Przedziały ściśle między $u,w$ oraz $w,v$
+mają mniejszą liczbę elementów, bo zawierają
+się w pierwotnym przedziale i nie zawierają
+$w$. Z założenia indukcyjnego łączymy
+$u$ z $w$ oraz $w$ z $v$ ciągami pokryć.
+Ich złożenie daje drogę w $H$.
+Wynika stąd zgodność osiągalności $D$ i $H$.
+
+Jeśli $D'$ ma tę samą osiągalność i $v$
+pokrywa $u$, to istnieje droga z $u$ do $v$
+w $D'$, a argument o braku wierzchołków
+wewnętrznych znów wymusza istnienie łuku
+$u\to v$ w $D'$. Zatem każdy łuk $H$ należy
+do $D'$, co daje najmniejszość i jedyność.
+Prostota jest potrzebna do jednoznacznego
+wskazania łuku o danej parze końców;
+dla równoległych łuków można wybrać
+jeden z nich.
+\end{proof}
+
+\begin{przyklad}[Redukcja przechodnia]
+Dla grafu o łukach $a\to b$, $b\to c$,
+$c\to d$, $a\to c$, $a\to d$, $b\to d$
+porządek osiągalności to $a<b<c<d$.
+Trzy ostatnie łuki są zbędne dla osiągalności.
+Graf pokryć ma wyłącznie łuki
+$a\to b\to c\to d$.
+Usunięcie któregokolwiek z nich zmieniłoby
+osiągalność.
+\end{przyklad}
+
+\begin{uwaga}
+Pojęcia porządku topologicznego i grafu kondensacji
+nie zależą od konkretnej metody ich obliczania.
+Algorytmy wyznaczające porządek i składowe na
+podstawie reprezentacji grafu omówimy przy
+przeszukiwaniu grafów. Tutaj potrzebny jest
+ich strukturalny sens.
+\end{uwaga}
+
+\section{Turnieje: orientacje grafów pełnych}
+\label{sec:gw-tournaments}
+
+\begin{definicja}[Turniej]
+\label{def:gw-tournament}
+Turniej na skończonym zbiorze wierzchołków $V$
+jest prostym grafem skierowanym $(V,A)$,
+w którym dla każdych dwóch różnych wierzchołków
+$u,v\in V$ istnieje dokładnie jeden z łuków
+$u\to v$ albo $v\to u$. Innymi słowy, jest
+orientacją grafu pełnego na $V$.
+\end{definicja}
+
+Można interpretować wierzchołki jako zawodników,
+a łuk $u\to v$ jako zwycięstwo $u$ nad $v$.
+Brak remisów oznacza dokładnie jedną orientację
+każdej pary. Nie zakładamy, że zwycięstwa są
+przechodnie: może zachodzić jednocześnie
+$a\to b$, $b\to c$ i $c\to a$.
+
+\begin{stwierdzenie}[Stopnie i liczba łuków turnieju]
+\label{prop:gw-tournament-scores-sum}
+Jeżeli turniej ma $n\geq1$ wierzchołków, to
+\[
+|A|=\binom n2,\qquad d^+(v)+d^-(v)=n-1
+\quad(v\in V),\qquad
+\sum_{v\in V}d^+(v)=\binom n2.
+\]
+\end{stwierdzenie}
+\begin{proof}
+Każda nieuporządkowana para różnych wierzchołków
+wyznacza jeden łuk, co daje $\binom n2$ łuków.
+Wierzchołek $v$ jest połączony z każdym spośród
+pozostałych $n-1$ wierzchołków w dokładnie
+jednym kierunku, więc równanie stopni zachodzi.
+Każdy łuk ma dokładnie jeden początek;
+sumując stopnie wyjściowe, liczymy każdy łuk
+dokładnie raz.
+\end{proof}
+
+\begin{twierdzenie}[Charakteryzacja turnieju przechodniego]
+\label{thm:gw-tournament-transitive}
+Dla skończonego turnieju $T$ następujące
+warunki są równoważne:
+\begin{enumerate}
+\item relacja $u\to v$ jest przechodnia,
+to znaczy $u\to v$ i $v\to w$ implikują $u\to w$;
+\item $T$ nie zawiera skierowanego cyklu długości trzy;
+\item $T$ jest acykliczny;
+\item można uporządkować wszystkie wierzchołki
+w liście $(v_1,\ldots,v_n)$ tak, że
+$v_i\to v_j$ dla $i<j$.
+\end{enumerate}
+Taki porządek jest jedyny.
+\end{twierdzenie}
+\begin{proof}
+Jeżeli relacja jest przechodnia i istnieją łuki
+$a\to b$, $b\to c$ i $c\to a$, przechodniość
+daje także $a\to c$, wbrew definicji turnieju.
+Zatem (i) implikuje (ii).
+Załóżmy (ii) i rozważmy $u\to v$, $v\to w$.
+Wierzchołki są parami różne: $u\ne v$, $v\ne w$
+oraz $u\ne w$, ponieważ turniej nie dopuszcza
+par przeciwnych łuków. Jeżeli nie ma $u\to w$,
+to musi istnieć $w\to u$, tworząc zakazany
+cykl długości trzy. Zatem (i) zachodzi.
+
+Relacja przechodnia nie zawiera cyklu: z łuków
+$v_0\to\cdots\to v_{k-1}\to v_0$ dla
+$k\geq3$ przez indukcję po liczbie łuków
+wynika łuk $v_0\to v_{k-1}$, przeciwny do
+$v_{k-1}\to v_0$. Turniej nie ma pętli
+ani cykli długości dwa, więc (i) implikuje
+(iii). Wynikanie (iii) $\Rightarrow$ (ii)
+jest natychmiastowe.
+
+Z twierdzenia \ref{thm:gw-dag-topological-order}
+dla (iii) dostajemy porządek topologiczny.
+Ponieważ każda para wierzchołków jest połączona
+łukiem, kierunek łuku między $v_i$ i $v_j$
+dla $i<j$ musi być $v_i\to v_j$.
+Otrzymujemy (iv). Lista z (iv) wymusza
+przechodniość relacji. Jeżeli istnieje inna
+taka lista, musiałaby odwrócić kolejność
+co najmniej jednej pary, co byłoby sprzeczne
+z jej jedynym kierunkiem łuku; zatem lista
+jest jedyna.
+\end{proof}
+
+\begin{przyklad}[Ranking bez cykli i ranking cykliczny]
+W turnieju na $\{a,b,c\}$ z łukami $a\to b$,
+$a\to c$, $b\to c$ otrzymujemy jedyny
+porządek $a,b,c$ i stopnie wyjściowe $2,1,0$.
+W turnieju z łukami $a\to b$, $b\to c$,
+$c\to a$ wszystkie trzy stopnie wyjściowe
+są równe jeden, a porządek topologiczny
+nie istnieje.
+\end{przyklad}
+
+\subsection{Silnie spójne składowe turnieju}
+
+\begin{twierdzenie}[Liniowa struktura kondensacji turnieju]
+\label{thm:gw-tournament-condensation}
+Kondensacja skończonego turnieju jest turniejem
+przechodnim. Jego silnie spójne składowe
+można więc jednoznacznie uporządkować w liście
+$(C_1,\ldots,C_k)$ tak, że dla każdych $i<j$
+wszystkie łuki między wierzchołkami $C_i$
+i $C_j$ są skierowane od $C_i$ do $C_j$.
+\end{twierdzenie}
+\begin{proof}
+Między każdą parą różnych składowych
+$C,C'$ istnieje co najmniej jeden łuk
+w jakimś kierunku, bo każda para różnych
+wierzchołków turnieju jest połączona.
+Nie mogą istnieć łuki skierowane w obu
+kierunkach między składowymi: wówczas
+kondensacja miałaby cykl długości dwa,
+wbrew twierdzeniu \ref{thm:gw-condensation-dag}.
+Wszystkie łuki między dwoma składowymi
+mają zatem ten sam kierunek, a kondensacja
+jest turniejem. Jest ona acykliczna,
+więc twierdzenie \ref{thm:gw-tournament-transitive}
+daje jedyny porządek i kierunek między
+wszystkimi parami składowych.
+\end{proof}
+
+\begin{przyklad}[Ranking grup cyklicznych]
+Niech $C_1=\{a,b,c\}$ tworzy cykl
+$a\to b\to c\to a$, niech $C_2=\{d\}$,
+a $C_3=\{e,f,g\}$ tworzy cykl
+$e\to f\to g\to e$.
+Wszystkie łuki między grupami kierujemy od
+grupy o mniejszym indeksie do tej o większym.
+Powstaje turniej o trzech silnie spójnych
+składowych. Nie ma liniowego rankingu
+wszystkich zawodników zgodnego ze wszystkimi
+wynikami, lecz istnieje jedyny ranking
+składowych: $C_1,C_2,C_3$.
+\end{przyklad}
+
+\section{Ścieżki i cykle Hamiltona w turniejach}
+\label{sec:gw-tournament-hamilton}
+
+Skierowaną drogę Hamiltona w grafie
+skierowanym z $n\geq1$ wierzchołkami
+rozumiemy jako skierowaną drogę prostą
+$(v_1,\ldots,v_n)$ przez wszystkie wierzchołki.
+Dla $n=1$ droga ma długość zero.
+Skierowany cykl Hamiltona to cykl skierowany
+zawierający wszystkie wierzchołki grafu.
+W przypadku turnieju może on istnieć jedynie
+dla $n\geq3$, gdyż turniej nie ma pętli
+ani dwóch przeciwnych łuków.
+
+\begin{twierdzenie}[Twierdzenie Rédeia o drodze Hamiltona]
+\label{thm:gw-tournament-hamilton-path}
+Każdy skończony turniej o niepustym zbiorze
+wierzchołków ma skierowaną
+drogę Hamiltona.
+\end{twierdzenie}
+\begin{proof}
+Dowód prowadzimy indukcyjnie względem liczby
+wierzchołków $n$. Dla $n=1$ jedyny wierzchołek
+daje drogę długości zero.
+Niech $n\geq2$, wybierzmy wierzchołek $x$
+i usuńmy go. Pozostały podgraf indukowany
+jest turniejem, więc posiada drogę Hamiltona
+$(v_1,\ldots,v_{n-1})$. Jeżeli nie istnieje
+łuk $x\to v_i$ dla żadnego $i$, to
+$v_{n-1}\to x$ i możemy dopisać $x$ na koniec.
+W przeciwnym razie niech $j$ będzie najmniejszym
+indeksem z $x\to v_j$. Dla $j=1$ dopisujemy
+$x$ na początek. Jeśli $j>1$, z minimalności
+$j$ wynika brak łuku $x\to v_{j-1}$, a więc
+$v_{j-1}\to x$. Zastępujemy fragment
+$v_{j-1}\to v_j$ dwoma łukami
+$v_{j-1}\to x\to v_j$.
+W każdym przypadku otrzymujemy skierowaną
+drogę złożoną ze wszystkich starych wierzchołków
+i jednego nowego, bez powtórzeń.
+\end{proof}
+
+\begin{przyklad}[Wstawianie do drogi]
+Niech turniej zawiera drogę $a\to b\to c$.
+Dla czwartego wierzchołka $x$ załóżmy
+$a\to x$, $x\to b$ i $c\to x$.
+Pierwszym wierzchołkiem drogi, do którego
+prowadzi łuk od $x$, jest $b$. Możemy wstawić
+$x$ między $a$ i $b$, otrzymując
+drogę Hamiltona $a\to x\to b\to c$
+w turnieju indukowanym przez te cztery wierzchołki.
+Kierunek między $a$ i $c$ nie ma znaczenia
+dla tej konstrukcji.
+\end{przyklad}
+
+\begin{center}
+\begin{tikzpicture}[font=\small,>=Stealth]
+\node[circle,draw] (a) at (0,0) {$a$};
+\node[circle,draw] (b) at (1.5,0) {$b$};
+\node[circle,draw] (c) at (3,0) {$c$};
+\node[circle,draw,teal!80!black] (x) at (.75,.95) {$x$};
+\draw[->,gray,dashed] (a)--(b);
+\draw[->,thick] (b)--(c);
+\draw[->,teal!80!black,thick] (a)--(x) (x)--(b);
+\end{tikzpicture}
+
+{\footnotesize Wstawienie $x$ do drogi Hamiltona:
+przerywany łuk zastępujemy dwiema strzałkami.}
+\end{center}
+
+\begin{twierdzenie}[Twierdzenie Camiona o cyklu Hamiltona]
+\label{thm:gw-tournament-hamilton-cycle}
+Skończony turniej z $n\geq3$ wierzchołkami ma
+skierowany cykl Hamiltona wtedy i tylko wtedy,
+gdy jest silnie spójny.
+\end{twierdzenie}
+\begin{proof}
+Jeżeli istnieje skierowany cykl Hamiltona,
+z każdego wierzchołka można dojść wzdłuż cyklu
+do dowolnego innego, więc turniej jest silnie spójny.
+
+Załóżmy silną spójność. Ponieważ $n\geq3$,
+istnieje łuk $u\to v$ z $u\ne v$,
+a także skierowana droga z $v$ do $u$.
+Złożenie daje niepusty skierowany spacer
+zamknięty, a zatem istnieje cykl skierowany.
+Wybieramy cykl $C=(c_0,\ldots,c_{k-1},c_0)$
+o największej liczbie wierzchołków, gdzie $k\geq3$.
+Oznaczmy $V(C)=\{c_0,\ldots,c_{k-1}\}$.
+Indeksy jego wierzchołków rozpatrujemy modulo $k$.
+Jeżeli $k=n$, skończyliśmy.
+
+Załóżmy $k<n$. Jeśli istnieje wierzchołek $x$
+poza cyklem mający zarówno łuk do pewnego
+wierzchołka cyklu, jak i łuk od pewnego
+wierzchołka cyklu, to w cyklicznym zapisie
+musi istnieć indeks $i$ taki, że
+$c_i\to x$ i $x\to c_{i+1}$. Istotnie,
+oznaczając każdy $c_i$ jednym z dwóch
+znaków stosownie do kierunku łuku
+między $c_i$ i $x$, otrzymujemy cykliczną
+listę z oboma znakami, w której występuje
+przejście od znaku oznaczającego $c_i\to x$
+do znaku oznaczającego $x\to c_{i+1}$.
+Wstawiając $x$ między $c_i$ i $c_{i+1}$,
+otrzymujemy dłuższy cykl prosty, sprzecznie
+z maksymalnością $C$.
+
+Każdy wierzchołek spoza cyklu musi więc
+należeć dokładnie do jednego ze zbiorów
+\[
+\begin{aligned}
+U&=\{u\in V\setminus V(C):\ c\to u\text{ dla każdego }c\in V(C)\},\\
+W&=\{w\in V\setminus V(C):\ w\to c\text{ dla każdego }c\in V(C)\}.
+\end{aligned}
+\]
+Jeżeli $U=\varnothing$, cały niepusty zbiór
+wierzchołków poza cyklem należy do $W$,
+a żaden łuk nie prowadzi od cyklu do jego
+dopełnienia; sprzeczność z silną spójnością.
+Jeżeli $W=\varnothing$, nie ma żadnego łuku
+z dopełnienia do cyklu, również sprzeczność.
+Oba zbiory są niepuste.
+
+Wybieramy $u\in U$ oraz $w\in W$.
+Silna spójność daje skierowaną drogę z $u$
+do $w$. Jej pierwszy łuk wychodzący z $U$
+nie może prowadzić do $V(C)$, ponieważ
+każdy wierzchołek $U$ ma łuki wyłącznie
+przychodzące z cyklu. Zatem taki łuk
+prowadzi od pewnego $u'\in U$ do pewnego
+$w'\in W$. Dla dowolnego $i$ z definicji
+$U,W$ zachodzi
+$c_i\to u'\to w'\to c_{i+1}$.
+Zastępując łuk $c_i\to c_{i+1}$
+tym fragmentem, otrzymujemy cykl zawierający
+$k+2$ różnych wierzchołków, co znów przeczy
+maksymalności $C$. Wniosek: $k=n$.
+\end{proof}
+
+\begin{przyklad}[Rozszerzenie cyklu o dwa wierzchołki]
+Rozważmy turniej z cyklem
+$a\to b\to c\to a$ oraz wierzchołkami $u,w$.
+Załóżmy, że wszystkie wierzchołki cyklu
+kierują łuki do $u$, a $w$ kieruje łuki
+do wszystkich wierzchołków cyklu; jedyny
+pozostały łuk to $u\to w$.
+Nie można wstawić samego $u$ ani samego
+$w$ do istniejącego cyklu przez zastąpienie
+jednego łuku dwiema strzałkami.
+Można jednak wstawić obydwa naraz,
+zastępując $a\to b$ fragmentem
+$a\to u\to w\to b$. Otrzymujemy skierowany
+cykl Hamiltona $a\to u\to w\to b\to c\to a$.
+W szczególności tak skonstruowany turniej
+jest silnie spójny.
+\end{przyklad}
+
+\section{Ciągi wyników turniejów}
+\label{sec:gw-tournament-score}
+
+Ciąg wyników turnieju to niemalejący ciąg
+stopni wyjściowych wszystkich wierzchołków.
+Pytamy, które ciągi liczb całkowitych mogą
+być zrealizowane w taki sposób.
+
+\begin{twierdzenie}[Twierdzenie Landaua o ciągach wyników]
+\label{thm:gw-tournament-landau}
+Niech $s_1\leq\cdots\leq s_n$ będzie niemalejącym
+ciągiem liczb całkowitych, gdzie $n\geq1$.
+Istnieje turniej na $n$ wierzchołkach mający
+ten ciąg wyników wtedy i tylko wtedy, gdy
+\[
+\sum_{i=1}^{k}s_i\geq\binom{k}{2}
+\quad(1\leq k<n),\qquad
+\sum_{i=1}^{n}s_i=\binom{n}{2}.
+\]
+\end{twierdzenie}
+\begin{proof}
+Jeżeli ciąg pochodzi z turnieju, wybieramy
+$k$ wierzchołków o najmniejszych stopniach
+wyjściowych. Ich podturniej ma
+$\binom{k}{2}$ łuków, z których każdy
+zwiększa o jeden sumę ich stopni wyjściowych
+w całym turnieju. Dodatkowe łuki od tych
+wierzchołków do reszty mogą tylko zwiększyć
+sumę. Dla $k=n$ liczymy każdy łuk dokładnie
+raz, a zatem dostajemy równość.
+
+Załóżmy podane warunki. Dowód istnienia
+przeprowadzamy przez indukcję względem $n$.
+Dla $n=1$ mamy $s_1=0$ i turniej
+jednowierzchołkowy realizuje ciąg.
+Niech $n\geq2$. Po pierwsze, $s_1\geq0$,
+a z warunku dla $n-1$ wynika
+\[
+s_n=\binom n2-\sum_{i=1}^{n-1}s_i
+\leq\binom n2-\binom{n-1}{2}=n-1.
+\]
+Wszystkie $s_i$ należą więc do $\{0,\ldots,n-1\}$.
+
+\emph{Przypadek równości dla pewnego $k<n$.}
+Niech $1\leq k<n$ oraz
+$\sum_{i=1}^k s_i=\binom{k}{2}$.
+Ciąg $(s_1,\ldots,s_k)$ spełnia założenia
+twierdzenia dla długości $k$. Ciąg
+$(s_{k+1}-k,\ldots,s_n-k)$ jest niemalejący
+i dla każdego $1\leq j\leq n-k$ zachodzi
+\[
+\begin{aligned}
+\sum_{i=k+1}^{k+j}(s_i-k)
+&=\sum_{i=1}^{k+j}s_i-\binom{k}{2}-kj\\
+&\geq\binom{k+j}{2}-\binom{k}{2}-kj
+=\binom{j}{2}.
+\end{aligned}
+\]
+Dla $j=n-k$ otrzymujemy równość.
+Z założenia indukcyjnego realizujemy oba
+ciągi przez dwa turnieje na rozłącznych
+zbiorach odpowiednio $k$ i $n-k$ wierzchołków.
+Każdy łuk między zbiorami kierujemy od
+drugiego do pierwszego. W pierwszym
+turnieju stopnie wyjściowe się nie zmieniają,
+a w drugim każdy stopień wyjściowy zwiększa
+się o $k$. Otrzymujemy żądany ciąg.
+
+\emph{Przypadek samych nierówności ostrych.}
+Jeżeli dla $1\leq k<n$ wszystkie nierówności
+są ostre, to $s_1\geq1$ i $s_n\leq n-2$
+(ostrość dla $k=1$ i $k=n-1$,
+z całkowitości). Rozważamy nowy ciąg
+\[
+(s_1-1,s_2,\ldots,s_{n-1},s_n+1).
+\]
+Jest niemalejący (gdy $n=2$ wykluczone
+jest istnienie samych nierówności ostrych,
+ale sama konstrukcja dotyczy wszystkich
+niepustych przypadków). Każda właściwa
+suma początkowa zmniejsza się o jeden,
+więc z całkowitości nadal spełnia warunki
+twierdzenia, a suma wszystkich elementów
+pozostaje bez zmian. Powtarzamy tę modyfikację
+dopóki wszystkie właściwe nierówności
+są ostre. Proces się kończy: suma kwadratów
+elementów w każdym kroku rośnie o
+\[
+(s_1-1)^2+(s_n+1)^2-s_1^2-s_n^2
+=2(s_n-s_1)+2\geq2,
+\]
+a przy zachowaniu warunków wszystkie elementy
+są pomiędzy $0$ i $n-1$, więc suma kwadratów
+jest ograniczona przez $n(n-1)^2$.
+Po skończonej liczbie kroków jesteśmy
+w przypadku równości dla pewnego $k<n$.
+Mamy zatem turniej realizujący ostatni
+otrzymany ciąg.
+
+Pozostaje odwrócić pojedynczy krok modyfikacji.
+Niech w otrzymanym turnieju wierzchołki
+$x,y$ realizują odpowiednio najmniejszy
+zmodyfikowany stopień $s_1-1$ i największy
+$s_n+1$. Chcemy zwiększyć stopień $x$ o jeden
+i zmniejszyć stopień $y$ o jeden,
+nie zmieniając pozostałych stopni.
+Mamy $d^+(y)>d^+(x)$.
+Jeśli istnieje łuk $y\to x$, wystarczy
+go odwrócić na $x\to y$.
+W przeciwnym razie $x\to y$. Niech
+$N^+(v)$ oznacza zbiór końców łuków
+wychodzących z wierzchołka $v$.
+Gdyby dla każdego $z\in N^+(y)$ zachodziło
+$x\to z$, mielibyśmy
+$N^+(y)\cup\{y\}\subseteq N^+(x)$
+(bo $x\notin N^+(y)$ i $y\notin N^+(y)$).
+Stąd $d^+(x)\geq d^+(y)+1$, sprzecznie
+z nierównością stopni.
+Istnieje więc $z\in N^+(y)$ takie, że
+nie zachodzi $x\to z$, a z definicji turnieju
+$z\to x$. Odwracamy oba łuki
+$y\to z\to x$ na $x\to z\to y$.
+Stopień wyjściowy $y$ zmniejsza się o jeden,
+$x$ zwiększa się o jeden, a $z$ pozostaje
+bez zmiany, podobnie jak pozostałe
+wierzchołki. Nadal mamy turniej, bo na
+każdej parze pozostaje dokładnie jeden
+z przeciwnych łuków.
+W obu przypadkach odwróciliśmy jeden krok
+modyfikacji ciągu. Powtarzając tę operację
+w kolejności odwrotnej do modyfikacji,
+otrzymujemy wyjściowy ciąg $(s_1,\ldots,s_n)$.
+To kończy indukcję.
+\end{proof}
+
+\begin{przyklad}[Możliwe i niemożliwe wyniki]
+Dla $n=4$ ciąg $(1,1,2,2)$ ma sumę $6$,
+a sumy początkowe $1,2,4$ są nie mniejsze
+niż $0,1,3$. Jest zatem realizowalny.
+Na przykład turniej z łukami
+$1\to2$, $2\to3$, $3\to4$, $4\to1$,
+$1\to3$, $2\to4$ ma stopnie wyjściowe
+$(2,2,1,1)$, czyli żądany uporządkowany ciąg.
+Natomiast $(0,0,3,3)$ ma wprawdzie sumę $6$,
+ale dla $k=2$ suma dwóch najmniejszych
+elementów wynosi $0<1$. Nie jest wynikiem
+żadnego turnieju.
+\end{przyklad}
+
+\begin{stwierdzenie}[Liczba skierowanych trójkątów]
+\label{prop:gw-tournament-triangles}
+Niech turniej $T$ ma $n\geq1$ wierzchołków.
+Liczba trzyelementowych podzbiorów $V(T)$
+indukujących cykl skierowany długości trzy wynosi
+\[
+\binom n3-\sum_{v\in V(T)}\binom{d^+(v)}2,
+\]
+przy konwencji $\binom{m}{k}=0$, gdy
+$0\leq m<k$.
+\end{stwierdzenie}
+\begin{proof}
+Każdy podturniej na trzech wierzchołkach
+jest albo skierowanym cyklem długości trzy,
+albo ma wierzchołek z dwoma łukami
+wychodzącymi do pozostałych dwóch:
+jeżeli żaden nie ma dwóch łuków wychodzących,
+suma trzech stopni wyjściowych równa trzy
+wymusza stopień jeden przy każdym,
+czyli cykl. W drugim przypadku wierzchołek
+z dwoma łukami wychodzącymi jest jedyny,
+bo dwa takie wierzchołki wymusiłyby dwa
+przeciwne łuki między nimi.
+Dla każdego $v$ wybór dwóch różnych
+końców jego łuków wychodzących daje
+niecykliczny trzyelementowy podturniej.
+Każdy niecykliczny podturniej liczony
+jest dokładnie raz, przez jego jedyne
+źródło. Liczba takich podturniejów to
+$\sum_{v\in V(T)}\binom{d^+(v)}2$.
+Odejmujemy ją od liczby wszystkich
+trójek wierzchołków $\binom n3$.
+\end{proof}
+
+\begin{przyklad}[Trójkąty cykliczne]
+Dla turnieju z poprzedniego przykładu
+o ciągu wyników $(1,1,2,2)$ liczba
+cyklicznych trójek wynosi
+$\binom43-2\binom12-2\binom22=2$.
+Są to dokładnie zbiory $\{1,2,4\}$
+i $\{1,3,4\}$.
+\end{przyklad}
+
+\section{Podsumowanie}
+
+Osiągalność w grafie skierowanym rozkłada wierzchołki
+na maksymalne silnie spójne składowe. Ich kondensacja
+jest zawsze acykliczna i dziedziczy porządek częściowy
+osiągalności. W grafie acyklicznym wszystkie łuki
+można ustawić zgodnie z porządkiem topologicznym,
+a redukcja przechodnia zachowuje jedynie pokrycia.
+Turnieje dają szczególnie sztywną kondensację:
+jej porządek jest liniowy. Każdy niepusty turniej
+ma drogę Hamiltona, a silna spójność dla co
+najmniej trzech wierzchołków charakteryzuje
+istnienie cyklu Hamiltona. Ciągi wyników i liczba
+cyklicznych trójek opisują inną perspektywę
+na strukturę turnieju, niezależną od wybranej
+reprezentacji algorytmicznej.

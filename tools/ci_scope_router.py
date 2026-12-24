@@ -422,9 +422,11 @@ def route(before,after,changed,*,rtpc_validation_unchanged=False,alias_delta=Non
         elif p in HAAR_READER_TESTS:
             reference_test_books |= all_books & HAAR_READER_TESTS[p]
             reasons[p]='registered_haar_reader_regression'
-        elif p=='.github/workflows/graph-and-knot-gw03.yml' and 'graph_and_knot_theory' in all_books:
+        elif p in {'.github/workflows/graph-and-knot-gw03.yml',
+                   '.github/workflows/graph-and-knot-gw45.yml',
+                   'application/frontend/plots/gw_45_tournament_path.html'} and 'graph_and_knot_theory' in all_books:
             reference_test_books.add('graph_and_knot_theory')
-            reasons[p]='registered_gw03_model_input'
+            reasons[p]='registered_gw_chapter_model_input'
         elif p in {'.github/workflows/graph-and-knot-gw44.yml',
                    'application/frontend/plots/gw_44_avl_rotations.html'} and 'graph_and_knot_theory' in all_books:
             # GW44's exact standalone model/browser inputs. No TeX dependency.
