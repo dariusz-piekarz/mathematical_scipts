@@ -9,3 +9,13 @@ Globalna bramka notacji 51484933165 wskazała trzy przypadki `embedding-context`
 
 ## Delta resolvera i Reader
 Canonical 51484933264 ujawnił trzy nierozwiązane odsyłacze RRZ-26. Właściwe etykiety istnieją w źródłach TOP-22 i TOP-04 (sprawdzono literalnie w plikach AT o numerach 22 i 04); właściciel w aktualnym parserze to TOP, a AT jest historycznym kluczem wykresów. Zmieniono wyłącznie identyfikator właściciela, nie treść twierdzeń. Dodano profil preambuły RRZ do Reader na podstawie kanonicznego przedziału przed `begin{document}` w książce. Dedykowane CI 51484933184 / 159106337152: manifest i PDF 34 rozdziałów PASS; lokalny skład finalny 264 strony. Ponowny resolver oczekuje.
+
+## Odbiór techniczny
+- Dedykowany RRZ 51485529354 PASS: manifest, pełny skład 34 rozdziałów, artefakt 17725894847, oraz 5 ilustracji Plotly (10 przebiegów desktop/mobile); bramka notacji 51485529352 PASS i języka 51485529358 PASS.
+- Lokalny finalny PDF 264 strony, SHA256 aad9fdaa4f54a3e66ff710c7f277f72a8a5b7cb575a05dd5de5699e85c1d8efa, odbiór wizualny całej wersji globalnej i zmienionych stron; dedykowany CI artefakt RRZ-PDF 17725894847.
+- Canonical 51485529350: indeks, preambuła Reader, resolver, bramka nowych braków i graf PASS, 0 nierozwiązanych i 0 nieprawidłowych powiązań; cały workflow FAIL wyłącznie terminalna bramka chart (4 użycia w dwóch archiwalnych plikach DG Donaldsona, nie RRZ).
+- Chart terminology — mapa 51485529423 PASS; globalna notacja 51485529352 PASS po usunięciu trzech niejednoznacznych kontekstów słowa włączenie. Polska terminologia 51485529358 PASS. Macierzowa terminologia, presnop, reguły miar w bramce języka PASS.
+- Preambuła RRZ usunęła missing_book_profile. Test wykresów 159108313044: 5/5 przy szerokości 1024 px, 5/5 przy 390 px, rzeczywiste Chromium i Plotly 3.3.1; niezależna kontrola matematyczna 5000/5000. Kotwice źródłowe i rejestracja Reader potwierdzone.
+- Linear and control theory manifest validation 51485529515 dotyczy niezmienionego AL i nie jest bramką RRZ; nie wprowadzono zmian poza RRZ. Nie przypisujemy pełnego PASS wszystkim workflow repo.
+
+Formalny odbiór M/E/J/R/CI/PDF/S tylko dla rozdziałów RRZ z identycznym blobem, bez podnoszenia wyników innych tomów.
