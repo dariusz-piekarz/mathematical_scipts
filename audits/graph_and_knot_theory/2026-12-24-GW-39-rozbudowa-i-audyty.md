@@ -29,3 +29,6 @@ E3: sześć jawnych przykładów — granica perturbacji (koszty 9/2, 9/2, 7), r
 Lokale: reader 45 źródeł, 947 etykiet, 773/773 odsyłaczy, bez braków i niejednoznaczności; strict PASS i kontrola kontekstu matematycznego bez trafień. Router kompilacji obejmuje wyłącznie GW; kontrola referencji odrębna. Dedykowany workflow GW39 obejmuje oba modele i strict; odbiór zdalny do odnotowania po wykonaniu.
 
 Końcowy lokalny skład: 490 stron, 3464598 B, bez ostrzeżeń ani overfull/underfull; sprawdzono fizyczne strony 145–154, w tym obydwa rysunki (153–154). PDF kontrolny do kolejnego pięciorozdziałowego punktu odbioru.
+
+## Odbiór techniczny na ITER6
+Źródło: commit 0d045f6553e2099c57c1585eb943565690843786, blob 3315c1fb69d5c72afb24d4412ebc9af874e41676. Dedykowany CI 51637827739 (job 159612809180): wszystkie trzy kroki modeli i strict wykonano z wynikiem PASS. Canonical 51637827731, notacja 51637827812, język 51637827744, contract 51637827758 i routery 51637828623/51637828546 PASS.
