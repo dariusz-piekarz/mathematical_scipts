@@ -955,7 +955,7 @@ const ATLAS_LOCAL_PLOT_ANCHORS=Object.freeze({
   "GW-12":{"gw_12_tutte.html":"sec:tg-deletion-contraction"},
   "GW-14":{"dg_18_reeb_torus.html":"sec:tg-reeb-genus"},
   "GW-15":{"gw_15_morse_collapse.html":"sec:tg-forman-collapse"},
-  "GW-43":{"gw_43_random_walk.html":"sec:tg-expanders-irregular"},
+  "GW-43":{"gw_43_random_walk.html":"sec:tg-expander-irregular"},
   "GW-01":{"gw_01_havel.html":"sec:tg-havel"},
   "GW-22":{"gw_22_connected_sum.html":"st:kt-concordance-slice","gw_22_hopf_link.html":"sec:kt-intersection"},
   "GW-13":{"gw_13_annulus.html":"sec:tg-dual-triangulation","gw_13_genus2.html":"prop:tg-triangulation-dual-embedding"},
