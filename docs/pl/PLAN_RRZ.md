@@ -37,7 +37,7 @@ Decyzja Dariusza: osobny, porządny wykład, bez dublowania rozwiniętej teorii 
 | RRZ-23 | Stabilność Lapunowa i zasada LaSalle'a | odbiór matematyczny i standardy zakończone |
 | RRZ-24 | Rozmaitości stabilne/niestabilne, twierdzenie Hartmana–Grobmana | odbiór matematyczny i standardy zakończone |
 | RRZ-25 | Rozmaitość centralna i redukcja w pobliżu niehiperbolicznej równowagi | odbiór matematyczny i standardy zakończone |
-| RRZ-26 | Układy płaskie, indeks, twierdzenie Poincarégo–Bendixsona, kryterium Bendixsona–Dulaca | plan |
+| RRZ-26 | Układy płaskie, indeks, twierdzenie Poincarégo–Bendixsona, kryterium Bendixsona–Dulaca | odbiór matematyczny i standardy zakończone |
 | RRZ-27 | Orbity okresowe, odwzorowanie Poincarégo, stabilność cykli | plan |
 | RRZ-28 | Bifurkacje siodło–węzeł, transkrytyczna, widłowa i Hopfa | plan |
 | RRZ-29 | Układy zachowawcze i rozpraszające, równania Lagrange’a i Hamiltona, całki pierwsze, separatrysy | plan |
