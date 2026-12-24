@@ -128,3 +128,10 @@ kompiluje wyłącznie GW, nieznane wejście nadal blokowane — PASS.
 Inne manifesty AL/AA/ALG są nieaktualne na niezwiązanych
 źródłach; nie zmieniamy ich podczas GW. Odbiór globalny
 całego poszerzonego GW pozostaje na końcu planu.
+Odbiór korekty routingu 03501be298bea323bc164ffb9839412266d7b933:
+CI scope contract 51624717672 PASS (159569031443, wszystkie
+standardowe testy kontraktu), GW44 51624717662 PASS (models
+159569031311 z nową regresją zakresu, browser 159569031993).
+W GW02 odsyłacz jest jedyną deltą, wczesny pełny raport
+GW02 zachowuje moc dla niezmienionych dowodów i przykładów.
+Formalny odbiór GW44 i rewalidacja odsyłacza GW02 zakończone.
