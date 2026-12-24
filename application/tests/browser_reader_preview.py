@@ -123,12 +123,6 @@ with sync_playwright() as pw:
     assert box.locator('[data-environment-kind="proof"].preview-statement').count() == 0
     count = frames.count()
     assert page.locator('#readerFrameStatus').inner_text() == f'Ramki: {count}'
-    # Needspace reserves print layout only, including starred/capitalized spelling.
-    space_source = (r"Tekst przed.\Needspace{19\baselineskip} "
-                    r"Tekst po.\needspace{2\baselineskip}\Needspace*{3em} Koniec.")
-    page.evaluate("latex => renderSimplified(latex, 'GMK-04')", space_source)
-    assert all(text in box.inner_text() for text in ('Tekst przed.', 'Tekst po.', 'Koniec.'))
-    assert not any(token in box.inner_text() for token in ('Needspace', 'needspace', 'baselineskip', '3em'))
     page.locator('#themeToggle').click()
     assert page.locator('html').get_attribute('data-theme') == 'dark'
     for frame in frames.all():
@@ -147,6 +141,12 @@ with sync_playwright() as pw:
     assert box.is_visible() and frames.count() == count
     definition.scroll_into_view_if_needed()
     page.screenshot(path=str(Path(os.environ.get('TEMP', '/tmp')) / 'atlas-real-chapter-frames.png'))
+    # Needspace reserves print layout only, including starred/capitalized spelling.
+    space_source = (r"Tekst przed.\Needspace{19\baselineskip} "
+                    r"Tekst po.\needspace{2\baselineskip}\Needspace*{3em} Koniec.")
+    page.evaluate("latex => renderSimplified(latex, 'GMK-04')", space_source)
+    assert all(text in box.inner_text() for text in ('Tekst przed.', 'Tekst po.', 'Koniec.'))
+    assert not any(token in box.inner_text() for token in ('Needspace', 'needspace', 'baselineskip', '3em'))
     page.evaluate("() => openModule('ALG-08')")
     page.locator('#docTitle').filter(has_text='Geometria biwymierna').wait_for()
     chapter = (ROOT.parent / 'chapters/pl/algebraic_geometry/08-geometria-biwymierna-i-modele-minimalne-powierzchni.tex').read_text(encoding='utf-8')
