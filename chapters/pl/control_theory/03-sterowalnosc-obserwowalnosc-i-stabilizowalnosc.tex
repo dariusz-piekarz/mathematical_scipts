@@ -8,10 +8,10 @@
 \index{wykrywalność@Wykrywalność}
 
 \noindent\textbf{Cel rozdziału.}
-W Rozdziale~\ref{ch:lin24-riccati}
-dowiedliśmy stabilności optymalnych sprzężeń
-przy założeniu, że macierz otwartej pętli
-jest już stabilna. Chcemy wiedzieć,
+W rozdziałach~\ref{ch:lin22-sylvester}
+i~\ref{ch:lin23-discrete-lyapunov} badaliśmy
+spektralną stabilność macierzy w czasie ciągłym
+i dyskretnym. Chcemy teraz wiedzieć,
 kiedy sterowanie może ustabilizować
 układ początkowo niestabilny
 i kiedy jego stan można odtworzyć
@@ -39,6 +39,17 @@ a obserwacja to \(y=Cx\in\mathbb C^p\).
 Przez \(\operatorname{im}T\)
 i \(\ker T\) oznaczamy odpowiednio
 obraz i jądro odwzorowania liniowego \(T\).
+Przez \(\sigma(A)\) oznaczamy zbiór wartości własnych
+macierzy \(A\), przez \(I_n\) macierz jednostkową rozmiaru \(n\),
+przez \(A^*\) sprzężenie hermitowskie macierzy \(A\),
+a przez \(\|\cdot\|_2\) standardową normę euklidesową
+w odpowiedniej skończenie wymiarowej przestrzeni zespolonej,
+przez \(e_j\) jej \(j\)-ty wektor standardowej bazy,
+a przez \(\rho(A)=\max_{\lambda\in\sigma(A)}|\lambda|\)
+promień spektralny.
+Zapis \(W\ge0\) dla macierzy hermitowskiej oznacza,
+że jej forma kwadratowa jest nieujemna, a \(W>0\)
+oznacza dodatnią określoność.
 
 \section{Sterowalność w czasie dyskretnym}
 \label{sec:lin25-reach}
@@ -124,7 +135,7 @@ Rozważmy dla \(k\ge0\) układ
 \(x_{k+1}=Ax_k+Bu_k\),
 gdzie \(x_k\in\mathbb C^n\)
 i \(u_k\in\mathbb C^m\).
-Dla ustalonego \(N\ge1\)
+Dla ustalonej liczby całkowitej \(N\ge1\)
 zbiór stanów osiągalnych
 w chwili \(N\) ze stanu \(x_0=0\)
 jest równy
@@ -141,8 +152,8 @@ są równoważne:
  \item każdy \(z\in\mathbb C^n\)
  można osiągnąć ze stanu \(0\)
  w dokładnie \(n\) krokach;
- \item istnieje \(N\ge1\),
- dla którego każdy
+ \item istnieje liczba całkowita \(N\ge1\),
+ dla której każdy
  \(z\in\mathbb C^n\)
  można osiągnąć z \(0\)
  w dokładnie \(N\) krokach;
@@ -246,6 +257,12 @@ Rozpatrujemy równanie
 dla przedziałami ciągłego
 sterowania
 \(u\colon[0,T]\to\mathbb C^m\).
+Przez rozwiązanie rozumiemy ciągłą funkcję
+\(x\colon[0,T]\to\mathbb C^n\), która jest klasy \(C^1\)
+na każdym przedziale ciągłości sterowania i spełnia
+tam równanie oraz podany warunek początkowy.
+Wartości sterowania w skończenie wielu punktach
+nieciągłości nie wpływają na rozwiązanie.
 Parę \((A,B)\)
 nazywamy \emph{sterowalną
 w czasie ciągłym}, jeśli
@@ -314,6 +331,8 @@ nazywamy macierz hermitowską
       e^{tA}BB^*e^{tA^*}
       \,\mathrm dt.
 \]
+Jest to całka Riemanna względem zmiennej rzeczywistej
+\(t\) na przedziale \([0,T]\), liczona współczynnikowo.
 \end{definicja}
 
 \begin{twierdzenie}[Gramian i kryterium sterowalności ciągłej]
@@ -343,6 +362,17 @@ sterowanie
 \]
 przenosi stan \(x_0\)
 w stan \(z\) w chwili \(T\).
+Minimalna energia wśród przedziałami ciągłych
+sterowań realizujących to przejście wynosi
+\[
+ \min\int_0^T\|u(s)\|_2^2\,\mathrm ds
+ =(z-e^{TA}x_0)^*W_T^{-1}(z-e^{TA}x_0),
+\]
+gdzie minimum jest brane po sterowaniach
+\(u\colon[0,T]\to\mathbb C^m\) spełniających warunek
+\(x(T)=z\). Minimum osiąga podane ciągłe sterowanie,
+jedyne z dokładnością do równości prawie wszędzie.
+W klasie sterowań ciągłych jest ono jedyne punktowo.
 \end{twierdzenie}
 \begin{proof}
 Dla każdego \(v\in\mathbb C^n\)
@@ -382,7 +412,7 @@ Szereg
 \(B^*e^{tA^*}v
  =\sum_{k=0}^\infty
       \frac{t^k}{k!}B^*(A^*)^kv\)
-jest więc tożsamościowo zerowy.
+jest więc identycznie zerowy.
 Dowiedliśmy, że
 \[
  \ker W_T=\ker\mathcal K(A,B)^*.
@@ -441,6 +471,45 @@ Nie można by osiągnąć
 na przykład \(d=v\),
 gdyż \(v^*v>0\).
 Sprzeczność dowodzi (ii).
+
+Pozostaje dowieść minimalności energii. Ustalmy
+\(T>0\) z \(W_T>0\), \(x_0,z\in\mathbb C^n\),
+\(d=z-e^{TA}x_0\), i nazwijmy
+\[
+ u_*(s)=B^*e^{(T-s)A^*}W_T^{-1}d
+ \qquad(0\le s\le T).
+\]
+Jeżeli przedziałami ciągłe sterowanie \(u\) również
+prowadzi do stanu \(z\), to różnica
+\(h=u-u_*\) spełnia warunek
+\[
+ \int_0^T e^{(T-s)A}Bh(s)\,\mathrm ds=0,
+\]
+co wynika z Lematu~\ref{lem:lin25-variation}.
+Ponieważ \(W_T^{-1}\) jest hermitowska,
+\[
+ \int_0^T u_*(s)^*h(s)\,\mathrm ds
+ =d^*W_T^{-1}\int_0^T e^{(T-s)A}Bh(s)\,\mathrm ds=0.
+\]
+Po rozwinięciu kwadratu normy i użyciu tej równości
+otrzymujemy
+\[
+ \int_0^T\|u(s)\|_2^2\,\mathrm ds
+ =\int_0^T\|u_*(s)\|_2^2\,\mathrm ds
+  +\int_0^T\|h(s)\|_2^2\,\mathrm ds.
+\]
+Każda z tych całek jest całką Riemanna
+względem zmiennej rzeczywistej \(s\) na \([0,T]\).
+Równość kosztów zachodzi dokładnie wtedy,
+gdy \(h=0\) prawie wszędzie; w klasie funkcji ciągłych
+jest to równoważne równości w każdym punkcie.
+Wreszcie podstawienie \(t=T-s\) w całce energii
+sterowania \(u_*\) daje
+\[
+ \int_0^T\|u_*(s)\|_2^2\,\mathrm ds
+ =d^*W_T^{-1} W_T W_T^{-1}d=d^*W_T^{-1}d.
+\]
+Dowodzi to ostatniej tezy.
 \end{proof}
 
 \begin{przyklad}[Gramian ciągły w wymiarze dwa]
@@ -480,8 +549,16 @@ Nie oznacza to,
 że koszt energii potrzebnej
 do sterowania pozostaje
 ograniczony, gdy \(T\to0\):
-wzór na \(W_T^{-1}\)
-zawiera rosnące potęgi \(T^{-1}\).
+istotnie
+\[
+ W_T^{-1}=\begin{pmatrix}
+ 12/T^3&-6/T^2\\-6/T^2&4/T
+ \end{pmatrix}.
+\]
+Dla stanu początkowego \(0\) i celu \(e_1\)
+minimalna energia jest równa \(12/T^3\), a dla
+celu \(e_2\) jest równa \(4/T\). Obie wielkości
+rosną bez ograniczeń, gdy \(T\downarrow0\).
 \end{przyklad}
 
 \section{Obserwowalność i jej związek ze sterowalnością}
@@ -729,7 +806,7 @@ więc para \((e_1^{\mathsf T},A)\)
 jest obserwowalna.
 \end{przyklad}
 
-\section{Spektralne kryterium PBH}
+\section{Spektralne kryterium Popowa--Belevitcha--Hautusa (PBH)}
 \label{sec:lin25-pbh}
 
 \begin{twierdzenie}[Kryterium Popowa--Belevitcha--Hautusa]
@@ -798,7 +875,7 @@ to jej anihilator
 \[
  \mathcal R(A,B)^\circ
  =\{\varphi\in(\mathbb C^n)^*:
-        \varphi r=0\text{ dla }r\in\mathcal R(A,B)\}
+        \varphi r=0\text{ dla każdego }r\in\mathcal R(A,B)\}
 \]
 jest niezerową przestrzenią
 skończenie wymiarową.
@@ -822,12 +899,12 @@ takie, że
 Ponieważ \(\operatorname{im}B
  \subseteq\mathcal R(A,B)\),
 mamy też \(\varphi B=0\).
-Otrzymaliśmy awarię
+Otrzymaliśmy niespełnienie
 warunku rangowego PBH,
 co dowodzi twierdzenia.
 \end{proof}
 
-\begin{wniosek}[PBH dla obserwowalności]
+\begin{wniosek}[Kryterium Popowa--Belevitcha--Hautusa dla obserwowalności]
 \label{cor:lin25-pbh-observe}
 Dla
 \(A\in\operatorname{Mat}_{n\times n}(\mathbb C)\)
@@ -932,7 +1009,9 @@ Występujące bloki mają wymiary
 oraz \(r\times m\).
 Para \((A_{\mathrm r},B_{\mathrm r})\)
 jest sterowalna
-w przestrzeni \(\mathbb C^r\).
+w przestrzeni \(\mathbb C^r\) dla \(r>0\).
+Dla \(r=0\) część osiągalna jest zerowa
+i pomijamy odpowiadające jej bloki.
 Operator \(A_{\mathrm u}\)
 jest macierzą endomorfizmu
 indukowanego przez \(A\)
@@ -946,7 +1025,8 @@ Jeżeli w układzie
 \(x'=Ax+Bu\) albo
 \(x_{k+1}=Ax_k+Bu_k\)
 zastosujemy liniowe
-sprzężenie \(u=-Kx\),
+sprzężenie \(u=-Kx\), gdzie
+\(K\in\operatorname{Mat}_{m\times n}(\mathbb C)\),
 to indukowany operator
 zamkniętej pętli na ilorazie
 \(\mathbb C^n/\mathcal R\)
@@ -983,7 +1063,7 @@ Ponieważ ich suma liniowa
 generuje \(\mathcal R\),
 pierwsze \(r\) współrzędnych
 generują \(\mathbb C^r\).
-Stąd
+Dla \(r>0\) stąd wynika
 \(\operatorname{rank}
  \mathcal K(A_{\mathrm r},B_{\mathrm r})=r\)
 na mocy
@@ -1248,7 +1328,7 @@ zmiennej \(\mu\), gdyż
 \]
 Funkcja wymierna znikająca
 na niepustym otwartym zbiorze
-jest tożsamościowo zerowa:
+jest identycznie zerowa:
 jej licznik jest wielomianem
 o nieskończenie wielu zerach.
 Dla dostatecznie dużych
@@ -1321,7 +1401,7 @@ Lemat~\ref{lem:lin25-feedback-placement}
 pozwala \emph{wybrać}
 różne wartości własne
 sprzężenia w dowolnym
-otwartym obszarze \(\Omega\).
+zbiorze otwartym \(\Omega\).
 Nie stwierdza,
 że dowolny z góry zadany
 ciąg wartości własnych
@@ -1418,9 +1498,15 @@ Twierdzenia~\ref{thm:lin25-reachable-split}:
  \qquad
  B=\begin{pmatrix}B_{\mathrm r}\\0\end{pmatrix}.
 \]
-Wykazaliśmy tam, że
+Wykazaliśmy tam, że dla \(r>0\)
 \((A_{\mathrm r},B_{\mathrm r})\)
-jest sterowalna.
+jest sterowalna. Jeżeli \(r=0\), to \(B=0\),
+a zatem warunek rangi PBH dla \(\lambda\in\sigma(A)\)
+zawsze zawodzi; stabilizowalność jest wtedy równoważna
+stabilności samej macierzy \(A=A_{\mathrm u}\) w danym
+rodzaju czasu (wystarczy \(K=0\)).
+W dalszym dowodzie przyjmujemy \(r>0\);
+dla \(r=n\) widmo ilorazu jest puste.
 Pokażemy najpierw,
 że dla każdej
 \(\lambda\in\mathbb C\)
@@ -1474,10 +1560,8 @@ oraz \(\varphi B=0\);
 a więc ranga jest
 mniejsza od \(n\).
 Dowiedliśmy równoważności.
-W przypadkach \(r=0\) i \(r=n\)
-rozumowanie dotyczy
-odpowiednio pełnego operatora
-lub pustego widma ilorazu.
+Dla \(r=n\) rozumowanie dotyczy pustego widma
+operatora na zerowym ilorazie.
 
 Jeżeli istnieje sprzężenie
 \(K\), dla którego \(A-BK\)
@@ -1507,8 +1591,7 @@ Dowodzi to (i) \(\Rightarrow\) (iii)
 oraz (iv) \(\Rightarrow\) (vi).
 
 Załóżmy (iii).
-Jeśli \(r>0\),
-zastosujmy
+Zastosujmy
 Lemat~\ref{lem:lin25-feedback-placement}
 do sterowalnej pary
 \((A_{\mathrm r},B_{\mathrm r})\)
@@ -1520,7 +1603,6 @@ Otrzymujemy macierz \(F\)
 taką, że wszystkie wartości
 własne \(A_{\mathrm r}-B_{\mathrm r}F\)
 mają ujemne części rzeczywiste.
-Jeśli \(r=0\), ten krok pomijamy.
 W bazie rozkładu Kalmana
 wybierzmy sprzężenie
 \(K=(F\;\;0)\).
@@ -1553,7 +1635,7 @@ postaci zamkniętej pętli
 Zatem (vi) \(\Rightarrow\) (iv).
 
 Wykazana na początku dowodu
-równoważność awarii PBH
+równoważność niespełnienia kryterium PBH
 i \(\lambda\in\sigma(A_{\mathrm u})\)
 daje jednocześnie
 (ii) \(\Leftrightarrow\) (iii)
@@ -1655,9 +1737,9 @@ Macierz \(L\) nazywamy
 
 \begin{twierdzenie}[Spektralne kryteria wykrywalności]
 \label{thm:lin25-detectability}
-Para
+Para \((C,A)\), gdzie
 \(C\in\operatorname{Mat}_{p\times n}(\mathbb C)\),
-\(A\in\operatorname{Mat}_{n\times n}(\mathbb C)\)
+\(A\in\operatorname{Mat}_{n\times n}(\mathbb C)\),
 jest wykrywalna w czasie ciągłym
 dokładnie wtedy, gdy
 dla każdej wartości własnej
@@ -1784,13 +1866,12 @@ w tym rodzaju czasu.
 
 \begin{stwierdzenie}[Dynamika błędu obserwatora]
 \label{prop:lin25-observer}
-Niech \(u(t)\)
-będzie ustalonym
-przedziałami ciągłym
-sterowaniem, a stan
-układu ciągłego
+Niech \(u\colon[0,\infty)\to\mathbb C^m\)
+będzie ustalonym sterowaniem przedziałami ciągłym
+na każdym zwartym przedziale czasu, a stan
+\(x\colon[0,\infty)\to\mathbb C^n\) układu ciągłego
 niech spełnia
-\(x'=Ax+Bu\), \(y=Cx\).
+\(x'=Ax+Bu\), \(y=Cx\) z dowolnym stanem początkowym.
 Dla dowolnej macierzy
 \(L\in\operatorname{Mat}_{n\times p}(\mathbb C)\)
 rozważmy obserwator
@@ -1799,6 +1880,10 @@ rozważmy obserwator
  =A\widehat x+Bu
   +L(y-C\widehat x).
 \]
+Obserwator z dowolną daną początkową
+\(\widehat x(0)\in\mathbb C^n\) ma jedyne globalne rozwiązanie
+na \([0,\infty)\) z lematu~\ref{lem:lin25-variation}
+zastosowanego do macierzy \(A-LC\) i wymuszenia \(Bu+Ly\).
 Błąd \(e=x-\widehat x\)
 spełnia równanie
 \(e'=(A-LC)e\).
@@ -1809,7 +1894,7 @@ to \(e(t)\to0\)
 wykładniczo dla każdego
 początkowego błędu.
 
-W czasie dyskretnym,
+W czasie dyskretnym, dla całkowitych \(k\ge0\),
 przy \(x_{k+1}=Ax_k+Bu_k\),
 \(y_k=Cx_k\) oraz
 \[
@@ -1844,6 +1929,9 @@ część rzeczywistą, to macierz
 zanika wykładniczo;
 a więc
 \(e(t)=e^{t(A-LC)}e(0)\to0\).
+Ilościowe oszacowanie wykładnicze otrzymujemy
+z Wniosku~\ref{cor:ts01-exp-rate}
+dla macierzy \(A-LC\).
 W czasie dyskretnym
 tę samą operację odejmowania
 wykonujemy bez pochodnych:
@@ -2044,6 +2132,12 @@ w twierdzeniu o stabilizowalności
 można dla rzeczywistych \(A,B\)
 wybrać \emph{rzeczywistą}
 macierz \(K\).
+Macierz sterowalności ma rzeczywiste współczynniki,
+a jej ranga nad \(\mathbb R\) i \(\mathbb C\) jest taka sama,
+ponieważ obie określa maksymalny rozmiar niezerowego minora.
+Rozkład na część osiągalną i iloraz można więc
+przeprowadzić nad \(\mathbb R\), używając rzeczywistej bazy
+obrazu i rzeczywistego dopełnienia.
 W
 Lemacie~\ref{lem:lin25-feedback-placement}
 dla stabilizacji ciągłej
@@ -2103,7 +2197,7 @@ Rozdział~\ref{ch:lin24-riccati}
 na niestabilną otwartą pętlę.
 Ich szczegółowe sformułowania
 i dowody pozostawiamy
-kolejnemu rozdziałowi,
+Rozdziałowi~\ref{ch:lin26-general-riccati},
 aby nie korzystać z nich
 przed wprowadzeniem
 koniecznych hipotez.
