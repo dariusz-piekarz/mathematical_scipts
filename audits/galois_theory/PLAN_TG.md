@@ -12,4 +12,4 @@ Zakres dotychczasowy: 16 rozdziałów. Pełne podstawy skończonych rozszerzeń,
 
 Odbiór każdego nowego bloku: dwie niezależne recenzje matematyczne, dodatkowa sceptyczna w razie potrzeby, dwa DG-01 i E3/R3/S3, rewalidacja delty; zachować dokładne odsyłacze i stabilne ID istniejących rozdziałów. Po uzupełnieniach globalne audyty spójności, notacji i języka (nie powtarzać niezmienionych audytów), manifest, PDF, Reader i ITER6. Nie rozwijać tu teorii ciał klasowych, ramifikacji w rozszerzeniach lokalnych, pełnej teorii odwrotnej Galois, teorii Artina–Schreiera–Witta ani kohomologii ciągłej — to osobne wykłady.
 
-Status: TG01–21 zrewidowane, 2M+2DG/E/R/S dla całego tomu wraz z nowymi fragmentami, trzy globalne audyty i rewalidacja delty merytorycznie zamknięte. Odbiór techniczny i formalne rejestry w toku.
+Status: TG01–21 zrewidowane, 2M+2DG/E/R/S dla całego tomu wraz z nowymi fragmentami, trzy globalne audyty i rewalidacja delty merytorycznie zamknięte. Odbiór techniczny TG zakończony: dedykowany CI/PDF PASS, resolver i graf PASS; 4 rejestry 21/21. Wykaz niepowiązanych błędów globalnych w raporcie odbioru technicznego.
