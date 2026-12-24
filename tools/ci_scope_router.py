@@ -128,7 +128,7 @@ PREAMBLES = {'AA':'abstract_algebra','AP':'commutative_algebra','TR':'representa
              'GMT':'geometric_measure_theory','MOD':'model_theory','PDE':'partial_differential_equations',
              'P1':'probability_volume_i','P2':'probability_volume_ii','P3':'probability_volume_iii','P4':'probability_volume_iv',
              'AM1':'mathematical_analysis_i','AM2':'mathematical_analysis_ii','RTPC':'extended_differentiation_integration',
-             'RU':'fractional_calculus','FSG':'function_space_geometry','AZ1':'complex_analysis_i'}
+             'RU':'fractional_calculus','RRZ':'ordinary_differential_equations','FSG':'function_space_geometry','AZ1':'complex_analysis_i'}
 
 def catalog(root):
     data=json.loads((root/'catalog/books.json').read_text(encoding='utf-8'))
