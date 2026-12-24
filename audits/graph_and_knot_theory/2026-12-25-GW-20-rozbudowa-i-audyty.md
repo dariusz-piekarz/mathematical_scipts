@@ -36,3 +36,10 @@
 
 ## Rewalidacja delty
 - CI 51688908460/job 159782219872: testy 579 i legacy PASS, strict wykrył 1 zapis ręcznego numeru rozdziału w cytowaniu zewnętrznego źródła Thurstona („rozdział 1”), nie błąd matematyczny. Poprzedni lokalny zapis strict był zbyt optymistyczny: sprawdzono licznik terminologii, ale pominięto kod wyjścia. Zmieniono wyłącznie cytowanie na „część I, s. 4”; zachowano numerację i treść matematyczną. Izolowany strict po korekcie: kod wyjścia 0, manual_chapter_numbers 0. Zmiana rewalidowana jako delta R3/S3, bez powtarzania audytów matematycznych.
+
+## Odbiór formalny 25 XII
+- Commit delty 0f0691d128a933ae1ec0df64eff929b8feaded4c, blob 9bb76572d3910d96b5d0c8c8adb07488091e3cc0.
+- GW20 delta 51689782769 job159785107654 PASS, notation/Polish/routery 2/3–3/3 PASS; poprzedni strict fail tylko ręczny numer cytowanego rozdziału, poprawiony. Structural full jobs nie wyzwolone przy istniejącym rozdziale, strict 59/59 PASS.
+- Canonical 51689782751 PASS; Reader przed jednowierszową deltą 1225/1225, 1471 etykiet, zero błędów; delta cytowania bez zmian odsyłaczy.
+- Pełny lokalny PDF delty 681 stron, 4570047 B bez ostrzeżeń; wizualnie strona 528 poprawna, wcześniejszy pełny przegląd 522–540.
+- Pełne 2M+2DG, E3/R3/S3; 18 dowodów, 8 przykładów, 3 TikZ; 579 nowych i 2732 starszych testów PASS; rewalidacja jednowierszowej delty.
