@@ -1,0 +1,417 @@
+\chapter{Jawna i niejawna metoda Eulera}
+\label{rrz:ch:euler-methods}
+
+W obliczeniach numerycznych przybliżamy rozwiązanie
+na skończonym zbiorze węzłów czasowych. Rozróżnimy
+błąd jednego kroku, błąd globalny i stabilność
+metody. W szczególności metoda może być zbieżna
+na ustalonym przedziale dla małych kroków, lecz
+dla ustalonego zbyt dużego kroku źle odwzorowywać
+zanikające rozwiązanie.
+
+\section{Siatka, schemat i błąd lokalny}
+
+Niech $a<b$ będą rzeczywiste, $n\in\mathbb N$, $n\ge1$
+i niech $f:[a,b]\times\R^n\to\R^n$ będzie ciągła.
+Zakładamy globalny warunek Lipschitza w stanie:
+istnieje $L\ge0$ takie, że
+$\|f(t,u)-f(t,v)\|\le L\|u-v\|$ dla
+$t\in[a,b]$, $u,v\in\R^n$.
+Rozpatrujemy zagadnienie
+\begin{equation}
+ y'=f(t,y),\qquad y(a)=y_0\in\R^n .
+ \label{rrz:eq:numerical-ivp}
+\end{equation}
+Przez $y\in C^1([a,b];\R^n)$ oznaczamy jego jedyne
+rozwiązanie. Istotnie przedłużamy pole do $[a-1,b+1]$
+przez $\widehat f(t,u)=f(\min(b,\max(a,t)),u)$; jest ciągłe
+i ma tę samą stałą Lipschitza. Twierdzenie
+\ref{rrz:thm:picard-global-strip} stosujemy z $t_0=a$
+we wnętrzu większego przedziału, a wynik ograniczamy do
+$[a,b]$. Jedyność na tym przedziale wynika także z nierówności
+Gronwalla (twierdzenie \ref{rrz:thm:gronwall-continuous})
+zastosowanej do normy różnicy dwóch rozwiązań o tej samej danej.
+Niech $N\in\mathbb N$, $N\ge1$ i $h=(b-a)/N>0$.
+Definiujemy węzły $t_j=a+jh$, $j=0,\ldots,N$.
+Szukamy przybliżeń $Y_j\in\R^n$ do $y(t_j)$, $0\le j\le N$.
+Norma jest euklidesowa.
+
+\begin{definicja}[Schematy metod Eulera]
+Jawna metoda Eulera jest dana przez
+\begin{equation}
+ Y_{j+1}=Y_j+h f(t_j,Y_j),\qquad Y_0\in\R^n,
+ \label{rrz:eq:euler-explicit}
+\end{equation}
+a niejawna metoda Eulera przez
+\begin{equation}
+ Y_{j+1}=Y_j+h f(t_{j+1},Y_{j+1}),\qquad Y_0\in\R^n,
+ \label{rrz:eq:euler-implicit}
+\end{equation}
+dla $j=0,\ldots,N-1$. Standardowo $Y_0=y_0$, ale do
+badania wpływu danych dopuszczamy przybliżony $Y_0$.
+\end{definicja}
+Pierwsza formuła przybliża ruch po stycznej w
+początku kroku, druga wymaga rozwiązania na nowy
+stan z wektorem pola w końcu kroku.
+W obu przypadkach inspiracją jest dokładna identyczność
+\[
+ y(t_{j+1})=y(t_j)+\int_{t_j}^{t_{j+1}}
+                        f(s,y(s))\,\mathrm ds,
+\]
+w której całkę zastępujemy prostokątem odpowiednio
+lewym i prawym.
+
+\begin{definicja}[Defekt kroku i błąd globalny]
+Dla dokładnego rozwiązania definiujemy defekty
+\[
+ d_j^E=y(t_{j+1})-y(t_j)-h f(t_j,y(t_j)),\qquad
+ d_j^I=y(t_{j+1})-y(t_j)-h f(t_{j+1},y(t_{j+1})).
+\]
+Znormalizowane defekty to $d_j^E/h$ i $d_j^I/h$,
+$j=0,\ldots,N-1$, natomiast
+błąd globalny to $e_j=Y_j-y(t_j)$ i jego maksimum
+$\max_{0\le j\le N}\|e_j\|$ na siatce. Mówimy, że metoda
+jest zgodna, gdy maksimum norm znormalizowanych defektów
+dąży do zera przy $N\to\infty$ ($h\downarrow0$).
+Przy dokładnej danej początkowej rząd globalny co najmniej
+$p$ oznacza $\max_j\|e_j\|\le Ch^p$ dla pewnego $C$
+niezależnego od dostatecznie dużego $N$.
+\end{definicja}
+
+\begin{stwierdzenie}[Defekty metod Eulera]
+\label{rrz:prop:euler-defect}
+Jeżeli $y\in C^2([a,b];\R^n)$ i
+$M=\max_{t\in[a,b]}\|y''(t)\|$, to
+$\|d_j^E\|,\|d_j^I\|\le Mh^2/2$.
+\end{stwierdzenie}
+\begin{proof}
+Dla metody jawnej z podstawowego twierdzenia
+rachunku całkowego
+\[
+ d_j^E=\int_{t_j}^{t_{j+1}} (y'(s)-y'(t_j))\,\mathrm ds.
+\]
+Różnica pochodnych jest równa
+$y'(s)-y'(t_j)=\int_{t_j}^s y''(r)\,\mathrm dr$,
+więc jej norma jest ograniczona przez $M(s-t_j)$
+(z nierówności normy całki wynikającej z nierówności
+trójkąta dla sum Riemanna). Stąd
+$\|d_j^E\|\le M\int_{t_j}^{t_{j+1}}(s-t_j)\,\mathrm ds=Mh^2/2$.
+W metodzie niejawnej
+$d_j^I=\int_{t_j}^{t_{j+1}}[y'(s)-y'(t_{j+1})]\,\mathrm ds$,
+gdzie różnica jest równa $-\int_s^{t_{j+1}}y''(r)\,\mathrm dr$,
+więc analogicznie
+$\|d_j^I\|\le
+M\int_{t_j}^{t_{j+1}}(t_{j+1}-s)\,\mathrm ds=Mh^2/2$.
+\end{proof}
+Wszystkie całki są klasycznymi całkami Riemanna
+po współrzędnych. Zatem defekt pojedynczego kroku
+obu metod ma rząd $O(h^2)$, a znormalizowany
+defekt rząd $O(h)$; dla rzędu globalnego potrzebujemy
+jeszcze oszacowania narastania błędów.
+
+\section{Dyskretne oszacowanie błędu}
+
+\begin{lemat}[Dyskretna nierówność Gronwalla]
+\label{rrz:lem:discrete-gronwall}
+Niech $h>0$, $N\in\mathbb N$, $N\ge1$, $t_j=a+jh$
+dla $a\in\R$. Jeśli ciąg $u_0,\ldots,u_N$ jest nieujemny,
+$a_0,b_0\ge0$ i
+$u_{j+1}\le(1+a_0h)u_j+h b_0$ dla
+$j=0,\ldots,N-1$, to
+\[
+ u_j\le(1+a_0h)^j u_0+
+ h b_0\sum_{k=0}^{j-1}(1+a_0h)^k
+ \le e^{a_0(t_j-a)}(u_0+b_0(t_j-a)).
+\]
+Pusta suma dla $j=0$ oznacza zero.
+\end{lemat}
+\begin{proof}
+Pierwszą nierówność otrzymujemy przez indukcję:
+podstawiamy ograniczenie $u_j$ do rekurencji,
+a mnożenie przez $1+a_0h$ i dodanie $hb_0$
+powiększa sumę o wyraz z wykładnikiem zero.
+Ponieważ $1+x\le e^x$ dla $x\ge0$, wszystkie
+potęgi występujące w ograniczeniu są nie większe
+od $e^{a_0(t_j-a)}$. W sumie jest $j$ wyrazów,
+a $jh=t_j-a$, co daje drugą nierówność.
+\end{proof}
+
+\begin{twierdzenie}[Zbieżność jawnej metody Eulera]
+\label{rrz:thm:euler-explicit-convergence}
+Przy założeniach sekcji pierwszej i $y\in C^2$
+błąd jawnej metody Eulera spełnia
+\[
+ \max_{0\le j\le N}\|e_j\|
+ \le e^{L(b-a)}\left(\|e_0\|+\frac{M(b-a)}2 h\right).
+\]
+Jeżeli $Y_0=y_0$, metoda ma globalny rząd co najmniej
+jeden na ustalonym przedziale $[a,b]$.
+\end{twierdzenie}
+\begin{proof}
+Odejmujemy od schematu jawnego identyczność,
+którą spełniają dokładne wartości:
+\[
+ e_{j+1}=e_j+h(f(t_j,Y_j)-f(t_j,y(t_j)))-d_j^E.
+\]
+Z warunku Lipschitza i oszacowania defektu
+\ref{rrz:prop:euler-defect} wynika
+$\|e_{j+1}\|\le(1+hL)\|e_j\|+Mh^2/2$.
+Stosujemy lemat \ref{rrz:lem:discrete-gronwall}
+z $a_0=L$, $b_0=Mh/2$ i bierzemy maksimum
+po $j$. Przy $e_0=0$ prawa strona jest
+stałą niezależną od $h$ razy $h$.
+\end{proof}
+
+\begin{stwierdzenie}[Istnienie kroku niejawnego]
+\label{rrz:prop:euler-implicit-existence}
+Jeśli $hL<1$, dla dowolnych $Y_j\in\R^n$
+i $t_{j+1}\in[a,b]$ równanie
+\eqref{rrz:eq:euler-implicit} ma dokładnie
+jedno rozwiązanie $Y_{j+1}$, otrzymywane jako
+granica iteracji
+$z_{k+1}=Y_j+h f(t_{j+1},z_k)$ od dowolnego
+$z_0\in\R^n$.
+\end{stwierdzenie}
+\begin{proof}
+Odwzorowanie $T:\R^n\to\R^n$, $T(z)=Y_j+h f(t_{j+1},z)$,
+jest samoprzekształceniem zupełnej przestrzeni $\R^n$,
+$\|T(z)-T(w)\|\le hL\|z-w\|$ z $hL<1$.
+Punkt stały spełnia dokładnie równanie niejawnego kroku.
+Twierdzenie Banacha o punkcie stałym zapewnia
+istnienie i jedyność, a także zbieżność iteracji; z oszacowania
+geometrycznego ogona różnic iteratów mamy
+$\|z_k-Y_{j+1}\|\le hL(1-hL)^{-1}\|z_k-z_{k-1}\|$ dla $k\ge1$.
+Jeżeli $hL=0$, odwzorowanie jest stałe i
+rozwiązanie uzyskujemy już po jednym kroku.
+\end{proof}
+
+\begin{twierdzenie}[Zbieżność niejawnej metody Eulera]
+\label{rrz:thm:euler-implicit-convergence}
+Przy $hL\le1/2$ oraz $y\in C^2$ niejawna metoda
+Eulera jest określona na całej siatce i
+\[
+ \max_{0\le j\le N}\|e_j\|
+ \le e^{2L(b-a)}(\|e_0\|+M(b-a)h).
+\]
+Dla dokładnej danej początkowej jej globalny
+rząd jest więc co najmniej jeden.
+\end{twierdzenie}
+\begin{proof}
+Istnienie każdego kroku wynika ze stwierdzenia
+\ref{rrz:prop:euler-implicit-existence}.
+Odejmując dokładne wartości od schematu niejawnego,
+\[
+ e_{j+1}=e_j+h(f(t_{j+1},Y_{j+1})
+            -f(t_{j+1},y(t_{j+1})))-d_j^I,
+\]
+otrzymujemy
+$(1-hL)\|e_{j+1}\|\le\|e_j\|+Mh^2/2$.
+Ponieważ $0\le hL\le1/2$,
+$(1-hL)^{-1}\le1+2hL$ i $(1-hL)^{-1}\le2$.
+Zatem
+$\|e_{j+1}\|\le(1+2hL)\|e_j\|+Mh^2$.
+Dyskretna nierówność Gronwalla z
+$a_0=2L$, $b_0=Mh$ daje tezę.
+\end{proof}
+
+\begin{wniosek}[Zbieżność bez drugiej pochodnej]
+Dla $y\in C^1([a,b];\R^n)$ niech
+$\omega(h)=\sup_{|s-t|\le h,\ s,t\in[a,b]}
+\|y'(s)-y'(t)\|$ będzie modułem ciągłości pochodnej.
+Z jednostajnej ciągłości $\omega(h)\to0$.
+Wzory całkowe defektów dają $\|d_j^E\|,\|d_j^I\|\le h\omega(h)$,
+zatem obie metody są zgodne.
+Powtarzając oszacowanie błędu globalnego z
+$Mh^2/2$ zastąpionym przez $h\omega(h)$, otrzymujemy
+odpowiednio
+$e^{L(b-a)}(\|e_0\|+(b-a)\omega(h))$ i
+$e^{2L(b-a)}(\|e_0\|+2(b-a)\omega(h))$
+dla maksimum norm błędów (w drugim przypadku $hL\le1/2$).
+Są to oszacowania zbieżne do zera dla dokładnej
+danej lub dla $\|e_0\|\to0$, ale bez założenia $C^2$
+nie gwarantują pierwszego rzędu.
+\end{wniosek}
+
+\begin{przyklad}[Niejawny krok i jego rozwiązanie]
+Dla $y'=-\tanh y$, $h=1/2$, $Y_j=1$, równanie
+kroku ma postać $z=1-\tfrac12\tanh z$.
+Ponieważ $|(-\tanh)'|\le1$, mamy $hL=1/2$,
+a iteracja $z_{k+1}=1-\tfrac12\tanh z_k$
+jest kontrakcją. Dla $z_0=1$ otrzymujemy
+$z_1\approx0{,}6192$, $z_2\approx0{,}7247$,
+$z_3\approx0{,}6901$. Oszacowanie błędu po
+$k$-tym kroku jest co najwyżej $|z_k-z_{k-1}|$,
+więc iterację można zakończyć po osiągnięciu
+żądanej dokładności.
+
+Warunek $hL<1$ jest wystarczający, ale niekonieczny
+do rozwiązywalności równania niejawnego.
+Dla $y'=-cy$, $c>0$, ma ono rozwiązanie
+$Y_{j+1}=Y_j/(1+hc)$ dla każdego $h>0$.
+Natomiast iteracja $z_{k+1}=Y_j-hc z_k$ dla
+$hc\ge1$ w ogólności nie zbiega, mimo że rozwiązanie
+istnieje. Nie należy więc utożsamiać rozwiązywalności
+kroku ze zbieżnością tej konkretnej iteracji.
+\end{przyklad}
+
+\begin{przyklad}[Dokładna zależność błędu od kroku]
+Dla $y'=-y$, $y(0)=1$ na $[0,1]$ rozwiązanie
+to $e^{-t}$. Dla $h=1/N$ jawna metoda daje
+$Y_j=(1-h)^j$, a niejawna $Y_j=(1+h)^{-j}$.
+Dla $0<h<1$ z rozwinięcia logarytmu:
+\[
+ \begin{aligned}
+ N\log(1-h)&=-1-h/2+O(h^2),\\
+ -N\log(1+h)&=-1+h/2+O(h^2).
+ \end{aligned}
+\]
+Zatem błędy w $t=1$ wynoszą odpowiednio
+$Y_N-e^{-1}=-e^{-1}h/2+O(h^2)$ i
+$Y_N-e^{-1}=e^{-1}h/2+O(h^2)$.
+Oba rzędy są dokładnie pierwsze w tym przykładzie
+i mają przeciwne znaki. Dla $N=4$ otrzymujemy
+$Y_N^E=(3/4)^4=0{,}31640625$,
+$Y_N^I=(4/5)^4=0{,}4096$, wobec
+$e^{-1}\approx0{,}36787944$.
+\end{przyklad}
+
+\section{Stabilność względem zaburzeń kroku}
+
+W praktyce w każdym kroku pojawiają się dodatkowe
+zaburzenia, np. wskutek niedokładnego rozwiązania
+równania niejawnego. Niech wygenerowana siatka
+$\widetilde Y_j$ spełnia schemat jawny z dodanym
+wektorem $\xi_j\in\R^n$ w kroku:
+$\widetilde Y_{j+1}=\widetilde Y_j+
+h f(t_j,\widetilde Y_j)+\xi_j$.
+Analogicznie dla niejawnego zaburzonego
+schematu możemy zapisać resztę
+$\widetilde Y_{j+1}-\widetilde Y_j-
+h f(t_{j+1},\widetilde Y_{j+1})=\xi_j$.
+
+\begin{stwierdzenie}[Propagacja zaburzeń]
+\label{rrz:prop:euler-perturbations}
+Jeśli $Y$ jest ciągiem niezaburzonych stanów, to dla metody
+jawnej
+\[
+ \|\widetilde Y_j-Y_j\|
+ \le e^{L(t_j-a)}\left(\|\widetilde Y_0-Y_0\|
+                          +\sum_{k=0}^{j-1}\|\xi_k\|\right).
+\]
+Dla niejawnej metody przy $hL\le1/2$ mamy
+\[
+ \|\widetilde Y_j-Y_j\|\le e^{2L(t_j-a)}
+       \left(\|\widetilde Y_0-Y_0\|+2\sum_{k=0}^{j-1}\|\xi_k\|\right).
+\]
+\end{stwierdzenie}
+\begin{proof}
+Dla różnicy stanów odejmujemy oba schematy.
+W jawnym przypadku dostajemy rekurencję
+$u_{j+1}\le(1+hL)u_j+\|\xi_j\|$,
+gdzie $u_j=\|\widetilde Y_j-Y_j\|$.
+Iterowanie daje
+$u_j\le(1+hL)^j u_0+
+\sum_{k=0}^{j-1}(1+hL)^{j-1-k}\|\xi_k\|$.
+Ograniczamy potęgi przez $e^{L(t_j-a)}$.
+Dla niejawnego przypadku
+$(1-hL)u_{j+1}\le u_j+\|\xi_j\|$,
+a założenie o kroku daje
+$u_{j+1}\le(1+2hL)u_j+2\|\xi_j\|$.
+Ten sam argument kończy dowód.
+\end{proof}
+W szczególności gdy każdy błąd kroku ma normę
+co najwyżej stała razy $h^2$, suma po $N=(b-a)/h$
+krokach ma rząd $O(h)$ i zachowuje gwarantowany rząd globalny co najmniej jeden,
+jeżeli także $\|\widetilde Y_0-y_0\|=O(h)$. Gdy błędy kroków
+mają stałą wielkość niezależną od kroku, uzyskane
+oszacowanie może rosnąć jak $1/h$ i to jest możliwe:
+dla $y'=0$ i stałej niezerowej reszty $\xi_j=\xi$
+błąd po $N$ krokach (z dokładnej danej) wynosi $N\xi$.
+
+\section{Stabilność bezwzględna}
+
+Zbieżność dla $h\to0$ nie jest tym samym co
+zachowanie metody w długim czasie dla ustalonego
+kroku. Rozpatrujemy równanie testowe
+$y'=\lambda y$, $\lambda\in\C$, na całej osi czasu.
+Jest to równoważne układowi rzeczywistemu dwuwymiarowemu, jeśli $\lambda$ jest nierzeczywista.
+Rozwiązanie zanika w dodatnim czasie dla
+$\operatorname{Re}\lambda<0$.
+Niech $h>0$, $z=h\lambda$, $t_j=jh$ dla $j\ge0$ i
+$Y_0=y(0)\in\C$. Dokładne rozwiązanie $y(t)=e^{\lambda t}Y_0$
+ma moduł $e^{\operatorname{Re}\lambda t}|Y_0|$. Schematy metod Eulera przyjmują
+postać $Y_{j+1}=R(z)Y_j$, gdzie
+\[
+ R_E(z)=1+z,\qquad R_I(z)=\frac1{1-z}\quad(z\ne1).
+\]
+Dla $z=1$ w metodzie niejawnej równanie ma postać
+$0\cdot Y_{j+1}=Y_j$, więc nie ma rozwiązania dla $Y_j\ne0$,
+a dla $Y_j=0$ rozwiązanie nie jest jednoznaczne.
+Funkcję $R$ nazywamy funkcją stabilności metody
+dla równania testowego. Obszarem stabilności
+bezwzględnej asymptotycznej nazywamy zbiór
+tych $z$, dla których iteracje są określone
+i $|R(z)|<1$ (dla każdego początkowego stanu
+dążą wtedy do zera). Granica $|R(z)|=1$
+daje ograniczoność bez zanikania niezerowej danej.
+
+\begin{stwierdzenie}[Obszary stabilności metod Eulera]
+\label{rrz:prop:euler-stability-regions}
+Dla jawnej metody Eulera obszar stabilności
+bezwzględnej to dysk $|1+z|<1$.
+Dla niejawnej metody Eulera jest to zbiór
+$|1-z|>1$. W szczególności obejmuje on całą
+otwartą lewą półpłaszczyznę.
+\end{stwierdzenie}
+\begin{proof}
+Bezpośrednio podstawiamy funkcje $R_E,R_I$
+do warunku $|R|<1$. Jeśli $\operatorname{Re}z<0$,
+to $|1-z|^2=1-2\operatorname{Re}z+|z|^2>1$,
+więc niejawna metoda Eulera jest stabilna dla takiego $z$.
+\end{proof}
+
+Dla rzeczywistego $\lambda=-c$, $c>0$, warunek
+jawny to $|1-hc|<1$, czyli $0<h<2/c$.
+Dla $0<h<1/c$ dyskretne rozwiązanie dodatnie
+zanika bez zmiany znaku, dla $h=1/c$ znika po pierwszym kroku, a
+przy $1/c<h<2/c$
+zanika z naprzemiennym znakiem, choć dokładne
+rozwiązanie dodatnie znaku nie zmienia.
+Dla $h=2/c$ ma stałą amplitudę, a dla $h>2/c$
+rośnie co do modułu mimo dokładnego zaniku.
+Niejawna metoda Eulera ma współczynnik $1/(1+hc)$
+z przedziału $(0,1)$ dla każdego $h>0$.
+
+\begin{przyklad}[Szybkie i wolne składowe]
+Dla układu
+$x'=-x$, $y'=-100y$
+dokładne rozwiązania zanikają, lecz jawna metoda Eulera
+z krokiem $h=0{,}03$ daje mnożniki $0{,}97$ i $-2$.
+Dla każdego niezerowego $y_0$ druga składowa
+rośnie wykładniczo w liczbie kroków. Niejawny
+Euler dla tego samego kroku daje
+$1/1{,}03$ i $1/4$; obie składowe zanikają.
+Różnica skal czasowych będzie punktem wyjścia
+do sztywności zagadnień różniczkowych.
+\end{przyklad}
+
+\begin{przyklad}[Sztuczny wzrost i sztuczne tłumienie oscylatora]
+Dla $y'=i\omega y$ z $\omega>0$ rozwiązanie
+dokładne zachowuje moduł. Jawna metoda Eulera
+ma mnożnik $1+ih\omega$, którego moduł
+$\sqrt{1+h^2\omega^2}>1$ dla każdego $h>0$:
+w kolejnych krokach powstaje sztuczny wzrost.
+Niejawna metoda Eulera ma mnożnik
+$(1-ih\omega)^{-1}$ o module
+$(1+h^2\omega^2)^{-1/2}<1$, więc powstaje
+sztuczne tłumienie. Sam test stabilności dla
+zanikających rozwiązań nie oznacza zachowania
+energii w układach oscylacyjnych.
+\end{przyklad}
+
+\paragraph{Podsumowanie.}
+Obie metody Eulera są globalnie pierwszego rzędu
+przy dostatecznej regularności i warunku Lipschitza.
+Niejawny schemat wymaga rozwiązywania równania,
+ale znacznie lepiej odwzorowuje zanikanie dla
+ujemnych wartości własnych przy dużym kroku.

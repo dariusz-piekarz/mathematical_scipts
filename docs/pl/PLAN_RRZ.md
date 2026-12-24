@@ -41,7 +41,7 @@ Decyzja Dariusza: osobny, porządny wykład, bez dublowania rozwiniętej teorii 
 | RRZ-27 | Orbity okresowe, odwzorowanie Poincarégo, stabilność cykli | odbiór matematyczny i standardy zakończone |
 | RRZ-28 | Bifurkacje siodło–węzeł, transkrytyczna, widłowa i Hopfa | odbiór matematyczny i standardy zakończone |
 | RRZ-29 | Układy zachowawcze i rozpraszające, równania Lagrange’a i Hamiltona, całki pierwsze, separatrysy | odbiór matematyczny i standardy zakończone |
-| RRZ-30 | Jawna i niejawna metoda Eulera: zgodność, stabilność, zbieżność, błąd globalny | plan |
+| RRZ-30 | Jawna i niejawna metoda Eulera: zgodność, stabilność, zbieżność, błąd globalny | odbiór matematyczny i standardy zakończone |
 | RRZ-31 | Metody Rungego–Kutty, rząd, estymacja błędu i adaptacja kroku | plan |
 | RRZ-32 | Metody Adamsa i BDF, warunki Dahlquista | plan |
 | RRZ-33 | Sztywność, A-stabilność, L-stabilność, metody symplektyczne | plan |
