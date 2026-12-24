@@ -1,0 +1,849 @@
+\chapter{Sterowanie dyskretne i próbkowanie}
+\label{ch:ts14-sampling}
+\index{próbkowanie}
+\index{ekstrapolator zerowego rzędu}
+\index{aliasing}
+\index{dyskretyzacja}
+
+\noindent\textbf{Cel rozdziału.}
+Wcześniejsze rozdziały rozważały układy ciągłe i dyskretne
+jako dwa rodzaje równań stanu. W zastosowaniach regulator
+dyskretny często współpracuje z obiektem ciągłym.
+Wyprowadzimy dokładny model stanu przy stałym sterowaniu
+między kolejnymi momentami próbkowania. Ustalimy,
+które własności układu ciągłego zachowuje próbkowanie
+i kiedy traci się sterowalność lub obserwowalność.
+Odróżnimy dokładny model od przybliżeń numerycznych.
+
+\section{Próbkowanie i ekstrapolator zerowego rzędu}
+\label{sec:ts14-zoh}
+
+Niech \(A\in\mathbb R^{n\times n}\),
+\(B\in\mathbb R^{n\times m}\),
+\(C\in\mathbb R^{p\times n}\),
+\(D\in\mathbb R^{p\times m}\), gdzie \(n,m,p\ge1\),
+oraz
+\[
+ \dot x(t)=Ax(t)+Bu(t),\qquad y(t)=Cx(t)+Du(t).
+\]
+W dowodach spektralnych korzystamy także z zespolenia
+macierzy; wymiar rzeczywisty i zespolony par
+sterowalnych rozliczono w Rozdziale~\ref{ch:lin25-control}.
+Ustalmy okres próbkowania \(h>0\)
+oraz momenty \(t_k=kh\), \(k\in\mathbb N_0\).
+
+\begin{definicja}[Ekstrapolator zerowego rzędu]
+\label{def:ts14-zoh}
+Dla ciągu sterowań \((u_k)_{k\ge0}\) w \(\mathbb R^m\)
+jego ekstrapolacją zerowego rzędu (ang. \emph{zero-order hold},
+ZOH) jest funkcja \(u:[0,\infty)\to\mathbb R^m\) dana przez
+\[
+ u(t)=u_k\quad\text{dla }kh\le t<(k+1)h .
+\]
+Przyjmujemy wartości prawostronne na granicach przedziałów.
+Stan jest ciągły w chwilach przełączenia, lecz wyjście
+przy \(D\ne0\) może skakać.
+\end{definicja}
+
+\begin{twierdzenie}[Dokładna dyskretyzacja ZOH]
+\label{thm:ts14-zoh}
+Dla wejścia z Definicji~\ref{def:ts14-zoh} i stanu początkowego
+\(x(0)=x_0\) oznaczmy \(x_k=x(kh)\), \(y_k=y(kh)\).
+Wówczas
+\begin{equation}
+ x_{k+1}=A_hx_k+B_hu_k,\qquad y_k=Cx_k+Du_k,
+ \label{eq:ts14-model}
+\end{equation}
+gdzie
+\[
+ A_h=e^{hA},\qquad B_h=\int_0^h e^{tA}B\,\mathrm dt.
+\]
+Ponadto dla \(0\le r\le h\)
+\[
+ x(kh+r)=e^{rA}x_k+B_r u_k,\qquad
+ B_r=\int_0^r e^{tA}B\,\mathrm dt .
+\]
+W szczególności model dyskretny wyznacza dokładne próbki
+rozwiązania ciągłego, a dodatkowy wzór rekonstruuje cały stan
+między sąsiednimi próbkami.
+\end{twierdzenie}
+\begin{proof}
+Na każdym przedziale \([kh,(k+1)h]\) rozwiązujemy równanie
+z ciągłym, stałym wejściem \(u_k\) we wnętrzu przedziału
+i początkiem \(x_k\). Wzór zmienności stałych z
+Twierdzenia~\ref{thm:lin28-variation} daje dla
+\(0\le r\le h\)
+\[
+ x(kh+r)=e^{rA}x_k+
+ \int_{kh}^{kh+r} e^{(kh+r-t)A}Bu_k\,\mathrm dt .
+\]
+Podstawienie \(v=kh+r-t\) daje
+\(\int_0^r e^{vA}B\,\mathrm dv\,u_k\).
+Całki są zwykłymi współczynnikowymi całkami Riemanna
+ciągłych funkcji macierzowych. Poszczególne rozwiązania
+sklejamy ciągle na krańcach przedziałów; pochodna
+może mieć skok, a równanie jest spełnione we wnętrzach
+przedziałów. Dla \(r=h\) dostajemy rekurencję próbek
+stanu, a wzór na \(y_k\) wynika z przyjęcia \(u(kh)=u_k\).
+Wartość sterowania na pojedynczym końcu przedziału nie
+wpływa na całkę stanu.
+\end{proof}
+
+\begin{stwierdzenie}[Wyznaczanie macierzy dyskretyzacji]
+\label{prop:ts14-block}
+Dla \(h\ge0\) zachodzi identyczność
+\[
+ \exp\left(h\begin{pmatrix}A&B\\0&0\end{pmatrix}\right)
+ =\begin{pmatrix}A_h&B_h\\0&I_m\end{pmatrix},
+\]
+gdzie dolne bloki zerowe mają rozmiary odpowiednio
+\(m\times n\) i \(m\times m\).
+Jeśli \(A\) jest odwracalna, to
+\[
+ B_h=A^{-1}(e^{hA}-I_n)B.
+\]
+Dla dowolnej \(A\) zachodzi ponadto
+\[
+ B_h=\sum_{j=0}^\infty\frac{h^{j+1}}{(j+1)!}A^jB.
+\]
+\end{stwierdzenie}
+\begin{proof}
+Oznaczmy macierz blokową po lewej przez \(M\).
+Dla \(j\ge1\) indukcja daje
+\(M^j=\left(\begin{smallmatrix}A^j&A^{j-1}B\\0&0\end{smallmatrix}\right)\).
+Podstawiając do szeregu wykładniczego macierzy
+i uwzględniając wyraz \(j=0\), otrzymujemy
+w górnym prawym bloku szereg z tezy.
+Szereg dla \(e^{tA}B\) jest jednostajnie zbieżny dla
+\(t\in[0,h]\), co wynika z majoranty
+\(\|B\|\sum_{j\ge0}(h\|A\|)^j/j!\).
+Całkując wyraz po wyrazie, dostajemy ten sam szereg
+dla \(B_h\). Na koniec \(AB_h=(e^{hA}-I_n)B\) wynika
+z całkowania pochodnej \(t\mapsto e^{tA}B\).
+Jeżeli \(A\) jest odwracalna, mnożymy przez \(A^{-1}\).
+\end{proof}
+
+Nie stosujemy wzoru z \(A^{-1}\) dla osobliwej macierzy.
+Postać blokowa i szereg obowiązują także wtedy.
+
+\begin{przyklad}[Dokładna dyskretyzacja podwójnego całkowania]
+\label{prz:ts14-double-integrator}
+Niech \(\dot x_1=x_2\), \(\dot x_2=u\), czyli
+\[
+ A=\begin{pmatrix}0&1\\0&0\end{pmatrix},\qquad
+ B=\begin{pmatrix}0\\1\end{pmatrix}.
+\]
+Ponieważ \(A^2=0\), dla każdego \(h>0\)
+\[
+ A_h=\begin{pmatrix}1&h\\0&1\end{pmatrix},\qquad
+ B_h=\begin{pmatrix}h^2/2\\h\end{pmatrix}.
+\]
+Współczynnik \(h^2/2\) pokazuje, że stałe wejście działa
+także na pierwszą składową w obrębie pojedynczego okresu.
+W tym przypadku \(A\) nie jest odwracalna, mimo że
+dokładna dyskretyzacja istnieje.
+\end{przyklad}
+
+\section{Stabilność i zachowanie między próbkami}
+\label{sec:ts14-stability}
+
+Dla układu bez wejścia dokładna macierz przejścia to
+\(A_h=e^{hA}\). Wiemy już z Twierdzenia~\ref{thm:lin23-sampling},
+że jest macierzą Schura dokładnie wtedy, gdy \(A\)
+jest macierzą Hurwitza. Przeniesienie ciągłego równania
+Lapunowa na dokładny model dyskretny zostało z kolei
+udowodnione w Twierdzeniu~\ref{thm:ts02-sampling-lyapunov}.
+Nie potrzeba ponawiać tych dowodów; zajmiemy się teraz
+odtwarzaniem zachowania z próbek.
+
+\begin{stwierdzenie}[Oszacowanie stanu w okresie próbkowania]
+\label{prop:ts14-intersample}
+Dla każdego ustalonego \(h>0\) istnieje \(M_h\ge1\)
+takie, że dla wszystkich \(k\ge0\) i \(r\in[0,h]\)
+przy ekstrapolacji zerowego rzędu zachodzi
+\[
+ \|x(kh+r)\|\le M_h(\|x_k\|+\|u_k\|).
+\]
+Analogiczne oszacowanie wyjścia obowiązuje dla \(0\le r<h\).
+Jeżeli próbki stanu i sterowania zanikają wykładniczo
+w \(k\), to całe przebiegi stanu i wyjścia zanikają
+wykładniczo w czasie ciągłym.
+Jeżeli oba ciągi są ograniczone, ograniczone są również
+całe ciągłe przebiegi.
+\end{stwierdzenie}
+\begin{proof}
+Wszystkie normy wektorowe są euklidesowe, macierzowe
+są normami indukowanymi. Odwzorowania
+\(r\mapsto e^{rA}\) i \(r\mapsto B_r\) są ciągłe
+na \([0,h]\), więc ich normy mają skończone maksima.
+Przyjmujemy
+\[
+ M_h=\max\left(1,\max_{0\le r\le h}\|e^{rA}\|,
+                     \max_{0\le r\le h}\|B_r\|\right).
+\]
+Wzór z Twierdzenia~\ref{thm:ts14-zoh} daje oszacowanie.
+Dla wyjścia stosujemy
+\(\|y(kh+r)\|\le\|C\|\|x(kh+r)\|+\|D\|\|u_k\|\)
+dla \(r<h\); wartość na kolejnym końcu należy już do
+następnego okresu.
+Jeśli \(\|x_k\|+\|u_k\|\le c e^{-\alpha k}\)
+dla \(c\ge0\), \(\alpha>0\), to dla \(t=kh+r\),
+\(0\le r<h\), mamy \(k>t/h-1\), a zatem
+\(e^{-\alpha k}\le e^\alpha e^{-(\alpha/h)t}\).
+Wraz z poprzednimi oszacowaniami daje to zanik całych
+przebiegów. Dla ciągów ograniczonych wystarczy wspólny
+kres górny norm.
+\end{proof}
+
+Założenie o sterowaniu jest istotne: nie można bez
+kontroli wejścia wnioskować o zachowaniu całego
+przebiegu z samych stanów w chwilach próbkowania.
+
+\section{Sterowalność i obserwowalność po próbkowaniu}
+\label{sec:ts14-preservation}
+
+Niech \(F_h(A)=\int_0^h e^{tA}\,\mathrm dt\), tak że
+\(B_h=F_h(A)B\). Dla wartości własnej \(\lambda\in\mathbb C\)
+oznaczmy
+\[
+ f_h(\lambda)=\int_0^h e^{t\lambda}\,\mathrm dt
+ =\begin{cases}(e^{h\lambda}-1)/\lambda,&\lambda\ne0,\\
+ h,&\lambda=0.
+ \end{cases}
+\]
+Jeśli \(\varphi A=\lambda\varphi\) dla wiersza
+\(\varphi\in(\mathbb C^n)^*\), to z szeregu wynika
+\(\varphi e^{tA}=e^{t\lambda}\varphi\) i
+\(\varphi B_h=f_h(\lambda)\varphi B\).
+Jeśli \(Av=\lambda v\), to analogicznie
+\(e^{hA}v=e^{h\lambda}v\).
+
+\begin{stwierdzenie}[Własności konieczne przed próbkowaniem]
+\label{prop:ts14-necessary}
+Jeśli para \((A_h,B_h)\) jest sterowalna, to para
+\((A,B)\) jest sterowalna. Jeżeli para \((C,A_h)\)
+jest obserwowalna, to para \((C,A)\) jest obserwowalna.
+Te implikacje nie wymagają dodatkowych warunków na \(h>0\).
+\end{stwierdzenie}
+\begin{proof}
+Jeżeli \((A,B)\) nie jest sterowalna, z kryterium
+Popowa--Belevitcha--Hautusa
+(Twierdzenie~\ref{thm:lin25-pbh}) istnieje niezerowy
+wiersz \(\varphi\) taki, że \(\varphi A=\lambda\varphi\)
+i \(\varphi B=0\).
+Powyższe identyczności dają
+\(\varphi A_h=e^{h\lambda}\varphi\) oraz
+\(\varphi B_h=0\), co przeczy sterowalności próbkowanej.
+Jeżeli \((C,A)\) nie jest obserwowalna, to z
+Wniosku~\ref{cor:lin25-pbh-observe} istnieje niezerowy
+\(v\) z \(Av=\lambda v\), \(Cv=0\).
+Wówczas \(A_hv=e^{h\lambda}v\) i \(Cv=0\).
+Ponowne zastosowanie kryterium daje nieobserwowalność
+próbkowaną.
+\end{proof}
+
+\begin{lemat}[Przestrzenie własne wykładniczej macierzy]
+\label{lem:ts14-eigenspaces}
+Niech \(h>0\) i niech funkcja \(\lambda\mapsto e^{h\lambda}\)
+będzie różnowartościowa na skończonym zbiorze \(\sigma(A)\).
+Wtedy dla \(\lambda\in\sigma(A)\)
+\[
+ \ker(e^{hA}-e^{h\lambda}I_n)=\ker(A-\lambda I_n).
+\]
+Analogiczna równość zachodzi dla lewych przestrzeni
+własnych (wierszy).
+\end{lemat}
+\begin{proof}
+Zespolamy macierz i rozkładamy przestrzeń na uogólnione
+przestrzenie własne \(V_\mu\) macierzy \(A\).
+Na \(V_\mu\) ograniczenie \(A\) ma postać \(\mu I+N_\mu\)
+z nilpotentną macierzą \(N_\mu\), a ograniczenie
+\(e^{hA}\) ma postać \(e^{h\mu}e^{hN_\mu}\).
+Jeżeli \(\mu\ne\lambda\), macierz
+\(e^{h\mu}e^{hN_\mu}-e^{h\lambda}I\)
+jest odwracalna: jest sumą niezerowej wielokrotności
+identyczności i nilpotentnej macierzy, a jej odwrotność
+otrzymujemy ze skończonego szeregu geometrycznego.
+Jeśli \(\mu=\lambda\), mamy
+\[
+ e^{hA}-e^{h\lambda}I
+ =e^{h\lambda}N_\lambda
+ \left(hI+\frac{h^2}{2!}N_\lambda+\cdots\right)
+ \quad\text{na }V_\lambda .
+\]
+Szereg jest skończony z uwagi na nilpotentność.
+Czynnik w nawiasie jest odwracalny i komutuje z
+\(N_\lambda\), więc jądro jest dokładnie
+\(\ker N_\lambda\).
+Wszystkie pozostałe bloki mają jądro zerowe, co daje
+równość prawych przestrzeni własnych.
+Lewą wersję dostajemy, stosując wynik do macierzy
+transponowanej \(A^T\), która ma to samo widmo;
+transponowanie przekształca wykładniczą macierz w
+wykładniczą macierz transponowaną.
+\end{proof}
+
+\begin{twierdzenie}[Wystarczający warunek zachowania sterowalności i obserwowalności]
+\label{thm:ts14-preservation}
+Załóżmy, że dla wszystkich różnych \(\lambda,\mu\in\sigma(A)\)
+\[
+ h(\lambda-\mu)\notin2\pi i\mathbb Z .
+\]
+Jeżeli ponadto \(f_h(\lambda)\ne0\) dla każdego
+\(\lambda\in\sigma(A)\), to
+\[
+ (A_h,B_h)\text{ sterowalna}
+ \quad\Longleftrightarrow\quad(A,B)\text{ sterowalna}.
+\]
+Natomiast przy samym pierwszym warunku
+\[
+ (C,A_h)\text{ obserwowalna}
+ \quad\Longleftrightarrow\quad(C,A)\text{ obserwowalna}.
+\]
+\end{twierdzenie}
+\begin{proof}
+Pierwszy warunek jest równoważny różnowartościowości
+\(\lambda\mapsto e^{h\lambda}\) na widmie.
+Wobec Lematu~\ref{lem:ts14-eigenspaces} każdy niezerowy
+lewy wektor własny \(A_h\) odpowiada dokładnie jednej
+wartości własnej \(\lambda\) macierzy \(A\).
+Jeżeli \(\varphi B_h=0\), to
+\(f_h(\lambda)\varphi B=0\), a przy drugim warunku
+\(\varphi B=0\).
+Kryterium Popowa--Belevitcha--Hautusa daje pierwszą
+równoważność wraz ze Stwierdzeniem~\ref{prop:ts14-necessary}.
+W przypadku obserwowalności prawy wektor własny \(A_h\)
+jest wektorem własnym \(A\) na mocy tego samego lematu.
+
+Warunek \(Cv=0\) nie zależy od \(h\), więc
+Wniosek~\ref{cor:lin25-pbh-observe} daje drugą
+równoważność, bez warunku na \(f_h\).
+\end{proof}
+
+\begin{wniosek}[Dopuszczalne okresy próbkowania]
+\label{cor:ts14-small-h}
+Dla ustalonej macierzy \(A\) istnieje \(h_0>0\),
+takie że wszystkie \(h\in(0,h_0)\) spełniają
+oba warunki Twierdzenia~\ref{thm:ts14-preservation}.
+Zbiór dodatnich okresów mogących naruszać te warunki
+jest co najwyżej przeliczalny i nie ma punktu
+skupienia w \((0,\infty)\).
+\end{wniosek}
+\begin{proof}
+Kolizja wykładnicza różnych wartości własnych zachodzi
+tylko wtedy, gdy ich różnica jest niezerową liczbą
+czysto urojoną \(i\beta\), \(\beta\in\mathbb R\setminus\{0\}\),
+a \(h\beta\in2\pi\mathbb Z\).
+Dodatkowo \(f_h(\lambda)=0\) jest możliwe tylko dla
+\(\lambda=i\omega\ne0\) i \(h\omega\in2\pi\mathbb Z\).
+Każda taka niezerowa \(\beta\) lub \(\omega\) daje ciąg
+wyjątkowych okresów \(2\pi j/|\beta|\) albo
+\(2\pi j/|\omega|\), \(j\in\mathbb N\), \(j\ge1\).
+Widmo jest skończone, więc jest to skończona suma
+takich ciągów. Każdy ma dodatni pierwszy wyraz
+i tylko skończenie wiele wyrazów w dowolnym
+ograniczonym przedziale. Wybieramy \(h_0\) mniejsze
+od najmniejszego pierwszego wyrazu (lub dowolne,
+jeśli lista jest pusta).
+\end{proof}
+
+\begin{stwierdzenie}[Dokładne kryterium w przypadku kolizji widmowych]
+\label{prop:ts14-collisions}
+Dla \(\zeta\in\sigma(A_h)\) oznaczmy
+\[
+ J_\zeta=\{\lambda\in\sigma(A):e^{h\lambda}=\zeta\}.
+\]
+Niech \(E_\lambda^{\rm L}\) będzie przestrzenią lewych
+wektorów własnych \(A\) związanych z \(\lambda\)
+(włącznie z wektorem zerowym), a
+\(E_\lambda^{\rm R}=\ker(A-\lambda I_n)\).
+Para \((A_h,B_h)\) jest sterowalna dokładnie wtedy,
+gdy dla każdej \(\zeta\) odwzorowanie liniowe
+\[
+ \bigoplus_{\lambda\in J_\zeta} E_\lambda^{\rm L}
+ \longrightarrow(\mathbb C^m)^*,\qquad
+ (\varphi_\lambda)_{\lambda\in J_\zeta}
+ \longmapsto\sum_{\lambda\in J_\zeta}
+ f_h(\lambda)\varphi_\lambda B
+\]
+jest różnowartościowe. Para \((C,A_h)\) jest obserwowalna
+dokładnie wtedy, gdy dla każdej \(\zeta\) odwzorowanie
+\[
+ \bigoplus_{\lambda\in J_\zeta} E_\lambda^{\rm R}
+ \longrightarrow\mathbb C^p,\qquad
+ (v_\lambda)_{\lambda\in J_\zeta}
+ \longmapsto \sum_{\lambda\in J_\zeta} Cv_\lambda
+\]
+jest różnowartościowe.
+\end{stwierdzenie}
+\begin{proof}
+Dowód Lematu~\ref{lem:ts14-eigenspaces} na uogólnionych
+przestrzeniach własnych daje bez założenia różnowartościowości
+wykładnika
+\[
+ \ker(A_h-\zeta I_n)
+ =\bigoplus_{\lambda\in J_\zeta}E_\lambda^{\rm R}.
+\]
+Istotnie dla każdego \(\lambda\in J_\zeta\) czynnik
+nilpotentny ma to samo jądro co \(A-\lambda I_n\)
+na tym bloku, a dla pozostałych bloków macierz jest
+odwracalna. Analogicznie rozkłada się lewa przestrzeń
+własna. Każdy jej wiersz ma jednoznaczny rozkład
+\(\varphi=\sum_{\lambda\in J_\zeta}\varphi_\lambda\).
+Wówczas \(\varphi B_h=\sum f_h(\lambda)\varphi_\lambda B\).
+Warunek Popowa--Belevitcha--Hautusa wymaga
+braku niezerowego wiersza w jądrze tego odwzorowania,
+czyli różnowartościowości. Dla obserwowalności
+stosujemy ten sam argument do prawej przestrzeni własnej
+i jądra \(C\).
+\end{proof}
+
+W szczególności kolizja nie musi powodować utraty
+sterowalności czy obserwowalności, jeśli liczba
+i kierunki portów pozwalają rozróżniać połączone
+przestrzenie własne. Jeżeli wymiar lewej przestrzeni
+własnej \(A_h\) przekracza liczbę wejść \(m\), warunek
+sterowalności jest niemożliwy; analogicznie dla
+prawej przestrzeni i liczby wyjść \(p\).
+
+\begin{przyklad}[Oscylator i okresy degeneracji]
+\label{prz:ts14-oscillator}
+Niech \(\omega>0\),
+\[
+ A=\begin{pmatrix}0&-\omega\\\omega&0\end{pmatrix},\qquad
+ B=\begin{pmatrix}1\\0\end{pmatrix},\qquad C=(1,0).
+\]
+Macierz sterowalności ma kolumny \((1,0)^T,(0,\omega)^T\),
+a macierz obserwowalności ma wiersze \((1,0),(0,-\omega)\).
+Obie są odwracalne. Niech \(\theta=\omega h\).
+Dokładne macierze próbkowane to
+\[
+ A_h=\begin{pmatrix}\cos\theta&-\sin\theta\\
+                       \sin\theta&\cos\theta\end{pmatrix},\qquad
+ B_h=\frac1\omega\begin{pmatrix}\sin\theta\\1-\cos\theta\end{pmatrix}.
+\]
+Pierwszy wzór wynika z \(A^2=-\omega^2 I_2\),
+drugi przez całkowanie pierwszej kolumny obrotu.
+Wyznacznik macierzy obserwowalności z wierszami
+\(C,CA_h\) jest równy \(-\sin\theta\).
+Wyznacznik macierzy sterowalności wynosi
+\[
+ \det[B_h,A_hB_h]=\|B_h\|^2\sin\theta
+ =\frac{2(1-\cos\theta)\sin\theta}{\omega^2}.
+\]
+Zatem obu własnościom odpowiada dokładnie warunek
+\(\omega h\notin\pi\mathbb Z\).
+Dla \(\omega h=\pi\) mamy \(A_h=-I_2\) i niezerowy
+\(B_h\), ale rząd macierzy sterowalności i obserwowalności
+wynosi 1. Dla \(\omega h=2\pi\) zachodzi \(B_h=0\);
+stałe sterowanie w całym okresie nie zmienia próbki stanu,
+choć stan może się zmieniać między próbkami.
+
+Jeżeli zamiast tego wybierzemy \(B=C=I_2\) i
+\(\omega h=\pi\), prawo próbkowania da
+\(B_h=A^{-1}(A_h-I_2)=-2A^{-1}\).
+Macierz ta jest odwracalna, a \(C=I_2\), więc mimo
+kolizji obu wartości własnych sterowalność i obserwowalność
+są zachowane.
+\end{przyklad}
+
+\section{Składanie częstotliwości w próbkach}
+\label{sec:ts14-aliasing}
+
+\begin{stwierdzenie}[Nierozróżnialność częstotliwości zespolonych]
+\label{prop:ts14-aliasing}
+Dla \(\omega_1,\omega_2\in\mathbb R\) ciągi
+\((e^{i\omega_1kh})_{k\ge0}\) i
+\((e^{i\omega_2kh})_{k\ge0}\) są identyczne
+wtedy i tylko wtedy, gdy
+\[
+ \omega_1-\omega_2\in\frac{2\pi}{h}\mathbb Z .
+\]
+\end{stwierdzenie}
+\begin{proof}
+Jeżeli ciągi są identyczne, w szczególności dla \(k=1\)
+zachodzi \(e^{ih(\omega_1-\omega_2)}=1\), co jest
+równoważne podanemu warunkowi.
+Odwrotnie, jeśli warunek zachodzi, to dla każdego
+całkowitego \(k\) zachodzi
+\(e^{ikh(\omega_1-\omega_2)}=1\); próbki są identyczne.
+\end{proof}
+
+Dla rzeczywistych sinusoid dochodzi również symetria
+częstotliwości \(\omega\mapsto-\omega\), na przykład
+\(\cos(\omega t)=\cos(-\omega t)\).
+Samo próbkowanie bez ograniczeń klasy sygnałów nie jest
+odwzorowaniem różnowartościowym. Wybór przedziału
+częstotliwości \([-\pi/h,\pi/h)\) daje jednego
+reprezentanta każdej klasy zespolonych harmonicznych,
+nie jest jednak sam w sobie twierdzeniem o rekonstrukcji
+dowolnej funkcji.
+
+\begin{przyklad}[Dwie różne funkcje o tych samych próbkach]
+\label{prz:ts14-aliasing}
+Dla \(h=1\) funkcje
+\(f_1(t)=\cos(\pi t/3)\) i
+\(f_2(t)=\cos(7\pi t/3)\) mają identyczne próbki
+w całkowitych chwilach \(k\), ponieważ częstotliwości
+różnią się o \(2\pi\). Dla \(t=1/2\) ich wartości to
+odpowiednio \(\sqrt3/2\) oraz \(-\sqrt3/2\).
+Rysunek~\ref{fig:ts14-aliasing} przedstawia identyczne
+próbki na tle różnych przebiegów.
+\end{przyklad}
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[x=1.6cm,y=1.25cm,>=Latex,font=\small]
+ \draw[->,gray!80] (-.15,0)--(6.32,0) node[right] {$t$};
+ \draw[->,gray!80] (0,-1.2)--(0,1.25);
+ \draw[blue!75!black,thick,domain=0:6,samples=220,smooth]
+   plot (\x,{cos(60*\x)});
+ \draw[orange!85!black,thick,dashed,domain=0:6,samples=240,smooth]
+   plot (\x,{cos(420*\x)});
+ \foreach \k in {0,...,6}{
+    \draw[gray!35] (\k,0)--(\k,{cos(60*\k)});
+    \fill[black] (\k,{cos(60*\k)}) circle[radius=1.6pt];
+    \node[below=1pt] at (\k,0) {$\k$};
+ }
+ \draw[blue!75!black,thick] (.4,1.5)--(.8,1.5);
+ \node[right] at (.8,1.5) {$\cos(\pi t/3)$};
+ \draw[orange!85!black,thick,dashed] (3.15,1.5)--(3.55,1.5);
+ \node[right] at (3.55,1.5) {$\cos(7\pi t/3)$};
+\end{tikzpicture}
+\caption{Nierozróżnialność dwóch harmonicznych przy próbkowaniu
+z okresem \(h=1\). Czarne punkty są wspólnymi próbkami,
+choć przebiegi między próbkami są różne.}
+\label{fig:ts14-aliasing}
+\end{figure}
+
+W modelu stanu zjawisko to objawia się tym,
+że różne wartości własne \(\lambda,\mu\) mogą mieć
+to samo \(e^{h\lambda}=e^{h\mu}\).
+Przykład~\ref{prz:ts14-oscillator} wskazuje,
+że owo nakładanie się składowych może utrudnić
+odtworzenie stanu. Nie oznacza to, że dwa układy
+o jednakowych próbkowanych macierzach przejścia zawsze
+mają takie same macierze wejścia \(B_h\) ani takie
+same przebiegi między próbkami.
+
+\section{Sprzężenie zwrotne z próbkowanego stanu}
+\label{sec:ts14-feedback}
+
+Niech \(K\in\mathbb R^{m\times n}\) będzie macierzą
+sprzężenia zwrotnego. W układzie ciągłym sterowanie
+\(u(t)=-Kx(t)\) prowadzi do macierzy \(A-BK\).
+Jeżeli natomiast regulator wykorzystuje tylko próbkę
+stanu \(x_k\) i utrzymuje sterowanie \(u_k=-Kx_k\)
+do kolejnej próbki, to model zamknięty jest dany przez
+\[
+ x_{k+1}=M_hx_k,\qquad M_h=A_h-B_hK.
+\]
+W ogólności \(M_h\ne e^{h(A-BK)}\): drugi wzór
+odpowiada ciągłemu, a nie próbkowanemu sprzężeniu.
+To rozróżnienie jest ważne przy wyborze okresu próbkowania.
+
+\begin{twierdzenie}[Stabilność próbkowanego sprzężenia dla małych okresów]
+\label{thm:ts14-small-feedback}
+Załóżmy, że macierz \(H=A-BK\) jest macierzą Hurwitza.
+Wtedy istnieje \(h_*>0\) takie, że dla każdego
+\(0<h<h_*\) macierz \(M_h=e^{hA}-B_hK\)
+jest macierzą Schura, a cały układ ciągły z utrzymanym
+sterowaniem próbkowanym jest wykładniczo stabilny.
+\end{twierdzenie}
+\begin{proof}
+W normie operatorowej dla \(h\downarrow0\)
+szeregi z Twierdzenia~\ref{thm:ts14-zoh} i
+Stwierdzenia~\ref{prop:ts14-block} dają
+\[
+ A_h=I_n+hA+O(h^2),\qquad B_h=hB+O(h^2),
+ \qquad M_h=I_n+hH+O(h^2).
+\]
+Notacja \(O(h^2)\) oznacza macierze o normach
+ograniczonych przez stałą razy \(h^2\) dla dostatecznie
+małych dodatnich \(h\).
+Z Twierdzenia~\ref{thm:lin22-lyapunov} istnieje
+hermitowska macierz \(P>0\) spełniająca
+\(H^*P+PH=-I_n\). Mnożymy rozwinięcia:
+\[
+ M_h^*PM_h-P
+ =h(H^*P+PH)+O(h^2)=-hI_n+O(h^2).
+\]
+Macierz reszty jest hermitowska i jej norma jest
+co najwyżej \(c h^2\) dla pewnego \(c\ge0\).
+Dla dostatecznie małych \(h>0\) mamy więc
+\[
+ M_h^*PM_h-P\le -\tfrac12 h I_n<0 .
+\]
+Kryterium Lapunowa dla macierzy Schura
+(Twierdzenie~\ref{thm:lin23-lyapunov}) daje stabilność
+dyskretną. W konsekwencji ciąg \((x_k)\) i ciąg
+sterowań \(u_k=-Kx_k\) zanikają wykładniczo.
+Stwierdzenie~\ref{prop:ts14-intersample} przenosi
+stabilność do całego przebiegu ciągłego.
+\end{proof}
+
+Powyższe twierdzenie nie daje jednej uniwersalnej
+granicy \(h_*\) dla wszystkich macierzy. Stała
+zależy od konkretnego układu, regulatora i macierzy
+formy Lapunowa. Przy dowolnym ustalonym okresie
+można zamiast zachowania ciągłego \(K\) projektować
+macierz sprzężenia dla pary \((A_h,B_h)\), o ile
+ma odpowiednią sterowalność lub stabilizowalność,
+posługując się metodami z Rozdziału~\ref{ch:ts09-separation}.
+
+\begin{przyklad}[Stabilność zależna od okresu próbkowania]
+\label{prz:ts14-feedback}
+Weźmy skalarne równanie \(\dot x=ax+bu\), gdzie
+\(a>0\), \(b>0\). Niech \(k>a/b\).
+Przy ciągłym sprzężeniu \(u=-kx\) stan zanika
+jak \(e^{(a-bk)t}\). Przy próbkowanym sprzężeniu
+\(u_j=-kx_j\) dokładna macierz zamknięta wynosi
+\[
+ M_h=e^{ah}-\frac{bk}{a}(e^{ah}-1)
+ =1-\left(\frac{bk}{a}-1\right)(e^{ah}-1).
+\]
+Niech \(q=bk/a-1>0\). Dla dodatniego \(h\)
+nierówność \(M_h<1\) jest automatyczna, natomiast
+\(M_h>-1\) jest równoważna \(q(e^{ah}-1)<2\).
+Otrzymujemy zatem dokładny warunek
+\[
+ 0<h<\frac1a\log\left(1+\frac{2}{q}\right).
+\]
+Dla \(a=b=1\), \(k=2\) granica wynosi \(\log 3\).
+Przy \(h=\log 3\) dyskretny mnożnik jest równy \(-1\),
+więc stan próbkowany na ogół nie zanika.
+Dla większych okresów moduł mnożnika przekracza 1.
+\end{przyklad}
+
+\section{Dyskretyzacja kosztu kwadratowego}
+\label{sec:ts14-cost}
+
+Dokładne próbkowanie równań stanu nie oznacza, że
+można bez zmian przenieść ciągłą funkcję kosztu do
+problemu dyskretnego. Rozważmy macierze symetryczne
+\(Q\in\mathbb R^{n\times n}\), \(R\in\mathbb R^{m\times m}\),
+\(Q\ge0\), \(R>0\), i koszt na horyzoncie \(Nh\),
+gdzie \(N\ge1\) jest liczbą całkowitą:
+\[
+ J=\int_0^{Nh}\bigl(x(t)^TQx(t)+u(t)^TRu(t)\bigr)
+ \,\mathrm dt.
+\]
+Całka jest całką Riemanna funkcji kawałkami ciągłej
+na skończonym przedziale. W razie potrzeby koszt końcowy
+jest osobnym składnikiem zależnym od \(x_N\).
+
+\begin{twierdzenie}[Dokładna dyskretna postać kosztu przy ZOH]
+\label{thm:ts14-cost}
+Dla sterowania utrzymywanego w każdym okresie próbkowania
+i dokładnego modelu z Twierdzenia~\ref{thm:ts14-zoh}
+zachodzi
+\[
+ J=\sum_{k=0}^{N-1}
+ (x_k^TQ_hx_k+2x_k^TN_hu_k+u_k^TR_hu_k),
+\]
+gdzie
+\[
+ \begin{aligned}
+ Q_h&=\int_0^h e^{tA^T}Qe^{tA}\,\mathrm dt
+       &&\in\mathbb R^{n\times n},\\
+ N_h&=\int_0^h e^{tA^T}QB_t\,\mathrm dt
+       &&\in\mathbb R^{n\times m},\\
+ R_h&=hR+\int_0^h B_t^TQB_t\,\mathrm dt
+       &&\in\mathbb R^{m\times m}.
+ \end{aligned}
+\]
+Macierz blokowa
+\(W_h=\left(\begin{smallmatrix}Q_h&N_h\\N_h^T&R_h\end{smallmatrix}\right)\)
+jest symetryczna i dodatnio półokreślona, zaś \(R_h>0\).
+\end{twierdzenie}
+\begin{proof}
+Na \([kh,(k+1)h]\) przyjmijmy zmienną \(t=kh+r\).
+Wówczas \(x(t)=e^{rA}x_k+B_ru_k\), zaś
+\(u(t)=u_k\) we wnętrzu przedziału. Po rozwinięciu
+formy kwadratowej, dzięki symetrii \(Q\), otrzymujemy
+\[
+ \begin{aligned}
+ &\int_{kh}^{(k+1)h}
+ (x(t)^TQx(t)+u(t)^TRu(t))\,\mathrm dt\\
+ &\qquad=x_k^TQ_hx_k+2x_k^TN_hu_k+u_k^TR_hu_k .
+ \end{aligned}
+\]
+Sumujemy równości po wszystkich okresach.
+Symetria \(Q_h,R_h\) wynika z ich definicji, a dla
+dowolnych \(x\in\mathbb R^n\), \(v\in\mathbb R^m\)
+zachodzi
+\[
+ \begin{pmatrix}x\\v\end{pmatrix}^{\!T}
+ W_h\begin{pmatrix}x\\v\end{pmatrix}
+ =\int_0^h(e^{rA}x+B_rv)^TQ(e^{rA}x+B_rv)\,\mathrm dr
+    +h v^TRv\ge0 .
+\]
+Ponadto dla \(v\ne0\) mamy
+\(v^TR_hv\ge h v^TRv>0\), co dowodzi ścisłej
+dodatniej określoności \(R_h\).
+\end{proof}
+
+Uzupełnienie do kwadratu daje koszt jednego kroku
+w postaci
+\[
+ x^T(Q_h-N_hR_h^{-1}N_h^T)x+
+ (u+R_h^{-1}N_h^Tx)^T R_h
+ (u+R_h^{-1}N_h^Tx).
+\]
+Macierz \(Q_h-N_hR_h^{-1}N_h^T\) jest dodatnio
+półokreślona: wystarczy podstawić
+\(u=-R_h^{-1}N_h^Tx\) do dodatnio półokreślonej
+formy \(W_h\). Zamiast pomijać mieszany składnik,
+można zatem zmienić zmienną sterowania na
+\(v=u+R_h^{-1}N_h^Tx\); macierz przejścia stanu
+zmienia się wtedy na \(A_h-B_hR_h^{-1}N_h^T\).
+Dopiero z tymi danymi stosujemy standardowy
+problem liniowo-kwadratowy z Rozdziału~\ref{ch:lin24-riccati}.
+
+\begin{przyklad}[Dokładna dyskretyzacja kosztu całkowania]
+\label{prz:ts14-cost}
+Dla \(\dot x=u\), \(Q=R=(1)\), mamy
+\(e^{tA}=1\), \(B_t=t\).
+Dla jednego kroku z początkiem \(x_k\)
+koszt wynosi
+\[
+ \int_0^h((x_k+t u_k)^2+u_k^2)\,\mathrm dt
+ =h x_k^2+h^2 x_ku_k+(h+h^3/3)u_k^2.
+\]
+Zatem \(Q_h=h\), \(N_h=h^2/2\),
+\(R_h=h+h^3/3\). Nawet w najprostszym układzie
+pojawia się składnik mieszany, którego nie uwzględnia
+przybliżenie \(h(x_k^2+u_k^2)\).
+\end{przyklad}
+
+\section{Przybliżone metody dyskretyzacji}
+\label{sec:ts14-approximate}
+
+Odróżniamy dokładną dyskretyzację przy ustalonym modelu
+sterowania między próbkami od metod numerycznych
+przybliżających ewolucję. Dla przedziału długości \(h\)
+i stałego wejścia \(u_k\) jawna metoda Eulera daje
+\[
+ x_{k+1}=(I_n+hA)x_k+hBu_k.
+\]
+Niejawna metoda Eulera daje po rozwiązaniu równania
+\(x_{k+1}=x_k+h(Ax_{k+1}+Bu_k)\)
+\[
+ x_{k+1}=(I_n-hA)^{-1}x_k+h(I_n-hA)^{-1}Bu_k,
+\]
+pod warunkiem odwracalności macierzy \(I_n-hA\).
+Metoda trapezów, zastosowana do tego samego stałego wejścia
+na całym kroku, daje równanie
+\[
+ x_{k+1}=x_k+\tfrac h2A(x_k+x_{k+1})+hBu_k,
+\]
+a więc
+\[
+ x_{k+1}=(I_n-hA/2)^{-1}(I_n+hA/2)x_k
+         +h(I_n-hA/2)^{-1}Bu_k
+\]
+przy odwracalności \(I_n-hA/2\).
+W tych dwóch metodach wartość \(u_k\) na prawym
+końcu jest lewostronną granicą utrzymywanego wejścia,
+nie nową próbką \(u_{k+1}\).
+
+\begin{stwierdzenie}[Rząd przybliżenia dokładnych macierzy]
+\label{prop:ts14-orders}
+Niech \((\widehat A_h,\widehat B_h)\) oznaczają macierze
+kroku którejś z powyższych metod.
+Dla jawnej i niejawnej metody Eulera zachodzi, przy
+\(h\downarrow0\),
+\[
+ \widehat A_h-A_h=O(h^2),\qquad
+ \widehat B_h-B_h=O(h^2).
+\]
+Dla metody trapezów różnice są rzędu \(O(h^3)\).
+\end{stwierdzenie}
+\begin{proof}
+Szeregi macierzy wykładniczej i macierzy \(B_h\)
+dają
+\[
+ \begin{aligned}
+ A_h&=I_n+hA+\tfrac12h^2A^2+O(h^3),\\
+ B_h&=hB+\tfrac12h^2AB+O(h^3).
+ \end{aligned}
+\]
+Dla jawnej metody Eulera różnice mają od razu
+rząd \(O(h^2)\).
+Przy małym \(h\) z szeregu geometrycznego macierzy
+otrzymujemy
+\[
+ (I_n-hA)^{-1}=I_n+hA+h^2A^2+O(h^3).
+\]
+Daje to odpowiedni rząd różnicy macierzy
+niejawnej metody Eulera oraz
+\(h(I_n-hA)^{-1}B=hB+h^2AB+O(h^3)\).
+Dla trapezów
+\[
+ (I_n-hA/2)^{-1}=I_n+\tfrac12hA+\tfrac14h^2A^2+O(h^3);
+\]
+mnożenie przez \(I_n+hA/2\) daje
+\(I_n+hA+\tfrac12h^2A^2+O(h^3)\), a mnożenie
+przez \(hB\) daje \(hB+\tfrac12h^2AB+O(h^3)\).
+Porównujemy z dokładnymi rozwinięciami.
+\end{proof}
+
+Powyższy wynik dotyczy błędu jednego kroku, nie jest
+twierdzeniem o błędzie globalnym na nieskończonym
+horyzoncie. Stabilność jawnej metody Eulera została
+już rozliczona w Stwierdzeniu~\ref{prop:lin23-euler}.
+Dla macierzy Hurwitza niejawna metoda Eulera i metoda
+trapezów zachowują stabilność spektralną dla każdego
+\(h>0\). Istotnie dla wartości własnej \(\lambda\)
+z \(\operatorname{Re}\lambda<0\) mamy
+\[
+ |1-h\lambda|^2=1-2h\operatorname{Re}\lambda
+                   +h^2|\lambda|^2>1
+\]
+oraz
+\[
+ |1-h\lambda/2|^2-|1+h\lambda/2|^2
+ =-2h\operatorname{Re}\lambda>0.
+\]
+Macierze mianowników są odwracalne, a odpowiednie
+wartości własne macierzy kroku to
+\((1-h\lambda)^{-1}\) i
+\((1+h\lambda/2)/(1-h\lambda/2)\), co wynika np.
+z postaci trójkątnej \(A\) w zespoleniu.
+Obie liczby mają moduł mniejszy od 1.
+
+\begin{przyklad}[Różnice przy większym kroku]
+\label{prz:ts14-numerical}
+Dla \(\dot x=-4x+u\), \(h=1\), dokładna
+dyskretyzacja daje
+\[
+ A_h=e^{-4},\qquad B_h=(1-e^{-4})/4 .
+\]
+Jawna metoda Eulera daje \(\widehat A_h=-3\) i
+\(\widehat B_h=1\), zatem przybliżony układ jest
+niestabilny nawet bez wejścia.
+Niejawna metoda Eulera daje parę \((1/5,1/5)\),
+a metoda trapezów \((-1/3,1/3)\). Oba przybliżone
+układy są stabilne, lecz metoda trapezów wytwarza
+zmianę znaku swobodnego stanu w każdej próbce,
+podczas gdy dokładne rozwiązanie nie zmienia znaku.
+Stabilność metody nie oznacza zatem dokładności jej
+przybliżenia przy dowolnie dużym kroku.
+\end{przyklad}
+
+\section{Podsumowanie}
+\label{sec:ts14-summary}
+
+Dokładne próbkowanie z utrzymanym wejściem prowadzi
+do macierzy \(e^{hA}\) i całki wykładniczej macierzy
+mnożonej przez \(B\). Zachowuje stabilność autonomiczną,
+ale może utracić sterowalność lub obserwowalność przez
+kolizje widmowe lub zerowanie współczynników wejścia.
+Małe okresy unikają tych degeneracji, a stabilizujące
+ciągłe sprzężenie pozostaje stabilizujące przy
+dostatecznie szybkim próbkowaniu. Dokładna dyskretyzacja kosztu kwadratowego
+może wprowadzać człon mieszany. Metody przybliżone
+dyskretne mają inne macierze i wymagają osobnego
+rozliczenia błędów i stabilności. Kolejny rozdział
+podejmuje problem osiągalności przy ograniczonych
+sterowaniach.
