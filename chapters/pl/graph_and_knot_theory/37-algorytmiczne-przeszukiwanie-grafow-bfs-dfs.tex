@@ -17,7 +17,7 @@ ich poprawność oraz dokładne oszacowania kosztu.
 
 W całym rozdziale $G=(V,E)$ jest \emph{skończonym grafem prostym
 nieskierowanym}, $n=|V|$, $m=|E|$, chyba że jawnie mówimy
-o grafie skierowanym $D=(V,A)$.
+o grafie skierowanym $D=(V,A)$ (wtedy $m=|A|$).
 Dla $v\in V$ piszemy $N(v)=\{w\in V:\{v,w\}\in E\}$.
 Zakładamy, że wierzchołki mają identyfikatory, dzięki którym
 odczyt i zapis wartości tablicy indeksowanej przez $V$
@@ -34,8 +34,8 @@ ale nie na prawdziwość udowodnionych własności.
 \label{def:tg-algo-discovery}
 Wierzchołek jest \emph{nieodkryty}, zanim algorytm po raz pierwszy
 do niego dotrze, oraz \emph{odkryty} od tej chwili.
-Tablica rodziców $p$ przypisuje każdemu wierzchołkowi odkrytemu
-z innego wierzchołka $v$ jego poprzednika $p(v)$.
+Tablica rodziców $p$ przypisuje każdemu wierzchołkowi $v$
+odkrytemu z innego wierzchołka jego poprzednika $p(v)$.
 Dla korzenia przeszukiwania oraz wierzchołków nieosiągalnych
 przyjmujemy $p(v)=\bot$.
 Krawędzie $\{p(v),v\}$, dla których $p(v)\neq\bot$,
@@ -262,7 +262,7 @@ należy do innej składowej, a po zakończeniu
 nie zostaje żaden nieodkryty wierzchołek.
 Listy sąsiedztwa każdej składowej przeglądamy
 dokładnie raz, więc sumaryczny koszt wynosi
-$O(n+\sum_v d_G(v))=O(n+m)$.
+$O(n+\sum_{v\in V} d_G(v))=O(n+m)$.
 \end{proof}
 
 \begin{twierdzenie}[Test dwudzielności]
@@ -481,10 +481,8 @@ złożoność DFS.
 Niech $G=(V,E)$ będzie skończonym grafem prostym
 nieskierowanym, a $p,\mathrm{tin},\mathrm{low}$
 niech będą danymi z pełnego przeszukiwania DFS.
-Wierzchołek $v$ nazywamy \emph{punktem artykulacji},
-jeśli usunięcie $v$ i wszystkich incydentnych
-z nim krawędzi zwiększa liczbę składowych spójnych
-grafu. Wówczas:
+Punkt artykulacji rozumiemy zgodnie z definicją
+\ref{def:gw-block}. Wówczas:
 \begin{enumerate}[label=(\roman*)]
 \item jeśli $v$ jest korzeniem swojego drzewa DFS,
 to jest punktem artykulacji wtedy i tylko wtedy,
@@ -726,21 +724,16 @@ Niech $D=(V,A)$ będzie skończonym grafem
 skierowanym w znaczeniu rozdziału
 \ref{ch:tg-euler}. W procedurze DFS przeglądamy
 wyłącznie łuki wychodzące.
-\emph{Skierowanym cyklem} nazywamy
-ciąg różnych wierzchołków
-$v_0,\ldots,v_{k-1}$ dla $k\geq2$
-z łukami $v_i\to v_{i+1}$ oraz
-$v_{k-1}\to v_0$; pętla, jeśli jest
-dozwolona, również wyklucza acykliczność.
-\emph{Porządek topologiczny} to liniowe
-uszeregowanie wierzchołków, w którym
-każdy łuk $u\to v$ biegnie od
-wcześniejszego do późniejszego wierzchołka.
+Pojęcia cyklu skierowanego, DAG i porządku
+topologicznego są takie jak w definicjach
+\ref{def:gw-dag} i \ref{def:gw-topological-order}
+rozdziału \ref{ch:gw-directed-structures}.
+Pętla jest cyklem skierowanym długości jeden.
 
 \begin{twierdzenie}[Rozpoznawanie DAG i sortowanie topologiczne]
 \label{thm:tg-dfs-dag}
 Niech $D=(V,A)$ będzie skończonym grafem
-skierowanym bez pętli.
+skierowanym (dopuszczamy pętle).
 Wówczas $D$ jest acykliczny wtedy i tylko
 wtedy, gdy podczas DFS nie wystąpi łuk
 od bieżącego wierzchołka do szarego
@@ -757,7 +750,7 @@ wierzchołek $v$ jest szary, należy on
 do aktywnego stosu rekurencji i jest
 przodkiem $u$. Łuk $u\to v$ wraz
 z drzewową drogą skierowaną od $v$ do $u$
-tworzy skierowany cykl.
+tworzy skierowany cykl (dla $u=v$ jest to sama pętla).
 
 Załóżmy odwrotnie, że DFS nie znalazło
 żadnego łuku do szarego wierzchołka.
@@ -803,6 +796,815 @@ tworzy cykl $A\to C\to D\to A$,
 więc porządek topologiczny przestaje istnieć.
 \end{przyklad}
 
+\subsection{Algorytm usuwania źródeł i harmonogram zależności}
+\label{sec:gw-kahn-topological}
+
+Strukturalną charakteryzację grafów acyklicznych
+podaliśmy w twierdzeniu \ref{thm:gw-dag-topological-order}.
+Wyznaczymy teraz porządek topologiczny metodą
+usuwania źródeł (algorytm Kahna), niezależną od DFS.
+
+\begin{twierdzenie}[Algorytm Kahna]
+\label{thm:gw-kahn}
+Skończony multigraf skierowany $D=(V,A,\partial_-,\partial_+)$
+można posortować topologicznie w czasie $O(|V|+|A|)$
+albo w tym samym czasie stwierdzić, że nie istnieje
+jego porządek topologiczny.
+\end{twierdzenie}
+\begin{proof}
+Dla wszystkich wierzchołków obliczamy początkowe
+stopnie wejściowe przez jednokrotne przejście
+po łukach (każda pętla lub łuk równoległy liczy się
+zgodnie ze swoją tożsamością). Umieszczamy w kolejce
+wszystkie wierzchołki o zerowym stopniu wejściowym.
+W każdej iteracji pobieramy jeden wierzchołek $u$,
+dopisujemy go do listy wynikowej i oznaczamy
+jako usunięty. Dla każdej krawędzi wychodzącej
+$u\to v$ zmniejszamy zapisany stopień wejściowy
+$v$ o jeden. Jeśli stanie się zerem, dodajemy $v$
+do kolejki.
+
+Niezmiennik: dla wszystkich jeszcze nieusuniętych
+wierzchołków zapisana liczba jest dokładnie stopniem
+wejściowym w podgrafie indukowanym przez pozostałe
+wierzchołki, a kolejka zawiera dokładnie wszystkie
+pozostałe źródła, każde jeden raz.
+Na początku wynika to z konstrukcji. Usunięcie
+źródła nie usuwa żadnego łuku od innego
+pozostałego wierzchołka do źródła; usuwa dokładnie
+wskazane łuki wychodzące. Zmniejszenia
+stopni odzwierciedlają więc rzeczywiste zmiany
+grafu. W szczególności nie występują łuki
+z usuwanego $u$ do już usuniętych wierzchołków:
+taki łuk musiałby wcześniej uniemożliwić
+ich usunięcie jako źródeł. Wierzchołek, który
+już znajduje się w kolejce, nie może stracić
+kolejnego łuku wchodzącego od pozostałego
+wierzchołka, bo jego stopień już wynosi zero.
+Niezmiennik jest zachowany.
+
+Jeżeli po wyczerpaniu kolejki usunięto
+wszystkie wierzchołki, lista jest porządkiem
+topologicznym: żaden wierzchołek nie został
+usunięty przed początkiem łuku, który do
+niego wchodzi. Jeżeli pozostały wierzchołki,
+ich graf indukowany nie ma źródła. Lemat
+\ref{lem:gw-dag-source-sink} wyklucza
+acykliczność tego grafu, więc również
+pierwotny graf zawiera cykl skierowany.
+Każdy wierzchołek trafia do kolejki co
+najwyżej raz, każdy łuk jest analizowany
+przy obliczaniu stopni i ewentualnie przy
+usunięciu jego początku. Łączny czas
+wynosi $O(|V|+|A|)$.
+\end{proof}
+
+\begin{stwierdzenie}[Najwcześniejsze terminy przy zależnościach]
+\label{prop:gw-dag-earliest}
+Niech $D=(V,A)$ będzie skończonym acyklicznym
+grafem skierowanym, a $p:V\to\mathbb R_{\geq0}$
+funkcją czasów trwania czynności. Łuk $u\to v$
+oznacza warunek, że czynność $v$ może się zaczynać
+dopiero po zakończeniu $u$. Dopuszczamy
+dowolną liczbę równocześnie wykonywanych
+czynności. Harmonogramem nazywamy odwzorowanie
+$s:V\to\mathbb R_{\geq0}$, w którym
+$s(v)\geq s(u)+p(u)$ dla każdego $(u,v)\in A$.
+Niech $v_1,\ldots,v_n$ będzie porządkiem
+topologicznym. Rekurencja
+\[
+s_*(v_i)=\max\bigl(\{0\}\cup
+\{s_*(u)+p(u):(u,v_i)\in A\}\bigr),
+\qquad 1\leq i\leq n,
+\]
+wyznacza harmonogram punktowo najmniejszy
+wśród wszystkich dopuszczalnych. W szczególności
+dla $V\ne\varnothing$ minimalny czas zakończenia
+wszystkich czynności wynosi
+$\max_{v\in V}(s_*(v)+p(v))$.
+\end{stwierdzenie}
+\begin{proof}
+Każdy poprzednik $u$ czynności $v_i$ występuje
+wcześniej na liście, więc rekurencja jest
+dobrze określona. Z definicji maksimum
+$s_*(v_i)\geq0$ i
+$s_*(v_i)\geq s_*(u)+p(u)$ dla każdego
+łuku do $v_i$. Otrzymujemy zatem
+harmonogram dopuszczalny.
+Jeśli $s$ jest innym harmonogramem,
+dowodzimy indukcyjnie po liście, że
+$s(v_i)\geq s_*(v_i)$. Na podstawie
+założenia indukcyjnego dla każdego
+poprzednika $u$ mamy
+$s(v_i)\geq s(u)+p(u)\geq s_*(u)+p(u)$,
+a także $s(v_i)\geq0$. Stąd
+$s(v_i)\geq s_*(v_i)$ z definicji
+maksimum. W konsekwencji dla każdego
+$v$ również $s(v)+p(v)\geq s_*(v)+p(v)$.
+Ogólny czas zakończenia jest maksimum
+tych wartości. Dla pustego zbioru
+czynności ustalamy czas zakończenia zero.
+\end{proof}
+
+\begin{przyklad}[Harmonogram zależności]
+Dla łuków $a\to c$, $b\to c$, $c\to d$
+niech czasy trwania wynoszą
+$p(a)=2$, $p(b)=5$, $p(c)=3$, $p(d)=1$.
+Najwcześniejsze starty to
+$s_*(a)=s_*(b)=0$, $s_*(c)=5$,
+$s_*(d)=8$. Cały harmonogram kończy się
+w chwili $9$, mimo że suma czasów
+trwania wynosi $11$, bo $a,b$ można
+wykonać równocześnie.
+\end{przyklad}
+
+\section{Algorytmy silnie spójnych składowych}
+\label{sec:gw-scc-algorithms}
+
+Definicje i podstawowe własności silnie spójnych
+składowych oraz grafu kondensacji pochodzą z
+rozdziału \ref{ch:gw-directed-structures}.
+Rozpatrujemy skończony prosty graf skierowany
+$D=(V,A)$ bez pętli (dwa przeciwne łuki
+są dozwolone). Algorytmy działają również
+dla multigrafów skierowanych, jeśli każdą
+pozycję listy łuków traktujemy oddzielnie.
+Oznaczmy przez $f(C)$ największy czas wyjścia
+\texttt{tout} wśród wierzchołków silnie
+spójnej składowej $C$ w pełnym DFS.
+
+\begin{lemat}[Czasy wyjścia silnie spójnych składowych]
+\label{lem:gw-scc-finishing-time}
+Jeżeli w grafie kondensacji występuje
+łuk $C\to C'$ dla różnych silnie spójnych
+składowych, to $f(C)>f(C')$.
+\end{lemat}
+\begin{proof}
+Niech $x$ będzie pierwszym odkrytym
+wierzchołkiem spośród $C\cup C'$.
+
+Jeżeli $x\in C$, to w chwili jego
+odkrycia wszystkie inne wierzchołki
+$C\cup C'$ są białe. Ze spójności
+$C$ można dojść w jego wnętrzu do
+początku łuku prowadzącego do $C'$;
+następnie po tym łuku i drogach
+wewnątrz $C'$ można dojść do wszystkich
+jego wierzchołków. Istnieją więc
+drogi od $x$ do wszystkich wierzchołków
+$C\cup C'$ w tym podgrafie.
+DFS odwiedzi je jako potomków $x$:
+w przeciwnym razie pierwsza krawędź
+którejś z tych dróg do wierzchołka
+nieodkrytego po zakończeniu DFS(x)
+zostałaby przetworzona w wywołaniu
+odkrytego poprzednika, co jest sprzeczne
+z zasadą odkrywania. Wszystkie
+wierzchołki $C'$ kończą zatem swoje
+wywołania przed $x$, więc
+$f(C)\geq\mathrm{tout}[x]>f(C')$.
+
+Jeżeli $x\in C'$, DFS(x) odkrywa
+wszystkie wierzchołki $C'$ przed swoim
+zakończeniem z tego samego argumentu
+o osiągalności wewnątrz składowej.
+Nie może odkryć żadnego wierzchołka
+$C$ w tym wywołaniu, ponieważ
+rodzice DFS wyznaczaliby wtedy drogę
+skierowaną z $C'$ do $C$. Wraz z
+łukiem $C\to C'$ implikowałaby
+ona wzajemną osiągalność, sprzecznie
+z różnością składowych. Stąd wszystkie
+wierzchołki $C'$ kończą swoje
+wywołania przed odkryciem dowolnego
+wierzchołka $C$ (aktywne wywołania
+DFS są zagnieżdżone, więc inne
+odkrycia nie zachodzą poza poddrzewem
+przed zakończeniem DFS(x)).
+Otrzymujemy $f(C')<f(C)$.
+\end{proof}
+
+\begin{twierdzenie}[Algorytm Kosaraju]
+\label{thm:gw-kosaraju}
+Silnie spójne składowe skończonego grafu
+skierowanego można obliczyć w czasie
+$O(|V|+|A|)$ przez dwa pełne przeszukiwania DFS:
+pierwsze w $D$, drugie w grafie transponowanym
+$D^{\mathsf T}$ (z odwróconymi wszystkimi
+łukami), z korzeniami rozpatrywanymi
+w kolejności malejących czasów wyjścia
+z pierwszego przeszukiwania.
+\end{twierdzenie}
+\begin{proof}
+Graf transponowany ma te same silnie spójne
+składowe, gdyż wzajemna osiągalność nie
+zmienia się po odwróceniu wszystkich
+krawędzi dróg (zamiana kierunków).
+Wykonujemy pełny DFS w $D$ i zapisujemy
+wierzchołki w kolejności ich kończenia.
+Odwracamy tę listę. W drugim DFS
+w $D^{\mathsf T}$ bierzemy z listy
+kolejny jeszcze nieodkryty wierzchołek $u$
+jako korzeń nowego drzewa.
+
+Indukcyjnie załóżmy, że wszystkie dotychczasowe
+drzewa drugiego DFS są dokładnie silnie
+spójnymi składowymi. Wtedy wszystkie
+wierzchołki nieodkrytej jeszcze składowej
+$C$ zawierającej $u$ są białe.
+Ponieważ $u$ jest pierwszym nieodkrytym
+wierzchołkiem w kolejności malejących
+czasów wyjścia, $\mathrm{tout}[u]=f(C)$
+i $f(C)$ jest większe od $f(C')$
+każdej innej jeszcze nieodkrytej składowej $C'$.
+Gdyby z $C$ wychodził w $D^{\mathsf T}$
+łuk do takiej innej składowej $C'$,
+w grafie oryginalnym istniałby łuk
+$C'\to C$. Z lematu
+\ref{lem:gw-scc-finishing-time} wynikałoby
+$f(C')>f(C)$, sprzeczność.
+DFS(u) w grafie transponowanym nie
+może więc odkryć żadnej innej białej
+składowej. Z drugiej strony wszystkie
+wierzchołki $C$ są osiągalne z $u$
+po drogach wewnątrz $C$ i dlatego
+zostają odkryte. Nowe drzewo drugiego
+DFS jest dokładnie składową $C$.
+To domyka indukcję. Przypadek pustego
+grafu daje pustą listę składowych.
+
+Odwrócenie łuków i budowa list sąsiedztwa
+w $D^{\mathsf T}$ wymagają jednego
+przejścia przez wszystkie łuki,
+a oba przeszukiwania DFS są liniowe
+w liczbie wierzchołków i łuków.
+Kolejność czasów wyjścia uzyskujemy
+przez odwrócenie listy, nie przez
+sortowanie porównaniowe. Zatem czas
+wynosi $O(|V|+|A|)$, a pamięć dodatkowa,
+wliczając listy transponowane,
+$O(|V|+|A|)$.
+\end{proof}
+
+\begin{przyklad}[Dwa przebiegi DFS]
+Niech $D$ ma składowe $C_1=\{a,b\}$,
+$C_2=\{c,d\}$, $C_3=\{e\}$,
+łuki $a\to b,b\to a,b\to c,c\to d,
+d\to c,d\to e$.
+Rozpoczęte w $a$ przeszukiwanie
+w tej kolejności kończy wierzchołki
+$e,d,c,b,a$. Drugi DFS w grafie
+transponowanym rozpatruje korzenie
+w kolejności $a,b,c,d,e$.
+Z $a$ może dotrzeć do $b$, lecz nie
+do jeszcze białego $c$; z $c$ może
+dotrzeć do $d$ i do już odkrytego $b$,
+a z $e$ tylko do już odkrytych składowych.
+Otrzymujemy kolejno $C_1,C_2,C_3$.
+\end{przyklad}
+
+\subsection{Algorytm Tarjana z jednym przeszukiwaniem}
+
+Algorytm Tarjana zapisuje wierzchołki
+na dodatkowym stosie (innym niż aktywny
+stos wywołań DFS). Na stosie tym znajdują
+się wierzchołki odkryte, ale nieprzypisane
+jeszcze do ostatecznie wyznaczonej
+silnie spójnej składowej. Zmienna
+$\mathrm{on}[v]$ mówi, czy $v$ jest
+na tym stosie.
+
+\begin{definicja}[Procedura Tarjana]
+\label{def:gw-tarjan}
+Początkowo indeks $\mathrm{idx}[v]$
+jest niezdefiniowany, $\mathrm{on}[v]=0$,
+licznik indeksów równy zero i stos pusty.
+Przy wywołaniu $\operatorname{SCC}(v)$
+dla nieodkrytego $v$ wykonujemy:
+\begin{enumerate}
+\item Zapisujemy kolejny indeks odkrycia
+$\mathrm{idx}[v]$, ustawiamy
+$\mathrm{lowlink}[v]=\mathrm{idx}[v]$,
+umieszczamy $v$ na stosie i ustawiamy
+$\mathrm{on}[v]=1$.
+\item Dla każdego łuku $v\to w$:
+jeżeli $w$ nieodkryty, wywołujemy
+$\operatorname{SCC}(w)$, a po powrocie
+ustawiamy
+\[
+\mathrm{lowlink}[v]\gets
+\min\{\mathrm{lowlink}[v],\mathrm{lowlink}[w]\}.
+\]
+Jeżeli $w$ był już odkryty i
+$\mathrm{on}[w]=1$, ustawiamy
+\[
+\mathrm{lowlink}[v]\gets
+\min\{\mathrm{lowlink}[v],\mathrm{idx}[w]\}.
+\]
+W przeciwnym razie nie zmieniamy
+$\mathrm{lowlink}[v]$.
+\item Jeżeli po przejrzeniu wszystkich
+łuków zachodzi
+$\mathrm{lowlink}[v]=\mathrm{idx}[v]$,
+zdejmujemy po kolei wierzchołki ze stosu
+aż do zdjęcia $v$ włącznie, ustawiając
+ich znaczniki $\mathrm{on}$ na zero.
+Ten zbiór zwracamy jako jedną silnie
+spójną składową.
+\end{enumerate}
+Wywołujemy tę procedurę z każdego
+jeszcze nieodkrytego wierzchołka.
+\end{definicja}
+
+\begin{twierdzenie}[Poprawność i złożoność algorytmu Tarjana]
+\label{thm:gw-tarjan-scc}
+Procedura opisana powyżej wyznacza
+dokładnie silnie spójne składowe
+grafu skierowanego, w czasie
+$O(|V|+|A|)$ i pamięci pomocniczej $O(|V|)$
+dla reprezentacji listowej.
+\end{twierdzenie}
+\begin{proof}
+Dla każdej rzeczywistej silnie spójnej
+składowej $C$ oznaczmy przez $r_C$
+jej wierzchołek o najmniejszym indeksie
+odkrycia. Wszystkie wierzchołki $C$
+zostają odkryte jako potomkowie $r_C$
+(włącznie z nim samym): w chwili jego
+odkrycia inne wierzchołki $C$ są białe,
+a wszystkie są z niego osiągalne
+po drogach wewnątrz $C$, więc
+argument o osiągalności DFS daje
+ich odkrycie w trakcie jego wywołania.
+W szczególności $r_C$ kończy
+wywołanie jako ostatni w swojej
+składowej.
+
+Indukujemy po kolejności kończenia
+wywołań DFS. Niezmiennik indukcyjny:
+wśród dotychczas zakończonych wywołań
+każdy wierzchołek typu $r_C$ zdjął
+dokładnie składową $C$, natomiast
+pozostałe wierzchołki niczego
+nie zdejmowały. Stos zawiera więc
+dokładnie dotychczas odkryte
+wierzchołki składowych, których
+pierwszy wierzchołek jeszcze nie
+zakończył wywołania, w porządku
+rosnących indeksów. Dla pustej
+historii warunek jest prawdziwy.
+
+Rozważmy moment zakończenia
+wywołania dla $v\in C$.
+
+\emph{Przypadek pierwszy: $v\ne r_C$.}
+Wewnątrz $C$ istnieje droga skierowana
+z $v$ do $r_C$.
+Ponieważ $r_C$ jest ścisłym przodkiem
+$v$ w drzewie DFS, droga musi mieć
+pierwszy łuk $u\to w$ wychodzący
+z poddrzewa DFS o korzeniu $v$.
+Jego początek $u$ jest potomkiem
+$v$ i należy do $C$.
+Koniec $w$ został odkryty wcześniej
+niż $v$: jeśli byłby biały podczas
+przeglądania tego łuku, zostałby
+potomkiem $u$; jeżeli został odkryty
+po $v$ podczas jego aktywnego
+wywołania, również byłby w poddrzewie
+$v$. W chwili badania tego łuku
+$w$ jest na stosie: należy do tej
+samej składowej $C$, której pierwszy
+wierzchołek $r_C$ jest nadal aktywny,
+a z założenia indukcyjnego
+żadna wcześniejsza operacja nie
+zdjęła fragmentu $C$.
+Reguła dla odkrytego wierzchołka
+na stosie daje
+$\mathrm{lowlink}[u]\leq\mathrm{idx}[w]
+<\mathrm{idx}[v]$.
+Aktualizacje przy powrotach z
+dzieci przenoszą tę nierówność
+wzdłuż drogi drzewowej od $u$
+do $v$ (wartości lowlink tylko
+maleją). Zatem
+$\mathrm{lowlink}[v]<\mathrm{idx}[v]$,
+więc wywołanie $v$ nie zdejmuje
+żadnych wierzchołków.
+
+\emph{Przypadek drugi: $v=r_C$.}
+Każda wartość
+$\mathrm{lowlink}[v]<\mathrm{idx}[v]$
+musiałaby pochodzić, na mocy
+rekurencyjnych reguł minimum,
+od łuku $u\to w$ badanego
+w poddrzewie $v$, gdy $w$
+był na stosie oraz
+$\mathrm{idx}[w]<\mathrm{idx}[v]$:
+początkowe indeksy wszystkich
+potomków $v$ są co najmniej
+$\mathrm{idx}[v]$, a pozostałe
+aktualizacje są właśnie takimi
+wartościami indeksów wierzchołków
+na stosie.
+Rozpatrzmy chwilę badania tego
+łuku. Niech $C_w$ będzie rzeczywistą
+składową $w$. Jej pierwszy
+wierzchołek $r_{C_w}$ nie mógł
+zakończyć wywołania, ponieważ
+z indukcji zdjąłby wtedy ze
+stosu całą składową $C_w$,
+w tym $w$. Jest więc aktywny
+na stosie rekurencji.
+Ponieważ
+$\mathrm{idx}[r_{C_w}]\leq
+\mathrm{idx}[w]<\mathrm{idx}[v]$,
+jest przodkiem $v$ (aktywny
+stos jest liniową drogą
+przodków bieżącego wywołania).
+W grafie istnieje droga
+od $v$ do $u$ w drzewie,
+łuk $u\to w$, a następnie
+droga od $w$ do $r_{C_w}$
+wewnątrz $C_w$ i droga
+drzewowa od $r_{C_w}$ do $v$.
+Stąd $v\rightsquigarrow w$
+i $w\rightsquigarrow v$,
+czyli $w\in C$. Sprzeczność
+z minimalnością indeksu $v=r_C$.
+Zatem
+$\mathrm{lowlink}[v]=\mathrm{idx}[v]$
+i algorytm zdejmuje sufiks
+stosu do $v$ włącznie.
+
+Pozostaje dowieść, że sufiks
+ten jest dokładnie $C$.
+Wszystkie wierzchołki $C$
+zostały odkryte w poddrzewie $v$,
+a żaden nie został zdjęty
+wcześniej na mocy założenia
+indukcyjnego i faktu, że
+ich pierwszy wierzchołek
+to jeszcze aktywny $v$.
+Leżą zatem na stosie od
+$v$ włącznie w górę.
+Jeżeli pewien inny wierzchołek
+$z$ znajduje się w tym sufiksie,
+to został odkryty w trakcie
+wywołania $v$ i jest jego potomkiem.
+Niech $C_z$ będzie składową $z$.
+Jeżeli $r_{C_z}$ został odkryty
+ściśle wewnątrz poddrzewa $v$
+i $r_{C_z}\ne v$, to zakończył
+swoje wywołanie wcześniej niż $v$
+i z indukcji zdjąłby już $z$.
+Zatem $r_{C_z}=v$ lub jest
+aktywnym ścisłym przodkiem $v$
+(zakończony wcześniej także
+zdjąłby $z$).
+W tym drugim przypadku istnieje
+droga od $r_{C_z}$ do $v$,
+od $v$ do $z$, i od $z$ do
+$r_{C_z}$ wewnątrz $C_z$,
+więc $z\in C$ oraz
+$r_{C_z}\in C$, sprzecznie
+z minimalnością indeksu $v$.
+Pozostaje $r_{C_z}=v$ i
+$z\in C$. Otrzymaliśmy dokładnie
+składową $C$, domykając indukcję.
+
+Każdy wierzchołek odkrywamy
+raz, wkładamy na stos raz i
+zdejmujemy ze stosu raz.
+Każdy łuk przeglądamy raz,
+a aktualizacje tablic i
+minimum mają koszt stały.
+Stos składowych i aktywny
+stos wywołań oraz tablice
+indeksów, lowlink i znaczników
+mają rozmiar $O(|V|)$.
+Stąd podana złożoność.
+\end{proof}
+
+\begin{uwaga}[Dwie różne liczby niskie]
+Dla mostów w grafie nieskierowanym
+pomijamy krawędź rodzica i aktualizujemy
+$\mathrm{low}$ przez krawędzie do
+przodków. W algorytmie Tarjana dla
+składowych skierowanych aktualizujemy
+$\mathrm{lowlink}$ przez indeks każdego
+odkrytego wierzchołka pozostającego
+na dodatkowym stosie. Nie wolno ich
+utożsamiać: wierzchołek na tym stosie
+może być czarny w sensie DFS, ale należeć
+do jeszcze niezamkniętej silnie spójnej
+składowej. Łuk do wierzchołka zdjętego
+ze stosu nie wpływa na lowlink.
+\end{uwaga}
+
+\begin{przyklad}[Składowa zamyka się przy powrocie]
+Dla grafu z łukami $a\to b,b\to a$,
+$b\to c,c\to d,d\to c,d\to e$
+wywołujemy SCC(a), przeglądając łuki
+w podanej kolejności. Indeksy odkrycia
+to kolejno $0,1,2,3,4$.
+Wierzchołek $e$ wraca z lowlink równym
+$4$, więc tworzy osobną składową
+i zostaje zdjęty ze stosu.
+Łuk $d\to c$ daje $\mathrm{lowlink}[d]=2$,
+a przy powrocie z $d$ mamy
+$\mathrm{lowlink}[c]=2$. Zdejmujemy
+$\{d,c\}$. Łuk $b\to a$ dał wcześniej
+$\mathrm{lowlink}[b]=0$; przy powrocie
+z $b$ mamy $\mathrm{lowlink}[a]=0$
+i zdejmujemy $\{b,a\}$.
+Składowe otrzymujemy w kolejności
+odwrotnej do kierunku łuków kondensacji.
+\end{przyklad}
+
+\begin{stwierdzenie}[Budowa kondensacji i kolejność składowych]
+\label{prop:gw-scc-condensation-build}
+Jeżeli znamy przypisanie wierzchołków do
+silnie spójnych składowych grafu $D$,
+to jego graf kondensacji można zbudować
+w czasie $O(|V|+|A|)$ dla list sąsiedztwa
+i tablic indeksowanych numerami składowych.
+Ponadto algorytm Tarjana zwraca składowe
+w kolejności odwrotnej do porządku
+topologicznego kondensacji.
+\end{stwierdzenie}
+\begin{proof}
+Nadajemy składowym numery od $1$ do $k$
+i tworzymy listę wierzchołków każdej
+składowej w jednym przejściu po $V$.
+Dla każdej składowej $C$ przeglądamy łuki
+wychodzące ze wszystkich jej wierzchołków.
+Jeśli łuk kończy się w tej samej składowej,
+ignorujemy go. W przeciwnym razie dopisujemy
+do listy wyjściowej $C$ numer składowej
+docelowej $C'$, ale tylko raz:
+utrzymujemy tablicę znaczników o rozmiarze
+$k$, początkowo zerową. Przy obsłudze
+$C$ znacznik $C'$ jest równy numerowi $C$
+dokładnie wtedy, gdy już dopisano łuk
+$C\to C'$ do tej listy. Nie zerujemy
+tablicy dla każdej składowej, jedynie
+wpisujemy jej numer przy pierwszym dopisaniu
+łuku. Otrzymujemy dokładnie prosty
+graf kondensacji, ponieważ definiuje go
+istnienie takiego łuku, a nie jego
+krotność. Każdy łuk wyjściowy badamy raz,
+a tablica i listy wierzchołków mają
+rozmiar $O(|V|)$; koszt $O(|V|+|A|)$.
+
+Z dowodu twierdzenia \ref{thm:gw-tarjan-scc}
+składowa jest zwracana dokładnie w chwili
+zakończenia wywołania jej pierwszego
+odkrytego wierzchołka. To wywołanie
+kończy się ostatnie w tej składowej,
+więc chwila zwrócenia odpowiada
+$f(C)$ z lematu \ref{lem:gw-scc-finishing-time}
+w tym samym DFS (czas wyjścia można
+dopisać przy zakończeniu wywołania).
+Dla każdego łuku $C\to C'$ mamy
+$f(C)>f(C')$. Ponieważ algorytm zwraca
+składowe w rosnącej kolejności $f(C)$,
+otrzymujemy najpierw $C'$, a potem
+$C$; odwrócona lista jest porządkiem
+topologicznym kondensacji.
+\end{proof}
+
+\section{Algorytm wyznaczania bloków}
+\label{sec:gw-dfs-block-algorithm}
+
+Przypomnijmy rozkład na bloki z rozdziału
+\ref{ch:tg-menger}. Każdy blok ma spójny podgraf
+indukowany bez punktów artykulacji, a każda
+krawędź należy do jednego bloku. Dla tej
+konstrukcji rozważamy skończony graf prosty
+nieskierowany.
+
+\begin{lemat}[Drzewo DFS ograniczone do bloku]
+\label{lem:gw-dfs-block-tree}
+Dla bloku $B$ o co najmniej dwóch wierzchołkach
+niech $b$ oznacza pierwszy odkryty wierzchołek
+$B$ w pełnym DFS. Krawędzie drzewa DFS,
+których oba końce należą do $B$, tworzą
+drzewo rozpinające $G[B]$ o korzeniu $b$.
+Korzeń ma w tym ograniczonym drzewie dokładnie
+jedno dziecko $w$. Zachodzi
+$\mathrm{low}[w]\geq\mathrm{tin}[b]$,
+a dla każdej pozostałej krawędzi drzewa
+$vz$ wewnątrz $B$, gdzie $p[z]=v$ i $v\ne b$,
+zachodzi $\mathrm{low}[z]<\mathrm{tin}[v]$.
+\end{lemat}
+\begin{proof}
+Najpierw pokażemy, że każda droga prosta
+w $G$ między dwoma wierzchołkami bloku $B$
+znajduje się w $B$. W przeciwnym razie można
+wybrać fragment takiej drogi $P$ o dwóch
+różnych końcach w $B$ i wszystkich
+wierzchołkach wewnętrznych poza $B$,
+z przynajmniej jednym takim wierzchołkiem.
+Graf indukowany przez $B\cup V(P)$ jest
+spójny. Po usunięciu wierzchołka z $B$,
+podgraf $G[B]$ bez usuniętego wierzchołka
+pozostaje spójny i niepusty, a droga $P$
+pozostaje z nim połączona przez co najmniej
+jeden ze swoich dwójki końców. Po usunięciu
+wewnętrznego wierzchołka $P$ obie reszty
+drogi dołączone są do $B$ przez jej końce.
+Zatem indukowany graf na $B\cup V(P)$
+nie ma punktów artykulacji, sprzecznie
+z maksymalnością $B$.
+
+W chwili odkrycia $b$ wszystkie inne
+wierzchołki bloku są białe. Ponieważ
+$G[B]$ jest spójny, DFS w trakcie
+wywołania dla $b$ odkryje cały $B$
+(argument o pierwszej krawędzi do
+białego wierzchołka na drodze).
+Drzewowa droga od $b$ do dowolnego
+z tych wierzchołków jest prosta,
+a jej końce należą do $B$, więc
+z wcześniejszej części dowodu cała
+zawiera się w $B$. Ograniczony las
+jest zatem jednym drzewem o korzeniu $b$.
+Korzeń ma co najmniej jedno dziecko
+w tym drzewie, gdyż $|B|\geq2$.
+Gdyby miał przynajmniej dwoje dzieci
+należących do $B$, poddrzewa tych dzieci
+nie miałyby między sobą krawędzi
+na mocy twierdzenia \ref{thm:tg-dfs-intervals}.
+Usunięcie $b$ rozspoiłoby $G[B]$,
+sprzecznie z definicją bloku.
+Niech $w$ będzie jedynym takim dzieckiem.
+
+Gdyby $\mathrm{low}[w]<\mathrm{tin}[b]$,
+w poddrzewie $w$ istniałaby krawędź
+niedrzewowa łącząca pewnego potomka
+$w$ ze ścisłym przodkiem $b$.
+Ta krawędź razem z odpowiednią drogą
+drzewową tworzyłaby prosty cykl
+zawierający krawędź $bw$ i wierzchołek
+odkryty wcześniej niż $b$. Każdy cykl
+mieści się w bloku, zaś $bw$ należy
+do jedynego bloku $B$ na mocy
+twierdzenia \ref{thm:gw-block-decomposition}.
+Wynikałoby, że wcześniejszy wierzchołek
+należy do $B$, sprzecznie z wyborem $b$.
+Zatem $\mathrm{low}[w]\geq\mathrm{tin}[b]$.
+
+Niech teraz $p[z]=v$ i $v,z\in B$,
+$v\ne b$. W bloku $B$ po usunięciu $v$
+wciąż istnieje droga od $z$ do $b$,
+gdyż $G[B]$ nie ma artykulacji.
+Pierwsza krawędź tej drogi
+wychodząca z poddrzewa $T_z$ nie jest
+krawędzią drzewową $zv$ (droga nie
+zawiera $v$). Jest zatem niedrzewową
+krawędzią do ścisłego przodka $v$,
+na mocy własności przodków DFS
+i pominięcia $v$. Definicja low
+daje $\mathrm{low}[z]<\mathrm{tin}[v]$.
+\end{proof}
+
+\begin{twierdzenie}[Wyznaczanie bloków za pomocą stosu krawędzi]
+\label{thm:gw-dfs-block-stack}
+W pełnym DFS można wyznaczyć wszystkie
+bloki grafu prostego w czasie $O(n+m)$
+i pamięci pomocniczej $O(n+m)$, używając
+dodatkowego stosu krawędzi.
+\end{twierdzenie}
+\begin{proof}
+Podczas DFS każdą krawędź drzewową
+$vw$ wkładamy na stos bezpośrednio
+przed wywołaniem DFS($w$). Każdą
+krawędź niedrzewową do właściwego
+przodka wkładamy na stos w chwili
+jej przeglądania od strony potomka
+(tylko raz). Krawędzi do rodzica
+nie wkładamy powtórnie.
+Obliczamy $\mathrm{low}$ zgodnie
+z wcześniejszym wzorem.
+Po zakończeniu wywołania DFS($w$)
+dla dziecka $w$ wierzchołka $v$,
+jeśli
+$\mathrm{low}[w]\geq\mathrm{tin}[v]$,
+zdejmujemy wszystkie kolejne
+krawędzie ze stosu do krawędzi
+$vw$ włącznie; ich zbiór końców
+zwracamy jako blok. Izolowane
+wierzchołki zwracamy jako osobne
+bloki jednowierzchołkowe.
+
+Wykażemy poprawność zwracania bloków.
+Dla każdego bloku $B$ mającego
+przynajmniej dwa wierzchołki
+lemat \ref{lem:gw-dfs-block-tree}
+wskazuje jedyną krawędź jego
+drzewa, przy której zostanie
+spełniony warunek zdejmowania:
+krawędź $bw$ wychodząca od
+pierwszego odkrytego wierzchołka
+$b$ do jedynego dziecka wśród
+wierzchołków $B$. Wszystkie
+pozostałe krawędzie drzewowe
+wewnątrz $B$ mają przy dziecku
+low mniejsze niż tin rodzica.
+Każdy wierzchołek $B$ poza $b$
+należy do poddrzewa $T_w$,
+a wszystkie krawędzie $B$
+trafiają na stos od chwili
+włożenia $bw$ do zakończenia
+wywołania DFS($w$):
+drzewowe są odkrywane w tym
+poddrzewie, niedrzewowe są
+wkładane od strony potomka,
+który należy do $T_w$.
+
+Rozpatrzmy dowolną krawędź
+innego bloku $B'\ne B$ włożoną
+na stos podczas wywołania DFS($w$).
+Co najmniej jeden jej koniec
+należy do $T_w$ (to potomny
+koniec krawędzi niedrzewowej lub
+dziecko przy krawędzi drzewowej).
+Niech $b'$ będzie pierwszym
+odkrytym wierzchołkiem $B'$.
+Na mocy lematu
+\ref{lem:gw-dfs-block-tree}
+droga drzewowa od $b'$ do tego
+końca krawędzi zawiera się w
+$B'$. Jeżeli $b'$ leżałby
+poza $T_w$, droga musiałaby
+zawierać $bw$, co oznaczałoby
+przynależność $bw$ do różnych
+bloków. Zatem $b'\in T_w$.
+W konsekwencji również wyróżniona
+krawędź drzewowa bloku $B'$
+wychodzi od $b'$ w obrębie
+$T_w$ i jej dziecko kończy
+wywołanie ściśle wcześniej
+niż $w$.
+
+Indukujemy po kolejności powrotów
+DFS z warunkiem zdejmowania.
+Gdy kończy się wywołanie DFS($w$)
+dla wyróżnionej krawędzi bloku
+$B$, wszystkie krawędzie innych
+bloków włożone po $bw$ zostały
+już zdjęte na ich własnych,
+wcześniejszych powrotach
+(z założenia indukcyjnego).
+Żadna z krawędzi $B$ nie została
+zdjęta wcześniej, gdyż wszystkie
+wcześniejsze operacje dotyczyły
+innych bloków. Na stosie od
+$bw$ włącznie w górę leżą
+zatem dokładnie krawędzie bloku
+$B$, a operacja zdejmowania
+zwraca właściwy zbiór wierzchołków.
+Indukcja kończy dowód poprawności,
+bo każdy niejednoelementowy blok
+ma wymienioną wyróżnioną krawędź
+drzewa, a jednoelementowe
+zwracamy osobno.
+
+Każdą krawędź wkładamy i zdejmujemy
+co najwyżej raz. Przy zdejmowaniu
+można wyznaczać zbiór różnych
+końców przez tablicę znaczników
+numeru aktualnego bloku, bez
+zerowania całej tablicy dla
+każdego bloku. Koszt tego
+kroku jest proporcjonalny
+do liczby zdejmowanych
+krawędzi. Tablice DFS, stos
+krawędzi oraz zapis wszystkich
+bloków wymagają łącznie
+$O(n+m)$ pamięci. Złożoność
+czasowa wynosi $O(n+m)$.
+\end{proof}
+
+\begin{przyklad}[Krawędzie na stosie DFS]
+W grafie z trójkątami $abc$, $def$
+i mostem $cd$ przeprowadzamy DFS
+od $a$ kolejno przez $b,c,d,e,f$.
+Każdy trójkąt posiada krawędź
+niedrzewową prowadzącą do
+pierwszego odkrytego wierzchołka
+danego trójkąta. Przy powrocie
+z $e$ do $d$ zdejmujemy krawędzie
+trójkąta $def$, przy powrocie
+z $d$ do $c$ zdejmujemy sam
+most $cd$, a przy powrocie
+z $b$ do $a$ zdejmujemy krawędzie
+$abc$. Wynik daje dokładnie
+trzy bloki z przykładu
+z rozdziału \ref{ch:tg-menger}.
+\end{przyklad}
+
 \section{Podsumowanie i dalsze algorytmy}
 \label{sec:tg-algo-summary}
 
@@ -810,8 +1612,9 @@ Dla reprezentacji listowej BFS i DFS mają jednakową
 złożoność $O(n+m)$, ale dostarczają różnych danych:
 BFS wyznacza najkrótsze drogi w grafie nieważonym
 i warstwy metryczne; DFS dostarcza przedziały
-czasowe, relacje przodków, mosty i porządki
-topologiczne. W obu przypadkach złożoność
+czasowe, relacje przodków, mosty, punkty
+artykulacji, bloki, porządki topologiczne i
+silnie spójne składowe. W obu przypadkach złożoność
 dotyczy \emph{całego} grafu także wtedy, gdy
 jest niespójny, po uruchomieniu procedury
 z kolejnych nieodkrytych korzeni.
