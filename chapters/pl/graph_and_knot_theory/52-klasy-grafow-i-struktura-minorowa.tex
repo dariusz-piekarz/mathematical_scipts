@@ -1,0 +1,785 @@
+\chapter{Klasy grafów i struktura minorowa}
+\label{ch:gw-graph-classes}
+
+W poprzednim rozdziale badaliśmy planarność poprzez
+zakazane minory i kolorowania poprzez lokalne
+ograniczenia stopni. W tym rozdziale zajmiemy się
+klasami o silniejszej strukturze: grafami cięciwowymi,
+grafami doskonałymi oraz grafami opisanymi za pomocą
+przecięć zbiorów i porządków częściowych. Na końcu
+omówimy ogólne twierdzenie o minorach grafów.
+Będziemy rozpatrywać skończone grafy proste.
+
+\section{Klasy dziedziczne i domknięte na minory}
+\label{sec:gw-closure-classes}
+
+\begin{definicja}[Rodzaje domknięcia klasy grafów]
+Niech $\mathcal C$ będzie klasą skończonych grafów
+prostych zamkniętą na izomorfizmy. Mówimy, że
+$\mathcal C$ jest:
+\begin{enumerate}[label=(\roman*)]
+\item dziedziczna, jeśli każdy podgraf indukowany
+grafu z $\mathcal C$ należy do $\mathcal C$;
+\item zamknięta na podgrafy, jeśli każdy podgraf
+grafu z $\mathcal C$ należy do $\mathcal C$;
+\item zamknięta na minory, jeśli każdy prosty
+minor grafu z $\mathcal C$ należy do $\mathcal C$.
+\end{enumerate}
+Przez minor prosty rozumiemy wynik operacji
+z rozdziału \ref{ch:tg-kuratowski}, z usuwaniem
+pętli i nadmiarowych krawędzi równoległych.
+\end{definicja}
+
+\begin{stwierdzenie}
+Domknięcie na minory implikuje domknięcie na podgrafy,
+a to implikuje dziedziczność. Odwrotne implikacje
+w ogólności nie zachodzą.
+\end{stwierdzenie}
+\begin{proof}
+Każdy podgraf jest minorem przez usuwanie
+wierzchołków i krawędzi, a każdy podgraf indukowany
+jest podgrafem. Dla odwrotnych implikacji:
+klasa grafów pełnych (w tym graf zerowy)
+jest dziedziczna, lecz usunięcie jednej
+krawędzi z $K_3$ nie daje grafu pełnego.
+Klasa grafów dwudzielnych jest zamknięta
+na podgrafy, ale kontrakcja jednej krawędzi
+cyklu $C_4$ daje trójkąt $C_3$, który nie jest
+dwudzielny. Zatem nie jest zamknięta na minory.
+\end{proof}
+
+\begin{przyklad}[Trzy klasy i zakazane konfiguracje]
+Klasa lasów jest zamknięta na minory:
+usunięcia nie tworzą cykli, a kontrakcja
+krawędzi w drzewie daje graf spójny o jednym
+wierzchołku i jednej krawędzi mniej (bez powstania
+krawędzi równoległych, gdyż nie było trójkąta).
+Z charakterystyki drzew z rozdziału
+\ref{ch:tg-drzewa} ten graf jest znów drzewem. Ponadto graf nie
+jest lasem dokładnie wtedy, gdy zawiera
+cykl; kontraktując taki cykl o długości
+co najmniej trzy aż do trójkąta, otrzymujemy
+minor $K_3$. Lasów nie charakteryzuje natomiast
+brak podgrafu indukowanego $K_3$, gdyż cykl
+$C_4$ nie zawiera trójkąta, ale nie jest lasem.
+Klasa grafów planarnych jest zamknięta na minory
+na mocy twierdzenia Wagnera
+\ref{thm:tg-wagner}.
+\end{przyklad}
+
+\section{Grafy cięciwowe i porządki eliminacji}
+\label{sec:gw-chordal}
+
+\begin{definicja}[Graf cięciwowy]
+\label{def:gw-chordal}
+Cięciwą cyklu prostego nazywamy krawędź
+łączącą dwa niekolejne wierzchołki tego cyklu.
+Graf $G$ jest cięciwowy, gdy każdy cykl prosty
+długości co najmniej cztery ma cięciwę.
+Równoważnie $G$ nie ma podgrafu indukowanego
+izomorficznego z $C_k$ dla $k\geq4$.
+Wierzchołek $v$ nazywamy symplicjalnym,
+jeżeli jego zbiór sąsiadów $N_G(v)$ jest kliką
+(dopuszczamy klikę pustą).
+\end{definicja}
+
+Równoważność dwóch wersji definicji wynika z tego,
+że cykl bez cięciwy jest dokładnie cyklem
+indukowanym przez swoje wierzchołki.
+W szczególności klasa grafów cięciwowych
+jest dziedziczna. Nie jest jednak zamknięta
+na podgrafy: z $K_4$ można przez usunięcie
+dwóch krawędzi otrzymać $C_4$.
+Las i graf pełny są grafami cięciwowymi.
+
+\begin{lemat}[Minimalny separator w grafie cięciwowym]
+\label{lem:gw-chordal-separator}
+Niech $G$ będzie spójnym grafem cięciwowym,
+a $a,b\in V(G)$ różnymi niesąsiadującymi
+wierzchołkami. Niech $S\subseteq V(G)\setminus\{a,b\}$
+będzie minimalny względem inkluzji wśród
+zbiorów rozdzielających $a$ i $b$.
+Wówczas $S$ jest kliką.
+\end{lemat}
+\begin{proof}
+Oznaczmy przez $A$ i $B$ zbiory wierzchołków
+składowych grafu $G-S$ zawierających odpowiednio
+$a$ i $b$. Dla każdego $s\in S$
+minimalność zapewnia ścieżkę od $a$ do $b$
+w grafie $G-(S\setminus\{s\})$.
+Taka ścieżka przechodzi przez $s$, gdyż $S$
+rozdziela $a,b$. Fragment przed $s$ leży w $A$,
+a fragment za $s$ w $B$. Zatem każdy
+$s\in S$ ma sąsiada w $A$ i w $B$.
+
+Gdyby $s,t\in S$ były różne i niesąsiadujące,
+istniałaby ścieżka z $s$ do $t$ o wnętrzu
+w $A$, ponieważ $A$ jest spójny i oba
+wierzchołki mają w nim sąsiadów.
+Wybieramy najkrótszą taką ścieżkę
+(w grafie indukowanym przez $A\cup\{s,t\}$).
+Nie ma ona cięciwy: każda z nich skróciłaby
+ścieżkę. Analogicznie wybieramy bezcięciwową
+ścieżkę o wnętrzu w $B$.
+Obie mają co najmniej dwie krawędzie,
+a ich wnętrza są rozłączne i nie są połączone
+żadną krawędzią, ponieważ $A,B$ są różnymi
+składowymi grafu $G-S$.
+Ich suma jest cyklem prostym długości
+co najmniej cztery bez cięciwy:
+wewnątrz żadnego ramienia nie ma cięciwy,
+nie ma krawędzi między ich wnętrzami
+ani krawędzi $st$.
+To przeczy cięciwowości $G$.
+\end{proof}
+
+\begin{twierdzenie}[Wierzchołki symplicjalne w grafach cięciwowych]
+\label{thm:gw-dirac-simplicial}
+Każdy niepusty graf cięciwowy ma wierzchołek
+symplicjalny. Jeśli ponadto nie jest grafem
+pełnym, ma dwa różne niesąsiadujące
+wierzchołki symplicjalne.
+\end{twierdzenie}
+\begin{proof}
+Prowadzimy indukcję względem liczby wierzchołków,
+wykazując obie tezy. Dla grafu jednopunktowego
+twierdzenie jest oczywiste; w każdym grafie
+pełnym wszystkie wierzchołki są symplicjalne.
+
+Jeżeli graf nie jest spójny, wybieramy dwie
+różne składowe. Każda jest niepustym mniejszym
+grafem cięciwowym, więc ma wierzchołek
+symplicjalny na mocy pierwszej części
+założenia indukcyjnego. Takie wierzchołki
+pozostają symplicjalne w $G$ i nie są sąsiednie.
+
+Niech zatem $G$ będzie spójny i niepełny.
+Wybieramy niesąsiadujące wierzchołki $a,b$,
+minimalny separator $S$ rozdzielający je
+i dwie składowe $A,B$ grafu $G-S$ zawierające
+odpowiednio $a,b$. Taki separator istnieje,
+bo zbiór $V(G)\setminus\{a,b\}$ rozdziela
+nieprzylegające końce, a zbiór wierzchołków
+jest skończony. Z lematu
+\ref{lem:gw-chordal-separator} zbiór $S$ jest kliką.
+Niech $G_A=G[A\cup S]$, $G_B=G[B\cup S]$.
+Są to niepuste, mniejsze grafy cięciwowe.
+Jeżeli $G_A$ jest pełny, dowolny wierzchołek
+$u\in A$ jest w nim symplicjalny.
+Jeżeli nie jest pełny, z założenia indukcyjnego
+ma dwa niesąsiadujące wierzchołki symplicjalne;
+co najwyżej jeden z nich może leżeć w klice $S$.
+Zatem jeden z nich, nazwijmy go $u$, leży w $A$.
+W obu przypadkach sąsiedztwo $u$ w $G$
+jest identyczne z jego sąsiedztwem w $G_A$:
+poza $A\cup S$ znajdują się inne składowe
+grafu $G-S$. Wierzchołek $u$ jest więc
+symplicjalny w $G$. Analogicznie otrzymujemy
+symplicjalny wierzchołek $v\in B$.
+Nie są one sąsiednie, ponieważ leżą w różnych
+składowych $G-S$. To kończy dowód.
+\end{proof}
+
+\begin{definicja}[Doskonały porządek eliminacji]
+\label{def:gw-peo}
+Porządek $v_1,\ldots,v_n$ wszystkich wierzchołków
+grafu $G$ nazywamy doskonałym porządkiem eliminacji,
+gdy dla każdego $i\in\{1,\ldots,n\}$
+zbiór
+\[
+N_i^+=\{v_j:j>i,\ v_iv_j\in E(G)\}
+\]
+jest kliką. Innymi słowy, $v_i$ jest symplicjalny
+w podgrafie indukowanym przez
+$\{v_i,\ldots,v_n\}$. Dla grafu zerowego
+porządek pusty spełnia ten warunek.
+\end{definicja}
+
+\begin{twierdzenie}[Charakteryzacja grafów cięciwowych przez eliminację]
+\label{thm:gw-chordal-peo}
+Graf jest cięciwowy wtedy i tylko wtedy,
+gdy ma doskonały porządek eliminacji.
+\end{twierdzenie}
+\begin{proof}
+Dla grafu cięciwowego wybieramy wierzchołek
+symplicjalny z twierdzenia
+\ref{thm:gw-dirac-simplicial}, usuwamy go
+i powtarzamy wybór w pozostałym podgrafie
+indukowanym, który jest nadal cięciwowy.
+Skończoność zapewnia zakończenie, a kolejność
+usuwania jest żądanym porządkiem.
+
+Odwrotnie, załóżmy istnienie doskonałego
+porządku eliminacji. Gdyby graf zawierał
+cykl indukowany długości co najmniej cztery,
+wybieramy jego najwcześniejszy w tym porządku
+wierzchołek $v_i$. Obaj jego sąsiedzi
+na cyklu leżą później w porządku i nie są
+sąsiedni, gdyż cykl nie ma cięciwy i ma
+co najmniej cztery wierzchołki. Przeczy to
+warunkowi, że $N_i^+$ jest kliką.
+\end{proof}
+
+\begin{wniosek}[Rozpoznawanie grafów cięciwowych]
+Graf o $n$ wierzchołkach można rozpoznać jako
+cięciwowy lub niecięciwowy przez kolejne
+usuwanie dowolnych wierzchołków symplicjalnych.
+Przy macierzy sąsiedztwa naiwna implementacja
+ma złożoność czasową $O(n^4)$.
+\end{wniosek}
+\begin{proof}
+Sprawdzamy dla każdego wierzchołka, czy
+każda para jego aktualnych sąsiadów jest
+połączona krawędzią. Przy macierzy sąsiedztwa
+wymaga to $O(n^2)$ sprawdzeń na wierzchołek
+i $O(n^3)$ dla wszystkich wierzchołków.
+Jeśli któryś jest symplicjalny, usuwamy go.
+Jeśli nie ma żadnego, a graf jest niepusty,
+to na mocy twierdzenia
+\ref{thm:gw-dirac-simplicial} nie jest
+cięciwowy; jako podgraf indukowany
+świadczy także o niecięciwowości grafu
+wyjściowego. Jeśli usuniemy wszystkie
+wierzchołki, ich kolejność daje doskonałą
+eliminację i z twierdzenia
+\ref{thm:gw-chordal-peo} graf jest cięciwowy.
+Co najwyżej $n$ przebiegów po macierzy
+daje podane oszacowanie.
+\end{proof}
+
+\section{Kliki i kolorowanie grafów cięciwowych}
+\label{sec:gw-chordal-color}
+
+Niech $\omega(G)$ oznacza największą moc
+kliki grafu $G$ (dla grafu zerowego przyjmujemy
+wartość zero), a $\chi(G)$ liczbę chromatyczną
+z definicji \ref{def:gw-vertex-coloring}.
+Klika maksymalna względem inkluzji nie musi
+mieć największej mocy.
+
+\begin{twierdzenie}[Kliki w doskonałym porządku eliminacji]
+\label{thm:gw-peo-cliques}
+Niech $v_1,\ldots,v_n$ będzie doskonałym
+porządkiem eliminacji niepustego grafu $G$.
+Każdy zbiór $B_i=\{v_i\}\cup N_i^+$ jest kliką,
+każda klika maksymalna względem inkluzji ma
+postać pewnego $B_i$, a
+\[
+\omega(G)=\max_{1\leq i\leq n}(1+|N_i^+|).
+\]
+W szczególności liczba klik maksymalnych
+względem inkluzji nie przekracza $n$.
+\end{twierdzenie}
+\begin{proof}
+Z definicji porządku eliminacji zbiór $N_i^+$
+jest kliką i każdy jego wierzchołek jest
+sąsiadem $v_i$, więc $B_i$ jest kliką.
+Dla dowolnej niepustej kliki $Q$ wybieramy
+jej najwcześniejszy w porządku wierzchołek $v_i$.
+Pozostałe wierzchołki $Q$ są sąsiadami $v_i$
+położonymi później, zatem $Q\subseteq B_i$.
+Jeżeli $Q$ jest maksymalna względem inkluzji,
+mamy $Q=B_i$. Każda klika największej mocy
+jest niepusta i maksymalna; stąd wzór
+i oszacowanie liczby klik maksymalnych.
+\end{proof}
+
+\begin{twierdzenie}[Optymalne kolorowanie grafów cięciwowych]
+\label{thm:gw-chordal-color}
+Dla każdego grafu cięciwowego zachodzi
+$\chi(G)=\omega(G)$. Jeżeli graf ma $n\geq1$
+wierzchołków, to kolorowanie zachłanne
+w odwrotnej kolejności dowolnego doskonałego
+porządku eliminacji używa dokładnie $\omega(G)$ kolorów.
+\end{twierdzenie}
+\begin{proof}
+Dolne oszacowanie $\chi(G)\geq\omega(G)$
+wynika stąd, że wierzchołki kliki
+potrzebują parami różnych kolorów.
+Dla grafu zerowego zachodzi równość z definicji.
+Dla grafu niepustego wybieramy porządek
+eliminacji z twierdzenia \ref{thm:gw-chordal-peo}.
+Kolorując w kolejności $v_n,v_{n-1},\ldots,v_1$,
+zastajemy przy $v_i$ dokładnie już pokolorowanych
+sąsiadów z $N_i^+$. Jest ich co najwyżej
+$\omega(G)-1$, ponieważ $B_i$ jest kliką.
+Spośród $\omega(G)$ kolorów pozostaje
+więc co najmniej jeden dostępny. Otrzymujemy
+poprawne kolorowanie przy użyciu co najwyżej
+$\omega(G)$ kolorów; dolne oszacowanie daje równość.
+\end{proof}
+
+\begin{przyklad}[Dwa trójkąty o wspólnej krawędzi]
+Niech wierzchołki $a,b,c$ tworzą jeden trójkąt,
+a $b,c,d$ drugi, i niech nie ma krawędzi $ad$.
+Wierzchołki $a,d$ są symplicjalne,
+a porządek $a,d,b,c$ jest doskonałą eliminacją:
+późniejsi sąsiedzi $a$ i $d$ to klika $\{b,c\}$.
+Cofając eliminację, wystarczy najpierw pokolorować
+$b,c$ dwoma kolorami, a obu $a,d$ nadać ten sam
+trzeci kolor. Największa klika ma moc 3,
+więc kolorowanie jest optymalne.
+\end{przyklad}
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[x=1.6cm,y=1cm]
+\node[tgBlueVertex] (b) at (0,1.15) {$b$};
+\node[tgTealVertex] (c) at (0,-1.15) {$c$};
+\node[tgRedVertex] (a) at (-1.5,0) {$a$};
+\node[tgRedVertex] (d) at (1.5,0) {$d$};
+\draw[tgEdge] (a)--(b)--(d)--(c)--(a) (b)--(c);
+\node[align=center] at (0,-1.9) {eliminacja $a,d,b,c$;\\kolorowanie $c,b,d,a$};
+\end{tikzpicture}
+\caption{Dwa trójkąty połączone wspólną krawędzią.
+W tej eliminacji odwrotne kolorowanie zachłanne
+realizuje trzy kolory, czyli moc największej kliki.}
+\label{fig:gw-peo-two-triangles}
+\end{figure}
+
+\section{Grafy przecięć poddrzew i przedziałów}
+\label{sec:gw-subtree-graphs}
+
+\begin{definicja}[Graf przecięć]
+Niech $(S_v)_{v\in V}$ będzie skończoną rodziną
+niepustych zbiorów (zbiory odpowiadające różnym
+indeksom mogą być równe).
+Graf przecięć tej rodziny ma zbiór wierzchołków $V$,
+a różne $u,v$ są połączone krawędzią dokładnie wtedy,
+gdy $S_u\cap S_v\ne\varnothing$.
+Graf przedziałowy jest grafem przecięć skończonej
+rodziny niepustych domkniętych ograniczonych
+przedziałów prostej rzeczywistej.
+\end{definicja}
+
+\begin{lemat}[Wspólne przecięcie poddrzew]
+\label{lem:gw-subtree-helly}
+Niech $T$ będzie skończonym niepustym drzewem,
+a $(S_1,\ldots,S_k)$ niepustą skończoną rodziną
+niepustych spójnych podzbiorów jego wierzchołków.
+Jeśli każde dwa z tych zbiorów mają wspólny
+wierzchołek, to $\bigcap_{i=1}^k S_i\ne\varnothing$.
+\end{lemat}
+\begin{proof}
+Ustalamy korzeń $r$ drzewa $T$.
+Każdy niepusty spójny zbiór wierzchołków $S_i$
+zawiera dokładnie jeden wierzchołek $p_i$
+o najmniejszej odległości od $r$.
+Istotnie, gdyby dwa różne wierzchołki
+o tej samej minimalnej głębokości należały
+do $S_i$, ich ścieżka w drzewie zawierałaby
+wspólnego przodka o mniejszej głębokości.
+Ponieważ $S_i$ jest spójny, cała jedyna ścieżka
+między dowolnymi jego punktami należy do $S_i$,
+co daje sprzeczność.
+Dla każdego $z\in S_i$ wierzchołek $p_i$
+leży na ścieżce $[r,z]$: w przeciwnym razie
+ścieżka $[p_i,z]$ zawierałaby wspólnego
+przodka o głębokości mniejszej niż $p_i$.
+Także cały odcinek $[p_i,z]$ należy do $S_i$.
+
+Wybieramy $p_j$ o największej głębokości
+spośród wszystkich $p_i$. Dla każdego $i$
+niech $z\in S_i\cap S_j$. Oba wierzchołki
+$p_i,p_j$ leżą na ścieżce $[r,z]$,
+a $p_j$ jest nie bliższy korzenia niż $p_i$.
+Stąd $p_j\in[p_i,z]\subseteq S_i$.
+Ponieważ $i$ było dowolne, $p_j$ należy
+do wspólnego przecięcia wszystkich zbiorów.
+\end{proof}
+
+\begin{twierdzenie}[Charakteryzacja Gavrila grafów cięciwowych]
+\label{thm:gw-gavril}
+Graf jest cięciwowy wtedy i tylko wtedy,
+gdy jest grafem przecięć skończonej rodziny
+niepustych spójnych podzbiorów wierzchołków
+pewnego skończonego drzewa.
+\end{twierdzenie}
+\begin{proof}
+Niech najpierw graf będzie reprezentowany
+przez rodzinę zbiorów w drzewie.
+Gdy rodzina jest niepusta, ustalamy
+korzeń drzewa i wybieramy zbiór $S_v$,
+którego najbliższy korzeniowi punkt $p_v$
+ma maksymalną głębokość wśród tych punktów.
+Każdy zbiór $S_u$ przecinający $S_v$
+zawiera $p_v$: dowód z lematu
+\ref{lem:gw-subtree-helly} dla pary
+$S_u,S_v$ stosuje się, gdyż $p_v$
+jest nie bliższy korzenia niż $p_u$.
+Wszystkie zbiory sąsiadujące z $S_v$
+mają zatem wspólny punkt i parami się przecinają.
+Wierzchołek $v$ jest symplicjalny.
+Usuwamy odpowiadający mu zbiór z rodziny
+i powtarzamy. Otrzymujemy doskonały
+porządek eliminacji, więc graf jest
+cięciwowy na mocy twierdzenia
+\ref{thm:gw-chordal-peo}.
+Dla pustej rodziny graf zerowy jest cięciwowy.
+
+Odwrotnie, dla grafu cięciwowego wybieramy
+doskonały porządek eliminacji $v_1,\ldots,v_n$
+i budujemy reprezentację, dodając wierzchołki
+w kolejności $v_n,\ldots,v_1$.
+Dla grafu zerowego przyjmujemy drzewo
+jednopunktowe i pustą rodzinę zbiorów.
+Przypuśćmy, że mamy już drzewo reprezentujące
+podgraf na $\{v_{i+1},\ldots,v_n\}$
+przez zbiory $S_u$.
+Zbiór późniejszych sąsiadów $N_i^+$ jest kliką.
+Jeżeli nie jest pusty, odpowiadające mu
+zbiory $S_u$ są parami przecinające się;
+z lematu \ref{lem:gw-subtree-helly}
+wybieramy ich wspólny wierzchołek $p$ drzewa.
+Jeśli $N_i^+=\varnothing$, wybieramy
+dowolny dotychczasowy wierzchołek $p$.
+Do drzewa dołączamy nowy liść $q$
+połączony jedynie z $p$.
+Przypisujemy $S_{v_i}=\{q\}$, a dotychczasowe
+zbiory odpowiadające $u\in N_i^+$ rozszerzamy
+przez dodanie $q$. Każdy rozszerzony zbiór
+pozostaje spójny, ponieważ zawierał $p$.
+Inne zbiory pozostają bez zmian.
+Nowy zbiór przecina dokładnie zbiory
+sąsiadów $v_i$. Nie powstają niepotrzebne
+przecięcia pomiędzy starymi zbiorami:
+jeśli oba otrzymały $q$, to już wcześniej
+zawierały wspólny wierzchołek $p$.
+Zachowujemy więc wszystkie dotychczasowe
+relacje sąsiedztwa i dodajemy dokładnie nowe.
+Po skończenie wielu krokach otrzymujemy
+reprezentację całego $G$.
+\end{proof}
+
+\begin{wniosek}[Grafy przedziałowe są cięciwowe]
+Każdy graf przedziałowy jest cięciwowy.
+\end{wniosek}
+\begin{proof}
+Dla niepustej rodziny przedziałów bierzemy
+przedział $[a,b]$ o najmniejszym prawym końcu $b$.
+Każdy przecinający go przedział $[c,d]$
+spełnia $c\leq b$ oraz $d\geq b$:
+pierwsza nierówność wynika z przecięcia,
+druga z wyboru $b$. Zatem wszystkie
+przedziały odpowiadające sąsiadom
+wybranego wierzchołka zawierają $b$,
+czyli tworzą klikę. Wierzchołek jest
+symplicjalny. Powtarzamy tę samą
+procedurę po usunięciu wybranego przedziału,
+otrzymując doskonałą eliminację.
+Dla pustej rodziny teza również zachodzi.
+\end{proof}
+
+Twierdzenie o reprezentacji przez poddrzewa
+jest ważnym pomostem do teorii dekompozycji
+drzewowych. Zbudowane zbiory przecięć
+zapewniają strukturę, w której informacja
+o sąsiedztwie jest lokalnie przechowywana w drzewie.
+
+\section{Grafy doskonałe i wybrane klasy}
+\label{sec:gw-perfect}
+
+\begin{definicja}[Graf doskonały]
+\label{def:gw-perfect}
+Graf $G$ nazywamy doskonałym, jeśli
+dla każdego $U\subseteq V(G)$ zachodzi
+\[
+\chi(G[U])=\omega(G[U]).
+\]
+Warunek dla $U=\varnothing$ jest prawdziwy
+w przyjętej konwencji obu liczb równych zero.
+\end{definicja}
+
+\begin{twierdzenie}[Przykłady klas grafów doskonałych]
+\label{thm:gw-perfect-classes}
+Grafy cięciwowe i grafy dwudzielne są doskonałe.
+Także grafy liniowe grafów dwudzielnych bez pętli
+oraz grafy porównywalności skończonych zbiorów
+częściowo uporządkowanych są doskonałe.
+\end{twierdzenie}
+\begin{proof}
+Każdy podgraf indukowany grafu cięciwowego
+jest cięciwowy, a równość chromatyczna
+wynika z twierdzenia \ref{thm:gw-chordal-color}.
+Każdy podgraf indukowany grafu dwudzielnego
+jest dwudzielny: jeśli zawiera krawędź,
+jego liczba chromatyczna i moc największej
+kliki są równe 2; dla niepustego grafu
+bez krawędzi obie wynoszą 1, dla zerowego 0.
+
+Jeżeli $G$ jest grafem dwudzielnym bez pętli,
+podgraf indukowany jego grafu liniowego
+$L(G)$ przez zbiór $F$ krawędzi jest grafem
+liniowym podgrafu o zbiorze krawędzi $F$
+oraz dotychczasowych wierzchołkach. Nazwijmy
+ten podgraf $H$. Dla $F\ne\varnothing$
+mamy $\chi(L(H))=\chi'(H)=\Delta(H)$
+z twierdzenia \ref{thm:gw-konig-edge-color}.
+Krawędzie przy wierzchołku maksymalnego stopnia
+tworzą klikę w $L(H)$ o mocy $\Delta(H)$,
+a żadna klika nie może mieć mocy większej
+od liczby chromatycznej. Zatem
+$\omega(L(H))=\chi(L(H))$.
+Dla $F=\varnothing$ równość jest oczywista.
+
+Graf porównywalności skończonego zbioru
+częściowo uporządkowanego $(P,\leq)$ ma
+wierzchołki $P$, a dwa różne elementy są
+sąsiadujące dokładnie wtedy, gdy są
+porównywalne względem $\leq$.
+Kliki są dokładnie łańcuchami, czyli
+zbiorami całkowicie uporządkowanymi.
+Załóżmy, że $P$ jest niepusty,
+i przypiszmy każdemu $v\in P$ liczbę
+$r(v)$ równą największej mocy łańcucha
+kończącego się w $v$.
+Jeśli $u<v$, przedłużenie łańcucha
+kończącego się w $u$ przez $v$ daje
+$r(v)\geq r(u)+1$. Zatem $r$ jest poprawnym
+kolorowaniem, a używa co najwyżej tyle
+kolorów, ile wynosi moc najdłuższego łańcucha,
+czyli $\omega(G)$. Dolna nierówność
+$\chi\geq\omega$ daje równość.
+Podgraf indukowany grafu porównywalności
+jest grafem porównywalności ograniczonego
+porządku, więc ta sama równość obowiązuje
+dla wszystkich podgrafów indukowanych.
+Przypadek pustego porządku jest oczywisty.
+\end{proof}
+
+\begin{definicja}[Graf rozszczepiony]
+Graf prosty jest rozszczepiony, gdy jego
+zbiór wierzchołków można przedstawić jako
+sumę rozłączną $V=C\sqcup I$, gdzie $C$ jest
+kliką, a $I$ zbiorem niezależnym.
+\end{definicja}
+
+\begin{stwierdzenie}
+Każdy graf rozszczepiony jest cięciwowy,
+a więc doskonały. Graf pełny wielodzielny
+(różne klasy są w całości ze sobą połączone)
+jest doskonały.
+\end{stwierdzenie}
+\begin{proof}
+Przypuśćmy, że graf rozszczepiony zawiera cykl
+indukowany długości co najmniej cztery.
+Jeśli cykl ma co najmniej trzy wierzchołki z $C$,
+to co najmniej dwa z nich są niekolejne na cyklu
+(nie istnieje trójkąt złożony wyłącznie
+z krawędzi cyklu długości co najmniej cztery).
+Ich krawędź jest cięciwą. Jeżeli cykl ma
+co najwyżej dwa wierzchołki z $C$, brak
+krawędzi w $I$ wymusza, aby między każdymi
+dwoma wierzchołkami z $I$ znajdował się
+wierzchołek $C$. Długość cyklu nie przekracza
+więc czterech. Musiałby to być cykl długości
+cztery w porządku naprzemiennym $C,I,C,I$.
+Krawędź między dwoma wierzchołkami z $C$
+jest znów cięciwą. Sprzeczność.
+Zatem graf jest cięciwowy.
+
+W grafie pełnym wielodzielnym z $k\geq1$
+niepustymi klasami każdy wierzchołek
+jednej klasy jest sąsiadem każdego
+wierzchołka innej klasy. Klika może mieć
+co najwyżej jeden wierzchołek z każdej klasy,
+a wybierając po jednym z każdej, otrzymujemy
+klikę mocy $k$. Kolorując każdą klasę
+osobnym kolorem, mamy $\chi=k=\omega$.
+Każdy podgraf indukowany pozostaje pełny
+wielodzielny po odrzuceniu pustych klas;
+dla grafu zerowego równość też zachodzi.
+\end{proof}
+
+\begin{przyklad}[Graf doskonały nie musi być cięciwowy]
+Cykl $C_4$ jest grafem dwudzielnym, więc
+doskonałym na mocy twierdzenia
+\ref{thm:gw-perfect-classes}. Nie jest
+cięciwowy, ponieważ sam jest cyklem
+indukowanym długości cztery. Grafy cięciwowe
+tworzą zatem właściwą podklasę grafów doskonałych.
+\end{przyklad}
+
+\section{Nieparzyste dziury i silne twierdzenie o grafach doskonałych}
+\label{sec:gw-strong-perfect}
+
+\begin{definicja}[Dziura nieparzysta i jej dopełnienie]
+Dziurą nazywamy podgraf indukowany izomorficzny
+z cyklem $C_k$, $k\geq4$.
+Dziura jest nieparzysta, gdy $k$ jest nieparzyste
+(a więc $k\geq5$).
+Antydziurą nazywamy podgraf indukowany
+izomorficzny z grafem dopełniającym cykl
+$C_k$, $k\geq4$, a antydziurą nieparzystą,
+gdy $k$ jest nieparzyste.
+\end{definicja}
+
+\begin{stwierdzenie}[Dwie przeszkody doskonałości]
+\label{prop:gw-perfect-obstructions}
+Dla $k\geq2$ ani graf $C_{2k+1}$,
+ani jego dopełnienie $\overline{C_{2k+1}}$
+nie są doskonałe.
+\end{stwierdzenie}
+\begin{proof}
+Cykl $C_{2k+1}$ nie zawiera trójkąta,
+więc jego największa klika ma moc 2,
+natomiast $\chi(C_{2k+1})=3$
+(jak w przykładzie wyjątków twierdzenia Brooksa).
+Stąd nie może być doskonały.
+
+Kliki w $\overline{C_{2k+1}}$ są
+dokładnie zbiorami niezależnymi cyklu.
+Zbiór niezależny cyklu ma co najwyżej $k$
+wierzchołków: każdy wybrany wierzchołek
+ma kolejnik w cyklicznym porządku, który
+nie jest wybrany, a kolejniki te są parami różne,
+więc dwukrotna liczba wybranych nie przekracza
+$2k+1$. Możemy wybrać $k$ wierzchołków
+naprzemiennie, zatem $\omega(\overline{C_{2k+1}})=k$.
+Każda klasa koloru w dopełnieniu jest
+kliką w cyklu, więc ma co najwyżej 2 elementy.
+Stąd kolorowanie dopełnienia wymaga
+co najmniej $k+1$ kolorów. Wybieramy
+w cyklu $k$ parami rozłącznych krawędzi
+i jeden pozostający wierzchołek;
+każdej z tych par i singletonowi
+nadajemy osobny kolor w dopełnieniu.
+Jest to poprawne kolorowanie $k+1$ kolorami.
+Zatem liczba chromatyczna dopełnienia
+wynosi $k+1>k=\omega$ i teza wynika.
+\end{proof}
+
+\begin{twierdzenie}[Silne twierdzenie o grafach doskonałych]
+\label{thm:gw-strong-perfect}
+Skończony graf prosty jest doskonały
+wtedy i tylko wtedy, gdy nie zawiera
+ani dziury nieparzystej, ani antydziury
+nieparzystej jako podgrafu indukowanego.
+\end{twierdzenie}
+
+Konieczność wynika ze stwierdzenia
+\ref{prop:gw-perfect-obstructions}
+i definicji doskonałości.
+Wystarczalność stanowi głęboki wynik
+Chudnovsky, Robertsona, Seymoura i Thomasa,
+\emph{The Strong Perfect Graph Theorem},
+Annals of Mathematics 164 (2006), 51--229.
+Przyjmujemy tę implikację jako wynik zewnętrzny;
+nie jest ona konsekwencją samej teorii
+kolorowania zachłannego.
+
+\begin{wniosek}[Doskonałość grafu dopełniającego]
+Graf $G$ jest doskonały wtedy i tylko wtedy,
+gdy jego dopełnienie $\overline G$ jest doskonałe.
+\end{wniosek}
+\begin{proof}
+Dopełnienie podgrafu indukowanego $G[U]$
+jest równe $(\overline G)[U]$.
+Operacja dopełnienia zamienia dziury
+nieparzyste i antydziury nieparzyste.
+Warunek zakazu z silnego twierdzenia
+\ref{thm:gw-strong-perfect} jest więc
+niezmienniczy względem dopełnienia.
+\end{proof}
+
+Ostatni wniosek jest znany jako twierdzenie
+o grafach doskonałych (słabe twierdzenie
+o grafach doskonałych). W powyższym dowodzie
+korzysta z silniejszego zewnętrznego wyniku.
+
+\section{Twierdzenie Robertsona--Seymoura o minorach grafów}
+\label{sec:gw-minor-theorem}
+
+Twierdzenie Wagnera \ref{thm:tg-wagner}
+charakteryzuje planarność przez dwie zakazane
+przeszkody minorowe. Podobny schemat ma znacznie
+większy zasięg, choć z reguły nie zapewnia
+jawnej, krótkiej listy przeszkód.
+
+\begin{twierdzenie}[Twierdzenie Robertsona--Seymoura o minorach]
+\label{thm:gw-robertson-seymour}
+W każdej nieskończonej rodzinie parami
+nieizomorficznych skończonych grafów prostych
+istnieją dwa różne grafy takie, że jeden
+jest minorem drugiego.
+\end{twierdzenie}
+
+Jest to twierdzenie o minorach grafów,
+stanowiące rozwiązanie dawnej hipotezy Wagnera,
+nie zaś twierdzenie Wagnera o planarności.
+Korzystamy z niego jako z wyniku zewnętrznego:
+N. Robertson i P. Seymour, \emph{Graph Minors.
+XX. Wagner's conjecture}, Journal of Combinatorial
+Theory, Series B 92 (2004), 325--357.
+Pełny dowód jest rezultatem rozległej teorii
+minorów i nie mieści się w ramach tego skryptu.
+Poniższy wniosek udowodnimy samodzielnie.
+
+\begin{twierdzenie}[Skończona rodzina zakazanych minorów]
+\label{thm:gw-finite-minor-obstructions}
+Dla każdej klasy $\mathcal C$ skończonych grafów
+prostych zamkniętej na izomorfizmy i minory
+istnieje skończony (być może pusty)
+zbiór skończonych grafów prostych $\mathcal F$
+taki, że
+\[
+G\in\mathcal C
+\quad\Longleftrightarrow\quad
+\text{żaden }F\in\mathcal F
+\text{ nie jest minorem }G .
+\]
+\end{twierdzenie}
+\begin{proof}
+Za właściwy minor uznajemy minor, który
+nie jest izomorficzny z grafem wyjściowym.
+Każda operacja usuwania wierzchołka,
+usuwania krawędzi lub kontrakcji krawędzi
+ściśle zmniejsza sumę $|V|+|E|$ (po uproszczeniu
+grafu może ją zmniejszać jeszcze bardziej).
+Zatem właściwy minor ma mniejszą wartość
+tej sumy.
+
+Rozpatrzmy klasę grafów spoza $\mathcal C$
+minimalnych względem relacji minorowej:
+wszystkie ich właściwe minory należą do
+$\mathcal C$. Wybieramy po jednym reprezentancie
+każdej klasy izomorfizmu takich grafów
+i oznaczamy ich rodzinę symbolem $\mathcal F$.
+Dwa różne elementy tej rodziny nie mogą
+być porównywalne względem relacji minorowej,
+ponieważ jeden byłby właściwym minorem
+drugiego, wbrew minimalności.
+Z twierdzenia \ref{thm:gw-robertson-seymour}
+wynika, że $\mathcal F$ jest skończona.
+
+Jeśli $G\in\mathcal C$, każdy jego minor
+należy do $\mathcal C$ i nie może być
+izomorficzny z elementem $\mathcal F$.
+Odwrotnie, jeśli $G\notin\mathcal C$,
+wśród minorów $G$ nienależących do $\mathcal C$
+wybieramy graf $H$ minimalizujący $|V(H)|+|E(H)|$.
+Taki wybór istnieje, ponieważ rodzina jest niepusta
+(zawiera sam $G$) i rozpatrujemy liczby naturalne.
+Każdy właściwy minor $H$ jest również minorem $G$
+i ma mniejszą wartość wybranej sumy, więc należy
+do $\mathcal C$. Wobec tego $H$ jest izomorficzny
+z elementem $\mathcal F$, który jest minorem $G$.
+To dowodzi równoważności. Jeśli $\mathcal C$
+jest klasą wszystkich grafów, $\mathcal F$ jest
+pusta; jeśli $\mathcal C$ jest pusta, jedyną
+minimalną przeszkodą jest graf zerowy.
+\end{proof}
+
+\begin{uwaga}[Zakres twierdzenia]
+Skończoność rodziny przeszkód nie podaje
+automatycznie ich listy, oszacowania jej długości
+ani metody rozpoznawania danej klasy z dowolnego
+jej opisu. Warunek domknięcia na minory jest
+istotny; dla klas jedynie dziedzicznych,
+takich jak grafy cięciwowe, w ogólności
+może istnieć nieskończenie wiele zakazanych
+podgrafów indukowanych. Dla tej klasy każdy
+$C_k$, $k\geq4$, jest minimalnym niecięciwowym
+grafem indukowanym, gdyż każdy jego właściwy
+podgraf indukowany jest lasem.
+\end{uwaga}
