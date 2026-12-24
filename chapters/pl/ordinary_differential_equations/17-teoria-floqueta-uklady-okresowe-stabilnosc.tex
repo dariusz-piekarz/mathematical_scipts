@@ -1,0 +1,676 @@
+\chapter{Układy okresowe i teoria Floqueta}
+\label{rrz:ch:floquet}
+
+W układzie o współczynnikach okresowych
+nie możemy w ogólności przyjąć macierzy stałej
+równej średniej współczynników.
+Okresowość daje jednak silną strukturę macierzy
+przejścia. W teorii Floqueta oddzielamy część
+okresową od wykładniczej macierzowej, a zachowanie
+rozwija się przez potęgi jednej macierzy,
+zwanej macierzą monodromii. Monodromię przy
+przedłużaniu holomorficznym omówiono w
+\atlasref{AZ1-33::az1:def:linear-ode-monodromy}{definicji
+monodromii holomorficznego układu liniowego};
+tutaj badamy ewolucję rzeczywistego czasu
+w układzie okresowym.
+
+\section{Macierz monodromii}
+
+Niech $n\in\N$, $n\ge1$, $T>0$,
+$\mathbb K\in\{\R,\C\}$ i
+$A:\R\to M_n(\mathbb K)$ będzie ciągła
+oraz $T$-okresowa, czyli $A(t+T)=A(t)$
+dla każdego $t\in\R$.
+Rozpatrujemy układ $x'=A(t)x$ dla funkcji
+$x:\R\to\mathbb K^n$ klasy $C^1$ i jego
+macierz przejścia $\Phi:\R^2\to GL_n(\mathbb K)$,
+zdefiniowaną w definicji \ref{rrz:def:transition}.
+Ustalamy normę euklidesową i odpowiadającą
+normę operatorową.
+
+\begin{stwierdzenie}[Okresowość macierzy przejścia]
+\label{rrz:prop:periodic-transition}
+Dla wszystkich $t,s\in\R$ zachodzi
+$\Phi(t+T,s+T)=\Phi(t,s)$.
+Dla $s\in\R$ definiujemy macierz monodromii
+$M_s=\Phi(s+T,s)\in GL_n(\mathbb K)$.
+Wówczas dla każdego $k\in\Z$ i $t\in\R$,
+\[
+ \Phi(s+kT,s)=M_s^k,qquad
+ \Phi(t+kT,s)=\Phi(t,s)M_s^k.
+\]
+\end{stwierdzenie}
+\begin{proof}
+Dla ustalonego $s\in\R$ funkcja $Y:\R\to GL_n(\mathbb K)$, $Y(t)=\Phi(t+T,s+T)$
+ma pochodną $Y'(t)=A(t+T)Y(t)=A(t)Y(t)$,
+a $Y(s)=I_n$. Z jednoznaczności rozwiązania
+dla każdej kolumny otrzymujemy pierwszą równość.
+Indukcja i powtarzanie dają identyczną równość
+dla przesunięć o każde $kT$, $k\in\Z$
+(w tym ujemnych przez zastąpienie $t,s$ przez $t-T,s-T$).
+Dla $k\ge0$ własność składania daje
+\[
+ \Phi(s+(k+1)T,s)=
+ \Phi(s+(k+1)T,s+kT)\Phi(s+kT,s)=M_s\Phi(s+kT,s).
+\]
+Rozpoczynając od $\Phi(s,s)=I_n$, uzyskujemy
+$M_s^k$. Dla $k<0$ korzystamy z odwrotności
+$\Phi(s+kT,s)=\Phi(s,s+kT)^{-1}$
+i okresowości: $\Phi(s,s+kT)=\Phi(s-kT,s)=M_s^{-k}$.
+Wreszcie
+$\Phi(t+kT,s)=\Phi(t+kT,s+kT)\Phi(s+kT,s)
+=\Phi(t,s)M_s^k$.
+\end{proof}
+
+\begin{stwierdzenie}[Zależność od chwili początkowej]
+\label{rrz:prop:monodromy-similarity}
+Dla $r,s\in\R$ macierze monodromii spełniają
+\[
+ M_r=\Phi(r,s)M_s\Phi(r,s)^{-1}.
+\]
+W szczególności mają te same wartości własne
+z krotnościami algebraicznymi. Wartości własne rozpatrujemy nad $\C$,
+także dla układu rzeczywistego. Nazywamy je
+mnożnikami Floqueta układu.
+\end{stwierdzenie}
+\begin{proof}
+Korzystając ze składania i okresowości,
+otrzymujemy
+\[
+ \begin{aligned}
+ M_r&=\Phi(r+T,r)\\
+ &=\Phi(r+T,s+T)\Phi(s+T,s)\Phi(s,r)\\
+ &=\Phi(r,s)M_s\Phi(r,s)^{-1}.
+ \end{aligned}
+\]
+Macierze podobne mają identyczny wielomian
+charakterystyczny, więc mnożniki nie zależą od chwili $s$.
+\end{proof}
+
+\begin{wniosek}[Iloczyn mnożników Floqueta]
+\label{rrz:cor:floquet-determinant}
+Dla każdego $s\in\R$ zachodzi
+\[
+ \det M_s=\exp\left(\int_s^{s+T}\operatorname{tr}A(r)\,\mathrm dr\right).
+\]
+Dla macierzy rzeczywistej iloczyn mnożników
+(z krotnościami algebraicznymi) jest dodatni.
+\end{wniosek}
+\begin{proof}
+Stosujemy wzór Abela--Liouville'a
+\ref{rrz:thm:abel-liouville} do $\Phi(s+T,s)$.
+Iloczyn wartości własnych macierzy rozpatrywanych
+nad $\C$ jest jej wyznacznikiem. Jeśli $A$
+jest rzeczywista, całka jest rzeczywista,
+więc wykładnicza jest dodatnia.
+\end{proof}
+
+\section{Postać Floqueta}
+
+Potrzebujemy logarytmu macierzy monodromii.
+W odróżnieniu od logarytmu skalarnego
+logarytm macierzy nie zawsze jest rzeczywisty,
+nawet jeśli macierz wyjściowa jest rzeczywista.
+
+\begin{lemat}[Zespolony logarytm macierzy odwracalnej]
+\label{rrz:lem:matrix-logarithm}
+Dla każdej macierzy $M\in GL_n(\C)$ istnieje
+$L\in M_n(\C)$ takie, że $e^L=M$.
+\end{lemat}
+\begin{proof}
+Sprowadzamy $M$ do postaci Jordana
+(zob. \atlasref{LA-20::thm:lin17-jordan}{twierdzenie o postaci Jordana}).
+Zatem $M=S\operatorname{diag}(J_1,\ldots,J_l)S^{-1}$
+dla pewnej $S\in GL_n(\C)$.
+Każdy blok ma postać $J=\mu I_m+N$,
+gdzie $m\in\N$, $m\ge1$, $\mu\in\C\setminus\{0\}$
+i $N\in M_m(\C)$, $N^m=0$.
+Wybieramy $\ell\in\C$ z $e^\ell=\mu$
+oraz $K=N/\mu$. Definiujemy
+\[
+ L_J=\ell I_m+\sum_{j=1}^{m-1}\frac{(-1)^{j+1}}jK^j.
+\]
+Dla $m=1$ suma jest pusta. Aby sprawdzić wykładniczą,
+rozważmy wielomian $q(u)=\sum_{j=1}^{m-1}
+(-1)^{j+1}u^j/j$, czyli obcięty szereg
+$\log(1+u)$ przy $u=0$.
+Dla $u\in\C$, $|u|<1$, w głównej gałęzi
+logarytmu blisko $1$, mamy $q(u)=\log(1+u)+O(u^m)$,
+stąd $\exp(q(u))=1+u+O(u^m)$.
+Ponieważ $q(0)=0$, w potęgach $q(K)$
+dla wykładnika co najmniej $m$ występuje czynnik
+$K^m=0$. Podstawienie $K$ do szeregu
+wykładniczego jest więc skończonym rachunkiem,
+w którym wszystkie wyrazy stopnia co najmniej
+$m$ znikają, a współczynniki niższych potęg
+są takie same jak w $1+u$.
+W konsekwencji $e^{q(K)}=I_m+K$.
+W szczególności wykładnicza macierzy zerowej jest macierzą
+identyczności, także dla $m=1$.
+Dla $e^{L_J}$ mamy z komutowania skalara
+$\ell I_m$ z $q(K)$ równość
+$e^{L_J}=e^\ell e^{q(K)}=\mu(I_m+K)=J$.
+Można ją uzasadnić przez rozdzielenie szeregu
+wykładniczego dla sumy komutujących macierzy
+lub przez różniczkowanie
+$t\mapsto e^{t\ell}e^{tq(K)}$ i jednoznaczność
+układu o stałych współczynnikach.
+Definiujemy $L=S\operatorname{diag}(L_{J_1},\ldots,L_{J_l})S^{-1}$. Własność wykładniczej
+\ref{rrz:prop:matrix-exp-similarity} daje $e^L=M$.
+\end{proof}
+
+\begin{twierdzenie}[Postać Floqueta]
+\label{rrz:thm:floquet-decomposition}
+Niech $n\in\N$, $n\ge1$, $T>0$,
+a $A:\R\to M_n(\C)$ będzie ciągła i $T$-okresowa. Istnieje stała macierz
+$B\in M_n(\C)$ oraz funkcja
+$P:\R\to GL_n(\C)$ klasy $C^1$, $T$-okresowa,
+takie że dla każdego $t,s\in\R$
+\begin{equation}
+ \Phi(t,s)=P(t)e^{(t-s)B}P(s)^{-1}.
+ \label{rrz:eq:floquet}
+\end{equation}
+Jeżeli $X_0:\R\to GL_n(\C)$, $X_0(t)=\Phi(t,0)$, można dodatkowo wymagać
+$P(0)=I_n$ i $e^{TB}=M_0$.
+\end{twierdzenie}
+\begin{proof}
+Macierz $M_0$ jest odwracalna. Z lematu
+\ref{rrz:lem:matrix-logarithm} wybieramy
+$B=L/T$ z $e^{TB}=M_0$.
+Definiujemy $P(t)=X_0(t)e^{-tB}$.
+Jest to macierz klasy $C^1$ i odwracalna
+w każdej chwili, ponieważ oba czynniki
+są takie. Ponadto $P(0)=I_n$.
+Z własności macierzy przejścia,
+$X_0(t+T)=X_0(t)M_0$, więc
+\[
+ P(t+T)=X_0(t)e^{TB}e^{-(t+T)B}
+       =X_0(t)e^{-tB}=P(t).
+\]
+Tutaj użyliśmy własności grupowej wykładniczej
+jednej macierzy $B$.
+Równość $X_0(t)=P(t)e^{tB}$ i wzór
+$\Phi(t,s)=X_0(t)X_0(s)^{-1}$ dają
+\eqref{rrz:eq:floquet}.
+\end{proof}
+
+W szczególności zmiana niewiadomej $x(t)=P(t)y(t)$
+dla $x,y:\R\to\C^n$
+przekształca układ okresowy w układ $y'=By$.
+Istotnie z $P=X_0e^{-tB}$ dostajemy
+$P'=AP-PB$; podstawienie do
+$x'=P'y+Py'=APy$ daje $Py'=PBy$,
+a macierz $P(t)$ jest odwracalna.
+Dla $\mathbb K=\R$ twierdzenie obowiązuje
+po zespoleniu, ale $B$ i $P$ mogą mieć wartości
+zespolone. Klasyfikację rzeczywistej stabilności
+można przeprowadzić bez wyboru rzeczywistego
+logarytmu, pracując bezpośrednio z rzeczywistą
+macierzą monodromii.
+
+\section{Wykładniki Floqueta i wybór logarytmu}
+
+Każda wartość własna $\lambda$ macierzy $B$
+z postaci Floqueta jest wykładnikiem Floqueta.
+Ponieważ $M_0=e^{TB}$, jego wartości własne
+są równe $e^{T\lambda}$. Widać to na blokach
+Jordana macierzy $B$: wykładnicza bloku
+$\lambda I_m+N$ jest górnotrójkątna z
+$e^{T\lambda}$ na przekątnej.
+Dla mnożnika $\mu\ne0$ wykładniki odpowiadające
+$e^{T\lambda}=\mu$ mają postać
+\[
+ \lambda_k=\frac{\log|\mu|+
+          i(\theta+2\pi k)}{T},\qquad k\in\Z,
+\]
+gdzie $\theta\in\R$ jest dowolnym argumentem $\mu$
+($\mu=|\mu|e^{i\theta}$). Nie oznacza to, że wszystkie
+te liczby są naraz wartościami własnymi jednego $B$: sprawdzamy
+je dla konkretnego logarytmu. W dowodzie lematu
+\ref{rrz:lem:matrix-logarithm} każdy taki wybór można
+zrealizować przez wybór $\ell=T\lambda_k$ w danym bloku.
+W szczególności ich części rzeczywiste są
+jednoznaczne i równe $T^{-1}\log|\mu|$.
+Z tego powodu dla wzrostu rozwiązań najważniejszy
+jest moduł mnożnika, a nie wybór argumentu.
+
+\begin{przyklad}[Skalarny układ z częścią okresową]
+Niech $a:\R\to\R$ będzie ciągła, $T$-okresowa,
+a $x'=a(t)x$. Z rozwiązania skalarnego mamy
+\[
+ X_0(t)=\exp\left(\int_0^t a(r)\,\mathrm dr\right),
+ \quad M_0=\exp\left(\int_0^T a(r)\,\mathrm dr\right).
+\]
+Definiując $\bar a=(1/T)\int_0^T a(r)\,\mathrm dr$,
+otrzymujemy $X_0(t)=P(t)e^{t\bar a}$, gdzie
+\[
+ P(t)=\exp\left(\int_0^t(a(r)-\bar a)\,\mathrm dr\right).
+\]
+Całka funkcji $a-\bar a$ po dowolnym okresie
+ma wartość zero: dla przesunięcia $t$ funkcja
+$s\mapsto\int_s^{s+T}(a(r)-\bar a)\,\mathrm dr$
+ma pochodną $a(s+T)-a(s)=0$, a w $s=0$ jest zerowa.
+Dlatego $P(t+T)=P(t)$.
+Dla przykładu $a(t)=-2+3\sin t$
+z okresem $2\pi$ mamy $\bar a=-2$
+oraz $P(t)=e^{3(1-\cos t)}$.
+Mimo dodatnich wartości chwilowych $a(t)$
+rozwiązania zanikają wykładniczo dla $t\to+\infty$.
+\end{przyklad}
+
+\begin{przyklad}[Macierze niekomutujące w różnych chwilach]
+Niech $T=2\pi$ i macierze
+\[
+ P(t)=\begin{pmatrix}1&\sin t\\0&1\end{pmatrix},
+ \qquad B=\begin{pmatrix}-1&0\\0&-2\end{pmatrix}.
+\]
+Definiujemy ciągłą okresową funkcję
+$A(t)=P'(t)P(t)^{-1}+P(t)BP(t)^{-1}$.
+Ponieważ $P(t)^{-1}=\begin{pmatrix}1&-\sin t\\0&1\end{pmatrix}$,
+mnożenie macierzy daje
+\[
+ A(t)=\begin{pmatrix}-1&\cos t-\sin t\\0&-2\end{pmatrix}.
+\]
+Macierz $X_0(t)=P(t)\operatorname{diag}(e^{-t},e^{-2t})$
+spełnia $X_0'=AX_0$ i $X_0(0)=I_2$,
+co wynika z reguły iloczynu i definicji $A$.
+Zatem $M_0=\operatorname{diag}(e^{-T},e^{-2T})$.
+Wartości własne chwilowych macierzy i część
+okresowa zostały tutaj świadomie wybrane prosto,
+ale $A(0)$ i $A(\pi)$ nie komutują:
+wyraz $(1,2)$ w pierwszym iloczynie wynosi
+$(-1)(-1)+1(-2)=-1$, w odwrotnym
+$(-1)(1)+(-1)(-2)=1$.
+Średnia macierz $A$ na $[0,2\pi]$ to $B$, bo
+$\int_0^{2\pi}(\cos t-\sin t)\,\mathrm dt=0$.
+Dla $t=\pi/2$ macierz $X_0(t)$ ma wyraz $(1,2)$
+równy $e^{-\pi}$, natomiast $e^{tB}$ jest diagonalna.
+Co więcej, dla czasu początkowego $s=\pi/2$ mamy
+$P(s)=\begin{pmatrix}1&1\\0&1\end{pmatrix}$ oraz
+$M_s=P(s)M_0P(s)^{-1}$. Jego wyraz $(1,2)$
+wynosi $e^{-2T}-e^{-T}\ne0$, choć średnia macierz
+na każdym okresie nadal jest równa $B$. W tym
+przypadku także $M_s\ne e^{TB}$. Nie można więc
+w ogólności zastąpić macierzy przejścia wykładniczą
+średniej macierzy.
+\end{przyklad}
+
+\begin{przyklad}[Brak rzeczywistego logarytmu macierzy monodromii]
+\label{rrz:ex:floquet-real-obstruction}
+Niech $T>0$, $u,v>0$, $u\ne v$,
+$D=\operatorname{diag}(\log u/T,\log v/T)$.
+Niech $R(t)$ będzie rzeczywistą macierzą obrotu
+o kąt $\pi t/T$, $t\in\R$.
+Funkcja $X(t)=R(t)e^{tD}$ jest odwracalna
+i $X(0)=I_2$. Definiujemy
+\[
+ A(t)=X'(t)X(t)^{-1}
+ =R'(t)R(t)^{-1}+R(t)D R(t)^{-1}.
+\]
+Macierz $A$ jest rzeczywista, ciągła
+i $T$-okresowa: $R(t+T)=-R(t)$,
+$R'(t+T)=-R'(t)$, więc znaki w każdym
+iloczynie się redukują. Z definicji
+$X'=AX$ i jest to znormalizowana macierz
+fundamentalna. Monodromią jest
+$M_0=-\operatorname{diag}(u,v)$.
+Gdyby dla rzeczywistej macierzy $L$
+zachodziło $e^L=M_0$, to $L$ komutowałaby
+z $M_0$, gdyż komutuje z każdą własną potęgą
+i z granicą ich sum. Z równania komutowania
+z diagonalną macierzą o dwóch różnych
+wartościach własnych wynika, że oba
+pozadiagonalne wyrazy $L$ są zerowe.
+Wykładnicza rzeczywistej macierzy diagonalnej
+ma jednak dodatnie wyrazy diagonalne.
+Sprzeczność. Nie istnieje więc rzeczywista
+postać Floqueta z okresem $T$, bo wówczas
+$M_0$ byłaby podobna nad $\R$ do
+$e^{TB}$ dla rzeczywistej $B$.
+W tym przykładzie istnieje natomiast
+rzeczywisty rozkład $X(t)=R(t)e^{tD}$
+z okresem $2T$ funkcji $R$.
+\end{przyklad}
+
+\begin{stwierdzenie}[Rzeczywista postać z podwojonym okresem]
+\label{rrz:prop:floquet-real-double}
+Niech $n\in\N$, $n\ge1$, $T>0$.
+Dla rzeczywistej ciągłej $T$-okresowej
+macierzy $A:\R\to M_n(\R)$ istnieje
+rzeczywista macierz stała $B$ i rzeczywista
+$2T$-okresowa funkcja
+$P:\R\to GL_n(\R)$ klasy $C^1$
+takie, że $\Phi(t,s)=P(t)e^{(t-s)B}P(s)^{-1}$.
+\end{stwierdzenie}
+\begin{proof}
+Pokażemy, że kwadrat dowolnej odwracalnej
+rzeczywistej macierzy $M\in GL_n(\R)$ ma rzeczywisty logarytm.
+Rozkładamy $\C^n$ na uogólnione przestrzenie
+własne $M$ i wybieramy na nich bazy łańcuchów
+jak w rozdziale \ref{rrz:ch:constant-linear}:
+dla rzeczywistych wartości własnych bazy
+rzeczywiste, a dla nierzeczywistych par
+sprzężonych bazy sprzężone.
+Na bloku $J=\mu I_m+N$ dla $\mu\in\R\setminus\{0\}$
+ustalamy
+$L_J=\log|\mu| I_m+q(N/\mu)$, gdzie $q$
+jest wielomianem z dowodu lematu
+\ref{rrz:lem:matrix-logarithm}.
+Ma on rzeczywiste współczynniki i
+$e^{L_J}=|\mu|(I_m+N/\mu)$, więc
+$e^{2L_J}=J^2$, także dla $\mu<0$.
+Dla nierzeczywistego bloku $J$ wybieramy
+$\ell$ z $e^\ell=\mu$ i
+$L_J=\ell I_m+q(N/\mu)$;
+dla sprzężonego bloku wybieramy
+$L_{\bar J}=\bar L_J$. Wtedy $e^{2L_J}=J^2$
+oraz $e^{2L_{\bar J}}=\bar J^2$.
+Operator $L$ otrzymany przez połączenie
+tych bloków i powrót do pierwotnej bazy
+komutuje ze sprzężeniem zespolonym:
+na rzeczywistych łańcuchach jest rzeczywisty,
+na pozostałych sprzężenie zamienia parę
+łańcuchów i ich bloki $L$.
+W szczególności $L$ zachowuje podprzestrzeń
+$\R^n\subset\C^n$, a więc jego macierz
+w bazie kanonicznej jest rzeczywista.
+Mamy $e^{2L}=M^2$.
+
+Stosujemy to do $M_0$, kładąc $B=L/T$.
+Macierz monodromii dla okresu $2T$
+to $M_0^2=e^{2TB}$. Definicja
+$P(t)=\Phi(t,0)e^{-tB}$ i ten sam rachunek
+co w dowodzie twierdzenia \ref{rrz:thm:floquet-decomposition}
+dają $P(t+2T)=P(t)$ oraz żądany rozkład.
+Oba czynniki są rzeczywiste.
+\end{proof}
+
+\section{Stabilność układu okresowego}
+
+Dla układu liniowego na $\R$ mówimy, że jego
+rozwiązanie zerowe jest jednostajnie stabilne,
+jeśli dla każdego $\varepsilon>0$ istnieje
+$\delta>0$ takie, że dla każdych $s,t\in\R$,
+$t\ge s$, i każdej danej $v\in\mathbb K^n$
+z $\|v\|<\delta$ mamy $\|\Phi(t,s)v\|<\varepsilon$.
+Jednostajna stabilność wykładnicza oznacza istnienie
+$C\ge1$, $\gamma>0$ takich, że
+\[
+ \|\Phi(t,s)\|\le C e^{-\gamma(t-s)}
+ \qquad(s,t\in\R,\ t\ge s).
+\]
+Są to własności wszystkich chwil początkowych.
+Ogólną teorię stabilności układów nieliniowych
+omówimy w dalszej części skryptu.
+
+\begin{twierdzenie}[Kryterium mnożników Floqueta]
+\label{rrz:thm:floquet-stability}
+Niech $A$ będzie ciągłą macierzą $T$-okresową
+o współczynnikach rzeczywistych lub zespolonych,
+a $M_0=\Phi(T,0)$. Rozpatrujemy widmo $M_0$
+i jego postać Jordana nad $\C$.
+Następujące warunki są równoważne:
+\begin{enumerate}
+ \item rozwiązanie zerowe jest jednostajnie stabilne;
+ \item wszystkie mnożniki $\mu$ mają $|\mu|\le1$,
+   a każdy blok Jordana odpowiadający $|\mu|=1$
+   ma rozmiar jeden.
+\end{enumerate}
+Ponadto następujące warunki są równoważne:
+\begin{enumerate}
+ \item każdy stan początkowy w chwili $0$
+   daje rozwiązanie dążące do zera przy $t\to+\infty$;
+ \item wszystkie mnożniki spełniają $|\mu|<1$;
+ \item rozwiązanie zerowe jest jednostajnie stabilne wykładniczo.
+\end{enumerate}
+\end{twierdzenie}
+\begin{proof}
+Najpierw jednostajna stabilność jest równoważna
+istnieniu stałej $K>0$ takiej, że
+$\|\Phi(t,s)\|\le K$ dla wszystkich $t\ge s$.
+Jedna implikacja wynika z wyboru
+$\delta=\varepsilon/(K+1)$. W drugą stronę
+używamy definicji stabilności z $\varepsilon=1$:
+dla jednostkowego $v$ stosujemy ją do
+$(\delta/2)v$, więc $\|\Phi(t,s)v\|<2/\delta$
+i po wzięciu supremum mamy ograniczenie.
+
+Dla $s=0$, $t=kT+\theta$ z $k\in\mathbb N_0$,
+$0\le\theta<T$, mamy $\Phi(t,0)=\Phi(\theta,0)M_0^k$.
+Macierz $\Phi(\theta,0)$ i jej odwrotność
+mają ograniczone normy na $[0,T]$.
+W szczególności zachowanie układu w chwilach
+$kT$ zależy dokładnie od potęg $M_0$.
+Dla bloku Jordana $J=\mu I_m+N$,
+$m\ge1$, $\mu\ne0$, standardowej nilpotentnej
+macierzy $N^m=0$ z jedynkami nad przekątną, wzór dwumianowy daje
+\[
+ J^k=\sum_{j=0}^{\min(k,m-1)}
+             \binom{k}{j}\mu^{k-j}N^j,
+ \qquad k\in\mathbb N_0.
+\]
+Jeśli $|\mu|<1$, każdy składnik dąży do zera,
+gdyż $\binom{k}{j}\le k^j/j!$ oraz wykładniczy
+zanik $|\mu|^k$ dominuje wzrost wielomianowy.
+Jeżeli $|\mu|>1$, jednostkowy wektor własny
+bloku daje normę obrazu równą $|\mu|^k$.
+Jeżeli $|\mu|=1$ i $m\ge2$, obraz ostatniego
+wektora kanonicznego bloku ma współrzędną
+$(m-1)$ równą $k\mu^{k-1}$; jej moduł dąży
+do nieskończoności. Dla $m=1$ i $|\mu|=1$
+potęgi są ograniczone, lecz nie dążą do zera.
+Podobieństwo przez ustaloną macierz
+zachowuje ograniczoność i zbieżność do zera
+norm potęg, z dokładnością do stałych
+norm macierzy zmiany bazy i jej odwrotności.
+Tak otrzymujemy kryterium ograniczoności
+oraz zaniku potęg $M_0$.
+
+Dla macierzy rzeczywistej te same
+wnioski obowiązują nad $\R$: norma operatorowa
+jej działania po zespoleniu jest równa
+rzeczywistej normie operatorowej
+(zob. dowód stwierdzenia
+\ref{rrz:prop:matrix-exp-growth}).
+Jeśli wszystkie rzeczywiste rozwiązania
+dążą do zera, to wszystkie kolumny
+$M_0^k$ w rzeczywistej bazie dążą do zera,
+a więc cała macierz dąży do zera w normie.
+To samo rozumowanie obowiązuje nad $\C$.
+W szczególności zanikanie każdego rozwiązania
+wymusza $|\mu|<1$ dla wszystkich mnożników.
+
+Pozostaje uzyskać jednostajne oszacowania
+dla dowolnych $s$. Stosujemy postać Floqueta
+po ewentualnym zespoleniu:
+$\Phi(t,s)=P(t)e^{(t-s)B}P(s)^{-1}$.
+Z okresowości i ciągłości istnieją
+$K_1,K_2>0$ takie, że $\|P(t)\|\le K_1$
+i $\|P(t)^{-1}\|\le K_2$ dla wszystkich $t$.
+Macierz $B$ z lematu \ref{rrz:lem:matrix-logarithm}
+jest blokowo zbudowana z logarytmów bloków
+$M_0$. Dla bloku $\mu I_m+N$ ma postać
+$B_J=(\ell I_m+q(N/\mu))/T$,
+gdzie $q$ nie ma wyrazu stałego.
+Część nilpotentna $q(N/\mu)/T$ ma potęgę
+$m$ równą zeru.
+Jeśli $|\mu|<1$, składowa $e^{\tau B_J}$
+dla $\tau\ge0$ jest iloczynem wielomianu
+macierzowego w $\tau$ i wykładniczej; dokładnie
+\[
+ e^{\tau B_J}=e^{\tau\ell/T}\sum_{j=0}^{m-1}
+ \frac{\tau^j}{j!}(q(N/\mu)/T)^j.
+\]
+Część rzeczywista wykładnika skalarnego to
+$\log|\mu|/T<0$. Cały iloczyn jest ograniczony,
+a nawet ograniczona przez $C_J e^{-\gamma_J\tau}$
+dla pewnych $C_J>0$, $\gamma_J>0$:
+wybieramy $\gamma_J=-\log|\mu|/(2T)$ i
+każdy wielomian pomnożony przez
+$e^{-\gamma_J\tau}$ jest ograniczony na
+$[0,\infty)$.
+Jeśli $|\mu|=1$ i $m=1$, wykładnicza ma
+moduł $1$.
+Sumując normy przez ustaloną zmianę bazy
+i skończenie wiele bloków otrzymujemy
+ograniczoność $e^{\tau B}$ w przypadku
+wszystkich bloków dopuszczonych przez kryterium.
+Jeśli wszystkie $|\mu|<1$, wybieramy najmniejsze
+z dodatnich $\gamma_J$ i otrzymujemy
+$\|e^{\tau B}\|\le C_0e^{-\gamma\tau}$ dla
+$\tau\ge0$. Mnożąc przez $K_1K_2$ dostajemy
+odpowiednio jednostajną stabilność lub
+jednostajną stabilność wykładniczą.
+Ta ostatnia natychmiast daje zanikanie
+każdego rozwiązania. Wszystkie równoważności
+są więc udowodnione.
+\end{proof}
+
+\begin{przyklad}[Mnożnik na okręgu jednostkowym]
+Niech $A=\begin{pmatrix}0&1\\0&0\end{pmatrix}$
+będzie stałą (a więc $T$-okresową dla każdego $T>0$)
+macierzą rzeczywistą. Ponieważ $A^2=0$,
+$M_0=I_2+TA$ ma podwójny mnożnik $1$,
+lecz blok Jordana ma rozmiar dwa.
+Rozwiązanie z daną $x(0)=(0,1)^T$ to
+$(t,1)^T$, a więc zerowe rozwiązanie nie jest
+stabilne: dowolnie mała dana $(0,\eta)^T$
+z $\eta\ne0$ daje rozwiązanie $(\eta t,\eta)^T$
+o nieograniczonej normie. Jeśli zamiast tego $A=0$, mnożniki
+pozostają równe $1$, ale wszystkie rozwiązania
+są stałe, więc zero jest jednostajnie stabilne,
+choć nie jest przyciągające.
+Sam zbiór mnożników nie wystarcza zatem
+na brzegu okręgu jednostkowego.
+\end{przyklad}
+
+\section{Okresowe wymuszenie}
+
+Niech teraz $A:\R\to M_n(\mathbb K)$
+i $b:\R\to\mathbb K^n$ będą ciągłe i $T$-okresowe. Rozpatrujemy układ $x'=A(t)x+b(t)$.
+Pytamy o rozwiązanie okresowe z tym samym okresem.
+
+\begin{twierdzenie}[Warunek istnienia rozwiązania okresowego]
+\label{rrz:thm:periodic-forcing}
+Ustalmy $s\in\R$ i wektor $d_s\in\mathbb K^n$:
+\[
+ d_s=\int_s^{s+T}\Phi(s+T,r)b(r)\,\mathrm dr .
+\]
+Rozwiązanie przez daną $x(s)=v\in\mathbb K^n$ jest $T$-okresowe
+wtedy i tylko wtedy, gdy
+\[
+ (I_n-M_s)v=d_s .
+\]
+Jeżeli $1$ nie jest mnożnikiem Floqueta, istnieje
+dokładnie jedno rozwiązanie $T$-okresowe.
+Jeżeli $1$ jest mnożnikiem, rozwiązanie istnieje
+wtedy i tylko wtedy, gdy $d_s\in\operatorname{im}(I_n-M_s)$.
+Wówczas zbiór dopuszczalnych danych ma postać
+$v_*+\ker(I_n-M_s)$, gdzie $v_*$ jest jedną
+dopuszczalną daną. Warunek zgodności jest równoważny
+$\langle w,d_s\rangle=0$ dla wszystkich
+$w\in\ker((I_n-M_s)^*)$, gdzie gwiazdka oznacza
+macierz sprzężoną hermitowsko $D^*=\overline D^T$
+(w przypadku rzeczywistym transpozycję), a iloczyn
+skalarny jest liniowy w drugim argumencie.
+\end{twierdzenie}
+\begin{proof}
+Ze wzoru wariacji stałych
+\ref{rrz:thm:inhomogeneous-variation} mamy
+$x(s+T)=M_sv+d_s$.
+Jeśli rozwiązanie jest okresowe, to $x(s+T)=v$
+i dostajemy żądaną równość.
+Odwrotnie, jeśli równość zachodzi, funkcja
+$\widetilde x(t)=x(t+T)$ spełnia
+$\widetilde x'(t)=A(t)\widetilde x(t)+b(t)$
+przez okresowość obu współczynników
+oraz $\widetilde x(s)=x(s)$.
+Jednoznaczność rozwiązania na całej $\R$
+implikuje $\widetilde x=x$, czyli okresowość.
+Wszystkie dalsze warunki są bezpośrednimi
+konsekwencjami teorii rozwiązywania liniowego
+równania macierzowego z ustaloną prawą stroną
+$d_s$: $I_n-M_s$ jest odwracalna dokładnie
+wtedy, gdy $1$ nie należy do widma $M_s$.
+Jeśli $v_*$ spełnia równanie, to $v$ je spełnia
+dokładnie wtedy, gdy $v-v_*\in\ker(I_n-M_s)$.
+Równość $\operatorname{im}D=(\ker D^*)^\perp$
+dla $D=I_n-M_s$ wynika z definicji sprzężenia:
+$w\perp\operatorname{im}D$ wtedy i tylko wtedy,
+gdy $D^*w=0$; bierzemy obustronnie dopełnienie
+ortogonalne w skończonym wymiarze.
+\end{proof}
+
+Jeśli wszystkie mnożniki mają moduły mniejsze
+od $1$, to istnieje jedyne rozwiązanie okresowe
+$x_p$. Dla każdego innego rozwiązania
+$x-x_p$ spełnia układ jednorodny, więc z
+twierdzenia \ref{rrz:thm:floquet-stability}
+mamy $\|x(t)-x_p(t)\|\le
+C e^{-\gamma(t-s)}\|x(s)-x_p(s)\|$ dla $t\ge s$.
+W tym przypadku rozwiązanie okresowe
+przyciąga wszystkie rozwiązania.
+
+\begin{przyklad}[Okresowa odpowiedź skalarna]
+Rozważmy $x'+x=\cos t$, $T=2\pi$.
+Macierz monodromii skalarnego układu
+jednorodnego jest równa $e^{-2\pi}$.
+Dla $s=0$ mamy
+\[
+ d_0=\int_0^{2\pi}e^{-(2\pi-r)}\cos r\,\mathrm dr
+ =\frac{1-e^{-2\pi}}2,
+\]
+ponieważ funkcja $e^r(\cos r+\sin r)/2$
+ma pochodną $e^r\cos r$.
+Dane rozwiązania okresowego to więc
+$v=d_0/(1-e^{-2\pi})=1/2$.
+W istocie $x_p(t)=(\cos t+\sin t)/2$
+spełnia równanie i ma tę wartość w zerze.
+Rozwiązanie z dowolnym $x(0)=v_0\in\R$
+wynosi $x_p(t)+(v_0-1/2)e^{-t}$.
+\end{przyklad}
+
+\begin{przyklad}[Mnożnik jeden i warunek zgodności]
+Dla $x'=\sin t$ macierz układu jednorodnego
+jest zerowa, stąd $M_0=1$, ale przy $T=2\pi$
+mamy $d_0=\int_0^{2\pi}\sin r\,\mathrm dr=0$.
+Każdy stan początkowy daje rozwiązanie
+$1-\cos t+v$, które jest okresowe.
+Dla $x'=1+\sin t$ również $M_0=1$,
+lecz $d_0=\int_0^{2\pi}(1+\sin r)\,\mathrm dr=2\pi$
+i równanie $(1-1)v=2\pi$ jest sprzeczne.
+Nie istnieje żadne rozwiązanie $2\pi$-okresowe,
+a jednorodna część układu się nie zmieniła.
+\end{przyklad}
+
+\begin{przyklad}[Warunek zgodności tylko w jednej współrzędnej]
+Rozważmy układ $x'=Ax+b$ z macierzą stałą
+$A=\begin{pmatrix}0&1\\0&0\end{pmatrix}$,
+stałym wymuszeniem $b=(c,d)^T\in\R^2$
+i okresem $T>0$. Ponieważ $A^2=0$, mamy
+$M_0=I_2+TA$. Wektor z twierdzenia
+\ref{rrz:thm:periodic-forcing} jest równy
+\[
+ d_0=\int_0^T (I_2+(T-r)A)b\,\mathrm dr
+ =\begin{pmatrix}cT+dT^2/2\\dT\end{pmatrix}.
+\]
+Równanie na stan początkowy
+$\begin{pmatrix}0&-T\\0&0\end{pmatrix}(v_1,v_2)^T=d_0$
+ma rozwiązanie dokładnie wtedy, gdy $d=0$.
+Wtedy $v_2=-c$, $v_1\in\R$ dowolne.
+Z równania $x_2'=d$, $x_1'=x_2+c$
+widać, że wszystkie te rozwiązania są stałe
+i wynoszą $(v_1,-c)^T$. Jeśli $d\ne0$,
+nie istnieje rozwiązanie okresowe.
+\end{przyklad}
+
+\paragraph{Podsumowanie.}
+Macierz monodromii koduje ewolucję po jednym okresie.
+Postać Floqueta oddziela odwracalną część okresową
+od wykładniczej macierzowej o stałej macierzy.
+Mnożniki Floqueta i struktura bloków Jordana
+kontrolują stabilność i zanik rozwiązań.
+Dla okresowego wymuszenia warunek istnienia
+rozwiązania okresowego jest równaniem liniowym
+na jego stan początkowy.
