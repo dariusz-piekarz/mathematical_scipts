@@ -26,7 +26,7 @@ class CategoryGeometryGraphTest(unittest.TestCase):
             ("KAT-07", "DG-15", "thm:transwersalne-przeciecie"),
             ("DG-15", "KAT-07", "cat:ex:manifold-pullback"),
             ("KAT-09", "ALG-04", "st:kahler"),
-            ("ALG-04", "KAT-09", "cat:ex:kahler-rep"),
+            ("AP-22", "KAT-09", "cat:ex:kahler-rep"),
             ("KAT-09", "ALG-04", "tw:loc-up"),
             ("KAT-09", "AA-12", "aa:tw:localization-universal"),
         )
@@ -72,5 +72,5 @@ class CategoryGeometryGraphTest(unittest.TestCase):
                             "WHERE document_id=? AND name=?", (target, expected_label(literal))
                         ).fetchall(), [(entity,)])
                         self.assertGreaterEqual(edges[(source, target)]["reading"], 1)
-                self.assertGreaterEqual(edges[("KAT-09", "ALG-04")]["reading"], 1)
+                self.assertGreaterEqual(edges[("KAT-09", "AP-22")]["reading"], 1)
                 self.assertGreaterEqual(edges[("KAT-09", "AP-02")]["reading"], 2)
