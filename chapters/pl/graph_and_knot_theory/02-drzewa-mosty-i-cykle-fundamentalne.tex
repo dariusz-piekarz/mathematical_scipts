@@ -211,7 +211,7 @@ takich krawędzi nie ma.
 \subsection{Kod Prüfera}
 \label{sec:tg-prufer}
 
-Niech \(n\ge2\). Drzewu o zbiorze wierzchołków
+Niech \(n\ge2\) będzie liczbą całkowitą. Drzewu o zbiorze wierzchołków
 \(\{1,\ldots,n\}\) przypisujemy ciąg długości
 \(n-2\): w każdym kroku usuwamy liść o najmniejszej
 etykiecie i zapisujemy etykietę jego sąsiada.
@@ -233,7 +233,7 @@ oznacza stopień wierzchołka.
 Procedura kodowania jest dobrze określona,
 gdyż niepuste drzewo o co najmniej dwóch
 wierzchołkach ma liście, a usunięcie liścia
-zachowuje drzewo. W ostatnim kroku pozostają
+zachowuje drzewo. Na końcu pozostają
 dokładnie dwa połączone wierzchołki.
 Za każdym razem, gdy etykieta \(v\) zostaje
 zapisana, z pozostałego drzewa usunięto
@@ -290,7 +290,7 @@ liściem tego poddrzewa.
 Jeśli zakodujemy otrzymane drzewo,
 w każdym kroku usuniemy wskazany
 przez odkodowanie najmniejszy liść
-i zapiszemy ten sam klucz jego sąsiada.
+i zapiszemy tę samą etykietę jego sąsiada.
 Odwrotnie, przy odkodowaniu kodu danego
 drzewa opis stopni pozwala rozpoznać
 liść usunięty w każdym kroku kodowania,
@@ -370,8 +370,8 @@ Drzewo rozpinające można otrzymać bez przeglądania
 wszystkich podgrafów. Wybieramy wierzchołek
 początkowy, następnie stopniowo dołączamy
 krawędzie do jeszcze nieodwiedzonych wierzchołków.
-Nigdy nie dołączamy krawędzi między dwiema
-już odwiedzonymi pozycjami: taka krawędź
+Nigdy nie dołączamy krawędzi między dwoma
+już odwiedzonymi wierzchołkami: taka krawędź
 zamknęłaby cykl. Spójność gwarantuje, że
 proces kończy się dopiero po odwiedzeniu
 wszystkich wierzchołków. Wybór kolejności
@@ -626,8 +626,9 @@ a wysokość drzewa pustego przyjmujemy równą $-1$.
 \begin{definicja}[Binarne drzewo poszukiwań]
 \label{def:gw-bst}
 Binarne drzewo poszukiwań (ang. \emph{binary search tree},
-BST) jest skończonym ukorzenionym drzewem,
-w którym każdy wierzchołek wewnętrzny $v$ ma
+BST) jest drzewem pustym albo skończonym ukorzenionym
+drzewem binarnym, w którym każdy rzeczywisty
+wierzchołek $v$ (także liść) ma
 co najwyżej jedno lewe dziecko $L(v)$
 i co najwyżej jedno prawe dziecko $R(v)$
 oraz klucz $k(v)\in K$.
@@ -806,11 +807,12 @@ Przy braku klucza $a$ drzewo pozostaje bez zmian.
 W przypadkach 1 i 2 usunięty wierzchołek
 zastępujemy pustym drzewem lub jednym
 z jego istniejących poddrzew.
-Zachowuje to strukturę drzewa: wszystkie
-pozostałe wierzchołki w zastępującym poddrzewie
-łączą się z dotychczasowym rodzicem $v$
-jedną krawędzią (gdy $v$ był korzeniem,
-dziecko staje się korzeniem).
+Zachowuje to strukturę drzewa. Jeżeli zastępujące
+poddrzewo jest niepuste, jego korzeń łączy się
+z dotychczasowym rodzicem $v$ jedną krawędzią
+(gdy $v$ był korzeniem, dziecko staje się korzeniem).
+Przy pustym zastępującym poddrzewie po prostu
+usuwamy odpowiednią krawędź, jeśli istniała.
 Nowe poddrzewo zawiera wyłącznie klucze,
 które już leżały po tej samej stronie
 każdego przodka $v$. Warunki porządku
@@ -847,10 +849,11 @@ i dostępu do wskaźnika dziecka wyszukiwanie,
 wstawianie, usuwanie, minimum i maksimum
 w niepustym drzewie o wysokości $h$
 mają złożoność czasową $O(h+1)$.
-Wszystkie trzy przejścia drzewa mają
-złożoność $O(n)$ dla $n$ wierzchołków,
+Wszystkie trzy przejścia niepustego drzewa mają
+złożoność $O(n)$ dla $n\ge1$ wierzchołków,
 a rekurencyjne przejście używa
-$O(h+1)$ pamięci stosu.
+$O(h+1)$ pamięci stosu. Puste drzewo
+obsługujemy w stałym czasie i pamięci.
 \end{stwierdzenie}
 \begin{proof}
 Wyszukiwanie i wstawianie przechodzą
@@ -878,8 +881,8 @@ Wysokość BST zależy od kolejności wstawiania.
 Na przykład wstawienie $1,2,\ldots,n$
 tworzy łańcuch o wysokości $n-1$, więc
 złożoność pojedynczej operacji może być
-liniowa. W pełnym drzewie binarnym,
-w którym wszystkie poziomy aż do ostatniego
+liniowa. W drzewie binarnym,
+w którym wszystkie poziomy poprzedzające ostatni
 są wypełnione, wysokość jest rzędu
 $\log_2(n+1)$. Sam warunek porządku BST
 nie gwarantuje takiego zrównoważenia.
@@ -963,8 +966,10 @@ dokładnie jednego rodzica. Do zewnętrznego
 rodzica obracane poddrzewo jest nadal
 podpięte pojedynczą krawędzią, więc nie
 powstaje cykl i nie ginie wierzchołek.
-Przed rotacją dla wszystkich kluczy
-w wymienionych poddrzewach zachodzi porządek
+Przed rotacją $k(x)<k(y)$, ponieważ $y$ jest
+prawym dzieckiem $x$ (także gdy $B$ jest puste).
+Dla wszystkich kluczy w wymienionych poddrzewach
+zachodzi porządek
 \[
  k(A)<k(x)<k(B)<k(y)<k(C),
 \]
@@ -1116,7 +1121,8 @@ wszystkie trzy warunki definicji.
 \subsection{Wstawianie do drzewa czerwono-czarnego}
 \label{sec:gw-rb-insertion}
 
-Najpierw wstawiamy klucz jak w zwykłym BST
+Jeśli klucz już występuje, nie zmieniamy drzewa.
+W przeciwnym razie wstawiamy go jak w zwykłym BST
 i kolorujemy nowy wierzchołek na czerwono.
 Zastępuje on zewnętrzny liść \(\mathrm{NIL}\)
 i ma dwa czarne zewnętrzne liście jako dzieci.
@@ -1127,19 +1133,18 @@ czerwony korzeń lub sąsiedztwo dwóch
 czerwonych wierzchołków względem krawędzi
 łączącej wstawiony wierzchołek z rodzicem.
 
-Oznaczmy przez $z$ aktualny czerwony wierzchołek,
-przez $p$ jego rodzica, przez $g$ dziadka,
-a przez $w$ drugie dziecko dziadka (wuja).
+Oznaczmy przez $z$ aktualny czerwony wierzchołek.
+Jeśli $z$ jest korzeniem, kolorujemy go na
+czarno i kończymy. W przeciwnym razie niech $p$
+będzie jego rodzicem. Jeśli $p$ jest czarny,
+kończymy bez dalszych zmian. W pozostałym przypadku
+$p$ jest czerwony i dziadek $g$ musi istnieć
+i być czarny, ponieważ jedyny możliwy konflikt
+czerwonych kolorów zachodzi pomiędzy $z$ i $p$.
+Niech $w$ będzie drugim dzieckiem dziadka (wujem).
 Rozważamy przypadek, w którym rodzic $p$
 jest lewym dzieckiem $g$; gdy jest prawym,
 zamieniamy wszędzie lewo i prawo.
-Jeśli $z$ jest korzeniem, kolorujemy go na
-czarno i kończymy. Jeśli jego rodzic jest
-czarny, kończymy bez dalszych zmian.
-W przeciwnym razie $p$ jest czerwony i
-$g$ musi istnieć i być czarny, ponieważ
-jedyny możliwy konflikt czerwonych kolorów
-zachodzi pomiędzy $z$ i $p$.
 
 \begin{twierdzenie}[Naprawa drzewa czerwono-czarnego po wstawieniu]
 \label{thm:gw-rb-insert}
@@ -1164,9 +1169,9 @@ warunki drzewa czerwono-czarnego:
 \end{enumerate}
 Na koniec korzeń kolorujemy na czarno.
 Operacja ma koszt $O(\log(n+1))$
-dla drzewa o $n$ rzeczywistych wierzchołkach
-przed wstawieniem; liczba rotacji jest
-nie większa niż dwa.
+dla drzewa o $n\ge1$ rzeczywistych wierzchołkach
+przed wstawieniem, a dla $n=0$ koszt jest stały.
+Liczba rotacji jest nie większa niż dwa.
 \end{twierdzenie}
 \begin{proof}
 Wszystkie rotacje zachowują własność BST
@@ -1180,8 +1185,8 @@ wierzchołka, a jedynym możliwym konfliktem
 jest krawędź między $z$ i $p$.
 
 W przypadku 1 dziadek $g$ jest czarny,
-a obaj jego rzeczywiści synowie $p,w$
-są czerwoni. Każda ścieżka z $g$ do liścia
+a dwoje jego rzeczywistych dzieci $p,w$
+jest czerwonych. Każda ścieżka z $g$ do liścia
 przechodzi przez dokładnie jednego z nich.
 Po zmianie kolorów na tej ścieżce ubywa
 jeden czarny wierzchołek $g$ i przybywa
@@ -1306,7 +1311,8 @@ liście pominięto na rysunku.}
 \label{sec:gw-rb-deletion}
 
 Usuwanie rozpoczynamy od procedury BST
-z Twierdzenia~\ref{thm:gw-bst-delete}.
+z Twierdzenia~\ref{thm:gw-bst-delete}. Jeśli
+klucza nie ma, kończymy bez zmiany drzewa.
 Jeżeli usuwany wierzchołek ma dwoje dzieci,
 kopiujemy do niego klucz następnika, zachowując
 kolor wierzchołka, a fizycznie usuwamy
@@ -1367,7 +1373,7 @@ Gdy $x$ jest czarny i nie jest korzeniem,
 oznaczamy jego rodzica przez $p$,
 a rodzeństwo przez $w$.
 Dla $x$ po lewej stronie $p$ wprowadźmy
-nazwy: bliższy potomek rodzeństwa
+nazwy: bliższe dziecko rodzeństwa
 to $a=L(w)$, dalszy to $f=R(w)$
 (jeśli brak dziecka, jest to czarny NIL).
 Dla $x$ po prawej stronie wszystkie
@@ -1414,8 +1420,10 @@ lustrzane przypadki. Ponowna naprawa
 zaczyna się od testu koloru i korzenia $x$.
 Procedura kończy się prawidłowym
 drzewem czerwono-czarnym.
-Usuwanie trwa $O(\log(n+1))$ dla $n\ge1$,
-a liczba rotacji jest nie większa niż trzy.
+Usuwanie trwa $O(\log(n+1))$ dla $n\ge1$
+wierzchołków przed usunięciem, a liczba rotacji
+jest nie większa niż trzy. W pustym drzewie
+operacja braku klucza ma koszt stały.
 \end{twierdzenie}
 \begin{proof}
 Po operacji BST i opisanych przypadkach
@@ -1438,8 +1446,8 @@ więc wymagane rotacje są wykonalne.
 
 \emph{Przypadek 1.}
 Jeżeli $w$ jest czerwony, $p$ musi
-być czarny i oba dzieci $w$ muszą
-być czarne. Czarne wysokości dzieci
+być czarny. Dzieci $w$ są czarne
+(w tym ewentualne liście $\mathrm{NIL}$). Czarne wysokości dzieci
 $w$ są równe $c+1$, gdyż $w$ jest
 czerwony. Po rotacji $w$ staje się
 czarnym korzeniem lokalnego poddrzewa,
@@ -1493,13 +1501,13 @@ Niech $a$ będzie czerwonym bliższym
 dzieckiem czarnego $w$, a $f$ czarnym
 dalszym dzieckiem. Oba mają czarną
 wysokość $c$. Ponieważ $a$ jest
-czerwony, jego oba dzieci są czarne,
+czerwony, dwoje jego dzieci jest czarnych,
 a ich czarne wysokości również
 wynoszą $c$.
 Po rotacji w prawo wokół $w$,
-$ a$ staje się czarnym rodzeństwem
+$a$ staje się czarnym rodzeństwem
 $x$, a stary $w$ jego czerwonym
-prawym dzieckiem. Dzieci starego $w$
+prawym dzieckiem. Dziećmi starego $w$
 są dawne prawe dziecko $a$ oraz $f$.
 Są czarne i mają wysokość $c$.
 Stary czerwony $w$ ma więc wysokość
@@ -1561,11 +1569,11 @@ niż trzy (jedna w przypadku 1,
 jedna w 3, jedna w 4).
 Naprawa kończy się, gdy deficyt
 zostanie usunięty lub osiągnie korzeń.
-Liczba przejść w górę jest ograniczona
-wysokością drzewa po usunięciu,
-nie większą od wysokości przed
-usunięciem; pozostałe kroki są
-stałoczasowe. Twierdzenie~\ref{thm:gw-rb-height}
+Wszystkie powtarzające się przejścia w górę
+odbywają się przed rotacjami, więc ich liczba
+jest ograniczona wysokością drzewa tuż po
+usunięciu BST, nie większą od wysokości
+przed usunięciem. Pozostałe kroki są stałoczasowe. Twierdzenie~\ref{thm:gw-rb-height}
 daje całkowitą złożoność $O(\log(n+1))$.
 \end{proof}
 
@@ -1603,7 +1611,7 @@ w korzeniu. W wyniku korzeń $20$
 jest czarny, jego lewe dziecko jest puste,
 a prawe dziecko $30$ czerwone.
 Wszystkie ścieżki zawierają jedną
-czarną rzeczywistą pozycję.
+czarny rzeczywisty wierzchołek.
 \end{przyklad}
 
 \begin{center}
@@ -1751,8 +1759,8 @@ W drugą stronę, jeśli $\delta_G(S)=\{e\}$,
 to po usunięciu $e$ nie istnieje żadna
 krawędź łącząca $S$ z $V\setminus S$.
 Oba zbiory są niepuste, więc w $G-e$
-brak spaceru z dowolnego punktu jednego
-zbioru do dowolnego punktu drugiego.
+brak spaceru z dowolnego wierzchołka jednego
+zbioru do dowolnego wierzchołka drugiego.
 Graf nie jest spójny, a zatem $e$ jest mostem.
 \end{proof}
 
@@ -1838,6 +1846,7 @@ a przy pozostałych krawędziach otrzymujemy $0$.
 \end{definicja}
 
 \begin{definicja}[Przestrzeń cykli]
+Niech $G=(V,E)$ będzie skończonym grafem prostym.
 \emph{Przestrzenią cykli} $\mathcal C(G)$ grafu
 $G$ nazywamy podprzestrzeń $\mathbb F_2^E$
 rozpiętą przez wektory $\chi_C$,
@@ -1933,7 +1942,7 @@ Każdy cykl fundamentalny $C_e$ zawiera
 jedną krawędź spoza drzewa, mianowicie
 samą $e$; wszystkie inne jego krawędzie
 należą do $T$. Dlatego w sumie
-$\sum_{e\notin E(T)}a_e\chi_{C_e}$
+$\sum_{e\in E\setminus E(T)}a_e\chi_{C_e}$
 współrzędna przy krawędzi $f\notin E(T)$
 jest dokładnie równa $a_f$. Jeśli cała
 suma jest zerowa, każdy $a_f$ musi być
@@ -2031,7 +2040,7 @@ Niech $G$ będzie skończonym spójnym grafem prostym,
 $T$ jego drzewem rozpinającym, $e\in E(G)\setminus E(T)$,
 a $f\in E(T)$. Wtedy
 \[
-e\in D_f\quad\Longleftrightarrow\quad f\in C_e.
+e\in D_f\quad\Longleftrightarrow\quad f\in E(C_e).
 \]
 Ponadto $D_f\cap E(T)=\{f\}$.
 \end{stwierdzenie}
@@ -2043,7 +2052,7 @@ $S_f$ i $V\setminus S_f$. Jedyna droga
 drzewowa pomiędzy końcami $e$ przechodzi
 przez $f$ dokładnie wtedy, gdy końce
 $e$ leżą po przeciwnych stronach podziału.
-Pierwszy warunek oznacza $f\in C_e$,
+Pierwszy warunek oznacza $f\in E(C_e)$,
 a drugi dokładnie $e\in D_f$.
 Krawędź $f$ ma końce w różnych składowych $T-f$.
 Każda inna krawędź drzewa należy nadal do $T-f$,
@@ -2058,7 +2067,7 @@ a $T$ jego drzewem rozpinającym o krawędziach $ab,bc,cd$.
 Dla $e=ad$ cykl $C_e$ jest całym kwadratem.
 Dla $f=bc$ usunięcie $f$ z $T$ daje składowe
 $\{a,b\}$ i $\{c,d\}$, więc $D_f=\{bc,ad,ac\}$.
-W szczególności $e\in D_f$, $f\in C_e$ oraz
+W szczególności $e\in D_f$, $f\in E(C_e)$ oraz
 $E(C_e)\cap D_f=\{bc,ad\}$. Przecięcie ma dwa elementy.
 \end{przyklad}
 
