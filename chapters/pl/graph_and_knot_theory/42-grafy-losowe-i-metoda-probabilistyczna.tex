@@ -10,7 +10,9 @@ o określonej strukturze. Porównamy modele $G(n,p)$ i $G(n,m)$, przeanalizujemy
 liczby krawędzi, trójkątów i wierzchołków izolowanych,
 a następnie udowodnimy progi pojawiania się ustalonych
 podgrafów i spójności. Na koniec zastosujemy metodę
-probabilistyczną do liczb Ramseya.
+probabilistyczną do liczb Ramseya. Zbadamy także
+rzadkie grafy przez procesy rozgałęziające
+i udowodnimy przejście fazowe składowych.
 
 \section{Model Erdősa--Rényiego i zmienne losowe}
 \label{sec:tg-random-model}
@@ -240,7 +242,7 @@ $\mathbb P(G_p\in\mathcal A)\leq\mathbb P(G_q\in\mathcal A)$.
 \begin{proof}
 Każdej możliwej krawędzi $e$ przypiszmy niezależną
 zmienną $U_e$ o rozkładzie jednostajnym na $[0,1]$.
-Dla $0\leq x\leq1$ włączamy $e$ do $G_x$ wtedy,
+Dla $0\leq x\leq1$ zaliczamy $e$ do zbioru krawędzi $G_x$ wtedy,
 gdy $U_e<x$. Zdarzenia te są niezależne
 dla różnych $e$ i mają prawdopodobieństwo $x$.
 Ponadto $U_e<p$ implikuje $U_e<q$ dla $p\leq q$.
@@ -281,7 +283,7 @@ dostajemy
 $\mathbb P(X=0)\geq1-\mathbb EX>0$.
 \end{proof}
 
-\begin{lemat}[Drugi moment i nieistnienie zera]
+\begin{lemat}[Oszacowanie prawdopodobieństwa zera metodą drugiego momentu]
 \label{lem:tg-random-second-moment}
 Niech $X$ będzie nieujemną
 zmienną losową o skończonej
@@ -1061,6 +1063,503 @@ potrzebne są dodatkowe
 pomysły lub algorytmy.
 \end{uwaga}
 
+
+\section{Rozkład stopni w grafie rzadkim}
+\label{sec:gw-random-degree-poisson}
+
+W modelu rzadkim przyjmujemy $p_n=c/n$ dla ustalonego
+$c\geq0$ i dostatecznie dużego $n$.
+Średni stopień pojedynczego wierzchołka dąży do $c$,
+choć liczba wszystkich wierzchołków dąży do nieskończoności.
+
+\begin{twierdzenie}[Granica Poissona i częstości stopni]
+\label{thm:gw-random-degree-poisson}
+Niech $c\geq0$, $p_n=c/n$, a $D_{n,j}$ będzie liczbą
+wierzchołków stopnia $j$ w $G(n,p_n)$, dla ustalonej
+liczby całkowitej $j\geq0$. Wtedy dla każdego wierzchołka $v$
+\[
+\mathbb P(d_G(v)=j)\longrightarrow
+\pi_j(c):=e^{-c}\frac{c^j}{j!},
+\qquad
+\frac{D_{n,j}}n\xrightarrow{\mathbb P}\pi_j(c).
+\]
+Przy $c=0$ przyjmujemy $\pi_0(0)=1$ oraz $\pi_j(0)=0$
+dla $j>0$.
+\end{twierdzenie}
+\begin{proof}
+Dla $c>0$ ze stwierdzenia \ref{prop:tg-random-edges-degrees}
+\[
+\mathbb P(d_G(v)=j)=\binom{n-1}{j}(c/n)^j(1-c/n)^{n-1-j}
+\longrightarrow \frac{c^j}{j!}e^{-c}.
+\]
+Rzeczywiście pierwszy iloczyn dąży do $c^j/j!$
+dla ustalonego $j$, zaś potęga do $e^{-c}$.
+Dla $c=0$ graf jest bez krawędzi i wynik jest bezpośredni.
+
+Oznaczmy $I_v=\chi_{\{d_G(v)=j\}}$.
+Mamy $\mathbb E(D_{n,j}/n)=\mathbb EI_v\to\pi_j(c)$.
+Dla różnych $v,w$ ich stopnie można zapisać jako
+$X+Y$ i $X+Z$, gdzie $X$ oznacza wybór wspólnej krawędzi,
+a $Y,Z$ liczą pozostałe krawędzie przy odpowiednim wierzchołku.
+Zmienne $X,Y,Z$ są niezależne, $X\sim\operatorname{Bern}(p_n)$
+i $Y,Z\sim\operatorname{Bin}(n-2,p_n)$ dla $n\geq2$.
+Dla $a_k=\mathbb P(Y=k)$, z konwencją $a_{-1}=0$,
+warunkowo względem $X$ zmienne $I_v,I_w$ są niezależne
+i mają tę samą wartość oczekiwaną $a_j$ przy $X=0$
+oraz $a_{j-1}$ przy $X=1$.
+Zatem
+\[
+\operatorname{Cov}(I_v,I_w)
+=p_n(1-p_n)(a_j-a_{j-1})^2\leq p_n
+\]
+(po rozwinięciu iloczynu średnich).
+Ponieważ $\operatorname{Var}(I_v)\leq1/4$,
+\[
+\operatorname{Var}(D_{n,j}/n)
+\leq\frac1{4n}+\frac{n-1}{n}p_n\longrightarrow0.
+\]
+Nierówność Czebyszewa i granica wartości oczekiwanej
+dają zbieżność według prawdopodobieństwa.
+\end{proof}
+
+\section{Proces rozgałęziający i lokalna struktura składowych}
+\label{sec:gw-random-branching}
+
+\begin{definicja}[Proces rozgałęziający Galtona--Watsona]
+\label{def:gw-branching}
+Niech $X$ będzie nieujemną całkowitoliczbową zmienną losową.
+Zaczynamy od jednej jednostki pokolenia zerowego,
+a każda jednostka ma losową liczbę potomków o rozkładzie $X$,
+niezależnie od wszystkich pozostałych jednostek.
+Jeśli $Z_0=1$, to liczności pokoleń spełniają
+$Z_{j+1}=\sum_{i=1}^{Z_j}X_{j,i}$ dla $j\geq0$,
+gdzie rodzina $(X_{j,i})_{j\geq0,i\geq1}$ jest niezależna
+i każda zmienna ma rozkład $X$.
+Wygaśnięcie jest zdarzeniem $\{Z_j=0\text{ dla pewnego }j\geq0\}$.
+Całkowita liczba jednostek wynosi
+$T=\sum_{j=0}^\infty Z_j\in\mathbb N\cup\{+\infty\}$.
+\end{definicja}
+
+Dla rozkładu Poissona o parametrze $c$ oznaczamy
+prawdopodobieństwo wygaśnięcia przez $q(c)$,
+a prawdopodobieństwo przetrwania przez
+$\theta(c)=1-q(c)$. Używamy symbolu $\theta$,
+a nie $\rho(H)$, które wcześniej oznaczało gęstość
+ustalonego podgrafu.
+
+\begin{twierdzenie}[Wygaśnięcie procesu o rozkładzie Poissona]
+\label{thm:gw-branching-extinction}
+Dla $c\geq0$ prawdopodobieństwo $q(c)$ jest najmniejszym
+rozwiązaniem równania
+\[
+q=e^{c(q-1)},\qquad 0\leq q\leq1.
+\]
+Dla $0\leq c\leq1$ mamy $q(c)=1$.
+Dla $c>1$ istnieje dokładnie jedno rozwiązanie w $(0,1)$
+oraz rozwiązanie $q=1$, przy czym $q(c)$ jest tym pierwszym.
+W konsekwencji dla $c>1$ liczba $\theta(c)\in(0,1)$
+jest jedynym dodatnim rozwiązaniem
+$\theta=1-e^{-c\theta}$ w $[0,1]$.
+Funkcja $\theta(c)$ jest ciągła w $(1,+\infty)$,
+a $\theta(c)\to0$ przy $c\downarrow1$.
+\end{twierdzenie}
+\begin{proof}
+Funkcja tworząca liczby potomków ma postać
+$F_c(s)=\mathbb E(s^X)=e^{c(s-1)}$ dla $s\in[0,1]$.
+Niech $q_j=\mathbb P(Z_j=0)$. Ponieważ $q_0=0$,
+przez niezależność procesów potomnych od każdej jednostki
+pierwszego pokolenia mamy $q_{j+1}=F_c(q_j)$.
+Zdarzenia $\{Z_j=0\}$ są rosnące w $j$,
+więc $q_j\uparrow q(c)$. Ciągłość $F_c$ daje
+$q(c)=F_c(q(c))$. Jeżeli $s\in[0,1]$ jest dowolnym
+punktem stałym, to $q_0\leq s$ oraz monotoniczność
+$F_c$ daje przez indukcję względem $j$ nierówność
+$q_j\leq s$. Stąd $q(c)\leq s$.
+
+Dla $c=0$ funkcja $F_c$ jest stale równa 1.
+Dla $0<c\leq1$ funkcja $H_c(s)=F_c(s)-s$ jest
+ściśle wypukła, $H_c(1)=0$, a $H_c'(1)=c-1\leq0$.
+Dla $s<1$ mamy $H_c'(s)<H_c'(1)\leq0$,
+a więc $H_c(s)>0$; jedynym punktem stałym jest 1.
+Dla $c>1$ zachodzi $H_c(0)=e^{-c}>0$, $H_c'(1)>0$,
+więc $H_c(s)<0$ dla $s<1$ dostatecznie bliskich 1.
+Ciągłość daje punkt zerowy w $(0,1)$,
+a ścisła wypukłość wyklucza trzy różne zera
+(gdyby były, środkowa wartość byłaby ściśle poniżej
+odcinka między pozostałymi, czyli poniżej zera).
+Otrzymujemy zatem dokładnie dwa zera.
+
+Dla $1<c_1<c_2$ mamy $F_{c_2}(q(c_1))<q(c_1)$,
+więc z dodatniej wartości $H_{c_2}(0)$ i jedyności
+mniejszego zera wynika $q(c_2)<q(c_1)$.
+Aby wykazać ciągłość przy $c_0>1$, niech $c_i\to c_0$
+i wybierzmy $1<b<c_0$. Dla dużych $i$ mamy
+$q(c_i)\leq q(b)<1$. Każdy punkt skupienia
+ciągu $q(c_i)$ spełnia przez ciągłość funkcji
+$(c,s)\mapsto e^{c(s-1)}$ równanie dla $c_0$
+i jest ściśle mniejszy od 1. Musi więc być $q(c_0)$,
+co dowodzi ciągłości. Gdy $c_i\downarrow1$,
+każdy punkt skupienia jest punktem stałym dla $c=1$,
+czyli jedynką. Otrzymujemy $\theta(c_i)\to0$.
+\end{proof}
+
+\begin{uwaga}
+Ponieważ każde pokolenie jest skończone z prawdopodobieństwem
+jeden, całkowita liczebność procesu jest skończona
+wtedy i tylko wtedy, gdy proces wygasł.
+W szczególności $\mathbb P(T\geq K)\downarrow\theta(c)$
+dla $K\to\infty$.
+\end{uwaga}
+
+\begin{twierdzenie}[Lokalne przybliżenie składowej procesem rozgałęziającym]
+\label{thm:gw-random-local-bp}
+Niech $c\geq0$, $p_n=c/n$, $K\geq1$ będzie ustaloną
+liczbą całkowitą, a $C_n(v)$ składową wierzchołka $v$
+w $G(n,p_n)$. Niech $T$ oznacza całkowitą liczebność
+procesu Galtona--Watsona z rozkładem Poissona o parametrze $c$.
+Wtedy
+\[
+\mathbb P(|C_n(v)|\geq K)\longrightarrow
+a_K(c):=\mathbb P(T\geq K).
+\]
+Ponadto dla liczby wierzchołków $N_n(K)$ należących do
+składowych o co najmniej $K$ wierzchołkach mamy
+\[
+N_n(K)/n\xrightarrow{\mathbb P}a_K(c).
+\]
+\end{twierdzenie}
+\begin{proof}
+Dla $K=1$ obie tezy są natychmiastowe.
+Dla $K\geq2$ odkrywamy składową $v$ algorytmem BFS;
+zaczynamy od wierzchołka $v$, kolejno przeglądamy
+krawędzie od przetwarzanego wierzchołka do jeszcze
+nieodkrytych. Przerywamy natychmiast, gdy liczba
+odkrytych wierzchołków osiągnie $K$ (nawet jeśli nie
+sprawdziliśmy jeszcze wszystkich krawędzi bieżącego wierzchołka).
+Jeśli kolejka opróżni się wcześniej, poznaliśmy całą składową.
+Liczba odkrytych wierzchołków nigdy nie przekracza $K$.
+
+Jeżeli przed przetworzeniem następnego wierzchołka
+odkryto $d<K$ wierzchołków, to krawędzie łączące ten
+wierzchołek z $n-d$ nieodkrytymi nie zostały dotąd
+sprawdzone. Są niezależnymi zmiennymi Bernoulliego
+z parametrem $c/n$, również warunkowo względem
+dotychczasowego przebiegu. Liczba nowych sąsiadów
+przy pełnym przeglądzie ma zatem rozkład
+$\operatorname{Bin}(n-d,c/n)$.
+W procesie przerwanym wystarczy znać minimum tej
+liczby i $K-d$.
+Dla każdego ustalonego $0\leq d<K$ rozkład ten
+(po obcięciu) dąży do obciętego rozkładu
+Poissona z parametrem $c$:
+dla każdej liczności $j<K-d$ wynika to z granicy
+dwumianu, a prawdopodobieństwo osiągnięcia granicy
+$K-d$ jest dopełnieniem sumy tych skończenie wielu
+prawdopodobieństw. Zbieżność jest jednostajna
+wśród skończenie wielu $d$. Opis stanu przy pomocy
+liczby odkrytych wierzchołków i aktualnej długości kolejki
+ma skończenie wiele możliwości. Każdy krok albo
+kończy proces, albo przetwarza jeden z mniej niż $K$
+odkrytych wierzchołków. Zatem po co najwyżej $K$ krokach
+wynik jest rozstrzygnięty. Prawdopodobieństwo osiągnięcia
+$K$ jest skończoną sumą iloczynów prawdopodobieństw
+przejść i zbiega do analogicznego prawdopodobieństwa
+dla procesu, w którym każdy przetwarzany element
+ma niezależną liczbę potomków o rozkładzie Poissona.
+Jest to dokładnie $a_K(c)$.
+
+Dla drugiej tezy niech
+$I_v=\chi_{\{|C_n(v)|\geq K\}}$.
+Mamy $\mathbb E(N_n(K)/n)=\mathbb EI_v\to a_K(c)$.
+Wykażemy, że kowariancja $I_v,I_w$ dla różnych
+wierzchołków dąży do zera.
+Ustalmy $v$ i wybierzmy $w$ jednostajnie wśród
+pozostałych $n-1$ wierzchołków, niezależnie od grafu.
+Przeprowadźmy powyższe przerwane BFS od $v$ i niech
+$D$ będzie zbiorem odkrytych wierzchołków.
+Mamy $|D|\leq K$, a $I_v$ jest wyznaczone przez
+uzyskaną historię. Prawdopodobieństwo $w\in D$
+wynosi co najwyżej $(K-1)/(n-1)$.
+Żadna zapytana krawędź nie ma obu końców w $V\setminus D$.
+Warunkowo względem całej historii i $w\notin D$,
+graf indukowany na $V\setminus D$ ma więc rozkład
+$G(n-|D|,c/n)$. Pierwsza część dowodu działa dla
+tego modelu tak samo (w każdej ekspozycji liczba
+kandydatów różni się od $n$ o co najwyżej $2K$).
+Prawdopodobieństwo, że składowa $w$ w tym grafie
+osiąga rozmiar $K$, dąży zatem do $a_K(c)$ jednostajnie
+w możliwych rozmiarach $D$ i wszystkich historiach.
+
+Jeżeli składowa $w$ poza $D$ ma rozmiar mniejszy od $K$,
+aby rozmiar składowej w całym grafie osiągnął $K$,
+musi istnieć krawędź łącząca tę składową z $D$.
+Wcześniej sprawdzone takie krawędzie mogą być wyłącznie
+nieobecne (dodatnia krawędź odkryłaby swój drugi koniec).
+Pozostałe są niezależne od ekspozycji w $V\setminus D$
+i mają prawdopodobieństwo $c/n$. Z oszacowania sumy
+prawdopodobieństw wynika, że możliwość dodatkowego
+połączenia ma warunkowe prawdopodobieństwo
+co najwyżej $K^2c/n$.
+Jeżeli natomiast składowa poza $D$ ma co najmniej $K$
+wierzchołków, to także w całym grafie ma co najmniej $K$.
+W konsekwencji warunkowe prawdopodobieństwo $I_w=1$
+dla $w\notin D$ dąży jednostajnie do $a_K(c)$.
+Po uwzględnieniu $w\in D$ o zanikającym
+prawdopodobieństwie otrzymujemy
+$\mathbb E(I_vI_w)\to a_K(c)^2$.
+Symetria modelu pozwala wnioskować to samo dla dowolnych
+dwóch ustalonych różnych wierzchołków.
+Zatem
+\[
+\operatorname{Var}(N_n(K)/n)
+=\frac{\operatorname{Var}(I_v)}{n}
++\frac{n-1}{n}\operatorname{Cov}(I_v,I_w)\longrightarrow0.
+\]
+Wynik daje Czebyszew.
+\end{proof}
+
+\begin{stwierdzenie}[Granica prawdopodobieństwa małej składowej]
+\label{prop:gw-random-small-component}
+Dla ustalonej liczby całkowitej $k\geq1$ i $c\geq0$
+\[
+\lim_{n\to\infty}\mathbb P(|C_n(v)|=k)
+=e^{-ck}\frac{(ck)^{k-1}}{k!},
+\]
+gdzie dla $k=1$ interpretujemy potęgę zerową jako 1
+(także gdy $c=0$).
+\end{stwierdzenie}
+\begin{proof}
+Dla $k=1$ prawdopodobieństwo wynosi
+$(1-c/n)^{n-1}\to e^{-c}$.
+Niech $k\geq2$. Wybieramy $k-1$ innych wierzchołków
+składowej zawierającej $v$. Liczba drzew na takim zbiorze
+$k$ wierzchołków jest równa $k^{k-2}$ na mocy wzoru
+Cayleya z twierdzenia \ref{thm:gw-prufer}.
+Aby składowa była dokładnie wybranym drzewem,
+wszystkie jego $k-1$ krawędzi muszą być obecne,
+pozostałe pary wewnętrzne nieobecne, jak również
+wszystkie $k(n-k)$ krawędzi na zewnątrz.
+Z niezależności i rozłączności zdarzeń dla różnych drzew
+otrzymujemy dla $p=c/n$
+\[
+\mathbb P(|C_n(v)|=k,\ C_n(v)\text{ jest drzewem})
+=\binom{n-1}{k-1}k^{k-2}p^{k-1}
+ (1-p)^{k(n-k)+\binom k2-k+1}.
+\]
+Dla ustalonego $k$ wyrażenie dąży do
+$k^{k-2}c^{k-1}e^{-ck}/(k-1)!
+=e^{-ck}(ck)^{k-1}/k!$.
+Pozostaje rozważyć składową spójną o $k$ wierzchołkach,
+która nie jest drzewem. Ma ona co najmniej $k$ krawędzi.
+Jej wystąpienie z danym $v$ wymaga więc wyboru
+$k-1$ innych wierzchołków i pojawienia się co najmniej
+jednego $k$-elementowego zbioru krawędzi między
+tymi wierzchołkami. Stąd prawdopodobieństwo jest
+nie większe niż
+$\binom{n-1}{k-1}\binom{\binom k2}{k}(c/n)^k=O(1/n)$.
+Dla $k=2$ sumę ewentualnych zbiorów krawędzi traktujemy
+jako pustą. To kończy dowód.
+\end{proof}
+
+\section{Przejście fazowe składowych w skali \texorpdfstring{$p=c/n$}{p=c/n}}
+\label{sec:gw-random-giant}
+
+Niech $L_{1,n}\geq L_{2,n}$ oznaczają liczności największej
+i drugiej co do wielkości składowej w $G(n,c/n)$.
+Jeśli istnieje tylko jedna składowa, przyjmujemy $L_{2,n}=0$.
+Określenie \emph{składowa olbrzymia} oznacza składową
+o rozmiarze liniowym w $n$, niekoniecznie cały graf.
+
+\begin{twierdzenie}[Reżim podkrytyczny i krytyczny]
+\label{thm:gw-random-subcritical}
+Dla $0\leq c<1$ istnieje stała $B_c>0$ taka, że
+$L_{1,n}\leq B_c\log n$ z prawdopodobieństwem
+dążącym do jedności. Dla $c=1$ zachodzi
+$L_{1,n}/n\xrightarrow{\mathbb P}0$.
+\end{twierdzenie}
+\begin{proof}
+Dla $c=0$ każdy wierzchołek jest izolowany,
+więc pierwsza teza jest oczywista.
+Dla $0<c<1$ przeszukujemy składową ustalonego $v$ przez BFS,
+a przez $Y_i$ oznaczmy liczbę nowo odkrytych wierzchołków
+przy $i$-tym przetwarzanym wierzchołku. Gdy kolejka już
+się opróżniła, przyjmujemy $Y_i=0$. Dla $z>0$
+warunkowo względem dotychczasowej historii zachodzi
+\[
+\mathbb E(e^{zY_i}\mid\text{historia})
+\leq (1+c(e^z-1)/n)^n\leq e^{c(e^z-1)},
+\]
+ponieważ rozkład przed zakończeniem procesu jest
+dwumianowy z co najwyżej $n$ prób, a po zakończeniu
+$e^{zY_i}=1$. Z iterowania wartości oczekiwanej
+warunkowej dostajemy
+$\mathbb E(e^{z\sum_{i=1}^{k-1}Y_i})
+\leq e^{(k-1)c(e^z-1)}$ dla $k\geq2$.
+Jeśli składowa zawiera co najmniej $k$ wierzchołków,
+po przetworzeniu $k-1$ z nich co najmniej jeden
+pozostaje w kolejce. Zatem $\sum_{i=1}^{k-1}Y_i\geq k-1$.
+Nierówność Markowa daje
+\[
+\mathbb P(|C_n(v)|\geq k)\leq
+\exp((k-1)[c(e^z-1)-z]).
+\]
+Ponieważ pochodna funkcji $c(e^z-1)-z$ w $z=0$
+wynosi $c-1<0$, można wybrać $z>0$ z
+$\eta=z-c(e^z-1)>0$. Stąd przez sumowanie
+po wszystkich $n$ wierzchołkach
+$\mathbb P(L_{1,n}\geq k)\leq n e^{-\eta(k-1)}$.
+Dla $k=\lceil B\log n\rceil$ i $B>2/\eta$
+prawa strona dąży do zera, co daje tezę
+(po ewentualnym zwiększeniu $B_c$ o stałą).
+
+Dla $c=1$ proces rozgałęziający wygasa z prawdopodobieństwem
+jeden, czyli $a_K(1)\to0$. Ustalmy $\varepsilon>0$,
+a następnie $K$ z $a_K(1)<\varepsilon/2$.
+Dla $n$ tak dużego, że $\varepsilon n\geq K$,
+zdarzenie $L_{1,n}\geq\varepsilon n$ implikuje
+$N_n(K)/n\geq\varepsilon$. Z twierdzenia
+\ref{thm:gw-random-local-bp} prawdopodobieństwo
+tego zdarzenia dąży do zera.
+\end{proof}
+
+\begin{twierdzenie}[Składowa olbrzymia w reżimie nadkrytycznym]
+\label{thm:gw-random-giant}
+Dla $c>1$ i $G(n,c/n)$ zachodzi
+\[
+\frac{L_{1,n}}n\xrightarrow{\mathbb P}\theta(c),
+\qquad
+\frac{L_{2,n}}n\xrightarrow{\mathbb P}0,
+\]
+gdzie $\theta(c)$ jest dodatnim rozwiązaniem
+$\theta=1-e^{-c\theta}$ z twierdzenia
+\ref{thm:gw-branching-extinction}.
+\end{twierdzenie}
+\begin{proof}
+Najpierw otrzymamy ograniczenie górne.
+Dla każdego $\varepsilon>0$ wybieramy ustalone $K$,
+dla którego $a_K(c)<\theta(c)+\varepsilon/2$.
+Jeśli $L_{1,n}>K$, to $L_{1,n}\leq N_n(K)$.
+Dla $L_{1,n}\leq K$ mamy $L_{1,n}/n\to0$ jednostajnie
+po takich realizacjach. Z twierdzenia
+\ref{thm:gw-random-local-bp} dostajemy zatem
+\[
+\mathbb P(L_{1,n}/n>\theta(c)+\varepsilon)\to0.
+\]
+
+Aby wykazać ograniczenie dolne, konstruujemy
+graf docelowy jako sumę dwóch niezależnych grafów losowych.
+Ustalmy $1<c_1<c$ i połóżmy $p_1=c_1/n$ oraz
+$p_2=(c/n-c_1/n)/(1-c_1/n)$ dla dostatecznie dużego $n$.
+Wówczas $0\leq p_2\leq1$,
+$p_2\geq(c-c_1)/n$, a suma niezależnych krawędzi
+grafów $G_1\sim G(n,p_1)$ i $G_2\sim G(n,p_2)$
+ma rozkład $G(n,c/n)$, ponieważ dla każdej krawędzi
+prawdopodobieństwo braku w obu wynosi
+$(1-p_1)(1-p_2)=1-c/n$. Wybory dla różnych krawędzi
+są nadal niezależne.
+
+Ustalmy liczby $\eta>0$ i $K\geq1$ tak, że
+$4\eta<\theta(c_1)$ oraz
+$(\log 2)/K<(c-c_1)\eta^2$.
+Niech $U$ będzie sumą zbiorów wierzchołków tych składowych $G_1$,
+które mają rozmiar co najmniej $K$.
+Z twierdzenia \ref{thm:gw-random-local-bp} i
+$a_K(c_1)\geq\theta(c_1)$ wynika, że
+$|U|\geq(\theta(c_1)-\eta)n$ z prawdopodobieństwem
+dążącym do jedności.
+
+Warunkowo względem $G_1$ rozważmy podział $U=S\sqcup W$,
+w którym obie części są sumami całych dużych składowych
+$G_1$ oraz $|S|\geq\eta n$ i $|W|\geq\eta n$.
+Nie ma między nimi krawędzi $G_1$.
+Prawdopodobieństwo, że żadna z krawędzi grafu $G_2$
+nie łączy $S$ z $W$, wynosi
+$(1-p_2)^{|S||W|}\leq\exp(-(c-c_1)\eta^2 n)$.
+Liczba rozpatrywanych podziałów jest nie większa niż
+$2^{n/K}$, bo w $G_1$ jest najwyżej $n/K$ dużych składowych.
+Z oszacowania sumy prawdopodobieństw wynika, że
+prawdopodobieństwo istnienia takiego podziału bez
+krawędzi $G_2$ jest co najwyżej
+\[
+\exp\left(n\left[\frac{\log 2}{K}-(c-c_1)\eta^2\right]\right)
+\longrightarrow0.
+\]
+Oszacowanie jest jednostajne względem realizacji $G_1$,
+więc obowiązuje również bez warunkowania.
+
+Na zdarzeniu, że nie istnieje taki podział,
+i $|U|\geq(\theta(c_1)-\eta)n>3\eta n$,
+pewna składowa sumy grafów zawiera więcej niż
+$|U|-\eta n$ wierzchołków $U$.
+Istotnie, przecięcia składowych sumy grafów z $U$
+są sumami całych dużych składowych $G_1$.
+Gdyby jedna z nich miała liczność w przedziale
+$[\eta n,|U|-\eta n]$, stanowiłaby stronę zakazanego
+podziału, ponieważ między różnymi składowymi sumy
+nie ma krawędzi. Gdyby wszystkie miały rozmiar
+mniejszy od $\eta n$, moglibyśmy zebrać je kolejno,
+aż uzyskamy sumę o liczności co najmniej $\eta n$,
+lecz mniejszej niż $2\eta n<|U|-\eta n$.
+To również dawałoby zakazany podział.
+W pozostałej sytuacji jedna składowa ma rozmiar ponad
+$|U|-\eta n$ w obrębie $U$, zgodnie z tezą.
+Wobec tego z prawdopodobieństwem dążącym do jedności
+\[
+L_{1,n}/n\geq\theta(c_1)-2\eta.
+\]
+Ciągłość $\theta$ dla $c>1$ pozwala wybrać $c_1<c$
+dowolnie blisko $c$, a następnie dowolnie małe $\eta$.
+Dla każdego $\varepsilon>0$ otrzymujemy
+$\mathbb P(L_{1,n}/n<\theta(c)-\varepsilon)\to0$.
+Wraz z ograniczeniem górnym dowodzi to pierwszej tezy.
+
+Dla drugiej tezy ustalmy $\varepsilon>0$ i niech
+$K$ będzie tak duże, że $a_K(c)<\theta(c)+\varepsilon/4$.
+Z dużym prawdopodobieństwem mamy jednocześnie
+$N_n(K)/n<\theta(c)+\varepsilon/2$ oraz
+$L_{1,n}/n>\theta(c)-\min\{\varepsilon/4,\theta(c)/2\}$,
+a w szczególności $L_{1,n}\geq K$ dla dużych $n$.
+Wtedy gdy $L_{2,n}\geq K$,
+$L_{2,n}\leq N_n(K)-L_{1,n}<3\varepsilon n/4$.
+Gdy $L_{2,n}<K$, nierówność $L_{2,n}<\varepsilon n$
+zachodzi dla dostatecznie dużego $n$.
+Stąd $L_{2,n}/n\xrightarrow{\mathbb P}0$.
+\end{proof}
+
+\begin{przyklad}[Trzy różne skale]
+Dla $p_n=1/(2n)$ największa składowa ma rozmiar
+$O(\log n)$ z prawdopodobieństwem dążącym do jedności.
+Dla $p_n=2/n$ jest pojedyncza składowa olbrzymia
+o względnym rozmiarze zbieżnym do $\theta(2)$, przy czym
+$\theta(2)\approx0{,}797$. Graf nadal nie jest spójny
+z prawdopodobieństwem dążącym do jedności, ponieważ
+$p_n$ leży poniżej progu spójności z twierdzenia
+\ref{thm:tg-random-connectivity}. Dopiero skala
+$p_n=(\log n)/n$ jest skalą przejścia do spójności.
+Próg pojawiania się określonej konfiguracji (np. trójkąta)
+i próg składowej olbrzymiej nie są tym samym twierdzeniem,
+nawet jeśli ich skale potęgowe są takie same.
+\end{przyklad}
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[x=2.2cm,y=4cm,>=Stealth]
+\draw[->] (0,0)--(3.2,0) node[right] {$c$};
+\draw[->] (0,0)--(0,1.08) node[above] {$\theta(c)$};
+\foreach \x in {1,2,3}{\draw (\x,.015)--(\x,-.015) node[below] {$\x$};}
+\foreach \y/\lab in {.5/{0{,}5},1/1}{\draw (.025,\y)--(-.025,\y) node[left] {$\lab$};}
+\draw[gray,dashed] (1,0)--(1,1);
+\draw[gray,dotted] (0,1)--(3,1);
+\draw[blue,very thick] plot coordinates {(0.00,0.000000) (0.05,0.000000) (0.10,0.000000) (0.15,0.000000) (0.20,0.000000) (0.25,0.000000) (0.30,0.000000) (0.35,0.000000) (0.40,0.000000) (0.45,0.000000) (0.50,0.000000) (0.55,0.000000) (0.60,0.000000) (0.65,0.000000) (0.70,0.000000) (0.75,0.000000) (0.80,0.000000) (0.85,0.000000) (0.90,0.000000) (0.95,0.000000) (1.00,0.000000) (1.05,0.093702) (1.10,0.176134) (1.15,0.249002) (1.20,0.313698) (1.25,0.371370) (1.30,0.422970) (1.35,0.469294) (1.40,0.511011) (1.45,0.548690) (1.50,0.582812) (1.55,0.613790) (1.60,0.641981) (1.65,0.667691) (1.70,0.691186) (1.75,0.712698) (1.80,0.732430) (1.85,0.750560) (1.90,0.767244) (1.95,0.782620) (2.00,0.796812) (2.05,0.809928) (2.10,0.822065) (2.15,0.833309) (2.20,0.843739) (2.25,0.853422) (2.30,0.862423) (2.35,0.870797) (2.40,0.878596) (2.45,0.885864) (2.50,0.892645) (2.55,0.898975) (2.60,0.904889) (2.65,0.910419) (2.70,0.915593) (2.75,0.920437) (2.80,0.924975) (2.85,0.929229) (2.90,0.933219) (2.95,0.936964) (3.00,0.940480)};
+\node[blue] at (2.35,.64) {$\theta=1-e^{-c\theta}$};
+\end{tikzpicture}
+\caption{Graniczny względny rozmiar największej składowej
+dla $p=c/n$. Dla $c\leq1$ wynosi 0,
+dla $c>1$ jest dodatnim rozwiązaniem równania
+$\theta=1-e^{-c\theta}$. Wykres funkcji, nie pojedyncza realizacja losowa.}
+\label{fig:gw-random-giant-limit}
+\end{figure}
+
 \section{Podsumowanie i dalsze kierunki}
 \label{sec:tg-random-summary}
 
@@ -1091,5 +1590,8 @@ zbiorach niezależnych,
 prowadzącego do
 wykładniczych
 dolnych ograniczeń
-liczb Ramseya.
+liczb Ramseya;
+\item opisu lokalnego przez rozkład Poissona i
+proces rozgałęziający oraz przejścia fazowego
+wielkości składowych przy $p=c/n$.
 \end{itemize}
