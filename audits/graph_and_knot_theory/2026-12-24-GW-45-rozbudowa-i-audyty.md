@@ -169,3 +169,9 @@ niezmienione; ponowienie CI automatyczne.
 PDF kontrolny po pięciu opracowanych rozdziałach wysłany
 24 XII 17:50 CET: 458 stron, wersja Library 1;
 lokalny SHA256 45725e4c3427e395818a2012375578b04f842fbbb95e7aa92357fb167050dbe4.
+Historyczna bramka po usunięciu sztywnych pozycji:
+51628970744 PASS, scope 159583243907 PASS,
+finite-models 159583651108 PASS (wszystkie 31 kroków);
+chapter-pdf celowo pominięty w delcie testów. Formalnie
+zamykamy GW45 i jedynie odsyłacz GW03. Wszystkie
+niezmienione dowody GW03 zachowują poprzedni odbiór.
