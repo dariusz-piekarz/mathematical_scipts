@@ -12,4 +12,4 @@ Zakres dotychczasowy: 16 rozdziałów. Pełne podstawy skończonych rozszerzeń,
 
 Odbiór każdego nowego bloku: dwie niezależne recenzje matematyczne, dodatkowa sceptyczna w razie potrzeby, dwa DG-01 i E3/R3/S3, rewalidacja delty; zachować dokładne odsyłacze i stabilne ID istniejących rozdziałów. Po uzupełnieniach globalne audyty spójności, notacji i języka (nie powtarzać niezmienionych audytów), manifest, PDF, Reader i ITER6. Nie rozwijać tu teorii ciał klasowych, ramifikacji w rozszerzeniach lokalnych, pełnej teorii odwrotnej Galois, teorii Artina–Schreiera–Witta ani kohomologii ciągłej — to osobne wykłady.
 
-Status: TG-17 i TG-18 zakończone merytorycznie i złożone; TG-19 w rewalidacji.
+Status: TG-17–19 zakończone merytorycznie i złożone; TG-20 w rewalidacji.
