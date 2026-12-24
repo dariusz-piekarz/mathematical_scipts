@@ -425,6 +425,7 @@ def route(before,after,changed,*,rtpc_validation_unchanged=False,alias_delta=Non
         elif p in {'.github/workflows/graph-and-knot-gw03.yml',
                    '.github/workflows/graph-and-knot-gw04.yml',
                    '.github/workflows/graph-and-knot-gw05.yml',
+                   '.github/workflows/graph-and-knot-gw06.yml',
                    '.github/workflows/graph-and-knot-gw37.yml',
                    '.github/workflows/graph-and-knot-gw38.yml',
                    '.github/workflows/graph-and-knot-gw39.yml',
