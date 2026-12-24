@@ -34,3 +34,10 @@ Data 24 XII 2026. Nowy rozdział po GW18, przed GW19. 7 sekcji, 5 definicji, 5 t
 - R3 język matematyczny, pełne nazwy, wektor normalny, krzywizna całkowita, repery, „zanurzenie” w ustalonej konwencji, „identyczność”, „indukcja względem”, różnica między niezmiennikiem geometrii i typu izotopii.
 - S3 wszystkie 25 wystąpień całek sprawdzone: s,t,u,θ,φ,ψ z jawnymi zakresami i klasycznymi różniczkami dt,ds,du,dθ,dφ,dψ; całki po S² używają powierzchniowej miary dσ(v) i zmiennej v. Całka wektorowa Riemanna splotu jawnie opisana. Context scan zero. Reader 57 dokumentów, 1389 etykiet, 1150/1150 odsyłaczy rozwiązanych; zero duplikatów, błędów i ostrzeżeń; strict 57/57. 
 - Pełny lokalny PDF GW: 655 stron, 4432206 B, dwa końcowe przebiegi bez błędów i ostrzeżeń. Oględziny 481–493 (koniec GW18, cały GW58 i początek GW19): wzory, obydwa rysunki, tabele, odsyłacze i skład bez nowych usterek.
+
+## Odbiór formalny (25 XII)
+Źródłowy commit ITER6 dde2e13c2fdc5a6830bfc958140d285039bacea5, blob 696a3abf09ea4533a452f624be408097aa0e02f9; 11 ścieżek zdalnie zweryfikowanych.
+- Dedykowane GW58 51682353289, job 159760633907: modele/strict PASS. Canonical 51682353261 job 159760634281 PASS; notation 51682353156, Polish 51682353186, scope 51682353263 PASS; routery 51682353450/51682353395/51682353422 PASS.
+- Pełny zakres GW: graph-global full PDF/renderer 159761179856 oraz structural audit 159761179867 PASS; graph-algorithms 159761099313 PDF i 159761099316 finite models PASS.
+- Stare niezależne błędy: stale abstract_algebra_manifest.json (job 159760633195), linear_algebra_manifest.json (159760633921), algebraic_geometry_manifest.json (159760633888); TS manifest PASS. Globalny test aplikacji 51682353234 jeszcze w toku przy formalizacji zakresowej; nie deklarujemy pełnego globalnego odbioru aplikacji.
+- Status accepted/verified/E3. O nieoceniane. Kontrolny PDF 655 stron (40. odebrana jednostka), bezstratna optymalizacja, treść, liczba odsyłaczy i TOC identyczne; porównano pikselowo dziewięć stron. Dostarczono.
