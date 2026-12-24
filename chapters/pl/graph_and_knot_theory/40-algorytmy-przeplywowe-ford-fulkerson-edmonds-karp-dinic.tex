@@ -517,8 +517,9 @@ znów sprzeczność.
 
 \begin{twierdzenie}[Poprawność i złożoność algorytmu Edmondsa--Karpa]
 \label{thm:tg-flow-ek}
-Dla każdej skończonej sieci o rzeczywistych
-nieujemnych przepustowościach algorytm
+Dla każdej skończonej sieci skierowanej bez pętli
+z różnymi $s,t$ i rzeczywistymi
+nieujemnymi przepustowościami algorytm
 Edmondsa--Karpa kończy działanie
 po $O(nm)$ powiększeniach
 i zwraca przepływ maksymalny
@@ -660,7 +661,8 @@ przepływu blokującego.
 
 \begin{twierdzenie}[Zakończenie i złożoność algorytmu Dinica]
 \label{thm:tg-flow-dinic}
-Dla skończonej sieci o $n\geq2$ wierzchołkach,
+Dla skończonej sieci skierowanej bez pętli,
+z różnymi $s,t$, o $n\geq2$ wierzchołkach,
 $m$ łukach i nieujemnych przepustowościach
 rzeczywistych algorytm Dinica
 kończy działanie po najwyżej $n-1$
@@ -816,6 +818,254 @@ wymagają odrębnej analizy numerycznej.
 Wszystkie dowody powyżej odnoszą się
 do \emph{dokładnej} arytmetyki rzeczywistej.
 \end{uwaga}
+
+
+\section{Cyrkulacje z ograniczeniami dolnymi}
+\label{sec:gw-flow-lower-bounds}
+
+Dotychczas dolna granica przepływu na każdym łuku była równa zeru.
+W ogólniejszym zagadnieniu część przepływu na każdym łuku może być
+obowiązkowa, zaś wierzchołki mogą mieć zadane bilanse.
+
+\begin{definicja}[Przepływ o zadanym bilansie i ograniczeniach]
+\label{def:gw-flow-lower-bounds}
+Niech $D=(V,A)$ będzie skończonym grafem skierowanym bez pętli
+(oraz z odrębnymi identyfikatorami łuków równoległych).
+Dane są funkcje $\ell,u\colon A\to\mathbb R_{\geq0}$,
+$\ell(a)\leq u(a)$ dla $a\in A$, i bilans
+$b\colon V\to\mathbb R$ spełniający $\sum_{v\in V}b(v)=0$.
+Dla $f\colon A\to\mathbb R$ oznaczamy
+\[
+\partial f(v)=\sum_{a\in A:\,\operatorname{tail}(a)=v}f(a)
+-\sum_{a\in A:\,\operatorname{head}(a)=v}f(a).
+\]
+Przepływ $f$ jest dopuszczalny względem $(\ell,u,b)$,
+jeżeli $\ell(a)\leq f(a)\leq u(a)$ dla wszystkich $a\in A$
+oraz $\partial f(v)=b(v)$ dla wszystkich $v\in V$.
+Dodatni $b(v)$ oznacza nadwyżkę wypływu, ujemny nadwyżkę wpływu.
+Dla $b\equiv0$ mówimy o cyrkulacji.
+\end{definicja}
+
+Warunek $\sum_{v\in V}b(v)=0$ jest konieczny, ponieważ
+każdy łuk występuje w sumie bilansów raz ze znakiem dodatnim
+i raz ze znakiem ujemnym.
+
+\begin{twierdzenie}[Redukcja wykonalności do maksymalnego przepływu]
+\label{thm:gw-flow-lower-reduction}
+Dla danych z definicji \ref{def:gw-flow-lower-bounds} połóżmy
+\[
+c(a)=u(a)-\ell(a),\qquad d(v)=b(v)-\partial\ell(v),
+\qquad Q=\sum_{v:\,d(v)>0}d(v).
+\]
+Utwórzmy sieć $D'$ przez pozostawienie wszystkich oryginalnych
+łuków z przepustowościami $c(a)$, dodanie dwóch nowych
+różnych wierzchołków $\sigma,\tau$ i łuków:
+\begin{itemize}
+\item $\sigma\to v$ o przepustowości $d(v)$, jeśli $d(v)>0$;
+\item $v\to\tau$ o przepustowości $-d(v)$, jeśli $d(v)<0$.
+\end{itemize}
+Istnieje przepływ dopuszczalny względem $(\ell,u,b)$
+wtedy i tylko wtedy, gdy maksymalny przepływ z $\sigma$ do
+$\tau$ w $D'$ ma wartość $Q$.
+Jeżeli dane $\ell,u,b$ są całkowite i istnieje przepływ dopuszczalny,
+istnieje również przepływ dopuszczalny całkowity.
+\end{twierdzenie}
+\begin{proof}
+Mamy $\sum_{v\in V}d(v)=0$, ponieważ zarówno suma $b(v)$,
+jak i suma $\partial\ell(v)$ są zerowe.
+Dla każdego dopuszczalnego $f$ oznaczmy $x=f-\ell$.
+Wówczas $0\leq x\leq c$ oraz $\partial x=d$.
+Rozszerzamy $x$ do sieci $D'$ przez nasycenie każdego
+dodanego łuku: na $\sigma\to v$ płynie $d(v)$,
+na $v\to\tau$ płynie $-d(v)$.
+Dla każdego oryginalnego wierzchołka dodatkowy wpływ lub wypływ
+dokładnie znosi jego zadany bilans $d(v)$:
+po dodaniu łuków bilans w $D'$ wynosi zero.
+Otrzymujemy zatem przepływ z $\sigma$ do $\tau$
+o wartości $Q$. Żaden przepływ nie może mieć większej wartości,
+gdyż ze źródła wychodzą wyłącznie łuki o łącznej przepustowości $Q$.
+
+Odwrotnie, jeśli przepływ maksymalny ma wartość $Q$,
+to wszystkie łuki wychodzące z $\sigma$ są nasycone.
+Wszystkie łuki do $\tau$ są również nasycone,
+ponieważ do $\tau$ wpływa $Q$ (z zachowania przepływu
+w pozostałych wierzchołkach), a ich łączna przepustowość
+wynosi $-\sum_{d(v)<0}d(v)=Q$.
+Po ograniczeniu przepływu do oryginalnych łuków
+otrzymujemy $x$ z $0\leq x\leq c$ i $\partial x=d$.
+Stąd $f=\ell+x$ spełnia wszystkie zadane ograniczenia.
+
+Również w przypadku $Q=0$ argument działa: nie dodajemy
+łuków incydentnych z nowymi wierzchołkami, a wtedy $d=0$,
+więc $f=\ell$ jest dopuszczalny.
+Istnienie przepływu maksymalnego w $D'$ wynika z twierdzenia
+\ref{cor:tg-flow-real-mincut}.
+Jeżeli dane są całkowite, wszystkie nowe przepustowości
+są całkowite. Algorytm Forda--Fulkersona
+z twierdzenia \ref{thm:tg-flow-ff-integer} znajduje całkowity
+przepływ maksymalny; dodanie całkowitego $\ell$ zachowuje
+całkowitość.
+\end{proof}
+
+\begin{wniosek}[Warunek przekrojowy Hoffmana dla wykonalności]
+\label{cor:gw-flow-hoffman}
+Przepływ dopuszczalny względem $(\ell,u,b)$ istnieje
+wtedy i tylko wtedy, gdy dla każdego $S\subseteq V$
+\[
+\sum_{v\in S}b(v)
+\leq \sum_{a\in\delta^+(S)}u(a)-
+\sum_{a\in\delta^-(S)}\ell(a),
+\]
+gdzie $\delta^+(S)$ i $\delta^-(S)$ oznaczają odpowiednio
+oryginalne łuki wychodzące z $S$ i wchodzące do $S$.
+Dla cyrkulacji warunek ma postać
+$\sum_{a\in\delta^-(S)}\ell(a)\leq
+\sum_{a\in\delta^+(S)}u(a)$ dla każdego $S\subseteq V$.
+\end{wniosek}
+\begin{proof}
+Sumując $\partial f(v)=b(v)$ po $v\in S$,
+otrzymujemy różnicę sum przepływów na łukach wychodzących
+i wchodzących do $S$. Ograniczenia górne i dolne
+dają konieczność podanej nierówności.
+
+Dla wystarczalności stosujemy sieć $D'$ z twierdzenia
+\ref{thm:gw-flow-lower-reduction}. Niech $V'=V\cup\{\sigma,\tau\}$ będzie zbiorem wierzchołków $D'$. Każdy przekrój
+oddzielający $\sigma$ od $\tau$ ma stronę źródła
+$\{\sigma\}\cup S$ dla pewnego $S\subseteq V$.
+Jego przepustowość wynosi
+\[
+c'(\{\sigma\}\cup S, V'\setminus(\{\sigma\}\cup S))
+=\sum_{a\in\delta^+(S)}(u(a)-\ell(a))
++\sum_{v\notin S:\,d(v)>0}d(v)
++\sum_{v\in S:\,d(v)<0}(-d(v)).
+\]
+Warunek, że przepustowość tego przekroju wynosi co najmniej $Q$, jest równoważny
+\[
+\sum_{a\in\delta^+(S)}(u(a)-\ell(a))
+\geq\sum_{v\in S}d(v).
+\]
+Po podstawieniu $d=b-\partial\ell$ i skasowaniu sumy
+dolnych granic na łukach wychodzących otrzymujemy dokładnie
+nierówność z tezy. A zatem każdy przekrój w $D'$
+ma przepustowość co najmniej $Q$; twierdzenie
+\ref{cor:tg-flow-real-mincut} gwarantuje przepływ maksymalny
+o wartości co najmniej $Q$.
+Ponieważ przekrój $\{\sigma\}$ ma przepustowość $Q$,
+wartość wynosi dokładnie $Q$ i redukcja daje rozwiązanie.
+\end{proof}
+
+\begin{przyklad}[Cyrkulacja z obowiązkowym łukiem]
+\label{ex:gw-flow-lower-feasible}
+Niech $D$ będzie skierowanym cyklem $a\to b\to c\to a$.
+Dolne ograniczenia wynoszą odpowiednio $2,0,0$,
+a górne $4,3,3$. Dla cyrkulacji $b(v)=0$
+mamy $d(a)=-2$, $d(b)=2$, $d(c)=0$, więc $Q=2$.
+W sieci pomocniczej dodano $\sigma\to b$ i $a\to\tau$,
+oba o przepustowości $2$.
+Przepływ $2$ wzdłuż drogi $\sigma\to b\to c\to a\to\tau$
+nasyca oba nowe łuki. Dodając dolne ograniczenia,
+otrzymujemy cyrkulację o wartości $2$ na każdym
+oryginalnym łuku.
+\end{przyklad}
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[>=Stealth,scale=.95]
+\begin{scope}
+\node[tgVertex] (a) at (0,0) {$a$};
+\node[tgVertex] (b) at (2.8,0) {$b$};
+\node[tgVertex] (c) at (1.4,-1.7) {$c$};
+\draw[->,blue,thick] (a)--node[above]{$[2,4]$}(b);
+\draw[->] (b)--node[below right]{$[0,3]$}(c);
+\draw[->] (c)--node[below left]{$[0,3]$}(a);
+\node at (1.4,-2.4) {Sieć z ograniczeniami};
+\end{scope}
+\begin{scope}[xshift=6cm]
+\node[tgVertex] (a) at (0,0) {$a$};
+\node[tgVertex] (b) at (2.8,0) {$b$};
+\node[tgVertex] (c) at (1.4,-1.7) {$c$};
+\node[tgBlueVertex] (sigma) at (2.8,1.4) {$\sigma$};
+\node[tgBlueVertex] (tau) at (0,1.4) {$\tau$};
+\draw[->,gray] (a)--node[above]{$2$}(b);
+\draw[->,blue,thick] (b)--node[below right]{$3$}(c);
+\draw[->,blue,thick] (c)--node[below left]{$3$}(a);
+\draw[->,blue,thick] (sigma)--node[right]{$2$}(b);
+\draw[->,blue,thick] (a)--node[left]{$2$}(tau);
+\node at (1.4,-2.4) {Sieć pomocnicza};
+\end{scope}
+\end{tikzpicture}
+\caption{Redukcja wykonalności cyrkulacji. Po lewej przedziały
+$[\ell(a),u(a)]$ na oryginalnych łukach. Po prawej przepustowości
+po odjęciu dolnych granic i dwa łuki pomocnicze. Niebieska
+droga z $\sigma$ do $\tau$ ma wąskie gardło $2$, więc nasyca
+oba łuki pomocnicze.}
+\label{fig:gw-flow-lower-reduction}
+\end{figure}
+
+\begin{przyklad}[Brak wykonalności wykryty przez przekrój]
+Jeżeli w poprzednim przykładzie zmniejszymy górną granicę
+na $b\to c$ do $1$, pozostawiając pozostałe dane,
+to dla $S=\{b\}$ suma dolnych granic na łukach wchodzących
+wynosi $2$, a suma górnych granic na wychodzących wynosi $1$.
+Warunek z wniosku \ref{cor:gw-flow-hoffman} nie zachodzi,
+więc cyrkulacja nie istnieje.
+\end{przyklad}
+
+\begin{uwaga}[Przepływ o zadanej wartości]
+Przepływ z $s$ do $t$ o zadanej wartości $q\in\mathbb R$,
+przy dolnych i górnych ograniczeniach na łukach,
+jest szczególnym przypadkiem definicji
+\ref{def:gw-flow-lower-bounds}: wystarczy przyjąć
+$b(s)=q$, $b(t)=-q$, zaś $b(v)=0$ dla pozostałych wierzchołków.
+Pytanie o wykonalność dla tego $q$ rozstrzyga twierdzenie
+\ref{thm:gw-flow-lower-reduction}.
+\end{uwaga}
+
+\begin{stwierdzenie}[Sieć resztowa dla zadanych dolnych granic]
+\label{prop:gw-flow-lower-residual}
+Niech $f$ będzie przepływem dopuszczalnym względem
+$(\ell,u,b)$. Dla każdego oryginalnego łuku $a=(v,w)$
+tworzymy sprzężone przejścia resztowe:
+w przód $a^+=(v,w)$ o przepustowości $u(a)-f(a)$
+i wstecz $a^-=(w,v)$ o przepustowości $f(a)-\ell(a)$.
+Jeśli $g$ jest nieujemną cyrkulacją na tych przejściach,
+nieprzekraczającą ich przepustowości, to odwzorowanie
+\[
+f'(a)=f(a)+g(a^+)-g(a^-),\qquad a\in A,
+\]
+jest przepływem dopuszczalnym względem tych samych danych.
+Odwrotnie, dla każdego innego przepływu dopuszczalnego
+$h$ względem $(\ell,u,b)$ istnieje taka cyrkulacja $g$,
+dla której $f'=h$.
+\end{stwierdzenie}
+\begin{proof}
+Dla każdego łuku
+$g(a^+)\leq u(a)-f(a)$ oraz
+$g(a^-)\leq f(a)-\ell(a)$, więc
+$\ell(a)\leq f(a)+g(a^+)-g(a^-)\leq u(a)$.
+Jeżeli korzystamy z przejścia w przód, zwiększamy
+bilans wypływu na jego początku i zmniejszamy na końcu.
+Analogicznie dla przejścia wstecz, zmniejszenie
+przepływu oryginalnego zwiększa bilans wypływu na
+początku przejścia wstecz i zmniejsza go na końcu.
+Dlatego bilans zmiany $f'-f$ w każdym wierzchołku
+jest bilansem cyrkulacji $g$, czyli zerem.
+Stąd $\partial f'=\partial f=b$.
+
+Dla innego dopuszczalnego $h$ określamy
+$g(a^+)=\max\{h(a)-f(a),0\}$ i
+$g(a^-)=\max\{f(a)-h(a),0\}$.
+Z ograniczeń na $h$ wynika zachowanie obu przepustowości
+resztowych. Bilans $g$ jest bilansem różnicy $h-f$,
+a więc wynosi $b-b=0$ we wszystkich wierzchołkach.
+Otrzymujemy $f'=h$ zgodnie z definicją.
+\end{proof}
+
+Powyższa konstrukcja jest potrzebna również wtedy, gdy łuki
+mają przypisane koszty, a bilanse nie mogą się zmieniać.
+W szczególności nie można używać przejścia wstecz
+o pojemności $f(a)$ zamiast $f(a)-\ell(a)$,
+gdy dolna granica jest dodatnia.
 
 \section{Porównanie algorytmów}
 \label{sec:tg-flow-summary}
