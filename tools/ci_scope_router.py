@@ -459,6 +459,7 @@ def route(before,after,changed,*,rtpc_validation_unchanged=False,alias_delta=Non
                    '.github/workflows/graph-and-knot-gw57.yml',
                    '.github/workflows/graph-and-knot-gw58.yml',
                    '.github/workflows/graph-and-knot-gw60.yml',
+                   '.github/workflows/graph-and-knot-gw61.yml',
                    '.github/workflows/graph-and-knot-gw45.yml',
                    'application/frontend/plots/gw_45_tournament_path.html',
                    '.github/workflows/graph-and-knot-gw46.yml',
