@@ -64,7 +64,11 @@ PDF_CONTRACT_ONLY = {
     "tools/test_ci_at_dg_shared_pdf.py",
     ".github/workflows/ci-at-dg-shared-pdf.yml",
     ".github/workflows/ci-pdf-scope.yml",
-    ".github/workflows/ci-scope-contract.yml"
+    ".github/workflows/ci-scope-contract.yml",
+    # Individually triggered TS PDF and independent AL/TS manifest checks.
+    # Their configuration is tested by the scope contract, not a TeX input.
+    ".github/workflows/control-theory-validation.yml",
+    ".github/workflows/linear-control-manifests.yml"
 }
 REFERENCE_GATE_ONLY -= PDF_CONTRACT_ONLY
 RTPC_WORKFLOW = '.github/workflows/rtpc-fsg-validation.yml'
