@@ -35,7 +35,7 @@ Decyzja Dariusza: osobny, porządny wykład, bez dublowania rozwiniętej teorii 
 | RRZ-21 | Przepływy, portrety fazowe, zbiory niezmiennicze i graniczne | odbiór matematyczny i standardy zakończone |
 | RRZ-22 | Równowagi, linearyzacja i klasyfikacja osobliwości | odbiór matematyczny i standardy zakończone |
 | RRZ-23 | Stabilność Lapunowa i zasada LaSalle'a | odbiór matematyczny i standardy zakończone |
-| RRZ-24 | Rozmaitości stabilne/niestabilne, twierdzenie Hartmana–Grobmana | plan |
+| RRZ-24 | Rozmaitości stabilne/niestabilne, twierdzenie Hartmana–Grobmana | odbiór matematyczny i standardy zakończone |
 | RRZ-25 | Rozmaitość centralna i redukcja w pobliżu niehiperbolicznej równowagi | plan |
 | RRZ-26 | Układy płaskie, indeks, twierdzenie Poincarégo–Bendixsona, kryterium Bendixsona–Dulaca | plan |
 | RRZ-27 | Orbity okresowe, odwzorowanie Poincarégo, stabilność cykli | plan |
