@@ -426,7 +426,9 @@ def route(before,after,changed,*,rtpc_validation_unchanged=False,alias_delta=Non
                    '.github/workflows/graph-and-knot-gw04.yml',
                    '.github/workflows/graph-and-knot-gw05.yml',
                    '.github/workflows/graph-and-knot-gw45.yml',
-                   'application/frontend/plots/gw_45_tournament_path.html'} and 'graph_and_knot_theory' in all_books:
+                   'application/frontend/plots/gw_45_tournament_path.html',
+                   '.github/workflows/graph-and-knot-gw46.yml',
+                   'application/frontend/plots/gw_46_blossom_contraction.html'} and 'graph_and_knot_theory' in all_books:
             reference_test_books.add('graph_and_knot_theory')
             reasons[p]='registered_gw_chapter_model_input'
         elif p in {'.github/workflows/graph-and-knot-gw44.yml',

@@ -1,0 +1,31 @@
+name: Graph and knot theory - GW46 advanced matchings
+on:
+  push:
+    branches: [biblioteka-matematyczna-iteracja-6]
+    paths:
+      - 'chapters/pl/graph_and_knot_theory/46-zaawansowana-teoria-skojarzen.tex'
+      - 'tools/tests/test_graph_and_knot_gw46.py'
+      - 'tools/tests/test_graph_and_knot_gw46_browser.py'
+      - 'application/frontend/plots/gw_46_blossom_contraction.html'
+      - '.github/workflows/graph-and-knot-gw46.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  models:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: python3 tools/tests/test_graph_and_knot_gw46.py
+      - run: python3 tools/tests/test_graph_and_knot_global.py --strict
+      - run: python3 -c "import runpy; runpy.run_path('tools/tests/test_graph_and_knot_foundations.py')['test_source_consistency']()"
+  browser:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install playwright
+      - run: python -m playwright install --with-deps chromium
+      - run: python tools/tests/test_graph_and_knot_gw46_browser.py
