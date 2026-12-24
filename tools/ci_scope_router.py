@@ -546,6 +546,9 @@ def rtpc_execution_body(source):
     return prefix+'\njobs:\n'+validation
 
 def same_rtpc_execution(base_root,candidate_root):
+    # Added or removed workflows cannot reuse prior execution evidence.
+    if not (base_root/RTPC_WORKFLOW).is_file() or not (candidate_root/RTPC_WORKFLOW).is_file():
+        return False
     old=rtpc_execution_body((base_root/RTPC_WORKFLOW).read_text(encoding='utf-8'))
     new=rtpc_execution_body((candidate_root/RTPC_WORKFLOW).read_text(encoding='utf-8'))
     return old is not None and old==new
