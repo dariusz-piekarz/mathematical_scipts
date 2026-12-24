@@ -1,0 +1,826 @@
+\chapter{Redukcja rzędu i obcięcie zrównoważone}
+\label{ch:ts26-reduction}
+\index{redukcja rzędu}
+\index{obcięcie zrównoważone}
+\index{operator Hankela}
+\index{wartości osobliwe Hankela}
+
+\noindent\textbf{Cel rozdziału.}
+Redukcja rzędu polega na zastąpieniu modelu
+dynamicznego modelem o mniejszej przestrzeni
+stanu, przy zachowaniu istotnych własności
+wejściowo--wyjściowych.
+W Rozdziale~\ref{ch:lin27-realizations}
+skonstruowaliśmy realizacje minimalne
+i zrównoważone. Teraz powiążemy gramiany
+z operatorem Hankela oraz udowodnimy
+stabilność i oszacowanie błędu
+obcięcia zrównoważonego.
+
+\section{Redukcja a realizacja minimalna}
+\label{sec:ts26-intro}
+
+Rozważmy rzeczywisty liniowy układ ciągły
+\[
+ \dot x=Ax+Bu,\qquad y=Cx+Du,
+\]
+gdzie
+\(A\in\mathbb R^{n\times n}\),
+\(B\in\mathbb R^{n\times m}\),
+\(C\in\mathbb R^{p\times n}\),
+\(D\in\mathbb R^{p\times m}\),
+a \(n,m,p\ge1\).
+Zakładamy, że \(A\) jest macierzą Hurwitza.
+Dla redukcji rzędu przyjmiemy w dalszej części,
+że realizacja \((A,B,C,D)\) jest minimalna.
+Jeżeli nie jest minimalna, można wcześniej
+dokonać dokładnej redukcji zgodnie z
+Twierdzeniem~\ref{thm:lin27-reduction}.
+Realizacja minimalna stabilnej
+funkcji przejścia jest stabilna,
+na mocy Wniosku~\ref{cor:ts10-minimal}.
+
+Przy realizacji minimalnej nie można
+zmniejszyć wymiaru stanu bez zmiany
+transmitancji. Szukamy więc modelu
+\((A_r,B_r,C_r,D)\) o wymiarze stanu \(r<n\)
+i transmitancji
+\[
+ G_r(s)=D+C_r(sI_r-A_r)^{-1}B_r
+\]
+przybliżającej
+\(G(s)=D+C(sI_n-A)^{-1}B\).
+Zachowujemy składnik \(D\) natychmiastowego
+przejścia od wejścia do wyjścia.
+Miarą jakości aproksymacji będzie
+\(\|G-G_r\|_{H^\infty}\),
+która zgodnie z Twierdzeniem~\ref{thm:ts24-hinf-gain}
+jest normą indukowaną pomiędzy przestrzeniami
+sygnałów \(L^2\) dla stabilnych realizacji.
+Taka ocena obejmuje wszystkie wejścia
+skończonej energii, a nie tylko odpowiedź
+na jeden wybrany sygnał.
+
+\section{Operator Hankela i jego wartości osobliwe}
+\label{sec:ts26-hankel}
+
+Półprosta \([0,\infty)\) będzie opisywać
+zarówno czas przyszły \(t\), jak i czas
+przeszły ze znakiem przeciwnym \(\tau\).
+Niech
+\[
+ \mathcal U=L^2([0,\infty),\lambda_1;\mathbb R^m),
+ \qquad
+ \mathcal Y=L^2([0,\infty),\lambda_1;\mathbb R^p).
+\]
+Operator osiągania ze stanu zerowego w odległej
+przeszłości oraz operator obserwacji swobodnej
+definiujemy jako
+\[
+ \mathcal R:\mathcal U\to\mathbb R^n,\qquad
+ \mathcal R u=\int_{[0,\infty)}e^{\tau A}Bu(\tau)
+                                  \,\mathrm d\lambda_1(\tau),
+ \qquad
+ \mathcal O:\mathbb R^n\to\mathcal Y,\quad
+ (\mathcal O x)(t)=Ce^{tA}x.
+\]
+Całka jest bezwzględnie zbieżna na mocy
+nierówności Cauchy'ego--Schwarza
+i wykładniczego zaniku \(e^{\tau A}\).
+Oba operatory są ograniczone.
+Pierwszy interpretuje \(u(\tau)\) jako
+wartość wejścia w rzeczywistej chwili \(-\tau\);
+drugi przedstawia przyszłe wyjście
+przy zerowym dalszym wejściu.
+
+\begin{definicja}[Operator Hankela stabilnej realizacji]
+\label{def:ts26-hankel}
+Operator \(\mathcal H:\mathcal U\to\mathcal Y\)
+dany wzorem \(\mathcal H=\mathcal O\mathcal R\),
+czyli
+\[
+ (\mathcal H u)(t)=\int_{[0,\infty)}
+     Ce^{(t+\tau)A}Bu(\tau)\,\mathrm d\lambda_1(\tau),
+\]
+nazywamy operatorem Hankela tej realizacji.
+\end{definicja}
+Jądro jest zależne od sumy \(t+\tau\),
+nie od ich różnicy. Operator ma skończony
+rząd nie większy od \(n\), więc jest zwarty.
+Nie należy utożsamiać go ze skończoną
+macierzą parametrów Markowa z
+Rozdziału~\ref{ch:lin27-realizations}.
+Oba obiekty opisują tę samą
+strukturę przeszłość--przyszłość
+w różnych przestrzeniach.
+
+Z Twierdzenia~\ref{thm:lin27-gramian-equations}
+gramiany nieskończonego horyzontu
+\[
+ P=\int_0^\infty e^{tA}BB^Te^{tA^T}\,\mathrm dt,
+ \qquad
+ Q=\int_0^\infty e^{tA^T}C^TCe^{tA}\,\mathrm dt
+\]
+są dodatnio określone (minimalność)
+i spełniają
+\[
+ AP+PA^T=-BB^T,\qquad A^TQ+QA=-C^TC.
+\]
+
+\begin{twierdzenie}[Wartości osobliwe operatora Hankela]
+\label{thm:ts26-hankel-sigma}
+Dla stabilnej minimalnej realizacji zachodzi
+\(\mathcal R\mathcal R^*=P\),
+\(\mathcal O^*\mathcal O=Q\).
+Operator Hankela ma dokładnie \(n\)
+dodatnich wartości osobliwych
+\(\sigma_1\ge\cdots\ge\sigma_n>0\),
+a liczby \(\sigma_j^2\) są wartościami
+własnymi macierzy \(PQ\).
+\end{twierdzenie}
+\begin{proof}
+Dla \(u\in\mathcal U\) i \(x\in\mathbb R^n\)
+z definicji iloczynu skalarnego
+\[
+ \langle\mathcal R u,x\rangle
+ =\int_{[0,\infty)}
+   \langle u(t),B^Te^{tA^T}x\rangle
+                        \,\mathrm d\lambda_1(t).
+\]
+Stąd \((\mathcal R^*x)(t)=B^Te^{tA^T}x\),
+a \(\mathcal R\mathcal R^*x=Px\).
+Dla \(\mathcal O^*\mathcal O\) analogicznie
+\[
+ \langle\mathcal O x,\mathcal O z\rangle
+ =\int_{[0,\infty)}
+   \langle Ce^{tA}x,Ce^{tA}z\rangle
+                             \,\mathrm d\lambda_1(t)
+ =\langle Qx,z\rangle .
+\]
+Zatem \(\mathcal O^*\mathcal O=Q\).
+
+Niech \(L=Q^{1/2}\mathcal R:\mathcal U\to\mathbb R^n\).
+Wtedy
+\[
+ \mathcal H^*\mathcal H=L^*L,\qquad
+ LL^*=Q^{1/2}P Q^{1/2}.
+\]
+Jeżeli \(L^*L u=\lambda u\) dla \(\lambda>0\),
+to \(Lu\ne0\) i \(LL^*(Lu)=\lambda Lu\).
+Odwrotnie, dla \(LL^*x=\lambda x\) mamy
+\(L^*x\ne0\) i \(L^*L(L^*x)=\lambda L^*x\).
+Na odpowiadających sobie podprzestrzeniach
+własnych operator \(L\) i operator
+\(\lambda^{-1}L^*\) są wzajemnie odwrotne.
+Zatem wszystkie dodatnie wartości własne
+pokrywają się łącznie z krotnościami.
+Macierz \(LL^*\) jest dodatnio określona,
+zatem ma \(n\) dodatnich wartości własnych.
+Jest ona podobna do \(PQ\), ponieważ
+\(Q^{-1/2}(Q^{1/2}P Q^{1/2})Q^{1/2}=PQ\).
+Z definicji wartości osobliwych operatora
+skończonego rzędu (pierwiastki dodatnich
+wartości własnych \(\mathcal H^*\mathcal H\))
+dostajemy tezę.
+\end{proof}
+
+Wartości Hankela z Definicji~\ref{def:lin27-balanced}
+są wartościami osobliwymi operatora Hankela,
+a nie wartościami własnymi macierzy stanu.
+Duża \(\sigma_j\) oznacza duże wzmocnienie
+odpowiadającego kierunku przeszłego wejścia.
+
+\begin{stwierdzenie}[Dolne oszacowanie błędu redukcji]
+\label{prop:ts26-lower-bound}
+Jeżeli \(G_r\) jest transmitancją dowolnej stabilnej realizacji
+o wymiarze stanu nie większym od \(r<n\),
+to
+\[
+ \|G-G_r\|_{H^\infty}\ge\sigma_{r+1}.
+\]
+\end{stwierdzenie}
+\begin{proof}
+Dla dowolnej stabilnej realizacji
+operator Hankela ma normę nie większą
+niż norma \(H^\infty\) jej transmitancji.
+Istotnie gdy przeszłe wejście \(u\)
+jest obcięte do \([0,T]\), można odczytać je
+jako wejście \(u(T-t)\) na \([0,T]\),
+równe zero po \(T\), i uruchomić
+układ z zerowego stanu w chwili \(0\).
+Wyjście od chwili \(T\) wzwyż (po przesunięciu
+o \(T\)) jest dokładnie \(\mathcal H u\).
+Jego norma \(L^2\) nie przekracza normy
+całego wyjścia, zatem jest ograniczona
+przez \(\|G\|_{H^\infty}\|u\|_{L^2}\)
+z Twierdzenia~\ref{thm:ts24-hinf-gain}.
+Obcięcia wejścia są zbieżne w \(L^2\);
+ograniczoność operatora Hankela pozwala
+przejść do dowolnego wejścia.
+Identyczny argument stosujemy do stabilnej
+realizacji różnicy \(G-G_r\) (równoległe
+połączenie dwóch stabilnych realizacji).
+Wynika stąd
+\(\|\mathcal H-\mathcal H_r\|\le\|G-G_r\|_{H^\infty}\).
+
+Na przestrzeni generowanej przez \(r+1\)
+ortonormalnych wektorów osobliwych operatora
+\(\mathcal H\), odpowiadających
+\(\sigma_1,\ldots,\sigma_{r+1}\),
+operator \(\mathcal H_r\) o rzędzie
+nie większym od \(r\) ma niezerowe jądro.
+Wybierzmy w nim jednostkowy wektor \(u\).
+Wtedy
+\(\|(\mathcal H-\mathcal H_r)u\|
+=\|\mathcal Hu\|\ge\sigma_{r+1}\),
+ponieważ kwadraty wartości osobliwych są
+wartościami własnymi \(\mathcal H^*\mathcal H\)
+na tej podprzestrzeni. To dowodzi oszacowania.
+\end{proof}
+
+\section{Konstrukcja obcięcia zrównoważonego}
+\label{sec:ts26-balanced}
+
+Z Twierdzenia~\ref{thm:lin27-balancing}
+możemy przejść do współrzędnych, w których
+\[
+ P=Q=\Sigma=\operatorname{diag}(\sigma_1,\ldots,\sigma_n).
+\]
+Przypomnijmy przy tym wygodną numerycznie
+postać konstrukcji. Niech
+\(P=L_P L_P^T\), \(Q=L_Q L_Q^T\)
+będą rozkładami Cholesky'ego (oba czynniki
+są odwracalne). Jeśli
+\[
+ L_Q^T L_P=U\Sigma V^T
+\]
+jest rozkładem według wartości osobliwych,
+to macierz zmiany współrzędnych \(x=T\hat x\)
+można wybrać jako
+\[
+ T=L_P V\Sigma^{-1/2},\qquad
+ T^{-1}=\Sigma^{-1/2}U^T L_Q^T.
+\]
+Rzeczywiście iloczyn obu wskazanych macierzy
+w kolejności \(T^{-1}T\) jest równy
+\(\Sigma^{-1/2}\Sigma\Sigma^{-1/2}=I_n\).
+Z Lematu~\ref{lem:lin27-gramian-transform} wynika
+\[
+ \begin{aligned}
+ T^{-1}P(T^{-1})^T
+ &=\Sigma^{-1/2}(\Sigma V^T)(V\Sigma)\Sigma^{-1/2}
+ =\Sigma,\\
+ T^TQT&=\Sigma^{-1/2}
+          (\Sigma U^T)(U\Sigma)\Sigma^{-1/2}=\Sigma.
+ \end{aligned}
+\]
+W szczególności nie jest konieczne
+jawne tworzenie iloczynu \(PQ\),
+który na ogół nie jest symetryczny.
+
+Dalej zakładamy, że układ jest już
+w takich współrzędnych, więc
+\begin{equation}
+ A\Sigma+\Sigma A^T+BB^T=0,\qquad
+ A^T\Sigma+\Sigma A+C^TC=0.
+ \label{eq:ts26-balanced}
+\end{equation}
+Niech \(1\le r<n\) oraz
+\[
+ \Sigma=\begin{pmatrix}\Sigma_1&0\\0&\Sigma_2\end{pmatrix},
+ \qquad
+ A=\begin{pmatrix}A_{11}&A_{12}\\A_{21}&A_{22}\end{pmatrix},
+ \quad B=\begin{pmatrix}B_1\\B_2\end{pmatrix},\quad
+ C=\begin{pmatrix}C_1&C_2\end{pmatrix},
+\]
+gdzie rozmiary bloków stanu to \(r,n-r\).
+\begin{definicja}[Obcięcie zrównoważone]
+\label{def:ts26-truncation}
+Obcięciem zrównoważonym do rzędu \(r\)
+nazywamy realizację \((A_{11},B_1,C_1,D)\).
+Odpowiada ono usunięciu ostatnich \(n-r\)
+współrzędnych zrównoważonego stanu.
+\end{definicja}
+Macierz \(A_{11}\) nie musi zawierać podzbioru
+wartości własnych \(A\). Stabilność i oszacowanie
+błędu wymagają dowodu (por. Rozdział~\ref{ch:lin27-realizations}).
+
+\section{Zachowanie stabilności}
+\label{sec:ts26-stability}
+
+\begin{twierdzenie}[Stabilność przy rozdzielonych wartościach Hankela]
+\label{thm:ts26-stability}
+Niech zrównoważona realizacja będzie stabilna
+i minimalna. Jeżeli \(\sigma_r>\sigma_{r+1}\),
+to obcięcie do rzędu \(r\) ma macierz
+\(A_{11}\) Hurwitza i jest minimalne.
+Jego gramiany są równe \(\Sigma_1\).
+\end{twierdzenie}
+\begin{proof}
+Pierwsze bloki diagonalne równań
+\eqref{eq:ts26-balanced} dają
+\begin{equation}
+ \begin{aligned}
+ A_{11}\Sigma_1+\Sigma_1A_{11}^T&=-B_1B_1^T,\\
+ A_{11}^T\Sigma_1+\Sigma_1A_{11}&=-C_1^TC_1 .
+ \end{aligned}
+ \label{eq:ts26-block}
+\end{equation}
+Niech \(A_{11}v=\lambda v\) dla
+niezerowego \(v\in\mathbb C^r\). Z drugiej
+identyczności otrzymujemy
+\[
+ 2\operatorname{Re}\lambda\, v^*\Sigma_1 v
+ =-\|C_1v\|^2\le0,
+\]
+więc \(\operatorname{Re}\lambda\le0\).
+Przypuśćmy, że \(\lambda=i\omega\)
+dla pewnego \(\omega\in\mathbb R\).
+Wtedy dla każdego \(v\) z podprzestrzeni
+\(E=\ker(A_{11}-i\omega I_r)\) mamy
+\(C_1v=0\). Druga identyczność w
+\eqref{eq:ts26-block} daje
+\[
+ A_{11}^T\Sigma_1v=-i\omega\Sigma_1v.
+\]
+Weźmy \(w=\Sigma_1v\). Z pierwszej
+identyczności w \eqref{eq:ts26-block},
+po pomnożeniu z lewej przez \(w^*\)
+i z prawej przez \(w\), otrzymujemy
+\(\|B_1^Tw\|^2=0\) (dwa wyrazy z
+\(A_{11}\) skracają się, gdyż
+\(A_{11}^Tw=-i\omega w\)).
+Zatem
+\[
+ A_{11}\Sigma_1w=-\Sigma_1A_{11}^Tw
+                  -B_1B_1^Tw=i\omega\Sigma_1w.
+\]
+W szczególności \(\Sigma_1^2v=\Sigma_1w\in E\).
+Podprzestrzeń \(E\ne\{0\}\) jest więc
+niezmiennicza względem hermitowskiej
+macierzy \(\Sigma_1^2\).
+Jej ograniczenie do \(E\) jest
+samosprzężone względem odziedziczonego
+iloczynu skalarnego, więc wybieramy
+niezerowy \(v\in E\), będący równocześnie
+wektorem własnym \(\Sigma_1^2\).
+Z dodatniości diagonalnych elementów
+\(\Sigma_1\) wynika \(\Sigma_1v=\tau v\)
+dla pewnej \(\tau\) ze spektrum \(\Sigma_1\).
+Wówczas \(B_1^Tv=0\) i \(C_1v=0\).
+
+Lewe dolne bloki obu pełnych równań
+\eqref{eq:ts26-balanced} dostarczają
+\[
+ A_{21}\Sigma_1+\Sigma_2 A_{12}^T=-B_2B_1^T,
+ \qquad
+ A_{12}^T\Sigma_1+\Sigma_2 A_{21}=-C_2^TC_1.
+\]
+Stosując je do \(v\), otrzymujemy
+\(\tau A_{21}v+\Sigma_2 A_{12}^Tv=0\)
+i \(\tau A_{12}^Tv+\Sigma_2 A_{21}v=0\).
+Eliminacja \(A_{12}^Tv\) daje
+\[
+ (\tau^2 I_{n-r}-\Sigma_2^2)A_{21}v=0.
+\]
+Z rozdzielenia wartości \(\sigma_r>\sigma_{r+1}\)
+macierz w nawiasie jest odwracalna,
+więc \(A_{21}v=0\).
+Wtedy \((v,0)\) jest wektorem własnym
+całej macierzy \(A\) dla \(i\omega\),
+sprzecznie ze stabilnością \(A\).
+Nie ma zatem wartości własnych
+\(A_{11}\) na osi urojonej.
+Macierz ta jest Hurwitza.
+
+Z jednoznaczności rozwiązań równań
+Lapunowa dla \(A_{11}\) w
+Twierdzeniu~\ref{thm:lin27-gramian-equations}
+wynika, że oba gramiany są równe \(\Sigma_1>0\).
+To daje sterowalność i obserwowalność
+obciętej realizacji, zatem jej minimalność.
+\end{proof}
+
+Jeżeli granica obcięcia przechodzi przez
+grupę jednakowych wartości osobliwych,
+hipoteza twierdzenia nie jest spełniona.
+W szczególności w czasie ciągłym
+nie gwarantujemy wtedy ścisłej stabilności
+dla dowolnego wyboru współrzędnych
+z tej grupy. Wygodnie jest zatrzymywać
+całe grupy jednakowych wartości.
+
+\section{Oszacowanie błędu obcięcia}
+\label{sec:ts26-error}
+
+Najpierw odcinamy blok, którego wartości
+osobliwe są jednakowe: \(\Sigma_2=\sigma I_{n-r}\)
+z \(\sigma>0\) i \(\sigma_r>\sigma\).
+Niech \(x=(x_1,x_2)\) będzie stanem pełnym,
+a \(\hat x\) stanem obciętym:
+\[
+ \dot{\hat x}=A_{11}\hat x+B_1u,\qquad
+ \hat y=C_1\hat x+Du.
+\]
+Oba układy zaczynają z zera i mają to samo wejście.
+Oznaczmy
+\[
+ x_-=\begin{pmatrix}x_1-\hat x\\x_2\end{pmatrix},
+ \qquad
+ x_+=\begin{pmatrix}x_1+\hat x\\x_2\end{pmatrix},
+ \qquad
+ d=A_{21}\hat x+B_2u .
+\]
+Bezpośrednie odjęcie i dodanie pierwszych
+równań stanu daje
+\begin{equation}
+ \dot x_-=Ax_-+\begin{pmatrix}0\\d\end{pmatrix},
+ \qquad
+ \dot x_+=Ax_++2Bu-\begin{pmatrix}0\\d\end{pmatrix},
+ \qquad
+ y-\hat y=Cx_-.
+ \label{eq:ts26-error-dynamics}
+\end{equation}
+
+\begin{lemat}[Błąd usunięcia jednej grupy]
+\label{lem:ts26-one-block}
+Przy powyższych założeniach
+\(\|G-G_r\|_{H^\infty}\le2\sigma\).
+\end{lemat}
+\begin{proof}
+Przyjmijmy
+\(V_-=x_-^T\Sigma x_-\),
+\(V_+=x_+^T\Sigma^{-1}x_+\).
+Z drugiego równania \eqref{eq:ts26-balanced}
+i \eqref{eq:ts26-error-dynamics}
+wynika
+\[
+ \dot V_-=-\|y-\hat y\|^2+2\sigma x_2^T d.
+\]
+Mnożąc pierwsze równanie
+\eqref{eq:ts26-balanced}
+z lewej i prawej przez \(\Sigma^{-1}\),
+otrzymujemy
+\[
+ A^T\Sigma^{-1}+\Sigma^{-1}A
+   =-\Sigma^{-1}BB^T\Sigma^{-1}.
+\]
+Dla \(b=B^T\Sigma^{-1}x_+\) zatem
+\[
+ \dot V_+=-\|b\|^2+4b^Tu-2\sigma^{-1}x_2^T d
+          \le4\|u\|^2-2\sigma^{-1}x_2^T d,
+\]
+gdyż \(-\|b\|^2+4b^Tu
+=4\|u\|^2-\|b-2u\|^2\).
+Po przemnożeniu drugiej nierówności
+przez \(\sigma^2\) i dodaniu pierwszej
+otrzymujemy
+\[
+ \frac{\mathrm d}{\mathrm dt}(V_-+\sigma^2 V_+)
+ \le -\|y-\hat y\|^2+4\sigma^2\|u\|^2 .
+\]
+Dla wejścia \(L^2\) trajektorie są
+absolutnie ciągłe na skończonych przedziałach,
+więc nierówność różniczkowa zachodzi
+niemal wszędzie i można ją całkować.
+Początkowa wartość funkcji magazynowania
+jest równa zero, a końcowa nieujemna.
+Dla \(T>0\) uzyskujemy
+\[
+ \int_{[0,T]}\|y(t)-\hat y(t)\|^2\,\mathrm d\lambda_1(t)
+ \le4\sigma^2\int_{[0,T]}\|u(t)\|^2\,\mathrm d\lambda_1(t).
+\]
+Przez monotoniczną zbieżność dla \(T\to\infty\)
+dostajemy normę indukowaną \(L^2\) błędu
+nie większą niż \(2\sigma\).
+Pełny i obcięty układ są stabilne
+(z Twierdzenia~\ref{thm:ts26-stability}),
+więc ich równoległa różnica ma stabilną
+realizację. Twierdzenie~\ref{thm:ts24-hinf-gain}
+daje tezę.
+\end{proof}
+
+\begin{twierdzenie}[Oszacowanie błędu obcięcia zrównoważonego]
+\label{thm:ts26-error-bound}
+Jeżeli \(\sigma_r>\sigma_{r+1}\), to
+\begin{equation}
+ \sigma_{r+1}
+ \le\|G-G_r\|_{H^\infty}
+ \le2\sum_{j=r+1}^{n}\sigma_j.
+ \label{eq:ts26-error-bound}
+\end{equation}
+Dokładniej górne ograniczenie można zastąpić
+dwukrotną sumą \emph{różnych} wartości osobliwych
+w usuniętym bloku.
+\end{twierdzenie}
+\begin{proof}
+Dolne oszacowanie to
+Stwierdzenie~\ref{prop:ts26-lower-bound}.
+Dla górnego rozbijamy usuwane wartości
+osobliwe na grupy równych liczb. Zaczynamy
+od najmniejszej grupy i kolejno
+usuwamy całe grupy, aż pozostanie \(r\)
+współrzędnych.
+Każdy krok ma rozdzielone wartości
+osobliwe na granicy i z
+Twierdzenia~\ref{thm:ts26-stability}
+daje stabilny minimalny układ
+z gramianami równymi pozostawionemu
+głównemu blokowi \(\Sigma\).
+W następnym kroku można zatem
+zastosować Lemat~\ref{lem:ts26-one-block}
+dla kolejnej wartości \(\sigma\).
+Ostateczny model jest dokładnie
+głównym obcięciem do \(r\) współrzędnych.
+Różnica pełnej i końcowej
+transmitancji jest teleskopową sumą
+różnic kolejnych modeli.
+Z nierówności trójkąta dla normy
+\(H^\infty\) dostajemy dwukrotną
+sumę różnych usuniętych wartości.
+Jest ona nie większa od
+\(2\sum_{j=r+1}^n\sigma_j\),
+co kończy dowód.
+\end{proof}
+
+W szczególności obcięcie zrównoważone
+zapewnia znane z góry oszacowanie
+jakości, choć nie musi być najlepszym
+przybliżeniem danego rzędu
+w normie \(H^\infty\).
+Dolne ograniczenie w
+\eqref{eq:ts26-error-bound}
+dotyczy wszystkich stabilnych modeli
+o wymiarze stanu co najwyżej \(r\).
+
+\section{Przykład redukcji z dwóch stanów do jednego}
+\label{sec:ts26-example}
+
+\begin{przyklad}[Model skalarny wejściowo--wyjściowy]
+\label{prz:ts26-example}
+Niech
+\[
+ A=\begin{pmatrix}-1&0\\0&-2\end{pmatrix},
+ \qquad B=\begin{pmatrix}1\\1\end{pmatrix},
+ \quad C=B^T,\quad D=0.
+\]
+Obie macierze sterowalności i obserwowalności
+mają rząd \(2\) (wyznaczniki o module \(1\)),
+więc realizacja jest minimalna.
+Funkcja przejścia jest sumą
+\[
+ G(s)=\frac{1}{s+1}+\frac{1}{s+2}.
+\]
+Z równań gramianów lub bezpośrednio
+z całek wykładniczych
+\[
+ P=Q=\begin{pmatrix}1/2&1/3\\1/3&1/4\end{pmatrix}.
+\]
+Wartości osobliwe Hankela są zatem
+wartościami własnymi \(P>0\),
+\[
+ \sigma_1=\frac{9+\sqrt{73}}{24}\simeq0{,}7310,
+ \qquad \sigma_2=\frac{9-\sqrt{73}}{24}\simeq0{,}0190.
+\]
+Wybierzmy jednostkowy wektor własny \(v\)
+dla większej wartości własnej \(P\).
+Rozszerzenie \(v\) do bazy ortonormalnej
+daje zrównoważone współrzędne,
+gdyż \(P=Q\). Obcięcie do jednego stanu ma
+\[
+ A_1=-a,\quad B_1=v^TB,\quad C_1=B^Tv,\qquad
+ a=v_1^2+2v_2^2,\quad b=(v_1+v_2)^2.
+\]
+Stąd \(G_1(s)=b/(s+a)\), gdzie
+\(a\simeq1{,}32444\), \(b\simeq1{,}93633\).
+Z Twierdzenia~\ref{thm:ts26-error-bound}
+otrzymujemy
+\[
+ \|G-G_1\|_{H^\infty}\le
+ 2\sigma_2=\frac{9-\sqrt{73}}{12}\simeq0{,}0380.
+\]
+W tym konkretnym przykładzie górny kres
+jest osiągany przy \(\omega=0\).
+Istotnie z pierwszego równania
+\eqref{eq:ts26-block} dla skalarnego
+obcięcia otrzymujemy \(b=2a\sigma_1\).
+Zatem
+\[
+ G(0)-G_1(0)=\tfrac32-2\sigma_1
+             =2\sigma_2.
+\]
+Łącząc to z górnym ograniczeniem,
+otrzymujemy dokładną normę błędu.
+\end{przyklad}
+
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}[x=1.65cm,y=.75cm,>=Latex,font=\small]
+ \pgfmathsetmacro{\aval}{1.324438279}
+ \pgfmathsetmacro{\bval}{1.936329178}
+ \pgfmathsetmacro{\errbound}{100*(9-sqrt(73))/12}
+ \draw[->,gray!85] (0,0)--(5.2,0) node[right] {$\omega$};
+ \draw[->,gray!85] (0,0)--(0,4.5) node[above] {$|G(i\omega)-G_1(i\omega)|$};
+ \foreach \x in {1,2,3,4,5}{\draw (\x,0)--(\x,-.09) node[below] {$\x$};}
+ \foreach \y/\lab in {1/{0{,}01},2/{0{,}02},3/{0{,}03}}{
+  \draw (0,\y)--(-.04,\y) node[left] {$\lab$};}
+ \draw[dashed,gray] (0,\errbound)--(5,\errbound);
+ \node[gray!85,right] at (3.4,\errbound) {$2\sigma_2$};
+ \draw[blue!75!black,thick,domain=0:5,samples=140,smooth]
+  plot (\x,{100*sqrt((3*\aval-2*\bval-(2-\bval)*\x*\x)^2+
+      ((2*\aval+3-3*\bval)*\x)^2)/
+      (sqrt((2-\x*\x)^2+9*\x*\x)*sqrt(\aval*\aval+\x*\x))});
+ \fill[orange!90!black] (0,\errbound) circle[radius=1.7pt];
+\end{tikzpicture}
+\caption{Moduł błędu transmitancji w
+Przykładzie~\ref{prz:ts26-example}. Górne
+oszacowanie \(2\sigma_2\) jest w tym przykładzie
+osiągane dla zerowej częstotliwości.}
+\label{fig:ts26-example}
+\end{figure}
+
+\section{Wariant dyskretny}
+\label{sec:ts26-discrete}
+
+Dla stabilnego w sensie Schura minimalnego układu
+\[
+ x_{k+1}=Ax_k+Bu_k,\qquad y_k=Cx_k+Du_k
+ \quad(k\in\mathbb N_0)
+\]
+równania gramianów przyjmują postać
+\[
+ P=APA^T+BB^T,\qquad Q=A^TQA+C^TC.
+\]
+Z Twierdzenia~\ref{thm:lin27-balancing}
+również tutaj można przejść do
+współrzędnych \(P=Q=\Sigma>0\).
+Operator Hankela definiujemy
+w przestrzeniach \(\mathcal U_{\mathrm d}=\ell^2(\mathbb N_0;\mathbb R^m)\)
+oraz \(\mathcal Y_{\mathrm d}=\ell^2(\mathbb N_0;\mathbb R^p)\)
+przy pomocy operatorów \(\mathcal R:\mathcal U_{\mathrm d}\to\mathbb R^n\)
+i \(\mathcal O:\mathbb R^n\to\mathcal Y_{\mathrm d}\)
+\[
+ \mathcal R u=\sum_{k=0}^\infty A^kBu_k,\qquad
+ (\mathcal O x)_k=CA^k x .
+\]
+Pierwszy interpretuje \(u_k\) jako wejście
+w chwili \(-k-1\), drugi jako wyjście
+swobodne w chwilach \(k\ge0\).
+Z wykładniczego zaniku potęg \(A\)
+wynika ograniczoność obu operatorów,
+przez nierówność Cauchy'ego--Schwarza.
+Obliczając sprzężenia za pomocą iloczynów
+skalarnych w odpowiednich przestrzeniach
+\(\ell^2\), dostajemy
+\(\mathcal R\mathcal R^*=P\) i
+\(\mathcal O^*\mathcal O=Q\).
+Dalszy rachunek z \(L=Q^{1/2}\mathcal R\)
+w dowodzie Twierdzenia~\ref{thm:ts26-hankel-sigma}
+nie zależy od rodzaju przestrzeni sygnałowych.
+Daje zatem identyczny wzór na wartości
+osobliwe operatora Hankela.
+
+W dowodzie oszacowania błędu potrzebujemy
+również nierówności gramianów, nie tylko
+równań. Przyjmijmy, że macierz \(A\)
+jest stabilna w sensie Schura i
+\(\Sigma=\operatorname{diag}(\sigma_1,\ldots,\sigma_n)>0\)
+spełnia
+\begin{equation}
+ A\Sigma A^T+BB^T\le\Sigma,\qquad
+ A^T\Sigma A+C^TC\le\Sigma .
+ \label{eq:ts26-discrete-inequality}
+\end{equation}
+Początkowy układ zrównoważony spełnia
+je z równością. Dla dowolnego podziału
+na bloki jak w części ciągłej, biorąc
+główny blok obu nierówności, otrzymujemy
+\[
+ \begin{aligned}
+ A_{11}\Sigma_1 A_{11}^T+B_1B_1^T
+          +A_{12}\Sigma_2 A_{12}^T &\le\Sigma_1,\\
+ A_{11}^T\Sigma_1 A_{11}+C_1^TC_1
+          +A_{21}^T\Sigma_2 A_{21} &\le\Sigma_1 .
+ \end{aligned}
+\]
+Jeżeli \(A_{11}v=\lambda v\) dla \(v\ne0\),
+druga nierówność daje
+\[
+ (1-|\lambda|^2)v^*\Sigma_1v
+     \ge \|C_1v\|^2+\|\Sigma_2^{1/2}A_{21}v\|^2\ge0.
+\]
+Zatem \(|\lambda|\le1\).
+Przy równości musiałoby być \(A_{21}v=0\),
+a wtedy \((v,0)\) byłby wektorem własnym
+całego \(A\) dla wartości własnej \(\lambda\)
+na okręgu jednostkowym, co jest niemożliwe.
+W konsekwencji każde takie obcięcie
+ma macierz stabilną w sensie Schura.
+Usuwając dodatnie półokreślone ostatnie
+składniki z obu nierówności, widzimy,
+że \(\Sigma_1\) dalej spełnia
+\eqref{eq:ts26-discrete-inequality} dla
+obciętej realizacji. Nie twierdzimy
+natomiast, że jest to jej dokładny gramian.
+
+\begin{twierdzenie}[Dyskretny błąd obcięcia zrównoważonego]
+\label{thm:ts26-discrete-bound}
+Jeżeli stabilna realizacja dyskretna
+spełnia \eqref{eq:ts26-discrete-inequality}
+dla dodatniej diagonalnej macierzy
+\(\Sigma\) o nierosnących elementach,
+to indukowana norma błędu obcięcia
+do \(r\) stanów na \(\ell^2\)
+nie przekracza
+\[
+ 2\sum_{j=r+1}^n\sigma_j .
+\]
+\end{twierdzenie}
+\begin{proof}
+Najpierw odcinamy ostatni blok
+\(\Sigma_2=\sigma I_{n-r}\).
+Dla pełnego stanu \(x=(x_1,x_2)\)
+oraz stanu zredukowanego \(\hat x\)
+definiujemy \(x_\pm\) i \(d\) tak jak
+w części ciągłej, już jako ciągi.
+Dla bieżącej chwili oznaczmy indeks
+\(k+1\) przez prim. Równania
+\eqref{eq:ts26-error-dynamics} mają teraz postać
+\[
+ x_-'=Ax_-+\begin{pmatrix}0\\d\end{pmatrix},
+ \qquad
+ x_+'=Ax_++2Bu-\begin{pmatrix}0\\d\end{pmatrix},
+ \qquad y-\hat y=Cx_- .
+\]
+Z drugiej nierówności
+\eqref{eq:ts26-discrete-inequality}
+\(\|Ax_-\|_\Sigma^2\le
+\|x_-\|_\Sigma^2-\|Cx_-\|^2\),
+gdzie \(\|v\|_\Sigma^2=v^T\Sigma v\).
+Ponieważ \(Ax_-=x_-'-\binom0d\),
+z rozwinięcia kwadratu otrzymujemy
+\[
+ \|x_-'\|_\Sigma^2-\|x_-\|_\Sigma^2
+ \le-\|y-\hat y\|^2+2\sigma (x_2')^Td-\sigma\|d\|^2 .
+\]
+Z pierwszej nierówności
+\eqref{eq:ts26-discrete-inequality}
+macierz
+\[
+ M=\begin{pmatrix}
+ \Sigma^{-1/2}A\Sigma^{1/2}&\Sigma^{-1/2}B
+ \end{pmatrix}
+\]
+spełnia \(MM^T\le I_n\). Jej norma
+operatorowa nie przekracza \(1\), więc
+\[
+ \|Ax_++2Bu\|_{\Sigma^{-1}}^2
+ \le\|x_+\|_{\Sigma^{-1}}^2+4\|u\|^2 .
+\]
+Tu \(\|v\|_{\Sigma^{-1}}^2=v^T\Sigma^{-1}v\).
+Podstawiając
+\(Ax_++2Bu=x_+'+\binom0d\),
+otrzymujemy
+\[
+ \|x_+'\|_{\Sigma^{-1}}^2-\|x_+\|_{\Sigma^{-1}}^2
+ \le4\|u\|^2-2\sigma^{-1}(x_2')^Td
+                 -\sigma^{-1}\|d\|^2 .
+\]
+Mnożymy tę nierówność przez \(\sigma^2\)
+i dodajemy poprzednią. Składniki mieszane
+skracają się, a sumę ujemnych składników
+\(-2\sigma\|d\|^2\) można pominąć.
+Dla \(V=\|x_-\|_\Sigma^2+
+\sigma^2\|x_+\|_{\Sigma^{-1}}^2\) mamy
+\[
+ V'-V\le-\|y-\hat y\|^2+4\sigma^2\|u\|^2.
+\]
+Sumując od \(k=0\) do \(N-1\),
+z zerowych początkowych stanów i \(V\ge0\)
+otrzymujemy
+\(\sum_{k=0}^{N-1}\|y_k-\hat y_k\|^2
+\le4\sigma^2\sum_{k=0}^{N-1}\|u_k\|^2\).
+Granica \(N\to\infty\) dowodzi oszacowania
+normy błędu przez \(2\sigma\).
+
+Ogólne obcięcie uzyskujemy usuwając grupy
+równych elementów diagonalnych \(\Sigma\)
+od najmniejszych, a w razie potrzeby
+część ostatniej grupy.
+Każdy krok zachowuje stabilność i nierówności
+gramianów dla odpowiedniego bloku
+\(\Sigma\), jak wykazano przed twierdzeniem.
+Nierówność trójkąta dla teleskopowej sumy
+różnic modeli daje dwukrotną sumę różnych
+usuniętych elementów, nie większą
+niż podana w twierdzeniu.
+\end{proof}
+
+\section{Podsumowanie}
+\label{sec:ts26-summary}
+
+Obcięcie zrównoważone wiąże oba gramiany
+z wartościami osobliwymi operatora Hankela.
+Zachowuje stabilność w udowodnionych warunkach
+i pozwala ograniczyć błąd energetyczny.
+Ostatni rozdział dotyczy praktyki obliczeniowej.
