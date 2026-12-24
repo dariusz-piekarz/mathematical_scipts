@@ -1,0 +1,18 @@
+<!doctype html><html lang="pl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><script src="plotly-3.3.1.min.js"></script><style>*{box-sizing:border-box}body{margin:0;padding:12px;background:white;color:#172437;font:15px system-ui}h1{font-size:1.15rem;margin:0 0 6px}p{margin:4px 0 10px;line-height:1.4}label{display:inline-flex;align-items:center;gap:6px;flex-wrap:wrap;margin:5px 12px 5px 0}input{accent-color:#2563eb;max-width:180px}#plot{width:100%;height:420px}#info{font-size:.92rem;padding:8px;background:#eff6ff;border-left:3px solid #2563eb}@media(max-width:480px){body{padding:8px}#plot{height:390px}label{margin-right:4px}input{max-width:135px}}</style></head><body><h1>Dwa rozwiązania zagadnienia brzegowego</h1><p>y″=−2eʸ, y(−1)=y(1)=C. Warunki brzegowe sprowadzają się do k/cosh(k)=e^(C/2). Suwak zmienia odległość od wartości krytycznej C₀.</p><label>C−C₀ <input id="d" type="range" min="-1.6" max="0.6" step="0.05" value="-0.6"><output id="dv"></output></label><div id="plot" role="img" aria-label="Dwa rozwiązania zagadnienia brzegowego"></div><p id="info" aria-live="polite"></p><script>
+const p=document.querySelector('#plot'),info=document.querySelector('#info'),val=id=>+document.getElementById(id).value;
+const colors=['#2563eb','#d97706','#0f766e','#7c3aed','#dc2626'];
+const lin=(a,b,n)=>Array.from({length:n+1},(_,i)=>a+(b-a)*i/n), seq=n=>Array.from({length:n+1},(_,i)=>i);
+const trace=(x,y,name,j=0,dash='solid')=>({x,y,name,mode:'lines',line:{width:3,color:colors[j],dash}});
+function draw(data,layout={}){return Promise.resolve(Plotly.react(p,data,{margin:{l:60,r:20,t:24,b:64},legend:{orientation:'h',y:-.25},font:{family:'system-ui'},...layout},{responsive:true,displaylogo:false})).then(()=>{p.dataset.ready='true'});}
+function setInfo(t){info.textContent=t}
+function updateLabels(){document.querySelectorAll('input,select').forEach(e=>{const out=document.getElementById(e.id+'v');if(out)out.textContent=e.tagName==='SELECT'?e.options[e.selectedIndex].text:e.value})}
+function bind(){document.querySelectorAll('input,select').forEach(e=>e.addEventListener('input',()=>{updateLabels();render()}));updateLabels();render()}
+
+
+function bisect(f,l,r){let fl=f(l);for(let i=0;i<70;i++){let m=(l+r)/2,fm=f(m);if(fl*fm<=0)r=m;else{l=m;fl=fm}}return(l+r)/2}
+function g(k){return k/Math.cosh(k)}
+const kc=bisect(k=>k*Math.tanh(k)-1,.1,3),C0=2*Math.log(g(kc));
+function bratu(d){const C=C0+d,level=Math.exp(C/2);let roots=[];if(Math.abs(d)<1e-10)roots=[kc];else if(d<0)roots=[bisect(k=>g(k)-level,0,kc),bisect(k=>g(k)-level,kc,20)];return{C,level,roots}}
+function render(){const d=val('d'),z=bratu(d),k=lin(0,5,300),t=lin(-1,1,240),data=[trace(k,k.map(g),'k / cosh(k)'),trace([0,5],[z.level,z.level],'e^(C/2)',1,'dash')];if(z.roots.length)data.push({x:z.roots,y:z.roots.map(g),mode:'markers',name:'Parametry',marker:{size:8,color:colors[4]}});for(let i=0;i<z.roots.length;i++){let a=z.roots[i];data.push({...trace(t,t.map(t=>2*Math.log(a)-2*Math.log(Math.cosh(a*t))),'y'+(i+1),i+2),xaxis:'x2',yaxis:'y2'})};p.style.height='540px';draw(data,{grid:{rows:2,columns:1,pattern:'independent'},xaxis:{title:'k'},yaxis:{title:'g(k)',domain:[.58,1]},xaxis2:{title:'t',range:[-1,1]},yaxis2:{title:'y(t)',domain:[0,.34]}});setInfo('C₀ = '+C0.toFixed(5)+'. Liczba rozwiązań: '+z.roots.length+'.');}
+
+bind();</script></body></html>

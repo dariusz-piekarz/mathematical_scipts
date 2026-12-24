@@ -76,6 +76,7 @@ PREFIX_DOMAINS = {
     "DG": "geometria i topologia różniczkowa",
     "FA": "analiza funkcjonalna",
     "RU": "rachunek ułamkowy",
+    "RRZ": "równania różniczkowe zwyczajne",
     "RTPC": "rozszerzona teoria pochodnej i całki",
     "FSG": "geometria różniczkowa w przestrzeniach funkcyjnych",
     "OP": "teoria operatorów",

@@ -30,7 +30,7 @@ PROJECT_TEMPLATE_KEYS = {
     'P1': 'P1', 'P2': 'P2', 'P3': 'P3', 'P4': 'P4',
     'AP': 'AP', 'AA': 'AA', 'DG': 'DG', 'FA': 'FA', 'OP': 'OP', 'DT': 'DT', 'HA': 'HA', 'ME': 'ME',
     'PDE': 'PDE', 'LA': 'LA', 'LST': 'LST', 'GT': 'GT', 'GRTOP': 'GRTOP', 'GLR': 'GLR', 'GMK': 'GMK',
-    'RTPC': 'RTPC', 'FSG': 'FSG', 'RU': 'RU', 'GMT': 'GMT',
+    'RTPC': 'RTPC', 'FSG': 'FSG', 'RU': 'RU', 'RRZ': 'RRZ', 'GMT': 'GMT',
     'DA': 'DA', 'LIE': 'LIE', 'TR': 'TR', 'TG': 'TG', 'TS': 'TS',
 }
 MAX_PROJECT_MODULES = 75

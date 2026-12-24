@@ -398,6 +398,27 @@ class RoutingTests(unittest.TestCase):
                 self.assertIn(f"{book}.tex", source)
                 self.assertNotIn(f"./.github/workflows/{workflow}", router)
                 continue
+            if group == "rrz":
+                # RRZ has its own full push/PR validation, including a real
+                # browser suite. Routing it a second time would duplicate PDF CI.
+                self.assertEqual(ids, ("ordinary_differential_equations",))
+                workflow = "ordinary-differential-equations-validation.yml"
+                source = (WORKFLOWS / workflow).read_text(encoding="utf-8")
+                for event in ("push", "pull_request"):
+                    block = re.search(r"^  " + event + r":\n((?:    [^\n]*\n)+)", source, re.M)
+                    self.assertIsNotNone(block, event)
+                    self.assertIn("biblioteka-matematyczna-iteracja-6", block[1])
+                    for path in ("books/pl/ordinary_differential_equations.tex",
+                                 "chapters/pl/ordinary_differential_equations/**",
+                                 "catalog/ordinary_differential_equations_manifest.json",
+                                 "application/frontend/plots/rrz_*.html",
+                                 "application/tests/test_rrz_interactive_figures_browser.py"):
+                        self.assertIn(f"      - '{path}'", block[1], (event, path))
+                self.assertIn("latexmk -pdf", source)
+                self.assertIn("ordinary_differential_equations.tex", source)
+                self.assertIn("test_rrz_interactive_figures_browser.py", source)
+                self.assertNotIn(f"./.github/workflows/{workflow}", router)
+                continue
             if group == "az1":
                 # AZ I retains its dedicated full validation on ordinary and
                 # structural changes; a reusable router call would duplicate it.

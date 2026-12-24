@@ -31,6 +31,7 @@ class PortablePreambleSyncTests(unittest.TestCase):
             "AM2": "mathematical_analysis_ii",
             "AZ1": "complex_analysis_i",
             "RU": "fractional_calculus",
+            "RRZ": "ordinary_differential_equations",
             "RTPC": "extended_differentiation_integration",
             "FSG": "function_space_geometry",
             "GT": "general_topology",

@@ -537,6 +537,17 @@ const ATLAS_CHAPTER_PLOT_ANCHORS=Object.freeze({
   'P1-14':'ch:martyngaly'
 });
 const ATLAS_CHAPTER_PLOT_TITLES=Object.freeze({
+  "rrz_14_resonance.html":"Rezonans wymuszonego oscylatora",
+  "rrz_17_floquet.html":"Rozkład Floqueta układu skalarnego",
+  "rrz_18_green.html":"Funkcja Greena dla zagadnienia Dirichleta",
+  "rrz_19_sturm_modes.html":"Funkcje własne zagadnienia Sturma–Liouville'a",
+  "rrz_20_bratu.html":"Dwa rozwiązania zagadnienia brzegowego",
+  "rrz_22_imaginary_spectrum.html":"Ta sama linearyzacja, trzy portrety fazowe",
+  "rrz_23_damped_pendulum.html":"Wahadło z tłumieniem i funkcja Lapunowa",
+  "rrz_25_center_manifold.html":"Rozmaitość centralna i szybkie zanikanie odchylenia",
+  "rrz_29_pendulum_separatrix.html":"Wahadło zachowawcze — poziomy energii",
+  "rrz_31_adaptive_step.html":"Adaptacja kroku — estymator błędu",
+  "rrz_32_multistep_modes.html":"Tłumienie dodatkowego modu metody wielokrokowej",
   "ru_01_rl_kernel.html":"Jądro całki Riemanna–Liouville'a",
   "ru_02_rl_caputo.html":"Pochodne Riemanna–Liouville'a i Caputo",
   "ru_03_gl_weights.html":"Wagi różnic Grünwalda–Letnikova",
@@ -961,6 +972,17 @@ function atlasPlotModuleId(moduleId){
     .replace(/^AF-(06|07|09|12|13|26)$/, 'FA-$1');
 }
 const ATLAS_LOCAL_PLOT_ANCHORS=Object.freeze({
+  "RRZ-14":{"rrz_14_resonance.html":"rrz:ex:resonant-oscillator"},
+  "RRZ-17":{"rrz_17_floquet.html":{"environmentLine":"\\begin{przyklad}[Skalarny układ z częścią okresową]"}},
+  "RRZ-18":{"rrz_18_green.html":"rrz:ex:green-dirichlet"},
+  "RRZ-19":{"rrz_19_sturm_modes.html":"rrz:ex:sturm-standard-bcs"},
+  "RRZ-20":{"rrz_20_bratu.html":{"environmentLine":"\\begin{przyklad}[Dwa rozwiązania z metodą strzelania]"}},
+  "RRZ-22":{"rrz_22_imaginary_spectrum.html":{"environmentLine":"\\begin{przyklad}[Czysto urojone widmo i trzy portrety]"}},
+  "RRZ-23":{"rrz_23_damped_pendulum.html":"rrz:thm:damped-pendulum"},
+  "RRZ-25":{"rrz_25_center_manifold.html":{"environmentLine":"\\begin{przyklad}[Dokładna rozmaitość centralna]"}},
+  "RRZ-29":{"rrz_29_pendulum_separatrix.html":{"environmentLine":"\\begin{przyklad}[Wahadło zachowawcze i separatrysa]"}},
+  "RRZ-31":{"rrz_31_adaptive_step.html":{"environmentLine":"\\begin{przyklad}[Odrzucenie i ponowne wykonanie kroku]"}},
+  "RRZ-32":{"rrz_32_multistep_modes.html":{"environmentLine":"\\begin{przyklad}[Tłumienie dodatkowego modu]"}},
   "RU-01":{"ru_01_rl_kernel.html":"rtpc:def:fractional-left"},
   "RU-02":{"ru_02_rl_caputo.html":"rtpc:ex:rl-caputo-affine"},
   "RU-03":{"ru_03_gl_weights.html":"rtpc:lem:gl-weights"},
