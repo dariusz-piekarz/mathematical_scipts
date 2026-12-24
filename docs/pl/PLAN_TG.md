@@ -1,0 +1,15 @@
+# Teoria Galois — uzupełnienia i rewizja (24 XII 2026)
+
+Zakres dotychczasowy: 16 rozdziałów. Pełne podstawy skończonych rozszerzeń, zanurzeń, grup Galois i odpowiedniości Artina, śladu i normy, rozwiązywalności przez pierwiastniki, cyklicznej teorii Kummera, Artina–Schreiera, ciał cyklotomicznych i skończonych, konstrukcji klasycznych, wyróżnika, wypadkowej, rezolwenty stopnia czwartego, redukcji modulo p i wielomianu ogólnego. Nie powtarzamy tych teorii. Przegląd dotyczy istotnych luk, nie nowych niszowych specjalizacji.
+
+## Uzupełnienia
+- TG-17 — Złożenie ciał, przecięcie ciał, liniowa rozłączność i zmiana ciała bazowego. Tensorowy opis złożenia i stopni; ograniczenie automorfizmów, wzory dla skończonego rozszerzenia Galois; grupa złożenia dwóch rozszerzeń Galois, produkt z warunkiem zgodności na przecięciu. Przykład stopni 2 i 3, przykład wspólnego podrozszerzenia; ostrożnie z samym trywialnym przecięciem bez hipotezy Galois. Odwołać się do LA i AP w zakresie tensoru, do TG-01–03 dla stopni.
+- TG-18 — Rozdzielczość i nierozdzielczość w charakterystyce dodatniej. Ciała doskonałe, potęgi Frobeniusa, stopień rozdzielczy i nierozdzielczy, rozdzielcza część rozszerzenia algebraicznego, czysto nierozdzielcza pozostała wieża; własności rozdzielczości w wieżach. Bez powtarzania kryterium pochodnej TG-01.
+- TG-19 — Nieskończone rozszerzenia Galois i topologia Krulla. Granice odwrotne skończonych grup, zwartość i proskończona struktura z GRTOP-06, pełna odpowiedniość zamkniętych podgrup i pośrednich ciał, normalność/ilorazy i podgrupy otwarte/stopień skończony. Konkretna grupa Galois domknięcia algebraicznego ciała skończonego, przykład podgrupy gęstej.
+- TG-20 — Ogólna skończona abelowa teoria Kummera. Skończone podgrupy K*/K*^n, dualność za pomocą pierwiastków z jedynki, parowanie i identyfikacja grup, jawne stopnie i przykład dwukwadratowy oraz przykład złożonego wykładnika. Bazować na TG-07, nie dublować cyklicznych rozszerzeń.
+- TG-21 — Zstępowanie Galois dla przestrzeni wektorowych i macierzowa postać 90. twierdzenia Hilberta; rozróżnić od teorii snopów i stosów w KAT-38. Ujęcie elementarne: działania półliniowe, baza niezmiennicza, kokocykl, przykład form rzeczywistych i odpowiednia konwencja macierzowa.
+- Uzupełnienia istniejących TG-12 i TG-14: tylko o ile źródło ich nie zawiera, pełne konstrukcje wzorów Cardana i Ferrariego (z hipotezami, wyborem gałęzi, wyjątkami oraz obliczonym przykładem). Korekta terminologii identyczność w TG-10.
+
+Odbiór każdego nowego bloku: dwie niezależne recenzje matematyczne, dodatkowa sceptyczna w razie potrzeby, dwa DG-01 i E3/R3/S3, rewalidacja delty; zachować dokładne odsyłacze i stabilne ID istniejących rozdziałów. Po uzupełnieniach globalne audyty spójności, notacji i języka (nie powtarzać niezmienionych audytów), manifest, PDF, Reader i ITER6. Nie rozwijać tu teorii ciał klasowych, ramifikacji w rozszerzeniach lokalnych, pełnej teorii odwrotnej Galois, teorii Artina–Schreiera–Witta ani kohomologii ciągłej — to osobne wykłady.
+
+TG-17 — zakończony odbiór matematyczny i standardy, zaktualizowany skrypt 94 strony. TG-18 w audycie.
