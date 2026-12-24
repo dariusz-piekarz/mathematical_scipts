@@ -27,3 +27,12 @@ Zakres: 5 sekcji, 3 definicje, 8 stwierdzeń, 2 wnioski, 10 dowodów, 1 przykła
 - Reader 55 dokumentów, 1303 etykiety, 1072/1072 odsyłaczy rozwiązanych; zero duplikatów, błędów i ostrzeżeń. Strict: 55/55 źródeł i zgodny katalog, zero błędów blokujących. Znany forward-reference GW16→GW55 (cel istnieje) jest zamierzonym odsyłaczem prospektywnym; wyłącznie ta zmiana w GW16 wymaga rewalidacji.
 - CI i formalne rejestry: odbiór po dedykowanym workflow i wszystkich bramkach zakresowych. 
 - Skład pełnego GW po zmianie, dwa końcowe przebiegi bez ostrzeżeń i błędów; 623 strony, 4253450 B. Kontrola obrazu wszystkich stron fizycznych 410–426 (GW16, GW55 i początek GW17): poprawne wzory, polskie znaki, odsyłacz GW16→GW55 i rysunek dualny. Bez nowych tekstowych usterek składu.
+
+## Odbiór formalny
+Źródłowy commit ITER6 0102b2d12251e5a4c90a60ca0511169e53b90416; blob GW55 ac70295f3b11445a2e56ab18a4747f829b0a5ce2; delta GW16 ec2514e8ba8ae464058cee9d8070df827b1bfcd3. Zdalny odczyt 12 zmienionych ścieżek potwierdził zgodność.
+- GW55 dedykowane CI [51676103541] — 159739930411: modele, strict PASS.
+- GW16 delta CI [51676103535] — 159739930249: dedykowane modele, poprzednie testy Hodge'a, strict PASS. Matematycznych audytów nie powtarzano dla jednowierszowego odsyłacza.
+- Canonical [51676102906] — 159739928881 PASS, indeks i bramka nowych odsyłaczy; notation 51676103076 PASS, Polish 51676102796 PASS, scope contract 51676102814 PASS.
+- Routery 1/3 51676103175, 2/3 51676103198, 3/3 51676103173 PASS. Graph-global structural 159740559900 oraz pełny PDF i samodzielny renderer wszystkich figur 159740559923 PASS; graph-algorithms 159740569696 PDF i 159740569701 finite models PASS. Weryfikacja odpowiada dokładnemu checkoutowi źródłowemu.
+- Niezależne, wcześniej istniejące błędy: stale linear_algebra_manifest.json (job 159739929846), abstract_algebra_manifest.json (159739928885), algebraic_geometry_manifest.json (159739928374). TS manifest PASS. Nie są zmianami GW55. Globalny test aplikacji 51676102999 jest nadal w toku w chwili tego odbioru zakresowego; nie deklarujemy pełnego globalnego odbioru aplikacji.
+- Status: GW55 accepted/verified/E3 w zakresie rozdziału; delta GW16 ponownie zweryfikowana; O nieoceniane.
