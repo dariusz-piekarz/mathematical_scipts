@@ -422,6 +422,16 @@ def route(before,after,changed,*,rtpc_validation_unchanged=False,alias_delta=Non
         elif p in HAAR_READER_TESTS:
             reference_test_books |= all_books & HAAR_READER_TESTS[p]
             reasons[p]='registered_haar_reader_regression'
+        elif p in {'.github/workflows/graph-and-knot-gw44.yml',
+                   'application/frontend/plots/gw_44_avl_rotations.html'} and 'graph_and_knot_theory' in all_books:
+            # GW44's exact standalone model/browser inputs. No TeX dependency.
+            reference_test_books.add('graph_and_knot_theory')
+            reasons[p]='registered_gw44_reader_and_model_input'
+        elif p=='application/frontend/preview.js':
+            # Shared Reader display/illustration anchors: reference checks,
+            # never infer a shared TeX dependency from this JavaScript file.
+            full=True
+            reasons[p]='shared_reader_preview_implementation'
         elif p=='application/backend/api.py':
             # API display/Reader changes require the common reference surface, not PDF compilation.
             full=True

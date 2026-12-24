@@ -108,3 +108,23 @@ sprawdzona po powtórnym składzie.
 Końcowy skład po ilustracji B+: 447 stron, 3211684 bajty,
 zero ostrzeżeń i przepełnień; rysunek sprawdzony na fizycznej
 stronie 57. Odbiór zdalny CI w toku.
+
+Odbiór zdalny źródła fa9172ad897b6229f0018809662faf9c168799d8:
+dedykowane GW44 51624224605 PASS (browser 159567354524,
+models 159567354868); GW02 trees 51624224566 PASS,
+canonical 51624224703 PASS; notacja 51624224595 PASS,
+język 51624224610 PASS. Pełny workflow historyczny GW
+51624224576 nie wykonał zadań PDF/structural: wspólny router
+zablokował się na trzech niezaklasyfikowanych wejściach
+(.github/workflows/graph-and-knot-gw44.yml,
+application/frontend/plots/gw_44_avl_rotations.html,
+application/frontend/preview.js). Nie jest to błąd matematyczny
+ani błąd lokalnego składu. Ustalono wąskie właścicielstwo
+dedykowanego workflow i ilustracji GW44 oraz współdzielony
+charakter JavaScript Reader (kontrole odsyłaczy, nie TeX).
+Regresja test_graph_and_knot_scope.py: dokładne ścieżki GW44,
+wspólny Reader bez obcej kompilacji, modyfikacja źródła
+kompiluje wyłącznie GW, nieznane wejście nadal blokowane — PASS.
+Inne manifesty AL/AA/ALG są nieaktualne na niezwiązanych
+źródłach; nie zmieniamy ich podczas GW. Odbiór globalny
+całego poszerzonego GW pozostaje na końcu planu.
