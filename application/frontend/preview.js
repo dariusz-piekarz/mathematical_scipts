@@ -537,6 +537,14 @@ const ATLAS_CHAPTER_PLOT_ANCHORS=Object.freeze({
   'P1-14':'ch:martyngaly'
 });
 const ATLAS_CHAPTER_PLOT_TITLES=Object.freeze({
+  "ru_01_rl_kernel.html":"Jądro całki Riemanna–Liouville'a",
+  "ru_02_rl_caputo.html":"Pochodne Riemanna–Liouville'a i Caputo",
+  "ru_03_gl_weights.html":"Wagi różnic Grünwalda–Letnikova",
+  "ru_04_fractional_laplacian.html":"Ułamkowy laplasjan funkcji Gaussa",
+  "ru_05_fractional_oscillator.html":"Oscylator ułamkowy",
+  "ru_07_mittag_leffler.html":"Funkcja Mittag-Lefflera",
+  "ru_11_subdiffusion.html":"Dyfuzja anomalna i klasyczna",
+  "ru_12_gl_convergence.html":"Zbieżność aproksymacji Grünwalda–Letnikova",
   "rrz_02_logistic.html":"Równanie logistyczne",
   "rrz_28_hopf.html":"Bifurkacja Hopfa — postać normalna",
   "rrz_33_stiff.html":"Sztywny mod — trzy schematy",
@@ -953,6 +961,14 @@ function atlasPlotModuleId(moduleId){
     .replace(/^AF-(06|07|09|12|13|26)$/, 'FA-$1');
 }
 const ATLAS_LOCAL_PLOT_ANCHORS=Object.freeze({
+  "RU-01":{"ru_01_rl_kernel.html":"rtpc:def:fractional-left"},
+  "RU-02":{"ru_02_rl_caputo.html":"rtpc:ex:rl-caputo-affine"},
+  "RU-03":{"ru_03_gl_weights.html":"rtpc:lem:gl-weights"},
+  "RU-04":{"ru_04_fractional_laplacian.html":"rtpc:ex:fractional-laplacian-gaussian"},
+  "RU-05":{"ru_05_fractional_oscillator.html":"rtpc:thm:mittag-linear-caputo"},
+  "RU-07":{"ru_07_mittag_leffler.html":"rtpc:thm:mittag-asymptotic"},
+  "RU-11":{"ru_11_subdiffusion.html":"rtpc:thm:time-subordination"},
+  "RU-12":{"ru_12_gl_convergence.html":"rtpc:thm:CQ-convergence"},
   "RRZ-02":{"rrz_02_logistic.html":"rrz:ex:logistic"},
   "RRZ-28":{"rrz_28_hopf.html":"rrz:thm:hopf"},
   "RRZ-33":{"rrz_33_stiff.html":{"environmentLine":"\\begin{przyklad}[Oscylacje w sztywnym równaniu]"},"rrz_33_oscillator.html":{"environmentLine":"\\begin{przyklad}[Oscylator harmoniczny]"}},
