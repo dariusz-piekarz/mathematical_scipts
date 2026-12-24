@@ -23,3 +23,6 @@ Dziedziny n,d,δ,λ,Φ, typy macierzy i wektorów, nieujemność i symetria, bra
 Nowy model Jacobi z wektorami własnymi, kontrolą reszt równań własnych i niezależnym kolorowaniem: 1039 spójnych z 1588 grafów, PF, symetria dwudzielna, nieperiodyczność zwykłego spaceru, TV i gwarancja progów; 29204 pary podzbiorów grafów dwudzielnych regularnych. PASS. Historyczne: 33866 grafów, 193 regularne, 21 widm, 15184 porównań mieszania, 752 grafów nieregularnych i 18600 kroków, 43 grafy/10000 funkcji/3152 rozkłady, 5 przykładów z małą średnicą; PASS.
 
 Reader 48 źródeł, 1061 etykiet, 857/857 odsyłaczy, strict i context_scan PASS. Lokalny skład 529 stron, 3703619 B, zero ostrzeżeń/overfull/underfull, wizualnie fizyczne 215–228 w tym spektralny rysunek 226. Odbiór zdalny do odnotowania.
+
+## Odbiór techniczny na ITER6
+Źródło 08dbee762ea485b9e8bc2c0fd1bb73268c84ed39, blob ba6143beae294ece37ca96fe97863032db431645. Dedicated 51647835595 job 159646103349, wszystkie trzy kroki (nowe/stare modele, strict) wykonane PASS. Canonical 51647835593, language 51647835633, notation 51647835640, scope 51647835544, routery 51647835719/51647835699 PASS.
