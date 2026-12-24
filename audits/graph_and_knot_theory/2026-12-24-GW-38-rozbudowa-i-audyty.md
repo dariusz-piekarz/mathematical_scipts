@@ -204,3 +204,9 @@ Lokalny skład tylko GW: dwa przebiegi,
 487 str., 3444947 bajtów, zero ostrzeżeń
 i przepełnień. Odbiór wizualny 132–144;
 zachowane rysunki, czytelne wzory. 
+
+## Odbiór techniczny na ITER6
+
+Źródło: commit `ad0c6e6e6a600fc7911e50f1936ebe158fb38356`, blob `3c52aad25c6141a4e4efba72acb687d79832c467`.
+Dedykowany CI 51636264352: models 159607613605 i browser 159607613963 PASS; wszystkie wymienione kroki faktycznie wykonane. Canonical 51636264419, notacja 51636264530, język 51636264383, scope contract 51636264469 oraz routery 51636264759 i 51636264754 PASS. Routery nie uruchamiały innych książek.
+Kontrolny kumulatywny PDF po dziesięciu opracowanych rozdziałach: 487 stron, lokalny skład bez ostrzeżeń; wersja 2 przekazana użytkownikowi. SHA256: 6231c2d46d68cf086678f1a7c82fbe03bc70e4cfe44ae81b52f70c3f0a96228e. Odbiór produkcyjny całego rozszerzenia odrębnie.
