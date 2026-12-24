@@ -24,3 +24,6 @@ E3: siedem przykładów — cyrkulacja s→t→s (wartość 1 mimo przepływu 2 
 Niezależna enumeracja przepływów całkowitych w sieciach z granicami dolnymi: 6600 przypadków, 1723 wykonalne, 4877 niewykonalne; porównanie dwóch algorytmów maxflow i pełnego warunku przekrojowego. 5438 par dopuszczalnych przepływów o tym samym bilansie: różnica resztowa, zachowanie pojemności, bilans zero, dokładna rekonstrukcja. PASS. Historia: 1467 małych sieci, 1050 losowych (w tym przeciwne/równoległe łuki), 680 wymiernych, 7 harmonogramów 2N, 661 rozkładów i inwarianty EK/Dinic PASS.
 
 Reader 46 źródeł, 979 etykiet, 796/796 odsyłaczy, zero błędów; strict i context_scan PASS. Lokalny skład 500 stron, 3526184 B, zero ostrzeżeń/overfull/underfull; obejrzano fizyczne strony 162–172 (nowy rysunek 171). Dedykowany odbiór zdalny następuje po commicie. Globalny PDF końcowy odrębnie.
+
+## Odbiór techniczny na ITER6
+Źródło b3f2f26c7268426ece4a6e0d6e665a89e6a2c473, blob bd9779335689ebea557ac2f6054963c526df330d. Dedicated CI 51640308212 models 159621066292: wszystkie trzy kroki (nowe modele, stare modele, strict) wykonane, PASS. Canonical 51640308037, notation 51640308048, language 51640308056, scope contract 51640308017, scoped routers 51640308340/51640308604 PASS.
