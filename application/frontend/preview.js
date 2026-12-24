@@ -537,6 +537,11 @@ const ATLAS_CHAPTER_PLOT_ANCHORS=Object.freeze({
   'P1-14':'ch:martyngaly'
 });
 const ATLAS_CHAPTER_PLOT_TITLES=Object.freeze({
+  "rrz_02_logistic.html":"Równanie logistyczne",
+  "rrz_28_hopf.html":"Bifurkacja Hopfa — postać normalna",
+  "rrz_33_stiff.html":"Sztywny mod — trzy schematy",
+  "rrz_33_oscillator.html":"Oscylator i metody symplektyczne",
+  "rrz_34_bvp.html":"Różnice skończone — dokładny błąd",
   "gw_38_floyd_warshall.html":"Algorytm Floyda–Warshalla",
   "gw_12_tutte.html":"Wielomian Tutte’a — usuwanie i kontrakcja",
   "gw_15_morse_collapse.html":"Dyskretna teoria Morse’a — elementarne kolapsy",
@@ -948,6 +953,10 @@ function atlasPlotModuleId(moduleId){
     .replace(/^AF-(06|07|09|12|13|26)$/, 'FA-$1');
 }
 const ATLAS_LOCAL_PLOT_ANCHORS=Object.freeze({
+  "RRZ-02":{"rrz_02_logistic.html":"rrz:ex:logistic"},
+  "RRZ-28":{"rrz_28_hopf.html":"rrz:thm:hopf"},
+  "RRZ-33":{"rrz_33_stiff.html":{"environmentLine":"\\begin{przyklad}[Oscylacje w sztywnym równaniu]"},"rrz_33_oscillator.html":{"environmentLine":"\\begin{przyklad}[Oscylator harmoniczny]"}},
+  "RRZ-34":{"rrz_34_bvp.html":"rrz:thm:fd-error"},
   "GLR-06":{"aa_26_cover.html":"glr:ex:nakrycie-su2","at_circle_cover_helix.html":"glr:ex:nakrycie-okregu"},
   "GLR-09":{"lie_01_weyl_reflections_archive.html":"glr:ex:weyl-u"},
   "TR-17":{"lie_sl2_weights.html":"tr:prz:weyl-su2"},

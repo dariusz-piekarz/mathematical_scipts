@@ -3,7 +3,7 @@
 
 W równaniu schematu metod Eulera występuje jedna
 wartość pola wektorowego na krok (w metodzie niejawnej
-jej znalezienie może wymagać wielu ewaluacji). Metody Rungego--Kutty łączą wartości
+jej znalezienie może wymagać wielokrotnego obliczania wartości pola). Metody Rungego--Kutty łączą wartości
 pola w kilku punktach pośrednich, uzyskując większy
 rząd bez obliczania wysokich pochodnych rozwiązania.
 Rozpatrzymy jawne metody, kryterium drugiego rzędu,
@@ -77,7 +77,7 @@ ograniczony przez $C_1h^{p+1}$, to
 \end{twierdzenie}
 \begin{proof}
 Dla dwóch danych $Y,Z$ oznaczmy różnice etapów
-przez $\Delta_i=k_i(Y)-k_i(Z)$. Z Lipschitzowskości
+przez $\Delta_i=k_i(Y)-k_i(Z)$. Z lipschitzowskości
 \[
  \|\Delta_i\|\le L\|Y-Z\|+
         Lh\sum_{j<i}|a_{ij}|\|\Delta_j\|.
@@ -97,7 +97,7 @@ Lemat \ref{rrz:lem:discrete-gronwall} z
 $a_0=C_0$, $b_0=C_1h^p$ i $u_j=\|e_j\|$ daje oszacowanie globalne.
 \end{proof}
 
-W założeniach lokalnych ograniczamy ten argument do
+W założeniach lokalnych przedłużamy $f$ na otwarty przedział czasowy przez stałe wartości $f(a,y)$ i $f(b,y)$ poza końcami, jak przy metodach Eulera; nie zmienia to potrzebnych oszacowań ciągłości i lokalnego warunku Lipschitza względem stanu (gładkość w czasie jest odrębnym założeniem). Ograniczamy ten argument do
 zwartej rury o promieniu $2r$ wokół wykresu rozwiązania
 (por. lemat \ref{rrz:lem:solution-tube}), na której pole
 jest ograniczone przez $M$ i ma jednostajną stałą Lipschitza.
@@ -110,7 +110,7 @@ pierwszego wyjścia stanu z mniejszej rury. Przy $e_0\to0$
 i jednostajnym defekcie rzędu $p+1$ górne ograniczenie
 błędu jest mniejsze od $r/2$ dla małego $h$, co wyklucza
 takie wyjście. W dalszych dowodach
-dla zwięzłości stosujemy globalną Lipschitzowskość
+dla zwięzłości stosujemy globalną lipschitzowskość
 i jednostajne oszacowania pochodnych na potrzebnym
 zbiorze stanów.
 
@@ -138,7 +138,7 @@ ograniczenia stosunku sąsiednich kroków dla
 tych metod jednokrokowych.
 \end{proof}
 
-\section{Metody rzędu dwa}
+\section{Metody drugiego rzędu}
 
 Dla układu autonomicznego $y'=f(y)$
 piszemy $Df(Y)$ na rzeczywistą pochodną pola
@@ -170,7 +170,7 @@ otrzymujemy
  k_i=f(Y)+h\left(\sum_{j<i}a_{ij}\right)Df(Y)f(Y)+O(h^2)
       =f(Y)+hc_i Df(Y)f(Y)+O(h^2).
 \]
-Jednostajność reszt wynika z Taylora na zwartej rurze,
+Jednostajność reszt wynika z oszacowania reszty we wzorze Taylora na zwartej rurze,
 na której leżą etapy i odcinki między danymi. Wynik kroku to
 \[
  \mathcal R_h(Y)=Y+h\left(\sum_i b_i\right)f(Y)
@@ -413,18 +413,12 @@ trzeba kontrolować akumulację błędów i ograniczenia stabilności.
 
 \begin{przyklad}[Odrzucenie i ponowne wykonanie kroku]
 Dla $y'=y$, $Y=1$, jawna metoda Eulera z krokiem
-$h=0{,}2$ daje $Y_h=1{,}2$, a dwa półkroki
-$Y_{h/2,h/2}=1{,}1^2=1{,}21$.
-Estymator defektu dwóch półkroków ma moduł
-$|1{,}21-1{,}2|/(2^1-1)=0{,}01$.
+$h=0{,}2$ daje $Y_h=1{,}2$, a dwa półkroki $Y_{h/2,h/2}=1{,}1^2=1{,}21$. Estymator defektu dwóch półkroków to $|1{,}21-1{,}2|/(2^1-1)=0{,}01$.
 Dla $\mathrm{tol}=0{,}002$ i $\sigma=0{,}9$ odrzucamy
 krok i proponujemy
 $h_{\mathrm{new}}=0{,}2\cdot0{,}9\sqrt{0{,}002/0{,}01}
 \approx0{,}08050$. Dla tej wielkości kroku estymator wynosi
 $h_{\mathrm{new}}^2/4=0{,}00162<\mathrm{tol}$,
 więc akceptujemy stan po dwóch półkrokach.
-Dokładna różnica $e^{h_{\mathrm{new}}}-(1+h_{\mathrm{new}}/2)^2$
-wynosi około $0{,}00171$. W tym przykładzie
-oszacowanie daje użyteczną kontrolę lokalną,
-ale nie jest identyczne z rzeczywistym błędem.
+Rzeczywisty defekt tego kroku wynosi $e^{h_{\mathrm{new}}}-(1+h_{\mathrm{new}}/2)^2\approx0{,}00171$, nie dokładnie tyle co estymata.
 \end{przyklad}
