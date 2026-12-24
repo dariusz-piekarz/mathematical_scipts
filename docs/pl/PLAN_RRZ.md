@@ -40,7 +40,7 @@ Decyzja Dariusza: osobny, porządny wykład, bez dublowania rozwiniętej teorii 
 | RRZ-26 | Układy płaskie, indeks, twierdzenie Poincarégo–Bendixsona, kryterium Bendixsona–Dulaca | odbiór matematyczny i standardy zakończone |
 | RRZ-27 | Orbity okresowe, odwzorowanie Poincarégo, stabilność cykli | odbiór matematyczny i standardy zakończone |
 | RRZ-28 | Bifurkacje siodło–węzeł, transkrytyczna, widłowa i Hopfa | odbiór matematyczny i standardy zakończone |
-| RRZ-29 | Układy zachowawcze i rozpraszające, równania Lagrange’a i Hamiltona, całki pierwsze, separatrysy | plan |
+| RRZ-29 | Układy zachowawcze i rozpraszające, równania Lagrange’a i Hamiltona, całki pierwsze, separatrysy | odbiór matematyczny i standardy zakończone |
 | RRZ-30 | Jawna i niejawna metoda Eulera: zgodność, stabilność, zbieżność, błąd globalny | plan |
 | RRZ-31 | Metody Rungego–Kutty, rząd, estymacja błędu i adaptacja kroku | plan |
 | RRZ-32 | Metody Adamsa i BDF, warunki Dahlquista | plan |
