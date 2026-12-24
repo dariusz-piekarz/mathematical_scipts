@@ -90,3 +90,18 @@ pozostają w odpowiednich późniejszych rozdziałach.
   przeglądarka, desktop i mobilnie; oczekujemy na CI
   po zapisaniu źródeł. Nie oznaczamy testu przeglądarkowego
   jako PASS przed jego faktycznym uruchomieniem.
+
+## Odbiór po zapisie na ITER6
+
+Commit źródłowy 240e4c641964beba559e6b661f11270c11002c7e,
+blob 19d8c901f7bec5a65ab02d202f5a669dba432836.
+Dedykowany workflow 51620001235: models 159553218387
+i browser 159553218921 PASS, wykonano wszystkie trzy
+testy modeli i Playwright na desktopie/mobilnie.
+Bramka kanoniczna 51620001269 PASS, notacji 51620001222
+PASS, język 51620001196 PASS. Końcowy lokalny przebieg
+431 stron, bez ostrzeżeń LaTeX, underfull i overfull.
+Zakresowo zweryfikowane źródło GW-01, ilustracja i odsyłacze;
+produkcyjny PDF całego poszerzonego skryptu będzie wykonany
+po realizacji planu. Nie przypisujemy wcześniejszego bazowego
+PDF 426 stron do nowego bloba.
