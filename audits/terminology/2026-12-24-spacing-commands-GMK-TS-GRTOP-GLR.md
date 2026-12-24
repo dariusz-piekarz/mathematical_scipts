@@ -51,3 +51,16 @@ Wszystkie siedem ponownie obejrzano graficznie.
 SHA256 skorygowanego lokalnego PDF:
 `a3b216b4c54ac96b9bfd7513106cb043dc24aa8c459e53935c1a9e931f5972c6`.
 GMK, GRTOP i GLR bez potrzeby zmian lub ponownego składu.
+
+## Odbiór hostowany i rejestry
+
+Commit delty: `28e94cd337f363279b312357784c0a69cc2d5e3e`, 9/9 odczytanych blobów.
+Dedykowany Control theory book 51608117623 PASS,
+artefakt TS-PDF 17778000041; oddzielny job TS manifest
+159513274298 PASS (zastany AL pozostaje poza zakresem).
+Canonical 51608117814 PASS, scope router 51608117929 PASS,
+notacja 51608117646 PASS, język 51608117617 PASS.
+Zaktualizowano wyłącznie rekordy siedmiu zmienionych
+rozdziałów TS w czterech rejestrach, zachowując wyniki
+wcześniejszych audytów matematycznych; rewalidacja
+tylko delty zapisu. Pozostałe źródła i rejestry bez zmian.
