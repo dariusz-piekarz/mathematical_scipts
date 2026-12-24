@@ -1,0 +1,832 @@
+\chapter{Problemy trudne obliczeniowo i algorytmy przybliżone na grafach}
+\label{ch:gw-hard-approx}
+
+Algorytmy z poprzednich rozdziałów rozwiązują wiele
+zagadnień grafowych w czasie wielomianowym. Nie każdy
+problem o podobnie krótkim sformułowaniu ma jednak
+znany algorytm wielomianowy. Rozróżnimy problemy
+decyzyjne, optymalizacyjne i przybliżone, a następnie
+wykażemy trudność kilku klasycznych zagadnień na grafach.
+
+\section{Klasy złożoności i redukcje}
+\label{sec:gw-complexity}
+
+W tej części wszystkie dane wejściowe mają skończony
+zapis binarny. Grafy zapisujemy jawnie, np. przez
+macierze sąsiedztwa lub listę wierzchołków i listy krawędzi,
+a wagi, jeśli występują w zagadnieniach złożoności,
+są liczbami całkowitymi lub wymiernymi zapisanymi binarnie.
+Czas mierzymy względem długości całego zapisu wejścia,
+nie względem liczbowej wartości zapisanych wag.
+
+\begin{definicja}[Problemy decyzyjne, P i NP]
+\label{def:gw-complexity}
+Problem decyzyjny identyfikujemy z językiem
+$L\subseteq\{0,1\}^*$ prawidłowych odpowiedzi TAK.
+Klasa $\mathbf P$ obejmuje języki rozpoznawane przez
+deterministyczne algorytmy w czasie wielomianowym
+w długości wejścia. Klasa $\mathbf{NP}$ obejmuje języki,
+dla których istnieją wielomian $p$ oraz deterministyczny
+weryfikator działający w czasie wielomianowym w długości $(x,y)$ i spełniający
+\[
+x\in L\quad\Longleftrightarrow\quad
+\exists y\in\{0,1\}^*\ 
+\bigl(|y|\leq p(|x|)\ \land\ V(x,y)=1\bigr).
+\]
+Słowo $y$ nazywamy certyfikatem odpowiedzi TAK.
+\end{definicja}
+
+Certyfikat nie musi być łatwy do znalezienia.
+Przykładowo cykl Hamiltona można zweryfikować przez
+sprawdzenie listy wierzchołków i kolejnych krawędzi
+w czasie wielomianowym, co nie daje jeszcze sposobu
+wielomianowego wyszukiwania takiego cyklu.
+Z definicji $\mathbf P\subseteq\mathbf{NP}$:
+weryfikator problemu z $\mathbf P$ może zignorować
+certyfikat i sam rozstrzygnąć odpowiedź.
+Równość $\mathbf P=\mathbf{NP}$ jest otwartym problemem.
+
+\begin{definicja}[Redukcja wielomianowa i NP-zupełność]
+\label{def:gw-np-hard}
+Dla języków $L_1,L_2\subseteq\{0,1\}^*$
+piszemy $L_1\leq_p L_2$, jeżeli istnieje
+deterministycznie obliczalne w czasie wielomianowym
+odwzorowanie $f\colon\{0,1\}^*\to\{0,1\}^*$
+takie, że dla każdego $x$
+\[
+x\in L_1\quad\Longleftrightarrow\quad f(x)\in L_2.
+\]
+Problem $L$ nazywamy NP-trudnym, jeżeli każdy
+język z $\mathbf{NP}$ redukuje się do $L$,
+a NP-zupełnym, jeżeli dodatkowo $L\in\mathbf{NP}$.
+\end{definicja}
+
+\begin{stwierdzenie}[Przechodniość redukcji]
+\label{prop:gw-np-transitive}
+Jeżeli $L_1\leq_p L_2$ oraz $L_2\leq_p L_3$, to
+$L_1\leq_p L_3$. Jeżeli $L_1$ jest NP-trudny
+i $L_1\leq_p L_2$, to $L_2$ jest NP-trudny.
+Jeżeli dodatkowo $L_2\in\mathbf{NP}$, to jest NP-zupełny.
+Gdy $L_1\leq_p L_2$ i $L_2\in\mathbf P$,
+mamy $L_1\in\mathbf P$.
+\end{stwierdzenie}
+\begin{proof}
+Niech $f$ i $g$ będą odpowiednimi redukcjami.
+Złożenie $g\circ f$ zachowuje odpowiedzi TAK i NIE.
+Długość $f(x)$ jest ograniczona wielomianem w $|x|$,
+bo algorytm wielomianowy nie może wypisać więcej
+symboli niż wynosi liczba jego kroków.
+Czas obliczenia $g(f(x))$ jest więc wielomianem w $|x|$,
+wobec czego złożenie jest redukcją wielomianową.
+Druga własność wynika z zastosowania przechodniości
+do dowolnego języka z $\mathbf{NP}$.
+Trzecia wynika z definicji NP-zupełności.
+Dla ostatniej najpierw obliczamy $f(x)$,
+a potem rozstrzygamy $L_2$ na tym słowie;
+całkowity czas pozostaje wielomianowy.
+\end{proof}
+
+Poniżej wykorzystamy jako zewnętrzne twierdzenia
+twierdzenie o NP-zupełności problemu 3-SAT (spełnialności
+formuł w postaci koniunkcji klauzul z co najwyżej trzema literałami)
+oraz problemu skierowanego cyklu Hamiltona.
+Ich klasyczna postać znajduje się w pracy
+R.~M.~Karp, \emph{Reducibility Among Combinatorial Problems},
+w: \emph{Complexity of Computer Computations}, 1972, s.~85--103.
+Nie odtwarzamy w tym rozdziale ogólnego dowodu twierdzenia
+Cooka--Levina; wszystkie poniższe redukcje grafowe
+przeprowadzamy jawnie.
+
+W redukcjach konstruowanych na prawidłowych instancjach
+nieprawidłowy zapis wejścia możemy rozpoznać w czasie
+wielomianowym i odwzorować na dowolną stałą instancję
+odpowiedzi NIE problemu docelowego.
+To rozszerza redukcję do odwzorowania wszystkich słów binarnych.
+
+\section{Klika, niezależność i pokrycie wierzchołkowe}
+\label{sec:gw-hard-clique-cover}
+
+Dla skończonego grafu prostego nieskierowanego
+$G=(V,E)$ kliką jest zbiór wierzchołków parami sąsiednich,
+zbiorem niezależnym zbiór, którego żadne dwa wierzchołki
+nie są sąsiednie, a pokryciem wierzchołkowym zbiór
+$C\subseteq V$ przecinający każdą krawędź.
+W problemach decyzyjnych klikę i zbiór niezależny szukamy
+o liczności co najmniej $k$, zaś pokrycie o liczności
+co najwyżej $k$.
+
+\begin{twierdzenie}[NP-zupełność problemu kliki]
+\label{thm:gw-hard-clique}
+Problem istnienia kliki o liczności co najmniej $k$
+w skończonym grafie prostym nieskierowanym jest NP-zupełny.
+\end{twierdzenie}
+\begin{proof}
+Certyfikatem jest lista $k$ różnych wierzchołków
+(o ile $0\leq k\leq |V|$), a weryfikacja wymaga
+sprawdzenia co najwyżej $\binom{k}{2}$ krawędzi,
+więc problem należy do $\mathbf{NP}$.
+
+Niech dana będzie formuła 3-SAT z $m$ klauzulami
+$K_1,\ldots,K_m$. Tworzymy wierzchołek dla każdego
+wystąpienia literału w każdej klauzuli.
+Dwa wierzchołki są połączone wtedy i tylko wtedy,
+gdy odpowiadają literałom w różnych klauzulach
+i nie odpowiadają parze $x,\neg x$ tej samej zmiennej.
+Pytamy o klikę liczności $m$.
+
+Jeżeli formuła jest spełnialna, w każdej klauzuli
+wybieramy jedno prawdziwe wystąpienie literału.
+Wybrane literały nie mogą być sprzeczne, a więc
+ich wierzchołki tworzą klikę liczności $m$.
+Odwrotnie, klika liczności co najmniej $m$ zawiera
+dokładnie po jednym wierzchołku z każdej klauzuli,
+ponieważ nie ma krawędzi wewnątrz żadnej klauzuli.
+Wybrane literały są wzajemnie niesprzeczne.
+Możemy zatem ustalić wartości zmiennych tak, aby
+wszystkie wybrane literały były prawdziwe;
+pozostałe zmienne przypisujemy dowolnie.
+Każda klauzula zawiera wybrany prawdziwy literał,
+czyli formuła jest spełniona.
+
+Graf ma co najwyżej $3m$ wierzchołków i co najwyżej
+$\binom{3m}{2}$ krawędzi, a jego konstrukcja wymaga
+wielomianowej liczby porównań literałów.
+Dla pustej formuły otrzymujemy instancję TAK
+z żądaną kliką pustą; jeżeli któraś klauzula jest pusta,
+brak odpowiedniej grupy wierzchołków uniemożliwia
+klikę liczności $m$, zgodnie z niespełnialnością.
+Jest to redukcja 3-SAT do problemu kliki.
+\end{proof}
+
+\begin{twierdzenie}[NP-zupełność niezależności i pokrycia]
+\label{thm:gw-hard-independent-cover}
+Problemy istnienia zbioru niezależnego o liczności co najmniej $k$
+oraz pokrycia wierzchołkowego o liczności co najwyżej $k$
+są NP-zupełne.
+\end{twierdzenie}
+\begin{proof}
+Weryfikacja wskazanego zbioru polega na sprawdzeniu
+odpowiednio, czy żadna krawędź nie ma obu końców
+w tym zbiorze, albo czy każda ma przynajmniej jeden koniec
+w zbiorze. Oba problemy należą do $\mathbf{NP}$.
+
+Dla grafu $G$ zdefiniujmy jego dopełnienie $\overline G$
+na tym samym zbiorze wierzchołków: dwa różne wierzchołki
+są połączone dokładnie wtedy, gdy nie są połączone w $G$.
+Zbiór jest kliką w $G$ wtedy i tylko wtedy,
+gdy jest niezależny w $\overline G$.
+Zatem $(G,k)\mapsto(\overline G,k)$ redukuje problem
+kliki do problemu niezależności.
+
+Dla $I\subseteq V$ zbiór $I$ jest niezależny wtedy
+i tylko wtedy, gdy $V\setminus I$ jest pokryciem:
+krawędź niepokryta przez dopełnienie miałaby oba końce
+w $I$, i odwrotnie.
+Zatem dla $0\leq k\leq|V|$ istnienie niezależnego
+zbioru o liczności co najmniej $k$ odpowiada istnieniu
+pokrycia o liczności co najwyżej $|V|-k$.
+Poza tym zakresem odpowiedź można rozstrzygnąć natychmiast
+i zwrócić odpowiadającą jej stałą instancję.
+Obie konstrukcje są wielomianowe, więc NP-zupełność
+wynika z twierdzenia \ref{thm:gw-hard-clique}
+i stwierdzenia \ref{prop:gw-np-transitive}.
+\end{proof}
+
+\begin{przyklad}[Trzy równoważne pytania]
+Niech $G$ będzie cyklem długości 4.
+Graf $G$ ma klikę liczności 2, ale nie 3.
+Jego dopełnienie składa się z dwóch rozłącznych krawędzi,
+więc ma zbiór niezależny liczności 2, ale nie 3.
+Minimalne pokrycie $\overline G$ składa się z dwóch
+wierzchołków, po jednym z każdej krawędzi.
+\end{przyklad}
+
+\section{Kolorowanie i cykle Hamiltona}
+\label{sec:gw-hard-color-hamilton}
+
+\begin{lemat}[Redukcja do klauzul niejednakowych]
+\label{lem:gw-nae}
+Problem spełnialności formuły złożonej z klauzul
+$\operatorname{NAE}(a,b,c)$, wymagających, aby
+wartości trzech literałów nie były wszystkie jednakowe,
+jest NP-zupełny.
+\end{lemat}
+\begin{proof}
+Weryfikacja wartości logicznych podanych w certyfikacie
+jest wielomianowa.
+Weźmy formułę 3-SAT. Bez zmiany spełnialności
+każdą niepustą krótszą klauzulę możemy uzupełnić
+do trzech wystąpień przez powtórzenie literału.
+Pustą klauzulę rozpoznajemy osobno i zwracamy
+stałą niespełnialną klauzulę $\operatorname{NAE}(x,x,x)$.
+
+Wprowadźmy jedną zmienną $z$ wspólną dla wszystkich klauzul.
+Dla klauzuli $a\lor b\lor c$ warunek
+$\operatorname{NAE}(a,b,c,z)$ przy $z=0$
+jest równoważny tej klauzuli: cztery wartości
+nie mogą być wszystkie zerowe, a nie mogą być
+wszystkie jedynkowe, bo $z=0$.
+Warunek czteroargumentowy można zastąpić dwiema
+klauzulami trójargumentowymi z nową zmienną $y$,
+indywidualną dla tej klauzuli:
+\[
+\operatorname{NAE}(a,b,y)
+\quad\land\quad
+\operatorname{NAE}(\neg y,c,z).
+\]
+Jeżeli $a=b$, pierwsza klauzula wymusza
+$y=\neg a$. Jeżeli $c=z$, druga wymusza $y=c$.
+Gdy obie pary są jednakowe, te wymuszenia są zgodne
+dokładnie wtedy, gdy $a\ne c$, co jest równoważne
+$\operatorname{NAE}(a,b,c,z)$.
+Gdy którakolwiek para ma różne wartości, odpowiadająca
+jej klauzula jest automatycznie spełniona i drugie
+ewentualne wymuszenie można zrealizować.
+W obu przypadkach istnieje wybór $y$ dokładnie wtedy,
+gdy cztery literały nie są jednakowe.
+
+Ze spełniającymi wartościami pierwotnej formuły wybieramy
+$z=0$ i odpowiednie zmienne pomocnicze $y$.
+Odwrotnie, każdą spełniającą wartość formuły NAE
+można, jeśli $z=1$, zastąpić przez dopełnienie
+wartości wszystkich zmiennych. Wtedy wszystkie literały
+zmieniają wartość na przeciwną, a każda klauzula NAE
+pozostaje spełniona i $z=0$.
+Odczytane wartości pierwotnych zmiennych spełniają
+wszystkie pierwotne klauzule.
+Konstrukcja dodaje jedną wspólną zmienną, po jednej
+zmiennej na klauzulę i dwa razy tyle klauzul,
+więc ma wielomianowy rozmiar i czas.
+\end{proof}
+
+\begin{twierdzenie}[NP-zupełność kolorowania trzema kolorami]
+\label{thm:gw-hard-3color}
+Problem istnienia poprawnego kolorowania wierzchołków
+skończonego grafu prostego trzema kolorami jest NP-zupełny.
+\end{twierdzenie}
+\begin{proof}
+Certyfikat przypisuje każdemu wierzchołkowi
+jeden z trzech kolorów; sprawdzenie wszystkich krawędzi
+jest wielomianowe.
+
+Redukujemy problem z lematu \ref{lem:gw-nae}.
+Tworzymy trójkąt wierzchołków $T,F,B$, które muszą
+otrzymać trzy różne kolory. Nazwijmy te kolory
+odpowiednio prawdą, fałszem i kolorem pomocniczym.
+Dla każdej zmiennej $x$ tworzymy wierzchołki
+$x,\neg x$, łączymy je ze sobą i każdy z $B$.
+Muszą mieć przeciwne kolory spośród kolorów $T,F$,
+co koduje wartość logiczną zmiennej.
+
+Dla każdej klauzuli $\operatorname{NAE}(a,b,c)$
+dodajemy trzy nowe wierzchołki $q_1,q_2,q_3$,
+tworzące trójkąt, oraz krawędzie
+$q_1a,q_2b,q_3c$ do odpowiednich wierzchołków literałów.
+Jeśli literały mają wszystkie kolor $T$ lub wszystkie
+kolor $F$, trójkąt $q_1,q_2,q_3$ dysponuje tylko dwoma
+kolorami i nie może być poprawnie pokolorowany.
+Jeśli natomiast wśród literałów jest zarówno $T$, jak i $F$,
+wybierzmy jeden literał o kolorze $T$ i jeden o kolorze $F$.
+Ich wierzchołki klauzulowe otrzymują odpowiednio $F$ i $T$,
+a trzeci otrzymuje kolor $B$. Trójkąt jest poprawnie
+pokolorowany i wszystkie połączenia do literałów również
+spełniają warunek różnych kolorów.
+Konstrukcja działa także dla powtarzanych wystąpień literałów,
+bo wierzchołki klauzulowe są różne.
+
+Zatem graf jest 3-kolorowalny dokładnie wtedy, gdy
+formuła NAE jest spełnialna. Liczba wierzchołków
+i krawędzi jest liniowa w liczbie zmiennych i klauzul.
+Na podstawie lematu \ref{lem:gw-nae} otrzymujemy NP-zupełność.
+\end{proof}
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[scale=1.04]
+\node[tgVertex,fill=blue!25] (a) at (0,0) {$a$};
+\node[tgVertex,fill=red!25] (b) at (2.1,0) {$b$};
+\node[tgVertex,fill=blue!25] (c) at (4.2,0) {$c$};
+\node[tgVertex,fill=red!25] (q1) at (0,1.3) {$q_1$};
+\node[tgVertex,fill=blue!25] (q2) at (2.1,2.4) {$q_2$};
+\node[tgVertex,fill=green!25] (q3) at (4.2,1.3) {$q_3$};
+\draw (q1)--(q2)--(q3)--(q1);
+\draw (a)--(q1) (b)--(q2) (c)--(q3);
+\node[below] at (0,-.3) {$T$};
+\node[below] at (2.1,-.3) {$F$};
+\node[below] at (4.2,-.3) {$T$};
+\end{tikzpicture}
+\caption{Konstrukcja klauzulowa NAE dla kolorowania trzema kolorami.
+Literały o wartościach $T,F,T$ pozwalają pokolorować
+wewnętrzny trójkąt kolorami $F,T,B$.
+Gdy wszystkie literały mają ten sam kolor, trójkąt
+dysponuje tylko dwoma i kolorowanie nie istnieje.}
+\label{fig:gw-nae-gadget}
+\end{figure}
+
+Dla każdego ustalonego $k\geq3$ problem $k$-kolorowania
+jest także NP-zupełny: do grafu z problemu 3-kolorowania
+dodajemy klikę liczności $k-3$ i łączymy każdy jej wierzchołek
+ze wszystkimi wierzchołkami oryginalnymi.
+Nowa klika wymusza wykorzystanie $k-3$ kolorów,
+które nie mogą wystąpić w pozostałym grafie.
+Pozostałe trzy kolory wystarczają dokładnie wtedy,
+gdy pierwotny graf jest 3-kolorowalny.
+Dla $k=2$ problem jest rozstrzygalny wielomianowo
+przez test dwudzielności (rozdział \ref{ch:tg-bfs-dfs}).
+
+\begin{twierdzenie}[NP-zupełność nieskierowanego cyklu Hamiltona]
+\label{thm:gw-hard-hamilton}
+Problem istnienia cyklu Hamiltona w skończonym
+grafie prostym nieskierowanym jest NP-zupełny.
+\end{twierdzenie}
+\begin{proof}
+Cykliczna lista wszystkich wierzchołków jest
+certyfikatem; sprawdzamy jednokrotność wystąpień
+i krawędzie kolejnych par oraz krawędź między ostatnim a pierwszym wierzchołkiem.
+
+Redukujemy skierowany problem cyklu Hamiltona,
+który jest NP-zupełny na mocy przyjętego twierdzenia
+zewnętrznego. Możemy ograniczyć się do grafów skierowanych
+bez pętli o co najmniej dwóch wierzchołkach:
+pętle nie mają znaczenia dla takich cykli, łuki równoległe
+nie zmieniają istnienia cyklu, zaś mniejsze instancje
+rozstrzygamy bezpośrednio.
+
+Każdy wierzchołek $v$ zastępujemy trzema wierzchołkami
+$v_{\rm in},v_{\rm mid},v_{\rm out}$ z krawędziami
+tworzącymi drogę
+$v_{\rm in}-v_{\rm mid}-v_{\rm out}$.
+Dla każdego oryginalnego łuku $v\to w$ dodajemy
+nieskierowaną krawędź $v_{\rm out}w_{\rm in}$.
+Otrzymujemy graf prosty nieskierowany.
+Skierowany cykl Hamiltona wyznacza nieskierowany cykl
+Hamiltona przechodzący przez każdą trójkę w kolejności
+in, mid, out i następnie przez krawędź do następnej trójki.
+
+Odwrotnie, w nieskierowanym cyklu Hamiltona każdy
+$v_{\rm mid}$ wymusza obie własne krawędzie,
+ponieważ ma stopień 2. Każdy $v_{\rm in}$ i $v_{\rm out}$
+ma zatem w cyklu dokładnie jedną dodatkową krawędź,
+prowadzącą do innej trójki.
+Wybierzmy orientację obiegu cyklu tak, by przez pewną
+trójkę przechodził w kolejności in, mid, out.
+Wychodząc z $v_{\rm out}$ przechodzimy po krawędzi
+zewnętrznej do $w_{\rm in}$ dla jakiegoś oryginalnego
+łuku $v\to w$. W trójce $w$ wymuszone krawędzie
+prowadzą teraz przez mid do out.
+Indukcyjnie wszystkie trójki odwiedzamy w tej samej
+kolejności wejście--środek--wyjście.
+Po skróceniu każdej trójki do jednego wierzchołka
+otrzymujemy skierowany cykl Hamiltona.
+Rozmiar nowego grafu to $3|V|$ wierzchołków i
+$2|V|+|A|$ krawędzi, więc jest to redukcja wielomianowa.
+\end{proof}
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[>=Stealth,scale=.95]
+\foreach \name/\x in {v/0,w/4.7}{
+\begin{scope}[xshift=\x cm]
+\node[tgVertex] (\name i) at (0,0) {$\name_{\rm in}$};
+\node[tgVertex] (\name m) at (1.45,0) {$\name_{\rm mid}$};
+\node[tgVertex] (\name o) at (2.9,0) {$\name_{\rm out}$};
+\draw[blue,very thick] (\name i)--(\name m)--(\name o);
+\end{scope}
+}
+\draw[red,thick] (vo)--(wi);
+\node[above] at (3.8,.2) {$v\to w$};
+\end{tikzpicture}
+\caption{Redukcja skierowanego cyklu Hamiltona do nieskierowanego:
+środkowe wierzchołki wymuszają niebieskie drogi.
+Czerwona krawędź odpowiada oryginalnemu łukowi $v\to w$.}
+\label{fig:gw-hamilton-gadget}
+\end{figure}
+
+\section{Współczynnik aproksymacji i pokrycie}
+\label{sec:gw-approx-cover}
+
+Problem optymalizacyjny wymaga zwrócenia dopuszczalnego
+rozwiązania o najlepszej wartości. Jeżeli wielomianowy
+algorytm oblicza wartość optimum dla problemu minimalizacji,
+może rozstrzygnąć jego wersję decyzyjną przez porównanie
+z progiem. Dla maksymalizacji porównanie ma przeciwny
+kierunek. W szczególności NP-trudność odpowiednich
+wersji decyzyjnych uzasadnia NP-trudność dokładnej optymalizacji,
+nie dowodzi natomiast bezwarunkowo niemożliwości
+algorytmu wielomianowego.
+
+\begin{definicja}[Algorytm aproksymacyjny]
+\label{def:gw-approx}
+Dla zadania minimalizacji z nieujemną funkcją kosztu
+i istniejącym rozwiązaniem optymalnym, algorytm jest
+$\alpha$-aproksymacją ($\alpha\geq1$), jeżeli działa
+w czasie wielomianowym, zwraca rozwiązanie dopuszczalne
+o koszcie $A$ i $A\leq \alpha\operatorname{OPT}$,
+gdzie $\operatorname{OPT}$ oznacza koszt optimum.
+Dla maksymalizacji z nieujemnymi wartościami wymagamy
+$A\geq\operatorname{OPT}/\alpha$.
+Warunek ten obejmuje przypadek $\operatorname{OPT}=0$
+bez potrzeby dzielenia przez zero.
+\end{definicja}
+
+\begin{twierdzenie}[Aproksymacja pokrycia wierzchołkowego o współczynniku 2]
+\label{thm:gw-approx-vertex-cover}
+Niech $M$ będzie skojarzeniem maksymalnym względem
+inkluzji w skończonym grafie prostym nieskierowanym $G$.
+Zbiór $C$ wszystkich końców krawędzi $M$ jest pokryciem
+wierzchołkowym oraz $|C|\leq 2\tau(G)$, gdzie $\tau(G)$
+oznacza minimalną liczność pokrycia.
+\end{twierdzenie}
+\begin{proof}
+Gdyby pewna krawędź miała oba końce poza $C$, byłaby
+rozłączna ze skojarzeniem $M$ i można byłoby dopisać ją
+do $M$, co przeczy maksymalności względem inkluzji.
+Zatem $C$ jest pokryciem.
+Każde pokrycie musi zawierać co najmniej jeden koniec
+każdej krawędzi z $M$; ich końce są parami rozłączne,
+więc $\tau(G)\geq |M|$. Mamy $|C|=2|M|$,
+co daje oszacowanie.
+Skojarzenie maksymalne znajdujemy, przeglądając każdą
+krawędź raz i dołączając ją, gdy oba końce pozostają wolne,
+w czasie $O(|V|+|E|)$ na listach krawędzi.
+\end{proof}
+
+\begin{przyklad}[Ostrość współczynnika]
+W gwieździe o co najmniej jednej krawędzi
+każde skojarzenie maksymalne zawiera jedną krawędź,
+a zwracane pokrycie ma dwa wierzchołki.
+Optymalne pokrycie składa się tylko ze środka gwiazdy,
+więc współczynnik 2 jest osiągany.
+\end{przyklad}
+
+\begin{twierdzenie}[Aproksymacja ważonego pokrycia o współczynniku 2]
+\label{thm:gw-approx-weighted-cover}
+Niech $w\colon V\to\mathbb Q_{\geq0}$ będą wagami
+wierzchołków skończonego grafu prostego nieskierowanego.
+Istnieje wielomianowy algorytm zwracający pokrycie
+$C$ o wadze $w(C)\leq 2\operatorname{OPT}$,
+gdzie $w(C)=\sum_{v\in C}w(v)$,
+a $\operatorname{OPT}$ jest minimalnym kosztem pokrycia.
+\end{twierdzenie}
+\begin{proof}
+Dla każdej krawędzi $e\in E$ wprowadzamy
+nieujemną liczbę $y_e$, początkowo zero. Utrzymujemy
+nierówności
+$\sum_{e\in E:\,v\in e}y_e\leq w(v)$ dla wszystkich $v$.
+Nazwijmy wierzchołek nasyconym, jeżeli zachodzi równość.
+Początkowo wybieramy do $C$ wszystkie nasycone wierzchołki
+(o wadze zero).
+Dopóki istnieje krawędź $e=\{u,v\}$ niepokryta przez $C$,
+oba jej końce nie są nasycone. Zwiększamy $y_e$ o minimum
+niewykorzystanych luzów
+\[
+\min\left\{ w(u)-\sum_{f\in E:\,u\in f}y_f,             w(v)-\sum_{f\in E:\,v\in f}y_f\right\}>0,
+\]
+i dopisujemy do $C$ wszystkie nowo nasycone wierzchołki.
+Nierówności pozostają prawdziwe, a co najmniej jeden
+nowy wierzchołek zostaje dopisany w każdym kroku.
+Nie zwiększamy $y_e$ dla krawędzi mającej koniec w $C$,
+więc raz nasycony wierzchołek pozostaje nasycony.
+Po co najwyżej $|V|$ krokach wszystkie krawędzie są pokryte.
+
+Dla dowolnego pokrycia $C'$ zachodzi
+\[
+\sum_{e\in E}y_e\leq
+\sum_{v\in C'}\sum_{e\in E:\,v\in e}y_e
+\leq\sum_{v\in C'}w(v).
+\]
+Pierwsza nierówność wynika z tego, że każda krawędź
+ma co najmniej jeden koniec w $C'$ i $y_e\geq0$.
+Ponieważ wszystkie wierzchołki $C$ są nasycone,
+\[
+w(C)=\sum_{v\in C}\sum_{e\in E:\,v\in e}y_e
+\leq 2\sum_{e\in E}y_e
+\leq 2\operatorname{OPT}.
+\]
+Procedura jest wielomianowa: co najwyżej $|V|$ kroków,
+w każdym można przeglądać wszystkie krawędzie
+i przechowywać aktualne luzy. Arytmetyka wymierna jest
+również wielomianowa: możemy sprowadzić wagi do wspólnego
+mianownika o bitowej długości nie większej niż suma
+długości mianowników, a następnie stosować wyłącznie
+odejmowania, dodawania i porównania nieujemnych liczb
+o wielomianowej długości zapisu.
+\end{proof}
+
+\section{Problem komiwojażera}
+\label{sec:gw-tsp}
+
+\begin{definicja}[Problem komiwojażera]
+\label{def:gw-tsp}
+Dla pełnego grafu nieskierowanego na $n\geq3$ wierzchołkach
+z nieujemnymi wymiernymi wagami krawędzi
+problem komiwojażera (TSP) polega na znalezieniu cyklu
+Hamiltona o najmniejszej sumie wag.
+Wersja metryczna zakłada dodatkowo symetrię wag
+i nierówność trójkąta: dla wszystkich $u,v,w\in V$
+rozszerzona funkcja $d$ spełnia $d(v,v)=0$ oraz
+$d(u,w)\leq d(u,v)+d(v,w)$.
+Dopuszczamy zerowe koszty między różnymi wierzchołkami;
+nierówność trójkąta jest wystarczająca dla poniższych dowodów.
+\end{definicja}
+
+\begin{twierdzenie}[Trudność metrycznego TSP]
+\label{thm:gw-tsp-hard}
+Decyzyjna wersja metrycznego TSP (czy istnieje obieg
+o koszcie co najwyżej $B$?) jest NP-zupełna nawet
+przy wagach z $\{1,2\}$ dla różnych wierzchołków.
+\end{twierdzenie}
+\begin{proof}
+Dla zagadnienia decyzyjnego weryfikujemy permutację
+wierzchołków i sumę kosztów w czasie wielomianowym
+w długości zapisu wejścia.
+Redukujemy problem nieskierowanego cyklu Hamiltona
+z twierdzenia \ref{thm:gw-hard-hamilton}.
+Dla $G=(V,E)$ o $n\geq3$ tworzymy pełny graf
+na $V$ z wagą 1 dla krawędzi należących do $E$
+i 2 dla pozostałych par różnych wierzchołków.
+Koszt między różnymi wierzchołkami jest najwyżej 2,
+a suma dwóch kosztów dla trzech różnych wierzchołków
+jest co najmniej 2, więc nierówność trójkąta zachodzi;
+przypadki powtarzających się wierzchołków są natychmiastowe.
+Każdy cykl Hamiltona zawiera $n$ krawędzi i ma
+koszt co najmniej $n$. Koszt jest równy $n$
+dokładnie wtedy, gdy wszystkie jego krawędzie należą
+do $E$. Istnieje więc cykl Hamiltona w $G$
+wtedy i tylko wtedy, gdy skonstruowane metryczne TSP
+ma rozwiązanie o koszcie co najwyżej $n$.
+Rozmiar macierzy kosztów to $O(n^2)$.
+\end{proof}
+
+\begin{twierdzenie}[Brak stałej aproksymacji ogólnego TSP przy $\mathbf P\ne\mathbf{NP}$]
+\label{thm:gw-tsp-gap}
+Dla dowolnej ustalonej stałej $\alpha\geq1$
+gdyby istniała wielomianowa $\alpha$-aproksymacja
+TSP bez założenia nierówności trójkąta, to
+$\mathbf P=\mathbf{NP}$.
+\end{twierdzenie}
+\begin{proof}
+Dla instancji cyklu Hamiltona $G$ o $n\geq3$
+przyjmijmy w pełnym grafie wagę 1 na krawędziach $G$,
+a wagę $M$ na pozostałych, gdzie $M$ jest liczbą
+całkowitą większą od $\alpha n$.
+Dla ustalonego $\alpha$ możemy wybrać $M=cn+1$
+z ustaloną liczbą całkowitą $c\geq\alpha$.
+Jeżeli $G$ ma cykl Hamiltona, optimum wynosi $n$,
+więc aproksymacja zwraca koszt $A\leq\alpha n<M$.
+Jeżeli go nie ma, każdy cykl pełnego grafu używa
+co najmniej jednej krawędzi o wadze $M$, więc
+$A\geq M$ dla każdego dopuszczalnego obiegu.
+Porównanie $A$ z $M$ rozstrzyga zatem problem
+NP-zupełny w czasie wielomianowym. Wagi mają
+wielomianowe długości zapisów.
+\end{proof}
+
+\begin{twierdzenie}[Aproksymacja metrycznego TSP o współczynniku 2]
+\label{thm:gw-tsp-double-tree}
+Dla metrycznego TSP algorytm oparty na minimalnym
+drzewie rozpinającym ma współczynnik aproksymacji 2.
+\end{twierdzenie}
+\begin{proof}
+Niech $T$ będzie minimalnym drzewem rozpinającym
+pełnego grafu z wagami $d$.
+Usunięcie dowolnej krawędzi optymalnego cyklu Hamiltona
+daje drzewo rozpinające o koszcie co najwyżej
+$\operatorname{OPT}$, ponieważ wagi są nieujemne.
+Stąd $d(T)\leq\operatorname{OPT}$.
+
+Podwajamy każdą krawędź $T$. Powstaje spójny multigraf
+na wszystkich wierzchołkach, w którym wszystkie
+stopnie są parzyste. Z twierdzenia o obiegu Eulera
+\ref{thm:tg-euler-circuit} istnieje zamknięty obchód
+używający każdej kopii krawędzi dokładnie raz.
+Jego koszt wynosi $2d(T)$.
+Zapiszmy kolejność pierwszych odwiedzin różnych wierzchołków
+$v_1,\ldots,v_n$, a na końcu wróćmy bezpośrednio do $v_1$.
+Z nierówności trójkąta wielokrotnie zastosowanej
+wzdłuż kolejnego fragmentu obchodu wynika, że
+bezpośrednia krawędź między kolejnymi wierzchołkami
+tej listy ma koszt nie większy niż koszt odpowiedniego
+fragmentu obchodu. Fragmenty te tworzą rozłączne
+części całego obchodu, więc koszt skróconego
+cyklu Hamiltona jest nie większy niż $2d(T)$.
+Łącznie nie przekracza $2\operatorname{OPT}$.
+Minimalne drzewo, obchód i skracanie można wyznaczyć
+w czasie wielomianowym; arytmetyka na danych wymiernych
+o skończonym zapisie zachowuje wielomianowy koszt bitowy.
+\end{proof}
+
+\begin{przyklad}[TSP na kwadracie z metryką kratową]
+Dla czterech wierzchołków kwadratu jednostkowego
+$(0,0)$, $(1,0)$, $(1,1)$, $(0,1)$ określmy
+$d((x,y),(x',y'))=|x-x'|+|y-y'|$.
+Krawędzie boków mają wagę 1, przekątne wagę 2.
+MST ma koszt 3; podwójny obchód drzewa ma koszt 6.
+Pierwsze odwiedziny po drodze wzdłuż trzech boków,
+a następnie bezpośredni powrót po czwartym boku
+dają cykl o koszcie 4. To optimum, bo każda krawędź
+między różnymi wierzchołkami kosztuje co najmniej 1.
+\end{przyklad}
+
+\begin{stwierdzenie}[Algorytm Held--Karpa: programowanie dynamiczne]
+\label{prop:gw-tsp-held-karp}
+Niech $V=\{1,\ldots,n\}$, $n\geq3$, oraz
+$w(i,j)$ będą symetrycznymi kosztami krawędzi pełnego grafu.
+Nie zakładamy nierówności trójkąta.
+Koszt optymalnego cyklu można obliczyć przez rekurencję
+\[
+D(\{1\},1)=0,\qquad
+D(S,j)=\min_{i\in S\setminus\{j\}}
+\bigl(D(S\setminus\{j\},i)+w(i,j)\bigr),
+\]
+dla $1\in S\subseteq V$, $j\in S\setminus\{1\}$,
+z konwencją $D(S,1)=+\infty$ dla $|S|>1$.
+Wynik wynosi
+$\min_{j\in V\setminus\{1\}}(D(V,j)+w(j,1))$.
+Czas $O(n^2 2^n)$ i pamięć $O(n2^n)$
+w modelu operacji arytmetycznych.
+\end{stwierdzenie}
+\begin{proof}
+$D(S,j)$ oznacza najmniejszy koszt prostej ścieżki
+od 1 do $j$, przechodzącej przez wszystkie
+wierzchołki $S$ i żadne inne.
+Przypadek bazowy jest drogą długości zero.
+Dla $j\ne1$ ostatnia krawędź każdej takiej ścieżki
+pochodzi z jakiegoś $i\in S\setminus\{j\}$,
+a poprzednia część odwiedza dokładnie $S\setminus\{j\}$.
+Odwrotnie, każdą taką poprzednią ścieżkę można
+przedłużyć przez nowy wierzchołek $j$.
+Indukcja po $|S|$ daje rekurencję i jej interpretację.
+Dodanie krawędzi wracającej do 1 zamyka cykl Hamiltona,
+a każdy cykl można rozciąć w ten sposób, co daje
+ostatnie minimum. Istnieje co najwyżej $n2^n$ stanów,
+każdy wymaga co najwyżej $n$ porównań poprzednich wartości.
+Zapamiętanie indeksów osiągających minima pozwala
+odtworzyć optymalny cykl. Jest to metoda wykładnicza,
+nie algorytm wielomianowy.
+\end{proof}
+
+\section{Problem drzewa Steinera}
+\label{sec:gw-steiner}
+
+\begin{definicja}[Drzewo Steinera w grafie]
+\label{def:gw-steiner}
+Niech $G=(V,E)$ będzie skończonym grafem prostym
+nieskierowanym o nieujemnych wymiernych wagach
+$w\colon E\to\mathbb Q_{\geq0}$ i niech
+$R\subseteq V$ będzie niepustym zbiorem terminali.
+Drzewem Steinera dla $R$ nazywamy dowolne drzewo
+$T\subseteq G$ zawierające wszystkie wierzchołki $R$,
+być może również wierzchołki spoza $R$.
+Problem polega na minimalizacji sumy wag jego krawędzi.
+Jeśli terminale nie znajdują się w jednej składowej
+spójnej, rozwiązanie nie istnieje.
+\end{definicja}
+
+Dla $R=V$ otrzymujemy minimalne drzewo rozpinające.
+Dla $|R|=1$ wystarczy pojedynczy terminal o koszcie zero.
+Dla dwóch terminali problem jest problemem najkrótszej
+drogi. Dla ogólnego zbioru terminali możliwość wyboru
+wierzchołków pośrednich istotnie zmienia trudność.
+
+\begin{twierdzenie}[NP-zupełność problemu drzewa Steinera]
+\label{thm:gw-steiner-hard}
+Problem decyzyjny istnienia drzewa Steinera o koszcie
+co najwyżej $B$ jest NP-zupełny nawet przy wszystkich
+wagach równych 1.
+\end{twierdzenie}
+\begin{proof}
+Certyfikat to lista wierzchołków i krawędzi drzewa.
+Sprawdzamy zawieranie terminali, należenie krawędzi do grafu,
+spójność, brak cykli i sumę wag w czasie wielomianowym.
+
+Redukujemy problem pokrycia wierzchołkowego
+z twierdzenia \ref{thm:gw-hard-independent-cover}.
+Dla grafu $H=(V_H,E_H)$ i liczby $k$ tworzymy
+nowy graf z wierzchołkami $r$, wszystkimi wierzchołkami
+$V_H$ oraz nowym wierzchołkiem $z_e$ dla każdej
+krawędzi $e\in E_H$. Dodajemy krawędzie $rv$ dla
+każdego $v\in V_H$ i dla każdej krawędzi
+$e=\{u,v\}$ dodajemy $uz_e,vz_e$.
+Nie dodajemy oryginalnych krawędzi $H$.
+Terminalami są $r$ i wszystkie $z_e$,
+a każda waga jest równa 1. Próg kosztu wynosi $|E_H|+k$.
+
+Jeśli $C\subseteq V_H$ jest pokryciem liczności co najwyżej $k$,
+dla każdego $e$ wybieramy jeden koniec $v_e\in C\cap e$.
+Łączymy $r$ z każdym wierzchołkiem $C$, a $z_e$
+z wybranym $v_e$. Powstaje drzewo, ponieważ po usunięciu
+liści $z_e$ zostaje gwiazda o środku $r$ (lub sam $r$).
+Obejmuje wszystkie terminale i ma $|C|+|E_H|$ krawędzi,
+nie więcej niż zadany próg.
+
+Odwrotnie, niech $T$ będzie drzewem Steinera o koszcie
+co najwyżej $|E_H|+k$. Jego wierzchołki to $r$,
+wszystkie $z_e$ i pewien zbiór $C\subseteq V_H$.
+Ponieważ $T$ jest drzewem, koszt wynosi
+$1+|E_H|+|C|-1=|E_H|+|C|$, więc $|C|\leq k$.
+Jeżeli $|E_H|>0$, każdy terminal $z_e$ posiada sąsiada
+w drzewie, który jest końcem odpowiadającej mu
+krawędzi $e$ w $H$ i należy do $C$. Stąd $C$ jest
+pokryciem wierzchołkowym. Dla $E_H=\varnothing$
+pokrycie jest puste i teza pozostaje prawdziwa.
+Konstrukcja jest wielomianowa w rozmiarze $H$.
+\end{proof}
+
+\begin{twierdzenie}[Aproksymacja drzewa Steinera przez domknięcie metryczne]
+\label{thm:gw-steiner-approx}
+Dla danych z definicji \ref{def:gw-steiner}, jeżeli terminale
+leżą w jednej składowej, istnieje wielomianowy algorytm
+znajdujący drzewo Steinera o koszcie nie większym
+niż $2\operatorname{OPT}$.
+\end{twierdzenie}
+\begin{proof}
+Dla pojedynczego terminala bierzemy drzewo jednoelementowe.
+Dla co najmniej dwóch terminali obliczamy odległości
+$d(u,v)$ najkrótszych dróg w $G$ dla $u,v\in R$.
+Są skończone i nieujemne, symetryczne i spełniają
+nierówność trójkąta przez konkatenację dróg.
+Pełny graf na terminalach z wagami $d(u,v)$
+nazywamy tu domknięciem metrycznym zbioru $R$
+(jest to pseudometryka, jeżeli różne terminale
+mają odległość zero).
+Wyznaczamy jego minimalne drzewo rozpinające $S$.
+Każdą krawędź $uv\in S$ zastępujemy najkrótszą drogą
+w oryginalnym grafie. Suma zbiorów krawędzi tych dróg
+tworzy spójny podgraf $H$ zawierający wszystkie terminale,
+ponieważ $S$ jest drzewem rozpinającym terminale.
+Z nieujemności wag i możliwych powtórzeń krawędzi
+mamy $w(H)\leq d(S)$.
+Dowolne drzewo rozpinające $H$ zawiera wszystkie terminale;
+jego waga nie przekracza $w(H)$.
+
+Niech $T^*$ oznacza optymalne drzewo Steinera.
+Podwajamy każdą jego krawędź i przechodzimy po obiegu
+Eulera zaczynającym się przy terminalu. Koszt obiegu to
+$2w(T^*)=2\operatorname{OPT}$. Kolejność pierwszych
+odwiedzin terminali $r_1,\ldots,r_k$ wyznacza drogę
+$r_1,r_2,\ldots,r_k$ w pełnym grafie terminali.
+Każda odległość kolejnej pary jest nie większa od kosztu
+fragmentu obiegu między tymi odwiedzinami;
+sumarycznie koszt tej drogi nie przekracza
+$2\operatorname{OPT}$. Droga stanowi drzewo rozpinające
+terminale, więc z minimalności $S$
+$d(S)\leq2\operatorname{OPT}$.
+W konsekwencji drzewo rozpinające $H$ ma żądany koszt.
+Odległości można obliczyć algorytmem Dijkstry dla każdego
+terminala, następnie wyznaczyć MST i odtworzyć drogi.
+Wszystkie kroki mają wielomianowy koszt w rozmiarze danych.
+\end{proof}
+
+\begin{przyklad}[Terminale i wierzchołek pośredni]
+Niech graf będzie gwiazdą z trzema terminalami $a,b,c$
+na końcach i środkiem $v$ niebędącym terminalem;
+wszystkie trzy krawędzie mają wagę 1.
+Odległości między terminalami wynoszą 2.
+MST pełnego grafu terminali ma dwie krawędzie wagi 2,
+a zatem koszt 4. Po rozwinięciu obu krawędzi w drogi
+w oryginalnym grafie ich suma zbiorowa zawiera trzy
+krawędzie, nie cztery (jedna wspólna). Otrzymane drzewo
+Steinera ma koszt 3 i jest optymalne, bo każda z trzech
+krawędzi jest konieczna do połączenia jej terminala.
+\end{przyklad}
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[scale=1.05]
+\node[tgBlueVertex] (a) at (0,1.4) {$a$};
+\node[tgBlueVertex] (b) at (0,-1.4) {$b$};
+\node[tgBlueVertex] (c) at (3,0) {$c$};
+\draw[blue,very thick] (a)--node[left]{$2$}(b)--node[below right]{$2$}(c);
+\draw[gray,dashed] (a)--node[above right]{$2$}(c);
+\node at (1.45,-2) {Pełny graf terminali};
+\begin{scope}[xshift=6cm]
+\node[tgBlueVertex] (a) at (0,1.4) {$a$};
+\node[tgBlueVertex] (b) at (0,-1.4) {$b$};
+\node[tgBlueVertex] (c) at (3,0) {$c$};
+\node[tgVertex] (v) at (1.3,0) {$v$};
+\draw[blue,very thick] (a)--node[above right]{$1$}(v);
+\draw[blue,very thick] (b)--node[below right]{$1$}(v);
+\draw[blue,very thick] (v)--node[above]{$1$}(c);
+\node at (1.45,-2) {Po rozwinięciu dróg};
+\end{scope}
+\end{tikzpicture}
+\caption{Minimalne drzewo w domknięciu metrycznym ma koszt 4.
+Po rozwinięciu najkrótszych dróg wspólną krawędź liczymy raz;
+otrzymujemy drzewo Steinera o koszcie 3.}
+\label{fig:gw-steiner-approx}
+\end{figure}
+
+\section{Zakres wyników}
+
+Udowodnione redukcje mówią o złożoności najgorszego przypadku.
+Nie wykluczają skutecznych algorytmów dla szczególnych klas grafów:
+przykładowo metody dwudzielności, przepływów i drzew są
+wielomianowe, podczas gdy ogólny problem 3-kolorowania,
+cyklu Hamiltona i drzewa Steinera jest NP-zupełny.
+Wersja metryczna komiwojażera nie staje się problemem łatwym,
+ale umożliwia kontrolowaną aproksymację, której nie ma
+dla ogólnych wag przy założeniu $\mathbf P\ne\mathbf{NP}$.
+Rozróżnienie między algorytmem dokładnym, parametrem
+strukturalnym i gwarancją aproksymacji jest istotniejsze
+niż nieformalna ocena trudności danego grafu.
