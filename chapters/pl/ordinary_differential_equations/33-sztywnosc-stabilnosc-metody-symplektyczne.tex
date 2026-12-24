@@ -1,0 +1,347 @@
+\chapter{Sztywność i stabilność metod; metody symplektyczne}
+\label{rrz:ch:stiff}
+
+Dokładność lokalna i zbieżność dla $h\to0$ nie wystarczają
+do wyboru efektywnej metody. Równanie może mieć
+szybko zanikające składowe, które dla rozwiązania dokładnego
+nie mają już znaczenia, ale powodują niestabilność
+numeryczną. Z kolei przy długiej symulacji układu
+hamiltonowskiego ważne są struktury zachowywane
+przez dyskretyzację.
+
+\section{Szybkie i wolne składowe}
+
+Rozważmy układ $y'=-Ay$, $y(0)=y_0\in\R^2$,
+gdzie $A\in\R^{2\times2}$, $A=\operatorname{diag}(1,1000)$.
+Dla $y_0=(1,1)^T$ rozwiązujemy osobno $y_1'=-y_1$ oraz $y_2'=-1000y_2$, więc rozwiązanie dokładne wynosi
+$(e^{-t},e^{-1000t})^T$. Na przedziale $[0,1]$ druga
+składowa praktycznie zanika już po kilku setnych jednostki
+czasu, ale układ nadal ma dwa odmienne tempa.
+Z wzoru \eqref{rrz:eq:euler-explicit} jawna metoda Eulera dla $h=1/N$, $N\in\mathbb N$, $N\ge1$, mnoży obie składowe w każdym kroku
+odpowiednio przez $1-h$ i $1-1000h$.
+Dla $h=0{,}01$ pierwsza składowa maleje bez zmiany znaku, druga jest mnożona przez $-9$.
+Warunek jej zaniku wymaga $|1-1000h|<1$,
+czyli $0<h<0{,}002$.
+Niejawna metoda Eulera mnoży składowe przez
+$(1+h)^{-1}$ i $(1+1000h)^{-1}$, zatem dla każdego $h>0$
+obie maleją. Przy $h=0{,}01$ po pięciu krokach
+druga składowa ma moduł $11^{-5}\approx6{,}21\cdot10^{-6}$,
+podczas gdy dokładna wartość wynosi $e^{-50}\approx1{,}93\cdot10^{-22}$.
+Stabilne tłumienie nie oznacza jeszcze dokładności szybkiej
+warstwy przejściowej.
+
+Dla macierzy diagonalnej z rzeczywistymi dodatnimi wartościami własnymi
+$0<\mu_{\min}\le\mu_{\max}$ iloraz $\mu_{\max}/\mu_{\min}$
+mierzy rozdzielenie skal czasowych. Nie jest to jednak
+uniwersalna definicja sztywności. Sztywność na danym
+przedziale zależy także od pola, danych, wymaganego
+błędu i wybranej metody: typowym objawem jest
+konieczność przyjęcia kroku dużo mniejszego ze względu
+na stabilność niż ze względu na żądaną dokładność
+istotnej składowej rozwiązania. Dla macierzy niediagonalizowalnych
+lub silnie nienormalnych zachowanie przejściowe może
+zależeć także od wektorów własnych i bloków Jordana. Dla przykładu $A=\begin{pmatrix}1&M\\0&1\end{pmatrix}$ ($M>0$) ma wyłącznie wartość własną $1$, ale dla $y_0=(0,1)^T$ rozwiązanie $e^{-tA}y_0=e^{-t}(-Mt,1)^T$ (z nilpotentności $A-I_2$) ma normę w chwili $t=1$ równą $e^{-1}\sqrt{M^2+1}$, dowolnie dużą dla dużego $M$. Macierz jest nienormalna, czyli $A^TA\ne AA^T$.
+
+\section{A-stabilność i L-stabilność}
+
+Dla równania testowego $y'=\lambda y$, $y:[0,\infty)\to\C$,
+$\lambda\in\C$, i kroku $h>0$ oznaczamy $z=h\lambda$.
+Metoda jednokrokowa rozważana tutaj przyjmuje postać
+$Y_{m+1}=R(z)Y_m$, gdy jest dobrze określona.
+Tutaj $m\in\mathbb N\cup\{0\}$, $Y_m\in\C$, a $R:D_R\to\C$ jest funkcją stabilności metody na zbiorze $D_R\subset\C$ parametrów $z$, dla których każdy stan wejściowy wyznacza jednoznaczny krok.
+
+\begin{definicja}
+Obszar stabilności bezwzględnej metody jednokrokowej
+to zbiór tych $z\in\C$, dla których metoda jest
+dobrze określona oraz $|R(z)|<1$.
+Metoda jest A-stabilna, gdy obszar ten zawiera całą
+otwartą lewą półpłaszczyznę $\{z:\operatorname{Re}z<0\}$.
+Przyjmujemy wersję asymptotyczną: $|R|=1$ oznacza ograniczoność bez zaniku, nie należy do naszego obszaru.
+Metoda A-stabilna jest L-stabilna, gdy dodatkowo
+$R(z)\to0$ dla $|z|\to\infty$ w lewej półpłaszczyźnie.
+\end{definicja}
+
+\begin{twierdzenie}
+Ani jawna metoda Eulera, ani żadna zgodna jawna metoda
+Rungego--Kutty o skończonej liczbie etapów nie jest
+A-stabilna. Niejawna metoda Eulera jest L-stabilna.
+Metoda trapezów oraz niejawna metoda punktu środkowego
+są A-stabilne, lecz nie L-stabilne.
+\end{twierdzenie}
+\begin{proof}
+Dla jawnej metody Eulera $R(z)=1+z$, więc obszar
+jest dyskiem $|1+z|<1$. W jawnej metodzie Rungego--Kutty
+z \eqref{rrz:eq:rk-stages} indukcyjnie
+$k_i=\lambda Y_m P_i(z)$, gdzie
+$P_i(z)=1+z\sum_{j<i}a_{ij}P_j(z)$.
+W szczególności $P_1=1$, wszystkie $P_i$ są wielomianami
+i $P_i(0)=1$. Wzór na krok daje
+$R(z)=1+z\sum_{i=1}^s b_iP_i(z)$, więc $R(0)=1$,
+$R'(0)=\sum_i b_i=1$ z warunku zgodności
+(twierdzenie \ref{rrz:thm:rk-order-two}).
+Niezerowy składnik najwyższego stopnia $d\ge1$
+dominuje dla $z=-r$, $r\to+\infty$, więc
+$|R(-r)|\to\infty$.
+
+Dla niejawnej metody Eulera $(1-z)Y_{m+1}=Y_m$,
+stąd $R(z)=(1-z)^{-1}$ przy $z\ne1$.
+Dla $\operatorname{Re}z<0$ mamy
+$|1-z|^2=1-2\operatorname{Re}z+|z|^2>1$,
+a $|1-z|\ge |z|-1$ daje granicę zero.
+Metoda trapezów
+$Y_{m+1}=Y_m+h\lambda(Y_m+Y_{m+1})/2$
+oraz niejawna metoda punktu środkowego
+$Y_{m+1}=Y_m+h f(t_m+h/2,(Y_m+Y_{m+1})/2)$
+na tym liniowym równaniu dają równanie $(1-z/2)Y_{m+1}=(1+z/2)Y_m$, a więc ten sam mnożnik
+$R(z)=(1+z/2)/(1-z/2)$ przy $z\ne2$.
+Ponieważ
+$|1-z/2|^2-|1+z/2|^2=-2\operatorname{Re}z>0$,
+mamy $|R(z)|<1$ w lewej półpłaszczyźnie.
+Jednak $R(-r)\to-1$ dla $r\to+\infty$, więc
+moduł nie dąży do zera.
+\end{proof}
+
+\begin{przyklad}[Oscylacje w sztywnym równaniu]
+Dla $y'=-1000y$, $h=0{,}1$ oraz $Y_0=1$
+mnożnik niejawnej metody Eulera wynosi $1/101$,
+a metody trapezów $(1-50)/(1+50)=-49/51$.
+Po dziesięciu krokach wartości mają moduły odpowiednio
+$101^{-10}\approx9{,}05\cdot10^{-21}$ oraz
+$(49/51)^{10}\approx0{,}6703$, choć dokładne
+rozwiązanie w chwili $1$ ma wartość $e^{-1000}$.
+Druga metoda jest A-stabilna, ale oscylacje
+szybkiej składowej zanikają bardzo powoli.
+Niekiedy korzystniejsza jest metoda niższego rzędu
+o silniejszym tłumieniu takich składowych.
+\end{przyklad}
+
+\section{Stabilność bezwzględna metody wielokrokowej}
+
+Dla schematu \eqref{rrz:eq:lmm} na równaniu testowym
+wielomian charakterystyczny przejścia ma postać
+\[
+ P_z(\zeta)=\rho(\zeta)-z\sigma(\zeta).
+\]
+Rekurencja to $\sum_{j=0}^k(\alpha_j-z\beta_j)Y_{m+j}=0$ dla $Y_j\in\C$.
+Jeżeli współczynnik najwyższego stopnia
+$1-z\beta_k\ne0$, rekurencja wyznacza następny stan
+jednoznacznie; jeśli znika, równanie nie wyznacza kroku jednoznacznie dla wszystkich danych. Każde rozwiązanie rekurencji dąży do zera
+wtedy i tylko wtedy, gdy wszystkie pierwiastki
+$P_z$ mają moduł ściśle mniejszy od jedności.
+Istotnie potęgi odpowiedniej macierzy stowarzyszonej
+dążą wtedy do zera na mocy wzoru dla bloków Jordana
+z dowodu twierdzenia \ref{rrz:thm:lmm-root}.
+Jeżeli istnieje pierwiastek o module co najmniej jeden,
+ciąg $Y_m=\zeta^m$ jest rozwiązaniem rekurencji niezanikającym (\,$\zeta\ne0$).
+Obszar stabilności bezwzględnej to tutaj zbiór $z$
+spełniających oba warunki; również w tym przypadku
+A-stabilność oznacza zawieranie otwartej lewej półpłaszczyzny.
+
+\begin{twierdzenie}[A-stabilność metody BDF2]
+Metoda różnic wstecznych BDF z dwoma krokami
+\eqref{rrz:eq:bdf2} jest A-stabilna.
+Ponadto przy $|z|\to\infty$ w lewej półpłaszczyźnie
+moduły obu jej pierwiastków stabilności dążą do zera.
+\end{twierdzenie}
+\begin{proof}
+Wielomian znormalizowanej metody $P_z=(1-2z/3)\zeta^2-4\zeta/3+1/3$ po pomnożeniu przez $3$ ma postać
+$(3-2z)\zeta^2-4\zeta+1$. Dla $\operatorname{Re}z<0$
+współczynnik $3-2z$ nie znika.
+Gdyby $|\zeta|\ge1$ i $P_z(\zeta)=0$,
+to $w=1/\zeta$ należałoby do dysku $|w|\le1$,
+a równanie dawałoby
+$z=3/2-2w+w^2/2$.
+Niech $u=\operatorname{Re}w$, $v=\operatorname{Im}w$.
+Mamy $v^2\le1-u^2$, więc
+\[
+ \operatorname{Re}z
+ =\tfrac32-2u+\tfrac12(u^2-v^2)
+ \ge 1-2u+u^2=(1-u)^2\ge0,
+\]
+sprzecznie z założeniem. Oba pierwiastki są zatem
+w otwartym dysku jednostkowym. Przy $|z|\to\infty$
+ich równanie daje $|3-2z||\zeta|^2=|4\zeta-1|\le5$,
+ponieważ $|\zeta|<1$. Stąd
+$|\zeta|\le\sqrt{5/|3-2z|}\to0$.
+\end{proof}
+
+\begin{uwaga}
+Metody wielokrokowe mogą mieć różne mody (pierwiastek
+główny i dodatkowe pierwiastki). Nie należy przypisywać
+im jednej funkcji $R(z)$ opisującej wszystkie dane
+startowe. Dlatego własność tłumienia obu pierwiastków
+metody BDF2 sformułowaliśmy bezpośrednio, zamiast
+przenosić definicję L-stabilności metod jednokrokowych.
+\end{uwaga}
+
+\section{Metody symplektyczne dla układów hamiltonowskich}
+
+Niech $d\in\mathbb N$, $d\ge1$, $x=(q,p)\in\R^{2d}$,
+$H\in C^2(\R^{2d},\R)$, a
+\[
+ J=\begin{pmatrix}0&I_d\\-I_d&0\end{pmatrix}.
+\]
+Równanie Hamiltona to $x'=J\nabla H(x)$, gdzie
+$\nabla H$ jest gradientem euklidesowym.
+Na $\R^{2d}$ forma symplektyczna (dwuliniowa, antysymetryczna i niezdegenerowana, o stałych współczynnikach) ma postać
+$\omega(u,v)=u^T Jv$ dla $u,v\in\R^{2d}$.
+Odwzorowanie klasy $C^1$ $\Psi:U\to\R^{2d}$
+na zbiorze otwartym $U\subset\R^{2d}$ zachowuje tę formę ($\omega(D\Psi(x)u,D\Psi(x)v)=\omega(u,v)$ dla wszystkich $u,v$) wtedy i tylko wtedy, gdy
+\[
+ D\Psi(x)^T J D\Psi(x)=J\quad (x\in U).
+\]
+Ponieważ $J$ jest odwracalna, taka pochodna jest odwracalna.
+W szczególności $\Psi$ jest lokalnym dyfeomorfizmem,
+o ile jest klasy $C^1$.
+
+\begin{twierdzenie}[Symplektyczność niejawnej metody punktu środkowego]
+Jeżeli dla danego $h>0$ równanie
+\[
+ X=x+hJ\nabla H\left(\frac{x+X}{2}\right)
+\]
+wyznacza na otwartym $U\subset\R^{2d}$ rozwiązanie
+$X=\Psi_h(x)$ klasy $C^1$, to $\Psi_h$ zachowuje
+formę symplektyczną.
+Dla ustalonego $x$ takie lokalne rozwiązanie istnieje
+dla dostatecznie małego $h$ na mocy twierdzenia
+o funkcji uwikłanej.
+\end{twierdzenie}
+\begin{proof}
+Przy $h=0$ równanie ma rozwiązanie $X=x$,
+a pochodna lewej strony $X-x-hJ\nabla H((x+X)/2)$
+względem $X$ jest identycznością. Stosujemy \atlasref{RTPC-18::thm:implicit15}{twierdzenie o funkcji uwikłanej} do odwzorowania klasy $C^1$ $F(x,h,X)=X-x-hJ\nabla H((x+X)/2)$ z $\R^{2d}\times\R\times\R^{2d}$ do $\R^{2d}$, do parametrów $(x,h)$
+w otoczeniu $(x_0,0)$ i niewiadomej $X$ w otoczeniu $x_0$.
+Dla dowolnego kroku, w którym założenie o $C^1$
+jest spełnione, oznaczmy $B=D\Psi_h(x)$ oraz
+$K=J D^2H((x+X)/2)$. Symetria hesjanu i $J^T=-J$,
+$J^2=-I_{2d}$ dają
+\[
+ K^TJ+JK=D^2H\,J^TJ+J^2D^2H=0.
+\]
+Różniczkując równanie kroku względem $x$,
+otrzymujemy $B=I+(h/2)K(I+B)$, czyli $(I-hK/2)B=I+hK/2$.
+W zapisie $C=I-hK/2$, $D=I+hK/2$ mamy $CB=D$.
+Nie trzeba z góry zakładać, że $C$ jest odwracalna:
+$C(I+B)=C+D=2I$, więc jest odwracalna,
+a $B=C^{-1}D=DC^{-1}$ (macierze $C,D$ komutują).
+Z warunku na $K$ otrzymujemy
+\[
+ D^T JD=J+\tfrac{h^2}{4}K^TJK=C^T JC,
+\]
+więc $B^TJB=C^{-T}D^TJD\,C^{-1}=J$.
+\end{proof}
+
+Dla hamiltonianu rozdzielonego
+$H(q,p)=T(p)+V(q)$, gdzie $T,V\in C^2(\R^d,\R)$,
+część $V(q)$ daje $q'=0$, $p'=-\nabla V(q)$, a część $T(p)$ daje $p'=0$, $q'=\nabla T(p)$. Ponieważ w każdym przypadku jeden argument gradientu jest stały, rozwiązujemy dokładnie każde z równań i składamy ich przepływy:
+\begin{align*}
+ p_+&=p-h\nabla V(q),& q_+&=q+h\nabla T(p_+).
+\end{align*}
+To jedna z dwóch wersji symplektycznej metody Eulera.
+Każdy z dwóch kroków składowych ma macierz pochodnej
+odpowiednio $\begin{pmatrix}I&0\\-hD^2V(q)&I\end{pmatrix}$
+i $\begin{pmatrix}I&hD^2T(p_+)\\0&I\end{pmatrix}$.
+Dla pierwszej macierzy, z $S=-hD^2V(q)$, mnożenie daje $B_1^TJB_1=\begin{pmatrix}S-S^T&I\\-I&0\end{pmatrix}=J$,
+a dla drugiej, z $W=hD^2T(p_+)$, daje $B_2^TJB_2=\begin{pmatrix}0&I\\-I&W^T-W\end{pmatrix}=J$ dzięki symetrii hesjanów.
+Jeśli $B_1,B_2$ zachowują $J$, to
+$(B_2B_1)^TJ(B_2B_1)=B_1^TJB_1=J$, więc
+także ich złożenie zachowuje formę symplektyczną.
+Przestawienie kolejności daje drugą wersję: najpierw $q_+=q+h\nabla T(p)$, potem $p_+=p-h\nabla V(q_+)$.
+Symplektyczność nie jest tym samym co dokładne
+zachowanie wartości hamiltonianu.
+
+\begin{stwierdzenie}[Metoda Störmera--Verleta]
+Dla $T(p)=\|p\|^2/2$ i $V\in C^3(\R^d,\R)$ schemat
+\[
+ p_{1/2}=p-\tfrac h2\nabla V(q),\qquad
+ q_+=q+hp_{1/2},\qquad
+ p_+=p_{1/2}-\tfrac h2\nabla V(q_+)
+\]
+jest symplektyczny i ma lokalny defekt $O(h^3)$
+jednostajnie dla danych na zbiorach zwartych, o ile
+dokładne rozwiązania istnieją w ich wspólnym otoczeniu dla małych $h$.
+\end{stwierdzenie}
+\begin{proof}
+Jest złożeniem dwóch półkroków przepływu części $V$
+przed i po pełnym kroku przepływu części $T$,
+więc zachowuje $\omega$ przez poprzednie obliczenie.
+Niech $g=\nabla V$; w chwili początkowej
+$q'=p$, $p'=-g(q)$, $q''=-g(q)$, $p''=-Dg(q)p$.
+Dokładne rozwiązanie po kroku ma rozwinięcia
+$q(h)=q+hp-h^2g(q)/2+O(h^3)$,
+$p(h)=p-hg(q)-h^2Dg(q)p/2+O(h^3)$.
+Pierwsze dwa równania schematu dają dokładnie
+$q_+=q+hp-h^2g(q)/2$, skąd
+$g(q_+)=g(q)+hDg(q)p+O(h^2)$
+z twierdzenia Taylora, gdyż $g$ jest klasy $C^2$.
+Po wstawieniu do ostatniego równania otrzymujemy
+$p_+=p-hg(q)-h^2Dg(q)p/2+O(h^3)$.
+Oba defekty są zatem $O(h^3)$; jednostajność na zbiorach
+zwartych wynika z ograniczoności pochodnych w założonym
+wspólnym otoczeniu. Na skończonym przedziale, na którym
+rozwiązanie pozostaje w zwartym otoczeniu z takimi
+oszacowaniami, argument stabilności jednokrokowej
+z rozdziału \ref{rrz:ch:runge-kutta} daje globalny rząd
+drugi: każdy z trzech kroków składowych jest
+lipschitzowski ze stałą $1+Ch$; iloczyn $(1+Ch)^3\le1+C'h$ dla $0<h\le h_0$. Stosuje się argument pierwszego wyjścia z rury z rozdziału o metodach Rungego--Kutty.
+\end{proof}
+
+\begin{przyklad}[Oscylator harmoniczny]
+Dla $d=1$, $H(q,p)=(q^2+p^2)/2$, równanie ma postać
+$q'=p$, $p'=-q$. Rozwiązanie dokładne obraca wektor
+$x$ o kąt $-t$, zachowując $H$.
+Jawna metoda Eulera ma macierz $I_2+hJ$, więc
+$(I_2+hJ)^T(I_2+hJ)=(1+h^2)I_2$: po $m$ krokach
+energia jest pomnożona przez $(1+h^2)^m$.
+Niejawna metoda Eulera analogicznie ma mnożnik energii
+$(1+h^2)^{-m}$.
+Niejawna metoda punktu środkowego ma macierz
+$B=(I_2-hJ/2)^{-1}(I_2+hJ/2)$.
+Ponieważ $(I_2-hJ/2)^T=I_2+hJ/2$, a macierze komutują,
+$B^TB=I_2$. W tym szczególnym przypadku zachowuje
+energię dokładnie.
+
+Symplektyczna metoda Eulera daje
+$p_+=p-hq$, $q_+=(1-h^2)q+hp$, a zatem macierz
+$B_h=\begin{pmatrix}1-h^2&h\\-h&1\end{pmatrix}$.
+Dla $x=(1,0)^T$ energia po kroku wynosi
+$((1-h^2)^2+h^2)/2=(1-h^2+h^4)/2$, więc dla
+np. $h=1/2$ różni się od $H(x)=1/2$.
+Metoda zachowuje natomiast formę kwadratową
+\[
+ H_h(q,p)=\tfrac12(q^2+p^2-hqp).
+\]
+Po wstawieniu $q_+,p_+$ i rozwinięciu otrzymujemy
+$q_+^2+p_+^2-hq_+p_+=q^2+p^2-hqp$:
+współczynniki $q^2,p^2,qp$ wynoszą kolejno $1,1,-h$.
+Jeśli $0<h<2$, to z $2|qp|\le q^2+p^2$
+wynika $(1-h/2)H\le H_h\le(1+h/2)H$.
+Dla wszystkich $m$ mamy zatem
+\[
+ \frac{1-h/2}{1+h/2}H(x_0)
+ \le H(x_m)\le
+ \frac{1+h/2}{1-h/2}H(x_0).
+\]
+W przeciwieństwie do jawnej i niejawnej metody Eulera
+dla $x_0\ne0$ energia nie może dążyć do zera ani rosnąć bez ograniczenia;
+jej zmiana względem wartości początkowej pozostaje
+ograniczona przez wielkość zależną od $h$, nie od liczby
+kroków. Warunek $h<2$ jest istotny: dla $h=2$ macierz $B_h$ ma jedyną wartość własną $-1$, a $D=B_h+I_2\ne0$ i $D^2=0$, więc $B_h^m=(-1)^m(I_2-mD)$ i istnieją dane z liniowym wzrostem normy. Dla $h>2$ wyznacznik $B_h$ to 1, a ślad $2-h^2<-2$, zatem dwie rzeczywiste wartości własne mają iloczyn 1 i sumę mniejszą niż $-2$; jedna z nich ma moduł większy od 1. Sama symplektyczność nie gwarantuje stabilności. Jest to rezultat dla tego oscylatora,
+a nie ogólna gwarancja bezbłędnego zachowania energii
+przez wszystkie metody symplektyczne.
+\end{przyklad}
+
+\section{Wybór metody}
+
+Dla problemów niesztywnych o odpowiednio regularnym polu i rozwiązaniu dobrym punktem wyjścia
+jest metoda jawna wysokiego rzędu z kontrolą lokalnego błędu
+(por. rozdział \ref{rrz:ch:runge-kutta}).
+W problemie sztywnym warto wybrać metodę niejawną
+z odpowiednią stabilnością i tłumieniem; koszt rozwiązania
+równania nieliniowego w jednym kroku może zostać
+zrekompensowany przez mniejszą liczbę kroków.
+Dla długiej ewolucji hamiltonowskiej ważna jest
+struktura symplektyczna; odrębnie sprawdzamy błąd fazy,
+energię i ograniczenia kroku. W każdej metodzie
+stabilność stanowi warunek kontroli błędów, lecz
+sama nie stanowi oszacowania dokładności.

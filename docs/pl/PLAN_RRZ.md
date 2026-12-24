@@ -44,7 +44,7 @@ Decyzja Dariusza: osobny, porządny wykład, bez dublowania rozwiniętej teorii 
 | RRZ-30 | Jawna i niejawna metoda Eulera: zgodność, stabilność, zbieżność, błąd globalny | odbiór matematyczny i standardy zakończone |
 | RRZ-31 | Metody Rungego–Kutty, rząd, estymacja błędu i adaptacja kroku | odbiór matematyczny i standardy zakończone |
 | RRZ-32 | Metody Adamsa i BDF, warunki Dahlquista | odbiór matematyczny i standardy zakończone |
-| RRZ-33 | Sztywność, A-stabilność, L-stabilność, metody symplektyczne | plan |
+| RRZ-33 | Sztywność, A-stabilność, L-stabilność, metody symplektyczne | odbiór matematyczny i standardy zakończone |
 | RRZ-34 | Numeryczne zagadnienia brzegowe i praktyczne porównanie metod | plan |
 
 Części I (01–05), II (06–11), III (12–17), IV (18–20), V (21–29), VI (30–34). Interaktywne ilustracje szczególnie 02, 08, 21–29, 30–34. Pełne teorie równań ułamkowych, stochastycznych, opóźnionych, PDE, sterowania pozostają osobno. Bez niepotrzebnych specjalizacji.
