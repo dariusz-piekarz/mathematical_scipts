@@ -28,3 +28,10 @@
 ## Kontrole końcowe
 - Context scan 0; Reader 61 dokumentów, 1528 etykiet, 1284/1284 odsyłaczy, 0 błędów/ostrzeżeń/duplikatów. Strict 61/61 z kodem wyjścia 0, manual_chapter_numbers 0; 4625 dokładnych kontroli PASS.
 - Pełny lokalny PDF 700 stron, 4678962 B. Ostatni gw59c.log bez ostrzeżeń/overfull/underfull/błędów. Wizualnie wszystkie strony 549–559 i granica następnego rozdziału, oba rysunki bez kolizji.
+
+## Odbiór formalny 25 XII
+- Commit źródłowy 049d1f86f62c06ae554699ca9c3d247c79b57e79, blob 38313609b78ba75b9f53dd7799bdbc19249c0d89.
+- GW59 51692348570 job159793603949 PASS, notation/Polish/scope/routery 1/3–3/3 PASS, full GW PDF i standalone renderer 159794227416 PASS, structural 159794227406 PASS, algorytmy PDF 159794247105 i finite 159794247066 PASS. AL/AA/ALG stale potwierdzone logami, TS manifest PASS.
+- Canonical 51692348396 PASS; Reader 1284/1284, 1528 etykiet, zero błędów.
+- Pełny lokalny PDF 700 stron, 4678962 B bez ostrzeżeń; wizualnie 549–559 PASS; zdalny pełny GW PDF/renderer 159794227416 PASS.
+- Pełne 2M+2DG, E3/R3/S3; 14 dowodów, 4 przykłady, 2 TikZ; 4625 dokładnych kontroli PASS.
