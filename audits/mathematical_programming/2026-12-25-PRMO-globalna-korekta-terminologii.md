@@ -12,3 +12,5 @@ W końcowym odczycie polszczyzny zlokalizowano krótkie rzeczownikowe określeni
 | PRMO-15 | f8e0b5a3d9041bc139288c3bd2d50a69a0853ec3 | df1a4c8fbe6872dfda092c5e6a7d59da7df95f5a | 2 |
 
 Odbiór techniczny nowych blobów oczekuje.
+
+Odbiór techniczny sześciu nowych blobów: PASS, commit `7434e8e1a6b2e55ced521bd2cf22fde258f3f98b`. Mathematical programming book 51854794469 SUCCESS; Canonical 51854794463 SUCCESS; notation 51854794452 SUCCESS; Polish 51854794505 SUCCESS; chart 51854794458 SUCCESS; grade 51854794497 SUCCESS. PRMO-PDF 17874973681, 266 stron, SHA-256 4b96bb994b34d8e157a8dcb7821517f240cd210c1f06bc5ef033a8d346fbace6; log czysty, kontrola wizualna rysunków, PDF biblioteki v8 sprawdzony. Zob. `audits/mathematical_programming/2026-12-25-PRMO-globalny-odbior.md`.
