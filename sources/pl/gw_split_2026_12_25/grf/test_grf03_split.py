@@ -6,7 +6,9 @@ g=next(Path('chapters/pl/graph_and_knot_theory').glob('45-*.tex')).read_text()
 e=next(Path('chapters/pl/graph_and_knot_theory').glob('03-*.tex')).read_text()
 p=Path('sources/pl/gw_split_2026_12_25')
 n=(p/'grf/03-grafy-skierowane-kondensacja-i-turnieje.tex').read_text()
-m=(p/'migration_parts/GW-03-GRF-04-euler.tex').read_text()
+stage=p/'migration_parts/GW-03-GRF-04-euler.tex'
+if not stage.exists(): stage=p/'grf/04-szlaki-i-cykle-eulera.tex'
+m=stage.read_text()
 for env in ['proof','przyklad','tikzpicture','definicja','twierdzenie','stwierdzenie','lemat','wniosek']:
     def find(v):
         return re.findall(r'\\begin\{'+env+r'\}.*?\\end\{'+env+r'\}',v,re.S)
