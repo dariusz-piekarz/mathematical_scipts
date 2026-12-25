@@ -808,5 +808,27 @@ class ProgrammingIntegration(unittest.TestCase):
                 labels.update(l.name for l in old.labels)
         self.assertTrue(all(r.target in labels for r in doc.references))
 
+    def test_mixed_nonlinear_identity_and_refs(self):
+        root=ROOT/"chapters/pl"
+        p=next((root/"mathematical_programming").glob("38-*.tex"))
+        doc=parse_document(p.read_text(encoding="utf-8"),p.relative_to(ROOT).as_posix())
+        self.assertEqual(doc.id,"PRMO-38")
+        self.assertFalse(doc.warnings,doc.warnings)
+        labels={l.name for l in doc.labels}
+        self.assertEqual(len(labels),len(doc.labels))
+        for name in ("prmo:prop:miqp-conic","prmo:prop:minlp-relaxation","prmo:lem:oa-fixed-assignment","prmo:thm:oa-finite"):
+            self.assertIn(name,labels)
+        for previous in (root/"mathematical_programming").glob("*.tex"):
+            if previous!=p:
+                old=parse_document(previous.read_text(encoding="utf-8"),previous.relative_to(ROOT).as_posix())
+                labels.update(l.name for l in old.labels)
+        refs={r.target for r in doc.references if r.command=="atlasref"}
+        self.assertEqual(refs,{"AWY-18::awy:thm:convex-kkt"})
+        path=next((root/"convex_analysis").glob("18-*.tex"))
+        owner=parse_document(path.read_text(encoding="utf-8"),path.relative_to(ROOT).as_posix())
+        self.assertEqual(owner.id,"AWY-18")
+        self.assertEqual(sum(l.name=="awy:thm:convex-kkt" for l in owner.labels),1)
+        self.assertTrue(all(r.target in labels or r.target in refs for r in doc.references))
+
 if __name__=="__main__":
     unittest.main()
