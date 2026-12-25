@@ -830,5 +830,27 @@ class ProgrammingIntegration(unittest.TestCase):
         self.assertEqual(sum(l.name=="awy:thm:convex-kkt" for l in owner.labels),1)
         self.assertTrue(all(r.target in labels or r.target in refs for r in doc.references))
 
+    def test_decomposition_identity_and_refs(self):
+        root=ROOT/"chapters/pl"
+        p=next((root/"mathematical_programming").glob("39-*.tex"))
+        doc=parse_document(p.read_text(encoding="utf-8"),p.relative_to(ROOT).as_posix())
+        self.assertEqual(doc.id,"PRMO-39")
+        self.assertFalse(doc.warnings,doc.warnings)
+        labels={l.name for l in doc.labels}
+        self.assertEqual(len(labels),len(doc.labels))
+        for name in ("prmo:thm:dw-master","prmo:thm:column-generation","prmo:thm:benders-optimality","prmo:thm:benders-feasibility","prmo:thm:benders-finite"):
+            self.assertIn(name,labels)
+        for previous in (root/"mathematical_programming").glob("*.tex"):
+            if previous!=p:
+                old=parse_document(previous.read_text(encoding="utf-8"),previous.relative_to(ROOT).as_posix())
+                labels.update(l.name for l in old.labels)
+        refs={r.target for r in doc.references if r.command=="atlasref"}
+        self.assertEqual(refs,{"GWY-10::gwy:cor:polytope-equivalence"})
+        path=next((root/"convex_geometry").glob("10-*.tex"))
+        owner=parse_document(path.read_text(encoding="utf-8"),path.relative_to(ROOT).as_posix())
+        self.assertEqual(owner.id,"GWY-10")
+        self.assertEqual(sum(l.name=="gwy:cor:polytope-equivalence" for l in owner.labels),1)
+        self.assertTrue(all(r.target in labels or r.target in refs for r in doc.references))
+
 if __name__=="__main__":
     unittest.main()

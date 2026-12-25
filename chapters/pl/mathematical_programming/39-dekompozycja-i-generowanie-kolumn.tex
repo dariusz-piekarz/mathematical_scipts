@@ -1,0 +1,410 @@
+% PRMO-39
+\chapter{Dekompozycja i generowanie kolumn}
+\label{prmo:ch:decomposition}
+\providecommand{\atlasref}[2]{#2}
+
+Dekompozycja wykorzystuje strukturę dużego problemu,
+rozdzielając go na mniejsze podproblemy powiązane
+zadaniem głównym. Dwie podstawowe konstrukcje to
+dekompozycja Dantziga--Wolfe'a, w której dodajemy kolumny
+do problemu głównego, oraz dekompozycja Bendersa,
+w której dodajemy nierówności opisujące wartość
+podproblemu i jego dopuszczalność.
+
+\section{Sformułowanie Dantziga--Wolfe'a}
+
+Niech \(X_i\subseteq\mathbb R^{n_i}\), \(1\leq i\leq r\),
+będą niepustymi ograniczonymi wielościanami domkniętymi,
+\(r\geq1\). Rozważmy liniowy problem blokowy
+\[
+ \min\left\{\sum_{i=1}^r c_i^Tx_i:
+ x_i\in X_i,\quad\sum_{i=1}^r A_ix_i=b\right\},
+\]
+gdzie \(c_i\in\mathbb R^{n_i}\),
+\(A_i\in\mathbb R^{m\times n_i}\) i \(b\in\mathbb R^m\).
+Z twierdzenia
+\atlasref{GWY-10::gwy:cor:polytope-equivalence}{GWY-10: równoważności opisów politopu}
+każdy \(X_i\) jest otoczką wypukłą skończonej rodziny
+punktów \(v_{ik}\), \(1\leq k\leq N_i\), \(N_i\geq1\).
+Możemy więc zastąpić \(x_i\) kombinacją wypukłą
+tych punktów.
+
+\begin{twierdzenie}[Równoważność problemu głównego]
+\label{prmo:thm:dw-master}
+Powyższy problem jest równoważny problemowi liniowemu
+w zmiennych \(\lambda_{ik}\):
+\[
+ \begin{aligned}
+ \min_{\lambda}\quad&
+ \sum_{i=1}^r\sum_{k=1}^{N_i}(c_i^Tv_{ik})\lambda_{ik},\\
+ \text{przy}\quad&
+ \sum_{i=1}^r\sum_{k=1}^{N_i}A_iv_{ik}\lambda_{ik}=b,\\
+ &\sum_{k=1}^{N_i}\lambda_{ik}=1
+                  \quad(1\leq i\leq r),\\
+ &\lambda_{ik}\geq0.
+ \end{aligned}
+\]
+Rozwiązanie pierwotne odzyskujemy ze wzoru
+\(x_i=\sum_k\lambda_{ik}v_{ik}\).
+\end{twierdzenie}
+\begin{proof}
+Dla każdej dopuszczalnej rodziny \((x_i)\)
+istnieje reprezentacja \(x_i=\sum_k\lambda_{ik}v_{ik}\)
+z nieujemnymi wagami o sumie jeden.
+Podstawienie do równań sprzęgających bloki i funkcji celu
+daje odpowiednie ograniczenia i tę samą wartość
+problemu głównego. Odwrotnie, dla dopuszczalnych
+\(\lambda_{ik}\) każda taka kombinacja wypukła należy
+do \(X_i\), a podstawienie do równania zachowuje
+dopuszczalność i wartość funkcji celu. Oba odwzorowania
+dają więc równoważność dopuszczalności i równość
+kresów dolnych.
+\end{proof}
+
+Liczba kolumn \(\sum_i N_i\) może być bardzo duża.
+Nie musimy generować wszystkich na początku:
+można pracować z ograniczonym zbiorem kolumn
+i iteracyjnie poszukiwać nowych.
+
+\section{Dualność i problem wyceny kolumn}
+
+Niech \(K_i\subseteq\{1,\ldots,N_i\}\) będzie niepustym
+zbiorem aktualnie używanych kolumn bloku \(i\).
+Zakładamy, że ograniczony problem główny, powstały
+po pominięciu pozostałych kolumn, jest dopuszczalny.
+Jego rozwiązanie jest dopuszczalne także dla pełnego
+problemu głównego, po uzupełnieniu zmiennych zerami,
+więc jego wartość stanowi górne ograniczenie
+optymalnej wartości pełnego problemu.
+
+Dualność liniowa z rozdziału
+\ref{prmo:ch:linear-programming-duality} daje
+problem dualny ograniczonego zadania głównego:
+\[
+ \begin{aligned}
+ \max_{\pi,\alpha}\quad&b^T\pi+\sum_{i=1}^r\alpha_i,\\
+ \text{przy}\quad&
+ (A_iv_{ik})^T\pi+\alpha_i\leq c_i^Tv_{ik}
+                  \quad(k\in K_i, 1\leq i\leq r),\\
+ &\pi\in\mathbb R^m,\quad\alpha\in\mathbb R^r .
+ \end{aligned}
+\]
+Zmienne \(\pi\) są mnożnikami równań sprzęgających,
+a \(\alpha_i\) mnożnikami warunku normalizacji wag.
+Oba rodzaje mnożników są swobodne co do znaku,
+ponieważ odpowiednie ograniczenia są równaniami.
+
+Dla dowolnego wierzchołka \(v_{ik}\) koszt zredukowany
+względem tej pary mnożników wynosi
+\[
+ \bar c_{ik}=(c_i-A_i^T\pi)^Tv_{ik}-\alpha_i.
+\]
+Problem wyceny kolumn w bloku \(i\) polega na obliczeniu
+\[
+ \delta_i=\min_{x\in X_i}(c_i-A_i^T\pi)^Tx-\alpha_i.
+\]
+Funkcja jest liniowa i minimum istnieje na zwartym
+\(X_i\); ponadto istnieje minimizator będący jednym
+z punktów reprezentacji \(v_{ik}\), gdyż wartość
+dowolnej kombinacji wypukłej jest kombinacją wartości
+funkcji liniowej.
+
+\begin{twierdzenie}[Kryterium zakończenia generowania kolumn]
+\label{prmo:thm:column-generation}
+Załóżmy, że ograniczony problem główny jest dopuszczalny,
+a \((\lambda,\pi,\alpha)\) jest parą optymalnych
+rozwiązań prymalnego i dualnego zadania ograniczonego.
+Jeśli \(\delta_i\geq0\) dla każdego \(i\),
+to \(\lambda\) po uzupełnieniu zerami jest optymalne
+dla pełnego problemu. Jeżeli \(\delta_i<0\), to
+istnieje kolumna bloku \(i\) nieużywana w zadaniu
+ograniczonym, która narusza nierówność dualną.
+Algorytm dodający co najmniej jedną taką nową kolumnę
+w każdym kroku, dokładnie rozwiązujący zadania główne
+i wyceny, kończy się po skończonej liczbie kroków.
+\end{twierdzenie}
+\begin{proof}
+Jeżeli wszystkie \(\delta_i\geq0\), to dla każdej
+kolumny \(\bar c_{ik}\geq0\).
+Zatem \((\pi,\alpha)\) jest dopuszczalne dla pełnego
+problemu dualnego. Równość wartości ograniczonych
+problemów prymalnego i dualnego, zapewniona przez
+twierdzenie \ref{prmo:thm:lp-strong-duality},
+pozostaje równością wartości tej dopuszczalnej
+pary po rozszerzeniu do pełnego problemu.
+Słaba dualność daje optymalność.
+Jeżeli \(\delta_i<0\), minimum liniowe jest osiągane
+w pewnym punkcie \(v_{ik}\) o ujemnym koszcie zredukowanym.
+Kolumna nie mogła należeć do \(K_i\), ponieważ
+\((\pi,\alpha)\) spełnia wszystkie jej nierówności dualne.
+Dodanie kolumn zachowuje dopuszczalność zadania
+ograniczonego, a liczba dostępnych kolumn jest skończona.
+W każdym niekończącym kroku dodajemy co najmniej jedną
+dotąd nieużywaną, więc kroków tego rodzaju jest skończenie
+wiele.
+\end{proof}
+
+Zadanie ograniczone jest ograniczone z dołu i ma minimum,
+jeśli jest dopuszczalne, ponieważ zmienne każdego
+bloku są wagami kombinacji wypukłej.
+Jeżeli początkowy zestaw kolumn nie daje dopuszczalności,
+trzeba znaleźć dopuszczalny problem początkowy,
+na przykład przez oddzielną fazę z dodatkowymi zmiennymi.
+Samo znalezienie kolumny o ujemnym koszcie zredukowanym
+nie oznacza, że wartość zadania ograniczonego spadnie
+ściśle po jej dodaniu: może przeszkodzić degeneracja
+lub brak drugiej potrzebnej kolumny.
+
+\begin{przyklad}[Generowanie kolumn bez natychmiastowego spadku]
+\label{prmo:ex:column-generation}
+Niech \(X_1=X_2=[0,2]\), a zadanie minimalizuje
+\(x_1+3x_2\) przy warunku \(x_1+x_2=2\).
+Początkowo w pierwszym bloku używamy wyłącznie
+wierzchołka 0, w drugim wyłącznie wierzchołka 2.
+Jedyną kombinacją jest \((0,2)\), a koszt wynosi 6.
+Optymalne mnożniki ograniczonego problemu to na przykład
+\(\pi=3\), \(\alpha_1=\alpha_2=0\), co daje wartość
+dualną 6.
+Wycena pierwszego bloku dla wierzchołka 2 daje
+\(2-3\cdot2=-4\), więc dodajemy tę kolumnę.
+Ponieważ nadal w drugim bloku używamy tylko punktu 2,
+równanie sprzęgające wymusza \(x_1=0\) i koszt pozostaje 6.
+Możemy wówczas wybrać optymalne mnożniki
+\(\pi=1\), \(\alpha_1=0\), \(\alpha_2=4\)
+(dualna wartość \(2+4=6\)).
+Wycena dla wierzchołka 0 w drugim bloku daje \(-4\).
+Po jego dodaniu otrzymujemy \((2,0)\) z kosztem 2.
+Pełna para dualna \(\pi=1\), \(\alpha_1=\alpha_2=0\)
+jest dopuszczalna i ma wartość 2, co certyfikuje optimum.
+\end{przyklad}
+
+\section{Dekompozycja Bendersa: funkcja wartości}
+
+Rozważmy problem dwuetapowy w sensie algebraicznym:
+\[
+ \min_{y\in Y,\,x\geq0}
+ \{d^Ty+q^Tx: Ax\geq b-By\},
+\]
+gdzie \(Y\subseteq\mathbb R^p\), \(A\in\mathbb R^{m\times n}\),
+\(B\in\mathbb R^{m\times p}\), \(b\in\mathbb R^m\),
+\(q\in\mathbb R^n\), \(d\in\mathbb R^p\).
+Zbiór \(Y\) może zawierać ograniczenia całkowitości.
+Dla ustalonej decyzji \(y\) definiujemy funkcję wartości
+\[
+ \varphi(y)=\inf\{q^Tx: x\geq0,\ Ax\geq b-By\}.
+\]
+Zatem problem pierwotny ma wartość
+\(\inf_{y\in Y}(d^Ty+\varphi(y))\)
+z wyłączeniem niedopuszczalnych decyzji
+(przypisujemy im \(+\infty\)).
+Zadanie główne może używać zmiennej \(\theta\),
+która przybliża \(\varphi(y)\) od dołu.
+
+\begin{twierdzenie}[Cięcia optymalności Bendersa]
+\label{prmo:thm:benders-optimality}
+Dla każdego \(p_0\in\mathbb R^m\) spełniającego
+\(p_0\geq0\) i \(A^Tp_0\leq q\) mamy nierówność
+\[
+ \varphi(y)\geq p_0^T(b-By)
+\]
+dla wszystkich decyzji \(y\) o dopuszczalnym
+podproblemie. Jeśli dla pewnego \(\bar y\)
+podproblem jest dopuszczalny i ograniczony z dołu,
+istnieje \(\bar p\geq0\), \(A^T\bar p\leq q\)
+z \(\varphi(\bar y)=\bar p^T(b-B\bar y)\).
+\end{twierdzenie}
+\begin{proof}
+Dla \(Ax\geq b-By\), \(x\geq0\), nieujemności
+\(p_0\) oraz \(q-A^Tp_0\geq0\) otrzymujemy
+\[
+ q^Tx\geq p_0^TAx\geq p_0^T(b-By).
+\]
+Bierzemy kres dolny względem \(x\).
+Dla ustalonego \(\bar y\) podproblem można zapisać
+w postaci standardowej
+\[
+ Ax-s=b-B\bar y,\qquad x,s\geq0,
+ \qquad \min(q^Tx+0^Ts).
+\]
+Dualność względem równania daje ograniczenia
+\(A^T\bar p\leq q\), \(-\bar p\leq0\).
+Z dopuszczalności i skończonego kresu podproblemu
+wynika przez twierdzenie \ref{prmo:thm:lp-strong-duality}
+istnienie optimum dualnego i równość wartości.
+\end{proof}
+
+Nierówność \(\theta\geq p_0^T(b-By)\) jest więc poprawnym
+cięciem epigrafowym. W przypadku osiągnięcia optimum
+dualnego w \(\bar y\) cięcie jest dokładne dla
+\(y=\bar y\).
+
+\begin{twierdzenie}[Cięcia dopuszczalności Bendersa]
+\label{prmo:thm:benders-feasibility}
+Dla ustalonego \(y\) podproblem
+\(Ax\geq b-By\), \(x\geq0\) jest niedopuszczalny wtedy
+i tylko wtedy, gdy istnieje \(w\in\mathbb R^m\)
+takie, że
+\[
+ w\geq0,\qquad A^Tw\leq0,\qquad
+                  w^T(b-By)>0.
+\]
+Zatem każda para \(w\geq0\), \(A^Tw\leq0\)
+wyznacza poprawną nierówność dopuszczalności
+\(w^T(b-By)\leq0\) w zadaniu głównym.
+\end{twierdzenie}
+\begin{proof}
+Dla dopuszczalnego \(x\geq0\) mamy
+\(w^T(b-By)\leq w^TAx\leq0\), więc certyfikat
+z wartością dodatnią przeczy dopuszczalności.
+Odwrotnie, zapisujemy układ
+\(Ax-s=b-By\), \(x,s\geq0\).
+Jeżeli jest niedopuszczalny, twierdzenie
+\ref{prmo:thm:farkas-equality}
+dla macierzy \((A,-I_m)\) daje wektor \(z\) spełniający
+\[
+ A^Tz\geq0,\qquad -z\geq0,\qquad
+ (b-By)^Tz<0.
+\]
+Dla \(w=-z\) otrzymujemy wszystkie wymagane znaki.
+\end{proof}
+
+Nierówności dopuszczalności eliminują jedynie takie
+decyzje \(y\), które nie mogą wystąpić w rozwiązaniu
+pierwotnym. Nierówności optymalności nie eliminują
+dopuszczalnej decyzji, lecz ograniczają jej przewidywany
+koszt z dołu.
+
+\section{Algorytm Bendersa z decyzjami skończonymi}
+
+\begin{twierdzenie}[Skończoność dokładnej dekompozycji]
+\label{prmo:thm:benders-finite}
+Niech \(Y\) będzie skończonym niepustym zbiorem decyzji
+i niech każdy dopuszczalny podproblem ciągły ma
+skończoną wartość. Załóżmy istnienie znanej stałej
+\(L_0\in\mathbb R\) z \(\varphi(y)\geq L_0\)
+dla każdej dopuszczalnej decyzji.
+Zadanie główne minimalizuje \(d^Ty+\theta\)
+przy \(y\in Y\), \(\theta\geq L_0\) i wszystkich
+dotąd wygenerowanych cięciach optymalności
+i dopuszczalności. Wybieramy jego dokładne optimum,
+rozwiązujemy dokładnie podproblem przy wybranym \(y\),
+dodajemy odpowiednie cięcie z twierdzenia
+\ref{prmo:thm:benders-optimality} albo
+\ref{prmo:thm:benders-feasibility}, a przy podproblemie
+dopuszczalnym aktualizujemy najlepszą wartość
+rozwiązania pierwotnego.
+Jeśli kończymy, gdy problem główny jest niedopuszczalny
+lub jego wartość osiąga znaną wartość najlepszego
+rozwiązania, algorytm ma co najwyżej \(|Y|\) niekończących
+iteracji z rozwiązaniem podproblemu i zwraca optimum
+globalne albo potwierdza niedopuszczalność.
+\end{twierdzenie}
+\begin{proof}
+Każde cięcie dopuszczalności jest spełnione dla
+decyzji pierwotnie dopuszczalnych. Dla każdej takiej
+decyzji \(y\), punkt \((y,\varphi(y))\) spełnia
+również wszystkie cięcia optymalności i dolną granicę.
+Zatem problem główny daje dolne ograniczenie wartości
+optymalnej problemu pierwotnego. Zbiór decyzji jest
+skończony, a \(\theta\) ograniczona z dołu, więc
+jeśli problem główny jest niepusty, osiąga minimum.
+Jeżeli jest pusty, problem pierwotny jest niedopuszczalny.
+Jeśli dolna granica osiąga znaną wartość dopuszczalną,
+to obie są równe optimum.
+
+Jeżeli wybrana decyzja już miała niedopuszczalny
+podproblem, poprzednie cięcie dopuszczalności by ją
+odrzuciło, gdyż było naruszone dokładnie dla tamtej
+decyzji. Jeśli wcześniej rozwiązaliśmy jej dopuszczalny
+podproblem, dodane wówczas cięcie optymalności
+wymusza \(\theta\geq\varphi(y)\).
+Wartość problemu głównego dla takiej decyzji jest więc
+co najmniej równa wartości wcześniej obliczonego
+rozwiązania, a ta nie jest mniejsza niż bieżąca
+najlepsza wartość. Wtedy algorytm już powinien zakończyć
+się z certyfikatem globalnym.
+Każdy krok, który nie kończy algorytmu, rozpatruje
+zatem nową decyzję ze skończonego zbioru \(Y\).
+Stąd żądana granica liczby podproblemów.
+\end{proof}
+
+Założenie skończonego \(Y\) służy powyższemu prostemu
+dowodowi. Ogólniejsze przypadki dekompozycji Bendersa
+dla nieskończonych wielościanów decyzji opierają się
+na geometrii wielościanu dualnego; nie wynikają
+automatycznie z tego dowodu.
+
+\begin{przyklad}[Cięcie optymalności]
+\label{prmo:ex:benders-cost}
+Niech \(y\in\{0,1\}\), \(x\geq0\),
+\(x\geq 2-y\), a funkcja celu wynosi \(4y+3x\).
+Podproblem ma wartość \(\varphi(y)=3(2-y)\),
+a jego dualny zbiór dopuszczalny to \([0,3]\).
+Przy \(y=0\) uzyskujemy koszt 6 i mnożnik \(p_0=3\),
+dający cięcie \(\theta\geq6-3y\).
+Zatem problem główny z tym cięciem ma wartość
+\(\min_{y\in\{0,1\}}(4y+6-3y)=6\),
+równą znanej wartości dopuszczalnej.
+Optimum wynosi 6 przy \(y=0,x=2\).
+\end{przyklad}
+
+\begin{przyklad}[Cięcie dopuszczalności]
+\label{prmo:ex:benders-infeasible}
+Rozważmy \(y\in\{0,1\}\) i podproblem dla \(x\geq0\):
+\[
+ x\geq2-3y,\qquad -x\geq-1.
+\]
+Dla \(y=0\) sprzeczność wynika z \(x\geq2\), \(x\leq1\).
+Wektor \(w=(1,1)^T\) jest nieujemny,
+\(A^Tw=1-1=0\), a
+\(w^T(b-By)=1-3y\) przy \(y=0\) jest dodatnie.
+Otrzymujemy cięcie \(1-3y\leq0\), które przy binarności
+wymusza \(y=1\). Dla tej wartości podproblem jest
+dopuszczalny, na przykład \(x=0\).
+\end{przyklad}
+
+\begin{center}
+\begin{minipage}{0.94\linewidth}
+\centering
+\begin{tikzpicture}[x=3cm,y=.75cm]
+ \draw[->] (-.05,0)--(1.17,0) node[right] {$y$};
+ \draw[->] (0,-.08)--(0,7) node[above] {$\theta$};
+ \draw[blue,thick] (0,6)--(1,3);
+ \fill[blue] (0,6) circle(1.7pt) node[left] {$(0,6)$};
+ \fill[blue] (1,3) circle(1.7pt) node[right] {$(1,3)$};
+ \node[blue,above right] at (.3,5.1) {$\theta=6-3y$};
+ \draw[dashed] (1,0)--(1,3);
+ \node[below] at (1,0) {$1$};
+\end{tikzpicture}
+
+Cięcie optymalności w przykładzie \ref{prmo:ex:benders-cost}
+jest dokładne dla obu decyzji binarnych.
+\end{minipage}
+\end{center}
+
+\section{Porównanie obu konstrukcji}
+
+W dekompozycji Dantziga--Wolfe'a wykorzystujemy
+reprezentację punktów każdego bloku jako kombinacji
+wypukłych jego punktów reprezentujących. Poszukiwanie
+nowej kolumny sprowadza się do minimalizacji funkcji
+liniowej w bloku, przy cenach dualnych pochodzących
+z problemu głównego. W dekompozycji Bendersa
+zachowujemy w zadaniu głównym wybrane zmienne decyzji,
+a pozostałe eliminujemy poprzez funkcję wartości
+podproblemu. Optymalne rozwiązania dualne oraz
+certyfikaty niedopuszczalności dostarczają nierówności.
+W obu metodach aktualny problem główny daje określony
+rodzaj granicy wartości, ale kierunek tej granicy
+jest różny: ograniczony zbiór kolumn daje w minimalizacji
+górne ograniczenie, ograniczony zbiór poprawnych cięć
+Bendersa daje dolne.
+
+Nie należy utożsamiać generowania kolumn dla relaksacji
+LP z rozwiązaniem zadania całkowitoliczbowego.
+Jeżeli problem główny ma dodatkowe warunki całkowitości,
+potrzebne są dodatkowe mechanizmy, na przykład
+generowanie kolumn w węzłach metody podziału i ograniczeń.
+Podobnie jeżeli podproblem Bendersa jest niewypukły,
+mnożniki z lokalnego optimum nie zapewniają same
+globalnie poprawnego cięcia.
