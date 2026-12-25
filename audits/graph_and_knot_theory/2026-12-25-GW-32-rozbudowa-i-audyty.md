@@ -25,3 +25,6 @@ Dwa pełne przykłady: kontrprzykład do wystarczalności nierówności stożka 
 
 ## Kontrola końcowa
 Blob `769a23fc031062edb750a6f6e24641d415c6ce11`. Reader: 65 dokumentów, 1640 etykiet, 1417/1417 odsyłaczy, 0 ostrzeżeń/niejednoznacznych/brakujących/duplikatów, context 0. Strict 65/65 exit 0. Pełny lokalny PDF gw32b: 769 stron, 5085148 B, bez ostrzeżeń i błędów; po pierwszym składzie wydzielono długą krotkę współczynników w osobnym wzorze. Oględziny fizyczne 741–752 (rozdział 742–749), oba rysunki czytelne i osadzone przy właściwych miejscach, bez kolizji.
+
+## Formalny odbiór (2026-12-25)
+Źródło `1eaa9b4a69cca8a6eab6fdd3b3699ee73115beb0`: dedykowany GW32 51709360008, canonical 51709359915, router3 51709360004, router2 51709360110, scope 51709359904, polszczyzna 51709359920, mapa 51709359912, notation 51709359901 PASS. Canonical potwierdzony na poziomie zadania. Odrębne przebiegi AM I/II 51709367444 i 51709367445 zatrzymały się na etapie scope; ich walidacje pominięto, a źródła AM I/II i ich konfiguracje nie były zmieniane. Nie jest to globalny odbiór całej biblioteki.
