@@ -540,5 +540,29 @@ class ProgrammingIntegration(unittest.TestCase):
             self.assertEqual(sum(l.name==label for l in owner.labels),1)
         self.assertTrue(all(r.target in labels or r.target in refs for r in doc.references))
 
+    def test_proximal_methods_identity_and_refs(self):
+        root=ROOT/"chapters/pl"
+        p=next((root/"mathematical_programming").glob("25-*.tex"))
+        doc=parse_document(p.read_text(encoding="utf-8"),p.relative_to(ROOT).as_posix())
+        self.assertEqual(doc.id,"PRMO-25")
+        self.assertFalse(doc.warnings,doc.warnings)
+        labels={l.name for l in doc.labels}
+        self.assertEqual(len(labels),len(doc.labels))
+        for name in ("prmo:thm:prox-point-convergence","prmo:thm:ista-rate","prmo:thm:fista-rate","prmo:prop:soft-thresholding"):
+            self.assertIn(name,labels)
+        for previous in (root/"mathematical_programming").glob("*.tex"):
+            if previous!=p:
+                old=parse_document(previous.read_text(encoding="utf-8"),previous.relative_to(ROOT).as_posix())
+                labels.update(l.name for l in old.labels)
+        refs={r.target for r in doc.references if r.command=="atlasref"}
+        self.assertEqual(refs,{"AWY-23::awy:def:proximal-map","AWY-23::awy:thm:prox-resolvent","AWY-24::awy:thm:moreau-smooth-gradient","AWY-23::awy:ex:prox-projection","AWY-09::awy:thm:subgradient-sum-rule","AWY-06::awy:thm:descent-lemma","AWY-08::awy:ex:absolute-subdifferential"})
+        for ref in refs:
+            mod,label=ref.split("::")
+            path=next((root/"convex_analysis").glob(mod.split("-")[1]+"-*.tex"))
+            owner=parse_document(path.read_text(encoding="utf-8"),path.relative_to(ROOT).as_posix())
+            self.assertEqual(owner.id,mod)
+            self.assertEqual(sum(l.name==label for l in owner.labels),1)
+        self.assertTrue(all(r.target in labels or r.target in refs for r in doc.references))
+
 if __name__=="__main__":
     unittest.main()
