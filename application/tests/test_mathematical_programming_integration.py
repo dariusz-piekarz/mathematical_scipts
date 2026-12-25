@@ -148,5 +148,23 @@ class ProgrammingIntegration(unittest.TestCase):
         self.assertEqual(sum(l.name=="thm:lin15-plu" for l in other.labels),1)
         self.assertTrue(all(r.target in labels or r.target in refs for r in doc.references))
 
+    def test_simplex_variants_identity_and_refs(self):
+        root=ROOT/"chapters/pl"
+        p=next((root/"mathematical_programming").glob("07-*.tex"))
+        doc=parse_document(p.read_text(encoding="utf-8"),p.relative_to(ROOT).as_posix())
+        self.assertEqual(doc.id,"PRMO-07")
+        self.assertFalse(doc.warnings,doc.warnings)
+        labels={l.name for l in doc.labels}
+        self.assertEqual(len(labels),len(doc.labels))
+        for first in (root/"mathematical_programming").glob("0[1-6]-*.tex"):
+            labels|={l.name for l in parse_document(first.read_text(encoding="utf-8"),first.relative_to(ROOT).as_posix()).labels}
+        refs={r.target for r in doc.references if r.command=="atlasref"}
+        self.assertEqual(refs,{"LA-15::thm:lin15-plu"})
+        owner=next((root/"linear_algebra").glob("15-*.tex"))
+        other=parse_document(owner.read_text(encoding="utf-8"),owner.relative_to(ROOT).as_posix())
+        self.assertEqual(other.id,"LA-15")
+        self.assertEqual(sum(l.name=="thm:lin15-plu" for l in other.labels),1)
+        self.assertTrue(all(r.target in labels or r.target in refs for r in doc.references))
+
 if __name__=="__main__":
     unittest.main()
