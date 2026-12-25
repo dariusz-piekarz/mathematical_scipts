@@ -714,5 +714,29 @@ class ProgrammingIntegration(unittest.TestCase):
         self.assertEqual(sum(l.name=="awy:thm:strong-convex-first-order" for l in owner.labels),1)
         self.assertTrue(all(r.target in labels or r.target in refs for r in doc.references))
 
+    def test_global_continuous_identity_and_refs(self):
+        root=ROOT/"chapters/pl"
+        p=next((root/"mathematical_programming").glob("33-*.tex"))
+        doc=parse_document(p.read_text(encoding="utf-8"),p.relative_to(ROOT).as_posix())
+        self.assertEqual(doc.id,"PRMO-33")
+        self.assertFalse(doc.warnings,doc.warnings)
+        labels={l.name for l in doc.labels}
+        self.assertEqual(len(labels),len(doc.labels))
+        for name in ("prmo:thm:mccormick-hull","prmo:thm:lipschitz-branch-bound","prmo:prop:interval-inclusion","prmo:prop:moment-lower"):
+            self.assertIn(name,labels)
+        for previous in (root/"mathematical_programming").glob("*.tex"):
+            if previous!=p:
+                old=parse_document(previous.read_text(encoding="utf-8"),previous.relative_to(ROOT).as_posix())
+                labels.update(l.name for l in old.labels)
+        refs={r.target for r in doc.references if r.command=="atlasref"}
+        self.assertEqual(refs,{"ALG-01::st:V-ideal","AP-01::aa:prz:real-zero-set-not-radical"})
+        paths={"ALG-01":next((root/"algebraic_geometry").glob("01-*.tex")),"AP-01":next((root/"commutative_algebra").glob("01-*.tex"))}
+        for ref in refs:
+            mod,label=ref.split("::")
+            path=paths[mod];owner=parse_document(path.read_text(encoding="utf-8"),path.relative_to(ROOT).as_posix())
+            self.assertEqual(owner.id,mod)
+            self.assertEqual(sum(l.name==label for l in owner.labels),1)
+        self.assertTrue(all(r.target in labels or r.target in refs for r in doc.references))
+
 if __name__=="__main__":
     unittest.main()

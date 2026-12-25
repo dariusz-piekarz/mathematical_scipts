@@ -1,0 +1,3 @@
+# PRMO-06 — korekta składu certyfikatu simpleksowego
+
+W trakcie kontroli PRMO-33 wykryto zastane przepełnienie w PRMO-06 (linia 750–760), także w produkcyjnych logach PRMO-30–32 (16.9624 pt). Wcześniejszy opis braku przepełnień w tych logach był nieprecyzyjny. Przeniesiono wyłącznie długi warunek Aᵀy_B≤c do wzoru wydzielonego; matematyka, przykład i odsyłacze bez zmian. Nowy blob f291148b3740cf909af2442eea829c3068048752. Odczyt zmiany R3/S3/DG-01 potwierdził identyczność wzoru; produkcyjny CI/PDF oczekuje. Dwa dodatkowe przepełnienia w lokalnym podglądzie PRMO-17 i PRMO-19 związane z zastępczym składem bez ekspansji fontów nie występują w produkcyjnym logu.
