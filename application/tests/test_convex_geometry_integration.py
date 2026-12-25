@@ -141,5 +141,30 @@ class ConvexGeometryIntegration(unittest.TestCase):
             self.assertEqual(sum(l.name==label for l in owner.labels),1)
         self.assertTrue(all(r.target in labels or r.target in expected for r in doc.references))
 
+    def test_faces_reader_identity_and_refs(self):
+        names=("01-zbiory-wypukle-i-otoczki.tex","02-wnetrze-wzgledne-domkniecie-i-brzeg.tex",
+               "03-stozki-i-kierunki-recesji.tex","04-rzuty-i-hiperplaszczyzny-podpierajace.tex",
+               "05-funkcja-podparcia-i-zbiory-polarne.tex","06-sciany-punkty-ekstremalne-i-eksponowane.tex")
+        docs=[]
+        for name in names:
+            path=ROOT/"chapters/pl/convex_geometry"/name
+            docs.append(parse_document(path.read_text(encoding="utf-8"),path.relative_to(ROOT).as_posix()))
+        doc=docs[5]
+        self.assertEqual(doc.id,"GWY-06")
+        self.assertEqual(doc.domain,"geometria wypukła")
+        self.assertFalse(doc.warnings)
+        labels=[label.name for d in docs for label in d.labels]
+        self.assertEqual(len(labels),len(set(labels)))
+        self.assertIn("gwy:thm:minkowski-extreme",labels)
+        self.assertIn("gwy:thm:straszewicz",labels)
+        fa09=next((ROOT/"chapters/pl/functional_analysis").glob("09-*.tex"))
+        owner=parse_document(fa09.read_text(encoding="utf-8"),fa09.relative_to(ROOT).as_posix())
+        self.assertEqual(owner.id,"FA-09")
+        expected={"FA-09::thm:krein-milman","FA-09::def:extreme-face9"}
+        self.assertEqual({r.target for r in doc.references if r.command=="atlasref"},expected)
+        for target in expected:
+            self.assertEqual(sum(l.name==target.split("::")[1] for l in owner.labels),1)
+        self.assertTrue(all(r.target in labels or r.target in expected for r in doc.references))
+
 if __name__=="__main__":
     unittest.main()
