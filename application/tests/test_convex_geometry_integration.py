@@ -352,5 +352,32 @@ class ConvexGeometryIntegration(unittest.TestCase):
             self.assertEqual(sum(l.name==label for l in owner.labels),1)
         self.assertTrue(all(r.target in labels or r.target in expected for r in doc.references))
 
+    def test_curvature_reader_identity_and_refs(self):
+        paths=sorted((ROOT/"chapters/pl/convex_geometry").glob("*.tex"))[:16]
+        docs=[parse_document(p.read_text(encoding="utf-8"),p.relative_to(ROOT).as_posix()) for p in paths]
+        self.assertEqual(len(docs),16)
+        doc=docs[15]
+        self.assertEqual(doc.id,"GWY-16")
+        self.assertEqual(doc.domain,"geometria wypukła")
+        self.assertFalse(doc.warnings)
+        labels=[label.name for d in docs for label in d.labels]
+        self.assertEqual(len(labels),len(set(labels)))
+        for name in ("gwy:thm:convex-curvature-nonnegative","gwy:thm:convex-gauss-map-homeo","gwy:thm:support-curvature-radii","gwy:cor:planar-support-perimeter-area"):
+            self.assertIn(name,labels)
+        dg=ROOT/"chapters/pl/differential_geometry_and_topology";am=ROOT/"chapters/pl/mathematical_analysis_ii";az=ROOT/"chapters/pl/complex_analysis_i";gmt=ROOT/"chapters/pl/geometric_measure_theory"
+        dg14=next(dg.glob("14-*.tex"))
+        expected={"DG-14::def:druga-forma-podstawowa":dg14,"DG-14::thm:egregium":dg14,
+                  "AM2-22::ma2:thm:implicit-function":next(am.glob("22-*.tex")),"AM2-21::ma2:thm:inverse-function":next(am.glob("21-*.tex")),
+                  "AM2-35::ma2:thm:curve-c1-length":next(am.glob("35-*.tex")),"GMT-03::lem:hausdorff-threshold-26":next(gmt.glob("03-*.tex")),
+                  "AM2-40::ma2:ex:green-area":next(am.glob("40-*.tex")),"AM2-36::ma2:cor:line-first-speed":next(am.glob("36-*.tex")),
+                  "AZ1-31::az1:thm:convex-criterion":next(az.glob("31-*.tex"))}
+        self.assertEqual({r.target for r in doc.references if r.command=="atlasref"},set(expected))
+        for target,path in expected.items():
+            owner=parse_document(path.read_text(encoding="utf-8"),path.relative_to(ROOT).as_posix())
+            module,label=target.split("::")
+            self.assertEqual(owner.id,module)
+            self.assertEqual(sum(l.name==label for l in owner.labels),1)
+        self.assertTrue(all(r.target in labels or r.target in expected for r in doc.references))
+
 if __name__=="__main__":
     unittest.main()
