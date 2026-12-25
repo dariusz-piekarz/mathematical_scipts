@@ -1,0 +1,730 @@
+% AWY-25
+\chapter{Dywergencje i rzuty Bregmana}
+\label{awy:ch:bregman-divergences}
+\providecommand{\atlasref}[2]{#2}
+
+Kwadrat odległości
+w przestrzeni Hilberta
+można traktować jako różnicę
+pomiaru funkcji kwadratowej
+i jej przybliżenia afinicznego.
+Jeśli zastąpimy tę funkcję
+inną funkcją wypukłą,
+otrzymujemy dywergencję
+Bregmana.
+Nie jest ona na ogół metryką,
+ale zachowuje szereg
+nierówności geometrycznych
+potrzebnych w optymalizacji.
+
+\section{Definicja i podstawowe własności}
+
+\begin{definicja}[Dywergencja Bregmana]
+\label{awy:def:bregman-divergence}
+Niech \(X\) będzie rzeczywistą
+przestrzenią unormowaną,
+a \(f:X\to\mathbb R_{+\infty}\)
+właściwą funkcją wypukłą.
+Niech \(U=\operatorname{int}(\operatorname{dom} f)\ne\varnothing\)
+i załóżmy, że na \(U\)
+funkcja jest różniczkowalna
+w sensie Frécheta.
+Dla \(x\in\operatorname{dom}f\)
+i \(y\in U\) definiujemy
+\[
+ D_f(x,y)=f(x)-f(y)-Df(y)(x-y).
+\]
+Jeżeli \(x\notin\operatorname{dom} f\)
+oraz \(y\in U\),
+przyjmujemy \(D_f(x,y)=+\infty\).
+\end{definicja}
+
+W przestrzeni Hilberta
+zapisujemy ostatni składnik
+jako
+\(\langle\nabla f(y),x-y\rangle\).
+Dywergencja Bregmana mierzy
+różnicę pomiędzy wartością
+funkcji w \(x\)
+a wartością jej afinicznego
+przybliżenia określonego w \(y\).
+Nierówność subgradientowa
+implikuje nieujemność,
+ponieważ \(Df(y)\in\partial f(y)\).
+W szczególności \(D_f(y,y)=0\).
+
+\begin{center}
+\begin{minipage}{0.94\linewidth}
+\centering
+\begin{tikzpicture}[x=1.6cm,y=1.6cm,>=stealth]
+\draw[gray!65,->] (-.25,0)--(2.85,0) node[right] {\(t\)};
+\draw[gray!65,->] (0,-.55)--(0,2.7) node[above] {\(r\)};
+\draw[blue!75!black,thick,domain=0:2.55,samples=60] plot (\x,{.36*\x*\x});
+\node[blue!75!black] at (1.85,2.08) {\(f(t)\)};
+\draw[orange!80!black,thick] (.15,-.252)--(2.65,1.548);
+\draw[dashed,gray] (1,0) node[below] {\(y\)} -- (1,.36);
+\draw[dashed,gray] (2.25,0) node[below] {\(x\)} -- (2.25,1.8225);
+\fill (1,.36) circle (1.3pt);
+\fill (2.25,1.8225) circle (1.3pt);
+\fill (2.25,1.26) circle (1.3pt);
+\draw[<->,very thick,teal!70!black] (2.25,1.26)--(2.25,1.8225);
+\node[teal!70!black,right] at (2.25,1.55) {\(D_f(x,y)\)};
+\node[orange!80!black] at (1.55,-.55) {\(f(y)+f'(y)(t-y)\)};
+\end{tikzpicture}
+
+\small Dywergencja Bregmana
+jest pionową różnicą
+między wykresem funkcji
+a prostą styczną w punkcie \(y\).
+\end{minipage}
+\end{center}
+
+\begin{stwierdzenie}[Własności i oszacowania dywergencji]
+\label{awy:prop:bregman-bounds}
+Niech \(f\) spełnia założenia
+Definicji~\ref{awy:def:bregman-divergence}.
+Zachodzą następujące własności:
+\begin{enumerate}
+\item dla ustalonego \(y\in U\)
+      funkcja
+      \(x\mapsto D_f(x,y)\)
+      jest wypukła; jeśli \(f\)
+      jest półciągła od dołu,
+      to dywergencja względem
+      pierwszego argumentu
+      jest także półciągła od dołu;
+\item jeśli \(f\) jest ściśle
+      wypukła na dziedzinie
+      efektywnej, to dla
+      \(x\in\operatorname{dom} f\) i \(y\in U\)
+      zachodzi
+      \(D_f(x,y)=0\)
+      wtedy i tylko wtedy,
+      gdy \(x=y\);
+\item jeśli \(f\) jest
+      \(\mu\)-silnie wypukła,
+      to
+      \[
+       D_f(x,y)\geq\frac\mu2\|x-y\|^2
+       \qquad(x\in\operatorname{dom}f,\ y\in U);
+      \]
+\item jeśli \(Df\) jest
+      \(L\)-lipschitzowskie
+      na \(U\), to
+      \[
+       D_f(x,y)\leq\frac L2\|x-y\|^2
+                                   \qquad(x,y\in U).
+      \]
+\end{enumerate}
+\end{stwierdzenie}
+\begin{proof}
+Dla ustalonego \(y\)
+dywergencja jest funkcją \(f\)
+pomniejszoną o ciągłą
+funkcję afiniczną,
+co daje punkt 1.
+Jeżeli \(D_f(x,y)=0\)
+dla \(x\ne y\), to
+afiniczna funkcja
+\(a(z)=f(y)+Df(y)(z-y)\)
+podpiera \(f\) i spełnia
+\(a(x)=f(x)\), \(a(y)=f(y)\).
+Dla \(0<t<1\)
+z wypukłości wynika
+\[
+ a((1-t)y+tx)\leq f((1-t)y+tx)
+       \leq(1-t)f(y)+tf(x)=a((1-t)y+tx).
+\]
+Zatem funkcja jest afiniczna
+na odcinku \([y,x]\),
+sprzecznie ze ścisłą
+wypukłością.
+Punkt 3 jest
+poprawioną nierównością
+subgradientową
+ze Stwierdzenia~\ref{awy:prop:strong-subgradient-monotone}
+dla \(Df(y)\in\partial f(y)\).
+W punkcie 4 stosujemy
+argument z dowodu lematu
+o spadku (Twierdzenie~\ref{awy:thm:descent-lemma}),
+tym razem w przestrzeni
+unormowanej, bez użycia
+iloczynu skalarnego.
+Dla \(x,y\in U\) i \(h=x-y\)
+funkcja
+\(\varphi(t)=f(y+th)\)
+jest różniczkowalna na
+otwartym przedziale
+zawierającym \([0,1]\),
+ponieważ \(U\) jest otwarty
+i wypukły.
+Jej pochodna
+\(\varphi'(t)=Df(y+th)(h)\)
+jest ciągła,
+a z warunku Lipschitza
+\[
+ |\varphi'(t)-\varphi'(0)|
+                          \leq Lt\|h\|^2
+                         \qquad(0\leq t\leq1).
+\]
+Zatem z twierdzenia Newtona--Leibniza
+i klasycznej całki Riemanna
+\[
+ D_f(x,y)=\int_0^1
+             (\varphi'(t)-\varphi'(0))\,dt
+     \leq L\|h\|^2\int_0^1 t\,dt
+     =\tfrac L2\|h\|^2.
+\]
+\end{proof}
+
+\begin{przyklad}[Kwadrat normy i brak własności metrycznych]
+\label{awy:ex:bregman-quadratic-nonmetric}
+Dla rzeczywistej przestrzeni
+Hilberta i
+\(f(x)=\tfrac12\|x\|^2\)
+otrzymujemy
+\[
+ D_f(x,y)=\tfrac12\|x-y\|^2.
+\]
+Dywergencja jest wtedy
+symetryczna,
+ale nawet w tym przypadku
+nie spełnia nierówności
+trójkąta: na \(\mathbb R\)
+\[
+ D_f(0,2)=2>1=D_f(0,1)+D_f(1,2).
+\]
+Ogólna dywergencja nie musi
+być nawet symetryczna.
+Dla \(f(t)=e^t\)
+\[
+ D_f(1,0)=e-2,\qquad D_f(0,1)=1.
+\]
+Są to różne liczby.
+\end{przyklad}
+
+\section{Identyczności trzypunktowe i dualność}
+
+\begin{stwierdzenie}[Identyczność trzypunktowa]
+\label{awy:prop:bregman-three-point}
+Dla \(x\in\operatorname{dom}f\)
+oraz \(y,z\in U\)
+zachodzi
+\[
+ D_f(x,z)-D_f(x,y)-D_f(y,z)
+                 =(Df(y)-Df(z))(x-y).
+\]
+W szczególności dla \(x,y\in U\)
+\[
+ D_f(x,y)+D_f(y,x)
+                  =(Df(x)-Df(y))(x-y).
+\]
+\end{stwierdzenie}
+\begin{proof}
+Wszystkie występujące
+wartości funkcji są
+skończone.
+Rozpisując definicję
+dywergencji po lewej stronie
+pierwszego wzoru,
+otrzymujemy
+\begin{align*}
+ &f(x)-f(z)-Df(z)(x-z)\\
+ &\quad-f(x)+f(y)+Df(y)(x-y)\\
+ &\quad-f(y)+f(z)+Df(z)(y-z)\\
+ &=(Df(y)-Df(z))(x-y).
+\end{align*}
+Dla \(z=x\) (gdy \(x\in U\))
+i \(D_f(x,x)=0\)
+wystarczy zmienić znak
+obu stron.
+\end{proof}
+
+\begin{twierdzenie}[Dywergencja funkcji sprzężonej]
+\label{awy:thm:bregman-legendre-dual}
+Niech \(H\) będzie rzeczywistą
+skończenie wymiarową
+przestrzenią Hilberta,
+a \(f:H\to\mathbb R_{+\infty}\)
+właściwą wypukłą funkcją
+półciągłą od dołu
+typu Legendre'a
+w sensie AWY-13.
+Dla wszystkich \(x,y\in U\)
+zachodzi
+\[
+ D_f(x,y)=D_{f^*}(\nabla f(y),\nabla f(x)).
+\]
+\end{twierdzenie}
+\begin{proof}
+Twierdzenie~\ref{awy:thm:legendre-duality}
+daje właściwości funkcji
+sprzężonej typu Legendre'a:
+\(\nabla f\) odwzorowuje \(U\)
+bijektywnie na
+\(\operatorname{int}(\operatorname{dom}f^*)\),
+a odwrotnością jest
+\(\nabla f^*\).
+Niech \(p=\nabla f(x)\)
+i \(q=\nabla f(y)\).
+Z równości Fenchela--Younga
+wynika
+\[
+ f^*(p)=\langle p,x\rangle-f(x),
+ \qquad
+ f^*(q)=\langle q,y\rangle-f(y).
+\]
+Ponadto \(\nabla f^*(p)=x\).
+Podstawiając do definicji
+dywergencji otrzymujemy
+\begin{align*}
+ D_{f^*}(q,p)
+ &=f^*(q)-f^*(p)-\langle x,q-p\rangle\\
+ &=f(x)-f(y)-\langle q,x-y\rangle
+  =D_f(x,y).
+\end{align*}
+\end{proof}
+
+Odwrócenie argumentów
+w tej identyczności jest
+istotne, ponieważ
+dywergencja Bregmana
+nie jest na ogół symetryczna.
+Nie wystarczy wymienić
+funkcji na jej sprzężenie
+bez zmiany kolejności argumentów.
+
+\section{Rzuty Bregmana}
+
+\begin{definicja}[Rzut Bregmana na zbiór]
+\label{awy:def:bregman-projection}
+Niech \(C\subseteq X\)
+będzie niepustym domkniętym
+zbiorem wypukłym,
+takim że
+\(C\cap\operatorname{dom} f\ne\varnothing\).
+Dla \(y\in U\) definiujemy
+zbiór rzutów Bregmana
+przez
+\[
+ P_C^f(y)=\operatorname*{argmin}_{x\in C}D_f(x,y).
+\]
+Gdy ten zbiór
+jest jednoelementowy,
+utożsamiamy go z jego
+jedynym elementem.
+\end{definicja}
+
+Jest to minimalizacja
+względem pierwszego argumentu
+dywergencji.
+Minimalizacja względem
+drugiego argumentu
+jest innym problemem
+i nie musi być wypukła.
+Dla funkcji kwadratowej
+z Przykładu~\ref{awy:ex:bregman-quadratic-nonmetric}
+mamy
+\(P_C^f=P_C\)
+w przestrzeni Hilberta,
+czyli otrzymujemy zwykły
+rzut metryczny.
+
+\begin{twierdzenie}[Istnienie i jednoznaczność rzutu]
+\label{awy:thm:bregman-projection-existence}
+Niech \(X\) będzie rzeczywistą
+przestrzenią Banacha,
+a \(f\) będzie właściwą
+wypukłą funkcją półciągłą
+od dołu w normie
+i spełnia założenia
+Definicji~\ref{awy:def:bregman-divergence}.
+Niech \(C\) spełnia założenia
+Definicji~\ref{awy:def:bregman-projection},
+a \(y\in U\).
+\begin{enumerate}
+\item Jeśli \(f\) jest
+      \(\mu\)-silnie wypukła
+      dla pewnego \(\mu>0\),
+      rzut Bregmana istnieje
+      i jest jednoznaczny.
+\item W skończonym wymiarze
+      istnienie zachodzi także,
+      jeśli funkcja
+      \(D_f(\cdot,y)+\iota_C\)
+      ma co najmniej jeden
+      niepusty ograniczony
+      zbiór podpoziomowy.
+      Jeżeli \(f\) jest ściśle
+      wypukła na dziedzinie,
+      minimizator jest jedyny.
+\end{enumerate}
+\end{twierdzenie}
+\begin{proof}
+Funkcja
+\[
+ F(x)=D_f(x,y)+\iota_C(x)
+\]
+jest właściwa z niepustości
+przecięcia dziedzin,
+wypukła i półciągła od dołu.
+Odejmowanie ciągłej
+funkcji afinicznej
+zachowuje stałą
+silnej wypukłości.
+Dodanie wypukłego wskaźnika
+ogranicza dziedzinę,
+więc dla dwóch punktów
+o skończonych wartościach \(F\)
+nierówność silnej wypukłości
+pozostaje ta sama.
+Stąd w punkcie 1
+funkcja \(F\) jest
+\(\mu\)-silnie wypukła,
+a Twierdzenie~\ref{awy:thm:strong-convex-banach-minimum}
+daje istnienie
+i jednoznaczność minimum.
+
+W punkcie 2
+niepusty ograniczony
+zbiór podpoziomowy \(F\)
+jest zwarty, bo jest
+domknięty i skończenie wymiarowy.
+Funkcja półciągła
+od dołu przyjmuje
+na nim skończone minimum,
+a poza podpoziomem
+wartości przekraczają
+jego poziom.
+Jest to więc minimum
+globalne.
+Jeżeli \(f\) jest ściśle
+wypukła, to także \(F\)
+jest ściśle wypukła
+na dziedzinie efektywnej,
+więc ma najwyżej
+jeden minimizator.
+\end{proof}
+
+Istnienie nie zapewnia,
+że rzut leży
+we wnętrzu dziedziny efektywnej \(f\).
+Warunek ten trzeba osobno
+sprawdzić przed stosowaniem
+gradientu w punkcie rzutu.
+
+\begin{twierdzenie}[Charakteryzacja wariacyjna rzutu]
+\label{awy:thm:bregman-projection-variational}
+Niech \(C,y,f\) spełniają
+założenia z poprzedniego
+twierdzenia.
+Dla \(p\in C\cap U\)
+równoważne są warunki:
+\begin{enumerate}
+\item \(p\in P_C^f(y)\);
+\item
+      \[
+        (Df(p)-Df(y))(u-p)\geq0
+            \qquad(u\in C\cap\operatorname{dom} f);
+      \]
+\item
+      \[
+        D_f(u,y)\geq D_f(u,p)+D_f(p,y)
+            \qquad(u\in C\cap\operatorname{dom} f).
+      \]
+\end{enumerate}
+Jeżeli ponadto \(C\)
+jest podprzestrzenią afiniczną
+i zachodzi warunek 1,
+to w punkcie 3 jest równość
+dla każdego
+\(u\in C\cap\operatorname{dom} f\).
+\end{twierdzenie}
+\begin{proof}
+Załóżmy warunek 1.
+Dla \(u\in C\cap\operatorname{dom} f\)
+i \(t>0\) dostatecznie małego
+punkt \(p+t(u-p)\)
+należy do \(C\cap U\):
+z wypukłości \(C\)
+dla \(0<t<1\)
+i z faktu \(p\in U\).
+Minimalność daje
+\[
+ D_f(p+t(u-p),y)-D_f(p,y)\geq0.
+\]
+Dzielimy przez \(t\)
+i przechodzimy do granicy
+\(t\downarrow0\)
+korzystając z różniczkowalności
+w \(p\).
+Otrzymujemy warunek 2.
+Odwrotnie, z nierówności
+subgradientowej w \(p\)
+\[
+ D_f(u,y)-D_f(p,y)
+     \geq(Df(p)-Df(y))(u-p)\geq0
+\]
+dla każdego efektywnego
+\(u\in C\).
+Dla \(u\notin\operatorname{dom}f\)
+lewa dywergencja jest
+nieskończona,
+więc \(p\) jest minimizatorem.
+Zatem warunki 1 i 2
+są równoważne.
+
+Z
+Stwierdzenia~\ref{awy:prop:bregman-three-point}
+mamy
+\[
+ D_f(u,y)-D_f(u,p)-D_f(p,y)
+                   =(Df(p)-Df(y))(u-p),
+\]
+co daje równoważność
+warunków 2 i 3.
+Gdy \(C\) jest afiniczny,
+dla \(u\in C\cap\operatorname{dom}f\)
+punkt \(p-t(u-p)\)
+dla dostatecznie małego \(t>0\)
+należy również do \(C\cap U\).
+Stosując warunek 2
+do tego punktu, dostajemy
+\[
+ (Df(p)-Df(y))(-t(u-p))\geq0.
+\]
+Wobec warunku 2 dla \(u\)
+otrzymujemy
+\((Df(p)-Df(y))(u-p)=0\).
+Identyczność trzypunktowa
+daje wówczas równość
+w nierówności z punktu 3.
+\end{proof}
+
+Warunek 3 nazywamy
+uogólnioną nierównością
+Pitagorasa dla dywergencji
+Bregmana.
+Dla funkcji kwadratowej
+sprowadza się ona
+do nierówności pitagorejskiej
+dla rzutu na zbiór wypukły.
+
+\section{Przykłady entropijnych dywergencji}
+
+\begin{przyklad}[Uogólniona dywergencja Kullbacka--Leiblera]
+\label{awy:ex:bregman-entropy}
+Dla \(X=\mathbb R^n\)
+z iloczynem skalarnym
+euklidesowym i \(n\geq1\)
+rozważmy funkcję
+\[
+ f(x)=\begin{cases}
+ \displaystyle\sum_{i=1}^n x_i\log x_i,
+                            &x\in[0,+\infty)^n,\\
+ +\infty,&\text{w przeciwnym przypadku},
+ \end{cases}
+\]
+z konwencją \(0\log0=0\).
+Każdy jednowymiarowy składnik
+jest ściśle wypukły
+na \([0,+\infty)\):
+na \((0,+\infty)\)
+ma drugą pochodną \(1/t>0\),
+a dla \(r>0\), \(0<s<1\),
+\((sr)\log(sr)=sr\log r+sr\log s<sr\log r\).
+Jest też ciągły w zerze
+od strony dodatniej.
+Zatem \(f\) jest właściwa,
+ściśle wypukła i półciągła
+od dołu.
+Dla \(y\in(0,+\infty)^n\)
+mamy
+\(\nabla f(y)=(1+\log y_i)_{i=1}^n\),
+więc
+\[
+ D_f(x,y)=\sum_{i=1}^n
+             \left(x_i\log\frac{x_i}{y_i}-x_i+y_i\right),
+                   \qquad x\in[0,+\infty)^n.
+\]
+Przy \(x_i=0\)
+przyjmujemy \(x_i\log(x_i/y_i)=0\)
+przez ciągłe przedłużenie.
+Na sympleksie jednostkowym
+\[
+ \Delta_n=\{x\in[0,+\infty)^n:\textstyle\sum_i x_i=1\}
+\]
+dla \(x,y\in\Delta_n\), \(y_i>0\),
+wzór upraszcza się do
+\[
+ D_f(x,y)=\sum_{i=1}^n x_i\log\frac{x_i}{y_i},
+\]
+czyli dywergencji
+Kullbacka--Leiblera
+dla rozkładów dyskretnych.
+\end{przyklad}
+
+\begin{przyklad}[Normalizacja do sympleksu]
+\label{awy:ex:bregman-simplex-normalization}
+Niech \(f\) będzie funkcją
+z Przykładu~\ref{awy:ex:bregman-entropy}
+i \(y\in(0,+\infty)^n\).
+Oznaczmy \(s=\sum_{i=1}^n y_i>0\)
+oraz \(p=y/s\in\Delta_n\).
+Wtedy
+\[
+ P_{\Delta_n}^f(y)=p.
+\]
+Istotnie, \(p\in U\)
+oraz
+\[
+ \nabla f(p)-\nabla f(y)
+               =-(\log s)\,(1,\ldots,1).
+\]
+Dla każdego \(u\in\Delta_n\)
+mamy
+\(\sum_i(u_i-p_i)=0\),
+więc
+\(\langle\nabla f(p)-\nabla f(y),u-p\rangle=0\).
+Twierdzenie~\ref{awy:thm:bregman-projection-variational}
+zapewnia, że \(p\)
+jest rzutem Bregmana,
+a ścisła wypukłość
+daje jego jednoznaczność.
+Ponadto dla każdego
+\(u\in\Delta_n\) zachodzi
+dokładna identyczność
+\[
+ D_f(u,y)=D_f(u,p)+D_f(p,y).
+\]
+Równość wynika tutaj
+bezpośrednio z zerowego
+parowania w identyczności
+trzypunktowej,
+chociaż sympleks
+nie jest podprzestrzenią
+afiniczną.
+\end{przyklad}
+
+\begin{przyklad}[Bariera logarytmiczna]
+\label{awy:ex:bregman-log-barrier}
+Niech
+\(f(t)=-\log t\) dla \(t>0\)
+i \(f(t)=+\infty\) dla \(t\leq0\).
+Z Przykładu~\ref{awy:ex:legendre-log-barrier}
+wiemy, że jest to
+właściwa funkcja typu Legendre'a.
+Dla \(x,y>0\)
+\begin{align*}
+ D_f(x,y)&=-\log x+\log y+\frac{x-y}{y}\\
+         &=\frac xy-\log\frac xy-1.
+\end{align*}
+Jest to dywergencja
+Itakury--Saito.
+Jej nieujemność wynika
+z nierówności
+\(\log r\leq r-1\)
+dla \(r>0\).
+Zależy ona jedynie
+od ilorazu \(x/y\),
+więc jest niezmiennicza
+względem wspólnych
+dodatnich skalowań obu argumentów,
+inaczej niż kwadrat
+odległości.
+\end{przyklad}
+
+\section{Regularyzacja Bregmana}
+
+Kwadratowy składnik
+w odwzorowaniu proksymalnym
+można zastąpić dywergencją.
+Ustalmy właściwą wypukłą
+funkcję
+\(g:X\to\mathbb R_{+\infty}\),
+\(y\in U\) i \(\lambda>0\).
+Rozważmy problem
+\[
+ \inf_{u\in X}
+      \left(g(u)+\frac1\lambda D_f(u,y)\right).
+\]
+
+\begin{stwierdzenie}[Warunek optymalności regularyzacji Bregmana]
+\label{awy:prop:bregman-prox-optimality}
+Niech \(g\) oraz \(f\)
+będą właściwymi funkcjami
+wypukłymi, przy czym
+\(f\) spełnia założenia
+Definicji~\ref{awy:def:bregman-divergence}.
+Dla
+\(p\in U\cap\operatorname{dom}g\)
+warunek, że \(p\)
+minimalizuje powyższą funkcję,
+jest równoważny
+\[
+ \frac{Df(y)-Df(p)}\lambda\in\partial g(p).
+\]
+Jeżeli dodatkowo \(X\)
+jest przestrzenią Banacha,
+\(f,g\) są półciągłe
+od dołu, \(f\) jest
+\(\mu\)-silnie wypukła
+dla \(\mu>0\),
+a \(\operatorname{dom}f\cap\operatorname{dom}g\ne\varnothing\),
+to problem ma dokładnie
+jeden minimizator,
+choć nie musi on należeć
+do \(U\).
+\end{stwierdzenie}
+\begin{proof}
+Funkcja
+\(h(u)=D_f(u,y)/\lambda\)
+jest wypukła i skończona
+w otoczeniu \(p\in U\),
+a w \(p\) jest
+różniczkowalna,
+więc ciągła w tym punkcie.
+Reguła sumy podróżniczek
+(Twierdzenie~\ref{awy:thm:subgradient-sum-rule})
+daje
+\[
+ \partial(g+h)(p)=\partial g(p)
+                   +\{(Df(p)-Df(y))/\lambda\}.
+\]
+Warunek minimalności
+\(0\in\partial(g+h)(p)\)
+jest teraz równoważny
+podanemu warunkowi.
+
+Przy dodatkowych założeniach
+suma \(g+h\) jest właściwa
+i półciągła od dołu:
+obie funkcje są lokalnie
+ograniczone od dołu
+dzięki półciągłości
+od dołu i braku wartości
+\(-\infty\), więc granica
+dolna sumy daje
+półciągłość od dołu.
+Ponadto jest
+\(\mu/\lambda\)-silnie wypukła,
+ponieważ odejmowanie
+afinicznego składnika
+i skalowanie dywergencji
+daje tę stałą,
+a \(g\) jest wypukła.
+Twierdzenie~\ref{awy:thm:strong-convex-banach-minimum}
+daje istnienie i jednoznaczność.
+\end{proof}
+
+Dla \(f(u)=\tfrac12\|u\|^2\)
+w Hilbercie powyższy
+problem jest zwykłą
+minimalizacją proksymalną
+gdyż
+\(D_f(u,y)=\|u-y\|^2/2\).
+Dywergencje inne niż
+kwadrat normy pozwalają
+dostosować geometrię
+regularyzacji do dziedziny
+i struktury funkcji celu.
