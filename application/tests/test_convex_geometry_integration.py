@@ -242,5 +242,30 @@ class ConvexGeometryIntegration(unittest.TestCase):
             self.assertIn(name,labels)
         self.assertTrue(all(r.target in labels for r in doc.references))
 
+    def test_combinatorics_reader_identity_and_refs(self):
+        paths=sorted((ROOT/"chapters/pl/convex_geometry").glob("*.tex"))[:12]
+        docs=[parse_document(p.read_text(encoding="utf-8"),p.relative_to(ROOT).as_posix()) for p in paths]
+        self.assertEqual(len(docs),12)
+        doc=docs[11]
+        self.assertEqual(doc.id,"GWY-12")
+        self.assertEqual(doc.domain,"geometria wypukła")
+        self.assertFalse(doc.warnings)
+        labels=[label.name for d in docs for label in d.labels]
+        self.assertEqual(len(labels),len(set(labels)))
+        for name in ("gwy:thm:polytope-euler","gwy:thm:dehn-sommerville","gwy:thm:cyclic-neighborly","gwy:thm:stacked-construction"):
+            self.assertIn(name,labels)
+        directory=ROOT/"chapters/pl/algebraic_topology"
+        at03=next(directory.glob("03-*.tex"));at04=next(directory.glob("04-*.tex"));at05=next(directory.glob("05-*.tex"))
+        expected={"TOP-04::def:cw-kompleks":at04,"TOP-05::thm:warstwa-komorek":at05,
+                  "TOP-05::thm:komorkowa-singularna":at05,"TOP-03::thm:homologia-char-zero":at03,
+                  "TOP-03::thm:euler-homologia":at03,"TOP-05::thm:homologia-sfer":at05}
+        self.assertEqual({r.target for r in doc.references if r.command=="atlasref"},set(expected))
+        for target,path in expected.items():
+            owner=parse_document(path.read_text(encoding="utf-8"),path.relative_to(ROOT).as_posix())
+            module,label=target.split("::")
+            self.assertEqual(owner.id,module)
+            self.assertEqual(sum(l.name==label for l in owner.labels),1)
+        self.assertTrue(all(r.target in labels or r.target in expected for r in doc.references))
+
 if __name__=="__main__":
     unittest.main()

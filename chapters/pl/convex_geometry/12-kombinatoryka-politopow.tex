@@ -1,0 +1,851 @@
+% GWY-12
+\chapter{Kombinatoryka politopów}
+\label{gwy:ch:combinatorics-polytopes}
+\providecommand{\atlasref}[2]{#2}
+
+Krata ścian pozwala związać geometrię politopu z liczbami
+ścian poszczególnych wymiarów. Najpierw udowodnimy wzór
+Eulera--Poincarégo, następnie przejdziemy do wektorów
+\(f\) i \(h\) oraz relacji Dehna--Sommerville'a dla politopów
+symplicjalnych. Politopy cykliczne dostarczą konkretnej
+rodziny osiągającej duże liczby ścian, a na końcu opiszemy
+najważniejsze skrajne oszacowania.
+
+\section{Brzeg politopu jako skończony kompleks komórkowy}
+
+\begin{lemat}[Homeomorfizm radialny]
+\label{gwy:lem:polytope-ball-homeomorphism}
+Niech \(C\) będzie niepustym zwartym zbiorem wypukłym
+o wymiarze afinicznym \(d\geq1\). W jego otoczce
+afinicznej \(C\) jest homeomorficzny z domkniętą kulą
+\(D^d\), jego wnętrze względne z otwartą kulą, a brzeg
+względny z \(S^{d-1}\).
+\end{lemat}
+\begin{proof}
+Wybierzmy punkt \(p\in\operatorname{ri}C\), istniejący
+na mocy Twierdzenia~\ref{gwy:thm:nonempty-ri}.
+Przesuwając p do zera i wybierając ortonormalne
+współrzędne w otoczce afinicznej, sprowadzamy problem
+do zwartego zbioru wypukłego \(K\subseteq\mathbb R^d\)
+takiego, że \(0\in\operatorname{int}K\).
+Ustalmy \(0<r\leq R\) z
+\(\overline B(0,r)\subseteq K\subseteq\overline B(0,R)\).
+Dla każdego \(u\in S^{d-1}\) zbiór
+\(\{t\geq0:tu\in K\}\) jest niepustym ograniczonym
+domkniętym przedziałem \([0,\rho(u)]\), przy czym
+\(r\leq\rho(u)\leq R\). Pochodzi to ze zwartości
+oraz wypukłości \(K\). Punkt \(\rho(u)u\) leży na brzegu:
+gdyby należał do wnętrza, przedział można by przedłużyć.
+Każdy punkt \(su\), \(0\leq s<\rho(u)\), leży we
+wnętrzu \(K\). Istotnie, jeśli \(s=t\rho(u)\), \(0\leq t<1\),
+to kula \(B(su,(1-t)r)\) jest zawarta w \(K\), ponieważ
+\(t\rho(u)u+(1-t)B(0,r)\subseteq K\) z wypukłości.
+
+Odwzorowanie
+\[
+ \partial K\to S^{d-1},\qquad x\mapsto\frac{x}{\|x\|}
+\]
+jest zatem bijekcją; jest ciągłe, ponieważ brzeg nie
+zawiera zera. Brzeg jest zwarty, sfera jest przestrzenią
+Hausdorffa, więc odwzorowanie jest homeomorfizmem.
+Jego odwrotność ma postać \(u\mapsto\rho(u)u\),
+co daje ciągłość \(\rho:S^{d-1}\to[r,R]\) przez
+złożenie odwrotności z normą. Definiujemy odwzorowanie
+\(\Phi:D^d\to K\) wzorem
+\[
+ \Phi(0)=0,\qquad \Phi(tu)=t\rho(u)u
+ \quad(u\in S^{d-1},\ 0<t\leq1).
+\]
+Jest to bijekcja, ciągła poza 0 przez ciągłość \(\rho\),
+a w zerze przez oszacowanie \(\|\Phi(tu)\|\leq Rt\).
+Znów zwartość dziedziny i własność Hausdorffa
+przeciwdziedziny dają homeomorfizm. Z konstrukcji
+przeprowadza on brzeg kuli na brzeg \(K\), a otwartą kulę
+na wnętrze \(K\). Wracając do otoczki afinicznej \(C\),
+uzyskujemy wszystkie żądane homeomorfizmy.
+\end{proof}
+
+\begin{twierdzenie}[Struktura komórkowa politopu]
+\label{gwy:thm:polytope-cw}
+Niech \(P\) będzie politopem wymiaru \(d\geq1\).
+Wnętrza względne wszystkich niepustych ścian \(P\) tworzą
+komórki skończonego kompleksu CW na \(P\). Każda komórka
+wymiaru j odpowiada dokładnie jednej ścianie wymiaru j.
+Komórki odpowiadające właściwym ścianom tworzą podkompleks
+na brzegu względnym \(P\), który jest homeomorficzny ze
+sferą \(S^{d-1}\).
+\end{twierdzenie}
+\begin{proof}
+Każdy punkt \(x\in P\) należy do wnętrza względnego
+swojej minimalnej ściany \(F(x)\), na mocy
+Twierdzenia~\ref{gwy:thm:polyhedral-minimal-face}.
+Jeżeli punkt należy do wnętrz względnych dwóch ścian,
+to obie są jego minimalną ścianą na mocy
+Twierdzenia~\ref{gwy:thm:polyhedral-faces-exposed},
+a więc się pokrywają. Wnętrza względne dają zatem
+rozłączne pokrycie \(P\). Wszystkie ściany są politopami
+jeśli są niepuste, a jest ich skończenie wiele.
+Dla każdej ściany \(F\) wymiaru j>0 Lemat~\ref{gwy:lem:polytope-ball-homeomorphism}
+daje homeomorfizm \(D^j\to F\), który przenosi otwartą
+kulę na \(\operatorname{ri}F\) i sferę \(S^{j-1}\)
+na brzeg względny \(F\). Pojedynczy wierzchołek jest
+zaś obrazem \(D^0=\{0\}\).
+
+Brzeg względny \(F\) jest sumą niepustych właściwych
+ścian \(F\): w pełnym wymiarze jej otoczki afinicznej
+punkt leży we wnętrzu wtedy i tylko wtedy, gdy
+w minimalnym opisie żadna nierówność nie jest aktywna.
+Dla punktu brzegowego co najmniej jedna jest aktywna,
+wobec czego jego minimalna ściana jest właściwa.
+Każda ściana właściwa leży w brzegu względnym,
+z Twierdzenia~\ref{gwy:thm:face-affine-hull} i jej
+mniejszego wymiaru (lub z eksponowania).
+Ściany \(F\) są ścianami \(P\) na mocy
+Twierdzenia~\ref{gwy:thm:face-operations}.
+
+Niech \(P^{(j)}\) oznacza sumę mnogościową wszystkich
+ścian \(P\) wymiaru co najwyżej j. Szkielet zerowy to
+skończony zbiór wierzchołków. Dla j>0 budujemy
+\(P^{(j)}\) z \(P^{(j-1)}\) przyklejając po jednym
+dysku \(D^j\) dla każdej j-wymiarowej ściany za pomocą
+ograniczenia jej homeomorfizmu charakterystycznego
+do \(S^{j-1}\), którego obraz leży w \(P^{(j-1)}\).
+Formalnie iloraz sumy rozłącznej szkieletu niższego
+i skończenie wielu dysków przez te identyfikacje
+odwzorowuje się bijektywnie i ciągle na \(P^{(j)}\):
+wnętrza dysków odpowiadają rozłącznym wnętrzom
+względnym ścian; wszystkie identyfikacje ich brzegów
+zachodzą w szkielecie niższym. Iloraz jest zwarty,
+bo jego źródło jest skończoną sumą przestrzeni zwartych,
+a \(P^{(j)}\) jest Hausdorffa jako podzbiór euklidesowy.
+Ciągła bijekcja jest więc homeomorfizmem. Są to
+warunki skończonego kompleksu CW w sensie
+\atlasref{TOP-04::def:cw-kompleks}{TOP-04: definicja kompleksu CW}.
+Szkielet \(P^{(d-1)}\) jest brzegiem względnym \(P\),
+więc wniosek o sferze wynika z lematu radialnego.
+\end{proof}
+
+\section{Wzór Eulera--Poincarégo i wektor f}
+
+\begin{definicja}[Wektor f politopu]
+\label{gwy:def:f-vector}
+Dla politopu \(P\) wymiaru \(d\) określamy
+\(f_j(P)\) jako liczbę jego ścian wymiaru j,
+\(0\leq j\leq d-1\). Przyjmujemy ponadto
+\(f_{-1}(P)=f_d(P)=1\), odpowiadające ścianie pustej
+oraz samemu \(P\). Wektor
+\((f_0(P),\ldots,f_{d-1}(P))\) nazywamy wektorem f.
+\end{definicja}
+
+\begin{twierdzenie}[Wzór Eulera--Poincarégo dla politopów]
+\label{gwy:thm:polytope-euler}
+Jeżeli \(P\) jest politopem wymiaru \(d\geq1\), to
+\[
+ \sum_{j=0}^{d-1}(-1)^jf_j(P)=1+(-1)^{d-1}.
+\]
+Równoważnie \(\sum_{j=0}^{d}(-1)^jf_j(P)=1\).
+Ta ostatnia równość zachodzi także dla politopu
+zerowymiarowego.
+\end{twierdzenie}
+\begin{proof}
+Z Twierdzenia~\ref{gwy:thm:polytope-cw} brzeg względny X
+politopu jest skończonym kompleksem CW, którego liczba
+j-komórek wynosi \(f_j(P)\), i \(X\cong S^{d-1}\).
+Komórkowa grupa łańcuchów \(C_j^{\mathrm{CW}}(X;\mathbb Z)\)
+jest wolną grupą abelową rzędu \(f_j(P)\), na mocy
+\atlasref{TOP-05::thm:warstwa-komorek}{TOP-05: względna homologia warstwy komórek}.
+Homologia całego kompleksu jest izomorficzna z singularną
+homologią X o współczynnikach całkowitych, na mocy
+\atlasref{TOP-05::thm:komorkowa-singularna}{TOP-05: twierdzenie o homologii komórkowej}.
+Przechodząc do współczynników wymiernych w tym kompleksie
+wolnych grup abelowych, dostajemy kompleks skończenie
+wymiarowych przestrzeni nad \(\mathbb Q\), którego j-ta
+grupa łańcuchów ma wymiar \(f_j(P)\), a j-ta homologia
+ma wymiar równy rzędowi \(H_j(X;\mathbb Z)\), na mocy
+\atlasref{TOP-03::thm:homologia-char-zero}{TOP-03: zmiana współczynników w charakterystyce zerowej}.
+Algebraiczna charakterystyka Eulera
+(\atlasref{TOP-03::thm:euler-homologia}{TOP-03: twierdzenie o charakterystyce Eulera kompleksu})
+daje
+\[
+ \sum_{j=0}^{d-1}(-1)^jf_j(P)
+ =\sum_{j=0}^{d-1}(-1)^j\operatorname{rk}H_j(X;\mathbb Z).
+\]
+Z homeomorfizmu X ze sferą i
+\atlasref{TOP-05::thm:homologia-sfer}{TOP-05: twierdzenia o homologii sfer}
+dla \(d\geq2\) jedyne niezerowe grupy homologii są
+w stopniu 0 i \(d-1\), każda rzędu 1. Dla \(d=1\)
+sfera \(S^0\) składa się z dwóch punktów i jej zerowa
+grupa homologii ma rząd 2. W obu przypadkach prawa
+strona ma wartość \(1+(-1)^{d-1}\), zgodnie z tezą.
+Druga formuła wynika z dodania składnika
+\((-1)^d f_d(P)=(-1)^d\). Dla \(d\)=0 politop jest
+jednopunktowy, więc suma zawiera tylko składnik
+\(f_0(P)=1\).
+\end{proof}
+
+\begin{przyklad}[Trzy politopy w wymiarze 3]
+\label{gwy:ex:polytope-euler-3d}
+Czworościan ma cztery wierzchołki, sześć krawędzi i
+cztery fasety. Sześcian ma osiem wierzchołków,
+dwanaście krawędzi i sześć faset, natomiast jego
+zbiór polarny, ośmiościan, ma wektor f otrzymany
+przez odwrócenie wektora sześcianu, z dualności
+Twierdzenia~\ref{gwy:thm:polar-face-duality}.
+Zatem
+\[
+\begin{array}{c|ccc|c}
+ &f_0&f_1&f_2&f_0-f_1+f_2\\ \hline
+ \text{czworościan}&4&6&4&2\\
+ \text{sześcian}&8&12&6&2\\
+ \text{ośmiościan}&6&12&8&2
+\end{array}
+\]
+Każdy spełnia wzór Eulera--Poincarégo, choć ich kraty
+ścian różnią się między sobą.
+\end{przyklad}
+
+\section{Wektor h i relacje Dehna--Sommerville'a}
+
+\begin{definicja}[Wektor h politopu symplicjalnego]
+\label{gwy:def:h-vector}
+Niech \(P\) będzie politopem symplicjalnym wymiaru \(d\geq1\).
+Definiujemy wielomian ścian
+\[
+ \mathsf f_P(z)=\sum_{k=0}^d f_{k-1}(P)z^k,
+\]
+który liczy właściwe ściany wraz z pustą, według liczby
+wierzchołków. Wektor h jest zdefiniowany przez równość
+wielomianów
+\[
+ H_P(t)=\sum_{j=0}^d h_j(P)t^{d-j}
+       =\sum_{k=0}^d f_{k-1}(P)(t-1)^{d-k}.
+\]
+Współczynniki \((h_0,\ldots,h_d)\) tworzą wektor h.
+Przy \(t\ne1\) mamy
+\(H_P(t)=(t-1)^d \mathsf f_P((t-1)^{-1})\).
+\end{definicja}
+
+\begin{twierdzenie}[Przeliczenie współczynników f i h]
+\label{gwy:thm:f-h-transform}
+Dla \(j=0,\ldots,d\) oraz \(k=0,\ldots,d\) zachodzą
+\[
+ h_j=\sum_{i=0}^j(-1)^{j-i}\binom{d-i}{d-j}f_{i-1},
+ \qquad
+ f_{k-1}=\sum_{j=0}^k\binom{d-j}{d-k}h_j.
+\]
+W szczególności \(h_0=1\), \(h_1=f_0-d\) i
+\(f_{d-1}=\sum_{j=0}^d h_j\).
+\end{twierdzenie}
+\begin{proof}
+Rozwijając \((t-1)^{d-i}\) we wzorze na \(H_P(t)\),
+porównujemy współczynniki przy \(t^{d-j}\).
+Składnik z indeksem i wnosi współczynnik
+\((-1)^{j-i}\binom{d-i}{d-j}f_{i-1}\), jeśli \(i\leq j\),
+a w przeciwnym razie 0. To daje pierwszą równość.
+Dla odwrotnej transformacji zastępujemy \(t\) przez
+\(s+1\). Wówczas
+\[
+ \sum_{j=0}^d h_j(s+1)^{d-j}=\sum_{k=0}^d f_{k-1}s^{d-k}.
+\]
+Porównanie współczynników przy \(s^{d-k}\) daje drugi
+wzór. Podstawiając j=0, j=1 i k=\(d\), otrzymujemy trzy
+wskazane szczególne równości.
+\end{proof}
+
+\begin{lemat}[Relacja Eulera dla przedziałów ścian]
+\label{gwy:lem:eulerian-face-interval}
+Niech \(P\) będzie politopem wymiaru \(d\), a \(A\subsetneq B\)
+jego ścianami, przy czym \(A\) może być pusta i \(B\) jest
+niepusta. Wtedy
+\[
+ \sum_{A\subseteq F\subseteq B}(-1)^{\dim F-\dim A}=0.
+\]
+W szczególności dla politopu symplicjalnego \(P\), po
+utożsamieniu właściwych ścian z ich zbiorami wierzchołków,
+niech \(\mathcal K\) będzie rodziną takich zbiorów wraz
+ze zbiorem pustym. Dla każdej \(\sigma\in\mathcal K\)
+(o \(|\sigma|=k\)) zachodzi
+\[
+ \sum_{\substack{\tau\in\mathcal K:\ \tau\cap\sigma=\varnothing,\\
+                  \tau\cup\sigma\in\mathcal K}}(-1)^{|\tau|}=(-1)^{d-k}.
+\]
+\end{lemat}
+\begin{proof}
+Niech \(e=\dim B\). Jeśli \(A\) jest pustą ścianą, to suma po
+wszystkich \(F\) zawartych w \(B\) zawiera składnik 1 dla
+ściany pustej, a pozostałe składniki sumują się do
+\(-\sum_{j=0}^e(-1)^jf_j(B)=-1\) na mocy
+Twierdzenia~\ref{gwy:thm:polytope-euler}. Zatem suma
+wynosi zero, także dla e=0.
+
+Niech \(A\) będzie niepusta. Traktujemy politop \(B\) w jego
+otoczce afinicznej i przesuwamy punkt wnętrza względnego
+do zera, otrzymując politop pełnego wymiaru e.
+W tym przypadku e>=1, bo \(A\) jest niepustą właściwą
+ścianą \(B\). Z Twierdzenia~\ref{gwy:thm:polar-face-duality}
+przedział ścian \([A,B]\) przez dualność zostaje
+odwrócony na przedział \([\varnothing,A^*]\) kraty
+ścian zbioru polarnego \(B\). Wszystkie ściany zawarte
+w \(A^*\) są jego ścianami i na odwrót
+(Twierdzenie~\ref{gwy:thm:face-operations}). Ponadto
+\(\dim F=e-1-\dim F^*\), także dla \(F\)=\(B\),
+a \(\dim A=e-1-\dim A^*\). Wobec tego
+\[
+ \sum_{A\subseteq F\subseteq B}(-1)^{\dim F-\dim A}
+ =\sum_{G\subseteq A^*}(-1)^{\dim A^*-\dim G}=0,
+\]
+gdzie ostatnia równość jest znów wzorem Eulera dla
+politopu \(A^*\) z uwzględnieniem pustej ściany.
+
+Dla \(P\) symplicjalnego każda niepusta właściwa ściana
+jest sympleksem: jest zawarta w fasecie, na mocy
+Twierdzenia~\ref{gwy:thm:facet-irredundant}, i jest
+jej ścianą, więc jest otoczką pewnego podzbioru
+wierzchołków sympleksu fasety. W szczególności
+\(|\sigma|=\dim\sigma+1\) (z konwencją -1 dla pustej).
+Każda właściwa ściana odpowiada zatem jednoznacznie
+zbiorowi wierzchołków, a wszystkie podzbiory jej
+wierzchołków odpowiadają ścianom (każda niepusta podotoczka
+sympleksu jest eksponowana przez sumę odpowiednich
+współrzędnych barycentrycznych, więc jest ścianą
+sympleksu i przez przechodniość ścian także \(P\)).
+Ścianom \(F\) właściwym zawierającym ścianę odpowiadającą
+\(\sigma\) odpowiadają zbiory \(\tau=V_F\setminus\sigma\)
+z warunkami wskazanymi w tezie. Ich wykładniki
+\(|\tau|=\dim F-\dim\sigma\). W relacji dla przedziału
+\([\sigma,P]\) pozostaje jeszcze składnik od całego \(P\)
+równy \((-1)^{d-(k-1)}\). Przeniesienie tego składnika
+na drugą stronę daje \((-1)^{d-k}\), zgodnie z tezą.
+\end{proof}
+
+\begin{twierdzenie}[Relacje Dehna--Sommerville'a]
+\label{gwy:thm:dehn-sommerville}
+Niech \(P\) będzie politopem symplicjalnym wymiaru \(d\). Wtedy
+\[
+ h_j(P)=h_{d-j}(P)\qquad (j=0,\ldots,d).
+\]
+Równoważnie \(H_P(t)=t^d H_P(1/t)\) dla \(t\ne0\).
+\end{twierdzenie}
+\begin{proof}
+Niech \(\mathcal K\) będzie rodziną zbiorów wierzchołków
+właściwych ścian \(P\) wraz ze zbiorem pustym jak w
+Lemacie~\ref{gwy:lem:eulerian-face-interval}.
+Wtedy \(\mathsf f_P(z)=\sum_{\sigma\in\mathcal K}z^{|\sigma|}\).
+Rozwijając potęgi i zamieniając kolejność skończonych
+sum, otrzymujemy
+\begin{align*}
+ \mathsf f_P(-1-z)
+ &=\sum_{\sigma\in\mathcal K}(-1)^{|\sigma|}(1+z)^{|\sigma|}\\
+ &=\sum_{\tau\in\mathcal K}z^{|\tau|}
+          \sum_{\substack{\sigma\in\mathcal K:\ \tau\subseteq\sigma}}
+                                 (-1)^{|\sigma|}.
+\end{align*}
+W drugim kroku używamy tego, że wszystkie podzbiory
+każdego \(\sigma\in\mathcal K\) również należą do \(\mathcal K\).
+Dla ustalonego \(\tau\) piszemy \(\sigma=\tau\cup\eta\),
+gdzie \(\eta\cap\tau=\varnothing\). Z lematu dostajemy
+\[
+ \sum_{\tau\subseteq\sigma\in\mathcal K}(-1)^{|\sigma|}
+ =(-1)^{|\tau|}(-1)^{d-|\tau|}=(-1)^d.
+\]
+Stąd \(\mathsf f_P(-1-z)=(-1)^d \mathsf f_P(z)\).
+Dla \(t\ne0,1\) mamy zatem
+\begin{align*}
+ t^dH_P(1/t)
+ &=(1-t)^dF_P\!\left(\frac{t}{1-t}\right)\\
+ &=(-1)^d(t-1)^dF_P\!\left(-1-\frac1{t-1}\right)\\
+ &=(t-1)^dF_P\!\left(\frac1{t-1}\right)=H_P(t).
+\end{align*}
+Obie strony po rozwinięciu są wielomianami w \(t\),
+zatem równość zachodzi jako identyczność wielomianów.
+Porównując współczynniki przy \(t^{d-j}\), otrzymujemy
+symetrię \(h_j=h_{d-j}\).
+\end{proof}
+
+\begin{przyklad}[Wektory h czworościanu i ośmiościanu]
+\label{gwy:ex:tetrahedron-octahedron-h}
+Oba politopy są symplicjalne w wymiarze 3.
+Dla czworościanu \(f=(4,6,4)\), zatem
+\[
+ H(t)=(t-1)^3+4(t-1)^2+6(t-1)+4=t^3+t^2+t+1.
+\]
+Dla ośmiościanu \(f=(6,12,8)\), zatem
+\[
+ H(t)=(t-1)^3+6(t-1)^2+12(t-1)+8=t^3+3t^2+3t+1.
+\]
+Otrzymujemy odpowiednio \((1,1,1,1)\) i \((1,3,3,1)\),
+w obu przypadkach symetryczne według relacji
+Dehna--Sommerville'a.
+\end{przyklad}
+
+\begin{uwaga}
+Relacje Dehna--Sommerville'a w tej postaci dotyczą
+politopów symplicjalnych. Dla dowolnego politopu
+pełnej znajomości jego kraty ścian nie można zastąpić
+samym wektorem f; w szczególności niesymplicjalne
+politopy mają ściany, w których liczba wierzchołków
+nie jest równa wymiarowi powiększonemu o 1.
+\end{uwaga}
+
+\section{Politopy cykliczne}
+
+\begin{definicja}[Krzywa momentów i politop cykliczny]
+\label{gwy:def:cyclic-polytope}
+Dla \(d\geq2\) krzywą momentów w \(\mathbb R^d\)
+nazywamy odwzorowanie
+\[
+ \gamma_d:\mathbb R\to\mathbb R^d,\qquad
+ \gamma_d(t)=(t,t^2,\ldots,t^d).
+\]
+Dla liczb \(t_1<\cdots<t_n\), \(n\geq d+1\), politop
+\[
+ C=\operatorname{conv}\{\gamma_d(t_1),\ldots,\gamma_d(t_n)\}
+\]
+nazywamy politopem cyklicznym o \(n\) wierzchołkach
+w wymiarze \(d\). Poniżej wykażemy, że jego typ kombinatoryczny
+nie zależy od konkretnych wartości parametrów, lecz
+jedynie od ich kolejności; wówczas piszemy \(C(n,d)\).
+Politop o \(n\) wierzchołkach nazywamy k-sąsiedzkim, jeśli
+każdy podzbiór co najwyżej k wierzchołków jest zbiorem
+wierzchołków pewnej ściany.
+\end{definicja}
+
+\begin{twierdzenie}[Własności politopów cyklicznych]
+\label{gwy:thm:cyclic-neighborly}
+Jeżeli \(C\) jest politopem cyklicznym z powyższej
+definicji, to:
+\begin{enumerate}
+ \item \(C\) ma pełny wymiar \(d\) i dokładnie \(n\) wierzchołków;
+ \item \(C\) jest symplicjalny;
+ \item \(C\) jest \(\lfloor d/2\rfloor\)-sąsiedzki.
+\end{enumerate}
+W szczególności
+\[
+ f_{k-1}(C)=\binom nk\qquad (0\leq k\leq\lfloor d/2\rfloor).
+\]
+\end{twierdzenie}
+\begin{proof}
+Wybierzmy dowolne \(d+1\) różne parametry spośród \(t_i\).
+Odpowiadające im punkty na krzywej momentów są
+afinicznie niezależne, ponieważ macierz, której
+wiersze mają postać \((1,t,t^2,\ldots,t^d)\),
+jest odwracalna. Istotnie, gdyby jej jądro było
+niezerowe, otrzymalibyśmy niezerowy wielomian stopnia
+co najwyżej \(d\) znikający w \(d+1\) różnych punktach,
+co jest niemożliwe. Stąd \(\dim C=d\).
+
+Każdy \(v_i=\gamma_d(t_i)\) jest punktem eksponowanym,
+ponieważ wielomian \(p_i(t)=-(t-t_i)^2\) ma na zbiorze
+parametrów dokładnie jedno maksimum, w \(t_i\).
+Ponieważ \(d\geq2\), możemy zapisać go w postaci
+\(p_i(t)=c+\langle a,\gamma_d(t)\rangle\) z pewnymi
+\(c\in\mathbb R\) i \(a\in\mathbb R^d\).
+Maksymalizując liniowy funkcjonał o wektorze a na \(C\),
+otrzymujemy singleton \(\{v_i\}\), gdyż pozostałe
+generatory mają ściśle mniejsze wartości, a punkty \(C\)
+są ich kombinacjami wypukłymi. Zatem każdy generator
+jest wierzchołkiem. Wniosek~\ref{gwy:cor:polytope-vertices}
+wyklucza inne wierzchołki. To dowodzi (1).
+
+Każda faseta jest przecięciem \(C\) z hiperpłaszczyzną
+podpierającą \(\{x:\langle a,x\rangle=b\}\), gdzie
+\(a\ne0\), na mocy
+Twierdzenia~\ref{gwy:thm:polyhedral-faces-exposed}.
+Równość \(\langle a,\gamma_d(t)\rangle-b=0\) oznacza,
+że \(t\) jest pierwiastkiem niezerowego wielomianu stopnia
+co najwyżej \(d\). Na fasecie może więc leżeć co najwyżej
+\(d\) wierzchołków. Ponieważ faseta ma wymiar \(d-1\), musi
+mieć co najmniej \(d\) afinicznie niezależnych wierzchołków.
+Stąd ma dokładnie \(d\) wierzchołków i jest sympleksem
+wymiaru \(d-1\). Otrzymujemy (2).
+
+Niech \(I\subseteq\{1,\ldots,n\}\), \(|I|=k\),
+\(1\leq k\leq\lfloor d/2\rfloor\).
+Wielomian
+\[
+ p_I(t)=-\prod_{i\in I}(t-t_i)^2
+\]
+ma stopień \(2k\leq d\). Jego maksimum na zbiorze
+parametrów wynosi 0 i jest osiągane dokładnie w
+punktach indeksowanych przez I. Ponownie zapisujemy
+\(p_I(t)=c+\langle a,\gamma_d(t)\rangle\); funkcjonał
+liniowy o wektorze a eksponuje zatem ścianę
+\(\operatorname{conv}\{v_i:i\in I\}\), której zbiorem
+wierzchołków jest dokładnie \(\{v_i:i\in I\}\).
+Dowolny I o tej liczności jest dopuszczalny.
+Dla \(k=0\) mamy pustą ścianę. To dowodzi (3).
+Ponieważ \(C\) jest symplicjalny, każda ściana wymiaru
+k-1 ma dokładnie k wierzchołków, więc formuła dla
+\(f_{k-1}(C)\) wynika z liczby wyborów k indeksów.
+\end{proof}
+
+\begin{twierdzenie}[Kryterium parzystości Gale'a]
+\label{gwy:thm:gale-evenness}
+Niech \(C\) będzie politopem cyklicznym \(C(n,d)\),
+\(v_i=\gamma_d(t_i)\), \(t_1<\cdots<t_n\).
+Zbiór \(d\) indeksów \(I\subseteq\{1,\ldots,n\}\)
+wyznacza fasetę \(\operatorname{conv}\{v_i:i\in I\}\)
+wtedy i tylko wtedy, gdy między każdymi dwoma indeksami
+nienależącymi do I znajduje się parzysta liczba
+indeksów z I.
+\end{twierdzenie}
+\begin{proof}
+Jeśli I wyznacza fasetę, istnieje hiperpłaszczyzna
+podpierająca, której przecięcie z \(C\) jest tą fasetą.
+Zatem wielomian \(p(t)=\langle a,\gamma_d(t)\rangle-b\)
+dla pewnego \(a\ne0\) ma dokładnie \(d\) różnych
+pierwiastków \(t_i\), \(i\in I\), i na pozostałych
+\(t_j\) przyjmuje wartości o jednakowym ścisłym znaku.
+Stopień p jest co najwyżej \(d\) i p nie jest zerowy,
+więc w rzeczywistości
+\[
+ p(t)=c\prod_{i\in I}(t-t_i),\qquad c\ne0.
+\]
+Pomiędzy dowolnymi dwoma różnymi parametrami
+\(t_j<t_k\), gdzie \(j,k\notin I\), znak p zmienia się
+raz na każdy pierwiastek położony ściśle między nimi,
+ponieważ wszystkie pierwiastki są proste. Równość
+znaków w obu parametrach jest zatem równoważna
+parzystości liczby indeksów I pomiędzy j i k.
+
+Odwrotnie, załóżmy podany warunek parzystości dla I.
+Wielomian \(p(t)=\prod_{i\in I}(t-t_i)\) ma ten sam
+znak na wszystkich parametrach nienależących do I.
+Zmieniamy jego znak w razie potrzeby, tak aby
+wszystkie te wartości były ujemne. Jest to wielomian
+stopnia \(d\), który można zapisać jako
+\(p(t)=\langle a,\gamma_d(t)\rangle-b\) dla \(a\ne0\).
+Na wszystkich wierzchołkach \(C\) zachodzi zatem
+\(\langle a,v_j\rangle\leq b\), z równością dokładnie dla
+\(j\in I\). Wśród punktów \(C\) maksymalizatory są dokładnie
+kombinacjami wypukłymi tych \(d\) wierzchołków.
+Są one afinicznie niezależne (można uzupełnić je
+o jeszcze jeden wierzchołek i użyć argumentu
+wielomianowego z poprzedniego twierdzenia).
+Eksponowana ściana ma więc wymiar \(d-1\) i jest fasetą.
+\end{proof}
+
+\begin{wniosek}[Jednoznaczność kombinatoryczna politopu cyklicznego]
+\label{gwy:cor:cyclic-combinatorial-type}
+Wszystkie politopy cykliczne z \(n\) wierzchołkami w wymiarze
+\(d\) mają izomorficzne kraty ścian.
+\end{wniosek}
+\begin{proof}
+Uporządkowanie parametrów wyznacza bijekcję pomiędzy
+ich zbiorami indeksów. Kryterium~\ref{gwy:thm:gale-evenness}
+zależy tylko od kolejności indeksów, więc ta bijekcja
+przeprowadza zbiory wierzchołków faset pierwszego
+politopu na zbiory wierzchołków faset drugiego.
+Każda właściwa ściana politopu symplicjalnego jest
+podzbiorem wierzchołków pewnej fasety i każdy taki
+podzbiór odpowiada ścianie (argument z dowodu
+Lematu~\ref{gwy:lem:eulerian-face-interval}).
+Wynika stąd bijekcja właściwych ścian i pustych ścian,
+zachowująca inkluzje w obie strony. Dodanie całego
+politopu jako elementu maksymalnego uzupełnia
+izomorfizm kraty ścian.
+\end{proof}
+
+\begin{przyklad}[Politop cykliczny w wymiarze 3]
+\label{gwy:ex:cyclic-five-three}
+Dla \(d=3\), \(n=5\) wybierzmy parametry \(t_i=i\).
+Kryterium parzystości pozwala jawnie wymienić fasety.
+Dwa indeksy spoza fasety mogą być w odległości 1 lub 3
+(jest między nimi 0 lub 2 indeksy I). Są to pary
+\(\{1,2\},\{2,3\},\{3,4\},\{4,5\},\{1,4\},\{2,5\}\).
+Odpowiadają im, przez branie dopełnień, sześć faset:
+\[
+ \{3,4,5\},\ \{1,4,5\},\ \{1,2,5\},\
+ \{1,2,3\},\ \{2,3,5\},\ \{1,3,4\}.
+\]
+Każda faseta jest trójkątem, a krawędzie wyznaczane
+przez wszystkie ich dwuelementowe podzbiory to wszystkie
+pary spośród pięciu wierzchołków z wyjątkiem \(\{2,4\}\).
+Stąd \(f=(5,9,6)\) i \(5-9+6=2\).
+\end{przyklad}
+
+\begin{twierdzenie}[Wektor h politopu cyklicznego]
+\label{gwy:thm:cyclic-h-vector}
+Dla \(C(n,d)\), \(n\geq d+1\), \(d\geq2\), mamy
+\[
+ h_j(C(n,d))=\binom{n-d-1+j}{j}
+ \qquad(0\leq j\leq\lfloor d/2\rfloor),
+ \qquad h_j=h_{d-j}.
+\]
+Pozwala to obliczyć każdy współczynnik f przez
+transformację z Twierdzenia~\ref{gwy:thm:f-h-transform}.
+\end{twierdzenie}
+\begin{proof}
+Z Twierdzenia~\ref{gwy:thm:cyclic-neighborly} dla
+\(0\leq k\leq\lfloor d/2\rfloor\) mamy
+\(f_{k-1}=\binom nk\). Wobec tego współczynniki małych
+potęg zmiennej \(t\) (o stopniu co najwyżej \(\lfloor d/2\rfloor\))
+w wyrażeniu
+\[
+ t^dH_C(1/t)=\sum_{k=0}^d f_{k-1}t^k(1-t)^{d-k}
+\]
+są takie same jak w formalnym szeregu
+\begin{align*}
+ \sum_{k=0}^n\binom nk t^k(1-t)^{d-k}
+ &=(1-t)^d\left(1+\frac{t}{1-t}\right)^n\\
+ &=(1-t)^{-(n-d)}.
+\end{align*}
+Istotnie, wszystkie dodane lub zmienione składniki
+z indeksem większym niż \(\lfloor d/2\rfloor\) mają
+najniższy stopień większy niż ta liczba.
+Ponieważ \(n-d\geq1\), standardowy rozwój szeregu
+\((1-t)^{-m}=\sum_{j=0}^\infty\binom{m-1+j}{j}t^j\)
+dla całkowitego \(m=n-d\) wynika z wymnożenia \(m\)
+kopii szeregu geometrycznego (współczynnik liczy
+\(m\)-krotki nieujemnych liczb całkowitych o sumie j).
+Porównując współczynniki przy \(t^j\), uzyskujemy
+\(h_j=\binom{n-d-1+j}{j}\) w wymaganym zakresie.
+Relacje Dehna--Sommerville'a dają pozostałe
+współczynniki przez \(h_j=h_{d-j}\).
+\end{proof}
+
+\begin{przyklad}[Krzywa momentów na płaszczyźnie]
+\label{gwy:ex:cyclic-parabola}
+Dla \(d=2\) krzywą momentów jest parabola
+\(\gamma_2(t)=(t,t^2)\). Weźmy pięć parametrów
+\(-2,-1,0,1,2\). Każdy punkt jest wierzchołkiem,
+a krawędziami są odcinki między kolejnymi punktami
+oraz między pierwszym i ostatnim (kryterium parzystości
+Gale'a z \(d\)=2).
+\end{przyklad}
+
+\noindent\begin{minipage}{\linewidth}
+{\centering
+\begin{tikzpicture}[x=1.0cm,y=.73cm,>=Latex]
+ \fill[blue!12] (-2,4)--(-1,1)--(0,0)--(1,1)--(2,4)--cycle;
+ \draw[gray!65,->] (-2.65,0)--(2.85,0) node[right] {$x_1$};
+ \draw[gray!65,->] (0,-.45)--(0,5.6) node[above] {$x_2$};
+ \draw[gray!75,dashed,domain=-2.3:2.3,smooth,samples=60]
+      plot (\x,{\x*\x});
+ \draw[blue!75!black,thick] (-2,4)--(-1,1)--(0,0)--(1,1)--(2,4)--cycle;
+ \foreach \x/\i in {-2/1,-1/2,0/3,1/4,2/5}{
+  \fill[orange!90!black] (\x,{\x*\x}) circle (2.1pt)
+      node[above right] {$v_{\i}$};
+ }
+\end{tikzpicture}
+\par}
+\noindent Otoczka wypukła pięciu punktów krzywej momentów
+jest pięciokątem; wszystkie wybrane punkty są eksponowane.
+\end{minipage}
+
+\section{Górne i dolne oszacowania liczby ścian}
+
+Dla politopu o \(n\) wierzchołkach każda k-wymiarowa ściana
+zawiera co najmniej k+1 afinicznie niezależnych wierzchołków.
+Dwa różne takie k-wymiarowe \(F\),\(G\) nie mogą zawierać tego
+samego zbioru k+1 afinicznie niezależnych wierzchołków,
+bo ich przecięcie byłoby ścianą wymiaru co najmniej k,
+a więc \(F\)=\(G\). Wybierając taki podzbiór dla każdej ściany,
+uzyskujemy elementarne oszacowanie \(f_k\leq\binom n{k+1}\).
+W małych wymiarach ścian politopy cykliczne osiągają
+to oszacowanie. Dla dużych wymiarów ostrzejszy wynik
+podaje następujące twierdzenie.
+
+\begin{twierdzenie}[Twierdzenie McMullena o górnym ograniczeniu]
+\label{gwy:thm:upper-bound-polytopes}
+Niech \(P\) będzie dowolnym politopem wymiaru \(d\geq2\)
+o \(n\) wierzchołkach. Wówczas dla \(k=0,\ldots,d-1\)
+\[
+ f_k(P)\leq f_k(C(n,d)).
+\]
+W szczególności wartości z Twierdzenia~\ref{gwy:thm:cyclic-h-vector}
+dają jawne ostre górne oszacowania liczb ścian.
+\end{twierdzenie}
+
+\begin{uwaga}[Zakres dowodu twierdzenia o górnym ograniczeniu]
+Twierdzenie~\ref{gwy:thm:upper-bound-polytopes} jest
+wynikiem zewnętrznym: \(P\). McMullen, \emph{The maximum
+numbers of faces of a convex polytope}, Mathematika 17
+(1970), 179--184,
+\href{https://doi.org/10.1112/S0025579300002850}{DOI 10.1112/S0025579300002850}.
+Nie wyprowadzamy tego twierdzenia z samej symetrii
+wektora h, która nie wystarcza do dowodu. W skróconym
+zakresie dla \(k+1\leq\lfloor d/2\rfloor\) teza wynika
+z elementarnego oszacowania i sąsiedzkości politopów
+cyklicznych, jak właśnie wykazano. Najistotniejszą
+pozostałą częścią twierdzenia jest ostre ograniczenie
+liczb ścian wyższego wymiaru, również dla politopów
+niesymplicjalnych.
+\end{uwaga}
+
+\begin{przyklad}[Największa liczba faset w wymiarze 4]
+\label{gwy:ex:four-polytope-upper}
+Dla \(d=4\) i \(n\geq5\), wzór dla wektora h daje
+\[
+ h(C(n,4))=\left(1,n-4,\binom{n-3}{2},n-4,1\right).
+\]
+Stąd liczba faset wynosi
+\[
+ f_3(C(n,4))=2+2(n-4)+\binom{n-3}{2}=\frac{n(n-3)}2.
+\]
+Z twierdzenia o górnym ograniczeniu każdy politop
+czterowymiarowy o \(n\) wierzchołkach ma najwyżej
+\(n(n-3)/2\) faset, a politop cykliczny osiąga tę liczbę.
+\end{przyklad}
+
+\begin{twierdzenie}[Twierdzenie Barnette'a o dolnym ograniczeniu]
+\label{gwy:thm:lower-bound-polytopes}
+Niech \(P\) będzie politopem symplicjalnym wymiaru \(d\geq3\)
+o \(n\) wierzchołkach. Wtedy
+\begin{align*}
+ f_k(P)&\geq\binom dk n-k\binom{d+1}{k+1},
+                      &&1\leq k\leq d-2,\\
+ f_{d-1}(P)&\geq(d-1)n-(d+1)(d-2).
+\end{align*}
+\end{twierdzenie}
+
+\begin{uwaga}[Zakres twierdzenia o dolnym ograniczeniu]
+Jest to wynik zewnętrzny: D. Barnette, \emph{A proof
+of the lower bound conjecture for convex polytopes},
+Pacific Journal of Mathematics 46 (1973), 349--354,
+\href{https://msp.org/pjm/1973/46-2/pjm-v46-n2-p04-p.pdf}{tekst pracy}.
+Istotne jest założenie symplicjalności \(P\). Dla \(d=3\)
+warunek każdej fasety trójkątnej oznacza
+\(3f_2=2f_1\), ponieważ każda krawędź leży w dwóch
+fasetach (co wynika z dualności: dualna ściana krawędzi
+jest 1-wymiarowa i ma 2 wierzchołki). Wzór Eulera
+\(f_0-f_1+f_2=2\) daje zatem dokładnie
+\(f_1=3n-6\), \(f_2=2n-4\), czyli żądane nierówności
+są równościami w wymiarze 3. Dowód ogólny dla \(d\geq4\)
+nie jest częścią tego rozdziału. Poniżej udowodnimy
+jednak, że oszacowania są osiągalne w każdym wymiarze.
+\end{uwaga}
+
+\begin{twierdzenie}[Doklejanie sympleksu do fasety]
+\label{gwy:thm:stacked-construction}
+Niech \(P\) będzie pełnowymiarowym politopem symplicjalnym
+w \(\mathbb R^d\), \(d\geq2\), i niech \(F\) będzie jego fasetą.
+Istnieje punkt \(y\) poza \(P\) taki, że
+\(P'=\operatorname{conv}(P\cup\{y\})\) jest politopem
+symplicjalnym i
+\begin{align*}
+ f_k(P')-f_k(P)&=\binom dk, &&0\leq k\leq d-2,\\
+ f_{d-1}(P')-f_{d-1}(P)&=d-1.
+\end{align*}
+\end{twierdzenie}
+\begin{proof}
+Wybierzmy minimalną reprezentację nierównościową \(P\)
+przez nierówności \(\ell_i(x)\leq b_i\), po jednej dla
+każdej fasety, na mocy Twierdzenia~\ref{gwy:thm:facet-irredundant}.
+Niech indeks 0 odpowiada \(F\) i niech \(x_0\in\operatorname{ri}F\).
+W punkcie \(x_0\) jedyną aktywną nierównością jest
+nierówność o indeksie 0: gdyby była aktywna również
+inna, minimalna ściana przechodząca przez \(x_0\)
+leżałaby w innej fasecie, sprzecznie z tym, że jest \(F\).
+Zatem wybierając \(y\) dostatecznie blisko \(x_0\) po
+zewnętrznej stronie hiperpłaszczyzny \(F\), dostajemy
+\(\ell_0(y)>b_0\) i \(\ell_i(y)<b_i\) dla każdego \(i\ne0\).
+\(P\)' jest pełnowymiarowy i wszystkie fasety \(P\) oprócz \(F\)
+pozostają jego fasetami: ich nierówności nadal są
+spełnione, a równości w \(P\)' wyznaczają dokładnie ich
+stare punkty, bo odpowiednie nierówności są ścisłe w \(y\).
+
+Ustalmy dowolną ścianę \(G\) politopu \(F\) wymiaru \(d-2\),
+tj. jedną z jego \(d\) podścian maksymalnego wymiaru.
+\(G\) jest ścianą \(P\) na mocy Twierdzenia~\ref{gwy:thm:face-operations}.
+Dokładnie dwie fasety \(P\) zawierają \(G\): po przesunięciu
+wnętrza \(P\) do zera, dualna ściana \(G^*\) ma wymiar 1,
+a jej dwa wierzchołki odpowiadają dokładnie tym fasetom.
+Niech \(F\) i \(H\) będą tymi dwiema fasetami. Ich przecięcie
+jest równe \(G\), gdyż jest ścianą każdej z nich zawierającą
+\(G\) i nie może mieć wymiaru większego niż \(d-2\).
+Oznaczmy nierówność dla \(H\) przez \(\ell_i(x)\leq b_i\).
+Dwie liczby \(\ell_0(y)-b_0\) i \(\ell_i(y)-b_i\)
+mają przeciwne znaki, więc istnieją \(\alpha,\beta>0\)
+takie, że
+\[
+ \alpha(\ell_0(y)-b_0)+\beta(\ell_i(y)-b_i)=0.
+\]
+Wtedy nierówność
+\(\alpha\ell_0(x)+\beta\ell_i(x)\leq\alpha b_0+\beta b_i\)
+jest spełniona na \(P\)' (jest spełniona na \(P\) i w \(y\)).
+Zbiorem jej maksymalizatorów w \(P\) jest dokładnie
+\(F\cap H=G\), z powodu dodatniości współczynników,
+a zbiorem maksymalizatorów w \(P\)' jest \(\operatorname{conv}(G\cup\{y\})\).
+Ma on wymiar \(d-1\), bo \(y\) nie leży w hiperpłaszczyźnie \(F\),
+a \(\dim G=d-2\). Jest zatem fasetą \(P\)'.
+
+Te fasety i stare fasety inne niż \(F\) wyczerpują wszystkie
+fasety \(P\)'. Istotnie, jeśli faseta \(P\)' nie zawiera \(y\),
+to jest fasetą \(P\) (optymalizatory w \(P\)' pochodzą tylko
+z \(P\)), oczywiście różną od \(F\). Jeżeli faseta \(P\)' zawiera \(y\),
+to jej przecięcie z \(P\) jest niepustą ścianą \(G\) politopu \(P\):
+faseta \(P\)' ma wymiar \(d-1\)>=1, a zatem nie może składać
+się wyłącznie z \(y\). Jest otoczką \(G\) i \(y\). \(G\) musi mieć wymiar
+co najmniej \(d-2\) i co najwyżej \(d-1\). Przypadek \(d-1\)
+jest niemożliwy: wtedy \(G\) byłaby fasetą \(P\), a \(y\) musiałby
+leżeć w jej hiperpłaszczyźnie podparcia, podczas gdy
+wszystkie nierówności fasetowe są w \(y\) spełnione ściśle
+albo naruszone ściśle. Zatem \(G\) ma wymiar \(d-2\).
+Funkcjonał eksponujący nową fasetę jest normalny do \(G\)
+w \(P\). Na mocy Twierdzenia~\ref{gwy:thm:normal-cone-active}
+można go zapisać jako nieujemną kombinację wektorów
+normalnych dwóch faset \(P\) zawierających \(G\). Gdyby żadna
+z tych faset nie była \(F\), \(y\) spełniałby obie nierówności
+ściśle, więc niezerowa kombinacja taka nie osiągałaby
+maksimum w \(y\). Jest to sprzeczność. Zatem \(G\) leży w \(F\),
+a nowa faseta jest jedną z wyżej skonstruowanych.
+
+Każda stara faseta poza \(F\) pozostaje sympleksem, a każda
+nowa faseta jest otoczką sympleksu \(G\) wymiaru \(d-2\)
+oraz punktu \(y\) spoza jego otoczki afinicznej, więc też
+jest sympleksem. Stąd \(P\)' jest symplicjalny.
+Każda właściwa podściana \(F\) pozostaje ścianą \(P\)': leży
+w pewnej \(G\) wymiaru \(d-2\) i jest ścianą nowej symplicjalnej
+fasety \(\operatorname{conv}(G\cup\{y\})\), a zatem \(P\)'.
+Każda inna stara ściana poza samą \(F\) i całym \(P\) jest
+zawarta w starej fasecie niebędącej \(F\), albo jest
+właściwą podścianą \(F\). Wszystkie pozostają ścianami.
+Nowe właściwe ściany zawierające \(y\) są dokładnie
+sympleksami o wierzchołku \(y\) i dowolnym podzbiorze co
+najwyżej \(d-1\) wierzchołków \(F\) (leżą w nowych fasetach).
+Nowych ścian wymiaru k zawierających \(y\) jest więc
+\(\binom dk\) dla \(0\leq k\leq d-1\).
+Dla k=\(d-1\) tracimy jedną starą fasetę \(F\), a zyskujemy \(d\)
+nowych. Dla mniejszych k nie tracimy żadnej starej
+ściany. Dowodzi to żądanych równości.
+\end{proof}
+
+\begin{wniosek}[Ostrość dolnego ograniczenia]
+\label{gwy:cor:stacked-lower-attainment}
+Dla każdego \(d\geq3\) i całkowitego \(n\geq d+1\)
+istnieje symplicjalny politop o \(n\) wierzchołkach,
+który osiąga jednocześnie wszystkie dolne granice
+z Twierdzenia~\ref{gwy:thm:lower-bound-polytopes}.
+\end{wniosek}
+\begin{proof}
+Rozpoczynamy od \(d\)-wymiarowego sympleksu. Ma on
+\(d+1\) wierzchołków i \(\binom{d+1}{k+1}\) ścian
+wymiaru k dla \(0\leq k\leq d-1\), gdyż każda taka
+ściana odpowiada k+1 jego wierzchołkom.
+Stosujemy kolejno \(n-d-1\) razy konstrukcję
+Twierdzenia~\ref{gwy:thm:stacked-construction},
+wybierając każdorazowo dowolną fasetę aktualnego
+symplicjalnego politopu. Wymiar nie zmienia się,
+a liczba wierzchołków rośnie o 1 w każdym kroku.
+Dla \(1\leq k\leq d-2\) otrzymujemy więc
+\begin{align*}
+ f_k&=\binom{d+1}{k+1}+(n-d-1)\binom dk\\
+    &=n\binom dk-k\binom{d+1}{k+1},
+\end{align*}
+gdzie użyliśmy \((d+1)\binom dk=(k+1)\binom{d+1}{k+1}\).
+Liczba faset wynosi
+\[
+ f_{d-1}=d+1+(n-d-1)(d-1)=(d-1)n-(d+1)(d-2).
+\]
+Są to dokładnie żądane dolne granice.
+\end{proof}
+
+\paragraph{Podsumowanie.}
+Wzór Eulera--Poincarégo obowiązuje dla wszystkich politopów;
+relacje Dehna--Sommerville'a w podanej postaci dotyczą
+symplicjalnych. Politopy cykliczne osiągają górne granice
+liczb ścian, natomiast politopy uzyskane przez kolejne
+doklejanie sympleksów osiągają dolne granice w klasie
+symplicjalnej. W następnym rozdziale zbadamy sumy
+Minkowskiego oraz zonotopy.
