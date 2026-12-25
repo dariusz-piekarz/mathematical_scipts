@@ -1,0 +1,700 @@
+% PRMO-02
+\chapter{Warunki optymalności, dualność i certyfikaty}
+\label{prmo:ch:optimality-duality-certificates}
+\providecommand{\atlasref}[2]{#2}
+
+W poprzednim rozdziale
+uzyskaliśmy dolne oszacowanie
+wartości problemu liniowego
+przez dodawanie ograniczeń.
+Uogólnimy ten pomysł na
+programy nieliniowe i wypukłe.
+Naszym celem nie jest
+ponowne dowodzenie ogólnej
+teorii dualności z AWY,
+lecz sformułowanie warunków,
+które można sprawdzać
+przy rozwiązywaniu
+skończenie wymiarowego
+problemu, oraz rozróżnienie
+rodzajów certyfikatów.
+
+\section{Optymalność prymalna}
+
+Niech \(C\subseteq\mathbb R^n\)
+będzie niepustym zbiorem
+dopuszczalnym,
+a \(f:C\to\mathbb R\)
+funkcją celu.
+Rozważamy \(\inf_{x\in C}f(x)\).
+Jeżeli istnieje
+minimizator \(x_*\),
+nazywamy go rozwiązaniem
+prymalnym.
+W przypadku funkcji
+różniczkowalnej na
+otoczeniu \(C\)
+warunki pierwszego rzędu
+można wyrazić
+za pomocą gradientu.
+
+\begin{stwierdzenie}[Warunek wariacyjny]
+\label{prmo:prop:variational-optimality}
+Niech \(C\subseteq\mathbb R^n\)
+będzie niepusty i wypukły,
+\(U\supseteq C\) otwarty,
+\(f:U\to\mathbb R\)
+różniczkowalna.
+Jeżeli \(x_*\in C\)
+jest minimizatorem lokalnym
+względem \(C\), to
+\[
+ \langle\nabla f(x_*),y-x_*\rangle\geq0
+                       \qquad(y\in C).
+\]
+Jeżeli ponadto ograniczenie
+funkcji \(f\) do \(C\)
+jest wypukłe, warunek
+ten jest wystarczający
+dla minimum globalnego.
+\end{stwierdzenie}
+\begin{proof}
+Dla ustalonego \(y\in C\)
+odcinek
+\(x_*+t(y-x_*)\) dla \(t\in[0,1]\)
+jest zawarty w \(C\).
+Z minimalności lokalnej
+iloraz różnicowy
+\[
+ \frac{f(x_*+t(y-x_*))-f(x_*)}{t}
+\]
+jest nieujemny dla
+dostatecznie małych \(t>0\).
+Przechodząc do granicy
+przy \(t\to0^+\),
+otrzymujemy żądaną nierówność.
+Jeżeli \(f|_C\) jest wypukła,
+dla \(0<t<1\) mamy
+\[
+ f(x_*+t(y-x_*))-f(x_*)
+                  \leq t(f(y)-f(x_*)).
+\]
+Dzieląc przez \(t\)
+i przechodząc do granicy,
+otrzymujemy
+\[
+ f(y)-f(x_*)\geq
+ \langle\nabla f(x_*),y-x_*\rangle\geq0.
+\]
+\end{proof}
+
+Uogólnione warunki
+dla funkcji wypukłych
+i stożków normalnych
+zawiera
+\atlasref{AWY-10::awy:thm:constrained-fermat}{AWY-10: twierdzenie o warunku Fermata}.
+W przypadku \(C=\mathbb R^n\)
+warunek z powyższego
+stwierdzenia oznacza
+\(\nabla f(x_*)=0\),
+ponieważ można wybrać
+\(y=x_*-\nabla f(x_*)\).
+W przypadku ograniczeń
+gradient nie musi
+się zerować.
+
+\begin{przyklad}[Stacjonarność bez minimalności]
+\label{prmo:ex:stationary-not-minimum}
+Niech \(f:\mathbb R\to\mathbb R\),
+\(f(x)=x^3\), i \(C=\mathbb R\).
+W punkcie zero
+mamy \(f'(0)=0\),
+lecz w każdym jego otoczeniu
+istnieją punkty o wartości
+ujemnej oraz dodatniej.
+Nie jest to nawet
+minimum lokalne.
+Dla funkcji niewypukłych
+nie wystarczy więc
+sprawdzić warunków
+pierwszego rzędu.
+\end{przyklad}
+
+\section{Funkcja dualna i luka dualna}
+
+Rozważmy postać
+z Rozdziału~\ref{prmo:ch:mathematical-programming-models},
+z dziedziną \(D\subseteq\mathbb R^n\)
+i funkcjami
+\(f_0,f_1,\ldots,f_m,h_1,\ldots,h_k:D\to\mathbb R\).
+Ograniczenia mogą
+na razie być niewypukłe.
+Zdefiniujmy
+\[
+ C=\{x\in D:f_i(x)\leq0\ (1\leq i\leq m),
+                  \,h_j(x)=0\ (1\leq j\leq k)\}.
+\]
+Zakładamy \(D\ne\varnothing\).
+
+\begin{definicja}[Lagranżjan i problem dualny]
+\label{prmo:def:lagrangian-dual}
+Dla \(x\in D\),
+\(\lambda\in\mathbb R_+^m\)
+oraz \(\nu\in\mathbb R^k\)
+definiujemy
+\[
+ L(x,\lambda,\nu)=f_0(x)
+     +\sum_{i=1}^m\lambda_i f_i(x)
+     +\sum_{j=1}^k\nu_j h_j(x).
+\]
+Funkcja dualna
+\[
+ g(\lambda,\nu)=\inf_{x\in D}L(x,\lambda,\nu)
+                     \in[-\infty,+\infty)
+\]
+ma dziedzinę efektywną
+\(E=\{(\lambda,\nu)\in\mathbb R_+^m\times\mathbb R^k:
+       g(\lambda,\nu)>-\infty\}\).
+Problem dualny polega na
+maksymalizacji \(g\).
+Oznaczmy wartości prymalną
+i dualną przez
+\[
+ v_P=\inf_{x\in C}f_0(x),
+ \qquad
+ v_D=\sup_{\lambda\in\mathbb R_+^m,\,\nu\in\mathbb R^k}
+                              g(\lambda,\nu).
+\]
+Pary z \(E\)
+nazywamy dopuszczalnymi
+w efektywnym sensie dualnym.
+\end{definicja}
+
+Ogólną teorię funkcji
+dualnych przedstawiono w
+\atlasref{AWY-18::awy:thm:lagrangian-weak-duality}{AWY-18: twierdzeniu o słabej dualności lagranżjanowej}.
+Przypomnijmy
+bezpośredni rachunek,
+który jest szczególnie
+przydatny dla certyfikatów.
+
+\begin{twierdzenie}[Rozkład luki dla pary dopuszczalnej]
+\label{prmo:thm:gap-decomposition}
+Dla każdego \(x\in C\)
+i \((\lambda,\nu)\in E\)
+mamy
+\[
+ g(\lambda,\nu)\leq v_P\leq f_0(x).
+\]
+Ponadto
+\begin{equation}
+\label{prmo:eq:gap-decomposition}
+ \begin{aligned}
+ f_0(x)-g(\lambda,\nu)
+ &= -\sum_{i=1}^m\lambda_i f_i(x)\\
+ &\phantom{={}}+L(x,\lambda,\nu)-g(\lambda,\nu).
+ \end{aligned}
+\end{equation}
+Oba składniki
+po prawej stronie
+są nieujemne.
+Pary o luce zero
+są optymalne prymalnie
+i dualnie.
+Dla \(\varepsilon\geq0\),
+jeżeli lewa strona
+jest nie większa niż
+\(\varepsilon\), to
+\[
+ \begin{aligned}
+ 0&\leq f_0(x)-v_P\leq\varepsilon,\\
+ 0&\leq v_D-g(\lambda,\nu)\leq\varepsilon.
+ \end{aligned}
+\]
+\end{twierdzenie}
+\begin{proof}
+Dla każdego \(y\in C\)
+z nieujemności mnożników,
+nierówności i równości
+otrzymujemy
+\[
+ g(\lambda,\nu)\leq
+ L(y,\lambda,\nu)\leq f_0(y).
+\]
+Przechodząc do infimum
+względem \(y\in C\)
+i supremum względem
+mnożników,
+uzyskujemy
+\[
+ g(\lambda,\nu)\leq v_D\leq v_P\leq f_0(x).
+\]
+Wszystkie wartości
+w tym łańcuchu
+są skończone.
+Dla dopuszczalnego \(x\)
+warunki równościowe
+są zerowe, więc
+\[
+ f_0(x)-L(x,\lambda,\nu)
+                   =-\sum_{i=1}^m\lambda_i f_i(x).
+\]
+Dodając i odejmując
+\(L(x,\lambda,\nu)\)
+w luce otrzymujemy
+\eqref{prmo:eq:gap-decomposition}.
+Drugie nieujemne wyrażenie
+wynika z definicji infimum.
+Oba oszacowania błędu
+oraz optymalność przy luce
+zero wynikają
+z łańcucha nierówności.
+\end{proof}
+
+Pierwszy składnik rozkładu
+mierzy brak komplementarności,
+drugi brak minimalności
+lagranżjanu względem \(x\).
+Równość wartości optymalnych
+nie musi oznaczać ich osiągania;
+porównaj przykłady w
+\atlasref{AWY-17::awy:ex:fenchel-duality-dual-nonattainment}{AWY-17: przykładzie nieosiągania optimum dualnego}
+oraz
+\atlasref{AWY-19::awy:ex:minimax-equality-no-saddle}{AWY-19: przykładzie równości minimaksowej bez punktu siodłowego}.
+Małe residuum gradientu
+nie zastępuje jednak
+drugiego składnika
+bez dodatkowego oszacowania.
+Przybliżony punkt,
+który nie spełnia
+ograniczeń prymalnych,
+nie daje automatycznie
+górnej granicy wartości.
+Analogicznie niewłaściwy
+znak mnożnika może
+zniszczyć dolną granicę.
+
+\section{Warunki Karusha--Kuhna--Tuckera}
+
+W tym podrozdziale
+dziedzina
+\(D\subseteq\mathbb R^n\)
+jest niepusta i wypukła.
+Przyjmijmy, że
+\(f_0,\ldots,f_m:\mathbb R^n\to\mathbb R\)
+są wypukłe i różniczkowalne
+oraz że ograniczenia
+równościowe są afiniczne,
+\(Ax=b\),
+gdzie
+\(A\in\mathbb R^{k\times n}\)
+i \(b\in\mathbb R^k\).
+Przypomnijmy zapis
+stożka normalnego
+w punkcie \(x\in D\):
+\[
+ N_D(x)=\{w\in\mathbb R^n:
+              \langle w,y-x\rangle\leq0
+                           \ (y\in D)\}.
+\]
+Znak jest zgodny z
+\atlasref{AWY-10::awy:def:normal-cone}{AWY-10: definicją stożka normalnego}.
+
+\begin{twierdzenie}[Certyfikat KKT w skończonym wymiarze]
+\label{prmo:thm:finite-kkt-certificate}
+Niech \(x_*\in D\),
+\(\lambda_*\in\mathbb R^m\)
+oraz \(\nu_*\in\mathbb R^k\).
+Jeżeli
+\begin{enumerate}
+\item \(f_i(x_*)\leq0\ (1\leq i\leq m)\)
+      i \(Ax_*=b\);
+\item \(\lambda_*\geq0\);
+\item \(\lambda_{*,i}f_i(x_*)=0\)
+      dla \(1\leq i\leq m\);
+\item
+\[
+ 0\in\nabla f_0(x_*)+
+     \sum_{i=1}^m\lambda_{*,i}\nabla f_i(x_*)
+     +A^{\mathsf T}\nu_*+N_D(x_*),
+\]
+\end{enumerate}
+to \(x_*\) jest optymalny
+prymalnie, para mnożników
+jest optymalna dualnie
+i luka wynosi zero.
+
+Odwrotnie, jeżeli istnieje
+minimizator prymalny
+i zachodzi silna dualność
+z osiąganiem supremum
+dualnego, to do każdego
+minimizatora prymalnego
+istnieje para mnożników
+spełniająca powyższe warunki.
+\end{twierdzenie}
+\begin{proof}
+Warunek czwarty jest
+równoważny
+\[
+ \langle\nabla_x L(x_*,\lambda_*,\nu_*),
+                    y-x_*\rangle\geq0
+                            \qquad(y\in D).
+\]
+Lagranżjan przy nieujemnych
+mnożnikach jest wypukły
+względem \(x\).
+Zatem
+Stwierdzenie~\ref{prmo:prop:variational-optimality}
+daje minimalność lagranżjanu
+na \(D\).
+Trzeci warunek zeruje
+pierwszy składnik
+wzoru
+\eqref{prmo:eq:gap-decomposition},
+a czwarty drugi.
+Luka jest więc równa
+zero, co daje optymalność.
+Odwrotnie, dla optymalnego
+punktu prymalnego
+i optymalnych mnożników
+luka wynosi zero
+z silnej dualności.
+Oba nieujemne składniki
+muszą się zerować.
+Stąd komplementarność
+oraz minimalność lagranżjanu,
+a z konieczności warunku
+wariacyjnego otrzymujemy
+warunek czwarty.
+\end{proof}
+
+Jest to zastosowanie
+\atlasref{AWY-18::awy:thm:convex-kkt}{AWY-18: twierdzenia o warunkach KKT}.
+Konieczność wymaga
+uzasadnienia istnienia
+mnożników.
+Dla problemu bez równości
+o skończonej wartości
+wystarcza istnienie
+\(x_0\in D\)
+takiego, że
+\(f_i(x_0)<0\)
+dla wszystkich \(i\).
+W przypadku równości
+jedna z wersji
+warunku Slatera
+wymaga punktu
+\(x_0\in\operatorname{ri}D\)
+z \(Ax_0=b\)
+i wszystkimi nierównościami
+ostrymi oraz suriektywności
+ograniczenia \(A\)
+do \(\operatorname{span}(D-x_0)\).
+Wynika to z
+\atlasref{AWY-18::awy:thm:slater-condition}{AWY-18: twierdzenia o warunku Slatera}.
+W szczególności dla
+\(D=\mathbb R^n\)
+wystarczy w tej wersji
+pełny rząd wierszowy \(A\).
+Nie twierdzimy, że warunek
+Slatera jest konieczny
+dla każdej postaci problemu.
+
+\begin{przyklad}[Przybliżony certyfikat mimo braku mnożnika optymalnego]
+\label{prmo:ex:kkt-cq-failure}
+W
+\atlasref{AWY-18::awy:ex:slater-failure}{AWY-18: przykładzie niespełnienia warunku Slatera}
+rozważono problem
+\[
+ \min\{x:x^2\leq0,\ x\in\mathbb R\}.
+\]
+Z przywołanego rachunku
+wiemy, że jedyny
+punkt dopuszczalny to
+\(x_*=0\),
+wartość prymalna jest
+równa zero
+oraz
+\[
+ g(0)=-\infty,\qquad
+ g(\lambda)=-\frac1{4\lambda}
+                          \quad(\lambda>0).
+\]
+Supremum dualne
+jest równe zero,
+ale nie jest osiągane;
+nie ma mnożnika KKT.
+Możemy jednak dla każdego
+\(\varepsilon>0\)
+wybrać
+\(\lambda=1/(4\varepsilon)\).
+Wtedy luka dla pary
+\((0,\lambda)\)
+jest dokładnie równa
+\(\varepsilon\).
+Mimo to residuum
+stacjonarności w punkcie
+prymalnym jest stałe:
+\[
+ |\partial_x L(0,\lambda)|=1.
+\]
+Mała luka nie oznacza zatem
+małego residuum stacjonarności
+bez dodatkowych założeń,
+a potrzebne mnożniki
+mogą rosnąć bez ograniczenia.
+\end{przyklad}
+
+\section{Certyfikaty niedopuszczalności i nieograniczoności}
+
+Dopuszczalność, minimum
+i nieograniczoność
+są odrębnymi zagadnieniami.
+Ujemna wartość
+funkcji dualnej
+nie dowodzi
+niedopuszczalności.
+Potrzebujemy certyfikatów
+związanych bezpośrednio
+z ograniczeniami.
+
+\begin{stwierdzenie}[Certyfikat sprzeczności ograniczeń]
+\label{prmo:prop:infeasibility-certificate}
+Dla ogólnego modelu
+z dziedziną \(D\ne\varnothing\)
+załóżmy, że istnieją
+\(\lambda\in\mathbb R_+^m\),
+\(\nu\in\mathbb R^k\)
+i \(\delta>0\) takie, że
+\[
+ \sum_{i=1}^m\lambda_i f_i(x)
+      +\sum_{j=1}^k\nu_j h_j(x)
+     \geq\delta\qquad(x\in D).
+\]
+Wtedy zbiór dopuszczalny
+jest pusty.
+\end{stwierdzenie}
+\begin{proof}
+Gdyby istniał punkt
+dopuszczalny \(x\),
+każdy składnik
+\(\lambda_i f_i(x)\)
+byłby niedodatni,
+a wszystkie składniki
+równościowe byłyby zerowe.
+Suma byłaby nie większa
+niż zero, wbrew
+\(\delta>0\).
+\end{proof}
+
+\begin{przyklad}[Sprzeczność trzech ograniczeń]
+\label{prmo:ex:infeasibility-linear-combination}
+W modelu z dziedziną
+\(D=\mathbb R^2\)
+i ograniczeniami
+\[
+ 5-2x-y\leq0,\qquad x-1\leq0,\qquad y-2\leq0
+\]
+wybieramy
+\(\lambda=(1,2,1)\).
+Dla wszystkich \((x,y)\in D\)
+mamy
+\[
+ (5-2x-y)+2(x-1)+(y-2)=1.
+\]
+Jest to certyfikat
+niedopuszczalności
+niezależny od funkcji celu.
+Żadne dwa z tych
+ograniczeń nie są sprzeczne:
+spełniają je odpowiednio
+punkty \((1,3)\),
+\((2,2)\) i \((1,2)\).
+\end{przyklad}
+
+Powyższy warunek
+jest dostateczny
+dla ogólnych problemów,
+lecz nie jest konieczny
+bez dodatkowych założeń.
+Na przykład dla
+\(D=\mathbb R\)
+i jedynego ograniczenia
+\(e^{-x}\leq0\)
+zbiór dopuszczalny
+jest pusty,
+ale dla każdego
+\(\lambda\geq0\)
+infimum \(\lambda e^{-x}\)
+wynosi zero.
+Certyfikaty alternatywne
+dla układów liniowych
+rozpatrzymy w PRMO-05.
+
+\begin{stwierdzenie}[Dopuszczalny promień z malejącym celem]
+\label{prmo:prop:unbounded-ray-certificate}
+Niech \(x_0\in C\)
+oraz \(d\in\mathbb R^n\)
+spełniają
+\[
+ x_0+td\in C\qquad(t\geq0).
+\]
+Jeżeli istnieje \(\alpha>0\)
+takie, że
+\[
+ f_0(x_0+td)\leq f_0(x_0)-\alpha t
+                        \qquad(t\geq0),
+\]
+to problem jest
+nieograniczony od dołu.
+\end{stwierdzenie}
+\begin{proof}
+Dla dowolnego \(M\in\mathbb R\)
+wybieramy \(t\geq0\)
+dostatecznie duże,
+aby \(f_0(x_0)-\alpha t<M\).
+Punkt \(x_0+td\)
+jest dopuszczalny
+i ma wartość celu
+mniejszą niż \(M\).
+Zatem infimum
+wynosi \(-\infty\).
+\end{proof}
+
+\begin{przyklad}[Certyfikat liniowej nieograniczoności]
+\label{prmo:ex:unbounded-linear-ray}
+Rozważmy
+\[
+ \min\{-x+y:x-y\geq1,\ x,y\geq0\}.
+\]
+Punkt \(x_0=(1,0)\)
+jest dopuszczalny
+i dla \(d=(1,0)\)
+promień \(x_0+td=(1+t,0)\)
+pozostaje w zbiorze
+dopuszczalnym.
+Cel wynosi \(-1-t\),
+więc infimum jest
+równe \(-\infty\).
+Sama obecność niezerowego
+promienia nie wystarcza:
+zmiana celu na \(x+y\)
+daje minimum równe jeden
+w tym samym zbiorze.
+\end{przyklad}
+
+\section{Przykład pełnego certyfikatu wypukłego}
+
+\begin{przyklad}[Program kwadratowy z ograniczeniem zasobowym]
+\label{prmo:ex:quadratic-primal-dual}
+Rozważmy
+\[
+ \min_{(x,y)\in\mathbb R^2}
+       \left\{\frac{x^2+2y^2}{2}:x+2y\geq3\right\}.
+\]
+Zbiór dopuszczalny
+jest półprzestrzenią,
+a cel jest ściśle wypukły.
+Dla \(\lambda\geq0\)
+lagranżjan ma postać
+\[
+ L(x,y,\lambda)=\frac{x^2+2y^2}{2}
+                            +\lambda(3-x-2y).
+\]
+Uzupełniając do kwadratów,
+otrzymujemy
+\[
+ L(x,y,\lambda)=
+ \frac{(x-\lambda)^2+2(y-\lambda)^2}{2}
+                    +3\lambda-\frac32\lambda^2.
+\]
+Minimum względem
+\((x,y)\in\mathbb R^2\)
+jest osiągane
+w \((\lambda,\lambda)\)
+i wynosi
+\[
+ g(\lambda)=3\lambda-\frac32\lambda^2
+                         \qquad(\lambda\geq0).
+\]
+Funkcja dualna osiąga
+maksimum \(3/2\)
+dla \(\lambda_*=1\).
+Punkt \((x_*,y_*)=(1,1)\)
+jest dopuszczalny,
+a jego wartość celu
+wynosi również \(3/2\).
+Otrzymujemy zatem
+pełny certyfikat
+optymalności globalnej.
+Ścisła wypukłość celu
+gwarantuje jednoznaczność
+minimizatora prymalnego.
+
+Dla dowolnego
+dopuszczalnego \((x,y)\)
+i \(\lambda\geq0\)
+rozkład luki przyjmuje
+postać
+\[
+ \frac{x^2+2y^2}{2}-g(\lambda)
+ =
+ \lambda(x+2y-3)
+ +\frac{(x-\lambda)^2+2(y-\lambda)^2}{2}.
+\]
+Oba składniki
+są nieujemne.
+Dla \((x,y)=(1,11/10)\)
+i \(\lambda=1\)
+wartość prymalna wynosi
+\(171/100\),
+a wartość dualna \(3/2\).
+Luka wynosi \(21/100\):
+składnik komplementarności
+to \(1/5\), a składnik
+minimalności lagranżjanu
+to \(1/100\).
+\end{przyklad}
+
+\begin{center}
+\begin{minipage}{0.94\linewidth}
+\centering
+\begin{tikzpicture}[x=1.6cm,y=1.6cm,>=stealth]
+\fill[blue!12] (-.25,1.625)--(-.25,2.3)--(2.5,2.3)--(2.5,.25)--cycle;
+\draw[gray!85!black,->] (-.30,0)--(2.7,0) node[right] {\(x\)};
+\draw[gray!85!black,->] (0,-.25)--(0,2.5) node[above] {\(y\)};
+\begin{scope}
+\clip (-.25,-.25) rectangle (2.5,2.3);
+\draw[blue!70!black,thick] (-.25,1.625)--(2.5,.25);
+\draw[orange!80!black,thick,domain=0:360,samples=120,variable=\t]
+  plot ({sqrt(3)*cos(\t)},{sqrt(1.5)*sin(\t)});
+\draw[orange!55!black,dashed,domain=0:360,samples=120,variable=\t]
+  plot ({2*cos(\t)},{sqrt(2)*sin(\t)});
+\end{scope}
+\fill[black] (1,1) circle (1.7pt) node[above right] {\((1,1)\)};
+\node[blue!75!black] at (1.45,1.9) {\(C\)};
+\node[blue!75!black] at (1.95,.85) {\(x+2y=3\)};
+\node[orange!80!black] at (1.7,-.19) {\(f_0=3/2\)};
+\end{tikzpicture}
+
+\small Poziomica celu o wartości \(3/2\)
+jest styczna do brzegu półprzestrzeni
+w jedynym rozwiązaniu.
+Przerywana poziomica odpowiada
+większej wartości celu.
+\end{minipage}
+\end{center}
+
+Certyfikat prymalno-dualny
+jest niezależny od sposobu,
+w jaki znaleziono kandydatów.
+Algorytm może więc
+zaproponować rozwiązanie,
+którego jakość sprawdzamy
+za pomocą innych obliczeń
+niż sam algorytm.
+W następnym rozdziale
+omówimy dokładność takiej
+oceny w arytmetyce
+skończonej precyzji.
