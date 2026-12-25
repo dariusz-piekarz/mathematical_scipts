@@ -299,5 +299,32 @@ class ConvexGeometryIntegration(unittest.TestCase):
             self.assertEqual(sum(l.name==label for l in owner.labels),1)
         self.assertTrue(all(r.target in labels or r.target in expected for r in doc.references))
 
+    def test_hausdorff_reader_identity_and_refs(self):
+        paths=sorted((ROOT/"chapters/pl/convex_geometry").glob("*.tex"))[:14]
+        docs=[parse_document(p.read_text(encoding="utf-8"),p.relative_to(ROOT).as_posix()) for p in paths]
+        self.assertEqual(len(docs),14)
+        doc=docs[13]
+        self.assertEqual(doc.id,"GWY-14")
+        self.assertEqual(doc.domain,"geometria wypukła")
+        self.assertFalse(doc.warnings)
+        labels=[label.name for d in docs for label in d.labels]
+        self.assertEqual(len(labels),len(set(labels)))
+        for name in ("gwy:thm:hausdorff-support-isometry","gwy:thm:blaschke-selection","gwy:thm:polytope-hausdorff-approximation","gwy:thm:hausdorff-volume-continuity"):
+            self.assertIn(name,labels)
+        gt=ROOT/"chapters/pl/general_topology";me=ROOT/"chapters/pl/measure_theory"
+        gt21=next(gt.glob("21-*.tex"));gt22=next(gt.glob("22-*.tex"));me04=next(me.glob("04-*.tex"));
+        expected={"GT-21::def:topog21-hausdorff":gt21,"GT-21::thm:topog21-hausdorff-metric":gt21,
+                  "GT-21::thm:topog21-complete":gt21,"GT-21::thm:topog21-compact-metric":gt21,
+                  "GT-22::def:topog22-kuratowski":gt22,"GT-22::prop:topog22-kuratowski-dist":gt22,
+                  "ME-02::thm:measure-continuity":next(me.glob("02-*.tex")),"ME-04::lem:hyperplane-null":me04,
+                  "ME-04::thm:invariance-lebesgue":me04,"ME-13::thm:linear-change-13":next(me.glob("13-*.tex"))}
+        self.assertEqual({r.target for r in doc.references if r.command=="atlasref"},set(expected))
+        for target,path in expected.items():
+            owner=parse_document(path.read_text(encoding="utf-8"),path.relative_to(ROOT).as_posix())
+            module,label=target.split("::")
+            self.assertEqual(owner.id,module)
+            self.assertEqual(sum(l.name==label for l in owner.labels),1)
+        self.assertTrue(all(r.target in labels or r.target in expected for r in doc.references))
+
 if __name__=="__main__":
     unittest.main()
