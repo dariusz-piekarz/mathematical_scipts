@@ -30,3 +30,9 @@
 
 ## Kontrola końcowa
 Pełny lokalny PDF 722 strony, 4807435 B; końcowe gw62c/gw62d oba bez ostrzeżeń i błędów. Wizualnie sprawdzono 588–603, cały rozdział 589–601 i sąsiednie strony; obie ilustracje, wszystkie tablice i wzory czytelne bez nakładania ani ucięć. 
+
+## Odbiór formalny
+- Dokładny commit źródłowy 54c05577ea0a38c1128d157cb6e8b599fbcf99b4, blob f0143c0c3cec3fb36c60999460aeddb4172bcf20.
+- GW62 51696089447 job159805987444 PASS (3480 modeli, strict); canonical51696089425 job159805987206, notation51696089490, Polish51696089549, scope51696089469 PASS. GW pełny PDF/renderer159806547010 i structural159806547070 PASS; algorytmy PDF159806581473 i finite159806581441 PASS. Niezależne stale manifesty AA159805987603, AL159805987867, ALG159805988069, potwierdzone logi. TS manifest159805987516 PASS. Global application checks niezakończone w chwili właściwego odbioru GW.
+- Pełny lokalny PDF 722 strony 4807435 B, gw62c/gw62d bez ostrzeżeń; wizualnie 588–603 PASS. Zdalny pełny GW PDF/renderer159806547010 PASS.
+- Canonical PASS 51696089425; Reader 62 dokumenty, 1332/1332 odsyłaczy, 1567 etykiet, context 0, strict62/62 exit0.
