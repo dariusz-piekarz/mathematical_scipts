@@ -228,5 +228,19 @@ class ConvexGeometryIntegration(unittest.TestCase):
             self.assertIn(name,labels)
         self.assertTrue(all(r.target in labels for r in doc.references))
 
+    def test_face_lattice_reader_identity_and_refs(self):
+        paths=sorted((ROOT/"chapters/pl/convex_geometry").glob("*.tex"))[:11]
+        docs=[parse_document(p.read_text(encoding="utf-8"),p.relative_to(ROOT).as_posix()) for p in paths]
+        self.assertEqual(len(docs),11)
+        doc=docs[10]
+        self.assertEqual(doc.id,"GWY-11")
+        self.assertEqual(doc.domain,"geometria wypukła")
+        self.assertFalse(doc.warnings)
+        labels=[label.name for d in docs for label in d.labels]
+        self.assertEqual(len(labels),len(set(labels)))
+        for name in ("gwy:thm:polyhedral-minimal-face","gwy:thm:polar-face-duality","gwy:thm:normal-cone-active","gwy:thm:normal-fan"):
+            self.assertIn(name,labels)
+        self.assertTrue(all(r.target in labels for r in doc.references))
+
 if __name__=="__main__":
     unittest.main()
