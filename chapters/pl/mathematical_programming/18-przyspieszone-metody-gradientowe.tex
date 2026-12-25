@@ -1,0 +1,663 @@
+% PRMO-18
+\chapter{Przyspieszone metody gradientowe}
+\label{prmo:ch:accelerated-gradient}
+\providecommand{\atlasref}[2]{#2}
+
+W poprzednim rozdziale
+uzyskaliśmy oszacowanie
+wartości celu rzędu
+\(1/k\)
+dla metody gradientowej.
+Przy dodatkowym
+wykorzystaniu historii
+iteracji można poprawić
+je do rzędu \(1/k^2\).
+Nie wymaga to obliczania
+hesjanu. Wyprowadzimy
+dwie wersje przyspieszenia
+Nesterova i zbadamy
+ograniczenie dolne
+w ustalonym modelu
+metod pierwszego rzędu.
+
+\section{Nierówność trzech punktów}
+
+Niech \(f:\mathbb R^n\to\mathbb R\)
+będzie wypukła
+i różniczkowalna,
+a jej gradient
+niech będzie
+\(L\)-Lipschitzowski
+dla \(L>0\).
+Zakładamy istnienie
+minimizatora \(x_*\)
+i oznaczamy
+\(f_*=f(x_*)\).
+
+\begin{lemat}[Nierówność dla kroku gradientowego]
+\label{prmo:lem:accelerated-three-point}
+Dla \(y,u\in\mathbb R^n\)
+i \(x^+=y-\nabla f(y)/L\)
+zachodzi
+\[
+ f(x^+)-f(u)
+ \leq \frac L2
+  \big(\|u-y\|_2^2-\|u-x^+\|_2^2\big).
+\]
+\end{lemat}
+\begin{proof}
+Niech \(g=\nabla f(y)\).
+Wypukłość daje
+\(f(u)\geq f(y)+g^{\mathsf T}(u-y)\),
+a
+\atlasref{AWY-06::awy:thm:descent-lemma}{AWY-06: lemat o oszacowaniu przyrostu}
+daje
+\[
+ f(x^+)\leq f(y)+g^{\mathsf T}(x^+-y)
+                        +\tfrac L2\|x^+-y\|_2^2.
+\]
+Odejmujemy nierówności
+i podstawiamy
+\(g=L(y-x^+)\).
+Rozwinięcie kwadratów
+normy daje tezę,
+tak jak w
+\eqref{prmo:eq:gradient-telescope},
+ale teraz punkt \(u\)
+jest dowolny.
+\end{proof}
+
+\section{Przyspieszenie w przypadku wypukłym}
+
+\begin{definicja}[Przyspieszona metoda gradientowa Nesterova]
+\label{prmo:def:nesterov-convex}
+Dla \(x_0\in\mathbb R^n\)
+przyjmujemy
+\(y_0=x_0\), \(t_0=1\).
+Dla każdego \(k\geq0\)
+obliczamy
+\[
+ \begin{aligned}
+ x_{k+1}&=y_k-\tfrac1L\nabla f(y_k),\\
+ t_{k+1}&=\tfrac12\big(1+\sqrt{1+4t_k^2}\big),\\
+ y_{k+1}&=x_{k+1}+
+    \frac{t_k-1}{t_{k+1}}(x_{k+1}-x_k).
+ \end{aligned}
+\]
+\end{definicja}
+
+Punkt \(y_k\) jest
+punktem ekstrapolacji
+i nie musi mieć wartości
+celu mniejszej niż \(x_k\).
+Nie będziemy więc
+zakładać monotoniczności
+wartości \(f(x_k)\).
+
+\begin{twierdzenie}[Tempo przyspieszone w przypadku wypukłym]
+\label{prmo:thm:nesterov-convex-rate}
+Dla powyższej metody
+oraz każdego \(k\geq0\)
+zachodzi
+\[
+ f(x_{k+1})-f_*
+ \leq\frac{2L\|x_0-x_*\|_2^2}{(k+2)^2}.
+\]
+\end{twierdzenie}
+\begin{proof}
+Z definicji \(t_{k+1}\)
+mamy
+\[
+ t_{k+1}^2-t_{k+1}=t_k^2,
+ \qquad t_{k+1}\geq t_k+\tfrac12.
+\]
+W szczególności
+\(t_k\geq(k+2)/2\).
+Definiujemy
+\[
+ z_{-1}=x_0,\qquad
+ z_k=t_kx_{k+1}-(t_k-1)x_k
+                         \quad(k\geq0).
+\]
+Wprost z rekurencji
+dla \(y_k\) wynika
+\[
+ t_ky_k-(t_k-1)x_k=z_{k-1}.
+\]
+Dla \(k=0\) jest
+to identyczność
+\(y_0=x_0\);
+dla \(k\geq1\)
+lewa strona wynosi
+\(x_k+(t_{k-1}-1)(x_k-x_{k-1})\),
+czyli \(z_{k-1}\).
+
+W Lemacie~\ref{prmo:lem:accelerated-three-point}
+bierzemy \(y=y_k\)
+oraz
+\[
+ u=\left(1-\frac1{t_k}\right)x_k
+                      +\frac{x_*}{t_k}.
+\]
+Jest to kombinacja
+wypukła, ponieważ
+\(t_k\geq1\).
+Z wypukłości
+\[
+ t_k^2(f(u)-f_*)
+ \leq(t_k^2-t_k)(f(x_k)-f_*).
+\]
+Ponadto
+\[
+ \begin{aligned}
+ t_k(u-y_k)&=x_*-z_{k-1},\\
+ t_k(u-x_{k+1})&=x_*-z_k.
+ \end{aligned}
+\]
+Mnożymy nierówność
+lematu przez \(t_k^2\)
+i korzystamy z obu
+identyczności.
+Otrzymujemy
+\[
+ \begin{aligned}
+ &t_k^2(f(x_{k+1})-f_*)+
+                      \tfrac L2\|x_*-z_k\|_2^2\\
+ &\qquad\leq
+ (t_k^2-t_k)(f(x_k)-f_*)+
+                      \tfrac L2\|x_*-z_{k-1}\|_2^2.
+ \end{aligned}
+\]
+Dla \(k\geq1\)
+współczynnik
+\(t_k^2-t_k=t_{k-1}^2\)
+daje nierosnący
+ciąg potencjałów.
+Dla \(k=0\)
+pierwszy składnik
+po prawej stronie
+znika, a \(z_{-1}=x_0\).
+Zatem
+\[
+ t_k^2(f(x_{k+1})-f_*)+
+                \tfrac L2\|z_k-x_*\|_2^2
+ \leq\tfrac L2\|x_0-x_*\|_2^2.
+\]
+Oba składniki
+po lewej są nieujemne.
+Pomijamy drugi
+i stosujemy
+\(t_k\geq(k+2)/2\).
+\end{proof}
+
+Z gwarancji wynika
+wystarczająca liczba
+kroków rzędu
+\(\sqrt{L\|x_0-x_*\|_2^2/\varepsilon}\)
+dla błędu wartości
+nieprzekraczającego
+\(\varepsilon>0\).
+Nie wnioskujemy
+z samego oszacowania
+o zbieżności ciągu
+iteratów do wybranego
+minimizatora.
+
+\section{Przypadek silnie wypukły}
+
+Niech dodatkowo
+\(f\) będzie
+\(\mu\)-silnie wypukła
+dla \(0<\mu\leq L\).
+Jedyny minimizator
+istnieje,
+jak w
+Twierdzeniu~\ref{prmo:thm:gradient-strongly-convex-rate}.
+Ustalamy
+\(\theta=\sqrt{\mu/L}\).
+
+\begin{definicja}[Przyspieszenie Nesterova dla silnej wypukłości]
+\label{prmo:def:nesterov-strong}
+Przyjmujemy
+\(v_0=x_0\).
+Dla \(k\geq0\) definiujemy
+\[
+ \begin{aligned}
+ y_k&=\frac{x_k+\theta v_k}{1+\theta},\\
+ g_k&=\nabla f(y_k),\\
+ x_{k+1}&=y_k-g_k/L,\\
+ v_{k+1}&=(1-\theta)v_k+\theta y_k
+                              -\frac\theta\mu g_k.
+ \end{aligned}
+\]
+\end{definicja}
+
+\begin{twierdzenie}[Geometryczne tempo przyspieszenia]
+\label{prmo:thm:nesterov-strong-rate}
+Potencjał
+\[
+ P_k=f(x_k)-f_*+
+                   \tfrac\mu2\|v_k-x_*\|_2^2
+\]
+spełnia
+\[
+ P_{k+1}\leq(1-\theta) P_k.
+\]
+W szczególności
+dla \(k\geq1\)
+\[
+ f(x_k)-f_*
+ \leq\left(1-\sqrt{\mu/L}\right)^k
+       \left(f(x_0)-f_*+\tfrac\mu2\|x_0-x_*\|_2^2\right).
+\]
+\end{twierdzenie}
+\begin{proof}
+W jednym kroku
+pomijamy indeks
+\(k\),
+piszemy \(x^+,v^+\)
+dla następnej iteracji
+i oznaczamy
+\(a=(1-\theta)v+\theta y\).
+Lemat o przyroście
+daje
+\[
+ f(x^+)\leq f(y)-\frac1{2L}\|g\|_2^2.
+\]
+Rozwinięcie
+normy \(v^+-x_*\)
+daje
+\[
+ \begin{aligned}
+ \tfrac\mu2\|v^+-x_*\|_2^2
+ &=\tfrac\mu2\|a-x_*\|_2^2
+   -\theta g^{\mathsf T}(a-x_*)
+   +\tfrac{\theta^2}{2\mu}\|g\|_2^2.
+ \end{aligned}
+\]
+Ponieważ \(\theta^2=\mu/L\),
+składniki kwadratowe
+gradientu redukują się.
+Z identyczności dla
+kwadratu normy
+kombinacji wypukłej
+wynika
+\[
+ \begin{aligned}
+ \|a-x_*\|_2^2
+ ={}&(1-\theta)\|v-x_*\|_2^2
+       +\theta\|y-x_*\|_2^2\\
+    &-\theta(1-\theta)\|v-y\|_2^2.
+ \end{aligned}
+\]
+Z
+\atlasref{AWY-06::awy:thm:strong-convex-first-order}{AWY-06: twierdzenia o silnej wypukłości}
+zastosowanego do
+par \((y,x)\) i \((y,x_*)\)
+dostajemy
+\[
+ \begin{aligned}
+ (1-\theta)f(x)+\theta f_*
+ \geq{}& f(y)+g^{\mathsf T}
+                    ((1-\theta)x+\theta x_*-y)\\
+ &+\tfrac\mu2\big((1-\theta)\|x-y\|_2^2+
+                              \theta\|x_*-y\|_2^2\big).
+ \end{aligned}
+\]
+Odejmujemy tę dolną
+granicę od górnej
+granicy sumy
+\(f(x^+)+\mu\|v^+-x_*\|_2^2/2\).
+Składnik liniowy
+w gradiencie
+znika, gdyż
+\[
+ -\theta(a-x_*)-
+ ((1-\theta)x+\theta x_*-y)
+ =(1-\theta)((1+\theta)y-x-\theta v)=0.
+\]
+Składniki
+\(\theta\mu\|y-x_*\|_2^2/2\)
+również się redukują.
+Pozostaje nierówność
+\[
+ P_{k+1}-(1-\theta)P_k
+ \leq-\tfrac\mu2(1-\theta)
+           (\|x-y\|_2^2+\theta\|v-y\|_2^2)
+ \leq0.
+\]
+Indukcja względem \(k\)
+kończy dowód.
+\end{proof}
+
+Dla \(\theta<1\)
+liczba kroków wystarczająca
+do osiągnięcia błędu
+wartości \(\varepsilon<P_0\)
+jest rzędu
+\(\sqrt{L/\mu}\log(P_0/\varepsilon)\).
+Dla \(\theta=1\)
+potencjał po jednym
+kroku jest zerowy.
+
+\section{Bezwładność i równoważny zapis}
+
+\begin{stwierdzenie}[Rekurencja z ekstrapolacją]
+\label{prmo:prop:nesterov-momentum}
+Metoda z poprzedniej
+sekcji jest równoważna
+rekurencji
+\[
+ \begin{aligned}
+ y_k&=x_k+\beta(x_k-x_{k-1}),\\
+ x_{k+1}&=y_k-\nabla f(y_k)/L,\\
+ \beta&=\frac{1-\theta}{1+\theta},
+ \end{aligned}
+\]
+z warunkiem
+\(x_{-1}=x_0\).
+\end{stwierdzenie}
+\begin{proof}
+Z dwóch ostatnich
+równań definicji
+i \(\theta/\mu=1/(\theta L)\)
+mamy
+\[
+ \begin{aligned}
+ \theta v_{k+1}
+ &=(1-\theta)\theta v_k+
+      \theta^2 y_k-(y_k-x_{k+1})\\
+ &=x_{k+1}-(1-\theta)x_k,
+ \end{aligned}
+\]
+gdzie w drugim kroku
+wstawiliśmy
+\(\theta v_k=(1+\theta)y_k-x_k\).
+Podstawiając
+do wzoru na \(y_{k+1}\),
+otrzymujemy żądaną
+rekurencję.
+Dla \(k=0\)
+\(y_0=x_0\);
+w drugą stronę
+powyższa zależność
+definiuje \(v_{k+1}\)
+jednoznacznie
+i spełnia oryginalne
+równania, ponieważ
+\(\theta>0\).
+\end{proof}
+
+Należy rozróżnić
+ten algorytm
+od metody z bezwładnością
+(ang. heavy-ball),
+\[
+ x_{k+1}=x_k-\alpha\nabla f(x_k)
+                         +\beta(x_k-x_{k-1}).
+\]
+W metodzie
+przyspieszonej gradient
+jest obliczany w punkcie
+ekstrapolacji, a w metodzie
+z bezwładnością w \(x_k\).
+Dowód potencjałowy
+nie przenosi się więc
+automatycznie z jednej
+metody na drugą.
+
+\begin{przyklad}[Porównanie dla funkcji kwadratowej]
+\label{prmo:ex:nesterov-quadratic}
+Niech
+\(f(x,y)=\tfrac12(x^2+16y^2)\).
+Wtedy \(L=16\),
+\(\mu=1\),
+\(\theta=1/4\),
+\(\beta=3/5\).
+Dla punktu początkowego
+\((1,0)\)
+obie metody
+zachowują drugą
+współrzędną równą zero.
+Pierwsza współrzędna
+w zwykłej metodzie
+gradientowej ze stałym
+krokiem \(1/L\)
+ma postać
+\(a_k=(15/16)^k\).
+W metodzie przyspieszonej
+oznaczmy ją przez \(b_k\).
+Mamy \(b_0=1\),
+\(b_1=15/16\)
+oraz
+\[
+ b_{k+1}
+ =\tfrac{15}{16}
+      \left(\tfrac85 b_k-\tfrac35 b_{k-1}\right)
+ =\tfrac32 b_k-\tfrac9{16}b_{k-1}.
+\]
+Pierwiastek
+charakterystyczny
+jest podwójny
+i równy \(3/4\).
+Wprost przez podstawienie
+i warunki początkowe
+sprawdzamy
+\[
+ b_k=(1+k/4)(3/4)^k.
+\]
+Zatem
+iloraz wartości celu
+do wartości początkowej
+wynosi odpowiednio
+\((15/16)^{2k}\)
+i \((1+k/4)^2(3/4)^{2k}\).
+\end{przyklad}
+
+\begin{center}
+\begin{minipage}{0.94\linewidth}
+\centering
+\begin{tikzpicture}[x=.29cm,y=1cm,>=stealth]
+\draw[gray!85!black,->] (0,-3.1)--(0,.35)
+ node[above] {\(\log_{10}(f_k/f_0)\)};
+\draw[gray!85!black,->] (0,0)--(17.5,0) node[right] {\(k\)};
+\foreach \k in {4,8,12,16}
+ {\draw (\k,.05)--(\k,-.05) node[above=3pt] {\scriptsize\k};}
+\foreach \h in {1,2,3}
+ {\draw (-.15,-\h)--(.15,-\h);
+  \node[left] at (-.15,-\h) {\scriptsize\(-\h\)};
+  \draw[gray!20] (.15,-\h)--(16,-\h);}
+\draw[blue!75!black,thick,domain=0:16,samples=17]
+ plot (\x,{2*\x*ln(15/16)/ln(10)});
+\draw[orange!80!black,thick,domain=0:16,samples=17]
+ plot (\x,{(2*ln(1+\x/4)+2*\x*ln(.75))/ln(10)});
+\node[blue!75!black,right] at (10,-.3) {\scriptsize gradientowa};
+\node[orange!80!black,right] at (8,-1.7)
+ {\scriptsize przyspieszona};
+\end{tikzpicture}
+
+\small Logarytm względnego błędu
+wartości celu w przykładzie
+dla obu metod.
+\end{minipage}
+\end{center}
+
+\section{Ograniczenie dolne w modelu liniowej rozpiętości}
+
+Oszacowanie z poprzednich
+sekcji jest górną
+gwarancją konkretnego
+algorytmu.
+Aby wykazać,
+że rzędu \(1/k^2\)
+nie da się poprawić
+w pewnym modelu,
+ustalimy dokładnie
+dostępną informację.
+
+\begin{definicja}[Model liniowej rozpiętości gradientów]
+\label{prmo:def:linear-span-model}
+Metoda rozpoczynająca
+w \(x_0=0\)
+spełnia warunek
+liniowej rozpiętości,
+jeżeli dla każdego
+\(j\geq0\)
+\[
+ x_{j+1}\in
+ \operatorname{span}\{\nabla f(x_0),\ldots,\nabla f(x_j)\}.
+\]
+Punkty \(x_0,\ldots,x_{k-1}\)
+są punktami zapytań,
+a \(x_k\) może być
+wynikiem po \(k\) zapytaniach.
+Współczynniki kombinacji
+mogą zależeć od wszystkich
+dotychczas uzyskanych
+wartości funkcji i gradientów.
+\end{definicja}
+
+\begin{twierdzenie}[Ograniczenie dolne dla metod z warunkiem rozpiętości]
+\label{prmo:thm:linear-span-lower-bound}
+Niech \(L,R>0\)
+oraz \(k\geq1\).
+Istnieje wypukła
+funkcja kwadratowa
+na \(\mathbb R^{2k+1}\)
+o \(L\)-Lipschitzowskim
+gradiencie,
+z minimizatorem
+\(\|x_*\|_2\leq R\),
+dla której każda metoda
+z Definicji~\ref{prmo:def:linear-span-model}
+spełnia
+\[
+ f(x_k)-f_*\geq
+               \frac{LR^2}{32(k+1)^2}.
+\]
+\end{twierdzenie}
+\begin{proof}
+Niech \(n=2k+1\),
+\(a=R/\sqrt n\)
+i rozważmy funkcję
+\[
+ f(x)=\frac L8\left(
+ (x_1-a)^2+\sum_{i=1}^{n-1}(x_i-x_{i+1})^2+x_n^2\right).
+\]
+Jest wypukła
+jako suma kwadratów
+funkcji afinicznych.
+Dla dowolnego
+\(h\in\mathbb R^n\)
+jej hesjan spełnia
+\[
+ h^{\mathsf T}\nabla^2 f\,h
+ =\frac L4\left(
+ h_1^2+\sum_{i=1}^{n-1}(h_i-h_{i+1})^2+h_n^2\right)
+ \leq L\|h\|_2^2.
+\]
+Ostatni krok wynika
+z \((s-t)^2\leq2s^2+2t^2\):
+każda współrzędna
+wewnętrzna ma
+w nawiasie współczynnik
+co najwyżej cztery,
+a skrajna co najwyżej trzy.
+Dodatnia półokreśloność
+hesjanu i to oszacowanie
+dają normę operatorową
+nieprzekraczającą \(L\),
+czyli żądaną stałą
+Lipschitza gradientu.
+
+Wprowadzamy współrzędne
+brzegowe \(x_0^{\rm b}=a\),
+\(x_{n+1}^{\rm b}=0\).
+Nawias we wzorze na
+funkcję to suma
+kwadratów \(n+1\)
+kolejnych różnic,
+których suma wynosi \(a\)
+(liczymy od lewego
+brzegu do prawego).
+Z nierówności
+Cauchy'ego--Schwarza
+suma kwadratów jest
+co najmniej
+\(a^2/(n+1)\).
+Równość zachodzi
+dokładnie dla równych
+różnic, zatem
+\[
+ (x_*)_i=a(1-i/(n+1)),
+ \quad f_*=\frac{La^2}{8(n+1)},
+ \quad \|x_*\|_2^2\leq na^2=R^2.
+\]
+
+Jeżeli wektor \(x\)
+ma wszystkie współrzędne
+o indeksach większych niż
+\(j\) równe zeru,
+to \(\nabla f(x)\)
+ma tę własność dla
+indeksów większych niż
+\(j+1\):
+każda składowa gradientu
+zależy tylko od
+współrzędnej o tym samym
+indeksie i jej dwóch
+sąsiadów (oraz od wyrazu
+brzegowego przy indeksie jeden).
+Indukcja względem \(j\)
+i warunek rozpiętości
+dają więc
+\((x_j)_i=0\)
+dla \(i>j\).
+W szczególności
+\(x_k\) należy do
+podprzestrzeni pierwszych
+\(k\) współrzędnych.
+Minimalna wartość na
+tej podprzestrzeni
+wynosi \(La^2/(8(k+1))\),
+przez tę samą
+nierówność dla łańcucha
+od \(a\) do zera
+na \(k+1\) odcinkach.
+Zatem
+\[
+ f(x_k)-f_*\geq
+ \frac{La^2}{8}
+ \left(\frac1{k+1}-\frac1{2k+2}\right)
+ =\frac{La^2}{16(k+1)}.
+\]
+Ponieważ
+\(a^2=R^2/(2k+1)\geq
+R^2/(2(k+1))\),
+otrzymujemy tezę.
+\end{proof}
+
+Twierdzenie dotyczy
+jawnie modelu rozpiętości
+i wymiaru zależnego
+od liczby iteracji.
+Nie jest twierdzeniem
+o dowolnej metodzie
+wyroczni pierwszego rzędu
+w ustalonym wymiarze,
+ani o algorytmach
+korzystających z hesjanu.
+Pokazuje jednak,
+że przy ustalonej klasie
+funkcji i powyższym modelu
+tempo przyspieszone
+ma właściwy rząd.
+
+W dalszym rozdziale
+przejdziemy do metod
+drugiego rzędu,
+gdzie wykorzystanie
+lokalnego modelu
+kwadratowego zmienia
+zarówno koszt kroku,
+jak i gwarancje zbieżności.
