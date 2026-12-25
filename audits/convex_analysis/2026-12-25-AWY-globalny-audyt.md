@@ -39,3 +39,7 @@ Odczytano kolejność twierdzeń i założenia używane na granicach rozdziałó
 Kontrole terminologii i chart=mapa: 29 plików, 0 naruszeń. Końcowy produkcyjny CI/PDF dla zmienionych blobów oczekuje.
 
 Skład lokalny po korektach: 195 stron, 145 zakładek i 426 linków, ogląd zmienionych stron 36, 154, 161, 168, 183. Końcowy log: brak przepełnień, niezdefiniowanych odsyłaczy i powielonych etykiet. Rejestry oznaczają pięć nowych blobów jako oczekujące na odbiór techniczny; AWY-29 odebrany w niezmienionym blobie.
+
+## IV. Końcowy odbiór techniczny i formalny
+
+Źródła po korektach: commit produkcyjny `542e5017e428b4ba9908458484d020c87b909e72`, tree `710e39e31cb8af6c51819f1d389fcabf5588d538`. Convex analysis book 51815598343 SUCCESS, Canonical content index and reference checks 51815598274 SUCCESS. Końcowy artefakt AWY-PDF 17860536494, 195 stron, 145 zakładek, 426 linków; ZIP digest 85eba1b3ebfa925075e89741e501d1d8717002a52eac1b358cb417daf9365f5b; PDF SHA-256 00f4c1056b1d1b9d11fae74fc1de1ea8d95f1d3e7acb206c48114ce5e64686ee. Porównanie całego PDF wobec produkcyjnego AWY-29: identyczna liczba stron, zakładki i cele, 426 linków; tekst zmieniony wyłącznie na stronach 36, 154, 161–162, 168, 183 (pięć korekt i reflow). Ogląd wszystkich zmienionych stron, poprawne łamanie i rysunki, końcowy log czysty. Testy 205/205 źródłowych i 30/30 integracyjnych; manifest zgodny. Rewalidacja pięciu nowych blobów zakończona: zachowano niezmienione wyniki matematyczne, potwierdzono ponownie R3/S3/CI/PDF i E3. Formalny odbiór 29/29 w rejestrach.
