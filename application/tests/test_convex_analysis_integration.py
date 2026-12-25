@@ -667,5 +667,35 @@ class ConvexAnalysisIntegration(unittest.TestCase):
             self.assertEqual(sum(l.name==label for l in owner.labels),1)
         self.assertTrue(all(r.target in labels or r.target in expected for r in doc.references))
 
+    def test_prekopa_leindler_identity_and_refs(self):
+        paths=sorted((ROOT/"chapters/pl/convex_analysis").glob("*.tex"))[:29]
+        docs=[parse_document(p.read_text(encoding="utf-8"),p.relative_to(ROOT).as_posix()) for p in paths]
+        doc=docs[28]
+        self.assertEqual(doc.id,"AWY-29")
+        self.assertEqual(doc.domain,"analiza wypukła")
+        self.assertFalse(doc.warnings)
+        labels=[label.name for d in docs for label in d.labels]
+        self.assertEqual(len(labels),len(set(labels)))
+        for name in ("awy:lem:quantile-transport","awy:lem:monotone-change-measure","awy:thm:prekopa-leindler","awy:thm:prekopa-marginal","awy:thm:logconcave-density-measure"):
+            self.assertIn(name,labels)
+        root=ROOT/"chapters/pl"
+        gmt=next((root/"geometric_measure_theory").glob("02-*.tex"))
+        am1=next((root/"mathematical_analysis_i").glob("17-*.tex"))
+        me04=next((root/"measure_theory").glob("04-*.tex"))
+        me12=next((root/"measure_theory").glob("12-*.tex"))
+        gwy=next((root/"convex_geometry").glob("17-*.tex"))
+        expected={"GMT-02::thm:FTC-lebesgue-25":gmt,
+                  "AM1-17::ma1:thm:monotone-countable-discontinuities":am1,
+                  "ME-04::thm:lebesgue-outer-regular":me04,
+                  "ME-12::thm:tonelli-12":me12,
+                  "GWY-17::gwy:thm:brunn-minkowski":gwy}
+        self.assertEqual({r.target for r in doc.references if r.command=="atlasref"},set(expected))
+        for target,path in expected.items():
+            owner=parse_document(path.read_text(encoding="utf-8"),path.relative_to(ROOT).as_posix())
+            module,label=target.split("::")
+            self.assertEqual(owner.id,module)
+            self.assertEqual(sum(l.name==label for l in owner.labels),1)
+        self.assertTrue(all(r.target in labels or r.target in expected for r in doc.references))
+
 if __name__=="__main__":
     unittest.main()
