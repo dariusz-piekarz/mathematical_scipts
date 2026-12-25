@@ -1,0 +1,321 @@
+% PRMO-31
+\chapter{Nieliniowe metody punktu wewnętrznego}
+\label{prmo:ch:nlp-interior-point}
+\providecommand{\atlasref}[2]{#2}
+
+W programowaniu nieliniowym bariera logarytmiczna zastępuje
+nierówności układem gładkich równań z parametrem. W odróżnieniu
+od liniowych i stożkowych metod punktu wewnętrznego z rozdziałów
+\ref{prmo:ch:lp-interior-point} i \ref{prmo:ch:conic-interior-point}
+nie zakładamy wypukłości funkcji celu ani ograniczeń.
+
+\section{Bariera logarytmiczna i warunki stacjonarności}
+
+Niech \(f,g_1,\ldots,g_m,h_1,\ldots,h_p\colon U\to\mathbb R\)
+będą funkcjami klasy \(C^2\) na otwartym zbiorze
+\(U\subset\mathbb R^n\), gdzie \(m\geq1\), \(p\geq0\).
+Rozważamy minimalizację \(f(x)\) przy ograniczeniach
+\(g(x)\leq0\), \(h(x)=0\), z nierównościami współrzędnymi,
+gdzie \(g=(g_1,\ldots,g_m)\), \(h=(h_1,\ldots,h_p)\).
+Oznaczmy \(G(x)=Dg(x)\), \(A(x)=Dh(x)\).
+Dla \(\mu>0\) funkcję bariery definiujemy na otwartym zbiorze
+\(U_-:=\{x\in U:g_i(x)<0\text{ dla każdego }i\}\) przez
+\[
+ b_\mu(x)=f(x)-\mu\sum_{i=1}^m\log(-g_i(x)).
+\]
+Ograniczenia równościowe pozostawiamy bez zmian.
+
+\begin{stwierdzenie}[Pochodne funkcji bariery]
+\label{prmo:prop:nlp-barrier-derivatives}
+Dla \(x\in U_-\) połóżmy \(s=-g(x)\),
+\(\lambda_i=\mu/s_i\), \(S=\operatorname{diag}(s)\),
+\(\Lambda=\operatorname{diag}(\lambda)\).
+Niech
+\[
+ L(x,\lambda,\eta)=f(x)+\lambda^Tg(x)+\eta^Th(x),
+ \qquad \eta\in\mathbb R^p.
+\]
+Wówczas
+\[
+ \nabla b_\mu(x)+A(x)^T\eta=\nabla_x L(x,\lambda,\eta),
+ \qquad
+ \nabla^2(b_\mu+\eta^Th)(x)
+ =\nabla^2_{xx}L(x,\lambda,\eta)+G(x)^TS^{-1}\Lambda G(x).
+\]
+Po prawej stronie hesjan lagranżjanu obliczamy przy ustalonych
+mnożnikach \(\lambda,\eta\).
+\end{stwierdzenie}
+\begin{proof}
+Pochodna składnika \(-\mu\log(-g_i)\) wynosi
+\(\mu\nabla g_i/s_i\). Ponowne różniczkowanie daje
+\[
+ \frac{\mu}{s_i}\nabla^2g_i
+ +\frac{\mu}{s_i^2}\nabla g_i\nabla g_i^T.
+\]
+Sumując po \(i\) i dodając pochodne \(f\) oraz \(\eta^Th\),
+otrzymujemy żądane wzory, ponieważ \(\mu/s_i^2=\lambda_i/s_i\).
+\end{proof}
+
+Dodany składnik hesjanu jest dodatnio półokreślony, ale
+hesjan lagranżjanu może być nieokreślony. Sama obecność bariery
+nie zapewnia więc wypukłości ani istnienia minimizatora.
+Warunki stacjonarności bariery wraz z \(h(x)=0\) odpowiadają
+układowi
+\[
+ \nabla_xL=0,\qquad g+s=0,\qquad h=0,\qquad
+ S\lambda=\mu\mathbf 1,\qquad s,\lambda>0.
+\]
+W odróżnieniu od minimalizacji bariery metodą dopuszczalną,
+algorytm prymalno-dualny może rozpoczynać się od
+\(g(x)+s\ne0\) lub \(h(x)\ne0\).
+
+\section{Prymalno-dualny krok Newtona}
+
+Dla \(z=(x,s,\lambda,\eta)\in
+ U\times(0,\infty)^m\times(0,\infty)^m\times\mathbb R^p\)
+definiujemy odwzorowanie residuów \(R_\mu\colon
+U\times(0,\infty)^m\times(0,\infty)^m\times\mathbb R^p
+\to\mathbb R^{n+2m+p}\) przez
+\[
+ R_\mu(z)=(r_d,r_g,r_h,r_c)
+ :=(\nabla_xL,g+s,h,S\lambda-\mu\mathbf1).
+\]
+Oznaczamy \(H=\nabla^2_{xx}L(x,\lambda,\eta)\).
+
+\begin{twierdzenie}[Redukcja układu Newtona]
+\label{prmo:thm:nlp-ip-newton}
+Krok \(d=(d_x,d_s,d_\lambda,d_\eta)\) spełnia
+\(DR_\mu(z)d=-R_\mu(z)\) wtedy i tylko wtedy, gdy
+\[
+ \begin{pmatrix}H+G^TS^{-1}\Lambda G&A^T\\A&0\end{pmatrix}
+ \begin{pmatrix}d_x\\d_\eta\end{pmatrix}
+ =\begin{pmatrix}
+ -r_d+G^TS^{-1}(r_c-\Lambda r_g)\\-r_h
+ \end{pmatrix}
+\]
+oraz
+\[
+ d_s=-r_g-Gd_x,\qquad
+ d_\lambda=S^{-1}(-r_c-\Lambda d_s).
+\]
+Jeżeli \(A\) ma pełny rząd wierszowy, a
+\(H+G^TS^{-1}\Lambda G\) jest dodatnio określona na
+\(\ker A\), to krok istnieje i jest jedyny.
+\end{twierdzenie}
+\begin{proof}
+Różniczkujemy poszczególne składowe \(R_\mu\):
+\[
+ \begin{aligned}
+ Hd_x+G^Td_\lambda+A^Td_\eta&=-r_d,\\
+ Gd_x+d_s&=-r_g,\\
+ Ad_x&=-r_h,\\
+ \Lambda d_s+Sd_\lambda&=-r_c.
+ \end{aligned}
+\]
+Drugi i czwarty wiersz wyznaczają \(d_s,d_\lambda\),
+gdyż \(S\) jest odwracalna. Podstawienie ich do pierwszego
+wiersza daje układ z tezy; operacje są odwracalne.
+Przy założeniu dodatniości na jądrze i pełnego rzędu
+wierszowego stosujemy lemat \ref{prmo:lem:sqp-kkt-nonsingular}
+do symetrycznej macierzy zredukowanej.
+\end{proof}
+
+Jeżeli te warunki nie zachodzą, rozwiązywanie układu
+może wymagać regularyzacji, na przykład zastąpienia \(H\) przez
+\(H+\delta I_n\) dla \(\delta>0\). Taka modyfikacja nie jest
+dokładnym krokiem Newtona dla \(R_\mu\); osobno należy uzasadnić
+jej własności zbieżności.
+
+\section{Dodatniość i globalizacja dla ustalonego parametru}
+
+Niech \(0<\theta<1\). Zalecana granica długości kroku ma postać
+\[
+ \bar\alpha=\min\left(
+ 1,\ \theta\min_{i:d_{s,i}<0}\frac{-s_i}{d_{s,i}},
+ \ \theta\min_{i:d_{\lambda,i}<0}\frac{-\lambda_i}{d_{\lambda,i}}
+ \right),
+\]
+gdzie minimum po zbiorze pustym wynosi \(+\infty\).
+Dla \(0<\alpha\leq\bar\alpha\) zachodzi
+\(s+\alpha d_s\geq(1-\theta)s>0\) oraz
+\(\lambda+\alpha d_\lambda\geq(1-\theta)\lambda>0\).
+Dla ujemnych składowych kroku wynika to z definicji
+\(\bar\alpha\); dla pozostałych ze wzrostu składowych.
+Dodatkowo wymagamy \(x+\alpha d_x\in U\).
+
+\begin{twierdzenie}[Warunkowa zbieżność metody Newtona z funkcją zasługi]
+\label{prmo:thm:nlp-ip-residual-globalization}
+Ustalmy \(\mu>0\) i \(0<c<1\), \(0<\beta<1\).
+Niech każda iteracja wyznacza dokładny krok Newtona,
+a następnie wybiera pierwszą długość
+\(\alpha\in\{\bar\alpha,\beta\bar\alpha,
+\beta^2\bar\alpha,\ldots\}\), dla której punkt próbny należy
+do dziedziny oraz
+\[
+ \Psi(z+\alpha d)\leq\Psi(z)-c\alpha\|R_\mu(z)\|^2,
+ \qquad \Psi(z)=\tfrac12\|R_\mu(z)\|^2.
+\]
+Załóżmy, że iteraty pozostają w zwartym podzbiorze \(K\)
+otwartej dziedziny \(R_\mu\), a \(DR_\mu\) jest odwracalne
+w każdym punkcie \(K\).
+Wtedy \(R_\mu(z_k)\to0\), a każdy punkt skupienia
+iteratów jest zerem \(R_\mu\).
+\end{twierdzenie}
+\begin{proof}
+Wszystkie normy są euklidesowe lub indukowane przez nie.
+Ciągłość odwrotności macierzy i zwartość \(K\) dają
+\(\|DR_\mu(z)^{-1}\|\leq M\) na \(K\) dla pewnego \(M>0\).
+Zatem \(\|d\|\leq M\|R_\mu(z)\|\leq D\) na \(K\)
+dla pewnego \(D>0\).
+Współrzędne \(s,\lambda\) są na \(K\) ograniczone
+z dołu przez \(\varepsilon>0\), toteż
+\(\bar\alpha\geq\min(1,\theta\varepsilon/D)>0\).
+Wybieramy \(r>0\), aby domknięte \(r\)-otoczenie \(K\)
+było zwartym podzbiorem dziedziny. Pochodna \(DR_\mu\)
+jest tam jednostajnie ciągła. Dla dowolnego \(\delta>0\)
+istnieje zatem \(t_0>0\) takie, że dla \(z\in K\),
+\(0<\alpha\leq t_0\) i \(\|d\|\leq D\)
+cały odcinek próbny należy do dziedziny,
+a \(\|DR_\mu(z+t\alpha d)-DR_\mu(z)\|\leq\delta\)
+dla \(t\in[0,1]\). Stąd
+\[
+ R_\mu(z+\alpha d)=(1-\alpha)R_\mu(z)+e,\qquad
+ e=\alpha\int_0^1
+ (DR_\mu(z+t\alpha d)-DR_\mu(z))d\,dt,
+\]
+więc \(\|e\|\leq\alpha\delta M\|R_\mu(z)\|\).
+Wybieramy \(\delta\) tak, by \(q=1-\delta M>c\).
+Dla \(\alpha\leq\min(1,t_0)\) otrzymujemy
+\[
+ \Psi(z+\alpha d)\leq\tfrac12(1-q\alpha)^2\|R_\mu(z)\|^2
+ \leq\Psi(z)-c\alpha\|R_\mu(z)\|^2
+\]
+po ewentualnym zmniejszeniu \(t_0\), tak aby
+\(q-q^2t_0/2\geq c\).
+Reguła wyboru daje jednolite dodatnie ograniczenie dolne
+\(\alpha_k\geq\min(1,\theta\varepsilon/D,\beta t_0)\).
+Sumując nierówności dla \(\Psi\), która jest nieujemna,
+dostajemy \(\sum_k\|R_\mu(z_k)\|^2<\infty\).
+Teza wynika z ciągłości \(R_\mu\).
+\end{proof}
+
+Twierdzenie dotyczy ustalonego \(\mu\), a jego założenia
+nie gwarantują pozostawania iteratów w zbiorze \(K\).
+Przy zmniejszaniu parametru bariery nie wolno zakładać
+jednolitego ograniczenia odwrotności macierzy Jacobiego.
+
+\section{Granice przy zanikającym parametrze bariery}
+
+\begin{twierdzenie}[Przejście do warunków KKT]
+\label{prmo:thm:nlp-ip-limit}
+Niech \(\mu_k\downarrow0\), \(R_{\mu_k}(z_k)\to0\)
+i \(x_k\to x_*\in U\), gdzie \(s_k,\lambda_k>0\).
+Wtedy \(x_*\) jest dopuszczalny. Jeżeli w \(x_*\)
+zachodzi warunek kwalifikacji Mangasariana--Fromovitza
+z definicji \ref{prmo:def:nlp-qualifications},
+to ciąg \((\lambda_k,\eta_k)\) jest ograniczony,
+a każdy jego punkt skupienia jest parą mnożników KKT
+dla \(x_*\).
+\end{twierdzenie}
+\begin{proof}
+Z \(g(x_k)+s_k\to0\) wynika \(s_k\to-g(x_*)\geq0\),
+a \(h(x_k)\to0\) daje \(h(x_*)=0\).
+Ponadto \(s_{k,i}\lambda_{k,i}\to0\). Dla indeksu
+nieaktywnego \(g_i(x_*)<0\) mamy \(s_{k,i}\to-g_i(x_*)>0\),
+więc \(\lambda_{k,i}\to0\).
+
+Gdyby mnożniki były nieograniczone, istniałby podciąg
+z \(a_k=\|(\lambda_k,\eta_k)\|\to\infty\).
+Po przejściu do dalszego podciągu
+\((\lambda_k,\eta_k)/a_k\to(\widehat\lambda,\widehat\eta)\)
+o normie jeden. Mamy \(\widehat\lambda\geq0\), a jej
+składowe nieaktywne są zerowe. Dzieląc równanie
+\(\nabla_x L(x_k,\lambda_k,\eta_k)=r_{d,k}\) przez \(a_k\)
+i przechodząc do granicy, dostajemy
+\[
+ G(x_*)^T\widehat\lambda+A(x_*)^T\widehat\eta=0.
+\]
+Warunek Mangasariana--Fromovitza zapewnia wektor \(v\)
+z \(A(x_*)v=0\) oraz \(\nabla g_i(x_*)^Tv<0\)
+dla wszystkich ograniczeń aktywnych.
+Iloczyn skalarny ostatniej równości z \(v\) wymusza
+\(\widehat\lambda=0\); pełny rząd wierszowy \(A(x_*)\)
+daje następnie \(\widehat\eta=0\), wbrew normie jeden.
+Ograniczoność jest dowiedziona. Przejście do granicy
+w residuum stacjonarności i komplementarności wzdłuż
+dowolnego zbieżnego podciągu mnożników daje warunki KKT.
+\end{proof}
+
+\begin{wniosek}[Oszacowanie luki w przypadku wypukłym]
+\label{prmo:cor:nlp-ip-gap}
+Niech dodatkowo \(U\) będzie wypukły, funkcje \(f,g_i\)
+wypukłe, a \(h\) afiniczne. Jeżeli \(R_\mu(z)=0\),
+to dla kresu dolnego \(p_*\) zadania zachodzi
+\(0\leq f(x)-p_*\leq m\mu\).
+\end{wniosek}
+\begin{proof}
+Dla ustalonych mnożników \(\lambda>0,\eta\)
+funkcja \(L(\cdot,\lambda,\eta)\) jest wypukła na \(U\).
+Jej stacjonarność w \(x\in U\) implikuje globalne minimum.
+Dla każdego dopuszczalnego \(y\) mamy więc
+\[
+ f(x)-m\mu=L(x,\lambda,\eta)\leq L(y,\lambda,\eta)\leq f(y),
+\]
+gdyż \(h(x)=0\), \(g_i(x)=-s_i\) i \(s_i\lambda_i=\mu\).
+Bierzemy kres dolny względem \(y\) i korzystamy
+z dopuszczalności \(x\).
+\end{proof}
+
+W przypadku niewypukłym nawet dokładne zera \(R_\mu\)
+nie muszą wyznaczać minimów globalnych ani lokalnych.
+Przykładowo przy \(f(x)=-x^2\) i nieaktywnym
+ograniczeniu \(g(x)=-1\) punkt \(x=0\), \(s=1\),
+\(\lambda=\mu\) jest zerem \(R_\mu\) dla każdego \(\mu>0\),
+lecz maksimum ścisłym funkcji celu.
+
+\section{Przykład ścieżki centralnej i zakres metody}
+
+\begin{przyklad}[Ograniczenie aktywne w granicy]
+\label{prmo:ex:nlp-ip-scalar}
+Dla problemu \(\min\{x^2/2:x\geq1\}\) kładziemy
+\(g(x)=1-x\). Funkcja bariery na \((1,\infty)\) wynosi
+\(b_\mu(x)=x^2/2-\mu\log(x-1)\).
+Jej jedyny punkt stacjonarny jest minimum, ponieważ
+\(b_\mu''(x)=1+\mu/(x-1)^2>0\).
+Rozwiązanie równania \(x-\mu/(x-1)=0\) w tej dziedzinie to
+\[
+ x_\mu=\frac{1+\sqrt{1+4\mu}}2,\qquad
+ s_\mu=x_\mu-1,\qquad \lambda_\mu=x_\mu.
+\]
+Gdy \(\mu\downarrow0\), otrzymujemy
+\(x_\mu\to1\), \(s_\mu\to0\), \(\lambda_\mu\to1\),
+czyli aktywne ograniczenie i dodatni mnożnik graniczny.
+\end{przyklad}
+
+\begin{center}
+\begin{tikzpicture}[x=4cm,y=1.5cm]
+ \draw[->] (0,0)--(1.15,0) node[right] {$s$};
+ \draw[->] (0,0)--(0,2.2) node[above] {$\lambda$};
+ \draw[blue,thick] (0,1)--(1,2);
+ \fill[blue] (0,1) circle (1.3pt) node[left] {$(0,1)$};
+ \foreach \a in {.1,.3,.6,1}{
+   \pgfmathsetmacro{\b}{1+\a}
+   \fill[blue] (\a,\b) circle (1.2pt);
+ }
+ \draw[dashed] (0,1)--(0.9,1);
+ \node[blue,above] at (.67,1.67) {$\lambda=1+s$};
+ \draw[->,orange,thick] (.75,1.58)--(.43,1.26)
+ node[below right] {$\mu\downarrow0$};
+\end{tikzpicture}
+
+Ścieżka w przestrzeni luzu i mnożnika: \(\mu=s(1+s)\).
+\end{center}
+
+W zadaniach niewypukłych trzeba rozróżniać lokalną
+regularność układu Newtona, redukcję residuum, warunki
+drugiego rzędu dla granicy i globalną optymalność.
+Praktyczne algorytmy mogą łączyć regularyzację, filtry,
+kroki naprawcze oraz adaptacyjne zmniejszanie \(\mu\).
+Oszacowania złożoności dla barier stożkowych wymagają
+odrębnych hipotez; nie przenosimy ich na dowolny problem
+nieliniowy.
