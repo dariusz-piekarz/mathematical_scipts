@@ -614,5 +614,29 @@ class ProgrammingIntegration(unittest.TestCase):
             self.assertEqual(sum(l.name==label for l in owner.labels),1)
         self.assertTrue(all(r.target in labels or r.target in refs for r in doc.references))
 
+    def test_nonlinear_local_identity_and_refs(self):
+        root=ROOT/"chapters/pl"
+        p=next((root/"mathematical_programming").glob("28-*.tex"))
+        doc=parse_document(p.read_text(encoding="utf-8"),p.relative_to(ROOT).as_posix())
+        self.assertEqual(doc.id,"PRMO-28")
+        self.assertFalse(doc.warnings,doc.warnings)
+        labels={l.name for l in doc.labels}
+        self.assertEqual(len(labels),len(doc.labels))
+        for name in ("prmo:thm:fritz-john","prmo:thm:nlp-kkt-mfcq","prmo:thm:nlp-sonc","prmo:thm:nlp-sosc"):
+            self.assertIn(name,labels)
+        refs={r.target for r in doc.references if r.command=="atlasref"}
+        paths={
+            "AM2-22":next((root/"mathematical_analysis_ii").glob("22-*.tex")),
+            "GWY-04":next((root/"convex_geometry").glob("04-*.tex")),
+            "AWY-18":next((root/"convex_analysis").glob("18-*.tex"))
+        }
+        self.assertEqual(refs,{"AM2-22::ma2:thm:implicit-function","GWY-04::gwy:thm:projection-variational","AWY-18::awy:thm:convex-kkt"})
+        for ref in refs:
+            mod,label=ref.split("::")
+            path=paths[mod];owner=parse_document(path.read_text(encoding="utf-8"),path.relative_to(ROOT).as_posix())
+            self.assertEqual(owner.id,mod)
+            self.assertEqual(sum(l.name==label for l in owner.labels),1)
+        self.assertTrue(all(r.target in labels or r.target in refs for r in doc.references))
+
 if __name__=="__main__":
     unittest.main()
