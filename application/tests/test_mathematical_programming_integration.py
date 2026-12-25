@@ -433,5 +433,37 @@ class ProgrammingIntegration(unittest.TestCase):
             self.assertEqual(sum(l.name==label for l in other.labels),1)
         self.assertTrue(all(r.target in labels or r.target in refs for r in doc.references))
 
+    def test_least_squares_identity_and_refs(self):
+        import subprocess
+        root=ROOT/"chapters/pl"
+        p=next((root/"mathematical_programming").glob("21-*.tex"))
+        doc=parse_document(p.read_text(encoding="utf-8"),p.relative_to(ROOT).as_posix())
+        self.assertEqual(doc.id,"PRMO-21")
+        self.assertFalse(doc.warnings,doc.warnings)
+        labels={l.name for l in doc.labels}
+        self.assertEqual(len(labels),len(doc.labels))
+        for name in ("prmo:prop:ls-qr","prmo:thm:tikhonov-general","prmo:thm:gn-zero-residual","prmo:thm:lm-step"):
+            self.assertIn(name,labels)
+        for previous in (root/"mathematical_programming").glob("*.tex"):
+            if previous!=p:
+                old=parse_document(previous.read_text(encoding="utf-8"),previous.relative_to(ROOT).as_posix())
+                labels.update(l.name for l in old.labels)
+        refs={r.target for r in doc.references if r.command=="atlasref"}
+        paths={
+            "LA-13":next((root/"linear_algebra").glob("13-*.tex")),
+            "LA-15":next((root/"linear_algebra").glob("15-*.tex")),
+            "AWY-16":next((root/"convex_analysis").glob("16-*.tex")),
+            "P4-13":root/"probability_volume_iv/13-regresja-liniowa-estymacja-diagnostyka-i-predykcja.tex"
+        }
+        self.assertEqual(refs,{"LA-13::thm:lin13-normal-equations","LA-15::thm:lin15-qr","LA-15::thm:lin15-pseudoinverse","LA-15::prop:lin15-positive-root","AWY-16::awy:ex:tikhonov-reflexive","P4-13::thm:ols-formula"})
+        for ref in refs:
+            mod,label=ref.split("::")
+            path=paths[mod];rel=path.relative_to(ROOT).as_posix()
+            raw=path.read_text(encoding="utf-8") if path.exists() else subprocess.check_output(["git","show","HEAD:"+rel],cwd=ROOT,text=True)
+            owner=parse_document(raw,rel)
+            self.assertEqual(owner.id,mod)
+            self.assertEqual(sum(l.name==label for l in owner.labels),1)
+        self.assertTrue(all(r.target in labels or r.target in refs for r in doc.references))
+
 if __name__=="__main__":
     unittest.main()
