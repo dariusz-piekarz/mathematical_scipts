@@ -571,5 +571,30 @@ class ConvexGeometryIntegration(unittest.TestCase):
             self.assertEqual(sum(l.name==label for l in owner.labels),1)
         self.assertTrue(all(r.target in labels or r.target in expected for r in doc.references))
 
+    def test_geometry_of_numbers_reader_identity_and_refs(self):
+        paths=sorted((ROOT/"chapters/pl/convex_geometry").glob("*.tex"))[:25]
+        docs=[parse_document(p.read_text(encoding="utf-8"),p.relative_to(ROOT).as_posix()) for p in paths]
+        doc=docs[24]
+        self.assertEqual(doc.id,"GWY-25")
+        self.assertEqual(doc.domain,"geometria wypukła")
+        self.assertFalse(doc.warnings)
+        labels=[label.name for d in docs for label in d.labels]
+        self.assertEqual(len(labels),len(set(labels)))
+        for name in ("gwy:thm:lattice-fundamental-domain","gwy:lem:blichfeldt","gwy:thm:minkowski-convex-body","gwy:thm:minkowski-second-minima","gwy:thm:dirichlet-simultaneous-minkowski"):
+            self.assertIn(name,labels)
+        me=ROOT/"chapters/pl/measure_theory";aa=ROOT/"chapters/pl/abstract_algebra"
+        pid=next(aa.glob("17-*.tex"))
+        expected={"ME-12::thm:tonelli-12":next(me.glob("12-*.tex")),
+                  "ME-13::thm:linear-change-13":next(me.glob("13-*.tex")),
+                  "AA-17::aa:tw:pid-submodule-free":pid,
+                  "AA-17::aa:wn:abelian-fg-structure":pid}
+        self.assertEqual({r.target for r in doc.references if r.command=="atlasref"},set(expected))
+        for target,path in expected.items():
+            owner=parse_document(path.read_text(encoding="utf-8"),path.relative_to(ROOT).as_posix())
+            module,label=target.split("::")
+            self.assertEqual(owner.id,module)
+            self.assertEqual(sum(l.name==label for l in owner.labels),1)
+        self.assertTrue(all(r.target in labels or r.target in expected for r in doc.references))
+
 if __name__=="__main__":
     unittest.main()
