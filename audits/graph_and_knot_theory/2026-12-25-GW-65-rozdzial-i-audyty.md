@@ -36,3 +36,9 @@ Reader 64 dokumenty, 1617 etykiet, 1375/1375 odsyłaczy, zero parse/duplicate/am
 
 ## Kontrola końcowa
 Blob c9e0e10315a34f7ec439ad9fe43e827049ec6aac. 2349 grup modeli PASS. Końcowy strict64/64 exit0, Reader 64 dokumenty, 1617 etykiet, 1375/1375 odsyłaczy i context0. Pełny lokalny PDF 757 stron, 5012415 B; końcowe gw65e/gw65f bez ostrzeżeń lub błędów. Wizualnie sprawdzono fizyczne 676–691, cały rozdział 677–688 i sąsiedztwo. Dodatkowo oględziny w wyższej rozdzielczości wszystkich trzech rysunków, bez kolizji. Ostatnie doprecyzowanie $0<t_0<\varepsilon^2$ w definicji dysku zanikającego zmieniło tylko pierwszą planszę 676–679; pozostałe trzy plansze identyczne pikselowo po ponownym składzie.
+
+## Odbiór formalny
+- Dokładny commit źródłowy c33aa873b6a6759723fe1032b9e28568d49f6f80, blob c9e0e10315a34f7ec439ad9fe43e827049ec6aac.
+- GW65 51703839402 job159831394627 PASS (2349 modeli, strict); canonical51703839403 job159831395010, notation51703839411, Polish51703839353, scope51703839364 PASS. GW pełny PDF/renderer159831943332 i structural159831943389 PASS; algorytmy PDF159831913597 i finite159831913574 PASS. Niezależne stale manifesty AA159831394251, AL159831395028, ALG159831394219, potwierdzone logi; TS manifest159831394465 PASS.
+- Pełny lokalny PDF 757 stron 5012415 B, gw65e/gw65f bez ostrzeżeń; wizualnie 676–691. Zdalny pełny GW PDF/renderer159831943332 PASS.
+- Canonical PASS 51703839403; Reader 64 dokumenty, 1375/1375 odsyłaczy, 1617 etykiet, context 0, strict64/64 exit0.
