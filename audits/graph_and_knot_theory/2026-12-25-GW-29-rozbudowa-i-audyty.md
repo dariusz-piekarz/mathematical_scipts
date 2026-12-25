@@ -34,3 +34,6 @@ Reader 65 documents, 1640 labels, 1410/1410 refs, zero parse/ambiguous/missing/d
 
 ## Kontrola końcowa
 Blob 31534468274cc60be2f0c715ff39b1aabeb3dd4f. 2427 grup PASS; final context0, Reader 65 docs 1640 labels 1410/1410 refs, strict65/65 exit0. Pełny lokalny PDF 769 stron, 5080945 B; końcowe gw29c/gw29d bez ostrzeżeń lub błędów (przeredagowano jedynie akapit o wyborze drogi przekraczającej ścianę dla usunięcia underfull). Wizualnie sprawdzono fizyczne 708–723, cały rozdział 709–719 i sąsiedztwo. Istniejąca ilustracja ściany bez kolizji.
+
+## Formalny odbiór (2026-12-25)
+Źródło: `1437bf844d46c38d92bde9bb9ade546a9ff1fe90`. Dedykowany GW29 51707143701, canonical 51707143733, router3 51707143822, router2 51707143777, scope 51707143712, polszczyzna 51707143719 i notation 51707143726: PASS. Canonical potwierdzony na poziomie zadania. Pełny lokalny PDF 769 stron (5080945 B), gw29c/d bez ostrzeżeń; wizualnie strony fizyczne 708–723. Reader: 65 dokumentów, 1640 etykiet, 1410/1410 odsyłaczy, context 0, strict 65/65 exit 0. Pełny router PDF pominięty zgodnie z zakresem; pełny lokalny skład i Reader wykonane.
