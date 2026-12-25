@@ -522,5 +522,30 @@ class ConvexAnalysisIntegration(unittest.TestCase):
             self.assertEqual(sum(l.name==label for l in owner.labels),1)
         self.assertTrue(all(r.target in labels or r.target in expected for r in doc.references))
 
+    def test_resolvent_proximal_identity_and_refs(self):
+        paths=sorted((ROOT/"chapters/pl/convex_analysis").glob("*.tex"))[:23]
+        docs=[parse_document(p.read_text(encoding="utf-8"),p.relative_to(ROOT).as_posix()) for p in paths]
+        doc=docs[22]
+        self.assertEqual(doc.id,"AWY-23")
+        self.assertEqual(doc.domain,"analiza wypukła")
+        self.assertFalse(doc.warnings)
+        labels=[label.name for d in docs for label in d.labels]
+        self.assertEqual(len(labels),len(set(labels)))
+        for name in ("awy:thm:firm-nonexp-equivalences","awy:thm:resolvent-firm-correspondence","awy:prop:resolvent-identity","awy:thm:prox-resolvent","awy:thm:moreau-decomposition"):
+            self.assertIn(name,labels)
+        root=ROOT/"chapters/pl"
+        fa=next((root/"functional_analysis").glob("13-*.tex"))
+        fsg=next((root/"function_space_geometry").glob("04-*.tex"))
+        gwy=next((root/"convex_geometry").glob("04-*.tex"))
+        expected={"FA-13::thm:projection-convex13":fa,
+                  "FSG-04::thm:prox16":fsg,"GWY-04::gwy:thm:firm-projection":gwy}
+        self.assertEqual({r.target for r in doc.references if r.command=="atlasref"},set(expected))
+        for target,path in expected.items():
+            owner=parse_document(path.read_text(encoding="utf-8"),path.relative_to(ROOT).as_posix())
+            module,label=target.split("::")
+            self.assertEqual(owner.id,module)
+            self.assertEqual(sum(l.name==label for l in owner.labels),1)
+        self.assertTrue(all(r.target in labels or r.target in expected for r in doc.references))
+
 if __name__=="__main__":
     unittest.main()
