@@ -1,0 +1,338 @@
+% PRMO-35
+\chapter{Programowanie całkowitoliczbowe i mieszane}
+\label{prmo:ch:mixed-integer}
+\providecommand{\atlasref}[2]{#2}
+
+W programowaniu całkowitoliczbowym niektóre zmienne opisują
+liczbę obiektów, wybór wariantu albo decyzję logiczną.
+W rozdziale wprowadzamy liniowe modele całkowitoliczbowe,
+ich relaksacje oraz kryteria oceny siły sformułowania.
+Algorytmy rozwiązujące takie modele omówimy w kolejnych
+rozdziałach.
+
+\section{Zmienne całkowite, rzeczywiste i binarne}
+
+Niech \(A\in\mathbb R^{m\times n}\), \(b\in\mathbb R^m\),
+\(c\in\mathbb R^n\), \(J\subseteq\{1,\ldots,n\}\).
+Liniowym problemem programowania mieszanego
+całkowitoliczbowego (MILP) nazywamy zadanie
+\[
+ \min\{c^Tx: Ax\leq b,\ x_j\in\mathbb Z\ (j\in J)\}.
+\]
+Jeżeli \(J=\{1,\ldots,n\}\), otrzymujemy liniowy problem
+programowania całkowitoliczbowego (IP).
+Przy \(J=\varnothing\) jest to zwykły problem LP.
+Zmienne binarne przyjmują wartości w \(\{0,1\}\);
+warunek ten odpowiada warunkom całkowitości i ograniczeniu
+\(0\leq x_j\leq1\).
+
+Równania liniowe można zapisywać jako pary nierówności,
+a ograniczenia pudełkowe jako nierówności współrzędnych.
+Zbiór dopuszczalny MILP na ogół nie jest wypukły,
+nawet jeśli funkcja celu i wszystkie nierówności są liniowe.
+
+\begin{stwierdzenie}[Kodowanie zmiennej całkowitej]
+\label{prmo:prop:binary-encoding}
+Niech \(\ell,u\in\mathbb Z\), \(\ell\leq u\).
+Jeżeli \(\ell=u\), zmienna \(z\in[\ell,u]\cap\mathbb Z\)
+jest ustalona. W przeciwnym razie połóżmy
+\(k=\lceil\log_2(u-\ell+1)\rceil\).
+Warunek \(z\in[\ell,u]\cap\mathbb Z\)
+jest równoważny istnieniu \(\xi_i\in\{0,1\}\),
+\(0\leq i<k\), takich że
+\[
+ z=\ell+\sum_{i=0}^{k-1}2^i\xi_i,
+ \qquad \sum_{i=0}^{k-1}2^i\xi_i\leq u-\ell .
+\]
+\end{stwierdzenie}
+\begin{proof}
+Dla całkowitego \(z\in[\ell,u]\) liczba \(z-\ell\)
+należy do \(\{0,\ldots,u-\ell\}\subseteq
+\{0,\ldots,2^k-1\}\), więc ma rozwinięcie binarne
+o najwyżej \(k\) cyfrach. Odwrotnie suma potęg dwójki
+z binarnymi współczynnikami jest nieujemną liczbą
+całkowitą; ograniczenie sumy daje \(z\leq u\).
+\end{proof}
+
+Dla \(u-\ell+1\) niebędącego potęgą dwójki górne
+ograniczenie sumy jest konieczne. Kodowanie binarne
+nie musi poprawiać jakości relaksacji liniowej
+i może zwiększyć liczbę zmiennych.
+
+\section{Formuły logiczne i modelowanie decyzji}
+
+Zmienne binarne pozwalają opisywać implikacje i iloczyny
+logiczne przez układy nierówności. Dla wektora
+\(z=(z_1,\ldots,z_r)\in\{0,1\}^r\), \(r\geq1\),
+warunek \(\sum_i z_i=1\) oznacza wybór dokładnie jednego
+wariantu, a \(\sum_i z_i\leq k\) oznacza wybór co
+najwyżej \(k\) wariantów dla \(k\in\{0,\ldots,r\}\).
+
+\begin{stwierdzenie}[Koniunkcja i alternatywa]
+\label{prmo:prop:binary-logic}
+Niech \(z_i\in\{0,1\}\) dla \(1\leq i\leq r\).
+Zmienna \(w\in[0,1]\) spełnia
+\(w=\prod_{i=1}^r z_i\) wtedy i tylko wtedy, gdy
+\[
+ w\leq z_i\ (1\leq i\leq r),
+ \qquad w\geq\sum_{i=1}^r z_i-r+1.
+\]
+Natomiast \(v\in[0,1]\) spełnia \(v=\max_i z_i\)
+wtedy i tylko wtedy, gdy
+\[
+ v\geq z_i\ (1\leq i\leq r),
+ \qquad v\leq\sum_{i=1}^r z_i.
+\]
+Dla binarnych argumentów nierówności wymuszają
+binarność \(w,v\) bez dodatkowych warunków całkowitości.
+\end{stwierdzenie}
+\begin{proof}
+Jeżeli wszystkie \(z_i=1\), dolne ograniczenie \(w\)
+wynosi jeden. Jeżeli któreś \(z_i=0\), warunek \(w\leq z_i\)
+daje zero. W obu przypadkach pozostałe nierówności
+są spełnione przez wymaganą wartość.
+Jeżeli któreś \(z_i=1\), nierówność \(v\geq z_i\)
+daje jeden. Jeżeli wszystkie \(z_i=0\),
+ograniczenie górne sumą daje zero.
+W każdym przypadku pozostałe ograniczenia są spełnione.
+\end{proof}
+
+Implikację \(z_1=1\Rightarrow z_2=1\) opisuje
+\(z_1\leq z_2\). Implikacja nie jest równoważnością:
+para \((0,1)\) pozostaje dopuszczalna.
+Jeśli wybór jednego wariantu wymusza wybór wszystkich
+wariantów z pewnej grupy, możemy użyć osobnej
+nierówności implikacji dla każdego z nich.
+
+\section{Implikacje liniowe i stałe typu big-M}
+
+Rozważmy zmienną binarną \(z\) i wektor
+\(x\in P\subseteq\mathbb R^n\). Chcemy modelować
+\[
+ z=1\ \Longrightarrow\ a^Tx\leq b_0 ,
+\]
+gdzie \(a\in\mathbb R^n\), \(b_0\in\mathbb R\).
+Wprowadzamy nierówność ze stałą \(M\geq0\)
+\[
+ a^Tx\leq b_0+M(1-z).
+\]
+
+\begin{twierdzenie}[Poprawna wartość stałej M]
+\label{prmo:thm:big-m-correct}
+Załóżmy, że \(P\) jest niepusty i
+\(s=\sup_{x\in P}(a^Tx-b_0)<\infty\).
+Wówczas dla \(M\geq\max(0,s)\) nierówność
+\(a^Tx\leq b_0+M(1-z)\) wraz z \(x\in P\), \(z\in\{0,1\}\)
+jest równoważna implikacji.
+Najmniejsza nieujemna stała zachowująca wszystkie
+punkty z \(z=0\) wynosi \(\max(0,s)\).
+Jeżeli \(s=+\infty\), taka skończona stała nie istnieje.
+\end{twierdzenie}
+\begin{proof}
+Dla \(z=1\) nierówność jest dokładnie \(a^Tx\leq b_0\).
+Dla \(z=0\) musi być spełniona dla każdego \(x\in P\),
+co jest równoważne warunkowi \(a^Tx-b_0\leq M\)
+dla wszystkich \(x\in P\).
+Z definicji kresu górnego jest to równoważne
+\(M\geq s\), jeżeli kres jest skończony. Jeśli \(s=+\infty\),
+żadne skończone \(M\) nie jest ograniczeniem górnym.
+Łącząc warunek z \(M\geq0\), otrzymujemy tezę.
+\end{proof}
+
+Jeżeli \(P\subseteq\prod_{i=1}^n[\ell_i,u_i]\)
+dla skończonych granic, bezpieczna wartość wynosi
+\[
+ M=\max\left(0,\sum_{i:a_i\geq0}a_i u_i
+                +\sum_{i:a_i<0}a_i\ell_i-b_0\right).
+\]
+Maksimum funkcji liniowej na prostopadłościanie osiąga się
+przez wybór niezależnie końca każdego przedziału
+zgodnie ze znakiem współczynnika. Inne warunki
+w modelu mogą pozwalać na ciaśniejsze ograniczenie
+niż powyższy wzór. Dla wielościanu \(P\) można
+obliczyć supremum pomocniczym problemem LP.
+
+\begin{przyklad}[Za mała i za duża wartość M]
+\label{prmo:ex:big-m-relaxation}
+Niech \(x\in[0,10]\) i \(z\in\{0,1\}\).
+Implikację \(z=1\Rightarrow x\leq2\) opisuje dokładnie
+\(x\leq2+8(1-z)\). Stała \(M=7\) niesłusznie odrzuca
+dopuszczalny punkt \((x,z)=(10,0)\).
+Z kolei \(M=100\) nie zmienia zbioru punktów binarnych,
+ale jego relaksacja \(z\in[0,1]\) dopuszcza
+\((x,z)=(10,1/2)\), podczas gdy nierówność dla \(M=8\)
+w tym punkcie jest niespełniona
+(bo \(10>2+8/2=6\)).
+\end{przyklad}
+
+Zbyt duża stała może osłabić ograniczenia relaksacji
+i zwiększyć skalę współczynników, a zbyt mała daje
+błędny model. Jeżeli nie znamy wiarygodnego ograniczenia
+dolnego lub górnego, nie należy wybierać arbitralnie
+bardzo dużej liczby. Można wykorzystać nierówności
+wskaźnikowe w solverze obsługującym je bezpośrednio
+lub zbudować sformułowanie rozłączne z kontrolowanymi
+granicami. Deklaracja nierówności wskaźnikowej sama
+w sobie nie gwarantuje silnej relaksacji.
+
+\section{Iloczyn zmiennej binarnej i rzeczywistej}
+
+Niech \(\ell<u\), \(x\in[\ell,u]\),
+\(z\in\{0,1\}\). Chcemy opisać równanie \(w=zx\),
+częste w modelach uruchamiania i wyłączania decyzji.
+
+\begin{twierdzenie}[Dokładna linearyzacja iloczynu binarnego]
+\label{prmo:thm:binary-continuous-product}
+Zbiór
+\[
+ S=\{(x,z,w): \ell\leq x\leq u,\ z\in\{0,1\},\ w=zx\}
+\]
+opisują warunki na \(x,z\) oraz cztery nierówności
+\[
+ \begin{aligned}
+ w&\geq\ell z,& w&\leq uz,\\
+ w&\geq x-u(1-z),& w&\leq x-\ell(1-z).
+ \end{aligned}
+\]
+Po zastąpieniu binarności warunkiem \(0\leq z\leq1\)
+otrzymujemy dokładnie \(\operatorname{conv}S\).
+\end{twierdzenie}
+\begin{proof}
+Dla \(z=0\) pierwsze dwie nierówności wymuszają \(w=0\),
+a pozostałe są spełnione, ponieważ \(\ell\leq x\leq u\).
+Dla \(z=1\) ostatnie dwie wymuszają \(w=x\),
+a pierwsze ograniczają \(w\) do \([\ell,u]\).
+Zatem opis binarny jest dokładny.
+
+Nierówności liniowe zachowują ważność na otoczce wypukłej
+\(S\). Odwrotnie, dla punktu relaksacji z \(0<z<1\) kładziemy
+\[
+ x_1=\frac{w}{z},\qquad x_0=\frac{x-w}{1-z}.
+\]
+Pierwsze dwie nierówności dają \(\ell\leq x_1\leq u\).
+Ostatnie dwie dają
+\(\ell(1-z)\leq x-w\leq u(1-z)\), więc
+\(\ell\leq x_0\leq u\).
+Zatem
+\[
+ (x,z,w)=(1-z)(x_0,0,0)+z(x_1,1,x_1)
+\]
+jest kombinacją wypukłą dwóch punktów \(S\).
+Dla \(z=0\) lub \(z=1\) punkt już należy do \(S\).
+\end{proof}
+
+Jest to szczególny przypadek relaksacji McCormicka
+z twierdzenia \ref{prmo:thm:mccormick-hull}, w którym
+dodatkowo wykazaliśmy dokładność sformułowania binarnego.
+Jeśli \(\ell=u\), wystarcza równanie \(w=\ell z\).
+Dla wielu interakcji różne lokalnie dokładne relaksacje
+mogą po połączeniu nie opisywać otoczki wypukłej całego
+zadania, podobnie jak w przykładzie
+\ref{prmo:ex:mccormick-gap}.
+
+W modelu z kosztem stałym uruchomienia \(F\)
+i kosztem jednostkowym \(c\) można zamiast iloczynu
+użyć zmiennej wytwórczości \(q\) i warunku
+\(0\leq q\leq Uz\) dla \(U>0\).
+Funkcja kosztu \(Fz+cq\) jest liniowa i przy \(z=0\)
+wytwórczość jest równa zero. Przy \(z=1\) dopuszczamy
+\(q\in[0,U]\); jeżeli uruchomienie wymaga dodatniej
+minimalnej wytwórczości \(L>0\), dodajemy \(Lz\leq q\).
+
+\section{Relaksacja LP, otoczka całkowitoliczbowa i luka}
+
+Dla zadania MILP oznaczmy przez
+\[
+ P=\{x\in\mathbb R^n:Ax\leq b\},
+ \qquad X=P\cap\{x:x_j\in\mathbb Z\ (j\in J)\}.
+\]
+Relaksacja LP polega na pominięciu warunków całkowitości.
+Jeżeli \(p_{\mathrm{LP}}=\inf_{x\in P}c^Tx\),
+\(p_{\mathrm{IP}}=\inf_{x\in X}c^Tx\), to
+\(p_{\mathrm{LP}}\leq p_{\mathrm{IP}}\), gdyż \(X\subset P\).
+Przy obu wartościach skończonych wielkość
+\(p_{\mathrm{IP}}-p_{\mathrm{LP}}\geq0\)
+nazywamy bezwzględną luką całkowitoliczbową.
+
+\begin{twierdzenie}[Dokładna relaksacja przez otoczkę wypukłą]
+\label{prmo:thm:integer-hull-objective}
+Jeżeli \(X\ne\varnothing\), to
+\[
+ \inf_{x\in\operatorname{conv}X}c^Tx
+   =\inf_{x\in X}c^Tx.
+\]
+Jeżeli relaksacja LP ma rozwiązanie optymalne \(x_*\in X\),
+to \(x_*\) jest optymalne również dla MILP.
+\end{twierdzenie}
+\begin{proof}
+Inkluzja \(X\subseteq\operatorname{conv}X\) daje
+pierwszą nierówność w stronę \(\leq\).
+Niech \(y=\sum_{i=1}^r\alpha_i x_i\) będzie dowolnym
+punktem otoczki, gdzie \(x_i\in X\), \(\alpha_i\geq0\),
+\(\sum_i\alpha_i=1\).
+Jeżeli \(p_{\mathrm{IP}}> -\infty\), to liniowość daje
+\(c^Ty=\sum_i\alpha_i c^Tx_i\geq p_{\mathrm{IP}}\).
+Bierzemy kres dolny względem \(y\).
+Jeżeli \(p_{\mathrm{IP}}=-\infty\), pierwsza nierówność
+już wymusza równość kresów. Dla drugiej tezy
+\(p_{\mathrm{LP}}=c^Tx_*\geq p_{\mathrm{IP}}\),
+bo \(x_*\) jest dopuszczalny dla MILP, a nierówność
+odwrotna wynika z relaksacji.
+\end{proof}
+
+Wielościan relaksacji może zawierać rozwiązania ułamkowe,
+które nie leżą w otoczce wypukłej punktów całkowitych.
+
+\begin{przyklad}[Luka w zadaniu plecakowym]
+\label{prmo:ex:knapsack-integrality-gap}
+Maksymalizujmy \(x_1+x_2\) przy ograniczeniu
+\(2x_1+2x_2\leq3\), \(x_1,x_2\in\{0,1\}\).
+Punkty binarne dopuszczalne to \((0,0),(1,0),(0,1)\);
+maksimum wynosi jeden. Relaksacja \(0\leq x_1,x_2\leq1\)
+ma wartość \(3/2\), osiąganą na przykład w punkcie
+\((1,1/2)\). Dla problemu maksymalizacji luka bezwzględna
+wynosi wartość relaksacji minus wartość całkowita,
+tutaj \(1/2\).
+Nierówność \(x_1+x_2\leq1\) jest poprawna dla wszystkich
+punktów całkowitych, gdyż suma jest całkowita i
+nie przekracza \(3/2\).
+Dodając ją do relaksacji, otrzymujemy dokładnie trójkąt
+\(\operatorname{conv}\{(0,0),(1,0),(0,1)\}\).
+Istotnie, każdy punkt tego obszaru ma współrzędne
+barycentryczne \(1-x_1-x_2,x_1,x_2\), które są
+nieujemne i sumują się do jedności.
+\end{przyklad}
+
+\begin{center}
+\begin{tikzpicture}[x=4cm,y=4cm]
+ \draw[->] (-.05,0)--(1.23,0) node[right] {$x_1$};
+ \draw[->] (0,-.05)--(0,1.22) node[above] {$x_2$};
+ \fill[orange!25] (0,0)--(1,0)--(1,.5)--(.5,1)--(0,1)--cycle;
+ \fill[blue!25] (0,0)--(1,0)--(0,1)--cycle;
+ \draw[orange,thick] (0,0)--(1,0)--(1,.5)--(.5,1)--(0,1)--cycle;
+ \draw[blue,thick] (0,1)--(1,0);
+ \foreach \a/\b in {0/0,1/0,0/1}{\fill[blue] (\a,\b) circle(1.6pt);}
+ \fill[orange] (1,.5) circle(1.7pt) node[right] {$(1,1/2)$};
+ \node[orange!80!black,above right] at (.51,.96) {$x_1+x_2=3/2$};
+ \node[blue,below left] at (.65,.35) {$x_1+x_2=1$};
+ \node[below] at (1,0) {$1$};
+ \node[left] at (0,1) {$1$};
+\end{tikzpicture}
+
+Relaksacja LP (większy obszar) i otoczka wypukła
+punktów dopuszczalnych binarnych (trójkąt niebieski).
+\end{center}
+
+Dwa równoważne sformułowania całkowitoliczbowe mogą mieć
+różne relaksacje LP. Jeżeli relaksacja pierwszego
+sformułowania, po rzutowaniu na zmienne wspólne,
+jest zawarta w relaksacji drugiego, pierwszą nazywamy
+silniejszą względem tego rzutowania.
+Dla tej samej liniowej funkcji celu zależnej wyłącznie
+od zmiennych wspólnych silniejsza relaksacja daje
+co najmniej tak dobre dolne ograniczenie w minimalizacji.
+Nie musi jednak prowadzić do krótszego czasu rozwiązania:
+większy układ liniowy może być droższy.
+Metody podziału, ograniczeń i cięć pozwalają poprawiać
+dolne ograniczenia bez jawnego wyznaczania całej otoczki
+całkowitoliczbowej.
