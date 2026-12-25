@@ -525,5 +525,28 @@ class ConvexGeometryIntegration(unittest.TestCase):
             self.assertEqual(sum(l.name==label for l in owner.labels),1)
         self.assertTrue(all(r.target in labels or r.target in expected for r in doc.references))
 
+    def test_symmetrization_reader_identity_and_refs(self):
+        paths=sorted((ROOT/"chapters/pl/convex_geometry").glob("*.tex"))[:23]
+        docs=[parse_document(p.read_text(encoding="utf-8"),p.relative_to(ROOT).as_posix()) for p in paths]
+        doc=docs[22]
+        self.assertEqual(doc.id,"GWY-23")
+        self.assertEqual(doc.domain,"geometria wypukła")
+        self.assertFalse(doc.warnings)
+        labels=[label.name for d in docs for label in d.labels]
+        self.assertEqual(len(labels),len(set(labels)))
+        for name in ("gwy:thm:steiner-symmetrization","gwy:thm:steiner-approximation-ball","gwy:thm:santalo-point","gwy:thm:blaschke-santalo-symmetric","gwy:thm:blaschke-santalo","gwy:thm:rogers-shephard-difference"):
+            self.assertIn(name,labels)
+        me=ROOT/"chapters/pl/measure_theory";gmt=ROOT/"chapters/pl/geometric_measure_theory"
+        expected={"ME-12::thm:tonelli-12":next(me.glob("12-*.tex")),
+                  "ME-13::thm:linear-change-13":next(me.glob("13-*.tex")),
+                  "GMT-05::thm:lipschitz-area-coarea-28":next(gmt.glob("05-*.tex"))}
+        self.assertEqual({r.target for r in doc.references if r.command=="atlasref"},set(expected))
+        for target,path in expected.items():
+            owner=parse_document(path.read_text(encoding="utf-8"),path.relative_to(ROOT).as_posix())
+            module,label=target.split("::")
+            self.assertEqual(owner.id,module)
+            self.assertEqual(sum(l.name==label for l in owner.labels),1)
+        self.assertTrue(all(r.target in labels or r.target in expected for r in doc.references))
+
 if __name__=="__main__":
     unittest.main()
