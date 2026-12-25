@@ -326,5 +326,31 @@ class ConvexGeometryIntegration(unittest.TestCase):
             self.assertEqual(sum(l.name==label for l in owner.labels),1)
         self.assertTrue(all(r.target in labels or r.target in expected for r in doc.references))
 
+    def test_radial_boundary_reader_identity_and_refs(self):
+        paths=sorted((ROOT/"chapters/pl/convex_geometry").glob("*.tex"))[:15]
+        docs=[parse_document(p.read_text(encoding="utf-8"),p.relative_to(ROOT).as_posix()) for p in paths]
+        self.assertEqual(len(docs),15)
+        doc=docs[14]
+        self.assertEqual(doc.id,"GWY-15")
+        self.assertEqual(doc.domain,"geometria wypukła")
+        self.assertFalse(doc.warnings)
+        labels=[label.name for d in docs for label in d.labels]
+        self.assertEqual(len(labels),len(set(labels)))
+        for name in ("gwy:thm:radial-gauge-polar","gwy:thm:support-differentiability","gwy:thm:regular-boundary-polar-duality","gwy:thm:convex-boundary-ae-regular"):
+            self.assertIn(name,labels)
+        az=ROOT/"chapters/pl/complex_analysis_i";gmt=ROOT/"chapters/pl/geometric_measure_theory"
+        az31=next(az.glob("31-*.tex"));gmt03=next(gmt.glob("03-*.tex"))
+        expected={"AZ1-24::az1:def:polar-set":next(az.glob("24-*.tex")),
+                  "AZ1-31::az1:thm:starlike-criterion":az31,"AZ1-31::az1:thm:convex-criterion":az31,
+                  "GMT-03::thm:hausdorff-lipschitz-26":gmt03,"GMT-03::thm:hausdorff-calibration-26":gmt03,
+                  "GMT-05::thm:rademacher-28":next(gmt.glob("05-*.tex"))}
+        self.assertEqual({r.target for r in doc.references if r.command=="atlasref"},set(expected))
+        for target,path in expected.items():
+            owner=parse_document(path.read_text(encoding="utf-8"),path.relative_to(ROOT).as_posix())
+            module,label=target.split("::")
+            self.assertEqual(owner.id,module)
+            self.assertEqual(sum(l.name==label for l in owner.labels),1)
+        self.assertTrue(all(r.target in labels or r.target in expected for r in doc.references))
+
 if __name__=="__main__":
     unittest.main()
