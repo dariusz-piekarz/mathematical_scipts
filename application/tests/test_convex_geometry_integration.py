@@ -1,0 +1,49 @@
+"""Identity, template, exact reference targets and active GWY source contract."""
+import json
+from pathlib import Path
+import re
+import sys
+import unittest
+
+ROOT=Path(__file__).resolve().parents[2]
+sys.path.insert(0,str(ROOT/"application"))
+from backend.latex_parser import parse_document
+from backend.generator import MODULE_ID, PROJECT_TEMPLATE_KEYS
+
+class ConvexGeometryIntegration(unittest.TestCase):
+    def test_book_order_and_template(self):
+        manifest=json.loads((ROOT/"catalog/books.json").read_text(encoding="utf-8"))
+        book=next(b for b in manifest["books"] if b["id"]=="convex_geometry" and b["language"]=="pl")
+        text=(ROOT/book["entrypoint"]).read_text(encoding="utf-8")
+        self.assertEqual(re.findall(r"\\input\{\.\./\.\./(chapters/pl/[^{}]+)\}",text),book["chapters"])
+        self.assertEqual([(ROOT/p).name[:2] for p in book["chapters"]],
+                         [f"{i:02}" for i in range(1,len(book["chapters"])+1)])
+        self.assertEqual(sorted(book["chapters"]),sorted(p.relative_to(ROOT).as_posix() for p in (ROOT/"chapters/pl/convex_geometry").glob("*.tex")))
+        self.assertEqual((ROOT/"application/config/preambles/GWY.tex").read_text(encoding="utf-8").strip(),
+                         text.split(r"\begin{document}",1)[0].strip())
+        self.assertEqual(PROJECT_TEMPLATE_KEYS["GWY"],"GWY")
+
+    def test_reader_identity_and_refs(self):
+        p=ROOT/"chapters/pl/convex_geometry/01-zbiory-wypukle-i-otoczki.tex"
+        doc=parse_document(p.read_text(encoding="utf-8"),p.relative_to(ROOT).as_posix())
+        self.assertEqual(doc.id,"GWY-01")
+        self.assertEqual(doc.domain,"geometria wypukła")
+        self.assertIsNotNone(MODULE_ID.fullmatch(doc.id))
+        self.assertFalse(doc.warnings,doc.warnings)
+        labels={label.name for label in doc.labels}
+        self.assertIn("gwy:thm:convex-hull-formula",labels)
+        self.assertEqual(len(labels),len(doc.labels))
+        expected={
+            "GMK-42::gmk:ch:afiniczna":"chapters/pl/model_geometries/42-przestrzen-afiniczna-i-przeksztalcenia.tex",
+            "GMK-43::gmk:thm:afin-bary-znaki":"chapters/pl/model_geometries/43-trojkat-afiniczny-wspolrzedne-barycentryczne.tex",
+        }
+        self.assertEqual({r.target for r in doc.references if r.command=="atlasref"},set(expected))
+        for target,path in expected.items():
+            owner=parse_document((ROOT/path).read_text(encoding="utf-8"),path)
+            module,label=target.split("::")
+            self.assertEqual(owner.id,module)
+            self.assertEqual(sum(l.name==label for l in owner.labels),1)
+        self.assertTrue(all(r.target in labels or r.target in expected for r in doc.references),doc.references)
+
+if __name__=="__main__":
+    unittest.main()

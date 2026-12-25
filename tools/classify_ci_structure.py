@@ -25,6 +25,8 @@ GROUPS = {
     "lie": ("lie_algebras",),
     "glr": ("lie_groups",),
     "gmk": ("model_geometries",),
+    # GWY has its dedicated source/manifest push/PR workflow.
+    "gwy": ("convex_geometry",),
     "grtop": ("topological_groups",),
     "da": ("differential_algebra",),
     "am1": ("mathematical_analysis_i",),
