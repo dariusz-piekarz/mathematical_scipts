@@ -596,5 +596,33 @@ class ConvexGeometryIntegration(unittest.TestCase):
             self.assertEqual(sum(l.name==label for l in owner.labels),1)
         self.assertTrue(all(r.target in labels or r.target in expected for r in doc.references))
 
+    def test_valuations_ehrhart_reader_identity_and_refs(self):
+        paths=sorted((ROOT/"chapters/pl/convex_geometry").glob("*.tex"))[:26]
+        docs=[parse_document(p.read_text(encoding="utf-8"),p.relative_to(ROOT).as_posix()) for p in paths]
+        doc=docs[25]
+        self.assertEqual(doc.id,"GWY-26")
+        self.assertEqual(doc.domain,"geometria wypukła")
+        self.assertFalse(doc.warnings)
+        labels=[label.name for d in docs for label in d.labels]
+        self.assertEqual(len(labels),len(set(labels)))
+        for name in ("gwy:thm:intrinsic-volume-valuation","gwy:thm:hadwiger-valuation","gwy:thm:ehrhart-polynomial","gwy:thm:ehrhart-macdonald","gwy:cor:pick-theorem"):
+            self.assertIn(name,labels)
+        top=ROOT/"chapters/pl/algebraic_topology";aa=ROOT/"chapters/pl/abstract_algebra"
+        c3=next(top.glob("03-*.tex"));c5=next(top.glob("05-*.tex"))
+        expected={"TOP-03::thm:homologia-char-zero":c3,
+                  "TOP-03::thm:euler-homologia":c3,
+                  "TOP-05::thm:warstwa-komorek":c5,
+                  "TOP-05::thm:komorkowa-singularna":c5,
+                  "TOP-05::thm:homotopia-singularna":c5,
+                  "TOP-05::thm:homologia-sfer":c5,
+                  "AA-17::aa:tw:pid-submodule-free":next(aa.glob("17-*.tex"))}
+        self.assertEqual({r.target for r in doc.references if r.command=="atlasref"},set(expected))
+        for target,path in expected.items():
+            owner=parse_document(path.read_text(encoding="utf-8"),path.relative_to(ROOT).as_posix())
+            module,label=target.split("::")
+            self.assertEqual(owner.id,module)
+            self.assertEqual(sum(l.name==label for l in owner.labels),1)
+        self.assertTrue(all(r.target in labels or r.target in expected for r in doc.references))
+
 if __name__=="__main__":
     unittest.main()
