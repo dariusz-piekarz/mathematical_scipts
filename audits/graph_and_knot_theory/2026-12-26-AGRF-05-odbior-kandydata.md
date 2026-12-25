@@ -45,3 +45,10 @@ Nowe strony, rysunki, tabele wizualnie sprawdzone.
 Końcowy skład bez ostrzeżeń i przepełnień; dwa łagodne
 underfull w zachowanej treści, nie utrudniają czytania.
 Kontrolny PDF po AGRF-05; CI i routing po migracji.
+
+## Delta w globalnym odbiorze AGRF (26 XII)
+Źródło po korekcie leksykalnej: `0e30b22745c3016843bbee835dc7ca413843817a`.
+Wyrażenie „zachować tożsamość starego liścia jako lewego”
+zastąpiono „pozostawić stary liść jako lewy”. Bez zmiany
+konstrukcji, niezmiennika listy liści, dowodu rozszczepienia
+ani odsyłaczy. Test balanced.py uruchomiony ponownie.
