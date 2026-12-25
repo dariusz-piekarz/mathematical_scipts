@@ -1,8 +1,8 @@
-# Programowanie matematyczne i optymalizacja (PMO) — plan skryptu
+# Programowanie matematyczne i optymalizacja (PRMO) — plan skryptu
 
-Data: 2026-12-25. Projekt do rozpoczęcia **po pełnym odbiorze AWY-01–29**. GWY pozostaje osobnym skryptem geometrii wypukłej; AWY pozostaje właścicielem teoretycznej analizy wypukłej i dualności funkcjonalnej. PMO obejmie modelowanie, teorię programowania skończenie wymiarowego, certyfikaty optymalności oraz konstrukcję, zbieżność i ocenę algorytmów. Nie zastępuje rachunku wariacyjnego, teorii sterowania ani optymalizacji kombinatorycznej w teorii grafów.
+Data: 2026-12-25. Projekt do rozpoczęcia **po pełnym odbiorze AWY-01–29**. GWY pozostaje osobnym skryptem geometrii wypukłej; AWY pozostaje właścicielem teoretycznej analizy wypukłej i dualności funkcjonalnej. PRMO obejmie modelowanie, teorię programowania skończenie wymiarowego, certyfikaty optymalności oraz konstrukcję, zbieżność i ocenę algorytmów. Nie zastępuje rachunku wariacyjnego, teorii sterowania ani optymalizacji kombinatorycznej w teorii grafów.
 
-Proponowany identyfikator: PMO (nie występuje w obecnych rejestrach). Plan bazowy **44 rozdziały**, orientacyjnie 350–500 stron; liczba i objętość nie są twardym limitem. Trzon ma być podręcznikiem matematycznym, nie zbiorem instrukcji obsługi solverów.
+Plan zatwierdzony przez Dariusza 2026-12-25, identyfikator PRMO (wolny w obecnych rejestrach). Plan bazowy **44 rozdziały**, orientacyjnie 350–500 stron; liczba i objętość nie są twardym limitem. Trzon ma być podręcznikiem matematycznym, nie zbiorem instrukcji obsługi solverów.
 
 ## A. Zagadnienia optymalizacji i fundamenty obliczeniowe
 
@@ -71,14 +71,14 @@ Proponowany identyfikator: PMO (nie występuje w obecnych rejestrach). Plan bazo
 
 ## Granice własności i odsyłacze
 
-- GWY-03–06, 10–13 i 24: stożki, dualność, geometria politopów, elipsoidy. PMO: geometria jako narzędzie dowodów algorytmicznych.
-- AWY-03–14, 15–20, 21–29: funkcje wypukłe, podróżniczki, sprzężenia, warunki kwalifikacji, minimalizatory, dualność, minimaks, operatory i proksymalność. PMO: skończenie wymiarowe formulacje, algorytmy i tempo zbieżności; nie kopiować dowodów teoretycznych.
-- LA-09, 13–18: formy kwadratowe, rzuty, rozkłady, dodatnia określoność, uwarunkowanie. PMO: wykorzystanie przy rozwiązywaniu układów i problemów optymalizacyjnych.
-- GW-05, 37–40, 46–49: skojarzenia, ścieżki, przepływy, matroidy, złożoność i aproksymacja. PMO: modele LP/MILP, unimodularność, dekompozycja; nie kopiować Dijkstry, A*, Kruskala, przepływów.
-- TS-06/07, 15, 19/20, 24/25, 27: LQ i Riccati, programowanie dynamiczne sterowania, MPC, odporność i LMI. PMO: ogólne algorytmy QP/SDP i modele; TS pozostaje właścicielem dynamiki, regulatorów, HJB i sterowania optymalnego.
-- FSG-04: funkcjonały wypukłe i rachunek wariacyjny. PMO nie rozbudowuje odrębnych teorii optymalnego sterowania, rachunku wariacyjnego i optymalizacji na rozmaitościach (ta ostatnia może być późniejszym osobnym rozszerzeniem geometrii różniczkowej).
-- RP4-13/14: regresja i modele liniowe/uogólnione. PMO: numeryczne rozwiązanie zadań, bez przepisywania teorii estymacji.
+- GWY-03–06, 10–13 i 24: stożki, dualność, geometria politopów, elipsoidy. PRMO: geometria jako narzędzie dowodów algorytmicznych.
+- AWY-03–14, 15–20, 21–29: funkcje wypukłe, podróżniczki, sprzężenia, warunki kwalifikacji, minimalizatory, dualność, minimaks, operatory i proksymalność. PRMO: skończenie wymiarowe formulacje, algorytmy i tempo zbieżności; nie kopiować dowodów teoretycznych.
+- LA-09, 13–18: formy kwadratowe, rzuty, rozkłady, dodatnia określoność, uwarunkowanie. PRMO: wykorzystanie przy rozwiązywaniu układów i problemów optymalizacyjnych.
+- GW-05, 37–40, 46–49: skojarzenia, ścieżki, przepływy, matroidy, złożoność i aproksymacja. PRMO: modele LP/MILP, unimodularność, dekompozycja; nie kopiować Dijkstry, A*, Kruskala, przepływów.
+- TS-06/07, 15, 19/20, 24/25, 27: LQ i Riccati, programowanie dynamiczne sterowania, MPC, odporność i LMI. PRMO: ogólne algorytmy QP/SDP i modele; TS pozostaje właścicielem dynamiki, regulatorów, HJB i sterowania optymalnego.
+- FSG-04: funkcjonały wypukłe i rachunek wariacyjny. PRMO nie rozbudowuje odrębnych teorii optymalnego sterowania, rachunku wariacyjnego i optymalizacji na rozmaitościach (ta ostatnia może być późniejszym osobnym rozszerzeniem geometrii różniczkowej).
+- RP4-13/14: regresja i modele liniowe/uogólnione. PRMO: numeryczne rozwiązanie zadań, bez przepisywania teorii estymacji.
 
 ## Realizacja i standardy audytów
 
-Najpierw zakończyć **AWY-01–29 i jego globalne audyty, rejestry, PDF**. Dopiero potem rozpocząć PMO-01, bez tworzenia pustych produkcyjnych rozdziałów wcześniej. Dla każdego PMO: dwa odczyty matematyczne, dwa DG-01, E3/R3/S3, spójność z rzeczywistymi etykietami innych działów, niezależne testy deterministyczne oraz przykłady rozliczające dopuszczalność, residua, lukę dualną, certyfikaty i ograniczenia zbieżności. Nie udawać dowodu głębokiego twierdzenia złożoności, jeśli podawany jest tylko rezultat zewnętrzny. Każde całkowanie z dziedziną, zmienną i miarą; nazwy matematyczne zgodne z polskim standardem Atlasu. Ilustracje statyczne i dynamiczne tylko gdy wyjaśniają mechanizm: simpleks na politopie, ścieżka centralna, gradient/Newton, proksymalny próg, ADMM, branch-and-bound, cięcia, front Pareta. Kumulatywny PDF kontrolny mniej więcej co 5 rozdziałów, ostateczny po pełnym odbiorze. Meldunek zakończenia i rozpoczęcia kolejnego rozdziału, bez oczekiwania na zgodę.
+Najpierw zakończyć **AWY-01–29 i jego globalne audyty, rejestry, PDF**. Dopiero potem rozpocząć PRMO-01, bez tworzenia pustych produkcyjnych rozdziałów wcześniej. Dla każdego PRMO: dwa odczyty matematyczne, dwa DG-01, E3/R3/S3, spójność z rzeczywistymi etykietami innych działów, niezależne testy deterministyczne oraz przykłady rozliczające dopuszczalność, residua, lukę dualną, certyfikaty i ograniczenia zbieżności. Nie udawać dowodu głębokiego twierdzenia złożoności, jeśli podawany jest tylko rezultat zewnętrzny. Każde całkowanie z dziedziną, zmienną i miarą; nazwy matematyczne zgodne z polskim standardem Atlasu. Ilustracje statyczne i dynamiczne tylko gdy wyjaśniają mechanizm: simpleks na politopie, ścieżka centralna, gradient/Newton, proksymalny próg, ADMM, branch-and-bound, cięcia, front Pareta. Kumulatywny PDF kontrolny mniej więcej co 5 rozdziałów, ostateczny po pełnym odbiorze. Meldunek zakończenia i rozpoczęcia kolejnego rozdziału, bez oczekiwania na zgodę.

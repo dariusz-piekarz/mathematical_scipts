@@ -268,5 +268,28 @@ class ConvexAnalysisIntegration(unittest.TestCase):
             self.assertEqual(sum(l.name==label for l in owner.labels),1)
         self.assertTrue(all(r.target in labels or r.target in expected for r in doc.references))
 
+    def test_fenchel_conjugation_identity_and_refs(self):
+        paths=sorted((ROOT/"chapters/pl/convex_analysis").glob("*.tex"))[:11]
+        docs=[parse_document(p.read_text(encoding="utf-8"),p.relative_to(ROOT).as_posix()) for p in paths]
+        doc=docs[10]
+        self.assertEqual(doc.id,"AWY-11")
+        self.assertEqual(doc.domain,"analiza wypukła")
+        self.assertFalse(doc.warnings)
+        labels=[label.name for d in docs for label in d.labels]
+        self.assertEqual(len(labels),len(set(labels)))
+        for name in ("awy:def:fenchel-conjugate","awy:thm:fenchel-young","awy:thm:subgradient-conjugate-one-way","awy:thm:norm-conjugates","awy:thm:conjugate-affine-transformations"):
+            self.assertIn(name,labels)
+        root=ROOT/"chapters/pl"
+        expected={"PDE-23::lem:pde23-legendre":next((root/"partial_differential_equations").glob("23-*.tex")),
+                  "RRZ-29::rrz:thm:legendre-hamilton":next((root/"ordinary_differential_equations").glob("29-*.tex")),
+                  "FA-07::thm:strong-separation":next((root/"functional_analysis").glob("07-*.tex"))}
+        self.assertEqual({r.target for r in doc.references if r.command=="atlasref"},set(expected))
+        for target,path in expected.items():
+            owner=parse_document(path.read_text(encoding="utf-8"),path.relative_to(ROOT).as_posix())
+            module,label=target.split("::")
+            self.assertEqual(owner.id,module)
+            self.assertEqual(sum(l.name==label for l in owner.labels),1)
+        self.assertTrue(all(r.target in labels or r.target in expected for r in doc.references))
+
 if __name__=="__main__":
     unittest.main()
