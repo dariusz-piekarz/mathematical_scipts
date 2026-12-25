@@ -1,6 +1,6 @@
 # Podział GW: teoria grafów, grafy a rozmaitości i teoria węzłów
 
-**Plan do omówienia; realizacja po pełnym odbiorze PRMO.** Stan źródłowy: ITER6, commit ce690b6a8790be8476174753161eb9e4a3166c96. Aktywny GW liczy 65 jednostek (00–34 oraz 37–66); globalny odbiór 65/65, PDF 772 strony, 908 dowodów, 381 przykładów, 70 rejestracji ilustracji HTML i 173 odsyłacze Reader rozliczone według rejestru. Nie rozpoczynam migracji, nie zmieniam obecnego GW, nie ponawiam odebranych audytów bez potrzeby.
+**Plan zatwierdzony przez Dariusza 25 XII 2026 o 20:04 CET; realizacja po pełnym odbiorze PRMO.** Stan źródłowy: ITER6, commit ce690b6a8790be8476174753161eb9e4a3166c96. Aktywny GW liczy 65 jednostek (00–34 oraz 37–66); globalny odbiór 65/65, PDF 772 strony, 908 dowodów, 381 przykładów, 70 rejestracji ilustracji HTML i 173 odsyłacze Reader rozliczone według rejestru. Nie rozpoczynam migracji, nie zmieniam obecnego GW, nie ponawiam odebranych audytów bez potrzeby.
 
 ## 1. Proponowana architektura
 
