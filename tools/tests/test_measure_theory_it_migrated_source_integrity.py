@@ -16,7 +16,11 @@ class MigratedLebesgueSourceIntegrity(unittest.TestCase):
             for book in catalog["books"] if book["id"] in prefixes and book["language"] == "pl"
             for p in book["chapters"] if re.match(r"\d{2}-", Path(p).name)
         }
-        self.assertEqual(len(self.sources), 30)
+        # Haar measure is now owned by GRTOP-07, not the ME/GMT books.
+        expected = {f"ME-{i:02}" for i in range(1, 23)} | {f"GMT-{i:02}" for i in range(1, 8)}
+        self.assertEqual(set(self.sources), expected)
+        grtop = next(b for b in catalog["books"] if b["id"] == "topological_groups" and b["language"] == "pl")
+        self.assertIn("chapters/pl/topological_groups/07-miara-haara-na-grupach-lokalnie-zwartych.tex", grtop["chapters"])
 
     def test_fallback_precedes_first_use(self):
         source = self.sources["ME-08"]

@@ -1,5 +1,6 @@
 """Niezalezne testy matematyczne rozdzialu AA-32; unittest + SymPy.
 Testy skonczone nie zastepuja dowodow nad F_2(t)."""
+from tools.tests.test_abstract_algebra_migration_refs import reference_labels
 import re
 import unittest
 from pathlib import Path
@@ -40,13 +41,13 @@ class IndependentAA32(unittest.TestCase):
     def test_02_label_uniqueness(self):
         labels = re.findall(r'\\label\{([^}]+)\}', SOURCE)
         self.assertEqual(len(labels), len(set(labels)))
-        self.assertEqual(len(labels), 9)
+        self.assertEqual(len(labels), 11)
 
     def test_03_all_external_refs_are_prior_chapters(self):
         labels = set(re.findall(r'\\label\{([^}]+)\}', SOURCE))
-        refs = set(re.findall(r'\\ref\{([^}]+)\}', SOURCE))
+        refs = set(reference_labels(SOURCE))
         self.assertEqual(refs-labels, {'aa:tw:fundamental-symmetric',
-                                      'aa:tw:vieta-general', 'aa:tw:orbita-stabilizator'})
+                                      'aa:tw:vieta-general', 'aa:tw:orbita-stabilizator','aa:def:polynomial-discriminant-galois','aa:tw:rational-root','aa:tw:trace-nondegenerate','ma1:thm:intermediate-value'})
 
     def test_04_structural_balance(self):
         for env in ['definicja', 'twierdzenie', 'przyklad', 'proof', 'uwaga']:

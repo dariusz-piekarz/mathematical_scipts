@@ -2,6 +2,7 @@
 These finite examples check consequences of the proofs but do not prove the general results.
 """
 from __future__ import annotations
+from tools.tests.test_abstract_algebra_migration_refs import reference_labels
 import itertools
 import math
 import re
@@ -80,7 +81,7 @@ class IndependentAuditV(unittest.TestCase):
         self.assertEqual(len(labels),12)
         self.assertEqual(len(set(labels)),12)
     def test_03_source_reference_count(self):
-        self.assertEqual(len(re.findall(r'\\(?:ref|eqref|autoref)\{([^}]+)\}',S)),21)
+        self.assertEqual(len(reference_labels(S)),21)
     def test_04_source_multiplicative_orbit(self):
         self.assertIn('p_x(X)=\\prod_{y\\in Gx}(X-y)',S)
     def test_05_source_ref_to_extension(self):

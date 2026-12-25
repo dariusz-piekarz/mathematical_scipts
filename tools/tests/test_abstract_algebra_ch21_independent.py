@@ -3,6 +3,7 @@
 Finite tests validate representative instances and proof hypotheses; they
 are not replacements for proofs of the general theorems.
 """
+from tools.tests.test_abstract_algebra_migration_refs import reference_labels
 import itertools
 import math
 import random
@@ -51,11 +52,11 @@ def frob(x,p,poly,r=1):
 class NewIndependentAuditChecks(unittest.TestCase):
     def test_01_labels_unique(self):
         labels=re.findall(r'\\label\{([^}]+)\}',S)
-        self.assertEqual((len(labels),len(set(labels))),(20,20))
+        self.assertEqual((len(labels),len(set(labels))),(22,22))
     def test_02_references_unique_external_targets(self):
         labels=set(re.findall(r'\\label\{([^}]+)\}',S))
-        refs=re.findall(r'\\(?:ref|eqref)\{([^}]+)\}',S)
-        self.assertEqual(len(refs),18)
+        refs=reference_labels(S)
+        self.assertEqual(len(refs),21)
         self.assertEqual(set(refs)-labels,{
           'aa:ch:field-extensions','aa:tw:adjoin-root-abstract',
           'aa:tw:eisenstein','aa:tw:field-frobenius',
@@ -164,7 +165,7 @@ class NewIndependentAuditChecks(unittest.TestCase):
         # In F2[y] the ideal (y*y+y+1) is maximal: irreducible quad.
         self.assertTrue(all((x*x+x+1)%2 for x in range(2)))
     def test_21_normality_chain_argument(self):
-        self.assertIn('skończonego wymiaru, więc jest surjektywny',S)
+        self.assertIn('skończonego wymiaru, więc jest suriektywny',S)
         self.assertIn('Przedłużamy je do $L$',S)
     def test_22_transitivity_of_algebraicity(self):
         self.assertIn('A(b_0,\\ldots,b_d,x)/A',S)

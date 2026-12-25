@@ -4,6 +4,7 @@ In the monogenic separable field K(alpha)=K[X]/(f) with monic irreducible
 minimal polynomial f, the Gram determinant in the power basis equals
 disc(f)=(-1)^(n(n-1)/2) R_{n,n-1}(f,f') in AA-33 convention.
 """
+from tools.tests.test_abstract_algebra_migration_refs import reference_labels
 from pathlib import Path
 import re
 import unittest
@@ -140,6 +141,7 @@ class TraceDiscriminantResultantInterface(unittest.TestCase):
             "galois_theory/01-rozszerzenia-cial-i-ciala-rozkladu-wielomianow.tex",
             "galois_theory/02-zanurzenia-automorfizmy-i-rozszerzenia-galois.tex",
             "galois_theory/03-twierdzenie-artina-i-odpowiedniosc-galois.tex",
+            "galois_theory/05-rozwiazywalnosc-przez-pierwiastniki.tex",
             "galois_theory/10-struktura-cial-skonczonych-i-wielomiany-nierozkladalne.tex",
             "abstract_algebra/20-wielomiany-symetryczne-i-wzory-viete.tex",
         ]
@@ -147,11 +149,10 @@ class TraceDiscriminantResultantInterface(unittest.TestCase):
         fs = {p: (folder / p).read_text(encoding="utf-8") for p in focus + prerequisites}
         labels = [z for src in fs.values() for z in re.findall(r"\\label\{([^{}]+)\}", src)]
         self.assertEqual(len(labels), len(set(labels)))
-        self.assertEqual(sum(len(re.findall(r"\\label\{", fs[p])) for p in focus), 49)
-        refs = [z for p in focus for z in re.findall(
-            r"\\(?:ref|eqref|pageref|autoref)\{([^{}]+)\}", fs[p])]
-        self.assertEqual(len(refs), 26)
-        self.assertFalse(set(refs) - set(labels), set(refs) - set(labels))
+        self.assertEqual(sum(len(re.findall(r"\\label\{", fs[p])) for p in focus), 51)
+        refs = [z for p in focus for z in reference_labels(fs[p])]
+        self.assertEqual(len(refs), 32)
+        self.assertEqual(set(refs) - set(labels), {"ma1:thm:intermediate-value"})
         for req in (
             "aa:def:trace-discriminant", "aa:tw:trace-nondegenerate",
             "aa:lem:trace-discriminant-base-change",

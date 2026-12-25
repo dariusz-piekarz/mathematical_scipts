@@ -2,6 +2,7 @@
 
 Exact integral and finite-field arithmetic, with full 50-chapter reference scan.
 """
+from tools.tests.test_abstract_algebra_migration_refs import reference_labels
 from math import comb
 from pathlib import Path
 import re
@@ -176,13 +177,10 @@ class EisensteinCyclotomicInterface(unittest.TestCase):
             sum(len(re.findall(r"\\label\{", all_sources[f]))
                 for f in focus), 47)
         refs = [z for f in focus
-                for z in re.findall(
-                    r"\\(?:ref|eqref|pageref|autoref)\{([^{}]+)\}",
-                    all_sources[f])]
+                for z in reference_labels(all_sources[f])]
         # AA-11 now explicitly identifies the multivariable polynomial ring.
         self.assertEqual(len(refs), 25)
-        self.assertIn("aa:def:multi-polynomial", re.findall(
-            r"\\(?:ref|eqref|pageref|autoref)\{([^{}]+)\}", all_sources[focus[0]]))
+        self.assertIn("aa:def:multi-polynomial", reference_labels(all_sources[focus[0]]))
         self.assertEqual(set(refs) - set(labels), set())
         for label in (
             "aa:tw:eisenstein", "aa:prz:x4plus1",

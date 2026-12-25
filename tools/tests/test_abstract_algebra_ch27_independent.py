@@ -1,4 +1,5 @@
 """Independent stabilization re-audit tests for AA-27 (Artin--Schreier)."""
+from tools.tests.test_abstract_algebra_migration_refs import reference_labels
 import os
 import re
 import unittest
@@ -14,9 +15,9 @@ x,t=symbols('x t')
 class Structure(unittest.TestCase):
     def test_all_references_resolved_in_chapter_or_predecessors(self):
         labels=re.findall(r'\\label\{([^}]+)\}',SRC)
-        refs=re.findall(r'\\ref\{([^}]+)\}',SRC)
+        refs=reference_labels(SRC)
         self.assertEqual(len(labels),len(set(labels)))
-        self.assertEqual(set(refs)-set(labels),{'aa:ch:trace-norm','aa:ch:kummer'})
+        self.assertEqual(set(refs)-set(labels),{'aa:tw:trace-nondegenerate','aa:ch:kummer'})
     def test_environments_balanced(self):
         for env in ('definicja','proof','twierdzenie','stwierdzenie','przyklad','uwaga'):
             self.assertEqual(len(re.findall(r'\\begin\{'+env+r'\}',SRC)),len(re.findall(r'\\end\{'+env+r'\}',SRC)),env)

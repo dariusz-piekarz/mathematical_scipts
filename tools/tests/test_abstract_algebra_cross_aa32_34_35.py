@@ -3,6 +3,7 @@
 Checks AA-32 discriminants, AA-34 cubic resolvents, AA-35 good reductions.
 All arithmetic uses exact integers or finite-field polynomials.
 """
+from tools.tests.test_abstract_algebra_migration_refs import reference_labels
 from itertools import permutations
 from pathlib import Path
 import re
@@ -222,12 +223,11 @@ class QuarticResolventFrobeniusInterface(unittest.TestCase):
           "15-redukcja-modulo-p-i-cykle-frobeniusa.tex",
         ]
         self.assertEqual(sum(len(re.findall(r"\\label\{", sources[f]))
-                             for f in focus), 37)
+                             for f in focus), 41)
         refs = [z for f in focus
-                for z in re.findall(r"\\(?:ref|eqref|pageref|autoref)\{([^{}]+)\}",
-                                    sources[f])]
-        self.assertEqual(len(refs), 34)
-        self.assertEqual(set(refs) - set(labels), set())
+                for z in reference_labels(sources[f])]
+        self.assertEqual(len(refs), 48)
+        self.assertEqual(set(refs) - set(labels), {"ma1:thm:intermediate-value", "grtop:ex:zp-granica"})
         for label in (
             "aa:tw:quartic-resolvent-formula",
             "aa:tw:s4-v4",

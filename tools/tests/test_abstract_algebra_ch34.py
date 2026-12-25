@@ -1,5 +1,6 @@
 """Independent AA-34 mathematical checks. Run: python -m unittest AA-34-audyt-I-testy.py -v"""
 from __future__ import annotations
+from tools.tests.test_abstract_algebra_migration_refs import reference_labels
 import itertools, re, unittest
 from pathlib import Path
 import sympy as sp
@@ -38,8 +39,8 @@ class StructuralTests(unittest.TestCase):
         self.assertEqual(len(labs),len(set(labs)))
     def test_local_refs(self):
         labs=set(re.findall(r'\\label\{([^}]+)\}',src))
-        refs=set(re.findall(r'\\ref\{([^}]+)\}',src))
-        external={'aa:tw:vieta-general','aa:tw:disc-alternating','aa:wn:res-sym','aa:tw:disc-separable','aa:tw:cyclotomic-galois'}
+        refs=set(reference_labels(src))
+        external={'aa:tw:vieta-general','aa:tw:disc-alternating','aa:wn:res-sym','aa:tw:disc-separable','aa:tw:cyclotomic-galois','aa:tw:eisenstein','tg:thm:cardano'}
         self.assertEqual(refs-labs,external)
     def test_c4_example(self): self.assertIn(r'\label{aa:prz:quartic-c4}',src)
     def test_discriminant_corollary(self): self.assertIn(r'\label{aa:wn:quartic-resolvent-disc}',src)

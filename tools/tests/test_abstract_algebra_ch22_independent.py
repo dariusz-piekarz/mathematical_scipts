@@ -2,6 +2,7 @@
 
 Pure-Python finite models supplement, rather than replace, general proofs.
 """
+from tools.tests.test_abstract_algebra_migration_refs import reference_labels
 import itertools
 import re
 import unittest
@@ -47,7 +48,7 @@ class AuditIIIMath(unittest.TestCase):
     def test_05_labels_and_references(self):
         ls=re.findall(r'\\label\{([^}]+)\}',S)
         self.assertEqual((len(ls),len(set(ls))),(12,12))
-        self.assertEqual(len(re.findall(r'\\(?:ref|eqref)\{([^}]+)\}',S)),21)
+        self.assertEqual(len(reference_labels(S)),21)
     def test_06_cross_reference_embedding_lemma(self):
         self.assertGreaterEqual(S.count(r'\ref{aa:lem:extend-embedding-simple}'),2)
     def test_07_f9_irreducible_modulus(self):

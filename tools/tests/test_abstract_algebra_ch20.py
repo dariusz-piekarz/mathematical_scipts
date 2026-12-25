@@ -2,6 +2,7 @@
 
 Finite checks illustrate concrete instances; they do not replace general proofs.
 """
+from tools.tests.test_abstract_algebra_migration_refs import reference_labels
 import itertools
 import math
 import random
@@ -57,11 +58,11 @@ class Structural(unittest.TestCase):
 
     def test_02_references_resolve_to_local_or_prior(self):
         labels=set(re.findall(r'\\label\{([^}]+)\}',TEXT))
-        refs=re.findall(r'\\(?:ref|eqref)\{([^}]+)\}',TEXT)
-        self.assertEqual(len(refs),11)
+        refs=reference_labels(TEXT)
+        self.assertEqual(len(refs),12)
         self.assertEqual(set(refs)-labels,{
             'aa:ch:fields-fractions', 'aa:tw:prime-subfield',
-            'aa:tw:eisenstein','aa:wn:abelian-fg-structure'})
+            'aa:tw:eisenstein','aa:wn:abelian-fg-structure','aa:ch:szeregi'})
 
     def test_03_proofs(self):
         self.assertEqual(TEXT.count(r'\begin{proof}'),12)
@@ -85,8 +86,8 @@ class Structural(unittest.TestCase):
         self.assertIn('Nie zawiera jednak niezerowej',TEXT)
 
     def test_08_citations_of_old_lemmas(self):
-        self.assertIn(r'Twierdzenia~\ref{aa:tw:eisenstein}',TEXT)
-        self.assertIn(r'Wniosku~\ref{aa:wn:abelian-fg-structure}',TEXT)
+        self.assertIn("aa:tw:eisenstein", reference_labels(TEXT))
+        self.assertIn("aa:wn:abelian-fg-structure", reference_labels(TEXT))
 
 
 class MinimalAndTower(unittest.TestCase):
@@ -278,7 +279,7 @@ class AuditIIIndependent(unittest.TestCase):
 
     def test_02_cubic_eisenstein_reference(self):
         self.assertIn(r'Wielomian $f=X^3-2$ jest nierozkładalny nad',TEXT)
-        self.assertGreaterEqual(TEXT.count(r'\ref{aa:tw:eisenstein}'),3)
+        self.assertGreaterEqual(reference_labels(TEXT).count('aa:tw:eisenstein'),3)
 
     def test_03_cubic_omega_exact_minimal_polynomial(self):
         w=(-1+sp.sqrt(-3))/2
@@ -375,8 +376,8 @@ class AuditIIIndependent(unittest.TestCase):
         self.assertEqual(TEXT.count(r'\end{proof}'),12)
         self.assertEqual(TEXT.count(r'\begin{przyklad}'),7)
         labels=re.findall(r'\\label\{([^}]+)\}',TEXT)
-        refs=re.findall(r'\\(?:ref|eqref)\{([^}]+)\}',TEXT)
-        self.assertEqual((len(labels),len(set(labels)),len(refs)),(25,25,11))
+        refs=reference_labels(TEXT)
+        self.assertEqual((len(labels),len(set(labels)),len(refs)),(25,25,12))
         self.assertIn(r'$e=\prod_\ell\ell^{a_\ell}$',TEXT)
 
 

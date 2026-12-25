@@ -1,6 +1,7 @@
 """AA-28 audit I: independent cyclotomic algebra and source integrity tests.
 Run: python -m unittest tools.tests.test_abstract_algebra_ch28 -v
 """
+from tools.tests.test_abstract_algebra_migration_refs import reference_labels
 import math
 import re
 import unittest
@@ -88,7 +89,7 @@ class TestCyclotomicMath(unittest.TestCase):
         self.assertEqual(len(labels),len(set(labels)))
     def test_20_source_refs_internal_or_verified_external(self):
         labels=set(re.findall(r'\\label\{([^}]+)\}',SOURCE))
-        refs=set(re.findall(r'\\ref\{([^}]+)\}',SOURCE))
+        refs=set(reference_labels(SOURCE))
         ext=refs-labels
         self.assertEqual(ext,{'aa:ch:fields-fractions','aa:ch:kummer'})
     def test_21_no_old_terminology(self):

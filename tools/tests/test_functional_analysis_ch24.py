@@ -222,7 +222,8 @@ class Chapter24(unittest.TestCase):
             r"\ref{ex:diagonal-kernel23}",
             r"\supp\delta_\Delta=\Delta",
             r"p(f)\le\lambda_d(K)^{1/2}p_{K,0}(f)",
-            r"|b(f,g)|\le p(f)p(g)",
+            r"|b(f,g)|\le\int_\Omega |f(x)|\,|g(x)|",
+            r"\mathrm d\lambda_d(x)\le p(f)p(g)",
             r"Osobliwość jądra nie oznacza braku łącznej",
         ):
             self.assertIn(fragment,s)

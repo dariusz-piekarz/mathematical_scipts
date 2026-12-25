@@ -1,4 +1,5 @@
 """AA-23 / audit III: independent mathematical checks, no source modifications."""
+from tools.tests.test_abstract_algebra_migration_refs import reference_labels
 import itertools
 import math
 import re
@@ -42,7 +43,7 @@ class SourceInvariants(unittest.TestCase):
         self.assertIn(r'$-\operatorname{tr}A$',SRC)
         self.assertIn(r'$(-1)^n\det A$',SRC)
     def test_06_radical_eisenstein(self):
-        self.assertIn(r'\ref{aa:tw:eisenstein}',SRC)
+        self.assertIn("aa:tw:eisenstein", reference_labels(SRC))
     def test_07_nondegenerate_extension_domain(self):
         self.assertIn('Niech $\\Omega$ będzie domknięciem algebraicznym $K$',SRC)
 

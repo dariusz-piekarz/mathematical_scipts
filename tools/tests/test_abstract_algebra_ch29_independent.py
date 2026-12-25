@@ -78,7 +78,7 @@ class Structure(unittest.TestCase):
 
     def test_06_frobenius_fixed_field_justification(self):
         self.assertIn('$(x^q)^{q^s}=x^q$', TEXT)
-        self.assertIn('jest również surjektywne.', TEXT)
+        self.assertIn('jest również suriektywne.', TEXT)
         self.assertIn('$E_q(\\alpha)$ jest podciałem $E_{q^r}$', TEXT)
 
     def test_07_bound_for_proper_subfields(self):

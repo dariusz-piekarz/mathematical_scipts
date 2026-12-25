@@ -2,6 +2,7 @@
 Usage: python -m unittest /mnt/data/AA-36-audyt-I-testy.py -v
 No numerical experiment is construed as a proof of generic irreducibility.
 """
+from tools.tests.test_abstract_algebra_migration_refs import reference_labels
 from pathlib import Path
 import itertools
 import math
@@ -197,7 +198,7 @@ for ref in ['aa:tw:fundamental-symmetric','aa:ch:radicals','aa:tw:fundamental-ga
             'aa:prz:quartic-v4','aa:wn:a5-not-solvable']:
     def make_ref(ref=ref):
         def check(self):
-            self.assertIn('\\ref{'+ref+'}',TEX)
+            self.assertIn(ref, reference_labels(TEX))
         return check
     test_case('ref_'+ref.replace(':','_').replace('-','_'),make_ref())
 
@@ -205,7 +206,7 @@ for ref in ['aa:tw:fundamental-symmetric','aa:ch:radicals','aa:tw:fundamental-ga
 def no_misformatted_tex(self):
     self.assertNotIn('Vi\\`ete',TEX)
     self.assertNotIn('podrozszerzenie',TEX)
-    self.assertIn('\\ref{aa:wn:a5-not-solvable}',TEX)
+    self.assertIn('aa:wn:a5-not-solvable', reference_labels(TEX))
     self.assertEqual(TEX.count('\\begin{proof}'),TEX.count('\\end{proof}'))
     self.assertEqual(TEX.count('\\begin{przyklad}'),TEX.count('\\end{przyklad}'))
 test_case('tex_and_terminology_integrity',no_misformatted_tex)

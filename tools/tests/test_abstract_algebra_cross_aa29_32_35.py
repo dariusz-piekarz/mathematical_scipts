@@ -2,6 +2,7 @@
 
 No probabilistic factorization or floating arithmetic; every test is exact.
 """
+from tools.tests.test_abstract_algebra_migration_refs import reference_labels
 from collections import Counter
 from itertools import product
 from pathlib import Path
@@ -184,11 +185,10 @@ class FrobeniusReductionInterface(unittest.TestCase):
             "15-redukcja-modulo-p-i-cykle-frobeniusa.tex",
         )
         self.assertEqual(sum(len(re.findall(r"\\label\{", contents[f]))
-                             for f in focus),34)
-        refs=[z for f in focus for z in re.findall(
-            r"\\(?:ref|pageref|eqref|autoref)\{([^{}]+)\}", contents[f])]
-        self.assertEqual(len(refs),25)
-        self.assertFalse(set(refs)-set(all_labels),set(refs)-set(all_labels))
+                             for f in focus),36)
+        refs=[z for f in focus for z in reference_labels(contents[f])]
+        self.assertEqual(len(refs),33)
+        self.assertEqual(set(refs)-set(all_labels), {"ma1:thm:intermediate-value", "grtop:ex:zp-granica"})
         for label in (
             "aa:tw:finite-frobenius-roots","aa:tw:finite-irreducible-count",
             "aa:tw:disc-separable","aa:tw:frob-cycles",

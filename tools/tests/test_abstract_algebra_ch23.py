@@ -1,5 +1,6 @@
 """Independent AA-23 audit-I regressions: trace, norm and discriminant."""
 from __future__ import annotations
+from tools.tests.test_abstract_algebra_migration_refs import reference_labels
 import itertools
 import re
 import unittest
@@ -74,7 +75,7 @@ class SourceTests(unittest.TestCase):
     def test_11_primitive_finite_case(self):
         self.assertIn(r'\ref{aa:tw:finite-field-multiplicative-cyclic}',S)
     def test_12_eisenstein_cubic(self):
-        self.assertIn(r'\ref{aa:tw:eisenstein}',S)
+        self.assertIn("aa:tw:eisenstein", reference_labels(S))
     def test_13_nonseparable_caveat(self):
         self.assertIn('Nie zakładamy rozdzielczości rozszerzenia',S)
     def test_14_degree_one_case(self):

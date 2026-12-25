@@ -2,6 +2,7 @@
 Not a replacement for mathematical proofs of generic Galois statements.
 Run: python -m unittest tools.tests.test_abstract_algebra_ch36_independent -v
 """
+from tools.tests.test_abstract_algebra_migration_refs import reference_labels
 import itertools
 import math
 import os
@@ -23,7 +24,7 @@ def elem(xs, k):
 
 class IndependentAA36(unittest.TestCase):
     def test_text_requires_A5_instead_of_unproven_An(self):
-        self.assertIn('\\ref{aa:wn:a5-not-solvable}', TEX)
+        self.assertIn("aa:wn:a5-not-solvable", reference_labels(TEX))
         self.assertIn('zawiera podgrupę izomorficzną', TEX)
         self.assertNotIn('grupa $A_n$ jest prosta', TEX)
 
@@ -53,9 +54,9 @@ class IndependentAA36(unittest.TestCase):
 
     def test_internal_references_all_exist(self):
         labels=set(re.findall(r'\\label\{([^}]+)\}',TEX))
-        refs=set(re.findall(r'\\ref\{([^}]+)\}',TEX))
+        refs=set(reference_labels(TEX))
         external={'aa:wn:a5-not-solvable','aa:tw:fundamental-symmetric',
-                  'aa:ch:radicals','aa:tw:fundamental-galois','aa:prz:quartic-v4'}
+                  'aa:ch:radicals','aa:tw:fundamental-galois','aa:prz:quartic-v4','aa:tw:cubic-disc','tg:thm:cardano'}
         self.assertEqual(refs-labels,external)
 
     def test_theorem_environment_integrity(self):

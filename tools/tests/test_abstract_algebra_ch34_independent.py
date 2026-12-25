@@ -201,7 +201,7 @@ class SourceChecks(unittest.TestCase):
         cls.src=SOURCE.read_text(encoding='utf8')
     def test_unique_labels(self):
         labels=re.findall(r'\\label\{([^}]+)\}',self.src)
-        self.assertEqual(len(labels),14)
+        self.assertEqual(len(labels),16)
         self.assertEqual(len(set(labels)),len(labels))
     def test_no_new_proof_gap(self):
         self.assertIn('G=V_4',self.src)

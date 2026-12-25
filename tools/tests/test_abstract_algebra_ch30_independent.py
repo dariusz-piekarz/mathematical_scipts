@@ -1,6 +1,7 @@
 """AA-30: independent, finite reproducible mathematical audit, no network.
 Run with: python -m unittest tools.tests.test_abstract_algebra_ch30_independent -v
 """
+from tools.tests.test_abstract_algebra_migration_refs import reference_labels
 from pathlib import Path
 import itertools
 import re
@@ -32,8 +33,8 @@ class IndependentAA30(unittest.TestCase):
     def test_06_refs_and_labels(self):
         labels=re.findall(r'\\label\{([^}]+)\}',TEXT)
         self.assertEqual(len(labels),len(set(labels)))
-        refs=set(re.findall(r'\\ref\{([^}]+)\}',TEXT))
-        self.assertEqual(refs-set(labels), {'aa:tw:orbita-stabilizator','aa:tw:cyclotomic-galois'})
+        refs=set(reference_labels(TEXT))
+        self.assertEqual(refs-set(labels), {'aa:tw:orbita-stabilizator','aa:tw:cyclotomic-galois','aa:tw:embeddings-count','aa:tw:fundamental-galois','aa:tw:normal-embeddings','tg:def:normal-closure'})
     def test_07_asymmetrical_lemma_hypothesis(self):
         self.assertIn('Jeżeli ponadto $b\\ne0$, konstruowalna jest liczba $a/b$.',TEXT)
     def test_08_line_intersection_multiplication_all_signs(self):

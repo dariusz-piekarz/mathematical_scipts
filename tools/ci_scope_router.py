@@ -285,6 +285,8 @@ def route(before,after,changed,*,rtpc_validation_unchanged=False,alias_delta=Non
         owners=all_books & set(AUX_EXECUTION_BOOKS.get(workflow,names))
         if owners:
             paths['.github/workflows/'+workflow+'.yml']=owners
+    if 'algebraic_geometry' in all_books:
+        paths['sources/pl/geometria_algebraiczna(1).tex']={'algebraic_geometry'}
     if 'model_geometries' in all_books:
         paths['.github/workflows/model-geometries-validation.yml']={'model_geometries'}
         paths['application/tests/test_model_geometries_integration.py']={'model_geometries'}
@@ -376,13 +378,17 @@ def route(before,after,changed,*,rtpc_validation_unchanged=False,alias_delta=Non
         elif (p in AM2_READER_INPUTS or
               p.startswith(('tests/mathematical/mathematical_analysis_i/',
                             'tests/mathematical/mathematical_analysis_ii/')) or
-              p in {'tools/tests/test_operator_theory_ch28.py',
+              p in {'.github/workflows/abstract-algebra-chapter.yml',
+                    'tools/tests/test_operator_theory_ch28.py',
                     'tools/audit_distribution_harmonic_split.py',
                     'tools/prepare_distribution_harmonic_split.py',
                     'tools/prepare_functional_analysis_context.py',
                     'tools/tests/distribution_migration_sources.py',
                     'tools/tests/test_distribution_theory_foundations.py',
                     'tools/tests/test_distribution_theory_restructure.py',
+                    'tools/tests/test_functional_analysis_ch24.py',
+                    'tools/tests/test_measure_theory_it_migrated_source_integrity.py',
+                    'tools/tests/test_algebraic_geometry_monolith_sync.py',
                     'catalog/distribution_theory_structure_plan.json',
                     'catalog/distribution_harmonic_split_plan.json',
                     'catalog/distribution_theory_migration.json',

@@ -1,4 +1,5 @@
 """AA-X20: Smith invariants and localization of integral trace pairings."""
+from tools.tests.test_abstract_algebra_migration_refs import reference_labels
 from itertools import combinations, product
 from math import gcd
 from pathlib import Path
@@ -157,17 +158,16 @@ class TraceSmithLocalizationInterface(unittest.TestCase):
         )
         self.assertEqual(sum(len(re.findall(r"\\label\{",sources[p])) for p in focus),103)
         refs=[m for p in focus
-              for m in re.findall(r"\\(?:ref|eqref|pageref|autoref)\{([^{}]+)\}",
-                                  sources[p])]
+              for m in reference_labels(sources[p])]
         # R3/S3 identifies the residue-field map, polynomial ring, and
         # torsion definition in the example over a domain.
-        self.assertEqual(len(refs),56)
-        local_refs = re.findall(r"\\(?:ref|eqref|pageref|autoref)\{([^{}]+)\}", sources[focus[1]])
+        self.assertEqual(len(refs),73)
+        local_refs = reference_labels(sources[focus[1]])
         self.assertIn("aa:tw:localization-residue-field", local_refs)
         self.assertIn(r"\atlasref{AA-11::aa:def:multi-polynomial}", sources[focus[2]])
         self.assertIn("aa:def:multi-polynomial", labels)
-        self.assertEqual(re.findall(r"\\(?:ref|eqref|pageref|autoref)\{([^{}]+)\}", sources[focus[3]]).count("aa:tw:pid-structure"), 2)
-        self.assertFalse(set(refs)-set(labels),set(refs)-set(labels))
+        self.assertEqual(reference_labels(sources[focus[3]]).count("aa:tw:pid-structure"), 2)
+        self.assertEqual(set(refs)-set(labels), {"cat:ex:localization-rep", "thm:lin19-frobenius", "tw:radical-correspondence", "cat:ex:spec-functor"})
         for name in ("aa:def:localization","aa:tw:localization-universal",
                      "aa:tw:smith-uniqueness","aa:def:determinantal-ideals",
                      "aa:def:trace-discriminant",

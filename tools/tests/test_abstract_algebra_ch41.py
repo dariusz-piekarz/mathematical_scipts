@@ -5,6 +5,7 @@ Uruchomienie: python -m unittest /mnt/data/AA-41-audyt-I-testy.py -v
 lub: python /mnt/data/AA-41-audyt-I-testy.py
 Po publikacji: podać AA41_SOURCE=chapters/pl/abstract_algebra/41-....tex
 """
+from tools.tests.test_abstract_algebra_migration_refs import reference_labels
 import itertools
 import os
 import re
@@ -54,10 +55,10 @@ class TestStructure(unittest.TestCase):
     def test_no_missing_or_duplicate_local_labels(self):
         t=self.txt
         labels=re.findall(r'\\label\{([^}]+)\}',t)
-        refs=re.findall(r'\\ref\{([^}]+)\}',t)
-        self.assertEqual(len(labels),19)
+        refs=reference_labels(t)
+        self.assertEqual(len(labels),22)
         self.assertEqual(len(labels),len(set(labels)))
-        self.assertTrue(set(refs) <= set(labels), sorted(set(refs)-set(labels)))
+        self.assertEqual(set(refs)-set(labels), {"aa:ch:schur-characters", "def:lin16-invariant", "prz:lin16-no-invariant-complement"})
 
     def test_environments_stack(self):
         stack=[]
@@ -91,7 +92,7 @@ class TestStructure(unittest.TestCase):
         a=t.index(r'\label{aa:prz:maschke-f2-c3}')
         b=t.index(r'\end{przyklad}',a)
         e=t[a:b]
-        for s in [r'\mathbb F_2',r'C_3',r'T^2+T+1',r'\ker',r'nieprzywiedlna']:
+        for s in [r'\mathbb F_2',r'C_3',r't^2+t+1',r'\ker',r'nieprzywiedlna']:
             if s==r'\ker': continue
             self.assertIn(s,e)
         self.assertIn('brak',t)

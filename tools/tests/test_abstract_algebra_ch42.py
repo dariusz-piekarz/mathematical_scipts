@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
 """AA-42: Schur, character rows/columns, multiplicities, regular and central idempotents."""
 from __future__ import annotations
+from tools.tests.test_abstract_algebra_migration_refs import reference_labels
 from fractions import Fraction as Q
 import cmath
 import itertools
@@ -34,10 +35,10 @@ class TestChapterStructure(unittest.TestCase):
 
     def test_all_labels_unique_and_cross_refs_resolve(self):
         labels=re.findall(r"\\label\{([^}]+)\}",self.src)
-        refs=re.findall(r"\\ref\{([^}]+)\}",self.src)
+        refs=reference_labels(self.src)
         self.assertGreaterEqual(len(labels),20)
         self.assertEqual(len(labels),len(set(labels)))
-        external={"aa:ch:representations"}
+        external={"aa:ch:representations", "aa:prz:maschke-counter", "aa:prz:permutation-rep", "def:lin12-hermitowska", "def:lin12-ortonormalna", "tr:def:intertwining-faithful"}
         self.assertEqual(set(refs)-set(labels),external)
 
     def test_balanced_environments(self):

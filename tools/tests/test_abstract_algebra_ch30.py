@@ -1,4 +1,5 @@
 """AA-30, independent first-audit regression checks (local, not a CI run)."""
+from tools.tests.test_abstract_algebra_migration_refs import reference_labels
 import re
 import unittest
 from pathlib import Path
@@ -19,8 +20,8 @@ class AA30Audit(unittest.TestCase):
         self.assertEqual(len(set(labels)),12)
     def test_02_internal_refs(self):
         labels=set(re.findall(r'\\label\{([^}]+)\}',TEXT))
-        refs=set(re.findall(r'\\ref\{([^}]+)\}',TEXT))
-        self.assertEqual(refs-labels,{'aa:tw:orbita-stabilizator','aa:tw:cyclotomic-galois'})
+        refs=set(reference_labels(TEXT))
+        self.assertEqual(refs-labels,{'aa:tw:orbita-stabilizator','aa:tw:cyclotomic-galois','aa:tw:embeddings-count','aa:tw:fundamental-galois','aa:tw:normal-embeddings','tg:def:normal-closure'})
     def test_03_no_forward_reference(self):
         self.assertNotIn('aa:tw:vieta-general',TEXT)
     def test_04_environments(self):

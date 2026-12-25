@@ -3,6 +3,7 @@
 Exact modular arithmetic and exhaustive S4 operations; these finite
 regressions complement, but do not replace, the general field-theory proof.
 """
+from tools.tests.test_abstract_algebra_migration_refs import reference_labels
 from itertools import combinations, permutations
 from math import gcd, factorial
 from pathlib import Path
@@ -232,9 +233,8 @@ class ConstructibilityGenericGaloisInterface(unittest.TestCase):
         )
         self.assertEqual(sum(len(re.findall(r"\\label\{", sources[n]))
                              for n in focus), 24)
-        refs = [r for n in focus for r in re.findall(
-            r"\\(?:ref|eqref|pageref|autoref)\{([^{}]+)\}", sources[n])]
-        self.assertEqual(len(refs), 21)
+        refs = [r for n in focus for r in reference_labels(sources[n])]
+        self.assertEqual(len(refs), 28)
         self.assertEqual(set(refs) - set(labels), set())
         for required in (
             "aa:lem:quadratic-tower-normal-closure",

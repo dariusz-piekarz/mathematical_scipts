@@ -1,4 +1,5 @@
 """Independent algebraic and source regression tests for Abstract Algebra AA-27."""
+from tools.tests.test_abstract_algebra_migration_refs import reference_labels
 import unittest
 from pathlib import Path
 import re
@@ -59,8 +60,8 @@ class Structural(unittest.TestCase):
         self.assertEqual(len(set(labels)),10)
     def test_local_references(self):
         labels=set(re.findall(r'\\label\{([^}]+)\}',SOURCE))
-        refs=set(re.findall(r'\\ref\{([^}]+)\}',SOURCE))
-        self.assertEqual(refs-labels, {'aa:ch:kummer','aa:ch:trace-norm'})
+        refs=set(reference_labels(SOURCE))
+        self.assertEqual(refs-labels, {'aa:ch:kummer','aa:tw:trace-nondegenerate'})
     def test_environment_balance(self):
         for env in ['definicja','twierdzenie','stwierdzenie','przyklad','uwaga','proof']:
             self.assertEqual(SOURCE.count(r'\begin{'+env+'}'),SOURCE.count(r'\end{'+env+'}'),env)

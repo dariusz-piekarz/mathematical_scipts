@@ -5,6 +5,7 @@ Uses no external packages. Discovers the published chapter inside the repository
 first, then supports the standalone audit source as a fallback.
 """
 from __future__ import annotations
+from tools.tests.test_abstract_algebra_migration_refs import reference_labels
 
 import itertools
 import os
@@ -65,10 +66,10 @@ class TextChecks(unittest.TestCase):
     def test_labels_and_refs(self):
         t=SOURCE.read_text(encoding='utf8')
         labels=re.findall(r'\\label\{([^}]+)\}',t)
-        refs=re.findall(r'\\ref\{([^}]+)\}',t)
-        self.assertEqual(len(labels),19)
+        refs=reference_labels(t)
+        self.assertEqual(len(labels),22)
         self.assertEqual(len(set(labels)),len(labels))
-        self.assertEqual(set(refs)-set(labels),set())
+        self.assertEqual(set(refs)-set(labels), {"aa:ch:schur-characters", "def:lin16-invariant", "prz:lin16-no-invariant-complement"})
 
     def test_proof_and_examples_inventory(self):
         t=SOURCE.read_text(encoding='utf8')

@@ -2,6 +2,7 @@
 
 All finite-group and matrix computations are exact and dependency-free.
 """
+from tools.tests.test_abstract_algebra_migration_refs import reference_labels
 from itertools import product
 from pathlib import Path
 import re
@@ -231,19 +232,18 @@ class PresentationGroupAlgebraInterface(unittest.TestCase):
         core[aa07] = source[aa07].split(r"\section{Paradoks Banacha--Tarskiego: cel i plan dowodu}", 1)[0]
         core[aa07] = re.sub(r"\\label\{(?:def:grupa-wolna|lem:stos|tw:redukcja|wn:redukcja-iloczyn|st:grupa-slow|tw:uniwersalnosc|st:przeliczalnosc-f2)\}", "", core[aa07])
         self.assertEqual(sum(len(re.findall(r"\\label\{",core[p]))
-                             for p in focus),99)
-        refs=[m for p in focus for m in re.findall(
-            r"\\(?:ref|eqref|pageref|autoref)\{([^{}]+)\}",source[p])]
+                             for p in focus),102)
+        refs=[m for p in focus for m in reference_labels(source[p])]
         # AA-06 nilpotent Sylow product cites the product-subgroup lemma;
         # AA-07 free products add six labels and five local references.
         # R3/S3: AA-06 makes the inverse and polynomial calculation explicit;
         # AA-07 cites the universal property in the definition of a free basis.
-        core_refs = {p: re.findall(r"\\(?:ref|eqref|pageref|autoref)\{([^{}]+)\}", core[p]) for p in focus}
-        self.assertEqual(sum(map(len, core_refs.values())), 51)
+        core_refs = {p: reference_labels(core[p]) for p in focus}
+        self.assertEqual(sum(map(len, core_refs.values())), 58)
         self.assertIn("aa:lem:jednostki-grupa", core_refs[focus[0]])
         self.assertIn("aa:lem:dwumian-p", core_refs[focus[0]])
         self.assertEqual(core_refs[focus[1]].count("aa:def:free-universal"), 3)
-        self.assertFalse(set(refs)-set(labels),set(refs)-set(labels))
+        self.assertEqual(set(refs)-set(labels), {"def:lin16-invariant", "def:adjunction", "prz:lin16-no-invariant-complement", "prop:free-product-normal-5", "def:koprodukt", "thm:van-kampen"})
         for item in (
             "aa:tw:presentation-universal","aa:prz:presentations-basic",
             "aa:prz:dihedral-semidirect","aa:prz:s3-semidirect",

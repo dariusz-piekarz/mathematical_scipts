@@ -2,6 +2,7 @@
 
 Small finite models corroborate, but do not prove, the general claims.
 """
+from tools.tests.test_abstract_algebra_migration_refs import reference_labels
 import itertools
 import math
 import re
@@ -131,9 +132,9 @@ class AdditionalChecks(unittest.TestCase):
 
     def test_15_cross_reference_structure(self):
         labels=re.findall(r'\\label\{([^}]+)\}',S)
-        refs=re.findall(r'\\(?:ref|eqref)\{([^}]+)\}',S)
+        refs=reference_labels(S)
         self.assertEqual(len(labels),len(set(labels)))
-        self.assertEqual(len(refs),18)
+        self.assertEqual(len(refs),21)
         self.assertEqual(set(refs)-set(labels),{
             'aa:ch:field-extensions','aa:tw:adjoin-root-abstract',
             'aa:tw:simple-algebraic-extension','aa:tw:field-tower',

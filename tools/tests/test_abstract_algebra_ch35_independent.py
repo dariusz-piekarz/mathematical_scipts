@@ -1,6 +1,7 @@
 """Independent AA-35 tests: elementary F_p polynomial arithmetic, Frobenius and citations.
 Usage in repository: python -m unittest tools.tests.test_abstract_algebra_ch35_independent -v
 """
+from tools.tests.test_abstract_algebra_migration_refs import reference_labels
 import re
 import math
 import unittest
@@ -94,8 +95,8 @@ class CitationAndStructure(unittest.TestCase):
         self.assertEqual(len(ls),14)
     def test_every_local_ref_exists(self):
         s=CHAPTER.read_text(encoding='utf-8');ls=set(re.findall(r'\\label\{([^}]+)\}',s))
-        ext={'aa:tw:fundamental-symmetric','aa:tw:disc-separable','aa:tw:finite-frobenius-roots','aa:tw:disc-alternating','aa:tw:cubic-disc'}
-        self.assertFalse(set(re.findall(r'\\ref\{([^}]+)\}',s))-ls-ext)
+        ext={'aa:tw:fundamental-symmetric','aa:tw:disc-separable','aa:tw:finite-frobenius-roots','aa:tw:disc-alternating','aa:tw:cubic-disc','aa:tw:res-roots','grtop:ex:zp-granica'}
+        self.assertFalse(set(reference_labels(s))-ls-ext)
     def test_nondegenerate_lemma(self):
         s=CHAPTER.read_text(encoding='utf-8')
         self.assertIn('B^G=\\mathbb Z',s)

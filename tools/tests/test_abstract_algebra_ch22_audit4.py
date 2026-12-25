@@ -2,6 +2,7 @@
 
 Modele skończone nie zastępują ogólnych dowodów Artina i odpowiedniości.
 """
+from tools.tests.test_abstract_algebra_migration_refs import reference_labels
 import itertools
 import re
 import unittest
@@ -108,7 +109,7 @@ class SourceChecks(unittest.TestCase):
         labels=re.findall(r'\\label\{([^}]+)\}',SOURCE)
         self.assertEqual((len(labels),len(set(labels))),(12,12))
     def test_18_source_references(self):
-        self.assertEqual(len(re.findall(r'\\(?:ref|eqref)\{[^}]+\}',SOURCE)),21)
+        self.assertEqual(len(reference_labels(SOURCE)),21)
     def test_19_assumptions_normal_and_galois(self):
         self.assertIn(r'$L/K$ będzie \emph{skończonym rozszerzeniem Galois}',SOURCE)
         self.assertIn(r'\sigma(E)=E',SOURCE)

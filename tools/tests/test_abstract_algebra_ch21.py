@@ -2,6 +2,7 @@
 
 Kontrole skończonych modeli nie zastępują dowodów ogólnych.
 """
+from tools.tests.test_abstract_algebra_migration_refs import reference_labels
 import itertools
 import math
 import re
@@ -51,22 +52,22 @@ FIELDS=[(2,(1,1,1),4),(2,(1,1,0,1),8),(3,(1,0,1),9),
 class Structural(unittest.TestCase):
     def test_01_labels(self):
         labels=re.findall(r'\\label\{([^}]+)\}',TEXT)
-        self.assertEqual((len(labels),len(set(labels))),(20,20))
+        self.assertEqual((len(labels),len(set(labels))),(22,22))
     def test_02_references(self):
-        self.assertEqual(len(re.findall(r'\\(?:ref|eqref)\{([^}]+)\}',TEXT)),18)
+        self.assertEqual(len(reference_labels(TEXT)),21)
     def test_03_proofs(self):
-        self.assertEqual((TEXT.count(r'\begin{proof}'),TEXT.count(r'\end{proof}')),(10,10))
+        self.assertEqual((TEXT.count(r'\begin{proof}'),TEXT.count(r'\end{proof}')),(11,11))
     def test_04_theorems(self):
         self.assertEqual(TEXT.count(r'\begin{twierdzenie}'),7)
     def test_05_examples(self):
         self.assertEqual(TEXT.count(r'\begin{przyklad}'),5)
     def test_06_definitions(self):
-        self.assertEqual(TEXT.count(r'\begin{definicja}'),3)
+        self.assertEqual(TEXT.count(r'\begin{definicja}'),4)
     def test_07_prohibited_terminology(self):
         self.assertNotIn('tensorowanie',TEXT.lower())
         self.assertIsNone(re.search(r'\bsekwencj\w*',TEXT.lower()))
     def test_08_cross_reference_eisenstein(self):
-        self.assertIn(r'\ref{aa:tw:eisenstein}',TEXT)
+        self.assertIn("aa:tw:eisenstein", reference_labels(TEXT))
     def test_09_finite_root_adjoining_explained(self):
         self.assertIn('twierdzenie o wieży zapewnia',TEXT)
     def test_10_maximal_ideal_justification(self):

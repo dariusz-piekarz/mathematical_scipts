@@ -52,8 +52,16 @@ class ALGGlobalIntegration(unittest.TestCase):
         self.assertEqual(len(labels), len(set(labels)))
         # Eight AP-07 labels and one AP-06 label were moved out of ALG I.
         # Keep the historical count reconciliation and require every target.
-        self.assertEqual(len(labels), 397 - 8 - 1 - 9 - 2 - 1)
+        self.assertEqual(len(labels), 397 - 8 - 1 - 9 - 2 - 1 - 3 + 4)
+        # Three former ALG-04 results moved to AP-15/AP-22; four new figure/example anchors.
+        self.assertTrue({"pr:ag3-tangent-cones", "prz:ga4-whitney-normalizacja", "rem:ag-flat-xy-degeneration", "prz:ga6-cayley-wezly"} <= set(labels))
         ap_dir = ROOT / "chapters/pl/commutative_algebra"
+        for owner, label in ((15, "lem:param-local"), (15, "tw:dvr"), (22, "st:kahler")):
+            with self.subTest(migrated_to_AP=label):
+                target = next(ap_dir.glob(f"{owner:02}-*.tex")).read_text(encoding="utf-8")
+                self.assertNotIn(label, labels)
+                self.assertEqual(target.count(r"\label{" + label + "}"), 1)
+                self.assertIn(r"\atlasref{AP-" + f"{owner:02}" + "::" + label + "}", all_text)
         ap06 = next(ap_dir.glob("06-*.tex")).read_text(encoding="utf-8")
         ap07 = next(ap_dir.glob("07-*.tex")).read_text(encoding="utf-8")
         moved = {

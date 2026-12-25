@@ -3,6 +3,7 @@
 Finite models and symbolic examples corroborate, but do not replace,
 proofs of Artin's theorem and the Galois correspondence.
 """
+from tools.tests.test_abstract_algebra_migration_refs import reference_labels
 import itertools
 import math
 import re
@@ -54,7 +55,7 @@ class Structure(unittest.TestCase):
         self.assertEqual(len(labels),12)
         self.assertEqual(len(set(labels)),len(labels))
     def test_03_refs(self):
-        refs=re.findall(r'\\(?:ref|eqref)\{([^}]+)\}',S)
+        refs=reference_labels(S)
         self.assertEqual(len(refs),21)
         labels=set(re.findall(r'\\label\{([^}]+)\}',S))
         self.assertEqual(set(refs)-labels, {

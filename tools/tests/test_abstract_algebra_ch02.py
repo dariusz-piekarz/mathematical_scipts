@@ -1,4 +1,5 @@
 """Independent regressions for abstract algebra AA-02; models are not proofs."""
+from tools.tests.test_abstract_algebra_migration_refs import reference_labels
 from itertools import permutations, combinations, product
 from pathlib import Path
 import math
@@ -40,12 +41,12 @@ class AA02Regression(unittest.TestCase):
     def test_structure_and_references(self):
         labels=re.findall(r"\\label\{([^{}]+)\}", AA02)
         all_labels=set(labels)|set(re.findall(r"\\label\{([^{}]+)\}",AA01))
-        refs=re.findall(r"\\(?:ref|eqref|autoref|pageref)\{([^{}]+)\}", AA02)
-        self.assertEqual(len(labels),33)
-        self.assertEqual(len(set(labels)),33)
+        refs=reference_labels(AA02)
+        self.assertEqual(len(labels),34)
+        self.assertEqual(len(set(labels)),34)
         self.assertTrue(all(l.startswith("aa:") for l in labels))
-        # AA-02 gives a local ring construction and points forward to AA-09.
-        self.assertEqual(set(refs) - all_labels, {"aa:def:pierscien"})
+        # AA-02 points to AA-09 and the quotient-factorization theorem in LST-05.
+        self.assertEqual(set(refs) - all_labels, {"aa:def:pierscien", "thm:lxv-quotient-factorization"})
         aa09 = (ROOT / "chapters/pl/abstract_algebra/09-pierscienie-idealy-i-homomorfizmy.tex").read_text("utf-8")
         self.assertEqual(aa09.count(r"\label{aa:def:pierscien}"), 1)
         self.assertEqual(AA02.count(r"\begin{proof}"),23)

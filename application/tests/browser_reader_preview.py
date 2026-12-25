@@ -1474,8 +1474,8 @@ with sync_playwright() as pw:
         host.locator('.atlas-plot-toggle').click()
     # Real graph chapters: every figure must decode, not merely insert a placeholder.
     for module, filename, expected in (
-        ('GW-01', '01-podstawy-teorii-grafow.tex', 7),
-        ('GW-02', '02-drzewa-mosty-i-cykle-fundamentalne.tex', 6),
+        ('GW-01', '01-podstawy-teorii-grafow.tex', 10),
+        ('GW-02', '02-drzewa-mosty-i-cykle-fundamentalne.tex', 10),
     ):
         source = (ROOT.parent / 'chapters/pl/graph_and_knot_theory' / filename).read_text(encoding='utf-8')
         page.evaluate("([latex, code]) => renderSimplified(latex, code)", [source, module])

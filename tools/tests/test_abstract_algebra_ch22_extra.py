@@ -2,6 +2,7 @@
 
 Checks illustrate particular instances of Galois theory, not its general proof.
 """
+from tools.tests.test_abstract_algebra_migration_refs import reference_labels
 import itertools
 import re
 import unittest
@@ -58,7 +59,7 @@ class IndependentAuditII(unittest.TestCase):
         self.assertIn(r'L^{H_2}\subseteq L^{H_1}', S)
 
     def test_05_source_counts(self):
-        self.assertEqual((len(re.findall(r'\\label\{[^}]+\}',S)),len(re.findall(r'\\(?:ref|eqref)\{[^}]+\}',S))),(12,21))
+        self.assertEqual((len(re.findall(r'\\label\{[^}]+\}',S)),len(reference_labels(S))),(12,21))
 
     def test_06_f16_relations(self):
         self.assertEqual(pow16(2,4),3) # x^4=x+1

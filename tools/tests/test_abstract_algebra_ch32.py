@@ -3,6 +3,7 @@ Ważne: testy dla funkcji wymiernych mają skończony zakres; ogólne
 uzasadnienie algebraiczne znajduje się w rozdziale.
 """
 from __future__ import annotations
+from tools.tests.test_abstract_algebra_migration_refs import reference_labels
 import unittest, re
 from pathlib import Path
 from itertools import product
@@ -33,12 +34,12 @@ def deg(a):return a.bit_length()-1
 class DiscriminantGaloisTests(unittest.TestCase):
     def test_source_label_uniqueness(self):
         v=re.findall(r'\\label\{([^}]*)\}', SRC)
-        self.assertEqual(len(v),9)
+        self.assertEqual(len(v),11)
         self.assertEqual(len(v),len(set(v)))
     def test_source_references(self):
         defined=set(re.findall(r'\\label\{([^}]*)\}',SRC))
-        external={'aa:tw:fundamental-symmetric','aa:tw:vieta-general','aa:tw:orbita-stabilizator'}
-        self.assertEqual(set(re.findall(r'\\ref\{([^}]*)\}',SRC))-defined,external)
+        external={'aa:tw:fundamental-symmetric','aa:tw:vieta-general','aa:tw:orbita-stabilizator','aa:def:polynomial-discriminant-galois','aa:tw:rational-root','aa:tw:trace-nondegenerate','ma1:thm:intermediate-value'}
+        self.assertEqual(set(reference_labels(SRC))-defined,external)
     def test_latex_environment_balance(self):
         for env in ['twierdzenie','proof','definicja','przyklad','uwaga']:
             self.assertEqual(SRC.count(r'\begin{'+env+'}'),SRC.count(r'\end{'+env+'}'))

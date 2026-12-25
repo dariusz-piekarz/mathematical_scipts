@@ -89,14 +89,15 @@ jobs:
           root = Path.cwd()
           manifest = json.loads((root / "catalog/books.json").read_text(encoding="utf-8"))
           chapters = []
-          for ident, count in (("linear_algebra", 28), ("control_theory", 7)):
+          for ident, first, count, proofs in (("linear_algebra", 1, 28, 359), ("control_theory", 0, 28, 243)):
               item = next(x for x in manifest["books"] if x["id"] == ident and x["language"] == "pl")
               book = root / item["entrypoint"]
               book_text = book.read_text(encoding="utf-8")
-              assert len(item["chapters"]) == count
-              assert [Path(p).name[:2] for p in item["chapters"]] == [f"{i:02}" for i in range(1, count+1)]
+              assert len(item["chapters"]) == count, (ident, len(item["chapters"]), count)
+              assert [Path(p).name[:2] for p in item["chapters"]] == [f"{i:02}" for i in range(first, first+count)]
               assert set(item["chapters"]) == {p.relative_to(root).as_posix() for p in (root / "chapters/pl" / ident).glob("*.tex")}
               assert re.findall(r"\\input\{\.\./\.\./(chapters/pl/[^}]+)\}", book_text) == item["chapters"]
+              assert sum((root / p).read_text(encoding="utf-8").count(r"\begin{proof}") for p in item["chapters"]) == proofs, (ident, proofs)
               chapters.extend(item["chapters"])
           labels, refs = [], []
           proof_count = 0
@@ -113,7 +114,7 @@ jobs:
                       continue
                   assert not re.search(r"\bunia\b|\bunii\b|\bunię\b|\bunią\b", line, flags=re.I), (path, lineno, "Use suma zbiorow")
                   assert not re.search(r"\brelacj\w*\s+liniow\w*|\bliniow\w*\s+relacj\w*", line, flags=re.I), (path, lineno, "Use warunek niezaleznosci liniowej")
-          assert proof_count == 430, f"Expected 430 registered mathematical proofs; found {proof_count}"
+          assert proof_count == 602, f"Expected 602 registered mathematical proofs; found {proof_count}"
           assert len(labels) == len(set(labels)), "Duplicated labels across LA chapters"
           assert set(refs).issubset(set(labels)), f"Unresolved LA refs: {set(refs)-set(labels)}"
           print(f"Linear algebra chapters, order, terminology and references OK ({len(labels)} labels)")

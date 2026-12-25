@@ -1,4 +1,5 @@
 """AA-X16: exact S3 group algebra, Maschke and character projector checks."""
+from tools.tests.test_abstract_algebra_migration_refs import reference_labels
 from fractions import Fraction as Q
 from itertools import permutations
 from pathlib import Path
@@ -145,10 +146,10 @@ class GroupAlgebraRepresentationInterface(unittest.TestCase):
         ]
         sources=[(ROOT/"chapters/pl"/f).read_text(encoding="utf-8") for f in files]
         labels=[z for a in sources for z in re.findall(r"\\label\{([^{}]+)\}",a)]
-        refs=[z for a in sources for z in re.findall(r"\\(?:ref|eqref|pageref|autoref)\{([^{}]+)\}",a)]
-        self.assertEqual(len(labels),65)
+        refs=[z for a in sources for z in reference_labels(a)]
+        self.assertEqual(len(labels),69)
         self.assertEqual(len(labels),len(set(labels)))
-        self.assertTrue(set(refs)<=set(labels),set(refs)-set(labels))
+        self.assertEqual(set(refs)-set(labels), {"def:lin12-ortonormalna", "def:lin12-hermitowska", "def:lin16-invariant", "prz:lin16-no-invariant-complement"})
         for label in ("aa:def:nc-group-ring","aa:tw:nc-group-ring-universal",
                       "aa:prop:rep-modules","aa:tw:maschke",
                       "aa:tw:regular-character","aa:prop:isotypic-projector"):

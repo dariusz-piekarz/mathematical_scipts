@@ -1,4 +1,5 @@
 """AA-23 audit II: independent algebraic and finite-characteristic checks."""
+from tools.tests.test_abstract_algebra_migration_refs import reference_labels
 import itertools
 import re
 import unittest
@@ -47,7 +48,7 @@ class StructuralTests(unittest.TestCase):
         self.assertIn('składnik pochodzący od $c_{i-1}$',TEX)
         self.assertIn(r'\det(TI-C)=T^d+c_{d-1}T^{d-1}+\cdots+c_0',TEX)
     def test_08_refs(self):
-        refs=re.findall(r'\\(?:ref|eqref)\{([^}]+)\}',TEX)
+        refs=reference_labels(TEX)
         self.assertEqual(len(refs),16)
     def test_09_proof_count(self):
         self.assertEqual(TEX.count(r'\begin{proof}'),11)

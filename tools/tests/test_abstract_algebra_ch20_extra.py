@@ -1,4 +1,5 @@
 """AA-20: independent finite-extension and edge-case tests (standard library)."""
+from tools.tests.test_abstract_algebra_migration_refs import reference_labels
 import itertools
 import math
 import re
@@ -37,7 +38,7 @@ class AdditionalTests(unittest.TestCase):
         ls=re.findall(r'\\label\{([^}]+)\}',TEXT)
         self.assertEqual((len(ls),len(set(ls))),(25,25))
     def test_02_source_refs(self):
-        self.assertEqual(len(re.findall(r'\\(?:ref|eqref)\{([^}]+)\}',TEXT)),11)
+        self.assertEqual(len(reference_labels(TEXT)),12)
     def test_03_proofs(self):
         self.assertEqual((TEXT.count(r'\begin{proof}'),TEXT.count(r'\end{proof}')),(12,12))
     def test_04_examples(self):
@@ -83,5 +84,5 @@ class AdditionalTests(unittest.TestCase):
         self.assertEqual(mul(a,a,2,mod),(1,1))
         self.assertEqual(power(a,3,2,mod),(1,0))
     def test_22_references_prior_chapters(self):
-        self.assertIn(r'\ref{aa:tw:eisenstein}',TEXT)
-        self.assertIn(r'\ref{aa:wn:abelian-fg-structure}',TEXT)
+        self.assertIn("aa:tw:eisenstein", reference_labels(TEXT))
+        self.assertIn("aa:wn:abelian-fg-structure", reference_labels(TEXT))

@@ -1,6 +1,7 @@
 """Independent mathematical and structural regression tests for AA-28.
 Run from repository root: python -m unittest tools.tests.test_abstract_algebra_ch28_independent -v
 """
+from tools.tests.test_abstract_algebra_migration_refs import reference_labels
 import math
 import re
 import unittest
@@ -120,7 +121,7 @@ class AA28Independent(unittest.TestCase):
 
     def test_20_source_internal_and_external_refs(self):
         labels = set(re.findall(r'\\label\{([^}]+)\}', SOURCE))
-        refs = set(re.findall(r'\\ref\{([^}]+)\}', SOURCE))
+        refs = set(reference_labels(SOURCE))
         self.assertEqual(refs-labels, {'aa:ch:fields-fractions','aa:ch:kummer'})
 
     def test_21_source_has_all_proofs(self):
