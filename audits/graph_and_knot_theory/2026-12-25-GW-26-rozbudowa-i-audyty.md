@@ -25,3 +25,9 @@ Sprawdzono osobno przypadki p=2,3,4 (wyznaczniki, znaki form i parametr soczewki
 Wszystkie 4 przykłady przeliczone: p=2,3,4 soczewki; p=2,3 Δe i Δσ; model CP²#7; nowy przykład symplektycznego p=2. Trzy ilustracje zachowane, geometria grafów i kierunek sklejenia zgodne. Źródła pierwotne: Fintushel–Stern https://arxiv.org/abs/alg-geom/9505018 (Lem.2.1, Cor.2.2), Casson–Harer Pacific J.Math.96 (1981)23–36, Yasui AGT8 (2008) fig.1, Park https://arxiv.org/abs/math/0311395 (Thm.1.1), Symington https://arxiv.org/abs/math/9802079 (Thm.1.3, Remark1.2) oraz https://arxiv.org/abs/math/0108075 (Thm.1.3, §4). Reader 63 dokumenty, 1597 etykiet, 1359/1359 odsyłaczy, zero parse/missing/duplicate/ambiguous; context 0, strict63/63 exit0. 
 ## Kontrola końcowa
 Blob 68d8a538f291f342a7cb4f571d43c0b2bbe44703. 1761 grup dokładnych PASS. Pełny lokalny PDF 744 strony, 4940477 B, końcowy gw26b bez błędów/ostrzeżeń; wizualnie fizyczne 657–672, cały rozdział 658–668 i sąsiedztwo. Wszystkie trzy rysunki bez kolizji.
+
+## Odbiór formalny
+- Dokładny commit źródłowy 6befc3f5ab38e5d574e353ebf31808ab294389db, blob 68d8a538f291f342a7cb4f571d43c0b2bbe44703.
+- GW26 51701367963 job159823311556 PASS (1761 modeli, strict); canonical51701367838 job159823311178, notation51701367828, Polish51701367843, scope51701367832, routery51701368530/51701368360 PASS. Pełny router PDF pominięty zgodnie z zakresem; pełny lokalny skład i Reader wykonane.
+- Pełny lokalny PDF 744 strony 4940477 B, gw26b bez ostrzeżeń; wizualnie 657–672.
+- Canonical PASS 51701367838; Reader 63 dokumenty, 1359/1359 odsyłaczy, 1597 etykiet, context 0, strict63/63 exit0.
