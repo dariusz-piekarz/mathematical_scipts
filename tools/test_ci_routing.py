@@ -433,9 +433,9 @@ class RoutingTests(unittest.TestCase):
                 self.assertIn("test_rrz_interactive_figures_browser.py", source)
                 self.assertNotIn(f"./.github/workflows/{workflow}", router)
                 continue
-            if group in {"gwy", "awy"}:
-                # The two convex books have dedicated source/manifest workflows.
-                book = "convex_geometry" if group == "gwy" else "convex_analysis"
+            if group in {"gwy", "awy", "prmo"}:
+                # The three books have dedicated source/manifest workflows.
+                book = {"gwy": "convex_geometry", "awy": "convex_analysis", "prmo": "mathematical_programming"}[group]
                 workflow = book.replace("_", "-") + "-validation.yml"
                 code = group.upper()
                 self.assertEqual(ids, (book,))

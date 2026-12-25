@@ -28,6 +28,7 @@ GROUPS = {
     # GWY has its dedicated source/manifest push/PR workflow.
     "gwy": ("convex_geometry",),
     "awy": ("convex_analysis",),
+    "prmo": ("mathematical_programming",),
     "grtop": ("topological_groups",),
     "da": ("differential_algebra",),
     "am1": ("mathematical_analysis_i",),

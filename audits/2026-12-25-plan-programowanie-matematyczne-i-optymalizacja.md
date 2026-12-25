@@ -39,14 +39,14 @@ Plan zatwierdzony przez Dariusza 2026-12-25, identyfikator PRMO (wolny w obecnyc
 22. **Metody z ograniczeniami wypukłymi.** Gradient rzutowany, warunkowy gradient Franka–Wolfe'a, luka Franka–Wolfe'a, kroki i oszacowania zbieżności; przykłady simplex/zbiór budżetowy, rzadkie rozwiązania.
 23. **Metody współrzędnych i blokowe.** Dokładna i niedokładna minimalizacja współrzędnych, bloki, wybór cykliczny/losowy, oszacowania zbieżności przy odpowiednich założeniach, związek z separowalnością.
 24. **Metody subgradientowe, płaszczyzn odcinających i wiązkowe.** Wybór długości kroku, najlepsza wartość funkcji, warunki zbieżności, modele dolne, stabilizacja modeli, różnice w stosunku do metod gładkich.
-25. **Metody proksymalne i proksymalno-gradientowe.** Algorytm punktu proksymalnego, forward-backward/ISTA, przyspieszenie FISTA i tempo dla funkcji złożonych, przykłady LASSO i regularizacji niesmooth; definicje i własności proksymalne tylko przez AWY-23/24.
+25. **Metody proksymalne i proksymalno-gradientowe.** Algorytm punktu proksymalnego, forward-backward/ISTA, przyspieszenie FISTA i tempo dla funkcji złożonych, przykłady LASSO i regularizacji niegładkiej; definicje i własności proksymalne tylko przez AWY-23/24.
 26. **Rozszczepienia operatorów i ADMM.** Douglas–Rachford, Peaceman–Rachford z ograniczeniami, naprzemienna metoda mnożników, prymalno-dualne residua, dowód zbieżności w podstawowym dwublokowym modelu, nieuprawnione rozszerzenia wieloblokowe.
 27. **Algorytmy prymalno-dualne i siodłowe.** Primal-dual hybrid gradient, warunki kroku, ergodyczne luki, ekstragradient i Mirror-Prox jako algorytmy nierówności wariacyjnych; AWY-19/21/22/25/28 dostarczają teorii operatorów, minimaksu i Bregmana.
 
 ## E. Programowanie nieliniowe i optymalizacja niewypukła
 
 28. **Nieliniowe programowanie z ograniczeniami: teoria lokalna.** Warunki Fritza Johna i KKT, LICQ/MFCQ, stożki krytyczne, drugiego rzędu warunki konieczne i dostateczne, przypadki degeneracji. AWY-18 pozostaje właścicielem dualności i kwalifikacji wypukłej.
-29. **Metody kar i rozszerzonego lagranżjanu.** Kary kwadratowe, dokładne kary niessmooth, dobór parametrów, metoda mnożników, zbieżność przy jawnych hipotezach; odróżnienie kar od barier.
+29. **Metody kar i rozszerzonego lagranżjanu.** Kary kwadratowe, dokładne kary niegładkie, dobór parametrów, metoda mnożników, zbieżność przy jawnych hipotezach; odróżnienie kar od barier.
 30. **Sekwencyjne programowanie kwadratowe (SQP).** Linearyzacja ograniczeń i model hesjanu lagranżjanu, układ KKT, akceptacja kroku, metody filtrów i funkcji zasługi, lokalne tempo zbieżności.
 31. **Nieliniowe metody punktu wewnętrznego.** Bariera z ograniczeniami, prymalno-dualne układy Newtona, globalizacja, niewypukłość macierzy KKT, warunki konwergencji; różnica względem wypukłych stożków.
 32. **Optymalizacja niewypukła bez ograniczeń i ze szczególną strukturą.** Punkty stacjonarne, ścisłe siodła, metoda gradientowa i regularizacja kubiczna, różnica funkcji wypukłych (DC), sekwencyjne przybliżenia wypukłe; ograniczenia gwarancji globalnych.
@@ -76,6 +76,7 @@ Plan zatwierdzony przez Dariusza 2026-12-25, identyfikator PRMO (wolny w obecnyc
 - LA-09, 13–18: formy kwadratowe, rzuty, rozkłady, dodatnia określoność, uwarunkowanie. PRMO: wykorzystanie przy rozwiązywaniu układów i problemów optymalizacyjnych.
 - GW-05, 37–40, 46–49: skojarzenia, ścieżki, przepływy, matroidy, złożoność i aproksymacja. PRMO: modele LP/MILP, unimodularność, dekompozycja; nie kopiować Dijkstry, A*, Kruskala, przepływów.
 - TS-06/07, 15, 19/20, 24/25, 27: LQ i Riccati, programowanie dynamiczne sterowania, MPC, odporność i LMI. PRMO: ogólne algorytmy QP/SDP i modele; TS pozostaje właścicielem dynamiki, regulatorów, HJB i sterowania optymalnego.
+- FA (analiza funkcjonalna, wyświetlane przez użytkownika AF), w szczególności FA-13 i FA-26: przestrzenie Hilberta, rzuty oraz zwartość słaba. Korzystać bez powielania teorii. ALG i AP: podstawy algebraiczne dla relaksacji wielomianowych i momentowych.
 - FSG-04: funkcjonały wypukłe i rachunek wariacyjny. PRMO nie rozbudowuje odrębnych teorii optymalnego sterowania, rachunku wariacyjnego i optymalizacji na rozmaitościach (ta ostatnia może być późniejszym osobnym rozszerzeniem geometrii różniczkowej).
 - RP4-13/14: regresja i modele liniowe/uogólnione. PRMO: numeryczne rozwiązanie zadań, bez przepisywania teorii estymacji.
 

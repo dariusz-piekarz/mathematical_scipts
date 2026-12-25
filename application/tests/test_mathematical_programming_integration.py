@@ -1,0 +1,52 @@
+"""Identity, template, exact cross-volume reference targets and active PRMO contract."""
+import json,re,sys,unittest
+from pathlib import Path
+ROOT=Path(__file__).resolve().parents[2]
+sys.path.insert(0,str(ROOT/"application"))
+from backend.latex_parser import parse_document
+from backend.generator import MODULE_ID, PROJECT_TEMPLATE_KEYS
+
+class ProgrammingIntegration(unittest.TestCase):
+    def test_book_order_and_template(self):
+        manifest=json.loads((ROOT/"catalog/books.json").read_text(encoding="utf-8"))
+        book=next(b for b in manifest["books"] if b["id"]=="mathematical_programming" and b["language"]=="pl")
+        text=(ROOT/book["entrypoint"]).read_text(encoding="utf-8")
+        self.assertEqual(re.findall(r"\\input\{\.\./\.\./(chapters/pl/[^{}]+)\}",text),book["chapters"])
+        self.assertEqual([(ROOT/p).name[:2] for p in book["chapters"]],
+                         [f"{i:02}" for i in range(1,len(book["chapters"])+1)])
+        self.assertEqual(sorted(book["chapters"]),sorted(p.relative_to(ROOT).as_posix() for p in (ROOT/"chapters/pl/mathematical_programming").glob("*.tex")))
+        self.assertEqual((ROOT/"application/config/preambles/PRMO.tex").read_text(encoding="utf-8").strip(),
+                         text.split(r"\begin{document}",1)[0].strip())
+        self.assertEqual(PROJECT_TEMPLATE_KEYS["PRMO"],"PRMO")
+    def test_models_identity_and_refs(self):
+        p=next((ROOT/"chapters/pl/mathematical_programming").glob("01-*.tex"))
+        doc=parse_document(p.read_text(encoding="utf-8"),p.relative_to(ROOT).as_posix())
+        self.assertEqual(doc.id,"PRMO-01")
+        self.assertEqual(doc.domain,"programowanie matematyczne i optymalizacja")
+        self.assertIsNotNone(MODULE_ID.fullmatch(doc.id))
+        self.assertFalse(doc.warnings,doc.warnings)
+        labels={label.name for label in doc.labels}
+        self.assertEqual(len(labels),len(doc.labels))
+        for name in ("prmo:def:mathematical-program","prmo:def:optimal-value-status","prmo:thm:reformulation-preserves","prmo:prop:relaxation-bound","prmo:ex:resource-allocation"):
+            self.assertIn(name,labels)
+        root=ROOT/"chapters/pl"
+        awy=root/"convex_analysis";gwy=root/"convex_geometry";la=root/"linear_algebra";fa=root/"functional_analysis";ts=root/"control_theory"
+        expected={"FA-13::thm:projection-convex13":next(fa.glob("13-*.tex")),
+                  "AWY-01::awy:cor:convex-extension-constraint":next(awy.glob("01-*.tex")),
+                  "AWY-15::awy:thm:coercive-minimum":next(awy.glob("15-*.tex")),
+                  "GWY-10::gwy:def:polyhedron-polytope":next(gwy.glob("10-*.tex")),
+                  "LA-16::def:lin-positive-block-order":next(la.glob("16-*.tex")),
+                  "LA-16::thm:lin-positive-block-definite":next(la.glob("16-*.tex")),
+                  "AWY-27::awy:thm:trace-functional-convex":next(awy.glob("27-*.tex")),
+                  "TS-25::def:ts25-lmi":next(ts.glob("25-*.tex")),
+                  "AWY-02::awy:thm:epigraph-convex":next(awy.glob("02-*.tex"))}
+        self.assertEqual({r.target for r in doc.references if r.command=="atlasref"},set(expected))
+        for target,path in expected.items():
+            owner=parse_document(path.read_text(encoding="utf-8"),path.relative_to(ROOT).as_posix())
+            module,label=target.split("::")
+            self.assertEqual(owner.id,module)
+            self.assertEqual(sum(l.name==label for l in owner.labels),1)
+        self.assertTrue(all(r.target in labels or r.target in expected for r in doc.references))
+
+if __name__=="__main__":
+    unittest.main()
