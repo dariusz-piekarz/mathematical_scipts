@@ -883,9 +883,15 @@ with sync_playwright() as pw:
         frame.locator('#plot .gtitle').filter(has_text=f'λ₁ = {1.5+math.hypot(.5,t):.3f}').wait_for(timeout=15000)
         wait_for_plot(host)
         error=plot.evaluate("""(el,p)=>{
-            const [t,x,y]=p,d=el.data, v=[d[3].x[1],d[3].y[1]],w=[d[4].x[1],d[4].y[1]],e=[d[1].x[1]/4,d[1].y[1]/4],f=[d[2].x[1]/4,d[2].y[1]/4];
+            const [t,x,y]=p,d=el.data;
+            const trace=name=>{const tr=d.find(tr=>tr.name===name);if(!tr)throw new Error('Missing eigenvector trace: '+name);return tr;};
+            const end=tr=>[tr.x[1],tr.y[1]];
+            const v=end(trace('v')),w=end(trace('Av')),e=end(trace('Kierunek własny 1')).map(z=>z/4),f=end(trace('Kierunek własny 2')).map(z=>z/4);
+            const circle=trace('Okrąg jednostkowy'),image=trace('Obraz okręgu przez A');
+            if(circle.x.length!==image.x.length||circle.y.length!==image.y.length||circle.x.length<3)throw new Error('Missing sampled image of unit circle');
+            const imageError=Math.max(...circle.x.map((cx,i)=>Math.hypot(image.x[i]-2*cx-t*circle.y[i],image.y[i]-t*cx-circle.y[i])));
             const residual=(v,l)=>Math.hypot(2*v[0]+t*v[1]-l*v[0],t*v[0]+v[1]-l*v[1]);
-            return Math.max(Math.hypot(v[0]-x,v[1]-y),Math.hypot(w[0]-2*x-t*y,w[1]-t*x-y),Math.abs(e[0]*f[0]+e[1]*f[1]),residual(e,1.5+Math.hypot(.5,t)),residual(f,1.5-Math.hypot(.5,t)));
+            return Math.max(Math.hypot(v[0]-x,v[1]-y),Math.hypot(w[0]-2*x-t*y,w[1]-t*x-y),Math.abs(e[0]*f[0]+e[1]*f[1]),Math.abs(Math.hypot(...e)-1),Math.abs(Math.hypot(...f)-1),residual(e,1.5+Math.hypot(.5,t)),residual(f,1.5-Math.hypot(.5,t)),imageError);
         }""",[t,math.cos(a),math.sin(a)])
         assert error<1e-10,(t,angle,error)
     host.locator('.atlas-plot-toggle').click()

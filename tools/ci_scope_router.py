@@ -493,6 +493,10 @@ def route(before,after,changed,*,rtpc_validation_unchanged=False,alias_delta=Non
             # GW44's exact standalone model/browser inputs. No TeX dependency.
             reference_test_books.add('graph_and_knot_theory')
             reasons[p]='registered_gw44_reader_and_model_input'
+        elif p=='application/tests/browser_reader_preview.py':
+            # This shared browser regression validates Reader behavior, not TeX inputs.
+            full=True
+            reasons[p]='shared_reader_browser_regression'
         elif p=='application/frontend/preview.js':
             # Shared Reader display/illustration anchors: reference checks,
             # never infer a shared TeX dependency from this JavaScript file.

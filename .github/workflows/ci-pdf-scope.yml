@@ -16,6 +16,9 @@ permissions:
   contents: read
 jobs:
   scope:
+    # AM I/II already skip validation for this long-lived draft PR. Scoped
+    # push checks still run; review-ready PRs and all other callers are unchanged.
+    if: ${{ !((inputs.workflow == 'mathematical_analysis_i' || inputs.workflow == 'mathematical_analysis_ii') && github.event_name == 'pull_request' && github.event.pull_request.draft && github.event.pull_request.head.repo.full_name == github.repository && github.head_ref == 'biblioteka-matematyczna-iteracja-6') }}
     runs-on: ubuntu-latest
     outputs:
       required: ${{ steps.route.outputs.required }}

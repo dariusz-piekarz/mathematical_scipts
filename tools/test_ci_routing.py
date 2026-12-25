@@ -61,6 +61,20 @@ class RoutingTests(unittest.TestCase):
     def routes(self, path):
         return {name for name, patterns in self.paths.items() if any(matches(p, path) for p in patterns)}
 
+    def test_analysis_long_lived_draft_skips_scope_and_validation_together(self):
+        shared = (WORKFLOWS / "ci-pdf-scope.yml").read_text(encoding="utf-8")
+        scope = shared.split("  scope:\n", 1)[1]
+        scope_guard = re.search(r"^    if: (.+)$", scope, re.M).group(1)
+        prefix = "(inputs.workflow == 'mathematical_analysis_i' || inputs.workflow == 'mathematical_analysis_ii') && "
+        self.assertIn(prefix, scope_guard)
+        for name in ("mathematical_analysis_i", "mathematical_analysis_ii"):
+            with self.subTest(workflow=name):
+                source = self.sources[name]
+                validate = source.split("  validate:\n", 1)[1]
+                validate_guard = re.search(r"^    if: (.+)$", validate, re.M).group(1)
+                self.assertEqual(scope_guard.replace(prefix, "", 1), validate_guard)
+                self.assertIn("ready_for_review", source)
+
     def test_explicit_at_staging_ref_contract(self):
         name = "algebraic-topology-global-audit"
         source = self.sources[name]
