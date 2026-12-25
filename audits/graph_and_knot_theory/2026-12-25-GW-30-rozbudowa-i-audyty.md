@@ -31,3 +31,6 @@ Reader 65 dokumentów, 1640 etykiet, 1412/1412 odsyłaczy, zero parse/ambiguous/
 
 ## Kontrola końcowa
 Blob `cf99ede6069f6c6278a2dbe05e86bcbbd0b77fdc`. Reader 65 dokumentów, 1640 etykiet, 1412/1412 odsyłaczy, context 0; strict 65/65 exit 0. Pełny skład gw30b: 769 stron, 5082096 B, bez ostrzeżeń i błędów. Oględziny stron fizycznych 719–734 (cały rozdział 720–731): oba rysunki czytelne i osadzone przy właściwych fragmentach, bez kolizji.
+
+## Formalny odbiór (2026-12-25)
+Źródło `21c107482f9c3614aaef57c9b2cbfb466912e50d`: dedykowany GW30 51707985353, canonical 51707985334, router3 51707985606, router2 51707985744, scope 51707985291, polszczyzna 51707985253, mapa 51707985235, notation 51707985233 PASS. Canonical potwierdzony na poziomie zadania. Niezależne przebiegi AM I/II 51707991514 i 51707991524 zakończyły niepowodzeniem etap scope (walidacja PDF pominięta); nie zmieniano źródeł AM I/II ani ich konfiguracji. Nie jest to globalny odbiór całej biblioteki. Pełny lokalny skład GW oraz Reader i dedykowane CI wykonano.
