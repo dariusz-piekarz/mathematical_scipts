@@ -214,5 +214,19 @@ class ConvexGeometryIntegration(unittest.TestCase):
             self.assertIn(name,labels)
         self.assertTrue(all(r.target in labels for r in doc.references))
 
+    def test_polyhedra_reader_identity_and_refs(self):
+        paths=sorted((ROOT/"chapters/pl/convex_geometry").glob("*.tex"))[:10]
+        docs=[parse_document(p.read_text(encoding="utf-8"),p.relative_to(ROOT).as_posix()) for p in paths]
+        self.assertEqual(len(docs),10)
+        doc=docs[9]
+        self.assertEqual(doc.id,"GWY-10")
+        self.assertEqual(doc.domain,"geometria wypukła")
+        self.assertFalse(doc.warnings)
+        labels=[label.name for d in docs for label in d.labels]
+        self.assertEqual(len(labels),len(set(labels)))
+        for name in ("gwy:thm:minkowski-weyl","gwy:thm:polyhedral-cone","gwy:thm:vertex-active-rank","gwy:thm:pointed-polyhedron-vertices"):
+            self.assertIn(name,labels)
+        self.assertTrue(all(r.target in labels for r in doc.references))
+
 if __name__=="__main__":
     unittest.main()
