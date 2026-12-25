@@ -30,3 +30,9 @@
 
 ## Kontrola końcowa
 Context 0, Reader 62 dokumenty, 1575 etykiet, 1339/1339 rozpoznanych odsyłaczy, bez duplikatów/braków/niejednoznaczności/ostrzeżeń parsera. Strict62/62 code0; 2082 exact groups PASS. Pełny lokalny PDF 729 stron, 4850111 B, końcowe gw24b/gw24c bez ostrzeżeń i błędów; wszystkie fizyczne strony 621–635 i sąsiedztwo 620/636 obejrzane, rysunki i tabele bez kolizji.
+
+## Odbiór formalny
+- Dokładny commit źródłowy 970625d7090f4279aceb1d8f1edeb7555afb4aa1, blob 18fc3f3d3f9f59b733119209f6a6fbe09d443cce.
+- GW24 51698025462 job159812401488 PASS (2082 modeli, strict); canonical51698025454 job159812401674, notation51698025424, Polish51698025464, scope51698025465, routery51698025579/51698025674 PASS. Pełny router PDF pominięty zgodnie z zakresem; pełny lokalny skład i Reader wykonane.
+- Pełny lokalny PDF 729 stron 4850111 B, gw24b/gw24c bez ostrzeżeń; wizualnie 620–636.
+- Canonical PASS 51698025454; Reader 62 dokumenty, 1339/1339 refs, 1575 etykiet, context 0, strict62/62 code0.
