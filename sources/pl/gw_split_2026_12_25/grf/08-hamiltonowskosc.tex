@@ -1,0 +1,352 @@
+\chapter{Hamiltonowskość}
+\label{ch:grf-hamilton}
+Podstawowy problem tego rozdziału polega na odwiedzeniu
+wszystkich wierzchołków dokładnie raz. Po zestawieniu
+warunków koniecznych i wystarczających zbadamy, jak
+dodawanie pewnych krawędzi zmienia strukturę grafu,
+nie zmieniając odpowiedzi na pytanie o hamiltonowskość.
+
+\section{Ścieżki i cykle Hamiltona}
+\label{sec:tg-hamilton}
+
+\begin{definicja}[Hamiltonowskość]
+Niech $G$ będzie skończonym grafem prostym.
+\emph{Ścieżką Hamiltona} nazywamy ścieżkę zawierającą
+wszystkie wierzchołki $G$. \emph{Cyklem Hamiltona}
+nazywamy cykl zawierający wszystkie wierzchołki $G$.
+Graf z cyklem Hamiltona nazywamy \emph{hamiltonowskim}.
+Zgodnie z przyjętą definicją cyklu prostego taki graf
+ma co najmniej trzy wierzchołki. Graf $K_1$ ma ścieżkę
+Hamiltona długości zero, lecz graf zerowy nie ma
+żadnej ścieżki.
+\end{definicja}
+
+Obecność cyklu Eulera i Hamiltona to dwa różne warunki.
+Tutaj rozpatrujemy grafy nieskierowane; osobne
+twierdzenia dla turniejów wykazano w rozdziale
+\ref{ch:gw-directed-structures}.
+Cykl Eulera przechodzi przez wszystkie krawędzie,
+a cykl Hamiltona przez wszystkie wierzchołki.
+Cykl $C_n$ dla $n\geq3$ spełnia oba warunki. Dwa trójkąty o jednym
+wspólnym wierzchołku mają cykl Eulera, ale nie mają
+cyklu Hamiltona: usunięcie wspólnego wierzchołka
+rozspaja graf, podczas gdy usunięcie dowolnego
+wierzchołka z cyklu Hamiltona pozostawia ścieżkę
+zawierającą wszystkie pozostałe wierzchołki.
+
+\begin{center}
+\begin{tikzpicture}[scale=.95,line cap=round]
+ \foreach \x/\y/\n in {-2/0/a,-1/1.25/b,0/0/c,1/1.25/d,2/0/e}
+   \node[tgBlueVertex] (\n) at (\x,\y) {$\n$};
+ \draw[tgTree] (a)--(b)--(c)--(a);
+ \draw[tgAccent] (c)--(d)--(e)--(c);
+ \node[font=\footnotesize,text=tgNavy] at (0,-.65)
+   {Euler: tak. Hamilton: nie (punkt artykulacji $c$).};
+\end{tikzpicture}
+\end{center}
+
+\begin{stwierdzenie}[Konieczny warunek hamiltonowskości]
+\label{prop:tg-hamilton-components}
+Niech $G=(V,E)$ będzie skończonym grafem prostym
+z cyklem Hamiltona. Dla każdego niepustego
+$S\subseteq V$ zachodzi $c(G-S)\le |S|$, gdzie
+$c(H)$ oznacza liczbę składowych spójnych grafu $H$
+(i $c(H)=0$, gdy $H$ jest grafem zerowym).
+\end{stwierdzenie}
+
+\begin{proof}
+Niech $C$ będzie cyklem Hamiltona w $G$.
+Jeśli $S=V$, to $G-S$ jest grafem zerowym
+i nierówność jest oczywista. Niech więc
+$\varnothing\ne S\subsetneq V$.
+Ustalmy kierunek obiegu $C$ i rozpocznijmy go
+w dowolnym wierzchołku z $S$. Po usunięciu $S$
+pozostają niepuste bloki kolejnych wierzchołków
+cyklu spoza $S$. Każdy taki blok jest ścieżką
+(być może długości zero) i bezpośrednio poprzedza
+go w obiegu wierzchołek z $S$. Dwa różne bloki
+nie mogą mieć tego samego poprzednika, ponieważ
+każdy wierzchołek cyklu ma dokładnie jednego
+następnika w ustalonym kierunku. W grafie $C-S$
+kolejne wierzchołki każdego bloku są połączone
+krawędziami cyklu, a różne bloki nie są połączone
+żadną jego krawędzią. Składowe $C-S$ są właśnie
+tymi blokami, więc
+$c(C-S)\le |S|$.
+
+Graf $C-S$ jest podgrafem rozpinającym $G-S$:
+oba mają ten sam zbiór wierzchołków $V\setminus S$,
+a każda krawędź pierwszego należy do drugiego.
+Każda składowa $C-S$ zawiera się zatem w pewnej
+składowej $G-S$, a każda składowa $G-S$ zawiera
+co najmniej jedną składową $C-S$.
+Stąd $c(G-S)\le c(C-S)\le |S|$.
+\end{proof}
+
+\begin{przyklad}[Brak punktów artykulacji nie wystarcza]
+Rozważmy graf pełny dwudzielny $G=K_{2,3}$,
+o częściach $A=\{a_1,a_2\}$ i $B=\{b_1,b_2,b_3\}$.
+Usunięcie dowolnego wierzchołka daje $K_{1,3}$
+lub $K_{2,2}$, a oba te grafy są spójne.
+Istotnie, w każdym z nich wierzchołki z różnych
+części są sąsiadami, a dwa wierzchołki z tej samej
+części łączy ścieżka długości dwa przez dowolny
+wierzchołek drugiej części. Graf $G$ nie ma więc
+punktów artykulacji.
+Jednak dla $S=A$ graf $G-S$ składa się z trzech
+izolowanych wierzchołków, czyli
+$c(G-S)=3>2=|S|$.
+Na mocy stwierdzenia~\ref{prop:tg-hamilton-components}
+graf $G$ nie ma cyklu Hamiltona.
+\end{przyklad}
+
+\begin{twierdzenie}[Twierdzenie Diraca o cyklu Hamiltona]
+\label{thm:tg-dirac}
+Niech $G$ będzie skończonym grafem prostym o
+$n\ge3$ wierzchołkach i minimalnym stopniu
+$\delta(G)\ge n/2$. Wtedy $G$ ma cykl Hamiltona.
+\end{twierdzenie}
+
+\begin{proof}
+Najpierw zauważmy, że $G$ jest spójny.
+Gdyby miał co najmniej dwie składowe, w każdej
+z nich liczba wierzchołków byłaby co najmniej
+$\delta(G)+1\ge n/2+1$. Suma liczebności dwóch
+składowych przekroczyłaby $n$, sprzeczność.
+
+Wybierzmy ścieżkę o największej liczbie wierzchołków:
+$P=v_1,v_2,\ldots,v_k$. Ponieważ każdy wierzchołek
+ma co najmniej dwa różne sąsiady ($n\ge3$),
+istnieje ścieżka o trzech wierzchołkach, więc $k\ge3$. Wszystkich sąsiadów obu
+końców $v_1,v_k$ musi zawierać $P$, bo w przeciwnym
+razie przedłużylibyśmy ścieżkę.
+Dla $i=1,\ldots,k-1$ rozważmy dwa warunki:
+$v_1v_{i+1}\in E$ oraz $v_iv_k\in E$.
+Pierwszy jest spełniony dla dokładnie $d(v_1)$ indeksów,
+a drugi dla dokładnie $d(v_k)$ indeksów.
+Ponieważ $d(v_1)+d(v_k)\ge n>k-1$, obydwa
+zbiory indeksów muszą mieć punkt wspólny.
+Wybierzmy takie $i$.
+
+Wtedy ciąg
+$v_1,v_2,\ldots,v_i,v_k,v_{k-1},\ldots,v_{i+1},v_1$
+stanowi cykl prosty: krawędzie wewnątrz fragmentów
+pochodzą z $P$, przejścia $v_i v_k$ i $v_{i+1}v_1$
+wynikają z wyboru $i$, a rozłączne listy
+$v_1,\ldots,v_i$ i $v_k,\ldots,v_{i+1}$ zawierają
+łącznie każdy wierzchołek $P$ dokładnie raz.
+Ponieważ $k\ge3$, jest to cykl w przyjętym sensie.
+
+Gdyby $k<n$, spójność $G$ zapewniałaby istnienie
+krawędzi między tym cyklem a pewnym wierzchołkiem
+$w\notin V(P)$ (bierzemy pierwszą krawędź ścieżki
+wychodzącej poza cykl). Niech $x$ będzie wierzchołkiem cyklu sąsiadującym z $w$.
+Usuwamy jedną z dwóch krawędzi cyklu incydentnych z $x$.
+Pozostaje ścieżka o $k$ wierzchołkach, której jednym
+końcem jest $x$. Przechodząc nią od drugiego końca do
+$x$, a następnie krawędzią $xw$, otrzymujemy ścieżkę
+o $k+1$ różnych wierzchołkach.
+Byłaby dłuższa od $P$, sprzeczność.
+Zatem $k=n$, a znaleziony cykl jest Hamiltona.
+\end{proof}
+
+\begin{twierdzenie}[Twierdzenie Ore'a o cyklu Hamiltona]
+\label{thm:tg-ore}
+Niech $G$ będzie skończonym grafem prostym o
+$n\ge3$ wierzchołkach. Jeżeli dla każdej pary
+różnych niesąsiadujących wierzchołków $u,v$
+zachodzi $d(u)+d(v)\ge n$, to $G$ jest hamiltonowski.
+\end{twierdzenie}
+
+\begin{proof}
+Wykażemy najpierw pomocniczą zasadę: jeśli $u,v$
+są niesąsiadujące i $d(u)+d(v)\ge n$, to
+dodanie krawędzi $uv$ nie zmienia odpowiedzi
+na pytanie o istnienie cyklu Hamiltona.
+Jeden kierunek jest oczywisty: cykl Hamiltona
+w $G$ pozostaje cyklem w $G+uv$.
+
+Załóżmy, że w $G+uv$ istnieje cykl Hamiltona
+używający nowej krawędzi $uv$ (inaczej już jest
+cyklem w $G$). Po usunięciu tej krawędzi otrzymujemy
+ścieżkę Hamiltona $P=x_1,x_2,\ldots,x_n$ w $G$
+z $x_1=u$ i $x_n=v$. Dla $i=1,\ldots,n-1$
+rozważmy warunki $ux_{i+1}\in E$ i $vx_i\in E$.
+Liczby indeksów spełniających te warunki to
+odpowiednio $d(u)$ i $d(v)$ (ponieważ $u,v$
+nie sąsiadują). Ponieważ ich suma wynosi co
+najmniej $n>n-1$, istnieje wspólny indeks $i$.
+Wtedy
+$u=x_1,x_2,\ldots,x_i,v=x_n,x_{n-1},\ldots,x_{i+1},u$
+jest cyklem Hamiltona w $G$: oba przejścia między
+fragmentami ścieżki wynikają z wyboru wspólnego indeksu,
+pozostałe krawędzie należą do $P$, a oba fragmenty
+zawierają łącznie wszystkie $n$ różnych wierzchołków.
+
+Dodawajmy teraz kolejno wszystkie brakujące
+krawędzie grafu $G$. Przy każdym kroku suma stopni
+końców dodawanej krawędzi jest co najmniej $n$,
+bo stopnie mogą tylko wzrastać. Z udowodnionej
+zasady dodawanie żadnej z krawędzi nie zmienia
+hamiltonowskości. Ostatecznie otrzymujemy $K_n$,
+który ma cykl Hamiltona. Zatem również $G$ go ma.
+\end{proof}
+
+\begin{przyklad}[Porównanie kryteriów Diraca i Ore'a]
+Graf $K_{3,3}$ ma $n=6$ i wszystkie stopnie równe trzy,
+więc spełnia warunek Diraca i jest hamiltonowski.
+Z kolei cykl $C_5$ ma stopnie równe dwa; nie spełnia
+warunku Diraca, a dla każdej pary niesąsiadujących
+wierzchołków suma stopni wynosi $4<5$, więc nie spełnia
+również warunku Ore'a. Sam jest jednak cyklem Hamiltona.
+Warunki Diraca i Ore'a są więc wystarczające, niekonieczne.
+
+Istnieją także grafy, dla których działa kryterium Ore'a,
+ale kryterium Diraca już nie. Rozważmy graf $K_5$
+po usunięciu dwóch krawędzi o wspólnym końcu $a$.
+Jego stopnie to $2,3,3,4,4$, zatem
+$\delta(G)=2<5/2$. Jedyne pary niesąsiadujące
+to końce dwóch usuniętych krawędzi; dla każdej
+suma stopni wynosi $2+3=5=n$.
+Z twierdzenia Ore'a wynika hamiltonowskość.
+\end{przyklad}
+
+\begin{center}
+\begin{tikzpicture}[scale=.92,line cap=round]
+  \foreach \ang/\name in {90/a,18/b,-54/c,-126/d,162/e}{
+    \node[tgBlueVertex] (\name) at (\ang:1.7) {$\name$};
+  }
+  \foreach \u/\v in {a/d,a/e,b/c,b/d,b/e,c/d,c/e,d/e}
+    \draw[tgEdge] (\u)--(\v);
+  \node[font=\footnotesize,text=tgNavy] at (0,-2.2)
+     {$K_5$ bez dwóch krawędzi przy $a$: wariant z warunkiem Ore'a.};
+\end{tikzpicture}
+\end{center}
+
+
+\section{Domknięcie Bondy'ego--Chvátala}
+\label{sec:grf-bondy-chvatal}
+
+Dowód twierdzenia Ore'a (twierdzenie~\ref{thm:tg-ore})
+dostarczył zasady dodawania pojedynczej krawędzi:
+jeśli $G$ ma $n\geq3$ wierzchołków, $u,v$ są różnymi
+niesąsiadującymi wierzchołkami i $d_G(u)+d_G(v)\geq n$,
+to $G$ jest hamiltonowski wtedy i tylko wtedy, gdy
+$G+uv$ jest hamiltonowski. Symbol $G+uv$ oznacza tu
+graf na tym samym zbiorze wierzchołków ze zbiorem
+krawędzi $E(G)\cup\{\{u,v\}\}$. Zastosujemy tę zasadę,
+nawet gdy nie wszystkie brakujące krawędzie spełniają
+warunek na sumę stopni od razu.
+
+\begin{definicja}[Procedura domykania grafu]
+\label{def:grf-hamilton-closure}
+Niech $G=(V,E)$ będzie skończonym grafem prostym
+o $n=|V|\geq3$ wierzchołkach. Rozpoczynamy od
+$G_0=G$. Jeśli w aktualnym grafie $G_i$ istnieją
+różne niesąsiadujące wierzchołki $u,v$ takie, że
+$d_{G_i}(u)+d_{G_i}(v)\geq n$, to definiujemy
+$G_{i+1}=G_i+uv$. Wybieramy dowolną taką parę.
+Kończymy, gdy dla każdej pozostałej pary różnych
+niesąsiadujących wierzchołków suma stopni jest mniejsza
+niż $n$. Graf, w którym nie można wykonać kolejnego
+kroku, nazywamy zamkniętym względem tej procedury.
+\end{definicja}
+
+\begin{twierdzenie}[Domknięcie Bondy'ego--Chvátala]
+\label{thm:grf-bondy-chvatal}
+Dla skończonego grafu prostego $G$ o $n\geq3$
+wierzchołkach procedura domykania kończy się
+po skończonej liczbie kroków i jej wynik jest
+niezależny od kolejności wybieranych par.
+Oznaczmy jednoznacznie określony wynik przez
+$\operatorname{cl}(G)$, nazywany
+\emph{domknięciem Bondy'ego--Chvátala} grafu $G$.
+Zachodzi
+\[
+ G\text{ jest hamiltonowski}
+ \quad\Longleftrightarrow\quad
+ \operatorname{cl}(G)\text{ jest hamiltonowski}.
+\]
+\end{twierdzenie}
+\begin{proof}
+W każdym kroku liczba krawędzi rośnie o jeden,
+a graf na $n$ wierzchołkach ma co najwyżej
+$\binom n2$ krawędzi. Procedura kończy się więc
+po najwyżej $\binom n2-|E|$ krokach.
+
+Aby dowieść jednoznaczności, niech $H$ będzie
+wynikiem jednej procedury, a $G_0,\ldots,G_k$
+dowolnym innym ciągiem kroków kończącym się grafem
+zamkniętym $G_k$. Pokażemy indukcyjnie względem $i$,
+że $E(G_i)\subseteq E(H)$. Dla $i=0$ zachodzi
+$E(G)\subseteq E(H)$, gdyż pierwsza procedura
+wyłącznie dodawała krawędzie. Przypuśćmy, że
+inkluzja zachodzi dla $i<k$. Niech w kolejnym
+kroku dodajemy $uv$. Gdyby $uv$ nie należała
+do $E(H)$, mielibyśmy
+\[
+ d_H(u)+d_H(v)
+ \geq d_{G_i}(u)+d_{G_i}(v)\geq n.
+\]
+Wynika to z inkluzji zbiorów krawędzi na tym
+samym zbiorze wierzchołków. Można byłoby więc
+dodać $uv$ do $H$, wbrew temu, że $H$ jest grafem
+zamkniętym. Stąd $uv\in E(H)$ oraz
+$E(G_{i+1})\subseteq E(H)$. Indukcja daje
+$E(G_k)\subseteq E(H)$. Zamieniając role dwóch
+procedur, otrzymujemy odwrotną inkluzję.
+Oba grafy mają te same wierzchołki i krawędzie,
+a zatem są równe.
+
+Każdy krok spełnia hipotezy zasady dodawania
+krawędzi udowodnionej na początku dowodu
+twierdzenia Ore'a. Dla każdej kolejnej pary grafów
+$G_i,G_{i+1}$ ich hamiltonowskość jest więc
+równoważna. Złożenie skończenie wielu równoważności
+daje tezę, także dla procedury bez żadnego kroku,
+gdy $\operatorname{cl}(G)=G$.
+\end{proof}
+
+\begin{wniosek}
+\label{cor:grf-closure-complete}
+Jeżeli domknięcie grafu prostego $G$ o $n\geq3$
+wierzchołkach jest równe grafowi pełnemu $K_n$
+na tym samym zbiorze wierzchołków, to $G$
+jest hamiltonowski.
+\end{wniosek}
+\begin{proof}
+W grafie pełnym dowolne uporządkowanie wszystkich $n$
+wierzchołków, po połączeniu ostatniego z pierwszym, daje
+cykl Hamiltona. Stąd teza na mocy twierdzenia~\ref{thm:grf-bondy-chvatal}.
+\end{proof}
+
+\begin{przyklad}[Domknięcie wykraczające poza kryterium Ore'a]
+\label{ex:grf-closure-ore}
+Niech $G$ powstanie z $K_5$ na wierzchołkach
+$1,2,3,4,5$ przez usunięcie krawędzi $12,23,34$.
+Stopnie wynoszą kolejno $3,2,2,3,4$. Początkowo
+nie można użyć kryterium Ore'a, ponieważ
+$d_G(2)+d_G(3)=4<5$, a wierzchołki $2,3$ nie
+sąsiadują. Możemy jednak dodać $12$ oraz $34$
+(w obu przypadkach suma stopni wynosi co najmniej $5$).
+Po tych krokach wierzchołki $2,3$ mają stopnie po $3$,
+więc brakująca krawędź $23$ również może zostać dodana.
+Otrzymujemy $K_5$, a z wniosku~\ref{cor:grf-closure-complete}
+wynika hamiltonowskość pierwotnego grafu.
+Przykładowym cyklem Hamiltona już w $G$ jest
+$1,3,5,2,4,1$: żadna krawędź cyklu nie jest
+jedną z trzech usuniętych krawędzi.
+
+Nie jest jednak konieczne, aby domknięcie grafu
+hamiltonowskiego było pełne. Cykl $C_5$ jest
+hamiltonowski, ale każdy jego wierzchołek ma stopień
+dwa, więc dla każdej niesąsiadującej pary suma
+stopni wynosi $4<5$. Żaden krok domykania nie jest
+możliwy i $\operatorname{cl}(C_5)=C_5\ne K_5$.
+\end{przyklad}
+
+Kryterium domknięcia daje w ten sposób wspólną
+perspektywę na wystarczające warunki stopniowe.
+Nie zastępuje ono poszukiwania cyklu Hamiltona
+w grafach, których domknięcia pozostają właściwymi
+podgrafami grafu pełnego.
