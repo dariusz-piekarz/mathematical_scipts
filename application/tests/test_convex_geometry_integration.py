@@ -277,5 +277,27 @@ class ConvexGeometryIntegration(unittest.TestCase):
             self.assertNotRegex(source,r"\\sqcup[A-Za-z]")
         self.assertIn(r"I\cap J=\varnothing",paths[0].read_text(encoding="utf-8"))
 
+    def test_zonotope_reader_identity_and_refs(self):
+        paths=sorted((ROOT/"chapters/pl/convex_geometry").glob("*.tex"))[:13]
+        docs=[parse_document(p.read_text(encoding="utf-8"),p.relative_to(ROOT).as_posix()) for p in paths]
+        self.assertEqual(len(docs),13)
+        doc=docs[12]
+        self.assertEqual(doc.id,"GWY-13")
+        self.assertEqual(doc.domain,"geometria wypukła")
+        self.assertFalse(doc.warnings)
+        labels=[label.name for d in docs for label in d.labels]
+        self.assertEqual(len(labels),len(set(labels)))
+        for name in ("gwy:thm:minkowski-normal-fan","gwy:thm:zonotope-chambers","gwy:thm:planar-zonotopes","gwy:thm:zonotope-volume"):
+            self.assertIn(name,labels)
+        directory=ROOT/"chapters/pl/measure_theory"
+        expected={"ME-12::thm:tonelli-12":next(directory.glob("12-*.tex")),"ME-13::thm:linear-change-13":next(directory.glob("13-*.tex"))}
+        self.assertEqual({r.target for r in doc.references if r.command=="atlasref"},set(expected))
+        for target,path in expected.items():
+            owner=parse_document(path.read_text(encoding="utf-8"),path.relative_to(ROOT).as_posix())
+            module,label=target.split("::")
+            self.assertEqual(owner.id,module)
+            self.assertEqual(sum(l.name==label for l in owner.labels),1)
+        self.assertTrue(all(r.target in labels or r.target in expected for r in doc.references))
+
 if __name__=="__main__":
     unittest.main()
