@@ -1,0 +1,710 @@
+% GWY-04
+\chapter{Odległość od zbioru, rzuty i twierdzenia o separacji}
+\label{gwy:ch:projection-separation}
+\providecommand{\atlasref}[2]{#2}
+
+W poprzednich rozdziałach wypukłość badaliśmy przede wszystkim
+narzędziami afinicznymi. Tutaj korzystamy z iloczynu skalarnego
+\(\langle\cdot,\cdot\rangle\) i odpowiadającej mu normy
+\(\|x\|=\sqrt{\langle x,x\rangle}\) w skończenie wymiarowej
+rzeczywistej przestrzeni euklidesowej \(E\).
+Rzut najkrótszej odległości od zbioru domkniętego i wypukłego
+pozwala skonstruować hiperpłaszczyzny podpierające oraz
+oddzielające zbiory wypukłe. W analizie funkcjonalnej ogólniejsze
+twierdzenia o separacji są konsekwencjami twierdzenia
+Hahna--Banacha; zob.
+\atlasref{FA-07::thm:strong-separation}{FA-07: silna separacja}
+oraz
+\atlasref{FA-07::thm:supporting-hyperplane}{FA-07: hiperpłaszczyzna podpierająca}.
+Poniższe dowody są geometryczne i dotyczą skończonego wymiaru.
+
+\section{Odległość od zbioru}
+
+\begin{definicja}[Odległość punktu od zbioru]
+\label{gwy:def:distance-set}
+Dla niepustego zbioru \(C\subseteq E\) definiujemy funkcję
+\[
+ d_C:E\to[0,\infty),\qquad d_C(x)=\inf_{y\in C}\|x-y\|.
+\]
+Wartość jest skończona, gdyż dla ustalonego \(y_0\in C\)
+mamy \(0\leq d_C(x)\leq\|x-y_0\|\).
+\end{definicja}
+
+\begin{twierdzenie}[Ciągłość i zbiór zer]
+\label{gwy:thm:distance-lipschitz}
+Dla dowolnego niepustego \(C\subseteq E\) funkcja \(d_C\)
+jest 1-lipschitzowska i zachodzi
+\[
+ |d_C(x)-d_C(z)|\leq\|x-z\|\quad(x,z\in E),\qquad
+ \{x\in E:d_C(x)=0\}=\overline C.
+\]
+\end{twierdzenie}
+\begin{proof}
+Dla każdego \(y\in C\) nierówność trójkąta daje
+\(\|x-y\|\leq\|x-z\|+\|z-y\|\).
+Przechodząc do infimum względem \(y\in C\), otrzymujemy
+\(d_C(x)\leq\|x-z\|+d_C(z)\).
+Po zamianie \(x,z\) dostajemy drugą nierówność, a stąd
+\(|d_C(x)-d_C(z)|\leq\|x-z\|\).
+
+Jeżeli \(x\in\overline C\), to istnieje ciąg \((y_k)\subseteq C\)
+taki, że \(y_k\to x\), więc
+\(0\leq d_C(x)\leq\|x-y_k\|\to0\).
+Odwrotnie, jeśli \(d_C(x)=0\), można dla każdego \(k\geq1\)
+wybrać \(y_k\in C\) takie, że \(\|x-y_k\|<1/k\),
+z definicji infimum. Stąd \(y_k\to x\) i \(x\in\overline C\).
+\end{proof}
+
+\begin{twierdzenie}[Wypukłość funkcji odległości]
+\label{gwy:thm:distance-convex}
+Jeśli \(C\subseteq E\) jest niepustym zbiorem wypukłym,
+to funkcja \(d_C\) jest wypukła, tj.
+\[
+ d_C((1-t)x+tz)\leq(1-t)d_C(x)+td_C(z)
+ \qquad(x,z\in E,\ t\in[0,1]).
+\]
+Nie zakładamy domkniętości \(C\).
+\end{twierdzenie}
+\begin{proof}
+Ustalmy \(x,z\in E\), \(t\in[0,1]\) i \(\varepsilon>0\).
+Z definicji infimum wybieramy \(p,q\in C\) takie, że
+\(\|x-p\|<d_C(x)+\varepsilon\) i
+\(\|z-q\|<d_C(z)+\varepsilon\).
+Z wypukłości \(C\) mamy \((1-t)p+tq\in C\). Stąd
+\begin{align*}
+ d_C((1-t)x+tz)
+ &\leq\|(1-t)(x-p)+t(z-q)\|\\
+ &\leq(1-t)\|x-p\|+t\|z-q\|\\
+ &<(1-t)d_C(x)+td_C(z)+\varepsilon.
+\end{align*}
+Ponieważ \(\varepsilon>0\) jest dowolne, otrzymujemy tezę.
+\end{proof}
+
+\begin{przyklad}[Odległość bez osiągania infimum]
+\label{gwy:ex:distance-not-attained}
+Niech \(C=(0,1)\subset\mathbb R\).
+Mamy \(d_C(0)=0\), ponieważ \(0\in\overline C\),
+jednak żaden punkt \(y\in C\) nie spełnia
+\(|0-y|=d_C(0)\).
+Nie można więc dla zbiorów niedomkniętych zakładać,
+że najbliższy punkt istnieje.
+\end{przyklad}
+
+\section{Rzut na zbiór domknięty i wypukły}
+
+\begin{twierdzenie}[Istnienie i jednoznaczność rzutu metrycznego]
+\label{gwy:thm:metric-projection}
+Niech \(C\subseteq E\) będzie niepustym domkniętym
+zbiorem wypukłym. Dla każdego \(x\in E\) istnieje
+dokładnie jeden punkt \(p\in C\), dla którego
+\[
+ \|x-p\|=d_C(x).
+\]
+Odwzorowanie \(P_C:E\to C\), przypisujące punktowi \(x\)
+ten jedyny punkt \(p\), nazywamy rzutem metrycznym na \(C\).
+\end{twierdzenie}
+\begin{proof}
+Ustalmy \(x\in E\) oraz \(d=d_C(x)\).
+Istnieje ciąg \(y_k\in C\) spełniający
+\(d\leq\|x-y_k\|<d+1/k\).
+Jest on ograniczony, gdyż
+\(\|y_k\|\leq\|x\|+d+1\).
+W skończenie wymiarowej przestrzeni z ciągu ograniczonego
+można wybrać zbieżny podciąg \(y_{k_j}\to p\).
+Z domkniętości \(C\) mamy \(p\in C\);
+ciągłość normy daje \(\|x-p\|=d\).
+
+Załóżmy, że \(p,q\in C\) spełniają
+\(\|x-p\|=\|x-q\|=d\).
+Z wypukłości \(m=(p+q)/2\in C\).
+Rozwijając kwadrat normy z iloczynu skalarnego, otrzymujemy
+\[
+ \left\|x-\frac{p+q}{2}\right\|^2
+ =\frac{1}{2}\|x-p\|^2+\frac{1}{2}\|x-q\|^2
+  -\frac{1}{4}\|p-q\|^2
+ =d^2-\frac14\|p-q\|^2.
+\]
+Lewa strona jest nie mniejsza niż \(d^2\), ponieważ \(m\in C\).
+Stąd \(\|p-q\|^2=0\), czyli \(p=q\).
+\end{proof}
+
+Wypukłość jest użyta do jednoznaczności, a nie do istnienia:
+argument minimalizujący ciąg daje punkt najbliższy w każdym
+niepustym domkniętym zbiorze w skończonym wymiarze.
+Dla zbioru niewypukłego \(C=\{-1,1\}\subset\mathbb R\)
+oba jego punkty są najbliższe punktowi \(0\). Nie istnieje
+więc w tym przypadku jednoznacznie określony rzut metryczny
+według powyższej definicji.
+
+\begin{twierdzenie}[Charakterystyka wariacyjna rzutu]
+\label{gwy:thm:projection-variational}
+Niech \(C\subseteq E\) będzie niepustym domkniętym
+zbiorem wypukłym, \(x\in E\) oraz \(p\in C\).
+Równoważne są warunki:
+\[
+ p=P_C(x)
+ \quad\Longleftrightarrow\quad
+ \langle x-p,z-p\rangle\leq0\quad\text{dla każdego }z\in C.
+\]
+\end{twierdzenie}
+\begin{proof}
+Jeżeli \(p=P_C(x)\), to dla dowolnego \(z\in C\)
+i \(t\in(0,1]\) punkt \(p+t(z-p)\) należy do \(C\).
+Z minimalności rzutu wynika
+\begin{align*}
+ \|x-p\|^2
+ &\leq\|x-p-t(z-p)\|^2\\
+ &=\|x-p\|^2-2t\langle x-p,z-p\rangle+t^2\|z-p\|^2.
+\end{align*}
+Po odjęciu \(\|x-p\|^2\) i podzieleniu przez \(2t>0\)
+otrzymujemy
+\(\langle x-p,z-p\rangle\leq(t/2)\|z-p\|^2\).
+Przechodząc do granicy \(t\to0^+\), dostajemy żądaną nierówność.
+
+Odwrotnie, załóżmy nierówność dla każdego \(z\in C\).
+Wtedy
+\begin{align*}
+ \|x-z\|^2
+ &=\|x-p\|^2+\|z-p\|^2-2\langle x-p,z-p\rangle\\
+ &\geq\|x-p\|^2+\|z-p\|^2\geq\|x-p\|^2.
+\end{align*}
+Ponieważ \(p\in C\), oznacza to, że \(p\) jest punktem
+najbliższym \(x\). Jednoznaczność z
+Twierdzenia~\ref{gwy:thm:metric-projection} daje \(p=P_C(x)\).
+\end{proof}
+
+\begin{wniosek}[Nierówność pitagorejska dla rzutu]
+\label{gwy:cor:projection-pythagorean}
+Dla \(p=P_C(x)\) oraz każdego \(z\in C\) zachodzi
+\[
+ \|x-z\|^2\geq\|x-p\|^2+\|p-z\|^2.
+\]
+Równość zachodzi wtedy i tylko wtedy, gdy
+\(\langle x-p,z-p\rangle=0\).
+\end{wniosek}
+\begin{proof}
+Jest to dokładnie rozwinięcie kwadratu normy z dowodu
+Twierdzenia~\ref{gwy:thm:projection-variational};
+różnica lewej i prawej strony jest równa
+\(-2\langle x-p,z-p\rangle\geq0\).
+\end{proof}
+
+\begin{twierdzenie}[Silna nieekspansywność rzutu]
+\label{gwy:thm:firm-projection}
+Dla niepustego domkniętego zbioru wypukłego \(C\subseteq E\)
+oraz dowolnych \(x,y\in E\) zachodzą
+\[
+ \|P_C(x)-P_C(y)\|^2
+ \leq\langle P_C(x)-P_C(y),x-y\rangle,
+ \qquad
+ \|P_C(x)-P_C(y)\|\leq\|x-y\|.
+\]
+Pierwszą z tych nierówności nazywamy silną
+nieekspansywnością rzutu.
+\end{twierdzenie}
+\begin{proof}
+Niech \(p=P_C(x)\), \(q=P_C(y)\).
+Z charakterystyki wariacyjnej mamy
+\[
+ \langle x-p,q-p\rangle\leq0,\qquad
+ \langle y-q,p-q\rangle\leq0.
+\]
+Pierwsza nierówność daje
+\(\langle x-p,p-q\rangle\geq0\), a druga
+\(\langle -(y-q),p-q\rangle\geq0\).
+Dodając, otrzymujemy
+\[
+ \langle x-y-(p-q),p-q\rangle\geq0,
+\]
+czyli \(\|p-q\|^2\leq\langle x-y,p-q\rangle\).
+Nierówność Cauchy'ego--Schwarza ogranicza ostatni iloczyn
+skalarny przez \(\|x-y\|\,\|p-q\|\). Gdy \(p=q\),
+druga nierówność jest oczywista. W przeciwnym przypadku
+dzielimy przez \(\|p-q\|>0\).
+\end{proof}
+
+\begin{przyklad}[Rzut na podprzestrzeń afiniczną]
+\label{gwy:ex:projection-affine}
+Niech \(A=a+V\), gdzie \(a\in E\), \(V\subseteq E\)
+jest podprzestrzenią wektorową i niech
+\(P_V:E\to V\) oznacza rzut ortogonalny (por.
+\atlasref{LA-13::def:lin13-rzut}{LA-13: rzut ortogonalny}).
+Wtedy
+\[
+ P_A(x)=a+P_V(x-a)\qquad(x\in E).
+\]
+Istotnie, niech \(p=a+P_V(x-a)\).
+Wektor \(x-p=x-a-P_V(x-a)\) należy do \(V^\perp\),
+a dla każdego \(z\in A\) wektor \(z-p\) należy do \(V\).
+Zatem \(\langle x-p,z-p\rangle=0\), a charakterystyka
+wariacyjna daje tezę. W szczególności nierówność pitagorejska
+jest równością dla wszystkich \(z\in A\).
+\end{przyklad}
+
+\begin{przyklad}[Rzut na kulę]
+\label{gwy:ex:projection-ball}
+Niech \(C=\{z\in E:\|z-c\|\leq r\}\), gdzie \(c\in E\),
+\(r>0\). Mamy
+\[
+ P_C(x)=
+ \begin{cases}
+ x,&\|x-c\|\leq r,\\
+ c+r\dfrac{x-c}{\|x-c\|},&\|x-c\|>r.
+ \end{cases}
+\]
+W pierwszym przypadku minimalna odległość wynosi zero.
+W drugim przypadku punkt \(p=c+r(x-c)/\|x-c\|\) należy
+do brzegu kuli. Dla każdego \(z\in C\)
+nierówność trójkąta daje
+\(\|x-z\|\geq\|x-c\|-\|z-c\|\geq\|x-c\|-r\),
+a dla \(z=p\) mamy równość, gdyż
+\(x-p=(\|x-c\|-r)(x-c)/\|x-c\|\).
+Z jednoznaczności projekcji otrzymujemy wzór.
+Dla \(r=0\) kula jest punktem i \(P_C(x)=c\).
+\end{przyklad}
+
+\begin{przyklad}[Rzut na półprzestrzeń]
+\label{gwy:ex:projection-halfspace}
+Niech \(a\in E\setminus\{0\}\), \(b\in\mathbb R\)
+i \(C=\{z\in E:\langle a,z\rangle\leq b\}\).
+Wtedy dla \(x\in E\)
+\[
+ P_C(x)=x-\frac{\max\{\langle a,x\rangle-b,0\}}{\|a\|^2}a.
+\]
+Jeśli \(x\in C\), rzut jest równy \(x\).
+Jeżeli \(\langle a,x\rangle>b\), oznaczamy
+\(\lambda=(\langle a,x\rangle-b)/\|a\|^2>0\)
+i kładziemy \(p=x-\lambda a\).
+Mamy \(\langle a,p\rangle=b\), więc \(p\in C\).
+Dla każdego \(z\in C\)
+\[
+ \langle x-p,z-p\rangle
+ =\lambda(\langle a,z\rangle-b)\leq0.
+\]
+Twierdzenie~\ref{gwy:thm:projection-variational} daje
+\(p=P_C(x)\). Stąd
+\[
+ d_C(x)=\|x-P_C(x)\|
+       =\frac{\max\{\langle a,x\rangle-b,0\}}{\|a\|}.
+\]
+\end{przyklad}
+
+\begin{wniosek}[Rzut na domknięty stożek wypukły]
+\label{gwy:cor:cone-projection}
+Niech \(K\subseteq E\) będzie domkniętym stożkiem wypukłym
+w sensie Definicji~\ref{gwy:def:cone}.
+Dla \(x\in E\) i \(p\in K\) zachodzi
+\[
+ p=P_K(x)
+ \quad\Longleftrightarrow\quad
+ x-p\in K^\circ\ \text{ oraz }\ \langle x-p,p\rangle=0.
+\]
+\end{wniosek}
+\begin{proof}
+Jeżeli \(p=P_K(x)\), to charakterystykę wariacyjną możemy
+zastosować do \(z=0\) oraz \(z=2p\), bo oba punkty należą
+do \(K\). Otrzymujemy
+\(\langle x-p,-p\rangle\leq0\) i
+\(\langle x-p,p\rangle\leq0\), skąd
+\(\langle x-p,p\rangle=0\).
+Dla dowolnego \(z\in K\) nierówność wariacyjna daje zatem
+\(\langle x-p,z\rangle=\langle x-p,z-p\rangle\leq0\).
+Z definicji stożka polarnego wynika \(x-p\in K^\circ\).
+
+Odwrotnie, jeśli \(x-p\in K^\circ\) i
+\(\langle x-p,p\rangle=0\), to dla każdego \(z\in K\)
+mamy \(\langle x-p,z-p\rangle=\langle x-p,z\rangle\leq0\).
+Charakterystyka wariacyjna daje \(p=P_K(x)\).
+\end{proof}
+
+\section{Hiperpłaszczyzny i separacja punktu od zbioru}
+
+\begin{definicja}[Hiperpłaszczyzna, półprzestrzeń, podparcie]
+\label{gwy:def:support-hyperplane}
+Dla \(a\in E\setminus\{0\}\), \(b\in\mathbb R\)
+definiujemy
+\[
+ H(a,b)=\{z\in E:\langle a,z\rangle=b\},\qquad
+ H_-(a,b)=\{z\in E:\langle a,z\rangle\leq b\}.
+\]
+Pierwszy zbiór jest hiperpłaszczyzną afiniczną o wektorze
+normalnym \(a\), drugi domkniętą półprzestrzenią.
+Mówimy, że \(H(a,b)\) podpiera zbiór \(C\) w punkcie
+\(p\in C\), jeśli \(p\in H(a,b)\) i
+\(C\subseteq H_-(a,b)\). Przez zmianę znaku \(a,b\)
+możemy również opisać podparcie z drugiej strony.
+Jeżeli \(p\in\overline C\setminus C\), określenie
+to stosujemy do \(\overline C\), a nie do punktu \(C\).
+\end{definicja}
+
+\begin{twierdzenie}[Silna separacja punktu od domkniętego zbioru]
+\label{gwy:thm:point-separation}
+Niech \(C\subseteq E\) będzie niepustym domkniętym zbiorem
+wypukłym i niech \(x\in E\setminus C\).
+Dla \(p=P_C(x)\), \(a=x-p\ne0\) mamy
+\[
+ \langle a,z\rangle\leq\langle a,p\rangle
+ <\langle a,x\rangle\qquad(z\in C).
+\]
+W szczególności \(H(a,\langle a,p\rangle)\)
+podpiera \(C\) w \(p\), a różnica pomiędzy wartością
+funkcjonału w \(x\) i w \(p\) wynosi \(\|x-p\|^2>0\).
+\end{twierdzenie}
+\begin{proof}
+Ponieważ \(p\in C\) i \(x\notin C\), mamy \(a\ne0\).
+Charakterystyka wariacyjna rzutu daje dla każdego
+\(z\in C\)
+\(\langle a,z-p\rangle\leq0\), czyli pierwszą nierówność.
+Z drugiej strony
+\[
+ \langle a,x\rangle-\langle a,p\rangle
+ =\langle x-p,x-p\rangle=\|x-p\|^2>0.
+\]
+Daje to drugą nierówność i stwierdzenie o podparciu.
+\end{proof}
+
+\noindent\begin{minipage}{\linewidth}
+{\centering
+\begin{tikzpicture}[scale=1.1]
+ \fill[blue!12] (-.7,0) ellipse (1.45 and 1.05);
+ \draw[blue!70!black,thick] (-.7,0) ellipse (1.45 and 1.05);
+ \coordinate (p) at (.75,0);
+ \coordinate (x) at (2.42,0);
+ \coordinate (z) at (-1.05,.65);
+ \draw[red!80!black,thick] (.75,-1.45)--(.75,1.45)
+   node[above] {$H$};
+ \draw[thick,->] (p)--(x) node[midway,below] {$a=x-p$};
+ \draw[gray,dashed] (p)--(z);
+ \fill (p) circle (1.8pt) node[above right] {$p$};
+ \fill (x) circle (1.8pt) node[above right] {$x$};
+ \fill (z) circle (1.8pt) node[above left] {$z$};
+ \node[blue!70!black] at (-.85,-.35) {$C$};
+\end{tikzpicture}
+\par}
+\noindent Rzut \(p=P_C(x)\) wyznacza hiperpłaszczyznę podpierającą
+o wektorze normalnym \(a=x-p\); zachodzi
+\(\langle a,z-p\rangle\leq0\) dla wszystkich \(z\in C\).
+\end{minipage}
+
+\begin{wniosek}[Reprezentacja przez półprzestrzenie]
+\label{gwy:cor:intersection-halfspaces}
+Każdy niepusty domknięty zbiór wypukły \(C\subseteq E\)
+jest przecięciem wszystkich domkniętych półprzestrzeni
+zawierających \(C\).
+\end{wniosek}
+\begin{proof}
+Oznaczmy takie przecięcie przez \(P\), przy czym przecięcie
+pustej rodziny rozumiemy jako całą przestrzeń \(E\).
+Oczywiście \(C\subseteq P\).
+Dla każdego \(x\in E\setminus C\) Twierdzenie~\ref{gwy:thm:point-separation}
+konstruuje półprzestrzeń zawierającą \(C\), ale niezawierającą
+\(x\). Zatem \(x\notin P\), skąd \(P\subseteq C\).
+Jeśli \(C=E\), obie strony są równe \(E\).
+\end{proof}
+
+\begin{twierdzenie}[Hiperpłaszczyzna podpierająca w punkcie brzegu]
+\label{gwy:thm:boundary-support}
+Niech \(C\subseteq E\) będzie niepustym domkniętym
+zbiorem wypukłym i niech \(p\in\partial C\).
+Istnieje wektor \(a\in E\) o normie \(1\) taki, że
+\[
+ \langle a,z-p\rangle\leq0\qquad(z\in C).
+\]
+Hiperpłaszczyzna \(H(a,\langle a,p\rangle)\)
+podpiera \(C\) w punkcie \(p\).
+\end{twierdzenie}
+\begin{proof}
+Z domkniętości i założenia \(p\in\partial C\) mamy \(p\in C\).
+Ponieważ \(p\notin\operatorname{int}C\), dla każdego \(k\geq1\)
+możemy wybrać \(x_k\in B_E(p,1/k)\setminus C\).
+Niech \(p_k=P_C(x_k)\). Z definicji rzutu
+\(\|x_k-p_k\|\leq\|x_k-p\|\), więc
+\[
+ \|p_k-p\|\leq\|p_k-x_k\|+\|x_k-p\|
+ \leq2\|x_k-p\|\to0.
+\]
+Dla każdego \(k\) wektor
+\(a_k=(x_k-p_k)/\|x_k-p_k\|\) ma normę \(1\),
+gdyż \(x_k\notin C\).
+Po przejściu do podciągu możemy przyjąć \(a_k\to a\)
+z \(\|a\|=1\), korzystając ze zwartości sfery jednostkowej
+w skończonym wymiarze.
+Dla każdego \(z\in C\) charakterystyka wariacyjna daje
+\(\langle a_k,z-p_k\rangle\leq0\).
+Przechodząc do granicy, dostajemy
+\(\langle a,z-p\rangle\leq0\). Podciąg został wybrany
+niezależnie od \(z\), więc nierówność zachodzi dla wszystkich
+\(z\in C\). Z założeń \(p\in C\) i \(\|a\|=1\)
+wynika podparcie w \(p\).
+\end{proof}
+
+\begin{wniosek}[Podparcie względem otoczki afinicznej]
+\label{gwy:cor:relative-support}
+Niech \(C\subseteq E\) będzie niepustym zbiorem wypukłym,
+\(A=\operatorname{aff}C=p_0+V\) i \(p\in\overline C\).
+Punkt \(p\) należy do \(\operatorname{rbd}C\) wtedy i tylko wtedy,
+gdy istnieje niezerowy \(a\in V\) taki, że
+\[
+ \langle a,z-p\rangle\leq0\qquad(z\in\overline C).
+\]
+Jeżeli taki wektor istnieje, zbiór
+\(\{z\in A:\langle a,z-p\rangle=0\}\)
+jest hiperpłaszczyzną w \(A\) podpierającą \(\overline C\)
+w \(p\), a nie całą otoczką afiniczną \(A\).
+\end{wniosek}
+\begin{proof}
+Załóżmy, że \(p\in\operatorname{rbd}C\).
+Wszystkie rozważane punkty leżą w domkniętej
+podprzestrzeni afinicznej \(A\). Z
+Twierdzenia~\ref{gwy:thm:ri-closure} i
+Twierdzenia~\ref{gwy:thm:closure-convex} wynika, że
+\(\operatorname{aff}\overline C=A\) i
+\(\operatorname{ri}\overline C=\operatorname{ri}C\).
+Zatem \(p\) należy do brzegu domkniętego zbioru
+\(\overline C\) w przestrzeni \(A\).
+Jeżeli \(\dim V=0\), to niepusty \(C=A=\{p_0\}\)
+ma pusty brzeg względny, co przeczy założeniu.
+Dla \(\dim V>0\) utożsamiamy izometrycznie \(A\) z \(V\)
+przez translację o \(-p_0\). Stosujemy
+Twierdzenie~\ref{gwy:thm:boundary-support} w przestrzeni \(V\)
+do \(\overline C-p_0\) i \(p-p_0\).
+Otrzymujemy wektor jednostkowy \(a\in V\) i żądaną
+nierówność. Ponieważ \(a\ne0\), zbiór zer funkcjonału
+\(v\mapsto\langle a,v\rangle\) w \(V\) jest
+podprzestrzenią o kowymiarze 1, więc podana hiperpłaszczyzna
+w \(A\) jest właściwa.
+
+Przeciwnie, załóżmy istnienie takiego \(a\in V\setminus\{0\}\).
+Gdyby \(p\in\operatorname{ri}C\), istniałaby kula względna
+\(B_A(p,r)\subseteq C\) o pewnym promieniu \(r>0\).
+Dla \(0<t<r/\|a\|\) punkt \(z=p+ta\) leżałby w tej kuli,
+a \(\langle a,z-p\rangle=t\|a\|^2>0\), sprzecznie
+z założeniem. Zatem \(p\notin\operatorname{ri}C\).
+Ponieważ \(p\in\overline C\), otrzymujemy
+\(p\in\operatorname{rbd}C\).
+\end{proof}
+
+\begin{przyklad}[Podparcie w wymiarze jeden]
+\label{gwy:ex:relative-support-segment}
+Dla \(C=[(0,0),(1,0)]\subseteq\mathbb R^2\)
+cały zbiór należy do brzegu w płaszczyźnie \(\mathbb R^2\).
+Prosta \(y=0\) podpiera go w każdym punkcie, ale zawiera
+cały zbiór. W jego otoczce afinicznej \(A=\mathbb R\times\{0\}\)
+hiperpłaszczyzny są jednopunktowe.
+Brzeg względny składa się tylko z końców odcinka.
+W punkcie \((1,0)\) względny wektor normalny \((1,0)\)
+daje hiperpłaszczyznę \(\{(1,0)\}\subseteq A\).
+\end{przyklad}
+
+\section{Separacja dwóch zbiorów wypukłych}
+
+\begin{definicja}[Separacja i odległość dwóch zbiorów]
+\label{gwy:def:separation-two}
+Niech \(C,D\subseteq E\) będą niepuste.
+Mówimy, że są słabo oddzielone, jeśli istnieją
+\(a\in E\setminus\{0\}\), \(\alpha\in\mathbb R\) takie, że
+\[
+ \langle a,c\rangle\leq\alpha\leq\langle a,d\rangle
+ \qquad(c\in C,\ d\in D).
+\]
+Separację nazywamy właściwą, jeśli dodatkowo istnieją
+\(c_0\in C,d_0\in D\) z
+\(\langle a,c_0\rangle<\langle a,d_0\rangle\).
+Separację nazywamy silną, gdy istnieje \(\delta>0\) takie, że
+\[
+ \sup_{c\in C}\langle a,c\rangle+\delta
+ \leq\inf_{d\in D}\langle a,d\rangle.
+\]
+Silna separacja daje dodatnią szczelinę pomiędzy wartościami
+funkcjonału. W tym rozdziale odróżniamy ją od sytuacji,
+gdy wszystkie nierówności punktowe są ostre, ale bez
+jednolitej dodatniej szczeliny.
+Odległość dwóch niepustych zbiorów definiujemy jako
+\[
+ d(C,D)=\inf\{\|c-d\|:c\in C,\ d\in D\}.
+\]
+\end{definicja}
+
+\begin{twierdzenie}[Silna separacja i dodatnia odległość]
+\label{gwy:thm:strong-separation}
+Dla niepustych zbiorów wypukłych \(C,D\subseteq E\)
+następujące warunki są równoważne:
+\[
+ d(C,D)>0
+ \quad\Longleftrightarrow\quad
+ C\text{ i }D\text{ są silnie oddzielone}.
+\]
+\end{twierdzenie}
+\begin{proof}
+Załóżmy, że \(C,D\) są silnie oddzielone przez funkcjonał
+o wektorze normalnym \(a\ne0\) i ze szczeliną \(\delta>0\).
+Dla każdego \(c\in C,d\in D\) mamy
+\[
+ \delta\leq\langle a,d-c\rangle
+ \leq\|a\|\,\|d-c\|.
+\]
+Biorąc infimum po wszystkich parach, dostajemy
+\(d(C,D)\geq\delta/\|a\|>0\).
+
+Załóżmy przeciwnie \(d(C,D)>0\). Zbiór
+\(S=D-C=\{d-c:d\in D,c\in C\}\) jest niepusty
+i wypukły, gdyż odwzorowanie \((d,c)\mapsto d-c\)
+jest liniowe. Mamy
+\(d_S(0)=d(C,D)>0\), wobec czego
+\(0\notin\overline S\) na mocy
+Twierdzenia~\ref{gwy:thm:distance-lipschitz}.
+Domknięcie \(\overline S\) jest wypukłe na mocy
+Twierdzenia~\ref{gwy:thm:closure-convex}.
+Niech \(p=P_{\overline S}(0)\ne0\).
+Charakterystyka wariacyjna rzutu daje dla \(s\in\overline S\)
+\(\langle -p,s-p\rangle\leq0\), czyli
+\(\langle p,s\rangle\geq\|p\|^2\).
+Stąd dla każdego \(c\in C,d\in D\) zachodzi
+\[
+ \langle p,c\rangle+\|p\|^2\leq\langle p,d\rangle.
+\]
+Ponieważ \(C,D\) są niepuste, wybór jednego punktu \(d\)
+ogranicza z góry wartości na \(C\), a wybór jednego punktu
+\(c\) ogranicza z dołu wartości na \(D\). Supremum i infimum
+w powyższej nierówności są więc skończone.
+Biorąc supremum względem \(c\) i infimum względem \(d\),
+otrzymujemy silną separację z \(a=p\),
+\(\delta=\|p\|^2>0\).
+\end{proof}
+
+\begin{wniosek}[Zbiór zwarty i zbiór domknięty]
+\label{gwy:cor:compact-closed-separation}
+Niech \(C,D\subseteq E\) będą niepustymi rozłącznymi
+zbiorami wypukłymi, przy czym \(C\) jest zwarty, a \(D\)
+domknięty. Wtedy są silnie oddzielone.
+\end{wniosek}
+\begin{proof}
+Funkcja \(d_D:E\to[0,\infty)\) jest ciągła na mocy
+Twierdzenia~\ref{gwy:thm:distance-lipschitz}.
+Ponieważ \(D\) jest domknięty i \(C\cap D=\varnothing\),
+dla każdego \(c\in C\) mamy \(d_D(c)>0\).
+Funkcja \(d_D|_C\) osiąga minimum w pewnym punkcie \(c_0\in C\)
+z powodu zwartości \(C\). Jej minimum jest dodatnie,
+gdyż \(d_D(c_0)>0\).
+Z definicji infimum
+\[
+ d(C,D)=\inf_{c\in C}d_D(c)=d_D(c_0)>0.
+\]
+Twierdzenie~\ref{gwy:thm:strong-separation} daje silną separację.
+\end{proof}
+
+\begin{przyklad}[Rozłączne zbiory domknięte o odległości zero]
+\label{gwy:ex:no-strong-separation}
+W \(\mathbb R^2\) niech
+\[
+ C=\{(x,y):x\geq0,\ y\geq0,\ xy\geq1\},
+ \qquad D=\mathbb R\times\{0\}.
+\]
+Zbiory są niepuste, domknięte i rozłączne.
+Zbiór \(C\) jest równy epigrafowi funkcji \(x\mapsto1/x\)
+na \((0,\infty)\) i jest wypukły. Istotnie, dla
+\(x,z>0\), \(t\in[0,1]\) mamy
+\begin{align*}
+ &((1-t)x+tz)\left(\frac{1-t}{x}+\frac{t}{z}\right)\\
+ &\hspace{1.5em}=1+t(1-t)\frac{(x-z)^2}{xz}\geq1,
+\end{align*}
+czyli
+\(1/((1-t)x+tz)\leq(1-t)/x+t/z\).
+Wynika stąd, że kombinacja wypukła dwóch punktów
+leżących nad wykresem również leży nad wykresem.
+Zbiór \(D\) jest podprzestrzenią wektorową.
+Pary punktów \((k,1/k)\in C\) i \((k,0)\in D\)
+mają odległość \(1/k\to0\). Stąd \(d(C,D)=0\),
+więc silna separacja nie zachodzi, chociaż prosta
+\(y=0\) oddziela te zbiory słabo.
+\end{przyklad}
+
+\begin{twierdzenie}[Właściwa separacja zbiorów rozłącznych]
+\label{gwy:thm:proper-separation}
+Niech \(C,D\subseteq E\) będą niepustymi rozłącznymi
+zbiorami wypukłymi. Istnieje ich właściwa separacja
+w sensie Definicji~\ref{gwy:def:separation-two}.
+\end{twierdzenie}
+\begin{proof}
+Rozważmy zbiór \(S=D-C\), który jest niepusty i wypukły.
+Ponieważ \(C\cap D=\varnothing\), mamy \(0\notin S\).
+Jeśli \(0\notin\overline S\), to
+\(d(C,D)=d_S(0)>0\) i silna separacja wynika z
+Twierdzenia~\ref{gwy:thm:strong-separation};
+w szczególności jest właściwa.
+
+Pozostaje przypadek \(0\in\overline S\setminus S\).
+Skoro \(\operatorname{ri}\overline S=\operatorname{ri}S\subseteq S\)
+na mocy Twierdzenia~\ref{gwy:thm:ri-closure}, punkt \(0\)
+należy do brzegu względnego \(S\).
+Otoczka afiniczna \(A=\operatorname{aff}S\) zawiera zero,
+ponieważ jest domknięta i zawiera \(S\).
+Jest zatem podprzestrzenią wektorową \(E\).
+Z Wniosku~\ref{gwy:cor:relative-support}, po zmianie
+znaku wektora normalnego, istnieje \(a\in A\setminus\{0\}\)
+taki, że
+\(\langle a,s\rangle\geq0\) dla wszystkich
+\(s\in\overline S\). Stąd
+\[
+ \langle a,c\rangle\leq\langle a,d\rangle
+ \quad(c\in C,\ d\in D).
+\]
+Dzięki niepustości obu zbiorów liczby
+\(u=\sup_{c\in C}\langle a,c\rangle\) i
+\(v=\inf_{d\in D}\langle a,d\rangle\) są skończone
+i \(u\leq v\).
+Wybierając dowolne \(\alpha\in[u,v]\), otrzymujemy
+separację słabą. Gdyby nie była właściwa, to dla
+wszystkich \(c\in C\), \(d\in D\) zachodziłaby równość
+\(\langle a,c\rangle=\langle a,d\rangle\), zatem
+\(S\subseteq A\cap a^\perp\).
+Ponieważ \(A\cap a^\perp\) jest podprzestrzenią afiniczną,
+otrzymalibyśmy \(\operatorname{aff}S\subseteq A\cap a^\perp\).
+To jest sprzeczne z \(\operatorname{aff}S=A\),
+gdyż \(a\in A\) i \(\langle a,a\rangle>0\).
+Zatem istnieje para punktów dająca nierówność ostrą.
+\end{proof}
+
+\begin{wniosek}[Separacja przy otwartym zbiorze]
+\label{gwy:cor:separation-open}
+Niech \(C,D\subseteq E\) będą niepustymi rozłącznymi
+zbiorami wypukłymi. Jeżeli \(C\) jest otwarty w \(E\),
+to istnieją \(a\ne0\) i \(\alpha\in\mathbb R\) takie, że
+\[
+ \langle a,c\rangle<\alpha\leq\langle a,d\rangle
+ \qquad(c\in C,\ d\in D).
+\]
+Jeżeli ponadto \(D\) jest otwarty w \(E\), to także druga
+nierówność może być ostra dla każdego \(d\in D\).
+\end{wniosek}
+\begin{proof}
+Wybierzmy właściwą separację z
+Twierdzenia~\ref{gwy:thm:proper-separation}.
+Jeśli dla pewnego \(c\in C\) mielibyśmy
+\(\langle a,c\rangle=\alpha\), to z otwartości \(C\)
+dla dostatecznie małego \(t>0\) punkt \(c+ta\)
+należałby do \(C\).
+Tymczasem \(\langle a,c+ta\rangle
+=\alpha+t\|a\|^2>\alpha\), co jest sprzeczne z separacją.
+Jeśli \(D\) jest otwarty, analogiczny argument dla punktu
+\(d-ta\) wyklucza \(\langle a,d\rangle=\alpha\).
+\end{proof}
+
+\begin{przyklad}[Nierówności ostre bez jednolitej szczeliny]
+\label{gwy:ex:strict-not-strong}
+Niech \(C=(0,1)\), \(D=(1,2)\) w \(\mathbb R\).
+Dla \(a=1\), \(\alpha=1\) mamy
+\(c<1<d\) dla każdego \(c\in C,d\in D\).
+Jednak \(d(C,D)=0\), gdyż
+\(c_k=1-1/k\in C\), \(d_k=1+1/k\in D\) dla \(k\geq2\)
+oraz \(|d_k-c_k|=2/k\to0\).
+Nie istnieje zatem silna separacja, choć obie nierówności
+punktowe są ostre.
+\end{przyklad}
+
+\paragraph{Podsumowanie.}
+Rzut na niepusty domknięty zbiór wypukły jest jednoznaczny
+i silnie nieekspansywny. Dla punktu \(x\notin C\) wektor normalny
+\(x-P_C(x)\) wyznacza podparcie oraz separator. W następnym rozdziale przejdziemy
+do funkcji podparcia, funkcjonału Minkowskiego i zbiorów
+polarnych, wykorzystując otrzymane twierdzenia o separacji.

@@ -83,5 +83,33 @@ class ConvexGeometryIntegration(unittest.TestCase):
         self.assertEqual({r.target for r in doc.references if r.command=="atlasref"},{"FA-07::def:polar"})
         self.assertTrue(all(r.target in labels or r.target=="FA-07::def:polar" for r in doc.references))
 
+    def test_projection_reader_identity_and_refs(self):
+        names=("01-zbiory-wypukle-i-otoczki.tex","02-wnetrze-wzgledne-domkniecie-i-brzeg.tex",
+               "03-stozki-i-kierunki-recesji.tex","04-rzuty-i-hiperplaszczyzny-podpierajace.tex")
+        docs=[]
+        for name in names:
+            path=ROOT/"chapters/pl/convex_geometry"/name
+            docs.append(parse_document(path.read_text(encoding="utf-8"),path.relative_to(ROOT).as_posix()))
+        doc=docs[3]
+        self.assertEqual(doc.id,"GWY-04")
+        self.assertEqual(doc.domain,"geometria wypukła")
+        self.assertFalse(doc.warnings)
+        labels=[label.name for d in docs for label in d.labels]
+        self.assertEqual(len(labels),len(set(labels)))
+        self.assertIn("gwy:thm:metric-projection",labels)
+        self.assertIn("gwy:thm:proper-separation",labels)
+        expected={
+            "FA-07::thm:strong-separation":next((ROOT/"chapters/pl/functional_analysis").glob("07-*.tex")),
+            "FA-07::thm:supporting-hyperplane":next((ROOT/"chapters/pl/functional_analysis").glob("07-*.tex")),
+            "LA-13::def:lin13-rzut":next((ROOT/"chapters/pl/linear_algebra").glob("13-*.tex"))
+        }
+        self.assertEqual({r.target for r in doc.references if r.command=="atlasref"},set(expected))
+        for target,path in expected.items():
+            owner=parse_document(path.read_text(encoding="utf-8"),path.relative_to(ROOT).as_posix())
+            module,label=target.split("::")
+            self.assertEqual(owner.id,module)
+            self.assertEqual(sum(l.name==label for l in owner.labels),1)
+        self.assertTrue(all(r.target in labels or r.target in expected for r in doc.references))
+
 if __name__=="__main__":
     unittest.main()
