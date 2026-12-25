@@ -148,5 +148,29 @@ class ConvexAnalysisIntegration(unittest.TestCase):
             self.assertEqual(sum(l.name==label for l in owner.labels),1)
         self.assertTrue(all(r.target in labels or r.target in expected for r in doc.references))
 
+    def test_strong_convexity_and_smoothness_identity_and_refs(self):
+        paths=sorted((ROOT/"chapters/pl/convex_analysis").glob("*.tex"))[:6]
+        docs=[parse_document(p.read_text(encoding="utf-8"),p.relative_to(ROOT).as_posix()) for p in paths]
+        doc=docs[5]
+        self.assertEqual(doc.id,"AWY-06")
+        self.assertEqual(doc.domain,"analiza wypukła")
+        self.assertFalse(doc.warnings)
+        labels=[label.name for d in docs for label in d.labels]
+        self.assertEqual(len(labels),len(set(labels)))
+        for name in ("awy:def:strict-strong-convexity","awy:def:uniform-convexity-modulus","awy:thm:strong-convex-first-order","awy:thm:baillon-haddad","awy:cor:baillon-haddad-open-domain"):
+            self.assertIn(name,labels)
+        root=ROOT/"chapters/pl";rtpc=next((root/"extended_differentiation_integration").glob("17-*.tex"));am2=next((root/"mathematical_analysis_ii").glob("20-*.tex"));am1=next((root/"mathematical_analysis_i").glob("26-*.tex"));fsg=next((root/"function_space_geometry").glob("04-*.tex"))
+        expected={f"AM2-20::{label}":am2 for label in ("ma2:def:convex-function","ma2:def:strong-convexity","ma2:thm:strong-convexity-criteria")}
+        expected.update({"FSG-04::def:strong-convex16":fsg,
+                         "RTPC-17::ma2:cor:quadratic-remainder":rtpc,
+                         "AM1-26::ma1:thm:convex-first-derivative":am1})
+        self.assertEqual({r.target for r in doc.references if r.command=="atlasref"},set(expected))
+        for target,path in expected.items():
+            owner=parse_document(path.read_text(encoding="utf-8"),path.relative_to(ROOT).as_posix())
+            module,label=target.split("::")
+            self.assertEqual(owner.id,module)
+            self.assertEqual(sum(l.name==label for l in owner.labels),1)
+        self.assertTrue(all(r.target in labels or r.target in expected for r in doc.references))
+
 if __name__=="__main__":
     unittest.main()
