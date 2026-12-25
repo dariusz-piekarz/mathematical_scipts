@@ -1,0 +1,812 @@
+% PRMO-06
+\chapter{Metoda simpleks}
+\label{prmo:ch:simplex-method}
+\providecommand{\atlasref}[2]{#2}
+
+W poprzednich rozdziałach
+wykazaliśmy istnienie
+optymalnego rozwiązania
+bazowego dla problemu
+liniowego o skończonej
+wartości.
+Metoda simpleks
+przekształca jedną
+bazę w drugą,
+wybierając dopuszczalne
+kroki o niepogarszającym
+się koszcie.
+W tym rozdziale
+zakładamy znajomość
+początkowej dopuszczalnej
+bazy. Wyznaczaniem
+takiej bazy oraz
+przeciwdziałaniem
+cyklom zajmiemy się
+w PRMO-07.
+
+\section{Postać bazowa i koszty zredukowane}
+
+Rozważmy problem
+\[
+ \min\{c^{\mathsf T}x:Ax=b,\ x\geq0\},
+\]
+gdzie
+\(A\in\mathbb R^{m\times n}\),
+\(b\in\mathbb R^m\),
+\(c\in\mathbb R^n\),
+\(1\leq m\leq n\)
+i \(\operatorname{rk}A=m\).
+Niech \(B\) będzie
+dopuszczalną bazą,
+a \(N\) jej dopełnieniem,
+w sensie
+Definicji~\ref{prmo:def:basic-feasible-solution}.
+Kolumny i współrzędne
+w blokach numerujemy
+w ustalonej kolejności
+indeksów.
+
+\begin{definicja}[Postać bazowa i koszty zredukowane]
+\label{prmo:def:reduced-costs}
+Niech
+\[
+ \bar b=A_B^{-1}b,
+ \qquad \bar A_N=A_B^{-1}A_N.
+\]
+Wtedy dla punktów
+spełniających równania
+\(Ax=b\) zachodzi
+\[
+ x_B=\bar b-\bar A_Nx_N.
+\]
+Wektor mnożników
+bazowych \(y_B\in\mathbb R^m\)
+określamy przez
+\[
+ A_B^{\mathsf T}y_B=c_B.
+\]
+Wektor kosztów
+zredukowanych
+to
+\[
+ \bar c=c-A^{\mathsf T}y_B.
+\]
+W szczególności
+\(\bar c_B=0\).
+\end{definicja}
+
+Nie należy utożsamiać
+\(\bar c\) z wektorem
+luzów dualnych
+punktu dopuszczalnego,
+zanim nie sprawdzimy
+jego nieujemności.
+Równość \(\bar c_B=0\)
+wynika z definicji
+mnożnika bazowego.
+
+\begin{stwierdzenie}[Równanie kosztu w postaci bazowej]
+\label{prmo:prop:reduced-cost-identity}
+Dla wszystkich \(x\)
+spełniających \(Ax=b\)
+mamy
+\[
+ c^{\mathsf T}x
+       =c_B^{\mathsf T}\bar b+
+            \sum_{j\in N}\bar c_jx_j.
+\]
+Jeżeli \(\bar c_N\geq0\),
+punkt bazowy
+\(x^B\) określony
+przez
+\(x^B_B=\bar b\),
+\(x^B_N=0\)
+jest optymalny,
+a \(y_B\) jest
+optymalny dualnie.
+\end{stwierdzenie}
+\begin{proof}
+Dla \(Ax=b\)
+mamy
+\[
+ c^{\mathsf T}x
+ =y_B^{\mathsf T}b+\bar c^{\mathsf T}x
+ =c_B^{\mathsf T}A_B^{-1}b+
+       \bar c_N^{\mathsf T}x_N.
+\]
+Jeżeli \(\bar c_N\geq0\),
+to z \(\bar c_B=0\)
+wynika
+\(A^{\mathsf T}y_B\leq c\).
+Ponadto
+\[
+ c^{\mathsf T}x^B=c_B^{\mathsf T}\bar b
+                     =b^{\mathsf T}y_B.
+\]
+Zatem
+Stwierdzenie~\ref{prmo:prop:lp-weak-complementarity}
+daje optymalność
+prymalną i dualną.
+\end{proof}
+
+Powyższe równanie
+pokazuje, że dla
+minimalizacji
+ujemny koszt
+zredukowany wskazuje
+potencjalny kierunek
+zmniejszania celu.
+Słowo potencjalny
+jest istotne,
+ponieważ zachowanie
+nieujemności
+zmiennych bazowych
+może uniemożliwić
+dodatni krok.
+
+\section{Kierunek, test ilorazowy i wybór bazy}
+
+Niech \(j\in N\)
+spełnia \(\bar c_j<0\).
+Oznaczmy przez
+\(a_j\) kolumnę
+macierzy \(A\)
+o indeksie \(j\)
+i połóżmy
+\[
+ p=A_B^{-1}a_j\in\mathbb R^m.
+\]
+Kierunek bazowy
+\(d\in\mathbb R^n\)
+określamy przez
+\[
+ d_j=1,\qquad d_B=-p,\qquad
+ d_i=0\quad(i\in N\setminus\{j\}).
+\]
+Wówczas \(Ad=0\).
+Dla \(t\geq0\)
+punkt \(x^B+td\)
+ma współrzędne bazowe
+\(\bar b-tp\),
+a jego koszt wynosi
+\[
+ c^{\mathsf T}x^B+t\bar c_j.
+\]
+
+\begin{twierdzenie}[Test ilorazowy i krok simpleks]
+\label{prmo:thm:simplex-ratio-test}
+Przy powyższych
+założeniach:
+\begin{enumerate}
+\item Jeżeli wszystkie
+      współrzędne \(p\)
+      są niedodatnie,
+      to problem jest
+      nieograniczony od dołu.
+\item W przeciwnym przypadku
+      niech
+\[
+ t_* = \min_{i\in B:\,p_i>0}
+                       \frac{\bar b_i}{p_i}.
+\]
+We współrzędnych
+bazowych indeksy \(i\in B\)
+odnoszą się do
+odpowiednich pozycji
+w uporządkowanym bloku.
+Punkt
+\(x'=x^B+t_*d\)
+jest dopuszczalny.
+Dla każdego indeksu
+\(i_*\in B\)
+realizującego minimum
+zbiór
+\[
+ B'=(B\setminus\{i_*\})\cup\{j\}
+\]
+jest dopuszczalną bazą,
+a \(x'\)
+jej bazowym rozwiązaniem.
+Jeżeli \(t_*>0\),
+koszt maleje ściśle;
+jeżeli \(t_*=0\),
+pozostaje bez zmiany.
+\end{enumerate}
+\end{twierdzenie}
+\begin{proof}
+Jeżeli \(p\leq0\),
+to \(\bar b-tp\geq0\)
+dla wszystkich \(t\geq0\).
+Ponadto
+\(x_j=t\geq0\),
+a pozostałe
+niebazowe współrzędne
+są zerowe.
+Zatem \(x^B+td\)
+jest dopuszczalny
+dla wszystkich \(t\geq0\).
+Koszt
+\(c^{\mathsf T}x^B+t\bar c_j\)
+dąży do \(-\infty\)
+i otrzymujemy
+certyfikat nieograniczoności.
+
+W przeciwnym przypadku
+zbiór indeksów
+w minimum jest
+niepusty i skończony.
+Z \(\bar b\geq0\)
+otrzymujemy \(t_*\geq0\).
+Dla każdego
+\(i\in B\) z \(p_i>0\)
+warunek
+\(\bar b_i-tp_i\geq0\)
+jest równoważny
+\(t\leq\bar b_i/p_i\).
+Dla \(p_i\leq0\)
+nie nakłada dodatkowego
+ograniczenia na \(t\geq0\).
+Stąd \(x^B+td\)
+jest dopuszczalny
+dla \(0\leq t\leq t_*\).
+W punkcie \(t_*\)
+współrzędna \(i_*\)
+zeruje się.
+
+Ponieważ
+\[
+ a_j=\sum_{i\in B}p_i a_i
+\]
+i \(p_{i_*}>0\),
+kolumnę \(a_{i_*}\)
+można wyrazić
+jako kombinację
+\(a_j\) oraz pozostałych
+kolumn z \(B\).
+Nowa rodzina
+kolumn rozpina
+więc tę samą
+\(m\)-wymiarową
+przestrzeń i zawiera
+dokładnie \(m\) wektorów.
+Jest zatem bazą.
+Punkt \(x'\)
+jest zerowy poza \(B'\)
+i spełnia \(Ax'=b\),
+więc
+\(x'_{B'}=A_{B'}^{-1}b\).
+Dopuszczalność
+już wykazano.
+Różnica wartości
+celu to \(t_*\bar c_j\),
+która jest ujemna
+dokładnie wtedy,
+gdy \(t_*>0\).
+\end{proof}
+
+Indeks \(j\) nazywamy
+indeksem zmiennej
+wchodzącej do bazy,
+a \(i_*\) indeksem
+zmiennej wychodzącej.
+Operację zamiany
+tych indeksów
+nazywamy krokiem
+bazowym lub
+obrotem simpleksowym.
+Jeżeli osiągnięcie
+minimum ilorazowego
+następuje dla
+więcej niż jednego
+indeksu, wybór
+wychodzącej zmiennej
+wpływa na nową bazę.
+Jeżeli \(t_*=0\),
+nowa baza reprezentuje
+ten sam punkt.
+W szczególności
+ujemny koszt
+zredukowany nie
+dowodzi sam przez się,
+że bieżący punkt
+jest nieoptymalny:
+może reprezentować
+zdegenerowany punkt
+optymalny przy bazie,
+która nie daje
+dopuszczalnego
+mnożnika dualnego.
+
+\section{Aktualizacja równań bazowych}
+
+W metodzie zapisanej
+na tablicach
+równania opisujemy
+przez
+\[
+ x_i=\bar b_i-\sum_{k\in N}\bar a_{ik}x_k
+                           \qquad(i\in B),
+ \qquad
+ z=z_0+\sum_{k\in N}\bar c_kx_k,
+\]
+gdzie
+\(z_0=c_B^{\mathsf T}\bar b\),
+a \(z=c^{\mathsf T}x\).
+Wybieramy kolumnę
+wchodzącą \(j\in N\)
+i wiersz wychodzący
+\(i_*\in B\)
+z testu ilorazowego.
+
+\begin{stwierdzenie}[Aktualizacja słownika simpleks]
+\label{prmo:prop:simplex-dictionary-update}
+Oznaczmy
+\(\beta=\bar a_{i_*j}>0\).
+Równanie wychodzącego
+wiersza możemy
+rozwiązać względem
+\(x_j\):
+\[
+ x_j=\frac{\bar b_{i_*}}{\beta}
+      -\frac{x_{i_*}}{\beta}
+      -\sum_{k\in N\setminus\{j\}}
+                         \frac{\bar a_{i_*k}}{\beta}x_k.
+\]
+Po podstawieniu
+tego wyrażenia
+we wszystkich
+pozostałych równaniach
+oraz w funkcji celu
+otrzymujemy
+postać bazową dla \(B'\).
+W szczególności
+\[
+ \begin{aligned}
+ z_0'&=z_0+\bar c_j\frac{\bar b_{i_*}}{\beta},\\
+ \bar c'_{i_*}&=-\frac{\bar c_j}{\beta},\\
+ \bar c'_k&=\bar c_k-
+              \frac{\bar c_j\bar a_{i_*k}}{\beta}
+                  \qquad(k\in N\setminus\{j\}).
+ \end{aligned}
+\]
+\end{stwierdzenie}
+\begin{proof}
+Pierwszy wzór
+otrzymujemy przez
+przeniesienie składnika
+\(\beta x_j\)
+na jedną stronę
+i podzielenie przez
+niezerowe \(\beta\).
+Podstawienie
+eliminuje \(x_j\)
+z prawych stron
+pozostałych równań.
+Nowy zbiór zmiennych
+po prawej stronie
+to dokładnie
+\(N'=(N\setminus\{j\})\cup\{i_*\}\).
+Z
+Twierdzenia~\ref{prmo:thm:simplex-ratio-test}
+macierz \(A_{B'}\)
+jest odwracalna.
+Zatem otrzymany
+równoważny układ,
+rozwiązany względem
+zmiennych bazowych,
+musi mieć postać
+\(x_{B'}=A_{B'}^{-1}b-A_{B'}^{-1}A_{N'}x_{N'}\).
+Podstawiając ten sam
+wzór na \(x_j\)
+w równaniu kosztu,
+otrzymujemy podane
+wzory na stałą
+i współczynniki.
+Są to koszty
+zredukowane nowej
+bazy na mocy
+Stwierdzenia~\ref{prmo:prop:reduced-cost-identity}.
+\end{proof}
+
+W klasycznej metodzie
+tablicowej przechowujemy
+całą postać bazową
+i aktualizujemy ją
+za pomocą operacji
+wierszowych.
+W praktyce
+dla dużych macierzy
+przydatna jest
+również postać,
+w której rozwiązujemy
+układy z macierzą
+bazową lub jej
+transpozycją,
+zamiast obliczać
+i przechowywać
+wszystkie współczynniki
+\(A_B^{-1}A_N\).
+Przy rozwiązywaniu układów
+korzystamy m.in. z
+\atlasref{LA-15::thm:lin15-plu}{LA-15: twierdzenia o rozkładzie PLU}.
+Do tego zagadnienia
+wrócimy w PRMO-07.
+
+\section{Algorytm i jego poprawność warunkowa}
+
+Krok metody
+prymalnego simpleksu
+z początkowej
+dopuszczalnej bazy
+wykonujemy według
+następującej procedury.
+
+\begin{enumerate}
+\item Wyznaczamy
+      \(\bar b=A_B^{-1}b\)
+      i mnożnik
+      \(y_B\) z układu
+      \(A_B^{\mathsf T}y_B=c_B\).
+\item Obliczamy
+      koszty zredukowane
+      \(\bar c_N=c_N-A_N^{\mathsf T}y_B\).
+      Jeżeli są
+      nieujemne,
+      kończymy z
+      certyfikatem
+      optimum.
+\item Wybieramy
+      \(j\in N\)
+      z \(\bar c_j<0\)
+      i rozwiązujemy
+      układ \(A_Bp=a_j\).
+\item Jeżeli \(p\leq0\),
+      kończymy z
+      certyfikatem
+      nieograniczoności.
+      W przeciwnym
+      przypadku wykonujemy
+      test ilorazowy.
+\item Zmieniamy
+      bazę i wracamy
+      do punktu 1.
+\end{enumerate}
+
+Jeżeli \(m=0\),
+problem na ortancie
+można rozwiązać
+bez iteracji:
+dla \(c\geq0\)
+optymalny jest
+\(x=0\), a w
+przeciwnym przypadku
+odpowiedni kierunek
+współrzędnościowy
+daje certyfikat
+nieograniczoności.
+Jeżeli \(m=n\)
+i baza jest
+dopuszczalna,
+\(N=\varnothing\)
+i algorytm
+kończy się
+w punkcie 2.
+
+\begin{twierdzenie}[Skończoność w przypadku niezdegenerowanym]
+\label{prmo:thm:simplex-finite-nondegenerate}
+Załóżmy, że początkowa
+baza jest dopuszczalna
+i wszystkie dopuszczalne
+bazy problemu
+są niezdegenerowane.
+Wtedy powyższa
+procedura kończy się
+po skończonej liczbie
+zmian baz,
+zwracając certyfikat
+optimum lub
+nieograniczoności.
+\end{twierdzenie}
+\begin{proof}
+Jeżeli następuje
+zmiana bazy,
+to niezdegenerowanie
+bieżącej bazy
+oznacza
+\(\bar b_i>0\)
+dla wszystkich
+\(i\in B\).
+Każdy iloraz
+w teście ilorazowym
+jest dodatni,
+więc \(t_*>0\).
+Koszt maleje
+ściśle na mocy
+Twierdzenia~\ref{prmo:thm:simplex-ratio-test}.
+Dla ustalonej bazy
+punkt bazowy
+jest jednoznaczny,
+więc nie można
+powrócić do wcześniej
+odwiedzonej bazy.
+Liczba baz
+jest nie większa
+niż \(\binom{n}{m}\).
+Zatem procedura
+wykonuje skończoną
+liczbę zmian
+i musi zakończyć się
+w punkcie 2 lub 4.
+Poprawność obu
+certyfikatów została
+już wykazana.
+\end{proof}
+
+W przypadku
+zdegenerowanym
+różne bazy mogą
+opisywać ten sam
+punkt, a koszt
+może pozostać
+stały przez kilka
+kolejnych kroków.
+Powyższy dowód
+nie zapewnia wtedy
+skończoności.
+Reguły wyboru
+zapobiegające
+cyklom będą
+przedmiotem PRMO-07.
+Nawet w niezdegenerowanym
+przypadku ograniczenie
+liczby baz przez
+\(\binom{n}{m}\)
+nie jest oszacowaniem
+wielomianowym
+w ogólnych wymiarach.
+
+\begin{przyklad}[Ujemny koszt zredukowany w optimum zdegenerowanym]
+\label{prmo:ex:simplex-degenerate-optimum}
+Rozważmy problem
+\[
+ \min\{-x_2:x_1+x_2=0,\ x_1,x_2\geq0\}.
+\]
+Jedyny dopuszczalny
+punkt to \((0,0)\).
+Dla bazy \(B=\{1\}\)
+mamy
+\(\bar b=0\),
+\(y_B=0\)
+i \(\bar c_2=-1\).
+Test ilorazowy
+daje \(t_*=0\),
+więc baza zmienia
+się na \(\{2\}\),
+ale punkt nie
+ulega zmianie.
+Dla nowej bazy
+mnożnik to \(y_B=-1\),
+a koszt zredukowany
+zmiennej \(x_1\)
+wynosi jeden.
+Otrzymujemy
+certyfikat optimum,
+chociaż bieżący punkt
+był optymalny już
+przed zmianą bazy.
+\end{przyklad}
+
+\section{Pełny przykład tablicowy i interpretacja geometryczna}
+
+\begin{przyklad}[Dwa kroki simpleksu]
+\label{prmo:ex:simplex-tableau}
+Rozważmy
+\[
+ \begin{aligned}
+ &\max &&3u+2v,\\
+ &\text{przy}&&u+v\leq4,\quad u\leq2,\quad v\leq3,\\
+ &&&u,v\geq0.
+ \end{aligned}
+\]
+Przechodzimy do
+minimalizacji
+\(z=-3u-2v\)
+i wprowadzamy
+zmienne luzu
+\(s_1,s_2,s_3\geq0\):
+\[
+ u+v+s_1=4,\qquad u+s_2=2,\qquad v+s_3=3.
+\]
+Możemy rozpocząć
+od bazy
+\(\{s_1,s_2,s_3\}\).
+W słowniku początkowym
+\[
+ \begin{aligned}
+ s_1&=4-u-v,\\
+ s_2&=2-u,\\
+ s_3&=3-v,\\
+ z&=-3u-2v.
+ \end{aligned}
+\]
+Koszty zredukowane
+\(u,v\)
+wynoszą odpowiednio
+\(-3,-2\).
+Wybierzmy \(u\)
+jako zmienną
+wchodzącą.
+Test ilorazowy
+daje
+\(\min\{4/1,2/1\}=2\);
+zmienna \(s_2\)
+wychodzi.
+Podstawiając
+\(u=2-s_2\)
+otrzymujemy
+\[
+ \begin{aligned}
+ s_1&=2+s_2-v,\\
+ u&=2-s_2,\\
+ s_3&=3-v,\\
+ z&=-6+3s_2-2v.
+ \end{aligned}
+\]
+Baza to
+\(\{s_1,u,s_3\}\),
+a punkt
+w pierwotnych
+współrzędnych
+to \((2,0)\).
+Wprowadzamy \(v\)
+ze względu na
+ujemny koszt \(-2\).
+Test ilorazowy
+daje
+\(\min\{2/1,3/1\}=2\),
+więc wychodzi \(s_1\).
+Podstawiamy
+\(v=2+s_2-s_1\)
+i dostajemy
+\[
+ \begin{aligned}
+ v&=2+s_2-s_1,\\
+ u&=2-s_2,\\
+ s_3&=1-s_2+s_1,\\
+ z&=-10+s_2+2s_1.
+ \end{aligned}
+\]
+Nowa baza to
+\(\{v,u,s_3\}\).
+Oba koszty
+zredukowane
+są nieujemne,
+więc punkt
+\((u,v)=(2,2)\)
+jest optymalny.
+Minimalna wartość
+\(z\) wynosi \(-10\),
+a maksymalna
+wartość pierwotnego
+celu to \(10\).
+
+Poniższe tablice
+przedstawiają
+te same równania
+w postaci
+\(x_i+\sum_k\bar a_{ik}x_k=\bar b_i\),
+a wiersz \(z\)
+w postaci
+współczynników
+\((z_0,\bar c_N)\).
+\[
+\begin{array}{c|r|rr}
+ &\bar b&u&v\\\hline
+ s_1&4&1&1\\
+ s_2&2&1&0\\
+ s_3&3&0&1\\\hline
+ z&0&-3&-2
+\end{array}
+\quad
+\begin{array}{c|r|rr}
+ &\bar b&s_2&v\\\hline
+ s_1&2&-1&1\\
+ u&2&1&0\\
+ s_3&3&0&1\\\hline
+ z&-6&3&-2
+\end{array}
+\quad
+\begin{array}{c|r|rr}
+ &\bar b&s_2&s_1\\\hline
+ v&2&-1&1\\
+ u&2&1&0\\
+ s_3&1&1&-1\\\hline
+ z&-10&1&2
+\end{array}
+\]
+Nie należy
+odczytywać ostatniego
+wiersza jako
+równania o takiej
+samej konwencji znaków
+jak wiersze bazowe.
+
+Możemy również
+wyznaczyć jawny
+certyfikat dualny
+dla minimalizacji.
+W kolejności
+\((u,v,s_1,s_2,s_3)\)
+macierz ograniczeń
+i koszt są równe
+\[
+ A=\begin{pmatrix}
+ 1&1&1&0&0\\
+ 1&0&0&1&0\\
+ 0&1&0&0&1
+ \end{pmatrix},
+ \qquad
+ c=\begin{pmatrix}-3&-2&0&0&0\end{pmatrix}^{\mathsf T}.
+\]
+Dla bazy
+\(\{v,u,s_3\}\)
+układ
+\(A_B^{\mathsf T}y_B=c_B\)
+daje
+\(y_B=(-2,-1,0)^{\mathsf T}\).
+Mamy
+\(A^{\mathsf T}y_B=(-3,-2,-2,-1,0)^{\mathsf T}\leq c\)
+i
+\[
+ b^{\mathsf T}y_B=4(-2)+2(-1)+3\cdot0=-10.
+\]
+Certyfikat nie
+zależy od poprawności
+odtworzenia całej
+ścieżki algorytmu:
+wystarczy sprawdzić
+dopuszczalność obu
+punktów i równość
+ich wartości.
+\end{przyklad}
+
+\begin{center}
+\begin{minipage}{0.94\linewidth}
+\centering
+\begin{tikzpicture}[x=1.1cm,y=1.1cm,>=stealth]
+\fill[blue!13] (0,0)--(2,0)--(2,2)--(1,3)--(0,3)--cycle;
+\draw[gray!85!black,->] (-.2,0)--(3.4,0) node[right] {\(u\)};
+\draw[gray!85!black,->] (0,-.2)--(0,3.8) node[above] {\(v\)};
+\draw[blue!65!black,thick] (0,0)--(2,0)--(2,2)--(1,3)--(0,3)--cycle;
+\draw[orange!80!black,very thick,->] (0,0)--(2,0);
+\draw[orange!80!black,very thick,->] (2,0)--(2,2);
+\fill[orange!80!black] (0,0) circle (1.7pt) node[below left] {\(0\)};
+\fill[orange!80!black] (2,0) circle (1.7pt) node[below] {\((2,0)\)};
+\fill[orange!80!black] (2,2) circle (1.7pt) node[above right] {\((2,2)\)};
+\draw[teal!70!black,dashed,thick] (.93,3.6)--(3.25,.125);
+\node[teal!70!black] at (3.15,3) {\(3u+2v=10\)};
+\node[blue!70!black] at (.6,1.3) {\(P\)};
+\end{tikzpicture}
+
+\small Ścieżka wierzchołków
+\((0,0)\to(2,0)\to(2,2)\).
+W obu krokach cel maksymalizowany ściśle rośnie;
+poziomica optymalna podpiera wielościan w ostatnim punkcie.
+\end{minipage}
+\end{center}
+
+Wynik tego rozdziału
+dotyczy metody
+prymalnego simpleksu
+z już dostępną
+bazą dopuszczalną.
+W kolejnym rozdziale
+uzupełnimy procedurę
+o fazę poszukiwania
+dopuszczalności,
+regułę Blanda
+i wariant dualny,
+a także omówimy
+wydajniejsze
+aktualizacje baz
+w obliczeniach.
