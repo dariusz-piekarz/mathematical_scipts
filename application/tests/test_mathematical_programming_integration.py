@@ -588,5 +588,31 @@ class ProgrammingIntegration(unittest.TestCase):
             self.assertEqual(sum(l.name==label for l in owner.labels),1)
         self.assertTrue(all(r.target in labels or r.target in refs for r in doc.references))
 
+    def test_primal_dual_saddle_identity_and_refs(self):
+        root=ROOT/"chapters/pl"
+        p=next((root/"mathematical_programming").glob("27-*.tex"))
+        doc=parse_document(p.read_text(encoding="utf-8"),p.relative_to(ROOT).as_posix())
+        self.assertEqual(doc.id,"PRMO-27")
+        self.assertFalse(doc.warnings,doc.warnings)
+        labels={l.name for l in doc.labels}
+        self.assertEqual(len(labels),len(doc.labels))
+        for name in ("prmo:thm:pdhg-ergodic","prmo:thm:extragradient","prmo:thm:mirror-prox-gap"):
+            self.assertIn(name,labels)
+        for previous in (root/"mathematical_programming").glob("*.tex"):
+            if previous!=p:
+                old=parse_document(previous.read_text(encoding="utf-8"),previous.relative_to(ROOT).as_posix())
+                labels.update(l.name for l in old.labels)
+        refs={r.target for r in doc.references if r.command=="atlasref"}
+        expected={"AWY-19::awy:ex:minimax-equality-no-saddle","AWY-12::awy:thm:fenchel-moreau-lcs","AWY-23::awy:thm:prox-resolvent","AWY-22::awy:thm:subgradient-maximal-banach","AWY-22::awy:prop:maximal-graph-closure","AWY-28::awy:def:variational-inequality","GWY-04::gwy:thm:projection-variational","AWY-25::awy:def:bregman-divergence","AWY-25::awy:prop:bregman-three-point"}
+        self.assertEqual(refs,expected)
+        for ref in refs:
+            mod,label=ref.split("::")
+            family="convex_analysis" if mod.startswith("AWY") else "convex_geometry"
+            path=next((root/family).glob(mod.split("-")[1]+"-*.tex"))
+            owner=parse_document(path.read_text(encoding="utf-8"),path.relative_to(ROOT).as_posix())
+            self.assertEqual(owner.id,mod)
+            self.assertEqual(sum(l.name==label for l in owner.labels),1)
+        self.assertTrue(all(r.target in labels or r.target in refs for r in doc.references))
+
 if __name__=="__main__":
     unittest.main()
