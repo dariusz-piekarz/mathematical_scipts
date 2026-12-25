@@ -195,5 +195,29 @@ class ConvexAnalysisIntegration(unittest.TestCase):
             self.assertEqual(sum(l.name==label for l in owner.labels),1)
         self.assertTrue(all(r.target in labels or r.target in expected for r in doc.references))
 
+    def test_subgradient_identity_and_refs(self):
+        paths=sorted((ROOT/"chapters/pl/convex_analysis").glob("*.tex"))[:8]
+        docs=[parse_document(p.read_text(encoding="utf-8"),p.relative_to(ROOT).as_posix()) for p in paths]
+        doc=docs[7]
+        self.assertEqual(doc.id,"AWY-08")
+        self.assertEqual(doc.domain,"analiza wypukła")
+        self.assertFalse(doc.warnings)
+        labels=[label.name for d in docs for label in d.labels]
+        self.assertEqual(len(labels),len(set(labels)))
+        for name in ("awy:def:subgradient","awy:thm:subgradient-directional-characterization","awy:thm:interior-subgradient-support","awy:thm:ri-subgradient","awy:thm:subgradient-singleton-gateaux"):
+            self.assertIn(name,labels)
+        root=ROOT/"chapters/pl";rtpc=next((root/"extended_differentiation_integration").glob("17-*.tex"));fsg=next((root/"function_space_geometry").glob("04-*.tex"));fa6=next((root/"functional_analysis").glob("06-*.tex"));fa9=next((root/"functional_analysis").glob("09-*.tex"))
+        expected={f"FSG-04::{label}":fsg for label in ("def:subgrad16","prop:subgrad16","ex:norm-subgrad16")}
+        expected.update({f"FA-06::{label}":fa6 for label in ("thm:hb-real","thm:hb-normed")})
+        expected["FA-09::cor:alaoglu-norm"]=fa9
+        expected["RTPC-17::thm:l1-gateaux14"]=rtpc
+        self.assertEqual({r.target for r in doc.references if r.command=="atlasref"},set(expected))
+        for target,path in expected.items():
+            owner=parse_document(path.read_text(encoding="utf-8"),path.relative_to(ROOT).as_posix())
+            module,label=target.split("::")
+            self.assertEqual(owner.id,module)
+            self.assertEqual(sum(l.name==label for l in owner.labels),1)
+        self.assertTrue(all(r.target in labels or r.target in expected for r in doc.references))
+
 if __name__=="__main__":
     unittest.main()
