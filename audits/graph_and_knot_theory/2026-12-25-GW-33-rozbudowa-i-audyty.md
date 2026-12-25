@@ -29,3 +29,6 @@ Sześć pełnych przykładów: węzeł trywialny, trójlistnik, ósemkowy, dwa t
 
 ## Kontrola końcowa
 Blob `563ecfefdd2220859c0a99ee2e2db4b182ea806a`. Reader: 65 dokumentów, 1640 etykiet, 1426/1426 odsyłaczy, 0 ostrzeżeń/niejednoznacznych/brakujących/duplikatów, context 0. Strict 65/65 exit 0. Pełny lokalny PDF gw33c: 770 stron, 5089174 B, bez ostrzeżeń i błędów; oględziny 749–760 (cały rozdział 750–760), trzy rysunki czytelne i osadzone przy właściwych miejscach, bez kolizji.
+
+## Formalny odbiór (2026-12-25)
+Źródło `46f9b3b2a779ff0c7ebf18d3c7791a6afbe8fcc4`: dedykowany GW33 51710112909, canonical 51710112931, router3 51710113110, router2 51710113116, scope 51710112986, polszczyzna 51710112924, mapa 51710112932, notation 51710112945 PASS. Canonical potwierdzony na poziomie zadania. Odrębne przebiegi AM I/II 51710121232 i 51710121158 zatrzymały się na etapie scope; ich walidacje pominięto, a źródła AM I/II i ich konfiguracje nie były zmieniane. Nie jest to globalny odbiór całej biblioteki.
