@@ -27,3 +27,9 @@ Reader 65 dokumentów, 1639 etykiet, 1410/1410 odsyłaczy, zero parse/ambiguous/
 
 ## Kontrola końcowa
 6 sekcji, 8 dowodów, 4 pełne przykłady, 1 TikZ. Blob b3526526cf642ec40a86e81898cfd0966fd1a12b. Doprecyzowano dodatkowo rząd operatora rank-one jako co najwyżej jeden (zero dla ψ=0) i zakres niezmiennika d≤0, spójność/typ gładki rozmaitości w odpowiednich twierdzeniach. 2473 grup dokładnych PASS, strict65/65 exit0. Końcowy Reader i context jak wyżej. Pełny lokalny PDF 768 stron, 5076073 B; gw28d/gw28e bez ostrzeżeń lub błędów. Wizualnie sprawdzono fizyczne 699–710, cały rozdział 700–708 i sąsiedztwo. Istniejąca ilustracja zachowana bez kolizji.
+
+## Odbiór formalny
+- Dokładny commit źródłowy f20b8ae4dfa412eabfb7de4cc26d1db4ea5e4757, blob b3526526cf642ec40a86e81898cfd0966fd1a12b.
+- GW28 51706358988 job159839598283 PASS (2473 modeli, strict); canonical51706359020 job159839598916, notation51706359040, Polish51706358974, scope51706358952, routery51706359155/51706359176 PASS. Pełny router PDF pominięty zgodnie z zakresem; pełny lokalny skład i Reader wykonane.
+- Pełny lokalny PDF 768 stron 5076073 B, gw28d/gw28e bez ostrzeżeń; wizualnie 699–710.
+- Canonical PASS 51706359020; Reader 65 dokumentów, 1410/1410 odsyłaczy, 1639 etykiet, context 0, strict65/65 exit0.
