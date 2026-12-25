@@ -7,6 +7,15 @@ from backend.latex_parser import parse_document
 from backend.generator import MODULE_ID, PROJECT_TEMPLATE_KEYS
 
 class ConvexAnalysisIntegration(unittest.TestCase):
+    def test_polish_dual_space_terminology(self):
+        forbidden = re.compile(r"\b(?:dual|bidual|przeddual)(?:em|u|e|a|owi|ach|ami|om|y)?\b", re.IGNORECASE)
+        for book in ("convex_analysis", "convex_geometry"):
+            for path in (ROOT / "chapters/pl" / book).glob("*.tex"):
+                text = path.read_text(encoding="utf-8")
+                # Internal stable identifiers are not Polish mathematical prose.
+                text = re.sub(r"\\(?:label|ref|atlasref)\{[^{}]*\}", "", text)
+                self.assertIsNone(forbidden.search(text), path)
+
     def test_book_order_and_template(self):
         manifest=json.loads((ROOT/"catalog/books.json").read_text(encoding="utf-8"))
         book=next(b for b in manifest["books"] if b["id"]=="convex_analysis" and b["language"]=="pl")
