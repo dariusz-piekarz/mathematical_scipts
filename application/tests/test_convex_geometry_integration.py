@@ -61,5 +61,27 @@ class ConvexGeometryIntegration(unittest.TestCase):
         self.assertIn("gwy:thm:ri-affine-image",labels)
         self.assertTrue(all(r.target in labels for r in doc.references),doc.references)
 
+    def test_cone_reader_identity_and_refs(self):
+        names=("01-zbiory-wypukle-i-otoczki.tex","02-wnetrze-wzgledne-domkniecie-i-brzeg.tex",
+               "03-stozki-i-kierunki-recesji.tex")
+        docs=[]
+        for name in names:
+            path=ROOT/"chapters/pl/convex_geometry"/name
+            docs.append(parse_document(path.read_text(encoding="utf-8"),path.relative_to(ROOT).as_posix()))
+        doc=docs[2]
+        self.assertEqual(doc.id,"GWY-03")
+        self.assertEqual(doc.domain,"geometria wypukła")
+        self.assertFalse(doc.warnings)
+        labels=[label.name for d in docs for label in d.labels]
+        self.assertEqual(len(labels),len(set(labels)))
+        self.assertIn("gwy:thm:bounded-recession",labels)
+        self.assertIn("gwy:def:dual-polar-cone",labels)
+        fa=next((ROOT/"chapters/pl/functional_analysis").glob("07-*.tex"))
+        owner=parse_document(fa.read_text(encoding="utf-8"),fa.relative_to(ROOT).as_posix())
+        self.assertEqual(owner.id,"FA-07")
+        self.assertEqual(sum(l.name=="def:polar" for l in owner.labels),1)
+        self.assertEqual({r.target for r in doc.references if r.command=="atlasref"},{"FA-07::def:polar"})
+        self.assertTrue(all(r.target in labels or r.target=="FA-07::def:polar" for r in doc.references))
+
 if __name__=="__main__":
     unittest.main()
