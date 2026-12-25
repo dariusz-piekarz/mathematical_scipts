@@ -433,6 +433,23 @@ class RoutingTests(unittest.TestCase):
                 self.assertIn("test_rrz_interactive_figures_browser.py", source)
                 self.assertNotIn(f"./.github/workflows/{workflow}", router)
                 continue
+            if group == "gwy":
+                # GWY has a dedicated workflow on source/manifest changes;
+                # no redundant full structural-router call.
+                self.assertEqual(ids, ("convex_geometry",))
+                source = (WORKFLOWS / "convex-geometry-validation.yml").read_text(encoding="utf-8")
+                for event in ("push", "pull_request"):
+                    block = re.search(r"^  " + event + r":\n((?:    [^\n]*\n)+)", source, re.M)
+                    self.assertIsNotNone(block, event)
+                    self.assertIn("biblioteka-matematyczna-iteracja-6", block[1])
+                    for path in ("books/pl/convex_geometry.tex", "chapters/pl/convex_geometry/**",
+                                 "catalog/convex_geometry_manifest.json", "application/config/preambles/GWY.tex",
+                                 "tools/tests/test_convex_geometry_ch*.py"):
+                        self.assertIn(f"      - '{path}'", block[1], (event, path))
+                self.assertIn("latexmk -pdf", source)
+                self.assertIn("generate_measure_manifests.py --book GWY --check", source)
+                self.assertNotIn("./.github/workflows/convex-geometry-validation.yml", router)
+                continue
             if group == "az1":
                 # AZ I retains its dedicated full validation on ordinary and
                 # structural changes; a reusable router call would duplicate it.

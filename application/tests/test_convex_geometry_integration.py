@@ -45,5 +45,21 @@ class ConvexGeometryIntegration(unittest.TestCase):
             self.assertEqual(sum(l.name==label for l in owner.labels),1)
         self.assertTrue(all(r.target in labels or r.target in expected for r in doc.references),doc.references)
 
+    def test_relative_interior_reader_identity_and_refs(self):
+        names=("01-zbiory-wypukle-i-otoczki.tex","02-wnetrze-wzgledne-domkniecie-i-brzeg.tex")
+        docs=[]
+        for name in names:
+            path=ROOT/"chapters/pl/convex_geometry"/name
+            docs.append(parse_document(path.read_text(encoding="utf-8"),path.relative_to(ROOT).as_posix()))
+        doc=docs[1]
+        self.assertEqual(doc.id,"GWY-02")
+        self.assertEqual(doc.domain,"geometria wypukła")
+        self.assertFalse(doc.warnings)
+        labels=[label.name for d in docs for label in d.labels]
+        self.assertEqual(len(labels),len(set(labels)))
+        self.assertIn("gwy:thm:ri-segment",labels)
+        self.assertIn("gwy:thm:ri-affine-image",labels)
+        self.assertTrue(all(r.target in labels for r in doc.references),doc.references)
+
 if __name__=="__main__":
     unittest.main()
