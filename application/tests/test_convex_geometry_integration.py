@@ -200,5 +200,19 @@ class ConvexGeometryIntegration(unittest.TestCase):
             self.assertIn(name,labels)
         self.assertTrue(all(r.target in labels for r in doc.references))
 
+    def test_tverberg_reader_identity_and_refs(self):
+        paths=sorted((ROOT/"chapters/pl/convex_geometry").glob("0[123456789]-*.tex"))
+        docs=[parse_document(p.read_text(encoding="utf-8"),p.relative_to(ROOT).as_posix()) for p in paths]
+        self.assertEqual(len(docs),9)
+        doc=docs[8]
+        self.assertEqual(doc.id,"GWY-09")
+        self.assertEqual(doc.domain,"geometria wypukła")
+        self.assertFalse(doc.warnings)
+        labels=[label.name for d in docs for label in d.labels]
+        self.assertEqual(len(labels),len(set(labels)))
+        for name in ("gwy:thm:colorful-caratheodory","gwy:thm:tverberg","gwy:thm:colorful-helly","gwy:thm:fractional-helly"):
+            self.assertIn(name,labels)
+        self.assertTrue(all(r.target in labels for r in doc.references))
+
 if __name__=="__main__":
     unittest.main()
