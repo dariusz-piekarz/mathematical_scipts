@@ -1,0 +1,894 @@
+% PRMO-30
+\chapter{Sekwencyjne programowanie kwadratowe}
+\label{prmo:ch:sqp}
+\providecommand{\atlasref}[2]{#2}
+
+Sekwencyjne
+programowanie
+kwadratowe (SQP)
+wykorzystuje
+lokalne modele
+kwadratowe
+funkcji celu
+i linearyzacje
+ograniczeń.
+Każdy krok
+jest rozwiązaniem
+podproblemu
+programowania
+kwadratowego,
+a mnożniki
+tego podproblemu
+stanowią nowe
+przybliżenia
+mnożników
+nieliniowych
+warunków KKT.
+
+\section{Podproblem SQP}
+
+Rozważamy
+\[
+ \min_x f(x)
+ \quad\text{przy}\quad
+ g_i(x)\leq0\ (1\leq i\leq m),
+ \quad h_j(x)=0\ (1\leq j\leq p),
+\]
+gdzie
+\(f,g_i,h_j:\mathbb R^n\to\mathbb R\)
+są klasy \(C^2\).
+Używamy
+lagranżjanu
+z Definicji~\ref{prmo:def:nlp-kkt}
+\[
+ \mathcal L(x,\lambda,\eta)=
+ f(x)+\sum_{i=1}^m\lambda_i g_i(x)
+                  +\sum_{j=1}^p\eta_j h_j(x).
+\]
+Mnożniki
+nierównościowe
+są nieujemne.
+
+\begin{definicja}[Podproblem sekwencyjnego programu kwadratowego]
+\label{prmo:def:sqp-subproblem}
+Dla bieżącego
+punktu \(x\)
+oraz symetrycznej
+macierzy modelu
+\(B\in\mathbb R^{n\times n}\)
+rozważamy
+\[
+ \begin{aligned}
+ \min_{d\in\mathbb R^n}\;&
+         \nabla f(x)^{\mathsf T}d+\tfrac12d^{\mathsf T}Bd,\\
+ \text{przy }&
+         g_i(x)+\nabla g_i(x)^{\mathsf T}d\leq0,\\
+ &       h(x)+Dh(x)d=0.
+ \end{aligned}
+\]
+Jeżeli otrzymamy
+rozwiązanie d
+i jego mnożniki
+\((\widehat\lambda,\widehat\eta)\),
+wybieramy
+nowy punkt
+\(x^+=x+\alpha d\)
+dla \(\alpha\in(0,1]\).
+Mnożniki
+podproblemu
+można wykorzystać
+jako przybliżenia
+mnożników oryginalnego
+programu.
+\end{definicja}
+
+Naturalny wybór
+to
+\(B=\nabla_{xx}^2\mathcal L(x,\lambda,\eta)\)
+lub dodatnio
+określone
+przybliżenie
+quasi-Newtonowskie
+z PRMO-20.
+Nawet jeżeli
+oryginalne
+zadanie jest
+wykonalne,
+linearyzacja
+w dowolnym
+punkcie może
+być sprzeczna.
+Na przykład dla
+\(h(x)=x^2-1\)
+w punkcie
+\(x=0\)
+warunek
+liniowy to
+\(-1+0\cdot d=0\).
+Nie istnieje
+dopuszczalny krok.
+Potrzebne mogą
+być zatem
+podproblemy
+przywracania
+dopuszczalności
+lub dodatkowe
+zmienne luzu
+z karą.
+
+\section{Związek SQP z metodą Newtona}
+
+Rozważmy najpierw
+zadanie jedynie
+z ograniczeniami
+równościowymi.
+Niech
+\(h:\mathbb R^n\to\mathbb R^p\).
+Układ
+stacjonarności
+oraz dopuszczalności
+ma postać
+\[
+ F(x,\eta)=
+ \begin{pmatrix}
+ \nabla f(x)+Dh(x)^{\mathsf T}\eta\\h(x)
+ \end{pmatrix}=0.
+\]
+Pochodna F to
+macierz blokowa
+\[
+ DF(x,\eta)=
+ \begin{pmatrix}
+ \nabla_{xx}^2\mathcal L(x,\eta)&Dh(x)^{\mathsf T}\\
+ Dh(x)&0
+ \end{pmatrix}.
+\]
+
+\begin{lemat}[Odwracalność macierzy KKT]
+\label{prmo:lem:sqp-kkt-nonsingular}
+Niech
+\(H\in\mathbb R^{n\times n}\)
+będzie symetryczna,
+a
+\(A\in\mathbb R^{p\times n}\)
+ma pełny rząd
+wierszowy.
+Jeżeli
+\[
+ d^{\mathsf T}Hd>0
+                   \quad(d\in\ker A\setminus\{0\}),
+\]
+to macierz
+\[
+ M=\begin{pmatrix}H&A^{\mathsf T}\\A&0\end{pmatrix}
+\]
+jest odwracalna.
+\end{lemat}
+\begin{proof}
+Niech
+\(M(d,v)^{\mathsf T}=0\).
+Mamy
+\(Ad=0\)
+i
+\(Hd+A^{\mathsf T}v=0\).
+Mnożąc
+drugie równanie
+z lewej przez \(d^{\mathsf T}\),
+otrzymujemy
+\[
+ d^{\mathsf T}Hd+(Ad)^{\mathsf T}v=0.
+\]
+Z \(Ad=0\)
+i dodatniej
+określoności
+na jądrze \(A\)
+wynika \(d=0\).
+Wtedy
+\(A^{\mathsf T}v=0\),
+a pełny rząd
+wierszowy \(A\)
+wymusza \(v=0\).
+Kwadratowa macierz
+\(M\) ma zerowe
+jądro, więc jest
+odwracalna.
+\end{proof}
+
+\begin{twierdzenie}[Krok SQP i krok Newtona układu KKT]
+\label{prmo:thm:sqp-newton-equivalence}
+Niech
+\(Dh(x)\)
+ma pełny rząd
+wierszowy,
+\(B=\nabla_{xx}^2\mathcal L(x,\eta)\)
+i niech B
+będzie dodatnio
+określona na
+\(\ker Dh(x)\).
+Wówczas równościowy
+podproblem SQP
+ma jedyne
+rozwiązanie d
+i jedyny mnożnik
+\(\widehat\eta\).
+Pełna aktualizacja
+\[
+ (x^+,\eta^+)=(x+d,\widehat\eta)
+\]
+jest identyczna
+z krokiem Newtona
+dla równania
+\(F(x,\eta)=0\).
+\end{twierdzenie}
+\begin{proof}
+Oznaczmy
+\(A=Dh(x)\).
+Ponieważ \(A\) jest
+suriektywne,
+układ
+\(Ad=-h(x)\)
+ma rozwiązanie
+i opisuje
+niepustą
+podprzestrzeń
+afiniczną
+równoległą do
+\(\ker A\).
+Na tej
+podprzestrzeni
+model kwadratowy
+jest silnie
+wypukły
+(forma \(B\)
+jest dodatnia
+na jądrze,
+a w skończonym
+wymiarze ma
+dodatnie minimum
+na jego sferze
+jednostkowej,
+o ile jądro
+nie jest zerowe).
+Jeżeli jądro
+jest zerowe,
+pozostaje jeden
+punkt dopuszczalny.
+W obu przypadkach
+minimum istnieje
+i jest jedyne.
+Gradient modelu
+w minimum
+jest prostopadły
+do \(\ker A\),
+zatem istnieje
+mnożnik
+\(\widehat\eta\)
+taki, że
+\[
+ Bd+A^{\mathsf T}\widehat\eta=-\nabla f(x),
+ \qquad Ad=-h(x).
+\]
+Jednoznaczność
+mnożnika wynika
+z pełnego
+rzędu A.
+Z kolei
+krok Newtona
+\((d,\Delta\eta)\)
+dla \(F\)
+spełnia
+\[
+ \begin{pmatrix}
+ B&A^{\mathsf T}\\A&0
+ \end{pmatrix}
+ \begin{pmatrix}d\\\Delta\eta\end{pmatrix}
+ =
+ -\begin{pmatrix}\nabla f(x)+A^{\mathsf T}\eta\\h(x)
+ \end{pmatrix}.
+\]
+Macierz jest
+odwracalna
+na mocy
+poprzedniego
+lematu.
+Po podstawieniu
+\(\widehat\eta=\eta+\Delta\eta\)
+otrzymujemy
+dokładnie układ
+KKT podproblemu.
+\end{proof}
+
+\section{Lokalna zbieżność}
+
+\begin{twierdzenie}[Kwadratowa zbieżność pełnego SQP]
+\label{prmo:thm:sqp-local-quadratic}
+Niech
+\((x_*,\eta_*)\)
+spełnia
+równościowe
+warunki KKT,
+\(Dh(x_*)\)
+ma pełny rząd
+wierszowy,
+a
+\(\nabla_{xx}^2\mathcal L(x_*,\eta_*)\)
+jest dodatnio
+określona na
+\(\ker Dh(x_*)\).
+Załóżmy, że
+pochodna \(F\) układu
+KKT jest
+Lipschitzowska
+w pewnym otoczeniu
+\((x_*,\eta_*)\).
+Wówczas
+równościowa metoda SQP
+z dokładnym
+hesjanem
+lagranżjanu,
+rozwiązaniami
+podproblemów
+i pełnymi krokami
+dla dostatecznie
+bliskich danych
+początkowych
+zbiega
+kwadratowo do
+\((x_*,\eta_*)\).
+\end{twierdzenie}
+\begin{proof}
+Pełny rząd
+Dh zachowuje
+się w pobliskich
+punktach
+przez ciągłość.
+Dodatnia
+określoność
+hesjanu na
+odpowiednim jądrze
+również się
+zachowuje.
+Gdyby dla
+punktów
+\((x_k,\eta_k)\to(x_*,\eta_*)\)
+nie zachodziła,
+istniałyby
+jednostkowe wektory
+\(d_k\in\ker Dh(x_k)\)
+z
+\(d_k^{\mathsf T}
+\nabla_{xx}^2\mathcal L(x_k,\eta_k)d_k\leq0\).
+Po przejściu
+do podciągu
+\(d_k\to d\)
+otrzymalibyśmy
+\(\|d\|_2=1\),
+\(Dh(x_*)d=0\)
+i niedodatnią
+wartość formy
+w rozwiązaniu,
+sprzeczną
+z założeniem.
+W szczególności
+podproblemy
+SQP i odpowiadające
+im kroki Newtona
+są równoważne
+według
+Twierdzenia~\ref{prmo:thm:sqp-newton-equivalence}
+w pewnym otoczeniu.
+
+Piszemy
+\(z=(x,\eta)\),
+\(z_*=(x_*,\eta_*)\)
+i
+\(J=DF(z_*)\).
+Z
+Lematu~\ref{prmo:lem:sqp-kkt-nonsingular}
+macierz \(J\)
+jest odwracalna.
+Niech
+\(M>0\)
+będzie lokalną
+stałą Lipschitza
+\(DF\).
+Wybieramy
+kulę domkniętą
+o promieniu
+\(r>0\)
+dostatecznie małym,
+by spełniała
+poprzednie
+warunki i
+\(Mr\leq1/(2\|J^{-1}\|_2)\).
+Wtedy
+\[
+ \|DF(z)v\|_2\geq
+ \|Jv\|_2-\|(DF(z)-J)v\|_2
+ \geq\frac{\|v\|_2}{2\|J^{-1}\|_2}.
+\]
+Stąd \(DF(z)\)
+jest odwracalna
+i
+\(\|DF(z)^{-1}\|_2\leq2\|J^{-1}\|_2\).
+Dla
+\(e=z-z_*\)
+z twierdzenia
+podstawowego
+rachunku całkowego
+\[
+ F(z)=\int_0^1 DF(z_*+te)e\,dt.
+\]
+Pełny krok
+Newtona daje
+\[
+ z^+-z_*=
+ DF(z)^{-1}\int_0^1
+             (DF(z)-DF(z_*+te))e\,dt.
+\]
+Zatem
+\[
+ \begin{aligned}
+ \|z^+-z_*\|_2
+ &\leq2\|J^{-1}\|_2
+             \int_0^1 M(1-t)\|e\|_2^2\,dt\\
+ &=M\|J^{-1}\|_2\|e\|_2^2.
+ \end{aligned}
+\]
+Dla wybranego
+promienia
+prawa strona
+jest nie większa
+niż połowa
+\(\|e\|_2\).
+Indukcja względem
+liczby iteracji
+daje pozostawanie
+w kuli,
+zbieżność
+i kwadratowe
+tempo.
+\end{proof}
+
+W przypadku
+nierówności
+możemy uzyskać
+analogiczny
+lokalny wynik,
+jeżeli aktywny
+zbiór w rozwiązaniu
+jest prawidłowo
+zidentyfikowany
+i jest dalej
+traktowany
+jako zbiór
+równości w
+podproblemach.
+Przy ścisłej
+komplementarności
+mnożniki
+aktywnych nierówności
+w rozwiązaniu
+są dodatnie,
+więc wystarczająco
+bliskie przybliżenia
+mnożników pozostają
+dodatnie,
+a nieaktywne
+ograniczenia
+pozostają nieaktywne
+przez ciągłość:
+przy małym kroku
+również ich
+linearyzacje są
+ściśle ujemne.
+LICQ i dodatniość
+hesjanu lagranżjanu
+na jądrze
+gradientów aktywnych
+dają wtedy
+warunki twierdzenia
+dla zredukowanego
+układu.
+Nie jest to
+dowód, że dowolny
+algorytm SQP
+automatycznie
+zidentyfikuje
+te ograniczenia;
+jest to
+wynik lokalny
+dla ustalonego
+prawidłowego
+zbioru aktywnego
+i pełnych kroków.
+
+\section{Funkcja zasługi i akceptacja kroku}
+
+Dla zadania
+z nierównościami
+i równościami
+rozważamy
+funkcję zasługi
+\[
+ \Phi_\rho(x)=f(x)+\rho v_1(x),
+ \qquad
+ v_1(x)=\sum_i[g_i(x)]_+
+                       +\sum_j|h_j(x)|,
+\]
+z \(\rho>0\).
+Jest to
+typ kary
+rozważany w
+Twierdzeniu~\ref{prmo:thm:exact-penalty-saddle}
+i Stwierdzeniu~\ref{prmo:prop:exact-penalty-error-bound}.
+Służy tu
+do globalizacji:
+oceniamy
+łącznie
+wartość celu
+i naruszenie
+ograniczeń.
+
+\begin{twierdzenie}[Kierunek spadku funkcji zasługi]
+\label{prmo:thm:sqp-merit-descent}
+Niech
+\(d\)
+spełnia KKT
+podproblemu SQP,
+wraz z
+mnożnikami
+\(\widehat\lambda\geq0,
+\widehat\eta\).
+Załóżmy
+\(B\succ0\).
+Oznaczmy
+\[
+ M=\max\big(\{0\}\cup\{\widehat\lambda_i\}_i
+                         \cup\{|\widehat\eta_j|\}_j\big).
+\]
+Dla
+\(\rho>M\)
+pochodna kierunkowa
+prawostronna
+funkcji zasługi
+spełnia
+\[
+ \Phi_\rho'(x;d)
+       \leq-d^{\mathsf T}Bd-(\rho-M)v_1(x).
+\]
+Jeżeli \(d\)
+jest niezerowy
+lub punkt \(x\)
+jest niedopuszczalny,
+to jest to
+ściśle ujemna
+pochodna.
+\end{twierdzenie}
+\begin{proof}
+Z linearyzacji
+równości mamy
+\(Dh(x)d=-h(x)\).
+Dla \(h_j(x)\ne0\)
+pochodna
+\(|h_j|'(x;d)\)
+wynosi
+\(\operatorname{sgn}(h_j(x))Dh_j(x)d=-|h_j(x)|\).
+Gdy \(h_j(x)=0\)
+wynosi
+\(|Dh_j(x)d|=0\).
+Dla ograniczenia
+nierównościowego
+rozróżniamy
+trzy przypadki.
+Jeżeli \(g_i(x)>0\),
+pochodna
+\([g_i]_+'(x;d)\)
+wynosi
+\(\nabla g_i(x)^{\mathsf T}d\leq-g_i(x)\)
+z dopuszczalności
+linearyzacji.
+Jeżeli \(g_i(x)=0\),
+pochodna
+wynosi
+\([\nabla g_i(x)^{\mathsf T}d]_+=0\).
+Jeżeli \(g_i(x)<0\),
+pochodna jest
+zerowa.
+Sumując,
+otrzymujemy
+\(v_1'(x;d)\leq-v_1(x)\).
+
+Z warunku
+stacjonarności
+podproblemu
+\[
+ \nabla f(x)+Bd+
+       \sum_i\widehat\lambda_i\nabla g_i(x)
+                        +Dh(x)^{\mathsf T}\widehat\eta=0
+\]
+i mnożenia
+skalarnego przez d
+dostajemy
+\[
+ \nabla f(x)^{\mathsf T}d
+ =-d^{\mathsf T}Bd
+ -\sum_i\widehat\lambda_i\nabla g_i(x)^{\mathsf T}d
+ -\langle\widehat\eta,Dh(x)d\rangle.
+\]
+Komplementarność
+w podproblemie
+oznacza
+\(\widehat\lambda_i(g_i(x)+\nabla g_i(x)^{\mathsf T}d)=0\).
+Podstawiając
+ją i równości
+liniowe,
+otrzymujemy
+\[
+ \begin{aligned}
+ \nabla f(x)^{\mathsf T}d
+ &= -d^{\mathsf T}Bd+\sum_i\widehat\lambda_i g_i(x)
+                             +\langle\widehat\eta,h(x)\rangle\\
+ &\leq-d^{\mathsf T}Bd+Mv_1(x).
+ \end{aligned}
+\]
+Dodanie
+\(\rho v_1'(x;d)\)
+daje tezę.
+\end{proof}
+
+Dla kierunku
+o ścisłym spadku
+pochodnej
+prawostronnej
+istnieją dostatecznie
+małe długości
+\(\alpha>0\)
+spełniające
+warunek Armijo
+dla funkcji zasługi
+\[
+ \Phi_\rho(x+\alpha d)
+        \leq\Phi_\rho(x)+c_1\alpha\Phi_\rho'(x;d),
+ \qquad 0<c_1<1.
+\]
+Wynika to
+z definicji
+pochodnej
+prawostronnej
+i ujemności
+\(\Phi_\rho'(x;d)\).
+Nie jest natomiast
+gwarancją
+akceptacji pełnego
+kroku nawet
+bardzo blisko
+regularnego rozwiązania.
+
+\section{Efekt Maratosa i metody filtrów}
+
+\begin{przyklad}[Odrzucenie pełnego kroku przy regularnym minimum]
+\label{prmo:ex:maratos}
+Rozważmy
+\(\min x_1\)
+przy
+\(h(x)=x_1^2+x_2^2-1=0\).
+Minimum
+jest w
+\(x_*=(-1,0)\),
+a mnożnik KKT
+to
+\(\eta_*=1/2\).
+Założenia
+LICQ i
+warunek drugiego
+rzędu
+są tam spełnione,
+gdyż
+\(\nabla h(x_*)=(-2,0)\)
+i hesjan
+lagranżjanu to I.
+Niech
+\(x=(-\cos t,\sin t)\)
+dla małego
+\(t>0\),
+a bieżący
+mnożnik
+to
+\(\eta=1/2\).
+Wtedy \(x\) jest
+dopuszczalny
+i \(B=I\).
+Podproblem
+minimalizuje
+\(d_1+\|d\|_2^2/2\)
+przy
+\(x^{\mathsf T}d=0\).
+Jego rozwiązanie
+jest rzutem
+wektora
+\((-1,0)\)
+na przestrzeń
+prostopadłą do x,
+czyli
+\[
+ d=(-1,0)+x x_1
+             =(-\sin^2 t,-\cos t\sin t).
+\]
+Mamy
+\(\|d\|_2^2=\sin^2 t\)
+oraz
+\[
+ h(x+d)=\|x+d\|_2^2-1=\|d\|_2^2=\sin^2 t.
+\]
+Liniowa
+funkcja celu
+maleje o
+\(\sin^2 t\),
+ale funkcja
+zasługi
+\(\Phi_\rho(x)=x_1+\rho|h(x)|\)
+przy pełnym
+kroku zmienia się
+o
+\[
+ \Phi_\rho(x+d)-\Phi_\rho(x)
+                      =(\rho-1)\sin^2 t.
+\]
+Dla \(\rho>1\)
+jest to
+liczba dodatnia,
+mimo że
+\(\Phi_\rho'(x;d)=-\sin^2 t<0\).
+Zatem
+wysoki parametr
+kary może
+wymusić odrzucenie
+pełnego kroku
+dowolnie blisko
+minimum.
+\end{przyklad}
+
+\begin{center}
+\begin{minipage}{0.94\linewidth}
+\centering
+\begin{tikzpicture}[x=3cm,y=3cm,>=stealth]
+\draw[gray!85!black,->] (-1.35,0)--(1.2,0) node[right] {\(x_1\)};
+\draw[gray!85!black,->] (0,-1.15)--(0,1.2) node[above] {\(x_2\)};
+\draw[blue!70!black,thick] (0,0) circle (1);
+\draw[gray,dashed] (-1.32,-.0933)--(-.35,1.2);
+\draw[orange!80!black,thick,->] (-.8,.6)--(-1.16,.12);
+\fill[blue!75!black] (-1,0) circle (1.5pt) node[below left] {\(x_*\)};
+\fill[black] (-.8,.6) circle (1.5pt) node[above left] {\(x\)};
+\fill[orange!80!black] (-1.16,.12) circle (1.5pt) node[above left] {\(x+d\)};
+\end{tikzpicture}
+
+\small Pełny krok SQP
+jest styczny do liniowego
+przybliżenia ograniczenia,
+lecz wychodzi poza okrąg.
+\end{minipage}
+\end{center}
+
+Zjawisko to
+nazywa się
+efektem Maratosa.
+Jednym ze
+sposobów ochrony
+jest korekcja
+drugiego rzędu:
+po próbnym
+kroku rozwiązuje
+się dodatkowy
+układ
+\[
+ Dh(x)\,d_{\rm corr}=-h(x+d).
+\]
+Przy pełnym
+rzędzie \(Dh\)
+i
+\(h(x+d)=O(\|d\|_2^2)\)
+można wybrać
+\(d_{\rm corr}=O(\|d\|_2^2)\)
+przy lokalnie
+ograniczonej
+normie prawej
+odwrotności
+\(Dh\).
+Jest to
+mechanizm
+zmniejszający
+naruszenie
+nieliniowego
+ograniczenia bez
+zmiany części
+kroku pierwszego
+rzędu;
+globalna
+zbieżność
+wymaga odrębnej
+analizy sposobu
+akceptacji korekcji.
+
+Inną metodę
+akceptacji kroku
+stanowi filtr.
+Zamiast połączyć
+\(f\) i \(v_1\)
+przez ustalony
+parametr kary,
+przechowujemy
+pary
+\((v_1(x_j),f(x_j))\)
+wcześniej
+zaakceptowanych
+punktów.
+W prostym
+modelu
+próbny punkt y
+przechodzi
+test filtru,
+jeżeli dla
+każdej
+przechowywanej
+pary \((v_j,f_j)\)
+spełnia co najmniej
+jedną z
+nierówności
+\[
+ v_1(y)\leq(1-\gamma_v)v_j,
+ \qquad
+ f(y)\leq f_j-\gamma_f v_j,
+\]
+dla dodatnich
+parametrów
+\(\gamma_v<1\)
+oraz
+\(\gamma_f>0\).
+Pierwsza oznacza
+poprawę
+dopuszczalności,
+druga poprawę
+celu.
+W ten sposób
+kontrolujemy
+dwa kryteria
+oddzielnie,
+zamiast ustalać
+jeden wspólny
+współczynnik
+kary.
+
+Sam test
+filtru nie jest
+pełnym algorytmem
+zbieżnym:
+potrzebne są
+reguły usuwania
+zdominowanych
+par,
+przywracania
+dopuszczalności,
+kontrolowania
+wielkości
+kroku i
+odpowiednie
+kryterium
+spadku blisko
+punktów
+dopuszczalnych.
+Warunkowy
+wynik lokalnego
+tempa z
+wcześniejszej
+sekcji obowiązuje,
+jeżeli mechanizm
+globalizacji
+przywróci
+pełne kroki
+Newtona.
+Nie przypisujemy
+go automatycznie
+dowolnej
+implementacji
+filtra.
