@@ -24,3 +24,9 @@ Sprawdzono jednoznaczność algorytmu przy B=1 oraz znak rekurencji i przedział
 4 przykłady formalne oraz dodatkowy jawny model C5,2; dwa rysunki łańcuchów i sklejania zachowane. Źródła pierwotne zweryfikowane: Yamada https://arxiv.org/pdf/0708.2316 (strona 1 i tw.1.1), Symington https://msp.org/agt/2001/1-1/agt-v1-n1-p26-p.pdf (tw.1.3, §4), wcześniejsze pełne dowody GW23–26 i klasyczne kryterium soczewek cytowane z notatek Golla. Reader 63 dokumenty, 1597 etykiet, 1362/1362 odsyłaczy, zero parse/ambiguous/missing/duplicate; context 0. 
 ## Kontrola końcowa
 Blob 26f4a4c0dae792de0313d20fa3ab27e4d7c28a25. Strict63/63 exit0, 1433 grup dokładnych PASS. Pełny lokalny PDF 745 stron, 4944915 B; końcowy gw27b bez błędów/ostrzeżeń. Wizualnie sprawdzono fizyczne strony 668–679 (cały rozdział 669–676, sąsiedztwo), obydwa rysunki bez kolizji.
+
+## Odbiór formalny
+- Dokładny commit źródłowy 8218a5580df756e84f07dd8cd87d935b4f38e195, blob 26f4a4c0dae792de0313d20fa3ab27e4d7c28a25.
+- GW27 51701870929 job159824971774 PASS (1433 modeli, strict); canonical51701871066 job159824972487, notation51701870798, Polish51701870789, scope51701870576, routery51701871774/51701871996 PASS. Pełny router PDF pominięty zgodnie z zakresem; pełny lokalny skład i Reader wykonane.
+- Pełny lokalny PDF 745 stron 4944915 B, gw27b bez ostrzeżeń; wizualnie 668–679.
+- Canonical PASS 51701871066; Reader 63 dokumenty, 1362/1362 odsyłaczy, 1597 etykiet, context 0, strict63/63 exit0.
