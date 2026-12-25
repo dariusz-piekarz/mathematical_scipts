@@ -314,5 +314,24 @@ class ProgrammingIntegration(unittest.TestCase):
             self.assertEqual(sum(l.name==label for l in owner.labels),1)
         self.assertTrue(all(r.target in labels or r.target in refs for r in doc.references))
 
+    def test_conic_interior_identity_and_refs(self):
+        root=ROOT/"chapters/pl"
+        p=next((root/"mathematical_programming").glob("15-*.tex"))
+        doc=parse_document(p.read_text(encoding="utf-8"),p.relative_to(ROOT).as_posix())
+        self.assertEqual(doc.id,"PRMO-15")
+        self.assertFalse(doc.warnings,doc.warnings)
+        labels={l.name for l in doc.labels}
+        self.assertEqual(len(labels),len(doc.labels))
+        for first in (root/"mathematical_programming").glob("*.tex"):
+            if first==p: continue
+            labels|={l.name for l in parse_document(first.read_text(encoding="utf-8"),first.relative_to(ROOT).as_posix()).labels}
+        refs={r.target for r in doc.references if r.command=="atlasref"}
+        self.assertEqual(refs,{"LA-14::thm:lin14-real-spectral"})
+        owner=next((root/"linear_algebra").glob("14-*.tex"))
+        other=parse_document(owner.read_text(encoding="utf-8"),owner.relative_to(ROOT).as_posix())
+        self.assertEqual(other.id,"LA-14")
+        self.assertEqual(sum(l.name=="thm:lin14-real-spectral" for l in other.labels),1)
+        self.assertTrue(all(r.target in labels or r.target in refs for r in doc.references))
+
 if __name__=="__main__":
     unittest.main()
