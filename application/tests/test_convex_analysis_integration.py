@@ -547,5 +547,29 @@ class ConvexAnalysisIntegration(unittest.TestCase):
             self.assertEqual(sum(l.name==label for l in owner.labels),1)
         self.assertTrue(all(r.target in labels or r.target in expected for r in doc.references))
 
+    def test_moreau_yosida_identity_and_refs(self):
+        paths=sorted((ROOT/"chapters/pl/convex_analysis").glob("*.tex"))[:24]
+        docs=[parse_document(p.read_text(encoding="utf-8"),p.relative_to(ROOT).as_posix()) for p in paths]
+        doc=docs[23]
+        self.assertEqual(doc.id,"AWY-24")
+        self.assertEqual(doc.domain,"analiza wypukła")
+        self.assertFalse(doc.warnings)
+        labels=[label.name for d in docs for label in d.labels]
+        self.assertEqual(len(labels),len(set(labels)))
+        for name in ("awy:thm:moreau-smooth-gradient","awy:thm:moreau-pointwise-limit","awy:thm:moreau-envelope-duality","awy:thm:yosida-minimal-section"):
+            self.assertIn(name,labels)
+        root=ROOT/"chapters/pl/functional_analysis"
+        fa13=next(root.glob("13-*.tex"))
+        fa26=next(root.glob("26-*.tex"))
+        expected={"FA-13::thm:projection-convex13":fa13,
+                  "FA-26::thm:reflexive-ball26":fa26,"FA-26::thm:eberlein-smulian26":fa26}
+        self.assertEqual({r.target for r in doc.references if r.command=="atlasref"},set(expected))
+        for target,path in expected.items():
+            owner=parse_document(path.read_text(encoding="utf-8"),path.relative_to(ROOT).as_posix())
+            module,label=target.split("::")
+            self.assertEqual(owner.id,module)
+            self.assertEqual(sum(l.name==label for l in owner.labels),1)
+        self.assertTrue(all(r.target in labels or r.target in expected for r in doc.references))
+
 if __name__=="__main__":
     unittest.main()
