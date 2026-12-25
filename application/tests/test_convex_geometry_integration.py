@@ -379,5 +379,31 @@ class ConvexGeometryIntegration(unittest.TestCase):
             self.assertEqual(sum(l.name==label for l in owner.labels),1)
         self.assertTrue(all(r.target in labels or r.target in expected for r in doc.references))
 
+    def test_brunn_minkowski_reader_identity_and_refs(self):
+        paths=sorted((ROOT/"chapters/pl/convex_geometry").glob("*.tex"))[:17]
+        docs=[parse_document(p.read_text(encoding="utf-8"),p.relative_to(ROOT).as_posix()) for p in paths]
+        doc=docs[16]
+        self.assertEqual(doc.id,"GWY-17")
+        self.assertEqual(doc.domain,"geometria wypukła")
+        self.assertFalse(doc.warnings)
+        labels=[label.name for d in docs for label in d.labels]
+        self.assertEqual(len(labels),len(set(labels)))
+        for name in ("gwy:thm:brunn-minkowski","gwy:cor:bm-compact-convex","gwy:cor:bm-volume-concavity","gwy:thm:brunn-section-concavity"):
+            self.assertIn(name,labels)
+        me=ROOT/"chapters/pl/measure_theory";am=ROOT/"chapters/pl/mathematical_analysis_i"
+        me12=next(me.glob("12-*.tex"))
+        expected={"ME-12::thm:tonelli-12":me12,"ME-12::thm:fubini-12":me12,
+                  "ME-13::thm:linear-change-13":next(me.glob("13-*.tex")),
+                  "AM1-26::ma1:ex:jensen-amgm":next(am.glob("26-*.tex")),
+                  "AM1-30::ma1:thm:riemann-fundamental":next(am.glob("30-*.tex")),
+                  "AM1-31::ma1:thm:integration-substitution":next(am.glob("31-*.tex"))}
+        self.assertEqual({r.target for r in doc.references if r.command=="atlasref"},set(expected))
+        for target,path in expected.items():
+            owner=parse_document(path.read_text(encoding="utf-8"),path.relative_to(ROOT).as_posix())
+            module,label=target.split("::")
+            self.assertEqual(owner.id,module)
+            self.assertEqual(sum(l.name==label for l in owner.labels),1)
+        self.assertTrue(all(r.target in labels or r.target in expected for r in doc.references))
+
 if __name__=="__main__":
     unittest.main()
