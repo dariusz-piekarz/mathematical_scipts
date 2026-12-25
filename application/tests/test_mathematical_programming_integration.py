@@ -409,5 +409,29 @@ class ProgrammingIntegration(unittest.TestCase):
                 labels.update(l.name for l in old.labels)
         self.assertTrue(all(r.target in labels for r in doc.references))
 
+    def test_quasi_newton_cg_identity_and_refs(self):
+        root=ROOT/"chapters/pl"
+        p=next((root/"mathematical_programming").glob("20-*.tex"))
+        doc=parse_document(p.read_text(encoding="utf-8"),p.relative_to(ROOT).as_posix())
+        self.assertEqual(doc.id,"PRMO-20")
+        self.assertFalse(doc.warnings,doc.warnings)
+        labels={l.name for l in doc.labels}
+        self.assertEqual(len(labels),len(doc.labels))
+        for name in ("prmo:thm:bfgs-positive","prmo:prop:lbfgs-two-loop","prmo:thm:cg-krylov","prmo:thm:cg-chebyshev","prmo:prop:fr-descent"):
+            self.assertIn(name,labels)
+        for previous in (root/"mathematical_programming").glob("*.tex"):
+            if previous!=p:
+                old=parse_document(previous.read_text(encoding="utf-8"),previous.relative_to(ROOT).as_posix())
+                labels.update(l.name for l in old.labels)
+        refs={r.target for r in doc.references if r.command=="atlasref"}
+        self.assertEqual(refs,{"LA-14::thm:lin14-real-spectral","LA-15::prop:lin15-positive-root"})
+        for ref in refs:
+            mod,label=ref.split("::")
+            owner=next((root/"linear_algebra").glob(mod.split("-")[1]+"-*.tex"))
+            other=parse_document(owner.read_text(encoding="utf-8"),owner.relative_to(ROOT).as_posix())
+            self.assertEqual(other.id,mod)
+            self.assertEqual(sum(l.name==label for l in other.labels),1)
+        self.assertTrue(all(r.target in labels or r.target in refs for r in doc.references))
+
 if __name__=="__main__":
     unittest.main()
