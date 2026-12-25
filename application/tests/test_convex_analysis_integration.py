@@ -370,5 +370,30 @@ class ConvexAnalysisIntegration(unittest.TestCase):
             self.assertEqual(sum(l.name==label for l in owner.labels),1)
         self.assertTrue(all(r.target in labels or r.target in expected for r in doc.references))
 
+    def test_banach_minimization_identity_and_refs(self):
+        paths=sorted((ROOT/"chapters/pl/convex_analysis").glob("*.tex"))[:16]
+        docs=[parse_document(p.read_text(encoding="utf-8"),p.relative_to(ROOT).as_posix()) for p in paths]
+        doc=docs[15]
+        self.assertEqual(doc.id,"AWY-16")
+        self.assertEqual(doc.domain,"analiza wypukła")
+        self.assertFalse(doc.warnings)
+        labels=[label.name for d in docs for label in d.labels]
+        self.assertEqual(len(labels),len(set(labels)))
+        for name in ("awy:thm:weak-compact-sublevel-minimum","awy:thm:reflexive-direct-method","awy:thm:strong-convex-banach-minimum","awy:thm:weakstar-direct-method"):
+            self.assertIn(name,labels)
+        root=ROOT/"chapters/pl";fa=root/"functional_analysis";fsg=root/"function_space_geometry"
+        expected={"FA-26::thm:reflexive-ball26":next(fa.glob("26-*.tex")),
+                  "FA-26::thm:eberlein-smulian26":next(fa.glob("26-*.tex")),
+                  "FA-09::cor:alaoglu-norm":next(fa.glob("09-*.tex")),
+                  "FA-09::thm:weakstar-metrizable-equicont":next(fa.glob("09-*.tex")),
+                  "FSG-04::thm:direct-method16":next(fsg.glob("04-*.tex"))}
+        self.assertEqual({r.target for r in doc.references if r.command=="atlasref"},set(expected))
+        for target,path in expected.items():
+            owner=parse_document(path.read_text(encoding="utf-8"),path.relative_to(ROOT).as_posix())
+            module,label=target.split("::")
+            self.assertEqual(owner.id,module)
+            self.assertEqual(sum(l.name==label for l in owner.labels),1)
+        self.assertTrue(all(r.target in labels or r.target in expected for r in doc.references))
+
 if __name__=="__main__":
     unittest.main()
