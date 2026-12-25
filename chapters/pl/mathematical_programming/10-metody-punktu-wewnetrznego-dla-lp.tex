@@ -1,0 +1,969 @@
+% PRMO-10
+\chapter{Metody punktu wewnętrznego dla LP}
+\label{prmo:ch:lp-interior-point}
+\providecommand{\atlasref}[2]{#2}
+
+Metoda simpleks
+porusza się
+po rozwiązaniach
+bazowych.
+Metody punktu
+wewnętrznego
+wykorzystują zamiast
+tego dodatnie
+zmienne prymalne
+i dualne oraz
+stopniowo
+zmniejszają
+lukę dualną.
+Kluczowe znaczenie
+ma ścieżka
+centralna, czyli
+rodzina rozwiązań
+zaburzonych
+warunków
+komplementarności.
+
+\section{Bariera logarytmiczna i ścieżka centralna}
+
+Rozważmy parę
+programów
+standardowych
+\[
+ \begin{aligned}
+ &\min\{c^{\mathsf T}x:Ax=b,\ x\geq0\},\\
+ &\max\{b^{\mathsf T}y:A^{\mathsf T}y+s=c,\ s\geq0\},
+ \end{aligned}
+\]
+gdzie
+\(A\in\mathbb R^{m\times n}\),
+\(b\in\mathbb R^m\),
+\(c\in\mathbb R^n\),
+\(1\leq m\leq n\),
+\(\operatorname{rk}A=m\).
+Zmienne
+\(x,s\in\mathbb R^n\)
+i \(y\in\mathbb R^m\).
+Warunek \(x>0\)
+oznacza dodatniość
+każdej współrzędnej.
+Zakładamy istnienie
+ściśle dopuszczalnych
+punktów prymalnego
+i dualnego:
+\[
+ A\check x=b,\quad\check x>0,
+ \qquad A^{\mathsf T}\check y+\check s=c,
+ \quad\check s>0.
+\]
+Założenia te
+są mocniejsze
+niż zwykła
+dopuszczalność
+obu programów.
+
+\begin{definicja}[Bariera logarytmiczna]
+\label{prmo:def:lp-log-barrier}
+Dla parametru
+\(\mu>0\)
+określamy
+funkcję
+\[
+ \Phi_\mu(x)=c^{\mathsf T}x-
+                           \mu\sum_{i=1}^n\log x_i
+                           \qquad(x\in\mathbb R_{++}^n).
+\]
+Jej minimum
+wyznaczamy na
+\(\{x:Ax=b,\ x>0\}\).
+\end{definicja}
+
+Istnienie minimum
+nie wynika ze
+zwartości zbioru,
+który może być
+nieograniczony
+lub niedomknięty.
+Bariera zwiększa
+wartość w pobliżu
+brzegu ortantu,
+a ściśle dopuszczalny
+mnożnik dualny
+zapewnia odpowiedni
+wzrost kosztu
+w nieskończoności.
+Związki między
+koercywnością,
+podpoziomami
+i osiąganiem minimum
+opisano w
+\atlasref{AWY-15::awy:thm:coercive-minimum}{AWY-15: twierdzeniu o istnieniu minimum}.
+
+\begin{twierdzenie}[Istnienie ścieżki centralnej]
+\label{prmo:thm:lp-central-path}
+Przy powyższych
+założeniach
+dla każdego \(\mu>0\)
+istnieje dokładnie jedna
+trójka
+\((x(\mu),y(\mu),s(\mu))\)
+spełniająca
+\[
+ \begin{aligned}
+ Ax&=b,& A^{\mathsf T}y+s&=c,\\
+ x_i s_i&=\mu &&(1\leq i\leq n),\\
+ x&>0,&s&>0.
+ \end{aligned}
+\]
+Punkt \(x(\mu)\)
+jest jedynym
+minimizatorem
+\(\Phi_\mu\)
+na zbiorze
+\(Ax=b,\ x>0\).
+\end{twierdzenie}
+\begin{proof}
+Ustalmy \(\mu>0\).
+Dla \(Ax=b\)
+mamy
+\[
+ c^{\mathsf T}x=b^{\mathsf T}\check y+
+                                    \check s^{\mathsf T}x.
+\]
+Niech
+\(\alpha=\min_i\check s_i>0\).
+Wtedy
+\[
+ \Phi_\mu(x)
+ \geq b^{\mathsf T}\check y+
+                \sum_{i=1}^n(\alpha x_i-\mu\log x_i).
+\]
+Funkcja jednej zmiennej
+\(t\mapsto\alpha t-\mu\log t\),
+dla \(t>0\),
+jest ograniczona
+od dołu i dąży
+do \(+\infty\)
+zarówno dla
+\(t\to0^+\),
+jak i \(t\to+\infty\).
+Stąd każdy
+niepusty podpoziom
+\(\Phi_\mu\)
+na zbiorze
+\(Ax=b,\ x>0\)
+ma wszystkie
+współrzędne punktów
+ograniczone z dołu
+przez pewną
+dodatnią liczbę
+i z góry przez
+pewną skończoną
+liczbę.
+Jest zatem zwarty:
+jest domknięty
+w wynikowym
+zamkniętym prostopadłościanie,
+gdzie funkcja
+jest ciągła,
+a równania
+liniowe są
+domkniętymi warunkami.
+Podpoziom
+o wartości
+\(\Phi_\mu(\check x)\)
+jest niepusty,
+więc minimum
+jest osiągane.
+
+Hesjan funkcji
+wynosi
+\[
+ D^2\Phi_\mu(x)=
+  \mu\operatorname{diag}(x_1^{-2},\ldots,x_n^{-2})
+  \succ0.
+\]
+Ścisła wypukłość
+daje jednoznaczność
+minimizatora
+\(x(\mu)\).
+Dla każdego
+\(d\in\ker A\)
+punkty
+\(x(\mu)+td\)
+są dopuszczalne
+dla dostatecznie
+małych \(|t|\),
+zatem
+\[
+ \langle\nabla\Phi_\mu(x(\mu)),d\rangle=0.
+\]
+Z
+\((\ker A)^\perp=\operatorname{im}A^{\mathsf T}\)
+wynika istnienie
+\(y\in\mathbb R^m\)
+z
+\[
+ c-\mu(x_1^{-1},\ldots,x_n^{-1})^{\mathsf T}
+                                      =A^{\mathsf T}y.
+\]
+Kładąc
+\(s_i=\mu/x_i>0\)
+otrzymujemy wszystkie
+równania ścieżki.
+Mnożnik \(y\)
+jest jednoznaczny,
+bo \(A^{\mathsf T}\)
+jest injektywne
+przy pełnym rzędzie
+wierszowym.
+
+Odwrotnie, dla
+dowolnej trójki
+spełniającej
+podany układ
+mamy
+\(\nabla\Phi_\mu(x)=A^{\mathsf T}y\).
+Dla każdego
+dopuszczalnego
+\(z>0\)
+różnica \(z-x\)
+należy do \(\ker A\).
+Wypukłość funkcji
+daje więc
+\[
+ \Phi_\mu(z)\geq
+ \Phi_\mu(x)+
+ \langle A^{\mathsf T}y,z-x\rangle=\Phi_\mu(x).
+\]
+Stąd \(x\)
+jest minimizatorem,
+a jednoznaczność
+trójki wynika
+z powyższych
+argumentów.
+\end{proof}
+
+Jednoznaczność
+dotyczy
+\(\mu>0\),
+niekoniecznie
+optymalnego
+rozwiązania
+programu liniowego
+przy \(\mu=0\).
+Zastosujmy teraz
+wzór na lukę
+z PRMO-05.
+Na ścieżce
+centralnej
+\[
+ c^{\mathsf T}x(\mu)-b^{\mathsf T}y(\mu)
+       =x(\mu)^{\mathsf T}s(\mu)=n\mu.
+\]
+Dzięki temu
+\(\mu\to0^+\)
+zapewnia zanik
+luki oraz
+zbieżność wartości
+prymalnych i dualnych
+do wartości
+optymalnej.
+Nie wnioskujemy
+z samego zaniku
+luki o zbieżności
+całej trójki
+do ustalonego
+rozwiązania.
+
+\section{Układ Newtona i residua}
+
+Dla dodatnich
+\(x,s\)
+oznaczmy
+\(X=\operatorname{diag}(x_1,\ldots,x_n)\),
+\(S=\operatorname{diag}(s_1,\ldots,s_n)\)
+oraz
+\[
+ r_P=Ax-b,
+ \qquad r_D=A^{\mathsf T}y+s-c.
+\]
+Są to odpowiednio
+residuum równań
+prymalnych
+i dualnych.
+Niech
+\(e=(1,\ldots,1)^{\mathsf T}\)
+oraz \(\tau>0\)
+oznacza docelową
+wartość parametru
+komplementarności.
+Linearyzacja
+układu ścieżki
+centralnej daje
+układ Newtona.
+
+\begin{twierdzenie}[Jednoznaczność kierunku Newtona]
+\label{prmo:thm:lp-newton-direction}
+Dla \(x,s>0\)
+i macierzy \(A\)
+o pełnym rzędzie
+wierszowym układ
+\begin{equation}
+\label{prmo:eq:lp-newton-system}
+ \begin{aligned}
+ A\Delta x&=-r_P,\\
+ A^{\mathsf T}\Delta y+\Delta s&=-r_D,\\
+ S\Delta x+X\Delta s&=\tau e-XSe
+ \end{aligned}
+\end{equation}
+ma jedyne rozwiązanie
+\((\Delta x,\Delta y,\Delta s)\).
+\end{twierdzenie}
+\begin{proof}
+Oznaczmy
+\(w=\tau e-XSe\).
+Z drugiego równania
+\(\Delta s=-r_D-A^{\mathsf T}\Delta y\).
+Podstawiając
+do trzeciego
+dostajemy
+\[
+ \Delta x=S^{-1}(w+Xr_D)+
+                         S^{-1}XA^{\mathsf T}\Delta y.
+\]
+Stąd z pierwszego
+równania
+\[
+ AS^{-1}XA^{\mathsf T}\Delta y
+     =-r_P-AS^{-1}(w+Xr_D).
+\]
+Macierz
+\(S^{-1}X\)
+jest diagonalna
+dodatnio określona.
+Dla niezerowego
+\(v\in\mathbb R^m\)
+wektor
+\(A^{\mathsf T}v\)
+jest niezerowy,
+więc
+\[
+ v^{\mathsf T}AS^{-1}XA^{\mathsf T}v
+ =(A^{\mathsf T}v)^{\mathsf T}
+                     S^{-1}X(A^{\mathsf T}v)>0.
+\]
+Macierz układu
+dla \(\Delta y\)
+jest zatem
+dodatnio określona
+i odwracalna.
+Istnieje jednoznaczne
+rozwiązanie
+\(\Delta y\),
+a potem jednoznaczne
+\(\Delta x\) i \(\Delta s\)
+z powyższych
+wzorów.
+\end{proof}
+
+Nie należy
+formować jawnych
+macierzy odwrotnych,
+jeżeli można
+zamiast tego
+rozwiązać układy
+liniowe.
+Wykorzystujemy
+teorię rozkładów
+z LA, np.\atlasref{LA-15::thm:lin15-plu}{LA-15: twierdzenie o rozkładzie PLU},
+i kryteria
+dodatniej określoności
+oraz rachunku
+blokowego z
+\atlasref{LA-16::thm:lin-positive-block-definite}{LA-16: kryterium dodatniej określoności}.
+Uwarunkowanie
+układu Newtona
+może się
+pogarszać, gdy
+niektóre współrzędne
+\(x\) lub \(s\)
+maleją do zera.
+
+Przy aktualizacji
+\[
+ (x^+,y^+,s^+)=
+ (x,y,s)+\alpha(\Delta x,\Delta y,\Delta s)
+\]
+dla \(0<\alpha\leq1\)
+residua równań
+liniowych zmieniają
+się zgodnie z
+\[
+ r_P^+=(1-\alpha)r_P,
+ \qquad r_D^+=(1-\alpha)r_D.
+\]
+Dla komplementarności
+mamy natomiast
+dokładny wzór
+\begin{equation}
+\label{prmo:eq:interior-complement-update}
+ x_i^+s_i^+
+     =(1-\alpha)x_i s_i+\alpha\tau
+                         +\alpha^2\Delta x_i\Delta s_i.
+\end{equation}
+Ostatni składnik
+jest błędem
+linearyzacji
+i wymaga kontroli.
+W ogólnym przypadku
+obliczony kierunek
+nie zapewnia
+dodatniości
+przy pełnym kroku.
+Jeżeli
+\[
+ \alpha_{\max}=\min\left(
+  \{x_i/(-\Delta x_i):\Delta x_i<0\}
+  \cup\{s_i/(-\Delta s_i):\Delta s_i<0\}\right),
+\]
+gdzie minimum
+pustego zbioru
+przyjmujemy
+równe \(+\infty\),
+to dla
+\(0<\theta<1\)
+krok
+\[
+ \alpha=\min\{1,\theta\alpha_{\max}\}
+\]
+zachowuje ścisłą
+dodatniość
+obu wektorów.
+Kryterium
+jest nazywane
+regułą
+ułamka odległości
+od brzegu.
+Nie gwarantuje
+samo zachowania
+bliskości ścieżki
+centralnej.
+
+\section{Krótki krok: kontrola otoczenia ścieżki}
+
+Od tej chwili
+w analizie
+zbieżności
+zakładamy
+dopuszczalność
+dokładną po obu
+stronach:
+\(Ax=b\),
+\(A^{\mathsf T}y+s=c\).
+Wówczas
+\(r_P=r_D=0\)
+i w układzie Newtona
+\[
+ A\Delta x=0,
+ \qquad \Delta s=-A^{\mathsf T}\Delta y.
+\]
+W szczególności
+\[
+ (\Delta x)^{\mathsf T}\Delta s=0.
+\]
+To zniesienie
+sumy iloczynów
+nie oznacza jednak
+zerowania ich
+poszczególnych
+współrzędnych.
+
+\begin{definicja}[Otoczenie centralne]
+\label{prmo:def:lp-central-neighborhood}
+Dla każdej
+ściśle dopuszczalnej
+trójki określamy
+\[
+ \overline\mu=\frac{x^{\mathsf T}s}{n}>0.
+\]
+Dla \(0<\beta<1\)
+przez \(\mathcal N_2(\beta)\)
+oznaczamy zbiór
+ściśle dopuszczalnych
+trójek spełniających
+\[
+ \|XSe-\overline\mu e\|_2
+                        \leq\beta\overline\mu.
+\]
+\end{definicja}
+
+Każda trójka
+ścieżki centralnej
+należy do
+\(\mathcal N_2(\beta)\).
+W otoczeniu mamy
+jawne dolne
+ograniczenie
+każdego iloczynu:
+\[
+ x_i s_i\geq(1-\beta)\overline\mu.
+\]
+
+\begin{twierdzenie}[Skończona gwarancja dla metody krótkiego kroku]
+\label{prmo:thm:lp-short-step}
+Niech początkowa
+trójka należy
+do \(\mathcal N_2(1/4)\).
+W każdym kroku
+przyjmujemy
+\[
+ \sigma=1-\frac{1}{8\sqrt n},
+ \qquad \tau=\sigma\overline\mu,
+\]
+rozwiązujemy
+układ
+\eqref{prmo:eq:lp-newton-system}
+i wykonujemy
+pełny krok
+\(\alpha=1\).
+Wtedy nowa
+trójka również
+należy do
+\(\mathcal N_2(1/4)\)
+i zachodzi
+\(\overline\mu^+=\sigma\overline\mu\).
+Jeżeli początkowy
+parametr to
+\(\overline\mu_0\),
+dla
+\(0<\varepsilon<n\overline\mu_0\)
+po co najwyżej
+\[
+ \left\lceil8\sqrt n
+          \log\frac{n\overline\mu_0}{\varepsilon}\right\rceil
+\]
+krokach otrzymujemy
+dopuszczalną parę
+prymalno-dualną
+o luce nie większej
+niż \(\varepsilon\).
+\end{twierdzenie}
+\begin{proof}
+Wszystkie residua
+liniowe są zerowe.
+Niech
+\[
+ u_i=\sqrt{\frac{s_i}{x_i}}\Delta x_i,
+ \qquad v_i=\sqrt{\frac{x_i}{s_i}}\Delta s_i
+                         \qquad(1\leq i\leq n).
+\]
+Wtedy
+\(u^{\mathsf T}v
+  =(\Delta x)^{\mathsf T}\Delta s=0\)
+oraz z trzeciego
+równania Newtona
+\[
+ u_i+v_i=\frac{\tau-x_i s_i}{\sqrt{x_i s_i}}.
+\]
+Ponieważ trójka
+należy do
+\(\mathcal N_2(1/4)\),
+\(x_i s_i\geq3\overline\mu/4\).
+Ponadto
+\[
+ \begin{aligned}
+ \|\tau e-XSe\|_2
+ &\leq\|XSe-\overline\mu e\|_2
+           +(1-\sigma)\overline\mu\sqrt n\\
+ &\leq \tfrac38\overline\mu.
+ \end{aligned}
+\]
+Stąd
+\[
+ \|u+v\|_2^2
+ \leq \frac{(3\overline\mu/8)^2}{3\overline\mu/4}
+       =\frac{3}{16}\overline\mu.
+\]
+Z ortogonalności
+\(u,v\) mamy
+\(\|u\|_2^2+\|v\|_2^2=\|u+v\|_2^2\).
+Dla każdej
+współrzędnej
+\[
+ \frac{|\Delta x_i|}{x_i}
+ =\frac{|u_i|}{\sqrt{x_i s_i}}
+ \leq\frac{\sqrt{3\overline\mu/16}}
+               {\sqrt{3\overline\mu/4}}
+ =\tfrac12.
+\]
+Analogicznie
+\(|\Delta s_i|/s_i\leq1/2\).
+Pełny krok
+zachowuje więc
+dodatniość.
+Zachowuje też
+równania liniowe.
+
+Przy \(\alpha=1\)
+w
+\eqref{prmo:eq:interior-complement-update}
+mamy
+\[
+ x_i^+s_i^+=\tau+\Delta x_i\Delta s_i.
+\]
+Sumując i wykorzystując
+\((\Delta x)^{\mathsf T}\Delta s=0\),
+otrzymujemy
+\[
+ \overline\mu^+ = \frac1n\sum_i x_i^+s_i^+=\tau.
+\]
+Ponieważ
+\(\Delta x_i\Delta s_i=u_iv_i\),
+mamy
+\[
+ \begin{aligned}
+ \|X^+ S^+e-\overline\mu^+e\|_2
+ &\leq\|u\|_2\|v\|_2\\
+ &\leq\tfrac12(\|u\|_2^2+\|v\|_2^2)
+ \leq\frac3{32}\overline\mu.
+ \end{aligned}
+\]
+Pierwsza z tych
+nierówności wynika
+z
+\(\sum_i u_i^2v_i^2\leq(\sum_i u_i^2)(\sum_i v_i^2)\).
+Ponieważ
+\(\sigma\geq7/8\),
+\[
+ \frac3{32}\overline\mu
+             \leq\frac14\sigma\overline\mu
+             =\frac14\overline\mu^+.
+\]
+To dowodzi
+zachowania
+otoczenia centralnego.
+
+Stosując indukcję
+względem liczby kroków
+otrzymujemy
+\(\overline\mu_k=\sigma^k\overline\mu_0\).
+Z tożsamości luki
+dla dopuszczalnej
+pary i nierówności
+\(1-t\leq e^{-t}\)
+mamy
+\[
+ x_k^{\mathsf T}s_k
+       =n\overline\mu_k
+       \leq n\overline\mu_0
+                                  e^{-k/(8\sqrt n)}.
+\]
+Wskazana liczba
+kroków wystarcza
+do uzyskania
+luki nie większej
+niż \(\varepsilon\).
+\end{proof}
+
+Wniosek ma
+precyzyjnie
+wskazany zakres:
+dotyczy dokładnej
+arytmetyki
+i startu w
+otoczeniu ścieżki
+centralnej
+z prymalną i dualną
+dopuszczalnością.
+Nie twierdzimy,
+że dowolny dodatni
+punkt startowy
+spełnia ten warunek.
+Wyznaczenie
+takiego punktu
+i analiza
+niepełnej dopuszczalności
+wymagają
+odrębnego
+mechanizmu.
+
+\section{Długi krok i kontrolowany dobór długości}
+
+Można dopuścić
+szersze otoczenie
+ścieżki centralnej:
+zamiast ograniczać
+wszystkie odchylenia
+w normie,
+wystarcza dla
+ustalonego \(\gamma\in(0,1)\)
+zapewnić
+\[
+ \mathcal N_-(\gamma)=
+ \{(x,y,s): Ax=b,\ A^{\mathsf T}y+s=c,
+       \ x,s>0,\ x_i s_i\geq\gamma\overline\mu
+                                      \ (1\leq i\leq n)\}.
+\]
+Wybieramy teraz
+stały \(\sigma\in(0,1)\)
+i cel Newtona
+\(\tau=\sigma\overline\mu\),
+niekoniecznie
+bliski
+\(\overline\mu\).
+Długość kroku
+należy dobrać
+tak, aby pozostać
+w otoczeniu.
+
+\begin{stwierdzenie}[Bezpieczna długość długiego kroku]
+\label{prmo:prop:lp-long-step}
+Niech trójka
+należy do
+\(\mathcal N_-(\gamma)\).
+W układzie Newtona
+ustalmy
+\(\tau=\sigma\overline\mu\)
+dla \(0<\sigma<1\).
+Jeżeli
+\[
+ 0<\alpha\leq
+ \min\left\{1,\frac\gamma{4n},
+       \frac{\sigma(1-\gamma)\gamma}{2n^2}\right\},
+\]
+to po kroku
+trójka nadal
+należy do
+\(\mathcal N_-(\gamma)\)
+oraz
+\[
+ \overline\mu^+
+                =(1-\alpha(1-\sigma))\overline\mu.
+\]
+\end{stwierdzenie}
+\begin{proof}
+Tak jak w dowodzie
+Twierdzenia~\ref{prmo:thm:lp-short-step}
+wprowadzamy
+skalowane
+kierunki \(u,v\).
+Mamy
+\(u^{\mathsf T}v=0\)
+oraz
+\[
+ \|u+v\|_2
+ \leq\frac{\|\tau e-XSe\|_2}
+            {\sqrt{\gamma\overline\mu}}.
+\]
+Ponieważ wszystkie
+\(x_i s_i>0\)
+i ich suma
+wynosi \(n\overline\mu\),
+mamy
+\(\|XSe\|_2\leq n\overline\mu\).
+Zatem
+\[
+ \|u+v\|_2\leq
+       2n\sqrt{\overline\mu/\gamma}.
+\]
+Stąd
+\[
+ \frac{|\Delta x_i|}{x_i}\leq\frac{2n}{\gamma},
+ \qquad
+ \frac{|\Delta s_i|}{s_i}\leq\frac{2n}{\gamma},
+\]
+bo \(x_i s_i\geq\gamma\overline\mu\)
+i każda norma
+\(\|u\|_2,\|v\|_2\)
+jest nie większa
+niż \(\|u+v\|_2\).
+Dla \(\alpha\leq\gamma/(4n)\)
+współrzędne nowych
+wektorów są zatem
+co najmniej połową
+starych, więc
+pozostają dodatnie.
+
+Ze wzoru
+\eqref{prmo:eq:interior-complement-update}
+i sumy
+\(\sum_i\Delta x_i\Delta s_i=0\)
+otrzymujemy podany
+wzór na średni
+parametr.
+Dla każdej
+współrzędnej
+\[
+ \begin{aligned}
+ x_i^+s_i^+-\gamma\overline\mu^+
+ ={}&(1-\alpha)(x_i s_i-\gamma\overline\mu)\\
+ &+\alpha\sigma(1-\gamma)\overline\mu
+             +\alpha^2\Delta x_i\Delta s_i.
+ \end{aligned}
+\]
+Pierwszy składnik
+jest nieujemny.
+Ponadto
+\[
+ |\Delta x_i\Delta s_i|
+ =|u_iv_i|
+ \leq\|u\|_2\|v\|_2
+ \leq\tfrac12\|u+v\|_2^2
+ \leq\frac{2n^2\overline\mu}{\gamma}.
+\]
+Podana górna
+granica na \(\alpha\)
+gwarantuje zatem
+\[
+ \alpha\sigma(1-\gamma)\overline\mu
+     -\alpha^2\frac{2n^2\overline\mu}{\gamma}\geq0.
+\]
+Nowa trójka spełnia
+więc wszystkie
+nierówności
+otoczenia.
+Dopuszczalność
+równań liniowych
+pozostaje zachowana
+z układu Newtona.
+\end{proof}
+
+Dla ustalonych
+\(\gamma,\sigma\in(0,1)\)
+stały krok
+równy podanej
+bezpiecznej granicy
+ma długość
+rzędu \(1/n^2\).
+W połączeniu ze
+Stwierdzeniem~\ref{prmo:prop:lp-long-step}
+zapewnia to
+zbieżność luki
+i liczbę kroków
+rzędu
+\[
+ O\left(n^2\log\frac{n\overline\mu_0}{\varepsilon}\right).
+\]
+Jest to konserwatywna
+granica dla podanej
+procedury, a nie
+optymalne oszacowanie
+wszystkich
+metod długiego kroku.
+W praktyce
+można poszukiwać
+większego \(\alpha\),
+sprawdzając
+dodatniość
+i zachowanie
+otoczenia wprost
+z równania
+\eqref{prmo:eq:interior-complement-update}.
+Krok nie powinien
+jednak być
+zmniejszany
+bez ograniczenia,
+jeśli chcemy
+uzyskać gwarancję
+tempa zbieżności.
+
+\section{Dokładny przykład ścieżki centralnej}
+
+\begin{przyklad}[Program na odcinku jednostkowym]
+\label{prmo:ex:lp-central-path}
+Rozważmy
+\[
+ \min\{x_2:x_1+x_2=1,\ x_1,x_2\geq0\}.
+\]
+Prymalnie
+ściśle dopuszczalny
+jest np.\((1/2,1/2)\).
+Warunki dualne
+to
+\[
+ y+s_1=0,\qquad y+s_2=1,\qquad s_1,s_2\geq0.
+\]
+Punkt
+\(y=-1\),
+\(s_1=1,s_2=2\)
+jest ściśle
+dopuszczalny dualnie.
+Na ścieżce centralnej
+mamy
+\[
+ y=-s_1,\quad s_2=1+s_1,
+ \qquad x_1=\frac\mu{s_1},
+ \qquad x_2=\frac\mu{1+s_1}.
+\]
+Równanie
+\(x_1+x_2=1\)
+daje
+\[
+ s_1^2+(1-2\mu)s_1-\mu=0.
+\]
+Dokładnie jeden
+pierwiastek jest
+dodatni:
+\[
+ s_1(\mu)=
+ \frac{2\mu-1+\sqrt{1+4\mu^2}}2.
+\]
+Wystarczy podstawić
+go do powyższych
+wzorów, aby uzyskać
+trójkę centralną.
+Luka prymalno-dualna
+wynosi \(2\mu\),
+a dla \(\mu\to0^+\)
+mamy
+\(x_2(\mu)\to0\)
+i \(x_1(\mu)\to1\).
+Punkt \((1,0)\)
+jest jedynym
+minimizatorem
+prymalnym.
+\end{przyklad}
+
+\begin{center}
+\begin{minipage}{0.94\linewidth}
+\centering
+\begin{tikzpicture}[x=1.6cm,y=5cm,>=stealth]
+\draw[gray!85!black,->] (-.05,0)--(2.7,0) node[right] {\(\mu\)};
+\draw[gray!85!black,->] (0,-.015)--(0,.60) node[above] {\(x_2(\mu)\)};
+\draw[gray,dashed] (0,.5)--(2.55,.5);
+\node[left] at (0,.5) {\(1/2\)};
+\draw[blue!75!black,very thick,domain=0:2.5,samples=120,variable=\t]
+  plot ({\t},{2*\t/(1+2*\t+sqrt(1+4*\t*\t))});
+\fill[orange!80!black] (0,0) circle (1.3pt);
+\node[blue!70!black] at (1.45,.32) {\(x_2(\mu)\)};
+\end{tikzpicture}
+
+\small Współrzędna drugiej zmiennej
+na ścieżce centralnej.
+Gdy parametr barierowy maleje do zera,
+rozwiązanie zbliża się do optymalnego brzegu.
+\end{minipage}
+\end{center}
+
+W metodach punktu
+wewnętrznego
+sprawdzamy
+jednocześnie
+dopuszczalność
+prymalną,
+dopuszczalność
+dualną i lukę
+komplementarności.
+Ścisła dodatniość,
+kontrola otoczenia
+oraz uwarunkowanie
+układów Newtona
+mają znaczenie
+wykraczające poza
+samą konstrukcję
+kierunku.
+W następnej części
+uogólnimy problem
+LP do programowania
+stożkowego.
