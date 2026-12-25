@@ -166,5 +166,26 @@ class ProgrammingIntegration(unittest.TestCase):
         self.assertEqual(sum(l.name=="thm:lin15-plu" for l in other.labels),1)
         self.assertTrue(all(r.target in labels or r.target in refs for r in doc.references))
 
+    def test_lp_sensitivity_identity_and_refs(self):
+        root=ROOT/"chapters/pl"
+        p=next((root/"mathematical_programming").glob("08-*.tex"))
+        doc=parse_document(p.read_text(encoding="utf-8"),p.relative_to(ROOT).as_posix())
+        self.assertEqual(doc.id,"PRMO-08")
+        self.assertFalse(doc.warnings,doc.warnings)
+        labels={l.name for l in doc.labels}
+        self.assertEqual(len(labels),len(doc.labels))
+        for first in (root/"mathematical_programming").glob("0[1-7]-*.tex"):
+            labels|={l.name for l in parse_document(first.read_text(encoding="utf-8"),first.relative_to(ROOT).as_posix()).labels}
+        refs={r.target for r in doc.references if r.command=="atlasref"}
+        self.assertEqual(len(refs),3)
+        for target in refs:
+            mod,label=target.split("::")
+            book={"GWY":"convex_geometry","AWY":"convex_analysis"}[mod.split("-")[0]]
+            path=next((root/book).glob(mod.split("-")[1]+"-*.tex"))
+            owner=parse_document(path.read_text(encoding="utf-8"),path.relative_to(ROOT).as_posix())
+            self.assertEqual(owner.id,mod)
+            self.assertEqual(sum(l.name==label for l in owner.labels),1)
+        self.assertTrue(all(r.target in labels or r.target in refs for r in doc.references))
+
 if __name__=="__main__":
     unittest.main()

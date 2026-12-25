@@ -1,0 +1,847 @@
+% PRMO-08
+\chapter[Wrażliwość i programowanie parametryczne]{Wrażliwość i programowanie parametryczne liniowe}
+\label{prmo:ch:lp-sensitivity}
+\providecommand{\atlasref}[2]{#2}
+
+Program liniowy
+zwykle opisuje
+problem zależny
+od danych:
+kosztów jednostkowych,
+dostępności zasobów
+lub wymagań.
+Rozwiązanie jednego
+programu pozwala
+także uzyskać
+informacje o rozwiązaniach
+problemów o nieznacznie
+zmienionych danych.
+W ramach tej analizy
+utrzymamy macierz
+ograniczeń stałą,
+a zmieniać będziemy
+prawą stronę
+i współczynniki
+funkcji celu.
+
+\section{Obszar optymalności ustalonej bazy}
+
+Niech
+\(A\in\mathbb R^{m\times n}\)
+ma pełny rząd
+wierszowy \(m\),
+gdzie
+\(1\leq m\leq n\).
+Dla parametrów
+\(b\in\mathbb R^m\)
+i \(c\in\mathbb R^n\)
+rozważmy wartość
+\[
+ V(b,c)=\inf\{c^{\mathsf T}x:Ax=b,\ x\geq0\}.
+\]
+Jeżeli zbiór
+dopuszczalny jest pusty,
+przyjmujemy
+\(V(b,c)=+\infty\).
+Jeżeli cel jest
+nieograniczony od dołu,
+\(V(b,c)=-\infty\).
+
+\begin{definicja}[Obszary dopuszczalności bazy]
+\label{prmo:def:basis-parameter-regions}
+Dla ustalonej bazy
+\(B\subseteq\{1,\ldots,n\}\)
+i jej dopełnienia
+\(N\) definiujemy
+\[
+ \begin{aligned}
+ \mathcal B_B
+   &=\{b\in\mathbb R^m:A_B^{-1}b\geq0\},\\
+ \mathcal C_B
+   &=\{c\in\mathbb R^n:
+             c_N-A_N^{\mathsf T}(A_B^{-1})^{\mathsf T}c_B\geq0\}.
+ \end{aligned}
+\]
+Pierwszy obszar
+opisuje dopuszczalność
+prymalną bazy,
+a drugi
+dopuszczalność
+mnożnika bazowego
+w problemie dualnym.
+\end{definicja}
+
+Oba obszary są
+domkniętymi
+wypukłymi stożkami
+wielościennymi.
+Pierwszy jest
+odwrotnym obrazem
+ortantu przez
+odwracalne
+odwzorowanie liniowe,
+drugi jest
+odwrotnym obrazem
+ortantu przez
+odwzorowanie liniowe
+wyznaczające koszty
+zredukowane.
+Przy pustym \(N\)
+drugi obszar to
+cała przestrzeń
+\(\mathbb R^n\).
+
+\begin{twierdzenie}[Wzór na wartość przy ustalonej bazie]
+\label{prmo:thm:fixed-basis-value}
+Jeżeli
+\((b,c)\in\mathcal B_B\times\mathcal C_B\),
+to
+\[
+ x_B=A_B^{-1}b,\quad x_N=0,
+ \qquad y_B=(A_B^{-1})^{\mathsf T}c_B
+\]
+są odpowiednio
+optymalnymi rozwiązaniami
+prymalnym i dualnym.
+W szczególności
+\[
+ V(b,c)=c_B^{\mathsf T}A_B^{-1}b.
+\]
+\end{twierdzenie}
+\begin{proof}
+Warunek
+\(b\in\mathcal B_B\)
+zapewnia dopuszczalność
+prymalną punktu bazowego.
+Warunek
+\(c\in\mathcal C_B\)
+zapewnia
+\(A_N^{\mathsf T}y_B\leq c_N\).
+Na bloku bazowym
+mamy
+\(A_B^{\mathsf T}y_B=c_B\).
+Zatem
+\(A^{\mathsf T}y_B\leq c\)
+i mnożnik
+jest dopuszczalny
+dualnie.
+Zachodzi
+\[
+ c^{\mathsf T}x=c_B^{\mathsf T}A_B^{-1}b
+                =b^{\mathsf T}y_B.
+\]
+Słaba dualność
+liniowa z
+PRMO-05
+daje optymalność.
+\end{proof}
+
+Powyższe warunki
+są konieczne
+i wystarczające
+dla tego, aby
+dana baza była
+jednocześnie
+prymalnie i dualnie
+dopuszczalna.
+Nie jest to
+równoważne
+samej optymalności
+punktu bazowego,
+jeżeli punkt
+jest zdegenerowany:
+jak pokazano
+w
+Przykładzie~\ref{prmo:ex:simplex-degenerate-optimum},
+jedna baza
+optymalnego punktu
+może nie być
+dopuszczalna dualnie,
+podczas gdy inna
+jest dopuszczalna.
+
+\section{Przedziały zmian prawej strony i kosztu}
+
+Załóżmy, że baza
+\(B\) jest prymalnie
+i dualnie
+dopuszczalna
+dla danych
+\((b,c)\).
+Oznaczmy
+\(\bar b=A_B^{-1}b\)
+i \(\bar c_N=c_N-A_N^{\mathsf T}y_B\).
+Jeżeli
+\(b(t)=b+td\),
+gdzie
+\(d\in\mathbb R^m\),
+\(t\in\mathbb R\),
+to dla niezmienionego
+kosztu \(c\)
+ta sama baza
+pozostaje
+prymalnie i dualnie
+dopuszczalna,
+gdy
+\[
+ \bar b+tA_B^{-1}d\geq0.
+\]
+Niech \(p=A_B^{-1}d\).
+Dokładny przedział
+takich parametrów
+jest równy
+\[
+ \left[
+ \max_{i\in B:\,p_i>0}\left(-\frac{\bar b_i}{p_i}\right),
+ \quad
+ \min_{i\in B:\,p_i<0}\left(-\frac{\bar b_i}{p_i}\right)
+ \right]\cap\mathbb R,
+\]
+przyjmując
+\(\max\varnothing=-\infty\)
+i \(\min\varnothing=+\infty\).
+Pozycje \(i\in B\)
+odnoszą się do
+uporządkowanych
+współrzędnych
+bloku bazowego.
+Współrzędne
+z \(p_i=0\)
+nie nakładają
+dodatkowych ograniczeń,
+gdyż \(\bar b_i\geq0\).
+
+Analogicznie dla
+\(c(t)=c+te\),
+gdzie \(e\in\mathbb R^n\)
+i stałej
+prawej strony \(b\),
+mnożnik bazowy
+ma postać
+\[
+ y_B(t)=y_B+t(A_B^{-1})^{\mathsf T}e_B.
+\]
+Koszty zredukowane
+na bloku niebazowym
+wynoszą
+\[
+ \bar c_N(t)
+   =\bar c_N+tq,
+ \qquad
+ q=e_N-A_N^{\mathsf T}(A_B^{-1})^{\mathsf T}e_B.
+\]
+Dokładny przedział
+prymalnej i dualnej
+dopuszczalności
+tej bazy
+to
+\[
+ \left[
+ \max_{j\in N:\,q_j>0}\left(-\frac{\bar c_j}{q_j}\right),
+ \quad
+ \min_{j\in N:\,q_j<0}\left(-\frac{\bar c_j}{q_j}\right)
+ \right]\cap\mathbb R.
+\]
+
+\begin{stwierdzenie}[Liniowa zmiana wartości na obszarze bazy]
+\label{prmo:prop:lp-local-sensitivity}
+Na powyższym
+przedziale zmian
+prawej strony
+przy stałym koszcie
+mamy
+\[
+ V(b+td,c)=V(b,c)+t y_B^{\mathsf T}d.
+\]
+Na powyższym
+przedziale zmian
+kosztu przy
+stałej prawej stronie
+mamy
+\[
+ V(b,c+te)=V(b,c)+t e^{\mathsf T}x.
+\]
+\end{stwierdzenie}
+\begin{proof}
+Na pierwszym
+przedziale baza
+spełnia założenia
+Twierdzenia~\ref{prmo:thm:fixed-basis-value},
+więc
+\[
+ \begin{aligned}
+ V(b+td,c)
+ &=c_B^{\mathsf T}A_B^{-1}(b+td)\\
+ &=V(b,c)+t y_B^{\mathsf T}d.
+ \end{aligned}
+\]
+Na drugim przedziale
+punkt bazowy
+nie zależy od
+kosztu, wobec czego
+analogicznie
+\[
+ V(b,c+te)=(c+te)^{\mathsf T}x
+                       =V(b,c)+te^{\mathsf T}x.
+\]
+\end{proof}
+
+Współrzędne
+mnożnika
+\(y_B\)
+nazywamy cenami
+dualnymi.
+Opisują one
+marginalną zmianę
+wartości optymalnej
+przy jednostkowej
+zmianie odpowiedniej
+prawej strony,
+o ile pozostajemy
+w obszarze
+optymalności bazy.
+Nie należy jednak
+automatycznie
+przypisywać tej
+interpretacji
+dowolnie dużym
+zmianom danych.
+Po przekroczeniu
+granicy obszaru
+może być potrzebna
+inna baza.
+
+Jeżeli zmieniamy
+jednocześnie
+\(b(t)=b+td\)
+oraz
+\(c(t)=c+te\),
+to na wspólnej części
+obu przedziałów
+wartość wynosi
+\[
+ \begin{aligned}
+ V(b+td,c+te)&=V(b,c)\
+ &\quad+t(y_B^{\mathsf T}d+e_B^{\mathsf T}A_B^{-1}b)\
+ &\quad+t^2e_B^{\mathsf T}A_B^{-1}d.
+ \end{aligned}
+\]
+Nie musi to być
+funkcja afiniczna
+parametru.
+Zależność jest
+biliniowa względem
+prawej strony
+i kosztu,
+a zatem kwadratowa
+wzdłuż wspólnej
+afinicznej ścieżki
+tych parametrów.
+
+\section{Funkcja wartości i jej wypukłość}
+
+Przy stałych
+\(A,c\)
+zbiór dopuszczalny
+dualnego programu
+\[
+ D_c=\{y\in\mathbb R^m:A^{\mathsf T}y\leq c\}
+\]
+nie zależy od \(b\).
+Niech
+\(\mathcal F=\{Ax:x\in\mathbb R_+^n\}\)
+oznacza zbiór
+dopuszczalnych
+prawych stron,
+czyli stożek kolumn.
+Jest to domknięty
+wypukły stożek
+wielościenny,
+zgodnie z
+\atlasref{GWY-10::gwy:thm:polyhedral-cone}{GWY-10: twierdzeniem Minkowskiego--Weyla dla stożków}.
+
+\begin{twierdzenie}[Funkcja wartości przy zmianie prawej strony]
+\label{prmo:thm:lp-value-convex}
+Jeżeli \(D_c\ne\varnothing\),
+to \(V(\cdot,c)\)
+jest właściwą,
+wypukłą i półciągłą
+z dołu funkcją
+o wartościach
+w \(\mathbb R\cup\{+\infty\}\).
+Dokładnie
+\[
+ V(b,c)=\sup_{y\in D_c} b^{\mathsf T}y
+                           \qquad(b\in\mathbb R^m).
+\]
+Dziedzina efektywna
+to \(\mathcal F\).
+Jeżeli \(b\in\mathcal F\),
+każdy optymalny
+mnożnik dualny
+\(y_*\) daje
+oszacowanie
+\[
+ V(b',c)\geq V(b,c)+y_*^{\mathsf T}(b'-b)
+                           \qquad(b'\in\mathbb R^m).
+\]
+\end{twierdzenie}
+\begin{proof}
+Jeżeli \(b\in\mathcal F\),
+istnieje dopuszczalny
+punkt prymalny.
+Dopuszczalny mnożnik
+z \(D_c\) daje
+skończoną dolną
+granicę, więc
+wartość prymalna jest
+skończona.
+Na mocy
+Twierdzenia~\ref{prmo:thm:lp-strong-duality}
+jest ona równa
+maksimum dualnemu.
+Jeżeli \(b\notin\mathcal F\),
+z
+Twierdzenia~\ref{prmo:thm:farkas-equality}
+otrzymujemy
+\(w\in\mathbb R^m\)
+z
+\(A^{\mathsf T}w\geq0\)
+i \(b^{\mathsf T}w<0\).
+Dla dowolnego
+\(y_0\in D_c\)
+mamy
+\(y_0-tw\in D_c\)
+dla \(t\geq0\),
+a
+\(b^{\mathsf T}(y_0-tw)\to+\infty\).
+Także w tym
+przypadku
+obie wartości
+w badanym wzorze
+są równe.
+Ponieważ supremum
+funkcji liniowych
+jest wypukłe
+i półciągłe z dołu,
+otrzymujemy
+pierwszą tezę.
+Funkcja jest właściwa,
+bo dla \(b=0\)
+punkt \(x=0\)
+jest dopuszczalny
+i dzięki \(D_c\ne\varnothing\)
+wartość jest skończona.
+
+Jeżeli \(y_*\)
+jest optymalny
+dla \(b\),
+to
+\(V(b,c)=b^{\mathsf T}y_*\).
+Ze wzoru
+na supremum
+dla \(b'\) mamy
+\[
+ V(b',c)\geq b'^{\mathsf T}y_*
+   =V(b,c)+y_*^{\mathsf T}(b'-b).
+\]
+\end{proof}
+
+W szczególności
+optymalny mnożnik
+jest wektorem
+podgradientu funkcji
+wartości w \(b\),
+zgodnie z
+\atlasref{AWY-18::awy:cor:lagrange-sensitivity}{AWY-18: wnioskiem o wrażliwości wartości i mnożnikach}
+(po uwzględnieniu
+konwencji znaku
+mnożnika).
+Mnożniki mogą
+być niejednoznaczne;
+funkcja wartości
+nie musi być
+różniczkowalna.
+
+Przy ustalonym
+\(b\in\mathcal F\)
+i zmiennym koszcie
+\(c\) zachodzi
+\[
+ V(b,c)=\inf_{x\in P(A,b)}c^{\mathsf T}x.
+\]
+Jest to funkcja
+wklęsła i półciągła
+z góry o wartościach
+w \(\mathbb R\cup\{-\infty\}\),
+ponieważ jest
+infimum liniowych
+funkcji kosztu.
+Jeżeli \(x_*\)
+jest optymalny
+dla ustalonego \(c\),
+to
+\[
+ V(b,c')\leq V(b,c)+(c'-c)^{\mathsf T}x_*
+                           \qquad(c'\in\mathbb R^n).
+\]
+Wynika to z
+dopuszczalności
+tego samego punktu
+\(x_*\)
+dla kosztu \(c'\).
+Jest to nierówność
+górnego podparcia
+funkcji wklęsłej,
+odpowiadająca
+poprzedniemu
+dolnemu podparciu
+przy zmianie
+prawej strony.
+
+\section{Odcinkami afiniczna zależność wartości}
+
+\begin{twierdzenie}[Skończone rodziny liniowych funkcji wartości]
+\label{prmo:thm:lp-piecewise-affine}
+Przy pełnym rzędzie
+wierszowym macierzy
+\(A\) zachodzą
+następujące własności.
+\begin{enumerate}
+\item Jeżeli \(D_c\ne\varnothing\),
+      istnieje skończony
+      niepusty zbiór
+      \(Y\subseteq D_c\)
+      taki, że
+\[
+ V(b,c)=\max_{y\in Y}b^{\mathsf T}y
+                      \qquad(b\in\mathcal F).
+\]
+\item Jeżeli \(P(A,b)\ne\varnothing\),
+      istnieje skończony
+      niepusty zbiór
+      \(X\subseteq P(A,b)\)
+      taki, że
+\[
+ V(b,c)=\min_{x\in X}c^{\mathsf T}x
+\]
+dla wszystkich
+\(c\) o skończonej
+wartości problemu.
+\end{enumerate}
+W szczególności dla
+afinicznej ścieżki
+jednego z parametrów
+na przedziale,
+na którym wartość
+jest skończona,
+funkcja wartości
+jest ciągła
+i odcinkami afiniczna,
+z co najwyżej
+skończoną liczbą
+punktów załamania.
+\end{twierdzenie}
+\begin{proof}
+Przestrzeń liniowości
+\(D_c\)
+jest równa
+\(\ker A^{\mathsf T}\),
+ponieważ
+cała prosta
+w kierunku \(w\)
+pozostaje w \(D_c\)
+dokładnie wtedy, gdy
+\(A^{\mathsf T}w=0\).
+Z pełnego rzędu
+wierszowego
+otrzymujemy
+\(\ker A^{\mathsf T}=\{0\}\).
+Zatem \(D_c\)
+nie zawiera prostych.
+Z
+\atlasref{GWY-10::gwy:thm:pointed-polyhedron-vertices}{GWY-10: twierdzenia o wierzchołkach wielościanu bez prostych}
+wynika, że
+niepusty \(D_c\)
+posiada niepustą
+skończoną rodzinę
+wierzchołków,
+a wielościan jest
+sumą ich otoczki
+wypukłej i stożka
+recesji.
+Dla \(b\in\mathcal F\)
+funkcja
+\(y\mapsto b^{\mathsf T}y\)
+ma skończone
+supremum na \(D_c\)
+ze słabej dualności.
+Nie może więc
+rosnąć w żadnym
+kierunku recesji.
+Jeżeli przez
+\(Y\) oznaczymy
+wierzchołki \(D_c\),
+z powyższej
+reprezentacji
+otrzymujemy
+\(\sup_{y\in D_c}b^{\mathsf T}y
+   =\max_{y\in Y}b^{\mathsf T}y\).
+Twierdzenie~\ref{prmo:thm:lp-value-convex}
+daje pierwszy wzór.
+
+Dla ustalonego \(b\)
+jako \(X\)
+wybieramy wszystkie
+bazowe rozwiązania
+dopuszczalne.
+Z
+Twierdzenia~\ref{prmo:thm:bfs-existence}
+zbiór ten jest
+niepusty i skończony,
+a skończone infimum
+jest osiągane
+w jednym z
+tych punktów.
+Daje to drugi wzór.
+
+Po podstawieniu
+afinicznej ścieżki
+parametru
+w każdy z tych
+wzorów otrzymujemy
+maksimum lub minimum
+skończenie wielu
+funkcji afinicznych
+jednej zmiennej.
+Każda para
+nieidentycznych
+funkcji afinicznych
+może zmienić
+wzajemny porządek
+co najwyżej raz.
+Po podziale
+przedziału
+w punktach takich
+przecięć otrzymujemy
+skończenie wiele
+odcinków,
+na których jedna
+funkcja afiniczna
+jest ekstremalna.
+Maksimum i minimum
+skończonej rodziny
+funkcji ciągłych
+są ciągłe.
+\end{proof}
+
+Warto podkreślić,
+że optimum może
+zmienić bazę
+bez widocznego
+załamania wartości,
+np. przy degeneracji
+lub gdy dwie
+funkcje afiniczne
+są identyczne.
+Z drugiej strony,
+pochodna funkcji
+wartości może nie
+istnieć w punkcie
+przejścia
+między różnymi
+cenami dualnymi.
+Oszacowania
+na podstawie
+jednej bazy
+pozostają wtedy
+jednostronne.
+
+\section{Przykład programu parametrycznego}
+
+\begin{przyklad}[Zmiana dostępności zasobu]
+\label{prmo:ex:lp-parametric-rhs}
+Rozważmy problem
+z PRMO-06, w którym
+zamiast ograniczenia
+\(u+v\leq4\)
+przyjmujemy
+parametr \(t\):
+\[
+ W(t)=\sup\{3u+2v:u+v\leq t,\ u\leq2,\ v\leq3,
+                                          \ u,v\geq0\}.
+\]
+Jeżeli \(t<0\),
+zbiór jest pusty
+i przyjmujemy
+\(W(t)=-\infty\).
+Dla \(t\geq0\)
+zbiór jest niepusty
+i zwarty.
+
+Jeżeli \(0\leq t\leq2\),
+to
+\[
+ 3u+2v\leq3(u+v)\leq3t.
+\]
+Punkt \((t,0)\)
+osiąga tę granicę.
+Jeżeli \(2\leq t\leq5\),
+to
+\[
+ 3u+2v=2(u+v)+u\leq2t+2.
+\]
+Granica jest
+osiągana przez
+\((2,t-2)\).
+Jeżeli \(t\geq5\),
+to
+\(3u+2v\leq6+6=12\),
+z równością w
+\((2,3)\).
+Zatem dla \(t\geq0\)
+\[
+ W(t)=
+ \begin{cases}
+ 3t,&0\leq t\leq2,\\
+ 2t+2,&2\leq t\leq5,\\
+ 12,&t\geq5.
+ \end{cases}
+\]
+Na punktach wspólnych
+wzory są zgodne.
+Przy postaci
+maksymalizacyjnej
+\(W=-V\) dla kosztu
+przeciwnego,
+więc otrzymana
+funkcja jest wklęsła.
+Jej nachylenia
+3, 2 i 0
+są cenami
+dodatkowej jednostki
+zasobu w tej konwencji.
+W konwencji
+minimalizacyjnej
+odpowiednie mnożniki
+dla pierwszego
+równania
+wynoszą \(-3,-2,0\).
+\end{przyklad}
+
+\begin{center}
+\begin{minipage}{0.94\linewidth}
+\centering
+\begin{tikzpicture}[x=1.05cm,y=.27cm,>=stealth]
+\draw[gray!85!black,->] (-.15,0)--(7.5,0) node[right] {\(t\)};
+\draw[gray!85!black,->] (0,-.3)--(0,14) node[above] {\(W(t)\)};
+\draw[blue!75!black,very thick] (0,0)--(2,6)--(5,12)--(7,12);
+\draw[dashed,gray] (2,0)--(2,6)--(0,6);
+\draw[dashed,gray] (5,0)--(5,12)--(0,12);
+\foreach \x in {2,5}{\draw (\x,-.18)--(\x,.18) node[below=2pt] {\(\x\)};}
+\node[left] at (0,6) {\(6\)};
+\node[left] at (0,12) {\(12\)};
+\fill[orange!80!black] (2,6) circle (1.7pt);
+\fill[orange!80!black] (5,12) circle (1.7pt);
+\node[blue!80!black] at (1.0,5.1) {\(3t\)};
+\node[blue!80!black] at (3.45,7.3) {\(2t+2\)};
+\node[blue!80!black] at (6.1,13) {\(12\)};
+\end{tikzpicture}
+
+\small Funkcja wartości przy zmianie
+prawej strony ograniczenia. Dodatkowy zasób
+ma malejącą cenę marginalną i po \(t=5\)
+nie podnosi już optymalnego wyniku.
+\end{minipage}
+\end{center}
+
+\begin{przyklad}[Zmiana kosztu przy stałych ograniczeniach]
+\label{prmo:ex:lp-parametric-cost}
+Przy ustalonym
+ograniczeniu \(u+v\leq4\)
+i pozostałych
+ograniczeniach
+z PRMO-06
+maksymalizujmy
+\(\alpha u+2v\),
+gdzie \(\alpha\in\mathbb R\).
+Wielokąt dopuszczalny
+ma wierzchołki
+\[
+ (0,0),\ (2,0),\ (2,2),\ (1,3),\ (0,3).
+\]
+Zatem maksimum
+jest największą
+spośród liczb
+\[
+ 0,\quad2\alpha,\quad2\alpha+4,
+ \quad\alpha+6,\quad6.
+\]
+Porównując
+te wyrażenia
+otrzymujemy
+\[
+ \widetilde W(\alpha)=
+ \begin{cases}
+ 6,&\alpha\leq0,\\
+ \alpha+6,&0\leq\alpha\leq2,\\
+ 2\alpha+4,&\alpha\geq2.
+ \end{cases}
+\]
+Dla \(\alpha<0\)
+optymalny jest
+punkt \((0,3)\),
+dla \(0<\alpha<2\)
+punkt \((1,3)\),
+a dla \(\alpha>2\)
+punkt \((2,2)\).
+Na granicy
+\(\alpha=0\)
+optymalny jest
+cały odcinek
+\(\{(u,3):0\leq u\leq1\}\).
+Dla \(\alpha=2\)
+optymalny jest
+odcinek
+łączący
+\((1,3)\) i \((2,2)\).
+Funkcja
+\(\widetilde W\)
+jest wypukła,
+ponieważ maksymalizujemy
+funkcje afiniczne
+parametru kosztu.
+\end{przyklad}
+
+Analiza parametryczna
+objaśnia, dlaczego
+po nieznacznych
+zmianach danych
+warto zachować
+wcześniejszą
+optymalną bazę.
+Jeżeli zmiana
+prawej strony
+narusza jedynie
+\(\bar b\geq0\),
+odpowiednia jest
+dualna metoda
+simpleks z PRMO-07.
+Jeżeli przy stałych
+prawych stronach
+naruszone zostają
+tylko znaki kosztów
+zredukowanych,
+możemy użyć
+prymalnego simpleksu
+z poprzedniej
+dopuszczalnej bazy.
+Nie jest to jednak
+gwarancja
+małego kosztu
+ponownego rozwiązania,
+zwłaszcza gdy
+zmiana parametrów
+prowadzi przez
+wiele obszarów
+optymalności baz.
