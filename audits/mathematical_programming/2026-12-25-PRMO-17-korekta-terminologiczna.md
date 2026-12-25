@@ -1,3 +1,5 @@
 # PRMO-17 — korekta redakcyjna
 
 Bramka Mathematical notation and terminology gate 51843659739 wykazała jedno wystąpienie „włączyć do długości kroku” w l. 180 (embedding-context). Nie chodzi o termin zanurzenia. Zmieniono wyłącznie na „uwzględnić w długości kroku”. Znaczenie matematyczne, wszystkie wzory, dowody, przykład i etykiety pozostają identyczne. Odczyt zmienionego akapitu R3/S3/DG-01 oraz kontrola rozbieżności: brak zmian merytorycznych. Nowy blob 7d2e825256eb6315877cdf536983d8e90d9fffac. Odbiór CI/PDF oczekuje.
+
+Odbiór techniczny korekty: commit ad4dec4d146dbb645bf1fc2c7a1ad7eeb82e7be6, bramka 51844053387 SUCCESS, dedykowany CI 51844053494 SUCCESS, canonical 51844053411 SUCCESS. Porównanie PDF z poprzednią wersją 197-stronicową: różnica tekstowa i rastrowa wyłącznie na stronie PDF 116, zgodna z jedną korektą zdania; zakładki i liczba odsyłaczy bez zmian. Artefakt 17871256362, SHA-256 de236e1f052c925c4add90d2f43720561fbe5d9f5e816bb2aec70a4973549207. Zachowano wcześniejszy odbiór matematyczny bez ponawiania dowodów i przykładów.
