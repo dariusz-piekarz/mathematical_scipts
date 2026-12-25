@@ -1,0 +1,848 @@
+\chapter{Ekstremalna teoria grafów}
+\label{ch:tg-extremal-ramsey}
+
+W rozdziale \ref{ch:tg-podstawy} wprowadziliśmy grafy proste,
+kliki oraz zbiory niezależne. Zbadamy teraz największą liczbę
+krawędzi przy zakazie ustalonego podgrafu oraz twierdzenia
+gwarantujące istnienie kliki lub zbioru niezależnego.
+Osobno rozpatrzymy teorię Ramseya, grafy losowe i ekspandery.
+
+\section{Funkcja ekstremalna i grafy Turána}
+\label{sec:tg-extremal-notation}
+
+Niech $G=(V,E)$ będzie skończonym grafem prostym
+nieskierowanym, $n=|V|$, $m=|E|$.
+Oznaczamy sąsiedztwo wierzchołka $v$ przez $N_G(v)$,
+jego stopień przez $d_G(v)=|N_G(v)|$, a liczbę krawędzi
+grafu $G$ również przez $e(G)=|E|$.
+
+\begin{definicja}[Funkcja ekstremalna]
+\label{def:tg-extremal-ex}
+Dla skończonego grafu prostego nieskierowanego $H$ i liczby całkowitej
+$n\geq0$ niech $\operatorname{ex}(n,H)$ oznacza maksymalną
+liczbę krawędzi grafu prostego o $n$ wierzchołkach,
+który nie zawiera $H$ jako podgrafu (niekoniecznie
+indukowanego). Jeśli nie istnieje żaden taki graf,
+przyjmujemy $\operatorname{ex}(n,H)=-\infty$.
+W przeciwnym przypadku maksimum istnieje, ponieważ
+na ustalonym zbiorze $n$ wierzchołków jest dokładnie
+$2^{\binom n2}$ grafów prostych. Na przykład dla zakazu
+$K_1$ i $n\geq1$ rodzina dopuszczalnych grafów jest pusta.
+\end{definicja}
+
+\begin{definicja}[Graf Turána]
+\label{def:tg-turan}
+Dla liczb całkowitych $r\geq1$ i $n\geq0$ grafem Turána $T_r(n)$
+nazywamy pełny graf $r$-dzielny na $n$ wierzchołkach,
+którego $r$ części mają liczności różniące się
+o co najwyżej jeden; dopuszczamy części puste.
+Niech $n=ar+q$ będzie wynikiem dzielenia z resztą,
+gdzie $a,q$ są całkowite, $a\geq0$ i $0\leq q<r$.
+Ponieważ liczności części różnią się o najwyżej jeden,
+ich minimum jest równe $a$: gdyby było większe, suma
+przekroczyłaby $n$, a gdyby było mniejsze, suma
+byłaby mniejsza od $ar$ (co najmniej jedna część
+miałaby liczność mniejszą od $a$).
+Zatem części mają liczności $a$ lub $a+1$.
+Z warunku sumy $n=ar+q$ wynika, że dokładnie $q$
+części ma liczność $a+1$, a pozostałe $r-q$ liczność $a$.
+\end{definicja}
+
+Każda klika $T_r(n)$ zawiera najwyżej jeden wierzchołek
+z każdej części, więc graf nie zawiera $K_{r+1}$.
+Niech $n_1,\ldots,n_r$ będą licznościami części.
+Każdą krawędź liczymy dokładnie raz w sumie
+$\sum_{i<j}n_in_j=\tfrac12((\sum_i n_i)^2-\sum_i n_i^2)$.
+Podstawiając liczności części z definicji, otrzymujemy
+\[
+e(T_r(n))=\frac12\left(n^2-q(a+1)^2-(r-q)a^2\right).
+\]
+
+\section{Twierdzenie Mantela}
+\label{sec:tg-extremal-mantel}
+
+\begin{twierdzenie}[Twierdzenie Mantela]
+\label{thm:tg-mantel}
+Dla każdej liczby całkowitej $n\geq0$ zachodzi
+\[
+\operatorname{ex}(n,K_3)=\left\lfloor\frac{n^2}{4}\right\rfloor.
+\]
+Równość osiąga graf pełny dwudzielny
+$K_{\lfloor n/2\rfloor,\lceil n/2\rceil}$.
+\end{twierdzenie}
+\begin{proof}
+Dla $n\leq1$ żaden graf prosty nie ma krawędzi,
+a obie strony równości są zerowe.
+Niech $G=(V,E)$ będzie grafem prostym nieskierowanym
+na $n\geq2$ wierzchołkach bez trójkątów i niech $m=|E|$.
+Jeśli $uv\in E$, to $N_G(u)\cap N_G(v)=\varnothing$,
+ponieważ wspólny sąsiad tworzyłby trójkąt.
+Zatem $d_G(u)+d_G(v)\leq n$.
+W sumie stopni końców wszystkich krawędzi składnik
+$d_G(v)$ występuje dokładnie $d_G(v)$ razy, ponieważ
+tyle krawędzi jest incydentnych z $v$. Stąd
+\[
+\sum_{v\in V}d_G(v)^2
+=\sum_{uv\in E}\bigl(d_G(u)+d_G(v)\bigr)\leq nm.
+\]
+Lemat o uściskach dłoni i nierówność
+Cauchy'ego--Schwarza dają
+\[
+\sum_{v\in V}d_G(v)^2
+\geq\frac{(\sum_vd_G(v))^2}{n}=\frac{4m^2}{n}.
+\]
+Łącząc nierówności, mamy $4m^2/n\leq nm$.
+Gdy $m>0$, po pomnożeniu przez $n$ i podzieleniu
+przez $4m$ otrzymujemy $m\leq n^2/4$;
+dla $m=0$ nierówność jest natychmiastowa.
+Ponieważ $m$ jest całkowite,
+$m\leq\lfloor n^2/4\rfloor$.
+Graf o wskazanych dwóch częściach
+nie zawiera trójkąta, a ma dokładnie
+$\lfloor n/2\rfloor\lceil n/2\rceil
+=\lfloor n^2/4\rfloor$ krawędzi: dla $n=2j$ oba wyrażenia
+wynoszą $j^2$, a dla $n=2j+1$ wynoszą $j(j+1)$.
+\end{proof}
+
+\begin{przyklad}[Osiem wierzchołków]
+\label{ex:tg-mantel-8}
+Graf na ośmiu wierzchołkach bez trójkąta
+może mieć co najwyżej $16$ krawędzi.
+Graf $K_{4,4}$ osiąga tę liczbę.
+Dołożenie krawędzi wewnątrz którejkolwiek
+części tworzy trójkąt z każdym wierzchołkiem
+drugiej części.
+\end{przyklad}
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[scale=.9]
+\foreach \i/\y in {1/1.2,2/0,3/-1.2}{
+  \node[tgVertex] (a\i) at (-2,\y) {$a_{\i}$};
+  \node[tgVertex] (b\i) at (2,\y) {$b_{\i}$};
+}
+\foreach \i in {1,2,3}{
+  \foreach \j in {1,2,3}{\draw[tgEdge] (a\i)--(b\j);}
+}
+\node[font=\small] at (-2,-1.8) {$A$};
+\node[font=\small] at (2,-1.8) {$B$};
+\end{tikzpicture}
+\caption{Graf $K_{3,3}$ ma dziewięć krawędzi
+i nie zawiera trójkąta; każda krawędź łączy obie części.}
+\label{fig:tg-mantel-graph}
+\end{figure}
+
+\section{Symetryzacja Zykowa i twierdzenie Turána}
+\label{sec:tg-extremal-turan}
+
+Dwa różne wierzchołki $u,v$ nazywamy
+\emph{bliźniakami}, jeśli $N_G(u)=N_G(v)$.
+Jeśli byłyby sąsiednie, mielibyśmy $u\in N_G(v)=N_G(u)$,
+co przeczy brakowi pętli. Równość zbiorów sąsiadów
+definiuje relację równoważności także dla $u=v$;
+każda jej klasa jest zbiorem niezależnym.
+Pomiędzy dwiema różnymi klasami albo nie ma żadnej
+krawędzi, albo występują wszystkie możliwe krawędzie:
+jeśli $ab$ jest krawędzią dla $a\in A$, $b\in B$,
+to każdy $a'\in A$ jest sąsiadem $b$, a następnie
+każdy $b'\in B$ jest sąsiadem $a'$.
+
+\begin{lemat}[Symetryzacja Zykowa]
+\label{lem:tg-zykov}
+Niech $r\geq1$ będzie liczbą całkowitą, a $G$
+skończonym grafem prostym nieskierowanym bez $K_{r+1}$.
+Niech $A,B$ będą dwiema różnymi klasami bliźniaków,
+pomiędzy którymi nie ma krawędzi.
+Zastąpmy sąsiedztwa każdego wierzchołka $B$
+sąsiedztwami jednego ustalonego wierzchołka $A$,
+pozostawiając $A\cup B$ jako zbiór niezależny.
+Nowy graf nadal nie zawiera $K_{r+1}$,
+a liczba krawędzi zmienia się o
+$|B|(d_G(a)-d_G(b))$, gdzie $a\in A$, $b\in B$.
+Jeśli oba stopnie są równe, operacja nie zmienia
+liczby krawędzi, scala $A,B$ w jedną klasę
+bliźniaków i nie rozdziela żadnej innej klasy.
+\end{lemat}
+\begin{proof}
+Każda klika po modyfikacji zawiera
+co najwyżej jeden wierzchołek $B$.
+Jeśli zawiera taki wierzchołek, nie zawiera
+żadnego elementu $A$, gdyż $A\cup B$ jest niezależny.
+Możemy więc zastąpić ten wierzchołek dowolnym
+elementem $A$. Wszystkie pozostałe krawędzie
+kliki są niezmienione, a nowe sąsiedztwo $B$
+jest pierwotnym sąsiedztwem elementu $A$.
+Otrzymujemy klikę tej samej wielkości w grafie
+pierwotnym. Klika niezawierająca elementów $B$
+pozostaje bez zmian.
+Nie ma krawędzi wewnątrz $B$ ani między
+$A$ i $B$, więc zmiana liczby krawędzi
+jest sumą zmian stopni wierzchołków $B$:
+$|B|(d_G(a)-d_G(b))$.
+Po symetryzacji $A\cup B$ ma identyczne
+sąsiedztwa. Jeśli $x,y$ spoza $A\cup B$
+miały wcześniej jednakowe sąsiedztwa,
+były jednocześnie sąsiadami każdego
+$a\in A$ albo żaden z nich nie był.
+Zmiany relacji do $B$ są zatem dla $x,y$
+identyczne i nie rozbijają ich klasy.
+\end{proof}
+
+\begin{twierdzenie}[Twierdzenie Turána]
+\label{thm:tg-turan}
+Dla wszystkich liczb całkowitych $n\geq0$, $r\geq1$ zachodzi
+\[
+\operatorname{ex}(n,K_{r+1})=e(T_r(n)).
+\]
+\end{twierdzenie}
+\begin{proof}
+Dla $n=0$ jedynym grafem jest graf pusty,
+więc teza zachodzi. Niech $n>0$.
+Wśród wszystkich grafów na ustalonym zbiorze
+$n$ wierzchołków bez $K_{r+1}$ (jest wśród nich
+graf bez krawędzi) wybierzmy graf $G$
+o największej liczbie krawędzi,
+a wśród takich grafów ten, dla którego
+suma kwadratów liczności klas bliźniaków
+jest największa. Obie maksymalizacje mają
+rozwiązania, gdyż rozważamy zbiór skończony.
+
+Jeżeli dwa niesąsiadujące wierzchołki
+należałyby do różnych klas bliźniaków
+$A,B$, to nie byłoby krawędzi między
+tymi klasami. Gdy ich stopnie są różne,
+symetryzacja klasy o mniejszym stopniu
+do klasy o większym zwiększa liczbę krawędzi,
+co przeczy pierwszej maksymalizacji.
+Gdy stopnie są równe, lemat
+\ref{lem:tg-zykov} pozwala scalić klasy
+bez zmiany liczby krawędzi
+i bez rozbicia pozostałych klas.
+Po scaleniu $A,B$ suma kwadratów liczności tych klas rośnie o
+$(|A|+|B|)^2-|A|^2-|B|^2=2|A||B|>0$.
+Żadna inna klasa się nie rozdziela, a ewentualne
+dalsze scalenia nie zmniejszają sumy kwadratów.
+Suma ta rośnie więc co najmniej o $2|A||B|$,
+wbrew drugiej maksymalizacji.
+Zatem każde dwie różne klasy bliźniaków
+są połączone wszystkimi możliwymi
+krawędziami, a $G$ jest pełnym grafem
+wielodzielnym.
+
+Niech $k$ oznacza liczbę niepustych części.
+Wybierając po jednym wierzchołku z każdej,
+dostajemy klikę $K_k$, więc $k\leq r$.
+Jeśli $k<\min\{n,r\}$, to pewna część
+ma co najmniej dwa wierzchołki.
+Możemy ją rozdzielić na dwie niepuste
+części i dodać krawędzie między nimi.
+Nowy graf jest pełny $(k+1)$-dzielny, gdzie
+$k+1\leq r$, więc nie zawiera $K_{r+1}$.
+Jeśli nowe części mają liczności $p,q>0$,
+dodaliśmy dokładnie $pq>0$ krawędzi, sprzecznie
+z maksymalnością liczby krawędzi.
+Stąd $k=\min\{n,r\}$.
+
+Oznaczmy rozmiary części przez $n_1,\ldots,n_k$.
+Liczba krawędzi wynosi
+$\frac12(n^2-\sum_i n_i^2)$.
+Jeśli $n_i\geq n_j+2$,
+zastępujemy graf pełny $k$-dzielny grafem
+o licznościach części $n_i-1,n_j+1$,
+pozostawiając pozostałe liczności bez zmian.
+Nowy graf nadal ma najwyżej $r$ części, więc
+nie zawiera $K_{r+1}$. Suma kwadratów maleje o
+$n_i^2+n_j^2-(n_i-1)^2-(n_j+1)^2
+=2(n_i-n_j-1)>0$, a więc liczba krawędzi rośnie.
+To niemożliwe, zatem części mają rozmiary
+różniące się co najwyżej o jeden.
+Po dołączeniu $r-k$ pustych części otrzymaliśmy
+graf izomorficzny z $T_r(n)$, a zatem
+maksymalna liczba krawędzi jest równa $e(T_r(n))$.
+Dowód pokazuje, że pewien graf ekstremalny ma tę postać;
+sam wybór grafu przez dodatkową maksymalizację
+nie dowodzi jeszcze jednoznaczności wszystkich
+grafów ekstremalnych.
+\end{proof}
+
+\begin{stwierdzenie}[Jednoznaczność grafu ekstremalnego w twierdzeniu Turána]
+\label{prop:tg-turan-unique}
+Jeśli graf prosty $G$ o $n$ wierzchołkach
+nie zawiera $K_{r+1}$ i ma $e(T_r(n))$ krawędzi,
+to jest izomorficzny z $T_r(n)$.
+\end{stwierdzenie}
+\begin{proof}
+Dowód przeprowadzimy przez indukcję względem $r$.
+Dla $r=1$ graf nie zawiera żadnej krawędzi.
+Przypadek $n=0$ jest również bezpośredni.
+Niech $r\geq2$, $n>0$ i wybierzmy wierzchołek
+$v$ maksymalnego stopnia $d$. Oznaczmy
+$A=N_G(v)$ i $B=V(G)\setminus A$.
+Graf indukowany na $A$ nie zawiera $K_r$,
+gdyż wraz z $v$ taka klika tworzyłaby $K_{r+1}$.
+Z twierdzenia \ref{thm:tg-turan} mamy więc
+$e(G[A])\leq e(T_{r-1}(d))$.
+Ponadto
+\[
+e(G)=e(G[A])+\sum_{b\in B}d_G(b)-e(G[B])
+\leq e(T_{r-1}(d))+|B|d-e(G[B]).
+\]
+Graf $H$ otrzymany z $T_{r-1}(d)$ i niezależnego
+zbioru $B$ przez dodanie wszystkich krawędzi
+między nimi nie zawiera $K_{r+1}$, a jego
+liczba krawędzi wynosi $e(T_{r-1}(d))+|B|d$.
+Stąd $e(H)\leq e(T_r(n))=e(G)$.
+W połączeniu z poprzednią nierównością otrzymujemy
+$e(G[B])=0$ oraz równość we wszystkich oszacowaniach.
+W szczególności każdy $b\in B$ ma stopień $d$,
+a ponieważ $B$ jest niezależny i $|A|=d$,
+jest sąsiadem każdego wierzchołka $A$.
+Z hipotezy indukcyjnej $G[A]\cong T_{r-1}(d)$.
+Graf $G$ jest zatem pełnym grafem $r$-dzielnym,
+z dopuszczeniem pustych części.
+Jeśli dwie jego części mają liczności różniące
+się co najmniej o dwa, przeniesienie jednego
+wierzchołka z większej do mniejszej w konstrukcji
+grafu pełnego wielodzielnego zwiększa liczbę
+krawędzi, jak w dowodzie twierdzenia
+\ref{thm:tg-turan}. Przeczy to ekstremalności.
+Wszystkie liczności różnią się więc co najwyżej
+o jeden i $G\cong T_r(n)$.
+\end{proof}
+
+\begin{wniosek}[Prostsze oszacowanie]
+\label{cor:tg-turan-bound}
+Niech $n\geq0$, $r\geq1$ będą liczbami całkowitymi,
+a $G$ grafem prostym nieskierowanym na $n$
+wierzchołkach bez $K_{r+1}$. Wówczas
+\[
+|E(G)|\leq\frac12\left(1-\frac1r\right)n^2.
+\]
+\end{wniosek}
+\begin{proof}
+Jeżeli liczności $r$ części grafu Turána
+(z uwzględnieniem pustych) wynoszą $n_i$,
+to nierówność Cauchy'ego--Schwarza daje
+$\sum_i n_i^2\geq n^2/r$.
+Na mocy twierdzenia \ref{thm:tg-turan} oraz wzoru
+na liczbę krawędzi grafu wielodzielnego otrzymujemy
+\[
+|E(G)|\leq e(T_r(n))
+=\tfrac12(n^2-\textstyle\sum_i n_i^2)
+\leq\tfrac12(1-1/r)n^2.
+\]
+\end{proof}
+
+\begin{przyklad}[Zakaz $K_4$]
+\label{ex:tg-turan-ten}
+Dla $n=10$ i $r=3$ podział grafu
+$T_3(10)$ ma części wielkości $4,3,3$.
+Ma on $\tfrac12(100-16-9-9)=33$ krawędzie.
+Żaden dziesięciowierzchołkowy graf bez $K_4$
+nie ma więcej krawędzi.
+\end{przyklad}
+
+\section{Nierówność Caro--Weiego i dolne oszacowania niezależności}
+\label{sec:tg-caro-wei}
+
+\begin{twierdzenie}[Nierówność Caro--Weiego]
+\label{thm:tg-caro-wei}
+Niech $G=(V,E)$ będzie skończonym
+grafem prostym nieskierowanym o $n\geq1$
+wierzchołkach i $m$ krawędziach.
+Przez $\alpha(G)$ oznaczmy maksymalną
+liczność zbioru niezależnego w $G$.
+Wówczas
+\[
+\alpha(G)\geq
+\sum_{v\in V}\frac{1}{d_G(v)+1}
+\geq\frac{n^2}{n+2m}.
+\]
+Oba oszacowania są ostre. Równość
+w pierwszej nierówności zachodzi
+dokładnie dla sum rozłącznych grafów pełnych,
+a równość w drugiej dokładnie dla grafów regularnych.
+\end{twierdzenie}
+\begin{proof}
+Wybierzmy jednostajnie losowo
+permutację wszystkich $n$ wierzchołków.
+Do zbioru $I$ zaliczmy wierzchołek $v$
+wtedy i tylko wtedy, gdy $v$
+występuje wcześniej niż wszyscy
+jego sąsiedzi w tej permutacji.
+Zbiór $I$ jest niezależny:
+gdyby dwa sąsiednie wierzchołki
+$u,v$ należały do $I$,
+pierwszy z nich musiałby
+występować wcześniej od
+drugiego i jednocześnie
+drugi wcześniej od pierwszego,
+co jest niemożliwe.
+
+Niech $S_v=\{v\}\cup N_G(v)$ oraz $h=|S_v|=d_G(v)+1$.
+Każdą ustaloną kolejność elementów $S_v$
+można rozszerzyć do dokładnie
+$\binom nh(n-h)!=n!/h!$ permutacji zbioru $V$:
+wybieramy $h$ pozycji dla $S_v$ i dowolnie
+porządkujemy pozostałe elementy.
+Względna kolejność elementów $S_v$ jest więc
+jednostajnie losowa.
+Wierzchołek $v$ jest
+najwcześniejszy w tym
+$(d_G(v)+1)$-elementowym
+zbiorze z prawdopodobieństwem
+$1/(d_G(v)+1)$.
+Dla losowego zbioru $I$ mamy
+$|I|=\sum_{v\in V}\chi_I(v)$.
+Ponieważ $\mathbb E\chi_I(v)=\mathbb P(v\in I)$,
+z liniowości wartości oczekiwanej, bez potrzeby
+niezależności zdarzeń dla różnych wierzchołków,
+\[
+\mathbb E|I|
+=\sum_{v\in V}\frac{1}{d_G(v)+1}.
+\]
+Maksimum liczności $I$ po skończonym zbiorze
+permutacji jest nie mniejsze niż średnia tych
+liczności. Istnieje zatem permutacja, dla której
+$|I|\geq\mathbb E|I|$.
+Ponieważ każdy taki $I$
+jest niezależny, otrzymujemy
+pierwszą nierówność.
+
+Z nierówności Cauchy'ego--Schwarza
+oraz lematu o uściskach dłoni,
+\[
+n^2=
+\left(\sum_{v\in V}
+\sqrt{d_G(v)+1}\,
+\frac1{\sqrt{d_G(v)+1}}\right)^2
+\leq(n+2m)
+\sum_{v\in V}\frac1{d_G(v)+1}.
+\]
+Dzieląc przez $n+2m>0$,
+dostajemy drugą nierówność.
+
+Jeżeli $G$ jest sumą rozłączną
+grafów pełnych $K_{a_1},\ldots,K_{a_k}$
+o dodatnich licznościach $a_i$,
+to każdy zbiór niezależny zawiera
+co najwyżej jeden wierzchołek
+z każdej składowej. Wybór dokładnie jednego
+wierzchołka z każdej składowej daje zbiór
+niezależny, ponieważ pomiędzy składowymi
+nie ma krawędzi. Stąd $\alpha(G)=k$. Z drugiej strony
+suma z tezy wynosi
+$\sum_i a_i/a_i=k$.
+Odwrotnie, jeśli zachodzi równość w pierwszej
+nierówności, to każda permutacja musi dawać zbiór
+$I$ liczności $\alpha(G)$: żadna liczność nie jest
+większa, a ich średnia jest równa $\alpha(G)$.
+Gdyby $G$ zawierał indukowaną drogę $a-b-c$
+na trzech wierzchołkach, porównalibyśmy dwie
+permutacje zaczynające się odpowiednio od
+$b,a,c$ oraz od $a,c,b$, z identyczną kolejnością
+pozostałych wierzchołków. W pierwszej permutacji
+spośród tych trzech wierzchołków do $I$ należy
+tylko $b$, a w drugiej należą $a,c$, lecz nie $b$.
+Dla każdego pozostałego wierzchołka przynależność
+do $I$ jest taka sama w obu permutacjach:
+jeśli ma sąsiada wśród pierwszych trzech, to
+nie należy do $I$ w żadnej z nich; jeśli nie,
+decyduje niezmieniona kolejność pozostałych.
+Liczności obu zbiorów różniłyby się więc o jeden,
+co przeczy równości.
+Jeżeli pewna składowa spójna nie jest pełna,
+wybieramy w niej dwa niesąsiednie wierzchołki.
+Pierwsze trzy wierzchołki najkrótszej drogi między nimi
+tworzą indukowaną drogę długości dwa, ponieważ
+krawędź między pierwszym i trzecim skróciłaby drogę.
+Zatem każda składowa musi być pełna.
+
+W drugiej nierówności równość zachodzi wtedy
+i tylko wtedy, gdy wektory użyte w nierówności
+Cauchy'ego--Schwarza są proporcjonalne.
+Ponieważ wszystkie $d_G(v)+1$ są dodatnie,
+warunek ten jest równoważny stałości $d_G(v)+1$,
+czyli regularności grafu. Równość w obu
+nierównościach jednocześnie zachodzi zatem
+dokładnie dla sum rozłącznych klik tej samej
+liczności, w szczególności dla $K_n$.
+\end{proof}
+
+\begin{wniosek}[Stopień średni a zbiór niezależny]
+\label{cor:tg-caro-wei-average}
+Niech $G=(V,E)$ będzie skończonym grafem prostym
+nieskierowanym, $n=|V|\geq1$, $m=|E|$ oraz
+$\alpha(G)$ liczbą niezależności.
+Dla średniego stopnia $\overline d=2m/n$ zachodzi
+\[
+\alpha(G)\geq
+\left\lceil\frac{n}{\overline d+1}\right\rceil.
+\]
+W szczególności jeśli
+$\overline d\leq d$ dla pewnej
+liczby rzeczywistej $d\geq0$,
+to $\alpha(G)\geq\lceil n/(d+1)\rceil$.
+\end{wniosek}
+\begin{proof}
+Z Twierdzenia~\ref{thm:tg-caro-wei}
+otrzymujemy
+$\alpha(G)\geq n/(\overline d+1)$.
+Ponieważ $\alpha(G)$ jest liczbą
+całkowitą, możemy przejść do
+sufitu. Drugą tezę daje
+monotoniczność mianownika.
+\end{proof}
+
+\begin{przyklad}[Suma dwóch klik]
+\label{ex:tg-caro-wei-two-cliques}
+Niech $G=K_3\sqcup K_5$.
+Wówczas $n=8$, $m=3+10=13$
+i $\alpha(G)=2$.
+Suma Caro--Weiego wynosi
+$3/3+5/5=2$, a
+oszacowanie zależne
+tylko od liczby krawędzi
+daje $n^2/(n+2m)=64/34<2$.
+Pierwsza nierówność jest w tym przykładzie
+równością, a druga jest ścisła. Po zaokrągleniu
+w górę obie dają jednak tę samą całkowitą
+dolną granicę $2$.
+\end{przyklad}
+
+\section{Zakaz grafów dwudzielnych i twierdzenie Kőváriego--Sósa--Turána}
+\label{sec:gw-kst}
+
+Twierdzenie Turána dla zakazu kliki nie rozstrzyga
+przypadku grafów dwudzielnych. Wtedy można uzyskać
+ściśle niższy od kwadratowego rząd wzrostu funkcji ekstremalnej.
+
+\begin{twierdzenie}[Twierdzenie Kőváriego--Sósa--Turána]
+\label{thm:gw-kst}
+Niech $s,t\geq2$ będą liczbami całkowitymi, a $n\geq1$.
+Jeżeli graf prosty nieskierowany na $n$ wierzchołkach
+nie zawiera pełnego grafu dwudzielnego $K_{s,t}$ jako
+podgrafu, to
+\[
+e(G)\leq \frac12(t-1)^{1/s}n^{2-1/s}
++\frac{s-1}{2}n.
+\]
+W szczególności $\operatorname{ex}(n,K_{s,t})=O(n^{2-1/s})$
+dla ustalonych $s,t$.
+\end{twierdzenie}
+\begin{proof}
+Dla ustalonego $s$-elementowego zbioru $S\subseteq V$
+liczba wspólnych sąsiadów jego wierzchołków wynosi
+co najwyżej $t-1$. Żaden taki wspólny sąsiad nie
+należy do $S$, ponieważ graf jest prosty i bez pętli.
+Gdyby było ich co najmniej $t$, otrzymalibyśmy
+podgraf $K_{s,t}$.
+Licząc na dwa sposoby pary $(v,S)$, dla których
+$|S|=s$ i $S\subseteq N_G(v)$, dostajemy
+\[
+\sum_{v\in V}\binom{d_G(v)}s
+\leq (t-1)\binom ns.
+\]
+Przyjmujemy $\binom{j}s=0$ dla całkowitych $0\leq j<s$.
+Dla każdego nieujemnego całkowitego $j$
+\[
+\binom js\geq \frac{(\max\{j-s+1,0\})^s}{s!}.
+\]
+Dla $j<s$ obie strony są zerowe, a dla $j\geq s$
+każdy z $s$ czynników w liczniku iloczynu dwumianu
+jest nie mniejszy od $j-s+1$.
+Funkcja $x\mapsto(\max\{x-s+1,0\})^s$ jest wypukła
+(jest potęgą całkowitą $s\geq2$ dodatniej części
+funkcji afinicznej; pochodna jest niemalejąca).
+Z nierówności Jensena dla średniej stopni
+$\bar d=2e(G)/n$ wynika
+\[
+\frac{n}{s!}(\max\{\bar d-s+1,0\})^s
+\leq \sum_{v\in V}\binom{d_G(v)}s
+\leq(t-1)\binom ns\leq\frac{(t-1)n^s}{s!}.
+\]
+Stąd $\bar d\leq s-1+(t-1)^{1/s}n^{1-1/s}$;
+po pomnożeniu przez $n/2$ otrzymujemy tezę.
+\end{proof}
+
+\begin{wniosek}[Zakaz cyklu długości cztery]
+\label{cor:gw-c4-upper}
+Dla $n\geq1$ mamy
+\[
+\operatorname{ex}(n,C_4)
+\leq\frac n4\bigl(1+\sqrt{4n-3}\bigr).
+\]
+\end{wniosek}
+\begin{proof}
+Graf $C_4$ jest izomorficzny z $K_{2,2}$.
+W dowodzie twierdzenia \ref{thm:gw-kst} dla $s=t=2$
+otrzymujemy $\sum_{v\in V}\binom{d_G(v)}2\leq\binom n2$.
+Ponieważ $\binom{j}2=(j^2-j)/2$ dla $j\geq0$ i
+$\sum_v d_G(v)^2\geq n\bar d^2$, mamy
+$\bar d^2-\bar d\leq n-1$.
+Dla $\bar d\geq0$ daje to
+$\bar d\leq(1+\sqrt{4n-3})/2$,
+a mnożenie przez $n/2$ kończy dowód.
+\end{proof}
+
+\begin{stwierdzenie}[Rząd wzrostu dla zakazu $C_4$]
+\label{prop:gw-c4-order}
+Zachodzi $\operatorname{ex}(n,C_4)=\Theta(n^{3/2})$
+dla $n\to\infty$.
+\end{stwierdzenie}
+\begin{proof}
+Górna granica wynika z wniosku \ref{cor:gw-c4-upper}.
+Dla liczby $q=2^m$, $m\geq1$, użyjemy ciała
+skończonego $\mathbb F_q$ o $q$ elementach.
+Istnienie takiego ciała wynika z rozkładu wielomianu
+$X^{2^m}-X$ w jego ciele rozkładu nad $\mathbb F_2$:
+pochodna wynosi $-1$, więc istnieje $q$ różnych
+pierwiastków. W charakterystyce 2 odwzorowanie
+$x\mapsto x^{2^m}$ zachowuje dodawanie i mnożenie,
+przez co zbiór pierwiastków jest domknięty na dodawanie,
+mnożenie, branie elementów przeciwnych oraz odwrotności
+elementów niezerowych, i zawiera 0 oraz 1.
+Jest zatem ciałem o $q$ elementach.
+
+Tworzymy graf dwudzielny, którego pierwszą część
+stanowią punkty $(x,y)\in\mathbb F_q^2$,
+drugą zaś pary $(a,b)\in\mathbb F_q^2$
+oznaczające proste $y=ax+b$.
+Łączymy te dwa typy wierzchołków wtedy i tylko wtedy,
+gdy $y=ax+b$. Graf ma $2q^2$ wierzchołków i $q^3$
+krawędzi, ponieważ dla każdej z $q^2$ prostych
+istnieje dokładnie $q$ punktów incydentnych.
+Dwa różne punkty mają co najwyżej jedną wspólną
+prostą tego typu: dla różnych pierwszych współrzędnych
+współczynnik $a$ jest wyznaczony jednoznacznie przez
+różnicę współrzędnych, następnie jednoznaczny jest $b$;
+gdy pierwsze współrzędne są równe, druga musi być różna
+i żadna taka prosta nie zawiera obu punktów.
+Zatem graf nie zawiera $C_4$.
+
+Dla każdego $n\geq8$ wybieramy największą potęgę dwójki
+$q\geq2$ tak, że $2q^2\leq n$. Wówczas $n<8q^2$.
+Dodajemy do skonstruowanego grafu $n-2q^2$ izolowanych
+wierzchołków, co nie tworzy cyklu.
+Otrzymujemy $\operatorname{ex}(n,C_4)\geq q^3>(n/8)^{3/2}$.
+Wraz z górną granicą daje to żądany rząd.
+\end{proof}
+
+\begin{przyklad}[Incydencja w ciele o dwóch elementach]
+Dla $q=2$ powyższa konstrukcja zawiera osiem wierzchołków
+i osiem krawędzi. Każdy punkt i każda prosta mają stopień 2,
+a graf nie zawiera cyklu długości 4. Ponieważ jest
+dwudzielny i nie ma pętli ani krawędzi wielokrotnych,
+jest to cykl długości 8.
+\end{przyklad}
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[scale=1.05]
+\foreach \n/\angle/\lab/\sty in {
+  p00/90/{(0,0)}/tgBlueVertex,
+  l00/45/{y=0}/tgTealVertex,
+  p10/0/{(1,0)}/tgBlueVertex,
+  l11/315/{y=x+1}/tgTealVertex,
+  p01/270/{(0,1)}/tgBlueVertex,
+  l01/225/{y=1}/tgTealVertex,
+  p11/180/{(1,1)}/tgBlueVertex,
+  l10/135/{y=x}/tgTealVertex}{
+  \node[\sty,font=\scriptsize] (\n) at (\angle:2.1) {$\lab$};
+}
+\draw[tgEdge] (p00)--(l00)--(p10)--(l11)--(p01)--(l01)--(p11)--(l10)--(p00);
+\end{tikzpicture}
+\caption{Graf incydencji czterech punktów i czterech prostych
+$y=ax+b$ nad $\mathbb F_2$.
+Wierzchołki niebieskie oznaczają punkty, turkusowe proste.
+Powstaje cykl długości osiem, a nie cztery.}
+\label{fig:gw-kst-f2-incidence}
+\end{figure}
+
+\section{Twierdzenie Erdősa--Stone'a i asymptotyka funkcji ekstremalnej}
+\label{sec:gw-erdos-stone}
+
+\begin{lemat}[Gęsta relacja zawiera pełny iloczyn]
+\label{lem:gw-dense-product}
+Ustalmy liczby całkowite $k,t\geq1$ i $0<\delta\leq1$.
+Istnieje liczba $N=N(k,t,\delta)$ o następującej własności.
+Jeżeli $n\geq N$, zbiory $V_1,\ldots,V_k$ mają
+liczności co najwyżej $n$ i relacja
+$\mathcal R\subseteq V_1\times\cdots\times V_k$
+ma liczność co najmniej $\delta n^k$,
+to istnieją zbiory $W_i\subseteq V_i$ o $|W_i|=t$
+takie, że $W_1\times\cdots\times W_k\subseteq\mathcal R$.
+\end{lemat}
+\begin{proof}
+Dowodzimy indukcyjnie względem $k$.
+Dla $k=1$ wystarczy $n\geq t/\delta$.
+Niech $k\geq2$. Dla każdej krotki
+$x\in V_1\times\cdots\times V_{k-1}$
+oznaczmy $F_x=\{v\in V_k:(x,v)\in\mathcal R\}$.
+Łącznie $\sum_x|F_x|\geq\delta n^k$.
+Krotki o liczności włókna mniejszej od $\delta n/2$
+wnoszą co najwyżej $(\delta/2)n^k$,
+zaś każde pozostałe włókno ma co najwyżej $n$ elementów.
+Liczba krotek z $|F_x|\geq\delta n/2$ wynosi zatem
+co najmniej $(\delta/2)n^{k-1}$.
+
+Dla $n\geq4t/\delta$ każde takie włókno zawiera
+co najmniej $(\delta n/4)^t/t!$ różnych $t$-elementowych
+podzbiorów. Licząc pary $(x,W)$, gdzie
+$W\subseteq F_x$, $|W|=t$, dostajemy co najmniej
+\[
+\frac{\delta}{2}n^{k-1}\frac{(\delta n/4)^t}{t!}
+\]
+par. Zbiorów $W\subseteq V_k$ o liczności $t$ jest
+co najwyżej $n^t/t!$. Zatem istnieje $W_k$,
+który jest zawarty w $F_x$ dla co najmniej
+$\delta' n^{k-1}$ krotek $x$, gdzie
+$\delta'=\frac\delta2(\delta/4)^t>0$.
+Stosujemy założenie indukcyjne do relacji takich krotek,
+z parametrami $k-1,t,\delta'$, wybierając $n$ także
+na tyle duże, by to założenie obowiązywało.
+Otrzymujemy $W_1,\ldots,W_{k-1}$; dla każdej krotki
+z ich iloczynu całe $W_k$ zawarte jest we włóknie,
+co daje żądany pełny iloczyn.
+\end{proof}
+
+\begin{lemat}[Gęstość ponad progiem Turána]
+\label{lem:gw-clique-supersaturation}
+Ustalmy $r\geq1$ i $0<\varepsilon<1/r$.
+Istnieje stała $\gamma>0$ taka, że dla dostatecznie
+dużego $n$ każdy graf prosty nieskierowany $G$ na $n$
+wierzchołkach spełniający
+\[
+e(G)\geq\left(1-\frac1r+\varepsilon\right)\frac{n^2}{2}
+\]
+zawiera przynajmniej $\gamma n^{r+1}$ różnych
+zbiorów wierzchołków tworzących klikę $K_{r+1}$.
+\end{lemat}
+\begin{proof}
+Ustalmy liczbę całkowitą $m\geq r+1$ tak dużą, że
+\[
+\left(1-\frac1r+\varepsilon\right)m(m-1)
+\geq\left(1-\frac1r+\frac\varepsilon2\right)m^2.
+\]
+Wybieramy jednostajnie losowo $m$-elementowy podzbiór $U$
+zbioru $V(G)$ dla $n\geq m$. Każda krawędź
+należy do indukowanego grafu $G[U]$ z prawdopodobieństwem
+$m(m-1)/(n(n-1))$, więc
+\[
+\mathbb E[e(G[U])]\geq
+\left(1-\frac1r+\frac\varepsilon2\right)\frac{m^2}{2}.
+\]
+Jeżeli $G[U]$ nie zawiera $K_{r+1}$, to z twierdzenia
+Turána \ref{thm:tg-turan} ma co najwyżej
+$(1-1/r)m^2/2$ krawędzi.
+Jeśli $p$ jest prawdopodobieństwem zawierania takiej kliki,
+to ponieważ każdy graf na $m$ wierzchołkach ma
+co najwyżej $m^2/2$ krawędzi,
+\[
+\mathbb E[e(G[U])]\leq(1-1/r)m^2/2+p m^2/2.
+\]
+Stąd $p\geq\varepsilon/2$.
+Jeżeli $C$ jest liczbą $(r+1)$-elementowych klik $G$,
+każda jest zawarta w $\binom{n-r-1}{m-r-1}$ różnych
+podzbiorach $U$. Licząc pary (klika, zawierające ją $U$),
+otrzymujemy
+\[
+C\binom{n-r-1}{m-r-1}\geq
+\frac\varepsilon2\binom nm,
+\qquad
+C\geq\frac\varepsilon2\frac{\binom n{r+1}}{\binom m{r+1}}.
+\]
+Dla ustalonego $m,r$ ostatnia liczność jest ograniczona
+od dołu przez $\gamma n^{r+1}$ dla dostatecznie dużego $n$
+(np. każdy czynnik $n-j$ dla $0\leq j\leq r$ jest
+co najmniej $n/2$ dla $n\geq2(r+1)$).
+\end{proof}
+
+\begin{twierdzenie}[Twierdzenie Erdősa--Stone'a]
+\label{thm:gw-erdos-stone}
+Dla każdej skończonej prostego grafu nieskierowanego $H$ zawierającej co najmniej jedną krawędź,
+o liczbie chromatycznej $\chi(H)\geq2$, zachodzi
+\[
+\lim_{n\to\infty}\frac{\operatorname{ex}(n,H)}{\binom n2}
+=1-\frac{1}{\chi(H)-1}.
+\]
+\end{twierdzenie}
+\begin{proof}
+Oznaczmy $r=\chi(H)-1\geq1$ i wybierzmy
+$t=|V(H)|\geq2$. Graf Turána $T_r(n)$ jest
+$r$-kolorowalny, więc nie zawiera $H$ jako podgrafu,
+gdyż każde $r$-kolorowanie grafu ogranicza się
+do $r$-kolorowania jego podgrafów.
+Liczności części $T_r(n)$ różnią się od $n/r$
+o co najwyżej 1, więc przy ustalonym $r$
+$e(T_r(n))=(1-1/r)n^2/2+O(n)$.
+To daje dolną granicę granicy dolnej.
+
+Ustalmy $0<\varepsilon<1/r$.
+Jeżeli $G$ spełnia nierówność gęstości z lematu
+\ref{lem:gw-clique-supersaturation}, to dla
+dostatecznie dużego $n$ zawiera co najmniej
+$\gamma n^{r+1}$ klik liczności $r+1$.
+Losowo i niezależnie przypisujemy każdy wierzchołek
+do jednej z $r+1$ części, z jednakowymi
+prawdopodobieństwami. Prawdopodobieństwo, że ustalona
+klika ma po jednym wierzchołku z każdej części,
+wynosi $(r+1)!/(r+1)^{r+1}$.
+Przez liniowość wartości oczekiwanej istnieje podział
+$V_1\sqcup\cdots\sqcup V_{r+1}$, dla którego
+liczba takich transwersalnych klik wynosi co najmniej
+$\delta n^{r+1}$, z
+$\delta=\gamma(r+1)!/(r+1)^{r+1}>0$
+(w razie potrzeby zmniejszamy $\delta$ do 1).
+Każda transwersalna klika odpowiada dokładnie jednej
+krotce $(v_1,\ldots,v_{r+1})\in V_1\times\cdots\times V_{r+1}$.
+Lemat \ref{lem:gw-dense-product} daje podzbiory
+$W_i\subseteq V_i$ o liczności $t$, dla których
+każda krotka iloczynu tworzy klikę.
+W szczególności każda para wierzchołków należących
+do dwóch różnych $W_i$ jest sąsiednia, bo można ją
+uzupełnić o dowolne wierzchołki z pozostałych części.
+Otrzymaliśmy pełny $(r+1)$-dzielny podgraf o częściach
+liczności $t$ (krawędzie wewnątrz części można pominąć).
+Poprawne $(r+1)$-kolorowanie $H$ rozdziela jego
+wierzchołki na $r+1$ zbiorów niezależnych, każde
+o liczności co najwyżej $t$. Umieszczając każdy taki
+zbiór w odpowiednim $W_i$, otrzymujemy kopię $H$
+jako podgraf $G$.
+
+W konsekwencji dla dostatecznie dużego $n$ graf bez $H$
+ma mniej niż $(1-1/r+\varepsilon)n^2/2+1$ krawędzi.
+Dzieląc oszacowanie przez $\binom n2$ i biorąc
+granicę górną, otrzymujemy co najwyżej
+$1-1/r+\varepsilon$. Dowolnie mały dodatni
+$\varepsilon$ oraz dolna granica z grafów Turána
+dają tezę.
+\end{proof}
+
+\begin{przyklad}[Asymptotyka dla grafów o tej samej liczbie chromatycznej]
+Dla nieparzystego cyklu $C_{2k+1}$, $k\geq1$,
+liczba chromatyczna wynosi 3, zatem
+$\operatorname{ex}(n,C_{2k+1})=(1/2+o(1))\binom n2$.
+Dolne oszacowanie daje pełny graf dwudzielny.
+Jeżeli $H$ jest grafem dwudzielnym zawierającym
+krawędź, twierdzenie daje jedynie
+$\operatorname{ex}(n,H)=o(n^2)$.
+Dla $C_4$ dokładniejszy rząd $\Theta(n^{3/2})$
+otrzymano w stwierdzeniu \ref{prop:gw-c4-order}.
+\end{przyklad}
+
+\section{Dalsze problemy ekstremalne}
+\label{sec:tg-extremal-next}
+
+Twierdzenie Turána dotyczy zakazu kliki $K_{r+1}$.
+Dla ogólnego podgrafu zabronionego $H$ twierdzenie
+\ref{thm:gw-erdos-stone} daje granicę gęstości,
+niekoniecznie dokładną postać grafów ekstremalnych.
+Nie należy też utożsamiać
+problemu zakazu podgrafu
+z zakazem podgrafu
+\emph{indukowanego}.
+
+W kolejnym rozdziale zbadamy twierdzenia Ramseya i metodę
+probabilistyczną. Następnie przejdziemy do grafów losowych
+oraz do własności kombinatorycznych i spektralnych ekspanderów.
