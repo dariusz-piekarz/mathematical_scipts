@@ -1,0 +1,318 @@
+% PRMO-37
+\chapter{Płaszczyzny odcinające i branch-and-cut}
+\label{prmo:ch:integer-cutting}
+\providecommand{\atlasref}[2]{#2}
+
+Płaszczyzny odcinające wzmacniają relaksacje liniowe
+problemów całkowitoliczbowych przez dodawanie
+nierówności poprawnych dla wszystkich dopuszczalnych
+punktów całkowitoliczbowych, lecz wykluczających
+niektóre punkty ułamkowe. W połączeniu z rozgałęzianiem
+stanowią podstawę metody branch-and-cut.
+
+\section{Nierówności poprawne i odcinanie rozwiązań LP}
+
+Niech \(P\subseteq\mathbb R^n\) będzie wielościanem,
+\(J\subseteq\{1,\ldots,n\}\), a
+\[
+ X=P\cap\{x:x_j\in\mathbb Z\ (j\in J)\}.
+\]
+Nierówność \(a^Tx\leq b\), gdzie \(a\in\mathbb R^n\),
+\(b\in\mathbb R\), nazywamy poprawną dla \(X\), jeśli
+spełnia ją każdy punkt \(X\). Jeżeli dla punktu
+\(\bar x\in P\) zachodzi \(a^T\bar x>b\), nierówność
+odcina punkt \(\bar x\).
+
+\begin{stwierdzenie}[Wzmacnianie relaksacji]
+\label{prmo:prop:valid-cut}
+Jeżeli \(a^Tx\leq b\) jest poprawna dla \(X\), to
+\[
+ X\subseteq P':=P\cap\{x:a^Tx\leq b\}\subseteq P
+\]
+i zbiór punktów całkowitoliczbowo dopuszczalnych
+pozostaje niezmieniony. Dla dowolnego liniowego
+kosztu \(c^Tx\) zachodzi
+\[
+ \inf_{x\in P}c^Tx\leq\inf_{x\in P'}c^Tx
+                         \leq\inf_{x\in X}c^Tx,
+\]
+przy konwencji \(\inf\varnothing=+\infty\).
+\end{stwierdzenie}
+\begin{proof}
+Pierwsza inkluzja wynika z poprawności nierówności,
+druga z definicji przecięcia. Jeżeli punkt w \(P'\)
+spełnia warunki całkowitości, to należy do \(X\),
+ponieważ \(P'\subseteq P\). Zatem zbiór \(X\)
+jest zachowany. Nierówności dla kresów wynikają
+bezpośrednio z inkluzji zbiorów.
+\end{proof}
+
+Jeżeli odetniemy jeden punkt optymalny relaksacji,
+wartość relaksacji nie musi wzrosnąć ściśle:
+może istnieć inne optimum o tej samej wartości.
+Dobre cięcia powinny być poprawne, możliwie silne,
+a zarazem nie powinny nadmiernie pogarszać
+uwarunkowania numerycznego układu LP.
+
+\section{Cięcia Chvátala--Gomory'ego}
+
+Niech \(P=\{x\in\mathbb R^n:Ax\leq b\}\), gdzie
+\(A\in\mathbb R^{m\times n}\), \(b\in\mathbb R^m\).
+W tej sekcji wszystkie zmienne są całkowite.
+Rozważamy kombinacje nierówności z nieujemnymi
+współczynnikami.
+
+\begin{twierdzenie}[Zaokrąglenie Chvátala--Gomory'ego]
+\label{prmo:thm:cg-cut}
+Jeżeli \(u\in[0,\infty)^m\) oraz \(u^TA\in\mathbb Z^{1\times n}\),
+to nierówność
+\[
+ u^TAx\leq\lfloor u^Tb\rfloor
+\]
+jest poprawna dla \(P\cap\mathbb Z^n\).
+\end{twierdzenie}
+\begin{proof}
+Dla \(Ax\leq b\) z nieujemności współczynników
+\(u_i\) wynika \(u^TAx\leq u^Tb\).
+Przy całkowitych współczynnikach wiersza \(u^TA\)
+i całkowitym \(x\) lewa strona jest liczbą całkowitą,
+więc nie może przekraczać \(\lfloor u^Tb\rfloor\).
+\end{proof}
+
+Dla zadania mieszanego ten sam argument jest poprawny,
+jeżeli wiersz \(u^TA\) ma współczynniki całkowite
+przy zmiennych całkowitych i współczynniki zerowe
+przy zmiennych ciągłych. W przeciwnym razie lewa
+strona nie musi być całkowita.
+
+\begin{przyklad}[Zbiory niezależne w trójkącie]
+\label{prmo:ex:cg-triangle}
+Trzy zmienne binarne odpowiadają wierzchołkom trójkąta;
+ograniczenia
+\[
+ x_1+x_2\leq1,\qquad x_2+x_3\leq1,
+ \qquad x_1+x_3\leq1
+\]
+wymuszają, by wybrane wierzchołki nie były połączone
+krawędzią. Dodając połowy trzech nierówności,
+otrzymujemy
+\[
+ x_1+x_2+x_3\leq3/2.
+\]
+Współczynniki lewej strony są całkowite, więc
+twierdzenie \ref{prmo:thm:cg-cut} daje poprawne cięcie
+\(x_1+x_2+x_3\leq1\).
+Odcina ono punkt \((1/2,1/2,1/2)\) relaksacji.
+Po dodaniu do warunków \(x_i\geq0\) otrzymujemy
+dokładnie otoczkę wypukłą czterech punktów
+\(0,e_1,e_2,e_3\): współczynniki kombinacji wypukłej
+to \(1-\sum_i x_i,x_1,x_2,x_3\). Wszystkie
+ograniczenia krawędzi i \(x_i\leq1\) wynikają z tego
+opisu.
+\end{przyklad}
+
+\section{Cięcie ułamkowe Gomory'ego}
+
+Rozważmy wiersz tablicy simpleksowej w zadaniu czysto
+całkowitoliczbowym z nieujemnymi zmiennymi.
+Po wyborze bazy ma on postać
+\[
+ x_B=\beta-\sum_{j=1}^r a_jx_j,
+ \qquad x_B,x_j\in\mathbb Z_{\geq0},
+\]
+gdzie \(\beta,a_j\in\mathbb R\), a \(x_j\) oznaczają
+zmienne niebazowe występujące w tym wierszu.
+Dla \(t\in\mathbb R\) definiujemy część ułamkową
+\(\{t\}=t-\lfloor t\rfloor\in[0,1)\).
+Definicja odnosi się również do liczb ujemnych.
+
+\begin{twierdzenie}[Cięcie ułamkowe dla całkowitych zmiennych]
+\label{prmo:thm:gomory-fractional}
+Jeśli \(\{\beta\}>0\), to każdy dopuszczalny
+całkowitoliczbowo punkt wiersza spełnia
+\[
+ \sum_{j=1}^r\{a_j\}x_j\geq\{\beta\}.
+\]
+Punkt bazowy relaksacji z \(x_j=0\) dla wszystkich
+niebazowych zmiennych jest odcięty.
+\end{twierdzenie}
+\begin{proof}
+Przenosimy części całkowite współczynników do lewej strony:
+\[
+ x_B+\sum_{j=1}^r\lfloor a_j\rfloor x_j
+      =\beta-\sum_{j=1}^r\{a_j\}x_j.
+\]
+Lewa strona jest liczbą całkowitą, więc
+\[
+ \beta-\sum_{j=1}^r\{a_j\}x_j
+       \leq\lfloor\beta\rfloor
+\]
+ponieważ wszystkie składniki sumy są nieujemne
+i prawa strona poprzedniego równania nie przekracza
+\(\beta\). Po przekształceniu otrzymujemy cięcie.
+Przy wszystkich \(x_j=0\) lewa strona cięcia
+jest zerowa, lecz prawa dodatnia.
+\end{proof}
+
+\begin{przyklad}[Ułamek i zmienna luzu]
+\label{prmo:ex:gomory-cut}
+Niech \(x,s\in\mathbb Z_{\geq0}\) i \(2x+s=3\).
+Relaksacja maksymalizacji \(x\) ma rozwiązanie
+\(x=3/2\), \(s=0\). Wiersz tablicy przy bazowej
+zmiennej \(x\) jest
+\(
+ x=3/2-(1/2)s.
+\)
+Cięcie ułamkowe daje \(s/2\geq1/2\), czyli \(s\geq1\).
+Po eliminacji zmiennej luzu z równania pierwotnego
+jest ono równoważne nierówności \(x\leq1\).
+Wzmocniona relaksacja ma wartość optymalną równą
+wartości całkowitoliczbowej.
+\end{przyklad}
+
+\begin{center}
+\begin{tikzpicture}[x=2.3cm,y=1.35cm]
+ \draw[->] (-.05,0)--(1.82,0) node[right] {$x$};
+ \draw[->] (0,-.08)--(0,3.40) node[above] {$s$};
+ \draw[orange,thick] (0,3)--(1.5,0);
+ \draw[blue,very thick] (0,3)--(1,1);
+ \fill[blue] (0,3) circle (1.7pt) node[left] {$(0,3)$};
+ \fill[blue] (1,1) circle (1.7pt) node[above right] {$(1,1)$};
+ \fill[orange] (1.5,0) circle (1.7pt) node[below] {$(3/2,0)$};
+ \draw[blue,dashed] (0,1)--(1.65,1) node[right] {$s=1$};
+\end{tikzpicture}
+
+Cięcie \(s\geq1\) pozostawia odcinek zawierający oba
+dopuszczalne punkty całkowite i usuwa optimum relaksacji.
+\end{center}
+
+Nieujemność i całkowitość zmiennych niebazowych
+są istotne. Jeżeli \(x_B\in\mathbb Z_{\geq0}\)
+oraz \(y\geq0\) jest ciągła, to wiersz
+\(x_B=1/2-(3/2)y\) ma dopuszczalny punkt \(x_B=0\),
+\(y=1/3\). Bezkrytyczne użycie wzoru ułamkowego
+wymagałoby \(y/2\geq1/2\), co ten punkt narusza.
+W problemach mieszanych stosuje się inne cięcia,
+których poprawność uwzględnia zmienne ciągłe.
+W problemie czysto całkowitym zmienna luzu dla
+nierówności o całkowitych współczynnikach i całkowitej
+prawej stronie jest całkowita na zbiorze dopuszczalnym,
+ale nie należy automatycznie przypisywać tej własności
+każdej zmiennej luzu przy dowolnych danych.
+
+\section{Siła sformułowań i nierówności pokrycia}
+
+Rozważmy ograniczenie plecakowe
+\[
+ \sum_{i=1}^n w_i x_i\leq b,\qquad
+ x_i\in\{0,1\},\qquad w_i\geq0,
+\]
+gdzie \(b\geq0\). Podzbiór indeksów
+\(C\subseteq\{1,\ldots,n\}\) nazywamy pokryciem,
+jeśli \(\sum_{i\in C}w_i>b\).
+
+\begin{stwierdzenie}[Nierówność pokrycia]
+\label{prmo:prop:cover-cut}
+Dla każdego pokrycia \(C\) nierówność
+\[
+ \sum_{i\in C}x_i\leq |C|-1
+\]
+jest poprawna dla binarnego zadania plecakowego.
+\end{stwierdzenie}
+\begin{proof}
+Gdyby dla wszystkich \(i\in C\) zachodziło \(x_i=1\),
+to z nieujemności wag i pozostałych zmiennych
+wynikałoby \(\sum_iw_ix_i\geq\sum_{i\in C}w_i>b\),
+sprzeczność z ograniczeniem. Co najmniej jedna
+zmienna z \(C\) musi być zerowa, a wszystkie pozostałe
+nie przekraczają jedności.
+\end{proof}
+
+\begin{przyklad}[Słaba i dokładna relaksacja]
+\label{prmo:ex:cover-strength}
+Dla \(4x_1+4x_2+3x_3\leq6\), \(x_i\in\{0,1\}\),
+każda para indeksów jest pokryciem, bo nawet dwie
+najlżejsze wagi sumują się do siedmiu.
+Punkty binarne dopuszczalne to \(0,e_1,e_2,e_3\).
+Trzy nierówności pokrycia \(x_i+x_j\leq1\)
+nie odcinają punktu
+\((1/2,1/2,1/2)\), który spełnia także warunek zasobu
+(łączna waga \(11/2\leq6\)).
+Jednak kombinacja tych trzech cięć o wagach \(1/2\)
+i zaokrąglenie prawej strony dają
+\(x_1+x_2+x_3\leq1\), zgodnie z twierdzeniem
+\ref{prmo:thm:cg-cut}. Po dodaniu nieujemności
+jest to dokładna otoczka wypukła punktów dopuszczalnych,
+co wynika z ich współrzędnych barycentrycznych.
+\end{przyklad}
+
+Cięcia można dodawać wielokrotnie, także wykorzystując
+nierówności otrzymane na poprzednich etapach.
+Nie zakładamy jednak, że dowolny wybór poprawnych cięć
+prowadzi do skończonego zakończenia metody samych
+płaszczyzn odcinających. Taki wniosek wymaga
+dodatkowych założeń dotyczących danych, reguły
+wyboru cięć i strategii optymalizacji kolejnych LP.
+
+\section{Połączenie cięć z metodą podziału i ograniczeń}
+
+W metodzie branch-and-cut rozwiązujemy relaksację
+węzła, poszukujemy naruszonych nierówności poprawnych,
+dodajemy wybrane z nich i rozwiązujemy relaksację
+ponownie. Następnie zamykamy węzeł lub rozgałęziamy
+go według zasad rozdziału \ref{prmo:ch:integer-branch-bound}.
+\begin{enumerate}
+\item \emph{Cięcie globalne} jest poprawne dla zbioru
+całkowitoliczbowo dopuszczalnego całego problemu.
+Może być używane we wszystkich węzłach.
+\item \emph{Cięcie lokalne} jest poprawne dla zbioru
+całkowitoliczbowo dopuszczalnego konkretnego węzła,
+na przykład z wykorzystaniem granic po rozgałęzieniu.
+Może być dziedziczone przez jego potomków; nie wolno
+stosować go w innych poddrzewach bez dodatkowego dowodu
+poprawności.
+\end{enumerate}
+
+\begin{twierdzenie}[Poprawność i skończoność branch-and-cut]
+\label{prmo:thm:branch-cut-finite}
+Załóżmy hipotezy twierdzenia \ref{prmo:thm:bb-finite}.
+W każdym przetwarzanym węźle dopuszczamy skończoną
+liczbę etapów dodawania poprawnych dla tego węzła
+nierówności i dokładnego rozwiązania wzmocnionego LP.
+Po tych etapach stosujemy regułę zamknięcia węzła
+albo rozgałęzienia według ułamkowej współrzędnej.
+Wtedy algorytm kończy się po skończonej liczbie
+przetworzeń węzłów i zachowuje poprawność
+metody podziału i ograniczeń.
+\end{twierdzenie}
+\begin{proof}
+Każde dodane cięcie zachowuje zbiór punktów
+całkowitoliczbowo dopuszczalnych w bieżącym węźle,
+ze stwierdzenia \ref{prmo:prop:valid-cut}. Zatem
+skończona seria cięć również go zachowuje,
+a relaksacja pozostaje domkniętym ograniczonym
+wielościanem lub staje się pusta.
+Jej wartość optymalna jest nadal poprawnym
+dolnym ograniczeniem wartości zadania w węźle.
+Zamknięcie i podział są więc poprawne, a niezmiennik
+z lematu \ref{prmo:lem:bb-invariant} obowiązuje bez zmian.
+Wzdłuż krawędzi drzewa wynikającej z rozgałęzienia
+na zmiennej całkowitej suma długości jej całkowitych
+przedziałów maleje przynajmniej o jeden, jak
+w dowodzie twierdzenia \ref{prmo:thm:bb-finite}.
+Dodanie cięć nie poszerza żadnego przedziału
+i nie zwiększa liczby dzieci węzła.
+Drzewo rozgałęzień jest zatem skończone, a przetwarzanie
+każdego węzła skończone z założenia.
+Po opróżnieniu kolejki niezmiennik zapewnia
+niedopuszczalność albo optimum globalne.
+\end{proof}
+
+Praktyczny dobór cięć uwzględnia ich naruszenie,
+liczbę niezerowych współczynników oraz stabilność
+numeryczną. Sama liczba dodanych nierówności nie jest
+miarą jakości: poprawna, lecz bardzo słabo naruszona
+nierówność może nie uzasadniać kosztu kolejnego LP.
+Wymagając ścisłego certyfikatu, należy odróżniać
+nierówność sprawdzoną matematycznie od nierówności
+obliczonej w przybliżeniu z niedokładnej tablicy simpleksowej.
