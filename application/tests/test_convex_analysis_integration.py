@@ -1,0 +1,55 @@
+"""Identity, template, exact cross-volume reference targets and active AWY contract."""
+import json,re,sys,unittest
+from pathlib import Path
+ROOT=Path(__file__).resolve().parents[2]
+sys.path.insert(0,str(ROOT/"application"))
+from backend.latex_parser import parse_document
+from backend.generator import MODULE_ID, PROJECT_TEMPLATE_KEYS
+
+class ConvexAnalysisIntegration(unittest.TestCase):
+    def test_book_order_and_template(self):
+        manifest=json.loads((ROOT/"catalog/books.json").read_text(encoding="utf-8"))
+        book=next(b for b in manifest["books"] if b["id"]=="convex_analysis" and b["language"]=="pl")
+        text=(ROOT/book["entrypoint"]).read_text(encoding="utf-8")
+        self.assertEqual(re.findall(r"\\input\{\.\./\.\./(chapters/pl/[^{}]+)\}",text),book["chapters"])
+        self.assertEqual([(ROOT/p).name[:2] for p in book["chapters"]],
+                         [f"{i:02}" for i in range(1,len(book["chapters"])+1)])
+        self.assertEqual(sorted(book["chapters"]),sorted(p.relative_to(ROOT).as_posix() for p in (ROOT/"chapters/pl/convex_analysis").glob("*.tex")))
+        self.assertEqual((ROOT/"application/config/preambles/AWY.tex").read_text(encoding="utf-8").strip(),
+                         text.split(r"\begin{document}",1)[0].strip())
+        self.assertEqual(PROJECT_TEMPLATE_KEYS["AWY"],"AWY")
+
+    def test_extended_convex_function_identity_and_refs(self):
+        p=next((ROOT/"chapters/pl/convex_analysis").glob("01-*.tex"))
+        doc=parse_document(p.read_text(encoding="utf-8"),p.relative_to(ROOT).as_posix())
+        self.assertEqual(doc.id,"AWY-01")
+        self.assertEqual(doc.domain,"analiza wypukła")
+        self.assertIsNotNone(MODULE_ID.fullmatch(doc.id))
+        self.assertFalse(doc.warnings,doc.warnings)
+        labels={label.name for label in doc.labels}
+        self.assertEqual(len(labels),len(doc.labels))
+        for name in ("awy:def:effective-domain-proper","awy:def:convex-function","awy:thm:convex-effective-domain","awy:thm:finite-convex-combination","awy:thm:support-function-convex"):
+            self.assertIn(name,labels)
+        root=ROOT/"chapters/pl"
+        am1=next((root/"mathematical_analysis_i").glob("26-*.tex"))
+        am2=next((root/"mathematical_analysis_ii").glob("20-*.tex"))
+        fsg=next((root/"function_space_geometry").glob("04-*.tex"))
+        gwy4=next((root/"convex_geometry").glob("04-*.tex"))
+        gwy5=next((root/"convex_geometry").glob("05-*.tex"))
+        expected={"AM1-26::ma1:def:convex-function":am1,
+                  "AM2-20::ma2:def:convex-function":am2,
+                  "FSG-04::def:convex-fun16":fsg,
+                  "AM1-26::ma1:thm:jensen":am1,
+                  "GWY-05::gwy:def:support-function":gwy5,
+                  "GWY-05::gwy:thm:support-sublinear":gwy5,
+                  "GWY-04::gwy:thm:metric-projection":gwy4}
+        self.assertEqual({r.target for r in doc.references if r.command=="atlasref"},set(expected))
+        for target,path in expected.items():
+            owner=parse_document(path.read_text(encoding="utf-8"),path.relative_to(ROOT).as_posix())
+            module,label=target.split("::")
+            self.assertEqual(owner.id,module)
+            self.assertEqual(sum(l.name==label for l in owner.labels),1)
+        self.assertTrue(all(r.target in labels or r.target in expected for r in doc.references))
+
+if __name__=="__main__":
+    unittest.main()
