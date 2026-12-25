@@ -267,5 +267,14 @@ class ConvexGeometryIntegration(unittest.TestCase):
             self.assertEqual(sum(l.name==label for l in owner.labels),1)
         self.assertTrue(all(r.target in labels or r.target in expected for r in doc.references))
 
+    def test_disjoint_union_notation(self):
+        paths=[next((ROOT/"chapters/pl/convex_geometry").glob(f"{n:02}-*.tex")) for n in (7,8,9)]
+        for path in paths:
+            source=path.read_text(encoding="utf-8")
+            self.assertIn(r"\sqcup",source)
+            self.assertNotIn(r"\dot\cup",source)
+            self.assertNotIn(r"\dotcup",source)
+        self.assertIn(r"I\cap J=\varnothing",paths[0].read_text(encoding="utf-8"))
+
 if __name__=="__main__":
     unittest.main()
