@@ -29,3 +29,11 @@ Dwa explicit examples (right-angle tetra and lengths 1/0,0/1,5/1 on figure-eight
 ## Kontrole końcowe
 - Context scan 0; Reader 60 dokumentów, 1497 etykiet, 1253/1253 odsyłaczy, zero błędów/ostrzeżeń/duplikatów. Strict 60/60 z kodem wyjścia 0, manual_chapter_numbers 0; 62 grupy dokładnych i numerycznych PASS.
 - Pełny lokalny PDF 690 stron, 4619944 B. Ostatni gw64c.log bez ostrzeżeń, overfull/underfull i błędów. Obejrzano rendery 540–549, cały rozdział i przejście do GW21, obie ilustracje, brak kolizji/obcięcia.
+
+## Odbiór formalny 25 XII
+- Commit źródłowy e4fac6d43d02035160d703319cdc9fd63c7c58b0, blob d29df93b2ebd10224a5fa62019c3f79c9b70f016.
+- GW64 51690258560 job159786704141 PASS, notation/Polish/scope/routery 1/3–3/3 PASS, full GW PDF i standalone renderer 159787201019 PASS, structural 159787201007 PASS, algorytmy PDF 159787228517 i finite 159787228487 PASS. AL/AA/ALG stale potwierdzone logami, TS manifest PASS. Global reader-ui 159787358433 FAIL w niezależnym LA14 alg_14_eigenvectors.html (browser_reader_preview.py:890, błąd 4.1231056), index-and-test i windows PASS; nie zmieniano LA14 w GW64.
+- Canonical 51690258664 PASS; Reader 1253/1253, 1497 etykiet, zero błędów.
+- Pełny lokalny PDF 690 stron, 4619944 B bez ostrzeżeń; wizualnie 540–549 PASS; zdalny pełny GW PDF/renderer 159787201019 PASS.
+- Pełne 2M+2DG, E3/R3/S3; 13 dowodów, 2 przykłady, 2 TikZ; 62 grupy dokładnych/numerycznych kontroli PASS.
+- Kontrolny PDF po 45 jednostkach jest zapisany w tym samym pliku Biblioteki (v10), 690 stron, optymalizacja bezstratna zweryfikowała cały tekst, format, TOC, liczbę odsyłaczy i 10 wybranych renderów.
