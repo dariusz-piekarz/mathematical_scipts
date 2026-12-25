@@ -1,0 +1,831 @@
+% PRMO-22
+\chapter{Metody z ograniczeniami wypukłymi}
+\label{prmo:ch:convex-constrained-methods}
+\providecommand{\atlasref}[2]{#2}
+
+Dla zadania
+z wypukłym zbiorem
+dopuszczalnym
+krok gradientowy może
+wyjść poza zbiór.
+Dwa istotne sposoby
+uniknięcia tego
+problemu to rzut
+metryczny oraz
+minimalizacja
+funkcji liniowej
+na zbiorze.
+Prowadzą one odpowiednio
+do metody gradientu
+rzutowanego i
+metody Franka--Wolfe'a.
+
+\section{Gradient rzutowany i warunek optymalności}
+
+Niech \(C\subseteq\mathbb R^n\)
+będzie niepustym,
+domkniętym i wypukłym
+zbiorem, zaś
+\(f:\mathbb R^n\to\mathbb R\)
+różniczkowalną
+funkcją celu.
+Przestrzeń sprzężoną
+utożsamiamy z
+\(\mathbb R^n\)
+przez standardowy
+iloczyn skalarny.
+Z
+\atlasref{GWY-04::gwy:thm:metric-projection}{GWY-04: twierdzenia o rzucie metrycznym}
+istnieje jednoznaczne
+odwzorowanie
+\(P_C:\mathbb R^n\to C\).
+
+\begin{definicja}[Odwzorowanie gradientu rzutowanego]
+\label{prmo:def:projected-gradient}
+Dla \(\alpha>0\)
+definiujemy
+\[
+ T_\alpha(x)=P_C(x-\alpha\nabla f(x)),
+ \qquad
+ G_\alpha(x)=\frac{x-T_\alpha(x)}{\alpha}
+                     \quad(x\in C).
+\]
+Metoda gradientu
+rzutowanego ma
+postać
+\(x_{k+1}=T_\alpha(x_k)\)
+dla \(x_0\in C\).
+\end{definicja}
+
+\begin{stwierdzenie}[Punkty stałe i warunek stacjonarności]
+\label{prmo:prop:projected-stationary}
+Dla \(x\in C\)
+i dowolnego
+\(\alpha>0\)
+równoważne są warunki:
+\[
+ \begin{gathered}
+ T_\alpha(x)=x,\qquad G_\alpha(x)=0,\\
+ \langle\nabla f(x),u-x\rangle\geq0
+                         \quad(u\in C),\\
+ -\nabla f(x)\in N_C(x).
+ \end{gathered}
+\]
+Jeżeli \(f\)
+jest wypukła,
+warunki te są
+równoważne
+globalnej minimalności
+\(x\) na \(C\);
+bez wypukłości
+są konieczne dla
+lokalnego minimum.
+\end{stwierdzenie}
+\begin{proof}
+Dwa pierwsze warunki
+są równoważne
+z definicji.
+Z
+\atlasref{GWY-04::gwy:thm:projection-variational}{GWY-04: charakteryzacji wariacyjnej rzutu}
+warunek
+\(P_C(x-\alpha\nabla f(x))=x\)
+jest równoważny
+nierówności
+\[
+ \langle-\alpha\nabla f(x),u-x\rangle\leq0
+                                      \quad(u\in C).
+\]
+Dzielimy przez
+ujemną liczbę
+\(-\alpha\),
+otrzymując trzeci
+warunek.
+Z
+\atlasref{AWY-10::awy:def:normal-cone}{AWY-10: definicji stożka normalnego}
+wynika równoważność
+z czwartym warunkiem.
+Jeżeli \(x\)
+jest lokalnym
+minimizatorem,
+dla każdego \(u\in C\)
+odcinek
+\(x+t(u-x)\)
+należy do \(C\)
+dla \(t\in[0,1]\),
+a pochodna
+prawostronna funkcji
+\(t\mapsto f(x+t(u-x))\)
+w zerze jest
+nieujemna.
+To daje trzeci
+warunek.
+W przypadku
+wypukłym
+\[
+ f(u)\geq f(x)+\langle\nabla f(x),u-x\rangle
+ \geq f(x)
+\]
+dla wszystkich
+\(u\in C\),
+co dowodzi
+dostateczności.
+\end{proof}
+
+Powyższe odwzorowanie
+stanowi odpowiednik
+gradientu w przypadku
+ograniczenia wypukłego.
+Jeżeli \(C=\mathbb R^n\),
+to \(G_\alpha(x)=\nabla f(x)\).
+Jeżeli natomiast
+minimum leży
+na brzegu \(C\),
+gradient może
+być niezerowy
+mimo
+\(G_\alpha(x)=0\).
+
+\section{Spadek wartości i tempo zbieżności}
+
+Zakładamy teraz,
+że gradient
+jest \(L\)-Lipschitzowski
+dla \(L>0\).
+
+\begin{lemat}[Nierówność dla kroku rzutowego]
+\label{prmo:lem:projected-descent}
+Niech
+\(x\in C\),
+\(y=T_\alpha(x)\)
+i \(u\in C\).
+Mamy
+\[
+ \begin{aligned}
+ f(y)\leq{}& f(x)+\langle\nabla f(x),u-x\rangle\\
+ &+\tfrac1{2\alpha}
+    (\|x-u\|_2^2-\|y-u\|_2^2)
+       +\tfrac12(L-1/\alpha)\|y-x\|_2^2.
+ \end{aligned}
+\]
+Jeżeli \(u=x\),
+wynika z tego
+\[
+ f(y)\leq f(x)-
+              \left(\frac1\alpha-\frac L2\right)\|y-x\|_2^2.
+\]
+\end{lemat}
+\begin{proof}
+Charakteryzacja
+wariacyjna rzutu
+z GWY-04 daje
+\[
+ \langle x-\alpha\nabla f(x)-y,u-y\rangle\leq0.
+\]
+Stąd
+\[
+ \begin{aligned}
+ \langle\nabla f(x),y-u\rangle
+ &\leq\frac1\alpha\langle x-y,y-u\rangle\\
+ &=\frac{\|x-u\|_2^2-\|y-u\|_2^2-\|x-y\|_2^2}
+                      {2\alpha}.
+ \end{aligned}
+\]
+Z
+\atlasref{AWY-06::awy:thm:descent-lemma}{AWY-06: lematu o oszacowaniu przyrostu}
+\[
+ f(y)\leq f(x)+\langle\nabla f(x),y-x\rangle
+                              +\tfrac L2\|y-x\|_2^2.
+\]
+Rozbijamy
+iloczyn skalarny
+na dwa składniki
+z użyciem \(u\)
+i podstawiamy
+nierówność poprzednią.
+Daje to pierwszą
+tezę.
+Wybór \(u=x\)
+daje drugą.
+\end{proof}
+
+\begin{twierdzenie}[Stacjonarność dla funkcji niewypukłych]
+\label{prmo:thm:projected-nonconvex}
+Jeżeli \(f_*:=\inf_{u\in C}f(u)>-\infty\)
+i \(0<\alpha<2/L\),
+to dla każdego
+\(k\geq1\)
+metoda gradientu
+rzutowanego spełnia
+\[
+ \min_{0\leq j<k}\|G_\alpha(x_j)\|_2^2
+ \leq\frac{f(x_0)-f_*}
+      {k\alpha(1-L\alpha/2)}.
+\]
+Ponadto
+\(G_\alpha(x_k)\to0\),
+a każdy punkt
+skupienia iteracji
+spełnia warunek
+stacjonarności.
+\end{twierdzenie}
+\begin{proof}
+Z Lematu~\ref{prmo:lem:projected-descent}
+i
+\(x_{j+1}-x_j=-\alpha G_\alpha(x_j)\)
+wynika
+\[
+ f(x_{j+1})\leq f(x_j)-
+              \alpha(1-L\alpha/2)\|G_\alpha(x_j)\|_2^2.
+\]
+Sumując od \(j=0\)
+do \(j=k-1\),
+otrzymujemy
+górną granicę
+sumy kwadratów norm,
+niezależną od \(k\).
+Tak jak w
+Twierdzeniu~\ref{prmo:thm:gradient-nonconvex-rate},
+minimum nie przekracza
+średniej,
+a wyrazy szeregu
+dążą do zera.
+Odwzorowanie
+\(G_\alpha\)
+jest ciągłe:
+gradient jest
+ciągły, a
+\(P_C\) nieekspansywne
+na mocy
+\atlasref{GWY-04::gwy:thm:firm-projection}{GWY-04: twierdzenia o nieekspansywności rzutu}.
+Domkniętość C
+i ciągłość
+\(G_\alpha\)
+dają
+\(G_\alpha(\bar x)=0\)
+w każdym punkcie
+skupienia \(\bar x\).
+Zastosowanie
+Stwierdzenia~\ref{prmo:prop:projected-stationary}
+kończy dowód.
+\end{proof}
+
+\begin{twierdzenie}[Tempo dla funkcji wypukłych]
+\label{prmo:thm:projected-convex-rate}
+Jeżeli \(f\)
+jest wypukła
+i posiada minimizator
+\(x_*\in C\),
+to dla
+\(0<\alpha\leq1/L\)
+i \(k\geq1\)
+\[
+ f(x_k)-f(x_*)
+    \leq\frac{\|x_0-x_*\|_2^2}{2\alpha k}.
+\]
+Ponadto iteracje
+zbiegają do
+pewnego minimizatora.
+\end{twierdzenie}
+\begin{proof}
+W Lemacie~\ref{prmo:lem:projected-descent}
+podstawiamy
+\(u=x_*\).
+Wypukłość daje
+\(f(x)+\langle\nabla f(x),x_*-x\rangle
+                      \leq f(x_*)\),
+a z \(\alpha L\leq1\)
+możemy pominąć
+ostatni składnik.
+Otrzymujemy
+\[
+ f(x_{j+1})-f(x_*)
+ \leq\frac{\|x_j-x_*\|_2^2-
+                     \|x_{j+1}-x_*\|_2^2}{2\alpha}.
+\]
+Sumowanie
+nierówności dla
+\(j=0,\ldots,k-1\)
+i monotoniczność
+wartości celu
+dają tezę o tempie.
+Z tej samej
+nierówności
+odległości do każdego
+minimizatora
+są nierosnące.
+Ciąg \((x_k)\)
+jest więc ograniczony,
+a każdy jego
+punkt skupienia
+jest minimizatorem,
+ponieważ wartości
+celu dążą do
+minimum i \(f\) jest
+ciągła na domkniętym \(C\).
+Dla wybranego punktu
+skupienia
+\(\bar x\)
+odległości
+\(\|x_k-\bar x\|_2\)
+są nierosnące
+i mają podciąg
+dążący do zera;
+cały ciąg odległości
+dąży do zera.
+\end{proof}
+
+\begin{twierdzenie}[Silna wypukłość i tempo geometryczne]
+\label{prmo:thm:projected-strong-rate}
+Jeżeli \(f\)
+jest \(\mu\)-silnie
+wypukła dla
+\(0<\mu\leq L\),
+to ma jedyny
+minimizator \(x_*\)
+na C.
+Dla \(\alpha=1/L\)
+i \(k\geq1\)
+\[
+ f(x_k)-f(x_*)\leq
+                 (1-\mu/L)^k(f(x_0)-f(x_*)).
+\]
+\end{twierdzenie}
+\begin{proof}
+Silna wypukłość
+na \(\mathbb R^n\)
+daje koercywność
+i ścisłą wypukłość,
+jak w
+Twierdzeniu~\ref{prmo:thm:gradient-strongly-convex-rate}.
+Niepusty domknięty
+zbiór C daje
+istnienie
+i jednoznaczność
+minimum.
+Krok
+\(y=P_C(x-\nabla f(x)/L)\)
+minimalizuje
+na C funkcję
+\[
+ q_x(u)=f(x)+\langle\nabla f(x),u-x\rangle
+                                 +\tfrac L2\|u-x\|_2^2,
+\]
+ponieważ po
+dopełnieniu kwadratu
+różni się od
+\(L\|u-(x-\nabla f(x)/L)\|_2^2/2\)
+tylko stałą.
+Z lematu o przyroście
+\(f(y)\leq q_x(y)\).
+Dla
+\(u=(1-\theta)x+\theta x_*\)
+z \(\theta=\mu/L\in(0,1]\)
+wypukłość C
+daje \(u\in C\).
+Z nierówności
+silnej wypukłości
+\[
+ \langle\nabla f(x),x_*-x\rangle
+ \leq f(x_*)-f(x)-\tfrac\mu2\|x_*-x\|_2^2.
+\]
+Zatem
+\[
+ \begin{aligned}
+ f(y)&\leq q_x(u)\\
+ &\leq(1-\theta)f(x)+\theta f(x_*)
+     +\tfrac12(L\theta^2-\mu\theta)\|x_*-x\|_2^2.
+ \end{aligned}
+\]
+Ostatni składnik
+znika dla
+\(\theta=\mu/L\);
+indukcja względem \(k\)
+daje tezę.
+\end{proof}
+
+\section{Warunkowa metoda gradientowa}
+
+Rzut na skomplikowany
+zbiór C może
+być obliczeniowo
+kosztowny.
+Jeżeli łatwo
+minimalizować
+na nim funkcje
+liniowe,
+możemy użyć
+innego mechanizmu.
+W tej sekcji
+zakładamy dodatkowo
+zwartość C.
+
+\begin{definicja}[Metoda Franka--Wolfe'a]
+\label{prmo:def:frank-wolfe}
+Dla \(x_k\in C\)
+wybieramy
+\[
+ s_k\in\operatorname{argmin}_{s\in C}
+                             \langle\nabla f(x_k),s\rangle,
+ \qquad x_{k+1}=x_k+\gamma_k(s_k-x_k)
+\]
+z \(\gamma_k\in[0,1]\).
+Krok jest dopuszczalny
+z wypukłości
+C; rozwiązanie
+podproblemu liniowego
+istnieje ze zwartości.
+\end{definicja}
+
+\begin{definicja}[Luka Franka--Wolfe'a]
+\label{prmo:def:fw-gap}
+Dla \(x\in C\)
+definiujemy
+\[
+ \mathcal G(x)=\max_{s\in C}
+                   \langle\nabla f(x),x-s\rangle.
+\]
+\end{definicja}
+
+\begin{stwierdzenie}[Luka jako certyfikat]
+\label{prmo:prop:fw-gap-certificate}
+Luka
+\(\mathcal G(x)\geq0\)
+i
+\(\mathcal G(x)=0\)
+dokładnie wtedy,
+gdy \(x\)
+spełnia warunek
+stacjonarności
+ze
+Stwierdzenia~\ref{prmo:prop:projected-stationary}.
+Jeżeli \(f\)
+jest wypukła
+i \(f_*\)
+jej minimum
+na C,
+to
+\[
+ 0\leq f(x)-f_*\leq\mathcal G(x).
+\]
+\end{stwierdzenie}
+\begin{proof}
+Maksimum
+nie jest ujemne,
+gdyż \(s=x\)
+jest dopuszczalne
+i daje zero.
+Równość zachodzi
+dokładnie wtedy,
+gdy
+\(\langle\nabla f(x),s-x\rangle\geq0\)
+dla każdego \(s\in C\).
+W przypadku
+wypukłym,
+dla minimizatora
+\(x_*\in C\),
+\[
+ f(x)-f(x_*)\leq
+ \langle\nabla f(x),x-x_*\rangle
+                                  \leq\mathcal G(x).
+\]
+\end{proof}
+
+Dla funkcji
+niewypukłej
+luka pozostaje
+miarą stacjonarności,
+nie jest w ogólności
+certyfikatem błędu
+wartości globalnego
+minimum.
+
+\section{Zbieżność metody Franka--Wolfe'a}
+
+Niech
+\(D=\sup_{x,y\in C}\|x-y\|_2\)
+oznacza średnicę
+zbioru \(C\).
+
+\begin{twierdzenie}[Tempo dla funkcji wypukłych]
+\label{prmo:thm:fw-convex-rate}
+Jeżeli \(f\)
+jest wypukła
+i jej gradient
+jest \(L\)-Lipschitzowski,
+to metoda Franka--Wolfe'a
+z krokiem
+\(\gamma_j=2/(j+2)\)
+dla \(j\geq0\)
+spełnia
+\[
+ f(x_k)-f_*\leq\frac{2LD^2}{k+2}
+                                 \qquad(k\geq1).
+\]
+\end{twierdzenie}
+\begin{proof}
+Dla \(s_k\)
+minimalizującego
+podproblem liniowy
+mamy
+\(\langle\nabla f(x_k),s_k-x_k\rangle
+                =-\mathcal G(x_k)\).
+Lemat o przyroście
+daje
+\[
+ f(x_{k+1})
+ \leq f(x_k)-\gamma_k\mathcal G(x_k)
+                         +\tfrac L2\gamma_k^2 D^2.
+\]
+Stosując poprzednie
+stwierdzenie
+i oznaczając
+\(h_k=f(x_k)-f_*\),
+otrzymujemy
+\[
+ h_{k+1}\leq(1-\gamma_k)h_k
+                         +\tfrac{LD^2}{2}\gamma_k^2.
+\]
+Dla \(k=0\)
+\(\gamma_0=1\),
+więc
+\(h_1\leq LD^2/2\leq2LD^2/3\).
+Załóżmy, że
+\(h_k\leq2LD^2/(k+2)\)
+dla pewnego \(k\geq1\).
+Wtedy
+\[
+ h_{k+1}\leq
+ 2LD^2\frac{k+1}{(k+2)^2}
+ \leq\frac{2LD^2}{k+3},
+\]
+ponieważ
+\((k+1)(k+3)\leq(k+2)^2\).
+Indukcja względem \(k\)
+kończy dowód.
+\end{proof}
+
+Można także
+wykorzystać
+minimalizację wartości
+wzdłuż odcinka
+\([x_k,s_k]\)
+lub krok minimalizujący
+górne oszacowanie
+spadku.
+Oszacowanie twierdzenia
+dotyczy jednak
+jawnej rekurencji
+z podanym
+\(\gamma_j\);
+nie zakłada
+monotoniczności
+wartości celu
+dla każdego
+dopuszczalnego kroku.
+
+\begin{stwierdzenie}[Luka dla funkcji niewypukłych]
+\label{prmo:prop:fw-nonconvex-gap}
+Niech C będzie
+niepustym zwartym
+zbiorem wypukłym,
+a gradient \(f\)
+\(L\)-Lipschitzowski.
+Dla ustalonej liczby
+kroków \(N\geq1\)
+wybieramy
+\(\gamma_k=1/\sqrt N\)
+dla \(k=0,\ldots,N-1\).
+Wówczas
+\[
+ \min_{0\leq k<N}\mathcal G(x_k)
+ \leq\frac{f(x_0)-\min_C f+LD^2/2}{\sqrt N}.
+\]
+\end{stwierdzenie}
+\begin{proof}
+Nierówność
+lematu o przyroście
+nie wymaga wypukłości:
+\[
+ \gamma_k\mathcal G(x_k)
+ \leq f(x_k)-f(x_{k+1})+
+                                   \tfrac L2\gamma_k^2D^2.
+\]
+Sumujemy od \(k=0\)
+do \(N-1\);
+z \(x_N\in C\)
+otrzymujemy
+\[
+ \sqrt N\min_{0\leq k<N}\mathcal G(x_k)
+              \leq f(x_0)-\min_C f+\tfrac L2D^2.
+\]
+Dzieląc przez
+\(\sqrt N\), dostajemy
+żądaną nierówność.
+\end{proof}
+
+\section{Sympleks i porównanie dostępnych operacji}
+
+Niech
+\[
+ C=\{x\in\mathbb R^n:
+                     x_i\geq0,\ \sum_{i=1}^n x_i=1\}
+\]
+będzie sympleksem
+standardowym.
+Dla metody
+Franka--Wolfe'a
+minimum funkcji
+liniowej
+\(g^{\mathsf T}s\)
+można osiągnąć
+w wierzchołku
+\(e_i\), gdzie
+\(g_i=\min_jg_j\),
+ponieważ
+\(g^{\mathsf T}s\)
+jest kombinacją
+wypukłą współrzędnych
+g.
+Jeżeli zaczynamy
+w wierzchołku
+i zawsze wybieramy
+jeden wierzchołek,
+to po \(k\) krokach
+iteracja jest kombinacją
+wypukłą co najwyżej
+\(k+1\) wierzchołków.
+Rzadkość ta jest
+przydatna dla
+dużego wymiaru.
+
+\begin{stwierdzenie}[Rzut metryczny na sympleks]
+\label{prmo:prop:simplex-projection}
+Dla \(v\in\mathbb R^n\)
+(\(n\geq1\)) mamy
+\[
+ (P_Cv)_i=\max(v_i-\tau,0),
+\]
+gdzie \(\tau\in\mathbb R\)
+jest wyznaczona z
+warunku
+\[
+ \sum_{i=1}^n\max(v_i-\tau,0)=1.
+\]
+\end{stwierdzenie}
+\begin{proof}
+Funkcja po lewej
+jest ciągła,
+dąży do \(+\infty\)
+przy \(\tau\to-\infty\)
+i jest równa zero
+dla
+\(\tau\geq\max_i v_i\).
+Poniżej
+\(\max_i v_i\)
+jest ściśle malejąca:
+przynajmniej jedna
+dodatnia część
+maleje ściśle,
+a pozostałe
+nie rosną.
+Istnieje zatem
+dokładnie jedna
+wartość \(\tau\)
+spełniająca równanie.
+Niech \(x_i=\max(v_i-\tau,0)\).
+Wówczas \(x\in C\).
+Dla \(u\in C\)
+mamy
+\[
+ \langle v-x,u-x\rangle
+ =\sum_{i=1}^n(v_i-x_i-\tau)(u_i-x_i),
+\]
+ponieważ sumy
+współrzędnych
+\(u\) i \(x\) są równe.
+Dla \(x_i>0\)
+współczynnik
+\(v_i-x_i-\tau\)
+jest zerowy.
+Dla \(x_i=0\)
+jest niedodatni:
+\(v_i-\tau\leq0\)
+i \(u_i-x_i=u_i\geq0\),
+więc iloczyn
+jest nie większy
+od zera.
+Suma jest
+zatem nie większa
+od zera,
+co na mocy
+charakteryzacji
+wariacyjnej rzutu
+z GWY-04
+daje \(x=P_Cv\).
+\end{proof}
+
+\noindent\begin{minipage}{\linewidth}
+\begin{przyklad}[Rzut i warunkowy gradient na trójkącie]
+\label{prmo:ex:fw-simplex}
+Rozważmy
+\(C\subseteq\mathbb R^3\)
+jak powyżej
+i
+\[
+ a=(2/5,2/5,1/5),\qquad
+ f(x)=\tfrac12\|x-a\|_2^2.
+\]
+Zaczynamy
+w \(x_0=e_1\).
+Dla metody
+gradientu rzutowanego
+z \(\alpha=1\)
+mamy
+\(x_1=P_C(a)=a\),
+więc rozwiązanie
+osiągamy w jednym
+kroku.
+W metodzie
+Franka--Wolfe'a
+z dokładnym
+przeszukiwaniem
+odcinka
+gradient początkowy
+to \((3/5,-2/5,-1/5)\).
+Wybieramy \(s_0=e_2\).
+Minimalizacja
+kwadratowej funkcji
+wzdłuż
+\(d=e_2-e_1\)
+daje
+\(\gamma_0=-g^{\mathsf T}d/\|d\|_2^2=1/2\).
+Otrzymujemy
+\(x_1=(1/2,1/2,0)\).
+Teraz
+\(g=(1/10,1/10,-1/5)\)
+i wybieramy
+\(s_1=e_3\).
+Dokładna minimalizacja
+wzdłuż
+\(e_3-x_1\)
+daje \(\gamma_1=1/5\),
+a zatem
+\(x_2=a\).
+Wartość po pierwszym
+kroku jest dodatnia,
+choć metoda wybiera
+najlepszy wierzchołek
+dla aktualnego modelu
+liniowego.
+\end{przyklad}
+
+\begin{center}
+\begin{minipage}{0.94\linewidth}
+\centering
+\begin{tikzpicture}[x=5cm,y=5cm,>=stealth]
+\coordinate (A) at (0,0);
+\coordinate (B) at (1,0);
+\coordinate (C) at (.5,.866);
+\coordinate (M) at (.5,0);
+\coordinate (T) at (.5,.1732);
+\fill[blue!9] (A)--(B)--(C)--cycle;
+\draw[blue!70!black,thick] (A)--(B)--(C)--cycle;
+\draw[orange!80!black,thick,->] (A)--(M);
+\draw[orange!80!black,thick,->] (M)--(T);
+\draw[green!45!black,dashed,thick,->] (A)--(T);
+\foreach \p in {A,B,C,M,T}{\fill[blue!70!black] (\p) circle (1.4pt);}
+\node[below left] at (A) {\(e_1\)};
+\node[below right] at (B) {\(e_2\)};
+\node[above] at (C) {\(e_3\)};
+\node[below] at (M) {\(x_1\)};
+\node[right] at (T) {\(a=x_2\)};
+\end{tikzpicture}
+
+\small Dwa kroki Franka--Wolfe'a
+(pomarańczowe) wobec jednego kroku
+gradientu rzutowanego (zielony przerywany).
+Punkty pokazano we współrzędnych
+barycentrycznych sympleksu.
+\end{minipage}
+\end{center}
+\end{minipage}
+
+Na ogół
+porównanie metod
+zależy od kosztu
+rzutu i liniowego
+podproblemu,
+struktury zbioru,
+wymaganej dokładności
+i rozmiaru problemu.
+Nie wynika ono
+z samego przykładu
+ani z identycznego
+rzędu gwarancji
+\(O(1/k)\)
+w przypadku wypukłym.
+W kolejnym rozdziale
+przejdziemy do metod
+aktualizujących
+wybrane współrzędne
+lub całe bloki.
