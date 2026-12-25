@@ -591,5 +591,28 @@ class ConvexAnalysisIntegration(unittest.TestCase):
             self.assertEqual(sum(l.name==label for l in owner.labels),1)
         self.assertTrue(all(r.target in labels or r.target in expected for r in doc.references))
 
+    def test_integral_functionals_identity_and_refs(self):
+        paths=sorted((ROOT/"chapters/pl/convex_analysis").glob("*.tex"))[:26]
+        docs=[parse_document(p.read_text(encoding="utf-8"),p.relative_to(ROOT).as_posix()) for p in paths]
+        doc=docs[25]
+        self.assertEqual(doc.id,"AWY-26")
+        self.assertEqual(doc.domain,"analiza wypukła")
+        self.assertFalse(doc.warnings)
+        labels=[label.name for d in docs for label in d.labels]
+        self.assertEqual(len(labels),len(set(labels)))
+        for name in ("awy:lem:carath-measurable-composition","awy:thm:integral-convex-lsc","awy:thm:integral-conjugate","awy:thm:integral-subdifferential","awy:thm:integral-frechet-growth"):
+            self.assertIn(name,labels)
+        root=ROOT/"chapters/pl/measure_theory"
+        me15=next(root.glob("15-*.tex"))
+        me08=next(root.glob("08-*.tex"))
+        expected={"ME-15::thm:dual-lp-15":me15,"ME-15::thm:dual-l1-15":me15,"ME-08::thm:fatou":me08}
+        self.assertEqual({r.target for r in doc.references if r.command=="atlasref"},set(expected))
+        for target,path in expected.items():
+            owner=parse_document(path.read_text(encoding="utf-8"),path.relative_to(ROOT).as_posix())
+            module,label=target.split("::")
+            self.assertEqual(owner.id,module)
+            self.assertEqual(sum(l.name==label for l in owner.labels),1)
+        self.assertTrue(all(r.target in labels or r.target in expected for r in doc.references))
+
 if __name__=="__main__":
     unittest.main()
