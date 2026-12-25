@@ -614,5 +614,32 @@ class ConvexAnalysisIntegration(unittest.TestCase):
             self.assertEqual(sum(l.name==label for l in owner.labels),1)
         self.assertTrue(all(r.target in labels or r.target in expected for r in doc.references))
 
+    def test_matrix_convex_identity_and_refs(self):
+        paths=sorted((ROOT/"chapters/pl/convex_analysis").glob("*.tex"))[:27]
+        docs=[parse_document(p.read_text(encoding="utf-8"),p.relative_to(ROOT).as_posix()) for p in paths]
+        doc=docs[26]
+        self.assertEqual(doc.id,"AWY-27")
+        self.assertEqual(doc.domain,"analiza wypukła")
+        self.assertFalse(doc.warnings)
+        labels=[label.name for d in docs for label in d.labels]
+        self.assertEqual(len(labels),len(set(labels)))
+        for name in ("awy:thm:trace-functional-convex","awy:thm:trace-gradient","awy:def:operator-convex","awy:thm:operator-convex-log","awy:thm:operator-jensen-compression"):
+            self.assertIn(name,labels)
+        root=ROOT/"chapters/pl/linear_algebra"
+        la14=next(root.glob("14-*.tex"))
+        la16=next(root.glob("16-*.tex"))
+        la17=next(root.glob("17-*.tex"))
+        expected={"LA-14::cor:lin14-hermitian-unitary":la14,
+                  "LA-14::thm:lin14-rayleigh":la14,
+                  "LA-16::def:lin-positive-block-order":la16,
+                  "LA-17::thm:lin-spectral-ky-fan":la17}
+        self.assertEqual({r.target for r in doc.references if r.command=="atlasref"},set(expected))
+        for target,path in expected.items():
+            owner=parse_document(path.read_text(encoding="utf-8"),path.relative_to(ROOT).as_posix())
+            module,label=target.split("::")
+            self.assertEqual(owner.id,module)
+            self.assertEqual(sum(l.name==label for l in owner.labels),1)
+        self.assertTrue(all(r.target in labels or r.target in expected for r in doc.references))
+
 if __name__=="__main__":
     unittest.main()
