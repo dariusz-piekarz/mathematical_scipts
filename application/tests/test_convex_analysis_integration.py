@@ -125,5 +125,28 @@ class ConvexAnalysisIntegration(unittest.TestCase):
             self.assertEqual(sum(l.name==label for l in owner.labels),1)
         self.assertTrue(all(r.target in labels or r.target in expected for r in doc.references))
 
+    def test_convex_directional_derivatives_identity_and_refs(self):
+        paths=sorted((ROOT/"chapters/pl/convex_analysis").glob("*.tex"))[:5]
+        docs=[parse_document(p.read_text(encoding="utf-8"),p.relative_to(ROOT).as_posix()) for p in paths]
+        doc=docs[4]
+        self.assertEqual(doc.id,"AWY-05")
+        self.assertEqual(doc.domain,"analiza wypukła")
+        self.assertFalse(doc.warnings)
+        labels=[label.name for d in docs for label in d.labels]
+        self.assertEqual(len(labels),len(set(labels)))
+        for name in ("awy:thm:directional-derivative-exists","awy:thm:directional-sublinear","awy:thm:directional-linearity-gateaux","awy:thm:gateaux-convex-first-order","awy:cor:hessian-convexity"):
+            self.assertIn(name,labels)
+        root=ROOT/"chapters/pl";rtpc=next((root/"extended_differentiation_integration").glob("17-*.tex"));am2=next((root/"mathematical_analysis_ii").glob("20-*.tex"));am1=next((root/"mathematical_analysis_i").glob("26-*.tex"))
+        expected={f"RTPC-17::{label}":rtpc for label in ("def:directional14","rtpc:def:hadamard-directional","def:gateaux14","def:frechet14","rtpc:def:hadamard","rtpc:thm:hadamard-compact","thm:l1-gateaux14","thm:frechet-implies-gateaux14")}
+        expected.update({f"AM2-20::{label}":am2 for label in ("ma2:thm:convex-local-global","ma2:thm:convex-first-order","ma2:thm:convex-second-order","ma2:ex:strict-convex-flat-hessian")})
+        expected["AM1-26::ma1:thm:convex-first-derivative"]=am1
+        self.assertEqual({r.target for r in doc.references if r.command=="atlasref"},set(expected))
+        for target,path in expected.items():
+            owner=parse_document(path.read_text(encoding="utf-8"),path.relative_to(ROOT).as_posix())
+            module,label=target.split("::")
+            self.assertEqual(owner.id,module)
+            self.assertEqual(sum(l.name==label for l in owner.labels),1)
+        self.assertTrue(all(r.target in labels or r.target in expected for r in doc.references))
+
 if __name__=="__main__":
     unittest.main()
