@@ -564,5 +564,29 @@ class ProgrammingIntegration(unittest.TestCase):
             self.assertEqual(sum(l.name==label for l in owner.labels),1)
         self.assertTrue(all(r.target in labels or r.target in refs for r in doc.references))
 
+    def test_splitting_admm_identity_and_refs(self):
+        root=ROOT/"chapters/pl"
+        p=next((root/"mathematical_programming").glob("26-*.tex"))
+        doc=parse_document(p.read_text(encoding="utf-8"),p.relative_to(ROOT).as_posix())
+        self.assertEqual(doc.id,"PRMO-26")
+        self.assertFalse(doc.warnings,doc.warnings)
+        labels={l.name for l in doc.labels}
+        self.assertEqual(len(labels),len(doc.labels))
+        for name in ("prmo:thm:dr-fixed-points","prmo:thm:dr-convergence","prmo:def:admm","prmo:thm:admm-residual-convergence"):
+            self.assertIn(name,labels)
+        for previous in (root/"mathematical_programming").glob("*.tex"):
+            if previous!=p:
+                old=parse_document(previous.read_text(encoding="utf-8"),previous.relative_to(ROOT).as_posix())
+                labels.update(l.name for l in old.labels)
+        refs={r.target for r in doc.references if r.command=="atlasref"}
+        self.assertEqual(refs,{"AWY-23::awy:thm:resolvent-firm-correspondence","AWY-23::awy:thm:firm-nonexp-equivalences","AWY-23::awy:thm:prox-resolvent","AWY-09::awy:thm:subgradient-sum-rule","AWY-22::awy:thm:subgradient-maximal-banach","AWY-18::awy:thm:lagrangian-saddle-optimality","AWY-08::awy:prop:subgradient-minimum-monotonicity"})
+        for ref in refs:
+            mod,label=ref.split("::")
+            path=next((root/"convex_analysis").glob(mod.split("-")[1]+"-*.tex"))
+            owner=parse_document(path.read_text(encoding="utf-8"),path.relative_to(ROOT).as_posix())
+            self.assertEqual(owner.id,mod)
+            self.assertEqual(sum(l.name==label for l in owner.labels),1)
+        self.assertTrue(all(r.target in labels or r.target in refs for r in doc.references))
+
 if __name__=="__main__":
     unittest.main()
