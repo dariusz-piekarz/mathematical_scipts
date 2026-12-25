@@ -30,3 +30,9 @@
 
 ## E3/R3/S3 i kontrole techniczne
 9 przykładów: klasyczne formy, slide, K#(-K) vs K#K, trefoil signature, Levine–Tristram spectrum, metabolic matrix, Whitehead double, torus knots, exact cyclic subgroup metric. Wszystkie przeliczone. Jeden istniejący schemat uchwytowy. Context 0, Reader 61 dokumentów, 1546 etykiet, 1315/1315 odsyłaczy rozpoznanych, 0 warnings/missing/ambiguous/duplicate. Global strict61/61, exit0, manual_chapter_numbers 0; 5585 algebraicznych grup PASS. Pełny PDF 709 stron 4733334 B, gw22b/gw22c zero ostrzeżeń i błędów; wizualnie wszystkie strony fizyczne 572–588 i sąsiednie 571/589: brak uciętych wzorów, kolizji lub nienaturalnych luk.
+
+## Odbiór formalny
+- Dokładny commit źródłowy dbb082dbd569ea485afd0ec6073f4844c5953698, blob a6c3eedb08c70cece49ca33367667e5dee4996d8.
+- GW22 51694640770 job159801207383 PASS (5585 modeli, strict); canonical51694640742 job159801207087, notation51694640787, Polish51694640774, scope51694640869 i routery51694640954/51694640935 PASS. Router pełnego PDF pominięty zgodnie z zakresem; pełny lokalny skład i Reader wykonane.
+- Pełny lokalny PDF 709 stron 4733334 B, gw22b/gw22c bez ostrzeżeń; wizualnie strony fizyczne 571–589.
+- Canonical PASS 51694640742; Reader 61 dokumentów, 1315/1315 odsyłaczy, 1546 etykiet, context 0, strict61/61 exit0.
