@@ -111,5 +111,35 @@ class ConvexGeometryIntegration(unittest.TestCase):
             self.assertEqual(sum(l.name==label for l in owner.labels),1)
         self.assertTrue(all(r.target in labels or r.target in expected for r in doc.references))
 
+    def test_support_gauge_polar_reader_identity_and_refs(self):
+        names=("01-zbiory-wypukle-i-otoczki.tex","02-wnetrze-wzgledne-domkniecie-i-brzeg.tex",
+               "03-stozki-i-kierunki-recesji.tex","04-rzuty-i-hiperplaszczyzny-podpierajace.tex",
+               "05-funkcja-podparcia-i-zbiory-polarne.tex")
+        docs=[]
+        for name in names:
+            path=ROOT/"chapters/pl/convex_geometry"/name
+            docs.append(parse_document(path.read_text(encoding="utf-8"),path.relative_to(ROOT).as_posix()))
+        doc=docs[4]
+        self.assertEqual(doc.id,"GWY-05")
+        self.assertEqual(doc.domain,"geometria wypukła")
+        self.assertFalse(doc.warnings)
+        labels=[label.name for d in docs for label in d.labels]
+        self.assertEqual(len(labels),len(set(labels)))
+        self.assertIn("gwy:thm:bipolar",labels)
+        self.assertIn("gwy:thm:gauge-support-duality",labels)
+        fa05=next((ROOT/"chapters/pl/functional_analysis").glob("05-*.tex"))
+        fa07=next((ROOT/"chapters/pl/functional_analysis").glob("07-*.tex"))
+        la14=next((ROOT/"chapters/pl/linear_algebra").glob("14-*.tex"))
+        expected={"FA-05::def:gauge":fa05,"FA-05::thm:minkowski":fa05,
+                  "FA-07::def:polar":fa07,"FA-07::thm:bipolar":fa07,
+                  "LA-14::thm:lin14-real-spectral":la14}
+        self.assertEqual({r.target for r in doc.references if r.command=="atlasref"},set(expected))
+        for target,path in expected.items():
+            owner=parse_document(path.read_text(encoding="utf-8"),path.relative_to(ROOT).as_posix())
+            module,label=target.split("::")
+            self.assertEqual(owner.id,module)
+            self.assertEqual(sum(l.name==label for l in owner.labels),1)
+        self.assertTrue(all(r.target in labels or r.target in expected for r in doc.references))
+
 if __name__=="__main__":
     unittest.main()
