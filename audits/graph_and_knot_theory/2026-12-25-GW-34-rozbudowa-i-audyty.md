@@ -30,3 +30,6 @@ Cztery pełne przykłady: C_p z identyfikacją brzegu, model K3, Park i rola kom
 
 ## Kontrola końcowa
 Blob `93fe722cd6bfa27dd622644423709b7688574ba7`. Reader: 65 dokumentów, 1642 etykiety, 1455/1455 odsyłaczy, 0 ostrzeżeń/niejednoznacznych/brakujących/duplikatów, context 0. Strict 65/65 exit 0. Pełny lokalny PDF gw34b: 772 strony, 5100442 B, bez ostrzeżeń i błędów; oględziny 761–772 (cały rozdział), oba rysunki i obie tabele czytelne i osadzone przy właściwych miejscach, bez kolizji.
+
+## Formalny odbiór (2026-12-25)
+Źródło `7f8d42d2eb7832f1d103a66a7f61ea0550110cde`: dedykowany GW34 51710797111, canonical 51710797107, router3 51710797229, router2 51710797330, scope 51710797005, polszczyzna 51710797034, mapa 51710797178, notation 51710797067 PASS. Canonical potwierdzony na poziomie zadania. Odrębne przebiegi AM I/II 51710806547 i 51710806561 zatrzymały się na etapie scope; ich walidacje pominięto, a źródła AM I/II i ich konfiguracje nie były zmieniane. Nie jest to globalny odbiór całej biblioteki.
