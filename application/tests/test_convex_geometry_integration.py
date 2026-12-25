@@ -500,5 +500,30 @@ class ConvexGeometryIntegration(unittest.TestCase):
             self.assertEqual(sum(l.name==label for l in owner.labels),1)
         self.assertTrue(all(r.target in labels or r.target in expected for r in doc.references))
 
+    def test_cauchy_kubota_reader_identity_and_refs(self):
+        paths=sorted((ROOT/"chapters/pl/convex_geometry").glob("*.tex"))[:22]
+        docs=[parse_document(p.read_text(encoding="utf-8"),p.relative_to(ROOT).as_posix()) for p in paths]
+        doc=docs[21]
+        self.assertEqual(doc.id,"GWY-22")
+        self.assertEqual(doc.domain,"geometria wypukła")
+        self.assertFalse(doc.warnings)
+        labels=[label.name for d in docs for label in d.labels]
+        self.assertEqual(len(labels),len(set(labels)))
+        for name in ("gwy:thm:cauchy-projection","gwy:thm:cauchy-average-brightness","gwy:thm:kubota","gwy:thm:projection-body","gwy:thm:section-concavity-general"):
+            self.assertIn(name,labels)
+        tg=ROOT/"chapters/pl/topological_groups";gmt=ROOT/"chapters/pl/geometric_measure_theory"
+        haar=next(tg.glob("07-*.tex"))
+        expected={"GMT-05::thm:graph-area-28":next(gmt.glob("05-*.tex")),
+                  "ME-12::thm:tonelli-12":next((ROOT/"chapters/pl/measure_theory").glob("12-*.tex")),
+                  "GRTOP-07::thm:haar-main-23":haar,
+                  "GRTOP-07::thm:haar-unique-23":haar}
+        self.assertEqual({r.target for r in doc.references if r.command=="atlasref"},set(expected))
+        for target,path in expected.items():
+            owner=parse_document(path.read_text(encoding="utf-8"),path.relative_to(ROOT).as_posix())
+            module,label=target.split("::")
+            self.assertEqual(owner.id,module)
+            self.assertEqual(sum(l.name==label for l in owner.labels),1)
+        self.assertTrue(all(r.target in labels or r.target in expected for r in doc.references))
+
 if __name__=="__main__":
     unittest.main()
