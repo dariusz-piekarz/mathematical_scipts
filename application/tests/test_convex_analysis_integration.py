@@ -641,5 +641,31 @@ class ConvexAnalysisIntegration(unittest.TestCase):
             self.assertEqual(sum(l.name==label for l in owner.labels),1)
         self.assertTrue(all(r.target in labels or r.target in expected for r in doc.references))
 
+    def test_variational_inequalities_identity_and_refs(self):
+        paths=sorted((ROOT/"chapters/pl/convex_analysis").glob("*.tex"))[:28]
+        docs=[parse_document(p.read_text(encoding="utf-8"),p.relative_to(ROOT).as_posix()) for p in paths]
+        doc=docs[27]
+        self.assertEqual(doc.id,"AWY-28")
+        self.assertEqual(doc.domain,"analiza wypukła")
+        self.assertFalse(doc.warnings)
+        labels=[label.name for d in docs for label in d.labels]
+        self.assertEqual(len(labels),len(set(labels)))
+        for name in ("awy:thm:vi-minty-equivalence","awy:thm:vi-strong-lipschitz","awy:lem:kkm","awy:thm:vi-weakcompact-existence","awy:thm:equilibrium-kyfan"):
+            self.assertIn(name,labels)
+        root=ROOT/"chapters/pl"
+        fa13=next((root/"functional_analysis").glob("13-*.tex"))
+        fa26=next((root/"functional_analysis").glob("26-*.tex"))
+        pde=next((root/"partial_differential_equations").glob("29-*.tex"))
+        expected={"FA-13::thm:projection-convex13":fa13,
+                  "FA-26::thm:reflexive-ball26":fa26,
+                  "PDE-29::thm:pde29-existence":pde}
+        self.assertEqual({r.target for r in doc.references if r.command=="atlasref"},set(expected))
+        for target,path in expected.items():
+            owner=parse_document(path.read_text(encoding="utf-8"),path.relative_to(ROOT).as_posix())
+            module,label=target.split("::")
+            self.assertEqual(owner.id,module)
+            self.assertEqual(sum(l.name==label for l in owner.labels),1)
+        self.assertTrue(all(r.target in labels or r.target in expected for r in doc.references))
+
 if __name__=="__main__":
     unittest.main()
