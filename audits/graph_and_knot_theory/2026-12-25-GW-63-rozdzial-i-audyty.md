@@ -25,3 +25,9 @@ Skontrolowano orientację α∧dα, znak dα(X,Y)=+1, kierunek widzenia frontu o
 
 ## Kontrola końcowa
 Blob 5b15c58087e15b45932d4fa18a10961f6eef86ee. Reader 63 dokumenty, 1595 etykiet, 1357/1357 odsyłaczy, zero niejednoznacznych/brakujących/powielonych i ostrzeżeń parsera; context 0. Strict63/63 exit0. Pełny lokalny PDF 743 strony, 4929739 B; dwa przebiegi gw63b/gw63c bez ostrzeżeń lub błędów; wizualnie strony fizyczne 645–660, cały rozdział 646–657 i sąsiedztwo. Oba rysunki bez kolizji; ostatnia krótka strona wynika z łamania rozdziału. 
+
+## Odbiór formalny
+- Dokładny commit źródłowy 911f6c5401b1362215551d406caf061c19366803, blob 5b15c58087e15b45932d4fa18a10961f6eef86ee.
+- GW63 51700701892 job159821147093 PASS (3162 modeli, strict); canonical51700702004 job159821147174, notation51700701857, Polish51700701955, scope51700701865 PASS. GW pełny PDF/renderer159821940277 i structural159821940280 PASS; algorytmy PDF159821662515 i finite159821662628 PASS. Niezależne stale manifesty AA159821146986, AL159821146702, ALG159821147020, potwierdzone logi; TS manifest159821147019 PASS.
+- Pełny lokalny PDF 743 strony 4929739 B, gw63b/gw63c bez ostrzeżeń; wizualnie 645–660. Zdalny pełny GW PDF/renderer159821940277 PASS.
+- Canonical PASS 51700702004; Reader 63 dokumenty, 1357/1357 odsyłaczy, 1595 etykiet, context 0, strict63/63 exit0.
