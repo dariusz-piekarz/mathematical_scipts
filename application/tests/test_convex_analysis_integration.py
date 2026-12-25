@@ -243,5 +243,30 @@ class ConvexAnalysisIntegration(unittest.TestCase):
             self.assertEqual(sum(l.name==label for l in owner.labels),1)
         self.assertTrue(all(r.target in labels or r.target in expected for r in doc.references))
 
+    def test_tangent_normal_optimality_identity_and_refs(self):
+        paths=sorted((ROOT/"chapters/pl/convex_analysis").glob("*.tex"))[:10]
+        docs=[parse_document(p.read_text(encoding="utf-8"),p.relative_to(ROOT).as_posix()) for p in paths]
+        doc=docs[9]
+        self.assertEqual(doc.id,"AWY-10")
+        self.assertEqual(doc.domain,"analiza wypukła")
+        self.assertFalse(doc.warnings)
+        labels=[label.name for d in docs for label in d.labels]
+        self.assertEqual(len(labels),len(set(labels)))
+        for name in ("awy:def:radial-tangent-cone","awy:thm:tangent-sequential","awy:thm:normal-tangent-polar","awy:thm:polyhedral-normal","awy:thm:constrained-fermat"):
+            self.assertIn(name,labels)
+        root=ROOT/"chapters/pl";fa=root/"functional_analysis";gwy=root/"convex_geometry"
+        expected={"GWY-15::gwy:thm:tangent-normal-polar":next(gwy.glob("15-*.tex")),
+                  "GWY-03::gwy:def:dual-polar-cone":next(gwy.glob("03-*.tex")),
+                  "GWY-10::gwy:lem:finitely-generated-cone-closed":next(gwy.glob("10-*.tex")),
+                  "FA-07::thm:strong-separation":next(fa.glob("07-*.tex")),
+                  "FA-13::thm:projection-convex13":next(fa.glob("13-*.tex"))}
+        self.assertEqual({r.target for r in doc.references if r.command=="atlasref"},set(expected))
+        for target,path in expected.items():
+            owner=parse_document(path.read_text(encoding="utf-8"),path.relative_to(ROOT).as_posix())
+            module,label=target.split("::")
+            self.assertEqual(owner.id,module)
+            self.assertEqual(sum(l.name==label for l in owner.labels),1)
+        self.assertTrue(all(r.target in labels or r.target in expected for r in doc.references))
+
 if __name__=="__main__":
     unittest.main()
