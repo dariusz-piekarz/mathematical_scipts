@@ -335,5 +335,19 @@ class ConvexAnalysisIntegration(unittest.TestCase):
             self.assertEqual(sum(l.name==label for l in owner.labels),1)
         self.assertTrue(all(r.target in labels or r.target in expected for r in doc.references))
 
+    def test_conjugate_calculus_identity_and_refs(self):
+        paths=sorted((ROOT/"chapters/pl/convex_analysis").glob("*.tex"))[:14]
+        docs=[parse_document(p.read_text(encoding="utf-8"),p.relative_to(ROOT).as_posix()) for p in paths]
+        doc=docs[13]
+        self.assertEqual(doc.id,"AWY-14")
+        self.assertEqual(doc.domain,"analiza wypukła")
+        self.assertFalse(doc.warnings)
+        labels=[label.name for d in docs for label in d.labels]
+        self.assertEqual(len(labels),len(set(labels)))
+        for name in ("awy:def:infimal-convolution","awy:thm:infimal-convolution-conjugate","awy:thm:infimal-convolution-attainment","awy:thm:conjugate-sum-rule","awy:thm:conjugate-affine-chain","awy:thm:conjugate-marginal"):
+            self.assertIn(name,labels)
+        self.assertEqual({r.target for r in doc.references if r.command=="atlasref"},set())
+        self.assertTrue(all(r.target in labels for r in doc.references))
+
 if __name__=="__main__":
     unittest.main()
