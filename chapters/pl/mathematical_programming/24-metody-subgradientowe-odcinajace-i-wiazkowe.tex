@@ -1,0 +1,899 @@
+% PRMO-24
+\chapter[Metody subgradientowe i wiązkowe]{Metody subgradientowe, płaszczyzn odcinających i wiązkowe}
+\label{prmo:ch:subgradient-bundle}
+\providecommand{\atlasref}[2]{#2}
+
+Dla funkcji
+wypukłej, lecz
+niegładkiej,
+zwykły gradient
+możemy zastąpić
+subgradientem.
+Nie zachodzi wtedy
+ogólnie lokalne
+oszacowanie przyrostu
+z lematu o gradiencie
+Lipschitzowskim.
+Inną strategią
+jest gromadzenie
+minorant afinicznych
+funkcji celu
+i minimalizacja
+ich maksimum.
+W obu podejściach
+możemy uzyskać
+sprawdzalne
+gwarancje,
+lecz są to
+inne gwarancje
+niż dla funkcji
+gładkich.
+
+\section{Metoda subgradientowa}
+
+Niech \(C\subseteq\mathbb R^n\)
+będzie niepustym,
+domkniętym i wypukłym
+zbiorem,
+a \(f:\mathbb R^n\to\mathbb R\)
+funkcją wypukłą.
+Z
+\atlasref{AWY-08::awy:def:subgradient}{AWY-08: definicji subgradientu}
+po utożsamieniu
+przestrzeni sprzężonej
+z \(\mathbb R^n\)
+przez iloczyn
+skalarny
+warunek \(g\in\partial f(x)\)
+oznacza, że
+\[
+ f(u)\geq f(x)+\langle g,u-x\rangle
+                                       \quad(u\in\mathbb R^n).
+\]
+Istnienie subgradientu
+w każdym punkcie
+skończonej funkcji
+wypukłej wynika z
+\atlasref{AWY-08::awy:thm:interior-subgradient-support}{AWY-08: twierdzenia o podparciu w punkcie wewnętrznym dziedziny}.
+
+\begin{definicja}[Rzutowana metoda subgradientowa]
+\label{prmo:def:projected-subgradient}
+Dla \(x_0\in C\),
+kolejnych
+\(g_k\in\partial f(x_k)\)
+i długości kroków
+\(\alpha_k>0\)
+definiujemy
+\[
+ x_{k+1}=P_C(x_k-\alpha_kg_k).
+\]
+\end{definicja}
+
+Metoda nie musi
+zmniejszać wartości
+celu na każdym
+kroku nawet
+dla funkcji wypukłej.
+
+\begin{przyklad}[Oscylacja przy stałym kroku]
+\label{prmo:ex:subgradient-oscillation}
+Dla
+\(f(x)=|x|\),
+\(C=\mathbb R\)
+i \(\alpha_k=\alpha>0\)
+rozpoczynamy od
+\(x_0=\alpha/2\).
+Dla \(x\ne0\)
+jedyny subgradient
+to \(\operatorname{sgn}(x)\),
+co wynika z
+\atlasref{AWY-08::awy:ex:absolute-subdifferential}{AWY-08: przykładu podróżniczki wartości bezwzględnej}.
+Wtedy
+\(x_1=-\alpha/2\),
+\(x_2=\alpha/2\)
+i tak dalej.
+Wartość celu
+jest stale równa
+\(\alpha/2>0\),
+choć globalne
+minimum to zero.
+\end{przyklad}
+
+\begin{lemat}[Nierówność odległości]
+\label{prmo:lem:subgradient-distance}
+Niech \(x_*\in C\)
+minimalizuje
+\(f\) na \(C\).
+Dla kolejnych
+iteracji metody
+subgradientowej
+\[
+ \begin{aligned}
+ \|x_{k+1}-x_*\|_2^2
+ \leq{}&\|x_k-x_*\|_2^2
+ -2\alpha_k(f(x_k)-f(x_*))\\
+ &+\alpha_k^2\|g_k\|_2^2.
+ \end{aligned}
+\]
+\end{lemat}
+\begin{proof}
+Rzut \(P_C\)
+jest nieekspansywny
+na mocy
+\atlasref{GWY-04::gwy:thm:firm-projection}{GWY-04: twierdzenia o nieekspansywności rzutu},
+a \(P_C(x_*)=x_*\).
+Stąd
+\[
+ \begin{aligned}
+ \|x_{k+1}-x_*\|_2^2
+ &\leq\|x_k-\alpha_kg_k-x_*\|_2^2\\
+ &=\|x_k-x_*\|_2^2
+   -2\alpha_k\langle g_k,x_k-x_*\rangle
+                         +\alpha_k^2\|g_k\|_2^2.
+ \end{aligned}
+\]
+Nierówność subgradientowa
+dla \(u=x_*\)
+daje
+\(\langle g_k,x_k-x_*\rangle
+                    \geq f(x_k)-f(x_*)\).
+Podstawienie
+kończy dowód.
+\end{proof}
+
+\section{Dobór długości kroków i oszacowania błędu}
+
+\begin{twierdzenie}[Gwarancja najlepszej wartości]
+\label{prmo:thm:subgradient-best-rate}
+Załóżmy istnienie
+minimizatora
+\(x_*\)
+i niech
+\(\|x_0-x_*\|_2\leq R\),
+\(\|g_k\|_2\leq G\)
+dla stałych
+\(R,G>0\).
+Dla \(N\geq1\)
+mamy
+\[
+ \min_{0\leq k<N}(f(x_k)-f(x_*))
+ \leq\frac{R^2+G^2\sum_{k=0}^{N-1}\alpha_k^2}
+               {2\sum_{k=0}^{N-1}\alpha_k}.
+\]
+W szczególności
+dla \(\alpha_k=R/(G\sqrt N)\)
+w pierwszych N
+iteracjach
+\[
+ \min_{0\leq k<N}(f(x_k)-f(x_*))
+                             \leq RG/\sqrt N.
+\]
+\end{twierdzenie}
+\begin{proof}
+Sumujemy
+Lemat~\ref{prmo:lem:subgradient-distance}
+od \(k=0\)
+do \(N-1\).
+Odległości
+teleskopują
+się:
+\[
+ 2\sum_{k=0}^{N-1}\alpha_k(f(x_k)-f(x_*))
+ \leq R^2+G^2\sum_{k=0}^{N-1}\alpha_k^2.
+\]
+Każda z luk
+jest nieujemna,
+a ich minimum
+pomnożone przez
+sumę wag nie przekracza
+ważonej sumy.
+Dzielimy przez
+dodatnią sumę kroków.
+Dla kroku
+\(R/(G\sqrt N)\)
+licznik wynosi
+\(2R^2\),
+a mianownik
+\(2R\sqrt N/G\).
+\end{proof}
+
+Można również
+zwrócić średnią
+ważoną iteracji
+\[
+ \bar x_N=\frac{\sum_{k=0}^{N-1}\alpha_kx_k}
+                      {\sum_{k=0}^{N-1}\alpha_k}.
+\]
+Należy ona do C
+z wypukłości zbioru,
+a z nierówności
+Jensena
+\(f(\bar x_N)\)
+nie przekracza
+średniej ważonej
+wartości.
+Zatem dla
+\(f(\bar x_N)-f(x_*)\)
+zachodzi ta sama
+górna granica.
+
+\begin{twierdzenie}[Kroki malejące i zbieżność iteracji]
+\label{prmo:thm:subgradient-diminishing}
+Niech f będzie
+wypukła i skończona
+na \(\mathbb R^n\),
+\(C\) niepusty,
+domknięty i wypukły,
+a minimum na \(C\)
+niech będzie
+osiągane.
+Załóżmy jednolite
+ograniczenie
+\(\|g_k\|_2\leq G\)
+oraz
+\[
+ \sum_{k=0}^\infty\alpha_k=+\infty,
+ \qquad \sum_{k=0}^\infty\alpha_k^2<+\infty.
+\]
+Wtedy ciąg
+iteracji zbiega
+do pewnego
+minimizatora.
+\end{twierdzenie}
+\begin{proof}
+Niech \(x_*\)
+będzie dowolnym
+minimizatorem.
+Sumując
+nierówność odległości,
+dostajemy
+\[
+ 2\sum_{k=0}^\infty\alpha_k(f(x_k)-f(x_*))
+ \leq \|x_0-x_*\|_2^2+
+                         G^2\sum_{k=0}^\infty\alpha_k^2<\infty.
+\]
+Ze względu na
+rozbieżną sumę
+\(\sum_k\alpha_k\)
+nieujemne luki
+mają
+\(\liminf\) równy zero.
+Ponadto dla
+każdego k
+\[
+ \|x_k-x_*\|_2^2
+ \leq\|x_0-x_*\|_2^2+G^2\sum_{j=0}^\infty\alpha_j^2,
+\]
+więc ciąg iteracji
+jest ograniczony.
+Wybieramy podciąg
+wartości z luką
+dążącą do zera,
+a z niego
+podciąg punktów
+zbieżny do
+pewnego \(\bar x\in C\)
+przez domkniętość
+zbioru.
+Funkcja f jest
+ciągła, ponieważ
+jest skończona
+i wypukła
+na całej
+przestrzeni
+skończenie wymiarowej.
+Zatem
+\(f(\bar x)=f(x_*)\).
+
+Aby wykazać zbieżność
+całego ciągu,
+zastosujmy lemat
+do minimizatora
+\(\bar x\).
+Ciąg
+\[
+ a_k=\|x_k-\bar x\|_2^2+
+                  G^2\sum_{j=k}^\infty\alpha_j^2
+\]
+jest nieujemny
+i nierosnący,
+gdyż
+\[
+ a_{k+1}\leq a_k-2\alpha_k(f(x_k)-f(\bar x)).
+\]
+Na wybranym
+podciągu
+pierwszy składnik
+dąży do zera,
+a drugi
+dąży do zera
+jako ogon szeregu.
+Stąd cały
+ciąg \(a_k\)
+dąży do zera,
+co oznacza
+\(x_k\to\bar x\).
+\end{proof}
+
+\begin{stwierdzenie}[Krok Poljaka]
+\label{prmo:prop:polyak-step}
+Jeżeli wartość
+optymalna
+\(f_*\)
+jest znana
+i \(f(x_k)>f_*\),
+to wybór
+\[
+ \alpha_k=\frac{f(x_k)-f_*}{\|g_k\|_2^2}
+\]
+daje
+\[
+ \|x_{k+1}-x_*\|_2^2
+ \leq\|x_k-x_*\|_2^2
+             -\frac{(f(x_k)-f_*)^2}{\|g_k\|_2^2}.
+\]
+\end{stwierdzenie}
+\begin{proof}
+Jeżeli \(g_k=0\),
+nierówność subgradientowa
+oznacza globalną
+minimalność,
+co jest sprzeczne
+z \(f(x_k)>f_*\).
+Zatem krok
+jest dobrze
+określony.
+Podstawiając
+\(\alpha_k\)
+w nierówności
+odległości,
+uzyskujemy
+żądaną nierówność.
+\end{proof}
+
+Jeżeli dodatkowo
+\(\|g_k\|_2\leq G\)
+i \(\|x_0-x_*\|_2\leq R\),
+to po zsumowaniu
+spadków normy
+w powyższym
+stwierdzeniu
+dostajemy
+\[
+ \sum_{k=0}^{N-1}(f(x_k)-f_*)^2\leq G^2R^2.
+\]
+Stąd najlepsza
+luka po \(N\)
+krokach jest
+nie większa niż
+\(RG/\sqrt N\).
+Jeżeli trafimy
+w minimum,
+metodę zatrzymujemy.
+
+Jeżeli nie znamy
+wartości \(f_*\),
+nie możemy wprost
+zastosować tej
+reguły.
+W praktyce
+używa się
+certyfikatów dolnych
+lub zmienianych
+celów pośrednich;
+ich zbieżność
+wymaga odrębnego
+uzasadnienia.
+
+\section{Metoda płaszczyzn odcinających}
+
+Dla odwiedzonych
+punktów
+\(x_0,\ldots,x_k\)
+i wybranych
+subgradientów
+\(g_0,\ldots,g_k\)
+definiujemy model
+\[
+ m_k(x)=\max_{0\leq j\leq k}
+       \big(f(x_j)+\langle g_j,x-x_j\rangle\big).
+\]
+Jest to wypukła
+funkcja kawałkami
+afiniczna,
+\(m_k\leq f\).
+Z
+\atlasref{AWY-08::awy:thm:subgradient-affine-support}{AWY-08: twierdzenia o funkcjach podpierających}
+każdy indywidualny
+składnik jest
+minorantą f
+styczną w odwiedzonym
+punkcie.
+Zatem
+\(m_k(x_j)=f(x_j)\)
+dla \(j\leq k\).
+
+\begin{definicja}[Metoda Kelleya]
+\label{prmo:def:kelley}
+Zakładamy zwartość C.
+Dla ustalonego
+\(x_0\in C\)
+i kolejnych
+modeli wybieramy
+\[
+ x_{k+1}\in\operatorname{argmin}_{x\in C}m_k(x),
+ \quad
+ L_k=m_k(x_{k+1}),\quad
+ U_k=\min_{0\leq j\leq k}f(x_j).
+\]
+Następnie obliczamy
+\(f(x_{k+1})\)
+i subgradient
+w tym punkcie
+oraz dodajemy
+nową minorantę.
+\end{definicja}
+
+Jeżeli C
+jest politopem,
+podproblem
+minimalizacji modelu
+można zapisać
+jako program
+liniowy
+\[
+ \min_{x\in C,\,t\in\mathbb R}t,
+ \qquad
+ t\geq f(x_j)+\langle g_j,x-x_j\rangle
+                          \quad(j=0,\ldots,k).
+\]
+Odtąd korzystamy
+z metod LP
+z wcześniejszych
+rozdziałów.
+
+\begin{twierdzenie}[Certyfikat i zbieżność metody Kelleya]
+\label{prmo:thm:kelley-gap}
+Niech \(C\) będzie
+niepustym zwartym
+zbiorem wypukłym,
+a \(f\) skończoną
+funkcją wypukłą.
+Załóżmy, że wszystkie
+wybierane subgradienty
+mają normę
+nie większą niż
+\(G>0\).
+Wtedy
+\[
+ L_k\leq f_*:=\min_C f\leq U_k,
+ \qquad U_k-L_k\to0.
+\]
+Ponadto
+\((L_k)\)
+jest niemalejący,
+a \((U_k)\)
+nierosnący.
+\end{twierdzenie}
+\begin{proof}
+Ponieważ
+\(m_k\leq f\)
+na \(C\),
+minimum modelu
+nie przekracza
+minimum \(f\).
+Wartości w odwiedzonych
+punktach są
+co najmniej
+\(f_*\).
+Dodawanie
+kolejnych minorant
+nie zmniejsza
+modelu,
+co daje monotoniczność
+dolnych granic.
+Wybieranie minimum
+z rosnącej listy
+wartości daje
+monotoniczność
+górnych granic.
+
+Załóżmy, że
+istnieje
+\(\varepsilon>0\)
+i dowolnie duże k
+z \(U_k-L_k\geq\varepsilon\).
+Dla każdego
+\(j\leq k\)
+mamy
+\[
+ \begin{aligned}
+ L_k=m_k(x_{k+1})
+ &\geq f(x_j)+\langle g_j,x_{k+1}-x_j\rangle\\
+ &\geq U_k-G\|x_{k+1}-x_j\|_2.
+ \end{aligned}
+\]
+Stąd
+\(\|x_{k+1}-x_j\|_2\geq\varepsilon/G\).
+Z dowolnie dużych
+takich indeksów
+otrzymalibyśmy
+nieskończony
+zbiór punktów
+w zwartym C
+wzajemnie oddalonych
+o co najmniej
+\(\varepsilon/G>0\).
+To niemożliwe:
+każdy ciąg w zwartym
+zbiorze ma zbieżny
+podciąg.
+Wynika stąd
+\(U_k-L_k\to0\).
+\end{proof}
+
+\begin{przyklad}[Konstrukcja modelu dolnego]
+\label{prmo:ex:kelley-v-shape}
+Niech
+\(f(x)=|x|+x^2/2\)
+na \(C=[-1,1]\).
+Dla \(x_0=1\)
+gradient jest
+równy 2,
+więc
+\(m_0(x)=2x-1/2\).
+Jego minimum
+na \(C\) jest
+w \(x_1=-1\).
+Tam gradient
+wynosi -2
+i nowy model to
+\[
+ m_1(x)=\max(2x-1/2,-2x-1/2)
+                         =2|x|-1/2.
+\]
+Minimum modelu
+osiąga się
+w \(x_2=0\),
+z dolną granicą
+\(L_1=-1/2\).
+Rzeczywista
+wartość w tym
+punkcie jest zero,
+co daje
+górną granicę
+zero.
+Subgradient
+\(g_2=0\)
+dodaje minorantę
+stałą zero.
+Następny model
+ma minimum zero,
+więc certyfikat
+luki jest dokładny.
+\end{przyklad}
+
+\begin{center}
+\begin{minipage}{0.94\linewidth}
+\centering
+\begin{tikzpicture}[x=2.7cm,y=1.6cm,>=stealth]
+\draw[gray!85!black,->] (-1.24,0)--(1.25,0) node[right] {\(x\)};
+\draw[gray!85!black,->] (0,-.8)--(0,1.85) node[above] {wartość};
+\draw[blue!75!black,thick,domain=-1:1,samples=120]
+ plot (\x,{abs(\x)+\x*\x/2});
+\draw[orange!80!black,thick] (-1,1.5)--(0,-.5)--(1,1.5);
+\draw[green!45!black,thick,dashed] (-.25,0)--(.25,0);
+\fill[blue!75!black] (-1,1.5) circle (1.5pt);
+\fill[blue!75!black] (1,1.5) circle (1.5pt);
+\fill[orange!80!black] (0,-.5) circle (1.5pt)
+ node[below right] {\(L_1\)};
+\fill[green!45!black] (0,0) circle (1.5pt);
+\node[blue!75!black] at (.7,1.55) {\(f\)};
+\node[orange!80!black] at (.7,.7) {\(m_1\)};
+\end{tikzpicture}
+
+\small Funkcja celu (niebieska),
+model z dwóch pierwszych
+minorant (pomarańczowy)
+oraz fragment zaktualizowanego
+modelu po dodaniu minoranty zero
+(zielony przerywany).
+\end{minipage}
+\end{center}
+
+\section{Metoda wiązkowa i stabilizacja modelu}
+
+Minimalizacja
+modelu Kelleya
+może prowadzić
+do dużych skoków
+między oddalonymi
+obszarami zbioru.
+W metodach wiązkowych
+zachowujemy
+informację
+o subgradientach
+w postaci modelu,
+ale stabilizujemy
+krok względem
+aktualnego
+centrum \(z\).
+
+Ustalmy \(\tau>0\)
+oraz
+model \(m\)
+zawierający
+minorantę z punktu
+\(z\in C\),
+więc
+\(m(z)=f(z)\).
+\begin{definicja}[Stabilizowany model wiązkowy]
+\label{prmo:def:bundle-model}
+Rozwiązujemy
+\[
+ y=\operatorname{argmin}_{x\in C}
+                 \left(m(x)+\frac1{2\tau}\|x-z\|_2^2\right),
+\]
+a prognozowaną
+poprawę definiujemy
+jako
+\[
+ \Delta=f(z)-m(y)-\frac1{2\tau}\|y-z\|_2^2.
+\]
+\end{definicja}
+
+Zadanie ma
+jedno rozwiązanie,
+ponieważ
+model jest
+maksimum skończenie
+wielu funkcji
+afinicznych,
+a dodana funkcja
+kwadratowa
+jest silnie
+wypukła i zapewnia
+koercywność.
+Domkniętość
+niepustego C
+zapewnia istnienie
+minimizatora.
+Dopasowanie
+wartości modelu
+w centrum
+daje
+\(\Delta\geq0\)
+przez porównanie
+z dopuszczalnym
+punktem \(z\).
+
+\begin{stwierdzenie}[Znaczenie zerowej prognozowanej poprawy]
+\label{prmo:prop:bundle-zero}
+Jeżeli w powyższym
+modelu \(\Delta=0\),
+to \(z\) jest
+globalnym minimizatorem
+f na \(C\).
+\end{stwierdzenie}
+\begin{proof}
+Punkt z
+ma wartość
+stabilizowanego
+modelu \(f(z)\).
+Gdy \(\Delta=0\),
+wartość minimalna
+jest dokładnie
+taka sama.
+Przypuśćmy, że
+istnieje \(u\in C\)
+z \(m(u)<m(z)\).
+Dla \(t\in(0,1]\)
+wypukłość C
+i m daje
+\[
+ \begin{aligned}
+ m(z+t(u-z))+
+    \frac1{2\tau}\|t(u-z)\|_2^2
+ \leq m(z)-t(m(z)-m(u))+
+                   \frac{t^2}{2\tau}\|u-z\|_2^2.
+ \end{aligned}
+\]
+Dla dostatecznie
+małego dodatniego
+t prawa strona
+jest ściśle
+mniejsza niż
+\(m(z)\),
+co przeczy
+minimalności z
+w podproblemie.
+Zatem
+\(m(u)\geq m(z)\)
+dla każdego \(u\in C\).
+Ponieważ
+\(f(u)\geq m(u)\geq f(z)\),
+otrzymujemy tezę.
+\end{proof}
+
+Dla \(\Delta>0\)
+obliczamy
+rzeczywisty spadek
+\(f(z)-f(y)\)
+i wybieramy
+współczynnik
+\(\eta\in(0,1)\).
+Jeżeli
+\[
+ f(z)-f(y)\geq\eta\Delta,
+\]
+wykonujemy
+krok zaakceptowany:
+nowym centrum
+jest \(y\).
+W przeciwnym razie
+wykonujemy krok
+zerowy (ang. null step):
+centrum pozostaje
+\(z\) i jedynie
+dodajemy do modelu
+minorantę z y.
+W obu przypadkach
+nowy odwiedzony punkt
+dostarcza nowej
+informacji.
+Celem kroków
+zerowych jest
+poprawienie modelu
+w obszarze,
+w którym
+jego prognoza
+okazała się
+zbyt optymistyczna.
+
+\begin{twierdzenie}[Ciąg kroków zerowych przy ustalonym centrum]
+\label{prmo:thm:bundle-null-steps}
+Załóżmy zwartość C
+i stały parametr
+\(\tau>0\).
+Niech centrum z
+pozostaje bez zmian,
+a model zawiera
+wszystkie dotychczasowe
+minoranty, również tę
+w centrum.
+Jeżeli wybierane
+subgradienty
+mają normy
+co najwyżej
+\(G>0\),
+to nieskończony
+ciąg kroków
+zerowych z
+\(\Delta_k>0\)
+wymusza
+\(\Delta_k\to0\).
+Co więcej,
+w takim przypadku
+\(z\) jest globalnym
+minimizatorem f
+na \(C\).
+\end{twierdzenie}
+\begin{proof}
+Modele
+\(m_k\) są
+niemalejące,
+więc wartości
+minimów modeli
+stabilizowanych
+są niemalejące.
+Ponieważ centrum
+i \(\tau\)
+są stałe,
+ciąg \(\Delta_k\)
+jest nierosnący
+i nieujemny.
+Przypuśćmy,
+że dla pewnego
+\(\varepsilon>0\)
+\(\Delta_k\geq\varepsilon\)
+dla wszystkich k.
+Nieakceptowanie
+kroku \(y_k\)
+oznacza
+\(f(z)-f(y_k)<\eta\Delta_k\).
+Z definicji
+\(\Delta_k\)
+wynika
+\[
+ f(y_k)-m_k(y_k)>
+ (1-\eta)\Delta_k+
+                   \frac1{2\tau}\|y_k-z\|_2^2
+ \geq(1-\eta)\varepsilon.
+\]
+Dla każdego
+wcześniejszego
+punktu \(y_j\)
+jego minoranta
+\(\ell_j(x)=f(y_j)+\langle g_j,x-y_j\rangle\)
+należy do modelu
+\(m_k\).
+Z nierówności
+subgradientowej
+w punkcie \(y_k\)
+otrzymujemy
+\[
+ \begin{aligned}
+ f(y_k)-m_k(y_k)
+ &\leq f(y_k)-\ell_j(y_k)\\
+ &\leq\langle g_k-g_j,y_k-y_j\rangle
+ \leq 2G\|y_k-y_j\|_2.
+ \end{aligned}
+\]
+Każde dwa
+takie punkty
+są oddalone
+o więcej niż
+\((1-\eta)\varepsilon/(2G)>0\),
+co przeczy
+zwartości C.
+Zatem
+\(\Delta_k\to0\).
+
+Gdyby \(z\)
+nie był
+minimizatorem f,
+istniałby
+\(u\in C\)
+z \(f(u)<f(z)\).
+Dla dostatecznie
+małego ustalonego
+\(t>0\)
+punkt \(v=z+t(u-z)\)
+należałby do C
+i spełniał
+\[
+ f(v)+\tfrac1{2\tau}\|v-z\|_2^2<f(z)
+\]
+z wypukłości \(f\)
+i liniowego
+spadku w \(t\)
+wobec kwadratowej
+kary.
+Ponieważ wszystkie
+\(m_k\leq f\),
+minimalizacja
+modelu stabilizowanego
+wymuszałaby
+\[
+ \Delta_k\geq f(z)-f(v)-
+                           \tfrac1{2\tau}\|v-z\|_2^2>0
+\]
+z granicą
+niezależną od k.
+To przeczy
+\(\Delta_k\to0\).
+\end{proof}
+
+Twierdzenie
+dotyczy ciągu
+kroków zerowych
+przy stałym centrum
+i pełnej pamięci
+minorant.
+Nie jest dowodem
+globalnego tempa
+dowolnej metody
+wiązkowej,
+w której centrum,
+parametr
+i przechowywana
+wiązka mogą się
+zmieniać.
+W kolejnym rozdziale
+przejdziemy do
+metod proksymalnych,
+dla których
+stabilizacja
+kwadratowa
+staje się podstawową
+strukturą algorytmu.

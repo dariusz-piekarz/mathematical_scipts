@@ -515,5 +515,30 @@ class ProgrammingIntegration(unittest.TestCase):
         self.assertEqual(sum(l.name=="awy:thm:descent-lemma" for l in owner.labels),1)
         self.assertTrue(all(r.target in labels or r.target in refs for r in doc.references))
 
+    def test_subgradient_bundle_identity_and_refs(self):
+        root=ROOT/"chapters/pl"
+        p=next((root/"mathematical_programming").glob("24-*.tex"))
+        doc=parse_document(p.read_text(encoding="utf-8"),p.relative_to(ROOT).as_posix())
+        self.assertEqual(doc.id,"PRMO-24")
+        self.assertFalse(doc.warnings,doc.warnings)
+        labels={l.name for l in doc.labels}
+        self.assertEqual(len(labels),len(doc.labels))
+        for name in ("prmo:thm:subgradient-best-rate","prmo:thm:subgradient-diminishing","prmo:thm:kelley-gap","prmo:thm:bundle-null-steps"):
+            self.assertIn(name,labels)
+        for previous in (root/"mathematical_programming").glob("*.tex"):
+            if previous!=p:
+                old=parse_document(previous.read_text(encoding="utf-8"),previous.relative_to(ROOT).as_posix())
+                labels.update(l.name for l in old.labels)
+        refs={r.target for r in doc.references if r.command=="atlasref"}
+        paths={"AWY-08":next((root/"convex_analysis").glob("08-*.tex")),
+               "GWY-04":next((root/"convex_geometry").glob("04-*.tex"))}
+        self.assertEqual(refs,{"AWY-08::awy:def:subgradient","AWY-08::awy:thm:interior-subgradient-support","AWY-08::awy:ex:absolute-subdifferential","AWY-08::awy:thm:subgradient-affine-support","GWY-04::gwy:thm:firm-projection"})
+        for ref in refs:
+            mod,label=ref.split("::")
+            path=paths[mod];owner=parse_document(path.read_text(encoding="utf-8"),path.relative_to(ROOT).as_posix())
+            self.assertEqual(owner.id,mod)
+            self.assertEqual(sum(l.name==label for l in owner.labels),1)
+        self.assertTrue(all(r.target in labels or r.target in refs for r in doc.references))
+
 if __name__=="__main__":
     unittest.main()
