@@ -1,0 +1,1000 @@
+% PRMO-29
+\chapter[Metody kar i rozszerzonego lagranżjanu]{Metody kar i rozszerzonego lagranżjanu}
+\label{prmo:ch:penalty-augmented-lagrangian}
+\providecommand{\atlasref}[2]{#2}
+
+Warunki lokalne
+z poprzedniego
+rozdziału opisują
+rozwiązania,
+nie wskazują
+jednak jeszcze
+mechanizmu uzyskania
+punktu dopuszczalnego.
+W metodach kar
+naruszenia ograniczeń
+wchodzą do funkcji
+celu.
+W rozszerzonym
+lagranżjanie
+uwzględniamy także
+aktualizowane
+mnożniki.
+Pozwala to uniknąć
+konieczności
+wysyłania części
+parametrów kary
+do nieskończoności.
+
+\section{Kara kwadratowa}
+
+Zachowujemy
+konwencję
+\(g_i(x)\leq0\)
+oraz
+\(h_j(x)=0\).
+Niech \(X\) będzie
+niepustym,
+domkniętym
+zbiorem
+ograniczeń,
+które chcemy
+zachować dokładnie
+w każdej iteracji.
+Funkcje
+\(f,g_i,h_j\)
+są ciągłe
+na \(X\subseteq\mathbb R^n\).
+Dla liczby
+rzeczywistej t
+oznaczamy
+\([t]_+=\max(t,0)\).
+Definiujemy
+\[
+ v_2(x)^2=\sum_{i=1}^{m}[g_i(x)]_+^2+
+                         \sum_{j=1}^{p}h_j(x)^2.
+\]
+Zbiór punktów
+dopuszczalnych
+to
+\(\Omega=\{x\in X:v_2(x)=0\}\).
+
+\begin{definicja}[Zadanie z karą kwadratową]
+\label{prmo:def:quadratic-penalty}
+Dla \(\rho>0\)
+definiujemy
+\[
+ P_\rho(x)=f(x)+\tfrac\rho2v_2(x)^2
+                  \qquad(x\in X)
+\]
+i rozważamy
+\(\min_{x\in X}P_\rho(x)\).
+\end{definicja}
+
+Jeżeli
+\(g_i\) i \(h_j\)
+są różniczkowalne,
+to funkcja
+\(t\mapsto[t]_+^2\)
+jest klasy \(C^1\),
+nawet w punkcie
+zero,
+i ma pochodną
+\(2[t]_+\).
+Dlatego kara
+kwadratowa
+zachowuje
+różniczkowalność,
+ale na ogół
+zmienia
+uwarunkowanie
+problemu przy
+dużych \(\rho\).
+W przypadku
+\(X=\mathbb R^n\)
+jej gradient to
+\[
+ \nabla P_\rho(x)=\nabla f(x)+
+        \rho\sum_{i=1}^{m}[g_i(x)]_+\nabla g_i(x)
+                                  +\rho Dh(x)^{\mathsf T}h(x).
+\]
+Zatem w punkcie
+stacjonarnym
+można odczytać
+przybliżone mnożniki
+\(\lambda_i=\rho[g_i(x)]_+\),
+\(\eta=\rho h(x)\).
+Spełniają one
+równanie
+stacjonarności
+zwykłego
+lagranżjanu,
+lecz nie muszą
+spełniać
+dopuszczalności
+i komplementarności.
+
+\begin{twierdzenie}[Granice minimizatorów kary kwadratowej]
+\label{prmo:thm:quadratic-penalty-limit}
+Załóżmy, że \(X\)
+jest zwarty,
+\(\Omega\ne\varnothing\)
+oraz wszystkie
+funkcje są
+ciągłe na \(X\).
+Niech
+\(\rho_k>0\),
+\(\rho_k\to+\infty\)
+i
+\(x_k\in\operatorname{argmin}_X P_{\rho_k}\).
+Wtedy każdy punkt
+skupienia \((x_k)\)
+jest globalnym
+minimizatorem
+\(f\) na \(\Omega\).
+Ponadto, jeżeli
+\(f_*=\min_\Omega f\)
+oraz
+\(f_{\min}=\min_X f\),
+to
+\[
+ v_2(x_k)^2\leq
+                  \frac{2(f_*-f_{\min})}{\rho_k}.
+\]
+\end{twierdzenie}
+\begin{proof}
+Zwartość
+i ciągłość
+zapewniają
+istnienie
+minimizatorów
+na \(X\) i na
+domkniętym
+podzbiorze
+\(\Omega\).
+Niech \(x_*\)
+minimalizuje
+\(f\) na \(\Omega\).
+Ponieważ
+\(v_2(x_*)=0\),
+mamy
+\[
+ f(x_k)+\tfrac{\rho_k}2v_2(x_k)^2
+                                   \leq f_*.
+\]
+Stosując
+\(f(x_k)\geq f_{\min}\),
+dostajemy
+też oszacowanie
+naruszenia.
+W szczególności
+\(v_2(x_k)\to0\).
+Jeżeli
+\(x_{k_j}\to\bar x\),
+to ciągłość
+\(v_2\)
+daje
+\(\bar x\in\Omega\),
+a nierówność
+\(f(x_k)\leq f_*\)
+daje
+\(f(\bar x)\leq f_*\).
+Z definicji
+minimum na
+zbiorze dopuszczalnym
+mamy równość.
+\end{proof}
+
+Wniosek dotyczy
+globalnych
+minimizatorów
+zadań karnych.
+Dla lokalnych
+minimów
+lub jedynie
+punktów stacjonarnych
+nie wynika
+z niego taka
+sama gwarancja.
+Zwartość X
+można zastąpić
+kontrolą ograniczoności
+ciągu minimizatorów
+i odpowiednim
+dolnym ograniczeniem
+funkcji f,
+co wynika z
+tego samego
+dowodu.
+
+\begin{przyklad}[Kara kwadratowa nie jest dokładna]
+\label{prmo:ex:quadratic-penalty-inexact}
+Rozważmy
+\(\min x\)
+przy ograniczeniu
+\(x=0\)
+na \(\mathbb R\).
+Funkcja z karą
+kwadratową to
+\[
+ P_\rho(x)=x+\tfrac\rho2x^2.
+\]
+Jej jedyny
+minimizator wynosi
+\(x_\rho=-1/\rho\).
+Nie spełnia
+ograniczenia
+dla żadnego
+skończonego
+\(\rho>0\),
+chociaż
+\(x_\rho\to0\)
+w granicy.
+\end{przyklad}
+
+\section{Dokładne kary niegładkie}
+
+Definiujemy
+miarę naruszenia
+opartą na
+normie \(\ell^1\):
+\[
+ v_1(x)=\sum_{i=1}^m[g_i(x)]_+
+                       +\sum_{j=1}^p |h_j(x)|
+\]
+oraz
+\[
+ Q_\rho(x)=f(x)+\rho v_1(x).
+\]
+Taka kara
+zazwyczaj
+nie jest
+różniczkowalna
+w punktach,
+w których
+ograniczenia
+są dokładnie
+spełnione.
+
+\begin{twierdzenie}[Dokładna kara przy istnieniu punktu siodłowego]
+\label{prmo:thm:exact-penalty-saddle}
+Załóżmy istnienie
+dopuszczalnego
+minimizatora
+\(x_*\)
+i mnożników
+\(\lambda_*\geq0,\eta_*\)
+takich, że
+dla wszystkich
+\(x\in X\)
+\[
+ \mathcal L(x,\lambda_*,\eta_*)\geq f(x_*),
+\]
+gdzie
+\(\mathcal L=f+\lambda_*^{\mathsf T}g+\eta_*^{\mathsf T}h\).
+Jest to
+warunek wynikający
+z punktu siodłowego
+lagranżjanu,
+rozważanego w
+\atlasref{AWY-18::awy:thm:lagrangian-saddle-optimality}{AWY-18: twierdzeniu o optymalności siodłowej}.
+Niech
+\[
+ M=\max\big(\{0\}\cup\{(\lambda_*)_i:1\leq i\leq m\}
+                       \cup\{|(\eta_*)_j|:1\leq j\leq p\}\big).
+\]
+Dla \(\rho>M\)
+zbiory globalnych
+minimizatorów
+\(f\) na \(\Omega\)
+i
+\(Q_\rho\) na \(X\)
+są identyczne.
+\end{twierdzenie}
+\begin{proof}
+Dla każdego
+\(x\in X\)
+mamy
+\[
+ \begin{aligned}
+ \sum_i(\lambda_*)_i g_i(x)
+ &\leq\sum_i(\lambda_*)_i[g_i(x)]_+,\\
+ \sum_j(\eta_*)_j h_j(x)
+ &\leq\sum_j|(\eta_*)_j|\,|h_j(x)|.
+ \end{aligned}
+\]
+Zatem
+\[
+ \mathcal L(x,\lambda_*,\eta_*)\leq f(x)+Mv_1(x).
+\]
+Stąd
+\[
+ Q_\rho(x)\geq
+ \mathcal L(x,\lambda_*,\eta_*)+(\rho-M)v_1(x)
+                          \geq f(x_*)+(\rho-M)v_1(x).
+\]
+Każdy
+dopuszczalny
+minimizator f
+ma wartość
+\(f(x_*)\)
+również dla
+kary, więc
+jest jej
+minimizatorem.
+Odwrotnie,
+każdy minimizator
+kary musi mieć
+\(v_1(x)=0\),
+bo dla
+\(v_1(x)>0\)
+otrzymalibyśmy
+ścisłą nierówność
+z wartością
+minimum.
+Dla dopuszczalnego
+punktu kara
+nie zmienia
+wartości celu,
+więc także
+minimalizuje
+\(f\) na \(\Omega\).
+\end{proof}
+
+Założenie siodłowe
+jest istotne.
+Same lokalne
+warunki KKT
+nie dają
+nierówności
+lagranżjanu
+dla wszystkich x.
+Możemy jednak
+uzyskać
+lokalną dokładność
+kary przy
+odpowiednim
+oszacowaniu
+odległości do
+zbioru dopuszczalnego.
+
+\begin{stwierdzenie}[Lokalna dokładność przez oszacowanie błędu]
+\label{prmo:prop:exact-penalty-error-bound}
+Niech \(x_*\)
+będzie lokalnym
+minimizatorem
+na \(\Omega\).
+Załóżmy, że
+istnieje otoczenie \(U\)
+punktu \(x_*\)
+takie, że \(f\)
+jest
+L-Lipschitzowska
+na \(X\cap U\),
+fakt lokalnej
+minimalności
+obowiązuje
+na \(\Omega\cap U\)
+i dla
+każdego \(x\in X\)
+z pewnego
+mniejszego
+otoczenia
+istnieje
+\(z\in\Omega\cap U\)
+takie, że
+\[
+ \|x-z\|_2\leq\kappa v_1(x)
+\]
+dla stałego
+\(\kappa>0\).
+Wtedy
+dla \(\rho>L\kappa\)
+punkt \(x_*\)
+jest lokalnym
+minimizatorem
+kary \(Q_\rho\),
+a każdy
+punkt niedopuszczalny
+z tego
+mniejszego
+otoczenia
+ma wartość
+kary ściśle
+większą niż
+\(f(x_*)\).
+\end{stwierdzenie}
+\begin{proof}
+Dla
+wystarczająco
+bliskiego x
+wybieramy z
+z założenia.
+Z Lipschitzowskości
+i lokalnej
+minimalności
+\[
+ f(x)\geq f(z)-L\|x-z\|_2
+             \geq f(x_*)-L\kappa v_1(x).
+\]
+Dodanie kary
+daje
+\[
+ Q_\rho(x)\geq f(x_*)+(\rho-L\kappa)v_1(x).
+\]
+Ścisłość
+w punkcie
+niedopuszczalnym
+wynika z
+\(v_1(x)>0\).
+\end{proof}
+
+Jest to
+warunkowy
+wynik o lokalnej
+dokładności.
+W konkretnym
+problemie należy
+jeszcze wykazać
+założone
+oszacowanie
+błędu ograniczeń;
+nie wynika
+ono z samej
+ciągłości
+funkcji ani
+dowolnych
+mnożników KKT.
+
+\begin{przyklad}[Znaczenie progu parametru]
+\label{prmo:ex:exact-penalty-threshold}
+Dla zadania
+\(\min x\)
+przy \(x=0\)
+kara dokładna
+ma postać
+\(Q_\rho(x)=x+\rho|x|\).
+Gdy \(\rho>1\),
+funkcja
+maleje dla
+\(x<0\)
+i rośnie
+dla \(x>0\);
+jej jedyne
+minimum to
+zero.
+Gdy \(\rho=1\),
+dla \(x\leq0\)
+wartość jest
+stale zerowa
+i wszystkie
+te punkty
+są minimizatorami
+kary, choć
+tylko zero
+jest dopuszczalne.
+Gdy \(\rho<1\),
+\(Q_\rho\)
+nie jest
+ograniczona
+od dołu
+na \(\mathbb R\).
+\end{przyklad}
+
+\begin{center}
+\begin{minipage}{0.94\linewidth}
+\centering
+\begin{tikzpicture}[x=2.8cm,y=1.5cm,>=stealth]
+\draw[gray!85!black,->] (-1.5,0)--(1.25,0) node[right] {\(x\)};
+\draw[gray!85!black,->] (0,-.55)--(0,3.35) node[above] {wartość};
+\draw[blue!75!black,thick,domain=-1.35:1,samples=100]
+ plot (\x,{\x+\x*\x});
+\draw[orange!80!black,thick] (-1.35,1.35)--(0,0)--(1,3);
+\fill[blue!75!black] (-.5,-.25) circle (1.5pt)
+ node[below] {\(-1/2\)};
+\fill[orange!80!black] (0,0) circle (1.5pt);
+\node[blue!75!black,left] at (-.9,.05) {\scriptsize kwadratowa};
+\node[orange!80!black,left] at (-.72,.92) {\scriptsize dokładna};
+\end{tikzpicture}
+
+\small Dwie kary dla
+\(\min x\) przy \(x=0\)
+z parametrem \(\rho=2\).
+Kara kwadratowa ma
+minimum poza zbiorem
+dopuszczalnym,
+kara dokładna w zerze.
+\end{minipage}
+\end{center}
+
+\section{Rozszerzony lagranżjan i metoda mnożników}
+
+Najpierw
+rozważamy
+ograniczenia
+równościowe
+\(h(x)=0\),
+gdzie
+\(h:\mathbb R^n\to\mathbb R^p\).
+Rozszerzony
+lagranżjan to
+\[
+ \mathcal L_\rho(x,y)=
+ f(x)+\langle y,h(x)\rangle+
+                           \tfrac\rho2\|h(x)\|_2^2.
+\]
+W przeciwieństwie
+do metody kary
+kwadratowej
+występuje tu
+mnożnik \(y\),
+aktualizowany
+wraz z
+rozwiązaniem.
+Schemat ma
+postać
+\[
+ x^{k+1}\in\operatorname{argmin}_{x\in X}
+                        \mathcal L_\rho(x,y^k),
+ \qquad
+ y^{k+1}=y^k+\rho h(x^{k+1}).
+\]
+Zbieżność tego
+schematu
+rozliczymy
+dla podstawowego
+wypukłego problemu
+z ograniczeniami
+liniowymi.
+
+\begin{twierdzenie}[Metoda mnożników jako krok proksymalny po stronie dualnej]
+\label{prmo:thm:multiplier-dual-prox}
+Niech
+\(f:\mathbb R^n\to\mathbb R\cup\{+\infty\}\)
+będzie właściwa,
+wypukła i
+półciągła od dołu,
+\(A\in\mathbb R^{p\times n}\),
+\(b\in\mathbb R^p\).
+Dla zadania
+\(\min\{f(x):Ax=b\}\)
+funkcja dualna
+ma postać
+\[
+ d(y)=\inf_{x\in\mathbb R^n}
+                   (f(x)+\langle y,Ax-b\rangle).
+\]
+Niech \(y^k\in\mathbb R^p\)
+i \(\rho>0\),
+a \(x^{k+1}\)
+będzie skończonym
+minimizatorem
+\[
+ f(x)+\langle y^k,Ax-b\rangle+
+                                  \tfrac\rho2\|Ax-b\|_2^2.
+\]
+Wówczas
+\(y^{k+1}=y^k+\rho(Ax^{k+1}-b)\)
+jest jedynym
+maksimizatorem
+\[
+ d(y)-\frac1{2\rho}\|y-y^k\|_2^2.
+\]
+\end{twierdzenie}
+\begin{proof}
+Warunek
+optymalności
+wypukłego
+podproblemu
+oraz reguła
+sumy z AWY-09
+dają
+\[
+ 0\in\partial f(x^{k+1})+
+              A^{\mathsf T}\big(y^k+\rho(Ax^{k+1}-b)\big).
+\]
+Niech
+\(r=Ax^{k+1}-b\).
+Zatem
+\(0\in\partial f(x^{k+1})+A^{\mathsf T}y^{k+1}\),
+czyli
+\(x^{k+1}\)
+minimalizuje
+zwykły
+lagranżjan
+dla \(y^{k+1}\).
+Stąd
+\[
+ d(y^{k+1})=f(x^{k+1})+\langle y^{k+1},r\rangle.
+\]
+Dla dowolnego \(y\)
+z definicji
+infimum mamy
+\[
+ d(y)\leq
+ f(x^{k+1})+\langle y,r\rangle
+       =d(y^{k+1})+\langle r,y-y^{k+1}\rangle.
+\]
+Wobec
+\(y^{k+1}-y^k=\rho r\)
+po odjęciu
+kwadratu normy
+otrzymujemy
+\[
+ \begin{aligned}
+ d(y)-\tfrac1{2\rho}\|y-y^k\|_2^2
+ \leq{}&d(y^{k+1})-\tfrac1{2\rho}\|y^{k+1}-y^k\|_2^2\\
+ &-\tfrac1{2\rho}\|y-y^{k+1}\|_2^2.
+ \end{aligned}
+\]
+Dla y różnego
+od \(y^{k+1}\)
+nierówność
+względem wartości
+w \(y^{k+1}\)
+jest ścisła.
+Dowodzi to
+istnienia i
+jedyności
+maksimum.
+\end{proof}
+
+Jeśli funkcja
+\(-d\)
+jest właściwa,
+wypukła i
+półciągła od dołu,
+powyższa
+aktualizacja
+jest dokładnie
+krokiem
+proksymalnym
+\(\operatorname{prox}_{\rho(-d)}(y^k)\).
+W warunkach
+twierdzenia
+właściwość
+wynika też
+z istnienia
+punktu o
+skończonej
+wartości \(d\);
+d jest
+infimum funkcji
+afinicznych,
+więc
+\(-d\)
+jest supremum
+funkcji afinicznych
+(i jest
+półciągła
+od dołu).
+
+\section{Zbieżność dla wypukłego zadania równościowego}
+
+\begin{twierdzenie}[Residuum i wartości w metodzie mnożników]
+\label{prmo:thm:multiplier-convergence}
+W warunkach
+poprzedniej sekcji
+załóżmy istnienie
+punktu siodłowego
+\((x_*,y_*)\)
+zwykłego
+lagranżjanu
+oraz istnienie
+skończonego
+minimizatora
+każdego
+podproblemu
+dla stałego
+\(\rho>0\).
+Wtedy
+\[
+ Ax^{k+1}-b\to0,
+ \qquad f(x^{k+1})\to f(x_*),
+\]
+a ciąg
+mnożników
+jest ograniczony.
+\end{twierdzenie}
+\begin{proof}
+Niech
+\(r^{k+1}=Ax^{k+1}-b\).
+Warunek
+siodłowy daje
+\(Ax_*=b\)
+i
+\(-A^{\mathsf T}y_*\in\partial f(x_*)\).
+Z poprzedniego
+twierdzenia
+\(-A^{\mathsf T}y^{k+1}\in\partial f(x^{k+1})\).
+Monotoniczność
+podróżniczki
+oznacza więc
+\[
+ 0\leq
+ \langle-A^{\mathsf T}(y^{k+1}-y_*),x^{k+1}-x_*\rangle
+                =-\langle y^{k+1}-y_*,r^{k+1}\rangle.
+\]
+Ponieważ
+\(y^{k+1}-y^k=\rho r^{k+1}\),
+rozwinięcie
+kwadratów norm
+daje
+\[
+ \|y^{k+1}-y_*\|_2^2+
+             \rho^2\|r^{k+1}\|_2^2\leq\|y^k-y_*\|_2^2.
+\]
+Sumując,
+otrzymujemy
+skończoną sumę
+kwadratów norm
+residuów
+i ograniczoność
+mnożników.
+Stąd
+\(r^k\to0\).
+Z istnienia
+punktu siodłowego
+oraz minimalności
+zwykłego
+lagranżjanu
+w \(x^{k+1}\)
+dla \(y^{k+1}\)
+otrzymujemy
+\[
+ -\langle y_*,r^{k+1}\rangle
+ \leq f(x^{k+1})-f(x_*)
+ \leq-\langle y^{k+1},r^{k+1}\rangle.
+\]
+Obie strony
+dążą do zera,
+co dowodzi
+zbieżności wartości.
+\end{proof}
+
+Twierdzenie
+dotyczy
+wypukłego
+problemu
+z liniowym
+ograniczeniem
+równościowym
+i dokładną
+minimalizacją
+podproblemów.
+Nie gwarantuje
+bez dodatkowych
+założeń
+zbieżności
+całego ciągu
+wektorów
+pierwotnych.
+Daje jednak
+dopuszczalność
+asymptotyczną
+i zbieżność
+wartości
+bez
+wymagania
+\(\rho\to\infty\).
+
+\begin{przyklad}[Stała kara i zbieżne mnożniki]
+\label{prmo:ex:multiplier-scalar}
+Rozważmy
+\(\min x^2/2\)
+przy
+\(x=1\).
+Rozwiązanie to
+\(x_*=1\)
+i mnożnik
+\(y_*=-1\).
+Przy
+stałym
+\(\rho>0\)
+metoda mnożników
+daje
+\[
+ x^{k+1}=\frac{\rho-y^k}{1+\rho},
+ \qquad
+ y^{k+1}=\frac{y^k-\rho}{1+\rho}.
+\]
+Zatem
+\[
+ y^{k+1}+1=\frac{y^k+1}{1+\rho},
+ \qquad
+ x^{k+1}-1=-\frac{y^k+1}{1+\rho}.
+\]
+Mnożniki zbiegają
+geometrycznie
+do \(-1\),
+a punkty
+pierwotne
+do 1.
+Zwykła kara
+kwadratowa
+z tym samym
+stałym parametrem
+daje natomiast
+\(x_\rho=\rho/(1+\rho)\),
+co nie jest
+dokładnie 1
+dla skończonego
+\(\rho\).
+\end{przyklad}
+
+\section{Ograniczenia nierównościowe i rozróżnienie metod}
+
+Dla ograniczenia
+\(g_i(x)\leq0\)
+możemy
+wprowadzić
+zmienną luzu
+\(s_i\geq0\)
+i równość
+\(g_i(x)+s_i=0\).
+Mnożnik
+lagranżjanu
+oznaczmy
+\(\lambda_i\geq0\).
+
+\begin{stwierdzenie}[Eliminacja nieujemnych zmiennych luzu]
+\label{prmo:prop:inequality-augmented-lagrangian}
+Dla \(g\in\mathbb R\),
+\(\lambda\geq0\)
+i \(\rho>0\)
+zachodzi
+\[
+ \min_{s\geq0}
+ \left(\lambda(g+s)+\tfrac\rho2(g+s)^2\right)
+ =
+ \frac{[\lambda+\rho g]_+^2-\lambda^2}{2\rho}.
+\]
+Przy minimalizującym
+luzie
+aktualizacja
+mnożnika
+daje
+\(\lambda^+=[\lambda+\rho g]_+\).
+\end{stwierdzenie}
+\begin{proof}
+Po dopełnieniu
+kwadratu
+minimalizujemy
+\[
+ \tfrac\rho2(s+g+\lambda/\rho)^2
+                              -\frac{\lambda^2}{2\rho}.
+\]
+Minimalizujący
+nieujemny
+luz to
+\(s=[-g-\lambda/\rho]_+\).
+Podstawiając,
+mamy
+\[
+ s+g+\lambda/\rho=[g+\lambda/\rho]_+,
+\]
+co daje
+wartość minimum.
+Aktualizacja mnożnika
+\(\lambda+\rho(g+s)\)
+jest równa
+\(\rho[s+g+\lambda/\rho]
+   =[\lambda+\rho g]_+\).
+\end{proof}
+
+Sumując otrzymane
+składniki
+i dodając analogiczną
+karę równości,
+uzyskujemy
+rozszerzony
+lagranżjan
+postaci
+Powella--Hestenesa--Rockafellara:
+\[
+ \begin{aligned}
+ \mathcal L_\rho(x,\lambda,\eta)
+ ={}&f(x)+\langle\eta,h(x)\rangle
+       +\tfrac\rho2\|h(x)\|_2^2\\
+ &+\sum_{i=1}^m
+    \frac{[\lambda_i+\rho g_i(x)]_+^2-\lambda_i^2}{2\rho}.
+ \end{aligned}
+\]
+Po minimalizacji
+względem x
+aktualizacje
+mają postać
+\[
+ \eta^+=\eta+\rho h(x^+),
+ \qquad
+ \lambda_i^+=[\lambda_i+\rho g_i(x^+)]_+.
+\]
+W szczególności
+\(\lambda^+\geq0\).
+Dla stałego
+punktu aktualizacji
+mnożników
+\(\eta^+=\eta\)
+daje
+\(h(x^+)=0\),
+a
+\(\lambda_i^+=\lambda_i\)
+daje
+\(g_i(x^+)\leq0\)
+oraz
+\(\lambda_i g_i(x^+)=0\).
+Jeżeli ponadto
+\(x^+\) jest
+punktem stacjonarnym
+podproblemu bez
+ograniczeń
+z rozszerzonym
+lagranżjanem
+i \(f,g,h\)
+są różniczkowalne,
+to gradient
+po \(x\)
+w tym punkcie
+odpowiada
+zwykłemu
+lagranżjanowi
+z tymi samymi
+mnożnikami.
+Istotnie,
+gradient członu
+nierównościowego
+to
+\([\lambda_i+\rho g_i(x^+)]_+\nabla g_i(x^+)\),
+a człon
+równościowy
+kwadratowy
+ma gradient zero
+dla \(h(x^+)=0\).
+Wynika stąd
+warunek KKT,
+nie zaś
+samodzielna
+gwarancja
+zbieżności
+nieliniowych
+iteracji.
+
+Metody kar
+dopuszczają
+naruszanie
+ograniczeń
+i rosnącą
+karą je tłumią.
+Metody barier,
+omawiane przy
+programowaniu
+stożkowym,
+utrzymują
+iteraty w
+dziedzinie bariery
+(ściśle spełnionych
+nierówności barierowych)
+i zmniejszają
+wpływ bariery.
+Niektóre metody
+barierowe mogą
+przy tym naruszać
+ograniczenia
+równościowe.
+Metoda mnożników
+modyfikuje natomiast
+lokalny problem
+za pomocą
+kary i
+zmiennego
+mnożnika.
+Następny rozdział
+będzie poświęcony
+sekwencyjnemu
+programowaniu
+kwadratowemu,
+gdzie będziemy
+lokalnie
+przybliżać
+także same
+ograniczenia.
