@@ -33,3 +33,9 @@
 ## Kontrole końcowe
 - Context 0; Reader 61 dokumentów, 1539 etykiet, 1299/1299 odsyłaczy rozpoznanych. Strict 61/61, kod wyjścia 0. 851 nowych grup testów i 122 grupy wcześniejszych testów JSJ oraz monodromii PASS.
 - Lokalny pełny PDF 706 stron, 4709834 B, dwa końcowe przebiegi gw21b/gw21c bez ostrzeżeń i błędów; kontrola wizualna stron fizycznych 559–573, obejmująca cały zmieniony rozdział i sąsiedztwo. Dwa rysunki bez nakładania się etykiet, bez uciętych wzorów i bez nienaturalnych luk.
+
+## Odbiór formalny
+- Dokładny commit źródłowy 1f180b2fe0591bb76f58b0042b1f7283030967e0, blob 720e1b154507b5d8b575f466bfa4a94feb6f67d2.
+- GW21 51693775012 job 159798345958 PASS (851 + 122 modeli oraz strict); canonical 51693774987, notation 51693774968, Polish 51693774967, scope 51693774975 i routery 51693775109/51693775225 PASS. Pełny router PDF pominięty zgodnie z zakresem; pełny lokalny skład i Reader wykonane.
+- Pełny lokalny PDF 706 stron, 4709834 B, gw21b/gw21c bez ostrzeżeń; wizualnie strony fizyczne 559–573.
+- Canonical PASS 51693774987; Reader 61 dokumentów, 1299/1299 referencji, 1539 etykiet, context 0, strict61/61 0.
