@@ -37,3 +37,6 @@ Terminologia: rozwłóknienie, osadzenie, transformata właściwa, indukcja wzgl
 
 ## Kontrole odtwarzalne
 `tools/tests/test_graph_and_knot_gw31.py`: 3136 grup kontroli PASS — exact arithmetic; siedem sfer i macierz przecięć, wzór odwrotności C_p i minory, grupy brzegowe i metabolizery, 1000 rzutów Q-ortogonalnych, 320 modeli podkraty indeksu 7. To testy rachunków, nie formalne dowody globalnej geometrii. Reader 65 dokumentów, 1640 etykiet, 1414/1414 odsyłaczy, 0 ostrzeżeń/niejednoznacznych/brakujących/duplikatów, context 0. Strict 65/65 exit 0. Pełny lokalny PDF gw31b: 769 stron, 5083484 B, bez ostrzeżeń i błędów; wizualnie fizyczne 731–742 (cały rozdział 732–741), cztery rysunki przy właściwych miejscach, bez kolizji. Blob `f2f569030813f06305aeb795ed7aa5cebb6332ce`.
+
+## Formalny odbiór (2026-12-25)
+Źródło `5f734843aa7f3aa5256a601c7e9cfb4c6d5aff59`: dedykowany GW31 51708722370, canonical 51708722344, router3 51708722561, router2 51708722449, scope 51708722556, polszczyzna 51708722373, mapa 51708722372, notation 51708722420: PASS. Canonical potwierdzony na poziomie zadania. Odrębne przebiegi AM I/II 51708731569 i 51708731532 zatrzymały się na etapie scope; ich walidacje pominięto, a źródła AM I/II i ich konfiguracje nie były zmieniane. Nie jest to globalny odbiór całej biblioteki.
