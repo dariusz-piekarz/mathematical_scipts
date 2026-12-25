@@ -900,5 +900,29 @@ class ProgrammingIntegration(unittest.TestCase):
         self.assertEqual(sum(l.name=="ch:lln" for l in owner.labels),1)
         self.assertTrue(all(r.target in labels or r.target in refs for r in doc.references))
 
+    def test_robust_chance_identity_and_refs(self):
+        root=ROOT/"chapters/pl"
+        p=next((root/"mathematical_programming").glob("42-*.tex"))
+        doc=parse_document(p.read_text(encoding="utf-8"),p.relative_to(ROOT).as_posix())
+        self.assertEqual(doc.id,"PRMO-42")
+        self.assertFalse(doc.warnings,doc.warnings)
+        labels={l.name for l in doc.labels}
+        self.assertEqual(len(labels),len(doc.labels))
+        for name in ("prmo:thm:robust-box","prmo:thm:robust-polyhedral","prmo:thm:gaussian-chance","prmo:prop:moment-chance"):
+            self.assertIn(name,labels)
+        for previous in (root/"mathematical_programming").glob("*.tex"):
+            if previous!=p:
+                old=parse_document(previous.read_text(encoding="utf-8"),previous.relative_to(ROOT).as_posix())
+                labels.update(l.name for l in old.labels)
+        refs={r.target for r in doc.references if r.command=="atlasref"}
+        self.assertEqual(refs,{"AWY-19::awy:thm:sion-minimax","TS-24::ch:ts24-robustness","P1-06::eq:normal"})
+        paths={"AWY-19":next((root/"convex_analysis").glob("19-*.tex")),"TS-24":next((root/"control_theory").glob("24-*.tex")),"P1-06":next((root/"probability_volume_i").glob("06-*.tex"))}
+        for ref in refs:
+            mod,label=ref.split("::")
+            path=paths[mod];owner=parse_document(path.read_text(encoding="utf-8"),path.relative_to(ROOT).as_posix())
+            self.assertEqual(owner.id,mod)
+            self.assertEqual(sum(l.name==label for l in owner.labels),1)
+        self.assertTrue(all(r.target in labels or r.target in refs for r in doc.references))
+
 if __name__=="__main__":
     unittest.main()
