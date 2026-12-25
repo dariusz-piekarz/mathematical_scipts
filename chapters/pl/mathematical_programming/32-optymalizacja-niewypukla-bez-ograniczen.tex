@@ -1,0 +1,355 @@
+% PRMO-32
+\chapter{Optymalizacja niewypukła bez ograniczeń}
+\label{prmo:ch:nonconvex-unconstrained}
+\providecommand{\atlasref}[2]{#2}
+
+W rozdziale badamy metody poszukiwania punktów stacjonarnych
+funkcji niewypukłych na \(\mathbb R^n\), ze szczególnym
+uwzględnieniem informacji drugiego rzędu i struktury różnicy
+funkcji wypukłych. Gwarancja stacjonarności nie jest gwarancją
+globalnej optymalności.
+
+\section{Punkty stacjonarne i kierunki ujemnej krzywizny}
+
+Niech \(f\colon\mathbb R^n\to\mathbb R\) będzie klasy \(C^2\).
+Punkt \(x_*\) jest stacjonarny pierwszego rzędu, jeśli
+\(\nabla f(x_*)=0\), a stacjonarny drugiego rzędu, jeśli
+dodatkowo \(\nabla^2f(x_*)\succeq0\).
+Nazywamy go ścisłym punktem siodłowym w sensie metod
+optymalizacji, jeśli \(\nabla f(x_*)=0\) i hesjan ma ujemną
+wartość własną. Definicja obejmuje również maksima o ujemnej
+krzywiźnie; nie wymaga dodatniej wartości własnej.
+
+Metoda gradientowa z krokiem \(0<\alpha<2/L_1\)
+dla funkcji ograniczonej z dołu i o \(L_1\)-Lipschitzowskim
+gradiencie zapewnia stacjonarność pierwszego rzędu,
+zgodnie z twierdzeniem \ref{prmo:thm:gradient-nonconvex-rate}.
+Może jednak zatrzymać się w dowolnym punkcie stacjonarnym,
+jeżeli wybierzemy go jako punkt początkowy.
+
+\begin{lemat}[Oszacowania Taylora przy Lipschitzowskim hesjanie]
+\label{prmo:lem:nonconvex-taylor}
+Załóżmy, że hesjan \(\nabla^2 f\) jest \(L_2\)-Lipschitzowski
+w normie operatorowej, gdzie \(L_2>0\). Dla \(x,s\in\mathbb R^n\)
+i oznaczeń \(g=\nabla f(x)\), \(H=\nabla^2 f(x)\) zachodzi
+\[
+ \begin{aligned}
+ \|\nabla f(x+s)-g-Hs\|&\leq \tfrac{L_2}{2}\|s\|^2,\\
+ |f(x+s)-f(x)-g^Ts-\tfrac12s^THs|
+ &\leq\tfrac{L_2}{6}\|s\|^3.
+ \end{aligned}
+\]
+\end{lemat}
+\begin{proof}
+Z twierdzenia podstawowego rachunku różniczkowego
+i całkowego zastosowanego wzdłuż odcinka mamy
+\[
+ \nabla f(x+s)-g-Hs
+ =\int_0^1(\nabla^2f(x+ts)-H)s\,dt.
+\]
+Norma całki jest ograniczona z góry przez
+\(L_2\|s\|^2\int_0^1t\,dt=L_2\|s\|^2/2\).
+Dla \(t\in[0,1]\) zastosujmy pierwsze oszacowanie do przyrostu
+\(ts\). Wówczas
+\[
+ f(x+s)-f(x)-g^Ts-\tfrac12s^THs
+ =\int_0^1(\nabla f(x+ts)-g-tHs)^Ts\,dt.
+\]
+Moduł prawej strony nie przekracza
+\(\tfrac{L_2}{2}\|s\|^3\int_0^1t^2\,dt
+=L_2\|s\|^3/6\).
+\end{proof}
+
+\begin{stwierdzenie}[Krok w kierunku ujemnej krzywizny]
+\label{prmo:prop:negative-curvature-step}
+Jeżeli przy założeniach lematu \ref{prmo:lem:nonconvex-taylor}
+istnieje wektor jednostkowy \(v\) z \(v^THv\leq-\gamma<0\),
+to można wybrać znak \(\epsilon\in\{-1,1\}\) tak, że
+dla \(s=\epsilon(2\gamma/L_2)v\) zachodzi
+\[
+ f(x+s)\leq f(x)-\frac{2\gamma^3}{3L_2^2}.
+\]
+\end{stwierdzenie}
+\begin{proof}
+Wybieramy \(\epsilon\) tak, aby \(g^T(\epsilon v)\leq0\).
+Z oszacowania Taylora dostajemy dla \(t=2\gamma/L_2\)
+\[
+ f(x+s)-f(x)\leq -\tfrac12\gamma t^2+\tfrac{L_2}{6}t^3
+ =-\frac{2\gamma^3}{3L_2^2}.
+\]
+\end{proof}
+
+W ścisłym punkcie siodłowym odwzorowanie iteracyjne
+\(T(x)=x-\alpha\nabla f(x)\), \(\alpha>0\), ma macierz
+pochodnej \(I-\alpha H\) z wartością własną większą od jeden.
+Jednak samo istnienie kierunku rozciągania nie oznacza,
+że wszystkie trajektorie opuszczają otoczenie punktu:
+na przykład trajektoria zaczynająca się w tym punkcie jest
+stała. Nie wyprowadzamy tu twierdzenia probabilistycznego
+o unikaniu siodeł.
+
+\section{Model z regularyzacją kubiczną}
+
+Dla \(g\in\mathbb R^n\), symetrycznej macierzy
+\(H\in\mathbb R^{n\times n}\) i \(\sigma>0\) definiujemy
+\[
+ m(s)=g^Ts+\tfrac12s^THs+\tfrac{\sigma}{3}\|s\|^3.
+\]
+Człon sześcienny zapewnia koercywność tego modelu również
+przy nieokreślonym hesjanie.
+
+\begin{twierdzenie}[Charakterystyka minimum modelu kubicznego]
+\label{prmo:thm:cubic-subproblem}
+Model \(m\) ma globalny minimizator. Wektor \(s_*\)
+jest jego globalnym minimizatorem wtedy i tylko wtedy, gdy
+dla \(r=\|s_*\|\)
+\[
+ (H+\sigma rI)s_*=-g,\qquad H+\sigma rI\succeq0.
+\]
+Wtedy \(m(s_*)\leq-\sigma r^3/6\).
+\end{twierdzenie}
+\begin{proof}
+Funkcja jest ciągła, a
+\(m(s)\geq-\|g\|\|s\|-\|H\|\|s\|^2/2+\sigma\|s\|^3/3\)
+dąży do nieskończoności wraz z normą argumentu. Wybieramy
+kulę domkniętą, poza którą \(m(s)>m(0)\); twierdzenie
+o przyjmowaniu kresów na zbiorze zwartym daje minimum.
+
+Niech \(s_*\) będzie minimizatorem. Stacjonarność daje
+pierwsze równanie, gdyż pochodna \(\|s\|^3/3\) wynosi
+\(\|s\|s\), także w zerze. Jeśli \(r=0\), mamy \(g=0\);
+dla jednostkowego \(v\) nierówność \(m(tv)\geq0\) przy
+\(t>0\) po podzieleniu przez \(t^2\) i przejściu
+z \(t\) do zera daje \(v^THv\geq0\).
+Jeśli \(r>0\), to \(s_*\) minimalizuje
+\(q(s)=g^Ts+s^THs/2\) na kuli o promieniu \(r\):
+gdyby \(q(s)<q(s_*)\) i \(\|s\|\leq r\),
+to \(m(s)<m(s_*)\). Twierdzenie \ref{prmo:thm:trust-region-kkt}
+zapewnia \(\lambda\geq0\) z
+\((H+\lambda I)s_*=-g\), \(H+\lambda I\succeq0\).
+Porównanie ze stacjonarnością i \(s_*\ne0\)
+daje \(\lambda=\sigma r\), więc drugi warunek.
+
+Odwrotnie, przyjmijmy obydwa warunki. Dla dowolnego \(s\)
+o normie \(t\) rozwinięcie różnicy modeli daje
+\[
+ \begin{aligned}
+ m(s)-m(s_*)&=\tfrac12(s-s_*)^T(H+\sigma rI)(s-s_*)\\
+ &\quad+\sigma\left(\tfrac{t^3-r^3}{3}
+                  -\tfrac{r}{2}(t^2-r^2)\right)\\
+ &=\tfrac12(s-s_*)^T(H+\sigma rI)(s-s_*)
+   +\tfrac{\sigma}{6}(t-r)^2(2t+r)\geq0.
+ \end{aligned}
+\]
+Wstawiając równanie stacjonarności do \(m(s_*)\),
+otrzymujemy
+\[
+ m(s_*)=-\tfrac12s_*^T(H+\sigma rI)s_*
+             -\tfrac{\sigma}{6}r^3\leq-\sigma r^3/6.
+\]
+\end{proof}
+
+\section{Zbieżność do stacjonarności drugiego rzędu}
+
+\begin{twierdzenie}[Oszacowania metody kubicznej]
+\label{prmo:thm:cubic-complexity}
+Niech \(f\) będzie ograniczona z dołu przez \(f_*>-\infty\)
+i spełnia założenia lematu \ref{prmo:lem:nonconvex-taylor}.
+Ustalmy \(\sigma\geq L_2/2\), \(\sigma>0\).
+Niech \(s_k\) będzie globalnym minimizatorem modelu kubicznego
+dla \(g=\nabla f(x_k)\), \(H=\nabla^2f(x_k)\),
+a \(x_{k+1}=x_k+s_k\).
+Wówczas dla \(r_k=\|s_k\|\)
+\[
+ \begin{aligned}
+ f(x_k)-f(x_{k+1})&\geq\tfrac{\sigma}{6}r_k^3,\\
+ \|\nabla f(x_{k+1})\|&\leq(\sigma+L_2/2)r_k^2,\\
+ \nabla^2 f(x_{k+1})&\succeq-(\sigma+L_2)r_k I.
+ \end{aligned}
+\]
+Dla \(\varepsilon_g,\varepsilon_H>0\) połóżmy
+\[
+ \rho=\min\left(
+ \sqrt{\frac{\varepsilon_g}{\sigma+L_2/2}},
+ \frac{\varepsilon_H}{\sigma+L_2}
+ \right).
+\]
+Po co najwyżej
+\[
+ 1+\left\lfloor\frac{6(f(x_0)-f_*)}{\sigma\rho^3}\right\rfloor
+\]
+krokach otrzymamy punkt z normą gradientu
+nie większą niż \(\varepsilon_g\) i hesjanem
+\(\nabla^2 f\succeq-\varepsilon_H I\).
+Każdy punkt skupienia ciągu jest stacjonarny drugiego rzędu.
+\end{twierdzenie}
+\begin{proof}
+Oszacowanie Taylora daje
+\[
+ f(x_k+s_k)-f(x_k)
+ \leq g^Ts_k+\tfrac12s_k^THs_k+\tfrac{L_2}{6}r_k^3
+ \leq m(s_k).
+\]
+Stosujemy oszacowanie minimum z twierdzenia
+\ref{prmo:thm:cubic-subproblem}. Pochodna modelu w minimum
+spełnia \(g+Hs_k=-\sigma r_ks_k\). Z pierwszego oszacowania
+Taylora wynika
+\(\|\nabla f(x_{k+1})\|\leq(\sigma+L_2/2)r_k^2\).
+Ponadto \(H\succeq-\sigma r_kI\) oraz
+\(\|\nabla^2f(x_{k+1})-H\|\leq L_2r_k\),
+co daje nierówność macierzową z tezy.
+Sumowanie spadków pokazuje, że
+\[
+ \sum_{k=0}^\infty r_k^3
+ \leq\frac{6(f(x_0)-f_*)}{\sigma}.
+\]
+W konsekwencji każde \(r_k\to0\). Jeżeli w pierwszych
+\(N=1+\lfloor6(f(x_0)-f_*)/(\sigma\rho^3)\rfloor\)
+krokach wszystkie \(r_k>\rho\), to suma ich sześcianów
+przekroczyłaby powyższe ograniczenie. Zatem dla co najmniej
+jednego kroku \(r_k\leq\rho\), co zapewnia obie tolerancje.
+Dla dowolnego zbieżnego podciągu \(x_{k_j}\) z
+\(k_j\to\infty\) obie nierówności przechodzą do granicy
+przez ciągłość pochodnych.
+\end{proof}
+
+Rząd oszacowania liczby iteracji wynosi
+\(O(\max(\varepsilon_g^{-3/2},\varepsilon_H^{-3}))\)
+przy ustalonej funkcji i ustalonym parametrze.
+Jest to koszt w jednostkach rozwiązanych globalnie
+podproblemów, nie liczba operacji arytmetycznych.
+Metody adaptacyjne i niedokładne wymagają osobnych
+kryteriów akceptacji kroku.
+
+\section{Różnice funkcji wypukłych}
+
+Załóżmy teraz, że \(f=u-v\) na \(\mathbb R^n\),
+gdzie \(u,v\colon\mathbb R^n\to\mathbb R\) są wypukłe
+i różniczkowalne. Rozkład na różnicę funkcji wypukłych
+nie jest na ogół jedyny. Metoda DC wykorzystuje nierówność
+wspierającą \(v(y)\geq v(x)+\nabla v(x)^T(y-x)\),
+a zatem wypukły model górny
+\[
+ Q_x(y)=u(y)-v(x)-\nabla v(x)^T(y-x)\geq f(y),
+ \qquad Q_x(x)=f(x).
+\]
+
+\begin{twierdzenie}[Spadek i stacjonarność metody DC]
+\label{prmo:thm:dc-descent}
+Niech \(u,v\) będą klasy \(C^1\), przy czym \(u\) jest
+silnie wypukła ze stałą \(\kappa>0\), a \(f=u-v\) ograniczona
+z dołu. Iteracja \(x_{k+1}=\arg\min_y Q_{x_k}(y)\) jest
+jednoznacznie określona i spełnia
+\[
+ f(x_k)-f(x_{k+1})\geq\frac{\kappa}{2}
+                         \|x_{k+1}-x_k\|^2.
+\]
+Każdy punkt skupienia jest stacjonarny dla \(f\).
+\end{twierdzenie}
+\begin{proof}
+Odjęcie funkcji afinicznej zachowuje silną wypukłość.
+Dla \(Q_x\) nierówność pierwszego rzędu silnej wypukłości
+z twierdzenia
+\atlasref{AWY-06::awy:thm:strong-convex-first-order}{AWY-06: kryterium różniczkowego silnej wypukłości}
+daje
+\(Q_x(y)\geq Q_x(0)+\nabla Q_x(0)^Ty+\kappa\|y\|^2/2\),
+więc model jest koercywny i ma jedyny minimizator.
+Oznaczmy go przez \(z\). Stacjonarność modelu daje
+\(\nabla u(z)=\nabla v(x)\).
+Silna wypukłość przy \(z\) implikuje
+\[
+ f(x)=Q_x(x)\geq Q_x(z)+\tfrac{\kappa}{2}\|z-x\|^2
+             \geq f(z)+\tfrac{\kappa}{2}\|z-x\|^2.
+\]
+Sumując nierówności po iteracjach, otrzymujemy
+\(\sum_k\|x_{k+1}-x_k\|^2<\infty\).
+Jeśli \(x_{k_j}\to x_*\), także \(x_{k_j+1}\to x_*\).
+Z równania \(\nabla u(x_{k_j+1})=\nabla v(x_{k_j})\)
+i ciągłości gradientów wynika \(\nabla f(x_*)=0\).
+\end{proof}
+
+\begin{przyklad}[Dwa globalne minima i punkt nieminimalny]
+\label{prmo:ex:dc-double-well}
+Rozważmy \(f(x)=(x^2-1)^2\). Rozkład
+\(u(x)=x^4+x^2+1\), \(v(x)=3x^2\) ma
+\(u''(x)=12x^2+2\geq2\), \(v''(x)=6\geq0\).
+W metodzie DC kolejna iteracja jest jedynym rozwiązaniem
+równania \(4x_{k+1}^3+2x_{k+1}=6x_k\).
+Punkty \(-1,0,1\) są stałe. Dla \(x_0=0\) metoda nie
+opuszcza maksimum lokalnego, mimo gwarancji spadku
+i stacjonarności.
+\end{przyklad}
+
+\begin{center}
+\begin{tikzpicture}[x=1.65cm,y=1.35cm]
+ \draw[->] (-1.75,0)--(1.75,0) node[right] {$x$};
+ \draw[->] (0,-.08)--(0,2.1) node[above] {$f(x)$};
+ \draw[blue,thick,domain=-1.52:1.52,samples=100]
+ plot (\x,{(\x*\x-1)*(\x*\x-1)});
+ \fill[blue] (-1,0) circle (1.3pt) node[below] {$-1$};
+ \fill[blue] (1,0) circle (1.3pt) node[below] {$1$};
+ \fill[orange] (0,1) circle (1.5pt) node[above right] {$(0,1)$};
+\end{tikzpicture}
+
+Dwa minima globalne i nieminimalny punkt stacjonarny.
+\end{center}
+
+W tym przykładzie hesjan nie jest globalnie Lipschitzowski;
+nie stosujemy bezpośrednio twierdzenia
+\ref{prmo:thm:cubic-complexity} do tej funkcji.
+
+\section{Sekwencyjne przybliżenia wypukłe}
+
+Poprzedni argument jest szczególnym przypadkiem
+minimalizacji za pomocą modelu górnego. Możemy przyjąć
+modele \(Q_x\) dla dowolnej różniczkowalnej funkcji
+\(f\colon\mathbb R^n\to\mathbb R\), niekoniecznie określonej
+jako różnica funkcji wypukłych.
+
+\begin{twierdzenie}[Model górny ze wspólną stałą silnej wypukłości]
+\label{prmo:thm:convex-majorization}
+Niech \(f\) będzie klasy \(C^1\) i ograniczona z dołu.
+Załóżmy, że dla każdego \(x\in\mathbb R^n\)
+\(Q_x\colon\mathbb R^n\to\mathbb R\) jest różniczkowalna
+i \(\kappa\)-silnie wypukła dla wspólnej \(\kappa>0\),
+a ponadto
+\[
+ Q_x(y)\geq f(y),\qquad Q_x(x)=f(x),\qquad
+ \nabla_y Q_x(x)=\nabla f(x).
+\]
+Jeżeli odwzorowanie \((x,y)\mapsto\nabla_y Q_x(y)\)
+jest ciągłe, to iteracja \(x_{k+1}=\arg\min_y Q_{x_k}(y)\)
+jest jednoznaczna, a każdy punkt skupienia ciągu
+jest stacjonarny dla \(f\).
+\end{twierdzenie}
+\begin{proof}
+Silna wypukłość i nierówność pierwszego rzędu zapewniają
+koercywność i jedyność, jak w dowodzie twierdzenia
+\ref{prmo:thm:dc-descent}. Z warunków modelu górnego
+i stacjonarności modelu w minimizatorze otrzymujemy
+\[
+ f(x_k)-f(x_{k+1})\geq\tfrac{\kappa}{2}
+                         \|x_{k+1}-x_k\|^2.
+\]
+Sumując względem \(k\), wnioskujemy, że
+\(\|x_{k+1}-x_k\|\to0\).
+Dla podciągu \(x_{k_j}\to x_*\) mamy też
+\(x_{k_j+1}\to x_*\). Równość
+\(\nabla_y Q_{x_{k_j}}(x_{k_j+1})=0\)
+i ciągłość obydwu argumentów dają
+\(\nabla f(x_*)=\nabla_yQ_{x_*}(x_*)=0\).
+\end{proof}
+
+Modele jedynie lokalnie zgodne z funkcją celu, lecz
+niebędące jej globalnymi ograniczeniami górnymi, wymagają
+dodatkowej globalizacji, na przykład przez region zaufania
+lub dobór długości kroku. Stacjonarność drugiego rzędu
+nie zapewnia nawet lokalnego minimum w przypadku
+hesjanu zdegenerowanego, czego przykładem jest
+\(f(x)=x^3+x^4\) w zerze: dla małych ujemnych \(x\)
+wartość funkcji jest ujemna. Z kolei dla funkcji
+\(F(x)=(x^2-1)^2+x^3/3-x\) mamy
+\(F'(x)=(x^2-1)(4x+1)\), \(F''(\pm1)=8\pm2>0\).
+Oba punkty \(\pm1\) są więc ścisłymi minimami lokalnymi,
+ale \(F(-1)=2/3>F(1)=-2/3\). Metody certyfikowanej
+optymalizacji globalnej omówimy osobno.
