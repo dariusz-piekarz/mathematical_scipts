@@ -1,0 +1,916 @@
+% PRMO-11
+\chapter{Programowanie stożkowe}
+\label{prmo:ch:conic-programming}
+\providecommand{\atlasref}[2]{#2}
+
+Programowanie stożkowe
+zastępuje ortant
+dodatni, występujący
+w postaci standardowej LP,
+innym domkniętym
+stożkiem wypukłym.
+Pozwala to opisywać
+nie tylko nierówności
+liniowe, lecz również
+ograniczenia normowe
+i warunki dodatniej
+półokreśloności
+macierzy.
+Trzeba przy tym
+uważać na różnice
+między dualnością
+liniową a stożkową:
+domknięty stożek
+może mieć
+niedomknięty
+obraz liniowy,
+a skończone wartości
+prymalna i dualna
+mogą się różnić.
+
+\section{Postać standardowa i stożek dualny}
+
+Niech \(E,F\)
+będą rzeczywistymi
+skończenie wymiarowymi
+przestrzeniami
+z iloczynami skalarnymi,
+a \(K\subseteq E\)
+niepustym domkniętym
+stożkiem wypukłym.
+Korzystamy z definicji
+stożka dualnego
+z
+\atlasref{GWY-03::gwy:def:dual-polar-cone}{GWY-03: definicji stożków dualnego i polarnego}:
+\[
+ K^*=\{s\in E:
+                 \langle s,x\rangle_E\geq0\ (x\in K)\}.
+\]
+Indeks przy iloczynie
+skalarnym będziemy
+pomijać, gdy jego
+przestrzeń wynika
+z typów wektorów.
+Znak w definicji
+jest nieujemny;
+stożek dualny
+nie jest stożkiem
+polarnym z konwencją
+niedodatnią.
+
+\begin{definicja}[Para programów stożkowych]
+\label{prmo:def:conic-primal-dual}
+Niech
+\(A:E\to F\)
+będzie liniowym
+odwzorowaniem,
+\(b\in F\),
+\(c\in E\).
+Prymalną postacią
+standardową nazywamy
+\[
+ (P)\qquad
+ \inf\{\langle c,x\rangle:Ax=b,\ x\in K\}.
+\]
+Niech \(A^*:F\to E\)
+oznacza odwzorowanie
+sprzężone.
+Dualną postacią
+standardową nazywamy
+\[
+ (D)\qquad
+ \sup\{\langle b,y\rangle:
+         A^*y+s=c,\ s\in K^*,\ y\in F\}.
+\]
+Punkty spełniające
+odpowiednie warunki
+nazywamy
+dopuszczalnymi
+prymalnie i dualnie.
+\end{definicja}
+
+Jeżeli
+\(E=\mathbb R^n\)
+i \(K=\mathbb R_+^n\),
+stożek dualny
+jest również
+ortantem nieujemnym,
+a otrzymana
+para dokładnie
+odpowiada postaci
+standardowej LP
+z PRMO-05.
+Inne ważne
+stożki to
+stożek drugiego
+rzędu i stożek
+macierzy dodatnio
+półokreślonych,
+które szczegółowo
+omówimy w PRMO-13
+i PRMO-14.
+
+\begin{stwierdzenie}[Wyprowadzenie programu dualnego]
+\label{prmo:prop:conic-lagrangian-dual}
+Dla \(y\in F\)
+funkcja dualna
+lagranżjanu
+\[
+ L(x,y)=\langle c,x\rangle+
+                     \langle y,b-Ax\rangle
+                           \qquad(x\in K)
+\]
+ma postać
+\[
+ g(y)=
+ \begin{cases}
+ \langle b,y\rangle,&c-A^*y\in K^*,\\
+ -\infty,&c-A^*y\notin K^*.
+ \end{cases}
+\]
+\end{stwierdzenie}
+\begin{proof}
+Dla \(x\in K\)
+mamy
+\[
+ L(x,y)=\langle b,y\rangle+
+                           \langle c-A^*y,x\rangle.
+\]
+Jeżeli \(c-A^*y\in K^*\),
+drugi składnik
+jest nieujemny,
+a \(x=0\in K\)
+daje jego wartość zero.
+Jeżeli warunek
+przynależności
+nie zachodzi,
+istnieje \(z\in K\)
+z
+\(\langle c-A^*y,z\rangle<0\).
+Dla \(t\geq0\)
+mamy \(tz\in K\)
+i
+\(L(tz,y)\to-\infty\)
+przy \(t\to+\infty\).
+\end{proof}
+
+\section{Słaba dualność i komplementarność stożkowa}
+
+\begin{twierdzenie}[Luka stożkowa]
+\label{prmo:thm:conic-weak-duality}
+Jeżeli \(x\)
+jest dopuszczalny
+prymalnie,
+a \((y,s)\)
+dualnie,
+to
+\[
+ 0\leq\langle c,x\rangle-\langle b,y\rangle
+                           =\langle s,x\rangle.
+\]
+Jeżeli luka
+jest równa zero,
+to oba rozwiązania
+są optymalne.
+Jeżeli
+\(\langle s,x\rangle\leq\varepsilon\)
+dla \(\varepsilon\geq0\),
+to oba rozwiązania
+są \(\varepsilon\)-optymalne
+w sensie wartości celu.
+\end{twierdzenie}
+\begin{proof}
+Z
+\(c=A^*y+s\)
+i \(Ax=b\)
+otrzymujemy
+\[
+ \langle c,x\rangle
+  =\langle y,Ax\rangle+\langle s,x\rangle
+  =\langle y,b\rangle+\langle s,x\rangle.
+\]
+Ponieważ \(x\in K\),
+\(s\in K^*\),
+ostatni składnik
+jest nieujemny.
+Dla wszystkich
+dopuszczalnych par
+otrzymujemy słabą
+dualność, skąd
+wynikają oszacowania
+błędu wartości
+i optymalność
+w przypadku
+luki zerowej.
+\end{proof}
+
+Warunek
+\(\langle s,x\rangle=0\)
+nazywamy
+komplementarnością
+stożkową.
+Dla \(K=\mathbb R_+^n\)
+jest równoważny
+\(x_i s_i=0\)
+dla wszystkich
+\(i\).
+W ogólnym stożku
+nie ma potrzeby
+wybierania układu
+współrzędnych
+z nieujemnymi
+współrzędnymi.
+Warunek
+komplementarności
+mówi, że
+\(x\) należy do
+ściany
+\[
+ K\cap\{z:\langle s,z\rangle=0\}
+\]
+eksponowanej
+przez funkcjonał
+\(s\in K^*\)
+(w przypadku
+funkcjonału znikającego
+na \(K\)
+otrzymujemy
+cały stożek).
+
+\section{Warunki regularności i silna dualność}
+
+Przypomnijmy
+warunek Slatera
+z AWY. Korzystamy z niego
+w formie,
+która uwzględnia
+liczbę niezależnych
+równań względem
+liniowej otoczki
+stożka.
+Niech
+\(V=\operatorname{span}K\).
+Ponieważ \(0\in K\),
+otoczka afiniczna
+\(K\) to \(V\).
+
+\begin{twierdzenie}[Prymalny warunek Slatera w programie stożkowym]
+\label{prmo:thm:conic-primal-slater}
+Załóżmy, że
+wartość prymalna
+jest skończona,
+\(A|_V:V\to F\)
+jest suriektywne
+i istnieje
+\(x_0\in\operatorname{ri}K\)
+z \(Ax_0=b\).
+Wówczas supremum
+dualne jest
+osiągane
+i równe wartości
+prymalnej.
+\end{twierdzenie}
+\begin{proof}
+Założenia
+są dokładnie
+szczególnym przypadkiem
+\atlasref{AWY-18::awy:thm:slater-condition}{AWY-18: twierdzenia o warunku Slatera}
+dla dziedziny
+\(D=K\),
+liniowej funkcji celu
+i braku jawnych
+ograniczeń
+nierównościowych.
+Rzeczywiście,
+\(\operatorname{span}(K-x_0)=V\):
+inkluzja w \(V\)
+jest bezpośrednia,
+a każda różnica
+\(x-0\), \(x\in K\),
+jest różnicą
+\((x-x_0)-(0-x_0)\).
+Zatem warunek
+suriektywności
+jest zgodny
+z hipotezą
+przywołanego
+twierdzenia.
+Stosujemy je
+w przestrzeniach
+skończenie wymiarowych
+\(E,F\),
+utożsamiając
+mnożniki z wektorami
+przez iloczyn
+skalarny.
+Zmiana znaku
+mnożnika równościowego
+względem AWY-18
+odpowiada użyciu
+\(b-Ax\)
+zamiast \(Ax-b\).
+Stwierdzenie~\ref{prmo:prop:conic-lagrangian-dual}
+identyfikuje
+funkcję dualną
+z problemem
+\((D)\).
+Otrzymujemy
+żądaną równość
+i osiąganie
+supremum.
+\end{proof}
+
+Nie wymagamy tutaj
+istnienia minimizatora
+prymalnego,
+tylko skończonej
+wartości.
+Jeżeli minimum
+prymalne jest
+osiągane,
+to warunek Slatera
+daje optymalny
+mnożnik dualny
+i komplementarność.
+Dla stożka
+pełnowymiarowego
+\(\operatorname{ri}K=\operatorname{int}K\)
+i \(V=E\),
+więc założenia
+upraszczają się
+do suriektywności \(A\)
+oraz
+\(x_0\in\operatorname{int}K\).
+Redundantne
+równania można
+niekiedy usunąć,
+zachowując zbiór
+dopuszczalny.
+
+Istnieje również
+wersja symetryczna,
+w której to
+problem dualny
+jest ściśle
+dopuszczalny.
+
+\begin{twierdzenie}[Dualny warunek Slatera]
+\label{prmo:thm:conic-dual-slater}
+Załóżmy, że
+problem prymalny
+jest dopuszczalny
+i istnieje
+\(y_0\in F\)
+z
+\(c-A^*y_0\in\operatorname{int}K^*\).
+Wtedy minimum
+prymalne jest
+osiągane,
+a wartości
+prymalna i dualna
+są skończone
+i równe.
+\end{twierdzenie}
+\begin{proof}
+Z dopuszczalnej pary
+i słabej dualności
+wynika skończoność
+wartości obu
+problemów.
+Zmieńmy znak celu
+dualnego, zapisując
+go jako minimalizację
+\[
+ \inf\{-\langle b,y\rangle:
+             A^*y+s=c,\ (y,s)\in F\times K^*\}.
+\]
+Stożek
+\(F\times K^*\)
+jest domknięty
+i wypukły.
+Ma niepuste
+wnętrze w
+\(F\times E\)
+ze względu na
+założenie
+\(\operatorname{int}K^*\ne\varnothing\).
+Odwzorowanie
+równościowe
+\(T:F\times E\to E\),
+\(T(y,s)=A^*y+s\),
+jest suriektywne,
+ponieważ dla
+dowolnego \(z\in E\)
+mamy \(T(0,z)=z\).
+Punkt
+\((y_0,c-A^*y_0)\)
+jest ściśle
+dopuszczalny.
+Stosujemy
+Twierdzenie~\ref{prmo:thm:conic-primal-slater}
+do tej pary
+programów.
+
+Odwzorowanie sprzężone
+to
+\(T^*z=(Az,z)\).
+Ze znaku
+iloczynu skalarnego
+wynika
+\[
+ (F\times K^*)^*=\{0\}\times(K^*)^*=
+                                      \{0\}\times K.
+\]
+Drugą równość
+uzasadnia twierdzenie
+o stożku bidualnym
+dla domkniętego
+stożka wypukłego,
+zgodnie z
+\atlasref{GWY-03::gwy:thm:dual-cone-properties}{GWY-03: własnościami dualności stożkowej}
+oraz
+\atlasref{GWY-05::gwy:thm:bipolar}{GWY-05: twierdzeniem bipolarnym}
+(po uwzględnieniu
+znaku stożka dualnego).
+Dualne ograniczenie
+ma postać
+\[
+ (-b,0)-T^*z=(-b-Az,-z)\in\{0\}\times K.
+\]
+Po podstawieniu
+\(x=-z\)
+otrzymujemy
+\(Ax=b\), \(x\in K\).
+Cel maksymalizowany
+to
+\(\langle c,z\rangle=-\langle c,x\rangle\).
+Tak otrzymany
+problem dualny
+jest ujemną
+wersją problemu
+prymalnego
+i ma osiągane
+supremum równe
+ujemnej wartości
+pierwotnego
+programu dualnego.
+Oznacza to
+osiąganie
+minimum i brak
+luki.
+\end{proof}
+
+\section{Certyfikaty niedopuszczalności i nieograniczoności}
+
+Dopuszczalność
+prymalna to
+przynależność
+\(b\in A(K)\).
+W przypadku LP
+stożek \(A(K)\)
+jest skończenie
+generowany,
+a więc domknięty.
+Dla ogólnego
+domkniętego
+stożka zachowanie
+domkniętości
+przez obraz
+liniowy może
+zawodzić.
+To ma zasadnicze
+znaczenie
+w certyfikacji.
+
+\begin{twierdzenie}[Stożkowy certyfikat Farkasa]
+\label{prmo:thm:conic-farkas-closure}
+Przy powyższych
+założeniach
+istnienie wektora
+\(w\in F\)
+spełniającego
+\[
+ A^*w\in K^*,
+ \qquad \langle b,w\rangle<0
+\]
+jest równoważne
+warunkowi
+\[
+ b\notin\overline{A(K)}.
+\]
+W szczególności
+certyfikat dowodzi
+niedopuszczalności
+prymalnej.
+Jeżeli \(A(K)\)
+jest domknięty,
+to każda
+niedopuszczalność
+prymalna ma
+taki certyfikat.
+\end{twierdzenie}
+\begin{proof}
+Dla \(x\in K\)
+z warunku
+\(A^*w\in K^*\)
+wynika
+\[
+ \langle w,Ax\rangle
+       =\langle A^*w,x\rangle\geq0.
+\]
+Z ciągłości
+iloczynu skalarnego
+nierówność zachodzi
+także dla wszystkich
+wektorów z
+\(\overline{A(K)}\).
+Jeżeli
+\(\langle w,b\rangle<0\),
+to
+\(b\notin\overline{A(K)}\).
+
+Odwrotnie,
+niech
+\(C=\overline{A(K)}\)
+i \(b\notin C\).
+Zbiór \(C\)
+jest niepustym
+domkniętym
+stożkiem wypukłym
+w \(F\).
+Na mocy
+\atlasref{FA-13::thm:projection-convex13}{FA-13: twierdzenia o rzucie metrycznym}
+istnieje rzut
+metryczny \(p\)
+wektora \(b\)
+na \(C\).
+Jak w dowodzie
+lematu Farkasa,
+z prób
+\(0,2p\in C\)
+mamy
+\(\langle b-p,p\rangle=0\),
+a więc
+dla \(w=p-b\)
+zachodzi
+\[
+ \langle w,z\rangle\geq0\quad(z\in C),
+ \qquad
+ \langle w,b\rangle=-\|p-b\|^2<0.
+\]
+W szczególności
+dla \(x\in K\)
+wektor \(Ax\)
+należy do \(C\),
+skąd
+\(\langle A^*w,x\rangle\geq0\),
+czyli \(A^*w\in K^*\).
+\end{proof}
+
+Jeżeli
+\(b\notin A(K)\),
+ale
+\(b\in\overline{A(K)}\),
+mówimy o
+słabej niedopuszczalności
+w sensie
+przynależności
+do domknięcia
+obrazu stożka.
+Nie istnieje wtedy
+powyższy ścisły
+certyfikat Farkasa.
+W szczególności
+coraz mniejsze
+residua warunku
+\(Ax=b\)
+nie muszą
+prowadzić do
+punktu dopuszczalnego.
+
+Certyfikat
+nieograniczoności
+od dołu
+otrzymujemy, gdy
+znamy dopuszczalny
+punkt \(x_0\in K\)
+oraz
+\[
+ d\in K,\qquad Ad=0,
+ \qquad \langle c,d\rangle<0.
+\]
+Wtedy dla \(t\geq0\)
+mamy
+\(x_0+td\in K\),
+\(A(x_0+td)=b\)
+i koszt dąży
+do \(-\infty\).
+W przeciwieństwie
+do wielościanów
+nie można bez
+dodatkowych założeń
+twierdzić, że
+każda nieograniczoność
+celu w programie
+stożkowym daje
+taki kierunek.
+
+\begin{przyklad}[Nieograniczoność bez malejącego promienia]
+\label{prmo:ex:conic-unbounded-no-ray}
+Niech
+\(E=\mathbb S^2\)
+będzie przestrzenią
+rzeczywistych
+symetrycznych
+macierzy \(2\times2\),
+z iloczynem
+skalarnym
+\(\langle U,V\rangle=\operatorname{tr}(UV)\),
+i niech
+\(K=\mathbb S_+^2\)
+oznacza stożek
+dodatnio półokreślony.
+Rozważmy problem
+\[
+ \inf\left\{-M_{12}:
+              M\succeq0,\ M_{11}=1\right\}.
+\]
+Macierze
+\[
+ M_t=\begin{pmatrix}1&t\\t&t^2\end{pmatrix}
+                          \qquad(t\geq0)
+\]
+są dodatnio
+półokreślone
+(iloczyn zewnętrzny
+\((1,t)^{\mathsf T}\)).
+Wartość celu
+wynosi \(-t\),
+więc infimum
+jest równe
+\(-\infty\).
+Jednak kierunek
+\(D\succeq0\)
+z \(D_{11}=0\)
+musi spełniać
+\(D_{12}=0\),
+ponieważ dodatnia
+półokreśloność
+wymusza
+\(D_{12}^2\leq D_{11}D_{22}=0\).
+Koszt takiego
+kierunku
+jest zatem zero,
+nie ujemny.
+\end{przyklad}
+
+\section{Przykłady nieścisłej dopuszczalności i redukcji ściany}
+
+Dla macierzy
+symetrycznych
+przyjmujemy
+notację
+\(M\succeq0\)
+dla dodatniej
+półokreśloności.
+Związki porządku
+macierzowego
+i dodatniej
+określoności
+omówiono w
+\atlasref{LA-16::def:lin-positive-block-order}{LA-16: definicji porządku macierzy}.
+
+\begin{przyklad}[Słaba niedopuszczalność]
+\label{prmo:ex:conic-weak-infeasibility}
+Dla stożka
+\(K=\mathbb S_+^2\)
+rozważmy równania
+\[
+ M_{12}=1,\qquad M_{22}=0,\qquad M\succeq0.
+\]
+Są sprzeczne,
+ponieważ
+\(M_{12}^2\leq M_{11}M_{22}\)
+dla każdej
+macierzy
+dodatnio półokreślonej.
+Niech
+\[
+ A(M)=(M_{12},M_{22}),
+ \quad b=(1,0),
+ \qquad M_k=\begin{pmatrix}k&1\\1&1/k\end{pmatrix}
+                              \quad(k\in\mathbb N,\ k\geq1).
+\]
+Macierze \(M_k\)
+są dodatnio
+półokreślone
+(ich wyznacznik
+wynosi zero
+i oba elementy
+diagonalne są
+dodatnie).
+Jednak
+\[
+ A(M_k)=(1,1/k)\to(1,0)=b.
+\]
+Otrzymujemy
+\(b\in\overline{A(K)}\setminus A(K)\);
+układ jest
+słabo niedopuszczalny
+i nie posiada
+ścisłego certyfikatu
+z Twierdzenia~\ref{prmo:thm:conic-farkas-closure}.
+Residuum
+\(\|A(M_k)-b\|_2=1/k\)
+maleje do zera,
+lecz macierze
+\(M_k\) są
+nieograniczone.
+\end{przyklad}
+
+\begin{center}
+\begin{minipage}{0.94\linewidth}
+\centering
+\begin{tikzpicture}[x=1.5cm,y=1.5cm,>=stealth]
+\fill[blue!12] (-1.9,.015) rectangle (2.1,1.5);
+\draw[gray!85!black,->] (-2.05,0)--(2.35,0) node[right] {\(u=M_{12}\)};
+\draw[gray!85!black,->] (0,-.15)--(0,1.75) node[above] {\(v=M_{22}\)};
+\draw[blue!70!black,dashed,thick] (-1.9,0)--(2.1,0);
+\fill[blue!70!black] (0,0) circle (1.7pt);
+\node[blue!70!black] at (-1.1,1.1) {\(A(K)\)};
+\foreach \v in {1,.5,.33333,.16667}
+ {\fill[teal!70!black] (1,\v) circle (1.3pt);}
+\draw[teal!70!black,->] (1.13,.97)--(1.13,.12);
+\draw[orange!80!black,very thick,fill=white] (1,0) circle (1.8pt)
+                           node[below] {\(b\)};
+\end{tikzpicture}
+
+\small Obraz \(A(K)=\{(u,v):v>0\}\cup\{(0,0)\}\).
+Punkt \((1,0)\) należy do jego domknięcia,
+ale nie do obrazu.
+\end{minipage}
+\end{center}
+
+\begin{przyklad}[Dodatnia luka i redukcja ściany]
+\label{prmo:ex:conic-positive-gap}
+W
+\atlasref{AWY-17::awy:ex:fenchel-duality-positive-gap}{AWY-17: przykładzie dodatniej luki dualnej}
+rozważono zadanie
+\[
+ \min\left\{r:\begin{pmatrix}s&1-r\\1-r&t\end{pmatrix}
+                   \succeq0,\ t=0,\ r\geq0\right\}.
+\]
+Przedstawmy je
+w stożkowej
+postaci standardowej.
+Zmienna prymalna
+jest teraz parą
+\((M,r)\in\mathbb S^2\times\mathbb R\),
+stożek to
+\(\mathbb S_+^2\times\mathbb R_+\),
+a odwzorowanie
+równościowe
+\[
+ A(M,r)=(M_{12}+r,M_{22}),\quad b=(1,0).
+\]
+Wektor kosztu
+to \(c=(0_{2\times2},1)\).
+Z równania
+\(M_{22}=0\)
+i dodatniej
+półokreśloności
+wynika \(M_{12}=0\),
+więc \(r=1\).
+Problem prymalny
+ma wartość
+równą jeden.
+
+Dla \((y,z)\in\mathbb R^2\)
+obliczamy sprzężenie
+względem iloczynu
+śladowego:
+\[
+ A^*(y,z)=
+ \left(\begin{pmatrix}0&y/2\\y/2&z\end{pmatrix},y\right).
+\]
+Istotnie, iloczyn
+śladowy z \(M\)
+daje
+\(yM_{12}+zM_{22}\),
+a składowa skalarna
+\(yr\).
+Stożek macierzy
+dodatnio półokreślonych
+jest samodualny:
+dla \(U,V\succeq0\)
+mamy
+\(\operatorname{tr}(UV)
+=\operatorname{tr}(U^{1/2}VU^{1/2})\geq0\);
+jeżeli symetryczna
+\(U\) nie jest
+dodatnio półokreślona,
+istnieje \(v\)
+z \(v^{\mathsf T}Uv<0\),
+a wybór
+\(V=vv^{\mathsf T}\succeq0\)
+daje
+\(\operatorname{tr}(UV)<0\).
+Zatem dualny problem
+stożkowy to
+\[
+ \max\left\{y:
+      \begin{pmatrix}0&-y/2\\-y/2&-z\end{pmatrix}\succeq0,
+      \quad 1-y\geq0\right\}.
+\]
+Warunek macierzowy
+wymusza \(y=0\)
+i \(z\leq0\),
+więc wartość
+dualna wynosi zero.
+Dostajemy ten sam
+dodatni odstęp
+wartości co w
+przywołanym
+przykładzie AWY.
+
+Zauważmy jednak,
+że równanie
+\(M_{22}=0\)
+już na wstępie
+wymusza
+przynależność \(M\)
+do właściwej
+eksponowanej ściany
+\[
+ F_0=\{\operatorname{diag}(s,0):s\geq0\}
+                              \subseteq\mathbb S_+^2.
+\]
+Możemy ograniczyć
+stożek prymalny
+do
+\(F_0\times\mathbb R_+\),
+zastąpić \(M\)
+przez \(\operatorname{diag}(s,0)\)
+i usunąć równanie
+\(M_{22}=0\),
+które w tej
+przestrzeni jest
+spełnione identycznie.
+Otrzymujemy
+równoważny problem
+\[
+ \min\{r:r=1,\ s,r\geq0\}.
+\]
+Tym razem dual
+jest
+\(\max\{y:y\leq1\}\)
+i osiąga wartość
+jeden.
+Zmiana stożka
+i przestrzeni
+równań zachowała
+dokładnie problem
+prymalny,
+ale zmieniła
+problem dualny.
+W tym przykładzie
+redukcja ściany
+usuwa dodatnią
+lukę dualną.
+Nie wynika
+z tego, że w
+dowolnym programie
+stożkowym wystarcza
+jedna redukcja
+lub że zawsze
+łatwo ją znaleźć.
+\end{przyklad}
+
+Praktyczne znaczenie
+warunków Slatera
+i certyfikatów
+jest szczególnie
+widoczne w
+programowaniu
+półokreślonym.
+Można spotkać
+problemy z
+warunkami
+macierzowymi
+pochodzącymi z
+teorii sterowania;
+przykłady liniowych
+nierówności
+macierzowych
+zostały rozwinięte
+w
+\atlasref{TS-25::def:ts25-lmi}{TS-25: definicji LMI}.
+W kolejnych
+rozdziałach
+przejdziemy do
+konkretnych klas
+programów
+kwadratowych,
+SOCP i SDP oraz
+algorytmów
+ich rozwiązywania.
