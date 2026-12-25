@@ -32,3 +32,9 @@
 
 ## Kontrola końcowa
 Pełny lokalny PDF 725 stron, 4827962 B. Wizualnie sprawdzono fizyczne strony 601–622 (cały rozdział 602–620 oraz sąsiedztwo). Pierwsza wersja schematu wydmuchania miała nakładające się etykiety, więc zwiększono odstępy wierzchołków, przesunięto podpis nad strzałkę i krotności pod wierzchołki. Ponowny render strony 619 potwierdził brak kolizji. Końcowe przebiegi gw23d/gw23e bez ostrzeżeń i błędów; po korekcie wizualnej ponowiono context, Reader i strict, wszystkie PASS.
+
+## Odbiór formalny
+- Dokładny commit źródłowy 8eae8883e901151c2f54a731836adf2b83c18bec, blob 7a21cc98410d6061680e6df6ea0e0b1daa5e2e27.
+- GW23 51697156304 job159809537861 PASS (2157 grup, strict); canonical51697156316 job159809537920, notation51697156267, Polish51697156250, scope51697156266, routery51697156641/51697156433 PASS. Pełny router PDF pominięty zgodnie z zakresem; pełny lokalny skład i Reader wykonane.
+- Pełny lokalny PDF 725 stron 4827962 B, gw23d/gw23e bez ostrzeżeń; wizualnie 601–622. Kontrolny PDF v11 dostarczony w Library, wszystkie 725 stron zweryfikowane bezstratnie.
+- Canonical PASS 51697156316; Reader 62 dokumenty, 1338/1338 odsyłaczy, 1570 etykiet, context 0, strict62/62 code0.
