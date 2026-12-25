@@ -172,5 +172,28 @@ class ConvexAnalysisIntegration(unittest.TestCase):
             self.assertEqual(sum(l.name==label for l in owner.labels),1)
         self.assertTrue(all(r.target in labels or r.target in expected for r in doc.references))
 
+    def test_jensen_logconvex_quasiconvex_identity_and_refs(self):
+        paths=sorted((ROOT/"chapters/pl/convex_analysis").glob("*.tex"))[:7]
+        docs=[parse_document(p.read_text(encoding="utf-8"),p.relative_to(ROOT).as_posix()) for p in paths]
+        doc=docs[6]
+        self.assertEqual(doc.id,"AWY-07")
+        self.assertEqual(doc.domain,"analiza wypukła")
+        self.assertFalse(doc.warnings)
+        labels=[label.name for d in docs for label in d.labels]
+        self.assertEqual(len(labels),len(set(labels)))
+        for name in ("awy:thm:bochner-jensen","awy:thm:strict-jensen-equality","awy:cor:strong-jensen","awy:thm:logconvex-integral","awy:thm:quasiconvex-first-order"):
+            self.assertIn(name,labels)
+        root=ROOT/"chapters/pl";rtpc=next((root/"extended_differentiation_integration").glob("22-*.tex"));me=next((root/"measure_theory").glob("14-*.tex"));fa=next((root/"functional_analysis").glob("07-*.tex"))
+        expected={f"RTPC-22::{label}":rtpc for label in ("thm:bochner-criterion15b","thm:bochner-fubini15b")}
+        expected.update({f"ME-14::{label}":me for label in ("thm:jensen-14","thm:holder-14")})
+        expected["FA-07::thm:strong-separation"]=fa
+        self.assertEqual({r.target for r in doc.references if r.command=="atlasref"},set(expected))
+        for target,path in expected.items():
+            owner=parse_document(path.read_text(encoding="utf-8"),path.relative_to(ROOT).as_posix())
+            module,label=target.split("::")
+            self.assertEqual(owner.id,module)
+            self.assertEqual(sum(l.name==label for l in owner.labels),1)
+        self.assertTrue(all(r.target in labels or r.target in expected for r in doc.references))
+
 if __name__=="__main__":
     unittest.main()
