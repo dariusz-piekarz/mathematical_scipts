@@ -186,5 +186,19 @@ class ConvexGeometryIntegration(unittest.TestCase):
         self.assertIn("gwy:thm:approx-caratheodory",labels)
         self.assertTrue(all(r.target in labels for r in doc.references))
 
+    def test_helly_reader_identity_and_refs(self):
+        paths=sorted((ROOT/"chapters/pl/convex_geometry").glob("0[12345678]-*.tex"))
+        docs=[parse_document(p.read_text(encoding="utf-8"),p.relative_to(ROOT).as_posix()) for p in paths]
+        self.assertEqual(len(docs),8)
+        doc=docs[7]
+        self.assertEqual(doc.id,"GWY-08")
+        self.assertEqual(doc.domain,"geometria wypukła")
+        self.assertFalse(doc.warnings)
+        labels=[label.name for d in docs for label in d.labels]
+        self.assertEqual(len(labels),len(set(labels)))
+        for name in ("gwy:thm:helly","gwy:thm:helly-infinite","gwy:thm:jung","gwy:thm:centerpoint"):
+            self.assertIn(name,labels)
+        self.assertTrue(all(r.target in labels for r in doc.references))
+
 if __name__=="__main__":
     unittest.main()
