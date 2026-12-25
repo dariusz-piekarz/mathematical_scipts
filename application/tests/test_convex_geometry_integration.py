@@ -548,5 +548,28 @@ class ConvexGeometryIntegration(unittest.TestCase):
             self.assertEqual(sum(l.name==label for l in owner.labels),1)
         self.assertTrue(all(r.target in labels or r.target in expected for r in doc.references))
 
+    def test_contact_ellipsoid_reader_identity_and_refs(self):
+        paths=sorted((ROOT/"chapters/pl/convex_geometry").glob("*.tex"))[:24]
+        docs=[parse_document(p.read_text(encoding="utf-8"),p.relative_to(ROOT).as_posix()) for p in paths]
+        doc=docs[23]
+        self.assertEqual(doc.id,"GWY-24")
+        self.assertEqual(doc.domain,"geometria wypukła")
+        self.assertFalse(doc.warnings)
+        labels=[label.name for d in docs for label in d.labels]
+        self.assertEqual(len(labels),len(set(labels)))
+        for name in ("gwy:thm:john-ellipsoid-existence","gwy:thm:loewner-ellipsoid-existence","gwy:thm:john-contact-decomposition","gwy:thm:loewner-contact-decomposition","gwy:thm:john-banach-mazur"):
+            self.assertIn(name,labels)
+        me=ROOT/"chapters/pl/measure_theory";am=ROOT/"chapters/pl/mathematical_analysis_i";al=ROOT/"chapters/pl/linear_algebra"
+        expected={"ME-13::thm:linear-change-13":next(me.glob("13-*.tex")),
+                  "AM1-26::ma1:ex:jensen-amgm":next(am.glob("26-*.tex")),
+                  "LA-14::thm:lin14-real-spectral":next(al.glob("14-*.tex"))}
+        self.assertEqual({r.target for r in doc.references if r.command=="atlasref"},set(expected))
+        for target,path in expected.items():
+            owner=parse_document(path.read_text(encoding="utf-8"),path.relative_to(ROOT).as_posix())
+            module,label=target.split("::")
+            self.assertEqual(owner.id,module)
+            self.assertEqual(sum(l.name==label for l in owner.labels),1)
+        self.assertTrue(all(r.target in labels or r.target in expected for r in doc.references))
+
 if __name__=="__main__":
     unittest.main()
