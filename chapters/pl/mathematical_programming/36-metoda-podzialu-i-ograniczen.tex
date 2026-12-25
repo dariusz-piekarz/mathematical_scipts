@@ -1,0 +1,321 @@
+% PRMO-36
+\chapter{Metoda podziału i ograniczeń}
+\label{prmo:ch:integer-branch-bound}
+\providecommand{\atlasref}[2]{#2}
+
+Metoda podziału i ograniczeń (branch-and-bound) rozwiązuje
+problem całkowitoliczbowy przez przeszukiwanie drzewa
+relaksacji. Zamiast wyliczać wszystkie rozwiązania
+całkowite, wykorzystuje ograniczenia wartości optymalnej
+do zamykania całych poddrzew. Dalej rozpatrujemy
+minimalizację, chyba że jawnie zaznaczymy inaczej.
+
+\section{Węzły, podział i ograniczenia}
+
+Niech \(P\subset\mathbb R^n\) będzie niepustym ograniczonym
+wielościanem domkniętym, \(J\subseteq\{1,\ldots,n\}\),
+\(c\in\mathbb R^n\). Zadaniem jest
+\[
+ \min\{c^Tx:x\in P,\ x_j\in\mathbb Z\ (j\in J)\}.
+\]
+W węźle \(N\) utrzymujemy wielościan \(P_N\subseteq P\)
+wyznaczony przez dodatkowe ograniczenia liniowe.
+Zbiór całkowitoliczbowo dopuszczalny węzła to
+\[
+ X_N=P_N\cap\{x:x_j\in\mathbb Z\ (j\in J)\}.
+\]
+Przed rozpoczęciem możemy zaostrzyć granice zmiennych
+całkowitych do najbliższych całkowitych końców
+przedziałów zawierających \(P\). Jest to krok przygotowawczy
+opisywanego niżej algorytmu; nie zmienia zbioru punktów
+całkowitoliczbowo dopuszczalnych. Przez \(P\) nadal oznaczamy
+wielościan po ewentualnym zaostrzeniu.
+Korzeniem drzewa jest \(P_{N_0}=P\).
+Jeżeli \(P_N\ne\varnothing\), relaksacja liniowa węzła
+ma rozwiązanie optymalne \(x^N\), ponieważ \(P_N\) jest
+domknięty i ograniczony, a funkcja celu ciągła.
+Wartość \(L_N=c^Tx^N\) jest ograniczeniem dolnym
+\(\inf_{x\in X_N}c^Tx\).
+
+\begin{stwierdzenie}[Rozgałęzienie współrzędnej ułamkowej]
+\label{prmo:prop:integer-branch}
+Jeżeli \(j\in J\) oraz \(x_j^N\notin\mathbb Z\),
+to zbiory
+\[
+ P_- =P_N\cap\{x:x_j\leq\lfloor x_j^N\rfloor\},
+ \qquad
+ P_+ =P_N\cap\{x:x_j\geq\lceil x_j^N\rceil\}
+\]
+wyznaczają dzieci węzła, których zbiory
+całkowitoliczbowo dopuszczalne są rozłączne i których
+suma jest równa \(X_N\). Punkt \(x^N\) nie należy
+do żadnego z dzieci.
+\end{stwierdzenie}
+\begin{proof}
+Dla każdej liczby całkowitej \(k\) zachodzi dokładnie
+jedna z nierówności
+\(k\leq\lfloor x_j^N\rfloor\) lub
+\(k\geq\lceil x_j^N\rceil\), ponieważ
+\(\lceil x_j^N\rceil=\lfloor x_j^N\rfloor+1\).
+Stąd rozłączność i pokrycie wszystkich punktów \(X_N\).
+Sam punkt \(x^N\) ma współrzędną ściśle między
+podłogą a sufitem, więc nie spełnia żadnego warunku.
+\end{proof}
+
+Wartość dolnego ograniczenia nie może się zmniejszyć
+przy przejściu od węzła do jego dziecka, o ile
+relaksacje rozwiązujemy dokładnie: dzieci mają mniejszy
+zbiór dopuszczalny. Punkt \(x^N\) nie jest jednak
+rozwiązaniem całkowitoliczbowym tylko dlatego,
+że spełnia ograniczenia relaksacji.
+
+\section{Reguły zamykania węzłów}
+
+Utrzymujemy najlepszy dotąd znaleziony punkt całkowitoliczbowo
+dopuszczalny \(\widehat x\) (rozwiązanie aktualnie najlepsze).
+Niech \(U=c^T\widehat x\), gdy go mamy, a \(U=+\infty\)
+w przeciwnym razie. Każdy punkt dopuszczalny dostarcza
+skończonego ograniczenia górnego. Możemy zamknąć węzeł
+na podstawie następujących kryteriów.
+\begin{enumerate}
+\item \emph{Niedopuszczalność:} jeżeli \(P_N=\varnothing\),
+to także \(X_N=\varnothing\).
+\item \emph{Ograniczenie:} jeżeli \(U<+\infty\) i \(L_N\geq U\),
+to żaden punkt \(X_N\) nie poprawi wartości \(U\).
+\item \emph{Całkowitość:} jeżeli optymalny punkt \(x^N\)
+relaksacji ma całkowite współrzędne w \(J\),
+to jest optimum zadania w węźle
+(twierdzenie \ref{prmo:thm:integer-hull-objective}).
+Możemy zatem zaktualizować \(U\) i zamknąć węzeł.
+\end{enumerate}
+W pozostałym przypadku wybieramy ułamkową współrzędną
+o indeksie w \(J\) i rozgałęziamy węzeł zgodnie ze
+stwierdzeniem \ref{prmo:prop:integer-branch}.
+
+\begin{lemat}[Niezmiennik certyfikatu]
+\label{prmo:lem:bb-invariant}
+Załóżmy, że wszystkie dotąd przetworzone węzły
+zamykamy albo rozgałęziamy według opisanych reguł.
+Dla każdego punktu \(x\in X_{N_0}\) albo istnieje
+aktywny węzeł \(N\) zawierający \(x\), albo
+mamy \(c^Tx\geq U\) przy skończonym \(U\).
+\end{lemat}
+\begin{proof}
+Początkowo jedyny aktywny węzeł to korzeń, więc każdy
+punkt należy do niego. Przetworzenie aktywnego węzła
+nie wpływa na punkty w innych aktywnych węzłach.
+Jeżeli rozgałęziamy, każdy jego punkt całkowitoliczbowy
+należy do dziecka; jeżeli zamykamy z powodu
+niedopuszczalności, węzeł nie zawiera żadnego takiego
+punktu. Przy zamknięciu przez ograniczenie mamy
+\(c^Tx\geq L_N\geq U\), a przy całkowitości
+\(c^Tx\geq c^Tx^N\geq U\) po ewentualnej aktualizacji.
+Zwiększenie zbioru znanych rozwiązań dopuszczalnych
+może jedynie zmniejszyć \(U\), więc już wykluczone
+punkty nadal nie poprawiają jego wartości.
+Indukcja względem liczby przetworzonych węzłów
+daje tezę.
+\end{proof}
+
+Jeżeli każdemu aktywnemu węzłowi przypisano wiarygodne
+ograniczenie dolne \(\ell_N\) (na przykład odziedziczone
+po rodzicu, zanim rozwiążemy relaksację dziecka),
+to przy skończonym \(U\) globalne ograniczenie dolne
+wynosi
+\[
+ L=\min\bigl(\{U\}\cup\{\ell_N:N\text{ aktywny}\}\bigr).
+\]
+Istotnie węzły aktywne pokrywają wszystkie punkty,
+które mogą mieć wartość niższą od \(U\).
+Jeżeli nie ma jeszcze znanego rozwiązania dopuszczalnego,
+dolnym ograniczeniem jest minimum aktywnych ograniczeń,
+a przy pustej kolejce nie ma żadnego punktu dopuszczalnego.
+Oszacowanie \(U-L\) jest globalnym certyfikatem błędu
+wartości (por. stwierdzenie \ref{prmo:prop:global-gap-certificate}).
+
+\section{Skończoność i poprawność metody}
+
+\begin{twierdzenie}[Odbiór dokładnego rozwiązania w modelu ograniczonym]
+\label{prmo:thm:bb-finite}
+Niech \(P\) będzie ograniczonym domkniętym wielościanem,
+\(J\) skończonym zbiorem indeksów całkowitych.
+Załóżmy, że każdą relaksację liniową rozwiązujemy
+dokładnie (lub dokładnie rozpoznajemy jej niedopuszczalność),
+że na początku dodajemy do korzenia skończone całkowite
+granice zmiennych z \(J\) zachowujące wszystkie punkty
+całkowitoliczbowo dopuszczalne, a każdy węzeł jest
+przetwarzany najwyżej raz według reguł poprzedniej sekcji. Jeżeli zbiór aktywnych węzłów
+jest niepusty, algorytm wybiera z niego jeden węzeł
+i przetwarza go w skończonym czasie.
+Wtedy drzewo jest skończone i po zakończeniu:
+\begin{enumerate}
+\item jeżeli nie znaleziono punktu całkowitoliczbowo
+dopuszczalnego, zadanie jest niedopuszczalne;
+\item w przeciwnym razie najlepszy znaleziony punkt
+jest rozwiązaniem globalnym.
+\end{enumerate}
+\end{twierdzenie}
+\begin{proof}
+Ograniczoność \(P\) zapewnia całkowite granice
+\(a_j\leq x_j\leq b_j\) dla wszystkich
+całkowitoliczbowo dopuszczalnych punktów, \(j\in J\).
+Dodajemy te ograniczenia do korzenia, nie zmieniając
+zadania całkowitoliczbowego. Na przykład jeśli
+\(P\) leży w pudełku o rzeczywistych końcach,
+zaokrąglamy dolne końce w górę, a górne w dół.
+Jeżeli dla któregoś \(j\) powstaje \(a_j>b_j\),
+zadanie jest natychmiast niedopuszczalne.
+W dowolnym węźle utrzymujemy analogiczne całkowite
+granice wynikające z rozgałęzień.
+Niech
+\[
+ R_N=\sum_{j\in J}(b_{N,j}-a_{N,j})
+\]
+dla niepustych przedziałów całkowitych. Możemy je
+utrzymywać nawet jeśli inne nierówności czynią węzeł
+niedopuszczalnym.
+Przy rozgałęzieniu na współrzędnej \(j\) z ułamkową
+wartością relaksacji, obie nowe całkowite granice są uporządkowane względem
+pierwotnego przedziału następująco:
+\[
+ a_{N,j}\leq\lfloor x_j^N\rfloor
+          <\lceil x_j^N\rceil\leq b_{N,j}.
+\]
+Każde dziecko ma więc w tej współrzędnej przedział
+całkowity krótszy co najmniej o jeden. Wszystkie inne
+przedziały pozostają bez zmian, zatem \(R_N\) maleje
+co najmniej o jeden wzdłuż każdej krawędzi drzewa
+rozgałęzień. \(R_N\) jest nieujemną liczbą całkowitą,
+więc głębokość nie przekracza \(R_{N_0}\).
+Drzewo binarne o ograniczonej głębokości ma skończenie
+wiele wierzchołków. Ponieważ każdy krok przetwarza
+jeden dotąd nieprzetworzony węzeł, algorytm kończy się
+z pustą kolejką.
+
+Przy pustej kolejce lemat \ref{prmo:lem:bb-invariant}
+mówi, że albo nie ma punktu dopuszczalnego, gdy
+\(U=+\infty\), albo każdy punkt dopuszczalny ma
+wartość co najmniej \(U\). W drugim przypadku aktualny
+punkt \(\widehat x\) ma wartość \(U\) i jest dopuszczalny,
+więc jest globalnie optymalny.
+\end{proof}
+
+Jeśli pewne zmienne są ciągłe, ich dopuszczalne zakresy
+nie muszą być dyskretyzowane. Skończoność powyższego
+dowodu wynika z ograniczonych zakresów zmiennych
+całkowitych, a nie z wyliczenia wszystkich punktów
+wielowymiarowego wielościanu.
+W przypadku nieograniczonych zakresów lub relaksacji
+nieograniczonych potrzebne są inne hipotezy.
+Nie wynika też stąd złożoność wielomianowa.
+
+\section{Propagacja ograniczeń i strategia wyboru}
+
+Przed rozwiązaniem LP możemy wyprowadzać dodatkowe
+granice na zmienne z warunków liniowych. Niech
+\(a^Tx\leq b\) oraz \(\ell_i\leq x_i\leq u_i\)
+dla wszystkich \(i\). Dla ustalonego indeksu \(j\)
+definiujemy
+\[
+ m_{-j}=\sum_{i\ne j}\min(a_i\ell_i,a_i u_i).
+\]
+Każdy punkt dopuszczalny spełnia
+\(a_jx_j\leq b-m_{-j}\), ponieważ
+\(\sum_{i\ne j}a_ix_i\geq m_{-j}\).
+Jeżeli \(a_j>0\), otrzymujemy nową granicę górną
+\((b-m_{-j})/a_j\); jeśli \(a_j<0\), nową granicę
+dolną \((b-m_{-j})/a_j\).
+Dla zmiennych całkowitych można zaokrąglać nowe
+granice odpowiednio w dół i w górę.
+Przekroczenie granicy górnej przez dolną oznacza
+niedopuszczalność węzła.
+Przy \(a_j=0\) nie dzielimy przez współczynnik:
+ewentualna sprzeczność wynika z pozostałych zmiennych.
+
+Strategie wyboru węzła obejmują:
+\begin{enumerate}
+\item wybór najlepszego ograniczenia dolnego
+(ang. best bound), by skupić się na poprawie certyfikatu;
+\item przeszukiwanie w głąb, często pozwalające ograniczyć
+liczbę jednocześnie przechowywanych węzłów i szybko
+dotrzeć do pełnych decyzji całkowitych;
+\item połączenia obu strategii, zależne od aktualnych
+ograniczeń, znajdowanych rozwiązań i kosztu relaksacji.
+\end{enumerate}
+Wybór zmiennej do rozgałęzienia może wykorzystywać
+największą odległość od najbliższej liczby całkowitej,
+próbne rozwiązywanie relaksacji dzieci (silne
+rozgałęzianie) lub historyczne oszacowania poprawy
+ograniczenia. Są to heurystyki kolejności przeszukiwania;
+poprawność metody przy warunkach twierdzenia
+\ref{prmo:thm:bb-finite} zależy od pokrycia wszystkich
+potencjalnie lepszych rozwiązań, nie od wyboru
+najlepszej heurystyki.
+
+\section{Przykład drzewa dla zadania plecakowego}
+
+\begin{przyklad}[Dokładna enumeracja z odcinaniem węzłów]
+\label{prmo:ex:bb-knapsack}
+Maksymalizujmy \(5x_1+3x_2\) przy
+\[
+ 3x_1+2x_2\leq4,\qquad x_1,x_2\in\{0,1\}.
+\]
+W konwencji minimalizacji można zastosować koszt
+\(-5x_1-3x_2\), lecz w przykładzie posługujemy się
+ograniczeniami górnymi dla wartości maksymalnej.
+
+W korzeniu rozwiązujemy relaksację na \([0,1]^2\).
+Dla każdego punktu relaksacji
+\[
+ 5x_1+3x_2=\tfrac32(3x_1+2x_2)+\tfrac12x_1
+             \leq6+\tfrac12=\tfrac{13}{2}.
+\]
+Punkt \((1,1/2)\) osiąga to ograniczenie, więc jest
+rozwiązaniem LP. Rozgałęziamy według \(x_2\).
+\begin{itemize}
+\item Węzeł \(x_2=0\): LP ma optimum \((1,0)\)
+o wartości 5, co daje dopuszczalną wartość najlepszą.
+\item Węzeł \(x_2=1\): ograniczenie zasobu redukuje się do
+\(3x_1\leq2\). Optimum LP to \(x_1=2/3\),
+a wartość wynosi \(5\cdot2/3+3=19/3>5\).
+Rozgałęziamy według \(x_1\). Dziecko \(x_1=0\)
+ma wartość 3 i nie poprawia 5. Dziecko \(x_1=1\)
+jest niedopuszczalne, bo \(3+2>4\).
+\end{itemize}
+Wszystkie węzły są zamknięte, więc globalne maksimum
+wynosi 5 i jest osiągane w punkcie \((1,0)\).
+\end{przyklad}
+
+\begin{center}
+\begin{tikzpicture}[x=1.6cm,y=1cm,
+ every node/.style={align=center,font=\small}]
+ \node[draw,rounded corners] (a) at (0,0) {LP: $(1,1/2)$\\ $U=13/2$};
+ \node[draw,rounded corners,blue] (b) at (-1.9,-1.7)
+   {$x_2=0$\\ $(1,0)$, wartość $5$};
+ \node[draw,rounded corners] (c) at (1.45,-1.7)
+   {$x_2=1$\\ $(2/3,1)$, $U=19/3$};
+ \node[draw,rounded corners] (d) at (.25,-3.45)
+   {$x_1=0$\\ wartość $3$};
+ \node[draw,rounded corners,red] (e) at (2.65,-3.45)
+   {$x_1=1$\\ niedopuszczalne};
+ \draw[->] (a)--(b);
+ \draw[->] (a)--(c);
+ \draw[->] (c)--(d);
+ \draw[->] (c)--(e);
+\end{tikzpicture}
+
+Drzewo podziału dla maksymalizacji; wartości \(U\) przy
+węzłach ułamkowych to ich lokalne ograniczenia górne,
+a węzeł oznaczony niebieskim kolorem daje optimum całkowite.
+\end{center}
+
+W zadaniach większych nie wystarcza sam punkt zwrócony
+przez solver: potrzebujemy także ograniczenia wartości
+uwzględniającego wszystkie otwarte i zamknięte węzły.
+W obliczeniach zmiennoprzecinkowych tolerancja
+całkowitości lub dopuszczalności nie jest dokładnym
+dowodem spełnienia warunków. Jeśli wymagamy certyfikatu
+matematycznego, należy zweryfikować zarówno rozwiązanie
+dopuszczalne, jak i wszystkie użyte ograniczenia,
+na przykład za pomocą dokładnej arytmetyki wymiernej
+w problemie o danych wymiernych.
