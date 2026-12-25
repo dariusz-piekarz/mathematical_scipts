@@ -1,0 +1,906 @@
+% GWY-27
+\chapter[Geometria wypukła wysokich wymiarów]{Geometria wypukła wysokich wymiarów}
+\label{gwy:ch:high-dimensional-convex-geometry}
+\providecommand{\atlasref}[2]{#2}
+
+W wysokich wymiarach geometria wypukła wykazuje
+zjawiska, które nie są widoczne na płaszczyźnie
+ani w przestrzeni trójwymiarowej. Znaczna część
+objętości kuli znajduje się w pobliżu brzegu;
+typowe kierunki są niemal prostopadłe, a funkcje
+Lipschitza na sferze często wykazują niewielkie
+odchylenia od wartości typowej. Wykorzystamy
+te zjawiska do badania losowych rzutów i
+przekrojów ciał wypukłych.
+
+\section{Koncentracja objętości i miary sferycznej}
+
+Niech \(B^d\) oznacza domkniętą kulę jednostkową
+w \(\mathbb R^d\) względem normy euklidesowej,
+a \(\omega_d=\lambda_d(B^d)\).
+Znormalizowaną miarę sferyczną \(\sigma_{d-1}\)
+na \(S^{d-1}\) zdefiniowano w GWY-22
+(Definicja~\ref{gwy:def:spherical-probability}).
+
+\begin{twierdzenie}[Koncentracja objętości kuli przy brzegu]
+\label{gwy:thm:ball-shell-concentration}
+Dla \(d\geq1\) i \(0\leq t\leq1\) zachodzi
+\[
+ \frac{\lambda_d(\{x\in B^d:\|x\|_2\geq1-t\})}
+      {\omega_d}
+ =1-(1-t)^d\geq1-\mathrm e^{-dt}.
+\]
+\end{twierdzenie}
+\begin{proof}
+Dla \(0\leq t<1\) część kuli o normie
+mniejszej niż \(1-t\) ma objętość
+\((1-t)^d\omega_d\), gdyż brzeg kuli
+ma miarę zero i objętość skaluje się
+z potęgą \(d\). Przy \(t=1\) ta część
+jest pusta i wzór nadal zachodzi.
+Z nierówności \(1-t\leq\mathrm e^{-t}\)
+otrzymujemy żądane oszacowanie.
+\end{proof}
+
+\begin{przyklad}[Cienka powłoka objętości]
+\label{gwy:ex:ball-thin-shell}
+Dla \(d=100\) co najmniej
+\(1-\mathrm e^{-5}>0{,}993\) objętości
+kuli znajduje się w powłoce o grubości
+\(0{,}05\). Dokładny udział to
+\(1-0{,}95^{100}\), czyli ponad \(99{,}4\%\).
+Natomiast dla \(d=2\) udział powłoki o
+tej samej względnej grubości wynosi \(9{,}75\%\).
+\end{przyklad}
+
+\begin{center}
+\begin{tikzpicture}[x=8cm,y=3.1cm]
+\draw[->] (0,0)--(1.055,0) node[right] {\(r\)};
+\draw[->] (0,0)--(0,1.08) node[above] {\(r^d\)};
+\foreach \x/\lab in {0/0,0.5/{0{,}5},1/1}
+  {\draw (\x,0.018)--(\x,-0.018) node[below] {\(\lab\)};}
+\draw (0.008,1)--(-0.008,1) node[left] {\(1\)};
+\draw[gray,dashed] (0,1)--(1,1)--(1,0);
+\draw[blue,thick,domain=0:1,samples=90] plot(\x,{\x^2});
+\draw[orange!80!black,thick,domain=0:1,samples=120] plot(\x,{\x^10});
+\draw[red!75!black,thick,domain=0:1,samples=160] plot(\x,{\x^100});
+\node[blue] at (0.46,0.28) {\(d=2\)};
+\node[orange!80!black] at (0.72,0.15) {\(d=10\)};
+\node[red!75!black] at (0.89,0.42) {\(d=100\)};
+\end{tikzpicture}
+
+\small Udział objętości kuli o promieniu \(r\) w kuli
+jednostkowej; przy wzroście wymiaru rośnie gwałtownie
+dopiero blisko \(r=1\).
+\end{center}
+
+\begin{lemat}[Kierunek standardowego wektora gaussowskiego]
+\label{gwy:lem:gaussian-uniform-direction}
+Niech \(d\geq2\), a
+\(G=(G_1,\ldots,G_d)\) niech będzie wektorem
+niezależnych zmiennych losowych o standardowym
+rozkładzie normalnym. Wówczas
+\(U=G/\|G\|_2\), zdefiniowany poza zdarzeniem
+\(G=0\) o prawdopodobieństwie zero, ma rozkład
+\(\sigma_{d-1}\).
+\end{lemat}
+\begin{proof}
+Gęstość wspólna \(G\) względem \(\lambda_d\)
+wynosi
+\((2\pi)^{-d/2}\exp(-\|x\|_2^2/2)\).
+Zależy ona jedynie od normy euklidesowej,
+więc rozkład \(G\), a zatem również \(U\),
+jest niezmienniczy względem \(O(d)\).
+Jedyna niezmiennicza miara probabilistyczna
+na sferze to \(\sigma_{d-1}\): jak w GWY-22,
+dla dowolnej ciągłej \(f:S^{d-1}\to\mathbb R\)
+i znormalizowanej miary Haara \(\eta_d\)
+na \(O(d)\) wyrażenie
+\[
+ \int_{O(d)}f(gu)\,\mathrm d\eta_d(g)
+\]
+jest stałe względem \(u\) z przechodniości
+działania i prawostronnej niezmienniczości.
+Całkując ten stały wyraz po dowolnej
+niezmienniczej mierze probabilistycznej
+\(\mu\) na \(S^{d-1}\), przez zamianę
+kolejności całek i niezmienniczość \(\mu\)
+otrzymujemy
+\(\int_{S^{d-1}}f(u)\,\mathrm d\mu(u)\).
+Zatem wszystkie takie miary mają równe
+całki z funkcji ciągłych i są identyczne.
+\end{proof}
+
+\begin{twierdzenie}[Oszacowanie miary czaszy sferycznej]
+\label{gwy:thm:spherical-cap-bound}
+Niech \(U\) ma rozkład \(\sigma_{d-1}\),
+\(d\geq2\), i \(v\in S^{d-1}\).
+Dla \(0\leq t<1\) zachodzi
+\[
+ \mathbb P(\langle U,v\rangle\geq t)
+ \leq (1-t^2)^{(d-1)/2}
+ \leq\exp\left(-\frac{(d-1)t^2}{2}\right).
+\]
+W szczególności
+\[
+ \mathbb P(|\langle U,v\rangle|\geq t)
+ \leq 2\exp\left(-\frac{(d-1)t^2}{2}\right).
+\]
+Te oszacowania wykładnicze zachodzą także
+dla \(t=1\).
+\end{twierdzenie}
+\begin{proof}
+Niech \(G\) będzie jak w
+Lemacie~\ref{gwy:lem:gaussian-uniform-direction}.
+Dzięki niezmienniczości ortogonalnej możemy
+przyjąć \(v=e_1\). Dla \(0\leq t<1\)
+zdarzenie \(\{G_1/\|G\|_2\geq t\}\)
+jest równoważne (poza zbiorem prawdopodobieństwa
+zero) nierówności
+\[
+ G_1\geq \frac{t}{\sqrt{1-t^2}}
+           \sqrt{G_2^2+\cdots+G_d^2}.
+\]
+Dla standardowej zmiennej normalnej \(Z\)
+i \(a\geq0\) mamy
+\(\mathbb P(Z\geq a)\leq\mathrm e^{-a^2/2}\).
+Wynika to z nierówności Markowa dla
+\(\exp(aZ)\), której wartość oczekiwana
+jest równa \(\exp(a^2/2)\) po dopełnieniu
+kwadratu w gęstości normalnej.
+Przez niezależność \(G_1\) od pozostałych
+współrzędnych dostajemy
+\[
+ \mathbb P(\langle U,e_1\rangle\geq t)
+ \leq\mathbb E\exp\left(
+       -\frac{t^2}{2(1-t^2)}\sum_{j=2}^dG_j^2
+                         \right).
+\]
+Dla \(c>-1\) podstawienie
+\(s=\sqrt{1+c}\,x\) w całce z gęstości daje
+\begin{align*}
+ \mathbb E\mathrm e^{-cZ^2/2}
+ &=\frac{1}{\sqrt{2\pi}}
+       \int_{\mathbb R}\mathrm e^{-(1+c)x^2/2}
+                      \,\mathrm d\lambda_1(x)\\
+ &=(1+c)^{-1/2}.
+\end{align*}
+Wobec niezależności współrzędnych i
+\(c=t^2/(1-t^2)\) otrzymujemy
+\((1-t^2)^{(d-1)/2}\). Nierówność
+\(1-t^2\leq\mathrm e^{-t^2}\) daje drugą
+granicę, a symetria rozkładu względem
+\(v^\perp\) daje oszacowanie obustronne.
+Przy \(t=1\) odpowiednie zdarzenie
+jest zawarte w \(\{v,-v\}\), które ma
+zerową miarę sferyczną.
+\end{proof}
+
+\section{Koncentracja funkcji Lipschitza na sferze}
+
+Na sferze przyjmujemy metrykę geodezyjną
+\(\rho(u,v)=\arccos\langle u,v\rangle\),
+wobec czego \(\|u-v\|_2\leq\rho(u,v)\).
+Dla zbioru \(A\subseteq S^{d-1}\) oraz
+\(s>0\) piszemy
+\(A_s=\{u:\rho(u,A)<s\}\), gdzie
+\(\rho(u,A)=\inf_{a\in A}\rho(u,a)\).
+Użyjemy głębokiego wyniku o symetryzacji
+sferycznej w następującej postaci.
+
+\begin{twierdzenie}[Sferyczna nierówność izoperymetryczna Lévy'ego]
+\label{gwy:thm:spherical-isoperimetry}
+Niech \(d\geq2\), \(A\subseteq S^{d-1}\)
+będzie zbiorem borelowskim o mierze
+\(0<\sigma_{d-1}(A)<1\), a \(C\) czaszą
+sferyczną o tej samej mierze. Wtedy dla
+każdego \(s>0\)
+\[
+ \sigma_{d-1}(A_s)\geq\sigma_{d-1}(C_s).
+\]
+\end{twierdzenie}
+
+Jest to wynik zewnętrzny. W szczególności
+można go uzyskać przez nierówność przestawieniową
+Baernsteina--Taylora dla sfery, zastosowaną do
+funkcji charakterystycznych zbioru i jego
+otoczenia oraz jądra
+\(\mathbf1_{\{\langle u,v\rangle>\cos s\}}\)
+dla \(0<s<\pi\); zob. A.~Baernstein II,
+B.~A.~Taylor, \emph{Spherical rearrangements,
+subharmonic functions, and *-functions in n-space},
+Duke Mathematical Journal 43 (1976), twierdzenie 2,
+\href{https://doi.org/10.1215/S0012-7094-76-04322-2}{DOI: 10.1215/S0012-7094-76-04322-2}.
+Nie mylimy tej nierówności sferycznej
+z euklidesową nierównością izoperymetryczną.
+
+\begin{wniosek}[Lemat Lévy'ego o koncentracji]
+\label{gwy:cor:levy-concentration}
+Niech \(f:S^{d-1}\to\mathbb R\), \(d\geq2\),
+będzie funkcją Lipschitza o stałej \(L>0\)
+w metryce geodezyjnej, a \(m_f\) jej medianą,
+czyli liczbą, dla której obie miary
+\(\sigma_{d-1}(f\leq m_f)\) i
+\(\sigma_{d-1}(f\geq m_f)\) są nie mniejsze
+niż \(1/2\). Wówczas dla \(t>0\)
+\[
+ \sigma_{d-1}(|f-m_f|\geq t)
+ \leq 2\exp\left(-\frac{(d-1)t^2}{2L^2}\right).
+\]
+\end{wniosek}
+\begin{proof}
+Mediana istnieje dla każdego rozkładu funkcji
+rzeczywistej (wybieramy kwantyl rzędu
+\(1/2\)). Niech \(A=\{u:f(u)\leq m_f\}\).
+Jeżeli \(\rho(u,A)<t/L\), to istnieje
+\(v\in A\) z \(\rho(u,v)<t/L\), więc
+\(f(u)<m_f+t\).
+Zatem zbiór \(\{f\geq m_f+t\}\)
+jest zawarty w dopełnieniu \(A_{t/L}\).
+Ponieważ \(\sigma_{d-1}(A)\geq1/2\),
+nierówność izoperymetryczna daje
+\(\sigma_{d-1}(A_s)\geq\sigma_{d-1}(H_s)\),
+gdzie \(H\) jest półsferą i \(s=t/L\).
+Istotnie, czasza o mierze co najmniej \(1/2\)
+zawiera półsferę o tym samym środku;
+gdy \(A\) ma miarę 1, nierówność jest
+bezpośrednia.
+Dla \(0<s<\pi/2\) dopełnieniem otoczenia
+półsfery jest czasza
+\(\{u:\langle u,v\rangle\geq\sin s\}\)
+z odpowiednio wybranym biegunem \(v\).
+Z pierwszego oszacowania
+Twierdzenia~\ref{gwy:thm:spherical-cap-bound}
+jej miara jest co najwyżej
+\((\cos s)^{d-1}\leq\exp(-(d-1)s^2/2)\),
+bo \(\frac{\mathrm d}{\mathrm ds}\log\cos s
+ =-\tan s\leq-s\) i \(\log\cos0=0\).
+Dla \(s\geq\pi/2\) dopełnienie ma miarę zero
+(jest co najwyżej jednym punktem).
+Daje to górne oszacowanie jednego ogona.
+Stosując ten sam argument do \(-f\) i mediany
+\(-m_f\), otrzymujemy dolny ogon.
+Miara sumy obu zbiorów jest nie większa
+niż suma ich miar.
+\end{proof}
+
+\begin{wniosek}[Średnia a mediana]
+\label{gwy:cor:levy-mean-median}
+Dla \(f\) jak w poprzednim wniosku oznaczmy
+\(\overline f=\int_{S^{d-1}}f(u)\,\mathrm d\sigma_{d-1}(u)\).
+Wówczas
+\[
+ |\overline f-m_f|
+ \leq L\sqrt{\frac{2\pi}{d-1}}.
+\]
+\end{wniosek}
+\begin{proof}
+Z twierdzenia Tonellego zastosowanego do
+nieujemnego wskaźnika
+\(\mathbf1_{\{0<t<|f(u)-m_f|\}}\)
+wynika
+\begin{align*}
+ |\overline f-m_f|
+ &\leq\int_{S^{d-1}}|f(u)-m_f|\,\mathrm d\sigma_{d-1}(u)\\
+ &=\int_0^\infty
+      \sigma_{d-1}(|f-m_f|>t)\,\mathrm d\lambda_1(t)\\
+ &\leq 2\int_0^\infty
+      \exp\left(-\frac{(d-1)t^2}{2L^2}\right)
+                            \,\mathrm d\lambda_1(t)
+ =L\sqrt{\frac{2\pi}{d-1}}.
+\end{align*}
+\end{proof}
+
+\section{Losowe rzuty i dualność z przekrojami}
+
+\begin{twierdzenie}[Momenty długości rzutu losowego kierunku]
+\label{gwy:thm:random-projection-moments}
+Niech \(1\leq k\leq d\), \(d\geq2\),
+\(E\in G(d,k)\), i niech \(U\) ma
+rozkład \(\sigma_{d-1}\). Dla
+\(Z=\|\pi_E U\|_2^2\) zachodzi
+\[
+ \mathbb E Z=\frac{k}{d},
+ \qquad \operatorname{Var}Z
+     =\frac{2k(d-k)}{d^2(d+2)}.
+\]
+Te same wzory zachodzą dla ustalonego
+\(u\in S^{d-1}\) i losowego \(E\)
+o rozkładzie \(\gamma_{d,k}\) z
+Definicji~\ref{gwy:def:grassmann-probability}.
+\end{twierdzenie}
+\begin{proof}
+Dzięki niezmienniczości ortogonalnej
+zakładamy \(E=\operatorname{span}(e_1,\ldots,e_k)\).
+Mamy \(Z=\sum_{i=1}^k U_i^2\).
+Z symetrii współrzędnych i
+\(\sum_{i=1}^dU_i^2=1\) wynika
+\(\mathbb E U_i^2=1/d\).
+Oznaczmy \(a=\mathbb E U_1^4\) i
+\(b=\mathbb E U_1^2U_2^2\).
+Odbicia poszczególnych współrzędnych
+zerują momenty z nieparzystą potęgą danej
+współrzędnej. Niezmienniczość względem
+obrotu, który zamienia \(e_1\) na
+\((e_1+e_2)/\sqrt2\), daje
+\[
+ a=\frac14\mathbb E(U_1+U_2)^4=\frac{2a+6b}{4},
+ \qquad a=3b.
+\]
+Ponadto po podniesieniu
+\(\sum_iU_i^2=1\) do kwadratu i obliczeniu
+wartości oczekiwanej otrzymujemy
+\(1=da+d(d-1)b=d(d+2)b\).
+Zatem
+\[
+ \mathbb E Z^2=ka+k(k-1)b=\frac{k(k+2)}{d(d+2)}.
+\]
+Po odjęciu \((k/d)^2\) dostajemy
+podaną wariancję.
+
+Dla losowej podprzestrzeni zapisujemy
+\(E=gE_0\) z losowym \(g\in O(d)\)
+o rozkładzie \(\eta_d\). Ponieważ
+\(\pi_{gE_0}=g\pi_{E_0}g^{-1}\),
+\(\|\pi_Eu\|_2=\|\pi_{E_0}g^{-1}u\|_2\).
+Rozkład \(g^{-1}u\) jest
+\(\sigma_{d-1}\), z obustronnej
+niezmienniczości znormalizowanej miary Haara
+grupy zwartej i przechodniości działania.
+Pierwsza część dowodu daje więc te same momenty.
+\end{proof}
+
+\begin{wniosek}[Koncentracja względnej długości rzutu]
+\label{gwy:cor:projection-length-concentration}
+Dla \(Z\) jak w poprzednim twierdzeniu
+i \(\varepsilon>0\) zachodzi
+\[
+ \mathbb P\left(\left|\frac{d}{k}Z-1\right|
+                    \geq\varepsilon\right)
+ \leq\frac{2(d-k)}{k(d+2)\varepsilon^2}
+ \leq\frac{2}{k\varepsilon^2}.
+\]
+\end{wniosek}
+\begin{proof}
+Ze wzoru na wariancję i nierówności
+Czebyszewa dla zmiennej \(\frac dk Z\),
+której wartość oczekiwana jest równa 1,
+otrzymujemy
+\[
+ \mathbb P\left(\left|\frac dk Z-1\right|
+                         \geq\varepsilon\right)
+ \leq \frac{(d/k)^2\operatorname{Var}Z}{\varepsilon^2}
+ =\frac{2(d-k)}{k(d+2)\varepsilon^2}.
+\]
+\end{proof}
+
+\begin{twierdzenie}[Zbiory polarne rzutów i przekrojów]
+\label{gwy:thm:polar-projections-sections}
+Niech \(K\subseteq\mathbb R^d\) będzie ciałem
+wypukłym z \(0\in\operatorname{int}K\),
+a \(E\) podprzestrzenią liniową dodatniego
+wymiaru. Przez \(C^{\circ_E}\) rozumiemy
+zbiór polarny zbioru \(C\subseteq E\)
+w przestrzeni euklidesowej \(E\).
+Wtedy
+\[
+ (\pi_E K)^{\circ_E}=K^\circ\cap E,
+ \qquad (K\cap E)^{\circ_E}=\pi_E(K^\circ).
+\]
+\end{twierdzenie}
+\begin{proof}
+Dla \(y\in E\) i \(x\in\mathbb R^d\)
+mamy \(\langle y,\pi_E x\rangle=\langle y,x\rangle\).
+Stąd \(y\in(\pi_E K)^{\circ_E}\) wtedy
+i tylko wtedy, gdy \(\langle y,x\rangle\leq1\)
+dla wszystkich \(x\in K\), co daje pierwszą
+identyczność.
+Z Twierdzenia~\ref{gwy:thm:bipolar}
+wynika \((K^\circ)^\circ=K\). Ponieważ
+istnieją \(0<r\leq R\) z \(rB^d\subseteq K\subseteq RB^d\),
+przejście do zbiorów polarnych daje
+\(R^{-1}B^d\subseteq K^\circ\subseteq r^{-1}B^d\).
+Zatem \(K^\circ\) również jest ciałem
+wypukłym z zerem we wnętrzu.
+Stosując pierwszą identyczność do \(K^\circ\),
+otrzymujemy \((\pi_E(K^\circ))^{\circ_E}=K\cap E\).
+Rzut \(\pi_E(K^\circ)\) jest zwarty, wypukły
+i zawiera zero, zatem ponowne przejście
+do zbioru polarnego w \(E\) daje drugą
+identyczność na mocy twierdzenia o zbiorze
+podwójnie polarnym.
+\end{proof}
+
+\begin{twierdzenie}[Lemat Johnsona--Lindenstraussa]
+\label{gwy:thm:johnson-lindenstrauss}
+Niech \(x_1,\ldots,x_N\in\mathbb R^d\),
+\(N\geq2\), i \(0<\varepsilon<1\). Jeżeli
+liczba całkowita \(k\) spełnia
+\[
+ k\geq\frac{8}{\varepsilon^2}
+                   \log(N(N-1)+1),
+\]
+to istnieje odwzorowanie liniowe
+\(A:\mathbb R^d\to\mathbb R^k\), takie że
+dla wszystkich \(1\leq i,j\leq N\)
+\begin{align*}
+ (1-\varepsilon)\|x_i-x_j\|_2^2
+ &\leq\|Ax_i-Ax_j\|_2^2\\
+ &\leq (1+\varepsilon)\|x_i-x_j\|_2^2.
+\end{align*}
+\end{twierdzenie}
+\begin{proof}
+Niech \(A\) będzie losową macierzą
+\(k\times d\) o niezależnych elementach
+o rozkładzie normalnym o średniej 0 i
+wariancji \(1/k\).
+Dla ustalonego \(v\ne0\)
+z rozkładu gaussowskiego każdego wiersza
+i niezmienniczości ortogonalnej wynika,
+że
+\[
+ \frac{k\|Av\|_2^2}{\|v\|_2^2}
+ \quad\text{ma rozkład zmiennej}\quad
+ S=Z_1^2+\cdots+Z_k^2,
+\]
+gdzie \(Z_1,\ldots,Z_k\) są niezależnymi
+standardowymi zmiennymi normalnymi.
+Istotnie, po obrocie wektora \(v\)
+do kierunku pierwszej współrzędnej
+iloczyn skalarny wiersza z \(v\) ma
+rozkład \(\|v\|_2Z_1/\sqrt{k}\),
+a różne wiersze są niezależne.
+
+Dla \(t<1/2\) całkowanie gęstości normalnej
+i niezależność dają
+\[
+ \mathbb E\mathrm e^{tS}=(1-2t)^{-k/2};
+\]
+stosujemy tu wzór gaussowski z dowodu
+Twierdzenia~\ref{gwy:thm:spherical-cap-bound}
+z parametrem \(c=-2t>-1\).
+Dla górnego ogona, przez nierówność
+Markowa dla \(\mathrm e^{tS}\) i
+\(t=\varepsilon/(2(1+\varepsilon))\), otrzymujemy
+\[
+ \mathbb P(S\geq k(1+\varepsilon))
+ \leq\exp\left(-\frac{k}{2}
+        (\varepsilon-\log(1+\varepsilon))\right)
+ \leq\mathrm e^{-k\varepsilon^2/8},
+\]
+bo dla \(0\leq s\leq1\) pochodna
+\(s-\log(1+s)-s^2/4\) wynosi
+\(s/(1+s)-s/2\geq0\), a wartość
+w zerze jest równa 0.
+Dla dolnego ogona bierzemy
+\(t=-\varepsilon/(2(1-\varepsilon))<0\);
+wtedy \(S\leq k(1-\varepsilon)\) pociąga
+\(\mathrm e^{tS}\geq\mathrm e^{tk(1-\varepsilon)}\).
+Dostajemy
+\[
+ \mathbb P(S\leq k(1-\varepsilon))
+ \leq\exp\left(-\frac k2
+       (-\varepsilon-\log(1-\varepsilon))\right)
+ \leq\mathrm e^{-k\varepsilon^2/4}.
+\]
+Tutaj pochodna
+\(-s-\log(1-s)-s^2/2\) wynosi
+\(s/(1-s)-s\geq0\) dla \(0\leq s<1\).
+Zatem prawdopodobieństwo naruszenia
+dwustronnej nierówności dla ustalonego
+\(v\ne0\) jest najwyżej
+\(2\mathrm e^{-k\varepsilon^2/8}\).
+Dla \(v=0\) nierówność zawsze zachodzi.
+
+Wybieramy kolejno wszystkie różnice
+\(v=x_i-x_j\), \(i<j\). Jest najwyżej
+\(N(N-1)/2\) takich par, stąd
+prawdopodobieństwo choćby jednego naruszenia
+wynosi najwyżej
+\[
+ N(N-1)\mathrm e^{-k\varepsilon^2/8}
+ \leq\frac{N(N-1)}{N(N-1)+1}<1.
+\]
+Istnieje zatem realizacja macierzy \(A\),
+dla której wszystkie nierówności zachodzą
+jednocześnie.
+\end{proof}
+
+Lemat daje redukcję wymiaru niezależną od
+wymiaru otaczającej przestrzeni, zależną
+logarytmicznie od liczby danych punktów.
+Przedstawione odwzorowanie gaussowskie nie
+jest w ogólności rzutem ortogonalnym.
+Lemat dotyczy skończonej rodziny różnic,
+a nie zachowania długości wszystkich
+wektorów całej przestrzeni.
+
+\section{Pozycje ciał wypukłych}
+
+Pozycja ciała wypukłego oznacza wybór
+jego obrazu przez odwracalne odwzorowanie
+afiniczne tak, aby określone własności
+geometryczne przybrały szczególnie prostą
+postać. W GWY-24 wyprowadzono pozycję Johna
+i pozycję Löwnera, w których odpowiednia
+elipsoida jest kulą jednostkową.
+Teraz wprowadzimy pozycję opartą na
+drugich momentach objętości.
+
+\begin{definicja}[Barycentrum i macierz kowariancji ciała]
+\label{gwy:def:body-centroid-covariance}
+Dla ciała wypukłego \(K\subseteq\mathbb R^d\)
+oznaczmy \(V=\lambda_d(K)>0\). Jego
+barycentrum i macierz kowariancji definiujemy jako
+\begin{align*}
+ g_K&=\frac1V\int_K x\,\mathrm d\lambda_d(x),\\
+ \Sigma_K&=\frac1V\int_K
+       (x-g_K)(x-g_K)^{\mathsf T}\,\mathrm d\lambda_d(x).
+\end{align*}
+Całki wektorowe i macierzowe obliczamy
+współrzędna po współrzędnej.
+Ciało jest w pozycji izotropowej o objętości 1,
+jeżeli
+\[
+ \lambda_d(K)=1,\qquad g_K=0,
+ \qquad \Sigma_K=L_K^2 I_d
+\]
+dla pewnej liczby \(L_K>0\).
+\end{definicja}
+
+\begin{twierdzenie}[Istnienie pozycji izotropowej]
+\label{gwy:thm:isotropic-position}
+Niech \(K\) będzie ciałem wypukłym w
+\(\mathbb R^d\). Wtedy \(g_K\in\operatorname{int}K\)
+i \(\Sigma_K\) jest symetryczna i dodatnio
+określona. Istnieje odwracalne odwzorowanie
+afiniczne przeprowadzające \(K\) na ciało
+w pozycji izotropowej o objętości 1.
+Liczba izotropowa tego obrazu wynosi
+\[
+ L(K)=\frac{(\det\Sigma_K)^{1/(2d)}}
+                  {\lambda_d(K)^{1/d}}
+\]
+i jest niezmiennikiem wszystkich odwracalnych
+odwzorowań afinicznych.
+\end{twierdzenie}
+\begin{proof}
+Z definicji funkcji podparcia dla dowolnego
+\(u\in S^{d-1}\) mamy
+\[
+ \langle u,g_K\rangle
+ =\frac1V\int_K\langle u,x\rangle
+                         \,\mathrm d\lambda_d(x)
+ \leq h_K(u).
+\]
+Nierówność jest ostra, ponieważ
+\(\langle u,x\rangle<h_K(u)\) na
+otwartym, niepustym wnętrzu \(K\)
+i różnica jest funkcją ciągłą i dodatnią
+na tym wnętrzu. Z rekonstrukcji ciała przez funkcję podparcia
+(Twierdzenie~\ref{gwy:thm:support-reconstruction})
+i twierdzenia o hiperpłaszczyźnie podpierającej
+(Twierdzenie~\ref{gwy:thm:boundary-support}) otrzymujemy
+\(g_K\in K\), ale nie na jego brzegu.
+Istotnie, gdyby \(g_K\) należało do brzegu,
+istniałby kierunek jednostkowy z równością.
+
+Macierz \(\Sigma_K\) jest symetryczna
+z definicji, a dla \(u\ne0\)
+\[
+ u^{\mathsf T}\Sigma_Ku=
+ \frac1V\int_K\langle u,x-g_K\rangle^2
+                              \,\mathrm d\lambda_d(x)>0.
+\]
+Ostatnia nierówność zachodzi, bo hiperpłaszczyzna
+\(\langle u,x-g_K\rangle=0\) nie zawiera
+wnętrza \(K\), więc funkcja nieujemna jest
+dodatnia na pewnym podzbiorze otwartym
+o dodatniej mierze.
+
+Dla odwracalnego odwzorowania afinicznego
+\(T(x)=Ax+b\) wzór liniowej zmiany zmiennych
+w całce
+(\atlasref{ME-13::thm:change-variables-13}{ME-13: twierdzenie o zamianie zmiennych})
+oraz \(\lambda_d(TK)=|\det A|V\) dają
+\[
+ g_{TK}=Ag_K+b,\qquad
+ \Sigma_{TK}=A\Sigma_KA^{\mathsf T}.
+\]
+Stąd
+\[
+ \det\Sigma_{TK}=(\det A)^2\det\Sigma_K
+\]
+i iloraz definiujący \(L(K)\) jest
+niezmieniony. Za pomocą twierdzenia spektralnego
+dla macierzy rzeczywistej symetrycznej
+(\atlasref{LA-14::thm:lin14-real-spectral}{LA-14: twierdzenie spektralne})
+wybieramy dodatnio określony pierwiastek
+\(\Sigma_K^{1/2}\). Niech
+\(K'=\Sigma_K^{-1/2}(K-g_K)\).
+Wówczas \(g_{K'}=0\), \(\Sigma_{K'}=I_d\)
+i \(V'=\lambda_d(K')=V/\sqrt{\det\Sigma_K}\).
+Ciało \(K''=(V')^{-1/d}K'\) ma objętość 1
+i macierz kowariancji
+\((V')^{-2/d}I_d=L(K)^2 I_d\).
+\end{proof}
+
+\begin{przyklad}[Kula i sześcian w pozycji izotropowej]
+\label{gwy:ex:isotropic-ball-cube}
+Z symetrii kuli jednostkowej wynika
+\(g_{B^d}=0\), a jej kowariancja jest
+wielokrotnością identyczności. Dla punktu
+\(X\) o rozkładzie jednostajnym w kuli,
+\(\mathbb P(\|X\|_2\leq r)=r^d\) dla
+\(0\leq r\leq1\). Stąd
+\[
+ \mathbb E\|X\|_2^2=\int_0^1 d\,r^{d+1}
+                           \,\mathrm d\lambda_1(r)
+ =\frac{d}{d+2}.
+\]
+Ponieważ ślad kowariancji to ta wartość,
+\(\Sigma_{B^d}=I_d/(d+2)\). Zatem
+\[
+ L(B^d)=\frac{\omega_d^{-1/d}}{\sqrt{d+2}}.
+\]
+Dla sześcianu \(Q=[-1/2,1/2]^d\)
+mamy objętość 1 i barycentrum zero.
+W rozkładzie jednostajnym na \(Q\)
+współrzędne są niezależne, każda ma
+wartość oczekiwaną zero i wariancję
+\[
+ \int_{-1/2}^{1/2} x^2\,\mathrm d\lambda_1(x)=\frac1{12}.
+\]
+Zatem \(\Sigma_Q=I_d/12\) i
+\(L(Q)=1/\sqrt{12}\), niezależnie od wymiaru.
+\end{przyklad}
+
+\section{Prawie euklidesowe przekroje}
+
+\begin{lemat}[Skończona siatka na sferze]
+\label{gwy:lem:sphere-net}
+Niech \(k\geq1\) i \(0<\delta<1\).
+Istnieje skończony zbiór
+\(\mathcal N\subseteq S^{k-1}\),
+taki że każdy \(x\in S^{k-1}\) ma punkt
+\(y\in\mathcal N\) z \(\|x-y\|_2\leq\delta\)
+oraz
+\[
+ \#\mathcal N\leq(1+2/\delta)^k.
+\]
+\end{lemat}
+\begin{proof}
+Wybieramy kolejno punkty sfery w odległości
+większej niż \(\delta\) od wszystkich wcześniej
+wybranych, dopóki można to zrobić.
+Otwarte kule promienia \(\delta/2\)
+o środkach w wybranych punktach są rozłączne.
+Każda z nich jest zawarta w kuli
+o środku 0 i promieniu \(1+\delta/2\).
+Jeżeli wybrano \(N\) punktów, porównanie
+objętości daje
+\[
+ N\omega_k(\delta/2)^k\leq
+                  \omega_k(1+\delta/2)^k.
+\]
+Stąd procedura kończy się po skończonej
+liczbie kroków nie większej niż podana
+granica. Wtedy każdy punkt sfery jest
+w odległości co najwyżej \(\delta\) od
+któregoś wybranego punktu, inaczej można
+by dodać kolejny.
+\end{proof}
+
+\begin{twierdzenie}[Oszacowanie dla losowego przekroju ciała symetrycznego]
+\label{gwy:thm:random-euclidean-section}
+Niech \(K=-K\subseteq\mathbb R^d\) będzie
+ciałem wypukłym, \(d\geq2\), a \(p_K\)
+jego funkcjonałem Minkowskiego, który jest
+normą. Oznaczmy
+\[
+ b=\max_{u\in S^{d-1}}p_K(u)>0,
+ \qquad m=\operatorname{med}_{\sigma_{d-1}}p_K>0.
+\]
+Dla \(0<\varepsilon<1\) i \(1\leq k\leq d\)
+losowa podprzestrzeń \(E\in G(d,k)\)
+o rozkładzie \(\gamma_{d,k}\) spełnia
+\[
+ (1-\varepsilon)m\|x\|_2\leq p_K(x)
+ \leq (1+\varepsilon)m\|x\|_2
+ \quad\text{dla każdego }x\in E
+\]
+z prawdopodobieństwem co najmniej
+\[
+ 1-2\exp\left(
+    k\log(1+16/\varepsilon)
+     -\frac{(d-1)\varepsilon^2m^2}{32b^2}\right).
+\]
+W szczególności, gdy ostatnie oszacowanie
+jest dodatnie, istnieje taki przekrój.
+\end{twierdzenie}
+\begin{proof}
+Funkcjonał \(p_K\) jest normą na mocy
+Twierdzenia~\ref{gwy:thm:gauge-norm}.
+Jest ciągły i dodatni na sferze, więc
+jego maksimum i mediana są dodatnie.
+Z nierówności trójkąta i jednorodności
+wynika
+\[
+ |p_K(u)-p_K(v)|\leq p_K(u-v)
+                 \leq b\|u-v\|_2\leq b\rho(u,v).
+\]
+Wybierzmy \(E_0\in G(d,k)\) i
+\(\delta=\varepsilon/8\).
+Lemat~\ref{gwy:lem:sphere-net} w przestrzeni
+\(E_0\) daje siatkę \(\mathcal N\) na jej
+sferze o rozmiarze co najwyżej
+\((1+16/\varepsilon)^k\).
+Niech \(g\) ma rozkład \(\eta_d\).
+Dla każdego ustalonego \(v\in\mathcal N\)
+wektor \(gv\) jest jednostajnie rozłożony
+na sferze. Lemat Lévy'ego
+(Wniosek~\ref{gwy:cor:levy-concentration})
+daje
+\[
+ \mathbb P\bigl(|p_K(gv)-m|>
+                \varepsilon m/4\bigr)
+ \leq 2\exp\left(-\frac{(d-1)\varepsilon^2m^2}
+                              {32b^2}\right).
+\]
+Przez oszacowanie miary sumy skończonej
+rodziny zdarzeń prawdopodobieństwo, że
+wszystkie punkty siatki spełniają
+\(|p_K(gv)-m|\leq\varepsilon m/4\),
+jest co najmniej równe podanej w tezie
+granicy.
+
+Załóżmy, że zdarzenie to zaszło i
+oznaczmy \(E=gE_0\),
+\(M_E=\max_{u\in E,\ \|u\|_2=1}p_K(u)\).
+Z izometryczności \(g\) zbiór
+\(g\mathcal N\) jest \(\delta\)-siatką
+sfery w \(E\).
+Dla każdego jednostkowego \(u\in E\)
+wybieramy \(w\in g\mathcal N\) tak, że
+\(\|u-w\|_2\leq\delta\).
+Z definicji \(M_E\) i nierówności trójkąta
+otrzymujemy
+\[
+ p_K(u)\leq p_K(w)+\delta M_E
+ \leq (1+\varepsilon/4)m+\delta M_E.
+\]
+Po wzięciu maksimum względem \(u\)
+i uporządkowaniu nierówności
+\[
+ M_E\leq \frac{1+\varepsilon/4}{1-\varepsilon/8}m
+ \leq(1+\varepsilon/2)m.
+\]
+Ostatnia nierówność wynika po pomnożeniu
+przez dodatni mianownik, bo
+\(\varepsilon/8-\varepsilon^2/16\geq0\).
+Podobnie
+\[
+ p_K(u)\geq p_K(w)-\delta M_E
+ \geq(1-\varepsilon/4)m
+           -\frac{\varepsilon}{8}(1+\varepsilon/2)m
+ \geq(1-\varepsilon)m.
+\]
+Z jednorodności otrzymujemy tezę dla
+wszystkich \(x\in E\), także dla \(x=0\).
+Zdarzenie, że te nierówności zachodzą na
+całym \(E=gE_0\), jest mierzalne:
+maksimum i minimum ciągłej funkcji \(p_K(gu)\)
+po zwartej sferze \(E_0\) zależą ciągle od
+\(g\). Jest niezależne od wyboru elementu
+\(g\) reprezentującego \(E\), więc
+odpowiednie prawdopodobieństwo jest liczone
+względem miary \(\gamma_{d,k}\).
+\end{proof}
+
+Interpretacja geometryczna ostatniego
+twierdzenia to inkluzje
+\[
+ \frac{1}{(1+\varepsilon)m} B_E
+ \subseteq K\cap E
+ \subseteq\frac{1}{(1-\varepsilon)m} B_E,
+\]
+gdzie \(B_E=B^d\cap E\). Otrzymujemy zatem
+przekrój zawarty między dwiema współśrodkowymi
+kulami o ilorazie promieni
+\((1+\varepsilon)/(1-\varepsilon)\).
+Parametr \(m/b\) opisuje względną wielkość
+typowej wartości normy w porównaniu z jej
+maksimum na sferze.
+
+\begin{twierdzenie}[Twierdzenie Dvoretzky'ego--Milmana]
+\label{gwy:thm:dvoretzky-milman}
+Dla każdej liczby \(\varepsilon\in(0,1)\)
+istnieje stała \(c_\varepsilon>0\) taka,
+że każda rzeczywista przestrzeń unormowana
+\(X\) wymiaru \(d\geq2\) posiada podprzestrzeń
+\(Y\) wymiaru \(k\geq c_\varepsilon\log d\),
+dla której
+\[
+ d_{BM}(Y,\ell_2^k)\leq1+\varepsilon.
+\]
+\end{twierdzenie}
+
+Jest to głęboki wynik zewnętrzny (A.~Dvoretzky,
+1961; probabilistyczny dowód V.~D.~Milmana,
+\emph{New proof of the theorem of A. Dvoretzky on
+intersections of convex bodies}, Functional Analysis
+and Its Applications 5 (1971), 288--295,
+\href{https://doi.org/10.1007/BF01086740}{DOI: 10.1007/BF01086740}).
+Twierdzenie~\ref{gwy:thm:random-euclidean-section}
+wyjaśnia mechanizm koncentracji i skończonych
+siatek, lecz samo nie wykazuje jeszcze
+uniwersalnej logarytmicznej dolnej granicy
+wymiaru. Do niej w dowodzie Milmana istotny
+jest odpowiedni wybór pozycji ciała i
+dodatkowe oszacowanie typowej wartości normy.
+
+\begin{wniosek}[Postać geometryczna twierdzenia Dvoretzky'ego]
+\label{gwy:cor:dvoretzky-geometric}
+Dla \(K=-K\subseteq\mathbb R^d\), \(d\geq2\),
+i \(\varepsilon\in(0,1)\) istnieje
+podprzestrzeń \(E\) wymiaru
+\(k\geq c_\varepsilon\log d\) i elipsoida
+\(D\subseteq E\) o środku zero, taka że
+\[
+ D\subseteq K\cap E\subseteq(1+\varepsilon)D.
+\]
+\end{wniosek}
+\begin{proof}
+Traktujemy \(\mathbb R^d\) z normą
+\(p_K\) jako przestrzeń \(X\).
+Z twierdzenia Dvoretzky'ego--Milmana istnieje
+podprzestrzeń \(E\) z normą indukowaną
+przez \(p_K\) i o podanym oszacowaniu
+odległości Banacha--Mazura.
+Infimum w definicji tej odległości jest
+osiągane w skończonym wymiarze, jak wykazano
+w GWY-24 (Definicja~\ref{gwy:def:banach-mazur-distance}
+i następujące po niej uzasadnienie).
+Istnieje zatem izomorfizm
+\(A:\ell_2^k\to(E,p_K)\) o
+\(\|A\|\|A^{-1}\|\leq1+\varepsilon\).
+Po przeskalowaniu możemy przyjąć \(\|A\|=1\)
+i wtedy \(\|A^{-1}\|\leq1+\varepsilon\).
+Niech \(D=A B^k\).
+Dla \(x\in D\) mamy \(x=Ay\) z
+\(\|y\|_2\leq1\), więc \(p_K(x)\leq1\),
+czyli \(x\in K\cap E\).
+Jeżeli zaś \(x\in K\cap E\), to
+\(\|A^{-1}x\|_2\leq(1+\varepsilon)p_K(x)\leq1+\varepsilon\),
+więc \(x\in(1+\varepsilon)D\).
+\end{proof}
+
+\begin{wniosek}[Prawie elipsoidalny rzut zbioru polarnego]
+\label{gwy:cor:dvoretzky-polar-projection}
+Dla \(E,D\) jak w poprzednim wniosku
+\[
+ (1+\varepsilon)^{-1}D^{\circ_E}
+ \subseteq \pi_E(K^\circ)\subseteq D^{\circ_E}.
+\]
+\end{wniosek}
+\begin{proof}
+Przejście do zbiorów polarnych odwraca
+inkluzje i spełnia
+\((aD)^{\circ_E}=a^{-1}D^{\circ_E}\)
+dla \(a>0\), zatem inkluzje wynikają z
+\((K\cap E)^{\circ_E}=\pi_E(K^\circ)\)
+przez Twierdzenie~\ref{gwy:thm:polar-projections-sections}.
+\end{proof}
+
+\medskip
+\noindent\textbf{Podsumowanie.}
+Koncentracja miary pozwala zastąpić kontrolę
+funkcji na całej sferze przez kontrolę na
+odpowiednio wybranej siatce. Właściwa
+pozycja ciała pozwala wzmocnić oszacowania,
+a dualność zamienia przekroje na rzuty
+zbiorów polarnych. W ten sposób twierdzenie
+Dvoretzky'ego--Milmana łączy geometrię
+wypukłą z lokalną teorią przestrzeni
+unormowanych i asymptotyczną analizą
+geometryczną.
