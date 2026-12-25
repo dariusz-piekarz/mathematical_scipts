@@ -274,6 +274,7 @@ class ConvexGeometryIntegration(unittest.TestCase):
             self.assertIn(r"\sqcup",source)
             self.assertNotIn(r"\dot\cup",source)
             self.assertNotIn(r"\dotcup",source)
+            self.assertNotRegex(source,r"\\sqcup[A-Za-z]")
         self.assertIn(r"I\cap J=\varnothing",paths[0].read_text(encoding="utf-8"))
 
 if __name__=="__main__":
