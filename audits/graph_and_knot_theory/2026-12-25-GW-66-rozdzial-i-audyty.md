@@ -32,3 +32,9 @@ R3: „grzbiet (ang. binding)” i strona konsekwentnie, rozwłóknienie i monod
 
 ## Kontrola końcowa
 Blob b309fd44b70501e1198b94a0904abfb18f94a4e9. 2025 grup dokładnych/numerycznych PASS, strict65/65 exit0. Reader 65 dokumentów, 1639 etykiet, 1407/1407 odsyłaczy i context0. Pełny lokalny PDF 768 stron, 5073999 B; końcowy gw66f bez ostrzeżeń lub błędów (gw66e wskazywał jedynie zmianę etykiet po usunięciu dwuwierszowej ostatniej strony, ponowiony skład rozwiązał ostrzeżenie). Wizualnie sprawdzono fizyczne 689–704, cały rozdział 690–699 i sąsiedztwo. Dwie pierwsze plansze identyczne po finalnym składzie, pozostałe ponownie obejrzane. Obie ilustracje sprawdzone dodatkowo z większą rozdzielczością, bez kolizji.
+
+## Odbiór formalny
+- Dokładny commit źródłowy 2d463034e0a9a1d5074acdfd247804c99b0bc378, blob b309fd44b70501e1198b94a0904abfb18f94a4e9.
+- GW66 51705504912 job159836837547 PASS (2025 modeli, strict); canonical51705504921 job159836837854, notation51705504992, Polish51705505024, scope51705504818 PASS. GW pełny PDF/renderer159837535120 i structural159837535020 PASS; algorytmy PDF159837328849 i finite159837328875 PASS. Niezależne stale manifesty AA159836837150, AL159836837068, ALG159836837310, potwierdzone logi; TS manifest159836837487 PASS.
+- Pełny lokalny PDF 768 stron 5073999 B, gw66f bez ostrzeżeń; wizualnie 689–704. Zdalny pełny GW PDF/renderer159837535120 PASS.
+- Canonical PASS 51705504921; Reader 65 dokumentów, 1407/1407 odsyłaczy, 1639 etykiet, context 0, strict65/65 exit0.
