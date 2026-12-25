@@ -1,0 +1,11 @@
+# GRF-13 — klasy grafów, grafy cięciwowe i doskonałe
+
+Bazowy GW-52 `f1b67a15808f684fdc96b050a5d0292fb81b06b7`; GRF-13 `0d5d376f2dfc625d59c13d32cea78fbf6306a679`; dokładny fragment GRF-14 `0ad9975a07b62affb80abc4b96ccbc0407a94721` (linie 690–koniec). Zachowano wszystkie 15 dowodów (14+1), 3 przykłady, 1 TikZ, 7 definicji, 9 twierdzeń (7+2), 3 stwierdzenia, 2 lematy, 3 wnioski, 24 etykiety (21+3). Jedna dodatkowa definicja, nie nowa matematycznie: ogólna definicja minora z GW-10 przeniesiona literalnie z dodaną etykietą `def:grf-graph-minor`. Przy budowie TGRF-05 w miejsce tej definicji z zachowanego fragmentu wstawić odsyłacz do GRF-13; uniknąć dublowania. Aktywny GW-10/52 bez zmian.
+
+Zakres: klasy dziedziczne/domknięte na podgrafy/minory, grafy cięciwowe, porządki doskonałej eliminacji, kliki i kolorowania, reprezentacje przecięciowe, grafy doskonałe, rozszczepione, nieparzyste dziury i ich dopełnienia. Silne twierdzenie o grafach doskonałych pozostaje wynikiem zewnętrznym z jawnym statusem dowodu. Ogólne twierdzenie o minorach i wniosek o skończonych przeszkodach wydzielone do GRF-14.
+
+Pierwszy odczyt delty M/DG-01: minor zdefiniowany przed domknięciem na minory, pozostają dokładne operacje kontrakcji/usuwania i uproszczenia. Dawne odesłanie do teorii planarności zastąpiono lokalną definicją; dowody dotyczące grafów cięciwowych i doskonałych zachowane i korzystają z wcześniejszego kolorowania. Drugi odczyt delty M/DG-01/R3/S3: kwalifikowane cele GW-10::thm:tg-wagner i GW-53::ch:gw-treewidth sprawdzone w źródłach; pierwsze wskazuje zamknięcie planarności na minory, drugie uzupełniający rozdział dekompozycji drzewowych. Zmienione odsyłacze w definicji i przykładzie nie zmieniają matematyki. E3: wszystkie trzy przykłady zachowane po normalizacji jednego odsyłacza. Brak nowych całek.
+
+Test `grf/test_grf13_split.py`: wszystkie bloki GW-52 zachowane, dodatkowa definicja jest identyczna z GW-10 po dodaniu stabilnej etykiety, 24/24 stare etykiety +1 nowa, 270 jednoznacznych etykiet w GRF-01–13, wszystkie lokalne i dwa kwalifikowane odsyłacze sprawdzone. Kontrole terminologiczne 0 naruszeń.
+
+Izolowany PDF 118 stron, SHA-256 `49f05b5fca8e7dc4c4390d368c7bc82ec21d0dd63b21cd4740127e6af2d3800b`; spis i strony 112–118 przejrzane, log czysty. Odbiór merytoryczny migracji i techniczny kandydata PASS, produkcyjna integracja pozostaje.
