@@ -116,6 +116,25 @@ class TestMeasureTheoryBookIntegrity(unittest.TestCase):
             self.assertEqual(stack, [], f"Open environments in {path.name}: {stack!r}")
             self.assertNotRegex(body, r"\\(?:mathbf|mathbb)\{1\}_", f"Use chi_A in {path.name}")
 
+    def test_gmt_polish_varifold_and_named_theorems(self):
+        paths = imported_sources(ROOT / "books/pl/geometric_measure_theory.tex", "../../chapters/pl/geometric_measure_theory/")
+        for path in paths:
+            body = without_comments(path.read_text(encoding="utf-8"))
+            self.assertNotRegex(body, r"(?i)waryfold", path.name)
+            self.assertNotRegex(body, r"\\(?:chapter|section|subsection)\*?[\[{]Gauss(?:--|–|-)Green", path.name)
+            self.assertNotRegex(body, r"\\(?:chapter|section|subsection)\*?[\[{]Regularność Allarda", path.name)
+        chapter23 = next(path for path in paths if path.name.startswith("23-"))
+        self.assertIn(r"[Wzór Gaussa--Greena i izoperymetria]", chapter23.read_text(encoding="utf-8"))
+        chapter29 = next(path for path in paths if path.name.startswith("29-"))
+        self.assertIn("Warifoldy", chapter29.read_text(encoding="utf-8"))
+
+    def test_gmt_hausdorff_am2_thematic_reference(self):
+        target = next((ROOT / "chapters/pl/mathematical_analysis_ii").glob("34-*.tex"))
+        source = next((ROOT / "chapters/pl/geometric_measure_theory").glob("04-*.tex"))
+        self.assertIn(r"\label{ma2:ch:hausdorff-integration}", target.read_text(encoding="utf-8"))
+        self.assertIn(r"\atlasref{AM2-34::ma2:ch:hausdorff-integration}", source.read_text(encoding="utf-8"))
+        self.assertIn("nie zależnością dowodową", source.read_text(encoding="utf-8"))
+
     def test_chapter_15_cross_dependencies(self):
         sources = corpus()
         chapter_14 = next(body for path, body in sources.items() if path.name.startswith("14-"))
