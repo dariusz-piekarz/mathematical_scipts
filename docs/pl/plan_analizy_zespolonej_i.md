@@ -3466,3 +3466,10 @@ Raport `audits/complex_analysis_i/2026-12-26-AZ1-46-preparation-part2.md`. Baza 
 Raport `audits/complex_analysis_i/2026-12-26-AZ1-46-preparation-part3.md`. Baza `9c924af5931ebb0c8b509e70863c80c892a47019`, rodzic `2d0275bf19d6652b2aa8ea06d1a81ff2cf5f30c3`, zachowano niezwiązane delty HA-24 i ME-01. Szkic `c38ab15257a063cab1dbd84dd3387f9b8b5e3880` → `20a4a484dc478a975ac22abb8c70333ffe2070d9` (1349 wierszy). Dopisana §3: ważone oszacowania pochodnych, rozkład H¹, rozwiązanie d-bar z kontrolą śladu, pełny dowód twierdzenia o koronie z jawną nieoptymalną stałą, gęstość charakterów ewaluacji. 53/53 źródeł i 4/4 narzędzi zgodnych, 22 etykiety, 27/27 kwalifikowanych, 20/20 lokalnych, skaner 0 kandydatów, self-test PASS. FA-06/11/12 i ME-12 nadal pending/E0. Przygotowanie 3/3 zakończone; 49/50 aktywnych, brak odbioru formalnego i CI/PDF.
 
 **AZ1-46 — Następnie:** jeden audyt naprawczy całego rozdziału, potem wspólny E3/DG-01 i R3/S3.
+
+
+### 26.12.2026 — AZ1-46: audyt naprawczy
+
+Raport `audits/complex_analysis_i/2026-12-26-AZ1-46-audyt-naprawczy.md`. Baza `fbb6548d1055f94c3c749df3d9b5a3e0a0de2a44`, rodzic `59c7249ce2f72e6c6d3209feebf3f48fb98906ee`; zachowano niezwiązane zmiany standardów i infrastruktury CI/testów. Szkic `20a4a484dc478a975ac22abb8c70333ffe2070d9` → `6a1ce735cc4dcc955a43515e93f1ad27577a19c7` (1395 wierszy). Odczyt 3/3 sekcji, 15/15 jednostek numerowanych, 11/11 dowodów oraz tekstu ciągłego. Uzupełniono notację (L∞, ślad, Poisson, macierze), jawne hipotezy, rachunek ważony i uzasadnienia przy przejściach granicznych; bez zmiany głównych twierdzeń i bez nowych przykładów. 53/53 źródeł i 4/4 narzędzi zgodnych, 22/22 etykiety zachowane, 31/31 kwalifikowanych i 20/20 lokalnych odsyłaczy; skaner 0 kandydatów, self-test PASS; aktualne M/E właścicieli odczytane, bez zmian rejestrów. 49/50 aktywnych, brak CI/PDF i formalnego odbioru. Audyt naprawczy zakończony.
+
+**AZ1-46 — Następnie:** jeden wspólny E3/DG-01 pełnego rozdziału, potem R3/S3.
