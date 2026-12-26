@@ -296,7 +296,7 @@ class GraphCoverageTest(unittest.TestCase):
             "differential_geometry_and_topology/15-twierdzenie-sarda-i-transwersalnosc.tex",
             "geometric_measure_theory/07-miary-na-rozmaitosciach-ujecie-miarowo-teoretyczne.tex",
             "geometric_measure_theory/10-wzor-na-pole-powierzchni-krotnosci-i-koobszar.tex",
-            "geometric_measure_theory/12-dzety-od-geometrii-rozniczkowej-do-teorii-miary.tex",
+            "geometric_measure_theory/09-rozniczkowalnosc-przyblizona-i-aproksymacja-whitneya.tex",
         )
         expected = (
             ("ME-27", "DG-10", "thm:stokes-formy"),

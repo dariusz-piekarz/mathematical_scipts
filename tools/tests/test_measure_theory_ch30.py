@@ -6,7 +6,7 @@ from pathlib import Path
 import re
 import unittest
 
-SOURCE = Path(__file__).resolve().parents[2] / "chapters/pl/geometric_measure_theory/12-dzety-od-geometrii-rozniczkowej-do-teorii-miary.tex"
+SOURCE = Path(__file__).resolve().parents[2] / "chapters/pl/geometric_measure_theory/09-rozniczkowalnosc-przyblizona-i-aproksymacja-whitneya.tex"
 
 class Chapter30(unittest.TestCase):
     def test_mt30_001_monomial_count(self):
@@ -40,7 +40,11 @@ class Chapter30(unittest.TestCase):
         s = SOURCE.read_text(encoding="utf-8")
         labels = re.findall(r"\\label\{([^}]+)\}",s)
         self.assertEqual(len(labels),len(set(labels)))
-        self.assertEqual(len(labels),30)
+        historical = {'thm:dzety-affine', 'def:dzety-holonomic', 'ex:dzety-approx', 'def:dzety-klasa', 'def:dzety-bundle', 'lem:dzety-mapy', 'ch:dzety', 'thm:dzety-rademacher', 'def:dzety-symbol', 'thm:dzety-lusin-higher', 'thm:dzety-contact', 'def:dzety-algebra', 'lem:dzety-glue', 'def:dzety-kielek', 'cor:dzety-lusin-lipschitz', 'def:dzety-whitney-field', 'lem:dzety-ap-meas', 'ex:dzety-dualne', 'thm:dzety-whitney-lusin', 'thm:dzety-whitney-extension', 'lem:dzety-approx-unique', 'thm:dzety-algebra', 'def:dzety-pde', 'def:dzety-ap-limit', 'def:dzety-approx-jet', 'thm:dzety-sobolev', 'ex:dzety-taylor', 'rem:dzety-hess', 'lem:dzety-whitney-cubes'}
+        self.assertTrue(historical <= set(labels), historical - set(labels))
+        self.assertEqual(len(labels), len(historical) + 5)
+        bv = next(SOURCE.parent.glob("11-*.tex"))
+        self.assertIn(r"\label{rem:dzety-bv}", bv.read_text(encoding="utf-8"))
         self.assertIn("thm:dzety-whitney-extension",labels)
         flat = " ".join(s.split())
         for step in ("przedstawicieli kiełków", "resztą całkową",
@@ -152,15 +156,41 @@ class Chapter30(unittest.TestCase):
                      "Odwrotna zmiana współrzędnych",
                      "konwencji bez czynnika",
                      "stałą razy $\\chi_K$",
-                     "kolumny są granicami",
-                     "lokalnie skończoną miarą wektorową",
-                     "rozcinając pokrycie na rozłączne zbiory borelowskie",
-                     "kres górny sum po jego skończonych podzbiorach"):
+                     "cor:gmt08-borel-derivative"):
             self.assertIn(term,s)
-        for label in ("thm:rademacher-28","thm:BV-measure-29",
-                      "thm:lipschitz-area-coarea-28"):
-            self.assertIn(r"\ref{"+label+"}",s)
+        area = " ".join(next(SOURCE.parent.glob("10-*.tex")).read_text().split())
+        bv = " ".join(next(SOURCE.parent.glob("11-*.tex")).read_text().split())
+        rad = " ".join(next(SOURCE.parent.glob("08-*.tex")).read_text().split())
+        self.assertIn("odpowiedniej kolumny", rad)
+        for term in ("rozcinając pokrycie na rozłączne zbiory borelowskie","kres górny sum po jego skończonych podzbiorach"):
+            self.assertIn(term,area)
+        self.assertIn("lokalnie skończoną miarą wektorową",bv)
+        for label, src in (("thm:rademacher-28",s),("thm:BV-measure-29",bv),
+                           ("thm:lipschitz-area-coarea-28",area)):
+            self.assertIn(r"\ref{"+label+"}",src)
 
+    def test_approximate_limit_density_selection(self):
+        for n in range(1,7):
+            for N in range(1,14):
+                r=Q(1,2**N)
+                ratio=sum(Q(1,2**j)*(Q(1,2**j)/r)**n for j in range(N+1,N+20))
+                self.assertLessEqual(Q(1,2**N)+ratio,Q(1,2**(N-1)))
+        self.assertIn("lem:gmt09-ap-limit-density-one",SOURCE.read_text())
+
+    def test_sobolev_dyadic_telescoping_model(self):
+        # Exact cubic v(y)=y^2 residual at the Lebesgue point 0.
+        # Its mean over (-r,r) is r^2/3 and its weak derivative is 2y.
+        for r in [Q(1,2**j) for j in range(1,10)]:
+            means = [(r*Q(1,2**j))**2/3 for j in range(15)]
+            self.assertEqual(sum(means[j]-means[j+1] for j in range(14)), means[0]-means[-1])
+            self.assertLessEqual(means[0],r*r)
+            for k in range(1,8):
+                delta = Q(1,2**k)
+                self.assertLessEqual(delta*r,r)
+        src = SOURCE.read_text()
+        self.assertIn("PDE-09::thm:pde9-cube-Poincare",src)
+        self.assertIn("cor:cubes-differentiation-25",src)
+        self.assertIn("nierówności Czebyszewa",src)
 
     def test_mt30_015_finite_jet_interpolation(self):
         # Cubic Hermite interpolation at 0 and 1.
@@ -179,7 +209,8 @@ class Chapter30(unittest.TestCase):
         for term in ("Warunek przynależności jest istotny",
                      "relacją równoważności na",
                      "Chińskie twierdzenie o resztach",
-                     "wielomianem. Istotnie",
+                     "potęgi ideałów różnych punktów",
+                     "AA-09::aa:tw:crt-ring",
                      "zbiór ich nierówności jest otwarty"):
             self.assertIn(term,s)
         self.assertIn(r"\ref{cor:lebesgue-density-25}",s)

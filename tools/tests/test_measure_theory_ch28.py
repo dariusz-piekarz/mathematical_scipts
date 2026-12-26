@@ -10,6 +10,7 @@ NEW_LABELS = {
     "ch:gmt08-rademacher", "ch:gmt09-whitney", "thm:gmt08-mcshane",
     "thm:gmt08-kirszbraun", "ex:gmt08-mcshane", "cor:gmt08-borel-derivative",
     "thm:gmt08-bilipschitz-pieces", "cor:gmt08-bilipschitz-chain",
+    "lem:gmt09-ap-limit-density-one",
 }
 def combined_source():
     return "\n".join(p.read_text(encoding="utf-8") for p in SOURCES)
@@ -37,7 +38,8 @@ class Chapter28(unittest.TestCase):
     def test_stable_labels(self):
         labels = re.findall(r"\\label\{([^}]+)\}", combined_source())
         self.assertEqual(len(labels), len(set(labels)))
-        self.assertEqual(set(labels), set(EXPECTED_LABELS) | NEW_LABELS)
+        jets = {'thm:dzety-affine', 'def:dzety-holonomic', 'ex:dzety-approx', 'def:dzety-klasa', 'def:dzety-bundle', 'lem:dzety-mapy', 'ch:dzety', 'thm:dzety-rademacher', 'def:dzety-symbol', 'thm:dzety-lusin-higher', 'thm:dzety-contact', 'def:dzety-algebra', 'lem:dzety-glue', 'def:dzety-kielek', 'cor:dzety-lusin-lipschitz', 'def:dzety-whitney-field', 'lem:dzety-ap-meas', 'ex:dzety-dualne', 'thm:dzety-whitney-lusin', 'thm:dzety-whitney-extension', 'lem:dzety-approx-unique', 'thm:dzety-algebra', 'def:dzety-pde', 'def:dzety-ap-limit', 'def:dzety-approx-jet', 'thm:dzety-sobolev', 'ex:dzety-taylor', 'rem:dzety-hess', 'lem:dzety-whitney-cubes'}
+        self.assertEqual(set(labels), set(EXPECTED_LABELS) | NEW_LABELS | jets)
         self.assertEqual([p.name[:2] for p in SOURCES], ["08", "09", "10"])
         self.assertIn(r"\label{thm:rademacher-28}", SOURCES[0].read_text())
         self.assertIn(r"\label{lem:whitney-c1-28}", SOURCES[1].read_text())
