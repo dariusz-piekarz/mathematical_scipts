@@ -5,7 +5,15 @@ import re
 import unittest
 
 ROOT = Path(__file__).resolve().parents[2]
-SOURCE = ROOT / "chapters/pl/geometric_measure_theory/08-wzor-na-pole-powierzchni-krotnosci-i-koobszar.tex"
+SOURCES = tuple(sorted((ROOT / "chapters/pl/geometric_measure_theory").glob("0[89]-*.tex"))) + tuple(sorted((ROOT / "chapters/pl/geometric_measure_theory").glob("10-*.tex")))
+NEW_LABELS = {
+    "ch:gmt08-rademacher", "ch:gmt09-whitney", "thm:gmt08-mcshane",
+    "thm:gmt08-kirszbraun", "ex:gmt08-mcshane", "cor:gmt08-borel-derivative",
+    "thm:gmt08-bilipschitz-pieces", "cor:gmt08-bilipschitz-chain",
+}
+def combined_source():
+    return "\n".join(p.read_text(encoding="utf-8") for p in SOURCES)
+
 
 def transpose(a):
     return list(map(list, zip(*a)))
@@ -27,8 +35,37 @@ EXPECTED_LABELS = ["ch:area-coarea-28","def:k-jacobian-28","def:multiplicity-28"
 
 class Chapter28(unittest.TestCase):
     def test_stable_labels(self):
-        labels = re.findall(r"\\label\{([^}]+)\}", SOURCE.read_text(encoding="utf-8"))
-        self.assertEqual(labels, EXPECTED_LABELS)
+        labels = re.findall(r"\\label\{([^}]+)\}", combined_source())
+        self.assertEqual(len(labels), len(set(labels)))
+        self.assertEqual(set(labels), set(EXPECTED_LABELS) | NEW_LABELS)
+        self.assertEqual([p.name[:2] for p in SOURCES], ["08", "09", "10"])
+        self.assertIn(r"\label{thm:rademacher-28}", SOURCES[0].read_text())
+        self.assertIn(r"\label{lem:whitney-c1-28}", SOURCES[1].read_text())
+        self.assertIn(r"\label{thm:lipschitz-area-coarea-28}", SOURCES[2].read_text())
+
+    def test_mcshane_extremal_extensions(self):
+        points = [Q(-3), Q(-1), Q(2)]
+        values = {a: abs(a) for a in points}
+        grid = [Q(i, 8) for i in range(-48,49)]
+        lo = lambda x: max(values[a]-abs(x-a) for a in points)
+        hi = lambda x: min(values[a]+abs(x-a) for a in points)
+        for a in points:
+            self.assertEqual(lo(a), values[a])
+            self.assertEqual(hi(a), values[a])
+        for x in grid:
+            self.assertLessEqual(lo(x), abs(x))
+            self.assertLessEqual(abs(x), hi(x))
+            for y in grid:
+                self.assertLessEqual(abs(lo(x)-lo(y)), abs(x-y))
+                self.assertLessEqual(abs(hi(x)-hi(y)), abs(x-y))
+
+    def test_regular_piece_lower_bound(self):
+        # A=(2,0)^T, residual bound b/2=1; check lower bound and injection
+        # on exact rational scalar increments with a two-dimensional residual.
+        for h in [Q(i,8) for i in range(-16,17) if i]:
+            for u, v in [(Q(1),Q(0)),(Q(-1),Q(0)),(Q(3,5),Q(4,5)),(Q(-3,5),Q(-4,5))]:
+                self.assertLessEqual(u*u+v*v, 1)
+                self.assertGreaterEqual(((2+u)*h)**2+(v*h)**2,h*h)
 
     def test_gram_reparametrization(self):
         a = [[1,2],[2,1],[0,3]]
@@ -119,7 +156,7 @@ class Chapter28(unittest.TestCase):
                          det(mul(transpose(z),z)))
 
     def test_required_measure_theoretic_steps(self):
-        source = SOURCE.read_text(encoding="utf-8")
+        source = combined_source()
         for term in ("zewnętrzną miarę zero", "Nie wymaga ono", "zupełność miary Lebesgue'a", "Nie zakładamy istnienia krzywej minimalizującej", "borelowską funkcją"):
             self.assertIn(term,source)
 

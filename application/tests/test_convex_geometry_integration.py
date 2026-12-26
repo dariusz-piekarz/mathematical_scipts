@@ -455,8 +455,8 @@ class ConvexGeometryIntegration(unittest.TestCase):
         me=ROOT/"chapters/pl/measure_theory";gmt=ROOT/"chapters/pl/geometric_measure_theory"
         expected={"ME-12::thm:tonelli-12":next(me.glob("12-*.tex")),
                   "GMT-03::thm:hausdorff-lipschitz-26":next(gmt.glob("04-*.tex")),
-                  "GMT-05::thm:lipschitz-area-coarea-28":next(gmt.glob("08-*.tex")),
-                  "GMT-05::lem:c1-general-area-28":next(gmt.glob("08-*.tex"))}
+                  "GMT-05::thm:lipschitz-area-coarea-28":next(gmt.glob("10-*.tex")),
+                  "GMT-05::lem:c1-general-area-28":next(gmt.glob("10-*.tex"))}
         self.assertEqual({r.target for r in doc.references if r.command=="atlasref"},set(expected))
         for target,path in expected.items():
             owner=parse_document(path.read_text(encoding="utf-8"),path.relative_to(ROOT).as_posix())
@@ -510,7 +510,7 @@ class ConvexGeometryIntegration(unittest.TestCase):
             self.assertIn(name,labels)
         me=ROOT/"chapters/pl/measure_theory";gmt=ROOT/"chapters/pl/geometric_measure_theory"
         expected={"ME-14::thm:minkowski-14":next(me.glob("14-*.tex")),
-                  "GMT-06::lem:dg-relative-isoperimetric":next(gmt.glob("09-*.tex"))}
+                  "GMT-06::lem:dg-relative-isoperimetric":next(gmt.glob("11-*.tex"))}
         self.assertEqual({r.target for r in doc.references if r.command=="atlasref"},set(expected))
         for target,path in expected.items():
             owner=parse_document(path.read_text(encoding="utf-8"),path.relative_to(ROOT).as_posix())
@@ -538,8 +538,8 @@ class ConvexGeometryIntegration(unittest.TestCase):
         gmt5=next(gmt.glob("08-*.tex"))
         expected={"ME-12::thm:tonelli-12":next(me.glob("12-*.tex")),
                   "GMT-05::thm:rademacher-28":gmt5,
-                  "GMT-05::thm:lipschitz-area-coarea-28":gmt5,
-                  "GMT-05::lem:c1-general-area-28":gmt5}
+                  "GMT-05::thm:lipschitz-area-coarea-28":next(gmt.glob("10-*.tex")),
+                  "GMT-05::lem:c1-general-area-28":next(gmt.glob("10-*.tex"))}
         self.assertEqual({r.target for r in doc.references if r.command=="atlasref"},set(expected))
         for target,path in expected.items():
             owner=parse_document(path.read_text(encoding="utf-8"),path.relative_to(ROOT).as_posix())
@@ -565,7 +565,7 @@ class ConvexGeometryIntegration(unittest.TestCase):
             self.assertIn(name,labels)
         tg=ROOT/"chapters/pl/topological_groups";gmt=ROOT/"chapters/pl/geometric_measure_theory"
         haar=next(tg.glob("07-*.tex"))
-        expected={"GMT-05::thm:graph-area-28":next(gmt.glob("08-*.tex")),
+        expected={"GMT-05::thm:graph-area-28":next(gmt.glob("10-*.tex")),
                   "ME-12::thm:tonelli-12":next((ROOT/"chapters/pl/measure_theory").glob("12-*.tex")),
                   "GRTOP-07::thm:haar-main-23":haar,
                   "GRTOP-07::thm:haar-unique-23":haar}
@@ -595,7 +595,7 @@ class ConvexGeometryIntegration(unittest.TestCase):
         me=ROOT/"chapters/pl/measure_theory";gmt=ROOT/"chapters/pl/geometric_measure_theory"
         expected={"ME-12::thm:tonelli-12":next(me.glob("12-*.tex")),
                   "ME-13::thm:linear-change-13":next(me.glob("13-*.tex")),
-                  "GMT-05::thm:lipschitz-area-coarea-28":next(gmt.glob("08-*.tex"))}
+                  "GMT-05::thm:lipschitz-area-coarea-28":next(gmt.glob("10-*.tex"))}
         self.assertEqual({r.target for r in doc.references if r.command=="atlasref"},set(expected))
         for target,path in expected.items():
             owner=parse_document(path.read_text(encoding="utf-8"),path.relative_to(ROOT).as_posix())

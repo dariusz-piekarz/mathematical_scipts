@@ -9,8 +9,8 @@ ROOT = Path(__file__).resolve().parents[2]
 ALIASES = ROOT / "application/config/ALIASY_PO_SCALENIACH.json"
 ME_TO_GMT = {
     "ME-24": "GMT-01", "ME-25": "GMT-02", "ME-26": "GMT-04",
-    "ME-27": "GMT-07", "ME-28": "GMT-08", "ME-29": "GMT-09",
-    "ME-30": "GMT-10",
+    "ME-27": "GMT-07", "ME-28": "GMT-10", "ME-29": "GMT-11",
+    "ME-30": "GMT-12",
 }
 
 

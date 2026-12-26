@@ -295,8 +295,8 @@ class GraphCoverageTest(unittest.TestCase):
             "differential_geometry_and_topology/11-tensor-metryczny-dlugosc-i-miara.tex",
             "differential_geometry_and_topology/15-twierdzenie-sarda-i-transwersalnosc.tex",
             "geometric_measure_theory/07-miary-na-rozmaitosciach-ujecie-miarowo-teoretyczne.tex",
-            "geometric_measure_theory/08-wzor-na-pole-powierzchni-krotnosci-i-koobszar.tex",
-            "geometric_measure_theory/10-dzety-od-geometrii-rozniczkowej-do-teorii-miary.tex",
+            "geometric_measure_theory/10-wzor-na-pole-powierzchni-krotnosci-i-koobszar.tex",
+            "geometric_measure_theory/12-dzety-od-geometrii-rozniczkowej-do-teorii-miary.tex",
         )
         expected = (
             ("ME-27", "DG-10", "thm:stokes-formy"),
