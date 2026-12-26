@@ -1,7 +1,7 @@
 # DGR-12 — aproksymacja geometryczna i granice rekonstrukcji
 
 Nieaktywny kandydat, blob
-`26ab9b8834adb2c71db088de2a0d00cd9ecc2497`.
+`23ccdc57fa08212897652d36752786bfcf719006`.
 Podstawa dokładny fragment
 GW-16-DGR-12-granice-rekonstrukcji.tex,
 wszystkie 4 dawne etykiety, skalowanie,
@@ -119,3 +119,6 @@ Skład kumulatywny 110 stron, SHA256
 Oględziny 105–110, 4 odziedziczone
 underfull, brak overfull i ostrzeżeń
 referencji. Bez częściowego PDF.
+
+Globalna delta R3: korekta terminologii bez zmian matematycznych.
+Blob przed korektą: 26ab9b8834adb2c71db088de2a0d00cd9ecc2497; obecny blob podano wyżej.

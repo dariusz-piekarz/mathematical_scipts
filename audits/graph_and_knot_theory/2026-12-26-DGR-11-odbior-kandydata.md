@@ -1,7 +1,7 @@
 # DGR-11 — homologia trwała i filtracje kompleksów
 
 Nieaktywny kandydat, blob
-`c8cc019ae03d86976e878ee3001c8cae7afd1d9c`.
+`6f386df62b1d334da50778032a7a429da8b30524`.
 Podstawa GW56 blob
 `c3fb2816f4de7bdf85a8d87669736bf1bbc3ffcb`,
 całe pozostałe sekcje o filtracjach, kodach
@@ -127,3 +127,6 @@ Skład kumulatywny 104 strony, SHA256
 Oględziny 94–104, 4 łagodne underfull,
 brak overfull i ostrzeżeń referencji.
 Bez częściowego PDF.
+
+Globalna delta R3: korekta terminologii bez zmian matematycznych.
+Blob przed korektą: c8cc019ae03d86976e878ee3001c8cae7afd1d9c; obecny blob podano wyżej.
