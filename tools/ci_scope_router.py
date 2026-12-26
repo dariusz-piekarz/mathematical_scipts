@@ -445,6 +445,17 @@ def route(before,after,changed,*,rtpc_validation_unchanged=False,alias_delta=Non
             # one of these per-chapter finite models is not a TeX dependency.
             reference_test_books |= all_books & {'measure_theory'}
             reasons[p]='registered_me_finite_model_regression'
+        elif (re.fullmatch(r'tools/test_measure_theory_ch(?:0[5-9]|1[0-5])\.py',p) or
+              p in {'tools/test_measure_theory_ch02_finite.py',
+                    'tools/test_measure_theory_ch02_finite_models.py',
+                    'tools/test_measure_theory_ch03_outer.py',
+                    'tools/test_measure_theory_ch03_skeptical.py',
+                    'tools/test_measure_theory_ch04_geometry.py',
+                    'tools/test_measure_theory_ch04_source.py'}):
+            # Standalone ME source/finite-model suites are run by the ME
+            # global regression gate, independently of TeX dependencies.
+            reference_test_books |= all_books & {'measure_theory'}
+            reasons[p]='registered_me_standalone_regression'
         elif p == 'tests/mathematical/integration_theory/chapter-am1-migrated/test_kh_adaptation.py':
             # Executed by the migrated integration regression workflow;
             # its checked book/label targets include the migrated Haar owner.

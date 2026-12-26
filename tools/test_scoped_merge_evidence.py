@@ -289,6 +289,8 @@ class RoutingTests(unittest.TestCase):
         c[1]['measure_theory']=book
         for path in ('tools/tests/test_measure_theory_ch01_audit.py',
                      'tools/tests/test_measure_theory_ch02_audit.py',
+                     'tools/test_measure_theory_ch06.py',
+                     'tools/test_measure_theory_ch03_skeptical.py',
                      'tests/mathematical/integration_theory/chapter-am1-migrated/test_kh_adaptation.py'):
             r=route(c,c,{path})
             self.assertTrue(r['scope_resolved'])
