@@ -124,6 +124,50 @@ class TestHausdorffChapter26(unittest.TestCase):
         self.assertIn(r"\label{thm:gmt04-geometric-calibration}",src)
         self.assertIn(r"\atlasref{GWY-17::gwy:thm:brunn-minkowski}",src)
 
+    def test_box_and_packing_dimension_models(self):
+        # Quantitative check of separated initial reciprocals and tail covering.
+        for n in range(2, 70):
+            r=Fraction(1, 16*n*n)
+            m=2*n
+            pts=[Fraction(1,j) for j in range(1,m+1)]
+            self.assertTrue(all(pts[j]-pts[j+1] > 2*r for j in range(m-1)))
+            k=4*n
+            self.assertEqual(len([j for j in range(1,k+1)]),k)
+            self.assertLessEqual(Fraction(1,k+1),Fraction(1,k))
+            self.assertLessEqual(k + (1/(2*r*k)), 6*n)
+        # Exact free-digit count at the ends of alternating blocks.
+        a=0
+        for j in range(1,10):
+            n=2**(2**j);prev=0 if j==1 else 2**(2**(j-1))
+            if j%2:
+                a+=n-prev
+                self.assertGreaterEqual(Fraction(a,n),1-Fraction(prev,n))
+            else:
+                self.assertLessEqual(Fraction(a,n),Fraction(prev,n))
+        # Prefix counting at small scales; zero completions have dyadic spacing.
+        for n in range(1,12):
+            free=[i for i in range(1,n+1) if i<=4]
+            pts={sum(b*Fraction(1,2**i) for i,b in zip(free,word))
+                 for word in product((0,1),repeat=len(free))}
+            self.assertEqual(len(pts),2**len(free))
+            self.assertTrue(all((x-y)*2**n == int((x-y)*2**n)
+                                for x in pts for y in pts))
+        # Calibration in dimension one: n disjoint intervals of radius 1/(2n)
+        # exactly fill the unit interval up to endpoints and have total diameter 1.
+        for n in range(1,80):
+            r=Fraction(1,2*n)
+            centers=[Fraction(2*i+1,2*n) for i in range(n)]
+            self.assertEqual(centers[0]-r,0)
+            self.assertEqual(centers[-1]+r,1)
+            self.assertTrue(all(b-a==2*r for a,b in zip(centers,centers[1:])))
+            self.assertEqual(sum(2*r for _ in centers),1)
+        src=SOURCE.with_name("05-wymiary-hausdorffa-minkowskiego-i-pakowania.tex").read_text()
+        for label in ("thm:gmt05-box-equivalences","thm:gmt05-packing-outer",
+                      "thm:gmt05-measure-comparison","thm:gmt05-packing-calibration","thm:gmt05-packing-stabilization",
+                      "ex:gmt05-oscillating-dimensions"):
+            self.assertIn(r"\label{"+label+"}",src)
+        self.assertIn(r"\atlasref{GT-11::thm:topog-baire-metryczne}",src)
+
     def test_source(self):
         s="\n".join(x.read_text(encoding="utf8") for x in [SOURCE, SOURCE.with_name("05-wymiary-hausdorffa-minkowskiego-i-pakowania.tex"), SOURCE.with_name("06-frostman-energie-i-fraktale.tex")])
         labels=re.findall(r"\\label\{([^}]+)\}",s)
