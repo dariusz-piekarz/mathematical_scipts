@@ -3494,3 +3494,10 @@ Raport `audits/complex_analysis_i/2026-12-26-AZ1-46-DK01-R3-S3.md`. Baza `efb2cb
 Raport `audits/complex_analysis_i/2026-12-26-AZ1-46-activation.md`. Baza `4a003611d2276568489ec2f88cf0dc323e542836`, rodzic przygotowania `985fbe98537ba833d519e51acc0be9965ea56374`. Aktywny blob `d3309f6d7f15860cd4445055e3ca27dad9439f5a` różni się od szkicu wyłącznie pierwszym komentarzem. Rewalidacja ME-12 (kontrakt Tonellego zachowany, aktualny verified/E3), pozostałych 11 właścicieli bez zmian. 82/82 blobów wejściowych zgodne, 3/3 regresje final_scope i generator manifestu PASS. 50/50 aktywnych; szkic zachowany do formalizacji, formalne R/CI/PDF/E3/DG-01/S otwarte. Zachowano niezwiązane zmiany HA-24.
 
 **AZ1-46 — Następnie:** aktualny odbiór techniczny CI/PDF/resolver i formalizacja, następnie pozostałe formalizacje oraz globalne S, bez ponawiania ważnych audytów.
+
+
+### 26.12.2026 — AZ1-46: odbiór techniczny i formalizacja
+
+Raport `audits/complex_analysis_i/2026-12-26-AZ1-46-final-scope.md`, kandydat `283a18a36e3a9217262eaf0cdb50488d14505fdf`. CI 51968274189 PASS, 90/90 testów, 39 zestawów; resolver 51968274094 PASS, 0 nierozwiązanych/niejednoznacznych odsyłaczy, 0 kolizji wewnątrz skryptu. PDF 671 stron, 15/15 stron AZ1-46 oraz 2 sąsiednie obejrzane, AUX/TOC stabilne, brak błędów składu. E3/DG-01 formalnie przyjęte, DK-01 pass zachowany, R/CI/PDF pass; wycofano identyczny poza komentarzem nieaktywny szkic, regresja 3/3 PASS na kopii lokalnej. 50/50 rozdziałów aktywnych. Pełna bramka aplikacji pozostaje odrębna, globalne S otwarte.
+
+**AZ I — Następnie:** formalizacja AZ1-40 (i uzgodnienie ewentualnych innych nieaktualnych świadectw), następnie globalny S 50 rozdziałów bez ponawiania zgodnych audytów.
