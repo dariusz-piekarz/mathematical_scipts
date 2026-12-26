@@ -130,7 +130,7 @@ def check_source():
                  r"\mathds{1}")
     assert all(x not in source for x in forbidden)
     assert "Niech $(X,\\mathcal F,\\mu)$ będzie przestrzenią z miarą,\na $(f_n)_{n\\ge1}$" in source
-    assert "na mocy twierdzenia\n\\ref{thm:composition-measurable}" in source
+    assert re.search(r"na mocy\s+twierdzenia\s+\\ref\{thm:composition-measurable\}", source)
     assert "Niech $(X,\\mathcal F)$ będzie przestrzenią mierzalną.\nJeżeli $(f_n)_{n\\ge1}$" in source
     assert "Dla $X=\\varnothing$ dopuszczamy reprezentację jako pustą sumę" in source
     assert "Dla $X=\\varnothing$ obie strony równoważności zachodzą" in source
