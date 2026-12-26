@@ -278,6 +278,8 @@ def expected_owner(source, historical_target, label):
         "thm:rectifiable-decomposition-29",
     }:
         return "GMT-12"
+    if historical_target == "ME-29" and name in {'eq:BV-coarea-full-29', 'thm:BV-coarea-full-29', 'ch:gmt17-bv-residual', 'lem:BV-smooth-levels', 'cor:BV-coarea-weighted-29', 'lem:current-boundary-square-29', 'def:current-29', 'thm:BV-layercake-29', 'lem:BV-level-meas-auditVI'}:
+        return "GMT-22"
     if historical_target == "ME-29" and name in {'lem:BV-level-meas-auditVI', 'ch:gmt17-bv-residual', 'lem:current-boundary-square-29', 'def:current-29', 'lem:BV-smooth-levels', 'rem:dzety-bv', 'cor:BV-coarea-weighted-29', 'thm:BV-coarea-full-29', 'eq:BV-coarea-full-29', 'thm:BV-layercake-29'}:
         return "GMT-21"
     if historical_target == "ME-29" and name in {'lem:dg-ball-cut', 'thm:BV-coarea-full-29', 'lem:BV-smooth-levels', 'lem:dg-rectifiability', 'rem:dzety-bv', 'lem:dg-relative-isoperimetric', 'lem:dg-blowup', 'def:current-29', 'thm:de-giorgi-structure-29', 'ch:gmt17-bv-residual', 'lem:dg-density-identification', 'eq:BV-coarea-full-29', 'lem:current-boundary-square-29', 'lem:BV-level-meas-auditVI', 'thm:BV-layercake-29', 'cor:BV-coarea-weighted-29', 'lem:dg-density'}:
