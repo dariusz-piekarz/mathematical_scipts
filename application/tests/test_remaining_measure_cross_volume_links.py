@@ -30,6 +30,7 @@ EXPECTED = {
     "ME-24": {"LA-12::thm:lin12-cauchy-schwarz"},
     "ME-29": {"PDE-07::def:pde7-derivative", "DT-03::def:distribution19",
               "DG-11::ch:metryka-riemannowska"},
+    "GMT-15": {"FA-13::thm:riesz-hilbert13", "GRTOP-07::thm:haar-main-23"},
 }
 
 
@@ -40,7 +41,7 @@ class RemainingMeasureCrossVolumeLinks(unittest.TestCase):
                       "AM1-33::ma1:thm:parameter-differentiation": "AM1-33"}
         required = {(canonical_owner(src), lab, am1_owners.get(lab, canonical_owner(lab.split("::", 1)[0])))
                     for src, labels in EXPECTED.items() for lab in labels}
-        self.assertEqual(len(required), 22)
+        self.assertEqual(len(required), 24)
         wanted = {canonical_owner(src) for src in EXPECTED} | {dst for _, _, dst in required}
         catalog = json.loads((ROOT / "catalog/books.json").read_text(encoding="utf-8"))
         with tempfile.TemporaryDirectory() as temp:
