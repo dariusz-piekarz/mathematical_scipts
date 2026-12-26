@@ -12,7 +12,7 @@ from itertools import product
 from math import gcd
 from pathlib import Path
 
-BASE=Path(__file__).resolve().parents[2]/"chapters/pl/graph_and_knot_theory"
+BASE=Path(__file__).resolve().parents[2]/"sources/pl/gw_split_2026_12_25/legacy"/"chapters/pl/graph_and_knot_theory"
 
 
 def cp_linking_metabolizers():

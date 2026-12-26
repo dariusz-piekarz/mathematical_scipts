@@ -125,12 +125,12 @@ jobs:
           python3 - <<'PY'
           from pathlib import Path
           import re
-          root = Path('books/pl')
+          root = Path('sources/pl/gw_split_2026_12_25/legacy/books/pl')
           source = (root / 'graph_and_knot_theory.tex').read_text(encoding='utf-8')
           matches = re.findall(r'\\input\{../../chapters/pl/graph_and_knot_theory/[^}]+\}', source)
           import json
           listed = next(b["chapters"] for b in json.loads(
-              Path("catalog/books.json").read_text(encoding="utf-8"))["books"]
+              Path("sources/pl/gw_split_2026_12_25/legacy/catalog/books.json").read_text(encoding="utf-8"))["books"]
               if b["id"] == "graph_and_knot_theory")
           assert [item[len('\\input{../../'):-1] for item in matches] == listed
           ids = [Path(path).name.split("-", 1)[0] for path in listed]
@@ -173,7 +173,7 @@ jobs:
           (root / 'graph_and_knot_algorithms_ci.tex').write_text(text, encoding='utf-8')
           PY
       - name: Compile three times and reject unstable references / layout
-        working-directory: books/pl
+        working-directory: sources/pl/gw_split_2026_12_25/legacy/books/pl
         run: |
           pdflatex -interaction=nonstopmode -halt-on-error -file-line-error graph_and_knot_algorithms_ci.tex > graph_algorithms_pass1.txt
           pdflatex -interaction=nonstopmode -halt-on-error -file-line-error graph_and_knot_algorithms_ci.tex > graph_algorithms_pass2.txt
@@ -214,8 +214,8 @@ jobs:
           name: graph-and-knot-expanders-pdf
           if-no-files-found: warn
           path: |
-            books/pl/graph_and_knot_algorithms_ci.pdf
-            books/pl/graph_and_knot_algorithms_ci.log
-            books/pl/graph_algorithms_pass*.txt
+            sources/pl/gw_split_2026_12_25/legacy/books/pl/graph_and_knot_algorithms_ci.pdf
+            sources/pl/gw_split_2026_12_25/legacy/books/pl/graph_and_knot_algorithms_ci.log
+            sources/pl/gw_split_2026_12_25/legacy/books/pl/graph_algorithms_pass*.txt
             books/pl/graph_algorithms_layout.txt
             books/pl/graph_algorithms_pdfinfo.txt

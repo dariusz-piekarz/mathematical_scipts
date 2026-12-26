@@ -7,7 +7,7 @@ import re
 from collections import deque
 from pathlib import Path
 
-ROOT = Path(__file__).resolve().parents[2]
+ROOT = Path(__file__).resolve().parents[2]/"sources/pl/gw_split_2026_12_25/legacy"
 REL = "chapters/pl/graph_and_knot_theory/37-algorytmiczne-przeszukiwanie-grafow-bfs-dfs.tex"
 
 def components(adj):

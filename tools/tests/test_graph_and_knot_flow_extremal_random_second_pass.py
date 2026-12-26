@@ -214,7 +214,7 @@ def verify_source_hypotheses():
     accidentally reverts to the erroneous statement, even if path-oracle
     tests continue to pass.
     """
-    root = Path(__file__).resolve().parents[2]
+    root = Path(__file__).resolve().parents[2]/"sources/pl/gw_split_2026_12_25/legacy"
     path = root / "chapters/pl/graph_and_knot_theory/40-algorytmy-przeplywowe-ford-fulkerson-edmonds-karp-dinic.tex"
     chapter = path.read_text(encoding="utf-8")
     label = r"\label{thm:tg-flow-integral-paths}"

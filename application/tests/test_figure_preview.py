@@ -60,7 +60,7 @@ class FigurePreviewTests(unittest.TestCase):
         template = (renderer.ROOT / "config/preambles/GW.tex").read_text(encoding="utf-8-sig")
         self.assertEqual(template.strip(), book.split(r"\begin{document}", 1)[0].strip())
         source = r"\begin{tikzpicture}\node[tgBlueVertex] (a) at (0,0) {}; \draw[tgEdge] (a)--(1,1);\end{tikzpicture}"
-        header = renderer.preamble("GW-01", source, next(iter(renderer.figures(source))))
+        header = renderer.preamble("GRF-01", source, next(iter(renderer.figures(source))))
         for declaration in (r"\definecolor{tgBlue}", r"tgBlueVertex/.style", r"tgEdge/.style", r"\definecolor{ktInk}"):
             self.assertIn(declaration, header)
 
@@ -79,7 +79,7 @@ class FigurePreviewTests(unittest.TestCase):
         source = r'\begin{tikzpicture}\node {$\llbracket p\rrbracket$};\end{tikzpicture}'
         self.assertIn(r'\usepackage{stmaryrd}', renderer.preamble('ALG-08', source))
         self.assertIn(r'\usepackage{stmaryrd}', renderer.preamble('LST-35', SOURCE))
-        self.assertNotIn(r'\usepackage{stmaryrd}', renderer.preamble('GW-01', SOURCE))
+        self.assertNotIn(r'\usepackage{stmaryrd}', renderer.preamble('GRF-01', SOURCE))
 
     def test_math_package_imports_are_allowlisted(self):
         with tempfile.TemporaryDirectory() as temp:

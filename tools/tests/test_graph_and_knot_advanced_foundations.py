@@ -15,7 +15,7 @@ from collections import deque
 import json
 import re
 
-ROOT = Path(__file__).resolve().parents[2]
+ROOT = Path(__file__).resolve().parents[2]/"sources/pl/gw_split_2026_12_25/legacy"
 
 
 def pairs(n):

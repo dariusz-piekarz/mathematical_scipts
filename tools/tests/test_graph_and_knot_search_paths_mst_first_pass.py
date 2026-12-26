@@ -10,7 +10,7 @@ from math import inf
 from pathlib import Path
 from random import Random
 
-ROOT=Path(__file__).resolve().parents[2]/"chapters/pl/graph_and_knot_theory"
+ROOT=Path(__file__).resolve().parents[2]/"sources/pl/gw_split_2026_12_25/legacy"/"chapters/pl/graph_and_knot_theory"
 RANDOM=Random(20261123028)
 
 

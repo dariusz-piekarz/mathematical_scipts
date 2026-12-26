@@ -18,7 +18,7 @@ from pathlib import Path
 from random import Random
 
 SEED=Random(20261123030)
-ROOT=Path(__file__).resolve().parents[2]/"chapters/pl/graph_and_knot_theory"
+ROOT=Path(__file__).resolve().parents[2]/"sources/pl/gw_split_2026_12_25/legacy"/"chapters/pl/graph_and_knot_theory"
 
 
 def maxflow(n,arcs,s=0,t=None):

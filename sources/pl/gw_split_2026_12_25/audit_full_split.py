@@ -11,6 +11,15 @@ def blob(p):
     b=p.read_bytes()
     return hashlib.sha1(f"blob {len(b)}\0".encode()+b).hexdigest()
 def tree_blob(path):
+    if path.startswith("chapters/pl/graph_and_knot_theory/"):
+        archived=str((stage/"legacy"/path).relative_to(root))
+        archived_entry=subprocess.check_output(["git","ls-tree","HEAD",archived],cwd=root,text=True).strip()
+        if archived_entry:
+            return archived_entry.split()[2]
+    if path.startswith("application/frontend/plots/"):
+        archived=str((stage/"legacy/plots"/Path(path).name).relative_to(root))
+        archived_entry=subprocess.check_output(["git","ls-tree","HEAD",archived],cwd=root,text=True).strip()
+        if archived_entry:return archived_entry.split()[2]
     out=subprocess.check_output(["git","ls-tree","HEAD",path],cwd=root,text=True).strip()
     assert " blob " in out,(path,out)
     return out.split()[2]

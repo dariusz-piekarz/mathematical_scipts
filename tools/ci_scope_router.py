@@ -123,11 +123,14 @@ MIGRATION_REFERENCE_BOOKS = {'commutative_algebra','abstract_algebra',
                              'differential_algebra','galois_theory'}
 ALGEBRA_BOOKS = {'abstract_algebra','commutative_algebra','galois_theory','differential_algebra','representation_theory',
                  'lie_algebras','category_theory','linear_algebra'}
+# Exact graph/knot split asset ownership, including retained residual.
+GRAPH_SPLIT_PLOT_OWNERS = {'application/frontend/plots/gw_43_random_walk.html': 'graph_theory', 'application/frontend/plots/gw_45_tournament_path.html': 'graph_theory', 'application/frontend/plots/gw_10_minor.html': 'graph_theory', 'application/frontend/plots/gw_12_tutte.html': 'graph_theory', 'application/frontend/plots/gw_01_havel.html': 'graph_theory', 'application/frontend/plots/gw_01_graph_products.html': 'graph_theory', 'application/frontend/plots/gw_02_prufer.html': 'graph_theory', 'application/frontend/plots/gw_02_fundamental_cycles_archive.html': 'graph_theory', 'application/frontend/plots/gw_02_trees_forests.html': 'graph_theory', 'application/frontend/plots/gw_02_rooted_tree.html': 'graph_theory', 'application/frontend/plots/gw_02_bridges.html': 'graph_theory', 'application/frontend/plots/gw_03_euler_hamilton.html': 'graph_theory', 'application/frontend/plots/gw_03_hierholzer.html': 'graph_theory', 'application/frontend/plots/gw_05_konig.html': 'graph_theory', 'application/frontend/plots/gw_05_hamilton.html': 'graph_theory', 'application/frontend/plots/gw_05_dirac.html': 'graph_theory', 'application/frontend/plots/gw_matching.html': 'graph_theory', 'application/frontend/plots/gw_05_hall.html': 'graph_theory', 'application/frontend/plots/gw_08_cycle_spectrum.html': 'graph_theory', 'application/frontend/plots/gw_08_kirchhoff.html': 'graph_theory', 'application/frontend/plots/gw_08_hodge.html': 'graph_theory', 'application/frontend/plots/gw_44_avl_rotations.html': 'graph_algorithms', 'application/frontend/plots/gw_46_blossom_contraction.html': 'graph_algorithms', 'application/frontend/plots/gw_37_bfs_dfs_archive.html': 'graph_algorithms', 'application/frontend/plots/gw_topological.html': 'graph_algorithms', 'application/frontend/plots/gw_37_tarjan_low.html': 'graph_algorithms', 'application/frontend/plots/gw_dijkstra.html': 'graph_algorithms', 'application/frontend/plots/gw_astar.html': 'graph_algorithms', 'application/frontend/plots/gw_38_bellman_ford.html': 'graph_algorithms', 'application/frontend/plots/gw_38_floyd_warshall.html': 'graph_algorithms', 'application/frontend/plots/gw_39_prim.html': 'graph_algorithms', 'application/frontend/plots/gw_39_kruskal_archive.html': 'graph_algorithms', 'application/frontend/plots/gw_maxflow.html': 'graph_algorithms', 'application/frontend/plots/gw_40_edmonds_karp.html': 'graph_algorithms', 'application/frontend/plots/gw_40_dinic.html': 'graph_algorithms', 'application/frontend/plots/gw_bst.html': 'graph_algorithms', 'application/frontend/plots/gw_02_red_black.html': 'graph_algorithms', 'application/frontend/plots/gw_21_satellite.html': 'topological_graph_theory', 'application/frontend/plots/gw_21_jsj_graph.html': 'topological_graph_theory', 'application/frontend/plots/gw_21_jsj_loop.html': 'topological_graph_theory', 'application/frontend/plots/d4_e8.html': 'topological_graph_theory', 'application/frontend/plots/gw_25_kirby_basis_archive.html': 'topological_graph_theory', 'application/frontend/plots/gw_coloring.html': 'topological_graph_theory', 'application/frontend/plots/gw_10_kuratowski.html': 'topological_graph_theory', 'application/frontend/plots/gw_11_planar_dual.html': 'topological_graph_theory', 'application/frontend/plots/gw_13_annulus.html': 'topological_graph_theory', 'application/frontend/plots/gw_13_genus2.html': 'topological_graph_theory', 'application/frontend/plots/aa_07_cayley.html': 'topological_graph_theory', 'application/frontend/plots/gw_09_planar_faces_archive.html': 'topological_graph_theory', 'application/frontend/plots/dg_18_reeb_torus.html': 'discrete_geometry', 'application/frontend/plots/gw_15_morse_collapse.html': 'discrete_geometry', 'application/frontend/plots/gw_16_skeleton_homology.html': 'discrete_geometry', 'application/frontend/plots/gw_20_tubular_trefoil.html': 'knot_theory', 'application/frontend/plots/gw_20_dehn_slope.html': 'knot_theory', 'application/frontend/plots/gw_20_figure_eight.html': 'knot_theory', 'application/frontend/plots/gw_22_connected_sum.html': 'knot_theory', 'application/frontend/plots/gw_18_borromean.html': 'knot_theory', 'application/frontend/plots/gw_18_hopf_surface.html': 'knot_theory', 'application/frontend/plots/gw_18_mirror.html': 'knot_theory', 'application/frontend/plots/gw_18_braid_closure.html': 'knot_theory', 'application/frontend/plots/gw_18_fox.html': 'knot_theory', 'application/frontend/plots/gw_18_wirtinger.html': 'knot_theory', 'application/frontend/plots/gw_18_kauffman.html': 'knot_theory', 'application/frontend/plots/gw_02_reidemeister.html': 'knot_theory', 'application/frontend/plots/gw_04_seifert.html': 'knot_theory', 'application/frontend/plots/gw_18_torus_knots_links_archive.html': 'knot_theory', 'application/frontend/plots/gw_19_tait_checkerboard.html': 'knot_theory', 'application/frontend/plots/gw_19_tait_duality_archive.html': 'knot_theory', 'application/frontend/plots/gw_22_hopf_link.html': 'graph_and_knot_theory', 'application/frontend/plots/gw_23_plumbing_chain_archive.html': 'topological_graph_theory'}
 # Exact existing per-book reader preambles; unknown names are not silently exempted.
 PREAMBLES = {'AA':'abstract_algebra','AP':'commutative_algebra','TR':'representation_theory','LIE':'lie_algebras','DA':'differential_algebra',
              'TG':'galois_theory','TOP':'algebraic_topology','KAT':'category_theory','DG':'differential_geometry_and_topology',
              'DT':'distribution_theory','HA':'harmonic_analysis','FA':'functional_analysis','OP':'operator_theory',
-             'GT':'general_topology','GW':'graph_and_knot_theory','LA':'linear_algebra','TS':'control_theory',
+             'GT':'general_topology','GW':'graph_and_knot_theory','GRF':'graph_theory','AGRF':'graph_algorithms',
+             'TGRF':'topological_graph_theory','DGR':'discrete_geometry','TWZ':'knot_theory','LA':'linear_algebra','TS':'control_theory',
              'LST':'logic_and_set_theory','MMT':'metamathematics','NCL':'nonclassical_logic','ME':'measure_theory','GRTOP':'topological_groups','GLR':'lie_groups','GMK':'model_geometries',
              'GMT':'geometric_measure_theory','MOD':'model_theory','PDE':'partial_differential_equations',
              'P1':'probability_volume_i','P2':'probability_volume_ii','P3':'probability_volume_iii','P4':'probability_volume_iv',
@@ -293,6 +296,9 @@ def route(before,after,changed,*,rtpc_validation_unchanged=False,alias_delta=Non
         paths['.github/workflows/convex-analysis-validation.yml']={'convex_analysis'}
     if 'mathematical_programming' in all_books:
         paths['.github/workflows/mathematical-programming-validation.yml']={'mathematical_programming'}
+    graph_split_books=all_books & {'graph_and_knot_theory','graph_theory','graph_algorithms','topological_graph_theory','discrete_geometry','knot_theory'}
+    if 'graph_theory' in all_books:
+        paths['.github/workflows/graph-knot-split-validation.yml']=graph_split_books
     if 'model_geometries' in all_books:
         paths['.github/workflows/model-geometries-validation.yml']={'model_geometries'}
         paths['application/tests/test_model_geometries_integration.py']={'model_geometries'}
@@ -358,6 +364,9 @@ def route(before,after,changed,*,rtpc_validation_unchanged=False,alias_delta=Non
             reasons[p]='independent_alg_legacy_pdf_contract'
         elif p in {'tools/ci_atlas_scope.py', '.github/workflows/mathematical-library-app.yml'}:
             reasons[p]='independent_atlas_scope_contract'
+        elif p in GRAPH_SPLIT_PLOT_OWNERS and GRAPH_SPLIT_PLOT_OWNERS[p] in all_books:
+            reference_test_books.add(GRAPH_SPLIT_PLOT_OWNERS[p])
+            reasons[p]='registered_graph_split_interactive_input'
         elif p in PDF_CONTRACT_ONLY:
             reasons[p]='independent_pdf_contract_input'
         elif p in REFERENCE_GATE_ONLY:
@@ -503,6 +512,10 @@ def route(before,after,changed,*,rtpc_validation_unchanged=False,alias_delta=Non
             reference_test_books.add('graph_and_knot_theory')
             reasons[p]='registered_gw_chapter_model_input'
         elif p in {'.github/workflows/graph-and-knot-gw44.yml',
+                   'application/frontend/plots/gw_44_avl_rotations.html'} and 'graph_algorithms' in all_books:
+            reference_test_books.add('graph_algorithms')
+            reasons[p]='registered_agrf05_reader_and_model_input'
+        elif p in {'.github/workflows/graph-and-knot-gw44.yml',
                    'application/frontend/plots/gw_44_avl_rotations.html'} and 'graph_and_knot_theory' in all_books:
             # GW44's exact standalone model/browser inputs. No TeX dependency.
             reference_test_books.add('graph_and_knot_theory')
@@ -520,6 +533,17 @@ def route(before,after,changed,*,rtpc_validation_unchanged=False,alias_delta=Non
             # API display/Reader changes require the common reference surface, not PDF compilation.
             full=True
             reasons[p]='shared_reader_api_implementation'
+        elif p in {'application/tests/test_figure_preview.py','application/tests/test_portable_preamble_sync.py'}:
+            full=True
+            reasons[p]='shared_reader_and_preamble_regression'
+        elif p=='catalog/topic_registry.json':
+            reference_test_books |= graph_split_books
+            reasons[p]='topic_registry_graph_split_delta'
+        elif (p.startswith('sources/pl/gw_split_2026_12_25/') or
+              p in {'tools/tests/test_graph_knot_split_integration.py', 'application/tests/browser_graph_knot_split.py',
+                    'application/scripts/audit_graph_figure_previews.py'}):
+            reference_test_books |= graph_split_books
+            reasons[p]='registered_graph_split_evidence_and_regression'
         elif p=='application/backend/latex_parser.py':
             # Parser changes can alter the identity and resolution of every
             # document. Keep both indices and all reference checks; this is

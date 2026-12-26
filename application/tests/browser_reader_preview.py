@@ -263,7 +263,7 @@ with sync_playwright() as pw:
                   r"\addcontentsline {toc}{chapter}{Wstęp \textbf{do grafów}}"
                   r"\addtocontents{toc}{\protect\smallskip}"
                   "\n\nDalszy tekst.")
-    page.evaluate("latex => renderSimplified(latex, 'GW-01')", toc_source)
+    page.evaluate("latex => renderSimplified(latex, 'GRF-01')", toc_source)
     assert box.locator('h2').count() == 1
     assert box.locator('h2').inner_text() == 'Wstęp do grafów'
     assert box.inner_text().count('Wstęp') == 1
@@ -1474,10 +1474,12 @@ with sync_playwright() as pw:
         host.locator('.atlas-plot-toggle').click()
     # Real graph chapters: every figure must decode, not merely insert a placeholder.
     for module, filename, expected in (
-        ('GW-01', '01-podstawy-teorii-grafow.tex', 10),
-        ('GW-02', '02-drzewa-mosty-i-cykle-fundamentalne.tex', 10),
+        ('GRF-01', '01-podstawy-teorii-grafow.tex', 10),
+        ('GRF-02', '02-drzewa-lasy-mosty-i-cykle-fundamentalne.tex', 6),
+        ('AGRF-03', '03-binarne-drzewa-poszukiwan.tex', 2),
+        ('AGRF-04', '04-drzewa-czerwono-czarne.tex', 2),
     ):
-        source = (ROOT.parent / 'chapters/pl/graph_and_knot_theory' / filename).read_text(encoding='utf-8')
+        source = (ROOT.parent / 'chapters/pl' / ('graph_theory' if module.startswith('GRF-') else 'graph_algorithms') / filename).read_text(encoding='utf-8')
         page.evaluate("([latex, code]) => renderSimplified(latex, code)", [source, module])
         assert box.locator('.atlas-tikz-preview').count() == expected, module
         page.wait_for_function(

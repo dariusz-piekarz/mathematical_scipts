@@ -11,7 +11,7 @@ from itertools import combinations, permutations, product
 from math import gcd
 from pathlib import Path
 
-ROOT=Path(__file__).resolve().parents[2]
+ROOT=Path(__file__).resolve().parents[2]/"sources/pl/gw_split_2026_12_25/legacy"
 DIR=ROOT/"chapters/pl/graph_and_knot_theory"
 
 

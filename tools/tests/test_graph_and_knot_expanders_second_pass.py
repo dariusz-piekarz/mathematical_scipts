@@ -15,7 +15,7 @@ from pathlib import Path
 from random import Random
 
 RNG = Random(20261124033)
-ROOT = Path(__file__).resolve().parents[2]
+ROOT = Path(__file__).resolve().parents[2]/"sources/pl/gw_split_2026_12_25/legacy"
 TEX = ROOT / "chapters/pl/graph_and_knot_theory/43-ekspandery-widmo-laplasjanu-i-spacery-losowe.tex"
 
 

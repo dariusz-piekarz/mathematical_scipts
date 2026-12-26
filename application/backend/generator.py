@@ -26,6 +26,7 @@ PROJECT_TEMPLATE_KEYS = {
     'AM2': 'AM2',
     'AZ1': 'AZ1',
     'ALG': 'ALG', 'AT': 'ALG', 'TOP': 'TOP', 'GW': 'GW',
+    'GRF': 'GRF', 'AGRF': 'AGRF', 'TGRF': 'TGRF', 'DGR': 'DGR', 'TWZ': 'TWZ',
     'KAT': 'KAT', 'MOD': 'MOD', 'CAL': 'CAL', 'NCL': 'NCL', 'MMT': 'MMT',
     'P1': 'P1', 'P2': 'P2', 'P3': 'P3', 'P4': 'P4',
     'AP': 'AP', 'AA': 'AA', 'DG': 'DG', 'FA': 'FA', 'OP': 'OP', 'DT': 'DT', 'HA': 'HA', 'ME': 'ME',

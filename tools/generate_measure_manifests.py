@@ -10,12 +10,14 @@ ROOT = Path(__file__).resolve().parents[1]
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--check", action="store_true")
-    parser.add_argument("--book", choices=("ME", "GMT", "GRTOP", "GLR", "GMK", "AA", "AP", "TG", "TR", "RU", "RRZ", "LIE", "DA", "AL", "TS", "ALG", "ALG-II", "ALG-III", "AZ1", "GWY", "AWY", "PRMO"))
+    parser.add_argument("--book", choices=("ME", "GMT", "GRTOP", "GLR", "GMK", "AA", "AP", "TG", "TR", "RU", "RRZ", "LIE", "DA", "AL", "TS", "ALG", "ALG-II", "ALG-III", "AZ1", "GWY", "AWY", "PRMO", "GW", "GRF", "AGRF", "TGRF", "DGR", "TWZ"))
     parser.add_argument("--batch-size", type=int, default=5)
     args = parser.parse_args()
     if args.batch_size < 1:
         parser.error("--batch-size must be positive")
-    selected = {"GRTOP": "topological_groups", "GLR": "lie_groups", "GMK": "model_geometries", "ME": "measure_theory", "GMT": "geometric_measure_theory", "AA": "abstract_algebra", "AP": "commutative_algebra", "TG": "galois_theory", "TR": "representation_theory", "RU": "fractional_calculus", "RRZ": "ordinary_differential_equations", "LIE": "lie_algebras", "DA": "differential_algebra", "AL": "linear_algebra", "TS": "control_theory", "ALG": "algebraic_geometry", "ALG-II": "algebraic_geometry_volume_ii", "ALG-III": "algebraic_geometry_volume_iii", "AZ1": "complex_analysis_i", "GWY": "convex_geometry", "AWY": "convex_analysis", "PRMO": "mathematical_programming"}
+    selected = {"GRTOP": "topological_groups", "GLR": "lie_groups", "GMK": "model_geometries", "ME": "measure_theory", "GMT": "geometric_measure_theory", "AA": "abstract_algebra", "AP": "commutative_algebra", "TG": "galois_theory", "TR": "representation_theory", "RU": "fractional_calculus", "RRZ": "ordinary_differential_equations", "LIE": "lie_algebras", "DA": "differential_algebra", "AL": "linear_algebra", "TS": "control_theory", "ALG": "algebraic_geometry", "ALG-II": "algebraic_geometry_volume_ii", "ALG-III": "algebraic_geometry_volume_iii", "AZ1": "complex_analysis_i", "GWY": "convex_geometry", "AWY": "convex_analysis", "PRMO": "mathematical_programming", "GW": "graph_and_knot_theory",
+                "GRF": "graph_theory", "AGRF": "graph_algorithms", "TGRF": "topological_graph_theory",
+                "DGR": "discrete_geometry", "TWZ": "knot_theory"}
     books = json.loads((ROOT / "catalog/books.json").read_text(encoding="utf-8"))["books"]
     failed = False
     def record(path):

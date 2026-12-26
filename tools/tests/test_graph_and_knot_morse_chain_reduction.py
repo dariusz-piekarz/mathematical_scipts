@@ -158,7 +158,7 @@ def test_tree_cotree():
 
 def test_source():
     from pathlib import Path
-    source=(Path(__file__).resolve().parents[2]/
+    source=(Path(__file__).resolve().parents[2]/"sources/pl/gw_split_2026_12_25/legacy"/
             "chapters/pl/graph_and_knot_theory/15-dyskretna-teoria-morse-a-formana.tex")
     text=source.read_text(encoding="utf-8")
     assert r"\label{thm:tg-forman-algebraic-cancellation}" in text

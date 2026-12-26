@@ -9,7 +9,7 @@ transversality, compactness or wall crossing.
 from itertools import product
 from pathlib import Path
 
-ROOT = Path(__file__).resolve().parents[2]/"chapters/pl/graph_and_knot_theory"
+ROOT = Path(__file__).resolve().parents[2]/"sources/pl/gw_split_2026_12_25/legacy"/"chapters/pl/graph_and_knot_theory"
 
 
 def index_parity_examples():

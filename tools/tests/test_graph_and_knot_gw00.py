@@ -3,7 +3,7 @@
 from pathlib import Path
 import re,json
 def run():
-    root=Path(__file__).resolve().parents[2]
+    root=Path(__file__).resolve().parents[2]/"sources/pl/gw_split_2026_12_25/legacy"
     want="00 01 02 44 03 45 04 05 46 37 38 39 47 40 48 49 41 42 43 06 07 50 08 51 09 10 52 53 11 12 13 54 14 15 56 16 55 17 57 18 58 19 60 61 20 64 59 21 22 62 23 24 25 63 26 27 65 66 28 29 30 31 32 33 34".split()
     bk=(root/'books/pl/graph_and_knot_theory.tex').read_text()
     order=re.findall(r'\\input\{\.\./\.\./(chapters/pl/graph_and_knot_theory/[^}]+)\}',bk)

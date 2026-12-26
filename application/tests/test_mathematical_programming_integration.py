@@ -868,9 +868,14 @@ class ProgrammingIntegration(unittest.TestCase):
                 labels.update(l.name for l in old.labels)
         refs={r.target for r in doc.references if r.command=="atlasref"}
         self.assertEqual(len(refs),16)
-        families={"GW":"graph_and_knot_theory","GWY":"convex_geometry","TS":"control_theory"}
+        families={"GW":"graph_and_knot_theory","GWY":"convex_geometry","TS":"control_theory",
+                  "GRF":"graph_theory","AGRF":"graph_algorithms","TGRF":"topological_graph_theory",
+                  "DGR":"discrete_geometry","TWZ":"knot_theory"}
+        alias_rows=json.loads((ROOT/"application/config/ALIASY_PO_SCALENIACH.json").read_text())["qualified_label_aliases"]
+        aliases={(r["old_document"],r["old_label"]):(r["target_document"],r["target_label"]) for r in alias_rows}
         for ref in refs:
             mod,label=ref.split("::")
+            mod,label=aliases.get((mod,label),(mod,label))
             family=mod.split("-")[0]
             path=next((root/families[family]).glob(mod.split("-")[1]+"-*.tex"))
             owner=parse_document(path.read_text(encoding="utf-8"),path.relative_to(ROOT).as_posix())

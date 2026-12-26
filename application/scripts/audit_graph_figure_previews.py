@@ -33,7 +33,9 @@ def verify_png(path: Path) -> None:
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--book", default="graph_and_knot_theory",
-                        choices=("graph_and_knot_theory", "mathematical_analysis_ii"))
+                        choices=("graph_and_knot_theory", "mathematical_analysis_ii",
+                                 "graph_theory", "graph_algorithms", "topological_graph_theory",
+                                 "discrete_geometry", "knot_theory"))
     parser.add_argument("--report", type=Path, required=True)
     args = parser.parse_args()
     catalog = json.loads((ROOT.parent / "catalog/books.json").read_text(encoding="utf-8"))

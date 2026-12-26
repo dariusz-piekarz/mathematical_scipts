@@ -36,6 +36,8 @@ class PortablePreambleSyncTests(unittest.TestCase):
             "FSG": "function_space_geometry",
             "GT": "general_topology",
             "GW": "graph_and_knot_theory",
+            "GRF": "graph_theory", "AGRF": "graph_algorithms",
+            "TGRF": "topological_graph_theory", "DGR": "discrete_geometry", "TWZ": "knot_theory",
             "KAT": "category_theory",
             "LA": "linear_algebra",
             "LST": "logic_and_set_theory",

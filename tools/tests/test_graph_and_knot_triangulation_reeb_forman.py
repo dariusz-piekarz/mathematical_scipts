@@ -10,7 +10,7 @@ from collections import Counter
 from itertools import combinations, product
 from pathlib import Path
 
-ROOT = Path(__file__).resolve().parents[2]
+ROOT = Path(__file__).resolve().parents[2]/"sources/pl/gw_split_2026_12_25/legacy"
 BASE = ROOT / "chapters/pl/graph_and_knot_theory"
 
 

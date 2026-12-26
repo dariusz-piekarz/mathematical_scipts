@@ -14,7 +14,7 @@ from heapq import heappush, heappop
 from math import inf
 from pathlib import Path
 
-ROOT = Path(__file__).resolve().parents[2]
+ROOT = Path(__file__).resolve().parents[2]/"sources/pl/gw_split_2026_12_25/legacy"
 CHAPTER = "chapters/pl/graph_and_knot_theory/39-minimalne-drzewa-rozpinajace-prim-kruskal-dsu.tex"
 
 

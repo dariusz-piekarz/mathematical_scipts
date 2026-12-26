@@ -1,0 +1,188 @@
+name: Graph and knot split - canonical volumes and Reader
+
+on:
+  push:
+    branches: [biblioteka-matematyczna-iteracja-6]
+    paths:
+      - 'chapters/pl/graph_theory/**'
+      - 'chapters/pl/graph_algorithms/**'
+      - 'chapters/pl/topological_graph_theory/**'
+      - 'chapters/pl/discrete_geometry/**'
+      - 'chapters/pl/knot_theory/**'
+      - 'chapters/pl/graph_and_knot_theory/**'
+      - 'books/pl/graph_theory.tex'
+      - 'books/pl/graph_algorithms.tex'
+      - 'books/pl/topological_graph_theory.tex'
+      - 'books/pl/discrete_geometry.tex'
+      - 'books/pl/knot_theory.tex'
+      - 'books/pl/graph_and_knot_theory.tex'
+      - 'catalog/graph_theory_manifest.json'
+      - 'catalog/graph_algorithms_manifest.json'
+      - 'catalog/topological_graph_theory_manifest.json'
+      - 'catalog/discrete_geometry_manifest.json'
+      - 'catalog/knot_theory_manifest.json'
+      - 'catalog/graph_and_knot_theory_manifest.json'
+      - 'sources/pl/gw_split_2026_12_25/**'
+      - 'application/config/preambles/GRF.tex'
+      - 'application/config/preambles/AGRF.tex'
+      - 'application/config/preambles/TGRF.tex'
+      - 'application/config/preambles/DGR.tex'
+      - 'application/config/preambles/TWZ.tex'
+      - 'application/frontend/preview.js'
+      - 'application/config/ALIASY_PO_SCALENIACH.json'
+      - 'application/tests/browser_graph_knot_split.py'
+      - 'tools/tests/test_graph_knot_split_integration.py'
+      - '.github/workflows/graph-knot-split-validation.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  structure:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Validate exact active source identities, migration aliases and all 70 plot registrations
+        run: |
+          python tools/tests/test_graph_knot_split_integration.py
+          for prefix in GRF AGRF TGRF DGR TWZ GW; do
+            python tools/generate_measure_manifests.py --book "$prefix" --check
+          done
+          PYTHONPATH=application python -m unittest application.tests.test_portable_preamble_sync application.tests.test_mathematical_programming_integration
+          python tools/tests/test_graph_and_knot_scope.py
+          python tools/tests/test_graph_and_knot_global.py --strict
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: graph-knot-legacy-structure
+          path: audit_output/graph_knot_global_audit.json
+
+  volume-models:
+    strategy:
+      fail-fast: false
+      matrix:
+        family: [grf, agrf, tgrf, dgr, twz]
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install numpy scipy sympy
+      - name: Execute each audited chapter model
+        run: |
+          set -e
+          for test in sources/pl/gw_split_2026_12_25/${{ matrix.family }}/test*.py; do
+            python "$test"
+          done
+
+  legacy-models:
+    strategy:
+      fail-fast: false
+      matrix:
+        shard: [0, 1, 2, 3]
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install numpy scipy sympy
+      - name: Re-run original non-browser regressions against the preserved historical fixtures
+        env:
+          SHARD: ${{ matrix.shard }}
+        run: |
+          python - <<'PY'
+          from pathlib import Path
+          import os, subprocess, sys
+          files = sorted(p for p in Path("tools/tests").glob("test_graph_and_knot*.py")
+                         if "browser" not in p.name and p.name not in
+                         {"test_graph_and_knot_global.py", "test_graph_and_knot_scope.py"})
+          for i,p in enumerate(files):
+              if i % 4 == int(os.environ["SHARD"]):
+                  print(p, flush=True)
+                  subprocess.run([sys.executable,str(p)],check=True)
+          PY
+
+  pdf:
+    strategy:
+      fail-fast: false
+      matrix:
+        book: [graph_theory, graph_algorithms, topological_graph_theory, discrete_geometry, knot_theory, graph_and_knot_theory]
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install Polish LaTeX and TikZ
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y --no-install-recommends latexmk lmodern texlive-latex-extra texlive-lang-polish texlive-fonts-recommended
+      - name: Compile canonical volume and check references
+        working-directory: books/pl
+        env:
+          BOOK: ${{ matrix.book }}
+        run: |
+          out="$RUNNER_TEMP/$BOOK"; mkdir -p "$out"
+          latexmk -pdf -interaction=nonstopmode -halt-on-error "-outdir=$out" "$BOOK.tex"
+          expected=$(python -c 'import json,os; d=json.load(open("../../catalog/books.json")); print(len(next(b for b in d["books"] if b["id"]==os.environ["BOOK"])["chapters"]))')
+          test "$(grep -F -c '\contentsline {chapter}' "$out/$BOOK.toc")" -eq "$expected"
+          if grep -E 'undefined references|multiply defined|destination with the same identifier|Overfull \[[hv]box|Token not allowed in a PDF string' "$out/$BOOK.log"; then exit 1; fi
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: graph-knot-${{ matrix.book }}-PDF
+          path: ${{ runner.temp }}/${{ matrix.book }}/${{ matrix.book }}.*
+
+  reader:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Install Reader and Chromium
+        working-directory: application
+        run: |
+          python -m pip install -r requirements.txt playwright
+          python -m playwright install --with-deps chromium
+          python scripts/install_math_renderer.py
+      - name: Index active sources and require resolved references
+        working-directory: application
+        run: |
+          set +e
+          python backend/latex_parser.py index --source ../chapters/pl --recursive --db "$RUNNER_TEMP/graph-knot.db" --aliases config/ALIASY_PO_SCALENIACH.json --report "$RUNNER_TEMP/graph-knot-index.json"
+          rc=$?
+          set -e
+          test "$rc" = 0 || test "$rc" = 2
+          python - <<'PY'
+          import json,os
+          d=json.load(open(os.path.join(os.environ["RUNNER_TEMP"],"graph-knot-index.json")))
+          assert d["missing_references"]==d["ambiguous_references"]==d["parse_warnings"]==0
+          prefixes=("GRF-","AGRF-","TGRF-","DGR-","TWZ-","GW-")
+          assert not any(x["first"].startswith(prefixes) or x["other"].startswith(prefixes) for x in d["duplicate_labels_detail"])
+          PY
+      - name: Exercise all 70 interactive plots in the actual Reader
+        working-directory: application
+        env:
+          MATLIB_TEST_URL: http://127.0.0.1:8766
+        run: |
+          export MATLIB_DB="$RUNNER_TEMP/graph-knot.db"
+          export MATLIB_GRAPH_SPLIT_REPORT="$RUNNER_TEMP/graph-knot-browser.json"
+          python -m uvicorn backend.api:app --host 127.0.0.1 --port 8766 &
+          trap 'kill "$!" 2>/dev/null || true' EXIT
+          for i in {1..30}; do curl -fsS "$MATLIB_TEST_URL/" >/dev/null && break; sleep 1; done
+          python tests/browser_graph_knot_split.py
+      - name: Existing graph-only browser checks
+        run: |
+          for test in tools/tests/test_graph_and_knot*browser.py; do python "$test"; done
+          for test in tools/tests/test_graph_and_knot*.js; do node "$test"; done
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: graph-knot-reader
+          path: |
+            ${{ runner.temp }}/graph-knot-index.json
+            ${{ runner.temp }}/graph-knot-browser.json

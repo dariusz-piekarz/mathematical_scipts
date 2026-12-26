@@ -14,7 +14,7 @@ import json
 import re
 import sys
 
-ROOT = Path(__file__).resolve().parents[2]
+ROOT = Path(__file__).resolve().parents[2]/"sources/pl/gw_split_2026_12_25/legacy"
 BOOK_PATH = Path("books/pl/graph_and_knot_theory.tex")
 CATALOG_PATH = Path("catalog/books.json")
 SOURCE_DIRECTORY = Path("chapters/pl/graph_and_knot_theory")
@@ -237,7 +237,7 @@ def main() -> int:
     parser.add_argument("--output", default=str(REPORT_PATH))
     args = parser.parse_args()
     result = audit()
-    output = ROOT / args.output
+    output = Path(__file__).resolve().parents[2] / args.output
     output.parent.mkdir(parents=True, exist_ok=True)
     output.write_text(json.dumps(result, ensure_ascii=False, indent=2)+"\n",
                       encoding="utf-8")
@@ -254,7 +254,7 @@ def main() -> int:
         print(key, len(result[key]))
         for item in result[key][:15]:
             print("  ", json.dumps(item, ensure_ascii=False)[:400])
-    print("Saved machine-readable audit:", output.relative_to(ROOT))
+    print("Saved machine-readable audit:", output)
     structural = ("catalog_matches_book", "source_paths_match_directory",
                   "chapter_ids_unique")
     errors = any(not result[k] for k in structural)
