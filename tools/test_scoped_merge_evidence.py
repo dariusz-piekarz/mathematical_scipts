@@ -372,6 +372,21 @@ class ActualScopeTests(unittest.TestCase):
         r=route(c,c,paths)
         self.assertEqual(r['books'],['lie_algebras'])
         self.assertFalse(r['rtpc_required'])
+    def test_gmt_migration_reader_inputs_are_not_pdf_dependencies(self):
+        c=self.cat()
+        changed={'application/tests/test_api.py',
+                 'application/tests/test_differential_geometry_reference_coverage.py',
+                 'application/tests/test_graph_coverage.py',
+                 'application/tests/test_reader_plot_assets.py',
+                 'application/tests/test_remaining_measure_cross_volume_links.py',
+                 'catalog/gmt_expansion_migration.json'}
+        r=route(c,c,changed)
+        self.assertTrue(r['scope_resolved'])
+        self.assertEqual(r['unclassified_paths'],[])
+        self.assertEqual(r['compile_books'],[])
+        self.assertTrue(r['reference_required'])
+        self.assertFalse(r['rtpc_required'])
+
     def test_algebra_workflow_routes_actual_books(self):
         c=self.cat()
         r=route(c,c,{'.github/workflows/aa-tg-validation.yml'})

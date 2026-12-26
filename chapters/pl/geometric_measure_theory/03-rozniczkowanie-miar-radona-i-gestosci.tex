@@ -224,8 +224,8 @@ miary, a nie składnik osobliwy.
 
 \begin{twierdzenie}[Rozkład funkcji generującej miarę Stieltjesa]
 \label{it:thm:stieltjes-generator-decomposition}
-Niech $a<b$, a $g\in\operatorname{BV}[a,b]$ będzie prawostronnie ciągła
-na $[a,b)$. Istnieją jednoznacznie określone funkcje
+Niech $a,b\in\mathbb R$, $a<b$, a $g:[a,b]\to\mathbb R$ będzie
+funkcją o ograniczonym wahaniu, prawostronnie ciągłą na $[a,b)$. Istnieją jednoznacznie określone funkcje
 $g_{\mathrm{ac}},g_{\mathrm{sc}},g_{\mathrm{at}}\in\operatorname{BV}[a,b]$,
 zerujące się w $a$, takie że
 \[
@@ -233,7 +233,7 @@ zerujące się w $a$, takie że
 \]
 gdzie
 \[
- g_{\mathrm{ac}}(t)=\int_a^t w\,\mathrm d\lambda_1,\qquad
+ g_{\mathrm{ac}}(t)=\int_{(a,t)}w(u)\,\mathrm d\lambda_1(u),\qquad
  g_{\mathrm{at}}(t)=\sum_{a<c\le t}d_c,
  \qquad w\in L^1([a,b],\lambda_1),\quad \sum_c|d_c|<\infty.
 \]
@@ -247,7 +247,7 @@ wybieramy skończonego borelowskiego reprezentanta
 pochodnej, określonej prawie wszędzie.
 Zachodzi dokładna równość
 \[
- V_a^b(g)=\int_a^b|g'|\,\mathrm d\lambda_1+
+ V_a^b(g)=\int_{(a,b)}|g'(t)|\,\mathrm d\lambda_1(t)+
  V_a^b(g_{\mathrm{sc}})+\sum_{a<c\le b}|d_c|.
 \]
 Jeżeli $g$ jest niemalejąca, wszystkie trzy składniki
@@ -349,7 +349,7 @@ Normalizacja w $a$ usuwa dowolność stałych.
 Doprecyzujmy przejście od rozkładu miar do równości
 wahań. Dla borelowskiego $B\subset(a,b]$ zachodzi
 \[
- |w\lambda_1|(B)=\int_B|w|\,\mathrm d\lambda_1.
+ |w\lambda_1|(B)=\int_B|w(t)|\,\mathrm d\lambda_1(t).
 \]
 Istotnie, dla dowolnego skończonego mierzalnego podziału
 $B$ suma modułów całek $w$ nie przekracza całki $|w|$.
@@ -363,7 +363,7 @@ o dodatnich i ujemnych współczynnikach oraz ich
 dopełnienie. Z rozłączności zbiorów skupienia
 trzech składników wynika zatem
 \[
- |\nu|(B)=\int_B|w|\,\mathrm d\lambda_1
+ |\nu|(B)=\int_B|w(t)|\,\mathrm d\lambda_1(t)
            +|\sigma|(B)+\sum_{c\in B}|d_c|.
 \]
 Dla $B=(a,b]$ stosujemy twierdzenie
@@ -381,17 +381,17 @@ będzie otrzymanym rozkładem miary.
 Dla każdej rzeczywistej lub zespolonej funkcji borelowskiej
 $f$ na $(a,b]$ zachodzi
 \[
- \int_{(a,b]}|f|\,\mathrm d|\nu_g|
- =\int_{(a,b]}|f|\,|g'|\,\mathrm d\lambda_1
-  +\int_{(a,b]}|f|\,\mathrm d|\sigma|
+ \int_{(a,b]}|f(t)|\,\mathrm d|\nu_g|(t)
+ =\int_{(a,b]}|f(t)|\,|g'(t)|\,\mathrm d\lambda_1(t)
+  +\int_{(a,b]}|f(t)|\,\mathrm d|\sigma|(t)
   +\sum_c|d_c|\,|f(c)|.
 \]
 Funkcja $f$ jest całkowalna względem $\nu_g$ wtedy i tylko
 wtedy, gdy prawa strona jest skończona. Wówczas
 \[
- \int_{(a,b]}f\,\mathrm d\nu_g
- =\int_{(a,b]}fg'\,\mathrm d\lambda_1
-  +\int_{(a,b]}f\,\mathrm d\sigma+\sum_c d_cf(c),
+ \int_{(a,b]}f(t)\,\mathrm d\nu_g(t)
+ =\int_{(a,b]}f(t)g'(t)\,\mathrm d\lambda_1(t)
+  +\int_{(a,b]}f(t)\,\mathrm d\sigma(t)+\sum_c d_cf(c),
 \]
 przy czym szereg jest bezwzględnie zbieżny.
 \end{wniosek}
@@ -494,7 +494,11 @@ są gęste w $L^1(\mu)$: przybliżamy $f$ przez całkowalne
 funkcje proste o zbiorach skończonej miary, a dla takiego
 zbioru $A$ regularność daje zwarty $K\subseteq A$
 i otwarty $U\supseteq A$ z $\mu(U\setminus K)$ dowolnie małą.
-Funkcja odcinająca $h\in C_c$, $0\le h\le1$,
+Ponieważ $K$ jest zwarty, możemy wybrać $\delta>0$ tak,
+aby domknięte $\delta$-otoczenie $K$ było zawarte w $U$
+(dla pustego $K$ przyjmujemy $h=0$). Dla niepustego $K$
+wartość $h(y)=\max\{0,1-\operatorname{dist}(y,K)/\delta\}$
+określa funkcję odcinającą $h\in C_c$, $0\le h\le1$,
 $h|_K=1$, $\operatorname{supp}h\subseteq U$ spełnia
 $\|\chi_A-h\|_{L^1(\mu)}\le\mu(U\setminus K)$.
 Dla zbiorów mierzalnych w uzupełnieniu miary wybieramy
@@ -509,7 +513,8 @@ Ciągłość $\varphi$ w $x$ i nierówność trójkąta dają
  \le M_{\mu,1}(|g|\mu)(x)+|g(x)|.
 \]
 Uzasadnijmy również mierzalność $D_{\mu,f}$ na $S$.
-Dla ustalonego $r>0$ i stałej $c$ funkcja
+Dla ustalonego $r>0$ i skalara $c$ (rzeczywistego lub
+zespolonego odpowiednio do wartości $f$) funkcja
 $x\mapsto\int_{B(x,r)}|f(y)-c|\,\mathrm d\mu(y)$
 jest półciągła z dołu na mocy lematu Fatou.
 Dla ustalonego $x$ zmiana $c$ na $c'$ zmienia tę
@@ -557,7 +562,7 @@ Niech $S=\operatorname{supp}\mu$; jak w poprzednim dowodzie,
 $\mu(S^c)=0$ i wszystkie kule o środku w $S$ mają dodatnią miarę.
 Rozkład Lebesgue'a i twierdzenie Radona--Nikodyma
 dają $f\in L^1_{\mathrm{loc}}(\mu)$, ponieważ
-$\int_K f\,\mathrm d\mu\le\nu(K)<\infty$ dla zwartych $K$.
+$\int_K f(y)\,\mathrm d\mu(y)\le\nu(K)<\infty$ dla zwartych $K$.
 Twierdzenie~\ref{thm:relative-lebesgue-25} rozstrzyga
 składnik absolutnie ciągły.
 
@@ -624,3 +629,37 @@ krotnością. Kule zerowej miary pomijamy; poza nośnikiem
 $\mu$ nie ma potrzeby definiowania ilorazów dla twierdzenia
 o różniczkowaniu.
 \end{uwaga}
+
+\begin{wniosek}[Punkty gęstości względem miary Radona]
+\label{cor:gmt03-relative-density}
+Niech $\mu$ będzie dodatnią miarą Radona na $\mathbb R^d$,
+a $A\subseteq\mathbb R^d$ zbiorem mierzalnym względem
+uzupełnienia $\mu$. Wówczas dla $\mu$-prawie każdego
+$x\in\operatorname{supp}\mu$ zachodzi
+\[
+ \lim_{r\downarrow0}\frac{\mu(A\cap B(x,r))}
+ {\mu(B(x,r))}=\chi_A(x).
+\]
+Miarę podzbiorów mierzalnych w uzupełnieniu rozumiemy jako
+uzupełnioną miarę $\mu$.
+\end{wniosek}
+\begin{proof}
+Funkcja $\chi_A$ jest lokalnie całkowalna, ponieważ każda
+zwarta kula ma skończoną miarę Radona. Jej średnia po
+$B(x,r)$ względem $\mu$ jest dokładnie ilorazem z tezy.
+Stosujemy twierdzenie~\ref{thm:relative-lebesgue-25}.
+\end{proof}
+
+\begin{przyklad}[Gęstość względna i gęstość euklidesowa]
+\label{ex:gmt03-relative-density}
+Na prostej niech $\mu=\lambda_1+2\delta_0$ oraz $A=\{0\}$.
+Dla $x=0$ i $r>0$ mamy
+$\mu(A\cap B(0,r))=2$ i $\mu(B(0,r))=2r+2$.
+Zatem gęstość $A$ względem $\mu$ w zerze jest równa $1$.
+Gęstość $A$ względem $\lambda_1$ wynosi natomiast $0$
+we wszystkich punktach. Nie ma sprzeczności: gęstość
+względna zależy od wybranej miary odniesienia. Ponadto
+$\mu(B(0,r))/(2r)=1+1/r\to+\infty$, więc iloraz
+masy miary do objętości euklidesowej kuli nie jest
+tym samym ilorazem co gęstość względna zbioru.
+\end{przyklad}

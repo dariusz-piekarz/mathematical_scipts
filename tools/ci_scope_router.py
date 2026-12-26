@@ -119,6 +119,25 @@ HAAR_READER_TESTS = {
         {'measure_theory', 'extended_differentiation_integration', 'topological_groups',
          'geometric_measure_theory', 'general_topology', 'mathematical_analysis_i'},
 }
+# GMT cutover inputs are Reader/label tests, not PDF dependencies.
+# App CI runs these suites; the migration map is also checked by the
+# persistent ME/GMT regression gate.
+GMT_READER_TESTS = {
+    'application/tests/test_differential_geometry_reference_coverage.py':
+        {'geometric_measure_theory', 'differential_geometry_and_topology'},
+    'application/tests/test_reader_plot_assets.py': {'geometric_measure_theory'},
+    'application/tests/test_remaining_measure_cross_volume_links.py':
+        {'measure_theory','geometric_measure_theory','general_topology',
+         'mathematical_analysis_i','linear_algebra','functional_analysis',
+         'logic_and_set_theory','distribution_theory','partial_differential_equations',
+         'differential_geometry_and_topology','probability_volume_i',
+         'probability_volume_iii','probability_volume_iv'},
+    'catalog/gmt_expansion_migration.json': {'geometric_measure_theory','measure_theory'},
+}
+GMT_GLOBAL_READER_TESTS = {
+    'application/tests/test_api.py',
+    'application/tests/test_graph_coverage.py',
+}
 MIGRATION_REFERENCE_BOOKS = {'commutative_algebra','abstract_algebra',
                              'differential_algebra','galois_theory'}
 ALGEBRA_BOOKS = {'abstract_algebra','commutative_algebra','galois_theory','differential_algebra','representation_theory',
@@ -470,6 +489,12 @@ def route(before,after,changed,*,rtpc_validation_unchanged=False,alias_delta=Non
                 'mathematical_analysis_i','mathematical_analysis_ii',
                 'extended_differentiation_integration','function_space_geometry','topological_groups'}
             reasons[p]='registered_integration_migration_regression'
+        elif p in GMT_READER_TESTS:
+            reference_test_books |= all_books & GMT_READER_TESTS[p]
+            reasons[p]='registered_gmt_cutover_reader_regression'
+        elif p in GMT_GLOBAL_READER_TESTS:
+            full=True
+            reasons[p]='registered_global_reader_regression'
         elif p in HAAR_READER_TESTS:
             reference_test_books |= all_books & HAAR_READER_TESTS[p]
             reasons[p]='registered_haar_reader_regression'

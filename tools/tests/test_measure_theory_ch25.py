@@ -80,6 +80,26 @@ class TestDifferentiationChapter25(unittest.TestCase):
             exact_lp_power = 1 + Fraction(2, 2**p*(p-1))
             self.assertLessEqual(exact_lp_power, Fraction(p*2**p*5,p-1))
 
+    def test_relative_density_and_migration(self):
+        import json
+        root = SOURCE.parents[3]
+        for n in range(1, 25):
+            r = Fraction(1, 2**n)
+            density = Fraction(2)/(2*r+2)
+            self.assertEqual(1-density, r/(1+r))
+            self.assertEqual((2*r+2)/(2*r), 1+1/r)
+        self.assertIn(r"\label{cor:gmt03-relative-density}", SOURCE03.read_text())
+        migration=json.loads((root/"catalog/gmt_expansion_migration.json").read_text())
+        aliases=json.loads((root/"application/config/ALIASY_PO_SCALENIACH.json").read_text())["qualified_label_aliases"]
+        lookup={(r["old_document"]+"::"+r["old_label"]):r["target_document"]+"::"+r["target_label"] for r in aliases}
+        for move in migration["label_moves"]:
+            self.assertEqual(lookup[move["from"]],move["to"])
+            code,label=move["to"].split("::",1)
+            owner=list(SOURCE.parent.glob(code[4:]+"-*.tex"))
+            self.assertEqual(len(owner),1)
+            self.assertIn(r"\label{"+label+"}",owner[0].read_text())
+        self.assertEqual(lookup["GMT-02::thm:relative-radon-25"],"GMT-03::thm:relative-radon-25")
+
     def test_source(self):
         s02 = SOURCE.read_text(encoding="utf8")
         s03 = SOURCE03.read_text(encoding="utf8")
