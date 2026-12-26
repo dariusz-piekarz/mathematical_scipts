@@ -47,6 +47,22 @@ class TestCoveringChapter24(unittest.TestCase):
             for x,r in balls:
                 self.assertTrue(any(abs(x-y)+r <= 5*s for y,s in selected))
 
+    def test_finite_3r_and_overlap_example(self):
+        pool = [(Fraction(x), Fraction(r)) for x in (-2, 0, 2) for r in (1, 2, 4)]
+        for mask in range(1 << len(pool)):
+            balls = [B for i, B in enumerate(pool) if mask & (1 << i)]
+            selected = []
+            for B in sorted(balls, key=lambda b: -b[1]):
+                if not any(intersects(B, D) for D in selected):
+                    selected.append(B)
+            self.assertTrue(all(not intersects(a, b) for a, b in combinations(selected, 2)))
+            for x, r in balls:
+                self.assertTrue(any(abs(x-y)+r <= 3*s for y, s in selected))
+        a, b = (Fraction(0), Fraction(1)), (Fraction(3, 2), Fraction(1))
+        self.assertTrue(intersects(a, b))
+        self.assertFalse(contains(a, b[0]))
+        self.assertFalse(contains(b, a[0]))
+
     def test_finite_besicovitch_all_radius_assignments(self):
         from itertools import product
         for radii in product((1,2,4), repeat=5):
