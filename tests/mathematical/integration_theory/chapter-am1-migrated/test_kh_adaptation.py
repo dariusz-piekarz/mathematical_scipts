@@ -116,6 +116,7 @@ class Chapter36(unittest.TestCase):
         catalog=json.loads((ROOT/"catalog/books.json").read_text(encoding="utf8"))
         book_ids={"ME":"measure_theory",
                   "GMT":"geometric_measure_theory",
+                  "GRTOP":"topological_groups",
                   "FA":"functional_analysis",
                   "PDE":"partial_differential_equations",
                   "AM2":"mathematical_analysis_ii",

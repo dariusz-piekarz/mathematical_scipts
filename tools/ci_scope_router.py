@@ -440,6 +440,11 @@ def route(before,after,changed,*,rtpc_validation_unchanged=False,alias_delta=Non
             # jobs before TeX; changing them is not itself a PDF dependency.
             full=True
             reasons[p]='registered_source_regression_input'
+        elif p == 'tools/tests/test_measure_theory_ch01_audit.py':
+            # Executed by the ME global unittest discovery job. A change to
+            # this finite model is not a TeX dependency.
+            reference_test_books |= all_books & {'measure_theory'}
+            reasons[p]='registered_me_finite_model_regression'
         elif p in HAAR_READER_TESTS:
             reference_test_books |= all_books & HAAR_READER_TESTS[p]
             reasons[p]='registered_haar_reader_regression'

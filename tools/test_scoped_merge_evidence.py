@@ -280,6 +280,19 @@ class RoutingTests(unittest.TestCase):
         self.assertFalse(route(self.cat(),self.cat(),{path})['scope_resolved'])
         with self.assertRaises(ValueError):
             reviewed_noncompile_rows({'schema_version':1,'entries':[row,row]})
+    def test_me_finite_model_is_not_a_pdf_input(self):
+        c=self.cat()
+        book={'id':'measure_theory','language':'pl',
+              'entrypoint':'books/pl/measure_theory.tex',
+              'chapters':['chapters/pl/measure_theory/01-a.tex']}
+        c[0]['books'].append(book)
+        c[1]['measure_theory']=book
+        p='tools/tests/test_measure_theory_ch01_audit.py'
+        r=route(c,c,{p})
+        self.assertTrue(r['scope_resolved'])
+        self.assertFalse(r['rtpc_required'])
+        self.assertEqual(r['compile_books'],[])
+        self.assertIn('measure_theory',r['books'])
     def test_migration_fixture_is_independent_test_input(self):
         c=self.cat()
         p='application/tests/canonical_migration_fixture.py'
