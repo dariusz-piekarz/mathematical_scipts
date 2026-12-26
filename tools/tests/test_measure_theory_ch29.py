@@ -6,7 +6,7 @@ import re
 import unittest
 
 ROOT = Path(__file__).resolve().parents[2]
-SOURCES = (ROOT / "chapters/pl/geometric_measure_theory/12-zbiory-prostowalne-i-czysto-nieprostowalne.tex", ROOT / "chapters/pl/geometric_measure_theory/14-funkcje-bv-zbiory-o-skonczonym-obwodzie-i-prady.tex" )
+SOURCES = (ROOT / "chapters/pl/geometric_measure_theory/12-zbiory-prostowalne-i-czysto-nieprostowalne.tex", ROOT / "chapters/pl/geometric_measure_theory/15-funkcje-bv-zbiory-o-skonczonym-obwodzie-i-prady.tex" )
 
 def combined_source():
     return "\n".join(p.read_text(encoding="utf-8") for p in SOURCES)
@@ -111,6 +111,48 @@ class Chapter29(unittest.TestCase):
         self.assertEqual(J*J, 1 + Q(3,4)**2)
         for theta in (Q(1,7), Q(2), Q(3,2)):
             self.assertEqual(theta*J/J, theta)
+
+    def test_gmt14_labels_and_dependencies(self):
+        path = ROOT / "chapters/pl/geometric_measure_theory/14-miary-styczne-przeskalowania-i-kryteria-prostowalnosci.tex"
+        body = path.read_text(encoding="utf-8")
+        labels = re.findall(r"\\label\{([^}]+)\}", body)
+        self.assertEqual(set(labels), {'cor:gmt14-density-tangent-existence', 'ex:gmt14-logarithmic-spiral', 'lem:gmt14-tangent-scaling', 'thm:gmt14-preiss', 'ex:gmt14-zero-density', 'lem:gmt14-local-vague-compactness', 'cor:gmt14-fixed-plane-tangents', 'thm:gmt14-flat-tangents', 'thm:gmt14-approx-tangent-criterion', 'def:gmt14-tangent-measures', 'ch:gmt14-tangent-measures', 'lem:gmt14-upper-density-ac'})
+        self.assertEqual(len(labels), len(set(labels)))
+        expected = {"ch:gmt13-rectifiable-measures", "thm:gmt13-flat-blowup",
+                     "cor:gmt10-area-injective", "def:gmt13-approx-tangent",
+                     "thm:5r-24"}
+        refs = set(re.findall(r"\\(?:ref|eqref)\{([^}]+)\}", body)) - set(labels)
+        self.assertTrue(expected <= refs, expected - refs)
+
+    def test_gmt14_cone_separation_and_density_scale(self):
+        # Exact constants in the geometric covering argument.
+        for k in range(1, 13):
+            for m in (1, 3, 10):
+                a = Q(1, m)
+                delta = a / (2 * 32**k)
+                for d in (Q(1, 17), Q(3, 5), Q(2)):
+                    self.assertEqual(delta * (2*d)**k, a*(d/16)**k/2)
+                    self.assertGreater(7*d/16, Q(1,4)*17*d/16)
+                    self.assertLess(17*d/16, 2*d)
+        # Exact mass model of |t| dt: different normalizations at zero.
+        for r in (Q(1, 3), Q(1, 20), Q(1, 100)):
+            mass = r*r
+            self.assertEqual(mass/r**2, 1)
+            self.assertEqual(mass/(2*r), r/2)
+
+    def test_gmt14_log_spiral_angles_and_length(self):
+        # Finite check of radial/orthogonal unit vectors and phases, not the proof.
+        import math
+        for t in (0.01, 0.125, 0.5, 1.0):
+            phi = math.log(t)
+            c, s = math.cos(phi), math.sin(phi)
+            self.assertAlmostEqual(math.hypot(c-s, s+c), math.sqrt(2))
+            self.assertAlmostEqual(math.hypot(t*c, t*s), t)
+        for j in range(1, 7):
+            a = math.exp(-2*math.pi*j)
+            b = math.exp(-2*math.pi*j-math.pi/2)
+            self.assertAlmostEqual(math.cos(math.log(a)), 1.0)
+            self.assertAlmostEqual(math.sin(math.log(b)), -1.0)
 
     def test_step_derivative_and_current_boundary_sign(self):
         knots = [Q(-2), Q(-1), Q(1), Q(4)]
