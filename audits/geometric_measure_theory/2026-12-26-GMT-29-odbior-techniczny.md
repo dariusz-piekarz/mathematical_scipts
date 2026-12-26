@@ -1,0 +1,9 @@
+# GMT-29 — odbiór techniczny
+
+Blob GMT29 `f76f13d51f869333fc194519f5ba8bb0568e07dc` identyczny na źródłach
+`e81ee99b963952fc7bd37f1d7dc2faa9c5682288` i
+`b7460ef3b5440d07d904d26eac0cc9eaae3880d5`.
+- Na pierwszym źródle pełna produkcyjna aplikacja 52003504107 SUCCESS, global 52003504188, canonical 52003504095, notation 52003504064, scope 52003504065, router2/3 52003504301, router3/3 52003504359, pełny PDF GMT07 52003504166 SUCCESS. Router1/3 52003504385 cancelled, bezpośredni GMT12–29 52003504274 cancelled — nie oznaczamy ich jako PASS.
+- Na drugim źródle global52004102077, canonical52004101824, notation52004101736, scope52004101761, router2/3 52004102315, router3/3 52004102318, pełny PDF GMT07 52004102206 SUCCESS. W routerze1/3 52004102344 dokładne zadania GMT06: scope160791738060, PDF160792429582, source/regression160792429636 SUCCESS, log potwierdza rozwiązane odsyłacze oraz 156 stron izolowanego bloku GMT12–30 i 216 stron ME. Cały router w trakcie, bezpośredni 52004102132 cancelled, nie liczone jako SUCCESS. Sprawdzono dokładnie ten sam blob GMT29.
+- Odpowiedni pełny produkcyjny PDF exact b7460ef... z pomyślnego run 52004102206: artefakt 17933383039, ZIP SHA-256 `cb28d63bda6d0249c74e14f4f510655dc764554a09260b407baf76e680f1b6e3` zgodny z metadanymi; PDF SHA-256 `57007fd4990b5adc16e0654b0d5ef12b06ec8bdeeac41e5c09bc1583707fa9f6`. 279 stron, 1223 odsyłacze (1213 wewnętrznych, 0 błędnych, 375 indeksowych), 180 zakładek; brak pustych stron, tekstu poza stroną, przepełnień i nierozwiązanych etykiet. Strony fizyczne GMT29 255–263 wyrenderowano i obejrzano, w tym oba rysunki.
+- Zestaw dowodów obejmuje pełną aplikację na dokładnym pierwszym źródle i ścieżkę PDF oraz odpowiednie bramki na niezmienionym blobie w drugim źródle. Nie powtarzamy audytów matematycznych niezmienionej treści.

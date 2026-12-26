@@ -1,0 +1,6 @@
+# GMT-30 — produkcyjny PDF i kontrola CI (pełna aplikacja oczekuje)
+
+Źródło `b7460ef3b5440d07d904d26eac0cc9eaae3880d5`; blob GMT30 `33c8b0fef7674d7f15d293b7fe8f157a95bf9205`.
+- Global52004102077, canonical52004101824, notation52004101736, scope52004101761, router2/3 52004102315, router3/3 52004102318, GMT07 52004102206 SUCCESS. Router1/3 52004102344: dokładny scope GMT06 160791738060, PDF160792429582, source/regression160792429636 SUCCESS; log potwierdza 156 stron bloku GMT12–30 i rozwiązane odsyłacze. Cały router w trakcie, bezpośrednia bramka 52004102132 cancelled. Pełna aplikacja 52004102165 w trakcie: request-identity 160792986250, Windows 160793350783 SUCCESS; Linux 160793350838 i reader-ui 160793350742 in progress.
+- Produkcyjny pełny PDF z pomyślnego GMT07 run 52004102206, artefakt 17933383039, ZIP SHA-256 `cb28d63bda6d0249c74e14f4f510655dc764554a09260b407baf76e680f1b6e3` zgodny z metadanymi; PDF SHA-256 `57007fd4990b5adc16e0654b0d5ef12b06ec8bdeeac41e5c09bc1583707fa9f6`. 279 stron, 1223 odsyłacze (1213 wewnętrznych, 0 błędnych, 375 indeksowych), 180 zakładek; brak pustych stron, tekstu poza stroną, przepełnień i nierozwiązanych etykiet. Strony fizyczne GMT30 264–271 wyrenderowano i sprawdzono, również ilustrację składowych wektora promienistego.
+- Weryfikacja PDF produkcyjnego zakończona, formalny odbiór aplikacyjny nowego blobu nadal oczekuje.
