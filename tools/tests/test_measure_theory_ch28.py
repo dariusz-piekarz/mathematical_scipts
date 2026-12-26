@@ -5,12 +5,14 @@ import re
 import unittest
 
 ROOT = Path(__file__).resolve().parents[2]
-SOURCES = tuple(sorted((ROOT / "chapters/pl/geometric_measure_theory").glob("0[89]-*.tex"))) + tuple(sorted((ROOT / "chapters/pl/geometric_measure_theory").glob("10-*.tex")))
+SOURCES = tuple(sorted((ROOT / "chapters/pl/geometric_measure_theory").glob("0[89]-*.tex"))) + tuple(sorted((ROOT / "chapters/pl/geometric_measure_theory").glob("1[01]-*.tex")))
 NEW_LABELS = {
     "ch:gmt08-rademacher", "ch:gmt09-whitney", "thm:gmt08-mcshane",
     "thm:gmt08-kirszbraun", "ex:gmt08-mcshane", "cor:gmt08-borel-derivative",
     "thm:gmt08-bilipschitz-pieces", "cor:gmt08-bilipschitz-chain",
     "lem:gmt09-ap-limit-density-one",
+    "thm:gmt10-linear-area", "thm:gmt10-area-lipschitz",
+    "cor:gmt10-area-injective", "thm:gmt10-manifold-area", "cor:gmt10-integrable-area", "ch:gmt11-coarea", "thm:gmt11-coarea-lipschitz",
 }
 def combined_source():
     return "\n".join(p.read_text(encoding="utf-8") for p in SOURCES)
@@ -40,10 +42,12 @@ class Chapter28(unittest.TestCase):
         self.assertEqual(len(labels), len(set(labels)))
         jets = {'thm:dzety-affine', 'def:dzety-holonomic', 'ex:dzety-approx', 'def:dzety-klasa', 'def:dzety-bundle', 'lem:dzety-mapy', 'ch:dzety', 'thm:dzety-rademacher', 'def:dzety-symbol', 'thm:dzety-lusin-higher', 'thm:dzety-contact', 'def:dzety-algebra', 'lem:dzety-glue', 'def:dzety-kielek', 'cor:dzety-lusin-lipschitz', 'def:dzety-whitney-field', 'lem:dzety-ap-meas', 'ex:dzety-dualne', 'thm:dzety-whitney-lusin', 'thm:dzety-whitney-extension', 'lem:dzety-approx-unique', 'thm:dzety-algebra', 'def:dzety-pde', 'def:dzety-ap-limit', 'def:dzety-approx-jet', 'thm:dzety-sobolev', 'ex:dzety-taylor', 'rem:dzety-hess', 'lem:dzety-whitney-cubes'}
         self.assertEqual(set(labels), set(EXPECTED_LABELS) | NEW_LABELS | jets)
-        self.assertEqual([p.name[:2] for p in SOURCES], ["08", "09", "10"])
+        self.assertEqual([p.name[:2] for p in SOURCES], ["08", "09", "10", "11"])
         self.assertIn(r"\label{thm:rademacher-28}", SOURCES[0].read_text())
         self.assertIn(r"\label{lem:whitney-c1-28}", SOURCES[1].read_text())
-        self.assertIn(r"\label{thm:lipschitz-area-coarea-28}", SOURCES[2].read_text())
+        self.assertIn(r"\label{thm:gmt10-area-lipschitz}", SOURCES[2].read_text())
+        self.assertIn(r"\label{thm:lipschitz-area-coarea-28}", SOURCES[3].read_text())
+        self.assertIn(r"\label{thm:gmt11-coarea-lipschitz}", SOURCES[3].read_text())
 
     def test_mcshane_extremal_extensions(self):
         points = [Q(-3), Q(-1), Q(2)]
@@ -148,6 +152,16 @@ class Chapter28(unittest.TestCase):
         self.assertEqual(sum(w*v for w,v in zip(weights,p)),a+slope*x)
         self.assertEqual(sum(weights)*slope+sum(w*v for w,v in zip(derivatives,p)),slope)
 
+    def test_fold_area_multiplicity(self):
+        # F(t,z)=(t^2,z) on (-1,2)x(0,h), exact integrals by antiderivatives.
+        for h in (Q(1,3),Q(1),Q(7,4)):
+            total=h*(Q(1)**2+Q(2)**2)
+            weighted=h*(2*(Q(1)-Q(0))+(Q(4)-Q(1)))
+            self.assertEqual(total,weighted)
+            self.assertEqual(total-4*h,h)
+        # A rank-deficient map with positive-domain volume has zero k-Jacobian.
+        self.assertEqual(det(mul(transpose([[1,2],[2,4],[0,0]]),[[1,2],[2,4],[0,0]])),0)
+
     def test_linear_coarea_nonorthogonal_fibres(self):
         # A=[2,1], G=[[1/2,-1/2],[0,1]], so AG=[1,0].
         a = [[Q(2),Q(1)]]
@@ -159,7 +173,7 @@ class Chapter28(unittest.TestCase):
 
     def test_required_measure_theoretic_steps(self):
         source = combined_source()
-        for term in ("zewnętrzną miarę zero", "Nie wymaga ono", "zupełność miary Lebesgue'a", "Nie zakładamy istnienia krzywej minimalizującej", "borelowską funkcją"):
+        for term in ("zewnętrzną miarę zero", "Nie wymaga ono", "zupełność miary Lebesgue'a", "krzywych opuszczających", "borelowską funkcją"):
             self.assertIn(term,source)
 
 if __name__ == "__main__":

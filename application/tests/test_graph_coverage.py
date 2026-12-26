@@ -295,13 +295,14 @@ class GraphCoverageTest(unittest.TestCase):
             "differential_geometry_and_topology/11-tensor-metryczny-dlugosc-i-miara.tex",
             "differential_geometry_and_topology/15-twierdzenie-sarda-i-transwersalnosc.tex",
             "geometric_measure_theory/07-miary-na-rozmaitosciach-ujecie-miarowo-teoretyczne.tex",
-            "geometric_measure_theory/10-wzor-na-pole-powierzchni-krotnosci-i-koobszar.tex",
+            "geometric_measure_theory/10-wzor-na-pole-powierzchni-i-krotnosci.tex",
+            "geometric_measure_theory/11-wzor-koobszaru-i-calkowanie-po-wloknach.tex",
             "geometric_measure_theory/09-rozniczkowalnosc-przyblizona-i-aproksymacja-whitneya.tex",
         )
         expected = (
             ("ME-27", "DG-10", "thm:stokes-formy"),
             ("ME-27", "DG-01", "wn:immersja-lokalnie"),
-            ("ME-28", "DG-11", "def:metryka-indukowana"),
+            ("GMT-11", "DG-11", "def:metryka-indukowana"),
             ("ME-30", "DG-01", "tw:rozniczka-odwzorowania-wspolrzedne"),
             ("DG-15", "ME-28", "thm:coarea-manifolds-28"),
             # Existing links that must survive the migration.
@@ -322,6 +323,8 @@ class GraphCoverageTest(unittest.TestCase):
                          for e in graph_coverage(con)["edges"]}
                 for original_source, original_target, label in expected:
                     source, target = canonical_owner(original_source), canonical_owner(original_target)
+                    if original_target == "ME-28" and label == "thm:coarea-manifolds-28":
+                        target = "GMT-11"
                     with self.subTest(source=source, target=target, label=label):
                         rows = con.execute(
                             "SELECT status,target_document,target_entity "
