@@ -125,6 +125,8 @@ HAAR_READER_TESTS = {
 GMT_READER_TESTS = {
     'application/tests/test_differential_geometry_reference_coverage.py':
         {'geometric_measure_theory', 'differential_geometry_and_topology'},
+    'application/tests/test_differential_geometry_graph_granularity.py':
+        {'geometric_measure_theory', 'differential_geometry_and_topology'},
     'application/tests/test_reader_plot_assets.py': {'geometric_measure_theory'},
     'application/tests/test_measure_geometry_probability_links.py':
         {'measure_theory','geometric_measure_theory','differential_geometry_and_topology',

@@ -25,6 +25,19 @@ class PdfScopeTests(unittest.TestCase):
         unknown = route(books, books, ['tools/tests/test_measure_theory_ch99.py'])
         self.assertFalse(unknown['scope_resolved'])
 
+    def test_gmt_dg_graph_reader_input_does_not_require_pdf(self):
+        from ci_scope_router import catalog, route
+        root = Path(__file__).resolve().parents[1]
+        books = catalog(root)
+        path = 'application/tests/test_differential_geometry_graph_granularity.py'
+        result = route(books, books, [path])
+        self.assertTrue(result['scope_resolved'])
+        self.assertEqual(result['compile_books'], [])
+        self.assertEqual(set(result['books']),
+                         {'geometric_measure_theory', 'differential_geometry_and_topology'})
+        self.assertEqual(result['classification_reasons'][path],
+                         'registered_gmt_cutover_reader_regression')
+
     def test_only_affected_alg_volume(self):
         w='algebraic-geometry-final-acceptance'
         r=decision(self.report(['algebraic_geometry_volume_ii']),w,self.evidence(w))

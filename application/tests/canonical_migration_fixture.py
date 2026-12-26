@@ -273,6 +273,8 @@ def target_occurrence(literal):
 def expected_owner(source, historical_target, label):
     literal = reading_literal(source, historical_target, label)
     doc, name = literal.split("::", 1)
+    if historical_target == "ME-28" and name in {"thm:coarea-manifolds-28", "eq:coarea-manifolds-28"}:
+        return "GMT-11"
     if historical_target == "ME-29" and name in {
         "def:rectifiable-29", "ex:lip-graph-29", "lem:rectifiable-union-29",
         "thm:rectifiable-decomposition-29",

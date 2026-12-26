@@ -5,7 +5,7 @@ from pathlib import Path
 import unittest
 
 from backend.label_registry import Owner, qualified_occurrence, resolve
-from tests.canonical_migration_fixture import ALIASES, canonical_owner, reference_status
+from tests.canonical_migration_fixture import ALIASES, expected_owner, reference_status
 from backend.latex_parser import module_id, parse_document, read_curated_aliases
 
 ROOT = Path(__file__).resolve().parents[2]
@@ -47,7 +47,7 @@ class DifferentialGeometryReferenceCoverageTest(unittest.TestCase):
                     qualified = qualified_occurrence(r.target)
                     self.assertIsNotNone(qualified)
                     literal_target, label = qualified
-                    target = canonical_owner(literal_target)
+                    target = expected_owner(mid, literal_target, label)
                     self.assertEqual(occurrences[r.target], 1)
                     target_doc = load(target)
                     owners = [Owner(target_doc.id, item.name, item.entity_id)

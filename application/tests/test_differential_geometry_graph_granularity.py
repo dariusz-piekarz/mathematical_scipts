@@ -7,7 +7,7 @@ from contextlib import closing
 import tempfile
 import unittest
 
-from tests.canonical_migration_fixture import ALIASES, canonical_owner, reference_status
+from tests.canonical_migration_fixture import ALIASES, expected_owner, reference_status
 from backend.api import bipartite_graph
 from backend.label_registry import qualified_occurrence
 from backend.latex_parser import build_database, module_id, parse_document
@@ -35,8 +35,8 @@ class DifferentialGeometryGraphGranularityTest(unittest.TestCase):
                     continue
                 owner = qualified_occurrence(ref.target)
                 self.assertIsNotNone(owner, (mid, ref.target))
-                literal_target, _ = owner
-                target = canonical_owner(literal_target)
+                literal_target, label = owner
+                target = expected_owner(mid, literal_target, label)
                 self.assertIn(target, paths)
                 wanted.add(target)
                 if target not in dg_ids:
