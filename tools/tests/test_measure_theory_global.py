@@ -17,9 +17,9 @@ FORBIDDEN = re.compile(
 class MeasureTheoryGlobal(unittest.TestCase):
     def test_mtg_001_terminology_and_characteristic_functions(self):
         sources = corpus()
-        # ME: 22 chapters + 2 supplements; GMT: 31 chapters + 2 supplements.
+        # ME: 22 chapters + 2 supplements; GMT: 32 chapters + 2 supplements.
         # The former ME-23 is tested separately as GRTOP-07.
-        self.assertEqual(len(sources), 57)
+        self.assertEqual(len(sources), 58)
         for path, body in sources.items():
             visible = IDENTIFIER.sub("", body)
             with self.subTest(file=path.name):
@@ -48,6 +48,12 @@ class MeasureTheoryGlobal(unittest.TestCase):
         for phrase in ("Miara zewnętrzna Hausdorffa przy ograniczeniu średnic",
                        "ta ostatnia jest miarą na zbiorach borelowskich"):
             self.assertIn(phrase, glossaries["geometric_measure_theory"])
+        gmt=glossaries["geometric_measure_theory"]
+        for owner in ("ch:gmt18-perimeter","ch:gmt19-boundaries","ch:gmt24-currents",
+                      "ch:gmt25-integral-currents","ch:gmt26-current-calculus","ch:gmt27-flat-compactness",
+                      "ch:gmt28-plateau","ch:gmt29-varifolds","ch:gmt30-mean-curvature",
+                      "ch:gmt31-allard","ch:gmt32-quantitative-rectifiability"):
+            self.assertIn(r"\ref{"+owner+"}",gmt)
 
 
     def test_mtg_004_reference_dependency_inventory(self):
@@ -83,7 +89,7 @@ class MeasureTheoryGlobal(unittest.TestCase):
         for row in sorted(forward):
             print("MTG FORWARD",row)
         # Reviewed in CLII: the single proof-context forward link explicitly\n        # rejects using the later additivity theorem; it is not a dependency.\n        self.assertEqual({(ch,target,label) for ch,target,in_proof,line,label,context in forward if in_proof},\n                         {(7,8,"ch:twierdzenia-graniczne")})
-        self.assertEqual(len(sources), 22 + 31)
+        self.assertEqual(len(sources), 22 + 32)
 
     def test_mtg_005_title_collision_inventory(self):
         # Equal headings may be deliberate variants; report rather than merge.
