@@ -48,6 +48,11 @@ NEW = [
     "az1:ch:holomorphic-interpolation"
   ],
   [
+    "chapters/pl/complex_analysis_i/46-zaawansowana-teoria-h-infinity.tex",
+    "AZ1-46",
+    "az1:ch:advanced-h-infinity"
+  ],
+  [
     "chapters/pl/complex_analysis_i/47-funkcje-gamma-i-beta.tex",
     "AZ1-47",
     "az1:ch:complex-gamma-beta"
@@ -93,9 +98,12 @@ EXTERNAL = [
   "chapters/pl/operator_theory/25-przestrzenie-hilberta-z-jadrem-reprodukujacym.tex",
   "chapters/pl/operator_theory/21-rachunek-h-infinity-i-interpolacja-nevanlinny-picka.tex",
   "chapters/pl/operator_theory/27-klasa-schura-aglera-i-interpolacja-na-polidysku.tex",
-  "chapters/pl/linear_algebra/16-macierze-dodatnie-i-rachunek-blokowy.tex"
+  "chapters/pl/linear_algebra/16-macierze-dodatnie-i-rachunek-blokowy.tex",
+  "chapters/pl/functional_analysis/06-twierdzenie-hahna-banacha-i-ciagly-dual.tex",
+  "chapters/pl/functional_analysis/11-przestrzenie-frecheta-twierdzenia-o-odwzorowaniu-otwartym-i-wykresie-domknietym.tex",
+  "chapters/pl/functional_analysis/12-klasyczne-przestrzenie-banacha-i-ich-duale.tex"
 ]
-COUNTS = [[13,15,12],[19,17,20],[14,27,5],[16,45,13],[20,51,8],[17,37,12],[28,36,36],[12,17,4],[16,26,20],[14,17,11],[15,25,3]]
+COUNTS = [[13,15,12],[19,17,20],[14,27,5],[16,45,13],[20,51,8],[17,37,12],[28,36,36],[22,32,20],[12,17,4],[16,26,20],[14,17,11],[15,25,3]]
 
 def parse(path):
     return parse_document((ROOT / path).read_text(encoding="utf-8"), path)
@@ -107,9 +115,9 @@ class FinalScopeAcceptance(unittest.TestCase):
         self.paths = self.book["chapters"]
 
     def test_scope_and_manifest(self):
-        self.assertEqual(len(self.paths), 49)
+        self.assertEqual(len(self.paths), 50)
         self.assertEqual(self.paths[38:], [p for p, _, _ in NEW])
-        self.assertEqual({int(Path(p).name[:2]) for p in self.paths}, set(range(1, 46)) | set(range(47, 51)))
+        self.assertEqual({int(Path(p).name[:2]) for p in self.paths}, set(range(1, 51)))
         source = (ROOT / self.book["entrypoint"]).read_text(encoding="utf-8")
         self.assertEqual(re.findall(r"\\input\{\.\./\.\./(chapters/pl/complex_analysis_i/[^}]+)\}", source), self.paths)
         manifest = json.loads((ROOT / "catalog/complex_analysis_i_manifest.json").read_text(encoding="utf-8"))
@@ -121,7 +129,7 @@ class FinalScopeAcceptance(unittest.TestCase):
         for path, doc_id, _ in NEW:
             self.assertEqual(parse(path).id, doc_id)
             retained_draft = ROOT / path.replace("chapters/", "drafts/", 1)
-            if doc_id in ("AZ1-40", "AZ1-41", "AZ1-42", "AZ1-43", "AZ1-44", "AZ1-45") and retained_draft.exists():
+            if doc_id in ("AZ1-40", "AZ1-41", "AZ1-42", "AZ1-43", "AZ1-44", "AZ1-45", "AZ1-46") and retained_draft.exists():
                 self.assertEqual(retained_draft.read_bytes().split(b"\n", 1)[1],
                                  (ROOT / path).read_bytes().split(b"\n", 1)[1])
             else:
@@ -136,7 +144,7 @@ class FinalScopeAcceptance(unittest.TestCase):
                 self.assertEqual([entry["path"] for entry in book["chapters"]], self.paths)
                 if name == "global_library_inventory":
                     self.assertEqual(book["chapter_count"], len(self.paths))
-                    self.assertEqual([entry["display_order"] for entry in book["chapters"]], list(range(1, 50)))
+                    self.assertEqual([entry["display_order"] for entry in book["chapters"]], list(range(1, 51)))
 
     def test_exact_resolver(self):
         docs = [parse(p) for p in self.paths + EXTERNAL]
