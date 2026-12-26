@@ -3529,3 +3529,10 @@ Raport `audits/complex_analysis_i/2026-12-26-AZ1-global-consistency-50-part2.md`
 Raport `audits/complex_analysis_i/2026-12-26-AZ1-global-consistency-50-part3.md`. 5/5 pozostałych przypisań, 6 etykiet/6 wystąpień, delta AZ1-48 (5 nowych etykiet, 13 lokalnych i 11 kwalifikowanych odsyłaczy do 8 właścicieli) rozliczone. Łącznie 34/34 zmienionych zależności, 43/43 historyczne rozdziały zachowane lub rozliczone. Bez zmian źródeł. Globalny S otwarty.
 
 **AZ I — Następnie:** globalny audyt S nowych AZ1-40–46 (bez ponawiania zgodnych E3/DG-01), a następnie końcowa aktualizacja rejestru S 50 pozycji, bez PDF.
+
+
+### 26.12.2026 — AZ I: globalny S 50, etap 4 (AZ1-40–46)
+
+Raport `audits/complex_analysis_i/2026-12-26-AZ1-global-consistency-50-part4.md`. 7/7 nowych źródeł rozliczonych, 245 odsyłaczy kwalifikowanych, 86/86 przypisań (65 identycznych, 21 rewalidowanych; 11 właścicieli, 33 etykiety/54 wystąpienia). Kontrola rozdzielenia zakresu AZ/HA/OP/FA/GT bez usterek wymagających zmian źródeł. Cały zakres 50/50 rozliczony w przeglądzie, formalny globalny S nadal otwarty do wpisania do rejestru.
+
+**AZ I — Następnie:** finalizacja globalnego S 50/50 na aktualnych wejściach, z zachowaniem historii i dowodów z etapów I–IV, bez powtarzania zgodnych audytów i bez PDF.
