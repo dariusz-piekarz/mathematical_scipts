@@ -278,6 +278,8 @@ def expected_owner(source, historical_target, label):
         "thm:rectifiable-decomposition-29",
     }:
         return "GMT-12"
+    if historical_target == "ME-29" and name in {'lem:BV-translation-29', 'def:reduced-boundary-29', 'rem:dzety-bv', 'eq:BV-coarea-full-29', 'ex:cube-perimeter-29', 'lem:essential-boundary-null-29', 'lem:dg-density', 'thm:BV-layercake-29', 'lem:BV-level-meas-auditVI', 'def:current-29', 'lem:dg-blowup', 'lem:perimeter-complement-29', 'lem:BV-smooth-levels', 'def:normal-BV-29', 'def:measure-boundary-29', 'thm:smooth-perimeter-29', 'lem:dg-relative-isoperimetric', 'cor:BV-directional-translation-29', 'thm:perimeter-compact-29', 'eq:gauss-green-BV-29', 'lem:dg-ball-cut', 'thm:BV-coarea-full-29', 'thm:perimeter-lsc-29', 'thm:gauss-green-BV-29', 'thm:de-giorgi-structure-29', 'cor:BV-coarea-weighted-29', 'def:finite-perimeter-29', 'lem:dg-rectifiability', 'lem:BV-strict-approx', 'lem:dg-density-identification', 'lem:reduced-boundary-measurable-29', 'lem:current-boundary-square-29'}:
+        return "GMT-17"
     if doc.startswith("AP-"):
         return doc
     return AP_TARGETS.get((doc, name), (canonical_owner(historical_target), name))[0]

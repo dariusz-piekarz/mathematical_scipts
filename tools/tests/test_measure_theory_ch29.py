@@ -6,7 +6,7 @@ import re
 import unittest
 
 ROOT = Path(__file__).resolve().parents[2]
-SOURCES = (ROOT / "chapters/pl/geometric_measure_theory/12-zbiory-prostowalne-i-czysto-nieprostowalne.tex", ROOT / "chapters/pl/geometric_measure_theory/16-funkcje-bv-zbiory-o-skonczonym-obwodzie-i-prady.tex" )
+SOURCES = (ROOT / "chapters/pl/geometric_measure_theory/12-zbiory-prostowalne-i-czysto-nieprostowalne.tex", ROOT / "chapters/pl/geometric_measure_theory/16-funkcje-bv-i-pochodne-dystrybucyjne.tex", ROOT / "chapters/pl/geometric_measure_theory/17-aproksymacja-bv-zbiory-o-skonczonym-obwodzie-i-prady.tex" )
 
 def combined_source():
     return "\n".join(p.read_text(encoding="utf-8") for p in SOURCES)
@@ -32,7 +32,7 @@ class Chapter29(unittest.TestCase):
         new = {"ch:gmt12-rectifiable", "thm:gmt12-rectifiable-equivalence",
                "cor:gmt12-disjoint-rectifiable", "cor:gmt12-sigma-decomposition",
                "lem:gmt12-pure-bilipschitz", "ex:gmt12-four-corners", "ex:gmt12-mixed"}
-        self.assertEqual(set(labels), set(EXPECTED_LABELS) | new)
+        self.assertEqual(set(labels), set(EXPECTED_LABELS) | new | {'lem:gmt16-locality', 'ex:gmt16-affine', 'thm:gmt16-one-dimensional', 'ex:gmt16-step', 'thm:gmt16-sobolev-bv', 'ex:gmt16-cantor', 'thm:gmt16-vector-components', 'thm:gmt16-smooth-product', 'ch:gmt17-bv-residual', 'def:gmt16-vector-bv'})
         self.assertEqual(len(labels), len(set(labels)))
         rectifiable = set(re.findall(r"\\label\{([^}]+)\}", SOURCES[0].read_text()))
         self.assertEqual(rectifiable, new | {"def:rectifiable-29", "ex:lip-graph-29",
@@ -40,7 +40,7 @@ class Chapter29(unittest.TestCase):
         external_new = {"thm:gmt08-kirszbraun", "thm:gmt08-bilipschitz-pieces",
                         "thm:gmt10-area-lipschitz", "thm:dzety-whitney-lusin",
                         "thm:gmt06-selfsimilar-dimensions", "def:multiplicity-28"}
-        self.assertEqual(refs-set(labels), set(EXPECTED_EXTERNAL) | external_new)
+        self.assertEqual(refs-set(labels), (set(EXPECTED_EXTERNAL) - {"ch:miary-ze-znakiem"}) | external_new)
         target = "RTPC-27::rtpc:ch:vector-measures-comparison"
         self.assertIn(r"\atlasref{" + target + "}", source)
         chapters = list((ROOT / "chapters/pl/extended_differentiation_integration").glob("27-*.tex"))
@@ -191,6 +191,52 @@ class Chapter29(unittest.TestCase):
             sums = {a+2*b for a,b in product(starts, repeat=2)}
             self.assertEqual(sums,{3*side*i for i in range(4**j)})
         self.assertAlmostEqual(3/math.sqrt(5), math.hypot(3/5,6/5))
+
+    def test_gmt16_split_ownership_and_dependencies(self):
+        own, residual = SOURCES[1], SOURCES[2]
+        body = own.read_text(encoding="utf-8")
+        rest = residual.read_text(encoding="utf-8")
+        own_labels = set(re.findall(r"\\label\{([^}]+)\}", body))
+        other_labels = set(re.findall(r"\\label\{([^}]+)\}", rest))
+        self.assertEqual(own_labels, {'lem:gmt16-locality', 'ex:gmt16-affine', 'def:BV-variation-29', 'lem:BV-smooth-29', 'thm:BV-banach-29', 'ch:geometric-measure-29', 'thm:gmt16-sobolev-bv', 'thm:gmt16-one-dimensional', 'ex:gmt16-step', 'ex:gmt16-cantor', 'thm:gmt16-vector-components', 'thm:BV-measure-29', 'thm:gmt16-smooth-product', 'def:gmt16-vector-bv'})
+        self.assertEqual(other_labels, {'lem:BV-translation-29', 'def:reduced-boundary-29', 'rem:dzety-bv', 'eq:BV-coarea-full-29', 'ex:cube-perimeter-29', 'lem:essential-boundary-null-29', 'lem:dg-density', 'thm:BV-layercake-29', 'lem:BV-level-meas-auditVI', 'def:current-29', 'lem:dg-blowup', 'lem:perimeter-complement-29', 'lem:BV-smooth-levels', 'def:normal-BV-29', 'def:measure-boundary-29', 'thm:smooth-perimeter-29', 'lem:dg-relative-isoperimetric', 'cor:BV-directional-translation-29', 'thm:perimeter-compact-29', 'eq:gauss-green-BV-29', 'lem:dg-ball-cut', 'thm:BV-coarea-full-29', 'thm:perimeter-lsc-29', 'thm:gauss-green-BV-29', 'thm:de-giorgi-structure-29', 'cor:BV-coarea-weighted-29', 'def:finite-perimeter-29', 'lem:dg-rectifiability', 'lem:BV-strict-approx', 'ch:gmt17-bv-residual', 'lem:dg-density-identification', 'lem:reduced-boundary-measurable-29', 'lem:current-boundary-square-29'})
+        self.assertFalse(own_labels & other_labels)
+        # Exact qualified targets, including strengthened replacement of old chapter reference.
+        target = "ME-16::thm:complete-measures-16"
+        self.assertIn(r"\atlasref{" + target + "}", body)
+        self.assertIn(r"\atlasref{PDE-09::def:pde9-Wkp}", body)
+        self.assertIn(r"\atlasref{ME-16::it:thm:stieltjes-signed-bv}", body)
+        self.assertIn(r"\atlasref{ME-17::ex:cantor-measure-17}", body)
+        refs = set(re.findall(r"\\(?:ref|eqref)\{([^}]+)\}", body))
+        self.assertFalse(refs & other_labels, "BV16 must not use a result in the forward residual")
+        self.assertIn(r"\label{thm:BV-measure-29}", body)
+        self.assertIn(r"\label{rem:dzety-bv}", rest)
+
+    def test_gmt16_distributional_product_on_steps(self):
+        # Exact model: g(t)=3t+2, test phi(t)=t^2-5t+7.
+        # Integrate u g phi' on each compact interval and compare with
+        # minus pi of atom masses and the regular term 3u.
+        knots = [Q(-2), Q(-1,2), Q(1), Q(3)]
+        values = [Q(2), Q(-1), Q(3,2)]
+        atom = jumps(knots,values)
+        phi=lambda t:t*t-5*t+7
+        G=lambda t:3*t+2
+        # primitive of (3t+2)(2t-5) = 6t^2-11t-10
+        prim=lambda t:2*t**3-Q(11,2)*t*t-10*t
+        F=lambda t:t**3/3-Q(5,2)*t*t+7*t
+        left=-sum(v*(prim(b)-prim(a)) for a,b,v in zip(knots,knots[1:],values))
+        right=sum(G(t)*c*phi(t) for t,c in atom.items())+sum(3*v*(F(b)-F(a)) for a,b,v in zip(knots,knots[1:],values))
+        self.assertEqual(left,right)
+
+    def test_gmt16_cumulative_signed_atoms_and_matrix_variation(self):
+        # Cumulative of isolated signed atoms has exact variation of the signed measure.
+        for weights in product((-2,-1,0,1,2), repeat=4):
+            cumulative=[0]
+            for w in weights:cumulative.append(cumulative[-1]+w)
+            self.assertEqual(sum(abs(b-a) for a,b in zip(cumulative,cumulative[1:])),sum(map(abs, weights)))
+        for v1,v2 in product(range(5),repeat=2):
+            self.assertLessEqual(v1*v1+v2*v2,(v1+v2)**2)
+            self.assertLessEqual((v1+v2)**2,2*(v1*v1+v2*v2))
 
     def test_step_derivative_and_current_boundary_sign(self):
         knots = [Q(-2), Q(-1), Q(1), Q(4)]
