@@ -128,6 +128,22 @@ class TestMeasureTheoryBookIntegrity(unittest.TestCase):
         chapter29 = next(path for path in paths if path.name.startswith("29-"))
         self.assertIn("Warifoldy", chapter29.read_text(encoding="utf-8"))
 
+    def test_gmt_test_objects_have_mathematical_names(self):
+        paths = imported_sources(ROOT / "books/pl/geometric_measure_theory.tex", "../../chapters/pl/geometric_measure_theory/")
+        for path in paths:
+            body = without_comments(path.read_text(encoding="utf-8"))
+            # Stable identifiers are not prose and must remain unchanged.
+            body = re.sub(r"\\(?:label|ref|eqref|pageref|autoref|nameref|cref|Cref)\*?\{[^{}]+\}", "", body)
+            body = re.sub(r"\\hyperref\[[^\]]+\]", "", body)
+            body = re.sub(r"\\atlasref\{[^{}]+\}", "", body)
+            self.assertNotRegex(body, r"(?i)\b(?:test|testy|testów|testem|testami|testach|testu|testom|teście)\b", path.name)
+        chapter23 = next(path for path in paths if path.name.startswith("23-"))
+        chapter27 = next(path for path in paths if path.name.startswith("27-"))
+        chapter30 = next(path for path in paths if path.name.startswith("30-"))
+        self.assertIn("Lipschitzowskie pola testowe", chapter23.read_text(encoding="utf-8"))
+        self.assertIn("oszacowanie na formach testowych", chapter27.read_text(encoding="utf-8"))
+        self.assertIn("Promieniste pole testowe", chapter30.read_text(encoding="utf-8"))
+
     def test_gmt_hausdorff_am2_thematic_reference(self):
         target = next((ROOT / "chapters/pl/mathematical_analysis_ii").glob("34-*.tex"))
         source = next((ROOT / "chapters/pl/geometric_measure_theory").glob("04-*.tex"))
