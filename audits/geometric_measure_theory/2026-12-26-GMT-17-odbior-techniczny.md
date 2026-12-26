@@ -1,0 +1,8 @@
+# GMT-17 — odbiór techniczny
+
+Źródło produkcyjne `710bd3547bc770526cacd52970ad4c3d688e0625`; blob `62a1e369a005497639be5a5aae25ed20afb40ee6`.
+
+- ME/GMT global 51982101197 SUCCESS; canonical 51982100707 SUCCESS; notation 51982100998 SUCCESS; scope contract 51982101238 SUCCESS; structural router 1/3 51982101294, 2/3 51982101310, 3/3 51982101203 SUCCESS. Bezpośrednie GMT12–18 51982100883 cancelled, nie liczone jako PASS; sukces wywołania przez router.
+- Artefakt 17925447634 (geometric-measure-theory-ch12-pdf-and-logs) exact head; digest ZIP `9f117ef3a48c5b4b3a686a2db62b7050e3b59faf988760b5cd9e61cffae55a4b` zweryfikowany; GMT production PDF 17925447634, 187 stron, SHA-256 11653bfe3c9c5cd56bc27f95ddc0f8351df939e1e18a6f294f8fa8eba0fee2ef. 791 odsyłaczy, 120 zakładek, 780 wewnętrznych celów (0 niedziałających), 240 wewnętrznych odsyłaczy indeksu, bez pustych stron i tekstu poza stroną; log bez przepełnień i nierozwiązanych etykiet. Wszystkie fizyczne strony GMT17 (149–155) bieżącego artefaktu wyrenderowano i przejrzano.
+- Lokalny preflight 0; produkcyjny ZIP nie zawiera AUX, badanie AUX lokalnie, log i render oddzielnie produkcyjnie.
+- Nie oznacza to odbioru pełnego tomu ani wyniku innych bramek niezwiązanych z GMT.

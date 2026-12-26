@@ -6,7 +6,7 @@ import re
 import unittest
 
 ROOT = Path(__file__).resolve().parents[2]
-SOURCES = (ROOT / "chapters/pl/geometric_measure_theory/12-zbiory-prostowalne-i-czysto-nieprostowalne.tex", ROOT / "chapters/pl/geometric_measure_theory/16-funkcje-bv-i-pochodne-dystrybucyjne.tex", ROOT / "chapters/pl/geometric_measure_theory/17-aproksymacja-polciaglosc-i-zwartosc-bv.tex", ROOT / "chapters/pl/geometric_measure_theory/18-zbiory-o-skonczonym-obwodzie-i-prady.tex" )
+SOURCES = (ROOT / "chapters/pl/geometric_measure_theory/12-zbiory-prostowalne-i-czysto-nieprostowalne.tex", ROOT / "chapters/pl/geometric_measure_theory/16-funkcje-bv-i-pochodne-dystrybucyjne.tex", ROOT / "chapters/pl/geometric_measure_theory/17-aproksymacja-polciaglosc-i-zwartosc-bv.tex", ROOT / "chapters/pl/geometric_measure_theory/18-zbiory-o-skonczonym-obwodzie.tex", ROOT / "chapters/pl/geometric_measure_theory/19-brzeg-zredukowany-i-pozostale-bv.tex" )
 
 def combined_source():
     return "\n".join(p.read_text(encoding="utf-8") for p in SOURCES)
@@ -32,7 +32,7 @@ class Chapter29(unittest.TestCase):
         new = {"ch:gmt12-rectifiable", "thm:gmt12-rectifiable-equivalence",
                "cor:gmt12-disjoint-rectifiable", "cor:gmt12-sigma-decomposition",
                "lem:gmt12-pure-bilipschitz", "ex:gmt12-four-corners", "ex:gmt12-mixed"}
-        self.assertEqual(set(labels), set(EXPECTED_LABELS) | new | {'lem:gmt16-locality', 'ex:gmt16-affine', 'thm:gmt16-one-dimensional', 'ex:gmt16-step', 'thm:gmt16-sobolev-bv', 'ex:gmt16-cantor', 'thm:gmt16-vector-components', 'thm:gmt16-smooth-product', 'ch:gmt17-bv-residual', 'def:gmt16-vector-bv'} | {'cor:gmt17-bv-vague', 'thm:gmt17-bv-compact-support', 'thm:gmt17-bv-lsc', 'def:gmt17-strict', 'ch:gmt17-bv-approx', 'ex:gmt17-strict-not-norm', 'thm:gmt17-bv-local-compact', 'ex:gmt17-escaping-support', 'thm:gmt17-bv-tightness'})
+        self.assertEqual(set(labels), set(EXPECTED_LABELS) | new | {'lem:gmt16-locality', 'ex:gmt16-affine', 'thm:gmt16-one-dimensional', 'ex:gmt16-step', 'thm:gmt16-sobolev-bv', 'ex:gmt16-cantor', 'thm:gmt16-vector-components', 'thm:gmt16-smooth-product', 'ch:gmt17-bv-residual', 'def:gmt16-vector-bv'} | {'cor:gmt17-bv-vague', 'thm:gmt17-bv-compact-support', 'thm:gmt17-bv-lsc', 'def:gmt17-strict', 'ch:gmt17-bv-approx', 'ex:gmt17-strict-not-norm', 'thm:gmt17-bv-local-compact', 'ex:gmt17-escaping-support', 'thm:gmt17-bv-tightness'} | {'thm:gmt18-perimeter-locality', 'thm:gmt18-perimeter-lattice', 'ch:gmt18-perimeter', 'ex:gmt18-infinite-perimeter', 'ex:gmt18-halfspace', 'cor:gmt18-local-compact', 'thm:gmt18-perimeter-similarity', 'ex:gmt18-rational-removal', 'thm:gmt18-one-dimensional', 'ex:gmt18-complement-ball'})
         self.assertEqual(len(labels), len(set(labels)))
         rectifiable = set(re.findall(r"\\label\{([^}]+)\}", SOURCES[0].read_text()))
         self.assertEqual(rectifiable, new | {"def:rectifiable-29", "ex:lip-graph-29",
@@ -193,13 +193,13 @@ class Chapter29(unittest.TestCase):
         self.assertAlmostEqual(3/math.sqrt(5), math.hypot(3/5,6/5))
 
     def test_gmt16_split_ownership_and_dependencies(self):
-        own, approximation, residual = SOURCES[1:]
+        own = SOURCES[1]
         body = own.read_text(encoding="utf-8")
-        rest = approximation.read_text(encoding="utf-8") + residual.read_text(encoding="utf-8")
+        rest = "\n".join(p.read_text(encoding="utf-8") for p in SOURCES[2:])
         own_labels = set(re.findall(r"\\label\{([^}]+)\}", body))
         other_labels = set(re.findall(r"\\label\{([^}]+)\}", rest))
         self.assertEqual(own_labels, {'lem:gmt16-locality', 'ex:gmt16-affine', 'def:BV-variation-29', 'lem:BV-smooth-29', 'thm:BV-banach-29', 'ch:geometric-measure-29', 'thm:gmt16-sobolev-bv', 'thm:gmt16-one-dimensional', 'ex:gmt16-step', 'ex:gmt16-cantor', 'thm:gmt16-vector-components', 'thm:BV-measure-29', 'thm:gmt16-smooth-product', 'def:gmt16-vector-bv'})
-        self.assertEqual(other_labels, {'lem:dg-density', 'thm:perimeter-compact-29', 'lem:dg-blowup', 'thm:gmt17-bv-lsc', 'def:gmt17-strict', 'def:reduced-boundary-29', 'ex:cube-perimeter-29', 'ex:gmt17-escaping-support', 'cor:BV-directional-translation-29', 'lem:BV-smooth-levels', 'cor:gmt17-bv-vague', 'eq:BV-coarea-full-29', 'lem:BV-strict-approx', 'def:measure-boundary-29', 'ch:gmt17-bv-approx', 'lem:current-boundary-square-29', 'lem:reduced-boundary-measurable-29', 'def:normal-BV-29', 'lem:dg-density-identification', 'thm:smooth-perimeter-29', 'rem:dzety-bv', 'lem:perimeter-complement-29', 'thm:perimeter-lsc-29', 'lem:dg-rectifiability', 'lem:dg-relative-isoperimetric', 'ex:gmt17-strict-not-norm', 'lem:essential-boundary-null-29', 'thm:de-giorgi-structure-29', 'thm:gmt17-bv-local-compact', 'thm:BV-coarea-full-29', 'ch:gmt17-bv-residual', 'eq:gauss-green-BV-29', 'thm:gmt17-bv-compact-support', 'cor:BV-coarea-weighted-29', 'def:current-29', 'lem:BV-translation-29', 'lem:dg-ball-cut', 'thm:BV-layercake-29', 'lem:BV-level-meas-auditVI', 'def:finite-perimeter-29', 'thm:gauss-green-BV-29', 'thm:gmt17-bv-tightness'})
+        self.assertEqual(other_labels, {'lem:dg-density', 'thm:perimeter-compact-29', 'lem:dg-blowup', 'thm:gmt17-bv-lsc', 'def:gmt17-strict', 'def:reduced-boundary-29', 'ex:cube-perimeter-29', 'ex:gmt17-escaping-support', 'cor:BV-directional-translation-29', 'lem:BV-smooth-levels', 'cor:gmt17-bv-vague', 'eq:BV-coarea-full-29', 'lem:BV-strict-approx', 'def:measure-boundary-29', 'ch:gmt17-bv-approx', 'lem:current-boundary-square-29', 'lem:reduced-boundary-measurable-29', 'def:normal-BV-29', 'lem:dg-density-identification', 'thm:smooth-perimeter-29', 'rem:dzety-bv', 'lem:perimeter-complement-29', 'thm:perimeter-lsc-29', 'lem:dg-rectifiability', 'lem:dg-relative-isoperimetric', 'ex:gmt17-strict-not-norm', 'lem:essential-boundary-null-29', 'thm:de-giorgi-structure-29', 'thm:gmt17-bv-local-compact', 'thm:BV-coarea-full-29', 'ch:gmt17-bv-residual', 'eq:gauss-green-BV-29', 'thm:gmt17-bv-compact-support', 'cor:BV-coarea-weighted-29', 'def:current-29', 'lem:BV-translation-29', 'lem:dg-ball-cut', 'thm:BV-layercake-29', 'lem:BV-level-meas-auditVI', 'def:finite-perimeter-29', 'thm:gauss-green-BV-29', 'thm:gmt17-bv-tightness'} | {'thm:gmt18-perimeter-locality', 'thm:gmt18-perimeter-lattice', 'ch:gmt18-perimeter', 'ex:gmt18-infinite-perimeter', 'ex:gmt18-halfspace', 'cor:gmt18-local-compact', 'thm:gmt18-perimeter-similarity', 'ex:gmt18-rational-removal', 'thm:gmt18-one-dimensional', 'ex:gmt18-complement-ball'})
         self.assertFalse(own_labels & other_labels)
         # Exact qualified targets, including strengthened replacement of old chapter reference.
         target = "ME-16::thm:complete-measures-16"
@@ -213,15 +213,45 @@ class Chapter29(unittest.TestCase):
         self.assertIn(r"\label{rem:dzety-bv}", rest)
 
     def test_gmt17_new_ownership_and_no_forward_reference(self):
-        approximation, residual = SOURCES[2:]
-        body, rest = approximation.read_text(), residual.read_text()
+        approximation = SOURCES[2]
+        body = approximation.read_text()
+        rest = "\n".join(p.read_text() for p in SOURCES[3:])
         labels = set(re.findall(r"\\label\{([^}]+)\}", body))
         remaining = set(re.findall(r"\\label\{([^}]+)\}", rest))
         self.assertEqual(labels, {'cor:gmt17-bv-vague', 'thm:gmt17-bv-compact-support', 'lem:BV-strict-approx', 'thm:gmt17-bv-lsc', 'lem:BV-translation-29', 'def:gmt17-strict', 'ch:gmt17-bv-approx', 'ex:gmt17-strict-not-norm', 'thm:gmt17-bv-local-compact', 'ex:gmt17-escaping-support', 'cor:BV-directional-translation-29', 'thm:gmt17-bv-tightness'})
-        self.assertEqual(remaining, {'lem:dg-density', 'thm:perimeter-compact-29', 'lem:dg-blowup', 'def:reduced-boundary-29', 'ex:cube-perimeter-29', 'lem:BV-smooth-levels', 'eq:BV-coarea-full-29', 'def:measure-boundary-29', 'lem:current-boundary-square-29', 'lem:reduced-boundary-measurable-29', 'def:normal-BV-29', 'lem:dg-density-identification', 'thm:smooth-perimeter-29', 'rem:dzety-bv', 'lem:perimeter-complement-29', 'thm:perimeter-lsc-29', 'lem:dg-rectifiability', 'lem:dg-relative-isoperimetric', 'lem:essential-boundary-null-29', 'thm:de-giorgi-structure-29', 'thm:BV-coarea-full-29', 'ch:gmt17-bv-residual', 'eq:gauss-green-BV-29', 'cor:BV-coarea-weighted-29', 'def:current-29', 'thm:BV-layercake-29', 'lem:dg-ball-cut', 'lem:BV-level-meas-auditVI', 'def:finite-perimeter-29', 'thm:gauss-green-BV-29'})
+        self.assertEqual(remaining, {'thm:gmt18-perimeter-similarity', 'thm:gmt18-perimeter-lattice', 'def:current-29', 'ex:gmt18-rational-removal', 'ch:gmt18-perimeter', 'cor:gmt18-local-compact', 'lem:dg-blowup', 'def:normal-BV-29', 'lem:BV-level-meas-auditVI', 'thm:BV-layercake-29', 'thm:gmt18-one-dimensional', 'thm:perimeter-compact-29', 'lem:dg-relative-isoperimetric', 'cor:BV-coarea-weighted-29', 'lem:dg-ball-cut', 'lem:perimeter-complement-29', 'def:finite-perimeter-29', 'lem:essential-boundary-null-29', 'thm:perimeter-lsc-29', 'lem:reduced-boundary-measurable-29', 'thm:gmt18-perimeter-locality', 'def:reduced-boundary-29', 'lem:current-boundary-square-29', 'lem:BV-smooth-levels', 'lem:dg-rectifiability', 'ch:gmt17-bv-residual', 'thm:BV-coarea-full-29', 'rem:dzety-bv', 'lem:dg-density-identification', 'ex:gmt18-halfspace', 'def:measure-boundary-29', 'thm:gauss-green-BV-29', 'lem:dg-density', 'eq:BV-coarea-full-29', 'eq:gauss-green-BV-29', 'ex:cube-perimeter-29', 'ex:gmt18-complement-ball', 'ex:gmt18-infinite-perimeter', 'thm:de-giorgi-structure-29', 'thm:smooth-perimeter-29'})
         self.assertFalse(labels & remaining)
         self.assertFalse(set(re.findall(r"\\(?:ref|eqref)\{([^}]+)\}", body)) & remaining)
         self.assertIn(r"\ref{thm:gmt17-bv-compact-support}", rest)
+
+    def test_gmt18_ownership_and_no_forward_references(self):
+        perimeter, residual = SOURCES[3:]
+        body, rest = perimeter.read_text(), residual.read_text()
+        labels = set(re.findall(r"\\label\{([^}]+)\}", body))
+        remaining = set(re.findall(r"\\label\{([^}]+)\}", rest))
+        self.assertEqual(labels, {'thm:gmt18-perimeter-locality', 'def:finite-perimeter-29', 'lem:perimeter-complement-29', 'ex:gmt18-rational-removal', 'thm:gmt18-perimeter-lattice', 'ex:gmt18-infinite-perimeter', 'ex:gmt18-halfspace', 'cor:gmt18-local-compact', 'thm:perimeter-compact-29', 'thm:gmt18-perimeter-similarity', 'thm:smooth-perimeter-29', 'ex:cube-perimeter-29', 'thm:perimeter-lsc-29', 'ch:gmt18-perimeter', 'thm:gmt18-one-dimensional', 'ex:gmt18-complement-ball'})
+        self.assertEqual(remaining, {'def:current-29', 'lem:dg-rectifiability', 'def:normal-BV-29', 'lem:dg-blowup', 'lem:BV-level-meas-auditVI', 'lem:essential-boundary-null-29', 'rem:dzety-bv', 'eq:gauss-green-BV-29', 'def:reduced-boundary-29', 'lem:BV-smooth-levels', 'lem:reduced-boundary-measurable-29', 'lem:dg-density', 'lem:current-boundary-square-29', 'def:measure-boundary-29', 'lem:dg-relative-isoperimetric', 'thm:gauss-green-BV-29', 'ch:gmt17-bv-residual', 'thm:de-giorgi-structure-29', 'thm:BV-coarea-full-29', 'cor:BV-coarea-weighted-29', 'lem:dg-density-identification', 'eq:BV-coarea-full-29', 'thm:BV-layercake-29', 'lem:dg-ball-cut'})
+        self.assertFalse(labels & remaining)
+        self.assertFalse(set(re.findall(r"\\(?:ref|eqref)\{([^}]+)\}", body)) & remaining)
+        self.assertIn(r"\ref{thm:gmt16-one-dimensional}", body)
+
+    def test_gmt18_one_dimensional_perimeter_lattice_model(self):
+        # Exhaustive finite model: binary functions on a common subdivision.
+        # Each jump contributes one atom, including the two endpoints.
+        for aa in product((0, 1), repeat=5):
+            for bb in product((0, 1), repeat=5):
+                def perimeter(values):
+                    ext = (0,) + tuple(values) + (0,)
+                    return sum(abs(x-y) for x,y in zip(ext,ext[1:]))
+                union = tuple(map(max,aa,bb))
+                intersection = tuple(map(min,aa,bb))
+                self.assertLessEqual(perimeter(union)+perimeter(intersection),
+                                     perimeter(aa)+perimeter(bb))
+                self.assertEqual(perimeter(aa)%2,0)
+        # 2j disjoint endpoints for the finite truncation in the infinite example.
+        for j in range(1,9):
+            endpoints = {Q(1,2**(2*k))+0 for k in range(1,j+1)} | {Q(1,2**(2*k-1)) for k in range(1,j+1)}
+            self.assertEqual(len(endpoints),2*j)
 
     def test_gmt17_averaging_general_signed_steps(self):
         # Finite exact model of cell averaging and the one-dimensional translation bound.
