@@ -3480,3 +3480,10 @@ Raport `audits/complex_analysis_i/2026-12-26-AZ1-46-audyt-naprawczy.md`. Baza `f
 Raport `audits/complex_analysis_i/2026-12-26-AZ1-46-E3-DG01.md`. Baza `7c802987fce03eef9be131c2708dd1935c688612`, rodzic `a7002d6d220bef13a5068003e4a52196bc92c122` (niezwiązana delta ME-02 i infrastruktury zachowana), niezmienione źródło `6a1ce735cc4dcc955a43515e93f1ad27577a19c7`; niezwiązana delta HA-24 zachowana. Pełny odczyt merytoryczny: E3 — 2/2 tekstowe przykłady/kontrprzykłady i rachunki wewnątrz dowodów; DG-01 — 3/3 sekcje, 15/15 jednostek numerowanych, 11/11 dowodów i tekst ciągły. Dodatkowe celowane próby orientacji Grama i ważonego Greena zgodne; brak zmian źródła. Wykorzystano zgodne dowody statyczne 51/51 odsyłaczy i 22/22 etykiet; aktualne rejestry właścicieli bez zmian M/E. Nie nadano formalnych statusów przed DK-01 i CI/PDF; nadal 49/50 aktywnych.
 
 **AZ1-46 — Następnie:** jeden wspólny R3/S3 całego rozdziału (DK-01), potem odbiór techniczny.
+
+
+### 26.12.2026 — AZ1-46: wspólny R3/S3 (DK-01)
+
+Raport `audits/complex_analysis_i/2026-12-26-AZ1-46-DK01-R3-S3.md`. Baza `efb2cbde2b88350b7705928614e415a5c0b2f959`, rodzic `eea1c54bd8485e5f03ea5d46101ad4d0438fc934` (niezwiązane delty HA-24, ME-01–03 i rejestrów zachowane). Szkic `6a1ce735cc4dcc955a43515e93f1ad27577a19c7` → `762783f097c2a0d3d85b89ed78837f1d54be8240` (1420 wierszy). Merytoryczny R3 i S3 PASS osobno: 15/15 jednostek numerowanych oraz 11/11 grup tekstowych każda oś. Uściślono typy, indeksy, zakres wagi, prawy człon d-bar na D, kontekst algebry i charakterów oraz oba istniejące kontrprzykłady. Jedna lokalna rewalidacja zmienionego zakresu; zachowano E3/DG-01 bez nowego pełnego odczytu. 53/53 źródeł, 4/4 narzędzi, 22/22 etykiety i 52/52 odsyłacze, skaner 0 kandydatów, self-test PASS. 49/50 aktywnych, brak aktualnego CI/PDF; nie nadano formalnych statusów ani nie zmieniono rejestrów.
+
+**AZ1-46 — Następnie:** aktywacja w AZ I, odbiór techniczny i formalizacja zakresu na aktualnych wejściach.
