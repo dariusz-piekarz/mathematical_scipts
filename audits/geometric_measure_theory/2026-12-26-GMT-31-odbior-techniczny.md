@@ -1,0 +1,4 @@
+# GMT-31 — odbiór techniczny
+
+GMT31 exact source 348d289e90e20adcb8ce80853662810f9996ca20 blob62819fc6ff42e56ff555175a8acaa4185631095f. Full app52006225514, canonical52006225488, global52006225445, notation52006225530, scope52006225429, all router1/3 52006225616, router2/3 52006225555 and 3/3 52006225572, GMT07 PDF 52006225391 SUCCESS. Exact GMT06 scope160797825697, source160798843665, PDF160798843652, status160799703491 SUCCESS. Direct 52006225440 canceled not PASS.
+Artifact17934991305 exact run, ZIP hash22b15ecb0db94992c842b34991abc471219fdeb8b3ad2476744bfeb62e47dbb8 matches GitHub metadata. PDF hash c4d091817f70a89444eaeae3e7be8fdf441792b2f8d7f2a0c6453e4fe38e6261 286p,1258 links 1248 internal, 0 bad, 185 bookmarks, no empty/outside, no overfull/undefined. Physical pages272–278 rendered visually checked. Odbiór techniczny zakończony.
