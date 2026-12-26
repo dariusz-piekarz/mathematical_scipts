@@ -70,7 +70,7 @@ class DifferentialGeometryReferenceCoverageTest(unittest.TestCase):
             ("LIE-02", "DG-02", "fakt:nawias-wlasnosci"),
             ("RTPC-17", "DG-12", "def:pochodna-wzdluz-krzywej"),
             ("RTPC-18", "DG-13", "thm:wspolrzedne-normalne"),
-            ("GMT-05", "DG-14", "thm:bishop-gromov"),
+            ("GMT-07", "DG-14", "thm:bishop-gromov"),
         )
         for source, target, label in reciprocal:
             with self.subTest(source=source, target=target, label=label):

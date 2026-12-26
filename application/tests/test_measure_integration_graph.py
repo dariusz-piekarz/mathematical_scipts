@@ -60,7 +60,7 @@ class MeasureIntegrationGraphTest(unittest.TestCase):
         needed.update(doc for doc, _ in migrated_targets)
         needed.update("ME-%02d" % n for n in range(1, 23))
         needed.update(("GRTOP-02", "GRTOP-03", "GRTOP-04", "GRTOP-05"))
-        needed.update("GMT-%02d" % n for n in range(1, 9))
+        needed.update("GMT-%02d" % n for n in range(1, 11))
         catalog = json.loads((repository / "catalog" / "books.json").read_text(encoding="utf-8"))
         sources = {}
         for book in catalog["books"]:

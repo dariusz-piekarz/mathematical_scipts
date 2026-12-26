@@ -90,7 +90,7 @@ class APITests(unittest.TestCase):
         self.assertGreaterEqual(data["missing_references"],0)
 
     def test_measure_theory_and_jets_available(self):
-        result=self.client.get("/api/modules/GMT-08")
+        result=self.client.get("/api/modules/GMT-10")
         self.assertEqual(result.status_code,200)
         self.assertIn("Dżety",result.json()["module"]["title"])
         self.assertEqual("geometryczna teoria miary",result.json()["module"]["domain"])

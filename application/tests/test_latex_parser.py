@@ -46,16 +46,16 @@ class ParserTests(unittest.TestCase):
     def test_measure_theory_cutover_stable_document_identity(self):
         from backend.latex_parser import module_id, read_curated_aliases
         root = Path(__file__).resolve().parents[2]
-        jets = root / "chapters/pl/geometric_measure_theory/08-dzety-od-geometrii-rozniczkowej-do-teorii-miary.tex"
+        jets = root / "chapters/pl/geometric_measure_theory/10-dzety-od-geometrii-rozniczkowej-do-teorii-miary.tex"
         doc = parse_document(jets.read_text(encoding="utf-8"), str(jets))
-        self.assertEqual(doc.id, "GMT-08")
-        self.assertEqual(module_id(jets), "GMT-08")
+        self.assertEqual(doc.id, "GMT-10")
+        self.assertEqual(module_id(jets), "GMT-10")
         aliases = read_curated_aliases(root / "application/config/ALIASY_PO_SCALENIACH.json")
         historical = {key: value for key, value in aliases.items()
                       if key[0] == "" and key[1].startswith("ME-30::")}
         self.assertEqual(len(historical), 77)
         self.assertEqual(historical[("", "ME-30::ch:dzety")],
-                         ("GMT-08", "ch:dzety"))
+                         ("GMT-10", "ch:dzety"))
         self.assertEqual(historical[("", "ME-30::def:RNP-30")],
                          ("RTPC-28", "def:rnp15b"))
         self.assertEqual(historical[("", "ME-30::def:birkhoff-30")],

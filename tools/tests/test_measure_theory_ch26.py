@@ -109,8 +109,23 @@ class TestHausdorffChapter26(unittest.TestCase):
                     count = sum(start<=x<=end for x in points)
                     self.assertEqual(Fraction(count,2**m),Fraction(1,2**n))
 
+    def test_content_and_geometric_normalisation(self):
+        # The two unit intervals have positive distance 1/4 and union cost 3/2.
+        self.assertEqual(Fraction(9,4),Fraction(3,2)**2)
+        self.assertLess(Fraction(3,2),2)
+        from math import gamma, pi, isclose
+        for d in range(1,13):
+            volume=pi**(d/2)/gamma(1+d/2)
+            cd=volume/(2**d)
+            for radius in (Fraction(1,8),Fraction(1,2),Fraction(2)):
+                self.assertTrue(isclose(cd*float(2*radius)**d,volume*float(radius)**d))
+        src=SOURCE.read_text()
+        self.assertIn(r"\label{lem:gmt04-isodiametric}",src)
+        self.assertIn(r"\label{thm:gmt04-geometric-calibration}",src)
+        self.assertIn(r"\atlasref{GWY-17::gwy:thm:brunn-minkowski}",src)
+
     def test_source(self):
-        s=SOURCE.read_text(encoding="utf8")
+        s="\n".join(x.read_text(encoding="utf8") for x in [SOURCE, SOURCE.with_name("05-wymiary-hausdorffa-minkowskiego-i-pakowania.tex"), SOURCE.with_name("06-frostman-energie-i-fraktale.tex")])
         labels=re.findall(r"\\label\{([^}]+)\}",s)
         self.assertEqual(len(labels),len(set(labels)))
         for token in (r"n\ge j(r)",r"miary $\mu_n$ są atomowe",r"\lambda_1(F)=1/2",
@@ -129,7 +144,7 @@ class TestHausdorffChapter26(unittest.TestCase):
         refs = set(re.findall(r"\\(?:ref|eqref)\{([^}]+)\}", s))
         self.assertFalse(refs - known, f"Missing references: {sorted(refs - known)}")
         self.assertNotIn(r"\atlasref{CAL-", s)
-        self.assertIn(r"\ref{lem:compact-prob-22}", s)
+        self.assertIn(r"\atlasref{ME-22::lem:compact-prob-22}", s)
         self.assertIn(r"\eta_n=\mu_n/b_n", s)
 
 
