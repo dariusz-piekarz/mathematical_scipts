@@ -1,0 +1,724 @@
+\chapter{Drzewa czerwono-czarne}
+\label{ch:agrf-red-black}
+Wykorzystujemy definicję BST, operacje na kluczach i
+rotacje z poprzedniego rozdziału. Rozszerzenie stanu
+każdego wierzchołka o kolor daje gwarancję wysokości
+logarytmicznej również po usuwaniu kluczy.
+
+\section{Drzewa czerwono-czarne i ograniczenie wysokości}
+\label{sec:gw-rb-tree}
+
+Binarne drzewo poszukiwań może być
+zdegenerowane do długiego łańcucha.
+Aby zagwarantować logarytmiczną wysokość,
+dodamy informację o kolorze wierzchołków
+i niezmienniki, które można zachować
+za pomocą rotacji i zmian kolorów.
+
+Każde puste miejsce dziecka
+(łącznie z pustym korzeniem dla pustego drzewa)
+reprezentujemy przez zewnętrzny liść \(\mathrm{NIL}\).
+Nie zawiera on klucza. Koncepcyjnie są to
+odrębne liście zewnętrzne, choć implementacja
+może przechowywać jeden wspólny obiekt strażnika.
+Liczba wierzchołków $n$ zawsze oznacza
+liczbę rzeczywistych wierzchołków z kluczami;
+liści \(\mathrm{NIL}\) nie wliczamy do $n$.
+
+\begin{definicja}[Drzewo czerwono-czarne]
+\label{def:gw-rb-tree}
+Drzewo czerwono-czarne jest binarnym
+drzewem poszukiwań z kolorami:
+każdy rzeczywisty wierzchołek jest
+czerwony albo czarny, i zachodzą warunki:
+\begin{enumerate}
+ \item wszystkie zewnętrzne liście \(\mathrm{NIL}\)
+       są czarne; niepusty korzeń jest czarny;
+ \item każde dziecko czerwonego wierzchołka
+       jest czarne (w tym \(\mathrm{NIL}\));
+ \item dla każdego wierzchołka $v$ wszystkie
+       ścieżki od $v$ do zewnętrznych liści
+       jego poddrzewa zawierają tyle samo
+       czarnych rzeczywistych wierzchołków.
+\end{enumerate}
+\end{definicja}
+
+Przez czarną wysokość $b(v)$ rozumiemy liczbę
+czarnych rzeczywistych wierzchołków na takiej
+ścieżce, wliczając $v$, jeśli jest czarny;
+nie wliczamy zewnętrznego liścia \(\mathrm{NIL}\),
+więc $b(\mathrm{NIL})=0$.
+Definicja różni się od konwencji, które wliczają
+\(\mathrm{NIL}\), o stałą (lub sposób liczenia
+bieżącego wierzchołka), ale warunek równości
+czarnych wysokości pozostaje ten sam.
+Oznaczmy przez $B_T$ zbiór czarnych rzeczywistych
+wierzchołków drzewa. Dla rzeczywistego $v$ zachodzi
+\[
+ b(L(v))=b(R(v)),\qquad
+ b(v)=b(L(v))+\chi_{B_T}(v).
+\]
+Puste drzewo spełnia wszystkie warunki.
+
+\begin{twierdzenie}[Ograniczenie wysokości drzewa czerwono-czarnego]
+\label{thm:gw-rb-height}
+Niepuste drzewo czerwono-czarne o $n$
+rzeczywistych wierzchołkach ma wysokość
+$h\le 2\log_2(n+1)-1$. W szczególności
+wysokość wynosi $O(\log(n+1))$.
+\end{twierdzenie}
+\begin{proof}
+Wykażemy najpierw, że poddrzewo
+o czarnej wysokości $b$ zawiera co najmniej
+$2^b-1$ rzeczywistych wierzchołków.
+Dla pustego poddrzewa $b=0$, a liczba
+wierzchołków jest równa zero.
+W poddrzewie niepustym stosujemy indukcję
+względem liczby wierzchołków. Jeżeli
+jego korzeń jest czarny, to obydwa
+poddrzewa dzieci mają czarną wysokość $b-1$,
+zatem łącznie z korzeniem jest co najmniej
+$1+2(2^{b-1}-1)=2^b-1$ wierzchołków.
+Jeżeli korzeń jest czerwony, oba poddrzewa
+mają czarną wysokość $b$, a na mocy
+hipotezy indukcyjnej liczba wierzchołków
+wynosi co najmniej
+$1+2(2^b-1)\ge 2^b-1$.
+To dowodzi oszacowania.
+
+Niech $b=b(r)$ dla korzenia $r$.
+Najdłuższa ścieżka od korzenia
+do zewnętrznego liścia zawiera wśród
+rzeczywistych wierzchołków dokładnie $b$
+czarnych. Z czarnego koloru korzenia
+i zakazu dwóch kolejnych czerwonych
+wynika, że czerwonych rzeczywistych
+wierzchołków jest najwyżej $b$:
+każdy ma bezpośrednio przed sobą
+na ścieżce czarnego wierzchołka.
+Stąd ścieżka zawiera najwyżej $2b$
+rzeczywistych wierzchołków.
+Najdłuższa ścieżka do rzeczywistego
+wierzchołka ma $h+1$ wierzchołków
+i może zostać przedłużona do zewnętrznego
+liścia, więc $h+1\le 2b$.
+Z drugiej strony $n\ge2^b-1$ daje
+$b\le\log_2(n+1)$. Stąd
+$h\le2\log_2(n+1)-1$.
+\end{proof}
+
+Umożliwia to wyszukiwanie kluczy
+w czasie logarytmicznym, o ile po
+wstawianiu i usuwaniu zachowamy
+wszystkie trzy warunki definicji.
+
+\section{Wstawianie do drzewa czerwono-czarnego}
+\label{sec:gw-rb-insertion}
+
+Jeśli klucz już występuje, nie zmieniamy drzewa.
+W przeciwnym razie wstawiamy go jak w zwykłym BST
+i kolorujemy nowy wierzchołek na czerwono.
+Zastępuje on zewnętrzny liść \(\mathrm{NIL}\)
+i ma dwa czarne zewnętrzne liście jako dzieci.
+Własność czarnej wysokości nie zmienia się,
+bo nowy rzeczywisty wierzchołek jest czerwony.
+Może wystąpić tylko jedna nieprawidłowość:
+czerwony korzeń lub sąsiedztwo dwóch
+czerwonych wierzchołków względem krawędzi
+łączącej wstawiony wierzchołek z rodzicem.
+
+Oznaczmy przez $z$ aktualny czerwony wierzchołek.
+Jeśli $z$ jest korzeniem, kolorujemy go na
+czarno i kończymy. W przeciwnym razie niech $p$
+będzie jego rodzicem. Jeśli $p$ jest czarny,
+kończymy bez dalszych zmian. W pozostałym przypadku
+$p$ jest czerwony i dziadek $g$ musi istnieć
+i być czarny, ponieważ jedyny możliwy konflikt
+czerwonych kolorów zachodzi pomiędzy $z$ i $p$.
+Niech $w$ będzie drugim dzieckiem dziadka (wujem).
+Rozważamy przypadek, w którym rodzic $p$
+jest lewym dzieckiem $g$; gdy jest prawym,
+zamieniamy wszędzie lewo i prawo.
+
+\begin{twierdzenie}[Naprawa drzewa czerwono-czarnego po wstawieniu]
+\label{thm:gw-rb-insert}
+Po wstawianiu BST w kolorze czerwonym
+poniższa procedura przywraca wszystkie
+warunki drzewa czerwono-czarnego:
+\begin{enumerate}
+ \item Jeśli wuj $w$ jest czerwony,
+       kolorujemy $p,w$ na czarno, $g$ na
+       czerwono i przenosimy $z$ do $g$.
+       Powtarzamy sprawdzenie.
+ \item Jeśli $w$ jest czarny (może być
+       \(\mathrm{NIL}\)), a $z$ jest prawym
+       dzieckiem $p$, obracamy drzewo w lewo
+       wokół $p$. Uznajemy dotychczasowe $p$
+       za aktualne $z$ i nowego rodzica
+       za $p$. Otrzymujemy przypadek 3.
+ \item Jeśli $w$ jest czarny i $z$ jest lewym
+       dzieckiem $p$, kolorujemy $p$ na czarno,
+       $g$ na czerwono i wykonujemy rotację
+       w prawo wokół $g$. Kończymy.
+\end{enumerate}
+Na koniec korzeń kolorujemy na czarno.
+Operacja ma koszt $O(\log(n+1))$
+dla drzewa o $n\ge1$ rzeczywistych wierzchołkach
+przed wstawieniem, a dla $n=0$ koszt jest stały.
+Liczba rotacji jest nie większa niż dwa.
+\end{twierdzenie}
+\begin{proof}
+Wszystkie rotacje zachowują własność BST
+na mocy Stwierdzenia~\ref{prop:gw-bst-rotation}.
+Wykażemy, że każdy krok utrzymuje równość
+czarnych wysokości i usuwa konflikt
+czerwonych kolorów lub przesuwa go wyżej.
+Na początku własność czarnej wysokości
+zachodzi na mocy czerwonego koloru nowego
+wierzchołka, a jedynym możliwym konfliktem
+jest krawędź między $z$ i $p$.
+
+W przypadku 1 dziadek $g$ jest czarny,
+a dwoje jego rzeczywistych dzieci $p,w$
+jest czerwonych. Każda ścieżka z $g$ do liścia
+przechodzi przez dokładnie jednego z nich.
+Po zmianie kolorów na tej ścieżce ubywa
+jeden czarny wierzchołek $g$ i przybywa
+jeden czarny wierzchołek $p$ albo $w$.
+Czarne wysokości w całym drzewie
+pozostają więc zgodne; w poddrzewach
+samych $p,w$ przybywa po jednym czarnym
+wierzchołku na każdej ścieżce.
+Czerwony $g$ ma teraz czarne dzieci,
+a stary konflikt między $z$ i $p$ znika.
+Jeżeli rodzic $g$ jest czerwony,
+nowy konflikt leży między nim i $g$;
+w przeciwnym razie konfliktu już nie ma.
+
+W przypadku 2 obaj wierzchołki $z,p$
+są czerwoni, a pozostałe bezpośrednie
+poddrzewa mają czarne korzenie
+(lub są puste). Z równości czarnych
+wysokości u $z,p$ wynika, że wszystkie
+trzy poddrzewa uczestniczące w rotacji
+między $p,z$ mają tę samą czarną wysokość:
+żaden z obracanych czerwonych wierzchołków
+nie wnosi czarnego wierzchołka.
+Po rotacji oba nadal są czerwone,
+poddrzewa są rozmieszczone inaczej,
+lecz równość czarnych wysokości pozostaje
+prawdziwa. Nie powstaje żaden inny
+konflikt czerwonych kolorów.
+Jedyny konflikt jest teraz między
+nowym rodzicem i jego lewym dzieckiem,
+czyli przypadkiem 3.
+
+W przypadku 3 zapiszmy poddrzewo dziadka
+jako $g(p(z(A,B),C),w)$.
+Niech wspólna czarna wysokość
+$A,B,C,w$ będzie równa $b$;
+równość ta wynika kolejno z warunków
+czarnej wysokości dla czerwonych $z,p$
+i czarnego $g$.
+Poddrzewa $A,B,C$ mają czarne korzenie
+lub są puste, a wuj $w$ jest czarny.
+Po przekolorowaniu i rotacji otrzymujemy
+$p(z(A,B),g(C,w))$,
+gdzie $p$ jest czarny, a $z,g$ czerwoni.
+W każdym odgałęzieniu czarna wysokość
+wynosi nadal $b+1$, ponieważ jedynym
+czarnym wierzchołkiem spośród $p,g,z$
+jest teraz $p$ zamiast $g$.
+Każdy z czerwonych $z,g$ ma czarne dzieci,
+więc konflikt znika, a nowy korzeń
+obracanego poddrzewa jest czarny.
+Nie ma konfliktu również z jego rodzicem.
+
+Przypadek lustrzany jest identyczny
+po zamianie lewego i prawego dziecka.
+Przypadek 1 przesuwa aktualne $z$
+o dwa poziomy w stronę korzenia,
+a przypadki 2 i 3 kończą się w co najwyżej
+dwóch rotacjach. Zatem wszystkie
+poprawki kończą się w co najwyżej
+$O(h+1)$ krokach. Końcowe przekolorowanie
+korzenia na czarno, jeśli był czerwony,
+zwiększa czarną wysokość każdej ścieżki
+od korzenia o dokładnie jeden, bez
+zmiany różnic między ścieżkami.
+Ostatecznie wszystkie warunki definicji
+są spełnione.
+Koszt wyszukiwania miejsca wstawienia
+i poprawek jest ograniczony przez stałą
+razy wysokość wejściowego drzewa
+(plus jeden krok dodania liścia).
+Twierdzenie~\ref{thm:gw-rb-height}
+daje koszt $O(\log(n+1))$ dla $n\ge1$;
+dla pustego drzewa koszt jest stały.
+\end{proof}
+
+\begin{przyklad}[Wstawianie i przypadek trójkąta]
+\label{ex:gw-rb-insertion}
+W pustym drzewie wstawiamy kolejno
+$30,10,20$. Po pierwszych dwóch operacjach
+korzeń $30$ jest czarny, a lewe dziecko $10$
+czerwone. Klucz $20$ trafia jako prawe
+dziecko $10$, więc powstaje czerwony
+konflikt. Wuj jest zewnętrznym czarnym
+liściem. Rotacja w lewo wokół $10$
+zamienia trójkąt w przypadek 3;
+kolorujemy $20$ na czarno, $30$ na czerwono
+i obracamy w prawo wokół $30$.
+Wynik ma czarny korzeń $20$
+oraz czerwone dzieci $10,30$.
+\end{przyklad}
+
+\begin{center}
+\begin{tikzpicture}[scale=.85,every node/.style={font=\small}]
+ \tikzset{rbblack/.style={circle,fill=black!85,text=white,minimum size=8mm,inner sep=1pt},
+          rbred/.style={circle,fill=tgCoral,text=white,minimum size=8mm,inner sep=1pt}}
+ \node[rbblack] (a) at (-5,2) {$30$};
+ \node[rbred] (b) at (-6,.95) {$10$};
+ \node[rbred] (c) at (-5,0) {$20$};
+ \draw[tgEdge] (a)--(b) (b)--(c);
+ \draw[->,thick,tgPurple] (-4.2,1.3)--(-3.2,1.3);
+ \node[rbblack] (d) at (-2,2) {$30$};
+ \node[rbred] (e) at (-3,.95) {$20$};
+ \node[rbred] (f) at (-4,0) {$10$};
+ \draw[tgEdge] (d)--(e) (e)--(f);
+ \draw[->,thick,tgPurple] (-1.2,1.3)--(-.2,1.3);
+ \node[rbblack] (g) at (1.1,2) {$20$};
+ \node[rbred] (h) at (.1,.95) {$10$};
+ \node[rbred] (i) at (2.1,.95) {$30$};
+ \draw[tgEdge] (g)--(h) (g)--(i);
+ \node[font=\scriptsize] at (-5.15,-.6) {konflikt};
+ \node[font=\scriptsize] at (-2.8,-.6) {rotacja w lewo};
+ \node[font=\scriptsize] at (1.1,-.6) {rotacja w prawo i kolory};
+\end{tikzpicture}
+
+{\footnotesize Wstawianie $20$ do drzewa
+z kluczami $30,10$. Zewnętrzne czarne
+liście pominięto na rysunku.}
+\end{center}
+
+\section{Usuwanie z drzewa czerwono-czarnego}
+\label{sec:gw-rb-deletion}
+
+Usuwanie rozpoczynamy od procedury BST
+z Twierdzenia~\ref{thm:gw-bst-delete}. Jeśli
+klucza nie ma, kończymy bez zmiany drzewa.
+Jeżeli usuwany wierzchołek ma dwoje dzieci,
+kopiujemy do niego klucz i przypisaną wartość
+następnika, zachowując
+kolor wierzchołka, a fizycznie usuwamy
+następnika o co najwyżej jednym niepustym
+poddrzewie. W przeciwnym razie usuwamy
+wskazany wierzchołek bezpośrednio.
+Oznaczmy fizycznie usuwany wierzchołek
+przez $y$, jego jedyne niepuste dziecko
+lub zewnętrzny liść zastępujący go przez $x$.
+
+Jeżeli $y$ jest czerwony, musi być
+liściem rzeczywistym: dziecko niepuste
+byłoby czarne, a jego czarna wysokość
+co najmniej $1$, podczas gdy drugie
+(puste) poddrzewo ma wysokość $0$.
+Usunięcie czerwonego liścia nie zmienia
+czarnych wysokości, nie powoduje też
+nowego konfliktu kolorów.
+Jeżeli $y$ jest czarny i ma rzeczywiste
+dziecko $x$, z porównania czarnej wysokości
+jego obu poddrzew wynika, że $x$ ma
+czarną wysokość $0$, a zatem jest
+czerwonym liściem (wszystkie dzieci
+czerwonego wierzchołka są czarne).
+Przekolorowanie $x$ na czarno po
+zastąpieniu $y$ zachowuje czarną
+wysokość i usuwa możliwe sąsiedztwo
+czerwonych wierzchołków.
+
+Pozostaje przypadek usunięcia czarnego
+liścia, w którym $x=\mathrm{NIL}$.
+Ścieżki przechodzące przez $x$ utraciły
+jeden czarny rzeczywisty wierzchołek.
+Traktujemy $x$ jako miejsce z
+\emph{deficytem jednej czerni}:
+dla celów rachunku czarnej wysokości
+doliczamy tam jedną umowną czerń.
+Nie jest to rzeczywisty kolor ani
+dodatkowy wierzchołek w drzewie.
+Podczas naprawy miejsce deficytu może
+przesuwać się w górę do rzeczywistego
+wierzchołka. Niezmiennik jest taki,
+że po doliczeniu umownej czerni do ścieżek
+przez rozpatrywane miejsce wszystkie
+czarne wysokości są równe.
+Poza tą różnicą właściwych czarnych
+wysokości zachowane są warunki porządku
+i brak dwóch kolejnych czerwonych
+wierzchołków.
+
+Jeżeli $x$ jest korzeniem, usuwamy
+umowną czerń: wszystkie ścieżki od
+korzenia utraciły ją jednakowo.
+Jeżeli $x$ jest czerwony, można go
+przekolorować na czarno i usunąć
+umowną czerń.
+Gdy $x$ jest czarny i nie jest korzeniem,
+oznaczamy jego rodzica przez $p$,
+a rodzeństwo przez $w$.
+Dla $x$ po lewej stronie $p$ wprowadźmy
+nazwy: bliższe dziecko rodzeństwa
+to $a=L(w)$, dalszy to $f=R(w)$
+(jeśli brak dziecka, jest to czarny NIL).
+Dla $x$ po prawej stronie wszystkie
+kierunki zamieniamy lustrzanie.
+
+\begin{twierdzenie}[Naprawa drzewa czerwono-czarnego po usunięciu]
+\label{thm:gw-rb-delete}
+Po usunięciu w BST i rozpatrzeniu
+łatwych przypadków powyżej, dla czarnego
+miejsca deficytu $x$ różnego od korzenia
+stosujemy następujące przypadki:
+\begin{enumerate}
+ \item \textbf{Czerwone rodzeństwo $w$.}
+       Kolorujemy $w$ na czarno, $p$ na czerwono
+       i obracamy w lewo wokół $p$.
+       Ponownie ustalamy rodzeństwo $x$.
+       Jest ono czarne, więc przechodzimy
+       do jednego z dalszych przypadków.
+ \item \textbf{Czarne rodzeństwo oraz
+       dwoje czarnych dzieci.}
+       Kolorujemy $w$ na czerwono
+       i przesuwamy deficyt z $x$ do $p$.
+       Jeśli $p$ jest czerwony, kolorujemy
+       go na czarno i kończymy.
+       Jeśli $p$ jest czarny, kontynuujemy
+       naprawę dla $x=p$.
+ \item \textbf{Czarne rodzeństwo, czerwone
+       bliższe dziecko i czarne dalsze.}
+       Bliższe dziecko kolorujemy na czarno,
+       $w$ na czerwono i obracamy w prawo
+       wokół $w$. Ponownie ustalamy
+       rodzeństwo $x$, otrzymując
+       przypadek 4.
+ \item \textbf{Czarne rodzeństwo i czerwone
+       dalsze dziecko.}
+       Nadajemy $w$ dawny kolor $p$,
+       kolorujemy $p$ i dalsze dziecko $w$
+       na czarno. Obracamy w lewo wokół $p$
+       i usuwamy umowną czerń z $x$.
+       Kończymy.
+\end{enumerate}
+Dla deficytu po prawej stronie stosujemy
+lustrzane przypadki. Ponowna naprawa
+zaczyna się od testu koloru i korzenia $x$.
+Procedura kończy się prawidłowym
+drzewem czerwono-czarnym.
+Usuwanie trwa $O(\log(n+1))$ dla $n\ge1$
+wierzchołków przed usunięciem, a liczba rotacji
+jest nie większa niż trzy. W pustym drzewie
+operacja braku klucza ma koszt stały.
+\end{twierdzenie}
+\begin{proof}
+Po operacji BST i opisanych przypadkach
+z czerwonym wierzchołkiem pozostaje
+wyłącznie deficyt czerni, zgodnie z
+niezmiennikiem. Przy czarnym $x$
+różnym od korzenia niech $c=b(x)$
+oznacza rzeczywistą czarną wysokość
+jego poddrzewa, bez umownej czerni.
+Niezmiennik oznacza, że
+$b(w)=c+1$. W szczególności $w$
+nie jest liściem \(\mathrm{NIL}\),
+bo jego czarna wysokość byłaby zerowa.
+Dlatego przekolorowanie $w$ na czerwono
+w przypadku 2 nie naruszy koloru
+zewnętrznych liści.
+Każde wspomniane dziecko czerwone
+jest rzeczywistym wierzchołkiem,
+więc wymagane rotacje są wykonalne.
+
+\emph{Przypadek 1.}
+Jeżeli $w$ jest czerwony, $p$ musi
+być czarny. Dzieci $w$ są czarne
+(w tym ewentualne liście $\mathrm{NIL}$). Czarne wysokości dzieci
+$w$ są równe $c+1$, gdyż $w$ jest
+czerwony. Po rotacji $w$ staje się
+czarnym korzeniem lokalnego poddrzewa,
+a $p$ jego czerwonym lewym dzieckiem.
+Nowe rodzeństwo $x$ to dawne bliższe
+dziecko $w$, które jest czarne.
+Przy doliczonej czerni poddrzewa
+nowego $p$ mają nadal równe wysokości
+$c+1$. Czerwony $p$ nie zmienia ich
+wartości, a czarny $w$ dodaje jedną
+czerń do każdej ścieżki. Łączna
+czarna wysokość lokalnego poddrzewa
+pozostaje $c+2$, tak jak przed
+rotacją. Czerwony $p$ ma czarne
+dzieci $x$ i nowe rodzeństwo $x$;
+czarny $w$ nie wytwarza konfliktu.
+Deficyt nie zniknął, ale rodzeństwo
+jest już czarne.
+
+\emph{Przypadek 2.}
+Gdy $w$ jest czarny, oba jego
+poddrzewa dzieci mają czarną wysokość
+$c$. Przy czarnych dzieciach można
+przekolorować $w$ na czerwono,
+nie naruszając zakazu czerwonej
+krawędzi między $w$ a jego dziećmi.
+Czarna wysokość $w$ zmniejsza się
+do $c$, a po usunięciu umownej
+czerni z $x$ rzeczywiste wysokości
+obu poddrzew $p$ są teraz równe $c$.
+Gdy $p$ był czerwony, przekolorowanie
+go na czarno przywraca dokładnie
+utraconą czerń na każdej ścieżce
+przez $p$ i usuwa ewentualne
+sąsiedztwo czerwonego $p$ z czerwonym
+$w$. Naprawa jest skończona.
+Gdy $p$ był czarny, wszystkie ścieżki
+przez jego poddrzewo utraciły
+jedną rzeczywistą czerń. Deficyt
+przenosimy więc na $p$, którego
+czarna wysokość z umowną czernią
+pozostaje zgodna z wyższymi
+poddrzewami; $p$ jest czarny, więc
+nie ma konfliktu czerwonych kolorów
+z przekolorowanym $w$.
+Jeżeli $p$ jest korzeniem, można
+deficyt usunąć jak opisano wcześniej.
+
+\emph{Przypadek 3.}
+Niech $a$ będzie czerwonym bliższym
+dzieckiem czarnego $w$, a $f$ czarnym
+dalszym dzieckiem. Oba mają czarną
+wysokość $c$. Ponieważ $a$ jest
+czerwony, dwoje jego dzieci jest czarnych,
+a ich czarne wysokości również
+wynoszą $c$.
+Po rotacji w prawo wokół $w$,
+$a$ staje się czarnym rodzeństwem
+$x$, a stary $w$ jego czerwonym
+prawym dzieckiem. Dziećmi starego $w$
+są dawne prawe dziecko $a$ oraz $f$.
+Są czarne i mają wysokość $c$.
+Stary czerwony $w$ ma więc wysokość
+$c$, a nowy czarny $a$ wraz
+z obydwoma poddrzewami wysokość
+$c+1$. Nie ma nowego konfliktu,
+a zewnętrzny deficyt pozostaje w $x$.
+Nowe dalsze dziecko jego rodzeństwa
+jest czerwone, co daje przypadek 4.
+
+\emph{Przypadek 4.}
+Czarny $w$ ma czerwone dalsze
+dziecko $f$, zaś jego bliższe
+poddrzewo $a$ ma wysokość $c$.
+Czerwony $f$ także ma wysokość $c$
+i czarne dzieci. Po rotacji w lewo
+wokół $p$ dawny rodzic $p$ staje się
+lewym dzieckiem $w$, a jego dziećmi
+są $x$ oraz $a$; poddrzewa te
+mają rzeczywistą wysokość $c$.
+Kolorujemy $p$ na czarno,
+zyskując wysokość $c+1$.
+Dawny czerwony $f$, po kolorowaniu
+na czarno, ma również wysokość $c+1$.
+Oba poddrzewa nowego korzenia $w$
+mają więc rzeczywiste wysokości
+$c+1$. Ponieważ $w$ odziedziczył
+dawny kolor $p$, całkowita czarna
+wysokość lokalnego poddrzewa jest
+taka jak przed operacją z doliczoną
+umowną czernią.
+Można usunąć deficyt z $x$:
+właściwe czarne wysokości są już równe.
+Nowy korzeń $w$ ma dwoje czarnych
+dzieci $p,f$, a dawny kolor $p$
+nie wytwarza konfliktu z rodzicem.
+Czarny $p$ również nie wytwarza
+konfliktu ze swoimi dziećmi.
+Pozostałe poddrzewa nie zmieniają
+kolorów ani struktury.
+
+We wszystkich przypadkach porządek
+kluczy jest zachowany przez rotacje.
+Wariant lustrzany daje te same rachunki
+po zamianie lewego i prawego poddrzewa.
+Jedyną możliwością powtarzania
+naprawy jest przypadek 2 z czarnym
+rodzicem, który przesuwa deficyt
+o jeden poziom w górę.
+Przypadek 1 poprzedza dalszy krok,
+przy czym rodzic $p$ staje się
+czerwony, więc jeżeli następuje po nim
+przypadek 2, procedura kończy się
+przekolorowaniem $p$ na czarno.
+Przypadek 3 przechodzi bezpośrednio
+w przypadek 4, a ten kończy naprawę.
+Stąd liczba rotacji jest nie większa
+niż trzy (jedna w przypadku 1,
+jedna w 3, jedna w 4).
+Naprawa kończy się, gdy deficyt
+zostanie usunięty lub osiągnie korzeń.
+Wszystkie powtarzające się przejścia w górę
+odbywają się przed rotacjami, więc ich liczba
+jest ograniczona wysokością drzewa tuż po
+usunięciu BST, nie większą od wysokości
+przed usunięciem. Pozostałe kroki są stałoczasowe. Twierdzenie~\ref{thm:gw-rb-height}
+daje całkowitą złożoność $O(\log(n+1))$.
+\end{proof}
+
+W implementacji przy pustym dziecku
+\(x=\mathrm{NIL}\) trzeba zachować informację
+o jego rodzicu i stronie (lewej lub prawej).
+Jeżeli jeden wspólny strażnik reprezentuje
+wszystkie puste dzieci, jego stały
+wskaźnik rodzica nie wystarcza do
+rozróżniania wszystkich miejsc.
+Można przechowywać rodzica i stronę
+bieżącego deficytu niezależnie od strażnika,
+albo aktualizować jego tymczasowy wskaźnik
+rodzica przy operacjach przepięcia.
+Nie należy przekolorowywać wspólnego
+strażnika na czerwono.
+
+\begin{przyklad}[Usuwanie czarnego liścia]
+\label{ex:gw-rb-deletion}
+Niech wszystkie występujące w drzewie
+wierzchołki $20,10,30$ będą czarne,
+a $20$ ma dzieci $10,30$.
+Jest to prawidłowe drzewo czerwono-czarne:
+każda ścieżka z korzenia do zewnętrznego
+liścia zawiera dwa czarne rzeczywiste
+wierzchołki. Usuwamy czarny liść $10$.
+Miejsce po nim ma deficyt czerni,
+rodzeństwo $30$ jest czarne z oboma
+czarnymi dziećmi \(\mathrm{NIL}\).
+Stosujemy przypadek 2:
+kolorujemy $30$ na czerwono, przenosimy
+deficyt na czarny korzeń $20$,
+a następnie usuwamy umowną czerń
+w korzeniu. W wyniku korzeń $20$
+jest czarny, jego lewe dziecko jest puste,
+a prawe dziecko $30$ czerwone.
+Wszystkie ścieżki od korzenia do zewnętrznych
+liści zawierają jeden czarny rzeczywisty wierzchołek.
+\end{przyklad}
+
+\begin{center}
+\begin{tikzpicture}[scale=.88,every node/.style={font=\small}]
+ \tikzset{rbblack/.style={circle,fill=black!85,text=white,minimum size=8mm,inner sep=1pt},
+          rbred/.style={circle,fill=tgCoral,text=white,minimum size=8mm,inner sep=1pt},
+          rbempty/.style={draw,rectangle,minimum width=7mm,minimum height=5mm,inner sep=1pt,font=\scriptsize}}
+ \node[rbblack] (a) at (-5,2) {$20$};
+ \node[rbblack] (b) at (-6,1) {$10$};
+ \node[rbblack] (c) at (-4,1) {$30$};
+ \draw[tgEdge] (a)--(b) (a)--(c);
+ \draw[->,thick,tgPurple] (-3.15,1.4)--(-2.2,1.4);
+ \node[rbblack] (d) at (-1.15,2) {$20$};
+ \node[rbempty,draw=tgCoral,very thick] (e) at (-2.15,1) {NIL};
+ \node[rbblack] (f) at (-.15,1) {$30$};
+ \draw[tgEdge] (d)--(e) (d)--(f);
+ \node[text=tgCoral,font=\scriptsize] at (-2.15,.45) {deficyt};
+ \draw[->,thick,tgPurple] (.65,1.4)--(1.6,1.4);
+ \node[rbblack] (g) at (2.65,2) {$20$};
+ \node[rbempty] (h) at (1.65,1) {NIL};
+ \node[rbred] (i) at (3.65,1) {$30$};
+ \draw[tgEdge] (g)--(h) (g)--(i);
+ \node[font=\scriptsize] at (-5,.35) {stan wyjściowy};
+ \node[font=\scriptsize] at (2.65,.45) {naprawa zakończona};
+\end{tikzpicture}
+
+{\footnotesize Usunięcie czarnego liścia $10$:
+deficyt przenosi się do korzenia po
+przekolorowaniu rodzeństwa $30$.}
+\end{center}
+
+\section{Implementacja wspólnego strażnika i koszt naprawy}
+\label{sec:agrf-rb-sentinel}
+
+Wspólny czarny strażnik \(\mathrm{NIL}\) może
+reprezentować puste dzieci wszystkich rzeczywistych
+wierzchołków. Wskaźniki rodziców rzeczywistych
+wierzchołków muszą odpowiadać rzeczywistym krawędziom
+drzewa. Dla strażnika nie nakładamy tego globalnego
+warunku: przed naprawą usunięcia zapisujemy tylko
+rodzica aktualnego miejsca deficytu.
+
+\begin{stwierdzenie}[Jednoznaczność strony deficytu]
+\label{prop:agrf-rb-deficit-side}
+Jeżeli czarne miejsce deficytu $x$ nie jest korzeniem
+i stosujemy procedurę z twierdzenia
+\ref{thm:gw-rb-delete}, to jego rodzeństwo jest
+rzeczywistym wierzchołkiem. W szczególności, nawet
+gdy $x$ jest reprezentowane przez wspólny strażnik,
+można określić stronę deficytu przez porównanie
+$x$ ze wskaźnikami dzieci aktualnego rodzica $p$.
+\end{stwierdzenie}
+\begin{proof}
+Niech $b(x)=c\geq0$. Niezmiennik umownej czerni
+daje $b(w)=c+1$ dla rodzeństwa $w$. Ponieważ
+$b(\mathrm{NIL})=0$, rodzeństwo nie może być
+strażnikiem. Gdy $x$ jest strażnikiem, dokładnie
+jedno dziecko $p$ jest nim reprezentowane;
+porównanie wskaźników wskazuje więc stronę
+jednoznacznie. Gdy $x$ jest rzeczywistym
+wierzchołkiem, ma jedyne położenie w drzewie
+i porównanie jest również jednoznaczne.
+\end{proof}
+
+W wersji wykorzystującej jeden wspólny obiekt
+strażnika operacja zastąpienia poddrzewa aktualizuje
+jego tymczasowego rodzica wtedy, gdy poddrzewo
+zastępujące jest puste. Przy rotacji nie aktualizujemy
+rodzica strażnika dla innych pustych miejsc.
+Jeżeli deficyt przenosi się do rodzica, aktualnym
+miejscem staje się rzeczywisty wierzchołek.
+Po zakończeniu usuwania pole rodzica strażnika
+można ponownie ustawić na samego strażnika.
+
+\begin{uwaga}[Algorytm a animacja]
+Przy dowodzeniu kosztu $O(\log(n+1))$ liczymy
+porównania, odczyty i zmiany kolorów oraz przepięcia
+wskaźników, a nie koszt kopiowania całego drzewa
+do kolejnych klatek animacji. Ilustracja
+interaktywna pokazuje stan drzewa przed operacją
+i po poszczególnych krokach naprawy: utworzenie
+pełnego obrazu stanu wymaga przejrzenia
+$O(n)$ wierzchołków. Nie należy utożsamiać czasu
+takiego zapisu z czasem samego algorytmu.
+\end{uwaga}
+
+\section{Drzewa zrównoważone jako struktury danych}
+\label{sec:gw-balanced-trees}
+
+Drzewo czerwono-czarne zachowuje gwarancję
+logarytmicznych czasów operacji niezależnie od
+kolejności wstawiania i usuwania. Jest to
+silniejsza gwarancja niż dla zwykłego BST,
+ale nie wymaga minimalnej możliwej wysokości.
+Inny popularny warunek równoważenia,
+stosowany w drzewie AVL, ogranicza różnicę
+wysokości lewego i prawego poddrzewa
+każdego wierzchołka do jedności. Jest to
+warunek innego rodzaju niż zgodność
+czarnych wysokości; algorytmów naprawy
+tych struktur nie wolno utożsamiać.
+W obu przypadkach rotacje zachowują porządek
+kluczy, ale sposób wyboru rotacji i
+dodatkowy niezmiennik są różne.
+Pełne algorytmy i oszacowanie wysokości drzew AVL
+oraz drzewa B i B+ omawiamy w rozdziale
+\atlasref{AGRF-05::ch:gw-balanced-search-structures}{o zrównoważonych strukturach wyszukiwania}.
+
+W szczególności BST i drzewa czerwono-czarne
+nie są algorytmami konstruowania minimalnego
+drzewa rozpinającego grafu. To drugie
+zagadnienie dotyczy wyboru krawędzi z danego
+grafu ważonego i będzie rozpatrywane
+oddzielnie. Tutaj korzeń, klucze i kolejność
+dzieci są danymi struktury wyszukiwania.

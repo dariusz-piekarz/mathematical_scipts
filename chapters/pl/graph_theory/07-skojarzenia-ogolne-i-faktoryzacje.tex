@@ -1,0 +1,443 @@
+\chapter{Skojarzenia ogólne, twierdzenia Tutte’a i 1-faktoryzacje}
+\label{ch:gw-advanced-matchings}
+
+W rozdziale \ref{ch:tg-skojarzenia} poznaliśmy
+twierdzenie Berge'a o ścieżkach powiększających,
+twierdzenie Halla oraz twierdzenie Kőniga o
+skojarzeniach w grafach dwudzielnych.
+Teraz rozwiążemy problem istnienia skojarzenia
+doskonałego w dowolnym grafie skończonym, wyznaczymy
+liczbę wierzchołków niepokrytych przez największe skojarzenie
+i zbadamy rozkłady zbioru krawędzi na skojarzenia doskonałe.
+Algorytmy Hopcrofta--Karpa i Edmondsa oraz skojarzenia ważone
+pozostawiamy do tomu o algorytmach i strukturach danych.
+
+\section{Skojarzenia doskonałe i twierdzenie Tutte'a}
+\label{sec:gw-tutte}
+
+Niech $G=(V,E)$ będzie skończonym grafem prostym
+nieskierowanym. Jak w rozdziale
+\ref{ch:tg-skojarzenia}, przez $\nu(G)$ oznaczamy
+maksymalną liczbę krawędzi skojarzenia.
+Przez $o(H)$ oznaczamy liczbę składowych spójnych
+grafu $H$ mających nieparzystą liczbę wierzchołków;
+przyjmujemy $o(H)=0$ dla grafu zerowego.
+
+\begin{lemat}[Przeszkoda parzystościowa dla skojarzeń]
+\label{lem:gw-tutte-necessity}
+Niech $M$ będzie skojarzeniem w $G$.
+Dla każdego $S\subseteq V$ zachodzi
+\[
+|V|-2|M|\geq o(G-S)-|S|.
+\]
+\end{lemat}
+\begin{proof}
+Niech $C$ będzie składową $G-S$ mającą nieparzystą
+liczbę wierzchołków. Jeżeli żadna krawędź skojarzenia
+$M$ nie łączy $C$ z $S$, to wszystkie skojarzone
+wierzchołki $C$ leżą na krawędziach mających
+oba końce w $C$. Nie ma krawędzi do innej składowej
+$G-S$. Skoro $|C|$ jest nieparzyste, przynajmniej
+jeden wierzchołek $C$ pozostaje wolny.
+Co najwyżej $|S|$ różnych nieparzystych składowych
+może być połączonych ze zbiorem $S$ krawędzią
+skojarzenia: każda taka składowa wymaga
+odrębnego końca w $S$, a końce krawędzi $M$
+są rozłączne. W pozostałych nieparzystych
+składowych jest zatem po przynajmniej jednym
+wolnym wierzchołku, w sumie co najmniej
+$o(G-S)-|S|$. Całkowita liczba wolnych
+wierzchołków $G$ wynosi $|V|-2|M|$.
+\end{proof}
+
+\begin{twierdzenie}[Twierdzenie Tutte'a o skojarzeniu doskonałym]
+\label{thm:gw-tutte-perfect}
+Skończony graf prosty $G=(V,E)$ ma skojarzenie
+doskonałe wtedy i tylko wtedy, gdy
+\[
+o(G-S)\leq |S|\qquad\text{dla każdego }S\subseteq V.
+\]
+\end{twierdzenie}
+\begin{proof}
+Konieczność wynika z lematu
+\ref{lem:gw-tutte-necessity}: dla skojarzenia
+doskonałego $|V|-2|M|=0$.
+
+Załóżmy teraz podany warunek. Dla $S=\varnothing$
+otrzymujemy $o(G)=0$, więc każda składowa $G$
+ma parzystą liczbę wierzchołków, a $n=|V|$
+jest parzyste. Jeśli $n=0$, pusty zbiór
+krawędzi jest skojarzeniem doskonałym.
+Załóżmy dla sprzeczności, że $n>0$
+i $G$ nie ma skojarzenia doskonałego.
+
+Dodawanie krawędzi nie zwiększa liczby
+nieparzystych składowych po usunięciu
+dowolnego ustalonego $S$: nowa krawędź
+albo nie zmienia składowych, albo łączy
+dwie składowe w jedną. Połączenie dwóch
+nieparzystych daje jedną parzystą,
+nieparzystej i parzystej jedną nieparzystą,
+a dwóch parzystych jedną parzystą.
+Warunek z tezy jest więc zachowany przez
+dodawanie krawędzi.
+
+Spośród wszystkich nadgrafów $G$ na tym
+samym zbiorze wierzchołków, które nie mają
+skojarzenia doskonałego, wybierzmy graf $H$
+o największej liczbie krawędzi. Taki graf
+istnieje, gdyż zbiór nadgrafów jest skończony.
+Graf $H$ spełnia warunek z tezy, a dodanie
+dowolnej brakującej krawędzi tworzy w $H$
+skojarzenie doskonałe.
+
+Niech $U$ będzie zbiorem wierzchołków $H$
+sąsiadujących ze wszystkimi pozostałymi
+wierzchołkami. Wykażemy, że każda składowa
+$H-U$ jest grafem pełnym. Gdyby pewna
+składowa nie była pełna, mielibyśmy
+w niej dwa niesąsiadujące wierzchołki.
+Najkrótsza droga pomiędzy nimi ma długość
+co najmniej dwa. Jej pierwsze trzy
+wierzchołki $x,y,z$ spełniają
+$xy,yz\in E(H)$ i $xz\notin E(H)$
+(krawędź skracająca drogę przeczyłaby jej
+minimalnej długości). Ponieważ
+$y\notin U$, istnieje wierzchołek $w\ne y$
+z $yw\notin E(H)$. Jest on różny
+od $x,z$, bo oba są sąsiadami $y$.
+
+Niech $M_1$ będzie skojarzeniem doskonałym
+w $H+xz$, a $M_2$ skojarzeniem doskonałym
+w $H+yw$. Pierwsze musi zawierać $xz$,
+drugie $yw$, bo sam $H$ nie ma
+skojarzenia doskonałego.
+W grafie o krawędziach różnicy symetrycznej
+$M_1\mathbin{\triangle}M_2$ każda
+nieizolowana składowa jest parzystym
+cyklem naprzemiennym (oba skojarzenia
+pokrywają wszystkie wierzchołki, więc
+każdy wierzchołek różnicy ma stopień dwa
+albo zero). Jeśli $xz$ i $yw$ leżą
+w różnych cyklach, odwracamy skojarzenie
+$M_1$ na cyklu zawierającym $xz$,
+zastępując jego krawędzie na tym cyklu
+krawędziami $M_2$. Pozostaje skojarzenie
+doskonałe, ale pozbawione zarówno $xz$
+(usunięto), jak i $yw$ (nie dołączono).
+Byłoby to skojarzenie doskonałe w $H$.
+
+Zatem $xz$ i $yw$ należą do jednego
+cyklu naprzemiennego. Usuwając obie te
+krawędzie, otrzymujemy dwie rozłączne
+drogi proste: każda ma jeden koniec
+w $\{x,z\}$, a drugi w $\{y,w\}$.
+Każda zaczyna się (od strony $x$ lub $z$)
+krawędzią $M_2$ i kończy (przy $y$ lub $w$)
+krawędzią $M_1$, zatem ma parzystą długość.
+Wszystkie jej krawędzie należą do $H$.
+Na drodze o parzystej długości można
+skojarzyć wszystkie wierzchołki poza
+dowolnym z dwóch końców: wystarczy
+wybrać kolejno naprzemienne krawędzie,
+zaczynając od drugiego końca.
+Jeżeli jedna z dróg łączy $x$ z $y$,
+wybieramy na niej skojarzenie pozostawiające
+$y$ wolnym, a na drugiej (z $z$ do $w$)
+skojarzenie pozostawiające $z$ wolnym.
+Dołączamy krawędź $yz\in E(H)$.
+Jeżeli jedna z dróg łączy $z$ z $y$,
+postępujemy analogicznie, pozostawiając
+$y,x$ wolnymi i dołączając $yx\in E(H)$.
+W obu przypadkach skojarzyliśmy wszystkie
+wierzchołki pierwotnego cyklu wyłącznie
+krawędziami $H$. Poza cyklem pozostawiamy
+krawędzie $M_1$, które są już krawędziami $H$
+i nie mają końców na cyklu: każdy wierzchołek
+cyklu był w $M_1$ skojarzony wewnątrz cyklu.
+Dostajemy skojarzenie doskonałe w $H$,
+sprzeczność. Tym samym każda składowa $H-U$
+jest grafem pełnym.
+
+Zastosujmy warunek z tezy do $S=U$.
+Niech $q=o(H-U)$. Mamy $q\leq|U|$.
+W każdej nieparzystej składowej $H-U$
+wybieramy jeden wierzchołek i łączymy
+go krawędzią skojarzenia z innym
+wierzchołkiem $U$ dla każdej składowej.
+Te krawędzie istnieją, ponieważ wierzchołki
+$U$ są uniwersalne. Pozostałe wierzchołki
+każdej składowej $H-U$ mają parzystą
+liczność i można je skojarzyć parami,
+gdyż składowa jest pełna.
+Liczba pozostałych wierzchołków $U$
+wynosi $|U|-q$ i jest parzysta:
+\[
+n=|U|+\sum_{C\in\mathcal C(H-U)}|V(C)|
+\equiv |U|+q\pmod 2,
+\]
+gdzie $\mathcal C(H-U)$ oznacza rodzinę
+składowych spójnych $H-U$.
+Wierzchołki $U$ tworzą graf pełny,
+więc pozostałych $|U|-q$ można także
+skojarzyć parami. W ten sposób
+otrzymaliśmy skojarzenie doskonałe w $H$,
+wbrew jego wyborowi. Sprzeczność
+kończy dowód.
+\end{proof}
+
+\begin{przyklad}[Parzysta liczba wierzchołków nie wystarcza]
+Rozważmy gwiazdę $K_{1,3}$ o czterech
+wierzchołkach. Bez usuwania wierzchołków
+graf ma jedną parzystą składową.
+Jeśli jednak $S$ składa się ze środka
+gwiazdy, to $G-S$ ma trzy jednoelementowe
+nieparzyste składowe i
+$o(G-S)=3>|S|=1$.
+Na mocy twierdzenia Tutte'a nie ma
+skojarzenia doskonałego. Każde
+największe skojarzenie ma jedną krawędź.
+\end{przyklad}
+
+\begin{center}
+\begin{tikzpicture}[font=\small]
+\node[circle,draw,fill=orange!20] (v) at (0,0) {$v$};
+\node[circle,draw] (a) at (-1.6,1) {$a$};
+\node[circle,draw] (b) at (0,-1.3) {$b$};
+\node[circle,draw] (c) at (1.6,1) {$c$};
+\draw[thick] (v)--(a) (v)--(b) (v)--(c);
+\draw[dashed,orange!80!black] (v) circle (.45);
+\draw[->,thick] (2.1,0)--(3.2,0);
+\node[circle,draw] at (4.0,1) {$a$};
+\node[circle,draw] at (4.6,-1.3) {$b$};
+\node[circle,draw] at (5.2,1) {$c$};
+\node[font=\footnotesize] at (4.6,-1.9) {$o(G-v)=3$};
+\end{tikzpicture}
+
+{\footnotesize Trzy nieparzyste składowe po usunięciu
+jednego wierzchołka: przeszkoda z twierdzenia Tutte'a.}
+\end{center}
+
+\begin{twierdzenie}[Wzór Tutte'a--Berge'a]
+\label{thm:gw-tutte-berge}
+Dla skończonego grafu prostego $G=(V,E)$ zachodzi
+\[
+|V|-2\nu(G)=\max_{S\subseteq V}\bigl(o(G-S)-|S|\bigr).
+\]
+\end{twierdzenie}
+\begin{proof}
+Oznaczmy maksimum po prawej przez $d$.
+Istnieje ono, gdyż zbiór $V$ jest skończony.
+Dla $S=\varnothing$ mamy $o(G)\geq0$,
+więc $d\geq0$.
+Lemat \ref{lem:gw-tutte-necessity} daje
+$|V|-2\nu(G)\geq d$.
+
+Każda liczba $o(G-S)-|S|$ ma tę samą
+parzystość co $|V|$, ponieważ suma
+liczb wierzchołków składowych $G-S$
+jest równa $|V|-|S|$, a modulo $2$
+jest to $o(G-S)$. W szczególności
+$|V|+d$ jest parzyste.
+Dodajmy do grafu $G$ zbiór $D$ złożony
+z $d$ nowych wierzchołków, każdy
+połączony ze wszystkimi pozostałymi
+wierzchołkami, w tym z innymi z $D$.
+Otrzymany graf oznaczmy przez $G'$.
+
+Sprawdzimy warunek Tutte'a w $G'$.
+Niech $T\subseteq V\cup D$.
+Jeżeli $D\subseteq T$, to przy
+$S=T\cap V$ mamy
+$G'-T=G-S$ oraz
+\[
+o(G'-T)\leq d+|S|=|T|.
+\]
+Jeżeli $D\not\subseteq T$, w $G'-T$
+pozostaje co najmniej jeden uniwersalny
+wierzchołek z $D$, więc ten graf jest
+niepusty i spójny. Zatem $o(G'-T)\leq1$.
+Jeśli $T\ne\varnothing$, otrzymujemy
+żądaną nierówność.
+Jeśli $T=\varnothing$, graf $G'$ jest
+spójny i ma parzystą liczbę wierzchołków,
+stąd $o(G')=0$. Warunek zachodzi
+we wszystkich przypadkach.
+
+Twierdzenie \ref{thm:gw-tutte-perfect}
+zapewnia skojarzenie doskonałe $M'$
+grafu $G'$ z $(|V|+d)/2$ krawędziami.
+Co najwyżej $d$ krawędzi $M'$ ma
+przynajmniej jeden koniec w $D$,
+bo krawędzie skojarzenia są rozłączne
+w końcach. Po usunięciu ich otrzymujemy
+skojarzenie w $G$ z co najmniej
+$(|V|+d)/2-d=(|V|-d)/2$ krawędziami.
+Stąd $|V|-2\nu(G)\leq d$,
+co wraz z pierwszą nierównością daje wzór.
+\end{proof}
+
+\begin{przyklad}[Dokładna wielkość przeszkody]
+Dla gwiazdy $K_{1,3}$ i zbioru $S$
+złożonego ze środka gwiazdy mamy
+$o(G-S)-|S|=3-1=2$.
+Istnieje skojarzenie z jedną krawędzią,
+więc $|V|-2\nu(G)=4-2=2$.
+Wzór Tutte'a--Berge'a pokazuje, że
+wybrany zbiór $S$ maksymalizuje wyrażenie.
+W przypadku cyklu $C_5$ największe
+skojarzenie ma dwie krawędzie, zatem
+deficyt wynosi jeden. Realizuje go
+$S=\varnothing$, ponieważ cały $C_5$
+jest jedną nieparzystą składową.
+\end{przyklad}
+
+
+\section{Rozkłady grafów na skojarzenia doskonałe}
+\label{sec:grf-one-factorizations}
+
+Twierdzenie o istnieniu jednego skojarzenia doskonałego
+nie rozstrzyga jeszcze, czy można takimi skojarzeniami
+pokryć każdą krawędź dokładnie raz. Odpowiedź prowadzi
+do silniejszej własności grafu regularnego.
+
+\begin{definicja}[Rozkład na 1-faktory]
+\label{def:grf-one-factorization}
+Niech $G=(V,E)$ będzie skończonym grafem prostym
+z niepustym zbiorem wierzchołków. \emph{1-faktorem}
+grafu $G$ nazywamy jego rozpinający podgraf $1$-regularny,
+czyli podgraf, którego zbiór krawędzi jest skojarzeniem
+doskonałym w $G$. \emph{Rozkładem na 1-faktory}
+(1-faktoryzacją) nazywamy rodzinę skojarzeń doskonałych
+$M_1,\ldots,M_r\subseteq E$, gdzie $r$ jest nieujemną
+liczbą całkowitą, które są parami rozłączne i spełniają
+$E=\bigsqcup_{i=1}^r M_i$. Dla $r=0$ suma rozłączna
+pustej rodziny jest zbiorem pustym.
+\end{definicja}
+
+Jeśli graf ma rozkład na $r$ 1-faktorów, każdy jego
+wierzchołek jest incydentny dokładnie z jedną krawędzią
+każdego skojarzenia i z żadną inną krawędzią.
+Graf jest więc $r$-regularny. Nie każdy graf regularny
+dopuszcza taki rozkład.
+
+\begin{twierdzenie}[Rozkład regularnego grafu dwudzielnego]
+\label{thm:grf-regular-bipartite-factorization}
+Każdy skończony niepusty graf prosty dwudzielny,
+który jest $r$-regularny dla liczby całkowitej $r\geq0$,
+dopuszcza rozkład na $r$ 1-faktorów.
+\end{twierdzenie}
+\begin{proof}
+Dla $r=0$ graf nie ma krawędzi i rozkład jest pustą
+rodziną. Niech $r>0$ oraz $V=A\sqcup B$ będzie rozkładem
+dwudzielnym zbioru wierzchołków. Obie klasy są niepuste,
+bo każdy wierzchołek ma stopień dodatni i jego sąsiad
+leży w drugiej klasie. Zliczając krawędzie względem
+ich końców w $A$ i w $B$, otrzymujemy
+$r|A|=|E|=r|B|$, skąd $|A|=|B|$.
+
+Dla dowolnego $S\subseteq A$ wszystkie $r|S|$
+krawędzie incydentne z $S$ kończą się w sąsiedztwie
+$N_G(S)\subseteq B$. Każdy wierzchołek $N_G(S)$
+jest końcem co najwyżej $r$ takich krawędzi,
+więc $r|S|\leq r|N_G(S)|$ i $|S|\leq |N_G(S)|$.
+Twierdzenie Halla (twierdzenie~\ref{thm:tg-hall})
+daje skojarzenie $M$ pokrywające $A$. Ponieważ
+$|A|=|B|$, pokrywa ono również $B$ i jest doskonałe.
+
+Podgraf $G'=(V,E\setminus M)$ jest nadal prosty
+i dwudzielny z tym samym podziałem. Każdy
+wierzchołek stracił dokładnie jedną krawędź, zatem
+$G'$ jest $(r-1)$-regularny. Na mocy hipotezy
+indukcyjnej względem $r$ jego krawędzie są rozłożone
+na $r-1$ skojarzeń doskonałych. Wszystkie są
+rozłączne z $M$ i wraz z nim tworzą wymagany
+rozkład $E$. Indukcja jest zakończona.
+\end{proof}
+
+\begin{przyklad}[Trzy skojarzenia w grafie pełnym dwudzielnym]
+\label{ex:grf-bipartite-factorization}
+W grafie $K_{3,3}$ ponumerujmy obie klasy jako
+$A=\{a_0,a_1,a_2\}$ i $B=\{b_0,b_1,b_2\}$.
+Dla $j\in\{0,1,2\}$ bierzemy
+$M_j=\{a_i b_{(i+j)\bmod 3}:i\in\{0,1,2\}\}$.
+Każdy $a_i$ pojawia się raz, a dodawanie $j$
+modulo $3$ permutuje indeksy w $B$, więc również
+każdy $b_i$ pojawia się raz. Dla dowolnej krawędzi
+$a_i b_k$ istnieje dokładnie jeden indeks $j$
+taki, że $j\equiv k-i\pmod 3$. Zatem trzy
+skojarzenia są parami rozłączne i pokrywają
+wszystkie dziewięć krawędzi.
+\end{przyklad}
+
+\begin{twierdzenie}[Rozkład grafu pełnego na 1-faktory]
+\label{thm:grf-complete-factorization}
+Dla każdej liczby całkowitej $m\geq1$ graf pełny
+$K_{2m}$ dopuszcza rozkład na $2m-1$ 1-faktorów.
+\end{twierdzenie}
+\begin{proof}
+Niech $q=2m-1$. Oznaczamy wierzchołki przez
+elementy cyklicznej grupy $\mathbb Z/q\mathbb Z$
+i dodatkowy symbol $\infty$, który nie należy do tej
+grupy. Działania na skończonych etykietach wykonujemy
+modulo $q$. Dla $a\in\mathbb Z/q\mathbb Z$ definiujemy
+\[
+ M_a=\{\{\infty,a\}\}
+   \cup\bigl\{\{a+i,a-i\}:1\leq i\leq m-1\bigr\}.
+\]
+Jeśli $m=1$, mamy $q=1$ i jedynym skojarzeniem jest
+krawędź od $\infty$ do jedynej skończonej etykiety.
+Niech więc $m\geq2$. Niezerowe klasy modulo $q$
+tworzą dokładnie pary $\{i,-i\}$ dla $1\leq i\leq m-1$:
+przedstawiciele dodatni $1,\ldots,m-1$ są różni,
+a ujemni mają przedstawicieli $m,\ldots,2m-2$.
+Po przesunięciu o $a$ każda skończona etykieta różna
+od $a$ należy do jednej z par tworzących $M_a$.
+Dwie pozostałe etykiety, $\infty$ i $a$, są połączone.
+Każde $M_a$ jest więc skojarzeniem doskonałym.
+
+Krawędź $\{\infty,x\}$ należy dokładnie do $M_x$.
+Dla różnych skończonych etykiet $x,y$ istnieje
+dokładnie jeden element $a$ spełniający $2a=x+y$:
+mnożenie przez $2$ jest bijekcją, ponieważ $q$ jest
+nieparzyste. Wtedy $x-a=-(y-a)\ne0$, więc z opisanego
+podziału niezerowych klas wynika $\{x,y\}\in M_a$.
+Odwrotnie, każda para skończonych etykiet w $M_b$
+ma sumę $2b$, toteż $\{x,y\}$ nie należy do innego
+skojarzenia, skoro $2b=x+y$ wymusza $b=a$.
+Rodzina $q=2m-1$ skojarzeń pokrywa każdą krawędź
+dokładnie raz, co dowodzi tezy.
+\end{proof}
+
+\begin{przyklad}[Graf pełny i przykład braku rozkładu]
+\label{ex:grf-complete-factorization}
+Dla $K_4$ o wierzchołkach $\infty,0,1,2$ powyższa
+konstrukcja daje trzy skojarzenia
+\[
+\begin{aligned}
+ M_0&=\{\{\infty,0\},\{1,2\}\},\\
+ M_1&=\{\{\infty,1\},\{2,0\}\},\\
+ M_2&=\{\{\infty,2\},\{0,1\}\}.
+\end{aligned}
+\]
+Każde zawiera dwie rozłączne krawędzie, a wszystkie
+sześć krawędzi występuje dokładnie raz.
+Natomiast suma rozłączna dwóch trójkątów jest
+$2$-regularna, ale nie ma nawet skojarzenia doskonałego.
+Każdy trójkąt może pokryć co najwyżej dwa ze swoich
+trzech wierzchołków skojarzeniem, a krawędzi pomiędzy
+trójkątami nie ma. Równoważnie, dla $S=\varnothing$
+liczba nieparzystych składowych wynosi $2>0=|S|$,
+co narusza warunek twierdzenia Tutte'a.
+\end{przyklad}
+
+\section*{Literatura i dalsze kierunki}
+\addcontentsline{toc}{section}{Literatura i dalsze kierunki}
+
+Twierdzenie o nieparzystych składowych pochodzi z pracy
+W.~T.~Tutte'a, \emph{The Factorization of Linear Graphs},
+Journal of the London Mathematical Society 22 (1947),
+107--111, DOI: \href{https://doi.org/10.1112/jlms/s1-22.2.107}{10.1112/jlms/s1-22.2.107}.
+
+Algorytmiczne zastosowania teorii skojarzeń oraz skojarzenia
+ważone rozwiniemy w osobnym tomie.

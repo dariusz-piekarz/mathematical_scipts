@@ -1,0 +1,417 @@
+\chapter{Dyskretna krzywizna Gaussa i twierdzenie Gaussa--Bonneta}
+\label{ch:gw-discrete-surface-geometry}
+
+W rozdziale \ref{ch:dgr-metric-complexes} wprowadziliśmy
+euklidesową metrykę triangulacji, której lokalny model
+przy wierzchołku powierzchni jest stożkiem.
+Przejdziemy do dyskretnego odpowiednika krzywizny
+Gaussa i twierdzenia Gaussa--Bonneta, także dla
+powierzchni z brzegiem. Odróżnimy skupioną
+krzywiznę, jej gęstość względem pola przypisanego
+wierzchołkowi i holonomię wokół osobliwości.
+Nie są to pojęcia krzywizny samego abstrakcyjnego
+grafu (\atlasref{DGR-07::ch:gw-discrete-curvature}{dyskretne krzywizny grafowe}).
+
+\section{Defekt kątowy i dyskretna krzywizna Gaussa}
+\label{sec:gw-surface-angle-defect}
+
+Niech $K$ będzie skończonym, spójnym, czystym
+dwuwymiarowym kompleksem symplicjalnym,
+którego realizacja jest zwartą powierzchnią
+(z brzegiem lub bez brzegu).
+Oznaczmy przez $V,E,F$ odpowiednio zbiory
+wierzchołków, krawędzi i trójkątów.
+Przez $V_\partial,E_\partial$ oznaczymy wierzchołki
+i krawędzie brzegu oraz przez $V_\circ=V\setminus V_\partial$
+wierzchołki wewnętrzne.
+
+Będziemy wymagać, aby ogniwo każdego wierzchołka
+wewnętrznego było cyklem, a ogniwo każdego wierzchołka
+brzegu było ścieżką o co najmniej jednej krawędzi.
+W przypadku powierzchni zamkniętej warunek cyklu
+uzasadniliśmy w \atlasref{TGRF-08::thm:tg-link-surface}{twierdzeniu o ogniwach powierzchni}.
+Ten jawny warunek ogniwa dla powierzchni z brzegiem
+zapewnia, że krawędź wewnętrzna należy do dwóch
+trójkątów, krawędź brzegu do jednego, a każdemu
+wierzchołkowi brzegu odpowiadają dokładnie dwie
+krawędzie brzegu (końce ścieżki w ogniwie). Są to
+istotne warunki kombinatoryczne w dalszych rachunkach.
+
+Nadajemy krawędziom dodatnie długości $\ell(e)$
+spełniające ścisłe nierówności trójkąta na każdej
+ścianie. Konstrukcja metryki długości z twierdzenia
+\ref{thm:dgr-euclidean-length} stosuje się także
+do powierzchni z brzegiem: warunki na dane
+długościowe wynikają z kryterium Grama dla trójkątów.
+Przy wierzchołku brzegu sektory sklejają się w łańcuch,
+a nie w cykl, tworząc lokalny sektor z dwiema
+krawędziami brzegu; jego kąt całkowity może przekraczać
+$2\pi$. Argument lokalnej izometryczności jest taki
+sam jak w stwierdzeniu \ref{prop:gw-tri-cone}:
+wybieramy promień poniżej wszystkich odległości do
+przeciwległych boków, a droga opuszczająca tak
+uzyskane otoczenie jest dłuższa od drogi przez
+wierzchołek dla dostatecznie małych promieni.
+
+\begin{definicja}[Defekt kątowy, pole przypisane i krzywizna]
+\label{def:gw-surface-curv}
+Dla $v\in V$ niech
+\[
+\theta_v=\sum_{\substack{\sigma\in F\\v\in\sigma}}
+\angle_\sigma(v)
+\]
+będzie sumą kątów przy $v$ we wszystkich incydentnych
+trójkątach. Defekt kątowy wierzchołka wewnętrznego oraz
+defekt brzegu definiujemy odpowiednio przez
+\[
+\kappa_v=2\pi-\theta_v\quad(v\in V_\circ),
+\qquad
+\kappa_v^\partial=\pi-\theta_v\quad(v\in V_\partial).
+\]
+Przez pole barycentryczne przypisane wierzchołkowi rozumiemy
+\[
+A_v=\frac13\sum_{\substack{\sigma\in F\\v\in\sigma}}
+A_\sigma,
+\]
+gdzie $A_\sigma$ oznacza euklidesowe pole trójkąta $\sigma$,
+czyli jego dwuwymiarową miarę Lebesgue'a w izometrycznej
+realizacji płaskiej. Z czystości i niezdegenerowania
+trójkątów wynika $A_v>0$.
+W wierzchołku wewnętrznym definiujemy barycentryczną
+gęstość dyskretnej krzywizny Gaussa jako
+$K_v=\kappa_v/A_v$.
+\end{definicja}
+
+Defekt jest bezwymiarową krzywizną skupioną.
+Wielkość $K_v$ zależy od wyboru pola przypisanego
+i ma wymiar odwrotności pola. Przy jednolitym
+przeskalowaniu długości przez czynnik $s>0$
+defekty nie zmieniają się, natomiast
+$A_v$ mnożymy przez $s^2$, więc $K_v$ przez $s^{-2}$.
+Nie definiujemy w ten sposób punktowej krzywizny
+gładkiej powierzchni ani nie zakładamy zbieżności
+punktowej przy zagęszczaniu triangulacji.
+
+\begin{samepage}
+\begin{center}
+\begin{minipage}{.96\linewidth}\centering
+\begin{tikzpicture}[scale=.85,line cap=round,line join=round]
+\begin{scope}[shift={(-3,0)}]
+  \foreach \a in {0,60,120}{
+    \fill[tgBlue!17] (0,0)--(\a:1.75) arc (\a:\a+60:1.75)--cycle;
+    \draw[tgEdge] (0,0)--(\a:1.75);
+  }
+  \draw[tgEdge] (0,0)--(180:1.75);
+  \draw[tgEdge] (0:1.75) arc (0:180:1.75);
+  \draw[tgAccent,dashed] (180:1.75) arc (180:360:1.75);
+  \node[tgRedVertex] at (0,0) {};
+  \node[font=\small] at (0,-.8) {$\kappa_v=\pi$};
+  \node[font=\small,text=tgNavy] at (0,-2.05) {$\theta_v=\pi<2\pi$};
+\end{scope}
+\begin{scope}[shift={(3,0)}]
+  \foreach \a in {0,60,120,180,240,300}{
+    \fill[tgTeal!15] (0,0)--(\a:1.75) arc (\a:\a+60:1.75)--cycle;
+    \draw[tgEdge] (0,0)--(\a:1.75);
+  }
+  \draw[tgEdge] (0,0) circle (1.75);
+  \node[tgRedVertex] at (0,0) {};
+  \node[font=\small,text=tgNavy] at (0,-2.05) {$\theta_v=2\pi,\ \kappa_v=0$};
+\end{scope}
+\end{tikzpicture}\par\smallskip
+{\footnotesize Rozcięty model lokalny. Po lewej trzy sektory
+o kącie $\pi/3$ (promienie skrajne należy skleić);
+przerywany łuk oznacza brakujący kąt. Po prawej sześć
+takich sektorów wypełnia pełny kąt. Okrągłe łuki służą
+wyłącznie do przedstawienia kątów.}
+\end{minipage}
+\end{center}
+\end{samepage}
+
+\begin{twierdzenie}[Dyskretne twierdzenie Gaussa--Bonneta]
+\label{thm:gw-discrete-gauss-bonnet}
+Dla metrycznej triangulacji z powyższymi warunkami
+ogniw zachodzi
+\[
+\sum_{v\in V_\circ}\kappa_v+
+\sum_{v\in V_\partial}\kappa_v^\partial
+=2\pi\chi(|K|).
+\]
+W szczególności dla powierzchni zamkniętej
+$\sum_{v\in V}\kappa_v=2\pi\chi(|K|)$.
+\end{twierdzenie}
+\begin{proof}
+Niech $n_\circ=|V_\circ|$, $n_\partial=|V_\partial|$,
+$m=|E|$, $m_\partial=|E_\partial|$ oraz $f=|F|$.
+Każdy trójkąt ma sumę kątów równą $\pi$, a więc
+\[
+\sum_{v\in V_\circ}\kappa_v+
+\sum_{v\in V_\partial}\kappa_v^\partial
+=2\pi n_\circ+\pi n_\partial-\pi f.
+\]
+Każda krawędź wewnętrzna jest bokiem dwóch trójkątów,
+a każda krawędź brzegu jednego. Licząc pary
+(krawędź, zawierający ją trójkąt), mamy
+$3f=2m-m_\partial$. Graf brzegu jest 2-regularny,
+więc $m_\partial=n_\partial$ przez podwójne zliczenie
+incydencji. Gdy brzeg jest pusty, obie liczby są zerowe
+i ta sama równość zachodzi. Zatem
+\[
+\begin{aligned}
+2\pi\chi(|K|)
+&=2\pi(n_\circ+n_\partial-m+f)\\
+&=2\pi n_\circ+2\pi n_\partial
+  -\pi(3f+n_\partial)+2\pi f\\
+&=2\pi n_\circ+\pi n_\partial-\pi f.
+\end{aligned}
+\]
+Jest to żądana równość. Nie używaliśmy orientacji
+powierzchni ani jej zanurzenia w przestrzeni euklidesowej.
+\end{proof}
+
+\begin{wniosek}[Suma znormalizowanej krzywizny]
+Na powierzchni zamkniętej
+$\sum_{v\in V}A_v K_v=2\pi\chi(|K|)$.
+Ponadto na dowolnej rozważanej powierzchni
+$\sum_{v\in V}A_v=\sum_{\sigma\in F}A_\sigma$.
+\end{wniosek}
+\begin{proof}
+Pierwsza równość wynika z definicji $K_v$ i twierdzenia
+\ref{thm:gw-discrete-gauss-bonnet}. Każdy trójkąt
+występuje w sumie pól przypisanych wierzchołkom trzy
+razy, za każdym razem ze współczynnikiem $1/3$,
+co daje drugą równość.
+\end{proof}
+
+\begin{przyklad}[Czworościan, torus i dysk]
+Na brzegu czworościanu z równobocznymi trójkątami
+o boku $a>0$ mamy $\kappa_v=\pi$ przy każdym
+z czterech wierzchołków. Ponieważ
+$A_\sigma=\sqrt3 a^2/4$, a każdy wierzchołek należy
+do trzech trójkątów, $A_v=\sqrt3 a^2/4$ i
+$K_v=4\pi/(\sqrt3 a^2)$. Suma defektów wynosi
+$4\pi=2\pi\chi(S^2)$.
+Na płaskim torusie otrzymanym przez iloraz siatki
+trójkątów równobocznych względem dwóch niezależnych
+translacji, których okresy wzdłuż obu generatorów siatki
+są liczbami całkowitymi co najmniej trzy, każde ogniwo
+ma sześć krawędzi. Wszystkie defekty są zerowe, zgodnie
+z $\chi(T^2)=0$.
+Dla jednego niezdegenerowanego trójkąta traktowanego
+jako dysk wszystkie wierzchołki są brzegowe. Jeżeli jego
+kąty wynoszą $\alpha,\beta,\gamma$, to suma defektów brzegu
+jest $3\pi-(\alpha+\beta+\gamma)=2\pi$, zgodnie z $\chi(D^2)=1$.
+\end{przyklad}
+
+\begin{uwaga}[Defekty a podział trójkątów]
+Podział trójkąta przez dodanie wierzchołka w jego
+wnętrzu i trzech odcinków łączących go z narożnikami
+nie zmienia metryki powierzchni. Nowy wierzchołek
+ma kąt całkowity $2\pi$, więc defekt zero.
+Podział wewnętrznej krawędzi na dwa odcinki zachowuje
+sumy kątów w starych wierzchołkach; w nowym wierzchołku
+dwa półpłaszczyznowe otoczenia dają razem $2\pi$.
+Analogicznie dla krawędzi brzegu otrzymujemy kąt $\pi$
+i zerowy defekt brzegu. Istotne jest przy tym, aby nowe
+długości były długościami odcinków w dawnych
+trójkątach, a nie dowolnie nadanymi wartościami.
+\end{uwaga}
+
+\section{Miara krzywizny i zgodne podziały}
+\label{sec:dgr-curvature-measure}
+
+\begin{definicja}[Skupiona miara krzywizny]
+\label{def:dgr-curvature-measure}
+Na zwartej powierzchni $M=|K|$ z metryką
+euklidesowej triangulacji i warunkami ogniw
+z poprzedniej sekcji określamy skończoną
+miarę ze znakiem na $\sigma$-algebrze
+zbiorów borelowskich $\mathcal B(M)$:
+\[
+ \mu_K=\sum_{v\in V_\circ}\kappa_v\delta_v,
+ \qquad
+ \eta_K=\sum_{v\in V_\partial}\kappa_v^\partial\delta_v,
+\]
+gdzie $\delta_v$ oznacza miarę Diraca w punkcie $v$:
+$\delta_v(B)=1$ dla $v\in B$, a w przeciwnym
+przypadku $\delta_v(B)=0$, dla $B\in\mathcal B(M)$.
+Miara $\mu_K$ opisuje skupioną krzywiznę Gaussa
+we wnętrzu, a $\eta_K$ składnik brzegowy.
+\end{definicja}
+
+Skończone sumy miar Diraca z rzeczywistymi
+współczynnikami są dobrze określonymi skończonymi
+miarami ze znakiem. Na podstawie definicji
+całki względem takiej miary, dla każdej
+ciągłej funkcji $f\colon M\to\mathbb R$ mamy
+\[
+ \int_M f(x)\,d\mu_K(x)
+       =\sum_{v\in V_\circ}f(v)\kappa_v,\qquad
+ \int_M f(x)\,d\eta_K(x)
+       =\sum_{v\in V_\partial}f(v)\kappa_v^\partial.
+\]
+To jest ważenie krzywizny skupionej wartościami
+funkcji testowej; nie zastępujemy miary
+$\mu_K$ przez dowolną gęstość punktową.
+W szczególności twierdzenie
+\ref{thm:gw-discrete-gauss-bonnet} przybiera postać
+\[
+ \mu_K(M)+\eta_K(M)=2\pi\chi(M).
+\]
+
+\begin{twierdzenie}[Niezmienniczość miary krzywizny względem podziału]
+\label{thm:dgr-curvature-subdivision}
+Niech $K'$ będzie zgodnym symplicjalnym podziałem
+$K$, w którym każdy dawny trójkąt podzielono
+na skończenie wiele euklidesowych trójkątów
+o rzeczywistych odziedziczonych długościach,
+a podziały wspólnych boków są zgodne.
+Przy naturalnym utożsamieniu realizacji
+$|K'|$ i $|K|=M$ zachodzi
+\[
+ d_{\ell'}=d_\ell,\qquad
+ \mu_{K'}=\mu_K,\qquad \eta_{K'}=\eta_K.
+\]
+\end{twierdzenie}
+\begin{proof}
+Każda łamana w $K'$ jest łamaną w $K$
+o tej samej sumie długości. Odwrotnie,
+każdy odcinek w starym trójkącie możemy podzielić
+na skończenie wiele odcinków leżących
+w trójkątach nowego podziału.
+Jeśli odcinek leży wzdłuż krawędzi podziału,
+wybieramy dla jego części dowolny z przyległych
+trójkątów, ponieważ odcinek ma w obu tę samą
+długość. Długości części sumują się do
+długości starego odcinka. Zatem infima
+długości obu rodzin łamanych są równe.
+
+Przy dawnym wierzchołku kąt pojedynczego
+starego trójkąta jest sumą kątów powstałych
+w jego podziale, więc całkowity kąt
+wierzchołka się nie zmienia. Punkt otrzymany
+jako nowy wierzchołek we wnętrzu starego
+trójkąta ma płaskie otoczenie, a tym samym
+sumę kątów $2\pi$. Nowy wierzchołek we wnętrzu
+starej wewnętrznej krawędzi ma otoczenie
+złożone z dwóch półpłaszczyzn, także z kątem $2\pi$.
+Jeżeli leży na krawędzi brzegu, otrzymujemy
+jedną półpłaszczyznę o kącie $\pi$.
+Ich odpowiednie defekty są zerowe.
+Jedynymi niezerowymi współczynnikami sum
+miar Diraca pozostają więc współczynniki
+przy dawnych wierzchołkach, z dawnymi wartościami.
+\end{proof}
+
+\begin{przyklad}[Miara a gęstość po podziale]
+\label{ex:dgr-curvature-density-subdivision}
+Na sferze otrzymanej jako brzeg czworościanu
+foremnego defekt każdego wierzchołka wynosi $\pi$.
+Dzielimy każdy trójkąt na cztery przystające
+trójkąty przez połączenie środków jego boków.
+W nowej triangulacji dawny wierzchołek
+należy do dokładnie trzech nowych trójkątów
+(o polu równym jednej czwartej pola starego).
+Jego pole barycentryczne wynosi więc
+$A'_v=A_v/4$, podczas gdy $\kappa'_v=\kappa_v$.
+Stąd $K'_v=4K_v$. Nowe wierzchołki
+mają defekt zero. Miara krzywizny się nie zmienia,
+ale reprezentująca ją lokalna gęstość barycentryczna
+w dawnych wierzchołkach zmienia się czterokrotnie.
+\end{przyklad}
+
+\section{Stożki i holonomia}
+\label{sec:dgr-cone-holonomy}
+
+Niech $v$ będzie wewnętrznym wierzchołkiem
+triangulacji i $\theta=\theta_v>0$.
+W dostatecznie małym otoczeniu z wyłączeniem
+wierzchołka lokalne współrzędne stożka mają
+postać $(r,\varphi)\in(0,R)\times
+(\mathbb R/\theta\mathbb Z)$ i element długości
+$ds^2=dr^2+r^2d\varphi^2$.
+Wybieramy orientację tego lokalnego otoczenia;
+nie wymaga to orientowalności całej powierzchni.
+Płaskie współrzędne na każdym małym sektorze
+wyznaczają równoległy transport wektorów:
+współrzędne wektora względem stałej euklidesowej
+ramy są zachowane przy przejściu po drodze.
+Zmiany między tymi współrzędnymi są lokalnymi
+izometriami, zatem transporty na nakładających
+się sektorach są zgodne. Wszystkie drogi
+w tej sekcji są kawałkami gładkie i omijają $v$.
+
+\begin{twierdzenie}[Holonomia wokół osobliwości stożkowej]
+\label{thm:dgr-cone-holonomy}
+Równoległy transport wzdłuż zamkniętej drogi
+w powyższym nakłutym stożku, okrążającej wierzchołek
+$w\in\mathbb Z$ razy z uwzględnieniem orientacji,
+jest w zorientowanej ortonormalnej ramie
+obrotem o kąt
+\[
+ -w\theta\equiv w(2\pi-\theta)
+       \pmod{2\pi}.
+\]
+W szczególności dla jednego dodatnio
+zorientowanego okrążenia kąt holonomii
+jest defektem $\kappa_v$ modulo $2\pi$.
+\end{twierdzenie}
+\begin{proof}
+Podnosimy drogę do pokrycia nakłutego stożka
+o współrzędnych $(r,\varphi)\in(0,R)\times\mathbb R$,
+gdzie kąt jest rzeczywisty, a nie określony
+modulo $\theta$. Wzdłuż podniesienia stosujemy
+lokalne rozwinięcie euklidesowe
+\[
+ D(r,\varphi)=(r\cos\varphi,r\sin\varphi).
+\]
+Jego różniczka zachowuje metrykę
+$dr^2+r^2d\varphi^2$, więc w płaskim
+obrazie równoległy transport zachowuje wektor
+względem stałej ortonormalnej ramy
+(przeprowadzana droga może wielokrotnie
+przejść przez ten sam punkt rozwinięcia,
+co nie zmienia transportu).
+Niech początkowy kąt będzie $\varphi_0$.
+Ponieważ droga zamyka się po przejściu
+do ilorazu, końcowy kąt podniesienia
+ma postać $\varphi_0+w\theta$, a promień
+początkowy i końcowy jest ten sam.
+Obraz ramy biegunowej
+$(\partial_r,r^{-1}\partial_\varphi)$
+w płaskim rozwinięciu na końcu
+jest obrócony o $w\theta$ względem jej
+obrazu na początku. Stały wektor
+ma więc w końcowej ramie współrzędne
+obrócone o $-w\theta$ względem początkowych.
+Po utożsamieniu końcowej ramy biegunowej
+z początkową w nakłutym stożku otrzymujemy
+właśnie opisany obrót. Równość modulo
+$2\pi$ wynika z całkowitości $w$.
+\end{proof}
+
+\begin{uwaga}
+Defekt $\kappa_v$ jest konkretną liczbą
+rzeczywistą, a nie klasą modulo $2\pi$.
+Holonomia obrotowa rejestruje jedynie jego
+klasę modulo $2\pi$. Na przykład stożek
+o kącie $4\pi$ ma defekt $-2\pi$,
+ale równoległy transport po jednym okrążeniu
+jest identycznością. Sama holonomia nie
+rozpoznaje więc wszystkich wartości miary
+krzywizny skupionej.
+\end{uwaga}
+
+\begin{przyklad}[Ujemny defekt]
+Siedem równobocznych trójkątów złożonych
+cyklicznie przy wspólnym wierzchołku
+daje metryczny dysk triangulowany
+o centralnym kącie $7\pi/3$. Defekt
+wewnętrznego wierzchołka wynosi $-\pi/3$;
+każdy z siedmiu wierzchołków brzegu
+ma sumę kątów $2\pi/3$ i defekt brzegu
+$\pi/3$. Suma wszystkich defektów to
+$-\pi/3+7\pi/3=2\pi$, zgodna z charakterystyką
+Eulera dysku. Holonomia wokół środka
+jest obrotem o $-\pi/3$ w wybranej
+orientacji.
+\end{przyklad}

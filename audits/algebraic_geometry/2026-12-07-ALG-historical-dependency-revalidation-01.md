@@ -1,0 +1,38 @@
+# ALG — rewalidacja historycznych zależności, partia 01 (07.12.2026)
+
+Migawka 92d0dc7f5cb1bd80b6d7464de2a47d4cf4c3e680. Kontynuacja ALG-dependency-snapshot-reconciliation.json (61e1d0b). Zakres: ALG-04, AA-13, AA-18, TOP-23. Nie jest to ponowny audyt całych rozdziałów ani nadanie E3/DG-01 na zmienionych własnych źródłach.
+
+## Porównanie
+
+Pobrano wszystkie dawne i aktualne bloby dla sześciu par źródłowych. Porównano 18 pozycji (para blobów, etykieta) z wykazu explicitTargets, w tym 15 konkretnych jednostek i trzy odsyłacze do sekcji/rozdziału. W porównaniu bloków formalnych siedem jednostek ma identyczną treść po usunięciu komentarzy i normalizacji białych znaków (def:stalk, tw:loc-exact, aa:tw:noether-submodules-fg, aa:def:flat-module, aa:tw:tensor-right-exact, tw:dvr oraz nagłówek aa:ch:module-tensor-product — ten ostatni jest odsyłaczem informacyjnym, nie samodzielnym dowodem). Dziewięć porównań wykazało zmianę treści bloku formalnego; dodatkowo w obu odsyłaczach sekcyjnych ALG-04 sprawdzono właściwe definicje i konstrukcje, a nie tylko identyczny nagłówek. Zatem wśród 15 formalnych jednostek sześć bez zmian, dziewięć zmienionych; trzy szersze odsyłacze oceniono osobno. Odczytano aktualne zastosowania w ALG-13,14,15,22 i potwierdzono bloby odbiorców.
+
+| Źródło | Stary blob | Aktualny blob | Odbiorcy | Rozliczenie |
+|---|---|---|---|---|
+| ALG-04 | 9b3bac7e71811d42190796d7a2b146ab56b8bdcf | ae439f8c70f08db07b339bf94118b71202a7ca52 | 13,14 | 8/8 celów |
+| AA-13 | f31233ac5cb0be578c1127610033d9b73c5a0ffb | b3c5c6be9e6a7e8d25566ecc672e19a8c4dace76 | 13,14 | 2/2 celów |
+| AA-18 | f8a1f1824e4a4a1e73c115ac9c79fbb8cec251e7 | be03b5ffdaef6e8833da46e147799df82b0c322c | 13 | 4/4 celów |
+| TOP-23 | 95b80c92f86eac68bd56c275e558904f7515cb4e | a0b8fab593b99ad688428c7a9cbe187a4a88cbbb | 14 | 1/1 cel |
+| ALG-04 | be582b8847f23a6e6437fe4a190ad61b133ddf24 | ae439f8c70f08db07b339bf94118b71202a7ca52 | 15 | 1/1 cel |
+| ALG-04 | f41dfeca18ed712e032b1c87d5374f7d71e3a789 | ae439f8c70f08db07b339bf94118b71202a7ca52 | 22 | 2/2 cele |
+
+## ALG-04: rozliczenie matematyczne
+
+- def:stalk i tw:loc-exact: identyczne bloki. ALG-13 stosuje dokładność lokalizacji dla dowolnego A-modułu, bez warunku noetherowskości; ALG-14 stosuje ją do kohomologii kompleksu modułów (zachowanie jąder, obrazów i ilorazu).
+- sec:wiazki: jawnie dopisano zgodność ograniczeń z działaniem skalara i liniowość morfizmów; konstrukcja snopa modułu przez M_f i źdźbła M_p zachowana. Uzupełnienie sklejenia (kombinacje liczników i jednostka rozpisana jako kombinacja potęg elementów pokrycia) uzasadnia tę samą konstrukcję dla modułów. ALG-13 dalej dowodzi równoważności afinicznej; nie zakłada jej w definicji. Nie ma zmiany wymaganych hipotez.
+- sec:differentials oraz st:kahler (dwie historyczne wersje): d(c1_A)=0 jawnie zapewnia k-liniowość; uniwersalny moduł wielomianowy jest wolny nad R, po przejściu do A daje A^n; dowolne wartości m_i wyznaczają derywację przez pochodne formalne. Relacje df_i zerują cały I z reguły Leibniza i f_i=0 w A. Prezentacja A^r→A^n→Omega→0 i macierz Jacobiego bez zmian. ALG-14 stosuje ją wraz z lokalizacją do lokalnej standardowo gładkiej prezentacji; ALG-22 odsyła porównawczo do przypadku ciała i daje własny argument dla ogólnej bazy. Uzupełnienie lokalizacji przez homomorfizm do pierścienia z ideałem o kwadracie zero zachowuje wzór d(a/s).
+- tw:affine-cech-exact: teza identyczna. Rozpisano test dokładności przez lokalizację modułu homologii i skończoność iloczynów, a następnie homotopię h przez wstawienie indeksu j z f_j odwracalnym po lokalizacji. W dh+hd wyrazy z opuszczeniem i_a znoszą się, pozostaje c; dla powtórzeń obowiązuje antysymetria, dla q=0 augmentacja i h epsilon=id, dla ostatniego stopnia h działa zgodnie z zerowaniem powtórzeń. Nie użyto acykliczności snopa ani ALG-14. ALG-14 stosuje tę tezę w indukcji dowodu znikania afinicznego po sprowadzeniu do skończonego pokrycia standardowego; ALG-13 odsyła jako do aparatu wstępnego. Brak cyklu.
+- tw:p1-coh: nowe uzasadnienie porównania Čecha wymaga afiniczności przecięcia i quasi-koherencji O(n), spełnionych tutaj. Funkcja przejścia, iloraz Laurentowski, zakres wykładników n<m<0 oraz oba wymiary pozostają identyczne. ALG-14 przytacza rachunek jako wcześniejszy przypadek, natomiast ogólny rachunek skręceń wykonuje osobno z wcześniej wykazanego znikania afinicznego. Odsyłacz jest porównawczy, nie przesłanka znikania.
+- tw:serre-p1-explicit: dodano tylko uzasadnienie k-dwuliniowości. Dla n>=-1 obie przestrzenie zerowe, dla n<=-2 parowanie antydiagonalne przez współczynnik t^{-1}; formuły i założenie char k=0 bez zmian. ALG-14 porównuje z wcześniejszym rachunkiem, nie wyprowadza ogólnej dualności z tego przypadku.
+- tw:dvr: cały rozpoznany blok identyczny; ALG-15 w obu zastosowaniach przechodzi od niezerowego głównego ideału maksymalnego noetherowskiej dziedziny lokalnej do DVR. Zmiana innych części ALG-04 nie zmienia tej przesłanki.
+- lem:nakayama: dodano definicję mM i rozwinięcie względem generatorów, argument minimalności i odwracalność 1-a_r identyczne. ALG-22 stosuje do skończenie generowanego ideału maksymalnego (założenie noetherowskości w danej sytuacji); z M/N=m(M/N) otrzymuje generowanie przez podniesienia. Bez zmiany hipotez.
+
+## AA-13, AA-18, TOP-23
+
+- aa:tw:hilbert-basis: teza identyczna; jedyna zmiana w dowodzie pomija zerowe generatory L_j przed wyborem wielomianów o stopniu dokładnie j. Poprawne również z dzielnikami zera: gdy r a=0, zero należy do ideału współczynników z definicji. Redukcja stopnia kończy się. ALG-14 używa dla noetherowskiego R i skończonej liczby zmiennych; nie rozszerza tezy na dowolny R.
+- aa:tw:noether-submodules-fg: blok identyczny. ALG-13 używa dla jądra podmodułu A^r nad noetherowskim A; ALG-14 dla jąder i podmodułów skończenie generowanych modułów nad noetherowskimi pierścieniami. Hipotezy w miejscach zastosowań jawne.
+- aa:tw:tensor-universal: relacje w wolnej grupie abelowej i konstrukcja F/L identyczne, wzmocniono argument jednoznaczności izomorfizmu przez obie własności uniwersalne. ALG-13 stosuje do modułów nad przemiennym A, zbilansowaną mapę lokalizacyjną; struktura A-liniowa pochodzi z przemienności. aa:def:flat-module i aa:tw:tensor-right-exact identyczne. ALG-13 używa prawostronnej dokładności bez dodatkowej płaskości, iniektywności dopiero przy płaskości S. Odsyłacz rozdziałowy aa:ch:module-tensor-product informuje o aparacie, a wymienione trzy konkretne cele pokrywają jawne zastosowania. Powrotny odsyłacz AA-18 do płaskości lokalizacji ALG-04 jest zapowiedzią zastosowania, nie przesłanką konstrukcji iloczynu tensorowego.
+- TOP-23::def:sheaf-cohom-v12: formuły trzech kohomologii, kategoria snopów k-przestrzeni i warunki nośnika zachowane. Dodano lewostronną dokładność przez lokalne jednoznaczne podniesienia, zachowanie nośnika przy monomorfizmie i porównanie rezolucji z dokładnością do homotopii. ALG-14 linia 16 podaje ten odsyłacz wyłącznie jako porównanie wersji topologicznej; własny aparat snopów modułów nie jest wyprowadzany z TOP-23. Nie powstaje zależność dowodowa w obu kierunkach.
+
+## Wynik
+
+6/6 par źródłowych w tej partii (8/32 różnych wpisów odbiorca–zależność–dawny blob według wykazu: 2+2+1+1+1+1=8), 18/18 pozycji etykiet w zakresie jawnych zastosowań. Nie wykryto zmiany hipotez ani tez naruszającej ich zastosowania. Nie oznacza to kompletności niejawnych zastosowań całych rozdziałów. Nie zmieniano TeX, rejestrów ani historycznych map; odbiór zmienionych własnych źródeł i CI/PDF pozostaje odrębny. Pozostałe 13 par źródłowych / 24 wpisy odbiorca–zależność–dawny blob z wykazu wymagają rozliczenia analogicznego (w tym zmiany z partii A–C).

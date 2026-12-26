@@ -1,0 +1,338 @@
+\chapter{Konstrukcja systemów liczbowych}
+\label{ma1:ch:number-systems}
+\textbf{Cel rozdziału.} Zbudujemy kolejno liczby naturalne, całkowite i wymierne. Każde rozszerzenie odpowiada na konkretny problem: odejmowanie nie zawsze jest wykonalne w liczbach naturalnych, a dzielenie przez liczbę niezerową nie zawsze jest wykonalne w liczbach całkowitych. Na końcu wskażemy, dlaczego nawet ciało liczb wymiernych nie wystarcza do analizy.
+
+\section{Liczby naturalne}
+\label{ma1:sec:naturals}
+Przyjmujemy konwencję $\N=\{0,1,2,\ldots\}$ oraz $\N_+=\N\setminus\{0\}$.
+W języku teorii mnogości można przyjąć $0=\varnothing$ oraz $S(x)=x\cup\{x\}$ dla zbiorów $x$. Zbiór $I$ nazywamy induktywnym, jeżeli $0\in I$ oraz $S(x)\in I$ dla każdego $x\in I$. Aksjomat nieskończoności zapewnia istnienie takiego zbioru. Ustalmy $I$ i niech $\mathcal I=\{J\subseteq I:0\in J,\ S(x)\in J\text{ dla każdego }x\in J\}$. Rodzina $\mathcal I$ jest niepusta, gdyż zawiera $I$. Definiujemy $\N=\bigcap_{J\in\mathcal I}J$; jest to zbiór induktywny, a ograniczenie następnika jest odwzorowaniem $S\colon\N\to\N$. Korzystamy z aksjomatów Peana i rekursji na $\N$ (podstawy teoriomnogościowe znajdują się w skrypcie Logika matematyczna i teoria mnogości). Ogólną strukturę Peana, niekoniecznie złożoną z tych konkretnych zbiorów, określa następna definicja.
+\begin{definicja}[Aksjomaty Peana]
+\label{ma1:def:peano}
+Strukturą Peana nazywamy trójkę $(N,0,S)$, gdzie $N$ jest zbiorem, $0\in N$, $S\colon N\to N$ jest iniekcją, $0\notin S(N)$, a każdy podzbiór $N$ zawierający $0$ i zamknięty na $S$ jest równy $N$.
+\end{definicja}
+\begin{twierdzenie}[Jednoznaczność struktury Peana]
+Niech $(N,0,S)$ i $(N',0',S')$ będą strukturami Peana. Istnieje dokładnie jedna bijekcja $f\colon N\to N'$ taka, że $f(0)=0'$ oraz $f(S(n))=S'(f(n))$ dla każdego $n\in N$. Indukcja w aksjomatach dotyczy wszystkich podzbiorów, nie tylko podzbiorów definiowalnych formułami pierwszego rzędu.
+\end{twierdzenie}
+\begin{proof}
+Najpierw uzasadnimy postać rekursji potrzebną dla dowolnej struktury Peana $(N,0,S)$: dla zbioru $X$, elementu $x_0\in X$ i odwzorowania $T\colon X\to X$ istnieje dokładnie jedno $F\colon N\to X$ spełniające $F(0)=x_0$ oraz $F(S(n))=T(F(n))$ dla wszystkich $n\in N$.
+
+Niech $\mathcal R$ będzie rodziną podzbiorów $N\times X$, które zawierają $(0,x_0)$ i wraz z każdą parą $(n,x)$ zawierają $(S(n),T(x))$. Rodzina jest niepusta, gdyż zawiera $N\times X$. Jej przecięcie $R$ również należy do $\mathcal R$ i jest jej najmniejszym elementem względem inkluzji. Zbiór
+\[
+ R_0=\{(0,x_0)\}\cup\{(S(n),T(x)):(n,x)\in R\}
+\]
+jest podzbiorem $R$ i należy do $\mathcal R$: zawiera parę początkową, a następnik każdej jego pary należy do $R_0$, ponieważ sama para należy do $R$. Z minimalności $R$ dostajemy $R_0=R$. Ponieważ $0\notin S(N)$, jedyną parą w $R$ o pierwszej współrzędnej $0$ jest $(0,x_0)$. Jeżeli dla $n\in N$ istnieje dokładnie jedna para $(n,x)\in R$, to para $(S(n),T(x))$ należy do $R$; z opisu $R=R_0$ i iniektywności $S$ wynika, że jest to jedyna para o pierwszej współrzędnej $S(n)$. Indukcja pokazuje, że $R$ jest wykresem odwzorowania $F\colon N\to X$ spełniającego równania rekursyjne. Jednoznaczność wynika z indukcji po $N$, gdyż dwie funkcje spełniające te równania mają tę samą wartość w $0$, a zgodność wartości w $n$ pociąga zgodność w $S(n)$.
+
+Stosując tę rekursję z $X=N'$, $x_0=0'$ i $T=S'$, otrzymujemy $f\colon N\to N'$ określone przez $f(0)=0'$ i $f(S(n))=S'(f(n))$ dla $n\in N$. Analogicznie otrzymujemy $g\colon N'\to N$ z $g(0')=0$ i $g(S'(n'))=S(g(n'))$ dla $n'\in N'$. Mamy $g(f(0))=g(0')=0$. Jeśli $g(f(n))=n$, to $g(f(S(n)))=g(S'(f(n)))=S(g(f(n)))=S(n)$. Indukcja daje $g\circ f=\operatorname{id}_N$. Zamieniając role struktur, otrzymujemy $f\circ g=\operatorname{id}_{N'}$. Zatem $f$ jest bijekcją. Jeżeli $h\colon N\to N'$ jest innym odwzorowaniem spełniającym równania dla $f$, to $h(0)=f(0)$, a z $h(n)=f(n)$ wynika $h(S(n))=S'(h(n))=f(S(n))$. Indukcja kończy dowód.
+\end{proof}
+\begin{definicja}[Działania]
+\label{ma1:def:nat-operations}
+Dodawanie i mnożenie są odwzorowaniami $\N\times\N\to\N$. Dla każdego ustalonego $a\in\N$ definiujemy najpierw dodawanie, a następnie mnożenie rekurencyjnie względem $b\in\N$:
+\[
+a+0=a,\quad a+S(b)=S(a+b),\qquad
+a\cdot0=0,\quad a\cdot S(b)=ab+a.
+\]
+Istnienie i jednoznaczność odwzorowań dla każdego $a$ wynikają z rekursji: najpierw z następnikiem $S$, następnie z odwzorowaniem $t\mapsto t+a$ na $\N$. Piszemy $1=S(0)$.
+\end{definicja}
+\begin{twierdzenie}[Prawa działań w liczbach naturalnych]
+\label{ma1:thm:nat-laws}
+Dodawanie i mnożenie są przemienne i łączne, mają odpowiednio elementy neutralne $0$ i $1$, a mnożenie jest rozdzielne względem dodawania. Ponadto dla wszystkich $a,b,c\in\N$ równość $a+c=b+c$ pociąga $a=b$.
+\end{twierdzenie}
+\begin{proof}
+Najpierw indukcja względem $b$ daje $0+b=b$ oraz $S(a)+b=S(a+b)$: dla $b=0$ wynika to z definicji, a przejście do $S(b)$ polega na zastosowaniu $S$ do obu stron. Stąd indukcja względem $b$ daje przemienność: $a+0=0+a$ oraz $a+S(b)=S(a+b)=S(b+a)=S(b)+a$. Łączność dowodzimy indukcyjnie względem $c$: przypadek $c=0$ jest bezpośredni, a
+$(a+b)+S(c)=S((a+b)+c)=S(a+(b+c))=a+(b+S(c))$.
+Skracanie dodawania wynika z indukcji względem $c$: dla $c=0$ jest oczywiste, a dla $S(c)$ iniektywność $S$ sprowadza równość do $a+c=b+c$.
+
+Z definicji dodawania mamy $n+1=n+S(0)=S(n+0)=S(n)$ dla każdego $n\in\N$. Dla mnożenia indukcja daje $0b=0$: przypadek $b=0$ wynika z definicji mnożenia, a krok to $0S(b)=0b+0=0$. Mamy $a1=a0+a=a$. Rozdzielność $a(b+c)=ab+ac$ wynika przez indukcję względem $c$: dla $c=0$ obie strony są równe $ab$, a krok to
+$a(b+S(c))=aS(b+c)=a(b+c)+a=ab+(ac+a)=ab+aS(c)$.
+Indukcja względem $b$ daje $S(a)b=ab+b$: dla $b=0$ obie strony są zerem, a krok to
+$S(a)S(b)=S(a)b+S(a)=ab+b+a+1=aS(b)+S(b)$,
+gdzie korzystamy z już udowodnionych praw dodawania oraz $S(n)=n+1$.
+Przemienność mnożenia wynika teraz z indukcji: $a0=0a$, a
+$aS(b)=ab+a=ba+a=S(b)a$. Rozdzielność z drugiej strony wynika z przemienności. Łączność dowodzimy indukcyjnie względem $c$: dla $0$ obie strony są zerem, a
+$(ab)S(c)=(ab)c+ab=a(bc)+ab=a(bc+b)=a(bS(c))$.
+Przemienność daje również $1a=a$.
+\end{proof}
+\begin{definicja}[Porządek naturalny]
+Dla $a,b\in\N$ kładziemy $a\le b$ wtedy i tylko wtedy, gdy istnieje $k\in\N$ takie, że $b=a+k$. Piszemy $a<b$, gdy $a\le b$ i $a\ne b$.
+\end{definicja}
+\begin{twierdzenie}
+\label{ma1:thm:nat-order}
+Porządek naturalny jest liniowy. Jeżeli $a,b\in\N$ i $a<b$, to $a+c<b+c$ dla każdego $c\in\N$, a dla $c>0$ także $ac<bc$. Każdy niepusty podzbiór $\N$ ma element najmniejszy.
+\end{twierdzenie}
+\begin{proof}
+W tym dowodzie wszystkie parametry $a,b,c,k,l,m,n,t$ są liczbami naturalnymi. Każda liczba naturalna jest zerem albo następnikiem: zbiór liczb tej postaci zawiera zero i jest zamknięty na następnik. Żadna suma $a+S(b)=S(a+b)$ nie jest zerem. Zatem $k+l=0$ wymusza $k=l=0$ (korzystamy też z przemienności). Zwrotność wynika z $a+0=a$, przechodniość z łączności, a antysymetria z $a+k+l=a$, skracania i powyższej obserwacji.
+Liniowość dowodzimy indukcją względem $a$, dla wszystkich $b$: dla $a=0$ mamy $0\le b$. Dla $S(a)$ przypadek $b=0$ jest oczywisty; dla $b=S(t)$ porównujemy $a$ i $t$, a równość $t=a+k$ daje $S(t)=S(a)+k$, i analogicznie w drugą stronę.
+Jeżeli $a<b$, to $b=a+k$ dla pewnego $k\ne0$. Stąd $b+c=(a+c)+k$, a równość $b+c=a+c$ wymuszałaby $k=0$ przez skracanie. Zatem $a+c<b+c$. Dla $c>0$ mamy $kc>0$: pisząc $c=S(t)$, otrzymujemy $kc=kt+k$, co nie może być zerem. Zatem $bc=ac+kc>ac$.
+Wreszcie niech $A\subseteq\N$ będzie niepusty i nie ma elementu najmniejszego. Indukcyjnie pokażemy, że żaden element nie większy od $n$ nie należy do $A$. Dla $n=0$ wynika to z minimalności zera. Jeżeli wszystkie liczby nie większe od $n$ leżą poza $A$, to $S(n)$ także nie należy do $A$, gdyż w przeciwnym razie byłby najmniejszy. Używamy tu faktu, że $m<S(n)$ pociąga $m\le n$: z $S(n)=m+S(k)=S(m+k)$ wynika $n=m+k$. Indukcja przeczy niepustości $A$.
+\end{proof}
+
+\subsection{Potęgi o wykładnikach naturalnych}
+Mnożenie pozwala skrócić zapis iloczynu, w którym wszystkie czynniki są równe. Aby także iloczyn bez czynników miał wartość zgodną z prawami mnożenia, przypiszemy mu element neutralny.
+
+\begin{definicja}[Potęga naturalna]
+\label{ma1:def:natural-power}
+Dla każdego $a\in\N$ określamy potęgi rekurencyjnie:
+\[
+ a^0=1,\qquad a^{n+1}=a^n a\quad(n\in\N).
+\]
+Liczbę $a$ nazywamy podstawą, a liczbę $n\in\N$ wykładnikiem potęgi $a^n$.
+\end{definicja}
+Dla ustalonego $a$ twierdzenie o rekursji na $\N$, zastosowane do wartości początkowej $1$ i odwzorowania $u\mapsto ua$ zbioru $\N$ w siebie, zapewnia istnienie i jednoznaczność odwzorowania $n\mapsto a^n$. W szczególności $a^1=1a=a$. Dla $n\ge1$ liczba $a^n$ jest iloczynem $n$ czynników równych $a$: dla $n=1$ wynika to z poprzedniej równości, a dołączenie kolejnego czynnika daje dokładnie $a^{n+1}=a^na$. Indukcja uzasadnia tę interpretację. Definicja przyjmuje $0^0=1$ w znaczeniu potęgi o ustalonym wykładniku naturalnym zero. Nie jest to stwierdzenie o granicy potęg o zmiennych podstawach i wykładnikach.
+
+\begin{twierdzenie}[Prawa potęg naturalnych]
+\label{ma1:thm:natural-power-laws}
+Dla $a,b,m,n\in\N$ zachodzą
+\[
+ a^{m+n}=a^ma^n,\qquad
+ (a^m)^n=a^{mn},\qquad
+ (ab)^n=a^nb^n.
+\]
+\end{twierdzenie}
+\begin{proof}
+Ustalamy $a,b,m$ i przeprowadzamy trzy osobne indukcje względem $n$. Korzystamy z twierdzenia \ref{ma1:thm:nat-laws}.
+
+Dla pierwszej równości przy $n=0$ mamy $a^{m+0}=a^m=a^m a^0$. Jeżeli równość zachodzi dla $n$, to z łączności mnożenia i $m+(n+1)=(m+n)+1$ otrzymujemy
+\[
+ a^{m+(n+1)}=a^{m+n}a=(a^ma^n)a
+ =a^m(a^na)=a^ma^{n+1}.
+\]
+Indukcja dowodzi pierwszej równości dla każdego $n$.
+
+Dla drugiej równości przy $n=0$ mamy $(a^m)^0=1=a^{m\cdot0}$. Jeśli $(a^m)^n=a^{mn}$, to z definicji potęgi, udowodnionej pierwszej równości i rozdzielności mnożenia liczb naturalnych otrzymujemy
+\[
+ (a^m)^{n+1}=(a^m)^na^m
+ =a^{mn}a^m=a^{mn+m}=a^{m(n+1)}.
+\]
+Indukcja dowodzi drugiej równości.
+
+Dla trzeciej równości przy $n=0$ mamy $(ab)^0=1=a^0b^0$. Jeżeli $(ab)^n=a^nb^n$, to dzięki przemienności i łączności mnożenia
+\[
+ (ab)^{n+1}=(a^nb^n)(ab)
+ =(a^na)(b^nb)=a^{n+1}b^{n+1}.
+\]
+To kończy trzecią indukcję.
+\end{proof}
+Dowody używają jedynie łącznego i przemiennego mnożenia z elementem neutralnym oraz działań na wykładnikach naturalnych. Dlatego ta sama definicja i te same prawa obowiązują dla podstaw w dowolnym przemiennym monoidzie $(M,\cdot,1_M)$, w szczególności w później skonstruowanych systemach liczbowych. Istnienie potęg wynika z twierdzenia o rekursji zastosowanego do mnożenia przez ustaloną podstawę $a\in M$. Jeżeli $M'$ jest drugim takim monoidem, a odwzorowanie $j\colon M\to M'$ zachowuje mnożenie i jedynkę, to zachowuje także potęgi naturalne: $j(a^0)=j(1_M)=1_{M'}=j(a)^0$, a dla $n\in\N$ z $j(a^n)=j(a)^n$ wynika $j(a^{n+1})=j(a^na)=j(a)^nj(a)=j(a)^{n+1}$. Indukcja pokazuje zgodność potęg przy kolejnych zanurzeniach systemów liczbowych.
+
+\begin{twierdzenie}[Potęgi naturalne a porządek]
+\label{ma1:thm:natural-power-order}
+Niech $a,b\in\N$. Dla każdego $n\in\N_+$ mamy $0^n=0$, a dla każdego $n\in\N$ mamy $1^n=1$. Jeśli $a>0$, to $a^n>0$ dla wszystkich $n\in\N$. Jeśli $a<b$, to $a^n<b^n$ dla każdego $n\in\N_+$. Jeśli $a>1$, to $a^m<a^n$ dla wszystkich $m,n\in\N$ takich, że $m<n$.
+\end{twierdzenie}
+\begin{proof}
+Równości $0^1=0$ i $1^0=1$ są konsekwencją definicji. Kroki indukcyjne to $0^{n+1}=0^n0=0$ dla $n\ge1$ oraz $1^{n+1}=1^n1=1$ dla $n\ge0$. Dla $a>0$ mamy $a^0=1>0$, ponieważ $1=S(0)\ne0$ i $0+1=1$. Jeżeli $a^n>0$, to mnożąc $0<a^n$ przez $a>0$ na mocy twierdzenia \ref{ma1:thm:nat-order}, otrzymujemy $0=0a<a^na=a^{n+1}$. Indukcja daje dodatniość dla wszystkich wykładników naturalnych.
+
+Niech $a<b$. Dla $n=1$ mamy $a^1=a<b=b^1$. Jeżeli $a^n<b^n$ dla $n\ge1$, to $b>0$. Gdy $a=0$, mamy $a^{n+1}=0<b^{n+1}$ z już udowodnionej dodatniości. Gdy $a>0$, mnożąc $a^n<b^n$ przez $a>0$, a $a<b$ przez $b^n>0$, otrzymujemy
+\[
+ a^{n+1}=a^na<b^na<b^nb=b^{n+1}.
+\]
+Indukcja daje ścisłą monotoniczność względem podstawy.
+
+Dla $a>1$ i każdego $n\in\N$ mamy $a^n>0$. Mnożąc nierówność $1<a$ przez $a^n$, otrzymujemy $a^n<a^{n+1}$. Dla $m<n$ istnieje $k\in\N_+$ takie, że $n=m+k$ (z definicji porządku naturalnego). Stosując nierówność dla kolejnych wykładników $m,m+1,\ldots,m+k-1$ oraz przechodniość porządku, otrzymujemy $a^m<a^{m+k}=a^n$.
+\end{proof}
+Dla podstawy $0$ wartości potęg wynoszą kolejno $1,0,0,\ldots$, zatem ścisła monotoniczność względem wykładnika nie zachodzi. Przy wykładniku $0$ funkcja podstawy jest stała, więc także warunek $n>0$ w twierdzeniu jest istotny.
+
+\section{Liczby całkowite}
+\label{ma1:sec:integers}
+Parę $(a,b)\in\N^2$ interpretujemy jako formalną różnicę $a-b$, zanim odejmowanie zostanie zdefiniowane.
+\begin{definicja}
+\label{ma1:def:integer-quotient}
+Na $\N^2$ definiujemy relację $\sim$: dla $(a,b),(c,d)\in\N^2$ mamy $(a,b)\sim(c,d)$ wtedy i tylko wtedy, gdy $a+d=b+c$. Po wykazaniu, że jest to relacja równoważności, kładziemy $\Z=\N^2/{\sim}$, a przez $[a,b]$ oznaczamy klasę pary $(a,b)$ względem $\sim$.
+\end{definicja}
+\begin{lemat}
+Relacja $\sim$ jest relacją równoważności.
+\end{lemat}
+\begin{proof}
+Zwrotność i symetria wynikają z przemienności dodawania i symetrii równości. Dla $(a,b),(c,d),(e,f)\in\N^2$, jeżeli $a+d=b+c$ oraz $c+f=d+e$, to dodanie równości daje $a+f+c+d=b+e+c+d$. Skracając $c+d$, otrzymujemy $a+f=b+e$.
+\end{proof}
+\begin{definicja}[Działania na klasach]
+\label{ma1:def:integer-operations}
+Dodawanie i mnożenie na $\Z\times\Z$ o wartościach w $\Z$ oraz negację $\Z\to\Z$ definiujemy dla klas $[a,b],[c,d]\in\Z$ wzorami $[a,b]+[c,d]=[a+c,b+d]$, $[a,b][c,d]=[ac+bd,ad+bc]$ oraz $-[a,b]=[b,a]$. Niezależność od reprezentantów wykażemy poniżej.
+\end{definicja}
+\begin{lemat}[Niezależność od reprezentantów]
+\label{ma1:lem:integer-well-defined}
+Wszystkie powyższe działania są dobrze określone.
+\end{lemat}
+\begin{proof}
+Niech $(a,b),(a',b'),(c,d)\in\N^2$ oraz $(a,b)\sim(a',b')$, czyli $a+b'=b+a'$. Dla dodawania mamy $(a+c)+(b'+d)=(b+d)+(a'+c)$. Dla mnożenia wystarczy sprawdzić
+$(ac+bd)+(a'd+b'c)=(ad+bc)+(a'c+b'd)$.
+Lewa strona to $(a+b')c+(b+a')d$, prawa to $(b+a')c+(a+b')d$, więc są równe. Przemienność obu wzorów pozwala zmienić również drugi reprezentant. Dla negacji warunek $b+a'=a+b'$ jest dokładnie warunkiem wyjściowym z odwróconymi stronami.
+\end{proof}
+\begin{twierdzenie}
+\label{ma1:thm:integer-ring}
+$\Z$ jest pierścieniem przemiennym z jedynką $[1,0]$; odwzorowanie $j\colon\N\to\Z$ określone przez $j(n)=[n,0]$ jest iniekcją zachowującą działania, zero i jedynkę.
+\end{twierdzenie}
+\begin{proof}
+Niech $a,b,c,d,e,f\in\N$ będą dowolnymi reprezentantami współrzędnych klas. Łączność dodawania wynika z dodawania współrzędnych, a przemienność obu działań z ich wzorów. Zero to $[0,0]$; suma $[a,b]+[b,a]=[a+b,b+a]$ jest zerem. Mnożenie przez $[1,0]$ daje $[a,b]$. Dla łączności mnożenia obliczamy obie współrzędne iloczynu trzech klas $[a,b],[c,d],[e,f]$: pierwsza to $ace+bde+adf+bcf$, druga to $acf+bdf+ade+bce$, niezależnie od nawiasowania. Rozdzielność wynika z rozwinięcia
+$[a,b][c+e,d+f]=[ac+ae+bd+bf,ad+af+bc+be]$,
+co po przegrupowaniu jest sumą dwóch iloczynów. Wreszcie dla $n,m\in\N$ mamy $[n,0]=[m,0]$ dokładnie wtedy, gdy $n=m$, a zachowanie działań wynika bezpośrednio ze wzorów.
+\end{proof}
+\begin{twierdzenie}[Porządek liczb całkowitych]
+\label{ma1:thm:integer-order}
+Dla $a,b,c,d\in\N$ relacja $[a,b]\le[c,d]$ określona przez $a+d\le b+c$ jest dobrze określonym porządkiem liniowym zgodnym z dodawaniem i mnożeniem przez elementy dodatnie. Pierścień $\Z$ nie ma dzielników zera.
+\end{twierdzenie}
+\begin{proof}
+Dla dowolnej klasy $[a,b]\in\Z$ (z $a,b\in\N$) stosujemy liniowość porządku naturalnego. Każda klasa ma postać $[n,0]$ albo $[0,n]$: jeśli $a=b+n$ dla $n\in\N$, to $[a,b]=[n,0]$, a jeśli $b=a+n$ dla $n\in\N$, to $[a,b]=[0,n]$. Wspólna klasa obu postaci musi być zerem, ponieważ dla $n,m\in\N$ równość $n+m=0$ wymusza $n=m=0$. W każdej z postaci parametr jest jednoznaczny: $[n,0]=[m,0]$ i $[0,n]=[0,m]$ są na mocy definicji równoważne równości $n=m$.
+Niech $P=\{[n,0]:n\in\N_+\}\subset\Z$. Każdy niezerowy element leży dokładnie w jednym ze zbiorów $P,-P$. Zbiór $P$ jest zamknięty na dodawanie i mnożenie przez twierdzenie o porządku naturalnym. Dla $x,y,z\in\Z$, przy $x=[a,b]$ i $y=[c,d]$, definiujemy $x\le y$, gdy $y-x\in P\cup\{0\}$. Ponieważ $y-x=[c+b,d+a]$, warunek ten jest równoważny $a+d\le b+c$. Definicja przez klasy zapewnia niezależność od reprezentantów. Zwrotność wynika z $x-x=0$, antysymetria z rozłączności $P,-P$, przechodniość z zamknięcia $P$ na dodawanie, a liniowość z podziału na znaki. Różnica $(y+z)-(x+z)=y-x$ dowodzi zgodności z dodawaniem. Dla $z\in P$ i $x<y$ mamy $yz-xz=(y-x)z\in P$. Jeżeli $x,y\ne0$, to istnieją $\varepsilon,\delta\in\{1,-1\}\subset\Z$ takie, że $\varepsilon x,\delta y\in P$. Ich iloczyn $\varepsilon\delta xy$ należy do $P$, więc $xy\ne0$. Użyte prawa znaków wynikają z rozdzielności: $xy+(-x)y=(x+(-x))y=0y=0$, gdzie $0y=0$ wynika ze skrócenia w równości $0y=(0+0)y=0y+0y$. Analogicznie $x(-y)=-(xy)$.
+\end{proof}
+\begin{przyklad}
+$[2,5]=[0,3]$, a $[2,5][4,1]=[13,22]=[0,9]$. Konstrukcja daje zatem $(-3)\cdot3=-9$ bez wcześniejszego zakładania praw działań na liczbach ujemnych.
+\end{przyklad}
+
+\section{Liczby wymierne}
+\label{ma1:sec:rationals}
+Ogólna konstrukcja ciała ułamków znajduje się w rozdziale 19 algebry abstrakcyjnej. Tutaj wykorzystujemy dodatnie mianowniki, aby od razu otrzymać porządek potrzebny w analizie.
+\begin{definicja}
+\label{ma1:def:rational-quotient}
+Identyfikujemy $\N$ z jej obrazem w $\Z$ przez $n\mapsto[n,0]$. Zanurzenie zachowuje i odzwierciedla porządek, ponieważ $[n,0]\le[m,0]$ dokładnie wtedy, gdy $n\le m$. Dla par $(a,b),(c,d)\in\Z\times\N_+$ definiujemy $(a,b)\approx(c,d)$ wtedy i tylko wtedy, gdy $ad=bc$. Po wykazaniu, że jest to relacja równoważności, definiujemy $\Q=(\Z\times\N_+)/{\approx}$, a klasę pary $(a,b)$ oznaczamy $a/b$.
+\end{definicja}
+\begin{lemat}
+Relacja $\approx$ jest relacją równoważności.
+\end{lemat}
+\begin{proof}
+Zwrotność i symetria są bezpośrednie. Dla $(a,b),(c,d),(e,f)\in\Z\times\N_+$, jeśli $ad=bc$ oraz $cf=de$, to $adf=bcf=bde$. Ponieważ $d>0$, mamy $d\ne0$. Równość $adf=bde$ daje $d(af-be)=0$; brak dzielników zera w $\Z$ wymusza $af=be$.
+\end{proof}
+\begin{twierdzenie}[Ciało liczb wymiernych]
+\label{ma1:thm:rational-field}
+Dla $a,c\in\Z$ i $b,d\in\N_+$ działania $\Q\times\Q\to\Q$ dane wzorami $a/b+c/d=(ad+bc)/(bd)$ i $(a/b)(c/d)=ac/(bd)$ są dobrze określone i czynią $\Q$ ciałem. Odwzorowanie $j\colon\Z\to\Q$, $j(a)=a/1$, jest iniekcją zachowującą działania, zero i jedynkę.
+\end{twierdzenie}
+\begin{proof}
+Niech $(a,b),(a',b'),(c,d)\in\Z\times\N_+$. Jeżeli $ab'=a'b$, to $(ad+bc)b'd=(a'd+b'c)bd$ oraz $(ac)b'd=(a'c)bd$, co wynika z pomnożenia równości $ab'=a'b$ przez odpowiednie czynniki i rozdzielności. Z przemienności wzorów wynika niezależność od drugiego reprezentanta.
+Przemienność jest bezpośrednia. Dla $(a,b),(c,d),(e,f)\in\Z\times\N_+$ i trzech ułamków $a/b,c/d,e/f$ obie kolejności nawiasowania sumy prowadzą do $(adf+bcf+bde)/(bdf)$, a iloczynu do $ace/(bdf)$. Rozdzielność sprawdzamy sprowadzając oba wyrażenia do wspólnego mianownika: $(a/b)(c/d+e/f)=(acf+ade)/(bdf)$, a suma iloczynów ma licznik $abcf+abde$ i mianownik $b^2df$, więc reprezentuje tę samą klasę. Elementy neutralne to $0/1$ i $1/1$, różne od siebie. Element przeciwny do $a/b$ to $(-a)/b$. Jeżeli $a\ne0$, odwrotność to $b/a$ dla $a>0$ i $(-b)/(-a)$ dla $a<0$; oba wzory mają dodatni mianownik i dają iloczyn $1/1$. Iniektywność zanurzenia wynika z $a/1=c/1$ wtedy i tylko wtedy, gdy $a=c$, a zachowanie działań ze wzorów.
+\end{proof}
+\begin{twierdzenie}[Porządek i gęstość]
+\label{ma1:thm:rational-order}
+Dla $a,c\in\Z$ i $b,d\in\N_+$ relacja $a/b\le c/d$ wtedy i tylko wtedy, gdy $ad\le bc$, jest porządkiem liniowym czyniącym $\Q$ ciałem uporządkowanym. Między dwiema różnymi liczbami wymiernymi znajduje się liczba wymierna. Ponadto dla każdego $q\in\Q$ istnieje $n\in\N$ takie, że $n>q$.
+\end{twierdzenie}
+\begin{proof}
+Niech $(a,b),(a',b'),(c,d)\in\Z\times\N_+$. Z $ab'=a'b$ i dodatniości mianowników wynika, że liczniki $a,a'$ mają ten sam znak: mnożenie przez liczbę dodatnią zachowuje znak i nie zeruje elementu niezerowego. Zatem dodatniość klasy jest dobrze określona. Klasy dodatnie są zamknięte na dodawanie i mnożenie, ponieważ ich liczniki i mianowniki są dodatnie. Każda klasa niezerowa ma dokładnie jeden znak. Dla $x,y\in\Q$, $x=a/b$, $y=c/d$, definiując $x\le y$ przez nieujemność $y-x$, otrzymujemy porządek liniowy i zgodność z działaniami dokładnie jak w dowodzie dla $\Z$ (różnica nie zmienia się przy wspólnym przesunięciu, a mnożenie różnicy przez dodatni element zachowuje dodatniość). Ponieważ $c/d-a/b=(bc-ad)/(bd)$, uzyskujemy żądane kryterium. W szczególności $a/1\le c/1$ wtedy i tylko wtedy, gdy $a\le c$ w $\Z$. Od tej chwili utożsamiamy $\Z$ z jego obrazem w $\Q$.
+Jeżeli $x,y\in\Q$ i $x<y$, to $z=(x+y)/2\in\Q$ spełnia $z-x=(y-x)/2>0$ oraz $y-z=(y-x)/2>0$. Dla $q=a/b\in\Q$, gdzie $a\in\Z$, $b\in\N_+$, przy $a\ge0$ przyjmujemy $n=a+1\in\N$ (licznik identyfikujemy z liczbą naturalną); wówczas $nb\ge n>a$. Dla $a<0$ wystarczy $n=0$.
+\end{proof}
+\subsection{Potęgi o wykładnikach całkowitych}
+Konstrukcja liczb wymiernych pozwala nadać znaczenie potędze o ujemnym wykładniku. Dla liczby całkowitej $2$ nie istnieje całkowita odwrotność: dla $z\le0$ mamy $2z\le0$, a dla $z>0$ mamy $z\ge1$, więc $2z\ge2$. W $\Q$ odwrotnością $2$ jest natomiast $1/2$. Aby zachować prawo dodawania wykładników, chcemy mieć $a^n a^{-n}=a^0=1$, co wymusza wybór odwrotności $a^n$.
+
+\begin{definicja}[Potęga o wykładniku całkowitym]
+\label{ma1:def:integer-power}
+Dla $a\in\Q$ i $n\in\N$ zachowujemy definicję \ref{ma1:def:natural-power}, stosowaną do mnożenia w $\Q$. Dla $a\in\Q\setminus\{0\}$ i $n\in\N_+$ określamy
+\[
+ a^{-n}=\frac{1}{a^n}.
+\]
+\end{definicja}
+Jeżeli $a\ne0$, to $a^n\ne0$ dla każdego $n\in\N$: wartość początkowa jest równa $1\ne0$, a krok indukcyjny wynika z braku dzielników zera w ciele $\Q$. Każdy ujemny wykładnik ma dokładnie jedną postać $-n$, gdzie $n\in\N_+$, zatem definicja jest jednoznaczna. Dla podstawy $0$ potęgi o ujemnych wykładnikach nie są określone, ponieważ $0^n=0$ dla $n\in\N_+$, a zero nie ma odwrotności. W szczególności nie należy utożsamiać potęgi $a^{-n}$ z liczbą przeciwną do $a^n$.
+
+\begin{lemat}[Potęga a różnica wykładników naturalnych]
+\label{ma1:lem:integer-power-difference}
+Dla $a\in\Q\setminus\{0\}$ i $p,q\in\N$ zachodzi
+\[
+ a^{p-q}=\frac{a^p}{a^q}.
+\]
+\end{lemat}
+\begin{proof}
+Jeżeli $p\ge q$, to $p=q+k$ dla $k=p-q\in\N$. Z twierdzenia \ref{ma1:thm:natural-power-laws} mamy $a^p=a^qa^k$. Dzieląc przez $a^q\ne0$, otrzymujemy tezę.
+Jeżeli $p<q$, to $q=p+k$ dla $k=q-p\in\N_+$. Wówczas $a^q=a^pa^k$, a więc
+\[
+ \frac{a^p}{a^q}=\frac{a^p}{a^pa^k}
+ =\frac{1}{a^k}=a^{-k}=a^{p-q}.
+\]
+\end{proof}
+
+\begin{twierdzenie}[Prawa potęg całkowitych]
+\label{ma1:thm:integer-power-laws}
+Niech $a,b\in\Q\setminus\{0\}$ oraz $m,n\in\Z$. Wówczas
+\[
+\begin{aligned}
+ a^{m+n}&=a^ma^n,&
+ a^{-m}&=\frac{1}{a^m},&
+ a^{m-n}&=\frac{a^m}{a^n},\\
+ (ab)^n&=a^nb^n,&
+ (a/b)^n&=\frac{a^n}{b^n},&
+ (a^m)^n&=a^{mn}.
+\end{aligned}
+\]
+\end{twierdzenie}
+\begin{proof}
+Każda liczba całkowita jest różnicą dwóch liczb naturalnych (konstrukcja $\Z$ w tym rozdziale). Zapiszmy $m=p-q$ i $n=r-s$ dla $p,q,r,s\in\N$. Z lematu \ref{ma1:lem:integer-power-difference} i praw potęg naturalnych otrzymujemy
+\[
+ a^{m+n}=a^{(p+r)-(q+s)}
+ =\frac{a^{p+r}}{a^{q+s}}
+ =\frac{a^p}{a^q}\frac{a^r}{a^s}
+ =a^ma^n.
+\]
+Dla $m$ i $-m$ pierwsza równość daje $a^ma^{-m}=a^0=1$. Wszystkie potęgi niezerowej podstawy są niezerowe: dla wykładników naturalnych wykazaliśmy to po definicji, a odwrotność elementu niezerowego nie może być zerem, gdyż jej iloczyn z tym elementem wynosi $1$. Stąd $a^{-m}=1/a^m$, a zastosowanie pierwszej równości do $m$ i $-n$ daje wzór na $a^{m-n}$.
+
+Dla potęgi iloczynu korzystamy ponownie z $n=r-s$:
+\[
+ (ab)^n=\frac{(ab)^r}{(ab)^s}
+ =\frac{a^rb^r}{a^sb^s}
+ =a^nb^n.
+\]
+Ponieważ $b(1/b)=1$, z udowodnionej równości wynika $b^n(1/b)^n=1^n=1$ (dla wykładnika ujemnego $1^n=1$ z definicji). Wobec tego $(1/b)^n=1/b^n$. Zastosowanie prawa potęgi iloczynu do $a$ i $1/b$ daje wzór na potęgę ilorazu.
+
+Pozostaje prawo iterowania potęg. Ustalamy $m\in\Z$ i dowodzimy go najpierw dla $n\in\N$. Dla $n=0$ obie strony są równe $1$. Jeżeli $(a^m)^n=a^{mn}$, to
+\[
+ (a^m)^{n+1}=a^{mn}a^m
+ =a^{mn+m}=a^{m(n+1)},
+\]
+gdzie użyliśmy udowodnionego prawa dodawania wykładników całkowitych. Indukcja daje tezę dla wszystkich $n\in\N$. Dla $n=-k$, $k\in\N_+$, otrzymujemy
+\[
+ (a^m)^{-k}=\frac{1}{(a^m)^k}
+ =\frac{1}{a^{mk}}=a^{-mk}=a^{m(-k)}.
+\]
+\end{proof}
+Dla podstawy zerowej i wykładników naturalnych obowiązują prawa z twierdzenia \ref{ma1:thm:natural-power-laws}, w tym prawo potęgi iloczynu, nawet gdy jeden z czynników jest zerem. Jeżeli $a\in\Q$, $b\ne0$ i $n\in\N$, wzór $(a/b)^n=a^n/b^n$ wynika z twierdzenia dla $a\ne0$; dla $a=0$ i $n>0$ obie strony są zerem, a dla $a=0$ i $n=0$ obie wynoszą $1$. Nie rozszerzamy tych równości na przypadki zawierające nieokreślone potęgi zera.
+
+Powyższe dowody wykorzystują tylko własności ciała i arytmetykę wykładników. Dlatego działają również dla podstaw niezerowych w dowolnym ciele $K$. Niech $K,L$ będą ciałami, a $j\colon K\to L$ zanurzeniem zachowującym jedynkę. Dla $a\in K\setminus\{0\}$ obraz równości $aa^{-1}=1_K$ daje $j(a)j(a^{-1})=1_L$, czyli $j(a^{-1})=j(a)^{-1}$. Wraz z zachowaniem potęg naturalnych daje to $j(a^n)=j(a)^n$ dla każdego $n\in\Z$ i zgodność potęg całkowitych przy kolejnych zanurzeniach systemów liczbowych.
+
+\begin{twierdzenie}[Znak i parzystość potęgi]
+\label{ma1:thm:integer-power-sign}
+Niech $a\in\Q$ i $n\in\Z$, przy czym jeśli $n<0$, to $a\ne0$. Gdy $a>0$, mamy $a^n>0$. Ponadto
+\[
+ (-a)^n=
+ \begin{cases}
+ a^n,& n\text{ parzyste},\\
+ -a^n,& n\text{ nieparzyste}.
+ \end{cases}
+\]
+W szczególności dla $a<0$ potęga o wykładniku parzystym jest dodatnia, a o nieparzystym jest ujemna.
+\end{twierdzenie}
+\begin{proof}
+Liczba całkowita jest parzysta, gdy ma postać $2k$, a nieparzysta, gdy ma postać $2k+1$ dla $k\in\Z$. Każda liczba naturalna należy do jednej z tych klas: zero jest parzyste, a następnik zamienia postać $2k$ na $2k+1$ i postać $2k+1$ na $2(k+1)$. Indukcja daje klasyfikację dla liczb naturalnych. Zmiana znaku zachowuje parzystość, gdyż $-2k=2(-k)$ i $-(2k+1)=2(-k-1)+1$. Klasy są rozłączne: gdyby $2k=2l+1$, to $k\le l$ dawałoby $2k\le2l$, a $k>l$ dawałoby $k\ge l+1$ i $2k\ge2l+2$; oba przypadki są sprzeczne z równością. Używamy tu faktu, że dodatnia liczba całkowita odpowiada dodatniej liczbie naturalnej, a ta jest następnikiem pewnej liczby naturalnej i jest nie mniejsza od $1$.
+
+Dla $a>0$ potęgi o wykładnikach naturalnych są dodatnie przez indukcję: $a^0=1>0$, a iloczyn dodatnich liczb wymiernych jest dodatni. Odwrotność liczby dodatniej $c$ jest dodatnia, ponieważ $c^{-1}\ne0$ i przy $c^{-1}<0$ mielibyśmy $cc^{-1}<0$, wbrew $cc^{-1}=1$. Wobec tego również potęgi o wykładnikach ujemnych są dodatnie.
+
+Z praw znaków mamy $(-1)^2=1$. Dla $n=2k$ prawa potęg całkowitych dają $(-1)^{2k}=((-1)^2)^k=1$. Dla $n=2k+1$ otrzymujemy $(-1)^{2k+1}=(-1)^{2k}(-1)=-1$. Jeżeli $a\ne0$, stosujemy prawo potęgi iloczynu do $-1$ i $a$, uzyskując $(-a)^n=(-1)^na^n$. Gdy $a=0$, dozwolone są tylko $n\ge0$: dla $n=0$ obie strony wzoru parzystego są równe $1$, a dla $n>0$ obie strony odpowiedniego wzoru są zerem. Dla $a<0$ liczba $-a$ jest dodatnia; zastosowanie wzoru do dodatniej podstawy $-a$ daje żądany znak potęgi $a^n$.
+\end{proof}
+
+\begin{twierdzenie}[Porządek potęg całkowitych]
+\label{ma1:thm:integer-power-order}
+Dla $a,b\in\Q$ takich, że $0<a<b$, oraz $n\in\Z$ zachodzą nierówności
+\[
+ a^n<b^n\quad(n>0),\qquad a^n>b^n\quad(n<0),
+ \qquad a^0=b^0=1.
+\]
+Dla dowolnych $a\in\Q$, $m,n\in\Z$ takich, że $m<n$, mamy $a^m<a^n$, jeśli $a>1$, oraz $a^m>a^n$, jeśli $0<a<1$. Dla $a=1$ wszystkie potęgi są równe $1$.
+\end{twierdzenie}
+\begin{proof}
+Jeżeli $0<a<b$, to dla $n=1$ mamy $a^1<b^1$. Jeżeli $a^k<b^k$ dla $k\in\N_+$, to dodatniość $a$ i $b^k$ daje
+\[
+ a^{k+1}=a^ka<b^ka<b^kb=b^{k+1}.
+\]
+Indukcja dowodzi pierwszej nierówności. Dla $n=-k$, $k\in\N_+$, mnożymy $a^k<b^k$ przez dodatnią liczbę $1/(a^kb^k)$, otrzymując $1/b^k<1/a^k$, czyli $b^n<a^n$. Równość dla $n=0$ jest częścią definicji.
+
+Jeśli $m<n$, to $k=n-m\in\N_+$. Gdy $a>1$, z pierwszej części twierdzenia wynika $a^k>1^k=1$; mnożąc przez $a^m>0$, dostajemy $a^n=a^ma^k>a^m$. Gdy $0<a<1$, w ten sam sposób z $a^k<1$ i dodatniości $a^m$ otrzymujemy $a^n=a^ma^k<a^m$. Dla $a=1$ potęgi naturalne i ich odwrotności są równe $1$.
+\end{proof}
+Dla $n>0$ ścisły wzrost względem podstawy zachodzi również na zbiorze nieujemnym, gdyż $0^n=0<b^n$ dla $b>0$. Na zbiorze podstaw ujemnych znak i monotoniczność wynikają z twierdzenia \ref{ma1:thm:integer-power-sign}: dla $a<b<0$ mamy $0<-b<-a$, więc dla $n>0$ zachodzi $(-b)^n<(-a)^n$, a dla $n<0$ nierówność odwrotna. Po uwzględnieniu parzystości oznacza to, że dla dodatniego wykładnika potęga jest ściśle rosnąca na podstawach ujemnych przy $n$ nieparzystym i ściśle malejąca przy $n$ parzystym; dla ujemnego wykładnika kierunki są odwrotne. Jeżeli $n>0$ jest nieparzyste, potęga jest ściśle rosnąca na całym $\Q$: poza udowodnionymi nierównościami dla dwóch podstaw o tym samym znaku mamy $a^n<0$ dla $a<0$, $0^n=0$ i $b^n>0$ dla $b>0$. Przy $n>0$ parzystym wartości w punktach $a$ i $-a$ są jednakowe, więc potęga nie jest ściśle monotoniczna na całym $\Q$. Dla $n<0$ i $n$ nieparzystego potęga jest ściśle malejąca na każdym z dwóch przedziałów podstaw o ustalonym znaku, ale nie na całej dziedzinie $\Q\setminus\{0\}$, ponieważ dla $a<0<b$ mamy $a^n<0<b^n$. Nie jest też na całej dziedzinie niemalejąca, co wynika z jej ścisłego spadku na podstawach dodatnich. Dla $n<0$ parzystego potęga ma te same wartości dla $a$ i $-a$, a przeciwne kierunki ścisłej monotoniczności na obu częściach dziedziny. Przy $n=0$ potęga jest stała na $\Q$.
+
+Wszystkie powyższe własności porządkowe wykorzystują jedynie prawa ciała uporządkowanego i arytmetykę wykładników; będą więc obowiązywały również dla podstaw rzeczywistych po konstrukcji $\R$.
+
+\begin{przyklad}[Niewystarczalność liczb wymiernych]
+\label{ma1:ex:sqrt-two}
+Nie istnieje $q\in\Q$ takie, że $q^2=2$. Gdyby istniało, zbiór $D=\{b\in\N_+:q=a/b\text{ dla pewnego }a\in\Z\}$ byłby niepusty. Wybierzmy jego najmniejszy element $b$ (zasada dobrego uporządkowania) i odpowiadający mu licznik $a\in\Z$. Z $a^2=2b^2$ wynika, że $a$ jest parzyste, gdyż kwadrat liczby nieparzystej $2k+1$, $k\in\Z$, wynosi $2(2k^2+2k)+1$. Piszemy $a=2c$ dla $c\in\Z$; wtedy $b^2=2c^2$, więc również $b=2d$ dla $d\in\N_+$. Ułamek $c/d$ reprezentuje to samo $q$, lecz $d<b$, sprzeczność. Użyta klasyfikacja parzystości dla liczb naturalnych wynika z indukcji (następnik liczby parzystej jest nieparzysty, a następnik nieparzystej jest parzysty); dla liczb ujemnych wynika przez zmianę znaku.
+\end{przyklad}
+\begin{uwaga}
+\label{ma1:rem:rational-incomplete}
+Dla niepustego zbioru $B\subseteq\Q$ ograniczeniem górnym jest liczba $u\in\Q$ taka, że $b\le u$ dla każdego $b\in B$. Kresem górnym $\sup B$ nazywamy najmniejsze ograniczenie górne, o ile istnieje. Zupełność porządku oznacza tutaj istnienie kresu górnego każdego niepustego zbioru ograniczonego z góry. Gęstość porządku $\Q$ nie jest zupełnością. Istotnie, zbiór $A=\{q\in\Q:q\ge0,\ q^2<2\}$ jest niepusty (zawiera $1$) i ograniczony z góry przez $2$: gdy $q\ge2$, mamy $q^2-4=(q-2)(q+2)\ge0$, więc $q^2\ge4>2$. Pokażemy, że $A$ nie ma kresu górnego w $\Q$. Gdyby $s=\sup A$ w $\Q$, mielibyśmy $1\le s\le2$. Niech $t=(2s+2)/(s+2)$. Wówczas
+\[
+t-s=\frac{2-s^2}{s+2},\qquad t^2-2=\frac{2(s^2-2)}{(s+2)^2}.
+\]
+Jeśli $s^2<2$, to $t>s$ oraz $0<t$ i $t^2<2$, więc $t\in A$, wbrew temu, że $s$ jest ograniczeniem górnym. Jeśli $s^2>2$, to $0<t<s$ oraz $t^2>2$. Dla każdego $q\in A$ mamy $q<t$, gdyż $q\ge t$ dawałoby $q^2-t^2=(q-t)(q+t)\ge0$, a więc $q^2\ge t^2>2$. Zatem $t$ jest mniejszym ograniczeniem górnym, sprzeczność. Przypadek $s^2=2$ wyklucza poprzedni przykład. W kolejnym rozdziale skonstruujemy $\R$ i wykażemy własność kresu górnego. Dopiero po konstrukcji $\R$ będziemy wprowadzać metryki o wartościach rzeczywistych.
+\end{uwaga}

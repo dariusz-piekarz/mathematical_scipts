@@ -1,0 +1,661 @@
+\chapter{Transformata Laplace'a i równania Abela--Volterry}
+\label{rtpc:ch:laplace-abel-volterra}
+
+W poprzednim rozdziale rozwiązaliśmy równania ułamkowe
+na skończonym przedziale za pomocą szeregu rezolwenty.
+Teraz zbadamy, jak ten sam operator jest opisany przez
+transformatę Laplace'a na półosi. Następnie przejdziemy
+od splotowego równania Volterry do ogólniejszych jąder,
+zależnych od dwóch zmiennych.
+
+\section{Przestrzenie ważone i rachunek transformat}
+\label{rtpc:sec:weighted-laplace}
+Przyjmujemy $\R_+=(0,\infty)$ i zespolone funkcje mierzalne;
+w całkach używamy miary Lebesgue'a $\lambda_1$.
+Dla $\omega>0$ oznaczamy
+\[
+ X_\omega=\left\{f:\R_+\to\C:
+ \|f\|_{X_\omega}:=\int_0^\infty e^{-\omega t}|f(t)|
+ \,\mathrm d\lambda_1(t)<\infty\right\},
+\]
+gdzie utożsamiamy funkcje równe prawie wszędzie.
+Mnożenie przez $e^{-\omega t}$ jest izometrią $X_\omega$
+na $L^1(\R_+)$ (odwrotność to mnożenie przez $e^{\omega t}$), więc $X_\omega$ jest przestrzenią Banacha.
+Dla $f\in X_\omega$ i $\operatorname{Re}z\ge\omega$ oznaczamy przez $\mathcal L$ jednostronną transformatę Laplace’a, zgodnie z \atlasref{DT-24::def:dt-laplace-one}{definicją w DT-24}:
+\[
+ \mathcal L f(z)=\int_0^\infty e^{-zt}f(t)
+ \,\mathrm d\lambda_1(t).
+\]
+Całka jest bezwzględnie zbieżna i $|\mathcal L f(z)|\le\|f\|_{X_\omega}$. Ogólne własności transformaty Laplace'a, jej holomorficzność
+na otwartej półpłaszczyźnie zbieżności i odwracanie są
+omówione w \atlasref{DT-24::thm:dt-laplace-holomorphic}{DT-24}
+oraz \atlasref{DT-25::thm:dt-bromwich-l1}{DT-25}.
+Nie zakładamy tutaj całkowalności transformaty na prostej
+pionowej, więc nie korzystamy z całkowej formuły Bromwicha. Tutaj potrzebna
+jest konkretna klasa funkcji oraz zgodność rachunku
+transformat z ułamkowymi całkami.
+
+Dla $f,g\in X_\omega$ przyjmujemy splot przyczynowy
+$(f*g)(t)=\int_0^t f(t-r)g(r)\,\mathrm d\lambda_1(r)$,
+określony prawie wszędzie. Dla $\alpha>0$ niech
+$k_\alpha(t)=t^{\alpha-1}/\Gamma(\alpha)$ dla $t>0$.
+Wtedy $I^\alpha f=k_\alpha*f$ jest całką Riemanna--Liouville'a
+na półosi; dla $f\in X_\omega$ mamy
+$\|f\|_{L^1(0,T)}\le e^{\omega T}\|f\|_{X_\omega}$,
+więc jej ograniczenie do każdego $(0,T)$ jest całką
+z rozdziału \ref{rtpc:ch:fractional-integrals}. Piszemy
+$I^0=\mathrm{id}$.
+Własność półgrupowa wynika z twierdzenia
+\ref{rtpc:thm:fractional-semigroup} na każdym $(0,T)$:
+funkcje z $X_\omega$ należą do $L^1(0,T)$, a
+równości prawie wszędzie łączymy na przedziałach
+z całkowitymi $T$. W szczególności $k_\alpha*k_\beta
+=k_{\alpha+\beta}$ dla $\alpha,\beta>0$ przez wzór beta
+na całkę potęgi.
+
+\begin{twierdzenie}[Całka ułamkowa na półosi]
+\label{rtpc:thm:laplace-fractional-integral}
+Niech $\alpha>0$, $\omega>0$. Operator
+$I^\alpha:X_\omega\to X_\omega$ jest ograniczony,
+a jego norma wynosi dokładnie $\omega^{-\alpha}$.
+Dla $f\in X_\omega$ i $\operatorname{Re}z\ge\omega$
+zachodzi
+\[
+ \mathcal L(I^\alpha f)(z)=z^{-\alpha}\mathcal L f(z),
+ \qquad z^{-\alpha}=\exp(-\alpha\operatorname{Log}z),
+\]
+gdzie $\operatorname{Log}$ jest gałęzią o argumencie
+w $(-\pi/2,\pi/2)$.
+\end{twierdzenie}
+\begin{proof}
+Własność splotowa na półosi została udowodniona
+w \atlasref{DT-24::cor:dt-laplace-causal-convolution}{DT-24}.
+Dla dokładnej normy przypomnijmy potrzebne oszacowanie.
+Dla dowolnych $f,g\in X_\omega$ za pomocą Tonellego
+i podstawienia $s=t-r$ uzyskujemy
+\[
+ \begin{aligned}
+ &\int_0^\infty\int_0^t
+ e^{-\omega t}|f(t-r)g(r)|\,
+ \mathrm d\lambda_1(r)\,\mathrm d\lambda_1(t)\\
+ &=\int_0^\infty\int_0^\infty
+ e^{-\omega(s+r)}|f(s)||g(r)|\,
+ \mathrm d\lambda_1(s)\,\mathrm d\lambda_1(r)
+ =\|f\|_{X_\omega}\|g\|_{X_\omega}.
+ \end{aligned}
+\]
+W szczególności splot istnieje prawie wszędzie i
+$\|f*g\|_{X_\omega}\le\|f\|_{X_\omega}\|g\|_{X_\omega}$.
+Ten sam rachunek z $e^{-zt}$ zamiast $e^{-\omega t}$,
+już przez Fubiniego, daje
+$\mathcal L(f*g)=\mathcal L f\,\mathcal L g$.
+Podstawiając $u=\omega t$ w definicji gamma, otrzymujemy
+$\|k_\alpha\|_{X_\omega}=\omega^{-\alpha}$.
+Dla dowolnego niezerowego nieujemnego $f\in X_\omega$ (np. $f=1$)
+cały splot jest nieujemny i powyższe oszacowanie
+jest równością. To dowodzi dokładnej normy.
+Ze wzoru
+\atlasref{DT-24::ex:dt-laplace-power}{transformata potęgi}
+dla wykładnika $\alpha-1>-1$ mamy
+$\mathcal L k_\alpha(z)=z^{-\alpha}$.
+Własność splotowa dowodzi drugiej tezy.
+\end{proof}
+
+\begin{lemat}[Jednoznaczność w przestrzeni ważonej]
+\label{rtpc:lem:laplace-uniqueness}
+Jeżeli $f,g\in X_\omega$, a ich transformaty
+są równe na prostej $\operatorname{Re}z=\omega$,
+to $f=g$ prawie wszędzie.
+\end{lemat}
+\begin{proof}
+Stosujemy \atlasref{DT-24::cor:dt-laplace-injective}{jednoznaczność
+transformaty Laplace'a}, ponieważ $\omega$ należy do
+zbioru wykładników bezwzględnej zbieżności obu transformat.
+Istotnie zerowe przedłużenie
+$h(t)=e^{-\omega t}(f(t)-g(t))$ należy do $L^1(\R)$,
+a z \atlasref{DT-24::thm:dt-laplace-fourier}{związku z transformatą Fouriera}
+jego unitarna transformata wynosi
+$(2\pi)^{-1/2}(\mathcal L f(\omega+i\xi)-\mathcal L g(\omega+i\xi))=0$.
+Iniektywność transformaty Fouriera (\atlasref{DT-09::thm:dt-fourier-l1-inversion}{jednoznaczność na $L^1$}) daje tezę.
+\end{proof}
+
+\section{Transformacja pochodnych ułamkowych}
+Niech $m\in\mathbb N$, $m\ge1$. Przy ustalonym $\omega>0$ mówimy, że $u$ ma
+ważoną regularność rzędu $m$, jeżeli $u\in W^{m,1}(0,T)$
+dla każdego $T>0$ i $u^{(j)}\in X_\omega$ dla
+$0\le j\le m$. Definiuje to klasę funkcji o spójnych
+śladach w zerze, niezależnych od wyboru $T$.
+
+\begin{lemat}
+\label{rtpc:lem:weighted-ibp}
+Jeżeli $u$ ma ważoną regularność rzędu $m$, to
+dla $\operatorname{Re}z\ge\omega$
+\[
+ \mathcal L(u^{(m)})(z)
+ =z^m\mathcal L u(z)-
+ \sum_{j=0}^{m-1}z^{m-1-j}u^{(j)}(0).
+\]
+\end{lemat}
+\begin{proof}
+Sprawdzamy założenia
+\atlasref{DT-24::cor:dt-laplace-higher-derivatives}{wzoru
+na transformatę wyższych pochodnych}.
+Z ważonej regularności wszystkie pochodne do rzędu
+$m$ mają wspólny wykładnik bezwzględnej zbieżności
+$\omega$, a niższe mają przedstawicieli bezwzględnie ciągłych
+na każdym $[0,R]$ (są zgodni na
+nakładających się przedziałach).
+Dla $j<m$ funkcja $w_j=e^{-zt}u^{(j)}$ oraz jej
+pochodna $e^{-zt}(u^{(j+1)}-zu^{(j)})$ należą do $L^1$.
+Z \atlasref{DT-24::lem:dt-laplace-ac-decay}{lematu
+o zaniku funkcji bezwzględnie ciągłej} mamy
+$w_j(t)\to0$ przy $t\to\infty$.
+Całkowanie przez części daje zatem
+$\mathcal L(u^{(j+1)})=z\mathcal L(u^{(j)})-u^{(j)}(0)$,
+a iterowana rekurencja jest żądanym wzorem.
+\end{proof}
+
+\begin{twierdzenie}[Symbole Laplace'a dla Caputo i RL]
+\label{rtpc:thm:laplace-derivatives}
+Niech $\alpha>0$, $m=\lceil\alpha\rceil$ i
+$\sigma=m-\alpha\in[0,1)$, $\omega>0$.
+\begin{enumerate}
+\item Jeżeli $u$ ma ważoną regularność rzędu $m$, to
+$D_{\mathrm C,0+}^\alpha u\in X_\omega$ i
+\[
+ \mathcal L(D_{\mathrm C,0+}^\alpha u)(z)
+ =z^\alpha\mathcal L u(z)
+ -\sum_{j=0}^{m-1}z^{\alpha-1-j}u^{(j)}(0).
+\]
+\item Jeżeli $u\in X_\omega$, a $v=I^\sigma u$ ma
+ważoną regularność rzędu $m$, to
+$D_{0+}^\alpha u\in X_\omega$ i
+\[
+ \mathcal L(D_{0+}^\alpha u)(z)
+ =z^\alpha\mathcal L u(z)
+ -\sum_{j=0}^{m-1}z^{m-1-j}v^{(j)}(0).
+\]
+\end{enumerate}
+W obu wzorach $\operatorname{Re}z\ge\omega$ i potęgi
+są obliczane z gałęzi z twierdzenia
+\ref{rtpc:thm:laplace-fractional-integral}.
+\end{twierdzenie}
+\begin{proof}
+W pierwszym przypadku
+$D_{\mathrm C,0+}^\alpha u=I^\sigma u^{(m)}$.
+Ograniczoność $I^\sigma$ na $X_\omega$ (dla $\sigma=0$
+jest to identyczność), poprzedni lemat oraz
+twierdzenie \ref{rtpc:thm:laplace-fractional-integral}
+dają
+\[
+ \begin{aligned}
+ \mathcal L(I^\sigma u^{(m)})(z)
+ &=z^{-\sigma}\left(z^m\mathcal L u(z)
+    -\sum_{j=0}^{m-1}z^{m-1-j}u^{(j)}(0)\right).
+ \end{aligned}
+\]
+Ponieważ $m-\sigma=\alpha$, to jest pierwsza formuła.
+W drugim przypadku z definicji RL mamy
+$D_{0+}^\alpha u=v^{(m)}$; stosujemy lemat do $v$
+i podstawiamy $\mathcal L v=z^{-\sigma}\mathcal L u$.
+Czynnik $z^{-\sigma}$ mnoży tu tylko
+$\mathcal L u$ w składniku $z^m\mathcal L v$;
+nie mnoży śladów $v^{(j)}(0)$. Stąd inne potęgi
+$z$ przy śladach.
+\end{proof}
+
+\begin{przyklad}[Porównanie śladów]
+\label{rtpc:ex:laplace-traces}
+Dla $\alpha=1/2$ i $u(t)=1$ mamy
+$\mathcal L u=1/z$. Symbol Caputo daje
+$z^{1/2}/z-z^{-1/2}u(0)=0$.
+W przypadku RL $v(t)=2\sqrt t/\sqrt\pi$, więc
+$v(0)=0$ i transformata wynosi $z^{-1/2}$.
+Ze wzoru na transformatę potęgi otrzymujemy
+$D_{0+}^{1/2}1=t^{-1/2}/\sqrt\pi$.
+Wszystkie funkcje i odpowiednie pochodne należą
+do wymaganych przestrzeni ważonych dla $\omega>0$. Jednoznaczność transformaty uzasadnia odczytanie otrzymanej pochodnej RL.
+Dla $u(t)=k_{1/2}(t)$ natomiast $I^{1/2}u=1$,
+zatem transformata pochodnej RL to
+$z^{1/2}z^{-1/2}-1=0$. Ułamkowy ślad wynosi $1$,
+a pochodna Caputo nie jest określona w dziedzinie
+ważonej regularności rzędu jeden, gdyż $u$ jest
+nieograniczona przy zerze.
+\end{przyklad}
+
+\section{Rezolwenta i funkcje Mittag--Lefflera na półosi}
+Niech $\alpha,\beta>0$ i $\lambda\in\C$.
+Zdefiniujmy
+$h_{\alpha,\beta,\lambda}(t)=t^{\beta-1}
+E_{\alpha,\beta}(\lambda t^\alpha)$ dla $t>0$,
+gdzie funkcje Mittag--Lefflera zostały wprowadzone
+w definicji \ref{rtpc:def:mittag-leffler}.
+
+\begin{twierdzenie}
+\label{rtpc:thm:laplace-mittag}
+Jeżeli $\omega>|\lambda|^{1/\alpha}$, to
+$h_{\alpha,\beta,\lambda}\in X_\omega$ oraz
+\[
+ \mathcal L h_{\alpha,\beta,\lambda}(z)
+ =\frac{z^{\alpha-\beta}}{z^\alpha-\lambda},
+ \qquad \operatorname{Re}z\ge\omega.
+\]
+\end{twierdzenie}
+\begin{proof}
+Według definicji funkcji Mittag--Lefflera
+$h_{\alpha,\beta,\lambda}=
+\sum_{k\ge0}\lambda^k k_{\alpha k+\beta}$.
+Z poprzedniego obliczenia normy jądra mamy
+\[
+ \sum_{k=0}^\infty|\lambda|^k
+ \|k_{\alpha k+\beta}\|_{X_\omega}
+ =\omega^{-\beta}\sum_{k=0}^\infty
+ (|\lambda|\omega^{-\alpha})^k<\infty.
+\]
+Suma modułów jest całkowalna z wagą, więc szereg
+zbiega w $X_\omega$ do podanej funkcji (jest zbieżny
+punktowo na $t>0$). Transformata w ustalonym $z$
+jest ograniczonym funkcjonałem na $X_\omega$
+o normie co najwyżej $1$. Możemy transformować
+wyraz po wyrazie. Zatem
+\[
+ \mathcal L h(z)
+ =z^{-\beta}\sum_{k=0}^\infty(\lambda z^{-\alpha})^k.
+\]
+Ponieważ $|z|\ge\omega$ i $\alpha$ jest rzeczywiste,
+$|\lambda z^{-\alpha}|\le|\lambda|\omega^{-\alpha}<1$.
+Suma geometryczna daje wskazany iloraz.
+\end{proof}
+
+\begin{wniosek}[Liniowe równanie całkowe na półosi]
+\label{rtpc:cor:laplace-resolvent}
+Niech $\alpha>0$, $m=\lceil\alpha\rceil$, $\lambda,c_0,\ldots,c_{m-1}\in\C$,
+$\omega>|\lambda|^{1/\alpha}$, $g\in X_\omega$ i
+$P(t)=\sum_{j=0}^{m-1}c_jt^j/j!$.
+Równanie $u=P+I^\alpha(\lambda u+g)$ ma dokładnie
+jedno rozwiązanie w $X_\omega$, które spełnia
+\[
+ \begin{aligned}
+ \mathcal L u(z)&=
+ \frac{\mathcal L g(z)+
+       \sum_{j=0}^{m-1}c_jz^{\alpha-1-j}}
+ {z^\alpha-\lambda},\\
+ u&=\sum_{j=0}^{m-1}c_jh_{\alpha,j+1,\lambda}
+     +h_{\alpha,\alpha,\lambda}*g.
+ \end{aligned}
+\]
+Równanie całkowe i drugi wzór zachodzą prawie wszędzie.
+\end{wniosek}
+\begin{proof}
+Wielomian $P$ należy do $X_\omega$, a
+$\|\lambda I^\alpha\|=|\lambda|\omega^{-\alpha}<1$,
+zatem operator $\mathrm{id}-\lambda I^\alpha$
+jest odwracalny przez szereg Neumanna
+(\atlasref{AM2-07::ma2:cor:neumann-power}{kryterium Neumanna})
+w przestrzeni Banacha $X_\omega$.
+Transformacja równania daje
+$(1-\lambda z^{-\alpha})\mathcal L u
+=\mathcal L P+z^{-\alpha}\mathcal L g$.
+Wstawiając $\mathcal L P=\sum_j c_j z^{-j-1}$,
+otrzymujemy pierwszą formułę.
+Twierdzenie \ref{rtpc:thm:laplace-mittag} i formuła
+splotowa pokazują, że funkcja z drugiej formuły
+należy do $X_\omega$ i ma właśnie tę transformatę.
+Jednoznaczność z lematu \ref{rtpc:lem:laplace-uniqueness}
+identyfikuje obie funkcje.
+\end{proof}
+Po ograniczeniu do $(0,T)$ otrzymujemy dokładnie
+rezolwentę z twierdzenia \ref{rtpc:thm:fractional-resolvent}.
+Warunek na $\omega$ jest wygodnym warunkiem
+wystarczającym, a nie twierdzeniem o dokładnej
+półpłaszczyźnie zbieżności wszystkich funkcji Mittag--Lefflera.
+Reguły transformat nie zastępują też sprawdzenia
+dziedziny pochodnej różniczkowej: na każdym skończonym
+przedziale tę regularność zapewniają w odpowiednich
+warunkach twierdzenie \ref{rtpc:thm:forced-caputo-higher}.
+
+\begin{twierdzenie}[Ważone rozwiązania różniczkowe]
+\label{rtpc:thm:laplace-weighted-solutions}
+Przyjmijmy $\alpha>0$, $m=\lceil\alpha\rceil$,
+$\sigma=m-\alpha$, $\lambda,c_0,\ldots,c_{m-1}\in\C$,
+$\omega>|\lambda|^{1/\alpha}$ i $g\in X_\omega$.
+\begin{enumerate}
+\item Jeżeli $g$ ma ważoną regularność rzędu $m$
+(lub $\alpha=m$), rozwiązanie z wniosku
+\ref{rtpc:cor:laplace-resolvent} ma ważoną regularność
+rzędu $m$, spełnia $D_{\mathrm C,0+}^\alpha u=\lambda u+g$
+i ślady $u^{(j)}(0)=c_j$ dla $0\le j<m$. Jest jedyne w tej klasie.
+\item Równanie $D_{0+}^\alpha u=\lambda u+g$ z warunkami
+$(I^\sigma u)^{(j)}(0)=c_j$ dla $0\le j<m$ ma dokładnie jedno rozwiązanie
+wśród $u\in X_\omega$, dla których $I^\sigma u$ ma ważoną
+regularność rzędu $m$. Zachodzi
+\[
+ \begin{aligned}
+ u&=\sum_{j=0}^{m-1} c_j h_{\alpha,j+1-\sigma,\lambda}
+       +h_{\alpha,\alpha,\lambda}*g,\\
+ \mathcal L u(z)&=
+ \frac{\mathcal L g(z)+\sum_{j=0}^{m-1}c_jz^{m-1-j}}
+ {z^\alpha-\lambda}.
+ \end{aligned}
+\]
+\end{enumerate}
+Równania różniczkowe zachodzą prawie wszędzie, a wzór transformaty dla $\operatorname{Re}z\ge\omega$. Wzory dotyczą tych samych przedstawicieli i klas co w twierdzeniu \ref{rtpc:thm:laplace-derivatives}.
+\end{twierdzenie}
+\begin{proof}
+Dla pierwszej tezy, jeśli $\alpha=m$, równanie
+całkowe od razu daje $u=P+I^m(\lambda u+g)$.
+Wszystkie pochodne rzędu $j\le m$ członu całkowego
+mają postać $I^{m-j}(\lambda u+g)$ i należą do
+$X_\omega$ na mocy twierdzenia
+\ref{rtpc:thm:laplace-fractional-integral}.
+Niższe ślady tego członu są zerowe.
+
+Niech teraz $m-1<\alpha<m$.
+Część jednorodną $u_h$ rozpisujemy w szereg
+\[
+ u_h=P+\sum_{j=0}^{m-1}c_j
+ \sum_{k=1}^\infty\lambda^k k_{\alpha k+j+1}.
+\]
+Ponieważ $\alpha k+j+1-m>0$, własność
+półgrupowa pozwala wyłączyć $I^m$.
+Szereg pozostałych jąder $\lambda^k k_{\alpha k+j+1-m}$
+jest bezwzględnie zbieżny w $X_\omega$: jego suma
+norm wynosi
+$\omega^{m-j-1}\sum_{k\ge1}(|\lambda|\omega^{-\alpha})^k$.
+Otrzymujemy zatem $u_h=P+I^m w_h$ z $w_h\in X_\omega$.
+Dla wymuszenia rozpisujemy
+$g=P_g+I^m g^{(m)}$ na podstawie Newtona--Leibniza,
+gdzie $P_g(t)=\sum_{j=0}^{m-1}g^{(j)}(0)t^j/j!$.
+Oznaczmy $K=h_{\alpha,\alpha,\lambda}$.
+Łączność splotu na $X_\omega$, uzasadniona przez
+Fubiniego i całkowalność modułu trójkrotnego splotu
+z wagą (równej $\|K\|_{X_\omega}\|k_m\|_{X_\omega}\|g^{(m)}\|_{X_\omega}$ po zastąpieniu czynników modułami), daje
+\[
+ K*g=\sum_{j=0}^{m-1}g^{(j)}(0)I^{j+1}K+
+ I^m(K*g^{(m)}).
+\]
+Po rozwinięciu $K$ szereg $I^{j+1}K$ ma składniki
+$\lambda^k k_{(k+1)\alpha+j+1}$ dla $k\ge0$.
+Ich rzędy są większe od $m$, więc znów wyłączamy
+$I^m$; suma norm pozostałych jąder w $X_\omega$
+jest szeregiem geometrycznym z ilorazem
+$|\lambda|\omega^{-\alpha}$. Ponieważ
+$K*g^{(m)}\in X_\omega$, część wymuszona ma postać
+$I^m w_g$ dla $w_g\in X_\omega$.
+Ostatecznie $u=P+I^m(w_h+w_g)$, co daje wszystkie
+wymagane ślady i ważoną regularność, tak samo
+jak w przypadku całkowitym. Na każdym $(0,T)$
+wzór odwracania Caputo i iniektywność $I^\alpha$
+dają równanie różniczkowe. Odwrotnie każde rozwiązanie
+w tej klasie spełnia równanie całkowe przez wzór
+odwracania; jednoznaczność już wykazano.
+
+Dla RL wprowadzamy
+$P_\sigma=\sum_{j=0}^{m-1}c_j k_{j+1-\sigma}$.
+Każdy rząd $j+1-\sigma>0$, więc $P_\sigma\in X_\omega$.
+Operator $\mathrm{id}-\lambda I^\alpha$ jest odwracalny;
+równanie $u=P_\sigma+I^\alpha(\lambda u+g)$
+ma więc jedno rozwiązanie w $X_\omega$.
+Po zastosowaniu $I^\sigma$ otrzymujemy
+\[
+ I^\sigma u=P+I^m(\lambda u+g),
+\]
+także dla $\sigma=0$. Stąd wynika ważona regularność
+rzędu $m$, ślady i pochodna RL. Każde rozwiązanie
+różniczkowe spełnia to równanie całkowe na mocy
+twierdzenia \ref{rtpc:thm:rl-right-inverse}, co dowodzi
+jednoznaczności. Przekształcenie równania całkowego
+za pomocą transformaty Laplace'a daje drugi wzór, a jego odwrócenie
+przez twierdzenie \ref{rtpc:thm:laplace-mittag}
+i jednoznaczność daje pierwszy.
+\end{proof}
+
+\begin{przyklad}[Wymuszenie wykładnicze]
+\label{rtpc:ex:laplace-exp-forcing}
+Niech $\alpha=1/2$, $\lambda=0$, $c_0=0$ i
+$g(t)=e^{-t}$. Dla każdego $\omega>0$ otrzymujemy
+$\mathcal L u(z)=z^{-1/2}/(z+1)$.
+Możemy odwrócić transformatę przez splot:
+\[
+ \begin{aligned}
+ u(t)&=\frac1{\sqrt\pi}\int_0^t
+       (t-r)^{-1/2} e^{-r}\,\mathrm d\lambda_1(r)\\
+ &=\frac{2e^{-t}}{\sqrt\pi}\int_0^{\sqrt t} e^{v^2}
+       \,\mathrm d\lambda_1(v)
+ =e^{-t}\operatorname{erfi}(\sqrt t),
+ \end{aligned}
+\]
+gdzie $\operatorname{erfi}(x)=2\pi^{-1/2}\int_0^x e^{v^2}
+\,\mathrm d\lambda_1(v)$ dla $x\in\R$.
+W drugim kroku podstawiliśmy $v=\sqrt{t-r}$. Ponieważ $e^{v^2-t}\le1$ w zakresie całkowania, $|u(t)|\le2\sqrt t/\sqrt\pi$.
+Dla $t>0$ bezpośrednio
+$u'(t)=-u(t)+1/\sqrt{\pi t}$. Ciągłość w zerze
+i całkowalność tej pochodnej na każdym $(0,T)$
+pozwalają przejść do granicy $\varepsilon\downarrow0$
+we wzorze Newtona--Leibniza na $[\varepsilon,t]$ i pokazują, że $u\in W^{1,1}(0,T)$, $u(0)=0$. Z równania $u'= -u+k_{1/2}$ wynika też $u'\in X_\omega$, więc zachodzi ważona regularność rzędu jeden.
+Wzór Caputo i własność półgrupowa dają
+\[
+ D_{\mathrm C,0+}^{1/2}u
+ =-I^{1/2}u+I^{1/2}k_{1/2}
+ =-I^1g+1=e^{-t}.
+\]
+\end{przyklad}
+
+\section{Równanie Abela pierwszego rodzaju}
+Rozważmy operator $I^\alpha$ na $(0,T)$, $T>0$, $0<\alpha<1$.
+Równanie Abela pierwszego rodzaju
+\[
+ \frac1{\Gamma(\alpha)}
+ \int_0^t(t-r)^{\alpha-1}u(r)\,\mathrm d\lambda_1(r)=f(t)
+\]
+jest zadaniem odwrócenia całki ułamkowej. W przeciwieństwie
+do równania drugiego rodzaju nie zawiera składnika
+$u(t)$ poza całką.
+
+\begin{twierdzenie}[Warunek rozwiązywalności równania Abela]
+\label{rtpc:thm:abel-solvability}
+Dla $f\in L^1(0,T)$ istnieje rozwiązanie $u\in L^1(0,T)$
+równania $I^\alpha u=f$ wtedy i tylko wtedy, gdy
+$v=I^{1-\alpha}f\in W^{1,1}(0,T)$ oraz $v(0)=0$.
+Wtedy rozwiązanie jest jedyne i $u=v'$.
+\end{twierdzenie}
+\begin{proof}
+Jeżeli $f=I^\alpha u$, to z własności półgrupowej
+$v=I^{1-\alpha}I^\alpha u=I^1u$.
+Funkcja $I^1u$ jest bezwzględnie ciągła na $[0,T]$,
+ma wartość zero w zerze i pochodną $u$ prawie wszędzie.
+Odwrotnie, jeśli $v\in W^{1,1}$ i $v(0)=0$,
+to z Newtona--Leibniza $v=I^1v'$.
+Dla $u=v'$ otrzymujemy
+$I^{1-\alpha}I^\alpha u=I^1u=v=I^{1-\alpha}f$.
+Iniektywność całki rzędu $1-\alpha$
+(lemat \ref{rtpc:lem:fractional-injective})
+daje $I^\alpha u=f$. Iniektywność $I^\alpha$
+zapewnia jednoznaczność.
+\end{proof}
+
+\begin{przyklad}[Dane potęgowe oraz przeszkoda brzegowa]
+\label{rtpc:ex:abel-powers}
+Niech $f(t)=t^{\beta-1}$, $\beta>0$.
+Z wzoru na całkę potęgi
+\[
+ I^{1-\alpha}f(t)
+ =\frac{\Gamma(\beta)}{\Gamma(\beta+1-\alpha)}
+ t^{\beta-\alpha}.
+\]
+Jeśli $\beta>\alpha$, pochodna tego wyrażenia
+ma wykładnik $\beta-\alpha-1>-1$, a ślad wynosi
+zero. Rozwiązanie z poprzedniego twierdzenia jest
+\[
+ u(t)=\frac{\Gamma(\beta)}{\Gamma(\beta-\alpha)}
+ t^{\beta-\alpha-1}.
+\]
+Dla $\beta=\alpha$ funkcja $v$ jest stałą
+$\Gamma(\alpha)\ne0$, więc nie ma rozwiązania w $L^1$.
+Dla $0<\beta<\alpha$ funkcja $v$ jest nieograniczona
+przy zerze, więc nie należy do $W^{1,1}$.
+W obu ostatnich przypadkach nie wolno po prostu
+zróżniczkować wyrażenia i nazwać wyniku rozwiązaniem.
+\end{przyklad}
+
+\begin{stwierdzenie}[Niestabilność odwrócenia]
+\label{rtpc:prop:abel-instability}
+Na obrazie $I^\alpha(L^1(0,T))$ odwrotność
+$(I^\alpha)^{-1}$ nie jest ograniczona względem
+normy $L^1$ danych.
+\end{stwierdzenie}
+\begin{proof}
+Dla $0<\varepsilon<T$ przyjmijmy
+$u_\varepsilon(t)=\varepsilon^{-1}\chi_{(T-\varepsilon,T)}(t)$, gdzie $\chi$ jest funkcją charakterystyczną.
+Mamy $\|u_\varepsilon\|_1=1$.
+Jeżeli $0<t\le T-\varepsilon$, to
+$I^\alpha u_\varepsilon(t)=0$, natomiast
+dla $T-\varepsilon<t<T$:
+\[
+ I^\alpha u_\varepsilon(t)=
+ \frac{(t-T+\varepsilon)^\alpha}
+ {\varepsilon\Gamma(\alpha+1)}.
+\]
+Po całkowaniu po $(T-\varepsilon,T)$ otrzymujemy
+$\|I^\alpha u_\varepsilon\|_1=
+\varepsilon^\alpha/\Gamma(\alpha+2)\to0$.
+Ograniczoność odwrotności prowadziłaby
+do sprzeczności z $\|u_\varepsilon\|_1=1$.
+\end{proof}
+
+\section{Słabo osobliwe równania Volterry drugiego rodzaju}
+\label{rtpc:sec:weakly-singular-volterra}
+Niech $T>0$, $\alpha>0$ oraz
+$\mathcal A=\{(t,r):0<r<t<T\}$.
+Rozważamy jądro mierzalne względem $\lambda_2$ $a:\mathcal A\to\C$
+spełniające dla prawie wszystkich $(t,r)$
+$|a(t,r)|\le M$ z $M\ge0$.
+Operator Volterry definiujemy przez
+\[
+ (Vf)(t)=\int_0^t k_\alpha(t-r)a(t,r)f(r)
+ \,\mathrm d\lambda_1(r).
+\]
+W odróżnieniu od splotu jądro zależy osobno od $t$ i $r$.
+Przy $0<\alpha<1$ czynnik $k_\alpha(t-r)$ ma
+całkowalną osobliwość na przekątnej.
+
+\begin{twierdzenie}[Rezolwenta operatora Volterry]
+\label{rtpc:thm:weakly-singular-volterra}
+Dla $1\le p\le\infty$ (przestrzenie zespolone z miarą $\lambda_1$) operator $V:L^p(0,T)\to L^p(0,T)$
+jest ograniczony, a dla $j\ge1$
+\[
+ |V^jf|(t)\le M^j I^{j\alpha}|f|(t)\quad\text{p.w.},
+ \qquad
+ \|V^j\|_{L^p\to L^p}\le
+ \frac{M^jT^{j\alpha}}{\Gamma(j\alpha+1)}.
+\]
+Przyjmując $V^0=\mathrm{id}$, dla $f\in L^p(0,T)$ równanie $u=f+Vu$ ma dokładnie
+jedno rozwiązanie w $L^p(0,T)$, przy czym
+\[
+ u=\sum_{j=0}^\infty V^j f,\qquad
+ \|u\|_p\le E_\alpha(MT^\alpha)\|f\|_p.
+\]
+\end{twierdzenie}
+\begin{proof}
+Z twierdzenia Fubiniego, dla prawie każdego $t$ nierówność
+$|a(t,r)|\le M$ zachodzi dla prawie wszystkich $r\in(0,t)$.
+Nierówność $|Vf|\le M I^\alpha|f|$ zapewnia istnienie
+całki modułu prawie wszędzie, ponieważ
+$I^\alpha|f|\in L^p$ z twierdzenia
+\ref{rtpc:thm:fractional-lp}. Stąd wynika także
+mierzalność i ograniczoność $V$. W szczególności
+zmiana $f$ na zbiorze miary zero nie wpływa na
+klasę wyniku. Indukcyjnie, stosując powyższe
+oszacowanie do $V^jf$, dodatniość $I^\alpha$
+i własność półgrupową, otrzymujemy
+\[
+ |V^{j+1}f|\le M I^\alpha|V^jf|
+ \le M^{j+1}I^\alpha I^{j\alpha}|f|
+ =M^{j+1}I^{(j+1)\alpha}|f|.
+\]
+Oszacowanie normy całki rzędu $j\alpha$ daje tezę
+o normie potęgi. Szereg oszacowań ma sumę
+$E_\alpha(MT^\alpha)$ po doliczeniu składnika $j=0$.
+Ponieważ $\|V^j\|\to0$, dla dostatecznie dużego $j$ mamy $\|V^j\|<1$.
+Z kryterium szeregu Neumanna dla potęgi operatora
+(\atlasref{AM2-07::ma2:cor:neumann-power}{kryterium dla potęgi})
+wynika odwracalność $\mathrm{id}-V$ i wskazana
+postać odwrotności. Norma tej odwrotności nie
+przekracza sumy norm potęg, co daje ostatnie oszacowanie.
+\end{proof}
+
+\begin{wniosek}[Ciągłe dane i jądro]
+\label{rtpc:cor:weakly-singular-continuous}
+Jeśli $a$ jest ciągła na trójkącie
+$\{(t,r):0\le r\le t\le T\}$, a $f\in C([0,T])$,
+to rozwiązanie poprzedniego równania ma ciągłego
+przedstawiciela, spełniającego równanie w każdym
+punkcie $[0,T]$.
+\end{wniosek}
+\begin{proof}
+Dla $h\in C([0,T])$ i $t>0$ podstawienie $r=tv$ daje
+\[
+ (Vh)(t)=\frac{t^\alpha}{\Gamma(\alpha)}
+ \int_0^1(1-v)^{\alpha-1}a(t,tv)h(tv)\,
+ \mathrm d\lambda_1(v).
+\]
+Ciągłość $a$ rozszerza oszacowanie $|a|\le M$ z prawie
+wszystkich punktów na cały domknięty trójkąt:
+każde jego względne otoczenie zawiera podzbiór
+wnętrza dodatniej miary. Z ciągłości na zwartym
+trójkącie i przedziale mamy
+wspólną całkowalną majorantę
+$M\|h\|_\infty(1-v)^{\alpha-1}$.
+Zbieżność zmajoryzowana zapewnia ciągłość dla $t>0$,
+a oszacowanie $|(Vh)(t)|\le
+M\|h\|_\infty t^\alpha/\Gamma(\alpha+1)$
+zapewnia ciągłość z wartością $0$ przy $t=0$.
+Zatem $V$ działa na $C([0,T])$, a oszacowania potęg
+z poprzedniego twierdzenia obowiązują również dla
+normy supremum (ciągłe funkcje mają normę supremum
+równą kresowi górnemu istotnemu).
+Szereg rezolwenty zbiega jednostajnie w $C([0,T])$,
+a jego suma spełnia równanie punktowo.
+\end{proof}
+
+\begin{przyklad}[Zmienna zależność od czasu]
+\label{rtpc:ex:volterra-time-dependent}
+Niech $0<T<\infty$, $\alpha=1/2$ i
+$a(t,r)=t$, $f(t)=1$. Wówczas $Vu=t I^{1/2}u$,
+czyli jądro nie jest splotowe, ale $|a(t,r)|\le T$.
+Wzór na całkę potęgi daje
+\[
+ V1=\frac{2}{\sqrt\pi}t^{3/2},\qquad
+ V^21=\frac34 t^3.
+\]
+Istotnie $I^{1/2}t^{3/2}=\Gamma(5/2)t^2/\Gamma(3)$,
+a $2\Gamma(5/2)/(\sqrt\pi\,\Gamma(3))=3/4$.
+Przybliżenie $u_2=1+2t^{3/2}/\sqrt\pi+3t^3/4$
+jest sumą trzech pierwszych wyrazów rezolwenty.
+Z oszacowania potęg dla $M=T$ dostajemy całkowicie
+jawne ograniczenie błędu
+\[
+ \|u-u_2\|_\infty
+ \le E_{1/2}(T^{3/2})-
+  \sum_{j=0}^2\frac{T^{3j/2}}{\Gamma(j/2+1)}.
+\]
+Prawa strona jest sumą nieujemnych wyrazów ogona szeregu
+i dąży do zera przy $T\downarrow0$. Na ustalonym
+przedziale analogiczna reszta dąży do zera wraz
+ze wzrostem liczby iteracji.
+\end{przyklad}
+
+\begin{uwaga}
+W przypadku $a(t,r)=\lambda$ operator $V$ jest
+splotowy, a z szeregu Neumanna otrzymujemy
+$(\mathrm{id}-V)^{-1}f=f+\lambda K*f$, gdzie
+$K=h_{\alpha,\alpha,\lambda}$ (jądro ograniczamy do
+$(0,T)$). To właśnie jądro występuje w poprzednich sekcjach
+przy wymuszeniu $I^\alpha g$. Dla ogólnego
+$a(t,r)$ transformata Laplace'a nie zamienia
+operatora w zwykłe mnożenie przez funkcję $z$.
+Jednak oszacowania iteracji zachowują ważną cechę
+przyczynowej całki: mianownik $\Gamma(j\alpha+1)$
+pozwala udowodnić odwracalność na każdym skończonym
+przedziale bez założenia $\|V\|<1$.
+\end{uwaga}

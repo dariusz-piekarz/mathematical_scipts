@@ -1,0 +1,12 @@
+# AT-22 — odbiór PDF i naprawa testu dwóch listingów (2026-12-07)
+
+Źródło: chapters/pl/algebraic_topology/22-kohomologia-z-nosnikami-zwartymi-i-homologia-borel-moore-a.tex, blob 3c55da6df36a944563cca8e8e77038bf7100930b. Raport poprzedni: audits/algebraic_topology/2026-12-07-AT-22-technical-repair-01.md. CI 47714439394 (commit 7a7c4ecd3d714315eff83aaa3376680a22026099): trzykrotna kompilacja PASS, stabilne odsyłacze, brak overfull hbox, 382 strony. sync_code_listings --check: 95 preambuł, 0 nieaktualnych; 16/16 regresji PASS; rzeczywisty widget AT-21, 31 klatek PASS. Globalna bramka terminologii 47714439464 PASS, polska terminologia 47714439507 PASS.
+
+## PDF
+Pobrano artefakt 16014792669 z powyższego przebiegu, rozpakowano audit_at_21_22.pdf, wyrenderowano i obejrzano wszystkie 17 stron AT-22, s. 356–372 (rozdział 23 zaczyna się na s. 373). Nie stwierdzono nachodzenia treści, ucięć, brakujących znaków ani problemów z rysunkami. Drugi listing przechodzi ze s. 363 na 364 po trzech liniach importów; czytelny, drobna niedoskonałość łamania, nie wymaga zmiany merytorycznej. PDF lokalnie odebrany dla tego bloba i wejść kompilacji.
+
+## Listing
+Własny test z poprzedniej iteracji błędnie zakładał tylko jeden listing, stąd ValueError jeszcze przed uruchomieniem. Zmieniono wyłącznie workflow: kontrola dokładnie dwóch listingów rozpoznawanych przez ich kod, doinstalowanie scipy, test rzeczywistych widgetów FloatSlider (41 wartości, wartości pierwotnej na obu krańcach i na środkowym plateau, całka, nośniki i znak funkcji) oraz IntSlider (8 wartości, orientacja i kolor wszystkich krawędzi brzegu, liczba krawędzi wewnętrznych). Nie zmieniono źródła, przykładów ani listingów. Nowy test jeszcze nie ma wyniku CI; lokalnie brak ipywidgets, więc nie deklarowano wykonania.
+
+## Pozostałe bramki
+Globalny audyt AT 47714440037: 198 błędów, 6 ostrzeżeń; żaden raportowany błąd nie wskazuje AT-22. Zaległości terminologii m.in. AT-12–14, AT-08 i AT-11. Cross-volume 47714439512: 1 niezaliczona asercja metryki nakładania (0.249 wobec >0.4); kompilacja AG PASS. Aplikacja 47714439421: 32 niezaliczone przypadki na Linux i Windows, w tym wcześniejsze rozdziały AT, graf zależności oraz niezależny timeout reader UI. Nie naprawiano innych rozdziałów ani nie zmieniano progów. Odbiór lokalny AT-22 pozostaje otwarty do pozytywnego wyniku obu listingów oraz rozliczenia wymaganych bramek. E2, DG-01 in_progress, ścieżka 2+1 bez zmian.

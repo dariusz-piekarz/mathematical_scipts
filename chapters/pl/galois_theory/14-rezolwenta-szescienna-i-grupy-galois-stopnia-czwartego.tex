@@ -1,0 +1,655 @@
+% TG-14 | Teoria Galois | Audyt I, 22 XI 2026. Zrodlo po kontroli niezaleznej. Zachowano etykiety historyczne.
+\chapter[Rezolwenta sześcienna i grupy Galois]{Rezolwenta sześcienna i grupy Galois wielomianów czwartego stopnia}\label{aa:ch:quartic-resolvent}
+
+\section{Motywacja: skąd bierze się wielomian stopnia trzeciego?}
+Niech $K$ będzie ciałem, $f\in K[X]$ wielomianem rozdzielczym
+stopnia czwartego, a $G$ grupą Galois jego ciała rozkładu nad $K$.
+Działa ona na czterech różnych pierwiastkach $f$.
+Grupa $S_4$ działa nie tylko na czterech punktach, lecz również
+na \emph{trzech} podziałach tych punktów na dwie pary.
+Z tego działania otrzymamy wielomian stopnia trzeciego,
+który pozwoli uzyskać część informacji o $G$. Pierwiastkami
+nowego wielomianu będą odpowiednie wyrażenia z pierwiastków $f$.
+
+\section{Działanie na podziałach czteroelementowego zbioru}
+\begin{definicja}\label{aa:def:quartic-pairings}
+Niech $\Omega=\{1,2,3,4\}$. Przez $\mathcal P$ oznaczamy zbiór
+trzech podziałów $\Omega$ na dwie nieuporządkowane pary:
+\[
+ P_1=\{\{1,2\},\{3,4\}\},\quad
+ P_2=\{\{1,3\},\{2,4\}\},\quad
+ P_3=\{\{1,4\},\{2,3\}\}.
+\]
+Dla $\sigma\in S_4$ i $P=\{\{i,j\},\{k,l\}\}$ definiujemy
+$\sigma(P)=\{\{\sigma(i),\sigma(j)\},\{\sigma(k),\sigma(l)\}\}$.
+Jest to działanie grupy $S_4$ na $\mathcal P$.
+\end{definicja}
+
+\begin{center}
+\begin{tikzpicture}[scale=.73, every node/.style={font=\small}]
+\foreach \sh/\lab in {0/$P_1$,4.7/$P_2$,9.4/$P_3$}{
+  \begin{scope}[xshift=\sh cm]
+    \node at (1,2.7){\lab};
+    \coordinate (a) at (0,2); \coordinate (b) at (2,2);
+    \coordinate (c) at (0,0); \coordinate (d) at (2,0);
+    \foreach \nm/\pt in {1/a,2/b,3/c,4/d}{\node[circle,draw,fill=white,inner sep=2pt] at (\pt) {\nm};}
+  \end{scope}}
+\begin{scope}[line width=1.15pt]
+ \draw[blue!65!black] (0.35,2)--(1.65,2);
+ \draw[blue!65!black] (0.35,0)--(1.65,0);
+ \draw[blue!65!black] (4.7,1.7)--(4.7,.3);
+ \draw[blue!65!black] (6.7,1.7)--(6.7,.3);
+ \draw[blue!65!black] (9.75,1.7)--(11.05,.3);
+ \draw[blue!65!black] (9.75,.3)--(11.05,1.7);
+\end{scope}
+\end{tikzpicture}
+\end{center}
+\begin{uwaga}
+Na rysunku każdy odcinek łączy dwa elementy jednej pary.
+Przecięcie odcinków w $P_3$ nie oznacza dodatkowego wierzchołka.
+\end{uwaga}
+
+\begin{twierdzenie}[Jądro działania na podziałach]\label{aa:tw:s4-v4}
+Homomorfizm $\rho:S_4\to S(\mathcal P)\cong S_3$ jest suriektywny,
+a jego jądro jest grupą Kleina
+\[
+ V_4=\{1,(12)(34),(13)(24),(14)(23)\}.
+\]
+W konsekwencji $S_4/V_4\cong S_3$.
+\end{twierdzenie}
+\begin{proof}
+Permutacja $(12)$ ustala $P_1$ i zamienia $P_2$ z $P_3$.
+Permutacja $(23)$ ustala $P_3$ i zamienia $P_1$ z $P_2$.
+Zatem obraz $\rho$ zawiera transpozycje $(P_2\ P_3)$
+oraz $(P_1\ P_2)$. Dwie sąsiednie transpozycje generują
+całe $S(\mathcal P)$: ich iloczyny dają oba cykle długości trzy,
+a ich sprzężenie daje trzecią transpozycję. To dowodzi suriektywności.
+Każda z trzech podwójnych transpozycji zachowuje wszystkie trzy
+podziały, co można sprawdzić, stosując podaną definicję działania.
+Otrzymujemy więc $V_4\subseteq\ker\rho$. Z twierdzenia o homomorfizmie
+$|\ker\rho|=|S_4|/|S_3|=24/6=4$.
+Ponieważ $V_4$ ma dokładnie cztery elementy, jest całym jądrem.
+\end{proof}
+
+\section{Konstrukcja i jawne obliczenie rezolwenty}
+\begin{definicja}\label{aa:def:quartic-resolvent}
+Niech $K$ będzie ciałem, a
+$f(X)=X^4+aX^3+bX^2+cX+d\in K[X]$ wielomianem monicznym.
+Wybierzmy pierwiastki $\alpha_1,\ldots,\alpha_4$ wielomianu $f$
+w pewnym ciele rozkładu, z uwzględnieniem krotności. Kładziemy
+\[
+ \beta_1=\alpha_1\alpha_2+\alpha_3\alpha_4,\quad
+ \beta_2=\alpha_1\alpha_3+\alpha_2\alpha_4,\quad
+ \beta_3=\alpha_1\alpha_4+\alpha_2\alpha_3.
+\]
+Wielomian $r_f(Y)=\prod_{i=1}^{3}(Y-\beta_i)$ nazywamy
+\emph{rezolwentą sześcienną} $f$.
+Zmiana numeracji $\alpha_i$ permutuje trzy wartości $\beta_i$,
+więc nie zmienia samego wielomianu $r_f$.
+\end{definicja}
+
+\begin{twierdzenie}[Wzór na rezolwentę]\label{aa:tw:quartic-resolvent-formula}
+Dla każdego ciała $K$ i każdego monicznego
+$f=X^4+aX^3+bX^2+cX+d\in K[X]$ zachodzi
+\[
+ r_f(Y)=Y^3-bY^2+(ac-4d)Y-(a^2d+c^2-4bd).
+\]
+W szczególności $r_f\in K[Y]$ bez względu na charakterystykę $K$.
+\end{twierdzenie}
+\begin{proof}
+Wprowadzamy elementarne funkcje symetryczne $e_1,e_2,e_3,e_4$
+zmiennych $\alpha_1,\ldots,\alpha_4$. Ze wzorów Viète'a
+(\atlasref{AA-20::aa:tw:vieta-general}{twierdzenie o wzorach Viète’a}) otrzymujemy
+$e_1=-a$, $e_2=b$, $e_3=-c$ oraz $e_4=d$.
+Wyznaczymy kolejno trzy współczynniki $r_f$.
+
+\emph{Suma pierwiastków.} W $\beta_1+\beta_2+\beta_3$
+każdy iloczyn $\alpha_i\alpha_j$ ($i<j$) występuje dokładnie raz.
+Zatem $\beta_1+\beta_2+\beta_3=e_2$.
+
+\emph{Suma iloczynów parami.} Na przykład
+\[
+\begin{aligned}
+ \beta_1\beta_2={}&\alpha_1^2\alpha_2\alpha_3
+ +\alpha_1\alpha_2^2\alpha_4
+ +\alpha_1\alpha_3^2\alpha_4
+ +\alpha_2\alpha_3\alpha_4^2.
+\end{aligned}
+\]
+Dwa pozostałe iloczyny powstają przez permutacje indeksów.
+Łącznie otrzymujemy wszystkie $12$ jednomianów postaci
+$\alpha_i^2\alpha_j\alpha_k$, gdzie $i,j,k$ są parami różne,
+każdy dokładnie raz. Z kolei w $e_1e_3$ powstają te same
+$12$ jednomianów oraz $4e_4$: w iloczynie $\alpha_i$ z sumą
+czterech jednomianów trzeciego stopnia jeden z nich nie zawiera
+$\alpha_i$, a pozostałe trzy go zawierają.
+Stąd $\sum_{i<j}\beta_i\beta_j=e_1e_3-4e_4$.
+
+\emph{Iloczyn trzech pierwiastków.} Oznaczmy
+$T_i=\prod_{j\ne i}\alpha_j$ dla $1\le i\le4$.
+Po wymnożeniu trzech nawiasów $\beta_1\beta_2\beta_3$
+dostajemy osiem jednomianów: cztery postaci $T_i^2$ i cztery
+postaci $e_4\alpha_i^2$. Dlatego
+\[
+ \beta_1\beta_2\beta_3=\sum_{i=1}^4 T_i^2
+ +e_4\sum_{i=1}^4\alpha_i^2.
+\]
+Z identyczności
+$e_1^2=\sum_i\alpha_i^2+2e_2$ wynika
+$\sum_i\alpha_i^2=e_1^2-2e_2$.
+Ponieważ $T_iT_j=e_4\alpha_k\alpha_l$ dla
+$\{i,j,k,l\}=\{1,2,3,4\}$,
+mamy też
+$e_3^2=\sum_iT_i^2+2e_4e_2$.
+Po podstawieniu i zebraniu wyrazów otrzymujemy
+\[
+ \beta_1\beta_2\beta_3=e_1^2e_4+e_3^2-4e_2e_4.
+\]
+Wszystkie te równości są identycznościami wielomianowymi
+o współczynnikach całkowitych, więc obowiązują również w
+charakterystyce $2$ i $3$. Zastępując $e_i$ przez współczynniki
+$f$ oraz stosując wzory Viète'a do $r_f$, dostajemy tezę.
+\end{proof}
+
+\begin{twierdzenie}[Rezolwenta i grupa Galois]\label{aa:tw:quartic-resolvent-action}
+Niech $K$ będzie ciałem charakterystyki różnej od $2$,
+a $f\in K[X]$ monicznym, rozdzielczym wielomianem stopnia czwartego.
+Niech $L$ będzie ciałem rozkładu $f$, a $G=\operatorname{Gal}(L/K)$
+traktujmy jako podgrupę $S_4$ przez działanie na
+$\alpha_1,\ldots,\alpha_4$. Wówczas $\beta_1,\beta_2,\beta_3$
+są parami różne, a grupa Galois rezolwenty jest izomorficzna
+z $\rho(G)\le S_3$. Jądrem działania $G$ na pierwiastkach
+rezolwenty jest $G\cap V_4$.
+\end{twierdzenie}
+\begin{proof}
+Wprost z definicji mamy
+\[
+ \beta_1-\beta_2=(\alpha_1-\alpha_4)(\alpha_2-\alpha_3),\quad
+ \beta_1-\beta_3=(\alpha_1-\alpha_3)(\alpha_2-\alpha_4),
+\]
+a różnicę $\beta_2-\beta_3$ otrzymujemy analogicznie.
+Ponieważ wielomian $f$ jest rozdzielczy, każda różnica
+dwóch różnych $\alpha_i$ jest niezerowa. Ciało nie ma dzielników
+zera, więc również $\beta_i\ne\beta_j$ dla $i\ne j$.
+
+Dla $\sigma\in G$ zachodzi $\sigma(\beta_i)=\beta_j$ dokładnie
+wtedy, gdy $\sigma$ wysyła podział $P_i$ na $P_j$.
+Ponieważ $\beta_i$ są różne, oba działania mają to samo jądro:
+$G\cap\ker\rho=G\cap V_4$.
+Ciało $M=K(\beta_1,\beta_2,\beta_3)$ jest ciałem rozkładu
+$r_f$ zawartym w $L$. Zatem $M/K$ jest rozszerzeniem Galois.
+Ograniczenie automorfizmów $L/K$ do $M/K$ jest suriektywne
+na mocy odpowiedniości Galois, a jego jądrem jest $G\cap V_4$.
+Twierdzenie o izomorfizmie daje
+$\operatorname{Gal}(M/K)\cong G/(G\cap V_4)\cong\rho(G)$.
+\end{proof}
+
+\begin{wniosek}[Równość wyróżników]\label{aa:wn:quartic-resolvent-disc}
+Niech $K$ będzie dowolnym ciałem, a $f\in K[X]$ monicznym
+wielomianem stopnia czwartego. Dla rezolwenty $r_f$ z
+Definicji~\ref{aa:def:quartic-resolvent} zachodzi
+\[
+\operatorname{disc}(r_f)=\operatorname{disc}(f).
+\]
+W szczególności $f$ jest rozdzielczy wtedy i tylko wtedy,
+gdy $r_f$ jest rozdzielczy.
+\end{wniosek}
+\begin{proof}
+Dla pierwiastków $\alpha_1,\ldots,\alpha_4$ wielomianu $f$,
+uwzględnionych z krotnościami, mamy
+\[
+\begin{aligned}
+\beta_1-\beta_2&=(\alpha_1-\alpha_4)(\alpha_2-\alpha_3),\\
+\beta_1-\beta_3&=(\alpha_1-\alpha_3)(\alpha_2-\alpha_4),\\
+\beta_2-\beta_3&=(\alpha_1-\alpha_2)(\alpha_3-\alpha_4).
+\end{aligned}
+\]
+Po pomnożeniu kwadratów tych trzech równości otrzymujemy
+dokładnie sześć czynników tworzących definicję
+$\operatorname{disc}(f)$. Jest to identyczność wielomianowa,
+ważna także w charakterystyce $2$ i dla pierwiastków
+wielokrotnych. Ostatnie stwierdzenie wynika z
+Twierdzenia~\ref{aa:tw:disc-separable}.
+\end{proof}
+
+\begin{uwaga}\label{aa:uw:quartic-char2}
+Równości dla $\beta_i-\beta_j$ są poprawne także w charakterystyce
+$2$. Zatem rozdzielczy $f$ ma trzy różne pierwiastki rezolwenty
+również w tej charakterystyce, a opis obrazu $\rho(G)$ pozostaje
+prawdziwy. Ograniczenie $\operatorname{char}K\ne2$ jest natomiast
+konieczne przy późniejszym wykorzystaniu kryterium wyróżnika
+z Twierdzenia~\ref{aa:tw:disc-alternating}.
+\end{uwaga}
+
+\section{Możliwe grupy dla nierozkładalnego wielomianu}
+\begin{twierdzenie}[Przypadek nierozkładalny]\label{aa:tw:quartic-classification}
+Niech $K$ będzie ciałem charakterystyki różnej od $2$,
+a $f\in K[X]$ monicznym, nierozkładalnym i rozdzielczym
+wielomianem stopnia czwartego. Wtedy jego grupa Galois
+jest izomorficzna z jedną z grup $C_4$, $V_4$, $D_4$, $A_4$, $S_4$.
+Jeżeli ponadto $r_f$ jest nierozkładalny nad $K$, to
+$G\cong A_4$ albo $G\cong S_4$; w takim przypadku
+$G\cong A_4$ dokładnie wtedy, gdy $\operatorname{disc}(f)$
+jest kwadratem niezerowego elementu $K$.
+\end{twierdzenie}
+\begin{proof}
+Ponieważ $f$ jest nierozkładalny i rozdzielczy, grupa Galois
+działa przechodnio na czterech jego pierwiastkach.
+Dla jednego pierwiastka $\alpha_1$ twierdzenie o orbicie
+i stabilizatorze daje $|G|=4|G_{\alpha_1}|$.
+Jako podgrupa $S_4$ grupa $G$ ma rząd dzielący $24$,
+więc $|G|$ należy do $\{4,8,12,24\}$.
+
+Jeżeli $|G|=4$, stabilizator pierwiastka jest trywialny,
+a działanie jest regularne. Grupa rzędu 4 jest albo
+cykliczna $C_4$ (gdy zawiera element rzędu 4), albo
+izomorficzna z $V_4$ (gdy każdy nietrywialny element ma rząd dwa).
+W drugim przypadku każdy element $z\in G$ spełnia $z^2=1$.
+Dla dowolnych $x,y\in G$ mamy więc
+$(xy)^{-1}=xy$, a jednocześnie $(xy)^{-1}=y^{-1}x^{-1}=yx$.
+Stąd $xy=yx$, co potwierdza przemienność. Argument obejmuje
+także przypadki $x=y$ oraz $x=1$ lub $y=1$. W regularnym działaniu każdy nietrywialny element jest bez punktów stałych; trzy inwolucje są więc dokładnie trzema podwójnymi transpozycjami w $S_4$. Stąd w tym przypadku $G=V_4$ jako podgrupa $S_4$.
+
+Jeżeli $|G|=8$, grupa $G$ jest podgrupą Sylowa rzędu $8$
+w $S_4$. Grupa symetrii kwadratu wpisanego w cztery wierzchołki
+ma osiem elementów: generują ją obrót $(1234)$ i odbicie $(24)$
+z relacjami $r^4=s^2=1$, $srs=r^{-1}$.
+Na mocy twierdzenia Sylowa każda podgrupa rzędu $8$
+jest z nią sprzężona, zatem izomorficzna z $D_4$.
+
+Jeżeli $|G|=12$, podgrupa $G$ ma indeks dwa i jest normalna.
+Działanie $S_4$ na dwóch warstwach $S_4/G$ daje
+nietrywialny homomorfizm $S_4\to C_2$ z jądrem $G$.
+Każda transpozycja ma taki sam obraz, bo transpozycje są sprzężone.
+Obraz ten nie może być elementem neutralnym $C_2$, gdyż transpozycje generują
+$S_4$. Homomorfizm jest więc znakiem permutacji, a $G=A_4$.
+Jeżeli $|G|=24$, to $G=S_4$.
+
+Załóżmy teraz, że rezolwenta jest nierozkładalna. Z poprzedniego
+twierdzenia wiemy, że jej grupa Galois działa przechodnio
+na trzech pierwiastkach; ma więc rząd podzielny przez $3$.
+Jest ona obrazem $G$, toteż $3\mid |G|$.
+Wśród rozpatrywanych rzędów $4,8,12,24$ warunek ten
+spełniają tylko $12$ i $24$. Pozostają grupy $A_4$ i $S_4$.
+Ponieważ $\operatorname{char}K\ne2$, kryterium wyróżnika
+z Twierdzenia~\ref{aa:tw:disc-alternating} mówi, że
+$G\le A_4$ dokładnie wtedy, gdy wyróżnik jest kwadratem w $K$.
+Rozdzielczość $f$ gwarantuje, że wyróżnik jest niezerowy.
+\end{proof}
+
+\begin{wniosek}[Rozkład rezolwenty a grupa Galois]
+\label{aa:wn:quartic-resolvent-factorization}
+Niech $K$ będzie ciałem charakterystyki różnej od $2$,
+a $f\in K[X]$ monicznym, nierozkładalnym i rozdzielczym
+wielomianem stopnia czwartego. Wówczas rezolwenta $r_f$
+jest rozdzielcza i zachodzi dokładnie jeden z trzech przypadków:
+\begin{enumerate}
+\item jeśli $r_f$ rozkłada się na trzy czynniki liniowe w $K[Y]$,
+      to $\operatorname{Gal}(f/K)\cong V_4$;
+\item jeśli $r_f$ ma jeden czynnik liniowy i jeden nierozkładalny
+      czynnik kwadratowy, to $\operatorname{Gal}(f/K)\cong C_4$
+      albo $D_4$;
+\item jeśli $r_f$ jest nierozkładalna, to
+      $\operatorname{Gal}(f/K)\cong A_4$ albo $S_4$.
+\end{enumerate}
+W ostatnim przypadku wyróżnik $f$ rozstrzyga między $A_4$
+i $S_4$ zgodnie z Twierdzeniem~\ref{aa:tw:quartic-classification}.
+\end{wniosek}
+\begin{proof}
+Z Twierdzenia~\ref{aa:tw:quartic-resolvent-action} pierwiastki
+$r_f$ są różne, a działanie jej grupy Galois to obraz
+$\rho(G)\subseteq S_3$, gdzie $G=\operatorname{Gal}(f/K)$.
+Trzy typy rozkładu odpowiadają odpowiednio orbitom
+$1+1+1$, $1+2$ i $3$ na zbiorze trzech pierwiastków.
+W pierwszym przypadku $\rho(G)=1$, zatem $G\subseteq V_4$;
+z przechodniości $G$ na czterech pierwiastkach $f$ wynika
+$4\mid |G|$, więc $G=V_4$. W drugim przypadku obraz
+ma rząd $2$. Na mocy klasyfikacji w
+Twierdzeniu~\ref{aa:tw:quartic-classification} może być wtedy
+tylko $C_4$ albo $D_4$.
+Istotnie jądrem ograniczenia $\rho$ do $G$ jest $G\cap V_4$.
+Dla grupy $C_4$ generator jest cyklem długości 4,
+którego kwadrat jest podwójną transpozycją; zatem
+przecięcie z $V_4$ ma rząd 2. Dla $D_4$, po odpowiedniej
+numeracji, generatory to $r=(1234)$ i $s=(24)$.
+W tej grupie $r^2=(13)(24)$, $rs=(12)(34)$
+i $r^3s=(14)(23)$, więc zawiera ona $V_4$.
+Ponieważ $V_4$ jest normalna w $S_4$, dotyczy to
+również sprzężonych kopii $D_4$. Obie grupy mają więc
+obraz rzędu 2. Grupy $A_4,S_4$ zawierają $V_4$ i mają
+obrazy rzędu odpowiednio 3 i 6; obraz samej $V_4$
+jest trywialny.
+Trzeci przypadek jest już drugą częścią wspomnianego twierdzenia.
+Ponieważ rozdzielcza rezolwenta stopnia trzeciego ma tylko
+wymienione typy rozkładu, lista jest wyczerpująca.
+\end{proof}
+
+\begin{przyklad}[Cykliczna grupa $C_4$]\label{aa:prz:quartic-c4}
+Niech $f(X)=\Phi_5(X)=X^4+X^3+X^2+X+1\in\mathbb Q[X]$.
+Po podstawieniu $X=T+1$ otrzymujemy
+\[
+ f(T+1)=T^4+5T^3+10T^2+10T+5.
+\]
+Kryterium Eisensteina dla liczby pierwszej $5$ dowodzi
+nierozkładalności $f$ nad $\mathbb Q$.
+Ciałem rozkładu $f$ jest $\mathbb Q(\zeta_5)$, a grupa Galois
+jest izomorficzna z
+$(\mathbb Z/5\mathbb Z)^\times\cong C_4$;
+izomorfizm ten wynika z
+Twierdzenia~\ref{aa:tw:cyclotomic-galois}.
+Z Twierdzenia~\ref{aa:tw:quartic-resolvent-formula},
+przy $a=b=c=d=1$, mamy
+\[
+ r_f(Y)=Y^3-Y^2-3Y+2=(Y-2)(Y^2+Y-1).
+\]
+Czynnik kwadratowy jest nierozkładalny nad $\mathbb Q$,
+gdyż jego wyróżnik jest równy $5$, a ta liczba nie jest kwadratem liczby wymiernej. Jest to przypadek $1+2$ poprzedniego
+wniosku. Pokazuje on również, że rozkład $1+2$
+rezolwenty nie wystarcza do rozróżnienia grup $C_4$ i $D_4$.
+\end{przyklad}
+
+\begin{przyklad}[Grupa $S_4$]\label{aa:prz:quartic-s4}
+Weźmy $f=X^4-X-1\in\mathbb Q[X]$. Współczynniki
+$a=b=0$, $c=d=-1$ dają rezolwentę
+$r_f(Y)=Y^3+4Y-1$.
+Ponieważ jest ona moniczna o współczynnikach całkowitych,
+każdy jej pierwiastek wymierny musiałby należeć do $\{1,-1\}$.
+Tymczasem $r_f(1)=4$ i $r_f(-1)=-6$,
+więc $r_f$ jest nierozkładalny jako wielomian sześcienny.
+
+Redukcja $f$ modulo $2$ jest równa $X^4+X+1$.
+Nie ma pierwiastka w $\mathbb F_2$ (wartości w $0,1$ wynoszą $1$),
+a jedyny moniczny nierozkładalny wielomian kwadratowy
+nad $\mathbb F_2$ to $X^2+X+1$.
+Jego kwadrat wynosi $X^4+X^2+1$, a nie $X^4+X+1$.
+Gdyby nasz wielomian stopnia czwartego był rozkładalny,
+miałby czynnik liniowy lub dwa czynniki nierozkładalne stopnia drugiego;
+oba przypadki są wykluczone. Zatem redukcja $\bar f$ jest nierozkładalna nad $\mathbb F_2$, a $f$ jest nierozkładalny nad $\mathbb Q$.
+
+Wyróżnik monicznego wielomianu $X^4+cX+d$ można obliczyć
+jako wypadkową z pochodną $4X^3+c$.
+Jeśli $t^3=-c/4$, to
+$t^4+ct+d=d+(3c/4)t$, więc iloczyn wartości $f$ w trzech pierwiastkach pochodnej jest
+$d^3-27c^4/256$: dla pierwiastków $t_1,t_2,t_3$
+wielomianu $X^3+c/4$ mamy $\sum_i t_i=0$,
+$\sum_{i<j}t_it_j=0$ i $t_1t_2t_3=-c/4$.
+Wzór na wypadkową daje
+$R(f',f)=4^4\prod_i f(t_i)$, zaś symetria wypadkowej
+(Twierdzenie~\ref{aa:wn:res-sym}) daje
+$R(f,f')=R(f',f)$, bo $4\cdot3$ jest parzyste.
+Otrzymujemy
+$\operatorname{disc}(X^4+cX+d)=256d^3-27c^4$.
+Dla $c=d=-1$ jest to $-283$, liczba ujemna, a zatem
+niekwadrat w $\mathbb Q$. Na mocy
+Twierdzenia~\ref{aa:tw:quartic-classification} mamy
+$\operatorname{Gal}(f/\mathbb Q)\cong S_4$.
+\end{przyklad}
+
+\begin{przyklad}[Kontrprzykład: rezolwenta rozkładalna, a wielomian nierozkładalny]\label{aa:prz:quartic-v4}
+Wielomian $f=X^4-2$ jest nierozkładalny nad $\mathbb Q$
+na mocy kryterium Eisensteina dla liczby pierwszej $2$.
+Wzór na rezolwentę daje
+$r_f(Y)=Y^3+8Y=Y(Y^2+8)$, więc rezolwenta jest rozkładalna.
+Niech $\alpha=\sqrt[4]{2}>0$. Ciało rozkładu jest
+$L=\mathbb Q(\alpha,i)$, ponieważ pierwiastki $f$
+to $\alpha,-\alpha,i\alpha,-i\alpha$.
+Mamy $[\mathbb Q(\alpha):\mathbb Q]=4$, a
+$\mathbb Q(\alpha)\subset\mathbb R$, zatem $i\notin\mathbb Q(\alpha)$
+i $[L:\mathbb Q]=8$.
+Ponieważ $[L:\mathbb Q(i)]=8/2=4$, minimalnym
+wielomianem $\alpha$ nad $\mathbb Q(i)$ jest $X^4-2$.
+Liczba $i\alpha$ jest również jego pierwiastkiem, dlatego
+$\mathbb Q(i)$-zanurzenie wyznaczone przez
+$\alpha\mapsto i\alpha$ jest automorfizmem $L$.
+Oznaczmy je przez $r$. Automorfizm ten ustala $i$,
+a sprzężenie zespolone $s$ ustala $\alpha$ i wysyła
+$i$ na $-i$. Spełniają one relacje
+$r^4=s^2=1$ (sprawdzając na $\alpha,i$), $srs=r^{-1}$, gdyż $srs(\alpha)=-i\alpha$ i $srs(i)=i$. Osiem automorfizmów
+$r^k,sr^k$ ($0\le k<4$) jest różnych.
+Grupa Galois ma więc postać $D_4$ i nie jest ani $A_4$, ani $S_4$.
+Przykład pokazuje, dlaczego w drugiej części
+Twierdzenia~\ref{aa:tw:quartic-classification} trzeba
+zakładać nierozkładalność rezolwenty.
+\end{przyklad}
+
+\begin{przyklad}[Grupa Kleina i całkowicie rozkładalna rezolwenta]\label{aa:prz:quartic-klein}
+Niech $\alpha=\sqrt2+\sqrt3$ oraz
+$f=X^4-10X^2+1$. Ponieważ $\alpha^2=5+2\sqrt6$,
+liczba $\alpha$ spełnia $(\alpha^2-5)^2=24$,
+czyli $f(\alpha)=0$.
+Ponadto $\alpha^{-1}=\sqrt3-\sqrt2$, skąd
+\[
+ \sqrt2=\frac{\alpha-\alpha^{-1}}2,\qquad
+ \sqrt3=\frac{\alpha+\alpha^{-1}}2.
+\]
+Zatem $\mathbb Q(\alpha)=\mathbb Q(\sqrt2,\sqrt3)$.
+Jest to rozszerzenie stopnia czwartego: $\sqrt3$ nie należy
+do $\mathbb Q(\sqrt2)$, bo równość
+$(u+v\sqrt2)^2=3$ dla $u,v\in\mathbb Q$
+wymagałaby $uv=0$ i następnie $u^2=3$ lub $v^2=3/2$,
+co jest niemożliwe dla liczb wymiernych.
+Wobec tego $f$ jest nierozkładalny.
+Jego pierwiastki to $\pm\sqrt2\pm\sqrt3$, wszystkie należą
+do $\mathbb Q(\sqrt2,\sqrt3)$. Grupa Galois jest więc $V_4$:
+niezależnie można zmieniać znaki obu pierwiastków kwadratowych.
+Wzór z Twierdzenia~\ref{aa:tw:quartic-resolvent-formula} daje
+\[
+ r_f(Y)=Y^3+10Y^2-4Y-40=(Y+10)(Y-2)(Y+2).
+\]
+Wszystkie trzy pierwiastki rezolwenty są wymierne,
+co odpowiada trywialnemu obrazowi $V_4$ w $S_3$.
+\end{przyklad}
+
+\begin{przyklad}[Grupa alternująca $A_4$]
+Niech $f=X^4+8X+12\in\mathbb Q[X]$.
+Wielomian nie ma rzeczywistych zer, bo
+$f(X)=(X^2-2)^2+4(X+1)^2+4>0$ dla $X\in\mathbb R$.
+Gdyby rozkładał się nad $\mathbb Q$, musiałby mieć
+dwa czynniki stopnia 2, a z lematu Gaussa można je wziąć
+moniczne o współczynnikach całkowitych.
+Znikanie współczynnika przy $X^3$ daje rozkład
+$(X^2+aX+b)(X^2-aX+d)$ dla $a,b,d\in\mathbb Z$.
+Porównanie współczynników przy $X^2$ i wyrazu stałego
+daje $b+d=a^2$ i $bd=12$.
+Liczby $b,d$ mają ten sam znak; ich suma jest nieujemna,
+więc obie są dodatnie. Możliwe pary, z dokładnością do
+kolejności, to $(1,12),(2,6),(3,4)$; sumy
+$13,8,7$ nie są kwadratami całkowitymi. To sprzeczność,
+więc $f$ jest nierozkładalny i, w charakterystyce zero,
+rozdzielczy.
+
+Z twierdzenia~\ref{aa:tw:quartic-resolvent-formula}
+rezolwenta wynosi $Y^3-48Y-64$. Jej redukcja modulo 5
+to $Y^3+2Y+1$ o wartościach $1,4,3,4,3$ dla
+$Y=0,1,2,3,4$; nie ma pierwiastka w $\mathbb F_5$,
+więc jest nierozkładalna nad $\mathbb F_5$ i nad $\mathbb Q$.
+Wzór na wyróżnik z wcześniejszego przykładu daje
+$\operatorname{disc}(f)=256\cdot12^3-27\cdot8^4
+=331776=576^2$. Z twierdzenia~\ref{aa:tw:quartic-classification}
+otrzymujemy grupę $A_4$, co domyka listę przykładów wszystkich
+pięciu możliwych grup nierozkładalnego wielomianu czwartego stopnia.
+\end{przyklad}
+
+
+\section{Jawne rozwiązanie równania czwartego stopnia}
+\label{tg:sec:ferrari}
+
+Rezolwenta sześcienna z poprzednich sekcji służy
+nie tylko rozpoznawaniu grupy Galois. Pozwala również
+skonstruować pierwiastki wielomianu czwartego stopnia
+po rozwiązaniu rezolwenty, a w charakterystyce różnej od 2 i 3 wyrazić je przez pierwiastniki. Wielomian o niezerowym współczynniku wiodącym sprowadzamy do monicznego, dzieląc przez ten współczynnik. Przedstawimy metodę Ferrariego
+i jej dokładny związek z wcześniej zdefiniowaną rezolwentą.
+
+\begin{twierdzenie}[Metoda Ferrariego]
+\label{tg:thm:ferrari}
+Niech $K$ będzie ciałem charakterystyki różnej od $2$,
+$\overline K$ ustalonym domknięciem algebraicznym $K$,
+a $f(X)=X^4+AX^3+BX^2+CX+E\in K[X]$.
+Podstawienie $X=Y-A/4$ daje
+$g(Y)=Y^4+pY^2+qY+r$, gdzie $p,q,r\in K$ oraz
+\[
+ \begin{aligned}
+ p&=B-\frac{3A^2}{8},&
+ q&=C-\frac{AB}{2}+\frac{A^3}{8},\\
+ r&=E-\frac{AC}{4}+\frac{A^2B}{16}-\frac{3A^4}{256}.
+ \end{aligned}
+\]
+Jeżeli $q=0$, niech $T_1,T_2\in\overline K$ będą pierwiastkami równania kwadratowego $T^2+pT+r=0$ z krotnościami, czyli $T_{1,2}=(-p\pm\sqrt{p^2-4r})/2$. Wtedy pierwiastki $f$ to $-A/4\pm\sqrt{T_1}$ i $-A/4\pm\sqrt{T_2}$, z krotnościami; dla $T_j=0$ oba znaki dają tę samą wartość.
+Jeżeli $q\ne0$, wybieramy dowolny pierwiastek
+$z\in\overline K$ wielomianu
+\[
+ h(Z)=Z^3+2pZ^2+(p^2-4r)Z-q^2 .
+\]
+Wtedy $z\ne0$. Dla dowolnego $s\in\overline K$
+z $s^2=z$ (więc $s\ne0$) kładziemy
+\[
+  u=\frac{p+z-q/s}{2},\qquad
+  v=\frac{p+z+q/s}{2}.
+\]
+Mamy rozkład
+\[
+ g(Y)=(Y^2+sY+u)(Y^2-sY+v).
+\]
+W szczególności wszystkie pierwiastki $f$, z krotnościami,
+to w przypadku $q\ne0$
+\[
+ -\frac A4+\frac{-s\pm\sqrt{s^2-4u}}2,qquad
+ -\frac A4+\frac{s\pm\sqrt{s^2-4v}}2,
+\]
+przy czym pierwiastki kwadratowe wybieramy w $\overline K$,
+a oba znaki uwzględniamy także wtedy, gdy wartości się
+pokrywają.
+\end{twierdzenie}
+\begin{proof}
+Dla $a=A/4$ podstawiamy $X=Y-a$. Otrzymujemy
+\begin{align*}
+ f(Y-a) &=Y^4+(-4a+A)Y^3+(6a^2-3Aa+B)Y^2\\
+ &\quad+(-4a^3+3Aa^2-2Ba+C)Y\\
+ &\quad+a^4-Aa^3+Ba^2-Ca+E.
+\end{align*}
+Ponieważ $A=4a$, współczynnik przy $Y^3$ jest zerem;
+po wstawieniu $a=A/4$ pozostałe współczynniki
+mają postać $p,q,r$ z treści twierdzenia.
+Jeżeli $q=0$, mamy $g(Y)=(Y^2-T_1)(Y^2-T_2)$,
+gdzie $T_1,T_2$ są pierwiastkami równania kwadratowego
+$T^2+pT+r$ wypisanymi z krotnościami.
+To daje opis wszystkich pierwiastków wraz z krotnościami.
+
+Dla $q\ne0$ szukamy rozkładu na dwa czynniki kwadratowe:
+\[
+ (Y^2+sY+u)(Y^2-sY+v)
+ =Y^4+(u+v-s^2)Y^2+s(v-u)Y+uv.
+\]
+Warunki porównania współczynników to
+$u+v=p+s^2$, $s(v-u)=q$, $uv=r$.
+Z drugiej równości wynika $s\ne0$.
+Pisząc $z=s^2$, pierwsze dwa równania rozwiązujemy
+jednoznacznie ze względu na $u,v$ (dodajemy i odejmujemy równania $u+v=p+z$, $v-u=q/s$, po czym dzielimy przez 2):
+\[
+ u=\frac{p+z-q/s}{2},\qquad
+ v=\frac{p+z+q/s}{2}.
+\]
+Warunek $uv=r$ jest równoważny
+\[
+  \frac{(p+z)^2-q^2/z}{4}=r .
+\]
+Po pomnożeniu przez $4z$ otrzymujemy
+$z(p+z)^2-q^2=4rz$, czyli dokładnie $h(z)=0$.
+Odwrotnie każdy pierwiastek $z$ wielomianu $h$
+jest niezerowy, ponieważ $h(0)=-q^2\ne0$.
+Wybierając $s$ z $s^2=z$ oraz $u,v$ z podanych
+wzorów, otrzymujemy wszystkie trzy warunki
+na współczynniki, a zatem pełny rozkład $g$.
+Wzór kwadratowy dla każdego czynnika daje wypisane
+cztery pierwiastki wraz z krotnościami, także w przypadku
+powtarzających się pierwiastków jednego lub obu czynników. Jeśli pierwiastek występuje w obydwu czynnikach, jego krotność w iloczynie jest sumą krotności w czynnikach.
+Na końcu odwracamy podstawienie $X=Y-A/4$.
+\end{proof}
+
+\begin{stwierdzenie}[Związek obu rezolwent]
+Niech $K$ będzie ciałem charakterystyki różnej od 2, $p,q,r\in K$. Dla $g(Y)=Y^4+pY^2+qY+r\in K[Y]$ i wielomianu $h(Z)=Z^3+2pZ^2+(p^2-4r)Z-q^2\in K[Z]$ (także dla $q=0$) zachodzi $h(Z)=r_g(p+Z)$, gdzie $r_g$
+to rezolwenta sześcienna z definicji~\ref{aa:def:quartic-resolvent}.
+\end{stwierdzenie}
+\begin{proof}
+Z twierdzenia~\ref{aa:tw:quartic-resolvent-formula}
+po wstawieniu $a=0$, $b=p$, $c=q$, $d=r$ dostajemy
+$r_g(T)=T^3-pT^2-4rT-q^2+4pr$.
+Po podstawieniu $T=p+Z$ i zebraniu składników:
+\[
+ \begin{aligned}
+ r_g(p+Z)
+ &=(p+Z)^2 Z-4r(p+Z)-q^2+4pr\\
+ &=Z^3+2pZ^2+(p^2-4r)Z-q^2=h(Z).
+ \end{aligned}
+\]
+\end{proof}
+
+Jeśli $g=(Y^2+sY+u)(Y^2-sY+v)$, oznaczając pierwiastki pierwszego czynnika jako $\alpha_1,\alpha_2$, a drugiego jako $\alpha_3,\alpha_4$ (z krotnościami), mamy $\alpha_1\alpha_2=u$ i $\alpha_3\alpha_4=v$. Jedna z wartości definiujących rezolwentę wynosi więc $\beta_1=u+v=p+z$, gdzie $z=s^2$, co dodatkowo wyjaśnia przesunięcie argumentu.
+
+\begin{uwaga}
+Jeżeli dodatkowo $\operatorname{char}K\ne3$, pierwiastek
+rezolwenty $h$ można wyrazić przez pierwiastniki za pomocą
+wzorów Cardana (twierdzenie~\ref{tg:thm:cardano}).
+Kolejne etapy metody Ferrariego wymagają jedynie
+działań w ciele i pierwiastków kwadratowych. Sam rozkład
+na dwa czynniki kwadratowe z powyższego twierdzenia
+pozostaje poprawny także w charakterystyce 3;
+nie należy jednak używać w niej wzorów Cardana
+z dzieleniem przez 3.
+\end{uwaga}
+
+\begin{przyklad}[Nierozkładalny wielomian stopnia czwartego]
+Rozwiążmy równanie $X^4+2X^2+4X+2=0$ nad $\mathbb Q$.
+Wielomian jest nierozkładalny na mocy kryterium Eisensteina
+dla liczby pierwszej 2 (\atlasref{AA-11::aa:tw:eisenstein}{kryterium Eisensteina}): każdy współczynnik poza
+wiodącym jest podzielny przez 2, a wyraz wolny 2
+nie jest podzielny przez 4.
+Nie trzeba usuwać składnika sześciennego:
+$A=0$, $p=2$, $q=4$, $r=2$. Obliczamy
+\[
+ h(Z)=Z^3+4Z^2-4Z-16=(Z-2)(Z+2)(Z+4).
+\]
+Wybieramy $z=2$ i $s=\sqrt2\in\mathbb R$ dodatnie. Mamy $q/s=4/\sqrt2=2\sqrt2$.
+Otrzymujemy
+\[
+   u=2-\sqrt2,\qquad v=2+\sqrt2 .
+\]
+Sprawdzenie: $u+v-s^2=4-2=2$,
+$s(v-u)=\sqrt2\,(2\sqrt2)=4$, $uv=4-2=2$.
+Wobec tego
+\[
+ (X^2+\sqrt2 X+2-\sqrt2)
+ (X^2-\sqrt2 X+2+\sqrt2)=f(X).
+\]
+Wzory kwadratowe dają wszystkie cztery pierwiastki
+\[
+ \frac{-\sqrt2\pm i\sqrt{6-4\sqrt2}}2,\qquad
+ \frac{\sqrt2\pm i\sqrt{6+4\sqrt2}}2,
+\]
+gdzie $i^2=-1$ i bierzemy dodatnie pierwiastki rzeczywiste. Oba wyróżniki $-6\pm4\sqrt2$ są ujemne, bo $4\sqrt2<6$; żaden pierwiastek nie jest rzeczywisty.
+\end{przyklad}
+
+\begin{przyklad}[Gałąź dwukwadratowa z pierwiastkami wielokrotnymi]
+Niech $f(X)=(X-1)^2(X-3)^2=X^4-8X^3+22X^2-24X+9$
+nad $\mathbb Q$. Dla $X=Y+2$ otrzymujemy
+$g(Y)=(Y+1)^2(Y-1)^2=Y^4-2Y^2+1$.
+Zatem $q=0$, $p=-2$, $r=1$, a równanie pomocnicze
+$T^2-2T+1=(T-1)^2=0$ ma pierwiastek $T=1$ z krotnością 2.
+Każdy z dwóch czynników $Y^2-1$ daje pierwiastki $Y=1,-1$,
+zatem $X=3$ i $X=1$ mają krotność 2.
+\end{przyklad}
+
+\begin{przyklad}[Pierwiastek wspólny dla obu czynników]
+Niech nad $\mathbb Q$ będzie dany wielomian $g(Y)=(Y-1)^3(Y+3)=Y^4-6Y^2+8Y-3$.
+Wtedy $p=-6$, $q=8\ne0$, $r=-3$, a
+$h(Z)=Z^3-12Z^2+48Z-64=(Z-4)^3$.
+Wybór $z=4$, $s=2$ daje $u=-3$, $v=1$, więc
+\[
+   g(Y)=(Y^2+2Y-3)(Y^2-2Y+1)
+       =(Y-1)(Y+3)(Y-1)^2 .
+\]
+Pierwiastek $Y=1$ ma krotność $1+2=3$,
+a $Y=-3$ ma krotność 1. Metoda działa więc również
+w przypadku, gdy rezolwenta i pierwotny wielomian
+mają pierwiastki wielokrotne.
+\end{przyklad}

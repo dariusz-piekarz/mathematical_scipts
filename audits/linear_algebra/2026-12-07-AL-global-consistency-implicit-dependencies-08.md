@@ -1,0 +1,15 @@
+# AL — globalny audyt zależności niejawnych, etap 8 (07.12.2026)
+
+Decyzja użytkownika: pozostawić materiał i powtórzenia AL/DG bez zmian; redukcję duplikatów odroczyć. Nie ponawiać odebranych E3/DG-01.
+
+## AL-01–05: kontrola wybranych krytycznych łańcuchów
+Odczyt źródeł z artefaktu 16087505408; pięć rzeczywistych blobów zgodnych z aktywnym katalogiem (8a6f013ac7452532378293eb6fc01029806e424b, 1c73ece0e8677c04b029b49effb15c2ee9608454, 640ffe69fe40434bd0fac40e3cd0bf5200ca20ac, c075855bcf6add675869b2af83c5b8c16e26f6ca, f9d89ce11dc6a0b0118edc4a7b2dc6a8fd82dc84). Inwentarz dowodów 24+16+17+15+10=82; nie deklaruje ponownego pełnego odczytu wszystkich 82.
+
+- AL-01: łańcuch niezależnych zbiorów, jego ograniczenie górne (również dla pustego łańcucha), maksymalny zbiór, dołączenie wektora spoza przestrzeni rozpiętej. LST-26 thm:choice-zorn ma właściwą hipotezę. Odsyłacz do thm:choice-hamel-basis jest tematyczny: dowód w LST-26 samodzielnie stosuje lemat Kuratowskiego–Zorna, a jego zwrotny odsyłacz do AL-01 zapowiada wzmocnienie, nie stanowi przesłanki. Nie ma cyklu dowodowego.
+- AL-02: nośniki skończone, dobre uporządkowanie, minimalny kontrprzykład kardynalny, twierdzenie Cantora–Bernsteina. Zweryfikowano cele LST-26 thm:choice-wellorder, LST-27 def:card-operations, thm:card-n2, thm:card-cb, LST-28 thm:initial-exists; zgodne hipotezy ZF/ZFC. Równoliczność baz nie jest przesłanką dowodu oszacowania sumy skończonych zbiorów. Istnienie dopełnienia w wymiarze skończonym korzysta z osobnej skończonej procedury uzupełniania bazy.
+- AL-03: twierdzenie o wymiarze jądra i obrazu korzysta z rozszerzania baz (dla skończonej dziedziny bez AC); pierwszy izomorfizm oparty na równości warstw i definicji obrazu, niezależny od dopełnienia. AA-16: definicja modułu, moduł wolny, suma prosta, pierwszy izomorfizm — zgodne cele tematyczne, nie przesłanki kołowe.
+- AL-04: odwracalność poprzez składanie i odwrotność odwzorowań, kryteria wymiarowe z AL-03, zmiana baz i podobieństwo; nie korzysta z późniejszego kryterium wyznacznikowego. Rozmiary zerowe dopuszczone.
+- AL-05: istnienie postaci schodkowej z niezmiennikiem eliminacji, rząd z parametrów jądra i wcześniejszego twierdzenia wymiarowego, zgodność układu, baza obrazu z oryginalnych kolumn, jednoznaczność RREF z przestrzeni wierszy i położeń pivotów. Nie używa jednoznaczności RREF w dowodzie istnienia ani późniejszych wyników o wyznacznikach. W sprawdzonych łańcuchach brak cykli lub nieuzasadnionych hipotez.
+
+## Notacja i stan techniczny
+Kontrola wystąpień poleceń int/iint/iiint/oint w 28 źródłach: trzy wystąpienia \oint, wszystkie z indeksem krzywej gamma w AL-28 (w tym podpis rysunku); brak innych dopasowań. Nie jest to pełny audyt symboli. CI AL/TS 47884733999 PASS. Globalna suita 47883752612 anulowana; aktualnego wyniku globalnego resolvera nie potwierdzono, odczyt kolekcji konkretnego workflow zwrócił 400. E3/DG-01 28/28 na ponownym odczycie rejestrów. TeX AL/DG niezmieniony. Następna partia: AL-06–10, niejawne zależności i konwencje notacyjne.

@@ -1,0 +1,852 @@
+% PRMO-26
+\chapter{Rozszczepienia operatorów i ADMM}
+\label{prmo:ch:operator-splitting-admm}
+\providecommand{\atlasref}[2]{#2}
+
+W zadaniach złożonych
+nie zawsze
+potrafimy łatwo
+wyznaczyć
+odwzorowanie
+proksymalne sumy
+dwóch funkcji.
+Możemy jednak
+wykorzystać
+oddzielnie
+rezolwenty obu
+operatorów.
+W zadaniach
+z ograniczeniem
+sprzęgającym
+dwa bloki zmiennych
+prowadzi to do
+metod opartych
+na naprzemiennej
+minimalizacji.
+
+\section{Rozszczepienie Douglasa--Rachforda}
+
+Rozważmy problem
+\[
+ 0\in A(x)+B(x)
+\]
+dla maksymalnie
+monotonicznych
+operatorów
+\(A,B:\mathbb R^n\rightrightarrows\mathbb R^n\).
+Zakładamy istnienie
+rozwiązania.
+Nie zakładamy
+maksymalnej
+monotoniczności
+sumy.
+Ustalamy
+\(\gamma>0\)
+i oznaczamy
+\[
+ J_A=(I+\gamma A)^{-1},
+ \qquad J_B=(I+\gamma B)^{-1}.
+\]
+Z
+\atlasref{AWY-23::awy:thm:resolvent-firm-correspondence}{AWY-23: twierdzenia o rezolwentach}
+są to jednoznaczne,
+wszędzie określone
+odwzorowania
+silnie nieekspansywne.
+Wprowadzamy
+odbite rezolwenty
+\(R_A=2J_A-I\)
+i \(R_B=2J_B-I\).
+Ich nieekspansywność
+wynika z
+\atlasref{AWY-23::awy:thm:firm-nonexp-equivalences}{AWY-23: charakteryzacji silnej nieekspansywności}.
+
+\begin{definicja}[Rozszczepienie Douglasa--Rachforda]
+\label{prmo:def:douglas-rachford}
+Dla \(z_0\in\mathbb R^n\)
+definiujemy
+\[
+ \begin{aligned}
+ x_k&=J_A z_k,\\
+ y_k&=J_B(2x_k-z_k),\\
+ z_{k+1}&=z_k+y_k-x_k.
+ \end{aligned}
+\]
+Równoważnie
+\(z_{k+1}=Tz_k\),
+gdzie
+\[
+ T=\tfrac12(I+R_B R_A).
+\]
+\end{definicja}
+
+Równoważność
+wynika z
+\(R_B R_A z=2J_B(2J_Az-z)-(2J_Az-z)\).
+W szczególności
+\(T\) jest silnie
+nieekspansywne,
+ponieważ
+\(R_B R_A\)
+jest nieekspansywne
+jako złożenie
+odwzorowań
+nieekspansywnych.
+
+\begin{twierdzenie}[Punkty stałe i rozwiązania inkluzji]
+\label{prmo:thm:dr-fixed-points}
+Jeżeli \(z=Tz\),
+to \(x=J_Az\)
+spełnia
+\(0\in A(x)+B(x)\).
+Odwrotnie,
+jeżeli \(x\) spełnia
+tę inkluzję,
+to istnieje
+punkt stały \(z\)
+z \(J_Az=x\).
+\end{twierdzenie}
+\begin{proof}
+Dla punktu stałego
+definicja \(T\) daje
+\(y=x\),
+gdzie
+\(x=J_Az\),
+\(y=J_B(2x-z)\).
+Warunek rezolwenty
+oznacza
+\[
+ (z-x)/\gamma\in A(x),
+ \qquad
+ (2x-z-y)/\gamma\in B(y).
+\]
+Podstawiając
+\(y=x\),
+otrzymujemy dwa
+przeciwne wektory,
+więc zero należy
+do sumy.
+
+Odwrotnie,
+wybieramy
+\(a\in A(x)\)
+i \(b\in B(x)\)
+takie, że \(a+b=0\).
+Niech \(z=x+\gamma a\).
+Z definicji
+rezolwenty
+\(J_Az=x\),
+a ponieważ
+\(2x-z=x+\gamma b\),
+mamy
+\(J_B(2x-z)=x\).
+Zatem
+\(Tz=z\).
+\end{proof}
+
+\begin{twierdzenie}[Zbieżność rozszczepienia w skończonym wymiarze]
+\label{prmo:thm:dr-convergence}
+W podanych
+warunkach iteracje
+\(z_k\) zbiegają
+do punktu stałego
+\(\bar z\).
+Ciągi
+\(x_k\)
+i \(y_k\)
+zbiegają do
+\(J_A\bar z\),
+rozwiązania inkluzji.
+\end{twierdzenie}
+\begin{proof}
+Z poprzedniego
+twierdzenia
+istnieje
+punkt stały
+\(z_*\) operatora \(T\).
+Z silnej
+nieekspansywności,
+korzystając z
+AWY-23, mamy
+\[
+ \|z_{k+1}-z_*\|_2^2+
+             \|z_{k+1}-z_k\|_2^2
+             \leq\|z_k-z_*\|_2^2.
+\]
+Sumowanie
+dowodzi
+ograniczoności
+ciągu oraz
+zbieżności
+\(z_{k+1}-z_k\to0\).
+W skończonym
+wymiarze
+istnieje
+punkt skupienia
+\(\bar z\).
+Odwzorowanie \(T\)
+jest ciągłe,
+więc z
+\(Tz_k-z_k\to0\)
+wynika
+\(T\bar z=\bar z\).
+Nierówność
+odległości
+zastosowana
+do \(\bar z\)
+pokazuje,
+że odległości
+od \(\bar z\)
+są nierosnące.
+Pewien ich
+podciąg dąży
+do zera,
+zatem
+\(z_k\to\bar z\).
+Z ciągłości
+rezolwent
+i relacji
+\(y_k-x_k=z_{k+1}-z_k\)
+mamy
+\(x_k,y_k\to J_A\bar z\).
+\end{proof}
+
+Jeżeli \(A\) i \(B\)
+są podróżniczkami
+właściwych
+półciągłych od dołu
+funkcji wypukłych,
+rezolwenty zastępujemy
+odwzorowaniami
+proksymalnymi
+z
+\atlasref{AWY-23::awy:thm:prox-resolvent}{AWY-23: twierdzenia o reprezentacji proksymalnej}.
+Wtedy inkluzja
+\(0\in\partial f(x)+\partial g(x)\)
+jest wystarczająca
+do minimum \(f+g\).
+Warunek odwrotny
+wymaga właściwego
+warunku kwalifikacji
+do reguły sumy,
+co rozliczono
+w
+\atlasref{AWY-09::awy:thm:subgradient-sum-rule}{AWY-09: regule sumy podróżniczek}.
+
+\section{Rozszczepienie Peacemana--Rachforda i relaksacja}
+
+Odmiana
+Peacemana--Rachforda
+stosuje bezpośrednio
+odwzorowanie odbite:
+\[
+ z_{k+1}=R_B R_A z_k.
+\]
+Możemy też
+interpolować między
+\(I\) a \(S=R_B R_A\):
+\[
+ z_{k+1}=(1-\theta)z_k+\theta S z_k,
+                              \qquad 0<\theta<1.
+\]
+Dla \(\theta=1/2\)
+otrzymujemy
+metodę
+Douglasa--Rachforda.
+
+\begin{stwierdzenie}[Zbieżność stałej relaksacji]
+\label{prmo:prop:dr-relaxation}
+Jeżeli \(S\)
+jest nieekspansywne
+na \(\mathbb R^n\),
+ma punkt stały
+i \(0<\theta<1\),
+to powyższa
+relaksacja zbiega
+do punktu stałego \(S\).
+\end{stwierdzenie}
+\begin{proof}
+Dla
+\(Sz_*=z_*\)
+rozwinięcie
+kwadratu normy
+kombinacji wypukłej
+daje
+\[
+ \begin{aligned}
+ \|z_{k+1}-z_*\|_2^2
+ &=(1-\theta)\|z_k-z_*\|_2^2+
+                \theta\|Sz_k-z_*\|_2^2\\
+ &\quad-\theta(1-\theta)\|Sz_k-z_k\|_2^2\\
+ &\leq\|z_k-z_*\|_2^2-
+                 \theta(1-\theta)\|Sz_k-z_k\|_2^2.
+ \end{aligned}
+\]
+Sumowanie,
+niezerowość
+\(\theta(1-\theta)\)
+i skończony
+wymiar dają
+\(Sz_k-z_k\to0\)
+oraz punkt skupienia
+będący punktem
+stałym \(S\).
+Nierosnąca odległość
+do tego punktu
+i podciąg zbieżny,
+tak jak w
+Twierdzeniu~\ref{prmo:thm:dr-convergence},
+dają zbieżność
+całego ciągu.
+\end{proof}
+
+\begin{przyklad}[Brak zbieżności bez uśrednienia]
+\label{prmo:ex:pr-oscillation}
+Na \(\mathbb R\)
+niech \(A\) będzie
+stożkiem normalnym
+do zbioru
+\(\{0\}\),
+czyli
+\(A(0)=\mathbb R\)
+i \(A(x)=\varnothing\)
+dla \(x\ne0\).
+Niech \(B\) będzie
+operatorem zerowym.
+Oba są
+maksymalnie monotoniczne
+jako podróżniczki
+właściwych
+domkniętych funkcji
+wypukłych
+(odpowiednio
+wskaźnika i funkcji
+zerowej;
+zob.
+\atlasref{AWY-22::awy:thm:subgradient-maximal-banach}{AWY-22: twierdzenie o maksymalnej monotoniczności podróżniczki}).
+Rezolwenty to
+\(J_A=0\)
+i \(J_B=I\).
+Stąd
+\(R_B R_A=-I\).
+Metoda
+Peacemana--Rachforda
+daje
+\(z_{k+1}=-z_k\),
+a więc dla
+\(z_0\ne0\)
+nie jest zbieżna,
+chociaż problem
+inkluzji ma
+rozwiązanie zero.
+Metoda
+Douglasa--Rachforda
+daje od razu
+\(z_1=0\).
+\end{przyklad}
+
+\section{Naprzemienna metoda mnożników}
+
+Rozważmy
+dwublokowy problem
+\[
+ \min_{x\in\mathbb R^n,z\in\mathbb R^m}
+       \big(f(x)+g(z)\big)
+       \quad\text{przy }Ax+Bz=c,
+\]
+gdzie
+\(A\in\mathbb R^{p\times n}\),
+\(B\in\mathbb R^{p\times m}\),
+\(c\in\mathbb R^p\),
+\(f\) i \(g\)
+są właściwe,
+wypukłe i
+półciągłe od dołu.
+W tej części
+A i B
+są macierzami
+ograniczeń,
+nie operatorami
+monotonicznymi
+z poprzednich sekcji.
+
+Dla
+\(\rho>0\)
+rozszerzony
+lagranżjan
+ma postać
+\[
+ \mathcal L_\rho(x,z,y)=
+ f(x)+g(z)+\langle y,Ax+Bz-c\rangle+
+                           \tfrac\rho2\|Ax+Bz-c\|_2^2 .
+\]
+Składnik kwadratowy
+karze naruszenie
+równości,
+a mnożnik
+\(y\in\mathbb R^p\)
+ma być aktualizowany
+odpowiednio do błędu
+dopuszczalności.
+
+\begin{definicja}[Naprzemienna metoda mnożników ADMM]
+\label{prmo:def:admm}
+Dla danych
+\(z^0\in\operatorname{dom}g\)
+i \(y^0\in\mathbb R^p\)
+wyznaczamy iteracje
+\[
+ \begin{aligned}
+ x^{k+1}&\in\operatorname{argmin}_x
+                           \mathcal L_\rho(x,z^k,y^k),\\
+ z^{k+1}&\in\operatorname{argmin}_z
+                           \mathcal L_\rho(x^{k+1},z,y^k),\\
+ y^{k+1}&=y^k+\rho(Ax^{k+1}+Bz^{k+1}-c).
+ \end{aligned}
+\]
+Zakładamy istnienie
+minimizatorów
+podproblemów
+na każdej iteracji.
+\end{definicja}
+
+Nazwa ADMM
+jest skrótem od
+angielskiego
+alternating direction
+method of multipliers.
+Nie wykonujemy
+wspólnej
+minimalizacji całego
+lagranżjanu
+względem obu bloków,
+lecz kolejno
+względem \(x\),
+a następnie \(z\),
+przy świeżej
+wartości \(x\).
+
+Dla skalowanego
+mnożnika
+\(u^k=y^k/\rho\)
+dopełnienie
+kwadratu daje
+równoważne równania:
+\[
+ \begin{aligned}
+ x^{k+1}&\in\operatorname{argmin}_x
+       \left(f(x)+\tfrac\rho2\|Ax+Bz^k-c+u^k\|_2^2\right),\\
+ z^{k+1}&\in\operatorname{argmin}_z
+       \left(g(z)+\tfrac\rho2\|Ax^{k+1}+Bz-c+u^k\|_2^2\right),\\
+ u^{k+1}&=u^k+Ax^{k+1}+Bz^{k+1}-c.
+ \end{aligned}
+\]
+
+\section{Residua i gwarancja zbieżności ADMM}
+
+W problemie
+dwublokowym
+definiujemy
+residuum pierwotne
+i dualne:
+\[
+ r^{k+1}=Ax^{k+1}+Bz^{k+1}-c,
+ \qquad
+ s^{k+1}=\rho A^{\mathsf T}B(z^{k+1}-z^k).
+\]
+Pierwsze
+mierzy naruszenie
+ograniczenia,
+drugie błąd
+jednego z warunków
+stacjonarności.
+
+\begin{lemat}[Warunki stacjonarności iteracji ADMM]
+\label{prmo:lem:admm-optimality}
+Dla powyższej
+metody zachodzi
+\[
+ \begin{aligned}
+ s^{k+1}&\in\partial f(x^{k+1})+A^{\mathsf T}y^{k+1},\\
+ 0&\in\partial g(z^{k+1})+B^{\mathsf T}y^{k+1}.
+ \end{aligned}
+\]
+\end{lemat}
+\begin{proof}
+Warunki
+optymalności
+obu wypukłych
+podproblemów
+z reguły sumy
+podróżniczek
+(AWY-09) mają
+postać
+\[
+ \begin{aligned}
+ 0&\in\partial f(x^{k+1})+
+           A^{\mathsf T}\big(y^k+
+                   \rho(Ax^{k+1}+Bz^k-c)\big),\\
+ 0&\in\partial g(z^{k+1})+
+           B^{\mathsf T}\big(y^k+\rho r^{k+1}\big).
+ \end{aligned}
+\]
+Części kwadratowe
+są skończone,
+wypukłe i ciągłe,
+więc reguła sumy
+ma zastosowanie.
+Podstawiając
+\(y^{k+1}=y^k+\rho r^{k+1}\),
+w pierwszym
+równaniu otrzymujemy
+\(y^{k+1}-\rho B(z^{k+1}-z^k)\)
+w nawiasie,
+co daje
+żądane residuum.
+Drugie równanie
+ma już właściwą
+postać.
+\end{proof}
+
+Gwarancję
+zbieżności oprzemy
+na istnieniu
+punktu siodłowego
+zwykłego lagranżjanu
+\(\mathcal L_0(x,z,y)=f(x)+g(z)+\langle y,Ax+Bz-c\rangle\).
+Jest to
+silniejsze
+założenie niż
+samo istnienie
+minimum problemu
+pierwotnego.
+Szczegóły
+warunków
+kwalifikacji
+i punktów
+siodłowych
+omówiono w
+\atlasref{AWY-18::awy:thm:lagrangian-saddle-optimality}{AWY-18: twierdzeniu o optymalności siodłowej}.
+
+\begin{twierdzenie}[Zbieżność dwublokowego ADMM]
+\label{prmo:thm:admm-residual-convergence}
+Załóżmy, że
+funkcje \(f,g\)
+są właściwe,
+wypukłe i
+półciągłe od dołu,
+istnieje
+punkt siodłowy
+\((x_*,z_*,y_*)\)
+zwykłego lagranżjanu
+\(\mathcal L_0\),
+przy czym
+\(x_*\in\operatorname{dom}f\)
+i \(z_*\in\operatorname{dom}g\),
+a każdy
+podproblem ADMM
+posiada
+minimizator.
+Niech
+\(p_*=f(x_*)+g(z_*)\)
+i \(p^{k+1}=f(x^{k+1})+g(z^{k+1})\).
+Wtedy
+\[
+ r^k\to0,\qquad s^k\to0,
+ \qquad p^k\to p_*.
+\]
+Nie wymaga się
+jednoznaczności
+minimizatorów
+podproblemów.
+\end{twierdzenie}
+\begin{proof}
+Oznaczmy
+\[
+ d^{k+1}=B(z^{k+1}-z^k),
+ \qquad
+ e^{k+1}=B(z^{k+1}-z_*).
+\]
+Z punktu siodłowego
+wynika
+\(Ax_*+Bz_*=c\)
+i
+\[
+ p_*\leq p^{k+1}
+                   +\langle y_*,r^{k+1}\rangle.
+\]
+Z drugiej strony,
+używając subgradientów
+z Lematu~\ref{prmo:lem:admm-optimality},
+otrzymujemy
+\[
+ \begin{aligned}
+ f(x_*)&\geq f(x^{k+1})+
+ \langle y^{k+1}-\rho d^{k+1},A(x^{k+1}-x_*)\rangle,\\
+ g(z_*)&\geq g(z^{k+1})+
+                 \langle y^{k+1},B(z^{k+1}-z_*)\rangle .
+ \end{aligned}
+\]
+Sumujemy
+i podstawiamy
+\(A(x^{k+1}-x_*)=r^{k+1}-e^{k+1}\).
+Stąd
+\[
+ \begin{aligned}
+ p^{k+1}-p_*
+ &\leq-\langle y^{k+1},r^{k+1}\rangle
+       +\rho\langle d^{k+1},r^{k+1}-e^{k+1}\rangle.
+ \end{aligned}
+\]
+Porównując
+z dolnym
+oszacowaniem
+z punktu siodłowego,
+dostajemy
+\[
+ 0\leq
+ -\langle y^{k+1}-y_*,r^{k+1}\rangle
+ +\rho\langle d^{k+1},r^{k+1}\rangle
+ -\rho\langle d^{k+1},e^{k+1}\rangle.
+\]
+
+Dla \(k\geq1\)
+wiemy ponadto,
+że
+\(-B^{\mathsf T}y^k\in\partial g(z^k)\)
+i
+\(-B^{\mathsf T}y^{k+1}\in\partial g(z^{k+1})\).
+Z monotoniczności
+podróżniczki
+(zob. \atlasref{AWY-08::awy:prop:subgradient-minimum-monotonicity}{AWY-08: stwierdzenie o monotoniczności podróżniczki})
+\[
+ 0\leq-\langle y^{k+1}-y^k,
+                              B(z^{k+1}-z^k)\rangle
+      =-\rho\langle r^{k+1},d^{k+1}\rangle.
+\]
+W szczególności
+środkowy człon
+poprzedniego
+oszacowania
+jest niedodatni.
+Otrzymujemy
+\[
+ 2\langle y^{k+1}-y_*,r^{k+1}\rangle+
+                2\rho\langle d^{k+1},e^{k+1}\rangle\leq0.
+\]
+Używamy
+\(y^{k+1}-y^k=\rho r^{k+1}\)
+oraz
+\(d^{k+1}=e^{k+1}-e^k\)
+i rozwijamy
+kwadraty norm.
+Dla potencjału
+\[
+ V^k=\frac1\rho\|y^k-y_*\|_2^2+
+                                  \rho\|B(z^k-z_*)\|_2^2
+\]
+dostajemy
+\[
+ V^{k+1}-V^k\leq
+              -\rho\|r^{k+1}\|_2^2-
+                         \rho\|d^{k+1}\|_2^2
+                               \qquad(k\geq1).
+\]
+Ponieważ
+\(V^k\geq0\),
+szeregi kwadratów
+norm \(r\) i \(d\)
+są zbieżne.
+Zatem
+\(r^k\to0\)
+oraz \(d^k\to0\),
+a z definicji
+\(s^k=\rho A^{\mathsf T}d^k\to0\).
+Ponadto
+\((y^k)\)
+i \((e^k)\)
+są ograniczone
+z nierosnącego
+potencjału.
+Na koniec
+dwa początkowe
+oszacowania
+implikują
+\[
+ -\langle y_*,r^{k+1}\rangle
+ \leq p^{k+1}-p_*
+ \leq-\langle y^{k+1},r^{k+1}\rangle
+       +\rho\langle d^{k+1},r^{k+1}-e^{k+1}\rangle.
+\]
+Obie strony
+dążą do zera
+na mocy
+otrzymanych
+ograniczeń i
+zbieżności
+residuów.
+Wobec tego
+\(p^k\to p_*\).
+\end{proof}
+
+Twierdzenie
+nie oznacza
+bez dodatkowych
+założeń zbieżności
+całych ciągów
+\((x^k)\)
+i \((z^k)\);
+w szczególności
+ograniczoność
+\((Bz^k)\)
+nie daje
+ograniczoności
+\((z^k)\),
+jeżeli \(B\)
+ma niezerowe
+jądro.
+Potwierdzenie
+małych residuów
+jest istotne
+w praktycznej
+kontroli dokładności,
+ale nie daje
+automatycznie
+górnej granicy
+odległości do
+rozwiązania bez
+warunku stabilności.
+Dowód dotyczy
+dwóch bloków.
+Dla trzech
+lub większej
+liczby bloków
+proste naprzemienne
+rozszerzenie schematu
+nie jest objęte
+tym twierdzeniem:
+wyraz
+\(B(z^{k+1}-z^k)\)
+i redukcje
+potencjałowe
+mają konkretną
+dwublokową strukturę.
+
+\section{Przykład konsensusu}
+
+\begin{przyklad}[Dwa skalary z warunkiem konsensusu]
+\label{prmo:ex:admm-consensus}
+Rozważmy
+\[
+ \min_{x=z}
+           \left(\tfrac12x^2+(z-3)^2\right).
+\]
+Sprowadzenie
+do jednej zmiennej
+daje minimum
+w \(x_*=z_*=2\).
+Dla ograniczenia
+\(x-z=0\)
+mnożnik
+siodłowy to
+\(y_*=-2\).
+Przy \(\rho=1\)
+skalowana metoda
+ADMM ma iteracje
+\[
+ x^{k+1}=\frac{z^k-u^k}2,
+ \quad
+ z^{k+1}=\frac{6+x^{k+1}+u^k}3,
+ \quad
+ u^{k+1}=u^k+x^{k+1}-z^{k+1}.
+\]
+Są to rozwiązania
+dwóch ściśle
+wypukłych
+podproblemów:
+zerowanie pochodnych
+daje pierwsze
+dwa równania.
+Z drugiego
+i trzeciego
+wynika
+\(u^{k+1}=2z^{k+1}-6\).
+Niech
+\(z^0=1,u^0=0\).
+W pierwszej
+iteracji
+\(x^1=1/2\),
+\(z^1=13/6\),
+\(u^1=-5/3\).
+Dla \(k\geq1\)
+mamy
+\[
+ x^{k+1}=3-z^k/2,
+ \qquad z^{k+1}=1+z^k/2.
+\]
+Stąd
+\[
+ z^k-2=\tfrac16(1/2)^{k-1}
+                           \qquad(k\geq1)
+\]
+i \(x^k,z^k\to2\),
+\(u^k\to-2\).
+Dla \(k\geq1\)
+\[
+ r^{k+1}=x^{k+1}-z^{k+1}=-(z^k-2),
+ \qquad
+ s^{k+1}=z^k-z^{k+1}=(z^k-2)/2.
+\]
+Oba residua
+dążą więc
+geometrycznie do
+zera w tym
+konkretnym przykładzie.
+Ogólne twierdzenie
+nie daje takiego
+tempa bez
+dodatkowych założeń.
+\end{przyklad}
+
+\begin{center}
+\begin{minipage}{0.94\linewidth}
+\centering
+\begin{tikzpicture}[x=.65cm,y=1cm,>=stealth]
+\draw[gray!85!black,->] (0,-3.3)--(0,.35) node[above] {\(\log_{10}|\cdot|\)};
+\draw[gray!85!black,->] (0,0)--(9.7,0) node[right] {\(k\)};
+\foreach \k in {2,4,6,8}
+ {\draw (\k,.05)--(\k,-.05) node[above=3pt] {\scriptsize\k};}
+\foreach \h in {1,2,3}
+ {\node[left] at (0,-\h) {\scriptsize\(-\h\)};
+  \draw[gray!20] (.08,-\h)--(9,-\h);}
+\draw[blue!75!black,thick,domain=2:9,samples=8]
+ plot (\x,{(ln(1/6)+(\x-2)*ln(.5))/ln(10)});
+\draw[orange!80!black,thick,domain=2:9,samples=8]
+ plot (\x,{(ln(1/12)+(\x-2)*ln(.5))/ln(10)});
+\node[blue!75!black,right] at (5,-1.4) {\scriptsize \(|r^k|\)};
+\node[orange!80!black,right] at (4.4,-2.2) {\scriptsize \(|s^k|\)};
+\end{tikzpicture}
+
+\small Logarytmy modułów residuów
+w przykładzie konsensusu
+dla \(k\geq2\).
+\end{minipage}
+\end{center}
+
+W zadaniach
+złożonych
+model konsensusu
+lub zmienne pomocnicze
+mogą prowadzić
+do łatwiejszych
+podproblemów
+proksymalnych.
+W następnym rozdziale
+przejdziemy do
+metod
+prymalno-dualnych,
+w których zmienne
+pierwotne i mnożniki
+są aktualizowane
+w bardziej
+symetryczny sposób.

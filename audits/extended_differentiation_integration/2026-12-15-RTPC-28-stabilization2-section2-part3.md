@@ -1,0 +1,15 @@
+# RTPC-28 — druga stabilizacja sekcji 2, partia 3 (15.12.2026)
+
+Kontynuacja 2026-12-15-RTPC-28-stabilization2-section2-part2.md. Blob wejściowy i końcowy b3118b954d674197140c7889836bdbc89700bc57. Zakres: alternatywny dowód implikacji (3)=> (1) w thm:rnp-lipschitz15b przez część bezatomową. Jeden dowód, bez ponawiania głównego dowodu.
+
+- Zmiana miary — PASS: redukcja do miary wariacji, wybór przedstawicieli na pierwotnej sigma-algebrze także dla niezupełnej miary, zachowanie silnej mierzalności iloczynu, równość norm L1 po zmianie miary i tożsamość całek najpierw dla funkcji prostych, następnie z ciągłości. Zbiory zerowe na {w>0} poprawnie rozliczone.
+- Rozkład atomowy — PASS: klasy atomów modulo zbiory zerowe są co najwyżej przeliczalne, rozłącznienie przedstawicieli zachowuje atomowość, dopełnienie nie zawiera atomu. Gęstość na atomach jest punktową i L1-granicą sum częściowych; reprezentacja po każdym mierzalnym C z addytywności. Uwzględniono brak atomów i zerową miarę części bezatomowej.
+- Podziały — PASS: negacja warunku Cauchy'ego dla sieci, wspólne rozdrobnienie i kontrakcje uśredniania dają dolne ograniczenie skoku epsilon/2; dalsze rozdrobnienie nie zmniejsza skoku względem pi_n. Bezatomowość zapewnia maksymalną miarę komórek dążącą do zera. Komórki zerowe pominięte jedynie w kodowaniu.
+- Kodowanie — PASS: zagnieżdżone półotwarte przedziały z zachowanymi długościami i wartościami, identyczność norm skoków L1. Funkcja F na gęstym zbiorze końców jest dobrze określona przez addytywność i ma stałą Lipschitza 1. Zupełność X zapewnia jednoznaczne przedłużenie na cały przedział, a jego przyrosty są dokładnie wartościami nu na komórkach.
+- Sprzeczność — PASS: przeskalowanie do [0,1] i założenie (3) dają pochodną normową prawie wszędzie; lemat Newtona–Leibniza identyfikuje h_n z uśrednieniami pochodnej v. Gęstość funkcji ciągłych w L1 uzasadniona przez regularność Lebesgue'a i przybliżanie funkcji charakterystycznych, również w przypadkach K pustego i U równego całemu przedziałowi. Kontrakcja i moduł ciągłości dają ||h_n-v||_1≤2delta+M omega_phi(m_n), stąd zbieżność L1 sprzeczna z dolnym ograniczeniem skoków. Połączenie obu części i zmiana miary zamykają dowód.
+
+Siedem różnych celów odsyłaczy potwierdzono: pięć lokalnych (rtpc:lem:rnp-partition, rtpc:lem:nonatomic-divisibility, rtpc:lem:FTC-Lipschitz-Banach, rtpc:eq:rnp-interval-average, rtpc:eq:rnp-partition-jumps), rtpc:thm:bochner-arbitrary-measure w RTPC-22 (blob 0fd7a8e40ecd2149f495e405b1580a33b9b29aff) i rtpc:lem:vector-variation-ac w RTPC-27 (blob 9e3e3c4ddb940d4f6d9f3fd16984dd8030a05e77). Brak zmian, bez pełnego resolvera i CI/PDF.
+
+Stan: druga runda 14/36 jednostek, 13/27 dowodów, 1/5 przykładów. Dotychczas bez korekt w drugiej rundzie. Czyste globalne stabilizacje 0/2 do odbioru pełnego przebiegu, DG-01 in_progress, E0.
+
+**RTPC-28 — Następnie:** druga stabilizacja sekcji 2, partia 4 — dziedziczenie RNP oraz kontrprzykłady krzywych Lipschitza w C([0,1]) i L1([0,1]). Trzy jednostki, jeden dowód i dwa przykłady. Bez ponawiania partii 1–3.

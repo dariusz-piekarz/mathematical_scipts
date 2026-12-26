@@ -1,0 +1,842 @@
+% PRMO-27
+\chapter{Algorytmy prymalno-dualne i siodłowe}
+\label{prmo:ch:primal-dual-saddle}
+\providecommand{\atlasref}[2]{#2}
+
+W poprzednim rozdziale
+aktualizowaliśmy
+zmienne obu
+bloków i mnożnik
+ograniczenia.
+W problemach
+siodłowych możemy
+aktualizować
+jednocześnie
+zmienną minimalizowaną
+i maksymalizowaną.
+W odróżnieniu
+od zwykłej
+minimalizacji
+wypukłej,
+operator stowarzyszony
+z problemem
+siodłowym może
+być monotoniczny,
+lecz nie gradientowy.
+
+\section{Siodło i proksymalny algorytm prymalno-dualny}
+
+Niech
+\(K:\mathbb R^n\to\mathbb R^m\)
+będzie odwzorowaniem
+liniowym,
+a
+\(g:\mathbb R^n\to\mathbb R\cup\{+\infty\}\)
+i
+\(q:\mathbb R^m\to\mathbb R\cup\{+\infty\}\)
+właściwymi,
+wypukłymi,
+półciągłymi od dołu
+funkcjami.
+Rozważamy
+funkcję siodłową
+\[
+ \mathcal L(x,y)=g(x)+\langle Kx,y\rangle-q(y)
+\]
+dla
+\(x\in\operatorname{dom}g\)
+i \(y\in\operatorname{dom}q\).
+Niech istnieje
+punkt siodłowy
+\((x_*,y_*)\)
+spełniający
+\[
+ \mathcal L(x_*,y)
+ \leq\mathcal L(x_*,y_*)
+ \leq\mathcal L(x,y_*)
+ \qquad
+ (x\in\operatorname{dom}g,\ y\in\operatorname{dom}q).
+\]
+Jest to
+silniejsze
+założenie od
+samej równości
+wartości minimaksu,
+zob.
+\atlasref{AWY-19::awy:ex:minimax-equality-no-saddle}{AWY-19: przykład równości minimaksu bez punktu siodłowego}.
+Dla \(q=h^*\),
+gdzie \(h\) jest
+właściwa, wypukła
+i półciągła od dołu,
+supremum względem
+\(y\) wynosi
+\(g(x)+h(Kx)\),
+dzięki
+\atlasref{AWY-12::awy:thm:fenchel-moreau-lcs}{AWY-12: twierdzeniu Fenchela--Moreau}.
+Przedstawiony
+schemat jest więc
+użyteczny dla
+optymalizacji
+sumy złożonej
+z odwzorowaniem
+liniowym.
+
+\begin{definicja}[Hybrydowa metoda prymalno-dualna PDHG]
+\label{prmo:def:pdhg}
+Dla \(\tau,\sigma>0\)
+oraz
+\(x^{-1}=x^0\in\operatorname{dom}g\),
+\(y^0\in\operatorname{dom}q\)
+definiujemy
+\[
+ \begin{aligned}
+ \bar x^k&=2x^k-x^{k-1},\\
+ y^{k+1}&=\operatorname{prox}_{\sigma q}(y^k+\sigma K\bar x^k),\\
+ x^{k+1}&=\operatorname{prox}_{\tau g}
+                      (x^k-\tau K^{\mathsf T}y^{k+1})
+                            \qquad(k\geq0).
+ \end{aligned}
+\]
+\end{definicja}
+
+Jest to
+prymalno-dualny
+algorytm hybrydowego
+gradientu
+(ang. primal-dual
+hybrid gradient),
+w wersji
+z pełną
+ekstrapolacją
+zmiennej pierwotnej.
+Odwzorowania
+proksymalne są
+wszędzie określone
+na mocy
+\atlasref{AWY-23::awy:thm:prox-resolvent}{AWY-23: twierdzenia o proksymalnej reprezentacji rezolwenty}.
+Nie zakładamy
+różniczkowalności
+\(g\) ani \(q\).
+
+\section{Potencjał i luka ergodyczna PDHG}
+
+\begin{twierdzenie}[Tempo ergodyczne PDHG]
+\label{prmo:thm:pdhg-ergodic}
+Załóżmy
+\(\tau\sigma\|K\|_2^2<1\).
+Dla \(N\geq1\)
+oznaczmy
+\[
+ X_N=\frac1N\sum_{k=0}^{N-1}x^{k+1},
+ \qquad
+ Y_N=\frac1N\sum_{k=0}^{N-1}y^{k+1}.
+\]
+Wtedy dla każdych
+\(x\in\operatorname{dom}g\),
+\(y\in\operatorname{dom}q\)
+\[
+ \mathcal L(X_N,y)-\mathcal L(x,Y_N)
+ \leq\frac1N
+       \left(\frac{\|x^0-x\|_2^2}{2\tau}+
+                         \frac{\|y^0-y\|_2^2}{2\sigma}\right).
+\]
+Ponadto przy
+istnieniu punktu
+siodłowego
+cały ciąg
+\((x^k,y^k)\)
+zbiega do
+pewnego punktu
+siodłowego.
+\end{twierdzenie}
+\begin{proof}
+Niech
+\(\delta x^k=x^k-x^{k-1}\),
+\(\delta y^{k+1}=y^{k+1}-y^k\).
+Warunki proksymalne
+dają
+\[
+ \begin{aligned}
+ -\delta x^{k+1}/\tau-K^{\mathsf T}y^{k+1}
+                             &\in\partial g(x^{k+1}),\\
+ -\delta y^{k+1}/\sigma+K\bar x^k
+                             &\in\partial q(y^{k+1}).
+ \end{aligned}
+\]
+Z nierówności
+subgradientowych
+dla punktów
+testowych x,y
+otrzymujemy
+\[
+ \begin{aligned}
+ g(x^{k+1})-g(x)&\leq
+    \langle-\delta x^{k+1}/\tau-K^{\mathsf T}y^{k+1},x^{k+1}-x\rangle,\\
+ q(y^{k+1})-q(y)&\leq
+   \langle-\delta y^{k+1}/\sigma+K\bar x^k,y^{k+1}-y\rangle .
+ \end{aligned}
+\]
+Dodajmy wyrazy
+liniowe potrzebne
+do uzyskania
+luki
+\(\mathcal L(x^{k+1},y)-\mathcal L(x,y^{k+1})\).
+Po redukcji
+wyrazów z K
+i rozwinięciu
+kwadratów norm
+mamy
+\[
+ \begin{aligned}
+ &\mathcal L(x^{k+1},y)-\mathcal L(x,y^{k+1})\\
+ &\leq E_k-E_{k+1}
+              -\tfrac1{2\tau}\|\delta x^{k+1}\|_2^2
+              -\tfrac1{2\sigma}\|\delta y^{k+1}\|_2^2
+              +\langle K(\bar x^k-x^{k+1}),y^{k+1}-y\rangle,
+ \end{aligned}
+\]
+gdzie
+\[
+ E_k=\frac{\|x^k-x\|_2^2}{2\tau}
+                       +\frac{\|y^k-y\|_2^2}{2\sigma}.
+\]
+Ponieważ
+\(\bar x^k-x^{k+1}=\delta x^k-\delta x^{k+1}\),
+ostatni składnik
+można zapisać jako
+\[
+ \begin{aligned}
+ &\langle K\delta x^k,y^k-y\rangle
+       -\langle K\delta x^{k+1},y^{k+1}-y\rangle\\
+ &\qquad+\langle K\delta x^k,\delta y^{k+1}\rangle.
+ \end{aligned}
+\]
+Wprowadzamy
+\(c=\sqrt{\tau\sigma}\|K\|_2\in[0,1)\).
+Z nierówności
+\(2ab\leq a^2+b^2\)
+otrzymujemy
+\[
+ \langle K\delta x^k,\delta y^{k+1}\rangle
+ \leq\frac{c}{2\tau}\|\delta x^k\|_2^2+
+                     \frac{c}{2\sigma}\|\delta y^{k+1}\|_2^2.
+\]
+Niech teraz
+\[
+ P_k(x,y)=E_k+\langle K\delta x^k,y^k-y\rangle
+                                +\frac{c}{2\tau}\|\delta x^k\|_2^2.
+\]
+Z poprzednich
+nierówności
+wynika
+\[
+ \begin{aligned}
+ \mathcal L(x^{k+1},y)-\mathcal L(x,y^{k+1})
+ &\leq P_k(x,y)-P_{k+1}(x,y)\\
+ &\quad-\tfrac{1-c}{2\tau}\|\delta x^{k+1}\|_2^2
+       -\tfrac{1-c}{2\sigma}\|\delta y^{k+1}\|_2^2.
+ \end{aligned}
+\]
+Ponadto stosując
+tę samą nierówność
+do iloczynu w
+\(P_k\), otrzymujemy
+\[
+ P_k(x,y)\geq
+ \frac{\|x^k-x\|_2^2}{2\tau}
+               +\frac{1-c}{2\sigma}\|y^k-y\|_2^2\geq0.
+\]
+Dla \(k=0\)
+mamy \(\delta x^0=0\)
+i \(P_0=E_0\).
+Sumowanie
+nierówności luki
+od \(k=0\)
+do \(N-1\)
+oraz wypukłość
+w pierwszym
+argumencie
+i wklęsłość w drugim
+dają
+\[
+ \begin{aligned}
+ N(\mathcal L(X_N,y)-\mathcal L(x,Y_N))
+ &\leq\sum_{k=0}^{N-1}
+           (\mathcal L(x^{k+1},y)-\mathcal L(x,y^{k+1}))\\
+ &\leq P_0(x,y).
+ \end{aligned}
+\]
+To pierwsza
+teza.
+
+Wybierając teraz
+\((x,y)=(x_*,y_*)\),
+mamy nieujemne
+luki w każdym
+kroku.
+Zatem \(P_k(x_*,y_*)\)
+jest nierosnący,
+iteracje są
+ograniczone,
+a sumy
+kwadratów
+obu przyrostów
+są skończone.
+W szczególności
+\(\delta x^k,\delta y^k\to0\).
+Wybieramy punkt
+skupienia
+\((\widehat x,\widehat y)\).
+Stosując
+domkniętość
+grafów podróżniczek,
+która wynika z
+\atlasref{AWY-22::awy:thm:subgradient-maximal-banach}{AWY-22: twierdzenia o maksymalnej monotoniczności podróżniczki}
+oraz
+\atlasref{AWY-22::awy:prop:maximal-graph-closure}{AWY-22: stwierdzenia o domkniętości grafu},
+przechodzimy
+do granicy
+w warunkach
+proksymalnych:
+\[
+ -K^{\mathsf T}\widehat y\in\partial g(\widehat x),
+ \qquad K\widehat x\in\partial q(\widehat y).
+\]
+Nierówności
+subgradientowe
+dla \(g\) i \(q\)
+implikują
+nierówności siodła
+dla
+\((\widehat x,\widehat y)\).
+Podstawiając
+ten punkt siodłowy
+do potencjału,
+mamy
+nierosnący
+\(P_k(\widehat x,\widehat y)\geq0\)
+i podciąg
+dążący do zera
+(zbieżność punktów
+i zanik przyrostów
+na podciągu).
+Cały potencjał
+dąży więc
+do zera,
+a jego dolne
+oszacowanie
+wymusza zbieżność
+całego ciągu
+do
+\((\widehat x,\widehat y)\).
+\end{proof}
+
+Powyższe oszacowanie
+dotyczy dowolnego
+ustalonego
+punktu testowego
+\((x,y)\).
+Jeżeli interesuje
+nas supremum
+luki względem
+całej przestrzeni
+testowej,
+prawa strona
+może być
+nieograniczona.
+Jednolity
+certyfikat
+otrzymujemy
+na ograniczonych
+zbiorach punktów
+testowych.
+Wynik nie
+gwarantuje zatem
+skończonej
+pełnej luki siodłowej
+w każdym
+problemie
+nieograniczonym.
+
+\section{Nierówność wariacyjna i ekstragradient}
+
+Niech
+\(C\subseteq\mathbb R^d\)
+będzie niepustym,
+domkniętym
+i wypukłym
+zbiorem,
+a
+\(A:C\to\mathbb R^d\)
+monotonicznym
+operatorem
+\(L\)-Lipschitzowskim
+dla \(L>0\).
+Szukamy rozwiązania
+nierówności
+wariacyjnej
+\[
+ z_*\in C,\qquad
+ \langle A(z_*),u-z_*\rangle\geq0
+                               \quad(u\in C).
+\]
+Jest to specjalizacja
+\atlasref{AWY-28::awy:def:variational-inequality}{AWY-28: definicji nierówności wariacyjnej}.
+Zakładamy istnienie
+rozwiązania.
+Monotoniczność
+operatora A
+nie musi oznaczać,
+że A jest
+gradientem
+funkcji wypukłej.
+
+\begin{definicja}[Metoda ekstragradientu Korpelewicza]
+\label{prmo:def:extragradient}
+Dla \(z^0\in C\)
+i \(\alpha>0\)
+definiujemy
+\[
+ w^k=P_C(z^k-\alpha A(z^k)),
+ \qquad z^{k+1}=P_C(z^k-\alpha A(w^k)).
+\]
+\end{definicja}
+
+\begin{twierdzenie}[Zbieżność i luka ekstragradientu]
+\label{prmo:thm:extragradient}
+Jeżeli
+\(0<\alpha<1/L\),
+to \((z^k)\)
+zbiega
+do rozwiązania
+nierówności
+wariacyjnej.
+Dla
+\(\bar w_N=N^{-1}\sum_{k=0}^{N-1}w^k\)
+i każdego \(u\in C\)
+\[
+ \langle A(u),\bar w_N-u\rangle
+                     \leq\frac{\|z^0-u\|_2^2}{2\alpha N}.
+\]
+\end{twierdzenie}
+\begin{proof}
+W pojedynczym
+kroku piszemy
+\(z=z^k\),
+\(w=w^k\)
+i \(z^+=z^{k+1}\).
+Z
+\atlasref{GWY-04::gwy:thm:projection-variational}{GWY-04: nierówności wariacyjnej rzutu}
+\(z^+=P_C(z-\alpha A(w))\)
+otrzymujemy
+\[
+ 2\alpha\langle A(w),z^+-u\rangle
+ \leq\|z-u\|_2^2-\|z^+-u\|_2^2-\|z^+-z\|_2^2.
+\]
+Aby przejść do
+iloczynu skalarnego
+z \(w-u\),
+dodajemy
+\(2\alpha\langle A(w),w-z^+\rangle\).
+Rzut definiujący
+w daje
+\[
+ \langle z-\alpha A(z)-w,z^+-w\rangle\leq0,
+\]
+więc
+\[
+ 2\alpha\langle A(z),w-z^+\rangle
+                  \leq2\langle z-w,w-z^+\rangle.
+\]
+Łączymy obie
+nierówności i
+rozwijamy
+\(\|z^+-z\|_2^2\);
+otrzymujemy
+\[
+ \begin{aligned}
+ 2\alpha\langle A(w),w-u\rangle
+ \leq{}&\|z-u\|_2^2-\|z^+-u\|_2^2\\
+ &-\|z-w\|_2^2-\|w-z^+\|_2^2\\
+ &+2\alpha\langle A(w)-A(z),w-z^+\rangle .
+ \end{aligned}
+\]
+Ostatni człon
+jest nie większy
+niż
+\(\alpha L(\|z-w\|_2^2+\|w-z^+\|_2^2)\)
+na mocy
+Lipschitzowskości
+i
+\(2ab\leq a^2+b^2\).
+Zatem
+\[
+ \begin{aligned}
+ 2\alpha\langle A(w),w-u\rangle
+ \leq{}&\|z-u\|_2^2-\|z^+-u\|_2^2\\
+        &-(1-\alpha L)(\|z-w\|_2^2+\|w-z^+\|_2^2).
+ \end{aligned}
+\]
+Dla
+\(u=z_*\)
+monotoniczność
+i warunek
+wariacyjny
+dają
+\[
+ \langle A(w),w-z_*\rangle
+ \geq\langle A(z_*),w-z_*\rangle\geq0.
+\]
+Stąd odległości
+do każdego
+rozwiązania
+są nierosnące,
+a oba rodzaje
+różnic punktów
+mają zbieżne
+szeregi kwadratów.
+Wybieramy
+punkt skupienia
+\(\widehat z\in C\)
+ciągu z.
+Z
+\(z^k-w^k\to0\)
+i ciągłości
+odwzorowania
+\(z\mapsto P_C(z-\alpha A(z))\)
+otrzymujemy
+\(\widehat z=P_C(\widehat z-\alpha A(\widehat z))\).
+Charakteryzacja
+wariacyjna rzutu
+implikuje,
+że jest to
+rozwiązanie
+nierówności
+wariacyjnej.
+Z nierosnących
+odległości do
+tego rozwiązania
+i zbieżnego
+podciągu
+dostajemy
+zbieżność całego
+ciągu.
+
+Dla ogólnego
+\(u\in C\)
+monotoniczność
+daje
+\(\langle A(u),w^k-u\rangle
+ \leq\langle A(w^k),w^k-u\rangle\).
+Sumując
+nierówność krokową
+od \(k=0\) do \(N-1\),
+pomijając
+nieujemne
+kwadraty i
+dzieląc przez
+\(2\alpha N\),
+otrzymujemy
+tezę o luce
+ergodycznej.
+\end{proof}
+
+\section{Mirror-Prox i geometria Bregmana}
+
+Normę kwadratową
+w podproblemach
+rzutowych
+można zastąpić
+dywergencją
+Bregmana.
+Niech
+\(\psi:\mathbb R^d\to\mathbb R\)
+będzie różniczkowalna
+i 1-silnie
+wypukła.
+Użyjemy zapisu
+\[
+ D_\psi(u,z)=\psi(u)-\psi(z)-
+                               \langle\nabla\psi(z),u-z\rangle
+\]
+z
+\atlasref{AWY-25::awy:def:bregman-divergence}{AWY-25: definicji dywergencji Bregmana}.
+W szczególności
+\(D_\psi(u,z)\geq\tfrac12\|u-z\|_2^2\).
+
+Dla \(z\in C\)
+i \(v\in\mathbb R^d\)
+oznaczmy
+\[
+ M_z(v)=\operatorname*{argmin}_{u\in C}
+                   (\langle v,u\rangle+D_\psi(u,z)).
+\]
+Funkcja minimalizowana
+jest ciągła,
+silnie wypukła
+i koercywna,
+więc dla C
+domkniętego
+i wypukłego
+minimum jest
+jedyne.
+Warunek
+optymalności
+\(p=M_z(v)\)
+oraz identyczność
+trzech punktów
+z
+\atlasref{AWY-25::awy:prop:bregman-three-point}{AWY-25: identyczności dla dywergencji Bregmana}
+dają nierówność
+\[
+ \langle v,p-u\rangle\leq
+ D_\psi(u,z)-D_\psi(u,p)-D_\psi(p,z)
+                                  \qquad(u\in C).
+\]
+Istotnie,
+warunek Fermata
+na C daje
+\(\langle v+\nabla\psi(p)-\nabla\psi(z),u-p\rangle\geq0\),
+a prawa strona
+to
+\(\langle\nabla\psi(p)-\nabla\psi(z),u-p\rangle\).
+
+\begin{definicja}[Metoda Mirror-Prox]
+\label{prmo:def:mirror-prox}
+Dla zadanego
+operatora A
+i kroku \(\alpha>0\)
+wprowadzamy
+\[
+ w^k=M_{z^k}(\alpha A(z^k)),
+ \qquad z^{k+1}=M_{z^k}(\alpha A(w^k)).
+\]
+\end{definicja}
+
+Dla
+\(\psi(z)=\|z\|_2^2/2\)
+odwzorowanie
+\(M_z(v)\)
+jest rzutem
+\(P_C(z-v)\),
+więc
+otrzymujemy
+metodę
+ekstragradientu.
+
+\begin{twierdzenie}[Oszacowanie ergodyczne Mirror-Prox]
+\label{prmo:thm:mirror-prox-gap}
+Niech \(A\)
+będzie monotoniczne
+i
+\(L\)-Lipschitzowskie
+na C,
+\(0<\alpha\leq1/L\).
+Dla dowolnego
+\(u\in C\)
+i
+\(\bar w_N=N^{-1}\sum_{k=0}^{N-1}w^k\)
+mamy
+\[
+ \langle A(u),\bar w_N-u\rangle
+                   \leq\frac{D_\psi(u,z^0)}{\alpha N}.
+\]
+\end{twierdzenie}
+\begin{proof}
+W jednym kroku
+piszemy
+\(z,w,z^+\)
+zamiast indeksowanych
+punktów.
+Stosujemy
+nierówność
+optymalności
+\(M_z\)
+do
+\(v=\alpha A(w),p=z^+\)
+i punktu testowego u:
+\[
+ \alpha\langle A(w),z^+-u\rangle
+             \leq D_\psi(u,z)-D_\psi(u,z^+)-D_\psi(z^+,z).
+\]
+Drugi raz
+stosujemy ją
+dla
+\(v=\alpha A(z),p=w\)
+z punktem
+testowym \(z^+\):
+\[
+ \alpha\langle A(z),w-z^+\rangle
+             \leq D_\psi(z^+,z)-D_\psi(z^+,w)-D_\psi(w,z).
+\]
+Dodajemy
+nierówności
+oraz człon
+\(\alpha\langle A(w)-A(z),w-z^+\rangle\).
+Dostajemy
+\[
+ \begin{aligned}
+ \alpha\langle A(w),w-u\rangle
+ \leq{}&D_\psi(u,z)-D_\psi(u,z^+)\\
+       &-D_\psi(z^+,w)-D_\psi(w,z)\\
+       &+\alpha\langle A(w)-A(z),w-z^+\rangle .
+ \end{aligned}
+\]
+Ostatni człon
+jest nie większy
+niż
+\(\alpha L(\|w-z\|_2^2+\|w-z^+\|_2^2)/2\).
+Dwa człony
+pochodzące
+od dywergencji
+są nie większe
+niż
+\(-\|w-z\|_2^2/2
+ -\|w-z^+\|_2^2/2\).
+Ponieważ
+\(\alpha L\leq1\),
+ich suma wraz
+z ostatnim
+członem jest
+niedodatnia.
+Zatem
+\[
+ \alpha\langle A(w),w-u\rangle
+                   \leq D_\psi(u,z)-D_\psi(u,z^+).
+\]
+Monotoniczność A
+daje
+\(\langle A(u),w-u\rangle
+ \leq\langle A(w),w-u\rangle\).
+Sumowanie
+po iteracjach
+i nieujemność
+dywergencji
+kończy dowód.
+\end{proof}
+
+Wybór innej
+funkcji \(\psi\)
+zmienia geometrię
+kroku,
+a także koszt
+podproblemu.
+Powyższy wynik
+jest wersją
+euklidesową
+z silnie wypukłą
+funkcją generującą.
+Nie obejmuje
+bez odrębnych
+założeń dowolnej
+dywergencji
+niebędącej
+silnie wypukłym
+modelem odległości.
+
+\section{Bilinarny przykład siodła}
+
+\begin{przyklad}[Oscylacje metody bez ekstragradientu]
+\label{prmo:ex:bilinear-extragradient}
+Rozważmy
+\(\mathcal L(x,y)=xy\)
+dla
+\(x,y\in\mathbb R\).
+Operator nierówności
+wariacyjnej
+w zmiennej
+\(z=(x,y)\)
+to
+\[
+ A(z)=(y,-x)=Mz,
+ \quad M=\begin{pmatrix}0&1\\-1&0\end{pmatrix}.
+\]
+Jest monotoniczny,
+gdyż
+\(\langle Mz,z\rangle=0\),
+i 1-Lipschitzowski
+ponieważ
+\(M^{\mathsf T}M=I\).
+Jedyny punkt
+siodłowy to
+\((0,0)\).
+Prosta iteracja
+\(z^{k+1}=z^k-\alpha Mz^k\)
+spełnia
+\[
+ \|z^{k+1}\|_2^2=(1+\alpha^2)\|z^k\|_2^2.
+\]
+Dla
+\(z^0\ne0\)
+i \(\alpha>0\)
+jest rozbieżna.
+Ekstragradient
+daje natomiast
+\[
+ z^{k+1}=(I-\alpha M+\alpha^2 M^2)z^k
+                        =((1-\alpha^2)I-\alpha M)z^k.
+\]
+Zatem
+\[
+ \|z^{k+1}\|_2^2
+             =(1-\alpha^2+\alpha^4)\|z^k\|_2^2.
+\]
+Dla \(0<\alpha<1\)
+współczynnik
+jest ściśle
+mniejszy od
+jedynki,
+co daje
+geometryczną
+zbieżność do
+zera.
+\end{przyklad}
+
+\begin{center}
+\begin{minipage}{0.94\linewidth}
+\centering
+\begin{tikzpicture}[x=1.6cm,y=1.6cm,>=stealth]
+\draw[gray!85!black,->] (-2.05,0)--(1.3,0) node[right] {\(x\)};
+\draw[gray!85!black,->] (0,-.55)--(0,1.8) node[above] {\(y\)};
+\draw[blue!75!black,thick,->]
+ (1,0)--(1,.5)--(.75,1)--(.25,1.375)--(-.4375,1.5)--(-1.1875,1.28125)--(-1.82812,.6875);
+\draw[orange!80!black,thick,->]
+ (1,0)--(.75,.5)--(.3125,.75)--(-.140625,.71875)--(-.464844,.46875)--(-.583008,.119141)--(-.496826,-.202148);
+\fill[black] (0,0) circle (1.4pt) node[below right] {\((0,0)\)};
+\node[blue!75!black] at (-1.25,1.57) {\scriptsize zwykły krok};
+\node[orange!80!black] at (-.93,-.35) {\scriptsize ekstragradient};
+\end{tikzpicture}
+
+\small Sześć iteracji dla
+\(\alpha=1/2\) i punktu startowego
+\((1,0)\). Zwykły krok
+oddala się od siodła,
+ekstragradient zbliża się
+do niego ruchem spiralnym.
+\end{minipage}
+\end{center}
+
+Wynik
+dla przykładu
+bilinarnego
+nie daje
+automatycznie
+tempa geometrycznego
+dla dowolnego
+problemu
+monotonicznego.
+Rozróżniamy
+zbieżność punktów
+i tempo
+ograniczonej luki
+ergodycznej.
+
+W dalszej
+części skryptu
+przejdziemy do
+lokalnej teorii
+programowania
+nieliniowego
+z ograniczeniami
+niekoniecznie
+wypukłymi.

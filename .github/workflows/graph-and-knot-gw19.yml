@@ -1,0 +1,19 @@
+name: Graph and knot theory - GW19 signed Tait states and alternating breadth
+on:
+  push:
+    branches: [biblioteka-matematyczna-iteracja-6]
+    paths:
+      - 'chapters/pl/graph_and_knot_theory/19-grafy-taita-wielomian-tutte-a-i-macierze-goeritza.tex'
+      - 'tools/tests/test_graph_and_knot_gw19.py'
+      - '.github/workflows/graph-and-knot-gw19.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  models:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: python3 tools/tests/test_graph_and_knot_gw19.py
+      - run: python3 -c 'import sys; sys.path.insert(0,"tools/tests"); from test_graph_and_knot_tait_dehn_jsj import check_signed_kirchhoff,check_tait_tutte,check_weighted_planar_duality; print(check_signed_kirchhoff()); print(check_tait_tutte()); print(check_weighted_planar_duality())'
+      - run: python3 tools/tests/test_graph_and_knot_global.py --strict

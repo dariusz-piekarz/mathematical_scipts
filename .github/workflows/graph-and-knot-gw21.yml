@@ -1,0 +1,19 @@
+name: Graph and knot theory - GW21 marked JSJ and graph manifolds
+on:
+  push:
+    branches: [biblioteka-matematyczna-iteracja-6]
+    paths:
+      - 'chapters/pl/graph_and_knot_theory/21-grafy-rozkladow-jsj-i-grupy-trojrozmaitosci.tex'
+      - 'tools/tests/test_graph_and_knot_gw21.py'
+      - '.github/workflows/graph-and-knot-gw21.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  models:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: python3 tools/tests/test_graph_and_knot_gw21.py
+      - run: python3 -c 'import sys; sys.path.insert(0,"tools/tests"); from test_graph_and_knot_tait_dehn_jsj import check_jsj_combinatorics,check_torus_bundle_h1; print(check_jsj_combinatorics()); print(check_torus_bundle_h1())'
+      - run: python3 tools/tests/test_graph_and_knot_global.py --strict

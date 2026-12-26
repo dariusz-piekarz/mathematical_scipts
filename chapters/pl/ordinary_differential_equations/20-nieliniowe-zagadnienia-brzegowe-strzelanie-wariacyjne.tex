@@ -1,0 +1,518 @@
+\chapter{Nieliniowe zagadnienia brzegowe}
+\label{rrz:ch:nonlinear-bvp}
+
+Zagadnienie początkowe można rozwiązać lokalnie
+za pomocą twierdzeń z części II, lecz nie gwarantuje
+to spełnienia warunku w drugim końcu przedziału.
+W tym rozdziale rozpatrujemy metodę strzelania,
+pochodną odwzorowania strzelania uzyskaną z równania wariacyjnego,
+warunki jednoznaczności i konstrukcję rozwiązań
+przez minimalizację funkcjonału.
+
+\section{Redukcja do odwzorowania strzelania}
+
+Niech $a<b$ będą liczbami rzeczywistymi,
+$F:\R\times\R^2\to\R$ będzie ciągła i lokalnie
+lipschitzowska względem pary $(y,v)$ jednostajnie
+na zbiorach zwartych, a $A,B\in\R$.
+Rozpatrujemy klasyczne rozwiązania $y\in C^2([a,b];\R)$:
+\begin{equation}
+ y''=F(t,y,y'),\qquad y(a)=A,\quad y(b)=B.
+ \label{rrz:eq:nonlinear-bvp}
+\end{equation}
+Dla parametru $s\in\R$ przyjmujemy dane
+$y_s(a)=A$, $y'_s(a)=s$. Układ pierwszego rzędu
+$y'=v$, $v'=F(t,y,v)$ spełnia hipotezy twierdzenia
+Picarda--Lindelöfa (twierdzenie \ref{rrz:thm:picard-local}).
+Niech $(y_s,v_s):I_s\to\R^2$ oznacza maksymalne
+rozwiązanie układu z podaną daną, gdzie $I_s$ jest
+otwartym przedziałem zawierającym $a$. Niech
+$D=\{s\in\R:[a,b]\subset I_s\}$. W szczególności nie
+zakładamy, że $D=\R$.
+
+\begin{twierdzenie}[Metoda strzelania]
+\label{rrz:thm:shooting}
+Zbiór $D$ jest otwarty, a odwzorowanie strzelania
+$S:D\to\R$, $S(s)=y_s(b)-B$, jest ciągłe.
+Rozwiązania \eqref{rrz:eq:nonlinear-bvp} odpowiadają
+wzajemnie jednoznacznie zerom $S$.
+Jeżeli $s_-<s_+$, $[s_-,s_+]\subset D$ i
+$S(s_-)S(s_+)\le0$, to zagadnienie brzegowe
+ma przynajmniej jedno rozwiązanie.
+\end{twierdzenie}
+\begin{proof}
+Dla $s_0\in D$ wykres rozwiązania nad $[a,b]$
+jest zwarty. Ponieważ równanie jest określone na całej
+$\R^3$, z lokalnego istnienia przy danych w końcach
+wynika, że istnieje ono na nieco większym przedziale.
+Twierdzenie \ref{rrz:thm:continuous-dependence}
+o ciągłej zależności na zwartym przedziale stosujemy
+do układu przy danych $(A,s_0)$ w $a$, na większym
+przedziale zawierającym $a$ we wnętrzu (pole niezmienione,
+zmiana danej początkowej wynosi $|s-s_0|$). Daje ono istnienie
+dla wszystkich $s$ w pewnym otoczeniu $s_0$ oraz
+jednostajną zbieżność $y_s\to y_{s_0}$ na $[a,b]$,
+gdy $s\to s_0$. To dowodzi otwartości i ciągłości $S$.
+
+Każde zero $s$ daje rozwiązanie z oboma warunkami.
+Odwrotnie rozwiązanie brzegowe ma pewną pochodną
+$s=y'(a)$ i z jednoznaczności zagadnienia
+początkowego musi być równe $y_s$. Dwa różne
+parametry dają różne rozwiązania, gdyż pochodne w $a$
+są różne. Ostatnie stwierdzenie wynika z twierdzenia
+o wartości pośredniej na $[s_-,s_+]$.
+\end{proof}
+
+\begin{przyklad}[Strzelanie bez globalnego istnienia]
+Na $[0,1]$ weźmy $y''=(y')^2$, $y(0)=0$.
+Dla $v(0)=s$ równanie $v'=v^2$ ma rozwiązanie
+$v_s(t)=s/(1-st)$ na składowej zawierającej $0$ zbioru
+$\{t:1-st>0\}$ (także dla $s=0$); bezpośrednio
+$v'_s=s^2/(1-st)^2=v_s^2$.
+Dla $s<1$ z całkowania otrzymujemy
+$y_s(t)=-\log(1-st)$, co spełnia warunek początkowy.
+Dla $s\ge1$ norma stanu dąży do nieskończoności
+najpóźniej w chwili $1/s\le1$, więc $D=(-\infty,1)$.
+Warunek $y(1)=B$ prowadzi do
+\[
+ S(s)=-\log(1-s)-B=0,\qquad s=1-e^{-B}.
+\]
+Dla każdego $B\in\R$ istnieje dokładnie jedno
+rozwiązanie, ale przeszukiwanie parametrów $s\ge1$
+nie jest dozwolone. Dodatkowo
+$S'(s)=1/(1-s)$: w pobliżu brzegu dziedziny
+małe zmiany parametru silnie wpływają na wynik.
+\end{przyklad}
+
+\section{Równanie wariacyjne i metoda Newtona}
+
+\begin{twierdzenie}[Pochodna odwzorowania strzelania]
+\label{rrz:thm:shooting-derivative}
+Przyjmijmy dodatkowo, że pochodne cząstkowe
+$F_y=\partial_yF$, $F_v=\partial_vF$ istnieją i są ciągłe na $\R^3$.
+Wówczas $S$ jest klasy $C^1$ na $D$, a
+$S'(s)=z_s(b)$, gdzie $z_s\in C^2([a,b];\R)$ jest
+jedynym rozwiązaniem liniowego zagadnienia
+\[
+ z_s''=F_y(t,y_s,y'_s)z_s+F_v(t,y_s,y'_s)z'_s,
+ \qquad z_s(a)=0,\quad z'_s(a)=1.
+\]
+\end{twierdzenie}
+\begin{proof}
+Pole układu pierwszego rzędu
+$(v,F(t,y,v))$ ma ciągłą pochodną
+względem $(y,v)$, równą
+$\begin{pmatrix}0&1\\F_y&F_v\end{pmatrix}$. Dla każdego $s_0\in D$
+można wybrać zwarty większy przedział
+istnienia z $a$ we wnętrzu, jak w dowodzie
+twierdzenia \ref{rrz:thm:shooting}.
+Stosujemy twierdzenie \ref{rrz:thm:variational-initial}
+o różniczkowalnej zależności od danych początkowych.
+Pochodna względem $s$ wektora $(y_s,v_s)$
+jest kolumną macierzy wariacyjnej odpowiadającą
+wektorowi początkowemu $(0,1)^T$.
+Jeśli zapiszemy ją jako $(z_s,w_s)^T$, ma ona
+równania $z_s'=w_s$, $w_s'=F_yz_s+F_vw_s$.
+Wynika stąd podane równanie drugiego rzędu
+i jego warunki początkowe.
+Ewaluacja w $b$ jest ciągłym funkcjonałem na
+przestrzeni funkcji ciągłych z normą supremum,
+więc różniczkowanie $S(s)$ daje $z_s(b)$.
+\end{proof}
+
+Jeżeli $s_*\in D$, $S(s_*)=0$ i $S'(s_*)\ne0$, to z ciągłości
+pochodnej otrzymujemy otoczenie $s_*$, w którym
+$S'$ zachowuje znak. Twierdzenie o wartości średniej
+zapewnia jedyność zera w tym otoczeniu.
+Do obliczeń służy iteracja
+\begin{equation}
+ s_{n+1}=s_n-\frac{S(s_n)}{z_{s_n}(b)}
+ \label{rrz:eq:shooting-newton}
+\end{equation}
+dla $n\in\mathbb N_0$ i parametrów $s_n\in D$ z $S'(s_n)\ne0$.
+Sama iteracja nie zapewnia globalnej zbieżności.
+
+\begin{stwierdzenie}[Lokalna zbieżność iteracji]
+\label{rrz:prop:shooting-newton}
+Niech $s_*\in D$, $S(s_*)=0$, $S'(s_*)\ne0$, a $S'$
+będzie lipschitzowska na pewnym domkniętym
+otoczeniu $s_*$ zawartym w $D$.
+Wtedy dla $s_0$ odpowiednio bliskiego $s_*$
+iteracja \eqref{rrz:eq:shooting-newton}
+jest określona i zbiega co najmniej kwadratowo do $s_*$.
+\end{stwierdzenie}
+\begin{proof}
+Wybierzmy przedział $J=[s_*-r,s_*+r]\subset D$
+tak, aby $|S'(s)|\ge m>0$ na $J$. Niech
+$L\ge0$ będzie stałą Lipschitza $S'$ na $J$.
+Z podstawowego twierdzenia rachunku całkowego
+dla $s\in J$, z zachowaniem skierowanej całki,
+\[
+ |S(s)-S'(s)(s-s_*)|
+ =\left|\int_{s_*}^s (S'(u)-S'(s))\,\mathrm du\right|
+ \le L\int_{\min(s,s_*)}^{\max(s,s_*)}|u-s|\,\mathrm du
+ =\frac L2 |s-s_*|^2 .
+\]
+Stąd błąd po jednym kroku nie przekracza
+$L|s-s_*|^2/(2m)$. Zmniejszając $r$ tak,
+by $Lr/(2m)\le1/2$, otrzymujemy nowy parametr
+należący do $J$, a jego błąd co najwyżej
+połowę poprzedniego. Indukcyjnie iteracja
+pozostaje w $J$ i zbiega z uzyskanym
+kwadratowym oszacowaniem (dla $L=0$ mamy
+dokładne zero już po jednym kroku).
+\end{proof}
+
+\begin{przyklad}[Dwa rozwiązania z metodą strzelania]
+Ustalmy $C\in\R$ i rozważmy
+$y''=-2e^y$ na $[-1,1]$ z $y(-1)=y(1)=C$.
+Dla $k>0$ funkcje
+\[
+ y_k(t)=2\log k-2\log\cosh(kt)
+\]
+spełniają równanie, ponieważ $y'_k=-2k\tanh(kt)$
+i $y''_k=-2k^2/\cosh^2(kt)=-2e^{y_k}$.
+Oba warunki brzegowe sprowadzają się do
+$k/\cosh k=e^{C/2}$.
+Funkcja $g(k)=k/\cosh k$ dąży do zera zarówno
+dla $k\downarrow0$, jak i $k\to+\infty$, a
+$g'(k)=(1-k\tanh k)/\cosh k$.
+Funkcja $k\tanh k$ rośnie ściśle od zera do
+nieskończoności, gdyż jej pochodna
+$\tanh k+k/\cosh^2 k>0$.
+Istnieje zatem dokładnie jeden punkt maksimum $k_0$.
+Jeżeli $0<e^{C/2}<g(k_0)$, równanie ma dokładnie
+dwa parametry $k_1<k_0<k_2$. Dają one dwa różne
+rozwiązania: wartości w zerze $2\log k_i$
+są różne. Odpowiadają też różnym początkowym
+pochodnym $s_i=2k_i\tanh k_i$. Rodzina wyczerpuje wszystkie rozwiązania. Istotnie, każde
+rozwiązanie $y$ jest ściśle wklęsłe, gdyż $y''<0$. Z twierdzenia
+Rolle'a istnieje dokładnie jedna chwila $t_0\in(-1,1)$, w której
+$y'(t_0)=0$. Dla $k=e^{y(t_0)/2}$ funkcja
+$2\log k-2\log\cosh(k(t-t_0))$ spełnia równanie oraz te same
+dane w $t_0$, więc z jednoznaczności zagadnienia początkowego
+jest równa $y$ na całym przedziale. Równość wartości w końcach
+daje $\cosh(k(1+t_0))=\cosh(k(1-t_0))$; oba argumenty są
+dodatnie, a kosinus hiperboliczny ściśle rośnie na $[0,\infty)$,
+stąd $t_0=0$. Zatem istnieją dokładnie dwa, jedno lub zero
+rozwiązań zależnie od tego, czy $C$ jest mniejsze, równe lub
+większe od $C_0=2\log g(k_0)$.
+W przypadku krytycznym $C=C_0$ pochodna odwzorowania
+strzelania znika: niech $z=\partial_k y_k|_{k=k_0}$. Różniczkując
+równanie i wartości brzegowe $C(k)=2\log g(k)$, otrzymujemy
+$z''=-2e^{y_{k_0}}z$ i $z(-1)=z(1)=C'(k_0)=0$. Ponadto
+$z'(-1)=2\tanh k_0+2k_0/\cosh^2 k_0>0$. Po podzieleniu $z$
+przez tę liczbę dostajemy rozwiązanie wariacyjne z danymi $(0,1)$,
+więc $S'(s_*)=0$ dla $s_*=2k_0\tanh k_0$. To wyjaśnia,
+dlaczego lokalny warunek zbieżności metody Newtona tu nie zachodzi.
+\end{przyklad}
+
+\begin{przyklad}[Kroki metody Newtona i dziedzina strzelania]
+Dla przykładu $y''=(y')^2$ z $B=\log 2$
+dokładne zero to $s_*=1/2$. Wzór Newtona daje
+\[
+ s_{n+1}=s_n+(1-s_n)\log(2(1-s_n)).
+\]
+Z $s_0=0$ otrzymujemy $s_1=\log 2\approx0{,}6931$,
+$s_2\approx0{,}5433$, $s_3\approx0{,}5019$.
+Dla $1/2\le s<1$, czyli $r=2(1-s)\in(0,1]$, iteracja dla
+$r$ ma postać $r_{n+1}=r_n(1-\log r_n)$. Funkcja po prawej
+stronie rośnie na $(0,1]$, bo jej pochodna to $-\log r\ge0$,
+i spełnia $r\le r(1-\log r)\le1$. Zatem od pierwszego kroku
+$r_n$ rośnie do granicy w $(0,1]$, która musi spełniać
+$r=r(1-\log r)$, czyli $r=1$. Parametry $s_n$ pozostają
+w dziedzinie strzelania i maleją do $1/2$.
+Przy innym $B>1$ i tej samej danej $s_0=0$ otrzymalibyśmy
+$s_1=B>1$, poza $D$; iteracja może więc nie być globalnie
+określona.
+\end{przyklad}
+
+\section{Zasada maksimum i jednoznaczność}
+
+\begin{lemat}[Jednowymiarowa zasada maksimum]
+\label{rrz:lem:bvp-maximum}
+Niech $b_1,c\in C([a,b];\R)$, gdzie $c(t)\ge0$ dla wszystkich $t\in[a,b]$,
+i $u\in C^2([a,b];\R)$ spełnia
+\[
+ -u''+b_1u'+cu\le0\quad\text{na }[a,b],
+ \qquad u(a),u(b)\le0.
+\]
+Wtedy $u(t)\le0$ na $[a,b]$.
+\end{lemat}
+\begin{proof}
+Wybierzmy $K>\max_{[a,b]}|b_1|+1$ i
+$\phi(t)=e^{K(b-a)}-e^{K(t-a)}\ge0$.
+Dla operatora $L:C^2([a,b];\R)\to C([a,b];\R)$,
+$L=-D^2+b_1D+c$, gdzie $D=\mathrm d/\mathrm dt$, mamy
+\[
+ L\phi=(K^2-b_1K)e^{K(t-a)}+c\phi>0.
+\]
+Dla $\varepsilon>0$ funkcja $u_\varepsilon=u-\varepsilon\phi$
+spełnia $Lu_\varepsilon<0$ oraz ma niedodatnie
+wartości brzegowe. Gdyby osiągała dodatnią wartość,
+jej dodatnie maksimum byłoby w punkcie wewnętrznym
+$t_*$, gdzie $u'_\varepsilon(t_*)=0$ i
+$u''_\varepsilon(t_*)\le0$. Stąd
+$Lu_\varepsilon(t_*)\ge c(t_*)u_\varepsilon(t_*)\ge0$,
+sprzeczność. Zatem $u_\varepsilon\le0$.
+Przechodząc do granicy punktowo przy $\varepsilon\downarrow0$,
+otrzymujemy tezę.
+\end{proof}
+
+\begin{twierdzenie}[Jednoznaczność przy monotoniczności]
+\label{rrz:thm:bvp-unique-monotone}
+Niech $F,F_y,F_v$ będą ciągłe na $\R^3$
+i niech $F_y\ge0$. Wówczas
+\eqref{rrz:eq:nonlinear-bvp} ma co najwyżej
+jedno rozwiązanie. Ponadto $S'(s)>0$ dla
+każdego $s\in D$.
+\end{twierdzenie}
+\begin{proof}
+Dla dwóch rozwiązań $y_1,y_2$ oznaczmy $u=y_1-y_2$.
+Różniczkujemy funkcję $\tau\mapsto F(t,y_2(t)+\tau u(t),
+y'_2(t)+\tau u'(t))$. Jej pochodna jest równa $F_yu+F_vu'$,
+przy czym obie pochodne $F$ obliczamy w punkcie tego odcinka.
+Całkując od $0$ do $1$ i stosując równania dla $y_1,y_2$, otrzymujemy
+\[
+ u''(t)=c(t)u(t)+b_1(t)u'(t),
+\]
+gdzie
+\[
+ c(t)=\int_0^1 F_y(t,y_2(t)+\tau u(t),
+                 y_2'(t)+\tau u'(t))\,\mathrm d\tau,
+\]
+a $b_1(t)$ jest analogiczną całką z $F_v$:
+\[
+ b_1(t)=\int_0^1 F_v(t,y_2(t)+\tau u(t),
+                 y_2'(t)+\tau u'(t))\,\mathrm d\tau.
+\]
+Są to funkcje ciągłe, $c\ge0$, oraz $u(a)=u(b)=0$.
+Lemat \ref{rrz:lem:bvp-maximum} zastosowany do $u$
+i $-u$ daje $u=0$.
+
+Dla $z=z_s$ z twierdzenia \ref{rrz:thm:shooting-derivative}
+mamy $z''=cz+b_1z'$, gdzie teraz
+$c(t)=F_y(t,y_s,y'_s)\ge0$ i $b_1=F_v(t,y_s,y'_s)$
+są ciągłe, oraz $z(a)=0$, $z'(a)=1$.
+Zatem $z(t)>0$ bezpośrednio za $a$.
+Niech $P(t)=\exp(-\int_a^t b_1(r)\,\mathrm dr)>0$.
+Różniczkując, dostajemy $(Pz')'=Pcz$.
+Gdy $z\ge0$ na $[a,t]$, całkowanie daje
+\[
+ P(t)z'(t)=1+\int_a^t P(r)c(r)z(r)\,\mathrm dr\ge1.
+\]
+Gdyby $z$ miało pierwsze zero w $(a,b]$,
+na przedziale przed tym zerem mielibyśmy $z'>0$,
+co przez ciągłość wyklucza powrót do zera.
+Stąd $z(b)>0$, czyli $S'(s)>0$.
+\end{proof}
+
+\section{Istnienie rozwiązania przez minimalizację}
+
+Dla ustalonych $a<b$ i $A,B\in\R$ zajmujemy się równaniami
+\begin{equation}
+ -y''+V_y(t,y)=f(t),\qquad y(a)=A,\ y(b)=B,
+ \label{rrz:eq:bvp-variational}
+\end{equation}
+gdzie $f\in C([a,b];\R)$ oraz $V:[a,b]\times\R\to\R$
+jest ciągła, ma ciągłą pochodną $V_y=\partial_2 V$ i dla
+każdego $t$ funkcja $V(t,\cdot)$ jest wypukła.
+Jest to szczególny przypadek, w którym
+można skorzystać z metody wariacyjnej bez
+uprzedniego wyznaczania parametru strzelania.
+
+Niech
+\[
+ X=\{u\in AC([a,b];\R): u'\in L^2([a,b],\lambda_1;\R),
+ \ u(a)=A,\ u(b)=B\},
+\]
+gdzie $AC$ oznacza funkcje bezwzględnie ciągłe,
+a $\lambda_1$ jest miarą Lebesgue'a.
+Funkcja afiniczna $\ell(t)=A+(B-A)(t-a)/(b-a)$ należy do $X$.
+Piszemy krótko $L^2=L^2([a,b],\lambda_1;\R)$, a pochodne
+funkcji bezwzględnie ciągłych traktujemy jako klasy p.w.
+Definiujemy $J:X\to\R$:
+\begin{equation}
+ J(u)=\int_a^b\left(\frac12|u'(t)|^2+
+                 V(t,u(t))-f(t)u(t)\right)\,\mathrm d\lambda_1(t).
+ \label{rrz:eq:bvp-energy}
+\end{equation}
+Część z pochodną jest całkowalna, a pozostałe
+składniki są ciągłe na zwartym przedziale.
+Niech $X_0$ oznacza analogiczny zbiór z zerowymi
+warunkami brzegowymi; jest przestrzenią liniową,
+a $X=\ell+X_0$.
+
+\begin{twierdzenie}[Istnienie i jednoznaczność przez energię]
+\label{rrz:thm:bvp-variational}
+Przy powyższych założeniach funkcjonał $J$
+ma dokładnie jeden minimalizator w $X$.
+Jest on klasy $C^2([a,b];\R)$ i stanowi
+jedyne klasyczne rozwiązanie
+\eqref{rrz:eq:bvp-variational}.
+\end{twierdzenie}
+\begin{proof}
+\emph{Ograniczoność ciągu minimalizującego.}
+Z wypukłości i różniczkowalności
+$V(t,z)\ge V(t,0)+V_y(t,0)z$ dla $t\in[a,b]$ i $z\in\R$.
+Rzeczywiście dla $0<\tau\le1$ mamy
+$V(t,\tau z)\le (1-\tau)V(t,0)+\tau V(t,z)$; po odjęciu
+$V(t,0)$, podzieleniu przez $\tau$ i przejściu $\tau\downarrow0$
+otrzymujemy tę nierówność.
+Dla $u\in X$ i $t\in[a,b]$ z bezwzględnej
+ciągłości oraz nierówności Cauchy'ego--Schwarza
+\[
+ |u(t)|\le |A|+\int_a^b |u'(s)|\,\mathrm d\lambda_1(s)
+ \le |A|+\sqrt{b-a}\,\|u'\|_{L^2}.
+\]
+Ponieważ $V(t,0)$, $V_y(t,0)$ i $f(t)$ są
+ograniczone, istnieją stałe $C_0,C_1\ge0$
+niezależne od $u$, np.
+$C_1=(b-a)^{3/2}\|V_y(\cdot,0)-f\|_\infty$,
+$C_0=(b-a)(|A|\|V_y(\cdot,0)-f\|_\infty+\|V(\cdot,0)\|_\infty)$,
+dla których
+$J(u)\ge\frac12\|u'\|_{L^2}^2-C_1\|u'\|_{L^2}-C_0$.
+Prawa strona jest ograniczona z dołu i dąży do
+nieskończoności, gdy norma pochodnej rośnie.
+Zatem $m=\inf_{u\in X}J(u)$ jest skończone,
+bo $J(\ell)$ jest skończone. Wybieramy $u_n\in X$
+tak, by $m\le J(u_n)\le m+1/n$ dla $n\ge1$. Dla tego ciągu
+pochodne są ograniczone w $L^2$.
+
+\emph{Przejście do granicy.}
+Z twierdzenia o słabej zwartości ograniczonych
+ciągów w przestrzeni Hilberta
+(\atlasref{FA-26::cor:bounded-subsequence26}{słabo zbieżny podciąg w przestrzeni refleksywnej})
+i refleksywności przestrzeni Hilberta wybieramy
+podciąg, nadal oznaczony $u_n$, taki że
+$u_n'\rightharpoonup g$ w $L^2$, dla pewnego $g\in L^2$.
+Wybieramy mierzalny przedstawiciel $g$; z nierówności
+Cauchy'ego--Schwarza należy on do $L^1$ na skończonym przedziale.
+Definiujemy $u:[a,b]\to\R$:
+\[
+ u(t)=A+\int_a^t g(r)\,\mathrm d\lambda_1(r).
+\]
+Jest to funkcja bezwzględnie ciągła, $u'=g$
+prawie wszędzie. Dla każdego ustalonego $t$
+funkcja charakterystyczna $\chi_{[a,t]}$ należy do $L^2$,
+więc $u_n(t)-u(t)=\langle u'_n-g,\chi_{[a,t]}\rangle_{L^2}
+\to0$ ze słabej zbieżności.
+W szczególności $u(b)=B$ i $u\in X$.
+Jeśli $\|u_n'\|_{L^2}\le M$, to
+$|u_n(t)-u_n(s)|\le M\sqrt{|t-s|}$.
+Analogiczne oszacowanie dla $u$ wynika z normy $g$.
+Dla dowolnego $\varepsilon>0$ wybieramy skończony
+podział przedziału o tak małym kroku, by obie
+zmiany na każdym podprzedziale były mniejsze
+od $\varepsilon/3$. Dla dużego $n$ różnice w
+skończonej liczbie węzłów są mniejsze od
+$\varepsilon/3$. Nierówność trójkąta daje
+$\|u_n-u\|_\infty\le\varepsilon$.
+Zbieżność jest więc jednostajna.
+
+Wszystkie wartości $u_n,u$ leżą w pewnym stałym
+przedziale zwartym. Jednostajna ciągłość $V$ na
+odpowiednim prostokącie i ciągłość $f$ dają
+\[
+ \lim_{n\to\infty}\int_a^b
+ (V(t,u_n(t))-f(t)u_n(t))\,\mathrm d\lambda_1(t)
+ =\int_a^b (V(t,u(t))-f(t)u(t))\,\mathrm d\lambda_1(t).
+\]
+Rozwijamy
+$0\le\|u_n'-g\|_{L^2}^2=\|u_n'\|_{L^2}^2-2\langle g,u_n'\rangle_{L^2}+\|g\|_{L^2}^2$.
+Ponieważ $\langle g,u_n'\rangle_{L^2}\to\|g\|_{L^2}^2$, otrzymujemy
+$\|g\|_{L^2}^2\le\liminf_n\|u_n'\|_{L^2}^2$.
+Wobec tego $J(u)\le\liminf_n J(u_n)=m$.
+Skoro $u\in X$, jest on minimalizatorem.
+
+\emph{Równanie wariacyjne i regularność.}
+Dla $h\in X_0$ i $\varepsilon\in\R$ mamy
+$u+\varepsilon h\in X$. Różniczkowanie
+$J(u+\varepsilon h)$ w zerze daje
+\[
+ 0=\int_a^b
+ \big(u'(t)h'(t)+(V_y(t,u(t))-f(t))h(t)\big)
+ \,\mathrm d\lambda_1(t).
+\]
+Istotnie, różniczkowanie części kwadratowej wynika z rozwinięcia kwadratu i nierówności Cauchy'ego--Schwarza,
+a dla części z potencjałem, przy $0<|\varepsilon|\le1$, mamy
+\[
+ \frac{V(t,u(t)+\varepsilon h(t))-V(t,u(t))}{\varepsilon}
+ =h(t)\int_0^1 V_y(t,u(t)+\tau\varepsilon h(t))\,\mathrm d\tau.
+\]
+Z jednostajnej ciągłości $V_y$ na wspólnym zwartym prostokącie
+wynika zbieżność jednostajna względem $t$ do $V_y(t,u(t))h(t)$
+przy $\varepsilon\to0$.
+Niech $g_0(t)=V_y(t,u(t))-f(t)$ i
+$G(t)=\int_a^t g_0(r)\,\mathrm dr$.
+Funkcja $G$ jest klasy $C^1$ i całkowanie
+przez części wynika z reguły iloczynu
+$(Gh)'=G'h+Gh'$ p.w., bezwzględnej ciągłości iloczynu i
+przedstawienia całkowego
+(\atlasref{RTPC-03::rtpc:thm:ac-lebesgue}{charakterystyka funkcji bezwzględnie ciągłych}).
+Ponieważ $[Gh]_a^b=0$, otrzymujemy
+\[
+ \int_a^b (u'(t)-G(t))h'(t)\,\mathrm d\lambda_1(t)=0.
+\]
+Pochodne $h'$ dla $h\in X_0$ są dokładnie
+funkcjami $k\in L^2$ z
+$\int_a^b k(t)\,\mathrm d\lambda_1(t)=0$:
+w jedną stronę z $\int_a^b h'(t)\,\mathrm d\lambda_1(t)=h(b)-h(a)=0$;
+odwrotnie bierzemy
+$h(t)=\int_a^t k(r)\,\mathrm d\lambda_1(r)$.
+Niech $c_0=(b-a)^{-1}\int_a^b(u'(t)-G(t))\,\mathrm d\lambda_1(t)$.
+Funkcja $k=u'-G-c_0$ ma średnią zero, więc można wybrać
+$h'=k$. Składnik $c_0\int_a^b h'(t)\,\mathrm d\lambda_1(t)$
+znika i otrzymujemy
+$\int_a^b |u'(t)-G(t)-c_0|^2\,\mathrm d\lambda_1(t)=0$.
+Stąd $u'=G+c_0$ prawie wszędzie.
+Przedstawienie funkcji bezwzględnie ciągłej daje
+$u(t)=A+\int_a^t (G(r)+c_0)\,\mathrm dr$ (całka ciągłej funkcji).
+Zatem $u'=G+c_0$ wszędzie (jednostronnie na końcach) i $u\in C^2$,
+$u''=G'=g_0$, czyli \eqref{rrz:eq:bvp-variational}.
+Warunki brzegowe już zostały sprawdzone.
+
+\emph{Jednoznaczność.}
+Jeżeli $v\in C^2$ spełnia to samo równanie
+i warunki, to całkowanie przez części daje
+zerową pierwszą wariację $J$ w $v$ dla każdego
+$h\in X_0$. Dla dowolnego $w\in X$ piszemy
+$h=w-v$. Z wypukłości $V$ i rozwinięcia
+kwadratu pochodnej
+\[
+ J(w)-J(v)\ge
+ \int_a^b [v'(t)h'(t)+(V_y(t,v(t))-f(t))h(t)]\,\mathrm d\lambda_1(t)
+     +\frac12\|h'\|_{L^2}^2
+ =\frac12\|h'\|_{L^2}^2.
+\]
+Jeśli $w\ne v$, to $\|h'\|_{L^2}>0$, ponieważ
+bezwzględnie ciągła funkcja o zerowej pochodnej
+prawie wszędzie jest stała, a $h(a)=0$.
+Zatem każde klasyczne rozwiązanie jest ścisłym
+globalnym minimalizatorem. Każdy minimalizator ma już
+wykazaną regularność klasyczną; stąd jedyność obu.
+\end{proof}
+
+\begin{przyklad}[Wymuszenie nieliniowe i dokładne rozwiązanie]
+Na $[0,1]$ rozważmy
+$-y''+y^3=2+(t(1-t))^3$ z zerowymi
+warunkami brzegowymi. Przyjmujemy $V(t,z)=z^4/4$,
+$f(t)=2+(t(1-t))^3$; $V_y=z^3$ i $V$ jest
+wypukła, ponieważ $V_{yy}=3z^2\ge0$.
+Twierdzenie \ref{rrz:thm:bvp-variational} daje
+jednoznaczność i istnienie. Funkcja
+$y(t)=t(1-t)$ ma drugą pochodną $-2$,
+spełnia równanie i oba warunki, więc jest
+dokładnie tym rozwiązaniem.
+Dla dowolnej dopuszczalnej funkcji $w$ energia
+jest większa lub równa energii $y$ plus
+$\frac12\|w'-y'\|_{L^2}^2$, co daje
+również kontrolę błędu przy minimalizacji.
+\end{przyklad}
+
+\paragraph{Podsumowanie.}
+Metoda strzelania sprowadza warunek końcowy do zera
+odwzorowania, lecz wymaga kontroli jego dziedziny.
+Jednoznaczność może wynikać z zasady maksimum,
+a przy wypukłej energii mamy również konstrukcję
+rozwiązania przez minimalizację.

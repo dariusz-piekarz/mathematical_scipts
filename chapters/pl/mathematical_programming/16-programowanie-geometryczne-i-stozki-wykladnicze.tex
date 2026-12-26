@@ -1,0 +1,970 @@
+% PRMO-16
+\chapter[Programowanie geometryczne i stożek exp]{Programowanie geometryczne i stożki wykładnicze}
+\label{prmo:ch:geometric-programming-exponential-cones}
+\providecommand{\atlasref}[2]{#2}
+
+Niektóre modele,
+których funkcje celu
+i ograniczenia
+nie są wypukłe
+we współrzędnych
+pierwotnych,
+stają się wypukłe
+po właściwej zmianie
+zmiennych.
+W programowaniu
+geometrycznym
+wykorzystujemy
+dodatniość zmiennych
+i logarytmiczną
+zmianę współrzędnych.
+Otrzymane funkcje
+logarytmu sumy
+wykładniczej
+można następnie
+przedstawić za pomocą
+stożków wykładniczych.
+
+\section{Jednomiany i posynomiany}
+
+\begin{definicja}[Jednomian uogólniony i posynomian]
+\label{prmo:def:geometric-monomial}
+Niech \(n\geq1\).
+Jednomianem uogólnionym
+(ang. monomial)
+na \(\mathbb R_{++}^n\)
+nazywamy funkcję
+\[
+ m(x)=a\prod_{i=1}^n x_i^{p_i},
+ \qquad a>0,\quad p_i\in\mathbb R.
+\]
+Posynomianem
+(ang. posynomial)
+nazywamy skończoną
+niepustą sumę
+jednomianów uogólnionych:
+\[
+ f(x)=\sum_{j=1}^N a_j
+                   \prod_{i=1}^n x_i^{p_{ji}},
+ \quad N\geq1,\quad a_j>0,\quad p_{ji}\in\mathbb R.
+\]
+\end{definicja}
+
+Definicje dotyczą
+\(x_i>0\)
+dla wszystkich
+\(i\).
+Potęgi rzeczywiste
+rozumiemy jako
+\(x_i^p=\exp(p\log x_i)\).
+Wykładniki mogą
+być ujemne i
+niecałkowite,
+ale współczynniki
+muszą być
+dodatnie.
+Nie jest to
+więc definicja
+zwykłego wielomianu
+na \(\mathbb R^n\).
+
+\begin{definicja}[Program geometryczny]
+\label{prmo:def:geometric-program}
+Programem
+geometrycznym
+nazywamy
+problem postaci
+\[
+ \begin{aligned}
+ &\min_{x\in\mathbb R_{++}^n}&& f_0(x),\\
+ &\text{przy}&& f_i(x)\leq1
+                              \quad(1\leq i\leq m),\\
+ &&&g_j(x)=1\quad(1\leq j\leq k),
+ \end{aligned}
+\]
+gdzie
+\(f_0,\ldots,f_m\)
+są posynomianami,
+a \(g_1,\ldots,g_k\)
+jednomianami
+uogólnionymi.
+Liczby \(m,k\geq0\)
+są całkowite.
+\end{definicja}
+
+Jeżeli dane
+ograniczenie
+jest postaci
+\(f(x)\leq g(x)\),
+gdzie \(f\)
+to posynomian,
+a \(g\)
+jednomian uogólniony,
+to można
+podzielić przez
+dodatni \(g(x)\).
+Iloraz posynomianu
+przez jednomian
+pozostaje
+posynomianem:
+w każdym składniku
+dzielimy współczynnik
+i odejmujemy
+wykładniki.
+Otrzymujemy
+warunek \(f/g\leq1\).
+Analogicznie
+równość dwóch
+jednomianów
+sprowadza się
+do równości
+jednomianu z jedynką.
+Nieprawidłowe jest
+podobne
+dzielenie przez
+dowolny posynomian,
+ponieważ odwrotność
+posynomianu
+nie musi być
+posynomianem.
+
+\section{Zmiana logarytmiczna}
+
+Wprowadzamy
+nowe zmienne
+\[
+ y_i=\log x_i,\qquad x_i=\exp y_i
+                       \quad(1\leq i\leq n).
+\]
+Jest to
+bijekcja pomiędzy
+\(\mathbb R_{++}^n\)
+i \(\mathbb R^n\).
+Dla jednomianu
+uogólnionego
+otrzymujemy
+\[
+ \log m(e^y)=\log a+p^{\mathsf T}y.
+\]
+Zatem logarytm
+jednomianu po
+tej zmianie
+jest funkcją
+afiniczną.
+
+Dla posynomianu
+\(f\) mamy
+\[
+ \log f(e^y)=
+ \log\left(\sum_{j=1}^N
+                    e^{p_j^{\mathsf T}y+\log a_j}\right).
+\]
+Przypomnijmy
+funkcję logarytmu
+sumy wykładniczej
+\[
+ L(z)=\log\sum_{j=1}^N e^{z_j}
+                           \qquad(z\in\mathbb R^N).
+\]
+Jej wypukłość
+i związki z
+log-wypukłością
+opisano w
+\atlasref{AWY-07::awy:cor:logsumexp-convex}{AWY-07: wniosku o wypukłości logarytmu sumy wykładniczej}.
+Poniższy rachunek
+będzie przydatny
+do algorytmów
+gradientowych.
+
+\begin{stwierdzenie}[Gradient i hesjan logarytmu sumy wykładniczej]
+\label{prmo:prop:logsumexp-hessian}
+Dla \(p_j\in\mathbb R^n\)
+i \(b_j\in\mathbb R\)
+niech
+\[
+ \ell(y)=\log\sum_{j=1}^N
+                       e^{p_j^{\mathsf T}y+b_j}.
+\]
+Definiujemy
+\[
+ w_j(y)=\frac{e^{p_j^{\mathsf T}y+b_j}}
+                    {\sum_i e^{p_i^{\mathsf T}y+b_i}},
+ \qquad \bar p=\sum_j w_j(y)p_j.
+\]
+Wtedy
+\[
+ \nabla\ell(y)=\bar p,
+ \qquad
+ D^2\ell(y)=\sum_{j=1}^N
+                  w_j(y)(p_j-\bar p)(p_j-\bar p)^{\mathsf T}.
+\]
+W szczególności
+\(D^2\ell(y)\succeq0\).
+\end{stwierdzenie}
+\begin{proof}
+Różniczkując
+logarytm sumy,
+otrzymujemy
+\(\nabla\ell(y)=\sum_jw_jp_j\).
+Dla każdego \(j\)
+reguła ilorazu
+daje
+\[
+ \nabla w_j=w_j(p_j-\bar p).
+\]
+Zatem hesjan
+jest równy
+\[
+ \sum_jw_jp_j(p_j-\bar p)^{\mathsf T}
+ =\sum_jw_j(p_j-\bar p)(p_j-\bar p)^{\mathsf T},
+\]
+ponieważ
+\(\sum_jw_j(p_j-\bar p)=0\).
+Każdy składnik
+jest dodatnio
+półokreślony
+i \(w_j>0\),
+co daje tezę.
+\end{proof}
+
+Powyższy wzór
+jest macierzą
+kowariancji
+rodziny wektorów
+\(p_j\)
+z wagami \(w_j\).
+Nie musi być
+dodatnio określony.
+Jeżeli istnieje
+niezerowy
+\(h\) taki, że
+wszystkie
+\(p_j^{\mathsf T}h\)
+są równe,
+to
+\(h^{\mathsf T}D^2\ell(y)h=0\).
+Dlatego nie
+należy utożsamiać
+wypukłości
+logarytmu sumy
+wykładniczej
+ze ścisłą
+wypukłością.
+
+\begin{twierdzenie}[Wypukła postać programu geometrycznego]
+\label{prmo:thm:geometric-log-transform}
+Każdy program
+geometryczny
+z Definicji~\ref{prmo:def:geometric-program}
+można,
+po zmianie
+\(x_i=e^{y_i}\),
+zapisać jako
+wypukły program
+\[
+ \begin{aligned}
+ &\min_{y\in\mathbb R^n}&& \log f_0(e^y),\\
+ &\text{przy}&&\log f_i(e^y)\leq0
+                                   \quad(1\leq i\leq m),\\
+ &&&\log g_j(e^y)=0
+                                   \quad(1\leq j\leq k).
+ \end{aligned}
+\]
+Rozwiązania odpowiadają
+sobie przez
+bijekcję
+\(x_i=e^{y_i}\).
+Dla niepustego
+zbioru dopuszczalnego
+wartości
+optymalne
+spełniają
+\[
+ v_{\log}=\log v,
+\]
+przyjmując
+\(\log0=-\infty\).
+\end{twierdzenie}
+\begin{proof}
+Wszystkie
+funkcje
+\(f_i,g_j\)
+są dodatnie,
+więc logarytm
+jest poprawnie
+określony
+i ściśle rosnący.
+Nierówności
+\(f_i(e^y)\leq1\)
+oraz
+\(g_j(e^y)=1\)
+są równoważne
+podanym warunkom.
+Funkcje
+logarytmu
+posynomianów
+są wypukłe
+względem \(y\)
+z
+Stwierdzenia~\ref{prmo:prop:logsumexp-hessian}.
+Logarytmy
+jednomianów
+są afiniczne,
+więc równości
+nie niszczą
+wypukłości.
+
+Bijekcja
+przestrzeni
+zmiennych
+zachowuje
+dopuszczalność.
+Ścisła monotoniczność
+logarytmu
+zachowuje
+porządek wartości
+celu i minimizatory.
+Niepustość
+i dodatniość
+celu implikują
+\(0\leq v<+\infty\).
+Jeżeli \(v>0\),
+ciąg punktów
+o wartościach
+dążących do \(v\)
+i ciągłość
+logarytmu
+dają
+\(\inf\log f_0=\log v\).
+Jeżeli \(v=0\),
+logarytmy wartości
+tego ciągu
+dążą do
+\(-\infty\).
+Otrzymujemy tę
+samą równość
+w sensie
+rozszerzonym.
+\end{proof}
+
+Nie należy
+przypisywać
+oryginalnym
+posynomianom
+wypukłości
+w zmiennej \(x\).
+Na przykład
+\(x^{1/2}\)
+jest wklęsła
+na \((0,+\infty)\),
+ale
+\(\log(e^{y/2})=y/2\)
+jest afiniczna
+w zmiennej \(y\).
+Transformacja
+logarytmiczna
+wykorzystuje
+strukturę
+multiplikatywną
+problemu.
+
+\begin{przyklad}[Minimalizacja kosztu przy wymaganiu iloczynu]
+\label{prmo:ex:geometric-product}
+Rozważmy
+\[
+ \min\{2x+y:xy\geq1,\ x,y>0\}.
+\]
+Ograniczenie
+w postaci GP to
+\(x^{-1}y^{-1}\leq1\).
+Po podstawieniu
+\(x=e^u\),
+\(y=e^v\)
+otrzymujemy
+\[
+ \min\{\log(2e^u+e^v): -u-v\leq0\}.
+\]
+Optimum
+pierwotnego
+problemu
+możemy znaleźć
+bezpośrednio
+z nierówności
+średnich:
+\[
+ 2x+y\geq2\sqrt{2xy}\geq2\sqrt2.
+\]
+Równość wymaga
+\(2x=y\) oraz
+\(xy=1\),
+co daje jedyny
+minimizator
+\(x=1/\sqrt2\),
+\(y=\sqrt2\).
+W zmiennych
+logarytmicznych
+optimum to
+\((u,v)=(-\tfrac12\log2,\tfrac12\log2)\),
+a wartość
+wynosi
+\(\log(2\sqrt2)\).
+\end{przyklad}
+
+\begin{center}
+\begin{minipage}{0.94\linewidth}
+\centering
+\begin{tikzpicture}[x=1.35cm,y=1.35cm,>=stealth]
+\fill[blue!12] (.35,2.857)--(.35,3)--(2.4,3)--(2.4,.41667)
+     plot[domain=2.4:.35,samples=90,variable=\x] ({\x},{1/\x})--cycle;
+\draw[blue!75!black,thick,domain=.35:2.4,samples=90,variable=\x]
+                         plot ({\x},{1/\x});
+\draw[gray!85!black,->] (0,0)--(2.65,0) node[right] {\(x\)};
+\draw[gray!85!black,->] (0,0)--(0,3.3) node[above] {\(y\)};
+\draw[orange!80!black,dashed,thick] (0,2.82843)--(1.41421,0);
+\fill[orange!80!black] (.707107,1.41421) circle (1.7pt);
+\node[blue!70!black] at (1.8,2.3) {\(xy\geq1\)};
+\begin{scope}[shift={(4.7,1.4)}]
+\fill[teal!12] (-1,1)--(1.1,1)--(1.1,-1.1)--cycle;
+\draw[teal!70!black,thick] (-1,1)--(1.1,-1.1);
+\draw[gray!85!black,->] (-1.25,0)--(1.4,0) node[right] {\(u\)};
+\draw[gray!85!black,->] (0,-1.25)--(0,1.4) node[above] {\(v\)};
+\fill[orange!80!black] (-.346574,.346574) circle (1.7pt);
+\node[teal!70!black] at (.6,.65) {\(u+v\geq0\)};
+\end{scope}
+\end{tikzpicture}
+
+\small Ograniczenie iloczynu
+i jego obraz w zmiennych logarytmicznych.
+Punkt optimum po obu stronach odpowiada sobie
+przez bijekcję wykładniczą.
+\end{minipage}
+\end{center}
+
+\section{Stożek wykładniczy}
+
+W programowaniu
+stożkowym do
+reprezentacji
+funkcji wykładniczej
+wykorzystujemy
+domknięty stożek
+wypukły, który
+nie jest na ogół
+samodualny.
+
+\begin{definicja}[Stożek wykładniczy]
+\label{prmo:def:exponential-cone}
+Stożkiem wykładniczym
+nazywamy
+zbiór
+\[
+ K_{\exp}=
+ \overline{\{(a,b,c)\in\mathbb R^3:
+                       b>0,\ c\geq b\exp(a/b)\}}.
+\]
+\end{definicja}
+
+\begin{twierdzenie}[Postać domknięta stożka wykładniczego]
+\label{prmo:thm:exponential-cone-boundary}
+Zachodzi
+\[
+ \begin{aligned}
+ K_{\exp}
+ ={}&\{(a,b,c):b>0,\ c\geq b e^{a/b}\}\\
+  &\cup\{(a,0,c):a\leq0,\ c\geq0\}.
+ \end{aligned}
+\]
+Jest to
+domknięty
+stożek wypukły.
+\end{twierdzenie}
+\begin{proof}
+Dla \(b>0\)
+funkcja
+\((a,b)\mapsto b e^{a/b}\)
+jest perspektywą
+funkcji wykładniczej.
+Jest wypukła
+na mocy
+\atlasref{AWY-03::awy:thm:perspective-convex}{AWY-03: twierdzenia o wypukłości perspektywy}.
+Zatem zbiór
+przed domknięciem
+w definicji
+jest wypukły.
+Jest również
+zachowywany
+przy dodatnim
+skalowaniu
+współrzędnych.
+Jego domknięcie
+jest więc
+domkniętym
+stożkiem wypukłym
+(zawiera też
+zero).
+
+Sprawdzimy
+dokładnie
+dodatkowe punkty
+brzegowe.
+Jeżeli ciąg
+\((a_j,b_j,c_j)\)
+z pierwszej
+rodziny zbiega
+do \((a,b,c)\)
+z \(b>0\),
+nierówność
+przechodzi do
+granicy z ciągłości.
+Jeżeli \(b=0\),
+mamy \(c\geq0\).
+Gdyby \(a>0\),
+dla dostatecznie
+dużych \(j\)
+mielibyśmy
+\(a_j\geq a/2>0\),
+a więc
+\[
+ c_j\geq b_j\exp\left(\frac{a}{2b_j}\right)
+                         \to+\infty.
+\]
+Przeczy to
+zbieżności
+\(c_j\to c\).
+Zatem koniecznie
+\(a\leq0\).
+Nie można
+uzyskać \(b<0\)
+jako granicy
+dodatnich \(b_j\).
+
+Odwrotnie,
+niech \(a\leq0\)
+i \(c\geq0\).
+Bierzemy
+\(a_j=a\),
+\(b_j=1/j\),
+\[
+ c_j=c+b_j\exp(a/b_j).
+\]
+Trójki te
+spełniają
+warunek dla \(b_j>0\).
+Ponieważ
+\(0\leq b_j\exp(a/b_j)\leq b_j\to0\),
+otrzymujemy
+\((a_j,b_j,c_j)\to(a,0,c)\).
+Daje to
+dokładny opis
+domknięcia.
+\end{proof}
+
+Ujęcie
+warstwy
+\(b=0\)
+jest istotne.
+Nierówności z
+ilorazem \(a/b\)
+nie mają tam
+bezpośredniego
+sensu,
+lecz domknięty
+stożek nadal
+ma prawidłowo
+określoną
+granicę.
+
+\begin{stwierdzenie}[Epigraf sumy wykładniczej]
+\label{prmo:prop:exponential-cone-lse}
+Niech
+\(z_1,\ldots,z_N\in\mathbb R\).
+Nierówność
+\[
+ \log\left(\sum_{j=1}^N e^{z_j}\right)\leq t
+\]
+jest równoważna
+istnieniu
+\(u_1,\ldots,u_N\in\mathbb R\)
+takich, że
+\[
+ (z_j-t,1,u_j)\in K_{\exp}
+          \quad(1\leq j\leq N),
+ \qquad \sum_{j=1}^N u_j\leq1.
+\]
+\end{stwierdzenie}
+\begin{proof}
+Z definicji
+stożka przy
+drugiej współrzędnej
+równej jeden
+otrzymujemy
+\(u_j\geq e^{z_j-t}\).
+Zatem istnienie
+takich \(u_j\)
+implikuje
+\[
+ \sum_{j=1}^N e^{z_j-t}\leq1.
+\]
+Równoważnie
+\(\sum_j e^{z_j}\leq e^t\),
+co po
+logarytmowaniu
+daje nierówność.
+Odwrotnie,
+jeżeli nierówność
+zachodzi,
+wybieramy
+\(u_j=e^{z_j-t}\).
+Wtedy wszystkie
+warunki stożkowe
+i warunek na
+sumę są spełnione.
+\end{proof}
+
+Wypukły program
+geometryczny po
+logarytmizacji
+można więc
+zapisać jako
+program stożkowy
+z afinicznymi
+przeciwobrazami
+\(K_{\exp}\),
+równościami
+liniowymi
+oraz zwykłymi
+nierównościami
+liniowymi.
+W tym celu
+dla celu
+wprowadzamy
+zmienną epigrafową
+i stosujemy
+powyższe stwierdzenie,
+a dla warunków
+\(\log f_i(e^y)\leq0\)
+przyjmujemy \(t=0\).
+Wszystkie
+\(z_j=p_j^{\mathsf T}y+\log a_j\)
+są afiniczne.
+Dla ustalonego
+dopuszczalnego
+\(y\) minimalna
+zmienna epigrafowa
+jest równa
+\(\log f_0(e^y)\),
+więc jest to
+dokładna
+reprezentacja
+zachowująca
+wartości i
+minimizatory
+programu
+logarytmicznego.
+
+\section{Entropia i stożek wykładniczy}
+
+Niech
+\(u,v\geq0\).
+Rozszerzoną
+funkcję
+entropii względnej
+jednej składowej
+definiujemy jako
+\[
+ R(u,v)=
+ \begin{cases}
+ u\log(u/v),&u>0,\ v>0,\\
+ 0,&u=0,\ v\geq0,\\
+ +\infty,&u>0,\ v=0.
+ \end{cases}
+\]
+Dla argumentów
+ujemnych
+przyjmujemy
+wartość \(+\infty\).
+Konwencja
+ta uwzględnia
+granice
+na brzegu
+dziedziny.
+
+\begin{stwierdzenie}[Epigraf entropii względnej]
+\label{prmo:prop:relative-entropy-cone}
+Dla \(u,v,t\in\mathbb R\)
+zachodzi
+\[
+ R(u,v)\leq t
+ \quad\Longleftrightarrow\quad
+                     (-t,u,v)\in K_{\exp}.
+\]
+\end{stwierdzenie}
+\begin{proof}
+Dla \(u,v>0\)
+warunek stożkowy
+ma postać
+\[
+ v\geq u\exp(-t/u).
+\]
+Jest on
+równoważny
+\(\log(v/u)\geq-t/u\),
+czyli
+\(u\log(u/v)\leq t\).
+Jeżeli \(u=0\),
+opis brzegu
+stożka z
+Twierdzenia~\ref{prmo:thm:exponential-cone-boundary}
+daje
+\(-t\leq0\)
+i \(v\geq0\),
+co jest
+równoważne
+\(R(0,v)=0\leq t\).
+Jeżeli \(u>0\)
+i \(v=0\),
+żaden skończony
+\(t\) nie daje
+przynależności
+do stożka
+i \(R(u,0)=+\infty\).
+Argumenty
+ujemne również
+nie spełniają
+warunku stożkowego.
+\end{proof}
+
+W szczególności
+\(R\) jest funkcją
+wypukłą i półciągłą
+z dołu, ponieważ
+jej epigraf
+jest afinicznym
+przeciwobrazem
+domkniętego
+stożka wypukłego.
+Dla funkcji
+\(x\mapsto e^x\)
+sprzężenie entropijne
+omówiono w
+\atlasref{AWY-11::awy:ex:exponential-entropy-conjugate}{AWY-11: przykładzie funkcji wykładniczej i entropii}.
+Tutaj korzystamy
+z reprezentacji
+stożkowej do
+minimalizacji
+funkcji tego typu.
+
+\begin{stwierdzenie}[Entropijna formuła logarytmu sumy wykładniczej]
+\label{prmo:prop:lse-entropy-variational}
+Niech
+\[
+ \Delta_N=
+ \{p\in\mathbb R_+^N:\sum_jp_j=1\}.
+\]
+Dla \(z\in\mathbb R^N\)
+mamy
+\[
+ \log\sum_{j=1}^N e^{z_j}
+   =\max_{p\in\Delta_N}
+        \left\{\sum_jp_jz_j-\sum_jp_j\log p_j\right\},
+\]
+gdzie \(0\log0=0\).
+Jedyny
+maksymalizator
+to
+\[
+ q_j=\frac{e^{z_j}}{\sum_i e^{z_i}}
+                         \qquad(1\leq j\leq N).
+\]
+\end{stwierdzenie}
+\begin{proof}
+Niech \(L=\log\sum_j e^{z_j}\)
+i \(q_j=e^{z_j-L}>0\).
+Mamy
+\(\sum_jq_j=1\)
+oraz
+\[
+ \sum_jp_jz_j-\sum_jp_j\log p_j
+        =L-\sum_jR(p_j,q_j).
+\]
+Dla każdego
+\(p_j>0\)
+z nierówności
+\(\log a\leq a-1\)
+otrzymujemy
+\[
+ p_j\log(q_j/p_j)\leq q_j-p_j.
+\]
+Sumując tylko
+względem indeksów
+z \(p_j>0\),
+dostajemy
+\[
+ -\sum_jR(p_j,q_j)
+ \leq \sum_{j:p_j>0}q_j-1\leq0.
+\]
+Równość wymaga,
+aby wszystkie
+indeksy należały
+do dodatniego
+nośnika \(p\)
+(bo \(q_j>0\))
+oraz
+\(q_j/p_j=1\)
+dla każdego \(j\).
+Wtedy \(p=q\)
+i równość
+jest rzeczywiście
+osiągana.
+\end{proof}
+
+\begin{przyklad}[Projekcja entropijna rozkładu]
+\label{prmo:ex:entropy-conic-model}
+Niech
+\(q=(1/3,2/3)\)
+będzie ustalonym
+wektorem
+prawdopodobieństw.
+Rozważmy problem
+\[
+ \min\left\{R(p_1,1/3)+R(p_2,2/3):
+      p_1+p_2=1,\ p_1\geq1/2,\ p_2\geq0\right\}.
+\]
+Jego postać
+stożkowa
+ma liniowy cel
+\(t_1+t_2\)
+oraz warunki
+\[
+ (-t_1,p_1,1/3)\in K_{\exp},
+ \qquad(-t_2,p_2,2/3)\in K_{\exp}
+\]
+i pierwotne
+warunki liniowe.
+Wystarczy
+minimalizować
+względem
+\(p_1=p\in[1/2,1]\)
+funkcję
+\[
+ \phi(p)=p\log(3p)+(1-p)\log(3(1-p)/2).
+\]
+Dla \(1/2<p<1\)
+mamy
+\[
+ \phi'(p)=\log\frac{2p}{1-p}>0.
+\]
+Funkcja jest
+ciągła także
+na końcach
+przedziału
+z uwagi na
+konwencję
+\(0\log0=0\).
+Minimum jest
+więc osiągane
+w \(p=1/2\),
+a jego wartość
+wynosi
+\[
+ \tfrac12\log(3/2)+\tfrac12\log(3/4)
+                    =\tfrac12\log(9/8).
+\]
+\end{przyklad}
+
+\section{Ograniczenia modelu geometrycznego}
+
+Dodatniość
+współczynników
+posynomianów
+jest istotna dla
+wypukłości
+po zmianie
+logarytmicznej.
+Wyrażenia
+z ujemnymi
+współczynnikami,
+np.\(x+x^{-1}-3\),
+nie są
+posynomianami
+w przyjętym
+znaczeniu.
+Nie można
+automatycznie
+stosować do nich
+twierdzenia
+o wypukłej
+postaci GP.
+
+Rozważmy
+na przykład
+dla \(x>0\)
+nierówność
+\[
+ x+x^{-1}-3\geq0.
+\]
+Po podstawieniu
+\(x=e^y\)
+otrzymujemy
+\(e^y+e^{-y}\geq3\).
+Lewo-stronna
+funkcja jest
+wypukła,
+lecz rozważamy
+jej nadpoziom,
+nie podpoziom.
+Zbiór
+dopuszczalnych
+\(y\)
+nie jest wypukły:
+dla \(y=\log 3\)
+i \(y=-\log 3\)
+wartość lewej
+strony wynosi
+\(10/3\geq3\),
+zaś dla ich
+punktu środkowego
+\(y=0\)
+wynosi dwa.
+Nie jest to
+program
+geometryczny
+w standardowej
+postaci.
+Podobnie
+równość dowolnego
+posynomianu
+z jedynką
+nie musi
+po logarytmizacji
+dać wypukłego
+zbioru.
+
+W ogólnych
+programach
+z wykładnikami
+i znakami
+składników
+potrzebujemy
+dodatkowych
+przekształceń,
+warunków
+wypukłości
+albo relaksacji.
+W tym rozdziale
+dokładną
+równoważność
+wykazaliśmy
+wyłącznie
+w wymienionych
+warunkach.
+Następnie przejdziemy
+do metod
+gradientowych,
+które mogą
+rozwiązywać
+również problemy
+nieposiadające
+prostej
+reprezentacji
+stożkowej.

@@ -1,0 +1,865 @@
+% AWY-09
+\chapter{Rachunek podróżniczkowy}
+\label{awy:ch:subdifferential-calculus}
+\providecommand{\atlasref}[2]{#2}
+
+W poprzednim rozdziale
+opisaliśmy podróżniczkę pojedynczej
+funkcji wypukłej. Teraz ustalimy,
+jak zmienia się ona przy
+dodawaniu funkcji, składaniu
+z odwzorowaniami afinicznymi
+oraz braniu maksimum i supremum.
+W wielu przypadkach jedna
+inkluzja wynika bezpośrednio
+z definicji, natomiast
+odwrotna wymaga dodatkowego
+założenia o dziedzinach
+lub regularności funkcji.
+
+\section{Suma funkcji i warunki kwalifikacji}
+
+\begin{lemat}[Podpora funkcji wartości]
+\label{awy:lem:perturbation-support}
+Niech \(E\) będzie rzeczywistą przestrzenią
+liniową, \(Y\) rzeczywistą przestrzenią
+unormowaną, a
+\(F:E\times Y\to\mathbb R_{+\infty}\)
+właściwą funkcją wypukłą.
+Niech
+\[
+ H(u)=\inf_{z\in E}F(z,u),
+ \qquad D=\{u\in Y: H(u)<+\infty\}.
+\]
+Załóżmy, że \(H(0)\in\mathbb R\)
+oraz zachodzi co najmniej jeden
+z następujących warunków:
+\begin{enumerate}
+\item istnieją \(R>0\), \(M\in\mathbb R\)
+      takie, że \(H(u)\leq M\) dla
+      \(\|u\|<R\);
+\item \(Y\) jest skończenie wymiarowa
+      i \(0\in\operatorname{ri}D\).
+\end{enumerate}
+Wtedy \(H:Y\to\mathbb R_{+\infty}\)
+jest właściwa i wypukła
+oraz istnieje \(q\in Y^*\)
+takie, że
+\[
+ H(u)\geq H(0)+q(u)
+                   \qquad(u\in Y).
+\]
+\end{lemat}
+\begin{proof}
+Zbiór \(D\) jest rzutem
+dziedziny efektywnej \(F\)
+na przestrzeń \(Y\), ponieważ
+\(H(u)<+\infty\) dokładnie wtedy,
+gdy istnieje \(z\) ze skończonym
+\(F(z,u)\).
+Jest więc wypukły i zawiera zero.
+
+Zarówno w warunku 1, jak i w
+warunku 2, dla każdego \(u\in D\)
+istnieje \(t>0\) takie, że
+\(v=-tu\in D\).
+W warunku 1 bierzemy \(t\)
+dostatecznie małe, by \(\|v\|<R\).
+W warunku 2 otoczka afiniczna
+\(D\) jest podprzestrzenią,
+a zero należy do wnętrza
+w tej podprzestrzeni;
+wybieramy więc \(t\) dostatecznie małe.
+
+Przypuśćmy, że dla pewnego \(u\in D\)
+mamy \(H(u)=-\infty\).
+Istnieje ciąg \((z_n)\) w \(E\)
+taki, że \(F(z_n,u)\to-\infty\).
+Wybierając \(v=-tu\in D\),
+znajdujemy \(w\in E\)
+ze skończonym \(F(w,v)\).
+Niech \(\lambda=t/(1+t)\).
+Wtedy \(\lambda u+(1-\lambda)v=0\),
+więc z wypukłości
+\[
+ H(0)\leq F(\lambda z_n+(1-\lambda)w,0)
+ \leq\lambda F(z_n,u)+(1-\lambda)F(w,v).
+\]
+Prawa strona dąży do
+\(-\infty\), wbrew skończoności
+\(H(0)\).
+Wynika stąd, że \(H\)
+nie przyjmuje wartości \(-\infty\)
+i jest właściwa.
+
+Dla \(u,v\in D\) i \(\varepsilon>0\)
+wybieramy \(z,w\) z wartościami
+\(F(z,u)<H(u)+\varepsilon\)
+i \(F(w,v)<H(v)+\varepsilon\).
+Dla \(0<s<1\) wypukłość
+daje
+\begin{align*}
+ H((1-s)u+sv)
+ &\leq F((1-s)z+sw,(1-s)u+sv)\\
+ &<(1-s)H(u)+sH(v)+\varepsilon.
+\end{align*}
+Przechodząc do kresu przy
+\(\varepsilon\downarrow0\)
+dostajemy nierówność wypukłości.
+Dla punktu spoza \(D\) i \(0<s<1\)
+nierówność jest automatyczna;
+dla \(s=0,1\) zachodzi równość.
+
+W przypadku 1
+Lemat~\ref{awy:lem:convex-local-bound-lipschitz}
+daje lokalną lipschitzowskość \(H\)
+w zerze, a zero należy do
+wnętrza dziedziny efektywnej.
+Z
+Twierdzenia~\ref{awy:thm:interior-subgradient-support}
+wynika niepustość
+\(\partial H(0)\).
+W przypadku 2 niepustość
+tej podróżniczki zapewnia
+Twierdzenie~\ref{awy:thm:ri-subgradient}.
+Dowolny element \(q\in\partial H(0)\)
+spełnia żądaną nierówność.
+\end{proof}
+
+\begin{twierdzenie}[Reguła sumy podróżniczek]
+\label{awy:thm:subgradient-sum-rule}
+Niech \(X\) będzie rzeczywistą
+przestrzenią unormowaną,
+a \(f,g:X\to\mathbb R_{+\infty}\)
+właściwymi funkcjami wypukłymi,
+o wspólnym punkcie dziedziny.
+Wtedy dla każdego \(x\in X\)
+\[
+ \partial f(x)+\partial g(x)
+              \subseteq\partial(f+g)(x),
+\]
+gdzie po lewej stronie jest suma
+Minkowskiego podzbiorów \(X^*\).
+Jeżeli ponadto zachodzi jeden
+z warunków:
+\begin{enumerate}
+\item co najmniej jedna z funkcji
+      jest skończona na otoczeniu
+      pewnego punktu ze wspólnej dziedziny
+      i ciągła w tym punkcie;
+\item \(X\) jest skończenie wymiarowa i
+\[
+ \operatorname{ri}(\operatorname{dom}f)
+       \cap \operatorname{ri}(\operatorname{dom}g)
+       \ne\varnothing,
+\]
+\end{enumerate}
+to inkluzja staje się równością
+dla wszystkich \(x\in X\).
+\end{twierdzenie}
+\begin{proof}
+Jeśli \(x\) nie należy do wspólnej
+dziedziny, obie strony są puste.
+Dla \(x\) ze wspólnej dziedziny,
+dodając nierówności
+subgradientowe dla
+\(p\in\partial f(x)\)
+i \(q\in\partial g(x)\),
+dostajemy
+\[
+ f(y)+g(y)\geq
+ f(x)+g(x)+(p+q)(y-x)
+                         \qquad(y\in X).
+\]
+To dowodzi inkluzji.
+
+Aby wykazać odwrotną inkluzję,
+ustalmy \(p\in\partial(f+g)(x)\).
+Po zamianie nazw funkcji,
+jeśli jest to konieczne,
+w warunku 1 możemy założyć,
+że \(g\) jest ciągła
+w pewnym punkcie \(z_0\)
+ze wspólnej dziedziny.
+Definiujemy
+\[
+ f_0(z)=f(z)-f(x)-p(z-x),
+ \qquad g_0(z)=g(z)-g(x).
+\]
+Obie funkcje są właściwe
+i wypukłe, zachowują dziedziny,
+a z założenia o \(p\)
+\[
+ f_0(z)+g_0(z)\geq0
+                  \qquad(z\in X).
+\]
+Ponadto \(f_0(x)=g_0(x)=0\).
+Niech
+\[
+ F(z,u)=f_0(z)+g_0(z-u),
+ \qquad H(u)=\inf_{z\in X}F(z,u).
+\]
+Funkcja na produkcie jest
+właściwa i wypukła jako suma
+złożeń z odwzorowaniami liniowymi.
+Mamy \(H(0)=0\), ponieważ
+suma w zerowym zaburzeniu
+osiąga minimum w \(x\).
+
+W warunku 1, dzięki
+ciągłości \(g_0\) w \(z_0\),
+dla \(u\) z małego otoczenia zera
+\[
+ H(u)\leq f_0(z_0)+g_0(z_0-u)
+                 \leq M
+\]
+z pewnym skończonym \(M\).
+Zatem spełniony jest pierwszy
+warunek Lematu~\ref{awy:lem:perturbation-support}.
+
+W warunku 2 dziedziną rzutu
+jest
+\(D=\operatorname{dom}f-\operatorname{dom}g\).
+Wybieramy wspólny punkt
+wnętrz względnych \(z_0\).
+W skończonym wymiarze, stosując
+\atlasref{GWY-02::gwy:thm:ri-affine-image}{GWY-02: obraz afiniczny wnętrza względnego}
+do odwzorowania
+\((z,w)\mapsto z-w\)
+i iloczynu dziedzin,
+dostajemy \(0=z_0-z_0\in\operatorname{ri}D\).
+Użyto tu równości wnętrza
+względnego iloczynu i iloczynu
+wnętrz względnych: otoczka
+afiniczna iloczynu niepustych
+zbiorów jest iloczynem otoczek,
+a topologia względna produktu
+jest topologią produktową.
+Wybór normy euklidesowej w
+skończonym wymiarze nie zmienia
+tych wnętrz.
+Zachodzi więc drugi warunek lematu.
+
+W każdym z obu przypadków
+istnieje \(q\in X^*\) takie, że
+\(H(u)\geq q(u)\).
+Dla \(z,w\in X\)
+podstawienie \(u=z-w\) daje
+\[
+ f_0(z)+g_0(w)\geq H(z-w)
+                        \geq q(z-w).
+\]
+Wybierając kolejno \(w=x\)
+i \(z=x\), otrzymujemy
+\[
+ f_0(z)\geq q(z-x),\qquad
+ g_0(w)\geq -q(w-x).
+\]
+Po powrocie do pierwotnych funkcji
+wynika stąd
+\[
+ p+q\in\partial f(x),
+ \qquad -q\in\partial g(x).
+\]
+Ponieważ \(p=(p+q)+(-q)\),
+dowód równości jest zakończony.
+\end{proof}
+
+\begin{wniosek}[Dodatnie skalowanie i przesunięcie afiniczne]
+\label{awy:cor:subgradient-affine-shift}
+Niech \(f:X\to\mathbb R_{+\infty}\)
+będzie właściwa i wypukła,
+\(c>0\), \(a\in X^*\), \(b\in\mathbb R\).
+Dla funkcji
+\(h(x)=cf(x)+a(x)+b\)
+mamy
+\[
+ \partial h(x)=c\partial f(x)+\{a\}
+                      \qquad(x\in X).
+\]
+\end{wniosek}
+\begin{proof}
+Obie funkcje mają tę samą
+dziedzinę efektywną.
+Poza nią obie strony są puste.
+Dla \(x\) z dziedziny efektywnej
+nierówność
+\[
+ cf(y)+a(y)+b\geq
+ cf(x)+a(x)+b+p(y-x)
+\]
+dla wszystkich \(y\) jest
+równoważna
+\[
+ f(y)\geq f(x)+\frac{(p-a)(y-x)}{c}.
+\]
+Zatem \(p\in\partial h(x)\)
+dokładnie wtedy, gdy
+\((p-a)/c\in\partial f(x)\).
+\end{proof}
+
+\begin{przyklad}[Reguła sumy na prostej]
+\label{awy:ex:subgradient-sum-quadratic}
+Niech \(f(x)=|x|\), \(g(x)=x^2/2\)
+dla \(x\in\mathbb R\).
+Obie funkcje są skończone
+i ciągłe na całej prostej.
+Z równoważności
+różniczkowalności i jednoelementowości
+podróżniczki we wnętrzu
+mamy \(\partial g(x)=\{x\}\).
+Reguła sumy wraz z
+Przykładem~\ref{awy:ex:absolute-subdifferential}
+daje
+\[
+ \partial(f+g)(x)=
+ \begin{cases}
+ \{x-1\},&x<0,\\
+ [-1,1],&x=0,\\
+ \{x+1\},&x>0.
+ \end{cases}
+\]
+Funkcja jest silnie wypukła
+i ma jedyny minimizator \(x=0\).
+\end{przyklad}
+
+\begin{przyklad}[Brak kwalifikacji w regule sumy]
+\label{awy:ex:subgradient-sum-failure}
+Na prostej rzeczywistej niech
+\[
+ f(x)=\begin{cases}
+ -\sqrt{x},&x\geq0,\\
+ +\infty,&x<0,
+ \end{cases}
+ \qquad
+ g=\iota_{\{0\}}.
+\]
+Obie funkcje są właściwe,
+wypukłe i półciągłe od dołu.
+Wspólna dziedzina to \(\{0\}\),
+ale ich wnętrza względne
+nie przecinają się.
+Z Przykładu~\ref{awy:ex:empty-boundary-subgradient}
+mamy \(\partial f(0)=\varnothing\).
+Natomiast \(f+g=\iota_{\{0\}}\),
+a więc \(\partial(f+g)(0)=\mathbb R\)
+po identyfikacji przestrzeni
+sprzężonej z prostą.
+Stąd
+\[
+ \partial f(0)+\partial g(0)
+ =\varnothing
+ \subsetneq\partial(f+g)(0).
+\]
+Nie można więc zastąpić
+warunku kwalifikacji samą
+niepustością wspólnej dziedziny
+ani półciągłością od dołu.
+\end{przyklad}
+
+\section{Złożenie z odwzorowaniem afinicznym}
+
+\begin{twierdzenie}[Reguła łańcuchowa dla odwzorowania afinicznego]
+\label{awy:thm:subgradient-affine-chain}
+Niech \(X,Y\) będą rzeczywistymi
+przestrzeniami unormowanymi,
+\(A:X\to Y\) ciągłym odwzorowaniem
+liniowym, \(b\in Y\),
+a \(g:Y\to\mathbb R_{+\infty}\)
+właściwą funkcją wypukłą.
+Załóżmy, że
+\(h(x)=g(Ax+b)\) jest właściwa.
+Wtedy
+\[
+ A^*\partial g(Ax+b)\subseteq\partial h(x)
+                    \qquad(x\in X),
+\]
+gdzie \(A^*:Y^*\to X^*\)
+jest operatorem sprzężonym,
+\(A^*q=q\circ A\).
+Równość zachodzi, jeśli
+\(g\) jest skończona na otoczeniu
+i ciągła w pewnym punkcie
+\(Az_0+b\), \(z_0\in X\).
+Zachodzi również, jeśli \(Y\)
+jest skończenie wymiarowa i
+\[
+ (A(X)+b)\cap
+             \operatorname{ri}(\operatorname{dom}g)
+                  \ne\varnothing.
+\]
+\end{twierdzenie}
+\begin{proof}
+Dla \(q\in\partial g(Ax+b)\)
+i \(z\in X\) nierówność
+subgradientowa daje
+\[
+ h(z)=g(Az+b)\geq h(x)+q(A(z-x)).
+\]
+Zatem \(A^*q\in\partial h(x)\).
+Jeżeli \(x\) nie należy do
+dziedziny \(h\), obie strony
+są puste.
+
+Niech teraz \(p\in\partial h(x)\).
+Oznaczmy \(y_0=Ax+b\)
+i rozważmy funkcję
+\[
+ F(z,u)=g(Az+b+u)-g(y_0)-p(z-x)
+                      \qquad(z\in X,\ u\in Y).
+\]
+Jest ona właściwa i wypukła,
+a dla \(H(u)=\inf_z F(z,u)\)
+mamy \(H(0)=0\): nierówność
+subgradientowa dla \(p\)
+daje dolne ograniczenie zerem,
+a wybór \(z=x\) daje zero.
+
+Jeżeli \(g\) jest ciągła
+w \(Az_0+b\), to dla małego \(u\)
+\[
+ H(u)\leq F(z_0,u)\leq M
+\]
+z pewnym skończonym \(M\).
+Jeżeli natomiast \(Y\) jest
+skończenie wymiarowa i
+istnieje \(Az_0+b\in\operatorname{ri}(\operatorname{dom}g)\),
+to
+\[
+ D=\operatorname{dom}g-(A(X)+b)
+\]
+ma zero we wnętrzu względnym.
+Wynika to z twierdzenia o obrazie
+afinicznym wnętrza względnego,
+użytego w dowodzie reguły sumy;
+\(A(X)+b\) jest podprzestrzenią
+afiniczną i jest swoim
+wnętrzem względnym.
+W obu przypadkach
+Lemat~\ref{awy:lem:perturbation-support}
+daje \(q\in Y^*\) z \(H(u)\geq q(u)\).
+
+Podstawiając
+\(u=y-Az-b\), otrzymujemy
+dla wszystkich \(y\in Y\), \(z\in X\)
+\[
+ g(y)-g(y_0)-p(z-x)
+                        \geq q(y-Az-b).
+\]
+Dla \(z=x\) wynika
+\(g(y)\geq g(y_0)+q(y-y_0)\),
+czyli \(q\in\partial g(y_0)\).
+Dla \(y=y_0\) otrzymujemy
+\[
+ p(z-x)\leq q(A(z-x)).
+\]
+Ponieważ \(z-x\) może być
+dowolnym wektorem z \(X\),
+ta liniowa nierówność
+zastosowana również do
+przeciwnego wektora daje
+\(p=A^*q\).
+Otrzymujemy odwrotną inkluzję.
+\end{proof}
+
+\begin{przyklad}[Moduł funkcji afinicznej]
+\label{awy:ex:subgradient-affine-absolute}
+Niech \(a\in X^*\), \(b\in\mathbb R\)
+i \(h(x)=|a(x)+b|\).
+Złożenie ma postać z poprzedniego
+twierdzenia z \(Y=\mathbb R\),
+\(A=a\) oraz \(g(t)=|t|\).
+Funkcja \(g\) jest skończona
+i ciągła wszędzie.
+Z Przykładu~\ref{awy:ex:absolute-subdifferential}
+i reguły łańcuchowej wynika
+\[
+ \partial h(x)=
+ \begin{cases}
+ \{a\},&a(x)+b>0,\\
+ \{ta:-1\leq t\leq1\},&a(x)+b=0,\\
+ \{-a\},&a(x)+b<0.
+ \end{cases}
+\]
+Wzór obowiązuje również dla
+\(a=0\), gdy funkcja jest stała
+i podróżniczka zawiera wyłącznie
+funkcjonał zerowy.
+\end{przyklad}
+
+\begin{przyklad}[Złożenie bez warunku kwalifikacji]
+\label{awy:ex:subgradient-affine-chain-failure}
+Niech \(X=Y=\mathbb R\),
+\(A=0\), \(b=0\) oraz
+\[
+ g(y)=\begin{cases}
+ -\sqrt y,&y\geq0,\\
+ +\infty,&y<0.
+ \end{cases}
+\]
+Funkcja \(h=g\circ A\) jest
+stale równa zeru,
+więc \(\partial h(x)=\{0\}\).
+Natomiast \(\partial g(0)=\varnothing\)
+na mocy
+Przykładu~\ref{awy:ex:empty-boundary-subgradient}.
+W szczególności
+\[
+ A^*\partial g(0)=\varnothing
+                 \subsetneq\{0\}.
+\]
+Ani ciągłość w punkcie obrazu
+wymagana w twierdzeniu,
+ani warunek wnętrza
+względnego nie zachodzą.
+\end{przyklad}
+
+\section{Maksimum skończone i supremum}
+
+\begin{lemat}[Zbiory wypukłe a nierówności podparcia w przestrzeni sprzężonej]
+\label{awy:lem:dual-support-determination}
+Niech \(X\) będzie rzeczywistą
+przestrzenią unormowaną,
+a \(K\subseteq X^*\)
+niepustym wypukłym zbiorem
+domkniętym w \(\sigma(X^*,X)\).
+Wtedy
+\[
+ K=\{p\in X^*:
+            p(v)\leq\sup_{q\in K}q(v)
+                      \text{ dla każdego }v\in X\}.
+\]
+\end{lemat}
+\begin{proof}
+Inkluzja z lewej do prawej
+wynika z definicji supremum.
+Jeżeli \(p\notin K\), to w
+lokalnie wypukłej przestrzeni
+\((X^*,\sigma(X^*,X))\)
+singleton \(\{p\}\)
+i \(K\) są rozłączne.
+Z
+\atlasref{FA-07::thm:strong-separation}{FA-07: twierdzenia o silnej separacji}
+istnieje ciągły rzeczywisty
+funkcjonał liniowy \(L\) taki, że
+po ewentualnej zmianie znaku
+\[
+ L(p)>\sup_{q\in K} L(q).
+\]
+Przestrzeń sprzężona słabej topologii
+pary dualnej \((X^*,X)\)
+składa się z odwzorowań ewaluacji
+\(q\mapsto q(v)\) dla \(v\in X\),
+na mocy
+\atlasref{FA-08::thm:slaby-dual}{FA-08: twierdzenia o przestrzeni sprzężonej topologii słabej}.
+Para jest niezdegenerowana, gdyż
+funkcjonały ciągłe rozdzielają
+punkty przestrzeni unormowanej
+(twierdzenie Hahna--Banacha),
+a niezerowy funkcjonał przyjmuje
+niezerową wartość w pewnym wektorze.
+Zatem dla pewnego \(v\in X\)
+\[
+ p(v)>\sup_{q\in K}q(v).
+\]
+To wyklucza \(p\) z prawej strony
+i kończy dowód.
+\end{proof}
+
+\begin{twierdzenie}[Podróżniczka maksimum skończonego]
+\label{awy:thm:subgradient-finite-max}
+Niech \(f_1,\ldots,f_n:
+X\to\mathbb R_{+\infty}\)
+będą właściwymi funkcjami wypukłymi,
+gdzie \(X\) jest rzeczywistą
+przestrzenią unormowaną
+i \(n\geq1\).
+Załóżmy, że punkt
+\(x\) należy do wnętrza dziedziny
+każdej funkcji \(f_i\)
+i wszystkie \(f_i\)
+są lokalnie Lipschitzowskie w \(x\).
+Dla \(f=\max_i f_i\)
+oraz \(I(x)=\{i:f_i(x)=f(x)\}\)
+mamy
+\[
+ \partial f(x)
+   =\operatorname{conv}
+           \bigcup_{i\in I(x)}\partial f_i(x).
+\]
+\end{twierdzenie}
+\begin{proof}
+Maksimum jest skończone
+na pewnym otoczeniu \(x\)
+i lokalnie Lipschitzowskie, gdyż
+dla dowolnych skończonych rodzin
+liczb \(a_i,b_i\) zachodzi
+\(|\max_i a_i-\max_i b_i|
+ \leq\max_i|a_i-b_i|\).
+Każdy \(K_i=\partial f_i(x)\)
+dla \(i\in I(x)\) jest niepusty,
+wypukły i \(*\)-słabo zwarty
+na mocy
+Twierdzenia~\ref{awy:thm:interior-subgradient-support}.
+Niech
+\(K=\operatorname{conv}\bigcup_{i\in I(x)}K_i\).
+Ponieważ zbiory \(K_i\) są wypukłe,
+\(K\) składa się dokładnie
+z sum
+\[
+ \sum_{i\in I(x)}\lambda_i q_i,
+ \qquad q_i\in K_i,\quad
+ \lambda_i\geq0,\quad
+ \sum_{i\in I(x)}\lambda_i=1.
+\]
+Istotnie, w dowolnej kombinacji
+wypukłej grupujemy elementy
+tego samego \(K_i\),
+a dla zerowej sumy wag
+wybieramy w nim dowolny element.
+Zbiór współczynników
+\((\lambda_i)\) jest zwartym
+sympleksem w skończonym wymiarze.
+Odwzorowanie z jego iloczynu
+z \(\prod_i K_i\) do \(X^*\)
+dane powyższą sumą jest ciągłe
+w topologii \(*\)-słabej:
+po ewaluacji w dowolnym
+\(v\in X\) otrzymujemy
+skończoną sumę iloczynów
+ciągłych funkcji rzeczywistych.
+Zatem \(K\) jest \(*\)-słabo
+zwarty, a w szczególności
+domknięty w tej topologii Hausdorffa.
+
+Z
+Twierdzenia~\ref{awy:thm:directional-finite-max}
+oraz reprezentacji pochodnej
+kierunkowej przez podróżniczkę
+mamy dla każdego \(v\in X\)
+\begin{align*}
+ f'(x;v)
+ &=\max_{i\in I(x)}f_i'(x;v)\\
+ &=\max_{i\in I(x)}\max_{q\in K_i}q(v)
+  =\max_{q\in K}q(v).
+\end{align*}
+Ostatnia równość wynika z liniowości
+ewaluacji względem \(q\);
+wartość na kombinacji wypukłej
+nie przekracza maksimum
+na jej składnikach, a \(K_i\subseteq K\).
+Charakteryzacja kierunkowa
+podróżniczki i
+Lemat~\ref{awy:lem:dual-support-determination}
+dają \(\partial f(x)=K\).
+\end{proof}
+
+\begin{przyklad}[Aktywne funkcje afiniczne]
+\label{awy:ex:subgradient-active-affine}
+Na \(\mathbb R^2\) niech
+\[
+ f(x,y)=\max\{x,2y,-x-y\}.
+\]
+Wszystkie trzy funkcje
+są aktywne w \((0,0)\).
+Każda ma podróżniczkę
+jednoelementową, równą
+jej gradientowi,
+więc
+\[
+ \partial f(0,0)
+ =\operatorname{conv}\{(1,0),(0,2),(-1,-1)\},
+\]
+gdzie używamy standardowego
+utożsamienia przestrzeni sprzężonej \((\mathbb R^2)^*\)
+z \(\mathbb R^2\).
+Punkt zerowy należy do tego
+trójkąta: kombinacja wypukła
+o wagach \(2/5,1/5,2/5\)
+daje \((0,0)\).
+Wynika stąd, że \((0,0)\)
+minimalizuje \(f\).
+
+W punkcie \((2,0)\)
+maksimum jest osiągane tylko
+przez pierwszą funkcję, dlatego
+\(\partial f(2,0)=\{(1,0)\}\).
+\end{przyklad}
+
+\begin{twierdzenie}[Supremum rodziny funkcji afinicznych]
+\label{awy:thm:subgradient-affine-supremum}
+Niech \(X\) będzie rzeczywistą
+przestrzenią unormowaną,
+\(J\ne\varnothing\) zbiorem indeksów,
+a \(a_j\in X^*\), \(b_j\in\mathbb R\)
+dla \(j\in J\).
+Załóżmy
+\(\sup_{j\in J}\|a_j\|\leq L<+\infty\)
+oraz że funkcja
+\[
+ f(x)=\sup_{j\in J}\{a_j(x)+b_j\}
+\]
+jest skończona w pewnym punkcie.
+Wtedy \(f:X\to\mathbb R\)
+jest wypukła i globalnie
+Lipschitzowska ze stałą \(L\).
+Dla \(x\in X\), \(\varepsilon>0\)
+oznaczmy
+\[
+ J_\varepsilon(x)=\{j\in J:
+    f(x)-a_j(x)-b_j\leq\varepsilon\},
+ \qquad
+ K_\varepsilon(x)=
+    \overline{\operatorname{conv}\{a_j:j\in J_\varepsilon(x)\}}^{\,\sigma(X^*,X)}.
+\]
+Wówczas
+\[
+ \partial f(x)=\bigcap_{\varepsilon>0}K_\varepsilon(x).
+\]
+\end{twierdzenie}
+\begin{proof}
+Dla dowolnych \(x,y\in X\)
+i każdego \(j\) zachodzi
+\[
+ a_j(y)+b_j\leq a_j(x)+b_j+L\|y-x\|.
+\]
+Jeżeli \(f(x)\) jest skończone,
+biorąc supremum, dostajemy
+skończone górne ograniczenie
+\(f(y)\); dolne ograniczenie
+daje dowolny składnik z niepustej
+rodziny. Zatem \(f\) jest
+skończone wszędzie.
+Po zamianie \(x,y\) wynika
+\(|f(y)-f(x)|\leq L\|y-x\|\).
+Wypukłość wynika z
+Twierdzenia~\ref{awy:thm:convex-supremum}.
+
+Ustalmy \(x,v\in X\).
+Niech
+\(d_j=f(x)-a_j(x)-b_j\geq0\)
+oraz \(M=L\|v\|\).
+Dla \(t>0\) mamy
+\[
+ \frac{f(x+tv)-f(x)}t
+      =\sup_{j\in J}\left(a_j(v)-\frac{d_j}{t}\right).
+\]
+Lewa strona należy do \([-M,M]\).
+Z definicji supremum
+każdy \(J_\varepsilon(x)\)
+jest niepusty.
+Oznaczmy
+\[
+ s_\varepsilon=
+  \sup_{j\in J_\varepsilon(x)}a_j(v),
+ \qquad s=\inf_{\varepsilon>0}s_\varepsilon.
+\]
+Wszystkie te liczby należą
+do \([-M,M]\).
+
+Dla ustalonego \(\varepsilon>0\)
+i \(t>0\) tak małego,
+że \(\varepsilon/t>2M+1\),
+składniki z \(d_j>\varepsilon\)
+są mniejsze niż \(-M-1\).
+Nie mogą zatem zwiększać
+supremum, które jest
+co najmniej \(-M\).
+Dla pozostałych składników
+\(a_j(v)-d_j/t\leq s_\varepsilon\).
+Stąd
+\(f'(x;v)\leq s_\varepsilon\),
+więc \(f'(x;v)\leq s\).
+
+Dla \(j\in J_{t^2}(x)\)
+mamy \(d_j/t\leq t\), zatem
+\[
+ \frac{f(x+tv)-f(x)}t
+    \geq s_{t^2}-t\geq s-t.
+\]
+Przechodząc do granicy
+otrzymujemy \(f'(x;v)\geq s\),
+a więc
+\[
+ f'(x;v)=\inf_{\varepsilon>0}s_\varepsilon.
+\]
+
+Każdy \(K_\varepsilon(x)\)
+jest niepustym wypukłym
+zbiorem \(*\)-słabo zwartym.
+Istotnie, wszystkie \(a_j\)
+leżą w kuli dualnej o promieniu \(L\),
+domkniętej w tej topologii
+przez opis jako przecięcia
+warunków \(|q(v)|\leq L\|v\|\);
+jej zwartość wynika z
+\atlasref{FA-09::cor:alaoglu-norm}{FA-09: twierdzenia Banacha--Alaoglu o kuli dualnej}.
+Domknięty zbiór
+\(K_\varepsilon(x)\)
+jest zawarty w tej kuli.
+Przy malejącym \(\varepsilon\)
+zbiory te tworzą zstępującą
+rodzinę. Ich przecięcie
+\(K\) jest niepuste i
+\(*\)-słabo zwarte, na mocy
+własności skończonych przecięć
+podzbiorów domkniętych zbioru
+zwartego.
+
+Ewaluacja w punkcie \(v\)
+jest liniowa i \(*\)-słabo ciągła.
+Dlatego domknięcie otoczki wypukłej
+nie zmienia supremum:
+\(\max_{q\in K_\varepsilon(x)}q(v)=s_\varepsilon\).
+Zbiory
+\[
+ K_\varepsilon(x)\cap\{q:q(v)\geq s\}
+\]
+są niepuste, zwarte
+i tworzą zstępującą rodzinę.
+Ich przecięcie jest niepuste;
+każdy element przecięcia
+należy do \(K\) i spełnia
+\(q(v)\geq s\).
+Z drugiej strony każdy \(q\in K\)
+spełnia \(q(v)\leq s_\varepsilon\)
+dla wszystkich \(\varepsilon>0\),
+a więc \(q(v)\leq s\).
+Wynika stąd
+\[
+ \max_{q\in K}q(v)=s=f'(x;v).
+\]
+Z charakteryzacji kierunkowej
+i Lematu~\ref{awy:lem:dual-support-determination}
+wnioskujemy \(K=\partial f(x)\).
+\end{proof}
+
+\begin{przyklad}[Supremum bez aktywnego indeksu]
+\label{awy:ex:affine-supremum-no-active}
+Dla \(j\geq1\) niech
+\(f_j(x)=x-1/j\) na \(\mathbb R\).
+Wtedy \(f(x)=\sup_j f_j(x)=x\)
+w każdym punkcie, lecz żaden
+składnik nie osiąga supremum.
+Wszystkie zbiory indeksów
+\(J_\varepsilon(x)\) są
+niepuste, a wszystkie ich
+nachylenia są równe \(1\).
+Poprzednie twierdzenie daje więc
+\(\partial f(x)=\{1\}\).
+Zastąpienie maksimum skończonego
+nieskończonym supremum bez
+uwzględnienia składników
+prawie aktywnych dałoby
+w tym przykładzie błędny
+pusty zbiór.
+\end{przyklad}
+
+Powyższe reguły są
+albo równościami pod sprawdzonym
+warunkiem kwalifikacji,
+albo inkluzjami.
+Rozróżnienie to będzie istotne
+przy wprowadzaniu ograniczeń
+w następnym rozdziale oraz
+przy twierdzeniach o dualności.

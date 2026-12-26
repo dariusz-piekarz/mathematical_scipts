@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="pl">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>DG-02 — komutator przepływów</title>
+<style>
+body{margin:0 auto;padding:10px 12px;max-width:760px;font:15px/1.4 system-ui;color:#17233a;background:white}
+h1{font-size:20px;margin:0}p{margin:7px 0}.controls{display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center}
+label{display:flex;align-items:center;gap:6px;max-width:100%}input{width:110px}
+button{font:inherit;padding:.25em .6em}svg{display:block;width:100%;height:auto;max-height:53vh;min-height:180px}text{font:13px system-ui}
+</style>
+<h1>DG-02 — komutator przepływów</h1>
+<p>Dla X = ∂ₓ, Y = (1+x)∂ᵧ startujemy w (0,0). Ruch wzdłuż X zmienia szybkość kolejnego ruchu wzdłuż Y, dlatego droga nie wraca do początku.</p>
+<div class="controls">
+<label>Krok t <input id="t" type="range" min="0.015625" max="1" step="any" value="0.75"></label>
+<button id="swap" type="button" aria-pressed="false">Zamień X i Y</button>
+<button id="halve" type="button">Zmniejsz t o połowę</button>
+</div>
+<p id="info" aria-live="polite"></p>
+<svg viewBox="0 0 360 272" role="img" aria-labelledby="graph-title">
+<title id="graph-title">Cztery odcinki przepływu i luka między początkiem a końcem</title>
+<defs><marker id="arrow" markerWidth="7" markerHeight="7" refX="6" refY="3" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0 L6 3 L0 6 Z" fill="context-stroke"/></marker></defs>
+<g id="drawing"></g>
+</svg>
+<p><strong>W tym przykładzie dokładnie:</strong> Δy = ±t², a [X,Y] = ∂ᵧ. Po zamianie kolejności zmienia się znak, po zmniejszeniu kroku o połowę luka jest czterokrotnie mniejsza. Skala rysunku jest stała.</p>
+<script>
+const input=document.querySelector('#t'), swap=document.querySelector('#swap'), halve=document.querySelector('#halve');
+const pathFor=(t,reverse)=>{
+  const p=[[0,0]], order=reverse?['Y','X','−Y','−X']:['X','Y','−X','−Y'];
+  order.forEach(step=>{const [x,y]=p.at(-1),d=step.startsWith('−')?-t:t;
+    p.push(step.endsWith('X')?[x+d,y]:[x,y+d*(1+x)]);});
+  return {p,order};
+};
+const px=x=>110+100*x, py=y=>190-74*y;
+const num=x=>x.toLocaleString('pl-PL',{maximumFractionDigits:6});
+function draw(){
+  const t=+input.value, reverse=swap.getAttribute('aria-pressed')==='true';
+  const {p,order}=pathFor(t,reverse), dy=p[4][1];
+  halve.disabled=t/2<+input.min;
+  document.querySelector('#info').textContent=order.join(' → ')+'; t = '+num(t)+'; Δy = '+num(dy)+'.';
+  const line=(a,b,c,width,more='')=>'<line x1="'+px(a[0])+'" y1="'+py(a[1])+'" x2="'+px(b[0])+'" y2="'+py(b[1])+'" stroke="'+c+'" stroke-width="'+width+'" '+more+'/>';
+  let s=line([-.94,0],[2.25,0],'#9aa7b8',1)+line([0,-1.03],[0,2.2],'#9aa7b8',1);
+  for(let i=0;i<4;i++){
+    const a=p[i],b=p[i+1], c=order[i].endsWith('X')?'#1459ad':'#087348';
+    const middle=a.map((x,j)=>x+(b[j]-x)*.58);
+    s+=line(a,b,c,3)+line(a,middle,c,3,'marker-end="url(#arrow)"');
+    if(t>=.22)s+='<text x="'+(px(middle[0])+(a[0]===b[0]?(a[0]===0?-38:8):0))+'" y="'+(py(middle[1])+(a[0]===b[0]?0:(a[1]>.05?-7:16)))+'" fill="'+c+'">'+order[i]+'</text>';
+  }
+  s+=line([-.15,0],[-.15,dy],'#aa2032',3,'stroke-dasharray="4 2" marker-end="url(#arrow)"');
+  for(const [a,c] of [[p[0],'#17233a'],[p[4],'#aa2032']])s+='<circle cx="'+px(a[0])+'" cy="'+py(a[1])+'" r="3.5" fill="'+c+'"/>';
+  s+='<text x="332" y="185">x</text><text x="116" y="21">y</text><text x="122" y="211">start</text>';
+  document.querySelector('#drawing').innerHTML=s;
+}
+input.addEventListener('input',draw);
+swap.addEventListener('click',()=>{swap.setAttribute('aria-pressed',String(swap.getAttribute('aria-pressed')!=='true'));draw();});
+halve.addEventListener('click',()=>{input.value=String(+input.value/2);draw();});
+draw();
+</script>
+</html>

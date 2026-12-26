@@ -1,0 +1,1483 @@
+\chapter{Laplasjan, twierdzenie Kirchhoffa i sieci elektryczne}
+\label{ch:tg-laplacian}
+
+W rozdziale \ref{ch:tg-podstawy} pojawiła się macierz sąsiedztwa,
+a w rozdziale \ref{ch:tg-algebra} macierz incydencji. Z ich połączenia otrzymamy operator, który
+jest dyskretnym odpowiednikiem laplasjanu na rozmaitości.
+W niniejszym rozdziale wykazujemy związek tego operatora
+ze spójnością, potencjałem harmonicznym, rozkładem Hodge'a,
+liczbą drzew rozpinających oraz równaniem ciepła
+i rezystancją efektywną.
+
+\section{Definicja i energia Dirichleta}
+\label{sec:tg-lap-definition}
+
+Niech $G=(V,E)$ będzie skończonym grafem prostym
+o $n=|V|\geq1$ wierzchołkach, $m=|E|$ krawędziach
+i $c$ składowych spójnych. Każdej krawędzi nadajmy dodatnią wagę $w_e>0$.
+Macierz diagonalną tych wag oznaczamy przez $W$.
+
+\begin{definicja}[Laplasjan ważony]
+Niech $G=(V,E)$ będzie skończonym grafem prostym,
+$n=|V|\geq1$, $m=|E|$, a $w_e>0$ dla $e\in E$.
+Niech $W=\operatorname{diag}(w_e:e\in E)$ i
+$B\in\mathbb R^{n\times m}$ będzie macierzą incydencji
+grafu $G$ dla dowolnej orientacji pomocniczej. Definiujemy
+\emph{laplasjan ważony} $L:=BWB^T:\mathbb R^V\to\mathbb R^V$.
+Gdy wszystkie $w_e=1$, piszemy $L_G:=BB^T$ i mówimy
+po prostu o laplasjanie grafu.
+\end{definicja}
+
+Dla grafu prostego nieważonego macierz ma postać
+$L_G=D-A_G$, gdzie $D$ jest diagonalna i $D_{ii}=d_G(v_i)$.
+Ważone elementy diagonalne są sumami wag krawędzi
+przylegających do wierzchołka, a pozadiagonalny element
+$L_{uv}$ wynosi $-w_{uv}$ dla krawędzi $uv$ i zero w pozostałych
+przypadkach. Odwrócenie pomocniczej orientacji zmienia znak
+kolumny $B$, ale nie zmienia iloczynu $BWB^T$.
+
+\begin{uwaga}[Laplasjan kombinatoryczny i znormalizowany]
+\label{rem:tg-laplacian-conventions}
+Jeśli graf prosty $G$ jest $d$-regularny dla $d\geq1$,
+to jego nieważony laplasjan kombinatoryczny ma postać
+$L_G=D-A_G=dI-A_G$. Natomiast laplasjan znormalizowany
+$\mathcal L=I-A_G/d$ z \atlasref{GRF-20::ch:tg-expanders}{rozdziału o ekspanderach}
+spełnia $\mathcal L=d^{-1}L_G$. Jeśli wartości własne obu macierzy numerujemy rosnąco
+z krotnościami, to $\lambda_j(L_G)=d\lambda_j(\mathcal L)$
+dla $j=1,\ldots,n$. W szczególności dla spójnego grafu o co najmniej
+dwóch wierzchołkach spójność algebraiczna
+z tego rozdziału jest $d$ razy większa od luki
+znormalizowanej z \atlasref{GRF-20::ch:tg-expanders}{rozdziału o ekspanderach}.
+Dla grafu bez krawędzi ($d=0$) ten wzór normalizujący
+nie jest określony; laplasjan kombinatoryczny
+$L_G=0$ pozostaje natomiast dobrze zdefiniowany.
+\end{uwaga}
+
+\begin{samepage}
+\begin{twierdzenie}[Identyczność energii]
+\label{thm:tg-energy}
+Niech $G=(V,E)$ będzie skończonym grafem prostym
+o $n\geq1$ wierzchołkach i $c$ składowych spójnych,
+z dodatnimi wagami krawędzi i laplasjanem ważonym $L$.
+Dla dowolnego $f\in\mathbb R^V$ zachodzi
+\[
+f^TLf=\sum_{\{u,v\}\in E}w_{uv}(f(u)-f(v))^2\ge0.
+\]
+Stąd $L$ jest macierzą symetryczną dodatnio półokreśloną, a
+$\ker L$ składa się dokładnie z funkcji stałych na każdej
+składowej spójnej. W szczególności $\dim\ker L=c$ i
+$\operatorname{rank}L=n-c$.
+\end{twierdzenie}
+\end{samepage}
+
+\begin{proof}
+Ponieważ $L=BWB^T$, dostajemy
+$f^TLf=(B^Tf)^TW(B^Tf)$. Dla krawędzi skierowanej
+pomocniczo $u\to v$ jej współrzędna wektora $B^Tf$
+wynosi $f(v)-f(u)$. Po rozwinięciu iloczynu otrzymujemy
+wskazaną sumę kwadratów. Jest ona nieujemna, gdyż wagi są
+dodatnie. Jeżeli $Lf=0$, suma kwadratów znika.
+Odwrotnie, jeśli suma znika, to z dodatniości wszystkich
+wag wynika $B^Tf=0$, a stąd $Lf=BWB^Tf=0$.
+Zatem $Lf=0$ dokładnie wtedy, gdy na końcach każdej
+krawędzi $f$ przyjmuje równe wartości.
+To oznacza dokładnie stałość na składowych spójnych.
+Funkcje charakterystyczne $\chi_C$ składowych spójnych $C$ stanowią bazę jądra, więc jego wymiar wynosi
+$c$, a rząd wynosi $n-c$.
+\end{proof}
+
+\begin{przyklad}[Laplasjan ścieżki]
+Dla ścieżki $1-2-3$ bez dodatkowych wag otrzymujemy
+\[
+L=\begin{pmatrix}1&-1&0\\-1&2&-1\\0&-1&1\end{pmatrix},
+\quad
+f^TLf=(f_1-f_2)^2+(f_2-f_3)^2.
+\]
+Wektor stały $(1,1,1)^T$ należy do jądra.
+Wektory $(1,0,-1)^T$ i $(1,-2,1)^T$ są wektorami własnymi
+odpowiadającymi wartościom odpowiednio $1$ i $3$.
+Wartości własne laplasjanu wynoszą więc $0,1,3$.
+\end{przyklad}
+
+\section{Harmoniczność, zasada maksimum i zagadnienie Dirichleta}
+\label{sec:tg-harmonic}
+
+\begin{definicja}[Funkcja harmoniczna we wierzchołku]
+Niech $G=(V,E)$ będzie skończonym grafem prostym
+z dodatnimi wagami i laplasjanem ważonym $L$.
+Dla $f:V\to\mathbb R$ oraz $v\in V$ mówimy, że $f$ jest \emph{harmoniczna w wierzchołku $v$},
+jeżeli $(Lf)(v)=0$. Oznaczmy przez $d_w(v):=\sum_{u:\,uv\in E}w_{uv}$
+jego ważony stopień.
+\end{definicja}
+
+Jeżeli $v$ jest izolowany, to $(Lf)(v)=0$ dla każdej funkcji,
+ale wzór średniej ważonej nie jest wtedy zdefiniowany.
+Dalej stosujemy go wyłącznie dla $d_w(v)>0$.
+
+Warunek harmoniczności w nieizolowanym $v$ jest równoważny równości
+\[
+f(v)=\frac{1}{d_w(v)}\sum_{u:\,uv\in E}w_{uv}f(u),
+\]
+to znaczy wartość w wierzchołku jest średnią ważoną wartości
+na jego sąsiadach. Jest to dyskretny odpowiednik
+własności wartości średniej funkcji harmonicznych.
+
+\begin{twierdzenie}[Zasada maksimum na grafie]
+Niech $G$ będzie skończonym spójnym grafem ważonym, którego
+wszystkie wagi są dodatnie. Niech $\varnothing\ne S\subseteq V$
+będzie zbiorem wierzchołków brzegowych. Jeżeli funkcja
+$f:V\to\mathbb R$ jest harmoniczna w każdym wierzchołku
+z $V\setminus S$, to osiąga maksimum i minimum na $S$.
+\end{twierdzenie}
+
+\begin{proof}
+Niech $M=\max_{v\in V}f(v)$ i niech $U$ będzie zbiorem
+wierzchołków, w których funkcja przyjmuje wartość $M$.
+Jeżeli $U\cap S\ne\varnothing$, maksimum jest osiągnięte
+na brzegu. W przeciwnym razie każdy $v\in U$ jest
+wewnętrzny i harmoniczny. Równość średniej ważonej
+$f(v)=\sum_{u\sim v}w_{uv}f(u)/d_w(v)=M$ przy dodatnich wagach
+implikuje, że każdy sąsiad $u$ wierzchołka $v$ też ma
+wartość $M$. Zatem $U$ jest zamknięty na sąsiadów.
+Spójność grafu prowadzi wtedy do $U=V$, co jest
+sprzeczne z $U\cap S=\varnothing$.
+Tak więc maksimum jest osiągnięte na $S$.
+Stosując ten sam argument do $-f$, otrzymujemy
+analogiczne stwierdzenie dla minimum.
+\end{proof}
+
+\begin{twierdzenie}[Dyskretne zagadnienie Dirichleta]
+\label{thm:tg-dirichlet}
+Niech $G=(V,E)$ będzie skończonym grafem prostym
+z dodatnimi wagami i laplasjanem ważonym $L$,
+a $S\subseteq V$ niepustym zbiorem przecinającym
+każdą składową spójną. Dla dowolnej funkcji brzegowej
+$g:S\to\mathbb R$ istnieje dokładnie jedna funkcja
+$f:V\to\mathbb R$ taka, że $f|_S=g$ oraz
+$(Lf)(v)=0$ dla każdego $v\in V\setminus S$.
+Ponadto $f$ jest jednoznacznym minimizatorem energii
+$E(h):=\tfrac12 h^TLh$ wśród wszystkich $h$ o $h|_S=g$.
+\end{twierdzenie}
+
+\begin{proof}
+Niech $I=V\setminus S$. Jeśli $I=\varnothing$, funkcja $f=g$
+jest jedynym rozwiązaniem i twierdzenie jest oczywiste.
+W przeciwnym razie rozpiszmy macierz $L$ według podziału
+$V=I\sqcup S$ na bloki $L_{II},L_{IS},L_{SI},L_{SS}$.
+Równanie $Lf=0$ na $I$ przy zadanych wartościach
+$f_S=g$ ma postać $L_{II}f_I=-L_{IS}g$.
+
+Pokażemy, że $L_{II}$ jest dodatnio określona. Niech
+$x\in\mathbb R^I$, $x\ne0$, a $\widetilde x\in\mathbb R^V$
+będzie jej przedłużeniem przez zero na $S$.
+Wówczas $x^TL_{II}x=\widetilde x^TL\widetilde x\ge0$.
+Równość oznaczałaby, na mocy twierdzenia
+\ref{thm:tg-energy}, że $\widetilde x$ jest stała
+na każdej składowej. Ponieważ każda składowa spotyka $S$,
+a tam $\widetilde x=0$, wówczas $\widetilde x=0$,
+sprzecznie z $x\ne0$. A więc $L_{II}$ jest dodatnio
+określona i odwracalna; równanie ma jednoznaczne rozwiązanie.
+
+Każda funkcja $h$ o tych samych wartościach na $S$
+ma postać $h=f+\eta$ z $\eta|_S=0$.
+Rozwinięcie energii daje
+$E(f+\eta)=E(f)+\eta^TLf+\tfrac12\eta^TL\eta$.
+Wyraz mieszany jest zerowy, ponieważ $Lf$ znika na
+$I$, a $\eta$ na $S$. Pozostały składnik jest dodatni
+dla $\eta\ne0$ na mocy dodatniej określoności $L_{II}$.
+Otrzymujemy jednoznaczność minimum.
+\end{proof}
+
+\begin{uwaga}[Konieczność warunku na zbiór brzegowy]
+Jeśli pewna składowa spójna $C$ grafu $G$ nie spotyka
+zbioru $S$, to $\chi_C$ należy do jądra $L$ i znika na $S$.
+Dodanie do dowolnego rozwiązania wielokrotności
+$\chi_C$ zachowuje dane brzegowe i harmoniczność,
+a także energię. Rozwiązanie nadal istnieje: na
+składowych spotykających $S$ stosujemy twierdzenie
+\ref{thm:tg-dirichlet}, na pozostałych wybieramy funkcje
+stałe. Wszelkie różnice rozwiązań są stałe na każdej
+składowej i zerowe na składowych spotykających $S$.
+Istotnie, dla różnicy $h$ mamy $h|_S=0$ oraz
+$(Lh)|_{V\setminus S}=0$, więc $h^TLh=0$.
+Z identyczności energii wynika żądana charakterystyka.
+W szczególności wymiar przestrzeni różnic jest równy
+liczbie składowych nieprzecinających $S$.
+\end{uwaga}
+
+\begin{przyklad}[Napięcie na łańcuchu trzech wierzchołków]
+Na ścieżce $a-b-c$ ustalamy $f(a)=0$, $f(c)=1$
+i przyjmujemy wagi jednostkowe. Harmoniczność w $b$ daje
+$2f(b)-f(a)-f(c)=0$, więc $f(b)=1/2$.
+Energia wynosi $E(f)=\tfrac12((1/2)^2+(1/2)^2)=1/4$.
+Każda inna wartość $f(b)=t$ daje
+$E(t)=\tfrac12(t^2+(1-t)^2)=t^2-t+1/2$,
+które przyjmuje minimum dokładnie dla $t=1/2$.
+\end{przyklad}
+
+\begin{center}
+\begin{tikzpicture}[scale=1.05,line cap=round]
+ \node[tgBlueVertex] (a) at (-2.1,0) {$0$};
+ \node[tgTealVertex] (b) at (0,0) {$\frac12$};
+ \node[tgRedVertex] (c) at (2.1,0) {$1$};
+ \draw[tgTree,line width=3pt] (a)--(b);
+ \draw[tgAccent,line width=3pt] (b)--(c);
+ \node[text=tgNavy,font=\footnotesize] at (0,-.67)
+   {Wartość harmoniczna w środku to średnia wartości na końcach.};
+\end{tikzpicture}
+\end{center}
+
+\section{Dyskretne operatory Hodge'a}
+\label{sec:tg-hodge-operators}
+
+Dla przestrzeni euklidesowych $C^0(G):=\mathbb R^V$
+i $C^1(G):=\mathbb R^E$ wprowadźmy operator
+różniczki dyskretnej $d_0:=B^T:C^0\to C^1$.
+Dla krawędzi $e:u\to v$ otrzymujemy
+$(d_0f)(e)=f(v)-f(u)$.
+Operator sprzężony wynosi $d_0^*=B:C^1\to C^0$.
+
+\begin{definicja}[Laplasjany Hodge'a na grafie]
+Niech $G$ będzie skończonym grafem prostym z jednostkowymi
+wagami i macierzą incydencji $B$. Definiujemy operator
+na $0$-kołańcuchach
+$\Delta_0:=d_0^*d_0=BB^T$ i operator na
+$1$-kołańcuchach $\Delta_1:=d_0d_0^*=B^TB$.
+Dla $k\in\{0,1\}$ kołańcuch $\omega\in C^k(G)$
+nazywamy harmonicznym,
+gdy $\Delta_k\omega=0$.
+\end{definicja}
+
+\begin{samepage}
+\begin{twierdzenie}[Harmoniczne reprezentanty kohomologii]
+\label{thm:tg-hodge-harmonic}
+Niech $G$ będzie skończonym grafem prostym o $n$ wierzchołkach,
+$m$ krawędziach i $c$ składowych. Wtedy
+\[
+\ker\Delta_0=\ker B^T\cong\mathbb R^c,
+\qquad
+\ker\Delta_1=\ker B\cong\mathbb R^{m-n+c}.
+\]
+Ponadto każda klasa w
+$H^1(G;\mathbb R):=C^1(G)/\operatorname{im}d_0$
+ma dokładnie jednego przedstawiciela należącego do
+$\ker\Delta_1$. Ponieważ realizacja grafu jest kompleksem CW o wymiarze
+co najwyżej jeden, operator $d_1:C^1\to C^2=0$ jest zerowy,
+a więc $H^1=\ker d_1/\operatorname{im}d_0$.
+\end{twierdzenie}
+\end{samepage}
+
+\begin{proof}
+Ponieważ $\langle\Delta_0f,f\rangle=\|B^Tf\|^2$,
+warunek $\Delta_0f=0$ jest równoważny $B^Tf=0$.
+Oznacza to stałość $f$ na każdej składowej,
+a więc wymiar jądra wynosi $c$.
+Analogicznie $\langle\Delta_1h,h\rangle=\|Bh\|^2$,
+zatem $\ker\Delta_1=\ker B$; jego wymiar
+wynosi $m-n+c$ z twierdzenia \ref{thm:tg-rank}.
+
+Z rozkładu ortogonalnego
+$C^1=\operatorname{im}B^T\oplus^\perp\ker B$
+każdy $x\in C^1$ rozkłada się jednoznacznie na
+$x=d_0f+h$, gdzie $h\in\ker B$.
+Jednoznaczne są składniki $d_0f$ i $h$, natomiast
+$f$ jest wyznaczona z dokładnością do funkcji stałej
+na każdej składowej spójnej. W klasie $[x]$
+modulo obrazu $d_0$ przedstawiciel $h$ istnieje,
+a gdyby były dwa, ich różnica należałaby zarówno
+do $\operatorname{im}B^T$, jak i do jego dopełnienia
+ortogonalnego. Musiałaby więc być zerowa.
+\end{proof}
+
+\begin{uwaga}[Porównanie z rozmaitościami]
+W teorii Hodge'a na rozmaitości zewnętrzna różniczka
+ma postać $d:\Omega^k\to\Omega^{k+1}$, a laplasjan
+Hodge'a to $\Delta=dd^*+d^*d$. Na grafie mamy tylko
+wymiary zero i jeden, więc $d_1=0$: stąd na
+$C^0$ pozostaje $d_0^*d_0$, a na $C^1$ -- $d_0d_0^*$.
+To skończeniewymiarowy odpowiednik twierdzenia Hodge'a
+dla zwartych orientowalnych rozmaitości riemannowskich
+bez brzegu, gdzie każda klasa kohomologii de Rhama
+ma jednoznacznego harmonicznego reprezentanta.
+\end{uwaga}
+
+\begin{stwierdzenie}[Dodatnie widma dwóch laplasjanów]
+Niech $B$ będzie rzeczywistą macierzą incydencji
+skończonego grafu prostego.
+Dodatnie wartości własne macierzy $BB^T$ i $B^TB$
+są takie same, z tymi samymi krotnościami.
+\end{stwierdzenie}
+
+\begin{proof}
+Jeśli $BB^Tf=\lambda f$ z $\lambda>0$, to
+$B^Tf\ne0$ (gdyby $B^Tf=0$, lewa strona byłaby zerowa),
+a ponadto
+$B^TB(B^Tf)=B^T(BB^Tf)=\lambda B^Tf$.
+W drugą stronę, dla $B^TBh=\lambda h$ wektor
+$Bh$ jest niezerowy i spełnia
+$BB^T(Bh)=\lambda Bh$.
+Ograniczenia $B^T$ oraz $\lambda^{-1}B$ do odpowiednich
+przestrzeni własnych są wzajemnie odwrotne, ponieważ
+$BB^Tf=\lambda f$ oraz $B^TBh=\lambda h$.
+Obie macierze są symetryczne, więc krotności
+algebraiczne ich wartości własnych są równe wymiarom
+odpowiednich przestrzeni własnych.
+\end{proof}
+
+\section{Twierdzenie macierzowo-drzewowe Kirchhoffa}
+\label{sec:tg-matrix-tree}
+
+\begin{definicja}[Liczba drzew rozpinających]
+Dla skończonego grafu prostego $G$ o niepustym
+zbiorze wierzchołków przez $\tau(G)$ oznaczamy liczbę jego drzew rozpinających.
+Jeśli $G$ jest niespójny, przyjmujemy $\tau(G)=0$.
+Dla grafu jednoelementowego $K_1$ przyjmujemy
+$\tau(K_1)=1$, ponieważ jego jedynym drzewem
+rozpinającym jest on sam.
+\end{definicja}
+
+\begin{uwaga}[Dwa różne niezmienniki]
+W rozdziale \ref{ch:tg-skojarzenia} symbol
+$\tau_V(G)$ oznacza najmniejszą moc pokrycia
+wierzchołkowego. W tym rozdziale i w dalszych
+zastosowaniach twierdzenia Kirchhoffa
+$\tau(G)$ oznacza natomiast liczbę drzew
+rozpinających. Nie należy utożsamiać
+tych dwóch wielkości.
+\end{uwaga}
+
+\begin{twierdzenie}[Twierdzenie Kirchhoffa o liczbie drzew rozpinających]
+\label{thm:tg-kirchhoff}
+Niech $G=(V,E)$ będzie skończonym spójnym grafem prostym,
+$|V|=n\ge1$, z dodatnimi wagami $w_e$ na krawędziach.
+Niech $B$ będzie macierzą incydencji, $W$ diagonalną
+macierzą wag, $L=BWB^T$ i $r\in V$. Niech $L^{(r)}$
+będzie macierzą otrzymaną
+przez skreślenie wiersza i kolumny odpowiadających
+wierzchołkowi $r\in V$. Wówczas
+\[
+\det L^{(r)}=\sum_{T}\prod_{e\in E(T)}w_e,
+\]
+gdzie suma biegnie po wszystkich drzewach rozpinających $T$.
+Dla wag jednostkowych otrzymujemy
+$\det L^{(r)}=\tau(G)$, niezależnie od wyboru $r$.
+Dla $n=1$ wyznacznik pustej macierzy przyjmujemy równy $1$.
+\end{twierdzenie}
+
+\begin{proof}
+Przypadek $n=1$ jest natychmiastowy. Niech $n\ge2$.
+Usunięcie $r$-tego wiersza z macierzy $B$ daje
+$(n-1)\times m$ macierz $B^{(r)}$. Mamy
+$L^{(r)}=B^{(r)}W(B^{(r)})^T$.
+Z wzoru Cauchy'ego--Bineta na wyznacznik iloczynu
+macierzy prostokątnych otrzymujemy
+\[
+\det L^{(r)}=\sum_{\substack{S\subseteq E\\|S|=n-1}}
+  \det(B^{(r)}_S)^2\prod_{e\in S}w_e,
+\]
+gdzie $B^{(r)}_S$ oznacza kwadratową podmacierz
+złożoną z kolumn oznaczonych przez $S$.
+
+Udowodnimy, że $\det(B^{(r)}_S)=0$, jeżeli $(V,S)$
+nie jest drzewem, a $\det(B^{(r)}_S)=\pm1$, gdy jest
+drzewem. Jeśli $(V,S)$ zawiera cykl, kolumny
+incydencji tego cyklu są liniowo zależne: po wybraniu
+znaków zgodnych z jego przebiegiem ich suma wynosi zero.
+Zatem wyznacznik znika. Jeśli zaś $(V,S)$ nie zawiera
+cyklu i ma $n-1$ krawędzi, jest lasem z
+$n-(n-1)=1$ składową, czyli drzewem.
+
+Niech więc $(V,S)$ będzie drzewem. W drzewie z co najmniej
+dwoma wierzchołkami istnieje liść $v\ne r$.
+W macierzy $B^{(r)}_S$ wiersz odpowiadający $v$
+ma dokładnie jeden niezerowy element, równy $1$ albo $-1$.
+Rozwinięcie wyznacznika względem tego wiersza sprowadza
+go, z dokładnością do znaku, do analogicznego wyznacznika
+dla drzewa z usuniętym liściem $v$ i przyległą krawędzią.
+Powtarzając procedurę, dochodzimy do pustej macierzy
+o wyznaczniku $1$. Stąd $\det(B^{(r)}_S)=\pm1$.
+
+Do sumy Cauchy'ego--Bineta wkład dają więc dokładnie
+zbiory krawędzi tworzące drzewa rozpinające, a ich
+wkład wynosi $\prod_{e\in E(T)}w_e$.
+Po zsumowaniu otrzymujemy tezę.
+Warto zauważyć, że argument nie wymaga w istocie dodatniości
+wag: jest to identyczność wielomianowa w zmiennych $(w_e)_{e\in E}$.
+Założenie $w_e>0$ zapewnia dodatkowo dodatniość każdego
+składnika sumy i nieosobliwość zredukowanego laplasjanu
+spójnego grafu. Sam wzór wyznacznikowy obowiązuje również
+dla wag zerowych i ujemnych.
+\end{proof}
+
+\begin{przyklad}[Cztery wierzchołki na cyklu]
+Dla cyklu $C_4$ z krawędziami jednostkowymi mamy
+\[
+L=\begin{pmatrix}
+2&-1&0&-1\\-1&2&-1&0\\0&-1&2&-1\\-1&0&-1&2
+\end{pmatrix}.
+\]
+Skreślając czwarty wiersz i kolumnę, dostajemy
+\[
+\det\begin{pmatrix}2&-1&0\\-1&2&-1\\0&-1&2\end{pmatrix}=4.
+\]
+Z drugiej strony każde drzewo rozpinające $C_4$
+powstaje przez usunięcie dokładnie jednej z czterech
+krawędzi. Takich drzew jest cztery, więc oba rachunki
+się zgadzają.
+\end{przyklad}
+
+\begin{przyklad}[Ważony trójkąt]
+Niech wagi trzech krawędzi trójkąta o wierzchołkach
+$1,2,3$ wynoszą $w_{12}=2$, $w_{23}=w_{31}=1$.
+Wtedy
+\[
+L=\begin{pmatrix}3&-2&-1\\-2&3&-1\\-1&-1&2\end{pmatrix},
+\qquad
+\det L^{(3)}=\det\begin{pmatrix}3&-2\\-2&3\end{pmatrix}=5.
+\]
+Trzy drzewa rozpinające składają się z dwóch spośród
+trzech krawędzi, a ich iloczyny wag wynoszą $2$, $2$
+i $1$. Suma $2+2+1=5$ zgadza się z wynikiem macierzowym.
+\end{przyklad}
+
+\begin{center}
+\begin{tikzpicture}[scale=.95,line cap=round]
+  \node[tgBlueVertex] (a) at (-1.7,-.95) {$1$};
+  \node[tgBlueVertex] (b) at (1.7,-.95) {$2$};
+  \node[tgBlueVertex] (c) at (0,1.40) {$3$};
+  \draw[tgAccent,line width=3.0pt] (a)--node[below,font=\small] {$2$}(b);
+  \draw[tgTree,line width=2.6pt] (b)--node[above right,font=\small] {$1$}(c);
+  \draw[tgBlue,line width=2.6pt] (c)--node[above left,font=\small] {$1$}(a);
+  \node[text=tgNavy,font=\footnotesize] at (0,-1.65)
+    {Waga drzewa = iloczyn wag jego krawędzi.};
+\end{tikzpicture}
+\end{center}
+
+\section{Minory główne laplasjanu i lasy ukorzenione}
+\label{sec:tg-rooted-forests}
+
+Usunięcie jednego wiersza i jednej kolumny w twierdzeniu
+Kirchhoffa odpowiada wybraniu korzenia drzewa.
+Usunięcie większej liczby wierszy i odpowiadających im
+kolumn prowadzi do lasów, w których każda składowa
+zawiera dokładnie jeden z zadanych korzeni.
+
+\begin{twierdzenie}[Wzór na lasy z zadanym zbiorem korzeni]
+\label{thm:tg-rooted-forest-minor}
+Niech $G=(V,E)$ będzie skończonym grafem prostym
+o $n\geq1$ wierzchołkach z dodatnimi wagami $w_e$,
+a $L$ jego laplasjanem ważonym, zdefiniowanym przez
+macierz incydencji $B$ i macierz wag $W$ jako $BWB^T$.
+Dla dowolnego niepustego zbioru $S\subseteq V$ niech
+$I=V\setminus S$, a $L_{II}$ oznacza podmacierz
+o wierszach i kolumnach indeksowanych przez $I$. Wówczas
+\[
+\det L_{II}=\sum_{F\in\mathcal F_S}\prod_{e\in E(F)}w_e,
+\]
+gdzie $\mathcal F_S$ jest rodziną lasów rozpinających $G$,
+w których każda składowa zawiera dokładnie jeden
+wierzchołek zbioru $S$. Przyjmujemy, że wyznacznik
+pustej macierzy i pusty iloczyn wynoszą $1$.
+Suma po pustej rodzinie wynosi $0$.
+\end{twierdzenie}
+
+\begin{proof}
+Oznaczmy $k=|I|$. Dla $k=0$ jedynym dopuszczalnym
+lasem jest graf na $V$ bez krawędzi, więc obie strony
+wynoszą $1$. Dla $k>0$ niech $B_I$ będzie macierzą
+powstałą przez pozostawienie wierszy $B$ odpowiadających
+$I$. Jeżeli $m=|E|<k$, rząd $L_{II}$ jest mniejszy
+od $k$ i nie istnieje dopuszczalny las, który musiałby
+mieć $k$ krawędzi. Obie strony są więc zerowe.
+W przeciwnym przypadku wzór Cauchy'ego--Bineta daje
+\[
+\det L_{II}=\sum_{\substack{A\subseteq E\\|A|=k}}
+    \det(B_{I,A})^2\prod_{e\in A}w_e.
+\]
+Jeżeli $(V,A)$ zawiera cykl, odpowiadające mu kolumny
+macierzy $B$ są liniowo zależne, a ta zależność zachodzi
+również po ograniczeniu do wierszy $I$.
+Taki składnik ma zerowy wyznacznik.
+
+Jeżeli $(V,A)$ jest lasem, to liczba jego składowych
+wynosi $n-k=|S|$. Gdy pewna składowa $C$ nie zawiera
+żadnego elementu $S$, wszystkie jej wierzchołki należą
+do $I$. Suma odpowiadających im wierszy $B_{I,A}$
+jest zerowa: krawędzie lasu albo mają oba końce
+w $C$, albo żaden. Jest to nietrywialna zależność
+wierszy. Jeżeli natomiast każda składowa spotyka $S$,
+to z równości liczby składowych i liczby korzeni
+wynika, że każda zawiera dokładnie jeden korzeń.
+
+W tym ostatnim przypadku porządkujemy wiersze
+i kolumny według składowych. Powstaje macierz
+blokowo diagonalna, której blok dla składowej $C$
+jest macierzą incydencji drzewa $C$ z usuniętym
+wierszem jego korzenia. Każdy blok jest kwadratowy,
+a jego wyznacznik wynosi $\pm1$ na mocy argumentu
+z usuwaniem liści z dowodu twierdzenia
+\ref{thm:tg-kirchhoff}. Składowa jednowierzchołkowa
+odpowiada pustemu blokowi. Permutowanie wierszy
+i kolumn może zmienić tylko znak wyznacznika,
+zatem $\det(B_{I,A})^2=1$.
+Po podstawieniu do sumy otrzymujemy tezę.
+\end{proof}
+
+\begin{uwaga}[Kiedy minor Dirichleta jest dodatni?]
+Przy dodatnich wagach wzór
+\ref{thm:tg-rooted-forest-minor} pokazuje, że
+$\det L_{II}>0$ dokładnie wtedy, gdy $S$
+spotyka każdą składową spójną grafu.
+Istnienie dopuszczalnego lasu oczywiście wymaga
+tego warunku. Aby wykazać wystarczalność, dla
+każdego $v\notin S$ wybieramy sąsiada $p(v)$
+o odległości od zbioru $S$ mniejszej o jeden,
+korzystając z najkrótszej drogi do $S$.
+Wybieramy wszystkie krawędzie $\{v,p(v)\}$.
+Są parami różne: ich ponowny wybór przez drugi
+koniec wymagałby jednoczesnego spadku odległości
+w obu kierunkach. Nie tworzą cyklu, bo wierzchołek
+o największej odległości od $S$ na hipotetycznym
+cyklu musiałby wybrać obie krawędzie cyklu
+(krawędzie łączą różne poziomy), a wybiera tylko jedną.
+Każdy wierzchołek łączy się z pewnym korzeniem
+przez kolejne przejścia do $p(v)$. Las ma
+$n-|S|$ krawędzi, a więc $|S|$ składowych,
+z których każda zawiera co najmniej jeden korzeń.
+Zatem każda zawiera dokładnie jeden.
+Dodatniość minora wynika z istnienia takiego lasu.
+Jest to kombinatoryczna kontrola warunku
+odwracalności macierzy z twierdzenia
+\ref{thm:tg-dirichlet}, także dla $I=\varnothing$.
+\end{uwaga}
+
+\begin{wniosek}[Wielomian lasów ukorzenionych]
+\label{cor:tg-rooted-forest-polynomial}
+Niech $G=(V,E)$ będzie skończonym grafem prostym
+o $n\geq1$ wierzchołkach, z dodatnimi wagami $w_e$
+i laplasjanem ważonym $L$. Dla $t\in\mathbb R$
+zachodzi
+\[
+\det(L+tI_n)=
+\sum_F t^{c(F)}
+\left(\prod_{C\in\operatorname{Comp}(F)}|V(C)|\right)
+\prod_{e\in E(F)}w_e,
+\]
+gdzie suma biegnie po wszystkich lasach rozpinających
+$F$ grafu $G$, $\operatorname{Comp}(F)$ jest zbiorem ich
+składowych, a $c(F)$ oznacza liczbę tych składowych.
+\end{wniosek}
+\begin{proof}
+Z wieloliniowości wyznacznika względem kolumn
+otrzymujemy
+\[
+\det(L+tI_n)=\sum_{S\subseteq V}t^{|S|}
+\det L_{V\setminus S,V\setminus S}.
+\]
+Istotnie, dla kolumn o indeksach w $S$ wybieramy $t$ razy
+wektor bazy standardowej, a rozwinięcie względem
+tych kolumn usuwa odpowiadające im wiersze i kolumny
+bez zmiany znaku, ponieważ usuwamy te same indeksy
+wierszy i kolumn.
+
+Składnik $S=\varnothing$ znika,
+ponieważ $L$ ma niezerowy wektor stały w jądrze.
+Dla pozostałych składników stosujemy twierdzenie
+\ref{thm:tg-rooted-forest-minor}.
+Ustalony las $F$ występuje dla każdego zbioru $S$
+zawierającego dokładnie jeden wierzchołek z każdej
+składowej lasu. Takich zbiorów jest
+$\prod_{C\in\operatorname{Comp}(F)}|V(C)|$ i wszystkie
+mają moc $c(F)$. Grupowanie wyrazów daje wzór.
+\end{proof}
+
+\begin{przyklad}[Lasy ukorzenione na ścieżce]
+Na ścieżce $a-b-c$ o wagach jednostkowych, przy
+$S=\{a,c\}$ mamy $I=\{b\}$ i $\det L_{II}=2$.
+Dopuszczalne są dokładnie dwa lasy: jeden zawiera
+krawędź $ab$, drugi $bc$. Dla wszystkich zbiorów
+korzeni otrzymujemy
+$\det(L+tI_3)=t(t+1)(t+3)=t^3+4t^2+3t$.
+Współczynnik przy $t$ pochodzi z jednego drzewa
+i trzech wyborów korzenia. Współczynnik przy $t^2$
+pochodzi z dwóch lasów, z których każdy ma
+składowe o mocach $1$ i $2$. Współczynnik przy $t^3$
+odpowiada lasowi bez krawędzi.
+\end{przyklad}
+
+\section{Wartości własne laplasjanu i liczba drzew}
+\label{sec:tg-spectrum-tree}
+
+\begin{twierdzenie}[Spektralny wzór Kirchhoffa]
+\label{thm:tg-spectral-tree}
+Niech $G$ będzie spójnym grafem prostym o $n\ge2$
+wierzchołkach, z jednostkowymi wagami, a
+$0=\lambda_1<\lambda_2\le\cdots\le\lambda_n$
+niech będą wartościami własnymi jego laplasjanu
+liczonymi z krotnościami. Wtedy
+\[
+\tau(G)=\frac1n\prod_{j=2}^n\lambda_j.
+\]
+\end{twierdzenie}
+
+\begin{proof}
+Z twierdzenia o energii i spójności jądro $L$ jest
+jednowymiarowe, rozpięte przez $\mathbf1=(1,\ldots,1)^T$.
+Z twierdzenia Kirchhoffa każdy główny kofaktor $L$
+wynosi $\tau(G)$. Macierz dołączona
+$\operatorname{adj}(L)$ (transpozycja macierzy dopełnień
+algebraicznych) ma wszystkie kolumny w $\ker L$,
+ponieważ $L\operatorname{adj}(L)=(\det L)I=0$.
+Jej $j$-ta kolumna jest więc wielokrotnością
+$\mathbf1$; element diagonalny tej kolumny jest
+równy $\tau(G)$, co wyznacza tę wielokrotność.
+Stąd $\operatorname{adj}(L)=\tau(G)\mathbf1\mathbf1^T$.
+
+Rozważmy macierz
+$M=L+\tfrac1n\mathbf1\mathbf1^T$.
+Na prostej rozpiętej przez $\mathbf1$ działa ona jako
+identyczność, a na dopełnieniu ortogonalnym jak $L$.
+Zatem jej wartości własne, z uwzględnieniem krotności,
+to $1,\lambda_2,\ldots,\lambda_n$
+i $\det M=\prod_{j=2}^n\lambda_j$.
+Z drugiej strony korzystamy z identyczności
+$\det(A+uv^T)=\det A+v^T\operatorname{adj}(A)u$,
+ważnej również dla macierzy osobliwych.
+Wynika ona z wieloliniowości wyznacznika względem
+kolumn: składniki z co najmniej dwiema kolumnami
+pochodzącymi z $uv^T$ znikają, a składniki z jedną
+taką kolumną dają rozwinięcia według dopełnień
+algebraicznych. Otrzymujemy
+\[
+\det M=\det L+\frac1n\mathbf1^T\operatorname{adj}(L)\mathbf1
+=\frac1n\tau(G)n^2=n\tau(G).
+\]
+Porównanie obydwu wyrażeń kończy dowód.
+\end{proof}
+
+\begin{wniosek}[Wzór Cayleya]
+Dla grafu pełnego $K_n$, $n\ge2$, liczba drzew
+rozpinających wynosi $\tau(K_n)=n^{n-2}$.
+\end{wniosek}
+
+\begin{proof}
+Macierz sąsiedztwa $K_n$ ma wszystkie elementy
+pozadiagonalne równe $1$, natomiast stopnie wynoszą
+$n-1$. Stąd $L=nI-J$, gdzie $J=\mathbf1\mathbf1^T$.
+Na wektorze $\mathbf1$ operator znika, a na
+$\mathbf1^\perp$ działa jako mnożenie przez $n$.
+Zatem wartości własne to $0$ oraz $n$ o krotności $n-1$.
+Ze wzoru spektralnego otrzymujemy
+$\tau(K_n)=\frac1n n^{n-1}=n^{n-2}$.
+\end{proof}
+
+\begin{przyklad}[Widmo cyklu i grafu z przekątną]
+Ponumerujmy wierzchołki $C_4$ kolejno od $1$ do $4$.
+Wtedy
+\[
+L=\begin{pmatrix}
+2&-1&0&-1\\-1&2&-1&0\\0&-1&2&-1\\-1&0&-1&2
+\end{pmatrix}.
+\]
+Bezpośrednie mnożenie pokazuje, że wektory
+\[
+\begin{aligned}
+u_0&=(1,1,1,1)^T,&u_1&=(1,0,-1,0)^T,\\
+u_2&=(0,1,0,-1)^T,&u_3&=(1,-1,1,-1)^T
+\end{aligned}
+\]
+są wektorami własnymi dla wartości odpowiednio
+$0,2,2,4$. Są niezerowe i parami ortogonalne,
+więc tworzą bazę $\mathbb R^4$.
+Otrzymujemy $\tau(C_4)=\frac14(2\cdot2\cdot4)=4$.
+Dodajmy przekątną $13$ o wadze jednostkowej.
+Otrzymamy graf $K_4$ bez jednej krawędzi.
+Jeśli $b=(1,0,-1,0)^T=u_1$, to nowy laplasjan
+jest równy $L+bb^T$, na mocy wzoru $BWB^T$.
+Ponieważ $b^Tu_1=2$ i $b^Tu_j=0$ dla $j\ne1$,
+jedynie wartość własna odpowiadająca $u_1$
+wzrasta z $2$ do $4$. Nowe widmo to $0,2,4,4$.
+Stąd $\tau=\frac14(2\cdot4\cdot4)=8$.
+Dodanie pojedynczej krawędzi podwoiło więc liczbę
+rozpinających drzew w tym przykładzie.
+\end{przyklad}
+
+\section{Efektywna rezystancja i zasada minimalnej energii}
+\label{sec:tg-resistance}
+
+Laplasjan może również opisywać sieć elektryczną: wagę $w_e>0$
+interpretujemy jako przewodność krawędzi, a jej odwrotność
+$r_e=1/w_e$ jako opór. Ustalenie kierunków krawędzi jest wyłącznie
+pomocnicze; to równania przepływu, a nie te kierunki, wyznaczają
+prąd w sieci. W przyjętej konwencji macierzy $B$
+kolumna krawędzi $u\to v$ ma znak $-1$ przy $u$
+i $+1$ przy $v$. Niech $i_e$ oznacza prąd fizyczny, dodatni w kierunku
+pomocniczym $u\to v$. Z prawa Ohma
+$i_e=w_e(f(u)-f(v))$. W przyjętej konwencji
+$Bi$ jest bilansem wpływającego prądu pomniejszonego
+o wypływający. Dla jednostkowego źródła w $s$
+i ujścia w $t$ mamy zatem $-Bi=[s]-[t]$, gdzie
+$[v]$ oznacza wektor bazy standardowej przy $v$.
+W dalszym ciągu zapisujemy $j=-i=WB^Tf$,
+więc równania przyjmują postać $Bj=Lf=[s]-[t]$.
+Zmiana znaku nie wpływa na energię prądu.
+
+\begin{definicja}[Efektywna rezystancja między wierzchołkami]
+Niech $G=(V,E)$ będzie skończonym spójnym grafem prostym,
+$|V|\ge2$, z dodatnimi wagami $w_e$. Niech $s,t\in V$
+będą różnymi wierzchołkami, a $b=[s]-[t]\in\mathbb R^V$.
+Wybieramy dowolne rozwiązanie równania $Lf=b$,
+gdzie $L=BWB^T$ jest ważonym laplasjanem.
+Liczbę $R_{\mathrm{eff}}(s,t):=f(s)-f(t)$ nazywamy
+\emph{efektywną rezystancją} między $s$ i $t$.
+\end{definicja}
+
+\begin{stwierdzenie}[Istnienie rozwiązania i dodatniość oporu]
+Niech $G=(V,E)$ będzie skończonym spójnym grafem
+prostym z dodatnimi przewodnościami $w_e$,
+$L$ jego laplasjanem ważonym, a $s,t\in V$ różnymi
+wierzchołkami. Dla $b=[s]-[t]$ równanie $Lf=b$ ma
+rozwiązanie, a każde dwa rozwiązania różnią się funkcją stałą.
+Liczba $R_{\mathrm{eff}}(s,t)$ nie zależy od wyboru rozwiązania
+i jest ściśle dodatnia. Ponadto
+\[
+R_{\mathrm{eff}}(s,t)=f^TLf
+   =\sum_{uv\in E}w_{uv}(f(u)-f(v))^2.
+\]
+\end{stwierdzenie}
+
+\begin{proof}
+Ponieważ graf jest spójny, $\ker L$ jest prostą
+rozpiętą przez wektor stały $\mathbf1$. Jako że $L$
+jest symetryczna, mamy
+$\operatorname{im}L=(\ker L)^\perp
+=\{x\in\mathbb R^V:\sum_vx_v=0\}$.
+Wektor $b=[s]-[t]$ ma sumę współrzędnych równą zero,
+więc należy do obrazu $L$; rozwiązanie $f$ istnieje.
+Dwa rozwiązania różnią się elementem $\ker L$,
+czyli stałą, której dodanie nie zmienia $f(s)-f(t)$.
+
+Mnożąc równanie $Lf=b$ skalarnie przez $f$,
+otrzymujemy $f^TLf=f^Tb=f(s)-f(t)$.
+Z twierdzenia \ref{thm:tg-energy} jest to suma
+nieujemnych składników wskazana w tezie.
+Nie może wynosić zero: wtedy $f$ byłaby stała,
+a więc $Lf=0$, wbrew $b\ne0$. W konsekwencji
+$R_{\mathrm{eff}}(s,t)>0$.
+\end{proof}
+
+\begin{samepage}
+\begin{wniosek}[Rezystancja jako iloraz wag lasów i drzew]
+\label{cor:tg-resistance-forest}
+Niech $G=(V,E)$ będzie skończonym spójnym grafem
+prostym z dodatnimi przewodnościami $w_e$,
+a $s,t\in V$ różnymi wierzchołkami.
+Niech $\tau_w(G)=\sum_T\prod_{e\in E(T)}w_e$,
+gdzie suma przebiega po drzewach rozpinających.
+Wówczas
+\[
+R_{\mathrm{eff}}(s,t)=
+\frac{\displaystyle\sum_{F\in\mathcal F_{\{s,t\}}}
+                \prod_{e\in E(F)}w_e}{\tau_w(G)}.
+\]
+W liczniku występują lasy rozpinające o dwóch
+składowych, rozdzielających $s$ i $t$.
+\end{wniosek}
+\end{samepage}
+\begin{proof}
+Wybierzmy rozwiązanie $Lf=[s]-[t]$ z normalizacją
+$f(t)=0$. Niech $J=V\setminus\{t\}$.
+Ograniczenie układu do wierszy $J$ daje
+$L_{JJ}f_J=[s]_J$. Macierz $L_{JJ}$ jest odwracalna
+na mocy twierdzenia \ref{thm:tg-dirichlet} (lub
+twierdzenia Kirchhoffa).
+Wzór na element diagonalny macierzy odwrotnej daje
+\[
+f(s)=(L_{JJ}^{-1})_{ss}
+=\frac{\det L_{V\setminus\{s,t\},V\setminus\{s,t\}}}
+       {\det L_{JJ}}.
+\]
+W mianowniku stosujemy twierdzenie \ref{thm:tg-kirchhoff},
+w liczniku twierdzenie \ref{thm:tg-rooted-forest-minor}.
+Ponieważ $f(t)=0$, lewa strona jest rezystancją
+efektywną, co dowodzi wzoru, także dla $|V|=2$.
+\end{proof}
+
+\begin{twierdzenie}[Zasada Thomsona: minimalna energia przepływu]
+Niech $G=(V,E)$ będzie skończonym spójnym grafem
+prostym z dodatnimi przewodnościami $w_e$, $B$ jego
+macierzą incydencji, $W=\operatorname{diag}(w_e)$,
+a $s,t\in V$ różnymi wierzchołkami. Niech $b=[s]-[t]$
+i $L=BWB^T$. Przez
+$\mathcal J:=\{j\in\mathbb R^E:Bj=b\}$ oznaczmy
+zbiór wszystkich prądów krawędziowych realizujących
+jednostkowy przepływ między $s$ i $t$.
+Wtedy
+\[
+R_{\mathrm{eff}}(s,t)
+=\min_{j\in\mathcal J}\sum_{e\in E}\frac{j_e^2}{w_e}.
+\]
+Minimum jest osiągane dokładnie przez prąd
+$j_0=WB^Tf$, gdzie $f$ jest dowolnym rozwiązaniem $Lf=b$.
+\end{twierdzenie}
+
+\begin{proof}
+Dla $j_0=WB^Tf$ mamy
+$Bj_0=BWB^Tf=Lf=b$, więc $j_0\in\mathcal J$.
+Każdy inny prąd $j\in\mathcal J$ możemy jednoznacznie
+zapisać jako $j=j_0+h$ z $Bh=0$.
+Rozwijając formę kwadratową energii,
+otrzymujemy
+\[
+\begin{aligned}
+ j^TW^{-1}j
+ &=j_0^TW^{-1}j_0+2h^TW^{-1}j_0+h^TW^{-1}h\\
+ &=f^TBWB^Tf+2h^TB^Tf+h^TW^{-1}h\\
+ &=R_{\mathrm{eff}}(s,t)+h^TW^{-1}h.
+\end{aligned}
+\]
+W drugim przejściu użyliśmy $j_0=WB^Tf$,
+a w trzecim $h^TB^Tf=(Bh)^Tf=0$ i identyczności
+$R_{\mathrm{eff}}(s,t)=f^TLf$.
+Ponieważ $W^{-1}$ jest dodatnio określona,
+ostatni składnik jest nieujemny i znika wyłącznie
+dla $h=0$. Zatem $j_0$ jest jedynym minimizatorem,
+a wartość minimum wynosi $R_{\mathrm{eff}}(s,t)$.
+\end{proof}
+
+\begin{twierdzenie}[Monotoniczność Rayleigha]
+\label{thm:tg-resistance-rayleigh}
+Niech $G=(V,E)$ będzie skończonym spójnym grafem
+prostym, $s,t\in V$, $s\ne t$, a $w,w'$ dwiema
+rodzinami dodatnich przewodności na $E$, takimi że
+$w'_e\ge w_e$ dla każdej krawędzi $e$.
+Niech $R_w$ i $R_{w'}$ oznaczają rezystancje
+efektywne dla odpowiednich przewodności.
+Wtedy $R_{w'}(s,t)\le R_w(s,t)$.
+Równość zachodzi dokładnie wtedy, gdy prąd minimalizujący
+energię dla $w$ znika na każdej krawędzi, której
+przewodność ściśle zwiększono.
+\end{twierdzenie}
+
+\begin{proof}
+Niech $j$ będzie jedynym minimizatorem dla $w$.
+Zbiór dopuszczalnych prądów $Bj=[s]-[t]$
+nie zależy od przewodności. Z zasady Thomsona mamy
+\[
+R_{w'}(s,t)\le \sum_e\frac{j_e^2}{w'_e}
+\le \sum_e\frac{j_e^2}{w_e}=R_w(s,t).
+\]
+Jeżeli zachodzi równość skrajnych wyrażeń, to
+$\sum_e j_e^2(1/w_e-1/w'_e)=0$.
+Każdy składnik jest nieujemny, a współczynnik
+jest dodatni dokładnie dla $w'_e>w_e$.
+Stąd na tych krawędziach $j_e=0$.
+
+Odwrotnie, załóżmy, że $j$ znika na wszystkich
+krawędziach o zwiększonej przewodności.
+Niech $f$ spełnia $BWB^Tf=[s]-[t]$.
+Z zasady Thomsona $j=WB^Tf$. Na krawędziach
+o zmienionej wadze mamy $(B^Tf)_e=0$, gdyż
+$w_e>0$ i $j_e=0$. Na pozostałych wag nie zmieniono.
+W konsekwencji $W'B^Tf=WB^Tf=j$, a więc
+$BW'B^Tf=[s]-[t]$. Ta sama funkcja $f$ rozwiązuje
+równanie dla nowych przewodności. Różnica
+$f(s)-f(t)$ pozostaje bez zmian, co daje równość.
+\end{proof}
+
+\begin{wniosek}[Dodawanie krawędzi]
+Niech $G$ będzie skończonym spójnym grafem prostym
+z dodatnimi przewodnościami, niech $s,t$ będą jego różnymi
+wierzchołkami, a $L$ jego ważonym laplasjanem.
+Dodanie krawędzi między różnymi niesąsiadującymi
+wierzchołkami $u,v$ z dodatnią przewodnością nie zwiększa
+$R_{\mathrm{eff}}(s,t)$. Zmniejsza ją ściśle wtedy i tylko
+wtedy, gdy $f(u)\ne f(v)$ dla rozwiązania $Lf=[s]-[t]$
+w pierwotnym grafie.
+\end{wniosek}
+
+\begin{proof}
+Przedłużamy stary prąd minimalizujący przez zero na
+nowej krawędzi. Jest on dopuszczalny i ma tę samą
+energię, więc nowe minimum nie przekracza starego.
+Jeśli minima są równe, przedłużony prąd jest
+minimizatorem także w nowym grafie. Z zasady Thomsona
+pochodzi z potencjału $g$, a zerowy prąd na nowej
+krawędzi daje $g(u)=g(v)$. Zachowujemy pomocnicze orientacje starych krawędzi.
+Prądy pochodzące z $f$ i $g$ są na nich identyczne,
+czyli $WB^T(f-g)=0$. Odwracalność $W$ daje
+$B^T(f-g)=0$. Spójność daje stałość $f-g$,
+a stąd $f(u)=f(v)$.
+Odwrotnie, jeśli $f(u)=f(v)$, dodatkowa krawędź
+nie zmienia wartości laplasjanu zastosowanego do $f$.
+Funkcja $f$ rozwiązuje zatem nowe równanie i
+rezystancja pozostaje bez zmian.
+\end{proof}
+
+\begin{przyklad}[Krawędź między punktami o tym samym potencjale]
+Rozważmy cykl o krawędziach $sa,at,tb,bs$ i
+przewodnościach jednostkowych. Funkcja
+$f(s)=1$, $f(t)=0$, $f(a)=f(b)=1/2$ spełnia
+$Lf=[s]-[t]$: w $s$ suma różnic wynosi $1$,
+w $t$ wynosi $-1$, a w $a,b$ znika.
+Rezystancja między $s$ i $t$ wynosi $1$.
+Dodanie krawędzi $ab$ o dowolnej dodatniej
+przewodności nie zmienia tej rezystancji,
+ponieważ jej końce mają ten sam potencjał.
+Natomiast zwiększenie przewodności $sa$ zmniejsza
+rezystancję ściśle, gdyż pierwotny prąd na tej
+krawędzi ma moduł $1/2$.
+\end{przyklad}
+
+\begin{przyklad}[Dwa równoległe sposoby przejścia prądu]
+Dla ścieżki $s-a-t$ o przewodnościach równych jeden
+przyjmujemy $b=[s]-[t]$. Rozwiązaniem $Lf=b$
+jest funkcja $f(s)=1$, $f(a)=0$, $f(t)=-1$.
+Stąd $R_{\mathrm{eff}}(s,t)=1-(-1)=2$:
+dwa opory jednostkowe połączone szeregowo sumują się.
+
+Dla trójkąta $K_3$ z wierzchołkami $s,t,a$
+i wagami jednostkowymi mamy $L=3I-J$.
+Wektor $f=(1/3,-1/3,0)$ w kolejności $(s,t,a)$
+spełnia $Lf=(1,-1,0)=b$.
+Wynika stąd
+$R_{\mathrm{eff}}(s,t)=2/3$.
+Bezpośrednia krawędź $st$ stanowi drogę o oporze $1$,
+a druga możliwość $s-a-t$ ma opór $2$;
+połączenie równoległe daje $(1^{-1}+2^{-1})^{-1}=2/3$.
+Dodanie krawędzi zmniejszyło opór efektywny.
+\end{przyklad}
+
+\begin{center}
+\begin{tikzpicture}[scale=.97,line cap=round]
+  \begin{scope}[shift={(-3.2,0)}]
+    \node[tgBlueVertex] (s) at (-1.1,-.2) {$s$};
+    \node[tgTealVertex] (a) at (0,1.05) {$a$};
+    \node[tgRedVertex] (t) at (1.1,-.2) {$t$};
+    \draw[tgTree,line width=2.6pt] (s)--(a)--(t);
+    \node[font=\footnotesize,text=tgNavy] at (0,-.82) {$R_{st}=2$};
+  \end{scope}
+  \begin{scope}[shift={(3.2,0)}]
+    \node[tgBlueVertex] (s) at (-1.1,-.2) {$s$};
+    \node[tgTealVertex] (a) at (0,1.05) {$a$};
+    \node[tgRedVertex] (t) at (1.1,-.2) {$t$};
+    \draw[tgTree,line width=2.6pt] (s)--(a)--(t);
+    \draw[tgAccent,line width=2.6pt] (s)--(t);
+    \node[font=\footnotesize,text=tgNavy] at (0,-.82) {$R_{st}=2/3$};
+  \end{scope}
+\end{tikzpicture}
+
+{\footnotesize Dodanie czerwonej krawędzi jednostkowej
+zwiększa przewodność pomiędzy $s$ i $t$.}
+\end{center}
+
+
+\section{Luka spektralna i geometryczne znaczenie laplasjanu}
+\label{sec:tg-spectral-gap}
+
+\begin{definicja}[Druga wartość własna]
+Niech $G$ będzie spójnym grafem prostym o $n\ge2$
+wierzchołkach i laplasjanie nieważonym $L$.
+Liczbę $\lambda_2(G)$, czyli drugą w rosnącym uporządkowaniu
+wartości własnych $L$ z uwzględnieniem krotności, nazywamy \emph{spójnością algebraiczną}
+(lub \emph{luką spektralną} laplasjanu).
+\end{definicja}
+
+\begin{twierdzenie}[Zasada Rayleigha]
+Niech $G=(V,E)$ będzie skończonym spójnym grafem
+prostym o $n\ge2$ wierzchołkach, z jednostkowymi
+wagami. Niech $\lambda_2(G)$ oznacza drugą najmniejszą
+wartość własną jego laplasjanu, liczoną z krotnościami.
+Wówczas
+\[
+\lambda_2(G)=\min_{\substack{x\in\mathbb R^V\setminus\{0\}\\
+               \sum_{v\in V}x_v=0}}
+\frac{\sum_{uv\in E}(x_u-x_v)^2}{\sum_{v\in V}x_v^2}>0.
+\]
+\end{twierdzenie}
+
+\begin{proof}
+Macierz $L$ jest rzeczywista i symetryczna, więc posiada
+ortonormalną bazę wektorów własnych. Wektor
+$\mathbf1/\sqrt n$ odpowiada wartości własnej zero.
+Każdy $x\perp\mathbf1$ możemy zapisać w pozostałej
+części tej bazy jako $x=\sum_{j=2}^na_ju_j$.
+Wtedy $x^TLx=\sum_{j=2}^n\lambda_ja_j^2$,
+a $\|x\|^2=\sum_{j=2}^na_j^2$.
+Iloraz Rayleigha jest więc średnią ważoną liczb
+$\lambda_2,\ldots,\lambda_n$ o nieujemnych wagach,
+a minimum przyjmuje na wektorze własnym dla
+$\lambda_2$. Związek z sumą po krawędziach wynika
+z twierdzenia \ref{thm:tg-energy}.
+W spójnym grafie jedynymi wektorami zerowej energii
+są stałe. W przestrzeni prostopadłej do $\mathbf1$
+nie ma niezerowego takiego wektora, stąd $\lambda_2>0$.
+\end{proof}
+
+Liczba $\lambda_2$ mierzy opór wobec zmian funkcji między
+połączonymi wierzchołkami. Jej znaczenie dla szybkości
+wyrównywania temperatur wykażemy poniżej.
+
+
+\section{Równanie ciepła i półgrupa dyfuzji}
+\label{sec:gw-heat-semigroup}
+
+Niech w tej sekcji $G=(V,E)$ będzie skończonym grafem
+prostym z dodatnimi wagami, $n=|V|\geq1$,
+a $L=BWB^T$ jego laplasjanem ważonym.
+Temperatura $u(t)\in\mathbb R^V$ zależy od czasu $t\geq0$.
+
+\begin{definicja}[Równanie ciepła na grafie]
+\label{def:gw-heat-equation}
+Dla zadanej wartości początkowej $f\in\mathbb R^V$
+dyskretne równanie ciepła ma postać
+\[
+u'(t)=-Lu(t),\qquad u(0)=f .
+\]
+Inaczej mówiąc, w każdym wierzchołku $v\in V$
+\[
+\frac{d}{dt}u(t,v)=
+\sum_{z:\,vz\in E}w_{vz}\bigl(u(t,z)-u(t,v)\bigr).
+\]
+Przyjmujemy znak minus, gdyż $L$ jest dodatnio
+półokreślona. Półgrupą cieplną nazywamy rodzinę
+operatorów $H_t=\exp(-tL)\colon\mathbb R^V\to\mathbb R^V$
+dla $t\geq0$, przy czym
+\[
+H_t=\sum_{k=0}^{\infty}\frac{(-t)^k}{k!}L^k.
+\]
+\end{definicja}
+
+\begin{twierdzenie}[Istnienie i własności półgrupy cieplnej]
+\label{thm:gw-heat-semigroup}
+Równanie z definicji \ref{def:gw-heat-equation}
+ma dokładnie jedno rozwiązanie $u(t)=H_tf$ dla $t\geq0$.
+Ponadto $H_0=I_n$, $H_{s+t}=H_sH_t$ dla $s,t\geq0$,
+a każda macierz $H_t$ jest symetryczna i
+jej elementy są nieujemne. Suma elementów każdego
+wiersza i każdej kolumny wynosi jeden. Dla $t>0$
+element $(H_t)_{vz}$ jest dodatni dokładnie wtedy,
+gdy $v$ i $z$ należą do tej samej składowej spójnej.
+\end{twierdzenie}
+\begin{proof}
+Wybierzmy ortonormalną bazę wektorów własnych
+$\varphi_1,\ldots,\varphi_n$ macierzy symetrycznej $L$,
+o wartościach własnych $\lambda_j\geq0$.
+Szereg macierzowy jest bezwzględnie zbieżny w normie
+operatorowej, a na wektorze $\varphi_j$ działa jak
+mnożenie przez $e^{-t\lambda_j}$.
+W konsekwencji funkcja $u(t)=H_tf$ jest różniczkowalna,
+spełnia równanie i warunek początkowy.
+Dla dowolnego rozwiązania jego współrzędne w tej bazie
+spełniają skalarny układ
+$a_j'(t)=-\lambda_j a_j(t)$, z jednoznacznym
+rozwiązaniem $a_j(t)=a_j(0)e^{-t\lambda_j}$.
+Stąd jednoznaczność. W tej samej bazie sprawdzamy
+$H_0=I_n$, własność półgrupy i symetrię.
+
+Dla nieujemności wpisów wybierzmy stałą
+$\alpha>\max_{v\in V}d_w(v)$ i połóżmy
+$P=I_n-L/\alpha$. Macierz $P$ ma nieujemne elementy
+i sumy wierszy równe jeden, ponieważ $L\mathbf1=0$.
+Wtedy
+\[
+H_t=e^{-\alpha t}\sum_{k=0}^{\infty}
+\frac{(\alpha t)^k}{k!}P^k.
+\]
+To wynika z $-L=\alpha(P-I_n)$ i przemienności $P$
+z $I_n$; można także sprawdzić identyczność w bazie
+wektorów własnych $L$. Każda potęga $P^k$ jest
+nieujemna i ma sumy wierszy równe jeden
+(łącznie z $P^0=I_n$). Współczynniki szeregu
+są nieujemne i sumują się do jednego.
+Stąd $H_t$ jest nieujemna i ma jednostkowe sumy wierszy;
+z symetrii także sumy kolumn.
+
+Jeżeli $v,z$ należą do tej samej składowej,
+wybieramy drogę grafową od $v$ do $z$ o $k$ krawędziach.
+W iloczynie macierzowym $(P^k)_{vz}$ występuje dodatni
+iloczyn wpisów odpowiadających tej drodze.
+Dla $v=z$ można przyjąć $k=0$. Gdy $t>0$,
+odpowiedni współczynnik szeregu jest dodatni.
+Natomiast dla wierzchołków z różnych składowych
+macierz $P$ i każda jej potęga mają zerowe wpisy
+między tymi składowymi. Wniosek wynika z szeregu.
+\end{proof}
+
+\begin{uwaga}[Interpretacja stochastyczna]
+Wzór użyty w dowodzie ma interpretację probabilistyczną.
+Macierz $P$ jest macierzą przejścia łańcucha Markowa.
+Jeśli liczba wykonanych kroków jest niezależną
+zmienną o rozkładzie Poissona z parametrem $\alpha t$,
+wówczas rozkład końcowego wierzchołka przy zadanym
+wierzchołku początkowym wyznacza $H_t$.
+W granicy małych czasów dla $v\ne z$ mamy
+$(H_t)_{vz}=t w_{vz}+O(t^2)$, przyjmując $w_{vz}=0$
+w razie braku krawędzi. Odpowiada to przejściom
+w czasie ciągłym z intensywnościami $w_{vz}$.
+Znak generatora to $-L$, nie $L$.
+\end{uwaga}
+
+\begin{wniosek}[Zachowanie masy i zasada maksimum dla ciepła]
+\label{cor:gw-heat-mass}
+Niech $u(t)=H_tf$. Dla każdej składowej spójnej
+$C\subseteq V$ zachodzi
+\[
+\sum_{v\in C}u(t,v)=\sum_{v\in C}f(v),\qquad
+\min_{z\in C} f(z)\leq u(t,v)\leq\max_{z\in C} f(z)
+\quad(v\in C).
+\]
+Jeżeli $f|_C$ nie jest stała, obie nierówności
+są ostre dla $t>0$ i każdego $v\in C$.
+Maksimum temperatury na $C$ jest nierosnące
+w czasie, a minimum niemalejące.
+\end{wniosek}
+\begin{proof}
+W twierdzeniu \ref{thm:gw-heat-semigroup} wykazaliśmy,
+że blok $H_t$ odpowiadający $C$ ma jednostkowe
+sumy kolumn i wierszy. Sumując współrzędne $H_tf$
+po $C$, otrzymujemy zachowanie masy. Każda
+współrzędna jest kombinacją wypukłą wartości
+początkowych z $C$, a dla dodatniego czasu wszystkie
+współczynniki są dodatnie. Stąd nierówności,
+w tym ich ostrość przy niestałym $f|_C$.
+Dla $s,t\geq0$ stosujemy tę samą zasadę do
+$u(s+t)=H_tu(s)$, co daje monotoniczność ekstremów.
+\end{proof}
+
+\begin{twierdzenie}[Dyssypacja energii i zbieżność do równowagi]
+\label{thm:gw-heat-decay}
+Niech $u(t)=H_tf$. Dla normy euklidesowej w
+$\mathbb R^V$ i energii Dirichleta
+$E(u)=\tfrac12u^TLu$ zachodzi
+\[
+\frac{d}{dt}\frac12\|u(t)\|^2=-u(t)^TLu(t),\qquad
+\frac{d}{dt}E(u(t))=-\|Lu(t)\|^2 .
+\]
+Niech $\Pi\colon\mathbb R^V\to\ker L$ będzie rzutem
+ortogonalnym; na każdej składowej $C$ funkcja $\Pi f$
+jest równa średniej $|C|^{-1}\sum_{v\in C}f(v)$.
+Wówczas $H_tf\to\Pi f$ dla $t\to\infty$.
+Jeżeli $L\ne0$ i $\lambda_*>0$ jest najmniejszą
+dodatnią wartością własną $L$, to
+\[
+\|H_tf-\Pi f\|\leq e^{-t\lambda_*}\|f-\Pi f\|.
+\]
+Stała $\lambda_*$ w wykładniku jest ostra
+dla oszacowania ważnego dla wszystkich $f$.
+Dla grafu spójnego o co najmniej dwóch wierzchołkach
+$\lambda_*=\lambda_2(L)$.
+\end{twierdzenie}
+\begin{proof}
+Różniczkując normę i energię, korzystamy z
+$u'=-Lu$ oraz symetrii $L$:
+$\langle u,u'\rangle=-u^TLu$ i
+$E'(u(t))=\langle Lu,u'\rangle=-\|Lu\|^2$.
+Z twierdzenia \ref{thm:tg-energy} funkcje
+charakterystyczne składowych, po podzieleniu
+przez pierwiastki z ich mocy, tworzą
+ortonormalną bazę jądra. To daje podany wzór na $\Pi f$.
+W bazie spektralnej z dowodu twierdzenia
+\ref{thm:gw-heat-semigroup} składowe dla
+$\lambda_j=0$ pozostają stałe, a składowe
+dla $\lambda_j>0$ maleją wykładniczo:
+\[
+\|H_tf-\Pi f\|^2=
+\sum_{j:\,\lambda_j>0}e^{-2t\lambda_j}
+|\langle f,\varphi_j\rangle|^2.
+\]
+Stąd zbieżność i oszacowanie.
+Dla niezerowego wektora własnego o wartości
+$\lambda_*$ zachodzi równość dla każdego $t$.
+Jeśli $L=0$, wszystkie funkcje są stałe na
+swoich składowych jednopunktowych i $H_t=\Pi=I_n$.
+\end{proof}
+
+\begin{definicja}[Jądro cieplne]
+\label{def:gw-heat-kernel}
+Jądrem cieplnym względem miary liczącej na $V$
+nazywamy funkcję $K_t\colon V\times V\to\mathbb R$,
+$K_t(v,z)=(H_t)_{vz}$ dla $t\geq0$.
+\end{definicja}
+
+W notacji spektralnej i przez działanie na funkcjach
+\[
+K_t(v,z)=\sum_{j=1}^n
+ e^{-t\lambda_j}\varphi_j(v)\varphi_j(z),
+\qquad
+(H_tf)(v)=\sum_{z\in V}K_t(v,z)f(z).
+\]
+Własność półgrupy jest równoważna zależności
+$K_{s+t}(v,z)=\sum_{x\in V}K_s(v,x)K_t(x,z)$.
+Z symetrii $K_t(v,z)=K_t(z,v)$. Jeżeli graf jest spójny,
+$K_t(v,z)\to1/n$ dla wszystkich $v,z$.
+
+\begin{przyklad}[Dyfuzja na ścieżce z trzema wierzchołkami]
+\label{ex:gw-heat-path}
+Dla ścieżki $1-2-3$ z jednostkowymi wagami
+rozważmy impuls $f=(1,0,0)^T$. Wykorzystujemy
+wektory własne $(1,1,1)^T$, $(1,0,-1)^T$,
+$(1,-2,1)^T$ odpowiednio dla wartości własnych 0, 1, 3.
+Ich współczynniki w rozwinięciu $f$ wynoszą
+$1/3,1/2,1/6$, ponieważ wektory te są ortogonalne.
+Zatem
+\[
+\begin{aligned}
+u(t,1)&=\tfrac13+\tfrac12e^{-t}+\tfrac16e^{-3t},\\
+u(t,2)&=\tfrac13-\tfrac13e^{-3t},\\
+u(t,3)&=\tfrac13-\tfrac12e^{-t}+\tfrac16e^{-3t}.
+\end{aligned}
+\]
+Każda współrzędna dąży do $1/3$, ich suma wynosi jeden,
+a tempo wyrównywania wyznacza wartość własna 1.
+\end{przyklad}
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[x=1.65cm,y=4cm]
+\draw[->] (0,0)--(4.5,0) node[right]{$t$};
+\draw[->] (0,0)--(0,1.12) node[above]{$u(t,v)$};
+\foreach \t in {1,2,3,4}{\draw (\t,0)--(\t,-.025) node[below]{$\t$};}
+\draw (0,1)--(-.06,1) node[left]{$1$};
+\draw (0,{1/3})--(-.06,{1/3}) node[left]{$\frac13$};
+\draw[dashed,gray] (0,{1/3})--(4.25,{1/3});
+\draw[blue,thick,domain=0:4,samples=60] plot (\x,{1/3+exp(-\x)/2+exp(-3*\x)/6});
+\draw[teal,thick,domain=0:4,samples=60] plot (\x,{1/3-exp(-3*\x)/3});
+\draw[red,thick,domain=0:4,samples=60] plot (\x,{1/3-exp(-\x)/2+exp(-3*\x)/6});
+\node[blue,anchor=west] at (1.2,.69) {$v=1$};
+\node[teal,anchor=west] at (1.55,.43) {$v=2$};
+\node[red,anchor=west] at (1.25,.17) {$v=3$};
+\end{tikzpicture}
+\caption{Wyrównywanie temperatur w przykładzie \ref{ex:gw-heat-path}.
+Masa jest stała, a każda temperatura zbiega do średniej $1/3$.}
+\label{fig:gw-heat-path}
+\end{figure}
+
+\section{Operator Greena i rezystancja jako całka z jądra cieplnego}
+\label{sec:gw-heat-green}
+
+\begin{twierdzenie}[Operator Greena na funkcjach o zerowej średniej]
+\label{thm:gw-heat-green}
+Niech $G$ będzie skończonym spójnym grafem prostym
+o $n\geq2$ wierzchołkach i dodatnich wagach.
+Oznaczmy $\Pi=\mathbf1\mathbf1^T/n$.
+Całka
+\[
+\mathcal G=\int_{0}^{\infty}(H_t-\Pi)\,dt
+\]
+jest zbieżna bezwzględnie w normie operatorowej
+(rozumiana jako niewłaściwa całka Riemanna
+macierzy, równoważnie całka po każdym elemencie).
+Operator $\mathcal G$ jest zerowy na funkcjach stałych,
+a na $\mathbf1^\perp$ jest odwrotnością ograniczenia
+$L|_{\mathbf1^\perp}\colon\mathbf1^\perp\to\mathbf1^\perp$.
+W szczególności $L\mathcal G=\mathcal G L=I_n-\Pi$.
+\end{twierdzenie}
+\begin{proof}
+Wybierzmy ortonormalną bazę wektorów własnych
+$\varphi_j$ macierzy $L$ z $\varphi_1=\mathbf1/\sqrt n$
+oraz $0=\lambda_1<\lambda_2\leq\cdots\leq\lambda_n$.
+Twierdzenie \ref{thm:gw-heat-decay} daje
+$\|H_t-\Pi\|\leq e^{-t\lambda_2}$ dla normy operatorowej,
+a zatem
+$\int_0^\infty\|H_t-\Pi\|\,dt\leq1/\lambda_2$.
+Na wektorze $\varphi_1$ całkowany operator jest zerowy.
+Dla $j\geq2$ otrzymujemy
+\[
+\mathcal G\varphi_j
+=\left(\int_0^\infty e^{-t\lambda_j}\,dt\right)\varphi_j
+=\lambda_j^{-1}\varphi_j .
+\]
+To dowodzi wszystkich tez po sprawdzeniu działania
+na wektorach bazy.
+\end{proof}
+
+\begin{wniosek}[Rezystancja i dyfuzja]
+\label{cor:gw-heat-resistance}
+W założeniach twierdzenia \ref{thm:gw-heat-green}
+dla różnych $s,z\in V$ oraz $b=[s]-[z]$ zachodzi
+\[
+\begin{aligned}
+R_{\mathrm{eff}}(s,z)
+ &= b^T\mathcal G b\\
+ &=\int_0^\infty
+ \bigl(K_t(s,s)+K_t(z,z)-2K_t(s,z)\bigr)\,dt\\
+ &=\int_0^\infty\|H_{t/2}b\|^2\,dt.
+\end{aligned}
+\]
+W szczególności $R_{\mathrm{eff}}(s,z)\leq2/\lambda_2$.
+\end{wniosek}
+\begin{proof}
+Ponieważ $b\perp\mathbf1$, funkcja $f=\mathcal G b$
+spełnia $Lf=b$. Z definicji rezystancji
+$R_{\mathrm{eff}}(s,z)=b^Tf=b^T\mathcal G b$.
+Podstawiając wzór całkowy i korzystając z
+$\Pi b=0$, otrzymujemy całkę z $b^TH_tb$,
+które po rozwinięciu współrzędnych jest
+$K_t(s,s)+K_t(z,z)-2K_t(s,z)$.
+Z symetrii oraz półgrupy $H_t=H_{t/2}^TH_{t/2}$,
+więc $b^TH_tb=\|H_{t/2}b\|^2$.
+Osobna kontrola zbieżności wynika z nierówności
+$\|H_{t/2}b\|^2\leq e^{-t\lambda_2}\|b\|^2
+=2e^{-t\lambda_2}$; całka na $[0,\infty)$
+względem zmiennej $t$ daje $2/\lambda_2$.
+\end{proof}
+
+\begin{przyklad}[Rezystancja końców ścieżki z dyfuzji]
+Na ścieżce z przykładu \ref{ex:gw-heat-path}
+wektor $b=(1,0,-1)^T$ jest wektorem własnym dla
+$\lambda=1$. Z wniosku \ref{cor:gw-heat-resistance}
+\[
+R_{\mathrm{eff}}(1,3)
+=\int_0^\infty\|(e^{-t/2},0,-e^{-t/2})^T\|^2\,dt
+=\int_0^\infty 2e^{-t}\,dt=2.
+\]
+Wynik zgadza się z sumą dwóch oporów jednostkowych.
+\end{przyklad}
+
+\begin{stwierdzenie}[Rezystancja efektywna jest metryką]
+\label{prop:gw-resistance-metric}
+Dla skończonego spójnego grafu prostego z dodatnimi
+przewodnościami funkcja $R_{\mathrm{eff}}$ zdefiniowana
+dla różnych wierzchołków, przedłużona przez
+$R_{\mathrm{eff}}(v,v)=0$, jest metryką na $V$.
+\end{stwierdzenie}
+\begin{proof}
+Dla $|V|=1$ teza jest oczywista. Dla $|V|\geq2$
+dodatniość dla różnych punktów wynika z
+zasady energii, symetria z przedstawienia
+$R_{\mathrm{eff}}(s,z)=b^T\mathcal G b$
+(na przekątnej przedłużenie daje ten sam wzór).
+Dla parami różnych $s,v,z$ rozpisując trzy formy
+kwadratowe i używając symetrii $\mathcal G$,
+otrzymujemy
+\[
+R_{\mathrm{eff}}(s,v)+R_{\mathrm{eff}}(v,z)
+-R_{\mathrm{eff}}(s,z)
+=2([v]-[s])^T\mathcal G([v]-[z]).
+\]
+Niech $f=\mathcal G([v]-[z])$.
+Równanie $Lf=[v]-[z]$ daje harmoniczność $f$
+poza zbiorem $\{v,z\}$. Ponieważ
+$f(v)-f(z)=R_{\mathrm{eff}}(v,z)>0$,
+zasada maksimum daje $f(s)\leq f(v)$.
+Prawa strona jest równa $2(f(v)-f(s))\geq0$,
+co dowodzi nierówności trójkąta.
+Gdy dwa spośród trzech punktów pokrywają się,
+nierówność wynika bezpośrednio z symetrii
+i nieujemności.
+\end{proof}
+
+\section{Miara wierzchołkowa i laplasjan znormalizowany}
+\label{sec:gw-heat-vertex-measure}
+
+W zagadnieniach dyfuzji można każdemu wierzchołkowi
+zadać dodatnią masę, interpretowaną jako pojemność cieplna
+lub miara wierzchołkowa. Niech nadal $G$ będzie
+skończonym grafem prostym o niepustym $V$ i dodatnich wagach.
+
+\begin{definicja}[Laplasjan względem miary wierzchołkowej]
+\label{def:gw-measured-laplacian}
+Dla $\mu\colon V\to(0,\infty)$ niech
+$M=\operatorname{diag}(\mu(v):v\in V)$.
+Na $\mathbb R^V$ wprowadzamy iloczyn skalarny
+$\langle f,g\rangle_\mu=\sum_{v\in V}\mu(v)f(v)g(v)$.
+Definiujemy operator
+$L_\mu=M^{-1}L\colon\mathbb R^V\to\mathbb R^V$
+i półgrupę $H_t^{\mu}=e^{-tL_\mu}$ dla $t\geq0$.
+\end{definicja}
+
+\begin{twierdzenie}[Symetria względem miary i dyfuzja ważona]
+\label{thm:gw-measured-heat}
+Operator $L_\mu$ jest samosprzężony i dodatnio
+półokreślony względem $\langle\cdot,\cdot\rangle_\mu$.
+Półgrupa $H_t^\mu$ rozwiązuje równanie
+$u'=-L_\mu u$, zachowuje nieujemność i funkcję stałą
+$\mathbf1$. Dla każdej składowej spójnej $C$
+zachowuje masę $\sum_{v\in C}\mu(v)u(t,v)$,
+a $u(t,v)$ dąży do
+\[
+\frac{\sum_{z\in C}\mu(z)f(z)}{\sum_{z\in C}\mu(z)}
+\quad(v\in C)
+\]
+dla $u(0)=f$.
+Macierz przejścia $(H_t^\mu)_{vz}$ spełnia
+warunek równowagi szczegółowej
+\[
+\mu(v)(H_t^\mu)_{vz}=\mu(z)(H_t^\mu)_{zv}.
+\]
+\end{twierdzenie}
+\begin{proof}
+Ponieważ
+$\langle f,L_\mu g\rangle_\mu=f^TLg$,
+symetria i dodatnia półokreśloność wynikają
+z analogicznych własności $L$.
+Równoważnie przez izometrię
+$M^{1/2}$ przestrzeni z miarą do euklidesowej
+operator $L_\mu$ przechodzi w macierz symetryczną
+$M^{-1/2}LM^{-1/2}$.
+Z twierdzenia spektralnego w tych przestrzeniach
+półgrupa daje jednoznaczne rozwiązanie. Jako funkcja
+operatora samosprzężonego jest samosprzężona,
+czyli $MH_t^\mu=(H_t^\mu)^TM$.
+Porównanie elementów daje równowagę szczegółową.
+
+Dla $\alpha>\max_{v\in V} d_w(v)/\mu(v)$ macierz
+$P_\mu=I_n-L_\mu/\alpha$ ma nieujemne wpisy
+i sumy wierszy jeden. Rozwinięcie
+$H_t^\mu=e^{-\alpha t}\sum_{k=0}^\infty
+(\alpha t)^kP_\mu^k/k!$ jak w dowodzie twierdzenia
+\ref{thm:gw-heat-semigroup} daje nieujemność
+i zachowanie funkcji stałych.
+Ponieważ $L_\mu$ ma to samo jądro co $L$,
+dla funkcji charakterystycznej $\chi_C$ składowej
+mamy $H_t^\mu\chi_C=\chi_C$. Z samosprzężoności
+$\langle H_t^\mu f,\chi_C\rangle_\mu
+=\langle f,\chi_C\rangle_\mu$, co daje zachowanie masy.
+Rozwinięcie spektralne względem iloczynu skalarnego
+z miarą prowadzi dla $t\to\infty$ do rzutu
+ortogonalnego na jądro $L_\mu$ (pozostałe wartości
+własne są dodatnie). Rzut na funkcje stałe
+na $C$ jest średnią ważoną z tezy.
+\end{proof}
+
+Jądro względem miary $\mu$ ma postać
+$K_t^\mu(v,z)=(H_t^\mu)_{vz}/\mu(z)$, a więc
+\[
+(H_t^\mu f)(v)=\sum_{z\in V}K_t^\mu(v,z)f(z)\mu(z).
+\]
+Warunek równowagi szczegółowej jest równoważny
+symetrii $K_t^\mu(v,z)=K_t^\mu(z,v)$.
+W szczególności, jeżeli nie ma izolowanych wierzchołków,
+wybór $\mu(v)=d_w(v)$ daje
+$L_\mu=I_n-D_w^{-1}A_w$, gdzie $D_w=M$,
+a $A_w$ to ważona macierz sąsiedztwa.
+Jest to laplasjan łańcucha losowego: $D_w^{-1}A_w$
+jest jego macierzą przejścia. Symetryczna macierz
+$M^{-1/2}LM^{-1/2}=I_n-D_w^{-1/2}A_wD_w^{-1/2}$
+ma te same wartości własne co $L_\mu$ przez podobieństwo.
+Dla grafu regularnego odzyskujemy konwencję z uwagi
+\ref{rem:tg-laplacian-conventions}. Wybór miary stopniowej
+nie jest określony jako dodatnia miara na wierzchołkach
+izolowanych; definicja \ref{def:gw-measured-laplacian}
+pozostaje jednak ważna dla dowolnej ściśle dodatniej
+miary na takim grafie.
+
+\begin{przyklad}[Średnia ważona a średnia arytmetyczna]
+Na ścieżce $1-2-3$ o jednostkowych wagach
+miara stopniowa ma wartości $\mu(1)=\mu(3)=1$,
+$\mu(2)=2$. Dla danych $f=(1,0,0)^T$
+masa ważona wynosi 1, a masa całkowita miary 4.
+Z twierdzenia \ref{thm:gw-measured-heat} wynika,
+że każda współrzędna $H_t^\mu f$ dąży do $1/4$.
+Dla laplasjanu kombinatorycznego granicą było $1/3$
+w przykładzie \ref{ex:gw-heat-path}. Zmiana miary
+zmienia zatem nie tylko szybkość dyfuzji,
+ale też średnią, do której dąży rozwiązanie.
+\end{przyklad}
+
+W \atlasref{DGR-07::ch:gw-discrete-curvature}{rozdziale o krzywiźnie grafów} wykorzystamy
+te operatory do opisu dyskretnego odpowiednika gradientu
+i krzywizny. Topologiczna interpretacja laplasjanu
+przez dyskretne kompleksy wyższych wymiarów pojawi się
+po wprowadzeniu zanurzeń grafów w powierzchniach.

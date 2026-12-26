@@ -1,0 +1,7 @@
+# AP-01–06 — rewalidacja techniczna po korekcie AP-05 (partia 12)
+
+Kandydat edfdf605d3d8b1fd8a2156f3f4c9c424eef472b3, gałąź ap-01-06-integration-candidate-2026-12-12. Poprzedni blob AP-05 6e2e6a0a658cefa8330390e659967a57d4845246; aktualny 51bad8d07f7e4f166b579dc60ff226485972984e. Porównanie całych plików: nowy tekst jest dokładnie wynikiem replaceAll("AL-06", "LA-06") (pięć wystąpień, trzy kwalifikowane odsyłacze i dwa teksty wyświetlane). Wszystkie trzy etykiety są fizycznie obecne w chapters/pl/linear_algebra/06-wyznaczniki-macierzy.tex, blob f2365d6008aaa8954edd5170d0934cf9e7ba8b5c; parser mapuje linear_algebra na LA. Bez zmiany dowodów, przykładów, definicji, hipotez lub archiwów. Odbiory historyczne zachowane, formalne E3/DG-01 nadal otwarte. Aktualizacja manifestu c7ed7b3; test przeniesionych etykiet 418e95c.
+
+Actions 49011818880: zadanie algebra / validate — manifesty i 3730/3730 regresji PASS; kompilacja w toku w chwili odczytu. Atlas index-and-test — indeks, makra, audyt pochodzenia i pokrycie grafu PASS; pełna aplikacja, końcowa bramka odsyłaczy oraz PDF jeszcze niepotwierdzone. Nie przypisano im PASS. Rejestry M/E/R/inwentaryzacja uzgodnione w zakresie jednego bloba AP-05, bez zmiany statusów formalnych i pozostałych książek. Poprzednie dowody pozostają pod historycznymi SHA.
+
+Dalszy krok: odebrać kompilację i PDF oraz rozliczyć pełne bramki na przypiętej migawce; niezwiązane defekty AT–DG i AM2 rozliczyć centralnie zgodnie z §2.2 aktualnego ITER6, bez ponawiania odebranych audytów. Wyłączyć tymczasowy wrapper z integracji produkcyjnej.

@@ -1,0 +1,14 @@
+# RTPC-27 — DK-01 sekcja 1, partia 2 (14.12.2026)
+
+Przydział RTPC-DK01-27-2026-12-14, raport zakresu feabdb1bb4b5dc379154fea223eff30c88572a3e, poprzednia partia 469db9f007a38f099a6f11be8f3cc74216bebad1. AGENTS 763afaeca98643e8f8aed77158cfb218cd010b2c, wskazane standardy, plan globalny, inwentaryzacja, rejestry i raporty lokalne odczytane. Wejście 58247a91154efcf949191e41f6229d419ea9d82f; commit naprawy c844db8b040de6a5e64020f31dd7ed0bcf705390, blob 05ace34316a33bf5efbd388cba5a8ae69d45fb5a potwierdzony ponownym odczytem.
+
+| Jednostka | R3 | S3 | Rozliczenie |
+|---|---|---|---|
+| thm:bochner-measure15b | PASS | PASS | Dodatnia zupełna miara skończona, jawny typ m_f, prefiks (B), kwantyfikacja po A. Jawna całkowalność normy i iloczynu z charakterystyką, DCT dla ogonów rozłącznych zbiorów, typy komórek i wektorów funkcji prostej, mierzalne proste aproksymacje w L1 i całkowalność różnic; dwustronne oszacowanie skończonych wariacji, granica całek norm. Poprawiono nieprecyzyjny odsyłacz do poprzedniego stwierdzenia na właściwą etykietę przeliczalnej addytywności wariacji. Wykorzystano ogólniejszy, istniejący dowód RTPC-22; nie dodano twierdzenia. |
+| ex:pettis-infinite-variation15b | PASS | PASS | Jawny typ miary, norma l2 i e_n, typ f, całki m(A), charakterystyki i podziały, kwantyfikacja po A i N, DCT dla miary liczącej. Zachowano dane, wzory i rachunki. Z RTPC-25 wynika całkowalność Pettisa i reprezentacja po każdym A, bez powtarzania ich dowodu. Nieskończona wariacja i normowa addytywność nie przeczą twierdzeniu Bochnera, gdyż f nie jest całkowalna w tym sensie. |
+
+Historia: plan globalny dokumentuje odczyt przykładu na baseline 18e78f3fdd508ee3f2d7a1baaf78913f51e14b24. Porównanie korpusu przed poprawką z baseline po ujednoliceniu prefiksu całki Pettisa: identyczny znakowo. Odzyskano istniejący dowód i odczytano rzeczywiste zależności RTPC-22 abae741bd98819c52b65116c024aacadcc3ec179 (def:bochner15b, thm:bochner-criterion15b, def:bochner-simple-integral15b, rtpc:cor:bochner-arbitrary-variation), RTPC-25 88cbd3ebd86ad248036ba46e53c5c93a6ec53868 (ex:pettis-strong-not-bochner15b) oraz ME-08 f3b6b0a687891c507585dabd9738ef8acad83c7b (thm:dct). Nie ponawiano rachunków historycznych. 7/7 różnych celów odsyłaczy partii odnalezionych jednoznacznie w źródłach, nie produkcyjny resolver. 60/60 etykiet zachowanych i unikalnych, sekwencja i zagnieżdżenie środowisk zachowane. Partia 1 i sekcje 2–9 niezmienione znakowo.
+
+Audyt naprawczy sekcji 1 zakończony: 8/60 jednostek (6/49 teorii), 4/39 dowodów, 2/11 przykładów. R3/S3 8/8 w odebranym zakresie. Nie jest to czysty odczyt stabilizacyjny; formalne E3/DG-01 oraz CI/PDF otwarte.
+
+**RTPC-27 — Następnie:** sekcja 2 — liniowość, półnormy, mnożniki skalarne, zgodność z operatorami oraz addytywność całek Dunforda i Gelfanda. Trzy jednostki i trzy dowody; wykorzystać odebrane RTPC-22/24/25/26, bez ponawiania sekcji 1.

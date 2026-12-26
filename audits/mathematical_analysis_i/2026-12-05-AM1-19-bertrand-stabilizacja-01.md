@@ -1,0 +1,10 @@
+# AM1-19 — pierwszy czysty odczyt postaci logarytmicznej kryterium Bertranda
+
+Projekt e683c257bc7eb2d0d2a43b8bd09767be97d84c4c; AM1-08 1af2ecf738f6386d1f96cf56479f3bae98cd3f0c; AM1-09 fe2c07ea2993a63faf44bb26f20d490c59e223a4; AM1-19 bf25b4a0efe576a185b3adfb80a29f90df5c6cc6. Ponowny pełny odczyt po korektach 0103402, bez zmian.
+
+- Lemat: u=1/k należy do dziedziny logarytmu i dąży do zera przez wartości dodatnie. Dla ustalonego eps wybieramy jeden N; sumowanie nierówności dotyczy dokładnie k=N,...,n. Logarytm ilorazu wynika z prawa logarytmu iloczynu i log(1)=0. Teleskopowanie daje log(n+1)-log N, a suma odwrotności H_n-H_{N-1}. H_n>=1 i H_n→+infty z AM1-09, dlatego oba stałe składniki podzielone przez H_n znikają. Przejście do liminf/limsup na podstawie kresów ogonów i dowolności eps poprawne. Granica log(1+1/n)→0 wymaga tylko ciągłości; dzielenie przez H_n>=1 zachowuje zbieżność do zera. Odwrócenie ilorazu możliwe dla n>=2, log n>0 i granica różna od zera.
+- Wniosek: B_n i L_n mają wspólny czynnik R_n-1 i dodatnie współczynniki H_n/log n oraz jego odwrotność, oba →1. Przy liminf x_n>1 wybór 1<s<t<liminf możliwy nawet dla +infty, a c_n>s/t daje dolne ograniczenie iloczynu, bo x_n>t>0. Przy limsup x_n<1 wybór 0<t<s<1 z t>limsup możliwy nawet dla -infty; dla x_n<=0 iloczyn <=0, dla x_n>0 zachodzi c_nx_n<c_nt<s. Odwrotne kierunki stosują 1/c_n>0 i granicę 1. Nie użyto twierdzeń dla ograniczonych ciągów ani niejawnego mnożenia nieskończoności.
+- Uwaga końcowa: odczytano oba przykłady w AM1-09. Granice B_n są odpowiednio 2, 0 oraz 1, 1. Zbieżność lub rozbieżność w przypadku granicznym została tam udowodniona niezależnie. Mnożenie przez log n/H_n→1 przenosi te skończone granice; nie powielamy obliczeń ani przykładów.
+- Kontrola lokalna odsyłaczy i etykiet przed miejscem wstawienia po elementary-limits: 0 braków, 0 kolizji. Nie ma zależności od pochodnych ani całek. Nie stwierdzono koniecznych korekt językowych lub merytorycznych.
+
+Stabilizacja 1/2. Bez integracji, bez formalnego odbioru E3/DG-01 i bez CI projektu.

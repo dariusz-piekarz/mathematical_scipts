@@ -1,0 +1,1044 @@
+\chapter{Homologia Khovanova}
+\label{ch:gw-khovanov}
+
+W sekcji~\ref{sec:kt-jones} obliczaliśmy wielomian
+Jonesa ze stanów diagramu. Zastąpimy teraz każdy stan
+modułem z gradacją, a zmianę jednego wygładzenia
+homomorfizmem. Otrzymamy kompleks z dwiema gradacjami.
+Jego charakterystyka Eulera prowadzi do wielomianu Jonesa,
+ale same grupy homologii zawierają więcej informacji
+niż ta charakterystyka.
+
+\section{Sześcian rozwiązań diagramu}
+\label{sec:gw-kh-cube}
+
+Niech $D$ będzie regularnym diagramem niepustego,
+zorientowanego splotu $L\subset S^3$. Numerujemy jego
+$n\geq0$ skrzyżowań liczbami $1,\ldots,n$ i oznaczamy
+przez $n_+$ oraz $n_-$ liczby skrzyżowań dodatnich
+i ujemnych. Mamy $n=n_++n_-$ i $w(D)=n_+-n_-$.
+
+\begin{definicja}[Rozwiązanie diagramu]
+\label{def:gw-kh-resolution}
+Dla $\varepsilon=(\varepsilon_1,\ldots,\varepsilon_n)
+\in\{0,1\}^n$ zastępujemy $j$-te skrzyżowanie diagramu
+wygładzeniem typu A, jeśli $\varepsilon_j=0$, a typu B,
+jeśli $\varepsilon_j=1$, w konwencji nawiasu Kauffmana
+z sekcji~\ref{sec:kt-jones}. Otrzymujemy niezorientowane
+rozwiązanie $D_\varepsilon$ złożone z $k(\varepsilon)$
+rozłącznych okręgów. Niech
+$r(\varepsilon)=\sum_{j=1}^n\varepsilon_j$.
+Sześcianem rozwiązań nazywamy skierowany graf
+o wierzchołkach $\{0,1\}^n$ i krawędziach
+$\varepsilon\to\varepsilon+e_j$ dla $\varepsilon_j=0$,
+gdzie $e_j$ jest $j$-tym wektorem jednostkowym.
+\end{definicja}
+
+\begin{center}
+\begin{tikzpicture}[>=Stealth,scale=.83,
+  st/.style={draw=blue!60!black,fill=blue!6,rounded corners=2pt,inner sep=4pt,font=\small},
+  ar/.style={->,thick,draw=blue!55!black}]
+\node[st] (a) at (0,0) {$000$};
+\node[st] (b) at (2.1,1.3) {$100$};
+\node[st] (c) at (2.1,0) {$010$};
+\node[st] (d) at (2.1,-1.3) {$001$};
+\node[st] (e) at (4.4,1.3) {$110$};
+\node[st] (f) at (4.4,0) {$101$};
+\node[st] (g) at (4.4,-1.3) {$011$};
+\node[st] (h) at (6.6,0) {$111$};
+\draw[ar] (a)--(b);\draw[ar] (a)--(c);\draw[ar] (a)--(d);
+\draw[ar] (b)--(e);\draw[ar] (b)--(f);
+\draw[ar] (c)--(e);\draw[ar] (c)--(g);
+\draw[ar] (d)--(f);\draw[ar] (d)--(g);
+\draw[ar] (e)--(h);\draw[ar] (f)--(h);\draw[ar] (g)--(h);
+\node[font=\small] at (0,-2) {$r=0$};
+\node[font=\small] at (2.1,-2) {$r=1$};
+\node[font=\small] at (4.4,-2) {$r=2$};
+\node[font=\small] at (6.6,-2) {$r=3$};
+\end{tikzpicture}
+\end{center}
+Każda krawędź odpowiada lokalnej operacji siodłowej
+na rozwiązaniu: dwa okręgi łączą się w jeden albo
+jeden rozdziela się na dwa. W szczególności liczba
+okręgów zmienia się o dokładnie jeden. W innych
+częściach rozwiązania nic się nie zmienia.
+
+\section{Algebra Frobeniusa i homomorfizmy krawędzi}
+\label{sec:gw-kh-frobenius}
+
+\begin{definicja}[Moduł z gradacją]
+\label{def:gw-kh-graded}
+Dla skończenie generowanego wolnego $\mathbb Z$-modułu
+$M=\bigoplus_{j\in\mathbb Z}M^j$ z gradacją,
+w którym tylko skończenie wiele składników jest
+niezerowych, definiujemy przesunięcie
+$(M\{s\})^j=M^{j-s}$ dla $s\in\mathbb Z$.
+Stopień każdego jednorodnego elementu zwiększa się
+o $s$. W iloczynie tensorowym nad $\mathbb Z$
+stopnie dodają się. Wymiar z gradacją oznacza
+tu wielomian Laurenta
+\[
+ \operatorname{qdim} M=\sum_{j\in\mathbb Z}
+     \operatorname{rank}_{\mathbb Z}M^j\,q^j.
+\]
+\end{definicja}
+
+\begin{definicja}[Algebra użyta w konstrukcji Khovanova]
+\label{def:gw-kh-algebra}
+Niech $V=\mathbb Z[X]/(X^2)$ jako $\mathbb Z$-moduł
+z bazą $1,X$ i stopniami $\deg 1=1$, $\deg X=-1$.
+Określamy homomorfizmy modułów
+\[
+ m:V\otimes_{\mathbb Z}V\to V,\qquad
+ \Delta:V\to V\otimes_{\mathbb Z}V
+\]
+przez
+\begin{align*}
+ m(1\otimes1)&=1,&
+ m(1\otimes X)&=X,&
+ m(X\otimes1)&=X,&
+ m(X\otimes X)&=0,\\
+ \Delta(1)&=1\otimes X+X\otimes1,&
+ \Delta(X)&=X\otimes X.
+\end{align*}
+Jednostką jest $\eta:\mathbb Z\to V$, $\eta(1)=1$,
+a kojednostką $\epsilon:V\to\mathbb Z$,
+$\epsilon(1)=0$, $\epsilon(X)=1$.
+\end{definicja}
+Mnożenie $m$ jest mnożeniem w pierścieniu,
+ale w wybranej gradacji modułu ma stopień $-1$,
+nie zero. Obie operacje $m,\Delta$ mają stopień $-1$,
+zaś $\eta,\epsilon$ stopień $1$, gdy $\mathbb Z$
+ma stopień zero.
+
+\begin{lemat}[Identyczności Frobeniusa]
+\label{lem:gw-kh-frobenius}
+Mnożenie jest łączne i przemienne, a komultiplikacja
+$\Delta$ jest kołączna i symetryczna względem
+zamiany czynników. Ponadto
+\[
+ \Delta m=(m\otimes\mathrm{id})(\mathrm{id}\otimes\Delta)
+  =(\mathrm{id}\otimes m)(\Delta\otimes\mathrm{id})
+ \quad\text{na }V\otimes V.
+\]
+Kojednostka spełnia
+$(\epsilon\otimes\mathrm{id})\Delta
+=(\mathrm{id}\otimes\epsilon)\Delta=\mathrm{id}_V$.
+Forma biliniowa $B(u,v)=\epsilon(m(u\otimes v))$
+jest niezdegenerowana nad $\mathbb Z$ w sensie
+izomorfizmu $V\to\operatorname{Hom}_{\mathbb Z}(V,\mathbb Z)$.
+\end{lemat}
+\begin{proof}
+Łączność i przemienność wynikają z mnożenia
+w pierścieniu ilorazowym. Oba złożenia
+$(\Delta\otimes\mathrm{id})\Delta$ i
+$(\mathrm{id}\otimes\Delta)\Delta$ przyjmują na $1$
+wartość
+$1\otimes X\otimes X+X\otimes1\otimes X+
+X\otimes X\otimes1$, a na $X$ wartość
+$X\otimes X\otimes X$. Z tabeli $\Delta$ wynika także
+symetria. Dla $u,v\in V$ mamy
+$\Delta(uv)=(u\otimes1)\Delta(v)
+=(1\otimes v)\Delta(u)$: wystarczy sprawdzić mnożenie
+przez $X$ na obu wektorach bazy, ponieważ mnożenie
+przez $1$ nic nie zmienia. Na $1$ daje to $X\otimes X$,
+na $X$ zero. Są to dokładnie obie identyczności
+Frobeniusa. Warunki kojednostki sprawdzamy na $1,X$
+za pomocą podanych wzorów. Macierz $B$ w tej bazie
+to
+\[
+ \begin{pmatrix}0&1\\1&0\end{pmatrix},
+\]
+o wyznaczniku $-1$, a zatem jest odwracalna nad
+$\mathbb Z$.
+\end{proof}
+
+\begin{definicja}[Moduły i homomorfizmy sześcianu]
+\label{def:gw-kh-edge}
+W rozwiązaniu $D_\varepsilon$ przyporządkowujemy
+każdemu okręgowi jeden czynnik $V$ i bierzemy
+$V_\varepsilon=V^{\otimes k(\varepsilon)}$.
+Dla krawędzi $\varepsilon\to\varepsilon+e_j$
+określamy $f_{\varepsilon,j}:V_\varepsilon\to
+V_{\varepsilon+e_j}$ przez $m$ na dwóch łączonych
+okręgach albo przez $\Delta$ na rozdzielanym okręgu,
+z identycznością na pozostałych czynnikach.
+Kolejność czynników jest pomocnicza: permutacje
+działają przez zwykłą symetrię iloczynu tensorowego
+modułów, bez dodatkowych znaków zależnych od stopnia.
+\end{definicja}
+
+\begin{lemat}[Komutowanie ścian sześcianu]
+\label{lem:gw-kh-squares}
+Dla $p\ne q$ oraz $\varepsilon_p=\varepsilon_q=0$
+zachodzi
+\[
+ f_{\varepsilon+e_p,q}f_{\varepsilon,p}
+ =f_{\varepsilon+e_q,p}f_{\varepsilon,q}.
+\]
+\end{lemat}
+\begin{proof}
+Operacje dotyczą dwóch rozłącznych małych dysków
+w płaszczyźnie diagramu. Obie kolejności dają tę
+samą powierzchnię z dwoma uchwytami siodłowymi,
+rozpiętą pomiędzy rozwiązaniem początkowym i końcowym:
+przesuwamy wysokości dwóch lokalnych operacji.
+Jeżeli operacje nie oddziałują na wspólne okręgi,
+homomorfizmy działają na różnych czynnikach i
+komutują. W przeciwnym razie rozpatrujemy tę
+składową powierzchni, która zawiera oba siodła.
+Jeśli oba siodła łączą okręgi, ich wspólną część
+tworzą trzy okręgi wejściowe i jeden wyjściowy;
+złożenia są równe dzięki łączności $m$. Gdy oba
+siodła dzielą, analogicznie dostajemy jeden okrąg
+wejściowy i trzy wyjściowe, a złożenia są równe
+dzięki kołączności $\Delta$.
+W przypadku jednego połączenia i jednego podziału
+możliwe są dwa układy. Jeśli połączenie następuje
+pierwsze, a podział oddziałuje na powstały okrąg,
+dwa okręgi wejściowe przechodzą w dwa wyjściowe,
+a złożenie to $\Delta m$. Jeżeli podział następuje
+pierwszy, a jeden z jego dwóch wyników łączy się
+z innym wejściowym okręgiem, znów mamy dwa okręgi
+wejściowe i dwa wyjściowe; odpowiada temu jedna
+z dwóch pozostałych postaci identyczności
+Frobeniusa w lemacie~\ref{lem:gw-kh-frobenius}.
+Jeśli po podziale łączą się oba powstałe okręgi,
+mamy po jednym okręgu wejściowym i wyjściowym
+i obie kolejności operacji muszą dać $m\Delta$.
+Inne układy z połączeniem i podziałem dotyczą
+rozłącznych składowych powierzchni, rozpatrzonych
+na początku dowodu. Ponieważ liczby i odpowiedniość
+okręgów wejściowych i wyjściowych w każdej składowej
+nie zależą od kolejności dwóch siodeł, obie
+kolejności dają te same homomorfizmy. Zamiany
+czynników nie wpływają na wynik dzięki przemienności
+$m$ i symetrii $\Delta$.
+Na pozostałych składowych wykonujemy identyczności.
+\end{proof}
+
+\section{Kompleks i dwie gradacje}
+\label{sec:gw-kh-complex}
+
+\begin{definicja}[Kompleks Khovanova]
+\label{def:gw-kh-complex}
+Dla $i\in\mathbb Z$ definiujemy moduł
+\[
+ C^i(D)=
+ \bigoplus_{r(\varepsilon)=i+n_-}
+ V_\varepsilon\{r(\varepsilon)+n_+-2n_-\}.
+\]
+Pustą sumę rozumiemy jako moduł zerowy. Pierwszą
+gradacją jest stopień kohomologiczny $i$;
+drugą, oznaczaną przez $j$, jest stopień wewnętrzny
+tensoru po przesunięciu. Piszemy $C^{i,j}(D)$
+dla części obu stopni. Definiujemy
+$d^i:C^i(D)\to C^{i+1}(D)$ na składniku stanu
+$\varepsilon$ przez sumę
+\[
+ d^i|_{V_\varepsilon}
+  =\sum_{j_0:\varepsilon_{j_0}=0}
+   (-1)^{\sum_{h<j_0}\varepsilon_h}\,f_{\varepsilon,j_0},
+\]
+gdzie każdy składnik ma obraz w odpowiednim
+składniku sumy prostej stanu $\varepsilon+e_{j_0}$.
+Indeks $j_0$ oznacza skrzyżowanie, nie stopień
+wewnętrzny $j$.
+\end{definicja}
+
+\begin{twierdzenie}[Własności różniczki]
+\label{thm:gw-kh-differential}
+Różniczka $d$ ma dwustopień $(1,0)$ i spełnia
+$d^{i+1}d^i=0$ dla każdego $i$.
+\end{twierdzenie}
+\begin{proof}
+Zmiana jednego zera na jedynkę zwiększa $r$ o jeden.
+Homomorfizm krawędzi ma wewnętrzny stopień $-1$,
+a różnica przesunięć wynosi $1$. Dlatego stopień
+wewnętrzny po przesunięciu jest niezmieniony,
+a kohomologiczny rośnie o jeden.
+
+Współrzędne stanu końcowego po dwóch zmianach
+różnią się od początkowego dokładnie w dwóch
+pozycjach $p,q$. Niech $p<q$. Istnieją dwa
+składniki złożenia różniczek odpowiadające kolejnościom
+$p,q$ i $q,p$. W pierwszej kolejności wykładnik
+łącznego znaku wynosi
+\[
+ \sum_{h<p}\varepsilon_h+\sum_{h<q}\varepsilon_h+1,
+\]
+w drugiej zaś
+$\sum_{h<q}\varepsilon_h+\sum_{h<p}\varepsilon_h$.
+Różnią się o jeden, ponieważ jedynka w pozycji $p$
+jest uwzględniona przy zmianie $q$, a nie odwrotnie.
+Homomorfizmy bez znaków są równe na mocy
+lematu~\ref{lem:gw-kh-squares}. Składniki znoszą się
+parami, a innych dróg długości dwa do tego stanu
+nie ma. Otrzymujemy $d^{i+1}d^i=0$.
+\end{proof}
+
+\begin{stwierdzenie}[Niezależność od numeracji skrzyżowań]
+\label{prop:gw-kh-order}
+Zmiana kolejności numeracji skrzyżowań daje
+izomorficzny kompleks z obiema gradacjami.
+\end{stwierdzenie}
+\begin{proof}
+Wystarczy rozważyć zamianę dwóch sąsiednich pozycji
+$p,p+1$. Identyfikujemy odpowiadające sobie stany
+i ich moduły, mnożąc identyczność w stanie
+$\varepsilon$ przez $(-1)^{\varepsilon_p\varepsilon_{p+1}}$.
+Dla krawędzi zmieniającej współrzędną inną niż
+$p,p+1$ suma wcześniejszych bitów i czynnik
+identyfikacji nie zmieniają się. Dla krawędzi
+zmieniającej bit $p$ nowy znak różni się od starego
+o czynnik $(-1)^{\varepsilon_{p+1}}$, który jest
+również ilorazem czynników identyfikacji na końcu
+i na początku krawędzi. Dla zmiany bitu $p+1$
+otrzymujemy analogicznie $(-1)^{\varepsilon_p}$.
+Zatem homomorfizmy identyfikacji komutują z
+różniczkami. Są odwracalne i zachowują oba stopnie.
+Każdą permutację można rozłożyć na takie zamiany.
+\end{proof}
+
+\begin{definicja}[Grupy homologii Khovanova]
+\label{def:gw-kh-groups}
+Dla $i,j\in\mathbb Z$ definiujemy
+\[
+ \operatorname{Kh}^{i,j}(D;\mathbb Z)=
+ \frac{\ker(d:C^{i,j}\to C^{i+1,j})}
+ {\operatorname{im}(d:C^{i-1,j}\to C^{i,j})}.
+\]
+Mimo tradycyjnej nazwy „homologia Khovanova”
+przy naszej konwencji rosnącego stopnia $i$
+są to algebraicznie grupy kohomologii.
+Dla pierścienia współczynników $R$ z jedynką
+można analogicznie wziąć kohomologię kompleksu
+$C(D)\otimes_{\mathbb Z}R$.
+\end{definicja}
+
+\section{Charakterystyka Eulera i niezmienniczość}
+\label{sec:gw-kh-euler}
+
+\begin{twierdzenie}[Kategoryfikacja wielomianu Jonesa]
+\label{thm:gw-kh-euler}
+Niech $q$ będzie formalną zmienną.
+Zachodzi identyczność wielomianów Laurenta
+\[
+ \sum_{i,j\in\mathbb Z}(-1)^i q^j
+ \operatorname{rank}_{\mathbb Z}
+    \operatorname{Kh}^{i,j}(D;\mathbb Z)
+ =(q+q^{-1})V_L(t)\big|_{t^{1/2}=-q}.
+\]
+W szczególności po prawej stronie $t=q^2$.
+Dla węzłów $V_L\in\mathbb Z[t,t^{-1}]$, więc znak
+wybranego pierwiastka nie ma znaczenia.
+\end{twierdzenie}
+\begin{proof}
+Dla każdego stopnia wewnętrznego $j$ kompleks
+jest skończonym kompleksem wolnych $\mathbb Z$-modułów.
+Addytywność rzędu w krótkich ciągach dokładnych
+(na przykład po zastosowaniu iloczynu tensorowego
+z $\mathbb Q$) daje
+równość naprzemiennych sum rzędów kohomologii
+i modułów kompleksu. Sumując względem $j$ i stosując
+$\operatorname{qdim}V=q+q^{-1}$, otrzymujemy
+\[
+ \chi_q(C(D))=(-1)^{n_-}q^{n_+-2n_-}
+ \sum_{\varepsilon\in\{0,1\}^n}
+ (-q)^{r(\varepsilon)}(q+q^{-1})^{k(\varepsilon)}.
+\]
+Z drugiej strony z formuły stanów nawiasu
+Kauffmana wynika
+\[
+ \langle D\rangle=
+ \sum_{\varepsilon\in\{0,1\}^n}
+ A^{n-2r(\varepsilon)}
+ (-A^2-A^{-2})^{k(\varepsilon)-1}.
+\]
+Kładziemy $q=-A^{-2}$, a więc
+$-A^2-A^{-2}=q+q^{-1}$ oraz $A^{-2r}=(-q)^r$.
+Po normalizacji $(-A^3)^{-w(D)}$ i pomnożeniu
+przez $q+q^{-1}$ wspólny czynnik przy sumie
+stanów jest równy
+\[
+ (-1)^{w(D)}A^{n-3w(D)}
+ =(-1)^{n_-}q^{n_+-2n_-},
+\]
+ponieważ $n-3w(D)=-2n_++4n_-$.
+Pozostałe czynniki w obu sumach są identyczne.
+Z definicji wielomianu Jonesa $t=A^{-4}$,
+$t^{1/2}=A^{-2}=-q$. Podstawienie
+$q\mapsto -A^{-2}$ jest iniektywne na pierścieniu
+$\mathbb Z[q,q^{-1}]$, bo różne potęgi $q$ przechodzą
+w różne potęgi $A$. Dostajemy żądaną identyczność.
+\end{proof}
+
+\begin{twierdzenie}[Niezmienniczość homologii Khovanova]
+\label{thm:gw-kh-invariance}
+Jeżeli $D,D'$ są diagramami tego samego
+zorientowanego splotu, kompleksy $C(D),C(D')$
+są równoważne homotopijnie jako kompleksy z gradacją
+wewnętrzną. W szczególności ich grupy
+$\operatorname{Kh}^{i,j}$ są izomorficzne
+dla wszystkich $i,j$.
+\end{twierdzenie}
+Twierdzenie o niezmienniczości przy ruchach
+Reidemeistera jest klasycznym wynikiem z pracy
+M. Khovanova, \emph{A categorification of the Jones
+polynomial}, Duke Mathematical Journal 101 (2000),
+359--426 (arXiv:math/9908171), oraz jego
+konstruktywnego wykładu D. Bar-Natana, Algebraic
+\& Geometric Topology 2 (2002), 337--370
+(DOI: 10.2140/agt.2002.2.337).
+Przyjmujemy pełne twierdzenie o równoważnościach
+homotopijnych, w szczególności dla ruchów drugiego
+i trzeciego typu, jako wynik zewnętrzny. W następnej
+sekcji sprawdzimy jawnie lokalny model pierwszego
+typu na okręgu. Sama równość charakterystyki
+Eulera nie dowodzi twierdzenia o niezmienniczości
+kompleksu.
+
+\section{Przykłady obliczeń kompleksu}
+\label{sec:gw-kh-examples}
+
+\begin{przyklad}[Okrąg i sploty trywialne]
+\label{ex:gw-kh-unlink}
+Dla pojedynczego okręgu diagram nie ma skrzyżowań.
+Sześcian rozwiązań jest pojedynczym wierzchołkiem,
+a kompleks jest skupiony w stopniu $i=0$ i ma
+moduł $V$. Zatem
+\[
+ \operatorname{Kh}^{0,1}(U;\mathbb Z)
+ \cong\operatorname{Kh}^{0,-1}(U;\mathbb Z)
+ \cong\mathbb Z
+\]
+i pozostałe grupy znikają. Charakterystyka Eulera
+wynosi $q+q^{-1}$, nie jeden. Dla $m$ okręgów
+bez skrzyżowań kompleks to $V^{\otimes m}$ w
+stopniu $i=0$. Stąd
+\[
+ \operatorname{Kh}^{0,j}(U_m;\mathbb Z)\cong
+ \begin{cases}
+ \mathbb Z^{\binom{m}{s}}, & j=m-2s,\ 0\leq s\leq m,\\
+ 0,& \text{w przeciwnym przypadku}.
+ \end{cases}
+\]
+Pozostałe stopnie kohomologiczne znikają.
+W szczególności $\chi_q=(q+q^{-1})^m$.
+\end{przyklad}
+
+\begin{przyklad}[Dwa skręty pierwszego typu na okręgu]
+\label{ex:gw-kh-ri}
+Dla dodatniego skrętu wygładzenie A daje dwa
+okręgi, a wygładzenie B jeden. Mamy
+$n_+=1,n_-=0$, zatem kompleks to
+\[
+ 0\longrightarrow (V\otimes V)\{1\}
+ \xrightarrow{m} V\{2\}\longrightarrow0
+\]
+w stopniach $i=0,1$. Homomorfizm $m$ jest surjektywny,
+a jego jądro jest wolne z bazą
+$1\otimes X-X\otimes1$, $X\otimes X$.
+W nieprzesuniętej gradacji stopnie tych wektorów
+to $0,-2$, a po przesunięciu $1,-1$. Kohomologia
+jest zatem taka jak dla okręgu bez skrzyżowań.
+Dokładniej, sekcja
+$s:V\to V\otimes V$, $s(v)=v\otimes1$,
+ma stopień $1$, więc po wskazanych przesunięciach
+zachowuje stopień wewnętrzny i spełnia $ms=\mathrm{id}$.
+Kompleks rozszczepia się na część o zerowej
+różniczce, równą jądru w stopniu zero, i kompleks
+ściągalny z różniczką izomorficzną.
+
+Dla skrętu ujemnego wygładzenie A daje jeden
+okrąg, a B dwa. Teraz $n_+=0,n_-=1$, a kompleks
+to
+\[
+ 0\longrightarrow V\{-2\}
+ \xrightarrow{\Delta}(V\otimes V)\{-1\}
+ \longrightarrow0
+\]
+w stopniach $i=-1,0$. Homomorfizm $\Delta$ jest
+iniektywny, ponieważ
+$(\mathrm{id}\otimes\epsilon)\Delta=\mathrm{id}_V$.
+W ilorazie przez jego obraz obowiązują relacje
+$X\otimes X=0$ i $1\otimes X=-X\otimes1$.
+Klasy $1\otimes1$, $X\otimes1$ tworzą wolną bazę:
+obrazy $\Delta(1),\Delta(X)$ wraz z tymi dwoma
+wektorami stanowią bazę całego modułu.
+Ich stopnie po przesunięciu wynoszą $1,-1$.
+Retrakcja $(\mathrm{id}\otimes\epsilon)$ jest
+stopnia $1$, więc po przesunięciach zachowuje
+stopień wewnętrzny. Także tu kompleks jest
+sumą części z zerową różniczką, identyfikowaną
+z ilorazem, i części ściągalnej. Oba obliczenia
+ilustrują rolę dwóch przesunięć normalizujących.
+\end{przyklad}
+
+\begin{przyklad}[Dodatni splot Hopfa]
+\label{ex:gw-kh-hopf}
+Weźmy domknięcie $\sigma_1^2$ z rozdziału
+\ref{ch:gw-homfly-kauffman}. Oba skrzyżowania
+są dodatnie. W stanie $00$ mamy dwa okręgi,
+w stanach $10,01$ jeden, a w stanie $11$ dwa.
+Ze znakiem krawędzi z definicji
+\ref{def:gw-kh-complex} otrzymujemy kompleks
+\[
+ 0\to (V\otimes V)\{2\}
+ \xrightarrow{d^0} V\{3\}\oplus V\{3\}
+ \xrightarrow{d^1}(V\otimes V)\{4\}\to0,
+\]
+gdzie porządek w środkowej sumie to $10,01$,
+$d^0(u)=(m(u),m(u))$, a
+$d^1(v,w)=-\Delta(v)+\Delta(w)$. Ustalamy zgodnie
+kolejność dwóch okręgów w stanach skrajnych;
+przemienność $m$ i symetria $\Delta$ usuwają
+zależność wzorów od tej kolejności.
+Mamy $\ker d^0=\ker m$. Ponieważ $m$ jest
+surjektywny i $\Delta$ iniektywny, $\ker d^1$ jest
+dokładnie przekątną $\{(v,v):v\in V\}$, czyli
+obrazem $d^0$. Wreszcie $\operatorname{im}d^1$
+to obraz $\Delta$. Zatem
+\[
+ \operatorname{Kh}^{0,0}\cong \operatorname{Kh}^{0,2}
+ \cong\operatorname{Kh}^{2,4}\cong\operatorname{Kh}^{2,6}
+ \cong\mathbb Z,
+\]
+a pozostałe grupy są zerowe. Dwie pierwsze
+grupy odpowiadają bazie $\ker m$ z poprzedniego
+przykładu, dwie ostatnie bazie ilorazu przez
+obraz $\Delta$. Charakterystyka Eulera wynosi
+$1+q^2+q^4+q^6$.
+Dla porównania, z nawiasu Kauffmana domknięcia
+dwóch dodatnich generatorów otrzymujemy
+$\langle D\rangle=-A^4-A^{-4}$, a po normalizacji
+$V_L=-A^{-2}-A^{-10}$. Po podstawieniu
+$A^{-2}=-q$ daje to $q+q^5$. Pomnożenie przez
+$q+q^{-1}$ daje tę samą charakterystykę.
+\end{przyklad}
+
+\begin{przyklad}[Trójlistnik i element torsyjny]
+\label{ex:gw-kh-trefoil}
+Dla dodatniego domknięcia $\sigma_1^3$ mamy
+$n_+=3,n_-=0$. Stan bez wygładzeń B ma dwa
+okręgi, a stan z $r\geq1$ wygładzeniami B
+ma $r$ okręgów (pierwsze poziome wygładzenie
+łączy pasma, każde kolejne wydziela dodatkowy
+okrąg). Liczności baz w stopniach przedstawia tabela.
+\[
+\begin{array}{c|rrrr}
+ j\backslash i&0&1&2&3\\ \hline
+ 1&1&0&0&0\\
+ 3&2&3&3&1\\
+ 5&1&3&6&3\\
+ 7&0&0&3&3\\
+ 9&0&0&0&1
+\end{array}
+\]
+Bazę wybieramy, porządkując stany leksykograficznie,
+a okręgi każdego stanu według najmniejszego numeru
+wierzchołka na ich obwodzie. Numerujemy wierzchołki
+warkocza w kolejnych poziomach od góry, od lewego
+do prawego na każdym poziomie (po dwa wierzchołki).
+W tensorach w każdym stanie $1$ poprzedza $X$.
+Stosujemy tabelę $m,\Delta$ i znaki krawędzi
+z definicji~\ref{def:gw-kh-complex}.
+
+Dla $j=3$ macierze kolejnych różniczek wynoszą
+\[
+ \begin{pmatrix}1&1\\1&1\\1&1\end{pmatrix},\qquad
+ \begin{pmatrix}1&-1&0\\1&0&-1\\0&1&-1\end{pmatrix},
+ \qquad \begin{pmatrix}1&-1&1\end{pmatrix}.
+\]
+Jądro pierwszej ma rząd jeden, obraz pierwszej
+jest przekątną, czyli jądrem drugiej.
+Obraz drugiej jest jądrem trzeciej: wektory
+$(1,1,0)$ i $(0,1,1)$ generują całkowite rozwiązania
+równania $x-y+z=0$. Trzecia macierz jest
+surjektywna. Pozostaje grupa $\mathbb Z$
+w stopniu $(0,3)$.
+
+Dla $j=5$ kolejne macierze to
+\[
+ \begin{pmatrix}1\\1\\1\end{pmatrix},
+ \quad
+ \begin{pmatrix}
+ 1&-1&0\\1&-1&0\\1&0&-1\\1&0&-1\\
+ 0&1&-1\\0&1&-1
+ \end{pmatrix},
+ \quad
+ \begin{pmatrix}
+ 1&0&-1&0&1&0\\
+ 1&0&0&-1&0&1\\
+ 0&1&0&-1&1&0
+ \end{pmatrix}.
+\]
+Pierwsza macierz jest iniektywna, a jej obraz
+jest jądrem drugiej. Druga ma rząd dwa i minor
+rzędu dwa o wyznaczniku $1$ (wiersze 1 i 3,
+kolumny 2 i 3). Jej obraz jest więc składnikiem sumy prostej
+modułu $\mathbb Z^6$, na mocy postaci normalnej
+Smitha. Trzecia jest surjektywna: kolumny 2,3,6
+tworzą macierz o wyznaczniku jednostkowym.
+Jej jądro ma rząd trzy. Iloraz tego jądra przez
+obraz drugiej jest wolny rzędu jeden, bo zanurza
+się w wolnym ilorazie $\mathbb Z^6$ przez obraz
+drugiej. Zatem dostajemy $\mathbb Z$ w stopniu
+$(2,5)$ i zero w pozostałych stopniach dla $j=5$.
+
+Dla $j=7$ jedyna różniczka jest macierzą
+\[
+ d^2=
+ \begin{pmatrix}
+ 0&-1&1\\
+ 1&-1&0\\
+ 1&0&1
+ \end{pmatrix}.
+\]
+Jej wyznacznik ma wartość $2$, ma ona element
+jednostkowy i minor rzędu dwa o wyznaczniku $1$.
+Jej postać normalna Smitha ma więc niezmienniki
+$1,1,2$. Jądro jest zerowe, natomiast iloraz
+$\mathbb Z^3/\operatorname{im}d^2$ jest izomorficzny
+z $\mathbb Z/2\mathbb Z$. Z tabeli dla $j=1,9$
+odczytujemy bezpośrednio pozostałe wolne grupy.
+Ostatecznie dla dodatniego trójlistnika
+\[
+ \operatorname{Kh}^{0,1}=\operatorname{Kh}^{0,3}
+ =\operatorname{Kh}^{2,5}=\operatorname{Kh}^{3,9}
+ \cong\mathbb Z,\qquad
+ \operatorname{Kh}^{3,7}\cong\mathbb Z/2\mathbb Z
+\]
+i pozostałe grupy znikają. Charakterystyka Eulera
+wynosi $q+q^3+q^5-q^9$ i nie rejestruje grupy
+torsyjnej. Jest to iloczyn $q+q^{-1}$ przez
+$q^2+q^6-q^8$, zgodny z wielomianem Jonesa
+z przykładu~\ref{ex:gw-jones-trefoil}.
+\end{przyklad}
+
+\section{Współczynniki, wersja zredukowana i deformacja Lee}
+\label{sec:gw-kh-extensions}
+
+\begin{stwierdzenie}[Zmiana współczynników na ciało pierwsze]
+\label{prop:gw-kh-coefficients}
+Dla liczby pierwszej $p$ istnieje krótki ciąg dokładny
+\[
+ 0\longrightarrow \operatorname{Kh}^{i,j}(D;\mathbb Z)/p\operatorname{Kh}^{i,j}(D;\mathbb Z)
+ \longrightarrow \operatorname{Kh}^{i,j}(D;\mathbb F_p)
+ \longrightarrow \operatorname{Kh}^{i+1,j}(D;\mathbb Z)[p]
+ \longrightarrow 0,
+\]
+gdzie $G[p]=\{x\in G:px=0\}$.
+\end{stwierdzenie}
+\begin{proof}
+Dla ustalonego $j$ oznaczamy kompleks $C^{*,j}(D)$
+przez $C$. Każdy jego moduł jest wolny nad $\mathbb Z$,
+więc ciąg kompleksów
+$0\to C\xrightarrow{p} C\to C/pC\to0$
+jest dokładny. Ponieważ $C/pC=C\otimes_{\mathbb Z}\mathbb F_p$,
+odpowiedni fragment długiego ciągu dokładnego w
+kohomologii ma postać
+\[
+ H^i(C)\xrightarrow{p}H^i(C)\to H^i(C/pC)
+ \to H^{i+1}(C)\xrightarrow{p}H^{i+1}(C).
+\]
+Jądro ostatniego homomorfizmu to $H^{i+1}(C)[p]$,
+a iloraz względem obrazu pierwszego to $H^i(C)/pH^i(C)$.
+Dokładność daje tezę.
+\end{proof}
+\begin{przyklad}[Trójlistnik nad ciałem $\mathbb F_2$]
+W przykładzie~\ref{ex:gw-kh-trefoil} element torsyjny
+w stopniu $(3,7)$ daje dwa dodatkowe jednowymiarowe
+składniki nad $\mathbb F_2$: w $(3,7)$ oraz $(2,7)$.
+Pozostałe cztery jednowymiarowe składniki to obrazy
+wolnych grup całkowitych. W charakterystyce Eulera
+dwa dodatkowe składniki znoszą się, ponieważ ich
+pierwsze stopnie różnią się o jeden.
+\end{przyklad}
+
+\begin{definicja}[Zredukowany kompleks Khovanova]
+\label{def:gw-kh-reduced}
+Wybieramy punkt bazowy $b$ na łuku diagramu $D$
+poza skrzyżowaniami. W każdym rozwiązaniu istnieje
+dokładnie jeden okrąg zawierający $b$.
+W module stanu zastępujemy czynnik $V$ odpowiadający
+temu okręgowi przez jego podmoduł $\mathbb Z X$,
+a całość przesuwamy dodatkowo o $1$ w stopniu
+wewnętrznym. Tak uzyskane moduły z różniczkami
+ograniczonymi z $C(D)\{1\}$ tworzą kompleks
+$\widetilde C(D,b)$.
+\end{definicja}
+\begin{stwierdzenie}[Zredukowana charakterystyka Eulera]
+\label{prop:gw-kh-reduced}
+W konstrukcji z definicji~\ref{def:gw-kh-reduced}
+różniczka zachowuje podmoduły z wyróżnionym czynnikiem
+$\mathbb Z X$. Ponadto
+\[
+ \chi_q(\widetilde C(D,b))=V_L(t)\big|_{t^{1/2}=-q}.
+\]
+\end{stwierdzenie}
+\begin{proof}
+Przy połączeniu okręgu zaznaczonego punktem $b$
+z innym okręgiem mamy $m(X\otimes1)=X$ i
+$m(X\otimes X)=0$; dla odwrotnej kolejności czynników
+wynik jest taki sam. Przy podziale wyróżnionego
+okręgu $\Delta(X)=X\otimes X$, a więc niezależnie
+od tego, który okrąg po podziale zawiera punkt bazowy,
+czynnik tego okręgu należy do $\mathbb Z X$.
+Jeżeli operacja nie dotyczy wyróżnionego okręgu,
+jego czynnik pozostaje niezmieniony. Stąd podmoduły
+tworzą podkompleks przed przesunięciem oraz po nim.
+Każdy zredukowany moduł stanu ma po dodatkowym
+przesunięciu wymiar z gradacją $(q+q^{-1})^{k(\varepsilon)-1}$,
+gdyż $\mathbb Z X\{1\}$ ma wymiar z gradacją jeden.
+Powtarzając obliczenie z twierdzenia~\ref{thm:gw-kh-euler}
+z tym wykładnikiem, otrzymujemy dokładnie
+znormalizowany wielomian Jonesa.
+\end{proof}
+
+Kohomologia tego kompleksu jest zredukowaną homologią
+Khovanova. Jej niezmienniczość dla węzła z punktem
+bazowym, a także niezależność od położenia tego punktu
+na danej składowej, jest częścią klasycznej teorii
+zredukowanej (M. Khovanov, \emph{Patterns in knot
+cohomology, I}, Experimental Mathematics 12 (2003),
+365--374). Przyjmujemy ją jako wynik zewnętrzny.
+Dla splotu należy uwzględnić wybór składowej;
+nie wyciągamy z tego twierdzenia niezależności
+od wyboru dowolnej składowej.
+
+
+\begin{stwierdzenie}[Ciąg dokładny dla kompleksu zredukowanego]
+\label{prop:twz-kh-reduced-exact}
+Dla ustalonego punktu bazowego $b$ istnieje krótki
+ciąg dokładny kompleksów z gradacją wewnętrzną
+\[
+ 0\longrightarrow\widetilde C(D,b)\{-1\}
+ \longrightarrow C(D)
+ \longrightarrow\widetilde C(D,b)\{1\}
+ \longrightarrow0.
+\]
+\end{stwierdzenie}
+\begin{proof}
+Niech $I\subset C(D)$ będzie podkompleksem, w którym
+czynnik oznaczonego okręgu należy do $\mathbb Z X$.
+Z definicji $\widetilde C(D,b)=I\{1\}$. W ilorazie
+$C(D)/I$ oznaczony czynnik jest reprezentowany przez
+klasę $1$ i można ją zastąpić przez $X$ w $I$.
+To daje izomorfizm modułów stopnia $-2$.
+Sprawdzimy zgodność z różniczkami. Jeżeli oznaczony
+okrąg łączy się z innym, to w ilorazie mnożenie
+przez $1$ pozostawia klasę $1$, a mnożenie przez $X$
+daje zero. W podkompleksie odpowiednio mamy
+$X\cdot1=X$, $X\cdot X=0$.
+Gdy oznaczony okrąg dzieli się, w ilorazie przeżywa
+wyłącznie składnik $\Delta(1)$ z klasą $1$ na
+oznaczonym okręgu i $X$ na drugim. Po wskazanej
+zamianie dostajemy $X\otimes X=\Delta(X)$.
+Pozostałe krawędzie działają identycznie na
+oznaczonym czynniku. Znaki krawędzi są wspólne.
+Zatem $C(D)/I\cong I\{2\}=\widetilde C(D,b)\{1\}$
+jako kompleksy z gradacją. Wstawiamy ten izomorfizm
+do krótkiego ciągu z podkompleksem $I$.
+\end{proof}
+Ciąg ten daje długi ciąg dokładny kohomologii
+w każdym stopniu wewnętrznym, lecz sam w sobie
+nie dowodzi rozszczepienia kompleksu ani jego
+kohomologii nad $\mathbb Z$.
+
+\begin{definicja}[Deformacja Lee]
+\label{def:gw-lee-deformation}
+Pracujemy teraz nad $\mathbb Q$. Zamiast algebry
+$\mathbb Q[X]/(X^2)$ bierzemy
+$V_{\mathrm L}=\mathbb Q[X]/(X^2-1)$ z tą samą
+bazą i formalnymi stopniami $1,X$.
+Mnożenie $m_{\mathrm L}$ różni się od $m$ jedynie
+wartością $m_{\mathrm L}(X\otimes X)=1$, a
+komultiplikację określamy przez
+\[
+ \Delta_{\mathrm L}(1)=1\otimes X+X\otimes1,qquad
+ \Delta_{\mathrm L}(X)=X\otimes X+1\otimes1.
+\]
+Stosujemy te operacje w sześcianie rozwiązań,
+z zachowaniem tych samych znaków krawędzi i
+przesunięć co poprzednio. Na otrzymanym kompleksie
+kładziemy filtrację malejącą
+\[
+ \mathcal F^p C^i=\bigoplus_{j\geq p} C^{i,j}(D;\mathbb Q),
+ \qquad p\in\mathbb Z.
+\]
+Tu $C^{i,j}$ oznacza części modułu według
+pierwotnych stopni wewnętrznych, nie części nowej
+gradacji kompleksu.
+\end{definicja}
+
+\begin{stwierdzenie}[Różniczka i filtracja deformowanego kompleksu]
+\label{prop:gw-lee-filtration}
+Różniczka $d_{\mathrm L}$ deformowanego kompleksu
+spełnia $d_{\mathrm L}^2=0$. Ma postać
+$d_{\mathrm L}=d+\Phi$, gdzie $d$ zachowuje
+stopień wewnętrzny, a $\Phi$ zwiększa go o cztery.
+W szczególności $d_{\mathrm L}$ zachowuje filtrację
+$\mathcal F^p$ i kompleks stowarzyszony z gradacją
+tej filtracji jest kompleksem Khovanova nad
+$\mathbb Q$.
+\end{stwierdzenie}
+\begin{proof}
+Mnożenie $m_{\mathrm L}$ jest łączne i przemienne.
+Komultiplikacja jest symetryczna i spełnia
+\[
+ \Delta_{\mathrm L}(uv)=(u\otimes1)\Delta_{\mathrm L}(v)
+  =(1\otimes v)\Delta_{\mathrm L}(u).
+\]
+Sprawdzamy to dla mnożenia przez $X$ na $1,X$:
+$X\Delta_{\mathrm L}(1)$ w pierwszym czynniku
+daje $X\otimes X+1\otimes1$, a $X\Delta_{\mathrm L}(X)$
+daje $1\otimes X+X\otimes1$; symetria daje
+odpowiednie obliczenie w drugim czynniku.
+Kołączność sprawdzamy na bazie: oba złożenia
+na $1$ dają trzy tensory z dwoma czynnikami $X$
+i dodatkowy tensor $1\otimes1\otimes1$; na $X$
+dają tensor $X\otimes X\otimes X$ oraz trzy
+tensory z dokładnie jednym czynnikiem $X$.
+Stąd obowiązuje lemat o komutowaniu ścian,
+a znaki krawędzi dają $d_{\mathrm L}^2=0$.
+
+Nowe składniki $m_{\mathrm L}(X\otimes X)=1$ i
+$1\otimes1$ w $\Delta_{\mathrm L}(X)$ zwiększają
+nieprzesunięty stopień odpowiednio z $-2$ do $1$
+oraz z $-1$ do $2$, czyli o trzy. Przesunięcie
+wzdłuż krawędzi zwiększa stopień o kolejny jeden.
+Stąd $\Phi$ ma stopień wewnętrzny $4$, a $d$
+stopień zero. Zatem oba homomorfizmy zachowują
+filtrację malejącą. W ilorazie
+$\mathcal F^p C^i/\mathcal F^{p+1} C^i$ składnik
+$\Phi$ znika, a różniczkę indukuje $d$. To jest
+dokładnie część stopnia $j=p$ kompleksu Khovanova.
+\end{proof}
+
+\begin{twierdzenie}[Własności deformacji Lee i niezmiennik Rasmussena]
+\label{thm:gw-rasmussen}
+Dla węzła $K$ nad $\mathbb Q$ homologia Lee jest
+dwuwymiarowa, skupiona w stopniu kohomologicznym
+zero, a jej filtracja jest niezależna od diagramu.
+Niech $s_{\min}$ i $s_{\max}$ oznaczają najmniejszy
+i największy indeks $p$, dla których
+$\mathcal F^p H^0_{\mathrm L}/\mathcal F^{p+1}H^0_{\mathrm L}$
+jest niezerowy. Wtedy
+$s_{\max}-s_{\min}=2$ oraz
+\[
+ s(K)=\tfrac12(s_{\min}+s_{\max})\in2\mathbb Z.
+\]
+Jest to niezmiennik konkordancji gładkiej,
+czyli istnienia gładko, właściwie zanurzonego
+pierścienia $S^1\times[0,1]$ w $S^3\times[0,1]$ pomiędzy dwoma
+węzłami (zanurzenie jest tutaj homeomorfizmem na obraz),
+z brzegiem zgodnym z ich orientacjami
+(po odwróceniu orientacji brzegu na jednym końcu).
+Niezmiennik jest addytywny względem sumy spójnej
+i spełnia
+\[
+ |s(K)|\leq 2g_4(K),
+\]
+gdzie $g_4(K)=g_4^{\mathrm{sm}}(K)$ oznacza najmniejszy rodzaj
+zwartej, spójnej, zorientowanej, gładko i właściwie
+zanurzonej powierzchni w $B^4$ o brzegu $K$
+(zgodnie z definicją~\ref{def:kt-four-ball-genus}).
+\end{twierdzenie}
+
+W twierdzeniu filtracja homologii jest obrazem
+kohomologii podkompleksów $\mathcal F^p C$ w
+kohomologii całego kompleksu. Wynik o wymiarze
+i niezmienniczości przyjmujemy z pracy E. S. Lee,
+Advances in Mathematics 197 (2005), 554--586
+(DOI: 10.1016/j.aim.2004.10.015); konstrukcję
+$s$ oraz jego własności konkordancyjne przyjmujemy
+z pracy J. Rasmussena, Inventiones Mathematicae
+182 (2010), 419--447
+(DOI: 10.1007/s00222-010-0275-6).
+Nie wyprowadzamy nierówności dla rodzaju czterowymiarowego
+z samego obliczenia $d_{\mathrm L}^2=0$.
+Twierdzenie łączy niniejszą konstrukcję z badaniem
+węzłów i rozmaitości czterowymiarowych w dalszej
+części skryptu.
+\begin{przyklad}[Wartość niezmiennika dla węzła trywialnego]
+Dla okręgu bez skrzyżowań kompleks Lee ma jeden
+moduł $V_{\mathrm L}$ w stopniu kohomologicznym
+zero i zerową różniczkę. Jego filtracja ma dwa
+niezerowe ilorazy stowarzyszone, w stopniach $-1,1$.
+Zatem $s(U)=0$, w zgodzie z dyskiem rozpiętym na $U$.
+\end{przyklad}
+
+\begin{przyklad}[Deformacja Lee dla dodatniego trójlistnika]
+\label{ex:gw-lee-trefoil}
+W stopniu kohomologicznym zero kompleks
+dodatniego trójlistnika z przykładu
+\ref{ex:gw-kh-trefoil} to $(V_{\mathrm L}\otimes V_{\mathrm L})\{3\}$.
+Pierwsza różniczka ma trzy składniki równe
+$m_{\mathrm L}$, zatem jej jądro jest rozpięte
+przez
+\[
+ 1\otimes X-X\otimes1,\qquad
+ X\otimes X-1\otimes1.
+\]
+Nie ma stopnia $i=-1$, więc nie ma też granic
+w stopniu zero. Pierwszy wektor jest jednorodny
+o stopniu $3$, a drugi jest sumą składników
+o stopniach $1$ i $5$. Żadna kombinacja liniowa
+z niezerowym współczynnikiem przy drugim
+wektorze nie może usunąć jego składnika o
+stopniu $1$, bo pierwszy wektor ma stopień $3$.
+Filtracja homologii ma zatem niezerowe ilorazy
+stowarzyszone dokładnie dla $p=1,3$.
+Stąd $s(K)=2$. Nierówność
+z twierdzenia~\ref{thm:gw-rasmussen} daje
+$g_4(K)\geq1$; powierzchnia Seiferta z diagramu
+trójlistnika ma rodzaj $1$ i można ją wepchnąć
+w głąb $B^4$ z zachowaniem brzegu. Zatem
+$g_4(K)=1$.
+\end{przyklad}
+
+
+\section{Odbicie zwierciadlane i kompleks sprzężony}
+\label{sec:twz-kh-mirror}
+
+\begin{twierdzenie}[Dualność kompleksów dla odbicia]
+\label{thm:twz-kh-mirror}
+Niech $\overline D$ będzie diagramem otrzymanym
+z $D$ przez zamianę skrzyżowań nad i pod,
+z zachowaniem orientacji łuków. Istnieje
+izomorfizm kompleksów z dwiema gradacjami
+\[
+ C^{i,j}(\overline D)\cong
+ \operatorname{Hom}_{\mathbb Z}(C^{-i,-j}(D),\mathbb Z),
+\]
+gdzie różniczką prawej strony jest odwzorowanie
+sprzężone do różniczki $d:C^{-i-1,-j}(D)
+\to C^{-i,-j}(D)$.
+\end{twierdzenie}
+\begin{proof}
+Wygładzenia A i B zamieniają się przy odbiciu.
+Stan $\varepsilon$ w $D$ odpowiada więc stanowi
+$\bar\varepsilon=(1-\varepsilon_1,\ldots,
+1-\varepsilon_n)$ w $\overline D$; rozwiązuje
+diagram do tej samej rodziny okręgów.
+Liczby $n_+,n_-$ zamieniają się, a
+$r(\bar\varepsilon)=n-r(\varepsilon)$.
+Stopnie kohomologiczne są przeciwne, gdyż
+$n-r-n_+=n_--r$. Przesunięcie wewnętrzne
+po zamianie wynosi
+\[
+ (n-r)+n_--2n_+=-(r+n_+-2n_-).
+\]
+Forma $B$ z lematu~\ref{lem:gw-kh-frobenius}
+jest unimodularna i paruje wyłącznie elementy
+przeciwnych stopni. Jej iloczyn na wszystkich
+okręgach daje więc doskonałe parowanie odpowiednich
+modułów stanów po uwzględnieniu przeciwnych
+przesunięć. Dla $a,b,c\in V$ mamy
+\[
+ B(m(a\otimes b),c)=(B\otimes B)(a\otimes b,\Delta c).
+\]
+Weryfikacja na bazie jest następująca: dla $c=1$
+obie strony przyjmują wartość $1$ na
+$(a,b)=(1,X),(X,1)$, a w pozostałych przypadkach
+zero; dla $c=X$ wartość $1$ występuje tylko
+dla $(a,b)=(1,1)$. Stąd operacje połączenia i
+podziału okręgów są względem wybranych form
+wzajemnie sprzężone. Ponieważ odbicie odwraca
+kierunek krawędzi sześcianu, odpowiadają sobie
+homomorfizmy sprzężone bez znaków.
+
+Dla krawędzi zmieniającej bit $h$ z zera
+na jedynkę znak w $D$ to
+$(-1)^{\sum_{a<h}\varepsilon_a}$. Znak
+odwróconej krawędzi w $\overline D$ to
+$(-1)^{\sum_{a<h}(1-\varepsilon_a)}$.
+Iloraz znaków wynosi $(-1)^{h-1}$.
+Modyfikujemy zatem identyfikację modułu
+stanu $\bar\varepsilon$ przez czynnik
+\[
+ (-1)^{\sum_{h=1}^n(h-1)\varepsilon_h}.
+\]
+Iloraz tych czynników na końcach krawędzi
+jest właśnie $(-1)^{h-1}$, czyli usuwa różnicę
+znaków. Otrzymane identyfikacje są zgodne
+z różniczkami i odwracalne.
+\end{proof}
+
+\begin{wniosek}[Odbicie nad ciałem]
+\label{cor:twz-kh-mirror-field}
+Dla dowolnego ciała $F$ zachodzi izomorfizm
+\[
+ \operatorname{Kh}^{i,j}(\overline D;F)\cong
+ \operatorname{Hom}_F(\operatorname{Kh}^{-i,-j}(D;F),F).
+\]
+\end{wniosek}
+\begin{proof}
+Moduły stanów są skończenie generowane i wolne,
+więc po zmianie współczynników na $F$ izomorfizm
+z twierdzenia pozostaje izomorfizmem kompleksów.
+Funkcjonał należy do jądra różniczki w kompleksie sprzężonym
+wtedy i tylko wtedy, gdy znika na obrazie
+poprzedniej różniczki kompleksu pierwotnego.
+Ograniczamy go do jądra następnej różniczki i
+otrzymujemy funkcjonał na kohomologii.
+Każdy taki funkcjonał przedłuża się z jądra do
+całej przestrzeni liniowej, ponieważ pracujemy
+nad ciałem. Funkcjonały, które znikają na jądrze,
+są dokładnie funkcjonałami pochodzącymi ze
+sprzężenia z następną różniczką: faktoryzują się
+przez jej obraz i można je przedłużyć dalej.
+To daje żądany izomorfizm ilorazów.
+\end{proof}
+
+\begin{wniosek}[Odbicie i torsja całkowita]
+\label{cor:twz-kh-mirror-integral}
+Oznaczmy przez $T(G)$ podgrupę elementów
+torsyjnych skończenie generowanej grupy abelowej $G$.
+Zachodzą równości rang i izomorfizmy grup
+\begin{align*}
+ \operatorname{rank}_{\mathbb Z}\operatorname{Kh}^{i,j}(\overline D;\mathbb Z)
+ &=\operatorname{rank}_{\mathbb Z}\operatorname{Kh}^{-i,-j}(D;\mathbb Z),\\
+ T(\operatorname{Kh}^{i,j}(\overline D;\mathbb Z))
+ &\cong T(\operatorname{Kh}^{1-i,-j}(D;\mathbb Z)).
+\end{align*}
+\end{wniosek}
+\begin{proof}
+Ustalamy stopień wewnętrzny $-j$ w kompleksie $D$.
+W skończonym kompleksie wolnych grup abelowych
+oznaczmy $Z^k=\ker d^k$ oraz $B^k=\operatorname{im}
+d^{k-1}$. Obie podgrupy są wolne. Ciąg
+$0\to Z^k\to C^k\to B^{k+1}\to0$
+rozszczepia się, ponieważ ostatnia grupa jest wolna.
+Wybieramy bazy $Z^k$ i $B^k$ zgodne z postacią
+normalną Smitha włożenia $B^k\hookrightarrow Z^k$.
+Jeżeli rząd $B^k$ wynosi $b_k$, wektory bazy
+$B^k$ mają w bazie $Z^k$ postać $a_\ell z_\ell$,
+$1\leq\ell\leq b_k$, z całkowitymi
+$a_\ell>0$. Do bazy $C^k$ dołączamy do bazy
+$Z^k$ przeciwobrazy wybranej bazy $B^{k+1}$
+względem $d^k$ (istnieją dzięki definicji obrazu).
+W tych bazach kompleks rozkłada się na bezpośrednią
+sumę kompleksów jednowyrazowych
+$\mathbb Z$ oraz dwuwyrazowych
+$\mathbb Z\xrightarrow{a}\mathbb Z$ z $a>0$.
+Każdy dwuwyrazowy składnik kończący się w stopniu
+$k$ wnosi grupę $\mathbb Z/a\mathbb Z$ w stopniu $k$
+(i zero w innych); dla $a=1$ jest ona zerowa.
+Po sprzężeniu kończy się on w stopniu $1-k$,
+a mnożnik $a$ pozostaje ten sam. Składnik
+jednowyrazowy w stopniu $k$ wnosi grupę wolną,
+po sprzężeniu w stopniu $-k$. Twierdzenie
+\ref{thm:twz-kh-mirror} odwraca również
+wewnętrzny stopień $-j$ na $j$, co daje tezę.
+\end{proof}
+
+\begin{przyklad}[Odbicie trójlistnika]
+Trójlistnik ujemny ma cztery wolne grupy w
+stopniach $(0,-1),(0,-3),(-2,-5),(-3,-9)$.
+Jedyna grupa torsyjna to $\mathbb Z/2\mathbb Z$
+w stopniu $(-2,-7)$, ponieważ torsja z przykładu
+\ref{ex:gw-kh-trefoil} jest w stopniu $(3,7)$.
+Odbicie nie przenosi jej do stopnia $(-3,-7)$.
+\end{przyklad}

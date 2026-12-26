@@ -1,0 +1,988 @@
+\chapter{Całki powierzchniowe pierwszego rodzaju i zastosowania}
+\label{ma2:ch:surface-integrals}
+
+W poprzednim rozdziale obliczaliśmy całki skalarne
+wzdłuż dróg i po ich obrazach, wykorzystując normę
+prędkości jako jednowymiarowy jakobian.
+Cała konstrukcja całki skalarnej i wzór na pole
+dla dodatnich wymiarów zostały podane w rozdziale
+\ref{ma2:ch:hausdorff-integration}. Tutaj specjalizujemy
+je do powierzchni i hiperpowierzchni. Czynnik długości
+zastąpimy czynnikiem pola, a następnie wykorzystamy
+ten rachunek do obliczania mas powierzchniowych,
+momentów oraz całek po zbiorach poziomicowych.
+Niech $n,k$ będą liczbami całkowitymi, $1\le k\le n$,
+$U\subseteq\R^k$ zbiorem otwartym,
+a $\sigma:U\to\R^n$ immersją klasy $C^1$, czyli
+$\operatorname{rank}D\sigma(u)=k$ dla każdego $u\in U$.
+Niech $B\subseteq U$ będzie borelowski i niech
+$\sigma|_B$ będzie różnowartościowa.
+Oznaczmy przez $\lambda_k$ miarę Lebesgue'a w $\R^k$,
+a przez $\mathcal H^k$ miarę Hausdorffa w $\R^n$
+z normalizacją z poprzedniego rozdziału.
+Jakobian Grama $J_k\sigma:U\to(0,\infty)$ określamy
+wzorem $J_k\sigma(u)=\sqrt{\det(D\sigma(u)^{\mathsf T}D\sigma(u))}$.
+Dla borelowskiej funkcji $f:\sigma(B)\to[0,\infty]$
+lub borelowskiej funkcji $f:\sigma(B)\to\R$ całkowalnej
+względem $\mathcal H^k$ mamy
+\[
+ \int_{\sigma(B)} f(x)\,\mathrm d\mathcal H^k(x)
+ =\int_B f(\sigma(u))
+ \sqrt{\det(D\sigma(u)^{\mathsf T}D\sigma(u))}
+ \,\mathrm d\lambda_k(u)
+\]
+przy założeniach twierdzenia
+\ref{ma2:thm:lebesgue-hausdorff-parametric}.
+Dla $k=2$, $n=3$ czynnik Grama przyjmuje postać
+$J_2\sigma(u)=\|\partial_1\sigma(u)\times
+\partial_2\sigma(u)\|_2$ dla $u\in U$, gdzie
+$\partial_i\sigma(u)\in\R^3$ ($i=1,2$) są kolumnami
+macierzy pochodnej, bo wyznacznik macierzy Grama dwóch wektorów jest
+kwadratem normy ich iloczynu wektorowego.
+Dla hiperpowierzchni w $\R^n$, $n\ge2$,
+bierzemy $k=n-1$. W $\R$ hiperpowierzchnia
+jest zerowymiarowa i stosujemy całkowanie
+względem miary liczącej $\mathcal H^0$
+z definicji \ref{ma2:def:surface-integral}.
+Nie potrzeba wyboru normalnej ani orientacji;
+pole otrzymujemy dla $f=1$, a masę dla nieujemnej
+gęstości $f$.
+
+\section{Intuicja: pole fragmentu a pole jego rzutu}
+
+Jakobian Grama jest czynnikiem zmiany lokalnego pola
+(\ref{ma2:lem:surface-linear-area} i
+\ref{ma2:thm:lebesgue-hausdorff-parametric}).
+Poniższy rysunek ilustruje go dla płaskiego fragmentu
+w $\R^3$, którego pole mierzymy przez $\mathcal H^2$,
+i jego rzutu ortogonalnego na płaszczyznę parametrów
+(utożsamioną z $\R^2$, z miarą $\lambda_2$).
+Dla skończonej nieujemnej borelowskiej gęstości $f$
+na borelowskim fragmencie podrozmaitości stosujemy ponadto
+interpretację objętości w dodatkowym wymiarze
+z \ref{ma2:prop:surface-subgraph-volume}.
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[x={(1.1cm,-.35cm)},y={(-.7cm,-.4cm)},z={(0cm,1.05cm)}]
+\fill[blue!15] (0,0,0)--(2,0,0)--(2,2,0)--(0,2,0)--cycle;
+\draw[blue!65!black] (0,0,0)--(2,0,0)--(2,2,0)--(0,2,0)--cycle;
+\fill[orange!45] (0,0,1.5)--(2,0,2.3)--(2,2,1.4)--(0,2,.6)--cycle;
+\draw[orange!80!black,thick] (0,0,1.5)--(2,0,2.3)--(2,2,1.4)--(0,2,.6)--cycle;
+\foreach \x/\y/\z in {0/0/1.5,2/0/2.3,2/2/1.4,0/2/.6}
+ \draw[gray,dashed] (\x,\y,0)--(\x,\y,\z);
+\node[blue!70!black,below] at (1,1,0) {dziedzina};
+\node[orange!75!black,above] at (1,0,1.9) {fragment styczny};
+\end{tikzpicture}
+\caption{Pole fragmentu stycznego może być większe
+od pola rzutu na płaszczyznę parametrów.}
+\label{ma2:fig:surface-projection}
+\end{figure}
+
+\paragraph{Wizualizacja interaktywna.}
+Na kwadracie $Q=[0,1]^2\subseteq\R^2$ rozważmy wykres
+odwzorowania $\sigma_a:\R^2\to\R^3$,
+$\sigma_a(x,y)=(x,y,a(x^2+y^2))$, gdzie $a=1$.
+Dla całkowitego $m\ge1$ dzielimy $Q$ na $m^2$
+kwadratów o boku $1/m$ i nad każdym rysujemy fragment
+płaszczyzny stycznej w środku $(u_i,v_j)$ komórki,
+gdzie $u_i=(i-\tfrac12)/m$, $v_j=(j-\tfrac12)/m$,
+$i,j=1,\ldots,m$. Suma ich pól wynosi
+\[
+ S_m=\frac1{m^2}\sum_{i,j=1}^m
+ \sqrt{1+4a^2(u_i^2+v_j^2)}
+ \longrightarrow
+ \int_Q\sqrt{1+4a^2(x^2+y^2)}\,\mathrm d\lambda_2(x,y).
+\]
+Granica zachodzi przy $m\to\infty$ z twierdzenia
+o sumach Riemanna dla ciągłej funkcji na $Q$.
+Suwak zmienia $m$ od $2$ do $20$ (w kodzie \texttt{n}).
+Pole odniesienia jest obliczane numerycznie na gęstej siatce.
+\begin{lstlisting}[language=Python]
+import numpy as np
+import plotly.graph_objects as go
+
+t = np.linspace(0, 1, 41)
+X, Y = np.meshgrid(t, t)
+N = 256
+w = (np.arange(N)+.5)/N
+U, V = np.meshgrid(w, w)
+
+def traces(a, n):
+    x, y, z, I, J, K, colors = ([] for _ in range(7))
+    gx, gy, gz = [], [], []
+    total = 0.
+    for i in range(n):
+        for j in range(n):
+            u, v = (i+.5)/n, (j+.5)/n
+            total += np.hypot(1, 2*a*np.hypot(u,v))/n**2
+            k = len(x)
+            for p,q in [(i/n,j/n),((i+1)/n,j/n),
+                        ((i+1)/n,(j+1)/n),(i/n,(j+1)/n)]:
+                x.append(p); y.append(q)
+                z.append(a*(u*u+v*v)+2*a*(u*(p-u)+v*(q-v)))
+            I.extend([k,k]); J.extend([k+1,k+2])
+            K.extend([k+2,k+3])
+            c = "orange" if i==j==0 else (
+                "royalblue" if (i+j)%2 else "darkcyan")
+            colors.extend([c,c])
+    for i in range(n+1):
+        gx.extend([i/n,i/n,None,0,1,None])
+        gy.extend([0,1,None,i/n,i/n,None])
+        gz.extend([0,0,None,0,0,None])
+    ref = np.sqrt(1+4*a*a*(U*U+V*V)).mean()
+    title = f"S = {total:.5f}; pole ~ {ref:.5f}; blad ~ {abs(ref-total):.5f}"
+    return [go.Surface(x=X,y=Y,z=a*(X*X+Y*Y),
+                opacity=.24,colorscale="Greys",showscale=False),
+            go.Scatter3d(x=gx,y=gy,z=gz,mode="lines",
+                name="Podzial rzutu"),
+            go.Mesh3d(x=x,y=y,z=z,i=I,j=J,k=K,
+                facecolor=colors,flatshading=True,
+                opacity=.88,name="Fragmenty styczne"),
+            go.Scatter3d(x=[0,1/n,1/n,0,0],
+                y=[0,0,1/n,1/n,0],z=[0]*5,mode="lines",
+                line=dict(color="orange",width=6),
+                name="Wyrozniony rzut")], title
+
+# Fixed paraboloid; vary only the partition.
+data, title = traces(1,4)
+fig = go.Figure(data=data)
+steps = []
+for a in [1]:
+    for n in range(2,21):
+        d, heading = traces(a,n)
+        args = {k:[getattr(t,k,None) for t in d]
+                for k in ["x","y","z","i","j","k","facecolor"]}
+        steps.append(dict(label=f"n={n}",
+            method="update",args=[args,{"title.text":heading}]))
+fig.update_layout(title=title,scene=dict(aspectmode="data",
+    uirevision="projection",zaxis=dict(range=[-.3,4.1])),
+    sliders=[dict(active=2,steps=steps)])
+fig.write_html("am2_37_surface_projection.html", include_plotlyjs=True)
+\end{lstlisting}
+
+
+\section{Przykłady obliczeniowe}
+
+\begin{przyklad}[Wykres funkcji skalarnej]
+\label{ma2:ex:surface-graph}
+Niech $k\ge1$ będzie całkowite, $U\subseteq\R^k$
+będzie otwarty, $B\subseteq U$ borelowski,
+a $g:U\to\R$ klasy $C^1$.
+Odwzorowanie $\sigma:U\to\R^{k+1}$,
+$\sigma(u)=(u,g(u))$ dla $u\in U$, jest zanurzeniem:
+pochodna ma blok jednostkowy, a odwrotność
+na obraz jest rzutem na pierwsze $k$ współrzędnych.
+Dla borelowskiej funkcji $f:\sigma(B)\to[0,\infty]$
+lub borelowskiej funkcji $f:\sigma(B)\to\R$ całkowalnej
+względem $\mathcal H^k$, jak w
+\ref{ma2:cor:surface-weighted-area}, mamy z
+\ref{ma2:ex:graph-area-factor}
+$J_k\sigma(u)=\sqrt{1+\|\nabla g(u)\|_2^2}$ dla $u\in U$,
+gdzie $\nabla g:U\to\R^k$ jest gradientem $g$.
+Stąd
+\[
+ \int_{\sigma(B)} f(x)\,\mathrm d\mathcal H^k(x)
+ =\int_B f(u,g(u))\sqrt{1+\|\nabla g(u)\|_2^2}
+ \,\mathrm d\lambda_k(u).
+\]
+Jeżeli $g$ jest stała, jakobian jest równy jeden.
+Ogólnie $J_k\sigma\ge1$, więc pole wykresu
+nad $B$ jest nie mniejsze niż $\lambda_k(B)$.
+Jeśli $\lambda_k(B)<\infty$ i gradient jest
+niezerowy na podzbiorze $B$ dodatniej miary $\lambda_k$,
+nierówność jest ostra, ponieważ całka nieujemnej
+różnicy $J_k\sigma-1$ na $B$ jest wtedy dodatnia
+(a $\lambda_k(B)$ jest skończona).
+\end{przyklad}
+
+\begin{przyklad}[Pole fragmentu paraboloidy]
+\label{ma2:ex:surface-paraboloid}
+Niech $R>0$, $g:\R^2\to\R$ będzie dana wzorem
+$g(x,y)=x^2+y^2$, a $B=\{(x,y)\in\R^2:x^2+y^2\le R^2\}$.
+Oznaczmy $\sigma:\R^2\to\R^3$,
+$\sigma(x,y)=(x,y,g(x,y))$.
+Z poprzedniego przykładu
+i współrzędnych biegunowych z rozdziału
+\ref{ma2:ch:multiple-integrals}
+\[
+ \begin{aligned}
+ \mathcal H^2(\sigma(B))
+ &=2\pi\int_0^R r\sqrt{1+4r^2}\,\mathrm d\lambda_1(r)\\
+ &=\frac{\pi}{6}\big((1+4R^2)^{3/2}-1\big).
+ \end{aligned}
+\]
+Różnica między tym wynikiem a polem rzutu $\pi R^2$
+jest dodatnia, ponieważ czynnik pod pierwiastkiem
+jest większy od jedności dla $r\in(0,R]$,
+a środek koła ma miarę $\lambda_2$ zero.
+Porównujemy miarę $\mathcal H^2$ wykresu w $\R^3$
+z miarą $\lambda_2$ dysku w $\R^2$.
+\end{przyklad}
+
+\paragraph{Wizualizacja interaktywna: zmienna gęstość.}
+Na fragmencie paraboloidy $S=\sigma(Q)\subseteq\R^3$,
+gdzie $Q=[0,1]^2\subseteq\R^2$ i
+$\sigma:\R^2\to\R^3$, $\sigma(x,y)=(x,y,x^2+y^2)$,
+przyjmujemy gęstość $f:S\to[0,\infty)$,
+$f(x,y,z)=1+z$.
+Masa powierzchniowa wynosi
+\[
+ \int_S f\,\mathrm d\mathcal H^2
+ =\int_Q(1+x^2+y^2)\sqrt{1+4x^2+4y^2}
+ \,\mathrm d\lambda_2(x,y).
+\]
+Dzielimy $Q$ na $m^2$ kwadratów o boku $1/m$,
+gdzie $m\ge1$ jest całkowite. Środki komórek to
+$(u_i,v_j)$, $u_i=(i-\tfrac12)/m$, $v_j=(j-\tfrac12)/m$,
+$i,j=1,\ldots,m$.
+Kolor fragmentu stycznego oznacza gęstość
+$f(\sigma(u_i,v_j))$ w punkcie nad środkiem komórki.
+Sumujemy iloczyny gęstości i pól fragmentów,
+a nie same pola; suwak zmienia $m$ od $2$ do $20$
+(w kodzie \texttt{n}).
+\begin{lstlisting}[language=Python]
+import numpy as np
+import plotly.graph_objects as go
+
+t = np.linspace(0,1,41)
+X,Y = np.meshgrid(t,t)
+fig = go.Figure(go.Surface(x=X,y=Y,z=X*X+Y*Y,
+    opacity=.15,colorscale="Greys",showscale=False))
+w = (np.arange(256)+.5)/256
+U,V = np.meshgrid(w,w)
+ref = ((1+U*U+V*V)*np.sqrt(1+4*U*U+4*V*V)).mean()
+steps = []
+for n in range(2,21):
+    x,y,z,I,J,K,density = ([] for _ in range(7))
+    mass,area = 0.,0.
+    for i in range(n):
+        for j in range(n):
+            u,v = (i+.5)/n,(j+.5)/n
+            h = 1+u*u+v*v
+            d = np.sqrt(1+4*u*u+4*v*v)/n**2
+            mass += h*d
+            area += d
+            k = len(x)
+            for p,q in [(i/n,j/n),((i+1)/n,j/n),
+                        ((i+1)/n,(j+1)/n),(i/n,(j+1)/n)]:
+                x.append(p); y.append(q)
+                z.append(u*u+v*v+2*u*(p-u)+2*v*(q-v))
+                density.append(h)
+            I.extend([k,k]); J.extend([k+1,k+2])
+            K.extend([k+2,k+3])
+    fig.add_trace(go.Mesh3d(x=x,y=y,z=z,i=I,j=J,k=K,
+        intensity=density,colorscale="Viridis",
+        cmin=1,cmax=3,showscale=True,flatshading=True,
+        colorbar=dict(title="Gestosc"),visible=n==4))
+    title = f"Masa ~ {mass:.5f}; pole ~ {area:.5f}; blad ~ {abs(ref-mass):.5f}"
+    steps.append(dict(label=str(n),method="update",
+        args=[dict(visible=[True]+[m==n for m in range(2,21)]),
+              {"title.text":title}]))
+fig.update_layout(title=steps[2]["args"][1]["title.text"],
+    sliders=[dict(active=2,steps=steps)],
+    scene=dict(aspectmode="data",uirevision="density"))
+fig.write_html("am2_37_density.html", include_plotlyjs=True)
+\end{lstlisting}
+
+
+
+\begin{przyklad}[Płaszczyzna w przestrzeni czterowymiarowej]
+\label{ma2:ex:surface-codimension-two}
+Dla odwzorowania $\sigma:\R^2\to\R^4$,
+$\sigma(s,t)=(s,t,s+t,s-t)$, macierz pochodnej
+$D\sigma$ ma rozmiar $4\times2$ i kolumny
+$(1,0,1,1)^{\mathsf T}$ oraz $(0,1,1,-1)^{\mathsf T}$.
+Są one ortogonalne i mają kwadraty norm równe $3$.
+Macierz Grama ma zatem postać $3I_2$, gdzie $I_2$
+jest macierzą jednostkową rozmiaru $2$, a $J_2\sigma=3$.
+Dla $E=[0,1]^2$ mamy $\lambda_2(E)=1$, zatem obraz
+$\sigma(E)$ ma miarę $\mathcal H^2$ w $\R^4$ równą $3$.
+Wzór na pole nie wymaga iloczynu wektorowego,
+który w zwykłej postaci jest szczególnym
+narzędziem przestrzeni trójwymiarowej.
+\end{przyklad}
+
+
+
+\section{Sfera i całki z funkcji niestałych}
+
+\begin{przyklad}[Pole sfery i czaszy sferycznej]
+\label{ma2:ex:surface-sphere}
+Niech $R>0$ oraz $S_R^2=\{x\in\R^3:\|x\|_2=R\}$.
+Rozważmy parametryzację
+$\sigma:(0,\pi)\times(0,2\pi)\to\R^3$ daną przez
+\[
+ \sigma(\theta,\phi)=R(\sin\theta\cos\phi,
+ \sin\theta\sin\phi,\cos\theta),
+ \quad 0<\theta<\pi,\quad 0<\phi<2\pi.
+\]
+Jest to regularna różnowartościowa parametryzacja
+sfery bez południka i biegunów. Odwrotność
+otrzymujemy ze współrzędnych kątowych na tym
+fragmencie. Pominięty półokrąg południkowy wraz z biegunami
+jest zawarty w obrazie gładkiej krzywej
+$t\mapsto R(\sin t,0,\cos t)$, $t\in\R$.
+Ma więc zerową miarę $\mathcal H^2$ na mocy
+\ref{ma2:lem:surface-lower-dimension}.
+Niech $\sigma_\theta=\partial_\theta\sigma$ i
+$\sigma_\phi=\partial_\phi\sigma$ będą kolumnami
+macierzy pochodnej w punkcie $(\theta,\phi)$
+z dziedziny parametryzacji. Bezpośrednie różniczkowanie daje
+$\langle\sigma_\theta,\sigma_\phi\rangle=0$,
+$\|\sigma_\theta\|_2=R$ oraz
+$\|\sigma_\phi\|_2=R\sin\theta$.
+Zatem macierz Grama jest diagonalna i
+$J_2\sigma=R^2\sin\theta$.
+Wzór \ref{ma2:cor:surface-weighted-area} daje
+\[
+ \mathcal H^2(S_R^2)
+ =2\pi R^2\int_0^\pi\sin\theta\,\mathrm d\lambda_1(\theta)
+ =4\pi R^2.
+\]
+Dla $h\in[0,2R]$ czaszą na sferze jest zbiór
+$C_h=\{x\in S_R^2:x_3\ge R-h\}$.
+Niech $\theta_0=\arccos(1-h/R)\in[0,\pi]$.
+Jeżeli $0<h<2R$, pomijamy południk, biegun oraz
+okrąg odpowiadający $\theta=\theta_0$; są to zbiory
+$\mathcal H^2$-zerowe, gdyż każdy jest zawarty
+w obrazie gładkiej krzywej. Całkowanie dla
+$0<\theta<\theta_0$ daje
+$\mathcal H^2(C_h)=2\pi R^2(1-\cos\theta_0)=2\pi Rh$.
+Dla $h=0$ czasza jest punktem o mierze zero,
+a dla $h=2R$ jest całą sferą o mierze $4\pi R^2$,
+więc wzór obejmuje oba końce.
+\end{przyklad}
+
+\begin{lstlisting}[style=python,caption={Czasza sferyczna w Plotly}]
+import numpy as np
+import plotly.graph_objects as go
+
+theta, phi = np.meshgrid(np.linspace(0, np.pi/3, 80),
+                         np.linspace(0, 2*np.pi, 140))
+x = np.sin(theta)*np.cos(phi)
+y = np.sin(theta)*np.sin(phi)
+z = np.cos(theta)
+fig = go.Figure(go.Surface(x=x, y=y, z=z,
+                           surfacecolor=z,showscale=True,
+                           colorbar=dict(title="z"),name="Czasza"))
+p = np.linspace(0,2*np.pi,140)
+fig.add_trace(go.Scatter3d(x=np.sin(np.pi/3)*np.cos(p),
+    y=np.sin(np.pi/3)*np.sin(p),z=np.full_like(p,.5),
+    mode="lines",line=dict(color="#24465c"),name="Brzeg"))
+fig.update_layout(scene_aspectmode="data",
+    title="Czasza jednostkowa: h = 1/2, pole = pi")
+fig.write_html("am2_33_spherical_cap.html", include_plotlyjs=True)
+\end{lstlisting}
+
+\begin{przyklad}[Środek masy cienkiej półsfery]
+\label{ma2:ex:surface-hemisphere-mass}
+Niech $R>0$, $M=\{x\in S_R^2:x_3\ge0\}$ i
+$\rho:M\to[0,\infty)$ będzie stałą gęstością $1$
+względem $\mathcal H^2$ w $\R^3$.
+Masa $m=\int_M\rho\,\mathrm d\mathcal H^2=2\pi R^2$
+jest dodatnia i skończona. Środek masy
+$c=(c_1,c_2,c_3)\in\R^3$ ma współrzędne
+$c_i=m^{-1}\int_M x_i\rho(x)\,\mathrm d\mathcal H^2(x)$,
+$i=1,2,3$ (momenty są skończone ze zwartości $M$).
+Z symetrii $c_1=c_2=0$. Dla półsfery zakres kąta
+$\theta$ to $[0,\pi/2]$.
+Moment pierwszego rzędu względem wysokości to
+\[
+ \int_M x_3\,\mathrm d\mathcal H^2(x)
+ =2\pi R^3\int_0^{\pi/2}\cos\theta\sin\theta\,
+ \mathrm d\lambda_1(\theta)=\pi R^3.
+\]
+Stąd $c_3=R/2$. Dla pełnej półkuli otrzymaliśmy $3R/8$
+w przykładzie \ref{ma2:ex:applications-hemisphere}.
+Różnica wynika z miary: masa cienkiej półsfery
+jest rozłożona po powierzchni, nie po objętości.
+\end{przyklad}
+
+\begin{przyklad}[Drugi moment na sferze]
+\label{ma2:ex:surface-sphere-moment}
+Niech $R>0$. Na sferze $S_R^2\subseteq\R^3$
+funkcja $x\mapsto x_3^2$ ma całkę
+\[
+ \int_{S_R^2} x_3^2\,\mathrm d\mathcal H^2(x)
+ =2\pi R^4\int_0^\pi\cos^2\theta\sin\theta\,
+ \mathrm d\lambda_1(\theta)=\frac{4\pi R^4}{3}.
+\]
+Niezależna kontrola: dla $i=1,2,3$ funkcje
+$x\mapsto x_i^2$ są ograniczone na zwartej sferze,
+która ma skończoną miarę $\mathcal H^2$.
+Permutacje współrzędnych są izometriami zachowującymi
+sferę i miarę Hausdorffa, więc trzy całki są równe,
+a ich suma to
+$R^2\mathcal H^2(S_R^2)=4\pi R^4$.
+\end{przyklad}
+
+\section{Powierzchnie obrotowe}
+
+\begin{twierdzenie}[Pole powierzchni obrotowej]
+\label{ma2:thm:surface-revolution}
+Niech $I\subseteq\R$ będzie niepustym otwartym
+przedziałem, a $\gamma:I\to\R\times(0,\infty)$
+regularną krzywą klasy $C^1$, będącą zanurzeniem.
+Piszemy $\gamma(t)=(a(t),r(t))$ dla $t\in I$,
+gdzie $a:I\to\R$, $r:I\to(0,\infty)$ i
+$\gamma'(t)\ne0$ dla każdego $t\in I$.
+Powierzchnię obrotową określamy jako zbiór
+\[
+ M=\{(a(t),r(t)\cos\phi,r(t)\sin\phi):
+ t\in I,\ \phi\in\R\}\subseteq\R^3.
+\]
+Wówczas zachodzi równość w $[0,\infty]$
+\[
+ \mathcal H^2(M)=2\pi\int_I r(t)
+ \sqrt{a'(t)^2+r'(t)^2}\,\mathrm d\lambda_1(t).
+\]
+\end{twierdzenie}
+\begin{proof}
+Stosujemy parametryzację $\sigma:I\times(0,2\pi)\to\R^3$,
+$\sigma(t,\phi)=(a(t),r(t)\cos\phi,r(t)\sin\phi)$.
+Kolumny macierzy $D\sigma(t,\phi)$, odpowiadające
+pochodnym względem $t$ i $\phi$, są ortogonalne,
+a ich normy to odpowiednio
+$\sqrt{a'(t)^2+r'(t)^2}$ i $r(t)$.
+Z regularności $\gamma$ i dodatniości $r(t)$ wynika
+$J_2\sigma(t,\phi)=r(t)\sqrt{a'(t)^2+r'(t)^2}>0$.
+Odwrotność odzyskuje $t$ z $(x,\sqrt{y^2+z^2})$
+za pomocą $\gamma^{-1}$, a $\phi$ z kąta poza
+pominiętą półpłaszczyzną. Jest ciągła, więc
+$\sigma$ jest zanurzeniem. Pominięta krzywa
+$\{(a(t),r(t),0):t\in I\}$ ma miarę $\mathcal H^2$
+zero z \ref{ma2:lem:surface-lower-dimension}.
+Obraz $\sigma$ jest borelowski na mocy
+twierdzenia \ref{ma2:thm:lebesgue-hausdorff-parametric};
+pominięta krzywa jest borelowska jako przeliczalna suma
+obrazów zwartych podprzedziałów $I$. Zatem $M$ jest
+borelowski. Stosujemy ważony wzór na pole
+\ref{ma2:cor:surface-weighted-area} dla funkcji stale
+równej $1$ oraz twierdzenie Tonellego do nieujemnego
+ciągłego jakobianu na $I\times(0,2\pi)$.
+Całkowanie względem $\phi$ daje czynnik $2\pi$.
+\end{proof}
+Jeżeli $I$ ma skończony koniec i $\gamma$ przedłuża się
+do niego w sposób ciągły, graniczna współrzędna radialna
+jest nieujemna. Dołączenie odpowiadającego jej okręgu
+(lub punktu na osi, gdy promień jest zerowy) nie zmienia
+miary $\mathcal H^2$ na mocy tego samego lematu.
+
+\begin{przyklad}[Powierzchnia torusa]
+\label{ma2:ex:surface-torus}
+Dla $R>b>0$ rozważmy krzywą
+$\gamma:(0,2\pi)\to\R\times(0,\infty)$,
+$\gamma(t)=(b\sin t,R+b\cos t)$.
+Jest ona zanurzeniem, gdyż jest regularna,
+różnowartościowa, a odwrotność na okręgu bez jednego
+punktu wyznacza ciągły kąt $t\in(0,2\pi)$.
+Ma prędkość $b$, a brakujący punkt okręgu po obrocie
+tworzy okrąg miary $\mathcal H^2$ zero.
+Niech $M\subseteq\R^3$ będzie pełną powierzchnią torusa,
+łącznie z tym okręgiem. Zatem
+\[
+ \mathcal H^2(M)=2\pi b\int_0^{2\pi}(R+b\cos t)
+ \,\mathrm d\lambda_1(t)=4\pi^2Rb.
+\]
+Objętość pełnego torusa $2\pi^2Rb^2$ z rozdziału
+\ref{ma2:ch:integral-applications} jest inną wielkością.
+\end{przyklad}
+
+\begin{lstlisting}[style=python,caption={Torus w Plotly}]
+import numpy as np
+import plotly.graph_objects as go
+t, phi = np.meshgrid(np.linspace(0, 2*np.pi, 90),
+                     np.linspace(0, 2*np.pi, 140))
+r = 2 + 0.6*np.cos(t)
+fig = go.Figure(go.Surface(x=0.6*np.sin(t),
+                           y=r*np.cos(phi), z=r*np.sin(phi),
+                           surfacecolor=r,showscale=True,
+                           colorbar=dict(title="r"),name="Torus"))
+fig.update_layout(scene_aspectmode="data",
+    title="Torus: R = 2, b = 0.6")
+fig.write_html("am2_33_torus.html", include_plotlyjs=True)
+\end{lstlisting}
+
+\begin{wniosek}[Powierzchniowe twierdzenie Pappusa--Guldina]
+\label{ma2:cor:surface-pappus}
+Przy założeniach twierdzenia \ref{ma2:thm:surface-revolution}
+długość krzywej na otwartym przedziale $I$ określamy
+jako $\ell=\int_I\|\gamma'(t)\|_2\,\mathrm d\lambda_1(t)$.
+Załóżmy, że $0<\ell<\infty$ oraz
+$\int_I r(t)\|\gamma'(t)\|_2\,\mathrm d\lambda_1(t)<\infty$.
+Oznaczając przez
+$c_r=\ell^{-1}\int_I r(t)\|\gamma'(t)\|_2\,\mathrm d\lambda_1(t)\in\R$
+średnią współrzędną radialną względem długości,
+otrzymujemy $\mathcal H^2(M)=2\pi c_r\ell$.
+\end{wniosek}
+\begin{proof}
+Definicja $\ell$ jest zgodna z supremum długości
+ograniczeń $\gamma$ do zwartych podprzedziałów $I$:
+na każdym takim przedziale stosujemy
+\ref{ma2:thm:curve-c1-length}, a dla rosnącego ciągu
+zwartych podprzedziałów wyczerpujących $I$ twierdzenie
+o zbieżności monotonicznej do nieujemnej normy prędkości.
+Każdy zwarty podprzedział zawiera się w pewnym elemencie
+takiego wyczerpania. Z założenia $\ell>0$, więc $c_r$
+jest dobrze określona i $c_r\ell$ jest całką z
+$r(t)\|\gamma'(t)\|_2$ po $I$. Podstawienie tej równości
+do wzoru z \ref{ma2:thm:surface-revolution} daje tezę.
+\end{proof}
+
+\section{Przykłady parametryzacji z krotnością}
+
+\begin{przyklad}[Nieskończona krotność a pole obrazu]
+\label{ma2:ex:surface-infinite-multiplicity}
+Niech $B=U=\R\times(0,1)$ i
+$F:U\to\R^3$, $F(t,z)=(\cos t,\sin t,z)$.
+Mamy $J_2F(t,z)=1$ dla $(t,z)\in U$, ponieważ
+kolumny pochodnej są ortonormalne.
+Krotność $N(F,U,\cdot)$ z twierdzenia
+\ref{ma2:thm:surface-multiplicity} jest równa
+$+\infty$ na $F(U)$: jeśli $(t,z)\in U$ jest
+przeciwobrazem danego punktu, wszystkie przeciwobrazy
+mają postać $(t+2m\pi,z)$, $m\in\mathbb Z$.
+W konsekwencji
+\[
+ \int_U J_2F\,\mathrm d\lambda_2=+\infty.
+\]
+Jednak zbiór $A=[0,2\pi)\times(0,1)$
+jest borelowski, $F|_A$ jest różnowartościowa
+i $F(A)=F(U)$. Ze wzoru z krotnością
+\ref{ma2:thm:surface-multiplicity} zastosowanego do $A$
+wynika
+\[
+ \mathcal H^2(F(U))
+ =\int_A J_2F\,\mathrm d\lambda_2=2\pi.
+\]
+Przyjęcie $1/(+\infty)=0$ w formule
+dzielenia przez krotność dałoby tutaj zero,
+a nie $2\pi$. Dlatego przy nieskończonej
+krotności na zbiorze dodatniej miary należy
+skorzystać z wyboru jednokrotnego pokrycia,
+a nie ze wzoru z odwrotnością krotności.
+\end{przyklad}
+
+\begin{przyklad}[Dwukrotne pokrycie walca]
+\label{ma2:ex:surface-double-cylinder}
+Niech $R,H>0$, $U=(0,4\pi)\times(0,H)$ i
+$F:U\to\R^3$, $F(t,z)=(R\cos t,R\sin t,z)$.
+Dla każdego $(t,z)\in U$ obie kolumny pochodnej
+są ortogonalne i mają normy $R$ i $1$, więc
+$J_2F(t,z)=R$.
+Otrzymujemy
+\[
+ \int_U J_2F(u)\,\mathrm d\lambda_2(u)=4\pi RH.
+\]
+Krotność $N(F,U,\cdot)$ na obrazie wynosi $2$
+poza tworzącą $\{(R,0,z):0<z<H\}$, na której
+wynosi $1$ (jedyny kąt to $2\pi$). Tworząca ma
+miarę $\mathcal H^2$ zero na mocy
+\ref{ma2:lem:surface-lower-dimension}.
+Wzór \ref{ma2:thm:surface-multiplicity} daje więc
+$4\pi RH=2\mathcal H^2(F(U))$.
+Geometryczne pole powierzchni bocznej walca
+jest zatem $2\pi RH$,
+a nie $4\pi RH$. W obu rachunkach można pominąć
+okręgi końcowe, gdyż również mają miarę
+$\mathcal H^2$ zero.
+\end{przyklad}
+
+\begin{uwaga}
+Twierdzenie \ref{ma2:thm:surface-multiplicity}
+dotyczy immersji klasy $C^1$; nie udowodniliśmy
+tu ogólnego wzoru na pole dla odwzorowań
+Lipschitzowskich, które mogą mieć punkty
+o niepełnym rzędzie pochodnej. Wersję miarową
+dla immersji, ogólny wzór na pole i wzór koobszaru
+omówiono w teorii miary:
+\atlasref{GMT-05::thm:immersion-area-28}{GMT 05, wzór dla immersji}
+oraz
+\atlasref{GMT-05::thm:lipschitz-area-coarea-28}{wzory dla odwzorowań Lipschitzowskich}.
+Tutaj koncentrujemy się na gładkich parametryzacjach
+i zastosowaniach obliczeniowych.
+\end{uwaga}
+
+\section{Hipersfery i współrzędne radialne}
+
+Niech $n\ge2$ będzie liczbą całkowitą.
+Dla $R>0$ piszemy
+$S_R^{n-1}=\{x\in\R^n:\|x\|_2=R\}$,
+$B(0,R)=\{x\in\R^n:\|x\|_2<R\}$ i
+$v_n=\lambda_n(B(0,1))\in(0,\infty)$.
+Miary $\lambda_n$ i $\mathcal H^{n-1}$ rozpatrujemy
+w przestrzeni $\R^n$.
+Skalowanie miary Lebesgue'a daje
+$\lambda_n(B(0,R))=v_nR^n$.
+Wyprowadzimy związek tej objętości z miarą
+Hausdorffa brzegu, nie zakładając z góry,
+że pole jest pochodną objętości.
+
+\begin{twierdzenie}[Całkowanie radialne z rozdzieleniem kierunku]
+\label{ma2:thm:surface-radial}
+Niech $n\ge2$ będzie liczbą całkowitą.
+Dla borelowskiej funkcji $f:\R^n\to[0,\infty]$
+lub borelowskiej funkcji $f:\R^n\to\R$ całkowalnej
+względem $\lambda_n$ mamy
+\[
+ \int_{\R^n}f(x)\,\mathrm d\lambda_n(x)
+ =\int_0^\infty r^{n-1}
+ \left(\int_{S_1^{n-1}}f(r\omega)\,
+ \mathrm d\mathcal H^{n-1}(\omega)\right)
+ \mathrm d\lambda_1(r).
+\]
+Dla $r\in(0,\infty)$ całkujemy po kierunkach
+$\omega\in S_1^{n-1}$. Całka wewnętrzna jest
+funkcją mierzalną względem $\lambda_1$ zmiennej $r$.
+W przypadku funkcji ze znakiem jest określona
+i skończona dla $\lambda_1$-prawie każdego $r>0$;
+na zbiorze wyjątkowym miary $\lambda_1$ zero
+przyjmujemy jej wartość równą zero.
+\end{twierdzenie}
+\begin{proof}
+Sfera jednostkowa jest zwartą podrozmaitością
+klasy $C^\infty$ bez brzegu: funkcja $q:\R^n\to\R$,
+$q(x)=\|x\|_2^2$, ma różniczkę $Dq(x):\R^n\to\R$,
+$Dq(x)h=2\langle x,h\rangle$ dla $h\in\R^n$.
+Dla $\|x\|_2=1$ różniczka jest surjektywna
+(np. $Dq(x)(sx/2)=s$ dla $s\in\R$), więc $1$ jest
+wartością regularną i stosuje się
+\ref{ma2:cor:regular-fiber}. Zatem jej miara
+$\mathcal H^{n-1}$ jest skończona na mocy
+\ref{ma2:cor:surface-local-finite}.
+Wybierzmy przeliczalne pokrycie sfery obrazami
+lokalnych zanurzeń klasy $C^1$,
+$\sigma_j:U_j\to S_1^{n-1}$, gdzie $j\ge1$ jest
+całkowite, $U_j\subseteq\R^{n-1}$ jest otwarty,
+a $V_j=\sigma_j(U_j)$ jest względnie otwarty w sferze.
+Jeśli pokrycie jest skończone, możemy powtarzać mapy.
+Jak w definicji \ref{ma2:def:surface-integral},
+bierzemy rozłączny borelowski podział
+$E_j=V_j\setminus\bigcup_{i<j}V_i$ sfery.
+Niech $B_j=\sigma_j^{-1}(E_j)\subseteq U_j$;
+jest to zbiór borelowski dzięki ciągłości $\sigma_j$.
+Dla każdego $j$ niech
+$C_j=\{x\in\R^n\setminus\{0\}:x/\|x\|_2\in V_j\}$.
+Jest to otwarty stożek w $\R^n$, gdyż normalizacja
+$x\mapsto x/\|x\|_2$ jest ciągła poza zerem.
+Odwzorowanie $\Phi_j:(0,\infty)\times U_j\to C_j$,
+$\Phi_j(r,u)=r\sigma_j(u)$, jest bijekcją klasy $C^1$:
+odwrotność w punkcie $x\in C_j$ ma postać
+$x\mapsto(\|x\|_2,\sigma_j^{-1}(x/\|x\|_2))$.
+Kolumna macierzy $D\Phi_j(r,u)$ odpowiadająca
+$r>0$ to $\sigma_j(u)$, pozostałe kolumny to
+$r\partial_i\sigma_j(u)$ dla $i=1,\ldots,n-1$,
+$u\in U_j$.
+Z różniczkowania $\|\sigma_j(u)\|_2^2=1$
+wynika ortogonalność pierwszej kolumny
+do wszystkich pozostałych. Zatem macierz Grama
+pochodnej ma postać blokową
+\[
+ D\Phi_j^{\mathsf T}D\Phi_j
+ =\begin{pmatrix}1&0\\0&r^2D\sigma_j^{\mathsf T}D\sigma_j\end{pmatrix},
+ \qquad
+ |\det D\Phi_j(r,u)|=r^{n-1}J_{n-1}\sigma_j(u)>0.
+\]
+Ostatnia równość wynika z wyznacznika macierzy
+blokowej i pełnego rzędu $D\sigma_j(u)$.
+Z twierdzenia o funkcji odwrotnej bijekcja
+$\Phi_j$ jest dyfeomorfizmem klasy $C^1$.
+Najpierw niech $f\ge0$. Na borelowskim zbiorze
+$(0,\infty)\times B_j$ stosujemy
+\ref{ma2:thm:multiple-change}. Następnie twierdzenie
+Tonellego dla nieujemnej borelowskiej funkcji
+$f(\Phi_j(r,u))r^{n-1}J_{n-1}\sigma_j(u)$ oraz
+\ref{ma2:cor:surface-weighted-area} dla
+różnowartościowej parametryzacji $\sigma_j$ i $B_j$ dają
+\[
+ \int_{\Phi_j((0,\infty)\times B_j)}
+ f\,\mathrm d\lambda_n
+ =\int_0^\infty r^{n-1}
+ \left(\int_{E_j}f(r\omega)\,
+ \mathrm d\mathcal H^{n-1}(\omega)\right)
+ \mathrm d\lambda_1(r).
+\]
+Obrazy tych zbiorów są rozłączne i pokrywają
+$\R^n\setminus\{0\}$, gdyż każdy niezerowy punkt
+ma jednoznaczny promień i kierunek w dokładnie jednym $E_j$.
+Mierzalność całek wewnętrznych wynika z Tonellego:
+funkcja $(r,\omega)\mapsto f(r\omega)$ jest
+borelowska, a miara na sferze jest skończona.
+Sumujemy po $j$, stosując zbieżność monotoniczną
+do nieujemnych sum po rozłącznych zbiorach.
+Ponieważ $\lambda_n(\{0\})=0$, otrzymujemy tezę.
+W przypadku funkcji ze znakiem stosujemy
+wynik do $|f|$. Ponieważ $r^{n-1}>0$ dla $r>0$
+i całka z $|f|$ jest skończona, całka wewnętrzna
+z $|f|$ jest skończona dla $\lambda_1$-prawie
+każdego $r>0$. Stosujemy wynik do części
+dodatniej i ujemnej i odejmujemy otrzymane
+równości po przyjęciu wartości zero na wspólnym zbiorze
+wyjątkowym miary $\lambda_1$ zero. Mierzalność wynika
+z mierzalności obu całek części dodatniej i ujemnej
+oraz ich skończoności poza tym zbiorem.
+\end{proof}
+
+\begin{wniosek}[Pole hipersfery]
+\label{ma2:cor:surface-hypersphere}
+Dla całkowitego $n\ge2$ i $R>0$ zachodzi
+\[
+ \mathcal H^{n-1}(S_R^{n-1})=nv_nR^{n-1}
+ =\frac{\mathrm d}{\mathrm dR}\lambda_n(B(0,R)).
+\]
+\end{wniosek}
+\begin{proof}
+W twierdzeniu \ref{ma2:thm:surface-radial}
+bierzemy funkcję charakterystyczną otwartej kuli
+$f=\chi_{B(0,1)}:\R^n\to\{0,1\}$.
+Dla $r>0$ i $\omega\in S_1^{n-1}$ jej wartość
+wynosi $1$ dokładnie wtedy, gdy $r<1$. Otrzymujemy
+$v_n=\mathcal H^{n-1}(S_1^{n-1})/n$,
+ponieważ $\int_0^1r^{n-1}\,\mathrm d\lambda_1(r)=1/n$.
+Podobieństwo $\omega\mapsto R\omega$ skaluje
+miarę $\mathcal H^{n-1}$ w $\R^n$ przez $R^{n-1}$,
+co daje wynik dla $R>0$. Ostatnia równość
+wynika z różniczkowania funkcji
+$R\mapsto\lambda_n(B(0,R))=v_nR^n$ na $(0,\infty)$.
+\end{proof}
+
+Dla jawnego obliczenia $v_n$ przyjmujemy konwencję
+$v_0=1$, natomiast $v_1=2$ jest długością przedziału
+$(-1,1)$. Dla całkowitego $n\ge3$ przekrój jednostkowej kuli
+przy ustalonych pierwszych dwóch współrzędnych
+$u\in\R^2$, $\|u\|_2<1$, jest kulą wymiaru $n-2$
+o promieniu $\sqrt{1-\|u\|_2^2}$; dla
+$\|u\|_2\ge1$ przekrój jest pusty.
+Z \ref{ma2:cor:multiple-sections} i współrzędnych
+biegunowych w $\R^2$, z promieniem $0\le r\le1$,
+wynika
+\[
+ v_n=2\pi v_{n-2}\int_0^1 r(1-r^2)^{(n-2)/2}
+ \,\mathrm d\lambda_1(r)=\frac{2\pi}{n}v_{n-2}.
+\]
+Dla $n=2$ mamy $v_2=\pi$ z pola dysku, więc
+rekurencja $v_n=(2\pi/n)v_{n-2}$ zachodzi również
+dla $n=2$ przy przyjętej konwencji $v_0=1$.
+W szczególności $v_3=4\pi/3$, $v_4=\pi^2/2$,
+a pola $S_R^2$ i $S_R^3$ wynoszą odpowiednio
+$4\pi R^2$ i $2\pi^2R^3$.
+
+\begin{przyklad}[Momenty na hipersferze]
+\label{ma2:ex:surface-hypersphere-moments}
+Niech $n\ge2$ będzie całkowite, $R>0$,
+$i,j\in\{1,\ldots,n\}$ oraz niech $\delta_{ij}$
+oznacza deltę Kroneckera (równą $1$ dla $i=j$
+i $0$ w przeciwnym przypadku).
+Funkcje $x\mapsto x_i$ i $x\mapsto x_ix_j$
+na $S_R^{n-1}\subseteq\R^n$ są ograniczone,
+a sfera ma skończoną miarę $\mathcal H^{n-1}$,
+więc wszystkie rozważane momenty są skończone.
+Odbicia współrzędnych i ich
+permutacje są izometriami zachowującymi sferę
+i jej miarę Hausdorffa. Wobec tego
+\[
+ \int_{S_R^{n-1}} x_i\,\mathrm d\mathcal H^{n-1}(x)=0,
+ \qquad
+ \int_{S_R^{n-1}} x_ix_j\,\mathrm d\mathcal H^{n-1}(x)
+ =\delta_{ij}v_nR^{n+1}.
+\]
+Odbicie $i$-tej współrzędnej zmienia znak $x_i$,
+co daje zerowy pierwszy moment.
+Dla $i\ne j$ odbicie $i$-tej współrzędnej zmienia
+znak funkcji podcałkowej. Dla $i=j$ wszystkie
+całki są równe, a ich suma wynosi
+$R^2\mathcal H^{n-1}(S_R^{n-1})=nv_nR^{n+1}$.
+Dzieląc przez $n$, otrzymujemy wzór.
+\end{przyklad}
+
+Niech $n\ge2$ będzie całkowite, a
+$h:[0,\infty)\to[0,\infty]$ będzie borelowska
+lub $h:[0,\infty)\to\R$ będzie borelowska i
+$\int_{\R^n}|h(\|x\|_2)|\,\mathrm d\lambda_n(x)<\infty$.
+Dla funkcji $f$ na $\R^n$ określonej wzorem
+$f(x)=h(\|x\|_2)$ twierdzenie
+\ref{ma2:thm:surface-radial} daje w szczególności
+\[
+ \int_{\R^n}h(\|x\|_2)\,\mathrm d\lambda_n(x)
+ =nv_n\int_0^\infty h(r)r^{n-1}\,\mathrm d\lambda_1(r),
+\]
+ponieważ dla $r>0$ funkcja $\omega\mapsto f(r\omega)$
+jest stała na $S_1^{n-1}$ i
+$\mathcal H^{n-1}(S_1^{n-1})=nv_n$.
+Jest to geometryczne uzasadnienie radialnego
+czynnika całkowania.
+
+\section{Całkowanie po poziomicach: wzór na koobszar}
+\label{ma2:sec:surface-coarea}
+
+Niech $n\ge2$ będzie liczbą całkowitą.
+Dla borelowskiej funkcji $f:\R^n\to[0,\infty]$
+lub borelowskiej funkcji $f:\R^n\to\R$ całkowalnej
+względem $\lambda_n$ twierdzenie \ref{ma2:thm:surface-radial} można
+zapisać w równoważnej postaci całkowania po sferach:
+\[
+ \int_{\R^n}f(x)\,\mathrm d\lambda_n(x)
+ =\int_{(0,\infty)}
+ \left(\int_{S_r^{n-1}}f(x)\,
+ \mathrm d\mathcal H^{n-1}(x)\right)\mathrm d\lambda_1(r).
+\]
+Dla każdego $r>0$ podobieństwo
+$\omega\mapsto r\omega$ z $S_1^{n-1}$ na $S_r^{n-1}$
+skaluje miarę $\mathcal H^{n-1}$ przez $r^{n-1}$.
+Stąd całka po $S_r^{n-1}$ jest równa całce po
+$S_1^{n-1}$ z funkcji $\omega\mapsto f(r\omega)$
+pomnożonej przez $r^{n-1}$. W wariancie ze znakiem
+całki są określone i skończone dla $\lambda_1$-prawie
+każdego $r>0$; na zbiorze wyjątkowym przyjmujemy zero,
+jak w twierdzeniu \ref{ma2:thm:surface-radial}.
+Sfery są poziomicami funkcji $q:\R^n\to\R$,
+$q(x)=\|x\|_2$, której gradient w punkcie $x\ne0$
+wynosi $x/\|x\|_2$ i ma normę $1$.
+Dla ogólnej funkcji poziomicowej potrzebny jest
+dodatkowy czynnik uwzględniający odstęp między
+sąsiednimi poziomicami.
+
+\begin{twierdzenie}[Skalarny wzór na koobszar]
+\label{ma2:thm:surface-scalar-coarea}
+Niech $n\ge2$ będzie liczbą całkowitą, a
+$q:\R^n\to\R$ funkcją lokalnie Lipschitzowską.
+Dla każdej borelowskiej funkcji
+$g:\R^n\to[0,\infty]$ zachodzi
+\[
+ \int_{\R^n}g(x)\|\nabla q(x)\|_2\,\mathrm d\lambda_n(x)
+ =\int_{\R}
+ \left(\int_{q^{-1}(\{t\})}g(x)\,
+ \mathrm d\mathcal H^{n-1}(x)\right)\mathrm d\lambda_1(t).
+\]
+Gradient $\nabla q:\R^n\to\R^n$ przyjmujemy równy
+zero tam, gdzie różniczka nie istnieje; stosujemy
+konwencję $0\cdot(+\infty)=0$.
+Dla $t\in\R$ całkujemy względem ograniczenia
+$\mathcal H^{n-1}$ do poziomicy $q^{-1}(\{t\})$.
+Wewnętrzna całka określa funkcję mierzalną względem
+$\lambda_1$ po przyjęciu wartości zero na ewentualnym
+zbiorze wyjątkowym miary $\lambda_1$ zero.
+Dla borelowskiej funkcji $g:\R^n\to\R$ wzór zachodzi
+przy warunku
+$\int_{\R^n}|g(x)|\|\nabla q(x)\|_2\,\mathrm d\lambda_n(x)<\infty$;
+wtedy całka wewnętrzna jest określona i skończona
+dla $\lambda_1$-prawie każdego $t\in\R$ i przyjmujemy
+jej wartość równą zero na zbiorze wyjątkowym.
+\end{twierdzenie}
+\begin{proof}
+Jest to specjalizacja ogólnego
+\atlasref{GMT-05::thm:lipschitz-area-coarea-28}{wzoru na koobszar}
+do przypadku jednowymiarowej przeciwdziedziny.
+Z twierdzenia Rademachera różniczka $Dq(x)$ istnieje
+dla $\lambda_n$-prawie każdego $x\in\R^n$;
+jej macierz ma rozmiar $1\times n$ i jest transpozycją
+wektora gradientu. Jednowymiarowy jakobian z przywołanego
+wzoru na koobszar jest więc równy
+$\sqrt{Dq(x)Dq(x)^{\mathsf T}}=\|\nabla q(x)\|_2$
+w punktach różniczkowalności. Na zbiorze zerowym,
+na którym różniczka nie istnieje, przyjmujemy
+jakobian równy zero. Założenia ogólnego wzoru
+są spełnione dla lokalnie Lipschitzowskiego $q$
+i nieujemnej borelowskiej funkcji $g$.
+Dla funkcji ze znakiem stosujemy wynik najpierw
+do $|g|$. Skończoność lewej strony dla $|g|$
+daje całkowalność ograniczeń $g$ do poziomic
+dla $\lambda_1$-prawie każdego $t$.
+Do funkcji borelowskich $g^+=\max(g,0)$ i
+$g^-=\max(-g,0)$ stosujemy wersję nieujemną.
+Obie całki są skończone; odejmujemy otrzymane
+równości, przyjmując zero na wspólnym zbiorze
+wyjątkowym miary $\lambda_1$ zero. Mierzalność
+wynika z mierzalności całek obu części poza tym
+zbiorem i uzupełnienia zerem; moduł różnicy jest
+ograniczony przez całkę z $|g|$ po poziomicy,
+więc funkcja całek po poziomicach jest całkowalna.
+\end{proof}
+
+Niech $q:\R^n\to\R$ będzie klasy $C^1$,
+$n\ge2$, a $E\subseteq\R^n$ będzie zbiorem
+borelowskim zawartym w zbiorze punktów regularnych
+$\{x\in\R^n:\nabla q(x)\ne0\}$.
+Dla borelowskiej funkcji $f:E\to[0,\infty]$
+określamy borelowską funkcję $g:\R^n\to[0,\infty]$
+wzorem $g(x)=f(x)/\|\nabla q(x)\|_2$ dla $x\in E$
+oraz $g(x)=0$ dla $x\notin E$. Funkcja $q$ jest
+lokalnie Lipschitzowska, a dzielenie na $E$ odbywa
+się wyłącznie przez dodatnią liczbę.
+Stosując \ref{ma2:thm:surface-scalar-coarea} do $g$,
+otrzymujemy
+\[
+ \int_E f(x)\,\mathrm d\lambda_n(x)
+ =\int_{\R}\left(
+ \int_{E\cap q^{-1}(\{t\})}
+ \frac{f(x)}{\|\nabla q(x)\|_2}\,
+ \mathrm d\mathcal H^{n-1}(x)\right)\mathrm d\lambda_1(t).
+\]
+Dla $t\in\R$ całka wewnętrzna jest całką po
+borelowskim fragmencie poziomicy.
+Wzór obowiązuje także dla borelowskiej funkcji
+$f:E\to\R$ całkowalnej względem $\lambda_n$:
+analogicznie określona funkcja $g:\R^n\to\R$
+spełnia
+$\int_{\R^n}|g|\|\nabla q\|_2\,\mathrm d\lambda_n
+=\int_E|f|\,\mathrm d\lambda_n<\infty$.
+Stosujemy wariant ze znakiem, z uzupełnieniem
+całki wewnętrznej zerem na zbiorze wyjątkowym.
+Hipoteza o niezerowym gradiencie na $E$ jest
+istotna przy dzieleniu przez jego normę.
+W otoczeniu każdego punktu regularnego danej
+poziomicy lokalna geometria wynika z twierdzenia
+o funkcji uwikłanej; nie wymagamy regularności
+wszystkich punktów tej poziomicy.
+
+\begin{przyklad}[Objętość warstwy kulistej z poziomic kwadratu normy]
+\label{ma2:ex:surface-coarea-annulus}
+Niech $0<a<b$ i
+$E=\{x\in\R^3:a^2<\|x\|_2^2<b^2\}$.
+Niech $q:\R^3\to\R$, $q(x)=\|x\|_2^2$.
+Mamy $\nabla q(x)=2x$, więc $E$ jest borelowskim
+zbiorem punktów regularnych. Dla $t\in(a^2,b^2)$
+poziomica $q^{-1}(\{t\})=S_{\sqrt t}^2$ jest
+zawarta w $E$, norma gradientu wynosi na niej
+$2\sqrt t$, a pole względem $\mathcal H^2$
+w $\R^3$ wynosi $4\pi t$ na mocy
+\ref{ma2:cor:surface-hypersphere}.
+Dla pozostałych $t\in\R$ przekrój poziomicy z $E$
+jest pusty. Stosując wzór z odwrotnością normy
+gradientu do $f:E\to[0,\infty)$, $f(x)=1$,
+otrzymujemy
+\[
+ \lambda_3(E)
+ =\int_{(a^2,b^2)}\frac{4\pi t}{2\sqrt t}\,
+ \mathrm d\lambda_1(t)
+ =\frac{4\pi}{3}(b^3-a^3).
+\]
+Wynik zgadza się z różnicą objętości kul.
+Gdybyśmy całkowali same pola poziomic względem
+$t$, bez dzielenia przez $2\sqrt t$, otrzymalibyśmy
+inną wielkość. Czynnik ten uwzględnia zmianę
+promienia przy zmianie parametru $t=r^2$,
+ponieważ dla $r\in(a,b)$ mamy $\mathrm dt=2r\,\mathrm dr$
+i $\sqrt t=r$.
+\end{przyklad}
+
+Wzór na koobszar uzupełnia zasadę Cavalieriego
+z rozdziału \ref{ma2:ch:integral-applications}:
+dla całkowitego $n\ge2$ i funkcji
+$q:\R^n\to\R$, $q(x)=x_1$, poziomice
+$q^{-1}(\{t\})=\{t\}\times\R^{n-1}$, $t\in\R$,
+są równoległymi hiperpłaszczyznami afinicznymi
+wymiaru $n-1$, a norma gradientu wynosi $1$.
+W formule z dzieleniem przez normę gradientu
+dla ogólnych poziomic pojawia się czynnik
+odwrotności tej normy wyłącznie w punktach regularnych. W ten sposób
+rachunek całek pełnowymiarowych wiąże się
+z rachunkiem całek po hiperpowierzchniach.
+
+W następnym rozdziale wprowadzimy formy różniczkowe.
+Dotychczasowe całki skalarne korzystają z dodatnich
+miar, a zatem nie wymagają orientacji.
+Całkowanie form będzie uwzględniało także orientację
+i znaki, co pozwoli opisać pracę pola, strumień
+oraz twierdzenia całkowe wiążące wnętrze z brzegiem.

@@ -1,0 +1,16 @@
+# AZ1-33 — pierwsza stabilizacja sekcji 1–2 (14.12.2026)
+
+Zakres: sekcje 1–2, cztery jednostki formalne, trzy dowody, tekst ciągły. Źródło drafts/pl/complex_analysis_i/33-holomorficzne-rownania-rozniczkowe.tex, blob 8d514a070e4a61465d24e600a228d005ce9a0bf4, przypięty punkt wznowienia 022f3b2361ae88a9e30fc7326becad2a857a1ced. Prefiks sekcji 1–2 identyczny z blobem de556bb7d6051ac065a1f419f5b2a9f25c2328e9 po audycie naprawczym. AGENTS 763afaeca98643e8f8aed77158cfb218cd010b2c, DK-01 8efe8e6c92bec3ce23a40b6ed805ed5e6589402e. Odrębny pierwszy czysty odczyt, bez ponawiania audytu naprawczego.
+
+| Jednostka | R3 | S3 | Stabilizacja I | Uzasadnienie |
+|---|---|---|---|---|
+| az1:def:holomorphic-ivp | PASS | PASS | PASS | Dziedzina otwarta, typy F i u, dane należą do Omega, warunek wykresu i równanie dla każdego z; zgodność z definicją holomorficzności wektorowej. |
+| az1:thm:holomorphic-ivp | PASS | PASS | PASS | Zwarty polidysk w Omega, ciągłość pochodnych przez majorantę kq^(k-1), oszacowanie na odcinku w wypukłej kuli, wybór r także gdy M lub L zerowe; T dobrze określony, ciągłość całki na zwartym iloczynie, holomorficzność wewnątrz, zachowanie X i kontrakcja. Zbieżność geometryczna, zupełność, granica w X, punkt stały, różniczkowanie całki i warunek wykresu. Jednoznaczność na wspólnym mniejszym kole. |
+| az1:lem:ode-separate-holomorphy | PASS | PASS | PASS | Jawne przekroje otwarte, iterowany wzór Cauchy'ego przy ustalonych pozostałych współrzędnych, całki po okręgach, rozwinięcia geometryczne z jednostajną majorantą, wymiana sumy i całek, oszacowanie współczynników i wybór mniejszego domkniętego polidysku; przejście do skończenie wielu współrzędnych wartości. |
+| az1:thm:ode-holomorphic-dependence | PASS | PASS | PASS | Wspólne promienie i zapas do brzegu K, iteracja na domkniętym P, indukcja zachowania argumentów w K, holomorficzność osobna i łączna, oszacowanie geometryczne, jednostajna granica, Weierstrass na przekrojach i lemat, równanie całkowe i różniczkowanie względem t. Otwarty przekrój Omega_lambda i holomorficzne ograniczenie F; lokalna jednoznaczność i identyczność na całym kole. |
+
+Tekst ciągły: normy, metryki, kule, lokalny szereg potęgowy z bezwzględną majorantą na domkniętym polidysku, zgodność w jednej zmiennej, przypadek bez dodatkowego parametru. Nie wykryto defektów wymagających zmian. Zależności: AZ1-08 364977f823fb630b0b4527625b960e003c1d8ba8 (Cauchy na kole); AZ1-09 a4d65eb2a4b36b2d7c34be313b291b8da818c559 (analityczność i identyczność); AZ1-11 d65646d3192f9a5a5396e7f7d8767c84af357ffe (Weierstrass i całka z parametrem). Wszystkie zgodne z audytem naprawczym, 7 wystąpień kwalifikowanych, 5 różnych celów. Statyka całego szkicu: 25/25 etykiet unikatowych, 45/45 lokalnych ref/eqref, zgodne środowiska. Odczyt API bez checkoutu wykonawczego, nie produkcyjny resolver ani CI/PDF.
+
+Stan: audyt naprawczy 18/18 jednostek, 14/14 dowodów; stabilizacja I 4/18 jednostek i 3/14 dowodów, 2/5 sekcji. Stabilizacja II i sceptyczna 0%. Formalny DK-01, właściciele/archiwa, resolver, CI/PDF i aktywacja pozostają otwarte. Bez zmian źródła, ITER6 i PR #61.
+
+AZ1-33 — Następnie: pierwsza stabilizacja sekcji 3 (cztery jednostki i trzy dowody), potem sekcje 4–5. Bez ponawiania sekcji 1–2 w pierwszym odczycie.

@@ -1,0 +1,29 @@
+# RTPC-25 — pierwsza stabilizacja teorii i przykładów (14.12.2026)
+
+Przydział RTPC-DK01-25-2026-12-14. Kontynuacja raportu sekcji 8 (44bea9c214e9d0ac70f2feb80f501c518e4af1d3; blob raportu 6c4da4615e3c67b8897d37389418a921537284c3). AGENTS 763afaeca98643e8f8aed77158cfb218cd010b2c oraz standardy, plan globalny, inwentaryzacja, rejestry i raporty pięciu partii pobrane. Pełny odczyt aktualnego źródła chapters/pl/extended_differentiation_integration/25-pettis.tex, blob 22d44e73570ce76509fc37826c3c7047fa856b30, commit źródłowy 1e4ec3afcd00d531de982acb8889d1d35e9119c4. Bez zmian źródła.
+
+| Jednostka | R3 | S3 | Dowód / zakres odczytu |
+|---|---|---|---|
+| def:pettis15b | PASS | PASS | Skończona zupełna miara, Banach nad R lub C, izometria J_X, wszystkie zbiory A, separacja punktów i jednoznaczność także dla zbioru pustego; zapowiedź addytywności wskazuje RTPC-27. |
+| thm:hierarchy-integrals15b | PASS | PASS | Silna mierzalność i całkowalna norma, zastosowanie kryterium Bochnera do ciągłego operatora skalarnego x'; dla skalara całka Bochnera zgodna z Lebesgue'em przez definicję na funkcjach prostych i granicę L1. Kryterium D_A=J_X(x_A) w obie strony i kontrprzykłady. |
+| cor:finite-dimensional-vector-integrals15b | PASS | PASS | Wymiar zero osobno; ciągłość współrzędnych przez minimum dodatnie na zwartej sferze, ośrodkowość, twierdzenie o mierzalności Pettisa, całkowalna majoranta normy. |
+| thm:pettis-integration-operator15b | PASS | PASS | Typy Q_f, T_f, U_f, klasy reprezentantów, mierzalne przycięcie, skończony borelowski podział dysku i aproksymacja w L-infty; domknięty obraz J_X, odwrotność i norma, jednoznaczność oraz wszystkie A. |
+| cor:pettis-weakstar-operator15b | PASS | PASS | Cztery właściwe topologie, parowanie biliniowe bez sprzężenia, testy skalarne i niezdegenerowana para (X',X); reprezentacja funkcjonału ciągłego w topologii słabej gwiazdkowej. Bez utożsamiania (L-infty)' z L1. |
+| rtpc:cor:pettis-weakly-compact-scalarizations | PASS | PASS | K_f jako zbiór klas, zwartość kuli B_X' w sigma(X',X), ciągły obraz pod Q_f; nie potrzeba refleksywności. |
+| Uwaga po rtpc:cor:pettis-weakly-compact-scalarizations | PASS | PASS | Rozróżnienie ciągłości normowej i wymaganej topologicznej; przykład c0 potwierdza różnicę. |
+| Uwaga o refleksywności (sekcja 7) | PASS | PASS | Surjektywność J_X, reprezentacja każdego D_A, przykład Hilberta jednostajnie wypukłego i refleksywnego. |
+| thm:pettis-convergence15b | PASS | PASS | Wspólny wyjątek przeliczalny, mierzalność skalaryzacji granicy, dominacja skalarna, refleksywność; liniowość całki dla dowolnej przestrzeni Banacha wykazana niezależnie od refleksywności. Mierzalna norma różnicy, majoranta 2g, DCT i oszacowanie niezależne od A. |
+| thm:pettis-q-closed15b | PASS | PASS | Skończona półnorma na klasie Dunforda, liniowość h→T_h, zbieżność w normie operatorowej, domknięty obraz J_X, reprezentacja i norma na funkcjach charakterystycznych. Nie jest wymagana zupełność przestrzeni funkcji względem q. |
+| cor:pettis-dominated-general15b | PASS | PASS | Wspólny zbiór zerowy, zupełność miary, całkowalność f z f_1 i g, DCT dla d_n i zastosowanie domkniętości w q; jednostajność po A. |
+| rtpc:thm:pettis-majorant-error | PASS | PASS | Słaba mierzalność f, mierzalne majoranty zamiast mierzalności norm różnic, całkowalność skalarna i zbieżność q; lokalne oszacowanie całki przez całkę g_n po A. |
+| rtpc:cor:pettis-uniform-limit | PASS | PASS | Mierzalność przez wyzerowanie na N, skończoność miary dla stałych majorant, ogon o skończonych błędach, oszacowanie również dla wcześniejszych skończonych błędów; przypadek pustego S poza N. |
+| ex:dunford-not-pettis15b | PASS | PASS | Obie konstrukcje atomowe, typy D_A i identyfikacje c0, l1, l-infty, warunek wszystkich A, test ciągłości Q_f. Historyczne rachunki wykorzystane z raportu sekcji 5–6; nie przeliczano. |
+| ex:pettis-not-bochner15b | PASS | PASS | Zespolona i rzeczywista przestrzeń Hilberta, nośniki przeliczalne, mierzalność i reprezentacja przez zero po każdym A, wykluczenie ośrodkowości poza zbiorem zerowym. Zachowany rachunek i metoda. |
+| ex:pettis-strong-not-bochner15b | PASS | PASS | Mierzalność przez obcięcia, reprezentacja wszystkich A, uzasadnienia szeregów przez Cauchy'ego–Schwarza i kryterium Bochnera. Wykorzystano dowody raportu sekcji 5–6, bez ponawiania obliczeń i testów. |
+| rtpc:ex:pettis-weak-not-norm-limit | PASS | PASS | Stałe funkcje e_n, Riesz, słaba zbieżność, dominacja przez 1, norma różnicy z f jest mierzalna; kontrprzykład dotyczy dokładnie wniosku normowego. Zachowano obliczenie z raportu sekcji 8, bez ponawiania. |
+
+Zależności zgodne z raportami naprawczymi (11/11): RTPC-22 abae741bd98819c52b65116c024aacadcc3ec179; RTPC-23 39db9c77e4311609e37f6a24a9940400621965af; RTPC-24 7201e4ca5cf8dcc6a5eb490ae9d1f1e7dca43a49; RTPC-27 26038f358a3986106ad07d8e01cd93aa7a4ea137; FA-06 4979dd42f42c84bc97491a79baff40933fc080a5; FA-08 a3687572d42483b0e41aa927eada135631e29bf7; FA-09 d9c3b3e3044908f4b2e860025fb440e036929673; FA-12 1054d3936c5cb3977bf7075087c242ea97add9e7; FA-13 a929412e3ed8784163d6fd3101c468d518a836a3; FA-26 fc0bf7b8bb0ef7dbb70a41fa44e70e0701399636; ME-08 f3b6b0a687891c507585dabd9738ef8acad83c7b.
+
+Kontrola statyczna źródła: 16 etykiet, 10 dowodów, prawidłowe zagnieżdżenie środowisk, 34/34 różnych celów ref/atlasref/hyperref znalezionych jednoznacznie w sprawdzonym zestawie plików. Jest to kontrola źródłowa, nie produkcyjny resolver. Bez uruchamiania pełnych testów, CI i PDF. Nie zmieniono rejestrów formalnych (DG-01 pending, E0), nie przypisano historycznego CI aktualnym wejściom.
+
+Pierwsza stabilizacja: 13/13 jednostek teorii, 10/10 dowodów, 4/4 przykładów; R3 i S3 17/17 w tym odczycie, brak koniecznych zmian. Następnie druga stabilizacja 13 jednostek teoretycznych i 10 dowodów, bez drugiej stabilizacji przykładów; potem sceptyczny odbiór wszystkich jednostek. Wspólne blokady techniczne z RTPC-24 po stronie centralnej.

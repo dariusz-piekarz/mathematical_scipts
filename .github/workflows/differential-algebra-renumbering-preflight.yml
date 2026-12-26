@@ -1,0 +1,63 @@
+name: DA renumbering preflight
+on:
+  workflow_dispatch:
+  push:
+    branches: [biblioteka-matematyczna-iteracja-6]
+    paths:
+      - '.github/workflows/differential-algebra-renumbering-preflight.yml'
+      - 'catalog/differential_algebra_renumbering_preflight.json'
+permissions:
+  contents: read
+jobs:
+  scan:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Inspect all tracked active references
+        shell: bash
+        run: |
+          python3 - <<'PY' | tee da-preflight.txt
+          import json, pathlib, re, subprocess, hashlib
+          p=json.loads(pathlib.Path("catalog/differential_algebra_renumbering_preflight.json").read_text())
+          labels={(a["old_document"],a["old_label"]):a["target_document"] for a in p["proposed_qualified_aliases"]}
+          renames={a["from"]:a["to"] for a in p["renames"]}
+          names={pathlib.Path(a).name:pathlib.Path(b).name for a,b in renames.items()}
+          files=subprocess.check_output(["git","ls-files","-z"]).decode().split("\0")
+          counts={"files":0,"path_hits":0,"qualified_hits":0,"number_hits":0}
+          print("REVISION",subprocess.check_output(["git","rev-parse","HEAD"]).decode().strip())
+          for a in p["renames"]:
+              integrated=p["stage"].startswith("integrated") or p["stage"].startswith("accepted")
+              current=a["to"] if integrated else a["from"]
+              absent=a["from"] if integrated else a["to"]
+              blob=subprocess.check_output(["git","rev-parse","HEAD:"+current]).decode().strip()
+              assert blob==a["blob"], (current,blob)
+              assert not pathlib.Path(absent).exists(),absent
+          src=p["draft"]["target"] if p["stage"].startswith(("integrated","accepted")) else p["draft"]["path"]
+          assert subprocess.check_output(["git","rev-parse","HEAD:"+src]).decode().strip()==p["draft"]["blob"]
+          data=pathlib.Path(src).read_bytes()
+          print("DRAFT_MANIFEST",hashlib.sha256(data).hexdigest(),len(data))
+          for f in files:
+              if not f or f.startswith(("audits/","sources/","archive/","archives/","drafts/")) or f=="catalog/differential_algebra_renumbering_preflight.json": continue
+              path=pathlib.Path(f)
+              if not path.is_file(): continue
+              try: s=path.read_text(encoding="utf-8")
+              except (UnicodeDecodeError,OSError): continue
+              counts["files"]+=1
+              for i,line in enumerate(s.splitlines(),1):
+                  matched=[old for old in names if old in line]
+                  # Match filenames only in a DA or historically AA source context.
+                  if matched and ("differential_algebra" in line or "differential_algebra" in f):
+                      counts["path_hits"]+=1
+                      print("PATH",f,i,",".join(matched))
+                  for old,l in re.findall(r"(DA-0[2-8])::([^}\s\"',]+)",line):
+                      counts["qualified_hits"]+=1
+                      print("QUALIFIED",f,i,old,l,"=>",labels.get((old,l),"UNRESOLVED"))
+                  if re.search(r"\bDA-0[2-8]\b",line):
+                      counts["number_hits"]+=1
+                      print("NUMBER",f,i,line.strip()[:240])
+          print("COUNTS",json.dumps(counts))
+          PY
+      - uses: actions/upload-artifact@v4
+        with:
+          name: da-renumbering-preflight
+          path: da-preflight.txt

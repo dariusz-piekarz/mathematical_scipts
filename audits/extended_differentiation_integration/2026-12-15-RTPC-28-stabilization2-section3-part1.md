@@ -1,0 +1,13 @@
+# RTPC-28 — druga stabilizacja sekcji 3, partia 1 (15.12.2026)
+
+Kontynuacja 2026-12-15-RTPC-28-stabilization2-section2-part5.md. Blob wejściowy i końcowy b3118b954d674197140c7889836bdbc89700bc57. Zakres: wprowadzenie do sekcji 3, thm:weak-primitive-derivative15b i ex:weak-primitive-no-common-null15b; dwie jednostki, jeden dowód, jeden przykład.
+
+- Pochodne skalarne — PASS: jawne typy F:[a,b]→X'', H:[a,b]→Y' i P:[a,b]→X, poprawne parowania z X' i Y. Skalarne twierdzenie Newtona–Leibniza stosowane oddzielnie dla każdego testu, także nad C poprzez części rzeczywistą i urojoną. Końce przedziałów nie wpływają na całki. Tożsamość F=J_X∘P i zależność zbiorów wyjątkowych od testu są poprawne.
+- Ciągłość normowa całki Pettisa — PASS: miara wektorowa m_f i jej półwariacja q_f; addytywność i oszacowanie przez całkę modułu skalaryzacji po różnicy symetrycznej. Jej miara jest dokładnie |u-t|, zatem jednostajna bezwzględna ciągłość półwariacji daje ciągłość również na końcach. Nie założono skończonej wariacji całkowitej.
+- Kontrprzykład — PASS: w nieośrodkowej przestrzeni Hilberta ell²([0,1];K) każdy ustalony funkcjonał daje skalaryzację e_t z co najwyżej przeliczalnym nośnikiem. Całka Pettisa jest identycznie zerowa, lecz w każdym t test współrzędnej x'_t daje 1 na f(t) i 0 na pochodnej. Nie istnieje nawet pojedynczy punkt wewnętrzny, w którym wszystkie wzory skalarne zachodziłyby jednocześnie. Rozszerzenie na Dunforda i Gelfanda przez J_X i Y=X' zachowuje poprawne przeciwdziedziny oraz topologię słabą z gwiazdką. Nie utożsamia się pochodnej zerowej krzywej z wartościami funkcji podcałkowej.
+
+Osiem różnych jawnych celów odsyłaczy potwierdzono: RTPC-17 def:weak-curve-derivative14 (blob cf2ca95e6d4e7575c1790cf2e3ad6514a60ad5b1), RTPC-24 def:dunford15b (46d373f8d6d110f224173456cf8a666173ca177d), RTPC-25 def:pettis15b i ex:pettis-not-bochner15b (88cbd3ebd86ad248036ba46e53c5c93a6ec53868), RTPC-26 def:gelfand15b (e1ffa1d80de8b2ad35a55ed10821a7b672377bc7), RTPC-03 rtpc:thm:ac-lebesgue (8e17a40b15e2d5a461a8f089388c51553dfbc8e2), RTPC-27 thm:pettis-vector-measure15b i thm:pettis-semivariation15b (9e3e3c4ddb940d4f6d9f3fd16984dd8030a05e77). Brak zmian źródła, bez pełnego resolvera i CI/PDF.
+
+Stan: druga runda 22/36 jednostek, 16/27 dowodów, 5/5 przykładów. Sekcje 1–2 odebrane. Dotychczas bez korekt w drugiej rundzie. Czyste globalne stabilizacje 0/2 do odbioru pełnego przebiegu, DG-01 in_progress, E0.
+
+**RTPC-28 — Następnie:** druga stabilizacja sekcji 3, partia 2 — wspólny zbiór wyjątkowy przy ośrodkowości oraz pochodne słabe i słabe z gwiazdką przy całkowalnej majorancie normy. Jedno stwierdzenie i jeden dowód. Bez ponawiania partii 1.

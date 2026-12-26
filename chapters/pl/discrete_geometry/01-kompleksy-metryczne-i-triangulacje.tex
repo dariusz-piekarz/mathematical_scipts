@@ -1,0 +1,470 @@
+\chapter{Kompleksy metryczne i triangulacje}
+\label{ch:dgr-metric-complexes}
+
+Kompleks symplicjalny opisuje, które prostsze obiekty
+są sklejone i które ściany są wspólne. Aby na takim
+kompleksie rozpatrywać geodezyjne, kąty, pola,
+energie i krzywiznę, potrzeba jeszcze danych metrycznych.
+Zachowujemy podstawowe pojęcia realizacji symplicjalnej,
+ogniwa i triangulacji z topologicznej teorii grafów
+(\atlasref{TGRF-08::ch:tg-triangulacje}{triangulacje i grafy dualne}).
+Odtąd rozróżniamy metrykę grafu jednowymiarowego
+szkieletu i metrykę wewnętrzną całego kompleksu.
+
+\section{Euklidesowe sympleksy i macierze Grama}
+\label{sec:dgr-simplex-metrics}
+
+\begin{definicja}[Metryka euklidesowa sympleksu]
+Niech $n\ge1$ i niech $v_0,\ldots,v_n$
+będą wierzchołkami abstrakcyjnego $n$-sympleksu.
+Dane długościowe to liczby
+$\ell_{ij}=\ell_{ji}>0$ dla $0\le i<j\le n$
+i umownie $\ell_{ii}=0$.
+Metryką euklidesową sympleksu nazywamy realizację
+tych danych przez niezdegenerowany sympleks
+o wierzchołkach $p_0,\ldots,p_n\in\mathbb R^n$,
+dla którego $\|p_i-p_j\|=\ell_{ij}$.
+Realizacje różniące się izometrią euklidesową
+traktujemy jako równoważne.
+\end{definicja}
+
+\begin{twierdzenie}[Kryterium Grama]
+\label{thm:dgr-simplex-gram}
+Dane długościowe wyznaczają metrykę euklidesową
+$n$-sympleksu wtedy i tylko wtedy, gdy macierz
+symetryczna $Q\in M_n(\mathbb R)$ o współczynnikach
+\[
+ Q_{ij}=\frac{\ell_{0i}^2+\ell_{0j}^2-\ell_{ij}^2}{2},
+ \qquad 1\le i,j\le n,
+\]
+jest dodatnio określona. Realizacja jest wtedy
+jednoznaczna z dokładnością do izometrii zachowującej
+oznaczenia wierzchołków. Jej $n$-wymiarowa objętość
+wynosi
+\[
+ \operatorname{Vol}_n(\sigma)=\frac{\sqrt{\det Q}}{n!}.
+\]
+\end{twierdzenie}
+\begin{proof}
+W realizacji po przesunięciu $p_0$ do zera
+wektory $u_i=p_i-p_0$ dla $1\le i\le n$
+są liniowo niezależne. Z rozwinięcia
+$\|u_i-u_j\|^2$ wynika
+$\langle u_i,u_j\rangle=Q_{ij}$. Macierz
+Grama niezależnego układu jest dodatnio określona.
+
+Odwrotnie, jeśli $Q$ jest dodatnio określona,
+istnieje odwracalna macierz rzeczywista $A$
+taka, że $A^\top A=Q$ (np. przez rozkład spektralny
+dodatnio określonej macierzy symetrycznej).
+Wybieramy $p_0=0$ i $p_i=Ae_i$,
+gdzie $e_i$ są standardową bazą $\mathbb R^n$.
+Wtedy $\|p_i\|^2=Q_{ii}=\ell_{0i}^2$
+oraz $\|p_i-p_j\|^2=Q_{ii}+Q_{jj}-2Q_{ij}
+=\ell_{ij}^2$. Niezdegenerowanie wynika
+z odwracalności $A$.
+Jeśli $B$ jest inną macierzą wektorów
+po przesunięciu wierzchołka bazowego drugiej realizacji do zera,
+to $B^\top B=A^\top A$. Stąd
+$(BA^{-1})^\top(BA^{-1})=I_n$,
+czyli przekształcenie ortogonalne $BA^{-1}$
+przenosi pierwszą realizację na drugą.
+Na koniec standardowy sympleks
+$\{t\in\mathbb R^n:t_i\ge0,\ \sum_{i=1}^{n}t_i\le1\}$
+ma objętość $1/n!$, a odwzorowanie $t\mapsto At$
+mnoży objętość przez $|\det A|=\sqrt{\det Q}$.
+\end{proof}
+
+\begin{wniosek}[Szczególne wymiary]
+Dla $n=2$ kryterium Grama jest równoważne
+ścisłym nierównościom trójkąta.
+Dla $n\ge3$ spełnienie ścisłych nierówności
+trójkąta na każdej trójkątnej ścianie
+nie musi wystarczać do realizacji sympleksu.
+\end{wniosek}
+\begin{proof}
+Dla $n=2$ oznaczmy $a=\ell_{01}$, $b=\ell_{02}$,
+$c=\ell_{12}$. Ponieważ $a,b>0$, dodatnia
+określoność jest równoważna
+$a^2b^2-(a^2+b^2-c^2)^2/4>0$.
+Po wyciągnięciu pierwiastków dostajemy
+$|a^2+b^2-c^2|<2ab$, co z kolei jest równoważne
+$|a-b|<c<a+b$.
+Dla $n=3$ weźmy trzy punkty bazowe tworzące
+równoboczny trójkąt o boku jeden. Czwarty punkt
+miałby być od każdego z tych trzech punktów
+odległy o $r=11/20$. Wszystkie trójkątne ściany
+są niezdegenerowane, gdyż $2r>1$.
+Rzut ortogonalny czwartego punktu na płaszczyznę
+trójkąta musiałby być równo odległy od jego
+wierzchołków, czyli byłby środkiem okręgu opisanego.
+Promień tego okręgu wynosi $1/\sqrt3>11/20$.
+W przestrzeni euklidesowej żadna taka realizacja
+nie może więc istnieć.
+
+Dla $n>3$ rozszerzamy te dane na wszystkie krawędzie
+do dodatkowych wierzchołków, przyjmując ich długości
+równe jeden. Wszystkie trójkątne ściany nadal
+spełniają ścisłe nierówności, lecz realizacja
+niemożliwej ściany trójwymiarowej pozostaje niemożliwa.
+\end{proof}
+
+\section{Skończone kompleksy euklidesowe i ich metryka}
+\label{sec:dgr-euclidean-complexes}
+
+\begin{definicja}[Skończony kompleks symplicjalny z metrykami euklidesowymi]
+\label{def:dgr-euclidean-complex}
+Niech $K$ będzie niepustym skończonym spójnym
+kompleksem symplicjalnym. Każdej jego krawędzi
+przypisujemy długość dodatnią. Zakładamy,
+że dla każdego sympleksu wymiaru co najmniej jeden
+dane te spełniają kryterium
+twierdzenia \ref{thm:dgr-simplex-gram}.
+Punkty pojedynczych $0$-sympleksów mają metrykę
+jednopunktową. Każdemu sympleksowi przyporządkowujemy
+realizujący go euklidesowy sympleks.
+Na wspólnej ścianie realizacje są identyfikowane
+przez izometrię afiniczną zachowującą oznaczenia
+wierzchołków. Dla $x,y\in |K|$ określamy
+\[
+ d_\ell(x,y)=\inf\left\{
+   \sum_{j=1}^{m}d_{\sigma_j}(x_{j-1},x_j):
+   m\ge1,\ x_0=x,\ x_m=y,\
+   x_{j-1},x_j\in|\sigma_j|,\ \sigma_j\in K
+ \right\},
+\]
+gdzie $d_{\sigma_j}$ jest metryką euklidesową
+realizacji sympleksu $\sigma_j$.
+Łącząc kolejne punkty odcinkami w tych sympleksach,
+otrzymujemy łamane sympleksowe.
+\end{definicja}
+
+Identyfikacja wspólnych ścian jest zgodna,
+bo długości wszystkich ich krawędzi są takie same,
+a jednoznaczność z twierdzenia
+\ref{thm:dgr-simplex-gram} dotyczy także
+poszczególnych ścian. Złożenie identyfikacji
+na mniejszej ścianie zachowuje wszystkie jej
+oznaczenia, więc jest identycznością przy porównaniu
+dwóch realizacji tej samej ściany.
+
+\begin{twierdzenie}[Metryka długości i zupełność]
+\label{thm:dgr-euclidean-length}
+Funkcja $d_\ell$ jest metryką zgodną z topologią
+realizacji $|K|$. Przestrzeń $(|K|,d_\ell)$ jest zwarta,
+zupełna i geodezyjna.
+\end{twierdzenie}
+\begin{proof}
+Spójność skończonej realizacji daje spójność
+szkieletu jednowymiarowego: gdyby jego wierzchołki
+dzieliły się na co najmniej dwie składowe,
+każdy sympleks leżałby w jednej z nich, a odpowiednie
+podkompleksy byłyby rozłącznymi zbiorami domkniętymi
+o sumie $|K|$, wbrew spójności.
+Każdy punkt można połączyć odcinkiem z wierzchołkiem
+swojego sympleksu. Zatem infimum jest skończone
+dla dowolnej pary punktów. Symetria i nierówność
+trójkąta wynikają z odwracania i składania łamanych.
+
+Rozważmy standardową realizację barycentryczną
+$|K|\subset\mathbb R^{V(K)}$.
+Na każdym niezdegenerowanym sympleksie dodatnie
+wartości szczególne liniowej części odwzorowania
+afinicznego do realizacji długościowej dają
+stałe porównujące długości odcinków.
+Biorąc minimum i maksimum ze skończenie wielu
+sympleksów o dodatnim wymiarze, dostajemy $c,C>0$
+takie, że dla każdych $x,y$ w jednym sympleksie
+\[
+ c\|x-y\|\le d_\sigma(x,y)\le C\|x-y\|.
+\]
+Dla sympleksów punktowych warunek jest automatyczny;
+jeśli cały kompleks jest punktem, twierdzenie
+jest oczywiste. Sumując dolne oszacowanie po
+łamanej otrzymujemy
+$d_\ell(x,y)\ge c\|x-y\|$.
+Zatem metryka jest dodatnio określona,
+a identyczność do standardowej realizacji
+jest ciągła.
+
+Jeżeli $x_m\to x$ w standardowej realizacji,
+a $d_\ell(x_m,x)$ nie dąży do zera,
+można wybrać podciąg o odległości od $x$
+ograniczonej od dołu przez dodatnią liczbę.
+Ze skończoności kompleksu dalszy podciąg
+leży w jednym domkniętym sympleksie,
+który zawiera również $x$. Górne oszacowanie
+$d_\ell(x_m,x)\le d_\sigma(x_m,x)\le C\|x_m-x\|$
+daje sprzeczność. Topologie są zatem zgodne,
+a zwartość standardowej realizacji daje zwartość
+i zupełność metryki $d_\ell$.
+
+Pozostaje geodezyjność. Ustalmy różne punkty $x,y$
+i oznaczmy $d=d_\ell(x,y)>0$. Dla każdego $m\ge1$
+wybieramy łamaną od $x$ do $y$ o łącznej długości
+euklidesowych odcinków $L_m\in[d,d+1/m)$
+oraz parametryzujemy ją proporcjonalnie do tej długości
+na przedziale $[0,1]$ (odcinki zerowej długości pomijamy).
+Parametryzacja $\gamma_m\colon[0,1]\to|K|$
+jest $L_m$-lipschitzowska względem $d_\ell$:
+pomiędzy dowolnymi dwoma parametrami
+jej fragment jest dopuszczalną łamaną
+o odpowiedniej długości. Mamy więc rodzinę
+jednakowo jednostajnie ciągłą o wartościach w zwartej
+przestrzeni metrycznej. Wybieramy diagonalnie podciąg,
+który jest zbieżny w każdym punkcie ustalonego
+przeliczalnego gęstego podzbioru $[0,1]$.
+Dla dowolnego $\varepsilon>0$ wybieramy z tego
+podzbioru skończoną $\varepsilon/(6(d+1))$-sieć
+przedziału. Jednostajny warunek Lipschitza i zbieżność
+w skończenie wielu węzłach sieci dają własność Cauchy'ego
+w metryce supremum: porównując węzeł sieci z dowolnym
+parametrem, uzyskujemy dwa błędy mniejsze niż
+$\varepsilon/6$, a dla dostatecznie późnych wyrazów
+różnica w węźle jest mniejsza niż $\varepsilon/3$.
+Zupełność przestrzeni docelowej daje więc jednostajną
+granicę $\gamma$, dla której
+$\gamma(0)=x,\ \gamma(1)=y$ oraz
+\[
+ d_\ell(\gamma(s),\gamma(t))\le d\,|s-t|
+ \qquad(s,t\in[0,1]).
+\]
+Dla $0\le s\le t\le1$ z nierówności trójkąta
+oraz powyższego oszacowania wynika
+\[
+ \begin{split}
+ d&\le d_\ell(x,\gamma(s))+
+         d_\ell(\gamma(s),\gamma(t))+
+         d_\ell(\gamma(t),y)\\
+  &\le ds+d(t-s)+d(1-t)=d.
+ \end{split}
+\]
+Wszystkie trzy oszacowania są równościami,
+zwłaszcza $d_\ell(\gamma(s),\gamma(t))=d(t-s)$.
+Po zmianie parametru z $[0,1]$ na $[0,d]$
+otrzymujemy geodezyjny odcinek. Dla $x=y$
+bierzemy drogę stałą.
+\end{proof}
+
+\begin{stwierdzenie}[Porównanie zgodnych metryk na tym samym kompleksie]
+\label{prop:dgr-metric-comparison}
+Niech $\ell,\ell'$ będą dwoma układami danych
+metrycznych na skończonym spójnym kompleksie $K$.
+Dla każdego sympleksu o dodatnim wymiarze
+niech $Q_\sigma,Q'_\sigma$ będą jego macierzami
+Grama przy tym samym wyborze wierzchołka bazowego
+i uporządkowaniu pozostałych wierzchołków.
+Jeśli dla pewnych $0<a\le b<\infty$ zachodzą
+nierówności form kwadratowych
+\[
+ a^2Q_\sigma\le Q'_\sigma\le b^2Q_\sigma
+\]
+na wszystkich takich sympleksach, to
+\[
+ a d_\ell(x,y)\le d_{\ell'}(x,y)\le b d_\ell(x,y)
+ \qquad\text{dla wszystkich }x,y\in |K|.
+\]
+Takie dodatnie stałe zawsze istnieją dla
+ustalonej pary metryk na skończonym kompleksie.
+\end{stwierdzenie}
+\begin{proof}
+Jeśli punkty leżą w sympleksie $\sigma$, różnica
+ich współrzędnych barycentrycznych poza wierzchołkiem
+bazowym daje wektor $w$ w przestrzeni
+o wymiarze $\dim\sigma$. Kwadraty długości
+odcinka w obu metrykach to odpowiednio
+$w^\top Q_\sigma w$ i $w^\top Q'_\sigma w$.
+Stąd długości odcinków różnią się co najwyżej
+o wskazane czynniki $a,b$. Sumujemy po
+dowolnej łamanej, a następnie bierzemy infimum.
+Każda para dodatnio określonych form kwadratowych
+daje stałe porównania na sferze jednostkowej,
+gdzie iloraz form jest dodatni i ciągły.
+Skończenie wiele sympleksów pozwala wybrać
+wspólne minimum i maksimum tych stałych.
+\end{proof}
+
+\begin{uwaga}
+Jednostajna kontrola tych stałych dla rodziny
+triangulacji to silniejsze założenie niż
+porównywalność długości samych krawędzi.
+W trójkącie można zachować porównywalne długości
+wszystkich trzech krawędzi, a zarazem zbliżać
+kształt do zdegenerowanego. Zastosowania
+aproksymacyjne wymagają kontroli geometrii
+sympleksów, a nie tylko ich średnic.
+\end{uwaga}
+
+\begin{przyklad}[Metryka grafu a metryka kompleksu]
+\label{ex:dgr-square-shortcut}
+Podzielmy kwadrat jednostkowy przekątną od
+$(0,0)$ do $(1,1)$, przypisując wszystkim krawędziom
+ich długości euklidesowe. Odległość od
+$(1,0)$ do $(0,1)$ w metryce całego kompleksu
+wynosi $\sqrt2$: odcinek przecina przekątną i jest
+łamany na dwa odcinki leżące w dwóch trójkątach.
+Każda łamana łącząca te punkty ma długość nie
+mniejszą niż ich odległość euklidesowa.
+W metryce grafu krawędziowego odległość wynosi
+$2$: każdy z tych wierzchołków jest połączony
+z dwoma wierzchołkami przekątnej, a najkrótsza
+droga krawędziowa przebiega przez jeden z nich.
+\end{przyklad}
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[scale=2.2]
+ \draw[fill=blue!7] (0,0)--(1,0)--(1,1)--cycle;
+ \draw[fill=green!7] (0,0)--(1,1)--(0,1)--cycle;
+ \draw[very thick,orange!85!black] (1,0)--(0,0)--(0,1);
+ \draw[very thick,blue!70!black,dashed] (1,0)--(0,1);
+ \foreach \x/\y/\lab/\pos in {0/0/A/below left,1/0/B/below right,1/1/C/above right,0/1/D/above left}
+  \fill (\x,\y) circle(.025) node[\pos]{$\lab$};
+ \node[anchor=west,orange!85!black] at (1.3,.65) {droga po szkielecie: $2$};
+ \node[anchor=west,blue!70!black] at (1.3,.35) {droga w kompleksie: $\sqrt2$};
+\end{tikzpicture}
+\caption{Przekątna przecinająca dwa trójkąty
+skraca drogę względem metryki szkieletu.}
+\label{fig:dgr-square-shortcut}
+\end{figure}
+
+\section{Metryczne triangulacje powierzchni i lokalne stożki}
+\label{sec:gw-tri-metric}
+
+Do samej triangulacji topologicznej lub PL nie jest
+przypisana długość krawędzi ani kąt przy wierzchołku.
+Możemy jednak zadać takie dane w sposób zgodny ze
+sklejaniem trójkątów.
+
+\begin{definicja}[Euklidesowa triangulacja metryczna]
+\label{def:gw-tri-metric}
+Niech $K$ będzie skończonym, spójnym kompleksem
+symplicjalnym triangulującym powierzchnię zamkniętą,
+a $E(K)$ jego zbiorem krawędzi.
+Nadajmy każdej krawędzi $e\in E(K)$ długość $\ell(e)>0$,
+tak aby na każdym trójkącie trzy długości spełniały
+ścisłe nierówności trójkąta.
+Każdy trójkąt realizujemy wówczas jako
+niezdegenerowany trójkąt w płaszczyźnie euklidesowej,
+o trzech wskazanych długościach boków.
+Wzdłuż wspólnego boku dwóch trójkątów stosujemy
+izometrię odcinków odpowiadającą identyfikacji końców
+w $K$. Każdej łamanej złożonej ze skończenie wielu
+odcinków biegnących w poszczególnych trójkątach
+przypisujemy sumę ich długości euklidesowych.
+Metryką długości $d_\ell$ na realizacji $|K|$
+nazywamy funkcję, której wartość $d_\ell(x,y)$
+jest infimum takich długości po wszystkich
+łamanych łączących $x$ z $y$. Łamane mogą
+przecinać wnętrza trójkątów, więc nie ograniczamy
+się do dróg w metrycznym grafie krawędziowym.
+Wartość $\ell(e)$ jest długością odcinka stanowiącego
+krawędź, a niekoniecznie odległością jej końców
+w całej powierzchni.
+\end{definicja}
+
+\begin{twierdzenie}[Metryka i zgodność topologii]
+\label{thm:gw-tri-metric}
+Dane z definicji \ref{def:gw-tri-metric}
+wyznaczają metrykę $d_\ell$, zgodną z topologią
+realizacji $|K|$. Jest ona zupełna.
+\end{twierdzenie}
+\begin{proof}
+Dzięki ścisłym nierównościom trójkąta każdy
+trójkąt spełnia kryterium Grama, a identyfikacje
+na wspólnych bokach są izometryczne.
+Jest to więc szczególny przypadek definicji
+\ref{def:dgr-euclidean-complex}. Ponieważ
+metryka odcinków w tym przypadku jest
+metryką wybranych trójkątów euklidesowych,
+formuła infimum po łamanych jest dokładnie
+formułą z tej definicji. Wnioski wynikają
+z twierdzenia \ref{thm:dgr-euclidean-length}.
+\end{proof}
+
+Dla $\theta>0$ przez euklidesowy stożek o kącie
+$\theta$ rozumiemy przestrzeń otrzymaną z
+$[0,\infty)\times(\mathbb R/\theta\mathbb Z)$
+przez utożsamienie wszystkich punktów o pierwszej
+współrzędnej zero. Poza wierzchołkiem ma ona
+lokalnie metrykę euklidesową we współrzędnych
+biegunowych $(r,\varphi)$, z kwadratem elementu długości
+$ds^2=dr^2+r^2d\varphi^2$; metrykę odległości określamy przez
+infimum długości dróg, dopuszczając przejście
+przez wierzchołek. Równoważnie można skleić
+cyklicznie sektory euklidesowe o kątach z przedziału
+$(0,\pi)$, których suma wynosi $\theta$.
+
+\begin{stwierdzenie}[Lokalna geometria wierzchołka]
+\label{prop:gw-tri-cone}
+W euklidesowej metrycznej triangulacji
+powierzchni zamkniętej wierzchołek $v$ ma
+otoczenie lokalnie izometryczne z otoczeniem
+wierzchołka euklidesowego stożka o kącie
+\[
+\theta_v=\sum_{\substack{\sigma\in K,\ v\in\sigma\\\dim\sigma=2}}
+\angle_\sigma(v),
+\]
+gdzie $\angle_\sigma(v)$ jest kątem
+trójkąta $\sigma$ przy $v$.
+Poza wierzchołkami powierzchnia jest lokalnie
+euklidesowa.
+\end{stwierdzenie}
+\begin{proof}
+Wewnątrz trójkąta lokalny model jest otwartym
+podzbiorem płaszczyzny. W środku krawędzi
+dwa przylegające trójkąty mają wspólny bok
+i można je rozłożyć po przeciwnych stronach
+jego obrazu w płaszczyźnie, uzyskując
+lokalne euklidesowe otoczenie.
+
+Przy wierzchołku $v$ wybieramy promień $R>0$
+mniejszy od odległości $v$ do przeciwległego
+boku w każdym z przyległych trójkątów.
+Możemy to zrobić, ponieważ trójkąty są
+niezdegenerowane i jest ich skończenie wiele.
+W każdym trójkącie obszar w odległości
+euklidesowej mniejszej niż $R$ od $v$
+jest sektorem o kącie $\angle_\sigma(v)$.
+Ogniwo $v$ jest cyklem, dlatego sektory
+sklejają się kolejno po promieniach,
+tworząc stożek o kącie równym sumie tych kątów,
+obcięty na promieniu $R$.
+Sklejenia są izometriami na promieniach.
+Odległość radialna od wierzchołka jest
+na każdym sektorze funkcją 1-lipschitzowską,
+więc każda łamana wychodząca z tego
+otoczenia z punktu o promieniu $r<R/3$
+i wracająca do punktu o promieniu najwyżej $r$
+ma długość co najmniej $2(R-r)$.
+Łamana biegnąca przez $v$ ma długość co najwyżej
+$2r<2(R-r)$. Zatem w dostatecznie małym
+otoczeniu wierzchołka skrócenie przez opuszczenie
+modelu stożkowego nie jest możliwe
+i metryka zgadza się lokalnie z jego metryką.
+Analogicznie dla punktów wewnątrz trójkąta
+oraz wewnątrz krawędzi wybieramy mniejsze
+otoczenia w euklidesowym modelu, aby drogi
+opuszczające model były dłuższe.
+\end{proof}
+
+Liczba $2\pi-\theta_v$ jest defektem kątowym
+wierzchołka. Będzie podstawą definicji dyskretnej
+krzywizny powierzchni w rozdziale
+\atlasref{DGR-02::ch:gw-discrete-surface-geometry}{o dyskretnej geometrii powierzchni}. W szczególności nie
+należy utożsamiać jej z krzywiznami grafowymi
+z rozdziału \atlasref{DGR-07::ch:gw-discrete-curvature}{o krzywiźnie grafów}:
+zależy od metryki trójkątów, nie tylko od
+abstrakcyjnego szkieletu.
+
+\begin{przyklad}[Trójkąty równoboczne na czworościanie]
+W triangulacji sfery przez brzeg czworościanu
+z jednostkowymi długościami wszystkich krawędzi
+przy każdym wierzchołku spotykają się trzy
+trójkąty równoboczne o kątach $\pi/3$.
+Stąd $\theta_v=\pi$ i defekt kątowy w każdym
+wierzchołku wynosi $\pi$.
+W triangulacji płaskiego otoczenia przez sześć
+trójkątów równobocznych przy wierzchołku
+suma kątów wynosi $2\pi$, a defekt znika.
+\end{przyklad}

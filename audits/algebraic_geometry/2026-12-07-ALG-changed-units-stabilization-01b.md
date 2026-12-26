@@ -1,0 +1,28 @@
+# ALG — pierwsza czysta stabilizacja lokalna, partia B (07.12.2026)
+
+Migawka 695da37719053725092377c236779275ef3c62a3. Porównanie z dec1401660188dfc4ea382140fb359efc052b428 wyznaczyło środowiska zawierające zmienione wiersze. Odczytano ich treść z aktualnych źródeł oraz związane tezy i kontekst; nie powtarzano pełnych audytów E3/DG-01.
+
+| Rozdział | Środowiska ze zmienionymi wierszami | Wynik |
+|---|---:|---|
+| ALG-16 | 5 | PASS |
+| ALG-19 | 4 | PASS |
+| ALG-21 | 2 | PASS |
+| ALG-22 | 8 | PASS |
+| ALG-23 | 1 | PASS |
+| ALG-24 | 3 | PASS |
+| Razem | 23 | 6/6 |
+
+Dodatkowo rozliczono tekst poza środowiskami: ALG-19 w.2913–2918 (Chow/GAGA), ALG-22 w.771 (model wolny i iloczyn tensorowy), ALG-24 w.1305–1306 (zakres konstrukcji Hilbert/Quot).
+
+## Odczyt lokalny
+
+- ALG-16, blob 9a550408185710ac8361c158683d2cd7cbcfe3c4: w.873–974,1226–1349,2011–2161,2196–2317. Przedstawienie stopniowane: b≥a, także n=0 i nieujemny stopień; sekcje globalne dla dużych stopni: jądro A_+-torsyjne znika w dostatecznie wysokim stopniu, surjektywność pochodzi z H¹ jądra. Normalizacja jednorodna i oszacowanie funkcji Hilberta przez dwa wielomiany stopnia r−1; rozszerzenie algebraiczne zachowuje wymiary części jednorodnych i wymiar Krulla przez całkowitość i iniektywność. Kryterium zanurzenia: skończoność nad otoczeniami punktów zamkniętych, włókno artinowskie o zerowej przestrzeni kostycznej jest k, Nakayama dla kojądra R→B. W lemacie generowania: homotopia Koszula poza x daje ściągalność bez płaskości F; acykliczność homologii i ciągi dokładne przenoszą H¹(B⁰) do zerowej H^{n+1}(B^{-n}); rozszerzenie do domknięcia algebraicznego i wierna płaskość zapewniają zejście. Bez zmian.
+- ALG-19, blob cf28b282a59d8fd69a521ee7f6c4c79951541b5b: w.694–827,1446–1492,1781–1868,2088–2156,2894–2925. Stopień [n]: obfitość cofnięcia wyklucza włókna dodatniego wymiaru, skończony obraz ma pełny wymiar, współczynnik wiodący po obrazie prostym wynosi dc, a po cofnięciu cn^{2g}; dla g=0 kojądro Q=0. Filtracja pierwsza i porównanie kohomologii po zanurzeniu zamkniętym prawidłowe. W przykładzie Picarda acykliczność dotyczy O addytywnego, znak kobrzegu zgodny z konwencją. W dowodzie polaryzacji płaska zmiana bazy i wzór projekcji dają dwa opisy tego samego obrazu prostego, wyznacznik daje N^d trywialną, sprzeczność z obfitością. Uzupełniony argument Poincarégo: v jest surjektywny, po rozszerzeniu do algebraicznie domkniętego K każde włókno ma punkt i jest translacją jądra; addytywność trdeg daje dim A−dim B^vee, redukcja nie zmienia wymiaru, składowe jądra równowymiarowe. Przecięcie schematowe jest podschematem skończonego jądra v∘i, a jądro dodawania jest z nim izomorficzne przez b↦(b,−i(b)). Skończoność i pełny wymiar dają izogenię. Przypadki B=0 oraz B=A nie wymagają wyjątku. Kryterium Riemanna pozostaje jawnie cytowane. Bez zmian.
+- ALG-21, blob a662663f7a7bdba2b60d75cf179a439001e70709: w.2861–2941,4001–4081. Otwarty przeciwobraz mapy afinicznej zawiera orbitę wyróżnioną; niepuste domknięte niezmiennicze dopełnienie musiałoby zawierać domknięcie orbity, w tym punkt wyróżniony. Składanie kocharakterów zachowuje kolejność morfizmów. Gładkość daje regularność lokalną, wymiar stycznej n−d+#H(P)≤n i #H(P)≥d wymusza równość; dualna baza krat daje stożek regularny, także d=0,n. Bez zmian.
+- ALG-22, blob eadcf2bc22b3cd529554f3e3d3ebe99c9d060a31: w.326–338,657–676,800–825,913–980,1041–1085,1115–1172,1174–1255,1395–1486. Różniczka prezentacji zeruje I² i jest A-liniowa. Parowanie składników kwadratu różniczki symplicjalnej ma przeciwne znaki; wolność modeli i ograniczenie z góry wystarczają do pochodnego iloczynu tensorowego. Dla zupełnego przecięcia ogólna regularność Koszula pochodzi z cytowanego 062F, lokalne kryterium ALG-17 nie jest stosowane poza hipotezami. Po zastosowaniu iloczynu tensorowego do prezentacji I pierwsza mapa jest zerowa i I/I²≅A^c, również c=0. Przykład podwójnego punktu i kontrprzykład zmiany bazy zachowano rachunkowo. Płaskość podniesienia z wolności, nilpotentności i identyfikacji IE=j(M); przeszkoda afiniczna z dokładności Ext¹→Ext¹→Ext², zgodność działania i redukcji. Globalne pogrubienie jest schematem na mocy cytowanego wyniku, dokładność sekcji na afinicznych wynika z acykliczności, pochodne sprzężenie przenosi Ext na włókno specjalne. Bez zmian.
+- ALG-23, blob d2d1ce5a8eb8edcaa580bc49705aad5d025a5bc9: w.913–1067. Warunek 3 płaskości nad liczbami dualnymi nie wymaga skończonego generowania. Podniesienie jądra i odwrotna konstrukcja przez q(b)=φ(a) są zgodne na kiełkach, płaskość z ker ε=im ε. Skalowanie obejmuje λ=0, dodawanie przez produkt włóknisty D×_k D i redukcję ε1,ε2→ε. Bez zmian.
+- ALG-24, blob a882b4e434f2489d6eaab7e4a839c5bb09291572: w.614–688,960–1056,1299–1335,1382–1420. Skończone pokrycie afiniczne i dokładność iloczynu tensorowego nad ciałem zachowują jądro różnicy ograniczeń; zgodność z komodułem jest schematowa. Płaska zmiana ciała zachowuje niezmienniki, relacja wymiarów orbit wyklucza drugą orbitę w stabilnym włóknie. Quot daje schemat prezentacji, nie automatycznie moduli; g=α₂^{-1}φ_mα₁ i działanie przez g^{-1} zgodne. Bez zmian.
+
+## Status
+
+W odczytanym zakresie brak nowych koniecznych korekt. TeX niezmieniony. Razem z raportem 01a: 71 środowisk zawierających zmienione wiersze, 12/12 rozdziałów pierwszej stabilizacji. Licznik nie jest liczbą dowodów ani pełnych audytów. Nie ponawiano rachunków historycznych przykładów, jeśli zmiana ich nie dotyczyła. Cytowane wyniki zewnętrzne przyjęto zgodnie z wcześniejszym rozliczeniem, bez nowej weryfikacji ich pełnych dowodów. Druga stabilizacja i sceptyczny odbiór nadal otwarte; CI, manifesty, resolver i PDF nieodebrane. Następnie druga czysta stabilizacja ALG-04/06–10, później ALG-16/19/21–24.

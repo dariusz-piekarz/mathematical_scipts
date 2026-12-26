@@ -1,0 +1,7 @@
+# AT-35 — druga lokalna korekta składu
+
+09.12.2026. Resolver 48274604868 na 8396ab4: PASS, 36 rozdziałów, 1211 wychodzących i 64 przychodzące odsyłacze, errors=[], external_unqualified_review=0. Globalne CI 48274653188 na 0c0a0cc: walidacja żądania, struktura, 7 testów audytora i 219 regresji PASS; potrójna kompilacja zakończona, bramka overfull hbox ponownie FAIL (1.51068 pt, wiersze 2475–2488). Pierwsza zmiana pojedynczego słowa nie rozwiązała problemu.
+
+Commit 7b5b6f127dc7c7a5951dd87e03944ce28608202e, blob 464d3402ff0042118c3c1fdfc5299170dffec643: przeformułowano i rozdzielono wyłącznie końcowy akapit komentarza do fact:at-equiv-stable-burnside, zachowując wskazanie źródła Greenlees–May, zakres izomorfizmu, transfery i stopnie, wniosek o współczynnikach sfery i rozróżnienie właściwej oraz zwykłej stabilizacji. Bez zmiany etykiet, tez, dowodów, przykładów i celów odsyłaczy; odwrócenie pojedynczej zamiany akapitu odtwarza poprzedni blob. Nie zmieniono tolerancji składu ani bramek. Nie powtarzano stabilizacji merytorycznych.
+
+Resolver 48275940491 w toku; osobny znacznik globalnego CI 24289b6df2aa9f55a24f65afc7472d4f702b57f8, reviewed_sha=7b5b6f127dc7c7a5951dd87e03944ce28608202e. W chwili pierwszego odczytu brak ID nowego globalnego przebiegu. Odbiór PDF, P2, formalne E3/DG-01 i pozostały globalny skan archiwów otwarte. ITER6 nietknięty. Następnie odczytać wyniki i artefakty; nie uznawać korekty składu za PASS bez dowodu.

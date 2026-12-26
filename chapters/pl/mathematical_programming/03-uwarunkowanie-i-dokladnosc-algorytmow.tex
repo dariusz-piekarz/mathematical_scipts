@@ -1,0 +1,826 @@
+% PRMO-03
+\chapter{Uwarunkowanie i dokładność algorytmów}
+\label{prmo:ch:conditioning-and-accuracy}
+\providecommand{\atlasref}[2]{#2}
+
+Teoretyczny algorytm
+może określać kolejne
+punkty za pomocą
+dokładnych operacji
+na liczbach rzeczywistych.
+W obliczeniach dysponujemy
+skończoną precyzją,
+a ponadto dane problemu
+same mogą być przybliżone.
+Rozróżniamy więc
+wrażliwość zagadnienia
+na zaburzenia danych,
+dokładność realizacji
+algorytmu oraz
+matematyczne świadectwo
+jakości wyniku.
+
+\section{Uwarunkowanie problemu i układów liniowych}
+
+Niech \(P\) i \(Z\)
+będą przestrzeniami
+unormowanymi, a
+\(S:V\to Z\), \(V\subseteq P\),
+odwzorowaniem rozwiązującym
+pewne zadanie.
+Na przykład \(p\in V\)
+może oznaczać wektor
+prawej strony,
+a \(S(p)\) rozwiązanie
+układu liniowego.
+W optymalizacji odwzorowanie
+rozwiązania może być
+wielowartościowe;
+poniższa definicja dotyczy
+przypadku jednoznacznego.
+
+\begin{definicja}[Lokalne uwarunkowanie bezwzględne]
+\label{prmo:def:local-conditioning}
+Dla \(p\in V\)
+będącego punktem skupienia
+zbioru \(V\) definiujemy
+\[
+ \operatorname{cond}(S,p)=
+ \limsup_{\substack{q\to p,\ q\in V\\q\ne p}}
+       \frac{\|S(q)-S(p)\|_Z}{\|q-p\|_P}.
+\]
+Jeżeli \(p\ne0\)
+oraz \(S(p)\ne0\),
+względne uwarunkowanie
+definiujemy jako
+\[
+ \operatorname{cond}_{\mathrm{rel}}(S,p)=
+ \frac{\|p\|_P}{\|S(p)\|_Z}
+                       \operatorname{cond}(S,p).
+\]
+\end{definicja}
+
+Jeżeli \(V\) jest otwarty
+i \(S\) różniczkowalne
+w sensie Frécheta
+w punkcie \(p\),
+to \(\operatorname{cond}(S,p)=\|DS(p)\|\).
+Istotnie, reszta po
+odjęciu części liniowej
+jest \(o(\|q-p\|_P)\),
+co daje nierówność
+w jedną stronę.
+Wybierając \(q=p+th\)
+dla dowolnego \(h\in P\)
+z \(\|h\|_P=1\)
+i \(t\to0^+\),
+otrzymujemy dolną granicę
+\(\|DS(p)h\|_Z\);
+supremum względem
+\(h\) daje równość.
+
+Uwarunkowanie zależy
+od wybranego problemu,
+norm i parametryzacji
+danych, a nie od
+konkretnej metody
+rozwiązania.
+Algorytm może działać
+niestabilnie nawet wtedy,
+gdy zadanie jest
+dobrze uwarunkowane.
+Z kolei stabilny algorytm
+nie usuwa wrażliwości
+źle uwarunkowanych danych.
+
+Dla odwracalnej
+\(A\in\mathbb R^{n\times n}\)
+ustalamy normę
+\(\|\cdot\|_s\) wektorów
+dla \(s\in\{1,2,\infty\}\)
+i odpowiadającą
+indukowaną normę macierzy.
+Wskaźnik
+\[
+ \kappa_s(A)=\|A\|_{s\to s}\|A^{-1}\|_{s\to s}
+\]
+zdefiniowano w
+\atlasref{LA-18::def:lin-matrix-conditioning}{LA-18: definicji wskaźnika uwarunkowania}.
+Dla normy euklidesowej
+\(\kappa_2(A)=\sigma_1(A)/\sigma_n(A)\),
+gdzie
+\(\sigma_1(A)\geq\cdots\geq\sigma_n(A)>0\)
+są wartościami osobliwymi.
+Porównaj
+\atlasref{LA-18::prop:lin-matrix-conditioning-distance}{LA-18: stwierdzenie o odległości od osobliwości}.
+Wrażliwość rozwiązania
+na zaburzenia macierzy
+i prawej strony określono
+w
+\atlasref{LA-18::thm:lin-matrix-perturbation}{LA-18: twierdzeniu o zaburzeniu danych układu}.
+
+\section{Residuum, błąd wsteczny i błąd rozwiązania}
+
+Niech \(Ax=b\)
+będzie układem
+z odwracalną macierzą
+\(A\in\mathbb R^{n\times n}\)
+i \(b\in\mathbb R^n\).
+Dla przybliżenia
+\(\widehat x\in\mathbb R^n\)
+definiujemy residuum
+\(r=b-A\widehat x\).
+W tym podrozdziale
+\(\|\cdot\|\) oznacza
+normę wektorową
+\(\|\cdot\|_s\)
+lub indukowaną z niej
+normę macierzy.
+
+\begin{stwierdzenie}[Residuum i błąd względny]
+\label{prmo:prop:residual-forward-error}
+Jeżeli \(b\ne0\),
+to
+\[
+ \frac{1}{\kappa_s(A)}\frac{\|r\|}{\|b\|}
+ \leq\frac{\|x-\widehat x\|}{\|x\|}
+ \leq\kappa_s(A)\frac{\|r\|}{\|b\|}.
+\]
+Dla dowolnego \(b\)
+także
+\[
+ \|x-\widehat x\|\leq\|A^{-1}\|\|r\|.
+\]
+\end{stwierdzenie}
+\begin{proof}
+Oznaczmy \(e=x-\widehat x\).
+Wtedy \(Ae=r\),
+więc
+\(\|e\|\leq\|A^{-1}\|\|r\|\)
+oraz
+\(\|r\|\leq\|A\|\|e\|\).
+Ponadto
+\[
+ \|b\|\leq\|A\|\|x\|,
+ \qquad \|x\|\leq\|A^{-1}\|\|b\|.
+\]
+Jeżeli \(b\ne0\),
+to \(x\ne0\).
+Dzieląc pierwsze
+oszacowania przez
+\(\|x\|\) i stosując
+drugą parę nierówności
+otrzymujemy obie granice.
+\end{proof}
+
+\begin{definicja}[Względny błąd wsteczny układu]
+\label{prmo:def:backward-error}
+Dla \(b\ne0\)
+i \(\widehat x\in\mathbb R^n\)
+definiujemy
+\[
+ \eta=
+ \inf\left\{\varepsilon\geq0:
+ \begin{array}{l}
+  \exists E\in\mathbb R^{n\times n},  \exists d\in\mathbb R^n,\\
+  (A+E)\widehat x=b+d,\\
+  \|E\|\leq\varepsilon\|A\|,  \|d\|\leq\varepsilon\|b\|
+ \end{array}\right\}.
+\]
+\end{definicja}
+
+Mały błąd wsteczny
+oznacza, że obliczony
+wektor jest dokładnym
+rozwiązaniem układu
+o nieznacznie zaburzonych
+danych.
+Nie wymaga się, aby
+zaburzona macierz
+pozostała odwracalna.
+Dla wystarczająco małych
+zaburzeń odwracalność
+wynika jednak z
+twierdzenia z LA-18.
+
+\begin{twierdzenie}[Dokładna norma błędu wstecznego]
+\label{prmo:thm:backward-error-formula}
+Dla normy euklidesowej
+i indukowanej normy
+operatorowej przy
+\(b\ne0\) zachodzi
+\[
+ \eta=\frac{\|r\|}
+            {\|A\|\|\widehat x\|+\|b\|}.
+\]
+\end{twierdzenie}
+\begin{proof}
+Jeżeli \(E,d\)
+spełniają warunki definicji,
+to
+\(r=E\widehat x-d\).
+Stąd
+\[
+ \|r\|\leq\|E\|\|\widehat x\|+\|d\|
+       \leq\varepsilon(\|A\|\|\widehat x\|+\|b\|).
+\]
+Otrzymujemy oszacowanie
+od dołu dla \(\eta\).
+Jeżeli \(\widehat x=0\),
+to \(r=b\),
+a wybór \(E=0\),
+\(d=-b\) realizuje
+\(\varepsilon=1\).
+W przeciwnym przypadku
+oznaczmy
+\(D_0=\|A\|\|\widehat x\|+\|b\|\).
+Wybierzmy
+\[
+ E=\frac{\|A\|}{D_0}
+          \frac{r\widehat x^{\mathsf T}}{\|\widehat x\|},
+ \qquad
+ d=-\frac{\|b\|}{D_0}r.
+\]
+Wtedy
+\[
+ E\widehat x-d=
+ \frac{\|A\|\|\widehat x\|+\|b\|}{D_0}r=r.
+\]
+Norma operatorowa
+macierzy rzędu co najwyżej
+jeden \(uv^{\mathsf T}\)
+wynosi \(\|u\|\|v\|\):
+nierówność wynika
+z nierówności
+Cauchy'ego--Schwarza,
+a równość dla \(v\ne0\)
+otrzymujemy na
+\(v/\|v\|\).
+Zatem
+\[
+ \|E\|=\frac{\|r\|}{D_0}\|A\|,
+ \qquad
+ \|d\|=\frac{\|r\|}{D_0}\|b\|.
+\]
+To realizuje
+wyznaczoną dolną granicę,
+a więc daje minimum.
+\end{proof}
+
+\begin{przyklad}[Małe residuum przy dużym błędzie]
+\label{prmo:ex:small-residual-large-error}
+Dla \(0<\delta<1\) niech
+\[
+ A=\begin{pmatrix}1&0\\0&\delta\end{pmatrix},
+ \qquad b=\begin{pmatrix}1\\\delta\end{pmatrix}.
+\]
+Rozwiązanie to
+\(x=(1,1)^{\mathsf T}\).
+Jeżeli
+\(\widehat x=(1,0)^{\mathsf T}\),
+to
+\(r=(0,\delta)^{\mathsf T}\).
+Stosując normę
+euklidesową otrzymujemy
+\[
+ \frac{\|r\|}{\|b\|}
+      =\frac{\delta}{\sqrt{1+\delta^2}},
+ \qquad
+ \frac{\|x-\widehat x\|}{\|x\|}=\frac1{\sqrt2},
+ \qquad
+ \kappa_2(A)=\delta^{-1}.
+\]
+Błąd wsteczny wynosi
+\(\delta/(1+\sqrt{1+\delta^2})\).
+Gdy \(\delta\to0^+\),
+residuum względne
+i błąd wsteczny zanikają,
+ale błąd rozwiązania
+nie zmniejsza się.
+Jest to efekt
+rosnącego wskaźnika
+uwarunkowania.
+\end{przyklad}
+
+\section{Uwarunkowanie celu i skalowanie}
+
+Niech \(Q\in\mathbb R^{n\times n}\)
+będzie symetryczna
+dodatnio określona,
+a \(c\in\mathbb R^n\).
+Dla funkcji
+\[
+ f(x)=\tfrac12x^{\mathsf T}Qx+c^{\mathsf T}x
+                       \qquad(x\in\mathbb R^n)
+\]
+istnieje jedyny
+minimizator \(x_*=-Q^{-1}c\).
+Jeżeli
+\(0<\mu=\lambda_{\min}(Q)\leq\lambda_{\max}(Q)=L\),
+to parametr
+\(L/\mu\)
+jest wskaźnikiem
+uwarunkowania macierzy
+\(Q\) w normie
+euklidesowej.
+Odpowiada on proporcji
+krzywizn funkcji
+kwadratowej w kierunkach
+wektorów własnych.
+
+\begin{stwierdzenie}[Certyfikaty błędu celu i argumentu]
+\label{prmo:prop:quadratic-error-certificates}
+Dla powyższej funkcji
+i \(x\in\mathbb R^n\)
+mamy
+\[
+ \begin{aligned}
+ \frac{\mu}{2}\|x-x_*\|_2^2
+       &\leq f(x)-f(x_*)\leq\frac{L}{2}\|x-x_*\|_2^2,\\
+ \frac{\|\nabla f(x)\|_2^2}{2L}
+       &\leq f(x)-f(x_*)\leq\frac{\|\nabla f(x)\|_2^2}{2\mu}.
+ \end{aligned}
+\]
+\end{stwierdzenie}
+\begin{proof}
+Dla \(e=x-x_*\)
+mamy \(Qx_*+c=0\),
+więc
+\[
+ f(x)-f(x_*)=\tfrac12e^{\mathsf T}Qe,
+ \qquad \nabla f(x)=Qe.
+\]
+W ortonormalnej bazie
+wektorów własnych
+macierzy \(Q\)
+(por.
+\atlasref{LA-14::thm:lin14-real-spectral}{LA-14: rzeczywiste twierdzenie spektralne})
+niech \(e_i\) oznaczają
+współrzędne \(e\),
+a \(\lambda_i\) wartości
+własne, \(1\leq i\leq n\).
+Wtedy
+\[
+ e^{\mathsf T}Qe=\sum_{i=1}^n\lambda_i e_i^2,
+ \qquad
+ \|Qe\|_2^2=\sum_{i=1}^n\lambda_i^2 e_i^2.
+\]
+Ponieważ
+\(\mu\leq\lambda_i\leq L\),
+pierwsze oszacowanie
+wynika z ograniczenia
+\(\lambda_i\),
+a drugie z
+\(\lambda_i^2/L\leq\lambda_i\leq\lambda_i^2/\mu\).
+\end{proof}
+
+Wniosek ma szerszy
+odpowiednik dla funkcji
+silnie wypukłych i
+o Lipschitzowskim gradiencie
+z wykorzystaniem
+\atlasref{AWY-06::awy:thm:strong-convex-first-order}{AWY-06: twierdzenia o silnej wypukłości}
+oraz
+\atlasref{AWY-06::awy:thm:descent-lemma}{AWY-06: lematu o przyroście kwadratowym}.
+Do ogólnych oszacowań
+wrócimy przy metodach
+gradientowych.
+
+\begin{przyklad}[Skalowanie zmiennych i poziomice]
+\label{prmo:ex:quadratic-scaling}
+Rozważmy
+\[
+ f(x,y)=\tfrac12(x^2+100y^2).
+\]
+Wskaźnik uwarunkowania
+macierzy funkcji celu
+wynosi 100.
+Po podstawieniu
+\(x=u\), \(y=v/10\)
+otrzymujemy
+\(\widetilde f(u,v)=(u^2+v^2)/2\),
+a jej macierz ma
+wskaźnik jeden.
+Podstawienie jest
+odwracalne, więc
+wartość optymalna
+i odpowiadające sobie
+minimizatory
+pozostają niezmienione.
+W problemie z ograniczeniami
+należy oczywiście
+przekształcić również
+wszystkie ograniczenia.
+\end{przyklad}
+
+\begin{center}
+\begin{minipage}{0.94\linewidth}
+\centering
+\begin{tikzpicture}[x=1.1cm,y=1.1cm,>=stealth]
+\draw[gray!85!black,->] (-2.25,0)--(2.35,0) node[right] {\(x\)};
+\draw[gray!85!black,->] (0,-1.15)--(0,1.35) node[above] {\(y\)};
+\foreach \r in {0.8,1.4,2}
+ {\draw[blue!75!black,thick] (0,0) ellipse ({\r} and {\r/10});}
+\node at (0,-1.5) {\(\kappa_2(Q)=100\)};
+\node at (3.15,0) {\(\longrightarrow\)};
+\begin{scope}[shift={(6.1,0)}]
+\draw[gray!85!black,->] (-2.25,0)--(2.35,0) node[right] {\(u\)};
+\draw[gray!85!black,->] (0,-2.25)--(0,2.35) node[above] {\(v\)};
+\foreach \r in {0.8,1.4,2}
+ {\draw[teal!70!black,thick] (0,0) circle (\r);}
+\node at (0,-2.6) {\(\kappa_2(\widetilde Q)=1\)};
+\end{scope}
+\end{tikzpicture}
+
+\small Te same trzy poziomy celu
+przed i po odwracalnym skalowaniu zmiennych.
+\end{minipage}
+\end{center}
+
+W ogólnym przypadku
+podstawienie
+\(x=Tz\) dla odwracalnej
+\(T\in\mathbb R^{n\times n}\)
+zmienia macierz
+kwadratową na
+\(T^{\mathsf T}QT\).
+Przy znajomości
+czynnika \(Q=R^{\mathsf T}R\)
+z odwracalną \(R\)
+wybór \(T=R^{-1}\)
+daje macierz jednostkową.
+Otrzymanie takiego czynnika
+może jednak kosztować
+tyle, co rozwiązanie
+pierwotnego problemu.
+Dlatego w dużych problemach
+poszukujemy skalowania
+lub macierzy prekondycjonującej,
+którego zastosowanie
+jest tanie i który
+polepsza uwarunkowanie,
+choć niekoniecznie
+sprowadza wskaźnik
+uwarunkowania do jedności.
+
+Inny przykład dotyczy
+równań normalnych
+dla metody najmniejszych
+kwadratów.
+Dla macierzy
+\(B\in\mathbb R^{m\times n}\)
+pełnego rzędu kolumnowego
+(\(m\geq n\))
+macierz \(B^{\mathsf T}B\)
+jest dodatnio określona,
+a jej wartości własne
+to kwadraty wartości
+osobliwych \(B\).
+Zatem
+\[
+ \kappa_2(B^{\mathsf T}B)=
+ \left(\frac{\sigma_1(B)}{\sigma_n(B)}\right)^2.
+\]
+Z
+\atlasref{LA-15::thm:lin15-qr}{LA-15: twierdzenia o rozkładzie QR}
+oraz
+\atlasref{LA-15::thm:lin15-svd}{LA-15: twierdzenia o rozkładzie SVD}
+otrzymujemy alternatywne
+drogi rozwiązywania problemu,
+bez jawnego formowania
+macierzy równań normalnych.
+
+\section{Residua programów i zatrzymanie algorytmu}
+
+Dla gładkiego modelu
+z nierównościami
+\(f_i(x)\leq0\)
+i równościami
+\(Ax=b\),
+przy dziedzinie
+\(D=\mathbb R^n\),
+możemy osobno
+kontrolować wszystkie
+części warunków KKT.
+Niech \(f_i:\mathbb R^n\to\mathbb R\)
+będą różniczkowalne,
+\(A\in\mathbb R^{k\times n}\),
+\(b\in\mathbb R^k\).
+Dla kandydatów
+\(x\in\mathbb R^n\),
+\(\lambda\in\mathbb R^m\),
+\(\nu\in\mathbb R^k\)
+wprowadźmy
+\[
+ \begin{aligned}
+ r_P&=(\max\{f_1(x),0\},\ldots,
+              \max\{f_m(x),0\},Ax-b),\\
+ r_D&=(\max\{-\lambda_1,0\},\ldots,
+              \max\{-\lambda_m,0\}),\\
+ r_C&=(\lambda_i f_i(x))_{i=1}^m,\\
+ r_S&=\nabla f_0(x)+
+       \sum_{i=1}^m\lambda_i\nabla f_i(x)+A^{\mathsf T}\nu.
+ \end{aligned}
+\]
+Wektory mają odpowiednio
+wymiary \(m+k\), \(m\),
+\(m\), \(n\).
+Jeżeli któregoś rodzaju
+ograniczeń nie ma,
+odpowiednie współrzędne
+pomijamy, przyjmując
+normę wektora zerowego
+w przestrzeni zerowymiarowej
+równą zero.
+
+Dla wypukłego modelu
+spełnienie
+\(r_P=r_D=r_C=r_S=0\)
+daje certyfikat
+z Twierdzenia~\ref{prmo:thm:finite-kkt-certificate}.
+Samo małe residuum
+nie wystarcza do
+uzyskania oszacowania
+odległości do minimizatora.
+Różnica
+jednostek fizycznych
+lub skali danych
+może wpływać na
+jego wielkość.
+
+\begin{przyklad}[Skala ograniczenia a residuum]
+\label{prmo:ex:scaled-constraint-residual}
+Dla \(a>0\)
+nierówności
+\(x\geq1\)
+oraz \(a(1-x)\leq0\)
+określają ten sam
+zbiór dopuszczalny.
+W punkcie \(x=0\)
+ich odległość od spełnienia,
+mierzona dodatnią częścią
+lewej strony
+w postaci nierówności
+typu \(\leq0\),
+wynosi jednak odpowiednio
+jeden i \(a\).
+Przy \(a\to0^+\)
+residuum drugiego
+modelu dąży do zera,
+chociaż odległość
+punktu do zbioru
+dopuszczalnego
+wynosi jeden.
+\end{przyklad}
+
+Z tego powodu
+często normalizujemy
+residuum względem
+norm danych.
+Dla układu \(Ax=b\)
+możemy stosować
+\[
+ \frac{\|Ax-b\|}{1+\|b\|+\|A\|\|x\|}.
+\]
+Stała jeden
+chroni przed dzieleniem
+przez zero,
+ale sprawia, że wskaźnik
+nie jest dokładnie
+niezmienniczy przy
+wspólnym przeskalowaniu
+\(A,b\).
+W sytuacji, w której
+mianownik bez jedynki
+jest dodatni, można
+użyć formuły błędu
+wstecznego z poprzedniej
+sekcji.
+
+\begin{definicja}[Tolerancja bezwzględna i względna]
+\label{prmo:def:stopping-tolerance}
+Dla residuum \(r\),
+ustalonej skali
+\(s\geq0\)
+oraz tolerancji
+\(\varepsilon_{\mathrm{abs}},
+\varepsilon_{\mathrm{rel}}\geq0\)
+kryterium
+\[
+ \|r\|\leq
+ \varepsilon_{\mathrm{abs}}
+      +\varepsilon_{\mathrm{rel}}s
+\]
+nazywamy połączonym
+kryterium bezwzględnym
+i względnym.
+\end{definicja}
+
+Skalę należy określić
+odpowiednio do danego
+residuum i jednostek;
+nie ma jednej dobrej
+skali dla wszystkich
+problemów.
+Jeżeli posiadamy
+dokładny dopuszczalny
+punkt prymalny
+i dokładny certyfikat
+dolnej granicy
+\(\ell\leq v_P\),
+to
+\[
+ f_0(x)-\ell\leq\varepsilon
+\]
+oznacza
+\(\varepsilon\)-optymalność
+w sensie wartości celu.
+W obliczeniach
+zmiennoprzecinkowych
+należy uwzględnić
+niepewność granic:
+jeżeli \(U\geq f_0(x)\)
+i \(\ell\leq v_P\)
+są udowodnione,
+wystarcza \(U-\ell\leq\varepsilon\).
+Tymczasem zmniejszenie
+normy różnicy kolejnych
+iteracji nie gwarantuje
+optymalności; może
+wynikać z nadmiernie
+małego kroku.
+
+\section{Złożoność a wiarygodność obliczeń}
+
+Ustalmy model
+\emph{arytmetyki dokładnej},
+w którym dodawanie,
+odejmowanie, mnożenie,
+dzielenie przez niezero
+i porównanie liczb
+są liczone jako jednostkowe
+operacje.
+Można również
+jawnie liczyć dodatkowe
+operacje dopuszczone
+w konkretnym algorytmie.
+W takim modelu
+nie uwzględniamy
+wzrostu rozmiaru
+reprezentacji liczb.
+
+W modelu bitowym
+dane są reprezentowane
+skończonymi słowami
+nad alfabetem binarnym;
+liczymy operacje
+na bitach.
+Przykładowo liczba
+całkowita \(2^k\)
+dla \(k\geq0\)
+w zwykłej reprezentacji
+binarnej wymaga
+\(k+1\) bitów.
+Długość reprezentacji
+liczby wymiernej
+uwzględnia długość
+licznika i mianownika.
+Złożoność wielomianowa
+w liczbie operacji
+arytmetycznych nie oznacza
+automatycznie złożoności
+wielomianowej w rozmiarze
+bitowym wejścia.
+
+\begin{przyklad}[Wzrost długości bitowej]
+\label{prmo:ex:arithmetic-bit-cost}
+Niech \(a_0=2\)
+oraz \(a_{j+1}=a_j^2\)
+dla \(j\geq0\).
+Indukcja względem \(j\)
+daje
+\(a_j=2^{2^j}\).
+Obliczenie \(a_k\)
+wymaga \(k\) mnożeń,
+lecz jego zwykły
+zapis binarny zawiera
+\(2^k+1\) bitów.
+Sam zapis wyniku
+w tym formacie
+wymaga więc liczby
+operacji bitowych
+wykładniczej względem
+\(k\).
+\end{przyklad}
+
+W rzeczywistej arytmetyce
+zmiennoprzecinkowej
+każda operacja może
+wprowadzić błąd
+zaokrąglenia.
+Jeżeli nie występuje
+nadmiar ani niedomiar
+zakresu i przyjęty
+model zaokrąglania
+zapewnia ograniczenie
+względne, zapisujemy
+dla pojedynczej operacji
+\[
+ \operatorname{fl}(a\circ b)
+       =(a\circ b)(1+\theta),
+       \qquad |\theta|\leq u,
+\]
+gdzie \(\circ\)
+oznacza jedną z czterech
+operacji arytmetycznych
+(dzielenie tylko
+przez niezero),
+a \(u\) jest ustaloną
+granicą błędu względnego
+w używanym modelu.
+Wielokrotne operacje
+wymagają analizy
+propagacji błędów;
+powyższa zależność
+sama nie gwarantuje
+stabilności algorytmu.
+
+\begin{stwierdzenie}[Iloczyn czynników zaokrągleń]
+\label{prmo:prop:rounding-product}
+Jeżeli \(k\) jest dodatnią
+liczbą całkowitą,
+\(u\geq0\), \(ku<1\)
+oraz \(|\theta_i|\leq u\)
+dla \(1\leq i\leq k\),
+to
+\[
+ \left|\prod_{i=1}^k(1+\theta_i)-1\right|
+                    \leq\frac{ku}{1-ku}.
+\]
+\end{stwierdzenie}
+\begin{proof}
+Z rozwinięcia iloczynu
+i nierówności trójkąta
+otrzymujemy
+\[
+ \left|\prod_{i=1}^k(1+\theta_i)-1\right|
+ \leq\sum_{j=1}^k\binom{k}{j}u^j.
+\]
+Dla \(1\leq j\leq k\)
+mamy
+\(\binom{k}{j}\leq k^j\),
+więc prawa strona
+jest nie większa niż
+\[
+ \sum_{j=1}^k(ku)^j
+      \leq\sum_{j=1}^{\infty}(ku)^j
+      =\frac{ku}{1-ku}.
+\]
+\end{proof}
+
+W szczególności model
+powyższy opisuje
+akumulację błędów
+przy sekwencji mnożeń
+bez niedomiaru,
+nadmiaru i dodatkowych
+błędów danych.
+Dodawanie liczb
+o przeciwnych znakach
+może powodować duży błąd
+względny względem
+dokładnego wyniku
+dla danych już zaburzonych.
+Badanie jednego
+ustalonego przypadku
+numerycznego nie jest
+dowodem stabilności
+dla dowolnych danych.
+
+Dowód zbieżności
+wymaga wskazania
+założeń, ciągu iteracji
+oraz rodzaju granicy
+(lub oszacowania
+błędu po skończonej
+liczbie kroków).
+Test numeryczny
+sprawdza jedynie
+wybrane przypadki
+i ich realizację
+w określonej arytmetyce.
+Wiarygodny eksperyment
+powinien podawać
+normę, tolerancję,
+wielkości residuów,
+liczbę operacji lub iteracji
+i, jeśli jest dostępny,
+niezależny certyfikat
+wartości celu.
+W części poświęconej
+programowaniu liniowemu
+zobaczymy, jak połączyć
+dokładne argumenty
+geometryczne z
+obliczeniowymi metodami
+wyznaczania rozwiązania.

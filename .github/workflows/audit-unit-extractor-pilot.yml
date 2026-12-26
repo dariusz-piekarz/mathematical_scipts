@@ -1,0 +1,107 @@
+name: Audit unit extractor pilot
+on:
+  push:
+    branches:
+      - audit-unit-model-design-2026-12-08
+      - audit-unit-integration-iter6-2026-12-08
+      - audit-draft-coordination-p3-2026-12-08
+      - audit-assignment-amend-p3-2026-12-08
+      - audit-evidence-chain-retirement-2026-12-08
+      - biblioteka-matematyczna-iteracja-6
+    paths:
+      - tools/audit_unit_extract.mjs
+      - tools/audit_unit_compare.mjs
+      - tools/audit_unit_impact.mjs
+      - tools/audit_unit_resolver_bridge.py
+      - tools/audit_resume.py
+      - tools/audit_coordination.mjs
+      - tools/audit_publication.mjs
+      - tools/audit_shared_registry_guard.py
+      - tools/audit_coverage_gate.py
+      - tools/audit_evidence_preservation.py
+      - tests/test_audit_evidence_preservation.py
+      - tests/test_audit_evidence_chain.py
+      - tests/test_audit_draft_retirement.py
+      - tools/audit_draft_retirement.py
+      - tests/test_audit_coverage_gate.py
+      - tests/test_audit_shared_registry_guard.py
+      - tests/audit_publication.test.mjs
+      - tests/audit_coordination.test.mjs
+      - tests/audit_draft_activation.test.mjs
+      - tests/test_audit_resume.py
+      - tests/test_audit_unit_resolver_bridge.py
+      - tests/audit_unit_extract.test.mjs
+      - .github/workflows/audit-unit-extractor-pilot.yml
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  extractor:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Lexical regression suite
+        run: node tools/audit_unit_extract.mjs --self-test
+      - name: Comparison regression suite
+        run: node tools/audit_unit_compare.mjs --self-test
+      - name: Impact graph regression suite
+        run: node tools/audit_unit_impact.mjs --self-test
+      - name: Pinned real chapter and temporary Git fixture tests
+        run: node tests/audit_unit_extract.test.mjs . f0cd1cd2c2092e2d30f0a96d9efbbd547e0f94fb
+
+      - name: Canonical resolver and audit evidence bridge
+        run: python tests/test_audit_unit_resolver_bridge.py --integration
+
+      - name: Reproducible handoff checkpoint
+        run: python tests/test_audit_resume.py --integration
+
+      - name: Coordination and competing Git publication fixture
+        run: node tests/audit_coordination.test.mjs
+
+      - name: Actual commit scope and non-forced publication race
+        run: node tests/audit_publication.test.mjs
+
+      - name: Shared registry entry scope
+        run: python tests/test_audit_shared_registry_guard.py
+
+      - name: Mathematical coverage evidence structure
+        run: python tests/test_audit_coverage_gate.py
+
+      - name: Incremental evidence preservation
+        run: python tests/test_audit_evidence_preservation.py
+
+      - name: Current canonical registry coverage
+        run: python tools/audit_registry_view.py --ref HEAD
+
+      - name: Current chapter extraction smoke test
+        run: |
+          python - <<'PY'
+          import json, subprocess
+          from pathlib import Path
+          revision = subprocess.check_output(["git", "rev-parse", "HEAD"], text=True).strip()
+          catalog = json.loads(subprocess.check_output(["git", "show", revision + ":catalog/books.json"]))
+          for book in ("abstract_algebra", "mathematical_analysis_i", "algebraic_topology"):
+              path = next(b["chapters"][0] for b in catalog["books"] if b["id"] == book)
+              result = json.loads(subprocess.check_output(["node", "tools/audit_unit_extract.mjs", ".", revision, path]))
+              assert result["revision"] == revision and result["path"] == path
+              assert result["semantic_coverage"] == "unverified"
+              assert all(u["unit_id"] is None for u in result["units"])
+              print(book, len(result["units"]), "lexical occurrences;", len(result["diagnostics"]), "diagnostics")
+          PY
+
+      - name: P3 draft activation and retirement protection
+        run: node tests/audit_draft_activation.test.mjs
+
+      - name: P3 exact-copy draft retirement
+        run: python tests/test_audit_draft_retirement.py
+
+      - name: Replay chained evidence from pinned Git history
+        run: python tests/test_audit_evidence_chain.py

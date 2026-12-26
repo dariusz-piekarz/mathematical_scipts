@@ -1,0 +1,17 @@
+# LIE-01 — drugi odczyt przyrostowy, 08.12.2026
+
+Źródło: chapters/pl/lie_algebras/01-macierze-cartana-uklady-korzeni-i-grupy-weyla.tex, blob b7c0d58b4fd43c8f4153a76b6f66a038e907389a. RT-05: blob e3f113a5d0ef9a5d2a89f0abbb43b3b19964292a. Zgodne z poprzednim raportem. TeX niezmieniony; zachowano historyczne rachunki AA-56.
+
+## Teoria
+- aa:tw:finite-dynkin — pierwszy czysty odczyt po korekcie, 1/2. Sprawdzono ważone podgrafy, przypadki sąsiadujących krawędzi podwójnych i rozgałęzienia, wyznaczniki T_m, oba kierunki kryterium Schura oraz kongruencję T^{-1/2}. Odwracalność gwarantuje zachowanie dodatniej określoności, v jest niezerowy, działanie na Rv i v^perp daje warunek c e^T T^{-1}e<1 (również w wymiarze jeden). Dla a,b≥1 warunek 2ab<(a+1)(b+1) jest równoważny (a-1)(b-1)<2, zatem otrzymujemy B/C lub F4. Dla rozgałęzienia suma odwrotności daje D i E6,E7,E8. Konstrukcja symetryzatora na drzewie jest zgodna, G2 ma znormalizowany wyznacznik 1. Brak koniecznej korekty w sprawdzonym zakresie.
+- Wstęp — drugi czysty odczyt, 2/2. Macierz McKaya wskazana przez odsyłacz do RT-05, I ma ten sam stopień, przestrzeń euklidesowa określona.
+- aa:cor:mckay-finite-dynkin — drugi czysty odczyt, 2/2. W RT-05 sprawdzono zakresy m≥2 i n≥2 oraz lokalizację liści o wymiarze jeden. Dla m=2 pozostaje (2); w D4 skreślenie liścia daje trzy ramiona, w D_{n+2} ramiona 1,1,n-1. W E6/E7/E8 odpowiednie ramiona afiniczne 2,3,5 skracają się o jeden. Nietrywialność zapewnia hipotezę stwierdzenia o dodatniej określoności.
+
+## Przykłady
+- aa:prz:g2-roots — pierwszy czysty odczyt 1/1. Dla beta∈Phi współrzędne są całkowite i sumują się do zera, więc (beta,2e_i-e_j-e_k)=3 beta_i. Kwadrat długości 6 daje całkowite parowanie; znak przeciwny zmienia wyłącznie znak parowania. Odbicia zachowują płaszczyznę i zbiór, niezależność bazy wynika z trzeciej i pierwszej współrzędnej. Sceptyczny odczyt otwarty.
+- aa:prz:classical-roots — sceptyczny odbiór PASS. Zakresy obejmują A1, B2=C2 i D4; różnice tworzą bazę hiperpłaszczyzny sumy zerowej, ostatni korzeń B,C,D dopełnia ją. Dodatnie rozkłady obejmują j=n w D. Parowania i orientacja krawędzi zgodne z konwencją, w D rozgałęzienie przy n-2.
+- aa:prz:f4-roots — sceptyczny odbiór PASS. Odbicia połówkowe obejmują iloczyny 0, ±1/2, ±1 dla korzeni połówkowych, długi korzeń przy iloczynie ±1 przechodzi na dopełniające indeksy. Zmiany znaków pozwalają przenieść wynik na wszystkie korzenie połówkowe. Wzory na e_i i kolejne różnice dowodzą bazowości i właściwego znaku współrzędnych; macierz zgodna z konwencją.
+- Grupy Weyla typów klasycznych (nieetykietowany przykład) — sceptyczny odbiór PASS. Wierność A_n obejmuje A1, B/C mają niezależne zmiany znaków, w D zachowana jest parzystość. Rozkład na zmianę znaków i permutację jest jednoznaczny, działanie na parzystych znakach jest indukowane przez permutację pełnej rodziny n znaków. Rzędy grup zgodne z historycznym pokryciem.
+
+## Stan
+Pierwsza stabilizacja zmienionej teorii 3/3, druga 2/3, sceptyczna 0/3. Czysty odczyt przykładów 4/4, sceptyczny 3/4. Statycznie: 10 dowodów, 4 przykłady, 18 unikatowych etykiet, 17/17 różnych celów odsyłaczy obecnych w źródłach lokalnym i RT-05, środowiska zrównoważone. Nie wykonano skryptów CI ani odbioru PDF. E3 i DG-01 formalnie otwarte. Następnie drugi czysty odczyt klasyfikacji, sceptyczne potwierdzenie wstępu, wniosku i G2; potem sceptyczny odczyt klasyfikacji i uzgodnienie brakującego pokrycia DG-01 przed odbiorem technicznym. Rozdział 18 pozostaje w szkicu.

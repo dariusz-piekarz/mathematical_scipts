@@ -1,0 +1,1542 @@
+\chapter{Triangulacje i grafy dualne kompleksów symplicjalnych}
+\label{ch:tg-triangulacje}
+
+Każdy skończony graf prosty można traktować jako kompleks
+symplicjalny wymiaru co najwyżej jeden. Graf bez krawędzi
+o niepustym zbiorze wierzchołków ma wymiar zero, a graf
+zerowy ma wymiar $-1$. Grafy z pętlami lub krawędziami
+równoległymi wymagają opisu komórkowego albo odpowiedniego
+podziału krawędzi. Aby opisywać
+powierzchnie i rozmaitości, potrzebujemy także dwuwymiarowych
+trójkątów i sympleksów wyższych wymiarów. Zaczniemy od definicji,
+a następnie sprawdzimy, jakie dodatkowe dane musi zawierać
+triangulacja, żeby wyznaczać powierzchnię, a nie tylko jej graf.
+
+\section{Kompleks symplicjalny i realizacja geometryczna}
+\label{sec:tg-kompleks-symplicjalny}
+
+\begin{definicja}[Abstrakcyjny kompleks symplicjalny]
+Niech $V$ będzie skończonym zbiorem. \emph{Abstrakcyjnym
+kompleksem symplicjalnym} na $V$ nazywamy rodzinę $K$
+niepustych, skończonych podzbiorów $V$ taką, że jeżeli
+$\sigma\in K$ i $\varnothing\ne\tau\subseteq\sigma$,
+to $\tau\in K$. Zakładamy, że $\{v\}\in K$ dla każdego $v\in V$. Element $\sigma\in K$
+o $p+1$ wierzchołkach nazywamy \emph{$p$-sympleksem}.
+\emph{Wymiarem} $K$ jest
+$\dim K:=\max\{|\sigma|-1:\sigma\in K\}$ dla $K\ne\varnothing$,
+a dla pustego kompleksu przyjmujemy $\dim K=-1$.
+\end{definicja}
+
+Wierzchołki są zatem sympleksami wymiaru zero, krawędzie
+sympleksami wymiaru jeden, a trójkąty sympleksami wymiaru dwa.
+Warunek domknięcia na niepuste podzbiory mówi, że jeśli
+trójkąt należy do kompleksu, to należą do niego także jego
+trzy krawędzie i trzy wierzchołki. Nie utożsamiamy
+trójkąta z samym jego brzegiem.
+
+\begin{definicja}[Realizacja geometryczna]
+Niech $K$ będzie skończonym kompleksem na zbiorze $V$.
+Jego \emph{realizacją geometryczną} nazywamy
+\[
+|K|=\left\{(t_v)_{v\in V}\in\mathbb R^V:\
+t_v\ge0,\quad\sum_{v\in V}t_v=1,\quad
+\{v:t_v>0\}\in K\right\}.
+\]
+Nadajemy mu topologię podprzestrzeni $\mathbb R^V$.
+Jest zwarty i Hausdorffa: stanowi skończoną sumę
+domkniętych sympleksów, z których każdy jest zwarty.
+Dla $K=\varnothing$ realizacja jest pusta.
+Podzbiór, w którym $t_v=0$ dla $v\notin\sigma$, jest
+geometrycznym sympleksem odpowiadającym $\sigma\in K$.
+Oznaczamy go przez $|\sigma|$. Z warunku na nośnik
+współrzędnych wynika
+$|\sigma|\cap|\tau|=|\sigma\cap\tau|$, przy czym realizacja
+pustego przecięcia jest pusta. Wierzchołek $v$ utożsamiamy
+z wektorem bazowym o współrzędnej $1$ przy $v$.
+\end{definicja}
+
+\begin{stwierdzenie}[Zgodność realizacji grafu i kompleksu]
+\label{prop:tg-graph-simplicial-realization}
+Niech $G=(V,E)$ będzie skończonym grafem prostym,
+a $K_G$ kompleksem symplicjalnym złożonym z jego
+wierzchołków i krawędzi. Realizacja komórkowa $|G|$
+z rozdziału \ref{ch:tg-topology} jest kanonicznie
+homeomorficzna z realizacją barycentryczną $|K_G|$.
+\end{stwierdzenie}
+\begin{proof}
+Wierzchołek $v$ wysyłamy na wektor bazowy $e_v$,
+a punkt odcinka odpowiadającego krawędzi $\{u,v\}$,
+parametryzowanego od $u$ do $v$, na $(1-t)e_u+te_v$,
+gdzie $t\in[0,1]$. Odwrócenie parametryzacji nie
+zmienia odwzorowania geometrycznego. Na końcach
+odcinków wzory zgadzają się z odwzorowaniem
+wierzchołków, więc z definicji topologii ilorazowej
+otrzymujemy odwzorowanie ciągłe $|G|\to |K_G|$.
+Każdy punkt realizacji barycentrycznej ma nośnik
+jedno- lub dwuelementowy. W pierwszym przypadku
+jest obrazem dokładnie jednego wierzchołka,
+w drugim --- dokładnie jednego punktu wnętrza
+krawędzi, ponieważ graf jest prosty. Odwzorowanie
+jest zatem bijektywne. Przestrzeń $|G|$ jest zwarta
+jako obraz ilorazowy skończonej sumy rozłącznej
+punktów i domkniętych odcinków, a $|K_G|$ jest
+przestrzenią Hausdorffa. Ciągła bijekcja jest więc
+homeomorfizmem. Dla grafu zerowego obie przestrzenie
+są puste.
+\end{proof}
+
+\begin{przyklad}[Trójkąt i jego brzeg]
+Niech $V=\{a,b,c\}$. Kompleks zawierający wszystkie niepuste
+podzbiory $V$ realizuje pełny trójkąt, homeomorficzny z dyskiem.
+Jeżeli usuniemy jedyny dwusympleks $\{a,b,c\}$, pozostawiając
+wierzchołki i trzy krawędzie, otrzymamy brzeg trójkąta,
+homeomorficzny z $S^1$. Obie realizacje mają identyczny
+jednowymiarowy szkielet, lecz różne grupy fundamentalne
+i homologie. Sam graf nie odróżnia zatem tych obiektów.
+\end{przyklad}
+
+\begin{samepage}
+\begin{center}
+\begin{minipage}{.96\linewidth}\centering
+\begin{tikzpicture}[scale=1.05,line cap=round]
+\begin{scope}[shift={(-2.8,0)}]
+ \coordinate (a) at (-1,-.7);\coordinate (b) at (1,-.7);
+ \coordinate (c) at (0,1.05);
+ \fill[tgBlue!15] (a)--(b)--(c)--cycle;
+ \draw[tgEdge] (a)--(b)--(c)--cycle;
+ \foreach \p in {a,b,c} \node[tgBlueVertex] at (\p) {};
+ \node[text=tgNavy,font=\small] at (0,-1.25) {$|K|\cong D^2$};
+\end{scope}
+\begin{scope}[shift={(2.8,0)}]
+ \coordinate (a) at (-1,-.7);\coordinate (b) at (1,-.7);
+ \coordinate (c) at (0,1.05);
+ \draw[tgAccent] (a)--(b)--(c)--cycle;
+ \foreach \p in {a,b,c} \node[tgRedVertex] at (\p) {};
+ \node[text=tgNavy,font=\small] at (0,-1.25) {$|\partial K|\cong S^1$};
+\end{scope}
+\end{tikzpicture}\par\smallskip
+
+{\footnotesize Ten sam graf krawędziowy: po lewej z dołączoną
+2-komórką, po prawej bez niej.}
+\end{minipage}
+\end{center}
+\end{samepage}
+
+\begin{definicja}[Szkielet i ogniwo]
+Dla $p\ge0$ przez $K^{(p)}$ oznaczamy podkompleks
+złożony ze wszystkich sympleksów wymiaru co najwyżej $p$.
+Dla sympleksu $\sigma\in K$ definiujemy jego
+\emph{ogniwo} (ang. \emph{link}) przez
+$\operatorname{Lk}_K(\sigma)
+=\{\varnothing\ne\tau\subseteq V\setminus\sigma:
+\ \tau\cup\sigma\in K\}$.
+Zbiorem wierzchołków ogniwa jest suma jego sympleksów,
+niekoniecznie całe $V\setminus\sigma$. \emph{Gwiazdą domkniętą}
+$\operatorname{St}_K(\sigma)$ nazywamy podkompleks
+wszystkich niepustych ścian sympleksów zawierających $\sigma$.
+\end{definicja}
+
+Dla wierzchołka $v$ o niepustym ogniwie jego gwiazda
+domknięta jest stożkiem nad ogniwem. Istotnie, punkt
+gwiazdy różny od $v$ można jednoznacznie zapisać jako
+$t v+(1-t)y$, gdzie $0\le t<1$, $y\in|\operatorname{Lk}_K(v)|$;
+we współrzędnych barycentrycznych $t=t_v$, a pozostałe
+współrzędne dzielimy przez $1-t$. Przy $t=1$ wszystkie
+punkty podstawy zostają utożsamione z $v$. Otrzymana
+ciągła bijekcja ze zwartego stożka do przestrzeni Hausdorffa
+jest homeomorfizmem. Dla izolowanego $v$ gwiazda jest
+jednym punktem. Zbiór $t_v>0$ jest otwarty w $|K|$,
+a zbiory $t_v>1-\varepsilon$ dla $0<\varepsilon<1$
+tworzą bazę otoczeń $v$ (wynika to z ograniczoności
+pozostałych współrzędnych przez $\varepsilon$).
+Po usunięciu $v$ każde z tych otoczeń ma postać
+$|\operatorname{Lk}_K(v)|\times(1-\varepsilon,1)$.
+Ten opis pozwoli rozpoznawać lokalną topologię powierzchni.
+
+\section{Triangulacje topologiczne, PL i gładkie}
+\label{sec:gw-tri-top-pl-smooth}
+
+Kompleks abstrakcyjny i jego realizacja geometryczna
+dają przestrzeń topologiczną. Gdy badamy rozmaitość
+już wyposażoną w dodatkową strukturę,
+należy ustalić, w jakim sensie triangulacja jest
+zgodna z tą strukturą. W tej sekcji rozważamy
+rozmaitości bez brzegu.
+
+\begin{definicja}[Triangulacja i zgodność struktur]
+\label{def:gw-tri-structures}
+Niech $M$ będzie przestrzenią topologiczną.
+Skończoną triangulacją topologiczną nazywamy parę $(K,h)$,
+gdzie $K$ jest skończonym kompleksem symplicjalnym,
+a $h\colon|K|\to M$ jest homeomorfizmem.
+W szczególności taką triangulację może mieć tylko
+przestrzeń zwarta. Dla rozmaitości niezwartych
+ogólnie rozważa się kompleksy lokalnie skończone
+(każdy wierzchołek należy do skończenie wielu sympleksów),
+z realizacją wyposażoną w topologię sklejenia
+sympleksów. Dalej pracujemy ze skończonymi kompleksami.
+
+Odwzorowanie pomiędzy wielościanami nazywamy
+odcinkowo liniowym (PL), jeżeli po odpowiednich
+lokalnie skończonych podziałach jest afiniczne
+na każdym sympleksie. Homeomorfizm PL jest
+homeomorfizmem, którego odwzorowanie i odwrotność
+są PL. Jeżeli $M$ ma zadaną strukturę PL,
+triangulacją zgodną z nią nazywamy triangulację
+$(K,h)$, dla której $h$ jest homeomorfizmem PL
+z naturalnej struktury wielościennej $|K|$
+na tę strukturę. Triangulacja kombinatoryczna
+zamkniętej $n$-rozmaitości PL to czysty kompleks
+wymiaru $n$, w którym ogniwo każdego sympleksu
+wymiaru $j$ jest PL sferą wymiaru $n-j-1$
+(dla $j=n$ przyjmujemy pustą sferę $S^{-1}$).
+Czystość oznacza, że każdy sympleks zawiera się
+w pewnym $n$-sympleksie. Warunek ogniw opisuje
+lokalne modele PL.
+
+Jeżeli $M$ jest rozmaitością gładką, jej triangulacją
+gładką nazywamy triangulację topologiczną $(K,h)$
+taką, że ograniczenie $h$ do każdego domkniętego
+sympleksu jest gładkim zanurzeniem tego sympleksu
+z jego strukturą rozmaitości z narożami.
+Przez gładkość na sympleksie rozumiemy istnienie
+lokalnych gładkich przedłużeń na otoczenia
+w jego afinicznej otoczce, z różniczką rzędu
+równego wymiarowi sympleksu.
+\end{definicja}
+
+\begin{uwaga}[Co oznacza zgodność triangulacji]
+Triangulacja gładka nie oznacza, że całe $|K|$
+ma naturalny gładki atlas, w którym wszystkie
+krawędzie i ściany automatycznie są gładkie.
+Warunek dotyczy ograniczeń do poszczególnych
+sympleksów, a struktura gładka jest zadana na $M$.
+Analogicznie homeomorfizm topologiczny pomiędzy
+dwoma wielościanami nie musi być PL.
+\end{uwaga}
+
+\begin{twierdzenie}[Triangulacja gładkiej rozmaitości; wynik zewnętrzny]
+\label{thm:gw-smooth-triangulation}
+Każda zwarta rozmaitość gładka bez brzegu
+ma skończoną triangulację gładką.
+Skończone triangulacje gładkie tej samej
+rozmaitości wyznaczają tę samą klasę
+struktury PL z dokładnością do homeomorfizmu PL.
+\end{twierdzenie}
+
+Jest to klasyczny wynik triangulacyjny
+Cairnsa--Whiteheada. Przyjmujemy go jako fakt
+zewnętrzny z teorii rozmaitości; zob. J.~H.~C.~Whitehead,
+\emph{On $C^1$-complexes}, Annals of Mathematics
+41 (1940), 809--824.
+Nie wynika on jedynie z definicji kompleksu
+symplicjalnego.
+
+\begin{uwaga}[Granice implikacji topologia--PL--gładkość]
+Triangulowalność topologiczna i możliwość
+wprowadzenia struktury PL nie są w ogólności
+tym samym w wysokich wymiarach.
+Przykładem jest podwójne zawieszenie
+trójwymiarowej sfery homologicznej $H$,
+która nie jest homeomorficzna z $S^3$,
+np. sfery homologicznej Poincarégo.
+Twierdzenie Edwardsa--Cannona o podwójnym
+zawieszeniu mówi, że $\Sigma^2 H$
+jest homeomorficzne z $S^5$, gdzie $\Sigma$
+oznacza tu zawieszenie topologiczne.
+Jeżeli $H$ rozpatrujemy jako kompleks
+symplicjalny, to $H*S^0*S^0$ jest konkretną
+triangulacją topologicznej sfery $S^5$.
+Tutaj $K*L$ oznacza złączenie kompleksów
+(o rozłącznych zbiorach wierzchołków), w którym
+sympleksami są niepuste sumy zbiorów wierzchołków
+sympleksów z obu czynników, przy czym w każdym
+czynniku dopuszczamy również pusty zbiór.
+Ogniwo krawędzi łączącej wierzchołek pierwszego
+i drugiego $S^0$ jest jednak równe $H$,
+a nie sferze $S^3$. Zatem ta triangulacja
+nie jest kombinatoryczną triangulacją PL
+sfery, choć jej realizacja jest topologicznie
+sferą i sfera ma inną, standardową triangulację PL.
+
+Ponadto z wyników Galewskiego--Sterna
+i Matumoto oraz twierdzenia Manolescu
+wynika istnienie rozmaitości topologicznych
+bez triangulacji w wymiarach co najmniej 5.
+Nie wolno więc w ogólnym twierdzeniu
+o rozmaitościach topologicznych zakładać
+istnienia triangulacji bez podania hipotezy
+lub twierdzenia, które ją zapewnia.
+Są to wyniki zewnętrzne; zob. J.~W.~Cannon,
+\emph{Shrinking cell-like decompositions of manifolds.
+Codimension three}, Annals of Mathematics
+110 (1979), oraz C.~Manolescu,
+\emph{Pin(2)-equivariant Seiberg--Witten Floer
+homology and the Triangulation Conjecture},
+Journal of the American Mathematical Society
+29 (2016).
+W bieżącym rozdziale badamy przede wszystkim
+dwuwymiarowe kompleksy triangulujące powierzchnie,
+dla których warunek ogniw jest szczególnie prosty.
+\end{uwaga}
+
+\section{Triangulowana powierzchnia i warunek ogniwa}
+\label{sec:tg-link-manifold}
+
+Gdy $(K,h)$ jest skończoną triangulacją powierzchni
+$M$ w sensie definicji \ref{def:gw-tri-structures},
+wierzchołki, krawędzie i trójkąty $K$ nazywamy
+elementami jej triangulacji. Czystość dwuwymiarowa
+oznacza w tym przypadku, że $\dim K=2$ i każdy
+sympleks jest ścianą pewnego dwusympleksu
+(dopuszczając sam dwusympleks jako jego ścianę).
+
+Każda skończona triangulacja niepustej powierzchni bez
+brzegu jest czysta dwuwymiarowa. Uzasadnienie korzysta
+z lokalnej homologii singularnej: dla punktu $x$
+we względnym wnętrzu maksymalnego $p$-sympleksu istnieje
+otoczenie homeomorficzne z $\mathbb R^p$. Istotnie,
+wewnętrzny punkt nie należy do innych sympleksów poza
+tym i jego nadścianami, a maksymalność wyklucza nadściany;
+skończoność pozwala odsunąć się od wszystkich pozostałych
+domkniętych sympleksów. Niech $U$ będzie takim otoczeniem, z punktem $x$
+odpowiadającym zeru w $\mathbb R^p$.
+Domknięcie $|K|\setminus U$ nie zawiera $x$,
+więc twierdzenie o wycięciu daje izomorfizm
+\[
+H_i(|K|,|K|\setminus\{x\};\mathbb Z)
+\cong H_i(U,U\setminus\{x\};\mathbb Z).
+\]
+Dla $p\ge1$ przestrzeń $U$ jest ściągalna, a
+$U\setminus\{x\}$ deformacyjnie retrahuje się
+na sferę $S^{p-1}$. Z ciągu dokładnego pary
+dla $i\ge1$ otrzymujemy izomorfizm ostatniej grupy
+z $\widetilde H_{i-1}(S^{p-1};\mathbb Z)$.
+Dla $i=1$ wynika to z dokładności przy $H_0(U\setminus\{x\})$;
+w stopniu zero grupa względna jest zerowa,
+gdyż $U$ jest spójne i $U\setminus\{x\}\ne\varnothing$.
+Zatem homologia lokalna jest izomorficzna z $\mathbb Z$
+dla $i=p$ i zerowa w innych stopniach.
+Dla $p=0$ para $(U,U\setminus\{x\})$ składa się
+z punktu i zbioru pustego, więc ten sam wniosek
+obowiązuje również w tym przypadku.
+Na powierzchni bez brzegu ten sam rachunek w mapie
+powierzchni daje jedyną niezerową grupę w stopniu $2$.
+Zatem każdy maksymalny sympleks ma wymiar dwa.
+Korzystamy tu z klasycznych twierdzeń homologii singularnej:
+wycięcia, ciągu dokładnego pary i homologii sfer.
+
+Nie każdy skończony kompleks złożony z trójkątów jest
+powierzchnią. Dwa trójkąty sklejone tylko w jednym
+wierzchołku mają w tym punkcie otoczenie niehomeomorficzne
+z dyskiem. Potrzebujemy zatem lokalnego kryterium.
+
+\begin{twierdzenie}[Kryterium ogniwa dla powierzchni zamkniętej]
+\label{thm:tg-link-surface}
+Niech $K$ będzie skończonym, spójnym, czystym
+kompleksem symplicjalnym wymiaru dwa. Następujące warunki
+są równoważne:
+\begin{enumerate}[label=(\roman*)]
+\item $|K|$ jest zamkniętą powierzchnią topologiczną;
+\item dla każdego wierzchołka $v\in V$ realizacja
+$|\operatorname{Lk}_K(v)|$ jest okręgiem.
+\end{enumerate}
+W szczególności, jeżeli zachodzą te warunki, każda
+krawędź należy do dokładnie dwóch trójkątów.
+\end{twierdzenie}
+
+\begin{proof}
+Załóżmy najpierw (ii). Gwiazda każdego wierzchołka jest
+stożkiem nad okręgiem, a więc jest dyskiem; jego część
+$t_v>0$ jest otwartym dyskiem wokół wierzchołka. Wnętrza trójkątów
+mają otoczenia dyskowe wprost z geometrii sympleksu.
+Każda krawędź należy do dwóch trójkątów: w ogniwie jednego
+jej końca odpowiada jej wierzchołek. W skończonym grafie
+homeomorficznym z okręgiem każdy wierzchołek ma stopień
+dwa. Istotnie, jeśli stopień wierzchołka wynosi $d>0$,
+to jego małe otoczenie $W$ jest sumą $d$ półotwartych
+odcinków sklejonych w jednym końcu $u$. Jest ono ściągalne,
+a $W\setminus\{u\}$ ma dokładnie $d$ składowych.
+Z wycięcia i ciągu dokładnego pary
+\[
+H_1(W,W\setminus\{u\};\mathbb Z)
+\cong\widetilde H_0(W\setminus\{u\};\mathbb Z)
+\cong\mathbb Z^{d-1}.
+\]
+Ta sama homologia lokalna obliczona w otwartym
+przedziale okręgu jest izomorficzna z $\mathbb Z$,
+więc $d=2$. Wierzchołek izolowany jest wykluczony,
+ponieważ okrąg nie ma punktów izolowanych. Zatem również punkt we wnętrzu
+krawędzi ma otoczenie powstałe z dwóch półdysków i jest
+punktem wewnętrznym powierzchni. Wszystkie punkty mają
+więc otoczenia homeomorficzne z $\mathbb R^2$. Ponieważ
+$|K|$ jest zwarty, spójny, Hausdorffa i ma przeliczalną
+bazę topologii jako podprzestrzeń skończenie wymiarowej
+przestrzeni euklidesowej, jest zamkniętą powierzchnią.
+
+W drugą stronę załóżmy (i). Dla punktu $x$ we wnętrzu
+krawędzi $e$ małe otoczenie w $|K|$ jest sklejeniem
+$k$ otwartych półdysków wraz z ich średnicami (bez
+końców średnic), gdzie $k$ jest liczbą trójkątów
+zawierających $e$. Istotnie, wybieramy kulę euklidesową
+wokół $x$ o promieniu mniejszym od odległości do wszystkich
+sympleksów niezawierających $e$. Te odległości są dodatnie,
+ponieważ $x$ ma nośnik równy $e$, a sympleksy są domknięte
+i jest ich skończenie wiele. W każdym trójkącie zawierającym
+$e$ kula przecina jego płaszczyznę w półdysku: pozostałe
+boki nie spotykają kuli. Dwa takie półdyski przecinają się
+dokładnie we wspólnej średnicy. Ogniwo krawędzi ma $k$
+punktów. Małe otwarte otoczenie $U$ punktu $x$ jest ściągalne:
+w każdym półdysku wykonujemy radialne ściąganie do $x$,
+zgodne na wspólnej średnicy. Po usunięciu $x$ radialna
+deformacja na ustaloną mniejszą odległość od $x$ daje
+graf z dwoma wierzchołkami i $k$ łukami pomiędzy nimi,
+po jednym z każdego półdysku. Ponieważ $k\ge1$ z czystości
+kompleksu, graf ten jest spójny i jego pierwsza homologia
+jest $\mathbb Z^{k-1}$: wybieramy jeden łuk jako drzewo,
+a każdy z pozostałych zamyka niezależny cykl.
+Dokładniej, orientujemy wszystkie łuki od jednego
+wierzchołka do drugiego; operator brzegu wysyła ich
+współczynniki na ich sumę pomnożoną przez różnicę
+wierzchołków. Jądro ma bazę złożoną z różnic kolejnych
+łuków względem pierwszego, a graf nie ma dwukomórek.
+Korzystamy tu z homologii komórkowej grafu.
+Z wycięcia i ciągu dokładnego pary otrzymujemy
+\[
+H_2(|K|,|K|\setminus\{x\};\mathbb Z)
+\cong H_2(U,U\setminus\{x\};\mathbb Z)
+\cong H_1(U\setminus\{x\};\mathbb Z)
+\cong \mathbb Z^{k-1}.
+\]
+Drugi izomorfizm wynika z $H_2(U)=H_1(U)=0$.
+Dla punktu powierzchni bez brzegu wybieramy
+otoczenie homeomorficzne z otwartym dyskiem,
+przy czym punkt odpowiada środkowi dysku.
+Wycięcie pozwala obliczyć homologię lokalną
+w tej parze. Dysk jest ściągalny, a dysk
+bez środka retrahuje się deformacyjnie na okrąg.
+Z ciągu dokładnego pary grupa w stopniu dwa
+jest zatem izomorficzna z $H_1(S^1;\mathbb Z)
+\cong\mathbb Z$, skąd $k-1=1$, czyli $k=2$.
+
+Ogniwo wierzchołka $v$ jest skończonym grafem.
+Jego wierzchołkowi $u$ odpowiada krawędź $\{v,u\}$,
+a jego krawędziom incydentnym z $u$ trójkąty zawierające
+$\{v,u\}$. Każdy wierzchołek ogniwa ma więc stopień dwa,
+czyli ogniwo jest sumą rozłączną cykli. Niech $U$ będzie
+małym otoczeniem stożkowym $v$ opisanym powyżej.
+Jest ściągalne, a $U\setminus\{v\}$ deformacyjnie
+retrahuje się na przekrój $t_v=1-\varepsilon/2$,
+homeomorficzny z ogniwem (przesuwamy parametr $t_v$
+liniowo do tej wartości). Wycięcie jest dopuszczalne,
+ponieważ domknięcie $|K|\setminus U$ nie zawiera $v$.
+W ciągu dokładnym pary $(U,U\setminus\{v\})$ grupa
+$H_1(U)$ znika, a homomorfizm
+$H_0(U\setminus\{v\})\to H_0(U)\cong\mathbb Z$
+sumuje współczynniki składowych. Jego jądro jest
+zredukowaną grupą $H_0$. Otrzymujemy
+\[
+ H_1(|K|,|K|\setminus\{v\};\mathbb Z)
+ \cong \widetilde H_0(|\operatorname{Lk}_K(v)|;\mathbb Z).
+\]
+Lewa strona jest zerowa dla punktu powierzchni bez brzegu:
+w tym samym modelu dyskowym ciąg dokładny pary
+utożsamia ją z $\widetilde H_0(S^1;\mathbb Z)=0$,
+ponieważ dysk jest ściągalny, a przekłuty dysk
+jest spójny.
+Prawa ma rząd o jeden mniejszą niż liczba składowych
+niepustego ogniwa. Zatem ogniwo jest spójne, a więc
+jest pojedynczym cyklem. Ta argumentacja nie zakłada,
+że dowolne małe otoczenie wierzchołka jest samo dyskiem.
+\end{proof}
+
+\begin{przyklad}[Warunek dwóch trójkątów przy krawędzi nie wystarcza]
+\label{ex:tg-pinched-spheres}
+Niech $K_1$ i $K_2$ będą brzegami dwóch czworościanów,
+których zbiory wierzchołków mają dokładnie jeden
+wspólny element $v$. Rozważmy kompleks
+$K=K_1\cup K_2$, bez dodatkowych sympleksów.
+Jest on spójny i czysty dwuwymiarowo.
+Każda krawędź należy do dokładnie dwóch trójkątów:
+leży w jednym z $K_i$, a żaden trójkąt drugiego
+kompleksu jej nie zawiera.
+Jednak ogniwo $v$ jest rozłączną sumą dwóch
+trójkątnych cykli. Zatem nie jest okręgiem,
+a kryterium \ref{thm:tg-link-surface} wyklucza
+możliwość, by $|K|$ było zamkniętą powierzchnią.
+Wprost z opisu stożkowego i wycięcia otrzymujemy
+także
+\[
+H_1(|K|,|K|\setminus\{v\};\mathbb Z)\cong\mathbb Z,
+\qquad
+H_2(|K|,|K|\setminus\{v\};\mathbb Z)\cong\mathbb Z^2.
+\]
+Pierwsza grupa pochodzi z dwóch składowych ogniwa,
+druga z dwóch niezależnych cykli; obie różnią się
+od odpowiednich grup lokalnych powierzchni bez brzegu.
+\end{przyklad}
+
+\begin{przyklad}[Brzeg czworościanu]
+Niech $K$ składa się z czterech trójkątów, sześciu krawędzi
+i czterech wierzchołków tworzących brzeg czworościanu.
+Każde ogniwo wierzchołka jest trójkątnym cyklem, więc
+$|K|$ jest zamkniętą powierzchnią. Mamy
+$\chi(|K|)=4-6+4=2$, a ponieważ $|K|$ jest homeomorficzny z brzegiem
+wypukłego czworościanu w $\mathbb R^3$, rzut radialny
+z punktu jego wnętrza na sferę jednostkową daje
+homeomorfizm z $S^2$: każdy promień przecina brzeg
+w dokładnie jednym punkcie, a ciągła bijekcja
+ze zwartego brzegu do sfery jest homeomorfizmem.
+W tym przykładzie cztery dwusympleksy odpowiadają również
+czterem ścianom standardowego zanurzenia szkieletu
+czworościanu na sferze. W ogólności trzeba jednak odróżniać
+dwusympleksy konkretnego kompleksu od ścian dowolnego
+zanurzenia samego grafu.
+\end{przyklad}
+
+\begin{samepage}
+\begin{center}
+\begin{minipage}{.96\linewidth}\centering
+\begin{tikzpicture}[scale=1.05,line join=round,line cap=round]
+  \coordinate (a) at (-1.3,-.8);\coordinate (b) at (1.3,-.8);
+  \coordinate (c) at (.35,1.4);\coordinate (d) at (-.22,.13);
+  \fill[tgBlue!11,rounded corners=5pt] (-2.8,-1.25) rectangle (2.8,2.05);
+  \fill[tgCoral!18] (a)--(b)--(d)--cycle;
+  \fill[tgTeal!18] (a)--(c)--(d)--cycle;
+  \fill[tgGold!20] (b)--(c)--(d)--cycle;
+  \draw[tgEdge] (a)--(b)--(c)--cycle;
+  \draw[tgEdge] (a)--(d)--(b) (c)--(d);
+  \node[tgBlueVertex] at (a) {};
+  \node[tgBlueVertex] at (b) {};
+  \node[tgBlueVertex] at (c) {};
+  \node[tgBlueVertex] at (d) {};
+  \node[font=\scriptsize,anchor=east] at (-1.63,-.8) {$a$};
+  \node[font=\scriptsize,anchor=west] at (1.63,-.8) {$b$};
+  \node[font=\scriptsize,anchor=west] at (.68,1.4) {$c$};
+  \node[font=\scriptsize,anchor=north] at (-.22,-.18) {$d$};
+  \node[font=\scriptsize,text=tgNavy] at (-1.25,1.65) {$abc$};
+  \node[font=\scriptsize,text=tgNavy] at (-1.25,1.30) {ściana zewnętrzna};
+  \node[font=\small,text=tgNavy] at (0,-1.70) {$V=4,\ E=6,\ F=4,\ \chi=2$};
+\end{tikzpicture}\par\smallskip
+
+{\footnotesize Schemat kombinatoryczny powierzchni czworościanu;
+trzy ściany wewnętrzne i ściana zewnętrzna (niebieskie tło)
+odpowiadają czterem trójkątom. Obramowanie tła nie jest krawędzią grafu.}
+\end{minipage}
+\end{center}
+\end{samepage}
+
+\section{Łańcuchy symplicjalne i związek z homologią}
+\label{sec:tg-simplicial-chain}
+
+\begin{definicja}[Operator brzegu]
+Dla skończonego kompleksu symplicjalnego $K$ niech
+$C_p(K;\mathbb Z)$ będzie wolną grupą abelową generowaną
+przez po jednym wybranym zorientowanym $p$-sympleksie
+dla każdego $p$-sympleksu abstrakcyjnego. Inne uporządkowania
+wierzchołków oznaczają ten sam generator ze znakiem,
+zgodnie z relacją
+$[v_{\pi(0)},\ldots,v_{\pi(p)}]
+=\operatorname{sgn}(\pi)[v_0,\ldots,v_p]$.
+Dla $p\ge1$ definiujemy
+\[
+\partial_p[v_0,\ldots,v_p]
+=\sum_{i=0}^p(-1)^i
+[v_0,\ldots,\widehat v_i,\ldots,v_p],
+\]
+a $\partial_0=0$. Wzór jest zgodny z relacją orientacji:
+wystarczy sprawdzić zamianę dwóch sąsiednich wierzchołków
+o indeksach $i,i+1$, ponieważ takie transpozycje generują
+wszystkie permutacje. Składniki, w których usuwamy inny
+wierzchołek, zmieniają znak przez transpozycję w zachowanej
+ścianie. Dwa składniki, w których usuwamy jeden z
+zamienianych wierzchołków, zamieniają się miejscami
+i otrzymują przeciwne znaki $(-1)^i$ oraz $(-1)^{i+1}$.
+Cały brzeg zmienia więc znak, zgodnie z relacją.
+Przyjmujemy $C_{-1}(K;\mathbb Z)=0$.
+Dla przemiennego pierścienia $R$ z jedynką przyjmujemy
+$C_p(K;R)=C_p(K;\mathbb Z)\otimes_{\mathbb Z}R$
+i rozszerzamy operatory brzegowe $R$-liniowo.
+Warunek pozwalający zdefiniować homologię udowodnimy
+w następnym stwierdzeniu.
+\end{definicja}
+
+\begin{stwierdzenie}[Brzeg brzegu]
+\label{prop:tg-simplicial-boundary-square}
+Dla każdego skończonego kompleksu symplicjalnego $K$,
+każdego przemiennego pierścienia $R$ z jedynką
+i każdego $p\ge1$ zachodzi $\partial_{p-1}\partial_p=0$
+na $C_p(K;R)$.
+\end{stwierdzenie}
+
+\begin{proof}
+Dla $p=1$ teza wynika z $\partial_0=0$. Dla $p\ge2$
+w rozwinięciu $\partial_{p-1}\partial_p$ każda ściana
+powstała przez usunięcie dwóch różnych wierzchołków
+pojawia się dwukrotnie. Jeśli najpierw usuniemy wierzchołek
+o indeksie $i$, a następnie o indeksie $j>i$, znak jest
+$(-1)^i(-1)^{j-1}$. Przy odwrotnej kolejności znak jest
+$(-1)^j(-1)^i$. Ich suma wynosi zero. Sumując po wszystkich
+parach $i<j$, otrzymujemy równość operatorową.
+Rachunek wykorzystuje jedynie znaki i dodawanie,
+więc działa nad $\mathbb Z$ i nad każdym wskazanym
+pierścieniem $R$, również w charakterystyce dwa.
+\end{proof}
+
+\begin{definicja}[Homologia symplicjalna]
+\label{def:tg-simplicial-homology}
+Dla $p\ge0$ i przemiennego pierścienia $R$ z jedynką
+definiujemy
+\[
+H_p(K;R)=
+\ker(\partial_p:C_p(K;R)\to C_{p-1}(K;R))/
+\operatorname{im}(\partial_{p+1}:C_{p+1}(K;R)\to C_p(K;R)).
+\]
+Na mocy stwierdzenia \ref{prop:tg-simplicial-boundary-square}
+obraz w mianowniku jest podmodułem jądra w liczniku.
+Używamy homologii niezredukowanej, a więc
+$H_0(K;R)=C_0(K;R)/\operatorname{im}\partial_1$.
+Dla kompleksu pustego wszystkie grupy łańcuchów
+i homologii są zerowe.
+\end{definicja}
+
+Korzystamy z klasycznego twierdzenia o naturalnym
+izomorfizmie homologii symplicjalnej i singularnej
+$H_p(K;R)\cong H_p(|K|;R)$, w szczególności
+o jego zgodności z odwzorowaniami indukowanymi
+przez zanurzenia podkompleksów.
+
+\begin{stwierdzenie}[Homologia szkieletu i kompleksu]
+\label{prop:tg-skeleton-homology}
+Niech $K$ będzie skończonym kompleksem symplicjalnym,
+$G=K^{(1)}$ jego grafem krawędziowym, a $R$
+przemiennym pierścieniem z jedynką.
+Zanurzenie $j:|G|\hookrightarrow |K|$
+indukuje izomorfizm w stopniu zero i epimorfizm
+w stopniu jeden w homologii ze współczynnikami w $R$.
+Dokładniej,
+\[
+H_1(K;R)\cong H_1(G;R)/\operatorname{im}\partial_2^K,
+\]
+gdzie obraz $\partial_2^K$ utożsamiamy z podmodułem
+$H_1(G;R)=\ker\partial_1^G$.
+Jeżeli dodatkowo $R=\mathbb F$ jest ciałem,
+$G$ ma $n$ wierzchołków, $m$ krawędzi i $c$ składowych,
+a $b_1(K)=\dim_{\mathbb F}H_1(K;\mathbb F)$, to
+\[
+b_1(K)=m-n+c-\operatorname{rank}_{\mathbb F}\partial_2^K.
+\]
+\end{stwierdzenie}
+\begin{proof}
+Kompleks i jego szkielet mają te same moduły
+łańcuchów w stopniach zero i jeden oraz ten sam
+operator $\partial_1$. W stopniu zero ilorazy
+$C_0/\operatorname{im}\partial_1$ są więc identyczne.
+Szkielet nie ma dwusympleksów, zatem jego pierwsza
+homologia jest równa $\ker\partial_1$.
+Dla $K$ dzielimy to samo jądro przez
+$\operatorname{im}\partial_2^K$, które zawiera się
+w jądrze dzięki warunkowi łańcuchowemu.
+Odwzorowanie indukowane przez zanurzenie
+na homologii symplicjalnej jest dokładnie tym
+odwzorowaniem ilorazowym. Aby odnieść ten rachunek
+do realizacji topologicznych, stosujemy naturalny
+izomorfizm homologii symplicjalnej i singularnej
+dla $G$ oraz $K$. Naturalność względem zanurzenia
+podkompleksu oznacza, że te dwa izomorfizmy
+przenoszą obliczone odwzorowanie ilorazowe na
+$j_*:H_1(|G|;R)\to H_1(|K|;R)$.
+Analogicznie w stopniu zero przenoszą identyczność
+ilorazów na izomorfizm indukowany przez $j$.
+Do tej części nie potrzebujemy założenia, że $R$
+jest ciałem.
+
+Niech teraz $R=\mathbb F$ będzie ciałem.
+Argument o rzędzie macierzy incydencji
+z twierdzenia \atlasref{GRF-09::thm:tg-rank}{o rzędzie macierzy incydencji} działa nad każdym
+ciałem: kolumny mają sumę zero na każdej składowej,
+a różnice wektorów bazowych $e_v-e_r$ otrzymane
+jako brzegi zorientowanych łańcuchów odpowiadających
+ścieżkom od korzenia $r$ do $v$ tworzą bazę
+podprzestrzeni o sumie współrzędnych zero w tej
+składowej. Stąd $\operatorname{rank}\partial_1=n-c$,
+a wzór na $b_1(K)$ wynika z wymiaru ilorazu.
+\end{proof}
+
+\begin{wniosek}[Homologia dowolnego szkieletu]
+\label{cor:tg-higher-skeleton-homology}
+Niech $p\ge0$. Zanurzenie $K^{(p)}\subseteq K$
+indukuje izomorfizm w każdym stopniu $0\le i<p$
+oraz epimorfizm w stopniu $p$, ze współczynnikami
+w dowolnym przemiennym pierścieniu $R$ z jedynką.
+W stopniu $p$ mamy kanoniczny izomorfizm
+\[
+H_p(K;R)\cong
+H_p(K^{(p)};R)/\operatorname{im}\partial_{p+1}^K.
+\]
+\end{wniosek}
+\begin{proof}
+Dla $i<p$ wszystkie trzy moduły w ciągu
+$C_{i+1}\to C_i\to C_{i-1}$ i oba operatory
+są identyczne dla $K^{(p)}$ i $K$.
+Jądra oraz obrazy są więc identyczne.
+Dla $i=p$ operator $\partial_p$ nadal jest ten sam,
+ale $C_{p+1}(K^{(p)};R)=0$. Zatem
+$H_p(K^{(p)};R)=\ker\partial_p^K$.
+Zanurzenie indukuje w tym stopniu odwzorowanie
+ilorazowe przez $\operatorname{im}\partial_{p+1}^K$,
+które jest zawarte w jądrze na mocy
+stwierdzenia \ref{prop:tg-simplicial-boundary-square}.
+Obejmuje to także $p=0$, kiedy $\partial_0=0$.
+Naturalność izomorfizmu z homologią singularną
+przenosi te wnioski na realizacje geometryczne.
+\end{proof}
+
+\begin{przyklad}[Co robi dołączenie trójkąta]
+Dla brzegu trójkąta o wierzchołkach $0,1,2$ weźmy łańcuch
+$a[0,1]+b[1,2]+c[0,2]$. Jego brzeg to
+$(-a-c)[0]+(a-b)[1]+(b+c)[2]$.
+Warunek zerowego brzegu daje $a=b=-c$, więc jądro
+$\partial_1$ jest generowane swobodnie przez
+$z=[0,1]+[1,2]-[0,2]$. Ponieważ $C_2=0$, otrzymujemy
+$H_1(\partial\Delta^2;\mathbb Z)\cong\mathbb Z$.
+Po dołączeniu trójkąta $[0,1,2]$ otrzymujemy
+$z=\partial_2[0,1,2]$, więc klasa $z$ zanika i
+$H_1(\Delta^2;\mathbb Z)=0$. W obu przypadkach
+obraz $\partial_1$ jest generowany przez $[1]-[0]$
+i $[2]-[0]$: trzeci brzeg $[2]-[1]$ jest ich różnicą.
+W ilorazie $C_0/\operatorname{im}\partial_1$ wszystkie
+trzy generatory reprezentują więc tę samą klasę, a suma
+współczynników łańcucha wyznacza izomorfizm z $\mathbb Z$.
+Zatem $H_0\cong\mathbb Z$ w obu przypadkach. To bezpośredni rachunek ilustrujący
+różnicę między grafem i wypełnionym kompleksem.
+\end{przyklad}
+
+\begin{stwierdzenie}[Charakterystyka Eulera z homologii]
+Niech $K$ będzie skończonym kompleksem symplicjalnym,
+a $f_p$ liczbą jego $p$-sympleksów. Niech $\mathbb F$
+będzie dowolnym ciałem. Jeżeli
+$b_p=\dim_{\mathbb F}H_p(K;\mathbb F)$, to
+\[
+\sum_{p\ge0}(-1)^pf_p=\sum_{p\ge0}(-1)^pb_p.
+\]
+\end{stwierdzenie}
+
+\begin{proof}
+Niech $r_p$ oznacza rząd operatora
+$\partial_p:C_p(K;\mathbb F)\to C_{p-1}(K;\mathbb F)$;
+przyjmujemy $r_0=0$. Z twierdzenia o rzędzie i jądrze
+oraz definicji homologii mamy
+$b_p=(f_p-r_p)-r_{p+1}$, a więc
+$f_p=b_p+r_p+r_{p+1}$. Po wymnożeniu przez $(-1)^p$
+i zsumowaniu wkłady $r_p$ znoszą się parami, pozostawiając
+sumę liczb Bettiego. Wszystkie sumy są skończone.
+\end{proof}
+
+\section{Graf dualny triangulacji i dane sklejania}
+\label{sec:tg-dual-triangulation}
+
+\begin{definicja}[Graf dualny triangulacji powierzchni]
+Niech $K$ będzie skończoną triangulacją spójnej,
+zamkniętej powierzchni. \emph{Graf dualny triangulacji}
+ma po jednym wierzchołku dla każdego trójkąta $K$
+i po jednej krawędzi dla każdej krawędzi $K$, łącząc
+wierzchołki dwóch trójkątów incydentnych z daną krawędzią.
+\end{definicja}
+
+\begin{stwierdzenie}
+Dla triangulacji spójnej powierzchni zamkniętej graf dualny jest
+prosty, spójny i trójregularny, czyli każdy jego wierzchołek ma
+stopień trzy. Jeżeli triangulacja ma
+$f_2$ trójkątów i $f_1$ krawędzi, to
+$3f_2=2f_1$.
+\end{stwierdzenie}
+
+\begin{proof}
+Każdy trójkąt ma trzy boki, a każda krawędź zamkniętej
+powierzchni jest wspólna dokładnie dwóm trójkątom.
+Stąd stopień dualnego wierzchołka jest równy trzy,
+a podwójne zliczenie par (trójkąt, jego bok) daje
+$3f_2=2f_1$. Nie ma pętli, ponieważ krawędź jest
+wspólna dwóm różnym trójkątom. Dwa różne trójkąty
+abstrakcyjnego kompleksu nie mogą mieć dwóch wspólnych
+boków: ich suma wierzchołków wyznaczałaby ten sam
+trójelementowy zbiór. Nie ma więc krawędzi równoległych.
+
+Dla ustalonego wierzchołka triangulacji $v$ trójkąty
+zawierające $v$ odpowiadają krawędziom jego ogniwa,
+które na mocy twierdzenia \ref{thm:tg-link-surface}
+jest cyklem. Kolejne krawędzie cyklu mają wspólny
+wierzchołek $u$, czyli odpowiadające trójkąty mają
+wspólny bok $\{v,u\}$. Wszystkie trójkąty zawierające
+$v$ należą zatem do jednej składowej grafu dualnego.
+Dla każdej składowej grafu dualnego bierzemy sumę
+domkniętych trójkątów do niej należących. Sumy te są
+rozłączne: jeżeli dwa trójkąty się przecinają, mają
+wspólny wierzchołek i należą do tej samej składowej.
+Są też domknięte i pokrywają $|K|$ z czystości kompleksu.
+Gdyby składowych było więcej niż jedna, otrzymalibyśmy
+rozbicie spójnej powierzchni na rozłączne niepuste
+zbiory domknięte i otwarte (dopełnienie każdej sumy
+jest skończoną sumą domkniętych trójkątów).
+Stąd graf dualny jest spójny.
+\end{proof}
+
+\begin{stwierdzenie}[Komórkowe zanurzenie grafu dualnego]
+\label{prop:tg-triangulation-dual-embedding}
+Niech $(K,h)$ będzie skończoną triangulacją spójnej
+zamkniętej powierzchni $M$. Graf dualny triangulacji
+ma zanurzenie komórkowe w $M$, w którym ściany
+odpowiadają wierzchołkom $K$. Każda krawędź dualna
+przecina dokładnie raz odpowiadającą jej krawędź
+pierwotną i nie przecina żadnej innej krawędzi
+szkieletu $K^{(1)}$.
+\end{stwierdzenie}
+\begin{proof}
+Pracujemy w $|K|$, a na końcu stosujemy $h$.
+Dla trójkąta $\sigma$ wybieramy jego barycentrum
+$b_\sigma=\frac13\sum_{v\in\sigma}e_v$.
+Dla krawędzi $e=\{u,v\}$ wybieramy jej środek
+$b_e=(e_u+e_v)/2$. Jeżeli $\sigma,\tau$ są dwoma
+trójkątami zawierającymi $e$, to krawędź dualną
+realizujemy jako sumę odcinków
+$[b_\sigma,b_e]\cup[b_e,b_\tau]$.
+Względne wnętrze każdego odcinka leży we wnętrzu
+odpowiedniego trójkąta; wewnątrz tego trójkąta
+trzy odcinki do środków jego boków spotykają się
+tylko w barycentrum. Różne trójkąty mają rozłączne
+wnętrza, a środki różnych krawędzi są różne.
+Otrzymujemy zatem zanurzenie grafu dualnego
+z żądaną własnością przecięć.
+
+W każdym trójkącie trzy odcinki dualne dzielą
+go na trzy domknięte czworokąty, po jednym przy
+każdym wierzchołku. Czworokąt przy $v$ ma wierzchołki
+$v,b_{\{v,u\}},b_\sigma,b_{\{v,w\}}$, gdzie
+$\sigma=\{v,u,w\}$. Podział wzdłuż odcinka
+$[v,b_\sigma]$ rozkłada go na dwa trójkąty.
+Dla ustalonego $v$ sklejamy wszystkie te czworokąty
+przy $v$ wzdłuż wspólnych połówek krawędzi pierwotnych.
+Dzięki kryterium \ref{thm:tg-link-surface} ich układ
+jest cykliczny: kolejne trójkąty zawierające $v$
+odpowiadają kolejnym krawędziom cyklu ogniwa.
+Po podziale czworokątów otrzymany podkompleks
+jest stożkiem o wierzchołku $v$ nad cyklem,
+którego wierzchołki na przemian są środkami
+krawędzi przy $v$ i barycentrami trójkątów przy $v$.
+Jego realizacja jest domkniętym dyskiem,
+a brzeg leży w grafie dualnym.
+Wnętrza dysków dla różnych $v$ są rozłączne,
+gdyż w każdym trójkącie czworokąty spotykają
+się wyłącznie wzdłuż odcinków dualnych;
+ich suma pokrywa cały kompleks.
+Po usunięciu grafu dualnego pozostają więc
+dokładnie rozłączne wnętrza tych dysków.
+Są to ściany zanurzenia komórkowego.
+\end{proof}
+
+Konstrukcja jest konkretną realizacją dualności
+z twierdzenia \ref{thm:tgrf-general-dual}, zastosowanego do
+szkieletu $K^{(1)}$ zanurzonego komórkowo
+w powierzchni: ścianami szkieletu są wnętrza
+trójkątów triangulacji.
+
+Sam graf dualny nie wystarcza do rekonstrukcji
+sklejenia; pełny przykład sfery i torusa oraz
+dowód odtworzenia powierzchni przedstawiamy
+zaraz w sekcji \ref{sec:tg-limit-dual}.
+
+\section{Graf dualny nie koduje całej triangulacji}
+\label{sec:tg-limit-dual}
+
+Graf dualny triangulacji powierzchni zamkniętej jest
+trójregularny (por. sekcja \ref{sec:tg-dual-triangulation});
+w przypadku sklejeń boków dopuszczamy w nim także
+krawędzie równoległe i pętle, liczone ze zwykłymi
+krotnościami przy obliczaniu stopnia. Odwrotna konstrukcja nie jest jednak
+jednoznaczna: do odtworzenia triangulacji trzeba wiedzieć,
+które konkretne boki trójkątów są utożsamiane oraz
+w jakich kierunkach. Jest to analogiczne do rozróżnienia
+samego abstrakcyjnego grafu i jego układu rotacji.
+
+\begin{przyklad}[Dwie ściany, dwie powierzchnie]
+Bierzemy dwa abstrakcyjne trójkąty i sklejamy ich
+boki parami. Oznaczmy wierzchołki obu trójkątów przez $a,b,c$
+oraz $a',b',c'$. Sklejamy odpowiadające sobie boki
+liniowo, tak aby $a\sim a'$, $b\sim b'$ i $c\sim c'$.
+Jeżeli orientujemy oba dyski przeciwnie względem
+tego przyporządkowania, sklejenie odwraca orientację
+ich brzegów. Otrzymujemy dwa dyski sklejone
+homeomorficznie wzdłuż całego brzegu, czyli sferę
+(identyfikujemy je z dwiema półsferami).
+Ma ona trzy klasy wierzchołków, trzy klasy krawędzi
+i dwie ściany, zatem $\chi=3-3+2=2$.
+Istnieje również sklejenie tych samych dwóch trójkątów
+w kwadracie $[0,1]^2$ podzielonym przekątną
+od $(0,0)$ do $(1,1)$, z identyfikacjami
+$(0,t)\sim(1,t)$ oraz $(t,0)\sim(t,1)$.
+Każda para boków (dwie pary z brzegu kwadratu
+i para przekątnych) łączy dwa różne trójkąty.
+Iloraz kwadratu jest homeomorficzny z $S^1\times S^1$
+za pomocą $(x,y)\mapsto(e^{2\pi ix},e^{2\pi iy})$:
+odwzorowanie indukuje ciągłą bijekcję ze zwartego ilorazu
+do przestrzeni Hausdorffa. Wtedy jest jedna klasa wierzchołków,
+trzy klasy krawędzi i dwie ściany, więc
+$\chi=1-3+2=0$. Otrzymujemy torus.
+W obu przypadkach abstrakcyjny multigraf dualny
+ma dwa wierzchołki i trzy równoległe krawędzie.
+Różnica topologiczna nie jest widoczna w grafie
+dualnym bez dodatkowych informacji o sklejaniu.
+Trzeba podkreślić, że otrzymane identyfikacjami
+kompleksy są obiektami typu $\Delta$, nie zaś
+abstrakcyjnymi kompleksami symplicjalnymi z dwoma
+różnymi trójkątami.
+\end{przyklad}
+
+\begin{stwierdzenie}[Rekonstrukcja z danych incydencji]
+Niech $\mathcal T$ będzie skończoną, niepustą rodziną
+domkniętych trójkątów, których boki rozpatrujemy jako
+osobne wystąpienia (również gdy pochodzą z tego samego
+trójkąta). Załóżmy, że wszystkie te wystąpienia
+podzielono na pary \emph{różnych} boków i dla każdej
+pary podano homeomorfizm sklejający, odwzorowujący
+końce jednego boku na końce drugiego.
+Relację równoważności generujemy wyłącznie przez
+podane sklejenia boków, bez dodatkowych utożsamień
+wierzchołków. Nie zakładamy, że iloraz jest spójny.
+Wówczas iloraz jest jednoznacznie określoną
+(z dokładnością do homeomorfizmu) zwartą
+przestrzenią Hausdorffa. Ogniwo klasy wierzchołków
+rozumiemy jako graf złożony z odcinków odpowiadających
+narożom trójkątów, których końce utożsamiamy zgodnie
+z parami boków przy tych narożach; zachowujemy
+wszystkie wystąpienia, nawet w jednym trójkącie.
+Iloraz jest powierzchnią bez brzegu: przy podanych
+założeniach ogniwo każdej klasy wierzchołków jest
+automatycznie pojedynczym okręgiem.
+Składowe spójne ilorazu odpowiadają dokładnie
+składowym spójnym grafu dualnego sklejonych
+trójkątów. W szczególności, jeżeli graf dualny jest
+spójny, otrzymujemy spójną powierzchnię zamkniętą.
+\end{stwierdzenie}
+
+\begin{proof}
+Niech $X$ będzie rozłączną sumą trójkątów,
+a $\sim$ relacją równoważności generowaną
+przez zadane sklejenia. Relacja jest sumą
+przekątnej $\{(x,x):x\in X\}\subset X\times X$,
+grafów homeomorfizmów
+sparowanych boków i ich odwrotności oraz
+skończonego zbioru dodatkowych par równoważnych
+wierzchołków. Istotnie, punkt we wnętrzu boku
+należy tylko do jednego wystąpienia boku, więc
+jego klasa składa się dokładnie z dwóch punktów;
+punkty we wnętrzach trójkątów mają klasy
+jednoelementowe. Dłuższe łańcuchy identyfikacji
+mogą dotyczyć jedynie wierzchołków.
+Każdy wymieniony graf jest zwarty, a przekątna
+i skończony zbiór par wierzchołków są domknięte.
+Zatem $\sim$ jest domknięta w $X\times X$.
+Oznaczmy iloraz przez $Y$, a odwzorowanie ilorazowe przez
+$q:X\to Y$. Zwartość $Y$ wynika z ciągłości $q$.
+Uzasadnimy własność Hausdorffa. Dla domkniętego
+$F\subset X$ jego nasycenie $q^{-1}(q(F))$ jest
+rzutem na drugą współrzędną zwartego zbioru
+$(F\times X)\cap\,\sim$. Jest więc domknięte w $X$.
+Z definicji topologii ilorazowej wynika, że
+$q(F)$ jest domknięty w $Y$, czyli $q$ jest odwzorowaniem
+domkniętym, jeszcze bez założenia własności
+Hausdorffa przestrzeni $Y$.
+Dwa różne włókna $q^{-1}(y)$ i $q^{-1}(z)$ są
+rozłącznymi zwartymi podzbiorami metryzowalnej
+przestrzeni $X$ (domkniętość włókien wynika
+z domkniętości relacji). Mają zatem rozłączne
+otwarte otoczenia $U,V$ w $X$. Wówczas
+$Y\setminus q(X\setminus U)$ i
+$Y\setminus q(X\setminus V)$ są otwartymi
+otoczeniami odpowiednio $y$ i $z$.
+Są rozłączne, ponieważ ich wspólny punkt
+musiałby mieć niepuste włókno zawarte jednocześnie
+w $U$ i $V$. Dowodzi to własności Hausdorffa.
+
+Wyjaśnijmy również drugi aksjomat przeliczalności.
+Niech $\mathcal B$ będzie przeliczalną bazą $X$,
+a $\mathcal U$ rodziną jej skończonych sum.
+Ponieważ $q$ jest domknięta,
+zbiory $Y\setminus q(X\setminus U)$ dla
+$U\in\mathcal U$ są otwarte.
+Dla $y\in O\subset Y$, gdzie $O$ jest otwarty,
+zwarte włókno $q^{-1}(y)$ można pokryć skończenie
+wieloma elementami $\mathcal B$ zawartymi w $q^{-1}(O)$.
+Ich suma $U$ daje
+$y\in Y\setminus q(X\setminus U)\subset O$.
+Mamy więc przeliczalną bazę $Y$.
+
+Możemy sprowadzić dane sklejenia do liniowych.
+Dla pary boków z homeomorfizmem $g:e\to e'$
+niech $\ell:e\to e'$ będzie liniowym odwzorowaniem
+o tych samych obrazach końców. Na $e$ wybieramy
+identyczność, a na $e'$ homeomorfizm
+$\ell\circ g^{-1}$. Oba ustalają własne końce
+i spełniają $(\ell\circ g^{-1})\circ g=\ell$.
+Ponieważ każdy bok należy do jednej pary,
+a wybrane homeomorfizmy ustalają końce boków,
+na przecięciach boków są zgodne. Lemat o sklejaniu
+na skończonej rodzinie domkniętych boków daje
+ciągłe odwzorowanie $h$ brzegu każdego trójkąta;
+odwrotności sklejają się w ten sam sposób.
+Przedłużamy $h$ do wnętrza trójkąta promieniowo
+od środka ciężkości $o$: punkt
+$(1-t)o+tx$, $x$ na brzegu, $0<t\le1$,
+przechodzi na $(1-t)o+th(x)$, a $o$ pozostaje
+nieruchomy. Aby uzasadnić jednoznaczność i ciągłość
+parametryzacji, rozważmy stożek
+$([0,1]\times\partial T)/(\{0\}\times\partial T)$
+nad brzegiem trójkąta $T$. Odwzorowanie
+$[t,x]\mapsto (1-t)o+tx$ jest ciągłe i bijektywne:
+każda półprosta z $o$ przecina brzeg $T$ w jednym
+punkcie. Jest to homeomorfizm ze względu na zwartość
+dziedziny i własność Hausdorffa przeciwdziedziny.
+Na stożku przedłużenie ma postać $[t,x]\mapsto[t,h(x)]$.
+Jest ciągłe z definicji topologii ilorazowej,
+a jego odwrotność otrzymujemy z $h^{-1}$. Suma tych homeomorfizmów
+przenosi dokładnie klasy pierwotnej relacji na klasy
+relacji liniowej; ona i jej odwrotność indukują
+homeomorfizmy ilorazów. Dotyczy to także pary
+dwóch boków tego samego trójkąta.
+
+W modelu liniowym punkty we wnętrzach trójkątów
+mają otoczenia dyskowe. Przy punkcie we wnętrzu
+sklejonego boku wybieramy mały otwarty pododcinek
+$I$ tego boku, którego domknięcie nie zawiera końców.
+W obu trójkątach wybieramy otwarte względnie
+paski przylegające do $I$ i jego obrazu przez
+sklejenie. Są one homeomorficzne z
+$I\times[0,\delta)$, z parametrem $I$ dobranym
+zgodnie z identyfikacją i z drugim parametrem
+mierzącym odległość od boku do wnętrza.
+Paski można wybrać tak małe, by nie spotykały
+innych boków i były rozłączne także wtedy,
+gdy oba boki należą do jednego trójkąta.
+Ich suma jest otwarta i nasycona. Po sklejeniu
+obu kopii $I\times\{0\}$ otrzymujemy otwarte
+otoczenie homeomorficzne z
+$I\times(-\delta,\delta)$, a więc z otwartym
+dyskiem.
+Przy klasie wierzchołków wybieramy w każdym jej
+narożu sektor określony warunkiem, że współrzędna
+barycentryczna danego wierzchołka przekracza
+$1-\varepsilon$, gdzie $0<\varepsilon<1/2$.
+Sektory są rozłączne przed sklejeniem, a ich suma
+dla danej klasy wierzchołków jest otwarta i
+nasycona względem relacji sklejania. Istotnie,
+na każdym sparowanym boku liniowa identyfikacja
+zachowuje parametr $r=1-t_v$, gdzie $t_v$ jest
+współrzędną barycentryczną wierzchołka danego naroża.
+Dla $r>0$ pozostałe dwie współrzędne mają sumę $r$;
+po podzieleniu ich przez $r$ otrzymujemy parametr
+odcinka ogniwa. Sektor domknięty $r\le\varepsilon$
+jest stożkiem nad tym odcinkiem. Sklejając takie
+domknięte sektory, otrzymujemy zwarty iloraz,
+a współrzędne stożkowe dają ciągłą bijekcję na
+stożek nad ogniwem $L$ (w punkcie $r=0$ ciągłość
+wynika z topologii stożka i zwartości $L$).
+Ponieważ $L$ jest skończonym grafem, stożek jest
+Hausdorffa, więc bijekcja jest homeomorfizmem.
+Ograniczenie do $r<\varepsilon$ daje otwarte
+otoczenie stożkowe w $Y$.
+Przy $r=0$ wszystkie naroża danej klasy są jednym
+punktem. Każdy koniec odcinka ogniwa
+jest sparowany z dokładnie jednym innym końcem;
+wierzchołki grafu $L$ mają więc stopień dwa,
+licząc pętle z krotnością. Zatem $L$ jest skończoną
+sumą rozłącznych okręgów. Wykażemy, że jest spójne.
+Każda identyfikacja dwóch wierzchołków przez
+sklejenie boków utożsamia odpowiednie końce
+odcinków ich naroży w $L$. Dwa naroża leżące
+w tej samej klasie wierzchołków można połączyć
+skończonym ciągiem takich identyfikacji, ponieważ
+relacja na wierzchołkach jest generowana wyłącznie
+przez sklejenia boków. Odcinki odpowiadające
+kolejnym narożom w tym ciągu mają wspólny koniec
+w $L$. Każde dwa odcinki $L$ należą więc do tej
+samej składowej spójnej. Ponieważ $L$ jest
+niepuste i spójne, jest jednym okręgiem.
+Jego otwarty stożek jest otwartym dyskiem.
+
+W bardziej ogólnym kompleksie, w którym dopuszczono
+dodatkowe identyfikacje wierzchołków, spójność ogniwa
+nie musi być automatyczna. Jeżeli ogniwo jest sumą
+$k$ okręgów,
+lokalna homologia w klasie wierzchołków w stopniu
+dwa jest izomorficzna z $\widetilde H_1(L;\mathbb R)
+\cong\mathbb R^k$: wynika to z wycięcia do otoczenia
+stożkowego, jego kontraktowalności oraz ciągu
+dokładnego pary z usuniętym wierzchołkiem,
+jak w dowodzie twierdzenia \ref{thm:tg-link-surface}.
+Dla punktu powierzchni bez brzegu ta grupa ma
+wymiar jeden. Stąd koniecznie $k=1$.
+
+Na koniec każda składowa grafu dualnego odpowiada
+sumie obrazów trójkątów, które łączą się przez
+wspólne boki, a zatem tworzą zbiór spójny.
+Dwie różne składowe grafu nie mają wspólnych
+punktów w ilorazie: każde utożsamienie, również
+wierzchołków, jest generowane przez sklejenia boków.
+Takie zbiory są zwarte i rozłączne, a jest ich
+skończenie wiele, więc są także otwarte w $Y$.
+Są dokładnie składowymi spójnymi $Y$.
+W szczególności przy spójnym grafie dualnym
+otrzymujemy spójną powierzchnię zwartą bez brzegu.
+\end{proof}
+
+
+
+\subsection{Sklejenia częściowe i powierzchnie z brzegiem}
+\label{sec:tgrf-partial-tri-gluing}
+
+\begin{twierdzenie}[Powierzchnia wyznaczona przez częściowe parowanie boków]
+\label{thm:tgrf-partial-tri-gluing}
+Niech $\mathcal T$ będzie skończoną, niepustą
+rodziną domkniętych trójkątów. Wystąpienia
+ich boków dzielimy na jednokrotne boki
+wolne i pary różnych boków.
+W każdej parze podajemy afiniczne
+odwzorowanie sklejające, bijektywnie
+przenoszące końce na końce.
+Nie utożsamiamy wierzchołków poza relacją
+generowaną przez te sklejenia.
+Wtedy iloraz $M$ jest zwartą powierzchnią
+z ewentualnie niepustym brzegiem.
+Jej brzeg jest dokładnie obrazem sumy
+wolnych boków. Składowe spójności $M$
+odpowiadają składowym grafu sąsiedztwa
+trójkątów, w którym krawędzie pochodzą
+tylko od sparowanych boków.
+\end{twierdzenie}
+\begin{proof}
+Dowód zwartości, własności Hausdorffa i
+drugiego aksjomatu przeliczalności dla
+pełnego parowania z poprzedniej sekcji
+stosuje się bez zmian: relacja nadal
+jest skończoną sumą domkniętych grafów
+sklejeń, przekątnej i skończonej relacji
+między wierzchołkami. Punkty we wnętrzu
+wolnego boku mają otoczenia
+homeomorficzne z półdyskiem, punkty
+we wnętrzu sparowanego boku i we wnętrzu
+trójkąta mają otoczenia dyskowe, jak
+w dowodzie dla pełnego parowania.
+
+Dla klasy wierzchołków konstruujemy
+ogniwo przez odcinki naroży.
+Ich końce leżące na sparowanych bokach
+utożsamiamy parami, a pozostałe końce
+pozostają wolne. Każdy wierzchołek
+tego grafu ma stopień jeden lub dwa
+(licząc pętle dwukrotnie). Graf ogniwa
+jest spójny: każda identyfikacja
+naroży powstaje przez sklejenie boków
+i prowadzi do wspólnego końca ich
+odcinków. Jest niepusty i ma co
+najmniej jedną krawędź. Jeżeli wszystkie
+jego stopnie wynoszą dwa, realizacja
+jest okręgiem. Jeżeli występuje
+wierzchołek stopnia jeden, spójność
+i ograniczenie stopni do dwóch dają
+ścieżkę z dokładnie dwoma końcami;
+realizacja jest przedziałem domkniętym.
+Dowód tej klasyfikacji grafów stopnia
+co najwyżej dwa podaliśmy w rozdziale
+\ref{ch:tg-topology}.
+Otoczenie klasy wierzchołków jest
+stożkiem bez podstawy nad tym ogniwem,
+ponieważ współrzędne barycentryczne
+zachowują parametr radialny przez
+afiniczne sklejenia, tak jak w
+poprzednim dowodzie. Otrzymujemy
+odpowiednio dysk otwarty albo
+otoczenie półdyskowe. W drugim
+przypadku dwa końce ogniwa odpowiadają
+dwóm wystąpieniom wolnych boków
+przy tej klasie wierzchołków. To
+oznacza, że brzeg jest dokładnie
+obrazem wolnych boków.
+
+Gdy trójkąty są połączone w grafie
+sąsiedztwa, ich obrazy tworzą spójny
+zbiór przez wspólne boki.
+Różne składowe grafu mają obrazy
+rozłączne, ponieważ nie ma dodatkowych
+sklejeń wierzchołków. Ich obrazy
+są zwartymi zbiorami i jest ich
+skończenie wiele, więc tworzą
+rozbicie na zbiory otwarte i domknięte.
+Są to dokładnie składowe spójności
+powierzchni.
+\end{proof}
+
+\subsection{Rozpoznawanie rodzaju z danych sklejania}
+\label{sec:tgrf-tri-gluing-recognition}
+
+\begin{stwierdzenie}[Charakterystyka Eulera i orientowalność sklejenia]
+\label{prop:tgrf-tri-gluing-recognition}
+Niech $M$ będzie spójną powierzchnią
+z poprzedniego twierdzenia. Oznaczmy
+przez $t$ liczbę trójkątów, przez $p$
+liczbę par boków, przez $u$ liczbę
+wolnych boków, a przez $v$ liczbę
+klas równoważności wierzchołków.
+Wtedy
+\[
+ 3t=2p+u,\qquad \chi(M)=v-(p+u)+t.
+\]
+Niech $b$ oznacza liczbę składowych
+grafu brzegu (wierzchołki i wolne
+boki w ilorazie, bez wierzchołków
+wewnętrznych), dla pustego brzegu
+przyjmujemy $b=0$.
+Po zorientowaniu osobno wszystkich
+trójkątów przypiszmy każdej sparowanej
+krawędzi grafu sąsiedztwa znak
+$+1$, jeśli sklejenie odwraca
+indukowane orientacje boków, i $-1$
+w przeciwnym przypadku.
+Powierzchnia jest orientowalna
+dokładnie wtedy, gdy iloczyn znaków
+każdego cyklu grafu sąsiedztwa
+wynosi $1$. Jeżeli jest orientowalna,
+jej rodzaj wynosi
+$g=(2-b-\chi(M))/2$; w przeciwnym
+razie liczba składników rzutowych
+wynosi $h=2-b-\chi(M)$.
+\end{stwierdzenie}
+\begin{proof}
+Pierwsza równość liczy wystąpienia
+boków trójkątów. Iloraz ma skończoną
+strukturę CW: najpierw klasy
+wierzchołków, potem osobne otwarte
+odcinki odpowiadające parom i wolnym
+bokom, na końcu wnętrza trójkątów.
+Każdy domknięty odcinek i trójkąt
+daje ciągłe odwzorowanie
+charakterystyczne do ilorazu,
+ograniczające się na wnętrzu
+do homeomorfizmu. Właściwa topologia
+jest ilorazowa, więc jest to
+skończona struktura CW, nawet jeżeli
+brzegi komórek mają identyfikacje.
+Stąd wzór na $\chi$.
+
+Graf brzegu ma po jednym wierzchołku
+dla każdej klasy należącej do brzegu,
+a jego krawędzie są wolnymi bokami.
+Na mocy poprzedniego twierdzenia
+ogniwo powierzchni przy każdym z jego
+wierzchołków ma dwa wolne końce, więc graf brzegu
+ma stopień dwa we wszystkich
+wierzchołkach. Jego składowe są
+okręgami; ich liczba to $b$.
+Dla orientowalności wystarczy
+wybrać orientacje trójkątów
+zgodne przez każdy sparowany bok.
+Są one potrzebne, bo globalna
+orientacja ma takie ograniczenia.
+Jeżeli są zgodne, wyznaczają
+orientację na wnętrzach trójkątów
+i boków, która przedłuża się
+przez otoczenia dyskowe przy
+wierzchołkach wewnętrznych.
+Przy wierzchołku brzegowym
+przedłużenie zachodzi analogicznie
+na półdysk, bo półdysk bez tego
+punktu również jest spójny i ma
+orientację indukowaną z półpłaszczyzny.
+Zgodność orientacji jest zatem
+równoważna orientowalności $M$.
+
+Odwrócenie orientacji pojedynczego
+trójkąta zmienia znaki dokładnie
+tych par, które zawierają jeden
+z jego boków i jeden bok innego
+trójkąta. Warunek sprowadza się
+do równań z twierdzenia
+\ref{thm:tgrf-signed-orientability}
+na grafie sąsiedztwa, z pętlami
+od sklejeń w obrębie tego
+samego trójkąta. Dowód równoważności
+z iloczynami znaków cykli działa
+więc bez zmian. Wzory na rodzaj
+wynikają z klasyfikacji zwartych
+spójnych powierzchni z brzegiem,
+według której $\chi=2-2g-b$
+lub $\chi=2-h-b$.
+\end{proof}
+
+\begin{przyklad}[Trzeci typ sklejenia grafu theta]
+Kwadrat podzielony przekątną
+można również skleić przez
+\[
+ (0,t)\sim(1,t),\qquad
+ (t,0)\sim(1-t,1),\qquad 0\le t\le1.
+\]
+Każda para boków (włącznie z przekątną)
+łączy dwa różne trójkąty, zatem
+abstrakcyjny graf sąsiedztwa
+jest nadal grafem theta. Wszystkie
+narożniki kwadratu tworzą jedną klasę;
+$p=3$, $t=2$, $u=0$, $b=0$ i
+$\chi=1-3+2=0$.
+Orientujemy oba trójkąty zgodnie
+z orientacją płaszczyzny kwadratu.
+Wspólny bok (przekątna) i pionowe
+boki zewnętrzne dają znak dodatni;
+odwrócenie poziomej współrzędnej
+w sklejeniu dwóch pozostałych
+boków daje znak ujemny.
+Cykl z dwóch krawędzi równoległych,
+jednej dodatniej i jednej ujemnej,
+ma iloczyn $-1$. Iloraz jest zatem
+nieorientowalny. Z charakterystyki
+Eulera i klasyfikacji powierzchni
+wynika, że jest butelką Kleina.
+Ten sam abstrakcyjny graf theta
+koduje zatem sferę, torus albo
+butelkę Kleina, zależnie od danych
+sklejania.
+\end{przyklad}
+
+\begin{center}
+\begin{tikzpicture}[scale=.85,>=Stealth]
+\foreach \x/\flip/\textlabel in {0/0/{torus},6/1/{butelka Kleina}}{
+ \begin{scope}[shift={(\x,0)}]
+  \fill[tgBlue!10] (0,0)--(3,0)--(3,3)--cycle;
+  \fill[tgTeal!10] (0,0)--(0,3)--(3,3)--cycle;
+  \draw[tgEdge] (0,0) rectangle (3,3);
+  \draw[tgNavy,dashed] (0,0)--(3,3);
+  \draw[tgCoral,line width=1.5pt,-{Stealth}] (.25,0)--(2.75,0);
+  \ifnum\flip=0
+   \draw[tgCoral,line width=1.5pt,-{Stealth}] (.25,3)--(2.75,3);
+  \else
+   \draw[tgCoral,line width=1.5pt,-{Stealth}] (2.75,3)--(.25,3);
+  \fi
+  \draw[tgBlue,line width=1.5pt,-{Stealth}] (0,.25)--(0,2.75);
+  \draw[tgBlue,line width=1.5pt,-{Stealth}] (3,.25)--(3,2.75);
+  \node[tgNavy] at (2,.85) {$T_1$};
+  \node[tgNavy] at (1,2.15) {$T_2$};
+  \node[tgNavy] at (1.5,-.5) {\textlabel};
+ \end{scope}
+}
+\node[tgNavy,align=center,font=\footnotesize] at (4.5,-1.15)
+ {Te same dwa trójkąty i trzy pary boków;\\różna orientacja jednego sklejenia.};
+\end{tikzpicture}
+\end{center}
+
+Rozpoznawanie powierzchni z takich danych jest
+skończonym zadaniem kombinatorycznym:
+klasy wierzchołków obliczamy przez
+scalanie zbiorów rozłącznych na podstawie
+par końców, a składowe grafu sąsiedztwa
+i grafu brzegu przez przeszukiwanie
+grafu. W każdej składowej warunek znaków
+sprawdzamy wzdłuż drzewa rozpinającego
+i na pozostałych krawędziach.
+Nie trzeba geometrycznie rysować
+sklejonej powierzchni, aby ją rozpoznać
+z dokładnością do homeomorfizmu.
+W wymiarze trzy i wyższym sytuacja
+jest bardziej złożona: rozpoznanie
+ogniw nie sprowadza się już do klasyfikacji
+grafów stopnia co najwyżej dwa.
+
+\section{Ruchy Pachnera na triangulacjach powierzchni}
+\label{sec:tg-pachner}
+
+\begin{definicja}[Lokalne ruchy bistellarne w wymiarze dwa]
+Niech $K$ będzie triangulacją zamkniętej powierzchni.
+Ruch $1\to3$ zastępuje pojedynczy trójkąt
+trzema trójkątami przez wprowadzenie nowego wierzchołka
+w jego wnętrzu. Ruch odwrotny $3\to1$ jest dopuszczalny,
+gdy ogniwo usuwanego wierzchołka $x$ jest cyklem o trzech
+wierzchołkach $a,b,c$ i trójkąt $\{a,b,c\}$ nie należy
+do kompleksu. Usuwamy wówczas gwiazdę $x$ z wyjątkiem
+jej brzegu i wstawiamy trójkąt $\{a,b,c\}$.
+Warunek braku tego trójkąta jest konieczny, np. ruch
+nie jest dopuszczalny na brzegu czworościanu.
+Ruch $2\to2$ usuwa wspólną przekątną dwóch
+różnych trójkątów, których suma jest podkompleksem
+homeomorficznym z domkniętym dyskiem o brzegu złożonym
+z czterech różnych krawędzi, po czym wprowadza drugą
+przekątną tego czworokąta. Wymagamy czterech różnych wierzchołków brzegu i tego,
+by nowa przekątna nie należała do kompleksu. Wtedy
+nowe trójkąty także nie należą do niego, ponieważ
+zawierałyby tę przekątną. Warunki te zapewniają,
+że nowe sympleksy spotykają pozostałą część kompleksu
+tylko w ścianach brzegu wymienianego dysku.
+\end{definicja}
+
+\begin{samepage}
+\begin{center}
+\begin{minipage}{.96\linewidth}\centering
+\begin{tikzpicture}[scale=.94,line cap=round,line join=round,>=Stealth]
+ \begin{scope}[shift={(-3,0)}]
+  \coordinate (a) at (-1,-.7);\coordinate (b) at (1,-.7);
+  \coordinate (c) at (0,1.0);\coordinate (o) at (0,-.1);
+  \fill[tgBlue!12] (a)--(b)--(c)--cycle;
+  \draw[tgEdge] (a)--(b)--(c)--cycle;
+  \node[tgBlueVertex] at (a) {};\node[tgBlueVertex] at (b) {};\node[tgBlueVertex] at (c) {};
+  \node[text=tgNavy,font=\small] at (0,-1.2) {$1$ trójkąt};
+ \end{scope}
+ \draw[tgTeal,-{Stealth[length=3mm]},line width=1.5pt] (-1.45,0)--(-.75,0);
+ \begin{scope}[shift={(1,0)}]
+  \coordinate (a) at (-1,-.7);\coordinate (b) at (1,-.7);
+  \coordinate (c) at (0,1.0);\coordinate (o) at (0,-.1);
+  \fill[tgTeal!12] (a)--(b)--(o)--cycle;
+  \fill[tgBlue!12] (a)--(c)--(o)--cycle;
+  \fill[tgGold!16] (b)--(c)--(o)--cycle;
+  \draw[tgEdge] (a)--(b)--(c)--cycle;
+  \draw[tgAccent] (a)--(o)--(b) (c)--(o);
+  \foreach \p in {a,b,c} \node[tgBlueVertex] at (\p) {};
+  \node[tgRedVertex] at (o) {};
+  \node[text=tgNavy,font=\small] at (0,-1.2) {$3$ trójkąty};
+ \end{scope}
+\end{tikzpicture}\par\smallskip
+
+{\footnotesize Ruch $1\to3$: powierzchnia oraz brzeg modyfikowanego dysku pozostają te same;
+zmienia się tylko podział symplicjalny dysku.}
+\end{minipage}
+\end{center}
+\end{samepage}
+
+\begin{samepage}
+\begin{center}
+\begin{minipage}{.96\linewidth}\centering
+\begin{tikzpicture}[scale=.84,line cap=round,line join=round,>=Stealth]
+ \begin{scope}[shift={(-2.5,0)}]
+  \coordinate (a) at (-1.25,-.85);\coordinate (b) at (1.25,-.85);
+  \coordinate (c) at (1.05,.85);\coordinate (d) at (-1.05,.85);
+  \fill[tgTeal!14] (a)--(b)--(c)--cycle;
+  \fill[tgBlue!14] (a)--(c)--(d)--cycle;
+  \draw[tgEdge] (a)--(b)--(c)--(d)--cycle;
+  \draw[tgAccent] (a)--(c);
+  \foreach \p in {a,b,c,d} \node[tgBlueVertex] at (\p) {};
+  \node[font=\scriptsize,anchor=north east] at (-1.52,-1.05) {$a$};
+  \node[font=\scriptsize,anchor=north west] at (1.52,-1.05) {$b$};
+  \node[font=\scriptsize,anchor=south west] at (1.32,1.05) {$c$};
+  \node[font=\scriptsize,anchor=south east] at (-1.32,1.05) {$d$};
+  \node[font=\small,text=tgNavy] at (0,-1.68) {przekątna $ac$};
+ \end{scope}
+ \draw[tgTeal,-{Stealth[length=3mm]},line width=1.5pt] (-.64,0)--(.64,0);
+ \begin{scope}[shift={(2.5,0)}]
+  \coordinate (a) at (-1.25,-.85);\coordinate (b) at (1.25,-.85);
+  \coordinate (c) at (1.05,.85);\coordinate (d) at (-1.05,.85);
+  \fill[tgGold!15] (a)--(b)--(d)--cycle;
+  \fill[tgCoral!12] (b)--(c)--(d)--cycle;
+  \draw[tgEdge] (a)--(b)--(c)--(d)--cycle;
+  \draw[tgAccent] (b)--(d);
+  \foreach \p in {a,b,c,d} \node[tgBlueVertex] at (\p) {};
+  \node[font=\scriptsize,anchor=north east] at (-1.52,-1.05) {$a$};
+  \node[font=\scriptsize,anchor=north west] at (1.52,-1.05) {$b$};
+  \node[font=\scriptsize,anchor=south west] at (1.32,1.05) {$c$};
+  \node[font=\scriptsize,anchor=south east] at (-1.32,1.05) {$d$};
+  \node[font=\small,text=tgNavy] at (0,-1.68) {przekątna $bd$};
+ \end{scope}
+\end{tikzpicture}\par\smallskip
+
+{\footnotesize Ruch $2\leftrightarrow2$: dwie triangulacje tego samego
+czworokąta, z niezmienionym brzegiem.}
+\end{minipage}
+\end{center}
+\end{samepage}
+
+\begin{stwierdzenie}[Niezmienniczość topologii i charakterystyki Eulera]
+Każdy dopuszczalny ruch $1\leftrightarrow3$ i
+$2\leftrightarrow2$ zachowuje typ homeomorficzny
+triangulowanej powierzchni oraz jej charakterystykę Eulera.
+\end{stwierdzenie}
+
+\begin{proof}
+Obie operacje odbywają się wewnątrz domkniętego dysku
+triangulacji i nie zmieniają sposobu sklejenia jego brzegu
+z resztą powierzchni. Ruchy zastępują dysk inną
+triangulacją tego samego dysku. Każdą z lokalnych
+triangulacji można zrealizować w tym samym wypukłym
+trójkącie lub czworokącie, z identycznymi położeniami
+wierzchołków brzegu. Afiniczne odwzorowania poszczególnych
+sympleksów w ten model są zgodne na wspólnych ścianach
+i dają homeomorfizmy dysków do wspólnego modelu. Złożenie
+pierwszego z odwrotnością drugiego zachowuje brzeg
+punkt po punkcie. Pozostały podkompleks przecina każdy
+z zastępowanych dysków dokładnie w jego brzegu: przy
+ruchu $1\to3$ wnętrze trójkąta nie należy do innych
+sympleksów, przy $3\to1$ wszystkie sympleksy zawierające
+$x$ są usuwane, a przy $2\to2$ usuwany bok należy
+dokładnie do dwóch wymienianych trójkątów.
+Przedłużenie przez identyczność na pozostałym podkompleksie
+jest ciągłe na mocy lematu o sklejaniu na domkniętych
+zbiorach; odwrotność konstruujemy analogicznie.
+Otrzymujemy homeomorfizm całej powierzchni.
+W ruchu $1\to3$ przybywa jeden wierzchołek, trzy krawędzie
+i dwie ściany dwuwymiarowe netto. Zmiana $f_0-f_1+f_2$
+wynosi $1-3+2=0$, a przy ruchu odwrotnym $-1+3-2=0$.
+Ruch $2\to2$ nie zmienia żadnej z liczb $f_0,f_1,f_2$.
+\end{proof}
+
+\pagebreak[3]
+\begin{stwierdzenie}[Podział krawędzi przez dwa ruchy]
+Niech $e=ab$ będzie krawędzią triangulacji zamkniętej
+powierzchni, przylegającą do dwóch trójkątów $abc$
+i $abd$ o różnych wierzchołkach $c,d$. Wtedy podział krawędzi
+$ab$ przez nowy wierzchołek
+jest kombinatorycznie równoważny wykonaniu jednego
+ruchu $1\to3$ oraz jednego ruchu $2\to2$.
+\end{stwierdzenie}
+
+\begin{proof}
+Wstawiamy nowy wierzchołek $x$ do wnętrza trójkąta $abc$.
+Po ruchu $1\to3$ trójkąty tej części to $abx$, $bcx$, $cax$;
+trójkąt $abd$ pozostaje bez zmian. Wspólna krawędź $ab$
+trójkątów $abx$ i $abd$ ma teraz przeciwległe wierzchołki
+$x,d$. Krawędź $xd$ jeszcze nie istnieje, ponieważ $x$ jest
+nowy, a jego sąsiadami są dotąd $a,b,c$; cztery wierzchołki
+$ a,b,x,d$ są różne. Ruch $2\to2$ jest więc dopuszczalny.
+Zamieniamy przekątną $ab$ na $xd$. Powstają trójkąty $adx$, $bdx$, $bcx$, $cax$.
+Są one dokładnie czterema trójkątami otrzymanymi przez
+podział dwóch starych trójkątów wzdłuż krawędzi $ab$.
+Ponieważ oba kompleksy są czyste dwuwymiarowo,
+ich lokalne trójkąty wyznaczają także wszystkie
+lokalne krawędzie i wierzchołki. Poza wymienianym
+dyskiem niczego nie zmieniamy, a na jego brzegu
+zachowujemy te same cztery krawędzie.
+Identyczność oznaczeń wierzchołków wyznacza więc
+izomorfizm całych kompleksów, nie tylko bijekcję
+między nowymi trójkątami.
+Otrzymujemy izomorficzne kompleksy abstrakcyjne,
+choć w pierwszym ruchu wierzchołek $x$ leży
+we wnętrzu trójkąta, a przy podziale krawędzi
+leżałby we wnętrzu $ab$. Obie lokalne realizacje
+są homeomorficzne za pomocą homeomorfizmu
+identycznego na brzegu zastępowanego dysku.
+\end{proof}
+
+\begin{twierdzenie}[Twierdzenie Pachnera o ruchach bistellarnych; wynik przyjmowany]
+Niech $K,L$ będą dwiema skończonymi triangulacjami
+tej samej zwartej, zamkniętej rozmaitości PL
+wymiaru dwa, z ustalonymi triangulacjami zgodnymi
+z jej strukturą PL.
+Wtedy istnieje skończony ciąg dopuszczalnych ruchów
+$1\leftrightarrow3$ i $2\leftrightarrow2$ prowadzący
+od $K$ do kompleksu izomorficznego z $L$.
+\end{twierdzenie}
+
+\begin{uwaga}[Status dowodu]
+Udowodniliśmy lokalną poprawność ruchów i ich wpływ na
+$\chi$, ale twierdzenie o istnieniu ciągu łączącego
+\emph{dowolne} dwie triangulacje jest znacznie silniejsze.
+Wymaga teorii podziałów gwiaździstych i wspólnych
+podziałów PL (lub pełnego argumentu Pachnera).
+Przyjmujemy je jako klasyczny wynik Pachnera
+(U. Pachner, \emph{P.L. homeomorphic manifolds are
+equivalent by elementary shellings}, European Journal of
+Combinatorics, 1991); pełnego dowodu tutaj nie podajemy.
+\end{uwaga}

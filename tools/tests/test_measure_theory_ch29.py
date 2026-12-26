@@ -1,0 +1,314 @@
+"""Chapter 29: exact model and source regressions, not proof certification."""
+from fractions import Fraction as Q
+from itertools import product
+from pathlib import Path
+import re
+import unittest
+
+ROOT = Path(__file__).resolve().parents[2]
+SOURCES = (ROOT / "chapters/pl/geometric_measure_theory/12-zbiory-prostowalne-i-czysto-nieprostowalne.tex", ROOT / "chapters/pl/geometric_measure_theory/16-funkcje-bv-zbiory-o-skonczonym-obwodzie-i-prady.tex" )
+
+def combined_source():
+    return "\n".join(p.read_text(encoding="utf-8") for p in SOURCES)
+EXPECTED_LABELS = ["ch:geometric-measure-29","def:rectifiable-29","ex:lip-graph-29","lem:rectifiable-union-29","thm:rectifiable-decomposition-29","def:BV-variation-29","lem:BV-smooth-29","thm:BV-measure-29","thm:BV-banach-29","def:finite-perimeter-29","thm:smooth-perimeter-29","ex:cube-perimeter-29","lem:perimeter-complement-29","thm:perimeter-lsc-29","lem:BV-translation-29","cor:BV-directional-translation-29","thm:perimeter-compact-29","def:normal-BV-29","def:measure-boundary-29","lem:essential-boundary-null-29","def:reduced-boundary-29","lem:reduced-boundary-measurable-29","thm:gauss-green-BV-29","eq:gauss-green-BV-29","lem:dg-relative-isoperimetric","lem:dg-ball-cut","lem:dg-density","lem:dg-blowup","lem:dg-rectifiability","lem:dg-density-identification","thm:de-giorgi-structure-29","lem:BV-level-meas-auditVI","thm:BV-layercake-29","lem:BV-strict-approx","lem:BV-smooth-levels","thm:BV-coarea-full-29","eq:BV-coarea-full-29","cor:BV-coarea-weighted-29","def:current-29","lem:current-boundary-square-29","rem:dzety-bv"]
+EXPECTED_EXTERNAL = ["ch:area-coarea-28","ch:covering-24","ch:hausdorff-26","ch:miary-ze-znakiem","ch:riesz-markov-21","rem:hausdorff-convention-26","thm:graph-area-28","thm:hausdorff-lipschitz-26","thm:lebesgue-diff-25","thm:lipschitz-area-coarea-28","thm:rademacher-28","thm:relative-lebesgue-25","thm:relative-radon-25"]
+
+
+def integrate_step(knots, values, a, b):
+    return sum((max(Q(0), min(b, y)-max(a, x))*v
+                for x, y, v in zip(knots, knots[1:], values)), Q(0))
+
+
+def jumps(knots, values):
+    padded = [Q(0), *values, Q(0)]
+    return {x: b-a for x, a, b in zip(knots, padded, padded[1:]) if b != a}
+
+
+class Chapter29(unittest.TestCase):
+    def test_labels_and_external_dependencies(self):
+        source = combined_source()
+        labels = re.findall(r"\\label\{([^}]+)\}", source)
+        refs = set(re.findall(r"\\(?:ref|eqref)\{([^}]+)\}", source))
+        new = {"ch:gmt12-rectifiable", "thm:gmt12-rectifiable-equivalence",
+               "cor:gmt12-disjoint-rectifiable", "cor:gmt12-sigma-decomposition",
+               "lem:gmt12-pure-bilipschitz", "ex:gmt12-four-corners", "ex:gmt12-mixed"}
+        self.assertEqual(set(labels), set(EXPECTED_LABELS) | new)
+        self.assertEqual(len(labels), len(set(labels)))
+        rectifiable = set(re.findall(r"\\label\{([^}]+)\}", SOURCES[0].read_text()))
+        self.assertEqual(rectifiable, new | {"def:rectifiable-29", "ex:lip-graph-29",
+                         "lem:rectifiable-union-29", "thm:rectifiable-decomposition-29"})
+        external_new = {"thm:gmt08-kirszbraun", "thm:gmt08-bilipschitz-pieces",
+                        "thm:gmt10-area-lipschitz", "thm:dzety-whitney-lusin",
+                        "thm:gmt06-selfsimilar-dimensions", "def:multiplicity-28"}
+        self.assertEqual(refs-set(labels), set(EXPECTED_EXTERNAL) | external_new)
+        target = "RTPC-27::rtpc:ch:vector-measures-comparison"
+        self.assertIn(r"\atlasref{" + target + "}", source)
+        chapters = list((ROOT / "chapters/pl/extended_differentiation_integration").glob("27-*.tex"))
+        self.assertEqual(len(chapters), 1)
+        self.assertIn(r"\label{rtpc:ch:vector-measures-comparison}", chapters[0].read_text(encoding="utf-8"))
+
+    def test_four_corners_construction_and_critical_exponent(self):
+        # Finite construction checks, not a proof of pure unrectifiability.
+        starts = [Q(0)]
+        for j in range(1, 7):
+            side = Q(1, 4**j)
+            starts = sorted(a + d*side for a in starts for d in (0, 3))
+            self.assertEqual(len(starts), 2**j)
+            self.assertTrue(all(b-a >= 3*side for a,b in zip(starts, starts[1:])))
+            self.assertEqual(starts[-1] + side, 1)
+            self.assertEqual(len(starts)*side, Q(1,2**j))
+            # The sum of side lengths of the product squares is conserved.
+            self.assertEqual(len(starts)**2*side, 1)
+
+    def test_four_corners_exceptional_projection(self):
+        starts = [Q(0)]
+        for j in range(1, 5):
+            side = Q(1, 4**j)
+            starts = sorted(a + d*side for a in starts for d in (0, 3))
+            images = {a+2*b for a,b in product(starts, repeat=2)}
+            self.assertEqual(images, {3*side*i for i in range(4**j)})
+            # Each retained projection interval has length 3*side.
+            self.assertEqual(len(images)*3*side, 3)
+
+    def test_disjoint_rectifiable_parts_and_sigma_finite_model(self):
+        # Disjointization preserves coverage without duplicating overlaps.
+        covers = [{0, 1, 3}, {1, 2, 4}, {0, 3, 5}]
+        remaining = set(range(7))
+        parts = []
+        for cover in covers:
+            parts.append(remaining & cover)
+            remaining -= cover
+        self.assertEqual(remaining, {6})
+        self.assertEqual(set.union(*parts), set.union(*covers))
+        self.assertEqual(sum(map(len, parts)), len(set.union(*covers)))
+        self.assertTrue(all(not (a & b) for i,a in enumerate(parts) for b in parts[i+1:]))
+
+    def test_gmt13_labels_and_dependencies(self):
+        path = ROOT / "chapters/pl/geometric_measure_theory/13-miary-prostowalne-gestosci-i-plaszczyzny-styczne.tex"
+        body = path.read_text(encoding="utf-8")
+        labels = re.findall(r"\\label\{([^}]+)\}", body)
+        self.assertEqual(set(labels), {'ex:gmt13-crossing-lines', 'def:gmt13-k-density', 'thm:gmt13-representation', 'def:gmt13-rectifiable-measure', 'ch:gmt13-rectifiable-measures', 'def:gmt13-approx-tangent', 'cor:gmt13-set-tangent', 'ex:gmt13-cantor-measure', 'thm:gmt13-measure-decomposition', 'lem:gmt13-graph-density', 'thm:gmt13-flat-blowup', 'ex:gmt13-weighted-lines'})
+        self.assertEqual(len(labels), len(set(labels)))
+        expected = {"thm:gmt12-rectifiable-equivalence", "cor:gmt12-disjoint-rectifiable",
+                     "thm:rectifiable-decomposition-29", "thm:gmt10-linear-area",
+                     "cor:gmt10-integrable-area", "thm:graph-area-28",
+                     "thm:lebesgue-diff-25", "cor:gmt03-relative-density",
+                     "thm:hausdorff-gdelta-26", "ex:gmt12-four-corners"}
+        refs = set(re.findall(r"\\(?:ref|eqref)\{([^}]+)\}", body)) - set(labels)
+        self.assertTrue(expected <= refs, expected - refs)
+
+    def test_gmt13_weighted_crossing_and_line_density_model(self):
+        # A rational finite model of the local density and weighted tail bound.
+        for r in (Q(1,8), Q(1,4), Q(1,2), Q(2)):
+            self.assertEqual((2*r+2*r)/(2*r), 2)
+            for j in range(1, 8):
+                self.assertEqual((2*r)*Q(1,2**j)/(2*r), Q(1,2**j))
+        for m in range(1, 8):
+            tail = sum((Q(1,2**j) for j in range(m+1, 20)), Q(0))
+            self.assertLessEqual(tail, Q(1, 2**m))
+        # Graph z -> (z, 3z/4), J = 5/4, coordinate weight = 5 theta / 4.
+        J = Q(5,4)
+        self.assertEqual(J*J, 1 + Q(3,4)**2)
+        for theta in (Q(1,7), Q(2), Q(3,2)):
+            self.assertEqual(theta*J/J, theta)
+
+    def test_gmt14_labels_and_dependencies(self):
+        path = ROOT / "chapters/pl/geometric_measure_theory/14-miary-styczne-przeskalowania-i-kryteria-prostowalnosci.tex"
+        body = path.read_text(encoding="utf-8")
+        labels = re.findall(r"\\label\{([^}]+)\}", body)
+        self.assertEqual(set(labels), {'cor:gmt14-density-tangent-existence', 'ex:gmt14-logarithmic-spiral', 'lem:gmt14-tangent-scaling', 'thm:gmt14-preiss', 'ex:gmt14-zero-density', 'lem:gmt14-local-vague-compactness', 'cor:gmt14-fixed-plane-tangents', 'thm:gmt14-flat-tangents', 'thm:gmt14-approx-tangent-criterion', 'def:gmt14-tangent-measures', 'ch:gmt14-tangent-measures', 'lem:gmt14-upper-density-ac'})
+        self.assertEqual(len(labels), len(set(labels)))
+        expected = {"ch:gmt13-rectifiable-measures", "thm:gmt13-flat-blowup",
+                     "cor:gmt10-area-injective", "def:gmt13-approx-tangent",
+                     "thm:5r-24"}
+        refs = set(re.findall(r"\\(?:ref|eqref)\{([^}]+)\}", body)) - set(labels)
+        self.assertTrue(expected <= refs, expected - refs)
+
+    def test_gmt14_cone_separation_and_density_scale(self):
+        # Exact constants in the geometric covering argument.
+        for k in range(1, 13):
+            for m in (1, 3, 10):
+                a = Q(1, m)
+                delta = a / (2 * 32**k)
+                for d in (Q(1, 17), Q(3, 5), Q(2)):
+                    self.assertEqual(delta * (2*d)**k, a*(d/16)**k/2)
+                    self.assertGreater(7*d/16, Q(1,4)*17*d/16)
+                    self.assertLess(17*d/16, 2*d)
+        # Exact mass model of |t| dt: different normalizations at zero.
+        for r in (Q(1, 3), Q(1, 20), Q(1, 100)):
+            mass = r*r
+            self.assertEqual(mass/r**2, 1)
+            self.assertEqual(mass/(2*r), r/2)
+
+    def test_gmt14_log_spiral_angles_and_length(self):
+        # Finite check of radial/orthogonal unit vectors and phases, not the proof.
+        import math
+        for t in (0.01, 0.125, 0.5, 1.0):
+            phi = math.log(t)
+            c, s = math.cos(phi), math.sin(phi)
+            self.assertAlmostEqual(math.hypot(c-s, s+c), math.sqrt(2))
+            self.assertAlmostEqual(math.hypot(t*c, t*s), t)
+        for j in range(1, 7):
+            a = math.exp(-2*math.pi*j)
+            b = math.exp(-2*math.pi*j-math.pi/2)
+            self.assertAlmostEqual(math.cos(math.log(a)), 1.0)
+            self.assertAlmostEqual(math.sin(math.log(b)), -1.0)
+
+    def test_gmt15_labels_and_dependencies(self):
+        path = ROOT / "chapters/pl/geometric_measure_theory/15-rzuty-i-twierdzenia-projekcyjne.tex"
+        body = path.read_text(encoding="utf-8")
+        labels = re.findall(r"\\label\{([^}]+)\}", body)
+        self.assertEqual(set(labels), {'thm:gmt15-rectifiable-projection-area', 'thm:gmt15-besicovitch-federer', 'thm:gmt15-l2-projections', 'ex:gmt15-segment', 'thm:gmt15-projected-energy', 'ex:gmt15-critical-cantor', 'lem:gmt15-invariant-grassmann', 'lem:gmt15-generic-rank', 'cor:gmt15-crofton-rectifiable', 'cor:gmt15-projection-kernel', 'cor:gmt15-borel-projections', 'def:gmt15-grassmann-measure', 'ch:gmt15-projections', 'thm:gmt15-marstrand-mattila', 'lem:gmt15-small-projections'})
+        self.assertEqual(len(labels), len(set(labels)))
+        expected = {"def:energy-26", "cor:energy-dimension-26",
+                     "thm:energy-dimension-26", "thm:gmt12-rectifiable-equivalence",
+                     "thm:gmt13-flat-blowup", "thm:rectifiable-decomposition-29",
+                     "cor:gmt10-area-injective", "thm:graph-area-28",
+                     "ex:gmt12-four-corners"}
+        refs = set(re.findall(r"\\(?:ref|eqref)\{([^}]+)\}", body)) - set(labels)
+        self.assertTrue(expected <= refs, expected - refs)
+
+    def test_gmt15_small_projection_constants_and_l2_bound(self):
+        for m in range(1, 8):
+            for s in (Q(1,2), Q(m, 2)):
+                self.assertGreater(m-s, 0)
+                c = Q(5, 2)
+                self.assertEqual((1+s*c/(m-s))*(m-s), m-s+s*c)
+            for a in (Q(1, 5),Q(1, 17),Q(2)):
+                self.assertEqual((2*a)**m/a**m, 2**m)
+
+    def test_gmt15_projection_examples(self):
+        import math
+        L = 3.0
+        count = 2000
+        estimate = sum(L*abs(math.cos(math.pi*(j+0.5)/count))
+                       for j in range(count))/count
+        self.assertAlmostEqual(estimate, 2*L/math.pi, places=5)
+        for j in range(1, 6):
+            side = Q(1, 4**j)
+            starts = [sum((Q(3*d,4**i) for i,d in enumerate(word,1)),Q(0))
+                      for word in product((0,1), repeat=j)]
+            sums = {a+2*b for a,b in product(starts, repeat=2)}
+            self.assertEqual(sums,{3*side*i for i in range(4**j)})
+        self.assertAlmostEqual(3/math.sqrt(5), math.hypot(3/5,6/5))
+
+    def test_step_derivative_and_current_boundary_sign(self):
+        knots = [Q(-2), Q(-1), Q(1), Q(4)]
+        values = [Q(1), Q(0), Q(1)]
+        atoms = jumps(knots, values)
+        self.assertEqual(atoms, {Q(-2):1, Q(-1):-1, Q(1):1, Q(4):-1})
+        for degree in range(1, 6):
+            integral = sum(v*(b**degree-a**degree)
+                           for a,b,v in zip(knots,knots[1:],values))
+            self.assertEqual(integral, -sum(c*x**degree for x,c in atoms.items()))
+        self.assertEqual(sum(map(abs, atoms.values())), 4)
+
+    def test_exact_step_coarea_including_negative_levels(self):
+        knots = [Q(-2), Q(-1), Q(1), Q(4)]
+        for vals in product(range(-2, 3), repeat=3):
+            variation = sum(map(abs, jumps(knots, list(vals)).values()))
+            levels = sorted(set([0, *vals]))
+            integral = Q(0)
+            for a,b in zip(levels,levels[1:]):
+                t = Q(a+b,2)
+                # Outside support, u=0. Subtract the constant superlevel value.
+                superlevel = [int(v>t)-int(0>t) for v in vals]
+                integral += (b-a)*sum(map(abs,jumps(knots,superlevel).values()))
+            self.assertEqual(integral, variation)
+
+    def test_weighted_coarea_at_every_jump(self):
+        vals = [-3, 2, -1, 4, 0]
+        weights = [Q(1,3), Q(7,2), Q(0), Q(5)]
+        expected = sum(w*abs(b-a) for a,b,w in zip(vals,vals[1:],weights))
+        levels = sorted(set(vals))
+        got = Q(0)
+        for a,b in zip(levels,levels[1:]):
+            t = Q(a+b,2)
+            got += (b-a)*sum(w*abs(int(v>t)-int(u>t))
+                             for u,v,w in zip(vals,vals[1:],weights))
+        self.assertEqual(got, expected)
+
+    def test_translation_bound_for_step_functions(self):
+        knots = list(map(Q, [-3,-1,2,5]))
+        vals = list(map(Q, [2,-1,3]))
+        variation = sum(map(abs,jumps(knots,vals).values()))
+        for h in [Q(-7), Q(-1,3), Q(0), Q(2,5), Q(4)]:
+            breaks = sorted(set(knots+[k-h for k in knots]))
+            difference = sum(abs(integrate_step(knots,vals,a+h,b+h)
+                                 -integrate_step(knots,vals,a,b))
+                             for a,b in zip(breaks,breaks[1:]))
+            self.assertLessEqual(difference, abs(h)*variation)
+
+    def test_cube_averages_and_projection_contraction(self):
+        knots = [Q(-1),Q(1,3),Q(7,4),Q(2)]
+        vals = [Q(0),Q(1),Q(0)]
+        for m in range(1,7):
+            side = Q(3,2**m)
+            edges = [Q(-1)+side*i for i in range(2**m+1)]
+            error = Q(0)
+            for a,b in zip(edges,edges[1:]):
+                mass = integrate_step(knots,vals,a,b)
+                mean = mass/side
+                self.assertTrue(0<=mean<=1)
+                error += mass*(1-mean)+(side-mass)*mean
+            self.assertLessEqual(error, 2*side*2)
+
+    def test_partition_gradient_cancellation(self):
+        u = Q(5,3)
+        psi = [Q(1,6), Q(1,3), Q(1,2)]
+        grad = [Q(-4,7), Q(3,7), Q(1,7)]
+        self.assertEqual(sum(psi),1)
+        self.assertEqual(sum(u*d for d in grad),0)
+        self.assertEqual(sum(p*Q(7,5) for p in psi),Q(7,5))
+
+    def test_cone_separation_constants(self):
+        alpha = Q(1,8)
+        for n in range(2,9):
+            r = Q(3,7)
+            rho = alpha*r/16
+            # Volumes divided by omega_n.
+            delta = (alpha/16)**n/8
+            volume = rho**n
+            self.assertEqual(delta*r**n,volume/8)
+            self.assertLessEqual(delta*(rho/2)**n,volume/8)
+            self.assertGreater(volume/2-delta*(rho/2)**n,delta*r**n)
+            self.assertGreater(7*alpha*r/8,rho)
+
+    def test_scaled_hyperplane_density(self):
+        for n in range(1,9):
+            for r in (Q(1,10),Q(3,7),Q(2)):
+                self.assertEqual(r**(1-n)*r**(n-1),1)
+
+    def test_polar_variation_of_vector_atoms(self):
+        vectors = [(3,4),(-5,12),(0,-2)]
+        lengths = [5,13,2]
+        normals = [tuple(Q(c,l) for c in v) for v,l in zip(vectors,lengths)]
+        self.assertEqual(sum(lengths),20)
+        for v,l,p in zip(vectors,lengths,normals):
+            self.assertEqual(sum(c*c for c in p),1)
+            self.assertEqual(tuple(l*c for c in p),v)
+        self.assertNotEqual(sum(lengths)**2,sum(sum(v[i] for v in vectors)**2 for i in range(2)))
+
+    def test_local_exhaustion_and_exceptional_level_convention(self):
+        # Finite model of monotone exhaustion and zero extension on exceptional levels.
+        atoms = [{1:Q(2),2:Q(1)}, {}, {2:Q(3),3:Q(4)}]
+        for A in ({1},{1,2},{1,2,3}):
+            lhs = sum(sum(m.get(x,0) for x in A) for m in atoms)
+            rhs = sum(sum(m.get(x,0) for m in atoms) for x in A)
+            self.assertEqual(lhs,rhs)
+        self.assertEqual(sum(sum(m.values()) for m in atoms),10)
+
+    def test_required_proof_steps(self):
+        text = combined_source()
+        for term in ("wspólnym zbiorze", "twierdzenia Sarda",
+                     "układ Dynkina", "klas funkcji",
+                     "zbieżnością ścisłą", "rozmaitościach",
+                     "przeliczalnej sumie pełnych wykresów"):
+            # Source prose can wrap across lines.
+            self.assertIn(term, " ".join(text.split()))
+        self.assertNotRegex(text, r"\\(?:mathbf|mathbb)\{1\}_")
+        self.assertNotIn("mollifikator",text)
+
+
+if __name__ == "__main__":
+    unittest.main()

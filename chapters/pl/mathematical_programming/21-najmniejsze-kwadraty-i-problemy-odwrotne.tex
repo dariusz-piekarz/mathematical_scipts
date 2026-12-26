@@ -1,0 +1,870 @@
+% PRMO-21
+\chapter{Najmniejsze kwadraty i problemy odwrotne}
+\label{prmo:ch:least-squares-inverse}
+\providecommand{\atlasref}[2]{#2}
+
+Zadania najmniejszych
+kwadratów pojawiają
+się przy dopasowaniu
+modelu do danych,
+identyfikacji parametrów
+i odtwarzaniu przyczyn
+z obserwowanych skutków.
+Dla modelu liniowego
+znamy rozwiązanie
+algebraiczne.
+Istotne jest jednak,
+jak je obliczyć,
+jak zachowuje się
+w obecności zakłóceń
+i jak wykorzystać
+jego strukturę
+dla modeli nieliniowych.
+
+\section{Rozwiązanie liniowego zadania najmniejszych kwadratów}
+
+Niech
+\(A\in\mathbb R^{m\times n}\)
+i \(b\in\mathbb R^m\).
+Rozważamy funkcję
+\[
+ f(x)=\tfrac12\|Ax-b\|_2^2
+                 \qquad(x\in\mathbb R^n).
+\]
+Jej gradient i hesjan
+to
+\(\nabla f(x)=A^{\mathsf T}(Ax-b)\)
+i \(\nabla^2 f=A^{\mathsf T}A\).
+Z
+\atlasref{LA-13::thm:lin13-normal-equations}{LA-13: twierdzenia o równaniach normalnych}
+wiemy, że
+wszystkie minimizatory
+spełniają
+\[
+ A^{\mathsf T}Ax=A^{\mathsf T}b.
+\]
+Rozwiązanie istnieje
+zawsze, a jest jedyne
+dokładnie wtedy,
+gdy \(\ker A=\{0\}\).
+Przy niepełnym rzędzie
+\atlasref{LA-15::thm:lin15-pseudoinverse}{LA-15: twierdzenie o pseudoodwrotności i najmniejszych kwadratach}
+daje
+\(x_\dagger=A^+b\):
+rozwiązanie
+o najmniejszej normie.
+Nie odtwarzamy
+tych twierdzeń;
+skupimy się na
+obliczeniowej stronie
+zadania.
+
+\begin{stwierdzenie}[Rozwiązanie przez cienki rozkład QR]
+\label{prmo:prop:ls-qr}
+Jeżeli \(m\geq n\)
+i macierz \(A\)
+ma pełny rząd kolumnowy,
+niech \(A=QR\),
+gdzie
+\(Q\in\mathbb R^{m\times n}\),
+\(Q^{\mathsf T}Q=I_n\)
+i \(R\in\mathbb R^{n\times n}\)
+jest odwracalną
+macierzą trójkątną górną.
+Wtedy jedyne rozwiązanie
+zadania najmniejszych
+kwadratów spełnia
+\[
+ Rx=Q^{\mathsf T}b.
+\]
+\end{stwierdzenie}
+\begin{proof}
+Istnienie takiego
+rozkładu daje
+\atlasref{LA-15::thm:lin15-qr}{LA-15: twierdzenie o rozkładzie QR}.
+Macierz \(QQ^{\mathsf T}\)
+jest rzutem
+ortogonalnym
+na obraz \(Q\).
+Rozkładamy
+\[
+ b-QRx=Q(Q^{\mathsf T}b-Rx)
+                 +(I_m-QQ^{\mathsf T})b.
+\]
+Oba składniki
+są ortogonalne.
+Ponieważ \(Q\) zachowuje
+normę euklidesową
+na \(\mathbb R^n\),
+\[
+ \|b-QRx\|_2^2=
+ \|Q^{\mathsf T}b-Rx\|_2^2+
+               \|(I_m-QQ^{\mathsf T})b\|_2^2.
+\]
+Drugi składnik
+nie zależy od \(x\).
+Pierwszy osiąga
+minimum zero
+w jedynym rozwiązaniu
+układu trójkątnego.
+\end{proof}
+
+Alternatywnie,
+jeżeli
+\(A=U\Sigma V^{\mathsf T}\)
+jest rozkładem SVD
+z rzędem \(r\),
+to z
+\atlasref{LA-15::thm:lin15-pseudoinverse}{LA-15: twierdzenia o pseudoodwrotności}
+mamy
+\[
+ x_\dagger=\sum_{i=1}^{r}
+            \frac{u_i^{\mathsf T}b}{\sigma_i}v_i,
+\]
+gdzie \(\sigma_i>0\)
+są niezerowymi
+wartościami osobliwymi,
+a \(u_i,v_i\)
+odpowiednimi wektorami
+osobliwymi.
+W szczególności
+nie dzielimy przez
+zerowe wartości
+osobliwe.
+
+\begin{przyklad}[Dopasowanie prostej]
+\label{prmo:ex:least-squares-line}
+Dane pomiarowe
+\((t_j,b_j)\)
+to
+\((-1,1),(0,2),(1,2)\).
+Model
+\(a+ct\)
+daje macierz i dane
+\[
+ A=\begin{pmatrix}
+  1&-1\\1&0\\1&1
+ \end{pmatrix},
+ \qquad b=\begin{pmatrix}1\\2\\2\end{pmatrix}.
+\]
+Kolumny są
+prostopadłe
+i mają kwadraty
+norm równe
+odpowiednio 3 i 2.
+Cienki rozkład QR
+ma więc
+\[
+ R=\begin{pmatrix}\sqrt3&0\\0&\sqrt2\end{pmatrix},
+ \qquad Q^{\mathsf T}b=
+              \begin{pmatrix}5/\sqrt3\\1/\sqrt2\end{pmatrix}.
+\]
+Stąd \(a=5/3\),
+\(c=1/2\).
+Wektor reszt
+w konwencji \(b-Ax\)
+wynosi
+\((-1/6,1/3,-1/6)\) i jest
+prostopadły do obu
+kolumn.
+Statystyczny kontekst
+modelu regresji
+wprowadza rozdział
+\atlasref{P4-13::thm:ols-formula}{P4-13: twierdzenie o estymacji metodą najmniejszych kwadratów}.
+\end{przyklad}
+
+\section{Uwarunkowanie i model ważony}
+
+\begin{stwierdzenie}[Wzmocnienie uwarunkowania w równaniach normalnych]
+\label{prmo:prop:ls-condition}
+Dla macierzy
+o pełnym rzędzie
+kolumnowym
+oznaczmy
+\(\kappa_2(A)=\sigma_{\max}(A)/\sigma_{\min}(A)\).
+Wtedy
+\[
+ \kappa_2(A^{\mathsf T}A)=\kappa_2(A)^2.
+\]
+Dla każdego
+\(\delta b\in\mathbb R^m\)
+zmiana rozwiązania
+przy ustalonej
+macierzy \(A\)
+spełnia
+\[
+ \|A^+(b+\delta b)-A^+b\|_2
+                \leq\frac{\|\delta b\|_2}{\sigma_{\min}(A)}.
+\]
+\end{stwierdzenie}
+\begin{proof}
+Z rozkładu SVD
+\(A^{\mathsf T}A=V\Sigma^{\mathsf T}\Sigma V^{\mathsf T}\)
+ma wartości własne
+\(\sigma_i^2\).
+Stosując definicję
+wskaźnika
+uwarunkowania macierzy
+dodatnio określonej,
+otrzymujemy pierwszą
+identyczność.
+Pseudoodwrotność
+ma niezerowe
+wartości osobliwe
+\(1/\sigma_i\).
+Stąd
+\(\|A^+\|_2=1/\sigma_{\min}(A)\)
+i druga nierówność.
+\end{proof}
+
+Wskaźnik kwadratowy
+dla równań normalnych
+może zwiększać
+wrażliwość obliczeń
+na błędy reprezentacji
+i arytmetyki
+zmiennoprzecinkowej.
+Dlatego w praktyce
+preferujemy QR lub
+SVD, gdy potrzebne
+jest niezawodne
+rozwiązanie źle
+uwarunkowanego zadania.
+Oszacowanie zaburzenia
+dotyczy zmiany
+wyłącznie \(b\),
+nie dowodzi podobnej
+wrażliwości względnej
+w dowolnym modelu
+zaburzeń macierzy.
+
+Możemy również
+ważyć błędy
+w poszczególnych
+kierunkach obserwacji.
+Dla symetrycznej
+macierzy
+\(W\succeq0\)
+mamy zadanie
+\[
+ \min_x \tfrac12(Ax-b)^{\mathsf T}W(Ax-b).
+\]
+Dodatni pierwiastek
+\(W^{1/2}\)
+z
+\atlasref{LA-15::prop:lin15-positive-root}{LA-15: stwierdzenia o dodatnim pierwiastku}
+istnieje,
+więc zadanie
+jest równoważne
+zwykłym najmniejszym
+kwadratom dla
+\(\widetilde A=W^{1/2}A\),
+\(\widetilde b=W^{1/2}b\).
+Niejednoznaczność
+jest możliwa nawet
+dla pełnego rzędu
+\(A\), jeśli
+\(W\) jest osobliwa.
+Dokładne kryterium
+jedyności zależy od
+jądra \(\widetilde A\),
+a nie tylko od \(A\).
+
+\section{Regularyzacja i filtrowanie wartości osobliwych}
+
+W problemie odwrotnym
+dane \(b\)
+są przybliżonym
+obrazem nieznanego
+wektora \(x\)
+pod działaniem
+\(A\).
+Małe wartości
+osobliwe
+mogą powodować
+silne wzmacnianie
+szumu.
+Dodanie kary
+za wielkość albo
+nieregularność rozwiązania
+prowadzi do regularyzacji.
+
+\begin{twierdzenie}[Kwadratowa regularyzacja Tikhonova]
+\label{prmo:thm:tikhonov-general}
+Niech
+\(A\in\mathbb R^{m\times n}\),
+\(D\in\mathbb R^{p\times n}\),
+\(b\in\mathbb R^m\)
+i \(\lambda>0\).
+Zadanie
+\[
+ \min_{x\in\mathbb R^n}
+ \left(\tfrac12\|Ax-b\|_2^2+
+               \tfrac\lambda2\|Dx\|_2^2\right)
+\]
+ma co najmniej
+jedno rozwiązanie,
+a jest ono jedyne
+dokładnie wtedy, gdy
+\(\ker A\cap\ker D=\{0\}\).
+Każdy minimizator
+spełnia
+\[
+ (A^{\mathsf T}A+\lambda D^{\mathsf T}D)x
+                             =A^{\mathsf T}b.
+\]
+\end{twierdzenie}
+\begin{proof}
+Wprowadzamy zadanie
+najmniejszych kwadratów
+dla macierzy i wektora
+\[
+ \widehat A=
+ \begin{pmatrix}A\\\sqrt\lambda D\end{pmatrix},
+ \qquad \widehat b=\begin{pmatrix}b\\0_{\mathbb R^p}\end{pmatrix}.
+\]
+Kwadrat normy
+residuum
+\(\widehat A x-\widehat b\)
+jest dwukrotnością
+funkcji celu.
+Jądro
+\(\widehat A\)
+to dokładnie
+\(\ker A\cap\ker D\).
+Twierdzenie o równaniach
+normalnych
+z LA-13 daje
+istnienie, kryterium
+jedyności i układ
+normalny po rozwinięciu.
+\end{proof}
+
+W przypadku
+\(D=I_n\)
+warunek jedyności
+jest automatyczny.
+Jest to skończenie
+wymiarowa wersja
+\atlasref{AWY-16::awy:ex:tikhonov-reflexive}{AWY-16: przykładu kwadratowej regularyzacji w przestrzeni Hilberta}.
+Wtedy rozwiązanie
+\(x_\lambda\)
+dla rozkładu SVD
+ma postać
+\[
+ x_\lambda=(A^{\mathsf T}A+\lambda I)^{-1}A^{\mathsf T}b
+   =\sum_{i=1}^r
+       \frac{\sigma_i}{\sigma_i^2+\lambda}
+           (u_i^{\mathsf T}b)v_i.
+\]
+Wynika to z
+diagonalizacji
+\(A^{\mathsf T}A\)
+w bazie kolumn
+\(V\) i z faktu,
+że \(A^{\mathsf T}b\)
+nie ma składowych
+w \(\ker A\).
+Współczynniki
+\(\sigma_i/(\sigma_i^2+\lambda)\)
+nazywamy filtrami
+regularyzacji.
+Zamiast nieograniczonego
+wzmocnienia
+\(1/\sigma_i\)
+małych wartości
+osobliwych
+otrzymujemy filtr
+dążący do zera
+przy \(\sigma_i\to0\)
+dla ustalonego
+\(\lambda>0\).
+
+\begin{stwierdzenie}[Stabilność i granica regularyzacji]
+\label{prmo:prop:tikhonov-stability}
+Niech
+\(R_\lambda=(A^{\mathsf T}A+\lambda I)^{-1}A^{\mathsf T}\).
+Wtedy
+\[
+ \|R_\lambda\|_2\leq\frac1{2\sqrt\lambda},
+ \qquad R_\lambda b\to A^+b
+                          \quad(\lambda\downarrow0).
+\]
+Jeżeli
+\(\|b^\delta-b\|_2\leq\delta\)
+i \(\lambda(\delta)>0\)
+spełnia
+\(\lambda(\delta)\to0\)
+oraz
+\(\delta/\sqrt{\lambda(\delta)}\to0\)
+przy \(\delta\downarrow0\),
+to
+\[
+ R_{\lambda(\delta)}b^\delta\to A^+b.
+\]
+\end{stwierdzenie}
+\begin{proof}
+Z
+\((\sigma-\sqrt\lambda)^2\geq0\)
+wynika
+\(\sigma^2+\lambda\geq2\sigma\sqrt\lambda\)
+dla \(\sigma\geq0\).
+Zatem
+\[
+ 0\leq\frac\sigma{\sigma^2+\lambda}
+                       \leq\frac1{2\sqrt\lambda}.
+\]
+Rozkład SVD
+daje oszacowanie
+normy operatorowej
+regularyzowanego
+odwzorowania.
+Dla każdego
+\(\sigma_i>0\)
+filtr dąży do
+\(1/\sigma_i\),
+a dla
+\(\sigma_i=0\)
+pozostaje zerowy.
+Suma ma skończenie
+wiele składników,
+więc
+\(R_\lambda b\to A^+b\).
+Na koniec
+\[
+ \|R_\lambda b^\delta-A^+b\|_2
+ \leq\frac{\delta}{2\sqrt\lambda}
+                      +\|R_\lambda b-A^+b\|_2.
+\]
+Oba składniki
+dążą do zera
+przy podanym
+wyborze parametru.
+\end{proof}
+
+Przy ustalonej
+skończenie wymiarowej
+macierzy
+\(A\) o niezerowym
+rzędzie możemy
+użyć także
+jednolitego oszacowania
+\(\|R_\lambda\|\leq1/\sigma_r\).
+Warunek na relację
+\(\delta\) i \(\lambda\)
+w powyższym wyniku
+jest wystarczający,
+nie konieczny w tym
+skończenie wymiarowym
+modelu.
+Jego znaczenie polega
+na niezależności
+granicy od najmniejszej
+dodatniej wartości
+osobliwej.
+
+\begin{przyklad}[Wzmocnienie szumu i koszt regularyzacji]
+\label{prmo:ex:inverse-noise}
+Niech
+\(A=\operatorname{diag}(1,10^{-3})\)
+i prawdziwy wektor
+wynosi \((1,1)\).
+Obserwowane dane
+to \(b^\delta=(1,0.011)\),
+czyli błąd
+w drugiej składowej
+wynosi \(0.01\).
+Bez regularyzacji
+otrzymujemy
+\((1,11)\).
+Dla \(\lambda=10^{-4}\)
+druga składowa
+regularyzowanego
+rozwiązania wynosi
+\[
+ \frac{10^{-3}\cdot0.011}{10^{-6}+10^{-4}}
+ =\frac{11}{101}.
+\]
+Zwiększenie parametru
+ogranicza wpływ
+szumu, lecz
+obciąża rozwiązanie
+w stronę zera,
+także dla danych
+bez szumu.
+\end{przyklad}
+
+\begin{center}
+\begin{minipage}{0.94\linewidth}
+\centering
+\begin{tikzpicture}[x=4.8cm,y=.46cm,>=stealth]
+\draw[gray!85!black,->] (0,0)--(1.15,0) node[right] {\(\sigma\)};
+\draw[gray!85!black,->] (0,0)--(0,7.8)
+ node[above] {filtr};
+\foreach \a in {.2,.4,.6,.8,1}
+ {\draw (\a,.1)--(\a,-.1) node[below] {\scriptsize\a};}
+\foreach \a in {2,4,6}
+ {\draw (0,\a)--(-.02,\a) node[left] {\scriptsize\a};
+  \draw[gray!20] (0,\a)--(1,\a);}
+\draw[gray,dashed,domain=.14:1,samples=100] plot (\x,{1/\x});
+\draw[blue!75!black,thick,domain=0:1,samples=100] plot (\x,{\x/(\x*\x+.01)});
+\draw[orange!80!black,thick,domain=0:1,samples=100] plot (\x,{\x/(\x*\x+.09)});
+\node[gray] at (.43,6.6) {\scriptsize \(1/\sigma\)};
+\node[blue!75!black] at (.40,4.7) {\scriptsize \(\lambda=0.01\)};
+\node[orange!80!black] at (.69,2.4) {\scriptsize \(\lambda=0.09\)};
+\end{tikzpicture}
+
+\small Filtry odwrotności i
+regularyzacji Tikhonova.
+Większy parametr tłumi
+małe wartości osobliwe
+silniej, lecz zmienia również
+rozwiązanie dla dobrych danych.
+\end{minipage}
+\end{center}
+
+\section{Nieliniowe najmniejsze kwadraty i metoda Gaussa--Newtona}
+
+Niech
+\(r:\mathbb R^n\to\mathbb R^m\)
+będzie klasy \(C^2\)
+i oznaczmy
+\[
+ f(x)=\tfrac12\|r(x)\|_2^2,
+ \qquad J(x)=Dr(x)\in\mathbb R^{m\times n}.
+\]
+Z reguły
+łańcuchowej mamy
+\[
+ \nabla f(x)=J(x)^{\mathsf T}r(x),
+ \qquad
+ \nabla^2f(x)=J(x)^{\mathsf T}J(x)
+                       +\sum_{i=1}^m r_i(x)\nabla^2r_i(x).
+\]
+Pierwszy człon
+hesjanu jest
+dodatnio półokreślony,
+drugi zależy
+od wielkości
+residuum oraz
+krzywizny funkcji
+składowych.
+
+\begin{definicja}[Krok Gaussa--Newtona]
+\label{prmo:def:gauss-newton}
+W punkcie \(x\)
+minimalizujemy
+liniowy model
+residuum:
+\[
+ \min_{d\in\mathbb R^n}
+               \tfrac12\|r(x)+J(x)d\|_2^2.
+\]
+Jeżeli rozwiązanie
+jest jednoznaczne,
+oznaczamy je
+przez \(d_{\rm GN}\).
+W przeciwnym razie
+możemy wybrać
+rozwiązanie o najmniejszej
+normie.
+\end{definicja}
+
+\begin{stwierdzenie}[Kierunek Gaussa--Newtona]
+\label{prmo:prop:gn-descent}
+Niech
+\(J=J(x)\),
+\(r=r(x)\)
+i \(g=J^{\mathsf T}r\).
+Jeżeli J ma
+pełny rząd kolumnowy,
+to
+\[
+ d_{\rm GN}=-(J^{\mathsf T}J)^{-1}g.
+\]
+Dla \(g\ne0\)
+jest to kierunek
+spadku.
+\end{stwierdzenie}
+\begin{proof}
+Z równań normalnych
+dla macierzy \(J\)
+i prawej strony
+\(-r\)
+otrzymujemy
+\(J^{\mathsf T}Jd=-g\).
+Przy pełnym
+rzędzie kolumnowym
+macierz \(J^{\mathsf T}J\)
+jest dodatnio określona,
+więc rozwiązanie
+jest jedyne.
+Wówczas
+\[
+ g^{\mathsf T}d_{\rm GN}
+   =-g^{\mathsf T}(J^{\mathsf T}J)^{-1}g<0
+\]
+dla \(g\ne0\).
+\end{proof}
+
+\begin{twierdzenie}[Lokalna zbieżność Gaussa--Newtona przy zerowym residuum]
+\label{prmo:thm:gn-zero-residual}
+Niech \(r\) będzie
+klasy \(C^1\)
+w otoczeniu \(x_*\),
+\(r(x_*)=0\),
+a \(J(x_*)\)
+ma pełny rząd
+kolumnowy i
+najmniejszą wartość
+osobliwą \(\sigma_*>0\).
+Załóżmy, że
+\(J\) jest
+Lipschitzowska
+ze stałą \(M>0\)
+w pewnej kuli
+wokół \(x_*\).
+Wówczas pełne kroki
+Gaussa--Newtona,
+dla dostatecznie
+bliskiego punktu
+początkowego,
+zachowują
+dobre określenie
+i dają
+\[
+ \|x_{k+1}-x_*\|_2
+       \leq\frac M{\sigma_*}\|x_k-x_*\|_2^2.
+\]
+\end{twierdzenie}
+\begin{proof}
+W dostatecznie
+małej kuli
+\(\|J(x)-J(x_*)\|_2\leq\sigma_*/2\).
+Dla dowolnego
+\(h\) mamy więc
+\[
+ \|J(x)h\|_2\geq
+ \|J(x_*)h\|_2-
+        \|(J(x)-J(x_*))h\|_2
+              \geq(\sigma_*/2)\|h\|_2.
+\]
+Zatem
+\(\|J(x)^+\|_2\leq2/\sigma_*\)
+i \(J(x)^+J(x)=I_n\).
+Niech \(e=x-x_*\).
+Z twierdzenia
+podstawowego
+rachunku całkowego
+dla współrzędnych
+residuum
+\[
+ r(x)=\int_0^1 J(x_*+te)e\,dt.
+\]
+Pełny krok
+\(d=-J(x)^+r(x)\)
+daje
+\[
+ x+d-x_*
+ =J(x)^+\int_0^1(J(x)-J(x_*+te))e\,dt.
+\]
+Z nierówności
+Lipschitza
+otrzymujemy
+\[
+ \|x+d-x_*\|_2
+ \leq\frac{2M}{\sigma_*}\int_0^1(1-t)\|e\|_2^2\,dt
+ =\frac M{\sigma_*}\|e\|_2^2.
+\]
+Wybieramy promień
+kuli nie większy
+niż \(\sigma_*/(2M)\)
+i dostatecznie mały
+dla wcześniejszych
+oszacowań.
+Wtedy każde
+oszacowanie
+zmniejsza normę
+błędu przynajmniej
+dwukrotnie,
+więc indukcja
+względem iteracji
+daje tezę.
+\end{proof}
+
+Warunek zerowego
+residuum jest
+istotny dla
+powyższej gwarancji
+kwadratowej.
+Przy residuum
+niezerowym odrzucony
+drugi składnik
+hesjanu może
+ograniczać szybkość
+i nawet poprawność
+pełnego kroku.
+Kierunek spadku
+przy pełnym rzędzie
+możemy tłumić
+warunkami Armijo
+z PRMO-17.
+
+\section{Metoda Levenberga--Marquardta}
+
+Przy osobliwej
+lub źle uwarunkowanej
+macierzy Jacobiego
+oraz przy dużej
+krzywiźnie funkcji
+residuum stosuje
+się modyfikację
+modelu.
+
+\begin{twierdzenie}[Krok Levenberga--Marquardta]
+\label{prmo:thm:lm-step}
+Niech
+\(J\in\mathbb R^{m\times n}\),
+\(r\in\mathbb R^m\)
+i \(\lambda>0\).
+Jedyny minimizator
+\[
+ \min_d\left(
+    \tfrac12\|r+Jd\|_2^2+
+                         \tfrac\lambda2\|d\|_2^2\right)
+\]
+spełnia
+\[
+ (J^{\mathsf T}J+\lambda I)d_\lambda=-J^{\mathsf T}r.
+\]
+Dla \(g=J^{\mathsf T}r\ne0\)
+\(g^{\mathsf T}d_\lambda<0\).
+Ponadto
+\[
+ \|d_\lambda\|_2\leq\|g\|_2/\lambda,
+ \qquad \lambda d_\lambda\to-g
+                         \quad(\lambda\to+\infty).
+\]
+\end{twierdzenie}
+\begin{proof}
+Pierwsze równanie
+i jedyność to
+szczególny przypadek
+Twierdzenia~\ref{prmo:thm:tikhonov-general}
+z \(A=J\),
+\(b=-r\) i \(D=I_n\).
+Macierz
+\(J^{\mathsf T}J+\lambda I\)
+jest dodatnio określona
+i ma wszystkie
+wartości własne
+co najmniej \(\lambda\).
+Stąd
+\[
+ g^{\mathsf T}d_\lambda
+ =-g^{\mathsf T}(J^{\mathsf T}J+\lambda I)^{-1}g<0,
+\]
+a norma odwrotności
+jest nie większa
+niż \(1/\lambda\).
+W ortonormalnej
+bazie własnej
+\(J^{\mathsf T}J\)
+o wartościach własnych
+\(a_i\geq0\)
+macierz
+\(\lambda(J^{\mathsf T}J+\lambda I)^{-1}\)
+ma wartości własne
+\(\lambda/(a_i+\lambda)\)
+dążące do jedynki.
+To dowodzi granicy.
+\end{proof}
+
+Macierz
+\(J^{\mathsf T}J\)
+w modelu kwadratowym
+jest dodatnio
+półokreślona.
+Z
+Twierdzenia~\ref{prmo:thm:trust-region-kkt}
+wynika, że
+ograniczenie modelu
+do kuli może prowadzić
+do tego samego
+równania z pewnym
+\(\lambda\geq0\)
+wyznaczonym przez
+promień i warunek
+komplementarności,
+nie dowolnie wybraną
+stałą regularyzacji.
+Dla \(\lambda>0\)
+można dobierać
+parametr przez
+dostosowanie zaufania
+do wartości modelu.
+W przypadku
+\(0<\lambda_{\min}\leq\lambda_k\leq\lambda_{\max}\)
+oraz jednolicie
+ograniczonych
+\(\|J(x_k)\|_2\)
+macierze
+\(B_k=J(x_k)^{\mathsf T}J(x_k)+\lambda_k I\)
+mają jednolite
+dodatnie dolne i
+górne ograniczenie
+wartości własnych.
+Jeżeli dodatkowo
+gradient \(f\)
+jest Lipschitzowski,
+a kroki są
+tłumione Armijo,
+Twierdzenie~\ref{prmo:thm:damped-newton-stationarity}
+daje zbieżność normy
+gradientów do zera.
+Ograniczenie funkcji
+od dołu wynika
+z konstrukcji
+\(f\geq0\).
+
+\begin{przyklad}[Tłumienie kroku przy nieliniowym residuum]
+\label{prmo:ex:lm-comparison}
+Rozważmy
+\(r(x)=(x^2-4,x-2)\)
+i \(x_0=1\).
+Wtedy
+\(f(x_0)=5\),
+\(J(x_0)=(2,1)^{\mathsf T}\)
+oraz
+\(J^{\mathsf T}r=-7\),
+\(J^{\mathsf T}J=5\).
+Pełny krok
+Gaussa--Newtona
+wynosi \(7/5\)
+i prowadzi do
+\(x_1=12/5\)
+o wartości
+\(f(x_1)=1018/625\).
+Dla \(\lambda=3\)
+krok Levenberga--Marquardta
+wynosi \(7/8\)
+i daje \(x_1=15/8\)
+o wartości
+\(f(x_1)=1025/8192\).
+W tym przykładzie
+tłumienie daje
+większy rzeczywisty
+spadek wartości,
+mimo że nie jest
+minimizatorem modelu
+bez kary regularyzacyjnej.
+\end{przyklad}
+
+W następnym rozdziale
+przejdziemy do
+metod z ograniczeniami
+wypukłymi, gdzie
+wyboru kroku
+dokonuje się
+z uwzględnieniem
+zbioru dopuszczalnego.

@@ -1,0 +1,11 @@
+# RTPC-28 — trzeci przebieg stabilizacji, sekcja 4, partia 1 (15.12.2026)
+
+Kontynuacja 2026-12-15-RTPC-28-stabilization3-section3-part3.md. Blob wejściowy i końcowy b3118b954d674197140c7889836bdbc89700bc57. Zakres: wprowadzenie sekcji 4 i thm:weak-parametric-differentiation15b; jedno twierdzenie i jeden dowód.
+
+- Hipotezy — PASS: zupełna skończona przestrzeń z miarą, parametr rzeczywisty, właściwe typy całkowalnych przekrojów i reprezentanta pochodnej. Różniczkowalność dla każdego ustalonego testu poza jego własnym zbiorem zerowym; majoranta dla danego testu niezależna od przyrostu, zbiory wyjątkowe mogą zależeć od przyrostu. Odrębne założenia dla Gelfanda.
+- Przejście graniczne — PASS: dla dowolnego ciągu dopuszczalnych niezerowych przyrostów dążących do zera, od pewnego indeksu obowiązuje dominacja. Przeliczalna suma zbiorów wyjątkowych wraz z N_x' jest mierzalna i zerowa. Skalaryzowane ilorazy są całkowalne; skalarne twierdzenie o zbieżności zmajoryzowanej (obie części w przypadku zespolonym) daje granicę całek. Kryterium ciągowe daje granicę względem rzeczywistego parametru bez wspólnego zbioru zerowego dla nieprzeliczalnie wielu przyrostów.
+- Przestrzenie wartości i topologie — PASS: Dunford w X'' z sigma(X'',X'), Pettis w X z sigma(X,X'), tożsamość D_A(q)=J_X(P_A(q)) dla wszystkich przekrojów i d. Gelfand niezależnie w Y' z sigma(Y',Y). Wszystkie testy są wykonywane w ustalonym punkcie parametru, nie ma błędnego utożsamienia pochodnej słabej z normową. Nie jest wymagana różniczkowalność w całym otoczeniu ani dominacja pochodnych w tym otoczeniu.
+
+Potwierdzono jawny cel hyperref thm:parametric-integral15a w RTPC-21 (blob 0c7bc3f997284e84aafd2e0b6f2cfaecdb3454c3), z właściwym zakresem ciągłych przekrojów i pochodnych dla całki Riemanna. Potwierdzono trzy zależności pojęciowe: RTPC-24 def:dunford15b (46d373f8d6d110f224173456cf8a666173ca177d), RTPC-25 def:pettis15b (88cbd3ebd86ad248036ba46e53c5c93a6ec53868), RTPC-26 def:gelfand15b (e1ffa1d80de8b2ad35a55ed10821a7b672377bc7). Bez zmian źródła, pełnego resolvera i CI/PDF.
+
+Stan po partii 1: 25/36 jednostek, 19/27 dowodów, 5/5 przykładów. Czyste stabilizacje globalne 1/2, DG-01 in_progress, E0. Partia 2 objęta tym samym krokiem wykonawczym.

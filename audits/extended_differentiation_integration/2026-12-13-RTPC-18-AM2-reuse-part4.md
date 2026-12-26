@@ -1,0 +1,19 @@
+# RTPC-18 — sekcja 3, przejęcie AM2-18/20 (13.12.2026)
+
+Kontynuacja przydziału z partii 3, wyłącznie sekcja 3. AGENTS 763afaeca98643e8f8aed77158cfb218cd010b2c, DG-01, DK-01, E3, CI, standard terminologiczny i plan globalny odczytane. Odrębny lokalny plan RTPC nadal nieodnaleziony; punkt wznowienia tutaj. Źródła AM2-18 2b379ccb347a4134b74dba32e96bb8d3051a77ab, AM2-20 143531a9e67d455726f1647c4b9876e46f5cc620, zgodne z identyfikatorami partii 1. Historyczne odbiory AM2 zachowane; bieżące dowody formalnych statusów nie są automatycznie przypisywane do zmienionej treści RTPC. W rejestrze przykładów znaleziono również historyczne bloby AM2, więc nie uznano samego dopasowania ścieżki za potwierdzenie wszystkich dowodów odbioru.
+
+Wejście RTPC-18 acf2f75142fc6da32f0ebaed0b88190ea516fc4d; commity źródłowe 7c10cf18b7dc40f30dbd5bcac2ac71fb0b2de873 i 94558461f89cbe9777ae56a9b5d097eae015e099, wyjście 4ce5ce2f5af636ce583cc9c09604ebdcbaa06793.
+
+## Mapa pochodzenia i pierwszy odczyt naprawczy
+
+- thm:taylor15 ← ma2:thm:taylor-integral, ma2:cor:taylor-integral-bounds: pełniejszy dowód przez indukcję i wzór na przyrost, bez zwrotnego odsyłacza AM2 do RTPC. Jawny m, otwarta dziedzina parametru I, typ krzywej, zupełność F, prefiksy (R), obie reszty i ich dziedziny, oszacowania Höldera i Lipschitza; granica jednostajna względem parametru odcinka z ciągłości w x, nie ze zwartości kul. Punktowy Taylor z resztą Peana (ma2:thm:taylor-peano) pozostaje przywołanym wynikiem AM2-18, bez powielania jego dowodu. R3/S3: uzupełnienia w tej partii, czysty odczyt otwarty.
+- cor:taylor2-15: zachowany wzór drugiego rzędu i oszacowanie M||h||²/2 jako specjalizacja twierdzenia. R3/S3: sprawdzono hipotezę całego odcinka, typ M i przypadek h=0; dalsza stabilizacja otwarta.
+- prop:extremum15 ← ma2:def:free-extrema, ma2:def:quadratic-definiteness, ma2:thm:extremum-necessary, ma2:thm:extremum-sufficient: jawne definicje w tekście, rozdzielenie pierwszej i drugiej pochodnej, punktowe warunki zamiast klasy C², minimum/maksimum, oszacowanie wzrostu kwadratowego oraz implikacja odwrotna. Wykorzystano punktowy Taylor AM2, nie jego zwrotny odsyłacz do prop:extremum15. Przypadek E={0} ujęty. R3/S3: uzupełnienia, czysty odczyt otwarty.
+- rtpc:cor:finite-dimensional-minimum ← ma2:prop:finite-positive-coercive: zachowany argument zwartości sfery i normalizacji, uogólnienie na istnienie D²f(x₀), przypadek przestrzeni zerowej. R3/S3: sprawdzono sformułowanie po zmianie; dalsza stabilizacja otwarta.
+- ex:positive-hessian15 ↔ ma2:ex:positive-not-coercive: zachowany pełny dowód RTPC (AM2 odsyła do niego), poprawiono indeksowanie N_+, jawne typy i zbieżność szeregu, dodano brak jednostajnej dodatniej określoności na e_n i wskazano wcześniejszy rachunek Hessianu. D²G(x) ma normę ≤6||x||, DG(0)=0, D²G(0)=0, a f(e_n/n)=-1/(2n³). R3/S3: uzupełnienia, odbiór 1+1 otwarty; brak nowych przykładów.
+
+Zachowano wszystkie 28 lokalnych etykiet (kolejność i wielokrotność), 18 proof, poprawne zagnieżdżenie środowisk; sekcje 1–2 oraz 4–7 identyczne tekstowo z wejściem. AM2 etykiety pozostają w źródłach AM2, mapa powyżej dokumentuje odpowiedniki. Nowy kwalifikowany odsyłacz do ma2:thm:taylor-peano ma deklarację w AM2-18; odsyłacze ma2:thm:integral-increment i ma2:thm:frechet-chain wykorzystują źródłową kontrolę partii 3, produkcyjny resolver nieuruchomiony. Nie wykonano CLI/CI/PDF. Nie awansowano formalnych statusów, nie powtórzono audytów AM2.
+
+Pierwszy przegląd sekcji 3: 4/4 oznaczonych jednostek teorii, 1/1 przykład oraz wprowadzenia pojęć. Łącznie 16/27 oznaczonych jednostek RTPC-18 po pierwszym przeglądzie. Nie jest to pełne 2+1/1+1.
+
+Następnie sekcja 4: szereg Neumanna, odwracanie operatorów, porównanie odpowiedniego materiału AM2-21 oraz FA, wyłącznie potrzebne lokalne różnice. Potem sekcja 5 — twierdzenie o funkcji odwrotnej.

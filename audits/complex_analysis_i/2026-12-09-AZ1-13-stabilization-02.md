@@ -1,0 +1,20 @@
+# AZ1-13 — druga czysta stabilizacja teorii
+
+Odczyt pełnego źródła, blob 2e5dc384d3a35d1f71b9064425bf0fe3b8506d85, identyczny z pierwszą stabilizacją. Wynik: 12/12 etykietowanych jednostek teorii, 10/10 dowodów, R3/S3 bez nowych usterek. TeX bez zmian. Druga stabilizacja 2/2; sceptyczny odbiór teorii pozostaje osobną bramką.
+
+## Kontrola argumentów i przypadków granicznych
+
+1. Definicje: dla r≥R zbiór pusty, dla r<R istnieje dodatni skończony promień pośredni. Połączenie radialne nie przechodzi przez c. Oddzielne sumowanie obu części jest istotne (np. a_n=1, a_−n=−1 dla n≥1 i z−c=1 daje stałe sumy symetryczne mimo rozbieżności obu części).
+2. Promienie: odwrócenie zmiennej zmienia promień części ujemnej na 1/r_a. Test brzegowy: przy a_n=a_−n=1/n² dla n≥1 oba promienie równe 1, zbieżność bezwzględna na okręgu, pusty otwarty pierścień. Przy a_n=a_−n=1 wyrazy na tym okręgu nie dążą do zera. Tezy poprawnie nie przesądzają brzegu. Przy r_a=+∞ lub R_a=0 każdy punkt różny od c odpada.
+3. Wzór pierścieniowy: dla punktu w wewnętrznej dziurze oba indeksy wynoszą 1, poza okręgiem zewnętrznym oba 0, pomiędzy nimi różnica 1. Warunek globalnego Cauchy'ego zachodzi również dla r=0 i R=+∞. Niezależność całek nie wymaga przedłużenia do dziury.
+4. Istnienie: dla ustalonego z wewnętrzny iloraz t/|z−c| i zewnętrzny |z−c|/s są ściśle mniejsze od 1. Po odjęciu wewnętrznej całki wyraz z indeksem −k ma czynnik (z−c)^−k i całkę f(ζ)(ζ−c)^(k−1); znaki i przesunięcie indeksu poprawne. Oszacowanie przez M(ρ)ρ^−n uwzględnia ujemne n. Dla M=0 wszystkie współczynniki znikają; dla M>0 przejście do limsup jest poprawne, również dla promieni nieskończonych w granicy.
+5. Jednoznaczność: mnożenie przez (ζ−c)^−m−1 na ustalonym okręgu jest ograniczone, a całkowanie eliminuje wszystkie wykładniki oprócz −1. Nie używa się zbieżności na brzegach pierścienia. W wariancie jednego okręgu wymagane jest osobno jednostajne sumowanie obu części. Dla przedłużenia do koła każdy punkt można objąć mniejszym domkniętym kołem, co uzasadnia zgodność z Taylorem.
+6. Rozkład: dziedziny części regularnej i osobliwej pokrywają C również przy r=0 i R=+∞. Różnice sklejają się na A i dają funkcję całkowitą z granicą zero. Ograniczoność na zwartej części płaszczyzny i w nieskończoności spełnia hipotezę Liouville'a; bez warunku granicznego można przesuwać stałą między częściami.
+7. Znikanie współczynników: przy r=0 nierówność dla a_−k ma czynnik ρ^k, a przy R=+∞ dla a_n czynnik ρ^−n; obie granice są zerowe dla dodatniego indeksu. Nie zakłada się przedłużenia przed dowodem.
+8. Różniczkowanie: część regularna po pochodnej pozostaje regularna, część osobliwa zaczyna się najwyżej od potęgi −2. Przesunięcie indeksu nie łączy rozbieżnych sum. Normalna zbieżność pochodnej wynika z twierdzenia o promieniach i zbieżności na A.
+9. Całkowanie: na zwartym śladzie normalna zbieżność kontroluje bezwzględnie sumę całek przez skończoną długość. Potęgi n≠−1 mają globalne pierwotne na C bez c, a potęga −1 daje indeks. Działa również dla stałej drogi i dowolnego całkowitego indeksu.
+10. Pierwotna: a_−1=0 jest konieczne na dowolnym okręgu wewnętrznym, wystarczalność przez normalną majorantę M i |n+1|≥1. Nie ma dzielenia przez zero; holomorficzność sumy uzasadniona przed zastosowaniem różniczkowania. Stała jest wspólna na całym A z jego spójności. Na otwartym V z gałęzią logarytmu lokalna poprawka różniczkuje się do a_−1/(z−c).
+
+R3/S3: sprawdzono globalny kontekst c i A, skończone promienie całkowania, dziedziny obu sum i ich przecięcie, typy współczynników, zakresy indeksów, kontekst logarytmu i lokalne wyjątki dla przykładów. Brak zmian.
+
+Statyka: 17 unikatowych etykiet, 16 lokalnych wystąpień z istniejącymi celami, 21 kwalifikowanych wystąpień (13 różnych celów), poprawne zagnieżdżenie środowisk. Zachowano weryfikację celów z pierwszej stabilizacji; aktualne porównanie AM2-11 i AZ1-09 z ITER6, globalny resolver oraz pełne archiwa nadal otwarte. Bez aktywacji, kompilacji, PDF, formalnego DK-01/E3/DG-01 i zmian ITER6.

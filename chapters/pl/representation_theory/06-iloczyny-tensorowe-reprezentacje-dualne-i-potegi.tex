@@ -1,0 +1,746 @@
+% TR-06 — działania na konstrukcjach liniowych
+\chapter{Iloczyny tensorowe, reprezentacje dualne i potęgi}
+\label{tr:ch:tensor-dual}
+\providecommand{\atlasref}[2]{#2}
+
+Dotychczas rozkładaliśmy reprezentacje grup skończonych na składniki
+nieprzywiedlne i odczytywaliśmy krotności z charakterów. W tym
+rozdziale konstruujemy nowe reprezentacje ze znanych. W całym rozdziale
+\(G\) jest grupą skończoną, a przestrzenie reprezentacji są skończenie
+wymiarowymi przestrzeniami wektorowymi nad \(\mathbb C\).
+Rozkłady na składniki nieprzywiedlne są zatem dostępne na mocy
+twierdzenia Maschkego z rozdziału~\ref{aa:ch:representations}.
+Nie powtarzamy konstrukcji algebraicznych iloczynu tensorowego ani
+algebr symetrycznej i zewnętrznej: zostały one przeprowadzone w
+\atlasref{LA-10::ch:lin10-iloczyny-tensorowe}{LA-10: iloczyny tensorowe}
+oraz \atlasref{LA-11::ch:lin11-algebry}{LA-11: algebry tensorowa, symetryczna i zewnętrzna}.
+Interesują nas indukowane na nich działania \(G\).
+
+Termin \emph{charakter} ma również znaczenie topologiczne.
+W \atlasref{GRTOP-10::grtop:def:charakter-dual}{GRTOP-10: charaktery i grupa dualna}
+omówiono szerszy kontekst ciągłych homomorfizmów abelowej grupy topologicznej Hausdorffa
+do okręgu jednostkowego \(\mathbb T\subset\mathbb C\), grupę dualną
+i jej topologię. Tutaj charakter reprezentacji \(\rho_U\) to funkcja
+\(\chi_U(g)=\operatorname{tr}\rho_U(g)\), jak w
+rozdziale~\ref{aa:ch:schur-characters}. Charakter jednowymiarowej
+reprezentacji grupy skończonej jest zarazem homomorfizmem do
+\(\mathbb T\): każda jego wartość jest pierwiastkiem z jedności,
+gdyż \(g\) ma skończony rząd. Jeśli grupę wyposażymy w topologię
+dyskretną, homomorfizm ten jest ciągły.
+Nawet dla nieabelowej grupy \(G\) każdy taki homomorfizm
+wysyła komutator \(ghg^{-1}h^{-1}\) na \(1\), bo
+\(\mathbb T\) jest przemienna. Przechodzi więc jednoznacznie na
+iloraz \(G/[G,G]\), gdzie \([G,G]\) jest podgrupą generowaną
+przez wszystkie komutatory. Jest to abelowa grupa z topologią
+dyskretną, a więc mieści się w zakresie GRTOP-10. Charakter reprezentacji
+w wyższym wymiarze nie jest takim homomorfizmem:
+jego wartość w jedynce to \(\chi_U(e)=\dim U>1\), a każdy
+homomorfizm do \(\mathbb T\) wysyła jedynkę na \(1\).
+Rozróżnienie jest istotne w zastosowaniach analizy harmonicznej.
+
+\section{Sumy proste i iloczyny tensorowe}
+
+\begin{definicja}[Działania na sumie i iloczynie tensorowym]
+\label{tr:def:tensor-sum}
+Niech \(\rho_U:G\to\operatorname{GL}(U)\) i
+\(\rho_W:G\to\operatorname{GL}(W)\) będą reprezentacjami.
+Na \(U\oplus W\) oraz \(U\otimes_{\mathbb C}W\) definiujemy
+działania
+\[
+ g\cdot(u,w)=(g\cdot u,g\cdot w),\qquad
+ g\cdot(u\otimes w)=(g\cdot u)\otimes(g\cdot w),
+\]
+gdzie \(g\cdot u=\rho_U(g)u\), \(g\cdot w=\rho_W(g)w\).
+W drugim wzorze działanie przedłużamy liniowo na cały iloczyn
+tensorowy. Tak otrzymane reprezentacje nazywamy sumą prostą
+i iloczynem tensorowym reprezentacji.
+\end{definicja}
+
+\begin{twierdzenie}[Konstrukcja i charaktery]
+\label{tr:tw:tensor-characters}
+Działania z Definicji~\ref{tr:def:tensor-sum} są dobrze określonymi
+reprezentacjami i zachodzi, dla każdego \(g\in G\),
+\[
+ \chi_{U\oplus W}(g)=\chi_U(g)+\chi_W(g),\qquad
+ \chi_{U\otimes W}(g)=\chi_U(g)\chi_W(g).
+\]
+Ponadto \(\dim(U\otimes W)=\dim U\cdot\dim W\).
+\end{twierdzenie}
+\begin{proof}
+Dla ustalonego \(g\) odwzorowanie
+\((u,w)\mapsto \rho_U(g)u\otimes\rho_W(g)w\) jest dwuliniowe.
+Z własności uniwersalnej iloczynu tensorowego
+(\atlasref{LA-10::def:lin10-tensorowy}{LA-10: definicja tensoru})
+wynika istnienie i jednoznaczność operatora liniowego
+\(T_g:U\otimes W\to U\otimes W\) o podanym działaniu na tensorach
+prostych. Dla \(g,h\in G\) oraz \(u\in U,w\in W\) mamy
+\[
+ T_g T_h(u\otimes w)
+ =\rho_U(gh)u\otimes\rho_W(gh)w=T_{gh}(u\otimes w).
+\]
+Ponieważ tensory proste rozpinają \(U\otimes W\),
+równość zachodzi na całej przestrzeni. Podobnie \(T_1=I\),
+więc \(T_{g^{-1}}\) jest odwrotnością \(T_g\).
+Dla sumy prostej sprawdza się to bezpośrednio na parach wektorów.
+
+Jeśli \(u_1,\ldots,u_a\) oraz \(w_1,\ldots,w_b\) są bazami
+odpowiednio \(U,W\), to rodzina \(u_i\otimes w_j\) jest bazą
+tensorową (\atlasref{LA-10::thm:lin10-baza}{LA-10: baza tensorowa}).
+Stąd wymiar wynosi \(ab\). Niech macierze \(\rho_U(g)\),
+\(\rho_W(g)\) w tych bazach będą odpowiednio \(P=(p_{ki})\)
+i \(Q=(q_{\ell j})\). Wtedy
+\[
+ T_g(u_i\otimes w_j)=
+ \sum_{k=1}^a\sum_{\ell=1}^b
+ p_{ki}q_{\ell j}\,u_k\otimes w_\ell.
+\]
+Wpis przekątnej przypisany parze \((i,j)\) to \(p_{ii}q_{jj}\).
+Suma wpisów przekątnej jest więc
+\(\sum_{i,j}p_{ii}q_{jj}=(\operatorname{tr}P)(\operatorname{tr}Q)\).
+Dla sumy prostej macierz jest blokowo diagonalna, więc jej ślad
+to suma śladów obu bloków. Dowodzi to wzorów.
+\end{proof}
+
+\begin{stwierdzenie}[Kanoniczne izomorfizmy reprezentacji]
+\label{tr:st:tensor-canonical}
+Dla reprezentacji \(U,W,Z\) kanoniczne izomorfizmy przestrzeni
+liniowych
+\[
+\begin{gathered}
+ U\otimes W\simeq W\otimes U,\qquad
+ (U\otimes W)\otimes Z\simeq U\otimes(W\otimes Z),\\
+ U\otimes(W\oplus Z)\simeq
+ (U\otimes W)\oplus(U\otimes Z),\qquad
+ U\otimes\mathbb C\simeq U
+\end{gathered}
+\]
+są izomorfizmami reprezentacji, jeśli na \(\mathbb C\) przyjmiemy
+działanie trywialne.
+\end{stwierdzenie}
+\begin{proof}
+Izomorfizmy przestrzeni liniowych są dane przez zamianę czynników,
+zmianę nawiasowania, rozdzielność oraz mnożenie przez skalar,
+zgodnie z \atlasref{LA-10::thm:lin10-zamiana}{LA-10: zamiana czynników},
+\atlasref{LA-10::thm:lin10-lacznosc}{LA-10: łączność},
+\atlasref{LA-10::thm:lin10-suma-prosta}{LA-10: suma prosta}
+i \atlasref{LA-10::thm:lin10-jednostka}{LA-10: jednostka}.
+Dla zamiany obu czynników obraz \(g\cdot(u\otimes w)\)
+to \(gw\otimes gu=g\cdot(w\otimes u)\).
+Dla zmiany nawiasowania obraz
+\((gu\otimes gw)\otimes gz\) to \(gu\otimes(gw\otimes gz)\).
+Dla rozdzielności obraz \(gu\otimes(gw,gz)\) to
+\((gu\otimes gw,gu\otimes gz)\).
+Dla jednostki obraz \(gu\otimes c\) to \(cgu=g(cu)\).
+Wszystkie równości przedłużają się liniowo, ponieważ wektory
+postaci tensorów prostych rozpinają odpowiednie przestrzenie.
+Stąd każdy izomorfizm przeplata działania \(G\).
+\end{proof}
+
+\begin{wniosek}[Krotności w iloczynie tensorowym]
+\label{tr:wn:tensor-multiplicity}
+Jeśli \(V_0,\dots,V_s\) to pełna lista parami nierównoważnych
+nieprzywiedlnych reprezentacji \(G\), a \(a_i\) jest krotnością
+\(V_i\) w \(U\otimes W\), to
+\[
+ a_i=\frac1{|G|}\sum_{g\in G}
+    \overline{\chi_{V_i}(g)}\,\chi_U(g)\chi_W(g).
+\]
+\end{wniosek}
+\begin{proof}
+Z Twierdzenia~\ref{tr:tw:tensor-characters} znamy charakter
+\(U\otimes W\). Stosujemy do niego wzór na krotności z
+Twierdzenia~\ref{aa:tw:multiplicities}, używając konwencji
+iloczynu hermitowskiego liniowego w drugim argumencie.
+\end{proof}
+
+\section{Reprezentacja dualna i przestrzeń Hom}
+
+\begin{definicja}[Działania dualne i na odwzorowaniach]
+\label{tr:def:dual-hom}
+Dla \(U\) oznaczamy \(U^*=\operatorname{Hom}_{\mathbb C}(U,\mathbb C)\).
+Na przestrzeni dualnej definiujemy
+\[
+ (g\cdot\ell)(u)=\ell(g^{-1}u),\qquad
+ \ell\in U^*,\ u\in U .
+\]
+Na \(\operatorname{Hom}_{\mathbb C}(U,W)\) definiujemy
+\[
+ (g\cdot F)(u)=\rho_W(g)F(\rho_U(g^{-1})u)
+ \quad\text{dla }F:U\to W\text{ liniowego}.
+\]
+\end{definicja}
+
+\begin{twierdzenie}[Dualność i Hom]
+\label{tr:tw:dual-hom}
+Powyższe działania są reprezentacjami. Istnieje kanoniczny
+izomorfizm reprezentacji
+\[
+ \Phi:W\otimes U^*\longrightarrow\operatorname{Hom}_{\mathbb C}(U,W),
+ \qquad \Phi(w\otimes\ell)(u)=\ell(u)w .
+\]
+Zachodzi
+\[
+ \chi_{U^*}(g)=\chi_U(g^{-1})=\overline{\chi_U(g)},\qquad
+ \chi_{\operatorname{Hom}_{\mathbb C}(U,W)}(g)
+ =\chi_W(g)\overline{\chi_U(g)} .
+\]
+\end{twierdzenie}
+\begin{proof}
+Dla dualnej reprezentacji
+\((g\cdot(h\cdot\ell))(u)=\ell(h^{-1}g^{-1}u)
+=\ell((gh)^{-1}u)\), a \(1\cdot\ell=\ell\).
+Dla przestrzeni odwzorowań
+\[
+ \rho_W(g)\rho_W(h)F\rho_U(h^{-1})\rho_U(g^{-1})
+ =\rho_W(gh)F\rho_U((gh)^{-1}).
+\]
+Operator odpowiadający jedynce jest identycznością.
+W obu przypadkach operatory są liniowe i odwracalne przez działanie
+elementu odwrotnego.
+
+Dwuliniowość wzoru \((w,\ell)\mapsto (u\mapsto\ell(u)w)\)
+daje liniowe odwzorowanie \(\Phi\). Dla bazy \((u_i)_{i=1}^{a}\)
+przestrzeni \(U\), bazy dualnej \((u^i)_{i=1}^{a}\) i bazy
+\((w_j)_{j=1}^{b}\) przestrzeni \(W\) obraz
+\(w_j\otimes u^i\) wysyła \(u_i\) na \(w_j\), a inne wektory
+bazy \(U\) na zero. Są to odwzorowania odpowiadające macierzom
+elementarnym, więc stanowią bazę Hom i \(\Phi\) jest izomorfizmem.
+Dla \(g\in G\) mamy
+\[
+ \Phi(gw\otimes g\ell)(u)=\ell(g^{-1}u)\,gw
+       =(g\cdot\Phi(w\otimes\ell))(u).
+\]
+Zatem \(\Phi\) przeplata działania. Niech \(P\) będzie macierzą \(\rho_U(g)\) w bazie \((u_i)\).
+Mamy
+\((g\cdot u^i)(u_j)=u^i(\rho_U(g^{-1})u_j)=(P^{-1})_{ij}\).
+Współrzędna o indeksie \(j\) obrazu \(u^i\) wynosi więc
+\((P^{-1})_{ij}\), czyli macierzą reprezentacji dualnej
+w bazie dualnej jest \((P^{-1})^{\mathsf T}\). Ślad tej macierzy jest równy
+\(\chi_U(g^{-1})\). Po wyposażeniu reprezentacji w niezmienniczy
+iloczyn hermitowski przez uśrednianie nad \(G\)
+(zob. Stwierdzenie~\ref{aa:prop:unitarization}) jej macierze
+w bazie ortonormalnej są unitarne. Wtedy
+\(\rho_U(g^{-1})=\rho_U(g)^*\), gdzie gwiazdka oznacza
+sprzężenie hermitowskie operatora, więc
+\(\chi_U(g^{-1})=\overline{\chi_U(g)}\).
+Wzór dla Hom wynika z izomorfizmu \(\Phi\) i
+Twierdzenia~\ref{tr:tw:tensor-characters}.
+\end{proof}
+
+\begin{wniosek}[Zachowanie nieprzywiedlności]
+\label{tr:wn:dual-twist-irreducible}
+Jeśli \(U\) jest nieprzywiedlną reprezentacją \(G\), to \(U^*\)
+również jest nieprzywiedlna. Jeśli \(L\) jest reprezentacją
+jednowymiarową, to \(U\otimes L\) jest nieprzywiedlna.
+\end{wniosek}
+\begin{proof}
+Załóżmy, że \(W\subset U^*\) jest niezerową właściwą
+podprzestrzenią niezmienniczą. Jej anihilator
+\[
+ W^\perp=\{u\in U:\ell(u)=0\text{ dla wszystkich }\ell\in W\}
+\]
+ma wymiar \(\dim U-\dim W\): rozszerzamy bazę
+\(\ell_1,\ldots,\ell_b\) przestrzeni \(W\), \(b=\dim W\),
+do bazy \(\ell_1,\ldots,\ell_a\) przestrzeni \(U^*\),
+\(a=\dim U\). Odwzorowanie \(u\mapsto(\ell_i(u))_{i=1}^{a}\)
+jest liniowe i iniektywne, ponieważ wszystkie funkcjonały
+liniowe rozdzielają niezerowe wektory od zera; oba wymiary
+są równe \(a\), więc jest izomorfizmem.
+Warunek \(u\in W^\perp\) oznacza wyzerowanie jego pierwszych
+\(b\) współrzędnych. Jest więc niezerową właściwą podprzestrzenią \(U\).
+Gdy \(u\in W^\perp\), \(g\in G\) i \(\ell\in W\), mamy
+\(\ell(gu)=(g^{-1}\cdot\ell)(u)=0\), ponieważ
+\(g^{-1}\cdot\ell\in W\). Stąd \(gu\in W^\perp\),
+co przeczy nieprzywiedlności \(U\).
+Jeżeli \(L=\mathbb C v\) dla \(v\ne0\), to
+\(u\mapsto u\otimes v\) jest izomorfizmem liniowym
+\(U\to U\otimes L\). Działanie przeniesione na \(U\) ma postać
+\(u\mapsto\chi_L(g)\rho_U(g)u\), gdzie \(\chi_L(g)\ne0\).
+Podprzestrzeń jest niezmiennicza dla tych operatorów
+dokładnie wtedy, gdy jest niezmiennicza dla \(\rho_U(g)\)
+dla wszystkich \(g\), ponieważ mnożymy operator przez
+odwracalny skalar. Nieprzywiedlność zostaje zachowana.
+\end{proof}
+
+\begin{wniosek}[Operatory przeplatające jako niezmienniki]
+\label{tr:wn:hom-invariants}
+Przestrzeń operatorów przeplatających
+\(\operatorname{Hom}_G(U,W)\) jest dokładnie podprzestrzenią
+wektorów ustalonych w \(\operatorname{Hom}_{\mathbb C}(U,W)\).
+W szczególności
+\[
+ \dim_{\mathbb C}\operatorname{Hom}_G(U,W)
+ =\frac1{|G|}\sum_{g\in G}\overline{\chi_U(g)}\chi_W(g).
+\]
+\end{wniosek}
+\begin{proof}
+Warunek \(g\cdot F=F\) jest równoważny
+\(\rho_W(g)F\rho_U(g^{-1})=F\). Mnożąc obie strony
+z prawej przez \(\rho_U(g)\), dostajemy
+\(\rho_W(g)F=F\rho_U(g)\), czyli warunek przeplatania.
+Implikacja odwrotna otrzymywana jest przez mnożenie
+z prawej przez \(\rho_U(g^{-1})\).
+Wymiar przestrzeni ustalonej jest krotnością reprezentacji
+trywialnej, ponieważ w nieprzywiedlnej reprezentacji
+niezerowy wektor ustalony rozpinałby trywialną podreprezentację
+i tym samym całą reprezentację. Jej charakter jest stale równy \(1\).
+Stosując wzór z Twierdzenia~\ref{aa:tw:multiplicities}
+do charakteru Hom z Twierdzenia~\ref{tr:tw:dual-hom},
+otrzymujemy żądany wymiar.
+\end{proof}
+
+\begin{stwierdzenie}[Ewaluacja, bidual i tensor kanoniczny]
+\label{tr:st:eval-bidual}
+Dla \(U\) ewaluacja
+\(\operatorname{ev}:U^*\otimes U\to\mathbb C\),
+\(\operatorname{ev}(\ell\otimes u)=\ell(u)\),
+jest operatorem przeplatającym z działaniem trywialnym na
+\(\mathbb C\). Kanoniczne odwzorowanie
+\(J:U\to U^{**}\), \(J(u)(\ell)=\ell(u)\), jest izomorfizmem
+reprezentacji. Ponadto w \(U\otimes U^*\) tensor
+\[
+ C_U=\sum_{i=1}^{a}u_i\otimes u^i
+\]
+dla dowolnej bazy \((u_i)_{i=1}^{a}\), \(a=\dim U\),
+i jej bazy dualnej \((u^i)\)
+nie zależy od wyboru bazy i jest ustalony przez \(G\).
+\end{stwierdzenie}
+\begin{proof}
+Ewaluacja jest dobrze określona na iloczynie tensorowym
+przez dwuliniowość. Dla \(g\in G\) mamy
+\(\operatorname{ev}(g\ell\otimes gu)=\ell(g^{-1}gu)=\ell(u)\),
+czyli przeplatanie.
+Z definicji \(J\) jest liniowe względem \(u\),
+ponieważ każdy \(\ell\in U^*\) jest funkcjonałem liniowym.
+Dalej
+\[
+ (g\cdot J(u))(\ell)=J(u)(g^{-1}\cdot\ell)=\ell(gu)=J(gu)(\ell).
+\]
+Jeżeli \(u\ne0\), pewien funkcjonał liniowy przyjmuje na nim
+wartość niezerową (wystarczy rozszerzyć \(u\) do bazy).
+Stąd \(J\) jest iniekcją. Wymiar \(U^{**}\) jest równy
+wymiarowi \(U\), więc jest izomorfizmem.
+W izomorfizmie \(\Phi\) z Twierdzenia~\ref{tr:tw:dual-hom}
+tensor \(C_U\) odpowiada operatorowi
+\(u\mapsto\sum_i u^i(u)u_i=u\), czyli identyczności \(I_U:U\to U\).
+Jest to opis niezależny od bazy; ponieważ identyczność
+przeplata działanie, jej przeciwobraz przez \(\Phi\) jest
+wektorem ustalonym i także nie zależy od bazy.
+\end{proof}
+
+\begin{twierdzenie}[Sprzężenie tensoru z Hom]
+\label{tr:tw:tensor-hom-adjunction}
+Dla reprezentacji \(U,W,Z\) istnieje naturalny izomorfizm
+reprezentacji
+\[
+ \Theta:\operatorname{Hom}_{\mathbb C}(U\otimes W,Z)
+ \longrightarrow
+ \operatorname{Hom}_{\mathbb C}(U,\operatorname{Hom}_{\mathbb C}(W,Z)),
+ \qquad
+ \Theta(F)(u)(w)=F(u\otimes w).
+\]
+W szczególności jego ograniczenie daje izomorfizm
+podprzestrzeni niezmienników
+\[
+ \operatorname{Hom}_G(U\otimes W,Z)
+ \simeq \operatorname{Hom}_G(U,\operatorname{Hom}_{\mathbb C}(W,Z)).
+\]
+Na wewnętrznej przestrzeni Hom działa \(G\) według
+Definicji~\ref{tr:def:dual-hom}.
+\end{twierdzenie}
+\begin{proof}
+Dla \(F:U\otimes W\to Z\) liniowego odwzorowanie
+\(u\mapsto(w\mapsto F(u\otimes w))\) jest liniowe.
+Sam operator \(\Theta\) jest liniowy względem \(F\), gdyż
+ewaluacja \(F\) na ustalonym tensorze \(u\otimes w\) jest liniowa.
+Odwrotnie, dla \(H:U\to\operatorname{Hom}_{\mathbb C}(W,Z)\)
+liniowego odwzorowanie \((u,w)\mapsto H(u)(w)\) jest dwuliniowe.
+Własność uniwersalna iloczynu tensorowego określa więc
+jednoznaczne liniowe odwzorowanie \(F_H:U\otimes W\to Z\)
+takie, że \(F_H(u\otimes w)=H(u)(w)\).
+Składamy obie konstrukcje: \(\Theta(F_H)(u)(w)=H(u)(w)\)
+dla wszystkich \(u,w\), zaś \(F_{\Theta(F)}\) i \(F\) mają
+równe wartości na tensorach prostych, które rozpinają cały
+iloczyn tensorowy. Są więc odwrotne.
+Aby sprawdzić przeplatanie, dla \(g\in G\) obliczamy
+\[
+\begin{aligned}
+ \Theta(g\cdot F)(u)(w)
+ &=g\cdot F(g^{-1}u\otimes g^{-1}w),\\
+ (g\cdot\Theta(F))(u)(w)
+ &=\big(g\cdot(\Theta(F)(g^{-1}u))\big)(w)\\
+ &=g\cdot F(g^{-1}u\otimes g^{-1}w).
+\end{aligned}
+\]
+Obie strony są równe dla wszystkich \(u,w\), a zatem
+\(\Theta\) przeplata działania. Naturalność oznacza tutaj,
+że dla operatorów przeplatających
+\(\alpha:U'\to U\), \(\beta:W'\to W\), \(\gamma:Z\to Z'\),
+oraz \(u'\in U'\), \(w'\in W'\), zachodzi
+\[
+ \Theta\big(\gamma\circ F\circ(\alpha\otimes\beta)\big)(u')(w')
+ =\gamma\big(\Theta(F)(\alpha u')(\beta w')\big).
+\]
+Obie strony są równe \(\gamma(F(\alpha u'\otimes\beta w'))\).
+Na mocy
+Wniosku~\ref{tr:wn:hom-invariants} operator przeplatający
+jest dokładnie wektorem ustalonym w odpowiedniej przestrzeni
+Hom. Izomorfizm reprezentacji odwzorowuje podprzestrzeń
+wektorów ustalonych bijektywnie na podprzestrzeń ustaloną,
+co dowodzi drugiej części.
+\end{proof}
+
+\section{Potęgi symetryczne i zewnętrzne}
+
+\begin{definicja}[Potęgi reprezentacji]
+\label{tr:def:sym-wedge}
+Dla \(k\in\mathbb Z_{\ge0}\) rozważmy algebry symetryczną
+i zewnętrzną przestrzeni \(U\) zdefiniowane w
+\atlasref{LA-11::def:lin11-symetryczna}{LA-11: algebra symetryczna}
+oraz \atlasref{LA-11::def:lin11-zewnetrzna}{LA-11: algebra zewnętrzna}.
+Ich części jednorodne stopnia \(k\) oznaczamy
+\(\operatorname{Sym}^k U\) oraz \(\bigwedge^k U\).
+Na tensorach rzędu \(k\) rozważamy działanie
+\(g(u_1\otimes\cdots\otimes u_k)=gu_1\otimes\cdots\otimes gu_k\).
+Indukuje ono działania na obu ilorazach:
+\[
+ g(u_1\cdots u_k)=(gu_1)\cdots(gu_k),\qquad
+ g(u_1\wedge\cdots\wedge u_k)=gu_1\wedge\cdots\wedge gu_k .
+\]
+Dla \(k=0\) obie potęgi oznaczają \(\mathbb C\) z działaniem
+trywialnym.
+\end{definicja}
+
+\begin{twierdzenie}[Indukowane reprezentacje i ich bazy]
+\label{tr:tw:sym-wedge-bases}
+Działania z Definicji~\ref{tr:def:sym-wedge} są dobrze określone.
+Jeśli \(\dim U=a\ge1\) i \(u_1,\ldots,u_a\) jest bazą \(U\),
+to bazę \(\operatorname{Sym}^k U\) stanowią monomy
+\(u_1^{\alpha_1}\cdots u_a^{\alpha_a}\) dla
+\(\alpha_i\in\mathbb Z_{\ge0}\), \(\sum_i\alpha_i=k\).
+Bazę \(\bigwedge^k U\) stanowią
+\(u_{i_1}\wedge\cdots\wedge u_{i_k}\) dla
+\(1\le i_1<\cdots<i_k\le a\).
+Stąd
+\[
+ \dim\operatorname{Sym}^k U=\binom{a+k-1}{k},\qquad
+ \dim\bigwedge^k U=\binom ak
+\]
+(z konwencją \(\binom ak=0\) dla \(k>a\)).
+Dla \(U=0\) obie potęgi stopnia dodatniego są zerowe.
+\end{twierdzenie}
+\begin{proof}
+Na algebrze tensorowej, w każdym stopniu, działanie \(g\)
+jest iloczynem tensorowym operatorów \(\rho_U(g)\).
+Zastosowanie go do generatora ideału symetrycznego
+\(v\otimes w-w\otimes v\) daje
+\(gv\otimes gw-gw\otimes gv\), czyli inny generator
+tego samego ideału. Analogicznie generator \(v\otimes v\)
+ideału zewnętrznego przechodzi na \(gv\otimes gv\).
+Ponieważ działanie zachowuje mnożenie tensorów, ideały
+są niezmiennicze. Operator na każdym ilorazie jest więc
+dobrze określony i odwrotny do operatora dla \(g^{-1}\);
+prawo grupowe wynika z prawa na tensorach.
+
+Bazy są dokładnie bazami skonstruowanymi w
+\atlasref{LA-11::thm:lin11-sym-baza}{LA-11: baza potęgi symetrycznej}
+i \atlasref{LA-11::thm:lin11-zew-baza}{LA-11: baza potęgi zewnętrznej}.
+Liczba \(a\)-tupli wykładników o sumie \(k\) jest równa
+\(\binom{a+k-1}{k}\): w ciągu \(k\) identycznych znaczników
+i \(a-1\) przegród wybieramy pozycje znaczników, a liczby
+znaczników między sąsiednimi przegrodami dają wykładniki.
+Liczba uporządkowanych rosnąco \(k\)-elementowych podzbiorów
+zbioru \(a\)-elementowego wynosi \(\binom ak\).
+Daje to oba wzory oraz zerowość potęgi zewnętrznej dla \(k>a\).
+Gdy \(U=0\), nie ma niezerowych tensorów dodatniego rzędu,
+więc odpowiednie ilorazy też są zerowe.
+\end{proof}
+
+\begin{twierdzenie}[Charaktery potęg]
+\label{tr:tw:sym-wedge-char}
+Niech \(\lambda_1,\ldots,\lambda_a\) będą wartościami własnymi
+\(\rho_U(g)\) z krotnościami, dla ustalonego \(g\in G\).
+W pierścieniu formalnych szeregów \(\mathbb C[[z]]\) mamy
+\[
+\begin{aligned}
+ \sum_{k\ge0}\chi_{\operatorname{Sym}^k U}(g)z^k
+ &=\prod_{j=1}^a(1-\lambda_jz)^{-1}
+ =\frac1{\det(I-z\rho_U(g))},\\
+ \sum_{k=0}^a\chi_{\bigwedge^k U}(g)z^k
+ &=\prod_{j=1}^a(1+\lambda_jz)
+ =\det(I+z\rho_U(g)).
+\end{aligned}
+\]
+W szczególności dla \(a\ge1\) reprezentacja \(\bigwedge^a U\)
+jest jednowymiarowa z charakterem \(\det\rho_U\).
+\end{twierdzenie}
+\begin{proof}
+Macierz \(\rho_U(g)\) jest diagonalizowalna nad \(\mathbb C\):
+jej wielomian minimalny dzieli \(X^m-1\), gdzie \(m\) jest
+rzędem \(g\), a pochodna \(mX^{m-1}\) nie ma wspólnych zer
+z \(X^m-1\). Wybieramy więc bazę własną z wartościami \(\lambda_j\).
+W bazie symetrycznej z Twierdzenia~\ref{tr:tw:sym-wedge-bases}
+wartość własna przypisana monomowi o wykładnikach \(\alpha\)
+jest równa \(\prod_j\lambda_j^{\alpha_j}\).
+Zapisując ślad jako sumę tych wartości i sumując po \(k\),
+otrzymujemy
+\[
+ \sum_{\alpha_1,\ldots,\alpha_a\ge0}
+       \prod_{j=1}^{a}(\lambda_j z)^{\alpha_j}
+ =\prod_{j=1}^{a}\sum_{\alpha_j\ge0}(\lambda_jz)^{\alpha_j}.
+\]
+W każdym stopniu występuje skończenie wiele składników,
+więc rozdzielenie iloczynu jest poprawne formalnie.
+Każdy szereg geometryczny ma sumę \((1-\lambda_jz)^{-1}\).
+Dla potęgi zewnętrznej wartość własna jest iloczynem
+\(\lambda_{i_1}\cdots\lambda_{i_k}\).
+W rozwinięciu \(\prod_j(1+\lambda_jz)\) współczynnik
+\(z^k\) jest sumą dokładnie takich iloczynów.
+Oba wyznaczniki otrzymujemy przez mnożenie wpisów na
+przekątnej w bazie własnej. W najwyższej potędze zewnętrznej
+jedyny wektor bazowy \(u_1\wedge\cdots\wedge u_a\) ma wartość
+własną \(\prod_j\lambda_j=\det\rho_U(g)\).
+Dla \(a=0\) iloczyny są puste i równe \(1\), zgodnie z konwencją.
+\end{proof}
+
+\begin{wniosek}[Druga potęga i rozkład tensoru]
+\label{tr:wn:sym2-wedge2}
+Istnieje izomorfizm reprezentacji
+\(U\otimes U\simeq\operatorname{Sym}^2 U\oplus\bigwedge^2 U\).
+Ponadto
+\[
+ \chi_{\operatorname{Sym}^2 U}(g)
+ =\tfrac12\big(\chi_U(g)^2+\chi_U(g^2)\big),\qquad
+ \chi_{\bigwedge^2 U}(g)
+ =\tfrac12\big(\chi_U(g)^2-\chi_U(g^2)\big).
+\]
+\end{wniosek}
+\begin{proof}
+Odwzorowanie zamiany czynników \(\tau(u\otimes v)=v\otimes u\)
+spełnia \(\tau^2=I\) i komutuje z działaniem \(G\).
+Operatory \(P_+=(I+\tau)/2\) i \(P_-=(I-\tau)/2\)
+są rzutami: \(P_\pm^2=P_\pm\), \(P_+P_-=0\),
+\(P_++P_-=I\), co wynika przez rozwinięcie iloczynów
+i użycie \(\tau^2=I\). Ich obrazy są więc niezmienniczymi
+uzupełniającymi się podprzestrzeniami.
+Z identyfikacji ilorazów i obrazów projekcji
+(\atlasref{LA-11::cor:lin11-druga-potega-rozklad}{LA-11: druga potęga})
+są to odpowiednio \(\operatorname{Sym}^2 U\) i
+\(\bigwedge^2 U\). Naturalne odwzorowania ilorazowe przeplatają
+działanie, a ich ograniczenia do odpowiednich obrazów są
+izomorfizmami. To daje rozkład reprezentacji.
+Dla wartości własnych z poprzedniego twierdzenia
+\(\chi_U(g)^2=\sum_j\lambda_j^2+
+2\sum_{i<j}\lambda_i\lambda_j\), a
+\(\chi_U(g^2)=\sum_j\lambda_j^2\).
+Charakter potęgi symetrycznej stopnia dwa wynosi
+\(\sum_j\lambda_j^2+\sum_{i<j}\lambda_i\lambda_j\),
+zewnętrznej zaś \(\sum_{i<j}\lambda_i\lambda_j\).
+Dodanie lub odjęcie równości dla \(\chi_U(g^2)\)
+od równości dla \(\chi_U(g)^2\) i podzielenie przez \(2\)
+daje odpowiednio ślad części symetrycznej i zewnętrznej.
+\end{proof}
+
+\begin{twierdzenie}[Potęgi sumy prostej]
+\label{tr:tw:powers-direct-sum}
+Dla reprezentacji \(U,W\) oraz \(k\in\mathbb Z_{\ge0}\)
+istnieją izomorfizmy reprezentacji
+\[
+\begin{aligned}
+ \operatorname{Sym}^k(U\oplus W)
+ &\simeq\bigoplus_{r=0}^{k}
+       \operatorname{Sym}^r U\otimes\operatorname{Sym}^{k-r}W,\\
+ \bigwedge^k(U\oplus W)
+ &\simeq\bigoplus_{r=0}^{k}
+       \bigwedge^r U\otimes\bigwedge^{k-r}W.
+\end{aligned}
+\]
+\end{twierdzenie}
+\begin{proof}
+Korzystamy z kanonicznych inkluzji \(U,W\) w \(U\oplus W\).
+Każda inkluzja indukuje homomorfizm algebr tensorowych
+przez stosowanie inkluzji do wszystkich czynników.
+Zachowuje generatory ideału symetrycznego oraz zewnętrznego,
+więc indukuje homomorfizmy odpowiednich algebr ilorazowych.
+W stopniu zero inkluzja działa jako identyczność \(\mathbb C\).
+Dla każdego \(r\) iloczyn w algebrze symetrycznej definiuje
+dwuliniowe odwzorowanie z
+\(\operatorname{Sym}^r U\times\operatorname{Sym}^{k-r}W\)
+do \(\operatorname{Sym}^k(U\oplus W)\), \((p,q)\mapsto pq\).
+Własność uniwersalna tensoru daje odwzorowanie liniowe
+\(p\otimes q\mapsto pq\). Ponieważ \(g(pq)=(gp)(gq)\),
+przeplata ono działania. Zsumujmy je po \(r\), otrzymując
+liniowe odwzorowanie z prawej do lewej strony pierwszego wzoru.
+Jeśli \((u_i)\), \((w_j)\) są bazami odpowiednio \(U,W\),
+to ich złączenie jest bazą \(U\oplus W\). Każdy monom
+stopnia \(k\) w tej bazie ma jednoznacznie określony stopień
+\(r\) w wektorach \(u_i\) oraz \(k-r\) w wektorach \(w_j\).
+Rozdzielenie monomu daje jedyny tensor dwóch monomów
+bazowych we właściwym składniku sumy prostej. Obrazy baz
+są więc dokładnie bazą lewej strony, bez powtórzeń.
+
+Dla potęgi zewnętrznej stosujemy mnożenie
+\((p,q)\mapsto p\wedge q\) i porządek bazy, w którym
+wszystkie wektory \(u_i\) są przed wszystkimi \(w_j\).
+Każdy zewnętrzny monom bazowy powstaje jednoznacznie
+z rosnącego ciągu \(r\) wektorów \(u_i\) i \(k-r\) wektorów
+\(w_j\), więc obraz bazy sumy prostej jest znów bazą
+lewej strony. W szczególności jeśli któryś stopień przekracza
+wymiar przestrzeni, odpowiedni składnik jest zerowy.
+Równość \(g(p\wedge q)=gp\wedge gq\) dowodzi przeplatania
+także w tym przypadku. Obie konstrukcje są izomorfizmami.
+\end{proof}
+
+\section{Rozkłady na przykładach}
+
+\begin{przyklad}[Suma i tensor charakterów grupy cyklicznej]
+Niech \(G=\langle g\rangle\) będzie grupą cykliczną rzędu \(m\ge1\)
+i \(\zeta=e^{2\pi i/m}\). Dla \(j\in\mathbb Z/m\mathbb Z\)
+niech \(\chi_j(g^r)=\zeta^{jr}\), \(r\in\mathbb Z\),
+będzie reprezentacją jednowymiarową i jej charakterem.
+Wartość jest dobrze określona modulo \(m\) dla obu indeksów,
+ponieważ \(\zeta^m=1\). Z wzoru na działanie tensorowe
+mamy \(\chi_j\otimes\chi_\ell\simeq\chi_{j+\ell}\), bo generator
+działa przez skalar \(\zeta^j\zeta^\ell=\zeta^{j+\ell}\).
+Dualna reprezentacja jest \(\chi_j^*\simeq\chi_{-j}\).
+Dla \(U=\chi_j\oplus\chi_\ell\) wybieramy niezerowe
+wektory bazowe \(u,v\) odpowiednio pierwszego i drugiego
+składnika jednowymiarowego.
+Potęga symetryczna stopnia \(k\in\mathbb Z_{\ge0}\)
+ma bazę monomów \(u^{k-r}v^r\) dla \(0\le r\le k\), zatem
+\[
+ \operatorname{Sym}^k U\simeq
+ \bigoplus_{r=0}^{k}\chi_{(k-r)j+r\ell},\qquad
+ \bigwedge^2U\simeq\chi_{j+\ell}.
+\]
+Dodawanie indeksów odbywa się modulo \(m\), zatem niektóre
+składniki sumy mogą się powtarzać i wtedy należy zliczyć ich krotności.
+Na przykład dla \(m=3,j=1,\ell=2,k=3\) indeksy to
+\(3,4,5,6\), czyli \(0,1,2,0\). Otrzymujemy
+\(2\chi_0\oplus\chi_1\oplus\chi_2\), gdzie \(2\chi_0\) oznacza
+sumę prostą dwóch kopii reprezentacji trywialnej.
+\end{przyklad}
+
+\begin{przyklad}[Standardowa reprezentacja grupy \(S_3\)]
+\label{tr:prz:s3-tensor}
+Grupa \(S_3\) działa na \(\mathbb C^3\) przez permutowanie
+współrzędnych: \((\rho(\sigma)x)_i=x_{\sigma^{-1}(i)}\)
+dla \(\sigma\in S_3\), \(x\in\mathbb C^3\), \(i\in\{1,2,3\}\). Zachowuje prostą \(\mathbb C(1,1,1)\)
+oraz podprzestrzeń
+\(U=\{(x_1,x_2,x_3)\in\mathbb C^3:x_1+x_2+x_3=0\}\).
+Każdy wektor rozkłada się jednoznacznie na sumę obu części:
+odejmujemy od niego stały wektor o współrzędnych
+\((x_1+x_2+x_3)/3\).
+Ślad macierzy permutacji jest liczbą punktów stałych permutacji;
+odjęcie charakteru trywialnego daje \(\chi_U\).
+Zapiszmy trzy typy cykli, ich liczności i charaktery. W tabeli
+\(\mathbf 1\) oznacza reprezentację trywialną, a \(\mathrm{sgn}\)
+reprezentację znakową (Przykład~\ref{aa:prz:sign-rep}):
+\[
+\begin{array}{c|rrr}
+ &e&(12)&(123)\\ \hline
+ \text{liczność}&1&3&2\\
+ \chi_{\mathbf 1}&1&1&1\\
+ \chi_{\mathrm{sgn}}&1&-1&1\\
+ \chi_U&2&0&-1
+\end{array}
+\]
+Jest to tablica z Przykładu~\ref{aa:prz:character-s3}.
+Dla przypomnienia, charakter \(\chi_U\) ma kwadrat normy
+\((4+3\cdot0+2\cdot1)/6=1\); kwadrat normy
+charakteru rozłożonego na charaktery nieprzywiedlne
+to suma kwadratów krotności. Zatem \(U\) jest nieprzywiedlna.
+Jej wymiar wynosi dwa; pozostałe dwie reprezentacje mają
+wymiar jeden i różnią się wartością na transpozycji.
+Wymienione reprezentacje wyczerpują pełną listę, gdyż suma
+kwadratów wymiarów wszystkich reprezentacji nieprzywiedlnych
+jest równa rzędowi grupy (Twierdzenie~\ref{aa:tw:regular-character}),
+a tu już \(1+1+4=6=|S_3|\).
+
+Charakter \(U\otimes U\) ma wartości \((4,0,1)\).
+Z Wniosku~\ref{tr:wn:tensor-multiplicity} jego trzy krotności to
+\[
+\begin{aligned}
+ a_{\mathbf1}&=(4+3\cdot0+2\cdot1)/6=1,\\
+ a_{\mathrm{sgn}}&=(4-3\cdot0+2\cdot1)/6=1,\\
+ a_U&=(8+3\cdot0-2\cdot1)/6=1.
+\end{aligned}
+\]
+Zatem \(U\otimes U\simeq\mathbf1\oplus\mathrm{sgn}\oplus U\).
+Aby odróżnić część symetryczną i zewnętrzną, zauważmy,
+że \(g^2\) jest identycznością dla transpozycji i drugim
+trójcyklem dla trójcyklu. Wartości \(\chi_U(g^2)\) to
+zatem \((2,2,-1)\). Ze wzorów Wniosku~\ref{tr:wn:sym2-wedge2}
+otrzymujemy
+\[
+ \chi_{\operatorname{Sym}^2 U}=(3,1,0)=\chi_{\mathbf1}+\chi_U,\qquad
+ \chi_{\bigwedge^2 U}=(1,-1,1)=\chi_{\mathrm{sgn}}.
+\]
+Z jednoznaczności charakterów rozkładanych na charaktery
+nieprzywiedlne (Twierdzenie~\ref{aa:tw:characters-basis})
+i Maschkego wynika, że
+\(\operatorname{Sym}^2 U\simeq\mathbf1\oplus U\),
+a \(\bigwedge^2 U\simeq\mathrm{sgn}\).
+Wymiary \(3+1=4\) zgadzają się z wymiarem \(U\otimes U\).
+
+Możemy również obliczyć \(\operatorname{Sym}^3 U\).
+Na identyczności obie wartości własne są równe \(1\), więc ślad
+wynosi \(4\). Transpozycja na \(U\) ma wartości własne \(1,-1\):
+jest diagonalizowalna, jej kwadrat to identyczność, a ślad wynosi
+zero. Charakter potęgi trzeciej ma tam wartość
+\(1-1+1-1=0\). Dla trójcyklu wartości własne to
+\(\zeta=e^{2\pi i/3},\zeta^2\). Istotnie obie są pierwiastkami
+trzeciego stopnia z jedności, a ich suma \(-1\) (ślad) wymusza
+dokładnie tę parę. Monomy stopnia trzy mają wartości własne
+\(1,\zeta,\zeta^2,1\), więc ślad wynosi \(1\).
+Charakter \((4,0,1)\) jest już znany z tensoru \(U\otimes U\),
+zatem \(\operatorname{Sym}^3 U\simeq\mathbf1\oplus\mathrm{sgn}\oplus U\).
+\end{przyklad}
+
+\begin{twierdzenie}[Iloczyn z potęgą symetryczną w wymiarze dwa]
+\label{tr:tw:rank2-tensor-sym}
+Dla dwuwymiarowej reprezentacji \(U\) grupy skończonej \(G\)
+i \(k\in\mathbb Z_{\ge1}\) zachodzi izomorfizm reprezentacji
+\[
+ U\otimes\operatorname{Sym}^k U
+ \simeq\operatorname{Sym}^{k+1}U
+ \oplus\big(\bigwedge^2 U\otimes\operatorname{Sym}^{k-1}U\big).
+\]
+\end{twierdzenie}
+\begin{proof}
+Dla dowolnego \(g\in G\) niech \(\lambda,\mu\) będą wartościami
+własnymi \(\rho_U(g)\). Z Twierdzenia~\ref{tr:tw:sym-wedge-char}
+charakter \(\operatorname{Sym}^k U\) wynosi
+\(\sum_{j=0}^k\lambda^{k-j}\mu^j\). Charakter po lewej stronie
+to zatem
+\[
+\begin{aligned}
+ (\lambda+\mu)\sum_{j=0}^k\lambda^{k-j}\mu^j
+ &=\sum_{j=0}^k \lambda^{k+1-j}\mu^j+
+   \sum_{j=1}^{k+1}\lambda^{k+1-j}\mu^j\\
+ &=\sum_{j=0}^{k+1}\lambda^{k+1-j}\mu^j+
+   \lambda\mu\sum_{j=0}^{k-1}\lambda^{k-1-j}\mu^j .
+\end{aligned}
+\]
+Monomy skrajne o indeksach \(0,k+1\) występują tylko raz,
+a monomy o indeksach \(1,\ldots,k\) dwukrotnie:
+jedną kopię wszystkich monomów zapisaliśmy w pierwszej sumie,
+a drugie kopie monomów wewnętrznych w drugiej, wyłączając
+wspólny czynnik \(\lambda\mu\).
+Pierwsza suma to charakter \(\operatorname{Sym}^{k+1} U\).
+Druga to charakter \(\bigwedge^2 U\otimes\operatorname{Sym}^{k-1}U\),
+bo \(\bigwedge^2 U\) ma charakter \(\lambda\mu\).
+Zachodzi równość charakterów obu reprezentacji dla wszystkich
+\(g\in G\). Wobec twierdzenia o jednoznaczności rozkładu
+charakterów na charaktery nieprzywiedlne
+(Twierdzenie~\ref{aa:tw:characters-basis}) oraz Maschkego
+reprezentacje są izomorficzne.
+\end{proof}
+
+W szczególności gdy \(G\le\operatorname{SL}_2(\mathbb C)\)
+i \(U\) jest naturalną reprezentacją, \(\bigwedge^2 U\) jest
+trywialna. Otrzymany rozkład wyjaśnia rekurencję McKaya
+z rozdziału~\ref{aa:ch:mckay}. Ogólnie potęgi symetryczne
+reprezentacji dualnej opisują działanie na wielomianach,
+które występuje w rozdziale~\ref{aa:ch:finite-invariants}
+o pierścieniach niezmienników.

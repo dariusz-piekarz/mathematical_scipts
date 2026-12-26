@@ -1,0 +1,8 @@
+# AWY-11 — drobna korekta składu
+
+Data 2026-12-25. Poprzedni blob `d345e5268c19353c14e09f9b4143f02ffacce73f` (formalny odbiór i audyt zachowane jako historyczne). Nowy blob `9494e68dd1d6b1140e92ca25f461abb23f8f4bc4`, SHA-256 `0078247648489bb060c0fe6ed72cc27c4cb26e35d826e13e3bb1542dca08aee7`.
+
+Zmiana wyłącznie w końcowym akapicie odsyłającym do PDE-23: skrócenie podpisu odsyłacza, nie zmienia celu, treści matematycznej, założeń, dowodów, etykiet ani przykładów. Usuwa drobne ostrzeżenie overfull 0,1381 pt obecne w produkcyjnym składzie od AWY-11. Przeczytano zmieniony fragment w kontekście PDE-23 i RRZ-29; cel odsyłacza pozostaje ten sam. Nie ma powodu ponawiać matematycznych audytów 8 dowodów i 6 przykładów. Odbiór techniczny i rejestr produkcyjnego składu dla nowego bloba wymagają CI po AWY-15.
+
+## Rewalidacja
+Commit produkcyjny `c3dd9444e51eea3ffe4183dd3440b27c03c98b91`, nowy dokładny blob `9494e68dd1d6b1140e92ca25f461abb23f8f4bc4`, SHA-256 `0078247648489bb060c0fe6ed72cc27c4cb26e35d826e13e3bb1542dca08aee7`. Convex analysis book 51801256992 SUCCESS; Canonical content index and reference checks 51801256857 SUCCESS; 105/105 source + 16/16 integracja. AWY-PDF 17854927160, produkcyjny PDF 103 strony, SHA-256 02284200423c7d285cfe0e579826db5c0d358bee2103a742413b18c222209866. Ogląd tekstu i składu poprawionego akapitu na stronie 77 oraz logu końcowego: ostrzeżenie overfull usunięte, brak nowych ostrzeżeń o nierozwiązanych etykietach. Kontrola odsyłacza identyczna jak poprzednio; ponowny odbiór techniczny nowego bloba zakończony. Wszystkie wcześniejsze dowody i przykłady niezmienione; zachowujemy wynik audytów merytorycznych.

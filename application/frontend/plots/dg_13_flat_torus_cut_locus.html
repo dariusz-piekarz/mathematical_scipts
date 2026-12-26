@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="pl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>DG-13: zbiór cięcia płaskiego torusa</title>
+<style>
+  :root { color-scheme: light; font: 16px system-ui, sans-serif; color: #172437; background: white; }
+  * { box-sizing: border-box; }
+  body { max-width: 62rem; margin: auto; padding: .65rem .8rem; }
+  h1 { font-size: 1.18rem; margin: 0 0 .4rem; }
+  p { margin: .4rem 0; line-height: 1.35; }
+  .controls, .presets { display: flex; flex-wrap: wrap; gap: .35rem .65rem; }
+  .controls label { flex: 1 1 13rem; display: flex; align-items: center; gap: .4rem; }
+  input[type=range] { min-width: 4rem; flex: 1; accent-color: #1459b8; }
+  output { min-width: 4rem; font-variant-numeric: tabular-nums; }
+  button { font: inherit; font-size: .88rem; padding: .28rem .55rem; background: #f0f6ff; color: #172437; border: 1px solid #879bb7; border-radius: .3rem; cursor: pointer; }
+  button:hover { background: #dceaff; }
+  :focus-visible { outline: 2px solid #1459b8; outline-offset: 3px; }
+  .summary { font-weight: 650; color: #123d77; }
+  .diagram { display: block; width: 100%; height: auto; max-height: 54vh; margin: 0 auto; cursor: crosshair; }
+  .legend { font-size: .88rem; }
+  .blue { color: #1459b8; }
+  .orange { color: #9a4105; }
+</style>
+</head>
+<body>
+<h1>Zbiór cięcia płaskiego torusa</h1>
+<p>Prostokąt ma boki 4 i 3. Sklejamy przeciwległe boki. Wybierz reprezentanta (x, y) punktu q na torusie lub kliknij prostokąt. Punkt startowy p to klasa (0, 0).</p>
+<div class="controls">
+  <label for="x">x <input id="x" type="range" min="-2" max="2" step="0.05" value="0.8"><output id="xout" for="x"></output></label>
+  <label for="y">y <input id="y" type="range" min="-1.5" max="1.5" step="0.05" value="0.45"><output id="yout" for="y"></output></label>
+</div>
+<div class="presets" aria-label="Przykładowe położenia">
+  <button type="button" data-point="0.8,0.45">Wnętrze</button>
+  <button type="button" data-point="2,0.45">Bok</button>
+  <button type="button" data-point="2,1.5">Narożnik</button>
+</div>
+<p class="summary" id="result" aria-live="polite"></p>
+<svg class="diagram" viewBox="0 0 440 320" role="img" aria-labelledby="diagram-title diagram-desc">
+  <title id="diagram-title">Najkrótsze odcinki do reprezentantów q</title>
+  <desc id="diagram-desc">Punkt startowy leży w środku. Linie łączą go ze wszystkimi najbliższymi reprezentantami punktu q.</desc>
+  <rect x="50" y="32.5" width="340" height="255" fill="#f3f7fc" stroke="#9a4105" stroke-dasharray="7 4" stroke-width="2"/>
+  <path d="M50 160H390 M220 32.5V287.5" stroke="#c3cfde" fill="none"/>
+  <g fill="#703109" font-size="16" text-anchor="middle" aria-hidden="true">
+    <text x="220" y="19">↔</text><text x="220" y="310">↔</text>
+    <text x="23" y="166">↕</text><text x="417" y="166">↕</text>
+  </g>
+  <g id="segments"></g><g id="targets"></g>
+  <circle cx="220" cy="160" r="4.5" fill="#172437"/>
+  <text id="origin-label" x="228" y="154" fill="#172437" font-size="15">p</text>
+</svg>
+<p class="legend"><strong class="blue">Niebieskie odcinki:</strong> po sklejeniu dają najkrótsze geodezyjne od p do q. <strong class="orange">Przerywany brzeg:</strong> po sklejeniu daje zbiór cięcia. Wszystkie cztery narożniki reprezentują jeden punkt. Na tym torusie nie ma punktów sprzężonych.</p>
+<script>
+  const byId = id => document.getElementById(id);
+  const x = byId('x'), y = byId('y');
+  const svg = document.querySelector('.diagram');
+  const format = new Intl.NumberFormat('pl-PL', { maximumFractionDigits: 3 });
+  const pointX = u => 220 + 85 * u;
+  const pointY = v => 160 - 85 * v;
+
+  // Return all closest lifts in the closed rectangle, including exact ties.
+  function closestLifts(u, v) {
+    const horizontal = Math.abs(u) === 2 ? [u, -u] : [u];
+    const vertical = Math.abs(v) === 1.5 ? [v, -v] : [v];
+    return horizontal.flatMap(s => vertical.map(t => [s, t]));
+  }
+  function draw() {
+    const u = x.valueAsNumber, v = y.valueAsNumber;
+    const lifts = closestLifts(u, v);
+    const count = lifts.length, zero = u === 0 && v === 0;
+    byId('xout').textContent = format.format(u);
+    byId('yout').textContent = format.format(v);
+    byId('origin-label').textContent = zero ? 'p = q' : 'p';
+    const caseLabel = count === 4 ? 'Narożnik' : count === 2 ? 'Bok' : 'Wnętrze';
+    const summary = zero ? 'Punkty p i q pokrywają się: geodezyjna stała.' :
+      caseLabel + ': ' + (count === 1 ? '1 najkrótsza geodezyjna' : count + ' najkrótsze geodezyjne') +
+      '; odległość ' + format.format(Math.hypot(u, v)) + '.';
+    byId('result').textContent = summary;
+    byId('diagram-desc').textContent = summary + ' Najbliższe reprezentanty q: ' +
+      lifts.map(([s, t]) => '(' + format.format(s) + '; ' + format.format(t) + ')').join(', ') + '.';
+    byId('segments').innerHTML = zero ? '' : lifts.map(([s, t]) =>
+      '<line x1="220" y1="160" x2="' + pointX(s) + '" y2="' + pointY(t) +
+      '" stroke="#1459b8" stroke-width="4" stroke-linecap="round"/>').join('');
+    byId('targets').innerHTML = zero ? '' : lifts.map(([s, t], i) =>
+      '<circle cx="' + pointX(s) + '" cy="' + pointY(t) + '" r="' + (i ? 5 : 6) +
+      '" stroke="#1459b8" stroke-width="2" fill="' + (i ? 'white' : '#1459b8') + '"/>').join('');
+  }
+  function choose(u, v) { x.value = u; y.value = v; draw(); }
+  for (const control of [x, y]) control.addEventListener('input', draw);
+  for (const button of document.querySelectorAll('[data-point]')) {
+    button.addEventListener('click', () => choose(...button.dataset.point.split(',').map(Number)));
+  }
+  svg.addEventListener('click', event => {
+    const screen = svg.getScreenCTM();
+    if (!screen) return;
+    const clicked = new DOMPoint(event.clientX, event.clientY).matrixTransform(screen.inverse());
+    const u = (clicked.x - 220) / 85, v = (160 - clicked.y) / 85;
+    if (Math.abs(u) <= 2.08 && Math.abs(v) <= 1.58) {
+      choose(Math.max(-2, Math.min(2, Math.round(20 * u) / 20)),
+        Math.max(-1.5, Math.min(1.5, Math.round(20 * v) / 20)));
+    }
+  });
+  draw();
+</script>
+</body>
+</html>

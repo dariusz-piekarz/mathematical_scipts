@@ -1,0 +1,34 @@
+# AT-35 — sceptyczny odbiór przykładów i zamknięcie odczytów matematycznych
+
+Data 09.12.2026. Odczyt na 4cc7f81c20061d34cc28651bde2f19c6b51925d3, zapis przygotowany na 4cc7f81c20061d34cc28651bde2f19c6b51925d3; źródło 22a1e4bb8a69f6e11be085de1e03bc4b8a212e8f, wejście i wyjście identyczne. Odrębny sceptyczny odczyt wszystkich siedmiu przykładów po czystym odczycie 7/7. Nie jest to niezależna recenzja ludzka. Dowody rachunkowe z raportów naprawczych i porównanie bajtowe zachowane w [czystym odczycie](2026-12-09-AT-35-examples-clean-review.md); bez ponawiania obliczeń.
+
+| Jednostka | R3 | S3 | Sceptyczna kontrola uzasadnień |
+|---|---|---|---|
+| U09 | PASS | PASS | Dla odbicia odcinka punkt 0 ma jednoelementową orbitę; pozostałe punkty mają dwuelementowe orbity. Homotopia pozostaje w X dla każdego t∈I, nie tylko na końcach, i zachowuje punkt stały. Dla okręgu degeneracja włókna Re przy ±1 została jawnie uwzględniona. Argument zwartość–Hausdorff ma obie hipotezy. Dwa punkty stałe mają dwie składowe łukowe, więc ściągalność ilorazu nie daje G-równoważności. |
+| U16 | PASS | PASS | Nie utożsamiono dwóch otwartych ramion przed przyklejeniem; dokładnie wspólny koniec t=0 trafia do środka. Wolna orbita krawędzi i wolna orbita końców są różnymi komórkami różnych wymiarów. Warunki skończoności domknięć i słabej topologii wykazane niezależnie od samego pokrycia komórkami. Iloraz odcinka ma dwa wierzchołki i jedną krawędź. |
+| U17 | PASS | PASS | Swoboda na sympleksach nie wystarczałaby bez kontroli realizacji; wykorzystano jednoznaczne wnętrze niezdegenerowanej komórki i zachowanie współrzędnych barycentrycznych, więc nie pojawiają się dodatkowe stabilizatory. Kontrprzykład wymaga nietrywialnej G, ale model EG istnieje także dla trywialnej G. Zwykła równoważność wynika z ściągalności, a brak słabej G-równoważności z pi_0 dla H=G, nie z nieistnienia punktu bazowego dla zwykłej homotopii. |
+| U43 | PASS | PASS | Nie pomylono orbity G/E z punktem po zapomnieniu działania; ma jedną G-komórkę, nie jedną zwykłą komórkę. Współczynniki N i M nie muszą być stałe ani wolne. Rachunek AT-34 dotyczy Z z trywialnym działaniem; iloraz dla stopnia 2 korzysta z właściwych sąsiednich różniczek. Porównanie Bredon–Borel nie zakłada dowolnej tożsamości systemów współczynników i pierścienia Z. |
+| U44 | PASS | PASS | Obie orientacje ramion wychodzą ze środka, więc znak brzegu jest zgodny z działaniem G. Mapa p jest jedyną mapą do orbity jednopunktowej; prekompozycja na reprezentowalnych i kontrawariancja M są właściwie rozróżnione. Dowody iniekcji i surjekcji nie wymagają, by N(p) lub M(p) miały te własności. Zastosowano jawne jądro i obraz, nie dokładność tensora. Wynik zgodny z G-kontrakcją także dla grup współczynników z torsją lub zerowych. |
+| U48 | PASS | PASS | Rozdzielono pierścień formalnych różnic od rzeczywistych skończonych zbiorów; a,b mogą być dowolnymi liczbami całkowitymi. Redukcja modulo moniczny wielomian i niezależność bazy dowodzą braku dalszych relacji. Warunek parzystości opisuje dokładny obraz, nie całą Z²; nie pomylono iniekcji całkowitej z izomorfizmem wymiernym. |
+| U52 | PASS | PASS | Dobrze określenie na klasach izomorfizmu wynika z funktorialności składania i cofnięcia; relacje zachowują sumy rozłączne. Dla pustej bazy jedynie pusta dziedzina, dla pustego produktu włóknistego obie strony dają zero. W iterowanym cofnięciu zmienna v leży w V→W, a warunek g(f(s))=u(v) jest warunkiem odpowiedniego produktu; bijekcja zachowuje rzut. W aksjomacie Mackeya jawna odwrotność korzysta z v(z)∈T i f(s)=g(v(z)). Indukcja G×_H W działa również dla nienormalnego H; prawe działanie ma poprawną kolejność odwrotności, włókno i jego odwrotna konstrukcja zachowują ekwiwariancję. Sprzężenie przez g zmienia działanie przez g^{-1}hg, a transfer nie jest deklarowany jako homomorfizm pierścieni. |
+
+Wynik: 7/7 czysty odczyt sceptyczny; przykłady 1+1 zakończone. Łącznie 71/71 jednostek z udokumentowanym pokryciem R3 oraz S3 (64 teoria, 7 przykłady). Teoria 2+1 64/64, dowody 21/21, przykłady 1+1 7/7. Merytoryczne odczyty E3/DG-01 i kompletność DK-01 w tym zakresie zakończone; formalne E3/DG-01 pozostają otwarte do odbioru technicznego i rejestracji. Nie powtarzano stabilizacji teorii.
+
+Kontrola zgodności wszystkich 14 plików powiązanych (13 właścicieli kwalifikowanych odsyłaczy oraz AT-16 kontekstowo):
+- chapters/pl/abstract_algebra/03-dzialania-grup-orbity-i-rownanie-klas.tex — 11b4178f0c6a9959a97d7f23799c1a45c0f58a95
+- chapters/pl/algebraic_topology/04-homotopia-nakrycia-i-komorkowe-modele-przestrzeni.tex — c121a2d27a0a95276f4cfdc0dbe512fd38261c2f
+- chapters/pl/algebraic_topology/05-homologia-przestrzeni.tex — 42ddcff91f02a599ad1d6c18f847254cea8a827f
+- chapters/pl/algebraic_topology/06-wyzsze-grupy-homotopii-i-zwiazek-z-homologia.tex — e4e8fee73a5edffeaa50fbe308e8e6fb59e60416
+- chapters/pl/algebraic_topology/07-fibracje-i-dlugi-ciag-homotopii.tex — a186c4026ff3b0f15a9a78bd763bab9709914a7c
+- chapters/pl/algebraic_topology/12-ciagi-spektralne-od-filtracji-do-fibracji-serre-a.tex — de5f8ed4ad6ecc3835f94fc97daeb4fb86141844
+- chapters/pl/algebraic_topology/13-przestrzenie-klasyfikujace-i-teoria-przeszkod.tex — aab968a4e677ea29594378a4d57261ac50772fcf
+- chapters/pl/algebraic_topology/16-zawieszenie-twierdzenie-freudenthala-i-homotopia-stabilna.tex — d49c5eaebe647487cccafeac2e1d8c40863e930e
+- chapters/pl/algebraic_topology/17-widma-i-uogolnione-teorie-kohomologii.tex — d473cdd6899b867b9b1708bb5544e8769bea19e6
+- chapters/pl/algebraic_topology/34-homologia-i-kohomologia-grup.tex — c40d47af6909530992eb90251f72a8f6949217b8
+- chapters/pl/category_theory/03-funktory-odwzorowania-miedzy-kategoriami.tex — e0042d9d2febf248d7891f9baa1c531ee3cd56bf
+- chapters/pl/category_theory/04-transformacje-naturalne.tex — b5619456944ea65b1ce239cea3a88baeb19f00a0
+- chapters/pl/category_theory/09-wlasnosci-uniwersalne-jako-reprezentowanie-funktorow.tex — ba29509af0b6b3ddb744922bf92aff007e098100
+- chapters/pl/representation_theory/01-reprezentacje-grup-i-twierdzenie-maschkego.tex — 031002259955bbe840587aacf0f72c8e103183a7
+26 różnych kwalifikowanych celów w całym rozdziale, w tym 3 bezpośrednio w przykładach; zachowano dowody wcześniejszej kontroli celów na zgodnych blobach. Kontrola statyczna: 7 sekcji, 21 dowodów, 7 przykładów, 64 unikalne etykiety, brak nierozwiązanych lokalnych ref/eqref, zrównoważone środowiska. Aktualne standardy i rejestry pobrane. Kandydat jeszcze nieaktywny, bez zmian formalnych rejestrów.
+
+Otwarta kontrola globalna właścicieli/archiwów (wcześniejszy skan tylko celowany), wykonawczy P2, integracja, CI i PDF. Nie deklaruje się pełnego zamknięcia tych bramek. Następnie preflight integracyjny AT-35, domknięcie brakującego skanu właścicieli na możliwym zakresie, przygotowanie aktywacji i właściwego CI; nie powtarzać odebranych odczytów bez zmiany wejść.

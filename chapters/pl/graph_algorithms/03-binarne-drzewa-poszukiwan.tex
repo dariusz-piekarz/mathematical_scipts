@@ -1,0 +1,585 @@
+\chapter{Binarne drzewa poszukiwań}
+\label{ch:agrf-bst}
+
+Opis drzew ukorzenionych z pierwszego tomu
+(\atlasref{GRF-02::sec:tg-ukorzenione}{drzewa ukorzenione})
+łączy się z modelem reprezentacji i złożoności
+z sekcji \ref{sec:tg-algo-model}. Wprowadzamy teraz
+strukturę danych przechowującą uporządkowany
+zbiór kluczy oraz jego modyfikacje.
+
+\section{Binarne drzewa poszukiwań}
+\label{sec:tg-bst}
+
+Niech $(K,<)$ będzie zbiorem liniowo uporządkowanym.
+W tej części klucze wierzchołków są parami różne.
+Rozróżniamy drzewo jako nieskierowany graf od
+dodatkowej struktury służącej do wyszukiwania:
+wyróżnionego korzenia oraz kolejności dzieci.
+Dopuszczamy puste drzewo, utożsamione z symbolem
+$\varnothing$. Wysokość niepustego drzewa to
+maksymalna głębokość jego wierzchołków,
+a wysokość drzewa pustego przyjmujemy równą $-1$.
+
+\begin{definicja}[Binarne drzewo poszukiwań]
+\label{def:gw-bst}
+Binarne drzewo poszukiwań (ang. \emph{binary search tree},
+BST) jest drzewem pustym albo skończonym ukorzenionym
+drzewem binarnym, w którym każdy rzeczywisty
+wierzchołek $v$ (także liść) ma
+co najwyżej jedno lewe dziecko $L(v)$
+i co najwyżej jedno prawe dziecko $R(v)$
+oraz klucz $k(v)\in K$.
+Brak dziecka oznaczamy symbolem $\varnothing$.
+Każdy klucz w lewym poddrzewie $v$ jest
+mniejszy od $k(v)$, a każdy klucz w prawym
+poddrzewie jest od niego większy.
+\end{definicja}
+
+Warunek porządku dotyczy całych poddrzew,
+nie tylko bezpośrednich dzieci. Dla przykładu
+drzewo o korzeniu $10$, lewym dziecku $5$
+i prawym dziecku wierzchołka $5$ o kluczu $12$
+nie jest binarnym drzewem poszukiwań,
+mimo że każde dziecko z osobna porównuje
+się z bezpośrednim rodzicem we właściwym kierunku.
+
+\begin{definicja}[Przejścia drzewa]
+\label{def:gw-bst-traversal}
+Dla skończonego uporządkowanego drzewa binarnego
+definiujemy trzy rekurencyjne kolejności odwiedzania.
+Puste poddrzewo nie daje żadnego elementu listy.
+W niepustym poddrzewie:
+\begin{itemize}
+ \item przejście środkowe (\emph{inorder}):
+       lewe poddrzewo, korzeń, prawe poddrzewo;
+ \item przejście przedrostkowe (\emph{preorder}):
+       korzeń, lewe poddrzewo, prawe poddrzewo;
+ \item przejście końcowe (\emph{postorder}):
+       lewe poddrzewo, prawe poddrzewo, korzeń.
+\end{itemize}
+\end{definicja}
+Każde z nich odwiedza każdy wierzchołek dokładnie
+raz, co wynika przez indukcję względem liczby wierzchołków
+z rozłączności obu poddrzew i korzenia.
+
+\begin{stwierdzenie}[Porządek przejścia środkowego]
+\label{prop:gw-bst-inorder}
+Dla binarnego drzewa poszukiwań przejście
+środkowe wypisuje klucze w kolejności ściśle
+rosnącej. Odwrotnie, jeśli drzewo binarne o różnych
+kluczach ma rosnący ciąg przejścia środkowego,
+spełnia warunek drzewa poszukiwań.
+\end{stwierdzenie}
+\begin{proof}
+Dla pustego drzewa teza pierwsza jest oczywista.
+Rozważmy niepuste drzewo o korzeniu $v$.
+Lewe i prawe poddrzewo są binarnymi drzewami
+poszukiwań, więc przez indukcję ich listy
+środkowe są rosnące. Każdy element pierwszej
+listy jest mniejszy od $k(v)$, a każdy element
+drugiej jest od niego większy. Sklejenie list
+z kluczem korzenia między nimi daje listę rosnącą.
+
+Odwrotnie, w przejściu środkowym danego
+poddrzewa wszystkie wierzchołki jego lewego
+poddrzewa pojawiają się przed jego korzeniem,
+a wszystkie prawego po nim. Jeżeli pełna
+lista jest rosnąca, dotyczy to także każdej
+jej podlisty, więc klucze po obu stronach
+korzenia spełniają wymagane nierówności
+dla każdego wierzchołka.
+\end{proof}
+
+\section{Wyszukiwanie, wstawianie i usuwanie kluczy}
+\label{sec:gw-bst-operations}
+
+\begin{twierdzenie}[Wyszukiwanie i wstawianie w BST]
+\label{thm:gw-bst-search-insert}
+Niech $T$ będzie binarnym drzewem poszukiwań,
+a $a\in K$. Następująca procedura wyszukiwania
+znajduje jedyny wierzchołek o kluczu $a$,
+jeśli istnieje, albo stwierdza jego brak:
+zaczynamy w korzeniu, przy $a=k(v)$ kończymy,
+przy $a<k(v)$ przechodzimy do $L(v)$,
+przy $a>k(v)$ do $R(v)$.
+Osiągnięcie pustego miejsca oznacza brak klucza.
+
+Jeżeli $a$ nie występuje w drzewie, wstawienie
+nowego wierzchołka o kluczu $a$ w osiągniętym
+pustym miejscu zachowuje własność BST.
+Przy istniejącym kluczu nie zmieniamy drzewa.
+\end{twierdzenie}
+\begin{proof}
+Niezmiennikiem wyszukiwania jest:
+jeśli klucz $a$ należy do drzewa początkowego
+i dotychczas go nie znaleziono, to należy do
+aktualnie rozważanego poddrzewa.
+Z definicji drzewa poszukiwań porównanie
+z kluczem korzenia wyklucza całe przeciwne
+poddrzewo. Po przejściu do właściwego
+dziecka niezmiennik pozostaje prawdziwy.
+Głębokość rośnie przy każdym przejściu
+do dziecka, a drzewo jest skończone.
+Procedura kończy się więc znalezieniem
+klucza albo pustym miejscem.
+W drugim przypadku niezmiennik wyklucza
+obecność klucza w drzewie.
+
+Przy wstawianiu w pustym miejscu nowy
+wierzchołek jest liściem. Każdy jego
+przodek należał do ścieżki wyszukiwania;
+jeżeli nowe miejsce leży w lewym poddrzewie
+tego przodka, to dokonano porównania
+$a<k(v)$, a w przeciwnym razie $a>k(v)$.
+Wszystkie nierówności porządku dla przodków
+są więc zachowane. Poddrzewa nienależące
+do ścieżki nie zmieniają się, a nowy liść
+nie ma niepustych poddrzew. Zatem wynik
+jest binarnym drzewem poszukiwań.
+W przypadku drzewa pustego nowy wierzchołek
+staje się jego korzeniem.
+\end{proof}
+
+\begin{stwierdzenie}[Minimum, maksimum i następnik]
+\label{prop:gw-bst-successor}
+W niepustym drzewie poszukiwań minimum
+otrzymuje się idąc od korzenia tak długo,
+jak istnieje lewe dziecko; maksimum
+analogicznie w prawo. Jeżeli wierzchołek $v$
+ma niepuste prawe poddrzewo, kolejny większy
+klucz w całym drzewie (następnik $v$)
+jest minimum tego poddrzewa.
+Jeżeli prawe poddrzewo jest puste,
+następnik, o ile istnieje, jest pierwszym
+przodkiem, do którego dochodzimy z jego
+lewego poddrzewa, idąc od $v$ ku korzeniowi.
+\end{stwierdzenie}
+\begin{proof}
+Gdy lewe poddrzewo korzenia jest niepuste,
+każdy jego klucz jest mniejszy od klucza
+korzenia i wszystkich kluczy prawego
+poddrzewa. Minimum musi więc leżeć
+w tym lewym poddrzewie. Gdy lewe poddrzewo
+jest puste, sam korzeń ma najmniejszy klucz.
+Iteracja kończy się na pierwszym wierzchołku
+bez lewego dziecka; dla maksimum
+argument jest symetryczny.
+Dla następnika możemy odczytać następny
+element listy środkowej z
+Stwierdzenia~\ref{prop:gw-bst-inorder}.
+Jeśli prawe poddrzewo jest niepuste,
+następnym elementem jest jego minimum.
+Jeżeli jest puste, przejście środkowe
+cofa się przez przodków, którzy już zostali
+wypisani, a zatrzymuje przy pierwszym
+przodku, którego lewe poddrzewo zostało
+właśnie zakończone. Jeżeli taki przodek
+nie istnieje, $v$ jest ostatnim elementem listy.
+\end{proof}
+
+\begin{twierdzenie}[Usuwanie klucza z BST]
+\label{thm:gw-bst-delete}
+Niech $v$ będzie wierzchołkiem drzewa
+poszukiwań o kluczu $a$.
+Następujące operacje usuwają dokładnie klucz $a$
+i dają binarne drzewo poszukiwań:
+\begin{enumerate}
+ \item Gdy $v$ nie ma niepustych poddrzew,
+       zastępujemy go pustym miejscem.
+ \item Gdy $v$ ma jedno niepuste poddrzewo,
+       zastępujemy $v$ jego jedynym dzieckiem
+       wraz z całym poddrzewem.
+ \item Gdy $v$ ma dwoje dzieci, wybieramy
+       minimum $w$ w prawym poddrzewie $v$.
+       Kopiujemy klucz $k(w)$ do $v$
+       (wraz z przypisaną do klucza wartością,
+       jeśli jest przechowywana), a następnie
+       usuwamy pierwotny wierzchołek $w$,
+       który nie ma lewego dziecka, stosując
+       przypadek 1 lub 2.
+\end{enumerate}
+Przy braku klucza $a$ drzewo pozostaje bez zmian.
+\end{twierdzenie}
+\begin{proof}
+W przypadkach 1 i 2 usunięty wierzchołek
+zastępujemy pustym drzewem lub jednym
+z jego istniejących poddrzew.
+Zachowuje to strukturę drzewa. Jeżeli zastępujące
+poddrzewo jest niepuste, jego korzeń łączy się
+z dotychczasowym rodzicem $v$ jedną krawędzią
+(gdy $v$ był korzeniem, dziecko staje się korzeniem).
+Przy pustym zastępującym poddrzewie po prostu
+usuwamy odpowiednią krawędź, jeśli istniała.
+Nowe poddrzewo zawiera wyłącznie klucze,
+które już leżały po tej samej stronie
+każdego przodka $v$. Warunki porządku
+w tych poddrzewach są zatem zachowane.
+Usuwamy dokładnie jeden klucz.
+
+W przypadku 3 klucz $b=k(w)$ jest
+najmniejszym kluczem prawego poddrzewa $v$
+i spełnia $b>a$.
+Wszystkie klucze lewego poddrzewa są
+mniejsze od $a$, a więc również od $b$.
+Po usunięciu pierwotnego $w$ wszystkie
+pozostałe klucze prawego poddrzewa są
+większe od $b$, ponieważ klucze są różne.
+Dla każdego przodka $v$ klucz $b$
+należał już do poddrzewa, w którym
+znajduje się $v$, więc spełnia jego
+ograniczenia porządku.
+Wierzchołek osiągnięty jako minimum
+nie ma lewego dziecka; w jego pierwotnym
+miejscu stosujemy zatem przypadek 1 lub 2,
+których poprawność już wykazano.
+Końcowo wszystkie klucze są różne:
+klucz $a$ został usunięty, klucz $b$
+zmienił położenie, wszystkie pozostałe
+zachowano. Otrzymane drzewo spełnia
+definicję BST.
+\end{proof}
+
+\begin{stwierdzenie}[Koszty operacji]
+\label{prop:gw-bst-complexity}
+Przy stałym koszcie porównania kluczy, kopiowania
+referencji do klucza i wartości oraz dostępu do
+wskaźnika dziecka wyszukiwanie,
+wstawianie, usuwanie, minimum i maksimum
+w niepustym drzewie o wysokości $h$
+mają złożoność czasową $O(h+1)$.
+Wszystkie trzy przejścia niepustego drzewa mają
+złożoność $O(n)$ dla $n\ge1$ wierzchołków,
+a rekurencyjne przejście używa
+$O(h+1)$ pamięci stosu. Puste drzewo
+obsługujemy w stałym czasie i pamięci.
+\end{stwierdzenie}
+\begin{proof}
+Wyszukiwanie i wstawianie przechodzą
+jedną ścieżką od korzenia do wierzchołka
+lub pustego miejsca, o co najwyżej
+$h+1$ odwiedzanych niepustych wierzchołkach.
+Przy usuwaniu po wyszukaniu wierzchołka
+w przypadku dwojga dzieci szukamy minimum
+w prawym poddrzewie. Złożenie obu ścieżek
+od korzenia do $v$ i od $v$ do następnika
+jest ścieżką od korzenia do jednego
+wierzchołka, o długości nie większej
+od $h$. Przepięcie skończonej liczby
+wskaźników jest operacją stałoczasową
+przy przechowaniu bieżącego rodzica.
+Pozostałe przypadki są prostsze.
+W przejściu drzewa każda krawędź
+jest przebywana co najwyżej w obu kierunkach,
+każdy wierzchołek przetwarzany stałą
+liczbę razy, a stos zawiera co najwyżej
+jedną aktywną ścieżkę od korzenia.
+\end{proof}
+
+Wysokość BST zależy od kolejności wstawiania.
+Na przykład wstawienie $1,2,\ldots,n$
+tworzy łańcuch o wysokości $n-1$, więc
+złożoność pojedynczej operacji może być
+liniowa. W drzewie binarnym,
+w którym wszystkie poziomy poprzedzające ostatni
+są wypełnione, wysokość jest rzędu
+$\log_2(n+1)$. Sam warunek porządku BST
+nie gwarantuje takiego zrównoważenia.
+
+\begin{przyklad}[Trzy przypadki usuwania]
+\label{ex:gw-bst-delete}
+Po wstawieniu kolejno kluczy
+$50$, $30$, $70$, $20$, $40$, $60$, $80$, $65$ otrzymujemy
+drzewo z korzeniem $50$. Usunięcie $20$
+usuwa liść. Następnie usunięcie $60$,
+który ma jedno dziecko $65$, zastępuje
+go tym dzieckiem. Usunięcie $50$ wymaga
+jego następnika $65$ z prawego poddrzewa.
+Po kopiowaniu $65$ do korzenia i usunięciu
+pierwotnego wierzchołka $65$ pozostają
+klucze $30,40,65,70,80$ w kolejności rosnącej.
+\end{przyklad}
+
+\begin{center}
+\begin{tikzpicture}[scale=.83,every node/.style={font=\small}]
+ \node[tgBlueVertex] (a) at (-5,2) {$50$};
+ \node[tgBlueVertex] (b) at (-6.1,1) {$30$};
+ \node[tgBlueVertex] (c) at (-3.9,1) {$70$};
+ \node[tgBlueVertex] (d) at (-5.6,0) {$40$};
+ \node[tgRedVertex] (e) at (-4.5,0) {$65$};
+ \node[tgBlueVertex] (f) at (-3.3,0) {$80$};
+ \draw[tgTree] (a)--(b) (a)--(c) (b)--(d) (c)--(e) (c)--(f);
+ \node at (-5,-.65) {przed usunięciem $50$};
+ \draw[->,thick,tgPurple] (-2.5,1.15)--(-1.3,1.15);
+ \node[tgRedVertex] (g) at (.25,2) {$65$};
+ \node[tgBlueVertex] (h) at (-.85,1) {$30$};
+ \node[tgBlueVertex] (i) at (1.35,1) {$70$};
+ \node[tgBlueVertex] (j) at (-.35,0) {$40$};
+ \node[tgBlueVertex] (k) at (1.95,0) {$80$};
+ \draw[tgTree] (g)--(h) (g)--(i) (h)--(j) (i)--(k);
+ \node at (.3,-.65) {po usunięciu $50$};
+\end{tikzpicture}
+
+{\footnotesize Usunięcie wierzchołka z dwojgiem
+dzieci: następnik $65$ zastępuje klucz jego
+korzenia. Pozostałe klucze zachowują porządek.}
+\end{center}
+
+\section{Rotacje i zachowanie porządku kluczy}
+\label{sec:gw-bst-rotations}
+
+Rotacja jest lokalną zmianą struktury drzewa
+binarnego, która nie zmienia porządku
+przejścia środkowego. Przy rotacji w lewo
+wokół wierzchołka $x$ z niepustym prawym
+dzieckiem $y$ zastępujemy układ
+\[
+ x(A,y(B,C))\quad\longmapsto\quad y(x(A,B),C).
+\]
+Tutaj $A,B,C$ są całymi poddrzewami,
+które mogą być puste, a zapis
+$v(L,R)$ oznacza wierzchołek $v$
+z lewym poddrzewem $L$ i prawym $R$.
+Jeżeli $x$ miał rodzica, przepinamy jego
+odpowiednie dziecko na $y$; jeżeli $x$
+był korzeniem, $y$ staje się korzeniem.
+Rotacja w prawo jest odwrotną operacją
+wokół $y$ z niepustym lewym dzieckiem $x$.
+
+\begin{stwierdzenie}[Poprawność rotacji]
+\label{prop:gw-bst-rotation}
+Rotacja w lewo i rotacja w prawo
+zachowują zbiór kluczy i własność bycia
+ukorzenionym drzewem poszukiwań.
+Przy reprezentacji za pomocą wskaźników dzieci
+i rodzica każda rotacja wymaga czasu $O(1)$.
+\end{stwierdzenie}
+\begin{proof}
+W rotacji w lewo korzeń obracanego
+poddrzewa zmienia się z $x$ na $y$,
+a poddrzewo $B$ staje się prawym
+poddrzewem $x$. Poddrzewa $A,B,C$
+są rozłączne, ich wnętrza nie zmieniają się,
+a każdy z ich korzeni ma po operacji
+dokładnie jednego rodzica. Do zewnętrznego
+rodzica obracane poddrzewo jest nadal
+podpięte pojedynczą krawędzią, więc nie
+powstaje cykl i nie ginie wierzchołek.
+Przed rotacją $k(x)<k(y)$, ponieważ $y$ jest
+prawym dzieckiem $x$ (także gdy $B$ jest puste).
+Dla wszystkich kluczy w wymienionych poddrzewach
+zachodzi porządek
+\[
+ k(A)<k(x)<k(B)<k(y)<k(C),
+\]
+gdzie zapis nierówności z poddrzewem
+oznacza nierówność dla wszystkich jego
+kluczy, a dla pustego jest warunkiem pustym.
+Po rotacji dokładnie te nierówności
+gwarantują własność BST dla $x$ i $y$.
+Warunki porządku dla pozostałych
+wierzchołków, także przodków obracanego
+poddrzewa, nie zmieniają się.
+Rotacja w prawo jest odwrotna
+i zachowuje te same nierówności.
+Jedynie stała liczba wskaźników
+jest przepinana, co daje koszt $O(1)$.
+\end{proof}
+
+\begin{center}
+\begin{tikzpicture}[scale=.93,every node/.style={font=\small}]
+ \node[tgBlueVertex] (x1) at (-4.5,2.1) {$x$};
+ \node[tgBlueVertex] (y1) at (-3.3,.9) {$y$};
+ \node[draw,rounded corners] (A1) at (-5.6,.9) {$A$};
+ \node[draw,rounded corners] (B1) at (-4,0) {$B$};
+ \node[draw,rounded corners] (C1) at (-2.6,0) {$C$};
+ \draw[tgTree] (x1)--(A1) (x1)--(y1) (y1)--(B1) (y1)--(C1);
+ \draw[->,thick,tgPurple] (-1.9,1.55)--(-.6,1.55)
+     node[midway,above] {\scriptsize w lewo};
+ \draw[<-,thick,tgPurple] (-1.9,.8)--(-.6,.8)
+     node[midway,below] {\scriptsize w prawo};
+ \node[tgBlueVertex] (y2) at (.7,2.1) {$y$};
+ \node[tgBlueVertex] (x2) at (-.5,.9) {$x$};
+ \node[draw,rounded corners] (C2) at (1.8,.9) {$C$};
+ \node[draw,rounded corners] (A2) at (-1.2,0) {$A$};
+ \node[draw,rounded corners] (B2) at (.2,0) {$B$};
+ \draw[tgTree] (y2)--(x2) (y2)--(C2) (x2)--(A2) (x2)--(B2);
+\end{tikzpicture}
+
+{\footnotesize Rotacja nie zmienia listy środkowej
+$A,x,B,y,C$, lecz zmienia głębokości wierzchołków.}
+\end{center}
+
+\section{Implementacja operacji na drzewie}
+\label{sec:agrf-bst-code}
+
+Poniższy kod przedstawia wersję bez wskaźników rodzica.
+Wynik wywołania jest nowym korzeniem rozpatrywanego
+poddrzewa; może nim być \texttt{None}, oznaczające drzewo
+puste. Dlatego również na najwyższym poziomie należy
+przypisać wynik wstawienia lub usunięcia do zmiennej
+przechowującej korzeń. Zakładamy ścisły porządek liniowy
+kluczy, stały koszt porównania oraz stały koszt
+kopiowania referencji do klucza i jego wartości.
+
+\begin{lstlisting}[style=python]
+class Node:
+    def __init__(self, k, value=None):
+        self.k, self.value = k, value
+        self.left = self.right = None
+
+def find(t, a):
+    while t is not None:
+        if a < t.k:
+            t = t.left
+        elif t.k < a:
+            t = t.right
+        else:
+            return t
+    return None
+
+def insert(t, a, value=None):
+    if t is None:
+        return Node(a, value)
+    if a < t.k:
+        t.left = insert(t.left, a, value)
+    elif t.k < a:
+        t.right = insert(t.right, a, value)
+    return t
+
+def remove(t, a):
+    if t is None:
+        return None
+    if a < t.k:
+        t.left = remove(t.left, a)
+    elif t.k < a:
+        t.right = remove(t.right, a)
+    else:
+        if t.left is None:
+            return t.right
+        if t.right is None:
+            return t.left
+        w = t.right
+        while w.left is not None:
+            w = w.left
+        t.k, t.value = w.k, w.value
+        t.right = remove(t.right, w.k)
+    return t
+\end{lstlisting}
+
+\begin{stwierdzenie}[Niezmiennik zwracanego korzenia]
+\label{prop:agrf-bst-root-return}
+Dla skończonego BST o różnych kluczach procedury
+\texttt{insert} i \texttt{remove} zwracają korzeń
+poprawnego BST. Pierwsza dodaje nieobecny klucz
+z przypisaną wartością lub pozostawia dotychczasowe
+dane przy powtórzeniu klucza. Druga usuwa wyłącznie
+wskazany klucz (z jego wartością), jeżeli występuje.
+Żadna z nich nie zmienia przypisań pozostałych kluczy.
+Dla wysokości początkowej $h\geq0$ obie mają koszt
+$O(h+1)$ czasu i $O(h+1)$ pamięci stosu;
+\texttt{find} ma koszt $O(h+1)$ czasu i $O(1)$
+pamięci pomocniczej. Dla drzewa pustego koszty
+są stałe.
+\end{stwierdzenie}
+\begin{proof}
+Dla wyszukiwania niezmiennik z twierdzenia
+\ref{thm:gw-bst-search-insert} jest zachowany:
+kolejny rozpatrywany wierzchołek jest korzeniem
+jedynego poddrzewa, które może zawierać $a$.
+W porządku liniowym wykluczenie obu ostrych
+nierówności oznacza równość kluczy.
+
+Dowodzimy poprawności wstawiania i usuwania
+przez indukcję względem liczby wierzchołków
+rozpatrywanego poddrzewa. Dla drzewa pustego
+wstawienie zwraca jednoelementowe drzewo, a usunięcie
+drzewo puste. W przypadku niepustym i nierówności
+kluczy działamy rekurencyjnie w jednym właściwym
+poddrzewie, które ma mniej wierzchołków. Z założenia
+indukcyjnego otrzymujemy nowy korzeń poprawnego
+poddrzewa; przypisanie do odpowiedniego pola
+zachowuje wszystkie nierówności wobec dotychczasowego
+korzenia. W przypadku równości przy wstawianiu nie
+wykonujemy zmiany. Przy usuwaniu, gdy co najmniej
+jedno dziecko nie istnieje, zwracamy drugie dziecko
+(lub \texttt{None}). Jeśli oba istnieją,
+przenosimy klucz i wartość następnika do korzenia
+i usuwamy następnika z prawego poddrzewa, które
+ma mniej wierzchołków. Prawy podgraf przed
+rekurencyjnym usunięciem nadal jest BST,
+dlatego założenie indukcyjne ma zastosowanie;
+ocena końcowego porządku w całym poddrzewie
+jest dokładnie trzecim przypadkiem twierdzenia
+\ref{thm:gw-bst-delete}.
+Wszystkie pozostałe pary klucz--wartość pozostają
+niezmienione.
+
+Wyszukiwanie i wstawianie wykonują pojedyncze
+zejście w dół drzewa. Przy usuwaniu z dwojgiem
+dzieci ścieżka do następnika zostaje przebyta
+dwa razy: najpierw przez pętlę, a następnie przez
+rekurencję w prawym poddrzewie. Łącznie liczba
+odwiedzin jest nie większa niż $2(h+1)$ plus
+stała liczba operacji. Stos rekurencji odpowiada
+jednej ścieżce i ewentualnemu wywołaniu dla
+pustego poddrzewa. Wyszukiwanie iteracyjne
+przechowuje jedynie bieżącą referencję i klucz.
+\end{proof}
+
+\begin{uwaga}
+Kod zakłada modyfikację drzewa w miejscu.
+Kopiowanie klucza i jego wartości przy usuwaniu
+nie gwarantuje zachowania identyczności obiektu
+wierzchołka z tym kluczem. Jeśli zewnętrzna
+struktura danych przechowuje referencję do
+konkretnego wierzchołka, można zamiast kopiowania
+przepiąć cały wierzchołek następnika.
+Nie należy też traktować kosztu kopiowania
+dowolnie dużej wartości jako jednostkowego.
+Interpretator Pythona ogranicza głębokość rekurencji;
+w bardzo wysokim drzewie niezrównoważonym należy
+stosować wersję iteracyjną albo jawny stos.
+\end{uwaga}
+
+\section{Wysokość i potrzeba równoważenia}
+\label{sec:agrf-bst-height}
+\begin{stwierdzenie}[Granice wysokości drzewa binarnego]
+\label{prop:agrf-bst-height}
+Dla skończonego niepustego drzewa binarnego
+o $n$ wierzchołkach i wysokości $h$ zachodzi
+\[
+ \lceil\log_2(n+1)\rceil-1\leq h\leq n-1.
+\]
+Obie granice są osiągalne dla każdego $n\geq1$,
+także w klasie BST z dowolnymi $n$ różnymi
+kluczami z liniowo uporządkowanego zbioru.
+\end{stwierdzenie}
+\begin{proof}
+Na poziomie $i$ (czyli na głębokości $i$
+od korzenia) może być co najwyżej $2^i$
+wierzchołków: poziom zerowy ma jeden,
+a każdy wierzchołek ma najwyżej dwoje dzieci.
+Indukcja względem $i$ daje oszacowanie na
+każdym poziomie. Zatem
+$n\leq \sum_{i=0}^h 2^i=2^{h+1}-1$,
+co daje dolną granicę. Najdłuższa ścieżka
+od korzenia ma $h+1$ różnych wierzchołków,
+stąd $h\leq n-1$.
+Łańcuch ma wysokość $n-1$.
+Aby uzyskać dolną granicę, wypełniamy
+kolejno poziomy drzewa binarnego od
+korzenia, aż do umieszczenia $n$ wierzchołków;
+minimalny poziom, na którym można przerwać,
+ma numer $\lceil\log_2(n+1)\rceil-1$.
+Każdemu z tych drzew można przypisać
+$n$ różnych kluczy rosnąco w kolejności
+przejścia środkowego. Na mocy stwierdzenia
+\ref{prop:gw-bst-inorder} otrzymujemy BST,
+nie zmieniając wysokości.
+\end{proof}
+
+Następne dwa rozdziały opisują mechanizmy
+utrzymywania logarytmicznej wysokości podczas
+modyfikacji zbioru kluczy: drzewa czerwono-czarne
+oraz drzewa AVL i wielodrogowe.

@@ -1,0 +1,790 @@
+\chapter{Stabilność wejście--stan, pasywność i rozpraszanie energii}
+\label{ch:ts23-iss-passivity}
+\index{stabilność!wejście--stan}
+\index{pasywność}
+\index{funkcja magazynowania}
+\index{rozpraszanie energii}
+
+\noindent\textbf{Cel rozdziału.}
+Stabilność układu bez wejścia nie opisuje jego zachowania
+pod wpływem trwałych zakłóceń. Wprowadzimy stabilność
+wejście--stan (ISS), która rozdziela zanik wpływu
+stanu początkowego od wielkości wymuszenia. Następnie
+rozpatrzymy pasywność i ogólnie nierówności
+rozpraszania energii. Ich przydatność wynika między
+innymi z prostego zachowania przy sprzęganiu układów.
+
+\section{Stabilność wejście--stan}
+\label{sec:ts23-iss}
+
+Rozważmy układ
+\[
+ \dot x=f(x,u),\qquad x\in\mathbb R^n,\quad u\in\mathbb R^m,
+ \qquad f(0,0)=0,
+\]
+gdzie \(n,m\ge1\), \(f\) jest ciągła i lokalnie
+lipschitzowska względem stanu, jednostajnie dla wejść
+i stanów ze zwartych zbiorów.
+Sterowania traktujemy jako mierzalne, zasadniczo
+ograniczone funkcje na \([0,\infty)\).
+Rozwiązanie jest funkcją absolutnie ciągłą na każdym
+zwartym podprzedziale przedziału istnienia, spełniającą
+równanie prawie wszędzie.
+Istnienie lokalne i jednoznaczność zapewniają
+twierdzenia Carathéodory'ego
+(\atlasref{RRZ-07::rrz:thm:caratheodory-existence}{twierdzenie o
+istnieniu}, RRZ-07, oraz
+\atlasref{RRZ-07::rrz:thm:caratheodory-uniqueness}{twierdzenie o
+jednoznaczności}, RRZ-07).
+Istotnie na zwartym obszarze stanu i ograniczonej
+kuli wejść prawa strona ma ograniczenie i wspólną
+stałą Lipschitza; po podstawieniu mierzalnego wejścia
+spełnia warunki Carathéodory'ego.
+Normy wektorowe są euklidesowe, macierzowe indukowane.
+
+\begin{definicja}[Klasy funkcji porównawczych]
+\label{def:ts23-classes}
+\begin{itemize}
+ \item Funkcja \(\alpha:[0,\infty)\to[0,\infty)\)
+ jest klasy \(\mathcal K\), gdy jest ciągła,
+ ściśle rosnąca i \(\alpha(0)=0\).
+ Jeżeli dodatkowo \(\alpha(r)\to\infty\) przy
+ \(r\to\infty\), jest klasy \(\mathcal K_\infty\).
+ \item Ciągła funkcja
+ \(\beta:[0,\infty)\times[0,\infty)\to[0,\infty)\)
+ jest klasy \(\mathcal{KL}\), jeżeli dla każdego
+ \(t\ge0\) funkcja \(r\mapsto\beta(r,t)\)
+ należy do \(\mathcal K\), a dla każdego \(r>0\)
+ funkcja \(t\mapsto\beta(r,t)\) jest nierosnąca
+ i dąży do zera
+ przy \(t\to\infty\).
+\end{itemize}
+\end{definicja}
+
+\begin{definicja}[Stabilność wejście--stan (ISS)]
+\label{def:ts23-iss}
+Układ jest stabilny wejście--stan (ang. \emph{input-to-state
+stability}, ISS), jeśli dla każdego
+\(x(0)=x_0\) i każdego \(u\in L^\infty([0,\infty),
+\lambda_1;\mathbb R^m)\) rozwiązanie istnieje dla
+wszystkich \(t\ge0\) oraz istnieją funkcje
+\(\beta\in\mathcal{KL}\), \(\gamma\in\mathcal K\)
+niezależne od \(x_0,u\) takie, że
+\begin{equation}
+ \|x(t)\|
+ \le \beta(\|x_0\|,t)+
+ \gamma(\|u\|_{L^\infty([0,t],\lambda_1)}).
+ \label{eq:ts23-iss}
+\end{equation}
+Dla \(t=0\) normę wejścia na zerowej długości
+przedziale przyjmujemy równą zero.
+\end{definicja}
+
+Pierwszy składnik oszacowania maleje do zera dla
+ustalonego początku, a drugi ogranicza wpływ
+wejścia przez kres istotny jego normy.
+W szczególności ISS implikuje globalną
+asymptotyczną stabilność układu bez wejścia
+oraz ograniczoność stanu przy każdym ograniczonym
+wejściu. Nie jest jednak tym samym co stabilność
+BIBO z Rozdziału~\ref{ch:ts10-stability}:
+ISS dotyczy całego stanu, nie tylko obserwowanego
+wyjścia. W szczególności układ z ukrytym niestabilnym
+stanem może być BIBO, lecz nie ISS.
+Sama ograniczoność stanu nie wystarcza do ISS,
+na przykład układ \(\dot x=0\) ma stan ograniczony,
+ale stan nie dąży do zera dla niezerowego początku.
+
+\section{Kryterium Lapunowa dla ISS}
+\label{sec:ts23-iss-lyap}
+
+\begin{lemat}[Skalarny mechanizm porównawczy]
+\label{lem:ts23-comparison}
+Niech \(a:[0,\infty)\to[0,\infty)\) należy do
+\(\mathcal K_\infty\). Istnieje
+\(b\in\mathcal{KL}\), taka że dla dowolnej
+nieujemnej absolutnie ciągłej funkcji \(w\)
+na skończonym przedziale \([0,T]\) i dowolnego
+progu \(c\ge0\), warunek
+\[
+ \dot w(t)\le-a(w(t))
+ \quad\text{dla prawie każdego }t\text{ z }w(t)>c
+\]
+implikuje
+\[
+ w(t)\le\max\{b(w(0),t),c\},\qquad 0\le t\le T.
+\]
+\end{lemat}
+\begin{proof}
+Niech \(\rho(s)=\min(a(s),s)\). Jest to ciągła
+funkcja klasy \(\mathcal K_\infty\), dodatnia dla
+\(s>0\), i \(\rho(s)\le s\).
+Dla \(r>0\) zdefiniujmy
+\[
+ \Theta(r)=\int_1^r\frac{\mathrm ds}{\rho(s)}.
+\]
+Całka jest zwykłą całką Riemanna na odcinku
+z dodatnimi końcami. Funkcja \(\Theta\) jest
+ciągle różniczkowalna i ściśle rosnąca,
+\(\Theta'(r)=1/\rho(r)>0\).
+Z nierówności \(1/\rho(s)\ge1/s\) wynika,
+że jej granica przy \(r\downarrow0\) to \(-\infty\),
+a przy \(r\to\infty\) to \(+\infty\).
+Zatem \(\Theta\) jest bijekcją
+\((0,\infty)\to\mathbb R\) z ciągłą ściśle
+rosnącą odwrotnością.
+Kładziemy
+\[
+ b(r,t)=\Theta^{-1}(\Theta(r)-t)\quad(r>0),\qquad
+ b(0,t)=0.
+\]
+Funkcja jest ciągła, również przy \(r=0\),
+bo \(0\le b(r,t)\le r\).
+Dla ustalonego \(t\) jest klasy \(\mathcal K_\infty\),
+dla ustalonego \(r>0\) maleje do zera, więc
+\(b\in\mathcal{KL}\).
+
+Jeśli \(w(t)\le c\), żądana nierówność jest
+oczywista. Niech \(w(t)>c\). Wówczas nie może
+istnieć \(s\in[0,t]\) z \(w(s)\le c\).
+Gdyby istniał, wzięlibyśmy ostatni taki punkt
+(istnieje z ciągłości), po którym aż do \(t\)
+funkcja jest \(>c\). Na tym podprzedziale
+pochodna jest niedodatnia prawie wszędzie,
+więc przez absolutną ciągłość nie może wzrosnąć
+z wartości \(\le c\) do \(>c\).
+Stąd \(w(s)>c\ge0\) dla wszystkich \(s\in[0,t]\).
+Na tym zwartym przedziale wartości \(w\)
+są odgraniczone od zera, więc reguła łańcuchowa
+dla funkcji absolutnie ciągłych daje
+\[
+ \frac{\mathrm d}{\mathrm ds}\Theta(w(s))
+ =\frac{\dot w(s)}{\rho(w(s))}\le-1
+ \quad\text{niemal wszędzie}.
+\]
+Po całkowaniu \(\Theta(w(t))\le\Theta(w(0))-t\),
+co po odwróceniu dowodzi \(w(t)\le b(w(0),t)\).
+\end{proof}
+
+\begin{twierdzenie}[Wystarczający warunek Lapunowa dla ISS]
+\label{thm:ts23-iss-lyap}
+Niech \(V:\mathbb R^n\to[0,\infty)\) będzie
+klasy \(C^1\). Załóżmy istnienie
+\(\alpha_1,\alpha_2,\alpha_3\in\mathcal K_\infty\)
+i \(\sigma\in\mathcal K\)
+takich, że dla wszystkich \(x,u\)
+\[
+ \alpha_1(\|x\|)\le V(x)\le\alpha_2(\|x\|),
+ \qquad DV(x)f(x,u)\le-\alpha_3(\|x\|)+\sigma(\|u\|).
+\]
+Wtedy układ jest ISS.
+\end{twierdzenie}
+\begin{proof}
+Ustalmy dowolny skończony czas \(t\) w przedziale
+istnienia trajektorii i niech
+\(M=\|u\|_{L^\infty([0,t],\lambda_1)}\).
+Zdefiniujmy
+\[
+ c(M)=\alpha_2(\alpha_3^{-1}(2\sigma(M))),\qquad
+ a(s)=\tfrac12\alpha_3(\alpha_2^{-1}(s)).
+\]
+Wszystkie użyte odwrotności istnieją na
+\([0,\infty)\), a \(a\in\mathcal K_\infty\).
+Funkcja \(w(s)=V(x(s))\) jest absolutnie ciągła
+na \([0,t]\). Gdy \(w(s)>c(M)\), z górnej
+nierówności na \(V\) wynika
+\(\alpha_3(\|x(s)\|)>2\sigma(M)\).
+Wówczas niemal wszędzie na tym zbiorze
+\[
+ \dot w(s)\le-\alpha_3(\|x(s)\|)+\sigma(M)
+ \le-\tfrac12\alpha_3(\|x(s)\|)
+ \le-a(w(s)).
+\]
+Z Lematu~\ref{lem:ts23-comparison} dostajemy
+\(w(t)\le\max(b(w(0),t),c(M))\)
+z \(b\in\mathcal{KL}\) zależną tylko od \(a\).
+Po użyciu oszacowań \(V\) i odwróceniu funkcji
+\(\alpha_1\) mamy
+\[
+ \|x(t)\|\le
+ \max\{\alpha_1^{-1}(b(\alpha_2(\|x_0\|),t)),
+                 \alpha_1^{-1}(c(M))\}.
+\]
+Maksimum dwóch nieujemnych liczb jest nie większe
+od ich sumy. W szczególności
+\[
+ \beta(r,t)=\alpha_1^{-1}(b(\alpha_2(r),t)),\qquad
+ \gamma(M)=\alpha_1^{-1}(c(M))
+\]
+należą odpowiednio do \(\mathcal{KL}\) i \(\mathcal K\)
+oraz spełniają warunek ISS.
+Dotąd oszacowanie otrzymaliśmy dla czasu
+wewnątrz przedziału istnienia rozwiązania.
+Gdyby maksymalny przedział kończył się w
+skończonej chwili, norma wejścia na nim jest
+wspólnie ograniczona, więc powyższa nierówność
+gwarantuje wspólne ograniczenie stanu. Wtedy
+\(\|f(x(s),u(s))\|\) jest zasadniczo ograniczona
+na tym przedziale dzięki ciągłości na odpowiednim
+zbiorze zwartym. Trajektoria jest lipschitzowska
+i ma granicę w skończonej chwili końcowej.
+Lokalne istnienie Carathéodory'ego od tej wartości
+przy dalszym tym samym wejściu pozwala ją przedłużyć,
+sprzecznie z maksymalnością.
+Zatem mamy istnienie dla wszystkich \(t\ge0\).
+\end{proof}
+
+\begin{przyklad}[ISS układu liniowego Hurwitza]
+\label{prz:ts23-linear}
+Niech \(\dot x=Ax+Bu\), gdzie \(A\) jest macierzą
+Hurwitza, a \(B\) dowolną stałą macierzą.
+Z Twierdzenia~\ref{thm:lin22-lyapunov} wybieramy
+\(P=P^T>0\) z \(A^TP+PA=-I_n\) i
+\(V=x^TPx\).
+Wtedy
+\[
+ \dot V=-\|x\|^2+2x^TPBu
+ \le-\tfrac12\|x\|^2+2\|PB\|^2\|u\|^2 .
+\]
+Ostatni krok wynika z nierówności
+\(2ab\le a^2/2+2b^2\) dla \(a,b\ge0\).
+Funkcje porównawcze mogą mieć postać kwadratową
+z najmniejszą i największą wartością własną \(P\).
+Jeżeli \(PB=0\), do wyboru funkcji \(\sigma\)
+klasy \(\mathcal K\) dodajemy dowolny dodatni
+współczynnik przy \(\|u\|^2\).
+Zatem układ jest ISS.
+\end{przyklad}
+
+\begin{przyklad}[Nieliniowy przykład ISS]
+\label{prz:ts23-nonlinear}
+Dla \(\dot x=-x-x^3+u\), \(V(x)=x^2/2\) mamy
+\[
+ \dot V=-x^2-x^4+xu
+ \le-\tfrac12x^2-x^4+\tfrac12u^2 .
+\]
+Funkcja \(\alpha_3(r)=r^2/2+r^4\) należy do
+\(\mathcal K_\infty\), a \(\sigma(r)=r^2/2\)
+do \(\mathcal K\).
+Warunek Twierdzenia~\ref{thm:ts23-iss-lyap}
+jest spełniony na całej prostej, więc układ jest ISS.
+Przy stałym niezerowym \(u\) równowaga
+spełnia \(x+x^3=u\) i na ogół nie jest zerem.
+\end{przyklad}
+
+\begin{przyklad}[Jawne oszacowanie wymuszonego przebiegu]
+\label{prz:ts23-envelope}
+Dla \(\dot x=-x+u\), \(x(0)=2\), \(|u(t)|\le1/2\)
+niemal wszędzie, wzór zmienności stałych daje
+\[
+ x(t)=2e^{-t}+\int_{[0,t]} e^{-(t-s)}u(s)\,\mathrm d\lambda_1(s).
+\]
+Stąd dokładne oszacowanie przedziałowe
+\[
+ 2e^{-t}-\tfrac12(1-e^{-t})\le x(t)
+ \le2e^{-t}+\tfrac12(1-e^{-t}).
+\]
+Obie granice są osiągane przez stałe wejścia
+odpowiednio \(-1/2\) i \(1/2\).
+Rysunek~\ref{fig:ts23-iss} przedstawia przedział
+możliwych stanów w każdej chwili; jego środek
+odpowiada zerowemu wejściu.
+\end{przyklad}
+
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}[x=1.5cm,y=1.8cm,>=Latex,font=\small]
+ \fill[blue!12]
+  plot[domain=0:6,samples=100] (\x,{.5+1.5*exp(-\x)})
+  -- plot[domain=6:0,samples=100] (\x,{-.5+2.5*exp(-\x)})
+  -- cycle;
+ \draw[->,gray!80] (-.15,0)--(6.26,0) node[right] {$t$};
+ \draw[->,gray!80] (0,-.7)--(0,2.2) node[above] {$x(t)$};
+ \foreach \x in {1,2,3,4,5,6}{\node[below] at (\x,0) {$\x$};}
+ \draw[dashed,gray] (0,.5)--(6,.5) (0,-.5)--(6,-.5);
+ \node[left] at (0,.5) {$1/2$};
+ \node[left] at (0,-.5) {$-1/2$};
+ \node[left] at (0,2) {$2$};
+ \draw[blue!75!black,thick,domain=0:6,samples=100,smooth]
+  plot (\x,{.5+1.5*exp(-\x)});
+ \draw[blue!75!black,thick,domain=0:6,samples=100,smooth]
+  plot (\x,{-.5+2.5*exp(-\x)});
+ \draw[orange!85!black,thick,domain=0:6,samples=100,smooth]
+  plot (\x,{2*exp(-\x)});
+ \node[orange!85!black,above] at (3,.1) {$u=0$};
+\end{tikzpicture}
+\caption{Dokładne ograniczenia przebiegu stanu
+w Przykładzie~\ref{prz:ts23-envelope}. Obszar pomiędzy
+niebieskimi krzywymi zawiera wszystkie dopuszczalne
+przebiegi przy \(|u|\le1/2\).}
+\label{fig:ts23-iss}
+\end{figure}
+
+\section{Rozpraszanie energii i funkcja magazynowania}
+\label{sec:ts23-dissipativity}
+
+Rozszerzmy układ stanu o wyjście
+\(y=h(x,u)\in\mathbb R^p\), gdzie
+\(h:\mathbb R^n\times\mathbb R^m\to\mathbb R^p\)
+jest ciągła. Wyrażenie
+\(w(u,y)\in\mathbb R\) nazywamy mocą doprowadzaną
+(w ogólnym przypadku sygnałem dostawy).
+Przy ciągłej \(w\), ograniczonym wejściu i trajektorii
+zawartej w zwartym zbiorze taka funkcja czasu jest
+całkowalna na każdym skończonym przedziale.
+
+\begin{definicja}[Rozpraszanie energii]
+\label{def:ts23-dissipative}
+Układ nazywamy rozpraszającym względem ciągłej
+funkcji dostawy \(w:\mathbb R^m\times\mathbb R^p
+\to\mathbb R\), jeśli istnieje funkcja magazynowania
+\(V:\mathbb R^n\to[0,\infty)\), dla której
+na każdej dopuszczalnej trajektorii zachodzi
+\begin{equation}
+ V(x(t_1))-V(x(t_0))
+ \le\int_{[t_0,t_1]}w(u(t),y(t))\,\mathrm d\lambda_1(t)
+ \quad (0\le t_0<t_1).
+ \label{eq:ts23-dissipation}
+\end{equation}
+Nierówność obowiązuje na każdym skończonym
+przedziale istnienia rozwiązania.
+\end{definicja}
+
+Nieujemność funkcji magazynowania jest ważna:
+z nierówności wynika, że układ nie może wydać
+więcej energii niż dostarczono mu i niż posiadał
+na początku (w mierze określonej przez \(V,w\)).
+Nie zakładamy w samej definicji, że \(V\) jest
+dodatnio określona ani że jest to fizyczna energia.
+W szczególności nie każda funkcja magazynowania
+jest funkcją Lapunowa dla stanu.
+
+\begin{stwierdzenie}[Różniczkowy warunek rozpraszania]
+\label{prop:ts23-diss-differential}
+Jeżeli \(V\) jest klasy \(C^1\), to nierówność
+\eqref{eq:ts23-dissipation} dla wszystkich trajektorii
+jest równoważna punktowemu warunkowi
+\[
+ DV(x)f(x,u)\le w(u,h(x,u))
+ \quad(x\in\mathbb R^n,\ u\in\mathbb R^m).
+\]
+\end{stwierdzenie}
+\begin{proof}
+Dostateczność wynika z reguły łańcuchowej
+dla absolutnie ciągłych trajektorii oraz
+całkowania nierówności różniczkowej niemal wszędzie.
+Dla konieczności ustalamy \(x,u\) i rozwiązanie z
+początkiem \(x(0)=x\) przy stałym wejściu równym
+\(u\) na małym przedziale. Ma ono prawostronną
+pochodną \(f(x,u)\) w 0 i ciągłe wyjście.
+Stosujemy nierówność rozpraszania dla \([0,t]\),
+dzielimy przez \(t>0\) i przechodzimy do granicy
+\(t\downarrow0\). Lewa strona dąży do
+\(DV(x)f(x,u)\), prawa do \(w(u,h(x,u))\)
+z ciągłości funkcji dostawy i wyjścia.
+\end{proof}
+
+\section{Pasywność i ścisła pasywność}
+\label{sec:ts23-passivity}
+
+Przyjmijmy teraz \(p=m\), tak by iloczyn skalarny
+wejścia i wyjścia był określony.
+
+\begin{definicja}[Pasywność]
+\label{def:ts23-passivity}
+Układ jest pasywny, jeśli jest rozpraszający względem
+funkcji dostawy \(w(u,y)=u^Ty\).
+Mówimy o ścisłej pasywności względem wyjścia,
+jeżeli istnieje \(\rho>0\) oraz nieujemna
+funkcja magazynowania taka, że
+\[
+ V(x(t_1))-V(x(t_0))
+ \le\int_{[t_0,t_1]}
+        (u(t)^Ty(t)-\rho\|y(t)\|^2)\,\mathrm d\lambda_1(t).
+\]
+\end{definicja}
+
+W obu przypadkach dla \(u=0\) funkcja magazynowania
+jest nierosnąca. Aby wywnioskować z tego stabilność
+stanu, potrzebne są dodatkowe własności \(V\),
+np. dodatnia określoność względem stanu równowagi.
+Ścisła pasywność względem wyjścia nie oznacza jeszcze
+ścisłej ujemności pochodnej względem wszystkich
+niezerowych stanów.
+
+\begin{stwierdzenie}[Pasywność układu afinicznego względem wejścia]
+\label{prop:ts23-affine-passive}
+Rozważmy układ
+\(
+ \dot x=f(x)+G(x)u,\ y=h(x)
+\),
+gdzie \(G(x)\in\mathbb R^{n\times m}\),
+\(h(x)\in\mathbb R^m\), a wejście może przyjmować
+dowolną wartość w \(\mathbb R^m\).
+Nieujemna funkcja \(V\in C^1\) jest funkcją
+magazynowania dla pasywności dokładnie wtedy, gdy
+\[
+ DV(x)f(x)\le0,\qquad DV(x)G(x)=h(x)^T
+ \quad\text{dla każdego }x.
+\]
+\end{stwierdzenie}
+\begin{proof}
+Warunek punktowy ze
+Stwierdzenia~\ref{prop:ts23-diss-differential}
+ma postać
+\(
+ DV(x)f(x)+(DV(x)G(x)-h(x)^T)u\le0
+\)
+dla wszystkich \(u\).
+Podstawienie \(u=0\) daje pierwszą nierówność.
+Jeżeli wiersz \(b=DV(x)G(x)-h(x)^T\) jest
+niezerowy, wybór \(u=t b^T\) i przejście
+\(t\to+\infty\) narusza nierówność.
+Stąd drugi warunek. Odwrotnie, oba warunki
+dają nierówność punktową dla dowolnych \(x,u\);
+twierdzenie o rozpraszaniu kończy dowód.
+\end{proof}
+
+Wniosek o identyczności \(DV(x)G(x)=h(x)^T\)
+wykorzystuje brak ograniczeń wartości wejść.
+Dla ograniczonego \(U\) pozostaje właściwa
+nierówność punktowa dla \(u\in U\), która nie
+musi implikować tej identyczności.
+
+\begin{przyklad}[Oscylator tłumiony]
+\label{prz:ts23-oscillator}
+Rozważmy układ
+\[
+ \dot q=v,\qquad \dot v=-kq-dv+u,\qquad y=v,
+\]
+gdzie \(k>0\), \(d\ge0\).
+Niech
+\(V(q,v)=\tfrac12 kq^2+\tfrac12v^2\).
+Wzdłuż trajektorii
+\[
+ \dot V=kqv+v(-kq-dv+u)=u y-d y^2 .
+\]
+Zatem układ jest pasywny, a dla \(d>0\)
+ściśle pasywny względem wyjścia.
+Przy \(u=0\) funkcja \(V\) jest dodatnio określona
+i ma zwarte podpoziomy, więc daje stabilność
+w sensie Lapunowa.
+Dla \(d>0\) zbiór, gdzie \(\dot V=0\), to
+\(\{v=0\}\). Jedyną trajektorią układu jednorodnego
+pozostającą w tym zbiorze jest stan równowagi
+\((q,v)=(0,0)\): z \(v=0\) i \(\dot v=-kq=0\)
+wynika \(q=0\). Z zasady niezmienniczości LaSalle'a
+(\atlasref{RRZ-23::rrz:thm:lasalle}{zasada
+LaSalle'a}, RRZ-23) otrzymujemy globalne
+przyciąganie z dowolnego podpoziomu \(V\),
+a więc asymptotyczną stabilność.
+Warunek zwartości dodatnio niezmienniczego
+podpoziomu wynika z dodatniej określoności
+formy kwadratowej i \(\dot V\le0\).
+Dla \(d=0\) przy \(u=0\) energia \(V\) jest
+stała i niezerowa dla niezerowego początku,
+więc pasywność nie zapewnia asymptotycznej stabilności.
+\end{przyklad}
+
+\begin{twierdzenie}[Oszacowanie energii wyjścia]
+\label{thm:ts23-output-energy}
+Dla układu ściśle pasywnego względem wyjścia
+ze stałą \(\rho>0\) zachodzi na każdym
+skończonym przedziale \([0,T]\) istnienia
+\[
+ \int_{[0,T]}\|y(t)\|^2\,\mathrm d\lambda_1(t)
+ \le \rho^{-2}\int_{[0,T]}\|u(t)\|^2\,
+                       \mathrm d\lambda_1(t)
+       +\frac{2}{\rho}V(x(0)).
+\]
+Jeżeli \(V(x(0))=0\) oraz układ posiada rozwiązania
+na całej półprostej przy rozpatrywanych ograniczonych wejściach
+\(L^2\), to wzmocnienie od wejścia do wyjścia
+w normach \(L^2\) nie przekracza \(1/\rho\).
+\end{twierdzenie}
+\begin{proof}
+Z nierówności ścisłej pasywności i nieujemności
+funkcji magazynowania dostajemy
+\[
+ \rho\int_{[0,T]}\|y(t)\|^2\,\mathrm d\lambda_1(t)
+ \le V(x(0))+\int_{[0,T]}u(t)^Ty(t)\,\mathrm d\lambda_1(t).
+\]
+Korzystamy z nierówności
+\[
+ u^Ty\le \frac{\|u\|^2}{2\rho}+\frac{\rho}{2}\|y\|^2 .
+\]
+Po podstawieniu i przeniesieniu drugiego wyrazu
+na lewo pozostaje żądane oszacowanie.
+Jeśli \(V(x(0))=0\), a dopuszczalne wejście należy do
+\(L^2([0,\infty),\lambda_1;\mathbb R^m)\),
+to przejście \(T\to\infty\) przez monotoniczną
+zbieżność całek nieujemnych daje
+\(\|y\|_{L^2}\le\rho^{-1}\|u\|_{L^2}\).
+\end{proof}
+
+Wniosek mówi o wzmocnieniu w normie energetycznej,
+czyli \(L^2\), a nie bezpośrednio o wzmocnieniu
+w normie supremum ani o stabilności całego stanu.
+Te trzy własności wymagają rozróżnienia.
+
+\section{Sprzężenie zwrotne układów pasywnych}
+\label{sec:ts23-interconnection}
+
+Rozważmy dwa układy o wejściu i wyjściu tego
+samego wymiaru \(m\), połączone przez
+\[
+ u_1=e_1-y_2,\qquad u_2=e_2+y_1,
+\]
+z niezależnymi wejściami zewnętrznymi
+\(e_1,e_2\in\mathbb R^m\).
+Zakładamy, że połączenie jest dobrze określone
+i ma jednoznaczne trajektorie (dla liniowych
+układów warunek z
+Twierdzenia~\ref{thm:ts10-wellposed}).
+Nie można pomijać tego założenia, gdy oba
+wyjścia zależą bezpośrednio od wejść.
+
+\begin{twierdzenie}[Pasywność ujemnego sprzężenia zwrotnego]
+\label{thm:ts23-feedback}
+Jeśli oba układy są pasywne z funkcjami
+magazynowania \(V_1,V_2\), to pełna pętla jest
+pasywna względem wejścia \((e_1,e_2)\)
+i wyjścia \((y_1,y_2)\), z funkcją magazynowania
+\(V=V_1+V_2\).
+Jeżeli pierwsza lub druga pętla jest ściśle
+pasywna względem wyjścia z odpowiednim
+współczynnikiem \(\rho_i>0\), w nierówności
+rozpraszania zachowuje się składnik strat
+\(-\rho_i\|y_i\|^2\) (dla nieścisłej przyjmujemy
+\(\rho_i=0\)).
+\end{twierdzenie}
+\begin{proof}
+Sumujemy nierówności dla obu układów
+na wspólnym przedziale istnienia.
+Z symetrii rzeczywistego iloczynu skalarnego
+wynika identyczność
+\[
+ u_1^Ty_1+u_2^Ty_2=(e_1-y_2)^Ty_1+
+                      (e_2+y_1)^Ty_2
+                   =e_1^Ty_1+e_2^Ty_2.
+\]
+Składniki wewnętrznego połączenia skracają się.
+W przypadku ścisłej pasywności składniki strat
+\(-\rho_i\|y_i\|^2\) pozostają bez zmian.
+Z nieujemności każdej \(V_i\) wynika
+nieujemność ich sumy, więc jest to dopuszczalna
+funkcja magazynowania pełnej pętli.
+\end{proof}
+
+\begin{wniosek}[Stabilność i zanik stanu pętli pasywnej]
+\label{cor:ts23-passive-stab}
+Załóżmy, że dla \(e_1=e_2=0\) początek jest
+równowagą dobrze określonej pętli autonomicznej o
+lokalnie lipschitzowskiej prawej stronie, a funkcja
+magazynowania \(V\) z poprzedniego twierdzenia
+jest klasy \(C^1\), dodatnio określona względem
+początku i ma zwarte podpoziomy.
+Wtedy początek jest stabilny w sensie Lapunowa.
+Jeśli dodatkowo największy zbiór niezmienniczy
+zamkniętej dynamiki zawarty w
+\[
+ Z=\{(x_1,x_2):\rho_1\|y_1\|^2+\rho_2\|y_2\|^2=0\}
+\]
+składa się tylko z początku, równowaga jest
+globalnie asymptotycznie stabilna.
+\end{wniosek}
+\begin{proof}
+Dla zerowych wejść zewnętrznych funkcja \(V\)
+jest nierosnąca, więc jej podpoziomy są dodatnio
+niezmiennicze; dzięki pozostawaniu rozwiązań
+w zwartym zbiorze i lokalne istnienie trajektorie
+przedłużają się globalnie.
+Standardowy argument z dodatniego minimum
+funkcji \(V\) na małej sferze daje stabilność
+w sensie Lapunowa.
+Nierówność rozpraszania implikuje
+\(\dot V\le-\rho_1\|y_1\|^2-\rho_2\|y_2\|^2\).
+Zbiór punktów zerowania \(\dot V\) jest
+podzbiorem \(Z\). Z założenia tylko równowaga
+może należeć do największego zbioru niezmienniczego
+w tym zbiorze.
+Stosując zasadę LaSalle'a na każdym zwartym
+dodatnio niezmienniczym podpoziomie \(V\),
+otrzymujemy przyciąganie do zera.
+\end{proof}
+
+Założenie niezmienniczości zbioru zerowych strat
+jest odmianą warunku wykrywalności poprzez wyjście.
+Nie wolno go automatycznie wnioskować z pasywności.
+
+\section{Kwadratowa funkcja magazynowania dla układu liniowego}
+\label{sec:ts23-quadratic}
+
+Rozważmy rzeczywisty liniowy układ
+\[
+ \dot x=Ax+Bu,\qquad y=Cx+Du,
+\]
+gdzie \(A\in\mathbb R^{n\times n}\),
+\(B\in\mathbb R^{n\times m}\),
+\(C\in\mathbb R^{m\times n}\),
+\(D\in\mathbb R^{m\times m}\).
+Dla symetrycznej macierzy \(P\ge0\) przyjmijmy
+\(V(x)=\tfrac12x^TPx\).
+
+\begin{twierdzenie}[Macierzowe kryterium pasywności dla zadanego magazynowania]
+\label{thm:ts23-kyp}
+Funkcja \(V(x)=\tfrac12x^TPx\) z \(P=P^T\ge0\)
+jest funkcją magazynowania dla pasywności
+powyższego układu dokładnie wtedy, gdy
+\begin{equation}
+ \begin{pmatrix}
+ A^TP+PA&PB-C^T\\
+ B^TP-C&-(D+D^T)
+ \end{pmatrix}\le0 .
+ \label{eq:ts23-kyp}
+\end{equation}
+\end{twierdzenie}
+\begin{proof}
+Pochodna funkcji magazynowania wynosi
+\(\dot V=x^TP(Ax+Bu)\), a moc doprowadzana
+\(u^Ty=u^TCx+u^TDu\).
+Zatem
+\[
+ 2(\dot V-u^Ty)=
+ \begin{pmatrix}x\\u\end{pmatrix}^{\!T}
+ \begin{pmatrix}
+ A^TP+PA&PB-C^T\\
+ B^TP-C&-(D+D^T)
+ \end{pmatrix}
+ \begin{pmatrix}x\\u\end{pmatrix}.
+\]
+Macierz blokowa jest symetryczna.
+Nierówność \(\dot V\le u^Ty\) dla wszystkich
+\((x,u)\) jest dokładnie równoważna jej ujemnej
+półokreśloności.
+Ze Stwierdzenia~\ref{prop:ts23-diss-differential}
+dostajemy tezę.
+\end{proof}
+
+Nierówność \eqref{eq:ts23-kyp} jest postacią
+nierówności macierzowej Kalmana--Jakubowicza--Popowa
+(KYP) dla pasywności i zadanego kwadratowego magazynowania.
+Udowodniliśmy równoważność w klasie kwadratowych
+funkcji magazynowania o określonej macierzy \(P\).
+To jeszcze nie jest pełne twierdzenie o funkcjach
+dodatnio rzeczywistych, które wiąże warunki
+częstotliwościowe z istnieniem takiego \(P\)
+przy odpowiednich dodatkowych założeniach.
+
+\begin{wniosek}[Warunek częstotliwościowy wynikający z pasywności kwadratowej]
+\label{cor:ts23-positive-real}
+Jeśli istnieje \(P=P^T\ge0\) spełniająca
+\eqref{eq:ts23-kyp}, to przy każdym
+\(\omega\in\mathbb R\), dla którego
+\(i\omega I_n-A\) jest odwracalna, transmitancja
+\(G(i\omega)=D+C(i\omega I_n-A)^{-1}B\)
+spełnia
+\[
+ G(i\omega)+G(i\omega)^*\ge0 .
+\]
+\end{wniosek}
+\begin{proof}
+Symetryczna rzeczywista ujemnie półokreślona
+macierz z \eqref{eq:ts23-kyp} wyznacza również
+ujemnie półokreśloną formę hermitowską na
+zespolonej przestrzeni: dla \(z=a+ib\) jej wartość
+to suma dwóch rzeczywistych form na \(a,b\).
+Wybierzmy dowolny \(u\in\mathbb C^m\) oraz
+\(x=(i\omega I_n-A)^{-1}Bu\).
+Wówczas \(Ax+Bu=i\omega x\) i
+\(y=Cx+Du=G(i\omega)u\).
+Z nierówności blokowej wynika
+\[
+ 2\operatorname{Re}(x^*P(Ax+Bu)-u^*y)\le0 .
+\]
+Jednak \(\operatorname{Re}(i\omega x^*Px)=0\),
+gdyż \(P\) jest hermitowska i \(x^*Px\) rzeczywista.
+Stąd \(\operatorname{Re}(u^*G(i\omega)u)\ge0\)
+dla każdego \(u\in\mathbb C^m\), co jest równoważne
+żądanej nierówności macierzowej.
+\end{proof}
+
+\begin{przyklad}[Skalarny człon rozpraszający]
+\label{prz:ts23-linear-passive}
+Niech \(\dot x=-ax+bu\), \(y=bx\), gdzie
+\(a\ge0\), \(b\in\mathbb R\).
+Dla \(V(x)=x^2/2\) mamy
+\(\dot V=-ax^2+uy\le uy\).
+Macierz KYP dla \(P=1\) to
+\(\operatorname{diag}(-2a,0)\le0\).
+Jeśli \(a>0\), transmitancja wynosi
+\(G(s)=b^2/(s+a)\), a
+\[
+ \operatorname{Re}G(i\omega)=
+ \frac{ab^2}{a^2+\omega^2}\ge0 .
+\]
+Dla \(a=0\) pasywność nadal zachodzi, lecz istnieje
+biegun w 0, jeśli \(b\ne0\). Zatem pasywności
+nie należy utożsamiać ze stabilnością wykładniczą
+i trzeba pamiętać o warunku odwracalności
+w kryterium częstotliwościowym.
+\end{przyklad}
+
+\section{Wariant dyskretny}
+\label{sec:ts23-discrete}
+
+W czasie dyskretnym analog rozpraszania energii
+ma postać nierówności jednego kroku
+\[
+ V(f(x_k,u_k))-V(x_k)\le w(u_k,y_k).
+\]
+Sumując od \(k=0\) do \(N-1\), otrzymujemy
+\[
+ V(x_N)-V(x_0)\le\sum_{k=0}^{N-1}w(u_k,y_k).
+\]
+W szczególności dla pasywności \(w=u^Ty\),
+a dla ścisłej pasywności względem wyjścia
+\(w=u^Ty-\rho\|y\|^2\).
+Te same argumenty sumowania energii w sprzężeniu
+ujemnym i nierówności Cauchy'ego--Schwarza
+dają odpowiedniki
+Twierdzeń~\ref{thm:ts23-feedback} oraz
+\ref{thm:ts23-output-energy}, z całkami
+zastąpionymi skończonymi sumami i normą \(\ell^2\)
+na nieskończonym horyzoncie.
+Różnica wartości funkcji magazynowania zastępuje
+tu pochodną wzdłuż trajektorii; nie podstawiamy
+bezpośrednio ciągłej nierówności KYP do równania
+dyskretnego.
+
+Dla liniowego układu dyskretnego
+\(x_{k+1}=Ax_k+Bu_k\), \(y_k=Cx_k+Du_k\)
+i \(V(x)=x^TPx/2\), \(P=P^T\ge0\), warunek
+\(V(x_{k+1})-V(x_k)\le u_k^Ty_k\)
+dla wszystkich \(x_k,u_k\) jest równoważny
+\[
+ \begin{pmatrix}
+ A^TPA-P&A^TPB-C^T\\
+ B^TPA-C&B^TPB-(D+D^T)
+ \end{pmatrix}\le0 .
+\]
+Wynika to z rozwinięcia
+\(2(V(Ax+Bu)-V(x)-u^Ty)\) w zmiennych \((x,u)\),
+analogicznie do dowodu
+Twierdzenia~\ref{thm:ts23-kyp}.
+
+\section{Podsumowanie}
+\label{sec:ts23-summary}
+
+ISS opisuje wpływ ograniczonego wejścia na cały stan
+i zapewnia zanikanie wpływu danych początkowych.
+Funkcja Lapunowa z odpowiednim oszacowaniem
+pochodnej daje ścisłe kryterium ISS.
+Pasywność i rozpraszanie energii wykorzystują inne
+pojęcie: ograniczenie przyrostu magazynowanej
+energii przez dostarczaną moc. Pasywne sprzężenie
+zwrotne zachowuje nierówność rozpraszania, a
+przy dodatkowych warunkach daje stabilność,
+oszacowania energetyczne i kryteria częstotliwościowe.
+W następnym rozdziale rozwiniemy odporność
+układu i twierdzenie o małym wzmocnieniu.

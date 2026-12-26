@@ -1,0 +1,30 @@
+# DA-11 — pierwsza stabilizacja teorii i audyt rachunkowy przykładów
+
+2026-12-08. Szkic 600e0f718351243dc29565b7248215cd5553e8e4. Zależności: DA-02 70b4f9096006590df3196ad5151792cabf5f5bb6, DA-10 229900dd337ee902eab58ceb6a691c7e476d272a. Bloby zgodne z audytem naprawczym. TeX niezmieniony. Szkic poza aktywnym skryptem.
+
+## Pierwszy czysty odczyt teorii
+1. Skończony charakter: świadectwo f^n w [S] używa skończenie wielu pochodnych nawet przy nieskończonym S; suma niepustego łańcucha zamknięta na różnice, mnożenie przez element R, D i pierwiastki. Przypadek S pustego poprawny. PASS.
+2. Zerowe iloczyny: z a²Db=0 wynika (aDb)^2=0 bez dzielenia przez a. Dalej (Da)b=0 z reguły iloczynu. Każda para o sumie indeksów n+1 pochodzi z pary o sumie n. Nie potrzeba charakterystyki zero w tym lemacie. PASS.
+3. Iloczyny generatorów: R/J zredukowany różniczkowy dzięki DA-02; obrazy [S] i [T] generowane przez wszystkie pochodne, więc ich iloczyn znika na mocy 2. Jeśli oba wykładniki p,q dodatnie, f^(p+q) należy do J. Rozszczepienie wynika z tego, że wszystkie iloczyny generatorów są w I, a I zawiera się w obydwu nadideałach. Puste zbiory i J=R nie powodują wyjątków. PASS.
+4. Nasycenie: dla n>0 mnożenie h^n f przez f^(n-1) daje (hf)^n=0 w ilorazie. Lemat 2 daje znikanie fD^j h dla wszystkich j, a następnie f^(k+1)=0. Przypadki n=0, h=0, h=1 i J=R są objęte. Nie wykorzystano pierwszości ani twierdzenia RR. PASS.
+5. RR: rodzina kontrprzykładów jest zbiorem podzbiorów R; suma każdego niepustego łańcucha jest kontrprzykładem, ponieważ skończona baza musiałaby się mieścić w pojedynczym składniku. Dla pustego łańcucha istnieje ograniczenie górne. Maksymalny I właściwy; gdy nie pierwszy, dwa większe radykalne ideały dają bazę iloczynową. Istnienie zbioru charakterystycznego wynika z DA-10, kryterium charakterystycznego zbioru; jego skończoność z lematu autoreduced-finite. H nie należy do I, w tym dla pustego A. Z generowania skończonego G wybieramy skończone F_g; nie trzeba G zawartego w I. Równość {J,H}={I,H} wynika z dwóch inkluzji, a I zawiera się w J:H^infty. Lemat 4 kończy dowód. ACC wynika z umieszczenia skończonej bazy sumy w jednym wyrazie; odwrotna implikacja przez rekurencyjne dodawanie generatorów. Nie użyto rozkładu ani DCF. PASS.
+6. Rozkład pierwszy: ACC daje maksymalny kontrprzykład; dwa większe ideały są właściwe, gdyż gdyby jeden był R, drugi byłby I. Zatem oba mają rozkład skończony, którego połączenie daje rozkład I. PASS.
+7. Jednoznaczność: po usunięciu powtórzeń i nadideałów zostaje niepusty antyłańcuch. Iloczyn składników jest zawarty w przecięciu, a pierwszość dowolnego q nad I wymusza zawieranie pewnego składnika. Dowodzi to minimalności i jednoznaczności również wśród zwykłych ideałów pierwszych. Dla jednego składnika właściwość wystarcza do nieredundantności. Dla wielu składników ten sam argument iloczynowy wyklucza redundancję. PASS.
+8. Rozkład pierwiastnika: J właściwy oznacza, że 1 nie należy do jego pierwiastka; różniczkowość z DA-02. DA-10 stosuje się osobno do każdego pierwszego składnika. Minimalne ideały pierwsze nad J i jego pierwiastkiem są te same. PASS.
+
+## Audyt rachunkowy 5 przykładów
+1. Trzy rodzaje generowania: podstawienie y0=0 dowodzi y1 poza (y0); [y0] zawiera dokładnie ideał wszystkich y_j, którego iloraz to Q. W radykalnym domknięciu y0² znajduje się y0; z różniczkowości wszystkie pochodne. Odwrotna inkluzja z pierwszości. Stopień całkowity każdego generatora D^j(y0²) równy 2; brak składników stopnia 0 i 1 w dowolnej skończonej sumie wielokrotności. PASS.
+2. Rozszczepienie: ilorazy przez [y] oraz [z] są dziedzinami; jądra podstawień zerowych dają dokładnie odpowiednie ideały współrzędnych. Lemat 3 daje przecięcie; y'z'' należy do obydwu, y i z nie. Dla f w nasyceniu przez y pierwszość [z] daje f w [z], a dla f w [z] iloczyn yf należy do obydwu. PASS.
+3. Zwykła noetherowskość: każdy skończony ideał współrzędnych ma iloraz będący dziedziną; kolejna zmienna nie znika w ilorazie. D(y_j)=y_(j+1) stanowi jawne świadectwo braku różniczkowości. PASS.
+4. Dwie gałęzie: przecięcie [y] i [y-1] z lematu 3; ilorazy Q, nieporównywalność przez obrazy 1 i -1. Df=(2y-1)y', (2y-1)^2=4f+1, więc 2y-1 odwracalny modulo J. Z y' w J wynikają wszystkie dalsze pochodne. Ideał (f,y',...) jest radykalny, gdyż iloraz Q[y]/(f) jest Q×Q (wzajemnie pierwsze czynniki); różniczkowość przez sprawdzenie generatorów, minimalność J daje odwrotną inkluzję. PASS.
+5. Ideał zerowy: R dziedzina, więc zero pierwsze i radykalne; zbiór charakterystyczny pusty; [pusty]=(0), nasycenie przez 1 nie zmienia ideału. R jako przecięcie pustej rodziny nie ma właściwego ideału pierwszego nad sobą. PASS.
+
+## Niezależne rzeczywiście wykonane obliczenia
+Python/SymPy: D działa na skończonych jetach przez przesunięcie indeksu; testy obejmują tylko rzędy niewychodzące poza dostępne zmienne, nie zastępują dowodów w nieskończonym pierścieniu. 
+- D^j(y0²), j=0..6: jednorodność 7/7; reszta y1 modulo (y0) = y1.
+- W Q[y0,y1,y2,z0,z1,z2] baza Groebnera ideału wszystkich y_i z_j: 84/84 jednomianów stopnia <=3 należą dokładnie wtedy, gdy zawierają obie rodziny zmiennych; y1*z2 należy, y0 i z0 nie. Eliminacja z dodatkowym równaniem 1-u*y0 daje ideał (z0,z1,z2), potwierdzenie skończonego modelu nasycenia.
+- Dla j=0..5 reszta D(y_j) modulo (y0,...,y_j) jest dokładnie y_(j+1), 6/6 PASS.
+- D(y0(y0-1))=(2y0-1)y1, (2y0-1)^2-4y0(y0-1)=1; baza Groebnera (f,Df) zawiera y1. D generatorów (f,y1,...,y5) znika modulo (f,y1,...,y6); oba różne pierwiastki 0,1 zweryfikowane.
+- Nasycenie przez jednostkę: tożsamość 1*f=f dla czterech testowych wielomianów; argument ogólny wynika bezpośrednio z definicji, nie z testu.
+
+5 sekcji, 8/8 dowodów PASS, 5/5 przykładów PASS, 15 etykiet, 18 odsyłaczy do 12 celów. Pierwsza stabilizacja teorii 1/2, audyt rachunkowy przykładów 1/1; sceptyczny odbiór przykładów pozostaje otwarty. Brak zmian TeX, brak resetu. Następnie druga stabilizacja teorii i sceptyczny odbiór pięciu przykładów. Integracja, formalne E3/DG-01 i odbiór techniczny jeszcze otwarte.

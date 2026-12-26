@@ -1,0 +1,13 @@
+# RTPC-28 — audyt naprawczy sekcji 2, partia 6 (15.12.2026)
+
+Przydział RTPC-DK01-28-2026-12-15. Kontynuacja raportu 2026-12-15-RTPC-28-section2-part5.md, bez ponawiania poprzednich partii. Blob wejściowy 74dd90f4c87aaba6e8c6b48687422afc389dd615, końcowy 9e784d76672c4574e47cf034a5fe63ee619bf13b; commit 77cff1bb2b9aac1edb9aec9bb4c4d59746798b49.
+
+- rtpc:cor:rnp-lipschitz-representation: R3 — uzupełniono oszacowanie stałej Lipschitza po afinicznym przeskalowaniu, rachunek ilorazów różnicowych, przejście zbiorów zerowych i przypadek t=a. Zastosowano wcześniejszy lemat Newtona–Leibniza bez powtarzania jego dowodu. S3 — ciało skalarów, typ przedstawiciela g i klasy L-infinity, kwantyfikacja, zapis całki Bochnera.
+- rtpc:rem:rademacher-rnp: R3 — usunięto błędną sugestię, że w dowolnej przestrzeni Banacha może istnieć krzywa Lipschitza bez pochodnej w każdym punkcie (przestrzenie z RNP wykluczają ten przypadek); doprecyzowano hipotezy twierdzenia Rademachera i skalarnych twierdzeń Radona–Nikodyma dla skalaryzacji miary wektorowej. S3 — typy przestrzeni, miar, funkcjonałów, normy i odsyłacze do dwóch kontrprzykładów.
+- rtpc:ex:BV-gradient-polar: R3 — jawnie zastosowano RNP do skończonej wariacji miary gradientowej, wyprowadzono jednostkową normę gęstości z tożsamości miar, wskazano lokalizację na względnie zwartych otwartych podzbiorach. Dla gładkiej funkcji uzasadniono identyfikację miary z gradientem przez całkowanie przez części i jednoznaczność. Dla zbioru skończonego obwodu sprecyzowano skupienie wariacji na brzegu zredukowanym i osobliwość względem miary Lebesgue'a, z odsyłaczem do twierdzenia strukturalnego De Giorgiego. S3 — otwartość Omega, wymiar, rzeczywiste funkcje BV, sigma-algebra borelowska, typy miar, norma euklidesowa, gęstość i jej reprezentacja.
+
+Trzy jednostki (wniosek, uwaga, przykład), jeden proof, jeden przykład. Kontrola statyczna: lista etykiet niezmieniona, środowiska zbilansowane, tekst poza zakresem partii identyczny. Siedem celów ref potwierdzonych w RTPC-28 i RTPC-22 (0fd7a8e40ecd2149f495e405b1580a33b9b29aff); sześć celów atlasref w GMT-05 (bf445bdd77cf1d3951cd06b8b33250650338dfb0) i GMT-06 (6f599e2d588b8eb4f5ae35d629d424528a034d63) odczytano na aktualnych źródłach. RTPC-27 9e3e3c4ddb940d4f6d9f3fd16984dd8030a05e77 bez zmian. Nie wykonano pełnego resolvera ani CI/PDF.
+
+Stan: sekcje 1–2 w całości objęte audytem naprawczym; 20/36 jednostek, 15/27 dowodów, 4/5 przykładów. R3/S3 naprawy, nie czysty odczyt stabilizacyjny, 0/2. DG-01 in_progress, E0, bez awansu rejestrów i formalizacji.
+
+**RTPC-28 — Następnie:** audyt naprawczy sekcji 3, partia 1 — pochodne skalarne całek nieoznaczonych Dunforda, Pettisa i Gelfanda oraz kontrprzykład braku wspólnego zbioru wyjątkowego. Bez ponawiania sekcji 1–2.

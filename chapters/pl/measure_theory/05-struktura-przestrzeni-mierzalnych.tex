@@ -1,0 +1,545 @@
+% ROZDZIAŁ 5 — plik włączany przez main.tex
+\chapter{Struktura przestrzeni mierzalnych}
+\label{ch:struktura-przestrzeni}
+
+\providecommand{\atlasref}[2]{#2}
+
+
+\section{Dlaczego sama definicja \texorpdfstring{$\sigma$}{sigma}-algebry nie wystarcza?}
+
+Znamy już konstrukcję $\sigma$-algebr, miar i miary Lebesgue'a.
+W dalszej teorii będziemy jednak przenosić miary przez odwzorowania,
+budować przestrzenie produktowe i określać zbiory na podstawie
+współrzędnych. Chcemy więc wiedzieć, jak z danych o prostych
+zbiorach odzyskać mierzalność dowolnego odwzorowania.
+
+W tym rozdziale przez $(X,\mathcal F)$ i $(Y,\mathcal G)$ rozumiemy
+przestrzenie mierzalne. Nie zakładamy istnienia na nich miary,
+jeśli nie podajemy jej wyraźnie. Zbiór $\mathbb N$ składa się z
+dodatnich liczb całkowitych. Używamy oznaczeń
+$\mathcal B(T)$ dla $\sigma$-algebry borelowskiej przestrzeni
+topologicznej $T$ oraz $\mathcal F|_A=\{E\cap A:E\in\mathcal F\}$
+dla śladu $\sigma$-algebry na $A\subseteq X$.
+
+\section{Ślad \texorpdfstring{$\sigma$}{sigma}-algebry i podprzestrzenie}
+
+Ślad $\mathcal F|_A$ zdefiniowaliśmy i wykazaliśmy,
+że jest $\sigma$-algebrą na $A$, w definicji
+\ref{idx:01:definicja:04} wraz z jej uzasadnieniem.
+Teraz badamy jego zgodność z generowaniem $\sigma$-algebr
+i topologią podprzestrzeni.
+
+
+\begin{lemat}[Ślad i generowanie]
+\label{lem:trace-generation}
+Niech $X$ będzie zbiorem, $\mathcal E\subseteq\mathcal P(X)$,
+$A\subseteq X$ i $\mathcal F=\sigma_X(\mathcal E)$.
+Wtedy
+\[
+\mathcal F|_A=\sigma_A\bigl(\{A\cap E:E\in\mathcal E\}\bigr).
+\]
+\end{lemat}
+\begin{proof}
+Oznaczmy prawą stronę przez $\mathcal H$. Zbiory
+$A\cap E$ dla $E\in\mathcal E$ należą do $\mathcal F|_A$;
+ponieważ $\mathcal F|_A$ jest $\sigma$-algebrą na $A$,
+mamy $\mathcal H\subseteq\mathcal F|_A$.
+W drugą stronę rozważmy rodzinę
+$\mathcal D=\{E\subseteq X:A\cap E\in\mathcal H\}$.
+Zawiera ona $X$, gdyż $A\in\mathcal H$. Jeżeli
+$E\in\mathcal D$, to
+$A\cap(X\setminus E)=A\setminus(A\cap E)\in\mathcal H$.
+Dla $E_n\in\mathcal D$ mamy
+$A\cap\bigcup_nE_n=\bigcup_n(A\cap E_n)\in\mathcal H$.
+Zatem $\mathcal D$ jest $\sigma$-algebrą na $X$, zawierającą
+$\mathcal E$. Wynika stąd
+$\mathcal F=\sigma_X(\mathcal E)\subseteq\mathcal D$, czyli
+$\mathcal F|_A\subseteq\mathcal H$.
+\end{proof}
+
+\begin{twierdzenie}[Zbiory borelowskie podprzestrzeni]
+\label{thm:borel-trace}
+Niech $T$ będzie przestrzenią topologiczną i $A\subseteq T$
+wyposażonym w topologię podprzestrzeni. Wtedy
+$\mathcal B(A)=\mathcal B(T)|_A$.
+\end{twierdzenie}
+\begin{proof}
+Z definicji topologii podprzestrzeni zbiory otwarte w $A$
+mają postać $A\cap U$, gdzie $U$ jest otwarty w $T$.
+Zastosowanie lematu \ref{lem:trace-generation} do rodziny
+wszystkich zbiorów otwartych przestrzeni $T$ daje tezę.
+\end{proof}
+
+\begin{przyklad}[Ślad na zbiorze nieborelowskim]
+Istnieje zbiór $A\subseteq\mathbb R$ nieborelowski
+(wniosek \ref{cor:nonborel-lebesgue}). Mimo to możemy
+rozpatrywać $(A,\mathcal B(\mathbb R)|_A)$.
+To jest przestrzeń mierzalna; brak borelowskości $A$
+w przestrzeni otaczającej nie uniemożliwia
+zdefiniowania śladu. Nie wolno jednak utożsamiać
+$\mathcal B(\mathbb R)|_A$ z rodziną
+$\{E\in\mathcal B(\mathbb R):E\subseteq A\}$:
+ta druga rodzina nie zawiera całego $A$, ponieważ w tym
+przykładzie $A$ nie jest borelowski w $\mathbb R$, podczas gdy
+$A=A\cap\mathbb R\in\mathcal B(\mathbb R)|_A$.
+\end{przyklad}
+
+\section{Mierzalność odwzorowania i rodziny generujące}
+
+Korzystamy z definicji mierzalności~\ref{def:measurable-map} i kryterium generatorów~\ref{thm:measurable-generator}, udowodnionych w rozdziale~\ref{ch:przestrzenie-mierzalne}. Ich podstawą są identyczności dla przeciwobrazów: $f^{-1}(Y\setminus B)=X\setminus f^{-1}(B)$ oraz $f^{-1}(\bigcup_n B_n)=\bigcup_n f^{-1}(B_n)$. Nie wymagają one różnowartościowości ani surjektywności.
+
+\begin{wniosek}[Prawostronny test mierzalności]
+\label{cor:real-borel-tests}
+Niech $(X,\mathcal F)$ będzie przestrzenią mierzalną,
+a $f:X\to\mathbb R$ odwzorowaniem. Jest ono
+$(\mathcal F,\mathcal B(\mathbb R))$-mierzalne wtedy i tylko
+wtedy, gdy $\{x\in X:f(x)>q\}\in\mathcal F$
+dla każdego $q\in\mathbb Q$.
+\end{wniosek}
+\begin{proof}
+Rodzina prawych półprostych $(q,\infty)$, $q\in\mathbb Q$,
+składa się ze zbiorów borelowskich. Ich dopełnienia to
+$(-\infty,q]$, $q\in\mathbb Q$, które generują
+$\mathcal B(\mathbb R)$ na mocy twierdzenia
+\ref{thm:borel-generators-R}. Zatem także prawa rodzina
+generuje tę $\sigma$-algebrę. Stosujemy kryterium generatorów
+\ref{thm:measurable-generator}, ponieważ przeciwobraz
+$(q,\infty)$ jest równy $\{x\in X:f(x)>q\}$.
+Warunki z lewymi półprostymi zostały już udowodnione
+w twierdzeniu~\ref{thm:measurable-real}.
+\end{proof}
+
+\begin{twierdzenie}[Mierzalność ograniczenia]
+\label{thm:restriction-meas-5}
+Niech $(X,\mathcal F)$ i $(Y,\mathcal G)$ będą przestrzeniami
+mierzalnymi, $f:X\to Y$ odwzorowaniem
+$(\mathcal F,\mathcal G)$-mierzalnym oraz $A\subseteq X$.
+Wówczas $f|_A:(A,\mathcal F|_A)\to(Y,\mathcal G)$ jest mierzalne.
+\end{twierdzenie}
+\begin{proof}
+Dla każdego $B\in\mathcal G$ mamy
+$(f|_A)^{-1}(B)=A\cap f^{-1}(B)\in\mathcal F|_A$.
+Złożenia odwzorowań mierzalnych oraz mierzalność funkcji
+ciągłych zostały już wykazane w twierdzeniu~\ref{thm:composition-measurable}.
+\end{proof}
+
+\section{Najmniejsza \texorpdfstring{$\sigma$}{sigma}-algebra, względem której funkcja jest mierzalna}
+
+\begin{definicja}[$\sigma$-algebra generowana przez odwzorowanie]
+\label{def:sigma-of-function}
+Niech $X$ będzie zbiorem, $(Y,\mathcal G)$ przestrzenią
+mierzalną, a $f:X\to Y$ dowolnym odwzorowaniem. Określamy
+\[
+\sigma(f):=\{f^{-1}(B):B\in\mathcal G\}.
+\]
+Jeżeli $I$ jest zbiorem indeksów, $(Y_i,\mathcal G_i)$
+są przestrzeniami mierzalnymi i $(f_i)_{i\in I}$ jest
+rodziną odwzorowań $f_i:X\to Y_i$, to
+$\sigma(f_i:i\in I):=\sigma_X\bigl(\bigcup_{i\in I}\sigma(f_i)\bigr)$.
+\end{definicja}
+
+\begin{twierdzenie}[Minimalna struktura mierzalna]
+\label{thm:initial-sigma}
+Niech $X$ będzie zbiorem, $(Y,\mathcal G)$ przestrzenią
+mierzalną, $f:X\to Y$ odwzorowaniem. Rodzina $\sigma(f)$
+jest $\sigma$-algebrą na $X$ i jest najmniejszą
+$\sigma$-algebrą, względem której $f$ jest mierzalne.
+Dla dowolnej rodziny odwzorowań $f_i:X\to Y_i$
+do przestrzeni mierzalnych $(Y_i,\mathcal G_i)$,
+indeksowanej zbiorem $I$, rodzina $\sigma(f_i:i\in I)$
+jest najmniejszą $\sigma$-algebrą na $X$, względem której
+wszystkie $f_i$ są mierzalne. Dla $I=\varnothing$ jest
+trywialną $\sigma$-algebrą $\{\varnothing,X\}$.
+\end{twierdzenie}
+\begin{proof}
+Przeciwobraz całego $Y$ to $X$, a jeśli
+$A=f^{-1}(B)$, $B\in\mathcal G$, to
+$X\setminus A=f^{-1}(Y\setminus B)\in\sigma(f)$.
+Dla ciągu $A_n=f^{-1}(B_n)$, $B_n\in\mathcal G$,
+mamy $\bigcup_nA_n=f^{-1}(\bigcup_nB_n)\in\sigma(f)$.
+Zatem $\sigma(f)$ jest $\sigma$-algebrą.
+Definicja zapewnia mierzalność $f$ względem $\sigma(f)$,
+gdyż każdy $f^{-1}(B)$ należy do tej rodziny. Jeśli $f$ jest mierzalne
+względem pewnej $\mathcal F$, to z definicji
+$f^{-1}(B)\in\mathcal F$ dla każdego $B\in\mathcal G$,
+toteż $\sigma(f)\subseteq\mathcal F$.
+Dla rodziny odwzorowań niech
+$\mathcal H=\sigma(f_i:i\in I)$. Jeśli $B\in\mathcal G_i$,
+to $f_i^{-1}(B)\in\sigma(f_i)\subseteq\mathcal H$, zatem
+każde $f_i$ jest mierzalne względem $\mathcal H$.
+Jeżeli wszystkie $f_i$ są mierzalne względem innej
+$\sigma$-algebry $\mathcal F$ na $X$, to
+$\sigma(f_i)\subseteq\mathcal F$ dla każdego $i\in I$,
+więc także $\mathcal H\subseteq\mathcal F$ z minimalności
+$\sigma$-algebry generowanej. Gdy $I=\varnothing$, suma
+rodzin generatorów jest pusta, a najmniejszą $\sigma$-algebrą
+na $X$ jest $\{\varnothing,X\}$.
+\end{proof}
+
+\begin{przyklad}[Rozróżnialność punktów]
+Dla $X=\{a,b,c,d\}$ (cztery różne punkty) i funkcji
+$f:X\to\mathbb R$ o $f(a)=f(b)=0$ oraz $f(c)=f(d)=1$
+rozważmy $\sigma(f)$ przy borelowskiej $\sigma$-algebrze przeciwdziedziny.
+Dla dowolnego $B\in\mathcal B(\mathbb R)$ przeciwobraz
+zależy jedynie od przynależności $0$ i $1$ do $B$;
+może być jednym z czterech zbiorów. Wszystkie cztery
+można otrzymać, biorąc $B=\varnothing,\{0\},\{1\},\mathbb R$.
+Zatem $\sigma(f)=\{\varnothing,\{a,b\},\{c,d\},X\}$.
+Funkcja nie potrafi odróżnić $a$ od $b$ ani $c$ od $d$.
+To wyjaśnia, dlaczego $\sigma(f)$ może być ściśle mniejsza
+od $\mathcal P(X)$.
+\end{przyklad}
+
+\section{Iloczyn przestrzeni mierzalnych}
+
+\noindent\emph{Powiązanie tematyczne w Bibliotece matematycznej:} \atlasref{GT-04::def:topog-iloczyn}{GT-04: topologia iloczynu (dla porównania konstrukcji)}.
+
+
+\begin{definicja}[$\sigma$-algebra produktowa]
+\label{def:product-sigma}
+Dla przestrzeni mierzalnych $(X,\mathcal F)$ i
+$(Y,\mathcal G)$ definiujemy
+\[
+\mathcal F\otimes\mathcal G
+:=\sigma_{X\times Y}\bigl(\{A\times B:A\in\mathcal F,\ B\in\mathcal G\}\bigr).
+\]
+Parę $(X\times Y,\mathcal F\otimes\mathcal G)$
+nazywamy \emph{iloczynem przestrzeni mierzalnych}.
+Nie wprowadzamy w tym miejscu miary produktowej;
+jej konstrukcja należy do planowanego rozdziału 12.
+\end{definicja}
+
+\begin{twierdzenie}[Charakteryzacja przez współrzędne]
+\label{thm:product-projections}
+Niech $(X,\mathcal F)$ i $(Y,\mathcal G)$ będą
+przestrzeniami mierzalnymi, a
+$\pi_X:X\times Y\to X$, $\pi_Y:X\times Y\to Y$
+rzutowaniami określonymi przez $\pi_X(x,y)=x$,
+$\pi_Y(x,y)=y$. Wówczas
+$\mathcal F\otimes\mathcal G=\sigma(\pi_X,\pi_Y)$.
+Ponadto odwzorowanie $h:Z\to X\times Y$ z przestrzeni
+mierzalnej $(Z,\mathcal H)$ jest
+$(\mathcal H,\mathcal F\otimes\mathcal G)$-mierzalne
+wtedy i tylko wtedy, gdy oba odwzorowania
+$\pi_X\circ h:Z\to X$ i $\pi_Y\circ h:Z\to Y$ są mierzalne.
+\end{twierdzenie}
+\begin{proof}
+Ponieważ $\pi_X^{-1}(A)=A\times Y$ i
+$\pi_Y^{-1}(B)=X\times B$, każda z rodzin
+$\sigma(\pi_X)$, $\sigma(\pi_Y)$ zawiera się w
+$\mathcal F\otimes\mathcal G$. Z drugiej strony
+$A\times B=\pi_X^{-1}(A)\cap\pi_Y^{-1}(B)$,
+zatem każdy generator $\mathcal F\otimes\mathcal G$
+należy do $\sigma(\pi_X,\pi_Y)$. To dowodzi równości.
+Jeśli oba odwzorowania współrzędnych są mierzalne, to
+dla $A\in\mathcal F$, $B\in\mathcal G$ mamy
+$h^{-1}(A\times B)=(\pi_X\circ h)^{-1}(A)
+\cap(\pi_Y\circ h)^{-1}(B)\in\mathcal H$.
+Kryterium generatorów \ref{thm:measurable-generator}
+daje mierzalność $h$. W przeciwnym kierunku rzutowania
+są mierzalne na podstawie powyższych wzorów ich przeciwobrazów,
+więc z mierzalności $h$ wynika mierzalność obu złożeń
+na mocy twierdzenia \ref{thm:composition-measurable}.
+\end{proof}
+
+\begin{twierdzenie}[Produkt borelowski przestrzeni spełniających drugi aksjomat przeliczalności]
+\label{thm:borel-product}
+Niech $S,T$ będą przestrzeniami topologicznymi, z których
+każda ma przeliczalną bazę topologii. Wtedy
+\[
+\mathcal B(S\times T)=\mathcal B(S)\otimes\mathcal B(T),
+\]
+gdzie na $S\times T$ rozważamy topologię produktową.
+\end{twierdzenie}
+\begin{proof}
+Rzutowania $\pi_S,\pi_T$ są ciągłe, więc
+$A\times T=\pi_S^{-1}(A)$ i $S\times B=\pi_T^{-1}(B)$
+są borelowskie dla $A\in\mathcal B(S)$, $B\in\mathcal B(T)$.
+Ich przekrój jest równy $A\times B$, więc każdy generator
+produktowej $\sigma$-algebry jest borelowski.
+Stąd $\mathcal B(S)\otimes\mathcal B(T)\subseteq
+\mathcal B(S\times T)$.
+Wybierzmy przeliczalne bazy $\mathcal U,\mathcal V$.
+Wszystkie $U\times V$, gdzie $U\in\mathcal U$ i
+$V\in\mathcal V$, należą do
+$\mathcal B(S)\otimes\mathcal B(T)$ i tworzą
+bazę produktu: dla każdego punktu prostokąta otwartego
+możemy osobno wybrać zawarte w jego czynnikach zbiory
+z baz. Baza ta jest przeliczalna jako obraz iloczynu
+dwóch zbiorów przeliczalnych. Każdy zbiór otwarty
+w $S\times T$ jest więc przeliczalną sumą takich
+prostokątów, czyli należy do $\mathcal B(S)\otimes\mathcal B(T)$.
+Generując $\sigma$-algebrę, otrzymujemy zawieranie odwrotne.
+\end{proof}
+
+\begin{wniosek}[Borelowskie odwzorowania wektorowe]
+\label{cor:coordinate-measurable}
+Niech $(X,\mathcal F)$ będzie przestrzenią mierzalną,
+niech $d\in\mathbb N$, $d\ge1$, a
+$f=(f_1,\ldots,f_d):X\to\mathbb R^d$, gdzie
+$f_j:X\to\mathbb R$, $1\leq j\leq d$.
+Odwzorowanie $f$ jest $(\mathcal F,\mathcal B(\mathbb R^d))$-mierzalne
+wtedy i tylko wtedy, gdy każda $f_j:X\to\mathbb R$
+jest $(\mathcal F,\mathcal B(\mathbb R))$-mierzalna.
+\end{wniosek}
+\begin{proof}
+Dla $d=1$ wniosek jest oczywisty (jedyna współrzędna
+jest samym odwzorowaniem). W indukcji względem $d$
+identyfikujemy $\mathbb R^{d+1}$ z $\mathbb R^d\times\mathbb R$.
+Obie przestrzenie mają przeliczalne bazy, więc twierdzenie
+\ref{thm:borel-product} daje
+$\mathcal B(\mathbb R^{d+1})=\mathcal B(\mathbb R^d)\otimes
+\mathcal B(\mathbb R)$.
+Z twierdzenia \ref{thm:product-projections} mierzalność
+$f=(f_1,\ldots,f_d,f_{d+1})$ jest równoważna mierzalności
+$(f_1,\ldots,f_d)$ i $f_{d+1}$. Założenie indukcyjne
+rozstrzyga mierzalność pierwszego odwzorowania przez jego
+$d$ współrzędnych, co kończy dowód.
+\end{proof}
+
+\begin{uwaga}[Dlaczego potrzebna jest przeliczalna baza?]
+Dla dowolnych przestrzeni topologicznych $S,T$ zachodzi
+$\mathcal B(S)\otimes\mathcal B(T)\subseteq\mathcal B(S\times T)$,
+ponieważ rzutowania są ciągłe. Równość może jednak zawieść.
+Dla przykładu niech $D$ będzie zbiorem o mocy większej niż
+$\mathfrak c=|\mathbb R|$, wyposażonym w topologię dyskretną.
+Przestrzeń $D\times D$ jest dyskretna, ponieważ każda jej
+para tworzy otwarty prostokąt z dwóch singletonów.
+Przekątna $\Delta=\{(x,x):x\in D\}$ jest więc otwarto-domknięta,
+ale nie należy do
+$\mathcal P(D)\otimes\mathcal P(D)$.
+Istotnie, każdy element $\sigma$-algebry generowanej
+przez dowolną rodzinę zbiorów należy do $\sigma$-algebry
+generowanej przez pewną jej przeliczalną podrodzinę:
+rodzina zbiorów o tej własności sama jest $\sigma$-algebrą.
+Rzeczywiście, zawiera przestrzeń $D\times D$ (można wziąć
+pustą podrodzinę generatorów). Dopełnienie zbioru należy
+do $\sigma$-algebry generowanej przez tę samą podrodzinę.
+Jeśli $E_n$ należy do $\sigma$-algebry generowanej przez
+przeliczalną podrodzinę $\mathcal E_n$, to wszystkie $E_n$
+należą do $\sigma$-algebry generowanej przez
+$\bigcup_n\mathcal E_n$; suma podrodzin jest przeliczalna
+i zawiera generatory wszystkich $E_n$, zatem
+$\bigcup_nE_n$ również ma tę własność.
+Każdy pojedynczy generator ma ją oczywiście, więc rodzina
+zawiera całą wyjściową wygenerowaną $\sigma$-algebrę.
+Gdyby $\Delta$ była mierzalna produktowo, istniałyby
+prostokąty $A_n\times B_n$, $n\ge1$, generujące
+$\sigma$-algebrę zawierającą $\Delta$.
+Dla różnych $x,y\in D$ punkty $(x,x)$ i $(x,y)$
+muszą być rozróżnione przez któryś z tych prostokątów.
+Gdyby dla każdego prostokąta oba punkty należały do niego
+albo oba nie należały, wówczas żadna operacja dopełnienia
+lub przeliczalnej sumy nie rozróżniłaby tych punktów:
+rodzina wszystkich zbiorów, które zawierają oba albo
+żaden z nich, jest $\sigma$-algebrą. Zawierałaby więc
+$\Delta$, chociaż $(x,x)\in\Delta$ i $(x,y)\notin\Delta$,
+co jest sprzecznością. Ponieważ pierwsza
+współrzędna obu punktów jest taka sama, pewien $B_n$
+musi zawierać dokładnie jeden z punktów $x,y$.
+Odwzorowanie $x\mapsto(\chi_{B_n}(x))_{n\ge1}$
+byłoby więc iniekcją $D\to\{0,1\}^{\mathbb N}$, co
+przeczy $|D|>\mathfrak c$.
+\end{uwaga}
+
+\section{Przestrzenie standardowe borelowskie}
+
+\noindent\emph{Powiązanie tematyczne w Bibliotece matematycznej:} \atlasref{GT-19::def:topog-polskie}{GT-19: przestrzenie polskie}.
+
+
+\begin{definicja}[Przestrzeń polska i standardowa borelowska]
+\label{def:standard-borel}
+Przestrzeń topologiczną nazywamy \emph{polską}, jeśli
+jej topologię wyznacza pewna metryka zupełna, względem
+której istnieje przeliczalny zbiór gęsty. Przestrzeń mierzalną $(X,\mathcal F)$ nazywamy
+\emph{standardową borelowską}, jeżeli istnieje przestrzeń
+polska $P$ i bijekcja $b:X\to P$, dla której
+$b$ oraz $b^{-1}$ są mierzalne względem
+$\mathcal F$ i $\mathcal B(P)$. Taką bijekcję
+nazywamy \emph{izomorfizmem przestrzeni mierzalnych}.
+\end{definicja}
+
+\begin{uwaga}[Uwaga o definicji]
+Równoważnie można zażądać, aby $\mathcal F$ była
+$\sigma$-algebrą borelowską pewnej polskiej topologii na $X$.
+Istotnie, jeśli $b:X\to P$ jest izomorfizmem przestrzeni
+mierzalnych i $d_P$ jest zupełną metryką wyznaczającą topologię
+$P$, to wzór $d_X(x,y)=d_P(b(x),b(y))$ definiuje metrykę
+na $X$. Bijekcja $b$ jest względem tych metryk izometrią,
+więc $d_X$ jest zupełna, a przeciwobraz przeliczalnego zbioru
+gęstego w $P$ jest gęsty w $X$. Z mierzalności $b$ i $b^{-1}$
+wynika $\mathcal F=\{b^{-1}(B):B\in\mathcal B(P)\}$, czyli
+borelowska $\sigma$-algebra otrzymanej topologii.
+Na odwrót, jeśli taka polska topologia na $X$ istnieje,
+identyczność daje wymagany izomorfizm.
+Istotny jest charakter \emph{mierzalny}, a nie zgodność
+z jakąkolwiek wcześniej wybraną topologią. W definicji
+żądaliśmy jawnie mierzalności odwrotności; dla ogólnych
+przestrzeni mierzalnych sama mierzalna bijekcja nie wystarcza.
+\end{uwaga}
+
+\begin{przyklad}[Klasyczne przestrzenie standardowe]
+Przestrzenie $(\mathbb R^d,\mathcal B(\mathbb R^d))$
+($d\ge1$), $(\mathbb N,\mathcal P(\mathbb N))$ oraz
+$(\{0,1\}^{\mathbb N},\mathcal B(\{0,1\}^{\mathbb N}))$
+są standardowymi przestrzeniami borelowskimi. Zwykła metryka
+euklidesowa na $\mathbb R^d$ jest zupełna, a $\mathbb Q^d$
+jest przeliczalna i gęsta. W przestrzeni $\mathbb N$ z metryką
+dyskretną ciągi Cauchy'ego są od pewnego miejsca stałe,
+sama $\mathbb N$ jest przeliczalnym zbiorem gęstym, a każdy
+jej podzbiór jest otwarty i borelowski.
+W trzecim przypadku na $\{0,1\}^{\mathbb N}$ definiujemy
+\[
+\rho(u,v)=\sum_{n\geq1}2^{-n}|u_n-v_n|.
+\]
+Jest to metryka: szereg jest zbieżny, symetria i nierówność
+trójkąta wynikają ze składników, a $\rho(u,v)=0$ wymusza
+$u_n=v_n$ dla każdego $n$. Zgodność pierwszych $N$
+współrzędnych daje $\rho(u,v)\leq2^{-N}$, natomiast
+$\rho(u,v)<2^{-N}$ wymusza ich zgodność. Cylindry i kule
+wyznaczają więc tę samą topologię (produktową).
+Jeżeli $(u^{(k)})$ jest ciągiem Cauchy'ego, to dla każdego
+$n$ warunek $\rho(u^{(k)},u^{(l)})<2^{-n}$ dla dostatecznie
+dużych $k,l$ daje stabilizację $n$-tej współrzędnej. Definiujemy
+ciąg $u$ przez te ustalone wartości; dla dowolnego $N$
+od pewnego miejsca pierwsze $N$ współrzędnych $u^{(k)}$ i $u$
+są równe, więc $\rho(u^{(k)},u)\leq2^{-N}$. Stąd
+$u^{(k)}\to u$ i metryka jest zupełna.
+Przeliczalnym zbiorem gęstym są ciągi ostatecznie równe zeru:
+każdy cylinder zawiera taki ciąg, a dla ustalonej długości
+prefiksu jest ich skończenie wiele. To dowodzi polskości.
+\end{przyklad}
+
+\begin{twierdzenie}[Przeliczalne generowanie standardowych przestrzeni]
+\label{thm:standard-countably-generated}
+Jeżeli $(X,\mathcal F)$ jest standardową przestrzenią
+borelowską, to istnieje przeliczalna rodzina
+$\mathcal E\subseteq\mathcal F$ taka, że
+$\mathcal F=\sigma_X(\mathcal E)$. Ponadto dla
+każdej pary różnych punktów $x,y\in X$ istnieje
+$E\in\mathcal E$ zawierający dokładnie jeden z nich.
+\end{twierdzenie}
+\begin{proof}
+Niech $b:X\to P$ będzie izomorfizmem na przestrzeń polską.
+Jeśli $P=\varnothing$, to $X=\varnothing$ i możemy wziąć
+$\mathcal E=\{\varnothing\}$; drugi warunek jest pusty.
+W przeciwnym razie, z ośrodkowości przestrzeni metrycznej
+$P$ i \atlasref{GT-09::thm:topog-metryczne-trzy-warunki}
+{twierdzenia o drugim aksjomacie przeliczalności}
+istnieje przeliczalna baza $\mathcal U=\{U_n:n\ge1\}$,
+z ewentualnymi powtórzeniami, gdy baza jest skończona.
+Rodzina $\mathcal E=\{b^{-1}(U_n):n\ge1\}$
+jest przeliczalna i zawiera się w $\mathcal F$, więc
+$\sigma_X(\mathcal E)\subseteq\mathcal F$.
+Rodzina wszystkich $B\subseteq P$, dla których
+$b^{-1}(B)\in\sigma_X(\mathcal E)$, jest $\sigma$-algebrą
+zawierającą bazę $\mathcal U$, a tym samym $\mathcal B(P)$.
+Dla $A\in\mathcal F$ z mierzalności $b^{-1}$ wynika
+$b(A)\in\mathcal B(P)$, więc
+$A=b^{-1}(b(A))\in\sigma_X(\mathcal E)$.
+To daje odwrotną inkluzję.
+Jeśli $x\ne y$, to $b(x)\ne b(y)$; w przestrzeni
+metrycznej istnieje zbiór otwarty zawierający $b(x)$,
+lecz nie $b(y)$. Z własności bazy można wybrać
+$U_n$ o tej samej własności, a $b^{-1}(U_n)$
+oddziela $x$ od $y$.
+\end{proof}
+
+\begin{przyklad}[Uzupełnienie miary zmienia typ przestrzeni]
+\label{ex:completion-not-standard}
+Przestrzeń $(\mathbb R,\mathcal B(\mathbb R))$ jest
+standardowa borelowska, ale
+$(\mathbb R,\mathcal L_1)$ nie jest standardowa borelowska.
+Z twierdzenia \ref{thm:standard-countably-generated}
+każda standardowa $\sigma$-algebra jest przeliczalnie
+generowana. Każda $\sigma$-algebra $\mathcal A$ na zbiorze $Z$,
+generowana przez przeliczalną rodzinę $(E_n)_{n\ge1}$
+(zbiory puste można dopisać do rodziny skończonej),
+ma co najwyżej $\mathfrak c$ elementów. Aby to uzasadnić,
+określmy $b:Z\to\{0,1\}^{\mathbb N}$ przez
+$b(z)=(\chi_{E_n}(z))_{n\ge1}$.
+Przeciwobrazy cylindrów są skończonymi przekrojami
+zbiorów $E_n$ i ich dopełnień, więc należą do $\mathcal A$.
+Ponieważ cylindry generują $\sigma$-algebrę borelowską
+przestrzeni ciągów (twierdzenie o zbiorze Cantora
+\ref{thm:cantor-properties}), kryterium generatorowe daje
+mierzalność $b$. Z drugiej strony każdy $E_n$ jest
+przeciwobrazem borelowskiego zbioru ciągów o $n$-tej
+współrzędnej równej $1$. Stąd
+$\mathcal A=\sigma(b)=\{b^{-1}(B):B\in\mathcal B(\{0,1\}^{\mathbb N})\}$.
+Przestrzeń ciągów jest metryzowalna i ma przeliczalną bazę,
+więc argument o mocy hierarchii borelowskiej z dowodu
+\ref{cor:nonborel-lebesgue}, zależny tylko od tych własności,
+daje $|\mathcal B(\{0,1\}^{\mathbb N})|\leq\mathfrak c$.
+Zatem także $|\mathcal A|\leq\mathfrak c$.
+Tymczasem $\mathcal L_1$ zawiera wszystkie podzbiory
+zbioru Cantora, a więc co najmniej $2^{\mathfrak c}>
+\mathfrak c$ elementów. Nie może być przeliczalnie
+generowana. Przykład pokazuje, że \emph{zupełność miary}
+i \emph{standardowość borelowska} są innymi własnościami.
+\end{przyklad}
+
+\section{Struktura mierzalna a miara obrazowa}
+
+Przypomnijmy, że jeśli $\mu$ jest miarą na $(X,\mathcal F)$,
+a $f:(X,\mathcal F)\to(Y,\mathcal G)$ jest mierzalne,
+to \emph{miara obrazowa} $f_\#\mu$ określona jest wzorem
+$(f_\#\mu)(B)=\mu(f^{-1}(B))$, $B\in\mathcal G$
+(definicja \ref{def:pushforward} z rozdziału \ref{ch:miary-wlasnosci}).
+To poprawne określenie miary, ponieważ przeciwobrazy
+zachowują rozłączność i przeliczalne sumy.
+
+\begin{twierdzenie}[Funktorialność miar obrazowych]
+\label{thm:pushforward-composition}
+Niech $(X,\mathcal F)$, $(Y,\mathcal G)$ i $(Z,\mathcal H)$
+będą przestrzeniami mierzalnymi, $\mu$ miarą na $(X,\mathcal F)$,
+a $f:X\to Y$ i $g:Y\to Z$ odwzorowaniami mierzalnymi
+względem podanych $\sigma$-algebr.
+Z twierdzenia \ref{thm:composition-measurable} złożenie
+$g\circ f$ jest mierzalne, więc obie poniższe miary
+są dobrze określone na $(Z,\mathcal H)$.
+Wtedy
+\[
+(g\circ f)_\#\mu=g_\#(f_\#\mu).
+\]
+\end{twierdzenie}
+\begin{proof}
+Dla każdego $C\in\mathcal H$ z definicji i
+rachunku przeciwobrazów
+$((g\circ f)_\#\mu)(C)=\mu(f^{-1}(g^{-1}(C)))
+=(f_\#\mu)(g^{-1}(C))=(g_\#(f_\#\mu))(C)$.
+Równość miar oznacza tu równość ich wartości
+na wszystkich zbiorach mierzalnych.
+\end{proof}
+
+\begin{przyklad}[Miara obrazowa przez funkcję stałą]
+Niech $(X,\mathcal F)$ i $(Y,\mathcal G)$ będą przestrzeniami
+mierzalnymi, $y_0\in Y$, $\mu$ miarą na $(X,\mathcal F)$,
+a $f:X\to Y$ funkcją stałą o wartości $y_0$.
+Przeciwobraz dowolnego $B\in\mathcal G$ jest równy $X$,
+gdy $y_0\in B$, lub $\varnothing$ w przeciwnym przypadku.
+Oba zbiory należą do $\mathcal F$, więc $f$ jest mierzalne.
+Dla każdego $B\in\mathcal G$ mamy $(f_\#\mu)(B)=\mu(X)$,
+gdy $y_0\in B$, oraz $(f_\#\mu)(B)=0$, gdy $y_0\notin B$.
+Jeśli $\mu(X)<\infty$, można zapisać
+$f_\#\mu=\mu(X)\delta_{y_0}$, gdzie $\delta_{y_0}$
+wyraża miarę Diraca w punkcie $y_0$.
+Gdy $\mu(X)=\infty$, pozostajemy przy jawnym wzorze
+zbiorowym. Twierdzenie \ref{thm:measure-operations}
+o mnożeniu miary przez stałą dotyczy skończonych
+współczynników; zapis z nieskończonym współczynnikiem
+wymagałby odrębnej konwencji dotyczącej $\infty\cdot0$.
+\end{przyklad}
+
+\section{Podsumowanie i powiązania}
+
+Rodziny generujące upraszczają testy mierzalności.
+Ślad opisuje przestrzenie indukowane, a produkt
+sprowadza mierzalność wektorową do współrzędnych.
+Ważnym rozróżnieniem jest różnica między przestrzenią
+standardową borelowską a uzupełnioną przestrzenią
+z miarą Lebesgue'a.
+
+W następnym rozdziale wykorzystamy te narzędzia do
+mierzalności funkcji rzeczywistych, ich aproksymacji
+funkcjami prostymi i badania granic ciągów funkcji.

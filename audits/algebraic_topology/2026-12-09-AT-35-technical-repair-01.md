@@ -1,0 +1,7 @@
+# AT-35 — lokalne naprawy po CI
+
+Data 09.12.2026. Pierwsze CI na d654e9e: preflight 48274097588 PASS; resolver 48274097482 FAIL (22 nierozwiązane odsyłacze TOP-35, wszystkie z historycznym prefiksem AT-); globalne CI 48274097537 FAIL (audyt strukturalny i regresje PASS, potrójna kompilacja zakończona, bramka składu wykazała overfull hbox 1.51068 pt, wiersze 2475–2488).
+
+Naprawa 8396ab4c070d2088fb6f022c82bc77f5efc96d30: aktywny blob 22a1e4bb8a69f6e11be085de1e03bc4b8a212e8f → 0dbd41b8794cdffef5709d74a1a245c38d48f4ba. Zamieniono wyłącznie 22 prefiksy AT- na TOP- w pierwszym argumencie atlasref; numery i etykiety oraz widoczna treść odsyłaczy zachowane. W wierszu 2483 zastąpiono „również” przez „także”, jako lokalną próbę usunięcia przekroczenia szerokości. Odwrócenie tych dwóch operacji odtwarza całe poprzednie źródło znakowo; wszystkie 64 etykiety zachowane. Bez zmiany matematyki, bez powtarzania stabilizacji lub rachunków.
+
+Resolver ponowiony automatycznie (48274604868, w toku). Globalne CI zażądane osobnym znacznikiem 0c0a0cc116adaae56a44aeafaf0d861268e65990, reviewed_sha=8396ab4c070d2088fb6f022c82bc77f5efc96d30. W chwili zapisu żądania brak potwierdzonego ID globalnego przebiegu. Nie zaliczono korekty składu do uzyskania PASS i wizualnego odbioru PDF. Rejestry formalne pozostają otwarte i wymagają uzgodnienia nowego blobu. ITER6 nietknięty. P2 i globalny skan archiwów pozostają otwarte.

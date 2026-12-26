@@ -1,0 +1,3 @@
+# OP03 — stabilizacja 04, 29.11.2026
+
+Migawka 9768508b20184c697de1eeb9e4df4832c71c2044, blob 777fd8d7ee6a4d11c36fffecefea1f24969ac1e7, identyczny z poprzednią czystą stabilizacją. Ponowna kontrola dowodów: skalarna rekurencja, zbieżność brzegowa, normowy iloczyn Cauchy'ego, dodatniość, komutowanie i jednoznaczność pierwiastka oraz konstrukcja i kryterium normalności rozkładu polarnego. Bez nowych usterek i zmian źródła. Druga czysta stabilizacja; wcześniejsze CI OP 46251337202, Atlas 46251337193 i PDF odnoszą się do tego bloba. Nie uruchomiono ponownie CI. Kontrola matematyczna i pełny cross-check archiwalny/migracja AF32 nadal otwarte.

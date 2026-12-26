@@ -1,0 +1,588 @@
+% GWY-01
+\chapter{Zbiory wypukłe w przestrzeniach afinicznych}
+\label{gwy:ch:convex-sets}
+\providecommand{\atlasref}[2]{#2}
+
+Geometria wypukła bada zbiory, w których wraz z każdą parą punktów
+znajduje się łączący je odcinek. W tym skrypcie pracujemy przede
+wszystkim w skończenie wymiarowych rzeczywistych przestrzeniach
+afinicznych, a gdy potrzebujemy odległości, również w przestrzeniach
+euklidesowych. Wypukłość nie wymaga ani wyboru początku układu
+współrzędnych, ani iloczynu skalarnego. W następnym rozdziale
+uzupełnimy jej opis o pojęcia topologiczne.
+
+Korzystamy z pojęć przestrzeni afinicznej, kombinacji afinicznej
+i niezależności afinicznej wprowadzonych w
+\atlasref{GMK-42::gmk:ch:afiniczna}{GMK-42: przestrzenie afiniczne i przekształcenia}.
+Nie odtwarzamy teorii przekształceń afinicznych z geometrii Kleina.
+Wyodrębniamy natomiast ich własności związane z dodatniością
+współczynników kombinacji.
+
+\section{Odcinki i definicja wypukłości}
+
+Niech \(A\) będzie niepustą rzeczywistą przestrzenią afiniczną nad
+przestrzenią wektorową \(V\) o wymiarze \(n\geq 0\).
+Dla \(x,y\in A\) zapis \(y-x\) oznacza jedyny wektor przesuwający
+\(x\) na \(y\). Jeżeli \(x_1,\ldots,x_m\in A\) oraz
+\(\lambda_1,\ldots,\lambda_m\in\mathbb R\) spełniają
+\(\sum_{i=1}^{m}\lambda_i=1\), to ich kombinację afiniczną
+definiujemy jako
+\[
+ \sum_{i=1}^{m}\lambda_i x_i
+ :=o+\sum_{i=1}^{m}\lambda_i(x_i-o)\in A,
+\]
+gdzie \(o\in A\) jest dowolnym punktem. Własność
+\(\sum_{i=1}^{m}\lambda_i=1\) gwarantuje niezależność wyniku od
+wyboru \(o\): po zastąpieniu go przez \(o'=o+v\) suma wektorów
+zmniejsza się o \(v\), a punkt początkowy przesuwa się o \(v\).
+
+\begin{definicja}[Odcinek i zbiór wypukły]
+\label{gwy:def:convex}
+Dla \(x,y\in A\) określamy odcinek
+\[
+ [x,y]=\{(1-t)x+ty:t\in[0,1]\}.
+\]
+Zbiór \(C\subseteq A\) nazywamy \emph{wypukłym}, jeżeli
+\[
+ \forall x,y\in C\ \forall t\in[0,1]\qquad
+ (1-t)x+ty\in C.
+\]
+Punkty \(x,y\) nie muszą być różne. W szczególności zbiór pusty,
+każdy zbiór jednopunktowy oraz cała przestrzeń \(A\) są wypukłe.
+\end{definicja}
+
+\begin{przyklad}[Odcinki, półprzestrzenie i kule]
+\label{gwy:ex:basic-convex}
+Każda podprzestrzeń afiniczna \(B\subseteq A\) jest wypukła:
+pisząc \(B=b+W\), gdzie \(W\subseteq V\) jest podprzestrzenią
+wektorową, otrzymujemy
+\[
+ (1-t)(b+u)+t(b+w)=b+(1-t)u+tw\in b+W
+\]
+dla \(u,w\in W\), \(t\in[0,1]\). W \(\mathbb R^n\) dla
+\(a\in\mathbb R^n\setminus\{0\}\), \(\beta\in\mathbb R\)
+półprzestrzeń domknięta
+\(\{x\in\mathbb R^n:\langle a,x\rangle\leq\beta\}\)
+jest wypukła, ponieważ liniowość iloczynu skalarnego daje
+\[
+ \langle a,(1-t)x+ty\rangle
+ =(1-t)\langle a,x\rangle+t\langle a,y\rangle\leq\beta.
+\]
+Dla nierówności ostrej argument przebiega tak samo: obie wartości
+są mniejsze od \(\beta\), więc ich kombinacja wypukła również.
+
+W przestrzeni unormowanej \((\mathbb R^n,\|\cdot\|)\), dla
+\(c\in\mathbb R^n\) i \(r\geq0\), kula domknięta
+\(\overline B(c,r)=\{x:\|x-c\|\leq r\}\) jest wypukła, gdyż
+\[
+ \|(1-t)x+ty-c\|
+ \leq(1-t)\|x-c\|+t\|y-c\|\leq r.
+\]
+Kula otwarta o promieniu \(r>0\) jest wypukła na mocy
+identycznego oszacowania z nierównością ostrą.
+\end{przyklad}
+
+\begin{przyklad}[Brzeg kuli a kula]
+\label{gwy:ex:sphere-not-convex}
+W \(\mathbb R^n\), \(n\geq1\), sfera euklidesowa o środku \(c\)
+i promieniu \(r>0\) nie jest wypukła. Dla dowolnego wektora
+jednostkowego \(u\) punkty \(c-ru\) i \(c+ru\) należą do sfery,
+ale ich środek \(c\) już nie. Podobnie pierścień
+\(\{x\in\mathbb R^2:r\leq\|x\|_2\leq R\}\), gdzie
+\(0<r\leq R\), nie jest wypukły. O wypukłości nie rozstrzyga
+zatem sam kształt brzegu zewnętrznego.
+\end{przyklad}
+
+\begin{center}
+\begin{tikzpicture}[scale=1.05]
+ \fill[blue!12] (-2.5,-.4) ellipse (1.3 and .88);
+ \draw[blue!70!black,thick] (-2.5,-.4) ellipse (1.3 and .88);
+ \coordinate (a) at (-3.35,-.3);
+ \coordinate (b) at (-1.65,-.65);
+ \draw[blue!70!black,thick] (a)--(b);
+ \fill (a) circle (1.5pt) node[above left] {$x$};
+ \fill (b) circle (1.5pt) node[below right] {$y$};
+ \node at (-2.5,-1.7) {zbiór wypukły};
+ \fill[orange!20,even odd rule] (1.5,-.4) circle (1.15) (1.5,-.4) circle (.52);
+ \draw[orange!75!black,thick] (1.5,-.4) circle (1.15) (1.5,-.4) circle (.52);
+ \draw[thick] (.6,-.4)--(2.4,-.4);
+ \draw[red!80!black,very thick,dashed] (.98,-.4)--(2.02,-.4);
+ \fill (.6,-.4) circle (1.5pt) node[above] {$x$};
+ \fill (2.4,-.4) circle (1.5pt) node[above] {$y$};
+ \node at (1.5,-1.7) {zbiór niewypukły};
+\end{tikzpicture}
+\end{center}
+\noindent Przerywany fragment odcinka po prawej stronie nie należy
+do pierścienia.
+
+\section{Kombinacje wypukłe wielu punktów}
+
+\begin{definicja}[Kombinacja wypukła]
+\label{gwy:def:convex-combination}
+Dla \(m\geq1\) kombinację afiniczną \(\sum_{i=1}^{m}\lambda_i x_i\)
+nazywamy kombinacją wypukłą, gdy
+\[
+ \lambda_i\geq0\quad (i=1,\ldots,m),\qquad
+ \sum_{i=1}^{m}\lambda_i=1.
+\]
+Zbiór dopuszczalnych współczynników
+\[
+ \Delta_{m-1}=
+ \left\{\lambda\in\mathbb R^m:\lambda_i\geq0\ (i=1,\ldots,m),
+                 \ \sum_{i=1}^{m}\lambda_i=1\right\}
+\]
+nazywamy sympleksem standardowym. Współczynniki zerowe są
+dopuszczalne, więc nie wszystkie punkty muszą uczestniczyć
+w kombinacji z dodatnią wagą.
+\end{definicja}
+
+\begin{twierdzenie}[Charakterystyka przez kombinacje skończone]
+\label{gwy:thm:finite-combinations}
+Zbiór \(C\subseteq A\) jest wypukły wtedy i tylko wtedy, gdy
+dla dowolnego \(m\geq1\), dowolnych punktów
+\(x_1,\ldots,x_m\in C\) i dowolnego
+\(\lambda\in\Delta_{m-1}\) mamy
+\(\sum_{i=1}^{m}\lambda_i x_i\in C\).
+\end{twierdzenie}
+\begin{proof}
+W jedną stronę wystarczy wziąć \(m=2\).
+Załóżmy teraz, że \(C\) jest wypukły. Przeprowadzamy dowód
+przez indukcję względem \(m\). Dla \(m=1\) mamy \(\lambda_1=1\),
+więc teza jest oczywista. Niech \(m\geq2\) i niech teza
+zachodzi dla \(m-1\). Jeżeli \(\lambda_m=1\), to z nieujemności
+pozostałych współczynników wynika \(\lambda_i=0\) dla \(i<m\),
+a kombinacja jest równa \(x_m\in C\). Jeżeli \(\lambda_m<1\),
+połóżmy
+\[
+ s=1-\lambda_m>0,\qquad
+ z=\sum_{i=1}^{m-1}\frac{\lambda_i}{s}x_i.
+\]
+Współczynniki w ostatniej kombinacji są nieujemne i sumują się do
+\(1\), więc z założenia indukcyjnego \(z\in C\). Z wypukłości
+\(C\) wynika
+\[
+ (1-\lambda_m)z+\lambda_m x_m
+ =\sum_{i=1}^{m}\lambda_i x_i\in C.
+\]
+Równość kombinacji można sprawdzić po wyborze dowolnego punktu
+początkowego \(o\in A\); obie strony mają ten sam wektor względem
+\(o\).
+\end{proof}
+
+\begin{uwaga}[Wypukłość względem środków]
+\label{gwy:rem:midpoint}
+Warunek \((x+y)/2\in C\) dla wszystkich \(x,y\in C\) nie
+wystarcza bez dodatkowych założeń do wypukłości.
+Zbiór \(\mathbb Q\subseteq\mathbb R\) spełnia ten warunek, lecz
+odcinek \([0,1]\) zawiera liczby niewymierne. Jeżeli jednak
+\(C\subseteq\mathbb R^n\) jest domknięty i zawiera środki wszystkich
+swoich odcinków, to jest wypukły. Ustalmy \(x,y\in C\).
+Indukcja względem \(k\geq0\) pokazuje, że punkty
+\((1-j/2^k)x+(j/2^k)y\) należą do \(C\) dla
+\(0\leq j\leq 2^k\): dla parzystego \(j\) jest to punkt
+z poprzedniego etapu, a dla nieparzystego \(j\) jest to środek
+dwóch sąsiednich punktów z poprzedniego etapu.
+Dla dowolnego \(t\in[0,1]\) wybieramy
+\(j_k=\lfloor2^kt\rfloor\), więc \(j_k/2^k\to t\).
+Domkniętość \(C\) daje \((1-t)x+ty\in C\).
+\end{uwaga}
+
+\section{Konstrukcje zachowujące wypukłość}
+
+\begin{twierdzenie}[Przecięcia i iloczyny]
+\label{gwy:thm:convex-operations}
+Niech \((C_i)_{i\in I}\) będzie dowolną rodziną zbiorów wypukłych
+w \(A\). Wówczas \(\bigcap_{i\in I} C_i\) jest wypukły
+(dla \(I=\varnothing\) przyjmujemy, że przecięcie jest równe \(A\)).
+Jeżeli \(D\) jest zbiorem wypukłym w przestrzeni afinicznej \(B\),
+to \(C\times D\subseteq A\times B\) jest wypukły dla każdego
+wypukłego \(C\subseteq A\).
+\end{twierdzenie}
+\begin{proof}
+Jeżeli \(x,y\in\bigcap_{i\in I} C_i\), to dla każdego \(i\in I\)
+wypukłość \(C_i\) gwarantuje, że \((1-t)x+ty\in C_i\) dla
+każdego \(t\in[0,1]\). Zatem punkt należy do przecięcia.
+Gdy \(I\) jest pusty, teza wynika z wypukłości \(A\).
+W przestrzeni iloczynowej kombinacje afiniczne obliczamy
+składowo. Dla \((x_1,y_1),(x_2,y_2)\in C\times D\) i
+\(t\in[0,1]\) mamy
+\[
+ ((1-t)x_1+tx_2,(1-t)y_1+ty_2)\in C\times D,
+\]
+co kończy dowód.
+\end{proof}
+
+\begin{twierdzenie}[Obrazy i przeciwobrazy afiniczne]
+\label{gwy:thm:affine-images}
+Niech \(T:A\to B\) będzie odwzorowaniem afinicznym rzeczywistych
+przestrzeni afinicznych. Dla każdego wypukłego \(C\subseteq A\)
+zbiór \(T(C)\) jest wypukły, a dla każdego wypukłego
+\(D\subseteq B\) zbiór \(T^{-1}(D)\) jest wypukły.
+\end{twierdzenie}
+\begin{proof}
+Dla \(x,y\in A\) i \(t\in[0,1]\) zachodzi
+\(T((1-t)x+ty)=(1-t)T(x)+tT(y)\), ponieważ
+\(T\) jest afiniczne. Jeśli \(u,v\in T(C)\), to istnieją
+\(x,y\in C\) takie, że \(u=T(x)\), \(v=T(y)\).
+Wtedy \((1-t)u+tv=T((1-t)x+ty)\in T(C)\).
+Jeśli natomiast \(x,y\in T^{-1}(D)\), to \(T(x),T(y)\in D\)
+oraz \(T((1-t)x+ty)\in D\), skąd \((1-t)x+ty\in T^{-1}(D)\).
+Nie jest potrzebna ani różnowartościowość, ani suriektywność \(T\).
+\end{proof}
+
+\begin{przyklad}[Układy nierówności i rzut]
+\label{gwy:ex:systems-projection}
+Dla \(M\in\mathbb R^{m\times n}\), \(b\in\mathbb R^m\),
+\(m\geq1\), zbiór
+\(P=\{x\in\mathbb R^n:Mx\leq b\}\), gdzie nierówności
+rozumiemy współrzędnie, jest przecięciem półprzestrzeni lub
+zbiorów pustych bądź całej przestrzeni (dla zerowych wierszy).
+Jest więc wypukły. Na przykład
+\[
+ P=\{(x,y)\in\mathbb R^2:x\geq0,\ y\geq0,\ x+2y\leq2\}.
+\]
+Rzut na pierwszą oś to odcinek \([0,2]\): każda pierwsza
+współrzędna należy do tego odcinka, a dla każdego \(x\in[0,2]\)
+punkt \((x,0)\) należy do \(P\). Wypukłość rzutu wynika również
+z Twierdzenia~\ref{gwy:thm:affine-images}.
+\end{przyklad}
+
+\begin{przyklad}[Brak wypukłości sumy zbiorów w sensie teoriomnogościowym]
+\label{gwy:ex:union}
+Suma zbiorów wypukłych nie musi być wypukła: w \(\mathbb R\)
+zbiory \([0,1]\) i \([2,3]\) są wypukłe, ale ich suma nie zawiera
+środka punktów \(1\) i \(2\). Nawet niepuste przecięcie nie
+wystarcza: dwa odcinki \([(0,0),(1,0)]\) i \([(0,0),(0,1)]\)
+mają wspólny punkt, ale ich suma nie zawiera punktu
+\((1/2,1/2)\).
+Nie należy mylić sumy zbiorów \(C\cup D\) z sumą Minkowskiego
+\(C+D\), którą omówimy w dalszej części skryptu.
+\end{przyklad}
+
+\section{Otoczka wypukła i otoczka afiniczna}
+
+\begin{definicja}[Otoczki zbioru]
+\label{gwy:def:hulls}
+Dla \(S\subseteq A\) definiujemy
+\[
+ \operatorname{conv}S
+ =\bigcap\{C\subseteq A:C\text{ jest wypukły i }S\subseteq C\}.
+\]
+Otoczka afiniczna \(\operatorname{aff}S\) to przecięcie
+wszystkich podprzestrzeni afinicznych zawierających \(S\),
+gdy \(S\ne\varnothing\). Przyjmujemy osobno
+\(\operatorname{aff}\varnothing=\varnothing\).
+Rodzina występująca w definicji otoczki wypukłej jest niepusta,
+ponieważ \(A\) jest wypukła i zawiera \(S\).
+\end{definicja}
+
+\begin{twierdzenie}[Opis otoczki wypukłej]
+\label{gwy:thm:convex-hull-formula}
+Dla dowolnego \(S\subseteq A\) zachodzi
+\[
+ \operatorname{conv}S
+ =\bigcup_{m=1}^{\infty}
+ \left\{\sum_{i=1}^{m}\lambda_i x_i:
+        x_1,\ldots,x_m\in S,\ \lambda\in\Delta_{m-1}\right\}.
+\]
+W szczególności \(\operatorname{conv}\varnothing=\varnothing\).
+\end{twierdzenie}
+\begin{proof}
+Oznaczmy zbiór po prawej stronie przez \(H\).
+Zachodzi \(S\subseteq H\), gdyż można wziąć \(m=1\).
+Każdy zbiór wypukły zawierający \(S\) zawiera wszystkie takie
+kombinacje na mocy Twierdzenia~\ref{gwy:thm:finite-combinations}.
+Stąd \(H\subseteq\operatorname{conv}S\).
+
+Aby uzyskać przeciwną inkluzję, wykażemy wypukłość \(H\).
+Niech \(p=\sum_{i=1}^{m}\lambda_i x_i\in H\),
+\(q=\sum_{j=1}^{k}\mu_j y_j\in H\) i \(t\in[0,1]\).
+Mamy
+\[
+ (1-t)p+tq
+ =\sum_{i=1}^{m}(1-t)\lambda_i x_i+
+   \sum_{j=1}^{k}t\mu_j y_j.
+\]
+Wszystkie punkty należą do \(S\), wszystkie współczynniki
+są nieujemne, a ich suma wynosi
+\((1-t)\sum_{i=1}^{m}\lambda_i+t\sum_{j=1}^{k}\mu_j=1\).
+Zatem \((1-t)p+tq\in H\).
+Z minimalności przecięcia definiującego otoczkę wynika
+\(\operatorname{conv}S\subseteq H\).
+Dla \(S=\varnothing\) obie strony są puste.
+\end{proof}
+
+\begin{wniosek}[Własności operatora otoczki]
+\label{gwy:cor:hull-operator}
+Dla \(S,T\subseteq A\) zachodzą:
+\[
+ S\subseteq\operatorname{conv}S,\qquad
+ S\subseteq T\ \Longrightarrow\
+ \operatorname{conv}S\subseteq\operatorname{conv}T,\qquad
+ \operatorname{conv}(\operatorname{conv}S)=\operatorname{conv}S.
+\]
+Ponadto dla afinicznego \(F:A\to B\) mamy
+\(F(\operatorname{conv}S)=\operatorname{conv}F(S)\).
+\end{wniosek}
+\begin{proof}
+Pierwsza własność wynika z definicji. Dla drugiej
+\(\operatorname{conv}T\) jest zbiorem wypukłym zawierającym
+\(S\), więc zawiera \(\operatorname{conv}S\).
+Trzecia wynika z wypukłości \(\operatorname{conv}S\) i pierwszej
+własności. Aby wykazać ostatnią równość, zauważmy, że
+\(F(\operatorname{conv}S)\) jest wypukły i zawiera \(F(S)\), więc
+zawiera jego otoczkę. Przeciwnie, dla każdego punktu
+\(x=\sum_{i=1}^{m}\lambda_i x_i\in\operatorname{conv}S\),
+gdzie \(x_i\in S\), \(\lambda\in\Delta_{m-1}\), afiniczność daje
+\(F(x)=\sum_{i=1}^{m}\lambda_i F(x_i)\in\operatorname{conv}F(S)\).
+Jeżeli \(S=\varnothing\), obie strony są puste.
+\end{proof}
+
+\begin{twierdzenie}[Otoczki afiniczne i ich wymiar]
+\label{gwy:thm:affine-dimension}
+Niech \(S\subseteq A\) będzie niepusty i niech \(p\in S\).
+Wówczas
+\[
+ \operatorname{aff}S=p+\operatorname{span}\{x-p:x\in S\},
+ \qquad \operatorname{aff}(\operatorname{conv}S)
+ =\operatorname{aff}S.
+\]
+Wymiar zbioru \(S\) w sensie afinicznym definiujemy jako
+\(\dim\operatorname{aff}S\); jest on równy wymiarowi przestrzeni
+liniowej \(\operatorname{span}\{x-p:x\in S\}\).
+\end{twierdzenie}
+\begin{proof}
+Zbiór \(p+\operatorname{span}\{x-p:x\in S\}\) jest
+podprzestrzenią afiniczną zawierającą \(S\).
+Każda podprzestrzeń afiniczna \(B\) zawierająca \(S\) zawiera
+\(p\), więc jest postaci \(p+W\) dla podprzestrzeni wektorowej
+\(W\subseteq V\). Dla \(x\in S\) mamy \(x-p\in W\),
+więc \(\operatorname{span}\{x-p:x\in S\}\subseteq W\).
+Daje to pierwszą równość.
+
+Ponieważ \(S\subseteq\operatorname{conv}S\), otrzymujemy
+\(\operatorname{aff}S\subseteq
+\operatorname{aff}(\operatorname{conv}S)\).
+Z drugiej strony \(\operatorname{aff}S\) jest wypukła
+i zawiera \(S\), więc
+\(\operatorname{conv}S\subseteq\operatorname{aff}S\).
+Minimalność otoczki afinicznej daje odwrotną inkluzję.
+Zatem wymiar nie zależy od wyboru punktu \(p\).
+\end{proof}
+
+\begin{wniosek}[Kombinacje afiniczne a wypukłe]
+\label{gwy:cor:affine-hull-formula}
+Dla niepustego \(S\subseteq A\) otoczka afiniczna składa się
+dokładnie ze skończonych kombinacji afinicznych punktów \(S\),
+bez warunku nieujemności współczynników.
+\end{wniosek}
+\begin{proof}
+Każda podprzestrzeń afiniczna zawierająca \(S\) zawiera
+wszystkie takie kombinacje, więc należą one do
+\(\operatorname{aff}S\). Niech \(p\in S\).
+Na mocy Twierdzenia~\ref{gwy:thm:affine-dimension} każdy
+\(x\in\operatorname{aff}S\) ma postać
+\(x=p+\sum_{j=1}^{k}a_j(x_j-p)\) dla \(k\geq0\),
+\(x_j\in S\), \(a_j\in\mathbb R\).
+Stąd
+\[
+ x=\left(1-\sum_{j=1}^{k}a_j\right)p+\sum_{j=1}^{k}a_jx_j.
+\]
+Suma współczynników jest równa \(1\), choć nie muszą one
+być nieujemne. Dla \(k=0\) przyjmujemy sumę pustą równą zeru
+i otrzymujemy \(x=p\).
+\end{proof}
+
+\begin{wniosek}[Punkty afinicznie niezależne]
+\label{gwy:cor:affine-independent}
+Jeśli \(S\ne\varnothing\) i \(d=\dim\operatorname{aff}S\), to
+istnieją \(p_0,\ldots,p_d\in S\) afinicznie niezależne,
+których otoczka afiniczna jest równa \(\operatorname{aff}S\).
+Nie istnieje \(d+2\) afinicznie niezależnych punktów w \(S\).
+\end{wniosek}
+\begin{proof}
+Wybierzmy \(p_0\in S\). Rodzina wektorów
+\(\{x-p_0:x\in S\}\) rozpina \(d\)-wymiarową przestrzeń
+z Twierdzenia~\ref{gwy:thm:affine-dimension}. Z rodziny
+rozpinającej skończenie wymiarową przestrzeń można wybrać bazę
+\(p_1-p_0,\ldots,p_d-p_0\) (dla \(d=0\) jest to baza pusta).
+Punkty \(p_0,\ldots,p_d\) są z definicji afinicznie niezależne,
+a ich otoczka afiniczna jest równa \(\operatorname{aff}S\).
+Gdyby w \(S\) istniało \(d+2\) punktów afinicznie niezależnych,
+to \(d+1\) różnic względem pierwszego punktu byłoby liniowo
+niezależnych w \(d\)-wymiarowej przestrzeni, co jest niemożliwe.
+\end{proof}
+
+\begin{przyklad}[Wymiar zależy od otoczki, nie od liczby punktów]
+\label{gwy:ex:affine-dimension}
+Niech
+\[
+ S=\{(0,0,1),(1,0,1),(0,1,1),(1,1,1)\}\subset\mathbb R^3.
+\]
+Różnice względem \((0,0,1)\) rozpinają płaszczyznę wektorową
+\(\mathbb R^2\times\{0\}\), więc
+\(\operatorname{aff}S=\mathbb R^2\times\{1\}\) i
+\(\dim\operatorname{aff}S=2\). Otoczka wypukła jest kwadratem
+\[
+ \operatorname{conv}S=[0,1]\times[0,1]\times\{1\}.
+\]
+Istotnie, punkt \((x,y,1)\) z tego kwadratu jest kombinacją
+czterech wymienionych wierzchołków o współczynnikach
+\((1-x)(1-y),\ x(1-y),\ (1-x)y,\ xy\); są nieujemne
+i sumują się do \(1\). Odwrotna inkluzja wynika z wypukłości
+kwadratu. Wymiar afiniczny kwadratu wynosi \(2\), choć cała
+przestrzeń otaczająca ma wymiar \(3\).
+\end{przyklad}
+
+\section{Sympleksy i przypadek skończonej liczby punktów}
+
+\begin{definicja}[Sympleks afiniczny]
+\label{gwy:def:simplex}
+Dla afinicznie niezależnych punktów \(p_0,\ldots,p_d\in A\)
+zbiór \(\operatorname{conv}\{p_0,\ldots,p_d\}\)
+nazywamy \(d\)-wymiarowym sympleksem afinicznym.
+Dla \(d=0\) jest to punkt, dla \(d=1\) odcinek, dla \(d=2\)
+niezdegenerowany trójkąt, dla \(d=3\) niezdegenerowany
+czworościan.
+\end{definicja}
+
+\begin{twierdzenie}[Współrzędne barycentryczne i wypukłość]
+\label{gwy:thm:simplex-barycentric}
+Niech \(p_0,\ldots,p_d\in A\) będą afinicznie niezależne.
+Każdy punkt \(x\in\operatorname{aff}\{p_0,\ldots,p_d\}\)
+ma jednoznaczne współrzędne barycentryczne:
+\[
+ x=\sum_{i=0}^{d}\lambda_i p_i,\qquad
+ \lambda_i\in\mathbb R,\qquad \sum_{i=0}^{d}\lambda_i=1.
+\]
+Punkt \(x\) należy do sympleksu \(\operatorname{conv}\{p_0,\ldots,p_d\}\)
+wtedy i tylko wtedy, gdy \(\lambda_i\geq0\) dla każdego \(i\).
+\end{twierdzenie}
+\begin{proof}
+Wektory \(p_1-p_0,\ldots,p_d-p_0\) są liniowo niezależne
+i rozpinają przestrzeń kierunków otoczki afinicznej.
+Każdy \(x\) z tej otoczki ma zatem jednoznaczny zapis
+\(x-p_0=\sum_{i=1}^{d}\lambda_i(p_i-p_0)\).
+Kładąc \(\lambda_0=1-\sum_{i=1}^{d}\lambda_i\),
+otrzymujemy żądane współrzędne i ich jednoznaczność.
+
+Gdy wszystkie \(\lambda_i\geq0\), punkt jest kombinacją
+wypukłą wierzchołków, więc należy do sympleksu.
+Gdy \(x\) należy do sympleksu, Twierdzenie~\ref{gwy:thm:convex-hull-formula}
+przedstawia go jako skończoną kombinację wypukłą
+wierzchołków. Sumując współczynniki przypisane temu samemu
+wierzchołkowi (i przypisując \(0\) niewystępującym), dostajemy
+\(d+1\) nieujemnych współczynników o sumie \(1\).
+Jednoznaczność współrzędnych barycentrycznych daje, że
+są to właśnie \(\lambda_0,\ldots,\lambda_d\).
+\end{proof}
+
+W szczególności zbiór \(\Delta_{m-1}\) z
+Definicji~\ref{gwy:def:convex-combination} jest rzeczywiście
+\((m-1)\)-wymiarowym sympleksem: wektory standardowej bazy
+\(e_1,\ldots,e_m\in\mathbb R^m\) są afinicznie niezależne,
+ponieważ \(e_1-e_m,\ldots,e_{m-1}-e_m\) są liniowo niezależne
+(pierwszych \(m-1\) współrzędnych kombinacji tych wektorów
+odczytuje dokładnie jej współczynniki).
+Dla \(m=1\) rodzina różnic jest pusta.
+Ponadto \(\sum_{i=1}^{m}\lambda_i e_i=(\lambda_1,\ldots,\lambda_m)\),
+co pokazuje, że \(\Delta_{m-1}=\operatorname{conv}\{e_1,\ldots,e_m\}\).
+
+W odniesieniu do trójkąta afinicznego interpretację znaków
+współrzędnych barycentrycznych omówiono w
+\atlasref{GMK-43::gmk:thm:afin-bary-znaki}{GMK-43: znaki współrzędnych barycentrycznych}.
+Powyższe rozumowanie działa w każdym skończonym wymiarze.
+
+\begin{przyklad}[Rozpoznawanie punktów trójkąta]
+\label{gwy:ex:barycentric}
+Dla \(p_0=(0,0)\), \(p_1=(2,0)\), \(p_2=(0,3)\) współrzędne
+barycentryczne punktu \((x,y)\) wynoszą
+\[
+ \lambda_0=1-\frac{x}{2}-\frac{y}{3},\qquad
+ \lambda_1=\frac{x}{2},\qquad\lambda_2=\frac{y}{3}.
+\]
+Punkt \((1,1)\) należy do trójkąta, gdyż jego współrzędne
+wynoszą \((1/6,1/2,1/3)\). Punkt \((2,1)\) nie należy,
+bo jego pierwsza współrzędna barycentryczna jest równa \(-1/3\).
+Trójkąt jest dokładnie zbiorem
+\(\{(x,y):x\geq0,\ y\geq0,\ x/2+y/3\leq1\}\).
+\end{przyklad}
+
+\begin{twierdzenie}[Otoczka skończonego zbioru jest zwarta]
+\label{gwy:thm:finite-hull-compact}
+Niech \(A\) będzie skończenie wymiarową rzeczywistą
+przestrzenią afiniczną wyposażoną w topologię euklidesową.
+Jeżeli \(S\subseteq A\) jest skończony, to
+\(\operatorname{conv}S\) jest zwarty.
+\end{twierdzenie}
+\begin{proof}
+Dla zbioru pustego wynik jest natychmiastowy. Niech
+\(S=\{p_1,\ldots,p_m\}\), \(m\geq1\).
+Sumując współczynniki każdego z powtarzających się punktów,
+jak w poprzednim dowodzie, otrzymujemy
+\[
+ \operatorname{conv}S
+ =\left\{\sum_{i=1}^{m}\lambda_i p_i:\lambda\in\Delta_{m-1}\right\}.
+\]
+Sympleks standardowy \(\Delta_{m-1}\subseteq\mathbb R^m\)
+jest domknięty jako przecięcie domkniętych półprzestrzeni
+i hiperpłaszczyzny; jest ograniczony, gdyż
+\(0\leq\lambda_i\leq1\) dla każdego \(i\). Twierdzenie
+Heinego--Borela daje jego zwartość.
+Po wyborze punktu początkowego \(o\in A\) odwzorowanie
+\(\Phi:\Delta_{m-1}\to A\), określone przez
+\(\Phi(\lambda)=o+\sum_{i=1}^{m}\lambda_i(p_i-o)\),
+jest ciągłe jako ograniczenie odwzorowania afinicznego
+z \(\mathbb R^m\). Jego obraz jest równy rozważanej otoczce.
+Ciągły obraz zbioru zwartego jest zwarty.
+\end{proof}
+
+\begin{center}
+\begin{tikzpicture}[scale=1.15]
+ \coordinate (a) at (0,0);
+ \coordinate (b) at (3.4,0.2);
+ \coordinate (c) at (2.9,1.8);
+ \coordinate (d) at (1.2,2.4);
+ \coordinate (e) at (-.5,1.15);
+ \fill[blue!11] (a)--(b)--(c)--(d)--(e)--cycle;
+ \draw[thick,blue!70!black] (a)--(b)--(c)--(d)--(e)--cycle;
+ \foreach \p in {a,b,c,d,e} \fill[blue!70!black] (\p) circle (2pt);
+ \foreach \x/\y in {0.5/0.8,1.6/1.35,2.3/0.55}
+   \fill[blue!70!black] (\x,\y) circle (2pt);
+ \node at (1.43,-.45) {$\operatorname{conv} S$};
+\end{tikzpicture}
+\end{center}
+\noindent Otoczka wypukła ośmiu wskazanych punktów jest
+pięciokątem; trzy punkty wewnętrzne nie zmieniają jej kształtu.
+
+\begin{przyklad}[Domknięty zbiór o niedomkniętej otoczce]
+\label{gwy:ex:nonclosed-hull}
+Rozważmy domknięty zbiór
+\[
+ S=\{(x,y)\in\mathbb R^2:|x|\geq1,\ |x|y=1\}.
+\]
+Domkniętość wynika z ciągłości funkcji
+\((x,y)\mapsto|x|\) oraz \((x,y)\mapsto |x|y\).
+Każdy punkt \(S\) ma dodatnią drugą współrzędną, a każda
+kombinacja wypukła skończonej liczby takich punktów również
+ma dodatnią drugą współrzędną: co najmniej jeden współczynnik
+jest dodatni. Zatem \((0,0)\notin\operatorname{conv}S\).
+Jednak dla \(k\in\mathbb N\setminus\{0\}\) punkty
+\((k,1/k)\) i \((-k,1/k)\) należą do \(S\), więc ich środek
+\((0,1/k)\) należy do \(\operatorname{conv}S\).
+Ciąg tych środków jest zbieżny do \((0,0)\).
+Przykład pokazuje, że zwykła otoczka wypukła zbioru domkniętego
+nie musi być domknięta. Otoczkę domkniętą wprowadzimy
+w następnym rozdziale.
+\end{przyklad}
+
+\section{Podsumowanie konstrukcji}
+
+Wypukłość jest własnością afiniczną, a wymiar opisuje najmniejszą
+podprzestrzeń afiniczną zawierającą zbiór. Otoczka wypukła zawiera
+dokładnie skończone kombinacje wypukłe punktów wyjściowych,
+przy czym dla danej reprezentacji dopuszczamy współczynniki zerowe.
+Nie utożsamiamy otoczki wypukłej i jej domknięcia ani wymiaru
+afinicznego i wymiaru przestrzeni otaczającej. Pojęcia te będą
+podstawą definicji wnętrza względnego, opisów zbiorów przez
+hiperpłaszczyzny oraz dalszej teorii wielościanów.

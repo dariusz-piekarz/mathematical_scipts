@@ -1,0 +1,9 @@
+# DG/TD — etap 1 migracji (16.12.2026)
+
+Pakiet nieaktywny, zbudowany z ITER6 `bfcfeb1378cf5aabe3c10f37cc0008afc1bf091e`. Zawiera 20 surowych źródeł rozdziałów (DG, TD i mieszany R28) oraz zależny rysunek, wszystkie jako te same bloby Git co źródła. Nie są gotowymi docelowymi rozdziałami ani kompilowalnym tomem. Identyfikatory są tymczasowe. `routing.json` mapuje 39 źródeł i 265 wykrytych sekcji do proponowanych właścicieli, z liniami, etykietami i blobami. `dg_at_label_comparison.json` rozlicza mechanicznie 303 wspólne wystąpienia etykiet: 45 identycznych fragmentów, 202 różne, 56 nienależących do rozpoznanej jednostki. 111 etykiet w porównanych DG05–10/17 nie ma odpowiednika w tych parach. Nie oznacza to 111 nowych twierdzeń. Nie wolno usuwać różniących się ani niepowiązanych fragmentów bez odczytu ich kontekstu.
+
+Katalog aktywny i rejestry pozostają bez zmian. Brak formalnego E3/DG-01/R3/S3/CI/PDF dla pakietu. Następnie: rozliczenie DG05–06 i wspólnych jednostek z AA/AP/CAT/AT03, jednorazowa ocena delty zamiast ponownego pełnego audytu. Zachować odsyłacze i stabilne etykiety, dokonać migracji atomowo dopiero po uzgodnieniu właścicieli. R29a kierowany do GK, R29 do GLR, R30a/R30b do TG3; DG4 i TD4 otrzymują właściwe części R28/R31–36.
+
+## Punkt wznowienia po etapie 10 (17.12.2026)
+
+Pakiety etapów 2–10 są odrębnie opisane w [planie](../../../docs/pl/plan_geometrii_i_topologii_rozniczkowej.md). Ostatni pakiet: [TG3 i dodatki A–C](tg3_appendices/README.md). Rozpoznanie archiwalnych R21–36, R29a/R30a/R30b i dodatków A–C zakończone na poziomie źródeł; preambuła pozostaje w archiwum jako wejście techniczne. Nie uznano tego za faktyczną migrację ani odbiór. Następnie uzgodnić mapy etapów 1–10 (w tym ewentualne podwójne przypisania) i złożyć nieaktywny kandydat DG-01–03. Nie zmieniano aktywnego katalogu, rejestrów i kompilacji.

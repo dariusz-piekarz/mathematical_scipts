@@ -1,0 +1,19 @@
+name: Graph and knot theory - GW06 incidence and cycle spaces
+on:
+  push:
+    branches: [biblioteka-matematyczna-iteracja-6]
+    paths:
+      - 'chapters/pl/graph_and_knot_theory/06-macierze-incydencji-cykle-i-przekroje.tex'
+      - 'tools/tests/test_graph_and_knot_gw06.py'
+      - '.github/workflows/graph-and-knot-gw06.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  models:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: python3 tools/tests/test_graph_and_knot_gw06.py
+      - run: python3 -c 'import sys; sys.path.insert(0,"tools/tests"); import test_graph_and_knot_foundations as m; [f() for f in (m.test_incidence_total_unimodularity,m.test_integral_cycle_bases,m.test_integral_flow_vertices,m.test_integral_boundary_image,m.test_cut_cycle_orthogonality,m.test_hodge_projection)]'
+      - run: python3 tools/tests/test_graph_and_knot_global.py --strict

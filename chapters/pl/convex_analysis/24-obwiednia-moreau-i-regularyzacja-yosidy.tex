@@ -1,0 +1,710 @@
+% AWY-24
+\chapter{Obwiednia Moreau i regularyzacja Yosidy}
+\label{awy:ch:moreau-yosida}
+\providecommand{\atlasref}[2]{#2}
+
+Odwzorowanie proksymalne
+wybiera minimizator funkcji
+z regularyzacją kwadratową.
+Odpowiadająca mu wartość
+minimalna tworzy nową,
+gładką funkcję celu.
+W przypadku ogólnego
+operatora maksymalnie
+monotonicznego analogiczną
+rolę odgrywa regularyzacja
+Yosidy.
+
+\section{Obwiednia Moreau}
+
+\begin{definicja}[Obwiednia Moreau]
+\label{awy:def:moreau-envelope}
+Niech \(H\) będzie rzeczywistą
+przestrzenią Hilberta,
+a \(f:H\to\mathbb R_{+\infty}\)
+właściwą wypukłą funkcją
+półciągłą od dołu.
+Dla \(\lambda>0\)
+obwiednią Moreau nazywamy
+funkcję
+\[
+ e_\lambda f(x)
+   =\inf_{u\in H}
+       \left(f(u)+\frac1{2\lambda}\|x-u\|^2\right),
+                           \qquad x\in H.
+\]
+\end{definicja}
+
+Z Twierdzenia~\ref{awy:thm:prox-resolvent}
+wynika, że dla każdego
+\(x\in H\) infimum jest
+skończone i osiągane
+w dokładnie jednym punkcie
+\(u=\operatorname{prox}_{\lambda f}(x)\).
+Zatem
+\[
+ e_\lambda f(x)
+   =f(\operatorname{prox}_{\lambda f}(x))
+     +\frac1{2\lambda}
+                  \|x-\operatorname{prox}_{\lambda f}(x)\|^2
+\]
+i \(e_\lambda f:H\to\mathbb R\).
+Po podstawieniu \(u=x\)
+do minimalizowanej funkcji
+otrzymujemy również
+\(e_\lambda f(x)\leq f(x)\)
+(także gdy \(f(x)=+\infty\)).
+
+\begin{twierdzenie}[Wypukłość i gładkość obwiedni]
+\label{awy:thm:moreau-smooth-gradient}
+Przy powyższych założeniach
+funkcja \(e_\lambda f\)
+jest wypukła i różniczkowalna
+w sensie Frécheta
+na całym \(H\).
+Jej gradient jest dany wzorem
+\[
+ \nabla e_\lambda f(x)
+       =\frac{x-\operatorname{prox}_{\lambda f}(x)}\lambda.
+\]
+Gradient jest
+\(1/\lambda\)-lipschitzowski.
+Ponadto dla \(p=\nabla e_\lambda f(x)\)
+i każdego \(y\in H\) zachodzi
+\[
+ 0\leq e_\lambda f(y)-e_\lambda f(x)-\langle p,y-x\rangle
+                         \leq\frac1{2\lambda}\|y-x\|^2.
+\]
+\end{twierdzenie}
+\begin{proof}
+Ustalmy \(x\in H\) i
+\(u=\operatorname{prox}_{\lambda f}(x)\).
+Wówczas
+\(p=(x-u)/\lambda\in\partial f(u)\).
+Dla dowolnych \(y,v\in H\)
+nierówność subgradientowa
+daje
+\[
+ f(v)+\frac1{2\lambda}\|y-v\|^2
+ \geq f(u)+\langle p,v-u\rangle
+                  +\frac1{2\lambda}\|y-v\|^2.
+\]
+Prawą stronę zapisujemy
+przez dopełnienie kwadratu:
+\[
+ f(u)+\langle p,y-u\rangle
+   -\frac\lambda2\|p\|^2
+       +\frac1{2\lambda}\|v-y+\lambda p\|^2.
+\]
+Ponieważ \(x-u=\lambda p\),
+trzy pierwsze składniki
+są równe
+\(e_\lambda f(x)+\langle p,y-x\rangle\).
+Biorąc infimum względem \(v\),
+otrzymujemy nierówność dolną.
+Nierówność górna wynika
+z użycia tego samego
+punktu \(u\) jako konkurenta
+w definicji \(e_\lambda f(y)\):
+\begin{align*}
+ e_\lambda f(y)
+ &\leq f(u)+\frac1{2\lambda}\|y-u\|^2\\
+ &= e_\lambda f(x)+\langle p,y-x\rangle
+                         +\frac1{2\lambda}\|y-x\|^2.
+\end{align*}
+Otrzymana obustronna
+nierówność dowodzi
+różniczkowalności Frécheta
+z gradientem \(p\).
+Dowodzi też wypukłości:
+\(e_\lambda f\) jest
+supremum ciągłych
+afinicznych funkcji podpierających
+\[
+ y\mapsto e_\lambda f(x)+\langle p_x,y-x\rangle,
+                   \qquad x\in H,
+\]
+ponieważ każda z nich
+jest nie większa od obwiedni,
+a w \(y=x\) zachodzi równość.
+
+Odwzorowanie
+\(T=\operatorname{prox}_{\lambda f}\)
+jest silnie nieekspansywne
+na mocy
+Twierdzenia~\ref{awy:thm:prox-resolvent}.
+Z Twierdzenia~\ref{awy:thm:firm-nonexp-equivalences}
+wynika nieekspansywność
+\(I-T\).
+Stąd
+\[
+ \|\nabla e_\lambda f(x)-\nabla e_\lambda f(y)\|
+        \leq\frac1\lambda\|x-y\|.
+\]
+\end{proof}
+
+\begin{wniosek}[Minima i silna wypukłość obwiedni]
+\label{awy:cor:moreau-minima-strong}
+Zachodzi
+\[
+ \inf_H e_\lambda f=\inf_H f,
+ \qquad
+ \operatorname*{argmin}_H e_\lambda f
+              =\operatorname*{argmin}_H f.
+\]
+Jeżeli ponadto \(f\)
+jest \(\alpha\)-silnie wypukła
+dla \(\alpha>0\),
+to \(e_\lambda f\)
+jest \(\alpha/(1+\lambda\alpha)\)-silnie
+wypukła.
+\end{wniosek}
+\begin{proof}
+Z nieujemności
+regularyzacji kwadratowej
+mamy \(e_\lambda f(x)\geq\inf_H f\),
+a z poprzedniej obserwacji
+\(e_\lambda f(x)\leq f(x)\).
+Biorąc infimum
+dostajemy pierwszą równość,
+również gdy \(\inf_H f=-\infty\).
+Funkcja \(e_\lambda f\)
+jest wypukła i gładka,
+więc punkt \(x\)
+jest jej globalnym minimizatorem
+wtedy i tylko wtedy,
+gdy \(\nabla e_\lambda f(x)=0\).
+Z formuły gradientu
+jest to równoważne
+\(x=\operatorname{prox}_{\lambda f}(x)\),
+co oznacza minimalność \(f\)
+na mocy Twierdzenia~\ref{awy:thm:prox-resolvent}.
+
+Załóżmy teraz silną
+wypukłość \(f\).
+Ustalmy \(x,y\in H\),
+połóżmy
+\(u=\operatorname{prox}_{\lambda f}(x)\),
+\(v=\operatorname{prox}_{\lambda f}(y)\),
+\(p=(x-u)/\lambda\),
+\(q=(y-v)/\lambda\).
+Wtedy \(p\in\partial f(u)\),
+\(q\in\partial f(v)\).
+Silna monotoniczność
+podróżniczki ze
+Stwierdzenia~\ref{awy:prop:strong-subgradient-monotone}
+daje
+\begin{align*}
+ \langle p-q,x-y\rangle
+ &=\langle p-q,u-v\rangle+\lambda\|p-q\|^2\\
+ &\geq\alpha\|u-v\|^2+\lambda\|p-q\|^2.
+\end{align*}
+Z nierówności
+Cauchy'ego--Schwarza
+dla dwóch składników
+oraz nierówności trójkąta
+otrzymujemy
+\[
+ \|x-y\|^2
+ \leq(1/\alpha+\lambda)
+                (\alpha\|u-v\|^2+\lambda\|p-q\|^2).
+\]
+Istotnie,
+\(x-y=u-v+\lambda(p-q)\),
+więc
+\(\|x-y\|\leq\|u-v\|+\lambda\|p-q\|\),
+a iloczyn skalarny wektorów
+\((1/\sqrt\alpha,\sqrt\lambda)\)
+i \((\sqrt\alpha\|u-v\|,
+\sqrt\lambda\|p-q\|)\)
+jest dokładnie prawą stroną
+tej nierówności trójkąta.
+Stąd
+\[
+ \langle\nabla e_\lambda f(x)-\nabla e_\lambda f(y),x-y\rangle
+            \geq\frac\alpha{1+\lambda\alpha}\|x-y\|^2.
+\]
+Stosujemy kryterium
+silnej wypukłości
+z Twierdzenia~\ref{awy:thm:strong-convex-first-order}.
+\end{proof}
+
+\section{Aproksymacja i dualność}
+
+\begin{twierdzenie}[Aproksymacja funkcji przez obwiednie]
+\label{awy:thm:moreau-pointwise-limit}
+Dla \(0<\lambda<\mu\)
+i każdego \(x\in H\)
+mamy
+\[
+ e_\mu f(x)\leq e_\lambda f(x)\leq f(x).
+\]
+Ponadto
+\[
+ \lim_{\lambda\downarrow0}e_\lambda f(x)=f(x)
+                         \qquad(x\in H),
+\]
+w rozszerzonej prostej
+rzeczywistej.
+Dla \(x\in\operatorname{dom} f\)
+zachodzi również
+\[
+ \lim_{\lambda\downarrow0}
+                 \operatorname{prox}_{\lambda f}(x)=x
+\]
+w normie.
+\end{twierdzenie}
+\begin{proof}
+Nierówności dla obwiedni
+wynikają bezpośrednio
+z porównania składników
+kwadratowych oraz użycia
+konkurenta \(u=x\).
+Ustalmy \(x\) i oznaczmy
+\(L=\lim_{\lambda\downarrow0}e_\lambda f(x)\).
+Z monotoniczności granica istnieje
+i nie jest równa \(-\infty\),
+ponieważ obwiednie
+są skończone.
+Mamy \(L\leq f(x)\).
+Jeżeli \(L=+\infty\),
+równość jest oczywista.
+
+Załóżmy więc \(L<+\infty\).
+Niech \(\lambda_n>0\),
+\(\lambda_n\to0\), a
+\(u_n=\operatorname{prox}_{\lambda_n f}(x)\).
+Z Lematu~\ref{awy:lem:affine-minorant-existence}
+istnieje ciągła afiniczna
+minoranta \(a(u)=\ell(u)+b\)
+funkcji \(f\).
+Oznaczmy \(d_n=\|u_n-x\|\)
+i \(M=\|\ell\|\).
+Z definicji obwiedni
+\[
+ L\geq e_{\lambda_n} f(x)
+       \geq a(x)-Md_n+\frac{d_n^2}{2\lambda_n}.
+\]
+Ponieważ
+\(Md_n\leq d_n^2/(4\lambda_n)+\lambda_n M^2\),
+otrzymujemy
+\[
+ \frac{d_n^2}{4\lambda_n}
+          \leq L-a(x)+\lambda_n M^2.
+\]
+Prawa strona jest
+ograniczona od góry,
+więc \(d_n\to0\).
+Z półciągłości od dołu
+\[
+ f(x)\leq\liminf_n f(u_n)
+      \leq\liminf_n e_{\lambda_n}f(x)=L.
+\]
+Zatem \(L=f(x)\).
+Gdy \(x\in\operatorname{dom}f\),
+mamy \(L=f(x)\in\mathbb R\)
+i powyższy argument
+dla dowolnego ciągu
+\(\lambda_n\to0\)
+daje też silną zbieżność
+odwzorowań proksymalnych.
+\end{proof}
+
+\begin{twierdzenie}[Sprzężenie i dualna identyczność obwiedni]
+\label{awy:thm:moreau-envelope-duality}
+Dla \(\lambda>0\) zachodzą
+identyczności
+\[
+ (e_\lambda f)^*(p)
+      =f^*(p)+\frac\lambda2\|p\|^2
+                                \qquad(p\in H)
+\]
+oraz
+\[
+ e_\lambda f(x)+e_{1/\lambda}f^*(x/\lambda)
+      =\frac1{2\lambda}\|x\|^2
+                                \qquad(x\in H).
+\]
+\end{twierdzenie}
+\begin{proof}
+Obwiednia jest splotem
+infimalnym
+\(f\) i funkcji
+\(h(u)=\|u\|^2/(2\lambda)\).
+Twierdzenie~\ref{awy:thm:infimal-convolution-conjugate}
+daje
+\((f\mathbin{\square}h)^*=f^*+h^*\),
+ponieważ obie funkcje
+są właściwe, wypukłe
+i splot jest właściwy
+(jest skończony).
+Z Twierdzenia~\ref{awy:thm:norm-conjugates}
+mamy \(h^*(p)=\lambda\|p\|^2/2\).
+Otrzymujemy pierwszą równość.
+
+Dla drugiej oznaczmy
+\(u=\operatorname{prox}_{\lambda f}(x)\)
+oraz \(p=(x-u)/\lambda\).
+Rozkład Moreau z
+Twierdzenia~\ref{awy:thm:moreau-decomposition}
+daje
+\(p=\operatorname{prox}_{(1/\lambda)f^*}(x/\lambda)\)
+i \(x=u+\lambda p\).
+Z warunku \(p\in\partial f(u)\)
+wynika
+\(f(u)+f^*(p)=\langle p,u\rangle\).
+Wobec tego
+\begin{align*}
+ e_\lambda f(x)+e_{1/\lambda}f^*(x/\lambda)
+ &=f(u)+\tfrac\lambda2\|p\|^2
+                 +f^*(p)+\tfrac1{2\lambda}\|u\|^2\\
+ &=\langle p,u\rangle
+        +\tfrac\lambda2\|p\|^2+\tfrac1{2\lambda}\|u\|^2\\
+ &=\tfrac1{2\lambda}\|u+\lambda p\|^2
+   =\tfrac1{2\lambda}\|x\|^2.
+\end{align*}
+\end{proof}
+
+\begin{przyklad}[Obwiednia wartości bezwzględnej]
+\label{awy:ex:moreau-huber}
+Dla \(H=\mathbb R\), \(f(x)=|x|\),
+wzór progowania miękkiego
+z Przykładu~\ref{awy:ex:soft-thresholding}
+daje
+\[
+ e_\lambda f(x)=
+ \begin{cases}
+ \displaystyle \frac{x^2}{2\lambda},&|x|\leq\lambda,\\[3pt]
+ |x|-\lambda/2,&|x|>\lambda.
+ \end{cases}
+\]
+Rzeczywiście, w pierwszym
+przypadku minimizator wynosi
+zero, natomiast
+w drugim
+\(u=x-\lambda\operatorname{sgn}(x)\)
+i
+\(f(u)=|x|-\lambda\),
+\(\|x-u\|^2=\lambda^2\).
+Funkcja ta jest
+skalowaną funkcją Hubera:
+kwadratową w otoczeniu zera
+i liniową poza tym otoczeniem.
+Jej pochodna ma postać
+\[
+ (e_\lambda f)'(x)=
+ \begin{cases}
+  -1,&x<-\lambda,\\
+  x/\lambda,&|x|\leq\lambda,\\
+  1,&x>\lambda.
+ \end{cases}
+\]
+W punktach \(\pm\lambda\)
+pochodne obu fragmentów
+są zgodne,
+lecz drugie pochodne
+już nie.
+Obwiednia jest więc
+klasy \(C^1\),
+nie jest jednak klasy \(C^2\)
+na całej prostej.
+\end{przyklad}
+
+\begin{center}
+\begin{minipage}{0.94\linewidth}
+\centering
+\begin{tikzpicture}[x=1.05cm,y=1.05cm,>=stealth]
+\draw[gray!65,->] (-3.15,0)--(3.2,0) node[right] {\(x\)};
+\draw[gray!65,->] (0,-.2)--(0,3.15) node[above] {\(r\)};
+\draw[gray,dashed,very thick] (-2.85,2.85)--(0,0)--(2.85,2.85);
+\node[gray] at (-2.1,2.65) {\(|x|\)};
+\draw[blue!75!black,thick] (-2.8,2.3)--(-1,.5);
+\draw[blue!75!black,thick,domain=-1:1,samples=60] plot (\x,{.5*\x*\x});
+\draw[blue!75!black,thick] (1,.5)--(2.8,2.3);
+\draw[teal!70!black,thick] (-2.8,2.675)--(-.25,.125);
+\draw[teal!70!black,thick,domain=-.25:.25,samples=35] plot (\x,{2*\x*\x});
+\draw[teal!70!black,thick] (.25,.125)--(2.8,2.675);
+\node[blue!75!black] at (2.5,1.65) {\(e_1 f\)};
+\node[teal!70!black] at (1.85,2.1) {\(e_{1/4} f\)};
+\end{tikzpicture}
+
+\small Obwiednie Moreau funkcji wartości bezwzględnej.
+Mniejsza wartość parametru
+daje dokładniejszą aproksymację,
+ale zwiększa stałą Lipschitza gradientu.
+\end{minipage}
+\end{center}
+
+\begin{przyklad}[Regularyzacja funkcji wskaźnikowej]
+\label{awy:ex:moreau-distance}
+Dla niepustego domkniętego
+zbioru wypukłego \(C\subseteq H\)
+i \(f=\iota_C\)
+\[
+ e_\lambda\iota_C(x)=\frac1{2\lambda}d_C(x)^2,
+ \qquad
+ d_C(x)=\inf_{u\in C}\|x-u\|.
+\]
+Z Przykładu~\ref{awy:ex:prox-projection}
+i twierdzenia o gradiencie
+obwiedni
+\[
+ \nabla e_\lambda\iota_C(x)
+          =\frac{x-P_C(x)}\lambda.
+\]
+Kwadrat odległości od \(C\)
+jest zatem różniczkowalny
+na całej przestrzeni Hilberta.
+Nie wymaga to gładkości
+brzegu zbioru \(C\).
+\end{przyklad}
+
+\section{Regularyzacja Yosidy}
+
+\begin{definicja}[Regularyzacja Yosidy]
+\label{awy:def:yosida-approximation}
+Dla maksymalnie monotonicznego
+operatora \(A:H\rightrightarrows H\)
+i \(\lambda>0\)
+regularyzacją Yosidy
+nazywamy operator
+\[
+ A_\lambda=\frac1\lambda(I-J_{\lambda A}):H\to H.
+\]
+\end{definicja}
+
+Jest to jednowartościowe
+odwzorowanie określone
+na całym \(H\).
+Z definicji rezolwenty
+\[
+ A_\lambda(x)\in A(J_{\lambda A}(x)),
+ \qquad x=J_{\lambda A}(x)+\lambda A_\lambda(x).
+\]
+
+\begin{twierdzenie}[Własności ilościowe regularyzacji Yosidy]
+\label{awy:thm:yosida-properties}
+Operator \(A_\lambda\)
+jest \(\lambda\)-ko-koercywny,
+a zatem monotoniczny
+i \(1/\lambda\)-lipschitzowski.
+Jest też maksymalnie monotoniczny
+oraz ma ten sam zbiór zer
+co \(A\).
+Jeżeli \(A=\partial f\)
+dla funkcji z
+Definicji~\ref{awy:def:moreau-envelope},
+to
+\[
+ (\partial f)_\lambda=\nabla e_\lambda f.
+\]
+\end{twierdzenie}
+\begin{proof}
+Z silnej nieekspansywności
+\(J_{\lambda A}\)
+wynika silna nieekspansywność
+\(I-J_{\lambda A}=\lambda A_\lambda\).
+Stąd
+\[
+ \lambda^2\|A_\lambda(x)-A_\lambda(y)\|^2
+ \leq\lambda\langle A_\lambda(x)-A_\lambda(y),x-y\rangle,
+\]
+a dzielenie przez \(\lambda>0\)
+daje ko-koercywność.
+Stwierdzenie~\ref{awy:prop:cocoercivity-relations}
+zapewnia monotoniczność
+oraz stałą Lipschitza.
+Jako operator ciągły,
+monotoniczny na całym \(H\),
+\(A_\lambda\) jest maksymalnie
+monotoniczny na mocy
+Stwierdzenia~\ref{awy:prop:hemicontinuous-maximal}.
+Zero \(A_\lambda(x)=0\)
+oznacza dokładnie
+\(J_{\lambda A}(x)=x\),
+czyli \(0\in A(x)\).
+W przypadku podróżniczki
+ostatnia identyczność
+wynika ze wzoru gradientu
+obwiedni i
+\(J_{\lambda\partial f}=\operatorname{prox}_{\lambda f}\).
+\end{proof}
+
+\begin{twierdzenie}[Silna zbieżność do elementu o najmniejszej normie]
+\label{awy:thm:yosida-minimal-section}
+Niech \(A:H\rightrightarrows H\)
+będzie maksymalnie monotoniczny.
+Dla \(x\in\operatorname{dom}A\)
+niech \(A^0(x)\) oznacza
+jedyny element najmniejszej normy
+w niepustym domkniętym
+wypukłym zbiorze \(A(x)\).
+Wtedy dla \(\lambda>0\)
+\[
+ \|A_\lambda(x)\|\leq\|A^0(x)\|
+\]
+oraz
+\[
+ \lim_{\lambda\downarrow0}A_\lambda(x)=A^0(x),
+ \qquad
+ \lim_{\lambda\downarrow0}J_{\lambda A}(x)=x
+\]
+w normie.
+Jeżeli \(x\notin\operatorname{dom} A\),
+to
+\[
+ \lim_{\lambda\downarrow0}\|A_\lambda(x)\|=+\infty.
+\]
+\end{twierdzenie}
+\begin{proof}
+Domkniętość i wypukłość
+wartości \(A(x)\)
+wynikają ze
+Stwierdzenia~\ref{awy:prop:maximal-graph-closure},
+a istnienie i jednoznaczność
+\(A^0(x)=P_{A(x)}(0)\)
+z
+\atlasref{FA-13::thm:projection-convex13}{FA-13: twierdzenia o rzucie metrycznym w przestrzeni Hilberta}.
+Załóżmy, że
+\(x\in\operatorname{dom} A\).
+Dla \(p_\lambda=A_\lambda(x)\)
+i \(u_\lambda=J_{\lambda A}(x)\)
+mamy \(p_\lambda\in A(u_\lambda)\)
+oraz \(u_\lambda-x=-\lambda p_\lambda\).
+Dla każdego \(q\in A(x)\)
+monotoniczność daje
+\[
+ 0\leq\langle p_\lambda-q,u_\lambda-x\rangle
+       =-\lambda\langle p_\lambda-q,p_\lambda\rangle.
+\]
+Zatem
+\[
+ \|p_\lambda\|^2\leq\langle q,p_\lambda\rangle
+                                         \leq\|q\|\|p_\lambda\|.
+\]
+W szczególności
+\(\|p_\lambda\|\leq\|A^0(x)\|\)
+(także gdy \(p_\lambda=0\)).
+Stąd
+\[
+ \|u_\lambda-x\|\leq\lambda\|A^0(x)\|,
+\]
+co daje drugą granicę.
+
+Weźmy dowolny ciąg
+\(\lambda_n\to0\),
+\(\lambda_n>0\).
+Ciąg \(p_{\lambda_n}\)
+jest ograniczony w normie.
+Z refleksywności Hilberta
+i twierdzeń
+\atlasref{FA-26::thm:reflexive-ball26}{FA-26: o słabej zwartości kuli}
+oraz
+\atlasref{FA-26::thm:eberlein-smulian26}{FA-26: Eberleina--Šmuliana}
+możemy wybrać podciąg
+słabo zbieżny do pewnego \(p\).
+Odpowiednie \(u_{\lambda_n}\)
+zbiegają do \(x\) w normie.
+Domkniętość grafu w
+Stwierdzeniu~\ref{awy:prop:maximal-graph-closure}
+(po identyfikacji przestrzeni Hilberta z jej przestrzenią sprzężoną)
+daje \(p\in A(x)\).
+Słaba półciągłość od dołu
+normy i oszacowanie dają
+\[
+ \|A^0(x)\|\leq\|p\|
+          \leq\liminf_n\|p_{\lambda_n}\|
+          \leq\limsup_n\|p_{\lambda_n}\|
+          \leq\|A^0(x)\|
+\]
+wzdłuż wybranego podciągu.
+Z jednoznaczności
+minimizatora normy mamy
+\(p=A^0(x)\)
+oraz zbieżność norm.
+W przestrzeni Hilberta słaba zbieżność
+i zbieżność norm dają
+silną zbieżność,
+co wynika z rozwinięcia
+\(\|p_{\lambda_n}-p\|^2\).
+Zatem każdy ciąg
+\(\lambda_n\to0\)
+posiada podciąg, dla którego
+\(p_{\lambda_n}\to A^0(x)\)
+w normie.
+Gdyby zbieżność całej
+rodziny nie zachodziła,
+istniałby ciąg parametrów
+o odległościach normowych
+od \(A^0(x)\) ograniczonych
+od dołu dodatnią stałą.
+Przeczyłoby to właśnie
+istnieniu takiego podciągu.
+
+Niech teraz
+\(x\notin\operatorname{dom} A\).
+Jeżeli norma \(p_\lambda\)
+nie dążyłaby do nieskończoności,
+istniałby ciąg
+\(\lambda_n\to0\)
+o ograniczonym
+\(p_{\lambda_n}\).
+Wtedy \(u_{\lambda_n}=x-\lambda_n p_{\lambda_n}\)
+zbiegałby do \(x\)
+w normie, a z ograniczoności
+można by wybrać słabo
+zbieżny podciąg
+\(p_{\lambda_n}\rightharpoonup p\).
+Domkniętość grafu
+dawałaby \(p\in A(x)\),
+sprzecznie z pustą
+wartością \(A(x)\).
+\end{proof}
+
+\begin{przyklad}[Regularyzacja operatora liniowego]
+\label{awy:ex:yosida-linear}
+Dla ograniczonego liniowego
+monotonicznego operatora
+\(A:H\to H\) na całym \(H\)
+mamy
+\[
+ J_{\lambda A}=(I+\lambda A)^{-1},
+ \qquad A_\lambda=A(I+\lambda A)^{-1}.
+\]
+Druga identyczność wynika
+z równania
+\((I+\lambda A)J_{\lambda A}=I\).
+Operator \(A\) jest
+maksymalnie monotoniczny
+na mocy ciągłości i
+Stwierdzenia~\ref{awy:prop:hemicontinuous-maximal}.
+Ponieważ
+\(\|J_{\lambda A}\|\leq1\)
+z nieekspansywności
+i \(J_{\lambda A}(0)=0\),
+\begin{align*}
+ \|A_\lambda-A\|
+ &=\|A(J_{\lambda A}-I)\|\\
+ &=\lambda\|A^2 J_{\lambda A}\|\leq\lambda\|A\|^2.
+\end{align*}
+W tym szczególnym przypadku
+regularyzacja Yosidy
+zbiega zatem do \(A\)
+w normie operatorowej.
+Dla operatora \(A=\alpha I\),
+\(\alpha\geq0\), otrzymujemy
+\(A_\lambda=\alpha(1+\lambda\alpha)^{-1}I\).
+\end{przyklad}
+
+Obwiednia Moreau
+i regularyzacja Yosidy
+łączą zagadnienia
+wypukłej minimalizacji
+i inkluzji monotonicznych
+z gładkimi funkcjami
+oraz operatorami Lipschitza.
+W następnym rozdziale
+zastąpimy kwadrat normy
+bardziej ogólnym
+składnikiem geometrycznym
+pochodzącym z funkcji wypukłej.

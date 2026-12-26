@@ -1,0 +1,1436 @@
+% PRMO-15
+\chapter[Metody punktu wewnętrznego dla stożków]{Metody punktu wewnętrznego dla programów stożkowych}
+\label{prmo:ch:conic-interior-point}
+\providecommand{\atlasref}[2]{#2}
+
+W programowaniu
+liniowym wykorzystaliśmy
+barierę logarytmiczną
+na ortancie
+dodatnim.
+Analogiczna idea
+działa dla
+stożków drugiego
+rzędu i macierzy
+dodatnio
+półokreślonych,
+ale wymaga
+odpowiedniego
+zastąpienia
+współrzędnościowego
+ilorazu oraz
+odległości od brzegu.
+Wprowadzimy
+lokalne normy
+wyznaczane przez
+hesjan bariery.
+Dla trzech
+podstawowych
+rodzin stożków
+udowodnimy
+szacowania
+potrzebne do
+metody krótkiego
+kroku.
+
+\section{Bariery i lokalne normy}
+
+Niech \(E\)
+będzie rzeczywistą
+skończenie wymiarową
+przestrzenią
+z iloczynem
+skalarnym,
+\(K\subseteq E\)
+domkniętym
+wypukłym
+stożkiem
+o niepustym wnętrzu
+\(\operatorname{int}K\).
+Rozważamy
+różniczkowalną
+trzykrotnie
+funkcję
+\(F:\operatorname{int}K\to\mathbb R\)
+z dodatnio
+określonym
+hesjanem
+\(H_x=D^2F(x)\).
+W tym rozdziale
+\(F\) oznacza
+barierę, a nie
+przestrzeń
+mnożników.
+
+\begin{definicja}[Samouzgodniona bariera logarytmicznie jednorodna]
+\label{prmo:def:log-homogeneous-barrier}
+Funkcję \(F\)
+nazywamy
+samouzgodnioną,
+jeżeli dla
+\(x\in\operatorname{int}K\)
+i \(h\in E\)
+zachodzi
+\[
+ |D^3F(x)[h,h,h]|
+             \leq2(D^2F(x)[h,h])^{3/2}.
+\]
+Nazywamy ją
+barierą,
+jeżeli
+\(F(x_j)\to+\infty\)
+dla każdego ciągu
+\(x_j\in\operatorname{int}K\)
+zbieżnego do
+punktu brzegu
+\(K\).
+Jeżeli ponadto
+istnieje \(\nu>0\)
+takie, że
+\[
+ F(tx)=F(x)-\nu\log t\qquad(t>0),
+\]
+mówimy o barierze
+logarytmicznie
+jednorodnej
+z parametrem \(\nu\).
+\end{definicja}
+
+Definiujemy
+normę lokalną
+i jej normę
+dualną przez
+\[
+ \|h\|_x=\sqrt{\langle H_xh,h\rangle},
+ \qquad
+ \|v\|_x^*=\sqrt{\langle H_x^{-1}v,v\rangle}.
+\]
+Gradient traktujemy
+jako wektor
+po identyfikacji
+przestrzeni
+sprzężonej
+z \(E\).
+Nierówność
+Cauchy'ego--Schwarza
+dla iloczynu
+skalarnego
+wyznaczonego
+przez \(H_x\)
+daje
+\(|\langle v,h\rangle|
+              \leq\|v\|_x^*\|h\|_x\).
+
+\begin{stwierdzenie}[Konsekwencje logarytmicznej jednorodności]
+\label{prmo:prop:barrier-homogeneity}
+Dla takiej
+funkcji mamy
+\[
+ \langle\nabla F(x),x\rangle=-\nu,
+ \qquad H_xx=-\nabla F(x),
+ \qquad
+ \|x\|_x=\|\nabla F(x)\|_x^*=\sqrt\nu.
+\]
+\end{stwierdzenie}
+\begin{proof}
+Różniczkujemy
+\(F(tx)=F(x)-\nu\log t\)
+względem \(t\)
+w punkcie \(t=1\).
+Otrzymujemy
+pierwszą równość.
+Różniczkując ją
+następnie względem
+\(x\) w dowolnym
+kierunku \(h\),
+uzyskujemy
+\[
+ \langle H_xh,x\rangle+
+                 \langle\nabla F(x),h\rangle=0.
+\]
+Z symetrii
+hesjanu i
+dowolności \(h\)
+wynika
+\(H_xx=-\nabla F(x)\).
+Wtedy
+\[
+ \|x\|_x^2
+ =-\langle\nabla F(x),x\rangle=\nu,
+ \qquad
+ \|\nabla F(x)\|_x^{*2}
+ =\langle H_xx,x\rangle=\nu.
+\]
+\end{proof}
+
+Poniżej będziemy
+potrzebowali także
+mocniejszego
+oszacowania
+mieszanej pochodnej
+trzeciego rzędu:
+\begin{equation}
+\label{prmo:eq:barrier-mixed-bound}
+ |D^3F(x)[h,v,v]|
+                  \leq2\|h\|_x\|v\|_x^2.
+\end{equation}
+Wykazujemy je
+bezpośrednio dla
+każdej używanej
+bariery,
+zamiast cytować
+ogólną teorię
+samouzgodnionych
+funkcji.
+
+\section{Trzy podstawowe bariery stożkowe}
+
+Dla ortantu
+\(K=\mathbb R_+^n\)
+przyjmujemy
+\[
+ F(x)=-\sum_{i=1}^n\log x_i.
+\]
+Dla stożka
+\(K=\mathbb S_+^n\)
+przyjmujemy
+\[
+ F(X)=-\log\det X
+                           \qquad(X\succ0).
+\]
+Dla stożka
+Lorentza
+\(K=\mathcal Q_{r+1}\)
+przyjmujemy
+\[
+ F(t,z)=-\log(t^2-\|z\|_2^2)
+                                  \qquad(t>\|z\|_2).
+\]
+
+\begin{twierdzenie}[Własności barier LP, SDP i SOCP]
+\label{prmo:thm:three-conic-barriers}
+Wszystkie trzy
+powyższe funkcje
+są barierami
+samouzgodnionymi
+i logarytmicznie
+jednorodnymi,
+spełniającymi
+\eqref{prmo:eq:barrier-mixed-bound}.
+Ich parametry
+\(\nu\) wynoszą
+odpowiednio
+\(n,n,2\).
+Ponadto dla
+każdej z nich
+obowiązują warunki:
+\begin{enumerate}
+\item Jeżeli
+      \(\|h\|_x<1\),
+      to
+      \(x+h\in\operatorname{int}K\).
+\item Dla
+      \(\xi\in K\)
+      mamy
+      \[
+         \|\xi\|_x\leq
+                  -\langle\nabla F(x),\xi\rangle.
+      \]
+\item Wektor
+      \(-\nabla F(x)\)
+      należy do
+      \(\operatorname{int}K^*\).
+\end{enumerate}
+\end{twierdzenie}
+\begin{proof}
+\emph{Ortant.}
+Hesjan
+jest diagonalny
+dodatnio
+określony,
+\[
+ \|h\|_x^2=\sum_{i=1}^n\frac{h_i^2}{x_i^2},
+ \qquad
+ D^3F(x)[h,v,v]
+          =-2\sum_{i=1}^n\frac{h_iv_i^2}{x_i^3}.
+\]
+Z nierówności
+Cauchy'ego--Schwarza
+oraz
+\(\sqrt{\sum_i a_i^4}\leq\sum_i a_i^2\)
+otrzymujemy
+\eqref{prmo:eq:barrier-mixed-bound}.
+W szczególności
+\(h=v\)
+daje samouzgodnienie.
+Logarytmiczna
+jednorodność
+ma parametr \(n\).
+Przy ciągu
+zbieżnym do brzegu
+ortantu co najmniej
+jedna współrzędna
+dąży do zera,
+a wszystkie
+są ograniczone
+z góry,
+więc bariera
+dąży do
+\(+\infty\).
+Jeżeli \(\|h\|_x<1\),
+to
+\(|h_i|<x_i\)
+dla każdego \(i\),
+a więc \(x+h>0\).
+Dla \(\xi\geq0\)
+mamy
+\[
+ \sqrt{\sum_i(\xi_i/x_i)^2}\leq
+ \sum_i\xi_i/x_i=-\langle\nabla F(x),\xi\rangle.
+\]
+Ujemny gradient
+ma dodatnie
+wszystkie współrzędne.
+
+\emph{Macierze PSD.}
+Dla \(X\succ0\)
+i \(U,V\in\mathbb S^n\)
+oznaczmy
+\(H=X^{-1/2}UX^{-1/2}\),
+\(J=X^{-1/2}VX^{-1/2}\).
+Z
+różniczkowania
+wyznacznika i
+odwrotności
+otrzymujemy
+\[
+ \begin{aligned}
+ DF(X)[U]&=-\operatorname{tr}(X^{-1}U),\\
+ D^2F(X)[U,U]&=\operatorname{tr}(H^2),\\
+ D^3F(X)[U,V,V]&=-2\operatorname{tr}(HJ^2).
+ \end{aligned}
+\]
+Można sprawdzić
+pierwszą formułę
+przez
+\(\det(X+tU)=\det X\det(I+tH)\).
+Różniczka
+odwrotności
+w kierunku \(U\)
+to
+\(-X^{-1}UX^{-1}\),
+co wynika z
+różniczkowania
+identyczności
+\(XX^{-1}=I\).
+Dwie kolejne
+formuły
+otrzymujemy z
+tych dwóch wzorów
+przez różniczkowanie
+i cykliczność śladu.
+Hesjan jest
+dodatnio określony
+na przestrzeni
+symetrycznych
+macierzy, ponieważ
+\(\operatorname{tr}(H^2)=\|H\|_F^2>0\)
+dla \(U\ne0\).
+Z nierówności
+Cauchy'ego--Schwarza
+w iloczynie
+śladowym oraz
+\(\|J^2\|_F\leq\|J\|_F^2\)
+otrzymujemy
+\[
+ |D^3F(X)[U,V,V]|
+                 \leq2\|H\|_F\|J\|_F^2,
+\]
+co jest
+żądaną nierównością.
+Wyznacznik
+\(\det(tX)=t^n\det X\)
+daje parametr \(n\).
+Dla ograniczonego
+ciągu zbieżnego
+do brzegu
+PSD wyznacznik
+dąży do zera,
+więc bariera
+dąży do
+\(+\infty\).
+
+Jeżeli \(\|U\|_X=\|H\|_F<1\),
+wszystkie wartości
+własne \(H\)
+(por.
+\atlasref{LA-14::thm:lin14-real-spectral}{LA-14: rzeczywiste twierdzenie spektralne})
+mają moduł
+mniejszy niż jeden.
+Zatem \(I+H\succ0\)
+i
+\(X+U=X^{1/2}(I+H)X^{1/2}\succ0\).
+Dla \(V\succeq0\)
+macierz \(J\)
+jest dodatnio
+półokreślona;
+jej nieujemne
+wartości własne
+spełniają
+\[
+ \|J\|_F\leq\operatorname{tr}J
+       =\operatorname{tr}(X^{-1}V)
+       =-DF(X)[V].
+\]
+Ujemny gradient
+to \(X^{-1}\succ0\),
+należący do
+wnętrza samodualnego
+stożka PSD.
+
+\emph{Stożek Lorentza.}
+Dla \(x_0=(t_0,z_0)\)
+we wnętrzu
+stożka,
+niech
+\(q_0=t_0^2-\|z_0\|_2^2>0\).
+Jeżeli \(z_0\ne0\),
+rozkładamy
+\(z\) na składowe
+równoległą
+i prostopadłą
+do \(z_0\),
+pisząc
+\(z=a z_0/\|z_0\|_2+z_\perp\).
+Liniowe
+przekształcenie
+na współrzędnych
+\((t,a)\)
+określone macierzą
+\[
+ \frac1{\sqrt{q_0}}
+ \begin{pmatrix}t_0&-\|z_0\|_2\\
+                -\|z_0\|_2&t_0\end{pmatrix}
+\]
+zachowuje różnicę
+\(t^2-a^2\),
+a pozostawienie
+\(z_\perp\)
+zachowuje
+\(t^2-\|z\|_2^2\).
+Dla \(t>\|z\|_2\)
+nowa pierwsza
+współrzędna
+jest dodatnia,
+więc przekształcenie
+odwzorowuje
+wnętrze stożka
+na siebie
+(także jego
+odwrotność ma
+tę samą własność).
+Wysyła \(x_0\)
+na \((\sqrt{q_0},0)\).
+Dodatkowe
+przeskalowanie
+przez
+\(q_0^{-1/2}\)
+daje liniowy
+automorfizm \(T\)
+stożka z
+\(Tx_0=(1,0)\)
+i
+\(F(Tx)=F(x)+\log q_0\).
+Dla \(z_0=0\)
+wystarcza
+takie skalowanie.
+Zatem przy
+sprawdzaniu
+nierówności
+pochodnych
+i warunków
+geometrycznych
+możemy przyjąć
+\(x=(1,0)\),
+przekształcając
+kierunki tym
+samym \(T\).
+
+W punkcie
+\((1,0)\)
+dla
+\(h=(h_0,h_z)\),
+\(v=(v_0,v_z)\)
+oznaczmy \(q(t,z)=t^2-\|z\|_2^2\).
+Z \(F=-\log q\)
+otrzymujemy
+\[
+ D^2F(x)[h,h]=
+ \frac{Dq(x)[h]^2}{q(x)^2}
+       -\frac{D^2q(x)[h,h]}{q(x)}.
+\]
+Różniczkując ten
+wzór z \(h=v\)
+w kierunku \(h\),
+korzystając z
+\(D^3q=0\),
+otrzymujemy
+\[
+ D^3F(x)[h,v,v]=
+ -\frac{2Dq[h](Dq[v])^2}{q^3}
+ +\frac{Dq[h]D^2q[v,v]+2Dq[v]D^2q[h,v]}{q^2}.
+\]
+Podstawiamy
+\(q(x)=1\),
+\(Dq(x)[h]=2h_0\)
+oraz
+\(D^2q(x)[h,v]=2(h_0v_0-\langle h_z,v_z\rangle)\),
+co daje
+\[
+ \begin{aligned}
+ \|h\|_x^2&=2(h_0^2+\|h_z\|_2^2),\\
+ D^3F(x)[h,v,v]&=
+       -4\left[h_0(v_0^2+\|v_z\|_2^2)
+                   +2v_0\langle h_z,v_z\rangle\right].
+ \end{aligned}
+\]
+Hesjan jest
+dodatnio określony,
+a z nierówności
+Cauchy'ego--Schwarza
+wartość bezwzględna
+drugiego wyrażenia
+jest nie większa niż
+\[
+ 4\|h\|_2\sqrt{(v_0^2+\|v_z\|_2^2)^2+
+                                      4v_0^2\|v_z\|_2^2}
+ \leq4\sqrt2\|h\|_2\|v\|_2^2
+ =2\|h\|_x\|v\|_x^2.
+\]
+Ostatnia
+nierówność wynika
+z
+\(4v_0^2\|v_z\|_2^2\leq
+ (v_0^2+\|v_z\|_2^2)^2\).
+Daje to
+\eqref{prmo:eq:barrier-mixed-bound}
+w ogólnym punkcie
+przez zmianę
+współrzędnych.
+Logarytmiczna
+jednorodność
+ma parametr dwa.
+Na brzegu
+stożka
+\(t^2-\|z\|_2^2=0\),
+więc bariera
+dąży do \(+\infty\).
+Jeżeli
+\(\|h\|_x<1\)
+przy \(x=(1,0)\),
+to
+\[
+ \|h_z\|_2-h_0
+    \leq\sqrt2\|h\|_2=\|h\|_x<1,
+\]
+czyli
+\(1+h_0>\|h_z\|_2\).
+Dla \(\xi\in K\)
+mamy
+\[
+ \|\xi\|_x
+ =\sqrt{2(\xi_0^2+\|\xi_z\|_2^2)}
+ \leq2\xi_0
+ =-DF(x)[\xi].
+\]
+Zmiana współrzędnych
+zachowuje
+tę nierówność.
+Wreszcie
+dla dowolnego
+punktu we wnętrzu
+\[
+ -\nabla F(t,z)=
+            \frac2{t^2-\|z\|_2^2}(t,-z)
+\]
+należy do
+wnętrza
+samodualnego
+stożka Lorentza.
+\end{proof}
+
+Dla obróconego
+stożka Lorentza
+stosujemy barierę
+po ortogonalnym
+przekształceniu
+ze
+Stwierdzenia~\ref{prmo:prop:rotated-cone-isometry}:
+\[
+ F(u,v,z)=-\log(2uv-\|z\|_2^2)
+\]
+na wnętrzu
+\(u,v>0\),
+\(2uv>\|z\|_2^2\),
+z parametrem
+\(\nu=2\).
+Dla iloczynu
+skończonej liczby
+wymienionych
+stożków przyjmujemy
+sumę ich barier.
+Parametry
+\(\nu\) się sumują,
+hesjan ma
+strukturę
+blokowo-diagonalną,
+a normy lokalne
+spełniają
+\(\|h\|_x^2=\sum_i\|h_i\|_{x_i}^2\).
+Nierówność mieszaną
+dla sumy
+otrzymujemy przez
+oszacowanie
+\[
+ \sum_i2\|h_i\|_{x_i}\|v_i\|_{x_i}^2
+               \leq2\|h\|_x\|v\|_x^2.
+\]
+Warunki o wejściu
+do wnętrza
+i ujemnym gradiencie
+sprawdza się blokami,
+a oszacowanie
+\(\|\xi\|_x
+\leq-DF(x)[\xi]\)
+wynika z
+nierówności między
+normą euklidesową
+nieujemnych
+składowych
+a ich sumą.
+
+\begin{przyklad}[Lokalna kula dla bariery LP]
+\label{prmo:ex:dikin-orthant}
+Dla \(n=2\)
+i punktu \(x=(2,1)\)
+lokalna norma
+bariery ortantu ma
+postać
+\[
+ \|h\|_x=\sqrt{h_1^2/4+h_2^2}.
+\]
+Zbiór punktów
+\(x+h\) z \(\|h\|_x<1\)
+jest otwartym
+wnętrzem elipsy
+o środku \((2,1)\)
+i półosiach dwa i jeden.
+Jest zawarty
+w ściśle dodatnim
+ortancie.
+Jego domknięcie
+dotyka obu osi
+współrzędnych.
+Zwykła euklidesowa
+kula o promieniu
+jeden, wpisana
+w ortant w tym
+samym środku,
+nie wykorzystuje
+całej dopuszczalnej
+długości kroku
+w kierunku
+pierwszej współrzędnej.
+\end{przyklad}
+
+\begin{center}
+\begin{minipage}{0.94\linewidth}
+\centering
+\begin{tikzpicture}[x=1.1cm,y=1.1cm,>=stealth]
+\fill[blue!9] (0,0) rectangle (4.4,2.4);
+\draw[gray!85!black,->] (-.15,0)--(4.6,0) node[right] {\(x_1\)};
+\draw[gray!85!black,->] (0,-.15)--(0,2.6) node[above] {\(x_2\)};
+\draw[blue!75!black,very thick] (2,1) ellipse (2 and 1);
+\draw[teal!70!black,dashed,thick] (2,1) circle (1);
+\fill[orange!80!black] (2,1) circle (1.7pt) node[above right] {\((2,1)\)};
+\node[blue!75!black] at (3.15,2.15) {\(\|h\|_x=1\)};
+\end{tikzpicture}
+
+\small Lokalna kula jednostkowa
+uwzględnia anizotropię hesjanu bariery;
+otwarta elipsa leży we wnętrzu ortantu.
+Przerywana jest największa kula euklidesowa
+o tym samym środku.
+\end{minipage}
+\end{center}
+
+\section{Ścieżka centralna dla programów stożkowych}
+
+Niech \(K\)
+będzie jednym
+z omawianych
+stożków lub ich
+iloczynem,
+z barierą \(F\).
+Dla liniowego
+odwzorowania
+\(A:E\to Y\),
+gdzie
+\(Y\) jest rzeczywistą
+skończenie wymiarową
+przestrzenią iloczynową,
+i wektorów
+\(b\in Y\),
+\(c\in E\),
+rozważmy
+\[
+ \min\{\langle c,x\rangle:Ax=b,\ x\in K\}.
+\]
+Zakładamy
+suriektywność \(A\)
+oraz
+ścisłą dopuszczalność
+prymalną i dualną:
+istnieją
+\(x_0\in\operatorname{int}K\),
+\(y_0\in Y\),
+\(s_0\in\operatorname{int}K^*\)
+spełniające
+\(Ax_0=b\)
+i
+\(A^*y_0+s_0=c\).
+
+\begin{twierdzenie}[Stożkowa ścieżka centralna]
+\label{prmo:thm:conic-central-path}
+Dla każdego \(\mu>0\)
+problem
+\[
+ \min\{\langle c,x\rangle+\mu F(x):
+                   Ax=b,\ x\in\operatorname{int}K\}
+\]
+ma jedyny minimizator
+\(x(\mu)\).
+Istnieją jednoznaczne
+\(y(\mu),s(\mu)\)
+spełniające
+\[
+ Ax=b,\qquad A^*y+s=c,\qquad
+                s=-\mu\nabla F(x)\in\operatorname{int}K^*.
+\]
+Luka dualna
+tej trójki
+jest równa
+\(\nu\mu\).
+\end{twierdzenie}
+\begin{proof}
+Z założenia
+\(s_0\in\operatorname{int}K^*\)
+istnieje \(\alpha>0\)
+takie, że
+\(\langle s_0,x\rangle\geq\alpha\|x\|_2\)
+dla \(x\in K\).
+Istotnie,
+dla każdego
+niezerowego \(x\in K\)
+wektor
+\(s_0-\alpha x/\|x\|_2\)
+należy do \(K^*\)
+przy dostatecznie
+małym ustalonym
+\(\alpha\),
+więc odpowiedni
+iloczyn skalarny
+jest nieujemny.
+
+Dla używanych barier
+z logarytmicznej
+jednorodności i
+z ograniczenia
+funkcji \(F\)
+od dołu na
+jednostkowych
+wektorach
+we wnętrzu stożka
+otrzymujemy
+\[
+ F(x)\geq M_0-\nu\log\|x\|_2
+\]
+dla pewnej
+stałej \(M_0\).
+Dolna granica
+na jednostkowych
+wektorach
+wynika ze
+zwartości sfery,
+ciągłości
+we wnętrzu
+i tendencji do
+\(+\infty\)
+przy brzegu:
+ciąg z
+wartościami
+dążącymi do
+\(-\infty\)
+miałby zbieżny
+podciąg w \(K\),
+co przeczyłoby
+jednej z tych
+dwóch własności.
+Wobec tego
+na zbiorze
+\(Ax=b\)
+cel bariery
+jest ograniczony
+od dołu przez
+\[
+ \langle b,y_0\rangle+
+          \alpha\|x\|_2+\mu M_0-\mu\nu\log\|x\|_2.
+\]
+To wyklucza
+ucieczkę
+niepustego
+ograniczonego
+podpoziomu
+w nieskończoność.
+Z definicji
+bariery
+podpoziom nie
+może mieć również
+punktów granicznych
+na brzegu,
+ponieważ koszt
+liniowy pozostaje
+ograniczony
+dla ograniczonych
+wektorów.
+Zatem podpoziom
+zawierający \(x_0\)
+jest zwarty,
+a minimum
+osiągane.
+Dodatniość
+określona hesjanu
+gwarantuje
+ścisłą wypukłość
+i jednoznaczność
+minimizatora.
+
+Warunek pierwszego
+rzędu względem
+\(\ker A\)
+daje
+\[
+ c+\mu\nabla F(x)\in\operatorname{im}A^*.
+\]
+Mnożnik \(y\)
+jest jednoznaczny
+przez suriektywność
+\(A\).
+Z Twierdzenia
+\ref{prmo:thm:three-conic-barriers}
+wynika
+\(s=-\mu\nabla F(x)\in\operatorname{int}K^*\).
+Jednoznaczność
+\(s\) wynika
+z jednoznaczności
+\(x\).
+Z identyczności
+luki stożkowej
+i
+Stwierdzenia~\ref{prmo:prop:barrier-homogeneity}
+mamy
+\[
+ \langle c,x\rangle-\langle b,y\rangle
+  =\langle s,x\rangle
+  =-\mu\langle\nabla F(x),x\rangle=\nu\mu.
+\]
+\end{proof}
+
+Powyższe równania
+dla LP
+dają
+\(s_i=\mu/x_i\)
+i zwykłą ścieżkę
+centralną z PRMO-10.
+Dla SDP
+\(S=\mu X^{-1}\),
+czyli
+\(XS=\mu I_n\)
+i luka jest
+równa \(n\mu\).
+Dla stożka
+Lorentza
+\[
+ s=\frac{2\mu}{t^2-\|z\|_2^2}(t,-z),
+\]
+a luka wynosi
+\(2\mu\).
+
+\section{Metoda Newtona w normie lokalnej}
+
+Dla
+\(t=1/\mu>0\)
+zapiszmy koszt
+barierowy jako
+\[
+ \psi_t(x)=t\langle c,x\rangle+F(x).
+\]
+Niech \(L=\ker A\).
+Dla \(x\)
+prymalnie ściśle
+dopuszczalnego
+definiujemy
+kierunek Newtona
+\(h\in L\)
+przez
+\[
+ \langle H_xh,v\rangle
+                         =-D\psi_t(x)[v]
+                               \qquad(v\in L).
+\]
+Istnieje dokładnie
+jeden taki kierunek,
+ponieważ forma
+\(H_x|_{L\times L}\)
+jest dodatnio
+określona.
+Jeżeli
+\(Z\) ma kolumny
+tworzące bazę \(L\),
+to można rozwiązać
+układ
+\[
+ Z^{\mathsf T}H_xZ\,p
+                         =-Z^{\mathsf T}(tc+\nabla F(x)),
+ \qquad h=Zp,
+\]
+w odpowiednich
+ortonormalnych
+współrzędnych
+\(E\).
+Nie trzeba
+jawnie wyznaczać
+macierzy \(Z\);
+równoważny układ
+blokowy z
+ograniczeniami
+jest analogiczny
+do układu
+KKT z PRMO-12,
+z hesjanem
+\(H_x\succ0\).
+Dodatniość
+określona
+na \(L\)
+zapewnia jego
+odwracalność
+przy suriektywności
+\(A\).
+
+\begin{definicja}[Dekrement Newtona]
+\label{prmo:def:newton-decrement}
+Dla powyższej
+funkcji i kierunku
+definiujemy
+\[
+ \lambda_t(x)=\|h\|_x
+ =\sup_{v\in L,\ \|v\|_x\leq1}|D\psi_t(x)[v]|.
+\]
+\end{definicja}
+
+Równość obu
+postaci wynika
+z definicji
+kierunku i
+nierówności
+Cauchy'ego--Schwarza
+w lokalnej normie.
+Jeżeli \(h\ne0\),
+równość
+osiąga się
+dla
+\(v=h/\|h\|_x\).
+Jeżeli \(h=0\),
+obie strony
+wynoszą zero.
+
+\begin{lemat}[Porównanie norm po lokalnym przesunięciu]
+\label{prmo:lem:barrier-local-comparison}
+Niech
+\(r=\|h\|_x<1\).
+Dla \(0\leq u\leq1\)
+i \(v\in E\)
+zachodzi
+\[
+ (1-ur)\|v\|_x
+   \leq\|v\|_{x+uh}
+   \leq\frac{\|v\|_x}{1-ur}.
+\]
+\end{lemat}
+\begin{proof}
+Z
+Twierdzenia~\ref{prmo:thm:three-conic-barriers}
+punkty
+\(x+uh\)
+należą do wnętrza.
+Przypadek \(h=0\)
+jest trywialny,
+więc załóżmy
+\(h\ne0\).
+Oznaczmy
+\(g(u)=\|h\|_{x+uh}\).
+Różniczkowanie
+kwadratu normy
+oraz
+\eqref{prmo:eq:barrier-mixed-bound}
+dają
+\[
+ |g'(u)|\leq g(u)^2.
+\]
+Ponieważ \(g>0\),
+mamy
+\((1/g)'\geq-1\)
+i stąd
+\[
+ g(u)\leq\frac r{1-ur}.
+\]
+Dla \(v\ne0\)
+analogicznie
+otrzymujemy
+\[
+ \left|\frac{d}{du}
+        \log\|v\|_{x+uh}\right|
+           \leq g(u)\leq\frac r{1-ur}.
+\]
+Całkując
+względem zmiennej
+\(w\) na
+przedziale \([0,u]\),
+otrzymujemy
+\[
+ \left|\log\frac{\|v\|_{x+uh}}{\|v\|_x}\right|
+      \leq\int_0^u\frac{r}{1-wr}\,dw
+      =-\log(1-ur).
+\]
+Po zastosowaniu
+funkcji wykładniczej
+mamy tezę.
+Dla \(v=0\)
+nierówności
+są oczywiste.
+\end{proof}
+
+\begin{stwierdzenie}[Zmniejszanie dekrementu po pełnym kroku]
+\label{prmo:prop:conic-newton-contraction}
+Jeżeli \(x\)
+jest ściśle
+dopuszczalny
+prymalnie i
+\(\lambda_t(x)=r<1\),
+to pełny krok
+Newtona
+\(x^+=x+h\)
+jest ściśle
+dopuszczalny,
+a
+\[
+ \lambda_t(x^+)\leq\frac{r^2}{(1-r)^2}.
+\]
+\end{stwierdzenie}
+\begin{proof}
+Ponieważ \(Ah=0\)
+i \(\|h\|_x<1\),
+zachodzi
+dopuszczalność
+z Twierdzenia
+\ref{prmo:thm:three-conic-barriers}.
+Dla dowolnego
+\(v\in L\)
+z \(\|v\|_x\leq1\)
+wzór Newtona
+i twierdzenie
+podstawowe rachunku
+różniczkowego
+dają
+\[
+ D\psi_t(x+h)[v]
+ =\int_0^1\langle (H_{x+uh}-H_x)h,v\rangle\,du.
+\]
+Wynika to z
+\(D\psi_t(x)[v]+\langle H_xh,v\rangle=0\)
+oraz z faktu,
+że hesjan celu
+liniowego
+jest zerowy.
+Z lematu
+\ref{prmo:lem:barrier-local-comparison}
+otrzymujemy
+\[
+ (1-ur)^2H_x\preceq H_{x+uh}\preceq(1-ur)^{-2}H_x.
+\]
+Wobec tego
+operator
+\(H_x^{-1/2}(H_{x+uh}-H_x)H_x^{-1/2}\)
+ma normę
+nie większą niż
+\((1-ur)^{-2}-1\);
+moduł dolnego
+ograniczenia
+wartości własnych
+jest nie większy
+od tej wielkości.
+Stąd
+\[
+ |D\psi_t(x+h)[v]|
+   \leq\int_0^1 r((1-ur)^{-2}-1)\,du
+   =\frac{r^2}{1-r}.
+\]
+Aby przejść
+do dekrementu
+w punkcie \(x^+\),
+zauważmy,
+że z
+lematu
+\ref{prmo:lem:barrier-local-comparison}
+norma \(\|v\|_{x^+}\leq1\)
+implikuje
+\(\|v\|_x\leq1/(1-r)\).
+Supremum
+w definicji
+dekrementu
+jest więc
+nie większe niż
+\(r^2/(1-r)^2\).
+\end{proof}
+
+\section{Krótki krok i certyfikat wartości}
+
+Dla pełnej
+metody śledzenia
+ścieżki
+przyjmijmy
+\(\nu\geq1\)
+i dysponujmy
+punktem \(x_0\)
+ściśle
+dopuszczalnym
+prymalnie,
+z
+\(\lambda_{t_0}(x_0)\leq1/8\)
+dla pewnego
+\(t_0>0\).
+Nie zakładamy,
+że \(x_0\)
+jest dokładnym
+minimizatorem
+barierowym,
+lecz że leży
+w jego
+otoczeniu w
+sensie dekrementu.
+
+\begin{twierdzenie}[Krótki krok stożkowy]
+\label{prmo:thm:conic-short-step}
+W każdym
+kroku przyjmijmy
+\[
+ t^+=\left(1+\frac{1}{16\sqrt\nu}\right)t
+\]
+i wykonajmy
+pełny krok
+Newtona względem
+\(\psi_{t^+}\)
+z bieżącego
+punktu \(x\).
+Wtedy otrzymana
+para parametr--punkt
+spełnia
+\(\lambda_{t^+}(x^+)\leq1/8\)
+i zachowuje
+ścisłą
+dopuszczalność
+prymalną.
+\end{twierdzenie}
+\begin{proof}
+Dla
+\(v\in L\)
+z \(\|v\|_x\leq1\)
+mamy
+\[
+ |t\langle c,v\rangle|
+     \leq |D\psi_t(x)[v]|+|DF(x)[v]|
+     \leq \lambda_t(x)+\sqrt\nu
+\]
+na mocy
+Stwierdzenia~\ref{prmo:prop:barrier-homogeneity}.
+Ponieważ
+\(t^+=t(1+\eta)\)
+z
+\(\eta=1/(16\sqrt\nu)\),
+otrzymujemy
+\[
+ \lambda_{t^+}(x)
+ \leq\lambda_t(x)+
+                   \eta(\lambda_t(x)+\sqrt\nu)
+ \leq\frac18+\frac{9}{128}
+ <\frac14,
+\]
+gdzie
+\(\nu\geq1\).
+Stwierdzenie~\ref{prmo:prop:conic-newton-contraction}
+zapewnia
+dopuszczalność
+pełnego kroku
+i daje
+\[
+ \lambda_{t^+}(x^+)
+    \leq\frac{(1/4)^2}{(1-1/4)^2}
+    =\frac19<\frac18.
+\]
+\end{proof}
+
+W przeciwieństwie
+do dokładnej
+ścieżki centralnej,
+przybliżony
+punkt \(x\)
+nie musi spełniać
+dokładnej
+stacjonarności
+barierowej.
+Chcemy jednak
+wyznaczyć
+dopuszczalny
+mnożnik
+i rzeczywisty
+certyfikat
+luki.
+
+\begin{twierdzenie}[Certyfikat z dekrementu]
+\label{prmo:thm:conic-decrement-certificate}
+Niech
+\(Ax=b\),
+\(x\in\operatorname{int}K\)
+i
+\(\lambda_t(x)\leq1/8\).
+Dla omawianych
+barier istnieją
+dualnie dopuszczalne
+\((y,s)\)
+z
+\[
+ \langle c,x\rangle-\langle b,y\rangle
+                    \leq\frac{\nu+\sqrt\nu/8}{t}.
+\]
+Można je
+wyznaczyć z
+układu Newtona
+dla \(\psi_t\).
+\end{twierdzenie}
+\begin{proof}
+Niech \(h\in L\)
+będzie kierunkiem
+Newtona dla
+\(\psi_t\),
+a
+\(r=-H_xh\in E\).
+Wtedy
+\(\|r\|_x^*=\|h\|_x
+                         =\lambda_t(x)\).
+Dla każdego
+\(v\in L\)
+zachodzi
+\[
+ \langle tc+\nabla F(x)-r,v\rangle=0.
+\]
+Zatem
+\[
+ tc+\nabla F(x)-r=A^*y_1
+\]
+dla pewnego
+(jednoznacznego
+przy suriektywności
+\(A\))
+wektora \(y_1\in Y\).
+Kładziemy
+\(y=y_1/t\)
+oraz
+\[
+ s=\frac{-\nabla F(x)+r}{t}.
+\]
+Mamy
+\(A^*y+s=c\).
+Dla dowolnego
+\(\xi\in K\)
+używając
+Twierdzenia~\ref{prmo:thm:three-conic-barriers}
+otrzymujemy
+\[
+ \begin{aligned}
+ t\langle s,\xi\rangle
+ &=-\langle\nabla F(x),\xi\rangle+\langle r,\xi\rangle\\
+ &\geq \|\xi\|_x-\|r\|_x^*\|\xi\|_x\geq0.
+ \end{aligned}
+\]
+Zatem \(s\in K^*\).
+Luka wynosi
+\[
+ \langle s,x\rangle
+  =\frac{\nu+\langle r,x\rangle}{t}
+  \leq\frac{\nu+\lambda_t(x)\sqrt\nu}{t},
+\]
+gdzie użyliśmy
+Stwierdzenia~\ref{prmo:prop:barrier-homogeneity}.
+Podstawiając
+\(\lambda_t(x)\leq1/8\)
+otrzymujemy
+tezę.
+\end{proof}
+
+Z poprzednich
+dwóch wyników
+otrzymujemy
+liczbę kroków
+rzędu
+\[
+ O\left(\sqrt\nu
+     \log\frac{\nu+\sqrt\nu/8}{t_0\varepsilon}\right)
+\]
+dla osiągnięcia
+certyfikowanej
+luki nie większej
+niż \(\varepsilon>0\),
+gdy początkowa
+granica luki
+przekracza \(\varepsilon\).
+Rzeczywiście,
+parametr
+\(t\) rośnie
+geometrycznie,
+a dla
+\(0<\eta\leq1/16\)
+mamy
+\(\log(1+\eta)\geq\eta/2\);
+wystarczy
+więc
+\[
+ k\geq32\sqrt\nu\log\frac{\nu+\sqrt\nu/8}
+                                      {t_0\varepsilon}.
+\]
+W każdej iteracji
+trzeba jednak
+rozwiązać
+układ Newtona.
+Oszacowanie
+dotyczy liczby
+iteracji przy
+założonym
+starcie i
+dokładnej
+arytmetyce;
+nie jest
+samo w sobie
+dowodem wielomianowej
+złożoności bitowej
+dla dowolnego
+SDP z danymi
+wymiernymi,
+ani metodą
+znalezienia
+punktu startowego.
+Długi krok,
+przewidywanie
+i korekcja
+oraz inne strategie
+dobierania parametru
+są przydatne
+w praktyce,
+lecz wymagają
+odrębnych
+oszacowań.
+
+\begin{przyklad}[Dokładna ścieżka centralna SDP]
+\label{prmo:ex:sdp-central-path}
+Rozważmy problem
+\[
+ \min\left\{X_{22}:
+             X\in\mathbb S_+^2,\ \operatorname{tr}X=1\right\}.
+\]
+Wnętrze
+prymalnego zbioru
+jest niepuste,
+ponieważ \(X=I_2/2\)
+jest dodatnio
+określona.
+Problem dualny
+to maksymalizacja
+\(y\)
+przy
+\(\operatorname{diag}(0,1)-yI_2\succeq0\).
+Dla \(y<0\)
+luz jest dodatnio
+określony.
+Minimum prymalne
+wynosi zero
+i jest osiągane
+w \(\operatorname{diag}(1,0)\).
+Na ścieżce
+centralnej
+\(S=\operatorname{diag}(-y,1-y)\)
+oraz \(XS=\mu I_2\).
+Piszemy \(a=-y>0\).
+Wtedy
+\[
+ X=\operatorname{diag}
+          \left(\frac\mu a,\frac\mu{1+a}\right),
+ \qquad \frac\mu a+\frac\mu{1+a}=1.
+\]
+Równanie
+\(a^2+(1-2\mu)a-\mu=0\)
+pozwala dokładnie
+wyznaczyć
+trójkę centralną
+dla każdego \(\mu>0\).
+Jest to
+macierzowy odpowiednik
+Przykładu~\ref{prmo:ex:lp-central-path}.
+Na ścieżce
+mamy
+\(\langle C,X\rangle-y=2\mu\).
+Dla \(\mu\to0^+\)
+trójka przechodzi
+do brzegu
+stożków,
+a wartości
+prymalna i
+dualna dążą
+do zera.
+\end{przyklad}
+
+Wynik tego
+rozdziału objaśnia,
+dlaczego
+parametr bariery
+jest tak ważny
+w metodach
+punktu wewnętrznego.
+Dla LP wynosi
+liczbę dodatnich
+współrzędnych,
+dla SDP
+rozmiar macierzy,
+a dla stożka
+Lorentza
+dwa, niezależnie
+od jego wymiaru.
+Nie jest to
+po prostu
+wymiar przestrzeni
+zmiennych.
+W kolejnym
+rozdziale przejdziemy
+do programowania
+geometrycznego
+i reprezentacji
+wykorzystujących
+stożek wykładniczy.

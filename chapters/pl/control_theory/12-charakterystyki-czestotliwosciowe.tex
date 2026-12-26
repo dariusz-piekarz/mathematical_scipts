@@ -1,0 +1,931 @@
+\chapter{Charakterystyki częstotliwościowe i kryterium Nyquista}
+\label{ch:ts12-frequency}
+\index{charakterystyka częstotliwościowa}
+\index{kryterium Nyquista}
+\index{charakterystyki Bodego}
+\index{zapas stabilności}
+
+\noindent\textbf{Cel rozdziału.}
+W Rozdziale~\ref{ch:ts11-stability-polynomials} badaliśmy
+stabilność poprzez współczynniki wielomianu charakterystycznego.
+Tutaj interesuje nas odpowiedź na wymuszenie harmoniczne oraz
+stabilność ujemnego sprzężenia zwrotnego wyznaczana z przebiegu
+transmitancji pętli na osi urojonej. Rozróżnimy stabilność
+wewnętrzną, stabilność wybranej transmitancji oraz odporność
+na dwie szczególne modyfikacje pętli: zmianę wzmocnienia i fazy.
+
+\section{Odpowiedź na wymuszenie harmoniczne}
+\label{sec:ts12-response}
+
+Niech \((A,B,C,D)\) będzie skończenie wymiarową realizacją
+rzeczywistą o \(m\) wejściach i \(p\) wyjściach.
+Rozważamy też jej zespolenie, tak że
+\(A\in\mathbb C^{n\times n}\), \(B\in\mathbb C^{n\times m}\),
+\(C\in\mathbb C^{p\times n}\) i \(D\in\mathbb C^{p\times m}\).
+Normy wektorów są euklidesowe, a normy macierzy
+są indukowanymi normami operatorowymi.
+Transmitancję
+\[
+ G(\zeta)=D+C(\zeta I_n-A)^{-1}B
+\]
+rozumiemy jako macierz funkcji wymiernych, z usunięciem
+osobliwości pozornych, zgodnie z Definicją~\ref{def:lin28-transfer}.
+
+\begin{definicja}[Charakterystyka częstotliwościowa]
+\label{def:ts12-response}
+Jeżeli \(G\) nie ma biegunów na osi urojonej,
+jej ciągłą charakterystyką częstotliwościową jest odwzorowanie
+\(\mathbb R\ni\omega\mapsto G(i\omega)\in\mathbb C^{p\times m}\).
+Dla układu dyskretnego, gdy \(G\) nie ma biegunów na okręgu
+jednostkowym, charakterystyką częstotliwościową jest odwzorowanie
+\(\mathbb R\ni\theta\mapsto G(e^{i\theta})\in\mathbb C^{p\times m}\).
+Druga charakterystyka jest \(2\pi\)-okresowa.
+\end{definicja}
+
+W obu przypadkach wartości w ujemnych częstotliwościach są
+sprzężeniami wartości w dodatnich częstotliwościach,
+ponieważ współczynniki transmitancji są rzeczywiste.
+W czasie ciągłym \(\omega\) ma jednostkę radianów na jednostkę
+czasu, w czasie dyskretnym \(\theta\) jest kątem na próbkę.
+
+\begin{twierdzenie}[Ustalona odpowiedź harmoniczna]
+\label{thm:ts12-harmonic}
+Niech transmitancja \(G\) będzie stabilna w sensie
+Definicji~\ref{def:ts10-stable-transfer}. Przy zerowym stanie
+początkowym i wejściu \(u(t)=e^{i\omega t}v\), \(v\in\mathbb C^m\),
+dla układu ciągłego zachodzi
+\[
+ \lim_{t\to\infty}\|y(t)-e^{i\omega t}G(i\omega)v\|=0 .
+\]
+Analogicznie dla wejścia \(u_k=e^{ik\theta}v\) w czasie dyskretnym
+zachodzi
+\[
+ \lim_{k\to\infty}\|y_k-e^{ik\theta}G(e^{i\theta})v\|=0 .
+\]
+Jeżeli ponadto realizacja jest wewnętrznie wykładniczo stabilna,
+te same granice zachodzą dla dowolnego stanu początkowego.
+\end{twierdzenie}
+\begin{proof}
+Z Twierdzenia~\ref{thm:ts10-poles} wynika stabilność BIBO,
+a z Twierdzenia~\ref{thm:ts10-gain} bezwzględna całkowalność
+jądra \(H(r)=Ce^{rA}B\) na \([0,\infty)\), względnie
+sumowalność ciągu \(H_j=CA^{j-1}B\), \(j\ge1\).
+W przypadku ciągłym wzór na odpowiedź przy stanie zerowym daje
+\[
+ e^{-i\omega t}y(t)=Dv+\int_0^t H(r)e^{-i\omega r}v\,\mathrm dr.
+\]
+Transformata jądra na osi urojonej jest równa
+\(G(i\omega)-D\): w początkowej półpłaszczyźnie zbieżności
+wynika to z Twierdzenia~\ref{thm:lin28-laplace}, a na
+otwartej prawej półpłaszczyźnie z przedłużenia
+holomorficznego jak w dowodzie Twierdzenia~\ref{thm:ts10-poles}.
+Przejście \(s=\varepsilon+i\omega\), \(\varepsilon\downarrow0\),
+jest dozwolone przez zbieżność zdominowaną względem całkowalnego
+\(r\mapsto\|H(r)\|\), a \(G\) jest ciągła w \(i\omega\).
+Zatem
+\[
+ \|y(t)-e^{i\omega t}G(i\omega)v\|
+ \le \|v\|\int_t^\infty\|H(r)\|\,\mathrm dr\to0.
+\]
+Całki niewłaściwe są tu bezwzględnie zbieżnymi całkami
+Riemanna (jądro jest ciągłe).
+W czasie dyskretnym otrzymujemy
+\[
+ e^{-ik\theta}y_k=Dv+\sum_{j=1}^k H_j e^{-ij\theta}v.
+\]
+Z Twierdzenia~\ref{thm:lin28-z} i przedłużenia do
+\(|z|>1\) jak w Twierdzeniu~\ref{thm:ts10-poles},
+szereg dla \(z=\rho e^{i\theta}\), \(\rho>1\), daje
+\(G(z)-D\). Granica \(\rho\downarrow1\) jest uzasadniona
+sumowalnością \(\|H_j\|\).
+Błąd po \(k\) krokach ogranicza
+\(\|v\|\sum_{j>k}\|H_j\|\to0\).
+Dla niezerowego stanu początkowego dodatkowy składnik
+wyjścia ma postać \(Ce^{tA}x_0\) albo \(CA^kx_0\);
+wewnętrzna stabilność wykładnicza zapewnia jego zbieżność
+do zera.
+\end{proof}
+
+\begin{przyklad}[Człon inercyjny pierwszego rzędu]
+\label{prz:ts12-first-order}
+Dla \(a>0\) układ \(\dot x=-ax+u\), \(y=x\) ma transmitancję
+\(G(s)=(s+a)^{-1}\). Wejściu rzeczywistemu
+\(u(t)=\cos(\omega t)\) odpowiada, z dokładnością do składnika
+zanikającego, wyjście
+\[
+ y_{\rm ust}(t)=\frac{1}{\sqrt{a^2+\omega^2}}
+ \cos\left(\omega t-\arctan\frac{\omega}{a}\right).
+\]
+Istotnie \(G(i\omega)=
+(a-i\omega)/(a^2+\omega^2)\); wzięcie części rzeczywistej
+odpowiedzi zespolonej daje wzór dla wejścia rzeczywistego.
+Dla \(a=2\) i \(\omega=2\) amplituda wynosi \(1/(2\sqrt2)\),
+a opóźnienie fazowe \(\pi/4\).
+\end{przyklad}
+
+\section{Charakterystyki Bodego}
+\label{sec:ts12-bode}
+
+Od tej chwili w części ciągłej rozważamy pojedyncze wejście
+i pojedyncze wyjście. Dla macierzy transmitancji nie istnieje
+jedna skalarna faza opisująca wszystkie kierunki wejścia.
+
+\begin{definicja}[Charakterystyka amplitudowa i fazowa Bodego]
+\label{def:ts12-bode}
+Niech \(G\) będzie niezerową skalarną funkcją wymierną.
+Na przedziale \(I\subset(0,\infty)\), na którym
+\(0<|G(i\omega)|<\infty\), definiujemy
+\[
+ M_G(\omega)=20\log_{10}|G(i\omega)|,\qquad
+ e^{i\varphi_G(\omega)}=\frac{G(i\omega)}{|G(i\omega)|}.
+\]
+Wybieramy ciągłą funkcję \(\varphi_G:I\to\mathbb R\).
+Wykresy \(M_G\) (w decybelach) i \(\varphi_G\)
+(w radianach lub stopniach) względem \(\log_{10}\omega\)
+nazywamy charakterystykami Bodego.
+\end{definicja}
+
+Ciągły wybór fazy istnieje na każdym takim przedziale.
+Na przykład dla ustalonego \(\omega_0\in I\) i argumentu
+\(\varphi_0\) liczby \(G(i\omega_0)\) można przyjąć
+\[
+ \varphi_G(\omega)=\varphi_0+
+ \int_{\omega_0}^{\omega}\operatorname{Im}
+ \left(\frac{iG'(ir)}{G(ir)}\right)\,\mathrm dr.
+\]
+Różniczkując \(G(i\omega)e^{-i\varphi_G(\omega)}\),
+stwierdzamy, że jego pochodna logarytmiczna jest rzeczywista.
+Iloraz jest zatem dodatni rzeczywisty (rozwiązuje
+skalarne równanie liniowe z rzeczywistym współczynnikiem),
+gdyż początkowo jest równy \(|G(i\omega_0)|>0\).
+Każde dwa ciągłe wybory różnią się stałą wielokrotnością
+\(2\pi\); wynika to z ciągłości różnicy i jej wartości
+w dyskretnym zbiorze \(2\pi\mathbb Z\).
+Nie utożsamiamy ciągłej fazy z jej wartością główną,
+która może skakać o \(2\pi\).
+W zerze transmitancji logarytm amplitudy dąży do
+\(-\infty\), a faza samej wartości zerowej nie jest określona.
+
+\begin{stwierdzenie}[Składanie charakterystyk]
+\label{prop:ts12-bode-factors}
+Na wspólnym przedziale, na którym wszystkie funkcje są
+skończone i niezerowe, zachodzą identyczności
+\[
+ M_{G_1G_2}=M_{G_1}+M_{G_2},\qquad
+ M_{G_1/G_2}=M_{G_1}-M_{G_2}.
+\]
+Ciągłą fazę iloczynu można wybrać jako sumę faz, a ilorazu
+jako różnicę faz. Każdy inny ciągły wybór różni się od tego
+o stałą wielokrotność \(2\pi\).
+\end{stwierdzenie}
+\begin{proof}
+Pierwsze dwie identyczności wynikają z multiplikatywności
+modułu i addytywności logarytmu dla liczb dodatnich.
+Dla fazy wystarczy pomnożyć, względnie podzielić, równości
+\(G_j/|G_j|=e^{i\varphi_j}\); otrzymane sumy i różnice
+są ciągłe. Własność pozostałych wyborów wynika z poprzedniego
+argumentu o ciągłości różnicy.
+\end{proof}
+
+Dla \(a>0\) podstawowy czynnik \(1+s/a\) daje
+\[
+ M=10\log_{10}(1+(\omega/a)^2),\qquad
+ \varphi=\arctan(\omega/a).
+\]
+Przy \(\omega/a\to0\) amplituda w decybelach dąży do zera;
+przy \(\omega/a\to\infty\) różnica między \(M\) a
+\(20\log_{10}(\omega/a)\) dąży do zera.
+W punkcie \(\omega=a\), zwanym częstotliwością załamania,
+wartości dokładne wynoszą \(10\log_{10}2\) dB i \(\pi/4\).
+Dla odwrotności czynnika znaki obu charakterystyk się zmieniają.
+Czynnik \(s\) daje \(20\log_{10}\omega\) i \(\pi/2\);
+jego odwrotność daje wartości przeciwne.
+Czynnik \(1-s/a\) ma taką samą amplitudę jak \(1+s/a\),
+lecz fazę \(-\arctan(\omega/a)\).
+Zatem amplituda nie określa fazy w ogólnym przypadku.
+
+Dla pary sprzężonych pierwiastków w lewej półpłaszczyźnie
+rozważamy rzeczywisty czynnik
+\[
+ F(s)=1+2\xi\frac{s}{\omega_n}+\frac{s^2}{\omega_n^2},
+ \qquad \omega_n>0,\quad 0<\xi<1.
+\]
+Przy \(r=\omega/\omega_n\) otrzymujemy
+\[
+ M_F(\omega)=10\log_{10}((1-r^2)^2+4\xi^2r^2).
+\]
+Ciągła faza jest argumentem liczby
+\(1-r^2+2i\xi r\) wybranym w \((0,\pi)\).
+Dąży ona do zera przy \(r\downarrow0\) i do \(\pi\)
+przy \(r\to\infty\). Dla odwrotności \(1/F(s)\)
+ma przeciwny znak, a asymptotyczne nachylenie amplitudy
+dla dużych częstotliwości wynosi \(-40\) dB na dekadę.
+Współczynniki rzeczywiste pozwalają opisać każdą skalarną
+funkcję wymierną jako iloczyn i iloraz czynników liniowych
+i kwadratowych oraz stałej, również z czynnikami na granicy
+lub w prawej półpłaszczyźnie. Fazę wyznaczamy wtedy oddzielnie
+na przedziałach bez zer i biegunów.
+
+\begin{przyklad}[Rezonans i tłumienie]
+\label{prz:ts12-resonance}
+Dla \(G(s)=1/F(s)\) z powyższej konstrukcji
+kwadrat mianownika modułu wynosi
+\(q(r)=(1-r^2)^2+4\xi^2r^2\).
+Pochodna \(q'(r)=4r(r^2+2\xi^2-1)\).
+Jeżeli \(0<\xi<1/\sqrt2\), minimum dla \(r\ge0\)
+jest osiągnięte przy \(r=\sqrt{1-2\xi^2}\),
+bo pochodna zmienia tam znak z ujemnego na dodatni.
+Maksymalny moduł transmitancji wynosi wówczas
+\[
+ \frac{1}{2\xi\sqrt{1-\xi^2}},
+ \qquad \omega=\omega_n\sqrt{1-2\xi^2}.
+\]
+Dla \(\xi\ge1/\sqrt2\) i \(\xi<1\) funkcja \(q\)
+rośnie na \((0,\infty)\), więc maksimum modułu wynosi
+1 dla częstotliwości zerowej. Częstotliwość rezonansu
+nie jest na ogół równa \(\omega_n\).
+\end{przyklad}
+
+\section{Transmitancja pętli i wielomian charakterystyczny}
+\label{sec:ts12-loop}
+
+Rozważmy ujemne sprzężenie dwóch układów skalarnych
+\(P,Q\), jak w Definicji~\ref{def:ts10-interconnect}.
+Niech ich realizacje mają macierze
+\((A_P,B_P,C_P,D_P)\) i \((A_Q,B_Q,C_Q,D_Q)\), a wymiary
+stanu wynoszą \(n_P,n_Q\). Dopuszczamy również sam człon
+statyczny (o wymiarze stanu 0), interpretując wyznacznik
+macierzy rozmiaru \(0\times0\) jako 1.
+
+\begin{definicja}[Transmitancja pętli i funkcja powrotu]
+\label{def:ts12-loop}
+Dla takiego ujemnego sprzężenia transmitancją otwartej
+pętli nazywamy \(L(s)=P(s)Q(s)\), a funkcją powrotu
+\(F(s)=1+L(s)\).
+Połączenie jest dobrze określone, gdy \(1+D_PD_Q\ne0\)
+(por. Twierdzenie~\ref{thm:ts10-wellposed}).
+\end{definicja}
+
+Przy braku wymuszeń z portu \(d_Q\), transmitancja
+z \(d_P\) do \(y_P\) jest równa \(P/(1+PQ)\),
+co bezpośrednio wynika z równań \(y_P=P(d_P-y_Q)\),
+\(y_Q=Qy_P\) dla zerowych stanów początkowych.
+Jej bieguny nie muszą odpowiadać wszystkim wartościom
+własnym macierzy zamkniętego układu.
+
+\begin{twierdzenie}[Wielomian charakterystyczny zamkniętej pętli]
+\label{thm:ts12-closed-polynomial}
+Niech ujemne sprzężenie układów \(P,Q\) będzie dobrze
+określone. Oznaczmy przez \(\chi_P(s)=\det(sI_{n_P}-A_P)\)
+i \(\chi_Q(s)=\det(sI_{n_Q}-A_Q)\) ich wielomiany
+charakterystyczne. Wtedy
+\begin{equation}
+ \chi_{A_{\rm cl}}(s)=\frac{\chi_P(s)\chi_Q(s)}{1+D_PD_Q}
+ (1+P(s)Q(s)).
+ \label{eq:ts12-closed-polynomial}
+\end{equation}
+Równość jest identycznością funkcji wymiernych; jej prawa
+strona po usunięciu osobliwości jest wielomianem monicznym.
+\end{twierdzenie}
+\begin{proof}
+Niech \(A_0,B_0,C_0,D_0,J,M\) oznaczają macierze
+z Twierdzenia~\ref{thm:ts10-wellposed}. Dla
+\(s\notin\sigma(A_P)\cup\sigma(A_Q)\) macierz
+\(E=sI_{n_P+n_Q}-A_0\) jest odwracalna.
+Rozważmy macierz blokową
+\[
+ \begin{pmatrix}E&B_0\\JC_0&M\end{pmatrix}.
+\]
+Eliminując dolny lewy blok przez odjęcie \(JC_0E^{-1}\)
+razy pierwszy wiersz blokowy, obliczamy jej wyznacznik
+jako \(\det E\det(M-JC_0E^{-1}B_0)\).
+Eliminując zamiast tego górny prawy blok poprzez odjęcie
+\(B_0M^{-1}\) razy drugi wiersz blokowy otrzymujemy
+\(\det(E-B_0M^{-1}JC_0)\det M\).
+Pierwszy czynnik tego wyrażenia jest
+\(\chi_{A_{\rm cl}}(s)\) na mocy wzoru na \(A_{\rm cl}\).
+Ponadto
+\[
+ M-JC_0E^{-1}B_0
+ =I_2-J\operatorname{diag}(P(s),Q(s))
+ =\begin{pmatrix}1&Q(s)\\-P(s)&1\end{pmatrix}.
+\]
+Jego wyznacznik wynosi \(1+P(s)Q(s)\),
+a \(\det M=1+D_PD_Q\ne0\).
+Uzyskujemy żądaną równość poza skończonym zbiorem.
+Pomnożenie przez wspólny mianownik daje identyczność
+wielomianów, ponieważ są równe w nieskończenie wielu punktach.
+Zatem równość zachodzi jako identyczność wymierna.
+\end{proof}
+
+\begin{wniosek}[Postać wielomianowa bez skracania]
+\label{cor:ts12-uncancelled}
+Niech realizacje \(P,Q\) będą minimalne, a transmitancje
+zapisane w postaci
+\[
+ P=\frac{b_P}{a_P},\qquad Q=\frac{b_Q}{a_Q},
+\]
+gdzie \(a_P,a_Q\) są moniczne, liczniki i mianowniki
+w każdej parze względnie pierwsze, a stopień licznika
+nie przekracza stopnia mianownika (przyjmujemy \(\deg0=-\infty\)).
+Dla transmitancji
+zerowej przyjmujemy licznik 0 i mianownik 1.
+Wtedy
+\[
+ \chi_{A_{\rm cl}}=
+ \frac{a_Pa_Q+b_Pb_Q}{1+D_PD_Q}.
+\]
+Wewnętrzna stabilność pętli jest równoważna temu,
+że wielomian \(a_Pa_Q+b_Pb_Q\) jest wielomianem Hurwitza.
+\end{wniosek}
+\begin{proof}
+W minimalnym skalarnym układzie o wymiarze \(n\)
+mianownik nieskracalny ma stopień \(n\) i jest równy
+wielomianowi charakterystycznemu. Istotnie mianownik
+dzieli wielomian charakterystyczny poprzez wzór na
+rezolwentę z macierzy dołączonej, zaś jego stopień
+nie może być mniejszy niż \(n\): w przeciwnym razie
+konstrukcja realizacji towarzyszącej z
+Twierdzenia~\ref{thm:lin28-companion} dałaby realizację
+o mniejszym wymiarze. Dla funkcji stałej jest to
+realizacja bez stanu i wniosek pozostaje prawdziwy.
+Podstawiamy \(\chi_P=a_P\), \(\chi_Q=a_Q\)
+do Twierdzenia~\ref{thm:ts12-closed-polynomial}.
+Dzielnik \(1+D_PD_Q\) jest stałą niezerową.
+Twierdzenie o stabilności spektralnej z
+Rozdziału~\ref{ch:ts10-stability} kończy dowód.
+\end{proof}
+
+\begin{przyklad}[Skrócenie niestabilnego czynnika w pętli]
+\label{prz:ts12-cancellation}
+Niech \(P(s)=1/(s-1)\), \(Q(s)=(s-1)/(s+2)\).
+Obie funkcje mają minimalne realizacje pierwszego rzędu
+i \(D_PD_Q=0\).
+Ich iloczyn \(L(s)=1/(s+2)\) i funkcja
+\(1+L(s)=(s+3)/(s+2)\) mają bieguny i zera
+tylko w lewej półpłaszczyźnie. Jednak wielomian
+charakterystyczny całej pętli wynosi
+\[
+ (s-1)(s+2)+(s-1)=(s-1)(s+3).
+\]
+Układ zamknięty jest wewnętrznie niestabilny.
+Przyczyną jest skrócenie czynnika \(s-1\)
+przy mnożeniu transmitancji układów.
+\end{przyklad}
+
+\section{Kryterium Nyquista w czasie ciągłym}
+\label{sec:ts12-nyquist}
+
+Niech \(\gamma\) będzie kawałkami gładką drogą zamkniętą
+w \(\mathbb C\), omijającą punkt \(a\).
+Przez indeks drogi względem \(a\) rozumiemy liczbę całkowitą
+\[
+ \operatorname{Ind}_{\gamma}(a)=
+ \frac{1}{2\pi i}\int_\gamma\frac{\mathrm dz}{z-a}.
+\]
+Jest dodatni dla pojedynczego dodatniego obiegu punktu
+i ujemny dla obiegu w kierunku przeciwnym.
+W szczególności nie rozliczamy tylko przecięć osi
+rzeczywistej bez uwzględnienia ich orientacji.
+
+Dla \(R>0\) oznaczmy przez \(\Gamma_R\) dodatnio
+zorientowany brzeg prawego półdysku
+\(\{s\in\mathbb C:\operatorname{Re}s>0,\ |s|<R\}\).
+Składa się on z odcinka od \(iR\) do \(-iR\)
+oraz półokręgu \(s=Re^{it}\), \(-\pi/2\le t\le\pi/2\).
+Obszar ograniczony konturem leży po lewej stronie
+kierunku jego przebiegu.
+
+\begin{twierdzenie}[Kryterium Nyquista dla skalarnej pętli]
+\label{thm:ts12-nyquist}
+Niech \(L\) będzie właściwą skalarną funkcją wymierną
+(stopnie licznika i mianownika spełniają
+\(\deg b\le\deg a\) w zapisie nieskracalnym, z konwencją \(\deg0=-\infty\)).
+Zakładamy:
+\begin{itemize}
+ \item \(L\) nie ma biegunów na osi urojonej;
+ \item \(1+L(i\omega)\ne0\) dla każdego \(\omega\in\mathbb R\);
+ \item \(1+L(\infty)\ne0\), gdzie
+ \(L(\infty)=\lim_{|s|\to\infty}L(s)\).
+\end{itemize}
+Niech \(P_+\) oznacza liczbę biegunów \(L\) w prawej
+półpłaszczyźnie, z rzędami, a \(Z_+\) liczbę zer
+\(1+L\) w tej półpłaszczyźnie, z krotnościami.
+Dla wszystkich dostatecznie dużych \(R\)
+zachodzi
+\begin{equation}
+ Z_+=P_++\operatorname{Ind}_{L\circ\Gamma_R}(-1).
+ \label{eq:ts12-nyquist}
+\end{equation}
+W szczególności \(1+L\) nie ma zer w domkniętej prawej
+półpłaszczyźnie wtedy i tylko wtedy, gdy indeks ten wynosi
+\(-P_+\).
+Jeżeli ponadto \(L=PQ\) pochodzi z minimalnych realizacji
+i żaden czynnik \(a_Pa_Q\) o pierwiastku w domkniętej
+prawej półpłaszczyźnie nie skraca się przy tworzeniu
+nieskracalnego iloczynu \(PQ\), jest to również warunek
+konieczny i dostateczny wewnętrznej stabilności pętli.
+\end{twierdzenie}
+\begin{proof}
+Wybierzmy \(R\) większe od modułów wszystkich skończonych
+zer i biegunów funkcji \(1+L\). Ponieważ dodanie stałej 1
+nie usuwa bieguna, są to dokładnie bieguny \(L\) oraz
+zera \(1+L\). Założenia gwarantują, że \(F=1+L\)
+nie ma zer ani biegunów na \(\Gamma_R\).
+Kontur ma indeks 1 we wnętrzu półdysku i 0 na zewnątrz
+jego domknięcia (dodatnio zorientowany prosty brzeg).
+Stosujemy
+\atlasref{AZ1-17::az1:cor:argument-principle-count}{zasadę
+argumentu dla liczenia zer i biegunów} (AZ1-17)
+do \(F\) meromorficznej na \(\mathbb C\).
+Otrzymujemy
+\[
+ Z_+-P_+=\frac{1}{2\pi i}
+ \int_{\Gamma_R}\frac{F'(s)}{F(s)}\,\mathrm ds
+ =\operatorname{Ind}_{F\circ\Gamma_R}(0)
+ =\operatorname{Ind}_{L\circ\Gamma_R}(-1).
+\]
+Ostatnia równość wynika z podstawienia
+\(F\circ\Gamma_R=1+L\circ\Gamma_R\) do definicji indeksu.
+Brak zer na osi urojonej był założeniem, co daje
+pierwszą równoważność.
+Dla wewnętrznej stabilności przyjmijmy
+\(a=a_Pa_Q\), \(b=b_Pb_Q\) i zapiszmy
+\(a=ga_1\), \(b=gb_1\) po wyłączeniu ich monicznego
+największego wspólnego dzielnika \(g\).
+Wówczas \(F=(a_1+b_1)/a_1\); licznik i mianownik
+są względnie pierwsze, gdyż każdy ich wspólny dzielnik
+dzieliłby \(a_1\) i \(b_1\).
+Wniosek~\ref{cor:ts12-uncancelled} daje wielomian
+charakterystyczny \(g(a_1+b_1)/(1+D_PD_Q)\).
+Założenie o skróceniach oznacza, że wszystkie pierwiastki
+\(g\) leżą w lewej półpłaszczyźnie. Zatem wszystkie
+pozostałe pierwiastki zamkniętej pętli leżą w lewej
+półpłaszczyźnie dokładnie wtedy, gdy \(Z_+=0\).
+Równanie \(1+D_PD_Q=1+L(\infty)\ne0\) zapewnia dobrą
+określoność połączenia i brak utraty stopnia wielomianu.
+\end{proof}
+
+\begin{uwaga}[Wykres Nyquista i orientacja]
+\label{rem:ts12-nyquist-plot}
+Właściwość funkcji wymiernej oznacza, że dla
+\(R\to\infty\) wartości \(L(Re^{it})\) na półokręgu
+zbiegają jednostajnie do \(L(\infty)\).
+Wybierzmy dysk o środku \(L(\infty)\) nie zawierający
+\(-1\). Dla dostatecznie dużego \(R\) obraz półokręgu,
+jak i obie części \(L(i\omega)\) dla \(|\omega|\ge R\),
+należą do tego dysku. Możemy zastąpić obraz półokręgu
+dowolną drogą o tych samych końcach w dysku,
+nie zmieniając indeksu: homotopia prostoliniowa omija
+\(-1\). Stąd konwencjonalny wykres Nyquista można
+traktować jako zamkniętą drogę częstotliwościową od
+\(\omega=+\infty\) do \(\omega=-\infty\) z oboma końcami
+w \(L(\infty)\).
+Jeśli rysujemy od \(-\infty\) do \(+\infty\), indeks
+zmienia znak, więc w formule liczenia zer funkcji powrotu
+trzeba odpowiednio zmienić znak.
+Jeżeli istnieją bieguny na osi urojonej, stosujemy
+poniższą modyfikację konturu.
+\end{uwaga}
+
+\begin{wniosek}[Bieguny na osi urojonej: kontur z wycięciami]
+\label{cor:ts12-nyquist-indents}
+Niech \(L\) będzie właściwa, \(1+L(\infty)\ne0\)
+oraz \(1+L\) niech nie ma zer na osi urojonej.
+Dopuszczamy bieguny \(L\) na tej osi.
+Wybierzmy dostatecznie duże \(R\) i małe \(\varepsilon>0\).
+Z prawego półdysku usuńmy domknięte półdyski
+o promieniu \(\varepsilon\) i środkach w biegunach
+na osi urojonej. Niech \(\widetilde\Gamma_{R,\varepsilon}\)
+będzie dodatnio zorientowanym brzegiem otrzymanego obszaru.
+Wtedy
+\[
+ Z_+=P_++\operatorname{Ind}_{L\circ
+ \widetilde\Gamma_{R,\varepsilon}}(-1),
+\]
+gdzie \(P_+,Z_+\) liczą bieguny \(L\) i zera \(1+L\)
+w \emph{otwartej} prawej półpłaszczyźnie.
+Dla minimalnych realizacji bez skróceń na domkniętej
+prawej półpłaszczyźnie pętla jest wewnętrznie stabilna
+dokładnie wtedy, gdy indeks wynosi \(-P_+\).
+\end{wniosek}
+\begin{proof}
+Wszystkie zera i bieguny funkcji niezerowej \(1+L\)
+tworzą skończony zbiór. Małe promienie dobieramy tak,
+aby półdyski były rozłączne, leżały z dala od dużego
+półokręgu i nie zawierały żadnego innego zera lub
+bieguna niż ten w ich środku. Wówczas nowy brzeg
+jest kawałkami gładką, prostą drogą zamkniętą,
+nie przechodzącą przez żadne zero ani biegun.
+Jego indeks względem każdego zera lub bieguna wynosi
+1 dokładnie dla ścisłej prawej półpłaszczyzny.
+Zasada argumentu daje podaną identyczność.
+Brak skróceń na domkniętej prawej półpłaszczyźnie
+i brak zer funkcji \(1+L\) na osi urojonej oznaczają,
+że wielomian zamkniętej pętli nie ma tam pierwiastków:
+w zapisie nieskracalnym funkcji \(1+L\) licznik nie
+znika w żadnym jej biegunie, a ewentualny wspólny
+czynnik sprzed skrócenia jest stabilny.
+Dalszy argument jest identyczny jak w dowodzie
+Twierdzenia~\ref{thm:ts12-nyquist}.
+\end{proof}
+
+Półokręgi wycięć są przebiegane od góry do dołu zgodnie
+z ruchem wskazówek zegara. Ich obrazy przez \(L\)
+nie muszą być małe: przy biegunie rzędu \(m\) moduł
+transmitancji zachowuje się jak dodatnia stała razy
+\(\varepsilon^{-m}\). Nie wolno pominąć tych łuków
+w obliczeniu indeksu.
+
+\begin{przyklad}[Pętla z członem całkującym]
+\label{prz:ts12-integrator}
+Dla \(L(s)=k/s\), \(k>0\), mamy biegun na osi urojonej.
+Na małym półokręgu \(s=\varepsilon e^{it}\), przebieganym
+od \(t=\pi/2\) do \(t=-\pi/2\), jego obraz wynosi
+\(L(s)=(k/\varepsilon)e^{-it}\), więc jest prawym
+półokręgiem przebieganym od dołu do góry. Obie części
+osi urojonej są odwzorowane w oś urojoną, zaś obraz
+dużego półokręgu jest małym półokręgiem, również
+w domkniętej prawej półpłaszczyźnie.
+Cała krzywa leży w domkniętej prawej półpłaszczyźnie,
+więc indeks względem \(-1\) wynosi 0 (można ją ściągnąć
+liniowo do 0 bez przechodzenia przez \(-1\)).
+Tu \(P_+=0\); wniosek potwierdza stabilność, zgodnie
+z wielomianem \(s+k\). Pominięcie wycięcia pozostawiłoby
+niezamkniętą krzywą częstotliwościową i nie definiowałoby
+indeksu.
+\end{przyklad}
+
+\begin{przyklad}[Niestabilna pętla otwarta]
+\label{prz:ts12-unstable-open}
+Niech \(P(s)=1/(s-1)\), a \(Q(s)=k\), \(k>0\).
+Wówczas \(L=k/(s-1)\), \(P_+=1\), zaś
+\(1+L=(s+k-1)/(s-1)\).
+Dla \(k\ne1\) zachodzą założenia kryterium Nyquista.
+Wykres częstotliwościowy spełnia
+\[
+ \operatorname{Re}L(i\omega)=-\frac{k}{1+\omega^2},
+ \qquad \operatorname{Im}L(i\omega)=-\frac{k\omega}{1+\omega^2},
+ \qquad |L(i\omega)+k/2|=k/2.
+\]
+Dla \(\omega\) od \(+\infty\) do \(-\infty\)
+okrąg przebiegany jest raz zgodnie z ruchem wskazówek
+zegara: dolny łuk prowadzi od 0 do \(-k\), górny
+wraca do 0. Zatem indeks względem \(-1\) wynosi
+\(-1\) dla \(k>1\), a 0 dla \(0<k<1\).
+Kryterium daje stabilność dokładnie dla \(k>1\),
+co zgadza się z wielomianem charakterystycznym
+\(s+k-1\). Przy \(k=1\) krzywa przechodzi przez \(-1\)
+i zamknięta pętla ma pierwiastek w 0: stabilność nie
+jest ścisła.
+\end{przyklad}
+
+Rysunek~\ref{fig:ts12-nyquist-circles} porównuje oba przypadki.
+Strzałki odpowiadają orientacji przyjętej w
+Twierdzeniu~\ref{thm:ts12-nyquist}.
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[x=2.35cm,y=2.35cm,>=Latex]
+ \draw[->,gray!80] (-2.35,0)--(.44,0) node[right] {$\operatorname{Re}L$};
+ \draw[->,gray!80] (0,-1.15)--(0,1.19) node[above] {$\operatorname{Im}L$};
+ \draw[thick,blue!75!black] (-1,0) circle[radius=1];
+ \draw[thick,orange!85!black,dashed] (-.25,0) circle[radius=.25];
+ \draw[very thick,blue!75!black,->]
+   ({-1+cos(-45)},{sin(-45)}) arc[start angle=-45,end angle=-105,radius=1];
+ \draw[very thick,blue!75!black,->]
+   ({-1+cos(135)},{sin(135)}) arc[start angle=135,end angle=75,radius=1];
+ \draw[very thick,orange!85!black,->]
+   ({-.25+.25*cos(-30)},{.25*sin(-30)}) arc[start angle=-30,end angle=-110,radius=.25];
+ \fill[red!80!black] (-1,0) circle[radius=1.5pt] node[above right] {$-1$};
+ \node[below left] at (0,0) {$0$};
+ \node[blue!75!black] at (-1.55,1.02) {$k=2$};
+ \node[orange!85!black,fill=white,inner sep=1pt] at (-.35,.47) {$k=\tfrac12$};
+ \node[below] at (-2,0) {$-2$};
+\end{tikzpicture}
+\caption{Wykres Nyquista dla \(L(s)=k/(s-1)\).
+Dla \(k=2\) punkt krytyczny \(-1\) znajduje się wewnątrz
+okręgu; dla \(k=1/2\) pozostaje na zewnątrz.}
+\label{fig:ts12-nyquist-circles}
+\end{figure}
+
+\section{Kryterium Nyquista w czasie dyskretnym}
+\label{sec:ts12-discrete-nyquist}
+
+W czasie dyskretnym za obszar niestabilności uznajemy
+zewnętrze domkniętego dysku jednostkowego. Stosowne
+liczenie jest zatem inne niż dla wnętrza dysku.
+
+\begin{twierdzenie}[Dyskretne kryterium Nyquista]
+\label{thm:ts12-discrete-nyquist}
+Niech \(L(z)\) będzie właściwą skalarną funkcją wymierną,
+bez biegunów na \(|z|=1\), taką że \(1+L(z)\ne0\)
+na tym okręgu i \(1+L(\infty)\ne0\).
+Niech \(P_{\rm e}\), \(Z_{\rm e}\) będą odpowiednio
+liczbami biegunów \(L\) i zer \(1+L\) w \(|z|>1\)
+(z rzędami i krotnościami).
+Dla drogi \(\eta(t)=e^{-it}\), \(0\le t\le2\pi\),
+zachodzi
+\[
+ Z_{\rm e}=P_{\rm e}+\operatorname{Ind}_{L\circ\eta}(-1).
+\]
+Jeśli \(L=PQ\) pochodzi z minimalnych realizacji
+dyskretnego sprzężenia i nie ma skróceń na zbiorze
+\(\{|z|\ge1\}\) w iloczynie \(PQ\), to stabilność
+wewnętrzna jest równoważna indeksowi \(-P_{\rm e}\).
+\end{twierdzenie}
+\begin{proof}
+Niech \(U(w)=L(1/w)\) dla \(w\ne0\).
+Właściwość transmitancji daje holomorficzne przedłużenie
+\(U\) w \(0\) z wartością \(L(\infty)\).
+Funkcja \(1+U\) jest w \(0\) niezerowa i skończona.
+Odwzorowanie \(z\mapsto1/z\) jest biholomorficzne
+między \(|z|>1\) a \(0<|w|<1\) i zachowuje
+krotności zer oraz rzędy biegunów.
+Stosując zasadę argumentu z AZ1-17
+jak w Twierdzeniu~\ref{thm:ts12-nyquist} na dodatnio
+zorientowanym okręgu \(w=e^{it}\), otrzymujemy
+\[
+ Z_{\rm e}-P_{\rm e}
+ =\operatorname{Ind}_{U(e^{i\cdot})}(-1)
+ =\operatorname{Ind}_{L\circ\eta}(-1).
+\]
+Identyczność wyznaczników z
+Twierdzenia~\ref{thm:ts12-closed-polynomial}
+jest czysto algebraiczna i zachodzi także dla
+dyskretnego równania stanu. Wykorzystujemy
+charakterystykę stabilności spektralnej z
+Rozdziału~\ref{ch:ts10-stability} oraz rozkład na
+wspólny czynnik i licznik nieskracalny jak w dowodzie
+kryterium ciągłego. Pierwiastki skróconego czynnika są
+wtedy ściśle wewnątrz dysku, a poza nim pozostają
+wyłącznie zera funkcji \(1+L\).
+\end{proof}
+
+\begin{przyklad}[Pętla dyskretna pierwszego rzędu]
+\label{prz:ts12-discrete-loop}
+Dla \(L(z)=k/(z-2)\), \(k>0\), mamy \(P_{\rm e}=1\).
+Funkcja \(1+L=(z-2+k)/(z-2)\) ma jedyne zero
+\(2-k\), poza okręgiem jednostkowym dokładnie dla
+\(0<k<1\) lub \(k>3\), a na okręgu dla \(k=1,3\).
+Dla \(1<k<3\) indeks wynosi zatem \(-1\),
+zaś dla \(0<k<1\) lub \(k>3\) wynosi 0.
+Równanie stanu zamkniętej pętli
+\(x_{j+1}=(2-k)x_j\) bezpośrednio potwierdza
+zakres stabilności \(1<k<3\).
+\end{przyklad}
+
+\section{Zapasy stabilności}
+\label{sec:ts12-margins}
+
+Wskaźniki amplitudowy i fazowy oparte na wykresie
+częstotliwościowym pomagają ocenić odległość od pewnych
+zmian prowadzących do utraty stabilności. Zaczynamy
+od nominalnej pętli wewnętrznie stabilnej, z rzeczywistą
+skalarną transmitancją \(L\), dla której nie ma biegunów
+na osi urojonej ani ukrytych niestabilnych skróceń.
+
+\begin{definicja}[Przecięcia i zapasy klasyczne]
+\label{def:ts12-margins}
+Dla \(\omega\ge0\), jeśli wartość \(L(i\omega)\)
+jest skończona, rozważamy zbiory
+\[
+ \begin{aligned}
+ C_g&=\{\omega\ge0:L(i\omega)\in(-\infty,0)\},\\
+ C_\varphi&=\{\omega\ge0:|L(i\omega)|=1\}.
+ \end{aligned}
+\]
+Każdej częstotliwości \(\omega_g\in C_g\) odpowiada
+współczynnik krytyczny wzmocnienia
+\[
+ g_c(\omega_g)=\frac1{|L(i\omega_g)|},
+ \qquad M_g(\omega_g)=20\log_{10}g_c(\omega_g).
+\]
+Każdej \(\omega_c\in C_\varphi\) odpowiada kąt
+\(\delta_c(\omega_c)\in[0,2\pi)\) określony przez
+\[
+ e^{-i\delta_c(\omega_c)}L(i\omega_c)=-1.
+\]
+Jeżeli ciągła faza \(\varphi_L(\omega_c)\) znajduje się
+w \((-\pi,\pi)\), konwencjonalny zapas fazy w tym
+przecięciu wynosi \(\pi+\varphi_L(\omega_c)\).
+W przecięciach o bardziej rozwiniętej fazie zapisujemy
+fazę ciągłą i kąt krytyczny oddzielnie.
+\end{definicja}
+
+Przy typowej pętli o malejącej amplitudzie i fazie
+z jedną częstotliwością każdego typu powyższe liczby
+nazywamy odpowiednio zapasem wzmocnienia i fazy.
+Jeżeli istnieje wiele przecięć, należy podać wszystkie
+istotne wartości, a nie wybierać arbitralnie jednej.
+Zapas wzmocnienia wyrażony jako mnożnik jest dodatnią
+liczbą; jego zapis w decybelach może być ujemny.
+Jeśli nie ma przecięcia osi ujemnej, nie ma skończonego
+krytycznego wzmocnienia wyznaczonego przez tę oś.
+Jeśli nie ma przecięcia okręgu jednostkowego, nie ma
+częstotliwości definiującej konwencjonalny zapas fazy.
+
+\begin{twierdzenie}[Pierwsza utrata stabilności przy zmianie wzmocnienia]
+\label{thm:ts12-gain-margin}
+Niech \(L=PQ\) spełnia założenia nominalnej stabilności
+wprowadzone na początku sekcji, niech \(L\) będzie ściśle
+właściwa (\(L(\infty)=0\)), a realizacje minimalne.
+Rozważamy dodatnie mnożniki \(g\ge1\) transmitancji pętli,
+uzyskane przez mnożenie transmitancji \(Q\) przez \(g\).
+Niech
+\[
+ g_* = \inf\{g_c(\omega):\omega\in C_g,\ g_c(\omega)>1\},
+ \qquad\inf\varnothing=+\infty .
+\]
+Dla każdego \(1\le g<g_*\) zamknięta pętla jest
+wewnętrznie stabilna. Jeżeli \(g_*<\infty\), pętla przy
+\(g=g_*\) ma co najmniej jedną wartość własną na osi
+urojonej, a zatem nie jest wewnętrznie wykładniczo stabilna.
+\end{twierdzenie}
+\begin{proof}
+Dla \(g>0\) względna pierwszość liczników z mianownikami
+minimalnych realizacji i ich wspólny czynnik w iloczynie
+pozostają niezmienione. Ścisła właściwość \(L\) oznacza,
+że \(D_PD_Q=0\), więc dla każdego \(g\)
+wielomian charakterystyczny jest moniczny tej samej
+całkowitej krotności:
+\[
+ p_g(s)=a_P(s)a_Q(s)+g b_P(s)b_Q(s).
+\]
+Żaden mianownik nie ma zera na osi urojonej: gdyby
+miał takie zero, przy braku skrócenia na osi urojonej
+iloraz \(L\) miałby tam biegun, sprzecznie z założeniem.
+Wobec tego \(p_g(i\omega)=0\) jest równoważne
+\(1+gL(i\omega)=0\).
+Rzeczywistość współczynników pozwala ograniczyć się
+do \(\omega\ge0\). Otrzymujemy dokładnie zbiór
+dodatnich krytycznych współczynników z definicji.
+Nie ma krytycznego współczynnika \(g=1\), ponieważ
+nominalna pętla jest stabilna.
+
+Jeżeli \(g_*<\infty\), wybierzmy ciąg krytycznych
+współczynników \(g_j>1\) z granicą \(g_*\) oraz
+odpowiadające częstotliwości \(\omega_j\).
+Ponieważ \(|L(i\omega_j)|=1/g_j\) jest ograniczone
+od dołu dodatnią stałą, a \(L(i\omega)\to0\)
+dla \(\omega\to\infty\), ciąg \((\omega_j)\) jest
+ograniczony. Po przejściu do podciągu
+\(\omega_j\to\omega_*\ge0\) i przez ciągłość
+\(1+g_*L(i\omega_*)=0\).
+W szczególności \(g_*\ne1\).
+Dla każdego \(g<g_*\) przedział \([1,g]\) nie zawiera
+krytycznego współczynnika i wielomiany \(p_h\)
+dla \(h\in[1,g]\) nie mają pierwiastków na osi urojonej.
+Z Lematu~\ref{lem:ts11-root-count} liczba ich pierwiastków
+w prawej półpłaszczyźnie jest stała, więc równa zeru.
+Otrzymujemy stabilność i podany przypadek graniczny.
+\end{proof}
+
+Twierdzenie nie orzeka, że pętla pozostaje niestabilna
+dla wszystkich \(g>g_*\). Do takiego wniosku wymagane
+są dodatkowe informacje o kolejnych przejściach
+pierwiastków przez oś urojoną.
+Dla transmitancji tylko właściwej należy dodatkowo
+uwzględnić możliwość utraty dobrej określoności
+\(1+gD_PD_Q=0\).
+Z kolei formalne przesunięcie fazy całej funkcji zespolonej
+o stały kąt nie jest tym samym co rzeczywisty człon
+opóźniający, którego faza zależy od częstotliwości.
+Zapas fazy w pojedynczym przecięciu nie jest zatem
+ogólnym twierdzeniem o odporności na wszystkie
+perturbacje dynamiczne.
+
+\begin{przyklad}[Trzy człony inercyjne]
+\label{prz:ts12-margins}
+Rozważmy \(L(s)=k/(1+s)^3\), \(k>0\).
+Wielomian zamkniętej pętli to
+\[
+ (1+s)^3+k=s^3+3s^2+3s+1+k.
+\]
+Z kryterium Hurwitza (Twierdzenie~\ref{thm:ts11-hurwitz})
+dla \(k>0\) pętla jest stabilna dokładnie wtedy, gdy
+\(3\cdot3>1+k\), czyli \(0<k<8\).
+Dla dodatniej częstotliwości
+\[
+ |L(i\omega)|=\frac{k}{(1+\omega^2)^{3/2}},
+ \qquad \varphi_L(\omega)=-3\arctan\omega.
+\]
+Ujemna półoś rzeczywista jest przecięta przy
+\(\arctan\omega=\pi/3\), czyli \(\omega_g=\sqrt3\).
+Wzmocnienie krytyczne dla nominalnego \(k\in(0,8)\)
+wynosi \(8/k\).
+Dla \(1<k<8\) jedyne przecięcie jednostkowego modułu
+przy dodatniej częstotliwości to
+\[
+ \omega_c=\sqrt{k^{2/3}-1};
+ \qquad \varphi_{\rm zap}=\pi-3\arctan\sqrt{k^{2/3}-1}>0.
+\]
+Istotnie \(\omega_c<\sqrt3\).
+Przy \(k=2\) zapas wzmocnienia wynosi 4 (około 12,04 dB),
+a zapas fazy około 1,18 radiana, czyli 67,6 stopnia.
+Dla \(k=8\) wielomian rozkłada się na
+\((s+3)(s^2+3)\); dwa pierwiastki osiągają oś urojoną,
+co potwierdza granicę wyznaczoną przez przecięcie.
+\end{przyklad}
+
+Na Rysunku~\ref{fig:ts12-bode-margins} pionowe linie
+oznaczają dwie różne częstotliwości krytyczne dla \(k=2\).
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[x=2.7cm,>=Latex,font=\small]
+ \pgfmathsetmacro{\xc}{ln(sqrt(2^(2/3)-1))/ln(10)}
+ \pgfmathsetmacro{\xg}{ln(sqrt(3))/ln(10)}
+ \begin{scope}[y=.043cm]
+  \draw[->] (-1.22,-74)--(1.25,-74) node[right] {$\log_{10}\omega$};
+  \draw[->] (-1.22,-74)--(-1.22,15) node[above] {$M_L$ [dB]};
+  \foreach \yy in {-60,-40,-20,0} {
+   \draw[gray!25] (-1.22,\yy)--(1.15,\yy);
+   \node[left] at (-1.22,\yy) {$\yy$};
+  }
+  \foreach \xx in {-1,0,1} {
+   \draw (\xx,-74)--(\xx,-77);
+   \node[below] at (\xx,-77) {$\xx$};
+  }
+  \draw[teal!80!black,dashed] (\xc,-74)--(\xc,10);
+  \draw[orange!85!black,dashed] (\xg,-74)--(\xg,10);
+  \draw[blue!75!black,thick,domain=-1.22:1.15,samples=101,smooth]
+    plot (\x,{20*ln(2)/ln(10)-30*ln(1+10^(2*\x))/ln(10)});
+  \draw[<->,orange!85!black,thick] (\xg+.06,-12.0412)--(\xg+.06,0)
+    node[midway,right,fill=white,inner sep=1pt] {$12{,}04$ dB};
+  \fill[teal!80!black] (\xc,0) circle[radius=1.5pt];
+  \fill[orange!85!black] (\xg,-12.0412) circle[radius=1.5pt];
+ \end{scope}
+ \begin{scope}[y=.021cm,yshift=-4.5cm]
+  \draw[->] (-1.22,-275)--(1.25,-275) node[right] {$\log_{10}\omega$};
+  \draw[->] (-1.22,-275)--(-1.22,10) node[above] {$\varphi_L$ [$^\circ$]};
+  \foreach \yy in {-270,-180,-90,0} {
+   \draw[gray!25] (-1.22,\yy)--(1.15,\yy);
+   \node[left] at (-1.22,\yy) {$\yy$};
+  }
+  \foreach \xx in {-1,0,1} {
+   \draw (\xx,-275)--(\xx,-280);
+   \node[below] at (\xx,-280) {$\xx$};
+  }
+  \draw[teal!80!black,dashed] (\xc,-275)--(\xc,0);
+  \draw[orange!85!black,dashed] (\xg,-275)--(\xg,0);
+  \draw[blue!75!black,thick,domain=-1.22:1.15,samples=101,smooth]
+    plot (\x,{-3*atan(10^\x)});
+  \draw[<->,teal!80!black,thick] (\xc-.06,-180)--(\xc-.06,-112.402)
+    node[midway,left,fill=white,inner sep=1pt] {$67{,}6^\circ$};
+  \fill[teal!80!black] (\xc,-112.402) circle[radius=1.5pt];
+  \fill[orange!85!black] (\xg,-180) circle[radius=1.5pt];
+ \end{scope}
+\end{tikzpicture}
+\caption{Charakterystyki Bodego dla \(L(s)=2/(1+s)^3\).
+Zielona linia: częstotliwość jednostkowego modułu;
+pomarańczowa linia: częstotliwość fazy \(-180^\circ\).}
+\label{fig:ts12-bode-margins}
+\end{figure}
+
+\section{Odległość od punktu krytycznego}
+\label{sec:ts12-distance}
+
+\begin{stwierdzenie}[Odległość wykresu od punktu \(-1\)]
+\label{prop:ts12-distance}
+Niech funkcja wymierna \(L\) spełnia trzy pierwsze założenia
+Twierdzenia~\ref{thm:ts12-nyquist}, a funkcja
+\(S(s)=(1+L(s))^{-1}\) niech będzie funkcją wrażliwości.
+Wówczas
+\[
+ d_*:=\inf_{\omega\in\mathbb R}|1+L(i\omega)|>0,
+ \qquad
+ \sup_{\omega\in\mathbb R}|S(i\omega)|=\frac1{d_*}.
+\]
+\end{stwierdzenie}
+\begin{proof}
+Dla \(|\omega|\to\infty\) wartość \(|1+L(i\omega)|\)
+dąży do dodatniej liczby \(|1+L(\infty)|\).
+Poza pewnym zwartym przedziałem jest więc ograniczona
+od dołu przez połowę tej liczby. Na zwartym przedziale
+jej dodatnie minimum istnieje przez ciągłość i brak
+zera. Łącznie \(d_*>0\). Ponieważ
+\(|S(i\omega)|=1/|1+L(i\omega)|\), odwrócenie
+dodatnich wartości zamienia infimum na supremum.
+\end{proof}
+
+Liczba \(d_*\) uwzględnia cały wykres, a nie tylko
+przecięcia osi ujemnej i okręgu jednostkowego.
+Sama nie określa jednak indeksu drogi. Dwa wykresy
+omijające punkt \(-1\) w dodatniej odległości mogą
+mieć różne indeksy. Kryterium Nyquista oraz oszacowanie
+odległości wykresu pełnią różne role.
+
+\section{Podsumowanie}
+\label{sec:ts12-summary}
+Odpowiedź harmoniczna pozwala odczytać z transmitancji
+przeskalowanie amplitudy i przesunięcie fazy. Charakterystyki
+Bodego rozkładają iloczyny czynników na sumy. Kryterium
+Nyquista przenosi liczenie pierwiastków wielomianu
+charakterystycznego na liczenie obiegów punktu krytycznego
+przez krzywą częstotliwościową, pod warunkiem właściwej
+orientacji, braku osobliwości na konturze i sprawdzenia
+niestabilnych skróceń. Zapasy stabilności opisują wybrane
+sposoby utraty stabilności nominalnej. W następnym rozdziale
+przejdziemy do zależności położenia pierwiastków od
+parametru wzmocnienia i do podstawowych regulatorów.

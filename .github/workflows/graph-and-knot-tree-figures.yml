@@ -1,0 +1,45 @@
+name: Graph and knot theory - tree operations and figures
+on:
+  push:
+    branches: [biblioteka-matematyczna-iteracja-6]
+    paths:
+      - 'chapters/pl/graph_and_knot_theory/02-drzewa-mosty-i-cykle-fundamentalne.tex'
+      - 'application/frontend/plots/gw_02_red_black.html'
+      - 'application/frontend/plots/gw_bst.html'
+      - 'tools/tests/test_graph_and_knot_rb.js'
+      - 'tools/tests/test_graph_and_knot_bst.js'
+      - 'tools/tests/test_graph_and_knot_prufer.py'
+      - 'tools/tests/test_graph_and_knot_rb_browser.py'
+      - '.github/workflows/graph-and-knot-tree-figures.yml'
+  pull_request:
+    branches: [biblioteka-matematyczna-iteracja-6]
+    paths:
+      - 'chapters/pl/graph_and_knot_theory/02-drzewa-mosty-i-cykle-fundamentalne.tex'
+      - 'application/frontend/plots/gw_02_red_black.html'
+      - 'application/frontend/plots/gw_bst.html'
+      - 'tools/tests/test_graph_and_knot_rb.js'
+      - 'tools/tests/test_graph_and_knot_bst.js'
+      - 'tools/tests/test_graph_and_knot_prufer.py'
+      - 'tools/tests/test_graph_and_knot_rb_browser.py'
+      - '.github/workflows/graph-and-knot-tree-figures.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  tree-models:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: node tools/tests/test_graph_and_knot_rb.js
+      - run: node tools/tests/test_graph_and_knot_bst.js
+      - run: python3 tools/tests/test_graph_and_knot_prufer.py
+  browser:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install playwright
+      - run: python -m playwright install --with-deps chromium
+      - run: python tools/tests/test_graph_and_knot_rb_browser.py

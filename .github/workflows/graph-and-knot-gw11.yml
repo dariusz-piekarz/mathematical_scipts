@@ -1,0 +1,19 @@
+name: Graph and knot theory - GW11 metric ribbons and surface homology
+on:
+  push:
+    branches: [biblioteka-matematyczna-iteracja-6]
+    paths:
+      - 'chapters/pl/graph_and_knot_theory/11-grafy-na-powierzchniach-grafy-dualne-i-homologia-komorkowa.tex'
+      - 'tools/tests/test_graph_and_knot_gw11.py'
+      - '.github/workflows/graph-and-knot-gw11.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  models:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: python3 tools/tests/test_graph_and_knot_gw11.py
+      - run: python3 -c 'import sys; sys.path.insert(0,"tools/tests"); from test_graph_and_knot_planar_surface_tutte import test_surface_and_dual; print(test_surface_and_dual())'
+      - run: python3 tools/tests/test_graph_and_knot_global.py --strict

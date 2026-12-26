@@ -1,0 +1,15 @@
+# LIE-27 — pierwsza stabilizacja, grupa 4/5, partia 7 (11.12.2026)
+
+LIE-owner; migawka 57df13489f5ac13cbc91f0ac2efd7232f3c61bb3; źródło drafts/pl/lie_algebras/27-kategoria-o-i-rezolucje-bgg.tex, blob 529363acdb346e009dc490e226074c33fd4d2047 bez zmian. Odrębny odczyt 4875–5118 (244 wiersze, 3 dowody, pięć jednostek). AGENTS i plan lokalny odczytane, bloby standardów i rejestrów sprawdzone względem poprzedniej partii.
+
+| Jednostka | R3 | S3 | Kontrola |
+|---|---|---|---|
+| 4875–4885, przedziały i relacja pokrycia | PASS | PASS | Typ x,y, ścisły porządek, relacja różnicy długości jeden i zapowiedź identyfikacji z pokryciem, odziedziczony porządek. |
+| 4886–4960, zgodność z odbiciem prostym | PASS | PASS | Dobre określenie m_s,M_s i monotoniczność na generujących krokach; wszystkie cztery kombinacje kierunków, nieparzystość różnicy długości, d>=3 i d=1. Dla d=1 i alpha różnego od beta dodatniość t beta wymusza niedodatni współczynnik beta(h_alpha) przez znak współczynnika przy innym korzeniu prostym; sprzeczność ze znakiem x^{-1}t beta. Dwa dodatnie obrazy pary inwersji wnoszą 2, korzeń alpha wnosi 1, pozostałe wkłady nieujemne. Zatem t=s. |
+| 4962–5056, gradacja i cienkość | PASS | PASS | Indukcja po długości górnego krańca, przypadki x=y oraz y=1, wybór lewego zejścia, podniesienie łańcucha przez M_s z usunięciem powtórzeń i wstawieniem pośredniego elementu. Dla d=2 w przypadku rosnącym y' i sx są różne i jedyne; w przypadku malejącym mniejszy przedział [sx,sy] ma dwa elementy pośrednie, jedyny możliwy malejący to x, bijekcja pozostałych z malejącymi pośrednimi większego przedziału; obie możliwości x<=_B y' rozliczone, podstawa n=2. |
+| 5058–5070, nasycenie i zamiana | PASS | PASS | Końcowe fragmenty zredukowanego słowa dają dolny łańcuch; długość jest rangą, zamiana w przedziale długości dwa dobrze określona przez cienkość. |
+| 5071–5117, spójność łańcuchów | PASS | PASS | Dla dodatniej długości w' jest wierzchołkiem; każdy inny u jest malejący względem wybranego s i ma wspólny bezpośredni poprzednik su z w'. Przypadek długości jeden. Indukcja dla łańcuchów, sprowadzenie do wspólnego przedostatniego elementu przez cienkość i odwracalność zamiany; przypadki długości zero i jeden. |
+
+Brak nowych defektów i koniecznych zmian. 3/3 różnych jawnych celów ref lokalnych, zgodne z aktualnymi sformułowaniami. Ponownie odczytano potrzebny rachunek par inwersji w lie:lem:o-bruhat-reflection-sign (w szczególności nieujemność pozostałych wkładów i długość przy odbiciu prostym). Brak nowych jawnych zewnętrznych celów ref w partii. Kontrola statyczna JS: 56 unikatowych etykiet, 50 dowodów całości, 3 dowody partii, 5565 wierszy, stos środowisk i bilans klamer partii PASS.
+
+Pierwsza stabilizacja 3/5 grup zamknięte, grupa 4: 19/23 dowodów, całość 45/50. Pełne rundy 0/2. Bez aktywacji, nowych przykładów i zmian formalnych rejestrów. Pełny resolver, archiwa, CLI, P2, CI/PDF otwarte. Następnie pierwsza stabilizacja grupy 4, partia 8: równanie w przedziale długości dwa, niezerowość wszystkich krawędzi, zgodność znaków BGG i niezależność wyboru znaków (4 dowody).

@@ -1,0 +1,126 @@
+<!doctype html>
+<html lang="pl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>DG-14: transport równoległy po stożku i walcu</title>
+<style>
+  :root { color-scheme: light; color: #172437; background: white; font: 16px system-ui, sans-serif; }
+  * { box-sizing: border-box; }
+  body { max-width: 62rem; margin: auto; padding: .6rem .8rem; }
+  h1 { font-size: 1.16rem; margin: 0 0 .35rem; }
+  h2 { font-size: .99rem; margin: 0; }
+  p { line-height: 1.32; margin: .35rem 0; }
+  .controls, .panels { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .45rem .9rem; }
+  label { display: flex; align-items: center; gap: .4rem; font-size: .88rem; font-weight: 600; }
+  label input { flex: 1; min-width: 3rem; accent-color: #1459b8; }
+  output { min-width: 2.8rem; text-align: right; font-variant-numeric: tabular-nums; }
+  .panels > section { min-width: 0; padding: .4rem; border: 1px solid #d5deea; border-radius: .4rem; }
+  svg { display: block; width: 100%; max-height: 38vh; margin: auto; }
+  svg text { fill: #172437; font: 15px system-ui, sans-serif; }
+  button { font: inherit; font-size: .86rem; padding: .26rem .55rem; background: #f0f6ff; color: #172437; border: 1px solid #879bb7; border-radius: .3rem; cursor: pointer; }
+  #result { color: #123d77; font-weight: 650; }
+  .legend { font-size: .87rem; }
+  .blue { color: #1459b8; }
+  .purple { color: #6b2b9c; }
+  @media (max-width: 590px) {
+    .controls, .panels { grid-template-columns: minmax(0, 1fr); gap: .3rem; }
+    svg { max-height: 21vh; }
+    svg text { font-size: 17px; }
+  }
+</style>
+</head>
+<body>
+<h1>Transport równoległy: stożek i walec</h1>
+<p>Obie powierzchnie są lokalnie płaskie. Po obiegu o obrocie strzałki decyduje sposób sklejenia brzegów.</p>
+<div class="controls">
+  <label for="progress">Obieg <input id="progress" type="range" min="0" max="100" step="1" value="0"><output id="progress-value" for="progress"></output></label>
+  <label for="sector">Kąt wycinka β <input id="sector" type="range" min="90" max="330" step="5" value="270"><output id="sector-value" for="sector"></output></label>
+</div>
+<p><button id="restart" type="button">Początek</button> <button id="finish" type="button">Pełny obieg</button></p>
+<p id="result" aria-live="polite"></p>
+<div class="panels">
+  <section>
+    <h2>Stożek bez wierzchołka</h2>
+    <svg id="cone" viewBox="0 0 350 220" role="img" aria-labelledby="cone-title cone-desc">
+      <title id="cone-title">Rozwinięcie stożka na wycinek koła</title>
+      <desc id="cone-desc">Dwa promienie graniczne wycinka są sklejone obrotem. Punkt przebiega łuk okręgu wewnątrz wycinka.</desc>
+      <g id="cone-art"></g>
+    </svg>
+  </section>
+  <section>
+    <h2>Płaski walec</h2>
+    <svg id="cylinder" viewBox="0 0 350 220" role="img" aria-labelledby="cylinder-title cylinder-desc">
+      <title id="cylinder-title">Rozwinięcie walca na prostokąt</title>
+      <desc id="cylinder-desc">Dwa pionowe boki prostokąta są sklejone przesunięciem. Punkt przebiega odcinek poziomy.</desc>
+      <g id="cylinder-art"></g>
+    </svg>
+  </section>
+</div>
+<p class="legend"><strong class="blue">Niebieska:</strong> transportowana strzałka w rozwinięciu. <strong class="purple">Fioletowa:</strong> wynik po powrocie do punktu startu. Przerywane brzegi oznaczają miejsce sklejenia.</p>
+<details class="legend">
+  <summary>Skąd różnica?</summary>
+  <p>Wierzchołek nie należy do stożka. Po przejściu od pierwszego do drugiego brzegu wycinka trzeba obrócić drugi brzeg o −β, by utożsamić go z pierwszym. Ten sam obrót działa na wektor styczny: −β to to samo co 360° − β modulo pełny obrót. Na walcu brzegi łączy przesunięcie, które nie obraca wektorów. Obie pętle są nieściągalne.</p>
+</details>
+<script>
+  const byId = id => document.getElementById(id);
+  const phase = byId('progress'), sector = byId('sector');
+  const blue = '#1459b8', purple = '#6b2b9c', ink = '#172437', gray = '#7b8ba1';
+  const radians = d => d * Math.PI / 180;
+  const polar = (origin, r, degrees) => [
+    origin[0] + r * Math.cos(radians(degrees)), origin[1] - r * Math.sin(radians(degrees))
+  ];
+  function loopState(beta, percent) {
+    return { positionAngle: beta * percent / 100, coneRotation: 360 - beta, cylinderRotation: 0 };
+  }
+  const point = ([x,y]) => x.toFixed(5) + ',' + y.toFixed(5);
+  const text = (x,y,label,anchor='start') =>
+    '<text x="' + x + '" y="' + y + '" text-anchor="' + anchor + '">' + label + '</text>';
+  const stroke = (path,color,width,dash='') =>
+    '<path d="' + path + '" fill="none" stroke="' + color + '" stroke-width="' + width +
+    '" stroke-linecap="round" stroke-dasharray="' + dash + '"/>';
+  const line = (a,b,color,width,dash='') => stroke('M'+point(a)+' L'+point(b),color,width,dash);
+  const dot = ([x,y],color,fill=color) =>
+    '<circle cx="' + x + '" cy="' + y + '" r="4" fill="' + fill + '" stroke="' + color + '" stroke-width="2"/>';
+  function arrow(origin,angle,color,length=37) {
+    const end=polar(origin,length,angle);
+    const a=polar(end,9,angle+150), b=polar(end,9,angle-150);
+    return stroke('M'+point(origin)+' L'+point(end)+' M'+point(a)+' L'+point(end)+' L'+point(b),color,3);
+  }
+  function arc(center,r,angle) {
+    return 'M'+point(polar(center,r,0))+' A'+r+' '+r+' 0 '+(angle>180?1:0)+' 0 '+point(polar(center,r,angle));
+  }
+  function draw() {
+    const b=sector.valueAsNumber, p=phase.valueAsNumber, state=loopState(b,p), done=p===100;
+    byId('progress-value').textContent = p + '%';
+    byId('sector-value').textContent = b + '°';
+    byId('result').textContent = done ? 'Po obiegu: stożek ' + state.coneRotation +
+      '° · walec ' + state.cylinderRotation + '°.' : 'Porównaj zwrot strzałki po sklejeniu brzegów.';
+    const center=[156,104], radius=69, rim=90;
+    const start=polar(center,radius,0), end=polar(center,radius,b), here=polar(center,radius,state.positionAngle);
+    const startRim=polar(center,rim,0), endRim=polar(center,rim,b);
+    byId('cone-art').innerHTML =
+      '<path d="' + arc(center,rim,b) + ' L' + point(center) + ' Z" fill="#eaf3ff"/>' +
+      stroke(arc(center,rim,b),gray,1.3) + stroke(arc(center,radius,b),gray,2,'4 4') +
+      line(center,startRim,ink,1.5,'5 4') + line(center,endRim,ink,1.5,'5 4') +
+      dot(center,gray,'white') + dot(start,ink,'white') + dot(end,ink,'white') +
+      arrow(start,0,gray) + (p>0 ? stroke(arc(center,radius,state.positionAngle),blue,2) : '') +
+      dot(here,blue) + arrow(here,0,blue) + (done?arrow(start,state.coneRotation,purple,34):'') +
+      text(175,213,'Brzegi wycinka skleja obrót.','middle');
+    const left=[45,108], right=[305,108], current=[45+260*p/100,108];
+    byId('cylinder-art').innerHTML =
+      '<rect x="45" y="34" width="260" height="148" fill="#eaf3ff"/>' +
+      line([45,34],[305,34],gray,1.3) + line([45,182],[305,182],gray,1.3) +
+      line([45,34],[45,182],ink,1.5,'5 4') + line([305,34],[305,182],ink,1.5,'5 4') +
+      line(left,right,gray,2,'4 4') + line(left,current,blue,2) +
+      dot(left,ink,'white') + dot(right,ink,'white') + arrow(left,90,gray) +
+      dot(current,blue) + arrow(current,90,blue) + (done?arrow(left,90,purple,34):'') +
+      text(175,213,'Boki prostokąta skleja przesunięcie.','middle');
+  }
+  for(const control of [phase,sector]) control.addEventListener('input',draw);
+  byId('restart').addEventListener('click',()=>{phase.value=0;draw();});
+  byId('finish').addEventListener('click',()=>{phase.value=100;draw();});
+  draw();
+</script>
+</body>
+</html>

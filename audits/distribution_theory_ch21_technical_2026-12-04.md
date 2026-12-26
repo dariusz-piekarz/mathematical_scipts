@@ -1,0 +1,11 @@
+# DT-21 — odbiór techniczny i E3, 04.12.2026
+
+Źródło: chapters/pl/distribution_theory/21-rozwiazania-fundamentalne.tex, blob 5d39bbe3529280fb82e31d8d0b96ff75170074bc. Potwierdzono niezmienność wszystkich 11 zależności wobec trzech odrębnych raportów: [pierwsza stabilizacja](distribution_theory_ch21_stabilization_1_2026-12-04.md), [druga stabilizacja](distribution_theory_ch21_stabilization_2_2026-12-04.md), [sceptyczne potwierdzenie](distribution_theory_ch21_skeptical_2026-12-04.md).
+
+- Commit kompilacji: 36d7b09ec9c37dc07a805b52ed705a483e109d03.
+- [CI DT-21](https://github.com/dariusz-piekarz/mathematical_scipts/actions/runs/47337663069), job 145057070728: completed/success. Wszystkie kroki zakończone sukcesem: standard listingów, struktura i odsyłacze, kompilacja AF, kompilacja DT-01–21, diagnostyka logu i archiwizacja PDF.
+- Artefakt 15842089173, dt21-audit-pdf: pobrano PDF i log. PDF 184 strony, rozdział DT-21 s. 175–184. Kontrola logu nie ujawniła niezdefiniowanych poleceń/odsyłaczy, powielonych etykiet, overfull hbox, brakujących znaków ani powielonych identyfikatorów.
+- Oględziny wszystkich dziesięciu stron po renderowaniu: 175–176 definicja, splot, zwarty nośnik, charakterystyka Fouriera; 177–178 konstrukcja Malgrange'a–Ehrenpreisa i dzielenie liniowe; 179–180 przykład nieoznaczoności, oszacowanie Hörmandera, Hahn–Banach, lokalizacja i nośnik różnicy; 181–182 rozwiązania temperowane, pochodna kierunkowa, przykład operatora pierwszego rzędu i początek rozwiązania Laplace'a; 183–184 dowód Laplace'a i powiązanie z PDE. Tekst i wzory czytelne, brak obcięć, nakładania i widocznych brakujących znaków. Odsyłacze wewnętrzne rozstrzygnięte. Międzytomowe odsyłacze PDE w izolowanym PDF występują tekstowo; ich cele sprawdzone w CI. Ostatnia strona krótka, ale zawiera pełne zakończenie, bez potrzeby sztucznego wypełnienia.
+- Odbiór E3 obejmuje oba przykłady, a odbiór rozdziału 14 dowodów, definicję, uwagi i jawnie przytoczone oszacowanie Hörmandera. Pełnego materiału Wagnera nie zweryfikowano bibliograficznie; sam dowód sprawdzony matematycznie. Bez zmian źródła i nowych przykładów.
+
+**DT-21: matematyczne 2+1 PASS, celowane CI PASS, kontrola wizualna PASS, E3.** Nie jest to odbiór całego tomu ani całej aplikacji.

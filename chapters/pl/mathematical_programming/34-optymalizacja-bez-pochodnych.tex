@@ -1,0 +1,381 @@
+% PRMO-34
+\chapter{Optymalizacja bez pochodnych}
+\label{prmo:ch:derivative-free}
+\providecommand{\atlasref}[2]{#2}
+
+Metody bez pochodnych wykorzystują wartości funkcji celu,
+gdy jej pochodne są niedostępne, zbyt kosztowne albo
+obarczone dużym błędem. Rozróżniamy algorytmy mające
+gwarancje stacjonarności pod odpowiednimi założeniami
+i heurystyki, dla których sama redukcja wartości funkcji
+nie stanowi certyfikatu zbieżności.
+
+\section{Kierunki przeszukiwania i próg spadku}
+
+Niech \(f\colon\mathbb R^n\to\mathbb R\), \(n\geq1\).
+Przeszukiwanie bezpośrednie ocenia \(f\) w punktach
+\(x+\Delta d\), gdzie \(\Delta>0\) jest skalą kroku,
+a \(d\) należy do ustalonego skończonego zbioru kierunków.
+Kierunki \(\mathcal D\subset\mathbb R^n\setminus\{0\}\)
+nazywamy dodatnio rozpinającymi, gdy każdy wektor
+\(v\in\mathbb R^n\) jest ich kombinacją liniową
+o nieujemnych współczynnikach.
+
+\begin{lemat}[Jednostajne pokrycie kierunków spadku]
+\label{prmo:lem:positive-spanning}
+Dla skończonego zbioru dodatnio rozpinającego \(\mathcal D\),
+składającego się z wektorów jednostkowych, istnieje
+\(\kappa>0\) takie, że
+\[
+ \min_{d\in\mathcal D}g^Td\leq-\kappa\|g\|
+ \qquad(g\in\mathbb R^n).
+\]
+Dla \(\mathcal D=\{\pm e_i:1\leq i\leq n\}\), gdzie
+\(e_i\) to wektory bazy kanonicznej, można wziąć
+\(\kappa=1/\sqrt n\).
+\end{lemat}
+\begin{proof}
+Dla jednostkowego \(v\) zapiszmy
+\(-v=\sum_{d\in\mathcal D}\alpha_dd\), \(\alpha_d\geq0\).
+Gdyby dla każdego \(d\) zachodziło \(v^Td\geq0\),
+to \(-1=v^T(-v)=\sum_d\alpha_dv^Td\geq0\), sprzeczność.
+Funkcja \(v\mapsto\max_{d\in\mathcal D}(-v^Td)\)
+jest ciągła, jako maksimum skończenie wielu funkcji
+ciągłych, i dodatnia na zwartej sferze jednostkowej.
+Osiąga tam więc dodatnie minimum \(\kappa\).
+Dla \(g\ne0\) stosujemy ten wynik do \(g/\|g\|\);
+dla \(g=0\) nierówność jest oczywista.
+Dla kierunków kanonicznych
+\(\min_d g^Td=-\max_i|g_i|\leq-\|g\|/\sqrt n\).
+\end{proof}
+
+Ustalmy \(c>0\). Krok próbny jest akceptowalny, jeśli
+\[
+ f(x+\Delta d)\leq f(x)-c\Delta^2.
+\]
+Jeżeli żadna próba nie spełnia nierówności, zmniejszamy
+skalę kroku. Próg kwadratowy jest istotny: samo dowolnie
+małe zmniejszenie funkcji nie zapewnia oszacowania
+sumy kwadratów długości udanych kroków.
+
+\begin{stwierdzenie}[Niewielki gradient po nieudanym przeszukaniu]
+\label{prmo:prop:failed-poll-gradient}
+Załóżmy, że \(f\) jest klasy \(C^1\) i ma
+\(L\)-Lipschitzowski gradient, \(L>0\).
+Niech \(\mathcal D\) spełnia założenia lematu
+\ref{prmo:lem:positive-spanning} z parametrem \(\kappa\).
+Jeśli wszystkie próby przy skali \(\Delta\) nie spełniają
+kryterium spadku, to
+\[
+ \|\nabla f(x)\|\leq\frac{c+L/2}{\kappa}\Delta.
+\]
+\end{stwierdzenie}
+\begin{proof}
+Nierówność przyrostu kwadratowego z
+\atlasref{AWY-06::awy:thm:descent-lemma}{AWY-06: lematu o oszacowaniu przyrostu}
+dla jednostkowego \(d\) daje
+\[
+ f(x+\Delta d)\leq f(x)+\Delta\nabla f(x)^Td+
+                       \tfrac L2\Delta^2.
+\]
+Ponieważ \(f(x+\Delta d)>f(x)-c\Delta^2\),
+mamy \(\nabla f(x)^Td>-(c+L/2)\Delta\) dla każdego \(d\).
+Wybierając kierunek z lematu \ref{prmo:lem:positive-spanning},
+otrzymujemy żądane oszacowanie.
+\end{proof}
+
+\section{Metoda wzorców i siatki}
+
+Ustalamy \(\Delta_0>0\) i \(\beta\in(0,1)\).
+W iteracji przeszukujemy zbiór punktów
+\(x_k+\Delta_k\mathcal D\). Jeśli znaleziono kierunek
+spełniający kryterium spadku, to
+\(x_{k+1}=x_k+\Delta_k d\), \(\Delta_{k+1}=\Delta_k\).
+W przeciwnym razie \(x_{k+1}=x_k\),
+\(\Delta_{k+1}=\beta\Delta_k\).
+Pierwszy etap (przeszukiwanie) można zakończyć wcześniej
+po znalezieniu poprawnego kroku, ale nie wolno uznać
+go za nieudany przed sprawdzeniem wszystkich kierunków.
+
+Dla kierunków kanonicznych i \(\beta=1/2\) wszystkie punkty
+osiągalne w etapie o skali \(\Delta_k\) leżą na siatce
+\(x_0+\Delta_k\mathbb Z^n\). Wynika to z dyadycznej
+postaci wcześniejszych skal. Wstępne próby po innych
+kierunkach można dodawać jako etap poszukiwania,
+jednak kontrola pełnego wzorca kierunków po niepowodzeniu
+pozostaje potrzebna do poniższego dowodu.
+
+\begin{twierdzenie}[Stacjonarność i koszt przeszukiwania]
+\label{prmo:thm:direct-search-complexity}
+Niech \(f\) spełnia założenia stwierdzenia
+\ref{prmo:prop:failed-poll-gradient}, będzie ograniczona
+z dołu przez \(f_*>-\infty\), a \(\mathcal D\)
+będzie ustalonym skończonym zbiorem jednostkowych
+kierunków dodatnio rozpinających.
+W nieskończonym przebiegu metoda ma nieskończenie wiele
+nieudanych przeszukań, a ich skale dążą do zera.
+Na odpowiadającym im podciągu normy gradientów
+dążą do zera.
+
+Dla tolerancji \(\varepsilon>0\) połóżmy
+\(\delta=\kappa\varepsilon/(c+L/2)\) i
+\[
+ J=\max\left(0,\left\lceil
+           \frac{\log(\delta/\Delta_0)}{\log\beta}
+           \right\rceil\right).
+\]
+Po najwyżej
+\[
+ \left\lfloor\frac{f(x_0)-f_*}{c(\Delta_0\beta^J)^2}\right\rfloor
+          +J+1
+\]
+pełnych lub zakończonych wcześniej przeszukaniach
+nastąpi nieudane przeszukanie w punkcie o normie
+gradientu nie większej niż \(\varepsilon\).
+\end{twierdzenie}
+\begin{proof}
+Udany krok zmniejsza wartość funkcji co najmniej o
+\(c\Delta_k^2\). Na każdym ustalonym poziomie skali
+\(\Delta=\Delta_0\beta^j>0\) może więc wystąpić tylko
+skończenie wiele udanych kroków, bo \(f\geq f_*\).
+Jeśli algorytm działa nieskończenie długo,
+każdy poziom kończy się nieudanym przeszukaniem.
+W konsekwencji skale nieudanych przeszukań tworzą
+ciąg \(\Delta_0\beta^j\to0\), a stwierdzenie
+\ref{prmo:prop:failed-poll-gradient} daje wniosek o gradientach.
+
+Z definicji \(J\) wynika \(\Delta_0\beta^J\leq\delta\).
+Do pierwszego nieudanego przeszukania na poziomie \(J\)
+wszystkie udane kroki mają skalę co najmniej
+\(\Delta_0\beta^J\). Ich liczba nie przekracza
+\((f(x_0)-f_*)/(c(\Delta_0\beta^J)^2)\).
+Liczba nieudanych przeszukań do tego momentu włącznie
+wynosi \(J+1\). Sumując oba ograniczenia otrzymujemy
+wzór z tezy. Dla ostatniego nieudanego przeszukania
+stosujemy oszacowanie gradientu i definicję \(\delta\).
+\end{proof}
+
+Na każde przeszukanie potrzeba co najwyżej
+\(|\mathcal D|\) nowych wartości funkcji, jeśli wartość
+bieżąca jest przechowana. Przy ustalonych parametrach
+i małym \(\varepsilon\) mamy \(\beta\delta<\Delta_0\beta^J\leq\delta\).
+Zatem liczba przeszukań jest rzędu
+\(O(\varepsilon^{-2}+\log(1/\varepsilon))\).
+Nie wykazaliśmy zbieżności wszystkich iteratów ani
+globalnej optymalności. Również w przypadku funkcji
+niegładkiej ten dowód nie działa.
+
+\begin{przyklad}[Nieudana próba przy zbyt dużej skali]
+\label{prmo:ex:pattern-scale}
+Niech \(f(x,y)=(x-1/4)^2+2(y-1/4)^2\),
+\(x_0=(0,0)\), \(\mathcal D=\{\pm e_1,\pm e_2\}\),
+\(c=1/8\), \(\beta=1/2\) i \(\Delta_0=1\).
+Wartość początkowa wynosi \(3/16\). Dla dodatnich
+kroków o długości jeden przyrosty wynoszą odpowiednio
+\(1/2\) i \(1\), a dla ujemnych kroków są jeszcze większe.
+Przy skali \(1/2\) dodatnie kroki mają przyrost zero,
+więc także nie zapewniają wymaganego spadku.
+Przy skali \(1/4\) krok \(e_1/4\) zmniejsza wartość
+o \(1/16\), czyli więcej niż wymagane \(1/128\).
+Następny krok \(e_2/4\) daje minimum globalne \((1/4,1/4)\).
+\end{przyklad}
+
+\begin{center}
+\begin{tikzpicture}[x=4.2cm,y=4.2cm]
+ \draw[->] (-.60,0)--(.82,0) node[right] {$x$};
+ \draw[->] (0,-.60)--(0,.82) node[above] {$y$};
+ \draw[gray!65] (.25,.25) ellipse (.48cm and .3394cm);
+ \draw[gray!65] (.25,.25) ellipse (.81cm and .5728cm);
+ \foreach \a/\b in {-.5/0,.5/0,0/-.5,0/.5}{
+   \draw[gray,dashed] (0,0)--(\a,\b);
+   \fill[gray] (\a,\b) circle(2pt);
+ }
+ \node[gray,below] at (.5,0) {$1/2$};
+ \node[gray,below] at (-.5,0) {$-1/2$};
+ \node[gray,left] at (0,.5) {$1/2$};
+ \node[gray,left] at (0,-.5) {$-1/2$};
+ \fill (0,0) circle(1.6pt) node[below left] {$x_0$};
+ \draw[blue,thick,->] (0,0)--(.25,0);
+ \draw[blue,thick,->] (.25,0)--(.25,.25);
+ \fill[blue] (.25,.25) circle(1.4pt) node[above right] {$x_*$};
+\end{tikzpicture}
+
+Próby siatki o skali \(1/2\) i dwa zaakceptowane
+kroki o skali \(1/4\); elipsy są poziomicami funkcji celu.
+\end{center}
+
+\section{Różnice skończone i wpływ błędu ewaluacji}
+
+Brak bezpośredniego dostępu do gradientu nie wyklucza
+zbudowania jego przybliżenia z wartości funkcji.
+Dla \(h>0\) definiujemy wektor \(G_h(x)\in\mathbb R^n\)
+przez
+\[
+ (G_h(x))_i=\frac{\widetilde f(x+he_i)-\widetilde f(x)}h,
+ \qquad 1\leq i\leq n,
+\]
+gdzie \(\widetilde f\colon\mathbb R^n\to\mathbb R\)
+jest dostępna numerycznie.
+
+\begin{stwierdzenie}[Oszacowanie błędu przybliżonego gradientu]
+\label{prmo:prop:finite-difference-noise}
+Jeżeli \(f\) jest klasy \(C^1\), \(\nabla f\) jest
+\(L\)-Lipschitzowski i
+\(|\widetilde f(y)-f(y)|\leq\eta\) dla wszystkich
+ocenianych punktów \(y\), gdzie \(\eta\geq0\), to
+\[
+ \|G_h(x)-\nabla f(x)\|\leq
+    \sqrt n\left(\frac{Lh}{2}+\frac{2\eta}{h}\right).
+\]
+Dla \(L,\eta>0\) prawa strona jest najmniejsza
+przy \(h=2\sqrt{\eta/L}\).
+\end{stwierdzenie}
+\begin{proof}
+Z twierdzenia podstawowego rachunku różniczkowego
+i całkowego wzdłuż odcinka mamy
+\[
+ \frac{f(x+he_i)-f(x)}h-\partial_i f(x)
+   =\int_0^1(\partial_i f(x+the_i)-\partial_i f(x))\,dt.
+\]
+Moduł prawej strony nie przekracza
+\(Lh\int_0^1t\,dt=Lh/2\).
+Dwa błędy ewaluacji w liczniku wnoszą co najwyżej
+\(2\eta/h\) do błędu każdej składowej.
+Sumując kwadraty błędów poszczególnych współrzędnych,
+otrzymujemy normę z tezy. Dla \(L,\eta>0\)
+pochodna funkcji \(Lh/2+2\eta/h\) względem \(h\) zeruje
+się przy \(h^2=4\eta/L\); druga pochodna jest dodatnia,
+co dowodzi minimalności.
+\end{proof}
+
+Przy \(\eta>0\) bezrefleksyjne zmniejszanie \(h\) może
+pogarszać jakość przybliżenia. Podobnie w przeszukiwaniu
+bezpośrednim, jeśli zaakceptujemy krok
+\(\widetilde f(x+\Delta d)\leq\widetilde f(x)-c\Delta^2\),
+to prawdziwy przyrost spełnia tylko
+\(f(x+\Delta d)-f(x)\leq-c\Delta^2+2\eta\).
+Aby wymusić prawdziwy spadek o \(c\Delta^2\),
+należy przy znanym ograniczeniu błędu żądać obserwowanego
+spadku co najmniej \(c\Delta^2+2\eta\).
+
+\section{Modele interpolacyjne i region zaufania}
+
+Niech \(x_0,x_1,\ldots,x_n\in\mathbb R^n\)
+będą afinicznie niezależne, czyli macierz
+\(V\) o wierszach \((x_i-x_0)^T\), \(1\leq i\leq n\),
+jest odwracalna. Model afiniczny interpolujący dane
+\(f_i=f(x_i)\) ma postać
+\[
+ m(x_0+s)=f_0+b^Ts,\qquad
+ Vb=(f_1-f_0,\ldots,f_n-f_0)^T.
+\]
+Odwracalność \(V\) zapewnia istnienie i jedyność modelu.
+W przypadku danych zaszumionych zła geometria punktów
+interpolacji zwiększa \(\|V^{-1}\|\) i może wzmacniać
+błędy przybliżonego gradientu.
+
+\begin{stwierdzenie}[Błąd gradientu modelu afinicznego]
+\label{prmo:prop:affine-model-error}
+Jeżeli \(f\) ma \(L\)-Lipschitzowski gradient
+i \(\|x_i-x_0\|\leq\Delta\) dla wszystkich \(i\),
+a model interpoluje dokładne wartości funkcji,
+to
+\[
+ \|b-\nabla f(x_0)\|\leq
+         \frac{\sqrt n L\Delta^2}{2}\|V^{-1}\|.
+\]
+\end{stwierdzenie}
+\begin{proof}
+Lemat o oszacowaniu przyrostu, użyty do \(f\) i \(-f\),
+daje
+\(|f_i-f_0-\nabla f(x_0)^T(x_i-x_0)|
+\leq L\|x_i-x_0\|^2/2\).
+Zatem \(V(b-\nabla f(x_0))=r\),
+gdzie \(|r_i|\leq L\Delta^2/2\). Mnożymy przez
+\(V^{-1}\) i stosujemy normę operatorową.
+\end{proof}
+
+Jeżeli punkty interpolacji skalują się z \(\Delta\)
+i \(\|V^{-1}\|\leq C/\Delta\) ze stałą \(C\), to błąd
+gradientu jest rzędu \(O(\Delta)\).
+Modele kwadratowe mogą wykorzystywać większą liczbę
+punktów oraz dodatkowe kryteria regularności.
+Podstawowa reguła regionu zaufania porównuje
+spadek rzeczywisty z przewidywanym:
+\[
+ \rho=\frac{f(x)-f(x+s)}{m(x)-m(x+s)}
+ \quad\text{przy}\quad m(x)-m(x+s)>0,
+ \qquad \|s\|\leq\Delta .
+\]
+Akceptacja kroku i ewentualna zmiana \(\Delta\)
+zależą od tego ilorazu. Twierdzenia o zbieżności
+regionu zaufania z rozdziału \ref{prmo:ch:newton-trust-region}
+nie przenoszą się automatycznie na dowolny interpolant;
+trzeba kontrolować dokładność modelu i geometrię
+zestawu punktów, szczególnie po odrzuceniu kroku.
+
+\section{Metoda Neldera--Meada}
+
+Metoda Neldera--Meada utrzymuje \(n+1\) wierzchołków
+sympleksu i porządkuje je według wartości funkcji
+\(f(x_0)\leq\cdots\leq f(x_n)\). Niech
+\(c=n^{-1}\sum_{i=0}^{n-1}x_i\) będzie środkiem ciężkości
+najlepszych \(n\) wierzchołków.
+Poniżej opisujemy jedną klasyczną wersję ze stałymi
+parametrami odbicia, ekspansji, kontrakcji i redukcji.
+\begin{enumerate}
+\item Obliczamy punkt odbity \(r=c+(c-x_n)\).
+Jeżeli \(f(r)<f(x_0)\), próbujemy ekspansji
+\(e=c+2(r-c)\); najgorszy punkt zastępujemy przez \(e\),
+gdy \(f(e)<f(r)\), w przeciwnym razie przez \(r\).
+\item Jeśli \(f(x_0)\leq f(r)<f(x_{n-1})\),
+akceptujemy \(r\).
+\item Jeśli \(f(x_{n-1})\leq f(r)<f(x_n)\), próbujemy
+kontrakcji zewnętrznej \(o=c+(r-c)/2\) i akceptujemy ją,
+gdy \(f(o)\leq f(r)\).
+Jeśli \(f(r)\geq f(x_n)\), próbujemy kontrakcji wewnętrznej
+\(i=c+(x_n-c)/2\), akceptowanej przy \(f(i)<f(x_n)\).
+\item Gdy odpowiednia kontrakcja nie spełnia testu,
+zastępujemy wszystkie wierzchołki poza najlepszym
+punktami \(x_0+(x_j-x_0)/2\), \(1\leq j\leq n\).
+Następnie ponownie porządkujemy wierzchołki.
+\end{enumerate}
+
+\begin{stwierdzenie}[Niezmienniczość otoczki afinicznej]
+\label{prmo:prop:nelder-mead-affine}
+Wszystkie punkty generowane przez powyższe reguły
+należą do otoczki afinicznej początkowych wierzchołków.
+W szczególności metoda rozpoczynająca się od
+zdegenerowanego sympleksu nie może opuścić tej otoczki.
+\end{stwierdzenie}
+\begin{proof}
+Środek ciężkości \(c\) jest kombinacją afiniczną
+bieżących wierzchołków. Każdy punkt odbicia, ekspansji
+i kontrakcji jest kombinacją afiniczną \(c\) i
+wcześniejszych punktów, a redukcja jest kombinacją
+wypukłą dwóch bieżących wierzchołków.
+Zatem jeżeli wszystkie bieżące punkty należą do
+otoczki afinicznej początkowej, to także wszystkie nowe
+punkty do niej należą. Indukcja względem iteracji daje tezę.
+\end{proof}
+
+\begin{przyklad}[Ograniczenie wynikające ze zdegenerowanego sympleksu]
+\label{prmo:ex:nelder-mead-degenerate}
+Dla funkcji \(f(x,y)=x^2+(y-1)^2\) w \(\mathbb R^2\)
+i początkowych wierzchołków \((-1,0),(0,0),(1,0)\)
+wszystkie punkty metody pozostają na prostej \(y=0\).
+Mają więc wartość co najmniej jeden, chociaż globalne
+minimum \((0,1)\) ma wartość zero.
+Przykład dotyczy sympleksu zdegenerowanego i nie stanowi
+kontrprzykładu dla dodatniej objętości początkowej.
+\end{przyklad}
+
+Samo zmniejszanie rozmiaru sympleksu i niewielka różnica
+wartości funkcji w jego wierzchołkach nie stanowią
+certyfikatu małego gradientu. W przeciwieństwie
+do pełnego przeszukania zbioru dodatnio rozpinającego
+z kontrolą spadku, dla opisanych reguł Neldera--Meada
+nie udowodniliśmy ogólnej gwarancji stacjonarności.
+Jeżeli wymagany jest certyfikat globalny, potrzebne są
+inne oszacowania, na przykład ograniczenia dolne
+z rozdziału \ref{prmo:ch:continuous-global}.

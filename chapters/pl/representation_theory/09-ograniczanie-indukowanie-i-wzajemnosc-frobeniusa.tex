@@ -1,0 +1,665 @@
+% TR-09 — ograniczanie, indukowanie i wzajemność Frobeniusa
+\chapter{Ograniczanie, indukowanie i wzajemność Frobeniusa}
+\label{tr:ch:induction-restriction}
+\providecommand{\atlasref}[2]{#2}
+
+Niech \(G\) będzie grupą skończoną, a \(H\leq G\).
+Wszystkie reprezentacje w tym rozdziale są skończenie wymiarowe
+nad \(\mathbb C\). Zbadamy, jak zmienia się reprezentacja przy
+przejściu między grupą i podgrupą. Ograniczanie działania jest
+bezpośrednie; w przeciwnym kierunku potrzebujemy konstrukcji
+indukowania, która z reguły zwiększa wymiar przestrzeni.
+Korzystamy z algebry grupowej (rozdział~\ref{tr:ch:group-algebra-fourier})
+i charakterów (rozdział~\ref{aa:ch:schur-characters}).
+Iloczyn tensorowy modułów nad pierścieniem i jego własność
+uniwersalną omówiono w \atlasref{AA-18::aa:tw:tensor-universal}
+{AA-18: własność uniwersalna iloczynu tensorowego modułów};
+warstwy i indeks podgrupy w \atlasref{AA-02::aa:tw:lagrange}
+{AA-02: twierdzenie Lagrange'a}.
+Przyjmujemy iloczyn hermitowski funkcji
+\[
+ \langle\alpha,\beta\rangle_G
+ =\frac{1}{|G|}\sum_{g\in G}\overline{\alpha(g)}\beta(g).
+\]
+Przez \(\mathbf 1\) oznaczamy reprezentację trywialną
+(na przestrzeni \(\mathbb C\)) odpowiedniej grupy, a także jej
+charakter, jeśli mowa o funkcjach. Podobnie każdy charakter
+jednowymiarowy możemy traktować jako działanie na \(\mathbb C\)
+przez mnożenie przez jego wartości; w rozkładach używamy
+wówczas tego samego symbolu dla reprezentacji.
+
+\section{Ograniczanie reprezentacji}
+
+\begin{definicja}[Ograniczenie]
+\label{tr:def:restriction}
+Jeżeli \(V\) jest reprezentacją \(G\) o działaniu \(\rho_V\),
+to \(\operatorname{Res}^G_H V\) jest tą samą przestrzenią wektorową
+z działaniem \(h\mapsto\rho_V(h)\) dla \(h\in H\).
+Dla operatora przeplatającego \(T:V\to V'\) przyjmujemy
+\(\operatorname{Res}^G_H T=T\), rozpatrywany jako operator
+przeplatający działania \(H\).
+\end{definicja}
+
+Ograniczenie zachowuje wymiar, sumy proste, iloczyny tensorowe
+i reprezentacje dualne, ponieważ odpowiednie działania są
+w każdym przypadku określone tymi samymi wzorami, jedynie
+dla elementów \(H\) zamiast \(G\).
+Zachowuje także ciągi dokładne: jądra i obrazy operatorów
+liniowych nie zmieniają się. Nie musi natomiast zachowywać
+nieprzywiedlności.
+
+\begin{stwierdzenie}[Krotności po ograniczeniu]
+\label{tr:st:restriction-multiplicity}
+Jeżeli \(V\) ma charakter \(\chi_V\), to charakter ograniczenia
+jest funkcją \(\chi_V|_H\). Dla nieprzywiedlnej reprezentacji
+\(W\) grupy \(H\), o charakterze \(\psi\), jej krotność w
+\(\operatorname{Res}^G_H V\) jest równa
+\[
+ \langle\psi,\chi_V|_H\rangle_H.
+\]
+\end{stwierdzenie}
+\begin{proof}
+Dla \(h\in H\) operator działania jest nadal \(\rho_V(h)\),
+zatem jego ślad nie zmienia się. Ponieważ \(H\) jest skończona,
+twierdzenie Maschkego nad \(\mathbb C\)
+(Twierdzenie~\ref{aa:tw:maschke}) daje rozkład ograniczenia
+na składniki nieprzywiedlne, a wzór wynika z ich
+ortogonalności i addytywności charakteru.
+\end{proof}
+
+\begin{przyklad}[Ograniczenie reprezentacji standardowej \(S_3\)]
+\label{tr:prz:restriction-s3}
+Niech \(r=(123)\), \(s=(12)\), \(H=\langle r\rangle\cong C_3\),
+\(K=\langle s\rangle\cong C_2\). Niech \(U\) będzie
+dwuwymiarową standardową reprezentacją \(S_3\), tj. podprzestrzenią
+\(\{(x_1,x_2,x_3)\in\mathbb C^3:x_1+x_2+x_3=0\}\)
+reprezentacji permutacyjnej. Jej charakter w klasach
+identyczności, transpozycji i trójcykli ma wartości \(2,0,-1\)
+(Przykład~\ref{aa:prz:character-s3}).
+Niech \(\omega=e^{2\pi i/3}\) i
+\(\lambda_j(r^k)=\omega^{jk}\) dla \(j=0,1,2\).
+Krotność \(\lambda_0\) w \(U|_H\) wynosi
+\((2-1-1)/3=0\). Dla \(j=1,2\) dostajemy
+\[
+ \frac{2-\omega^{-j}-\omega^{-2j}}3=1,
+\]
+gdyż \(1+\omega+\omega^2=0\).
+Stąd \(U|_H\cong\lambda_1\oplus\lambda_2\).
+Dla \(K\) charaktery \(\mathbf1,\varepsilon\), gdzie
+\(\varepsilon(s)=-1\), mają iloczyny skalarne z
+\(\chi_U|_K=(2,0)\) równe odpowiednio
+\((2+0)/2=1\) oraz \((2-0)/2=1\);
+zatem \(U|_K\cong\mathbf1\oplus\varepsilon\).
+\end{przyklad}
+
+\section{Indukowanie za pomocą algebry grupowej}
+
+\begin{definicja}[Reprezentacja indukowana]
+\label{tr:def:induced-representation}
+Niech \(W\) będzie reprezentacją \(H\), równoważnie lewym
+\(\mathbb C[H]\)-modułem. Reprezentacją indukowaną do \(G\)
+nazywamy
+\[
+ \operatorname{Ind}_H^G W
+   =\mathbb C[G]\otimes_{\mathbb C[H]}W.
+\]
+Utożsamiamy element \(g\in G\) z odpowiadającym mu wektorem
+bazowym \([g]\) algebry grupowej, w szczególności \(1=[e]\).
+Algebra \(\mathbb C[G]\) jest tu prawym \(\mathbb C[H]\)-modułem
+przez mnożenie z prawej strony. Działanie \(g\in G\)
+na tensorach prostych określamy wzorem
+\(g\cdot(a\otimes w)=(ga)\otimes w\).
+\end{definicja}
+
+Zespolona struktura na iloczynie tensorowym jest dana przez
+\(c(a\otimes w)=(ca)\otimes w=a\otimes(cw)\) dla \(c\in\mathbb C\).
+Skalar \(c1\) jest centralny, zatem mnożenie przez niego
+zachowuje relacje równoważące; aksjomaty przestrzeni wektorowej
+sprawdza się na tensorach prostych, które generują tensor jako
+grupę addytywną. Każde odwzorowanie z tensoru skonstruowane
+poniżej przez zrównoważone przyporządkowanie \(\mathbb C\)-liniowe
+w czynnikach jest \(\mathbb C\)-liniowe, gdyż zachowuje działanie
+\(c\) na tensorach prostych.
+W iloczynie tensorowym nad \(\mathbb C[H]\) obowiązuje
+relacja \((ah)\otimes w=a\otimes(hw)\) dla \(h\in H\).
+Przy mnożeniu z lewej przez \(g\) obie strony przechodzą
+w \((gah)\otimes w=(ga)\otimes(hw)\); liniowość daje
+taką samą zgodność dla dowolnego elementu \(\mathbb C[H]\).
+Wobec własności uniwersalnej działanie jest więc dobrze
+określone. Łączność mnożenia grupowego daje \(g_1(g_2u)=(g_1g_2)u\),
+a \(e\) działa jako operator identycznościowy. Ponadto \(g^{-1}\)
+daje operator odwrotny.
+
+\begin{twierdzenie}[Wymiar i postać współrzędnościowa]
+\label{tr:tw:induced-dimension}
+Niech \(T\subseteq G\) będzie zbiorem reprezentantów lewych
+warstw \(tH\) i niech \(m=[G:H]\). Istnieje izomorfizm
+przestrzeni wektorowych
+\[
+ \bigoplus_{t\in T}W\longrightarrow\operatorname{Ind}_H^G W,
+ \qquad (w_t)_{t\in T}\longmapsto\sum_{t\in T}t\otimes w_t.
+\]
+W szczególności \(\dim\operatorname{Ind}_H^G W=m\dim W\).
+Jeżeli \(gt=t'h\), gdzie \(t'\in T,h\in H\), to
+\[
+ g(t\otimes w)=t'\otimes hw.
+\]
+\end{twierdzenie}
+\begin{proof}
+Każde \(x\in G\) daje się zapisać jednoznacznie jako \(th\):
+warstwa \(xH\) wyznacza \(t\), a następnie \(h=t^{-1}x\).
+Zatem \(\mathbb C[G]=\bigoplus_{t\in T}t\mathbb C[H]\)
+jako prawy \(\mathbb C[H]\)-moduł.
+Dla \(a=\sum_t t a_t\), \(a_t\in\mathbb C[H]\),
+odwzorowanie \((a,w)\mapsto(a_tw)_{t\in T}\), w którym
+\(a_tw\) oznacza liniowe przedłużenie działania \(H\) na \(W\),
+jest zespolono-dwuliniowe i zrównoważone względem \(\mathbb C[H]\),
+bo współczynniki \(ab\) są równe \(a_tb\).
+Wyznacza więc odwzorowanie z tensoru do sumy prostej.
+Złożenie z podanym odwzorowaniem daje identyczność na
+sumie prostej, a w przeciwnym kierunku daje
+\(\sum_t t\otimes a_tw=\sum_t ta_t\otimes w=a\otimes w\).
+Tensory proste rozpinają cały tensor, więc oba złożenia
+są identycznościami. Wymiar jest sumą \(m\) wymiarów.
+Ostatnia równość wynika z relacji równoważącej.
+\end{proof}
+
+Wybór reprezentantów warstw służy wyłącznie do rachunku,
+nie jest częścią definicji reprezentacji.
+Dla operatora przeplatającego \(A:W\to W'\) grupy \(H\)
+definiujemy \(\operatorname{Ind}_H^G A\) przez
+\(a\otimes w\mapsto a\otimes A(w)\).
+Relacje równoważące pozostają spełnione, ponieważ
+\(A(hw)=hA(w)\); działanie \(G\) przeplata się przez
+mnożenie na pierwszym czynniku. We współrzędnych powyższego
+twierdzenia jest to suma \(m\) kopii \(A\). Wynika stąd,
+że indukowanie zachowuje sumy proste i ciągi dokładne:
+dla każdego operatora jądro i obraz sumy kopii są sumami
+prostymi odpowiednich jąder i obrazów, więc równość
+obrazu z jądrem przenosi się na indukowany ciąg.
+Dla kolejnego \(H\)-liniowego operatora \(B:W'\to W''\)
+na tensorach prostych \(\operatorname{Ind}_H^G(BA)\)
+i \((\operatorname{Ind}_H^G B)(\operatorname{Ind}_H^G A)\)
+dają \(a\otimes BA(w)\), a indukowanie operatora identycznościowego
+daje operator identycznościowy. Ponadto indukowanie sumy
+operatorów jest sumą operatorów indukowanych, bezpośrednio
+z liniowości tensoru. W szczególności indukowanie jest
+addytywnym funktorem.
+
+\begin{przyklad}[Reprezentacja permutacyjna warstw]
+\label{tr:prz:ind-permutation}
+Dla \(W=\mathbf1\) izomorfizm z Twierdzenia~\ref{tr:tw:induced-dimension}
+przypisuje \(t\otimes1\) wektorowi bazy o indeksie \(tH\).
+Zachowanie tego wektora przy zmianie \(t\) na \(th\) wynika
+z trywialności działania \(H\). Działanie \(g\) przesuwa
+wektor na \(gtH\), zatem \(\operatorname{Ind}_H^G\mathbf1\)
+jest reprezentacją permutacyjną zbioru \(G/H\) lewych warstw,
+niekoniecznie grupy ilorazowej.
+Jeżeli \(H=\{e\}\), to dostajemy lewą reprezentację
+regularną \(G\) na \(\mathbb C[G]\).
+\end{przyklad}
+
+\section{Model funkcyjny}
+
+\begin{twierdzenie}[Realizacja przez funkcje ekwiwariantne]
+\label{tr:tw:induced-function-model}
+Niech \(W\) będzie reprezentacją \(H\). Na przestrzeni
+\[
+ \mathcal F_H^G(W)=
+ \{f:G\to W:\ f(xh)=h^{-1}f(x)\ \text{dla }x\in G,\ h\in H\}
+\]
+określamy działanie \((g f)(x)=f(g^{-1}x)\).
+Jest to reprezentacja \(G\), kanonicznie izomorficzna z
+\(\operatorname{Ind}_H^G W\).
+\end{twierdzenie}
+\begin{proof}
+Przestrzeń jest podprzestrzenią przestrzeni wszystkich
+funkcji \(G\to W\). Dla \(f\) spełniającej warunek
+mamy \((gf)(xh)=f(g^{-1}xh)=h^{-1}f(g^{-1}x)\),
+więc działanie pozostaje w tej przestrzeni.
+Ponadto \((g_1(g_2f))(x)=f(g_2^{-1}g_1^{-1}x)
+=((g_1g_2)f)(x)\) i \(ef=f\).
+Dla \(y\in G\), \(w\in W\) określmy funkcję
+\[
+ F_{y,w}(x)=
+ \begin{cases}
+ (x^{-1}y)w,& x\in yH,\\
+ 0,& x\notin yH.
+ \end{cases}
+\]
+W pierwszym przypadku \(x^{-1}y\in H\).
+Jeśli \(x\in yH\), to \(xh\in yH\) i
+\(F_{y,w}(xh)=h^{-1}(x^{-1}y)w\);
+jeśli \(x\notin yH\), obie wartości są zerowe.
+Zatem \(F_{y,w}\in\mathcal F_H^G(W)\).
+Dla \(k\in H\) mamy \(ykH=yH\) i
+\(F_{yk,w}=F_{y,kw}\).
+Funkcja \(F_{y,w}\) zależy \(\mathbb C\)-liniowo od \(w\).
+Rozszerzamy liniowo względem wektorów bazowych \(y\)
+algebry \(\mathbb C[G]\); powyższa równość i liniowość
+dają zgodność z relacjami równoważącymi dla wszystkich
+\(b\in\mathbb C[H]\). Powstaje więc odwzorowanie
+\(y\otimes w\mapsto F_{y,w}\).
+Jest ono \(G\)-liniowe, bo
+\(F_{gy,w}(x)=F_{y,w}(g^{-1}x)\).
+Dla \(T\) jak wyżej funkcje
+\(\sum_{t\in T}F_{t,w_t}\) mają wartości \(w_t\) w \(t\).
+Każda funkcja ekwiwariantna jest jednoznacznie określona
+przez te wartości: \(f(th)=h^{-1}f(t)\), czyli \(f=\sum_{t\in T}F_{t,f(t)}\).
+Odwzorowanie jest zatem bijektywne na mocy
+Twierdzenia~\ref{tr:tw:induced-dimension}.
+Konstrukcja \(F_{y,w}\) sama nie zależy od \(T\).
+\end{proof}
+
+\begin{uwaga}[Dwie konwencje funkcyjne]
+Niekiedy stosuje się funkcje \(u:G\to W\) spełniające
+\(u(hx)=hu(x)\) z działaniem \((gu)(x)=u(xg)\).
+Podstawienie \(u(x)=f(x^{-1})\) daje warunek
+\(u(hx)=f(x^{-1}h^{-1})=hu(x)\) i
+\((gf)(x^{-1})=f(g^{-1}x^{-1})=u(xg)\).
+Obie realizacje są więc równoważne.
+\end{uwaga}
+
+\section{Charakter indukowany}
+
+\begin{twierdzenie}[Wzór na charakter]
+\label{tr:tw:induced-character}
+Jeżeli \(\psi\) jest charakterem \(W\) na \(H\),
+to dla dowolnego \(g\in G\) i zbioru \(T\) reprezentantów
+lewych warstw \(G/H\) charakter reprezentacji
+\(\operatorname{Ind}_H^G W\) wyraża się wzorem
+\[
+ (\operatorname{Ind}_H^G\psi)(g)
+ =\sum_{\substack{t\in T\\t^{-1}gt\in H}}\psi(t^{-1}gt)
+ =\frac1{|H|}
+   \sum_{\substack{x\in G\\x^{-1}gx\in H}}\psi(x^{-1}gx).
+\]
+Jeżeli \(g^G=\{x^{-1}gx:x\in G\}\) i
+\(C_G(g)=\{x\in G:xg=gx\}\), to równoważnie
+\[
+ (\operatorname{Ind}_H^G\psi)(g)
+ =\frac{|C_G(g)|}{|H|}
+      \sum_{h\in g^G\cap H}\psi(h).
+\]
+\end{twierdzenie}
+\begin{proof}
+W rozkładzie z Twierdzenia~\ref{tr:tw:induced-dimension}
+operator działania \(g\) przestawia składniki indeksowane
+warstwami. Ślad macierzy blokowej jest sumą śladów bloków
+diagonalnych. Blok z \(t\) do \(t\) jest zerowy, jeśli
+\(gtH\ne tH\). Warunek \(gtH=tH\) jest równoważny
+\(t^{-1}gt\in H\), a w tym przypadku operator na kopii
+\(W\) jest działaniem \(t^{-1}gt\in H\).
+Daje to pierwszą sumę.
+Każdy \(x\in G\) ma postać \(tk\), \(k\in H\).
+Warunek \(x^{-1}gx\in H\) jest równoważny
+\(t^{-1}gt\in H\), a wartości \(\psi\) są równe,
+gdyż \(\psi\) jest funkcją klasową na \(H\).
+Każda warstwa wnosi zatem \(|H|\) identycznych składników.
+Wreszcie dla \(h=x_0^{-1}gx_0\) wszystkie rozwiązania
+\(x^{-1}gx=h\) mają postać \(cx_0\), \(c\in C_G(g)\):
+równość sprzężeń jest równoważna
+\(gxx_0^{-1}=xx_0^{-1}g\).
+W grupowaniu drugiej sumy według \(h\) każdy element
+\(g^G\cap H\) występuje dokładnie \(|C_G(g)|\) razy.
+\end{proof}
+
+Wzór pokazuje w szczególności, że charakter indukowany
+znika na klasach \(G\), które nie przecinają \(H\).
+Dla \(g=e\) daje \([G:H]\psi(e)\), zgodnie z wymiarem.
+Dla \(\psi=\mathbf1\) pierwsza suma liczy warstwy
+ustalone przez \(g\). Druga suma definiuje również operator liniowy
+\(\operatorname{Ind}_H^G\) na wszystkich funkcjach klasowych
+\(H\to\mathbb C\); druga suma jest stała na klasach \(G\),
+ponieważ po zamianie \(g\) na \(aga^{-1}\), \(a\in G\),
+podstawienie \(x=ay\) daje
+\(x^{-1}aga^{-1}x=y^{-1}gy\).
+
+\section{Wzajemność Frobeniusa}
+
+\begin{twierdzenie}[Wzajemność Frobeniusa dla operatorów]
+\label{tr:tw:frobenius-reciprocity}
+Dla reprezentacji \(W\) grupy \(H\) i \(V\) grupy \(G\)
+istnieje naturalny izomorfizm przestrzeni wektorowych
+\[
+ \operatorname{Hom}_G(\operatorname{Ind}_H^G W,V)
+ \cong \operatorname{Hom}_H(W,\operatorname{Res}_H^G V),
+\]
+gdzie \(\operatorname{Hom}_G,\operatorname{Hom}_H\) oznaczają
+przestrzenie operatorów liniowych przeplatających
+odpowiednie działania.
+\end{twierdzenie}
+\begin{proof}
+Operatorowi \(B:\operatorname{Ind}_H^G W\to V\)
+przyporządkowujemy \(A(w)=B(1\otimes w)\).
+Dla \(h\in H\) mamy
+\[
+ A(hw)=B(1\otimes hw)=B(h\otimes w)=hB(1\otimes w)=hA(w),
+\]
+czyli \(A\) jest \(H\)-liniowy.
+Odwrotnie, dla \(H\)-liniowego \(A:W\to V|_H\)
+określamy \(B(a\otimes w)=aA(w)\), gdzie \(\mathbb C[G]\)
+działa na \(V\) przez liniowe przedłużenie działania \(G\).
+Odwzorowanie \((a,w)\mapsto aA(w)\) jest dwuliniowe
+i dla \(b\in\mathbb C[H]\) spełnia
+\((ab)A(w)=aA(bw)\). Własność uniwersalna daje więc
+dobrze określony liniowy \(B\).
+Dla \(g\in G\) zachodzi
+\(B(ga\otimes w)=gaA(w)=gB(a\otimes w)\).
+Oba przyporządkowania są liniowe i wzajemnie odwrotne:
+w pierwszym kierunku odtwarzamy \(A(w)=1A(w)\),
+w drugim \(B(g\otimes w)=gB(1\otimes w)\) dla \(g\in G\),
+a takie tensory rozpinają przestrzeń indukowaną.
+Naturalność oznacza zgodność ze składaniem operatorów
+przeplatających. Dla \(H\)-liniowego \(D:W'\to W\)
+i \(G\)-liniowego \(E:V\to V'\) operator
+\(E B(\operatorname{Ind}_H^G D)\) odpowiada
+\(w'\mapsto E B(1\otimes D(w'))=E A D(w')\).
+\end{proof}
+
+\begin{twierdzenie}[Druga postać wzajemności Frobeniusa]
+\label{tr:tw:frobenius-reciprocity-right}
+Dla reprezentacji \(V\) grupy \(G\) oraz \(W\) grupy \(H\)
+istnieje także naturalny izomorfizm
+\[
+ \operatorname{Hom}_G(V,\operatorname{Ind}_H^G W)
+ \cong\operatorname{Hom}_H(\operatorname{Res}_H^G V,W).
+\]
+\end{twierdzenie}
+\begin{proof}
+Korzystamy z modelu funkcyjnego z
+Twierdzenia~\ref{tr:tw:induced-function-model}.
+Dla \(G\)-liniowego \(B:V\to\mathcal F_H^G(W)\) określamy
+\(A(v)=B(v)(e)\). Jest to operator liniowy, ponieważ ewaluacja
+funkcji w \(e\) jest liniowa. Dla \(h\in H\) mamy
+\[
+ A(hv)=B(hv)(e)=(hB(v))(e)=B(v)(h^{-1})
+       =hB(v)(e)=hA(v).
+\]
+W ostatniej równości przed \(hA(v)\) stosujemy warunek
+ekwiwariantności funkcji dla \(x=e\) i elementu \(h^{-1}\in H\).
+Odwrotnie, dla \(H\)-liniowego \(A:V|_H\to W\) określamy
+\(B(v)(x)=A(x^{-1}v)\) dla \(x\in G\). Wtedy
+\[
+ B(v)(xh)=A(h^{-1}x^{-1}v)=h^{-1}B(v)(x),
+\]
+więc \(B(v)\) jest w modelu funkcyjnym. Liniowość w \(v\)
+wynika z liniowości działania grupy i operatora \(A\).
+Dla \(g\in G\) otrzymujemy
+\[
+ B(gv)(x)=A(x^{-1}gv)=B(v)(g^{-1}x)=(gB(v))(x).
+\]
+Odzyskujemy \(A\) przez ewaluację w \(e\), a wyjściowy \(B\)
+przez wzór \(B(x^{-1}v)(e)=(x^{-1}B(v))(e)=B(v)(x)\).
+Jeśli \(D:V'\to V\) jest \(G\)-liniowy, a \(E:W\to W'\)
+jest \(H\)-liniowy, to operator
+\(v'\mapsto[x\mapsto E(B(D(v'))(x))]\)
+odpowiada przez ewaluację operatorowi \(EAD\). To daje
+naturalność względem obu zmiennych.
+\end{proof}
+
+Indukowanie dla grup skończonych jest zatem zarazem lewym
+i prawym sprzężeniem ograniczania. Model funkcyjny nazywa
+się również koindukowaniem. Izomorfizm z modelem tensorowym
+wykorzystuje skończoność indeksu; przy nieskończonym indeksie
+nie należy utożsamiać wszystkich funkcji z funkcjami
+o nośniku skończonym modulo \(H\).
+
+\begin{wniosek}[Wzajemność dla charakterów i krotności]
+\label{tr:wn:frobenius-characters}
+Dla funkcji klasowych \(\psi:H\to\mathbb C\),
+\(\chi:G\to\mathbb C\), przy czym ograniczenie funkcji
+oznacza zwykłe \(\operatorname{Res}_H^G\chi=\chi|_H\), mamy
+\[
+ \langle\operatorname{Ind}_H^G\psi,\chi\rangle_G
+ =\langle\psi,\operatorname{Res}_H^G\chi\rangle_H.
+\]
+W szczególności, dla nieprzywiedlnych \(W\) i \(V\),
+krotność \(V\) w \(\operatorname{Ind}_H^G W\) jest równa
+krotności \(W\) w \(\operatorname{Res}_H^G V\).
+\end{wniosek}
+\begin{proof}
+Ze wzoru na charakter otrzymujemy
+\[
+ \begin{aligned}
+ \langle\operatorname{Ind}_H^G\psi,\chi\rangle_G
+ &=\frac1{|G||H|}
+   \sum_{\substack{g,x\in G\\ x^{-1}gx\in H}}
+     \overline{\psi(x^{-1}gx)}\,\chi(g)\\
+ &=\frac1{|G||H|}\sum_{x\in G}\sum_{h\in H}
+     \overline{\psi(h)}\,\chi(xhx^{-1})\\
+ &=\frac1{|H|}\sum_{h\in H}\overline{\psi(h)}\,\chi(h).
+ \end{aligned}
+\]
+Druga równość używa bijekcji \(g=xhx^{-1}\) dla ustalonego
+\(x\); trzecia wynika z klasowości \(\chi\).
+Dla charakterów reprezentacji nad \(\mathbb C\) wzory
+na krotności stosują się dzięki twierdzeniu Maschkego.
+Lewy iloczyn skalarny jest sprzężeniem krotności \(V\)
+w indukowanej reprezentacji; krotność jest jednak
+nieujemną liczbą całkowitą, więc sprzężenie jej nie zmienia.
+Prawy iloczyn jest krotnością \(W\) w ograniczeniu.
+Również Twierdzenie~\ref{tr:tw:frobenius-reciprocity}
+daje tę samą równość wymiarów przestrzeni Hom:
+dla nieprzywiedlnego składnika i półprostej reprezentacji
+wymiar Hom liczy krotności na mocy lematu Schura.
+\end{proof}
+
+\begin{wniosek}[Wektory niezmiennicze a reprezentacja warstw]
+\label{tr:wn:induced-fixed-vectors}
+Dla nieprzywiedlnej reprezentacji \(V\) grupy \(G\)
+krotność \(V\) w \(\mathbb C[G/H]\) wynosi
+\(\dim V^H\), gdzie \(V^H=\{v:hv=v\ \forall h\in H\}\).
+\end{wniosek}
+\begin{proof}
+Z Przykładu~\ref{tr:prz:ind-permutation} i wzajemności
+Frobeniusa wymiar odpowiedniej przestrzeni Hom jest równy
+\(\dim\operatorname{Hom}_H(\mathbf1,V|_H)\).
+Ewaluacja w \(1\in\mathbb C\) identyfikuje tę przestrzeń
+z \(V^H\): obraz operatora z reprezentacji trywialnej
+składa się z wektorów ustalonych, a każdy \(v\in V^H\)
+wyznacza operator \(z\mapsto zv\).
+\end{proof}
+
+\section{Indukowanie w praktyce}
+
+\begin{przyklad}[Indukowanie z \(C_3\) i \(C_2\) do \(S_3\)]
+\label{tr:prz:induction-s3}
+Zachowujemy oznaczenia z Przykładu~\ref{tr:prz:restriction-s3}.
+Niech \(\sigma\) oznacza charakter znakowy \(S_3\).
+Na \(H\) zarówno \(\mathbf1\), jak i \(\sigma\)
+ograniczają się do \(\lambda_0\); \(U\) ogranicza się
+do \(\lambda_1\oplus\lambda_2\). Wobec wzajemności
+Frobeniusa (pełna rodzina nieprzywiedlnych reprezentacji
+\(S_3\) to \(\mathbf1,\sigma,U\)) otrzymujemy
+\[
+ \operatorname{Ind}_H^{S_3}\lambda_0\cong\mathbf1\oplus\sigma,
+ \qquad
+ \operatorname{Ind}_H^{S_3}\lambda_1
+ \cong\operatorname{Ind}_H^{S_3}\lambda_2\cong U.
+\]
+Sprawdźmy te wyniki bezpośrednio przez tablicę charakterów.
+Dla \(H\) wybieramy \(T=\{e,s\}\), ponieważ \(H\) ma
+indeks dwa i jest normalna. Identyczność daje wartość \(2\),
+transpozycja daje zero (nie należy do \(H\) i żadna jej
+sprzężona też nie należy do \(H\)), a dla \(r\)
+używamy \(s^{-1}rs=r^{-1}\):
+\[
+ (\operatorname{Ind}_H^{S_3}\lambda_j)(r)
+ =\omega^j+\omega^{-j}
+ =\begin{cases}2,&j=0,\\-1,&j=1,2.\end{cases}
+\]
+Daje to dokładnie charaktery \(\mathbf1+\sigma\) i \(U\).
+Możemy również zapisać macierze:
+w bazie \(e\otimes1,s\otimes1\) działanie \(r\) jest
+diagonalne z wartościami \(\omega^j,\omega^{-j}\),
+a \(s\) zamienia wektory bazy. Dla \(j=0\) wektory
+sumy i różnicy tworzą odpowiednio składniki trywialny
+i znakowy.
+
+Dla \(K=\langle s\rangle\) mamy
+\(\mathbf1|_K=\mathbf1\), \(\sigma|_K=\varepsilon\) i
+\(U|_K=\mathbf1\oplus\varepsilon\). Stąd
+\[
+ \operatorname{Ind}_K^{S_3}\mathbf1\cong\mathbf1\oplus U,
+ \qquad
+ \operatorname{Ind}_K^{S_3}\varepsilon\cong\sigma\oplus U.
+\]
+Wzór klasowy pozwala jeszcze obliczyć wartości niezależnie.
+Dla \(e\) dostajemy \(3\); dla \(s\) mamy
+\(s^{S_3}\cap K=\{s\}\), \(|C_{S_3}(s)|=2\),
+więc wartość jest równa wartości odpowiedniego charakteru
+w \(s\). Dla trójcyklu przecięcie klasy z \(K\) jest puste.
+Charaktery są więc odpowiednio \((3,1,0)\) i \((3,-1,0)\),
+zgodne z powyższymi rozkładami. W szczególności indukowanie
+nie zawsze zachowuje nieprzywiedlność, nawet gdy
+indukujemy reprezentację jednowymiarową.
+\end{przyklad}
+
+\begin{przyklad}[Indukowanie z \(A_4\) do \(S_4\)]
+\label{tr:prz:induction-a4-s4}
+Wykorzystajmy tablice z rozdziału~\ref{tr:ch:character-tables}.
+Niech \(\eta_1,\eta_2\) oznaczają charaktery dwóch
+nietrywialnych jednowymiarowych reprezentacji \(A_4\)
+faktoryzujących się przez \(A_4/V_4\cong C_3\), gdzie
+\(V_4=\{e,(12)(34),(13)(24),(14)(23)\}\) jest podgrupą
+oznaczoną przez \(K\) w Twierdzeniu~\ref{tr:tw:a4-characters}.
+Niech \(\omega=e^{2\pi i/3}\). Dla \(c=(123)\) wybieramy
+\(\eta_j(c)=\omega^j\), \(j=1,2\). Są to dwa nietrywialne
+charaktery jednowymiarowe \(\chi_j\) z
+Twierdzenia~\ref{tr:tw:a4-characters}.
+Obie reprezentacje przyjmują wartość \(1\) na \(V_4\).
+Podgrupa \(A_4\) jest normalna i ma indeks dwa, więc
+wybieramy \(T=\{e,(12)\}\). Dla \(g\) parzystego
+charakter indukowany jest sumą wartości \(\eta_j(g)\)
+i \(\eta_j((12)g(12))\), dla nieparzystego jest zerem.
+Sprzężenie przez \((12)\) zamienia \(c\) i \(c^{-1}\);
+oba są w różnych klasach \(A_4\), ponieważ ich obrazy
+w abelowej grupie \(A_4/V_4\) są różne.
+Suma wartości dla trójcyklu jest więc
+\(\omega^j+\omega^{-j}=-1\); dla podwójnej transpozycji
+oba sprzężone elementy należą do \(V_4\), bo sprzężenie
+zachowuje typ cyklu, więc suma wynosi \(1+1=2\).
+Dla elementu identycznościowego suma także wynosi \(2\).
+Otrzymujemy zatem następujące wartości (dla \(j=1,2\)):
+\[
+\begin{array}{c|rrrrr}
+\text{typ cyklu}&1&2&2,2&3&4\\ \hline
+\operatorname{Ind}_{A_4}^{S_4}\eta_j&2&0&2&-1&0
+\end{array}
+\]
+Liczności klas w tej kolejności to \(1,6,3,8,6\).
+Kwadrat normy charakteru wynosi
+\[
+ \frac{1\cdot4+6\cdot0+3\cdot4+8\cdot1+6\cdot0}{24}=1.
+\]
+Charakter jest nieprzywiedlny i oba indukowania
+dają równoważne reprezentacje. Jest to dwuwymiarowa
+reprezentacja \(S_4\) otrzymana przez działanie na trzech
+podziałach zbioru czteroelementowego na dwie pary,
+z usuniętym składnikiem trywialnym: odpowiada jej wiersz
+\((2,0,2,-1,0)\) w tablicy z Twierdzenia~\ref{tr:tw:s4-characters}.
+\end{przyklad}
+
+\section{Przechodniość i zgodność z tensorami}
+
+\begin{twierdzenie}[Przechodniość indukowania]
+\label{tr:tw:induction-transitivity}
+Niech \(L\le H\le G\), a \(W\) będzie reprezentacją \(L\).
+Istnieje naturalny izomorfizm reprezentacji \(G\)
+\[
+ \operatorname{Ind}_H^G(\operatorname{Ind}_L^H W)
+ \cong\operatorname{Ind}_L^G W.
+\]
+Dla dowolnej reprezentacji \(V\) grupy \(G\)
+ograniczenia spełniają
+\(\operatorname{Res}_L^H\operatorname{Res}_H^G V
+=\operatorname{Res}_L^G V\).
+\end{twierdzenie}
+\begin{proof}
+Pierwsze odwzorowanie w notacji algebr grupowych jest dane przez
+\(a\otimes(b\otimes w)\mapsto ab\otimes w\).
+Relacje wewnętrzne dla \(c\in\mathbb C[L]\) zachowują się,
+bo \(abc\otimes w=ab\otimes cw\), a relacje zewnętrzne
+dla \(d\in\mathbb C[H]\), bo \((ad)b=a(db)\).
+Własność uniwersalna obu tensorów daje dobrze określony
+operator liniowy. Przeplata on działanie \(G\) na
+pierwszym czynniku. Operator odwrotny
+\(a\otimes w\mapsto a\otimes(1\otimes w)\) zachowuje
+relację dla \(c\in\mathbb C[L]\):
+\[
+ ac\otimes(1\otimes w)=a\otimes(c\otimes w)
+ =a\otimes(1\otimes cw).
+\]
+Jedno złożenie daje \(a\otimes w\), drugie
+\(ab\otimes(1\otimes w)=a\otimes(b\otimes w)\).
+Naturalność wynika z tego, że w obu wzorach operator na
+\(W\) działa wyłącznie na \(w\).
+Druga równość to dwukrotne ograniczenie tej samej funkcji
+działania do zagnieżdżonych podgrup.
+\end{proof}
+
+\begin{twierdzenie}[Zgodność indukowania z iloczynem tensorowym]
+\label{tr:tw:induction-tensor-identity}
+Jeśli \(V\) jest reprezentacją \(G\), a \(W\)
+reprezentacją \(H\), to
+\[
+ \operatorname{Ind}_H^G((V|_H)\otimes_{\mathbb C}W)
+ \cong V\otimes_{\mathbb C}\operatorname{Ind}_H^G W
+\]
+jako reprezentacje \(G\).
+\end{twierdzenie}
+\begin{proof}
+Dla \(g\in G\) określamy odwzorowanie na generatorach
+przez
+\[
+ g\otimes(v\otimes w)\longmapsto gv\otimes(g\otimes w).
+\]
+Przedłużamy liniowo w pierwszym czynniku i dwuliniowo
+w \(v,w\). Dla \(h\in H\) obraz
+\(gh\otimes(v\otimes w)\) to
+\(ghv\otimes(gh\otimes w)=ghv\otimes(g\otimes hw)\),
+czyli obraz \(g\otimes(hv\otimes hw)\).
+Relacje zrównoważenia są więc zachowane.
+Dla \(k\in G\) obraz \(kg\otimes(v\otimes w)\) wynosi
+\(kgv\otimes(kg\otimes w)\), czyli działanie \(k\)
+na obu czynnikach obrazu. Operator jest \(G\)-liniowy.
+Odwrotny operator ma wzór
+\(v\otimes(g\otimes w)\mapsto g\otimes(g^{-1}v\otimes w)\).
+Wzór przedłużamy liniowo w \(v,w\) i po wektorach
+bazowych \(g\) algebry grupowej. Aby sprawdzić relację przy \(gh\otimes w=g\otimes hw\),
+obliczamy
+\[
+ gh\otimes(h^{-1}g^{-1}v\otimes w)
+ =g\otimes(g^{-1}v\otimes hw).
+\]
+Oba złożenia są identycznościami na generatorach,
+a więc na całych przestrzeniach.
+\end{proof}
+
+W szczególności
+\[
+ \operatorname{Ind}_H^G((\chi_V|_H)\psi)
+ =\chi_V\,\operatorname{Ind}_H^G\psi
+\]
+dla charakteru \(\psi\) reprezentacji \(W\), na mocy
+wzoru na charakter tensoru z rozdziału~\ref{tr:ch:tensor-dual}.
+Dla dowolnych funkcji klasowych ten sam wzór wynika bezpośrednio
+z Twierdzenia~\ref{tr:tw:induced-character}, gdyż
+\(\chi_V(x^{-1}gx)=\chi_V(g)\).
+
+\begin{uwaga}[Dalszy krok]
+Obie postaci wzajemności Frobeniusa
+(Twierdzenia~\ref{tr:tw:frobenius-reciprocity}
+i~\ref{tr:tw:frobenius-reciprocity-right}) opisują sprzężenie
+indukowania i ograniczania.
+Sama wzajemność daje krotności składników, lecz nie opisuje
+jeszcze bezpośrednio struktury ograniczenia indukowanej
+reprezentacji do innej podgrupy. W tym celu następnie
+wprowadzimy rozkład względem podwójnych warstw (twierdzenie
+Mackeya) oraz elementarną teorię Clifforda dla podgrup
+normalnych. Tutaj odróżniamy indukowanie od przedłużenia
+reprezentacji na większą grupę: przedłużenie zachowywałoby
+przestrzeń, podczas gdy indukowanie ma wymiar pomnożony
+przez indeks.
+\end{uwaga}

@@ -1,0 +1,1910 @@
+% AZ1-45 — aktywny rozdział po odbiorze merytorycznym; formalizacja po CI/PDF.
+\chapter{Interpolacja holomorficzna}
+\label{az1:ch:holomorphic-interpolation}
+
+\noindent\textbf{Cel rozdziału.}
+Najpierw pokażemy, jak realizować lokalnie skończone dane wartości
+i pochodnych przez funkcje holomorficzne bez ograniczenia normy.
+Następnie na dysku przejdziemy do funkcji o normie supremum
+co najwyżej jeden. Rekurencja Schura pozwoli połączyć rozwiązanie
+problemu interpolacyjnego z dodatnią półokreślonością macierzy
+Picka, opisać wszystkie rozwiązania i wyróżnić problemy ekstremalne.
+Uogólnimy problem na dane zawierające pochodne, w tym
+interpolację Carathéodory'ego--Fejéra, oraz rozpatrzymy
+wersję macierzową.
+
+W całym rozdziale $U\subseteq\C$ oznacza obszar (niepusty,
+otwarty, spójny podzbiór płaszczyzny). Dla dowolnego otwartego
+$V\subseteq\C$ przez $\mathcal O(V)$ oznaczamy pierścień
+funkcji holomorficznych $V\to\C$ z działaniami punktowymi.
+Na ustalonej dziedzinie liczbę $c\in\C$ utożsamiamy w zapisie
+funkcyjnym z funkcją stałą $z\mapsto c$. Ponadto
+$\mathbb D=\{z\in\C:|z|<1\}$,
+$\mathbb T=\{z\in\C:|z|=1\}$,
+$\mathbb N_+=\{1,2,\ldots\}$ i
+$\mathbb N_0=\{0,1,2,\ldots\}$.
+Przez $H^\infty(\mathbb D)$ rozumiemy przestrzeń ograniczonych
+funkcji holomorficznych na dysku, z normą
+$\|f\|_\infty=\sup_{z\in\mathbb D}|f(z)|$, zgodnie z
+\atlasref{AZ1-42::az1:def:hardy-space}{AZ1-42}.
+Pochodną rzędu $0$ funkcji $f$ utożsamiamy z samą funkcją $f$.
+Dla $a\in\mathbb D$ zachowujemy oznaczenie
+\[
+ \varphi_a:\mathbb D\longrightarrow\mathbb D,
+ \qquad \varphi_a(z)=\frac{z-a}{1-\overline a z},
+\]
+z \atlasref{AZ1-26::az1:thm:disk-automorphism-classification}{AZ1-26}.
+Jest to automorfizm holomorficzny dysku, a z rozwiązania równania
+$u=(z-a)/(1-\overline a z)$ otrzymujemy
+\[
+ \varphi_a^{-1}(u)=\frac{a+u}{1+\overline a u}
+ \qquad(u\in\mathbb D).
+\]
+Mianowniki nie znikają na $\overline{\mathbb D}$, bo dla
+$|z|\le1$ oraz $|u|\le1$ mamy
+$|\overline a z|\le |a|<1$ i $|\overline a u|\le |a|<1$.
+Oba wzory mają zatem sens także na domkniętym dysku,
+choć jako automorfizmy rozważamy ich ograniczenia do $\mathbb D$.
+Teoria operatorowa interpolacji należy do
+\atlasref{OP-21::thm:op21-pick}{OP-21}, ogólna interpolacja
+minimalnej normy w przestrzeniach Hilberta z jądrem reprodukującym
+do \atlasref{OP-25::thm:op25-minimal-interpolation}{OP-25}.
+Rozwiniemy odrębne podejście analityczne, nie powtarzając
+dowodu z wykorzystaniem podnoszenia komutantu.
+
+\section{Interpolacja bez ograniczeń normy}
+\label{az1:sec:unrestricted-interpolation}
+
+\begin{definicja}[Dane interpolacyjne z krotnościami]
+\label{az1:def:holomorphic-interpolation-data}
+Niech $A\subseteq U$ będzie zbiorem lokalnie skończonym w $U$,
+to znaczy $A\cap K$ jest skończony dla każdego zwartego
+$K\subseteq U$. Dla każdego $a\in A$ niech $m_a\in\mathbb N_+$
+oraz $c_{a,j}\in\C$ dla $j\in\{0,\ldots,m_a-1\}$.
+Realizacją danych $(A,(m_a)_{a\in A},(c_{a,j})_{a\in A,\,0\le j<m_a})$
+nazywamy funkcję $f\in\mathcal O(U)$ spełniającą
+\[
+ \frac{f^{(j)}(a)}{j!}=c_{a,j}
+ \qquad(a\in A,\ 0\le j<m_a).
+\]
+Dla $m_a=1$ w każdym punkcie jest to interpolacja samych wartości.
+Dla $A=\varnothing$ warunki interpolacyjne są puste.
+\end{definicja}
+
+Ustalmy dane z Definicji~\ref{az1:def:holomorphic-interpolation-data}
+i $f\in\mathcal O(U)$. Danym w punkcie $a\in A$
+przyporządkowujemy wielomian
+$p_a\in\C[z]$,
+\[
+ p_a(z)=\sum_{j=0}^{m_a-1} c_{a,j}(z-a)^j
+ \qquad (z\in\C).
+\]
+Z rozwinięcia Taylora
+(\atlasref{AZ1-09::az1:thm:taylor-disk}{AZ1-09})
+wynika, że warunki z definicji są równoważne temu, że
+$f-p_a$ jest lokalnie w punkcie $a$ podzielna przez
+$(z-a)^{m_a}$ w pierścieniu funkcji holomorficznych.
+Dokładniej, istnieje otoczenie $V\subseteq U$ punktu $a$
+i $g\in\mathcal O(V)$ takie, że
+$f(z)-p_a(z)=(z-a)^{m_a}g(z)$ na $V$;
+równoważność wynika z porównania współczynników
+Taylora do stopnia $m_a-1$. Nie wykluczamy, że
+$f-p_a$ znika identycznie na $V$.
+
+\begin{twierdzenie}[Interpolacja lokalnie skończonych danych]
+\label{az1:thm:unrestricted-holomorphic-interpolation}
+Dla dowolnych danych z Definicji~\ref{az1:def:holomorphic-interpolation-data}
+istnieje ich realizacja $f_0\in\mathcal O(U)$.
+Dla dowolnej ustalonej realizacji $f_0$ niech $W\in\mathcal O(U)$
+będzie dowolną nieidentycznie zerową
+funkcją o zerach dokładnie w $A$, z krotnościami $m_a$ dla
+$a\in A$ (dla $A=\varnothing$ możemy przyjąć $W=1$).
+Wtedy zbiór wszystkich realizacji ma postać
+\[
+ \{f_0+Wh:h\in\mathcal O(U)\}.
+\]
+Parametr $h\in\mathcal O(U)$ jest jednoznaczny dla każdej
+realizacji $f$.
+\end{twierdzenie}
+\begin{proof}
+Istnienie takiej funkcji $W$ wynika z twierdzenia Weierstrassa
+\atlasref{AZ1-36::az1:thm:weierstrass-domain}{AZ1-36}:
+funkcja przypisująca punktom $a\in A$ wartość $m_a$,
+a pozostałym punktom $U$ wartość $0$, jest efektywnym
+dzielnikiem zer, ponieważ jej nośnik $A$ jest lokalnie
+skończony. Jeśli $A$ jest puste, możemy wybrać $W=1$.
+W dalszym dowodzie ustalamy dowolną funkcję $W$
+o żądanych własnościach.
+
+Dla każdego $a\in A$ wybieramy dysk $V_a$ o środku $a$
+zawarty w $U$, w którym $W$ nie ma innego zera
+(dozwolone jest zmniejszenie promienia, ponieważ $A$
+jest lokalnie skończony). Z krotności zera
+\atlasref{AZ1-09::az1:thm:local-zero-factorization}{AZ1-09}
+mamy na odpowiednio małym takim dysku
+\[
+ W(z)=(z-a)^{m_a}u_a(z),\qquad
+ u_a\in\mathcal O(V_a),\quad u_a(z)\ne0\quad (z\in V_a).
+\]
+Iloraz $p_a/W$ jest meromorficzny na $V_a$,
+z biegunem w $a$ rzędu co najwyżej $m_a$ lub z osobliwością
+usuwalną. Niech $P_a$ będzie jego częścią główną w punkcie $a$,
+w znaczeniu \atlasref{AZ1-37::az1:def:principal-part}{AZ1-37};
+przy osobliwości usuwalnej przyjmujemy $P_a=0$.
+Dla $a\in U\setminus A$ kładziemy $P_a=0$. Nośnik
+rodziny $(P_a)_{a\in U}$ jest podzbiorem lokalnie
+skończonego $A$, więc rodzina stanowi dane części głównych
+w sensie \atlasref{AZ1-37::az1:def:principal-part-data}{AZ1-37}.
+Twierdzenie Mittag-Lefflera
+\atlasref{AZ1-37::az1:thm:mittag-leffler-domain}{AZ1-37}
+dostarcza funkcję meromorficzną $G$ na $U$ z tymi częściami
+głównymi. Funkcja $G$ jest holomorficzna poza $A$,
+a dla każdego $a\in A$ różnica $G-p_a/W$ ma w $a$
+usuwalną osobliwość, gdyż obie funkcje mają tam tę samą
+część główną. Oznaczmy jej holomorficzne
+przedłużenie na $V_a$ przez $G_a$.
+
+Na $U\setminus A$ definiujemy $f_0=WG$.
+Na $V_a\setminus\{a\}$ mamy
+\[
+ WG=p_a+W G_a=p_a+(z-a)^{m_a}u_aG_a.
+\]
+Prawa strona jest holomorficzna na $V_a$ i wyznacza
+przedłużenie $f_0$ w punkcie $a$. Przedłużenia są zgodne
+na częściach wspólnych, ponieważ poza $A$ zgadzają się
+z $WG$, a zbiór $U\setminus A$ jest gęsty w $U$:
+każdy punkt $A$ jest izolowany. Dostajemy zatem
+$f_0\in\mathcal O(U)$. Różnica $f_0-p_a$ jest lokalnie
+podzielna przez $(z-a)^{m_a}$, więc $f_0$ realizuje
+wszystkie dane. Gdy $A=\varnothing$, możemy przyjąć $G=0$.
+
+Ustalmy teraz dowolną realizację $f_0$.
+Jeśli $h\in\mathcal O(U)$, to $Wh$ w każdym $a\in A$
+jest lokalnie podzielna przez $(z-a)^{m_a}$; stąd
+$f_0+Wh$ także realizuje dane. Odwrotnie, dla dowolnej
+realizacji $f$ iloraz $(f-f_0)/W$ jest holomorficzny
+na $U\setminus A$. W punkcie $a\in A$ licznik ma
+czynnik $(z-a)^{m_a}$, a mianownik ma dokładnie taki
+czynnik i niezerową funkcję $u_a$. Iloraz przedłuża się
+więc holomorficznie w $a$. Otrzymujemy jedyne
+$h\in\mathcal O(U)$ spełniające $f=f_0+Wh$:
+każde takie $h$ musi być równe ilorazowi poza $A$,
+a przez ciągłość także na $A$.
+\end{proof}
+
+\begin{wniosek}[Skończone dane i wielomian interpolujący]
+\label{az1:cor:finite-hermite-interpolation}
+Załóżmy, że $A\subseteq\C$ jest skończony, a dane
+są jak w Definicji~\ref{az1:def:holomorphic-interpolation-data}
+dla $U=\C$. Niech $N=\sum_{a\in A}m_a$.
+Jeżeli $N>0$, istnieje dokładnie jeden wielomian
+$Q\in\C[z]$ stopnia mniejszego od $N$ (dopuszczamy
+wielomian zerowy), który realizuje dane. Jeżeli $A=\varnothing$,
+wyróżniamy wielomian $Q=0$.
+\end{wniosek}
+\begin{proof}
+Niech $N>0$ i
+$W(z)=\prod_{a\in A}(z-a)^{m_a}$.
+Jest to wielomian stopnia $N$. W dowodzie
+Twierdzenia~\ref{az1:thm:unrestricted-holomorphic-interpolation}
+możemy przyjąć $G=\sum_{a\in A}P_a$:
+jest to skończona suma funkcji wymiernych, z których
+każda ma jedyny możliwy biegun w swoim punkcie $a$,
+więc w $a$ część główna sumy jest równa $P_a$.
+Każdy składnik $P_a$ jest kombinacją
+$(z-a)^{-k}$ dla $1\le k\le m_a$.
+Iloczyn $W(z)(z-a)^{-k}$ po skróceniu jest wielomianem
+stopnia $N-k\le N-1$. Zatem $Q=WG$ jest wielomianem
+stopnia co najwyżej $N-1$ lub wielomianem zerowym.
+Dowód przytoczonego twierdzenia pokazuje, że realizuje dane.
+
+Gdyby $Q_1,Q_2$ były dwiema takimi realizacjami,
+różnica $Q_1-Q_2$ byłaby podzielna w $\C[z]$ przez każde
+$(z-a)^{m_a}$: w rozwinięciu tego wielomianu w potęgach
+$(z-a)$ wszystkie współczynniki stopnia mniejszego od
+$m_a$ są zerowe. Dzieląc kolejno różnicę przez czynniki $(z-a)^{m_a}$,
+nie zmieniamy wymaganej krotności zera w żadnym
+z pozostałych punktów, gdyż dzielony czynnik jest tam
+niezerowy. Po przejściu wszystkich punktów otrzymujemy
+wielomian, czyli $W$ dzieli różnicę. Różnica ma stopień mniejszy
+od $N$ lub jest zerowa. Niezerowy wielomian podzielny przez
+$W$ ma stopień co najmniej $N$, stąd $Q_1=Q_2$.
+Dla pustych danych wybór $Q=0$ oczywiście spełnia warunki.
+\end{proof}
+
+\section{Klasa Schura i redukcja jednego warunku}
+\label{az1:sec:schur-reduction}
+
+\begin{definicja}[Klasa Schura na dysku]
+\label{az1:def:schur-class}
+Klasą Schura na $\mathbb D$ nazywamy zbiór
+\[
+ \mathcal S=\{f\in H^\infty(\mathbb D):\|f\|_\infty\le1\}.
+\]
+W szczególności funkcje stałe o wartości z
+$\overline{\mathbb D}$ należą do $\mathcal S$.
+Dla $a\in\mathbb D$ i $b\in\C$ zapis
+$\mathcal S(a,b)=\{f\in\mathcal S:f(a)=b\}$
+oznacza zbiór funkcji z jednym zadanym warunkiem wartości.
+\end{definicja}
+
+Jeśli $|b|>1$, to $\mathcal S(a,b)=\varnothing$ z definicji.
+Jeżeli $|b|=1$, to zasada maksimum modułu
+(\atlasref{AZ1-10::az1:thm:maximum-modulus}{AZ1-10})
+pokazuje, że $\mathcal S(a,b)$ składa się dokładnie
+z funkcji stałej o wartości $b$. W szczególności
+każda funkcja $f\in\mathcal S$ niestała lub stała
+o wartości modułu mniejszego od $1$ spełnia
+$f(\mathbb D)\subseteq\mathbb D$.
+W przypadku danych w wielu punktach choćby jedna wartość
+modułu $1$ wymusza sprawdzenie zgodności wszystkich
+pozostałych wartości z tą samą stałą.
+
+\begin{twierdzenie}[Redukcja Schura]
+\label{az1:thm:schur-reduction}
+Niech $a,b\in\mathbb D$. Dla $f\in\mathcal S(a,b)$
+określamy odwzorowanie $R_{a,b}f:\mathbb D\to\C$
+wzorem
+\[
+ (R_{a,b}f)(z)=
+ \begin{cases}
+ \displaystyle \frac{\varphi_b(f(z))}{\varphi_a(z)},&z\ne a,\\[4pt]
+ \displaystyle \frac{1-|a|^2}{1-|b|^2}f'(a),&z=a.
+ \end{cases}
+\]
+Wtedy $R_{a,b}:\mathcal S(a,b)\to\mathcal S$
+jest bijekcją, której odwrotnością jest
+$L_{a,b}:\mathcal S\to\mathcal S(a,b)$ dana wzorem
+\[
+ (L_{a,b}g)(z)=\varphi_b^{-1}(\varphi_a(z)g(z))
+ =\frac{b+\varphi_a(z)g(z)}
+        {1+\overline b\varphi_a(z)g(z)}
+ \qquad(g\in\mathcal S,\ z\in\mathbb D).
+\]
+\end{twierdzenie}
+\begin{proof}
+Ustalmy $f\in\mathcal S(a,b)$. Ponieważ $|b|<1$,
+z poprzedniego akapitu wynika, że $f$ odwzorowuje
+$\mathbb D$ do $\mathbb D$. Funkcja
+$h=\varphi_b\circ f\circ\varphi_a^{-1}$ jest holomorficznym
+odwzorowaniem dysku w dysk i $h(0)=0$.
+Lemat Schwarza
+\atlasref{AZ1-26::az1:lem:schwarz}{AZ1-26}
+daje $|h(u)|\le|u|$ dla $u\in\mathbb D$.
+Ponieważ $h(0)=0$, funkcja $u\mapsto h(u)/u$
+na $\mathbb D\setminus\{0\}$ przedłuża się
+holomorficznie w $0$ z wartością $h'(0)$
+na mocy rozwinięcia Taylora; przez ciągłość ma
+moduł co najwyżej $1$ także w $0$. Po złożeniu
+tego przedłużenia z $\varphi_a$ otrzymujemy
+funkcję należącą do $\mathcal S$. Dla $z\ne a$
+jest ona równa $\varphi_b(f(z))/\varphi_a(z)$.
+Ze wzorów na automorfizmy obliczamy
+\[
+ \varphi_b'(b)=\frac{1}{1-|b|^2},\qquad
+ (\varphi_a^{-1})'(0)=1-|a|^2.
+\]
+Reguła łańcuchowa daje
+$h'(0)=(1-|a|^2)f'(a)/(1-|b|^2)$,
+zgodnie z podanym wzorem. Zatem $R_{a,b}$ ma
+wartości w $\mathcal S$.
+
+Odwrotnie, niech $g\in\mathcal S$. Funkcja
+$k(z)=\varphi_a(z)g(z)$ jest holomorficzna na dysku,
+a $|k(z)|\le |\varphi_a(z)|<1$ dla każdego $z\in\mathbb D$.
+Funkcja $f=\varphi_b^{-1}\circ k$ jest zatem dobrze
+określona, holomorficzna, przyjmuje wartości w dysku,
+a $f(a)=\varphi_b^{-1}(0)=b$.
+W szczególności $f\in\mathcal S(a,b)$.
+Dla $z\ne a$ otrzymujemy
+\[
+ (R_{a,b}f)(z)=\frac{\varphi_b(f(z))}{\varphi_a(z)}
+ =\frac{k(z)}{\varphi_a(z)}=g(z).
+\]
+Równość zachodzi także w punkcie $a$ przez ciągłość.
+W drugim kierunku, gdy $f\in\mathcal S(a,b)$,
+to $\varphi_a(z)(R_{a,b}f)(z)=\varphi_b(f(z))$
+dla $z\ne a$, a w $a$ obie strony są zerowe.
+Po zastosowaniu $\varphi_b^{-1}$ dostajemy
+$L_{a,b}(R_{a,b}f)=f$. Oba złożenia są identycznościami
+na odpowiednich zbiorach.
+\end{proof}
+
+\begin{wniosek}[Redukcja skończonych danych wartości]
+\label{az1:cor:schur-finite-values}
+Niech $n\in\mathbb N_+$, $z_1,\ldots,z_n\in\mathbb D$
+będą parami różne, $w_1,\ldots,w_n\in\C$ oraz $|w_1|<1$.
+Jeżeli którakolwiek z pozostałych wartości $w_j$
+nie należy do $\mathbb D$, to problem
+$f\in\mathcal S$, $f(z_j)=w_j$ dla $1\le j\le n$
+nie ma rozwiązania.
+Jeżeli wszystkie $w_j$ należą do $\mathbb D$, to
+dla $2\le j\le n$ połóżmy
+\[
+ v_j=\frac{\varphi_{w_1}(w_j)}{\varphi_{z_1}(z_j)}.
+\]
+Odwzorowanie $R_{z_1,w_1}$ z
+Twierdzenia~\ref{az1:thm:schur-reduction}
+ogranicza się do bijekcji między zbiorem
+rozwiązań początkowych danych a zbiorem
+$\{g\in\mathcal S:g(z_j)=v_j\ (2\le j\le n)\}$.
+Dla $n=1$ zredukowane dane są puste, więc
+drugim zbiorem jest cała klasa $\mathcal S$.
+\end{wniosek}
+\begin{proof}
+Jeśli rozwiązanie $f$ przyjmuje w $z_1$ wartość
+$w_1\in\mathbb D$, to przyjmuje wszystkie wartości
+w dysku; dotyczy to także funkcji stałych z tą wartością.
+Dane z wartością poza dyskiem są zatem sprzeczne.
+Przy pozostałych danych $\varphi_{z_1}(z_j)\ne0$
+dla $j\ge2$, ponieważ $z_j\ne z_1$. Dla rozwiązania
+$f$ wzór definiujący redukcję daje
+$(R_{z_1,w_1}f)(z_j)=v_j$.
+Odwrotnie, jeśli $g\in\mathcal S$ realizuje dane
+zredukowane, to funkcja $f=L_{z_1,w_1}g$ spełnia
+$f(z_1)=w_1$, a dla $j\ge2$
+\[
+ f(z_j)=\varphi_{w_1}^{-1}
+            (\varphi_{z_1}(z_j)v_j)
+       =\varphi_{w_1}^{-1}(\varphi_{w_1}(w_j))=w_j.
+\]
+Z twierdzenia wynika, że ograniczenia obu
+odwzorowań są wzajemnie odwrotne. Przy $n=1$
+brak dodatkowych warunków nie zmienia tej bijekcji.
+\end{proof}
+
+\section{Twierdzenie Nevanlinny--Picka i zagadnienie ekstremalne}
+\label{az1:sec:nevanlinna-pick}
+
+\begin{definicja}[Macierz Picka]
+\label{az1:def:pick-matrix}
+Niech $n\in\mathbb N_+$, $z=(z_1,\ldots,z_n)\in\mathbb D^n$
+będzie uporządkowaną rodziną parami różnych węzłów,
+a $w=(w_1,\ldots,w_n)\in\C^n$ rodziną zadanych wartości.
+Macierzą Picka tych danych nazywamy macierz
+\[
+ P(z,w)=\left[\frac{1-w_i\overline{w_j}}
+                         {1-z_i\overline{z_j}}\right]_{i,j=1}^n
+ \in\C^{n\times n}.
+\]
+Mianowniki nie znikają, gdyż $|z_i\overline{z_j}|<1$.
+Zamiana indeksów i sprzężenie pokazują, że $P(z,w)$
+jest hermitowska.
+Dla macierzy $H\in\C^{n\times n}$ przez $H^*$ oznaczamy
+macierz transponowaną i sprzężoną
+$H^*=(\overline{H_{ji}})_{i,j=1}^n$; dla wektora kolumnowego
+$c\in\C^n$ przez $c^*$ oznaczamy sprzężony wektor wierszowy.
+Macierz hermitowską $H$ nazywamy dodatnio półokreśloną
+i piszemy $H\ge0$, jeżeli $c^*Hc\ge0$ dla każdego
+$c\in\C^n$. Jeżeli ponadto $c^*Hc>0$ dla każdego $c\ne0$,
+to $H$ nazywamy dodatnio określoną i piszemy $H>0$.
+Przez $\operatorname{rk}H$ oznaczamy wymiar zespolony
+obrazu odwzorowania $c\mapsto Hc$. Macierz kwadratową
+nazywamy osobliwą, jeżeli nie jest odwracalna.
+\end{definicja}
+
+\begin{lemat}[Eliminacja pierwszego węzła w macierzy Picka]
+\label{az1:lem:pick-schur-complement}
+Niech dane $(z,w)$ spełniają założenia
+Definicji~\ref{az1:def:pick-matrix}, $n\ge2$
+i niech $w_1,\ldots,w_n\in\mathbb D$.
+Oznaczmy $a=z_1$, $b=w_1$ oraz dla $j=2,\ldots,n$
+\[
+ v_j=\frac{\varphi_b(w_j)}{\varphi_a(z_j)}.
+\]
+Niech $z'=(z_2,\ldots,z_n)$, $v=(v_2,\ldots,v_n)$
+i $P'=P(z',v)$ (wartości $v_j$ nie muszą a priori
+należeć do dysku). Wtedy
+\[
+ P(z,w)\ge0\ \Longleftrightarrow\ P'\ge0,
+ \qquad
+ P(z,w)>0\ \Longleftrightarrow\ P'>0,
+ \qquad
+ \operatorname{rk}P(z,w)=1+\operatorname{rk}P'.
+\]
+\end{lemat}
+\begin{proof}
+Dla $s,t,c\in\mathbb D$ otrzymujemy tożsamość
+\begin{align*}
+ 1-\varphi_c(s)\overline{\varphi_c(t)}
+ &=\frac{(1-\overline c s)(1-c\overline t)
+               -(s-c)(\overline t-\overline c)}
+             {(1-\overline c s)(1-c\overline t)}\\
+ &=\frac{(1-|c|^2)(1-s\overline t)}
+             {(1-\overline c s)(1-c\overline t)}.
+\end{align*}
+W ostatnim przejściu po wymnożeniu liczników wyrazy
+liniowe w $s$ i $\overline t$ się redukują.
+Połóżmy $u_i=\varphi_b(w_i)$ dla $i=1,\ldots,n$,
+$u=(u_1,\ldots,u_n)$ i $Q=P(z,u)$.
+Niech $D$ będzie macierzą diagonalną o elementach
+diagonalnych
+\[
+ d_i=\frac{\sqrt{1-|b|^2}}{1-\overline b w_i}
+ \qquad(i=1,\ldots,n).
+\]
+Wszystkie $d_i$ są niezerowe, ponieważ $b,w_i\in\mathbb D$.
+Z tożsamości z $c=b$, $s=w_i$, $t=w_j$
+wynika $Q=DP(z,w)D^*$.
+Kongruencja przez odwracalną macierz zachowuje
+dodatnią półokreśloność, dodatnią określoność i rząd
+(\atlasref{LA-16::prop:lin-positive-block-congruence}{LA-16}
+dla macierzy $D^*$, a rząd przez odwracalność obu czynników).
+
+Ponieważ $u_1=0$, mamy
+\[
+ Q_{11}=\frac1{1-|a|^2}>0,\qquad
+ Q_{i1}=\frac1{1-z_i\overline a},\qquad
+ Q_{1j}=\frac1{1-a\overline{z_j}}.
+\]
+Niech $T\in\C^{(n-1)\times(n-1)}$
+oznacza dopełnienie Schura względem pierwszego
+bloku skalarnego $Q_{11}$; w dalszym zapisie
+wiersze i kolumny $T$ indeksujemy przez $2,\ldots,n$.
+Z definicji, dla $i,j\ge2$,
+\begin{align*}
+ T_{ij}
+ &=Q_{ij}-Q_{i1}(Q_{11})^{-1}Q_{1j}\\
+ &=\frac{1-u_i\overline{u_j}}{1-z_i\overline{z_j}}
+     -\frac{1-|a|^2}{(1-z_i\overline a)(1-a\overline{z_j})}\\
+ &=\frac{\varphi_a(z_i)\overline{\varphi_a(z_j)}
+                    -u_i\overline{u_j}}{1-z_i\overline{z_j}}\\
+ &=\varphi_a(z_i)\,P'_{ij}\,\overline{\varphi_a(z_j)}.
+\end{align*}
+W trzeciej równości skorzystaliśmy z pierwszej tożsamości
+dla $c=a$, $s=z_i$, $t=z_j$; w ostatniej
+$u_i=\varphi_a(z_i)v_i$. Indeksy $P'_{ij}$ rozumiemy
+tu również jako $i,j=2,\ldots,n$.
+Zatem $T=E P'E^*$, gdzie $E$ jest diagonalną macierzą
+rozmiaru $n-1$ z elementami $\varphi_a(z_i)$,
+$i=2,\ldots,n$. Każdy jest niezerowy, bo $z_i\ne a$.
+Także $E$ jest więc odwracalna, a $T$ i $P'$
+mają tę samą dodatnią półokreśloność, dodatnią określoność
+i rząd.
+
+Macierz $Q$ jest hermitowska, a jej pierwszy blok
+$Q_{11}$ jest dodatnio określony.
+Kryterium Schura
+\atlasref{LA-16::thm:lin-positive-block-definite}{LA-16}
+daje $Q\ge0$ wtedy i tylko wtedy, gdy $T\ge0$,
+oraz $Q>0$ wtedy i tylko wtedy, gdy $T>0$.
+Eliminacja blokowa
+\atlasref{LA-16::thm:lin-positive-block-factor}{LA-16},
+z odwracalnym blokiem wymiaru $1$, daje
+$\operatorname{rk}Q=1+\operatorname{rk}T$.
+Z obu kongruencji otrzymujemy wszystkie trzy tezy.
+\end{proof}
+
+\begin{twierdzenie}[Twierdzenie Nevanlinny--Picka]
+\label{az1:thm:nevanlinna-pick}
+Niech dane $(z,w)$ spełniają założenia
+Definicji~\ref{az1:def:pick-matrix}.
+Istnieje $f\in\mathcal S$ takie, że
+$f(z_i)=w_i$ dla każdego $i=1,\ldots,n$,
+wtedy i tylko wtedy, gdy $P(z,w)\ge0$.
+\end{twierdzenie}
+\begin{proof}
+Przeprowadzimy indukcję względem liczby węzłów $n$.
+Dla $n=1$ interpolant istnieje dokładnie wtedy,
+gdy $|w_1|\le1$: konieczność wynika z ograniczenia
+normy, a w przypadku dostatecznym wystarczy funkcja
+stała $w_1$. Ponieważ $1-|z_1|^2>0$, jest to
+równoważne $P_{11}\ge0$.
+
+Przyjmijmy teraz $n\ge2$ i załóżmy twierdzenie
+dla $n-1$ węzłów. Jeśli $|w_i|>1$ dla pewnego $i$,
+nie ma interpolantu, a $P_{ii}<0$ wyklucza
+dodatnią półokreśloność $P$ (wystarczy wziąć jako
+wektor testowy $i$-ty wektor bazy standardowej).
+Jeżeli $|w_i|=1$ dla pewnego $i$, istnienie
+interpolantu wymusza, przez zasadę maksimum modułu
+\atlasref{AZ1-10::az1:thm:maximum-modulus}{AZ1-10},
+aby wszystkie wartości były równe $w_i$.
+Ta stała jest wówczas interpolantem, a $P=0$.
+Jeśli zaś $P\ge0$ i $P_{ii}=0$, cały $i$-ty
+wiersz macierzy $P$ musi być zerowy: po przestawieniu
+węzła $i$ na pierwszą pozycję stosujemy kryterium
+Schura z blokiem osobliwym
+\atlasref{LA-16::thm:lin-positive-block-generalized-schur}{LA-16}
+do hermitowskiej macierzy z blokiem $A=[0]$;
+warunek $\operatorname{im}B\subseteq\operatorname{im}A$
+daje $B=0$. Przestawienie węzłów jest kongruencją
+przez odwracalną macierz permutacji i zachowuje
+dodatnią półokreśloność. Wobec niezerowych
+mianowników $1-z_i\overline{z_j}$ dostajemy
+$1-w_i\overline{w_j}=0$ dla wszystkich $j$,
+czyli $w_j=w_i$, ponieważ $|w_i|=1$.
+Rozliczyliśmy zatem dane brzegowe.
+
+Pozostaje przypadek wszystkich $|w_i|<1$.
+W oznaczeniach Lematu~\ref{az1:lem:pick-schur-complement}
+rozwiązanie danych $(z,w)$ istnieje dokładnie wtedy,
+gdy istnieje $g\in\mathcal S$ spełniająca
+$g(z_j)=v_j$ dla $j=2,\ldots,n$, zgodnie z
+Wnioskiem~\ref{az1:cor:schur-finite-values}.
+Węzły $z_2,\ldots,z_n$ są nadal parami różne,
+a $v_j\in\C$, więc założenie indukcyjne daje
+równoważność istnienia takiej funkcji $g$ i
+$P(z',v)\ge0$. Lemat o eliminacji pierwszego węzła
+przekształca ten ostatni warunek w $P(z,w)\ge0$.
+To kończy indukcję.
+\end{proof}
+
+Jest to analityczny dowód tego samego kryterium,
+które w
+\atlasref{OP-21::thm:op21-pick}{OP-21}
+uzyskano przez podnoszenie komutantu przesunięcia.
+Dowód obecny dodatkowo identyfikuje redukcję danych
+z eliminacją bloku macierzy i prowadzi bezpośrednio
+do parametryzacji rozwiązania.
+
+\begin{lemat}[Zmiana stopnia skończonego iloczynu Blaschkego]
+\label{az1:lem:schur-blaschke-degree}
+Niech $B:\mathbb D\to\C$ będzie skończonym
+iloczynem Blaschkego stopnia $d\in\mathbb N_0$,
+to znaczy
+\[
+ B(z)=\eta\prod_{\ell=1}^{d}\varphi_{\alpha_\ell}(z),
+ \qquad \eta\in\mathbb T,\quad
+ \alpha_1,\ldots,\alpha_d\in\mathbb D
+ \qquad(z\in\mathbb D).
+\]
+Węzły $\alpha_\ell$ mogą się powtarzać, a pusty iloczyn
+ma wartość $1$. Każdy czynnik ma moduł co najwyżej $1$
+na dysku, ponieważ $\varphi_{\alpha_\ell}$ jest automorfizmem
+dysku, a $|\eta|=1$; stąd $B\in\mathcal S$.
+Jest to skończona wersja iloczynów z
+\atlasref{AZ1-43::az1:thm:blaschke-product}{AZ1-43}
+z dopuszczeniem dowolnego czynnika unimodularnego;
+stopień jest liczbą zer z krotnościami na dysku.
+Dla każdego $a,b\in\mathbb D$ funkcja $L_{a,b}B$
+z Twierdzenia~\ref{az1:thm:schur-reduction} jest
+skończonym iloczynem Blaschkego stopnia $d+1$.
+\end{lemat}
+\begin{proof}
+Niech $C(z)=\varphi_a(z)B(z)$ dla $z\in\mathbb D$.
+Jest to iloczyn stopnia $d+1$. Jego mianowniki
+nie znikają na $\overline{\mathbb D}$, a czynniki
+mają moduł $1$ na $\mathbb T$: dla $|\zeta|=1$
+mamy $|\zeta-\alpha|=|1-\overline\alpha\zeta|$,
+bo po podniesieniu do kwadratu obie strony są równe
+$1-2\operatorname{Re}(\overline\alpha\zeta)+|\alpha|^2$.
+W konsekwencji $C$ jest holomorficzna na otoczeniu
+domkniętego dysku, ma moduł $1$ na okręgu,
+moduł co najwyżej $1$ na dysku i dokładnie $d+1$
+zer z krotnościami w dysku: mianowniki są niezerowe,
+a każde z $d+1$ czynników daje jedno zero proste.
+
+Ze wzoru na $L_{a,b}$ mamy
+\[
+ F(z):=(L_{a,b}B)(z)=\frac{b+C(z)}{1+\overline b C(z)}.
+\]
+Mianownik nie znika na $\overline{\mathbb D}$,
+ponieważ $|\overline b C(z)|\le|b|<1$.
+Zatem $F$ jest holomorficzna na otoczeniu
+domkniętego dysku i, dla $\zeta\in\mathbb T$,
+$|b+C(\zeta)|=|1+\overline b C(\zeta)|$,
+bo $|C(\zeta)|=1$. Stąd $|F|=1$ na $\mathbb T$.
+Na okręgu zachodzi $|b|<|C|=1$.
+Twierdzenie Rouchégo
+\atlasref{AZ1-17::az1:thm:rouche}{AZ1-17}
+zastosowane do $C$ i funkcji stałej $b$ na obszarze
+$\mathbb D$ (obie ciągłe na domknięciu i holomorficzne
+wewnątrz) pokazuje, że $b+C$ ma dokładnie $d+1$
+zer w dysku z krotnościami i nie ma zer na okręgu.
+Ponieważ mianownik $F$ nie znika na domkniętym
+dysku, $F$ ma te same zera.
+
+Wypiszmy te zera z powtórzeniami jako
+$\beta_1,\ldots,\beta_{d+1}\in\mathbb D$
+i połóżmy $B_0=\prod_{\ell=1}^{d+1}\varphi_{\beta_\ell}$.
+Funkcja ilorazu $F/B_0$ przedłuża się holomorficznie
+przez wszystkie zera, ponieważ licznik i mianownik
+mają w nich jednakowe krotności. Po przedłużeniu
+iloraz jest niezerowy na domkniętym dysku,
+ciągły na domknięciu, holomorficzny wewnątrz,
+a na okręgu ma moduł $1$. To samo dotyczy jego
+odwrotności. Z zasady maksimum modułu na domkniętym
+dysku \atlasref{AZ1-10::az1:cor:maximum-modulus-boundary}{AZ1-10}
+dla obu funkcji dostajemy jednocześnie $|F/B_0|\le1$
+i $|F/B_0|\ge1$ na dysku, a zatem moduł jest równy $1$
+w całym dysku. Z zasady maksimum modułu dla maksimum
+lokalnego \atlasref{AZ1-10::az1:thm:maximum-modulus}{AZ1-10}
+w dowolnym punkcie wewnętrznym wynika, że iloraz
+jest stałą $\xi\in\mathbb T$.
+Stąd $F=\xi B_0$ ma wymaganą postać i stopień $d+1$.
+\end{proof}
+
+\begin{twierdzenie}[Parametryzacja i przypadek osobliwy]
+\label{az1:thm:pick-parametrization}
+Niech dane $(z,w)$ spełniają założenia
+Definicji~\ref{az1:def:pick-matrix} oraz $P=P(z,w)\ge0$.
+Oznaczmy $r=\operatorname{rk}P$.
+Wtedy kolejne redukcje Schura dają następującą
+parametryzację:
+\begin{enumerate}
+ \item Jeżeli $P>0$, można wykonać $n$ redukcji
+ z parami $(a_k,b_k)\in\mathbb D\times\mathbb D$,
+ $k=1,\ldots,n$, a po usunięciu wszystkich warunków
+ zbiór rozwiązań jest w bijekcji z $\mathcal S$
+ poprzez odwzorowanie
+ \[
+ g\longmapsto
+ L_{a_1,b_1}\circ L_{a_2,b_2}\circ\cdots\circ L_{a_n,b_n}(g).
+ \]
+ W szczególności istnieje nieskończenie wiele rozwiązań.
+ \item Jeżeli $P$ jest osobliwa, wykonuje się
+ $r<n$ redukcji z parami $(a_k,b_k)\in\mathbb D\times\mathbb D$,
+ po czym wszystkie pozostałe wartości są równe tej samej
+ liczbie $\eta\in\mathbb T$. Istnieje dokładnie jedno rozwiązanie,
+ dane tym samym złożeniem $r$ odwrotnych redukcji,
+ zastosowanym do funkcji stałej $g(z)=\eta$.
+ Dla $r=0$ złożenie jest identycznością.
+ Rozwiązanie jest skończonym iloczynem Blaschkego stopnia $r$.
+\end{enumerate}
+W obu przypadkach pary $(a_k,b_k)$ wyznacza wyłącznie
+dana rodzina interpolacyjna i wybrana kolejność
+eliminacji węzłów.
+\end{twierdzenie}
+\begin{proof}
+Stosujemy następującą procedurę do aktualnych
+danych $(z^{(k)},w^{(k)})$ po $k$ redukcjach, zaczynając
+od $(z^{(0)},w^{(0)})=(z,w)$. Macierz Picka tych danych
+oznaczamy przez $P^{(k)}$, jeżeli pozostał co najmniej
+jeden warunek. Każdy krok ma dobrze określony
+zbiór rozwiązań, ponieważ aktualna macierz jest
+dodatnio półokreślona, a
+Twierdzenie~\ref{az1:thm:nevanlinna-pick} zapewnia
+istnienie interpolantu.
+
+Jeżeli nie ma warunków, zbiór rozwiązań jest $\mathcal S$.
+Jeżeli są warunki i co najmniej jedna z wartości
+ma moduł $1$, wszystkie pozostałe wartości muszą
+być równe tej samej liczbie modułu $1$ na mocy
+rozumowania z dowodu twierdzenia Nevanlinny--Picka.
+Wtedy macierz Picka jest zerowa i jedynym rozwiązaniem
+jest funkcja stała o tej wartości. Żadna wartość
+nie może mieć modułu większego od $1$,
+ponieważ przekątne aktualnej macierzy są nieujemne.
+
+Jeżeli pozostały warunki, lecz wszystkie wartości leżą
+ściśle w dysku, wybieramy pierwszy z tych węzłów
+jako $a_{k+1}$ i jego aktualną wartość jako $b_{k+1}$.
+Dla każdego pozostałego węzła $\lambda$ i jego wartości
+$u$ zastępujemy $u$ przez
+$\varphi_{b_{k+1}}(u)/\varphi_{a_{k+1}}(\lambda)$;
+mianownik jest niezerowy, ponieważ węzły są różne.
+Usuwamy warunek w węźle $a_{k+1}$.
+Wniosek~\ref{az1:cor:schur-finite-values}
+daje bijekcję aktualnego zbioru rozwiązań z nowym zbiorem
+rozwiązań, a jej odwrotnością jest $L_{a_{k+1},b_{k+1}}$.
+Jeżeli były co najmniej dwa warunki,
+Lemat~\ref{az1:lem:pick-schur-complement}
+zapewnia dodatnią półokreśloność nowej macierzy,
+zmniejszenie rzędu dokładnie o $1$ oraz zachowanie
+lub brak dodatniej określoności. Jeśli był jeden
+warunek, jego macierz miała dodatni element jedyny,
+a po redukcji nie pozostaje żaden warunek.
+
+Jeżeli macierz początkowa jest dodatnio określona,
+każda niepusta macierz w tej procedurze jest
+dodatnio określona, więc wszystkie jej elementy
+diagonalne są dodatnie i wszystkie wartości
+leżą ściśle w dysku. W konsekwencji wykonujemy
+dokładnie $n$ redukcji, po jednej dla każdego węzła.
+Otrzymujemy złożenie odwrotnych bijekcji,
+jak w punkcie 1. Jest ono różnowartościowe na $\mathcal S$,
+a zbiór $\mathcal S$ zawiera różne funkcje stałe
+o wartościach z $\mathbb D$, więc rozwiązań jest
+nieskończenie wiele.
+
+Jeśli początkowo $r<n$, to po $k$ wykonanych
+redukcjach, przy $0\le k\le r$, pozostało $n-k$
+warunków, a niepusta macierz jest dodatnio
+półokreślona rzędu $r-k$ i rozmiaru $n-k$.
+Jest więc nadal osobliwa. Dopóki $k<r$,
+jej rząd jest dodatni, co wyklucza brzegową
+wartość (ta wymusiłaby macierz zerową).
+Można zatem wykonać następną redukcję.
+Gdy $k=r$, pozostaje $n-r>0$ warunków,
+a macierz jest zerowa, więc z przekątnych
+wynika, że każda wartość ma moduł $1$.
+Z poprzedniego rozumowania wszystkie te wartości
+są równe tej samej liczbie $\eta$ i jedynym
+rozwiązaniem jest funkcja stała $\eta$.
+Złożenie odwrotnych bijekcji daje jedyne rozwiązanie
+pierwotnych danych. Funkcja stała $\eta$
+jest skończonym iloczynem Blaschkego stopnia $0$.
+Lemat~\ref{az1:lem:schur-blaschke-degree}
+zastosowany kolejno do $L_{a_r,b_r},\ldots,L_{a_1,b_1}$
+zwiększa stopień za każdym razem o $1$.
+Końcowe rozwiązanie ma więc dokładnie stopień $r$;
+dla $r=0$ pozostaje stałe.
+\end{proof}
+
+Wniosek o jednoznaczności i wymierności przy osobliwej
+macierzy został w
+\atlasref{OP-21::cor:op21-singular-pick}{OP-21}
+wyprowadzony z jądra macierzy Picka i kontrakcyjności
+mnożnika. Obecny dowód daje dodatkowo postać
+skończonego iloczynu Blaschkego z dokładnym
+stopniem równym rzędowi macierzy.
+
+\begin{twierdzenie}[Interpolacja minimalnej normy supremum]
+\label{az1:thm:pick-minimal-supremum-norm}
+Niech dane $(z,w)$ spełniają założenia
+Definicji~\ref{az1:def:pick-matrix}. Niech
+\[
+ G=\left[\frac1{1-z_i\overline{z_j}}\right]_{i,j=1}^n
+ \in\C^{n\times n},
+ \qquad D_w=\operatorname{diag}(w_1,\ldots,w_n)
+ \in\C^{n\times n},
+\]
+gdzie oznaczenie $\operatorname{diag}$ oznacza
+macierz diagonalną o wskazanych elementach. Dla $t\in[0,\infty)$
+oznaczmy
+\[
+ P_t=t^2G-D_wGD_w^*
+ =\left[\frac{t^2-w_i\overline{w_j}}{1-z_i\overline{z_j}}\right]_{i,j=1}^n.
+\]
+Zdefiniujmy
+\[
+ \mu=\inf\{\|f\|_\infty:
+     f\in H^\infty(\mathbb D),\ f(z_i)=w_i\ (1\le i\le n)\}.
+\]
+Macierz $G$ jest dodatnio określona i zachodzi
+\[
+ \mu^2=\max_{0\ne c\in\C^n}
+             \frac{c^*D_w G D_w^*c}{c^*Gc}.
+\]
+Minimum normy jest osiągane przez dokładnie jedną
+funkcję $f_0\in H^\infty(\mathbb D)$ realizującą dane.
+Jeśli wszystkie $w_i=0$, to $\mu=0$ i $f_0=0$.
+Jeżeli co najmniej jedna wartość $w_i$ jest niezerowa,
+to $\mu>0$, macierz $P_\mu$ jest dodatnio półokreślona i osobliwa,
+a $f_0/\mu$ jest skończonym iloczynem Blaschkego
+stopnia $\operatorname{rk}P_\mu$.
+Dla każdego $t>\mu$ istnieje nieskończenie wiele
+interpolantów z normą co najwyżej $t$.
+\end{twierdzenie}
+\begin{proof}
+Skończone dane wartości realizuje wielomian
+(Wniosek~\ref{az1:cor:finite-hermite-interpolation},
+z $m_{z_i}=1$), który jest ograniczony na dysku.
+Zbiór w definicji $\mu$ jest więc niepusty,
+a $\mu$ jest skończoną liczbą nieujemną.
+
+Pokażemy, że $G>0$. Dla każdego $c=(c_i)_{i=1}^n\in\C^n$
+mamy, rozwijając szereg geometryczny,
+\[
+ c^*Gc
+ =\sum_{i,j=1}^n\overline{c_i}c_j
+             \sum_{\ell=0}^\infty z_i^\ell\overline{z_j}^{\,\ell}
+ =\sum_{\ell=0}^\infty
+             \left|\sum_{i=1}^n\overline{c_i}z_i^\ell\right|^2.
+\]
+Zamiana skończonych sum z szeregami jest dozwolona,
+ponieważ każdy szereg geometryczny jest bezwzględnie
+zbieżny dla $|z_i\overline{z_j}|<1$.
+Wyrażenie jest nieujemne; jeśli jest zerowe,
+to $\sum_{i=1}^n\overline{c_i}z_i^\ell=0$
+dla każdego $\ell\in\mathbb N_0$, skąd
+$\sum_i\overline{c_i}p(z_i)=0$ dla każdego
+wielomianu $p\in\C[z]$.
+Dla $j=1,\ldots,n$ wielomian
+$p_j(\zeta)=\prod_{i\ne j}(\zeta-z_i)/(z_j-z_i)$
+ma wartość $1$ w $z_j$ i $0$ w pozostałych węzłach,
+a mianowniki są niezerowe. Podstawienie $p_j$
+daje $\overline{c_j}=0$ dla wszystkich $j$, więc $c=0$.
+Macierz $G$ jest dodatnio określona.
+
+Dla $t>0$ istnienie interpolantu z normą co najwyżej $t$
+jest równoważne istnieniu $g=f/t\in\mathcal S$
+o wartościach $w_i/t$ w $z_i$.
+Twierdzenie~\ref{az1:thm:nevanlinna-pick} daje
+warunek dodatniej półokreśloności macierzy
+$P(z,w/t)$. Mnożąc ją przez dodatnią liczbę $t^2$,
+otrzymujemy równoważny warunek
+\[
+ P_t=t^2G-D_w G D_w^*\ge0.
+\]
+Macierz $D_wGD_w^*$ jest hermitowska i dodatnio
+półokreślona, bo dla $c\in\C^n$ wyrażenie
+$c^*D_w G D_w^* c$ jest równe
+$(D_w^*c)^*G(D_w^*c)\ge0$.
+Dodatnia określoność $G$ pozwala zapisać ten warunek jako
+\[
+ t^2\ge
+ \frac{c^*D_w G D_w^*c}{c^*Gc}
+ \qquad(c\in\C^n\setminus\{0\}).
+\]
+Iloraz jest ciągły na sferze euklidesowej
+$\{c\in\C^n:\|c\|_2=1\}$ (tu
+$\|c\|_2=(\sum_i|c_i|^2)^{1/2}$), ponieważ
+mianownik jest na niej ściśle dodatni.
+Sfera jest zwarta w skończonym wymiarze, więc
+iloraz osiąga maksimum $M\ge0$. Ponieważ iloraz
+nie zmienia się przy mnożeniu $c$ przez niezerową
+liczbę zespoloną, jest to także maksimum po
+wszystkich $c\ne0$. Dla $t>0$ warunek istnienia
+interpolantu jest równoważny $t^2\ge M$.
+
+Jeśli $w_i=0$ dla wszystkich $i$, to $M=0$;
+funkcja zerowa realizuje dane i ma normę $0$,
+a norma zerowa wymusza $f=0$. Stąd $\mu=0$.
+W przeciwnym razie dla pewnego $i$ mamy $|w_i|>0$;
+testując iloraz na $i$-tym wektorze bazy standardowej,
+otrzymujemy wartość $|w_i|^2$, więc $M>0$.
+Dopuszczalne dodatnie ograniczenia normy to
+dokładnie $t\ge\sqrt M$. Dla $t=\sqrt M>0$
+warunek daje istnienie interpolantu; dla mniejszej
+dodatniej normy interpolant nie istnieje, a zerowa
+norma jest wykluczona przez niezerową wartość.
+Zatem $\mu=\sqrt M$ i infimum jest osiągane.
+To dowodzi wzoru na $\mu^2$ w obu przypadkach.
+
+Gdy $\mu>0$, z warunku dla $t=\mu$ mamy $P_\mu\ge0$.
+Niech $c_0$ będzie wektorem jednostkowym, na którym
+osiąga się maksimum $M$; wtedy
+$c_0^*P_\mu c_0=\mu^2 c_0^*Gc_0-c_0^*D_w G D_w^*c_0=0$.
+Dla dowolnego $v\in\C^n$ i $s\in\mathbb R$ dodatniość
+formy na wektorach $c_0+sv$ daje
+\[
+ 0\le 2s\operatorname{Re}(v^*P_\mu c_0)
+                  +s^2 v^*P_\mu v.
+\]
+Ponieważ nierówność zachodzi dla $s$ obu znaków
+dowolnie bliskich zeru, współczynnik liniowy
+musi być zerowy. Zastępując $v$ przez $iv$
+otrzymujemy także znikanie części urojonej
+$v^*P_\mu c_0$. W konsekwencji $v^*P_\mu c_0=0$
+dla każdego $v$, więc $P_\mu c_0=0$.
+Ponieważ $c_0\ne0$, macierz $P_\mu$ jest osobliwa.
+Macierz Picka danych $(z,w/\mu)$ jest równa
+$P_\mu/\mu^2$; jest zatem dodatnio półokreślona,
+osobliwa i ma ten sam rząd co $P_\mu$.
+Twierdzenie~\ref{az1:thm:pick-parametrization}
+daje dokładnie jedno rozwiązanie $g$ w $\mathcal S$,
+które jest skończonym iloczynem Blaschkego
+stopnia $\operatorname{rk}P_\mu$. Funkcja
+$f_0=\mu g$ jest więc jedynym interpolantem z normą
+co najwyżej $\mu$ i ma normę dokładnie $\mu$.
+
+Na koniec, dla $t>\mu$ mamy
+$P_t=P_\mu+(t^2-\mu^2)G$, gdzie w przypadku
+$\mu=0$ i zerowych danych kładziemy $P_\mu=0$.
+Pierwszy składnik jest dodatnio półokreślony,
+drugi dodatnio określony, więc $P_t>0$.
+Ponieważ $t>0$, także $P(z,w/t)>0$.
+Twierdzenie~\ref{az1:thm:pick-parametrization}
+zapewnia nieskończenie wiele rozwiązujących
+funkcji $g\in\mathcal S$, a mnożenie przez $t$
+jest różnowartościowe i daje interpolanty z normą
+co najwyżej $t$.
+\end{proof}
+
+Przy rozwiązywalnym problemie z normą co najwyżej $1$
+osobliwość macierzy $P(z,w)$ jest więc równoważna
+temu, że minimalna możliwa norma wynosi dokładnie $1$.
+Istotnie, jeżeli $\mu=1$, to dane nie są zerowe
+i w ostatnim twierdzeniu $P_\mu=P(z,w)$ jest osobliwa.
+Jeżeli $\mu<1$, to
+$P(z,w)=P_\mu+(1-\mu^2)G>0$, z konwencją
+$P_\mu=0$ przy zerowych danych.
+W pierwszym przypadku rozwiązanie jest jedyne
+i jest skończonym iloczynem Blaschkego, a w drugim
+istnieje interpolant z normą ściśle mniejszą od $1$
+oraz nieskończenie wiele interpolantów w $\mathcal S$.
+Problemy, w których $\mu=1$, nazywamy ekstremalnymi
+dla ograniczenia normy równego $1$.
+
+\section{Wielokrotne węzły i interpolacja Carathéodory'ego--Fejéra}
+\label{az1:sec:confluent-pick}
+
+\begin{definicja}[Macierz Picka dla danych z krotnościami]
+\label{az1:def:confluent-pick-matrix}
+Niech $n\in\mathbb N_0$, $a_1,\ldots,a_n\in\mathbb D$
+będą parami różnymi węzłami, $m_i\in\mathbb N_+$
+oraz $c_{i,k}\in\C$ dla $1\le i\le n$, $0\le k<m_i$.
+Oznaczmy
+\[
+ \begin{gathered}
+ N=\sum_{i=1}^n m_i,\qquad
+ I=\{(i,k):1\le i\le n,\ 0\le k<m_i\},\\
+ p_i(z)=\sum_{k=0}^{m_i-1}c_{i,k}(z-a_i)^k
+ \quad(1\le i\le n,\ z\in\C).
+ \end{gathered}
+\]
+Każdy $p_i$ jest wielomianem z $\C[z]$.
+Rozpatrujemy warunki
+$f^{(k)}(a_i)/k!=c_{i,k}$ na funkcję $f\in\mathcal S$.
+Indeksujemy wiersze i kolumny w porządku leksykograficznym
+na $I$. Dla $k,\ell\in\mathbb N_0$ przez $[x^k y^\ell]H$
+rozumiemy współczynnik
+przy $x^k y^\ell$ w rozwinięciu Taylora funkcji $H$
+holomorficznej w otoczeniu $(0,0)$ względem niezależnych
+zmiennych zespolonych $x,y$. Dla funkcji jednej zmiennej
+$h$ holomorficznej w otoczeniu $0$ symbol $[x^k]h$
+oznacza współczynnik rzędu $k$ jej szeregu Taylora w $0$. Dla każdego $1\le i,j\le n$
+kładziemy
+\[
+ p_j^\#(y)=\sum_{s=0}^{m_j-1}\overline{c_{j,s}}y^s
+ \quad(y\in\C),
+ \qquad
+ K_{ij}(x,y)=
+ \frac{1-p_i(a_i+x)p_j^\#(y)}
+      {1-(a_i+x)(\overline{a_j}+y)}.
+\]
+Uogólnioną macierzą Picka tych danych nazywamy
+macierz $P\in\C^{N\times N}$ określoną przez
+\[
+ P_{(i,k),(j,\ell)}=[x^k y^\ell]K_{ij}(x,y)
+ \qquad((i,k),(j,\ell)\in I).
+\]
+Mianownik ma niezerowy wyraz stały
+$1-a_i\overline{a_j}$, więc $K_{ij}$ jest holomorficzna
+w pewnym otoczeniu $(0,0)$. Dla pustej rodziny warunków
+($n=N=0$, $I=\varnothing$) przyjmujemy macierz rozmiaru $0\times0$, rzędu $0$,
+dodatnio półokreśloną i dodatnio określoną
+(w obu definicjach warunek na wektory jest spełniony).
+Odpowiada ona odwracalnemu operatorowi identycznościowemu
+na przestrzeni $\C^0=\{0\}$.
+\end{definicja}
+
+Macierz jest hermitowska: sprzężenie współczynników
+$K_{ji}$ i zamiana zmiennych daje $K_{ij}$.
+W szczególności
+\[
+ P_{(i,0),(i,0)}=\frac{1-|c_{i,0}|^2}{1-|a_i|^2}.
+\]
+Jeżeli $n\ge1$ i $m_i=1$ dla wszystkich $i$, otrzymujemy zwykłą
+macierz z Definicji~\ref{az1:def:pick-matrix}.
+W zapisie lokalnym możemy zamiast $p_i$ używać
+dowolnej funkcji holomorficznej $q_i$ w otoczeniu $a_i$
+o tych samych współczynnikach Taylora rzędów $0,\ldots,m_i-1$.
+Istotnie, $q_i(a_i+x)-p_i(a_i+x)$ jest podzielna przez
+$x^{m_i}$, a odpowiednia różnica po sprzężeniu
+współczynników w drugim czynniku jest podzielna przez
+$y^{m_j}$. W różnicy liczników iloczynów każdy składnik
+jest podzielny przez jedną z tych potęg; pomnożenie
+przez holomorficzną odwrotność mianownika nie zmienia
+tej własności. Żaden współczynnik o indeksach
+$k<m_i$, $\ell<m_j$ się zatem nie zmienia.
+
+W dalszych obliczeniach jąder dla $z,w$ w otoczeniach
+$a_i,a_j$ ich współczynniki odczytujemy względem
+$z-a_i$ i $\overline{w-a_j}$, czyli dokładnie jak
+w definicji, po zastąpieniu ich niezależnymi $x,y$.
+Wystarczają do tego szeregi Taylora lokalnych funkcji
+jednej zmiennej i szereg geometryczny dla odwrotności
+niezerowego mianownika; wszystkie użyte rozwinięcia
+są zbieżne w pewnym iloczynie dysków wokół $(0,0)$.
+
+\begin{lemat}[Eliminacja warunku w węźle wielokrotnym]
+\label{az1:lem:confluent-pick-reduction}
+Przyjmijmy dane z Definicji~\ref{az1:def:confluent-pick-matrix}
+z $n\ge1$ i załóżmy, że $|c_{i,0}|\le1$ dla każdego $i$.
+Połóżmy $a=a_1$, $b=c_{1,0}$.
+
+Jeżeli $|b|=1$, to $P\ge0$ wtedy i tylko wtedy,
+gdy $p_i(z)=b$ dla każdego $i$ i $z\in\C$; wówczas $P=0$,
+a jedynym rozwiązaniem jest funkcja stała $b$.
+
+Jeżeli $|b|<1$, zmniejszamy krotność węzła $a$ o jeden,
+pozostawiając pozostałe krotności bez zmian:
+$m'_1=m_1-1$, $m'_i=m_i$ dla $i\ge2$.
+Węzeł o krotności zero usuwamy, zachowując kolejność pozostałych.
+Dla każdego $i$ definiujemy funkcje lokalne $u_i,v_i$ na
+odpowiednio małym otwartym otoczeniu $a_i$ w dysku:
+\[
+ u_i(z)=\frac{p_i(z)-b}{1-\overline b p_i(z)},
+ \qquad v_i(z)=\frac{u_i(z)}{\varphi_a(z)}.
+\]
+Mianownik pierwszego ilorazu nie znika w pewnym otoczeniu
+$a_i$, bo $|\overline b p_i(a_i)|\le |b|<1$.
+W drugim ilorazie dla $i=1$ przedłużamy funkcję
+holomorficznie w $a_1$ (licznik znika w $a_1$,
+a mianownik ma tam zero proste); dla $i\ge2$ mianownik
+nie znika w pewnym otoczeniu $a_i$.
+Nowe dane to współczynniki
+$c'_{i,k}=v_i^{(k)}(a_i)/k!$ dla $1\le i\le n$, $0\le k<m'_i$
+(po usunięciu węzła o krotności zero).
+Niech $P'\in\C^{(N-1)\times(N-1)}$ będzie ich uogólnioną
+macierzą Picka.
+Wtedy
+\[
+ P\ge0\ \Longleftrightarrow\ P'\ge0,\qquad
+ P>0\ \Longleftrightarrow\ P'>0,\qquad
+ \operatorname{rk}P=1+\operatorname{rk}P'.
+\]
+Redukcja $R_{a,b}$ ogranicza się do bijekcji zbioru
+rozwiązań danych początkowych na zbiór rozwiązań
+danych zredukowanych, z odwrotnością $L_{a,b}$.
+\end{lemat}
+\begin{proof}
+Najpierw rozważmy $|b|=1$. Jeśli $P\ge0$,
+to $P_{(1,0),(1,0)}=0$. Cała kolumna o indeksie
+$(1,0)$ jest zerowa: dla każdego innego indeksu
+$(i,k)$ odpowiednia macierz główna $2\times2$ jest
+dodatnio półokreślona (testujemy formę na wektorach
+wspartych na tych dwóch indeksach).
+Ze stosowanego już w sekcji 3 uogólnionego kryterium
+Schura \atlasref{LA-16::thm:lin-positive-block-generalized-schur}{LA-16},
+z pierwszym blokiem skalarnym równym zero,
+wynika, że obraz górnego bloku pozadiagonalnego
+zawiera się w $\{0\}$, więc blok ten jest zerowy.
+Hermitowskość daje następnie $P_{(i,k),(1,0)}=0$.
+Razem z zerowym elementem diagonalnym daje to
+zerowanie całej kolumny (dla $N=1$ wystarczy sama
+przekątna). Z definicji tej kolumny
+\[
+ [x^k]\frac{1-\overline b p_i(a_i+x)}
+                {1-(a_i+x)\overline a}=0
+ \qquad(0\le k<m_i).
+\]
+Mnożenie przez niezerowy lokalnie mianownik
+pokazuje, że $1-\overline b p_i(a_i+x)$ jest
+podzielna przez $x^{m_i}$. Ten licznik jest wielomianem
+stopnia co najwyżej $m_i-1$, więc jest identycznie zerowy.
+Ponieważ $|b|=1$, dostajemy $p_i=b$.
+Odwrotnie, dla takich danych każdy licznik $K_{ij}$
+jest zerowy i $P=0\ge0$. Funkcja stała $b$ realizuje
+dane, a każde rozwiązanie $f\in\mathcal S$ spełnia $f(a)=b$,
+więc na mocy zasady maksimum modułu musi być stałe.
+
+Niech teraz $|b|<1$. W każdym $a_i$ zachodzi
+$|\overline b p_i(a_i)|<1$, więc mianownik
+$1-\overline b p_i$ nie znika w pewnym otoczeniu $a_i$.
+Używamy tutaj wzoru wymiernego na $\varphi_b$,
+który określa $u_i$ lokalnie także wtedy, gdy $p_i$
+nie odwzorowuje otoczenia węzła w dysk.
+Ponieważ $u_1(a)=0$ i $\varphi_a$ ma w $a$ zero proste,
+iloraz $v_1$ przedłuża się holomorficznie.
+Dla $i\ge2$ mianownik $\varphi_a(a_i)$ jest niezerowy,
+więc $v_i$ jest holomorficzna lokalnie. Oznaczenia
+$u_i,v_i$ odnoszą się do funkcji określonych lokalnie;
+nie zakładamy, że sklejają się one w funkcję na dysku.
+
+Porównajmy najpierw oba zbiory interpolantów.
+Jeżeli $f\in\mathcal S$ i $f(a)=b$, to
+$g=R_{a,b}f\in\mathcal S$, a
+$\varphi_b(f)=\varphi_a g$ na dysku.
+W otoczeniu każdego $a_i$ tożsamość
+\[
+ \varphi_b(f(z))-u_i(z)
+ =\frac{(1-|b|^2)(f(z)-p_i(z))}
+        {(1-\overline b f(z))(1-\overline b p_i(z))}
+\]
+mówi, że lewa strona jest podzielna przez
+$(z-a_i)^{m_i}$ dokładnie wtedy, gdy $f-p_i$ jest
+podzielna przez tę potęgę. Oba mianowniki nie znikają
+lokalnie, a licznikowy czynnik $1-|b|^2$ jest dodatni.
+Ponieważ lewa strona jest równa
+$\varphi_a(z)(g(z)-v_i(z))$, jej podzielność przez
+$(z-a_i)^{m_i}$ oznacza podzielność $g-v_i$ przez
+$(z-a_i)^{m'_i}$: dla $i=1$ czynnik $\varphi_a$
+ma proste zero, dla $i\ge2$ jest niezerowy.
+Jeżeli $m'_1=0$, podzielność przez potęgę zerową
+jest automatyczna. Otrzymaliśmy dokładnie nowe
+warunki interpolacyjne. Odwrotnie, dla $g\in\mathcal S$
+funkcja $f=L_{a,b}g$ należy do $\mathcal S$,
+spełnia $f(a)=b$ i tę samą tożsamość,
+więc rozumowanie działa w obie strony.
+Z Twierdzenia~\ref{az1:thm:schur-reduction} otrzymujemy
+żądaną bijekcję (także dla pustych nowych danych).
+
+Pozostaje dowód twierdzeń macierzowych.
+Niech $Q$ będzie uogólnioną macierzą Picka
+wielomianowych obcięć funkcji $u_i$ do poprzednich
+krotności $m_i$. Z tożsamości
+\[
+ 1-u_i(z)\overline{u_j(w)}
+ =d_i(z)(1-p_i(z)\overline{p_j(w)})\overline{d_j(w)},
+ \qquad
+ d_i(z)=\frac{\sqrt{1-|b|^2}}{1-\overline b p_i(z)}
+\]
+otrzymamy kongruencję $Q=DPD^*$.
+Aby to uzasadnić, dla dowolnej funkcji $d$ holomorficznej
+w otoczeniu $a_i$ oznaczmy $\delta_s=[x^s]d(a_i+x)$
+dla $s\in\mathbb N_0$.
+Mnożenie szeregu o współczynnikach
+$t=(t_0,\ldots,t_{m_i-1})\in\C^{m_i}$
+przez $d$ i obcięcie do rzędu $m_i-1$ jest odwzorowaniem
+liniowym $\C^{m_i}\to\C^{m_i}$ z macierzą
+$D_i(d)\in\C^{m_i\times m_i}$:
+\[
+ (D_i(d))_{k,s}=\begin{cases}
+ \delta_{k-s},&0\le s\le k<m_i,\\
+ 0,&0\le k<s<m_i.
+ \end{cases}
+\]
+Rzeczywiście, nowy współczynnik rzędu $k$ to
+$\sum_{s=0}^k \delta_{k-s}t_s$. Mnożąc jądro w pierwszej
+i drugiej zmiennej, otrzymujemy zatem po odczytaniu
+współczynników lewostronne mnożenie przez
+$D=\operatorname{diag}(D_1(d_1),\ldots,D_n(d_n))$
+i prawostronne przez $D^*$. W tym zapisie $\operatorname{diag}$
+tworzy macierz blokowo diagonalną z podanymi blokami,
+a $D\in\C^{N\times N}$. Każdy blok jest dolnotrójkątny
+z niezerowym elementem diagonalnym $d_i(a_i)$,
+więc $D$ jest odwracalna. Niezależność macierzy
+od wyższych współczynników pozwalała w tej konstrukcji
+użyć lokalnych funkcji $u_i$ zamiast ich obcięć.
+
+Z drugiej strony, oznaczmy
+$h_a:\mathbb D\to\C$, $h_a(z)=\sqrt{1-|a|^2}/(1-\overline a z)$.
+Skoro $u_i(z)=\varphi_a(z)v_i(z)$,
+dla odpowiednich lokalnych $z,w$ mamy
+\begin{align*}
+ \frac{1-u_i(z)\overline{u_j(w)}}{1-z\overline w}
+ &=\frac{1-\varphi_a(z)\overline{\varphi_a(w)}}
+         {1-z\overline w}
+   +\varphi_a(z)\overline{\varphi_a(w)}
+     \frac{1-v_i(z)\overline{v_j(w)}}{1-z\overline w}\\
+ &=h_a(z)\overline{h_a(w)}
+   +\varphi_a(z)\overline{\varphi_a(w)}
+     \frac{1-v_i(z)\overline{v_j(w)}}{1-z\overline w}.
+\end{align*}
+Ostatnia równość wynika z tożsamości użytej w
+Lemacie~\ref{az1:lem:pick-schur-complement}.
+Niech $h\in\C^N$ będzie wektorem kolumnowym współczynników
+Taylora $h_a$, tj. $h_{(i,k)}=h_a^{(k)}(a_i)/k!$ dla $(i,k)\in I$.
+Zdefiniujmy blokowo diagonalną (z ewentualnie
+prostokątnymi blokami) macierz $B\in\C^{N\times(N-1)}$:
+jej blok $B_i\in\C^{m_i\times m'_i}$ w węźle $a_i$ mnoży
+wielomian w potęgach $z-a_i$ o współczynnikach rzędów
+$0,\ldots,m'_i-1$ przez $\varphi_a$ i obcina wynik
+do rzędów $0,\ldots,m_i-1$ w tym samym węźle.
+Węzeł o krotności $m'_i=0$ ma blok z zerową liczbą
+kolumn, zaś jego jedyny wynikowy współczynnik to zero.
+
+Dla $i\ge2$ blok $B_i\in\C^{m_i\times m'_i}$
+jest kwadratowy i odwracalny,
+jak macierze mnożenia wyżej, ponieważ $\varphi_a(a_i)\ne0$.
+Dla $i=1$, z rozwinięcia
+$\varphi_a(a+x)=x\,e(x)$, gdzie
+$e(x)=1/(1-|a|^2-\overline a x)$ jest holomorficzna
+w otoczeniu $0$ i $e(0)=1/(1-|a|^2)\ne0$, wynika,
+że blok $B_1$ ma zerowy pierwszy wiersz,
+a pozostałe $m_1-1$ wierszy tworzą odwracalną macierz
+mnożenia przez $e$ z odpowiednim obcięciem.
+Przy $m_1=1$ cały ten blok ma obraz $\{0\}$.
+Zatem $B$ jest różnowartościowe jako odwzorowanie
+$\C^{N-1}\to\C^N$, a jego obraz to dokładnie
+podprzestrzeń $\{t\in\C^N:t_{(1,0)}=0\}$.
+
+Odczytanie współczynników ostatniej tożsamości jąder
+daje
+\[
+ Q=hh^*+BP'B^*.
+\]
+W pierwszym składniku jest to bezpośrednio
+iloczyn współczynników $h_a$ i ich sprzężeń.
+W drugim składniku mnożenie i obcinanie opisują
+bloki $B_i$ w pierwszej i bloki $B_j^*$ w drugiej
+zmiennej. Współczynniki ilorazu
+$(1-v_i(z)\overline{v_j(w)})/(1-z\overline w)$ od rzędu $m'_1$
+w pierwszym węźle nie mają wpływu na wynik,
+bo po pomnożeniu przez $\varphi_a$ uzyskują rząd
+co najmniej $m_1$; analogicznie dla drugiej zmiennej.
+W pozostałych węzłach $m'_i=m_i$, wystarcza więc
+dokładnie obcięcie z definicji $P'$.
+
+Ponieważ $h_{(1,0)}=1/\sqrt{1-|a|^2}\ne0$,
+kwadratowa macierz $C=[\,h\ \ B\,]\in\C^{N\times N}$
+jest odwracalna:
+jej ostatnie $N-1$ kolumn tworzą bazę wskazanej
+podprzestrzeni, a pierwsza kolumna do niej nie należy.
+Dostajemy wreszcie
+\[
+ DPD^*=C\begin{bmatrix}1&0\\0&P'\end{bmatrix}C^*.
+\]
+Odwracalność $D,C$ oraz zachowanie dodatniej
+półokreśloności, dodatniej określoności i rzędu przez
+odwracalne kongruencje (\atlasref{LA-16::prop:lin-positive-block-congruence}{LA-16}
+i odwracalność czynników) dają wszystkie trzy tezy.
+Dla $N=1$ drugi blok ma rozmiar zero, a prawa strona
+jest $hh^*$, więc również wtedy wzór obowiązuje.
+\end{proof}
+
+\begin{twierdzenie}[Twierdzenie Nevanlinny--Picka z krotnościami]
+\label{az1:thm:confluent-nevanlinna-pick}
+Dla danych z Definicji~\ref{az1:def:confluent-pick-matrix}
+istnieje funkcja $f\in\mathcal S$ realizująca wszystkie
+warunki wtedy i tylko wtedy, gdy $P\ge0$.
+Jeżeli $P>0$, rozwiązania są parametryzowane
+bijektywnie przez $g\in\mathcal S$ za pomocą złożenia
+\[
+ g\longmapsto
+ (L_{a^{[1]},b^{[1]}}\circ\cdots\circ L_{a^{[N]},b^{[N]}})(g),
+\]
+gdzie pary $(a^{[j]},b^{[j]})\in\mathbb D^2$, $1\le j\le N$,
+pochodzą z kolejnych kroków Lematu~\ref{az1:lem:confluent-pick-reduction}
+przy wyborze pierwszego pozostałego węzła.
+Dla $N=0$ złożenie oznacza odwzorowanie identycznościowe na $\mathcal S$.
+Jeżeli $P\ge0$ jest osobliwa i $r=\operatorname{rk}P$,
+istnieje dokładnie jedno rozwiązanie, będące skończonym
+iloczynem Blaschkego stopnia $r$.
+\end{twierdzenie}
+\begin{proof}
+Dowodzimy najpierw równoważności przez indukcję
+względem liczby $N$ warunków, wliczając $N=0$.
+W tym przypadku nie ma ograniczeń, zbiór
+rozwiązań to $\mathcal S$, a macierz pusta jest
+dodatnio półokreślona z przyjętej konwencji.
+
+Niech $N\ge1$ i załóżmy równoważność dla danych
+z mniejszą liczbą warunków. Jeżeli $|c_{i,0}|>1$
+dla pewnego $i$, to nie istnieje interpolant z $\mathcal S$
+i zarazem element diagonalny $P_{(i,0),(i,0)}$
+jest ujemny, co wyklucza $P\ge0$.
+Możemy więc założyć $|c_{i,0}|\le1$ dla wszystkich $i$.
+Wybieramy pierwszy węzeł $a=a_1$ i wartość $b=c_{1,0}$.
+Dla $|b|=1$ Lemat~\ref{az1:lem:confluent-pick-reduction}
+wykazuje równoważność. Dla $|b|<1$ ten sam lemat
+daje bijekcję zbiorów rozwiązań oraz równoważność
+$P\ge0$ i $P'\ge0$. Nowe dane mają $N-1$ warunków,
+więc na mocy hipotezy indukcyjnej istnienie ich
+rozwiązania jest równoważne $P'\ge0$.
+Łącząc równoważności, dostajemy tezę dla $N$.
+
+Dla parametryzacji stosujemy krok lematu kolejno
+do aktualnych danych, wybierając zawsze pierwszy
+pozostały węzeł. Jeżeli krotność po kroku jest
+dodatnia, ten sam węzeł może pojawić się w następnym
+kroku z nową wartością; każda redukcja usuwa dokładnie
+jeden warunek. Przy $P\ge0$ wszystkie bieżące
+niepuste macierze są dodatnio półokreślone.
+Każdy bieżący wyraz rzędu zerowego ma więc moduł
+co najwyżej $1$. Jeżeli wybrany ma moduł $1$,
+bieżąca macierz jest zerowa i jedynym bieżącym
+rozwiązaniem jest funkcja stała $\eta\in\mathbb T$,
+zgodnie z pierwszą częścią lematu.
+
+Gdy $P>0$, po każdym kroku macierz jest dodatnio
+określona, a każdy jej element diagonalny jest dodatni,
+więc nie może wystąpić bieżąca wartość modułu $1$.
+Wykonamy dokładnie $N$ kroków, aż do pustych danych,
+których zbiorem rozwiązań jest $\mathcal S$.
+Jeżeli kolejno użyte pary to
+$(a^{[j]},b^{[j]})\in\mathbb D\times\mathbb D$
+dla $1\le j\le N$, to wszystkie rozwiązania są
+dane przez
+\[
+ g\longmapsto
+ L_{a^{[1]},b^{[1]}}\circ\cdots\circ L_{a^{[N]},b^{[N]}}(g),
+ \qquad g\in\mathcal S.
+\]
+Każde $L$ jest odwrotnością bijekcji odpowiednich
+zbiorów, więc parametryzacja jest bijektywna.
+W szczególności rozwiązań jest nieskończenie wiele.
+
+Jeżeli początkowo $r<N$, to po $j$ redukcjach
+macierz ma rozmiar $N-j$ i rząd $r-j$.
+Dopóki $j<r$, macierz nie jest zerowa,
+więc nie może wystąpić brzegowa wartość w wybranym
+węźle (lemat wymuszałby wówczas macierz zerową).
+Wykonamy dokładnie $r$ redukcji. Po nich pozostaje
+$N-r>0$ warunków, a macierz jest zerowa, bo ma rząd zero.
+Z elementu diagonalnego odpowiadającego wybranemu
+węzłowi wynika moduł $1$ bieżącej wartości.
+Z lematu otrzymujemy jedyne bieżące rozwiązanie
+$g(z)=\eta$, $\eta\in\mathbb T$. Złożenie odwrotnych
+redukcji daje jedyne rozwiązanie danych początkowych
+(złożenie puste to identyczność).
+Funkcja $g$ jest skończonym iloczynem Blaschkego
+stopnia zero, zaś każda odwrotna redukcja zwiększa
+stopień dokładnie o jeden według
+Lematu~\ref{az1:lem:schur-blaschke-degree}.
+Stopień końcowy jest więc równy $r$.
+\end{proof}
+
+\begin{twierdzenie}[Twierdzenie Carathéodory'ego--Fejéra]
+\label{az1:thm:caratheodory-fejer}
+Niech $m\in\mathbb N_+$ oraz $c_0,\ldots,c_{m-1}\in\C$.
+Zdefiniujmy dolnotrójkątną macierz Toeplitza
+$T\in\C^{m\times m}$ o indeksach $0,\ldots,m-1$:
+\[
+ T_{k,j}=\begin{cases}
+ c_{k-j},&0\le j\le k<m,\\
+ 0,&0\le k<j<m.
+ \end{cases}
+\]
+Przez $\|T\|_{2\to2}$ rozumiemy normę operatorową
+względem normy euklidesowej w $\C^m$, czyli
+$\|T\|_{2\to2}=\sup_{u\in\C^m,\ \|u\|_2=1}\|Tu\|_2$.
+Istnieją $f\in\mathcal S$ i $q\in\mathcal O(\mathbb D)$ takie, że
+\[
+ f(z)=\sum_{k=0}^{m-1}c_kz^k+z^m q(z)
+ \qquad(z\in\mathbb D),
+\]
+wtedy i tylko wtedy, gdy $\|T\|_{2\to2}\le1$.
+Jeżeli $\|T\|_{2\to2}<1$, rozwiązania są
+parametryzowane przez $\mathcal S$ jak w
+Twierdzeniu~\ref{az1:thm:confluent-nevanlinna-pick}.
+Jeżeli $\|T\|_{2\to2}=1$, jedyne rozwiązanie jest
+skończonym iloczynem Blaschkego stopnia
+$\operatorname{rk}(I_m-TT^*)$, gdzie $I_m$ jest
+macierzą jednostkową rozmiaru $m$.
+\end{twierdzenie}
+\begin{proof}
+Sprowadzamy problem do przypadku jednego węzła $0$
+o krotności $m$; warunki rozwinięcia są równoważne
+$f^{(k)}(0)/k!=c_k$ dla $0\le k<m$.
+Niech $p(x)=\sum_{j=0}^{m-1}c_jx^j$ i
+$p^\#(y)=\sum_{j=0}^{m-1}\overline{c_j}y^j$.
+Jądro z definicji uogólnionej macierzy przyjmuje
+postać
+\[
+ \frac{1-p(x)p^\#(y)}{1-xy}
+ =(1-p(x)p^\#(y))\sum_{s=0}^{\infty}x^sy^s,
+\]
+dla dostatecznie małych $x,y$. Dla
+$0\le k,\ell<m$ współczynnik $[x^ky^\ell]$ jest
+\[
+ P_{k,\ell}=\delta_{k,\ell}
+            -\sum_{s=0}^{\min(k,\ell)}
+                  c_{k-s}\overline{c_{\ell-s}},
+\]
+gdzie $\delta_{k,\ell}=1$ dla $k=\ell$ i $0$ w przeciwnym
+razie. Z definicji iloczynu macierzy
+$(TT^*)_{k,\ell}=\sum_{s=0}^{m-1}
+T_{k,s}\overline{T_{\ell,s}}$, a składniki dla
+$s>\min(k,\ell)$ są zerowe. Zatem $P=I_m-TT^*$.
+
+Dla dowolnego $u\in\C^m$ mamy
+$u^*Pu=\|u\|_2^2-\|T^*u\|_2^2$, gdzie
+$\|u\|_2=(\sum_{j=0}^{m-1}|u_j|^2)^{1/2}$.
+Równość norm $\|T^*\|_{2\to2}=\|T\|_{2\to2}$
+wynika z
+\[
+ \|T\|_{2\to2}
+ =\max_{\|u\|_2=\|v\|_2=1}|v^*Tu|
+ =\|T^*\|_{2\to2}.
+\]
+Pierwsza równość jest konsekwencją nierówności
+Cauchy'ego--Schwarza i wyboru $v=Tu/\|Tu\|_2$
+gdy $Tu\ne0$; dla $Tu=0$ każdy jednostkowy $v$
+daje wartość zero. Druga wynika ze sprzężenia
+skalaru $v^*Tu$ i zamiany ról wektorów.
+Zatem $P\ge0$ jest równoważne $\|T\|_{2\to2}\le1$.
+Ponadto $P>0$ jest równoważne $\|T\|_{2\to2}<1$:
+w jedną stronę wynika to z oszacowania
+$u^*Pu\ge(1-\|T^*\|_{2\to2}^2)\|u\|_2^2$,
+w drugą z osiągania maksimum normy $\|T^*u\|_2$
+na zwartej sferze jednostkowej.
+W przypadku normy $1$ macierz jest dodatnio
+półokreślona, lecz nie dodatnio określona, więc
+osobliwa (równoważność z odwracalnością dla macierzy
+dodatnio półokreślonej).
+Wszystkie wnioski wynikają z poprzedniego twierdzenia.
+\end{proof}
+
+\begin{wniosek}[Minimalna norma przy zadanych początkowych współczynnikach]
+\label{az1:cor:caratheodory-fejer-minimum}
+Dla danych z Twierdzenia~\ref{az1:thm:caratheodory-fejer}
+minimalna norma funkcji $f\in H^\infty(\mathbb D)$
+spełniającej $f^{(k)}(0)/k!=c_k$ dla $0\le k<m$ wynosi
+$\|T\|_{2\to2}$. Minimum jest osiągane przez dokładnie
+jedną funkcję. Przy $T\ne0$ ta funkcja jest iloczynem
+liczby $\|T\|_{2\to2}$ i skończonego iloczynu Blaschkego
+stopnia $\operatorname{rk}(\|T\|_{2\to2}^2 I_m-TT^*)$,
+a przy $T=0$ jest funkcją zerową.
+\end{wniosek}
+\begin{proof}
+Dla $t>0$ interpolant o normie co najwyżej $t$
+istnieje dokładnie wtedy, gdy można interpolować
+dane $c_k/t$ funkcją z $\mathcal S$.
+Macierz Toeplitza nowych danych to $T/t$,
+więc na mocy twierdzenia zachodzi to wtedy i tylko
+wtedy, gdy $t\ge\|T\|_{2\to2}$.
+Jeśli $T=0$, pierwsza kolumna $T$ pokazuje,
+że wszystkie $c_k$ są zerowe, więc dokładnie jedna
+funkcja o normie $0$, funkcja zerowa, realizuje dane.
+Jeśli $T\ne0$, to $t_0=\|T\|_{2\to2}>0$, a norma $T/t_0$
+jest równa $1$. Przy ograniczeniu $t_0$ istnieje zatem
+dokładnie jedno rozwiązanie, o normie dokładnie $t_0$,
+bo mniejsze dodatnie ograniczenie jest niemożliwe
+i niezerowe dane wykluczają normę zero.
+Rząd macierzy $I_m-TT^*/t_0^2$ jest równy
+rzędowi $t_0^2I_m-TT^*$, ponieważ różnią się one
+niezerowym czynnikiem skalarnym. Wniosek o stopniu
+wynika z twierdzenia dla danych $c_k/t_0$.
+\end{proof}
+
+\begin{przyklad}[Dwa początkowe współczynniki Taylora]
+\label{az1:ex:caratheodory-fejer-two-coefficients}
+Rozważmy problem $f\in\mathcal S$, $f(0)=c_0$,
+$f'(0)=c_1$, gdzie $c_0,c_1\in\C$.
+Dla $m=2$ macierz Toeplitza i odpowiadająca jej macierz
+Picka to
+\[
+ T=\begin{bmatrix}c_0&0\\ c_1&c_0\end{bmatrix},
+ \qquad
+ I_2-TT^*=
+ \begin{bmatrix}
+ 1-|c_0|^2&-c_0\overline{c_1}\\
+ -c_1\overline{c_0}&1-|c_0|^2-|c_1|^2
+ \end{bmatrix}.
+\]
+Jeżeli $|c_0|>1$, pierwszy element diagonalny jest
+ujemny, więc interpolant nie istnieje.
+Jeżeli $|c_0|=1$, drugi element diagonalny wynosi
+$-|c_1|^2$, zatem konieczne jest $c_1=0$.
+Jest to też wystarczające, gdyż wtedy macierz jest zerowa,
+a jedynym rozwiązaniem jest funkcja stała $c_0$.
+Jeżeli $|c_0|<1$, połóżmy $A=1-|c_0|^2>0$.
+Dopełnienie Schura pierwszego elementu diagonalnego
+macierzy $P=I_2-TT^*$ jest równe
+\[
+ A-|c_1|^2-\frac{|c_0|^2|c_1|^2}{A}
+ =\frac{A^2-|c_1|^2}{A}.
+\]
+Ponieważ $A>0$, kryterium Schura
+\atlasref{LA-16::thm:lin-positive-block-definite}{LA-16}
+daje $P\ge0$ dokładnie wtedy, gdy $|c_1|\le A$,
+a $P>0$ dokładnie wtedy, gdy $|c_1|<A$.
+Łącząc wszystkie przypadki z twierdzeniem
+Carathéodory'ego--Fejéra, otrzymujemy kryterium
+\[
+ |c_0|\le1,\qquad |c_1|\le1-|c_0|^2.
+\]
+
+Przy $c_0=1/2$ i $c_1=3/4$ mamy $A=3/4$,
+a dopełnienie Schura jest zerowe. Pierwszy element
+diagonalny jest dodatni, więc macierz ma rząd $1$.
+Z redukcji Schura dla $a=0$, $b=1/2$ wynika
+$g(0)=f'(0)/(1-|b|^2)=1$. Funkcja $g\in\mathcal S$
+musi być stała $1$ według zasady maksimum modułu.
+Jedyny interpolant to zatem
+\[
+ f(z)=L_{0,1/2}(1)(z)=\frac{1/2+z}{1+z/2}
+ \qquad(z\in\mathbb D).
+\]
+Istotnie, jest to automorfizm dysku $\varphi_{-1/2}$,
+$f(0)=1/2$, a przez różniczkowanie
+$f'(z)=(3/4)/(1+z/2)^2$, skąd $f'(0)=3/4$.
+Jest to iloczyn Blaschkego stopnia $1$, zgodnie z rzędem
+macierzy Picka.
+
+Przy tym samym $c_0$, ale z $c_1=4/5$, dopełnienie
+Schura wynosi
+\[
+ \frac{(3/4)^2-(4/5)^2}{3/4}=-\frac{31}{300}<0.
+\]
+Nie ma wówczas interpolantu z $\mathcal S$.
+Natomiast dla $c_1=1/4$ dopełnienie wynosi
+$((3/4)^2-(1/4)^2)/(3/4)=2/3>0$; rozwiązania
+tworzą niejednoelementową rodzinę. Po pierwszej
+redukcji $g=R_{0,1/2}f$ musi zachodzić $g(0)=1/3$.
+Po drugiej redukcji pozostają już puste dane, więc
+dla dowolnego $h\in\mathcal S$ otrzymujemy
+\[
+ g(z)=\frac{1/3+zh(z)}{1+zh(z)/3},\qquad
+ f(z)=\frac{1/2+zg(z)}{1+zg(z)/2}.
+\]
+Wzory są dobrze określone na dysku i dają funkcje
+z $\mathcal S$ na mocy twierdzenia o redukcji Schura;
+$f(0)=1/2$ oraz $f'(0)=(3/4)g(0)=1/4$.
+Dla $h=0$ otrzymamy $g=1/3$, a dla $h=1$
+otrzymamy $g(z)=(1/3+z)/(1+z/3)$, więc są to
+różne rozwiązania (redukcja $R_{0,1/2}$ je rozróżnia).
+\end{przyklad}
+
+\section{Macierzowa interpolacja Nevanlinny--Picka}
+\label{az1:sec:matrix-pick}
+
+W tej sekcji $p,q\in\mathbb N_+$ oznaczają wymiary
+przestrzeni euklidesowych $\C^p,\C^q$ (nie wykładniki
+przestrzeni Hardy'ego). Identyfikujemy macierze
+$\C^{p\times q}$ z odwzorowaniami liniowymi $\C^q\to\C^p$.
+Normę operatorową macierzy $W\in\C^{p\times q}$
+oznaczamy przez $\|W\|_{2\to2}=\sup_{u\in\C^q,\ \|u\|_2=1}\|Wu\|_2$,
+gdzie $\|\cdot\|_2$ jest normą euklidesową w odpowiedniej
+przestrzeni. Macierz $W^*\in\C^{q\times p}$ oznacza
+sprzężenie hermitowskie, a $I_s$ macierz jednostkową
+wymiaru $s$.
+
+\begin{definicja}[Macierzowa klasa Schura i blokowa macierz Picka]
+\label{az1:def:matrix-schur-pick}
+Funkcję $F:\mathbb D\to\C^{p\times q}$ nazywamy
+holomorficzną, jeżeli każda z jej współrzędnych jest
+holomorficzna. Dla takiej funkcji oznaczamy
+\[
+ \begin{gathered}
+ \|F\|_\infty=\sup_{z\in\mathbb D}\|F(z)\|_{2\to2}\in[0,+\infty],\\
+ \mathcal S_{p,q}=\{F:\mathbb D\to\C^{p\times q}:
+       F\ \text{holomorficzna},\ \|F\|_\infty\le1\}.
+ \end{gathered}
+\]
+Niech $n\in\mathbb N_+$, $z_1,\ldots,z_n\in\mathbb D$
+będą parami różne oraz $W_1,\ldots,W_n\in\C^{p\times q}$.
+Blokową macierzą Picka tych danych jest
+\[
+ P=\left[\frac{I_p-W_iW_j^*}{1-z_i\overline{z_j}}\right]_{i,j=1}^n
+ \in\C^{np\times np}.
+\]
+Macierz działa na $(\C^p)^n$ przez mnożenie blokowe;
+elementy tego iloczynu identyfikujemy z wektorami kolumnowymi
+złożonymi z kolejnych bloków, z normą euklidesową.
+Warunek $P\ge0$ oznacza, zgodnie z konwencją
+Definicji~\ref{az1:def:pick-matrix}, że
+\[
+ \sum_{i,j=1}^n u_i^*
+   \frac{I_p-W_iW_j^*}{1-z_i\overline{z_j}}u_j\ge0
+ \qquad(u_i\in\C^p,\ 1\le i\le n).
+\]
+\end{definicja}
+
+Macierz $P$ jest hermitowska, bo blok o indeksach
+$(i,j)$ jest sprzężeniem hermitowskim bloku $(j,i)$.
+Dla $p=q=1$ odzyskujemy macierz skalarną.
+Kolejność czynników w liczniku ma znaczenie:
+$W_iW_j^*$ działa na $\C^p$, niezależnie od tego,
+czy $p=q$.
+
+Dokładniejsza teoria operatorowa należy do rozdziałów
+\atlasref{OP-25::thm:op25-matrix-multiplier}{OP-25}
+oraz \atlasref{OP-27::thm:op27-matrix-interpolation}{OP-27}.
+Użyjemy ich do uzyskania kryterium na dysku bez
+powtarzania konstrukcji operatorowych dla polidysku.
+
+\begin{twierdzenie}[Macierzowe twierdzenie Nevanlinny--Picka na dysku]
+\label{az1:thm:matrix-nevanlinna-pick}
+Dla danych z Definicji~\ref{az1:def:matrix-schur-pick}
+istnieje funkcja $F\in\mathcal S_{p,q}$ taka, że
+$F(z_i)=W_i$ dla $1\le i\le n$, wtedy i tylko wtedy,
+gdy $P\ge0$.
+Co więcej, jeżeli dane można zrealizować, istnieje
+taki interpolant o współrzędnych wymiernych bez
+biegunów w $\mathbb D$.
+\end{twierdzenie}
+\begin{proof}
+Dla konieczności przyjmijmy, że $F\in\mathcal S_{p,q}$
+realizuje dane. Rozpatrzmy jądro Hardy'ego
+$K:\mathbb D^2\to\C$, $K(z,w)=1/(1-z\overline w)$,
+i odpowiadającą mu przestrzeń
+Hilberta $H^2(\mathbb D)$ z jądrem reprodukującym
+(\atlasref{OP-25::ex:op25-hardy}{OP-25}).
+Sprawdźmy zgodność użytej tam normy współczynnikowej
+z normą z AZ1-42. Niech $g(z)=\sum_{k\ge0}b_k z^k$
+będzie funkcją holomorficzną na $\mathbb D$.
+Dla $0<r<1$ szereg jest jednostajnie zbieżny na
+okręgu o promieniu $r$. Dla sumy częściowej
+$\sum_{k=0}^M b_k r^k e^{ikt}$ średnia kwadratu modułu
+po $t\in[0,2\pi]$ jest równa
+$\sum_{k=0}^M |b_k|^2r^{2k}$: po rozwinięciu kwadratu
+wyrazy mieszane znikają, gdyż
+$(2\pi)^{-1}\int_0^{2\pi} e^{i(k-\ell)t}\,\mathrm dt=0$
+dla $k\ne\ell$, a dla $k=\ell$ całka znormalizowana
+wynosi $1$. Przechodząc do granicy $M\to\infty$
+(dzięki jednostajnej zbieżności także kwadratów modułów),
+otrzymujemy
+\[
+ \frac1{2\pi}\int_0^{2\pi}|g(re^{it})|^2\,\mathrm dt
+     =\sum_{k\ge0}|b_k|^2r^{2k}.
+\]
+Prawa strona jest niemalejąca w $r$ i jej granica
+przy $r\uparrow1$ jest równa $\sum_{k\ge0}|b_k|^2$
+z dopuszczeniem $+\infty$: jest co najwyżej tą sumą,
+a jej granica jest co najmniej każdą sumą częściową
+$\sum_{k=0}^M |b_k|^2$. Stąd definicja normy Hardy'ego
+(\atlasref{AZ1-42::az1:def:hardy-space}{AZ1-42})
+daje $\|g\|_{H^2}^2=\sum_{k\ge0}|b_k|^2$, tak jak w OP-25.
+Dla $s\in\mathbb N_+$ niech $H^2(\mathbb D;\C^s)$
+oznacza sumę ortogonalną $s$ kopii tej przestrzeni:
+jej elementy to holomorficzne funkcje wektorowe
+$f=(f_1,\ldots,f_s)^{\mathsf T}$ z $f_k\in H^2(\mathbb D)$,
+a $\|f\|_{H^2(\C^s)}^2=\sum_{k=1}^s\|f_k\|_{H^2}^2$.
+Jest to przestrzeń o jądrze $K I_s$.
+W istocie, przy iloczynie skalarnym liniowym w pierwszym
+argumencie, reprodukcja każdej współrzędnej przez $K$
+daje
+\[
+ \langle f,K(\cdot,w)u\rangle
+   =\sum_{k=1}^s \overline{u_k}f_k(w)=u^*f(w)
+ \qquad(u\in\C^s,\ w\in\mathbb D).
+\]
+Tutaj $K(\cdot,w)u$ należy do przestrzeni wektorowej,
+gdyż każda jego współrzędna jest skalarną wielokrotnością
+wektora reprodukującego $K(\cdot,w)\in H^2(\mathbb D)$.
+
+Przez $\mathrm dm$ oznaczamy znormalizowaną miarę
+długości na okręgu jednostkowym. Z definicji
+normy $H^2$ i monotoniczności średnich kwadratowych
+(\atlasref{AZ1-42::az1:prop:hardy-means}{AZ1-42})
+wynika
+\[
+ \|f\|_{H^2(\C^s)}^2
+   =\sup_{0<r<1}\int_{\mathbb T}\|f(r\zeta)\|_2^2\,
+                          \mathrm dm(\zeta).
+\]
+Rzeczywiście, całka po prawej stronie jest sumą
+skończonej liczby niemalejących średnich kwadratowych
+współrzędnych. Jej granica przy $r\uparrow1$ jest
+sumą ich granic, czyli lewą stroną.
+Ta równość zachodzi także dla holomorficznej funkcji
+wektorowej przed sprawdzeniem jej przynależności
+do $H^2$, z dopuszczeniem wartości $+\infty$.
+
+Jeżeli $f\in H^2(\mathbb D;\C^q)$, to $Ff$ jest
+holomorficzna i punktowo
+$\|(Ff)(z)\|_2\le\|f(z)\|_2$, ponieważ
+$\|F(z)\|_{2\to2}\le1$.
+Całkując kwadraty i biorąc supremum po $r$,
+otrzymujemy $Ff\in H^2(\mathbb D;\C^p)$ oraz
+$\|Ff\|_{H^2(\C^p)}\le\|f\|_{H^2(\C^q)}$.
+Mnożenie punktowe jest więc kontrakcją
+\[
+ M_F:H^2(\mathbb D;\C^q)\to H^2(\mathbb D;\C^p),
+ \qquad (M_Ff)(z)=F(z)f(z)\quad(z\in\mathbb D).
+\]
+Macierzowe kryterium mnożnika z
+\atlasref{OP-25::thm:op25-matrix-multiplier}{OP-25},
+z obydwoma jądrami skalarnymi równymi $K$ i stałą
+$C=1$, mówi, że jądro operatorowe
+\[
+ (z,w)\longmapsto
+       \frac{I_p-F(z)F(w)^*}{1-z\overline w}
+\]
+jest dodatnie. Oznacza to dodatnią półokreśloność
+każdej skończonej macierzy bloków tego jądra.
+Wybierając dokładnie węzły $z_1,\ldots,z_n$
+i wykorzystując $F(z_i)=W_i$, otrzymujemy $P\ge0$.
+
+Dla wystarczalności przyjmijmy $P\ge0$. Stosujemy
+macierzowe twierdzenie interpolacyjne Aglera
+\atlasref{OP-27::thm:op27-matrix-interpolation}{OP-27}
+w wymiarze $d=1$, czyli dla polidysku składającego się
+z jednej współrzędnej. Wymaga ono jednej dodatnio
+półokreślonej macierzy blokowej
+$\Gamma=[\Gamma_{ij}]_{i,j=1}^n$ na $(\C^p)^n$
+takiej, że
+\[
+ I_p-W_iW_j^*=(1-z_i\overline{z_j})\Gamma_{ij}
+ \qquad(1\le i,j\le n).
+\]
+Wybieramy $\Gamma=P$; tożsamość jest wówczas
+definicją bloków macierzy Picka.
+Twierdzenie daje holomorficzną funkcję macierzową
+$F:\mathbb D\to\C^{p\times q}$ z klasy Schura--Aglera
+realizującą dane. Z definicji tej klasy, stosując
+jej warunek dla $z\in\mathbb D$ do ścisłej kontrakcji $T=zI_1$
+na jednowymiarowej przestrzeni Hilberta $\C$,
+otrzymujemy $\|F(z)\|_{2\to2}\le1$ dla każdego
+$z\in\mathbb D$: macierz rachunku funkcyjnego
+dla $T$ to dokładnie $F(z)$.
+Zatem $F\in\mathcal S_{p,q}$.
+
+Możemy wybrać konkretną funkcję z konstrukcji
+w dowodzie przywołanego twierdzenia Aglera.
+W przypadku jednej zmiennej przestrzeń stanu ma
+postać $E=(\C^p)^n$, a konstrukcja daje kontrakcję
+\[
+ V=
+ \begin{bmatrix}A&B\\ C&D\end{bmatrix}:
+       \C^p\oplus E\longrightarrow\C^q\oplus E.
+\]
+Tutaj $A:\C^p\to\C^q$, $B:E\to\C^q$,
+$C:\C^p\to E$, $D:E\to E$ są blokami liniowymi,
+a $I_E$ jest identycznością na $E$.
+Odpowiadający im interpolant z tego dowodu ma wzór
+\[
+ F(z)=A^*+z C^*(I_E-zD^*)^{-1}B^*
+ \qquad(z\in\mathbb D).
+\]
+Typy czynników zapewniają, że drugi składnik działa
+z $\C^q$ do $\C^p$, tak jak $A^*$.
+Ponieważ $D$ jest blokiem kontrakcji, $\|D^*\|\le1$
+(w normie operatorowej na $E$),
+zatem dla $|z|<1$ odwrotność
+$(I_E-zD^*)^{-1}$ istnieje przez szereg Neumanna.
+Po wybraniu bazy w skończenie wymiarowej przestrzeni
+$E$ jej wpisy są ilorazami wielomianów w $z$,
+z mianownikiem $\det(I_E-zD^*)$, niezerowym na dysku
+(wzór na macierz odwrotną przez dopełnienia algebraiczne).
+Współrzędne $F$ są więc wymierne i nie mają biegunów
+w $\mathbb D$, co dowodzi ostatniej tezy.
+\end{proof}
+
+\begin{twierdzenie}[Minimalna norma interpolantu macierzowego]
+\label{az1:thm:matrix-pick-minimal-norm}
+Zachowajmy dane z Definicji~\ref{az1:def:matrix-schur-pick}.
+Niech $G=[(1-z_i\overline{z_j})^{-1}]_{i,j=1}^n$
+oraz dla $s\in\mathbb N_+$ niech
+$G_s=[G_{ij}I_s]_{i,j=1}^n\in\C^{ns\times ns}$.
+Oznaczmy przez $D_W:(\C^q)^n\to(\C^p)^n$
+odwzorowanie blokowo diagonalne
+$D_W(v_1,\ldots,v_n)=(W_1v_1,\ldots,W_nv_n)$.
+Sprzężenie $D_W^*$ działa z $(\C^p)^n$ do $(\C^q)^n$.
+Dla $t\in[0,\infty)$ oznaczmy $P_t=t^2G_p-D_W G_qD_W^*$.
+Niech
+\[
+ \begin{split}
+ \mu=\inf\{\,\|F\|_\infty:\;&F:\mathbb D\to\C^{p\times q}\
+ \text{holomorficzna},\\
+ &\|F\|_\infty<\infty,\ F(z_i)=W_i\ (1\le i\le n)\,\}.
+ \end{split}
+\]
+Wtedy
+\[
+ \mu^2=\max_{0\ne u\in(\C^p)^n}
+             \frac{u^*D_W G_q D_W^*u}{u^*G_pu},
+\]
+a infimum jest osiągane (można wybrać funkcję wymierną).
+Jeżeli przynajmniej jedna z macierzy danych jest niezerowa,
+to $\mu>0$, a macierz $P_\mu$ jest dodatnio
+półokreślona i osobliwa.
+Dla każdego $t>\mu$ istnieje nieskończenie wiele
+interpolantów o normie co najwyżej $t$.
+\end{twierdzenie}
+\begin{proof}
+Interpolacja wielomianowa każdej współrzędnej osobno
+(Wniosek~\ref{az1:cor:finite-hermite-interpolation})
+daje macierzowy wielomian realizujący dane, ograniczony
+na dysku ze względu na ciągłość na jego domknięciu.
+Zbiór w definicji $\mu$ jest niepusty.
+
+Z dowodu Twierdzenia~\ref{az1:thm:pick-minimal-supremum-norm}
+wiemy, że $G>0$ dla parami różnych węzłów.
+Dla $u=(u_1,\ldots,u_n)$, gdzie $u_i\in\C^s$,
+oznaczmy $u^{(\ell)}=((u_i)_\ell)_{i=1}^n\in\C^n$
+dla $\ell=1,\ldots,s$. Wtedy
+\[
+ u^*G_su=\sum_{\ell=1}^s (u^{(\ell)})^*G u^{(\ell)}.
+\]
+Jeżeli $u\ne0$, to przynajmniej jeden z tych wektorów
+jest niezerowy, a wszystkie składniki są nieujemne
+i przynajmniej jeden dodatni. Zatem $G_s>0$,
+w szczególności $G_p>0$ i $G_q>0$.
+Macierz $D_W G_q D_W^*$ jest dodatnio półokreślona,
+gdyż jej forma kwadratowa na $u$ jest formą $G_q$
+na wektorze $D_W^*u$.
+
+Dla $t>0$ poszukujemy interpolanta $F$ o normie
+co najwyżej $t$, czyli $F/t\in\mathcal S_{p,q}$
+interpolującego $W_i/t$. Macierz Picka przeskalowanych
+danych pomnożona przez $t^2$ ma postać
+\[
+ P_t=\left[\frac{t^2 I_p-W_iW_j^*}{1-z_i\overline{z_j}}\right]_{i,j=1}^n
+       =t^2G_p-D_WG_qD_W^*.
+\]
+Druga równość wynika z blokowego mnożenia:
+blok $(i,j)$ iloczynu $D_WG_qD_W^*$ jest równy
+$W_i G_{ij} I_q W_j^*$.
+Z poprzedniego twierdzenia istnienie interpolanta
+o normie co najwyżej $t$ jest równoważne $P_t\ge0$,
+czyli warunkowi
+\[
+ t^2\ge\frac{u^*D_WG_qD_W^*u}{u^*G_pu}
+ \qquad(0\ne u\in(\C^p)^n).
+\]
+Iloraz jest nieujemny, jednorodny stopnia zero
+i ciągły na zwartej sferze jednostkowej w $(\C^p)^n$,
+bo mianownik jest dodatni. Osiąga zatem maksimum
+$M\ge0$ i warunek ma postać $t^2\ge M$.
+
+Jeśli wszystkie $W_i=0$, to $M=0=\mu^2$,
+a minimum osiąga funkcja zerowa.
+Jeśli nie wszystkie $W_i$ są zerowe, to wybieramy
+$i$ i $u_i\in\C^p$ takie, że $W_i^*u_i\ne0$.
+Dla wektora $u$ o składowej $u_i$ w $i$-tej pozycji
+i zerowych pozostałych składowych iloraz wynosi
+$\|W_i^*u_i\|_2^2/\|u_i\|_2^2>0$. Stąd $M>0$.
+Dopuszczalne dodatnie ograniczenia normy to
+dokładnie $t\ge\sqrt M$. Dla $t=\sqrt M>0$
+twierdzenie macierzowe daje wymierny interpolant
+o normie co najwyżej $t$, a mniejsza norma jest niemożliwa,
+więc $\mu=\sqrt M$ i minimum jest osiągane.
+Mamy $P_\mu\ge0$. Jeżeli $u_0$ jest jednostkowym
+wektorem maksymalizującym iloraz, to
+$u_0^*P_\mu u_0=0$. Dla dodatnio półokreślonej
+macierzy hermitowskiej ta równość wymusza
+$P_\mu u_0=0$ (rozumowanie z formą kwadratową
+z dowodu Twierdzenia~\ref{az1:thm:pick-minimal-supremum-norm}).
+Ponieważ $u_0\ne0$, macierz ta jest osobliwa.
+
+Dla $t>\mu$ wybieramy interpolant $F_0$ normy $\mu$
+i niezerową macierz $J\in\C^{p\times q}$.
+Niech $Q(z)=\prod_{i=1}^n(z-z_i)$. Jest to
+niezerowy wielomian, równy zero we wszystkich węzłach.
+Funkcja $QJ:z\mapsto Q(z)J$ jest ograniczona na dysku
+i $M_0=\|QJ\|_\infty$ spełnia $0<M_0<\infty$.
+Dla $\lambda\in\C$ o module
+$|\lambda|\le(t-\mu)/M_0$ funkcja
+$F_\lambda=F_0+\lambda QJ$ realizuje dane oraz
+\[
+ \|F_\lambda\|_\infty
+      \le\mu+|\lambda|M_0\le t.
+\]
+Jeśli $\lambda_1\ne\lambda_2$, to
+$F_{\lambda_1}-F_{\lambda_2}=(\lambda_1-\lambda_2)QJ$
+nie jest funkcją zerową. Promień dopuszczalnego
+dysku parametrów jest dodatni, co daje nieskończenie
+wiele interpolantów.
+\end{proof}
+
+W oznaczeniach ostatniego twierdzenia, jeżeli $P=P_1\ge0$, to
+$\mu\le1$ i (kładąc $P_\mu=0$ przy zerowych danych)
+$P_1=P_\mu+(1-\mu^2)G_p$. Jeśli $\mu<1$, drugi
+składnik jest dodatnio określony, więc $P_1>0$.
+Jeśli $\mu=1$, dane nie są zerowe i $P_1=P_\mu$
+jest osobliwa. Zatem osobliwość macierzy dalej
+charakteryzuje ekstremalność problemu, ale sama
+ekstremalność nie wymusza jednoznaczności rozwiązania.
+
+\begin{przyklad}[Osobliwa macierz Picka bez jednoznaczności]
+\label{az1:ex:matrix-pick-singular-nonunique}
+Ustalmy $p=q=2$, $n=2$ i rozważmy dane
+\[
+ z_1=0,\qquad z_2=\tfrac12,\qquad
+ W_1=0_{2\times2},\qquad
+ W_2=\begin{bmatrix}1/2&0\\0&0\end{bmatrix}.
+\]
+Blokowa macierz Picka jest równa
+\[
+ P=\begin{bmatrix}
+ I_2&I_2\\
+ I_2&\operatorname{diag}(1,4/3)
+ \end{bmatrix}.
+\]
+Istotnie, pierwszy blok diagonalny oraz oba bloki
+pozadiagonalne dają $I_2$, ponieważ $z_1=0$ i $W_1=0$.
+W ostatnim bloku licznik to $\operatorname{diag}(3/4,1)$,
+a mianownik $1-1/4=3/4$.
+Dopełnienie Schura względem pierwszego bloku $I_2$
+jest równe
+\[
+ \operatorname{diag}(1,4/3)-I_2
+    =\operatorname{diag}(0,1/3).
+\]
+Na mocy kryterium dopełnienia Schura
+\atlasref{LA-16::thm:lin-positive-block-definite}{LA-16}
+macierz $P$ jest dodatnio półokreślona. Eliminacja blokowa
+(\atlasref{LA-16::thm:lin-positive-block-factor}{LA-16})
+daje jej rząd równy
+$2+1=3$. Jest zatem osobliwa, więc problem jest
+ekstremalny, z minimalną normą $\mu=1$.
+
+Dwa jawne interpolujące elementy $\mathcal S_{2,2}$ to
+\[
+ F_0(z)=\begin{bmatrix}z&0\\0&0\end{bmatrix},
+ \qquad
+ F_1(z)=\begin{bmatrix}z&0\\0&z\varphi_{1/2}(z)\end{bmatrix}.
+\]
+W $z=0$ obydwie macierze są zerowe, a w $z=1/2$
+obydwie są równe $W_2$, gdyż $\varphi_{1/2}(1/2)=0$.
+Dla diagonalnej macierzy zespolonej normą operatorową
+jest maksimum modułów elementów diagonalnych,
+co wynika z kwadratu normy obrazu dowolnego wektora
+jednostkowego i testu na wektorach standardowych.
+Zatem dla $z\in\mathbb D$ obie normy punktowe wynoszą
+$|z|$, ponieważ $|\varphi_{1/2}(z)|<1$.
+Supremum jest równe $1$, czyli oba interpolanty
+osiągają minimalną normę. Są różne, gdyż druga
+współrzędna diagonalna $F_1$ nie jest identycznie
+zerowa (na przykład w $z=1/4$ iloczyn
+$z\varphi_{1/2}(z)$ nie jest zerowy).
+W rzeczywistości dla dowolnego $h\in\mathcal S$
+funkcja $z\mapsto\operatorname{diag}(z,z\varphi_{1/2}(z)h(z))$
+również realizuje dane z normą $1$.
+Przy różnych funkcjach stałych $h$ o wartościach w $\mathbb D$ są to różne
+interpolanty. Osobliwość blokowej macierzy Picka
+nie pozwala więc przenieść skalarnej tezy o
+jednoznaczności ani o postaci jedynego rozwiązania.
+\end{przyklad}
+
+Wyniki rozdziału rozdzielają trzy rodzaje zagadnień:
+interpolację lokalnie skończonych danych bez ograniczenia
+normy, skończoną interpolację kontrakcyjną na dysku
+(wartości i dane pochodnych) i interpolację macierzową.
+W przypadku skalarnym rekurencja Schura opisuje
+zbiór rozwiązań; dla danych samych wartości i danych
+Carathéodory'ego--Fejéra rozstrzygnęliśmy także
+jednoznaczność minimum;
+w przypadku macierzowym kryterium dodatniości
+zapewnia istnienie i pozwala określić minimum normy,
+lecz nie rozstrzyga samo o jednoznaczności przy osobliwości.
+Wielowymiarowe kryterium Schura--Aglera oraz realizacje
+transferowe w ogólnym przypadku pozostają w
+\atlasref{OP-27::thm:op27-matrix-interpolation}{OP-27}.

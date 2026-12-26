@@ -1,0 +1,180 @@
+name: Mathematical notation and terminology gate
+on:
+  push:
+    branches: [biblioteka-matematyczna-iteracja-6, ci-scoped-merge-evidence-2026-12-12]
+    paths:
+      - 'chapters/pl/**'
+      - 'books/pl/**'
+      - 'catalog/math_standards_reviews.json'
+      - 'tools/check_math_standards.py'
+      - 'tools/ci_scope_router.py'
+      - 'application/tests/test_ap_migration.py'
+      - 'application/tests/test_algebraic_geometry_graph.py'
+      - 'application/tests/canonical_migration_fixture.py'
+      - 'audits/commutative_algebra/2026-12-12-AP-01-04-alias-proposal-11.json'
+      - 'audits/commutative_algebra/2026-12-12-AP-07-alias-proposal-07.json'
+      - 'audits/commutative_algebra/2026-12-13-AP-08-alias-proposal-06.json'
+      - 'audits/commutative_algebra/2026-12-13-AP-09-alias-proposal-05.json'
+      - 'audits/commutative_algebra/2026-12-13-AP-10-alias-and-source-proposal-07.json'
+      - 'archive/pl/algebraic_geometry/pre-ap-13/16-proj-wielomian-hilberta-zanurzenia-rzutowe.tex'
+      - 'archive/pl/algebraic_geometry/pre-ap-14/17-geometria-lokalna-regularnosc-normalnosc-cohen-macaulay-gorenstein.tex'
+      - 'archive/pl/algebraic_geometry/pre-ap-14/18-rodziny-plaskie-degeneracje-deformacje.tex'
+      - 'archive/pl/algebraic_geometry/pre-ap-15/04-algebra-przemienna-snopy-i-krzywe-algebraiczne.tex'
+      - 'archive/pl/algebraic_geometry/pre-ap-15/15-dywizory-weila-i-cartiera-grupy-picarda.tex'
+      - 'archive/pl/algebraic_geometry/pre-ap-15/17-geometria-lokalna-regularnosc-normalnosc-cohen-macaulay-gorenstein.tex'
+      - 'archive/pl/algebraic_geometry/pre-ap-16/17-geometria-lokalna-regularnosc-normalnosc-cohen-macaulay-gorenstein.tex'
+      - 'archive/pl/algebraic_geometry/pre-ap-17/15-dywizory-weila-i-cartiera-grupy-picarda.tex'
+      - 'archive/pl/algebraic_geometry/pre-ap-18/17-geometria-lokalna-regularnosc-normalnosc-cohen-macaulay-gorenstein.tex'
+      - 'archive/pl/algebraic_geometry/pre-ap-18/18-rodziny-plaskie-degeneracje-deformacje.tex'
+      - 'archive/pl/algebraic_geometry/pre-ap-19/17-geometria-lokalna-regularnosc-normalnosc-cohen-macaulay-gorenstein.tex'
+      - 'archive/pl/algebraic_geometry/pre-ap-19/19-odmiany-abelowe-jakobiany-izogenie-polaryzacje.tex'
+      - 'archive/pl/algebraic_geometry/pre-ap-20/17-geometria-lokalna-regularnosc-normalnosc-cohen-macaulay-gorenstein.tex'
+      - 'archive/pl/algebraic_geometry/pre-ap-21/17-geometria-lokalna-regularnosc-normalnosc-cohen-macaulay-gorenstein.tex'
+      - 'archive/pl/algebraic_geometry/pre-ap-22/04-algebra-przemienna-snopy-i-krzywe-algebraiczne.tex'
+      - 'archive/pl/algebraic_geometry/pre-ap-22/12-morfizmy-schematow.tex'
+      - '.github/workflows/math-standards.yml'
+  pull_request:
+    branches: [biblioteka-matematyczna-iteracja-6]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  standards:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+      - name: Test contextual and scope contracts
+        run: |
+          python tools/check_math_standards.py --self-test
+          python tools/test_scoped_merge_evidence.py -v
+      - name: Global library diagnostics (strict on main/manual, separate from PR)
+        if: github.event_name != 'pull_request'
+        run: python tools/check_math_standards.py --root . --report math-standards.json
+      - name: Route actual PR merge tree
+        if: github.event_name == 'pull_request'
+        env:
+          EVENT_BASE: ${{ github.event.pull_request.base.sha }}
+          BASE_REF: ${{ github.event.pull_request.base.ref }}
+          PR_HEAD: ${{ github.event.pull_request.head.sha }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          # GitHub can regenerate its merge ref after the event base advances.
+          # Validate the immutable merge SHA and both parent relationships.
+          test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
+          test "$(git rev-list --parents -n 1 HEAD | awk '{print NF}')" = 3
+          BASE=$(git rev-parse HEAD^1)
+          test "$(git rev-parse HEAD^2)" = "$PR_HEAD"
+          git merge-base --is-ancestor "$EVENT_BASE" "$BASE"
+          git merge-base --is-ancestor "$BASE" "refs/remotes/origin/$BASE_REF"
+          printf 'EVENT_BASE=%s\nPINNED_BASE=%s\nPR_HEAD=%s\n' "$EVENT_BASE" "$BASE" "$PR_HEAD"
+          printf 'BASE=%s\n' "$BASE" >> "$GITHUB_ENV"
+          git worktree add --detach "$RUNNER_TEMP/scope-base" "$BASE"
+          python tools/ci_scope_router.py --base-root "$RUNNER_TEMP/scope-base" --candidate-root . --base-sha "$BASE" --candidate-sha "$GITHUB_SHA" --route-only --report scope-route.json
+      - name: Independent alias-consumer regression (no TeX compilation)
+        if: github.event_name == 'pull_request'
+        shell: bash
+        run: |
+          set -euo pipefail
+          if git diff --name-only "$BASE" "$GITHUB_SHA" -- application/config/ALIASY_PO_SCALENIACH.json | grep -q .; then
+            PYTHONPATH=application/tests python -m unittest -v test_latex_parser.ParserTests.test_measure_theory_cutover_stable_document_identity
+          fi
+      - name: Route independently selected migration regressions on push
+        if: github.event_name == 'push'
+        env:
+          CI_BEFORE: ${{ github.event.before }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
+          test "$CI_BEFORE" != '0000000000000000000000000000000000000000'
+          git merge-base --is-ancestor "$CI_BEFORE" "$GITHUB_SHA"
+          # Only migration test inputs can request this additional push route.
+          # Ordinary source pushes retain the existing strict terminology gate.
+          python - <<'PY'
+          import json, subprocess, sys
+          from pathlib import Path
+          sys.path.insert(0,"tools")
+          from ci_scope_router import MIGRATION_TEST_INPUTS
+          import os
+          base, head=os.environ["CI_BEFORE"],os.environ["GITHUB_SHA"]
+          paths=set(subprocess.check_output(["git","diff","--name-only","--no-renames","-z",base,head]).decode().split("\0"))-{""}
+          registered=set(MIGRATION_TEST_INPUTS)
+          for rev in (base,head):
+              try:
+                  data=json.loads(subprocess.check_output(["git","show",rev+":catalog/ci_noncompile_inputs.json"]))
+              except subprocess.CalledProcessError:
+                  continue
+              registered.update(row["path"] for row in data["entries"] if row["kind"]=="test")
+          Path("migration-push-selected.json").write_text(json.dumps(sorted(paths & registered)))
+          PY
+          if python -c 'import json,sys; sys.exit(not json.load(open("migration-push-selected.json")))'; then
+            git worktree add --detach "$RUNNER_TEMP/scope-base" "$CI_BEFORE"
+            python tools/ci_scope_router.py --base-root "$RUNNER_TEMP/scope-base" --candidate-root . --base-sha "$CI_BEFORE" --candidate-sha "$GITHUB_SHA" --route-only --report scope-route.json
+          else
+            echo "No changed registered migration test inputs; NOT_REQUIRED"
+          fi
+      - name: Run independently selected migration regressions
+        if: github.event_name == 'pull_request' || github.event_name == 'push'
+        shell: bash
+        run: |
+          set -euo pipefail
+          python - <<'PY'
+          import json, subprocess, sys
+          from pathlib import Path
+          if not Path("scope-route.json").is_file():
+              print("No selected migration regressions; NOT_REQUIRED")
+              raise SystemExit(0)
+          route=json.loads(Path("scope-route.json").read_text())
+          if not route["scope_resolved"]:
+              raise SystemExit("Unresolved migration route")
+          allowed={"test_ap_migration", "test_algebraic_geometry_graph"}
+          selected=route["independent_tests"]
+          if not set(selected) <= allowed:
+              raise SystemExit("Unregistered migration regression")
+          if selected:
+              subprocess.run([sys.executable, "-m", "unittest", "-v",
+                              *["tests."+name for name in selected]],
+                             cwd="application", check=True)
+          PY
+      - name: Scoped reference indices and terminology regression gate
+        if: github.event_name == 'pull_request'
+        shell: bash
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD^1)" = "$BASE"
+          dbargs=()
+          if python -c 'import json,sys; sys.exit(not json.load(open("scope-route.json"))["reference_required"])'; then
+            same=$(python -c 'import json; print(str(json.load(open("scope-route.json"))["index_inputs"]["identical"]).lower())')
+            for part in base candidate; do
+              if [ "$part" = candidate ] && [ "$same" = true ]; then
+                cp "$RUNNER_TEMP/base.db" "$RUNNER_TEMP/candidate.db"
+                cp base-index.json candidate-index.json
+                echo 'Reused base index: all resolver input blobs and implementation are identical.'
+                continue
+              fi
+              root=.
+              if [ "$part" = base ]; then root="$RUNNER_TEMP/scope-base"; fi
+              rc=0
+              python "$root/application/backend/latex_parser.py" index --source "$root/chapters/pl" --recursive --db "$RUNNER_TEMP/$part.db" --aliases "$root/application/config/ALIASY_PO_SCALENIACH.json" --report "$part-index.json" > "$part-index.log" || rc=$?
+              test "$rc" = 0 -o "$rc" = 2
+              test -s "$part-index.json"
+            done
+            dbargs=(--base-db "$RUNNER_TEMP/base.db" --candidate-db "$RUNNER_TEMP/candidate.db")
+          fi
+          python tools/ci_scope_router.py --base-root "$RUNNER_TEMP/scope-base" --candidate-root . --base-sha "$BASE" --candidate-sha "$GITHUB_SHA" "${dbargs[@]}" --report scoped-pr.json
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: math-standards
+          path: |
+            math-standards.json
+            scope-route.json
+            migration-push-selected.json
+            scoped-pr.json
+            *-index.json

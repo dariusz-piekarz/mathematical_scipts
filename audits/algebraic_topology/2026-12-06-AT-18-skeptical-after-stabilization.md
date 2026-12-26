@@ -1,0 +1,20 @@
+# AT-18 — ponowiony audyt sceptyczny (+1), 2026-12-06
+
+Faza: skeptical_confirmation; clean: true; stabilization: 2/2; skeptical: PASS; blob: dbf5851c1ae440ecbdf7dcd7fdd04e5f5df15328 (b12f9ce). Identyczny blob jak w odczytach 4a49639 i 7c94909. Domknięcie merytoryczne 2+1; bez zmian TeX i bez formalnego nadania E3/DG-01.
+
+## Próby zakwestionowania poprawionego argumentu
+1. Podgrupa skończonego indeksu, np. 2Z w Z, nie jest kontrprzykładem do nowego argumentu: nie ma całkowitej lewostronnej odwrotności mnożenia przez 2. Tutaj funkcjonały L_q pochodzą z rzeczywistych względnych klas całkowitych (lub z H^0), a nie z dualnej bazy nad Q. Macierz ewaluacji jest jednostkowa przed porównaniem rang. Rozszczepienie i wolność C_j wykluczają zarówno niezerowy składnik wolny, jak i składnik torsyjny w ker L_j.
+2. W najwyższym stopniu współrdzeń jest punktem, a u_q jest lokalną klasą orientacji w N_n=M. Istnieje niezależnie od orientowalności całej M; jej ewaluacja dotyczy względnego rdzenia, nie globalnej klasy fundamentalnej. Brak następnego podpoziomu nie przeszkadza. W stopniu zerowym funkcjonał jest lokalnie stałą funkcją na składowej N_0, z wybranym znakiem. Znak ewaluacji na zorientowanym punkcie jest iloczynem dwóch identycznych znaków. Dla n=0 wszystkie grupy łańcuchowe poza zerową znikają, a konstrukcja działa punktowo. Pusty blok indeksów ma C_j=0.
+3. Globalne W^u, W^s nie muszą być właściwie zanurzone, ale dyski z kołnierzem mają zwarty obszar parametryzacji. Gładki czas trafienia na lokalnym regularnym brzegu, ścisły spadek F oraz jednoznaczność przepływu zapewniają brak samoprzecięć i homeomorfizm na obraz. Granice niestałych trajektorii i ścisły spadek indeksu gwarantują trafienie we właściwy poziom przed osiągnięciem punktu krytycznego. Współrdzeń nie przecina dolnego podpoziomu, gdyż wartości F na nim są co najmniej F(q). Dwa rdzenie/współrdzenie różnych punktów tego samego indeksu nie mają wspólnego punktu, gdyż taki punkt dawałby trajektorię pomiędzy równymi indeksami.
+4. Kierunek kohomologii: inkluzja par (N_j,N_{j-1}) -> (N_j,N_j bez E_q) daje cofnięcie u_q, więc ewaluacja jest dobrze określona na C_j. Brzeg D_p leży w poziomie a_{k-1}; normalna do B_q w poziomie jest identyfikowana z normalną W^s(q) przez iloraz kierunku przepływu. Wektor X jest skierowany na zewnątrz D_p, zatem znak brzegowy odpowiada regule przepływ-przekrój. Nie używa się globalnej orientacji N_j. Przy k=1 przecięcia interpretuje się jako ewaluację funkcji stopnia zero.
+5. Ponownie porównano konwencję AT-18 z DG-18 (w. 1871–1950): oba teksty ustawiają kierunek przepływu przed przekrojem i jądro przed normalną. Konwencja znaku orientacji punktu w AT-18 jest interpretowana przez proste wyznacznikowe. Zmiana znaku generatora sprzęga różniczkę przez diagonalny automorfizm o wpisach ±1 i nie narusza d²=0. Wynik sklejania z DG-18 pozostaje stosowany w zakresie zwartości, końców i orientacji, bez wykorzystywania końcowej tożsamości d²=0 jako przesłanki jej dowodu.
+6. Argument porównawczy pozostaje całkowity aż do końca dowodu; lokalizacja przez Q występuje dopiero przy nierównościach Morse'a. Twierdzenie o kontynuacji jest jawnie przywołanym wynikiem zewnętrznym. Nie stwierdzono nowej luki wymagającej zmiany źródła.
+
+## Integralność i CI
+1250 wierszy, 13 unikatowych etykiet, brak brakujących lokalnych ref/eqref, prawidłowe zagnieżdżenie środowisk. Zachowano wyniki dwóch odczytów stabilizacyjnych: 10 dowodów, 4 przykłady, 2 schematy, 1 listing i 9 celów atlasref. Wszystkie cztery sprawdzane zależności pozostają identyczne:
+- DG-18 28c46447501f1bccb80d5ccf4b5eec34d47c92c5
+- DG-19 f585f65a9a43c38f3f3397729b31c46b821c45c7
+- DG-03 206cda331f391b2ae8f46fe23e27796c3f6ac14d
+- AT-17 adaa2c41ff42e048463350bdeb640555a23fc2ce
+
+CI na b12f9ce: AT-17–18 47640689230 PASS; AT-18–DG-18 47640689231 PASS; bramka notacyjna 47640689150 PASS; globalny AT 47640689139 FAIL. Nie wykonano ponownego testu listingu ani wizualnego odbioru PDF. Nie zmieniano formalnych rejestrów i innych rozdziałów. Następnie odbiór techniczny PDF i formalne nadanie E3/DG-01 po jego pozytywnym wyniku.

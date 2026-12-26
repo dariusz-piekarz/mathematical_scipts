@@ -1,0 +1,272 @@
+name: Complex analysis I - fifty-chapter validation (AZ1-01–50)
+
+on:
+  push:
+    branches:
+      - biblioteka-matematyczna-iteracja-6
+      - az1-integration-2026-12-08
+    paths:
+      - '.github/workflows/complex-analysis-i-ch01.yml'
+      - '.github/ci-requests/complex-analysis-i-ch01.json'
+      - 'tools/tests/test_complex_analysis_i_ch01.py'
+      - 'tools/tests/test_complex_analysis_i_ch02.py'
+      - 'tools/tests/test_complex_analysis_i_ch03.py'
+      - 'tools/tests/test_complex_analysis_i_ch04.py'
+      - 'tools/tests/test_complex_analysis_i_ch05.py'
+      - 'tools/tests/test_complex_analysis_i_ch06.py'
+      - 'tools/tests/test_complex_analysis_i_ch07.py'
+      - 'tools/tests/test_complex_analysis_i_ch08.py'
+      - 'tools/tests/test_complex_analysis_i_ch09.py'
+      - 'tools/tests/test_complex_analysis_i_ch10.py'
+      - 'tools/tests/test_complex_analysis_i_ch11.py'
+      - 'tools/tests/test_complex_analysis_i_ch12.py'
+      - 'tools/tests/test_complex_analysis_i_ch13.py'
+      - 'tools/tests/test_complex_analysis_i_ch14.py'
+      - 'tools/tests/test_complex_analysis_i_ch15.py'
+      - 'tools/tests/test_complex_analysis_i_ch16.py'
+      - 'tools/tests/test_complex_analysis_i_ch17.py'
+      - 'tools/tests/test_complex_analysis_i_ch18.py'
+      - 'tools/tests/test_complex_analysis_i_ch25.py'
+      - 'tools/tests/test_complex_analysis_i_ch26.py'
+      - 'tools/tests/test_complex_analysis_i_ch27.py'
+      - 'tools/tests/test_complex_analysis_i_ch28.py'
+      - 'tools/tests/test_complex_analysis_i_ch19.py'
+      - 'tools/tests/test_complex_analysis_i_ch20.py'
+      - 'tools/tests/test_complex_analysis_i_ch21.py'
+      - 'tools/tests/test_complex_analysis_i_ch22.py'
+      - 'tools/tests/test_complex_analysis_i_ch23.py'
+      - 'tools/tests/test_complex_analysis_i_ch24.py'
+      - 'tools/tests/test_complex_analysis_i_ch29.py'
+      - 'tools/tests/test_complex_analysis_i_ch30.py'
+      - 'tools/tests/test_complex_analysis_i_ch31.py'
+      - 'tools/tests/test_complex_analysis_i_ch32.py'
+      - 'tools/tests/test_complex_analysis_i_ch33.py'
+      - 'tools/tests/test_complex_analysis_i_ch34.py'
+      - 'tools/tests/test_complex_analysis_i_ch35.py'
+      - 'tools/tests/test_complex_analysis_i_ch36.py'
+      - 'tools/tests/test_complex_analysis_i_ch37.py'
+      - 'tools/tests/test_complex_analysis_i_ch38.py'
+      - 'tools/tests/test_complex_analysis_i_final_scope.py'
+      - 'chapters/pl/complex_analysis_i/**'
+      - 'books/pl/complex_analysis_i.tex'
+      - 'application/config/preambles/AZ1.tex'
+      - 'application/backend/latex_parser.py'
+      - 'application/backend/generator.py'
+      - 'application/backend/label_registry.py'
+      - 'latex/pl/**'
+      - 'shared/pl/**'
+      - 'catalog/books.json'
+  pull_request:
+    branches: [biblioteka-matematyczna-iteracja-6]
+    paths:
+      - '.github/workflows/complex-analysis-i-ch01.yml'
+      - 'tools/tests/test_complex_analysis_i_*.py'
+      - 'chapters/pl/complex_analysis_i/**'
+      - 'books/pl/complex_analysis_i.tex'
+      - 'application/config/preambles/AZ1.tex'
+      - 'application/backend/latex_parser.py'
+      - 'application/backend/generator.py'
+      - 'application/backend/label_registry.py'
+      - 'application/config/ALIASY_PO_SCALENIACH.json'
+      - 'catalog/books.json'
+      - 'latex/pl/**'
+      - 'shared/pl/**'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: az1-ch01-${{ github.event_name == 'workflow_dispatch' && format('manual-{0}', github.run_id) || github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  scope:
+    uses: ./.github/workflows/ci-pdf-scope.yml
+    with:
+      workflow: complex-analysis-i-ch01
+  az1-ch01:
+    needs: scope
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.sha }}
+      - name: Confirm exact checkout
+        run: test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
+      - name: Validate explicit CI request
+        if: github.event_name == 'push'
+        env:
+          CI_BEFORE: ${{ github.event.before }}
+        run: python3 tools/validate_ci_request.py --workflow complex-analysis-i-ch01 --before "$CI_BEFORE" --head "$GITHUB_SHA" --fetch-missing
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.13'
+      - name: Existing AZ1-01 regression checks
+        run: python3 tools/tests/test_complex_analysis_i_ch01.py -v
+      - name: AZ1-02 scoped tests
+        run: python3 tools/tests/test_complex_analysis_i_ch02.py -v
+      - name: AZ1-03 scoped tests
+        run: python3 tools/tests/test_complex_analysis_i_ch03.py -v
+      - name: AZ1-05 scoped tests and stable ID / display order
+        run: python3 tools/tests/test_complex_analysis_i_ch05.py -v
+      - name: AZ1-06 scoped tests and stable ID / display order
+        run: python3 tools/tests/test_complex_analysis_i_ch06.py -v
+      - name: AZ1-08 scoped tests and stable ID / display order
+        run: python3 tools/tests/test_complex_analysis_i_ch08.py -v
+      - name: AZ1-09 scoped tests and stable ID / display order
+        run: python3 tools/tests/test_complex_analysis_i_ch09.py -v
+      - name: AZ1-10 scoped tests and stable ID / display order
+        run: python3 tools/tests/test_complex_analysis_i_ch10.py -v
+      - name: AZ1-11 scoped tests and stable ID / display order
+        run: python3 tools/tests/test_complex_analysis_i_ch11.py -v
+      - name: AZ1-07 scoped tests and stable ID / display order
+        run: python3 tools/tests/test_complex_analysis_i_ch07.py -v
+      - name: AZ1-12 scoped tests and stable ID / display order
+        run: python3 tools/tests/test_complex_analysis_i_ch12.py -v
+      - name: AZ1-13 scoped tests and stable ID / display order
+        run: python3 tools/tests/test_complex_analysis_i_ch13.py -v
+      - name: AZ1-14 scoped tests and stable ID / display order
+        run: python3 tools/tests/test_complex_analysis_i_ch14.py -v
+      - name: AZ1-15 scoped tests and stable ID / display order
+        run: python3 tools/tests/test_complex_analysis_i_ch15.py -v
+      - name: AZ1-16 scoped tests and stable ID / display order
+        run: python3 tools/tests/test_complex_analysis_i_ch16.py -v
+      - name: AZ1-17 scoped tests and stable ID / display order
+        run: python3 tools/tests/test_complex_analysis_i_ch17.py -v
+      - name: AZ1-18 scoped tests and stable ID / display order
+        run: python3 tools/tests/test_complex_analysis_i_ch18.py -v
+      - name: AZ1-04 scoped tests and stable ID / display order
+        run: python3 tools/tests/test_complex_analysis_i_ch04.py -v
+      - name: AZ1-25 scoped tests and stable ID / display order
+        run: python3 tools/tests/test_complex_analysis_i_ch25.py -v
+      - name: AZ1-26 scoped tests and stable ID / display order
+        run: python3 tools/tests/test_complex_analysis_i_ch26.py -v
+      - name: AZ1-27 scoped tests and stable ID / display order
+        run: python3 tools/tests/test_complex_analysis_i_ch27.py -v
+      - name: AZ1-28 scoped tests and stable ID / display order
+        run: python3 tools/tests/test_complex_analysis_i_ch28.py -v
+      - name: AZ1-19 scoped tests and stable ID / display order
+        run: python3 tools/tests/test_complex_analysis_i_ch19.py -v
+      - name: AZ1-20 scoped tests and stable ID / display order
+        run: python3 tools/tests/test_complex_analysis_i_ch20.py -v
+      - name: AZ1-21 scoped tests and stable ID / display order
+        run: python3 tools/tests/test_complex_analysis_i_ch21.py -v
+      - name: AZ1-22 scoped tests and stable ID / display order
+        run: python3 tools/tests/test_complex_analysis_i_ch22.py -v
+      - name: AZ1-23 scoped tests and stable ID / display order
+        run: python3 tools/tests/test_complex_analysis_i_ch23.py -v
+      - name: AZ1-24 scoped tests and stable ID / display order
+        run: python3 tools/tests/test_complex_analysis_i_ch24.py -v
+      - name: AZ1-29 scoped tests and stable ID / display order
+        run: python3 tools/tests/test_complex_analysis_i_ch29.py -v
+      - name: AZ1-30 scoped tests and stable ID / display order
+        run: python3 tools/tests/test_complex_analysis_i_ch30.py -v
+      - name: AZ1-31 scoped tests and stable ID / display order
+        run: python3 tools/tests/test_complex_analysis_i_ch31.py -v
+      - name: AZ1-32 scoped tests and stable ID / display order
+        run: python3 tools/tests/test_complex_analysis_i_ch32.py -v
+      - name: AZ1-33 scoped tests and stable ID / display order
+        run: python3 tools/tests/test_complex_analysis_i_ch33.py -v
+      - name: AZ1-34 scoped tests and stable ID / display order
+        run: python3 tools/tests/test_complex_analysis_i_ch34.py -v
+      - name: AZ1-35 scoped tests and stable ID / display order
+        run: python3 tools/tests/test_complex_analysis_i_ch35.py -v
+      - name: AZ1-36 scoped tests and stable ID / display order
+        run: python3 tools/tests/test_complex_analysis_i_ch36.py -v
+      - name: AZ1-37 scoped tests and stable ID / display order
+        run: python3 tools/tests/test_complex_analysis_i_ch37.py -v
+      - name: AZ1-38 scoped tests and stable ID / display order
+        run: python3 tools/tests/test_complex_analysis_i_ch38.py -v
+      - name: AZ I final scope regression (AZ1-39–50)
+        run: python3 tools/tests/test_complex_analysis_i_final_scope.py -v
+      - name: Install TeX
+        if: needs.scope.outputs.required == 'true'
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y --no-install-recommends texlive-latex-extra texlive-fonts-recommended texlive-lang-polish texlive-science lmodern poppler-utils
+      - name: Compile current AZ I volume to stable auxiliary files
+        if: needs.scope.outputs.required == 'true'
+        working-directory: books/pl
+        run: |
+          set -euo pipefail
+          for pass in 1 2 3; do
+            pdflatex -halt-on-error -file-line-error -interaction=nonstopmode complex_analysis_i.tex > "complex_analysis_i-pass-$pass.txt"
+            sha256sum complex_analysis_i.aux complex_analysis_i.toc > "complex_analysis_i-pass-$pass.sha"
+          done
+          diff complex_analysis_i-pass-2.sha complex_analysis_i-pass-3.sha
+          if grep -Ei 'undefined references|reference .* undefined|multiply defined|undefined control sequence' complex_analysis_i.log; then exit 1; fi
+          grep -F '\newlabel{az1:ch:complex-integration}{{4}' complex_analysis_i.aux
+          grep -F '\newlabel{az1:ch:local-cauchy}{{5}' complex_analysis_i.aux
+          grep -F '\newlabel{az1:ch:cauchy-integral-formula}{{6}' complex_analysis_i.aux
+          grep -F '\newlabel{az1:ch:analyticity}{{7}' complex_analysis_i.aux
+          grep -F '\newlabel{az1:ch:basic-theorems}{{8}' complex_analysis_i.aux
+          grep -F '\newlabel{az1:ch:holomorphic-limits}{{9}' complex_analysis_i.aux
+          grep -F '\newlabel{az1:ch:global-cauchy}{{10}' complex_analysis_i.aux
+          grep -F '\newlabel{az1:ch:dbar}{{11}' complex_analysis_i.aux
+          grep -F '\newlabel{az1:ch:laurent}{{12}' complex_analysis_i.aux
+          grep -F '\newlabel{az1:ch:isolated-singularities}{{13}' complex_analysis_i.aux
+          grep -F '\newlabel{az1:ch:meromorphic-functions}{{14}' complex_analysis_i.aux
+          grep -F '\newlabel{az1:ch:residue-theory}{{15}' complex_analysis_i.aux
+          grep -F '\newlabel{az1:ch:argument-principle}{{16}' complex_analysis_i.aux
+          grep -F '\newlabel{az1:ch:residue-applications}{{17}' complex_analysis_i.aux
+          grep -F '\newlabel{az1:ch:mobius}{{18}' complex_analysis_i.aux
+          grep -F '\newlabel{az1:ch:conformal-maps}{{19}' complex_analysis_i.aux
+          grep -F '\newlabel{az1:ch:schwarz-disk}{{20}' complex_analysis_i.aux
+          grep -F '\newlabel{az1:ch:normal-families}{{21}' complex_analysis_i.aux
+          grep -F '\newlabel{az1:ch:riemann-mapping}{{22}' complex_analysis_i.aux
+          grep -F '\newlabel{az1:ch:harmonic-functions}{{23}' complex_analysis_i.aux
+          grep -F '\newlabel{az1:ch:poisson-dirichlet}{{24}' complex_analysis_i.aux
+          grep -F '\newlabel{az1:ch:subharmonic-functions}{{25}' complex_analysis_i.aux
+          grep -F '\newlabel{az1:ch:planar-potential-theory}{{26}' complex_analysis_i.aux
+          grep -F '\newlabel{az1:ch:general-dirichlet}{{27}' complex_analysis_i.aux
+          grep -F '\newlabel{az1:ch:logarithmic-capacity}{{28}' complex_analysis_i.aux
+          grep -F '\newlabel{az1:ch:boundary-behavior}{{29}' complex_analysis_i.aux
+          grep -F '\newlabel{az1:ch:proper-maps-multiply-connected}{{30}' complex_analysis_i.aux
+          grep -F '\newlabel{az1:ch:univalent-functions}{{31}' complex_analysis_i.aux
+          grep -F '\newlabel{az1:ch:analytic-continuation}{{32}' complex_analysis_i.aux
+          grep -F '\newlabel{az1:ch:holomorphic-ode}{{33}' complex_analysis_i.aux
+          grep -F '\newlabel{az1:ch:schwarzian}{{34}' complex_analysis_i.aux
+          grep -F '\newlabel{az1:ch:holomorphic-approximation}{{35}' complex_analysis_i.aux
+          grep -F '\newlabel{az1:ch:holomorphic-products}{{36}' complex_analysis_i.aux
+          grep -F '\newlabel{az1:ch:mittag-leffler}{{37}' complex_analysis_i.aux
+          grep -F '\newlabel{az1:ch:entire-functions}{{38}' complex_analysis_i.aux
+          grep -F '\newlabel{az1:ch:value-distribution}{{39}' complex_analysis_i.aux
+          grep -F '\newlabel{az1:ch:nevanlinna-theory}{{40}' complex_analysis_i.aux
+          grep -F '\newlabel{az1:ch:holomorphic-function-space}{{41}' complex_analysis_i.aux
+          grep -F '\newlabel{az1:ch:hardy-spaces}{{42}' complex_analysis_i.aux
+          grep -F '\newlabel{az1:ch:hardy-factorization}{{43}' complex_analysis_i.aux
+          grep -F '\newlabel{az1:ch:bergman-spaces}{{44}' complex_analysis_i.aux
+          grep -F '\newlabel{az1:ch:holomorphic-interpolation}{{45}' complex_analysis_i.aux
+          grep -F '\newlabel{az1:ch:advanced-h-infinity}{{46}' complex_analysis_i.aux
+          grep -F '\newlabel{az1:ch:complex-gamma-beta}{{47}' complex_analysis_i.aux
+          grep -F '\newlabel{az1:ch:riemann-zeta}{{48}' complex_analysis_i.aux
+          grep -F '\newlabel{az1:ch:elliptic-functions}{{49}' complex_analysis_i.aux
+          grep -F '\newlabel{az1:ch:complex-special-functions}{{50}' complex_analysis_i.aux
+          pdfinfo complex_analysis_i.pdf
+      - name: Upload current PDF and evidence
+        if: always() && needs.scope.outputs.required == 'true'
+        uses: actions/upload-artifact@v4
+        with:
+          name: az1-fifty-chapters-pdf-and-logs
+          path: |
+            books/pl/complex_analysis_i.pdf
+            books/pl/complex_analysis_i.log
+            books/pl/complex_analysis_i.aux
+            books/pl/complex_analysis_i.toc
+            books/pl/complex_analysis_i-pass-*.txt
+            books/pl/complex_analysis_i-pass-*.sha
+          if-no-files-found: warn
+  shared-listings:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.sha }}
+      - name: Confirm exact checkout
+        run: test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.13'
+      - name: Validate global listings style
+        run: python3 tools/sync_code_listings.py --check

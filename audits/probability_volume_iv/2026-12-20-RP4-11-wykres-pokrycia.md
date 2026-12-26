@@ -1,0 +1,8 @@
+# RP4-11 — skończonopróbkowe pokrycie przedziałów dla proporcji
+
+Pierwszy interaktywny wykres RP IV. Kotwica thm:clopper-pearson, po definicjach trzech metod. Źródło LaTeX bez zmian, blob 397188e574be7d18210e409765a7b0b7765d01a5. Baza 40792797e4d8d2994e9c76f8da35b7fc86020c2b.
+
+- **Rachunek:** dla \(S\sim\operatorname{Bin}(n,p)\) sumujemy masy \(P_p(S=k)\) tylko dla tych \(k\), dla których domknięty przedział danej metody zawiera \(p\). Wilson według odwróconego testu score, Clopper–Pearson według równań ogonowych, Wald obcięty do \([0,1]\). Poziom nominalny 95%; nie użyto symulacji. Obliczenia zmiennoprzecinkowe rozpoczynają wyznaczanie mas od modu, a przedziały CP są odwracane bisekcją przy wykorzystaniu symetrii. Przy \(p=0,1\) masę skupiono na odpowiednim wyniku.
+- **Nieciągłości:** linie są rysowane oddzielnie między końcami przedziałów; ich granic jednostronnych nie łączy się pionową kreską. Znaczniki i odczyt dla wybranego \(p\) używają rzeczywistej reguły domkniętej, w szczególności pokrycie przy \(p=0,1\) wynosi 1.
+- **Kontrole:** bezpośrednia enumeracja dwumianowa dla więcej niż 1200 par \((n,p)\) i dla środka każdego odcinka wykresu. Dla CP porównano z dwiema nierównościami ogonowymi, niezależnie od bisekcji. Dla \(n=10,p=0{,}05\) pokrycia wynoszą odpowiednio około 40,0%, 91,4% i 98,8%. Test zasobów i kontraktu przeglądarkowego zaliczone. Chromium 1024 i 412 px: unikatowa kotwica, sześć liczebności, zmiana \(p\), wartości skrajne, aktualizacja trzech metod i zamknięcie ramki.
+- Bez ponawiania PDF ani odbioru treści matematycznej. Liczba wpisów w rejestrach wykresów po zmianie: 362.

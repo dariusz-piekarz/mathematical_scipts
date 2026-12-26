@@ -1,0 +1,19 @@
+name: Graph and knot theory - GW20 ideal triangulations and Dehn fillings
+on:
+  push:
+    branches: [biblioteka-matematyczna-iteracja-6]
+    paths:
+      - 'chapters/pl/graph_and_knot_theory/20-uzupelnienia-wezlow-geometria-i-chirurgia-dehna.tex'
+      - 'tools/tests/test_graph_and_knot_gw20.py'
+      - '.github/workflows/graph-and-knot-gw20.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  models:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: python3 tools/tests/test_graph_and_knot_gw20.py
+      - run: python3 -c 'import sys; sys.path.insert(0,"tools/tests"); from test_graph_and_knot_tait_dehn_jsj import check_dehn_homology,check_branched_covers,check_linking_pairing,check_kirby_congruence; print(check_dehn_homology()); print(check_branched_covers()); print(check_linking_pairing()); print(check_kirby_congruence())'
+      - run: python3 tools/tests/test_graph_and_knot_global.py --strict

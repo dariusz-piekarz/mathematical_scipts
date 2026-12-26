@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="pl">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>DG-14 — pola kul geodezyjnych</title>
+<style>
+body{margin:0 auto;padding:10px 12px;max-width:850px;font:15px/1.4 system-ui;color:#17233a;background:white}
+h1{font-size:20px;margin:0}p{margin:7px 0}label{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+svg{display:block;width:100%;height:auto;max-height:54vh;min-height:195px}text{font:13px system-ui}
+.legend{display:flex;gap:4px 14px;flex-wrap:wrap}.sphere{color:#152f9a}.hyperbolic{color:#aa2032}
+</style>
+<h1>DG-14 — pola kul geodezyjnych</h1>
+<p>Porównujemy kule o tym samym promieniu geodezyjnym r. Oś pionowa pokazuje procentową różnicę względem pola πr², na jednej skali dla wszystkich trzech geometrii.</p>
+<label>Promień r <input id="r" type="range" min="0.05" max="3" step="0.05" value="1.3"></label>
+<p id="info" aria-live="polite"></p>
+<p class="legend"><span class="sphere">● Sfera (K = +1)</span><span>━ Płaszczyzna (K = 0)</span><span class="hyperbolic">● Hiperboliczna (K = −1)</span></p>
+<svg viewBox="0 0 360 224" role="img" aria-labelledby="graph-title">
+<title id="graph-title">Procentowe odchylenia pól kul geodezyjnych od pola euklidesowego</title>
+<g id="drawing"></g>
+</svg>
+<p>Dla małego r pole ma postać πr²(1 − Kr²/12 + …). W tych modelach iloraz (A − πr²)/(πr⁴) zbliża się więc do −K/12. Wartości graniczne to odpowiednio −0,08333; 0; +0,08333.</p>
+<script>
+const rInput=document.querySelector('#r');
+const ratio=(r,k)=>{
+  if(r===0||k===0)return 0;
+  if(r<.1)return -k*r*r/12+r**4/360-k*r**6/20160;
+  const u=r/2, s=(k>0?Math.sin(u):Math.sinh(u))/u;
+  return (s-1)*(s+1);
+};
+const px=x=>57+x*94, py=y=>23+(110-y)*.99;
+const fmt=(x,n)=>x.toLocaleString('pl-PL',{minimumFractionDigits:n,maximumFractionDigits:n});
+const htmlLine=(a,b,c,d,stroke,width,attrs='')=>'<line x1="'+a+'" y1="'+b+'" x2="'+c+'" y2="'+d+'" stroke="'+stroke+'" stroke-width="'+width+'" '+attrs+'/>';
+const label=(x,y,s,anchor='start')=>'<text x="'+x+'" y="'+y+'" text-anchor="'+anchor+'">'+s+'</text>';
+const colors=['#152f9a','#17233a','#aa2032'];
+function draw(){
+  const r=+rInput.value, delta=[1,0,-1].map(k=>ratio(r,k)), asy=delta.map(d=>fmt(d/(r*r),5));
+  document.querySelector('#info').textContent='r = '+fmt(r,2)+'; różnice: '+delta.map(d=>(d>0?'+':'')+fmt(100*d,3)+'%').join(' / ')+'. Ilorazy: '+asy.join(' / ')+'.';
+  let s=label(12,13,'Różnica [%]');
+  for(const y of [-60,-40,-20,0,20,40,60,80,100]){
+    s+=htmlLine(px(0),py(y),px(3),py(y),y===0?colors[1]:'#dbe3ec',y===0?1.8:1);
+    s+=label(px(0)-7,py(y)+4,String(y),'end');
+  }
+  s+=htmlLine(px(0),py(100),px(0),py(-60),'#97a5b7',1)+label(344,208,'r');
+  for(const x of [0,.5,1,1.5,2,2.5,3]){
+    s+=htmlLine(px(x),py(-60),px(x),py(-60)+5,'#97a5b7',1)+label(px(x),py(-60)+19,String(x).replace('.',','),'middle');
+  }
+  for(const [k,i] of [[1,0],[-1,2]]){
+    const pts=Array.from({length:121},(_,j)=>{const x=j*3/120;return px(x)+','+py(100*ratio(x,k));});
+    s+='<polyline points="'+pts.join(' ')+'" stroke="'+colors[i]+'" stroke-width="2.5" fill="none"/>';
+  }
+  s+=htmlLine(px(r),py(-60),px(r),py(105),'#68758b',1,'stroke-dasharray="3 3"');
+  delta.forEach((y,i)=>{s+='<circle cx="'+px(r)+'" cy="'+py(100*y)+'" r="4" fill="'+colors[i]+'" stroke="white" stroke-width="1"/>';});
+  document.querySelector('#drawing').innerHTML=s;
+}
+rInput.addEventListener('input',draw);
+draw();
+</script>
+</html>

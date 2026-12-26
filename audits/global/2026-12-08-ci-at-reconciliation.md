@@ -1,0 +1,7 @@
+# Uzgodnienie infrastruktury CI z renumeracją AT — 08.12.2026
+
+Baza przygotowawcza 29c66c6ad4fa07768cef38d0dcaf4220345fdec4; baza robocza 1fea5f8ba6e474d3b0a125e928e70a132555d25f. Porównanie do c7da97988b7fac839322dce8ccdf3c991fbc1cb4: 159 zmian pilotażu, 145 zmienionych ścieżek roboczych, dokładnie osiem wspólnych plików workflow AT. Drzewo scalone przygotowano na bazie aktualnej gałęzi roboczej, nakładając 151 bezkonfliktowych plików infrastruktury i uzgadniając osiem plików z wersją roboczą jako podstawą. Zachowano 32 rozdziały AT (00–31), wszystkie aktualne źródła i rejestry robocze. Nie nadpisano żadnego pliku matematycznego.
+
+Siedem par workflow po renumeracji zachowuje historyczne nazwy plików, aktualne nazwy zadań, treści testów, kontekst i artefakty. Zachowano wszystkie wskazane ścieżki zewnętrzne, narzędzia i testy. Zastąpiono rutynowe wyzwalacze rozdziałów znacznikiem CI i dodano walidację po checkout; kontrola odwracalności zmian potwierdza zachowanie pozostałego tekstu. Globalny workflow AT obejmuje TOP-00..TOP-31. Dodatkowy wrapper zachowuje automatyczne wyzwalacze globalnego audytu na gałęzi migracyjnej; trzy nowe workflow robocze zachowano bez zmian. Test kontraktu rozszerzono o rzeczywisty zakres po renumeracji.
+
+CI poprzedniego etapu ME/PDE 48054994305: PASS. Nowe CI kontraktu i test wykonawczy routera do potwierdzenia. Nie zmieniano gałęzi roboczej. Dalsza migracja obejmuje GMT, HA, workflow wspólne, historyczne migracje, aplikację i końcowy odbiór.

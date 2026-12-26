@@ -1,0 +1,524 @@
+# AP — inwentaryzacja jednostek, partia 01
+
+AP-owner; migawka źródeł 84964fe06f1a3a1a151a418d9f30ba51fa61dfe7. Osiem rozdziałów: AA-09–14, ALG-00/04. Ekstrakcja leksykalna nagłówków, bloków formalnych, etykiet i proof z całych źródeł; nie oznacza odczytu wszystkich dowodów, a nieetykietowane jednostki identyfikujemy przez blob i wiersz. Ręczne porównanie wskazanych niżej sformułowań i fragmentów dowodów. Bez zmian źródeł.
+
+| Rozdział | Blob | Wiersze | Etykiety | Proof | Jednostki formalne | Bez etykiety w bloku |
+|---|---|---:|---:|---:|---:|---:|
+| AA-09 | `8942c64cfaeb7bff5570e19f5d1052242afff12d` | 815 | 41 | 19 | 39 | 0 |
+| AA-10 | `e7a13ad6524df53e714e6a92c4d5f7c3aa6e8690` | 590 | 26 | 9 | 25 | 0 |
+| AA-11 | `b8c48771938d580e89fa2ee156f26ee61efec402` | 865 | 37 | 19 | 37 | 1 |
+| AA-12 | `4f9f42bcdb3a30bd310e38232a8977f7b9a58f7e` | 951 | 36 | 16 | 35 | 0 |
+| AA-13 | `8745f0b833ee65bba44655ce8f905f966d85a425` | 528 | 21 | 10 | 20 | 0 |
+| AA-14 | `d84ca5e5115dc8455d5a306845e085b260f85e7e` | 746 | 25 | 15 | 24 | 0 |
+| ALG-00 | `5da4153f9802f312fe4c2dc03408e3f5863beace` | 1758 | 25 | 33 | 90 | 67 |
+| ALG-04 | `ae439f8c70f08db07b339bf94118b71202a7ca52` | 6328 | 107 | 70 | 195 | 123 |
+ 
+## Mapa decyzji — kandydaci, nie wykonana migracja
+
+- AA-09 pozostaje właścicielem ogólnego pierścienia z jedynką, homomorfizmów, ideałów, ilorazu, kryterium pierwszości/maksymalności, CRT. ALG-00 ma ich szczególne wersje przemienne, przykłady i dowody dydaktyczne. Cele def:pierscien, lem:reguly, def:dziedzina-cialo, tw:iloraz, tw:izo, tw:odp-idealow, tw:crt, tw:kryterium należy zestawić odpowiednio z aa:def:pierscien, aa:lem:pierscien-znaki, aa:def:dziedzina-cialo, aa:tw:ring-quotient, aa:tw:ring-isomorphism, aa:tw:ring-ideal-correspondence, aa:tw:crt-ring, aa:tw:prime-max-quotient. Nie utożsamiać automatycznie etykiet, gdy zawartość tezy nie jest identyczna.
+- AA-10 właścicielem arytmetyki PID/UFD i Bézouta; ALG-00 lem:bezout-int (315–339) to niezależny dowód przez minimalną dodatnią kombinację, nie mechaniczny duplikat algorytmu Euklidesa. Zachować jako wariant dowodu lub interfejs do AA, a tw:jednostki-mod (340–355) zachować do czasu znalezienia równoważnego wyniku w AA. ALG-00 tw:bezout-pol, st:kx-glowne i tw:irreducible — szczególne zastosowania AA-10/11, sprawdzić pokrycie tezy, nie kasować odsyłaczy.
+- AA-11 aa:tw:poly-division jest ogólniejsze (przemienny pierścień i odwracalny współczynnik wiodący) niż ALG-00 tw:dzielenie (ciało, w.1112–1140). AA-11 aa:tw:gauss-content, aa:lem:gauss-primitive, aa:tw:gauss-irreducibility, aa:tw:ufd-polynomial pokrywają zasadniczy zakres ALG-00 lem:gauss-ufd i tw:polynomial-UFD (w.1579–1740); zbadano sformułowania i początkowe argumenty, pełne dopasowanie dowodów otwarte. ALG-00 st:eval-point (1305–1338) zachować: dowód jądra podstawienia do punktu w wielu zmiennych przez teleskopowanie, nie wynika z samej jednozmiennej definicji AA-11. Parabola: AA-11 aa:tw:parabola-quotient i ALG-00 pr:parabola mają wspólne jądro algebraiczne, geometryczny kontekst pozostaje w ALG.
+- AP-01: AA-12 aa:def:ideal-radical, aa:tw:radical-ideal, aa:st:nilradical-reduced (27–115) wspólnie pokrywają ALG-00 tw:pierwiastek (1026–1063), a AA dodatkowo dowodzi idempotentności i monotoniczności. Nie przekierować tw:pierwiastek wyłącznie na aa:tw:radical-ideal, bo utracono by kryterium zredukowania ilorazu. Zachować oba wyniki w jednym docelowym miejscu i historyczny cel.
+- AP-02: AA-12 aa:tw:prime-local-correspondence (631–678) i ALG-04 tw:idealy-loc (269–304) mają tę samą zasadniczą odpowiedniość, AA jawnie wyklucza 0 z S, szczegółowo dowodzi właściwości i równości przeciwobrazu. AA-12 aa:tw:localization-at-prime (692–721) podaje również kryterium jednostek. ALG-04 def:loc, st:loc-popr, tw:loc-up, tw:Ap-local zestawić z aa:def:localization, aa:tw:localization-well-defined, aa:tw:localization-universal, aa:tw:localization-at-prime. Rysunki i geometryczne przykłady lokalizacji pozostają w ALG.
+- AP-02 / AP-05: ALG-04 tw:loc-exact (423–445) ma pełny dowód dokładności lokalizacji dowolnych modułów przez usunięcie mianowników. tw:lokalizacja-plaska (731–779) ma jawne wzajemnie odwrotne mapy M tensor S^{-1}A i S^{-1}M, sprawdzenie dobrego określenia; przenieść po porównaniu AA-18. ALG-04 tw:affine-cech-exact (4703–4790) jest istotnym czysto algebraicznym wynikiem z późnej sekcji, nie wyłącznie zastosowaniem snopowym. Zachować dokładny kompleks lokalizacji z jawnie podaną różniczką w AP (kandydat AP-02/05), a znikanie kohomologii snopów w ALG. Pełne porównanie argumentu homotopii kontrakcyjnej pozostaje otwarte.
+- AP-03: AA-12 aa:tw:noetherian-acc i AA-13 aa:def:noether-full tworzą jedno miejsce definicji/równoważności. AA-13 aa:tw:noether-submodules-fg (193–212) daje skończone generowanie podmodułów przez przeciwobraz w wolnym module, ALG-04 tw:noeth-mod (486–519) dodatkowo zawiera lemat o rozszerzeniu dwóch modułów noetherowskich z pełnym argumentem stabilizacji łańcuchów. Nie zastępować całego ALG dowodem AA; w AP zachować ogólną własność rozszerzeń, potem zastosowanie do skończonego generowania. AA-13 tw:hilbert-basis i wn:hilbert-finite-vars zachować z prefiksem aa:.
+- AP-04: AA-14 aa:tw:nakayama-local (514–549) i ALG-04 lem:nakayama (521–543) używają tego samego argumentu minimalnego układu generatorów. AA-14 aa:tw:nakayama-jacobson-general (635–662) ma ogólniejszą hipotezę I ⊆ J(R). AA-14 aa:tw:nakayama-minimal-generators (571–607) nie zakłada noetherowskości pierścienia, w przeciwieństwie do ALG-04 wn:generatory-local (544–562); zachowuje konstrukcję ilorazowej przestrzeni i przypadek d=0. Zastosowania do lokalnych pierścieni krzywych zostają w ALG. Docelowo ogólna wersja, specjalizacja lokalna, wersja z podmodułem i minimalna liczba generatorów, bez powielania dowodu.
+- AP-09: AA-13 aa:def:primary-ideal, aa:lem:primary-radical-prime (457–484) oraz ALG-04 (953–979) są tym samym twierdzeniem (właściwość, potęga iloczynu, prymarność). Uzgodnić terminologię „pierwotny/prymarny” osobno. ALG-04 tw:primary-kx (1005–1054) to pełny rozkład w jednej zmiennej z CRT i przypadkiem jednostki; nie jest ogólnym twierdzeniem o rozkładzie prymarnym w pierścieniu noetherowskim. Zachować jako specjalizację i sprawdzić istnienie ogólnego dowodu.
+- AP-06–08: ALG-04 tw:integrality-module (840–875) zawiera argument wyznacznikowy na generatorach, nie bazie, z prawidłową transpozycją. tw:noether-norm (1075–1133) i tw:dim-trdeg (1327–1390) ograniczone do nieskończonego ciała; porównać AA-22/24 pod kątem dowolnych ciał przed decyzją. lem:integral-field, tw:lying-over, tw:incomparability, tw:going-up, wn:dim-integral — w kolejnej partii pełne porównanie z AA-24. Nie przenosić automatycznie przykładów krzywych.
+- AP-15/16: ALG-04 lem:param-local i tw:dvr (1428–1514) zawierają czysto algebraiczne przejście od minimalnej liczby generatorów do parametru i DVR. Porównać ALG-17 oraz ALG-03/15/18; wn:krzywa-dvr (1515–1538) to zastosowanie geometryczne, pozostaje w ALG.
+- AP-20: ALG-04 st:kahler (2752 i nast.) jest kandydatem do porównania z ALG-12/22; nie przenosić snopa różniczek ani dywizora kanonicznego. Pozostałe snopy, Riemann–Roch, kohomologia, residua i geometria pozostają w ALG.
+
+## Rejestr ekstrakcji (nie jest rejestrem audytowym)
+
+Każdy wiersz to wystąpienie środowiska formalnego, identyfikator pomocniczy to wiersz rozpoczęcia. Etykiety wewnątrz bloków mogą należeć do zagnieżdżonych równań. Nie jest to dowód poprawności matematycznej.
+
+### AA-09
+
+- 16: przyklad — Jedno równanie w trzech pierścieniach | `aa:prz:pierscienie-rownanie`
+- 52: definicja — Pierścień z jedynką | `aa:def:pierscien`
+- 69: lemat — Rachunek znaków | `aa:lem:pierscien-znaki`
+- 100: definicja — Formalne różnice liczb naturalnych | `aa:def:formal-differences`
+- 112: lemat — Relacja formalnych różnic | `aa:lem:formal-differences-equivalence`
+- 129: definicja — Działania na formalnych różnicach | `aa:def:z-operations`
+- 144: lemat — Działania są dobrze określone | `aa:lem:z-well-defined`
+- 174: twierdzenie — Pierścień liczb całkowitych | `aa:tw:integers-as-ring`
+- 228: twierdzenie — Własność uniwersalna dopełnienia grupowego | `aa:tw:z-grothendieck-universal`
+- 278: przyklad — Rachunek na klasach formalnych różnic | `aa:prz:z-pairs`
+- 291: uwaga — Dlaczego to nie jest zwykły pierścień ilorazowy? | `aa:uw:z-vs-quotient-ring`
+- 309: definicja — Jednostki, dzielniki zera i elementy nilpotentne | `aa:def:pierscien-jednostki`
+- 320: stwierdzenie — Grupa jednostek | `aa:st:unit-group`
+- 337: definicja — Dziedzina całkowitości i ciało | `aa:def:dziedzina-cialo`
+- 346: lemat — Skracanie i skończone dziedziny | `aa:lem:skracanie-pierscien`
+- 363: przyklad — Rozpoznawanie struktur | `aa:prz:pierscien-struktury`
+- 395: definicja — Charakterystyka pierścienia | `aa:def:char-ring`
+- 402: stwierdzenie — Charakterystyka dziedziny | `aa:st:char-domain`
+- 421: definicja — Podpierścień i homomorfizm | `aa:def:ring-hom`
+- 433: lemat — Własności homomorfizmu | `aa:lem:ring-hom-properties`
+- 453: przyklad — Podstawienie w wielomianie | `aa:prz:poly-eval`
+- 471: definicja — Ideały lewostronne, prawostronne i dwustronne | `aa:def:ideal`
+- 481: lemat — Jądro homomorfizmu jest ideałem | `aa:lem:kernel-ideal`
+- 496: lemat — Jedynka w ideale | `aa:lem:ideal-unit`
+- 509: definicja — Ideał generowany przez zbiór | `aa:def:generated-ideal`
+- 531: definicja — Suma, przecięcie i iloczyn ideałów | `aa:def:ideal-ops`
+- 541: stwierdzenie — Relacje między działaniami na ideałach | `aa:st:ideals-ops`
+- 566: twierdzenie — Pierścień ilorazowy | `aa:tw:ring-quotient`
+- 591: twierdzenie — Pierwsze twierdzenie o izomorfizmie pierścieni | `aa:tw:ring-isomorphism`
+- 609: twierdzenie — Odpowiedniość ideałów przy ilorazie | `aa:tw:ring-ideal-correspondence`
+- 638: przyklad — Wszystkie ideały w $\mathbb Z/12\mathbb Z$ | `aa:prz:ideals-z12`
+- 663: definicja — Ideał pierwszy i maksymalny | `aa:def:prime-max-ideal`
+- 673: twierdzenie — Kryteria przez pierścień ilorazowy | `aa:tw:prime-max-quotient`
+- 702: przyklad — Ideały w $\mathbb Z$ i wielomiany | `aa:prz:prime-max-examples`
+- 723: definicja — Ideały względnie pierwsze | `aa:def:comaximal`
+- 729: lemat — Przecięcie i iloczyn ideałów względnie pierwszych | `aa:lem:comaximal-intersection`
+- 742: twierdzenie — Chińskie twierdzenie o resztach | `aa:tw:crt-ring`
+- 785: przyklad — Rachunek modulo $12$ i idempotenty | `aa:prz:crt12`
+- 803: uwaga — Od pierścieni do geometrii i modułów | `aa:uw:ring-next`
+
+### AA-10
+
+- 22: definicja — Podzielność i elementy stowarzyszone | `aa:def:divides-associates`
+- 35: lemat — Stowarzyszenie i jednoznaczność największego wspólnego dzielnika | `aa:lem:gcd-unique`
+- 60: przyklad — Jednostki decydują o jednoznaczności | `aa:prz:units-gcd`
+- 73: definicja — Element nierozkładalny i element pierwszy | `aa:def:irreducible-prime`
+- 82: lemat — Pierwszość implikuje nierozkładalność | `aa:lem:prime-irred`
+- 96: definicja — Dziedzina euklidesowa | `aa:def:euclidean-domain`
+- 108: przyklad — Liczby całkowite i dzielenie z resztą | `aa:prz:integer-division`
+- 123: przyklad — Wielomiany jednej zmiennej | `aa:prz:polynomial-division`
+- 152: przyklad — Liczby całkowite Gaussa | `aa:prz:gaussian-euclidean`
+- 186: twierdzenie — Algorytm Euklidesa | `aa:tw:euclidean-algorithm`
+- 233: przyklad — Rozszerzony algorytm Euklidesa dla $252$ i $198$ | `aa:prz:extended-euclid`
+- 256: wniosek — Lemat Euklidesa w dziedzinie euklidesowej | `aa:wn:euclid-lemma`
+- 271: przyklad — Największy wspólny dzielnik wielomianów | `aa:prz:poly-gcd`
+- 288: definicja — Dziedzina ideałów głównych | `aa:def:pid`
+- 297: twierdzenie — Każda dziedzina euklidesowa jest dziedziną ideałów głównych | `aa:tw:euclidean-pid`
+- 317: twierdzenie — Największy wspólny dzielnik w dziedzinie ideałów głównych | `aa:tw:pid-bezout`
+- 336: wniosek — Pierwszość elementu nierozkładalnego w dziedzinie ideałów głównych | `aa:wn:irred-is-prime-pid`
+- 353: definicja — Dziedzina z jednoznacznym rozkładem | `aa:def:ufd`
+- 398: lemat — Warunek stabilizacji wstępujących ciągów ideałów | `aa:lem:pid-ascending-chain`
+- 415: twierdzenie — Dziedziny ideałów głównych mają jednoznaczny rozkład na czynniki | `aa:tw:pid-ufd`
+- 467: uwaga — Łańcuch implikacji i pytania odwrotne | `aa:uw:euclidean-pid-ufd`
+- 487: przyklad — Dlaczego pierścień wielomianów dwóch zmiennych nie jest dziedziną ideałów głównych | `aa:prz:two-polynomials-not-pid`
+- 521: przyklad — Dwa różne rozkłady liczby $6$ | `aa:prz:zsqrtminus5`
+- 564: przyklad — Element nierozkładalny, który nie jest pierwszy | `aa:prz:irred-not-prime`
+- 578: uwaga — Związek z modułami i algebrą liniową | `aa:uw:pid-module-link`
+
+### AA-11
+
+- 12: definicja — Pierścień wielomianów jednej zmiennej | `aa:def:poly-ring`
+- 33: lemat — Aksjomaty pierścienia wielomianów | `aa:lem:poly-ring-axioms`
+- 65: lemat — Stopień iloczynu nad dziedziną | `aa:lem:poly-degree`
+- 87: definicja — Wartość wielomianu | `aa:def:poly-evaluation`
+- 100: lemat — Własność uniwersalna pierścienia wielomianów | `aa:lem:poly-universal`
+- 125: przyklad — Dwa różne wielomiany wyznaczające tę samą funkcję | `aa:prz:poly-finite-field`
+- 140: twierdzenie — Dzielenie wielomianów przez wielomian o współczynniku wiodącym odwracalnym | `aa:tw:poly-division`
+- 175: wniosek — Twierdzenie o czynniku liniowym | `aa:wn:poly-factor`
+- 194: twierdzenie — Ograniczenie liczby pierwiastków | `aa:tw:poly-roots`
+- 214: twierdzenie — Funkcje wielomianowe na ciele skończonym | `aa:tw:finite-field-polynomial-functions`
+- 254: przyklad — Dlaczego nie można opuścić założenia o dziedzinie | `aa:prz:poly-roots-z8`
+- 269: wniosek — Wielomian nad nieskończoną dziedziną jest określony przez wartości | `aa:wn:poly-evaluation-infinite-domain`
+- 285: uwaga | bez etykiety
+- 295: definicja — Ciało ułamków | `aa:def:fracfield`
+- 315: lemat — Uzasadnienie konstrukcji ciała ułamków | `aa:lem:fracfield-well-defined`
+- 359: definicja — Zawartość wielomianu | `aa:def:poly-content`
+- 380: lemat — Iloczyn wielomianów pierwotnych | `aa:lem:gauss-primitive`
+- 405: twierdzenie — Lemat Gaussa o zawartości | `aa:tw:gauss-content`
+- 421: lemat — Usuwanie mianowników z rozkładu | `aa:lem:gauss-denominators`
+- 456: lemat — Pierwotne wielomiany stowarzyszone nad ciałem ułamków | `aa:lem:primitive-associates`
+- 480: twierdzenie — Kryterium nierozkładalności Gaussa | `aa:tw:gauss-irreducibility`
+- 502: twierdzenie — Twierdzenie Gaussa o pierścieniu wielomianów | `aa:tw:ufd-polynomial`
+- 563: przyklad — Jednoznaczny rozkład bez główności wszystkich ideałów | `aa:prz:ufd-not-pid`
+- 576: twierdzenie — Kryterium Eisensteina | `aa:tw:eisenstein`
+- 623: przyklad — Wielomiany $x^n-p$ | `aa:prz:xn-p`
+- 642: przyklad — Zmiana zmiennej ujawniająca kryterium | `aa:prz:x4plus1`
+- 659: twierdzenie — Kryterium nierozkładalności przez redukcję modulo $p$ | `aa:tw:modp-irred`
+- 681: przyklad — Kryterium redukcyjne jest jednostronne | `aa:prz:modp-not-necessary`
+- 692: przyklad — Nierozkładalność stopnia trzeciego wykazana modulo $2$ | `aa:prz:cubic-mod2-irreducibility`
+- 707: przyklad — Dlaczego trzeba zachować stopień przy redukcji | `aa:prz:modp-leading-coefficient-necessary`
+- 725: twierdzenie — Twierdzenie o pierwiastkach wymiernych | `aa:tw:rational-root`
+- 751: przyklad — Od listy kandydatów do pełnego rozkładu | `aa:prz:rational-root-cubic`
+- 772: przyklad — Brak pierwiastków wymiernych nie wystarcza w stopniu czwartym | `aa:prz:rational-root-insufficient`
+- 790: definicja — Pierścień wielomianów wielu zmiennych | `aa:def:multi-polynomial`
+- 805: twierdzenie — Pierścień współrzędnych paraboli | `aa:tw:parabola-quotient`
+- 836: przyklad — Równania opisujące ten sam zbiór nie muszą dawać tych samych pierścieni | `aa:prz:poly-nilpotent-double`
+- 852: uwaga — Przejście do teorii Galois | `aa:uw:poly-galois`
+
+### AA-12
+
+- 27: definicja — Pierwiastnik ideału | `aa:def:ideal-radical`
+- 40: twierdzenie — Pierwiastnik ideału jest ideałem | `aa:tw:radical-ideal`
+- 77: twierdzenie — Pierwiastnik iloczynu i przecięcia ideałów | `aa:tw:radical-product`
+- 94: stwierdzenie — Nilradykał i pierścienie zredukowane | `aa:st:nilradical-reduced`
+- 116: przyklad — Trzy ideały opisujące podobne równania | `aa:prz:radical-examples`
+- 138: przyklad — Nilradykał pierścienia $\mathbb Z/12\mathbb Z$ | `aa:prz:nilradical-z12`
+- 168: lemat — Ideał pierwszy rozłączny ze zbiorem multiplikatywnym | `aa:lem:prime-avoid-S`
+- 210: twierdzenie — Pierwiastnik ideału jako przecięcie ideałów pierwszych | `aa:tw:radical-intersection-primes`
+- 240: uwaga — Interpretacja geometryczna | `aa:uw:radical-geometry`
+- 256: przyklad — Dlaczego ciało algebraicznie domknięte ma znaczenie | `aa:prz:real-zero-set-not-radical`
+- 275: definicja — Zbiór multiplikatywny | `aa:def:multiplicative-set`
+- 293: przyklad — Zawodność naiwnej relacji na ułamkach | `aa:prz:naive-local-relation`
+- 309: definicja — Lokalizacja pierścienia | `aa:def:localization`
+- 328: twierdzenie — Poprawność konstrukcji lokalizacji | `aa:tw:localization-well-defined`
+- 398: stwierdzenie — Kiedy element staje się zerem? | `aa:st:local-zero-kernel`
+- 420: przyklad — Lokalizacja liczb całkowitych | `aa:prz:local-z`
+- 445: twierdzenie — Własność uniwersalna lokalizacji | `aa:tw:localization-universal`
+- 478: definicja — Rozszerzenie ideału do lokalizacji | `aa:def:ideal-extension-local`
+- 491: lemat — Rozszerzenie ideału jest ideałem | `aa:lem:local-ideal-is-ideal`
+- 508: lemat — Przynależność do rozszerzenia ideału | `aa:lem:local-ideal-membership`
+- 532: twierdzenie — Kontrakcja rozszerzonego ideału i nasycenie | `aa:tw:localization-saturation`
+- 559: przyklad — Nasycenie może powiększyć ideał | `aa:prz:localization-saturation-z`
+- 572: twierdzenie — Pierwiastnik ideału a lokalizacja | `aa:tw:localization-radical`
+- 606: przyklad — Pierwiastniki po odwróceniu dwójki | `aa:prz:localization-radical-example`
+- 631: twierdzenie — Odpowiedniość ideałów pierwszych przy lokalizacji | `aa:tw:prime-local-correspondence`
+- 679: definicja — Pierścień lokalny | `aa:def:local-ring`
+- 692: twierdzenie — Lokalizacja w ideale pierwszym jest pierścieniem lokalnym | `aa:tw:localization-at-prime`
+- 722: twierdzenie — Ciało reszt lokalizacji | `aa:tw:localization-residue-field`
+- 783: przyklad — Pierścień liczb wymiernych o mianownikach niepodzielnych przez $5$ | `aa:prz:z-local-five`
+- 798: przyklad — Lokalizacja wielomianów w ideale $(x)$ | `aa:prz:local-kxy`
+- 841: uwaga — Sprostowanie dotyczące pierścieni z dzielnikami zera | `aa:uw:localization-zerodivisors`
+- 862: definicja — Pierścień noetherowski | `aa:def:noetherian-ring-intro`
+- 872: twierdzenie — Warunek łańcucha i skończone generowanie ideałów | `aa:tw:noetherian-acc`
+- 913: przyklad — Pierścienie noetherowskie i nie-noetherowskie | `aa:prz:noetherian-example`
+- 939: uwaga — Dalsza kolejność pojęć | `aa:uw:ring-further`
+
+### AA-13
+
+- 28: definicja — Pierścień noetherowski | `aa:def:noether-full`
+- 40: lemat — Maksymalny element rodziny ideałów | `aa:lem:noether-max-ideal-family`
+- 58: twierdzenie — Ilorazy pierścieni noetherowskich | `aa:tw:noether-quotients`
+- 78: twierdzenie — Lokalizacje pierścieni noetherowskich | `aa:tw:noether-localizations`
+- 100: przyklad — Pierścień lokalny uzyskany z wielomianów | `aa:prz:noether-local-ring`
+- 154: definicja — Moduł skończenie generowany | `aa:def:noether-fg-module`
+- 165: lemat — Podmoduły modułów wolnych skończonej rangi | `aa:lem:noether-submodules-free`
+- 193: twierdzenie — Podmoduły modułów skończenie generowanych | `aa:tw:noether-submodules-fg`
+- 213: przyklad — Dlaczego wymagana jest noetherowskość | `aa:prz:noether-need`
+- 229: twierdzenie — Skończone prezentacje modułów | `aa:tw:noether-finite-presentation`
+- 257: przyklad — Prezentacja modułu $\mathbb Z/6\mathbb Z$ | `aa:prz:noether-finite-presentation-z6`
+- 280: twierdzenie — Twierdzenie Hilberta o bazie | `aa:tw:hilbert-basis`
+- 351: wniosek — Pierścienie wielomianów skończenie wielu zmiennych | `aa:wn:hilbert-finite-vars`
+- 369: przyklad — Skończone generowanie nie oznacza jednego generatora | `aa:prz:hilbert-not-pid`
+- 380: twierdzenie — Noetherowskość algebr skończonych jako moduły | `aa:tw:noether-module-finite-algebra`
+- 407: przyklad — Podalgebra generowana przez $t^2$ i $t^3$ | `aa:prz:noether-cusp-algebra`
+- 432: przyklad — Dlaczego same współczynniki wiodące nie wystarczają | `aa:prz:noether-leading-coefficients-example`
+- 457: definicja — Ideał pierwotny | `aa:def:primary-ideal`
+- 466: lemat — Pierwiastnik ideału pierwotnego | `aa:lem:primary-radical-prime`
+- 485: przyklad — Rozkład ideału na ideały pierwotne | `aa:prz:primary-decomposition-explicit`
+
+### AA-14
+
+- 18: definicja — Pierścień artinowski | `aa:def:artinian-ring`
+- 29: przyklad — Pierścienie skończone, ciała i liczby całkowite | `aa:prz:artin-basic`
+- 47: lemat — Ilorazy pierścieni artinowskich | `aa:lem:artin-quotient`
+- 64: twierdzenie — Dziedzina całkowitości artinowska jest ciałem | `aa:tw:artin-domain-field`
+- 82: wniosek — Ideały pierwsze pierścienia artinowskiego | `aa:wn:artin-primes-maximal`
+- 98: definicja — Radykał Jacobsona | `aa:def:jacobson-radical`
+- 126: twierdzenie — Kryterium jednostek dla radykału Jacobsona | `aa:tw:jacobson-unit-criterion`
+- 154: twierdzenie — Charakterystyka pierścieni lokalnych | `aa:tw:local-nonunits`
+- 182: przyklad — Lokalna algebra z elementami nilpotentnymi | `aa:prz:local-artin-examples`
+- 214: twierdzenie — Skończenie wiele ideałów maksymalnych | `aa:tw:artin-finite-maximals`
+- 242: twierdzenie — Nilpotentność radykału Jacobsona | `aa:tw:artin-jacobson-nilpotent`
+- 282: wniosek — Iloraz przez radykał Jacobsona | `aa:wn:artin-semisimple-quotient`
+- 305: twierdzenie — Rozkład na pierścienie artinowskie lokalne | `aa:tw:artin-local-product`
+- 373: przyklad — Rozkład pierścienia $\mathbb Z/12\mathbb Z$ | `aa:prz:artin-z12`
+- 423: lemat — Moduły artinowskie nad skończonym iloczynem ciał | `aa:lem:artin-mod-over-fields`
+- 456: twierdzenie — Pierścień artinowski jest noetherowski | `aa:tw:artin-implies-noether`
+- 514: twierdzenie — Lemat Nakayamy dla pierścienia lokalnego | `aa:tw:nakayama-local`
+- 550: wniosek — Wersja Nakayamy z podmodułem | `aa:wn:nakayama-submodule`
+- 571: twierdzenie — Minimalna liczba generatorów modułu | `aa:tw:nakayama-minimal-generators`
+- 608: przyklad — Różnica między bazą a generatorami modułu | `aa:prz:nakayama-example`
+- 635: twierdzenie — Lemat Nakayamy dla radykału Jacobsona | `aa:tw:nakayama-jacobson-general`
+- 663: przyklad — Skończone generowanie jest niezbędne | `aa:prz:nakayama-non-fg-counterexample`
+- 697: przyklad — Dwuwymiarowa przestrzeń generatorów ideału | `aa:prz:nakayama-two-generators-square-zero`
+- 733: uwaga — Przejście do szerszej teorii modułów | `aa:uw:artin-to-modules`
+
+### ALG-00
+
+- 27: przyklad — Trzy rodzaje arytmetyki | bez etykiety
+- 49: przyklad — Równania i funkcje | bez etykiety
+- 71: definicja — Pierścień | `def:pierscien`
+- 94: uwaga — Dlaczego rozdzielamy aksjomaty? | bez etykiety
+- 102: lemat — Podstawowe reguły rachunku | `lem:reguly`
+- 119: definicja — Podpierścień | bez etykiety
+- 130: przyklad — Łańcuch podpierścieni | bez etykiety
+- 155: stwierdzenie | `st:modulo`
+- 205: przyklad — Pierścień wielomianów | bez etykiety
+- 218: uwaga — Wielomian formalny a funkcja wielomianowa | `uw:formalna-funkcja`
+- 246: przyklad — Pierścień funkcji | bez etykiety
+- 256: przyklad — Iloczyn pierścieni | bez etykiety
+- 264: przyklad — Pierścień macierzy — przykład ostrzegawczy | bez etykiety
+- 278: definicja — Jednostka, dzielnik zera, element nilpotentny | bez etykiety
+- 292: stwierdzenie | bez etykiety
+- 306: przyklad — Które klasy modulo $n$ są odwracalne? | bez etykiety
+- 315: lemat — Tożsamość Bézouta dla liczb całkowitych | `lem:bezout-int`
+- 340: twierdzenie — Jednostki modulo $n$ | `tw:jednostki-mod`
+- 356: uwaga — Skąd bierze się tożsamość Bézouta? | bez etykiety
+- 364: definicja — Dziedzina całkowitości i ciało | `def:dziedzina-cialo`
+- 376: stwierdzenie — Skracanie w dziedzinie | bez etykiety
+- 387: twierdzenie — Skończona dziedzina jest ciałem | `tw:skonczona`
+- 401: wniosek | bez etykiety
+- 414: przyklad — Nilpotentność nie jest tym samym co bycie dzielnikiem zera | bez etykiety
+- 426: lemat — Nilpotentność i odwracalność | bez etykiety
+- 440: definicja — Charakterystyka | bez etykiety
+- 449: przyklad | bez etykiety
+- 457: stwierdzenie | bez etykiety
+- 473: definicja — Homomorfizm pierścieni | bez etykiety
+- 486: stwierdzenie | bez etykiety
+- 502: definicja — Jądro i obraz | bez etykiety
+- 508: przyklad — Redukcja modulo $n$ | bez etykiety
+- 517: przyklad — Podstawienie do wielomianu | bez etykiety
+- 529: uwaga — Dlaczego jądro jest ważniejsze od samego wzoru? | bez etykiety
+- 542: definicja — Ideał | bez etykiety
+- 558: przyklad — Dlaczego $2\Z$ jest ideałem | bez etykiety
+- 565: stwierdzenie — Test właściwości ideału | bez etykiety
+- 577: definicja — Ideał generowany przez zbiór | bez etykiety
+- 584: stwierdzenie — Jawny opis generowania | bez etykiety
+- 603: przyklad — Dwa generatory mogą być potrzebne | bez etykiety
+- 612: stwierdzenie — Suma, przecięcie i iloczyn ideałów | bez etykiety
+- 635: przyklad — Przecięcie nie musi równać się iloczynowi | bez etykiety
+- 642: definicja — Ideały współmaksymalne | bez etykiety
+- 647: stwierdzenie | bez etykiety
+- 661: definicja — Pierścień ilorazowy | bez etykiety
+- 670: twierdzenie — Poprawność konstrukcji ilorazowej | `tw:iloraz`
+- 701: przyklad — Dlaczego podgrupa addytywna nie wystarczy | bez etykiety
+- 710: definicja — Rzutowanie kanoniczne | bez etykiety
+- 716: stwierdzenie | bez etykiety
+- 728: twierdzenie — Pierwsze twierdzenie o izomorfizmie | `tw:izo`
+- 770: przyklad — Wartość wielomianu i iloraz | bez etykiety
+- 788: twierdzenie — Odpowiedniość ideałów | `tw:odp-idealow`
+- 816: przyklad — Wszystkie ideały $\Z/12\Z$ | bez etykiety
+- 854: twierdzenie — Chińskie twierdzenie o resztach | `tw:crt`
+- 896: przyklad — Rozkład $\Z/12\Z$ | bez etykiety
+- 913: uwaga — Idea geometryczna | bez etykiety
+- 923: definicja — Ideał pierwszy | bez etykiety
+- 929: definicja — Ideał maksymalny | bez etykiety
+- 936: uwaga — Dwa różne znaczenia słowa „pierwszy” | bez etykiety
+- 943: twierdzenie — Kryterium ilorazowe | `tw:kryterium`
+- 978: wniosek | bez etykiety
+- 987: przyklad — Ideały w $\Z$ | bez etykiety
+- 1006: przyklad — Różnica między jednym a dwiema zmiennymi | bez etykiety
+- 1026: definicja — Pierwiastnik ideału | bez etykiety
+- 1034: twierdzenie | `tw:pierwiastek`
+- 1064: przyklad — Podwójny punkt | bez etykiety
+- 1085: definicja — Stopień wielomianu | bez etykiety
+- 1093: stwierdzenie — Stopień iloczynu | bez etykiety
+- 1106: uwaga | bez etykiety
+- 1112: twierdzenie — Dzielenie z resztą | `tw:dzielenie`
+- 1141: przyklad — Dzielenie w praktyce | bez etykiety
+- 1153: wniosek — Twierdzenie o reszcie i czynniku | bez etykiety
+- 1164: twierdzenie — Ograniczenie liczby pierwiastków | `tw:korzenie`
+- 1183: uwaga | bez etykiety
+- 1192: definicja — Podzielność i element nierozkładalny | bez etykiety
+- 1201: stwierdzenie — Ideały w {$k[x]$} są główne | `st:kx-glowne`
+- 1225: twierdzenie — Tożsamość Bézouta dla wielomianów | `tw:bezout-pol`
+- 1242: przyklad — Obliczenie NWD wielomianów | bez etykiety
+- 1251: twierdzenie — Ideały maksymalne w {$k[x]$} | `tw:irreducible`
+- 1279: przyklad — Konstrukcja ciała liczb zespolonych | bez etykiety
+- 1305: stwierdzenie — Podstawienie do punktu | `st:eval-point`
+- 1339: uwaga — Co wynika, a co jeszcze nie wynika? | bez etykiety
+- 1350: przyklad — Parabola i jej pierścień | `pr:parabola`
+- 1413: przyklad — Dwie osie i iloraz przez $(xy)$ | bez etykiety
+- 1449: przyklad — Pierścień wielomianów w dwóch zmiennych nie jest pierścieniem ideałów głównych | bez etykiety
+- 1509: uwaga — Granica dotychczasowej teorii | bez etykiety
+- 1562: definicja — Pierścień z jednoznacznym rozkładem | bez etykiety
+- 1579: lemat — Lemat Gaussa | `lem:gauss-ufd`
+- 1640: twierdzenie — Pierścienie wielomianów są UFD | `tw:polynomial-UFD`
+- 1740: uwaga — Dlaczego potrzebujemy tego twierdzenia? | bez etykiety
+
+### ALG-04
+
+- 61: definicja — Zbiór multiplikatywny | bez etykiety
+- 68: definicja — Lokalizacja | `def:loc`
+- 81: uwaga — Po co czynnik $u$? | bez etykiety
+- 102: stwierdzenie — Poprawność konstrukcji | `st:loc-popr`
+- 137: twierdzenie — Własność uniwersalna lokalizacji | `tw:loc-up`
+- 166: przyklad — Trzy lokalizacje tych samych liczb całkowitych | bez etykiety
+- 194: definicja | bez etykiety
+- 203: twierdzenie — Lokalizacja przy ideale pierwszym jest lokalna | `tw:Ap-local`
+- 231: uwaga — Pierścień lokalny | bez etykiety
+- 247: przyklad — Dwie funkcje w jednym punkcie | bez etykiety
+- 269: twierdzenie — Ideały i lokalizacja | `tw:idealy-loc`
+- 322: definicja — Moduł | bez etykiety
+- 337: przyklad — Moduł nie jest zwykle przestrzenią wektorową | bez etykiety
+- 368: definicja — Generatory i relacje | bez etykiety
+- 377: przyklad — Relacje mają znaczenie geometryczne | bez etykiety
+- 405: definicja — Lokalizacja modułu | bez etykiety
+- 423: twierdzenie — Lokalizacja zachowuje dokładność | `tw:loc-exact`
+- 446: uwaga — Dlaczego to ważne? | bez etykiety
+- 469: definicja | bez etykiety
+- 486: twierdzenie — Własności modułów noetherowskich | `tw:noeth-mod`
+- 521: lemat — Lemat Nakayamy---wersja podstawowa | `lem:nakayama`
+- 544: wniosek — Minimalna liczba generatorów | `wn:generatory-local`
+- 563: uwaga — Ostrożnie z hipotezą skończonej generacji | bez etykiety
+- 594: definicja — Iloczyn tensorowy modułów | bez etykiety
+- 608: stwierdzenie — Konstrukcja iloczynu tensorowego | bez etykiety
+- 642: stwierdzenie — Iloczyn tensorowy z modułem wolnym | bez etykiety
+- 658: definicja — Moduł płaski | bez etykiety
+- 667: przyklad — Dlaczego płaskość nie jest automatyczna? | bez etykiety
+- 694: uwaga — Związek z geometrią | bez etykiety
+- 731: twierdzenie — Lokalizacja jako płaski moduł | `tw:lokalizacja-plaska`
+- 780: przyklad — Co oznacza płaskość geometrycznie? | bez etykiety
+- 818: definicja — Element całkowity | bez etykiety
+- 829: przyklad — Dlaczego moniczność jest ważna? | bez etykiety
+- 840: twierdzenie — Kryterium skończonego modułu | `tw:integrality-module`
+- 876: uwaga | bez etykiety
+- 898: definicja — Pierścień normalny | bez etykiety
+- 908: przyklad — Normalizacja ostrza---rachunek | `prz:normalizacja-ostrza`
+- 953: definicja — Ideał prymarny | bez etykiety
+- 961: stwierdzenie — Pierwiastek ideału prymarnego jest pierwszy | bez etykiety
+- 980: przyklad — Punkt i punkt pogrubiony | bez etykiety
+- 1005: twierdzenie — Rozkład prymarny ideałów wielomianowych | `tw:primary-kx`
+- 1055: uwaga — Czego nie wolno wywnioskować z przykładu | bez etykiety
+- 1075: twierdzenie — Lemat normalizacyjny Noether, wersja dla ciał nieskończonych | `tw:noether-norm`
+- 1134: uwaga — Co dokładnie wynika z normalizacji? | bez etykiety
+- 1155: definicja — Wymiar Krulla | bez etykiety
+- 1165: przyklad — Punkty, krzywe i powierzchnie | bez etykiety
+- 1202: lemat — Całkowitość nad ciałem | `lem:integral-field`
+- 1217: twierdzenie — Istnienie ideału leżącego nad danym: lying over | `tw:lying-over`
+- 1254: twierdzenie — Nieporównywalność: incomparability | `tw:incomparability`
+- 1285: twierdzenie — Przedłużanie łańcuchów: going up | `tw:going-up`
+- 1304: wniosek — Zachowanie wymiaru Krulla | `wn:dim-integral`
+- 1327: twierdzenie — Wymiar a liczba niezależnych parametrów | `tw:dim-trdeg`
+- 1391: przyklad — Łańcuchy ideałów a obiekty geometryczne | bez etykiety
+- 1410: przyklad — Normalizacja nie zmienia wymiaru | bez etykiety
+- 1428: definicja — Pierścień regularny w wymiarze jeden | bez etykiety
+- 1438: lemat — Jednowymiarowy pierścień regularny ma parametr | `lem:param-local`
+- 1455: twierdzenie — Od parametru do wartościowania | `tw:dvr`
+- 1515: wniosek — Lokalny pierścień gładkiej krzywej | `wn:krzywa-dvr`
+- 1539: uwaga — Zakres wyniku | bez etykiety
+- 1585: definicja — Presnop zbiorów | bez etykiety
+- 1609: definicja — Snop | `def:snop`
+- 1655: przyklad — Podstawowe snopy | bez etykiety
+- 1686: przyklad — Presnop, który nie jest snopem | `prz:presheaf-not-sheaf`
+- 1714: definicja — Źdźbło | `def:stalk`
+- 1726: stwierdzenie | bez etykiety
+- 1755: przyklad — Dwa różne wzory, ten sam kiełek | bez etykiety
+- 1775: twierdzenie — Równość kiełków wykrywa równość sekcji | `tw:germ-zero`
+- 1793: definicja — Spektrum | `ga:def:prime-spectrum`
+- 1819: stwierdzenie — Rachunek zbiorów podstawowo otwartych | bez etykiety
+- 1849: uwaga — Nowe punkty w porównaniu z $k^n$ | bez etykiety
+- 1876: definicja — Snop strukturalny na bazie | `def:O-Spec`
+- 1910: twierdzenie — Dlaczego ta konstrukcja jest snopem | `tw:structural-sheaf`
+- 2013: definicja — Przestrzeń upierścieniona | `ga:def:ringed-space`
+- 2022: definicja — Przestrzeń lokalnie upierścieniona | `ga:def:locally-ringed-space`
+- 2035: definicja — Morfizm przestrzeni upierścienionych | `ga:def:ringed-space-morphism`
+- 2048: definicja — Morfizm przestrzeni lokalnie upierścienionych | `ga:def:locally-ringed-space-morphism`
+- 2068: przyklad — Przestrzenie upierścienione i lokalnie upierścienione | bez etykiety
+- 2099: definicja — Schemat afiniczny i schemat | `ga:def:scheme`
+- 2111: uwaga — Dlaczego w ogóle wspominamy o schematach? | bez etykiety
+- 2126: definicja — Snop modułów | bez etykiety
+- 2146: przyklad — Snop modułu | bez etykiety
+- 2174: przyklad — Wiązka liniowa o niebanalnym sklejaniu | bez etykiety
+- 2243: definicja — Grupa Picarda | bez etykiety
+- 2271: uwaga — Iloczyn tensorowy: wystarczające przypomnienie | bez etykiety
+- 2318: definicja — Krzywa i ciało funkcji | bez etykiety
+- 2333: przyklad — Ciało funkcji paraboli i ostrza kubicznego | bez etykiety
+- 2356: definicja — Rząd zera lub bieguna | `def:ord`
+- 2380: stwierdzenie — Arytmetyka rzędów | bez etykiety
+- 2398: przyklad — Punkt w nieskończoności na prostej rzutowej | bez etykiety
+- 2423: definicja — Dywizor Weila na gładkiej krzywej | bez etykiety
+- 2435: definicja — Dywizor funkcji i równoważność liniowa | bez etykiety
+- 2454: uwaga — Dlaczego dywizor ma skończony nośnik? | bez etykiety
+- 2469: przyklad — Dywizor funkcji na $\PP^1$ | bez etykiety
+- 2494: definicja — Przestrzeń funkcji o ograniczonych biegunach | bez etykiety
+- 2513: stwierdzenie — Liniowo równoważne dywizory | bez etykiety
+- 2527: definicja — Snop dywizora | `def:O-D`
+- 2576: twierdzenie — Snop dywizora jest wiązką liniową | `tw:O-D-invertible`
+- 2639: twierdzenie — Dywizory i grupa Picarda | `tw:Pic-div`
+- 2705: uwaga — Dlaczego gładkość jest ważna? | bez etykiety
+- 2735: definicja — Różniczka uniwersalna | bez etykiety
+- 2752: stwierdzenie — Różniczki w pierścieniu ilorazowym | `st:kahler`
+- 2785: przyklad — Dlaczego kryterium Jacobiego wykrywa osobliwość? | bez etykiety
+- 2813: definicja — Snop różniczek i dywizor kanoniczny | bez etykiety
+- 2882: przyklad — Różniczka $dt$ na prostej rzutowej | bez etykiety
+- 2907: definicja — Kohomologia Čecha dla pokrycia dwoma zbiorami | bez etykiety
+- 2923: uwaga — Czym są ogólne grupy $H^i$? | bez etykiety
+- 2954: stwierdzenie — Dwuelementowe pokrycie afiniczne krzywej | bez etykiety
+- 2988: twierdzenie — Skończoność i znikanie kohomologii krzywej | `tw:curve-coh`
+- 3020: definicja — Charakterystyka Eulera i rodzaj | bez etykiety
+- 3032: lemat — Zmiana dywizora o punkt | `lem:exact-point`
+- 3076: twierdzenie — Riemann--Roch w postaci Eulera | `tw:rr-euler`
+- 3145: wniosek — Dywizory główne mają stopień zero | `wn:div-zero`
+- 3161: twierdzenie — Dualność Serre'a dla krzywych | `tw:serre-curve`
+- 3176: uwaga — Zakres dowodu dualności | bez etykiety
+- 3203: twierdzenie — Riemann--Roch w klasycznej postaci | `tw:rr`
+- 3231: wniosek — Stopień dywizora kanonicznego | `wn:degK`
+- 3247: wniosek — Dywizory dużego stopnia | bez etykiety
+- 3266: twierdzenie — Kohomologia $\mathcal O_{\PP^1}(n)$ | `tw:p1-coh`
+- 3322: przyklad — Wzór Riemanna--Rocha dla funkcji racjonalnych | bez etykiety
+- 3377: twierdzenie — Adjunkcja dla gładkiej krzywej płaskiej | `tw:adjunction-plane`
+- 3465: twierdzenie — Rodzaj gładkiej krzywej płaskiej | `tw:plane-genus`
+- 3483: przyklad — Stopień gładkiej krzywej płaskiej określa topologię | bez etykiety
+- 3522: uwaga — Jaka jest różnica między dwoma wzorami na rodzaj? | bez etykiety
+- 3538: definicja — Krzywa eliptyczna | bez etykiety
+- 3573: przyklad — Sprawdzenie gładkości | bez etykiety
+- 3604: twierdzenie — Punkty krzywej eliptycznej tworzą grupę | `tw:elliptic-group`
+- 3649: przyklad — Skąd bierze się rysunkowa reguła siecznych? | bez etykiety
+- 3716: stwierdzenie — Wzory na sumę punktów | bez etykiety
+- 3769: definicja — Indeks rozgałęzienia | bez etykiety
+- 3801: twierdzenie — Riemann--Hurwitz, charakterystyka zero | `tw:RH`
+- 3905: przyklad — Dlaczego krzywe hipereliptyczne mają zadany rodzaj? | bez etykiety
+- 3982: definicja — Residuum różniczki wymiernej w punkcie skończonym | bez etykiety
+- 4018: przyklad — Residua obliczane bez całkowania | bez etykiety
+- 4040: definicja — Residuum w nieskończoności | bez etykiety
+- 4050: przyklad — Znaki w nieskończoności | bez etykiety
+- 4074: twierdzenie — Suma residuów na $\PP^1$ | `tw:sum-res-p1`
+- 4127: uwaga — Dlaczego ten rachunek nie jest jeszcze dowodem ogólnego twierdzenia o residuach? | bez etykiety
+- 4147: twierdzenie — Jawna dualność na prostej rzutowej | `tw:serre-p1-explicit`
+- 4206: przyklad — Cały rachunek dla $n=-4$ | bez etykiety
+- 4247: uwaga — Dlaczego pojawia się $-2$? | bez etykiety
+- 4280: twierdzenie — Wymiary $L(mO)$ na krzywej rodzaju jeden | `tw:ell-poles`
+- 4300: wniosek — Luka w możliwych rzędach biegunów | bez etykiety
+- 4339: przyklad — Krzywa Weierstrassa: konkretna baza przestrzeni funkcji o ograniczonym biegunie | `prz:weierstrass-LmO`
+- 4457: przyklad — Podwójne nakrycie prostej z czterema punktami rozgałęzienia | bez etykiety
+- 4495: przyklad — Dlaczego do równań osobliwych używamy normalizacji? | bez etykiety
+- 4542: uwaga — Co zostało udowodnione, a co nadal jest narzędziem zewnętrznym? | bez etykiety
+- 4570: definicja — Kompleks Čecha skończonego pokrycia | bez etykiety
+- 4602: lemat — Dlaczego $d^{q+1}d^q=0$? | bez etykiety
+- 4620: stwierdzenie — Sekcje globalne jako zerowa kohomologia | bez etykiety
+- 4633: przyklad — Trzy części pokrycia i warunek na trójkrotne przecięcie | bez etykiety
+- 4682: uwaga — Dlaczego nie wystarczy policzyć dowolnego pokrycia? | bez etykiety
+- 4703: twierdzenie — Dokładny kompleks lokalizacji | `tw:affine-cech-exact`
+- 4791: wniosek — Znikanie wyższej kohomologii Čecha na pokryciu afinicznym | bez etykiety
+- 4805: uwaga — Przejście do rzeczywistej kohomologii snopa | bez etykiety
+- 4822: przyklad — Dlaczego funktor sekcji globalnych nie jest prawostronnie dokładny? | bez etykiety
+- 4884: definicja — Residuum meromorficznej formy | bez etykiety
+- 4911: twierdzenie — Globalne twierdzenie o sumie residuów | `tw:residue-general`
+- 4970: wniosek — Stopień dywizora funkcji meromorficznej raz jeszcze | bez etykiety
+- 4990: przyklad — Krzywa eliptyczna i regularność różniczki | bez etykiety
+- 5037: definicja — Część główna w punkcie | bez etykiety
+- 5050: przyklad — Przeszkoda w wyznaczeniu funkcji o zadanym biegunie | bez etykiety
+- 5078: twierdzenie — Residua wykrywają konieczny warunek realizacji części głównych | bez etykiety
+- 5104: przyklad — Dlaczego prosty biegun na torusie nie istnieje — dowód z residuów | bez etykiety
+- 5140: uwaga — Co dodaje pełna dualność Serre'a? | bez etykiety
+- 5158: stwierdzenie — Parowanie Čecha i residuów na krzywej zespolonej | `st:cech-res-pairing`
+- 5197: uwaga — Dlaczego to jest model ogólnej dualności? | bez etykiety
+- 5249: uwaga — Czego wymaga przejście od analizy do geometrii algebraicznej? | bez etykiety
+- 5270: twierdzenie — Dlaczego teoria Hodge'a daje niezdegenerowanie | `tw:serre-hodge-dependent`
+- 5355: przyklad — Trzy różne typy wiedzy o dualności | bez etykiety
+- 5384: definicja — Snop części głównych ograniczonych dywizorem | bez etykiety
+- 5417: twierdzenie — Mittag--Leffler na gładkiej krzywej zespolonej | `tw:mittag-curve`
+- 5518: przyklad — Sfera i torus: dwa odmienne wyniki dla prostego bieguna | bez etykiety
+- 5638: uwaga — Dwie różne dziedziny całkowania | bez etykiety
+- 5665: twierdzenie — Wzór Cauchy'ego na polidysku | `tw:ga4-polydisc-cauchy`
+- 5700: wniosek — Wzór na współczynnik Taylora | `wn:ga4-monomial-res`
+- 5727: przyklad — Residuowe odczytywanie współczynników | bez etykiety
+- 5781: definicja — Residuum lokalne Grothendiecka | `def:ga4-groth-res`
+- 5816: uwaga — Co jest twierdzeniem, a co definicją? | bez etykiety
+- 5831: twierdzenie — Proste wspólne zero: wzór jakobianowy | `tw:ga4-jac-res`
+- 5865: przyklad — Jakobian i znak residuum | bez etykiety
+- 5896: twierdzenie — Wzór jednomianowy dla residuum | `tw:ga4-res-monomial`
+- 5923: przyklad — Jakobian znika, lecz residuum nie | bez etykiety
+- 5953: twierdzenie — Twierdzenie o transformacji residuum — wynik zewnętrzny | `tw:ga4-res-transform`
+- 5972: uwaga — Dlaczego trzeba uważać na kierunek wzoru? | bez etykiety
+- 5995: przyklad — Nietrywialne przecięcie zdegenerowane | `prz:ga4-res-degenerate`
+- 6040: stwierdzenie — Anulowanie ideału w liczniku | `st:ga4-res-annihilates`
+- 6078: uwaga — Dalsza lokalna dualność | bez etykiety
+- 6115: definicja — Lokalne residuum Poincarégo | `def:ga4-poincare-res`
+- 6154: przyklad — Residuum wzdłuż paraboli | bez etykiety
+- 6183: uwaga — Związek z adjunkcją | bez etykiety
+- 6205: przyklad — Cztery wspólne zera i suma jakobianowa | `prz:ga4-four-residues`
+- 6243: twierdzenie — Wersja Eulera--Jacobiego — wynik zewnętrzny | `tw:ga4-euler-jacobi`
+- 6257: uwaga — Dlaczego pojawia się warunek w nieskończoności? | bez etykiety
+- 6267: przyklad — Sprawdzenie progu stopnia | bez etykiety
+- 6310: uwaga — Świadome granice zakresu | bez etykiety
+
+Następnie: pełne porównanie AA-16–24 z ALG-01/16–18 i właścicielami CAT-23/24; archiwa, mapa zależności i odsyłaczy na poziomie wyników. Nie aktywowano AP ani nie zmieniano statusów.

@@ -1,0 +1,656 @@
+\chapter{Szerokość drzewowa, ścieżkowa i gałęziowa}
+\label{ch:gw-treewidth}
+
+W rozdziale \ref{ch:gw-graph-classes} przedstawiliśmy
+reprezentację grafów cięciwowych za pomocą poddrzew.
+Teraz wykorzystamy drzewo do opisu także grafów
+niecięciwowych, przechowując lokalne informacje
+w niewielkich zbiorach wierzchołków. Pozwoli to
+zdefiniować szerokość drzewową, ścieżkową i gałęziową
+oraz znaleźć separatory. Metodę programowania dynamicznego
+przy zadanej dekompozycji omówimy w tomie o algorytmach.
+
+\section{Dekompozycje drzewowe i szerokość}
+\label{sec:gw-tree-decomposition}
+
+\begin{definicja}[Dekompozycja drzewowa]
+\label{def:gw-tree-decomposition}
+Niech $G=(V,E)$ będzie skończonym grafem prostym,
+$T$ skończonym niepustym drzewem,
+a dla każdego $t\in V(T)$ niech $X_t\subseteq V$.
+Rodzinę $(T,(X_t)_{t\in V(T)})$ nazywamy
+dekompozycją drzewową grafu $G$, gdy:
+\begin{enumerate}[label=(\roman*)]
+\item $\bigcup_{t\in V(T)}X_t=V$;
+\item dla każdej krawędzi $uv\in E$ istnieje
+$t\in V(T)$ z $\{u,v\}\subseteq X_t$;
+\item dla każdego $v\in V$ zbiór
+$T_v=\{t\in V(T):v\in X_t\}$ jest niepusty
+i indukuje spójny podgraf drzewa $T$.
+\end{enumerate}
+Zbiory $X_t$ nazywamy workami dekompozycji.
+Jej szerokością nazywamy
+$\max_{t\in V(T)}|X_t|-1$,
+a szerokością drzewową grafu $G$, oznaczaną
+$\operatorname{tw}(G)$, minimum szerokości
+po wszystkich dekompozycjach drzewowych.
+Dla grafu zerowego przyjmujemy
+$\operatorname{tw}(G)=-1$ (jednowierzchołkowe
+drzewo z pustym workiem).
+\end{definicja}
+
+Warunek (iii) jest istotny: jeśli ten sam wierzchołek
+należy do dwóch worków, to należy także
+do każdego worka na jedynej ścieżce między nimi
+w drzewie $T$. Worki mogą być puste lub się powtarzać.
+Każdy graf ma dekompozycję z jednym workiem $V$,
+więc dla grafu niepustego o $n$ wierzchołkach
+$0\leq\operatorname{tw}(G)\leq n-1$;
+minimum istnieje jako najmniejsza liczba całkowita
+z niepustego zbioru wartości szerokości.
+
+\begin{lemat}[Każda klika mieści się w jednym worku]
+\label{lem:gw-treewidth-clique}
+Niech $(T,(X_t))$ będzie dekompozycją drzewową
+grafu $G$. Dla każdej kliki $C\subseteq V$
+istnieje $t\in V(T)$ z $C\subseteq X_t$.
+W szczególności dla $G\ne G_0$ zachodzi
+$\operatorname{tw}(G)\geq\omega(G)-1$.
+\end{lemat}
+\begin{proof}
+Dla niepustej kliki $C$ rozpatrujemy poddrzewa
+$T_v$ dla $v\in C$. Każde dwa się przecinają
+na mocy warunku (ii), ponieważ ich wierzchołki
+w $G$ są sąsiednie. Z lematu Helly'ego
+dla poddrzew \ref{lem:gw-subtree-helly}
+istnieje wspólny punkt $t$ wszystkich $T_v$,
+czyli każdy $v\in C$ należy do $X_t$.
+Dla kliki pustej wybieramy dowolny węzeł $T$.
+Jeżeli $C$ ma największą moc, szerokość
+każdej dekompozycji jest co najmniej $|C|-1$.
+\end{proof}
+
+\begin{przyklad}[Szerokość grafu pełnego i drzewa]
+Dla $K_n$, $n\geq1$, lemat \ref{lem:gw-treewidth-clique}
+daje $\operatorname{tw}(K_n)\geq n-1$,
+a jeden worek $V(K_n)$ daje przeciwne oszacowanie.
+Zatem $\operatorname{tw}(K_n)=n-1$.
+
+Dla niepustego drzewa $G$ zakorzeńmy je w $r$
+i przyjmijmy $T=G$, worek $X_r=\{r\}$
+oraz dla $v\ne r$ worek $X_v=\{v,p(v)\}$,
+gdzie $p(v)$ jest jego rodzicem. Wszystkie
+krawędzie występują w odpowiadających im
+workach, a wierzchołek $v$ znajduje się
+dokładnie w worku indeksowanym przez $v$
+i workach jego dzieci, tworzących spójny
+podzbiór $T$. Jest to dekompozycja szerokości
+co najwyżej jeden. Dla drzewa z krawędzią
+lemat daje dolne ograniczenie 1,
+a więc jego szerokość wynosi jeden.
+Dla drzewa jednopunktowego wynosi zero.
+\end{przyklad}
+
+\begin{twierdzenie}[Monotoniczność szerokości względem minorów]
+\label{thm:gw-tw-minors}
+Jeżeli $H$ jest prostym minorem skończonego
+grafu prostego $G$, to
+$\operatorname{tw}(H)\leq\operatorname{tw}(G)$.
+\end{twierdzenie}
+\begin{proof}
+Ustalmy dekompozycję grafu $G$ minimalnej szerokości.
+Usunięcie krawędzi nie wymaga zmiany worków.
+Przy usunięciu wierzchołka usuwamy go
+ze wszystkich worków; warunki dekompozycji
+dla pozostałych wierzchołków i krawędzi
+pozostają zachowane.
+Przy kontrakcji krawędzi $uv$ do wierzchołka $w$
+zastępujemy w każdym worku wszelkie wystąpienia
+$u$ albo $v$ jednym wystąpieniem $w$.
+Liczność żadnego worka nie wzrasta.
+Wszystkie pozostałe krawędzie po kontrakcji
+mają odpowiedni worek, pochodzący z worka
+zawierającego obydwa końce pierwotnej krawędzi.
+Poddrzewo wystąpień $w$ jest sumą $T_u\cup T_v$.
+Jest spójne, ponieważ $T_u,T_v$ są spójne
+i przecinają się dzięki krawędzi $uv$.
+Warunek spójności dla innych wierzchołków
+się nie zmienia. Usunięcie pętli i nadmiarowych
+krawędzi równoległych nie powoduje dalszych zmian.
+W każdej operacji uzyskana szerokość
+nie przekracza pierwotnej, więc teza wynika
+dla skończonego ciągu operacji minorowych.
+\end{proof}
+
+\begin{twierdzenie}[Szerokość drzewowa a degeneracja grafu]
+\label{thm:gw-tw-degeneracy}
+Niech $G$ będzie skończonym niepustym grafem prostym
+o szerokości drzewowej $k$. Wtedy $G$ jest
+$k$-zdegenerowany. W szczególności
+\[
+\chi_\ell(G)\leq k+1,\qquad \chi(G)\leq k+1.
+\]
+\end{twierdzenie}
+\begin{proof}
+Ustalmy dekompozycję szerokości $k$.
+Jeżeli pewien liść $t$ drzewa $T$ o sąsiedzie $s$
+spełnia $X_t\subseteq X_s$, to możemy usunąć liść
+wraz z jego workiem. Żaden wierzchołek ani żadna
+krawędź grafu nie traci pokrycia, ponieważ wszystkie
+elementy usuwanego worka występują w $X_s$.
+Poddrzewa wystąpień pozostałych worków pozostają
+spójne (usuwamy jedynie liść), a ich niepustość
+wynika z inkluzji. Powtarzamy tę operację, aż
+pozostanie jeden worek albo żaden worek odpowiadający
+liściowi nie będzie zawarty w worku sąsiada.
+
+Jeśli pozostaje jeden worek, zawiera wszystkie
+wierzchołki i ma moc co najwyżej $k+1$.
+Każdy stopień w $G$ jest więc co najwyżej $k$.
+W przeciwnym razie wybieramy liść $t$ o sąsiedzie $s$
+i $v\in X_t\setminus X_s$.
+Wierzchołek $v$ nie należy do żadnego innego worka,
+bo ścieżka w $T$ od $t$ do każdego innego węzła
+przechodzi przez $s$, a $T_v$ jest spójny.
+Każdy sąsiad $v$ w $G$ należy zatem do $X_t$
+na mocy warunku pokrycia krawędzi. W konsekwencji
+$d_G(v)\leq |X_t|-1\leq k$.
+
+Uzyskaliśmy wierzchołek małego stopnia w $G$.
+Każdy niepusty podgraf $H$ jest minorem $G$
+i ma szerokość co najwyżej $k$ z twierdzenia
+\ref{thm:gw-tw-minors}; ten sam dowód zapewnia
+w nim wierzchołek stopnia nie większego niż $k$.
+Jest to dokładnie warunek $k$-zdegenerowania.
+Stosujemy twierdzenie \ref{thm:gw-list-degenerate}
+o kolorowaniach listowych.
+\end{proof}
+
+\begin{wniosek}[Lasy i cykle]
+\label{cor:gw-tw-forests}
+Graf prosty jest lasem wtedy i tylko wtedy,
+gdy jego szerokość drzewowa jest co najwyżej jeden.
+Dla każdego cyklu $C_n$ o $n\geq3$ zachodzi
+$\operatorname{tw}(C_n)=2$.
+\end{wniosek}
+\begin{proof}
+Dekompozycje składowych lasu, skonstruowane
+dla drzew, łączymy w jedno drzewo dekompozycji,
+dołączając krawędzie pomiędzy wybranymi węzłami
+kolejnych składowych. Worki się nie zmieniają,
+a poddrzewo wystąpień każdego wierzchołka
+leży w jednej składowej dekompozycji i nadal
+jest spójne. Szerokość jest co najwyżej jeden.
+Graf zerowy ma szerokość $-1$.
+Odwrotnie, jeśli graf zawiera cykl, to ma jako
+minor $K_3$ (kontraktujemy krawędzie cyklu).
+Monotoniczność daje jego szerokość co najmniej
+$\operatorname{tw}(K_3)=2$.
+
+Dla samego cyklu $C_n=(v_1,v_2,\ldots,v_n,v_1)$
+bierzemy worki $\{v_1,v_i,v_{i+1}\}$ dla
+$i=2,\ldots,n-1$, połączone w ścieżkę w kolejności
+indeksów $i$. Ich suma pokrywa wierzchołki i krawędzie,
+a dla każdego wierzchołka worki, w których on
+występuje, są kolejnymi workami tej ścieżki
+(w szczególności $v_1$ należy do wszystkich).
+Dekompozycja ma szerokość dwa, co w połączeniu
+z dolnym oszacowaniem kończy dowód.
+\end{proof}
+
+\section{Szerokość drzewowa i uzupełnienia cięciwowe}
+\label{sec:gw-tw-chordal}
+
+\begin{definicja}[Uzupełnienie cięciwowe]
+Uzupełnieniem cięciwowym grafu prostego $G=(V,E)$
+nazywamy graf cięciwowy $H=(V,E')$ taki, że
+$E\subseteq E'$. Zatem wolno jedynie dodać
+krawędzie pomiędzy istniejącymi wierzchołkami.
+\end{definicja}
+
+\begin{twierdzenie}[Charakteryzacja przez uzupełnienia cięciwowe]
+\label{thm:gw-tw-chordal}
+Dla skończonego grafu prostego $G$ zachodzi
+\[
+\operatorname{tw}(G)
+=\min_{H}\bigl(\omega(H)-1\bigr),
+\]
+gdzie minimum biegnie po jego uzupełnieniach cięciwowych.
+\end{twierdzenie}
+\begin{proof}
+Wszystkie wielkości są określone także dla
+grafu zerowego, dla którego teza jest oczywista.
+Ustalmy zatem niepusty graf $G$.
+Dla dowolnej dekompozycji $(T,(X_t))$
+przyjmijmy, że dwa różne wierzchołki $u,v$
+są połączone w grafie $H$, gdy należą
+do pewnego wspólnego worka.
+Równoważnie ich spójne poddrzewa wystąpień
+$T_u,T_v$ przecinają się.
+Graf $H$ zawiera $G$ przez warunek (ii)
+dekompozycji i jest grafem cięciwowym na mocy
+twierdzenia Gavrila \ref{thm:gw-gavril}.
+Każdy worek $X_t$ jest kliką w $H$.
+Odwrotnie, dla dowolnej niepustej kliki $C$
+grafu $H$ poddrzewa $T_v$, $v\in C$,
+są parami przecinające się. Lemat
+\ref{lem:gw-subtree-helly} daje punkt wspólny
+$t$, a zatem $C\subseteq X_t$.
+Wynika stąd $\omega(H)=\max_t|X_t|$.
+Wybierając dekompozycję o najmniejszej szerokości,
+otrzymujemy $\min_H(\omega(H)-1)\leq\operatorname{tw}(G)$.
+
+Odwrotnie, niech $H$ będzie dowolnym
+uzupełnieniem cięciwowym $G$.
+Na mocy twierdzenia \ref{thm:gw-gavril}
+istnieje reprezentacja $H$ za pomocą
+niepustych spójnych zbiorów wierzchołków
+$S_v$ pewnego drzewa $T$, indeksowanych
+wierzchołkami $v\in V$.
+Definiujemy worki $X_t=\{v\in V:t\in S_v\}$.
+Każdy $S_v$ jest niepusty i spójny, więc
+spełniamy warunki (i) oraz (iii).
+Każda krawędź $G$ jest krawędzią $H$,
+a więc odpowiada przecinającym się
+zbiorom i zawiera się w odpowiednim worku.
+Ponieważ wszystkie zbiory odpowiadające
+wierzchołkom $X_t$ mają wspólny punkt $t$,
+worek jest kliką grafu $H$.
+Szerokość dekompozycji $G$ nie przekracza
+zatem $\omega(H)-1$.
+Minimalizując po $H$, otrzymujemy $\operatorname{tw}(G)\leq\min_H(\omega(H)-1)$.
+\end{proof}
+
+\begin{wniosek}
+Dla niepustego grafu cięciwowego $G$ zachodzi
+$\operatorname{tw}(G)=\omega(G)-1$.
+\end{wniosek}
+\begin{proof}
+Z twierdzenia \ref{thm:gw-tw-chordal}
+możemy wziąć uzupełnienie $H=G$.
+Przeciwną nierówność daje lemat
+\ref{lem:gw-treewidth-clique}.
+\end{proof}
+
+\section{Szerokość ścieżkowa}
+\label{sec:gw-pathwidth}
+
+\begin{definicja}[Szerokość ścieżkowa]
+Dekompozycja ścieżkowa to dekompozycja drzewowa,
+w której $T$ jest ścieżką. Szerokość ścieżkowa
+$\operatorname{pw}(G)$ jest najmniejszą szerokością
+takiej dekompozycji.
+W szczególności $\operatorname{pw}(G_0)=-1$.
+\end{definicja}
+
+Z definicji $\operatorname{tw}(G)\leq\operatorname{pw}(G)$,
+a worki zawierające dany wierzchołek muszą
+stanowić spójny przedział kolejności worków.
+Dla ścieżki $P_n$ o $n\geq2$ worki
+$\{v_i,v_{i+1}\}$, $i=1,\ldots,n-1$
+dają szerokość ścieżkową jeden.
+Dla gwiazdy o środku $c$ i liściach
+$l_1,\ldots,l_m$, $m\geq1$,
+kolejne worki $\{c,l_i\}$ również dają
+szerokość ścieżkową jeden.
+W obu przykładach dolne ograniczenie
+jeden wynika z występowania krawędzi.
+
+\begin{przyklad}[Szerokość drzewowa i ścieżkowa mogą się różnić]
+\label{ex:gw-tw-pw}
+Niech $G$ będzie drzewem o wierzchołku centralnym
+$c$ i trzech drogach długości dwa
+$c-a_i-b_i$, $i\in\{1,2,3\}$,
+rozłącznych poza $c$.
+Ma szerokość drzewową jeden.
+Worki $\{c,a_i,b_i\}$ dla kolejnych $i$
+dają dekompozycję ścieżkową szerokości dwa.
+
+Przypuśćmy przeciwnie, że istnieje dekompozycja
+ścieżkowa szerokości jeden, więc każdy worek
+ma co najwyżej dwa wierzchołki.
+Dla każdej krawędzi $ca_i$ musi istnieć
+worek dokładnie $\{c,a_i\}$.
+Wybieramy po jednym takim worku.
+Są to trzy różne worki; po zmianie numeracji
+niech ich indeksy będą w kolejności $j_1<j_2<j_3$.
+Wierzchołek $c$ należy do wszystkich worków
+o indeksach między $j_1$ a $j_3$.
+Krawędź $a_2b_2$ wymaga worka
+$\{a_2,b_2\}$, niezawierającego $c$.
+Jego indeks leży zatem przed $j_1$ lub
+po $j_3$. W pierwszym przypadku wszystkie
+worki od niego do $j_2$ zawierają $a_2$,
+w szczególności worek o indeksie $j_1$
+zawierałby trzy wierzchołki $c,a_1,a_2$.
+W drugim przypadku analogiczną sprzeczność
+otrzymujemy dla $j_3$.
+Zatem szerokość ścieżkowa wynosi dwa.
+\end{przyklad}
+
+\begin{twierdzenie}[Szerokość ścieżkowa i porządkowanie wierzchołków]
+\label{thm:gw-pw-vertex-separation}
+Niech $G=(V,E)$ będzie niepustym skończonym grafem prostym
+o $n$ wierzchołkach. Dla porządku $v_1,\ldots,v_n$
+i $0\leq i\leq n$ niech
+\[
+A_i=\{v_j:j\leq i,\text{ istnieje }l>i
+\text{ takie, że }v_jv_l\in E\}.
+\]
+Wtedy
+\[
+\operatorname{pw}(G)=
+\min_{(v_1,\ldots,v_n)}\max_{0\leq i\leq n}|A_i|,
+\]
+gdzie minimum biegnie po wszystkich porządkach $V$.
+\end{twierdzenie}
+\begin{proof}
+Dla ustalonego porządku tworzymy worki
+$B_i=A_{i-1}\cup\{v_i\}$ dla $1\leq i\leq n$,
+połączone w ścieżkę w kolejności indeksów.
+Pokrywają wszystkie wierzchołki. Dla krawędzi
+$v_jv_l$ z $j<l$ oba końce należą do $B_l$.
+Wierzchołek $v_j$ występuje najpierw w $B_j$,
+a w kolejnych workach występuje dokładnie
+do momentu umieszczenia na ścieżce worka
+z jego najpóźniejszym sąsiadem w porządku
+(jeśli nie ma późniejszego sąsiada, jest tylko
+w $B_j$). Worki zawierające ten wierzchołek
+stanowią więc przedział. Mamy
+$|B_i|=|A_{i-1}|+1$, zatem szerokość
+tej dekompozycji jest równa $\max_i|A_i|$
+(wskaźnik $i=n$ nic nie zmienia, bo $A_n=\varnothing$).
+
+Odwrotnie, ustalmy dekompozycję ścieżkową
+$X_1,\ldots,X_m$ szerokości $k$.
+Każdy wierzchołek $v$ występuje w niepustym
+przedziale indeksów od $l(v)$ do $r(v)$.
+Porządkujemy wierzchołki według niemalejących $l(v)$,
+z dowolnym rozstrzyganiem remisów.
+Dla $i<n$ połóżmy $t=l(v_{i+1})$.
+Każdy $u\in A_i$ ma sąsiada $z$ występującego
+później w porządku. Mamy $l(u)\leq t\leq l(z)$.
+Przedziały wystąpień $u,z$ przecinają się
+z warunku pokrycia krawędzi, więc
+$r(u)\geq l(z)\geq t$.
+Stąd $u\in X_t$.
+Worek $X_t$ zawiera też $v_{i+1}$, różny od
+wszystkich wierzchołków $A_i$. Dlatego
+$|A_i|+1\leq|X_t|\leq k+1$.
+Dla $i=n$ zbiór $A_i$ jest pusty.
+Zatem dla tego porządku $\max_i|A_i|\leq k$.
+Wybierając dekompozycję minimalnej szerokości,
+otrzymujemy drugą nierówność.
+\end{proof}
+
+\section{Separatory zrównoważone}
+\label{sec:gw-tw-separators}
+
+\begin{lemat}[Centroid ważonego drzewa]
+\label{lem:gw-weighted-centroid}
+Niech $T$ będzie skończonym niepustym drzewem,
+a $m\colon V(T)\to[0,\infty)$ funkcją wag.
+Niech $W=\sum_{t\in V(T)}m(t)$.
+Istnieje węzeł $t_0$ taki, że każda składowa $C$
+grafu $T-t_0$ spełnia
+$\sum_{t\in V(C)}m(t)\leq W/2$.
+\end{lemat}
+\begin{proof}
+Dla $s\in V(T)$ określamy
+$F(s)=\sum_{t\in V(T)}m(t)d_T(s,t)$,
+gdzie $d_T$ jest zwykłą odległością w drzewie.
+Wybieramy $t_0$ minimalizujące $F$,
+co jest możliwe ze skończoności.
+Niech $C$ będzie składową $T-t_0$,
+a $s$ jedynym sąsiadem $t_0$ w $C$.
+Z jednoznaczności ścieżek w drzewie
+przejście z $t_0$ do $s$ zmniejsza odległość
+do każdego węzła $C$ o jeden i zwiększa
+odległość do każdego węzła spoza $C$ o jeden.
+Stąd
+\[
+F(s)-F(t_0)=W-2\sum_{t\in V(C)}m(t).
+\]
+Z minimalności $t_0$ lewa strona jest nieujemna,
+co daje oszacowanie. Gdy $W=0$, dowolny węzeł
+spełnia tezę.
+\end{proof}
+
+\begin{twierdzenie}[Mały zrównoważony separator]
+\label{thm:gw-tw-balanced}
+Niech $G=(V,E)$ będzie skończonym niepustym
+grafem prostym o szerokości drzewowej $k$,
+a $w\colon V\to[0,\infty)$ dowolną funkcją wag.
+Istnieje zbiór $S\subseteq V$ o $|S|\leq k+1$
+taki, że dla każdej składowej spójnej $C$
+grafu $G-S$ zachodzi
+\[
+\sum_{v\in V(C)} w(v)
+\leq\frac12\sum_{v\in V}w(v).
+\]
+W szczególności dla wag jednostkowych
+każda składowa po usunięciu $S$ ma
+co najwyżej połowę wierzchołków $G$.
+\end{twierdzenie}
+\begin{proof}
+Wybierzmy dekompozycję drzewową $(T,(X_t))$
+szerokości $k$. Każdemu wierzchołkowi
+$v\in V$ przypisujemy jeden węzeł $t(v)\in T_v$
+i definiujemy masy na drzewie przez
+$m(t)=\sum_{v:\,t(v)=t}w(v)$.
+Suma mas $m$ jest równa sumie wag $G$.
+Na mocy lematu \ref{lem:gw-weighted-centroid}
+wybieramy centroid $t_0$ drzewa i przyjmujemy
+$S=X_{t_0}$, zatem $|S|\leq k+1$.
+
+Dla każdego $v\notin S$ jego niepusty spójny
+zbiór wystąpień $T_v$ nie zawiera $t_0$,
+a więc leży w jednej składowej $T-t_0$.
+Jeżeli $u,v\notin S$ są połączone krawędzią,
+ich poddrzewa wystąpień przecinają się,
+więc znajdują się w tej samej składowej
+$T-t_0$. Każda składowa spójna $C$ grafu $G-S$
+przypisana jest zatem w ten sposób do jednej
+składowej $D$ drzewa $T-t_0$.
+Dla wszystkich $v\in V(C)$ wybrane węzły
+$t(v)$ należą do $D$.
+Wagi są nieujemne, więc suma wag $C$
+nie przekracza sumy mas $m$ w $D$,
+która nie przekracza połowy całkowitej
+masy z lematu centroidu.
+\end{proof}
+
+
+\section{Dekompozycje gałęziowe i ich szerokość}
+\label{sec:grf-branchwidth}
+
+W dekompozycji drzewowej dzielimy informacje o wierzchołkach
+między worki. Innym sposobem jest hierarchiczny podział zbioru
+krawędzi. Przy każdym takim podziale istotne są wierzchołki
+incydentne z krawędziami należącymi do obu części.
+
+\begin{definicja}[Dekompozycja gałęziowa]
+\label{def:grf-branch-decomposition}
+Niech $G=(V,E)$ będzie skończonym grafem prostym
+z $|E|\geq2$. \emph{Dekompozycją gałęziową} grafu $G$
+nazywamy parę $(T,\lambda)$, gdzie $T$ jest skończonym
+drzewem, w którym każdy wierzchołek niebędący liściem
+ma stopień trzy, a $\lambda\colon E\to L(T)$ jest
+bijekcją na zbiór liści $L(T)$ drzewa $T$.
+
+Dla krawędzi $a\in E(T)$ usunięcie $a$ rozdziela
+$T$ na dwie składowe. Niech $E_a^1,E_a^2$ będą
+przeciwobrazami przez $\lambda$ zbiorów liści
+należących odpowiednio do tych składowych.
+Zatem $E=E_a^1\sqcup E_a^2$. Definiujemy
+\[
+ M_a=\{v\in V:\text{pewna krawędź z }E_a^1
+ \text{ i pewna z }E_a^2\text{ są incydentne z }v\}.
+\]
+Zbiór $M_a$ nazywamy \emph{zbiorem środkowym}
+odpowiadającym krawędzi $a$.
+Szerokością dekompozycji jest $\max_{a\in E(T)}|M_a|$,
+a \emph{szerokością gałęziową} $\operatorname{bw}(G)$
+minimum tej liczby po wszystkich dekompozycjach
+gałęziowych $G$. Dla $|E|\leq1$ przyjmujemy
+$\operatorname{bw}(G)=0$.
+\end{definicja}
+
+Taka dekompozycja istnieje dla dowolnego zbioru
+co najmniej dwóch krawędzi: jako drzewo o dwóch liściach
+bierzemy pojedynczą krawędź, a liczbę liści możemy zwiększać
+o jeden, dzieląc dowolną krawędź drzewa i dołączając
+nowy liść do powstałego wierzchołka stopnia dwa.
+Otrzymuje on stopień trzy, a pozostałe stopnie
+pozostają bez zmian. Po osiągnięciu $|E|$ liści
+wybieramy dowolną bijekcję. Szerokość gałęziowa
+jest więc najmniejszą z niepustej rodziny liczb
+całkowitych z przedziału $[0,|V|]$.
+
+\begin{twierdzenie}[Porównanie szerokości drzewowej i gałęziowej]
+\label{thm:grf-branch-treewidth}
+Dla każdego skończonego grafu prostego $G$ zachodzi
+\[
+ \operatorname{bw}(G)\leq\operatorname{tw}(G)+1
+ \leq \max\left\{2,
+    \left\lfloor\frac{3}{2}\operatorname{bw}(G)\right\rfloor\right\}.
+\]
+\end{twierdzenie}
+\begin{proof}
+Dla grafu bez krawędzi szerokość drzewowa wynosi $0$,
+jeśli graf ma wierzchołki, oraz $-1$ dla grafu zerowego.
+Pierwsza wartość wynika z dekompozycji o singletonowych
+workach; druga jest naszą konwencją. Dla grafu z jedną
+krawędzią szerokość drzewowa wynosi $1$: potrzebny jest
+worek zawierający oba końce krawędzi i wystarczy taki
+worek wraz z singletonowymi workami dla wierzchołków
+izolowanych. Obie nierówności w tych przypadkach
+wynikają z przyjęcia $\operatorname{bw}(G)=0$.
+Niech więc $|E|\geq2$.
+
+\smallskip
+\noindent\textit{Krok 1: od dekompozycji drzewowej do gałęziowej.}
+Niech $(T,(X_t)_{t\in V(T)})$ będzie dekompozycją
+drzewową szerokości $k$. Dla każdej krawędzi
+$e=uv\in E$ wybieramy węzeł $t_e\in V(T)$
+o $u,v\in X_{t_e}$ (istnieje z definicji dekompozycji).
+Do węzła $t_e$ dołączamy nowy liść $l_e$, przypisany
+wyłącznie tej krawędzi. Różne krawędzie dostają
+różne liście, nawet gdy wybrano ten sam worek.
+Usuwamy kolejno wszystkie liście niebędące żadnym
+z $l_e$, aż wszystkie pozostałe liście mają
+oznaczenie. To pozostawia najmniejsze poddrzewo
+zawierające wszystkie $l_e$.
+
+Jeżeli pozostały węzeł nieoznaczony ma stopień
+$d\geq4$, zastępujemy go ścieżką $d-2$ nowych węzłów:
+do obu końców ścieżki dołączamy po dwie dotychczasowe
+krawędzie incydentne do zastępowanego węzła, a do
+każdego wewnętrznego węzła po jednej. Wszystkie
+nowe węzły mają stopień trzy. Rozdzielając w ten
+sposób każdy węzeł o stopniu większym niż trzy,
+otrzymujemy drzewo o tym samym zbiorze oznaczonych
+liści. Na koniec usuwamy każdy nieoznaczony węzeł
+stopnia dwa, zastępując jego dwie krawędzie
+jedną łączącą jego sąsiadów. W rezultacie
+powstaje drzewo $T'$ o liściach $l_e$ i wszystkich
+pozostałych węzłach stopnia trzy. Nowych liści
+nie utworzono ani nie usunięto żadnego $l_e$.
+
+Sprawdźmy szerokość tej dekompozycji. Każda krawędź
+$T'$ wyznacza podział oznaczonych liści taki sam
+jak pewna krawędź drzewa przed usunięciem węzłów stopnia dwa; usuwanie
+nieoznaczonych liści nie zmienia podziałów
+oznaczonych liści. Jeżeli podział odpowiada
+pierwotnej krawędzi $tt'$ dekompozycji drzewowej,
+to każdy wierzchołek $v$ należący do zbioru środkowego
+ma incydentne krawędzie $e,e'$ przypisane do
+worków po dwóch różnych stronach $tt'$.
+Oba worki zawierają $v$, więc spójność zbioru
+worków zawierających $v$ wymusza
+$v\in X_t\cap X_{t'}$. Jeżeli podział odpowiada
+krawędzi ścieżki zastępującej węzeł $t$, to
+pierwotna ścieżka w $T$ pomiędzy $t_e$ i $t_{e'}$
+przechodzi przez $t$ (lub jeden z nich jest $t$).
+Wtedy z tej samej spójności wynika $v\in X_t$.
+Wreszcie, jeżeli podział oddziela jeden liść $l_e$
+od wszystkich pozostałych, każdy wierzchołek
+zbioru środkowego jest końcem $e$, więc należy do $X_{t_e}$.
+W każdym przypadku zbiór środkowy jest zawarty
+w worku o co najwyżej $k+1$ wierzchołkach.
+Minimalizując $k$, otrzymujemy
+$\operatorname{bw}(G)\leq\operatorname{tw}(G)+1$.
+
+\smallskip
+\noindent\textit{Krok 2: od dekompozycji gałęziowej do drzewowej.}
+Niech $(T,\lambda)$ będzie dekompozycją gałęziową
+szerokości $b$. Dla liścia $l_e=\lambda(e)$ tworzymy
+worek $X_{l_e}$ złożony z dwóch końców krawędzi $e$.
+Dla węzła wewnętrznego $t$ z trzema incydentnymi
+krawędziami $a_1,a_2,a_3$ przyjmujemy
+\[
+ X_t=M_{a_1}\cup M_{a_2}\cup M_{a_3}.
+\]
+Usunięcie $t$ dzieli liście drzewa na trzy rodziny.
+Wierzchołek grafu należy do $X_t$ dokładnie wtedy,
+gdy ma incydentne krawędzie oznaczone liśćmi
+w co najmniej dwóch z tych trzech rodzin:
+taki wierzchołek należy do zbioru środkowego
+każdego cięcia oddzielającego jedną z zajętych
+rodzin od pozostałych. W szczególności każdy
+element $X_t$ należy do co najmniej dwóch zbiorów
+$M_{a_i}$. Zliczając wystąpienia, dostajemy
+\[
+ 2|X_t|\leq |M_{a_1}|+|M_{a_2}|+|M_{a_3}|\leq3b,
+\]
+skąd $|X_t|\leq\lfloor 3b/2\rfloor$.
+
+Wszystkie krawędzie grafu mają oba końce w workach
+liści. Dla każdego nieizolowanego wierzchołka $v$
+niech $L_v\subseteq L(T)$ będzie zbiorem liści
+odpowiadających krawędziom incydentnym z $v$.
+Jest to zbiór niepusty. Węzły, których worki
+zawierają $v$, tworzą dokładnie najmniejsze
+poddrzewo zawierające $L_v$: liście należą do niego
+właśnie dla krawędzi incydentnych z $v$, a węzeł
+wewnętrzny należy do minimalnego poddrzewa wtedy
+i tylko wtedy, gdy co najmniej dwie składowe po
+jego usunięciu zawierają liście z $L_v$. Istotnie,
+w tym przypadku jedyna ścieżka łącząca dwa takie liście
+przechodzi przez węzeł; w przeciwnym przypadku wszystkie
+liście z $L_v$ leżą w jednej składowej i całe
+ich minimalne poddrzewo leży w tej składowej.
+Dla pojedynczego liścia poddrzewo składa się tylko
+z tego liścia. Własność spójności worków jest więc
+spełniona.
+
+Dla każdego wierzchołka izolowanego dołączamy do
+dowolnego istniejącego węzła jeden nowy liść o worku złożonym wyłącznie
+z tego wierzchołka. To uzupełnia pokrycie wszystkich
+wierzchołków i nie zmienia spójności zbiorów
+worków zawierających pozostałe wierzchołki.
+Wynik jest dekompozycją drzewową, której worki
+mają co najwyżej $\max\{2,\lfloor3b/2\rfloor\}$
+elementów. Biorąc dekompozycję gałęziową o minimalnej
+szerokości, otrzymujemy drugą nierówność.
+\end{proof}
+
+\begin{przyklad}[Szerokość gałęziowa cyklu czterowierzchołkowego]
+\label{ex:grf-branchwidth-c4}
+W cyklu $C_4$ oznaczmy kolejne krawędzie przez
+$e_1=12,e_2=23,e_3=34,e_4=41$. Weźmy drzewo
+z dwoma węzłami wewnętrznymi połączonymi krawędzią;
+do pierwszego dołączmy liście $e_1,e_2$, a do drugiego
+liście $e_3,e_4$. Każde cięcie przy liściu
+ma w zbiorze środkowym oba końce odpowiadającej
+krawędzi: każdy taki koniec jest również
+incydentny z inną krawędzią cyklu. Cięcie środkowe
+rozdziela $\{e_1,e_2\}$ od $\{e_3,e_4\}$,
+więc jego zbiór środkowy to $\{1,3\}$.
+Zatem szerokość tej dekompozycji wynosi dwa.
+W dowolnej dekompozycji gałęziowej $C_4$ istnieją
+cięcia przy liściach, każde o zbiorze środkowym
+wielkości dwa. Stąd $\operatorname{bw}(C_4)=2$,
+a szerokość drzewowa tego grafu również wynosi dwa
+(wartość obliczyliśmy wcześniej).
+\end{przyklad}

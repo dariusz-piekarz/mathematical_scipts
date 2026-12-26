@@ -1,0 +1,480 @@
+\chapter{Układy zachowawcze i rozpraszające, mechanika Lagrange'a i Hamiltona}
+\label{rrz:ch:mechanics}
+
+Równania ruchu mogą wynikać z zasad wariacyjnych,
+a nie tylko z zadanej postaci pola wektorowego.
+W tym rozdziale przedstawimy klasyczne równania
+Eulera--Lagrange'a i równania Hamiltona, ich
+związek przez transformację Legendre'a, podstawowe
+całki pierwsze, portret fazowy wahadła oraz wpływ
+członów rozpraszających.
+
+\section{Równania Eulera--Lagrange'a}
+
+Niech $Q\subset\R^n$ będzie otwartym zbiorem
+konfiguracji, $n\in\mathbb N$, $n\ge1$, oraz
+$L:Q\times\R^n\times I\to\R$ funkcją klasy $C^2$,
+gdzie $I\subset\R$ jest otwartym przedziałem czasu.
+Argumenty $L(q,v,t)$ nazywamy odpowiednio
+konfiguracją, prędkością i czasem.
+Dla $a<b$ z $[a,b]\subset I$ i krzywej
+$q\in C^1([a,b];Q)$ definiujemy działanie
+\begin{equation}
+ \mathcal S(q)=\int_a^b L(q(t),q'(t),t)\,\mathrm dt .
+ \label{rrz:eq:action}
+\end{equation}
+Krzywe porównujemy przy ustalonych końcach
+$q(a),q(b)$.
+
+\begin{twierdzenie}[Warunek Eulera--Lagrange'a]
+\label{rrz:thm:euler-lagrange}
+Krzywa $q\in C^2([a,b];Q)$ jest stacjonarna względem wszystkich
+wariacji $q+\varepsilon h$ z
+$h\in C^1([a,b];\R^n)$ i $h(a)=h(b)=0$, tj.
+$\left.\frac{\mathrm d}{\mathrm d\varepsilon}
+\mathcal S(q+\varepsilon h)\right|_{\varepsilon=0}=0$,
+wtedy i tylko wtedy, gdy na $(a,b)$ spełnia
+\begin{equation}
+ \frac{\mathrm d}{\mathrm dt}L_v(q(t),q'(t),t)
+ =L_q(q(t),q'(t),t).
+ \label{rrz:eq:euler-lagrange}
+\end{equation}
+Pochodne $L_q,L_v$ zapisujemy jako wektory kolumnowe.
+\end{twierdzenie}
+\begin{proof}
+Dla ustalonej wariacji $h$ i dostatecznie małego
+$|\varepsilon|$ krzywa nadal leży w $Q$,
+bo obraz $q$ nad zwartym przedziałem jest zwartym
+podzbiorem otwartego $Q$. Pochodna integrandu
+względem $\varepsilon$ jest ciągła w obu zmiennych
+na odpowiednim zwartym prostokącie parametrów.
+Stąd różniczkowanie pod całką Riemanna daje
+\[
+ \left.\frac{\mathrm d}{\mathrm d\varepsilon}
+       \mathcal S(q+\varepsilon h)\right|_0
+ =\int_a^b (L_q(q,q',t)\cdot h(t)+
+                     L_v(q,q',t)\cdot h'(t))\,\mathrm dt .
+\]
+Funkcja $t\mapsto L_v(q(t),q'(t),t)$ jest
+klasy $C^1$, a wyrazy brzegowe znikają, więc
+całkowanie przez części daje
+\[
+ \int_a^b
+ \left(L_q(q,q',t)-\frac{\mathrm d}{\mathrm dt}L_v(q,q',t)\right)
+ \cdot h(t)\,\mathrm dt.
+\]
+Jeśli równanie zachodzi, całka jest zerowa.
+Odwrotnie, jeśli całka znika dla każdego $h$ i
+jej ciągły współczynnik ma w pewnym punkcie
+wewnętrznym niezerową współrzędną, zachowuje ona
+ścisły znak na pewnym podprzedziale. Wybieramy
+gładką nieujemną funkcję z nośnikiem w tym
+podprzedziale, nieidentycznie zerową, i bierzemy
+$h$ o tej jednej współrzędnej. Otrzymujemy
+niezerową całkę, sprzeczność. Zatem współczynnik
+znika we wszystkich punktach wewnętrznych.
+\end{proof}
+
+Jeśli dla wszystkich istotnych stanów macierz
+$L_{vv}$ jest odwracalna, równanie jest zwykłym
+układem drugiego rzędu. Istotnie reguła łańcuchowa
+daje
+\[
+ L_{vv} q''=L_q-L_{vq}q'-L_{vt},
+\]
+gdzie wszystkie pochodne obliczamy w $(q,q',t)$.
+Mnożąc przez odwrotną macierz, dostajemy
+$q''=F(t,q,q')$ z ciągłą prawą stroną, a przy
+$L\in C^3$ jest ona klasy $C^1$ i można zastosować
+twierdzenia o zagadnieniu początkowym.
+Stacjonarność działania nie oznacza sama przez się,
+że krzywa jest minimalizatorem. Istnienie minimum
+w ogólnym przypadku wymaga dodatkowych hipotez,
+jak w \atlasref{FSG-04::thm:direct-method16}{metodzie bezpośredniej rachunku wariacyjnego};
+z konkretnym zastosowaniem tych idei spotkaliśmy się
+w twierdzeniu \ref{rrz:thm:bvp-variational}.
+
+\begin{przyklad}[Ruch w polu potencjału]
+Niech $M\in M_n(\R)$ będzie stałą symetryczną
+dodatnio określoną macierzą, a $V\in C^2(Q;\R)$
+potencjałem. Dla
+$L(q,v)=\frac12 v^TMv-V(q)$ mamy
+$L_v=Mv$, $L_q=-\nabla V$. Równania
+Eulera--Lagrange'a przyjmują więc postać
+$Mq''=-\nabla V(q)$.
+Dla oscylatora jednowymiarowego $M=m>0$ i
+$V(q)=kq^2/2$, $k>0$, dostajemy
+$q''+(k/m)q=0$, o okresie niezerowych
+rozwiązań $2\pi\sqrt{m/k}$.
+\end{przyklad}
+
+\section{Energia i współrzędne hamiltonowskie}
+
+\begin{stwierdzenie}[Energia i współrzędna cykliczna]
+\label{rrz:prop:lagrangian-energy}
+Dla rozwiązania równania \eqref{rrz:eq:euler-lagrange}
+funkcja energii
+$E(t)=q'(t)\cdot L_v(q(t),q'(t),t)-L(q(t),q'(t),t)$
+spełnia $E'(t)=-L_t(q(t),q'(t),t)$.
+W szczególności gdy $L$ nie zależy od $t$,
+energia jest stała. Jeżeli $L$ nie zależy od
+współrzędnej $q_j$, to składowa pędu
+$p_j=(L_v)_j$ jest stała wzdłuż rozwiązania.
+\end{stwierdzenie}
+\begin{proof}
+Różniczkując, dostajemy
+\[
+ E'=q''\cdot L_v+q'\cdot (L_v)'
+     -L_q\cdot q'-L_v\cdot q''-L_t.
+\]
+Z równania Eulera--Lagrange'a mamy $(L_v)'=L_q$,
+więc pozostaje $-L_t$. Jeśli $L_{q_j}=0$,
+odpowiednia współrzędna równania daje $p_j'=0$.
+\end{proof}
+
+Niech teraz $L$ będzie regularny w punkcie
+$(q_0,v_0,t_0)$, tj. $\det L_{vv}(q_0,v_0,t_0)\ne0$.
+Pęd definiujemy przez $p=L_v(q,v,t)$.
+
+\begin{twierdzenie}[Lokalna transformacja Legendre'a]
+\label{rrz:thm:legendre-hamilton}
+W pobliżu regularnego punktu odwzorowanie
+$(q,v,t)\mapsto(q,L_v(q,v,t),t)$ jest
+dyfeomorfizmem klasy $C^1$. Niech
+$v=v(q,p,t)$ będzie jego odwrotnością w zmiennej
+prędkości. Definiujemy hamiltonian
+\[
+ H(q,p,t)=p\cdot v(q,p,t)-L(q,v(q,p,t),t).
+\]
+Ma on klasę $C^2$ i jego pochodne spełniają
+$H_p=v$, $H_q=-L_q(q,v,t)$, $H_t=-L_t(q,v,t)$.
+W tych współrzędnych równania Eulera--Lagrange'a
+są równoważne równaniom Hamiltona:
+\begin{equation}
+ q'=H_p(q,p,t),\qquad p'=-H_q(q,p,t).
+ \label{rrz:eq:hamilton}
+\end{equation}
+\end{twierdzenie}
+\begin{proof}
+Macierz pochodnej odwzorowania Legendre'a w kolejności
+$(q,v,t)$ ma postać
+\[
+ \begin{pmatrix}I_n&0&0\\L_{vq}&L_{vv}&L_{vt}\\0&0&1\end{pmatrix}.
+\]
+Rozwinięcie wyznacznika według ostatniego wiersza
+daje $\det L_{vv}\ne0$.
+\atlasref{RTPC-18::thm:inverse15}{Twierdzenie o funkcji odwrotnej}
+daje lokalny dyfeomorfizm $C^1$ między otwartymi
+podzbiorami przestrzeni $(q,v,t)$ i $(q,p,t)$. Różniczkując $H$ po każdej
+zmiennej, otrzymujemy
+$\mathrm dH=v\cdot\mathrm dp-L_q\cdot\mathrm dq-L_t\,\mathrm dt
++(p-L_v)\cdot\mathrm dv$. Ostatni czynnik jest zerowy,
+bo $p=L_v(q,v,t)$. Pozostają dokładnie
+podane trzy pochodne; są one klasy $C^1$,
+zatem $H$ ma klasę $C^2$.
+Jeśli $q$ spełnia równanie Eulera--Lagrange'a
+i jest w obszarze regularności, to
+$q'=v=H_p$ i $p'=(L_v)'=L_q=-H_q$.
+Odwrotnie, dla rozwiązania równań Hamiltona
+w obszarze współrzędnych Legendre'a mamy
+$q'=v(q,p,t)$, $p=L_v(q,q',t)$ i
+$p'=-H_q=L_q(q,q',t)$. Ponieważ $q,p$ są
+klasy $C^1$ i $v$ jest klasy $C^1$, krzywa $q$
+jest klasy $C^2$ i spełnia równanie
+Eulera--Lagrange'a.
+\end{proof}
+
+Jest to wynik lokalny: sama odwracalność $L_{vv}$
+nie zapewnia globalnej różnowartościowości
+odwzorowania Legendre'a. Przykładowo
+niech $L(v_1,v_2)=e^{v_1}\cos v_2$ na $\R^2$. Wtedy
+$p=L_v=(e^{v_1}\cos v_2,-e^{v_1}\sin v_2)$,
+więc prędkości $(v_1,v_2)$ i $(v_1,v_2+2\pi)$
+dają ten sam pęd, choć
+\[
+ L_{vv}=e^{v_1}\begin{pmatrix}\cos v_2&-\sin v_2\\-\sin v_2&-\cos v_2\end{pmatrix},
+ \qquad \det L_{vv}=-e^{2v_1}\ne0.
+\]
+Nie musi się to pokrywać z transformatą Legendre'a--Fenchela
+definiowaną przez supremum; ich zgodność wymaga dodatkowych
+założeń (por.
+\atlasref{PDE-23::lem:pde23-legendre}{transformata Legendre'a w równaniu Hamiltona--Jacobiego}).
+Dla mechaniki z dodatnią
+stałą macierzą masy $M$ mamy jednak $p=Mv$,
+więc $v=M^{-1}p$ jest globalnie określona i
+\[
+ H(q,p)=\tfrac12 p^TM^{-1}p+V(q).
+\]
+Wtedy $q'=M^{-1}p$, $p'=-\nabla V(q)$,
+a wyeliminowanie $p$ daje $Mq''=-\nabla V$.
+
+\section{Zachowanie hamiltonianu i objętości}
+
+Rozpatrujemy autonomiczny hamiltonian
+$H:U\subset\R^{2n}\to\R$ klasy $C^2$
+w otwartej dziedzinie współrzędnych $(q,p)$.
+Niech
+$J=\begin{pmatrix}0&I_n\\-I_n&0\end{pmatrix}$.
+Pole Hamiltona to $X_H=J\nabla H$.
+
+\begin{stwierdzenie}[Całki pierwsze i nawias Poissona]
+\label{rrz:prop:poisson-integral}
+Dla $K:U\to\R$ klasy $C^1$ definiujemy
+\[
+ \{K,H\}=\nabla K^TJ\nabla H
+   =\sum_{j=1}^n(K_{q_j}H_{p_j}-K_{p_j}H_{q_j}).
+\]
+Wzdłuż każdego rozwiązania $z(t)$ pola $X_H$
+mamy $\frac{\mathrm d}{\mathrm dt}K(z(t))=\{K,H\}(z(t))$.
+Zatem $K$ jest całką pierwszą dokładnie wtedy,
+gdy $\{K,H\}=0$ na $U$. W szczególności
+$H$ jest całką pierwszą.
+\end{stwierdzenie}
+\begin{proof}
+Reguła łańcuchowa daje
+$\frac{\mathrm d}{\mathrm dt}K(z(t))
+=\nabla K(z(t))^T J\nabla H(z(t))$.
+Równoważność wynika z twierdzenia
+\ref{rrz:prop:first-integral-flow}
+(lub różniczkowania w chwili $0$ dla każdej danej).
+Ponieważ $J^T=-J$, dla dowolnego rzeczywistego
+wektora $v$ liczba $v^TJv$ jest równa swojemu
+przeciwieństwu, więc $\{H,H\}=0$.
+\end{proof}
+
+\begin{stwierdzenie}[Zachowanie objętości przez przepływ Hamiltona]
+\label{rrz:prop:hamilton-volume}
+Dla przepływu maksymalnego $\Phi$ pola $X_H$
+mamy $\det D_z\Phi_t(z)=1$ dla wszystkich
+$(t,z)$ z dziedziny przepływu, gdzie $z=(q,p)$ jest całym
+punktem przestrzeni fazowej.
+Przez $D_t=\{z:(t,z)\in\mathcal D\}$ oznaczamy przekrój dziedziny przepływu $\mathcal D$ (definicja \ref{rrz:def:maximal-flow}). Jeżeli $E\subset D_t$ jest mierzalne względem
+miary Lebesgue'a $\lambda_{2n}$, to
+$\lambda_{2n}(\Phi_t(E))=\lambda_{2n}(E)$.
+\end{stwierdzenie}
+\begin{proof}
+Dla $z=(q,p)$ obliczamy dywergencję:
+\[
+ \operatorname{div}X_H
+ =\sum_{j=1}^n
+     (H_{p_jq_j}-H_{q_jp_j})=0
+\]
+z równości mieszanych pochodnych klasy $C^2$.
+Pochodna przepływu względem stanu spełnia
+równanie wariacyjne z macierzą $DX_H(\Phi_t(z))$,
+której ślad to zerowa dywergencja.
+Z twierdzenia \ref{rrz:thm:abel-liouville} wynik
+dla wyznacznika jest równy
+$\exp(\int_0^t\operatorname{div}X_H(\Phi_s(z))\,\mathrm ds)=1$
+dla $t\in I_z$ (również przy ujemnym czasie, z całką skierowaną).
+Z twierdzenia \ref{rrz:thm:maximal-flow}
+$\Phi_t:D_t\to D_{-t}$ jest dyfeomorfizmem
+klasy $C^1$, więc
+\atlasref{ME-13::thm:change-variables-13}{twierdzenie o zamianie zmiennych}
+dla miary Lebesgue'a stosuje się do każdego
+zbioru mierzalnego $E\subset D_t$, a jego obraz jest
+mierzalny. Dostajemy
+\[
+ \lambda_{2n}(\Phi_t(E))
+   =\int_E |\det D\Phi_t(z)|\,\mathrm d\lambda_{2n}(z)
+   =\lambda_{2n}(E).
+\]
+\end{proof}
+
+\begin{przyklad}[Pęd cykliczny i potencjał efektywny]
+Dla ruchu płaskiego w potencjale centralnym używamy
+współrzędnych biegunowych $(r,\theta)$, $r>0$.
+Niech $m>0$ i $V\in C^2((0,\infty);\R)$.
+Lagranżjan
+$L(r,\theta,r',\theta')=\tfrac m2((r')^2+r^2(\theta')^2)-V(r)$
+nie zależy od $\theta$, więc $\ell=mr^2\theta'$
+jest stały wzdłuż rozwiązania.
+Równanie dla $r$ daje $mr''=mr(\theta')^2-V'(r)$,
+a po podstawieniu pędu
+\[
+ mr''=\frac{\ell^2}{mr^3}-V'(r),\qquad
+ E=\frac m2(r')^2+V(r)+\frac{\ell^2}{2mr^2}.
+\]
+Ruch radialny jest więc równoważny jednowymiarowemu
+ruchowi w potencjale efektywnym
+$V_{\mathrm{eff}}(r)=V(r)+\ell^2/(2mr^2)$
+(w obszarze $r>0$). Kąt odzyskujemy, całkując
+$\theta(t)=\theta(t_0)+(\ell/m)\int_{t_0}^t r(s)^{-2}\,\mathrm ds$
+na każdym przedziale, na którym $r>0$.
+\end{przyklad}
+
+\section{Jednowymiarowy ruch zachowawczy i separatrysy}
+
+Dla $m>0$ i $V\in C^2(\R;\R)$ równanie
+$m q''=-V'(q)$ odpowiada układowi Hamiltona
+$q'=p/m$, $p'=-V'(q)$.
+Na poziomie energii $H(q,p)=E$ mamy
+$p=\pm\sqrt{2m(E-V(q))}$, gdzie $V(q)\le E$.
+Na spójnym odcinku ruchu bez punktu zwrotnego,
+gdzie $E>V(q)$ i znak $p$ jest stały,
+\begin{equation}
+ t-t_0=\pm\sqrt{\frac m2}\int_{q_0}^{q(t)}
+                             \frac{\mathrm ds}{\sqrt{E-V(s)}}.
+ \label{rrz:eq:mechanical-quadrature}
+\end{equation}
+Wynika to z równania $q'=p/m$ i rozdzielenia zmiennych,
+przy $q_0=q(t_0)$;
+znak wybieramy zgodnie z sensem ruchu. W punkcie
+zwrotnym $p=0$ trzeba rozpatrzyć warunek $V'(q)$
+i zmienić gałąź, gdy ruch odwraca kierunek.
+
+\begin{przyklad}[Studnia potencjału i okres]
+Załóżmy, że $q_-<q_+$ są prostymi rozwiązaniami
+równania $V(q)=E$, a $V(q)<E$ dla $q_-<q<q_+$.
+Wtedy $V'(q_-)<0$, $V'(q_+)>0$ (z warunku
+prostoty i znaku we wnętrzu). Poziom energii
+nad tym przedziałem składa się z dwóch gałęzi
+$p=\pm\sqrt{2m(E-V(q))}$.
+Ten fragment poziomu jest zwartym zbiorem zachowywanym
+przez ruch: tuż poza oboma końcami $V>E$ przez znak
+pochodnych, więc rozwiązanie nie może przekroczyć tych
+stref, zachowując energię. Z kryterium ucieczki
+\ref{rrz:thm:escape-compact} wynika globalne istnienie
+(w razie skończonego końca wykres byłby zawarty w zwartym
+iloczynie tego poziomu i przedziału czasu).
+Z danej $(q_-,0)$ mamy $p'=-V'(q_-)>0$, więc rozpoczyna
+się ruch w prawo. Dopóki $q<q_+$ i $q>q_-$, pęd jest
+dodatni, zatem $q$ ściśle rośnie. Jeśli nie osiągałby
+$q_+$, granica rosnącego $q$ nie może być wewnętrzna,
+gdyż tam $p>0$ i prędkość jest ograniczona z dołu.
+Kwadratura z obcięciem końców przedziału, a następnie
+przejście do całki niewłaściwej, dawałaby ponadto
+ograniczony czas ruchu, sprzecznie z nieosiągnięciem
+końca przez rozwiązanie globalne.
+Czas przejścia z $q_-$ do $q_+$ jest
+\[
+ T_+=\sqrt{\frac m2}\int_{q_-}^{q_+}
+                       \frac{\mathrm ds}{\sqrt{E-V(s)}}.
+\]
+Całka niewłaściwa jest skończona: w pobliżu
+każdego końca z niezerowej pochodnej
+$E-V(s)$ jest ograniczona z dołu przez dodatnią
+wielokrotność odległości od końca; funkcja
+odwrotnego pierwiastka tej odległości jest całkowalna.
+W chwili osiągnięcia $q_+$ mamy $q'=0$ i
+$q''=-V'(q_+)/m<0$, co zmienia znak ruchu na ujemny.
+Analogicznie w $q_-$ przyspieszenie jest dodatnie.
+Rozwiązanie przechodzi więc przez obie gałęzie,
+a okres wynosi
+$T=2T_+=\sqrt{2m}\int_{q_-}^{q_+}
+ (E-V(s))^{-1/2}\,\mathrm ds$.
+Jest to najmniejszy dodatni okres, ponieważ obie gałęzie
+są przebiegane jednokrotnie, z ściśle monotoniczną
+konfiguracją we wnętrzu, a do stanu początkowego
+wracamy dopiero po obu przejściach. Jest to orbita
+okresowa; dla różnych poziomów
+energii w studni możemy otrzymać rodzinę takich orbit.
+\end{przyklad}
+
+\begin{przyklad}[Wahadło zachowawcze i separatrysa]
+Przyjmijmy jednostki z $m=1$ oraz potencjał
+$V(\theta)=1-\cos\theta$. Równanie
+$\theta''+\sin\theta=0$ ma energię
+$E=p^2/2+1-\cos\theta$.
+Na płaszczyźnie $(\theta,p)$ równowagi
+$(2k\pi,0)$ są typu centrum (małe poziomy
+energii są zamkniętymi krzywymi), zaś
+$((2k+1)\pi,0)$ są siodłami.
+Dla $0<E<2$ ruch w studni wokół zera ma punkty
+zwrotne $\pm\arccos(1-E)$, jest okresowy
+i nie dochodzi do siodła.
+Dla $E=2$ i $-\pi<\theta<\pi$ mamy
+$p=\pm2\cos(\theta/2)$. Górna gałąź
+spełnia $\theta'=2\cos(\theta/2)$.
+Po podstawieniu $u=\theta/2$ i rozdzieleniu
+zmiennych (dobieramy $t_0$ z $\theta(t_0)=0$) mamy
+$\int_0^u (\cos s)^{-1}\,\mathrm ds=t-t_0$,
+a więc $\log(\sec u+\tan u)=t-t_0$. Ponieważ
+$\sec u+\tan u=\tan(\pi/4+u/2)>0$ dla $|u|<\pi/2$,
+a rozwiązanie można wyrazić jako
+\[
+ \theta(t)=4\arctan(e^{t-t_0})-\pi,qquad
+ p(t)=\frac{2}{\cosh(t-t_0)}.
+\]
+Bezpośrednie różniczkowanie daje $p=\theta'$,
+$\theta''=-\sin\theta$, a wartości graniczne
+$\theta(t)\to-\pi$ dla $t\to-\infty$ i
+$\theta(t)\to\pi$ dla $t\to+\infty$ przy $p(t)\to0$.
+Jest to orbita łącząca dwie równowagi siodłowe
+(heterokliniczna); nie osiąga ich w skończonym czasie.
+Na cylindrze przestrzeni fazowej $(\R/2\pi\Z)\times\R$
+te dwa siodła są jednym punktem, więc staje się
+orbitą homokliniczną.
+Poziom $E=2$ oddziela ruchy oscylacyjne od
+obrotów dla $E>2$, gdzie $p$ zachowuje
+niezerowy znak. Nazywamy odpowiednie orbity
+oddzielające separatrysami. Dolna separatrysa jest
+przebiegana w przeciwnym kierunku, przez odwrócenie czasu
+w rozwiązaniu dla konfiguracji.
+
+Dla $0<E<2$ można obliczyć okres zależny od amplitudy.
+Niech $k=\sqrt{E/2}\in(0,1)$, a dodatni punkt zwrotny
+$\theta_+=2\arcsin k$. W ćwiartce okresu używamy
+$\sin(\theta/2)=k\sin u$ dla $0\le u\le\pi/2$.
+Mamy $E-V(\theta)=2k^2\cos^2u$ i
+$\mathrm d\theta=2k\cos u(1-k^2\sin^2u)^{-1/2}\,\mathrm du$.
+Stąd
+\[
+ T(E)=4\int_0^{\pi/2}\frac{\mathrm du}{\sqrt{1-k^2\sin^2u}}
+      =4K(k),
+\]
+gdzie $K$ jest zupełną całką eliptyczną pierwszego rodzaju
+(\atlasref{AM1-35::ma1:def:elliptic-integrals}{definicja całek eliptycznych}).
+Dla $E\downarrow0$ funkcje podcałkowe dążą jednostajnie
+do $1$, więc $T(E)\to2\pi$. Dla $E\uparrow2$
+na każdym $[0,b]$, $b<\pi/2$, całka dąży do
+$\int_0^b(\cos u)^{-1}\,\mathrm du=\log(\sec b+\tan b)$,
+a te wartości dążą do nieskończoności gdy $b\uparrow\pi/2$.
+Dlatego okres rośnie bez ograniczenia przy separatrysie.
+\end{przyklad}
+
+\section{Energia w układach rozpraszających}
+
+Dodanie tłumienia ma prostą interpretację energetyczną.
+Dla $M$ stałej symetrycznej dodatnio określonej,
+$D$ symetrycznej nieujemnie określonej oraz potencjału
+$V$ klasy $C^2$ rozpatrujemy układ
+\[
+ Mq''+Dq'+\nabla V(q)=0.
+\]
+Dla energii $E(q,v)=\frac12 v^TMv+V(q)$ mamy
+wzdłuż rozwiązania
+\[
+ \frac{\mathrm d}{\mathrm dt}E(q(t),q'(t))
+ =q'^TMq''+\nabla V(q)^Tq'
+ =-q'^TDq'\le0.
+\]
+Jeśli $D$ jest dodatnio określona, zanik pochodnej
+energii wymaga $q'=0$. Aby pełna orbita pozostawała
+w tym zbiorze, musi mieć także $\nabla V(q)=0$.
+Wtedy zasada niezmienniczości LaSalle'a
+(twierdzenie \ref{rrz:thm:lasalle})
+pozwala rozstrzygać przyciąganie ze zbiorów podpoziomowych energii,
+o ile odpowiednie zbiory są zwarte i
+dodatnio niezmiennicze.
+
+Innym przykładem rozpraszania jest przepływ
+gradientowy $q'=-\nabla V(q)$, dla którego
+$\frac{\mathrm d}{\mathrm dt}V(q(t))=-\|\nabla V(q(t))\|^2$.
+Jeżeli niestacjonarna orbita byłaby okresowa, to
+wartości $V$ w dwóch końcach okresu musiałyby
+być równe, ale na niestacjonarnej orbicie pochodna
+jest ściśle ujemna. Sprzeczność: przepływ
+gradientowy nie ma niestacjonarnych orbit okresowych.
+To kontrastuje z zachowawczymi układami Hamiltona,
+w których energia jest stała, a okresowe oscylacje
+są możliwe.
+
+\paragraph{Podsumowanie.}
+Równania Hamiltona są równoważną regularną
+postacią równań Eulera--Lagrange'a. Autonomiczna
+energia jest całką pierwszą, a przepływy Hamiltona
+zachowują objętość fazową. Poziomy energii i punkty
+siodłowe wyznaczają portrety zachowawcze; tłumienie
+wprowadza nierosnącą energię i pozwala użyć
+metody Lapunowa.

@@ -1,0 +1,26 @@
+# AT-08–12 — odbiór istniejącego PDF i rozliczenie delt zależności (15.12.2026)
+
+Wejście ab0b97a8db6dfcf293a378968f42bc67a07c5af9. Kontynuacja raportu 2026-12-15-AT-05-12-local-evidence-and-05-07-pdf.md. Źródła AT zgodne z odbiorem globalnego CI 49400451999. Bez nowej kompilacji, resolvera, ponawiania matematyki, E3/DG-01. Odczyt AGENTS, planu i końcowych raportów, porównanie wskazanych sformułowań oraz kontekstów użycia.
+
+## PDF
+Istniejący artefakt 16812924156, 883 strony, SHA256 a1f867bd27418e97e4d500346671e311dcc2d2b9acd1922783ca776f0a32c53f. Granice rozdziałów z zakładek PDF; render PyMuPDF 0,58x, 12 plansz po maksymalnie 16 stron. Obejrzano wszystkie plansze 138–314. Brak widocznych dużych usterek składu, obcięć, nałożeń lub uszkodzonych rysunków w skali przeglądowej. Ekstrakcja: zero stron bez tekstu, zero U+FFFD. Nie zastępuje testu interakcji ani odczytu typografii przy pełnym powiększeniu.
+- AT-08 b804bb787655339604ffc691a851e3fb10d7ae54: fizyczne 138–164, 27/27.
+- AT-09 192dfb2f4a49c1b71e6f512dd7e37a0343ffd39a: fizyczne 165–211, 47/47.
+- AT-10 a435e431c326dbfb45909d91c86e474ca650fc72: fizyczne 212–230, 19/19.
+- AT-11 86ce39eb155ae126f3da4c4a03d806e0618a2f0a: fizyczne 231–284, 54/54.
+- AT-12 95730bb12bdb14b252d32964bdc4dbc3aa5f0923: fizyczne 285–314, 30/30.
+177/177 stron, razem AT-00–12 307/307 fizycznych stron 8–314.
+
+## Rozliczone delty jawnych zastosowań
+- AT-05 8e5558ec03ae8327dd58ee6bb9735f5e85077370 → 48b0cbe63af983517b750df1fcc5d74f3963be95: pojedyncza zmiana terminologii iloczynu tensorowego, bez zmiany matematyki (poprzedni raport); dotyczy AT-08–12. AT-07 aa06b17f46414564f46c62af082f776de4fc95c6 → 219564f485aa8370427054f4be40b0207358a199: rozbicie ciągu przez gathered, pozostałe fragmenty bez zmiany. AT-11 4c4a830b2bc41709e603cf265f570d8fad03b64f → 86ce39eb155ae126f3da4c4a03d806e0618a2f0a: delta typograficzna i terminologia, zgodnie z poprzednim raportem. W każdym z tych trzech porównań zachowana uporządkowana sekwencja ref/eqref/atlasref/label.
+- AT-08 → AT-09 fa0fe87987b414ab527d8d811f1e12e16ce9b4d1 → 192dfb2f4a49c1b71e6f512dd7e37a0343ffd39a: porównano pełne sformułowania def:forma-rozniczkowa, thm:formy-d, def:de-rham-cohomology, def:singular-cohom-r, thm:de-rham. Zachowane przestrzenie form i łańcuchów, reguła Leibniza i różniczka, naturalność, kohomologia oraz izomorfizm H(r)^(-1)H(I). Jawne Hausdorff i przeliczalna baza odpowiadają definicji rozmaitości w DG-01; nie jest to dodatkowe zawężenie w przyjętej konwencji. Odczyt kontekstów AT-08 w.2412,2417,2426,2446: addytywność jest zapowiedzią, dowód multiplikatywności ma jawne hipotezy Stokesa oraz izomorfizmów. Nie ponawiano dowodów.
+- AT-09 → AM2-30 41c3fdc8c4243461c7390879b9b590f94d4c3e2c → 2d81b6fe775c2cf77edba2c7afe8cfcf264c2cbb: ma2:thm:multiple-change i ma2:thm:multiple-fubini, zachowane wzory, warunki mierzalności i całkowalności, doprecyzowano dziedziny i zbiory wyjątkowe. Zastosowania w.1776 i 2037: otwarte obrazy map i całkowalna funkcja; przypadek jednowymiarowy oddzielony przy Fubinim. ME-13 thm:change-variables-13 blob 29a2ddd208d01b7a28d6fb8083b9cc0426d092c4 identyczny.
+- AT-09 → AM2-38 9294eb78afe97338994874919da06fb23887e21f → 4bd914b69646540025f615a7a507445972eec063: ma2:cor:orientation-normal (w.2418) zachowana równoważność orientowalności i istnienia jednostkowego pola wektorów normalnych.
+- AT-09 → AM2-39 d9b5c42a15b74b0d6709deb4d7b4c848a501c39f → 01d2c5c8e7e4066108b1a97d698298e63a45cc65: ma2:def:line-second, ma2:def:surface-flux, ma2:thm:flux-form (w.2429–2430,2466,2533). Zachowane definicje, wzory i znaki, doprecyzowane dziedziny, mierzalność i całkowalność; brzeg zwartej gładkiej powierzchni ma właściwe parametryzacje, pola są gładkie.
+- AT-09 → AM2-40 589009f1b761c8139e03620ac0b8c0dd5dd98b28 → 273a00c2d55f5e4bb2add3e9728d9d5504e62d1b: ma2:def:stokes-corners, ma2:thm:stokes-corners; zachowane lokalne modele i wzór Stokesa, jawne indeksy i warstwy. W.3495 zastosowanie do zwartego sympleksu i gładkiej formy o zwartym nośniku.
+- AT-10 → AT-11 30a8c5a38116ae66c70a119774cface5fe1ac6db → 86ce39eb155ae126f3da4c4a03d806e0618a2f0a: thm:alexander-v4, zachowane n>=2, niepusty właściwy zwarty A, stałe współczynniki, izomorfizm i naturalność, uściślone zredukowane grupy. Kontekst w.1882 zgodny.
+- AT-10 → AT-30 ba5bed3bef906cd8afbe749897e6d5f75f31b778 → 276b912e0a1b2f2693592d518af9a097fb3b5dc3: thm:xviii-ml zachowane kryterium stabilizacji obrazów i znikania lim^1, jawne kwantyfikatory. W.1908,1981 odsyłacze zapowiadają wynik, nie wykorzystują go do dowodów w rozdziale.
+- AT-12: odczytano raporty DK-01 i konteksty zastosowania AT-07, AT-11 oraz wskazane cele (system lokalny, kołańcuchy, Hopf, monodromia, Euler–Thom i clutching). Odpowiednie delty obu źródeł są wyłącznie redakcyjno-typograficzne jak wyżej. Nie powtarzano rachunków.
+
+## Decyzja
+Zapis pięciu pól PDF w rejestrze kanonicznym. Nie awansowano reviewed_blob E/M: poza powyższymi rozliczonymi deltami pozostaje końcowe zestawienie wszystkich jawnych celów i pełnych zapisanych zależności (m.in. KAT-03/AA-18, DG-02/03/04, AT-10 dla AT-11 i TOP aliasy), a następnie atomowa formalizacja rejestrów na aktualnym HEAD. Nie oznacza to braku merytorycznych odbiorów lokalnych. Archiwa, zależności niejawne i kontrola przeglądarki osobno.

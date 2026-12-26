@@ -1,0 +1,753 @@
+% TR-13 — reguła rozgałęziania, wzór hakowy, charaktery
+\chapter{Reguła rozgałęziania, wzór hakowy i charaktery}
+\label{tr:ch:young-branching-hook}
+\markboth{Reguła rozgałęziania i wzór hakowy}{Reguła rozgałęziania i wzór hakowy}
+\providecommand{\atlasref}[2]{#2}
+
+W poprzednim rozdziale skonstruowaliśmy i sklasyfikowaliśmy
+nieprzywiedlne zespolone reprezentacje grupy symetrycznej
+jako moduły Spechta \(S^\lambda\) dla partycji \(\lambda\vdash n\).
+Udowodniliśmy także, że polytabloidy standardowych tablic
+Younga tworzą bazę każdego \(S^\lambda\).
+Teraz wykorzystamy tę bazę, aby opisać ograniczanie
+i indukowanie w ciągu grup symetrycznych, wyprowadzić
+wzór hakowy na wymiar i uzyskać algorytm obliczania
+pełnych tablic charakterów bez konieczności zgadywania
+reprezentacji.
+
+Niech \(n\ge1\) będzie liczbą całkowitą. Pracujemy nad
+\(\mathbb C\); zachowujemy oznaczenia diagramów, tablic,
+tabloidów, polytabloidów i dominacji z rozdziału~\ref{tr:ch:specht-modules}.
+Przyjmujemy dodatkowo \(S_0=\{e\}\) i pustą partycję
+\(\varnothing\vdash0\), z jedną pustą tablicą
+standardową, jednym pustym tabloidem,
+grupami wierszową i kolumnową \(\{e\}\) oraz
+\(M^\varnothing=S^\varnothing=\mathbb C\) z działaniem
+trywialnym. Pusty polytabloid jest równy pustemu tabloidowi,
+któremu odpowiada wektor bazowy \(1\in\mathbb C\). Dla każdej partycji \(\lambda\) niech
+\(f^\lambda\) oznacza liczbę standardowych tablic
+kształtu \(\lambda\), równą \(\dim S^\lambda\) na mocy
+Twierdzenia~\ref{tr:tw:standard-polytabloid-basis}
+(dla pustej partycji \(f^\varnothing=1\)).
+Przez \(\chi^\lambda\) oznaczamy charakter \(S^\lambda\),
+a przez \(\mathbf1\) reprezentację trywialną lub jej charakter.
+Różnice diagramów zapisujemy jako różnice zbiorów pól
+\(D_\lambda\setminus D_\mu\).
+
+\section{Usuwanie pól i rekurencja wymiarów}
+
+\begin{definicja}[Pola usuwalne i dodawalne]
+\label{tr:def:young-corners}
+Pole \((i,\lambda_i)\) diagramu \(D_\lambda\) nazywamy
+usuwalnym, jeśli \(\lambda_i>\lambda_{i+1}\) i \(\lambda_i>0\);
+po jego usunięciu pozostaje diagram partycji.
+Zapis \(\mu\nearrow\lambda\) oznacza, że \(\mu\) powstaje
+z \(\lambda\) przez usunięcie jednego takiego pola.
+Pole dodawalne leży poza diagramem i można je dodać,
+aby otrzymać diagram partycji; wówczas piszemy
+\(\lambda\nearrow\nu\) dla powstałej partycji \(\nu\).
+\end{definicja}
+
+Dla \(\lambda=(\lambda_1,\ldots,\lambda_\ell)\) warunek
+usuwalności jest konieczny i wystarczający:
+usunięcie nieostatniego pola wiersza pozostawiłoby lukę;
+usunięcie ostatniego pola zmniejsza długość wiersza o jeden,
+więc nowa długość jest nadal nie mniejsza niż następna
+dokładnie wtedy, gdy poprzednio \(\lambda_i>\lambda_{i+1}\).
+Podobnie dodanie pola może polegać na wydłużeniu
+wiersza \(i\), \(1\le i\le\ell+1\), o jeden, jeśli \(i=1\) lub
+\(\lambda_{i-1}>\lambda_i\), wliczając możliwość
+nowego ostatniego wiersza (przy \(\lambda_i=0\)).
+Dla pustej partycji jedynym polem dodawalnym jest \((1,1)\).
+Przy usunięciu zerowy ostatni wiersz pomijamy w zapisie.
+
+\begin{stwierdzenie}[Rekurencja tablic standardowych]
+\label{tr:st:standard-tableaux-recurrence}
+Dla \(\lambda\vdash n\) mamy
+\[
+ f^\lambda=\sum_{\mu\nearrow\lambda} f^\mu.
+\]
+\end{stwierdzenie}
+\begin{proof}
+Największa liczba \(n\) w standardowej tablicy musi
+znajdować się na końcu wiersza i na dole swojej kolumny,
+gdyż inaczej po prawej lub poniżej leżałaby większa liczba.
+Jej pole jest zatem usuwalne.
+Po usunięciu \(n\) otrzymujemy standardową tablicę
+pewnego kształtu \(\mu\nearrow\lambda\).
+Odwrotnie do dowolnej standardowej tablicy \(\mu\)
+dodanie \(n\) w brakującym polu \(D_\lambda\setminus D_\mu\)
+zachowuje wzrastanie w wierszach i kolumnach:
+wszystkie pozostałe liczby są mniejsze, a dodane pole
+jest ostatnie w wierszu i kolumnie.
+Konstrukcje są wzajemnie odwrotne; sumując po możliwych
+polach dostajemy rekursję.
+\end{proof}
+
+\section{Reguła rozgałęziania Younga}
+
+Utożsamiamy \(S_{n-1}\) z podgrupą \(S_n\) ustalającą
+liczbę \(n\). Chociaż reguła wymiarów jest natychmiastowa,
+reguła rozgałęziania reprezentacji wymaga sprawdzenia,
+że odpowiednie części bazy dają podmoduły lub ilorazy.
+
+\begin{lemat}[Położenie największej liczby podczas prostowania]
+\label{tr:lem:young-largest-entry}
+Niech \(t\) będzie tablicą kształtu \(\lambda\vdash n\)
+rosnącą w kolumnach, a \(r\) numerem wiersza, w którym
+znajduje się \(n\).
+Wtedy \(e_t\) jest kombinacją standardowych polytabloidów
+\(e_u\) takich, że liczba \(n\) znajduje się w \(u\)
+w wierszu o numerze nie większym niż \(r\).
+\end{lemat}
+\begin{proof}
+Korzystamy z procedury prostowania przez relację Garnira
+z dowodu Twierdzenia~\ref{tr:tw:standard-polytabloid-basis}.
+Jeśli \(t\) jest standardowa, teza jest oczywista.
+W przeciwnym razie wybieramy sąsiednie kolumny \(j,j+1\)
+i wiersz \(i\), gdzie \(t(i,j)>t(i,j+1)\).
+Zbiory \(A,B\) z Lematu~\ref{tr:lem:garnir-relation}
+mają własność \(a>b\) dla każdego \(a\in A,b\in B\).
+Liczba \(n\) nie należy zatem do \(B\), ponieważ
+\(A\ne\varnothing\).
+Podczas zastosowania permutacji z \(S_{A\cup B}\)
+liczba \(n\) albo pozostaje w niezmienionej kolumnie,
+albo (gdy \(n\in A\)) pozostaje w kolumnie \(j\)
+bądź przechodzi do kolumny \(j+1\).
+Po ponownym uporządkowaniu kolumn jest zawsze na dole
+swojej kolumny. Jeśli pozostaje w tej samej kolumnie,
+numer wiersza się nie zmienia; jeśli przechodzi w prawo,
+nowa kolumna ma długość \(\lambda'_{j+1}\le\lambda'_j\).
+Numer wiersza \(n\) nie zwiększa się więc w żadnym składniku
+relacji. Procedura kończy się przez ścisłe obniżanie
+porządku leksykograficznego; podczas całej indukcji
+numer wiersza \(n\) nie wzrasta. To daje tezę.
+\end{proof}
+
+\begin{twierdzenie}[Reguła rozgałęziania]
+\label{tr:tw:young-branching}
+Dla \(\lambda\vdash n\) ograniczenie do \(S_{n-1}\)
+jest bez powtórzeń i wynosi
+\[
+ \operatorname{Res}_{S_{n-1}}^{S_n}S^\lambda
+       \cong\bigoplus_{\mu\nearrow\lambda} S^\mu.
+\]
+\end{twierdzenie}
+\begin{proof}
+Niech \(\lambda=(\lambda_1,\ldots,\lambda_\ell)\).
+Dla całkowitego \(r\), \(0\le r\le\ell\), niech \(F_r\subseteq S^\lambda\)
+będzie otoczką standardowych polytabloidów \(e_t\),
+w których \(n\) leży w pierwszych \(r\) wierszach.
+W szczególności \(F_0=0\), \(F_\ell=S^\lambda\)
+z twierdzenia o bazie standardowej.
+Jeżeli \(g\in S_{n-1}\), to \(ge_t=e_{gt}\)
+na mocy Stwierdzenia~\ref{tr:st:polytabloid-basic}.
+Element \(g\) ustala \(n\), dlatego w \(gt\) liczba \(n\)
+pozostaje w tym samym polu.
+Po uporządkowaniu wszystkich kolumn liczba \(n\) nadal
+jest w tym samym polu, bo już leżała na dole kolumny;
+uporządkowanie zmienia polytabloid co najwyżej o znak.
+Lemat~\ref{tr:lem:young-largest-entry} pokazuje, że
+otrzymany polytabloid jest kombinacją standardowych
+polytabloidów z \(n\) w wierszu o numerze nie większym
+niż wyjściowy. Wynika stąd, że \(F_r\) jest
+\(S_{n-1}\)-niezmiennicza dla każdego \(r\).
+
+Jeśli wiersz \(r\) nie zawiera pola usuwalnego,
+żadna tablica standardowa nie może mieć w nim \(n\),
+więc \(F_r=F_{r-1}\).
+W przeciwnym przypadku niech
+\(\mu\) będzie partycją o diagramie
+\(D_\mu=D_\lambda\setminus\{(r,\lambda_r)\}\).
+Zdefiniujmy \(\mathbb C\)-liniowy operator
+\(D_r:M^\lambda\to M^\mu\), który na tabloidzie
+\(\{t\}\) przyjmuje wartość zero, jeśli \(n\) nie należy
+do wiersza \(r\), a w przeciwnym razie usuwa z tego
+wiersza liczbę \(n\) (po usunięciu wiersza długości zero
+nie ma potrzeby ponownej numeracji innych wierszy,
+gdyż jest to ostatni wiersz).
+Wynik jest tabloidem kształtu \(\mu\).
+Ponieważ \(S_{n-1}\) ustala \(n\), zachowuje warunek
+jego przynależności do wiersza \(r\); usunięcie \(n\)
+komutuje z permutowaniem pozostałych liczb.
+Zatem \(D_r\) jest operatorem przeplatającym działanie \(S_{n-1}\).
+
+Dla standardowej tablicy \(t\) z \(n\) w wierszu \(s<r\),
+każda permutacja kolumnowa \(c\in C_t\) może przesunąć
+\(n\) tylko w obrębie jego kolumny długości \(s\)
+(jest na dole). W żadnym tabloidzie występującym
+w \(e_t\) liczba \(n\) nie leży w wierszu \(r\).
+Zatem \(D_re_t=0\).
+Jeżeli natomiast \(n\) leży w wierszu \(r\), to w sumie
+\(D_re_t\) przeżywają dokładnie te permutacje kolumnowe,
+które ustalają \(n\): aby znaleźć się w tym samym
+wierszu i kolumnie, musi zachować swoje pole.
+Po usunięciu \(n\), podgrupa \(C_t\) ustalająca \(n\)
+identyfikuje się z \(C_{t^-}\), gdzie \(t^-\) to
+standardowa tablica \(\mu\) otrzymana przez usunięcie
+\(n\) z \(t\). Znak permutacji się nie zmienia.
+Dostajemy dokładnie \(D_r e_t=e_{t^-}\).
+
+W konsekwencji ograniczenie \(D_r|_{F_r}\) znika
+na \(F_{r-1}\), jego obraz to \(S^\mu\), a na ilorazie
+daje izomorfizm
+\(F_r/F_{r-1}\cong S^\mu\): klasy standardowych
+polytabloidów z \(n\) w wierszu \(r\) są bazą ilorazu,
+a ich obrazy są bazą standardowych polytabloidów \(S^\mu\)
+przez bijekcję z poprzedniego stwierdzenia.
+Oba moduły są \(S_{n-1}\)-niezmiennicze i operator
+ilorazowy przeplata działanie.
+Twierdzenie Maschkego dla grupy \(S_{n-1}\)
+rozkłada każdą inkluzję \(F_{r-1}\subseteq F_r\):
+istnieje niezmiennicze dopełnienie, które przez
+rzut na iloraz jest izomorficzne z \(F_r/F_{r-1}\).
+Iterując ten argument otrzymujemy sumę prostą wszystkich
+niezerowych ilorazów, tj. sumę \(S^\mu\) po usuwalnych polach.
+Dwa różne usuwalne pola dają różne partycje \(\mu\)
+i tym samym nierównoważne moduły Spechta, więc brak powtórzeń.
+\end{proof}
+
+\begin{wniosek}[Indukowanie, graf Younga]
+\label{tr:wn:young-induction}
+Dla \(\mu\vdash n-1\) zachodzi
+\[
+ \operatorname{Ind}_{S_{n-1}}^{S_n}S^\mu
+       \cong\bigoplus_{\mu\nearrow\lambda} S^\lambda.
+\]
+\end{wniosek}
+\begin{proof}
+Wszystkie reprezentacje nieprzywiedlne \(S_n\)
+mają postać \(S^\lambda\) (Twierdzenie~\ref{tr:tw:specht-complete}).
+Wzajemność Frobeniusa (Wniosek~\ref{tr:wn:frobenius-characters})
+daje równość krotności \(S^\lambda\) w indukowaniu
+z krotnością \(S^\mu\) w ograniczeniu \(S^\lambda\).
+Z reguły rozgałęziania wynosi ona \(1\), gdy
+\(\mu\nearrow\lambda\), i \(0\) w przeciwnym razie.
+Maschke zapewnia istnienie rozkładu odpowiadającego
+tym krotnościom.
+\end{proof}
+
+Graf Younga ma za wierzchołki wszystkie partycje
+(wliczając \(\varnothing\)) i krawędzie \(\mu\nearrow\lambda\).
+Poziom jest liczbą pól diagramu.
+Każdy łańcuch przyrostów od pustej partycji do \(\lambda\)
+wyznacza tablicę standardową przez wpisanie do pola
+dodanego w \(k\)-tym kroku liczby \(k\), i odwrotnie
+pola zajęte przez liczby od \(1\) do \(k\) tworzą
+diagram partycji (warunki wzrastania w wierszu i kolumnie).
+Daje to kombinatoryczny obraz rekurencji \(f^\lambda\).
+Poniżej pokazano poziomy grafu aż do partycji liczby cztery;
+krawędzie biegną w dół od diagramu do diagramu
+z dodanym jednym polem.
+\[
+\begin{tikzpicture}[x=1.55cm,y=.8cm,
+ every node/.style={draw,rounded corners=2pt,inner sep=3pt,font=\small},
+ every path/.style={draw=blue!60!black}]
+ \node (z) at (0,0) {\(\varnothing\)};
+ \node (a) at (0,-1) {\((1)\)};
+ \node (b) at (-1,-2) {\((2)\)};
+ \node (c) at (1,-2) {\((1^2)\)};
+ \node (d) at (-2,-3) {\((3)\)};
+ \node (e) at (0,-3) {\((2,1)\)};
+ \node (f) at (2,-3) {\((1^3)\)};
+ \node (g) at (-3,-4) {\((4)\)};
+ \node (h) at (-1.5,-4) {\((3,1)\)};
+ \node (i) at (0,-4) {\((2,2)\)};
+ \node (j) at (1.5,-4) {\((2,1^2)\)};
+ \node (k) at (3,-4) {\((1^4)\)};
+ \draw (z)--(a) (a)--(b) (a)--(c)
+       (b)--(d) (b)--(e) (c)--(e) (c)--(f)
+       (d)--(g) (d)--(h) (e)--(h) (e)--(i) (e)--(j)
+       (f)--(j) (f)--(k);
+\end{tikzpicture}
+\]
+
+\begin{przyklad}[Ograniczenia z \(S_4\) do \(S_3\)]
+\label{tr:prz:young-branching-s4}
+Usuwając pola z pięciu partycji liczby \(4\), otrzymujemy
+\[
+\begin{array}{c|l}
+ \lambda & \operatorname{Res}^{S_4}_{S_3} S^\lambda\\ \hline
+ (4)&S^{(3)}\\
+ (3,1)&S^{(3)}\oplus S^{(2,1)}\\
+ (2,2)&S^{(2,1)}\\
+ (2,1,1)&S^{(2,1)}\oplus S^{(1^3)}\\
+ (1^4)&S^{(1^3)}
+\end{array}
+\]
+Na przykład w \((3,1)\) można usunąć ostatnie pole
+pierwszego wiersza albo jedyne pole drugiego, a w \((2,2)\)
+tylko ostatnie pole drugiego wiersza.
+Prześledźmy filtrację dla \(\lambda=(3,1)\).
+Jak w Przykładzie~\ref{tr:prz:specht-s4}, oznaczmy
+przez \(b_j\) tabloid z liczbą \(j\) w drugim wierszu.
+Standardowe polytabloidy to \(e_j=b_j-b_1\) dla
+\(j=2,3,4\). Liczba \(4\) jest w pierwszym wierszu
+dla \(j=2,3\), a w drugim dla \(j=4\).
+Zatem
+\[
+ F_1=\operatorname{span}_{\mathbb C}\{b_2-b_1,b_3-b_1\},
+ \qquad F_2=S^{(3,1)}.
+\]
+Operator \(D_2\) usuwa \(4\), jeśli jest w drugim wierszu.
+Na \(e_2,e_3\) daje zero, na \(e_4\) daje jedyny tabloid
+kształtu \((3)\). Zatem \(F_2/F_1\) jest reprezentacją
+trywialną \(S_3\). Przestrzeń \(F_1\) jest standardową
+dwuwymiarową reprezentacją \(S_3\), ponieważ \(S_3\)
+permutuje \(b_1,b_2,b_3\), a \(F_1\) jest podprzestrzenią
+o zerowej sumie współrzędnych w tych trzech wektorach.
+Jawnym niezmienniczym dopełnieniem jest prosta
+\(\mathbb C(b_1+b_2+b_3-3b_4)\): jej wektor jest
+ustalony przez \(S_3\) i współczynnik \(b_4\) jest niezerowy,
+więc prosta ma zerowe przecięcie z \(F_1\).
+Widzimy zatem oba składniki rozgałęziania wprost.
+
+Odwracając krawędzie przez wzajemność Frobeniusa otrzymujemy
+\[
+\begin{aligned}
+ \operatorname{Ind}_{S_3}^{S_4}S^{(3)}
+    &\cong S^{(4)}\oplus S^{(3,1)},\\
+ \operatorname{Ind}_{S_3}^{S_4}S^{(2,1)}
+    &\cong S^{(3,1)}\oplus S^{(2,2)}\oplus S^{(2,1,1)},\\
+ \operatorname{Ind}_{S_3}^{S_4}S^{(1^3)}
+    &\cong S^{(2,1,1)}\oplus S^{(1^4)}.
+\end{aligned}
+\]
+Wymiary po prawej to odpowiednio \(1+3=4\), \(3+2+3=8\)
+i \(3+1=4\), zgodnie z indeksem \([S_4:S_3]=4\).
+\end{przyklad}
+
+\section{Wzór hakowy}
+
+\begin{definicja}[Hak i jego długość]
+\label{tr:def:hook-length}
+Dla pola \((i,j)\in D_\lambda\) jego hak to ono samo,
+pola na prawo w tym samym wierszu i pola poniżej
+w tej samej kolumnie. Długość haka jest liczbą
+\[
+ h_\lambda(i,j)=\lambda_i-j+\lambda'_j-i+1 .
+\]
+\end{definicja}
+
+Wzór hakowy daje iloczynową postać liczby standardowych
+tablic. Udowodnimy go przez rekurencję z pierwszej sekcji.
+
+\begin{lemat}[Postać iloczynu haków]
+\label{tr:lem:hook-product}
+Niech \(\lambda\vdash n\) o \(\ell\) niezerowych wierszach (również \(\ell=0\)
+dla pustej partycji) i niech \(r\ge\max(1,\ell)\) będzie
+liczbą całkowitą. Dopełniamy \(\lambda\) zerami do długości \(r\)
+i definiujemy \(l_i=\lambda_i+r-i\) dla \(1\le i\le r\).
+Wtedy \(l_1>\cdots>l_r\ge0\), a
+\[
+ \prod_{(i,j)\in D_\lambda}h_\lambda(i,j)
+ =\frac{\prod_{i=1}^r l_i!}
+        {\prod_{1\le i<k\le r}(l_i-l_k)} .
+\]
+Puste iloczyny mają wartość \(1\).
+\end{lemat}
+\begin{proof}
+Ustalamy wiersz \(i\). Długości haków \(h_\lambda(i,j)\)
+dla \(1\le j\le\lambda_i\) są różnymi dodatnimi
+liczbami całkowitymi, malejącymi przy wzroście \(j\),
+bo dla \(1\le j<\lambda_i\) mamy
+\(h(i,j)-h(i,j+1)=1+\lambda'_j-\lambda'_{j+1}\ge1\).
+Są nie większe niż \(l_i\), ponieważ
+\(h(i,1)=\lambda_i+\ell-i\le\lambda_i+r-i=l_i\)
+dla niepustego wiersza.
+Pokażemy, że w zbiorze \(\{1,\ldots,l_i\}\)
+brakuje dokładnie liczb \(l_i-l_k\) dla \(i<k\le r\).
+Każda z nich jest dodatnia, nie przekracza \(l_i\)
+i wszystkie są różne, gdyż \(l_k\ge0\) i \(l_k\) są różne.
+Dla \(k>i\)
+\[
+ l_i-l_k=\lambda_i-\lambda_k+k-i.
+\]
+Jeżeli \(1\le\lambda_k<\lambda_i\), to
+\(\lambda'_{\lambda_k}\ge k\) i
+\(\lambda'_{\lambda_k+1}<k\) (bo \(k\)-ty wiersz
+ma długość \(\lambda_k\)).
+Wobec tego
+\[
+ h(i,\lambda_k)\ge l_i-l_k+1,\qquad
+ h(i,\lambda_k+1)\le l_i-l_k-1.
+\]
+Przez ścisłe malenie haków liczba \(l_i-l_k\)
+nie występuje w tym wierszu.
+Jeśli \(\lambda_k=\lambda_i>0\), to
+\(h(i,\lambda_i)=\lambda'_{\lambda_i}-i+1\ge k-i+1
+>l_i-l_k\), a więc nawet najmniejszy hak jest większy.
+Jeśli \(\lambda_k=0<\lambda_i\), to \(k>\ell\) i
+\(l_i-l_k=\lambda_i+k-i>\lambda_i+\ell-i=h(i,1)\),
+zatem liczba jest większa niż największy hak.
+Jeżeli sam wiersz \(i\) jest pusty, żaden hak nie występuje,
+a liczby \(l_i-l_k=k-i\), \(k>i\), wyczerpują
+\(\{1,\ldots,l_i\}\).
+W pozostałych przypadkach także znaleźliśmy dokładnie
+\(r-i=l_i-\lambda_i\) różnych brakujących liczb.
+Stąd iloczyn haków w wierszu jest równy
+\(l_i!/\prod_{k>i}(l_i-l_k)\).
+Mnożąc po wszystkich wierszach otrzymujemy wzór.
+\end{proof}
+
+\begin{twierdzenie}[Wzór hakowy Frame'a--Robinsona--Thralla]
+\label{tr:tw:hook-length-formula}
+Dla każdej partycji \(\lambda\vdash n\) mamy
+\[
+ \dim S^\lambda=f^\lambda
+       =\frac{n!}{\displaystyle\prod_{(i,j)\in D_\lambda}
+                       h_\lambda(i,j)} .
+\]
+\end{twierdzenie}
+\begin{proof}
+Z Twierdzenia~\ref{tr:tw:standard-polytabloid-basis}
+wystarczy wyznaczyć \(f^\lambda\).
+Przy ustalonym \(r\ge1\) rozpatrujemy wszystkie partycje
+o co najwyżej \(r\) wierszach (również pustą)
+i definiujemy
+\[
+ F(\lambda)=|\lambda|!\,
+       \frac{\prod_{i<j}(l_i-l_j)}{\prod_{i=1}^r l_i!},
+ \qquad |\lambda|=\sum_{i=1}^r\lambda_i .
+\]
+Dla pustej partycji \(l_i=r-i\), a
+\(\prod_{i<j}(j-i)=\prod_{j=2}^r (j-1)!
+=\prod_{i=1}^r(r-i)!\), więc \(F(\varnothing)=1\).
+Udowodnimy, że \(F\) spełnia rekurencję tablic standardowych.
+
+Dla \(n=|\lambda|>0\) mamy \(F(\lambda)>0\), bo
+wszystkie czynniki \(l_i-l_j\) dla \(i<j\) są dodatnie.
+Dla usuwalnego pola w wierszu \(i\)
+partycja \(\mu\) powstaje przez zastąpienie \(l_i\)
+przez \(l_i-1\), przy pozostawieniu wszystkich pozostałych.
+Wobec tego
+\[
+ \frac{F(\mu)}{F(\lambda)}
+ =\frac{l_i}{n}\prod_{j\ne i}
+             \frac{l_i-1-l_j}{l_i-l_j}.
+\]
+Iloraz silni daje \(l_i\), iloraz \(n!/ (n-1)!\)
+daje czynnik \(1/n\), a każdy czynnik różnicy związany
+z \(i\) zmienia się o podany stosunek (dla \(j<i\)
+oba znaki w ułamku się zmieniają).
+Niech \(a_i=\prod_{j\ne i}(l_i-1-l_j)/(l_i-l_j)\).
+Jeśli wiersz \(i\) nie zawiera pola usuwalnego
+i \(i<r\), to \(\lambda_i=\lambda_{i+1}\), więc
+\(l_i-1=l_{i+1}\) i \(a_i=0\).
+Jeśli \(i=r\) i pole nie jest usuwalne, to \(l_r=0\).
+Zatem do sumy \(\sum_{\mu\nearrow\lambda}F(\mu)/F(\lambda)\)
+możemy bez zmiany wartości uwzględnić wszystkie indeksy:
+jest ona równa \(n^{-1}\sum_{i=1}^r l_i a_i\).
+
+Aby obliczyć tę sumę, wprowadźmy
+\(P(x)=\prod_{i=1}^r(x-l_i)\).
+Rozkład na ułamki proste daje
+\[
+ \frac{P(x-1)}{P(x)}
+   =1-\sum_{i=1}^r\frac{a_i}{x-l_i},
+\]
+gdyż wszystkie \(l_i\) są różne, a współczynnik przy
+prostym biegunie \(l_i\) jest
+\(P(l_i-1)/P'(l_i)=-a_i\).
+Po odjęciu prawej strony otrzymujemy funkcję wymierną
+bez biegunów skończonych, zmierzającą do zera w nieskończoności,
+czyli zerowy wielomian; to potwierdza równość również
+gdy pewne \(a_i=0\).
+Porównamy współczynniki rozwinięć dla dużego \(|x|\).
+Mamy
+\[
+ \frac{1}{x-l_i}=\frac1x+\frac{l_i}{x^2}+O(|x|^{-3}),
+\]
+a zatem
+\[
+ \frac{P(x-1)}{P(x)}
+  =\prod_{i=1}^r\Big(1-\frac{1}{x-l_i}\Big)
+  =1-\frac r x+
+        \frac{\binom r2-\sum_i l_i}{x^2}
+       +O(|x|^{-3}).
+\]
+Współczynnik \(x^{-2}\) po prawej w rozkładzie na ułamki
+proste jest równy \(-\sum_i l_i a_i\).
+Otrzymujemy
+\[
+ \sum_i l_i a_i=\sum_i l_i-\binom r2=n,
+\]
+bo \(\sum_i l_i=\sum_i\lambda_i+\sum_i(r-i)=n+\binom r2\).
+Stąd \(\sum_{\mu\nearrow\lambda}F(\mu)=F(\lambda)\).
+Rekurencja z \(F(\varnothing)=1\) jednoznacznie ustala
+wartości na partycjach o co najwyżej \(r\) wierszach
+przez indukcję po liczbie pól.
+Zatem \(F(\lambda)=f^\lambda\).
+Lemat~\ref{tr:lem:hook-product} utożsamia \(F(\lambda)\)
+z podanym wzorem hakowym.
+\end{proof}
+
+\begin{przyklad}[Obliczanie wymiaru za pomocą haków]
+\label{tr:prz:hook-example}
+Dla \(\lambda=(4,2,1)\vdash7\) długości haków wynoszą
+\[
+ \begin{array}{|c|c|c|c|}\hline
+ 6&4&2&1\\\hline
+ 3&1\\\cline{1-2}
+ 1\\\cline{1-1}
+ \end{array}.
+\]
+Na przykład w polu \((1,1)\) są trzy pola na prawo
+i dwa poniżej, więc długość to \(3+2+1=6\).
+W polu \((2,1)\) jest jedno pole na prawo i jedno
+poniżej, dlatego długość to \(3\).
+Iloczyn wszystkich haków wynosi
+\(6\cdot4\cdot2\cdot1\cdot3\cdot1\cdot1=144\),
+więc \(f^{(4,2,1)}=7!/144=35\).
+Sprawdzenie za pomocą rekurencji: usuwalne pola leżą
+w wierszach 1, 2 i 3, dając partycje
+\((3,2,1),(4,1,1),(4,2)\). Ich iloczyny haków
+wynoszą odpowiednio
+\[
+\begin{aligned}
+ (3,2,1):&\ 5\cdot3\cdot1\cdot3\cdot1\cdot1=45,\\
+ (4,1,1):&\ 6\cdot3\cdot2\cdot1\cdot2\cdot1=72,\\
+ (4,2):&\ 5\cdot4\cdot2\cdot1\cdot2\cdot1=80.
+\end{aligned}
+\]
+Otrzymujemy \(6!/45+6!/72+6!/80=16+10+9=35\),
+zgodnie z rekurencją.
+\end{przyklad}
+
+\section{Charakter modułów permutacyjnych}
+
+W rozdziale~\ref{tr:ch:specht-modules} zbudowaliśmy
+\(M^\lambda\) jako reprezentację permutacyjną tabloidów
+kształtu \(\lambda\), a \(S^\lambda\) jako jej
+nieprzywiedlny podmoduł. Charakter \(M^\lambda\) można
+obliczyć bezpośrednio z typu cyklowego permutacji.
+
+\begin{twierdzenie}[Charakter przez rozdzielanie cykli]
+\label{tr:tw:young-permutation-character}
+Niech \(\lambda=(\lambda_1,\ldots,\lambda_r)\vdash n\),
+a \(g\in S_n\) ma cykle długości
+\(d_1,\ldots,d_s\) (łącznie z cyklami długości jeden).
+Jeżeli \(\varphi^\lambda\) oznacza charakter \(M^\lambda\), to
+\[
+ \varphi^\lambda(g)=
+ [x_1^{\lambda_1}\cdots x_r^{\lambda_r}]
+ \prod_{j=1}^s(x_1^{d_j}+\cdots+x_r^{d_j}).
+\]
+Nawias kwadratowy oznacza współczynnik wskazanego
+jednomianu w wielomianie formalnym.
+\end{twierdzenie}
+\begin{proof}
+Operator \(g\) permutuje bazę tabloidów, więc jego ślad
+to liczba tabloidów ustalonych. Tabloid jest ustalony
+wtedy i tylko wtedy, gdy każdy zbiór liczb tworzących
+jego wiersz jest niezmienniczy względem \(g\).
+Podzbiór zbioru działania permutacji jest niezmienniczy
+wtedy i tylko wtedy, gdy jest sumą całych cykli:
+jeżeli zawiera jeden element cyklu, niezmienniczość
+wymusza wszystkie jego kolejne obrazy; odwrotna
+implikacja jest oczywista.
+Tabloid ustalony przez \(g\) jest więc jednoznacznie
+dany przez przypisanie każdego z \(s\) rozłącznych cykli
+do jednego z \(r\) numerowanych wierszy tak, aby łączna
+długość cykli przypisanych do wiersza \(i\) wynosiła
+\(\lambda_i\). Cykl długości \(d_j\) umieszczony w wierszu
+\(i\) oznaczamy wyborem \(x_i^{d_j}\).
+Rozwijając iloczyn, zliczamy wszystkie takie przypisania;
+interesujący współczynnik dokładnie wymusza
+odpowiednie pojemności wierszy.
+Cykle tej samej długości nadal są różnymi cyklami
+etykietowanymi przez \(j\) i odpowiadają osobnym czynnikom,
+więc ich rozdzielenia zliczamy poprawnie.
+\end{proof}
+
+Do iloczynów skalarnych charakterów potrzebujemy liczności
+klas sprzężoności. Jeżeli \(\rho\vdash n\) ma \(m_d\)
+części długości \(d\), zapisujemy \(\rho=(1^{m_1}2^{m_2}\cdots)\).
+Centralizator permutacji o tym typie cyklowym ma rząd
+\(z_\rho=\prod_{d=1}^n d^{m_d}m_d!\).
+Istotnie permutacja komutująca z \(g\) musi przeprowadzać
+każdy cykl w cykl tej samej długości, zachowując następstwo
+elementów: obraz jednego elementu wyznacza obrazy całego
+cyklu. Może dowolnie permutować \(m_d\) cykli długości \(d\)
+oraz niezależnie wybrać jeden z \(d\) elementów cyklu
+docelowego jako obraz ustalonego jego reprezentanta.
+Każdy taki wybór daje permutację komutującą z \(g\)
+i różne wybory dają różne permutacje.
+Mnożąc dla wszystkich \(d\) otrzymujemy \(z_\rho\).
+Klasa ma liczność \(n!/z_\rho\) z twierdzenia o orbicie
+i stabilizatorze (sprzężenie ustala \(g\) dokładnie
+dla elementów centralizatora).
+Zatem dla funkcji klasowych \(\alpha,\beta\) na \(S_n\)
+iloczyn hermitowski liniowy w drugim argumencie
+(z rozdziału~\ref{aa:ch:schur-characters}) ma postać
+\[
+ \langle\alpha,\beta\rangle_{S_n}
+   =\sum_{\rho\vdash n}\frac{\overline{\alpha(\rho)}\beta(\rho)}
+                                  {z_\rho}.
+\]
+Wartość funkcji w typie cyklowym \(\rho\) jest tu jej wartością
+na dowolnym reprezentancie danej klasy.
+
+\section{Trójkątny algorytm charakterów nieprzywiedlnych}
+
+Powyższy wzór na \(\varphi^\lambda\) daje wszystkie
+charaktery modułów permutacyjnych. Żeby z nich odzyskać
+nieprzywiedlne \(\chi^\lambda\), potrzebujemy precyzyjnego
+warunku ich występowania w \(M^\lambda\).
+
+\begin{twierdzenie}[Trójkątność rozkładów]
+\label{tr:tw:young-triangular}
+W rozkładzie \(M^\lambda\) występuje dokładnie jedna
+kopia \(S^\lambda\), a pozostałe składniki mogą mieć
+wyłącznie kształty \(\mu\triangleright\lambda\),
+gdzie \(\mu\triangleright\lambda\) znaczy
+\(\mu\unrhd\lambda\) i \(\mu\ne\lambda\).
+Równoważnie
+\[
+ \varphi^\lambda
+ =\chi^\lambda+
+     \sum_{\mu\triangleright\lambda}
+          m_{\mu,\lambda}\chi^\mu ,
+ \qquad m_{\mu,\lambda}\in\mathbb Z_{\ge0}.
+\]
+\end{twierdzenie}
+\begin{proof}
+Twierdzenie Maschkego daje rozkład \(M^\lambda\)
+na nieprzywiedlne reprezentacje, a pełność Spechta
+identyfikuje wszystkie typy jako \(S^\mu\).
+Jeżeli \(S^\mu\) występuje w \(M^\lambda\), to
+\(\operatorname{Hom}_{S_n}(S^\mu,M^\lambda)\ne0\)
+i Twierdzenie~\ref{tr:tw:specht-dominance}
+daje \(\mu\unrhd\lambda\).
+Pozostało pokazać krotność jeden dla \(\mu=\lambda\).
+Inkluzja \(S^\lambda\subset M^\lambda\) pokazuje
+krotność co najmniej jeden.
+Niech \(A:S^\lambda\to M^\lambda\) będzie dowolnym
+operatorem przeplatającym; wybierzmy tablicę \(t\)
+kształtu \(\lambda\).
+Z \(\kappa_t e_t=|C_t|e_t\) mamy
+\(\kappa_tA(e_t)=|C_t|A(e_t)\).
+Z Lematu~\ref{tr:lem:column-antisymmetrizer}
+obraz operatora \(\kappa_t\) na \(M^\lambda\)
+zawiera się w \(\mathbb Ce_t\).
+Stąd \(A(e_t)\in\mathbb Ce_t\).
+Ponieważ \(e_t\) generuje cały moduł, relacja
+\(A(e_t)=c e_t\) implikuje
+\(A(ge_t)=gA(e_t)=cge_t\) i w konsekwencji
+\(A\) jest \(c\) razy inkluzją.
+Wymiar przestrzeni Hom wynosi więc jeden.
+Z półprostoty i lematu Schura wynika, że ten wymiar
+jest właśnie krotnością \(S^\lambda\).
+\end{proof}
+
+\begin{wniosek}[Algorytm tablicy charakterów]
+\label{tr:wn:young-character-algorithm}
+Uporządkujmy partycje liczby \(n\) tak, by
+\(\mu\triangleright\lambda\) implikowało, że \(\mu\)
+poprzedza \(\lambda\). W tym porządku, po obliczeniu
+\(\varphi^\lambda\) z Twierdzenia~\ref{tr:tw:young-permutation-character},
+otrzymujemy kolejne charaktery nieprzywiedlne przez wzór
+\[
+ \chi^\lambda=\varphi^\lambda-
+ \sum_{\mu\triangleright\lambda}
+       \langle\chi^\mu,\varphi^\lambda\rangle_{S_n}\,\chi^\mu .
+\]
+\end{wniosek}
+\begin{proof}
+Taki porządek istnieje, bo dominacja jest częściowym
+porządkiem na skończonym zbiorze: kolejno wybieramy
+element maksymalny pozostałej części.
+Z trójkątności i ortonormalności charakterów
+nieprzywiedlnych (rozdział~\ref{aa:ch:schur-characters})
+współczynnik \(m_{\mu,\lambda}\) jest równy
+\(\langle\chi^\mu,\varphi^\lambda\rangle_{S_n}\).
+Wszystkie \(\mu\triangleright\lambda\) zostały już
+obliczone, więc odjęcie ich wkładu daje dokładnie
+\(\chi^\lambda\). Dla pierwszej partycji \((n)\) wzór
+zaczyna się od \(\varphi^{(n)}=\chi^{(n)}=1\) (charakterem trywialnym).
+Indukcja w wybranym porządku daje wszystkie charaktery.
+\end{proof}
+
+Algorytm jest ogólny: wymaga rozdzielania cykli,
+skończonych sum i obliczania iloczynów skalarnych
+na klasach. Nie jest konieczna wcześniejsza znajomość
+pełnej tablicy charakterów ani modelu macierzowego
+każdego modułu Spechta.
+
+\begin{przyklad}[Charakter \(S^{(3,2)}\) grupy \(S_5\)]
+\label{tr:prz:young-character-s5}
+Niech \(m_1,m_2\) oznaczają liczby cykli długości
+jeden i dwa danej permutacji \(g\in S_5\).
+Moduł \(M^{(4,1)}\) ma bazę wyznaczoną przez liczbę
+w jednoelementowym drugim wierszu, więc
+\(\varphi^{(4,1)}(g)=m_1\).
+Jest to zwykła reprezentacja permutacyjna punktów:
+rozkłada się na prostą rozpiętą przez sumę wszystkich
+wektorów bazy i podprzestrzeń sumy współrzędnych zero.
+Z trójkątności, jedyną partycją dominującą ściśle
+nad \((4,1)\) jest \((5)\), a krotność składnika
+trywialnego wynosi jeden, gdyż działanie na punktach
+jest przechodnie, a ustalone wektory mają wszystkie
+współrzędne równe. Zatem \(\chi^{(4,1)}=m_1-1\).
+
+Dla \(M^{(3,2)}\) tabloid jest jednoznacznie wyznaczony
+przez dwuelementowy zbiór drugiego wiersza.
+Jest ustalony przez \(g\) dokładnie wtedy, gdy zbiór
+składa się z dwóch punktów ustalonych albo stanowi
+jeden cykl długości dwa. Stąd
+\(\varphi^{(3,2)}(g)=\binom{m_1}2+m_2\).
+Jedynymi partycjami ściśle dominującymi \((3,2)\)
+są \((5),(4,1)\): w pierwszym wierszu muszą mieć
+co najmniej trzy pola, a dwie pierwsze części muszą
+sumować się do pięciu.
+Krotność \(\chi^{(5)}\) równa się jeden przez przechodniość
+działania na dwuelementowych podzbiorach.
+Krotność \(S^{(4,1)}\) w \(M^{(3,2)}\)
+to wymiar przestrzeni wektorów ustalonych przez
+\(S_3\times S_2\) w \(S^{(4,1)}\), przez
+Stwierdzenie~\ref{tr:st:young-permutation-induction}
+i Wniosek~\ref{tr:wn:induced-fixed-vectors}.
+Wybieramy tablicę o wierszach \(\{1,2,3\}\) oraz
+\(\{4,5\}\), więc jej stabilizator wierszowy jest właśnie
+\(S_{\{1,2,3\}}\times S_{\{4,5\}}\).
+Podgrupa działa przechodnio na każdym z dwóch wierszy,
+a zatem ustalone wektory w reprezentacji permutacyjnej
+punktów mają postać \((a,a,a,b,b)\).
+Warunek sumy współrzędnych zero daje \(3a+2b=0\),
+więc ta przestrzeń ma wymiar jeden.
+Otrzymujemy
+\[
+ \chi^{(3,2)}(g)
+  =\binom{m_1}2+m_2-1-(m_1-1)
+  =\binom{m_1}2+m_2-m_1.
+\]
+Na wszystkich klasach \(S_5\) wartości są następujące:
+\[
+\begin{array}{c|rrrrrrr}
+ \rho&1^5&2\,1^3&2^2\,1&3\,1^2&3\,2&4\,1&5\\ \hline
+ m_1&5&3&1&2&0&1&0\\
+ m_2&0&1&2&0&1&0&0\\
+ \chi^{(3,2)}&5&1&1&-1&1&-1&0
+\end{array}
+\]
+Sprawdźmy kwadrat normy charakteru.
+Liczności klas z formuły \(n!/z_\rho\) wynoszą
+\[
+ 1,\ 10,\ 15,\ 20,\ 20,\ 30,\ 24.
+\]
+Zatem
+\[
+ \langle\chi^{(3,2)},\chi^{(3,2)}\rangle
+  =\frac{25+10+15+20+20+30}{120}=1.
+\]
+Wymiar \(\chi^{(3,2)}(e)=5\) zgadza się
+ze wzorem hakowym: haki \((4,3,1;2,1)\) dają
+\(5!/(4\cdot3\cdot1\cdot2\cdot1)=5\).
+Jest to więc rachunek całej nowej reprezentacji
+nieprzywiedlnej bez konstruowania jej macierzy działania.
+\end{przyklad}
+
+W dalszym ciągu przejdziemy od reprezentacji grup
+symetrycznych do ich działania na potęgach tensorowych,
+gdzie moduły Spechta współwystępują z reprezentacjami
+grup liniowych.

@@ -1,0 +1,657 @@
+\chapter{Liniowe zagadnienia brzegowe i funkcja Greena}
+\label{rrz:ch:linear-bvp}
+
+Warunki początkowe zadają wszystkie dane stanu
+w jednej chwili. W zagadnieniu brzegowym
+dane dotyczą co najmniej dwóch punktów.
+W rezultacie istnienie i jednoznaczność
+nie wynikają już z samej ciągłości współczynników.
+Wyprowadzimy warunek algebraiczny dla dowolnych
+liniowych warunków dwupunktowych, następnie
+skonstruujemy funkcję Greena dla równania
+drugiego rzędu i wyjaśnimy alternatywę Fredholma
+w przypadku rezonansu brzegowego.
+Ogólna teoria operatorów Fredholma znajduje się
+w rozdziale OP-05; tutaj rozpatrujemy jej
+konkretną skończenie wymiarową postać
+oraz zastosowanie do równań zwyczajnych.
+
+\section{Redukcja warunków brzegowych do równania macierzowego}
+
+Niech $n\in\N$, $n\ge1$, $\mathbb K\in\{\R,\C\}$,
+$a,b\in\R$, $a<b$. Niech
+$A:[a,b]\to M_n(\mathbb K)$ oraz
+$f:[a,b]\to\mathbb K^n$ będą ciągłe,
+$B_a,B_b\in M_n(\mathbb K)$ i $g\in\mathbb K^n$.
+Rozpatrujemy zagadnienie
+\begin{equation}
+ x'=A(t)x+f(t),\qquad B_ax(a)+B_bx(b)=g.
+ \label{rrz:eq:linear-bvp}
+\end{equation}
+Rozwiązanie rozumiemy jako funkcję
+$x:[a,b]\to\mathbb K^n$ klasy $C^1$,
+z ciągłymi jednostronnymi pochodnymi na końcach,
+spełniającą równanie we wnętrzu i podane warunki.
+Macierz przejścia $\Phi:[a,b]^2\to GL_n(\mathbb K)$
+układu jednorodnego
+jest określona na $[a,b]^2$: możemy przedłużyć
+ciągle $A$ na $\R$ przez $A(a)$ dla $t<a$
+i $A(b)$ dla $t>b$, i zastosować twierdzenie
+\ref{rrz:thm:variable-linear-global}, a jednoznaczność
+daje niezależność ograniczenia od przedłużenia.
+Analogicznie przedłużamy $f$ przez $f(a)$ i $f(b)$.
+
+\begin{twierdzenie}[Warunek zgodności zagadnienia brzegowego]
+\label{rrz:thm:bvp-linear-system}
+Niech $D\in M_n(\mathbb K)$, $d\in\mathbb K^n$ będą dane przez
+\[
+ D=B_a+B_b\Phi(b,a),\qquad
+ d=g-B_b\int_a^b\Phi(b,r)f(r)\,\mathrm dr .
+\]
+Rozwiązanie zagadnienia \eqref{rrz:eq:linear-bvp}
+istnieje wtedy i tylko wtedy, gdy $d\in\operatorname{im}D$.
+Wszystkie rozwiązania opisuje wzór
+\[
+ x(t)=\Phi(t,a)c+
+          \int_a^t\Phi(t,r)f(r)\,\mathrm dr,
+ \qquad Dc=d,quad c\in\mathbb K^n .
+\]
+W szczególności istnieje dokładnie jedno rozwiązanie
+dla każdych $f,g$ wtedy i tylko wtedy, gdy
+$D$ jest odwracalna. Jeśli $D$ jest osobliwa,
+dla zgodnych danych przestrzeń afiniczna
+rozwiązań ma wymiar $\dim\ker D>0$.
+\end{twierdzenie}
+\begin{proof}
+Dla ustalonej wartości $x(a)=c$ wzór wariacji
+stałych (twierdzenie \ref{rrz:thm:inhomogeneous-variation})
+daje dokładnie jedno rozwiązanie układu.
+Po podstawieniu wartości w końcach do warunku
+brzegowego otrzymujemy
+\[
+ B_ac+B_b\left(\Phi(b,a)c+
+     \int_a^b\Phi(b,r)f(r)\,\mathrm dr\right)=g ,
+\]
+czyli $Dc=d$. Jest to równoważność.
+Dla różnych danych $c$ funkcje są różne,
+gdyż mają inne wartości w $a$.
+Jeżeli $D$ jest odwracalna, jedyna dana wynosi
+$c=D^{-1}d$. Odwrotnie, jeśli $D$ jest osobliwa,
+zagadnienie z $f=0$ i $g=0$ ma niezerowe rozwiązanie
+dla $c\in\ker D\setminus\{0\}$ oraz rozwiązanie zerowe,
+więc nie jest jednoznaczne dla wszystkich danych. Ponadto
+$\operatorname{im}D$ jest właściwą podprzestrzenią $\mathbb K^n$,
+więc dla $f=0$ i $g\notin\operatorname{im}D$
+nie ma żadnego rozwiązania.
+Gdy $c_*$ jest jedną daną zgodną, wszystkie
+dane mają postać $c_*+\ker D$. Odejmując
+odpowiadające im rozwiązania, otrzymujemy
+przestrzeń funkcji $t\mapsto\Phi(t,a)h$,
+$h\in\ker D$, izomorficzną z $\ker D$
+przez ewaluację w $a$. To uzasadnia wymiar.
+\end{proof}
+
+Jeżeli $D^*$ oznacza hermitowsko sprzężoną macierz
+(tj. $D^*=\overline D^T$, w przypadku rzeczywistym
+$D^*=D^T$), to warunek zgodności przyjmuje postać
+\[
+ \langle w,d\rangle=0\quad
+ \text{dla każdego }w\in\ker D^*,
+\]
+gdzie używamy standardowego iloczynu skalarnego
+na $\mathbb K^n$, liniowego w drugim argumencie. Istotnie
+$\langle w,Dc\rangle=\langle D^*w,c\rangle$,
+więc $(\operatorname{im}D)^\perp=\ker D^*$,
+a po wzięciu dopełnień ortogonalnych
+$\operatorname{im}D=(\ker D^*)^\perp$.
+Jest to skończenie wymiarowy mechanizm
+alternatywy Fredholma. W ogólnej teorii operatorów liniowych z domkniętym
+obrazem odpowiedni warunek przez anihilator
+wykazano w
+\atlasref{OP-05::thm:op05-fredholm-compatibility}{twierdzeniu
+o zgodności dla operatora z domkniętym obrazem}.
+Dla operatora postaci $I-K$, gdzie $K$ jest zwarty
+na zespolonej przestrzeni Hilberta, zob.
+\atlasref{OP-05::thm:op05-fredholm-hilbert}{alternatywę
+Fredholma w przestrzeni Hilberta}.
+
+\begin{przyklad}[Warunki rozłożone pomiędzy końce]
+\label{rrz:ex:bvp-two-conditions}
+Niech $x:[0,1]\to\R^2$ spełnia $x'=(x_2,2t)^T$
+oraz $x_1(0)=1$, $x_1(1)=0$.
+W zapisie macierzowym
+$A=\begin{pmatrix}0&1\\0&0\end{pmatrix}$,
+$B_a=\begin{pmatrix}1&0\\0&0\end{pmatrix}$,
+$B_b=\begin{pmatrix}0&0\\1&0\end{pmatrix}$,
+$g=(1,0)^T$.
+Ponieważ $A^2=0$, $\Phi(t,r)=I_2+(t-r)A$,
+więc $D=\begin{pmatrix}1&0\\1&1\end{pmatrix}$.
+Wektor wymuszenia w chwili $1$ wynosi
+\[
+ \int_0^1\Phi(1,r)\begin{pmatrix}0\\2r\end{pmatrix}
+             \,\mathrm dr
+ =\begin{pmatrix}1/3\\1\end{pmatrix}.
+\]
+Istotnie funkcja podcałkowa jest równa
+$(2r(1-r),2r)^T$, więc całki współrzędnych
+wynoszą odpowiednio $1-2/3=1/3$ i $1$.
+Stąd $d=(1,-1/3)^T$, a równanie $Dc=d$ daje
+$c_1=1$, $c_2=-4/3$. Ostatecznie
+$x_1(t)=1-4t/3+t^3/3$ i $x_2(t)=-4/3+t^2$.
+Weryfikacja: $x_1'=x_2$, $x_2'=2t$,
+$x_1(0)=1$, $x_1(1)=0$.
+Warunki brzegowe określiły brakującą
+wartość pochodnej w chwili $0$.
+\end{przyklad}
+
+W przypadku odwracalnej $D$ można zapisać
+rozwiązanie za pomocą macierzowego jądra całkowego:
+\[
+ x(t)=\Phi(t,a)D^{-1}g+
+                \int_a^b K(t,r)f(r)\,\mathrm dr,
+\]
+gdzie $K:[a,b]^2\to M_n(\mathbb K)$ jest dane przez
+$K(t,r)=\chi_{[a,t]}(r)\Phi(t,r)
+-\Phi(t,a)D^{-1}B_b\Phi(b,r)$
+dla $t,r\in[a,b]$.
+Wynika to z podstawienia $c=D^{-1}d$
+do wzoru z twierdzenia \ref{rrz:thm:bvp-linear-system},
+wyniesienia macierzy stałych względem całkowania
+oraz zapisu całki po $[a,t]$ jako całki po $[a,b]$
+z funkcją charakterystyczną $\chi_{[a,t]}$.
+Dla ustalonego $t$ funkcja podcałkowa
+jest odcinkami ciągła, więc całka Riemanna
+istnieje; wartość w pojedynczym punkcie $r=t$
+nie ma na nią wpływu. Jest to macierzowa
+funkcja Greena zagadnienia z warunkami
+dwupunktowymi, której skok odzwierciedla pierwszy rząd układu.
+Dla $a<r<b$ i $t\ne r$ zachodzi
+$\partial_t K(t,r)=A(t)K(t,r)$, a
+$K(r+,r)-K(r-,r)=\Phi(r,r)=I_n$,
+ponieważ drugi składnik $K$ jest ciągły.
+Ponadto dla $a<r<b$ mamy
+$B_aK(a,r)+B_bK(b,r)=B_b\Phi(b,r)-DD^{-1}B_b\Phi(b,r)=0$.
+
+\section{Równanie drugiego rzędu i oddzielone warunki brzegowe}
+
+Niech $a<b$, $a,b\in\R$, $\mathbb K\in\{\R,\C\}$,
+a $p,q,f:[a,b]\to\mathbb K$ będą ciągłe.
+Rozpatrujemy równanie
+\begin{equation}
+ Ly=y''+py'+qy=f
+ \label{rrz:eq:bvp-scalar-normal}
+\end{equation}
+oraz oddzielone jednorodne warunki liniowe
+\begin{equation}
+ \alpha_a y(a)+\beta_a y'(a)=0,
+ \qquad \alpha_b y(b)+\beta_b y'(b)=0,
+ \label{rrz:eq:bvp-separated}
+\end{equation}
+gdzie $\alpha_a,\beta_a,\alpha_b,\beta_b\in\mathbb K$
+i $(\alpha_a,\beta_a)\ne(0,0)$,
+$(\alpha_b,\beta_b)\ne(0,0)$.
+W szczególności warunki Dirichleta to $y(a)=y(b)=0$,
+warunki Neumanna to $y'(a)=y'(b)=0$,
+a oddzielone warunki Robina dają liniowe kombinacje
+wartości i pochodnych w poszczególnych końcach.
+Nie zakładamy jeszcze samosprzężoności.
+Rozwiązaniem jest funkcja klasy $C^2([a,b];\mathbb K)$
+(z ciągłymi jednostronnymi pochodnymi na końcach),
+spełniająca równanie we wnętrzu i warunki na końcach.
+Operator $L:C^2([a,b];\mathbb K)\to C([a,b];\mathbb K)$
+dany jest przez lewą stronę równania; warunki
+brzegowe ograniczają jego dziedzinę.
+
+Niech $u,v:[a,b]\to\mathbb K$ będą klasy $C^2$,
+a $u$ będzie rozwiązaniem równania $Lu=0$
+z danymi $(u(a),u'(a))=(\beta_a,-\alpha_a)$, a
+$v$ rozwiązaniem $Lv=0$ z danymi
+$(v(b),v'(b))=(\beta_b,-\alpha_b)$.
+Z twierdzenia \ref{rrz:thm:higher-existence}
+stosowanego do ciągłego przedłużenia współczynników
+stałymi wartościami poza $[a,b]$
+każde istnieje i jest jednoznaczne.
+Oba są niezerowe. Funkcja $u$ spełnia lewy,
+a $v$ prawy warunek brzegowy.
+
+\begin{stwierdzenie}[Kryterium niezdegenerowania]
+\label{rrz:prop:separated-nondegenerate}
+Następujące warunki są równoważne:
+\begin{enumerate}
+ \item jedynym rozwiązaniem jednorodnego zagadnienia
+  \eqref{rrz:eq:bvp-scalar-normal}--\eqref{rrz:eq:bvp-separated}
+  z $f=0$ jest funkcja zerowa;
+ \item $u,v$ są liniowo niezależne;
+ \item $W(u,v)(t)\ne0$ dla wszystkich $t\in[a,b]$.
+\end{enumerate}
+\end{stwierdzenie}
+\begin{proof}
+Wszystkie rozwiązania jednorodne spełniające
+lewy warunek mają dane w $a$ należące do
+jednowymiarowego jądra niezerowego funkcjonału
+$(c,d)\mapsto\alpha_a c+\beta_a d$.
+Niezerowy wektor $(\beta_a,-\alpha_a)$
+należy do tego jądra i je rozpina.
+Z jednoznaczności zagadnienia początkowego
+wszystkie takie rozwiązania są wielokrotnościami $u$.
+Analogicznie rozwiązania spełniające prawy warunek
+są wielokrotnościami $v$. Istnieje niezerowy
+wspólny element wtedy i tylko wtedy, gdy te
+rozwiązania są liniowo zależne.
+Równoważność z wrońskianem wynika z
+twierdzenia \ref{rrz:thm:wronskian-abel}
+stosowanego do rozwiązań przedłużonych na otwarty
+przedział zawierający $[a,b]$.
+\end{proof}
+
+\section{Konstrukcja funkcji Greena}
+
+Zakładamy warunki równoważne ze stwierdzenia
+\ref{rrz:prop:separated-nondegenerate}.
+Niech $W:[a,b]\to\mathbb K$ klasy $C^1$ będzie dany
+wzorem $W(t)=u(t)v'(t)-u'(t)v(t)$. Nie znika na $[a,b]$.
+
+\begin{definicja}[Funkcja Greena]
+\label{rrz:def:bvp-green}
+Dla $(t,r)\in[a,b]^2$ definiujemy
+\[
+ G(t,r)=\begin{cases}
+ u(t)v(r)/W(r),&a\le t\le r\le b,\\
+ u(r)v(t)/W(r),&a\le r\le t\le b .
+ \end{cases}
+\]
+Oba wzory zgadzają się dla $t=r$, więc
+funkcja $G:[a,b]^2\to\mathbb K$ jest ciągła.
+\end{definicja}
+
+Dla ustalonego $r\in(a,b)$, $G(\cdot,r)$ spełnia
+równanie jednorodne poza $r$ i warunki brzegowe:
+w otoczeniu $a$ jest wielokrotnością $u(t)$,
+a w otoczeniu $b$ wielokrotnością $v(t)$.
+Warunków dla ustalonego $r=a$ lub $r=b$ nie
+potrzebujemy, bo punkty końcowe nie wpływają na całkę.
+Jej pochodna po $t$ ma skok:
+\[
+ \partial_tG(r+,r)-\partial_tG(r-,r)
+ =\frac{u(r)v'(r)-u'(r)v(r)}{W(r)}=1 .
+\]
+Jest to właśnie warunek powodujący pojawienie
+się wymuszenia przy różniczkowaniu całki
+z funkcją Greena.
+
+\begin{twierdzenie}[Wzór z funkcją Greena]
+\label{rrz:thm:bvp-green}
+Dla każdego ciągłego $f:[a,b]\to\mathbb K$
+istnieje jedyne rozwiązanie zagadnienia
+\eqref{rrz:eq:bvp-scalar-normal}--\eqref{rrz:eq:bvp-separated}
+i jest ono dane wzorem
+\[
+ y(t)=\int_a^b G(t,r)f(r)\,\mathrm dr ,
+ \qquad t\in[a,b].
+\]
+\end{twierdzenie}
+\begin{proof}
+Po rozbiciu całki w punkcie $t$ mamy
+\[
+ y(t)=v(t)\int_a^t \frac{u(r)f(r)}{W(r)}\,\mathrm dr+
+       u(t)\int_t^b \frac{v(r)f(r)}{W(r)}\,\mathrm dr.
+\]
+Wszystkie funkcje podcałkowe są ciągłe,
+gdyż $W$ nigdzie nie znika.
+Różniczkując, wyrazy wynikające z ruchomego
+końca całek znoszą się, ponieważ
+$v(t)u(t)f(t)/W(t)-u(t)v(t)f(t)/W(t)=0$.
+Stąd
+\[
+ y'(t)=v'(t)\int_a^t\frac{u(r)f(r)}{W(r)}\,\mathrm dr+
+        u'(t)\int_t^b\frac{v(r)f(r)}{W(r)}\,\mathrm dr.
+\]
+Ponowne różniczkowanie daje
+\[
+ \begin{aligned}
+ y''(t)&=v''(t)\int_a^t\frac{u(r)f(r)}{W(r)}\,\mathrm dr
+       +u''(t)\int_t^b\frac{v(r)f(r)}{W(r)}\,\mathrm dr\\
+ &\qquad+\frac{v'(t)u(t)-u'(t)v(t)}{W(t)}f(t)\\
+ &=v''(t)\int_a^t\frac{u(r)f(r)}{W(r)}\,\mathrm dr+
+ u''(t)\int_t^b\frac{v(r)f(r)}{W(r)}\,\mathrm dr+f(t).
+ \end{aligned}
+\]
+Po dodaniu $py'+qy$ współczynniki obu całek
+znikają z $Lu=Lv=0$, więc $Ly=f$.
+Wszystkie pochodne aż do drugiej przedłużają
+się ciągle do końców.
+W punkcie $a$ wartości $y(a),y'(a)$ są
+wspólną wielokrotnością $u(a),u'(a)$ z mnożnikiem
+$\int_a^b v(r)f(r)/W(r)\,\mathrm dr$,
+a w $b$ wspólną wielokrotnością $v(b),v'(b)$
+z mnożnikiem $\int_a^b u(r)f(r)/W(r)\,\mathrm dr$,
+więc warunki brzegowe są spełnione.
+Jednoznaczność wynika z tego, że różnica
+dwóch rozwiązań spełnia jednorodne zagadnienie
+i musi być zerowa.
+\end{proof}
+
+\begin{przyklad}[Znak funkcji Greena]
+\label{rrz:ex:green-dirichlet}
+Dla $y''=f$ na $[0,1]$, $y(0)=y(1)=0$,
+wybieramy $u(t)=t$, $v(t)=1-t$; wówczas $W=-1$.
+Zatem
+\[
+ G(t,r)=-\begin{cases}
+ t(1-r),&t\le r,\\
+ r(1-t),&t\ge r.
+ \end{cases}
+\]
+Funkcja jest niedodatnia; to odpowiada
+operatorowi $+D^2$, a nie $-D^2$.
+Przy $f(t)=1$ mamy
+\[
+ y(t)=-(1-t)\int_0^t r\,\mathrm dr
+             -t\int_t^1(1-r)\,\mathrm dr
+ =\frac{t^2-t}{2}.
+\]
+Rzeczywiście $y''=1$ oraz $y(0)=y(1)=0$.
+Natomiast dla operatora $-D^2$ funkcja Greena
+ma przeciwny znak, a przy tym samym $f$
+rozwiązaniem jest $(t-t^2)/2$.
+\end{przyklad}
+
+\begin{przyklad}[Niesymetryczna funkcja Greena]
+Rozważmy $y''+y'=f$ na $[0,1]$ z warunkami
+Dirichleta. Wybieramy $u(t)=1-e^{-t}$,
+$v(t)=e^{-t}-e^{-1}$. Ich wrońskian wynosi
+$W(t)=-(1-e^{-1})e^{-t}\ne0$.
+Dla $0<t<r<1$ mamy
+$G(t,r)=u(t)v(r)/W(r)$, a
+$G(r,t)=u(t)v(r)/W(t)$.
+Ich iloraz to $W(t)/W(r)=e^{r-t}\ne1$.
+Zatem $G$ nie jest symetryczna.
+Z postaci wyznacznika wynika natomiast
+$e^tG(t,r)=e^rG(r,t)$; czynnik $e^t$
+sprowadza równanie do $(e^t y')'=e^t f$.
+Dla $f=1$ możemy również obliczyć rozwiązanie
+przez całkowanie: z $y''+y'=1$ otrzymujemy
+$y=t+C_1+C_2e^{-t}$; warunki brzegowe dają
+\[
+ y(t)=t-\frac{1-e^{-t}}{1-e^{-1}}.
+\]
+Po różniczkowaniu mamy $y''+y'=1$ oraz
+$y(0)=y(1)=0$. Z jednoznaczności jest to
+ta sama funkcja, którą daje całka z jądrem $G$.
+\end{przyklad}
+
+\paragraph{Niejednorodne warunki brzegowe.}
+Jeżeli prawa strona lewego i prawego warunku
+jest odpowiednio $g_a,g_b\in\mathbb K$, możemy
+wybrać $h\in C^2([a,b];\mathbb K)$ spełniającą
+te warunki, bez wymagania $Lh=f$.
+Dla każdej niezerowej pary $(\alpha_i,\beta_i)$,
+$i=a,b$, wybieramy wartości $(c_i,d_i)$ przez
+$c_i=g_i\overline{\alpha_i}/(|\alpha_i|^2+|\beta_i|^2)$
+i $d_i=g_i\overline{\beta_i}/(|\alpha_i|^2+|\beta_i|^2)$.
+Spełniają odpowiedni warunek liniowy.
+Istnieje jeden wielomian stopnia co najwyżej trzy
+z $h(a)=c_a,h'(a)=d_a,h(b)=c_b,h'(b)=d_b$:
+odwzorowanie $E:\mathcal P_3\to\mathbb K^4$
+ewaluujące te cztery dane (gdzie $\mathcal P_3$ to
+przestrzeń wielomianów stopnia co najwyżej trzy wraz z zerowym)
+jest liniowe i różnowartościowe, ponieważ
+wielomian w jądrze jest podzielny przez
+$(t-a)^2(t-b)^2$ i zerowy z ograniczenia stopnia.
+Dwie przestrzenie mają wymiar cztery, zatem
+odwzorowanie jest również suriektywne.
+Dla $w=y-h$ mamy jednorodne warunki brzegowe
+i równanie $Lw=f-Lh$. W ten sposób sprowadzamy
+dane niejednorodne do poprzedniego przypadku.
+
+Przykładowo $y''=1$, $y(0)=1$, $y(1)=2$
+sprowadzamy przez $h(t)=1+t$ do $w''=1$
+z zerowymi warunkami. Z przykładu
+\ref{rrz:ex:green-dirichlet} otrzymujemy
+$y(t)=1+t+(t^2-t)/2=1+t/2+t^2/2$.
+
+\section{Postać samosprzężona i symetria jądra}
+
+Niech $p:[a,b]\to(0,\infty)$ będzie klasy $C^1$,
+$q:[a,b]\to\R$ ciągła. Rozważamy wyrażenie różniczkowe
+\begin{equation}
+ L_0y=-(p y')'+qy
+ \label{rrz:eq:bvp-self-adjoint}
+\end{equation}
+jako odwzorowanie $L_0:C^2([a,b];\mathbb K)\to
+C([a,b];\mathbb K)$.
+Przyjmujemy oddzielone warunki brzegowe
+\eqref{rrz:eq:bvp-separated} z rzeczywistymi
+współczynnikami i każdą parą niezerową.
+Po rozwinięciu pochodnej i podzieleniu
+przez $-p(t)$ równanie $L_0y=f$ ma postać
+$y''+(p'/p)y'-(q/p)y=-f/p$.
+Ważne jest rozróżnienie współczynnika $p$
+w wyrażeniu samosprzężonym od współczynnika
+przy $y'$ w normalnej postaci równania.
+
+\begin{stwierdzenie}[Równość Greena]
+\label{rrz:prop:green-identity}
+Dla $y,z\in C^2([a,b];\mathbb K)$ zachodzi
+\[
+ \int_a^b\big(\overline z L_0y-
+                 \overline{L_0z}\,y\big)\,\mathrm dt
+ =\big[p(y\overline{z'}-y'\overline z)\big]_a^b.
+\]
+Tutaj $[F]_a^b=F(b)-F(a)$. Jeżeli $y,z$ spełniają te same oddzielone
+rzeczywiste warunki jednorodne, prawa strona
+znika.
+\end{stwierdzenie}
+\begin{proof}
+Ponieważ $p,q$ są rzeczywiste, wyrazy z $q$
+redukują się. Reguła iloczynu daje
+\[
+ (p y\overline{z'}-p y'\overline z)'
+   = y(p\overline{z'})' - (py')'\overline z
+   =\overline z L_0y-\overline{L_0z}\,y.
+\]
+Całkowanie na $[a,b]$ daje wzór.
+W każdym końcu wektory wartości i pochodnych
+$(y,y')$, $(z,z')$ należą do jednowymiarowej
+podprzestrzeni wyznaczonej przez warunek brzegowy.
+Podprzestrzeń jest rozpięta przez rzeczywisty
+wektor $(\beta,-\alpha)$ z odpowiedniego warunku,
+więc także $(\overline z,\overline {z'})$
+jest jego wielokrotnością. Wyznacznik wektorów
+$(y,y')$ i $(\overline z,\overline {z'})$ jest zerowy.
+Wobec tego oba wyrazy brzegowe znikają.
+\end{proof}
+
+Powyższa równość daje symetryczność $L_0$
+w iloczynie skalarnym przestrzeni
+$L^2([a,b],\lambda_1;\mathbb K)$
+na dziedzinie funkcji klasy $C^2$ spełniających
+warunki brzegowe. Wyrażenie ma postać formalnie
+samosprzężoną.
+Nie utożsamiamy jej bez dodatkowego uzasadnienia
+z samosprzężonością nieograniczonego operatora
+w przestrzeni Hilberta, ponieważ ta wymaga
+określenia właściwej dziedziny operatora.
+Takie rozróżnienie przyda się w teorii
+Sturma--Liouville'a.
+
+\begin{stwierdzenie}[Symetryczna funkcja Greena]
+\label{rrz:prop:symmetric-green}
+Załóżmy, że jednorodne zagadnienie z $L_0$
+i oddzielonymi warunkami brzegowymi
+ma tylko rozwiązanie zerowe.
+Niech rzeczywiste funkcje $u,v$ będą rozwiązaniami
+$L_0y=0$ spełniającymi, odpowiednio, lewy
+i prawy warunek, z niezerowymi danymi
+jak w poprzedniej sekcji.
+Wtedy $p(t)W(u,v)(t)$ jest niezerową stałą $c$,
+a dla $f\in C([a,b];\mathbb K)$ rozwiązanie $L_0y=f$
+z warunkami brzegowymi ma postać
+$y(t)=\int_a^b G_0(t,r)f(r)\,\mathrm dr$,
+gdzie $G_0:[a,b]^2\to\R$ to funkcja Greena
+\[
+ G_0(t,r)=-\frac1c\begin{cases}
+ u(t)v(r),&t\le r,\\
+ u(r)v(t),&t\ge r.
+ \end{cases}
+\]
+W szczególności $G_0(t,r)=G_0(r,t)$, a skok pochodnej
+$\partial_tG_0(r+,r)-\partial_tG_0(r-,r)$
+dla $a<r<b$ wynosi $-1/p(r)$.
+\end{stwierdzenie}
+\begin{proof}
+Dla normalnej postaci jednorodnego równania
+współczynnik przy $y'$ to $p'/p$.
+Z wzoru Abela o wrońskianie
+\ref{rrz:thm:wronskian-abel} wynika $W'=-(p'/p)W$,
+więc $(pW)'=p'W+pW'=0$ i
+$pW=c$ jest stałą, niezerową z niezdegenerowania.
+Twierdzenie \ref{rrz:thm:bvp-green} dla normalnej
+postaci należy zastosować do wymuszenia $-f(r)/p(r)$.
+Mnożąc funkcję Greena normalnej postaci przez
+$-1/p(r)$ dostajemy podany wzór, a jedyność
+wynika z poprzedniego twierdzenia.
+Jeżeli $t\le r$, wzór na $G_0(r,t)$ daje
+$-u(t)v(r)/c$, identycznie jak $G_0(t,r)$.
+Dla $t\ge r$ rozumowanie jest analogiczne. Skok
+pochodnej wynika ze skoku $1$ w normalnej postaci
+i czynnika $-1/p(r)$.
+\end{proof}
+
+\begin{przyklad}[Funkcja Greena dla operatora z dodatnim potencjałem]
+Niech $L_0=-D^2+\kappa^2$, $\kappa>0$,
+na $[0,1]$ z warunkami Dirichleta.
+Wybieramy $u(t)=\sinh(\kappa t)$,
+$v(t)=\sinh(\kappa(1-t))$. Obie funkcje
+spełniają $-y''+\kappa^2y=0$ i odpowiednie
+warunki brzegowe. Wrońskian wynosi
+\[
+ W=-\kappa\big[\sinh(\kappa t)\cosh(\kappa(1-t))+
+        \cosh(\kappa t)\sinh(\kappa(1-t))\big]
+ =-\kappa\sinh\kappa.
+\]
+Wrońskian jest niezerowy, więc zagadnienie jest
+niezdegenerowane. Zatem
+\[
+ G_0(t,r)=\frac{
+ \sinh(\kappa\min(t,r))\,
+ \sinh(\kappa(1-\max(t,r)))}{\kappa\sinh\kappa}.
+\]
+Jądro jest symetryczne i dodatnie dla
+$t,r\in(0,1)$. Przy $\kappa\downarrow0$
+z granicy $\sinh z/z\to1$ wynika
+$G_0(t,r)\to\min(t,r)(1-\max(t,r))$,
+czyli funkcja Greena operatora $-D^2$,
+zgodnie z przykładem \ref{rrz:ex:green-dirichlet}.
+\end{przyklad}
+
+\section{Rezonans i alternatywa Fredholma dla równania}
+
+W przypadku jednorodnego zagadnienia z warunkami
+oddzielonymi przestrzeń rozwiązań może mieć
+wymiar zero lub jeden: sam warunek lewy
+ogranicza ją do przestrzeni jednowymiarowej.
+Jeżeli wymiar wynosi jeden, poprzednia konstrukcja
+nie daje funkcji Greena odwrotności, gdyż $W\equiv0$
+i zagadnienie nie ma jednoznacznego rozwiązania
+dla wszystkich wymuszeń,
+ale można dokładnie scharakteryzować
+wymuszenia, dla których rozwiązanie istnieje.
+
+\begin{twierdzenie}[Alternatywa Fredholma dla oddzielonych warunków]
+\label{rrz:thm:fredholm-separated}
+Niech $p>0$, $p\in C^1([a,b];\R)$,
+$q\in C([a,b];\R)$ oraz oddzielone warunki
+jednorodne mają współczynniki rzeczywiste i
+niezerowe pary w obu końcach, jak wcześniej.
+Rozpatrujemy $L_0y=f$ z $f\in C([a,b];\mathbb K)$.
+\begin{enumerate}
+ \item Jeśli jądro jednorodnego zagadnienia jest zerowe,
+ to istnieje dokładnie jedno rozwiązanie dla każdego $f$.
+ \item Jeśli jądro jest rozpięte przez niezerową
+ rzeczywistą funkcję $u$, rozwiązanie istnieje
+ wtedy i tylko wtedy, gdy
+ \begin{equation}
+   \int_a^b u(t)f(t)\,\mathrm dt=0.
+   \label{rrz:eq:fredholm-compatibility}
+ \end{equation}
+ Wówczas wszystkie rozwiązania mają postać
+ $y_p+cu$, $c\in\mathbb K$, dla jednego
+ ustalonego rozwiązania szczególnego $y_p$.
+\end{enumerate}
+\end{twierdzenie}
+\begin{proof}
+Pierwsza część wynika ze stwierdzenia
+\ref{rrz:prop:symmetric-green}.
+Jeżeli istnieje niezerowe rozwiązanie jednorodne,
+można wybrać rzeczywiste $u$ odpowiadające
+rzeczywistej niezerowej danej lewego warunku:
+każde rozwiązanie spełniające ten warunek
+jest jego wielokrotnością. Jądro jest wtedy
+jednowymiarowe nad $\mathbb K$.
+Jeśli $y$ jest rozwiązaniem wymuszonym,
+równość Greena z $z=u$ i $L_0u=0$,
+przy obu warunkach brzegowych,
+daje natychmiast \eqref{rrz:eq:fredholm-compatibility}.
+
+Dla wystarczalności przyjmijmy
+\eqref{rrz:eq:fredholm-compatibility} i skonstruujmy
+$y_0$ jako rozwiązanie $L_0y_0=f$ z danymi
+$y_0(a)=y_0'(a)=0$. Istnieje ono przez
+twierdzenie \ref{rrz:thm:higher-existence}
+po normalizacji równania przez $-p$ i ciągłym
+przedłużeniu współczynników normalnej postaci
+oraz wymuszenia stałymi wartościami poza $[a,b]$.
+Spełnia lewy warunek brzegowy.
+Z równości Greena (\ref{rrz:prop:green-identity}) z $z=u$ i zerowych
+danych $y_0$ w $a$ dostajemy
+\[
+ 0=\int_a^b u(t)f(t)\,\mathrm dt
+   =p(b)(y_0(b)u'(b)-y_0'(b)u(b)).
+\]
+Wektor $(u(b),u'(b))$ nie jest zerowy,
+ponieważ $u$ nie jest zerowym rozwiązaniem
+i zachodzi jednoznaczność układu
+przez dane w $b$. Jest on ponadto
+w jądrze prawego warunku
+$(c,d)\mapsto\alpha_b c+\beta_b d$.
+Równość z wyznacznikiem mówi (gdyż $p(b)>0$),
+że wektor $(y_0(b),y_0'(b))$ jest liniowo
+zależny od tego niezerowego wektora.
+Zatem należy do tego samego jądra i $y_0$
+spełnia również prawy warunek.
+Różnica dwóch rozwiązań należy do jądra
+jednorodnego, więc zbiór rozwiązań ma
+podaną postać.
+\end{proof}
+
+\begin{przyklad}[Wymuszenie zgodne lub niezgodne]
+\label{rrz:ex:fredholm-sine}
+Na $[0,\pi]$ rozważmy $-y''-y=f$,
+$y(0)=y(\pi)=0$. Równanie jednorodne ma
+rozwiązania $c_1\cos t+c_2\sin t$. Warunek
+w zerze daje $c_1=0$, a warunek w $\pi$
+jest wtedy automatyczny. Jądro jednorodne
+jest rozpięte przez $u(t)=\sin t$.
+Dla $f(t)=\sin t$ warunek zgodności nie zachodzi:
+\[
+ \int_0^\pi \sin^2 t\,\mathrm dt=\pi/2\ne0.
+\]
+Zatem rozwiązanie nie istnieje.
+Jeżeli natomiast $f(t)=\cos t$, to
+\[
+ \int_0^\pi \sin t\cos t\,\mathrm dt
+ =\left[\frac12\sin^2t\right]_0^\pi=0.
+\]
+Rozwiązanie szczególne w tym przypadku można
+obliczyć z metody współczynników nieoznaczonych:
+$y_p(t)=-t\sin t/2$, ponieważ
+$(D^2+1)(t\sin t)=2\cos t$.
+Oba warunki brzegowe są spełnione.
+Wszystkie rozwiązania mają postać
+$-t\sin t/2+c\sin t$, $c\in\mathbb K$.
+Zgodność nie jest więc równoznaczna
+z jednoznacznością.
+\end{przyklad}
+
+\paragraph{Podsumowanie.} Odwracalność warunków brzegowych daje funkcję Greena; przy rezonansie w przypadku samosprzężonym warunkiem rozwiązalności jest ortogonalność do jądra.

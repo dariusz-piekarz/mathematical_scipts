@@ -1,0 +1,16 @@
+# RTPC-18 — sekcja 2, uzgodnienie z AM2-17 (13.12.2026)
+
+Kontynuacja przydziału RTPC-18, bez otwierania matematyki AM2. AGENTS 763afaeca98643e8f8aed77158cfb218cd010b2c, aktualne standardy i cztery rejestry odczytane. AM2-17 3340f8e0ef9d7b7dc83ae4425fbc0eafa6fb34e0, M verified, E3, CI/PDF pass. Zależności: RTPC-17 72208e8feab3dc4efc91b63307376c4ea37b93b6 (formalny DG-01/E3), RTPC-19 51341770d4d6620f1c60dfcf1fdd1163994032d6, FA-13 a929412e3ed8784163d6fd3101c468d518a836a3 (operator sprzężony, thm:adjoint13). Weryfikacja źródłowa celów ma2:thm:integral-increment, ma2:thm:frechet-chain i ma2:thm:frechet-bilinear w RTPC-17; nie jest produkcyjnym resolverem.
+
+Wejście RTPC-18 35f97f817d42cdcfc30eedc21e02e247d5dc17de; wyjście acf2f75142fc6da32f0ebaed0b88190ea516fc4d, commit 3f4d62a1d89f62f950943e1801822dd25d9a9dce.
+
+## Przegląd 3 jednostek teorii i 1 przykładu
+
+- thm:schwarz15 / ma2:thm:schwarz: zachowany pełny dowód RTPC (AM2 odsyła do RTPC). Jawne parametry s,t rzeczywiste, oszacowanie odległości całego równoległoboku. Dwie reprezentacje różnicy mieszanej, obie poprawne w konwencji pierwszego argumentu jako ostatniego różniczkowania. Zupełność L(E,F) wynika z prop:multi-banach15; ewaluacja jest ograniczona i przechodzi przez całkę Riemanna. Istnienie iterowanych całek dzięki ciągłości na zwartym kwadracie. Granica jednostajna, brak założenia symetrii lub niedozwolonej zamiany kolejności całkowania. Przypadek h=0 lub k=0 wprost obejmują wzory.
+- cor:symmetric-higher15 / ma2:cor:higher-symmetric: jawne m∈N_+, x, kierunki i permutacje zbioru {2,...,m}; zupełność przestrzeni wartości D^{m-2}f z sekcji 1, iterowane utożsamienie izometryczne. Symetria pierwszych dwóch argumentów oraz różniczkowanie tożsamości ewaluowanych na ustalonych wektorach dają wszystkie zamiany sąsiednie; dowód zachowany.
+- prop:second-chain15 / ma2:prop:second-chain: przejęto pełniejszy dowód AM2-17 z usunięciem jedynie odsyłacza zwrotnego do RTPC-18 i lokalnym mapowaniem lematu o izometrii; zachowane jawne hipotezy RTPC. Typy B,S,T oraz pochodnych, oszacowanie kompozycji, dwukrotna reguła łańcuchowa i reguła dwuliniowa, ewaluacja na k, ciągłość przez teleskopowanie różnic. Zgodność z odebranymi regułami RTPC-17 potwierdzona źródłowo; nie powtarzano ich dowodów.
+- ex:hessian15: rozbudowano brakujący rachunek dla rzeczywistej przestrzeni Hilberta, jawne J:H→R i A*. Rozwinięcie przyrostu daje część liniową i resztę ≤||A||||h||²/2. DJ jest afiniczne, różnica DJ(x+u)-DJ(x) jest dokładnie liniowa w u w normie operatorowej. D²J(x)[h,k]=<k,Sh>=<h,Sk>, S=(A+A*)/2, z samosprzężoności. Druga pochodna stała, C²; przypadek samosprzężony A ujęty. Brak przenoszenia rachunku rzeczywistego na zespolony.
+
+Odczyt po zapisie: 28/28 unikatowych etykiet, 18 proof, poprawne środowiska; sekcje 1 i 3–7 bez zmian. Pierwszy przegląd sekcji 2: 3/3 teorii i 1/1 przykład; łącznie 11/27 jednostek rozdziału po pierwszym przeglądzie. Nie jest pełną stabilizacją 2+1/1+1. Nie wykonano CLI/resolvera/CI/PDF, nie awansowano formalnych statusów. Lokalnego planu RTPC nadal nie odnaleziono.
+
+Następnie sekcja 3: Taylor z resztą całkową, oszacowanie drugiego rzędu, minima i dodatnia określoność; wykorzystać AM2-18/20, zachować właściwe oznaczenia całek RTPC i lokalne etykiety, rozliczyć różnice i kontrprzykład niekoercywności.

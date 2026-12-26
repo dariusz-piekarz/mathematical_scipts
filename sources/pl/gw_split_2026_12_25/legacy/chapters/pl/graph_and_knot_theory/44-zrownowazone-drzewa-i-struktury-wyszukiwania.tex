@@ -1,0 +1,1360 @@
+\chapter{Zrównoważone drzewa i struktury wyszukiwania}
+\label{ch:gw-balanced-search-structures}
+
+W rozdziale \ref{ch:tg-drzewa} poznaliśmy binarne drzewa
+wyszukiwania i drzewa czerwono-czarne. Teraz rozpatrzymy
+inny niezmiennik równowagi dla drzew binarnych oraz drzewa
+o większej liczbie dzieci. Na końcu wykorzystamy
+drzewa do przetwarzania zapytań o wspólnych przodków
+i o wartości na przedziałach indeksów.
+
+\section{Drzewa AVL i ich wysokość}
+\label{sec:gw-avl}
+
+We wszystkich strukturach wyszukiwania tego rozdziału
+przyjmujemy skończony zbiór różnych kluczy należących
+do ustalonego zbioru liniowo uporządkowanego $(K,<)$.
+Przy szacowaniu liczby operacji zakładamy jednostkowy koszt
+porównania dwóch kluczy i dostępu do wskaźnika w pamięci.
+Dodatkowe założenia dotyczące danych w pamięci zewnętrznej
+podamy osobno.
+
+\begin{definicja}[Drzewo AVL]
+\label{def:gw-avl}
+Niech $T$ będzie binarnym drzewem wyszukiwania.
+Wysokość pustego drzewa określamy przez $h(\varnothing)=-1$,
+a dla drzewa niepustego z lewym poddrzewem $L$ i prawym
+poddrzewem $R$ przyjmujemy
+\[
+h(T)=1+\max\{h(L),h(R)\}.
+\]
+Dla wierzchołka $x$ oznaczamy jego lewe i prawe poddrzewo
+odpowiednio przez $L_x$ i $R_x$. Liczbę
+$b(x)=h(L_x)-h(R_x)$ nazywamy współczynnikiem równowagi
+wierzchołka $x$. Drzewo jest \emph{drzewem AVL}, gdy
+$|b(x)|\leq 1$ dla każdego jego wierzchołka $x$.
+Warunek ten jest spełniony również przez drzewo puste.
+\end{definicja}
+
+\begin{twierdzenie}[Oszacowanie wysokości drzewa AVL]
+\label{thm:gw-avl-height}
+Jeżeli drzewo AVL ma $n\geq 1$ wierzchołków kluczowych
+i wysokość $h$, to
+\[
+n\geq F_{h+3}-1,\qquad h\leq 2\log_2(n+1)-1,
+\]
+gdzie $F_0=0$, $F_1=1$ oraz $F_{j+2}=F_{j+1}+F_j$
+dla $j\geq 0$.
+\end{twierdzenie}
+\begin{proof}
+Niech $N(h)$ oznacza najmniejszą liczbę wierzchołków drzewa
+AVL o wysokości $h\geq-1$. Mamy $N(-1)=0$, $N(0)=1$.
+Dla $h\geq1$ przynajmniej jedno poddrzewo korzenia ma
+wysokość $h-1$, a drugie ma wysokość $h-1$ albo $h-2$.
+Indukcyjnie $N(h-1)>N(h-2)$; zatem wybór poddrzew o
+wysokościach $h-1$ i $h-2$ minimalizuje liczbę wierzchołków.
+Taką parę drzew można połączyć nowym korzeniem; do
+otrzymanego drzewa przypisujemy w porządku symetrycznym
+kolejne klucze z dowolnego zbioru liniowo uporządkowanego
+o odpowiedniej liczności (na przykład liczby całkowite).
+Stąd
+\[
+N(h)=1+N(h-1)+N(h-2),\qquad h\geq1.
+\]
+W szczególności $N(h)>N(h-1)$, co domyka indukcję.
+Ciąg $N(h)+1$ ma tę samą rekurencję i warunki
+początkowe co $F_{h+3}$. Ponadto
+$N(h)+1\geq2(N(h-2)+1)$ dla $h\geq1$.
+Dla $h=-1,0$ nierówność $N(h)+1\geq2^{(h+1)/2}$
+jest prawdziwa. Rekurencja i indukcja dają ją dla
+każdego $h\geq-1$. Ponieważ $n\geq N(h)$,
+z monotoniczności logarytmu dostajemy żądane oszacowanie.
+\end{proof}
+
+\begin{przyklad}[Minimalne liczby wierzchołków]
+Wysokości $-1,0,1,2,3,4,5$ odpowiadają minimalnym
+liczbom wierzchołków $0,1,2,4,7,12,20$.
+Wysokość AVL przechowującego $11$ różnych kluczy
+nie przekracza zatem $3$. Zwykłe binarne drzewo
+wyszukiwania z tymi samymi kluczami może mieć wysokość $10$.
+\end{przyklad}
+
+\section{Rotacje i naprawa równowagi}
+\label{sec:gw-avl-repair}
+
+Wysokości można zapisywać przy wierzchołkach. Po zmianie
+jednego wskaźnika wysokość wierzchołka obliczamy od nowa
+na podstawie wysokości jego aktualnych dzieci.
+W razie rotacji wysokości aktualizujemy od dołu do góry.
+
+\begin{lemat}[Lokalna naprawa AVL]
+\label{lem:gw-avl-local-repair}
+Niech $x$ będzie korzeniem binarnego drzewa wyszukiwania,
+którego oba poddrzewa są drzewami AVL, oraz niech
+$b(x)=2$. Oznaczmy przez $y$ lewe dziecko $x$.
+Jeżeli $b(y)\in\{0,1\}$, prawa rotacja przy $x$
+daje drzewo AVL. Jeżeli $b(y)=-1$, lewa rotacja przy $y$,
+a następnie prawa przy $x$, daje drzewo AVL.
+Dla $b(x)=-2$ obowiązuje lustrzane odbicie reguły
+(zamiana stron i znaków współczynników równowagi).
+\end{lemat}
+\begin{proof}
+Niech $C$ będzie prawym poddrzewem $x$ i niech
+$c=h(C)\geq-1$. Wówczas $h(y)=c+2$, a wysokość
+całego drzewa przed naprawą wynosi $c+3$.
+Oznaczmy lewe i prawe poddrzewo $y$ odpowiednio przez
+$A$ i $B$. Ponieważ $b(y)\in\{-1,0,1\}$,
+rozpatrujemy trzy przypadki.
+
+Jeżeli $b(y)=1$, to $h(A)=c+1$, $h(B)=c$.
+Po prawej rotacji przy $x$, wierzchołek $x$ ma dzieci
+$B,C$ o jednakowej wysokości $c$, a więc jego wysokość
+jest równa $c+1$. Nowy korzeń $y$ ma poddrzewa
+o wysokościach $c+1$ i $c+1$. Otrzymane drzewo
+ma wysokość $c+2$ i jest drzewem AVL.
+
+Jeżeli $b(y)=0$, to $h(A)=h(B)=c+1$.
+Po prawej rotacji $x$ ma poddrzewa o wysokościach $c+1,c$,
+a jego wysokość wynosi $c+2$. Nowy korzeń $y$ ma
+poddrzewa o wysokościach $c+1,c+2$. Oba wierzchołki
+spełniają warunek AVL, a wysokość całości wynosi $c+3$.
+
+Jeżeli $b(y)=-1$, to $h(A)=c$, $h(B)=c+1$.
+Drzewo $B$ jest niepuste, gdyż $c+1\geq0$.
+Niech $z$ będzie jego korzeniem, $D$ i $E$ jego lewym
+i prawym poddrzewem. Z warunku AVL dla $z$ wynika
+$\max\{h(D),h(E)\}=c$ oraz $\min\{h(D),h(E)\}\geq c-1$.
+Po lewej rotacji przy $y$ i prawej przy $x$ korzeniem
+jest $z$. Wierzchołek $y$ ma poddrzewa $A,D$,
+a $x$ ma poddrzewa $E,C$. W każdej parze jedna
+wysokość wynosi $c$, druga jest równa $c$ lub $c-1$
+(przy $c=-1$ obie wynoszą $-1$). Oba wierzchołki
+mają wysokość $c+1$ i spełniają warunek AVL.
+Korzeń $z$ ma współczynnik równowagi $0$ i wysokość $c+2$.
+
+W każdym przypadku wszystkie pozostałe poddrzewa
+zachowują swoich wewnętrznych potomków i warunek AVL.
+Porządek kluczy pozostaje niezmieniony na mocy
+stwierdzenia \ref{prop:gw-bst-rotation}.
+Odbicie drzewa i odwrócenie porządku kluczy zamienia
+współczynniki równowagi na przeciwne i rotacje lewe
+na prawe; daje więc pozostałe trzy przypadki.
+\end{proof}
+
+\begin{center}
+\begin{tikzpicture}[every node/.style={font=\small},level distance=9mm]
+\node[circle,draw] (x) at (0,0) {$x$};
+\node[circle,draw] (y) at (-.8,-1) {$y$};
+\node (C) at (.65,-1) {$C$};
+\node (A) at (-1.35,-2) {$A$};
+\node (B) at (-.25,-2) {$B$};
+\draw (x)--(y) (x)--(C) (y)--(A) (y)--(B);
+\draw[->,thick] (1.1,-.8)--(2.2,-.8);
+\node[circle,draw] (yy) at (3.4,0) {$y$};
+\node (AA) at (2.65,-1) {$A$};
+\node[circle,draw] (xx) at (4.15,-1) {$x$};
+\node (BB) at (3.65,-2) {$B$};
+\node (CC) at (4.65,-2) {$C$};
+\draw (yy)--(AA) (yy)--(xx) (xx)--(BB) (xx)--(CC);
+\node[align=center] at (0,-2.65) {$b(x)=2$};
+\node[align=center] at (3.65,-2.65) {po prawej rotacji};
+\end{tikzpicture}
+
+{\footnotesize Pojedyncza rotacja w drzewie AVL; $A,B,C$
+oznaczają poddrzewa, również potencjalnie puste.}
+\end{center}
+
+\begin{center}
+\begin{tabular}{c|c|l|c}
+$b(x)$ & $b(y)$ & naprawa & zmiana bieżącej wysokości\\ \hline
+$2$ & $1$ & prawa & $-1$\\
+$2$ & $0$ & prawa & $0$\\
+$2$ & $-1$ & lewa przy $y$, prawa przy $x$ & $-1$\\
+$-2$ & $-1$ & lewa & $-1$\\
+$-2$ & $0$ & lewa & $0$\\
+$-2$ & $1$ & prawa przy $y$, lewa przy $x$ & $-1$
+\end{tabular}
+
+{\footnotesize $y$ oznacza dziecko po stronie wyższego
+poddrzewa $x$. Porównujemy wysokość tuż przed i tuż po
+naprawie, nie przed operacją wstawienia lub usunięcia.}
+\end{center}
+
+\subsection{Wstawianie}
+\label{sec:gw-avl-insert}
+
+\begin{twierdzenie}[Wstawianie do drzewa AVL]
+\label{thm:gw-avl-insert}
+Do drzewa AVL z $n$ kluczami można wstawić nowy klucz
+w czasie $O(1+\log(n+1))$, wykonując najwyżej dwie
+rotacje. Jeżeli klucz już istnieje, drzewo pozostaje
+niezmienione.
+\end{twierdzenie}
+\begin{proof}
+Najpierw wykonujemy wyszukiwanie i wstawienie liścia
+według twierdzenia \ref{thm:gw-bst-search-insert}.
+Jeżeli klucza nie było, wysokość zastąpionego pustego
+poddrzewa wzrośnie z $-1$ do $0$. Wracamy po ścieżce
+do korzenia, przeliczając wysokości. Dopóki napotykany
+wierzchołek zachowuje warunek AVL, wysokość jego
+poddrzewa wzrasta o najwyżej jeden. Jeżeli przestaje
+rosnąć, dalsi przodkowie zachowują poprzednie wysokości
+i można zakończyć naprawę.
+
+Niech $x$ będzie pierwszym wierzchołkiem naruszającym
+warunek AVL; oba jego poddrzewa są już AVL. Rozważmy
+$b(x)=2$ (dla $-2$ stosujemy odbicie). Prawe poddrzewo
+ma wysokość $c$, lewe wzrosło z $c+1$ do $c+2$.
+Korzeń wyższego poddrzewa $y$ istniał przed wstawieniem,
+bo $c+1\geq0$. Wysokość tego poddrzewa wzrosła wskutek
+wzrostu jednego z jego dzieci. Gdyby teraz $b(y)=0$,
+to oba dzieci miałyby wysokości $c+1$, z których jedno
+nie zmieniło wysokości; poddrzewo $y$ już wcześniej
+miałoby wysokość co najmniej $c+2$, sprzecznie ze wzrostem.
+Zatem $b(y)=1$ lub $-1$.
+
+Lemat \ref{lem:gw-avl-local-repair} przywraca równowagę
+jedną lub dwiema rotacjami, a wysokość naprawionego drzewa
+wynosi $c+2$, czyli tyle, ile przed wstawieniem liścia
+(poprzednie poddrzewa $x$ miały wysokości $c+1,c$).
+Żaden dalszy przodek nie traci równowagi.
+Ścieżka wyszukiwania i aktualizacji ma długość co najwyżej
+$h+1$, a każda rotacja oraz przeliczenie jednej wysokości
+mają koszt stały. Korzystamy z twierdzenia
+\ref{thm:gw-avl-height}; przypadek drzewa pustego
+ma koszt stały.
+\end{proof}
+
+\begin{przyklad}[Podwójna rotacja po wstawieniu]
+Wstawmy kolejno $30,10,20$ do pustego drzewa AVL.
+Po pierwszym i drugim wstawieniu warunek AVL zachodzi.
+Po trzecim $b(30)=2$, $b(10)=-1$.
+Lewa rotacja przy $10$, następnie prawa przy $30$,
+dają korzeń $20$ z lewym dzieckiem $10$ i prawym
+dzieckiem $30$. Wysokość wynosi $1$.
+\end{przyklad}
+
+\subsection{Usuwanie}
+\label{sec:gw-avl-delete}
+
+\begin{twierdzenie}[Usuwanie z drzewa AVL]
+\label{thm:gw-avl-delete}
+Z drzewa AVL z $n$ kluczami można usunąć wskazany klucz
+w czasie $O(1+\log(n+1))$. W każdym napotkanym poddrzewie
+wymagającym naprawy wystarczy jedna lub dwie rotacje;
+łącznie potrzeba $O(1+\log(n+1))$ rotacji.
+\end{twierdzenie}
+\begin{proof}
+Wykonujemy usuwanie z binarnego drzewa wyszukiwania
+według twierdzenia \ref{thm:gw-bst-delete}.
+Jeżeli klucza nie ma, kończymy bez zmiany.
+Dla usuwanego wierzchołka z dwoma dziećmi zastępujemy
+jego klucz kluczem następnika, a fizycznie usuwamy
+wierzchołek następnika, mający najwyżej jedno dziecko.
+W każdym przypadku fizycznie usuwany wierzchołek ma
+najwyżej jedno dziecko. Jeśli ma dziecko, jest ono
+liściem, ponieważ przed usunięciem warunek AVL wymusza
+wysokość jedynego niepustego poddrzewa co najwyżej $0$.
+Stąd zastąpienie wierzchołka dzieckiem lub pustym
+poddrzewem zmniejsza wysokość dokładnie o jeden.
+
+Wracamy wzdłuż drogi do korzenia, utrzymując następujący
+niezmiennik: zmienione poddrzewo jest AVL, a jego
+wysokość zmniejszyła się o jeden albo pozostała
+niezmieniona względem stanu przed usunięciem.
+W drugim przypadku możemy zakończyć. W pierwszym
+przeliczamy wysokość rodzica $x$. Jeżeli $|b(x)|\leq1$,
+z definicji maksimum wysokości dzieci wynika zachowanie
+niezmiennika. Jeżeli $b(x)=2$, to prawe poddrzewo
+zmniejszyło wysokość z $c+1$ do $c$, a lewe nadal
+ma wysokość $c+2$. Przed usunięciem wysokość drzewa
+o korzeniu $x$ wynosiła $c+3$. Naprawa z lematu
+\ref{lem:gw-avl-local-repair} daje wysokość $c+3$ przy
+$b(y)=0$ oraz $c+2$ przy $b(y)\in\{-1,1\}$.
+Pierwszy przypadek kończy propagację, w dwóch pozostałych
+wysokość maleje o jeden i kontynuujemy w górę.
+Przypadek $b(x)=-2$ jest lustrzany.
+W każdym kroku niezmiennik jest zatem zachowany.
+
+Po osiągnięciu korzenia otrzymujemy drzewo AVL,
+a po każdej naprawie przetwarzamy kolejnego przodka
+naprawionego fragmentu (nie jego potomka).
+Wykonujemy co najwyżej $h+1$ kroków, każdy o stałym koszcie;
+wyszukiwanie następnika również odbywa się wzdłuż jednej
+ścieżki od korzenia do fizycznie usuwanego wierzchołka.
+Stosujemy oszacowanie wysokości i uwzględniamy osobno
+drzewo puste, dla którego koszt wynosi $O(1)$.
+\end{proof}
+
+\begin{przyklad}[Zakończenie propagacji po jednej rotacji]
+Niech korzeniem drzewa AVL będzie $40$, jego lewe
+dziecko $20$ ma dzieci $10,30$, a prawe dziecko korzenia
+jest liściem $50$. Po usunięciu $50$ mamy $b(40)=2$,
+$b(20)=0$. Prawa rotacja daje korzeń $20$, jego lewe
+dziecko $10$ i prawe dziecko $40$, przy którym $30$
+jest lewym dzieckiem. Wysokość pozostaje równa $2$,
+czyli tyle, ile przed usunięciem. Naprawa się kończy.
+\end{przyklad}
+
+\begin{uwaga}[Porównanie drzew AVL i czerwono-czarnych]
+Obie struktury mają logarytmiczną wysokość w najgorszym
+przypadku i wspierają wyszukiwanie, wstawianie i usuwanie
+w czasie logarytmicznym. Drzewo AVL używa wysokości lub
+współczynników równowagi, a drzewo czerwono-czarne kolorów
+i czarnych wysokości. Drzewo AVL może wymagać wielu rotacji
+podczas usuwania; algorytm usuwania z drzewa czerwono-czarnego
+z rozdziału \ref{ch:tg-drzewa} wykorzystuje przekolorowania
+i najwyżej trzy rotacje. Sam warunek AVL nie jest regułą
+kolorowania. Wyboru struktury nie rozstrzyga wyłącznie
+wspólny rząd złożoności asymptotycznej.
+\end{uwaga}
+
+\section{B-drzewa}
+\label{sec:gw-btree}
+
+Drzewo binarne wymaga przejścia jednej krawędzi przy
+każdym porównaniu z kluczem wierzchołka. Jeżeli
+odczyt kolejnego wierzchołka z pamięci zewnętrznej
+jest kosztowny, korzystniej umieścić wiele kluczy i
+wskaźników w jednym bloku. B-drzewa przechowują
+klucze w wierzchołkach wielodzielnych, zachowując
+uporządkowanie i jednakową głębokość liści.
+
+\begin{definicja}[B-drzewo minimalnego stopnia $t$]
+\label{def:gw-btree}
+Niech $t\geq2$ będzie liczbą całkowitą.
+\emph{B-drzewem minimalnego stopnia $t$} nazywamy
+skończone drzewo ukorzenione, w którym:
+\begin{enumerate}
+\item Każdy wierzchołek zawiera ściśle rosnącą listę
+kluczy $(k_1,\ldots,k_m)$, wszystkie klucze w drzewie
+są różne, a $0\leq m\leq 2t-1$.
+\item Wierzchołek niebędący korzeniem zawiera co najmniej
+$t-1$ kluczy; korzeń drzewa niepustego ma co najmniej
+jeden klucz. Pusty zbiór kluczy reprezentujemy przez
+korzeń będący liściem z pustą listą.
+\item Wierzchołek wewnętrzny z $m$ kluczami ma $m+1$
+uporządkowanych dzieci $C_0,\ldots,C_m$.
+W poddrzewie $C_0$ wszystkie klucze są mniejsze od $k_1$,
+w poddrzewie $C_m$ większe od $k_m$, a w poddrzewie
+$C_i$ dla $1\leq i<m$ leżą ściśle między
+$k_i$ i $k_{i+1}$.
+\item Wszystkie liście mają tę samą głębokość.
+\end{enumerate}
+\end{definicja}
+
+\begin{twierdzenie}[Wysokość B-drzewa]
+\label{thm:gw-btree-height}
+Jeżeli niepuste B-drzewo minimalnego stopnia $t$ przechowuje
+$n$ kluczy i jego liście mają głębokość $h$, to
+\[
+n\geq 2t^h-1,\qquad h\leq\log_t\frac{n+1}{2}.
+\]
+\end{twierdzenie}
+\begin{proof}
+Dla $h=0$ korzeń zawiera co najmniej jeden klucz,
+co daje nierówność $n\geq1$. Jeżeli $h\geq1$,
+korzeń ma co najmniej dwoje dzieci, a każdy inny
+wierzchołek wewnętrzny co najmniej $t$ dzieci.
+Indukcyjnie na głębokości $i$, dla $1\leq i\leq h$,
+jest co najmniej $2t^{i-1}$ wierzchołków.
+Każdy z nich ma co najmniej $t-1$ kluczy,
+a zatem
+\[
+n\geq1+2(t-1)\sum_{i=1}^{h}t^{i-1}
+=1+2(t^h-1)=2t^h-1.
+\]
+Logarytm o podstawie $t>1$ jest rosnący; stąd
+druga nierówność.
+\end{proof}
+
+\subsection{Wyszukiwanie i rozszczepianie wierzchołka}
+
+\begin{stwierdzenie}[Wyszukiwanie w B-drzewie]
+\label{prop:gw-btree-search}
+W B-drzewie o wysokości $h$ można rozstrzygnąć
+przynależność danego klucza $a\in K$ do zapisanego zbioru,
+odwiedzając najwyżej $h+1$ wierzchołków.
+Wyszukiwanie liniowe w listach wykonuje $O(t(h+1))$
+porównań, a wyszukiwanie binarne w listach
+$O((h+1)\log t)$ porównań.
+\end{stwierdzenie}
+\begin{proof}
+W wierzchołku z listą $(k_1,\ldots,k_m)$ znajdujemy
+najmniejszy indeks $j\in\{1,\ldots,m\}$ taki, że
+$a\leq k_j$, lub przyjmujemy $j=m+1$, gdy go nie ma.
+Jeżeli $j\leq m$ i $a=k_j$, klucz znaleziono.
+W przeciwnym razie, jeśli wierzchołek jest liściem,
+klucz nie występuje w rozpatrywanym poddrzewie.
+Jeżeli jest wewnętrzny, jedynym poddrzewem mogącym
+zawierać $a$ jest $C_{j-1}$ (na mocy warunku
+przedziałów w definicji). Schodzimy do jego korzenia.
+Indukcyjnie klucz, o ile istnieje, znajduje się
+w aktualnie rozpatrywanym poddrzewie lub już został
+znaleziony. Głębokość rośnie o jeden, więc po
+najwyżej $h+1$ odwiedzonych wierzchołkach algorytm
+kończy się. Koszty znalezienia indeksu są odpowiednio
+$O(m+1)$ i $O(1+\log(m+1))$, gdzie $m\leq2t-1$.
+Otrzymujemy podane ograniczenia także dla pustego drzewa.
+\end{proof}
+
+\begin{lemat}[Rozszczepienie pełnego dziecka]
+\label{lem:gw-btree-split}
+Niech w B-drzewie niepełny wierzchołek wewnętrzny $p$
+ma pełne dziecko $x$ zawierające $2t-1$ kluczy
+$a_1<\cdots<a_{2t-1}$. Można zastąpić $x$ dwoma
+wierzchołkami, podnosząc klucz $a_t$ do listy $p$,
+tak aby powstało B-drzewo przechowujące ten sam
+zbiór kluczy i o tej samej wysokości.
+\end{lemat}
+\begin{proof}
+Niech $x$ będzie dzieckiem $C_j$ rodzica $p$, który
+ma $m$ kluczy, gdzie $0\leq j\leq m$.
+W miejsce $x$ wstawiamy sąsiadujące dzieci $x_L,x_R$
+o listach odpowiednio $(a_1,\ldots,a_{t-1})$ oraz
+$(a_{t+1},\ldots,a_{2t-1})$. Klucz $a_t$ wstawiamy
+do $p$ dokładnie na pozycję rozdzielającą te dzieci,
+czyli po pierwszych $j$ dotychczasowych kluczach
+rodzica. Pierwotny przedział dziecka $C_j$
+zostaje rozdzielony kluczem $a_t$.
+Wszystkie klucze $x$ i jego potomków należały
+do pierwotnego przedziału wyznaczonego przez $p$.
+Po podziale klucz $a_t$ rozdziela je na dwie
+rozłączne części, dlatego warunki uporządkowania
+dla $p,x_L,x_R$ pozostają prawdziwe.
+
+Jeżeli $x$ był wewnętrzny, miał $2t$ dzieci
+o indeksach $0,\ldots,2t-1$. Pierwsze $t$ przypisujemy
+do $x_L$, następne $t$ do $x_R$. Ich przedziały
+odpowiadają zachowanym kluczom, a dwa przedziały
+skrajne mają dodatkową granicę $a_t$ narzuconą
+przez $p$. Jeżeli $x$ był liściem, oba nowe
+wierzchołki pozostają liśćmi. Rodzic zyskuje dokładnie
+jeden klucz i jedno dziecko; nie przekracza dozwolonej
+liczby kluczy, gdyż wcześniej był niepełny.
+W nowych wierzchołkach pozostaje po $t-1$ kluczy,
+a głębokości wszystkich liści się nie zmieniają.
+Żaden klucz nie został utracony ani powielony.
+\end{proof}
+
+\begin{center}
+\begin{tikzpicture}[font=\small,each/.style={draw,rectangle,minimum height=7mm}]
+\node[each] (p) at (0,0) {$40$};
+\node[each] (x) at (-.95,-1) {$10\mid20\mid30$};
+\node[each] (r) at (1,-1) {$50$};
+\draw (p)--(x) (p)--(r);
+\draw[->,thick] (1.7,-.5)--(2.6,-.5);
+\node[each] (q) at (4.4,0) {$20\mid40$};
+\node[each] (a) at (3.15,-1) {$10$};
+\node[each] (b) at (4.4,-1) {$30$};
+\node[each] (c) at (5.65,-1) {$50$};
+\draw (q)--(a) (q)--(b) (q)--(c);
+\end{tikzpicture}
+
+{\footnotesize Rozszczepienie pełnego dziecka B-drzewa
+dla $t=2$: klucz środkowy $20$ przechodzi do rodzica.}
+\end{center}
+
+\subsection{Wstawianie do B-drzewa}
+\label{sec:gw-btree-insert}
+
+\begin{twierdzenie}[Wstawianie z rozszczepieniami]
+\label{thm:gw-btree-insert}
+Do B-drzewa minimalnego stopnia $t$ można wstawić nowy
+klucz, przechodząc w dół od korzenia do liścia, przy
+czym na każdym poziomie potrzeba co najwyżej jednego
+rozszczepienia. Otrzymane drzewo ma wysokość równą
+poprzedniej albo o jeden większą.
+\end{twierdzenie}
+\begin{proof}
+Najpierw wyszukujemy klucz, aby odróżnić przypadek
+klucza już obecnego (wtedy kończymy bez modyfikacji).
+Jeżeli korzeń jest pełny, tworzymy nowy korzeń z pustą
+listą i jedynym dzieckiem będącym dawnym korzeniem.
+Rozszczepiamy to dziecko według konstrukcji lematu
+\ref{lem:gw-btree-split} (konstrukcja działa również
+dla takiego tymczasowego rodzica o pustej liście:
+jego jedyny przedział to cały $K$). Nowy korzeń ma
+jeden klucz i dwoje dzieci, oba po $t-1$ kluczy.
+Zachowane są wszystkie przedziały; każdy stary liść
+znajduje się teraz o jeden poziom głębiej.
+Powstało prawidłowe drzewo z niepełnym korzeniem.
+Jeśli korzeń nie był pełny, nie trzeba go modyfikować.
+
+Niezmiennik schodzenia brzmi: aktualny wierzchołek jest
+niepełny, a nowy klucz może należeć wyłącznie do
+jego poddrzewa. Gdy wierzchołek jest wewnętrzny,
+wyznaczamy dziecko, którego przedział zawiera klucz.
+Jeżeli dziecko jest pełne, rozszczepiamy je; aktualny
+rodzic może przyjąć jeden dodatkowy klucz. Nowy
+klucz jest różny od podniesionego środka, wybieramy
+więc jedno z dwóch niepełnych dzieci według znaku
+porównania. Jeżeli dziecko nie było pełne, nie
+rozszczepiamy go. W obu przypadkach schodzimy
+do niepełnego dziecka i zachowujemy niezmiennik.
+Po osiągnięciu liścia wstawiamy klucz w odpowiednią
+pozycję listy, która miała wcześniej najwyżej $2t-2$
+kluczy. Taki liść spełnia warunki liczebności
+i uporządkowania względem wszystkich przodków.
+Pozostałe warunki wynikają z lematu o rozszczepieniu.
+Poza ewentualnym pierwszym rozszczepieniem korzenia
+algorytm nie zmienia wysokości drzewa.
+\end{proof}
+
+\begin{przyklad}[Wzrost wysokości]
+Dla $t=2$ wstawmy kolejno $10,20,30,40$.
+Po trzech operacjach korzeń będący liściem zawiera
+$(10,20,30)$. Przed wstawieniem $40$ rozszczepiamy
+pełny korzeń; nowy korzeń ma klucz $20$, jego
+dzieci mają listy $(10)$ i $(30)$. Dopisujemy $40$
+do prawego liścia, otrzymując $(30,40)$.
+Nie trzeba rozszczepiać żadnego dalszego wierzchołka.
+\end{przyklad}
+
+\subsection{Usuwanie z B-drzewa}
+\label{sec:gw-btree-delete}
+
+W usuwaniu wygodnie utrzymywać silniejszy warunek:
+jeżeli schodzimy do dziecka, to przed wejściem
+ma ono co najmniej $t$ kluczy. Korzeń może
+być wyjątkiem. Podamy trzy operacje, które pozwalają
+przygotować odpowiednie dziecko do usunięcia.
+
+\begin{lemat}[Pożyczanie i scalanie dzieci]
+\label{lem:gw-btree-borrow-merge}
+Niech $x$ i $y$ będą sąsiednimi dziećmi tego samego
+rodzica $p$, przy czym $x$ leży po lewej stronie
+$y$. Niech $s$ będzie kluczem rodzica rozdzielającym
+ich przedziały.
+\begin{enumerate}
+\item Jeżeli $x$ ma $t-1$ kluczy, a $y$ co najmniej
+$t$ kluczy, można przenieść $s$ na koniec listy $x$,
+pierwszy klucz $y$ na pozycję $s$ w $p$, a dla
+wierzchołków wewnętrznych pierwsze dziecko $y$
+na koniec listy dzieci $x$.
+\item Jeżeli $y$ ma $t-1$ kluczy, a $x$ co najmniej
+$t$, można symetrycznie przenieść $s$ na początek
+listy $y$, ostatni klucz $x$ na pozycję $s$ w $p$,
+a dla wierzchołków wewnętrznych ostatnie dziecko $x$
+na początek listy dzieci $y$.
+\item Jeżeli oba dzieci mają po $t-1$ kluczy,
+można zastąpić je jednym wierzchołkiem o liście
+złożonej z listy $x$, klucza $s$ i listy $y$,
+a z $p$ usunąć $s$ i zastąpić dwoje dzieci jednym.
+Jeżeli $p$ nie jest korzeniem, zakładamy, że miał
+co najmniej $t$ kluczy. Jeżeli po scaleniu korzeń
+ma zero kluczy, zastępujemy go jedynym dzieckiem.
+\end{enumerate}
+Każda operacja zachowuje zbiór kluczy i własności B-drzewa.
+W ostatnim przypadku wysokość zmniejsza się o jeden
+wyłącznie przy zastąpieniu pustego korzenia jego dzieckiem.
+\end{lemat}
+\begin{proof}
+Dla punktu pierwszego oznaczmy pierwszy klucz $y$
+przez $b$. Z rozdzielających przedziałów wynika,
+że każdy klucz $x$ jest mniejszy od $s$, a $s<b$.
+Nowe listy są zatem uporządkowane, a nowy separator
+$b$ oddziela dzieci. Jeśli przesyłamy też poddrzewo,
+to jego klucze przed operacją leżały pomiędzy
+$s$ i $b$; teraz jest to właśnie przedział ostatniego
+dziecka $x$. Pozostałe przedziały dzieci nie zmieniają
+się. Odbiorca uzyskuje $t$ kluczy, dawca pozostawia
+co najmniej $t-1$ i nie więcej niż $2t-2$, rodzic
+zachowuje liczbę kluczy, a liczby dzieci
+w wierzchołkach wewnętrznych pozostają równe liczbie
+kluczy powiększonej o jeden.
+Liście nie zmieniają głębokości, a klucze jedynie
+zmieniają położenie. Punkt drugi wynika analogicznie
+przy odwróceniu porządku i stron.
+
+Dla punktu trzeciego wszystkie klucze listy $x$
+są mniejsze od $s$, wszystkie klucze listy $y$
+większe od $s$. Po scaleniu lista ma
+$(t-1)+1+(t-1)=2t-1$ kluczy; jeżeli są to
+wierzchołki wewnętrzne, połączona lista dzieci
+ma $2t$ elementów w dotychczasowym porządku,
+a ich przedziały nadal są wyznaczone przez
+te same klucze. Rodzic traci jeden klucz i
+jedno dziecko. Jeżeli nie jest korzeniem,
+z założenia pozostaje przy co najmniej $t-1$ kluczach.
+Jeśli korzeń miał tylko $s$, po jego usunięciu
+pozostaje jedno dziecko, które staje się korzeniem;
+wszystkie liście zmniejszają głębokość o jeden.
+W pozostałych przypadkach głębokości liści są bez zmian.
+\end{proof}
+
+\begin{twierdzenie}[Algorytm usuwania z B-drzewa]
+\label{thm:gw-btree-delete}
+Z B-drzewa minimalnego stopnia $t$ można usunąć
+dowolny zapisany klucz, dokonując co najwyżej stałej
+liczby lokalnych operacji na każdym odwiedzonym poziomie.
+Jeżeli klucza nie ma, można zakończyć bez zmian
+po wstępnym wyszukiwaniu. Wysokość drzewa nie rośnie.
+\end{twierdzenie}
+\begin{proof}
+Wyszukujemy klucz $a$; jeżeli nie występuje,
+kończymy. W przeciwnym razie zaczynamy w korzeniu.
+Niezmiennik rekurencji: usuwany klucz znajduje się
+w aktualnym poddrzewie, którego korzeń jest
+korzeniem całego drzewa albo ma co najmniej $t$ kluczy.
+
+Jeżeli aktualny wierzchołek jest liściem, usuwamy
+$a$ z listy. Zostaje co najmniej $t-1$ kluczy
+poza korzeniem; w korzeniu wolno pozostawić pustą
+listę. Pozostałe wymagania zachodzą.
+
+Jeśli $a$ występuje w aktualnym wierzchołku $p$
+wewnętrznym, oznaczmy jego sąsiednie dzieci
+(po obu stronach $a$) przez $x,y$.
+Gdy $x$ ma co najmniej $t$ kluczy, wybieramy
+największy klucz $a'$ z całego poddrzewa $x$,
+rekurencyjnie usuwamy go z tego poddrzewa, a po
+zakończeniu zastępujemy w $p$ klucz $a$ przez $a'$.
+Operacja na $x$ spełnia niezmiennik rekurencji; $x$ nie
+był korzeniem całego drzewa, dlatego nie może się skurczyć
+do pustego wierzchołka w wyniku usunięcia jednego klucza.
+Po powrocie wszystkie klucze $x$ są mniejsze od $a'$,
+a wszystkie klucze $y$ większe od dawnego $a$, więc też
+od $a'$. Pozostałe przedziały w $p$ są zachowane, bo $a'$
+należał do przedziału $x$. W analogicznym przypadku
+$y$ ma co najmniej $t$ kluczy i wybieramy najmniejszy
+klucz jego poddrzewa. Gdy oboje dzieci mają po
+$t-1$ kluczy, scalamy je wraz z $a$ na mocy
+lematu \ref{lem:gw-btree-borrow-merge}, po czym
+rekurencyjnie usuwamy $a$ z połączonego wierzchołka
+mającego $2t-1\geq t$ kluczy. Rodzic może utracić
+jeden klucz na mocy niezmiennika, a jeżeli był
+korzeniem i stał się pusty, wykonujemy jego zastąpienie.
+
+Jeżeli $a$ nie występuje w aktualnym wierzchołku
+wewnętrznym, wyznaczamy jedyne dziecko $x$ mogące
+zawierać $a$. Jeśli ma co najmniej $t$ kluczy,
+schodzimy do niego bez zmian. W przeciwnym razie
+ma $t-1$ kluczy. Jeżeli któreś bezpośrednio
+sąsiadujące rodzeństwo ma co najmniej $t$ kluczy,
+wykonujemy odpowiednie pożyczenie. $x$ ma teraz $t$
+kluczy, zawiera nadal szukany klucz w swoim
+poddrzewie i można do niego zejść.
+Jeżeli żadne bezpośrednio sąsiadujące rodzeństwo
+nie ma co najmniej $t$ kluczy, wybieramy dowolne
+istniejące takie rodzeństwo. Istnieje ono, gdyż
+aktualny wierzchołek wewnętrzny ma co najmniej
+jeden klucz i przynajmniej dwoje dzieci.
+Scalamy je z $x$ i dzielącym kluczem; w połączonym
+poddrzewie jest nadal $a$, a w jego korzeniu $2t-1$
+kluczy. Znowu niezmiennik zachodzi.
+
+W każdej rekurencji przetwarzamy właściwego potomka
+aktualnego wierzchołka, z wyjątkiem zastąpienia korzenia
+jedynym dzieckiem, które także zmniejsza liczbę
+pozostałych poziomów o jeden. Algorytm się kończy.
+Przy wyborze następnika lub poprzednika nie trzeba
+wielokrotnie przeszukiwać tego samego poddrzewa:
+odczyt ekstremalnego klucza kosztuje najwyżej jedną
+dodatkową ścieżkę. Po rozpoczęciu rekurencyjnego
+usuwania poprzednika (odpowiednio następnika) jest
+on największym (odpowiednio najmniejszym) kluczem
+aktualnego poddrzewa. Schodzenie do jego skrajnego
+dziecka i operacje pożyczania/scalania zachowują
+tę własność, a jeżeli aktualny wierzchołek jest
+wewnętrzny, ten ekstremalny klucz znajduje się
+w skrajnym dziecku, nie w jego liście. Dlatego nie
+dochodzi do kolejnego wyszukiwania ekstremum.
+Wstępne wyszukiwanie i obie ścieżki mają długość
+$O(h+1)$, a każdy krok głównego usuwania ma najwyżej
+jedno pożyczenie albo scalenie.
+
+W każdym przypadku struktura spełnia warunki
+definicji, a zbiór kluczy różni się od początkowego
+dokładnie brakiem klucza $a$.
+\end{proof}
+
+\begin{przyklad}[Pożyczanie i zmniejszenie wysokości]
+Niech $t=2$, korzeń zawiera $20$, lewy liść $(10)$,
+prawy $(30,40)$. Aby usunąć $10$, lewy liść
+pożycza przez rodzica: dostajemy korzeń $30$, lewy
+liść $(10,20)$ i prawy $(40)$. Usuwamy $10$,
+więc liście mają listy $(20)$, $(40)$.
+Aby teraz usunąć $30$, scalamy oba liście
+z kluczem korzenia, otrzymując listę $(20,30,40)$.
+Korzeń z pustą listą zastępujemy tym liściem
+i usuwamy $30$. Drzewo ma wysokość $0$
+i klucze $(20,40)$.
+\end{przyklad}
+
+\begin{stwierdzenie}[Koszty operacji B-drzewa]
+\label{prop:gw-btree-cost}
+Przyjmijmy, że jeden wierzchołek i jego lista wskaźników
+mieszczą się w pojedynczym bloku pamięci, a odczyt
+lub zapis bloku liczymy jako jedną operację wejścia-wyjścia.
+Przy tablicowej reprezentacji list, operacje wyszukiwania,
+wstawiania i usuwania w B-drzewie z $n$ kluczami
+wymagają $O(1+\log_t(n+1))$ operacji wejścia-wyjścia.
+Wstawianie i usuwanie mają czas
+$O(t(1+\log_t(n+1)))$ w modelu jednostkowego kosztu
+przeniesienia klucza lub wskaźnika.
+\end{stwierdzenie}
+\begin{proof}
+Wyszukiwanie odwiedza najwyżej $h+1$ wierzchołków.
+Wstawianie i usuwanie przechodzą wzdłuż ograniczonej
+stałą liczby ścieżek długości co najwyżej $h+2$.
+Rozszczepienie, pożyczenie i scalenie zmieniają
+zawsze tylko rodzica i co najwyżej dwa jego dzieci;
+każda operacja wymaga stałej liczby odczytów i zapisów
+bloków oraz przenosi najwyżej $O(t)$ kluczy i wskaźników.
+Wysokość podczas wstawiania rośnie co najwyżej o jeden,
+a podczas usuwania nie rośnie. Zastosowanie twierdzenia
+\ref{thm:gw-btree-height} i uwzględnienie kosztu
+stałego dla pustego drzewa dają podane oszacowania.
+\end{proof}
+
+\section{Drzewa B+ i zapytania zakresowe}
+\label{sec:gw-bplus}
+
+Podczas wyszukiwania w B-drzewie klucz może zostać
+znaleziony w dowolnym wierzchołku, natomiast
+w drzewie B+ wierzchołki wewnętrzne pełnią wyłącznie
+funkcję indeksu. Dane przechowujemy w liściach;
+klucze rozdzielające w indeksie mogą powtarzać klucze
+z liści. Istnieje kilka konwencji dotyczących
+liczebności i kluczy rozdzielających. Ustalimy jedną
+z nich i wyprowadzimy dla niej operacje.
+
+\begin{definicja}[Drzewo B+ minimalnego stopnia $t$]
+\label{def:gw-bplus}
+Niech $t\geq2$ będzie liczbą całkowitą. Drzewo B+
+jest skończonym drzewem ukorzenionym z uporządkowanymi
+dziećmi i następującymi własnościami.
+\begin{enumerate}
+\item Liść zawiera ściśle rosnącą listę kluczy danych,
+wszystkie klucze danych w różnych liściach są rozłączne.
+Poza korzeniem każdy liść ma od $t-1$ do $2t-1$
+kluczy. Korzeń będący liściem ma od $0$ do $2t-1$ kluczy.
+\item Wierzchołek wewnętrzny poza korzeniem ma od
+$t$ do $2t$ dzieci, korzeń wewnętrzny ma od $2$ do
+$2t$ dzieci. Poddrzewa różnych dzieci są uporządkowane:
+każdy klucz w liściach $i$-tego poddrzewa jest
+mniejszy od każdego klucza w liściach $(i+1)$-szego.
+\item Jeżeli wierzchołek ma dzieci $C_0,\ldots,C_m$,
+to jego lista indeksu ma postać $(s_1,\ldots,s_m)$,
+gdzie $s_i$ jest najmniejszym kluczem danych w liściach
+poddrzewa $C_i$, dla $1\leq i\leq m$.
+\item Wszystkie liście mają tę samą głębokość i
+są połączone w uporządkowaną listę jednokierunkową,
+od liścia z najmniejszymi kluczami do liścia
+z największymi kluczami.
+\end{enumerate}
+\end{definicja}
+
+Klucz $s_i$ kieruje do prawego poddrzewa także wtedy,
+gdy szukany klucz jest mu równy. Nie należy
+kończyć wyszukiwania w wierzchołku wewnętrznym,
+jeżeli celem jest odnalezienie rekordu danych w liściu.
+Przyjmujemy dodatkowo, że przy każdym wierzchołku
+niepustego poddrzewa można przechowywać jego
+najmniejszy klucz: w liściu jest on pierwszym
+elementem listy, a w wierzchołku wewnętrznym jest
+najmniejszym kluczem skrajnego lewego dziecka.
+Mając te zapisane wartości, klucze rozdzielające
+przeliczamy po lokalnej modyfikacji w czasie $O(t)$.
+
+\begin{stwierdzenie}[Wysokość i wyszukiwanie w drzewie B+]
+\label{prop:gw-bplus-height-search}
+Niech drzewo B+ przechowuje $n\geq1$ kluczy
+i ma wysokość $h$. Dla $h\geq1$ zachodzi
+$n\geq 2(t-1)t^{h-1}$, w szczególności
+$h=O(1+\log_t(n+1))$ z bezwzględną stałą.
+Dany rekord o kluczu $a$ można znaleźć,
+jeśli istnieje, odwiedzając najwyżej $h+1$ wierzchołków.
+\end{stwierdzenie}
+\begin{proof}
+Dla $h\geq1$ korzeń ma co najmniej dwoje dzieci,
+a każdy dalszy wierzchołek wewnętrzny co najmniej
+$t$ dzieci. Indukcyjnie jest przynajmniej $2t^{h-1}$
+liści, każdy z co najmniej $t-1$ kluczami;
+otrzymujemy pierwszą nierówność.
+Ponieważ $2(t-1)\geq t$ dla $t\geq2$,
+wynika z niej $n\geq t^h$ i $h\leq\log_t n$.
+Dla $h=0$ oszacowanie jest oczywiste.
+
+W wierzchołku wewnętrznym wybieramy dziecko $C_j$,
+gdzie $j$ jest liczbą separatorów $s_i$ spełniających
+$s_i\leq a$. Jeżeli klucz $a$ istnieje,
+musi należeć do tego poddrzewa: rzeczywiście
+dla $i<j$ wszystkie klucze $C_i$ są mniejsze
+od $s_j\leq a$, a dla $i>j$ wszystkie klucze $C_i$
+są nie mniejsze od $s_{j+1}>a$. W przypadku $j=0$
+lub $j=m$ pomijamy nieistniejącą granicę.
+Indukcja względem głębokości daje poprawność zejścia do liścia.
+Tam sprawdzamy obecność klucza w liście.
+\end{proof}
+
+
+\begin{center}
+\begin{tikzpicture}[font=\small,block/.style={draw,rectangle,minimum height=7mm}]
+\node[block] (q) at (2.8,0) {$5\mid8$};
+\node[block] (a) at (.65,-1.2) {$1\mid3$};
+\node[block] (b) at (2.8,-1.2) {$5\mid7$};
+\node[block] (c) at (5.0,-1.2) {$8\mid9\mid12$};
+\draw (q)--(a) (q)--(b) (q)--(c);
+\draw[->,thick,blue!70!black] (a.east)--(b.west);
+\draw[->,thick,blue!70!black] (b.east)--(c.west);
+\node[font=\footnotesize] at (5.2,.1) {indeks};
+\node[font=\footnotesize] at (2.8,-1.9) {liście z danymi};
+\end{tikzpicture}
+
+{\footnotesize Drzewo B+ dla $t=2$: separatory $5,8$
+są minimami odpowiednich prawych poddrzew, a strzałki
+łączą kolejne liście.}
+\end{center}
+
+\subsection{Wstawianie i usuwanie}
+\label{sec:gw-bplus-operations}
+
+\begin{twierdzenie}[Wstawianie do drzewa B+]
+\label{thm:gw-bplus-insert}
+Wstawianie do drzewa B+ można wykonać przez wyszukanie
+odpowiedniego liścia, dodanie klucza i naprawę
+przepełnień w górę, w czasie
+$O(t(1+\log_t(n+1)))$ dla $n$ początkowych kluczy.
+\end{twierdzenie}
+\begin{proof}
+Wyszukujemy liść według stwierdzenia
+\ref{prop:gw-bplus-height-search}. Jeśli klucz istnieje,
+kończymy bez modyfikacji. W przeciwnym razie wstawiamy
+go w odpowiednią pozycję. Warunki przedziałów względem
+pozostałych liści są zachowane: wyboru dziecka dokonano
+zgodnie z kolejnymi minimami poddrzew, dlatego
+nowy klucz leży po wszystkich kluczach wcześniejszych
+poddrzew i przed wszystkimi kluczami późniejszych poddrzew.
+Jeżeli liść po wstawieniu ma nie więcej niż $2t-1$
+kluczy, nie ma przepełnienia.
+W przeciwnym razie ma $2t$ kluczy. Dzielimy jego
+uporządkowaną listę na dwie listy po $t$ kluczy,
+zastępujemy liść przez dwa sąsiednie liście.
+W liście liści zachowujemy połączenie od poprzednika
+do pierwszego nowego liścia (najłatwiej zachować
+tożsamość starego liścia jako lewego), od niego
+do drugiego i od drugiego do dawnego następnika.
+Każdy z liści spełnia warunki liczebności.
+Jeżeli był to korzeń, tworzymy nowy korzeń o
+dwojgu dzieci i kończymy naprawę liczebności.
+W przeciwnym razie rodzic zyskuje jedno dziecko.
+
+Wracamy w górę. Jeśli wierzchołek wewnętrzny ma
+co najwyżej $2t$ dzieci, nie jest przepełniony.
+Jeżeli ma $2t+1$ dzieci po zastąpieniu jednego
+dziecka dwoma, dzielimy jego uporządkowaną listę
+dzieci na dwie listy długości $t$, $t+1$.
+Oba nowe wierzchołki spełniają warunek liczebności
+i uporządkowania. Powstają na tej samej głębokości;
+żaden liść nie zmienia głębokości. Jeżeli dzielony
+wierzchołek nie ma rodzica, tworzymy nowy korzeń
+o dwojgu dzieci (wszystkie liście równocześnie
+zwiększają głębokość o jeden). Jeżeli ma rodzica,
+zastępujemy jeden wskaźnik dwoma i kontynuujemy.
+
+W każdym przetwarzanym wierzchołku przeliczamy
+minimum i listę separatorów na podstawie aktualnych
+dzieci (w liściu aktualizujemy po prostu minimum).
+Przeliczamy je aż do korzenia, nawet jeśli wcześniej
+przestaje występować przepełnienie.
+W ten sposób zachowujemy punkt trzeci definicji,
+który nie wynika jedynie z warunków liczebności.
+Wszystkie podziały przenoszą klucze danych tylko
+między liśćmi, nie promują ich do danych w rodzicu.
+Każdy krok modyfikuje najwyżej dwa wierzchołki
+i ich rodzica oraz odpowiednią liczbę zapisów
+wskaźników liści; koszt wynosi $O(t)$.
+Kroki wykonujemy wzdłuż jednej ścieżki w górę;
+korzystając z oszacowania wysokości, dostajemy
+żądaną złożoność.
+\end{proof}
+
+\begin{twierdzenie}[Usuwanie z drzewa B+]
+\label{thm:gw-bplus-delete}
+Z drzewa B+ z $n$ kluczami można usunąć dowolny klucz
+w czasie $O(t(1+\log_t(n+1)))$, zachowując wszystkie
+warunki definicji, w tym dokładne minima w indeksie
+i uporządkowaną listę liści.
+\end{twierdzenie}
+\begin{proof}
+Wyszukujemy liść zawierający klucz. Jeżeli nie ma go
+w liściu, kończymy bez zmiany. W przeciwnym razie
+usuwamy wpis z listy liścia. Dla korzenia będącego
+liściem operacja jest zakończona.
+Dla pozostałych liści możliwy jest niedobór
+dokładnie jednego klucza: liczba kluczy staje się $t-2$.
+
+Jeżeli sąsiednie dziecko tego samego rodzica ma
+co najmniej $t$ kluczy, przenosimy jego najbliższy
+krańcowy klucz do liścia z niedoborem: największy
+klucz lewego rodzeństwa na początek listy lub
+najmniejszy klucz prawego rodzeństwa na koniec.
+Dawca ma wciąż co najmniej $t-1$ kluczy, odbiorca
+również. Uporządkowanie wszystkich liści jest zachowane.
+Jeżeli żadne bezpośrednio sąsiadujące rodzeństwo
+nie może oddać klucza, łączymy liść z jednym
+z takich rodzeństw, które ma $t-1$ kluczy.
+Powstaje liść z $(t-2)+(t-1)=2t-3$ kluczami:
+dla $t\geq2$ jest to liczba pomiędzy $t-1$
+a $2t-1$. Łączymy listy w porządku od lewej do prawej;
+rodzic traci jeden wskaźnik, a na liście liści
+zachowujemy lewy liść jako wynik i ustawiamy jego
+następnika na następnika prawego liścia.
+Sąsiednie rodzeństwo istnieje, ponieważ rodzic ma
+przed tą modyfikacją co najmniej dwoje dzieci.
+
+Jeżeli rodzic wewnętrzny, niebędący korzeniem, ma
+po utracie dziecka mniej niż $t$ dzieci, ma ich
+dokładnie $t-1$. Ponownie wybieramy bezpośrednio
+sąsiadujące rodzeństwo o tym samym rodzicu, tym razem
+będące wierzchołkiem wewnętrznym. Jeśli ma co najmniej
+$t+1$ dzieci, przenosimy jego skrajne dziecko
+w odpowiednie miejsce listy wierzchołka z niedoborem.
+Zachowujemy kolejność poddrzew, a oba wierzchołki
+mają co najmniej $t$ dzieci. Jeśli żadne nie ma
+$t+1$ dzieci, scalamy z wybranym sąsiadem o $t$ dzieciach.
+Połączony wierzchołek ma $(t-1)+t=2t-1$ dzieci,
+co jest dopuszczalne. Rodzic traci jeden wskaźnik
+i może sam wymagać naprawy. Gdy korzeń wewnętrzny
+pozostaje z jednym dzieckiem, zastępujemy go tym
+dzieckiem, co zmniejsza głębokość
+wszystkich liści jednakowo o jeden.
+
+Po wykonaniu każdej lokalnej naprawy przeliczamy
+minima i klucze rozdzielające w zmienionych
+wierzchołkach. Dla przejściowo pustego liścia
+w przypadku $t=2$ nie próbujemy obliczać minimum
+przed zakończeniem pożyczenia lub scalenia.
+Po naprawieniu niedoboru idziemy aż do korzenia,
+przeliczając minima i separatory, także gdy
+liczba dzieci się nie zmieniła. Klucze indeksu
+są zawsze wyznaczane przez rzeczywiste minima,
+a nie przenoszone do liści jako dodatkowe rekordy.
+Przy naprawie wewnętrznej lista liści nie zmienia się;
+przy pożyczeniu liścia zachowuje kolejność,
+przy scaleniu pomija jeden usunięty liść.
+Zatem zachowujemy dokładnie zbiór kluczy
+z pominięciem usuwanego elementu.
+
+Na każdym poziomie potrzeba co najwyżej jednej
+operacji pożyczenia lub scalenia oraz stałej liczby
+aktualizacji list i minimów o koszcie $O(t)$.
+Po znalezieniu liścia przechodzimy w górę wzdłuż
+jednej ścieżki, a wysokość po usunięciu nie rośnie.
+Stwierdzenie \ref{prop:gw-bplus-height-search} daje
+podane ograniczenie.
+\end{proof}
+
+\begin{przyklad}[Zmiana separatora bez niedoboru]
+\label{ex:gw-bplus-separator-update}
+Niech $t=3$. Korzeń ma dwoje dzieci będących liśćmi
+z listami $(1,2,3)$ i $(4,5,6)$, a lista indeksu
+korzenia zawiera $4$. Po usunięciu klucza $4$,
+prawy liść ma dwa klucze $(5,6)$, co spełnia
+warunek liczebności $t-1=2$. Nie trzeba pożyczać
+ani scalać. Mimo to separator w korzeniu
+musi zostać zmieniony z $4$ na $5$, aby był
+dokładnie minimum prawego poddrzewa.
+\end{przyklad}
+
+\subsection{Wyszukiwanie zakresowe}
+\label{sec:gw-bplus-range}
+
+\begin{stwierdzenie}[Zapytanie o przedział kluczy]
+\label{prop:gw-bplus-range}
+Niech $a,b\in K$ i $a\leq b$. Wszystkie $q$ kluczy
+drzewa B+ z domkniętego przedziału
+$[a,b]_K=\{k\in K:a\leq k\leq b\}$
+można wypisać w porządku rosnącym, wykonując
+$O(1+\log_t(n+1)+q/(t-1))$ operacji odczytu bloków
+przy założeniu, że każdy wierzchołek mieści się
+w jednym bloku. Koszt zapisania $q$ kluczy do
+zewnętrznego, uporządkowanego strumienia liczymy oddzielnie.
+\end{stwierdzenie}
+\begin{proof}
+Schodzimy do liścia przeznaczonego dla klucza $a$,
+zgodnie z regułą wyboru dziecka z dowodu stwierdzenia
+\ref{prop:gw-bplus-height-search}. Wszystkie klucze
+wcześniejszych liści są mniejsze od $a$ na mocy
+warunków przedziałów zastosowanych wzdłuż tej ścieżki.
+W liściu wybieramy pierwszy klucz nie mniejszy od $a$;
+jeżeli go nie ma, przechodzimy do następnego liścia.
+Wypisujemy klucze w rosnącej kolejności, przechodząc
+po liście liści, i kończymy przy pierwszym kluczu
+większym od $b$ lub końcu listy.
+Wszystkie wypisane klucze należą do $[a,b]_K$,
+a żaden klucz tego przedziału nie został pominięty.
+
+Pierwszy liść może zawierać mniej niż $t-1$
+kluczy należących do przedziału, ostatni również
+(ewentualnie nie zawiera żadnego).
+Każdy liść odwiedzony ściśle pomiędzy nimi
+jest wypisany w całości i zawiera co najmniej
+$t-1$ kluczy; jeżeli całe drzewo jest jednym
+liściem, wystarcza jeden odczyt. Zatem po zejściu
+odwiedzamy najwyżej $2+q/(t-1)$ liści.
+Dodajemy koszt zejścia do pierwszego liścia na
+podstawie stwierdzenia \ref{prop:gw-bplus-height-search}.
+\end{proof}
+
+\begin{przyklad}[Odczyt kolejnych liści]
+Dla $t=2$ niech trzy liście zawierają odpowiednio
+$(1,3)$, $(5,7)$, $(8,9,12)$, a korzeń ma separatory
+$(5,8)$. Zapytanie o $[3,9]$ schodzi do pierwszego
+liścia, wypisując $3$, następnie wypisuje $5,7$,
+a z trzeciego liścia $8,9$. Klucza $12$ już nie
+wypisuje. Po rozpoczęciu skanowania nie trzeba
+wracać do korzenia.
+\end{przyklad}
+
+\section{Najniższy wspólny przodek}
+\label{sec:gw-lca}
+
+Drzewo ukorzenione nie musi być drzewem wyszukiwania,
+aby można było wykorzystać jego organizację
+do szybkiego odpowiadania na zapytania.
+Rozpatrzmy skończone drzewo $T$ ukorzenione
+w $r\in V(T)$, z $n\geq1$ wierzchołkami. Niech
+$d(v)$ oznacza liczbę krawędzi jedynej drogi
+od $r$ do $v\in V(T)$, a $p(v)$ rodzica $v$
+(w odniesieniu do korzenia przyjmujemy $p(r)=r$).
+
+\begin{definicja}[Najniższy wspólny przodek]
+\label{def:gw-lca}
+Przodkiem wierzchołka $v$ jest każdy wierzchołek
+na drodze od korzenia do $v$, w tym sam $v$.
+Najniższym wspólnym przodkiem $u$ i $v$,
+oznaczanym przez $\operatorname{lca}(u,v)$,
+nazywamy wspólnego przodka o największej głębokości.
+\end{definicja}
+
+Taki wierzchołek istnieje, ponieważ korzeń jest
+wspólnym przodkiem, a zbiór wspólnych przodków
+jest początkowym fragmentem każdej z dwóch dróg:
+jeżeli droga dołącza do innej drogi od korzenia,
+jej początkowy fragment do punktu dołączenia jest
+jedyny na mocy jedyności drogi w drzewie.
+Głębokość na drodze od korzenia rośnie ściśle,
+więc najniższy wspólny przodek jest jedyny.
+
+\begin{twierdzenie}[Wyszukiwanie przodka przez podwajanie skoku]
+\label{thm:gw-lca-binary-lifting}
+Po przygotowaniu tablicy w czasie i pamięci
+$O(n(1+\log n))$ można obliczać
+$\operatorname{lca}(u,v)$ w czasie $O(1+\log n)$
+dla dowolnych $u,v\in V(T)$.
+\end{twierdzenie}
+\begin{proof}
+Ustalamy $L=\lfloor\log_2 n\rfloor$.
+Jednym przejściem od korzenia, odwiedzając każdego
+wierzchołka dokładnie raz i rozpatrując każdą
+krawędź najwyżej dwa razy, obliczamy $p$ i $d$.
+Koszt wynosi $O(n)$, gdyż drzewo o $n$ wierzchołkach
+ma $n-1$ krawędzi.
+
+Dla $0\leq j\leq L$ definiujemy tablicę
+$A_j:V(T)\to V(T)$ rekurencją
+\[
+A_0(w)=p(w),\qquad
+A_{j+1}(w)=A_j(A_j(w))\quad(0\leq j<L).
+\]
+Przez indukcję $A_j(w)=p^{2^j}(w)$, gdzie wykładnik
+oznacza złożenie $p$ ze sobą (dla dowolnego
+nieujemnego wykładnika). Koszt przygotowania
+tablicy wynosi $O(n(L+1))$.
+
+Aby odpowiedzieć na zapytanie, zakładamy po
+ewentualnej zamianie $d(u)\geq d(v)$.
+Zapisujemy różnicę $d(u)-d(v)$ w systemie dwójkowym.
+Ponieważ jest mniejsza od $n$, używamy wyłącznie
+potęg $2^j$ dla $0\leq j\leq L$.
+Dla każdego niezerowego bitu zastępujemy $u$
+przez $A_j(u)$. W efekcie głębokości obu
+wierzchołków są równe. Ta operacja nie zmienia
+najniższego wspólnego przodka, gdyż każdy
+wspólny przodek przed podniesieniem miał
+głębokość nie większą niż $d(v)$ i wciąż leży
+na obu drogach. Jeśli teraz $u=v$, ten
+wierzchołek jest odpowiedzią.
+
+W przeciwnym razie oznaczmy ich wspólnego
+najniższego przodka przez $w$ i połóżmy
+$D=d(u)-d(w)=d(v)-d(w)\geq1$.
+Dla każdego $j$ od $L$ do $0$, jeżeli
+$A_j(u)\neq A_j(v)$, zastępujemy równocześnie
+$u$ przez $A_j(u)$ i $v$ przez $A_j(v)$.
+Warunek nierówności jest równoważny $2^j<D$:
+przy skoku długości co najmniej $D$ wierzchołki
+trafiają na wspólną część drogi (w razie
+zbyt długiego skoku oba zatrzymują się w korzeniu),
+a przy krótszym skoku pozostają poniżej $w$
+na rozłącznych odcinkach. Zatem za każdym razem
+gdy skaczemy, $D-1$ zmniejsza się o $2^j$,
+nie stając się ujemne, a $w$ się nie zmienia.
+Przejście od największej potęgi do najmniejszej
+jest zachłannym rozkładem liczby początkowej
+$D-1$ na potęgi dwójki, więc w końcu $D=1$.
+Zwracamy $p(u)=p(v)=w$. Oba etapy zapytania
+wykorzystują co najwyżej $L+1$ skoków i porównań
+tablicowych, co daje podany koszt.
+\end{proof}
+
+\begin{wniosek}[Odległość w drzewie]
+\label{cor:gw-lca-distance}
+Dla wszystkich $u,v\in V(T)$ odległość grafowa
+w drzewie wynosi
+\[
+\operatorname{dist}_T(u,v)=
+d(u)+d(v)-2d(\operatorname{lca}(u,v)).
+\]
+\end{wniosek}
+\begin{proof}
+Niech $w=\operatorname{lca}(u,v)$.
+Droga prosta z $u$ do $v$ składa się
+z odcinków od $u$ do $w$ i od $w$ do $v$,
+gdyż nie mają wspólnych wierzchołków poza $w$,
+a droga w drzewie jest jedyna. Ich długości
+to $d(u)-d(w)$ i $d(v)-d(w)$. Dodając je,
+otrzymujemy wzór.
+\end{proof}
+
+\begin{przyklad}[Zapytanie o wspólnego przodka]
+Rozważmy drzewo z korzeniem $1$, dziećmi $2,3$,
+dziećmi $4,5$ wierzchołka $2$ oraz dzieckiem $6$
+wierzchołka $4$. Wtedy $d(6)=3$, $d(5)=2$.
+Podnosimy $6$ o jedną krawędź do $4$.
+Wierzchołki $4$ i $5$ mają wspólnego rodzica $2$,
+więc $\operatorname{lca}(6,5)=2$ i odległość
+wynosi $3+2-2\cdot1=3$.
+\end{przyklad}
+
+\section{Drzewa przedziałowe i agregacja wartości}
+\label{sec:gw-segment-tree}
+
+\subsection{Drzewo przedziałów indeksów}
+
+Niech $(M,\ast,e)$ będzie monoidem:
+$\ast:M\times M\to M$ jest działaniem łącznym
+z obustronnym elementem neutralnym $e\in M$.
+Nie zakładamy przemienności. Dla ciągu
+$a_0,\ldots,a_{n-1}\in M$ ($n\geq1$)
+chcemy szybko obliczać uporządkowane iloczyny
+$a_\ell\ast\cdots\ast a_{r-1}$ dla
+$0\leq\ell\leq r\leq n$ i zmieniać pojedyncze
+wartości ciągu.
+
+\begin{definicja}[Drzewo przedziałowe dla agregacji]
+\label{def:gw-segment-tree}
+Niech $N$ będzie najmniejszą potęgą dwójki
+nie mniejszą od $n$. Rozszerzamy ciąg przez
+$a_i=e$ dla $n\leq i<N$.
+Budujemy pełne drzewo binarne o korzeniu opisanym
+przedziałem indeksów $[0,N)$.
+Wierzchołek o przedziale $[l,r)$ z $r-l>1$
+dzielimy na dzieci o przedziałach
+$[l,m)$, $[m,r)$, gdzie $m=(l+r)/2$.
+Liść $[i,i+1)$ przechowuje $a_i$, a wierzchołek
+wewnętrzny przechowuje wartość dziecka lewego
+pomnożoną (w sensie $\ast$) przez wartość
+dziecka prawego.
+\end{definicja}
+
+Wszystkie końce przedziałów w tej konstrukcji są
+całkowite (każda rozdzielana długość jest parzystą
+potęgą dwójki), a wysokość drzewa wynosi $\log_2 N$.
+Indukcja względem wysokości pokazuje, że wartość wierzchołka
+$[l,r)$ jest dokładnie uporządkowanym iloczynem
+$a_l\ast\cdots\ast a_{r-1}$: przypadek liścia
+wynika z definicji, krok indukcji z łączności działania.
+
+\begin{twierdzenie}[Konstrukcja, aktualizacja i zapytanie przedziałowe]
+\label{thm:gw-segment-tree-cost}
+Przyjmijmy jednostkowy koszt działania monoidu
+i zapisania jednego elementu $M$. Drzewo
+przedziałowe można zbudować w czasie i pamięci $O(n)$.
+Zmiana wartości $a_i$ ($0\leq i<n$) oraz obliczenie
+uporządkowanego iloczynu na $[\ell,r)$
+dla $0\leq\ell\leq r\leq n$ wymagają czasu
+$O(1+\log n)$.
+\end{twierdzenie}
+\begin{proof}
+Ponieważ $N<2n$ dla $n\geq1$, pełne drzewo
+ma $2N-1<4n$ wierzchołków. Budujemy
+wartości od liści do korzenia, wykonując
+jedno działanie w każdym wierzchołku wewnętrznym.
+Zmiana $a_i$ może wpłynąć wyłącznie na przedziały
+zawierające indeks $i$, czyli na liść $i$ i jego
+przodków. Przeliczamy wartości wzdłuż tej drogi,
+od dołu do góry, wykonując co najwyżej
+$\log_2 N$ działań.
+
+Dla zapytania na przedziale $I=[\ell,r)$
+zwiedzamy drzewo począwszy od korzenia.
+Jeżeli przedział aktualnego wierzchołka jest
+rozłączny z $I$, zwracamy $e$.
+Jeżeli jest podzbiorem $I$, zwracamy zapisaną
+wartość. W pozostałym przypadku odwołujemy się
+rekurencyjnie do jego dwojga dzieci, po czym
+łączymy wyniki: wynik lewego dziecka przed prawym.
+W przypadku $\ell=r$ zwracamy od razu $e$.
+Dla niepustego $I$ poprawność wynika indukcyjnie
+z rozkładu przecięcia aktualnego przedziału
+z $I$ na rozłączne, uporządkowane przecięcia
+z dziećmi (zachowujemy kolejność czynników).
+
+Pozostaje oszacować liczbę odwiedzonych wierzchołków.
+Na każdej głębokości przedziały tworzą rozłączny
+podział $[0,N)$; najwyżej dwa z nich przecinają
+$I$, ale nie zawierają się w $I$: są to te,
+które zawierają w swoim wnętrzu jeden z końców
+$\ell,r$. Tylko przy takich przedziałach schodzimy
+do dzieci. Zatem na każdym kolejnym poziomie
+odwiedzamy najwyżej cztery wierzchołki.
+Głębokość wynosi $\log_2 N$, co daje
+$O(1+\log n)$ operacji niezależnie od długości $I$.
+\end{proof}
+
+\begin{przyklad}[Suma i aktualizacja punktowa]
+Dla monoidu $(\mathbb{Z},+,0)$ i ciągu
+$(2,5,-1,4,3)$ przyjmujemy $N=8$.
+Zapytanie o sumę na $[1,5)$ rozkłada się na trzy
+całkowicie zawarte przedziały drzewa:
+$[1,2)$, $[2,4)$, $[4,5)$. Otrzymujemy
+$5+(-1+4)+3=11$. Zmieniamy $a_2=-1$ na $6$;
+przeliczamy liść $[2,3)$ oraz jego przodków
+$[2,4)$, $[0,4)$, $[0,8)$. Nowa suma na
+$[1,5)$ wynosi $5+(6+4)+3=18$.
+\end{przyklad}
+
+\begin{przyklad}[Znaczenie kolejności czynników]
+Niech $M$ będzie monoidem wszystkich słów
+nad alfabetem $\{a,b,c\}$, z konkatenacją
+i słowem pustym jako elementem neutralnym.
+Dla ciągu $(a,b,c)$ zapytanie o $[0,3)$
+daje słowo $abc$, a nie $cab$. W tym przykładzie
+jednostkowy koszt działania monoidu nie musi
+być realistyczny (długości słów rosną), więc
+twierdzenie o czasie należy interpretować jako
+oszacowanie liczby działań, nie kosztu ich
+fizycznego wykonania.
+\end{przyklad}
+
+\subsection{Drzewo do zapytań o przecinające się przedziały}
+
+Inne zadanie przedziałowe polega nie na agregowaniu
+ciągu po indeksach, lecz na dynamicznym przechowywaniu
+skończonej rodziny przedziałów i odnajdowaniu
+przedziału mającego niepuste przecięcie z zadanym.
+Rozpatrzymy przedziały domknięte $[a,b]\subset\mathbb{R}$
+o $a\leq b$ (dopuszczamy przedziały jednopunktowe).
+
+\begin{definicja}[Drzewo przedziałów z zapisanym maksimum]
+\label{def:gw-interval-search-tree}
+Niech $\mathcal{I}$ będzie skończonym zbiorem różnych
+przedziałów domkniętych. Zapisujemy przedział
+$I=[a,b]$ jako klucz $(a,b)\in\mathbb{R}^2$
+z porządkiem leksykograficznym w drzewie AVL.
+Przy każdym wierzchołku $x$ przechowujemy ponadto
+$B(x)$, największy prawy koniec przedziału
+w poddrzewie o korzeniu $x$.
+Dla pustego poddrzewa przyjmujemy $B(\varnothing)=-\infty$.
+\end{definicja}
+
+Jeżeli $x$ przechowuje $[a_x,b_x]$, z definicji
+wynika rekurencja
+\[
+B(x)=\max\{b_x,B(L_x),B(R_x)\},
+\]
+gdzie przez $B$ poddrzewa rozumiemy wartość przy
+jego korzeniu (lub $-\infty$ dla pustego drzewa).
+Można zatem aktualizować tę wartość wraz
+z wysokościami AVL po zmianie wierzchołka lub rotacji.
+
+\begin{twierdzenie}[Wyszukiwanie przecinającego się przedziału]
+\label{thm:gw-interval-overlap}
+W opisanym drzewie z $n$ przedziałami można w czasie
+$O(1+\log(n+1))$ albo znaleźć przedział o niepustym
+przecięciu z zadanym $J=[c,d]$, gdzie $c\leq d$,
+albo stwierdzić, że takiego przedziału nie ma.
+Wstawianie i usuwanie przedziałów zachowują
+logarytmiczny czas.
+\end{twierdzenie}
+\begin{proof}
+Przedziały $[a,b]$ i $[c,d]$ mają niepuste przecięcie
+wtedy i tylko wtedy, gdy $a\leq d$ i $c\leq b$:
+są to równoważne warunki dla
+$\max\{a,c\}\leq\min\{b,d\}$.
+Zaczynamy w korzeniu. W aktualnym wierzchołku $x$
+sprawdzamy przecięcie jego przedziału z $J$.
+Jeżeli jest niepuste, zwracamy ten przedział.
+Jeżeli nie, a $B(L_x)\geq c$, schodzimy w lewo;
+w przeciwnym razie schodzimy w prawo.
+Zakończenie w pustym poddrzewie oznacza brak wyniku.
+
+Wykażemy, że każdy krok do dziecka zachowuje
+istnienie rozwiązania, jeśli rozwiązanie istniało
+w aktualnym poddrzewie. Gdy $B(L_x)<c$,
+wszystkie lewe przedziały kończą się przed $c$,
+więc nie przecinają $J$. Nie znaleziono przecięcia
+przy $x$; ewentualny wynik musi leżeć w prawym
+poddrzewie. Gdy $B(L_x)\geq c$, istnieje w lewym
+poddrzewie przedział $I=[a,b]$ z $b\geq c$
+(wartość maksimum jest osiągana w skończonym
+niepustym zbiorze). Jeżeli $a\leq d$, już taki $I$
+przecina $J$ i lewy wybór zachowuje rozwiązanie.
+Jeżeli $a>d$, to wszystkie przedziały z prawego
+poddrzewa mają lewy koniec nie mniejszy niż $a_x$,
+a $a_x\geq a>d$ na mocy porządku leksykograficznego.
+Żaden prawy przedział nie przecina $J$, więc
+ewentualne rozwiązanie musi znowu być w lewym
+poddrzewie. W obu przypadkach nie pomijamy
+wszystkich możliwych rozwiązań. Indukcja
+wzdłuż ścieżki daje poprawność algorytmu.
+
+Odwiedzamy co najwyżej $h+1$ wierzchołków,
+a wysokość AVL jest logarytmiczna na mocy
+twierdzenia \ref{thm:gw-avl-height}.
+Przy wstawianiu i usuwaniu aktualizujemy wartości $B$
+na ścieżce zmienionej struktury, w tym przy
+wierzchołku, którego klucz zastąpiono następnikiem,
+i przy wszystkich wierzchołkach biorących
+udział w rotacjach. Wartości w pozostałych
+poddrzewach nie ulegają zmianie. Nawet jeśli
+naprawa wysokości kończy się wcześniej, przeliczamy
+$B$ aż do korzenia. Stały koszt dodatkowy przy
+każdym takim wierzchołku nie zmienia oszacowań
+z twierdzeń \ref{thm:gw-avl-insert} i
+\ref{thm:gw-avl-delete}.
+\end{proof}
+
+\begin{przyklad}[Przycinanie poszukiwań]
+Niech korzeniem będzie przedział $[5,7]$, lewe dziecko
+przechowuje $[1,2]$, prawe $[9,15]$.
+W zapytaniu $[8,10]$ korzeń nie daje przecięcia.
+Maksimum lewego poddrzewa wynosi $2<8$, więc całe
+lewe poddrzewo można pominąć. Prawy przedział
+$[9,15]$ przecina $[8,10]$ w $[9,10]$.
+Dla zapytania $[3,4]$ również idziemy w prawo,
+po czym nie ma już odpowiedniego przedziału.
+\end{przyklad}
+
+\section{Podsumowanie zakresu zastosowań}
+
+Drzewa AVL oraz drzewa czerwono-czarne przechowują
+uporządkowane klucze z gwarancją logarytmicznej
+wysokości. B-drzewa i drzewa B+ mają szerokie
+wierzchołki, co ogranicza koszt odczytu bloków;
+spójny łańcuch liści w drzewie B+ dodatkowo
+umożliwia sprawny odczyt danych z zadanego zakresu.
+Wyszukiwanie wspólnego przodka wykorzystuje
+strukturę ustalonego drzewa i zapisane iteraty
+odwzorowania rodzica. Drzewo przedziałowe dla agregacji
+przechowuje wartości działania łącznego na
+przedziałach indeksów, zaś drzewo przedziałów
+z zapisanym maksimum pozwala wyszukiwać przedziały
+przecinające zadany przedział. W każdym przypadku
+dodatkowy niezmiennik struktury musi być utrzymany
+po zmianie danych; samo użycie drzewa nie daje
+gwarancji wymaganej złożoności.

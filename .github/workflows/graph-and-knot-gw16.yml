@@ -1,0 +1,23 @@
+name: Graph and knot theory - GW16 cellular and metric Hodge operators and side gluings
+on:
+  push:
+    branches: [biblioteka-matematyczna-iteracja-6]
+    paths:
+      - 'chapters/pl/graph_and_knot_theory/16-od-triangulacji-do-topologii-i-geometrii-rozmaitosci.tex'
+      - 'tools/tests/test_graph_and_knot_gw16.py'
+      - '.github/workflows/graph-and-knot-gw16.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  models:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: python3 -m pip install numpy
+      - run: python3 tools/tests/test_graph_and_knot_gw16.py
+      - run: python3 -c 'import sys; sys.path.insert(0,"tools/tests"); from test_graph_and_knot_topology_laplacian_planarity import audit_hodge_spectra; print(audit_hodge_spectra())'
+      - run: python3 tools/tests/test_graph_and_knot_global.py --strict

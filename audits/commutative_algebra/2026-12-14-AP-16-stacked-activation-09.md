@@ -1,0 +1,11 @@
+# AP-16 — atomowy kandydat zależny 09
+
+Baza techniczna szkicu 34bd778955c9d3539809a994a12fd79e95d1205b, zawiera przypięty centralny head 3cc7f2d5df04e26ea39c7f5e7f32678168aa9c7b. ITER6 3c4027823bae152f00b7bfdec60ade841e345a12, PR #54 nadal draft mergeable=false, zgłoszenie #58 otwarte. Ograniczone przekazanie AP-16: polecenie użytkownika „k” bezpośrednio po wskazaniu zakresu następnego kroku interpretowane wyłącznie jako zgoda na przygotowanie osobnego zależnego kandydata, nie na zmianę produkcji ani przejęcie pozostałych prac ALG. Zakres: dziewięć jednostek ALG-17, dziewięć odsyłaczy i nawigacja ALG-17, jedno przekierowanie AP-09, 9 aliasów, dokładne archiwum, testy i metadane. AA-16, pozostałe jednostki ALG, centralny PR #54 i ITER6 nietknięte. Przed integracją potwierdzić aktualną bazę i przydziały.
+
+## Zmiany w jednym drzewie
+- AP-16 eab702623bbbccf8cfc44bb1176edddf3ad44682 bez zmian matematyki; AP-09 a847a44ab9910c24b241e67ec9a9db5634cd5c11 → 1e772149278f860ec871f929ed1ea161499ab87a; ALG-17 c4b9716fd0896836f5bb5c9699d6e0cd0444fd1d → 5fcd2d5a9e12bd4c097b42ed1f5f1e3559408ec6; dokładne archiwum oryginału c4b9716fd0896836f5bb5c9699d6e0cd0444fd1d.
+- 9 aliasów bez kolizji, 16 rozdziałów w masterze i katalogu. Dwa manifesty AP i ALG-II: poprzednie SHA256 i rozmiary AP-09 i ALG-17 potwierdzone z bajtami wejściowymi; wpisy nowych blobów obliczone z UTF-8. Cztery rejestry uzgodnione, bez formalnych awansów; poprzednie statusy i odbiory zachowane.
+- Test migracyjny e2db06252bb740e01d445e082aa7f96820f3216f, test grafu 78626297741bd2a8dc8090a82441f06ab6d6844b, fixture 1063087362fa75e91fb09760d69b398d3f2fb634; dokładne 30 nowych krawędzi i pięć usuniętych oczekiwań, trzy liczniki zaktualizowane; odbiór grafu otwarty. Istniejący 14/14 PASS preview 49286813070, nie przypisano go całemu nowemu drzewu.
+- R3/S3 11/11 jednostek teorii i kontekstu, 1/1 przykład; 7/7 historycznych bloków dowodowych rozliczone, bez nowych rachunków; 14/14 testów preview PASS. 85/85 etykiet i 45/45 dowodów ALG-17, 29/29 etykiet i 15/15 dowodów AP-09 zachowane. Bez nowych przykładów.
+
+AP-16: kandydat zależny od #54; aktualne CI/PDF, dokładny graf, produkcyjny resolver/provenance, formalizacja i integracja otwarte. Historyczne odbiory zachowane. Nie zmieniano PR #54, ITER6, ochrony gałęzi, RTPC lub routingu. Nie scalać przed uzgodnieniem bazy.

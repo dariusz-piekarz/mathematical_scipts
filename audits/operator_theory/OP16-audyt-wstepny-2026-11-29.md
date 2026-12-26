@@ -1,0 +1,3 @@
+# OP16 — audyt wstępny, 29.11.2026
+
+Migawka 25af87cfd75cf150d5d22c57a303eeb1ceb8048b. Nowy materiał zgodny z planem OP16: kontrakcje, defekty, przeplatanie przez aproksymację wielomianową, operator Julii i ograniczenie do przestrzeni defektu, rozróżnienie kompresji i dylatacji potęg, przesunięcia o dowolnej krotności, widmo dwustronne, tożsamość teleskopowa. Użyto OP03, OP13, OP14; nie powtórzono klasyfikacji widma jednostronnego z OP10. Sprawdzono 9 etykiet, 11 wystąpień odsyłaczy i bilans środowisk. Kandydat nieaktywny, bez kompilacji, CI, PDF i pełnej kontroli archiwalnej. OP17 i OP18 pozostają osobnymi rozdziałami.

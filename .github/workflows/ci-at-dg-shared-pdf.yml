@@ -1,0 +1,239 @@
+name: AT DG shared comparative PDFs - grouped technical audit
+# Explicit opt-in; legacy workflows and commit status contexts remain unchanged.
+on:
+  push:
+    branches:
+      - biblioteka-matematyczna-iteracja-6
+    paths:
+      - '.github/ci-requests/ci-at-dg-shared-pdf.json'
+  workflow_dispatch:
+    inputs:
+      scope:
+        description: 'ALL or comma-separated comparative audit names'
+        default: 'ALL'
+        type: string
+permissions:
+  contents: read
+jobs:
+  request:
+    runs-on: ubuntu-latest
+    outputs:
+      matrix: ${{ steps.scope.outputs.matrix }}
+      dg10: ${{ steps.scope.outputs.dg10 }}
+      dgfull: ${{ steps.scope.outputs.dgfull }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - id: scope
+        env:
+          CI_BEFORE: ${{ github.event.before }}
+          REQUEST_SCOPE: ${{ inputs.scope }}
+        run: python3 tools/ci_at_dg_shared_pdf.py request --output "$GITHUB_OUTPUT"
+  producer-at:
+    needs: request
+    runs-on: ubuntu-latest
+    outputs:
+      artifact_id: ${{ steps.upload.outputs.artifact-id }}
+    steps:
+      - uses: actions/checkout@v4
+      - name: Require exact candidate
+        run: test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
+      - name: Install LaTeX and PDF inspection utilities
+        run: |
+          sudo apt-get update -qq
+          sudo DEBIAN_FRONTEND=noninteractive apt-get install -y -qq --no-install-recommends \
+            texlive-latex-base texlive-latex-recommended texlive-latex-extra \
+            texlive-pictures texlive-lang-polish texlive-fonts-recommended lmodern poppler-utils
+      - name: Copy canonical AT master with current chapter order
+        working-directory: books/pl
+        run: cp algebraic_topology.tex audit_at_29_30.tex
+      - name: Triple-compile LaTeX and require stable, resolved references
+        working-directory: books/pl
+        run: |
+          pdflatex -recorder -interaction=nonstopmode -halt-on-error -file-line-error audit_at_29_30.tex > audit_at_29_30_pass1.log
+          pdflatex -recorder -interaction=nonstopmode -halt-on-error -file-line-error audit_at_29_30.tex > audit_at_29_30_pass2.log
+          pdflatex -recorder -interaction=nonstopmode -halt-on-error -file-line-error audit_at_29_30.tex > audit_at_29_30_pass3.log
+          test -s audit_at_29_30.pdf
+          if grep -Eq 'There were undefined references|LaTeX Warning: Reference .* undefined|undefined citations' audit_at_29_30_pass3.log; then
+            echo "Unresolved reference or citation"; exit 1
+          fi
+          if grep -E 'Overfull \\hbox' audit_at_29_30_pass3.log; then
+            echo "Overfull horizontal TeX box found"; exit 1
+          fi
+          if grep -Eq 'LaTeX Warning: Label\(s\) may have changed|Rerun to get cross-references right' audit_at_29_30_pass3.log; then
+            echo "Cross-references still unstable after three passes"; exit 1
+          fi
+          pdfinfo audit_at_29_30.pdf | grep -E '^Pages:'
+      - name: Pack exact shared output
+        run: python3 tools/ci_at_dg_shared_pdf.py pack --kind at --directory "$RUNNER_TEMP/at-bundle"
+      - uses: actions/upload-artifact@v4
+        id: upload
+        with:
+          name: at-shared-${{ github.run_id }}-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/at-bundle
+          if-no-files-found: error
+  producer-dg10:
+    needs: request
+    if: needs.request.outputs.dg10 == 'true'
+    runs-on: ubuntu-latest
+    outputs:
+      artifact_id: ${{ steps.upload.outputs.artifact-id }}
+    steps:
+      - uses: actions/checkout@v4
+      - name: Require exact candidate
+        run: test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
+      - name: Install TeX toolchain
+        run: |
+          sudo apt-get update -qq
+          sudo DEBIAN_FRONTEND=noninteractive apt-get install -y -qq --no-install-recommends \
+            texlive-latex-base texlive-latex-recommended texlive-latex-extra \
+            texlive-pictures texlive-lang-polish texlive-fonts-recommended lmodern poppler-utils
+      - name: Assemble DG-01–10 from original preamble and canonical sources
+        working-directory: books/pl
+        run: |
+          sed '/^\\begin{document}/,$d' differential_geometry_and_topology.tex > audit_dg_03_06_09_10.tex
+          cat >> audit_dg_03_06_09_10.tex <<'TEX'
+          \begin{document}
+          \tableofcontents
+          \input{../../chapters/pl/differential_geometry_and_topology/01-rozmaitosci-rozniczkowe.tex}
+          \input{../../chapters/pl/differential_geometry_and_topology/02-pola-wektorowe-przeplywy-i-pochodna-liego.tex}
+          \input{../../chapters/pl/differential_geometry_and_topology/03-algebra-tensorowa-i-zewnetrzna.tex}
+          \input{../../chapters/pl/differential_geometry_and_topology/04-grassmanniany-algebra-clifforda-i-spinory.tex}
+          \input{../../chapters/pl/differential_geometry_and_topology/05-podstawy-algebry-abstrakcyjnej.tex}
+          \input{../../chapters/pl/differential_geometry_and_topology/06-algebra-homologiczna-kompleksy-i-kohomologie.tex}
+          \input{../../chapters/pl/differential_geometry_and_topology/07-homotopia-nakrycia-i-komorkowe-modele-przestrzeni.tex}
+          \input{../../chapters/pl/differential_geometry_and_topology/08-homologia-przestrzeni.tex}
+          \input{../../chapters/pl/differential_geometry_and_topology/09-wyzsze-grupy-homotopii-i-zwiazek-z-homologia.tex}
+          \input{../../chapters/pl/differential_geometry_and_topology/10-formy-rozniczkowe-orientacja-i-kohomologia-de-rhama.tex}
+          \end{document}
+          TEX
+      - name: Compile three times and validate DG partial scope
+        working-directory: books/pl
+        run: |
+          pdflatex -recorder -interaction=nonstopmode -halt-on-error -file-line-error audit_dg_03_06_09_10.tex > dg_pair_pass1.log
+          pdflatex -recorder -interaction=nonstopmode -halt-on-error -file-line-error audit_dg_03_06_09_10.tex > dg_pair_pass2.log
+          pdflatex -recorder -interaction=nonstopmode -halt-on-error -file-line-error audit_dg_03_06_09_10.tex > dg_pair_pass3.log
+          test -s audit_dg_03_06_09_10.pdf
+          python3 - <<'PY'
+          from pathlib import Path
+          import re
+          log = Path("dg_pair_pass3.log").read_text(encoding="utf8", errors="replace")
+          refs = set(re.findall(r"Reference \W([^']+)' on page", log))
+          allowed = {
+              "sec:kolnierz-15",
+              "sec:uchwyt-morse-17",
+              "thm:poincare-hopf-16",
+              "thm:holonomia-lokalny-produkt",
+          }
+          if not refs <= allowed:
+              raise SystemExit(f"Unexpected unresolved DG labels: {sorted(refs - allowed)}")
+          print("Known forward DG references outside chapters 01–10:", sorted(refs))
+          if re.search(r"Label\(s\) may have changed|Rerun to get cross-references right", log):
+              raise SystemExit("DG references remain unstable after three passes")
+          PY
+          if grep -E 'Overfull \\hbox' dg_pair_pass3.log; then
+            echo "Overfull horizontal TeX box in DG first-ten scope"; exit 1
+          fi
+          pdfinfo audit_dg_03_06_09_10.pdf | grep -E '^Pages:'
+      - name: Pack exact shared output
+        run: python3 tools/ci_at_dg_shared_pdf.py pack --kind dg10 --directory "$RUNNER_TEMP/dg10-bundle"
+      - uses: actions/upload-artifact@v4
+        id: upload
+        with:
+          name: dg10-shared-${{ github.run_id }}-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/dg10-bundle
+          if-no-files-found: error
+  producer-dgfull:
+    needs: request
+    if: needs.request.outputs.dgfull == 'true'
+    runs-on: ubuntu-latest
+    outputs:
+      artifact_id: ${{ steps.upload.outputs.artifact-id }}
+    steps:
+      - uses: actions/checkout@v4
+      - name: Require exact candidate
+        run: test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
+      - name: Install TeX toolchain
+        run: |
+          sudo apt-get update -qq
+          sudo DEBIAN_FRONTEND=noninteractive apt-get install -y -qq --no-install-recommends \
+            texlive-latex-base texlive-latex-recommended texlive-latex-extra \
+            texlive-pictures texlive-lang-polish texlive-fonts-recommended lmodern poppler-utils
+      - name: Compile full current DG-01–20 three times
+        working-directory: books/pl
+        run: |
+          pdflatex -recorder -interaction=nonstopmode -halt-on-error -file-line-error -jobname=audit_dg_17_at11 differential_geometry_and_topology.tex > dg_duality_pass1.log
+          pdflatex -recorder -interaction=nonstopmode -halt-on-error -file-line-error -jobname=audit_dg_17_at11 differential_geometry_and_topology.tex > dg_duality_pass2.log
+          pdflatex -recorder -interaction=nonstopmode -halt-on-error -file-line-error -jobname=audit_dg_17_at11 differential_geometry_and_topology.tex > dg_duality_pass3.log
+          test -s audit_dg_17_at11.pdf
+          python3 - <<'PY'
+          from pathlib import Path
+          import re
+          log = Path("dg_duality_pass3.log").read_text(encoding="utf8", errors="replace")
+          missing = set(re.findall(r"Reference \W([^']+)' on page", log))
+          # Known forward DG references: 21–36 have not yet been imported
+          # in this GitHub branch. Reject anything outside this grounded list.
+          allowed = {
+              "prz:thur-dop-nil-kontakt",
+              "sec:rownanie-diraca",
+              "subsec:dirac-koneksja",
+              "sec:algebra-liego",
+              "cor:bochner-vanishing",
+              "cor:hodge-de-rham",
+              "ch:chern-weil",
+              "prop:euler-identification-26",
+              "lem:angular-form-26",
+              "thm:CGB-boundary-26",
+              "ch:grafy-wezly-cztery",
+              "prz:hodge-dwie-sfery-18",
+          }
+          unexpected = missing - allowed
+          if unexpected:
+              raise SystemExit(f"Unexpected unresolved DG references: {sorted(unexpected)}")
+          print(f"DG imported 01-20: {len(missing)} distinct unresolved references, "
+                f"each from known missing future chapters:", sorted(missing))
+          if re.search(r"Label\(s\) may have changed|Rerun to get cross-references right", log):
+              raise SystemExit("DG cross-references not stable after three passes")
+          PY
+          if grep -E 'Overfull \\hbox' dg_duality_pass3.log; then
+            echo "Overfull horizontal TeX box in DG-01–20"; exit 1
+          fi
+          pdfinfo audit_dg_17_at11.pdf | grep -E '^Pages:'
+      - name: Pack exact shared output
+        run: python3 tools/ci_at_dg_shared_pdf.py pack --kind dgfull --directory "$RUNNER_TEMP/dgfull-bundle"
+      - uses: actions/upload-artifact@v4
+        id: upload
+        with:
+          name: dgfull-shared-${{ github.run_id }}-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/dgfull-bundle
+          if-no-files-found: error
+  consumers:
+    needs: [request, producer-at, producer-dg10, producer-dgfull]
+    if: always() && needs.request.result == 'success' && needs.producer-at.result == 'success' && ((needs.request.outputs.dg10 == 'false' && needs.producer-dg10.result == 'skipped') || (needs.request.outputs.dg10 == 'true' && needs.producer-dg10.result == 'success')) && ((needs.request.outputs.dgfull == 'false' && needs.producer-dgfull.result == 'skipped') || (needs.request.outputs.dgfull == 'true' && needs.producer-dgfull.result == 'success'))
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix: ${{ fromJSON(needs.request.outputs.matrix) }}
+    steps:
+      - uses: actions/checkout@v4
+      - name: Independent comparative proof and source preservation regression
+        env:
+          TEST: ${{ matrix.test }}
+        run: python3 -m unittest discover -s application/tests -p "$TEST" -v
+      - uses: actions/download-artifact@v4
+        with:
+          artifact-ids: ${{ needs.producer-at.outputs.artifact_id }}
+          merge-multiple: true
+          path: ${{ runner.temp }}/at-bundle
+      - uses: actions/download-artifact@v4
+        with:
+          artifact-ids: ${{ matrix.kind == 'dg10' && needs.producer-dg10.outputs.artifact_id || needs.producer-dgfull.outputs.artifact_id }}
+          merge-multiple: true
+          path: ${{ runner.temp }}/dg-bundle
+      - name: Verify both exact producer outputs
+        env:
+          KIND: ${{ matrix.kind }}
+        run: |
+          python3 tools/ci_at_dg_shared_pdf.py verify --kind at --directory "$RUNNER_TEMP/at-bundle"
+          python3 tools/ci_at_dg_shared_pdf.py verify --kind "$KIND" --directory "$RUNNER_TEMP/dg-bundle"

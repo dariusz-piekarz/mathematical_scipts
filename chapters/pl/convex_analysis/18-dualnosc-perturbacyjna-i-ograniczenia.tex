@@ -1,0 +1,884 @@
+% AWY-18
+\chapter{Dualność perturbacyjna i ograniczenia}
+\label{awy:ch:perturbation-lagrange-kkt}
+\providecommand{\atlasref}[2]{#2}
+
+W poprzednim rozdziale
+zbadaliśmy dualność
+dla sumy dwóch funkcji
+powiązanych odwzorowaniem
+liniowym. Teraz rozważymy
+zagadnienia z jawnie
+zadanymi ograniczeniami
+nierównościowymi i afinicznymi
+równościami.
+Funkcja wartości perturbacji
+pozwoli wyprowadzić lagranżjan,
+warunki Slatera i
+warunki Karusha--Kuhna--Tuckera
+jako twierdzenia o wypukłości.
+Algorytmiczne rozwiązywanie
+takich zagadnień należy
+do odrębnego skryptu
+programowania matematycznego.
+
+\section{Lagranżjan i punkty siodłowe}
+
+\begin{definicja}[Zagadnienie wypukłe z ograniczeniami]
+\label{awy:def:convex-constrained-program}
+Niech \(X,Y\) będą rzeczywistymi
+przestrzeniami unormowanymi,
+\(C\subseteq X\) niepustym
+zbiorem wypukłym,
+\(A:X\to Y\) ciągłym
+odwzorowaniem liniowym,
+\(b\in Y\),
+a \(f_0,f_1,\ldots,f_m:
+X\to\mathbb R_{+\infty}\)
+właściwymi funkcjami wypukłymi,
+gdzie \(m\geq1\).
+Niech
+\[
+ D=C\cap\bigcap_{i=0}^m\operatorname{dom}f_i.
+\]
+Rozważamy problem
+\[
+ \inf\{f_0(x):x\in D,\ f_i(x)\leq0
+                       \ (1\leq i\leq m),\ Ax=b\}.
+\]
+Zakładamy, że jego zbiór
+dopuszczalny jest niepusty.
+Wartość optymalną
+oznaczamy przez \(v_P\).
+\end{definicja}
+
+Przypadek bez równości
+otrzymuje się, gdy \(Y=\{0\}\),
+\(A=0\), \(b=0\).
+Jawne ograniczenie \(x\in D\)
+zapewnia, że wszystkie funkcje
+we wzorach na lagranżjan
+mają wartości skończone.
+Nie potrzebujemy wówczas
+konwencji mnożenia zerowego
+mnożnika przez nieskończoną
+wartość funkcji.
+
+\begin{definicja}[Lagranżjan i funkcja dualna]
+\label{awy:def:lagrangian-dual}
+Dla zagadnienia z
+Definicji~\ref{awy:def:convex-constrained-program}
+definiujemy
+\[
+ L(x,\lambda,\nu)
+   =f_0(x)+\sum_{i=1}^{m}\lambda_i f_i(x)+\nu(Ax-b),
+\]
+gdzie
+\(x\in D\), \(\lambda\in\mathbb R_+^m\),
+\(\nu\in Y^*\).
+Funkcja dualna ma postać
+\[
+ d(\lambda,\nu)=\inf_{x\in D}L(x,\lambda,\nu),
+ \qquad v_D=\sup_{\lambda\in\mathbb R_+^m,\nu\in Y^*}
+                                 d(\lambda,\nu).
+\]
+\end{definicja}
+
+Funkcja dualna przyjmuje
+wartości w \(\mathbb R\cup\{-\infty\}\),
+gdyż \(D\) jest niepusty
+i każdy składnik infimum
+jest skończony.
+Dla ustalonego \(x\in D\)
+lagranżjan jest funkcją
+afiniczną mnożników,
+a dla ustalonych dopuszczalnych
+mnożników jest wypukły
+w zmiennej \(x\).
+
+\begin{twierdzenie}[Słaba dualność lagranżjanowa]
+\label{awy:thm:lagrangian-weak-duality}
+Dla dowolnego punktu
+prymalnie dopuszczalnego
+\(x\) oraz dowolnych
+\(\lambda\in\mathbb R_+^m\),
+\(\nu\in Y^*\) mamy
+\[
+ d(\lambda,\nu)\leq L(x,\lambda,\nu)
+                         \leq f_0(x).
+\]
+W szczególności \(v_D\leq v_P\).
+Funkcja \(d\) jest wklęsła
+w zmiennych \((\lambda,\nu)\)
+i półciągła od góry
+w topologii produktowej
+standardowej topologii
+\(\mathbb R_+^m\) oraz
+\(\sigma(Y^*,Y)\).
+\end{twierdzenie}
+\begin{proof}
+Pierwsza nierówność
+wynika z definicji infimum.
+Z dopuszczalności prymalnej
+\(f_i(x)\leq0\), \(Ax-b=0\)
+oraz \(\lambda_i\geq0\)
+otrzymujemy drugą nierówność.
+Biorąc infimum po
+dopuszczalnych \(x\)
+i supremum po mnożnikach,
+dostajemy słabą dualność.
+
+Każdy składnik
+\(L(x,\cdot,\cdot)\)
+jest skończoną ciągłą funkcją
+afiniczną mnożników
+w zadanej topologii.
+Infimum skończonych funkcji
+afinicznych jest wklęsłe:
+dla dwóch par mnożników
+\(w_1,w_2\) i \(0<t<1\)
+każdy składnik w
+\((1-t)w_1+tw_2\)
+jest co najmniej równy
+\((1-t)d(w_1)+td(w_2)\).
+Bierzemy infimum po \(x\).
+Dla dowolnego \(c\in\mathbb R\)
+zbiór nadpoziomowy
+\[
+ \{(\lambda,\nu):d(\lambda,\nu)\geq c\}
+ =\bigcap_{x\in D}
+        \{(\lambda,\nu):L(x,\lambda,\nu)\geq c\}
+\]
+jest domknięty w topologii
+produktowej, indukowanej
+na zbiorze mnożników.
+To dowodzi półciągłości od góry.
+\end{proof}
+
+\begin{definicja}[Punkt siodłowy lagranżjanu]
+\label{awy:def:lagrangian-saddle}
+Trójkę \((x_*,\lambda_*,\nu_*)\)
+z \(x_*\in D\),
+\(\lambda_*\in\mathbb R_+^m\),
+\(\nu_*\in Y^*\)
+nazywamy punktem siodłowym
+lagranżjanu, jeżeli dla wszystkich
+\(x\in D\) i wszystkich
+dopuszczalnych mnożników
+\((\lambda,\nu)\) zachodzi
+\[
+ L(x_*,\lambda,\nu)
+ \leq L(x_*,\lambda_*,\nu_*)
+ \leq L(x,\lambda_*,\nu_*).
+\]
+\end{definicja}
+
+\begin{twierdzenie}[Certyfikat siodłowy]
+\label{awy:thm:lagrangian-saddle-optimality}
+Dla \((x_*,\lambda_*,\nu_*)\)
+jak w definicji równoważne
+są następujące warunki:
+\begin{enumerate}
+\item trójka jest punktem siodłowym;
+\item \(x_*\) jest prymalnie dopuszczalny,
+      zachodzi komplementarność
+      \(\lambda_{*,i}f_i(x_*)=0\)
+      dla \(1\leq i\leq m\)
+      oraz \(x_*\) minimalizuje
+      \(x\mapsto L(x,\lambda_*,\nu_*)\)
+      na \(D\);
+\item \(x_*\) jest minimizatorem prymalnym,
+      \((\lambda_*,\nu_*)\)
+      maksymizują funkcję dualną
+      i \(v_P=v_D\in\mathbb R\).
+\end{enumerate}
+\end{twierdzenie}
+\begin{proof}
+Załóżmy 1.
+Jeżeli pewne \(f_i(x_*)>0\),
+to zwiększając składową
+\(\lambda_i\) do nieskończoności
+przy pozostałych mnożnikach
+równych ustalonym wartościom,
+uzyskalibyśmy dowolnie duże
+\(L(x_*,\lambda,\nu)\).
+Jest to sprzeczne z
+lewą nierównością siodłową.
+Zatem \(f_i(x_*)\leq0\)
+dla wszystkich \(i\).
+Jeżeli \(Ax_*-b\ne0\),
+to z twierdzenia Hahna--Banacha
+istnieje \(q\in Y^*\)
+z \(q(Ax_*-b)>0\).
+Wybierając \(\nu=tq\) i
+\(t\to+\infty\) otrzymujemy
+taką samą sprzeczność.
+Stąd \(Ax_*=b\).
+Punkt \(x_*\) jest
+więc dopuszczalny.
+
+Wybierając w lewej
+nierówności siodłowej
+\(\lambda=0\), \(\nu=0\)
+oraz korzystając z
+dopuszczalności,
+otrzymujemy
+\[
+ f_0(x_*)\leq L(x_*,\lambda_*,\nu_*)
+                  \leq f_0(x_*).
+\]
+Zatem
+\(\sum_i\lambda_{*,i}f_i(x_*)=0\).
+Każdy składnik tej sumy
+jest niedodatni, więc
+każdy wynosi zero.
+Prawa nierówność siodłowa
+oznacza minimalność \(x_*\)
+dla ustalonych mnożników.
+Otrzymujemy 2.
+
+Przy warunku 2 komplementarność
+i dopuszczalność dają
+\(L(x_*,\lambda_*,\nu_*)=f_0(x_*)\).
+Dla dowolnych mnożników
+\(L(x_*,\lambda,\nu)\leq f_0(x_*)\),
+co daje lewą nierówność siodłową.
+Prawa jest zawarta
+w warunku 2.
+Zatem 2 pociąga 1.
+Ponadto minimalność lagranżjanu
+daje
+\[
+ d(\lambda_*,\nu_*)=
+  L(x_*,\lambda_*,\nu_*)=f_0(x_*).
+\]
+Ze słabej dualności
+\[
+ d(\lambda_*,\nu_*)\leq v_D\leq v_P
+                                      \leq f_0(x_*)
+\]
+wynikają równości
+i warunek 3.
+
+Odwrotnie, przy warunku 3
+dla dowolnego \(x\in D\)
+mamy
+\[
+ L(x,\lambda_*,\nu_*)\geq d(\lambda_*,\nu_*)
+ = f_0(x_*).
+\]
+Dopuszczalność \(x_*\)
+daje
+\(L(x_*,\lambda_*,\nu_*)\leq f_0(x_*)\),
+a poprzednia nierówność
+dla \(x=x_*\) daje
+nierówność odwrotną.
+Zatem \(x_*\) minimalizuje
+lagranżjan, a równość wartości
+w tym punkcie oznacza
+komplementarność jak wyżej.
+Otrzymujemy warunek 2.
+\end{proof}
+
+\section{Funkcja wartości i warunek Slatera}
+
+\begin{definicja}[Funkcja wartości perturbacji ograniczeń]
+\label{awy:def:lagrange-perturbation-value}
+Dla \(u\in\mathbb R^m\) i \(v\in Y\)
+definiujemy
+\[
+ H(u,v)=
+ \inf\{f_0(x):x\in D,\ f_i(x)\leq u_i                   \ (1\leq i\leq m),\ Ax=b+v\}.
+\]
+Infimum pustego zbioru
+przyjmujemy jako \(+\infty\),
+a w przypadku nieograniczenia
+funkcji celu od dołu
+jako \(-\infty\).
+W szczególności \(H(0,0)=v_P\).
+\end{definicja}
+
+\begin{twierdzenie}[Dualność perturbacyjna z lokalnym ograniczeniem]
+\label{awy:thm:lagrange-perturbation-strong}
+Niech \(v_P\in\mathbb R\)
+i niech istnieją otoczenie
+\(W\subseteq\mathbb R^m\times Y\)
+punktu \((0,0)\) oraz
+\(M\in\mathbb R\) takie, że
+\[
+ H(u,v)\leq M\qquad((u,v)\in W).
+\]
+Wtedy \(H\) jest właściwa,
+wypukła i ma w zerze
+niepustą podróżniczkę.
+Istnieją mnożniki
+\(\lambda_*\in\mathbb R_+^m\),
+\(\nu_*\in Y^*\) z
+\[
+ d(\lambda_*,\nu_*)=v_D=v_P.
+\]
+Ponadto dla wszystkich
+\((u,v)\) zachodzi oszacowanie
+funkcji wartości
+\[
+ H(u,v)\geq v_P-
+                \sum_{i=1}^m\lambda_{*,i}u_i-\nu_*(v).
+\]
+\end{twierdzenie}
+\begin{proof}
+Zbiór
+\[
+ K=\{(x,u,v): x\in D,\
+          f_i(x)\leq u_i\ (1\leq i\leq m),\ Ax-b=v\}
+\]
+jest wypukły:
+\(D\) jest wypukły, warunki
+nierównościowe tworzą
+epigrafy funkcji wypukłych
+po odpowiednich rzutach,
+a równość jest afiniczna.
+Zbiór jest niepusty dzięki
+dopuszczalności problemu
+nieperturbowanego.
+Funkcja
+\[
+ F(x,(u,v))=f_0(x)+\iota_K(x,u,v)
+\]
+jest właściwa i wypukła
+na przestrzeni produktowej.
+Ponadto
+\(H(u,v)=\inf_{x\in X}F(x,(u,v))\).
+Warunek \(H(0,0)\in\mathbb R\)
+i lokalne ograniczenie z góry
+pozwalają zastosować
+Lemat~\ref{awy:lem:perturbation-support}.
+Stąd \(H\) jest właściwa
+i wypukła, a dla pewnego
+funkcjonału ciągłego
+\((u,v)\mapsto
+ \sum_i a_i u_i+q(v)\)
+z \(a\in\mathbb R^m\), \(q\in Y^*\)
+mamy
+\[
+ H(u,v)\geq v_P+\sum_i a_i u_i+q(v).
+\]
+Postać liniowa funkcjonału
+wynika z rozkładu względem
+obu składników produktu.
+Dla każdego \(i\) oraz \(t>0\)
+zbiór dopuszczalny dla
+\((u,v)=(te_i,0)\)
+zawiera zbiór dopuszczalny
+problemu nieperturbowanego,
+gdyż rozluźniono wyłącznie
+ograniczenie \(i\).
+Zatem
+\[
+ v_P+t a_i\leq H(te_i,0)\leq v_P,
+\]
+skąd \(a_i\leq0\).
+Oznaczmy
+\(\lambda_{*,i}=-a_i\geq0\)
+i \(\nu_*=-q\).
+Otrzymujemy wskazane
+oszacowanie funkcji wartości,
+a para \((-\lambda_*,-\nu_*)\)
+reprezentuje element
+\(\partial H(0,0)\).
+
+Dla dowolnego \(x\in D\)
+wybieramy
+\(u_i=f_i(x)\)
+i \(v=Ax-b\).
+Punkt \(x\) jest wtedy
+dopuszczalny dla tego
+zaburzenia, więc
+\[
+ f_0(x)\geq H(u,v)
+   \geq v_P-\sum_i\lambda_{*,i}f_i(x)-\nu_*(Ax-b).
+\]
+Po przekształceniu
+\(L(x,\lambda_*,\nu_*)\geq v_P\).
+Biorąc infimum po \(x\in D\),
+otrzymujemy
+\(d(\lambda_*,\nu_*)\geq v_P\).
+Wraz ze słabą dualnością
+daje to równość
+i osiągnięcie wartości dualnej.
+\end{proof}
+
+\begin{twierdzenie}[Warunek Slatera]
+\label{awy:thm:slater-condition}
+Załóżmy, że zagadnienie z
+Definicji~\ref{awy:def:convex-constrained-program}
+ma skończoną wartość \(v_P\).
+Jeżeli nie ma równości
+(\(Y=\{0\}\)) i istnieje
+\(x_0\in D\) takie, że
+\[
+ f_i(x_0)<0\qquad(1\leq i\leq m),
+\]
+to zachodzi silna dualność
+lagranżjanowa i optimum
+dualne jest osiągane.
+
+Jeżeli \(X\) jest skończenie
+wymiarowa, wystarcza też
+następująca wersja warunku
+z równościami:
+istnieje \(x_0\in\operatorname{ri}D\)
+takie, że \(Ax_0=b\)
+i \(f_i(x_0)<0\)
+dla wszystkich \(i\geq1\),
+a odwzorowanie liniowe
+\[
+ A|_V:V\to Y,\qquad
+ V=\operatorname{span}(D-x_0)
+\]
+jest suriektywne.
+\end{twierdzenie}
+\begin{proof}
+W przypadku bez równości
+ze skończoności liczby ograniczeń
+i ustalonego punktu ściśle dopuszczalnego
+możemy wybrać \(\delta>0\)
+takie, że
+\(f_i(x_0)<-\delta\)
+dla wszystkich \(i\).
+Dla dowolnego
+\(u\in\mathbb R^m\)
+z \(|u_i|<\delta\)
+punkt \(x_0\) jest dopuszczalny
+dla problemu perturbowanego.
+Zatem \(H(u,0)\leq f_0(x_0)\),
+co daje lokalne ograniczenie
+z góry.
+Stosujemy poprzednie
+twierdzenie.
+
+Rozważmy przypadek z równościami
+w skończonym wymiarze.
+Otoczka afiniczna \(D\)
+ma postać \(x_0+V\),
+a z \(x_0\in\operatorname{ri}D\)
+istnieje \(r>0\) takie, że
+\(x_0+B_V(0,r)\subseteq D\),
+gdzie \(B_V(0,r)\)
+jest kulą w \(V\) względem
+normy odziedziczonej.
+Funkcje \(f_i\)
+są skończone i wypukłe
+na \(D\).
+Ich ograniczenia do
+\(x_0+V\), przyjmujące
+wartość \(+\infty\) poza \(D\)
+w tej przestrzeni afinicznej,
+są właściwe i wypukłe.
+Z
+Twierdzenia~\ref{awy:thm:convex-relative-interior-lipschitz}
+wynika ciągłość wszystkich
+tych ograniczeń
+w punkcie \(x_0\).
+Zmniejszając \(r\),
+wybieramy \(\delta>0\), \(M\in\mathbb R\)
+takie, że dla każdego
+\(z\in B_V(0,r)\)
+\[
+ f_i(x_0+z)<-\delta\quad(1\leq i\leq m),
+ \qquad f_0(x_0+z)\leq M.
+\]
+
+Ponieważ \(A|_V\) jest
+suriektywne, \(Y\) jest
+skończenie wymiarowa,
+a istnieje liniowa ciągła
+prawa odwrotność
+\(B:Y\to V\) taka, że
+\(ABv=v\).
+Wystarczy wybrać
+bazę w \(Y\), jej wektory
+podnieść do \(V\)
+przez \(A|_V\)
+i rozszerzyć liniowo;
+w skończonym wymiarze
+takie odwzorowanie jest
+ciągłe.
+Dla \(v\) z odpowiednio
+małego otoczenia zera
+\(Bv\in B_V(0,r)\).
+Punkt \(x_v=x_0+Bv\)
+należy do \(D\) i
+\[
+ Ax_v=b+ABv=b+v.
+\]
+Ponadto dla wszystkich
+\(u\) z \(|u_i|<\delta\)
+mamy \(f_i(x_v)<-\delta<u_i\),
+a więc \(x_v\) jest
+dopuszczalny dla perturbacji
+\((u,v)\).
+Zatem
+\(H(u,v)\leq f_0(x_v)\leq M\)
+na otoczeniu zera.
+Twierdzenie~\ref{awy:thm:lagrange-perturbation-strong}
+kończy dowód.
+\end{proof}
+
+Suriektywność \(A|_V\)
+nie wymaga niezależności
+ograniczeń nierównościowych.
+Wymaga jedynie, żeby
+przestrzeń prawych stron
+równości nie zawierała
+sztucznie dodanych,
+nieosiągalnych kierunków.
+Jeśli \(Ax_0=b\), a
+\(A(V)\subsetneq Y\),
+to wszystkie wartości
+\(Ax-b\) dla \(x\in D\)
+należą do \(A(V)\).
+Można wtedy sformułować
+równości jako zadanie
+w przestrzeni \(A(V)\);
+mnożniki z jej przestrzeni sprzężonej
+przedłużają się do \(Y^*\)
+przez twierdzenie
+Hahna--Banacha, a wartości
+lagranżjanu na \(D\) nie
+ulegają zmianie.
+
+\section{Warunki KKT i interpretacja mnożników}
+
+\begin{twierdzenie}[Warunki Karusha--Kuhna--Tuckera]
+\label{awy:thm:convex-kkt}
+Niech \(C\subseteq X\)
+będzie niepustym wypukłym
+zbiorem, a
+\(f_0,\ldots,f_m:X\to\mathbb R\)
+skończonymi funkcjami wypukłymi
+różniczkowalnymi w sensie
+Gâteaux i lokalnie Lipschitzowskimi
+w otoczeniu rozważanego
+punktu \(x_*\in C\).
+Załóżmy, że \(A:X\to Y\)
+jest ciągłe liniowe
+i rozważamy ograniczenia
+\(f_i(x)\leq0\) oraz \(Ax=b\).
+Jeżeli istnieją
+\(\lambda\in\mathbb R_+^m\),
+\(\nu\in Y^*\)
+spełniające:
+\begin{enumerate}
+\item \(f_i(x_*)\leq0\), \(Ax_*=b\),
+\item \(\lambda_i f_i(x_*)=0\)
+      dla wszystkich \(i\),
+\item
+\[
+ 0\in D_Gf_0(x_*)+
+     \sum_{i=1}^m\lambda_i D_Gf_i(x_*)
+        +A^*\nu+N_C(x_*),
+\]
+\end{enumerate}
+to \(x_*\) jest minimizatorem
+globalnym, a mnożniki
+są optymalne dualnie.
+Jeżeli dodatkowo zachodzi
+warunek zapewniający
+silną dualność i osiągnięcie
+optimum dualnego z
+Twierdzenia~\ref{awy:thm:lagrange-perturbation-strong}
+(np. warunek Slatera),
+to dla każdego minimizatora
+\(x_*\) istnieją takie mnożniki.
+\end{twierdzenie}
+\begin{proof}
+Ponieważ funkcje są skończone
+na \(X\), wspólna dziedzina
+\(D\) jest równa \(C\).
+Dla ustalonych
+\(\lambda\geq0,\nu\)
+funkcja
+\[
+ \varphi(x)=f_0(x)+\sum_i\lambda_i f_i(x)+\nu(Ax-b)
+                         \qquad(x\in X)
+\]
+jest wypukła, różniczkowalna
+i lokalnie Lipschitzowska
+na otoczeniu \(x_*\).
+Jej pochodna w tym punkcie
+ma postać
+\[
+ D_G\varphi(x_*)=
+ D_Gf_0(x_*)+\sum_i\lambda_i D_Gf_i(x_*)+A^*\nu.
+\]
+Warunek 3 oznacza
+\(-D_G\varphi(x_*)\in N_C(x_*)\).
+Na mocy
+Wniosku~\ref{awy:cor:constrained-differentiable}
+jest on równoważny
+minimalności \(\varphi\) na \(C\),
+czyli minimalności
+\(x\mapsto L(x,\lambda,\nu)\)
+na \(D\).
+Warunki 1 i 2
+to odpowiednio dopuszczalność
+i komplementarność.
+Twierdzenie~\ref{awy:thm:lagrangian-saddle-optimality}
+daje więc tezę.
+
+Jeżeli zachodzi silna
+dualność i osiąganie
+optimum dualnego,
+wybieramy dowolną parę
+optymalną \((x_*,\lambda_*,\nu_*)\).
+Z certyfikatu siodłowego
+wynika dopuszczalność,
+komplementarność
+i minimalność lagranżjanu.
+Stosując ten sam
+warunek wariacyjny do
+\(\varphi\), otrzymujemy
+również warunek stacjonarności.
+\end{proof}
+
+\begin{przyklad}[Mnożnik przy ograniczeniu dolnym]
+\label{awy:ex:kkt-scalar-constraint}
+Zagadnienie
+\[
+ \min\left\{\frac{x^2}{2}:x\geq1\right\}
+\]
+zapisujemy z
+\(f_0(x)=x^2/2\),
+\(f_1(x)=1-x\), \(C=\mathbb R\).
+Slater zachodzi np. w \(x=2\).
+Lagranżjan wynosi
+\(L(x,\lambda)=x^2/2+\lambda(1-x)\),
+a funkcja dualna
+\[
+ d(\lambda)=\lambda-\lambda^2/2
+                \qquad(\lambda\geq0),
+\]
+gdyż minimum po \(x\)
+jest osiągane dla
+\(x=\lambda\).
+Wartość dualna \(1/2\)
+jest osiągana przy
+\(\lambda_*=1\).
+Z warunków KKT
+\[
+ x_*\geq1,\quad\lambda_*\geq0,
+ \quad\lambda_*(1-x_*)=0,
+ \quad x_*-\lambda_*=0
+\]
+dostajemy \(x_*=1\),
+co daje wartość prymalną \(1/2\).
+Mnożnik odpowiada
+aktywnemu ograniczeniu.
+\end{przyklad}
+
+\begin{przyklad}[Równość i ograniczenia nieaktywne]
+\label{awy:ex:kkt-equality-simplex}
+Rozważmy w \(\mathbb R^2\)
+\[
+ \min\left\{\frac{x^2+y^2}{2}:
+                      x,y\geq0,\ x+y=1\right\}.
+\]
+Ograniczenia nierównościowe to
+\(-x\leq0\), \(-y\leq0\),
+a równościowe \(x+y-1=0\).
+Punkt \((1/2,1/2)\)
+jest ściśle dopuszczalny
+dla nierówności.
+Odwzorowanie \((x,y)\mapsto x+y\)
+jest suriektywne na \(\mathbb R\).
+Warunek Slatera z równościami
+jest spełniony.
+Lagranżjan ma postać
+\[
+ L(x,y,\lambda_1,\lambda_2,\nu)
+ =\frac{x^2+y^2}{2}-\lambda_1x-\lambda_2y
+                            +\nu(x+y-1).
+\]
+Dla \(x_*=y_*=1/2\),
+\(\lambda_1=\lambda_2=0\),
+\(\nu=-1/2\),
+mamy
+\(x_* -\lambda_1+\nu=0\)
+i \(y_* -\lambda_2+\nu=0\).
+Komplementarność i dopuszczalność
+są spełnione.
+Zatem punkt jest globalnym
+minimizatorem i wartość
+optymalna wynosi \(1/4\).
+Oba mnożniki nierównościowe
+są zerowe, ponieważ
+ograniczenia nierównościowe
+są nieaktywne.
+\end{przyklad}
+
+\begin{przyklad}[Brak kwalifikacji Slatera]
+\label{awy:ex:slater-failure}
+Rozważmy problem
+\[
+ \min\{x:x^2\leq0\}
+                         \qquad(x\in\mathbb R).
+\]
+Jedynym punktem dopuszczalnym
+jest \(x_*=0\),
+a wartość prymalna
+wynosi zero.
+Nie ma punktu ściśle
+dopuszczalnego.
+Lagranżjan to
+\(L(x,\lambda)=x+\lambda x^2\).
+Dla \(\lambda>0\)
+uzupełnienie kwadratu
+daje \(d(\lambda)=-1/(4\lambda)\),
+a dla \(\lambda=0\)
+infimum wynosi \(-\infty\).
+Wartość dualna wynosi zero,
+ale supremum nie jest
+osiągane w żadnym skończonym
+mnożniku.
+Warunek stacjonarności KKT
+w \(x_*=0\) miałby postać
+\(1+2\lambda x_*=0\),
+czyli \(1=0\).
+Pokazuje to, że bez
+kwalifikacji nie można
+wnioskować o konieczności
+warunków KKT nawet w
+wypukłym problemie.
+\end{przyklad}
+
+\begin{wniosek}[Wrażliwość wartości i mnożniki]
+\label{awy:cor:lagrange-sensitivity}
+Przy założeniach
+Twierdzenia~\ref{awy:thm:lagrange-perturbation-strong}
+każda para optymalnych
+mnożników \((\lambda_*,\nu_*)\)
+spełnia nierówność
+\[
+ H(u,v)\geq H(0,0)-
+                  \sum_i\lambda_{*,i}u_i-\nu_*(v).
+\]
+Jeżeli ponadto \(H\) jest
+różniczkowalna w sensie
+Gâteaux w zerze, to wszystkie
+optymalne mnożniki są równe
+w sensie identyfikacji ich
+z funkcjonałami na
+\(\mathbb R^m\times Y\):
+\[
+ D_GH(0,0)(u,v)
+            =-\sum_i\lambda_{*,i}u_i-\nu_*(v).
+\]
+\end{wniosek}
+\begin{proof}
+Dla każdej pary optymalnej
+\(d(\lambda_*,\nu_*)=v_P\).
+Jeżeli \(x\in D\)
+jest dopuszczalny dla
+perturbacji \((u,v)\),
+to
+\[
+ v_P\leq L(x,\lambda_*,\nu_*)
+       \leq f_0(x)+\sum_i\lambda_{*,i}u_i+\nu_*(v).
+\]
+Biorąc infimum po wszystkich
+takich \(x\), uzyskujemy
+żądaną nierówność dla \(H\);
+jeśli zbiór dopuszczalny
+jest pusty, nierówność
+zachodzi automatycznie.
+Nieujemność mnożników
+uzasadnia drugie oszacowanie.
+Oznacza to, że funkcjonał
+\((u,v)\mapsto-\lambda_*\cdot u-\nu_*(v)\)
+należy do \(\partial H(0,0)\).
+Lokalne ograniczenie \(H\)
+z góry z kwalifikacji
+zapewnia jego lokalną
+lipschitzowskość
+i skończoność w otoczeniu
+zera (AWY-04).
+Jeżeli \(H\) jest tam
+różniczkowalna w zerze
+w sensie Gâteaux,
+podróżniczka jest
+jednoelementowa
+na mocy
+Twierdzenia~\ref{awy:thm:subgradient-singleton-gateaux}.
+Daje to wzór i jednoznaczność
+mnożników w przyjętej
+przestrzeni perturbacji.
+\end{proof}
+
+\begin{przyklad}[Funkcja wartości przy rozluźnianiu ograniczenia]
+\label{awy:ex:lagrange-sensitivity-scalar}
+Dla
+Przykładu~\ref{awy:ex:kkt-scalar-constraint}
+perturbacja \(1-x\leq u\)
+oznacza \(x\geq1-u\).
+Zatem
+\[
+ H(u)=\inf_{x\geq1-u}x^2/2
+       =\frac12\max\{1-u,0\}^2.
+\]
+Dla \(u<1\) minimum
+jest osiągane w \(x=1-u\),
+a dla \(u\geq1\) w zerze.
+Funkcja \(H\) jest
+różniczkowalna w zerze
+i \(H'(0)=-1\).
+Optymalny mnożnik wynosi
+\(\lambda_*=1\), zgodnie
+z poprzednim wnioskiem.
+Globalna nierówność wartości
+przyjmuje postać
+\[
+ H(u)\geq \frac12-u.
+\]
+Dla \(u<1\) luka między
+lewą a prawą stroną
+jest równa \(u^2/2\).
+Dla \(u\geq1\)
+prawa strona jest ujemna
+i nierówność również zachodzi.
+\end{przyklad}
+
+\begin{center}
+\begin{tikzpicture}[x=1.5cm,y=1.4cm,>=stealth]
+\draw[->] (-1.35,0)--(2.15,0) node[right] {\(u\)};
+\draw[->] (0,-1.2)--(0,2.4) node[above] {\(r\)};
+\draw[blue!75!black,very thick,domain=-1.05:1,samples=60]
+ plot (\x,{(1-\x)*(1-\x)/2});
+\draw[blue!75!black,very thick] (1,0)--(2,0)
+ node[above] {\(H(u)\)};
+\draw[orange!80!black,thick,dashed] (-1.15,1.65)--(1.6,-1.1)
+ node[right] {\(1/2-u\)};
+\fill[blue!75!black] (0,.5) circle (1.7pt) node[left] {\(H(0)\)};
+\draw[dashed] (1,0) node[below] {\(1\)};
+\end{tikzpicture}
+
+\small Mnożnik optymalny
+\(\lambda_*=1\) określa
+nachylenie \(-1\) prostej
+podpierającej funkcję wartości
+w zerze. Rozluźnienie
+ograniczenia do \(u\geq1\)
+pozwala osiągnąć zero.
+\end{center}
+
+Warunki optymalności KKT
+w tej postaci wykorzystują
+wypukłość, która przekształca
+stacjonarność lagranżjanu
+w globalną minimalność.
+Dla zagadnień niewypukłych
+analogiczne warunki, gdy
+są konieczne przy odpowiednich
+kwalifikacjach, nie są na ogół
+dostatecznymi warunkami globalnej
+optymalności; ich algorytmiczną
+stronę omówimy w skrypcie PRMO.

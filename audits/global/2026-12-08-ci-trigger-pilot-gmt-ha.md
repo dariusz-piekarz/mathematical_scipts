@@ -1,0 +1,5 @@
+# Migracja CI GMT i HA — 08.12.2026
+
+Baza przygotowawcza 5bd42b63c8a6c67fb892e6bd6218596a5aecb50c. CI integracji AT 48056923664: wszystkie grupy testów PASS. Gałąź robocza 60608844cac946fb05d288b4e1724c5020331c9d: sześć nowych commitów względem ostatniej integracji, 14 zmienionych ścieżek, jeden nowy workflow DA. Nie nadpisano zmian roboczych.
+
+Dodano żądania do 7 historycznych workflow ME24–30 (GMT01–07) i 2 workflow HA (pełny PDF oraz kandydaci HA07–08), 16 bramek po checkout. Usunięto rutynowy wyzwalacz HA z pełnego workflow FA/DT/HA; zachowano jego testy i wywołanie strukturalne HA. Zachowano zależności ME dla GMT, testy, artefakty i kontekst kompilacji. Router strukturalny kieruje zmiany GMT do wszystkich 7 odrębnych bramek, a HA do HA i FA/DT/HA. Nie zmieniano niezależnego audytu integracji DT/HA ani ME15 LII. Kontrakt obejmuje 153 workflow; nie oznacza to pełnej izolacji lokalnych kompilacji. CI kontraktu i odbiór wykonawczy globalnego routera do potwierdzenia. TeX i statusy matematyczne bez zmian.

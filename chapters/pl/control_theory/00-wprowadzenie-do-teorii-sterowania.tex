@@ -1,0 +1,536 @@
+\chapter{Wprowadzenie do teorii sterowania}
+\label{ch:ts00-introduction}
+\index{układ sterowania}
+\index{stan!układu sterowania}
+\index{sprzężenie zwrotne}
+\index{układ sterowania!pętla otwarta}
+\index{układ sterowania!pętla zamknięta}
+
+\noindent\textbf{Cel rozdziału.}
+W teorii równań różniczkowych pytamy przede wszystkim o
+trajektorie zadanej dynamiki. W teorii sterowania pytamy także,
+jak wpływać na dynamikę przez wybór sygnałów wejściowych, jakie
+informacje o stanie można uzyskać za pomocą wyjść i jak ocenić
+skutki takiego wyboru. Ustalimy język, którym będziemy posługiwać
+się w kolejnych rozdziałach, rozróżnimy pętlę otwartą i zamkniętą
+oraz omówimy cztery odrębne zadania: osiąganie stanu, odtwarzanie
+stanu, zapewnianie stabilności i minimalizację kosztu.
+
+W tym rozdziale \(n,m,p\) są dodatnimi liczbami całkowitymi.
+Pracujemy nad ciałem \(\mathbb K\in\{\mathbb R,\mathbb C\}\);
+w przykładach fizycznych \(\mathbb K=\mathbb R\).
+Przez \(\|\cdot\|_2\) oznaczamy normę euklidesową, przez \(X^*\)
+sprzężenie hermitowskie macierzy (transpozycję nad \(\mathbb R\)).
+Rozpatrujemy skończenie wymiarowe przestrzenie stanu.
+
+\section{Stan, wejście i wyjście}
+\label{sec:ts00-signals}
+
+\begin{definicja}[Model stanu w czasie ciągłym]
+\label{def:ts00-continuous}
+Niech \(I=[t_0,t_1]\), gdzie \(t_0<t_1\), a \(\Omega\subseteq\mathbb K^n\)
+i \(U\subseteq\mathbb K^m\) będą niepustymi zbiorami.
+\emph{Układ sterowany w czasie ciągłym} opisujemy równaniami
+\[
+ \begin{aligned}
+ x'(t)&=f(t,x(t),u(t)), & x(t_0)&=x_0,\\
+ y(t)&=g(t,x(t),u(t)), & t&\in I,
+ \end{aligned}
+\]
+gdzie
+\[
+ f\colon I\times\Omega\times U\to\mathbb K^n,
+ \qquad g\colon I\times\Omega\times U\to\mathbb K^p.
+\]
+Funkcja \(u\colon I\to U\) jest wejściem (sterowaniem),
+\(x\colon I\to\Omega\) stanem, a \(y\colon I\to\mathbb K^p\)
+wyjściem. Przez trajektorię rozumiemy rozwiązanie równania stanu
+z danym warunkiem początkowym i sterowaniem.
+Dla wejścia przedziałami ciągłego przyjmujemy ciągłość stanu,
+różniczkowalność na przedziałach ciągłości wejścia i spełnienie
+równania na tych przedziałach. Jeśli istnieje dokładnie jedna trajektoria w sensie tej definicji, wartości wejścia jedynie w punktach podziału mogą zmieniać chwilowe wyjście, ale nie trajektorię stanu.
+\end{definicja}
+
+Przy ogólnych \(f,g\) sama definicja nie zapewnia istnienia ani
+jednoznaczności rozwiązania. Przykładowo, jeżeli \(f\) jest ciągła
+w zmiennej czasu i stanu dla ustalonego ciągłego wejścia
+oraz lokalnie lipschitzowska względem stanu w sposób jednostajny
+lokalnie względem czasu, zwykłe twierdzenie o istnieniu
+i jednoznaczności rozwiązań zapewnia rozwiązanie lokalne dla
+\(x_0\) we wnętrzu \(\Omega\) (nad \(\mathbb C\) traktujemy
+przestrzeń jako rzeczywistą). Istnienie na całym zadanym
+przedziale należy jeszcze uzasadnić. Gdy układ jest opisany
+równaniami liniowymi o stałych współczynnikach i stan może
+należeć do całej \(\mathbb K^n\), otrzymujemy rozwiązanie
+na każdym skończonym horyzoncie.
+
+\begin{definicja}[Model stanu w czasie dyskretnym]
+\label{def:ts00-discrete}
+Dla całkowitego \(N\ge0\), niepustych zbiorów
+\(X\subseteq\mathbb K^n\), \(U\subseteq\mathbb K^m\)
+oraz rodzin odwzorowań
+\[
+ F_k\colon X\times U\to X,
+ \qquad G_k\colon X\times U\to\mathbb K^p
+\]
+rozważamy
+\[
+ x_{k+1}=F_k(x_k,u_k)\quad(0\le k<N),\qquad
+ y_k=G_k(x_k,u_k)\quad(0\le k\le N).
+\]
+Przyjmujemy dane \(x_0\in X\) i \(u_0,\ldots,u_N\in U\);
+ostatnie wejście występuje jedynie w definicji wyjścia.
+Stan w dowolnej chwili dyskretnej jest wyznaczony jednoznacznie
+przez rekurencję. Analogiczny model określamy dla wszystkich
+całkowitych \(k\ge0\), gdy rodziny odwzorowań są zadane dla
+takich indeksów.
+\end{definicja}
+
+\begin{uwaga}[Co zawiera stan?]
+\label{rem:ts00-state}
+Stan jest informacją potrzebną do kontynuacji trajektorii:
+jeżeli rozwiązanie jest jednoznaczne, określenie stanu w chwili
+\(t_0\) i przyszłych wejść wyznacza dalszą trajektorię.
+Wyjście nie musi zawierać całej tej informacji. W układzie
+opisującym położenie i prędkość punktu wyjściem może być tylko
+jego położenie; jednak do wyznaczenia dalszego ruchu potrzebna
+jest również prędkość początkowa. Zmienne stanu zależą od
+wyboru współrzędnych modelu, natomiast obserwowane wyjście
+powinno zachować swój ustalony sens fizyczny.
+\end{uwaga}
+
+\begin{uwaga}[Przyczynowość]
+\label{rem:ts00-causality}
+Przy jednoznaczności rozwiązania, jeśli dwa wejścia są
+identyczne na przedziale od chwili początkowej do chwili
+\(s\), a ich stany początkowe są równe, to ograniczenia
+obu rozwiązań do tego przedziału spełniają to samo
+zagadnienie początkowe. Są zatem równe na tym przedziale.
+W modelu dyskretnym identyczność stanów do kroku \(k\)
+wynika indukcyjnie z równości wejść do kroku \(k-1\)
+(włącznie); jeśli także wejścia w kroku \(k\) są równe,
+to równe są wyjścia w tej chwili.
+Tę własność, polegającą na tym, że przyszłe wejścia nie
+wpływają na obecne wyjścia, nazywamy przyczynowością.
+\end{uwaga}
+
+\section{Liniowe modele i zasada superpozycji}
+\label{sec:ts00-linear}
+
+\begin{definicja}[Stacjonarny układ liniowy]
+\label{def:ts00-lti}
+Niech
+\[
+ A\in\mathbb K^{n\times n},\quad B\in\mathbb K^{n\times m},
+ \quad C\in\mathbb K^{p\times n},\quad D\in\mathbb K^{p\times m}.
+\]
+Para równań
+\[
+ x'=Ax+Bu,\qquad y=Cx+Du
+\]
+opisuje liniowy układ stacjonarny (o stałych współczynnikach)
+w czasie ciągłym. Odpowiednikiem dyskretnym jest
+\[
+ x_{k+1}=Ax_k+Bu_k,\qquad y_k=Cx_k+Du_k.
+\]
+Macierze \(A,B,C,D\) opisują odpowiednio dynamikę stanu, wpływ
+wejścia, pomiar stanu i przejście bezpośrednie z wejścia na wyjście.
+Skrót LTI oznacza układ liniowy niezmienny względem przesunięć
+czasu (ang. \emph{linear time-invariant}). Niezmienność dotyczy
+prawa ewolucji: jeżeli przesuwamy chwilę początkową, warunek
+początkowy i sygnały, dostajemy przesunięte rozwiązanie tego
+samego równania.
+\end{definicja}
+
+\begin{stwierdzenie}[Superpozycja stanów i wyjść]
+\label{prop:ts00-superposition}
+Dla ustalonego horyzontu, ustalonych macierzy \(A,B,C,D\)
+i dowolnych dwóch rozwiązań \((x_1,u_1,y_1)\),
+\((x_2,u_2,y_2)\) opisanego układu liniowego (w tym samym
+rodzaju czasu), oraz \(a,b\in\mathbb K\), trójka
+\[
+ x=ax_1+bx_2,\qquad u=au_1+bu_2,\qquad y=ay_1+by_2
+\]
+jest rozwiązaniem dla wejścia \(u\) i stanu początkowego
+będącego tą samą kombinacją stanów początkowych.
+\end{stwierdzenie}
+\begin{proof}
+W czasie ciągłym na każdym z przedziałów, na których
+oba równania są spełnione, liniowość różniczkowania daje
+\[
+ (ax_1+bx_2)'=a(Ax_1+Bu_1)+b(Ax_2+Bu_2)
+              =Ax+Bu.
+\]
+Kombinacja stanów jest ciągła; po złączeniu skończenie wielu
+punktów podziału otrzymujemy dopuszczalne rozwiązanie.
+W czasie dyskretnym podstawienie kombinacji do rekurencji
+daje \(x_{k+1}=Ax_k+Bu_k\). W obu przypadkach liniowość
+\(C,D\) daje wskazaną kombinację wyjść, a warunek początkowy
+jest zachowany przez podstawienie.
+\end{proof}
+
+W szczególności wyjście jest liniową funkcją pary
+(stan początkowy, wejście). Przy ustalonym niezerowym stanie
+początkowym jest natomiast na ogół funkcją afiniczną samego
+wejścia. Nie wolno mylić odpowiedzi na wymuszenie z odpowiedzią
+od niezerowego stanu początkowego.
+
+\begin{definicja}[Punkt równowagi dla stałego wejścia]
+\label{def:ts00-equilibrium}
+Dla stacjonarnego modelu ciągłego \(x'=f(x,u)\) punkt
+\((\bar x,\bar u)\) jest parą równowagi, gdy \(f(\bar x,\bar u)=0\).
+Dla stacjonarnego modelu dyskretnego
+\(x_{k+1}=F(x_k,u_k)\) wymaga się \(F(\bar x,\bar u)=\bar x\).
+Wówczas stałe wejście \(\bar u\) i stan początkowy \(\bar x\)
+dają stałą trajektorię; odpowiadające wyjście to
+\(\bar y=g(\bar x,\bar u)\) lub \(G(\bar x,\bar u)\).
+\end{definicja}
+
+\begin{przyklad}[Bilans cieplny prostego pomieszczenia]
+\label{prz:ts00-thermal}
+Rozważmy temperaturę \(\theta(t)\) ośrodka o pojemności
+cieplnej \(c>0\), połączonego z otoczeniem o stałej
+temperaturze \(\theta_{\mathrm e}\) przez przewodność \(h>0\).
+Jeśli \(u(t)\) jest dostarczaną mocą cieplną, przyjmujemy model
+\[
+ c\theta'(t)=-h(\theta(t)-\theta_{\mathrm e})+u(t).
+\]
+Równowaga odpowiadająca stałemu wejściu \(\bar u\) ma
+temperaturę
+\(\bar\theta=\theta_{\mathrm e}+\bar u/h\).
+Po wprowadzeniu odchyleń \(x=\theta-\bar\theta\),
+\(v=u-\bar u\) otrzymujemy model liniowy
+\[
+ x'=-a x+bv,\qquad y=x,
+ \qquad a=h/c>0,\quad b=1/c>0.
+\]
+Dla \(v(t)=v_0\) i \(x(0)=x_0\) rozwiązaniem jest
+\[
+ x(t)=e^{-at}x_0+\frac{b}{a}(1-e^{-at})v_0
+ \qquad(t\ge0).
+\]
+Podstawienie i różniczkowanie potwierdzają równanie i warunek
+początkowy, a jednoznaczność wynika z liniowości równania.
+Temperatura dąży do nowej równowagi
+\(\bar\theta+bv_0/a\). Jeżeli zaś fizycznie wymagamy
+\(u(t)\ge0\), to w zmiennych odchyleń pozostaje ograniczenie
+\(v(t)\ge-\bar u\); sam model liniowy nie usuwa tego ograniczenia.
+\end{przyklad}
+
+\section{Przejście między czasem ciągłym i dyskretnym}
+\label{sec:ts00-sampling}
+
+Układ dyskretny nie jest jedynie innym zapisem dowolnego
+równania różniczkowego. Może opisywać proces, który z natury
+rozwija się krokami, lub model próbkowany: wejście ustalamy
+w odstępach czasu, a stan lub wyjście rejestrujemy w wybranych
+chwilach.
+
+\begin{przyklad}[Dokładna dyskretyzacja modelu cieplnego]
+\label{prz:ts00-sampled-thermal}
+W modelu z Przykładu~\ref{prz:ts00-thermal} ustalmy czas
+próbkowania \(\tau>0\) i niech
+\(v(t)=v_k\) na \([k\tau,(k+1)\tau)\).
+Dla \(x_k=x(k\tau)\) rozwiązanie równania na jednym przedziale
+daje, dzięki ciągłości stanu również na jego prawym końcu,
+\[
+ x_{k+1}=a_{\mathrm d}x_k+b_{\mathrm d}v_k,
+ \qquad
+ a_{\mathrm d}=e^{-a\tau},\qquad
+ b_{\mathrm d}=\frac{b}{a}(1-e^{-a\tau}).
+\]
+To dokładny model próbkowany, nie przybliżenie.
+Dla \(a=1\), \(b=2\) i \(\tau=\log 2\) otrzymujemy
+\(a_{\mathrm d}=1/2\), \(b_{\mathrm d}=1\).
+Przy wejściu \(v_k=1\) i \(x_0=0\) indukcja daje
+\(x_k=2(1-2^{-k})\) dla wszystkich \(k\ge0\).
+Dyskretny stan dąży do tej samej wartości 2 co stan ciągły.
+\end{przyklad}
+
+W ogólnym modelu liniowym wykładnik macierzowy zastąpi
+skalarne wyrażenie \(e^{-a\tau}\). W kolejnych rozdziałach
+wyprowadzimy dokładny wzór na stan z wymuszeniem
+(Rozdział~\ref{ch:lin28-transfer}), a problem doboru czasu
+próbkowania omówimy osobno. W szczególności przy gęstszym
+próbkowaniu otrzymujemy więcej pomiarów, ale nie ma na tej
+podstawie automatycznej gwarancji lepszej jakości sterowania.
+
+\section{Pętla otwarta i sprzężenie zwrotne}
+\label{sec:ts00-feedback}
+
+\begin{definicja}[Sterowanie otwarte i zamknięte]
+\label{def:ts00-feedback}
+W \emph{pętli otwartej} wybór wejścia jest ustalany bez
+bieżącej informacji o realizowanym stanie i wyjściu, na przykład
+według wcześniej wyznaczonego harmonogramu.
+W \emph{pętli zamkniętej} (ze sprzężeniem zwrotnym) wybór
+wejścia zależy od informacji o stanie lub wyjściu układu.
+Dla stałych macierzy, przy dodatkowym sygnale zadanym
+\(r\in\mathbb K^m\), przykładowe prawa mają postać
+\[
+ u=r-Kx,\quad K\in\mathbb K^{m\times n},
+ \qquad\text{lub}\qquad
+ u=r-Hy,\quad H\in\mathbb K^{m\times p}.
+\]
+Pierwsze to sprzężenie od stanu, drugie -- sprzężenie od wyjścia.
+Prawo zależne od całej przeszłości pomiarów może wymagać
+własnego stanu regulatora; powyżej rozpatrujemy tylko statyczne
+sprzężenia liniowe.
+\end{definicja}
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[>=Latex, node distance=12mm,
+ block/.style={draw,rounded corners,minimum width=25mm,minimum height=9mm,align=center},
+ signal/.style={font=\small}]
+ \node[draw,circle,minimum size=7mm] (sum) {$\sum$};
+ \node[block,right=15mm of sum,fill=manifoldblue!9] (sys) {układ\\sterowany};
+ \node[block,below=of sys,fill=manifoldgreen!9] (ctrl) {sprzężenie\\$H$};
+ \coordinate[right=8mm of sys] (tap);
+ \draw[->] ($(sum.west)+(-14mm,0)$)--node[above,signal]{$r$} node[pos=.83,above]{$+$}(sum.west);
+ \draw[->] (sum.east)--node[above,signal]{$u$}(sys.west);
+ \draw[->] (sys.east)--(tap)--node[above,signal]{$y$}++(15mm,0);
+ \draw[->] (tap)|-(ctrl.east);
+ \draw[->] (ctrl.west)-|node[pos=.88,left]{$-$}(sum.south);
+\end{tikzpicture}
+\caption{Statyczne sprzężenie od wyjścia: informacja o wyjściu wraca do węzła sumującego.}
+\label{fig:ts00-feedback}
+\end{figure}
+
+\begin{stwierdzenie}[Zamknięcie pętli ze sprzężeniem od stanu]
+\label{prop:ts00-state-feedback}
+Dla liniowego układu z Definicji~\ref{def:ts00-lti}
+po zastosowaniu \(u=r-Kx\) otrzymujemy w czasie ciągłym
+\[
+ x'=(A-BK)x+Br,\qquad y=(C-DK)x+Dr,
+\]
+a w czasie dyskretnym
+\[
+ x_{k+1}=(A-BK)x_k+Br_k,\qquad
+ y_k=(C-DK)x_k+Dr_k.
+\]
+\end{stwierdzenie}
+\begin{proof}
+Podstawiamy \(u=r-Kx\) do równań stanu i wyjścia,
+korzystając z łączności mnożenia macierzy i zgodności
+ich rozmiarów. W czasie dyskretnym wykonujemy to dla
+każdego indeksu \(k\), co daje oba wskazane równania.
+\end{proof}
+
+\begin{stwierdzenie}[Dobrze określone statyczne sprzężenie od wyjścia]
+\label{prop:ts00-output-feedback}
+Niech \(y=Cx+Du\) i \(u=r-Hy\), gdzie \(H\in\mathbb K^{m\times p}\).
+Dla wszystkich \(x\in\mathbb K^n\), \(r\in\mathbb K^m\)
+istnieje dokładnie jedna para \((u,y)\) spełniająca oba
+równania algebraiczne wtedy i tylko wtedy, gdy macierz
+\(I_m+HD\) jest odwracalna. W tym przypadku
+\[
+ u=(I_m+HD)^{-1}(r-HCx),
+\]
+a macierz stanu pętli zamkniętej, w obu rodzajach czasu, to
+\[
+ A_{\mathrm{cl}}=A-B(I_m+HD)^{-1}HC.
+\]
+\end{stwierdzenie}
+\begin{proof}
+Drugie równanie po podstawieniu pierwszego daje
+\((I_m+HD)u=r-HCx\). Gdy macierz jest odwracalna, wzór
+na \(u\) jest jednoznaczny, po czym \(y=Cx+Du\).
+Podstawienie do równania stanu daje podaną macierz
+oraz człon wejściowy \(B(I_m+HD)^{-1}r\).
+Odwrotnie, dla \(x=0\) i dowolnego \(r\) musiałoby istnieć
+dokładnie jedno rozwiązanie równania \((I_m+HD)u=r\),
+co oznacza, że liniowe odwzorowanie \(I_m+HD\)
+jest bijekcją przestrzeni \(\mathbb K^m\).
+\end{proof}
+
+\begin{przyklad}[Osobliwe sprzężenie algebraiczne]
+\label{prz:ts00-algebraic-loop}
+Niech \(n=m=p=1\), \(C=0\), \(D=1\), \(H=-1\).
+Mamy wtedy \(y=u\) i \(u=r+y\). Dla \(r\ne0\)
+nie ma rozwiązania, natomiast dla \(r=0\) każda para
+\((u,y)=(u,u)\) spełnia równania. Przy przejściu bezpośrednim
+nie można więc bez sprawdzenia zamykać pętli od wyjścia.
+Gdy \(D=0\), warunek dobrze określonego sprzężenia
+jest zawsze spełniony.
+\end{przyklad}
+
+\begin{przyklad}[Regulacja temperatury przez sprzężenie od stanu]
+\label{prz:ts00-thermal-feedback}
+W modelu cieplnym przyjmijmy \(v=r-kx\), gdzie \(k\ge0\),
+a \(r\) jest stałym dodatkowym sygnałem. Wówczas
+\[
+ x'=-(a+bk)x+br.
+\]
+Dla \(r=0\) mamy \(x(t)=e^{-(a+bk)t}x_0\):
+każde odchylenie od temperatury zadanej zanika wykładniczo.
+Jeśli \(r\ne0\), stan dąży do \(br/(a+bk)\).
+W stosunku do otwartej pętli z \(v=r\) dodatnie \(k\)
+zmienia zarówno szybkość zaniku odchyleń, jak i równowagę.
+Wzrost \(k\) nie jest jednak bezwzględnie korzystny:
+dla danego \(x\) składnik \(-kx\) może wymagać większej
+zmiany mocy, a ograniczenie \(v\ge-\bar u\) może uniemożliwić
+realizację takiego prawa. Przykład ilustruje różnicę między
+właściwością modelu i dopuszczalnością sterowania.
+\end{przyklad}
+
+\section{Cztery odrębne zadania teorii sterowania}
+\label{sec:ts00-tasks}
+
+\begin{definicja}[Osiąganie i odtwarzanie stanu]
+\label{def:ts00-basic-tasks}
+Zadanie \emph{osiągania stanu} polega na znalezieniu sterowania,
+które z danego stanu początkowego doprowadza układ do
+zadanego stanu końcowego w określonym horyzoncie.
+Zadanie \emph{odtwarzania stanu} polega na wyznaczeniu
+nieznanego stanu początkowego na podstawie znanego modelu,
+znanego sterowania oraz dostępnych wyjść.
+Dla układów liniowych dokładne kryteria sterowalności
+i obserwowalności, a także ich słabsze odpowiedniki, podamy
+w Rozdziale~\ref{ch:lin25-control}.
+\end{definicja}
+
+\begin{przyklad}[Dwa niezależne ograniczenia informacji i wpływu]
+\label{prz:ts00-hidden-coordinate}
+Rozważmy dwa układy dyskretne z macierzą
+\(A=\operatorname{diag}(1/2,1/3)\) i \(D=0\).
+W pierwszym niech \(B=(1,0)^{\mathsf T}\), \(C=I_2\).
+Druga współrzędna spełnia
+\(x_{2,k+1}=x_{2,k}/3\) niezależnie od sterowania.
+Z zerowego stanu nie można więc osiągnąć stanu o niezerowej
+drugiej współrzędnej. Jednak \(y_0=x_0\) wyznacza cały stan
+początkowy.
+W drugim przyjmijmy \(B=I_2\), \(C=(1,0)\).
+Każdy stan końcowy \(z\) osiągamy po jednym kroku przez
+\(u_0=z-Ax_0\). Natomiast dla dwóch stanów początkowych
+różniących się drugą współrzędną, przy identycznym znanym
+wejściu, pierwsze współrzędne stanów, a więc wszystkie
+wyjścia, są identyczne. Osiągalność nie zapewnia zatem
+obserwowalności i odwrotnie.
+\end{przyklad}
+
+\begin{definicja}[Stabilność i zanik odchyleń]
+\label{def:ts00-stability}
+Dla układu autonomicznego z równowagą \(x=0\), którego
+trajektorie istnieją jednoznacznie dla wszystkich czasów
+nieujemnych, równowaga jest stabilna w sensie Lapunowa, gdy
+dla każdego \(\varepsilon>0\) istnieje \(\delta>0\) takie, że
+\(\|x_0\|_2<\delta\) implikuje \(\|x(t)\|_2<\varepsilon\)
+dla wszystkich \(t\ge0\) (lub wszystkich całkowitych \(k\ge0\)
+w czasie dyskretnym).
+Jest asymptotycznie stabilna, gdy jest stabilna, a ponadto
+dla wszystkich dostatecznie małych stanów początkowych
+trajektoria dąży do zera. Jeśli zanik dotyczy każdego stanu
+początkowego, mówimy o globalnej asymptotycznej stabilności.
+\end{definicja}
+
+\begin{przyklad}[Stabilność nie oznacza zaniku]
+\label{prz:ts00-no-asymptotic}
+W równaniu skalarnym \(x'=0\) mamy \(x(t)=x_0\); wybór
+\(\delta=\varepsilon\) dowodzi stabilności, lecz dla
+\(x_0\ne0\) rozwiązanie nie dąży do zera.
+Dla \(x'=-ax\), gdzie \(a>0\), zachodzi
+\(\|x(t)\|_2=e^{-at}\|x_0\|_2\); równowaga jest globalnie
+asymptotycznie stabilna i zanik jest wykładniczy.
+Wersje dyskretne \(x_{k+1}=x_k\) oraz
+\(x_{k+1}=rx_k\), \(|r|<1\), prowadzą do tych samych
+rozróżnień, ponieważ \(x_k=x_0\) lub \(x_k=r^kx_0\).
+\end{przyklad}
+
+Stabilność wejście--wyjście (BIBO, ang. \emph{bounded input,
+bounded output}) opisuje inne pytanie: czy każde ograniczone
+wejście przy ustalonym zerowym stanie początkowym powoduje
+ograniczone wyjście? Nie sprawdza ona bezpośrednio całego
+wewnętrznego stanu, w szczególności części niewidocznej
+na wyjściu. Odpowiedni przykład i oszacowania podamy
+w Rozdziale~\ref{ch:lin28-transfer}. Kryteria zaniku układów
+liniowych rozwiniemy już w Rozdziałach~\ref{ch:lin22-sylvester}
+i~\ref{ch:lin23-discrete-lyapunov}.
+
+\section{Koszt, ograniczenia i optymalizacja}
+\label{sec:ts00-cost}
+
+\begin{definicja}[Problem sterowania optymalnego na horyzoncie]
+\label{def:ts00-optimal}
+Dla modelu ciągłego na \([0,T]\), \(T>0\),
+niech \(\ell\colon[0,T]\times\Omega\times U\to\mathbb R\)
+będzie funkcją kosztu bieżącego, a
+\(\Phi\colon\Omega\to\mathbb R\) kosztem końcowym.
+Rozważamy funkcjonał
+\[
+ J(x_0;u)=\Phi(x(T))+
+          \int_0^T\ell(t,x(t),u(t))\,\mathrm dt,
+\]
+na zbiorze dopuszczalnych sterowań, dla których istnieje
+jednoznaczna trajektoria w \(\Omega\) oraz całka Riemanna
+jest określona. W czasie dyskretnym na horyzoncie \(N\ge0\)
+dla \(\ell_k\colon X\times U\to\mathbb R\) i
+\(\Phi\colon X\to\mathbb R\) definiujemy
+\[
+ J_N(x_0;u)=\Phi(x_N)+\sum_{k=0}^{N-1}\ell_k(x_k,u_k).
+\]
+Koszt minimalny rozumiemy jako infimum po dopuszczalnych
+sterowaniach. Jeżeli infimum jest skończone i osiągane,
+sterowanie, które je osiąga, nazywamy optymalnym.
+\end{definicja}
+
+Istnienie minimum stanowi część problemu, nie konsekwencję
+samego zapisania kosztu. W szczególności ograniczenia
+stanów i wejść mogą wykluczyć wszystkie trajektorie
+z żądanym stanem końcowym. Dla kosztu zadania liniowego często
+przyjmujemy
+\[
+ \ell(t,x,u)=x^*Qx+u^*Ru,\qquad \Phi(x)=x^*Fx
+\]
+z macierzami hermitowskimi \(Q,F\ge0\), \(R>0\) odpowiednich
+rozmiarów. Pierwszy składnik karze odchylenie stanu, drugi
+zużycie sterowania, a trzeci odchylenie stanu na końcu
+horyzontu. Równania Riccatiego i dokładne hipotezy optymalności
+znajdą się w Rozdziałach~\ref{ch:lin24-riccati}
+i~\ref{ch:lin26-general-riccati}.
+
+\begin{przyklad}[Kompromis w jednym kroku]
+\label{prz:ts00-one-step}
+Dla układu skalarnych zmiennych rzeczywistych
+\(x_1=x_0+u_0\) rozważmy koszt
+\[
+ J(u_0)=x_1^2+\gamma u_0^2,
+ \qquad\gamma>0.
+\]
+Bez ograniczeń na \(u_0\) uzupełnienie kwadratu daje
+\[
+ J(u_0)=(1+\gamma)
+ \left(u_0+\frac{x_0}{1+\gamma}\right)^2
+ +\frac{\gamma}{1+\gamma}x_0^2.
+\]
+Minimum osiąga dokładnie jeden punkt
+\(u_0^*=-x_0/(1+\gamma)\), a stan końcowy wynosi
+\(x_1^*=\gamma x_0/(1+\gamma)\).
+Dla \(x_0=2\), \(\gamma=1\) mamy \(u_0^*=-1\), \(x_1^*=1\)
+i koszt 2; zerowy stan przez \(u_0=-2\) kosztowałby 4.
+Jeżeli dodatkowo wymagamy \(|u_0|\le1/2\), to z powyższej
+postaci kosztu minimum na przedziale
+\([-1/2,1/2]\) osiąga punkt najbliższy \(-1\),
+czyli \(u_0=-1/2\). Wówczas \(x_1=3/2\) i koszt wynosi
+\(5/2\). Zmiana zbioru dopuszczalnego zmieniła rozwiązanie.
+\end{przyklad}
+
+\section{Jak czytać dalsze rozdziały}
+\label{sec:ts00-guide}
+
+Pierwsza część rozwija aparat macierzowy: równania Sylvestera
+i Lapunowa dla czasu ciągłego i dyskretnego, następnie
+sterowalność, obserwowalność, gramiany i realizacje minimalne
+(Rozdziały~\ref{ch:lin22-sylvester}--\ref{ch:lin27-realizations}).
+Funkcje przejścia pozwolą odróżnić reprezentację stanu od
+zachowania wejście--wyjście, a równania Riccatiego
+posłużą do rozwiązania problemów liniowo-kwadratowych.
+
+Dalsza część będzie obejmować układy zależne od czasu,
+sprzężenia od stanu i wyjścia, badanie stabilności metodami
+algebraicznymi i częstotliwościowymi, próbkowanie,
+ograniczenia, estymację oraz sterowanie optymalne.
+Następnie przejdziemy do dynamiki nieliniowej, odporności
+na niepewność modelu i redukcji rzędu. Wspólną zasadą
+jest oddzielanie właściwości układu (np. możliwości osiągania
+stanu) od właściwości konkretnego wybranego prawa sterowania.

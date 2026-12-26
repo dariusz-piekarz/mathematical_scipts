@@ -1,0 +1,7 @@
+# OP04 — audyt stabilizacyjny z poprawką przykładu
+
+Badana rewizja 3e23da9cd8102285f8cf08477670334a900bf7b8, blob d77ff7947e05e64f0bf889755af00b32452e1762. CI książki 46315494273 PASS, terminologia 46315494270 PASS. Artefakt 15332001760: PDF 181 stron, rozdział OP04 na stronach pliku 25–32 (drukowane 19–26); wszystkie osiem stron wyrenderowano i obejrzano. Brak nachodzenia wzorów, obcięcia tekstu i diagnostyki undefined references / Overfull hbox / Missing character w logu. Dedykowane CI migracji AF29 i globalne CI niepotwierdzone w chwili kontroli. Wszystkie 12 różnych kwalifikowanych odsyłaczy i 10 lokalnych mają istniejące cele. 
+
+Kontrola matematyczna: błąd interpolacji Volterry jest ograniczony przez 2θ(1-θ)/N razy normę f, co daje 1/(2N); rząd co najwyżej N wynika z wartości zerowej w pierwszym węźle. Dowód normy istotnej operatora diagonalnego jest poprawny, także w ell¹. W końcowej ilustracji wykryto nieścisłość: Kx=x₂e₂ zmniejsza a₂=3 do 2, lecz go nie zeruje. Poprawiono na Kx=3x₂e₂ i obliczono normę D_a-K=5/2 przy niezmienionej normie istotnej 2. Ujednolicono tytuł wniosku o iterowanych transpozycjach oraz gramatykę odsyłacza do FA28. Wzór ogólny i inne dowody nie wymagały zmian.
+
+Wynik: audyt z poprawkami, 0/2 czystych stabilizacji na nowej rewizji. Poprzedni PDF nie jest dowodem kompilacji poprawionej treści. Wymagana nowa walidacja OP, AF29 i ponowna kontrola PDF.

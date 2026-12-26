@@ -1,0 +1,786 @@
+\chapter{Sterowanie \texorpdfstring{$H^\infty$}{H-infinity} i liniowe nierówności macierzowe}
+\label{ch:ts25-hinf-control}
+\index{sterowanie!H-infinity@$H^\infty$}
+\index{liniowa nierówność macierzowa}
+\index{lemat o ograniczonej normie transmitancji}
+\index{komplement Schura}
+
+\noindent\textbf{Cel rozdziału.}
+W Rozdziale~\ref{ch:ts24-robustness} wyznaczyliśmy
+wzmocnienie układu działającego na sygnały
+\(L^2\). Teraz poszukamy sprzężeń zwrotnych,
+dla których to wzmocnienie jest małe.
+Wykorzystamy ścisłą nierówność rozpraszania
+z kwadratową funkcją magazynowania.
+Otrzymany warunek da się przekształcić
+w liniową nierówność macierzową,
+a więc w warunek wypukły dla odpowiednio
+dobranych zmiennych.
+
+\section{Sformułowanie zagadnienia}
+\label{sec:ts25-problem}
+
+Rozważmy rzeczywisty liniowy układ ciągły
+\[
+ \dot x=Ax+B_1w+B_2u,\qquad
+ z=C_1x+D_{11}w+D_{12}u,
+\]
+gdzie \(x\in\mathbb R^n\) jest stanem,
+\(w\in\mathbb R^r\) zewnętrznym wymuszeniem,
+\(u\in\mathbb R^m\) sterowaniem,
+a \(z\in\mathbb R^q\) wyjściem,
+którego wielkość ma zostać ograniczona.
+Wymiary \(n,r,m,q\) są dodatnie,
+a macierze mają wymiary
+\[
+ A\in\mathbb R^{n\times n},\quad
+ B_1\in\mathbb R^{n\times r},\quad
+ B_2\in\mathbb R^{n\times m},\quad
+ C_1\in\mathbb R^{q\times n},\quad
+ D_{11}\in\mathbb R^{q\times r},\quad
+ D_{12}\in\mathbb R^{q\times m}.
+\]
+W szczególności \(z\) może zawierać ważone
+składowe stanu i sterowania.
+
+Zakładamy pomiar całego stanu i rozpatrujemy
+liniowe sprzężenie \(u=Kx\) z
+\(K\in\mathbb R^{m\times n}\).
+Macierze zamkniętego układu są wtedy
+\[
+ A_K=A+B_2K,\qquad
+ C_K=C_1+D_{12}K
+\]
+oraz \(B_1,D_{11}\).
+Dla zadanego poziomu \(\gamma>0\) poszukujemy
+takiej macierzy \(K\), aby \(A_K\) była
+Hurwitza i
+\[
+ \|D_{11}+C_K(sI_n-A_K)^{-1}B_1\|_{H^\infty}
+ <\gamma.
+\]
+Na mocy Twierdzenia~\ref{thm:ts24-hinf-gain}
+odpowiada to wzmocnieniu \(L^2\) ściśle
+mniejszemu od \(\gamma\) przy zerowym stanie.
+Nie jest to kryterium średniego błędu
+dla zadanego rozkładu losowego zakłóceń,
+lecz kryterium najgorszego przypadku
+w klasie sygnałów o ograniczonej energii.
+Odmienne założenia probabilistyczne
+rozpatrywaliśmy w Rozdziale~\ref{ch:ts17-lqg}.
+
+\section{Liniowe nierówności macierzowe}
+\label{sec:ts25-lmi}
+
+Dla rzeczywistej macierzy symetrycznej \(H\)
+piszemy \(H>0\), gdy \(v^THv>0\) dla każdego
+niezerowego rzeczywistego wektora \(v\).
+Relacje \(H\ge0\), \(H<0\), \(H\le0\)
+rozumiemy analogicznie jako półokreśloność,
+ujemną określoność i ujemną półokreśloność.
+Dla macierzy \(H,J\) jednakowego rozmiaru
+\(H>J\) oznacza \(H-J>0\).
+
+\begin{definicja}[Liniowa nierówność macierzowa (LMI)]
+\label{def:ts25-lmi}
+Niech \(F_0,F_1,\ldots,F_d\) będą ustalonymi
+symetrycznymi macierzami rzeczywistymi
+rozmiaru \(N\times N\), a \(d,N\ge1\).
+Nierówność postaci
+\[
+ F(v):=F_0+\sum_{j=1}^d v_j F_j>0,
+ \qquad v\in\mathbb R^d,
+\]
+nazywamy ścisłą liniową nierównością
+macierzową. Dopuszczamy też nierówność
+nieścisłą \(F(v)\ge0\).
+\end{definicja}
+Określenie liniowa oznacza tutaj zależność
+afiniczną od zmiennych decyzyjnych.
+Jeżeli \(v^{(1)},v^{(2)}\) są rozwiązaniami
+takiej nierówności, to dla \(0\le \theta\le1\)
+\[
+ F(\theta v^{(1)}+(1-\theta)v^{(2)})
+  =\theta F(v^{(1)})+(1-\theta)F(v^{(2)}).
+\]
+Kombinacja wypukła dwóch macierzy dodatnio
+określonych jest dodatnio określona,
+co widać przez obliczenie formy kwadratowej
+na dowolnym niezerowym wektorze.
+Zatem zbiór rozwiązań jest wypukły.
+To samo dotyczy nierówności nieścisłej
+oraz przecięcia dowolnej rodziny takich
+zbiorów. Przy nierównościach ścisłych
+zbiór dopuszczalny jest również otwarty
+(w przypadku skończonej liczby nierówności):
+dodatnia najmniejsza wartość własna
+stanowi margines zachowania dodatniej
+określoności przy małej perturbacji.
+
+\begin{lemat}[Komplement Schura]
+\label{lem:ts25-schur}
+Niech \(F=F^T\in\mathbb R^{n\times n}\),
+\(H=H^T\in\mathbb R^{m\times m}\) i
+\(G\in\mathbb R^{n\times m}\), gdzie \(H>0\).
+Następujące warunki są równoważne:
+\[
+ \begin{pmatrix}F&G\\G^T&H\end{pmatrix}>0,\qquad
+ F-GH^{-1}G^T>0.
+\]
+Przy tym samym \(H>0\) równoważność
+zachodzi również z dwiema nierównościami
+nieścisłymi \(\ge0\).
+\end{lemat}
+\begin{proof}
+Dla \(v\in\mathbb R^n\), \(w\in\mathbb R^m\)
+forma kwadratowa macierzy blokowej jest równa
+\[
+ \begin{aligned}
+ v^TFv+2v^TGw+w^THw
+ &=v^T(F-GH^{-1}G^T)v\\
+ &\quad +(w+H^{-1}G^Tv)^TH(w+H^{-1}G^Tv).
+ \end{aligned}
+\]
+Jeżeli pierwszy składnik jest nieujemny,
+to cała forma jest nieujemna.
+Jeżeli \(F-GH^{-1}G^T>0\), a \((v,w)\ne0\),
+przynajmniej jeden z obu składników
+jest dodatni: dla \(v\ne0\) pierwszy,
+dla \(v=0,w\ne0\) drugi.
+Odwrotnie, dla \(w=-H^{-1}G^Tv\)
+drugi składnik znika, a dla \(v\ne0\)
+para \((v,w)\) jest niezerowa.
+Obie implikacje wynikają stąd.
+\end{proof}
+Dla macierzy ujemnie określonej stosujemy
+lemat do macierzy przeciwnej.
+W szczególności przy \(H<0\)
+\(
+\begin{pmatrix}F&G\\G^T&H\end{pmatrix}<0
+\)
+jest równoważne \(F-GH^{-1}G^T<0\).
+Warunek odwracalności bloku eliminowanego
+jest istotny; nie zastępujemy go dowolnym
+osobliwym blokiem \(H\ge0\).
+
+\section{Ścisły lemat o ograniczonej normie transmitancji}
+\label{sec:ts25-brl}
+
+W tej sekcji nie projektujemy jeszcze regulatora.
+Dla ustalonych rzeczywistych macierzy
+\(A\in\mathbb R^{n\times n}\),
+\(B\in\mathbb R^{n\times r}\),
+\(C\in\mathbb R^{q\times n}\),
+\(D\in\mathbb R^{q\times r}\)
+rozpatrujemy układ
+\[
+ \dot x=Ax+Bw,\qquad z=Cx+Dw .
+\]
+
+\begin{twierdzenie}[Ścisły lemat o ograniczonej normie transmitancji]
+\label{thm:ts25-brl}
+Niech \(\gamma>0\).
+Następujące warunki są równoważne:
+\begin{enumerate}
+ \item \(A\) jest macierzą Hurwitza oraz
+ \(\|D+C(sI_n-A)^{-1}B\|_{H^\infty}<\gamma\).
+ \item Istnieje \(P=P^T>0\), dla której
+ \begin{equation}
+ \begin{pmatrix}
+ A^TP+PA+C^TC&PB+C^TD\\
+ B^TP+D^TC&D^TD-\gamma^2 I_r
+ \end{pmatrix}<0.
+ \label{eq:ts25-brl}
+ \end{equation}
+\end{enumerate}
+Minimalność realizacji nie jest wymagana.
+\end{twierdzenie}
+\begin{proof}
+Najpierw załóżmy drugi warunek.
+Z głównego bloku macierzy wynika
+\(A^TP+PA+C^TC<0\), zatem \(A^TP+PA<0\).
+Twierdzenie o równaniu Lapunowa
+(Twierdzenie~\ref{thm:lin22-lyapunov})
+daje, że \(A\) jest Hurwitza.
+Ponieważ nierówność jest ścisła,
+można nieco zmniejszyć \(\gamma\) do
+\(\gamma'\in(0,\gamma)\), zachowując
+ujemną określoność macierzy. Istotnie zmiana
+macierzy to dodatnia perturbacja tylko
+dolnego bloku diagonalnego o normie
+\(\gamma^2-(\gamma')^2\); wystarczy,
+aby była mniejsza od najmniejszej
+wartości własnej macierzy przeciwnej
+do macierzy z \eqref{eq:ts25-brl}.
+Dla \(V(x)=x^TPx\) rozwinięcie formy
+kwadratowej daje
+\[
+ \frac{\mathrm d}{\mathrm dt}V(x(t))
+             +\|z(t)\|^2-(\gamma')^2\|w(t)\|^2\le0
+\]
+niemal wszędzie wzdłuż absolutnie ciągłych
+trajektorii dla \(w\in L^2\).
+Dla \(x(0)=0\), po całkowaniu na \([0,T]\),
+nieujemność \(V(x(T))\) daje
+\[
+ \int_{[0,T]}\|z(t)\|^2\,\mathrm d\lambda_1(t)
+ \le(\gamma')^2\int_{[0,T]}\|w(t)\|^2
+                         \,\mathrm d\lambda_1(t).
+\]
+Rozwiązanie istnieje globalnie ze wzoru
+zmienności stałych, ponieważ wejścia \(L^2\)
+są lokalnie całkowalne.
+Przechodząc \(T\to\infty\), z monotonicznej
+zbieżności dostajemy normę indukowaną
+na \(L^2\) nie większą niż \(\gamma'<\gamma\).
+Twierdzenie~\ref{thm:ts24-hinf-gain} kończy
+dowód tej implikacji.
+
+Dla odwrotnej implikacji zakładamy, że
+\(A\) jest Hurwitza i \(\|G\|_{H^\infty}<\gamma\),
+gdzie \(G(s)=D+C(sI_n-A)^{-1}B\).
+Niech \(G_x(s)=(sI_n-A)^{-1}B\) będzie
+transmitancją od wejścia do stanu
+przy zerowym początku.
+Ze stabilności realizacji wynika
+\(\|G_x\|_{H^\infty}<\infty\).
+Wybierzmy \(\gamma_0\) i \(\varepsilon>0\)
+takie, że
+\[
+ \|G\|_{H^\infty}<\gamma_0<\gamma,\qquad
+ \|G\|_{H^\infty}^2
+          +\varepsilon\|G_x\|_{H^\infty}^2<\gamma_0^2.
+\]
+Jest to możliwe dzięki ścisłemu marginesowi;
+jeżeli \(\|G_x\|_{H^\infty}=0\), każdy
+\(\varepsilon>0\) spełnia drugą nierówność.
+Rozszerzamy wyjście do
+\(\bar z=(z,\sqrt\varepsilon\,x)\in\mathbb R^{q+n}\).
+
+Oznaczmy przez
+\(\mathcal U=L^2([0,\infty),\lambda_1;\mathbb R^r)\)
+oraz
+\(\mathcal Z=L^2([0,\infty),\lambda_1;\mathbb R^{q+n})\)
+rzeczywiste przestrzenie Hilberta.
+Niech \(\mathcal G:\mathcal U\to\mathcal Z\)
+będzie operatorem rozszerzonego wyjścia
+dla zerowego stanu początkowego,
+zaś \(\mathcal F:\mathbb R^n\to\mathcal Z\)
+operatorem wyjścia swobodnego
+\[
+ (\mathcal F\xi)(t)=
+ \begin{pmatrix}C\\\sqrt\varepsilon I_n\end{pmatrix}
+ e^{tA}\xi.
+\]
+Oba są ograniczone na mocy stabilności \(A\).
+Z Twierdzenia~\ref{thm:ts24-hinf-gain}
+dla \(G,G_x\) wynika
+\[
+ \|\mathcal G\|^2\le
+ \|G\|_{H^\infty}^2+
+ \varepsilon\|G_x\|_{H^\infty}^2<\gamma_0^2.
+\]
+Dla dowolnego stanu początkowego \(\xi\)
+i wejścia \(w\in\mathcal U\) pełne
+rozszerzone wyjście jest równe
+\(\mathcal F\xi+\mathcal G w\).
+Definiujemy funkcję wartości
+\[
+ V(\xi)=\sup_{w\in\mathcal U}
+ \left(\|\mathcal F\xi+\mathcal G w\|_{\mathcal Z}^2
+                   -\gamma_0^2\|w\|_{\mathcal U}^2\right).
+\]
+Wykażemy, że jest to dodatnio określona
+forma kwadratowa. Niech
+\(R=\gamma_0^2 I_{\mathcal U}-\mathcal G^*\mathcal G\).
+Operator \(R\) jest samosprzężony i
+\[
+ \langle Rw,w\rangle\ge
+             (\gamma_0^2-\|\mathcal G\|^2)\|w\|^2 .
+\]
+Ma ograniczoną odwrotność z szeregu Neumanna,
+ponieważ norma \(\gamma_0^{-2}\mathcal G^*\mathcal G\)
+jest mniejsza niż \(1\).
+Dla \(h=\mathcal G^*\mathcal F\xi\in\mathcal U\)
+wyrażenie pod supremum jest równe
+\[
+ \begin{aligned}
+ &\|\mathcal F\xi\|^2+2\langle h,w\rangle-\langle Rw,w\rangle\\
+ &\quad=\|\mathcal F\xi\|^2+\langle h,R^{-1}h\rangle
+   -\langle R(w-R^{-1}h),w-R^{-1}h\rangle .
+ \end{aligned}
+\]
+Z dodatniej określoności \(R\) wynika,
+że maksimum jest osiągane dokładnie
+dla \(w=R^{-1}h\), a
+\[
+ V(\xi)=\|\mathcal F\xi\|^2+
+ \langle \mathcal G^*\mathcal F\xi,
+ R^{-1}\mathcal G^*\mathcal F\xi\rangle.
+\]
+Operator \(R^{-1}\) jest samosprzężony
+i dodatni: dla \(v=Rw\)
+mamy \(\langle v,R^{-1}v\rangle=\langle Rw,w\rangle\ge0\).
+Zatem
+\[
+ P=\mathcal F^*\mathcal F+
+     \mathcal F^*\mathcal G R^{-1}\mathcal G^*\mathcal F
+\]
+jest rzeczywistą symetryczną macierzą
+\(n\times n\), a \(V(\xi)=\xi^TP\xi\).
+Ponadto \(P>0\), ponieważ dla \(\xi\ne0\)
+\[
+ \|\mathcal F\xi\|^2
+ \ge \varepsilon\int_{[0,\infty)}
+     \|e^{tA}\xi\|^2\,\mathrm d\lambda_1(t)>0:
+\]
+funkcja podcałkowa jest ciągła i dodatnia
+w chwili \(0\).
+
+Teraz ustalmy \(\xi\), skończony czas \(T>0\)
+i wejście \(w_0\in L^2([0,T],\lambda_1;\mathbb R^r)\).
+Niech \(x\) będzie odpowiadającą trajektorią
+na \([0,T]\). Dla dowolnego dalszego wejścia
+\(w_1\in\mathcal U\) możemy skleić \(w_0\)
+na \([0,T]\) i przesunięte \(w_1(\cdot-T)\)
+na \((T,\infty)\), otrzymując element
+\(\mathcal U\).
+Ze stacjonarności i jednoznaczności rozwiązania
+dalsze wyjście liczone od chwili \(T\)
+jest wyjściem układu z początkiem \(x(T)\)
+i wejściem \(w_1\).
+Z definicji \(V\), po rozdzieleniu całki
+kosztu na oba przedziały i maksymalizacji
+po \(w_1\), dostajemy
+\[
+ V(\xi)\ge
+ \int_{[0,T]}\bigl(\|z(t)\|^2+\varepsilon\|x(t)\|^2
+            -\gamma_0^2\|w_0(t)\|^2\bigr)
+                         \,\mathrm d\lambda_1(t)+V(x(T)).
+\]
+Jest to nierówność rozpraszania
+dla rozszerzonego wyjścia.
+Wybierając na \([0,T]\) stałe wejście \(w_0(t)=v\)
+i dzieląc nierówność przez \(T\),
+przechodzimy do granicy \(T\downarrow0\).
+Ciągłość trajektorii i wyjścia przy tym wejściu
+oraz różniczkowalność \(V\) dają
+\[
+ 2\xi^TP(A\xi+Bv)+\|C\xi+Dv\|^2+
+       \varepsilon\|\xi\|^2-\gamma_0^2\|v\|^2\le0 .
+\]
+Nierówność zachodzi dla wszystkich
+\(\xi\in\mathbb R^n,v\in\mathbb R^r\).
+Przy zastąpieniu \(\gamma_0\) przez \(\gamma\)
+i usunięciu dodatniego składnika
+\(\varepsilon\|\xi\|^2\), lewa strona
+zmniejsza się o
+\(\varepsilon\|\xi\|^2+(\gamma^2-\gamma_0^2)\|v\|^2\),
+więc jest ściśle ujemna dla każdej
+niezerowej pary \((\xi,v)\).
+Rozpisanie tej formy kwadratowej
+jest dokładnie warunkiem \eqref{eq:ts25-brl}.
+\end{proof}
+
+Powyższe twierdzenie znane jest także pod
+angielską nazwą \emph{strict bounded real lemma}.
+Dowód pokazuje rolę ścisłego marginesu oraz
+dodatniej wagi stanu w uzyskaniu \(P>0\).
+Wersja ze słabymi nierównościami wymaga
+odrębnego rozpatrzenia. Nie wynika z niej
+automatycznie stabilność wewnętrzna i nie wolno
+po prostu zastąpić wszystkich znaków \(<\)
+przez \(\le\) bez dodatkowych hipotez.
+
+\section{Równoważna postać LMI}
+\label{sec:ts25-brl-lmi}
+
+\begin{wniosek}[Liniowa nierówność dla ustalonego układu]
+\label{cor:ts25-brl-lmi}
+Warunki z Twierdzenia~\ref{thm:ts25-brl}
+są równoważne istnieniu symetrycznej \(P>0\)
+spełniającej
+\begin{equation}
+ \begin{pmatrix}
+ A^TP+PA&PB&C^T\\
+ B^TP&-\gamma^2 I_r&D^T\\
+ C&D&-I_q
+ \end{pmatrix}<0 .
+ \label{eq:ts25-brl-lmi}
+\end{equation}
+\end{wniosek}
+\begin{proof}
+Dolny blok diagonalny \(-I_q\) jest
+ujemnie określony. Jego komplement
+Schura w macierzy z \eqref{eq:ts25-brl-lmi}
+wynosi
+\[
+ \begin{pmatrix}A^TP+PA&PB\\B^TP&-\gamma^2 I_r\end{pmatrix}
+ +\begin{pmatrix} C^T\\D^T\end{pmatrix}
+  \begin{pmatrix}C&D\end{pmatrix}.
+\]
+Jest to dokładnie macierz
+z \eqref{eq:ts25-brl}.
+Z Lematu~\ref{lem:ts25-schur} dostajemy
+równoważność obu postaci.
+\end{proof}
+
+Warunek \eqref{eq:ts25-brl-lmi}
+jest liniowy w elementach macierzy \(P\)
+oraz w skalarze \(\eta=\gamma^2\).
+W optymalizacji traktujemy \(\eta\)
+jako zmienną rzeczywistą dodatnią,
+a nie mnożymy zmiennych decyzyjnych.
+
+\section{Synteza regulatora przy pomiarze całego stanu}
+\label{sec:ts25-state-feedback}
+
+Wracamy do układu z pierwszej sekcji.
+Bezpośrednie podstawienie \(A+B_2K\)
+do \eqref{eq:ts25-brl-lmi} daje między innymi
+iloczyny \(PB_2K\), które nie są liniowe
+w jednocześnie poszukiwanych \(P,K\).
+Poniższa zmiana zmiennych usuwa
+tę przeszkodę dla pełnego sprzężenia od stanu.
+
+\begin{twierdzenie}[Synteza sprzężenia od stanu przez LMI]
+\label{thm:ts25-state-feedback}
+Dla zadanego \(\gamma>0\) istnieje
+\(K\in\mathbb R^{m\times n}\), dla którego \(A_K\)
+jest Hurwitza i indukowana norma \(L^2\)
+zamkniętej pętli od \(w\) do \(z\)
+jest mniejsza od \(\gamma\), dokładnie wtedy,
+gdy istnieją \(X=X^T>0\) oraz
+\(Y\in\mathbb R^{m\times n}\) spełniające
+\begin{equation}
+ \begin{pmatrix}
+ AX+XA^T+B_2Y+Y^TB_2^T
+   &B_1&XC_1^T+Y^TD_{12}^T\\
+ B_1^T&-\gamma^2 I_r&D_{11}^T\\
+ C_1X+D_{12}Y&D_{11}&-I_q
+ \end{pmatrix}<0 .
+ \label{eq:ts25-state-feedback}
+\end{equation}
+Wówczas można przyjąć \(K=YX^{-1}\).
+\end{twierdzenie}
+\begin{proof}
+Jeżeli istnieje \(K\) o wskazanych własnościach,
+to z Twierdzenia~\ref{thm:ts25-brl}
+i Wniosku~\ref{cor:ts25-brl-lmi}
+istnieje \(P>0\) spełniająca
+\eqref{eq:ts25-brl-lmi} dla
+\(A_K,C_K,B_1,D_{11}\).
+Niech \(X=P^{-1}\), \(Y=KX\).
+Przez kongruencję z odwracalną macierzą
+\(\operatorname{diag}(X,I_r,I_q)\)
+przekształcamy tę macierz w
+\[
+ \begin{pmatrix}
+ XA_K^T+A_KX&B_1&XC_K^T\\
+ B_1^T&-\gamma^2 I_r&D_{11}^T\\
+ C_KX&D_{11}&-I_q
+ \end{pmatrix}.
+\]
+Kongruencja odwracalna zachowuje
+ujemną określoność, ponieważ
+wyznaczona forma kwadratowa jest
+wyjściową formą na odwracalnie
+przekształconych wektorach.
+Podstawiając \(KX=Y\), otrzymujemy
+\eqref{eq:ts25-state-feedback}.
+
+Odwrotnie, dla \(X,Y\) spełniających
+\eqref{eq:ts25-state-feedback} wybieramy
+\(P=X^{-1}>0\), \(K=YX^{-1}\).
+Odwracając kongruencję, otrzymujemy
+\eqref{eq:ts25-brl-lmi} dla zamkniętej pętli.
+Z równoważności w Twierdzeniu~\ref{thm:ts25-brl}
+wynika stabilność wewnętrzna oraz
+żądane oszacowanie normy.
+\end{proof}
+
+Tak więc dla pełnego sprzężenia stanu
+problem zadanej jakości sprowadza się
+do wykonalności dwóch ścisłych liniowych
+nierówności macierzowych. Można także
+poszukiwać kresu dolnego wartości
+\(\eta=\gamma^2\) przy warunkach
+\(X>0\), \(\eta>0\) i \eqref{eq:ts25-state-feedback}
+(w której zastępujemy \(\gamma^2\) przez \(\eta\)).
+Funkcja celu \(\eta\) jest liniowa.
+Nie twierdzimy, że kres jest zawsze
+osiągnięty przy nierównościach ścisłych.
+
+\begin{przyklad}[Dokładna minimalizacja w układzie skalarnym]
+\label{prz:ts25-scalar}
+Rozważmy układ
+\[
+ \dot x=-x+u+w,\qquad z=\begin{pmatrix}x\\ u\end{pmatrix}.
+\]
+Dla \(u=kx\) mamy stabilność dokładnie wtedy,
+gdy \(k<1\). Transmitancja od \(w\) do \(z\)
+ma postać
+\[
+ G_k(s)=\frac{1}{s+1-k}\begin{pmatrix}1\\k\end{pmatrix}.
+\]
+Z definicji normy i Lematu~\ref{lem:ts24-boundary}
+\[
+ \|G_k\|_{H^\infty}=\frac{\sqrt{1+k^2}}{1-k},
+ \qquad k<1.
+\]
+Nierówność
+\[
+ 2(1+k^2)-(1-k)^2=(1+k)^2\ge0
+\]
+daje \(\|G_k\|_{H^\infty}\ge1/\sqrt2\);
+równość zachodzi dokładnie dla \(k=-1\).
+Dla poziomu \(\gamma^2=3/5\)
+możemy zweryfikować warunek macierzowy
+jawnie. Przy \(k=-1\), \(P=6/5\) macierz
+z \eqref{eq:ts25-brl} jest równa
+\[
+ \begin{pmatrix}-4P+2&P\\P&-3/5\end{pmatrix}.
+\]
+Komplement Schura bloku \(-3/5\) to
+\(-4P+2+(5/3)P^2=-2/5<0\).
+W konsekwencji \(X=5/6\) i \(Y=-5/6\)
+spełniają \eqref{eq:ts25-state-feedback}
+dla \(\gamma=\sqrt{3/5}>1/\sqrt2\).
+Zauważmy, że \(\gamma=1/\sqrt2\)
+nie spełnia ścisłej nierówności normowej
+dla żadnego regulatora, choć jest
+osiągniętym minimum samej normy.
+\end{przyklad}
+
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}[x=1.65cm,y=5.1cm,>=Latex,font=\small]
+ \draw[->,gray!85] (0,.55)--(5.2,.55) node[right] {$\ell$};
+ \draw[->,gray!85] (0,.55)--(0,1.08) node[above] {$\|G_{-\ell}\|_{H^\infty}$};
+ \foreach \x in {1,2,3,4,5}{\draw (\x,.55)--(\x,.54) node[below] {$\x$};}
+ \draw[dashed,gray] (0,{sqrt(.5)})--(5,{sqrt(.5)});
+ \node[left] at (0,{sqrt(.5)}) {$1/\sqrt2$};
+ \draw[dashed,gray] (1,.55)--(1,{sqrt(.5)});
+ \draw[blue!75!black,thick,domain=0:5,samples=120,smooth]
+  plot (\x,{sqrt(1+\x*\x)/(1+\x)});
+ \fill[orange!90!black] (1,{sqrt(.5)}) circle[radius=1.7pt];
+ \node[orange!90!black,above right] at (1,{sqrt(.5)}) {$\ell=1$};
+ \node[left] at (0,1) {$1$};
+\end{tikzpicture}
+\caption{Wzmocnienie dla sprzężenia \(k=-\ell\le0\)
+z Przykładu~\ref{prz:ts25-scalar}. Minimum
+wzmocnienia uzyskujemy przy \(\ell=1\);
+bardzo duże wartości \(\ell\) nie poprawiają
+jakości względem przyjętego wyjścia.}
+\label{fig:ts25-scalar}
+\end{figure}
+
+
+\section{Wariant dyskretny}
+\label{sec:ts25-discrete}
+
+W czasie dyskretnym stosujemy normę
+\(\ell^2(\mathbb N_0;\mathbb R^r)\), czyli pierwiastek
+z sumy kwadratów norm wektorowych.
+Dla układu
+\[
+ x_{j+1}=Ax_j+Bw_j,\qquad z_j=Cx_j+Dw_j
+ \quad(j\in\mathbb N_0)
+\]
+z macierzami tych samych wymiarów co
+w Twierdzeniu~\ref{thm:ts25-brl} rozważamy
+operator \(\mathcal G_0\) od \(w\) do \(z\)
+przy \(x_0=0\).
+
+\begin{twierdzenie}[Dyskretny ścisły lemat o ograniczonej normie]
+\label{thm:ts25-discrete-brl}
+Macierz \(A\) jest stabilna w sensie Schura
+i \(\|\mathcal G_0\|_{\ell^2\to\ell^2}<\gamma\) dla ustalonego \(\gamma>0\)
+dokładnie wtedy, gdy istnieje \(P=P^T>0\),
+dla której
+\begin{equation}
+ \begin{pmatrix}
+ A^TPA-P+C^TC&A^TPB+C^TD\\
+ B^TPA+D^TC&B^TPB+D^TD-\gamma^2 I_r
+ \end{pmatrix}<0.
+ \label{eq:ts25-discrete-brl}
+\end{equation}
+\end{twierdzenie}
+\begin{proof}
+Dostateczność: blok lewy górny implikuje
+\(A^TPA-P<0\), zatem \(A\) jest stabilna
+w sensie Schura na mocy dyskretnego
+twierdzenia o równaniu Lapunowa
+(Twierdzenie~\ref{thm:lin23-lyapunov}).
+Ze ścisłości warunku można zmniejszyć
+poziom \(\gamma\) do \(\gamma'<\gamma\)
+tak jak w przypadku ciągłym.
+Nierówność form kwadratowych implikuje
+\[
+ V(x_{j+1})-V(x_j)+\|z_j\|^2
+             -(\gamma')^2\|w_j\|^2\le0,\qquad
+ V(x)=x^TPx .
+\]
+Sumując od \(j=0\) do \(N-1\) i korzystając
+z \(x_0=0\), \(V\ge0\), otrzymujemy
+\(\sum_{j=0}^{N-1}\|z_j\|^2\le
+(\gamma')^2\sum_{j=0}^{N-1}\|w_j\|^2\).
+Granica \(N\to\infty\) daje żądaną
+normę operatorową.
+
+Dla konieczności przyjmijmy, że \(A\)
+jest stabilna w sensie Schura oraz
+\(\|\mathcal G_0\|<\gamma\).
+Operator \(\mathcal G_x\) od wejścia do
+pełnego stanu przy zerowym początku
+jest ograniczony na \(\ell^2\), ponieważ
+jego jądro składa się z \(0\) i macierzy
+\(A^{j-1}B\) dla \(j\ge1\), których
+normy są sumowalne (wykładniczy zanik
+potęg \(A\)). Istotnie przez nierówność
+trójkąta dla normy \(\ell^2\) i izometryczne
+przesunięcia z wypełnianiem zerami szereg
+operatorów splotu jest zbieżny w normie
+operatorowej, z normą nie większą
+niż suma norm jądra.
+Wybieramy \(\gamma_0\in(\|\mathcal G_0\|,\gamma)\)
+oraz \(\varepsilon>0\) z
+\(\|\mathcal G_0\|^2+\varepsilon\|\mathcal G_x\|^2
+<\gamma_0^2\).
+W przestrzeniach Hilberta \(\mathcal U=\ell^2(\mathbb N_0;\mathbb R^r)\) i
+\(\mathcal Z=\ell^2(\mathbb N_0;\mathbb R^{q+n})\)
+określamy operator \(\mathcal G:\mathcal U\to\mathcal Z\) od
+\(w\) do \((z,\sqrt\varepsilon x)\) przy
+zerowym początku oraz operator \(\mathcal F:\mathbb R^n\to\mathcal Z\)
+\[
+ (\mathcal F\xi)_j=
+       \begin{pmatrix}C\\\sqrt\varepsilon I_n\end{pmatrix}
+       A^j\xi .
+\]
+Są ograniczone i \(\|\mathcal G\|<\gamma_0\).
+Ten sam rachunek dopełnienia kwadratu
+co w dowodzie Twierdzenia~\ref{thm:ts25-brl},
+stosowany w tych przestrzeniach Hilberta,
+daje skończoną funkcję wartości
+\[
+ V(\xi)=\sup_{w\in\mathcal U}
+       \big(\|\mathcal F\xi+\mathcal G w\|^2
+                   -\gamma_0^2\|w\|^2\big)=\xi^TP\xi .
+\]
+Otrzymana \(P\) jest dodatnio określona,
+gdyż \(\|\mathcal F\xi\|^2\ge
+\varepsilon\|\xi\|^2\) (składnik \(j=0\)).
+Sklejając dowolne pierwsze wejście \(v\)
+z dowolnym dalszym wejściem \(\ell^2\)
+oraz maksymalizując po dalszym wejściu,
+dostajemy nierówność jednego kroku
+\[
+ V(\xi)\ge V(A\xi+Bv)+\|C\xi+Dv\|^2
+             +\varepsilon\|\xi\|^2-\gamma_0^2\|v\|^2.
+\]
+Pominięcie składnika \(\varepsilon\|\xi\|^2\)
+po prawej i zwiększenie \(\gamma_0\) do \(\gamma\)
+daje ścisłą nierówność dla każdej
+niezerowej pary \((\xi,v)\), która
+po rozwinięciu jest równoważna
+\eqref{eq:ts25-discrete-brl}.
+\end{proof}
+
+Dla dyskretnego układu ze sprzężeniem stanu
+\(u=Kx\) oraz wejściem \(w\) i wyjściem \(z\)
+jak w pierwszej sekcji, ponownie
+przyjmujemy \(X=P^{-1}\), \(Y=KX\).
+Dyskretna wersja warunku syntezy ma postać
+\begin{equation}
+ \begin{pmatrix}
+ -X&0&(AX+B_2Y)^T&(C_1X+D_{12}Y)^T\\
+ 0&-\gamma^2 I_r&B_1^T&D_{11}^T\\
+ AX+B_2Y&B_1&-X&0\\
+ C_1X+D_{12}Y&D_{11}&0&-I_q
+ \end{pmatrix}<0,\qquad X>0 .
+ \label{eq:ts25-discrete-lmi}
+\end{equation}
+Aby to sprawdzić, dla ustalonego \(K\)
+w nierówności \eqref{eq:ts25-discrete-brl}
+wydzielamy sumę
+\[
+ \begin{pmatrix}-P&0\\0&-\gamma^2I_r\end{pmatrix}
+ +\begin{pmatrix}A_K^T\\B_1^T\end{pmatrix}
+     P\begin{pmatrix}A_K&B_1\end{pmatrix}
+ +\begin{pmatrix}C_K^T\\D_{11}^T\end{pmatrix}
+     \begin{pmatrix}C_K&D_{11}\end{pmatrix}.
+\]
+Jest to komplement Schura w macierzy
+z blokiem dolnym \(\operatorname{diag}(-P^{-1},-I_q)\)
+i odpowiednimi blokami pozadiagonalnymi
+\((A_K,B_1)\) oraz \((C_K,D_{11})\).
+Kongruencja przez
+\(\operatorname{diag}(X,I_r,I_n,I_q)\)
+daje \eqref{eq:ts25-discrete-lmi}.
+Każdy krok jest odwracalny dla \(X>0\),
+więc nierówność jest koniecznym i dostatecznym
+warunkiem istnienia stabilizującego sprzężenia
+\(K=YX^{-1}\) o normie indukowanej
+na \(\ell^2\) mniejszej od \(\gamma\).
+
+\section{Odbiór numeryczny rozwiązania}
+\label{sec:ts25-numerics}
+
+W praktyce numerycznej wartość najmniejszej
+wartości własnej macierzy \(X\) i największej
+wartości własnej lewej strony
+\eqref{eq:ts25-state-feedback}
+dają informację o marginesie ścisłych nierówności.
+Jeżeli błąd w normie operatorowej
+symetrycznej macierzy jest ograniczony przez
+liczbę \(\delta>0\), to dla dowolnego
+jednostkowego \(v\) zmiana wartości formy
+kwadratowej nie przekracza \(\delta\).
+W szczególności obliczona macierz
+\(\widetilde X\) o
+\(\lambda_{\min}(\widetilde X)>\delta\)
+potwierdza dodatnią określoność macierzy
+odległej od niej o co najwyżej \(\delta\).
+Analogicznie dla ujemnej określoności.
+
+W rozwiązaniach numerycznych często narzuca
+się zatem marginesy \(X\ge\delta I_n\)
+oraz \(F(X,Y,\eta)\le-\delta I_{n+r+q}\),
+gdzie \(F\) oznacza macierz z
+\eqref{eq:ts25-state-feedback} ze zmienną \(\eta\).
+Dla ustalonego \(\delta>0\) jest to problem
+wypukły z nieścisłymi nierównościami.
+Istnienie rozwiązań dla dowolnie małego
+dodatniego marginesu nie oznacza, że istnieją
+one dla dowolnie ustalonej jego wartości.
+
+Po wyznaczeniu \(K=YX^{-1}\) należy
+sprawdzić również macierz \(A+B_2K\)
+i pierwotną nierówność magazynowania
+z \(P=X^{-1}\). Takie sprawdzenie
+jest szczególnie ważne, gdy macierz \(X\)
+jest źle uwarunkowana. Gęsta siatka
+częstotliwości sama nie zapewnia
+dowodu górnego ograniczenia
+normy \(H^\infty\) między jej punktami.
+Nierówność macierzowa z potwierdzonym
+marginesem daje oszacowanie na całej
+półpłaszczyźnie.
+
+\section{Ograniczenia i podsumowanie}
+\label{sec:ts25-summary}
+
+W tym rozdziale pełne sprzężenie od stanu
+pozwoliło uzyskać równoważną wypukłą postać
+zagadnienia syntezy \(H^\infty\).
+Dla statycznego sprzężenia od częściowego
+wyjścia lub dla regulatora dynamicznego
+z nieustalonym własnym stanem
+zmiana \(Y=KX\) nie rozwiązuje ogólnie
+wszystkich ograniczeń strukturalnych.
+Nie należy więc utożsamiać przedstawionej
+LMI z rozwiązaniem dowolnego zagadnienia
+sterowania \(H^\infty\). W następnym
+rozdziale zajmiemy się redukcją rzędu
+stabilnego układu oraz ilościowym
+oszacowaniem błędu jego przybliżenia.

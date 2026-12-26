@@ -1,0 +1,420 @@
+\chapter{Funkcje Lapunowa i zasada niezmienniczości LaSalle'a}
+\label{rrz:ch:lyapunov}
+
+Metoda linearyzacji nie rozstrzyga wszystkich przypadków.
+Funkcja Lapunowa pozwala badać zachowanie całego
+otoczenia równowagi bez wyznaczania rozwiązań.
+W szczególności nie zawsze trzeba wymagać, aby
+funkcja malała ściśle: wystarczy rozpoznać największy
+zbiór niezmienniczy, na którym jej pochodna zanika.
+
+\section{Twierdzenie o stabilności}
+
+Niech $U\subset\R^n$ będzie niepustym otwartym
+zbiorem, $n\in\mathbb N$, $n\ge1$, 
+$f:U\to\R^n$ polem klasy $C^1$, a $p\in U$
+punktem równowagi ($f(p)=0$). Stosujemy przepływ $\Phi$,
+przedziały maksymalne $I_x$ z definicji \ref{rrz:def:maximal-flow}
+i pojęcia stabilności z rozdziału \ref{rrz:ch:stability-linearization}.
+Jeśli $V:U\to\R$ jest klasy $C^1$, to jej pochodną
+wzdłuż pola definiujemy jako funkcję
+$\dot V_f:U\to\R$ określoną przez
+\[
+ \dot V_f(x)=DV(x)f(x),\qquad x\in U.
+\]
+Reguła łańcuchowa daje
+$\frac{\mathrm d}{\mathrm dt}V(\Phi_t(x))=\dot V_f(\Phi_t(x))$
+dla $t\in I_x$. Nie jest to pochodna cząstkowa $V$ po czasie:
+funkcja $V$ zależy tu wyłącznie od stanu.
+
+\begin{definicja}[Funkcja Lapunowa]
+Funkcja $V:U\to\R$ klasy $C^1$ jest lokalną
+funkcją Lapunowa dla równowagi $p$, gdy
+$V(p)=0$ i istnieje otwarte otoczenie $W$ punktu $p$
+zawarte w $U$, takie że $V(x)>0$ dla $x\in W\setminus\{p\}$,
+a $\dot V_f(x)\le0$ dla $x\in W$.
+Nazywamy ją ścisłą, gdy dodatkowo
+$\dot V_f(x)<0$ dla $x\in W\setminus\{p\}$.
+Pierwsze dwa warunki określają lokalną dodatnią
+określoność funkcji względem $p$.
+\end{definicja}
+
+\begin{twierdzenie}[Bezpośrednia metoda Lapunowa]
+\label{rrz:thm:lyapunov-stability}
+Jeśli istnieje lokalna funkcja Lapunowa dla
+punktu równowagi $p$, to punkt ten jest stabilny.
+Jeśli funkcja jest ścisła, to $p$ jest asymptotycznie stabilny.
+\end{twierdzenie}
+\begin{proof}
+Niech $R>0$ tak, by $\overline{B(p,R)}\subset W$.
+Dla $0<r\le R$ z ciągłości i dodatniej określoności
+mamy
+$m_r=\min_{\|x-p\|=r}V(x)>0$.
+Wybierzmy $c\in(0,m_r)$ i zbiór podpoziomowy ograniczony
+do kuli:
+\[
+ K_c=\{x\in\overline{B(p,r)}:V(x)\le c\}.
+\]
+Jest on domknięty w zwartej kuli, a więc zwarty;
+nie przecina sfery, gdyż $c<m_r$. Zatem zawiera się w $B(p,r)$
+i zawiera otoczenie równowagi dzięki ciągłości oraz $V(p)=0<c$.
+Jeżeli rozwiązanie zaczyna się w $K_c$, to
+dopóki pozostaje w kuli, funkcja $t\mapsto V(\Phi_t(x))$
+jest nierosnąca. Gdyby osiągnęło sferę o promieniu $r$,
+w pierwszym takim czasie wartość $V$ musiałaby być
+co najmniej $m_r$, podczas gdy przez monotoniczność
+nie przekracza $c$. Sprzeczność. Zatem pozostaje
+w $K_c$ podczas całego dodatniego przedziału istnienia.
+Kryterium przedłużania z twierdzenia
+\ref{rrz:thm:escape-compact} wyklucza skończony
+prawy koniec, bo wykres byłby zawarty w zwartym
+$[0,\beta_x]\times K_c\subset\R\times U$.
+Dla dowolnego $\varepsilon>0$ wybieramy
+$r<\min(R,\varepsilon)$ i $c<m_r$, a następnie
+$\delta>0$ z $B(p,\delta)\subset K_c$.
+Mamy stabilność.
+
+Załóżmy teraz ścisłość i ustalmy takie $c,r$.
+Dla $x\in K_c$ domknięcie dodatniej półorbity zawiera się
+w zwartym $K_c\subset W$. Funkcja $V(\Phi_t(x))$
+jest nierosnąca i nieujemna, więc ma granicę
+$\ell\ge0$ dla $t\to+\infty$. Z twierdzenia
+\ref{rrz:thm:omega-compact} zbiór $\omega(x)$ jest
+niepusty, zwarty i niezmienniczy, a dla $q\in\omega(x)$ wybieramy $t_j\to\infty$ z
+$\Phi_{t_j}(x)\to q$. Z ciągłości $V(q)=\lim_j V(\Phi_{t_j}(x))=\ell$.
+Ponieważ cała orbita $q$ znajduje się w tym zbiorze,
+$V(\Phi_t(q))=\ell$ dla wszystkich $t\in\R$.
+Różniczkując w zerze, dostajemy $\dot V_f(q)=0$.
+Ścisłość wymusza $q=p$. Zatem $\omega(x)=\{p\}$,
+a odległość od tego zbioru dąży do zera przez
+twierdzenie \ref{rrz:thm:omega-compact}.
+Ponieważ $K_c$ zawiera kulę wokół $p$, punkt
+$p$ jest lokalnie przyciągający i asymptotycznie stabilny.
+\end{proof}
+
+\begin{stwierdzenie}[Oszacowanie wykładnicze]
+\label{rrz:prop:lyapunov-exponential}
+Niech $V:U\to\R$ będzie klasy $C^1$, a $r>0$ będzie takie,
+że $\overline{B(p,r)}\subset U$. Załóżmy, że dla pewnych
+stałych $c_1,c_2,c_3>0$ zachodzą
+\[
+ c_1\|x-p\|^2\le V(x)\le c_2\|x-p\|^2,
+ \qquad \dot V_f(x)\le-c_3\|x-p\|^2
+ \quad(x\in\overline{B(p,r)}).
+\]
+Wtedy dla wszystkich dostatecznie małych danych
+początkowych $x$ rozwiązanie istnieje dla $t\ge0$ i
+\[
+ \|\Phi_t(x)-p\|\le
+ \sqrt{c_2/c_1}\,e^{-c_3t/(2c_2)}\|x-p\|.
+\]
+\end{stwierdzenie}
+\begin{proof}
+Warunki zapewniają funkcję Lapunowa, a z dowodu
+twierdzenia \ref{rrz:thm:lyapunov-stability}
+dla danych $\|x-p\|<\frac r2\sqrt{c_1/c_2}$ rozwiązanie
+pozostaje w kuli i istnieje dla $t\ge0$. Istotnie $c_1\le c_2$
+oraz $V(x)<c_1r^2/4$, podczas gdy na sferze $V\ge c_1r^2$.
+Wzdłuż rozwiązania mamy
+$\frac{\mathrm d}{\mathrm dt}V\le-(c_3/c_2)V$,
+ponieważ $\|x-p\|^2\ge V(x)/c_2$.
+Mnożąc przez $e^{c_3t/c_2}$, dostajemy
+$V(\Phi_t(x))\le e^{-c_3t/c_2} V(x)$.
+Dolna i górna nierówność dla $V$ dają podane
+oszacowanie po wzięciu pierwiastka.
+\end{proof}
+
+\begin{przyklad}[Funkcja kwadratowa i linearyzacja]
+Niech $p=0$, a $f(z)=Az+h(z)$ z
+$h=o(\|z\|)$ przy zerze, gdzie $A$ ma wszystkie
+wartości własne w otwartej lewej półpłaszczyźnie.
+Z \atlasref{TS-01::thm:lin22-lyapunov}{twierdzenia o równaniu Lapunowa}
+oraz lematu \ref{rrz:lem:stable-matrix-form} wynika, że istnieje
+symetryczna rzeczywista macierz dodatnio określona
+$P$ z $A^TP+PA=-I$.
+Dla $V(z)=z^TPz$ mamy
+\[
+ \dot V_f(z)=-\|z\|^2+2z^TPh(z).
+\]
+Ponieważ $\|h(z)\|/\|z\|\to0$, w dostatecznie małej
+kuli $2|z^TPh(z)|\le 2\|P\|\|z\|\|h(z)\|\le\|z\|^2/2$
+(po wyborze $\|h(z)\|\le\|z\|/(4\|P\|)$).
+Jeżeli $c_1,c_2>0$ są najmniejszą i największą
+wartością własną $P$, to
+$c_1\|z\|^2\le V(z)\le c_2\|z\|^2$.
+Zatem poprzednie stwierdzenie z $c_3=1/2$
+odzyskuje stabilność wykładniczą z inną stałą
+w wykładniku. Konstrukcja $P$ pozwala dodatkowo
+oszacować rozmiar otoczenia, w którym dowód działa.
+Przykładowo dla
+$A=\begin{pmatrix}-1&2\\0&-1\end{pmatrix}$ oraz
+$P=\begin{pmatrix}1/2&1/2\\1/2&3/2\end{pmatrix}$
+bezpośrednie mnożenie daje $A^TP+PA=-I_2$.
+Wartości własne $P$ to $c_1=1-\sqrt2/2$, $c_2=1+\sqrt2/2$.
+Jeżeli $z=(x,y)\in\R^2$ i $h(x,y)=(y^2,x^2)$, to $\|h(z)\|\le\|z\|^2$,
+a zatem wystarczy $r=1/(4c_2)$ i dana o normie
+mniejszej od $(r/2)\sqrt{c_1/c_2}$. Otrzymujemy jawne
+oszacowanie $\|z(t)\|\le\sqrt{c_2/c_1}\,e^{-t/(4c_2)}\|z(0)\|$.
+\end{przyklad}
+
+\section{Zasada niezmienniczości LaSalle'a}
+
+Dla funkcji o niedodatniej, lecz nie ściśle
+ujemnej pochodnej, sam zbiór jej zer może być
+większy niż równowaga. O rozstrzygnięciu decyduje
+dynamika na tym zbiorze.
+
+\begin{twierdzenie}[Zasada niezmienniczości LaSalle'a]
+\label{rrz:thm:lasalle}
+Niech $K\subset U$ będzie niepustym zwartym,
+dodatnio niezmienniczym zbiorem, a $V:U\to\R$
+funkcją klasy $C^1$ z $\dot V_f\le0$ na $K$.
+Niech
+$E=\{x\in K:\dot V_f(x)=0\}$ (domknięty w $K$) i
+\[
+ M=\{x\in E:I_x=\R,\ \Phi_t(x)\in E\text{ dla wszystkich }t\in\R\}.
+\]
+Wtedy $M$ jest największym niezmienniczym
+podzbiorem $E$. Dla każdego $x\in K$ rozwiązanie
+istnieje dla wszystkich $t\ge0$, mamy
+$\omega(x)\subset M$, a w szczególności $M\ne\varnothing$
+i
+\[
+ \lim_{t\to+\infty}\operatorname{dist}(\Phi_t(x),M)=0.
+\]
+Ponadto $M$ jest zwarty.
+\end{twierdzenie}
+\begin{proof}
+Każde rozwiązanie z $K$ pozostaje w $K$ podczas
+dodatniego czasu przez dodatnią niezmienniczość. Zwartość
+i twierdzenie \ref{rrz:thm:omega-compact}
+dają globalne istnienie dodatnie i niepusty zwarty
+zbiór $\omega(x)$ złożony z całych orbit w $K$.
+Funkcja $V(\Phi_t(x))$ jest nierosnąca, jest ograniczona
+z dołu przez minimum $V$ na $K$, i dlatego ma
+granicę $\ell\in\R$. Dla każdego $q\in\omega(x)$,
+z ciągłości i definicji zbioru granicznego
+$V(q)=\lim_j V(\Phi_{t_j}(x))=\ell$ dla ciągu $t_j\to\infty$
+z $\Phi_{t_j}(x)\to q$. Wzdłuż całej orbity $q$
+wartość $V$ jest więc stała, co daje
+$\dot V_f(\Phi_t(q))=0$ dla wszystkich $t\in\R$.
+Stąd $\omega(x)\subset M$, w szczególności $M$
+jest niepusty. Ponieważ dla każdego stanu odległość do
+$M$ jest nie większa od odległości do $\omega(x)$,
+twierdzenie \ref{rrz:thm:omega-compact} daje
+granicę odległości.
+
+Dla $q\in M$ i $s\in\R$ mamy $I_{\Phi_s(q)}=\R$,
+$\Phi_t(\Phi_s(q))=\Phi_{t+s}(q)\in E$ dla każdego $t\in\R$,
+więc $\Phi_s(q)\in M$. To dowodzi niezmienniczości.
+Jeśli $N\subset E$ jest niezmienniczy w sensie
+definicji z RRZ-21, cała maksymalna orbita dowolnego
+jego punktu leży w zwartym $K\subset U$, a kryterium
+przedłużania zapewnia jej zupełność w obu kierunkach
+(gdyby jeden koniec był skończony, wykres należałby do
+zwartego $[0,\beta_q]\times K$ albo $[\alpha_q,0]\times K$
+w $\R\times U$, sprzecznie z twierdzeniem \ref{rrz:thm:escape-compact}).
+Wobec tego $N\subset M$.
+
+Pozostaje zwartość $M$. Niech $q_j\in M$ i
+$q_j\to q$ w $K$. Ponieważ $E$ jest domknięty w $K$,
+$q\in E$. Dla dowolnego $s\in I_q$, przez
+otwartość dziedziny przepływu i jego ciągłość
+$\Phi_s(q_j)\to\Phi_s(q)$ dla dużych $j$.
+Wszystkie stany $\Phi_s(q_j)$ należą do $E$,
+więc $\Phi_s(q)\in E$ z domkniętości.
+Cała orbita $q$ pozostaje w zwartym $K$, stąd z tego samego
+kryterium przedłużania $I_q=\R$, a zatem $q\in M$.
+Zbiór $M$ jest domknięty w zwartym $K$,
+co dowodzi zwartości.
+\end{proof}
+
+\begin{wniosek}[Lokalne przyciąganie z nieścisłej funkcji Lapunowa]
+\label{rrz:cor:lasalle-attractor}
+Niech $V$ będzie lokalną funkcją Lapunowa dla $p$
+i niech $K_c$ będzie zwartym zbiorem podpoziomowym z dowodu
+twierdzenia \ref{rrz:thm:lyapunov-stability}.
+Jeżeli jedyną orbitą zupełną zawartą w
+$E=K_c\cap\{\dot V_f=0\}$ jest orbita jednopunktowa $\{p\}$,
+to równowaga jest asymptotycznie stabilna.
+\end{wniosek}
+\begin{proof}
+Z twierdzenia \ref{rrz:thm:lyapunov-stability}
+mamy stabilność, a zbiór $K_c$ jest dodatnio
+niezmienniczy i zawiera otoczenie $p$.
+W twierdzeniu \ref{rrz:thm:lasalle} mamy
+$M=\{p\}$ z założenia, więc każdy stan z $K_c$
+zbiega do $p$ w dodatnim czasie.
+\end{proof}
+
+\begin{wniosek}[Globalna asymptotyczna stabilność]
+\label{rrz:cor:lasalle-global}
+Niech $V\in C^1(U;\R)$ będzie dodatnio określona na całym
+$U$ względem $p$, $\dot V_f\le0$ na $U$ i niech
+każdy zbiór $K_c=\{x\in U:V(x)\le c\}$, $c\ge0$,
+będzie zwarty w $\R^n$ i zawarty w $U$.
+Jeżeli jedyną orbitą zupełną zawartą w $\{\dot V_f=0\}$
+jest $\{p\}$, to $p$ jest globalnie asymptotycznie stabilny
+względem $U$, to znaczy jest stabilny i każde rozwiązanie
+z danej w $U$ istnieje dla $t\ge0$ oraz zbiega do $p$.
+\end{wniosek}
+\begin{proof}
+Dla dowolnego $x\in U$ wybieramy $c\ge V(x)$.
+Z nierosnącej wartości $V$ wynika dodatnia niezmienniczość
+$K_c$, a więc z twierdzenia \ref{rrz:thm:lasalle}
+rozwiązanie istnieje globalnie w dodatnim czasie,
+a $M=\{p\}$ dla ograniczenia do $K_c$. Stąd
+$\Phi_t(x)\to p$. Stabilność wynika z twierdzenia
+\ref{rrz:thm:lyapunov-stability}.
+\end{proof}
+Na $U=\R^n$ warunek zwartych zbiorów podpoziomowych
+wynika np. z $V(x)\to+\infty$ dla $\|x\|\to\infty$,
+bo zbiory są wówczas domknięte i ograniczone.
+Na mniejszej otwartej dziedzinie sama radialna
+nieograniczoność nie zapewnia tego warunku:
+zbiór może zbliżać się do brzegu dziedziny.
+
+\begin{przyklad}[Oscylator nieliniowy z tłumieniem]
+Niech $d>0$ i rozważmy $x'=v$, $v'=-x^3-dv$ na $\R^2$.
+Funkcja $V(x,v)=x^4/4+v^2/2$ jest dodatnio określona
+i ma zwarte zbiory podpoziomowe, gdyż $V\le c$ daje
+$|x|\le(4c)^{1/4}$, $|v|\le\sqrt{2c}$. Ponadto
+$\dot V_f=x^3v+v(-x^3-dv)=-dv^2$.
+Pełna orbita zawarta w $v=0$ musi spełniać
+$0=v'=-x^3$, zatem jest jedynie zerem.
+Wniosek \ref{rrz:cor:lasalle-global} daje globalną
+asymptotyczną stabilność. Linearyzacja w zerze ma
+macierz $\begin{pmatrix}0&1\\0&-d\end{pmatrix}$ z
+wartościami własnymi $0,-d$. Nie rozstrzyga więc
+asymptotycznej stabilności, a z wniosku
+\ref{rrz:cor:exponential-iff} wynika, że stabilność wykładnicza
+jest niemożliwa.
+\end{przyklad}
+
+\begin{przyklad}[Przyciąganie do zbioru niejednopunktowego]
+Na $\R^3$ niech $x'=-y$, $y'=x$, $z'=-z$ i
+$K=\{(x,y,z):x^2+y^2\le1,\ |z|\le1\}$.
+Rozwiązania obracają pierwsze dwie współrzędne
+i spełniają $z(t)=z_0e^{-t}$, więc $K$ jest zwarty
+i dodatnio niezmienniczy. Dla $V(x,y,z)=z^2$ mamy
+$\dot V_f=-2z^2$, więc $E=K\cap\{z=0\}=M$:
+przepływ w płaszczyźnie $z=0$ zachowuje cały dysk
+w obie strony. Dla danej $(x_0,y_0,z_0)\in K$ zasada LaSalle'a daje zbieżność odległości
+od $M$ do zera (tutaj odległość wynosi $|z_0|e^{-t}$),
+ale przy $x_0^2+y_0^2>0$ nie ma zbieżności do punktu:
+zbiór graniczny jest okręgiem $\{(x,y,0):x^2+y^2=x_0^2+y_0^2\}$
+w $M$ (każdą fazę osiągamy w czasach $s+2\pi j$ dla $j\to\infty$).
+\end{przyklad}
+
+\begin{przyklad}[Oscylator z tłumieniem]
+Niech $k,d>0$ i rozpatrzmy układ $x'=v$,
+$v'=-kx-dv$ na $\R^2$. Dla energii
+$V(x,v)=(kx^2+v^2)/2$ mamy
+$\dot V_f=-dv^2\le0$. Funkcja jest dodatnio
+określona, ale nie jest ścisła, ponieważ pochodna
+znika na całej prostej $v=0$.
+Każdy zbiór podpoziomowy $K_c=\{V\le c\}$, $c>0$, jest
+zwarty i dodatnio niezmienniczy.
+Jeśli cała orbita znajduje się w $E=K_c\cap\{v=0\}$,
+to $v(t)=0$, więc $v'=0$, a równanie daje $kx=0$,
+czyli $x=0$. Mamy $M=\{(0,0)\}$.
+Z zasady LaSalle'a każda dodatnia orbita z $K_c$
+zbiega do zera. Ponieważ dowolna dana należy do
+pewnego $K_c$, równowaga jest globalnie przyciągająca;
+stabilność wynika z twierdzenia o funkcji Lapunowa.
+\end{przyklad}
+
+\section{Zastosowanie do nieliniowej energii mechanicznej}
+
+\begin{twierdzenie}[Wahadło z tłumieniem]
+\label{rrz:thm:damped-pendulum}
+Dla $d>0$ rozważmy równanie skalarne
+$\theta''+d\theta'+\sin\theta=0$ dla rzeczywistej funkcji $\theta$.
+W przestrzeni fazowej $(\theta,v)\in\R^2$,
+$v=\theta'$, wszystkie punkty $(2k\pi,0)$,
+$k\in\Z$, są asymptotycznie stabilne.
+Dla dowolnego $c\in(0,2)$ każda dana z
+\[
+ K_c=\{(\theta,v): -\pi\le\theta\le\pi,                  1-\cos\theta+v^2/2\le c\}
+\]
+daje rozwiązanie istniejące dla wszystkich $t\ge0$
+i zbieżne do $(0,0)$.
+\end{twierdzenie}
+\begin{proof}
+Pole $(v,-dv-\sin\theta)$ jest klasy $C^1$ na $\R^2$.
+Funkcja $V(\theta,v)=1-\cos\theta+v^2/2$ jest
+dodatnio określona w otoczeniu $(0,0)$ i
+\[
+ \dot V_f=\sin\theta\,v+v(-dv-\sin\theta)
+          =-dv^2\le0.
+\]
+Zbiór $K_c$ zawiera otoczenie $(0,0)$ z ciągłości $V$ i $c>0$.
+Jest domknięty i ograniczony:
+$|\theta|\le\pi$, $|v|\le\sqrt{2c}$. Na prostych
+$\theta=\pm\pi$ energia jest co najmniej $2$,
+więc $K_c$ nie zawiera punktów brzegu tego pasa.
+Ponieważ energia nie rośnie, rozwiązanie
+z $K_c$ nie może osiągnąć prostej $\theta=\pm\pi$
+i nie może wyjść przez warunek $V\le c$.
+Zatem pozostaje w $K_c$ dla dodatnich czasów
+istnienia i $K_c$ jest dodatnio niezmienniczy.
+Na $E=K_c\cap\{v=0\}$ pełna orbita
+wymaga $0=v'=-\sin\theta$, więc $\theta$ jest
+całkowitą wielokrotnością $\pi$. W pasie
+$(-\pi,\pi)$ jedyny taki punkt to $\theta=0$.
+Zatem $M=\{(0,0)\}$, skąd z zasady LaSalle'a
+każda dana z $K_c$ zbiega do zera; stabilność
+wynika z lokalnej metody Lapunowa.
+Przesunięcie $\widetilde\theta(t)=\theta(t)-2k\pi$ nie zmienia
+równania, więc ten sam wniosek dotyczy pozostałych
+wskazanych równowag.
+\end{proof}
+
+Pozostałe punkty równowagi, $( (2k+1)\pi,0)$,
+są niestabilne: macierz pochodnej pola
+ma w nich postać
+$\begin{pmatrix}0&1\\1&-d\end{pmatrix}$,
+z wartościami własnymi
+$(-d\pm\sqrt{d^2+4})/2$, więc jedna jest dodatnia.
+Stosujemy twierdzenie
+\ref{rrz:thm:nonlinear-unstable-linearization}.
+Dolne równowagi są nawet lokalnie wykładniczo stabilne:
+macierz pochodnej pola ma wielomian charakterystyczny
+$\lambda^2+d\lambda+1$, którego pierwiastki mają ujemne
+części rzeczywiste: dla pierwiastków rzeczywistych suma jest
+ujemna i iloczyn dodatni, a dla pary zespolonej część rzeczywista
+wynosi $-d/2$. Wniosek \ref{rrz:cor:exponential-iff} daje zatem
+stabilność wykładniczą. Zasada LaSalle'a daje dodatkowo informację
+o konkretnym zbiorze przyciągania $K_c$. Próg $c<2$ jest
+istotny: dla $c=2$ do zbioru dołączy $(\pi,0)$, równowaga
+niestabilna, która nie zbiega do zera.
+Energetyczne zbiory podpoziomowe nie dowodzą, że każda dana
+w całej przestrzeni fazowej jest przyciągana przez
+wybraną równowagę.
+
+\begin{przyklad}[Przyciąganie bez stabilności wykładniczej]
+Dla $x'=-x^3$ przyjmijmy $V(x)=x^2/2$.
+Mamy $\dot V_f(x)=-x^4$, ściśle ujemną dla
+$x\ne0$, więc zero jest asymptotycznie stabilne.
+Każdy zbiór podpoziomowy $V$ jest zwarty i dodatnio
+niezmienniczy, więc rozwiązanie istnieje dla wszystkich $t\ge0$.
+Wzdłuż orbity mamy
+$\dot V_f=-4V^2$. Dla $V(x_0)>0$ rozwiązanie
+równania dla energii daje
+\[
+ V(x(t))=\frac{V(x_0)}{1+4tV(x_0)},\qquad t\ge0 .
+\]
+Istotnie $\frac{\mathrm d}{\mathrm dt}(1/V)=4$
+dopóki $V>0$. Wyrażenie po prawej ma ściśle dodatnią granicę
+przy każdym skończonym czasie, co wyklucza pierwsze zero
+funkcji energii. Wzór obowiązuje więc dla wszystkich $t\ge0$. Przy $V(x_0)=0$ rozwiązanie jest stałe.
+Energia daje tu zanik algebraiczny, nie wykładniczy,
+zgodnie z kryterium \ref{rrz:cor:exponential-iff}.
+\end{przyklad}
+
+\paragraph{Podsumowanie.}
+Funkcja Lapunowa pozwala wykazać stabilność oraz
+oszacować obszar przyciągania. Zasada LaSalle'a rozstrzyga
+przypadki, w których pochodna zanika na większym zbiorze:
+trzeba znaleźć największy pozostający w nim
+zbiór niezmienniczy.

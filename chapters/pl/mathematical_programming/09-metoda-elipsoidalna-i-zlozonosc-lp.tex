@@ -1,0 +1,1466 @@
+% PRMO-09
+\chapter[Metoda elipsoidalna i złożoność LP]{Metoda elipsoidalna i złożoność programowania liniowego}
+\label{prmo:ch:ellipsoid-method}
+\providecommand{\atlasref}[2]{#2}
+
+W metodzie elipsoidalnej
+nie przechodzimy
+między wierzchołkami
+wielościanu.
+Utrzymujemy elipsoidę
+zawierającą poszukiwany
+zbiór, a każda
+naruszona nierówność
+pozwala zastąpić ją
+elipsoidą o mniejszej
+objętości.
+Wynik o zmniejszaniu
+objętości wymaga
+jednak rozważnego
+przejścia od
+arytmetyki rzeczywistej
+do modelu bitowego.
+
+\section{Wyrocznia separacji i elipsoidy}
+
+\begin{definicja}[Wyrocznia separacji centralnej]
+\label{prmo:def:separation-oracle}
+Niech \(K\subseteq\mathbb R^n\)
+będzie zbiorem wypukłym.
+Wyrocznią separacji
+nazywamy tutaj
+procedurę, która
+dla punktu
+\(c\in\mathbb R^n\)
+albo stwierdza
+\(c\in K\),
+albo zwraca wektor
+\(a\in\mathbb R^n\setminus\{0\}\)
+taki, że
+\[
+ K\subseteq\{x:a^{\mathsf T}(x-c)\leq0\}.
+\]
+W drugim przypadku
+zakładamy również,
+że \(c\notin K\).
+\end{definicja}
+
+Dla wielościanu
+\(K=\{x:Ax\leq b\}\)
+wyrocznię realizujemy
+przez sprawdzenie
+wszystkich nierówności.
+Jeżeli pewne
+\(a_i^{\mathsf T}c>b_i\),
+to
+\(a_i^{\mathsf T}(x-c)<0\)
+dla wszystkich \(x\in K\).
+Wybieramy \(a=a_i\)
+(z założeniem
+\(a_i\ne0\)).
+Sprzeczną nierówność
+o zerowej lewej stronie
+można wcześniej rozpoznać
+jako certyfikat
+pustego zbioru.
+
+Dla \(c\in\mathbb R^n\)
+oraz
+symetrycznej macierzy
+dodatnio określonej
+\(Q\in\mathbb R^{n\times n}\)
+definiujemy
+\[
+ E(c,Q)=\{x\in\mathbb R^n:
+           (x-c)^{\mathsf T}Q^{-1}(x-c)\leq1\}.
+\]
+Jest to niezdegenerowana
+elipsoida w sensie
+\atlasref{GWY-24::gwy:def:john-ellipsoid}{GWY-24: definicji elipsoidy},
+bo
+\[
+ E(c,Q)=c+Q^{1/2}\overline B(0,1).
+\]
+Przez
+\(\overline B(0,1)\)
+oznaczamy domkniętą
+kulę jednostkową
+w normie euklidesowej.
+Dodatniość określona
+zapewnia istnienie
+dodatnio określonego
+pierwiastka macierzy,
+na mocy
+\atlasref{LA-14::thm:lin14-real-spectral}{LA-14: rzeczywistego twierdzenia spektralnego}.
+Jeżeli
+\(\omega_n=\lambda_n(\overline B(0,1))\),
+gdzie \(\lambda_n\) jest
+\(n\)-wymiarową miarą
+Lebesgue'a, to
+\[
+ \lambda_n(E(c,Q))=\omega_n\sqrt{\det Q}.
+\]
+Wynika to z przesunięcia
+i zmiany objętości
+przez odwracalne
+odwzorowanie liniowe.
+
+\section{Centralne cięcie elipsoidy}
+
+\begin{twierdzenie}[Aktualizacja po cięciu centralnym]
+\label{prmo:thm:ellipsoid-central-cut}
+Niech \(n\geq2\),
+\(Q\succ0\) będzie
+symetryczna,
+\(c\in\mathbb R^n\)
+oraz \(a\ne0\).
+Zdefiniujmy
+\begin{equation}
+\label{prmo:eq:ellipsoid-update}
+ \begin{aligned}
+ c'&=c-\frac1{n+1}
+                   \frac{Qa}{\sqrt{a^{\mathsf T}Qa}},\\
+ Q'&=\frac{n^2}{n^2-1}
+       \left(Q-\frac{2}{n+1}
+                  \frac{Qaa^{\mathsf T}Q}{a^{\mathsf T}Qa}\right).
+ \end{aligned}
+\end{equation}
+Wtedy \(Q'\succ0\) i
+\[
+ E(c,Q)\cap
+ \{x:a^{\mathsf T}(x-c)\leq0\}
+                  \subseteq E(c',Q').
+\]
+Ponadto
+\[
+ \frac{\lambda_n(E(c',Q'))}{\lambda_n(E(c,Q))}
+ =\left(\frac{n^2}{n^2-1}\right)^{n/2}
+                      \sqrt{\frac{n-1}{n+1}}
+ \leq\exp\left(-\frac{1}{2n}\right).
+\]
+\end{twierdzenie}
+\begin{proof}
+Stosujemy odwracalną
+zmianę współrzędnych
+\(x=c+Q^{1/2}z\).
+Elipsoida przechodzi
+na kulę jednostkową,
+a półprzestrzeń
+na
+\[
+ u^{\mathsf T}z\leq0,
+ \qquad u=\frac{Q^{1/2}a}{\sqrt{a^{\mathsf T}Qa}}.
+\]
+Wektor \(u\) ma normę
+jeden. Przez zmianę
+ortonormalnej bazy
+możemy przyjąć
+\(u=e_1\), pierwszy
+wektor jednostkowy.
+W tych współrzędnych
+środek nowej elipsoidy
+to
+\(-e_1/(n+1)\),
+a macierz kształtu
+to
+\[
+ \frac{n^2}{n^2-1}
+                 \left(I_n-\frac2{n+1}e_1e_1^{\mathsf T}\right).
+\]
+Jej wartości własne
+wynoszą
+\(n^2/(n+1)^2\)
+w kierunku \(e_1\)
+oraz
+\(n^2/(n^2-1)\)
+w pozostałych
+kierunkach.
+Są dodatnie,
+więc macierz jest
+dodatnio określona.
+
+Niech
+\(z=(s,z_\perp)\)
+należy do
+przeciętej kuli.
+Mamy
+\(-1\leq s\leq0\)
+i
+\(\|z_\perp\|_2^2\leq1-s^2\).
+Wartość formy
+definiującej
+nową elipsoidę
+jest równa
+\[
+ \frac{((n+1)s+1)^2}{n^2}
+       +\frac{n^2-1}{n^2}\|z_\perp\|_2^2.
+\]
+Jest ona nie większa niż
+\[
+ \frac{((n+1)s+1)^2+(n^2-1)(1-s^2)}{n^2}
+ =1+\frac{2(n+1)}{n^2}s(s+1)\leq1.
+\]
+Dowodzi to inkluzji.
+Powrót do starych
+współrzędnych
+daje dokładnie
+wzory
+\eqref{prmo:eq:ellipsoid-update}.
+
+Stosunek objętości
+jest iloczynem
+półosi w nowej
+elipsoidzie
+znormalizowanej,
+ponieważ wyjściowa
+kula ma wszystkie
+półosie równe jeden.
+Otrzymujemy
+\[
+ \rho_n=
+ \frac{n}{n+1}
+ \left(\frac{n}{\sqrt{n^2-1}}\right)^{n-1}
+ =
+ \left(\frac{n^2}{n^2-1}\right)^{n/2}
+              \sqrt{\frac{n-1}{n+1}}.
+\]
+Dla \(h(t)=(1-t)\log(1-t)+(1+t)\log(1+t)\)
+na \((-1,1)\)
+mamy
+\(h(0)=h'(0)=0\)
+oraz
+\(h''(t)=2/(1-t^2)\geq2\).
+Funkcja \(h(t)-t^2\)
+jest zatem wypukła
+i ma minimum w zerze,
+skąd \(h(t)\geq t^2\).
+Ponieważ
+\[
+ \log\rho_n=-\frac n2 h(1/n),
+\]
+otrzymujemy
+\(\log\rho_n\leq-1/(2n)\).
+\end{proof}
+
+\begin{center}
+\begin{minipage}{0.94\linewidth}
+\centering
+\begin{tikzpicture}[x=2cm,y=2cm,>=stealth]
+\begin{scope}
+\clip (-1.35,-1.35) rectangle (1.35,1.35);
+\fill[blue!12] (0,-1) arc[start angle=-90,end angle=-270,radius=1]--cycle;
+\end{scope}
+\draw[gray!85!black,->] (-1.45,0)--(1.45,0) node[right] {\(z_1\)};
+\draw[gray!85!black,->] (0,-1.4)--(0,1.45) node[above] {\(z_2\)};
+\draw[blue!70!black,thick] (0,0) circle (1);
+\draw[orange!80!black,thick] (-.333333,0) ellipse ({2/3} and {2/sqrt(3)});
+\draw[gray!70,dashed,very thick] (0,-1.15)--(0,1.15);
+\fill[blue!70!black] (0,0) circle (.9pt) node[below right] {\(c\)};
+\fill[orange!80!black] (-.333333,0) circle (.9pt) node[below] {\(c'\)};
+\node[blue!70!black] at (.82,.8) {\(E\)};
+\node[orange!80!black] at (-1.14,1.14) {\(E'\)};
+\end{tikzpicture}
+
+\small Cięcie centralne \(z_1\leq0\)
+dla \(n=2\).
+Nowa elipsa zawiera całą lewą połówkę koła,
+choć jej pionowa półoś wzrasta.
+Objętość maleje dzięki zmianie pozostałych półosi.
+\end{minipage}
+\end{center}
+
+Dla \(n=1\)
+elipsoida jest
+odcinkiem;
+cięcie centralne
+zastępujemy
+połową odcinka.
+Nie należy stosować
+wówczas
+wzorów
+\eqref{prmo:eq:ellipsoid-update},
+które zawierają
+mianownik \(n^2-1\).
+
+\begin{przyklad}[Centralne cięcie koła]
+\label{prmo:ex:central-cut-circle}
+Dla \(n=2\),
+\(c=(0,0)\),
+\(Q=I_2\)
+oraz
+\(a=(1,0)^{\mathsf T}\)
+otrzymujemy
+\[
+ c'=(-1/3,0),\qquad
+ Q'=\begin{pmatrix}4/9&0\\0&4/3\end{pmatrix}.
+\]
+Pole początkowej
+elipsoidy to \(\pi\),
+a pole nowej
+to \(4\pi/(3\sqrt3)\).
+Współczynnik
+zmniejszenia pola
+wynosi więc
+\(4/(3\sqrt3)<1\).
+Wzrost pionowej
+półosi nie narusza
+twierdzenia o
+malejącej objętości.
+\end{przyklad}
+
+\section{Liczba cięć przy obietnicy dodatniej objętości}
+
+\begin{twierdzenie}[Oszacowanie liczby iteracji]
+\label{prmo:thm:ellipsoid-promise}
+Niech \(n\geq2\),
+\(R\geq r>0\)
+oraz
+\(K\subseteq\overline B(0,R)\)
+będzie zbiorem wypukłym.
+Załóżmy, że
+dostępna jest wyrocznia
+separacji i
+zachodzi jedna
+z dwóch możliwości:
+\[
+ K=\varnothing
+ \quad\text{lub}\quad
+ \exists x_0\in\mathbb R^n:
+                  \overline B(x_0,r)\subseteq K.
+\]
+Metoda elipsoidalna
+rozpoczęta od
+\(E(0,R^2I_n)\),
+wykorzystująca
+\eqref{prmo:eq:ellipsoid-update},
+znajduje punkt
+\(K\) albo
+rozstrzyga pustkę
+po co najwyżej
+\[
+ T=1+\left\lceil 2n^2\log(R/r)\right\rceil
+\]
+cięciach, w arytmetyce
+dokładnej na
+liczbach rzeczywistych.
+\end{twierdzenie}
+\begin{proof}
+Każde cięcie
+zachowuje inkluzję
+\(K\subseteq E_k\),
+na mocy
+Twierdzenia~\ref{prmo:thm:ellipsoid-central-cut}
+i charakterystyki
+wyroczni.
+Jeżeli środek
+należy do \(K\),
+algorytm kończy się
+znalezieniem
+punktu dopuszczalnego.
+Po \(k\) cięciach
+mamy
+\[
+ \lambda_n(E_k)\leq
+    \omega_nR^n\exp(-k/(2n)).
+\]
+Jeżeli wszystkie
+z \(T\) sprawdzeń
+środków prowadzą
+do cięcia,
+to
+\[
+ -T/(2n)<-n\log(R/r),
+\]
+więc
+\(\lambda_n(E_T)<\omega_nr^n\).
+Elipsoida nie
+może zawierać
+kuli o promieniu \(r\).
+Z założonej
+alternatywy wynika
+\(K=\varnothing\).
+\end{proof}
+
+Bez obietnicy
+istnienia kuli
+powyższy wniosek
+nie jest poprawny:
+niepusty zbiór
+może mieć miarę
+Lebesgue'a równą zero.
+Przykładowo
+odcinek w przestrzeni
+\(\mathbb R^2\)
+nie zawiera
+dwuwymiarowej kuli
+o dodatnim promieniu.
+Należy rozróżniać
+brak punktu po wielu
+cięciach i dokładne
+stwierdzenie
+niedopuszczalności.
+
+\section{Dane wymierne i korekta precyzji}
+
+Pokażemy, jak
+przy zagadnieniu
+dopuszczalności
+układu nierówności
+liniowych o danych
+wymiernych
+uzyskać obietnicę
+z poprzedniego
+twierdzenia.
+Następnie oszacujemy
+wpływ kontrolowanych
+zaokrągleń.
+Niech
+\[
+ Gx\leq h,\qquad x\in\mathbb R^n,
+\]
+gdzie
+\(G\in\mathbb Q^{m\times n}\)
+i \(h\in\mathbb Q^m\).
+Możemy pomnożyć
+każdy wiersz
+przez dodatni
+wspólny mianownik
+liczb z tego wiersza.
+Długość bitowa
+iloczynu mianowników
+jest ograniczona
+sumą ich długości
+bitowych,
+więc otrzymujemy
+dane całkowite
+o wielomianowo
+ograniczonej długości
+reprezentacji.
+Odtąd
+\(G,h\) są całkowite,
+ich moduły nie
+przekraczają
+całkowitej liczby
+\(H\geq1\).
+Przypadek bez
+nierówności jest
+trywialny,
+więc przyjmujemy
+\(m\geq1\).
+
+\begin{stwierdzenie}[Ograniczenia dla świadków wymiernych]
+\label{prmo:prop:rational-witness-bounds}
+Niech
+\(d=\max\{m,n+1\}\)
+i \(D=d!H^d\).
+Jeżeli układ
+\(Gx\leq h\)
+jest zgodny,
+to istnieje
+rozwiązanie
+z \(\|x\|_\infty\leq2D\).
+Jeżeli układ jest
+sprzeczny, to
+istnieje
+\(w\in\mathbb R^m\)
+takie, że
+\[
+ w\geq0,\qquad G^{\mathsf T}w=0,
+ \qquad h^{\mathsf T}w=-1,
+ \qquad \|w\|_1\leq mD.
+\]
+\end{stwierdzenie}
+\begin{proof}
+Dla zgodnego
+układu podstawiamy
+\(x=u-v\)
+oraz zmienne
+luzu \(s\):
+\[
+ Gu-Gv+s=h,\qquad u,v,s\geq0.
+\]
+Macierz
+\((G,-G,I_m)\)
+ma pełny rząd
+wierszowy.
+Z istnienia
+bazowego rozwiązania
+dopuszczalnego
+w
+Twierdzeniu~\ref{prmo:thm:bfs-existence}
+wynika, że
+możemy wybrać
+rozwiązanie z
+odwracalną macierzą
+bazową o rozmiarze
+\(m\times m\).
+Ze
+\atlasref{LA-06::thm:lin6-cramer}{LA-06: twierdzenia o wzorach Cramera}
+każda zmienna
+bazowa jest
+ilorazem wyznaczników
+całkowitych.
+Mianownik
+ma moduł co
+najmniej jeden.
+Licznik
+ma moduł co
+najwyżej
+\(m!H^m\leq D\),
+na mocy
+rozwinięcia wyznacznika
+jako sumy \(m!\)
+iloczynów.
+Zatem każda współrzędna
+\(u,v\) jest nie większa
+niż \(D\)
+i \(\|u-v\|_\infty\leq2D\).
+
+Jeżeli układ
+jest sprzeczny,
+z
+Wniosku~\ref{prmo:cor:farkas-inequality}
+istnieje mnożnik
+\(w\geq0\),
+\(G^{\mathsf T}w=0\),
+\(h^{\mathsf T}w<0\).
+Po przeskalowaniu
+otrzymujemy
+równania
+\[
+ \begin{pmatrix}G^{\mathsf T}\\h^{\mathsf T}\end{pmatrix}w
+                          =\begin{pmatrix}0_n\\-1\end{pmatrix}.
+\]
+Są one zgodne,
+więc usuwamy
+zależne wiersze,
+jak w
+Stwierdzeniu~\ref{prmo:prop:remove-redundant-equalities}.
+Otrzymana macierz
+ma pełny rząd
+wierszowy \(r_0\leq d\).
+Istnieje rozwiązanie
+bazowe dopuszczalne
+o współrzędnych
+wyznaczonych przez
+całkowitoliczbowe
+wyznaczniki rzędu
+\(r_0\).
+Każdy licznik
+jest ograniczony
+przez \(r_0!H^{r_0}\leq D\),
+a niezerowy
+mianownik ma moduł
+co najmniej jeden.
+Zatem
+\(0\leq w_i\leq D\)
+i \(\sum_iw_i\leq mD\).
+\end{proof}
+
+\begin{wniosek}[Sprowadzenie do pustki lub pełnowymiarowej kuli]
+\label{prmo:cor:lp-volume-promise}
+Niech
+\[
+ \varepsilon=\frac1{2mD},\qquad
+ L=2D+1,\qquad R=nL,\qquad
+ r=\min\left\{\frac12,\frac{\varepsilon}{nH+1}\right\},
+\]
+gdzie \(n\geq1\).
+Zbiór
+\[
+ K_\varepsilon
+  =\{x:Gx\leq h+\varepsilon\mathbf1,
+                     \ -L\leq x_j\leq L\ (1\leq j\leq n)\}
+\]
+jest zawarty w
+\(\overline B(0,R)\).
+Jeżeli układ
+\(Gx\leq h\) jest
+sprzeczny,
+\(K_\varepsilon=\varnothing\).
+Jeżeli jest zgodny,
+\(K_\varepsilon\)
+zawiera kulę
+o promieniu \(r\).
+\end{wniosek}
+\begin{proof}
+Ograniczenie
+współrzędnych
+implikuje
+\(\|x\|_2\leq\sqrt nL\leq R\).
+W przypadku
+sprzeczności
+z poprzedniego
+stwierdzenia
+istnieje \(w\)
+spełniający
+\[
+ 0=w^{\mathsf T}Gx
+ \leq w^{\mathsf T}(h+\varepsilon\mathbf1)
+ \leq -1+\varepsilon mD=-1/2,
+\]
+gdyby \(x\in K_\varepsilon\).
+Jest to sprzeczność.
+W przypadku
+zgodności wybieramy
+\(x_0\) z
+\(\|x_0\|_\infty\leq2D\).
+Dla \(\|z-x_0\|_2\leq r\)
+mamy
+\(\|z\|_\infty\leq2D+r<L\).
+Każdy wiersz
+\(g_i^{\mathsf T}\)
+macierzy \(G\)
+spełnia
+\(\|g_i\|_2\leq nH\).
+Z nierówności
+Cauchy'ego--Schwarza
+wynika
+\[
+ g_i^{\mathsf T}z
+ \leq g_i^{\mathsf T}x_0+nHr
+ \leq h_i+\varepsilon.
+\]
+Zatem
+\(\overline B(x_0,r)\subseteq K_\varepsilon\).
+\end{proof}
+
+\begin{przyklad}[Różnica między cienkim i pustym zbiorem]
+\label{prmo:ex:lp-perturbation-thin}
+Rozważmy
+\(x\leq0\) i \(-x\leq0\)
+dla \((x,y)\in\mathbb R^2\).
+Zbiór jest prostą
+\(x=0\),
+więc nie zawiera
+dwuwymiarowej kuli
+o dodatnim promieniu.
+W powyższej redukcji
+\(m=n=2\), \(H=1\),
+\(D=3!=6\),
+\(\varepsilon=1/24\)
+i \(L=13\).
+Zbiór zaburzony
+to
+\([-1/24,1/24]\times[-13,13]\),
+który zawiera
+kulę domkniętą
+o promieniu
+\(r=1/72\)
+i środku w zerze.
+Natomiast dla
+układu
+\(x\leq0\), \(-x\leq-1\)
+wektor \(w=(1,1)\)
+jest certyfikatem
+sprzeczności.
+Po zaburzeniu
+otrzymujemy
+\(x\leq1/24\)
+oraz \(x\geq23/24\),
+więc zbiór nadal
+jest pusty.
+\end{przyklad}
+
+Liczby \(R,r\)
+mają długości
+bitowe wielomianowo
+ograniczone przez
+wymiary i \(\log H\),
+ponieważ
+\(\log D\leq d\log d+d\log H\).
+Otrzymujemy więc
+wielomianowe
+oszacowanie
+liczby cięć
+dla rozstrzygnięcia
+dopuszczalności.
+Punkt znaleziony
+w \(K_\varepsilon\)
+nie musi należeć
+do pierwotnego
+zbioru dopuszczalnego;
+twierdzenie
+gwarantuje jedynie
+decyzję o zgodności.
+
+Aby uzyskać
+algorytm bitowy,
+nie możemy przechowywać
+dokładnych pierwiastków
+z zależności
+\eqref{prmo:eq:ellipsoid-update}.
+Poniższa procedura
+pokazuje, że można
+je zastąpić
+kontrolowanymi
+obliczeniami wymiernymi.
+
+\begin{stwierdzenie}[Bezpieczne powiększenie po zaokrągleniu]
+\label{prmo:prop:ellipsoid-rounding}
+Niech \(n\geq2\),
+\(Q'\succ0\),
+\(Q'\succeq\mu I_n\)
+dla \(\mu>0\),
+\(0<\delta<1\).
+Jeżeli
+\[
+ \|\widehat c-c'\|_2\leq\delta\sqrt\mu,
+ \qquad Q'\preceq\widehat Q\preceq(1+\delta)Q',
+\]
+to
+\[
+ E(c',Q')\subseteq
+ E(\widehat c,(1+\delta)^2\widehat Q).
+\]
+Objętość elipsoidy
+po prawej stronie
+jest co najwyżej
+\((1+\delta)^{3n/2}\)
+razy większa niż
+objętość \(E(c',Q')\).
+\end{stwierdzenie}
+\begin{proof}
+Dla \(x\in E(c',Q')\)
+mamy
+\[
+ \|(Q')^{-1/2}(x-\widehat c)\|_2
+ \leq1+\|(Q')^{-1/2}\|_{2\to2}
+                                \|\widehat c-c'\|_2
+ \leq1+\delta.
+\]
+Z porządku dodatnio
+określonych macierzy
+wynika
+\(\widehat Q^{-1}\preceq(Q')^{-1}\).
+Aby to sprawdzić,
+wystarczy zapisać
+\(S=(Q')^{-1/2}\widehat Q(Q')^{-1/2}\succeq I_n\)
+oraz \(S^{-1}\preceq I_n\),
+korzystając z
+twierdzenia spektralnego,
+i dokonać kongruencji
+przez \((Q')^{-1/2}\).
+Dostajemy
+\[
+ (x-\widehat c)^{\mathsf T}\widehat Q^{-1}
+                  (x-\widehat c)\leq(1+\delta)^2.
+\]
+To daje inkluzję.
+Z nierówności
+\(\widehat Q\preceq(1+\delta)Q'\)
+macierz \(S\)
+ma wszystkie
+wartości własne
+nie większe niż \(1+\delta\).
+Zatem
+\[
+ \det\widehat Q\leq(1+\delta)^n\det Q'.
+\]
+Powiększenie
+macierzy kształtu
+o czynnik
+\((1+\delta)^2\)
+dodaje czynnik
+\((1+\delta)^n\)
+w objętości.
+Łącznie otrzymujemy
+\((1+\delta)^{n/2+n}\).
+\end{proof}
+
+Wybierzmy
+\(\delta=1/(100n(n+1))\).
+Po zaokrągleniu
+bezpieczne powiększenie
+daje logarytmiczny
+przyrost objętości
+co najwyżej
+\(3n\delta/2\),
+ponieważ
+\(\log(1+\delta)\leq\delta\).
+W połączeniu z
+centralnym cięciem
+otrzymujemy
+zmniejszenie objętości
+o czynnik
+co najwyżej
+\(\exp(-1/(3(n+1)))\).
+
+Aby uzasadnić
+wielomianową precyzję,
+ustalmy z góry
+liczbę
+\(T=4n(n+1)(B+1)\),
+gdzie \(B\) jest
+nieujemną liczbą
+całkowitą z
+\(R/r\leq2^B\).
+Można znaleźć ją
+przez porównywanie
+potęg dwójki
+z liczbą wymierną
+\(R/r\).
+Po \(T\) cięciach
+nowa granica
+objętości
+jest mniejsza
+niż \(\omega_nr^n\).
+
+Z wzorów cięcia
+i udowodnionych
+wartości własnych
+macierzy
+znormalizowanej
+mamy
+\[
+ \frac14 Q\preceq Q'\preceq\frac43 Q
+                          \qquad(n\geq2).
+\]
+Zaokrąglona i powiększona
+macierz kształtu
+pozostaje pomiędzy
+\(Q'\) i
+\((1+\delta)^3Q'\),
+więc jest nie większa
+niż \(2Q\)
+i nie mniejsza niż
+\(Q/4\).
+W ciągu najwyżej
+\(T\) kroków,
+od \(Q_0=R^2I_n\)
+z \(R\geq1\),
+możemy zatem
+używać wspólnych
+oszacowań
+\[
+ \mu=4^{-(T+1)},\qquad M=2^{T+1}R^2
+\]
+dla dolnej i górnej
+wartości własnej
+wszystkich macierzy,
+także niezaokrąglonych
+macierzy \(Q'\)
+w bieżącym kroku.
+Liczby te mają
+długość bitową
+\(O(T+\log R)\).
+
+Wybieramy dodatni
+dyadyczny krok siatki
+\(\eta=2^{-j}\)
+tak, by
+\(2n\eta\leq\delta\mu\).
+Zaokrąglamy symetrycznie
+każdą współrzędną
+\(Q'\) z błędem
+co najwyżej \(\eta\),
+otrzymując macierz
+\(S\).
+Norma operatorowa
+błędu nie przekracza
+\(n\eta\),
+ponieważ jego
+norma Frobeniusa
+nie przekracza
+tej wielkości.
+Przyjmujemy
+\(\widehat Q=S+n\eta I_n\).
+Wtedy
+\[
+ Q'\preceq\widehat Q\preceq Q'+2n\eta I_n
+                         \preceq(1+\delta)Q'.
+\]
+Środek \(c'\)
+obliczamy z błędem
+co najwyżej
+\(\delta\sqrt\mu/2\)
+w normie euklidesowej,
+a następnie
+zaokrąglamy do
+dyadycznej siatki
+z dodatkowym
+błędem co najwyżej
+\(\delta\sqrt\mu/2\).
+
+Pierwiastek
+\(\sqrt{a^{\mathsf T}Qa}\)
+można obliczyć
+przez bisekcję
+na liczbach wymiernych.
+W wyroczni
+dla \(K_\varepsilon\)
+wektor \(a\)
+jest niezerowym
+całkowitym wierszem
+\(G\) albo
+wektorem współrzędnościowym
+ze znakiem.
+Stąd
+\[
+ \sqrt\mu\leq\sqrt{a^{\mathsf T}Qa}
+          \leq\sqrt M\,nH,
+ \qquad \|Qa\|_2\leq MnH.
+\]
+Jeżeli przybliżony
+pierwiastek \(s\)
+różni się od
+dokładnego \(\sigma\)
+o co najwyżej \(e\)
+z
+\(e\leq\sqrt\mu/2\),
+to
+\[
+ |1/s-1/\sigma|
+ \leq2e/\mu.
+\]
+Wystarcza więc
+wybrać
+\[
+ e\leq
+ \min\left\{\frac{\sqrt\mu}{2},
+              \frac{\delta\mu^{3/2}}{4MnH}\right\}.
+\]
+Wtedy błąd
+we wzorze na środek
+jest nie większy
+niż \(\delta\sqrt\mu/2\).
+Taki przedział
+dokładności można
+uzyskać po liczbie
+bisekcji wielomianowej
+w \(T,n,\log H,\log R\).
+Bezpieczne powiększenie
+z poprzedniego
+stwierdzenia
+zachowuje inkluzję
+poszukiwanego zbioru.
+
+Każda współrzędna
+środka ma
+moduł ograniczony
+przez wielkość
+rzędu \(T\sqrt M\):
+w pojedynczym
+cięciu przesunięcie
+środka ma normę
+co najwyżej
+\(\sqrt M\)
+(z twierdzenia
+spektralnego
+\(\|Qa\|_2/\sqrt{a^{\mathsf T}Qa}\leq\sqrt M\)),
+a błąd zaokrąglenia
+jest mniejszy niż jeden.
+Macierz kształtu
+jest ograniczona
+przez \(MI_n\).
+Zapis siatek
+i dodatkowego
+czynnika \((1+\delta)^2\)
+wymaga wielomianowej
+liczby bitów.
+Obliczenie wymiernych
+wzorów dla \(Q'\)
+przed zaokrągleniem
+używa ustalonej
+liczby operacji
+na współrzędną
+oraz sum długości
+co najwyżej \(n\);
+na danych o ograniczonym
+rozmiarze
+daje to także
+wielomianowe rozmiary
+pośrednie.
+W ten sposób
+liczbę kroków
+i koszty bitowe
+w jednym kroku
+można ograniczyć
+wielomianowo
+dla zadania
+decyzyjnego
+dopuszczalności
+z danymi wymiernymi.
+
+\section{Od dopuszczalności do optymalizacji}
+
+Rozstrzygnięcie
+nierówności liniowych
+jest podstawą
+wielomianowego
+algorytmu dla LP.
+Dla problemu
+\[
+ \inf\{c^{\mathsf T}x:Gx\leq h\}
+\]
+o danych wymiernych
+najpierw badamy
+dopuszczalność.
+Jeżeli zbiór
+jest niepusty,
+nieograniczoność
+sprawdzamy przez
+rozstrzygnięcie
+zgodności układu
+\[
+ Gd\leq0,\qquad c^{\mathsf T}d\leq-1.
+\]
+Jest to poprawne
+na mocy
+Stwierdzenia~\ref{prmo:prop:lp-recession-unboundedness}:
+ujemny koszt
+dowolnego kierunku
+można znormalizować
+przez dodatnie
+skalowanie.
+
+Jeżeli problem
+jest dopuszczalny
+i ograniczony od dołu,
+minimum jest osiągane.
+Dla liczby wymiernej
+\(\gamma\)
+pytanie, czy
+\(V\leq\gamma\),
+jest równoważne
+dopuszczalności
+\[
+ Gx\leq h,
+ \qquad c^{\mathsf T}x\leq\gamma.
+\]
+Zatem można zawężać
+przedział zawierający
+wartość optymalną
+przez bisekcję.
+Do zakończenia
+tej redukcji
+potrzebujemy
+elementarnego sposobu
+odtworzenia liczby
+wymiernej z krótkiego
+przedziału.
+
+\begin{lemat}[Rekonstrukcja wymierna z przedziału]
+\label{prmo:lem:rational-interval}
+Niech \(l,u\in\mathbb Q\),
+\(l\leq u\),
+oraz \(D_1\geq1\)
+będzie liczbą całkowitą.
+Jeżeli \(u-l<1/D_1^2\),
+przedział \([l,u]\)
+zawiera co najwyżej
+jedną liczbę wymierną
+o dodatnim mianowniku
+w postaci nieskracalnej
+nie większym niż \(D_1\).
+Jeżeli taka liczba
+istnieje, można ją
+znaleźć w czasie
+wielomianowym
+w długościach bitowych
+danych.
+\end{lemat}
+\begin{proof}
+Dla dwóch różnych
+liczb wymiernych
+\(p/q\), \(p'/q'\)
+z \(1\leq q,q'\leq D_1\)
+mamy
+\[
+ \left|\frac pq-\frac{p'}{q'}\right|
+ =\frac{|pq'-p'q|}{qq'}\geq\frac1{D_1^2}.
+\]
+To daje jednoznaczność.
+
+Aby znaleźć liczbę
+o najmniejszym
+mianowniku w przedziale,
+możemy najpierw
+przesunąć go o
+liczbę całkowitą,
+tak by jego
+lewy koniec był
+nieujemny.
+Przesunięcie zachowuje
+mianowniki nieskracalnych
+ułamków.
+Pokażemy rekurencyjnie,
+jak w nieujemnym
+przedziale znaleźć
+ułamek nieskracalny
+o jednocześnie
+najmniejszym liczniku
+i najmniejszym
+dodatnim mianowniku.
+Jeżeli przedział
+zawiera liczbę całkowitą,
+wybieramy
+najmniejszą taką
+liczbę \(k\).
+Ma mianownik jeden;
+dla dowolnego
+\(p/q\geq l\geq0\)
+mamy \(p\geq lq\geq l\),
+więc
+\(p\geq\lceil l\rceil=k\).
+Jeżeli przedział
+nie zawiera liczby
+całkowitej, oba jego
+końce leżą pomiędzy
+kolejnymi liczbami
+całkowitymi \(k\) i \(k+1\),
+gdzie \(k\geq0\).
+Przekształcenie
+\(x=k+1/y\)
+przenosi przedział
+na
+\[
+ \left[\frac1{u-k},\frac1{l-k}\right].
+\]
+Dla nieskracalnego
+\(y=p/q\)
+odpowiadająca liczba
+to
+\(x=(kp+q)/p\);
+ułamek pozostaje
+nieskracalny.
+Jeżeli w nowym
+przedziale zminimalizujemy
+jednocześnie \(p\)
+i \(q\), zminimalizujemy
+również \(kp+q\)
+i \(p\).
+Zatem stosujemy
+rekurencję do
+nowego przedziału.
+
+Dla każdego
+wymiernego końca
+przedziału
+odejmowanie części
+całkowitej i branie
+odwrotności
+jest krokiem
+algorytmu Euklidesa
+dla licznika i mianownika.
+Zamiana kolejności
+końców nie zmienia
+przebiegu tych dwóch
+niezależnych ciągów
+kroków Euklidesa.
+Dodatni mianownik
+maleje, a w co
+najwyżej dwóch
+kolejnych krokach
+zmniejsza się
+co najmniej dwukrotnie:
+jeżeli pierwszy
+niezerowy resztowy
+mianownik przekracza
+połowę poprzedniego,
+drugi jest ich
+różnicą, mniejszą
+od połowy.
+Rekurencja kończy się
+więc w liczbie
+kroków liniowej
+w maksymalnej
+długości bitowej
+mianowników.
+Liczby w rozwinięciach
+są ograniczone
+przez rozmiary
+początkowych końców,
+a przy składaniu
+ułamków każdy krok
+stosuje przekształcenie
+\(p,q\mapsto kp+q,p\)
+o współczynniku \(k\)
+o ograniczonej
+długości bitowej.
+Suma długości
+wielomianowo wielu
+takich współczynników
+jest wielomianowo
+ograniczona.
+Otrzymujemy zatem
+algorytm wielomianowy.
+Po odwróceniu
+przesunięcia
+sprawdzamy, czy
+najmniejszy mianownik
+nie przekracza \(D_1\).
+Jeżeli tak,
+jest to poszukiwana
+liczba; w przeciwnym
+razie liczby
+o żądanym mianowniku
+nie ma w przedziale.
+\end{proof}
+
+\begin{twierdzenie}[Wielomianowa złożoność LP]
+\label{prmo:thm:lp-polynomial-time}
+Dla programu liniowego
+o danych wymiernych
+istnieje algorytm
+wielomianowy w długości
+bitowej wejścia,
+rozstrzygający
+niedopuszczalność
+i nieograniczoność
+oraz wyznaczający
+dokładne rozwiązanie
+optymalne w przypadku
+skończonego optimum.
+\end{twierdzenie}
+\begin{proof}
+W poprzedniej sekcji
+wykazaliśmy
+wielomianowość
+decyzji o dopuszczalności
+układu wymiernego
+dla wymiaru co
+najmniej dwa.
+Dla jednego wymiaru
+wystarczy wyznaczyć
+wspólny przedział
+ograniczeń przez
+dzielenie przez
+niezerowe współczynniki
+z właściwymi znakami,
+a dla wymiaru zero
+sprawdzić wszystkie
+stałe nierówności.
+Układ bez nierówności
+jest zawsze zgodny.
+W ten sposób
+uzyskaliśmy decyzję
+o dopuszczalności,
+a na początku
+tej sekcji
+sprowadzenie
+nieograniczoności
+do takiej decyzji.
+Jeżeli wymiar wynosi zero
+lub nie ma żadnych nierówności,
+w przypadku skończonego optimum
+punkt zerowy jest optymalny.
+W pozostałych przypadkach
+możemy przyjąć \(m,n\geq1\).
+Pozostaje przypadek
+niepustego zbioru
+dopuszczalnego
+i skończonej
+wartości optymalnej.
+Po dodatnim
+przeskalowaniu
+nierówności i kosztu
+możemy przyjąć dane
+całkowite
+z modułami nie większymi
+niż \(H\geq1\).
+Oznaczmy przez
+\(D=d!H^d\)
+granice z
+Stwierdzenia~\ref{prmo:prop:rational-witness-bounds}.
+Ten sam rachunek
+wyznacznikowy
+można zastosować
+do optymalnej
+bazy układu
+\(Gu-Gv+s=h\).
+Jej istnienie
+przy skończonym
+optimum wynika z
+Twierdzenia~\ref{prmo:thm:bfs-existence}.
+Istnieje zatem
+optymalne rozwiązanie
+pierwotnego problemu
+z \(\|x\|_\infty\leq2D\).
+Dodając ograniczenia
+\(-L\leq x_j\leq L\)
+dla \(L=2D+1\)
+otrzymujemy
+niepusty zwarty
+wielościan \(P\)
+o tej samej
+wartości optymalnej.
+
+Niech
+\(H' =\max\{H,L\}\)
+i
+\(D_1=n!(H')^n\).
+Każdy wierzchołek
+\(P\)
+spełnia \(n\)
+liniowo niezależnych
+aktywnych równań
+całkowitoliczbowych
+o współczynnikach
+ograniczonych przez
+\(H'\), na mocy
+\atlasref{GWY-10::gwy:thm:vertex-active-rank}{GWY-10: kryterium wierzchołka}.
+Z wzorów Cramera
+jego współrzędne
+mają wspólny
+dodatni mianownik
+nie większy niż
+\(D_1\).
+Ponieważ koszt \(c\)
+jest całkowity,
+wartość celu
+w wierzchołku
+również ma mianownik
+nie większy niż \(D_1\).
+Ponadto
+\[
+ |c^{\mathsf T}x|\leq nHL\qquad(x\in P).
+\]
+Minimum na \(P\)
+jest osiągane
+w wierzchołku
+(na mocy
+\atlasref{GWY-10::gwy:cor:polytope-vertices}{GWY-10: wniosku o reprezentacji politopu przez wierzchołki}).
+Zatem znamy
+przedział
+\([-nHL,nHL]\)
+zawierający dokładną
+wartość optymalną
+i granicę mianownika.
+
+Bisekcję prowadzimy
+za pomocą
+wielomianowego
+algorytmu decyzyjnego
+dla warunków
+\(x\in P\),
+\(c^{\mathsf T}x\leq\gamma\).
+Po wielomianowej
+liczbie kroków
+otrzymujemy przedział
+o długości
+mniejszej niż
+\(1/D_1^2\),
+zawierający minimum.
+Wszystkie punkty
+podziału mają
+wielomianową
+długość bitową.
+Lemat
+\ref{prmo:lem:rational-interval}
+daje dokładną wartość \(V\).
+
+Aby uzyskać
+dokładny punkt,
+przecinamy \(P\)
+z hiperpłaszczyzną
+\(c^{\mathsf T}x=V\).
+Jest to niepusta
+ściana \(P\)
+(ewentualnie całe \(P\)).
+Następnie kolejno
+minimalizujemy
+współrzędne
+\(x_1,\ldots,x_n\),
+każdorazowo
+pozostawiając
+do dalszej
+minimalizacji
+tylko zbiór
+minimizatorów.
+Każdy kolejny
+zbiór jest
+niepustą ścianą
+poprzedniego
+i w konsekwencji
+ścianą \(P\).
+Każda ściana
+politopu posiada
+wierzchołek będący
+wierzchołkiem
+pierwotnego \(P\);
+porównaj
+\atlasref{GWY-11::gwy:thm:polyhedral-faces-exposed}{GWY-11: twierdzenie o ścianach wielościanów}.
+Każda kolejna
+optymalna współrzędna
+jest więc
+wartością wymierną
+o mianowniku
+nie większym niż
+\(D_1\)
+i module
+nie większym niż \(L\).
+Możemy ją znaleźć
+tą samą bisekcją
+i rekonstrukcją,
+tym razem dla
+przedziału \([-L,L]\).
+Dodane po drodze
+równości mają
+wielomianową
+długość bitową
+i jest ich co
+najwyżej \(n+1\).
+Po ustaleniu
+wszystkich współrzędnych
+pozostaje jeden punkt,
+który jest
+dopuszczalny
+i osiąga wartość \(V\).
+
+Wykonaliśmy
+wielomianową liczbę
+wywołań algorytmu
+dopuszczalności
+na danych
+o wielomianowej
+długości bitowej,
+co daje
+wielomianową
+złożoność całej
+procedury.
+Cofnięcie dodatniego
+przeskalowania
+kosztu odtwarza
+pierwotną wartość
+optymalną.
+\end{proof}
+
+Wielomianowa złożoność
+LP została ustanowiona
+w pracy L. G. Chacijana
+(L. G. Khachiyan,
+\emph{A polynomial algorithm in linear programming},
+Doklady Akademii Nauk SSSR,
+244(5), 1979, s. 1093--1096;
+\texttt{mathnet.ru/dan42319}).
+W powyższym dowodzie
+osobno ujęliśmy
+obietnicę objętości,
+kontrolę precyzji
+oraz rekonstrukcję
+wymiernego rozwiązania,
+aby odróżnić
+liczbę operacji
+na liczbach
+rzeczywistych
+od złożoności bitowej.
+
+Wynik o złożoności
+bitowej nie oznacza,
+że metoda elipsoidalna
+jest zawsze szybsza
+w praktyce
+od metody simpleks.
+Nie oznacza również
+wielomianowego
+ograniczenia liczby
+iteracji dowolnej
+reguły simpleksu.
+W kolejnym rozdziale
+przejdziemy do
+metod punktu
+wewnętrznego,
+które wykorzystują
+inną geometrię
+przestrzeni dopuszczalnej.

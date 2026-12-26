@@ -1,0 +1,837 @@
+\chapter{Osiągalność przy ograniczeniach}
+\label{ch:ts15-constrained}
+\index{zbiór osiągalny}
+\index{funkcja podporowa}
+\index{zonotop}
+\index{ograniczenia sterowania}
+
+\noindent\textbf{Cel rozdziału.}
+Kryterium Kalmana opisuje osiągalność, gdy sterowania
+mogą przyjmować dowolne wartości. Ograniczenia sygnału
+sprawiają, że nawet para sterowalna nie pozwala osiągać
+wszystkich stanów w zadanym czasie. Zbadamy geometrię
+zbiorów osiągalnych, ich opis przez funkcje podporowe
+oraz wpływ dodatkowych ograniczeń stanu. Problem
+osiągalności przy ograniczeniu energii był już omawiany
+w Rozdziale~\ref{ch:lin25-control}; tutaj zasadniczo
+ograniczamy wartości sterowań w każdej chwili.
+
+\section{Zbiory osiągalne w czasie dyskretnym}
+\label{sec:ts15-discrete}
+
+W tym rozdziale pracujemy w przestrzeniach rzeczywistych
+ze standardowym iloczynem skalarnym i normą euklidesową.
+Niech \(A\in\mathbb R^{n\times n}\),
+\(B\in\mathbb R^{n\times m}\), \(n,m\ge1\).
+Rozważamy równania
+\(x_{k+1}=Ax_k+Bu_k\) oraz, w dalszej części,
+\(\dot x=Ax+Bu\). Zakładamy, że zbiór dopuszczalnych
+sterowań \(U\subset\mathbb R^m\) jest niepusty.
+
+\begin{definicja}[Zbiór osiągalny w ustalonej liczbie kroków]
+\label{def:ts15-reachable}
+Dla \(N\in\mathbb N_0\) i stanu początkowego
+\(x_0\in\mathbb R^n\) definiujemy
+\[
+ \mathcal R_N(x_0;U)=
+ \{x_N:\ x_{k+1}=Ax_k+Bu_k,\ u_k\in U,  k=0,\ldots,N-1\}.
+\]
+Przy \(N=0\) przyjmujemy \(\mathcal R_0(x_0;U)=\{x_0\}\).
+\end{definicja}
+
+Przez sumę Minkowskiego zbiorów \(K,L\subset\mathbb R^n\)
+rozumiemy
+\(K+L=\{x+y:x\in K,\ y\in L\}\).
+Dla macierzy \(M\) wyrażenie \(MK\) oznacza obraz
+zbioru \(K\) przez odwzorowanie liniowe \(x\mapsto Mx\).
+Sumę pustej rodziny zbiorów przyjmujemy równą \(\{0\}\).
+
+\begin{twierdzenie}[Postać zbioru osiągalnego]
+\label{thm:ts15-minkowski}
+Dla każdego \(N\in\mathbb N_0\) zachodzi
+\begin{equation}
+ \mathcal R_N(x_0;U)=A^Nx_0+
+ \sum_{j=0}^{N-1}A^jBU,
+ \label{eq:ts15-minkowski}
+\end{equation}
+gdzie suma po prawej jest sumą Minkowskiego.
+Zbiory spełniają rekurencję
+\[
+ \mathcal R_{N+1}(x_0;U)=A\mathcal R_N(x_0;U)+BU.
+\]
+Jeżeli \(U\) jest zwarty, to każdy \(\mathcal R_N\)
+jest zwarty; jeżeli \(U\) jest wypukły, to
+\(\mathcal R_N\) jest wypukły.
+\end{twierdzenie}
+\begin{proof}
+Indukcja w równaniu stanu daje
+\[
+ x_N=A^Nx_0+\sum_{k=0}^{N-1}A^{N-1-k}Bu_k.
+\]
+Każda niezależna zmienna \(u_k\) może przyjmować
+dowolną wartość w \(U\). Zmieniając porządek indeksów
+w sumie, otrzymujemy dokładnie zbiór z tezy.
+Dla \(N=0\) obie strony są równe \(\{x_0\}\).
+Rekurencja wynika bezpośrednio z dodania ostatniego kroku.
+Jeżeli \(U\) jest zwarty, iloczyn \(U^N\) jest zwarty,
+a jego obraz przez ciągłe odwzorowanie afiniczne
+określone powyższą sumą jest zwarty.
+Jeżeli \(U\) jest wypukły, iloczyn \(U^N\) jest wypukły,
+a jego obraz afiniczny pozostaje wypukły.
+\end{proof}
+
+Jeżeli \(U\) jest ograniczony i \(N\) skończone,
+zbiór osiągalny jest ograniczony, niezależnie od
+sterowalności nieograniczonej pary \((A,B)\).
+Jeśli \(0\in U\), zbiory \(\mathcal R_N(0;U)\) tworzą
+ciąg rosnący, bo dokładamy składnik \(A^NBU\) zawierający 0.
+Dla dowolnego niezerowego stanu początkowego translacja
+\(A^Nx_0\) może się zmieniać, więc takie zawieranie
+nie jest na ogół prawdziwe.
+
+\section{Funkcje podporowe i zonotopy}
+\label{sec:ts15-support}
+
+\begin{definicja}[Funkcja podporowa]
+\label{def:ts15-support}
+Dla niepustego, zwartego zbioru \(K\subset\mathbb R^d\)
+jego funkcja podporowa to odwzorowanie
+\[
+ h_K:\mathbb R^d\to\mathbb R,\qquad
+ h_K(p)=\max_{x\in K} p^Tx .
+\]
+\end{definicja}
+
+Maksimum istnieje z uwagi na zwartość.
+Dla zbioru ograniczonego przez \(\|x\|\le M\) mamy
+\[
+ |h_K(p)-h_K(q)|\le M\|p-q\|.
+\]
+Istotnie \(p^Tx=q^Tx+(p-q)^Tx\le h_K(q)+M\|p-q\|\);
+maksymalizujemy względem \(x\) i zamieniamy \(p,q\).
+Z definicji wynikają również dodatnia jednorodność
+dla mnożników nieujemnych i subaddytywność.
+
+\begin{stwierdzenie}[Rachunek funkcji podporowych]
+\label{prop:ts15-support-calc}
+Dla niepustych zwartych zbiorów i macierzy \(M\)
+o odpowiednim rozmiarze zachodzą
+\[
+ h_{K+L}(p)=h_K(p)+h_L(p),\qquad
+ h_{MK}(p)=h_K(M^Tp),\qquad
+ h_{a+K}(p)=p^Ta+h_K(p).
+\]
+Jeżeli \(U\) jest zwarty, to zatem
+\[
+ h_{\mathcal R_N(x_0;U)}(p)=
+ p^TA^Nx_0+\sum_{j=0}^{N-1}h_U(B^T(A^j)^Tp).
+\]
+\end{stwierdzenie}
+\begin{proof}
+Maksymalizując \(p^T(x+y)=p^Tx+p^Ty\) dla niezależnych
+\(x\in K\), \(y\in L\), otrzymujemy sumę dwóch
+maksimów. Równości
+\(p^TMx=(M^Tp)^Tx\) i \(p^T(a+x)=p^Ta+p^Tx\)
+dają pozostałe dwa wzory. Kolejno stosujemy je
+do postaci z Twierdzenia~\ref{thm:ts15-minkowski}.
+\end{proof}
+
+\begin{lemat}[Charakteryzacja zbioru wypukłego przez funkcję podporową]
+\label{lem:ts15-support-separation}
+Jeżeli \(K\subset\mathbb R^d\) jest niepustym,
+zwartym i wypukłym zbiorem, to
+\[
+ K=\{z\in\mathbb R^d:\ p^Tz\le h_K(p)
+                 \text{ dla wszystkich }p\in\mathbb R^d\}.
+\]
+\end{lemat}
+\begin{proof}
+Dla \(z\in K\) nierówności wynikają z definicji.
+Niech \(z\notin K\). Dzięki zwartości istnieje
+\(x_*\in K\) minimalizujący \(\|z-x\|\).
+Dla każdego \(x\in K\) odcinek
+\(x_*+t(x-x_*)\), \(t\in[0,1]\), należy do \(K\).
+Funkcja kwadratu odległości od \(z\) na tym odcinku
+ma minimum przy \(t=0\), więc jej pochodna prawostronna
+jest nieujemna:
+\[
+ -2(z-x_*)^T(x-x_*)\ge0.
+\]
+Oznaczając \(p=z-x_*\ne0\), dostajemy
+\(p^Tx\le p^Tx_*\) dla każdego \(x\in K\).
+Wobec tego \(h_K(p)=p^Tx_*\), podczas gdy
+\(p^Tz=p^Tx_*+\|z-x_*\|^2>h_K(p)\).
+Zatem punkt spoza \(K\) nie spełnia jednej z nierówności.
+\end{proof}
+
+\begin{wniosek}[Kryterium osiągalności przy wypukłych ograniczeniach]
+\label{cor:ts15-reach-criterion}
+Jeśli \(U\) jest niepusty, zwarty i wypukły, to
+\(z\in\mathcal R_N(x_0;U)\) dokładnie wtedy, gdy
+dla każdego \(p\in\mathbb R^n\)
+\[
+ p^T(z-A^Nx_0)\le
+ \sum_{j=0}^{N-1}h_U(B^T(A^j)^Tp).
+\]
+\end{wniosek}
+\begin{proof}
+Z Twierdzenia~\ref{thm:ts15-minkowski} zbiór
+\(\mathcal R_N\) jest niepusty, zwarty i wypukły.
+Podstawiamy jego funkcję podporową ze
+Stwierdzenia~\ref{prop:ts15-support-calc} do
+Lematu~\ref{lem:ts15-support-separation}.
+\end{proof}
+
+Wypukłość jest istotna: dla \(U=\{-1,1\}\),
+\(A=B=1\), \(x_0=0\), \(N=1\), funkcja podporowa
+zbioru osiągalnego wynosi \(|p|\), ale nierówności
+podporowe opisują cały przedział \([-1,1]\), a nie
+dwupunktowy zbiór \(\{-1,1\}\).
+
+\begin{definicja}[Zonotop]
+\label{def:ts15-zonotope}
+Zonotopem w \(\mathbb R^n\) nazywamy zbiór postaci
+\[
+ Z=c+\left\{\sum_{j=1}^q\alpha_jg_j:
+         -1\le\alpha_j\le1\right\},
+\]
+gdzie \(c,g_1,\ldots,g_q\in\mathbb R^n\) i
+\(q\in\mathbb N_0\). Wektory \(g_j\) nazywamy
+generatorami, a \(c\) środkiem zonotopu.
+\end{definicja}
+
+Zonotop jest zwartym wypukłym wielościanem ograniczonym
+(otoczką wypukłą skończenie wielu punktów), ponieważ
+jest obrazem afinicznym kostki. Może być niższego wymiaru.
+Jego funkcja podporowa wynosi
+\[
+ h_Z(p)=p^Tc+\sum_{j=1}^q|p^Tg_j|,
+\]
+gdyż każda \(\alpha_j\) może niezależnie przyjąć znak
+\(p^Tg_j\), a w razie zera dowolną dopuszczalną wartość.
+Jeżeli \(U=u_c+G[-1,1]^q\), \(G\in\mathbb R^{m\times q}\),
+to \(\mathcal R_N(x_0;U)\) jest zonotopem o środku
+\(A^Nx_0+\sum_{j=0}^{N-1}A^jBu_c\) i generatorach
+wyznaczonych przez kolumny macierzy
+\(B G,ABG,\ldots,A^{N-1}BG\).
+Wynika to z postaci Minkowskiego.
+
+\begin{przyklad}[Osiągalność dwóch i trzech kroków]
+\label{prz:ts15-zonotope}
+Rozważmy dokładny model podwójnego całkowania
+z Przykładu~\ref{prz:ts14-double-integrator} dla \(h=1\),
+\[
+ A=\begin{pmatrix}1&1\\0&1\end{pmatrix},\qquad
+ B=\begin{pmatrix}1/2\\1\end{pmatrix},\quad
+ x_0=0,\quad U=[-1,1].
+\]
+Generatory dla dwóch kroków to \(B=(1/2,1)^T\)
+oraz \(AB=(3/2,1)^T\). Ich wyznacznik wynosi \(-1\),
+więc tworzą niezdegenerowany równoległobok
+o wierzchołkach \((2,2),(1,0),(-2,-2),(-1,0)\).
+Pole wynosi \(4|\det[B,AB]|=4\) (miara Lebesgue'a
+dwuwymiarowa w standardowych współrzędnych).
+Dla trzech kroków dodatkowy generator to
+\(A^2B=(5/2,1)^T\). Zbiór jest sześciokątem o wierzchołkach
+\[
+ (9/2,3),\ (7/2,1),\ (1/2,-1),\ (-9/2,-3),\
+ (-7/2,-1),\ (-1/2,1).
+\]
+Aby to sprawdzić, bierzemy obrazy ośmiu wierzchołków
+kostki \([-1,1]^3\). Sześć wymienionych punktów tworzy
+wypukły sześciokąt: jego dwie łamane od jednego skrajnego
+punktu do drugiego nie przecinają się, a wyznaczniki
+kolejnych wektorów boków są ściśle ujemne.
+Pozostałe dwa punkty
+\((3/2,1)\), \((-3/2,-1)\) należą do jego wnętrza
+lub brzegu: są środkami odcinków łączących odpowiednio
+\((-1/2,1)\) z \((7/2,1)\) oraz ich punkty przeciwne.
+Zatem otoczka wypukła obrazów kostki jest tym sześciokątem.
+Rysunek~\ref{fig:ts15-zonotopes} pokazuje wzrost zbioru
+przy dodaniu kolejnego kroku.
+\end{przyklad}
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[x=1.05cm,y=1.05cm,>=Latex,font=\small]
+ \draw[->,gray!80] (-5.1,0)--(5.2,0) node[right] {$x_1$};
+ \draw[->,gray!80] (0,-3.35)--(0,3.55) node[above] {$x_2$};
+ \filldraw[fill=blue!12,draw=blue!75!black,thick]
+ (4.5,3)--(3.5,1)--(.5,-1)--(-4.5,-3)--(-3.5,-1)--(-.5,1)--cycle;
+ \filldraw[fill=orange!26,draw=orange!85!black,thick]
+ (2,2)--(1,0)--(-2,-2)--(-1,0)--cycle;
+ \foreach \x in {-4,-2,2,4}{\node[below] at (\x,0) {$\x$};}
+ \foreach \y in {-3,-2,2,3}{\node[left] at (0,\y) {$\y$};}
+ \node[orange!85!black,fill=white,inner sep=2pt] at (1.3,1.3) {$N=2$};
+ \node[blue!75!black,fill=white,inner sep=2pt] at (3.15,2.4) {$N=3$};
+\end{tikzpicture}
+\caption{Zbiory osiągalne z zera dla podwójnego całkowania
+przy sterowaniach \(|u_k|\le1\), po dwóch i trzech krokach.}
+\label{fig:ts15-zonotopes}
+\end{figure}
+
+\section{Ciągły zbiór osiągalny i jego zwartość}
+\label{sec:ts15-continuous}
+
+Niech \(T>0\). Odtąd zakładamy, że \(U\) jest niepustym,
+zwartym i wypukłym podzbiorem \(\mathbb R^m\).
+Sterowania dopuszczalne w czasie ciągłym są mierzalnymi
+funkcjami \(u:[0,T]\to\mathbb R^m\), spełniającymi
+\(u(t)\in U\) niemal wszędzie względem jednowymiarowej
+miary Lebesgue'a \(\lambda_1\).
+Utożsamiamy funkcje równe niemal wszędzie.
+Ze zwartości \(U\) wszystkie takie funkcje są
+zasadniczo ograniczone, a więc należą do
+\(L^2([0,T],\lambda_1;\mathbb R^m)\).
+Stan opisujemy wzorem
+\[
+ x_u(t)=e^{tA}x_0+
+   \int_{[0,t]} e^{(t-s)A}Bu(s)\,\mathrm d\lambda_1(s),
+ \qquad 0\le t\le T.
+\]
+Całka Lebesgue'a jest liczona współczynnikowo
+(wektorowo w skończonym wymiarze).
+Po zapisaniu podcałkowej funkcji jako
+\(e^{tA} e^{-sA}Bu(s)\) twierdzenie o pochodnej
+funkcji absolutnie ciągłej pokazuje, że \(x_u\)
+jest absolutnie ciągła, spełnia równanie stanu
+niemal wszędzie i warunek początkowy.
+Odwrotnie pomnożenie dowolnego absolutnie ciągłego
+rozwiązania przez \(e^{-tA}\) i całkowanie jego
+pochodnej daje ten sam wzór, a więc jednoznaczność.
+
+\begin{definicja}[Ciągły zbiór osiągalny]
+\label{def:ts15-cont-reachable}
+Oznaczmy przez
+\[
+ \mathcal U_T=\{u\in L^2([0,T],\lambda_1;\mathbb R^m):
+                     u(t)\in U\text{ niemal wszędzie}\}
+\]
+zbiór dopuszczalnych sterowań. Zbiór stanów osiągalnych
+w chwili \(T\) to
+\[
+ \mathcal R_T^{\rm c}(x_0;U)=
+ \{x_u(T):u\in\mathcal U_T\}.
+\]
+\end{definicja}
+
+\begin{lemat}[Słaba zwartość ciągowa sterowań dopuszczalnych]
+\label{lem:ts15-weak-compact}
+Każdy ciąg w \(\mathcal U_T\) ma podciąg słabo zbieżny
+w przestrzeni Hilberta
+\(\mathcal H=L^2([0,T],\lambda_1;\mathbb R^m)\)
+do elementu \(\mathcal U_T\).
+\end{lemat}
+\begin{proof}
+Niech \(M=\max_{v\in U}\|v\|\).
+Dla każdego \(u\in\mathcal U_T\) mamy
+\(\|u\|_{\mathcal H}\le M\sqrt{T}\).
+Rozważmy dowolny ciąg \((u_j)\) i domkniętą otoczkę liniową
+jego wyrazów w \(\mathcal H\).
+Jest to ośrodkowa podprzestrzeń Hilberta:
+skończone kombinacje wymierne wyrazów ciągu tworzą
+w niej przeliczalny zbiór gęsty. Wybierzmy jej
+skończoną lub przeliczalną bazę ortonormalną
+\((e_l)\) przez ortonormalizację ciągu rozpinającego.
+Jeżeli podprzestrzeń jest zerowa, teza jest oczywista.
+
+Każdy ciąg współczynników
+\((\langle u_j,e_l\rangle_{\mathcal H})_j\)
+jest ograniczony. Metodą kolejnych podciągów i
+wyboru przekątniowego (dla skończonej bazy wystarcza
+skończenie wiele wyborów) otrzymujemy podciąg
+\((u_{j_k})\), którego współczynniki zbiegają
+dla wszystkich \(l\) do pewnych \(a_l\in\mathbb R\).
+Nierówność Bessela i przejście do granicy w każdej
+skończonej sumie dają
+\[
+ \sum_l |a_l|^2\le M^2T.
+\]
+Szereg \(u=\sum_l a_l e_l\) zbiega więc w normie.
+Dla skończonych kombinacji \(e_l\) zbieżność iloczynów
+skalarnych wynika z wyboru podciągu. Rozszerzamy ją
+przez gęstość oraz wspólne ograniczenie norm do
+całej podprzestrzeni. Dla dowolnego testu w \(\mathcal H\)
+rzut ortogonalny na tę domkniętą podprzestrzeń
+nie zmienia iloczynu skalarnego z \(u_{j_k}\) ani \(u\).
+Otrzymujemy zatem słabą zbieżność w całej przestrzeni.
+
+Pozostaje dowieść, że \(u\in\mathcal U_T\).
+Dla \(p\in\mathbb Q^m\) i dowolnego mierzalnego
+\(E\subset[0,T]\), funkcja \(\chi_Ep\) należy do \(\mathcal H\).
+Ze słabej zbieżności wynika
+\[
+ \int_E p^Tu(s)\,\mathrm d\lambda_1(s)
+ =\lim_{k\to\infty}
+ \int_E p^Tu_{j_k}(s)\,\mathrm d\lambda_1(s)
+ \le h_U(p)\lambda_1(E).
+\]
+Gdyby \(p^Tu(s)>h_U(p)\) na zbiorze dodatniej miary,
+istniałby zbiór dodatniej miary, na którym różnica
+jest co najmniej \(1/l\) dla pewnego \(l\ge1\),
+co przeczyłoby tej nierówności.
+Zatem dla każdego wymiernego \(p\) nierówność
+\(p^Tu(s)\le h_U(p)\) zachodzi niemal wszędzie.
+Przecinamy przeliczalnie wiele zbiorów pełnej miary.
+Na tym wspólnym zbiorze nierówności zachodzą dla
+wszystkich \(p\in\mathbb R^m\) przez gęstość i
+ciągłość funkcji podporowej.
+Lemat~\ref{lem:ts15-support-separation} dla wypukłego
+zbioru \(U\) daje \(u(s)\in U\) niemal wszędzie.
+\end{proof}
+
+\begin{twierdzenie}[Zwartość i wypukłość ciągłego zbioru osiągalnego]
+\label{thm:ts15-cont-compact}
+Dla niepustego, zwartego i wypukłego \(U\)
+zbiór \(\mathcal R_T^{\rm c}(x_0;U)\) jest niepusty,
+zwarty i wypukły.
+\end{twierdzenie}
+\begin{proof}
+Sterowanie stałe o wartości wybranej z \(U\)
+jest dopuszczalne, co daje niepustość.
+Wypukłość wynika z wypukłości \(\mathcal U_T\) i
+afiniczności odwzorowania \(u\mapsto x_u(T)\).
+Rozważmy ciąg \((z_j)\) w zbiorze osiągalnym.
+Wybierzmy dla każdego wyrazu dopuszczalne sterowanie
+\(u_j\) takie, że \(x_{u_j}(T)=z_j\).
+Z Lematu~\ref{lem:ts15-weak-compact} istnieje
+podciąg \(u_{j_k}\) słabo zbieżny do \(u\in\mathcal U_T\).
+Dla każdego \(p\in\mathbb R^n\) funkcja
+\(s\mapsto B^Te^{(T-s)A^T}p\) jest ciągła na
+\([0,T]\) i należy do \(\mathcal H\), więc
+\[
+ p^T(z_{j_k}-e^{TA}x_0)
+ =\int_{[0,T]}
+ (B^Te^{(T-s)A^T}p)^Tu_{j_k}(s)\,\mathrm d\lambda_1(s)
+ \longrightarrow p^T(x_u(T)-e^{TA}x_0).
+\]
+Biorąc kolejno wektory standardowej bazy \(\mathbb R^n\),
+dostajemy zbieżność w normie
+\(z_{j_k}\to x_u(T)\in\mathcal R_T^{\rm c}(x_0;U)\).
+W skończenie wymiarowej przestrzeni euklidesowej
+zwartość ciągowa oznacza zwartość.
+\end{proof}
+
+\section{Funkcja podporowa ciągłego zbioru osiągalnego}
+\label{sec:ts15-cont-support}
+
+\begin{twierdzenie}[Dokładna formuła podporowa w czasie ciągłym]
+\label{thm:ts15-cont-support}
+Dla każdego \(p\in\mathbb R^n\) zachodzi
+\[
+ h_{\mathcal R_T^{\rm c}(x_0;U)}(p)=
+ p^Te^{TA}x_0+\int_{[0,T]}
+ h_U(B^Te^{(T-s)A^T}p)\,\mathrm d\lambda_1(s).
+\]
+\end{twierdzenie}
+\begin{proof}
+Niech \(q(s)=B^Te^{(T-s)A^T}p\).
+Z definicji funkcji podporowej dla dowolnego
+\(u\in\mathcal U_T\) mamy
+\(q(s)^Tu(s)\le h_U(q(s))\) niemal wszędzie.
+Całkowanie daje górne oszacowanie dla wszystkich
+\(p^Tx_u(T)\). Pozostaje wykazać, że wartość
+po prawej nie jest zbyt duża.
+
+Niech \(\varepsilon>0\).
+Zwartość \(U\) zapewnia istnienie skończonej
+\(\varepsilon\)-sieci \(v_1,\ldots,v_l\) złożonej
+z punktów \(U\). Dla danego \(s\) wybieramy
+najmniejszy indeks \(j\), dla którego
+\(q(s)^Tv_j\) osiąga maksimum po tej liście.
+Każdy zbiór punktów \(s\) przypisanych konkretnemu
+indeksowi jest mierzalny: jest określony
+skończenie wieloma słabymi lub ścisłymi nierównościami
+ciągłych funkcji \(q(s)^Tv_i\).
+Otrzymujemy zatem dopuszczalną, mierzalną funkcję
+\(u_\varepsilon(s)=v_{j(s)}\).
+Dla ustalonego \(s\) wybierzmy punkt maksymalizujący
+\(q(s)^Tv\) na \(U\), a następnie punkt sieci
+w odległości co najwyżej \(\varepsilon\).
+Dostajemy
+\[
+ q(s)^Tu_\varepsilon(s)
+ =\max_{1\le j\le l}q(s)^Tv_j
+ \ge h_U(q(s))-\varepsilon\|q(s)\|.
+\]
+Po całkowaniu
+\[
+ 0\le \int_{[0,T]}h_U(q(s))\,\mathrm d\lambda_1(s)
+       -\int_{[0,T]}q(s)^Tu_\varepsilon(s)\,
+                          \mathrm d\lambda_1(s)
+ \le\varepsilon\int_{[0,T]}\|q(s)\|\,\mathrm d\lambda_1(s).
+\]
+Ostatnia całka jest skończona z uwagi na ciągłość
+\(q\). Gdy \(\varepsilon\downarrow0\), można zatem
+przybliżyć górne oszacowanie dowolnie dokładnie.
+Ze zwartości zbioru osiągalnego, wykazanej w
+Twierdzeniu~\ref{thm:ts15-cont-compact}, maksimum
+funkcji liniowej jest osiągane. Równość wynika
+z porównania obu oszacowań.
+\end{proof}
+
+Przez ciągłość \(h_U\) i \(q\) całka z funkcji
+podporowej w tym twierdzeniu może być równoważnie
+rozumiana jako klasyczna całka Riemanna względem \(s\)
+na \([0,T]\). Natomiast dla dowolnego mierzalnego
+sterowania w rachunku stanu posługujemy się całką
+Lebesgue'a.
+
+\begin{wniosek}[Całkowe kryterium osiągalności]
+\label{cor:ts15-cont-criterion}
+Punkt \(z\) należy do \(\mathcal R_T^{\rm c}(x_0;U)\)
+dokładnie wtedy, gdy dla każdego \(p\in\mathbb R^n\)
+\[
+ p^T(z-e^{TA}x_0)\le
+ \int_{[0,T]}h_U(B^Te^{(T-s)A^T}p)\,\mathrm d\lambda_1(s).
+\]
+\end{wniosek}
+\begin{proof}
+Stosujemy Lemat~\ref{lem:ts15-support-separation} do
+niepustego, zwartego i wypukłego zbioru osiągalnego,
+podstawiając wzór z Twierdzenia~\ref{thm:ts15-cont-support}.
+\end{proof}
+
+\begin{przyklad}[Dokładne zbiory osiągalne dla równania skalarnego]
+\label{prz:ts15-scalar}
+Niech \(\dot x=ax+u\), \(a\in\mathbb R\), \(U=[-1,1]\).
+Ponieważ \(h_U(q)=|q|\), dla \(p\in\mathbb R\)
+otrzymujemy ze wzoru podporowego
+\[
+ h_{\mathcal R_T^{\rm c}}(p)=p e^{aT}x_0+
+ |p|\int_0^T e^{(T-s)a}\,\mathrm ds.
+\]
+Zatem
+\[
+ \mathcal R_T^{\rm c}(x_0;[-1,1])
+ =[e^{aT}x_0-r_T,e^{aT}x_0+r_T],\quad
+ r_T=\begin{cases}(e^{aT}-1)/a,&a\ne0,\\T,&a=0.
+ \end{cases}
+\]
+Można to bezpośrednio sprawdzić, wybierając stałe
+sterowanie \(u(t)=c\in[-1,1]\); otrzymujemy cały
+podany przedział. Dla \(a<0\) przy stanie początkowym
+0 promień dąży do \(1/|a|\), więc nawet przy
+dowolnie długim skończonym czasie stany o normie
+większej od tej wartości są niedostępne.
+\end{przyklad}
+
+\begin{przyklad}[Dokładna granica zbioru osiągalnego dla podwójnego całkowania]
+\label{prz:ts15-cont-double}
+Niech \(\dot x_1=x_2\), \(\dot x_2=u\),
+\(x(0)=0\), \(|u(t)|\le1\) niemal wszędzie na \([0,1]\).
+Ze wzoru zmienności stałych dostajemy
+\[
+ v:=x_2(1)=\int_{[0,1]}u(s)\,\mathrm d\lambda_1(s),
+ \qquad
+ x_1(1)=\int_{[0,1]}(1-s)u(s)\,\mathrm d\lambda_1(s).
+\]
+Oczywiście \(-1\le v\le1\). Dla ustalonego \(v\)
+połóżmy \(\tau=(1+v)/2\) i wybierzmy sterowanie
+\(u_+(s)=1\) dla \(s<\tau\), \(u_+(s)=-1\) dla
+\(s>\tau\), z dowolną dopuszczalną wartością w punkcie
+przełączenia. Wtedy jego całka równa jest \(v\).
+Jeśli inne sterowanie \(u\) ma tę samą całkę, to
+\[
+ \int_{[0,1]}(1-s)(u(s)-u_+(s))\,\mathrm d\lambda_1(s)
+ =\int_{[0,1]}(\tau-s)(u(s)-u_+(s))\,\mathrm d\lambda_1(s)
+ \le0 .
+\]
+Równość całek wynika z zerowania całki różnicy
+sterowań, a nierówność ze znaku iloczynu: przed
+\(\tau\) pierwszy czynnik jest nieujemny, a drugi
+niedodatni, po \(\tau\) znaki są przeciwne.
+Maksymalne \(x_1(1)\) dla danego \(v\) wynosi więc
+\[
+ \int_0^\tau(1-s)\,\mathrm ds-\int_\tau^1(1-s)\,\mathrm ds
+ =2\tau-\tau^2-\tfrac12=\tfrac14+\tfrac v2-\tfrac{v^2}4.
+\]
+Minimum przez symetrię \(u\mapsto-u\) to
+\(-\tfrac14+\tfrac v2+\tfrac{v^2}4\).
+Kombinacje wypukłe dwóch osiągających te skrajności
+sterowań mają nadal tę samą całkę \(v\) i wypełniają
+cały przedział wartości \(x_1(1)\).
+Zbiór osiągalny jest dokładnie równy
+\[
+ \left\{(x,v): -1\le v\le1,\quad
+ -\tfrac14+\tfrac v2+\tfrac{v^2}4\le x\le
+ \tfrac14+\tfrac v2-\tfrac{v^2}4\right\}.
+\]
+W przeciwieństwie do przykładu dyskretnego z pudełkowymi
+ograniczeniami brzeg zawiera łuki parabol.
+\end{przyklad}
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[x=4.5cm,y=1.65cm,>=Latex,font=\small]
+ \draw[->,gray!80] (-.78,0)--(.78,0) node[right] {$x_1$};
+ \draw[->,gray!80] (0,-1.2)--(0,1.3) node[above] {$x_2$};
+ \fill[blue!15]
+   plot[domain=-1:1,samples=101] ({.25+\x/2-\x^2/4},{\x})
+   -- plot[domain=1:-1,samples=101] ({-.25+\x/2+\x^2/4},{\x}) -- cycle;
+ \draw[blue!75!black,thick,domain=-1:1,samples=101]
+   plot ({.25+\x/2-\x^2/4},{\x});
+ \draw[blue!75!black,thick,domain=-1:1,samples=101]
+   plot ({-.25+\x/2+\x^2/4},{\x});
+ \foreach \y in {-1,1}{\fill ({\y/2},\y) circle[radius=1.4pt];}
+ \node[left] at (0,1) {$1$};
+ \node[right] at (0,-1) {$-1$};
+ \node[below] at (-.25,0) {$-1/4$};
+ \node[below] at (.25,0) {$1/4$};
+ \draw[dashed,gray] (-.5,-1)--(0,-1) (0,1)--(.5,1);
+\end{tikzpicture}
+\caption{Ciągły zbiór osiągalny podwójnego całkowania dla
+\(T=1\) i \(|u(t)|\le1\). Brzeg tworzą dwie parabole
+obliczone w Przykładzie~\ref{prz:ts15-cont-double}.}
+\label{fig:ts15-cont-double}
+\end{figure}
+
+\section{Wnętrze zbioru osiągalnego a sterowalność}
+\label{sec:ts15-interior}
+
+Załóżmy teraz, że \(U\) zawiera kulę domkniętą
+\(\{v\in\mathbb R^m:\|v\|\le\delta\}\) dla pewnego
+\(\delta>0\). Ograniczony zbiór osiągalny nie może być
+całą przestrzenią w skończonym czasie, ale może
+zawierać otoczenie punktu odpowiadającego zerowemu
+sterowaniu.
+
+\begin{twierdzenie}[Sterowalność i wnętrze zbioru osiągalnego]
+\label{thm:ts15-interior}
+Niech \(U\) będzie niepusty, zwarty, wypukły i niech
+zawiera opisaną kulę.
+\begin{enumerate}
+ \item Dla \(N\ge1\) punkt \(A^Nx_0\) należy do
+ wnętrza \(\mathcal R_N(x_0;U)\) dokładnie wtedy, gdy
+ \[
+ \operatorname{rank}[B,AB,\ldots,A^{N-1}B]=n .
+ \]
+ \item Dla \(T>0\) punkt \(e^{TA}x_0\) należy do
+ wnętrza \(\mathcal R_T^{\rm c}(x_0;U)\) dokładnie wtedy,
+ gdy para \((A,B)\) jest sterowalna.
+\end{enumerate}
+\end{twierdzenie}
+\begin{proof}
+Dzięki translacji możemy badać zbiory osiągalne
+od 0. Ponieważ \(U\) zawiera kulę o promieniu \(\delta\),
+dla każdego \(q\in\mathbb R^m\) mamy
+\(h_U(q)\ge\delta\|q\|\).
+
+W czasie dyskretnym ze
+Stwierdzenia~\ref{prop:ts15-support-calc}
+\[
+ h_{\mathcal R_N(0;U)}(p)\ge
+ \delta\sum_{j=0}^{N-1}\|B^T(A^j)^Tp\|.
+\]
+Jeśli macierz sterowalności na tym horyzoncie ma
+pełny rząd, suma po prawej jest dodatnia dla każdego
+\(p\ne0\): jej zerowanie oznaczałoby, że \(p\) jest
+ortogonalny do wszystkich kolumn tej macierzy.
+Ciągła funkcja po prawej osiąga dodatnie minimum
+\(r>0\) na zwartej sferze jednostkowej.
+Dodatnia jednorodność daje
+\(h_{\mathcal R_N(0;U)}(p)\ge r\|p\|\) dla wszystkich
+\(p\). Jeśli \(\|z\|\le r\), to
+\(p^Tz\le r\|p\|\le h_{\mathcal R_N(0;U)}(p)\).
+Z Lematu~\ref{lem:ts15-support-separation} kula
+o promieniu \(r\) zawiera się w zbiorze osiągalnym.
+Jeśli rząd nie jest pełny, wszystkie stany z tego
+zbioru leżą w jego właściwej podprzestrzeni liniowej
+rozpiętej przez kolumny \(B,\ldots,A^{N-1}B\).
+Nie może ona zawierać otoczenia 0.
+
+W czasie ciągłym Twierdzenie~\ref{thm:ts15-cont-support}
+daje
+\[
+ h_{\mathcal R_T^{\rm c}(0;U)}(p)\ge
+ \delta\int_0^T\|B^Te^{tA^T}p\|\,\mathrm dt,
+\]
+gdzie dokonaliśmy podstawienia \(t=T-s\)
+i skorzystaliśmy z ciągłości funkcji podcałkowej.
+Jeżeli para \((A,B)\) jest sterowalna, jej gramian
+na \([0,T]\) jest dodatnio określony z
+Twierdzenia~\ref{thm:lin25-gramian}. Dla \(p\ne0\)
+mamy więc
+\[
+ \int_0^T\|B^Te^{tA^T}p\|^2\,\mathrm dt>0,
+\]
+stąd również całka normy jest ściśle dodatnia.
+Zależność prawej strony pierwszej nierówności od
+\(p\) jest ciągła, np. z nierówności trójkąta i
+ograniczenia normy macierzy na \([0,T]\).
+Ponownie bierzemy jej dodatnie minimum na sferze
+i przez lemat podporowy otrzymujemy kulę w zbiorze
+osiągalnym.
+Jeżeli para nie jest sterowalna, istnieje niezerowy
+\(p\) w jądrze gramianu; ciągła nieujemna funkcja
+\(t\mapsto\|B^Te^{tA^T}p\|^2\) ma wtedy całkę 0,
+więc znika dla każdego \(t\in[0,T]\).
+W konsekwencji każdy stan osiągalny od 0 spełnia
+\(p^Tx_u(T)=0\), a zbiór nie zawiera otoczenia 0.
+\end{proof}
+
+Wprawdzie sterowalność z nieograniczonym wejściem
+gwarantuje zatem lokalną osiągalność, nie daje
+globalnego promienia dostępnego przy danym \(U\)
+i czasie. W dowodzie promień jest określony przez
+minimum funkcji podporowej na sferze. Inne oszacowania,
+np. z wykorzystaniem ograniczenia energii i gramianu,
+pełnią uzupełniającą rolę.
+
+\section{Ograniczenia stanu i rekurencje zbiorowe}
+\label{sec:ts15-state-constraints}
+
+Niech oprócz \(u_k\in U\) wymagamy \(x_k\in X\),
+gdzie \(X\subset\mathbb R^n\) jest dopuszczalnym
+zbiorem stanów, dla wszystkich rozpatrywanych chwil
+łącznie z początkową i końcową. Niech
+\(G\subset X\) oznacza zbiór docelowy.
+
+\begin{twierdzenie}[Dokładna rekurencja osiągalności w przód]
+\label{thm:ts15-forward}
+Zdefiniujmy
+\[
+ F_0=\{x_0\}\cap X,\qquad
+ F_{k+1}=(AF_k+BU)\cap X,\quad k\ge0.
+\]
+Wtedy \(F_k\) jest dokładnie zbiorem stanów osiągalnych
+po \(k\) krokach przy zachowaniu obu ograniczeń.
+Jeżeli \(U\) jest zwarty, a \(X\) domknięty,
+każdy \(F_k\) jest zwarty (dopuszczamy też zbiór
+pusty). Jeżeli oba zbiory są wypukłe, każdy \(F_k\)
+jest wypukły.
+\end{twierdzenie}
+\begin{proof}
+Początkowy stan musi należeć do \(X\); stąd definicja
+\(F_0\). Załóżmy tezę dla \(k\). Dopuszczalny
+stan w kolejnym kroku ma postać \(Ax+Bu\) z
+\(x\in F_k\), \(u\in U\) i musi należeć do \(X\).
+Z drugiej strony każdy taki \(x\in F_k\) jest
+osiągnięty przez pewien dopuszczalny przebieg, który
+można przedłużyć o wybrane \(u\), gdy \(Ax+Bu\in X\).
+Jest to dokładnie rekurencja. Indukcja daje tezę.
+Obraz ciągły zwartego zbioru i skończona suma
+Minkowskiego zbiorów zwartych są zwarte; przecięcie
+ze zbiorem domkniętym zachowuje zwartość.
+Obraz liniowy, suma Minkowskiego i przecięcie
+zachowują także wypukłość.
+\end{proof}
+
+\begin{twierdzenie}[Dokładna rekurencja osiągalności wstecz]
+\label{thm:ts15-backward}
+Niech
+\[
+ K_0=G,\qquad
+ K_{j+1}=X\cap A^{-1}(K_j+(-BU)),\quad j\ge0,
+\]
+gdzie \(A^{-1}(L)=\{x\in\mathbb R^n:Ax\in L\}\)
+oznacza przeciwobraz, także gdy \(A\) nie jest odwracalna.
+Wtedy \(K_j\) jest dokładnie zbiorem stanów w \(X\),
+z których można dotrzeć do \(G\) w \(j\) krokach,
+zachowując ograniczenia.
+Jeżeli \(X,U,G\) są zwarte, wszystkie \(K_j\)
+są zwarte. Jeżeli te zbiory są wypukłe, wszystkie
+\(K_j\) są wypukłe.
+\end{twierdzenie}
+\begin{proof}
+Dla \(j=0\) stan musi należeć do \(G\subset X\).
+Dla \(j+1\) kroków wybieramy najpierw \(u\in U\)
+tak, by \(Ax+Bu\in K_j\). Jest to możliwe
+dokładnie wtedy, gdy istnieją \(y\in K_j\),
+\(u\in U\) takie, że \(Ax=y-Bu\), czyli
+\(Ax\in K_j+(-BU)\). Dodatkowo \(x\in X\).
+Założenie indukcyjne pozwala przedłużyć pierwszy
+krok o pozostałe \(j\). Każdy dopuszczalny przebieg
+do \(G\) musi spełniać ten warunek, więc otrzymujemy
+równoważność.
+Dla zbiorów zwartych \(K_j+(-BU)\) jest zwarty,
+zatem jego przeciwobraz przez ciągłe odwzorowanie
+\(A\) jest domknięty. Przecięcie ze zwartym \(X\)
+jest zwarte nawet dla osobliwej macierzy \(A\).
+Przeciwobrazy i przecięcia zbiorów wypukłych przez
+odwzorowania liniowe, podobnie jak ich sumy,
+są wypukłe.
+\end{proof}
+
+Wyrażenie \(K_j+(-BU)\) jest sumą Minkowskiego,
+nie różnicą zbiorów ani zbiorem punktów, w których
+wszystkie dopuszczalne sterowania pozostają w \(K_j\).
+Warunek jest egzystencjalny: istnieje dopuszczalne
+sterowanie prowadzące do celu. Problem odporny na
+wszystkie zakłócenia wymaga innego kwantyfikatora.
+
+\begin{przyklad}[Osiągalność ograniczonego przedziału]
+\label{prz:ts15-backward}
+Niech \(x_{k+1}=x_k+u_k\), \(U=[-1,1]\),
+\(X=[0,2]\), \(G=[3/2,2]\).
+Dla rekurencji wstecz mamy
+\[
+ K_0=[3/2,2],\quad
+ K_1=[0,2]\cap[1/2,3]=[1/2,2],\quad
+ K_2=[0,2]\cap[-1/2,3]=[0,2].
+\]
+Stan początkowy \(x_0=0\) nie może osiągnąć celu
+w jednym kroku. W dwóch krokach może to uczynić,
+na przykład dla \(u_0=1\), \(u_1=1/2\);
+cała trajektoria pozostaje w \(X\).
+Z rekurencji w przód mamy \(F_1=[0,1]\),
+\(F_2=[0,2]\) i rzeczywiście
+\(F_1\cap G=\varnothing\), \(F_2\cap G\ne\varnothing\).
+\end{przyklad}
+
+\begin{stwierdzenie}[Zwartość zbioru osiągalnego przy ciągłym ograniczeniu stanu]
+\label{prop:ts15-state-cont}
+Niech \(X\subset\mathbb R^n\) będzie domknięty,
+a \(U\) niepusty, zwarty i wypukły.
+Na horyzoncie \([0,T]\) wymagamy
+\(x_u(t)\in X\) dla każdego \(t\in[0,T]\).
+Zbiór stanów końcowych takich dopuszczalnych trajektorii
+jest zwarty (może być pusty). Jeżeli ponadto \(X\)
+jest wypukły, to jest wypukły.
+\end{stwierdzenie}
+\begin{proof}
+Dla dowolnego ciągu dopuszczalnych trajektorii
+wybieramy ich sterowania \(u_j\in\mathcal U_T\)
+oraz podciąg słabo zbieżny do \(u\in\mathcal U_T\),
+jak w Lemacie~\ref{lem:ts15-weak-compact}.
+Dla każdej ustalonej chwili \(t\in[0,T]\) i każdego
+\(p\in\mathbb R^n\) funkcja
+\[
+ s\longmapsto \chi_{[0,t]}(s)B^Te^{(t-s)A^T}p
+\]
+należy do \(\mathcal H\): jest mierzalna i ograniczona.
+Jak w Twierdzeniu~\ref{thm:ts15-cont-compact},
+dostajemy \(x_{u_{j_k}}(t)\to x_u(t)\).
+Ponieważ wszystkie wyrazy należą do domkniętego
+\(X\), także \(x_u(t)\in X\).
+Powyższe rozumowanie zachodzi dla każdej chwili \(t\)
+z tym samym podciągiem słabo zbieżnym, nie wymaga
+wyboru osobnych podciągów dla kolejnych chwil.
+W szczególności stan końcowy granicznego
+sterowania jest dopuszczalny i ciągowo
+zwarty jest zbiór stanów końcowych.
+Dla wypukłego \(X\) kombinacja wypukła dwóch
+sterowań pozostaje w \(\mathcal U_T\), a odpowiadająca
+jej trajektoria (przy ustalonym stanie początkowym)
+jest kombinacją wypukłą trajektorii składowych.
+Zachowuje więc ograniczenie stanu. Daje to wypukłość
+zbioru stanów końcowych.
+\end{proof}
+
+\section{Podsumowanie}
+\label{sec:ts15-summary}
+
+Zbiór osiągalny przy ograniczonym sterowaniu ma skończony
+rozmiar na skończonym horyzoncie. W przypadku dyskretnym
+jest sumą Minkowskiego obrazów zbioru dopuszczalnych
+sterowań; dla ograniczeń pudełkowych opisuje go
+zonotop. W przypadku ciągłym zwartość wymaga
+rozliczenia całej klasy mierzalnych sterowań,
+a funkcja podporowa jest całką punktowych funkcji
+podporowych. Przy wypukłości kryteria podporowe
+są konieczne i dostateczne. Ograniczenia stanu
+wprowadzamy przez przecięcia zbiorów osiągalnych i
+rekurencje wstecz. Są to podstawy dalszego sterowania
+z ograniczeniami i optymalizacji, gdzie ważna jest
+nie tylko wartość kosztu, lecz także istnienie
+dopuszczalnej trajektorii.

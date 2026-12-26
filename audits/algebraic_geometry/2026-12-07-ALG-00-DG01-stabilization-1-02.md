@@ -1,0 +1,14 @@
+# ALG-00 — pierwsza stabilizacja teorii, sekcje 7–12 (07.12.2026)
+
+Źródło 0e710805ecbbe1d5130cc1f4b23683f2e65dcab4, identyczne z wynikiem poprzedniej partii. Odczyt sześciu sekcji i 16 jawnych dowodów; przykłady i obliczenia wykorzystano z odebranego E3, bez powtarzania.
+
+| Sekcja | Dowody | Wynik i kontrolowane przejścia |
+|---|---:|---|
+| 7. Pierścienie ilorazowe | 5 | PASS. Relacja równoważności, niezależność reprezentantów przy obu działaniach, zachowanie jedynki, jądro rzutu, pierwsze twierdzenie o izomorfizmie (jądro jest ideałem, obraz podpierścieniem, jedyność), odpowiedniość ideałów i obie inkluzje. CRT: element uj+vi daje właściwe klasy dzięki i+j=1; również przypadki ideału całego pierścienia i ilorazu zerowego. |
+| 8. Ideały pierwsze i maksymalne | 3 | PASS. Właściwość zapewnia niezerowy iloraz; kryterium maksymalności z odwracalnością niezerowych klas, pierwszość ideału maksymalnego. Pierwiastnik: poprawny próg m+n-1, również m=1 lub n=1, przemienność potrzebna w rozwinięciu dwumianowym; równoważność z brakiem niezerowych nilpotentów. |
+| 9. Wielomiany | 7 | PASS. Stopień iloczynu w dziedzinie; dzielenie z resztą także przez niezerową stałą i dla f=0, skończoność algorytmu, jedyność. Twierdzenie o czynniku także dla f=0, ograniczenie liczby pierwiastków dla f≠0; indukcja. Główność ideałów, moniczny generator, Bézout (również jeden wielomian zerowy), maksymalność ideału generowanego przez nierozkładalny wielomian. |
+| 10. Wiele zmiennych | 1 | PASS. Ewaluacja zachowuje działania i jedynkę, stałe zapewniają surjekcję, teleskopowanie po zmiennych i różnica potęg dają jądro; dla n=1 pojedynczy składnik. Właściwe użycie kryterium maksymalności; brak nieuprawnionego odwrotnego wniosku nad dowolnym ciałem. |
+| 11. Interpretacja geometryczna | 0 | PASS. Rozróżnienie ilorazu i zbioru punktów, niezerowe nilpotenty i dzielniki zera, dyskretność topologii Zariskiego nad ciałem skończonym; silne twierdzenie Hilberta o zerach wskazane jako późniejszy wynik. |
+| 12. Podsumowanie | 0 | PASS. Diagram opisuje kryteria, nie przypisuje automatycznie pierwszości lub maksymalności dowolnym ideałom; logiczna kolejność dalszych rozdziałów. |
+
+Nie stwierdzono koniecznej korekty. TeX niezmieniony. Kontrola całego źródła: 25 unikalnych etykiet, 14/14 zwykłych wystąpień ref/eqref ma cel lokalny. Odsyłacz AA-11 ma charakter tematyczny, nie jest przesłanką dowodów; nie nadano nowego globalnego PASS resolvera. Pierwsza stabilizacja łącznie 10/13 sekcji (1–3,5,7–12), 19/33 dowodów w czystych sekcjach. Pozostają §13 i ponowny czysty odczyt §4,6 po poprzednich korektach. Druga stabilizacja i sceptyczny odbiór jeszcze nie rozpoczęte. CI nowego źródła: ALG-00 47878870201 in_progress, globalny ALG 47878870303 queued, manifesty 47878870331 queued w chwili kontroli. PDF i formalny DG-01 otwarte; merytoryczny E3 zachowany, techniczna rewalidacja otwarta.

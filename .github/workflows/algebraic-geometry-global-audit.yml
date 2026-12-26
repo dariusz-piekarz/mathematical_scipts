@@ -1,0 +1,99 @@
+name: Algebraic geometry global book and legacy monolith audit
+
+on:
+  push:
+    branches:
+      - biblioteka-matematyczna-iteracja-6
+    paths:
+      - '.github/workflows/algebraic-geometry-global-audit.yml'
+      - 'tools/ci_alg_legacy_scope.py'
+      - '.github/ci-requests/algebraic-geometry-global-audit.json'
+      - 'shared/pl/rozdmuchanie_punktu_normalna.tex'
+      - 'shared/pl/rozdmuchanie_punktu_kohomologia.tex'
+      - 'shared/pl/slabe_twierdzenie_lefschetza.tex'
+      - 'sources/pl/geometria_algebraiczna(1).tex'
+      - 'tools/tests/test_algebraic_geometry_*.py'
+  workflow_dispatch:
+  workflow_call:
+
+jobs:
+  global-algebraic-geometry:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - name: Validate explicit CI request and exact checkout
+        if: github.event_name == 'push'
+        env:
+          CI_BEFORE: ${{ github.event.before }}
+        run: python3 tools/validate_ci_request.py --workflow algebraic-geometry-global-audit --before "$CI_BEFORE" --head "$GITHUB_SHA" --fetch-missing
+      - name: Determine independent canonical and historical PDF scope
+        id: pdf_scope
+        env:
+          CI_BEFORE: ${{ github.event.before }}
+        run: python3 tools/ci_alg_legacy_scope.py --event "$GITHUB_EVENT_NAME" --before "$CI_BEFORE" --head "$GITHUB_SHA" --output "$GITHUB_OUTPUT"
+      - name: Verify the Polish terminology policy
+        run: python3 tools/normalize_polish_terminology.py --check
+      - name: Run all ALG chapter regressions and global sync checks
+        run: python3 -m unittest discover -s tools/tests -p 'test_algebraic_geometry_*.py' -v
+      - name: Prepare legacy monolith driver
+        if: steps.pdf_scope.outputs.legacy == 'true'
+        run: cp 'sources/pl/geometria_algebraiczna(1).tex' books/pl/algebraic_geometry_monolith_audit.tex
+      - name: Compile canonical modular book
+        if: steps.pdf_scope.outputs.canonical == 'true'
+        uses: xu-cheng/latex-action@v3
+        with:
+          root_file: algebraic_geometry.tex
+          working_directory: books/pl
+          args: -pdf -interaction=nonstopmode -halt-on-error -file-line-error
+      - name: Compile legacy monolith independently
+        if: steps.pdf_scope.outputs.legacy == 'true'
+        uses: xu-cheng/latex-action@v3
+        with:
+          root_file: algebraic_geometry_monolith_audit.tex
+          working_directory: books/pl
+          args: -pdf -interaction=nonstopmode -halt-on-error -file-line-error
+      - name: Verify both PDFs and logs
+        if: steps.pdf_scope.outputs.canonical == 'true' || steps.pdf_scope.outputs.legacy == 'true'
+        env:
+          CANONICAL_REQUIRED: ${{ steps.pdf_scope.outputs.canonical }}
+          LEGACY_REQUIRED: ${{ steps.pdf_scope.outputs.legacy }}
+        shell: bash
+        run: |
+          python3 - <<'PY'
+          from pathlib import Path
+          import re
+          import os
+          selected = [name for key, name in (
+              ('CANONICAL_REQUIRED', 'algebraic_geometry'),
+              ('LEGACY_REQUIRED', 'algebraic_geometry_monolith_audit'),
+          ) if os.environ[key] == 'true']
+          assert selected
+          for name in selected:
+              root = Path('books/pl') / name
+              pdf, log = root.with_suffix('.pdf'), root.with_suffix('.log')
+              assert pdf.is_file() and pdf.stat().st_size > 10000, pdf
+              assert log.is_file(), log
+              s = log.read_text(encoding='utf-8', errors='replace')
+              for pattern in (
+                  r'LaTeX Warning: Reference .* undefined',
+                  r'LaTeX Warning: Citation .* undefined',
+                  r'There were undefined references',
+                  r'Rerun to get cross-references right',
+                  r'(?m)^! ',
+              ):
+                  assert not re.search(pattern, s), (name, pattern)
+              print(f'{name}: {pdf.stat().st_size} bytes, reference check PASS')
+          PY
+      - name: Archive both PDFs and logs
+        if: always() && (steps.pdf_scope.outputs.canonical == 'true' || steps.pdf_scope.outputs.legacy == 'true')
+        uses: actions/upload-artifact@v4
+        with:
+          name: algebraic-geometry-global-audit
+          path: |
+            books/pl/algebraic_geometry.pdf
+            books/pl/algebraic_geometry.log
+            books/pl/algebraic_geometry_monolith_audit.pdf
+            books/pl/algebraic_geometry_monolith_audit.log
+          if-no-files-found: warn

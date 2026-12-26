@@ -1,0 +1,681 @@
+% GWY-10
+\chapter{Wielościany i politopy}
+\label{gwy:ch:polyhedra-polytopes}
+
+Zbiory wypukłe opisane skończonymi układami nierówności
+liniowych stanowią podstawową klasę w geometrii kombinatorycznej
+oraz optymalizacji. Równoważnym opisem jest przedstawienie
+zbioru jako sumy otoczki wypukłej skończenie wielu punktów
+oraz stożka generowanego przez skończenie wiele kierunków.
+W tym rozdziale udowodnimy tę równoważność, uwzględniając
+zbiory niższego wymiaru, nieograniczone oraz zawierające proste.
+
+\section{Opisy przez nierówności i generatory}
+
+\begin{definicja}[Wielościan wypukły i politop]
+\label{gwy:def:polyhedron-polytope}
+Niech \(d\geq1\). Wielościanem wypukłym w \(\mathbb R^d\)
+nazywamy dowolny zbiór postaci
+\[
+ P=\{x\in\mathbb R^d:Ax\leq b\},
+ \qquad A\in\mathbb R^{m\times d},\quad b\in\mathbb R^m,
+\]
+gdzie \(m\geq0\) jest całkowite, a nierówności rozumiemy
+współrzędnie. Dla \(m=0\) otrzymujemy całą przestrzeń.
+Dopuszczamy wielościan pusty. Niepusty zbiór postaci
+\(Q=\operatorname{conv}\{v_1,\ldots,v_s\}\), gdzie
+\(s\geq1\) i \(v_i\in\mathbb R^d\), nazywamy politopem.
+Punkty \(v_i\) nie muszą być jego punktami ekstremalnymi.
+Stożkiem wielościennym nazywamy zbiór
+\(K=\{x\in\mathbb R^d:Ax\leq0\}\).
+\end{definicja}
+
+Opis przez nierówności nazywa się także reprezentacją
+\(H\), natomiast opis przez skończenie wiele generatorów
+reprezentacją \(V\) (z uwzględnieniem kierunków stożkowych
+w przypadku nieograniczonym). Nazwy te nie oznaczają,
+że przedstawienia są minimalne ani jednoznaczne.
+W szczególności nie każdy generator ograniczonego
+zbioru jest jego wierzchołkiem. Wymiar wielościanu
+niepustego rozumiemy jako wymiar jego otoczki afinicznej.
+Równanie liniowe można zapisać jako parę przeciwnych
+nierówności, więc definicja obejmuje również wielościany
+leżące w podprzestrzeniach afinicznych.
+
+\begin{przyklad}[Trójkąt i odcinek]
+\label{gwy:ex:polyhedron-representations}
+Rozważmy trójkąt
+\[
+ T=\{(x,y)\in\mathbb R^2:x\geq0,\ y\geq0,\ x+y\leq1\}.
+\]
+Dla każdego \((x,y)\in T\) mamy
+\[
+ (x,y)=(1-x-y)(0,0)+x(1,0)+y(0,1).
+\]
+Współczynniki są nieujemne i sumują się do 1,
+więc \(T\subseteq\operatorname{conv}\{(0,0),(1,0),(0,1)\}\).
+Odwrotna inkluzja zachodzi, gdyż \(T\) jest wypukły
+i zawiera wszystkie trzy punkty. Podobnie
+\[
+ [0,1]\times\{0\}
+ =\{(x,y):0\leq x\leq1,\ y\leq0,\ -y\leq0\}
+ =\operatorname{conv}\{(0,0),(1,0)\}.
+\]
+Odcinek jest wielościanem w \(\mathbb R^2\), lecz ma
+wymiar afiniczny 1 i puste wnętrze w \(\mathbb R^2\).
+\end{przyklad}
+
+\section{Skończenie generowane stożki}
+
+\begin{lemat}[Domkniętość skończenie generowanego stożka]
+\label{gwy:lem:finitely-generated-cone-closed}
+Niech \(S\subseteq\mathbb R^d\) będzie zbiorem skończonym,
+również dopuszczalnie pustym. Stożek \(\operatorname{cone}S\)
+jest domknięty.
+\end{lemat}
+\begin{proof}
+Z Twierdzenia~\ref{gwy:thm:conic-caratheodory} wynika,
+że każdy niezerowy punkt otoczki stożkowej jest
+kombinacją nieujemną pewnego liniowo niezależnego
+podzbioru \(S\). Zatem
+\[
+ \operatorname{cone}S=\{0\}\cup
+ \bigcup_{\substack{F\subseteq S,\ F\ne\varnothing\\
+                         F\text{ liniowo niezależny}}}
+                          \operatorname{cone}F.
+\]
+Dla \(F=\{f_1,\ldots,f_k\}\) złożonego z liniowo
+niezależnych wektorów odwzorowanie
+\[
+ L:\mathbb R^k\to\operatorname{span}F,\qquad
+ L(t)=\sum_{i=1}^{k}t_if_i
+\]
+jest izomorfizmem liniowym skończenie wymiarowych
+przestrzeni, więc zarówno \(L\), jak i \(L^{-1}\) są ciągłe.
+Stąd \(L([0,\infty)^k)=\operatorname{cone}F\) jest
+zbiorem domkniętym w \(\operatorname{span}F\).
+Podprzestrzeń \(\operatorname{span}F\) jest domknięta
+w \(\mathbb R^d\), więc \(\operatorname{cone}F\) również
+jest domknięty w całej przestrzeni. Ponieważ \(S\) jest
+skończony, suma mnogościowa powyżej jest skończona
+oraz zawiera wyłącznie zbiory domknięte. Jest więc
+domknięta. Dla \(S=\varnothing\) otrzymujemy \(\{0\}\).
+\end{proof}
+
+\begin{lemat}[Przecięcie stożka z półprzestrzenią]
+\label{gwy:lem:cone-halfspace-cut}
+Niech \(K=\operatorname{cone}\{v_1,\ldots,v_s\}\)
+w \(\mathbb R^d\), gdzie \(s\geq0\), a
+\(\ell:\mathbb R^d\to\mathbb R\) niech będzie liniowy.
+Przecięcie \(K\cap\{x:\ell(x)\leq0\}\) jest skończenie
+generowanym stożkiem. Możemy przyjąć za generatory
+wszystkie \(v_i\) z \(\ell(v_i)\leq0\) oraz wektory
+\[
+ w_{ij}=\frac{v_i}{\ell(v_i)}+
+             \frac{v_j}{-\ell(v_j)},
+ \qquad \ell(v_i)>0,\quad\ell(v_j)<0.
+\]
+\end{lemat}
+\begin{proof}
+Każdy z wymienionych generatorów należy do \(K\) oraz
+spełnia żądaną nierówność, ponieważ \(\ell(w_{ij})=0\).
+Wystarczy wykazać odwrotną inkluzję.
+Dla dowolnego \(x\in K\cap\{\ell\leq0\}\) istnieją
+\(\lambda_i\geq0\) takie, że \(x=\sum_{i=1}^s\lambda_iv_i\).
+Podzielmy indeksy na zbiory \(I_+,I_0,I_-\), zależnie
+od znaku \(\ell(v_i)\). Niech
+\[
+ a_i=\lambda_i\ell(v_i)\quad(i\in I_+),\qquad
+ b_j=-\lambda_j\ell(v_j)\quad(j\in I_-),
+\]
+\[
+ a=\sum_{i\in I_+}a_i,\qquad b=\sum_{j\in I_-}b_j.
+\]
+Wszystkie liczby są nieujemne i \(a-b=\ell(x)\leq0\).
+Jeżeli \(b\)=0, również a=0, więc wszystkie współczynniki
+\(\lambda_i\) przy niezerowych wartościach \(\ell(v_i)\)
+są zerowe. Pozostają generatory z \(I_0\).
+
+Jeżeli \(b>0\), dla \(i\in I_+\), \(j\in I_-\)
+ustalamy \(c_{ij}=a_ib_j/b\). Są to liczby nieujemne.
+Mamy \(\sum_{j\in I_-}c_{ij}=a_i\) oraz
+\(\sum_{i\in I_+}c_{ij}=ab_j/b\leq b_j\).
+Zatem
+\begin{align*}
+ x={}&\sum_{i\in I_0}\lambda_iv_i
+ +\sum_{i\in I_+}\sum_{j\in I_-} c_{ij}w_{ij}\\
+ &+\sum_{j\in I_-}\frac{b_j-\sum_{i\in I_+}c_{ij}}{-\ell(v_j)}v_j.
+\end{align*}
+Istotnie, współczynnik każdego dodatniego generatora
+wynosi \(a_i/\ell(v_i)=\lambda_i\); współczynnik każdego
+ujemnego generatora jest sumą dwóch składników i wynosi
+\(b_j/(-\ell(v_j))=\lambda_j\). Wszystkie współczynniki
+nowej reprezentacji są nieujemne. Zatem \(x\) należy
+do otoczki stożkowej wymienionych generatorów.
+Puste sumy interpretujemy jako zero, także dla \(s=0\).
+\end{proof}
+
+\begin{twierdzenie}[Wersja stożkowa twierdzenia Minkowskiego--Weyla]
+\label{gwy:thm:polyhedral-cone}
+Dla stożka wypukłego \(K\subseteq\mathbb R^d\)
+równoważne są warunki:
+\begin{enumerate}
+ \item \(K=\{x\in\mathbb R^d:Ax\leq0\}\) dla pewnej
+       macierzy \(A\in\mathbb R^{m\times d}\), \(m\geq0\);
+ \item \(K=\operatorname{cone}S\) dla pewnego skończonego
+       zbioru \(S\subseteq\mathbb R^d\).
+\end{enumerate}
+\end{twierdzenie}
+\begin{proof}
+Załóżmy (1). Cała przestrzeń \(\mathbb R^d\) jest
+stożkiem generowanym przez \(e_1,-e_1,\ldots,e_d,-e_d\),
+gdzie \(e_i\) oznaczają wektory bazy standardowej.
+Wprowadzamy kolejno wszystkie \(m\) nierówności jednorodne.
+Każda z nich przecina aktualny stożek domkniętą
+półprzestrzenią przez zero (lub nie nakłada żadnego
+ograniczenia, jeśli wiersz macierzy jest zerowy).
+Z Lematu~\ref{gwy:lem:cone-halfspace-cut} przez indukcję
+względem liczby wprowadzonych nierówności wszystkie
+kolejne stożki są skończenie generowane, zatem zachodzi (2).
+
+Załóżmy (2). Z Lematu~\ref{gwy:lem:finitely-generated-cone-closed}
+\(K\) jest domknięty. Rozważmy stożek dualny
+\[
+ K^*=\{y\in\mathbb R^d:\langle y,x\rangle\geq0\ \forall x\in K\}.
+\]
+Ponieważ wektory z \(S\) generują \(K\) kombinacjami nieujemnymi,
+\[
+ K^*=\{y\in\mathbb R^d:\langle y,s\rangle\geq0\ \forall s\in S\}.
+\]
+Jest to stożek wielościenny. Już wykazana implikacja
+(1) \(\Rightarrow\) (2) daje skończony zbiór
+\(T\subseteq\mathbb R^d\) taki, że \(K^*=\operatorname{cone}T\).
+Wykażemy, że \(K=(K^*)^*\). Inkluzja
+\(K\subseteq(K^*)^*\) zachodzi wprost z definicji.
+Jeżeli \(x\notin K\), istnieje \(p=P_K(x)\),
+ponieważ \(K\) jest niepusty, domknięty i wypukły.
+Z Twierdzenia~\ref{gwy:thm:projection-variational}
+mamy \(\langle x-p,z-p\rangle\leq0\) dla każdego \(z\in K\).
+Podstawiając \(z=0\) i \(z=2p\), dostajemy
+\(\langle x-p,p\rangle=0\). Zatem
+\(\langle p-x,z\rangle\geq0\) dla każdego \(z\in K\),
+więc \(p-x\in K^*\). Jednocześnie
+\[
+ \langle p-x,x\rangle=-\|x-p\|^2<0.
+\]
+To oznacza, że \(x\notin(K^*)^*\), co dowodzi równości.
+W konsekwencji
+\[
+ K=(K^*)^*=\{x\in\mathbb R^d:\langle x,t\rangle\geq0\ \forall t\in T\}.
+\]
+Skończoność \(T\) daje reprezentację (1).
+\end{proof}
+
+\begin{przyklad}[Przecięcie stożka z półprzestrzenią]
+\label{gwy:ex:cone-cut}
+Niech \(K=\operatorname{cone}\{(1,0),(0,1)\}\)
+i \(\ell(x,y)=x-y\). Wartości na generatorach to 1 i -1.
+Z Lematu~\ref{gwy:lem:cone-halfspace-cut} otrzymujemy
+\[
+ K\cap\{(x,y):x\leq y\}
+ =\operatorname{cone}\{(0,1),(1,1)\}.
+\]
+Dla \(0\leq x\leq y\) rozkład ma mianowicie postać
+\((x,y)=(y-x)(0,1)+x(1,1)\).
+\end{przyklad}
+
+\section{Twierdzenie Minkowskiego--Weyla dla wielościanów}
+
+\begin{twierdzenie}[Twierdzenie Minkowskiego--Weyla]
+\label{gwy:thm:minkowski-weyl}
+Dla niepustego zbioru \(P\subseteq\mathbb R^d\)
+następujące warunki są równoważne:
+\begin{enumerate}
+ \item P jest wielościanem wypukłym;
+ \item istnieją skończone zbiory \(V,W\subseteq\mathbb R^d\),
+      \(V\ne\varnothing\), takie, że
+      \[
+       P=\operatorname{conv}V+\operatorname{cone}W.
+      \]
+\end{enumerate}
+Ponadto, w każdej reprezentacji (2) zachodzi
+\(\operatorname{rec}P=\operatorname{cone}W\).
+\end{twierdzenie}
+\begin{proof}
+Załóżmy (1) i zapiszmy \(P=\{x:Ax\leq b\}\).
+W przestrzeni \(\mathbb R^{d+1}\) definiujemy stożek
+\[
+ \widehat K=\{(x,t)\in\mathbb R^d\times\mathbb R:
+                              Ax\leq tb,\ t\geq0\}.
+\]
+Jest to stożek wielościenny, a więc na mocy
+Twierdzenia~\ref{gwy:thm:polyhedral-cone} jest skończenie
+generowany. Wybierzmy jego generatory \((u_i,t_i)\),
+\(i=1,\ldots,N\). Wszystkie \(t_i\geq0\).
+Przynajmniej jeden z nich jest dodatni, ponieważ
+\((x,1)\in\widehat K\) dla dowolnego \(x\in P\).
+Definiujemy
+\[
+ V=\{u_i/t_i:t_i>0\},\qquad W=\{u_i:t_i=0\}.
+\]
+Jeżeli \(x\in P\), to
+\((x,1)=\sum_{i=1}^N\lambda_i(u_i,t_i)\)
+dla pewnych \(\lambda_i\geq0\). Ostatnia współrzędna
+daje \(\sum_{t_i>0}\lambda_i t_i=1\), wobec czego
+\[
+ x=\sum_{t_i>0}(\lambda_i t_i)\frac{u_i}{t_i}
+               +\sum_{t_i=0}\lambda_i u_i
+ \in\operatorname{conv}V+\operatorname{cone}W.
+\]
+Odwrotnie, dla każdego \(v\in V\) mamy
+\((v,1)\in\widehat K\), a dla każdego \(w\in W\)
+\((w,0)\in\widehat K\). Ponieważ \(\widehat K\) jest
+stożkiem wypukłym, dowolna suma kombinacji wypukłej
+wektorów \((v,1)\) i kombinacji nieujemnej wektorów
+\((w,0)\) należy do \(\widehat K\) i ma ostatnią
+współrzędną równą 1. Jej pierwsze \(d\) współrzędnych
+tworzy punkt \(P\). Dowodzi to (2).
+
+Załóżmy (2). Stożek w \(\mathbb R^{d+1}\)
+\[
+ K'=\operatorname{cone}\bigl(\{(v,1):v\in V\}
+                             \cup\{(w,0):w\in W\}\bigr)
+\]
+jest wielościenny na mocy
+Twierdzenia~\ref{gwy:thm:polyhedral-cone}.
+Wprost z reprezentacji jego elementów kombinacjami
+nieujemnymi otrzymujemy
+\[P=\{x\in\mathbb R^d:(x,1)\in K'\}.\]
+Każda nierówność jednorodna dla \(K\)' ma postać
+\(\langle a,x\rangle+ct\leq0\), gdzie
+\(a\in\mathbb R^d\), \(c\in\mathbb R\). Po podstawieniu
+\(t=1\) dostajemy nierówność afiniczną
+\(\langle a,x\rangle\leq-c\). Skończenie wiele takich
+nierówności opisuje \(P\), czyli zachodzi (1).
+
+Dla ostatniej części oznaczmy \(Q=\operatorname{conv}V\)
+i \(K=\operatorname{cone}W\). Zbiór \(Q\) jest zwarty na mocy
+Twierdzenia~\ref{gwy:thm:compact-conv-hull},
+a \(K\) domknięty na mocy
+Lematu~\ref{gwy:lem:finitely-generated-cone-closed}.
+Dla \(u\in K\), \(x=q+k\in Q+K\) i \(t\geq0\)
+mamy \(x+tu=q+(k+tu)\in Q+K\), więc
+\(K\subseteq\operatorname{rec}P\).
+Odwrotnie, niech \(u\in\operatorname{rec}P\) i \(x_0\in P\).
+Dla każdego całkowitego \(n\geq1\) mamy
+\(x_0+nu=q_n+k_n\) dla pewnych \(q_n\in Q\), \(k_n\in K\).
+Ponieważ \(Q\) jest ograniczony, zachodzi
+\[
+ \frac{k_n}{n}=u+\frac{x_0-q_n}{n}\longrightarrow u.
+\]
+Każdy \(k_n/n\) należy do \(K\), a domkniętość \(K\) daje
+\(u\in K\). Zatem \(\operatorname{rec}P=K\).
+\end{proof}
+
+\begin{wniosek}[Ograniczone wielościany]
+\label{gwy:cor:polytope-equivalence}
+Niepusty zbiór \(P\subseteq\mathbb R^d\) jest politopem
+wtedy i tylko wtedy, gdy jest ograniczonym wielościanem.
+\end{wniosek}
+\begin{proof}
+Otoczka wypukła skończonego zbioru jest zwarta i na mocy
+Twierdzenia~\ref{gwy:thm:minkowski-weyl} (z pustym \(W\))
+jest wielościanem. Na odwrót, niech \(P\) będzie ograniczonym
+wielościanem, zatem \(P\) ma reprezentację (2) tego twierdzenia.
+Gdyby \(\operatorname{cone}W\) zawierał niezerowy wektor w,
+dla dowolnego \(q\in\operatorname{conv}V\) cała półprosta
+\(\{q+tw:t\geq0\}\) leżałaby w P, wbrew ograniczoności.
+Zatem \(\operatorname{cone}W=\{0\}\) i
+\(P=\operatorname{conv}V\). Jest to politop.
+\end{proof}
+
+\begin{przyklad}[Wielościan nieograniczony]
+\label{gwy:ex:unbounded-polyhedron}
+Niech
+\[
+ P=\{(x,y)\in\mathbb R^2:0\leq x\leq2,\ y\geq x\}.
+\]
+Dla dowolnego \((x,y)\in P\) mamy
+\[
+ (x,y)=(1-x/2)(0,0)+(x/2)(2,2)+(y-x)(0,1).
+\]
+Pierwsze dwa współczynniki są nieujemne i sumują się do 1,
+a trzeci jest nieujemny. Każdy punkt takiej postaci
+spełnia również wszystkie trzy nierówności, zatem
+\[
+ P=\operatorname{conv}\{(0,0),(2,2)\}
+             +\operatorname{cone}\{(0,1)\}.
+\]
+Z twierdzenia Minkowskiego--Weyla wynika
+\(\operatorname{rec}P=\{(0,t):t\geq0\}\).
+\end{przyklad}
+
+\noindent\begin{minipage}{\linewidth}
+{\centering
+\begin{tikzpicture}[scale=1.05,>=Latex]
+ \fill[blue!12] (0,0)--(2,2)--(2,4.2)--(0,4.2)--cycle;
+ \draw[gray!65,->] (-.45,0)--(3.05,0) node[right] {$x$};
+ \draw[gray!65,->] (0,-.35)--(0,4.6) node[above] {$y$};
+ \draw[blue!70!black,thick] (0,0)--(2,2)--(2,4.3);
+ \draw[blue!70!black,thick] (0,0)--(0,4.3);
+ \draw[blue!70!black,densely dashed] (0,4.2)--(2,4.2);
+ \draw[orange!90!black,very thick] (0,0)--(2,2);
+ \fill[orange!90!black] (0,0) circle (2pt) node[below left] {$v_1$};
+ \fill[orange!90!black] (2,2) circle (2pt) node[right] {$v_2$};
+ \draw[teal!80!black,very thick,->] (.4,.4)--(.4,2.7);
+ \draw[teal!80!black,very thick,->] (1.1,1.1)--(1.1,3.8);
+ \node[teal!70!black] at (1.48,3.65) {$w$};
+ \node[blue!75!black] at (1.07,2.78) {$P$};
+ \node at (2,-.18) {$2$};
+\end{tikzpicture}
+\par}
+\noindent Wielościan powstaje przez przesuwanie odcinka
+\([v_1,v_2]\) w kierunku \(w=(0,1)\). Górny brzeg rysunku
+nie stanowi ograniczenia wielościanu.
+\end{minipage}
+
+\section{Wierzchołki i warunki aktywne}
+
+\begin{definicja}[Warunki aktywne i wierzchołek]
+\label{gwy:def:active-constraints}
+Niech \(P=\{x\in\mathbb R^d:Ax\leq b\}\ne\varnothing\),
+a \(a_i\in\mathbb R^d\) niech oznacza i-ty wiersz \(A\)
+utożsamiony z wektorem. Dla punktu \(x\in P\)
+wprowadzamy zbiór indeksów aktywnych
+\[
+ I(x)=\{i\in\{1,\ldots,m\}:\langle a_i,x\rangle=b_i\}.
+\]
+Wierzchołkiem \(P\) nazywamy punkt ekstremalny \(P\)
+w sensie Definicji~\ref{gwy:def:extreme-point}.
+\end{definicja}
+
+\begin{twierdzenie}[Kryterium wierzchołka]
+\label{gwy:thm:vertex-active-rank}
+Punkt \(x\in P\) jest wierzchołkiem wtedy i tylko wtedy,
+gdy
+\[
+ \operatorname{span}\{a_i:i\in I(x)\}=\mathbb R^d.
+\]
+W szczególności każdy wielościan w \(\mathbb R^d\)
+ma skończenie wiele wierzchołków, nie więcej niż
+\(\binom md\), gdy \(m\geq d\). Dla \(m<d\) nie ma
+wierzchołków.
+\end{twierdzenie}
+\begin{proof}
+Jeżeli aktywne wektory nie rozpinają całej przestrzeni,
+istnieje \(v\ne0\) prostopadły do nich wszystkich.
+Dla każdego aktywnego indeksu \(i\in I(x)\) mamy
+\(\langle a_i,x\pm\varepsilon v\rangle=b_i\).
+Dla pozostałych indeksów luka
+\(\delta_i=b_i-\langle a_i,x\rangle\) jest dodatnia.
+Ponieważ liczba ograniczeń jest skończona, można
+wybrać \(\varepsilon>0\) tak małe, by
+\(\varepsilon|\langle a_i,v\rangle|<\delta_i\)
+dla wszystkich nieaktywnych indeksów o
+\(\langle a_i,v\rangle\ne0\). Jeśli takich indeksów
+nie ma, dowolne \(\varepsilon>0\) wystarcza.
+Wówczas \(x+\varepsilon v,x-\varepsilon v\in P\),
+są to dwa różne punkty i ich średnia jest równa \(x\).
+Zatem \(x\) nie jest ekstremalny.
+
+Odwrotnie, załóżmy, że aktywne wektory rozpinają
+\(\mathbb R^d\) i \(x=(1-t)y+tz\), gdzie
+\(y,z\in P\), \(0<t<1\). Dla każdego \(i\in I(x)\)
+mamy
+\[
+ b_i=(1-t)\langle a_i,y\rangle+t\langle a_i,z\rangle,
+\]
+przy czym obie wartości po prawej są nie większe od
+\(b_i\). Ponieważ obie wagi są dodatnie, muszą one
+być równe \(b_i\). Stąd \(\langle a_i,y-z\rangle=0\)
+dla wszystkich aktywnych indeksów, więc \(y=z\).
+To dowodzi ekstremalności \(x\).
+
+Jeżeli \(x\) jest wierzchołkiem, wśród aktywnych wektorów
+możemy wybrać \(d\) liniowo niezależnych. Odpowiadający
+im układ \(d\) równań ma co najwyżej jedno rozwiązanie,
+ponieważ jego macierz kwadratowa jest odwracalna.
+Każdy z co najwyżej \(\binom md\) wyborów \(d\) indeksów
+może więc wyznaczać najwyżej jeden wierzchołek.
+Dla \(m<d\) warunek rzędu \(d\) jest niemożliwy.
+\end{proof}
+
+\begin{wniosek}[Reprezentacja politopu przez wierzchołki]
+\label{gwy:cor:polytope-vertices}
+Jeśli \(P\) jest politopem, to jego zbiór wierzchołków
+\(\operatorname{ext}P\) jest niepusty i skończony oraz
+\(P=\operatorname{conv}(\operatorname{ext}P)\).
+Ponadto, jeżeli \(P=\operatorname{conv}V\) dla skończonego
+zbioru \(V\), to \(\operatorname{ext}P\subseteq V\).
+\end{wniosek}
+\begin{proof}
+Z Wniosku~\ref{gwy:cor:polytope-equivalence} politop
+jest wielościanem ograniczonym, więc ma skończenie
+wiele wierzchołków na mocy
+Twierdzenia~\ref{gwy:thm:vertex-active-rank}.
+Jest ponadto niepustym zwartym zbiorem wypukłym,
+zatem Twierdzenie~\ref{gwy:thm:minkowski-extreme}
+daje niepustość zbioru punktów ekstremalnych
+oraz reprezentację przez ich otoczkę wypukłą.
+Jeżeli \(x\in\operatorname{ext}P\subseteq\operatorname{conv}V\),
+to istnieje kombinacja wypukła punktów \(V\) równa \(x\),
+a Lemat~\ref{gwy:lem:extreme-combination} wymusza, by
+każdy użyty punkt (o dodatniej wadze) był równy \(x\).
+Stąd \(x\in V\).
+\end{proof}
+
+\begin{przyklad}[Kwadrat i zbędne generatory]
+\label{gwy:ex:square-vertices}
+Dla \(P=[-1,1]^2\) nierówności wyznaczające \(P\) mają
+wektory normalne \((1,0),(-1,0),(0,1),(0,-1)\).
+Na brzegu poza narożami aktywna jest dokładnie jedna
+nierówność, a we wnętrzu żadna. W czterech narożach
+aktywne są po dwie nierówności o liniowo niezależnych
+wektorach normalnych. Zatem jedyne wierzchołki to
+\((\pm1,\pm1)\), gdzie znaki wybieramy niezależnie.
+Do zbioru czterech generatorów można dodać środek
+\((0,0)\) i nie zmienić otoczki wypukłej; nie zmienia się
+jednak zbiór wierzchołków. Środek kwadratu nie jest ekstremalny, ponieważ jest
+średnią dwóch różnych punktów \((-1,0)\) i \((1,0)\) z \(P\).
+\end{przyklad}
+
+\section{Wielościany zawierające proste i niezawierające prostych}
+
+\begin{twierdzenie}[Przestrzeń liniowości wielościanu]
+\label{gwy:thm:polyhedron-lineality}
+Niech \(P=\{x:Ax\leq b\}\subseteq\mathbb R^d\)
+będzie niepustym wielościanem. Wtedy
+\[
+ \operatorname{rec}P=\{v:Av\leq0\},\qquad
+ L=\operatorname{rec}P\cap(-\operatorname{rec}P)=\ker A.
+\]
+Wielościan \(P\) zawiera prostą wtedy i tylko wtedy, gdy
+\(L\ne\{0\}\). Ponadto
+\[
+ P=(P\cap L^\perp)+L,
+\]
+gdzie \(P\cap L^\perp\) jest niepustym wielościanem
+niezawierającym żadnej prostej. Jeżeli \(L\ne\{0\}\),
+to \(P\) nie ma wierzchołków.
+\end{twierdzenie}
+\begin{proof}
+Pierwsza równość wynika z obliczenia podanego w
+Przykładzie~\ref{gwy:ex:polyhedral-recession}; przypadek
+układu bez ograniczeń daje całą przestrzeń.
+Warunki \(Av\leq0\) i \(-Av\leq0\) są równoważne
+\(Av=0\), więc \(L=\ker A\).
+Dla dowolnego \(u\in L\) oraz \(x\in P\), \(t\in\mathbb R\)
+mamy \(A(x+tu)=Ax\leq b\); jeśli \(u\ne0\), jest to prosta
+w \(P\). Odwrotnie, jeśli \(x+tu\in P\) dla wszystkich
+\(t\in\mathbb R\), gdzie \(u\ne0\), to nierówności
+\(Ax+tAu\leq b\) dla wszystkich rzeczywistych t
+wymuszają \(Au=0\), czyli \(u\in L\).
+
+Każdy \(x\in P\) ma ortogonalny rozkład
+\(x=y+u\), \(y\in L^\perp\), \(u\in L\).
+Ponieważ \(Au=0\), mamy \(Ay=Ax\leq b\), czyli
+\(y\in P\cap L^\perp\). Na odwrót dodanie dowolnego
+wektora z \(L\) nie zmienia wartości \(Ax\). Stąd żądana
+równość i niepustość przekroju. Przekrój jest
+wielościanem: wektor ma należeć do \(P\) i spełniać
+skończenie wiele liniowych równań definiujących
+\(L^\perp\) (każde równanie zapisujemy jako dwie nierówności).
+Gdyby przekrój zawierał prostą o kierunku \(v\), to
+\(v\in L\) jako kierunek prostej w P i \(v\in L^\perp\),
+czyli \(v=0\), co jest sprzeczne z tym, że prosta
+jest nietrywialna.
+Jeśli \(0\ne u\in L\), dla każdego \(x\in P\) oba
+punkty \(x\pm u\) należą do \(P\) i są różne, a ich średnia
+wynosi \(x\). Zatem \(P\) nie ma wierzchołków.
+\end{proof}
+
+\begin{twierdzenie}[Wierzchołki wielościanu bez prostych]
+\label{gwy:thm:pointed-polyhedron-vertices}
+Jeśli niepusty wielościan \(P=\{x:Ax\leq b\}\)
+w \(\mathbb R^d\) nie zawiera żadnej prostej, to
+ma przynajmniej jeden wierzchołek i zachodzi
+\[
+ P=\operatorname{conv}(\operatorname{ext}P)+\operatorname{rec}P.
+\]
+Zbiór \(\operatorname{ext}P\) jest skończony, a
+\(\operatorname{rec}P\) jest skończenie generowanym
+stożkiem. W szczególności wielościan niepusty ma
+wierzchołek wtedy i tylko wtedy, gdy nie zawiera prostej.
+\end{twierdzenie}
+\begin{proof}
+Z Twierdzenia~\ref{gwy:thm:polyhedron-lineality}
+wynika \(\ker A=\{0\}\). Dla \(x\in P\) niech
+\(r(x)=\dim\operatorname{span}\{a_i:i\in I(x)\}\).
+Wykażemy, stosując indukcję względem nieujemnej
+liczby całkowitej \(d-r(x)\), że każdy \(x\) jest sumą
+kombinacji wypukłej wierzchołków i wektora recesji.
+Jeżeli \(r(x)=d\), to \(x\) jest wierzchołkiem na mocy
+Twierdzenia~\ref{gwy:thm:vertex-active-rank};
+wektor recesji możemy wybrać równy zero.
+
+Załóżmy, że \(r(x)<d\), a żądana reprezentacja jest
+znana dla punktów o większym rzędzie aktywnych
+wektorów. Wybierzmy niezerowy wektor \(v\) prostopadły
+do wszystkich aktywnych wektorów w \(x\).
+Niech
+\[
+ J=\{t\in\mathbb R:x+tv\in P\}.
+\]
+J jest domkniętym przedziałem w \(\mathbb R\), jako
+niepuste domknięte przecięcie półprostych lub całej
+prostej parametrów. Z argumentu o dodatnich lukach
+jak w dowodzie kryterium wierzchołka wynika, że
+J zawiera otoczenie zera. Nie może być równy
+całej \(\mathbb R\), gdyż \(P\) nie zawiera prostej.
+Jeżeli \(t_0\) jest skończonym końcem J, to punkt
+\(y=x+t_0v\) ma ściśle większy rząd aktywnych wektorów.
+Wszystkie aktywne nierówności w \(x\) pozostają równościami
+na całej prostej. Co najmniej jedna z pozostałych
+nierówności o \(\langle a_i,v\rangle\ne0\) staje się
+równością w \(y\): rzeczywiście każdy skończony koniec
+przedziału jest minimum skończenie wielu górnych
+ograniczeń albo maksimum skończenie wielu dolnych
+ograniczeń. Odpowiadający nowy wektor \(a_i\) nie należy
+do otoczki liniowej starych aktywnych wektorów,
+ponieważ nie jest prostopadły do \(v\). Zatem
+\(r(y)>r(x)\) i można zastosować założenie indukcyjne.
+
+Jeśli \(J=[\tau_-,\tau_+]\) dla skończonych
+\(\tau_-<0<\tau_+\), to
+\[
+ x=\frac{\tau_+}{\tau_+-\tau_-}(x+\tau_-v)
+   +\frac{-\tau_-}{\tau_+-\tau_-}(x+\tau_+v).
+\]
+Obie wagi są dodatnie i sumują się do 1, a oba
+punkty końcowe mają żądaną reprezentację. Kombinacja
+wypukła ich reprezentacji również ma żądaną postać,
+ponieważ stożek recesji jest wypukły
+(Twierdzenie~\ref{gwy:thm:recession-cone}).
+
+Jeżeli \(J=[\tau_-,\infty)\), \(\tau_-<0\), to \(Av\leq0\),
+gdyż \(A(x+tv)\leq b\) dla dowolnie dużych \(t\).
+Stąd \(v\in\operatorname{rec}P\) oraz
+\(x=(x+\tau_-v)+(-\tau_-)v\). Pierwszy składnik ma żądaną
+reprezentację przez indukcję, drugi jest wektorem
+recesji. Jeżeli \(J=(-\infty,\tau_+]\), \(\tau_+>0\),
+to analogicznie \(A(-v)\leq0\) i
+\(x=(x+\tau_+v)+\tau_+(-v)\). Wszystkie przypadki zostały
+rozpatrzone. To kończy indukcję.
+
+Ponieważ \(P\) jest niepusty, uzyskana reprezentacja
+pewnego jego punktu zapewnia istnienie przynajmniej
+jednego wierzchołka. Odwrotna inkluzja
+\(\operatorname{conv}(\operatorname{ext}P)+\operatorname{rec}P
+ \subseteq P\) zachodzi z wypukłości P i definicji
+stożka recesji. Skończoność wierzchołków uzyskaliśmy
+w Twierdzeniu~\ref{gwy:thm:vertex-active-rank}, a stożek
+recesji jest wielościenny, zatem skończenie generowany
+na mocy Twierdzenia~\ref{gwy:thm:polyhedral-cone}.
+Wielościan zawierający prostą nie ma wierzchołków
+na mocy Twierdzenia~\ref{gwy:thm:polyhedron-lineality}.
+\end{proof}
+
+\begin{przyklad}[Pas bez wierzchołków]
+\label{gwy:ex:polyhedron-strip-no-vertices}
+Niech \(P=\{(x,y)\in\mathbb R^2:0\leq x\leq1\}\).
+Mamy
+\[
+ \operatorname{rec}P=L=\{(0,t):t\in\mathbb R\},\quad
+ P\cap L^\perp=[0,1]\times\{0\}.
+\]
+Zatem \(P=([0,1]\times\{0\})+L\).
+Każdy punkt \((x,y)\in P\) jest środkiem odcinka
+o końcach \((x,y-1),(x,y+1)\in P\), toteż \(P\)
+nie ma wierzchołków. Mimo to ma skończoną reprezentację
+\(V=\{(0,0),(1,0)\}\), \(W=\{(0,1),(0,-1)\}\);
+żaden punkt \(V\) nie jest wierzchołkiem \(P\).
+\end{przyklad}
+
+\section{Obrazy afiniczne i rzuty wielościanów}
+
+\begin{wniosek}[Obraz afiniczny wielościanu]
+\label{gwy:cor:affine-image-polyhedron}
+Niech \(P\subseteq\mathbb R^d\) będzie wielościanem,
+niech \(q\geq1\) i \(F:\mathbb R^d\to\mathbb R^q\)
+będzie odwzorowaniem afinicznym o postaci
+\(F(x)=Bx+c\). Wtedy \(F(P)\) jest wielościanem.
+Jeśli \(P\) jest niepusty, to
+\[
+ \operatorname{rec}(F(P))=B(\operatorname{rec}P).
+\]
+W szczególności obraz afiniczny politopu jest politopem.
+\end{wniosek}
+\begin{proof}
+Jeśli \(P\) jest pusty, jego obraz jest pusty, czyli
+wielościan (opisany na przykład sprzeczną nierównością
+\(0\leq-1\)). Niech zatem \(P\ne\varnothing\).
+Na mocy Twierdzenia~\ref{gwy:thm:minkowski-weyl}
+\(P=\operatorname{conv}V+\operatorname{cone}W\) dla
+skończonych \(V\) i \(W\), przy czym \(V\ne\varnothing\).
+Liniowość \(B\) i zachowanie kombinacji wypukłych przez \(F\)
+gwarantują równość
+\[
+ F(P)=\operatorname{conv}(F(V))+\operatorname{cone}(B(W)).
+\]
+Istotnie, dla każdej kombinacji wypukłej \(u\) punktów \(V\)
+oraz kombinacji stożkowej \(k\) punktów \(W\) mamy
+\(F(u+k)=F(u)+Bk\); na odwrót każda kombinacja obrazów
+ma preobraz w odpowiedniej kombinacji punktów \(V\) lub \(W\).
+Oba zbiory generatorów są skończone, zatem znów
+z twierdzenia Minkowskiego--Weyla obraz jest wielościanem.
+To samo twierdzenie daje
+\(\operatorname{rec}(F(P))=\operatorname{cone}(B(W))
+=B(\operatorname{cone}W)=B(\operatorname{rec}P)\).
+Jeśli \(P\) jest politopem, można przyjąć \(W=\varnothing\),
+a obraz ma wówczas postać otoczki wypukłej skończonego
+niepustego zbioru \(F(V)\), czyli jest politopem.
+\end{proof}
+
+\paragraph{Podsumowanie.}
+Twierdzenie Minkowskiego--Weyla dostarcza dwóch
+równoważnych skończonych opisów wielościanu.
+W przypadku ograniczonym wystarczają wierzchołki;
+w przypadku nieograniczonym istotny jest stożek recesji,
+a obecność prostych może wykluczać istnienie wierzchołków.
+W następnym rozdziale zbadamy kraty ścian i dualność
+politopów.

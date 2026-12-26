@@ -1,0 +1,670 @@
+\chapter{Sprzężenie od stanu, obserwatory i zasada separacji}
+\label{ch:ts09-separation}
+\index{sprzężenie zwrotne!od stanu}
+\index{rozmieszczanie biegunów}
+\index{wzór Ackermanna}
+\index{obserwator stanu}
+\index{zasada separacji}
+
+\noindent\textbf{Cel rozdziału.}
+W Rozdziale~\ref{ch:lin25-control} wykazaliśmy, że
+sterowalność pozwala umieścić różne wartości własne
+w wybranym zbiorze otwartym. Teraz udowodnimy silniejsze
+twierdzenie: dla pary sterowalnej możemy zadać cały
+wielomian charakterystyczny zamkniętej pętli, także
+z pierwiastkami wielokrotnymi. Przejdziemy do obserwatora
+stanu z przejściem bezpośrednim, a następnie udowodnimy
+zasadę separacji, która pozwala niezależnie projektować
+sprzężenie od stanu i obserwator.
+
+Niech \(n,m,p\) będą dodatnimi liczbami całkowitymi,
+\(\mathbb K\in\{\mathbb R,\mathbb C\}\) oraz
+\[
+ A\in\mathbb K^{n\times n},\quad B\in\mathbb K^{n\times m},
+ \quad C\in\mathbb K^{p\times n},\quad D\in\mathbb K^{p\times m}.
+\]
+Macierze są stałe. Rozważamy układ ciągły
+\(x'=Ax+Bu\), \(y=Cx+Du\) lub dyskretny
+\(x_{k+1}=Ax_k+Bu_k\), \(y_k=Cx_k+Du_k\).
+Normy i sprzężenia rozumiemy jak w
+Rozdziale~\ref{ch:lin25-control}. W przypadku rzeczywistym
+korzystamy z tych samych kryteriów rzędu zgodnie z
+Uwagą~\ref{rem:lin25-real}.
+Przez rozmieszczanie biegunów rozumiemy tutaj zadawanie wewnętrznych wartości własnych macierzy stanu zamkniętej pętli; nie muszą one wszystkie być biegunami transmitancji nieminimalnej (Rozdział~\ref{ch:lin28-transfer}). Wielomian charakterystyczny macierzy \(A\) oznaczamy
+przez \(\chi_A(z)=\det(zI_n-A)\); wartości własne
+liczymy z krotnościami algebraicznymi.
+W czasie ciągłym wejścia są lokalnie przedziałami ciągłe,
+w czasie dyskretnym są ciągami o wartościach w \(\mathbb K^m\).
+
+\section{Zmiana dynamiki a sterowalność}
+\label{sec:ts09-feedback-invariance}
+
+\begin{stwierdzenie}[Niezmienniczość osiągalności przy sprzężeniu]
+\label{prop:ts09-reach-invariance}
+Dla dowolnej macierzy \(K\in\mathbb K^{m\times n}\) zachodzi
+\[
+ \mathcal R(A-BK,B)=\mathcal R(A,B).
+\]
+W szczególności para \((A,B)\) jest sterowalna dokładnie wtedy,
+gdy para \((A-BK,B)\) jest sterowalna.
+\end{stwierdzenie}
+\begin{proof}
+Na mocy Lematu~\ref{lem:lin25-invariant}
+\(\mathcal R(A,B)\) jest najmniejszą
+\(A\)-niezmienniczą podprzestrzenią zawierającą
+\(\operatorname{im}B\).
+Jeśli \(W\subseteq\mathbb K^n\) zawiera
+\(\operatorname{im}B\), to \(BK(W)\subseteq W\).
+Wobec tego \(AW\subseteq W\) jest równoważne
+\((A-BK)W\subseteq W\): wystarczy odjąć lub dodać
+operator \(BK\). Obie najmniejsze podprzestrzenie
+są więc identyczne.
+\end{proof}
+
+\begin{stwierdzenie}[Niezmienna część widma]
+\label{prop:ts09-fixed-spectrum}
+Niech \(\mathcal R=\mathcal R(A,B)\) ma wymiar \(r\).
+Jeżeli \(r<n\), wybierzmy bazę \(\mathbb K^n\), której pierwsze
+\(r\) wektorów tworzą bazę \(\mathcal R\).
+W tej bazie zachodzi
+\[
+ A=\begin{pmatrix}A_{11}&A_{12}\\0&A_{22}\end{pmatrix},
+ \qquad B=\begin{pmatrix}B_1\\0\end{pmatrix}.
+\]
+Dla wszystkich \(K=(K_1\ K_2)\) mamy
+\[
+ A-BK=\begin{pmatrix}
+ A_{11}-B_1K_1&A_{12}-B_1K_2\\0&A_{22}
+ \end{pmatrix}.
+\]
+Zatem każda wartość własna \(A_{22}\), z jej krotnością
+w \(\chi_{A_{22}}\), występuje w widmie zamkniętej pętli
+niezależnie od sprzężenia.
+\end{stwierdzenie}
+\begin{proof}
+Niezmienniczość \(\mathcal R\) i zawieranie obrazu \(B\)
+dają pierwsze dwie postaci blokowe. Mnożenie macierzy
+blokowych daje postać \(A-BK\).
+Ze wzoru na wyznacznik macierzy blokowo trójkątnej
+\(\chi_{A-BK}=\chi_{A_{11}-B_1K_1}\chi_{A_{22}}\).
+Dla \(r=0\) oznacza to niezmienność całego wielomianu,
+bo wtedy \(B=0\). Dla dodatniego \(r<n\) wynika
+wskazana niezmienność części widma.
+\end{proof}
+
+\section{Pełne rozmieszczanie biegunów}
+\label{sec:ts09-placement}
+
+Najpierw rozpatrzymy przypadek jednego wejścia.
+Wtedy \(B=b\in\mathbb K^{n\times1}\), a sprzężenie
+ma postać wiersza \(k\in\mathbb K^{1\times n}\).
+
+\begin{twierdzenie}[Rozmieszczanie biegunów przy jednym wejściu]
+\label{thm:ts09-siso}
+Niech para \((A,b)\) będzie sterowalna.
+Dla każdego monicznego wielomianu
+\(q\in\mathbb K[z]\) stopnia \(n\) istnieje dokładnie
+jeden wiersz \(k\in\mathbb K^{1\times n}\) taki, że
+\[
+ \chi_{A-bk}(z)=q(z).
+\]
+\end{twierdzenie}
+\begin{proof}
+Dla macierzy kwadratowej \(M\) i kolumny \(b\) oraz wiersza
+\(k\) zachodzi
+\[
+ \det(M+bk)=\det M+k\operatorname{adj}(M)b.
+\]
+Rzeczywiście rozwijamy wyznacznik przez wieloliniowość
+w kolumnach. Wyrazy, w których wybrano co najmniej dwie
+kolumny macierzy \(bk\), znikają, bo są proporcjonalne.
+Wyrazy z pojedynczą taką kolumną sumują się do
+\(k\operatorname{adj}(M)b\) na mocy rozwinięcia
+wyznacznika według zastąpionej kolumny.
+Dla \(M=zI_n-A\) otrzymujemy
+\[
+ \chi_{A-bk}(z)=\chi_A(z)
+        +k\operatorname{adj}(zI_n-A)b.
+\]
+Rozpatrzmy odwzorowanie liniowe
+\[
+ \mathbb K^{1\times n}\longrightarrow
+ \mathbb K_{<n}[z],\qquad
+ k\longmapsto k\operatorname{adj}(zI_n-A)b,
+\]
+gdzie \(\mathbb K_{<n}[z]\) oznacza przestrzeń wielomianów
+stopnia mniejszego niż n (włącznie z wielomianem zerowym).
+Przeciwdziedzinę uzasadnia maksymalny stopień \(n-1\)
+elementów macierzy dołączonej.
+
+Jeżeli obraz \(k\) jest zerowy, to dla wszystkich
+dostatecznie dużych zespolonych \(z\) mamy
+\(k(zI_n-A)^{-1}b=0\). Przy \(\mathbb K=\mathbb R\)
+również rozpatrujemy tę identyczność w zespoleniu.
+Ze zbieżnego rozwinięcia
+\[
+ (zI_n-A)^{-1}=\sum_{j=0}^\infty z^{-j-1}A^j
+ \qquad(|z|>\|A\|_2)
+\]
+i jednoznaczności współczynników szeregu potęgowego
+w \(1/z\) otrzymujemy \(kA^j b=0\) dla każdego
+całkowitego \(j\ge0\). Sterowalność oznacza, że
+\(b,Ab,\ldots,A^{n-1}b\) tworzą bazę; stąd \(k=0\).
+Odwzorowanie jest więc iniekcją dwóch przestrzeni
+nad \(\mathbb K\) o tym samym wymiarze \(n\),
+a zatem jest bijekcją.
+Ponieważ \(q-\chi_A\) ma stopień mniejszy niż \(n\),
+istnieje dokładnie jeden \(k\) o tym obrazie.
+\end{proof}
+
+\begin{wniosek}[Wzór Ackermanna]
+\label{cor:ts09-ackermann}
+Przy założeniach Twierdzenia~\ref{thm:ts09-siso} niech
+\[
+ \mathcal K=[b,Ab,\ldots,A^{n-1}b],\qquad
+ \ell=e_n^\mathsf T\mathcal K^{-1}.
+\]
+Wówczas jedyny wiersz realizujący zadany moniczny
+wielomian \(q\) stopnia \(n\) jest równy
+\[
+ k=\ell q(A)=e_n^\mathsf T\mathcal K^{-1}q(A).
+\]
+\end{wniosek}
+\begin{proof}
+Z definicji \(\ell\) wynika
+\(\ell A^j b=0\) dla \(0\le j<n-1\) oraz
+\(\ell A^{n-1}b=1\).
+Wobec rozwinięcia rezolwenty z poprzedniego dowodu
+funkcja wymierna
+\[
+ \ell(zI_n-A)^{-1}b=
+ \frac{\ell\operatorname{adj}(zI_n-A)b}{\chi_A(z)}
+\]
+ma rozwinięcie przy nieskończoności zaczynające się
+od \(z^{-n}\) ze współczynnikiem jeden.
+Jej licznik jest wielomianem stopnia najwyżej \(n-1\).
+Ponieważ mianownik jest moniczny stopnia \(n\),
+licznik musi być stały i równy jeden.
+
+Zapiszmy \(q(z)=\sum_{i=0}^n q_i z^i\), \(q_n=1\).
+Identyczność wielomianowa
+\[
+ q(z)I_n-q(A)=(zI_n-A)
+   \sum_{i=1}^n q_i\sum_{j=0}^{i-1}z^{i-1-j}A^j
+\]
+wynika z rozkładu różnicy potęg (czynniki komutują).
+Ponieważ macierz \(q(A)\) komutuje z \((zI_n-A)^{-1}\), po pomnożeniu z lewej przez \(\ell(zI_n-A)^{-1}\)
+i z prawej przez \(b\) w podwójnej sumie pozostaje
+jedynie składnik dla \(i=n,j=n-1\), równy 1.
+Zatem dla \(k=\ell q(A)\)
+\[
+ k(zI_n-A)^{-1}b=q(z)/\chi_A(z)-1.
+\]
+Stosując wzór na wyznacznik z
+Twierdzenia~\ref{thm:ts09-siso}, uzyskujemy
+\(\chi_{A-bk}=\chi_A+q-\chi_A=q\).
+\end{proof}
+
+\begin{przyklad}[Zadany biegun podwójny]
+\label{prz:ts09-double-pole}
+Weźmy nad \(\mathbb R\)
+\[
+ A=\begin{pmatrix}0&1\\0&0\end{pmatrix},\qquad
+ b=\begin{pmatrix}0\\1\end{pmatrix}.
+\]
+Macierz sterowalności
+\(\mathcal K=\begin{pmatrix}0&1\\1&0\end{pmatrix}\)
+jest odwracalna. Dla \(q(z)=(z+2)^2=z^2+4z+4\)
+mamy \(q(A)=4A+4I_2\), gdyż \(A^2=0\).
+Wzór Ackermanna daje
+\(k=(1,0)(4A+4I_2)=(4,4)\), więc
+\[
+ A-bk=\begin{pmatrix}0&1\\-4&-4\end{pmatrix},\qquad
+ \chi_{A-bk}(z)=(z+2)^2.
+\]
+Macierz nie jest diagonalizowalna: ma tylko jeden
+liniowo niezależny wektor własny dla wartości \(-2\),
+gdyż \(A-bk+2I_2\) ma rząd jeden.
+Rozmieszczanie wartości własnych z krotnościami nie
+jest więc równoznaczne z zadaniem dowolnej postaci
+Jordana lub dowolnej bazy wektorów własnych.
+\end{przyklad}
+
+\begin{lemat}[Redukcja do jednej kolumny przez sprzężenie pomocnicze]
+\label{lem:ts09-single-input-reduction}
+Niech \((A,B)\) będzie parą sterowalną.
+Dla każdej niezerowej kolumny \(b\in\operatorname{im}B\)
+istnieje macierz \(K_0\in\mathbb K^{m\times n}\) taka,
+że para \((A-BK_0,b)\) jest sterowalna.
+\end{lemat}
+\begin{proof}
+Połóżmy \(v_1=b\).
+Załóżmy, że dla pewnego \(1\le j<n\) wybraliśmy
+liniowo niezależne \(v_1,\ldots,v_j\) i
+\(w_1,\ldots,w_{j-1}\in\mathbb K^m\) spełniające
+\[
+ v_{i+1}=Av_i-Bw_i\qquad(1\le i<j).
+\]
+Niech \(W=\operatorname{span}(v_1,\ldots,v_j)\).
+Gdyby dla każdego \(w\in\mathbb K^m\) zachodziło
+\(Av_j-Bw\in W\), to wybór \(w=0\) oraz różnice
+tych wektorów dawałyby \(Av_j\in W\) i
+\(\operatorname{im}B\subseteq W\).
+Dla \(i<j\) z warunku rekurencji wynikałoby również
+\(Av_i=v_{i+1}+Bw_i\in W\).
+Wtedy \(W\) byłaby właściwą \(A\)-niezmienniczą
+podprzestrzenią zawierającą obraz \(B\), co przeczy
+sterowalności na mocy Lematu~\ref{lem:lin25-invariant}.
+Istnieje zatem \(w_j\) takie, że
+\(v_{j+1}=Av_j-Bw_j\notin W\).
+
+Indukcja daje bazę \(v_1,\ldots,v_n\).
+Określmy liniowo \(K_0v_i=w_i\) dla \(i<n\),
+a \(K_0v_n=0\). Wówczas
+\[
+ (A-BK_0)v_i=v_{i+1}\qquad(1\le i<n).
+\]
+W szczególności \((A-BK_0)^j b=v_{j+1}\)
+dla wszystkich \(0\le j<n\); wektory tworzą bazę,
+co dowodzi sterowalności wskazanej pary jednokanałowej.
+\end{proof}
+
+\begin{twierdzenie}[Pełne kryterium rozmieszczania biegunów]
+\label{thm:ts09-placement}
+Para \((A,B)\) jest sterowalna wtedy i tylko wtedy,
+gdy dla każdego monicznego wielomianu \(q\in\mathbb K[z]\)
+stopnia \(n\) istnieje \(K\in\mathbb K^{m\times n}\)
+takie, że \(\chi_{A-BK}=q\).
+Nad \(\mathbb R\) oznacza to możliwość zadania dowolnego
+multizbioru \(n\) wartości własnych niezmienniczego
+względem sprzężenia zespolonego.
+\end{twierdzenie}
+\begin{proof}
+Załóżmy sterowalność. Ponieważ \(n\ge1\),
+\(\operatorname{im}B\ne\{0\}\); wybierzmy
+\(b=Bv\ne0\) dla pewnego \(v\in\mathbb K^m\).
+Z Lematu~\ref{lem:ts09-single-input-reduction} mamy
+\(K_0\) takie, że \((A-BK_0,b)\) jest sterowalna.
+Z Twierdzenia~\ref{thm:ts09-siso} dostajemy wiersz \(k\)
+realizujący \(q\) dla tej pary. Połóżmy \(K=K_0+vk\).
+Wówczas
+\[
+ A-BK=(A-BK_0)-bk,
+\]
+więc jego wielomian charakterystyczny jest równy \(q\).
+
+Odwrotnie, jeśli para nie jest sterowalna, to \(r<n\)
+i ze Stwierdzenia~\ref{prop:ts09-fixed-spectrum}
+niezerowego stopnia wielomian \(\chi_{A_{22}}\)
+dzieli każdy \(\chi_{A-BK}\). Wybierzmy
+\(a\in\mathbb K\) tak, by \(\chi_{A_{22}}(a)\ne0\);
+istnieje, ponieważ \(\mathbb K\) jest nieskończone.
+Wielomian \((z-a)^n\) nie może być podzielny przez
+\(\chi_{A_{22}}\): wszystkie jego zespolone pierwiastki
+są równe \(a\), a \(\chi_{A_{22}}\) ma co najmniej jeden
+pierwiastek zespolony różny od \(a\).
+Otrzymujemy sprzeczność z dowolnością zadawanego wielomianu.
+Końcowe stwierdzenie wynika z faktu, że wielomian moniczny
+ma rzeczywiste współczynniki dokładnie wtedy, gdy jego
+zespolone pierwiastki z krotnościami są niezmiennicze
+względem sprzężenia.
+\end{proof}
+
+\begin{przyklad}[Konstrukcja sprzężenia pomocniczego]
+\label{prz:ts09-mimo-reduction}
+Niech \(A=0_{2\times2}\), \(B=I_2\).
+Para \((A,B)\) jest sterowalna, ale dla \(b=e_1\)
+para \((A,b)\) nie jest sterowalna.
+W konstrukcji z Lematu~\ref{lem:ts09-single-input-reduction}
+wybieramy \(v_1=e_1\), \(w_1=-e_2\), skąd \(v_2=e_2\).
+Macierz
+\[
+ K_0=\begin{pmatrix}0&0\\-1&0\end{pmatrix}
+ \quad\text{daje}\quad
+ H=A-BK_0=\begin{pmatrix}0&0\\1&0\end{pmatrix}.
+\]
+Para \((H,e_1)\) ma macierz sterowalności \(I_2\).
+Dla zadanego \(q(z)=z^2+3z+2\) wzór Ackermanna daje
+\(k=e_2^\mathsf T(3H+2I_2)=(3,2)\).
+Ponieważ \(b=Be_1\), rozwiązaniem dla wyjściowej pary
+jest
+\[
+ K=K_0+e_1k=\begin{pmatrix}3&2\\-1&0\end{pmatrix},
+ \qquad A-BK=\begin{pmatrix}-3&-2\\1&0\end{pmatrix}.
+\]
+Wyznacznik \(zI_2-(A-BK)\) jest równy
+\(z(z+3)+2=q(z)\), zgodnie z żądaniem.
+\end{przyklad}
+
+\begin{uwaga}[Co zmienia wielowymiarowe wejście?]
+\label{rem:ts09-mimo}
+W przypadku wielu wejść sprzężenie realizujące zadane
+widmo nie musi być jedyne. Na przykład dla \(A=0_{2\times2}\),
+\(B=I_2\) oraz dowolnego \(a\in\mathbb R\), wszystkie
+macierze
+\[
+ K_c=\begin{pmatrix}a&c\\0&a\end{pmatrix}
+ \qquad(c\in\mathbb R)
+\]
+dają ten sam wielomian \(\chi_{A-BK_c}(z)=(z+a)^2\).
+Dla \(c=0\) macierz jest skalarna, a dla \(c\ne0\)
+ma blok Jordana stopnia dwa.
+Wzór Ackermanna jest dokładną formułą algebraiczną,
+ale jawne odwracanie źle uwarunkowanej macierzy
+sterowalności nie musi być dobrym algorytmem numerycznym.
+Zadania numerycznego projektowania rozważymy oddzielnie.
+\end{uwaga}
+
+\section{Obserwator pełnego rzędu}
+\label{sec:ts09-observer}
+
+\begin{definicja}[Obserwator z innowacją]
+\label{def:ts09-observer}
+Dla układu ciągłego, przy znanych \(u,y\), definiujemy
+obserwator ze stanem \(\widehat x\in\mathbb K^n\)
+i macierzą \(L\in\mathbb K^{n\times p}\):
+\[
+ \widehat x'=A\widehat x+Bu+
+         L(y-C\widehat x-Du).
+\]
+W czasie dyskretnym odpowiednie równanie ma postać
+\[
+ \widehat x_{k+1}=A\widehat x_k+Bu_k+
+         L(y_k-C\widehat x_k-Du_k).
+\]
+Różnicę \(y-C\widehat x-Du\) nazywamy innowacją
+(resztą pomiarową), a różnicę \(e=x-\widehat x\)
+błędem obserwacji.
+\end{definicja}
+
+\begin{stwierdzenie}[Dynamika błędu i rozmieszczanie biegunów obserwatora]
+\label{prop:ts09-obs-poles}
+W obu modelach błąd spełnia odpowiednio
+\[
+ e'=(A-LC)e,\qquad e_{k+1}=(A-LC)e_k.
+\]
+Jeżeli para \((C,A)\) jest obserwowalna, to dla każdego
+monicznego \(q\in\mathbb K[z]\) stopnia \(n\) można
+wybrać \(L\) tak, aby \(\chi_{A-LC}=q\).
+Odwrotnie, możliwość zadania dowolnego takiego \(q\)
+implikuje obserwowalność.
+\end{stwierdzenie}
+\begin{proof}
+Ponieważ \(y-Du=Cx\), po odjęciu równań dostajemy
+dokładnie dynamikę błędu ze
+Stwierdzenia~\ref{prop:lin25-observer}, również teraz
+dla \(D\ne0\). Dla obserwowalności używamy dualności
+(Twierdzenie~\ref{thm:lin25-duality}): para \((C,A)\)
+jest obserwowalna wtedy i tylko wtedy, gdy
+\((A^*,C^*)\) jest sterowalna.
+Z Twierdzenia~\ref{thm:ts09-placement} dla tej pary
+możemy zadać wielomian \(\overline{q(\bar z)}\),
+czyli wielomian o współczynnikach sprzężonych z
+współczynnikami \(q\). Otrzymujemy \(F\in\mathbb K^{p\times n}\)
+takie, że \(\chi_{A^*-C^*F}(z)=\overline{q(\bar z)}\).
+Dla \(L=F^*\) macierz \(A-LC=(A^*-C^*F)^*\)
+ma wielomian \(q\), bo sprzężenie macierzy sprzęga
+współczynniki wielomianu charakterystycznego.
+Odwrotnie, możliwość wyboru dowolnego \(q\) dla
+obserwatora daje, przez sprzężenie, możliwość wyboru
+dowolnego wielomianu dla pary dualnej; według
+Twierdzenia~\ref{thm:ts09-placement} para dualna jest
+sterowalna, co dowodzi obserwowalności.
+\end{proof}
+
+\begin{przyklad}[Dyskretny obserwator o skończonym czasie zaniku]
+\label{prz:ts09-deadbeat-observer}
+Niech
+\[
+ A=\begin{pmatrix}1&1\\0&1\end{pmatrix},
+ \qquad C=(1,0).
+\]
+Macierz obserwowalności
+\(\mathcal O=\begin{pmatrix}1&0\\1&1\end{pmatrix}\)
+ma rząd dwa. Dla \(L=(l_1,l_2)^\mathsf T\)
+\[
+ \chi_{A-LC}(z)=(z-1+l_1)(z-1)+l_2.
+\]
+Żądanie \(\chi_{A-LC}(z)=z^2\) daje
+\(l_1=2,l_2=1\).
+Bezpośrednio
+\[
+ A-LC=\begin{pmatrix}-1&1\\-1&1\end{pmatrix},
+ \qquad (A-LC)^2=0.
+\]
+Zatem dla dowolnego początkowego błędu \(e_0\)
+po dwóch krokach mamy \(e_2=0\), a dalej \(e_k=0\)
+dla wszystkich \(k\ge2\), przy dokładnym modelu
+i dokładnych pomiarach. Ogólnie przy obserwowalnej
+parze można w czasie dyskretnym wybrać wielomian
+\(z^n\). Z twierdzenia Cayleya--Hamiltona wynika
+\((A-LC)^n=0\), więc błąd znika najpóźniej po n
+krokach. W czasie ciągłym analogiczny dokładny zanik
+po dodatnim skończonym czasie dla każdego błędu
+nie jest możliwy, ponieważ \(e^{t(A-LC)}\)
+jest macierzą odwracalną dla każdego skończonego \(t\).
+\end{przyklad}
+
+\section{Zasada separacji}
+\label{sec:ts09-separation-principle}
+
+Niech \(K\) stabilizuje wybraną dynamikę od stanu,
+ale prawdziwego stanu \(x\) nie możemy bezpośrednio
+mierzyć. Wykorzystamy estymatę \(\widehat x\).
+Użycie jej zamiast \(x\) zmienia dynamikę układu.
+Poniższy wynik wyjaśnia, dlaczego w liniowym modelu
+bez zakłóceń można osobno wybrać macierze \(K\) i \(L\).
+
+\begin{twierdzenie}[Zasada separacji sprzężenia i obserwatora]
+\label{thm:ts09-separation}
+Do układu dołączmy obserwator z
+Definicji~\ref{def:ts09-observer} i sterowanie
+\(u=r-K\widehat x\) (w czasie dyskretnym
+\(u_k=r_k-K\widehat x_k\)), gdzie
+\(K\in\mathbb K^{m\times n}\), \(L\in\mathbb K^{n\times p}\),
+a \(r\) jest dodatkowym dopuszczalnym sygnałem o wartościach w \(\mathbb K^m\). Stany początkowe \(x_0,\widehat x_0\in\mathbb K^n\) są dowolne.
+We współrzędnych \((x,e)\), gdzie \(e=x-\widehat x\),
+macierz stanu całego układu ma postać
+\[
+ \mathcal A=
+ \begin{pmatrix}
+ A-BK&BK\\0&A-LC
+ \end{pmatrix}.
+\]
+Dokładniej, w czasie ciągłym
+\[
+ \begin{pmatrix}x'\\e'\end{pmatrix}
+ =\mathcal A\begin{pmatrix}x\\e\end{pmatrix}
+  +\begin{pmatrix}B\\0\end{pmatrix}r,
+\]
+a w czasie dyskretnym analogiczne równanie opisuje
+\((x_{k+1},e_{k+1})\).
+Zachodzi
+\[
+ \chi_{\mathcal A}(z)=\chi_{A-BK}(z)\,\chi_{A-LC}(z).
+\]
+W szczególności dla \(r=0\) cała zamknięta pętla jest
+spektralnie stabilna w danym rodzaju czasu wtedy i tylko
+wtedy, gdy obie macierze \(A-BK\), \(A-LC\) są stabilne
+w tym rodzaju czasu.
+\end{twierdzenie}
+\begin{proof}
+Sterowanie jest wyrażone przez stan obserwatora i znany
+sygnał \(r\), więc jest określone algebraicznie bez
+rozwiązywania dodatkowej pętli z \(D\). Wstawienie
+\(\widehat x=x-e\) daje \(u=r-Kx+Ke\).
+Po podstawieniu do równania stanu mamy
+\(x'=(A-BK)x+BKe+Br\), a w czasie dyskretnym
+\(x_{k+1}=(A-BK)x_k+BKe_k+Br_k\).
+Równanie błędu wynika ze
+Stwierdzenia~\ref{prop:ts09-obs-poles}. Uzyskany układ liniowy w \(\mathbb K^{2n}\) ma jednoznaczne rozwiązanie na każdym skończonym horyzoncie dzięki Lematowi~\ref{lem:lin25-variation} (dla czasu dyskretnego dzięki rekurencji).
+Przejście od \((x,\widehat x)\) do \((x,e)\)
+jest odwracalne, bo \(\widehat x=x-e\), zatem badana
+macierz ma to samo widmo w obu układach współrzędnych.
+Z postaci blokowo trójkątnej otrzymujemy identyczność
+wielomianów charakterystycznych. Wszystkie wartości
+własne całości są zatem wartościami własnymi jednego
+z bloków diagonalnych, z krotnościami sumowanymi,
+co daje kryterium stabilności.
+\end{proof}
+
+\begin{wniosek}[Stabilizowalność i wykrywalność]
+\label{cor:ts09-separation-stabilizable}
+Istnieją macierze \(K,L\) dające spektralnie stabilną
+macierz \(\mathcal A\) z Twierdzenia~\ref{thm:ts09-separation}
+w danym rodzaju czasu dokładnie wtedy, gdy para
+\((A,B)\) jest stabilizowalna, a para \((C,A)\)
+jest wykrywalna w tym rodzaju czasu.
+Jeżeli obie silniejsze własności, sterowalność i
+obserwowalność, są spełnione, to dwa moniczne
+wielomiany stopnia n dla bloków diagonalnych można
+zadawać niezależnie.
+\end{wniosek}
+\begin{proof}
+Z Definicji~\ref{def:lin25-stabilizability} istnienie
+stabilizującego \(K\) oznacza stabilizowalność.
+Z Definicji~\ref{def:lin25-detectability} istnienie
+stabilizującego \(L\) oznacza wykrywalność.
+Stabilność całego układu jest równoważna stabilności
+obu bloków. Drugą część otrzymujemy, stosując oddzielnie
+Twierdzenie~\ref{thm:ts09-placement}
+i Stwierdzenie~\ref{prop:ts09-obs-poles}.
+\end{proof}
+
+\begin{przyklad}[Projekt obu bloków dla układu dwustanowego]
+\label{prz:ts09-separation}
+Rozważmy układ ciągły
+\[
+ A=\begin{pmatrix}0&1\\0&0\end{pmatrix},
+ \quad B=\begin{pmatrix}0\\1\end{pmatrix},\quad
+ C=(1,0),\quad D=0.
+\]
+Sterowalność i obserwowalność wynikają z
+\(\mathcal K=\begin{pmatrix}0&1\\1&0\end{pmatrix}\)
+oraz \(\mathcal O=I_2\).
+Wybierzmy dla sprzężenia wielomian \((z+2)^2\)
+(jak w Przykładzie~\ref{prz:ts09-double-pole}),
+a dla obserwatora \((z+3)^2\).
+Otrzymujemy \(K=(4,4)\) i \(L=(6,9)^\mathsf T\),
+ponieważ
+\[
+ A-LC=\begin{pmatrix}-6&1\\-9&0\end{pmatrix},
+ \quad\chi_{A-LC}(z)=z^2+6z+9.
+\]
+Cała macierz w zmiennych \((x_1,x_2,e_1,e_2)\) to
+\[
+ \mathcal A=
+ \begin{pmatrix}
+  0&1&0&0\\
+  -4&-4&4&4\\
+  0&0&-6&1\\
+  0&0&-9&0
+ \end{pmatrix}.
+\]
+Jej wielomian charakterystyczny to
+\((z+2)^2(z+3)^2\). Wszystkie wartości własne
+mają ujemne części rzeczywiste, więc stan
+i błąd obserwacji zanikają wykładniczo dla każdego
+stanu początkowego układu i obserwatora.
+Nie oznacza to, że każda składowa stanu od razu
+maleje monotonicznie.
+\end{przyklad}
+
+\section{Śledzenie stałej wartości zadanej}
+\label{sec:ts09-tracking}
+
+Zastabilizowanie równowagi \(x=0\) nie jest tym samym
+co doprowadzenie wyjścia do zadanej niezerowej wartości.
+Najpierw należy wskazać osiągalną równowagę, a dopiero
+potem ustabilizować odchylenia od niej.
+
+\begin{stwierdzenie}[Śledzenie wokół równowagi]
+\label{prop:ts09-tracking}
+Niech \(y_{\rm zad}\in\mathbb K^p\).
+Jeśli istnieje para \((\bar x,\bar u)\) spełniająca
+\[
+ A\bar x+B\bar u=0,\qquad C\bar x+D\bar u=y_{\rm zad}
+\]
+w czasie ciągłym, albo
+\[
+ (A-I_n)\bar x+B\bar u=0,\qquad
+ C\bar x+D\bar u=y_{\rm zad}
+\]
+w czasie dyskretnym oraz macierze \(A-BK\), \(A-LC\)
+są spektralnie stabilne w danym rodzaju czasu,
+to obserwator z Definicji~\ref{def:ts09-observer}
+i sterowanie
+\[
+ u=\bar u-K(\widehat x-\bar x)
+\]
+zapewniają \(x\to\bar x\), \(\widehat x\to\bar x\)
+oraz \(y\to y_{\rm zad}\).
+\end{stwierdzenie}
+\begin{proof}
+Wprowadźmy odchylenia \(z=x-\bar x\),
+\(\widehat z=\widehat x-\bar x\),
+\(v=u-\bar u\), \(w=y-y_{\rm zad}\).
+Warunki równowagi zapewniają, że równania odchyleń
+mają tę samą macierz stanu i macierze wejścia/wyjścia:
+\(z'=Az+Bv\) lub \(z_{k+1}=Az_k+Bv_k\) oraz
+\(w=Cz+Dv\). Równanie obserwatora dla odchylenia
+również ma tę samą postać, a \(v=-K\widehat z\).
+Z Twierdzenia~\ref{thm:ts09-separation}
+układ w zmiennych \((z,e)\) jest spektralnie stabilny,
+więc \(z,e\to0\). Z \(\widehat z=z-e\)
+wynika \(\widehat z\to0\), a wtedy również
+\(v=-K\widehat z\to0\) i \(w=Cz+Dv\to0\).
+\end{proof}
+
+\begin{przyklad}[Równowaga odpowiadająca zadanemu wyjściu]
+\label{prz:ts09-tracking-equilibrium}
+W układzie dwustanowym z Przykładu~\ref{prz:ts09-separation}
+niech \(y_{\rm zad}=a\in\mathbb R\).
+Równania równowagi to
+\[
+ \bar x_2=0,\qquad \bar u=0,\qquad \bar x_1=a.
+\]
+Dla każdego \(a\) istnieje więc równowaga
+\(\bar x=(a,0)^\mathsf T\). Przy poprzednio dobranych
+\(K=(4,4)\), \(L=(6,9)^\mathsf T\) stosujemy
+\[
+ u=4(a-\widehat x_1)-4\widehat x_2.
+\]
+Z równania obserwatora i zasady separacji wynika
+\(\widehat x_1,x_1\to a\), \(\widehat x_2,x_2\to0\)
+oraz \(u\to0\), dla dowolnych początkowych stanów
+układu i obserwatora. W szczególności błąd śledzenia
+\(a-y\) dąży do zera. Jest to wynik dla dokładnego
+modelu; nie wynika z niego automatyczna kompensacja
+nieznanego stałego zaburzenia.
+\end{przyklad}
+
+\begin{przyklad}[Ograniczenie zbioru wartości zadanych]
+\label{prz:ts09-tracking-obstruction}
+Niech układ ciągły ma \(n=m=p=1\), \(A=-1\),
+\(B=0\), \(C=1\), \(D=0\). Jest spektralnie stabilny,
+a jego wyjście dąży do zera przy dowolnym stanie
+początkowym i dowolnym sterowaniu. Warunek równowagi
+wymusza \(\bar x=0\), zatem jedyną stałą wartością
+zadaną możliwą do śledzenia w tym sensie jest
+\(y_{\rm zad}=0\).
+Przykład pokazuje, że stabilizowalność i wykrywalność
+nie zapewniają śledzenia dowolnego wyjścia.
+\end{przyklad}
+
+\section{Podsumowanie}
+\label{sec:ts09-summary}
+
+Sterowalność jest dokładnie warunkiem możliwości zadawania
+całego wielomianu charakterystycznego za pomocą sprzężenia
+od stanu. Dla jednego wejścia rozwiązanie jest jednoznaczne
+i daje je wzór Ackermanna; dla wielu wejść udowodniliśmy
+redukcję do pary jednokanałowej po sprzężeniu pomocniczym.
+Przez dualność uzyskaliśmy analogiczne kryterium dla
+obserwatora. Zasada separacji wynika z trójkątnej
+struktury macierzy układu w zmiennych stanu i błędu;
+umożliwia niezależne rozmieszczanie widm obu bloków.
+Dla śledzenia wartości zadanej potrzebna jest ponadto
+zgodna z nią równowaga. Pełne rozróżnienie stabilności
+wewnętrznej i wejście--wyjście oraz ogólne sprzężenia
+zbadamy w następnym rozdziale.

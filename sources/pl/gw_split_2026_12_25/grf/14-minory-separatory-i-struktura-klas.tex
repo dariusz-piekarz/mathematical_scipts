@@ -1,0 +1,292 @@
+\chapter{Minory, separatory i struktura klas grafów}
+\label{ch:grf-graph-minors}
+
+Definicja minora (definicja~\ref{def:grf-graph-minor})
+posługuje się sekwencją usunięć i kontrakcji. Przy badaniu
+struktury grafów wygodnie jest zapisać tę relację za pomocą
+spójnych podzbiorów grafu wyjściowego. Rozwiniemy tę
+perspektywę i powiążemy ją z separatorami z rozdziału
+\ref{ch:tg-menger} oraz klasami grafów z rozdziału
+\ref{ch:gw-graph-classes}.
+
+\section{Modele minorów}
+\label{sec:grf-minor-models}
+
+Relacja bycia minorem jest zwrotna (dopuszczamy pustą
+sekwencję operacji) i przechodnia: po sekwencji operacji
+prowadzącej z $G$ do grafu izomorficznego z $H$ możemy
+wykonać na nim, po przenumerowaniu wierzchołków,
+sekwencję operacji prowadzącą z $H$ do grafu izomorficznego
+z $J$. Wtedy $J$ jest minorem $G$. Model poniżej
+pozwala opisać podobny proces bez śledzenia każdego
+kroku kontrakcji.
+
+\begin{definicja}[Model minora]
+\label{def:tg-kuratowski-minor-model}
+Niech $G,H$ będą skończonymi grafami prostymi.
+\emph{Modelem} $H$ w $G$ nazywamy rodzinę
+$(W_h)_{h\in V(H)}$ parami rozłącznych,
+niepustych podzbiorów $V(G)$, takich że każdy
+podgraf indukowany $G[W_h]$ jest spójny, a ponadto
+dla każdej krawędzi $hh'\in E(H)$ istnieje
+krawędź $G$ o jednym końcu w $W_h$,
+a drugim w $W_{h'}$.
+Zbiory $W_h$ nazywamy \emph{zbiorami rozgałęzienia}.
+\end{definicja}
+
+\begin{lemat}[Model a minor]
+\label{lem:tg-kuratowski-model-minor}
+Dla skończonych grafów prostych $G,H$
+graf $H$ jest minorem $G$ wtedy i tylko wtedy,
+gdy istnieje model $H$ w $G$.
+\end{lemat}
+\begin{proof}
+Mając model, usuwamy najpierw wszystkie wierzchołki
+spoza $\bigcup_{h\in V(H)}W_h$. W każdym spójnym
+$G[W_h]$ wybieramy drzewo rozpinające i kontraktujemy
+jego krawędzie. Rozłączność zbiorów $W_h$ gwarantuje,
+że każdy z nich daje dokładnie jeden wierzchołek
+i żadne dwa różne zbiory nie zostają utożsamione.
+Każdej krawędzi $hh'\in E(H)$ odpowiada co najmniej
+jedna krawędź między uzyskanymi wierzchołkami.
+Zachowujemy po jednej takiej krawędzi dla każdej
+krawędzi $H$. Usuwamy wszystkie pozostałe krawędzie,
+w szczególności pętle, nadmiarowe krawędzie równoległe
+oraz krawędzie odpowiadające parom $h,h'$,
+dla których $hh'\notin E(H)$. Otrzymujemy graf
+izomorficzny z $H$; model nie wymaga zachowania
+nieprzylegania wierzchołków.
+
+Odwrotnie, rozpatrzmy ciąg operacji
+prowadzących z $G$ do $H$.
+Każdemu wierzchołkowi grafu pośredniego
+przypisujemy zbiór jego pierwotnych
+wierzchołków: początkowo są to singletony,
+zaś kontrakcja krawędzi łączy dwa
+takie zbiory. Utrzymujemy trzy niezmienniki: przypisane zbiory
+są niepuste i parami rozłączne; każdy z nich indukuje
+spójny podgraf w \emph{pierwotnym} grafie $G$;
+każda krawędź między różnymi wierzchołkami grafu
+pośredniego ma świadka, czyli krawędź $G$ między ich
+zbiorami. Rozłączność i niepustość są zachowane,
+ponieważ kontrakcja zastępuje dwa rozłączne niepuste
+zbiory ich sumą, a usunięcie wierzchołka jedynie
+usuwa jeden zbiór.
+Początkowo zbiory są singletonami, które są parami
+rozłączne, niepuste i indukują grafy spójne; świadkiem
+każdej krawędzi jest ona sama. Przy kontrakcji
+trzeci warunek zapewnia krawędź $G$ łączącą dwa zbiory,
+więc ich suma indukuje spójny podgraf $G$.
+Każda zachowana krawędź między różnymi wierzchołkami
+zachowuje swojego świadka w $G$; przy zastąpieniu
+krawędzi równoległych jedną zachowujemy jednego
+z ich świadków. Usunięcie wierzchołka usuwa jego
+zbiór, a usunięcie krawędzi nie zmienia zachowanych
+zbiorów ani świadków. Spójność rozważamy zawsze
+w $G$, a nie w grafie pośrednim. Końcowe zbiory
+są parami rozłączne i odpowiadają
+wierzchołkom $H$; dla każdej
+krawędzi $H$ istnieje pierwotna
+krawędź między właściwymi zbiorami.
+Są więc modelem $H$ w $G$.
+\end{proof}
+
+
+\section{Separatory a modele minorów}
+\label{sec:grf-minor-separators}
+
+Niech $H$ będzie minorem skończonego grafu prostego $G$,
+a $(W_h)_{h\in V(H)}$ jego modelem. Każdy podgraf
+$G[W_h]$ jest spójny i różne zbiory $W_h$ są rozłączne.
+Usunięcie wierzchołków w grafie $G$ może naruszyć
+spójność niektórych zbiorów rozgałęzienia. Zamiast próbować
+zachować ich fragmenty usuniemy odpowiadające im wierzchołki
+minora.
+
+\begin{stwierdzenie}[Przenoszenie separatora przez model minora]
+\label{prop:grf-minor-separator}
+Dla $S\subseteq V(G)$ niech
+\[
+ X=\{h\in V(H): W_h\cap S\ne\varnothing\}.
+\]
+Wtedy $|X|\leq|S|$, a dla każdej składowej spójnej
+$C$ grafu $H-X$ wszystkie zbiory $W_h$ dla
+$h\in V(C)$ są zawarte w jednej składowej spójnej
+grafu $G-S$.
+
+Ponadto niech $w\colon V(H)\to[0,\infty)$ będzie
+funkcją wag. Wybierzmy po jednym reprezentancie
+$r_h\in W_h$ i zdefiniujmy wagę $\widetilde w\colon
+V(G)\to[0,\infty)$ regułą
+$\widetilde w(r_h)=w(h)$ i $\widetilde w(v)=0$
+dla pozostałych wierzchołków. Dla dowolnego
+$\alpha\in[0,1]$, jeśli każda składowa spójna
+$D$ grafu $G-S$ spełnia
+\[
+ \sum_{v\in V(D)}\widetilde w(v)
+ \leq \alpha\sum_{h\in V(H)}w(h),
+\]
+to każda składowa spójna $C$ grafu $H-X$ spełnia
+\[
+ \sum_{h\in V(C)}w(h)
+ \leq \alpha\sum_{h\in V(H)}w(h).
+\]
+\end{stwierdzenie}
+\begin{proof}
+Dla każdego $h\in X$ wybieramy element
+$s_h\in W_h\cap S$. Ponieważ zbiory $W_h$ są
+parami rozłączne, elementy $s_h$ są parami różne.
+Otrzymujemy iniekcję $X\to S$ i tym samym
+$|X|\leq|S|$.
+
+Jeśli $h\in V(H)\setminus X$, to cały $W_h$
+jest zawarty w $V(G)\setminus S$. Podgraf
+$G[W_h]$ nie traci żadnej krawędzi ani wierzchołka
+po usunięciu $S$ i pozostaje spójny, toteż
+$W_h$ jest zawarty w jednej składowej grafu $G-S$.
+Jeżeli $hh'\in E(H-X)$, definicja modelu daje
+krawędź grafu $G$ pomiędzy $W_h$ i $W_{h'}$.
+Jej oba końce leżą poza $S$, więc łączy ona
+te dwa zbiory również w grafie $G-S$.
+Zatem dla dwóch sąsiednich wierzchołków $H-X$
+odpowiadające zbiory leżą w tej samej składowej
+grafu $G-S$. Powtarzając argument wzdłuż
+ścieżek w dowolnej składowej $C$ grafu $H-X$,
+otrzymujemy wspólną składową $D$ grafu $G-S$
+zawierającą wszystkie $W_h$ dla $h\in V(C)$.
+
+Reprezentanci $r_h$ są parami różni z rozłączności
+zbiorów $W_h$, więc definicja $\widetilde w$
+jest jednoznaczna. Dla składowej $C$ wybieramy
+właśnie opisaną składową $D$. Każdy reprezentant
+$r_h$, $h\in V(C)$, należy do $V(D)$; dzięki
+nieujemności wag
+\[
+ \sum_{h\in V(C)}w(h)
+ =\sum_{h\in V(C)}\widetilde w(r_h)
+ \leq\sum_{v\in V(D)}\widetilde w(v)
+ \leq\alpha\sum_{h\in V(H)}w(h).
+\]
+Gdy $H-X$ nie ma żadnych wierzchołków, obie
+tezy o składowych są spełnione automatycznie.
+\end{proof}
+
+\begin{przyklad}[Separator w kontrakcji drogi]
+\label{ex:grf-minor-separator}
+Niech $G=P_6$ będzie drogą
+$1-2-3-4-5-6$. Drogę $H=P_4$ na wierzchołkach
+$a,b,c,d$ realizujemy przez model
+$W_a=\{1,2\}$, $W_b=\{3\}$, $W_c=\{4,5\}$,
+$W_d=\{6\}$. Kolejne zbiory są połączone krawędziami
+$23,34,56$, więc spełniają warunek modelu.
+Wszystkim wierzchołkom $H$ przypisujemy wagę $1$.
+Jako reprezentantów wybieramy odpowiednio $1,3,4,6$.
+Dla $S=\{3\}$ składowe $G-S$ mają łączne wagi $1$ i $2$,
+a więc obie nie przekraczają połowy sumy wag $4$.
+Wtedy $X=\{b\}$, zaś $H-X$ ma składowe
+$\{a\}$ oraz $\{c,d\}$ o wagach odpowiednio $1$ i $2$.
+Rozmiar separatora nie wzrósł, a oszacowanie wag
+zostało zachowane.
+\end{przyklad}
+
+W następnym rozdziale powiążemy takie oszacowania
+z szerokością drzewową. Twierdzenie o minorach
+wyjaśnia natomiast, dlaczego klasy domknięte na minory
+mają skończoną rodzinę minimalnych przeszkód.
+
+\section{Twierdzenie Robertsona--Seymoura o minorach grafów}
+\label{sec:gw-minor-theorem}
+
+\atlasref{GW-10::thm:tg-wagner}{Twierdzenie Wagnera o planarności}
+charakteryzuje planarność przez dwie zakazane
+przeszkody minorowe. Podobny schemat ma znacznie
+większy zasięg, choć z reguły nie zapewnia
+jawnej, krótkiej listy przeszkód.
+
+\begin{twierdzenie}[Twierdzenie Robertsona--Seymoura o minorach]
+\label{thm:gw-robertson-seymour}
+W każdej nieskończonej rodzinie parami
+nieizomorficznych skończonych grafów prostych
+istnieją dwa różne grafy takie, że jeden
+jest minorem drugiego.
+\end{twierdzenie}
+
+Jest to twierdzenie o minorach grafów,
+stanowiące rozwiązanie dawnej hipotezy Wagnera,
+nie zaś twierdzenie Wagnera o planarności.
+Korzystamy z niego jako z wyniku zewnętrznego:
+N. Robertson i P. Seymour, \emph{Graph Minors.
+XX. Wagner's conjecture}, Journal of Combinatorial
+Theory, Series B 92 (2004), 325--357.
+Pełny dowód jest rezultatem rozległej teorii
+minorów i nie mieści się w ramach tego skryptu.
+Poniższy wniosek udowodnimy samodzielnie.
+
+\begin{twierdzenie}[Skończona rodzina zakazanych minorów]
+\label{thm:gw-finite-minor-obstructions}
+Dla każdej klasy $\mathcal C$ skończonych grafów
+prostych zamkniętej na izomorfizmy i minory
+istnieje skończony (być może pusty)
+zbiór skończonych grafów prostych $\mathcal F$
+taki, że
+\[
+G\in\mathcal C
+\quad\Longleftrightarrow\quad
+\text{żaden }F\in\mathcal F
+\text{ nie jest minorem }G .
+\]
+\end{twierdzenie}
+\begin{proof}
+Za właściwy minor uznajemy minor, który
+nie jest izomorficzny z grafem wyjściowym.
+Każda operacja usuwania wierzchołka,
+usuwania krawędzi lub kontrakcji krawędzi
+ściśle zmniejsza sumę $|V|+|E|$ (po uproszczeniu
+grafu może ją zmniejszać jeszcze bardziej).
+Zatem właściwy minor ma mniejszą wartość
+tej sumy.
+
+Rozpatrzmy klasę grafów spoza $\mathcal C$
+minimalnych względem relacji minorowej:
+wszystkie ich właściwe minory należą do
+$\mathcal C$. Wybieramy po jednym reprezentancie
+każdej klasy izomorfizmu takich grafów
+i oznaczamy ich rodzinę symbolem $\mathcal F$.
+Dwa różne elementy tej rodziny nie mogą
+być porównywalne względem relacji minorowej,
+ponieważ jeden byłby właściwym minorem
+drugiego, wbrew minimalności.
+Z twierdzenia \ref{thm:gw-robertson-seymour}
+wynika, że $\mathcal F$ jest skończona.
+
+Jeśli $G\in\mathcal C$, każdy jego minor
+należy do $\mathcal C$ i nie może być
+izomorficzny z elementem $\mathcal F$.
+Odwrotnie, jeśli $G\notin\mathcal C$,
+wśród minorów $G$ nienależących do $\mathcal C$
+wybieramy graf $H$ minimalizujący $|V(H)|+|E(H)|$.
+Taki wybór istnieje, ponieważ rodzina jest niepusta
+(zawiera sam $G$) i rozpatrujemy liczby naturalne.
+Każdy właściwy minor $H$ jest również minorem $G$
+i ma mniejszą wartość wybranej sumy, więc należy
+do $\mathcal C$. Wobec tego $H$ jest izomorficzny
+z elementem $\mathcal F$, który jest minorem $G$.
+To dowodzi równoważności. Jeśli $\mathcal C$
+jest klasą wszystkich grafów, $\mathcal F$ jest
+pusta; jeśli $\mathcal C$ jest pusta, jedyną
+minimalną przeszkodą jest graf zerowy.
+\end{proof}
+
+\begin{uwaga}[Zakres twierdzenia]
+Skończoność rodziny przeszkód nie podaje
+automatycznie ich listy, oszacowania jej długości
+ani metody rozpoznawania danej klasy z dowolnego
+jej opisu. Warunek domknięcia na minory jest
+istotny; dla klas jedynie dziedzicznych,
+takich jak grafy cięciwowe, w ogólności
+może istnieć nieskończenie wiele zakazanych
+podgrafów indukowanych. Dla tej klasy każdy
+$C_k$, $k\geq4$, jest minimalnym niecięciwowym
+grafem indukowanym, gdyż każdy jego właściwy
+podgraf indukowany jest lasem.
+\end{uwaga}

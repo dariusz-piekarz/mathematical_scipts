@@ -1,0 +1,29 @@
+name: AT canonical application resolver
+on:
+  push:
+    branches: [at-34-integration-staging, at-17-renumbering-staging, biblioteka-matematyczna-iteracja-6]
+    paths:
+      - 'chapters/pl/algebraic_topology/**'
+      - 'application/backend/latex_parser.py'
+      - 'application/config/ALIASY_PO_SCALENIACH.json'
+      - 'application/scripts/audit_topology_resolver.py'
+      - '.github/workflows/algebraic-topology-resolver.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  resolve:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install application dependencies
+        run: python3 -m pip install -r application/requirements.txt
+      - name: Build full canonical index and check AT reference owners
+        run: python3 application/scripts/audit_topology_resolver.py
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: at-canonical-resolver-report
+          path: audits/generated/TOP_RESOLVER.json
+          if-no-files-found: warn

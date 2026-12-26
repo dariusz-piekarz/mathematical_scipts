@@ -1,0 +1,30 @@
+name: Graph and knot theory - GW38 weighted shortest paths
+on:
+  push:
+    branches: [biblioteka-matematyczna-iteracja-6]
+    paths:
+      - 'chapters/pl/graph_and_knot_theory/38-najkrotsze-drogi-wazone-i-algorytmy-wyszukiwania-tras.tex'
+      - 'tools/tests/test_graph_and_knot_gw38.py'
+      - '.github/workflows/graph-and-knot-gw38.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  models:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: python3 tools/tests/test_graph_and_knot_gw38.py
+      - run: python3 tools/tests/test_graph_and_knot_weighted.py
+      - run: node tools/tests/test_graph_and_knot_shortest_figures.js
+      - run: python3 tools/tests/test_graph_and_knot_global.py --strict
+  browser:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install playwright
+      - run: python -m playwright install --with-deps chromium
+      - run: python tools/tests/test_graph_and_knot_shortest_browser.py

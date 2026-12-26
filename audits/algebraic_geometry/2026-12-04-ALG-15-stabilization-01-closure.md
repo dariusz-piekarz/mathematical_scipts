@@ -1,0 +1,9 @@
+# ALG-15 — domknięcie pierwszej stabilizacji
+
+Blob źródła 118b84c73f455ce68034584a95714c09c8915851. Bez zmian TeX. Sprawdzono cztery miejsca poprawione w 0d3aaf3:
+1. Zbiór naruszeń nierówności ord_p(f)+n_p≥0 zawiera się w sumie dwóch skończonych zbiorów niezerowych współczynników div(f) i D. Dobór N działa także dla zbioru pustego.
+2. Przy lokalizacji w p zero należy do obu modułów; dla f≠0 skończony iloczyn mianowników wybranych poza p ma rząd zero w p i usuwa wszystkie naruszenia w pozostałych ideałach. Nie wymaga się, by mianownik był jednostką globalną.
+3. Dla dowolnego niepustego W⊂U_i nierówność dla D=lambda(C) jest dokładnie warunkiem nieujemnych rzędów gf_i w W. Kryterium regularności stosuje się do W, nie tylko U_i; zatem O(D)|U_i=f_i^{-1} O|U_i jako snopy.
+4. P A_m jest niezerowym podmodułem K o generycznym rzędzie jeden. Gdyby był wolny, po lokalizacji do K jego liczba generatorów bazy wynosiłaby jeden. Niegłówność P A_m wykazana w sekcji 9 wyklucza tę możliwość.
+
+Wszystkie cztery uzupełnienia sprawdzone bez koniecznych dalszych poprawek. Porównanie całych zakresów sekcji 1–4, 5–8, 9–12 i 13–15 z końcowymi blobami odpowiednich raportów: identyczne; bezpośrednie zależności ALG-04, ALG-13, ALG-14 niezmienione. Pierwsze dwa zmienione miejsca sekcji 1–4 zweryfikowano już w części II; poprawki redakcyjne części II bez zmiany znaczenia. Kontrola statyczna etykiet i środowisk PASS. Łącznie pokrycie 15/15 sekcji, 26/26 bloków proof, 16/16 przykładów. Na podstawie pełnego pokrycia z udokumentowaną kontrolą zakresu poprawek zamknięto pierwszy odczyt stabilizacyjny, 1/2. Nie stanowi to dwóch pełnych niezależnych odczytów ani odbioru E3/DG-01. Następny: drugi odrębny odczyt wszystkich sekcji. Globalny audyt spójności ALG po ukończeniu całej rozbudowy. Bez CI/PDF i integracji.

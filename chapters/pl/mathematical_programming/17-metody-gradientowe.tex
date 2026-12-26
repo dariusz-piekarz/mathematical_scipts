@@ -1,0 +1,1045 @@
+% PRMO-17
+\chapter{Metody gradientowe}
+\label{prmo:ch:gradient-methods}
+\providecommand{\atlasref}[2]{#2}
+
+W poprzednich
+rozdziałach
+korzystaliśmy z
+dokładnej struktury
+ograniczeń,
+baz macierzy
+i stożków.
+W metodach
+pierwszego rzędu
+posługujemy się
+przede wszystkim
+wartościami funkcji
+i jej gradientem.
+Zaczniemy od
+metod bez ograniczeń,
+a ich warianty
+rzutowe oraz
+proksymalne
+omówimy osobno.
+Interesuje nas
+nie tylko spadek
+funkcji celu,
+ale również
+dokładne tempo
+zbieżności.
+
+\section{Kierunek największego spadku}
+
+Niech
+\(f:\mathbb R^n\to\mathbb R\)
+będzie różniczkowalna,
+\(x\in\mathbb R^n\)
+i \(g=\nabla f(x)\).
+Jeśli \(g\ne0\),
+to kierunek
+\(d\in\mathbb R^n\)
+nazywamy kierunkiem
+spadku w punkcie
+\(x\), gdy
+\(g^{\mathsf T}d<0\).
+Różniczkowalność
+gwarantuje wtedy
+\(f(x+td)<f(x)\)
+dla dostatecznie
+małych \(t>0\).
+Stąd naturalne
+pytanie,
+który kierunek
+daje największą
+lokalną szybkość
+spadku.
+
+\begin{definicja}[Kierunek największego spadku w danej normie]
+\label{prmo:def:steepest-descent}
+Niech \(\|\cdot\|\)
+będzie normą
+na \(\mathbb R^n\).
+Kierunek
+największego
+spadku
+dla niezerowego
+gradientu \(g\)
+otrzymujemy jako
+rozwiązanie
+\[
+ \min\{g^{\mathsf T}d:\|d\|\leq1\}.
+\]
+\end{definicja}
+
+Przy identyfikacji
+wektorów i
+funkcjonałów
+liniowych przez
+standardowy
+iloczyn skalarny,
+normę dualną
+definiujemy jako
+\[
+ \|g\|_*=
+ \sup\{|g^{\mathsf T}d|:\|d\|\leq1\}.
+\]
+
+\begin{stwierdzenie}[Wartość największego spadku]
+\label{prmo:prop:steepest-descent-norm}
+Jeżeli \(g\ne0\),
+minimum w powyższej
+definicji jest
+osiągane
+i wynosi
+\(-\|g\|_*<0\).
+Każdy minimizator
+ma normę jeden.
+Dla normy
+euklidesowej
+jedyny kierunek
+to
+\[
+ d=-g/\|g\|_2.
+\]
+Dla normy
+\(\|d\|_M=\sqrt{d^{\mathsf T}Md}\)
+z symetryczną
+macierzą
+\(M\succ0\)
+jedyny kierunek
+ma postać
+\[
+ d=-\frac{M^{-1}g}{\sqrt{g^{\mathsf T}M^{-1}g}}.
+\]
+\end{stwierdzenie}
+\begin{proof}
+Kula jednostkowa
+dowolnej normy
+na \(\mathbb R^n\)
+jest zwarta.
+Funkcja liniowa
+osiąga więc
+maksimum i minimum.
+Z symetrii
+kuli
+minimum
+jest równe
+ujemnemu maksimum
+wartości bezwzględnej,
+czyli \(-\|g\|_*\).
+Niezerowość
+funkcjonału
+daje ścisłą
+ujemność.
+Gdyby minimizator
+miał normę
+mniejszą niż
+jeden,
+powiększenie
+go przez
+dodatni czynnik
+do normy jeden
+zmniejszyłoby wartość
+funkcji liniowej.
+To sprzeciwia się
+minimalności.
+
+Dla normy
+euklidesowej
+nierówność
+Cauchy'ego--Schwarza
+daje
+\(g^{\mathsf T}d\geq-\|g\|_2\),
+z równością
+wyłącznie dla
+\(d=-g/\|g\|_2\).
+Dla normy
+z \(M\) podstawiamy
+\(v=M^{1/2}d\).
+Warunek
+to \(\|v\|_2\leq1\),
+a cel
+\(\langle M^{-1/2}g,v\rangle\).
+Stosując
+poprzedni wynik
+i wracając do
+zmiennej \(d\),
+otrzymujemy
+ostatni wzór.
+\end{proof}
+
+W algorytmach
+często nie
+normalizujemy
+kierunku
+\(-g\) lub
+\(-M^{-1}g\),
+ponieważ normę
+kierunku można
+uwzględnić
+w długości
+kroku.
+Zastosowanie
+macierzy \(M\)
+jest przykładem
+prekondycjonowania
+gradientu.
+W przypadku
+funkcji
+kwadratowej
+wybór
+metryki
+można powiązać
+z jej hesjanem,
+jak opisano
+w PRMO-03.
+
+\section{Stały krok i gwarancja spadku}
+
+Rozważmy dalej
+funkcję
+\(f:\mathbb R^n\to\mathbb R\)
+o gradiencie
+Lipschitzowskim
+ze stałą \(L>0\),
+czyli
+\[
+ \|\nabla f(x)-\nabla f(y)\|_2
+                         \leq L\|x-y\|_2.
+\]
+Lemat o
+przyroście
+kwadratowym z
+\atlasref{AWY-06::awy:thm:descent-lemma}{AWY-06: lematu o oszacowaniu przyrostu}
+daje
+\[
+ f(y)\leq f(x)+
+ \langle\nabla f(x),y-x\rangle
+                     +\tfrac L2\|y-x\|_2^2.
+\]
+Nie wymaga on
+wypukłości.
+
+\begin{definicja}[Metoda gradientowa ze stałym krokiem]
+\label{prmo:def:gradient-method}
+Dla \(x_0\in\mathbb R^n\)
+i \(\alpha>0\)
+definiujemy
+\[
+ x_{k+1}=x_k-\alpha\nabla f(x_k)
+                                      \qquad(k\geq0).
+\]
+\end{definicja}
+
+\begin{stwierdzenie}[Spadek wartości dla funkcji gładkiej]
+\label{prmo:prop:gradient-descent-step}
+Jeżeli
+\(0<\alpha<2/L\),
+to
+\[
+ f(x_{k+1})\leq f(x_k)-
+      \alpha\left(1-\frac{L\alpha}{2}\right)
+                                     \|\nabla f(x_k)\|_2^2.
+\]
+\end{stwierdzenie}
+\begin{proof}
+Podstawiamy
+\(y=x_{k+1}=x_k-\alpha\nabla f(x_k)\)
+w lemacie
+o przyroście.
+Otrzymujemy
+\[
+ f(x_{k+1})\leq
+ f(x_k)-\alpha\|\nabla f(x_k)\|_2^2
+             +\tfrac L2\alpha^2\|\nabla f(x_k)\|_2^2,
+\]
+co daje tezę.
+\end{proof}
+
+W przedziale
+\((0,2/L)\)
+wartość funkcji
+celu maleje
+ściśle, jeżeli
+gradient jest
+niezerowy.
+Dla
+\(\alpha=1/L\)
+otrzymujemy
+największy
+współczynnik
+spadku
+\(1/(2L)\)
+w powyższym
+gwarantowanym
+oszacowaniu.
+Nie oznacza to,
+że ten krok
+jest zawsze
+najlepszy
+dla konkretnej
+funkcji i punktu.
+
+\begin{twierdzenie}[Stacjonarność dla funkcji niewypukłych]
+\label{prmo:thm:gradient-nonconvex-rate}
+Załóżmy, że
+gradient \(f\)
+jest
+\(L\)-Lipschitzowski,
+\(f_*:=\inf_{x\in\mathbb R^n}f(x)>-\infty\)
+i \(0<\alpha<2/L\).
+Dla każdego
+\(k\geq1\)
+ciąg z
+metody gradientowej
+spełnia
+\[
+ \min_{0\leq j<k}\|\nabla f(x_j)\|_2^2
+ \leq
+ \frac{f(x_0)-f_*}
+      {k\alpha(1-L\alpha/2)}.
+\]
+Ponadto
+\(\nabla f(x_k)\to0\).
+\end{twierdzenie}
+\begin{proof}
+Niech
+\(C=\alpha(1-L\alpha/2)>0\).
+Ze
+Stwierdzenia~\ref{prmo:prop:gradient-descent-step}
+mamy
+\[
+ C\|\nabla f(x_j)\|_2^2
+                 \leq f(x_j)-f(x_{j+1}).
+\]
+Sumując dla
+\(j=0,\ldots,k-1\)
+otrzymujemy
+\[
+ C\sum_{j=0}^{k-1}\|\nabla f(x_j)\|_2^2
+   \leq f(x_0)-f(x_k)\leq f(x_0)-f_*.
+\]
+Minimum
+spośród \(k\)
+nieujemnych
+składników
+nie przekracza
+ich średniej,
+co daje oszacowanie.
+Sumy częściowe
+szeregu kwadratów
+norm gradientów
+są ograniczone
+i niemalejące,
+więc szereg jest
+zbieżny,
+a jego wyrazy
+dążą do zera.
+\end{proof}
+
+W szczególności
+dla \(\alpha=1/L\)
+znalezienie
+iteracji z
+\(\|\nabla f(x_j)\|_2\leq\varepsilon\)
+jest gwarantowane
+po liczbie kroków
+rzędu \(1/\varepsilon^2\).
+Nie jest to
+gwarancja
+minimalności
+globalnej ani
+zbieżności całego
+ciągu \((x_k)\).
+Jeżeli istnieje
+punkt skupienia
+ciągu, to
+ciągłość gradientu
+implikuje jego
+stacjonarność.
+
+\section{Tempo zbieżności dla funkcji wypukłych}
+
+\begin{twierdzenie}[Oszacowanie dla funkcji wypukłej]
+\label{prmo:thm:gradient-convex-rate}
+Niech \(f\)
+będzie wypukła,
+różniczkowalna
+i niech
+jej gradient
+będzie
+\(L\)-Lipschitzowski.
+Załóżmy istnienie
+minimizatora
+\(x_*\).
+Dla
+\(0<\alpha\leq1/L\)
+i \(k\geq1\)
+zachodzi
+\[
+ f(x_k)-f(x_*)
+               \leq\frac{\|x_0-x_*\|_2^2}{2\alpha k}.
+\]
+\end{twierdzenie}
+\begin{proof}
+Oznaczmy
+\(g=\nabla f(x_j)\)
+i \(x^+=x_j-\alpha g\).
+Z wypukłości
+\[
+ f(x_*)\geq f(x_j)+g^{\mathsf T}(x_*-x_j),
+\]
+a z lematu
+o przyroście
+\[
+ f(x^+)\leq f(x_j)+g^{\mathsf T}(x^+-x_j)
+                     +\tfrac L2\|x^+-x_j\|_2^2.
+\]
+Odejmując,
+otrzymujemy
+\[
+ f(x^+)-f(x_*)\leq g^{\mathsf T}(x^+-x_*)
+                         +\tfrac L2\|x^+-x_j\|_2^2.
+\]
+Z
+\(x_j-x^+=\alpha g\)
+i rozwinięcia
+kwadratu normy
+wynika identyczność
+\[
+ 2\alpha g^{\mathsf T}(x^+-x_*)=
+  \|x_j-x_*\|_2^2-\|x^+-x_*\|_2^2
+                         -\|x^+-x_j\|_2^2.
+\]
+Stąd, używając
+\(\alpha L\leq1\),
+\begin{equation}
+\label{prmo:eq:gradient-telescope}
+ f(x_{j+1})-f(x_*)\leq
+ \frac{\|x_j-x_*\|_2^2-\|x_{j+1}-x_*\|_2^2}{2\alpha}.
+\end{equation}
+Sumujemy
+nierówność
+dla \(j=0,\ldots,k-1\):
+\[
+ \sum_{j=1}^k(f(x_j)-f(x_*))
+         \leq\frac{\|x_0-x_*\|_2^2}{2\alpha}.
+\]
+Ponieważ
+wartości celu
+są nierosnące,
+czyli
+\(f(x_j)\geq f(x_k)\)
+dla \(j\leq k\),
+lewa strona
+jest nie mniejsza
+niż
+\(k(f(x_k)-f(x_*))\).
+Dzieląc przez \(k\),
+otrzymujemy tezę.
+\end{proof}
+
+W warunkach
+twierdzenia
+nierówność
+\eqref{prmo:eq:gradient-telescope}
+implikuje także
+\(\|x_{j+1}-x_*\|_2\leq\|x_j-x_*\|_2\)
+dla każdego
+minimizatora \(x_*\).
+Ciąg iteracji
+jest ograniczony,
+a każdy jego
+punkt skupienia
+jest minimizatorem,
+ponieważ wartości
+celu dążą do
+minimum
+i \(f\) jest ciągła.
+W skończonym
+wymiarze daje to
+zbieżność całego
+ciągu do pewnego
+minimizatora:
+jeżeli \(\bar x\)
+jest punktem
+skupienia,
+ciąg odległości
+\(\|x_k-\bar x\|_2\)
+jest nierosnący
+i ma podciąg
+dążący do zera,
+więc sam
+dąży do zera.
+
+\begin{twierdzenie}[Tempo geometryczne przy silnej wypukłości]
+\label{prmo:thm:gradient-strongly-convex-rate}
+Jeżeli
+\(f:\mathbb R^n\to\mathbb R\)
+jest
+\(\mu\)-silnie
+wypukła
+dla \(\mu>0\)
+i ma
+\(L\)-Lipschitzowski
+gradient,
+to istnieje
+jedyny minimizator
+\(x_*\).
+Dla kroku
+\(\alpha=1/L\)
+mamy
+\[
+ f(x_k)-f(x_*)\leq
+       \left(1-\frac\mu L\right)^k
+                         (f(x_0)-f(x_*)).
+\]
+Dla \(k\geq1\)
+ponadto
+\[
+ \|x_k-x_*\|_2^2
+        \leq\frac2\mu (f(x_k)-f(x_*)).
+\]
+\end{twierdzenie}
+\begin{proof}
+Z
+\atlasref{AWY-06::awy:thm:strong-convex-first-order}{AWY-06: twierdzenia o silnej wypukłości}
+dla dowolnego
+punktu \(x\) i \(y\)
+mamy
+\[
+ f(y)\geq f(x)+
+     \langle\nabla f(x),y-x\rangle
+                        +\tfrac\mu2\|y-x\|_2^2.
+\]
+Przy ustalonym
+\(x\) prawa strona
+dąży do
+\(+\infty\)
+gdy \(\|y\|_2\to\infty\),
+więc
+funkcja ciągła \(f\)
+jest koercywna
+i osiąga minimum.
+Ścisła wypukłość
+daje jednoznaczność.
+
+Minimalizując
+prawą stronę
+względem \(y\),
+otrzymujemy
+jej wartość
+\(f(x)-\|\nabla f(x)\|_2^2/(2\mu)\).
+Zatem
+\[
+ \|\nabla f(x)\|_2^2
+                       \geq 2\mu(f(x)-f(x_*)).
+\]
+Porównanie dolnej
+nierówności silnej
+wypukłości i górnej
+nierówności
+lematu o przyroście
+dla różnych \(x,y\)
+daje \(\mu\leq L\).
+Ze
+Stwierdzenia~\ref{prmo:prop:gradient-descent-step}
+dla \(\alpha=1/L\)
+mamy
+\[
+ f(x_{k+1})-f(x_*)
+ \leq f(x_k)-f(x_*)-
+                          \frac{\|\nabla f(x_k)\|_2^2}{2L}
+ \leq(1-\mu/L)(f(x_k)-f(x_*)).
+\]
+Indukcja
+względem \(k\)
+daje tezę.
+Ponadto
+\(\nabla f(x_*)=0\),
+więc z pierwszej
+nierówności
+dla \(x=x_*\)
+wynika
+\[
+ f(x_k)-f(x_*)\geq
+                      \tfrac\mu2\|x_k-x_*\|_2^2.
+\]
+\end{proof}
+
+Współczynnik
+\(L/\mu\)
+wyznacza
+gwarantowane
+tempo metody.
+Dla funkcji
+kwadratowej
+jest to
+wskaźnik
+uwarunkowania
+macierzy hesjanu,
+zgodnie z PRMO-03.
+Z powyższego
+wyniku wynika
+oszacowanie
+liczby kroków
+rzędu
+\[
+ O\left(\frac L\mu
+           \log\frac{f(x_0)-f(x_*)}{\varepsilon}\right)
+\]
+dla osiągnięcia
+różnicy wartości
+co najwyżej
+\(\varepsilon>0\),
+jeżeli wartość
+początkowa
+przekracza ten
+poziom błędu.
+Dla \(\mu=L\)
+jeden krok
+wystarcza.
+
+\section{Dobór długości kroku}
+
+Jeżeli stała
+\(L\)
+nie jest
+znana albo
+jest bardzo
+pesymistyczna,
+możemy
+dobierać długość
+kroku na podstawie
+wartości funkcji.
+Niech
+\(d\) będzie
+kierunkiem spadku
+w punkcie \(x\),
+tzn.
+\(\nabla f(x)^{\mathsf T}d<0\).
+
+\begin{definicja}[Warunek Armijo]
+\label{prmo:def:armijo}
+Dla \(0<c_1<1\)
+mówimy, że
+krok \(\alpha>0\)
+spełnia warunek
+Armijo,
+jeżeli
+\[
+ f(x+\alpha d)
+         \leq f(x)+c_1\alpha\nabla f(x)^{\mathsf T}d.
+\]
+\end{definicja}
+
+Procedurę
+zmniejszania kroku
+rozpoczynamy
+od \(\alpha_0>0\).
+Jeżeli warunek
+nie zachodzi,
+próbujemy kroki
+\(\alpha_0\beta^j\),
+\(j=1,2,\ldots\),
+dla ustalonego
+\(0<\beta<1\).
+Nazywamy to
+poszukiwaniem
+kroku przez
+cofanie.
+
+\begin{stwierdzenie}[Skończoność poszukiwania Armijo]
+\label{prmo:prop:armijo-backtracking}
+Jeżeli gradient
+jest \(L\)-Lipschitzowski
+i \(g^{\mathsf T}d<0\)
+dla \(g=\nabla f(x)\),
+to każdy krok
+spełniający
+\[
+ 0<\alpha\leq
+     \frac{2(1-c_1)(-g^{\mathsf T}d)}
+                              {L\|d\|_2^2}
+\]
+spełnia warunek
+Armijo.
+W szczególności
+procedura cofania
+kończy się
+po skończonej
+liczbie prób.
+Jeżeli
+\(d=-g\ne0\),
+wybrana długość
+kroku spełnia
+\[
+ \alpha\geq
+         \min\left\{\alpha_0,
+                         \frac{2\beta(1-c_1)}{L}\right\}.
+\]
+\end{stwierdzenie}
+\begin{proof}
+Z lematu
+o przyroście
+\[
+ f(x+\alpha d)
+ \leq f(x)+\alpha g^{\mathsf T}d+
+                                \frac L2\alpha^2\|d\|_2^2.
+\]
+Jeżeli \(\alpha\)
+spełnia podaną
+nierówność,
+ostatni składnik
+jest nie większy
+niż
+\((1-c_1)(-\alpha g^{\mathsf T}d)\),
+więc zachodzi
+warunek Armijo.
+Prawa strona
+granicy na krok
+jest dodatnia.
+Ciąg prób
+\(\alpha_0\beta^j\)
+dąży do zera,
+zatem po
+skończonej liczbie
+prób znajdziemy
+krok spełniający
+warunek.
+Dla \(d=-g\)
+wystarczająca
+granica to
+\(2(1-c_1)/L\).
+Jeżeli zaakceptowano
+pierwszy krok,
+teza jest
+natychmiastowa.
+Jeżeli wykonano
+co najmniej
+jedno cofnięcie,
+poprzedni
+odrzucony krok
+musiał być
+większy niż
+ta wystarczająca
+granica,
+więc zaakceptowany
+krok jest
+większy niż
+\(2\beta(1-c_1)/L\).
+\end{proof}
+
+Dla
+ograniczonej od dołu
+funkcji
+i metody
+gradientowej
+z poszukiwaniem
+Armijo otrzymujemy
+\[
+ f(x_{k+1})\leq f(x_k)-
+                    c_1\alpha_k\|\nabla f(x_k)\|_2^2.
+\]
+Jeżeli
+\(\alpha_0,c_1,\beta\)
+są stałe,
+powyższe
+stwierdzenie
+daje jednolitą
+dodatnią dolną
+granicę
+\(\alpha_{\mathrm{low}}\)
+dla zaakceptowanych
+kroków
+w punktach
+niestacjonarnych.
+Sumowanie
+nierówności
+spadku
+tak jak
+w
+Twierdzeniu~\ref{prmo:thm:gradient-nonconvex-rate}
+daje
+\[
+ \min_{0\leq j<k}\|\nabla f(x_j)\|_2^2
+ \leq\frac{f(x_0)-f_*}{c_1\alpha_{\mathrm{low}}k}.
+\]
+Jeżeli
+gradient się
+zeruje,
+procedura może
+zakończyć się
+na tym punkcie.
+Inaczej,
+gradienty
+dążą do zera.
+
+W wielu metodach,
+zwłaszcza
+quasi-Newtonowskich,
+chcemy również,
+aby długość
+kroku nie była
+zbyt mała.
+Warunki Wolfe'a
+uwzględniają
+pochodną
+w kierunku
+spadku w nowym
+punkcie.
+
+\begin{definicja}[Warunki Wolfe'a]
+\label{prmo:def:wolfe-conditions}
+Niech
+\(0<c_1<c_2<1\)
+i
+\(\phi(\alpha)=f(x+\alpha d)\),
+\(\phi'(0)<0\).
+Słabe warunki
+Wolfe'a to
+\[
+ \begin{aligned}
+ \phi(\alpha)&\leq\phi(0)+c_1\alpha\phi'(0),\\
+ \phi'(\alpha)&\geq c_2\phi'(0).
+ \end{aligned}
+\]
+Silne warunki
+Wolfe'a
+zastępują
+drugą nierówność
+przez
+\[
+ |\phi'(\alpha)|\leq c_2|\phi'(0)|.
+\]
+\end{definicja}
+
+\begin{stwierdzenie}[Istnienie kroku spełniającego silne warunki Wolfe'a]
+\label{prmo:prop:wolfe-existence}
+Niech
+\(\phi:[0,+\infty)\to\mathbb R\)
+będzie ciągle
+różniczkowalna
+(w zerze
+dopuszczamy
+pochodną prawostronną),
+ograniczona
+od dołu
+i \(\phi'(0)<0\).
+Dla każdego
+\(0<c_1<c_2<1\)
+istnieje
+\(\alpha>0\)
+spełniające
+silne warunki
+Wolfe'a.
+\end{stwierdzenie}
+\begin{proof}
+Oznaczmy
+\[
+ \psi(t)=\phi(t)-\phi(0)-c_1t\phi'(0).
+\]
+Mamy
+\(\psi(0)=0\)
+oraz
+\(\psi'(0)=(1-c_1)\phi'(0)<0\),
+więc \(\psi(t)<0\)
+dla dostatecznie
+małych dodatnich
+\(t\).
+Ponieważ \(\phi\)
+jest ograniczona
+od dołu
+i \(-c_1\phi'(0)>0\),
+zachodzi
+\(\psi(t)\to+\infty\)
+przy \(t\to+\infty\).
+Wybieramy
+\(T>0\)
+z \(\psi(T)>0\).
+Na zwartym
+przedziale
+\([0,T]\)
+funkcja
+\(\psi\)
+osiąga minimum
+w punkcie
+\(\alpha\in(0,T)\),
+ponieważ ma
+wartości ujemne,
+a na końcach
+wartości nieujemne.
+Zatem
+\(\psi(\alpha)<0\)
+oraz
+\(\psi'(\alpha)=0\).
+Pierwszy warunek
+daje Armijo,
+drugi
+\(\phi'(\alpha)=c_1\phi'(0)\).
+Ponieważ
+\(c_1<c_2\),
+zachodzi też
+silny warunek
+krzywizny.
+\end{proof}
+
+Stwierdzenie daje
+istnienie kroku,
+lecz nie rozstrzyga
+jeszcze liczby
+operacji
+przy konkretnym
+algorytmie jego
+poszukiwania.
+Dla dowolnego
+ciągu kierunków
+spadku potrzebne
+są także
+warunki na
+ich relację
+z gradientem,
+aby wnioskować
+o globalnej
+zbieżności.
+
+\section{Przykład funkcji kwadratowej i dokładne przeszukiwanie}
+
+\begin{przyklad}[Wpływ uwarunkowania na ścieżkę gradientową]
+\label{prmo:ex:gradient-quadratic-zigzag}
+Rozważmy
+\[
+ f(x,y)=\tfrac12(x^2+4y^2).
+\]
+Gradient ma
+stałą Lipschitza
+\(L=4\),
+a parametr
+silnej wypukłości
+wynosi \(\mu=1\).
+Dla macierzy
+\(Q=\operatorname{diag}(1,4)\)
+i punktu \(z\ne0\)
+dokładna minimalizacja
+funkcji
+\(\alpha\mapsto f(z-\alpha g)\),
+gdzie
+\(g=Qz\ne0\),
+daje krok
+\[
+ \alpha_*=
+       \frac{g^{\mathsf T}g}{g^{\mathsf T}Qg}.
+\]
+Istotnie,
+pochodna funkcji
+względem \(\alpha\)
+to
+\(-g^{\mathsf T}g+\alpha g^{\mathsf T}Qg\),
+a druga
+pochodna jest
+\(g^{\mathsf T}Qg>0\).
+
+Dla punktu
+początkowego
+\(z_0=(1,1/4)\)
+gradient to
+\((1,1)\),
+więc
+\(\alpha_*=2/5\).
+W rezultacie
+\(z_1=(3/5,-3/20)\).
+Ogólnie, jeśli
+\[
+ z_k=\left((3/5)^k,\,
+                  \tfrac14(-3/5)^k\right),
+\]
+to gradient
+ma współrzędne
+\(((3/5)^k,(-3/5)^k)\).
+Ich moduły
+są równe,
+zatem dokładny
+krok nadal
+wynosi \(2/5\).
+Indukcja względem
+\(k\)
+daje podany
+wzór na
+\(z_k\) dla
+wszystkich \(k\geq0\).
+Wartość celu
+zmienia się
+zgodnie z
+\[
+ f(z_k)=\frac58(9/25)^k.
+\]
+Pomimo dokładnej
+minimalizacji
+w każdym
+kierunku
+iteracje
+przechodzą
+naprzemiennie
+nad i pod
+osią pierwszej
+współrzędnej.
+Jedną z przyczyn
+jest różna krzywizna
+w dwóch
+kierunkach.
+\end{przyklad}
+
+\begin{center}
+\begin{minipage}{0.94\linewidth}
+\centering
+\begin{tikzpicture}[x=3cm,y=3cm,>=stealth]
+\draw[gray!85!black,->] (-.15,0)--(1.33,0) node[right] {\(x\)};
+\draw[gray!85!black,->] (0,-.55)--(0,.64) node[above] {\(y\)};
+\begin{scope}
+\clip (-.1,-.54) rectangle (1.3,.64);
+\draw[blue!50,domain=0:360,samples=120,variable=\t]
+   plot ({sqrt(1.25)*cos(\t)},{sqrt(1.25)/2*sin(\t)});
+\draw[blue!50,domain=0:360,samples=120,variable=\t]
+   plot ({.6*sqrt(1.25)*cos(\t)},{.3*sqrt(1.25)*sin(\t)});
+\draw[blue!50,domain=0:360,samples=120,variable=\t]
+   plot ({.36*sqrt(1.25)*cos(\t)},{.18*sqrt(1.25)*sin(\t)});
+\end{scope}
+\draw[orange!80!black,very thick,->] (1,.25)--(.6,-.15);
+\draw[orange!80!black,very thick,->] (.6,-.15)--(.36,.09);
+\draw[orange!80!black,very thick,->] (.36,.09)--(.216,-.054);
+\draw[orange!80!black,very thick,->] (.216,-.054)--(.1296,.0324);
+\foreach \a/\b in {1/.25,.6/-.15,.36/.09,.216/-.054,.1296/.0324}
+ {\fill[orange!80!black] (\a,\b) circle (1.3pt);}
+\node[orange!80!black,above right] at (1,.25) {\(z_0\)};
+\node[orange!80!black,below right] at (.6,-.15) {\(z_1\)};
+\node[orange!80!black,above] at (.36,.09) {\(z_2\)};
+\end{tikzpicture}
+
+\small Pierwsze kroki metody
+największego spadku z dokładnym
+przeszukiwaniem wzdłuż kierunku.
+Każdy krok osiąga mniejszą poziomicę celu.
+\end{minipage}
+\end{center}
+
+Metoda gradientowa
+jest prosta,
+lecz jej tempo
+w złym
+uwarunkowaniu
+może być powolne.
+W kolejnym
+rozdziale
+przeanalizujemy
+przyspieszone
+metody gradientowe,
+w których
+następna iteracja
+zależy nie tylko
+od bieżącego
+gradientu,
+ale również
+od informacji
+z wcześniejszych
+kroków.

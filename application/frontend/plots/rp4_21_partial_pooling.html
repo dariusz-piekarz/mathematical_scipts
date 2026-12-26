@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="pl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>RP4-21: częściowe łączenie informacji</title>
+<style>
+  :root { color-scheme: light; color: #172437; background: white; font: 16px system-ui, sans-serif; }
+  * { box-sizing: border-box; }
+  body { max-width: 58rem; margin: auto; padding: .65rem .8rem; }
+  h1 { font-size: 1.18rem; margin: 0 0 .4rem; }
+  p { line-height: 1.35; margin: .4rem 0; }
+  .controls { display: flex; flex-wrap: wrap; align-items: center; gap: .3rem .6rem; }
+  label { display: flex; align-items: center; flex: 1 1 17rem; gap: .45rem; font-weight: 600; }
+  input { flex: 1; min-width: 4rem; accent-color: #1459b8; }
+  output { min-width: 2rem; text-align: right; }
+  button { font: inherit; font-size: .86rem; padding: .28rem .55rem; background: #f0f6ff; color: #172437; border: 1px solid #879bb7; border-radius: .3rem; cursor: pointer; }
+  svg { display: block; width: 100%; max-height: 45vh; margin: auto; }
+  svg text { fill: #172437; font: 17px system-ui, sans-serif; }
+  .note { font-size: .9rem; }
+  .result { min-height: 2.7em; font-weight: 650; color: #123d77; font-variant-numeric: tabular-nums; }
+  @media (max-width: 450px) { svg text { font-size: 19px; } }
+</style>
+</head>
+<body>
+<h1>Częściowe łączenie informacji między grupami</h1>
+<p>Obie średnie z próby to 14. Zmień tylko liczebność grupy A; w grupie B jest stale 64 pomiarów. Wspólny model ma średnią 10 i wariancję między grupami 4; wariancja pojedynczego pomiaru to 16.</p>
+<div class="controls">
+  <label for="n">Liczebność grupy A <input id="n" type="range" min="1" max="128" step="1" value="4"><output id="n-value" for="n">4</output></label>
+  <button type="button" data-n="4">A: 4 pomiary</button>
+  <button type="button" data-n="64">A: tyle co B</button>
+</div>
+<p class="result" id="result" aria-live="polite"></p>
+<svg viewBox="0 0 500 254" role="img" aria-labelledby="graph-title graph-desc">
+  <title id="graph-title">Średnie posteriorowe i 95-procentowe przedziały wiarygodności</title>
+  <desc id="graph-desc">Poziome odcinki pokazują przedziały dla dwóch grup, a punkty ich środki.</desc>
+  <g id="scaffold"></g><g id="intervals"></g>
+</svg>
+<p class="note">Punkty to średnie posteriorowe; odcinki to centralne 95-procentowe przedziały wiarygodności dla średnich grupowych. Mniejsza próba oznacza silniejsze ściąganie w stronę 10 i większą niepewność.</p>
+<script>
+  const byId = id => document.getElementById(id);
+  const control = byId('n');
+  const normalQuantile = 1.959963984540054;
+  function groupPosterior(n) {
+    const weight = n / (n + 4);
+    const mean = 10 + 4 * weight, variance = 16 / (n + 4);
+    const margin = normalQuantile * Math.sqrt(variance);
+    return { weight, mean, variance, low: mean - margin, high: mean + margin };
+  }
+  const X = v => 49 + (v - 6) * 40;
+  const number = new Intl.NumberFormat('pl-PL', { maximumFractionDigits: 3 });
+  const fmt = v => number.format(v);
+  const label = (x,y,t,align='middle') => '<text x="'+x+'" y="'+y+'" text-anchor="'+align+'">'+t+'</text>';
+  const stroke = (x,y,u,v,c,width=1,dash='') =>
+    '<line x1="'+x+'" y1="'+y+'" x2="'+u+'" y2="'+v+'" stroke="'+c+'" stroke-width="'+width+'" stroke-dasharray="'+dash+'"/>';
+  byId('scaffold').innerHTML =
+    [6,8,10,12,14,16].map(t=>stroke(X(t),54,X(t),190,'#e1e8f0')+label(X(t),214,t)).join('') +
+    stroke(X(10),48,X(10),190,'#855416',2,'5 4') +
+    stroke(X(14),48,X(14),190,'#526780',2,'5 4') +
+    label(X(10),21,'Średnia wspólna') + label(X(14),43,'Średnie z prób') +
+    label(30,93,'A') + label(30,158,'B') + stroke(X(6),190,X(16),190,'#8493a8') +
+    label(X(11),242,'Średnia grupowa');
+  function row(p,y,color) {
+    const l=X(p.low), r=X(p.high), m=X(p.mean);
+    return stroke(l,y,r,y,color,4) + stroke(l,y-8,l,y+8,color,2) + stroke(r,y-8,r,y+8,color,2) +
+      '<circle cx="'+m+'" cy="'+y+'" r="6" fill="'+color+'" stroke="white" stroke-width="2"/>';
+  }
+  function draw() {
+    const n=control.valueAsNumber, a=groupPosterior(n), b=groupPosterior(64);
+    byId('n-value').textContent=n;
+    byId('result').textContent='Średnie posteriorowe: A = '+fmt(a.mean)+'; B = '+fmt(b.mean)+'.';
+    byId('graph-desc').textContent='Grupa A: '+fmt(a.mean)+', przedział od '+fmt(a.low)+' do '+fmt(a.high)+
+      '. Grupa B: '+fmt(b.mean)+', przedział od '+fmt(b.low)+' do '+fmt(b.high)+'.';
+    byId('intervals').innerHTML=row(a,87,'#1459b8')+row(b,152,'#08764b');
+  }
+  control.addEventListener('input',draw);
+  for(const button of document.querySelectorAll('[data-n]')) {
+    button.addEventListener('click',()=>{control.value=button.dataset.n;draw();});
+  }
+  draw();
+</script>
+</body>
+</html>

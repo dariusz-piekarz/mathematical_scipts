@@ -1,0 +1,863 @@
+% PRMO-04
+\chapter[Postacie standardowe i geometria LP]{Postacie standardowe i geometria programów liniowych}
+\label{prmo:ch:linear-programming-geometry}
+\providecommand{\atlasref}[2]{#2}
+
+Teoria wielościanów,
+wierzchołków i kierunków
+recesji została rozwinięta
+w GWY. W tej części
+wykorzystamy ją do
+opisu zbiorów dopuszczalnych
+programów liniowych
+i algebraicznego wyznaczania
+rozwiązań.
+Szczególnie ważne będzie
+rozróżnienie wierzchołka
+od bazy macierzy
+ograniczeń:
+jeden wierzchołek może
+odpowiadać kilku bazom.
+
+\section{Postać standardowa}
+
+\begin{definicja}[Program liniowy w postaci standardowej]
+\label{prmo:def:standard-lp}
+Niech \(n\geq1\)
+i \(m\geq0\)
+będą całkowite.
+Dla
+\(A\in\mathbb R^{m\times n}\),
+\(b\in\mathbb R^m\)
+oraz \(c\in\mathbb R^n\)
+postacią standardową
+programu liniowego
+nazywamy tutaj
+\[
+ \begin{aligned}
+ &\min_{x\in\mathbb R^n} &&c^{\mathsf T}x,\\
+ &\text{przy}&&Ax=b,\qquad x\geq0.
+ \end{aligned}
+\]
+Nierówność \(x\geq0\)
+rozumiemy współrzędnie.
+Odpowiedni zbiór
+dopuszczalny oznaczamy
+przez
+\[
+ P(A,b)=\{x\in\mathbb R^n:Ax=b,\ x\geq0\}.
+\]
+\end{definicja}
+
+Termin postać standardowa
+nie jest używany jednolicie
+we wszystkich podręcznikach.
+W tym skrypcie oznacza
+równości i nieujemne
+zmienne. Gdy \(m=0\),
+równania pomijamy
+i otrzymujemy
+\(P(A,b)=\mathbb R_+^n\).
+Składnik stały
+funkcji celu można
+pominąć podczas wyznaczania
+minimizatorów, ale należy
+go dodać do wartości
+optymalnej.
+
+\begin{stwierdzenie}[Sprowadzanie programu liniowego do postaci standardowej]
+\label{prmo:prop:standardization}
+Każdy program liniowy
+o rzeczywistych zmiennych,
+skończenie wielu
+afinicznych równościach,
+nierównościach słabych
+oraz afinicznej funkcji
+celu można sprowadzić
+do postaci standardowej
+z dokładnością do
+addytywnej stałej
+funkcji celu.
+Istnieje odwzorowanie
+afiniczne ze zbioru
+dopuszczalnego postaci
+standardowej na pierwotny
+zbiór dopuszczalny,
+zachowujące wartości
+celu po uwzględnieniu stałej.
+\end{stwierdzenie}
+\begin{proof}
+Dla nierówności
+\(a^{\mathsf T}z\leq\beta\)
+wprowadzamy zmienną
+luzu \(s\geq0\) i równość
+\(a^{\mathsf T}z+s=\beta\).
+Dla nierówności
+\(a^{\mathsf T}z\geq\beta\)
+wprowadzamy
+\(a^{\mathsf T}z-s=\beta\),
+\(s\geq0\).
+Równości pozostawiamy
+bez zmiany.
+Zmienną bez ograniczenia
+znaku zastępujemy
+różnicą dwóch
+nieujemnych zmiennych:
+\(z_j=x_j^+-x_j^-\).
+Zmienne nieujemne
+pozostają bez zmiany,
+a niedodatnie możemy
+zastąpić ich
+przeciwnościami.
+Jeżeli istnieje dolne
+ograniczenie \(z_j\geq l_j\),
+alternatywnie podstawiamy
+\(z_j=l_j+x_j\),
+\(x_j\geq0\).
+Wszystkie przekształcenia
+zachowują afiniczność.
+Każdy dopuszczalny
+pierwotny wektor
+ma reprezentację
+przez nieujemne zmienne
+i odpowiednie luzy,
+a każda reprezentacja
+spełniająca równania
+daje wektor pierwotny
+spełniający ograniczenia.
+Po podstawieniu
+funkcja celu ma postać
+\(c^{\mathsf T}x+\gamma\)
+dla pewnego \(c\)
+i stałej \(\gamma\).
+Wszystkie reprezentacje
+tego samego wektora
+pierwotnego
+mają tę samą
+wartość celu.
+\end{proof}
+
+Wniosek zachowuje
+niedopuszczalność,
+nieograniczoność celu,
+wartości optymalne
+(z uwzględnieniem stałej)
+oraz odpowiadające sobie
+rozwiązania.
+Nie oznacza jednak
+zachowania wymiaru,
+liczby wierzchołków
+ani ograniczoności
+zbioru dopuszczalnego.
+Przykładowo rozszczepienie
+zmiennej swobodnej
+daje dodatkowy kierunek
+zwiększania obu
+jej nieujemnych części.
+
+\begin{przyklad}[Przesunięcie, zmienne luzu i cel]
+\label{prmo:ex:standard-form-shift}
+Rozważmy problem
+\[
+ \min\{2z-3w+5:z+w\leq4,\ z\geq1,\ w\in\mathbb R\}.
+\]
+Podstawiamy
+\(z=1+u\),
+\(w=v^+-v^-\),
+gdzie
+\(u,v^+,v^-\geq0\).
+Nierówność przyjmuje
+postać
+\(u+v^+-v^-+s=3\),
+\(s\geq0\).
+Cel jest równy
+\(2u-3v^++3v^-+7\).
+Zatem
+\[
+ A=\begin{pmatrix}1&1&-1&1\end{pmatrix},
+ \quad b=3,
+ \quad c=\begin{pmatrix}2&-3&3&0\end{pmatrix}^{\mathsf T}.
+\]
+Kolejność zmiennych to
+\((u,v^+,v^-,s)\).
+Wartość optymalna
+postaci standardowej
+wynosi \(-9\):
+z nierówności
+\(v^+-v^-\leq3-u\)
+wynika
+\[
+ 2u-3(v^+-v^-)\geq5u-9\geq-9,
+\]
+a równość zachodzi
+dla \((0,3,0,0)\).
+W pierwotnym modelu
+otrzymujemy punkt
+\((z,w)=(1,3)\)
+i wartość \(-2\).
+\end{przyklad}
+
+\section{Rząd macierzy i bazy ograniczeń}
+
+Jeżeli równania \(Ax=b\)
+są sprzeczne, cały
+program jest niedopuszczalny.
+Warunek algebraiczny
+\(b\in\operatorname{im}A\)
+nie wymaga jeszcze
+nieujemności rozwiązania.
+
+\begin{stwierdzenie}[Usunięcie zależnych równań]
+\label{prmo:prop:remove-redundant-equalities}
+Niech \(A\in\mathbb R^{m\times n}\)
+ma rząd \(r\).
+Jeżeli układ \(Ax=b\)
+jest zgodny, można wybrać
+\(r\) liniowo niezależnych
+wierszy macierzy \(A\),
+tworząc macierz
+\(\widetilde A\in\mathbb R^{r\times n}\),
+oraz odpowiadające im
+współrzędne \(\widetilde b\).
+Wtedy
+\[
+ P(A,b)=P(\widetilde A,\widetilde b).
+\]
+\end{stwierdzenie}
+\begin{proof}
+Wszystkie pominięte
+wiersze są kombinacjami
+liniowymi wybranych.
+Niech \(x_0\) będzie
+dowolnym rozwiązaniem
+\(Ax_0=b\).
+Jeżeli wiersz \(a_i^{\mathsf T}\)
+jest równy
+\(\sum_{j=1}^r\alpha_j\widetilde a_j^{\mathsf T}\),
+to
+\[
+ b_i=a_i^{\mathsf T}x_0=
+       \sum_{j=1}^r\alpha_j\widetilde b_j.
+\]
+Każde rozwiązanie
+\(\widetilde Ax=\widetilde b\)
+spełnia zatem także
+pominięte równania.
+Nierówności \(x\geq0\)
+pozostają niezmienione.
+\end{proof}
+
+Rząd i wybór niezależnych kolumn
+można wyznaczać przez
+eliminację Gaussa; zob.
+\atlasref{LA-05::thm:lin5-baza-obrazu}{LA-05: twierdzenie o bazie obrazu}.
+
+Od tej chwili zakładamy
+pełny rząd wierszowy
+\(\operatorname{rk}A=m\leq n\).
+Niech \(a_1,\ldots,a_n\in\mathbb R^m\)
+oznaczają kolumny \(A\).
+Dla zbioru indeksów
+\(I\subseteq\{1,\ldots,n\}\)
+przez \(A_I\) oznaczamy
+macierz kolumn
+o indeksach z \(I\),
+uporządkowanych rosnąco;
+analogicznie definiujemy
+\(x_I\).
+
+\begin{definicja}[Baza i bazowe rozwiązanie dopuszczalne]
+\label{prmo:def:basic-feasible-solution}
+Bazą nazywamy zbiór
+indeksów
+\(B\subseteq\{1,\ldots,n\}\)
+o liczności \(m\)
+taki, że
+\(A_B\in\mathbb R^{m\times m}\)
+jest odwracalna.
+Niech \(N\) będzie
+dopełnieniem \(B\)
+w \(\{1,\ldots,n\}\).
+Bazowe rozwiązanie
+odpowiadające \(B\)
+to
+\[
+ x_N=0,\qquad x_B=A_B^{-1}b.
+\]
+Jeżeli \(x_B\geq0\),
+nazywamy je
+bazowym rozwiązaniem
+dopuszczalnym.
+Jeżeli ponadto
+\(x_j>0\) dla każdego
+\(j\in B\),
+nazywamy je
+niezdegenerowanym;
+w przeciwnym przypadku
+jest zdegenerowane.
+\end{definicja}
+
+Gdy \(m=0\),
+baza jest pusta,
+działanie pustej macierzy
+na przestrzeni
+zerowymiarowej
+jest identycznością,
+a bazowym rozwiązaniem
+jest \(x=0\).
+Jest ono niezdegenerowane
+w sensie powyższej
+definicji (warunek
+dodatniości pustej
+rodziny spełnia się
+w sposób pusty).
+
+W ogólnym przypadku
+baz jest najwyżej
+\(\binom{n}{m}\).
+Nie każda baza
+daje dopuszczalne
+rozwiązanie.
+Nie wszystkie
+dopuszczalne rozwiązania
+są bazowe.
+
+\section{Wierzchołki a bazowe rozwiązania dopuszczalne}
+
+Z teorii wielościanów
+znamy ogólne
+\atlasref{GWY-10::gwy:thm:vertex-active-rank}{GWY-10: kryterium wierzchołka przez rząd aktywnych ograniczeń}.
+W postaci standardowej
+można wyrazić je
+bezpośrednio
+za pomocą kolumn
+macierzy \(A\).
+
+\begin{twierdzenie}[Charakteryzacja bazowych punktów dopuszczalnych]
+\label{prmo:thm:bfs-vertex}
+Niech \(\operatorname{rk}A=m\)
+i \(x\in P(A,b)\).
+Oznaczmy
+\[
+ I(x)=\{i\in\{1,\ldots,n\}:x_i>0\}.
+\]
+Następujące warunki
+są równoważne:
+\begin{enumerate}
+\item \(x\) jest wierzchołkiem
+      wielościanu \(P(A,b)\),
+      czyli punktem ekstremalnym;
+\item kolumny \((a_i)_{i\in I(x)}\)
+      są liniowo niezależne;
+\item \(x\) jest bazowym
+      rozwiązaniem dopuszczalnym.
+\end{enumerate}
+\end{twierdzenie}
+\begin{proof}
+Jeżeli kolumny
+o indeksach z \(I(x)\)
+są liniowo zależne,
+istnieje
+\(d\in\mathbb R^n\setminus\{0\}\)
+z \(Ad=0\)
+oraz \(d_j=0\)
+dla \(j\notin I(x)\).
+Ponieważ \(x_j>0\)
+dla \(j\in I(x)\),
+dla dostatecznie małego
+\(t>0\)
+oba wektory
+\(x+td\) i \(x-td\)
+są nieujemne.
+Spełniają również
+równania \(Ax=b\).
+Są różne i
+\[
+ x=\tfrac12(x+td)+\tfrac12(x-td).
+\]
+Zatem \(x\) nie jest
+punktem ekstremalnym.
+
+Odwrotnie, załóżmy
+niezależność kolumn
+z \(I(x)\) i niech
+\(x=\alpha y+(1-\alpha)z\),
+gdzie \(0<\alpha<1\)
+oraz \(y,z\in P(A,b)\).
+Nieujemność daje
+\(y_j=z_j=0\)
+dla \(j\notin I(x)\),
+a więc wektor \(y-z\)
+jest wsparty na \(I(x)\).
+Z równości \(A(y-z)=0\)
+i niezależności
+otrzymujemy \(y=z=x\).
+Daje to równoważność
+warunków 1 i 2.
+
+Przy pełnym rzędzie
+wierszowym kolumny \(A\)
+rozpinają \(\mathbb R^m\).
+Niezależną rodzinę
+kolumn o indeksach
+z \(I(x)\) można
+uzupełnić kolumnami
+macierzy \(A\)
+do bazy tej przestrzeni.
+Otrzymujemy zbiór
+\(B\supseteq I(x)\)
+o liczności \(m\)
+z odwracalną \(A_B\).
+Wtedy
+\(x_N=0\) i
+\(A_Bx_B=b\),
+czyli \(x_B=A_B^{-1}b\).
+Nieujemność \(x\)
+zapewnia dopuszczalność.
+Odwrotnie, dla bazowego
+rozwiązania dopuszczalnego
+\(I(x)\subseteq B\),
+więc odpowiednie kolumny
+są niezależne.
+\end{proof}
+
+Niezdegenerowany
+wierzchołek ma
+\(|I(x)|=m\).
+Wtedy \(B=I(x)\)
+jest jedyną bazą
+reprezentującą punkt.
+W przypadku
+\(|I(x)|<m\)
+bazowe rozwiązanie
+jest zdegenerowane;
+może być reprezentowane
+przez więcej niż
+jedną bazę.
+Nie wynika z tego,
+że zawsze ma
+wiele reprezentacji.
+
+\begin{przyklad}[Dwie bazy tego samego wierzchołka]
+\label{prmo:ex:degenerate-bases}
+Niech
+\[
+ A=\begin{pmatrix}1&1&1\\0&1&-1\end{pmatrix},
+ \qquad b=\begin{pmatrix}1\\0\end{pmatrix}.
+\]
+Macierz ma rząd dwa.
+Zbiór dopuszczalny
+to
+\[
+ P=\{(1-2t,t,t):0\leq t\leq1/2\}.
+\]
+Wierzchołki to
+\(p=(1,0,0)\)
+oraz \(q=(0,1/2,1/2)\).
+Dla \(p\) mamy
+\(I(p)=\{1\}\);
+bazy \(\{1,2\}\)
+i \(\{1,3\}\)
+dają ten sam punkt.
+W obu przypadkach
+jedna współrzędna
+bazowa jest zerowa.
+Punkt \(q\) odpowiada
+bazie \(\{2,3\}\)
+i jest niezdegenerowany.
+Przy zmianie bazy
+z \(\{1,2\}\) na \(\{1,3\}\)
+punkt prymalny się nie zmienia.
+Ma to znaczenie
+w metodzie simpleks.
+\end{przyklad}
+
+\begin{center}
+\begin{minipage}{0.94\linewidth}
+\centering
+\begin{tikzpicture}[x=1.3cm,y=1.3cm,>=stealth]
+\draw[gray!85!black,->] (-.15,0)--(2.4,0) node[right] {\(x_1\)};
+\draw[gray!85!black,->] (0,-.15)--(0,1.9) node[above] {\(x_2=x_3\)};
+\draw[blue!70!black,very thick] (2,0)--(0,1);
+\fill[orange!80!black] (2,0) circle (2pt) node[below right] {\(p\)};
+\fill[teal!70!black] (0,1) circle (2pt) node[left] {\(q\)};
+\node[orange!80!black,align=left] at (3.4,.85)
+ {\(B=\{1,2\}\)\\\(B=\{1,3\}\)};
+\draw[orange!80!black,->] (2.9,.45)--(2.1,.08);
+\node[teal!70!black] at (.7,1.4) {\(B=\{2,3\}\)};
+\draw[teal!70!black,->] (.35,1.23)--(.1,1.04);
+\node[blue!70!black] at (1.55,1.2) {\(x_1+2x_2=1\)};
+\draw (2,-.06)--(2,.06) node[above left] {\(1\)};
+\draw (-.06,1)--(.06,1) node[below left] {\(1/2\)};
+\end{tikzpicture}
+
+\small Odcinek dopuszczalny w płaszczyźnie
+\(x_2=x_3\), przedstawiony we współrzędnych
+\((x_1,x_2)\). Dwie bazy odpowiadają
+wierzchołkowi zdegenerowanemu \(p\).
+\end{minipage}
+\end{center}
+
+\section{Istnienie optimum bazowego}
+
+Udowodnimy teraz
+wynik o istnieniu
+rozwiązania bazowego
+przy skończonym
+infimum, bez założenia,
+że minimum zostało
+już osiągnięte.
+
+\begin{twierdzenie}[Istnienie bazowego rozwiązania dopuszczalnego]
+\label{prmo:thm:bfs-existence}
+Jeżeli \(P(A,b)\ne\varnothing\)
+oraz \(\operatorname{rk}A=m\),
+to istnieje bazowe
+rozwiązanie dopuszczalne.
+Jeżeli dodatkowo
+\[
+ v=\inf_{x\in P(A,b)}c^{\mathsf T}x> -\infty,
+\]
+to istnieje bazowe
+rozwiązanie dopuszczalne
+osiągające wartość \(v\).
+\end{twierdzenie}
+\begin{proof}
+Weźmy dowolny
+\(x\in P(A,b)\).
+Jeżeli jego dodatni
+nośnik \(I(x)\)
+indeksuje niezależne
+kolumny \(A\),
+Twierdzenie~\ref{prmo:thm:bfs-vertex}
+daje rozwiązanie bazowe.
+W przeciwnym przypadku
+istnieje niezerowy
+\(d\in\mathbb R^n\)
+wsparty na \(I(x)\)
+i spełniający \(Ad=0\).
+Możemy wybrać znak
+\(d\) tak, by
+co najmniej jedna
+jego współrzędna
+była ujemna.
+Wtedy
+\[
+ t_*=
+ \min_{i:d_i<0}\frac{x_i}{-d_i}>0.
+\]
+Dla \(0\leq t\leq t_*\)
+wektor \(x+td\)
+jest nieujemny
+i spełnia \(A(x+td)=b\).
+Przy \(t=t_*\)
+co najmniej jedna
+dodatnia współrzędna
+staje się zerem,
+a żadna współrzędna
+spoza \(I(x)\)
+nie staje się dodatnia.
+Zatem \(I(x+t_*d)\)
+jest właściwym podzbiorem
+\(I(x)\).
+Ponawiając tę operację
+otrzymamy po najwyżej
+\(n\) redukcjach
+dopuszczalny punkt
+o niezależnym nośniku.
+To dowodzi pierwszej
+części twierdzenia.
+
+Załóżmy teraz
+\(v>-\infty\).
+W każdym kroku
+redukcji wybieramy
+znak \(d\) tak,
+aby \(c^{\mathsf T}d\leq0\).
+Jeżeli \(d_i\geq0\)
+dla wszystkich \(i\),
+promień
+\(x+td\), \(t\geq0\),
+pozostaje dopuszczalny.
+Gdyby
+\(c^{\mathsf T}d<0\),
+cel miałby na nim
+infimum \(-\infty\),
+wbrew założeniu.
+Mamy zatem
+\(c^{\mathsf T}d=0\)
+i możemy odwrócić
+znak \(d\), nie zmieniając
+wartości celu w kierunku.
+Po tym wyborze
+istnieje współrzędna
+ujemna, a
+\(c^{\mathsf T}d\leq0\)
+pozostaje prawdziwe.
+Redukcja nośnika
+nie zwiększa celu.
+W konsekwencji dla
+każdego dopuszczalnego
+\(x\) istnieje
+bazowy punkt \(x'\)
+z
+\(c^{\mathsf T}x'\leq c^{\mathsf T}x\).
+
+Zbiór bazowych
+rozwiązań dopuszczalnych
+jest niepusty i skończony
+(każda baza wyznacza
+co najwyżej jeden punkt).
+Niech \(v_B\) będzie
+najmniejszą wartością
+celu na tym zbiorze.
+Z poprzedniego wniosku
+\(v_B\leq c^{\mathsf T}x\)
+dla każdego
+\(x\in P(A,b)\),
+a więc \(v_B\leq v\).
+Odwrotna nierówność
+\(v\leq v_B\)
+wynika z dopuszczalności
+punktów bazowych.
+Stąd \(v_B=v\)
+i minimum jest osiągane
+w punkcie bazowym.
+\end{proof}
+
+Jeżeli wartość optymalna \(v\)
+jest skończona,
+zbiór minimizatorów
+to \(P\cap\{x:c^{\mathsf T}x=v\}\).
+Jest to ściana wielościanu,
+eksponowana, jeżeli jest
+właściwa; przy stałym celu
+może być całym wielościanem.
+Porównaj
+\atlasref{GWY-11::gwy:thm:polyhedral-faces-exposed}{GWY-11: twierdzeniem o eksponowaniu ścian}.
+Wiele rozwiązań optymalnych
+nie musi oznaczać
+zdegenerowania baz: są to
+odrębne własności.
+
+Pierwsza część
+jest zgodna z ogólnym
+\atlasref{GWY-10::gwy:thm:pointed-polyhedron-vertices}{GWY-10: twierdzeniem o wierzchołkach wielościanu bez prostych}.
+W postaci standardowej
+nieujemność uniemożliwia
+istnienie całej prostej
+w zbiorze dopuszczalnym.
+Dowód przez redukcję
+nośnika przyda się
+w algorytmach:
+pokazuje, dlaczego
+wystarcza badać
+punkty bazowe,
+choć nie daje jeszcze
+wydajnego sposobu
+ich znajdowania.
+
+\section{Kierunki recesji i wielościany bez wierzchołków}
+
+Dla niepustego
+wielościanu \(P\)
+stożek recesji
+definiujemy jako
+\[
+ \operatorname{rec}P
+ =\{d:x+td\in P\ (x\in P,\ t\geq0)\}.
+\]
+Własności i związek
+z przestrzenią liniowości
+zawiera
+\atlasref{GWY-03::gwy:thm:recession-cone}{GWY-03: twierdzenie o stożku recesji}
+oraz
+\atlasref{GWY-10::gwy:thm:polyhedron-lineality}{GWY-10: twierdzenie o przestrzeni liniowości wielościanu}.
+
+\begin{stwierdzenie}[Recesja i nieograniczoność LP]
+\label{prmo:prop:lp-recession-unboundedness}
+Niech
+\(P=\{x\in\mathbb R^n:Gx\leq h,\ Hx=k\}\)
+będzie niepusty,
+gdzie
+\(G\in\mathbb R^{p\times n}\),
+\(h\in\mathbb R^p\),
+\(H\in\mathbb R^{q\times n}\),
+\(k\in\mathbb R^q\)
+i \(p,q\geq0\).
+Wtedy
+\[
+ \operatorname{rec}P=\{d:Gd\leq0,\ Hd=0\}.
+\]
+Dla \(c\in\mathbb R^n\)
+infimum
+\(\inf_{x\in P}c^{\mathsf T}x\)
+jest równe \(-\infty\)
+dokładnie wtedy, gdy
+istnieje \(d\in\operatorname{rec}P\)
+z \(c^{\mathsf T}d<0\).
+W pozostałym przypadku
+minimum jest osiągane.
+\end{stwierdzenie}
+\begin{proof}
+Jeżeli \(d\) należy
+do prawej strony
+pierwszego wzoru,
+to dla wszystkich
+\(x\in P\), \(t\geq0\)
+równania i nierówności
+pozostają spełnione
+po dodaniu \(td\).
+Odwrotnie, wybierzmy
+\(x_0\in P\).
+Jeżeli \(d\in\operatorname{rec}P\),
+to \(H(x_0+td)=k\)
+dla wszystkich \(t\geq0\),
+skąd \(Hd=0\).
+Jeżeli którakolwiek
+współrzędna \(Gd\)
+byłaby dodatnia,
+nierówność
+\(G(x_0+td)\leq h\)
+zostałaby naruszona
+dla dostatecznie dużego
+\(t\).
+Zatem \(Gd\leq0\).
+
+Jeżeli istnieje
+\(d\in\operatorname{rec}P\)
+z \(c^{\mathsf T}d<0\),
+wartość celu
+na promieniu \(x_0+td\)
+dąży do \(-\infty\).
+Odwrotnie, z
+\atlasref{GWY-10::gwy:thm:minkowski-weyl}{GWY-10: twierdzenia Minkowskiego--Weyla}
+otrzymujemy
+\[
+ P=\operatorname{conv}\{v_1,\ldots,v_s\}
+       +\operatorname{cone}\{d_1,\ldots,d_t\},
+ \qquad s\geq1,\quad t\geq0.
+\]
+Każdy \(d_j\)
+jest kierunkiem recesji,
+ponieważ
+dodanie jego nieujemnej
+wielokrotności
+zachowuje prawą stronę
+powyższej równości.
+Jeżeli \(c^{\mathsf T}d\geq0\)
+dla wszystkich
+\(d\in\operatorname{rec}P\),
+to dla dowolnego
+\[
+ x=\sum_{i=1}^s\alpha_i v_i
+                     +\sum_{j=1}^t\beta_jd_j
+\]
+z \(\alpha_i,\beta_j\geq0\)
+oraz \(\sum_i\alpha_i=1\)
+mamy
+\[
+ c^{\mathsf T}x\geq
+ \sum_{i=1}^s\alpha_i c^{\mathsf T}v_i
+ \geq\min_{1\leq i\leq s} c^{\mathsf T}v_i.
+\]
+Dolna granica jest
+osiągana przez jeden
+z punktów \(v_i\in P\).
+\end{proof}
+
+Dla postaci standardowej
+stosujemy \(G=-I_n\)
+i \(h=0\).
+Otrzymujemy
+\[
+ \operatorname{rec}P(A,b)=\{d:Ad=0,\ d\geq0\}.
+\]
+Certyfikat nieograniczoności
+wymaga zarówno
+kierunku \(d\)
+o ujemnym koszcie,
+jak i istnienia
+punktu dopuszczalnego.
+Jeżeli \(P(A,b)\)
+jest pusty, sama para
+\(Ad=0\), \(d\geq0\)
+z \(c^{\mathsf T}d<0\)
+nie pozwala
+zaklasyfikować zadania
+jako nieograniczonego.
+
+Przestrzeń liniowości
+\(\operatorname{lin}P\)
+to
+\(\operatorname{rec}P\cap(-\operatorname{rec}P)\).
+Przy powyższej
+reprezentacji
+jest ona równa
+\[
+ W=\{d:Gd=0,\ Hd=0\}.
+\]
+Jeżeli \(W\ne\{0\}\),
+to przez każdy
+\(x\in P\)
+przechodzi prosta
+\(x+\mathbb R d\)
+dla każdego
+niezerowego \(d\in W\).
+Wtedy \(P\)
+nie ma punktów
+ekstremalnych.
+Gdy \(c\) nie jest
+prostopadły do \(W\),
+można wybrać znak
+kierunku w \(W\)
+tak, by koszt był
+ujemny, co daje
+nieograniczoność celu.
+
+\begin{przyklad}[Minimum bez wierzchołków]
+\label{prmo:ex:lp-lineality}
+Rozważmy
+\[
+ P=\{(x,y)\in\mathbb R^2:0\leq y\leq1\},
+ \qquad f(x,y)=y.
+\]
+Mamy
+\(\operatorname{rec}P=\mathbb R\times\{0\}\),
+a przestrzeń liniowości
+jest tym samym zbiorem.
+Nie ma wierzchołków,
+lecz minimum wynosi
+zero i jest osiągane
+wzdłuż całej prostej
+\(y=0\).
+Po podstawieniu
+\(x=x^+-x^-\),
+\(y+s=1\),
+\(x^+,x^-,y,s\geq0\)
+otrzymujemy postać
+standardową.
+Punkt \((0,0,0,1)\)
+jest bazowym
+rozwiązaniem dopuszczalnym
+o wartości zero
+i odpowiada
+pierwotnemu punktowi
+\((0,0)\),
+który nie jest
+wierzchołkiem \(P\).
+\end{przyklad}
+
+Wielokrotność baz
+i zależność geometrii
+od postaci modelu
+będą istotne przy
+algorytmach simpleks.
+Wcześniej potrzebujemy
+jednak algebraicznych
+certyfikatów wykrywających
+niedopuszczalność,
+nieograniczoność
+i optymalność.
+To będzie treścią
+następnego rozdziału.

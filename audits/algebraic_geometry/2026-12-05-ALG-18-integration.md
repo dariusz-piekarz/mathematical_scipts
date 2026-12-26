@@ -1,0 +1,5 @@
+# ALG-18 — integracja po odbiorze merytorycznym
+
+05.12.2026. Kanoniczne źródło chapters/pl/algebraic_geometry/18-rodziny-plaskie-degeneracje-deformacje.tex ma identyczny blob e49feb3d9db6f111ce15db6dc76d3ebc7a49fcd1 jak odebrany szkic. 11 sekcji, 34 dowody, 13 przykładów, 66 etykiet, 33 lokalne odsyłacze, 28 kwalifikowanych wystąpień / 22 różne cele w siedmiu rozdziałach. Merytoryczne E3/DG-01 PASS: audits/algebraic_geometry/2026-12-05-ALG-18-conic-skeptical-confirmation.md; wcześniejszy zakres zachowany według raportu ALG-18-e3-dg01-review.md. Szkic zachowano do odbioru technicznego.
+
+Dodano rozdział do tomu II, katalogu i czterech rejestrów (bez formalnych statusów). Test grafu uwzględnia wszystkie 22 cele i wielokrotności, w tym bieżące KAT-24 bez aliasowania historycznego. Dedykowany workflow ALG-18 sprawdza etykiety, środowiska, zależności i kompiluje tom II. Tom I bez zmian. Rejestry topic_registry i new_chapters dotyczą innych zakresów; nie zmieniano ich. Nie uruchomiono lokalnej pełnej suity ani kompilacji, oczekuje wynik CI, graf i PDF. Globalny audyt logiczny pozostaje na końcu planu.

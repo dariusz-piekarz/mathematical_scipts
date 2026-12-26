@@ -1,0 +1,373 @@
+# AP — indeks jednostek partii 02, B
+
+Migawka 5488c2ddab8c671e9ffe89711cbf4d8b43c7cd95. Indeks leksykalny, nie odbiór audytowy.
+
+## chapters/pl/abstract_algebra/22-lemat-normalizacyjny-noether.tex — c87712ec3e972fa36b1d9f7bfc748eefdb8eec7f
+
+- 44: lemat — Moniczność po trójkątnej zmianie zmiennych | `aa:lem:noether-monic`
+- 110: przyklad — Dlaczego wybieramy różne wagi | bez etykiety
+- 127: przyklad — Jawna normalizacja nad ciałem dwuelementowym | `aa:prz:noether-f2`
+- 157: twierdzenie — Lemat normalizacyjny Noether | `aa:tw:noether-normalization`
+- 242: wniosek —  | `aa:wn:noether-dimension`
+- 287: przyklad — Parabola półsześcienna | `aa:prz:noether-parabola`
+- 306: przyklad — Hiperbola i nieoczywisty parametr | bez etykiety
+- 337: przyklad — Algebraiczność ciał ułamków nie daje skończoności modułowej | `aa:prz:noether-nonfinite`
+- 379: przyklad — Normalizacja algebry z elementami nilpotentnymi | `aa:prz:noether-nilpotents`
+- 400: przyklad — Algebra z dzielnikami zera | `aa:prz:noether-zero-divisors`
+
+## chapters/pl/abstract_algebra/23-wymiar-krulla-i-lancuchy-idealow-pierwszych.tex — c9487f8c6e9945cf403329eded4de3bfe7cf4785
+
+- 17: definicja — Łańcuch ideałów i wymiar Krulla | `aa:def:krull-dimension`
+- 53: wniosek — Charakterystyka wymiaru zero | `aa:cor:krull-dim-zero`
+- 70: przyklad — Ciało i dziedzina liczb całkowitych | `aa:prz:krull-field-integers`
+- 82: twierdzenie — Ideały pierwsze w ilorazie | `aa:tw:krull-quotient-primes`
+- 119: wniosek — Przejście do ilorazu nie zwiększa wymiaru | `aa:cor:krull-quotient-bound`
+- 136: wniosek — Redukcja nie zmienia wymiaru | `aa:cor:krull-nilradical`
+- 158: twierdzenie — Ideały pierwsze w lokalizacji | `aa:tw:krull-localization-primes`
+- 246: wniosek — Lokalizacja nie zwiększa wymiaru | `aa:cor:krull-localization-bound`
+- 263: wniosek — Wysokość a pierścień lokalny | `aa:cor:krull-height-local`
+- 282: twierdzenie — Wymiar dziedziny ideałów głównych | `aa:tw:krull-pid`
+- 309: lemat — Wymiar pierścienia wielomianów w dwóch zmiennych | `aa:lem:krull-plane-dimension`
+- 394: przyklad — Krzyżujące się proste | `aa:prz:krull-crossed-lines`
+- 449: twierdzenie — Wymiar iloczynu dwóch pierścieni | `aa:tw:krull-product-dimension`
+- 497: przyklad — Maksymalne ideały o różnych wysokościach | `aa:prz:krull-maximal-varying-heights`
+- 526: przyklad — Iloraz może zmniejszyć wymiar | bez etykiety
+- 549: przyklad — Wymiar zero nie oznacza, że pierścień jest ciałem | `aa:prz:krull-dual-numbers`
+- 573: przyklad — Pierścień o nieskończonym wymiarze Krulla | `aa:prz:krull-infinite-dimension`
+- 601: przyklad — Lokalizacja może obniżyć wymiar | `aa:prz:krull-local-example`
+- 614: uwaga — Związek z bazami transcendencji | `aa:uw:krull-transcendence-preview`
+
+## chapters/pl/abstract_algebra/24-calokowitosc-i-twierdzenia-o-idealach-pierwszych.tex — dbdd0982e9f48fe6bb11ab5f34a2d2bb7baf9320
+
+- 25: definicja — Całkowitość | `aa:def:integral-element`
+- 37: przyklad — Pierwiastki kwadratowe i ułamki | `aa:prz:integral-sqrt`
+- 52: lemat — Skończony moduł a równanie moniczne | `aa:lem:integrality-determinant`
+- 103: twierdzenie — Domknięcie na działania i przechodniość | `aa:tw:integrality-transitive`
+- 146: twierdzenie — Całkowitość algebry o skończonej liczbie generatorów | `aa:tw:integral-finite-type-finite-module`
+- 178: przyklad — Rozszerzenie całkowite nie musi być skończone modułowo | `aa:prz:integral-infinite-extension`
+- 213: lemat — Ideał maksymalny i jego przeciwobraz | `aa:lem:integral-maximal`
+- 264: twierdzenie — Twierdzenie o istnieniu ideału leżącego nad danym | `aa:tw:integral-lying-over`
+- 313: twierdzenie — Wznoszenie łańcuchów ideałów pierwszych | `aa:tw:integral-going-up`
+- 341: twierdzenie — Nieporównywalność ideałów nad tym samym | `aa:tw:integral-incomparability`
+- 367: twierdzenie — Skończoność włókien przy rozszerzeniu skończonym modułowo | `aa:tw:integral-finite-fibers`
+- 464: uwaga —  | `aa:uw:integral-fibers-finite-module`
+- 472: wniosek — Wymiar nie zmienia się w rozszerzeniu całkowitym | `aa:cor:integral-dimension`
+- 494: przyklad — Dwa ideały nad $(5)$ w pierścieniu Gaussa | `aa:prz:integral-gaussian-five`
+- 535: przyklad — Nierozkładalność nad liczbą pierwszą a liczba ideałów leżących nad nią | `aa:prz:integral-gaussian-three`
+- 564: przyklad — Rozgałęzienie ideału $(2)$ w pierścieniu Gaussa | `aa:prz:integral-gaussian-two`
+- 597: przyklad — Bez całkowitości istnienie ideału leżącego nad danym może zawieść | `aa:prz:integral-localization-failure`
+- 615: twierdzenie — Wymiar pierścienia wielomianów | `aa:tw:polynomial-krull-dimension`
+- 673: wniosek — Wymiar i stopień transcendencji | `aa:cor:finite-type-dimension`
+- 698: przyklad — Krzywa o osobliwości ostrzowej | `aa:prz:integral-cusp`
+- 726: przyklad — Normalizacja krzywej ostrzowej — pełne obliczenie | `aa:prz:integral-cusp-normalization`
+- 800: przyklad — Nie należy mylić algebraiczności z całkowitością | `aa:prz:integral-nonexample`
+
+## chapters/pl/algebraic_geometry/01-geometria-afiniczna-rownania-idealy-i-twierdzenie-hilberta-o-z.tex — 4ec44141b30fb14f5920038d2b1f2737068cef99
+
+- 24: przyklad — Te same punkty, różne równania | bez etykiety
+- 34: uwaga — Założenia o ciele | bez etykiety
+- 44: definicja — Przestrzeń afiniczna | bez etykiety
+- 55: definicja — Zbiór zerowy | bez etykiety
+- 72: stwierdzenie — Zbiór zerowy zależy tylko od generowanego ideału | `st:V-ideal`
+- 89: przyklad — Zbiór zerowy może być pusty mimo nietrywialnych równań | bez etykiety
+- 96: przyklad — Przecięcie dwóch krzywych | bez etykiety
+- 132: twierdzenie — Istnienie topologii Zariskiego | `tw:zariski-top`
+- 173: uwaga — Dlaczego użyliśmy iloczynu ideałów? | bez etykiety
+- 182: przyklad — Dwie osie i ich punkt wspólny | bez etykiety
+- 205: stwierdzenie — Zbiory domknięte na prostej nad ciałem nieskończonym | `st:A1-top`
+- 233: przyklad — Każdy punkt jest domknięty | bez etykiety
+- 242: przyklad — Nad ciałem skończonym topologia jest dyskretna | bez etykiety
+- 254: definicja — Zbiór podstawowo otwarty | bez etykiety
+- 259: stwierdzenie — Baza topologii Zariskiego | bez etykiety
+- 279: uwaga — Funkcja $1/x$ i otwarta część prostej | bez etykiety
+- 294: definicja — Ideał znikania | bez etykiety
+- 304: twierdzenie — Podstawowe własności ideału znikania | `tw:I-basic`
+- 330: przyklad — Ideał jednego punktu | bez etykiety
+- 341: przyklad — Rozwiązania układu równań i jego ideał | bez etykiety
+- 358: twierdzenie — Korespondencja porządku odwracająca inkluzje | `tw:galois`
+- 413: stwierdzenie — Domknięcie Zariskiego dowolnego podzbioru | `st:closure`
+- 430: przyklad — Nieskończony zbiór jest gęsty na prostej | bez etykiety
+- 442: definicja — Pierścień współrzędnych | bez etykiety
+- 456: uwaga — Uwaga o wyjściu od dowolnego ideału | bez etykiety
+- 466: przyklad — Parabola | bez etykiety
+- 483: przyklad — Dwie osie | bez etykiety
+- 498: przyklad — Krzywa hiperboliczna i odwracalna współrzędna | bez etykiety
+- 543: definicja — Pierścień noetherowski | bez etykiety
+- 550: lemat — Warunek łańcuchów wstępujących | `lem:acc`
+- 583: twierdzenie — Twierdzenie Hilberta o bazie | `tw:hilbert-basis`
+- 631: wniosek — Wielomiany w wielu zmiennych | `wn:noetherian-polys`
+- 657: uwaga — Twierdzenie o istnieniu, nie o algorytmie | bez etykiety
+- 673: definicja — Ciało algebraicznie domknięte | bez etykiety
+- 678: stwierdzenie — Rozkład wielomianu na czynniki liniowe | bez etykiety
+- 703: przyklad — Przykłady ciał | bez etykiety
+- 718: uwaga — Algebraiczne domknięcie a nieskończoność | bez etykiety
+- 734: twierdzenie — Słabe twierdzenie Hilberta o zerach | `tw:weak-NS`
+- 751: twierdzenie — Silne twierdzenie Hilberta o zerach | `tw:strong-NS`
+- 770: definicja — Rozszerzenie algebraiczne i element całkowity | bez etykiety
+- 789: definicja — Algebra skończenie generowana | bez etykiety
+- 799: przyklad — Algebra nie musi mieć skończonego wymiaru | bez etykiety
+- 816: definicja — Ciało ułamków dziedziny | bez etykiety
+- 829: lemat — Poprawność konstrukcji ciała ułamków | `lem:frac-construction`
+- 873: uwaga — Ułamki jako funkcje wymierne | bez etykiety
+- 883: definicja — Algebraiczna niezależność | bez etykiety
+- 893: przyklad — Zależność i niezależność | bez etykiety
+- 902: lemat — Dołączenie elementu do rodziny niezależnej | `lem:independence-algebraic`
+- 934: lemat — Skończona liczba elementów całkowitych | `lem:integral-finite`
+- 960: lemat — Dlaczego elementy skończonej algebry spełniają równania moniczne | `lem:determinant-integral`
+- 993: lemat — Podpierścień ciała, nad którym ciało jest całkowite | `lem:field-integral`
+- 1007: lemat — Lokalizacja pierścienia wielomianów nie staje się ciałem | `lem:localization-not-field`
+- 1037: twierdzenie — Lemat Zariskiego | `tw:zariski-lemma`
+- 1095: uwaga — Gdzie tkwi idea dowodu? | bez etykiety
+- 1110: lemat — Istnienie ideału maksymalnego w pierścieniu noetherowskim | `lem:maximal-exists`
+- 1131: lemat — Ciało skończenie generowane nad ciałem algebraicznie domkniętym | `lem:extension-trivial`
+- 1185: wniosek — Maksymalne ideały są ideałami punktów | `wn:maximal-point`
+- 1206: uwaga — Gdzie użyliśmy domkniętości algebraicznej? | bez etykiety
+- 1217: lemat — Trik Rabinowitscha | `lem:rabinowitsch`
+- 1274: przyklad — Algebraiczne świadectwo braku punktów | bez etykiety
+- 1285: przyklad — Dlaczego powstaje potęga? | bez etykiety
+- 1298: twierdzenie — Korespondencja ideałów radykalnych i zbiorów algebraicznych | `tw:radical-correspondence`
+- 1337: wniosek — Pierścień współrzędnych odczytany z równań | `wn:coordinate-ring`
+- 1351: przyklad — Nierówność obiektów nad $\R$ | bez etykiety
+- 1361: przyklad — Nierówność obiektów nad $\F_q$ | bez etykiety
+- 1372: definicja — Zbiór nierozkładalny | bez etykiety
+- 1388: twierdzenie — Nierozkładalność a ideały pierwsze | `tw:irreducible-prime`
+- 1437: uwaga — Dlaczego rozróżniamy dwa kryteria? | bez etykiety
+- 1451: przyklad — Parabola nierozkładalna nad $\C$ | bez etykiety
+- 1460: przyklad — Suma dwóch osi jest rozkładalna | bez etykiety
+- 1469: twierdzenie — Skończony rozkład na składowe nierozkładalne | `tw:finite-components`
+- 1527: przyklad — Trzy proste | bez etykiety
+- 1539: definicja — Odwzorowanie regularne zbiorów afinicznych | bez etykiety
+- 1550: przyklad — Parametryzacja paraboli | bez etykiety
+- 1563: definicja — Homomorfizm $k$-algebr | bez etykiety
+- 1570: twierdzenie — Kontrawariantny opis odwzorowań regularnych | `tw:affine-morphism`
+- 1646: uwaga — Dlaczego strzałka biegnie w drugą stronę? | bez etykiety
+- 1657: przyklad — Krzywa z ostrzem i jej parametryzacja | `pr:cusp`
+- 1726: uwaga — Czym różni się ten przykład od paraboli? | bez etykiety
+- 1739: przyklad — Rzut hiperboli na oś | bez etykiety
+- 1774: definicja — Wymiar przez łańcuchy nierozkładalnych podzbiorów | bez etykiety
+- 1785: przyklad — Punkt ma wymiar zero | bez etykiety
+- 1794: przyklad — Prosta afiniczna ma wymiar jeden | bez etykiety
+
+## chapters/pl/algebraic_geometry/16-proj-wielomian-hilberta-zanurzenia-rzutowe.tex — 9a550408185710ac8361c158683d2cd7cbcfe3c4
+
+- 19: lemat — Ideały pierwsze w mapie jednorodnej | `ga:lem:proj-homogeneous-prime-chart`
+- 86: twierdzenie — Przejścia między mapami afinicznymi | `ga:thm:proj-chart-transitions`
+- 141: przyklad — Mapy dla generatorów różnych stopni | `ga:ex:proj-weighted-charts`
+- 169: twierdzenie — Snop modułu stopniowanego | `ga:thm:proj-graded-module-sheaf`
+- 216: definicja — Skręcenie | `ga:def:proj-twist`
+- 227: twierdzenie — Skręcenia przy pokryciu elementami stopnia jeden | `ga:thm:proj-degree-one-twists`
+- 261: przyklad — Mnożenie skręceń przy ważonym stopniowaniu | `ga:ex:proj-weighted-twist-multiplication`
+- 290: definicja — Podpierścień i moduł Veronese'a | `ga:def:proj-veronese`
+- 303: twierdzenie — Niezmienniczość spektrum jednorodnego | `ga:thm:proj-veronese-invariance`
+- 362: lemat — Generowanie podpierścienia Veronese'a | `ga:lem:proj-veronese-generation`
+- 386: twierdzenie — Zamknięte zanurzenie związane z ilorazem | `ga:thm:proj-homogeneous-quotient`
+- 434: definicja — Nasycenie ideału jednorodnego | `ga:def:proj-saturated-ideal`
+- 451: twierdzenie — Nasycone ideały i snopy ideałów | `ga:thm:proj-saturated-correspondence`
+- 533: wniosek — Jednorodny opis zamkniętych podschematów | `ga:cor:proj-closed-saturated`
+- 557: przyklad — Punkt podwójny i nasycenie | `ga:ex:proj-double-point-saturation`
+- 595: przyklad — Zanurzenie Veronese'a prostej rzutowej | `ga:ex:proj-veronese-conic`
+- 666: definicja — Funkcja i szereg Hilberta | `ga:def:proj-hilbert-function`
+- 678: twierdzenie — Wymierność szeregu Hilberta | `ga:thm:proj-hilbert-series`
+- 730: twierdzenie — Wielomian Hilberta | `ga:thm:proj-hilbert-polynomial`
+- 772: wniosek — Addytywność wielomianu Hilberta | `ga:cor:proj-hilbert-additivity`
+- 792: przyklad — Hiperpowierzchnia stopnia dodatniego | `ga:ex:proj-hilbert-hypersurface`
+- 839: przyklad — Wielomian Hilberta a nasycenie | `ga:ex:proj-hilbert-saturation`
+- 873: lemat — Przedstawienie snopa koherentnego | `ga:lem:proj-coherent-graded-presentation`
+- 913: lemat — Sekcje globalne w dostatecznie dużym stopniu | `ga:lem:proj-hilbert-global-sections`
+- 976: definicja — Charakterystyka Eulera--Poincarégo | `ga:def:proj-euler-characteristic`
+- 993: lemat — Filtracja przez jednorodne ideały pierwsze | `ga:lem:proj-graded-prime-filtration`
+- 1024: twierdzenie — Wielomian Hilberta i charakterystyka Eulera | `ga:thm:proj-hilbert-euler`
+- 1099: wniosek — Wielomian zamkniętego podschematu | `ga:cor:proj-scheme-hilbert-euler`
+- 1138: przyklad — Charakterystyka Eulera stożkowej i krzywej sześciennej | `ga:ex:proj-hilbert-euler-plane-curve`
+- 1176: lemat — Jednorodna normalizacja Noether | `ga:lem:proj-graded-noether-normalization`
+- 1226: twierdzenie — Wymiar jako stopień wielomianu Hilberta | `ga:thm:proj-hilbert-dimension`
+- 1351: definicja — Stopień względem zanurzenia rzutowego | `ga:def:proj-degree`
+- 1363: stwierdzenie — Całkowitość i dodatniość stopnia | `ga:st:proj-degree-positive-integer`
+- 1382: przyklad — Stopień i zanurzenie Veronese'a | `ga:ex:proj-degree-veronese`
+- 1413: twierdzenie — Wielomian Hilberta przekroju | `ga:thm:proj-hyperplane-hilbert`
+- 1492: lemat — Schemat rzutowy wymiaru zero | `ga:lem:proj-zero-dimensional-degree`
+- 1565: wniosek — Geometryczna interpretacja stopnia | `ga:cor:proj-degree-linear-section`
+- 1597: przyklad — Styczna do stożkowej i krotność przecięcia | `ga:ex:proj-degree-conic-tangent`
+- 1635: twierdzenie — Morfizm zadany przez sekcje generujące | `ga:thm:proj-morphism-by-sections`
+- 1699: wniosek — Opis morfizmów do przestrzeni rzutowej | `ga:cor:proj-morphism-classification`
+- 1721: definicja — Wiązka bardzo obfita | `ga:def:proj-very-ample`
+- 1734: przyklad — Generowanie globalne nie zapewnia zanurzenia | `ga:ex:proj-generated-not-very-ample`
+- 1779: lemat — Zanurzenie Segre'a | `ga:lem:proj-segre-embedding`
+- 1813: lemat — Iloczyn tensorowy z wiązką generowaną globalnie | `ga:lem:proj-very-ample-tensor-generated`
+- 1845: definicja — Wiązka obfita | `ga:def:proj-ample`
+- 1852: twierdzenie — Kryteria obfitości | `ga:thm:proj-ample-criteria`
+- 1915: wniosek — Potęgi i iloczyny tensorowe | `ga:cor:proj-ample-tensor-powers`
+- 1951: przyklad — Obfitość na przestrzeni rzutowej | `ga:ex:proj-ample-projective-space`
+- 1991: definicja — Rozdzielanie punktów i kierunków stycznych | `ga:def:proj-separation-points-tangents`
+- 2011: twierdzenie — Kryterium zamkniętego zanurzenia | `ga:thm:proj-separation-embedding`
+- 2163: przyklad — Rozdzielanie punktów bez rozdzielania kierunku | `ga:ex:proj-point-tangent-separation`
+- 2196: lemat — Generowanie z warunków kohomologicznych | `ga:lem:proj-zero-regular-generation`
+- 2319: twierdzenie — Kohomologiczne kryterium Serre'a | `ga:thm:proj-cohomological-ampleness`
+- 2367: przyklad — Znikanie tylko dla snopa strukturalnego nie wystarcza | `ga:ex:proj-vanishing-not-ample`
+- 2389: definicja — Pierścień sekcji | `ga:def:proj-section-ring`
+- 2406: lemat — Pierścienie zgodne od pewnego stopnia | `ga:lem:proj-eventual-ring-equality`
+- 2443: twierdzenie — Odtwarzanie schematu z pierścienia sekcji | `ga:thm:proj-ample-section-ring`
+- 2602: przyklad — Pierścień sekcji na prostej rzutowej | `ga:ex:proj-section-ring-p1`
+
+## chapters/pl/algebraic_geometry/17-geometria-lokalna-regularnosc-normalnosc-cohen-macaulay-gorenstein.tex — 6def4b4e114f9f66318fe819943bca4063ad07af
+
+- 19: definicja — Wymiar zanurzeniowy i regularność | `ga:def:local-embedding-dimension`
+- 34: stwierdzenie — Minimalna liczba generatorów ideału maksymalnego | `ga:st:local-maximal-generators`
+- 55: wniosek — Regularność w wymiarze zero | `ga:cor:local-regular-zero`
+- 70: definicja — Pierścień stopniowany związany z ideałem | `ga:def:local-associated-graded`
+- 88: twierdzenie — Generowanie pierścienia stożka stycznego | `ga:thm:local-graded-surjection`
+- 119: lemat — Lokalizacja zachowuje kolejne ilorazy potęg | `ga:lem:local-graded-localization`
+- 150: przyklad — Punkt wymierny przestrzeni afinicznej | `ga:ex:local-affine-regular`
+- 191: przyklad — Dwa przecinające się kierunki i grubość punktu | `ga:ex:local-node-and-dual-numbers`
+- 247: definicja — Algebra i moduł Reesa | `ga:def:local-rees`
+- 266: lemat — Skończoność algebry i modułu Reesa | `ga:lem:local-rees-finite`
+- 309: twierdzenie — Lemat Artina--Reesa | `ga:thm:local-artin-rees`
+- 361: wniosek — Topologia indukowana na podmodule | `ga:cor:local-adic-submodule`
+- 387: przyklad — Filtracja indukowana nie musi być równa własnej | `ga:ex:local-artin-rees-shift`
+- 422: twierdzenie — Twierdzenie Krulla o przecięciu | `ga:thm:local-krull-intersection`
+- 455: wniosek — Skończony rząd elementu | `ga:cor:local-finite-order`
+- 492: wniosek — Dziedzinowość pierścienia stopniowanego | `ga:cor:local-graded-domain`
+- 512: przyklad — Znaczenie założenia o radykale Jacobsona | `ga:ex:local-krull-jacobson`
+- 558: definicja — Funkcja Hilberta--Samuela | `ga:def:local-hilbert-samuel`
+- 577: twierdzenie — Wielomian Hilberta--Samuela | `ga:thm:local-hilbert-samuel-polynomial`
+- 642: lemat — Ograniczenie stopnia po przejściu do ilorazu | `ga:lem:local-hilbert-samuel-quotient`
+- 689: lemat — Łańcuchy ideałów pierwszych a wzrost długości | `ga:lem:local-chain-hilbert-bound`
+- 727: lemat — Skończoność minimalnych ideałów pierwszych | `ga:lem:local-minimal-primes-finite`
+- 767: lemat — Unikanie skończenie wielu ideałów pierwszych | `ga:lem:local-prime-avoidance`
+- 795: lemat — Istnienie układu parametrów | `ga:lem:local-system-parameters`
+- 846: lemat — Oszacowanie przez liczbę generatorów | `ga:lem:local-primary-generator-bound`
+- 893: twierdzenie — Wymiar a wielomian Hilberta--Samuela | `ga:thm:local-hilbert-samuel-dimension`
+- 913: wniosek — Twierdzenie Krulla o wysokości ideałów | `ga:cor:local-krull-height`
+- 949: twierdzenie — Regularność i pierścień stopniowany | `ga:thm:local-regular-graded`
+- 1044: lemat — Iloraz przez element o regularnej formie początkowej | `ga:lem:local-graded-regular-quotient`
+- 1101: definicja — Ciąg regularny na module | `ga:def:local-regular-sequence`
+- 1119: twierdzenie — Regularny układ parametrów | `ga:thm:local-regular-parameters`
+- 1173: wniosek — Regularne pierścienie lokalne wymiaru jeden | `ga:cor:local-regular-dvr`
+- 1207: przyklad — Parametry nie muszą generować ideału maksymalnego | `ga:ex:local-parameters-not-minimal-generators`
+- 1267: definicja — Ideał pierwszy stowarzyszony | `ga:def:local-associated-prime`
+- 1283: lemat — Maksymalny anihilator | `ga:lem:local-max-annihilator`
+- 1305: lemat — Ideały stowarzyszone w ciągu dokładnym | `ga:lem:local-ass-exact`
+- 1336: twierdzenie — Filtracja pierwsza i skończoność | `ga:thm:local-ass-finite`
+- 1371: twierdzenie — Dzielniki zera na module | `ga:thm:local-zero-divisors-ass`
+- 1393: twierdzenie — Lokalizacja ideałów stowarzyszonych | `ga:thm:local-ass-localization`
+- 1441: definicja — Nośnik i wymiar modułu | `ga:def:local-module-support`
+- 1458: lemat — Nośnik i jego minimalne punkty | `ga:lem:local-support-min-ass`
+- 1510: przyklad — Stowarzyszony ideał zanurzony | `ga:ex:local-embedded-associated-prime`
+- 1561: lemat — Spadek wymiaru przy elemencie regularnym | `ga:lem:local-depth-dimension-drop`
+- 1605: definicja — Głębokość | `ga:def:local-depth`
+- 1619: lemat — Głębokość zero | `ga:lem:local-depth-zero`
+- 1654: lemat — Działanie ideału maksymalnego na Ext | `ga:lem:local-ext-residue-action`
+- 1682: twierdzenie — Głębokość i funktory Ext | `ga:thm:local-depth-ext`
+- 1773: przyklad — Głębokość a wymiar pierścienia | `ga:ex:local-depth-embedded`
+- 1809: lemat — Ideały stowarzyszone po redukcji regularnej | `ga:lem:local-ass-regular-reduction`
+- 1873: twierdzenie — Głębokość a ideały stowarzyszone | `ga:thm:local-depth-associated-bound`
+- 1906: definicja — Własność Cohena--Macaulaya | `ga:def:local-cohen-macaulay`
+- 1923: wniosek — Regularność implikuje własność Cohena--Macaulaya | `ga:cor:local-regular-cm`
+- 1939: wniosek — Jednakowy wymiar składowych | `ga:cor:local-cm-ass-equidimensional`
+- 1980: definicja — Układ parametrów modułu | `ga:def:local-module-parameters`
+- 1990: lemat — Kryterium układu parametrów | `ga:lem:local-module-parameters`
+- 2070: twierdzenie — Regularność układów parametrów | `ga:thm:local-cm-parameters`
+- 2136: twierdzenie — Nierówność lokalizacyjna dla głębokości | `ga:thm:local-depth-localization-bound`
+- 2188: wniosek — Lokalizacja modułów Cohena--Macaulaya | `ga:cor:local-cm-localization`
+- 2237: przyklad — Pierścień Cohena--Macaulaya nie musi być regularny | `ga:ex:local-cm-node`
+- 2299: definicja — Kompleks Koszula | `ga:def:local-koszul`
+- 2326: stwierdzenie — Różniczka, homotopie i homologia zerowa | `ga:st:local-koszul-basic`
+- 2384: lemat — Dołączenie kolejnego elementu | `ga:lem:local-koszul-extension`
+- 2436: twierdzenie — Kryterium Koszula regularności ciągu | `ga:thm:local-koszul-regular`
+- 2503: wniosek — Permutowanie ciągu regularnego | `ga:cor:local-regular-permutation`
+- 2526: twierdzenie — Samodualność kompleksu Koszula | `ga:thm:local-koszul-self-dual`
+- 2618: przyklad — Dokładność i niedokładność kompleksu dwóch elementów | `ga:ex:local-koszul-two-elements`
+- 2657: definicja — Lokalny pierścień przecięcia zupełnego | `ga:def:local-complete-intersection`
+- 2685: twierdzenie — Wymiar i głębokość przecięcia zupełnego | `ga:thm:local-ci-cm`
+- 2724: wniosek — Lokalne hiperpowierzchnie | `ga:cor:local-hypersurface-cm`
+- 2742: przyklad — Niezredukowane przecięcie zupełne | `ga:ex:local-ci-fat-point`
+- 2785: definicja — Warunki Serre'a | `ga:def:local-serre-conditions`
+- 2828: lemat — Warunek $(S_1)$ a ideały stowarzyszone | `ga:lem:local-serre-s1-ass`
+- 2858: twierdzenie — Kryterium zredukowania Serre'a | `ga:thm:local-serre-reduced`
+- 2912: lemat — Przecięcie lokalizacji dla dziedzin spełniających $(S_2)$ | `ga:lem:local-serre-s2-intersection`
+- 2964: lemat — Całkowite domknięcie a głębokość lokalna | `ga:lem:local-normal-depth-two`
+- 3012: twierdzenie — Kryterium normalności Serre'a | `ga:thm:local-serre-normality`
+- 3176: wniosek — Regularność w kowymiarze jeden | `ga:cor:local-cm-normal-serre`
+- 3201: przyklad — Warunek $(S_2)$ bez $(R_1)$ | `ga:ex:local-serre-s2-not-r1`
+- 3221: przyklad — Warunek $(R_1)$ bez $(S_2)$ | `ga:ex:local-serre-r1-not-s2`
+- 3370: definicja — Typ Cohena--Macaulaya | `ga:def:local-cm-type`
+- 3397: lemat — Zmiana pierścienia po redukcji regularnej | `ga:lem:local-ext-change-regular`
+- 3506: wniosek — Niezmienniczość typu przy redukcji | `ga:cor:local-type-reduction`
+- 3559: definicja — Cokół modułu | `ga:def:local-socle`
+- 3571: definicja — Warunek Gorensteina | `ga:def:local-gorenstein`
+- 3585: wniosek — Kryterium cokołu po redukcji | `ga:cor:local-gorenstein-socle`
+- 3607: twierdzenie — Przecięcia zupełne są pierścieniami Gorensteina | `ga:thm:local-ci-gorenstein`
+- 3638: lemat — Dualność skończenie wymiarowej algebry lokalnej | `ga:lem:local-artinian-k-dual`
+- 3721: przyklad — Cokół przecięcia zupełnego i pierścienia nie-Gorensteina | `ga:ex:local-artinian-types`
+- 3781: lemat — Ext dla modułów skończonej długości | `ga:lem:local-finite-length-ext`
+- 3823: twierdzenie — Istnienie modułu kanonicznego | `ga:thm:local-canonical-existence`
+- 3942: lemat — Liczba generatorów modułu kanonicznego w wymiarze zero | `ga:lem:local-canonical-artin-type`
+- 3999: twierdzenie — Moduł kanoniczny i warunek Gorensteina | `ga:thm:local-canonical-gorenstein`
+- 4079: przyklad — Moduł kanoniczny przecięcia zupełnego | `ga:ex:local-canonical-ci`
+- 4104: definicja — Wymiar injektywny | `ga:def:local-injective-dimension`
+- 4117: lemat — Test wymiaru injektywnego na ilorazach | `ga:lem:local-injective-test`
+- 4155: lemat — Minimalna rezolucja wolna | `ga:lem:local-minimal-free-resolution`
+- 4192: twierdzenie — Wymiar injektywny pierścienia regularnego | `ga:thm:local-regular-injective-dimension`
+- 4228: twierdzenie — Wymiar injektywny modułu kanonicznego | `ga:thm:local-canonical-injective-dimension`
+- 4322: lemat — Skończony wymiar injektywny w wymiarze zero | `ga:lem:local-artin-finite-injective`
+- 4439: twierdzenie — Homologiczne kryterium Gorensteina | `ga:thm:local-gorenstein-injective`
+- 4517: lemat — Ograniczenie liczby relacji kwadratowych | `ga:lem:local-ci-quadratic-bound`
+- 4598: przyklad — Pierścień Gorensteina niebędący przecięciem zupełnym | `ga:ex:local-gorenstein-not-ci`
+- 4673: przyklad — Porównanie funkcji Hilberta--Samuela | `ga:ex:local-hilbert-samuel-examples`
+
+## chapters/pl/algebraic_geometry/18-rodziny-plaskie-degeneracje-deformacje.tex — 974c9e0b9f9134f498789319f0b907cd36e4335d
+
+- 17: definicja — Rodzina i jej włókna | `ga:def:family-over-base`
+- 29: stwierdzenie — Rodzina stała | `ga:st:family-constant`
+- 51: twierdzenie — Kryterium bezskrętności | `ga:thm:family-pid-flat`
+- 118: wniosek — Rodzina nad pierścieniem dyskretnego wartościowania | `ga:cor:family-dvr-flat`
+- 135: przyklad — Stała liczba punktów topologicznych nie wystarcza | `ga:ex:family-torsion-embedded-point`
+- 163: twierdzenie — Usunięcie skręcenia pionowego | `ga:thm:family-flat-closure-affine`
+- 194: wniosek — Nasycenie ideału względem parametru | `ga:cor:family-saturation`
+- 215: przyklad — Domknięcie a dodawanie zbędnego czynnika parametru | `ga:ex:family-saturation-vertical`
+- 232: twierdzenie — Płaskie domknięcie schematyczne | `ga:thm:family-flat-closure-global`
+- 314: lemat — Płaskość sekcji na otwartym afinicznym | `ga:lem:family-flat-affine-sections`
+- 338: lemat — Ograniczony kompleks modułów płaskich | `ga:lem:family-flat-complex`
+- 392: twierdzenie — Sekcje dużych skręceń i dowolna zmiana bazy | `ga:thm:family-flat-hilbert-base-change`
+- 445: twierdzenie — Lokalna stałość wielomianu Hilberta | `ga:thm:family-hilbert-constant`
+- 511: twierdzenie — Kryterium Hilberta nad pierścieniem dyskretnego wartościowania | `ga:thm:family-hilbert-dvr`
+- 580: przyklad — Płaska degeneracja stożkowej rzutowej | `ga:ex:family-projective-conic`
+- 665: przyklad — Stały wielomian na bazie niezredukowanej | `ga:ex:family-hilbert-nonreduced-base`
+- 704: definicja — Rozszerzona algebra Reesa | `ga:def:family-extended-rees`
+- 727: twierdzenie — Włókna rozszerzonej algebry Reesa | `ga:thm:family-extended-rees-fibers`
+- 801: lemat — Zgodność z ograniczeniem do otwartego głównego | `ga:lem:family-extended-rees-localization`
+- 825: definicja — Stożek normalny i wiązka normalna | `ga:def:family-normal-cone`
+- 862: stwierdzenie — Stożek normalny jako podschemat spektrum algebry symetrycznej | `ga:st:family-normal-cone-symmetric`
+- 907: twierdzenie — Rodzina deformująca do stożka normalnego | `ga:thm:family-deformation-normal-cone`
+- 968: stwierdzenie — Stożek normalny efektywnego dywizora Cartiera | `ga:st:family-normal-cone-cartier`
+- 1003: przyklad — Podprzestrzeń współrzędnych | `ga:ex:family-normal-cone-coordinate`
+- 1031: przyklad — Stożek styczny ostrza | `ga:ex:family-normal-cone-cusp`
+- 1088: lemat — Iniektywność przez filtrację | `ga:lem:family-filtered-injectivity`
+- 1102: lemat — Przecięcia i ilorazy potęg | `ga:lem:family-regular-ideal-colon`
+- 1126: twierdzenie — Pierścień stopniowany ideału ciągu regularnego | `ga:thm:family-regular-ideal-graded`
+- 1217: wniosek — Algebra symetryczna i rzędy składowych | `ga:cor:family-regular-ideal-symmetric`
+- 1244: definicja — Regularne zanurzenie zamknięte | `ga:def:family-regular-immersion`
+- 1256: twierdzenie — Wiązka normalna regularnego zanurzenia | `ga:thm:family-regular-normal-bundle`
+- 1287: przyklad — Regularne zanurzenie w niezredukowanym schemacie | `ga:ex:family-regular-immersion-nonreduced`
+- 1345: definicja — Pierścień liczb dualnych i deformacja | `ga:def:family-first-order-deformation`
+- 1369: twierdzenie — Kryterium płaskości nad $R_1$ | `ga:thm:family-dual-flat`
+- 1440: wniosek — Algebra deformacji afinicznej | `ga:cor:family-dual-algebra-extension`
+- 1467: przyklad — Nietrywialna deformacja podwójnego punktu | `ga:ex:family-dual-double-point`
+- 1525: lemat — Płaskość ilorazu i przecięcie z parametrem | `ga:lem:family-embedded-flat-intersection`
+- 1558: twierdzenie — Klasyfikacja deformacji zanurzonych | `ga:thm:family-embedded-tangent`
+- 1641: wniosek — Opis globalny przez snop normalny | `ga:cor:family-embedded-global`
+- 1708: przyklad — Deformacje zanurzone punktu podwójnego | `ga:ex:family-embedded-double-point`
+- 1759: definicja — Derywacja o wartościach w module | `ga:def:family-derivation`
+- 1773: stwierdzenie — Infinitezymalne automorfizmy przestrzeni otaczającej | `ga:st:family-ambient-automorphism`
+- 1805: stwierdzenie — Działanie na deformacjach zanurzonych | `ga:st:family-derivation-action`
+- 1834: twierdzenie — Klasyfikacja abstrakcyjnych deformacji afinicznych | `ga:thm:family-abstract-tangent`
+- 1949: stwierdzenie — Automorfizmy oznaczonej deformacji | `ga:st:family-abstract-automorphisms`
+- 1978: wniosek — Hiperpowierzchnia i ideał Jacobiego | `ga:cor:family-hypersurface-t1`
+- 2008: przyklad — Punkt podwójny w zależności od charakterystyki | `ga:ex:family-abstract-double-point-char`
+- 2031: przyklad — Wygładzanie węzła i deformacje trywialne | `ga:ex:family-abstract-node`
+- 2073: definicja — Deformacje wyższych rzędów i małe rozszerzenia | `ga:def:family-higher-deformation`
+- 2114: twierdzenie — Płaskość nad pogrubieniem punktu prostej | `ga:thm:family-higher-flat`
+- 2176: stwierdzenie — Jądro redukcji w małym rozszerzeniu | `ga:st:family-small-extension-kernel`
+- 2217: twierdzenie — Podnoszenie deformacji afinicznych hiperpowierzchni | `ga:thm:family-hypersurface-lifting`
+- 2309: przyklad — Podnoszenie deformacji węzła | `ga:ex:family-node-higher-lift`
+- 2333: przyklad — Przeszkoda do podniesienia deformacji do drugiego rzędu | `ga:ex:family-obstructed-square-zero`

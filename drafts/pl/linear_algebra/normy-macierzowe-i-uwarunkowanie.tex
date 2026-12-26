@@ -1,0 +1,360 @@
+\chapter{Normy macierzowe i uwarunkowanie układów liniowych}
+\label{ch:lin-matrix-norms}
+
+Normy indukowane mierzą wielkość działania przekształcenia,
+a normy określone przez wartości osobliwe pozwalają opisać
+jego wielkość niezależnie od wyboru baz ortonormalnych. Wybór normy zależy od tego, jakie
+zaburzenia danych chcemy kontrolować. W tym rozdziale pracujemy
+nad \(K=\mathbb R\) lub \(K=\mathbb C\); korzystamy z rozkładu SVD
+(Twierdzenie~\ref{thm:lin15-svd}) i nierówności śladowej
+von Neumanna (Twierdzenie~\ref{thm:lin-spectral-von-neumann}).
+
+\section{Normy indukowane przez normy wektorów}
+\label{sec:lin-matrix-induced}
+
+Dla \(x\in K^n\) określamy
+\(\|x\|_1=\sum_{j=1}^n|x_j|\),
+\(\|x\|_2=(\sum_{j=1}^n|x_j|^2)^{1/2}\) oraz
+\(\|x\|_\infty=\max_{1\le j\le n}|x_j|\) dla \(n\ge1\).
+W przestrzeni zerowymiarowej wszystkie trzy normy przyjmują wartość zero.
+Pierwsza i trzecia spełniają nierówność trójkąta odpowiednio przez
+sumowanie i maksymalizowanie nierówności
+\(|x_j+y_j|\le |x_j|+|y_j|\); pozostałe aksjomaty wynikają z własności
+modułu. Norma druga pochodzi od standardowego iloczynu skalarnego.
+
+\begin{definicja}[Indukowana norma macierzy]
+\label{def:lin-matrix-induced}
+Niech \(m,n\) będą nieujemnymi liczbami całkowitymi,
+\(A=(a_{ij})\in\operatorname{Mat}_{m\times n}(K)\) i
+\(s\in\{1,2,\infty\}\). W dziedzinie \(K^n\) oraz
+przeciwdziedzinie \(K^m\) stosujemy normę wektorową
+o tym samym indeksie \(s\). Kładziemy
+\[
+ \|A\|_{s\to s}=\sup_{\|x\|_s=1}\|Ax\|_s
+\]
+gdy \(n\ge1\), oraz \(\|A\|_{s\to s}=0\) gdy \(n=0\).
+Sfera jednostkowa dla \(n\ge1\) jest niepusta (zawiera
+pierwszy wektor bazy standardowej) i supremum jest skończone:
+dla jednostkowego \(x\) każda współrzędna spełnia \(|x_j|\le1\),
+więc \(|(Ax)_i|\le\sum_{j=1}^n|a_{ij}|\).
+Stąd każda z trzech norm wektorowych \(\|Ax\|_s\)
+jest ograniczona niezależnie od \(x\); dla \(m=0\) wynosi zero.
+\end{definicja}
+
+\begin{stwierdzenie}[Wzory i zgodność z mnożeniem]
+\label{prop:lin-matrix-induced-formulas}
+Niech \(A\in\operatorname{Mat}_{m\times n}(K)\). Jeżeli \(m,n\ge1\), to
+\[
+ \|A\|_{1\to1}=\max_{1\le j\le n}\sum_{i=1}^{m}|a_{ij}|,\qquad
+ \|A\|_{\infty\to\infty}=\max_{1\le i\le m}\sum_{j=1}^{n}|a_{ij}|,
+ \qquad \|A\|_{2\to2}=\sigma_1(A).
+\]
+Tutaj \(\sigma_1(A)\) oznacza największą wartość osobliwą
+z Definicji~\ref{def:lin15-singular-values}.
+Przy zerowym wymiarze dziedziny lub przeciwdziedziny wszystkie
+normy są zerowe. Na każdej ustalonej przestrzeni macierzy
+są to normy. Dla \(B\in\operatorname{Mat}_{n\times k}(K)\) i \(k\ge0\)
+zachodzi
+\(\|AB\|_{s\to s}\le\|A\|_{s\to s}\|B\|_{s\to s}\).
+\end{stwierdzenie}
+\begin{proof}
+Najpierw zakładamy \(m,n\ge1\). Dla każdego \(x\in K^n\) mamy
+\[
+ \|Ax\|_1\le\sum_i\sum_j|a_{ij}||x_j|
+ \le\left(\max_j\sum_i|a_{ij}|\right)\|x\|_1.
+\]
+Dla wektora \(e_j\) z jedynką w kolumnie osiągającej maksimum
+zachodzi równość, co daje pierwszy wzór.
+Dalej
+\[
+ |(Ax)_i|\le\sum_j|a_{ij}||x_j|
+ \le\left(\sum_j|a_{ij}|\right)\|x\|_\infty.
+\]
+Wybierzmy wiersz \(i_0\) osiągający największą sumę.
+Gdy \(a_{i_0j}\ne0\), przyjmijmy
+\(x_j=\overline{a_{i_0j}}/|a_{i_0j}|\), a w pozostałych
+pozycjach \(x_j=1\). Wtedy \(\|x\|_\infty=1\) i
+\((Ax)_{i_0}=\sum_j|a_{i_0j}|\), więc górne oszacowanie jest
+osiągnięte. Trzeci wzór jest dokładnie wzorem na normę
+operatorową ze Stwierdzenia~\ref{prop:lin15-svd-rank}.
+
+Nieujemność normy wynika z nieujemności norm wektorów.
+Jednorodność wynika z \(\|cAx\|_s=|c|\|Ax\|_s\).
+Nierówność trójkąta dla macierzy otrzymujemy, biorąc supremum
+nierówności \(\|(A+B)x\|_s\le\|Ax\|_s+\|Bx\|_s\)
+na sferze jednostkowej. Jeśli norma macierzy jest zerowa,
+to \(Ae_j=0\) dla każdego wektora bazy standardowej, więc
+wszystkie jej kolumny są zerowe. W przypadku zerowego wymiaru
+przestrzeń macierzy składa się tylko z macierzy zerowej.
+
+Dla każdego \(x\) zachodzi
+\(\|Ax\|_s\le\|A\|_{s\to s}\|x\|_s\):
+dla niezerowego \(x\) podstawiamy \(x/\|x\|_s\) do definicji,
+a dla \(x=0\) obie strony są zerowe.
+Stosując tę nierówność kolejno do \(Bx\) i \(x\), dostajemy
+\[
+ \|ABx\|_s\le\|A\|_{s\to s}\|Bx\|_s
+ \le\|A\|_{s\to s}\|B\|_{s\to s}\|x\|_s.
+\]
+Supremum po wektorach jednostkowych daje tezę; jeśli
+którykolwiek z trzech wymiarów iloczynu jest zerowy, iloczyn
+jest zerowy i teza także zachodzi.
+\end{proof}
+
+\section{Normy Schattena}
+\label{sec:lin-matrix-schatten}
+
+W odróżnieniu od norm indukowanych przez normy współrzędnych
+interesują nas wielkości zależne wyłącznie od wartości osobliwych.
+Wartości osobliwe \(\sigma_i(A)\) numerujemy malejąco, razem
+z zerami, zgodnie z Definicją~\ref{def:lin15-singular-values}.
+
+\begin{definicja}[Normy Schattena]
+\label{def:lin-matrix-schatten}
+Dla \(A\in\operatorname{Mat}_{m\times n}(K)\) niech
+\(d=\min(m,n)\). Dla rzeczywistego \(p\) spełniającego
+\(1\le p<\infty\) kładziemy
+\[
+ \|A\|_{S_p}=\left(\sum_{i=1}^{d}\sigma_i(A)^p\right)^{1/p},
+ \qquad
+ \|A\|_{S_\infty}=\|A\|_{2\to2}.
+\]
+Suma pusta jest zerem. W szczególności \(\|A\|_{S_2}\)
+jest normą Frobeniusa na mocy
+Stwierdzenia~\ref{prop:lin15-svd-rank}.
+\end{definicja}
+
+\begin{twierdzenie}[Wariacyjna charakterystyka norm Schattena]
+\label{thm:lin-matrix-schatten}
+Niech \(p,q\in[1,\infty]\) spełniają \(1/p+1/q=1\),
+z konwencją \(1/\infty=0\).
+Dla macierzy \(A\in\operatorname{Mat}_{m\times n}(K)\) zachodzi
+\[
+ \|A\|_{S_p}=\max_{\substack{B\in\operatorname{Mat}_{m\times n}(K)\\
+                         \|B\|_{S_q}\le1}}
+ |\operatorname{tr}(B^*A)|.
+\]
+W iloczynie \(B^*A\) symbol \(B^*\) oznacza macierz sprzężoną,
+a \(\operatorname{tr}\) ślad macierzy kwadratowej
+(Definicja~\ref{def:lin7-slad}).
+Wszystkie \(\|\cdot\|_{S_p}\) są normami i
+\(\|UAV\|_{S_p}=\|A\|_{S_p}\) dla macierzy unitarnych
+\(U\) rozmiaru \(m\times m\) i \(V\) rozmiaru \(n\times n\).
+W przypadku rzeczywistym używamy macierzy ortogonalnych.
+\end{twierdzenie}
+\begin{proof}
+Jeżeli \(A=0\), obie strony charakterystyki są zerowe;
+obejmuje to także przypadek \(d=0\).
+Załóżmy \(A\ne0\) i zapiszmy
+\(A=U_0\Sigma V_0^*\) zgodnie z rozkładem SVD.
+Oznaczmy \(a_i=\sigma_i(A)\), \(b_i=\sigma_i(B)\).
+Ponieważ \(A\) i \(B\) mają ten sam rozmiar, możemy zastosować
+Twierdzenie~\ref{thm:lin-spectral-von-neumann} do pary \((B,A)\).
+Dostajemy
+\[
+ |\operatorname{tr}(B^*A)|\le\sum_{i=1}^{d}a_i b_i.
+\]
+Dla \(1<p<\infty\) stosujemy skończoną nierówność Höldera.
+Podajemy potrzebne oszacowanie skalarne, nie zakładając jeszcze
+nierówności trójkąta dla norm Schattena.
+Dla \(u,v\ge0\) mamy \(uv\le u^p/p+v^q/q\):
+jeśli \(v>0\), funkcja \(u\mapsto u^p/p-uv+v^q/q\)
+ma na \(u>0\) pochodną \(u^{p-1}-v\), ujemną dla
+\(0<u<v^{1/(p-1)}\) i dodatnią dla \(u>v^{1/(p-1)}\).
+Ciągłość w zerze oraz zmiana znaku pochodnej dają minimum
+w \(u_0=v^{1/(p-1)}\). Ponieważ \(u_0^p=u_0v=v^q\)
+oraz \(1/p+1/q=1\), minimum wynosi zero. Dla \(v=0\)
+nierówność sprowadza się do \(0\le u^p/p\).
+Jeśli \(B\ne0\), niech \(M=(\sum_i a_i^p)^{1/p}>0\)
+oraz \(N=(\sum_i b_i^q)^{1/q}>0\).
+Podstawiając \(u=a_i/M\) i \(v=b_i/N\), a następnie
+sumując, otrzymujemy
+\[
+ \sum_i\frac{a_i b_i}{MN}
+ \le\frac{1}{p}\sum_i\frac{a_i^p}{M^p}
+   +\frac{1}{q}\sum_i\frac{b_i^q}{N^q}=1.
+\]
+Dla \(B=0\) oszacowanie zachodzi z obiema stronami równymi zero.
+Dla \(p=1\) mamy \(\sum_i a_i b_i\le(\sum_i a_i)\max_i b_i\),
+a dla \(p=\infty\) mamy
+\(\sum_i a_i b_i\le(\max_i a_i)\sum_i b_i\).
+Otrzymujemy
+\[
+ |\operatorname{tr}(B^*A)|\le\|A\|_{S_p}\|B\|_{S_q}.
+\]
+Aby uzyskać równość, wybieramy \(B=U_0 D V_0^*\), gdzie
+\(D\) jest prostokątną macierzą diagonalną o nieujemnej przekątnej.
+Dla \(1<p<\infty\) kładziemy
+\(D_{ii}=a_i^{p-1}/\|A\|_{S_p}^{p-1}\).
+Ponieważ \((p-1)q=p\), suma \(q\)-tych potęg tych liczb
+wynosi jeden. Dla \(p=1\) bierzemy \(D_{ii}=1\)
+dla wszystkich \(1\le i\le d\), a dla \(p=\infty\)
+bierzemy \(D_{11}=1\) i pozostałe elementy zerowe.
+Macierz \(D\) ma rozmiar \(m\times n\), a jej pozostałe wyrazy
+są zerowe. Wybrana przekątna jest w każdym przypadku nierosnąca,
+zatem \(B=U_0DV_0^*\) jest rozkładem SVD i wartości osobliwe \(B\)
+są dokładnie liczbami \(D_{ii}\). Dla \(p=1\) maksimum przekątnej
+wynosi jeden, a dla \(p=\infty\) jej suma wynosi jeden. W przypadku
+pośrednim \(\sum_i D_{ii}a_i=\sum_i a_i^p/\|A\|_{S_p}^{p-1}=\|A\|_{S_p}\).
+W każdym przypadku \(\|B\|_{S_q}=1\) i
+\(\operatorname{tr}(B^*A)=\sum_iD_{ii}a_i=\|A\|_{S_p}\).
+Równość śladu wynika z \(B^*A=V_0D^*\Sigma V_0^*\)
+i niezmienniczości śladu względem podobieństwa
+(Twierdzenie~\ref{thm:lin7-slad}).
+
+Nieujemność wynika z definicji. Dla \(c\ne0\) zapis
+\(cA=((c/|c|)U_0)(|c|\Sigma)V_0^*\) jest rozkładem SVD,
+ponieważ skalar \(c/|c|\) ma moduł jeden.
+Stąd wartości osobliwe \(cA\) są równe \(|c|\sigma_i(A)\).
+Dla \(c=0\) wszystkie wartości osobliwe są zerowe, więc również
+wtedy zachodzi jednorodność.
+Jeżeli wszystkie wartości osobliwe są zerowe, SVD daje \(A=0\).
+Nierówność trójkąta wynika z charakterystyki wariacyjnej:
+dla dowolnych macierzy \(A,C\) tego samego rozmiaru
+oraz każdego \(B\) z \(\|B\|_{S_q}\le1\) mamy
+\[
+ |\operatorname{tr}(B^*(A+C))|
+ \le |\operatorname{tr}(B^*A)|+|\operatorname{tr}(B^*C)|
+ \le \|A\|_{S_p}+\|C\|_{S_p}.
+\]
+Maksymalizując lewą stronę, otrzymujemy tezę.
+Wreszcie \(UAV=(UU_0)\Sigma(V^*V_0)^*\) jest rozkładem
+SVD, ponieważ oba czynniki zewnętrzne są unitarne.
+Lista wartości osobliwych pozostaje więc niezmieniona.
+\end{proof}
+
+\section{Wskaźnik uwarunkowania macierzy}
+\label{sec:lin-matrix-conditioning}
+
+Rozważamy odtąd macierze kwadratowe rozmiaru \(n\ge1\).
+Macierz kwadratową nazywamy osobliwą, jeśli nie jest odwracalna.
+Na mocy Twierdzenia~\ref{thm:lin6-odwracalnosc} jest to równoważne
+warunkom \(\det A=0\) i \(\operatorname{rk}A<n\).
+Wielkość macierzy odwrotnej opisuje wrażliwość rozwiązania
+układu na zmianę prawej strony; aby miara nie zależała
+od wspólnego przeskalowania układu, mnożymy ją przez normę
+samej macierzy.
+
+\begin{definicja}[Wskaźnik uwarunkowania]
+\label{def:lin-matrix-conditioning}
+Dla odwracalnej macierzy \(A\) oraz \(s\in\{1,2,\infty\}\)
+określamy
+\(\kappa_s(A)=\|A\|_{s\to s}\|A^{-1}\|_{s\to s}\).
+Dla macierzy osobliwej przyjmujemy \(\kappa_s(A)=+\infty\).
+\end{definicja}
+
+\begin{stwierdzenie}[Wartości osobliwe i odległość od osobliwości]
+\label{prop:lin-matrix-conditioning-distance}
+Dla odwracalnej macierzy \(A\) mamy \(\kappa_s(A)\ge1\)
+oraz \(\kappa_s(cA)=\kappa_s(A)\) dla \(c\ne0\).
+Ponadto
+\[
+ \kappa_2(A)=\frac{\sigma_1(A)}{\sigma_n(A)},\qquad
+ \min_{\substack{B\in\operatorname{Mat}_{n\times n}(K)\\\det B=0}}
+          \|A-B\|_{2\to2}=\sigma_n(A).
+\]
+W konsekwencji względna odległość od zbioru macierzy osobliwych
+w normie euklidesowej indukowanej wynosi \(1/\kappa_2(A)\).
+\end{stwierdzenie}
+\begin{proof}
+Z \(AA^{-1}=I\), \(\|I\|_{s\to s}=1\) oraz
+Stwierdzenia~\ref{prop:lin-matrix-induced-formulas} dostajemy
+pierwszą nierówność. Jednorodność normy i
+\((cA)^{-1}=c^{-1}A^{-1}\) dają niezmienniczość względem skali.
+Rozkład \(A=U\Sigma V^*\) ma wszystkie wartości osobliwe
+dodatnie, ponieważ \(A\) jest odwracalna.
+Stąd \(A^{-1}=V\Sigma^{-1}U^*\), a największa wartość
+osobliwa odwrotności jest równa \(1/\sigma_n(A)\)
+(po uporządkowaniu odwrotności wartości osobliwych).
+Wzór na \(\kappa_2\) wynika z definicji.
+
+Z Twierdzenia~\ref{thm:lin6-odwracalnosc} macierz \(B\)
+jest osobliwa dokładnie wtedy, gdy \(\operatorname{rk}B\le n-1\).
+W Twierdzeniu~\ref{thm:lin15-eckart-young} przyjmujemy
+\(m=n\), \(r=n\) i \(k=n-1\). Założenie \(n\ge1\)
+gwarantuje \(0\le k<r\). Na mocy tego twierdzenia najmniejsza
+odległość w normie operatorowej od macierzy rzędu co najwyżej
+\(n-1\) wynosi \(\sigma_{k+1}(A)=\sigma_n(A)\) i jest osiągana
+przez obcięcie SVD
+\[
+ B_0=\sum_{i=1}^{n-1}\sigma_i(A)u_iv_i^*,
+\]
+gdzie \(u_i,v_i\) są odpowiednio kolumnami \(U,V\).
+Dla \(n=1\) suma jest pusta i \(B_0=0\).
+Norma operatorowa jest tu dokładnie \(\|\cdot\|_{2\to2}\).
+Względną odległość otrzymujemy, dzieląc minimum przez
+\(\|A\|_{2\to2}=\sigma_1(A)>0\); z pierwszego wzoru
+jest ona równa \(1/\kappa_2(A)\).
+\end{proof}
+
+\section{Wrażliwość rozwiązania układu liniowego}
+\label{sec:lin-matrix-linear-system}
+
+\begin{twierdzenie}[Zaburzenie danych układu]
+\label{thm:lin-matrix-perturbation}
+Niech \(n\ge1\), \(A\in\operatorname{Mat}_{n\times n}(K)\)
+będzie odwracalna, a \(b,x\in K^n\) spełniają \(b\ne0\)
+i \(Ax=b\). Niech \(\delta b,\delta x\in K^n\)
+oznaczają zmiany prawej strony oraz rozwiązania.
+Ustalmy \(s\in\{1,2,\infty\}\) i oznaczmy normy wektorów
+oraz indukowane normy macierzy wspólnie przez \(\|\cdot\|\).
+Jeżeli \(A(x+\delta x)=b+\delta b\), to
+\[
+ \frac{\|\delta x\|}{\|x\|}
+ \le\kappa_s(A)\frac{\|\delta b\|}{\|b\|}.
+\]
+Niezależnie od pierwszej sytuacji, jeżeli \(E\) jest macierzą
+takiego samego rozmiaru jak \(A\)
+oraz \(\theta=\|A^{-1}\|\|E\|<1\), to \(A+E\) jest odwracalna.
+Dla rozwiązania \((A+E)(x+\delta x)=b+\delta b\) zachodzi
+\[
+ \frac{\|\delta x\|}{\|x\|}
+ \le\frac{\kappa_s(A)}{1-\theta}
+ \left(\frac{\|\delta b\|}{\|b\|}+\frac{\|E\|}{\|A\|}\right).
+\]
+\end{twierdzenie}
+\begin{proof}
+Ponieważ \(b\ne0\) oraz \(A\) jest odwracalna, mamy \(x\ne0\).
+W pierwszej sytuacji \(A\delta x=\delta b\), więc
+\(\|\delta x\|\le\|A^{-1}\|\|\delta b\|\).
+Ponadto \(\|b\|=\|Ax\|\le\|A\|\|x\|\).
+Podzielenie pierwszej nierówności przez \(\|x\|>0\)
+i zastosowanie drugiej daje tezę.
+
+Dla \(F=A^{-1}E\) zachodzi \(\|F\|\le\theta\).
+Z nierówności trójkąta otrzymujemy
+\[
+ \|(I+F)y\|\ge\|y\|-\|Fy\|\ge(1-\theta)\|y\|
+\]
+dla każdego \(y\in K^n\).
+Jeżeli \((I+F)y=0\), dodatniość \(1-\theta\) wymusza \(y=0\).
+Twierdzenie~\ref{thm:lin3-rzad-nullity} daje wtedy
+\(\operatorname{rk}(I+F)=n\), a z
+Twierdzenia~\ref{thm:lin6-odwracalnosc} macierz \(I+F\)
+jest odwracalna. Ponieważ \(A\) jest odwracalna,
+również \(A+E=A(I+F)\) jest odwracalna i jej odwrotność
+jest równa \((I+F)^{-1}A^{-1}\).
+Podstawiając \(y=(I+F)^{-1}z\) w powyższej nierówności
+i biorąc supremum po jednostkowych \(z\), dostajemy
+\[
+ \|(A+E)^{-1}\|
+ =\|(I+F)^{-1}A^{-1}\|
+ \le\frac{\|A^{-1}\|}{1-\theta}.
+\]
+Po odjęciu równości \(Ax=b\) od równania zaburzonego mamy
+\((A+E)\delta x=\delta b-Ex\). W konsekwencji
+\[
+ \frac{\|\delta x\|}{\|x\|}
+ \le\frac{\|A^{-1}\|}{1-\theta}
+ \left(\frac{\|\delta b\|}{\|x\|}+\|E\|\right).
+\]
+Ponieważ \(\|b\|>0\), z \(\|b\|\le\|A\|\|x\|\)
+mamy \(1/\|x\|\le\|A\|/\|b\|\).
+Stąd prawa strona ostatniej nierówności jest nie większa niż
+\[
+ \frac{\|A^{-1}\|\|A\|}{1-\theta}
+ \left(\frac{\|\delta b\|}{\|b\|}+\frac{\|E\|}{\|A\|}\right).
+\]
+Tutaj \(\|A\|>0\), gdyż \(A\) jest odwracalna i \(n\ge1\).
+Definicja \(\kappa_s(A)\) daje drugie oszacowanie.
+\end{proof}

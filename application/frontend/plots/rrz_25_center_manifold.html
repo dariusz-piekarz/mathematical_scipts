@@ -1,0 +1,15 @@
+<!doctype html><html lang="pl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><script src="plotly-3.3.1.min.js"></script><style>*{box-sizing:border-box}body{margin:0;padding:12px;background:white;color:#172437;font:15px system-ui}h1{font-size:1.15rem;margin:0 0 6px}p{margin:4px 0 10px;line-height:1.4}label{display:inline-flex;align-items:center;gap:6px;flex-wrap:wrap;margin:5px 12px 5px 0}input{accent-color:#2563eb;max-width:180px}#plot{width:100%;height:420px}#info{font-size:.92rem;padding:8px;background:#eff6ff;border-left:3px solid #2563eb}@media(max-width:480px){body{padding:8px}#plot{height:390px}label{margin-right:4px}input{max-width:135px}}</style></head><body><h1>Rozmaitość centralna i szybkie zanikanie odchylenia</h1><p>x′=−x³, y′=−y+x²−2x⁴. Rozmaitość centralna to y=x²; odchylenie y−x² zanika wykładniczo, a x algebraicznie.</p><label>Stan x(0) <input id="x" type="range" min="-0.95" max="0.95" step="0.05" value="0.8"><output id="xv"></output></label><label>Odchylenie y(0)−x(0)² <input id="v" type="range" min="-0.8" max="0.8" step="0.05" value="0.5"><output id="vv"></output></label><div id="plot" role="img" aria-label="Rozmaitość centralna i szybkie zanikanie odchylenia"></div><p id="info" aria-live="polite"></p><script>
+const p=document.querySelector('#plot'),info=document.querySelector('#info'),val=id=>+document.getElementById(id).value;
+const colors=['#2563eb','#d97706','#0f766e','#7c3aed','#dc2626'];
+const lin=(a,b,n)=>Array.from({length:n+1},(_,i)=>a+(b-a)*i/n), seq=n=>Array.from({length:n+1},(_,i)=>i);
+const trace=(x,y,name,j=0,dash='solid')=>({x,y,name,mode:'lines',line:{width:3,color:colors[j],dash}});
+function draw(data,layout={}){return Promise.resolve(Plotly.react(p,data,{margin:{l:60,r:20,t:24,b:64},legend:{orientation:'h',y:-.25},font:{family:'system-ui'},...layout},{responsive:true,displaylogo:false})).then(()=>{p.dataset.ready='true'});}
+function setInfo(t){info.textContent=t}
+function updateLabels(){document.querySelectorAll('input,select').forEach(e=>{const out=document.getElementById(e.id+'v');if(out)out.textContent=e.tagName==='SELECT'?e.options[e.selectedIndex].text:e.value})}
+function bind(){document.querySelectorAll('input,select').forEach(e=>e.addEventListener('input',()=>{updateLabels();render()}));updateLabels();render()}
+
+
+function center(x,v,t){let X=x/Math.sqrt(1+2*x*x*t);return [X,X*X+v*Math.exp(-t)]}
+function render(){const x=val('x'),v=val('v'),t=lin(0,10,300),r=t.map(t=>center(x,v,t)),g=lin(-1,1,200);draw([trace(g,g.map(x=>x*x),'Rozmaitość y=x²',2,'dash'),trace(r.map(z=>z[0]),r.map(z=>z[1]),'Trajektoria'),{x:[x],y:[x*x+v],mode:'markers',name:'Stan początkowy',marker:{size:9,color:colors[1]}}],{xaxis:{title:'x',range:[-1.05,1.05]},yaxis:{title:'y',range:[-.9,1.8]}});setInfo('Odchylenie w t=10: '+(v*Math.exp(-10)).toExponential(4)+'. x(10) = '+r[r.length-1][0].toFixed(5)+'.');}
+
+bind();</script></body></html>

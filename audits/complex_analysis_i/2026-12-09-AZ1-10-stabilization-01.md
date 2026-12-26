@@ -1,0 +1,25 @@
+# AZ1-10 — pierwsza czysta stabilizacja teorii
+
+Wejście 067e41e5e0cddaf29e86a9be1db7926189c88ac7, blob b506b344ca33b8b432a6d1a23c233954abb1695f. Odrębny pełny odczyt po naprawach, 15 grup zgodnie z repair-01 i repair-02. Wyniki R3/S3 osobno; PASS dotyczy lokalnej stabilizacji, nie formalnego DG-01.
+
+| Jednostka | R3 | S3 | Kontrola dowodu i treści |
+|---|---|---|---|
+| 1. Wstęp i konwencje | PASS | PASS | Obszar niepusty spójny otwarty, D(c,r) dla skończonych dodatnich promieni; O(U) z rzeczywistej definicji AZ1-02; domknięcie i brzeg w C. |
+| 2. Funkcja całkowita | PASS | PASS | f:C→C, holomorficzność na całej C i ograniczoność z M skończonym, także M=0. |
+| 3. Liouville | PASS | PASS | R_U(0)=∞ dla U=C, rozwinięcie obowiązuje na całej C. Dla dowolnego całkowitego n≥1, oszacowanie na otwartym kole D(0,r) dla każdego skończonego r>0; a_n niezależne od r, M/r^n→0. Konwencje n=0 i z=0 poprzedzają szereg; pozostaje a_0=f(0). |
+| 4. ZTA | PASS | PASS | Poprawny kanoniczny właściciel AZ1-03. Nie twierdzi się, że jego wcześniejszy dowód używa Liouville'a; jedynie wskazano klasyczne zastosowanie. |
+| 5. Moduł i ekstrema | PASS | PASS | Moduł funkcji dla dowolnego A⊂C, z∈A; ograniczoność i maksimum globalne na A. Dla otwartego U lokalne ekstrema przez koło; nierówności nieostre. Definicje obejmują domknięcie i brzeg. |
+| 6. Mocna zasada maksimum | PASS | PASS | Przy f(c)=0 koło zer i identyczność; przy f(c)≠0 normalizacja g holomorficzna na U, |g|≤1 na D(c,r), s=r/2 zapewnia domknięcie w kole. Wartość średnia AZ1-08, rzeczywista część całki składowej, nieujemna ciągła H; dodatnia wartość daje domknięty przedział dodatniej długości także przy końcu. Re g=1 i |g|≤1 dają Im g=0. Punkty c+s exp(i/j) należą do okręgu, różne od c+s przez kryterium okresowości AZ1-03, zbieżne przez ciągłość. Punkt skupienia wewnątrz U; identyczność daje g=1 i f=f(c). |
+| 7. Słaba zasada maksimum | PASS | PASS | Globalne maksimum byłoby lokalnym w otwartym U. Dodatkowe ograniczenie zapewnia skończone supremum; równość w punkcie wykluczona. |
+| 8. Maksimum na brzegu | PASS | PASS | Niepusty ograniczony obszar, ciągłość na domknięciu, holomorficzność ograniczenia. Domknięcie zwarte, brzeg domknięty i niepusty z argumentu otwartości/domkniętości w spójnej C. Ciągły moduł osiąga maksima. Maksymalizator na brzegu daje równość; wewnątrz stałość na U, ciąg punktów U dla każdego p z domknięcia i ciągłość dają stałość na domknięciu. |
+| 9. Minimum modułu | PASS | PASS | Lokalne minimum z f(c)≠0 gwarantuje brak zer na całym D(c,r). Ograniczenie holomorficzne, jego odwrotność dobrze określona na kole, odwrócenie dodatniej nierówności poprawne. Maksimum na kole daje stałość odwrotności, identyczność rozszerza stałość f na U. |
+| 10. Uwaga o zerze | PASS | PASS | Moduł nieujemny, zero oznacza minimum bez wniosku o stałości. |
+| 11. Minimum na brzegu i uwaga | PASS | PASS | Zwartość i niepustość jak w maksimum. Jeśli minimizer wewnątrz, f(c)≠0 i zasada minimum daje stałość; ciągłość na domknięciu. Zera na brzegu dozwolone, wówczas oba minima 0. Nie tworzy się 1/f na brzegu. |
+| 12. Definicja otwartości | PASS | PASS | GT-03: otwartość obrazów w przeciwdziedzinie C; A otwarty względnie w otwartym U iff A otwarty w C. Brak wymogu surjektywności/ciągłości w definicji. |
+| 13. Twierdzenie o odwzorowaniu otwartym | PASS | PASS | A puste rozliczone; dowolne w∈f(A), c∈A z f(c)=w. Niestałość na obszarze wyklucza stałość na dowolnym kole przy c przez identyczność. f|_A holomorficzna, A otwarty, nie musi być spójny. Zastosowano dokładnie hipotezy lokalnej postaci i wniosku AZ1-09: W⊂A i D(w,ε)=f(W)⊂f(A), więc każdy w wewnętrzny. |
+| 14. Niespójne U | PASS | PASS | Składowe niepuste, maksymalne spójne, otwarte według AZ1-09, pokrywają U. Ograniczenie do każdej składowej niestałe daje otwartość, obrazy A∩V otwarte i ich suma to f(A). Stałość na jednej składowej daje nieotwarty obraz jednopunktowy tej otwartej składowej. Puste U spełnia oba warunki w sposób pusty. |
+| 15. Lokalna odwrotność i różnowartościowość | PASS | PASS | U otwarty, f∈O(U), c∈U ustalone; f'(c)≠0 zapewnia lokalną holomorficzną odwrotność, równoważne lokalnej różnowartościowości w otwartym otoczeniu zawartym w U. Otwartość nie wymaga pochodnej niezerowej wszędzie. |
+
+Nie wykryto defektu wymagającego zmiany TeX. Sprawdzono rzeczywiste tezy AZ1-09 o promieniu Taylora, oszacowaniach współczynników i lokalnej liczbie przeciwobrazów, AZ1-08 o wartości średniej oraz AZ1-03 o wykładniczej; wszystkie osiem źródeł identyczne z repair-01. GT-03 zgodny z ITER6 e4eb58632b4201b49f5bb677aa0f0ead335a2c71. Statyka PASS: 9 etykiet, 7 środowisk proof, 7 lokalnych i 18 kwalifikowanych wystąpień (16 różnych kwalifikowanych celów); brak brakujących celów, przyszłych lokalnych celów, kolizji z ośmioma sprawdzonymi plikami oraz błędów zagnieżdżenia.
+
+Pierwsza czysta stabilizacja 15/15, R3 15/15 i S3 15/15. Bez zmian źródła, przykładów, aktywacji, CI, formalnych awansów i zmian ITER6. Pełny semantyczny skan archiwów oraz wykonawczy resolver pozostają otwarte. Następnie druga odrębna czysta stabilizacja 15 grup.

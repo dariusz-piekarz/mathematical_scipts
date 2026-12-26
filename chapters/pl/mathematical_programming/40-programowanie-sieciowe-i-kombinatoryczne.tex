@@ -1,0 +1,418 @@
+% PRMO-40
+\chapter{Programowanie sieciowe i kombinatoryczne}
+\label{prmo:ch:network-combinatorial}
+\providecommand{\atlasref}[2]{#2}
+
+W programowaniu sieciowym szczególna postać macierzy
+ograniczeń często sprawia, że relaksacja liniowa ma
+całkowite wierzchołki. W tym rozdziale badamy
+sformułowania LP oraz certyfikaty optymalności;
+algorytmy grafowe, dowody ich poprawności i analizę
+złożoności pozostawiamy odpowiednim rozdziałom
+teorii grafów.
+
+\section{Całkowita unimodularność i wierzchołki}
+
+Macierz rzeczywistą \(A\) nazywamy całkowicie
+unimodularną, jeżeli wyznacznik każdej jej kwadratowej
+podmacierzy należy do \(\{-1,0,1\}\).
+W szczególności wszystkie elementy \(A\) należą do
+\(\{-1,0,1\}\). Definicja jest zgodna z używaną w
+\atlasref{GRF-09::thm:tg-incidence-tu}{GRF-09: twierdzeniu o całkowitej unimodularności macierzy incydencji}.
+
+\begin{twierdzenie}[Całkowitość wierzchołków wielościanu]
+\label{prmo:thm:tu-integrality}
+Niech \(A\in\mathbb R^{m\times n}\) będzie całkowicie
+unimodularna, a \(b\in\mathbb Z^m\). Każdy punkt
+ekstremalny wielościanu \(P=\{x:Ax\leq b\}\)
+jest całkowity. Jeżeli \(P\) jest niepusty i ograniczony,
+każda liniowa funkcja celu osiąga minimum
+w pewnym punkcie całkowitym.
+\end{twierdzenie}
+\begin{proof}
+Dla punktu ekstremalnego \(x_*\) wiersze odpowiadające
+aktywnym nierównościom rozpinają \(\mathbb R^n\)
+(zob. \atlasref{GWY-10::gwy:thm:vertex-active-rank}{GWY-10: kryterium wierzchołka przez rząd aktywnych ograniczeń}).
+Wybieramy \(n\) liniowo niezależnych wierszy i tworzymy
+kwadratową macierz \(M\) z odpowiadającym wektorem
+prawych stron \(b_M\).
+Mamy \(Mx_*=b_M\) oraz \(\det M\ne0\).
+Z całkowitej unimodularności \(\det M=\pm1\), a wzory
+Cramera (wszystkie współczynniki i prawe strony całkowite)
+dają \(x_*\in\mathbb Z^n\).
+Gdy \(P\) jest niepusty i ograniczony, stanowi otoczkę
+wypukłą skończenie wielu wierzchołków
+(\atlasref{GWY-10::gwy:cor:polytope-vertices}{GWY-10: reprezentacja politopu przez wierzchołki}).
+Minimum funkcji liniowej na takiej otoczce jest
+najmniejszą wartością w wierzchołkach, które są całkowite.
+\end{proof}
+
+\begin{stwierdzenie}[Zachowanie własności przy zmianie opisu]
+\label{prmo:prop:tu-bounds}
+Jeśli \(A\) jest całkowicie unimodularna, to macierz
+\[
+ \begin{pmatrix}A\\-A\\I_n\\-I_n\end{pmatrix}
+\]
+również jest całkowicie unimodularna.
+\end{stwierdzenie}
+\begin{proof}
+Niech \(M\) będzie kwadratową podmacierzą powyższej
+macierzy. Jeśli zawiera wiersz pochodzący z \(I_n\)
+lub \(-I_n\), to w tym wierszu jest co najwyżej jeden
+niezerowy element o wartości \(\pm1\).
+W przypadku wiersza zerowego wyznacznik jest zerowy;
+w przeciwnym razie rozwijamy wyznacznik względem
+tego wiersza, sprowadzając się do mniejszej podmacierzy.
+Powtarzamy, aż pozostaną tylko wiersze \(A\) lub \(-A\).
+Zmieniając znaki odpowiednich wierszy, otrzymujemy
+podmacierz \(A\), chyba że występują powtórzone wiersze;
+w tym przypadku wyznacznik wynosi zero. W obu przypadkach
+otrzymujemy wartość z \(\{-1,0,1\}\).
+Dla pustej macierzy wyznacznik wynosi jeden.
+\end{proof}
+
+Zatem przy całkowitych \(b,\ell,u\) zbiór
+\(\{x:Ax=b,\ \ell\leq x\leq u\}\),
+o ile jest niepusty, ma całkowite wierzchołki.
+Nie oznacza to, że każdy dopuszczalny punkt jest całkowity:
+kombinacje wypukłe wierzchołków mogą mieć
+współrzędne ułamkowe.
+
+\section{Przepływ o minimalnym koszcie i certyfikat potencjałów}
+
+Niech \(G=(V,E)\) będzie skończonym grafem prostym
+z ustaloną orientacją krawędzi. Dla każdej krawędzi
+\(e=(i,j)\) kolumna macierzy incydencji \(B\)
+ma wartość \(-1\) przy początku \(i\), \(+1\)
+przy końcu \(j\) i zera poza nimi. Tym samym
+\((Bx)_v\) oznacza wpływ minus wypływ w wierzchołku \(v\).
+Dla wektora bilansów \(b\in\mathbb Z^V\),
+przepustowości \(u\in\mathbb Z_{\geq0}^E\)
+i kosztów \(c\in\mathbb R^E\) zadanie przepływu
+o minimalnym koszcie ma postać
+\[
+ \min\{c^Tx:Bx=b,\ 0\leq x\leq u\}.
+\]
+Jeżeli zadanie jest dopuszczalne, ma całkowite optimum:
+macierz incydencji jest całkowicie unimodularna
+na mocy powołanego twierdzenia GRF-09, a zbiór jest
+ograniczony przez \(u\). Wprost ten wniosek zawiera
+również
+\atlasref{GRF-09::cor:tg-integral-flow-vertices}{GRF-09: całkowitość wierzchołków wielościanu przepływów}.
+
+\begin{twierdzenie}[Certyfikat LP dla przepływu]
+\label{prmo:thm:flow-lp-dual}
+Niech \(x\in\mathbb R^E\) będzie dopuszczalnym przepływem,
+\(\pi\in\mathbb R^V\), \(s\in\mathbb R^E\) spełniają
+\[
+ s\geq0,\qquad B^T\pi-s\leq c.
+\]
+Wtedy zachodzi
+\[
+ c^Tx\geq b^T\pi-u^Ts.
+\]
+Równość zachodzi wtedy i tylko wtedy, gdy
+dla każdej krawędzi
+\[
+ x_e(c_e-(B^T\pi)_e+s_e)=0,\qquad
+ s_e(u_e-x_e)=0.
+\]
+Przy dopuszczalnym zadaniu i skończonych przepustowościach
+istnieją rozwiązania \(x,\pi,s\) spełniające równość.
+\end{twierdzenie}
+\begin{proof}
+Korzystając z \(Bx=b\), zapisujemy lukę jako
+\[
+ c^Tx-b^T\pi+u^Ts=
+ (c-B^T\pi+s)^Tx+s^T(u-x).
+\]
+Oba iloczyny skalarne są sumami nieujemnych składników.
+Wynika stąd nierówność i warunek równoważny równości.
+Dla istnienia pary optymalnej wprowadzamy zmienną luzu
+\(z=u-x\geq0\). Standardowa postać ma równania
+\(Bx=b\), \(x+z=u\), koszt \(c^Tx\), zmienne \(x,z\geq0\).
+Dualność liniowa daje mnożniki \(\pi\) i \(\nu\)
+swobodne co do znaku, ograniczenia
+\(B^T\pi+\nu\leq c\), \(\nu\leq0\) i koszt
+\(b^T\pi+u^T\nu\). Po podstawieniu \(s=-\nu\)
+otrzymujemy problem dualny z tezy.
+Dopuszczalność i ograniczoność zbioru pierwotnego
+zapewniają istnienie obu optimów i równość ich wartości
+na mocy twierdzenia \ref{prmo:thm:lp-strong-duality}.
+\end{proof}
+
+Interpretacja \(\pi\) jako potencjału wierzchołków
+jest zgodna z kosztami zredukowanymi: dla krawędzi
+\(e=(i,j)\) mamy \((B^T\pi)_e=\pi_j-\pi_i\).
+Jeżeli \(0<x_e<u_e\), warunki komplementarności dają
+\(s_e=0\) i \(c_e=\pi_j-\pi_i\).
+Jeżeli \(x_e=0\), nie jest wymagana równość pierwszego
+warunku współczynników. Analogiczne kryterium za pomocą
+potencjałów w sieci residuów znajduje się w
+\atlasref{AGRF-12::thm:gw-mincost-potential}{AGRF-12: kryterium potencjałów w przepływie minimalnego kosztu}.
+Maksymalny przepływ i przekrój minimalny omawiają
+\atlasref{GRF-05::thm:tg-maxflow}{GRF-05: twierdzenie o maksymalnym przepływie}
+oraz
+\atlasref{AGRF-11::thm:tg-flow-certificate}{AGRF-11: certyfikat przepływowy}.
+Algorytmiczne dowody pozostają w tych rozdziałach.
+
+\section{Transport, przydział i skojarzenia}
+
+Dla \(a\in\mathbb Z_{\geq0}^m\), \(b\in\mathbb Z_{\geq0}^n\)
+o równych sumach, macierzy kosztów \(C\in\mathbb R^{m\times n}\)
+rozważmy zadanie transportowe
+\[
+ \begin{aligned}
+ \min_{X=(x_{ij})}\quad&\sum_{i,j}c_{ij}x_{ij},\\
+ \text{przy}\quad&\sum_jx_{ij}=a_i,\quad
+ \sum_ix_{ij}=b_j,\quad x_{ij}\geq0 .
+ \end{aligned}
+\]
+Zakresy sum: \(1\leq i\leq m\), \(1\leq j\leq n\).
+W pełnym grafie dwudzielnym orientujemy każdą
+krawędź od dostawcy do odbiorcy. Mnożąc równania
+dostaw przez \(-1\), dostajemy macierz incydencji
+i bilans \((-a,b)\) zgodny z konwencją wpływ minus wypływ.
+Każdy \(x_{ij}\leq a_i\), więc zbiór jest ograniczony.
+Wynika stąd całkowitość wierzchołków i istnienie
+całkowitego optimum przy dopuszczalności.
+
+\begin{wniosek}[Relaksacja przydziału jest dokładna]
+\label{prmo:cor:assignment-integrality}
+Dla pełnego przydziału \(m=n\), \(a_i=b_j=1\),
+wierzchołki wielościanu macierzy podwójnie stochastycznych
+są dokładnie macierzami permutacji. Każda liniowa
+funkcja celu ma optimum będące macierzą permutacji.
+\end{wniosek}
+\begin{proof}
+Z transportowego modelu incydencyjnego wszystkie
+wierzchołki są całkowite. Nieujemna całkowita macierz
+o sumach wszystkich wierszy i kolumn równych jeden
+ma dokładnie jedną jedynkę w każdym wierszu i kolumnie,
+czyli jest macierzą permutacji.
+Odwrotnie, jeśli macierz permutacji jest średnią
+dwóch macierzy podwójnie stochastycznych, to w miejscach
+jej zer obie macierze średniej mają zera z nieujemności,
+a sumy wierszy wymuszają jedynki w pozostałych miejscach.
+Obie macierze są więc równe permutacji, co dowodzi
+ekstremalności. Niepusty zbiór macierzy podwójnie
+stochastycznych jest zwarty, wobec czego liniowy koszt
+osiąga optimum w wierzchołku.
+\end{proof}
+
+Dualność LP dla przydziału daje mnożniki
+\(\alpha_i,\beta_j\in\mathbb R\) z warunkami
+\(\alpha_i+\beta_j\leq c_{ij}\), a dolna granica
+wynosi \(\sum_i\alpha_i+\sum_j\beta_j\).
+Warunek równości na pozycjach wybranego przydziału
+jest dokładnie certyfikatem
+\atlasref{AGRF-10::lem:gw-assignment-dual}{AGRF-10: certyfikat przydziału przez etykiety dualne}.
+Algorytm węgierski znajduje takie etykiety i przydział;
+zob. \atlasref{AGRF-10::thm:gw-assignment-hungarian}{AGRF-10: algorytm węgierski}.
+Jeśli pewne krawędzie są zakazane, jeżeli istnieje
+skojarzenie doskonałe, relaksacja na dozwolonych
+krawędziach nadal ma całkowite wierzchołki.
+Warunek istnienia skojarzenia w grafie dwudzielnym
+daje \atlasref{GRF-06::thm:tg-hall}{GRF-06: twierdzenie Halla}.
+
+\begin{przyklad}[Certyfikat optymalnego przydziału]
+\label{prmo:ex:assignment-certificate}
+Niech macierz kosztów będzie równa
+\[
+ C=\begin{pmatrix}2&4&5\\3&1&4\\4&5&2\end{pmatrix}.
+\]
+Przydział diagonalny ma koszt 5. Wybieramy
+\(\alpha=(2,1,2)\) i \(\beta=(0,0,0)\).
+Każda nierówność \(\alpha_i+\beta_j\leq c_{ij}\)
+jest spełniona, a suma etykiet wynosi 5.
+Koszt przydziału jest zatem identyczny z dolną granicą,
+co potwierdza jego optymalność.
+\end{przyklad}
+
+Dla ogólnego grafu nieskierowanego relaksacja skojarzeń
+\[
+ x_e\geq0,\qquad\sum_{e\ni v}x_e\leq1
+                       \quad(v\in V)
+\]
+nie musi mieć całkowitych wierzchołków.
+Na trójkącie trzy krawędzie o wartości \(1/2\) spełniają
+te nierówności i dają sumę \(3/2\), podczas gdy żadne
+skojarzenie nie ma więcej niż jednej krawędzi.
+Jeśli \(S\subseteq V\) ma nieparzystą liczność,
+to dla skojarzenia zachodzi poprawna nierówność
+\[
+ \sum_{e\in E(S)}x_e\leq\frac{|S|-1}{2},
+\]
+gdzie \(E(S)\) jest zbiorem krawędzi o obu końcach w \(S\).
+Każda wybrana krawędź pokrywa dwa różne wierzchołki,
+a żaden wierzchołek nie jest pokrywany dwukrotnie.
+Nierówności stopnia i nieparzystych podzbiorów
+są istotne w ogólnych sformułowaniach skojarzeń.
+Strukturę skojarzeń doskonałych w grafach ogólnych
+rozwija \atlasref{GRF-07::thm:gw-tutte-perfect}{GRF-07: twierdzenie Tuttego o skojarzeniach doskonałych}.
+
+\section{Najkrótsza droga jako certyfikowane LP}
+
+Niech \(G\) będzie skończonym grafem zorientowanym
+o nieujemnych kosztach krawędzi \(c_e\), a \(s,t\)
+różnymi wierzchołkami. Załóżmy, że wszystkie wierzchołki
+są osiągalne z \(s\). Rozważmy problem
+\[
+ \min\{c^Tx: Bx=e_t-e_s,\ x\geq0\},
+\]
+gdzie \(e_t,e_s\) są wektorami bazy kanonicznej
+\(\mathbb R^V\). Ograniczenia wyrażają transport
+jednej jednostki z \(s\) do \(t\).
+
+\begin{twierdzenie}[Dualny certyfikat najkrótszej drogi]
+\label{prmo:thm:shortest-path-lp}
+Niech \(d(v)\) oznacza najmniejszy koszt drogi z \(s\)
+do \(v\), a \(d(s)=0\).
+Wtedy powyższy problem LP ma optimum równe \(d(t)\),
+a wektor potencjałów \(\pi_v=d(v)\) jest dopuszczalny
+w jego problemie dualnym
+\[
+ \max\{\pi_t-\pi_s:\pi_j-\pi_i\leq c_{ij}
+                                      \ ((i,j)\in E)\}.
+\]
+\end{twierdzenie}
+\begin{proof}
+Nieujemność kosztów pozwala usunąć cykle z tras
+bez zwiększania kosztu, więc minimum jest osiągnięte
+przez jedną ze skończenie wielu dróg prostych.
+Wektor indykatorowy najkrótszej drogi z \(s\) do \(t\)
+jest dopuszczalnym przepływem o koszcie \(d(t)\).
+Dla krawędzi \((i,j)\) można dołączyć ją do drogi
+z \(s\) do \(i\), a ewentualne cykle usunąć. Stąd
+\(d(j)\leq d(i)+c_{ij}\), czyli \(B^T\pi\leq c\).
+Dla dowolnego dopuszczalnego przepływu \(x\)
+mamy z nieujemności współrzędnych
+\[
+ c^Tx\geq\pi^TBx=\pi^T(e_t-e_s)=d(t).
+\]
+Oba ograniczenia dają optimum. Problem dualny ma
+wskazaną postać z dualności standardowego LP.
+\end{proof}
+
+Wniosek nie zastępuje algorytmu obliczania odległości.
+Dla nieujemnych wag odpowiednie wyniki algorytmiczne
+znajdują się w
+\atlasref{AGRF-07::thm:tg-weighted-dijkstra}{AGRF-07: twierdzeniu o algorytmie Dijkstry}.
+Dla minimalnych drzew rozpinających podstawowym
+certyfikatem jest kryterium wymiany krawędzi
+\atlasref{AGRF-09::thm:tg-mst-certificate}{AGRF-09: certyfikat minimalnego drzewa rozpinającego}.
+Ogólniejsze struktury zachłanne omawia
+\atlasref{AGRF-13::thm:gw-matroid-greedy}{AGRF-13: twierdzenie o algorytmie zachłannym dla matroidów}.
+Nie każdy dyskretny problem grafowy ma jednak tak
+silną relaksację LP, a ogólne problemy kombinatoryczne
+mogą być NP-trudne; przykłady i redukcje są w rozdziale
+\atlasref{AGRF-14::thm:gw-hard-independent-cover}{AGRF-14: trudność zbioru niezależnego i pokrycia wierzchołkowego}.
+
+\section{Programowanie dynamiczne w zadaniu statycznym}
+
+Programowanie dynamiczne nie musi dotyczyć ewolucji
+fizycznego systemu. W problemie statycznym możemy
+wprowadzić sztuczne etapy decyzji i stan opisujący
+pozostały zasób. Jest to mechanizm rekurencji
+optymalnej wartości, analogiczny do
+\atlasref{TS-19::thm:ts19-discrete}{TS-19: rekurencji Bellmana},
+lecz tutaj przedstawiamy skończoną konstrukcję
+kombinatoryczną.
+
+Niech \(n\geq1\), pojemność plecaka \(W\in\mathbb Z_{\geq0}\),
+wagi \(w_i\in\mathbb Z_{>0}\) i wartości
+\(v_i\in\mathbb R\). Zadanie maksymalizuje
+\(\sum_{i=1}^n v_i x_i\) przy
+\(\sum_{i=1}^n w_i x_i\leq W\), \(x_i\in\{0,1\}\).
+Niech \(F_i(c)\) oznacza maksimum uzyskane
+z pierwszych \(i\) przedmiotów przy pojemności
+\(c\in\{0,\ldots,W\}\), gdzie \(0\leq i\leq n\).
+
+\begin{twierdzenie}[Rekurencja plecakowa]
+\label{prmo:thm:knapsack-dp}
+Wartości optymalne spełniają \(F_0(c)=0\) oraz,
+dla \(1\leq i\leq n\),
+\[
+ F_i(c)=\begin{cases}
+ F_{i-1}(c),&c<w_i,\\
+ \max\{F_{i-1}(c),\ v_i+F_{i-1}(c-w_i)\},&c\geq w_i.
+ \end{cases}
+\]
+Optymalna wartość zadania wynosi \(F_n(W)\).
+Tablicę można obliczyć przy \(O(n(W+1))\) operacjach
+arytmetycznych i porównaniach.
+\end{twierdzenie}
+\begin{proof}
+Bez przedmiotów jedyny wybór jest pusty i ma wartość zero.
+Dla \(i\geq1\) każde rozwiązanie nie wybiera przedmiotu
+\(i\) lub go wybiera. W pierwszym przypadku maksymalna
+wartość wynosi \(F_{i-1}(c)\).
+W drugim przypadku, dopuszczalnym tylko dla \(c\geq w_i\),
+pozostałe przedmioty mają dostępną pojemność \(c-w_i\),
+więc maksymalna wartość wynosi \(v_i+F_{i-1}(c-w_i)\).
+Obie wartości są osiągalne przez optymalne rozwiązania
+odpowiednich skończonych podproblemów.
+Stąd rekurencja; przez indukcję względem \(i\) obliczamy
+wszystkie wartości. Wiersz tablicy ma \(W+1\) elementów,
+każdy wymaga co najwyżej jednej operacji dodawania
+i porównania, zatem łącznie \(n(W+1)\) pozycji.
+\end{proof}
+
+Wielkość \(W\) może być wykładnicza względem liczby bitów
+jego zapisu; algorytm jest pseudowielomianowy, a nie
+wielomianowy w długości zapisu wszystkich danych.
+
+\begin{przyklad}[Tablica pojemności]
+\label{prmo:ex:knapsack-dp}
+Niech \(W=4\), \(w=(3,2)\), \(v=(5,3)\), jak
+w przykładzie \ref{prmo:ex:bb-knapsack}.
+Kolejne wiersze tablicy to
+\[
+ \begin{array}{c|rrrrr}
+ c&0&1&2&3&4\\\hline
+ F_0(c)&0&0&0&0&0\\
+ F_1(c)&0&0&0&5&5\\
+ F_2(c)&0&0&3&5&5
+ \end{array}
+\]
+stąd optimum równe 5. Odtworzenie rozwiązania
+następuje od \(F_2(4)\): maksimum osiąga wariant
+bez drugiego przedmiotu, zaś \(F_1(4)=5\) pochodzi
+z wybrania pierwszego.
+\end{przyklad}
+
+\begin{center}
+\begin{minipage}{0.94\linewidth}
+\centering
+\begin{tikzpicture}[x=1.13cm,y=.75cm,every node/.style={font=\small}]
+ \foreach \c in {0,...,4}{
+  \node at (\c,1.8) {$\c$};
+ }
+ \node[left] at (-.25,1) {$F_0$};
+ \node[left] at (-.25,0) {$F_1$};
+ \node[left] at (-.25,-1) {$F_2$};
+ \foreach \c/\v in {0/0,1/0,2/0,3/0,4/0}{
+  \node[draw,minimum width=.75cm,minimum height=.48cm] (a\c) at (\c,1) {\v};
+ }
+ \foreach \c/\v in {0/0,1/0,2/0,3/5,4/5}{
+  \node[draw,minimum width=.75cm,minimum height=.48cm] (b\c) at (\c,0) {\v};
+ }
+ \foreach \c/\v in {0/0,1/0,2/3,3/5,4/5}{
+  \node[draw,minimum width=.75cm,minimum height=.48cm] (d\c) at (\c,-1) {\v};
+ }
+ \draw[blue,thick,->] (d4) -- (b4);
+ \draw[blue,thick,->] (b4) -- (a1);
+ \node[blue,right] at (4.45,-.5) {bez 2};
+\end{tikzpicture}
+
+Odtworzenie decyzji z tablicy dynamicznej: od stanu
+\((2,4)\) do \((1,4)\) (pominięcie drugiego przedmiotu),
+a następnie do \((0,1)\) (wybranie pierwszego).
+\end{minipage}
+\end{center}
+
+Programowanie dynamiczne, relaksacje LP oraz metoda
+podziału i ograniczeń stanowią trzy różne drogi do
+certyfikatu optymalności. Wybór metody zależy od struktury
+zadania, rozmiaru przestrzeni stanów i tego,
+czy relaksacja zachowuje całkowitość.
