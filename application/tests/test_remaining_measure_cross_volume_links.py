@@ -30,6 +30,7 @@ EXPECTED = {
     "ME-24": {"LA-12::thm:lin12-cauchy-schwarz"},
     "GMT-16": {'ME-16::thm:complete-measures-16', 'RTPC-27::rtpc:ch:vector-measures-comparison', 'PDE-07::sec:pde7-def', 'ME-21::thm:riesz-complex-21', 'RTPC-03::ma1:thm:bv-banach', 'DT-03::def:distribution19', 'PDE-07::def:pde7-derivative', 'ME-16::it:thm:stieltjes-signed-bv', 'PDE-09::def:pde9-Wkp', 'ME-18::thm:RN-sigfin-18', 'ME-17::ex:cantor-measure-17'},
     "GMT-18": {'DG-11::ch:metryka-riemannowska', 'RTPC-16::rtpc:def:pfeffer-r'},
+    "GMT-26": {"ME-12::thm:fubini-12", "ME-18::cor:RN-lebesgue-sum-18", "ME-08::thm:fatou"},
     "GMT-25": {"ME-20::thm:lch-secondcountable-radon-20"},
     "GMT-24": {"DG-10::thm:stokes-formy", "ME-21::thm:riesz-complex-21", "ME-18::thm:RN-complex-18"},
     "GMT-23": {'RTPC-27::rtpc:ch:vector-measures-comparison', 'RTPC-28::rtpc:ex:BV-gradient-polar', 'GWY-17::gwy:thm:brunn-minkowski', 'DG-15::thm:sard', 'GWY-14::gwy:def:hausdorff-metric'},
@@ -44,7 +45,7 @@ class RemainingMeasureCrossVolumeLinks(unittest.TestCase):
                       "AM1-33::ma1:thm:parameter-differentiation": "AM1-33"}
         required = {(canonical_owner(src), lab, am1_owners.get(lab, canonical_owner(lab.split("::", 1)[0])))
                     for src, labels in EXPECTED.items() for lab in labels}
-        self.assertEqual(len(required), 43)
+        self.assertEqual(len(required), 46)
         wanted = {canonical_owner(src) for src in EXPECTED} | {dst for _, _, dst in required}
         catalog = json.loads((ROOT / "catalog/books.json").read_text(encoding="utf-8"))
         with tempfile.TemporaryDirectory() as temp:
