@@ -3473,3 +3473,10 @@ Raport `audits/complex_analysis_i/2026-12-26-AZ1-46-preparation-part3.md`. Baza 
 Raport `audits/complex_analysis_i/2026-12-26-AZ1-46-audyt-naprawczy.md`. Baza `fbb6548d1055f94c3c749df3d9b5a3e0a0de2a44`, rodzic `59c7249ce2f72e6c6d3209feebf3f48fb98906ee`; zachowano niezwiązane zmiany standardów i infrastruktury CI/testów. Szkic `20a4a484dc478a975ac22abb8c70333ffe2070d9` → `6a1ce735cc4dcc955a43515e93f1ad27577a19c7` (1395 wierszy). Odczyt 3/3 sekcji, 15/15 jednostek numerowanych, 11/11 dowodów oraz tekstu ciągłego. Uzupełniono notację (L∞, ślad, Poisson, macierze), jawne hipotezy, rachunek ważony i uzasadnienia przy przejściach granicznych; bez zmiany głównych twierdzeń i bez nowych przykładów. 53/53 źródeł i 4/4 narzędzi zgodnych, 22/22 etykiety zachowane, 31/31 kwalifikowanych i 20/20 lokalnych odsyłaczy; skaner 0 kandydatów, self-test PASS; aktualne M/E właścicieli odczytane, bez zmian rejestrów. 49/50 aktywnych, brak CI/PDF i formalnego odbioru. Audyt naprawczy zakończony.
 
 **AZ1-46 — Następnie:** jeden wspólny E3/DG-01 pełnego rozdziału, potem R3/S3.
+
+
+### 26.12.2026 — AZ1-46: wspólny E3/DG-01
+
+Raport `audits/complex_analysis_i/2026-12-26-AZ1-46-E3-DG01.md`. Baza `7c802987fce03eef9be131c2708dd1935c688612`, rodzic `a7002d6d220bef13a5068003e4a52196bc92c122` (niezwiązana delta ME-02 i infrastruktury zachowana), niezmienione źródło `6a1ce735cc4dcc955a43515e93f1ad27577a19c7`; niezwiązana delta HA-24 zachowana. Pełny odczyt merytoryczny: E3 — 2/2 tekstowe przykłady/kontrprzykłady i rachunki wewnątrz dowodów; DG-01 — 3/3 sekcje, 15/15 jednostek numerowanych, 11/11 dowodów i tekst ciągły. Dodatkowe celowane próby orientacji Grama i ważonego Greena zgodne; brak zmian źródła. Wykorzystano zgodne dowody statyczne 51/51 odsyłaczy i 22/22 etykiet; aktualne rejestry właścicieli bez zmian M/E. Nie nadano formalnych statusów przed DK-01 i CI/PDF; nadal 49/50 aktywnych.
+
+**AZ1-46 — Następnie:** jeden wspólny R3/S3 całego rozdziału (DK-01), potem odbiór techniczny.
