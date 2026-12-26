@@ -1,0 +1,5 @@
+# GMET11 — odbiór techniczny
+
+Dokładne źródło produkcyjne af5220bd35ea2f064f781fbaca8d42df8e1e3a0d, blob c6fd10f81ba6fb07be7c428177b6ccce0ac50b2e. Metric geometry 52024932760, canonical 52024932753, notation 52024932813, router1/3 52024932909, full app 52025847230 SUCCESS. Pełny app na późniejszym dokładnym źródle 3c5e1e17ab5f158adb9c2c3f1ecf6634bd7de64c, blob rozdziału identyczny. Artefakt GMET-PDF 17941544938, ZIP SHA256 2ff2300e84b859a62cb6c74012c19728abc618956a5322ac098465ae5d420b47 zgodny z metadanymi. PDF SHA256 3833008a4f992bcbb2806bdd389e18a4fc39ae001e46e484a4d22b03c45d9862, 74 stron, 199 linków wszystkie poprawne, 57 zakładek; strony fizyczne 70–74 wyrenderowane i obejrzane, log czysty. Bez częściowego PDF na polecenie użytkownika.
+
+Własny pełny test aplikacji 52024932750 został anulowany w kolejce. Zamiast przedstawiać go jako sukces, użyto pełnego testu późniejszego źródła GMET-12 52025847230 (SUCCESS), które zawiera bajtowo identyczny rozdział GMET-11 i jego test Reader. Dedykowany skład, notation, canonical i router są z dokładnego pierwotnego źródła GMET-11.
