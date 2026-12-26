@@ -1,0 +1,556 @@
+% GMET-06
+\chapter{Rzuty metryczne, centra zbiorów i barycentra}
+\label{gmet:ch:centers-barycenters}
+\providecommand{\atlasref}[2]{#2}
+
+W poprzednim rozdziale badaliśmy punkty środkowe pary punktów.
+Teraz rozważamy wybór punktów najbliższych zbiorowi, najmniejszych
+kul zawierających zbiór oraz minimizatorów średniej kwadratowej
+odległości. W przestrzeni metrycznej te trzy problemy są odrębne.
+Rzut metryczny w przestrzeniach Hilberta omawiano w
+\atlasref{FA-13::thm:projection-convex13}{FA-13},
+zaś rzut na zbiory wypukłe w przestrzeniach euklidesowych w
+\atlasref{GWY-04::gwy:thm:metric-projection}{GWY-04}.
+Tutaj nie zakładamy z góry istnienia iloczynu skalarnego.
+
+\section{Punkty najbliższe i rzut metryczny}
+\begin{definicja}[Odległość od zbioru i zbiór rzutów]
+\label{gmet:def:metric-projection}
+Niech $(X,d_X)$ będzie przestrzenią metryczną i
+$A\subseteq X$ niepustym zbiorem.
+Dla $x\in X$ definiujemy odległość od $A$ oraz zbiór
+najbliższych punktów przez
+\[
+ d_X(x,A)=\inf_{a\in A}d_X(x,a),\qquad
+ P_A(x)=\{a\in A:d_X(x,a)=d_X(x,A)\}.
+\]
+Jeżeli dla każdego $x\in X$ zbiór $P_A(x)$ jest jednoelementowy,
+mówimy, że $A$ jest zbiorem Czebyszewa, i oznaczamy
+jedyny punkt przez $p_A(x)$. Wtedy $p_A:X\to A$ nazywamy
+rzutem metrycznym na $A$.
+Zbiór $A$ nazywamy proksyminalnym, jeżeli $P_A(x)\ne\varnothing$
+dla każdego $x\in X$.
+\end{definicja}
+
+\begin{lemat}[Ciągłość odległości od zbioru]
+\label{gmet:lem:distance-set}
+Funkcja $x\mapsto d_X(x,A)$ jest $1$-Lipschitzowska.
+Dla $a\in A$ mamy $P_A(a)=\{a\}$, a
+$d_X(x,A)=0$ wtedy i tylko wtedy, gdy $x\in\overline A$.
+Jeżeli $A$ jest proksyminalny, to jest domknięty.
+\end{lemat}
+\begin{proof}
+Dla wszystkich $x,y\in X$ i $a\in A$ nierówność trójkąta daje
+$d_X(x,a)\le d_X(x,y)+d_X(y,a)$. Biorąc kres dolny
+względem $a\in A$, otrzymujemy
+$d_X(x,A)\le d_X(x,y)+d_X(y,A)$.
+Zamiana $x$ z $y$ daje
+$|d_X(x,A)-d_X(y,A)|\le d_X(x,y)$.
+Dla $a\in A$ odległość od $A$ wynosi zero i tylko
+sam punkt $a$ ma zerową odległość od $a$.
+Równość $d_X(x,A)=0$ oznacza dokładnie, że każda otwarta
+kula o środku $x$ przecina $A$, czyli $x\in\overline A$.
+Jeżeli $A$ jest proksyminalny, dla każdego $x\in\overline A$
+istnieje $a\in P_A(x)$, skąd $d_X(x,a)=0$ i $x=a\in A$.
+Zatem $\overline A=A$.
+\end{proof}
+
+\begin{twierdzenie}[Istnienie rzutu w przestrzeni właściwej]
+\label{gmet:thm:proper-projection}
+W przestrzeni właściwej każdy niepusty domknięty zbiór
+$A\subseteq X$ jest proksyminalny, a każdy zbiór $P_A(x)$
+jest zwarty.
+Jeżeli dodatkowo $A$ jest zbiorem Czebyszewa,
+to $p_A:X\to A$ jest ciągły.
+\end{twierdzenie}
+\begin{proof}
+Wybierzmy $a_0\in A$. Dla każdego $x\in X$ zbiór
+$A\cap\overline B_X(x,d_X(x,a_0))$ jest niepusty
+i zwarty na mocy właściwości i domkniętości.
+Funkcja $a\mapsto d_X(x,a)$ jest ciągła, więc osiąga
+na nim minimum. Poza kulą wartości są większe niż
+$d_X(x,a_0)$, zatem minimum jest globalne.
+Zbiór $P_A(x)$ jest domkniętym podzbiorem tej zwartej kuli,
+więc jest zwarty.
+
+Jeżeli $A$ jest zbiorem Czebyszewa, niech $x_n\to x$.
+Punkty $p_n=p_A(x_n)$ spełniają
+\[
+ d_X(x,p_n)\le d_X(x,x_n)+d_X(x_n,A)
+ \le 2d_X(x,x_n)+d_X(x,A).
+\]
+Zatem wszystkie leżą w pewnej zwartej kuli.
+Każdy zbieżny podciąg $p_{n_k}\to p$ ma granicę w $A$
+i z ciągłości odległości (Lemat~\ref{gmet:lem:distance-set})
+\[
+ d_X(x,p)=\lim_{k\to\infty}d_X(x_{n_k},p_{n_k})
+ =\lim_{k\to\infty}d_X(x_{n_k},A)=d_X(x,A).
+\]
+Jednoznaczność rzutu daje $p=p_A(x)$.
+Gdyby $(p_n)$ nie zbiegał do $p_A(x)$, pewien podciąg
+pozostawałby w odległości co najmniej $\varepsilon>0$ od niego.
+Zwartość kuli dałaby dalszy zbieżny podciąg, którego granicą
+nie mógłby być $p_A(x)$, wbrew wykazanemu warunkowi.
+\end{proof}
+
+\begin{przyklad}[Domkniętość i zupełność nie wystarczają]
+\label{gmet:ex:projection-failure}
+W przestrzeni Hilberta $X=\ell^2(\mathbb N)$ oznaczamy
+przez $e_n$ wektor $n$-tej współrzędnej.
+Zbiór $A=\{(1+1/n)e_n:n\ge1\}$ jest domknięty:
+odległości między różnymi jego punktami wynoszą
+\[
+ \sqrt{(1+1/n)^2+(1+1/m)^2}>\sqrt2\quad(n\ne m),
+\]
+więc zbieżny ciąg punktów $A$ jest od pewnego miejsca stały.
+Jednocześnie $d_X(0,A)=1$ i żaden punkt $A$ nie osiąga
+tej odległości. Otrzymujemy $P_A(0)=\varnothing$,
+choć $X$ jest zupełna, a $A$ domknięty i ograniczony.
+W $\mathbb R$ zbiór $\{-1,1\}$ jest natomiast zwarty,
+lecz zbiór rzutów punktu $0$ ma dwa elementy.
+\end{przyklad}
+
+\begin{definicja}[Zbiory geodezyjnie wypukłe]
+\label{gmet:def:geodesic-convex}
+W przestrzeni geodezyjnej $(X,d_X)$ zbiór $C\subseteq X$
+nazywamy geodezyjnie wypukłym, jeżeli dla każdej pary
+jego punktów każdy odcinek geodezyjny między nimi
+jest zawarty w $C$. W słabszym warunku wystarcza istnienie
+jednego takiego odcinka. Gdy geodezyjne są jednoznaczne,
+oba warunki są równoważne.
+\end{definicja}
+
+\begin{twierdzenie}[Rzut na zbiór wypukły w przestrzeni jednostajnie wypukłej]
+\label{gmet:thm:uniform-convex-projection}
+Niech $E$ będzie jednostajnie wypukłą przestrzenią Banacha,
+a $C\subseteq E$ niepustym domkniętym zbiorem wypukłym.
+Dla każdego $x\in E$ istnieje dokładnie jeden rzut
+metryczny na $C$. Każdy ciąg minimalizujący odległość
+od ustalonego $x$ zbiega do tego rzutu w normie.
+Odwzorowanie $p_C:E\to C$ jest ciągłe.
+\end{twierdzenie}
+\begin{proof}
+Ustalmy $x\in E$ i $r=\inf_{c\in C}\|x-c\|$.
+Wybieramy $c_n\in C$ z $\|x-c_n\|\le r+1/n$.
+Jeżeli $r=0$, ciąg zbiega do $x\in C$ i rzut jest jedyny.
+Niech $r>0$. Wykażemy, że każdy ciąg $(c_n)$ z $C$
+z $\|x-c_n\|\to r$ jest ciągiem Cauchy'ego.
+Gdyby nie, dla pewnego $\varepsilon>0$ istniałyby
+ciągi indeksów $n_k,m_k\to\infty$ z
+$\|c_{n_k}-c_{m_k}\|\ge\varepsilon$.
+Połóżmy $u_k=(c_{n_k}-x)/\|c_{n_k}-x\|$,
+$v_k=(c_{m_k}-x)/\|c_{m_k}-x\|$.
+Są to wektory jednostkowe, a
+\[
+ \|c_{n_k}-x-ru_k\|=|\|c_{n_k}-x\|-r|\to0
+\]
+i analogicznie dla $v_k$. Nierówność trójkąta daje
+$\liminf_k\|u_k-v_k\|\ge\varepsilon/r$.
+Dla dużych $k$ ich odległość jest co najmniej
+$\min\{1,\varepsilon/(2r)\}>0$.
+Z jednostajnej wypukłości istnieje $\delta>0$,
+niezależne od $k$, z
+$\|(u_k+v_k)/2\|\le1-\delta$.
+Stąd
+\[
+ \limsup_{k\to\infty}
+ \left\|\frac{c_{n_k}+c_{m_k}}2-x\right\|
+ \le r(1-\delta)<r .
+\]
+Ale średnia dwóch punktów $C$ należy do $C$,
+więc jej odległość od $x$ jest nie mniejsza niż $r$.
+Sprzeczność dowodzi własności Cauchy'ego.
+Z zupełności $E$ i domkniętości $C$ każdy taki ciąg
+ma granicę $c\in C$ z $\|c-x\|=r$.
+Dwa różne minimizatory dawałyby naprzemienny ciąg
+minimalizujący, który nie jest ciągiem Cauchy'ego.
+Rzut jest więc jedyny, a wszystkie ciągi minimalizujące
+zbiegają do niego.
+
+Jeżeli $x_n\to x$ i $p_n=p_C(x_n)$, to
+\[
+ d_E(x,C)\le\|x-p_n\|
+ \le\|x-x_n\|+d_E(x_n,C)\to d_E(x,C),
+\]
+gdzie wykorzystaliśmy ciągłość odległości od zbioru.
+Ciąg $(p_n)$ jest więc minimalizujący dla punktu $x$,
+stąd $p_n\to p_C(x)$ na mocy wykazanej własności.
+\end{proof}
+
+\begin{przyklad}[Niejednoznaczność rzutu dla normy maksimum]
+\label{gmet:ex:projection-flat}
+Weźmy $E=(\mathbb R^2,\|\cdot\|_\infty)$,
+$C=\mathbb R\times\{0\}$ oraz $x=(0,1)$.
+Dla $a\in\mathbb R$ mamy
+$d_E(x,(a,0))=\max\{|a|,1\}$, toteż
+$P_C(x)=[-1,1]\times\{0\}$, mimo wypukłości i
+domkniętości $C$ oraz właściwości $E$.
+\begin{center}
+\begin{tikzpicture}[scale=1.0]
+\draw[gray] (-2.4,0)--(2.4,0);
+\draw[dashed] (-1,0) rectangle (1,2);
+\fill[blue] (0,1) circle(2pt) node[above right]{$x$};
+\draw[blue,very thick] (-1,0)--(1,0);
+\fill[blue] (-1,0) circle(1.7pt) node[below]{$-1$};
+\fill[blue] (1,0) circle(1.7pt) node[below]{$1$};
+\node[right] at (2.1,0){$C$};
+\node at (0,-.55){$P_C(x)$};
+\end{tikzpicture}
+\end{center}
+Cały odcinek zaznaczony na niebiesko jest zbiorem
+rzutów punktu $x$; przerywany kwadrat jest kulą jednostkową
+w metryce normy maksimum o środku $x$.
+\end{przyklad}
+
+\section{Promień i centra zbiorów}
+\begin{definicja}[Promień zewnętrzny i centra]
+\label{gmet:def:circumcenter}
+Dla niepustego ograniczonego $A\subseteq X$ kładziemy
+\[
+ R_A(x)=\sup_{a\in A}d_X(x,a),\quad
+ \operatorname{rad}_X A=\inf_{x\in X}R_A(x),\quad
+ \operatorname{diam} A=\sup_{a,b\in A}d_X(a,b).
+\]
+Punkty $c\in X$, dla których $R_A(c)=\operatorname{rad}_X A$,
+nazywamy centrami zbioru $A$ w $X$.
+Ich zbiór oznaczamy $\operatorname{Cent}_X A$.
+Centrum nie musi należeć do $A$. Promień zewnętrzny
+zależy od przestrzeni otaczającej: można też minimalizować
+tylko względem punktów określonego podzbioru.
+\end{definicja}
+
+\begin{twierdzenie}[Własności promienia i istnienie centrum]
+\label{gmet:thm:circumradius}
+Dla niepustego ograniczonego $A\subseteq X$ funkcja $R_A$
+jest $1$-Lipschitzowska, a
+\[
+ \tfrac12\operatorname{diam} A\le\operatorname{rad}_X A
+ \le\operatorname{diam} A.
+\]
+Jeżeli $X$ jest przestrzenią właściwą, to $\operatorname{Cent}_X A$
+jest niepustym zbiorem zwartym, bez założenia domkniętości $A$.
+\end{twierdzenie}
+\begin{proof}
+Dla $a\in A$ mamy $d_X(x,a)\le d_X(x,y)+d_X(y,a)$.
+Przejście do supremum i zamiana $x,y$ dają
+$|R_A(x)-R_A(y)|\le d_X(x,y)$.
+Dla $a,b\in A$ i $x\in X$ nierówność trójkąta daje
+$d_X(a,b)\le 2R_A(x)$. Biorąc supremum względem pary
+$(a,b)$ i infimum względem $x$, uzyskujemy dolne oszacowanie.
+Dla dowolnego $a_0\in A$ mamy $R_A(a_0)\le\operatorname{diam} A$,
+co daje oszacowanie górne.
+
+Niech $r=\operatorname{rad}_X A$ i wybierzmy ciąg $x_n\in X$
+z $R_A(x_n)\le r+1/n$. Ponieważ $d_X(x_n,a_0)\le R_A(x_n)$,
+cały ciąg leży w zwartej kuli $\overline B_X(a_0,r+1)$.
+Wybieramy zbieżny podciąg o granicy $c$. Z ciągłości
+$R_A(c)=r$. Wszystkie centra leżą w domkniętej kuli
+$\overline B_X(a_0,r)$ i stanowią domknięty zbiór poziomicowy
+funkcji $R_A$, więc tworzą zbiór zwarty.
+\end{proof}
+
+\begin{przyklad}[Zależność centrum od przestrzeni]
+\label{gmet:ex:ambient-center}
+Niech $a=(-1,0)$, $b=(1,0)$ w płaszczyźnie euklidesowej.
+Dla $A=\{a,b\}$ promień wynosi $1$ i jedynym centrum jest
+$(0,0)$. Istotnie, nierówność trójkąta wymaga promienia
+co najmniej $1$, a przecięcie dwóch domkniętych kul jednostkowych
+o środkach $a,b$ składa się tylko z $(0,0)$.
+Jeżeli przestrzenią otaczającą jest sam zbiór $A$
+z metryką indukowaną, promień wynosi $2$ i oba punkty
+są centrami. W przestrzeni $\mathbb R^2\setminus\{(0,0)\}$
+z metryką indukowaną promień jest równy $1$ (punkty $(0,1/n)$
+dają ciąg minimalizujący), lecz nie istnieje centrum.
+\end{przyklad}
+
+W rzeczywistej przestrzeni euklidesowej skończonego wymiaru
+lepsze górne oszacowanie promienia przez średnicę daje
+twierdzenie Junga omawiane w
+\atlasref{GWY-08::gwy:thm:jung}{GWY-08}.
+W przestrzeniach ogólnych stała $1$ w oszacowaniu górnym
+jest ostra, co pokazuje Przykład~\ref{gmet:ex:ambient-center}.
+
+\begin{lemat}[Jednostajna wypukłość kuli domkniętej]
+\label{gmet:lem:uniform-ball}
+Niech $E$ będzie jednostajnie wypukłą przestrzenią normowaną.
+Dla każdego $\varepsilon\in(0,2]$ istnieje $\delta>0$ takie, że
+dla $\|u\|\le1$, $\|v\|\le1$ i $\|u-v\|\ge\varepsilon$
+zachodzi $\|(u+v)/2\|\le1-\delta$.
+\end{lemat}
+\begin{proof}
+Gdyby dla pewnego $\varepsilon$ wniosek nie zachodził,
+można by wybrać $u_n,v_n$ z kuli jednostkowej domkniętej
+o odległościach co najmniej $\varepsilon$ i z
+$\|(u_n+v_n)/2\|\to1$. Z nierówności
+$2\|(u_n+v_n)/2\|\le\|u_n\|+\|v_n\|\le2$
+wynika $\|u_n\|\to1$ oraz $\|v_n\|\to1$.
+Dla dużych $n$ oba wektory są niezerowe, więc
+$u_n'=u_n/\|u_n\|$, $v_n'=v_n/\|v_n\|$
+mają normy $1$ i
+$\|u_n-u_n'\|+\|v_n-v_n'\|\to0$.
+W konsekwencji dla dużych $n$ zachodzi
+$\|u_n'-v_n'\|\ge\varepsilon/2$ i jednocześnie
+$\|(u_n'+v_n')/2\|\to1$, sprzecznie z jednostajną
+wypukłością zdefiniowaną na sferze jednostkowej.
+\end{proof}
+
+\begin{twierdzenie}[Centrum w przestrzeni jednostajnie wypukłej]
+\label{gmet:thm:uniform-center}
+Jeżeli $E$ jest jednostajnie wypukłą przestrzenią Banacha,
+to każdy niepusty ograniczony zbiór $A\subseteq E$
+ma dokładnie jedno centrum w $E$. Każdy ciąg minimalizujący
+funkcję $R_A$ zbiega w normie do centrum.
+\end{twierdzenie}
+\begin{proof}
+Oznaczmy $r=\inf_{x\in E}R_A(x)$ i wybierzmy $x_n\in E$
+z $R_A(x_n)\to r$. Jeżeli $r=0$, dolne oszacowanie promienia
+z Twierdzenia~\ref{gmet:thm:circumradius} daje $\operatorname{diam}A=0$,
+więc $A=\{a\}$ dla pewnego $a$. Wtedy $R_A(x)=\|x-a\|$,
+skąd wniosek.
+
+Załóżmy $r>0$ i przypuśćmy, że $(x_n)$ nie jest ciągiem Cauchy'ego.
+Istnieją $\varepsilon>0$ oraz $n_j,m_j\to\infty$ z
+$\|x_{n_j}-x_{m_j}\|\ge\varepsilon$.
+Połóżmy $s_j=\max\{R_A(x_{n_j}),R_A(x_{m_j})\}$.
+Mamy $s_j\ge r>0$, $s_j\to r$.
+Dla każdego $a\in A$ oba wektory
+$u_{j,a}=(x_{n_j}-a)/s_j$ i $v_{j,a}=(x_{m_j}-a)/s_j$
+leżą w kuli jednostkowej domkniętej.
+Ich odległość dla dużych $j$ jest co najmniej
+$\varepsilon_0=\min\{1,\varepsilon/(2r)\}>0$,
+niezależnie od $a$. Lemat~\ref{gmet:lem:uniform-ball}
+daje $\delta>0$, niezależnie od $j$ i $a$, takie że
+\[
+ \left\|\frac{x_{n_j}+x_{m_j}}2-a\right\|
+ \le s_j(1-\delta).
+\]
+Po wzięciu supremum po $a\in A$ i przejściu do granicy
+otrzymujemy $r\le r(1-\delta)$, sprzeczność.
+Zatem $(x_n)$ jest ciągiem Cauchy'ego, a zupełność i ciągłość
+$R_A$ dają granicę $c$ spełniającą $R_A(c)=r$.
+Dwa różne centra można byłoby ułożyć w naprzemienny
+ciąg minimalizujący, który nie byłby ciągiem Cauchy'ego;
+centrum jest więc jedyne.
+\end{proof}
+
+\begin{wniosek}[Centrum w skończonym wymiarze]
+\label{gmet:cor:strict-center}
+W skończenie wymiarowej przestrzeni normowanej o normie
+ściśle wypukłej każdy niepusty ograniczony zbiór
+ma dokładnie jedno centrum.
+\end{wniosek}
+\begin{proof}
+W skończonym wymiarze domknięte kule są zwarte.
+Dla $\varepsilon\in(0,2]$ zbiór par $(u,v)$ z kuli jednostkowej
+domkniętej spełniających $\|u-v\|\ge\varepsilon$ jest zwarty.
+Jeżeli jest pusty, nierówność wypukłości zachodzi trywialnie.
+W przeciwnym razie maksimum $\|(u+v)/2\|$ na tym zbiorze
+jest mniejsze od $1$: gdyby wynosiło $1$, obie normy
+$\|u\|$ i $\|v\|$ musiałyby być równe $1$, a punkty
+$u\ne v$ przeczyłyby ścisłej wypukłości.
+Daje to jednostajną wypukłość kuli, a w szczególności sfery.
+Zupełność w skończonym wymiarze i
+Twierdzenie~\ref{gmet:thm:uniform-center} kończą dowód.
+\end{proof}
+
+\section{Barycentra jako minimizatory średniej kwadratowej}
+\begin{definicja}[Barycentrum metryczne]
+\label{gmet:def:frechet-barycenter}
+Niech $(X,d_X)$ będzie niepustą przestrzenią metryczną,
+a $\mu$ probabilistyczną miarą borelowską na $X$.
+Zakładamy skończoność drugiego momentu, czyli
+$\int_X d_X(x_0,z)^2\,\mathrm d\mu(z)<\infty$
+dla pewnego $x_0\in X$.
+Energią względem $\mu$ nazywamy funkcję
+\[
+ F_\mu(x)=\int_X d_X(x,z)^2\,\mathrm d\mu(z),
+ \qquad x\in X.
+\]
+Barycentrum (w sensie Frécheta) jest dowolnym
+minimizatorem $F_\mu$ w $X$.
+Dla miary $\mu=\sum_{i=1}^{N}w_i\delta_{a_i}$,
+gdzie $a_i\in X$, $w_i\ge0$, $\sum_{i=1}^{N}w_i=1$,
+energia jest sumą $F_\mu(x)=\sum_{i=1}^{N}w_i d_X(x,a_i)^2$.
+Nie zakładamy z góry ani istnienia, ani jednoznaczności
+barycentrum.
+\end{definicja}
+
+\begin{twierdzenie}[Istnienie barycentrum w przestrzeni właściwej]
+\label{gmet:thm:proper-barycenter}
+Przy założeniach Definicji~\ref{gmet:def:frechet-barycenter}
+funkcja $F_\mu$ jest skończona i ciągła, a dokładniej
+\[
+ |\sqrt{F_\mu(x)}-\sqrt{F_\mu(y)}|\le d_X(x,y).
+\]
+Ponadto dla $x\in X$ mamy
+$d_X(x,x_0)\le\sqrt{F_\mu(x)}+\sqrt{F_\mu(x_0)}$.
+Jeżeli $X$ jest właściwa, zbiór wszystkich barycentrów
+jest niepusty i zwarty.
+\end{twierdzenie}
+\begin{proof}
+Funkcja odległości od ustalonego punktu jest ciągła,
+więc borelowsko mierzalna. Z nierówności trójkąta i
+$(a+b)^2\le2a^2+2b^2$ dla $a,b\ge0$ wynika skończoność
+$F_\mu(x)$ dla każdego $x\in X$.
+Z punktowej nierówności
+$d_X(x,z)\le d_X(y,z)+d_X(x,y)$ i
+\atlasref{ME-14::thm:minkowski-14}{nierówności Minkowskiego}
+w $L^2(X,\mu)$ (oraz $\mu(X)=1$) dostajemy
+\[
+ \left(\int_X d_X(x,z)^2\,\mathrm d\mu(z)\right)^{1/2}
+ \le
+ \left(\int_X d_X(y,z)^2\,\mathrm d\mu(z)\right)^{1/2}
+ +d_X(x,y).
+\]
+Zamieniając $x,y$, otrzymujemy podaną własność Lipschitzowską,
+a ciągłość $F_\mu$ wynika przez podniesienie do kwadratu.
+Podobnie dla każdego $z\in X$ zachodzi
+$d_X(x,x_0)\le d_X(x,z)+d_X(z,x_0)$,
+więc norma $L^2(X,\mu)$ prawej strony jest co najmniej
+$d_X(x,x_0)$ i co najwyżej
+$\sqrt{F_\mu(x)}+\sqrt{F_\mu(x_0)}$.
+
+Jeżeli $X$ jest właściwa, wybierzmy ciąg minimalizujący
+$x_n$ z $F_\mu(x_n)\le m+1/n$,
+gdzie $m=\inf_{x\in X}F_\mu(x)\ge0$.
+Poprzednie oszacowanie umieszcza wszystkie $x_n$ w
+zwartej kuli o środku $x_0$ i promieniu
+$\sqrt{m+1}+\sqrt{F_\mu(x_0)}$.
+Granica zbieżnego podciągu minimalizuje $F_\mu$
+przez ciągłość. Zbiór minimizatorów jest domkniętym podzbiorem
+tej kuli, jest więc zwarty.
+\end{proof}
+
+\begin{twierdzenie}[Barycentra miar dwupunktowych]
+\label{gmet:thm:two-point-barycenter}
+Niech $X$ będzie przestrzenią geodezyjną,
+$a,b\in X$, $D=d_X(a,b)$, $t\in(0,1)$, a
+$\mu=(1-t)\delta_a+t\delta_b$.
+Minimum $F_\mu$ wynosi $t(1-t)D^2$.
+Zbiór barycentrów składa się dokładnie z punktów $c\in X$
+takich, że $d_X(a,c)=tD$ i $d_X(c,b)=(1-t)D$.
+W szczególności barycentra na odcinkach geodezyjnych
+są punktami o parametrze względnym $t$.
+\end{twierdzenie}
+\begin{proof}
+Dla $x\in X$ piszemy $p=d_X(a,x)$, $q=d_X(x,b)$.
+Mamy
+\[
+ (1-t)p^2+tq^2
+ =t(1-t)(p+q)^2+((1-t)p-tq)^2
+ \ge t(1-t)D^2.
+\]
+Dla odcinka geodezyjnego od $a$ do $b$ punkt o względnym
+parametrze $t$ spełnia $p=tD$, $q=(1-t)D$ i uzyskuje
+równość. Jeżeli $D=0$, jest to po prostu $a=b$.
+Odwrotnie, równość wymaga $p+q=D$ oraz $(1-t)p=tq$,
+czyli dokładnie $p=tD$, $q=(1-t)D$.
+Każdy taki punkt należy do pewnego odcinka geodezyjnego
+od $a$ do $b$: sklejamy odcinki geodezyjne od $a$ do $x$
+oraz od $x$ do $b$, których łączna długość jest równa $D$.
+Dla punktów $u,v$ na różnych częściach tej krzywej
+nierówność trójkąta od $a$ do $b$ daje
+$d_X(u,v)\ge D-d_X(a,u)-d_X(v,b)$,
+co jest długością podłuku od $u$ do $v$; przeciwne oszacowanie
+wynika z przejścia przez $x$. Zatem sklejona krzywa jest
+odcinkiem geodezyjnym.
+\end{proof}
+
+\begin{twierdzenie}[Identyczność wariancji w przestrzeni Hilberta]
+\label{gmet:thm:hilbert-barycenter}
+Niech $H$ będzie rzeczywistą lub zespoloną przestrzenią Hilberta.
+Dla $a_1,\ldots,a_N\in H$ i $w_i\ge0$,
+$\sum_{i=1}^{N}w_i=1$, połóżmy $b=\sum_{i=1}^{N}w_i a_i$.
+Wtedy
+\[
+ \sum_{i=1}^{N}w_i\|x-a_i\|^2
+ =\|x-b\|^2+\sum_{i=1}^{N}w_i\|b-a_i\|^2,
+ \qquad x\in H.
+\]
+W szczególności $b$ jest jedynym barycentrum
+miary $\sum_{i=1}^{N}w_i\delta_{a_i}$.
+\end{twierdzenie}
+\begin{proof}
+Rozwijamy kwadrat normy wektora $(x-b)+(b-a_i)$,
+otrzymując składnik mieszany
+$2\operatorname{Re}\langle x-b,b-a_i\rangle$.
+Po zsumowaniu z wagami jest on zerowy, ponieważ
+$\sum_{i=1}^{N}w_i(b-a_i)=0$. W przypadku rzeczywistym
+operacja części rzeczywistej jest zbędna. Współczynnik
+przy $\|x-b\|^2$ to $1$, co daje identyczność.
+Kwadrat normy znika jedynie dla $x=b$, skąd jednoznaczność,
+także bez lokalnej zwartości $H$.
+\end{proof}
+
+\begin{przyklad}[Centrum, barycentrum i mediana]
+\label{gmet:ex:three-centers}
+W $\mathbb R$ dla zbioru $A=\{0,2,10\}$ funkcja
+$R_A(x)=\max\{|x|,|x-10|\}$ ma jedyne minimum w $5$.
+Barycentrum miary $\tfrac13(\delta_0+\delta_2+\delta_{10})$
+jest natomiast równe $4$ na mocy
+Twierdzenia~\ref{gmet:thm:hilbert-barycenter}.
+Minimizator funkcji $x\mapsto\tfrac13(|x|+|x-2|+|x-10|)$
+jest medianą $2$: na kolejnych przedziałach
+$(-\infty,0)$, $(0,2)$, $(2,10)$, $(10,\infty)$
+jej nachylenia wynoszą odpowiednio $-1,-1/3,1/3,1$.
+Są to trzy różne punkty.
+\begin{center}
+\begin{tikzpicture}[x=0.68cm,y=1cm]
+ \draw[->,gray] (-.7,0)--(10.9,0);
+ \foreach \x in {0,2,10}{\fill[black] (\x,0) circle(2pt) node[below]{$\x$};}
+ \fill[orange] (2,0.07) circle(2pt);
+ \node[orange!80!black,above] at (2,.22){mediana};
+ \fill[blue] (4,0) circle(2pt);
+ \node[blue,above left] at (4,.5){barycentrum $4$};
+ \draw[blue] (4,0.07)--(4,.47);
+ \fill[red] (5,0) circle(2pt);
+ \node[red,above right] at (5,.5){centrum $5$};
+ \draw[red] (5,.07)--(5,.47);
+ \draw[red,|-|] (0,-.55)--(10,-.55);
+ \node[red,below] at (5,-.55){średnica $10$};
+\end{tikzpicture}
+\end{center}
+W normie maksimum na płaszczyźnie barycentra miary
+$\tfrac12(\delta_{(-1,0)}+\delta_{(1,0)})$ tworzą odcinek
+$\{0\}\times[-1,1]$: oba warunki odległości w
+Twierdzeniu~\ref{gmet:thm:two-point-barycenter}
+są równoważne warunkowi $|x_2|\le1$
+i równości $x_1=0$. Przestrzeń jest właściwa i geodezyjna,
+ale barycentrum nie jest jednoznaczne.
+\end{przyklad}
+
+\begin{twierdzenie}[Stabilność barycentrów skończonych miar]
+\label{gmet:thm:finite-barycenter-stability}
+Niech $X$ będzie właściwą przestrzenią metryczną,
+$a_{i,n}\to a_i$ w $X$ oraz $w_{i,n}\to w_i$ w $\mathbb R$,
+dla $i\in\{1,\ldots,N\}$, przy $w_{i,n}\ge0$ i
+$\sum_{i=1}^{N}w_{i,n}=1$.
+Niech $b_n$ będzie dowolnym barycentrum miary
+$\mu_n=\sum_{i=1}^{N}w_{i,n}\delta_{a_{i,n}}$.
+Wtedy ciąg $(b_n)$ jest relatywnie zwarty i każda jego
+granica podciągowa jest barycentrum
+$\mu=\sum_{i=1}^{N}w_i\delta_{a_i}$.
+Jeżeli to barycentrum jest jedyne, $(b_n)$ zbiega do niego.
+\end{twierdzenie}
+\begin{proof}
+Ustalmy $x_0\in X$. Ponieważ mamy skończenie wiele
+zbieżnych ciągów $a_{i,n}$, istnieje $M>0$ takie, że
+$d_X(x_0,a_{i,n})\le M$ dla każdego $i,n$.
+Z minimalności $F_{\mu_n}(b_n)\le F_{\mu_n}(x_0)\le M^2$,
+a Twierdzenie~\ref{gmet:thm:proper-barycenter} daje
+$d_X(b_n,x_0)\le 2M$. Z właściwości kuli
+ciąg jest relatywnie zwarty.
+Jeżeli $b_{n_k}\to b$, to ciągłość metryki i zbieżność wag
+dają $F_{\mu_{n_k}}(b_{n_k})\to F_\mu(b)$
+oraz $F_{\mu_{n_k}}(x)\to F_\mu(x)$ dla dowolnego $x\in X$.
+Przechodząc do granicy w nierówności minimalności
+$F_{\mu_{n_k}}(b_{n_k})\le F_{\mu_{n_k}}(x)$
+otrzymujemy $F_\mu(b)\le F_\mu(x)$.
+Jeżeli barycentrum jest jedyne, wszystkie granice
+podciągowe są tym samym punktem. W zwartej kuli
+to implikuje zbieżność całego ciągu.
+\end{proof}
+
+Warunki narzucające jednoznaczność rzutów i barycentrów
+w ogólnych przestrzeniach geodezyjnych pojawią się w części
+o porównywaniu krzywizn, przede wszystkim dla przestrzeni CAT(0).
