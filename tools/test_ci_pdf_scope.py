@@ -10,6 +10,21 @@ class PdfScopeTests(unittest.TestCase):
     def evidence(self,workflow,paths=(),unknown=()):
         return {b:{'paths':list(paths),'uncertainty':list(unknown),'aux_producers':[]}
                 for b in PDF_WORKFLOW_BOOKS[workflow]}
+    def test_measure_chapter_regression_input_ownership(self):
+        from ci_scope_router import catalog, route
+        root = Path(__file__).resolve().parents[1]
+        books = catalog(root)
+        for n in ('16', '17', '18', '19', '22'):
+            path = f'tools/tests/test_measure_theory_ch{n}.py'
+            result = route(books, books, [path])
+            self.assertTrue(result['scope_resolved'])
+            self.assertEqual(result['books'], ['measure_theory'])
+            self.assertEqual(result['compile_books'], [])
+            self.assertEqual(result['classification_reasons'][path],
+                             'registered_me_chapter_regression')
+        unknown = route(books, books, ['tools/tests/test_measure_theory_ch99.py'])
+        self.assertFalse(unknown['scope_resolved'])
+
     def test_only_affected_alg_volume(self):
         w='algebraic-geometry-final-acceptance'
         r=decision(self.report(['algebraic_geometry_volume_ii']),w,self.evidence(w))
