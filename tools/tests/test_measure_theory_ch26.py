@@ -168,6 +168,52 @@ class TestHausdorffChapter26(unittest.TestCase):
             self.assertIn(r"\label{"+label+"}",src)
         self.assertIn(r"\atlasref{GT-11::thm:topog-baire-metryczne}",src)
 
+    def test_selfsimilar_stopping_covers_and_energy(self):
+        scales=(Fraction(1,2),Fraction(1,4),Fraction(1,4))
+        for k in range(1,13):
+            r=Fraction(1,2**k)
+            stopped=[]
+            pending=[((),Fraction(1))]
+            while pending:
+                word,rw=pending.pop()
+                if rw<=r:
+                    stopped.append((word,rw))
+                else:
+                    pending.extend((word+(i,),rw*ri) for i,ri in enumerate(scales))
+            self.assertEqual(sum(rw for _,rw in stopped),1)
+            self.assertTrue(all(r/4<rw<=r for _,rw in stopped))
+            words={word for word,_ in stopped}
+            self.assertEqual(len(words),len(stopped))
+            self.assertTrue(all(word[:j] not in words
+                                for word in words for j in range(len(word))))
+        # Mass squared bound for finite dyadic partitions.
+        for weights in product(range(4),repeat=5):
+            m=sum(weights)
+            self.assertGreaterEqual(5*sum(w*w for w in weights),m*m)
+        # Exact value for uniform probability on [0,1] at t=1/2.
+        self.assertEqual(2/((1-Fraction(1,2))*(2-Fraction(1,2))),Fraction(8,3))
+        # For t>=d, truncated geometric layer sum diverges.
+        for d in range(1,5):
+            for t in (d,d+1):
+                values=[sum(Fraction(2)**((t-d)*j) for j in range(n)) for n in range(1,9)]
+                self.assertTrue(all(b>a for a,b in zip(values,values[1:])))
+                self.assertGreaterEqual(values[-1],8)
+        src=SOURCE.with_name("06-frostman-energie-i-fraktale.tex").read_text()
+        for label in ("thm:gmt06-selfsimilar-existence","thm:gmt06-selfsimilar-dimensions",
+                      "thm:gmt06-energy-minimizer","thm:gmt06-energy-ambient",
+                      "cor:gmt06-capacity-dimension"):
+            self.assertIn(r"\label{"+label+"}",src)
+        self.assertIn(r"\label{ex:gmt06-cantor-critical-energy}",src)
+        for n in range(1,12):
+            # Uniform weights attain the Cauchy-Schwarz lower bound for all
+            # 2**n cylinder masses; at critical exponent each scale contributes
+            # a positive, scale-independent lower bound.
+            mass=Fraction(1,2**n)
+            self.assertEqual((2**n)*mass*mass,Fraction(1,2**n))
+            self.assertEqual((2**n)*mass*mass * (2**n),1)
+        self.assertIn(r"\ref{thm:gmt06-selfsimilar-dimensions}",src)
+        self.assertIn(r"\sum_{w\in\mathcal W(r)}r_w^s=1",src)
+
     def test_source(self):
         s="\n".join(x.read_text(encoding="utf8") for x in [SOURCE, SOURCE.with_name("05-wymiary-hausdorffa-minkowskiego-i-pakowania.tex"), SOURCE.with_name("06-frostman-energie-i-fraktale.tex")])
         labels=re.findall(r"\\label\{([^}]+)\}",s)
