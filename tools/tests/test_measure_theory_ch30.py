@@ -43,7 +43,7 @@ class Chapter30(unittest.TestCase):
         historical = {'thm:dzety-affine', 'def:dzety-holonomic', 'ex:dzety-approx', 'def:dzety-klasa', 'def:dzety-bundle', 'lem:dzety-mapy', 'ch:dzety', 'thm:dzety-rademacher', 'def:dzety-symbol', 'thm:dzety-lusin-higher', 'thm:dzety-contact', 'def:dzety-algebra', 'lem:dzety-glue', 'def:dzety-kielek', 'cor:dzety-lusin-lipschitz', 'def:dzety-whitney-field', 'lem:dzety-ap-meas', 'ex:dzety-dualne', 'thm:dzety-whitney-lusin', 'thm:dzety-whitney-extension', 'lem:dzety-approx-unique', 'thm:dzety-algebra', 'def:dzety-pde', 'def:dzety-ap-limit', 'def:dzety-approx-jet', 'thm:dzety-sobolev', 'ex:dzety-taylor', 'rem:dzety-hess', 'lem:dzety-whitney-cubes'}
         self.assertTrue(historical <= set(labels), historical - set(labels))
         self.assertEqual(len(labels), len(historical) + 5)
-        bv = next(SOURCE.parent.glob("12-*.tex"))
+        bv = next(SOURCE.parent.glob("13-*.tex"))
         self.assertIn(r"\label{rem:dzety-bv}", bv.read_text(encoding="utf-8"))
         self.assertIn("thm:dzety-whitney-extension",labels)
         flat = " ".join(s.split())
@@ -160,7 +160,7 @@ class Chapter30(unittest.TestCase):
             self.assertIn(term,s)
         area = " ".join(next(SOURCE.parent.glob("10-*.tex")).read_text().split())
         coarea = " ".join(next(SOURCE.parent.glob("11-*.tex")).read_text().split())
-        bv = " ".join(next(SOURCE.parent.glob("12-*.tex")).read_text().split())
+        bv = " ".join(next(SOURCE.parent.glob("13-*.tex")).read_text().split())
         rad = " ".join(next(SOURCE.parent.glob("08-*.tex")).read_text().split())
         self.assertIn("odpowiedniej kolumny", rad)
         for term in ("Rozcinamy pokrycie na parami rozłączne zbiory borelowskie","supremum sum po skończonych podzbiorach"):

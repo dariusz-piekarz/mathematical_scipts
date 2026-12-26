@@ -1,4 +1,4 @@
-name: Geometric measure theory chapter 12 stabilization
+name: Geometric measure theory chapters 12–13 stabilization
 
 on:
   push:
@@ -35,7 +35,7 @@ jobs:
       workflow: measure-theory-ch29
   tests:
     needs: scope
-    name: GMT chapter 12 source and mathematical regressions
+    name: GMT chapters 12–13 source and mathematical regressions
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
@@ -49,7 +49,7 @@ jobs:
           python-version: '3.12'
       - name: Validate test script syntax
         run: python -m py_compile tools/tests/test_measure_theory_ch29.py
-      - name: Run GMT chapter 12 finite model and source regressions
+      - name: Run GMT chapters 12–13 finite model and source regressions
         run: python -m unittest discover -s tools/tests -p 'test_measure_theory_ch29.py' -v
       - name: Audit cross-file labels, references and ME/GMT structure
         run: python -m unittest discover -s tools/tests -p 'test_measure_theory_book_integrity.py' -v
@@ -92,15 +92,15 @@ jobs:
               assert phrase not in content, f'Unresolved full-book cross-reference: {phrase}'
           print('Full book PDF:', pdf.stat().st_size, 'bytes, no unresolved references')
           PY
-      - name: Generate isolated GMT chapter 12 with verified external cross-references
+      - name: Generate isolated GMT chapters 12–13 with verified external cross-references
         run: |
           python - <<'PY'
           import re
           from pathlib import Path
 
           root = Path('books/pl')
-          source_path = Path('chapters/pl/geometric_measure_theory/12-zbiory-prostowalne-funkcje-bv-i-zbiory-o-skonczonym-obwodzie.tex')
-          chapter = source_path.read_text(encoding='utf-8')
+          source_paths = [Path('chapters/pl/geometric_measure_theory/12-zbiory-prostowalne-i-czysto-nieprostowalne.tex'), Path('chapters/pl/geometric_measure_theory/13-funkcje-bv-zbiory-o-skonczonym-obwodzie-i-prady.tex')]
+          chapter = '\n'.join(path.read_text(encoding='utf-8') for path in source_paths)
           own = set(re.findall(r'\\label\{([^}]+)\}', chapter))
           referenced = set(re.findall(r'\\(?:ref|eqref|pageref|autoref|nameref)\{([^}]+)\}', chapter))
           needed = referenced - own
@@ -132,7 +132,7 @@ jobs:
           header = master.split(marker, 1)[0].split(r'\externaldocument[me-]', 1)[0]
           external = '' + \
               r'\externaldocument{geometric_measure_theory_ch12_external}[geometric_measure_theory.pdf]' + '\n' + r'\externaldocument{gmt12_me_external}[measure_theory.pdf]'
-          chapter_input = r'\input{../../chapters/pl/geometric_measure_theory/12-zbiory-prostowalne-funkcje-bv-i-zbiory-o-skonczonym-obwodzie.tex}'
+          chapter_input = '\n'.join(r'\input{../../' + path.as_posix() + '}' for path in source_paths)
           (root / 'geometric_measure_theory_ch12.tex').write_text(
               header + external + '\n' + marker + '\n' + r'\mainmatter' + '\n' +
               r'\setcounter{chapter}{11}' + '\n' + chapter_input + '\n' +
@@ -140,7 +140,7 @@ jobs:
           )
           print(f'Imported {len(selected)} external GMT chapter 12 labels; retained {len(own)} local labels')
           PY
-      - name: Compile isolated GMT chapter 12 PDF and verify cross-references
+      - name: Compile isolated GMT chapters 12–13 PDF and verify cross-references
         run: |
           cd books/pl
           latexmk -pdf -interaction=nonstopmode -halt-on-error -file-line-error geometric_measure_theory_ch12.tex

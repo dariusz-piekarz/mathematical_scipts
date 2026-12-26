@@ -9,7 +9,7 @@ ROOT = Path(__file__).resolve().parents[2]
 ALIASES = ROOT / "application/config/ALIASY_PO_SCALENIACH.json"
 ME_TO_GMT = {
     "ME-24": "GMT-01", "ME-25": "GMT-02", "ME-26": "GMT-04",
-    "ME-27": "GMT-07", "ME-28": "GMT-10", "ME-29": "GMT-12",
+    "ME-27": "GMT-07", "ME-28": "GMT-10", "ME-29": "GMT-13",
     "ME-30": "GMT-09",
 }
 
@@ -273,6 +273,11 @@ def target_occurrence(literal):
 def expected_owner(source, historical_target, label):
     literal = reading_literal(source, historical_target, label)
     doc, name = literal.split("::", 1)
+    if historical_target == "ME-29" and name in {
+        "def:rectifiable-29", "ex:lip-graph-29", "lem:rectifiable-union-29",
+        "thm:rectifiable-decomposition-29",
+    }:
+        return "GMT-12"
     if doc.startswith("AP-"):
         return doc
     return AP_TARGETS.get((doc, name), (canonical_owner(historical_target), name))[0]

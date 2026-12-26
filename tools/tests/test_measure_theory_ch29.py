@@ -6,7 +6,10 @@ import re
 import unittest
 
 ROOT = Path(__file__).resolve().parents[2]
-SOURCE = ROOT / "chapters/pl/geometric_measure_theory/12-zbiory-prostowalne-funkcje-bv-i-zbiory-o-skonczonym-obwodzie.tex"
+SOURCES = (ROOT / "chapters/pl/geometric_measure_theory/12-zbiory-prostowalne-i-czysto-nieprostowalne.tex", ROOT / "chapters/pl/geometric_measure_theory/13-funkcje-bv-zbiory-o-skonczonym-obwodzie-i-prady.tex" )
+
+def combined_source():
+    return "\n".join(p.read_text(encoding="utf-8") for p in SOURCES)
 EXPECTED_LABELS = ["ch:geometric-measure-29","def:rectifiable-29","ex:lip-graph-29","lem:rectifiable-union-29","thm:rectifiable-decomposition-29","def:BV-variation-29","lem:BV-smooth-29","thm:BV-measure-29","thm:BV-banach-29","def:finite-perimeter-29","thm:smooth-perimeter-29","ex:cube-perimeter-29","lem:perimeter-complement-29","thm:perimeter-lsc-29","lem:BV-translation-29","cor:BV-directional-translation-29","thm:perimeter-compact-29","def:normal-BV-29","def:measure-boundary-29","lem:essential-boundary-null-29","def:reduced-boundary-29","lem:reduced-boundary-measurable-29","thm:gauss-green-BV-29","eq:gauss-green-BV-29","lem:dg-relative-isoperimetric","lem:dg-ball-cut","lem:dg-density","lem:dg-blowup","lem:dg-rectifiability","lem:dg-density-identification","thm:de-giorgi-structure-29","lem:BV-level-meas-auditVI","thm:BV-layercake-29","lem:BV-strict-approx","lem:BV-smooth-levels","thm:BV-coarea-full-29","eq:BV-coarea-full-29","cor:BV-coarea-weighted-29","def:current-29","lem:current-boundary-square-29","rem:dzety-bv"]
 EXPECTED_EXTERNAL = ["ch:area-coarea-28","ch:covering-24","ch:hausdorff-26","ch:miary-ze-znakiem","ch:riesz-markov-21","rem:hausdorff-convention-26","thm:graph-area-28","thm:hausdorff-lipschitz-26","thm:lebesgue-diff-25","thm:lipschitz-area-coarea-28","thm:rademacher-28","thm:relative-lebesgue-25","thm:relative-radon-25"]
 
@@ -23,16 +26,62 @@ def jumps(knots, values):
 
 class Chapter29(unittest.TestCase):
     def test_labels_and_external_dependencies(self):
-        source = SOURCE.read_text(encoding="utf-8")
+        source = combined_source()
         labels = re.findall(r"\\label\{([^}]+)\}", source)
         refs = set(re.findall(r"\\(?:ref|eqref)\{([^}]+)\}", source))
-        self.assertEqual(labels, EXPECTED_LABELS)
-        self.assertEqual(sorted(refs-set(labels)), EXPECTED_EXTERNAL)
+        new = {"ch:gmt12-rectifiable", "thm:gmt12-rectifiable-equivalence",
+               "cor:gmt12-disjoint-rectifiable", "cor:gmt12-sigma-decomposition",
+               "lem:gmt12-pure-bilipschitz", "ex:gmt12-four-corners", "ex:gmt12-mixed"}
+        self.assertEqual(set(labels), set(EXPECTED_LABELS) | new)
+        self.assertEqual(len(labels), len(set(labels)))
+        rectifiable = set(re.findall(r"\\label\{([^}]+)\}", SOURCES[0].read_text()))
+        self.assertEqual(rectifiable, new | {"def:rectifiable-29", "ex:lip-graph-29",
+                         "lem:rectifiable-union-29", "thm:rectifiable-decomposition-29"})
+        external_new = {"thm:gmt08-kirszbraun", "thm:gmt08-bilipschitz-pieces",
+                        "thm:gmt10-area-lipschitz", "thm:dzety-whitney-lusin",
+                        "thm:gmt06-selfsimilar-dimensions", "def:multiplicity-28"}
+        self.assertEqual(refs-set(labels), set(EXPECTED_EXTERNAL) | external_new)
         target = "RTPC-27::rtpc:ch:vector-measures-comparison"
         self.assertIn(r"\atlasref{" + target + "}", source)
         chapters = list((ROOT / "chapters/pl/extended_differentiation_integration").glob("27-*.tex"))
         self.assertEqual(len(chapters), 1)
         self.assertIn(r"\label{rtpc:ch:vector-measures-comparison}", chapters[0].read_text(encoding="utf-8"))
+
+    def test_four_corners_construction_and_critical_exponent(self):
+        # Finite construction checks, not a proof of pure unrectifiability.
+        starts = [Q(0)]
+        for j in range(1, 7):
+            side = Q(1, 4**j)
+            starts = sorted(a + d*side for a in starts for d in (0, 3))
+            self.assertEqual(len(starts), 2**j)
+            self.assertTrue(all(b-a >= 3*side for a,b in zip(starts, starts[1:])))
+            self.assertEqual(starts[-1] + side, 1)
+            self.assertEqual(len(starts)*side, Q(1,2**j))
+            # The sum of side lengths of the product squares is conserved.
+            self.assertEqual(len(starts)**2*side, 1)
+
+    def test_four_corners_exceptional_projection(self):
+        starts = [Q(0)]
+        for j in range(1, 5):
+            side = Q(1, 4**j)
+            starts = sorted(a + d*side for a in starts for d in (0, 3))
+            images = {a+2*b for a,b in product(starts, repeat=2)}
+            self.assertEqual(images, {3*side*i for i in range(4**j)})
+            # Each retained projection interval has length 3*side.
+            self.assertEqual(len(images)*3*side, 3)
+
+    def test_disjoint_rectifiable_parts_and_sigma_finite_model(self):
+        # Disjointization preserves coverage without duplicating overlaps.
+        covers = [{0, 1, 3}, {1, 2, 4}, {0, 3, 5}]
+        remaining = set(range(7))
+        parts = []
+        for cover in covers:
+            parts.append(remaining & cover)
+            remaining -= cover
+        self.assertEqual(remaining, {6})
+        self.assertEqual(set.union(*parts), set.union(*covers))
+        self.assertEqual(sum(map(len, parts)), len(set.union(*covers)))
+        self.assertTrue(all(not (a & b) for i,a in enumerate(parts) for b in parts[i+1:]))
 
     def test_step_derivative_and_current_boundary_sign(self):
         knots = [Q(-2), Q(-1), Q(1), Q(4)]
@@ -141,7 +190,7 @@ class Chapter29(unittest.TestCase):
         self.assertEqual(sum(sum(m.values()) for m in atoms),10)
 
     def test_required_proof_steps(self):
-        text = SOURCE.read_text(encoding="utf-8")
+        text = combined_source()
         for term in ("wspólnym zbiorze", "twierdzenia Sarda",
                      "układ Dynkina", "klas funkcji",
                      "zbieżnością ścisłą", "rozmaitościach",
