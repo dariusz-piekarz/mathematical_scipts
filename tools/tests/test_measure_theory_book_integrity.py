@@ -123,7 +123,7 @@ class TestMeasureTheoryBookIntegrity(unittest.TestCase):
         labels_14 = set(re.findall(r"\\label\{([^{}]+)\}", chapter_14))
         labels_15 = set(re.findall(r"\\label\{([^{}]+)\}", chapter_15))
         refs_15 = set(re.findall(r"\\(?:ref|eqref)\{([^{}]+)\}", chapter_15))
-        expected = {"ch:przestrzenie-lp", "thm:holder-14", "thm:riesz-fischer-14"}
+        expected = {"ch:przestrzenie-lp", "thm:holder-14", "thm:riesz-fischer-14", "thm:cc-dense-lp-14"}
         self.assertEqual(refs_15 - labels_15, expected)
         self.assertTrue(expected.issubset(labels_14))
         self.assertEqual(len(labels_15), 17)
