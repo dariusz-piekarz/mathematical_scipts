@@ -3508,3 +3508,10 @@ Raport `audits/complex_analysis_i/2026-12-26-AZ1-46-final-scope.md`, kandydat `2
 Raport `audits/complex_analysis_i/2026-12-26-AZ1-40-final-scope.md`, kandydat `283a18a36e3a9217262eaf0cdb50488d14505fdf`, rodzic przygotowania `f473c37a3d784ee03dc682467597bbed3bf49fa6`. 6/6 właścicieli zgodnych, aktywny blob `7f0ebcda62968505b099e7c7400d096fb353bb57` niezmieniony. CI 51968274189, 90/90 testów PASS; resolver 51968274094 PASS, brak usterek odsyłaczy; PDF 671 stron, oględziny 13/13 stron AZ1-40 i 2 sąsiednich, korekta §2 poprawna, stabilne AUX/TOC. E3/DG-01 formalnie przyjęte, DK-01 pass zachowany, R/CI/PDF pass. Wycofano nieaktywną kopię audytową, regresja 3/3 PASS. 50/50 aktywnych, 50/50 rekordów formalnego E3 i DG-01 na zgodnych blobach źródłowych. Bez powtarzania kompilacji lub matematyki; globalne S otwarte.
 
 **AZ I — Następnie:** globalny audyt S pełnych 50 rozdziałów, uzgodnienie rzeczywistych zależności i wcześniejszego S 43 pozycji na aktualnych wejściach; odczyt tylko nowych lub rzeczywiście zmienionych zakresów i kontraktów.
+
+
+### 26.12.2026 — AZ I: globalny S 50, etap 1
+
+Raport `audits/complex_analysis_i/2026-12-26-AZ1-global-consistency-50-part1.md`. 50/50 zgodność źródeł, mastera, manifestu i rejestrów; 1080 unikalnych etykiet, 1242 odsyłacze lokalne, 1184 kwalifikowane wewnętrzne, 508 zewnętrznych; 0 brakujących wewnętrznych i 0 odsyłaczy do późniejszych pozycji. S43: 423/500 przypisania bez zmian, 43 zmiany mastera rozliczone, 4/34 pozostałe zmiany rozliczone (AZ1-26/32/37); 30 wymaga sprawdzenia. 33/43 dawnych rozdziałów ma zachowane lub rozliczone kontrakty; bez formalnego nadania nowych S. Globalny S pozostaje otwarty.
+
+**AZ I — Następnie:** rewalidacja zmienionych właścicieli ME, następnie HA i delty AZ1-48/50, po nich nowe AZ1-40–46 i odbiór globalny. Bez powtarzania E3/DG-01, bez PDF.
