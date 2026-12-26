@@ -61,7 +61,7 @@ for _ in range(1000):
 print("1000 random loops/parallel-edge realizations, local degrees and Euler characteristic PASS")
 root=Path(__file__).parent.parent
 a=(root/"tgrf/01-realizacja-geometryczna-grafu-i-kompleks-cw.tex").read_text()
-o=next((root.parents[2]/"chapters/pl/graph_and_knot_theory").glob("07-*.tex")).read_text()
+o=next((root.parents[2]/"sources/pl/gw_split_2026_12_25/legacy/chapters/pl/graph_and_knot_theory").glob("07-*.tex")).read_text()
 start=o.index("\\section{Kompleks CW")
 end=o.index("\\section{Grupa fundamentalna grafu}")
 def proofs(s):return re.findall(r"\\begin\{proof\}.*?\\end\{proof\}",s,re.S)

@@ -6,7 +6,7 @@ import re
 p=Path('sources/pl/gw_split_2026_12_25')
 n=(p/'grf/14-minory-separatory-i-struktura-klas.tex').read_text()
 m=(p/'migration_parts/GW-52-GRF-14-minory.tex').read_text()
-s=next(Path('chapters/pl/graph_and_knot_theory').glob('10-*.tex')).read_text()
+s=next(Path('sources/pl/gw_split_2026_12_25/legacy/chapters/pl/graph_and_knot_theory').glob('10-*.tex')).read_text()
 a=s.index(r'\begin{definicja}[Model minora]')
 b=s.index(r'\begin{lemat}[Trzy lub cztery zaznaczone końce drzewa]',a)
 model=s[a:b];assert model in n

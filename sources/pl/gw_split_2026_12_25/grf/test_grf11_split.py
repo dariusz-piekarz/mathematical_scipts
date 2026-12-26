@@ -2,7 +2,7 @@
 from pathlib import Path
 import collections as C
 import re
-s=next(Path('chapters/pl/graph_and_knot_theory').glob('47-*.tex')).read_text()
+s=next(Path('sources/pl/gw_split_2026_12_25/legacy/chapters/pl/graph_and_knot_theory').glob('47-*.tex')).read_text()
 p=Path('sources/pl/gw_split_2026_12_25')
 n=(p/'grf/11-matroidy-grafowe-liniowe-i-dualnosc.tex').read_text()
 m=(p/'migration_parts/GW-47-AGRF-13-algorytm-zachlanny.tex').read_text()
@@ -17,7 +17,7 @@ def labels(v):
     return re.findall(r'\\label\{([^}]+)\}',v)
 assert C.Counter(labels(s))==C.Counter(labels(n)+labels(m))
 for num,label in re.findall(r'\\atlasref\{GW-(\d{2})::([^}]+)\}',n):
-    assert label in labels(next(Path('chapters/pl/graph_and_knot_theory').glob(num+'-*.tex')).read_text()),(num,label)
+    assert label in labels(next(Path('sources/pl/gw_split_2026_12_25/legacy/chapters/pl/graph_and_knot_theory').glob(num+'-*.tex')).read_text()),(num,label)
 alltext='\n'.join(q.read_text() for q in (p/'grf').glob('*.tex'))
 ls=labels(alltext);assert len(ls)==len(set(ls))
 for ref in re.findall(r'\\(?:ref|eqref)\{([^}]+)\}',alltext):assert ref in ls,ref

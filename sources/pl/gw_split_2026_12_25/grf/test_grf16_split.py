@@ -2,7 +2,7 @@
 from pathlib import Path
 import collections as C
 import re
-s=next(Path('chapters/pl/graph_and_knot_theory').glob('41-*.tex')).read_text()
+s=next(Path('sources/pl/gw_split_2026_12_25/legacy/chapters/pl/graph_and_knot_theory').glob('41-*.tex')).read_text()
 p=Path('sources/pl/gw_split_2026_12_25')
 n=(p/'grf/16-ekstremalna-teoria-grafow.tex').read_text()
 m=(p/'migration_parts/GW-41-GRF-17-ramseya.tex').read_text()

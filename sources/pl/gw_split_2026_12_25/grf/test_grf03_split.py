@@ -2,8 +2,8 @@
 from pathlib import Path
 import collections as C
 import re
-g=next(Path('chapters/pl/graph_and_knot_theory').glob('45-*.tex')).read_text()
-e=next(Path('chapters/pl/graph_and_knot_theory').glob('03-*.tex')).read_text()
+g=next(Path('sources/pl/gw_split_2026_12_25/legacy/chapters/pl/graph_and_knot_theory').glob('45-*.tex')).read_text()
+e=next(Path('sources/pl/gw_split_2026_12_25/legacy/chapters/pl/graph_and_knot_theory').glob('03-*.tex')).read_text()
 p=Path('sources/pl/gw_split_2026_12_25')
 n=(p/'grf/03-grafy-skierowane-kondensacja-i-turnieje.tex').read_text()
 stage=p/'migration_parts/GW-03-GRF-04-euler.tex'

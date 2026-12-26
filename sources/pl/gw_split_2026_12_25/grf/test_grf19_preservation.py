@@ -2,7 +2,7 @@
 from pathlib import Path
 import collections as C
 import re
-src=next(Path('chapters/pl/graph_and_knot_theory').glob('08-*.tex')).read_text()
+src=next(Path('sources/pl/gw_split_2026_12_25/legacy/chapters/pl/graph_and_knot_theory').glob('08-*.tex')).read_text()
 root=Path('sources/pl/gw_split_2026_12_25/grf')
 dst=(root/'19-laplasjan-kirchhoff-sieci-elektryczne.tex').read_text()
 for env in ['proof','przyklad','tikzpicture','definicja','twierdzenie','stwierdzenie','lemat','wniosek']:
@@ -14,7 +14,7 @@ def labels(v):
     return re.findall(r'\\label\{([^}]+)\}',v)
 assert C.Counter(labels(src))==C.Counter(labels(dst))
 for num,label in re.findall(r'\\atlasref\{GW-(\d{2})::([^}]+)\}',dst):
-    assert label in labels(next(Path('chapters/pl/graph_and_knot_theory').glob(num+'-*.tex')).read_text())
+    assert label in labels(next(Path('sources/pl/gw_split_2026_12_25/legacy/chapters/pl/graph_and_knot_theory').glob(num+'-*.tex')).read_text())
 assert len(re.findall(r'\\int(?:_\{0\}|_0)\^\{?\\infty\}?',dst))==7
 for match in re.finditer(r'\\int',dst):
     assert r'\,dt' in dst[match.start():match.start()+130],match.start()

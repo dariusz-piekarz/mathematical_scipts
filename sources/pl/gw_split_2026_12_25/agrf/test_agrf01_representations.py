@@ -3,7 +3,7 @@ from pathlib import Path
 import itertools as I
 import re
 p=Path('sources/pl/gw_split_2026_12_25')
-s=next(Path('chapters/pl/graph_and_knot_theory').glob('37-*.tex')).read_text()
+s=next(Path('sources/pl/gw_split_2026_12_25/legacy/chapters/pl/graph_and_knot_theory').glob('37-*.tex')).read_text()
 a=s.index(r'\section{Model obliczeń i reprezentacja grafu}')
 b=s.index(r'\begin{definicja}[Odkrycie, przetworzenie i rodzic]')
 assert (p/'migration_parts/GW-37-AGRF-02-bfs-dfs.tex').read_text()==s[:a]+s[b:]
@@ -52,5 +52,5 @@ assert L==[[(0,'a'),(0,'a'),(1,'b'),(1,'c')],[(0,'b'),(0,'c')]]
 assert len(L[0])+len(L[1])==2*len(E)
 print('loop and parallel edge incidence PASS')
 ls=re.findall(r'\\label\{([^}]+)\}',n);assert len(ls)==len(set(ls))
-assert 'ch:tg-podstawy' in next(Path('chapters/pl/graph_and_knot_theory').glob('01-*.tex')).read_text()
+assert 'ch:tg-podstawy' in next(Path('sources/pl/gw_split_2026_12_25/legacy/chapters/pl/graph_and_knot_theory').glob('01-*.tex')).read_text()
 print(len(ls),'labels PASS')

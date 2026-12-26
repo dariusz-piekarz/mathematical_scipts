@@ -2,7 +2,7 @@
 from pathlib import Path
 import collections as C
 import re
-s=next(Path('chapters/pl/graph_and_knot_theory').glob('10-*.tex')).read_text()
+s=next(Path('sources/pl/gw_split_2026_12_25/legacy/chapters/pl/graph_and_knot_theory').glob('10-*.tex')).read_text()
 p=Path('sources/pl/gw_split_2026_12_25')
 n=(p/'grf/10-kolorowania-wierzcholkow-krawedzi-i-listowe.tex').read_text()
 m=(p/'migration_parts/GW-10-TGRF-05-planarity.tex').read_text()
@@ -24,7 +24,7 @@ def labels(v):
 assert C.Counter(labels(s))+C.Counter(['ch:grf-coloring','sec:grf-vertex-coloring'])==C.Counter(labels(n)+labels(m)+labels(o))
 for file,anchor,owner in [('gw_10_minor.html','lem:tg-kuratowski-model-minor',m),('gw_coloring.html','sec:tg-five-color',o),('gw_10_kuratowski.html','thm:tg-kuratowski',m)]:
     assert anchor in owner and sum(anchor in v for v in [n,m,o])==1,file
-target=next(Path('chapters/pl/graph_and_knot_theory').glob('52-*.tex')).read_text()
+target=next(Path('sources/pl/gw_split_2026_12_25/legacy/chapters/pl/graph_and_knot_theory').glob('52-*.tex')).read_text()
 assert 'ch:gw-graph-classes' in labels(target)
 alltext='\n'.join(q.read_text() for q in (p/'grf').glob('*.tex'))
 ls=labels(alltext);assert len(ls)==len(set(ls))

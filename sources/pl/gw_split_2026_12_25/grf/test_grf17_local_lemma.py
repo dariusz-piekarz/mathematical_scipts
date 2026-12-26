@@ -7,7 +7,7 @@ import re
 p=Path('sources/pl/gw_split_2026_12_25')
 n=(p/'grf/17-teoria-ramseya-i-metoda-probabilistyczna.tex').read_text()
 r=(p/'migration_parts/GW-41-GRF-17-ramseya.tex').read_text()
-s=next(Path('chapters/pl/graph_and_knot_theory').glob('42-*.tex')).read_text()
+s=next(Path('sources/pl/gw_split_2026_12_25/legacy/chapters/pl/graph_and_knot_theory').glob('42-*.tex')).read_text()
 a=s.index(r'\section{Metoda pierwszego i drugiego momentu}')
 b=s.index(r'\section{Trójkąty i próg ich pojawiania się}')
 c=s.index(r'\section{Probabilistyczne oszacowanie liczb Ramseya}')

@@ -297,8 +297,6 @@ def route(before,after,changed,*,rtpc_validation_unchanged=False,alias_delta=Non
     if 'mathematical_programming' in all_books:
         paths['.github/workflows/mathematical-programming-validation.yml']={'mathematical_programming'}
     graph_split_books=all_books & {'graph_and_knot_theory','graph_theory','graph_algorithms','topological_graph_theory','discrete_geometry','knot_theory'}
-    if 'graph_theory' in all_books:
-        paths['.github/workflows/graph-knot-split-validation.yml']=graph_split_books
     if 'model_geometries' in all_books:
         paths['.github/workflows/model-geometries-validation.yml']={'model_geometries'}
         paths['application/tests/test_model_geometries_integration.py']={'model_geometries'}
@@ -536,6 +534,9 @@ def route(before,after,changed,*,rtpc_validation_unchanged=False,alias_delta=Non
         elif p in {'application/tests/test_figure_preview.py','application/tests/test_portable_preamble_sync.py'}:
             full=True
             reasons[p]='shared_reader_and_preamble_regression'
+        elif p=='.github/workflows/graph-knot-split-validation.yml':
+            reference_test_books |= graph_split_books
+            reasons[p]='registered_graph_split_validation_workflow'
         elif p=='catalog/topic_registry.json':
             reference_test_books |= graph_split_books
             reasons[p]='topic_registry_graph_split_delta'

@@ -39,6 +39,33 @@ permissions:
   contents: read
 
 jobs:
+  scope:
+    runs-on: ubuntu-latest
+    outputs:
+      pdf: ${{ steps.scope.outputs.pdf }}
+      reader: ${{ steps.scope.outputs.reader }}
+      legacy: ${{ steps.scope.outputs.legacy }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 2
+      - id: scope
+        env:
+          EVENT: ${{ github.event_name }}
+        run: |
+          python - <<'PY'
+          import os,subprocess
+          paths=subprocess.check_output(["git","diff","--name-only","HEAD^","HEAD"],text=True).splitlines()
+          prefixes=("graph_theory","graph_algorithms","topological_graph_theory","discrete_geometry","knot_theory","graph_and_knot_theory")
+          source=any(p.startswith(tuple("chapters/pl/"+b+"/" for b in prefixes)) or p in {"books/pl/"+b+".tex" for b in prefixes} or p in {"catalog/"+b+"_manifest.json" for b in prefixes} for p in paths)
+          preamble=any(p.startswith("application/config/preambles/") for p in paths)
+          reader=source or preamble or any(p.startswith("application/frontend/") or p=="application/config/ALIASY_PO_SCALENIACH.json" or p=="application/tests/browser_graph_knot_split.py" for p in paths)
+          legacy=source or any(p.startswith("tools/tests/test_graph_and_knot") or "/legacy/" in p for p in paths)
+          manual=os.environ["EVENT"]=="workflow_dispatch"
+          with open(os.environ["GITHUB_OUTPUT"],"a") as out:
+              for k,v in (("pdf",source or preamble),("reader",reader),("legacy",legacy)):
+                  out.write(k+"="+str(manual or v).lower()+"\n")
+          PY
   structure:
     runs-on: ubuntu-latest
     steps:
@@ -81,6 +108,8 @@ jobs:
           done
 
   legacy-models:
+    needs: scope
+    if: needs.scope.outputs.legacy == 'true'
     strategy:
       fail-fast: false
       matrix:
@@ -109,6 +138,8 @@ jobs:
           PY
 
   pdf:
+    needs: scope
+    if: needs.scope.outputs.pdf == 'true'
     strategy:
       fail-fast: false
       matrix:
@@ -137,6 +168,8 @@ jobs:
           path: ${{ runner.temp }}/${{ matrix.book }}/${{ matrix.book }}.*
 
   reader:
+    needs: scope
+    if: needs.scope.outputs.reader == 'true'
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4

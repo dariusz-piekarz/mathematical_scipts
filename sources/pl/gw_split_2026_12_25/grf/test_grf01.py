@@ -1,6 +1,6 @@
 import itertools as I,collections as C,re,json
 from pathlib import Path
-src=next(Path('chapters/pl/graph_and_knot_theory').glob('01-*.tex')).read_text()
+src=next(Path('sources/pl/gw_split_2026_12_25/legacy/chapters/pl/graph_and_knot_theory').glob('01-*.tex')).read_text()
 dst=Path('sources/pl/gw_split_2026_12_25/grf/01-podstawy-teorii-grafow.tex').read_text()
 # Exact unchanged proof, example, TikZ environments; stable labels.
 for env in ('proof','przyklad','tikzpicture'):

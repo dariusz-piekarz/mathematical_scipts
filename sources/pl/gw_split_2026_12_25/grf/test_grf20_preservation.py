@@ -2,7 +2,7 @@
 from pathlib import Path
 import collections as C
 import re
-src=next(Path('chapters/pl/graph_and_knot_theory').glob('43-*.tex')).read_text()
+src=next(Path('sources/pl/gw_split_2026_12_25/legacy/chapters/pl/graph_and_knot_theory').glob('43-*.tex')).read_text()
 root=Path('sources/pl/gw_split_2026_12_25/grf')
 dst=(root/'20-ekspandery-cheeger-i-spacery-losowe.tex').read_text()
 norm=dst.replace(r'''miarę Lebesgue'a na prostej przez $\lambda_1$ (w zapisie

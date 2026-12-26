@@ -3,7 +3,7 @@ from pathlib import Path
 import collections as C
 import itertools as I
 import re
-s=next(Path('chapters/pl/graph_and_knot_theory').glob('46-*.tex')).read_text()
+s=next(Path('sources/pl/gw_split_2026_12_25/legacy/chapters/pl/graph_and_knot_theory').glob('46-*.tex')).read_text()
 p=Path('sources/pl/gw_split_2026_12_25')
 n=(p/'grf/07-skojarzenia-ogolne-i-faktoryzacje.tex').read_text()
 m=(p/'migration_parts/GW-46-AGRF-10-algorytmy-skojarzen.tex').read_text()

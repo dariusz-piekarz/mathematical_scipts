@@ -2,7 +2,7 @@
 from pathlib import Path
 import collections as C
 import re
-s=next(Path('chapters/pl/graph_and_knot_theory').glob('02-*.tex')).read_text()
+s=next(Path('sources/pl/gw_split_2026_12_25/legacy/chapters/pl/graph_and_knot_theory').glob('02-*.tex')).read_text()
 root=Path('sources/pl/gw_split_2026_12_25')
 ps=[root/'grf/02-drzewa-lasy-mosty-i-cykle-fundamentalne.tex',root/'migration_parts/GW-02-AGRF-03-bst.tex',root/'migration_parts/GW-02-AGRF-04-red-black.tex']
 vals=[p.read_text() for p in ps]

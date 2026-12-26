@@ -4,7 +4,7 @@ import collections as C
 import itertools as I
 from functools import lru_cache
 import re
-s=next(Path('chapters/pl/graph_and_knot_theory').glob('53-*.tex')).read_text()
+s=next(Path('sources/pl/gw_split_2026_12_25/legacy/chapters/pl/graph_and_knot_theory').glob('53-*.tex')).read_text()
 p=Path('sources/pl/gw_split_2026_12_25')
 n=(p/'grf/15-szerokosc-drzewowa-sciezkowa-i-galeziowa.tex').read_text()
 m=(p/'migration_parts/GW-53-AGRF-13-programowanie-dynamiczne.tex').read_text()
