@@ -19,7 +19,9 @@ zbiorami prostszymi.
 W całym rozdziale $X$ oznacza ustalony zbiór, a wszystkie funkcje
 zbiorów przyjmują wartości w $[0,\infty]$, jeśli wyraźnie nie
 zaznaczono inaczej. Przyjmujemy $\inf\varnothing=\infty$ oraz
-$\sum_{n=1}^\infty a_n=\sup_{N\ge1}\sum_{n=1}^N a_n$ dla $a_n\ge0$.
+$\sum_{n=1}^\infty a_n=\sup_{N\ge1}\sum_{n=1}^N a_n$ dla
+$a_n\in[0,\infty]$. Korzystamy z konwencji przeliczalności i
+sumy rozłącznej ustalonych w rozdziale \ref{ch:przestrzenie-mierzalne}.
 
 \section{Miara zewnętrzna: definicja i własności}
 
@@ -29,7 +31,8 @@ Funkcję $\mu^*:\mathcal P(X)\to[0,\infty]$ nazywamy
 \emph{miarą zewnętrzną}, jeśli:
 \begin{enumerate}[label=\textup{(\roman*)}]
 \item $\mu^*(\varnothing)=0$;
-\item $A\subseteq B$ implikuje $\mu^*(A)\le\mu^*(B)$;
+\item dla dowolnych $A,B\subseteq X$ zawieranie
+$A\subseteq B$ implikuje $\mu^*(A)\le\mu^*(B)$;
 \item dla dowolnego ciągu $(A_n)_{n\ge1}$ podzbiorów $X$ zachodzi
 \begin{equation}\label{eq:outer-subadd}
 \mu^*\Big(\bigcup_{n=1}^\infty A_n\Big)
@@ -41,12 +44,23 @@ na ogół nie jest addytywna nawet dla rozłącznych zbiorów.
 \end{definicja}
 
 \begin{przyklad}[Najprostsze miary zewnętrzne]
-Dla każdego zbioru $X$ funkcja $\mu^*(A)=0$ jest miarą zewnętrzną.
+\label{ex:me03-simple-outer}
+Dla każdego zbioru $X$ funkcja $\mu^*:\mathcal P(X)\to[0,\infty]$,
+$\mu^*(A)=0$ dla wszystkich $A\subseteq X$, spełnia trzy aksjomaty
+miary zewnętrznej: każda z obu stron nierówności w definicji
+jest równa zero.
 Miara licząca $\#(A)$ z przykładu \ref{ex:counting}, traktowana
-jako funkcja na $\mathcal P(X)$, także jest miarą zewnętrzną.
-Bardziej pouczający przykład otrzymujemy na $X=\{a,b\}$, gdy
-$\mu^*(\varnothing)=0$ i $\mu^*(A)=1$ dla każdego $A\ne\varnothing$.
-Wtedy $\mu^*(\{a\}\cup\{b\})=1\ne2=\mu^*(\{a\})+\mu^*(\{b\})$.
+jako funkcja na $\mathcal P(X)$, także jest miarą zewnętrzną:
+jej monotoniczność i podaddytywność wynikają z twierdzenia
+\ref{thm:basic-measure}.
+Bardziej pouczający przykład otrzymujemy na $X=\{a,b\}$,
+gdzie $a\ne b$, gdy $\mu^*(\varnothing)=0$ i $\mu^*(A)=1$
+dla każdego niepustego $A\subseteq X$. Monotoniczność wynika
+wprost z tych dwóch wartości. Jeśli suma $\bigcup_nA_n$ jest
+pusta, wszystkie $A_n$ są puste; jeśli jest niepusta, co najmniej
+jeden $A_n$ jest niepusty i $\sum_n\mu^*(A_n)\ge 1$.
+Zatem zachodzi podaddytywność. Nie zachodzi jednak addytywność:
+$\mu^*(\{a\}\sqcup\{b\})=1\ne2=\mu^*(\{a\})+\mu^*(\{b\})$.
 Wkrótce zobaczymy, że jej zbiory mierzalne w sensie Carathéodory'ego
 to jedynie $\varnothing$ i $X$.
 \end{przyklad}
@@ -78,26 +92,34 @@ W przeciwnym przypadku, przy ustalonym $\varepsilon>0$, dla każdego
 $j$ wybieramy pokrycie $E_j\subseteq\bigcup_{k\ge1}C_{j,k}$, dla
 którego
 $\sum_{k\ge1}c(C_{j,k})<\mu_c^*(E_j)+\varepsilon2^{-j}$.
-Taki wybór jest możliwy z definicji infimum; sumy skończone też
-można uzupełnić pustymi zbiorami. Rodzina
-$\{C_{j,k}:j,k\ge1\}$ jest przeliczalna i pokrywa $E$. Zatem
+Każde $\mu_c^*(E_j)$ jest skończone. Z definicji infimum
+istnieją dopuszczalne pokrycia z zadanym oszacowaniem
+i możemy je wybrać jednocześnie, korzystając z aksjomatu wyboru.
+Pokrycia skończone można uzupełnić pustymi zbiorami.
+Z \atlasref{LST-27::thm:card-n2}{przeliczalności par liczb naturalnych}
+możemy ponumerować rodzinę indeksowaną przez $(j,k)\in\mathbb N^2$
+jako jeden ciąg, zachowując każde wystąpienie (także powtórzenia).
+Ciąg ten pokrywa $E$, a jego koszt jest nieujemną sumą
+po wszystkich parach indeksów. Zatem
 \[
 \mu_c^*(E)\le \sum_{j,k\ge1}c(C_{j,k})
 \le\sum_{j\ge1}\mu_c^*(E_j)+\varepsilon.
 \]
 Ponieważ $\varepsilon>0$ było dowolne, otrzymujemy
-\eqref{eq:outer-subadd}. Przestawianie sum jest tu dozwolone,
-gdyż wszystkie składniki są nieujemne: obie sumy to kresy górne
-sum po skończonych podzbiorach $\mathbb N^2$.
+\eqref{eq:outer-subadd}. Użyta równość sum nieróżniących się
+kolejnością indeksów wynika z nieujemności składników
+i argumentu z przykładu \ref{ex:weighted-discrete}, także
+dla nieskończonych wartości kosztu.
 \end{proof}
 
 \begin{uwaga}[Rola założeń]
-W konstrukcji wystarczy, aby każde $E\subseteq X$ miało jakieś
-przeliczalne pokrycie zbiorami z $\mathcal C$; przyjęte założenie
-zapewnia to jednocześnie wszystkim $E$. Nie wymagamy addytywności $c$.
+Założenie, że $X$ ma przeliczalne pokrycie zbiorami z
+$\mathcal C$, zapewnia niepustość rodziny dopuszczalnych pokryć
+każdego $E\subseteq X$. Nie zapewnia natomiast istnienia
+pokrycia o skończonym koszcie ani realizacji infimum. Nie wymagamy addytywności $c$.
 Z drugiej strony samo pokrywanie nie gwarantuje, że
 $\mu_c^*(C)=c(C)$ dla $C\in\mathcal C$.
-Jeżeli natomiast $\mathcal C$ jest algebrą, a $c$ jest premiarą,
+Jeżeli natomiast $\mathcal C$ jest algebrą, a $c$ jest przedmiarą,
 to równość $\mu_c^*(C)=c(C)$ zachodzi dla każdego
 $C\in\mathcal C$, co udowodnimy dalej. Warunek ten jest
 wystarczający, lecz nie jest konieczny.
@@ -126,7 +148,8 @@ $\mu^*(T)=\infty$.
 \label{thm:caratheodory}
 Jeśli $\mu^*$ jest miarą zewnętrzną na $X$, to
 $\mathcal M_{\mu^*}$ jest $\sigma$-algebrą na $X$, zaś
-$\mu:=\mu^*|_{\mathcal M_{\mu^*}}$ jest miarą. Ponadto miara
+ograniczenie $\mu:=\mu^*|_{\mathcal M_{\mu^*}}:
+\mathcal M_{\mu^*}\to[0,\infty]$ jest miarą. Ponadto miara
 $\mu$ jest zupełna: każdy podzbiór zbioru $\mu$-miary zero jest
 $\mu^*$-mierzalny i ma miarę zero.
 \end{twierdzenie}
@@ -160,17 +183,27 @@ przekroje, dzięki prawom de Morgana.
 \emph{Krok 3: przeliczalne sumy rozłączne.}
 Niech $(E_n)_{n\ge1}$ będzie parami rozłącznym ciągiem
 zbiorów mierzalnych, a $E=\bigcup_nE_n$.
-Wielokrotnie stosując kryterium do $E_1,\ldots,E_N$,
-otrzymujemy dla dowolnego $T\subseteq X$
+Wykażemy przez indukcję względem $N\ge1$, że dla dowolnego
+$T\subseteq X$ zachodzi
 \[
 \mu^*(T)=\sum_{n=1}^N\mu^*(T\cap E_n)
 +\mu^*\Big(T\setminus\bigcup_{n=1}^N E_n\Big).
 \]
+Dla $N=1$ jest to kryterium dla $E_1$.
+Jeżeli równość zachodzi dla $N$, stosujemy kryterium dla
+$E_{N+1}$ do zbioru $T\setminus\bigcup_{n=1}^N E_n$.
+Z rozłączności $E_n$ część przecięcia jest równa $T\cap E_{N+1}$,
+a pozostała część jest równa $T\setminus\bigcup_{n=1}^{N+1}E_n$.
+Otrzymujemy tezę dla $N+1$, bez odejmowania miar.
 Ponieważ $T\setminus E\subseteq T\setminus\bigcup_{n=1}^N E_n$,
 monotoniczność daje
 $\mu^*(T)\ge\sum_{n=1}^N\mu^*(T\cap E_n)
 +\mu^*(T\setminus E)$.
-Przechodząc do kresu górnego po $N$, otrzymujemy
+Jeżeli $\mu^*(T\setminus E)=\infty$, powyższa nierówność
+wymusza $\mu^*(T)=\infty$ i kolejna nierówność jest spełniona.
+Jeśli $\mu^*(T\setminus E)<\infty$, dodawanie tej stałej
+zachowuje kres górny rosnących sum częściowych.
+W obu przypadkach otrzymujemy
 \[
 \mu^*(T)\ge\sum_{n=1}^\infty\mu^*(T\cap E_n)
 +\mu^*(T\setminus E)
@@ -182,8 +215,12 @@ $T\cap E=\bigcup_n(T\cap E_n)$. To dowodzi mierzalności $E$.
 \emph{Krok 4: dowolne sumy przeliczalne.}
 Dla mierzalnych $A_n$ stosujemy rozłącznienie
 $E_1=A_1$ oraz $E_n=A_n\setminus\bigcup_{k<n}A_k$ dla $n\ge2$.
-Na mocy poprzednich kroków wszystkie $E_n$ są mierzalne i
-$\bigcup_n A_n=\bigcup_n E_n$; zatem
+Na mocy poprzednich kroków wszystkie $E_n$ są mierzalne
+(różnice są przekrojami z dopełnieniami). Dla $m<n$ zachodzi
+$E_m\subseteq A_m$ i $E_n\cap A_m=\varnothing$, więc zbiory $E_n$
+są parami rozłączne. Każdy punkt sumy $\bigcup_nA_n$ należy do
+$E_j$, gdzie $j$ jest najmniejszym indeksem, dla którego
+należy do $A_j$. Mamy więc $\bigcup_n A_n=\bigsqcup_n E_n$; zatem
 $\mathcal M_{\mu^*}$ jest $\sigma$-algebrą.
 
 \emph{Krok 5: przeliczalna addytywność.}
@@ -204,21 +241,27 @@ Podaddytywność daje nierówność przeciwną. Zatem $S$ jest
 mierzalny oraz $\mu^*(S)=0$.
 \end{proof}
 
-\begin{przyklad}[Miara zewnętrzna, która nie mierzy wszystkich zbiorów]
-Niech $X=\{a,b\}$ oraz $\mu^*(A)=1$ dla $A\ne\varnothing$.
+\begin{przyklad}[Miara zewnętrzna z niemierzalnymi podzbiorami]
+Rozważmy miarę zewnętrzną z przykładu \ref{ex:me03-simple-outer}:
+$X=\{a,b\}$, $a\ne b$, $\mu^*(\varnothing)=0$ i
+$\mu^*(A)=1$ dla $\varnothing\ne A\subseteq X$.
 Gdyby $E=\{a\}$ było mierzalne, podstawienie $T=X$ dałoby
 $1=\mu^*(X)=\mu^*(\{a\})+\mu^*(\{b\})=2$,
-sprzeczność. Stąd $\mathcal M_{\mu^*}=\{\varnothing,X\}$.
+sprzeczność. Dopełnienie singletonu $\{a\}$ to $\{b\}$,
+więc $\{b\}$ także nie jest mierzalne (gdyby było, jego
+dopełnienie byłoby mierzalne). Z kroku 1 dowodu twierdzenia
+\ref{thm:caratheodory} zbiory $\varnothing$ i $X$ są mierzalne.
+Stąd $\mathcal M_{\mu^*}=\{\varnothing,X\}$.
 To pokazuje, że kryterium Carathéodory'ego ma rzeczywistą treść.
 \end{przyklad}
 
-\section{Premiary na algebrach zbiorów}
+\section{Przedmiary na algebrach zbiorów}
 
-\begin{definicja}[Premiara]
+\begin{definicja}[Przedmiara]
 \label{def:premeasure}
 Niech $\mathcal A$ będzie algebrą podzbiorów $X$.
 Funkcję $\mu_0:\mathcal A\to[0,\infty]$ nazywamy
-\emph{premiarą}, jeżeli $\mu_0(\varnothing)=0$ i dla każdego
+\emph{przedmiarą}, jeżeli $\mu_0(\varnothing)=0$ i dla każdego
 ciągu parami rozłącznych $A_n\in\mathcal A$ takiego, że
 $A=\bigcup_{n\ge1}A_n\in\mathcal A$, zachodzi
 \begin{equation}\label{eq:premeasure}
@@ -228,9 +271,9 @@ Warunek nie zakłada, że $\bigcup_nA_n$ zawsze należy do
 $\mathcal A$; algebra nie musi być $\sigma$-algebrą.
 \end{definicja}
 
-\begin{lemat}[Podaddytywność premiary na pokryciach]
+\begin{lemat}[Podaddytywność przedmiary na pokryciach]
 \label{lem:premeasure-cover}
-Jeżeli $\mu_0$ jest premiarą na $\mathcal A$, zaś
+Jeżeli $\mu_0$ jest przedmiarą na $\mathcal A$, zaś
 $A,A_n\in\mathcal A$ i $A\subseteq\bigcup_{n\ge1}A_n$,
 to $\mu_0(A)\le\sum_{n\ge1}\mu_0(A_n)$.
 \end{lemat}
@@ -239,41 +282,61 @@ to $\mu_0(A)\le\sum_{n\ge1}\mu_0(A_n)$.
 Tworzymy rozłączne zbiory
 $B_1=A\cap A_1$ i
 $B_n=(A\cap A_n)\setminus\bigcup_{k<n}A_k$ dla $n\ge2$.
-Wszystkie należą do algebry, a $A=\bigsqcup_nB_n$.
-Z \eqref{eq:premeasure} oraz monotoniczności premiary
-(wynikającej ze skończonej addytywności) dostajemy
+Wszystkie należą do algebry (zamknięcie na skończone sumy,
+przekroje i różnice). Jeśli $m<n$, to $B_m\subseteq A_m$
+oraz $B_n\cap A_m=\varnothing$, więc są parami rozłączne.
+Każdy punkt $x\in A$ należy do $B_j$ dla najmniejszego
+indeksu $j$ z $x\in A_j$.
+Stąd $A=\bigsqcup_n B_n$, przy czym $A\in\mathcal A$ z założenia.
+Przedmiara jest skończenie addytywna, ponieważ rodzinę skończoną
+można uzupełnić zbiorami pustymi. W szczególności dla
+$C\subseteq D$ w $\mathcal A$ zachodzi
+$\mu_0(D)=\mu_0(C)+\mu_0(D\setminus C)\ge \mu_0(C)$.
+Równość \eqref{eq:premeasure} oraz monotoniczność i $B_n\subseteq A_n$ dają
 $\mu_0(A)=\sum_n\mu_0(B_n)\le\sum_n\mu_0(A_n)$.
 \end{proof}
 
 \begin{przyklad}[Skończona addytywność nie wystarcza]
 Na $X=\mathbb N$ niech $\mathcal A$ będzie algebrą
-zbiorów skończonych i kofinitywnych. Określmy
+zbiorów skończonych i zbiorów o skończonym dopełnieniu
+z przykładu \ref{ex:finite-cofinite}. Określmy
 $\nu_0(A)=0$, gdy $A$ jest skończony, oraz
 $\nu_0(A)=1$, gdy $\mathbb N\setminus A$ jest skończony.
-Jest to funkcja skończenie addytywna: dwa rozłączne
-zbiory kofinitywne nie istnieją, a dołączenie zbioru
-skończonego nie zmienia wartości. Nie jest premiarą, gdyż
+Definicja jest jednoznaczna, bo $\mathbb N$ jest nieskończony.
+Mamy $\nu_0(\varnothing)=0$. Dwa zbiory o skończonym
+dopełnieniu nie mogą być rozłączne, gdyż przecięcie
+takich zbiorów także ma skończone dopełnienie, a zatem jest
+niepuste. Suma skończonej rodziny rozłącznych zbiorów z
+$\mathcal A$ jest skończona, jeśli wszystkie są skończone,
+i ma skończone dopełnienie, jeśli jeden ma tę własność.
+Wartość sumy jest więc równa sumie wartości składników. Nie jest przedmiarą, gdyż
 $\mathbb N=\bigsqcup_{n\ge1}\{n\}$, natomiast
 $\nu_0(\mathbb N)=1\ne\sum_n\nu_0(\{n\})=0$.
 Każda miara rozszerzająca $\nu_0$ musiałaby spełniać
 sprzeczną równość, toteż takie rozszerzenie nie istnieje.
 \end{przyklad}
 
-\begin{twierdzenie}[Kryterium ciągłości premiary skończonej]
+\begin{twierdzenie}[Kryterium ciągłości przedmiary skończonej]
 \label{thm:premeasure-continuity}
 Niech $\mathcal A$ będzie algebrą podzbiorów $X$, a
-$\mu_0:\mathcal A\to[0,\infty)$ funkcją skończenie addytywną
+$\mu_0:\mathcal A\to[0,\infty]$ funkcją skończenie addytywną
 spełniającą $\mu_0(X)<\infty$ i $\mu_0(\varnothing)=0$.
-Wówczas $\mu_0$ jest premiarą wtedy i tylko wtedy, gdy
+Wówczas $\mu_0$ jest przedmiarą wtedy i tylko wtedy, gdy
 $A_n\in\mathcal A$, $A_n\downarrow\varnothing$ implikuje
 $\mu_0(A_n)\to0$.
 \end{twierdzenie}
 
 \begin{proof}
-Jeśli $\mu_0$ jest premiarą, to dla
+Ze skończonej addytywności i nieujemności wynika
+$\mu_0(C)\leq\mu_0(X)<\infty$ dla wszystkich $C\in\mathcal A$.
+Jeśli $\mu_0$ jest przedmiarą, to dla
 $A_n\downarrow\varnothing$ zbiory $D_n=A_n\setminus A_{n+1}$
-są rozłączne i $A_1=\bigsqcup_nD_n$.
-W konsekwencji
+należą do algebry i są parami rozłączne. Dla $x\in A_n$
+istnieje najmniejszy $k\geq n$ taki, że $x\notin A_{k+1}$,
+gdyż przekrój wszystkich $A_j$ jest pusty. Wówczas $x\in D_k$.
+Ponieważ dla $k\geq n$ mamy $D_k\subseteq A_n$,
+otrzymujemy $A_n=\bigsqcup_{k\geq n}D_k$.
+Przeliczalna addytywność przedmiary daje
 $\mu_0(A_n)=\sum_{k\ge n}\mu_0(D_k)\to0$,
 gdyż szereg ma skończoną sumę $\mu_0(A_1)\le\mu_0(X)$.
 
@@ -288,7 +351,7 @@ Po przejściu do granicy otrzymujemy \eqref{eq:premeasure}.
 \begin{uwaga}
 Nie wolno bez zmian stosować twierdzenia
 \ref{thm:premeasure-continuity} przy $\mu_0(X)=\infty$.
-Na przykład miara licząca na $\mathbb N$ jest premiarą,
+Na przykład miara licząca na $\mathbb N$ jest przedmiarą,
 lecz dla $A_n=\{n,n+1,\ldots\}$ mamy $A_n\downarrow\varnothing$
 i $\mu_0(A_n)=\infty$ dla wszystkich $n$.
 \end{uwaga}
@@ -301,7 +364,7 @@ i $\mu_0(A_n)=\infty$ dla wszystkich $n$.
 \begin{twierdzenie}[Rozszerzenie Carathéodory'ego]
 \label{thm:extension-caratheodory}
 Niech $\mathcal A$ będzie algebrą podzbiorów $X$, a
-$\mu_0$ premiarą na $\mathcal A$. Zdefiniujmy $\mu^*$
+$\mu_0$ przedmiarą na $\mathcal A$. Zdefiniujmy $\mu^*$
 przez \eqref{eq:outer-cover}, biorąc $\mathcal C=\mathcal A$
 i $c=\mu_0$. Wówczas:
 \begin{enumerate}[label=\textup{(\roman*)}]
@@ -346,21 +409,30 @@ Punkt (iv) jest już konsekwencją twierdzenia
 $\sigma$-algebrą zawierającą $\mathcal A$, zatem
 zawiera $\sigma(\mathcal A)$; ograniczenie $\mu^*$
 jest na niej miarą, zaś na $\mathcal M_{\mu^*}$ miarą zupełną.
+Ograniczenie do $\sigma(\mathcal A)$ może nie być zupełne:
+jeżeli za $\mathcal A$ przyjmiemy $\sigma$-algebrę z przykładu
+\ref{ex:incomplete-measure}, a za przedmiarę tam określoną miarę,
+to $\sigma(\mathcal A)=\mathcal A$ i z punktu (iii)
+ograniczenie zgadza się z tą niezupełną miarą.
 \end{proof}
 
-\begin{definicja}[\texorpdfstring{$\sigma$}{sigma}-skończona premiara]\label{idx:03:definicja:09}
+\begin{definicja}[\texorpdfstring{$\sigma$}{sigma}-skończona przedmiara]\label{idx:03:definicja:09}
 
-Premiarę $\mu_0$ na algebrze $\mathcal A$ nazywamy
+Przedmiarę $\mu_0$ na algebrze podzbiorów $X$ oznaczonej
+przez $\mathcal A$ nazywamy
 $\sigma$-\emph{skończoną}, jeżeli istnieją
 $A_n\in\mathcal A$ takie, że $X=\bigcup_nA_n$ oraz
 $\mu_0(A_n)<\infty$ dla każdego $n$.
 Możemy zawsze zastąpić $A_n$ sumami skończonymi
-$A_1\cup\cdots\cup A_n$, otrzymując ciąg rosnący.
+$A_1\cup\cdots\cup A_n$, otrzymując ciąg rosnący, którego
+wyrazy należą do algebry i mają skończoną przedmiarę:
+z lematu \ref{lem:premeasure-cover} ich przedmiara nie
+przekracza $\sum_{j=1}^n\mu_0(A_j)$.
 \end{definicja}
 
 \begin{twierdzenie}[Jednoznaczność rozszerzenia]
 \label{thm:extension-uniqueness}
-Jeśli premiara $\mu_0$ na algebrze $\mathcal A$ jest
+Jeśli przedmiara $\mu_0$ na algebrze $\mathcal A$ jest
 $\sigma$-skończona, to istnieje dokładnie jedna miara
 na $\sigma(\mathcal A)$, której ograniczenie do
 $\mathcal A$ jest równe $\mu_0$.
@@ -373,11 +445,17 @@ Wybierzmy rosnący ciąg $A_n\in\mathcal A$ o
 $\bigcup_n A_n=X$ i $\mu_0(A_n)<\infty$.
 Dla ustalonego $n$ funkcje
 $\mu_n(E)=\mu(E\cap A_n)$ oraz $\nu_n(E)=\nu(E\cap A_n)$,
-$E\in\sigma(\mathcal A)$, są miarami skończonymi.
+$E\in\sigma(\mathcal A)$, są miarami na mocy konstrukcji
+ograniczenia z definicji \ref{def:restriction} i jej uzasadnienia,
+bo $A_n\in\mathcal A\subseteq\sigma(\mathcal A)$. Ich wartości
+na $X$ są skończone, gdyż obie są równe $\mu_0(A_n)$.
 Zgadzają się na algebrze $\mathcal A$, ponieważ
 $E\cap A_n\in\mathcal A$ dla $E\in\mathcal A$.
-Algebra jest układem $\pi$ i generuje
-$\sigma(\mathcal A)$. Z twierdzenia
+Algebra jest niepusta i zamknięta na skończone przekroje,
+więc jest układem $\pi$ i generuje $\sigma(\mathcal A)$.
+Całkowite masy są równe:
+$\mu_n(X)=\mu_0(A_n)=\nu_n(X)<\infty$.
+Z twierdzenia
 \ref{thm:uniqueness-finite} otrzymujemy
 $\mu_n(E)=\nu_n(E)$ dla każdego $E\in\sigma(\mathcal A)$.
 Ponieważ $E\cap A_n\uparrow E$, ciągłość miary z dołu
@@ -385,12 +463,29 @@ Ponieważ $E\cap A_n\uparrow E$, ciągłość miary z dołu
 $\mu(E)=\lim_n\mu_n(E)=\lim_n\nu_n(E)=\nu(E)$.
 \end{proof}
 
-\begin{przyklad}[Dlaczego potrzebna jest $\sigma$-skończoność]
+\begin{przyklad}[Brak jednoznaczności bez $\sigma$-skończoności]
 \label{ex:nonunique-extension}
 Na $X=\mathbb R$ niech $\mathcal A$ będzie algebrą
 generowaną przez przedziały $[a,b)$, gdzie $a<b$ są
 rzeczywiste. Każdy niepusty element $\mathcal A$ zawiera
-niezdegenerowany przedział; ponadto
+niezdegenerowany przedział. Istotnie, każdy element algebry generowanej
+przez skończoną rodzinę przedziałów o uporządkowanych
+różnych końcach $t_1<\dots<t_m$ jest sumą składników
+podziału
+$(-\infty,t_1)$, $[t_j,t_{j+1})$ dla $1\le j<m$ oraz
+$[t_m,\infty)$; jeśli nie ma końców, podział składa się
+z samej prostej. Każdy składnik zawiera niezdegenerowany
+przedział. Rodziny tych skończonych sum tworzą po zebraniu
+wszystkich skończonych zbiorów końców algebrę: dla dwóch
+zbiorów można użyć wspólnego podziału, dodając wszystkie
+ich końce, co zachowuje dopełnienia i skończone sumy.
+Algebra ta zawiera generatory, więc każdy element
+$\mathcal A$ ma opisaną postać.
+Ponadto $\mathcal A\subseteq\mathcal B(\mathbb R)$, bo
+przedziały półotwarte są borelowskie, a z drugiej strony
+dla $a<b$ zachodzi
+$(a,b)=\bigcup_{n:\,a+1/n<b}[a+1/n,b)\in\sigma(\mathcal A)$.
+Z twierdzenia \ref{thm:borel-generators-R} wnioskujemy
 $\sigma(\mathcal A)=\mathcal B(\mathbb R)$.
 Na zbiorach borelowskich rozważmy dwie miary:
 \[
@@ -399,40 +494,54 @@ Na zbiorach borelowskich rozważmy dwie miary:
 \infty,&E\text{ jest nieprzeliczalny}.
 \end{cases}
 \]
-Funkcja $\nu$ jest miarą, gdyż przeliczalna suma zbiorów
+Mamy $\nu(\varnothing)=0$. Dla każdego ciągu parami rozłącznych
+borelowskich zbiorów $E_n$ przeliczalna suma zbiorów
 przeliczalnych jest przeliczalna, a suma zawierająca
-zbiór nieprzeliczalny jest nieprzeliczalna. Na każdym
+zbiór nieprzeliczalny jest nieprzeliczalna. Zatem jeśli
+wszystkie $E_n$ są przeliczalne, obie strony równości
+addytywności wynoszą zero; w przeciwnym razie obie wynoszą
+$\infty$. Funkcja $\nu$ jest więc miarą. Na każdym
 niepustym elemencie $\mathcal A$ obie miary mają wartość
 $\infty$, zaś na pustym obie są równe zero. Są to więc
-różne rozszerzenia tej samej premiary:
+różne rozszerzenia tej samej przedmiary:
 $\mu(\{0\})=1$, natomiast $\nu(\{0\})=0$.
-Premiara nie jest $\sigma$-skończona: jej jedynym
+Przedmiara nie jest $\sigma$-skończona: jej jedynym
 zbiorem o skończonej mierze jest $\varnothing$.
 \end{przyklad}
 
 \begin{uwaga}[Różne role założeń]
-Premiara daje istnienie rozszerzenia na $\sigma(\mathcal A)$
+Przedmiara daje istnienie rozszerzenia na $\sigma(\mathcal A)$
 bez założenia $\sigma$-skończoności. To założenie pojawia się
 dopiero przy jednoznaczności rozszerzenia oraz przy
 identyfikacji całej rodziny zbiorów Carathéodory'ego
-z uzupełnieniem $\sigma(\mathcal A)$. W szczególności
-stwierdzenie o istnieniu i stwierdzenie o jednoznaczności
-nie są jednym i tym samym twierdzeniem.
+z uzupełnieniem $\sigma(\mathcal A)$. Jest to warunek
+wystarczający, a nie konieczny dla każdego konkretnego
+problemu rozszerzenia: gdy $\mathcal A$ jest już $\sigma$-algebrą,
+rozszerzenie na $\sigma(\mathcal A)=\mathcal A$ jest jedyne
+nawet dla miary nieskończonej. Istnienie i jednoznaczność
+mają zatem różne założenia.
 \end{uwaga}
 
 \section{Kiedy mierzalność Carathéodory'ego jest uzupełnieniem rozszerzenia?}
 
 Rozszerzenie otrzymane z twierdzenia
 \ref{thm:extension-caratheodory} jest określone na
-$\mathcal M_{\mu^*}$, zwykle większej niż $\sigma(\mathcal A)$.
+$\mathcal M_{\mu^*}\supseteq\sigma(\mathcal A)$.
+Zawieranie może być ścisłe: dla niezupełnej miary z przykładu
+\ref{ex:incomplete-measure} można przyjąć za $\mathcal A$ jej
+$\sigma$-algebrę, a zupełne rozszerzenie zawiera również
+niemierzalny wcześniej podzbiór zbioru miary zero.
 Nie należy utożsamiać tych rodzin bez dowodu.
 Poniższy rezultat określa ich związek przy
 $\sigma$-skończoności.
 
 \begin{lemat}[Aproksymacja od góry]
 \label{lem:outer-approx-algebra}
-Niech $\mu_0$ będzie premiarą na algebrze $\mathcal A$ i
-$\mu^*$ jej miarą zewnętrzną. Jeśli $E\subseteq X$ oraz
+Niech $\mu_0$ będzie przedmiarą na algebrze $\mathcal A$ i
+$\mu^*$ miarą zewnętrzną określoną przez \eqref{eq:outer-cover}
+dla $c=\mu_0$, $\mathcal C=\mathcal A$.
+Niech $\mu=\mu^*|_{\mathcal M_{\mu^*}}$ będzie miarą
+z twierdzenia \ref{thm:caratheodory}. Jeśli $E\subseteq X$ oraz
 $\mu^*(E)<\infty$, to dla każdego $\varepsilon>0$
 istnieje $B\in\sigma(\mathcal A)$, $E\subseteq B$, takie, że
 $\mu^*(B)\le\mu^*(E)+\varepsilon$.
@@ -454,9 +563,11 @@ $\mu(B\setminus E)<\varepsilon$.
 
 \begin{twierdzenie}[Uzupełnienie rozszerzenia]
 \label{thm:caratheodory-completion}
-Załóżmy, że premiara $\mu_0$ na algebrze $\mathcal A$
+Załóżmy, że przedmiara $\mu_0$ na algebrze $\mathcal A$
 jest $\sigma$-skończona. Niech $\mu^*$ będzie wyznaczoną
-przez nią miarą zewnętrzną, a $\mu_B=\mu^*|_{\sigma(\mathcal A)}$.
+przez nią miarą zewnętrzną z \eqref{eq:outer-cover}.
+Oznaczmy $\mu=\mu^*|_{\mathcal M_{\mu^*}}$ oraz
+$\mu_B=\mu^*|_{\sigma(\mathcal A)}$.
 Wówczas przestrzeń
 $(X,\mathcal M_{\mu^*},\mu^*|_{\mathcal M_{\mu^*}})$
 jest uzupełnieniem przestrzeni
@@ -470,9 +581,12 @@ $C\subseteq E\subseteq D$ i $\mu_B(D\setminus C)=0$.
 \begin{proof}
 Wybierzmy rosnący ciąg $A_n\in\mathcal A$ pokrywający $X$,
 przy czym $\mu_0(A_n)<\infty$. Dla ustalonego mierzalnego
-$E$ zbiór $E_n=E\cap A_n$ jest mierzalny i ma skończoną miarę.
+$E\in\mathcal M_{\mu^*}$ zbiór $E_n=E\cap A_n$ jest
+mierzalny i ma skończoną miarę:
+$\mu(E_n)\leq\mu(A_n)=\mu_0(A_n)<\infty$.
 Dla każdego $k,n\ge1$ lemat \ref{lem:outer-approx-algebra}
-daje $B_{n,k}\in\sigma(\mathcal A)$ z
+daje $B_{n,k}\in\sigma(\mathcal A)$; wybieramy te zbiory
+jednocześnie dla wszystkich par $(n,k)$ tak, że
 $E_n\subseteq B_{n,k}$ oraz
 $\mu(B_{n,k}\setminus E_n)<2^{-n}/k$.
 Połóżmy $D_k=\bigcup_{n\ge1}B_{n,k}$.
@@ -483,6 +597,9 @@ $E\subseteq D_k$, gdyż $E=\bigcup_nE_n$, i
 \le\sum_n\mu(B_{n,k}\setminus E)
 \le\sum_n\mu(B_{n,k}\setminus E_n)<\frac1k.
 \]
+Ostatnia nierówność jest ostra, ponieważ już dla $n=1$
+mamy ścisłe oszacowanie, a suma pozostałych wyrazów nie
+przekracza $\sum_{n\ge2}2^{-n}/k=1/(2k)$.
 Zbiór $D=\bigcap_{k\ge1}D_k$ należy do
 $\sigma(\mathcal A)$, zawiera $E$ i spełnia
 $\mu(D\setminus E)=0$, ponieważ
@@ -497,12 +614,19 @@ Wobec $C\subseteq E\subseteq D$ mamy
 $D\setminus C=(D\setminus E)\sqcup(E\setminus C)$,
 zatem $\mu_B(D\setminus C)=0$.
 
-Każdy zbiór z uzupełnienia $\sigma(\mathcal A)$ różni
-się od zbioru z $\sigma(\mathcal A)$ o podzbiór
-zbioru $\mu_B$-zerowego, a więc jest
-$\mu^*$-mierzalny z zupełności twierdzenia
-\ref{thm:caratheodory}. Przed chwilą udowodniliśmy
-zawieranie przeciwne, kończąc dowód.
+Jeśli $F$ należy do uzupełnienia $\sigma(\mathcal A)$,
+to na mocy twierdzenia \ref{thm:completion} istnieją
+$P,Q\in\sigma(\mathcal A)$, $P\subseteq F\subseteq Q$,
+$\mu_B(Q\setminus P)=0$. Zatem $F\setminus P$ jest podzbiorem
+mierzalnego zbioru $Q\setminus P$ miary zero, więc z zupełności
+w twierdzeniu \ref{thm:caratheodory} należy do
+$\mathcal M_{\mu^*}$. Wobec $P\in\mathcal M_{\mu^*}$
+mamy $F=P\cup(F\setminus P)\in\mathcal M_{\mu^*}$. Przed chwilą udowodniliśmy zawieranie przeciwne.
+Na tak określonej wspólnej $\sigma$-algebrze obie miary są
+równe: dla $C\subseteq E\subseteq D$ z tezy
+$\mu(C)=\mu(D)$, a monotoniczność daje $\mu(E)=\mu(C)$,
+co jest dokładnie wzorem na uzupełnioną miarę z twierdzenia
+\ref{thm:completion}.
 \end{proof}
 
 \begin{uwaga}[Dlaczego to rozróżnienie jest ważne?]
@@ -515,15 +639,16 @@ do borelowskiej $\sigma$-algebry nie musi być zupełne.
 \section{Jeszcze jeden sposób interpretacji konstrukcji}
 
 Dla zbioru $E\subseteq X$ liczba $\mu^*(E)$ jest
-najmniejszym kosztem \emph{przeliczalnego pokrycia} $E$
-przez zbiory z wyjściowej algebry. Mierzalność w sensie
-Carathéodory'ego oznacza, że przecięcie z $E$ oraz z jego
-dopełnieniem nie powoduje sztucznej utraty kosztu,
-niezależnie od badanego zbioru $T$.
+kresem dolnym kosztów \emph{przeliczalnych pokryć} $E$
+przez zbiory z wyjściowej algebry, niekoniecznie osiąganym
+przez którekolwiek pokrycie. Mierzalność w sensie Carathéodory'ego oznacza, że dla
+każdego badanego zbioru $T\subseteq X$ jego miara zewnętrzna
+jest dokładnie sumą miar zewnętrznych części $T\cap E$
+oraz $T\setminus E$.
 
 Następujące trzy kroki to logiczny szkielet rozdziału:
 \begin{enumerate}
-\item z premiary $\mu_0$ tworzymy $\mu^*$ na całej $\mathcal P(X)$;
+\item z przedmiary $\mu_0$ tworzymy $\mu^*$ na całej $\mathcal P(X)$;
 \item warunek \eqref{eq:caratheodory-criterion} wyodrębnia
 $\sigma$-algebrę, na której $\mu^*$ jest miarą;
 \item przy $\sigma$-skończoności dostajemy jedyne
