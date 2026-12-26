@@ -12,10 +12,13 @@ class Chapter27(unittest.TestCase):
     def test_stable_labels(self):
         text = SOURCE.read_text(encoding="utf-8")
         labels = re.findall(r"\\label\{([^}]+)\}", text)
-        self.assertEqual(len(labels), 11)
-        self.assertEqual(len(set(labels)), 11)
+        self.assertEqual(len(labels), 15)
+        self.assertEqual(len(set(labels)), 15)
         self.assertIn("thm:manifold-change-27", labels)
         self.assertIn("thm:product-riemann-27", labels)
+        for label in ("thm:gmt07-metric-volume-ratio","lem:gmt07-local-metric-comparison",
+                      "thm:gmt07-intrinsic-hausdorff","thm:gmt07-riemann-differentiation"):
+            self.assertIn(label,labels)
 
     def test_immersion_graph_argument(self):
         text = SOURCE.read_text(encoding="utf-8")
@@ -34,6 +37,24 @@ class Chapter27(unittest.TestCase):
         # Constant chart densities: sqrt(det G)=6, sqrt(det H)=5.
         # Rectangle sides 2,3 and interval length 4.
         self.assertEqual(6*5*2*3*4, (6*2*3)*(5*4))
+
+    def test_metric_volume_and_local_ball_comparison(self):
+        # A nonconformal constant metric diag(4,9) has volume ratio 6.
+        self.assertEqual(Q(2)*Q(3),6)
+        for n in range(1,7):
+            a,b=Q(3,4),Q(5,4)
+            self.assertLessEqual(a**n,1)
+            self.assertGreaterEqual(b**n,1)
+            for r in (Q(1,16),Q(1,8),Q(1,4)):
+                # Coordinate ball ratio, times the density ratio.
+                self.assertEqual((b/a)**n*((r/a)/(r/b))**n,(b/a)**(2*n))
+            # Escaping the outer coordinate ball cannot beat the bound
+            # from Euclidean distance of the two inner points.
+            self.assertGreaterEqual(a*Q(3,4),a*Q(1,2))
+        text=SOURCE.read_text()
+        self.assertIn(r"\ref{thm:gmt04-geometric-calibration}",text)
+        self.assertIn(r"\ref{thm:lebesgue-diff-25}",text)
+        self.assertIn(r"\atlasref{DG-11::thm:odleglosc-jest-metryka}",text)
 
     def test_conformal_scaling(self):
         # e^phi=3, n=2: metric entries scale by 9,
