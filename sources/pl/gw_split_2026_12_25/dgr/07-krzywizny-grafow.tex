@@ -1,0 +1,1117 @@
+\chapter{Krzywizna i geometria spektralna grafów}
+\label{ch:gw-discrete-curvature}
+
+W rozdziale \atlasref{GW-50::ch:gw-metric-trees}{o grafach metrycznych} badaliśmy
+metrykę długości, a w rozdziale \atlasref{GW-08::ch:tg-laplacian}{o laplasjanie grafowym}
+operatory dyfuzji. Obie struktury prowadzą do
+dyskretnych pojęć krzywizny. Nie ma jednej kanonicznej
+krzywizny grafu: krzywizna Olliviera zależy od metryki
+i spaceru losowego, krzywizna Formana od struktury
+komórkowej i wag komórek, a krzywizna
+Bakry'ego--Émery'ego od generatora dyfuzji.
+Zbadamy te trzy pojęcia osobno, a następnie porównamy
+ich wartości w konkretnych grafach.
+
+\section{Odległość transportowa na skończonym grafie}
+\label{sec:gw-curvature-transport}
+
+Niech $G=(V,E)$ będzie skończonym spójnym grafem
+prostym z niepustym $V$, a $d$ jego odległością
+grafową (długość najkrótszej ścieżki przy długościach
+jednostkowych). Bardziej ogólnie w tej sekcji
+można używać dowolnej metryki na skończonym $V$.
+
+\begin{definicja}[Odległość Wassersteina rzędu jeden]
+\label{def:gw-wasserstein}
+Niech $\mathcal P(V)$ oznacza zbiór miar
+probabilistycznych na $V$, utożsamianych
+z funkcjami $\nu\colon V\to[0,1]$ o sumie jeden.
+Dla $\nu,\eta\in\mathcal P(V)$ przez
+$\Pi(\nu,\eta)$ oznaczamy zbiór sprzężeń,
+czyli funkcji $\pi\colon V\times V\to[0,1]$ takich, że
+\[
+\sum_{y\in V}\pi(x,y)=\nu(x),\qquad
+\sum_{x\in V}\pi(x,y)=\eta(y).
+\]
+Odległość Wassersteina rzędu jeden określamy wzorem
+\[
+W_1(\nu,\eta)=
+\min_{\pi\in\Pi(\nu,\eta)}
+\sum_{x,y\in V}d(x,y)\pi(x,y).
+\]
+\end{definicja}
+
+\begin{stwierdzenie}[Własności odległości transportowej]
+\label{prop:gw-wasserstein-metric}
+Funkcja $W_1$ jest metryką na $\mathcal P(V)$,
+a $W_1(\delta_x,\delta_y)=d(x,y)$ dla mas jednostkowych
+skupionych odpowiednio w $x,y$. Dla każdej funkcji
+$1$-lipschitzowskiej $f\colon V\to\mathbb R$ zachodzi
+\[
+\left|\sum_{z\in V}f(z)(\nu(z)-\eta(z))\right|
+\leq W_1(\nu,\eta).
+\]
+\end{stwierdzenie}
+\begin{proof}
+Zbiór sprzężeń jest niepusty (zawiera
+$\pi(x,y)=\nu(x)\eta(y)$) i zwarty jako domknięty
+podzbiór $[0,1]^{V\times V}$, więc minimum
+ciągłej funkcji istnieje. Symetria wynika
+z transpozycji sprzężenia. Koszt jest nieujemny;
+jeśli jest zerowy, optymalne sprzężenie jest skupione
+na przekątnej, a wówczas $\nu=\eta$. Odwrotnie,
+sprzężenie na przekątnej daje koszt zero dla
+$\nu=\eta$.
+
+Dla trzech miar $\nu,\eta,\rho$ niech $\pi$ będzie
+optymalnym sprzężeniem $\nu,\eta$, a $\sigma$
+optymalnym sprzężeniem $\eta,\rho$.
+Określamy
+\[
+\theta(x,y,z)=
+\begin{cases}
+\pi(x,y)\sigma(y,z)/\eta(y),&\eta(y)>0,\\
+0,&\eta(y)=0.
+\end{cases}
+\]
+Sumując po $z$, odzyskujemy $\pi$, a sumując po $x$,
+odzyskujemy $\sigma$ (dla zerowej masy $\eta(y)$
+oba odpowiednie marginesy znikają).
+Zatem $\sum_{y\in V}\theta(x,y,z)$ jest sprzężeniem
+$\nu,\rho$. Nierówność trójkąta dla $d(x,z)$
+po przemnożeniu przez $\theta(x,y,z)$ i zsumowaniu
+po $x,y,z\in V$ daje nierówność trójkąta dla $W_1$.
+Dla mas jednostkowych istnieje tylko jedno sprzężenie,
+o masie jeden w $(x,y)$.
+Wreszcie dla dowolnego sprzężenia
+\[
+\sum_{z\in V}f(z)(\nu(z)-\eta(z))
+=\sum_{x,y\in V}(f(x)-f(y))\pi(x,y).
+\]
+Wartość bezwzględna nie przekracza kosztu sprzężenia,
+bo $|f(x)-f(y)|\leq d(x,y)$. Bierzemy minimum.
+\end{proof}
+
+\begin{twierdzenie}[Dualność Kantorowicza--Rubinsteina na zbiorze skończonym]
+\label{thm:dgr-finite-transport-dual}
+Dla każdej metryki $d$ na skończonym niepustym
+zbiorze $V$ i dla $\nu,\eta\in\mathcal P(V)$ mamy
+\[
+ W_1(\nu,\eta)=\max\left\{
+       \sum_{x\in V}f(x)(\nu(x)-\eta(x)):
+       f\colon V\to\mathbb R,\
+       |f(x)-f(y)|\le d(x,y)\ (x,y\in V)
+       \right\}.
+\]
+\end{twierdzenie}
+\begin{proof}
+Nierówność, że każde wyrażenie po prawej
+nie przekracza $W_1$, wynika ze stwierdzenia
+\ref{prop:gw-wasserstein-metric}.
+Problem minimalizacji po sprzężeniach
+jest skończenie wymiarowym problemem
+programowania liniowego w standardowej
+postaci minimizacji z równościami
+i ograniczeniem nieujemności współrzędnych.
+Górne ograniczenie $\pi(x,y)\le1$ jest skutkiem
+nieujemności i równości marginesów, więc nie
+wymaga odrębnych mnożników.
+Zbiór dopuszczalny jest niepusty i zwarty,
+a koszt skończony. Możemy więc zastosować
+\atlasref{PRMO-05::prmo:thm:lp-strong-duality}{twierdzenie o silnej dualności programowania liniowego}.
+Przypisując mnożniki $a_x,b_y\in\mathbb R$
+odpowiednio równościom na pierwsze i drugie
+marginesy, otrzymujemy osiągane maksimum
+\[
+ W_1(\nu,\eta)=
+ \max_{\substack{a_x+b_y\le d(x,y)\\x,y\in V}}
+ \left(\sum_{x\in V}\nu(x)a_x+
+       \sum_{y\in V}\eta(y)b_y\right).
+\]
+Zakres każdej zmiennej $a_x,b_y$ jest całą
+prostą rzeczywistą, ponieważ mnożniki
+odpowiadają ograniczeniom w postaci równości.
+Nie wymaga się od nich nieujemności.
+Dla optymalnej pary określmy
+$f(x)=\min_{y\in V}(d(x,y)-b_y)$.
+Z nierówności trójkąta dla każdego $y$ mamy
+$d(x,y)\le d(x',y)+d(x,x')$.
+Biorąc minimum i zamieniając role $x,x'$,
+otrzymujemy $|f(x)-f(x')|\le d(x,x')$.
+Wszystkie nierówności dualne dają
+$a_x\le f(x)$, a wybór indeksu $y=x$
+pokazuje $f(x)\le -b_x$.
+Ponieważ $\nu,\eta$ są nieujemne,
+\[
+ W_1(\nu,\eta)
+     \le\sum_{x\in V}f(x)(\nu(x)-\eta(x)).
+\]
+Funkcja $f$ jest dopuszczalna po prawej stronie,
+więc odwrotna nierówność dowodzi równości
+i osiągania maksimum.
+\end{proof}
+
+\section{Krzywizna Olliviera}
+\label{sec:gw-ollivier}
+
+\begin{definicja}[Krzywizna Olliviera względem spaceru losowego]
+\label{def:gw-ollivier}
+Niech $P=(P(x,z))_{x,z\in V}$ będzie macierzą
+stochastyczną o nieujemnych wpisach i jednostkowych
+sumach wierszy. Niech $m_x(z)=P(x,z)$ oznacza
+miarę przejścia z $x$ w jednym kroku. Dla $x\ne y$
+określamy
+\[
+\kappa_P(x,y)=1-\frac{W_1(m_x,m_y)}{d(x,y)}.
+\]
+Dla grafu z co najmniej dwoma wierzchołkami
+i odległości jednostkowej szczególnie interesuje nas
+$\kappa_P(x,y)$ dla krawędzi $xy$.
+Dla parametru bezczynności $p\in[0,1]$ typowy spacer
+na grafie prostym spójnym o co najmniej dwóch
+wierzchołkach ma miary
+\[
+m_x^p=p\delta_x+\frac{1-p}{d_G(x)}
+\sum_{z:\,xz\in E}\delta_z.
+\]
+Piszemy $\kappa_p$ dla odpowiadającej mu krzywizny.
+\end{definicja}
+
+Nie mylimy stopnia $d_G(x)$ z metryką $d(x,y)$.
+Dla $p=0$ otrzymujemy zwykły spacer, a dla $p=1$
+wszystkie krzywizny wynoszą zero, gdyż miary
+są skupione w punktach początkowych.
+Krzywizna może być ujemna, a jej wartość zależy
+od wybranego parametru $p$.
+
+\begin{twierdzenie}[Dolna granica krzywizny a kontrakcja transportu]
+\label{thm:gw-ollivier-contract}
+Niech $G$ będzie skończonym spójnym grafem prostym
+z co najmniej dwoma wierzchołkami i odległością grafową.
+Dla ustalonej macierzy przejścia $P$ i liczby $K\leq1$
+następujące warunki są równoważne:
+\begin{enumerate}[label=(\roman*)]
+\item $\kappa_P(x,y)\geq K$ dla każdej krawędzi $xy$;
+\item $W_1(m_x,m_y)\leq(1-K)d(x,y)$ dla wszystkich $x,y\in V$;
+\item $W_1(\nu P,\eta P)\leq(1-K)W_1(\nu,\eta)$
+dla wszystkich $\nu,\eta\in\mathcal P(V)$, przy czym
+\[
+(\nu P)(z)=\sum_{x\in V}\nu(x)P(x,z).
+\]
+\end{enumerate}
+\end{twierdzenie}
+\begin{proof}
+Dla (i)$\Rightarrow$(ii) wybieramy najkrótszą
+ścieżkę od $x$ do $y$ i stosujemy nierówność
+trójkąta dla $W_1$ do kolejnych miar przejścia.
+Dla $x=y$ nierówność jest oczywista.
+Dla (ii)$\Rightarrow$(iii) wybieramy optymalne
+sprzężenie $\pi$ miar $\nu,\eta$ oraz optymalne
+sprzężenia $\sigma_{xy}$ miar $m_x,m_y$.
+Funkcja
+\[
+q(u,v)=\sum_{x,y\in V}\pi(x,y)\sigma_{xy}(u,v)
+\]
+jest sprzężeniem $\nu P,\eta P$ przez zsumowanie
+odpowiedniego marginesu $\sigma_{xy}$ i następnie $\pi$.
+Jej koszt jest nie większy od
+$(1-K)\sum_{x,y\in V}\pi(x,y)d(x,y)$, co daje (iii).
+Wreszcie dla (iii)$\Rightarrow$(i) stosujemy
+warunek do $\delta_x,\delta_y$ dla krawędzi.
+\end{proof}
+
+\begin{wniosek}[Krzywizna dodatnia i luka spektralna]
+\label{cor:gw-ollivier-gap}
+Przy założeniach twierdzenia \ref{thm:gw-ollivier-contract}
+niech $0<K\leq1$ będzie dolną granicą krzywizny.
+Wówczas
+$W_1(\nu P^j,\eta P^j)\leq(1-K)^jW_1(\nu,\eta)$
+dla każdego $j\geq0$ (dla $j=0$ współczynnik to 1).
+Jeżeli $P$ jest samosprzężona względem dodatniej
+miary stacjonarnej, każda jej wartość własna
+$\lambda\ne1$ spełnia $|\lambda|\leq1-K$.
+Wartość własna 1 jest jednokrotna, a luka
+spektralna operatora $I-P$ wynosi co najmniej $K$.
+\end{wniosek}
+\begin{proof}
+Pierwsza teza wynika z kolejnych zastosowań kontrakcji.
+Dla funkcji $f\colon V\to\mathbb R$ oznaczmy
+$\operatorname{Lip}(f)=\max_{x\ne y}|f(x)-f(y)|/d(x,y)$.
+Z nierówności w stwierdzeniu \ref{prop:gw-wasserstein-metric}
+po przeskalowaniu $f$ wynika
+$|(Pf)(x)-(Pf)(y)|\leq\operatorname{Lip}(f)W_1(m_x,m_y)$.
+Stąd $\operatorname{Lip}(Pf)\leq(1-K)\operatorname{Lip}(f)$.
+Dla niestałego rzeczywistego wektora własnego
+$Pf=\lambda f$ otrzymujemy $|\lambda|\leq1-K$,
+gdyż $\operatorname{Lip}(f)>0$.
+Samosprzężoność daje bazę rzeczywistych wektorów
+własnych, a stałe są jedynymi możliwymi wektorami
+własnymi dla wartości 1. Pozostałe wartości
+własne $1-\lambda$ operatora $I-P$ są co najmniej $K$.
+\end{proof}
+
+\begin{wniosek}[Oszacowanie średnicy]
+Jeśli $\kappa_P\geq K>0$ na wszystkich krawędziach,
+a $J=\max_{x\in V}W_1(\delta_x,m_x)$,
+to $\operatorname{diam}(G)\leq2J/K$.
+\end{wniosek}
+\begin{proof}
+Dla $x,y\in V$ nierówność trójkąta w $W_1$
+oraz twierdzenie \ref{thm:gw-ollivier-contract} dają
+\[
+d(x,y)=W_1(\delta_x,\delta_y)
+\leq2J+(1-K)d(x,y).
+\]
+Przeniesienie składnika po prawej stronie
+daje $K d(x,y)\leq2J$. Bierzemy maksimum.
+\end{proof}
+
+\begin{wniosek}[Jednoznaczność miary stacjonarnej i zbieżność]
+\label{cor:dgr-ollivier-stationary}
+Przy założeniach twierdzenia
+\ref{thm:gw-ollivier-contract} niech $0<K\le1$.
+Istnieje dokładnie jedna miara stacjonarna $\rho$
+macierzy przejścia $P$. Dla każdej
+miary probabilistycznej $\nu$ oraz całkowitego
+$j\ge1$ zachodzi
+\[
+ W_1(\nu P^j,\rho)\le(1-K)^j\operatorname{diam}(G).
+\]
+Dla generatora $A=P-I$ i półgrupy przejść
+$S_t=e^{tA}$, $t\ge0$, mamy
+\[
+ W_1(\nu S_t,\eta S_t)
+       \le e^{-Kt}W_1(\nu,\eta).
+\]
+W szczególności
+$W_1(\nu S_t,\rho)\le e^{-Kt}\operatorname{diam}(G)$.
+\end{wniosek}
+\begin{proof}
+Zbiór $\mathcal P(V)$ z metryką $W_1$ jest
+zupełny. Istotnie, niech
+$d_{\min}=\min_{x\ne y}d(x,y)>0$ (graf
+ma co najmniej dwa wierzchołki).
+W każdym sprzężeniu masa umieszczona
+poza przekątną jest co najmniej
+$\frac12\sum_x|\nu(x)-\eta(x)|$:
+masa na przekątnej nie przekracza
+$\sum_x\min(\nu(x),\eta(x))$.
+Z drugiej strony można pozostawić
+wspólną masę w miejscu i przesunąć
+pozostałą masę między nadwyżkami
+a niedoborami (mają tę samą łączną wielkość).
+Zatem
+\[
+ \frac{d_{\min}}2\sum_x|\nu(x)-\eta(x)|
+ \le W_1(\nu,\eta)
+ \le\frac{\operatorname{diam}(V)}2
+                      \sum_x|\nu(x)-\eta(x)|.
+\]
+To daje równoważność metryk i zupełność
+domkniętego sympleksu probabilistycznego.
+Odwzorowanie $\nu\mapsto\nu P$ jest
+kontrakcją o stałej $1-K<1$ przez
+twierdzenie \ref{thm:gw-ollivier-contract}.
+Twierdzenie Banacha o punkcie stałym
+daje jedyną miarę $\rho P=\rho$.
+Iteracja kontrakcji oraz
+$W_1(\nu,\rho)\le\operatorname{diam}(G)$
+dowodzą pierwszego oszacowania.
+
+Ponieważ $P$ komutuje z $I$, mamy
+\[
+ S_t=e^{-t}\sum_{j=0}^\infty\frac{t^j}{j!}P^j.
+\]
+Współczynniki są nieujemne i mają sumę jeden,
+więc $S_t$ jest macierzą stochastyczną
+i $\rho S_t=\rho$.
+Dla każdego $j$ wybieramy optymalne
+sprzężenie $\nu P^j,\eta P^j$ i tworzymy
+ich mieszankę z tymi samymi współczynnikami.
+Szereg zbiega wpis po wpisie i daje
+sprzężenie $\nu S_t,\eta S_t$.
+Koszt tego sprzężenia jest co najwyżej
+\[
+ e^{-t}\sum_{j=0}^\infty
+        \frac{t^j}{j!}(1-K)^j W_1(\nu,\eta)
+       =e^{-Kt}W_1(\nu,\eta),
+\]
+przyjmując współczynnik dla $j=0$ jako jeden.
+To daje również ostatnią nierówność.
+\end{proof}
+
+\begin{uwaga}
+Dodatnia dolna granica krzywizny Olliviera
+daje tutaj kontrakcję całych rozkładów,
+nie tylko nierówność widmową wymagającą
+samosprzężoności. W jednostkowej metryce
+grafowej pierwsza nierówność z dowodu
+pokazuje, że ta sama granica czasu
+kontroluje odległość całkowitej wariacji
+$\frac12\sum_x|\nu(x)-\rho(x)|$.
+\end{uwaga}
+
+\begin{przyklad}[Graf pełny]
+Dla grafu $K_n$, $n\geq2$, koszt transportu każdej
+jednostki masy między różnymi wierzchołkami wynosi jeden.
+Miary $m_x^p$ i $m_y^p$ różnią się tylko w $x,y$,
+ich różnica w $x$ wynosi $p-(1-p)/(n-1)$,
+a w $y$ ma przeciwny znak.
+Pozostawiając wspólną masę w miejscu i przesuwając
+nadmiar bezpośrednio, otrzymujemy
+\[
+W_1(m_x^p,m_y^p)=\left|p-\frac{1-p}{n-1}\right|,
+\quad
+\kappa_p(x,y)=1-\left|p-\frac{1-p}{n-1}\right|.
+\]
+Dolna granica kosztu wynika z nierówności transportowej
+dla funkcji charakterystycznej $\{x\}$, która jest
+$1$-lipschitzowska. Zatem powyższy koszt jest optymalny.
+Dla $p=0$ mamy $\kappa_0=(n-2)/(n-1)$,
+a dla $p=1/2$ mamy $\kappa_{1/2}=n/(2(n-1))$.
+\end{przyklad}
+
+\begin{twierdzenie}[Koszt transportu na ważonym drzewie]
+\label{thm:gw-tree-transport}
+Niech $T=(V,E)$ będzie skończonym drzewem
+z dodatnimi długościami $\ell(e)$ i metryką ścieżkową $d$.
+Dla każdej krawędzi $e\in E$ wybierzmy jeden
+ze zbiorów wierzchołków $A_e$ dwóch składowych
+powstałych po usunięciu $e$. Dla miar
+$\nu,\eta\in\mathcal P(V)$ zachodzi
+\[
+W_1(\nu,\eta)=\sum_{e\in E}\ell(e)
+\left|\nu(A_e)-\eta(A_e)\right|,
+\]
+gdzie $\nu(A_e)=\sum_{v\in A_e}\nu(v)$ i analogicznie dla $\eta$.
+\end{twierdzenie}
+\begin{proof}
+Każda jednostka masy wysyłana z $x$ do $y$ przechodzi
+po jedynej ścieżce z $x$ do $y$.
+Koszt dowolnego sprzężenia jest więc sumą po krawędziach
+ich długości pomnożonych przez całkowitą masę
+przekraczającą daną krawędź w obu kierunkach.
+Bilans masy przekraczającej krawędź $e$ z $A_e$
+do dopełnienia minus masa w przeciwnym kierunku
+wynosi $\nu(A_e)-\eta(A_e)$, co daje dolne oszacowanie.
+
+Weźmy sprzężenie optymalne. Jeżeli pewna krawędź
+$e$ o końcach $a\in A_e$, $b\notin A_e$ byłaby
+przekraczana w obu kierunkach przez dodatnią masę,
+istniałyby pary $x,v\in A_e$ i $u,y\notin A_e$
+z dodatnimi wpisami sprzężenia w $(x,y)$ i $(u,v)$.
+Wybieramy dodatnią masę nie większą od obu wpisów
+i zamiast wysyłać ją z $x$ do $y$ oraz z $u$ do $v$,
+wysyłamy z $x$ do $v$ oraz z $u$ do $y$.
+Marginesy pozostają takie same. Ponieważ w drzewie
+\[
+d(x,y)+d(u,v)
+=d(x,a)+d(b,y)+d(u,b)+d(a,v)+2\ell(e),
+\]
+natomiast
+$d(x,v)+d(u,y)\leq
+d(x,a)+d(a,v)+d(u,b)+d(b,y)$,
+koszt ściśle się zmniejsza. To przeczy optymalności.
+Zatem dla każdej krawędzi tylko jeden kierunek
+może przenosić dodatnią masę. Całkowity przepływ
+przez krawędź jest wtedy modułem bilansu,
+co daje równość w oszacowaniu.
+\end{proof}
+
+\begin{wniosek}[Krzywizna Olliviera na krawędzi drzewa]
+\label{cor:gw-ollivier-tree}
+Niech $xy$ będzie krawędzią skończonego drzewa
+jednostkowego i niech $a=d_G(x)$, $b=d_G(y)$.
+Dla zwykłego spaceru i spaceru z parametrem $p=1/2$
+otrzymujemy
+\[
+\kappa_0(x,y)=-2\max\left(0,1-\frac1a-\frac1b\right),
+\qquad
+\kappa_{1/2}(x,y)=\frac1a+\frac1b-1.
+\]
+\end{wniosek}
+\begin{proof}
+Stosujemy twierdzenie \ref{thm:gw-tree-transport}
+do $m_x^p,m_y^p$. Wkład krawędzi incydentnych
+z $x$ innych niż $xy$ wynosi łącznie
+$(1-p)(a-1)/a$, analogicznie dla $y$.
+Pozostałe krawędzie poza $xy$ mają bilans zero,
+ponieważ nie rozdzielają punktów z nośników miar.
+Dla składowej zawierającej $x$ po usunięciu $xy$
+mamy masy $1-(1-p)/a$ i $(1-p)/b$.
+Wkład $xy$ jest więc równy
+$|1-(1-p)(1/a+1/b)|$.
+Po zsumowaniu, oznaczając $S=1/a+1/b$,
+mamy $W_1=(1-p)(2-S)+|1-(1-p)S|$.
+Podstawienie $p=0$ i $p=1/2$ oraz zależność $S\leq2$
+dają oba wzory.
+\end{proof}
+
+\begin{przyklad}[Ścieżka i krawędź rozgałęzienia]
+Na krawędzi z dwoma końcami stopnia 2 obie krzywizny
+z wniosku \ref{cor:gw-ollivier-tree} są zerowe.
+Na krawędzi z dwoma końcami stopnia 3 wynoszą
+odpowiednio $-2/3$ oraz $-1/3$.
+Na krawędzi z liściem i drugim końcem stopnia 3
+zwykły spacer daje zero, natomiast spacer z $p=1/2$
+daje $1/3$. Parametr bezczynności może zatem
+zmieniać nie tylko wartość, lecz także jej znak; obserwujemy
+w tym przykładzie przejście od krzywizny zerowej do dodatniej.
+\end{przyklad}
+
+\section{Kombinatoryczna krzywizna Formana}
+\label{sec:gw-forman}
+
+Rozpatrujemy tutaj graf jako jednowymiarowy kompleks
+komórkowy. Trójkąt grafowy nie jest automatycznie
+komórką dwuwymiarową: dodanie takich komórek
+zmieniłoby krzywiznę komórkową. Wagi komórkowe
+nie muszą być przewodnościami użytymi w laplasjanie
+z rozdziału \atlasref{GW-08::ch:tg-laplacian}{o laplasjanie grafowym}.
+
+\begin{definicja}[Krzywizna Formana w wymiarze jeden]
+\label{def:gw-forman}
+Niech $G=(V,E)$ będzie skończonym grafem prostym,
+a $q_v>0$ i $q_e>0$ dodatnimi wagami odpowiednio
+wierzchołków i krawędzi. Dla $e=xy\in E$
+krzywiznę Formana (w kompleksie jednowymiarowym)
+określamy wzorem
+\[
+\begin{aligned}
+F(e)=q_e\bigg(&\frac{q_x}{q_e}+\frac{q_y}{q_e}\\
+&-\sum_{\substack{f\in E:\,x\in f\\f\ne e}}
+  \frac{q_x}{\sqrt{q_eq_f}}
+-\sum_{\substack{f\in E:\,y\in f\\f\ne e}}
+  \frac{q_y}{\sqrt{q_eq_f}}\bigg).
+\end{aligned}
+\]
+Sumy przebiegają po pozostałych krawędziach
+incydentnych z odpowiednim końcem.
+\end{definicja}
+
+\begin{stwierdzenie}[Wzór przy wagach jednostkowych]
+\label{prop:gw-forman-unit}
+Jeżeli wszystkie wagi komórek wynoszą jeden, to
+\[
+F(xy)=4-d_G(x)-d_G(y).
+\]
+W szczególności w $d$-regularnym grafie z krawędziami
+krzywizna każdej krawędzi wynosi $4-2d$.
+\end{stwierdzenie}
+\begin{proof}
+W obu dodatnich składnikach we wzorze z definicji
+\ref{def:gw-forman} otrzymujemy 1.
+Pierwsza suma ma $d_G(x)-1$ składników równych jeden,
+druga $d_G(y)-1$. Po odjęciu obu sum od 2
+otrzymujemy podaną wartość.
+\end{proof}
+
+\begin{przyklad}[Graf pełny i cykl]
+Dla $K_n$, $n\geq2$, krzywizna Formana przy wagach
+jednostkowych wynosi $6-2n$. W szczególności na $K_4$
+jest równa $-2$, choć krzywizna Olliviera dla zwykłego
+spaceru wynosi $2/3$. Dla każdego cyklu $C_n$,
+$n\geq3$, krzywizna Formana jest zerowa
+niezależnie od długości cyklu. Świadczy to o różnicy
+między obydwoma pojęciami.
+\end{przyklad}
+
+Jednoczesne przemnożenie wszystkich wag krawędzi
+przez tę samą dodatnią liczbę nie zmienia $F$,
+o ile wagi wierzchołków są zachowane: każdy
+składnik zawierający $q_e/q_f$ lub $q_e/q_e$
+pozostaje ten sam. Przemnożenie wszystkich wag
+wierzchołków przez $c>0$ mnoży krzywiznę przez $c$.
+Zatem nawet w obrębie jednej definicji należy
+podawać normalizację wag.
+
+\section{Krzywizna Bakry'ego--Émery'ego}
+\label{sec:gw-bakry-emery}
+
+Niech $G=(V,E)$ będzie skończonym grafem prostym
+z dodatnimi wagami $w_{xy}=w_{yx}$ na krawędziach
+i dodatnią miarą wierzchołkową $\mu$.
+Jak w \atlasref{GW-08::def:gw-measured-laplacian}{definicji laplasjanu z miarą}
+przyjmujemy $L_\mu=M^{-1}L$. W tej sekcji wygodnie
+jest posługiwać się generatorem $\Delta=-L_\mu$,
+który jest ujemnie półokreślony względem
+ważonego iloczynu skalarnego. Dla $f\colon V\to\mathbb R$
+\[
+(\Delta f)(x)=
+\frac{1}{\mu(x)}\sum_{y:\,xy\in E}
+w_{xy}\bigl(f(y)-f(x)\bigr).
+\]
+Mnożenie funkcji na $V$ rozumiemy punktowo.
+
+\begin{definicja}[Operatory carré du champ i nierówność krzywizna--wymiar]
+\label{def:gw-cd}
+Dla funkcji $f,g\colon V\to\mathbb R$ definiujemy
+funkcje $\Gamma(f,g)$ i $\Gamma_2(f,g)$ na $V$ przez
+\[
+\begin{aligned}
+\Gamma(f,g)
+&=\tfrac12\bigl(\Delta(fg)-f\Delta g-g\Delta f\bigr),\\
+\Gamma_2(f,g)
+&=\tfrac12\bigl(\Delta\Gamma(f,g)
+-\Gamma(f,\Delta g)-\Gamma(\Delta f,g)\bigr).
+\end{aligned}
+\]
+Piszemy $\Gamma(f)=\Gamma(f,f)$ i
+$\Gamma_2(f)=\Gamma_2(f,f)$.
+Dla $K\in\mathbb R$ i $N\in(0,\infty]$
+mówimy, że wierzchołek $x$ spełnia nierówność
+krzywizna--wymiar $CD(K,N)$, jeśli dla każdej
+funkcji $f\colon V\to\mathbb R$
+\[
+\Gamma_2(f)(x)\geq K\Gamma(f)(x)
++\frac{1}{N}(\Delta f(x))^2,
+\]
+przyjmując $1/\infty=0$.
+Przez warunek $CD(K,N)$ dla grafu rozumiemy
+spełnienie nierówności w każdym wierzchołku.
+Krzywizną Bakry'ego--Émery'ego w punkcie $x$
+dla parametru $N$ nazywamy supremum wartości $K$
+spełniających ten warunek w $x$.
+Jeśli zbiór tych wartości jest pusty, przyjmujemy
+wartość $-\infty$; dla wierzchołka izolowanego
+wszystkie trzy wyrażenia w nierówności znikają,
+więc krzywizna wynosi $+\infty$.
+\end{definicja}
+
+\begin{stwierdzenie}[Jawny wzór na kwadrat gradientu]
+\label{prop:gw-gamma}
+Dla funkcji $f,g\colon V\to\mathbb R$ zachodzi
+\[
+\Gamma(f,g)(x)=\frac{1}{2\mu(x)}
+\sum_{y:\,xy\in E}w_{xy}
+(f(y)-f(x))(g(y)-g(x)).
+\]
+W szczególności $\Gamma(f)(x)\geq0$. Ponadto
+\[
+\sum_{x\in V}\mu(x)\Gamma(f,g)(x)
+=-\langle f,\Delta g\rangle_\mu=f^TLg.
+\]
+\end{stwierdzenie}
+\begin{proof}
+Dla ustalonego $x$ podstawiamy do definicji
+trzy zastosowania generatora. Składnik dla
+sąsiada $y$ po odjęciu $f(x)\Delta g(x)$ i
+$g(x)\Delta f(x)$ daje dokładnie
+$f(y)g(y)-f(y)g(x)-f(x)g(y)+f(x)g(x)$.
+To daje pierwszy wzór i nieujemność dla $f=g$.
+Sumując po $x$ z wagą $\mu(x)$, każdą krawędź
+liczymy dwukrotnie, stąd
+\[
+\sum_{x\in V}\mu(x)\Gamma(f,g)(x)
+=\sum_{\{x,y\}\in E}w_{xy}
+(f(y)-f(x))(g(y)-g(x))=f^TLg.
+\]
+Ostatnia równość wynika z $L=BWB^T$.
+Ponieważ $\Delta=-M^{-1}L$, iloczyn skalarny
+$-\langle f,\Delta g\rangle_\mu$ jest równy
+$f^TLg$.
+\end{proof}
+
+Laplasjan $L_\mu$ jest dodatni półokreślony,
+a generator $\Delta$ jest ujemny półokreślony.
+
+Nierówności z definicji \ref{def:gw-cd}
+dotyczą kwadratowych form w wartościach $f$ na kuli
+grafowej o promieniu 2 wokół $x$, gdyż $\Delta$ odwołuje
+się do sąsiadów, a $\Gamma_2$ do kolejnego zastosowania
+operatora. Dodanie stałej do $f$ nie zmienia tych form.
+
+\begin{stwierdzenie}[Zmiana normalizacji generatora]
+\label{prop:gw-cd-scale}
+Jeżeli $c>0$ i $\widetilde\Delta=c\Delta$,
+to $\widetilde\Gamma=c\Gamma$ oraz
+$\widetilde\Gamma_2=c^2\Gamma_2$. W szczególności
+$CD(K,N)$ dla $\Delta$ jest równoważne
+$CD(cK,N)$ dla $\widetilde\Delta$.
+\end{stwierdzenie}
+\begin{proof}
+Pierwsza równość wynika z liniowego występowania
+generatora w definicji $\Gamma$, a druga z jego
+dwukrotnego występowania w definicji $\Gamma_2$.
+Po przemnożeniu nierówności $CD(K,N)$ przez $c^2$
+otrzymujemy dokładnie nierówność dla przeskalowanych
+operatorów i stałej $cK$. Odwrotną implikację
+otrzymujemy, dzieląc przez $c^2$.
+\end{proof}
+
+\begin{twierdzenie}[Krzywizna Bakry'ego--Émery'ego a gradient półgrupy]
+\label{thm:gw-cd-gradient}
+Niech $H_t=e^{t\Delta}$ dla $t\geq0$
+będzie półgrupą cieplną względem miary $\mu$.
+Warunek $CD(K,\infty)$ dla grafu zachodzi wtedy
+i tylko wtedy, gdy dla każdej funkcji
+$f\colon V\to\mathbb R$ i każdego $t\geq0$
+punktowo zachodzi
+\[
+\Gamma(H_tf)\leq e^{-2Kt}H_t\Gamma(f).
+\]
+\end{twierdzenie}
+\begin{proof}
+Dla ustalonego $t\geq0$ i $s\in[0,t]$ połóżmy
+$h_s=H_{t-s}f$ i $F(s)=H_s\Gamma(h_s)$.
+Wszystkie funkcje zależą gładko od parametru,
+ponieważ pracujemy ze skończonymi macierzami
+wykładniczymi. Mamy $h_s'=-\Delta h_s$ oraz,
+z dwuliniowości i symetrii $\Gamma$,
+\[
+F'(s)=H_s\bigl(\Delta\Gamma(h_s)
+-2\Gamma(h_s,\Delta h_s)\bigr)
+=2H_s\Gamma_2(h_s).
+\]
+Operator $H_s$ zachowuje nieujemność na mocy
+\atlasref{GW-08::thm:gw-measured-heat}{twierdzenia o półgrupie cieplnej}. Jeśli
+zatem zachodzi $CD(K,\infty)$, to punktowo
+$F'(s)\geq2KF(s)$.
+Funkcja $e^{-2Ks}F(s)$ jest niemalejąca punktowo,
+a zatem $F(0)\leq e^{-2Kt}F(t)$, co daje tezę,
+gdyż $F(0)=\Gamma(H_tf)$ i $F(t)=H_t\Gamma(f)$.
+
+Odwrotnie, załóżmy podaną nierówność dla
+wszystkich funkcji i czasów. W chwili $t=0$
+obie strony są równe. Porównując prawostronne
+pochodne po $t$ w $0$, otrzymujemy
+\[
+2\Gamma(f,\Delta f)\leq
+-2K\Gamma(f)+\Delta\Gamma(f).
+\]
+Po przekształceniu jest to dokładnie $\Gamma_2(f)\geq
+K\Gamma(f)$.
+\end{proof}
+
+\begin{twierdzenie}[Dolna granica dodatniej wartości własnej]
+\label{thm:gw-cd-gap}
+Niech graf będzie spójny i ma co najmniej dwa
+wierzchołki. Jeśli spełnia $CD(K,N)$ dla $K>0$
+oraz $N>1$, to najmniejsza dodatnia wartość
+własna $\lambda_2(L_\mu)$ spełnia
+\[
+\lambda_2(L_\mu)\geq\frac{N}{N-1}K
+\quad\text{dla }1<N<\infty,
+\qquad
+\lambda_2(L_\mu)\geq K
+\quad\text{dla }N=\infty.
+\]
+\end{twierdzenie}
+\begin{proof}
+Dla dowolnej funkcji $g\colon V\to\mathbb R$
+z symetrii wag mamy $\sum_{x\in V}\mu(x)\Delta g(x)=0$:
+składniki z obu końców każdej krawędzi się znoszą.
+Z definicji $\Gamma_2$ oraz stwierdzenia
+\ref{prop:gw-gamma} wynika więc
+\[
+\sum_{x\in V}\mu(x)\Gamma_2(f)(x)
+=-\sum_{x\in V}\mu(x)\Gamma(f,\Delta f)(x)
+=\langle f,\Delta^2 f\rangle_\mu
+=\|\Delta f\|_\mu^2,
+\]
+gdzie ostatnia równość wynika z samosprzężoności.
+Niech $f$ będzie niezerowym wektorem własnym
+$L_\mu$ dla $\lambda_2>0$. Taki wektor istnieje
+z \atlasref{GW-08::thm:gw-measured-heat}{twierdzenia o półgrupie cieplnej} i spójności;
+oznaczmy $\lambda=\lambda_2$.
+Sumujemy nierówność $CD(K,N)$ z wagami $\mu(x)$.
+Lewa strona jest równa $\lambda^2\|f\|_\mu^2$,
+a prawa wynosi
+$K\lambda\|f\|_\mu^2+\lambda^2\|f\|_\mu^2/N$.
+Dzieląc przez $\lambda\|f\|_\mu^2>0$, dostajemy
+$(1-1/N)\lambda\geq K$.
+Stąd oba oszacowania.
+\end{proof}
+
+\section{Obliczenia krzywizny Bakry'ego--Émery'ego}
+\label{sec:gw-cd-examples}
+
+W tej sekcji przyjmujemy jednostkowe wagi krawędzi
+i miarę liczącą, a więc generator $\Delta=A-D$.
+Symbole krzywizny $K(x,N)$ odnoszą się do
+tej konkretnej normalizacji.
+
+\begin{twierdzenie}[Krzywizna grafu pełnego]
+\label{thm:gw-cd-complete}
+Niech $n\geq2$. Dla każdego wierzchołka $x$
+grafu pełnego $K_n$ oraz $N\in(0,\infty]$
+krzywizna Bakry'ego--Émery'ego jest równa
+\[
+K(x,N)=\frac n2+1-\frac{2(n-1)}{N}.
+\]
+\end{twierdzenie}
+\begin{proof}
+Ustalmy $x$ i dowolną funkcję $f$. Odejmując stałą,
+możemy przyjąć $f(x)=0$. Niech
+$S=\sum_{y\ne x}f(y)$ i $Q=\sum_{y\ne x}f(y)^2$.
+Mamy $\Delta f(x)=S$ oraz $\Gamma(f)(x)=Q/2$.
+Dla $y\ne x$ oznaczmy $a_y=f(y)$.
+Ponieważ każdy inny wierzchołek jest sąsiadem,
+$\Delta f(y)=S-na_y$ oraz
+\[
+\Gamma(f)(y)=\tfrac12(Q-2a_yS+na_y^2).
+\]
+Stąd $\Delta\Gamma(f)(x)=-S^2+nQ/2$ i
+\[
+\Gamma(f,\Delta f)(x)
+=\tfrac12\sum_{y\ne x}a_y(-na_y)=-nQ/2,
+\]
+więc $\Gamma_2(f)(x)=3nQ/4-S^2/2$.
+Warunek $CD(K,N)$ jest równoważny
+\[
+\frac{3n}4Q-\left(\frac12+\frac1N\right)S^2
+\geq\frac K2 Q.
+\]
+Dla $Q=0$ funkcja jest stała i nierówność
+jest spełniona. Dla $Q>0$ stosujemy
+nierówność Cauchy'ego--Schwarza:
+$S^2\leq(n-1)Q$. Równość jest osiągana,
+gdy wszystkie $a_y$ są równe tej samej
+niezerowej liczbie. Zatem największe dopuszczalne
+$K$ to $3n/2-(1+2/N)(n-1)$,
+czyli podana wartość.
+\end{proof}
+
+\begin{przyklad}[Krzywizna grafu pełnego z miarą stopniową]
+Dla $K_n$ miara stopniowa wynosi $\mu(x)=n-1$.
+Generator znormalizowany jest $1/(n-1)$ razy
+generatorem z twierdzenia \ref{thm:gw-cd-complete},
+zatem ze stwierdzenia \ref{prop:gw-cd-scale}
+jego krzywizna wynosi
+$(n/2+1)/(n-1)-2/N$.
+Dla $n=4$ i $N=\infty$ krzywizna przy mierze
+liczącej wynosi 3, a znormalizowana wynosi 1.
+Nie jest to krzywizna Olliviera $2/3$ dla
+zwykłego spaceru na $K_4$ ani krzywizna Formana
+$-2$ na jego krawędzi.
+\end{przyklad}
+
+\begin{twierdzenie}[Krzywizna w środku gwiazdy]
+\label{thm:gw-cd-star}
+Niech $T$ będzie drzewem o jednym wierzchołku
+centralnym $x$ i $d\geq2$ liściach połączonych z $x$.
+Wtedy
+\[
+K(x,\infty)=\frac{3-d}{2}.
+\]
+\end{twierdzenie}
+\begin{proof}
+Niech $f(x)=0$ (odejmujemy stałą), a wartości na liściach
+oznaczmy $a_1,\ldots,a_d$. Połóżmy
+$S=\sum_{i=1}^da_i$ i $Q=\sum_{i=1}^da_i^2$.
+Wówczas $\Delta f(x)=S$, $\Gamma(f)(x)=Q/2$,
+a dla $i$-tego liścia $y_i$ mamy
+$\Delta f(y_i)=-a_i$ i $\Gamma(f)(y_i)=a_i^2/2$.
+Stąd
+\[
+\Delta\Gamma(f)(x)=\frac{1-d}{2}Q,\qquad
+\Gamma(f,\Delta f)(x)=-\frac12(Q+S^2).
+\]
+Podstawienie do definicji daje
+$\Gamma_2(f)(x)=\frac{3-d}{4}Q+\frac12 S^2$.
+W nierówności $CD(K,\infty)$ najmniejszy
+iloraz $\Gamma_2(f)(x)/\Gamma(f)(x)$ dla $Q>0$
+otrzymujemy dla $S=0$. Taka niestała funkcja
+istnieje, np. $a_1=1$, $a_2=-1$,
+a pozostałe wartości są zerowe.
+Otrzymujemy $K(x,\infty)=(3-d)/2$; dla $Q=0$
+nierówność jest automatyczna.
+\end{proof}
+
+\begin{przyklad}[Różnica znaków krzywizny]
+W środku gwiazdy o czterech liściach krzywizna
+Bakry'ego--Émery'ego dla $N=\infty$
+wynosi $-1/2$. Tymczasem krzywizna Olliviera
+z $p=1/2$ na każdej krawędzi tej gwiazdy
+wynosi $1+1/4-1=1/4$, a krzywizna Formana
+jest równa $4-1-4=-1$. Różnice wynikają
+nie tylko z wartości normalizacyjnych: te pojęcia
+mogą opisywać odmienne zjawiska geometryczne.
+\end{przyklad}
+
+\section{Porównanie na grafach kostki}
+\label{sec:gw-curvature-hypercube}
+
+Niech $Q_d$, $d\geq1$, będzie grafem o wierzchołkach
+$\{0,1\}^d$, w którym dwa wierzchołki są sąsiadami,
+gdy różnią się na jednej współrzędnej.
+Odległość jest odległością Hamminga: liczba
+współrzędnych, na których wierzchołki się różnią.
+
+\begin{twierdzenie}[Trzy krzywizny kostki dyskretnej]
+\label{thm:gw-curvature-cube}
+Dla każdej krawędzi $xy$ grafu $Q_d$ mamy
+\[
+\kappa_0(x,y)=0,\qquad
+\kappa_{1/2}(x,y)=\frac1d,\qquad F(xy)=4-2d.
+\]
+Dla każdego wierzchołka $x$ przy jednostkowych
+wagach i mierze liczącej zachodzi
+$K(x,\infty)=2$ dla krzywizny Bakry'ego--Émery'ego.
+\end{twierdzenie}
+\begin{proof}
+Niech $x,y$ różnią się na współrzędnej $i$.
+Dla zwykłego spaceru sprzęgamy losowy wybór
+współrzędnej zmienianej w $x$ z wyborem tej samej
+współrzędnej w $y$. Wynikowa para pozostaje
+w odległości jeden. Miary $m_x^0,m_y^0$
+mają nośniki w różnych klasach dwudzielności
+kostki (parzysta i nieparzysta suma współrzędnych),
+więc każda para w nośniku sprzężenia ma odległość
+co najmniej jeden. Stąd $W_1=1$.
+
+Dla spaceru z $p=1/2$ wspólna masa wynosi
+po $1/(2d)$ w $x$ i w $y$. Pozostawiamy
+ją w tych wierzchołkach, przesuwamy pozostałą
+masę z $x$ do $y$ (wielkości $(d-1)/(2d)$)
+oraz dla każdej współrzędnej $j\ne i$
+sprzęgamy wierzchołki otrzymane po zmianie
+współrzędnej $j$ w $x$ i w $y$.
+Każdy z tych $d-1$ transportów ma wielkość $1/(2d)$
+i koszt jednostkowy 1. Całkowity koszt wynosi
+$(d-1)/d$. Funkcja współrzędnej $i$ jest
+$1$-lipschitzowska, a różnica jej średnich
+w obu miarach ma wartość bezwzględną $(d-1)/d$.
+Ze stwierdzenia \ref{prop:gw-wasserstein-metric}
+żadne sprzężenie nie może mieć mniejszego kosztu,
+co daje $\kappa_{1/2}=1/d$.
+Krzywizna Formana wynika bezpośrednio
+z $d$-regularności.
+
+Dla ostatniej tezy niech $T_j$ oznacza liniowy
+operator na funkcjach na $V(Q_d)$, który zmienia
+$j$-tą współrzędną argumentu funkcji na przeciwną,
+a $D_j=T_j-I$. Operatory $T_j$ przemieniają się
+i $T_j^2=I$, zatem $D_j^2=-2D_j$.
+Generator to $\Delta=\sum_{j=1}^dD_j$, a
+ze stwierdzenia \ref{prop:gw-gamma}
+$\Gamma(f)=\frac12\sum_{i=1}^d(D_i f)^2$.
+Dla dowolnej funkcji $a$ bezpośrednie rozwinięcie
+kwadratu daje
+$D_j(a^2)=2aD_j a+(D_j a)^2$.
+Stosując tę identyczność do $a=D_i f$
+i korzystając z przemienności operatorów,
+otrzymujemy
+\[
+\begin{aligned}
+\Gamma_2(f)
+&=\tfrac12\Delta\Gamma(f)-\Gamma(f,\Delta f)\\
+&=\frac14\sum_{i,j=1}^d
+  \bigl(D_jD_i f\bigr)^2 .
+\end{aligned}
+\]
+Składniki dla $i=j$ dają
+$\sum_{i=1}^d(D_i f)^2=2\Gamma(f)$,
+a pozostałe są nieujemne. Zatem $CD(2,\infty)$
+zachodzi w każdym wierzchołku.
+Dla funkcji zależnej nietrywialnie tylko
+od jednej współrzędnej wszystkie składniki
+z $i\ne j$ znikają, a $\Gamma(f)>0$
+w każdym wierzchołku. Nie można zatem
+zwiększyć stałej 2.
+\end{proof}
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[x=2.3cm,y=1.5cm]
+\node[tgBlueVertex] (x) at (0,0) {$x$};
+\node[tgRedVertex] (y) at (1,0) {$y$};
+\node[tgBlueVertex] (u) at (0,1) {$u$};
+\node[tgRedVertex] (v) at (1,1) {$v$};
+\draw[tgEdge] (x)--(u) (y)--(v);
+\draw[tgEdge] (x)--(y) (u)--(v);
+\draw[blue,very thick,->,bend left=13] (x) to node[below]{$1/4$}(y);
+\draw[blue,very thick,->,bend right=13] (u) to node[above]{$1/4$}(v);
+\node[align=left,anchor=west] at (1.55,.5)
+ {$m_x^{1/2}=(1/2,1/4,1/4,0)$\\
+  $m_y^{1/2}=(1/4,1/2,0,1/4)$\\
+  $W_1=1/2,\quad\kappa_{1/2}=1/2$};
+\end{tikzpicture}
+\caption{Transport w kwadracie $Q_2$, przy kolejności
+wierzchołków $(x,y,u,v)$. Po $1/4$ masy pozostaje
+w $x$ i $y$, po $1/4$ jest przesuwane wzdłuż
+dwóch zaznaczonych krawędzi.}
+\label{fig:gw-ollivier-cube}
+\end{figure}
+
+Dla kostki $Q_d$ z miarą stopniową krzywizna
+Bakry'ego--Émery'ego przy $N=\infty$ wynosi $2/d$
+na mocy stwierdzenia \ref{prop:gw-cd-scale}.
+W szczególności gdy $d\geq3$, krzywizna Formana
+jest ujemna, krzywizna Olliviera dla zwykłego
+spaceru wynosi zero, a krzywizny Olliviera z $p=1/2$
+i Bakry'ego--Émery'ego są dodatnie.
+Nie ma zatem ogólnej identyczności trzech wielkości
+ani uniwersalnej zgodności ich znaków.
+
+\begin{uwaga}[Zakres i źródła pojęć]
+W tym rozdziale badaliśmy skończone grafy i trzy
+wybrane definicje. Pojęcie transportowe pochodzi
+z pracy Y. Olliviera, \emph{Ricci curvature of Markov chains
+on metric spaces}, Journal of Functional Analysis
+256 (2009), 810--864. Krzywizna komórkowa została
+wprowadzona w pracy R. Formana,
+\emph{Bochner's Method for Cell Complexes and
+Combinatorial Ricci Curvature},
+Discrete \& Computational Geometry 29 (2003), 323--374.
+Rozwinięcie teorii nierówności krzywizna--wymiar
+w grafach zawiera m.in. praca D. Cushinga,
+S. Liu i N. Peyerimhoffa,
+\emph{Bakry--Émery Curvature Functions on Graphs},
+Canadian Journal of Mathematics 72 (2020), 89--143.
+W szczególności poszczególne pojęcia wymagają
+konkretnej metryki, miar lub wag i jawnej normalizacji.
+\end{uwaga}
+
+\section{Produkty grafów i nierówność krzywizna--wymiar}
+\label{sec:dgr-curvature-products}
+
+Niech $G_i=(V_i,E_i)$ dla $i=1,2$ będą
+skończonymi grafami z dodatnimi wagami symetrycznymi
+$w^i$ i dodatnimi miarami wierzchołkowymi $\mu_i$.
+Na grafie iloczynu kartezjańskiego o zbiorze
+wierzchołków $V_1\times V_2$ krawędzie łączą
+wierzchołki różniące się tylko jedną współrzędną,
+jeśli ta współrzędna wyznacza krawędź
+odpowiedniego czynnika.
+Przyjmujemy miarę $\mu(x,y)=\mu_1(x)\mu_2(y)$
+oraz wagi
+\[
+ \begin{split}
+ w_{(x,y),(x',y)}&=w^1_{xx'}\mu_2(y),\\
+ w_{(x,y),(x,y')}&=\mu_1(x)w^2_{yy'}.
+ \end{split}
+\]
+Generator $\Delta$ z definicji
+\ref{def:gw-cd} rozdziela się wtedy na
+$\Delta=\Delta_1+\Delta_2$, gdzie
+$\Delta_i$ działa tylko względem współrzędnej
+z czynnika $i$. Oznaczamy przez
+$\Gamma^{(i)}$ i $\Gamma_2^{(i)}$
+odpowiednie operatory działające w jednej
+współrzędnej przy ustalonej drugiej.
+
+\begin{twierdzenie}[Wzór produktowy dla krzywizny Bakry'ego--Émery'ego]
+\label{thm:dgr-cd-product}
+Załóżmy, że $G_i$ spełnia $CD(K_i,N_i)$
+dla $K_i\in\mathbb R$ i $N_i\in(0,\infty]$.
+Wówczas powyższy ważony graf produktowy
+spełnia $CD(\min(K_1,K_2),N_1+N_2)$,
+przyjmując sumę z $\infty$ równą $\infty$.
+\end{twierdzenie}
+\begin{proof}
+Niech $a_{xx'}=w^1_{xx'}/\mu_1(x)$,
+$b_{yy'}=w^2_{yy'}/\mu_2(y)$ oznaczają
+intensywności przejść w czynnikach.
+Z konstrukcji generatorów wynika
+$\Gamma=\Gamma^{(1)}+\Gamma^{(2)}$.
+Dla funkcji $f$ na $V_1\times V_2$
+i sąsiadów $x',y'$ w obu czynnikach
+połóżmy
+\[
+ B_{x',y'}=
+ f(x',y')-f(x',y)-f(x,y')+f(x,y).
+\]
+Sprawdzimy, że
+\[
+ \Gamma_2(f)(x,y)
+ =\Gamma_2^{(1)}(f)(x,y)
+  +\Gamma_2^{(2)}(f)(x,y)
+  +\frac12\sum_{\substack{x'\sim x\\y'\sim y}}
+       a_{xx'}b_{yy'}\,B_{x',y'}^2.
+\]
+Z definicji $\Gamma_2$ jego składniki przy
+$\Delta_1,\Gamma^{(1)}$ oraz
+$\Delta_2,\Gamma^{(2)}$ są dokładnie
+pierwszymi dwoma wyrazami.
+Zostają wyrazy mieszane, w tym
+$\tfrac12\Delta_2\Gamma^{(1)}(f)
+-\Gamma^{(1)}(f,\Delta_2f)$.
+Dla ustalonego $x'$ oznaczmy
+$g(y)=f(x',y)-f(x,y)$.
+Współczynnik $a_{xx'}$ nie zależy od $y$,
+a $\Delta_2$ komutuje z różnicą
+w pierwszej współrzędnej.
+Zatem odpowiadający mu fragment
+wyrazu mieszanego jest równy
+\[
+ \frac{a_{xx'}}4
+     (\Delta_2(g^2)(y)-2g(y)\Delta_2 g(y))
+  =\frac{a_{xx'}}4 \sum_{y'\sim y}
+                 b_{yy'}(g(y')-g(y))^2.
+\]
+Różnica $g(y')-g(y)$ jest dokładnie
+$B_{x',y'}$. Drugi wyraz mieszany
+po zamianie współrzędnych daje
+taką samą sumę, co dowodzi wzoru.
+
+Wyraz mieszany jest nieujemny,
+więc warunki w obu czynnikach dają
+\[
+ \Gamma_2(f)\ge
+ \min(K_1,K_2)\Gamma(f)
+       +\frac{(\Delta_1f)^2}{N_1}
+       +\frac{(\Delta_2f)^2}{N_2}.
+\]
+Jeżeli oba parametry $N_i$ są skończone,
+nierówność Cauchy'ego--Schwarza
+\[
+ \frac{(s_1+s_2)^2}{N_1+N_2}
+ \le \frac{s_1^2}{N_1}+\frac{s_2^2}{N_2}
+\]
+zastosowana dla $s_i=\Delta_i f(x,y)$
+daje warunek krzywizna--wymiar
+z parametrem $N_1+N_2$.
+Jeżeli jeden z parametrów jest nieskończony,
+docelowy składnik wymiarowy jest zero,
+a nierówność wynika z nieujemności
+pozostałych wyrazów kwadratowych.
+\end{proof}
+
+\begin{wniosek}[Krzywizna kostki przy skończonym parametrze wymiarowym]
+\label{cor:dgr-cube-finite-dimension}
+Dla $d\ge1$ graf kostki $Q_d$
+z jednostkowymi wagami i miarą liczącą
+ma w każdym wierzchołku krzywiznę
+Bakry'ego--Émery'ego
+\[
+ K(x,N)=2-\frac{2d}{N},
+       \qquad N\in(0,\infty],
+\]
+przy konwencji $1/\infty=0$.
+Dla miary stopniowej wartość wynosi
+$2/d-2/N$.
+\end{wniosek}
+\begin{proof}
+Dla jednego wierzchołka $x$ oznaczmy,
+jak w dowodzie twierdzenia
+\ref{thm:gw-curvature-cube}, przez $D_i$
+operator zwracający różnicę między wartością funkcji
+po zmianie $i$-tej współrzędnej a wartością początkową.
+Z tego twierdzenia i jego dowodu mamy
+$\Delta f=\sum_i D_i f$,
+$\Gamma(f)=\tfrac12\sum_i(D_i f)^2$
+oraz $\Gamma_2(f)\ge2\Gamma(f)$.
+Nierówność Cauchy'ego--Schwarza daje
+\[
+ (\Delta f)^2\le d\sum_i(D_i f)^2
+                  =2d\,\Gamma(f).
+\]
+Zatem
+$\Gamma_2(f)-(\Delta f)^2/N
+ \ge(2-2d/N)\Gamma(f)$.
+Dla ustalonego $x$ wybierzmy funkcję
+$f(z)=d_{Q_d}(x,z)$.
+Jest ona sumą funkcji pojedynczych
+współrzędnych, więc mieszane różnice
+$D_jD_i f$ dla $j\ne i$ znikają.
+W punkcie $x$ mamy jednakowe wartości
+$D_i f(x)=1$, zatem obie powyższe
+nierówności stają się równościami,
+a $\Gamma(f)(x)=d/2>0$.
+Nie można zwiększyć dolnej granicy
+krzywizny. Miara stopniowa mnoży
+generator przez $1/d$, więc
+stwierdzenie \ref{prop:gw-cd-scale}
+daje ostatnią tezę.
+\end{proof}
