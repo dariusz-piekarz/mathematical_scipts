@@ -1,4 +1,4 @@
-name: Geometric measure theory chapters 12–13 stabilization
+name: Geometric measure theory chapters 12–14 stabilization
 
 on:
   push:
@@ -35,7 +35,7 @@ jobs:
       workflow: measure-theory-ch29
   tests:
     needs: scope
-    name: GMT chapters 12–13 source and mathematical regressions
+    name: GMT chapters 12–14 source and mathematical regressions
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
@@ -49,7 +49,7 @@ jobs:
           python-version: '3.12'
       - name: Validate test script syntax
         run: python -m py_compile tools/tests/test_measure_theory_ch29.py
-      - name: Run GMT chapters 12–13 finite model and source regressions
+      - name: Run GMT chapters 12–14 finite model and source regressions
         run: python -m unittest discover -s tools/tests -p 'test_measure_theory_ch29.py' -v
       - name: Audit cross-file labels, references and ME/GMT structure
         run: python -m unittest discover -s tools/tests -p 'test_measure_theory_book_integrity.py' -v
@@ -92,14 +92,14 @@ jobs:
               assert phrase not in content, f'Unresolved full-book cross-reference: {phrase}'
           print('Full book PDF:', pdf.stat().st_size, 'bytes, no unresolved references')
           PY
-      - name: Generate isolated GMT chapters 12–13 with verified external cross-references
+      - name: Generate isolated GMT chapters 12–14 with verified external cross-references
         run: |
           python - <<'PY'
           import re
           from pathlib import Path
 
           root = Path('books/pl')
-          source_paths = [Path('chapters/pl/geometric_measure_theory/12-zbiory-prostowalne-i-czysto-nieprostowalne.tex'), Path('chapters/pl/geometric_measure_theory/13-funkcje-bv-zbiory-o-skonczonym-obwodzie-i-prady.tex')]
+          source_paths = [Path('chapters/pl/geometric_measure_theory/12-zbiory-prostowalne-i-czysto-nieprostowalne.tex'), Path('chapters/pl/geometric_measure_theory/13-miary-prostowalne-gestosci-i-plaszczyzny-styczne.tex'), Path('chapters/pl/geometric_measure_theory/14-funkcje-bv-zbiory-o-skonczonym-obwodzie-i-prady.tex')]
           chapter = '\n'.join(path.read_text(encoding='utf-8') for path in source_paths)
           own = set(re.findall(r'\\label\{([^}]+)\}', chapter))
           referenced = set(re.findall(r'\\(?:ref|eqref|pageref|autoref|nameref)\{([^}]+)\}', chapter))
@@ -140,7 +140,7 @@ jobs:
           )
           print(f'Imported {len(selected)} external GMT chapter 12 labels; retained {len(own)} local labels')
           PY
-      - name: Compile isolated GMT chapters 12–13 PDF and verify cross-references
+      - name: Compile isolated GMT chapters 12–14 PDF and verify cross-references
         run: |
           cd books/pl
           latexmk -pdf -interaction=nonstopmode -halt-on-error -file-line-error geometric_measure_theory_ch12.tex

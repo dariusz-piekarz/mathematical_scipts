@@ -510,7 +510,7 @@ class ConvexGeometryIntegration(unittest.TestCase):
             self.assertIn(name,labels)
         me=ROOT/"chapters/pl/measure_theory";gmt=ROOT/"chapters/pl/geometric_measure_theory"
         expected={"ME-14::thm:minkowski-14":next(me.glob("14-*.tex")),
-                  "GMT-06::lem:dg-relative-isoperimetric":next(gmt.glob("13-*.tex"))}
+                  "GMT-06::lem:dg-relative-isoperimetric":next(gmt.glob("14-*.tex"))}
         self.assertEqual({r.target for r in doc.references if r.command=="atlasref"},set(expected))
         for target,path in expected.items():
             owner=parse_document(path.read_text(encoding="utf-8"),path.relative_to(ROOT).as_posix())

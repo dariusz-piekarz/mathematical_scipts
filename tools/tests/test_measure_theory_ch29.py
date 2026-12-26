@@ -6,7 +6,7 @@ import re
 import unittest
 
 ROOT = Path(__file__).resolve().parents[2]
-SOURCES = (ROOT / "chapters/pl/geometric_measure_theory/12-zbiory-prostowalne-i-czysto-nieprostowalne.tex", ROOT / "chapters/pl/geometric_measure_theory/13-funkcje-bv-zbiory-o-skonczonym-obwodzie-i-prady.tex" )
+SOURCES = (ROOT / "chapters/pl/geometric_measure_theory/12-zbiory-prostowalne-i-czysto-nieprostowalne.tex", ROOT / "chapters/pl/geometric_measure_theory/14-funkcje-bv-zbiory-o-skonczonym-obwodzie-i-prady.tex" )
 
 def combined_source():
     return "\n".join(p.read_text(encoding="utf-8") for p in SOURCES)
@@ -82,6 +82,35 @@ class Chapter29(unittest.TestCase):
         self.assertEqual(set.union(*parts), set.union(*covers))
         self.assertEqual(sum(map(len, parts)), len(set.union(*covers)))
         self.assertTrue(all(not (a & b) for i,a in enumerate(parts) for b in parts[i+1:]))
+
+    def test_gmt13_labels_and_dependencies(self):
+        path = ROOT / "chapters/pl/geometric_measure_theory/13-miary-prostowalne-gestosci-i-plaszczyzny-styczne.tex"
+        body = path.read_text(encoding="utf-8")
+        labels = re.findall(r"\\label\{([^}]+)\}", body)
+        self.assertEqual(set(labels), {'ex:gmt13-crossing-lines', 'def:gmt13-k-density', 'thm:gmt13-representation', 'def:gmt13-rectifiable-measure', 'ch:gmt13-rectifiable-measures', 'def:gmt13-approx-tangent', 'cor:gmt13-set-tangent', 'ex:gmt13-cantor-measure', 'thm:gmt13-measure-decomposition', 'lem:gmt13-graph-density', 'thm:gmt13-flat-blowup', 'ex:gmt13-weighted-lines'})
+        self.assertEqual(len(labels), len(set(labels)))
+        expected = {"thm:gmt12-rectifiable-equivalence", "cor:gmt12-disjoint-rectifiable",
+                     "thm:rectifiable-decomposition-29", "thm:gmt10-linear-area",
+                     "cor:gmt10-integrable-area", "thm:graph-area-28",
+                     "thm:lebesgue-diff-25", "cor:gmt03-relative-density",
+                     "thm:hausdorff-gdelta-26", "ex:gmt12-four-corners"}
+        refs = set(re.findall(r"\\(?:ref|eqref)\{([^}]+)\}", body)) - set(labels)
+        self.assertTrue(expected <= refs, expected - refs)
+
+    def test_gmt13_weighted_crossing_and_line_density_model(self):
+        # A rational finite model of the local density and weighted tail bound.
+        for r in (Q(1,8), Q(1,4), Q(1,2), Q(2)):
+            self.assertEqual((2*r+2*r)/(2*r), 2)
+            for j in range(1, 8):
+                self.assertEqual((2*r)*Q(1,2**j)/(2*r), Q(1,2**j))
+        for m in range(1, 8):
+            tail = sum((Q(1,2**j) for j in range(m+1, 20)), Q(0))
+            self.assertLessEqual(tail, Q(1, 2**m))
+        # Graph z -> (z, 3z/4), J = 5/4, coordinate weight = 5 theta / 4.
+        J = Q(5,4)
+        self.assertEqual(J*J, 1 + Q(3,4)**2)
+        for theta in (Q(1,7), Q(2), Q(3,2)):
+            self.assertEqual(theta*J/J, theta)
 
     def test_step_derivative_and_current_boundary_sign(self):
         knots = [Q(-2), Q(-1), Q(1), Q(4)]
