@@ -158,4 +158,24 @@ class MetricGeometryIntegration(unittest.TestCase):
             self.assertEqual(sum(l.name==label for l in owner.labels),1)
         self.assertTrue(all(r.target in labels or r.target in expected for r in doc.references),doc.references)
 
+    def test_ch08_identity_and_references(self):
+        books=json.loads((ROOT/'catalog/books.json').read_text(encoding='utf-8'))['books']
+        book=next(b for b in books if b['id']=='metric_geometry')
+        docs=[parse_document((ROOT/p).read_text(encoding='utf-8'),p) for p in book['chapters'][:8]]
+        doc=docs[7]
+        self.assertEqual(doc.id,'GMET-08')
+        self.assertEqual(doc.domain,'geometria metryczna')
+        self.assertFalse(doc.warnings,doc.warnings)
+        labels=[x.name for d in docs for x in d.labels]
+        self.assertEqual(len(labels),len(set(labels)))
+        expected={'GMK-11::gmk:prop:sfera-metryka': ('model_geometries', 11), 'GMK-11::gmk:thm:sfera-odleglosc': ('model_geometries', 11), 'GMK-16::gmk:thm:sfera-cosinus-boki': ('model_geometries', 16), 'GMK-34::gmk:thm:hip-lorentz-distance': ('model_geometries', 34), 'GMK-34::gmk:thm:hip-lorentz-geodesic': ('model_geometries', 34), 'GMK-34::gmk:thm:hip-tangent-lorentz': ('model_geometries', 34), 'GMK-35::gmk:thm:hip-cosinusy-boki': ('model_geometries', 35)}
+        self.assertEqual({r.target for r in doc.references if r.command=='atlasref'},set(expected))
+        for target,(bid,i) in expected.items():
+            source=next(b for b in books if b['id']==bid)['chapters'][i-1]
+            owner=parse_document((ROOT/source).read_text(encoding='utf-8'),source)
+            module,label=target.split('::')
+            self.assertEqual(owner.id,module)
+            self.assertEqual(sum(l.name==label for l in owner.labels),1)
+        self.assertTrue(all(r.target in labels or r.target in expected for r in doc.references),doc.references)
+
 if __name__=='__main__':unittest.main()
