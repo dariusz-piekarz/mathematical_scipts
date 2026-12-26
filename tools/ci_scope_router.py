@@ -440,11 +440,19 @@ def route(before,after,changed,*,rtpc_validation_unchanged=False,alias_delta=Non
             # jobs before TeX; changing them is not itself a PDF dependency.
             full=True
             reasons[p]='registered_source_regression_input'
-        elif p == 'tools/tests/test_measure_theory_ch01_audit.py':
+        elif re.fullmatch(r'tools/tests/test_measure_theory_ch(?:0[1-9]|1[0-9]|2[0-2])_audit\.py',p):
             # Executed by the ME global unittest discovery job. A change to
-            # this finite model is not a TeX dependency.
+            # one of these per-chapter finite models is not a TeX dependency.
             reference_test_books |= all_books & {'measure_theory'}
             reasons[p]='registered_me_finite_model_regression'
+        elif p == 'tests/mathematical/integration_theory/chapter-am1-migrated/test_kh_adaptation.py':
+            # Executed by the migrated integration regression workflow;
+            # its checked book/label targets include the migrated Haar owner.
+            reference_test_books |= all_books & {'measure_theory','geometric_measure_theory',
+                'functional_analysis','partial_differential_equations',
+                'mathematical_analysis_i','mathematical_analysis_ii',
+                'extended_differentiation_integration','function_space_geometry','topological_groups'}
+            reasons[p]='registered_integration_migration_regression'
         elif p in HAAR_READER_TESTS:
             reference_test_books |= all_books & HAAR_READER_TESTS[p]
             reasons[p]='registered_haar_reader_regression'

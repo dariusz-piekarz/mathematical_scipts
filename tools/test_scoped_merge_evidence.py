@@ -287,12 +287,15 @@ class RoutingTests(unittest.TestCase):
               'chapters':['chapters/pl/measure_theory/01-a.tex']}
         c[0]['books'].append(book)
         c[1]['measure_theory']=book
-        p='tools/tests/test_measure_theory_ch01_audit.py'
-        r=route(c,c,{p})
-        self.assertTrue(r['scope_resolved'])
-        self.assertFalse(r['rtpc_required'])
-        self.assertEqual(r['compile_books'],[])
-        self.assertIn('measure_theory',r['books'])
+        for path in ('tools/tests/test_measure_theory_ch01_audit.py',
+                     'tools/tests/test_measure_theory_ch02_audit.py',
+                     'tests/mathematical/integration_theory/chapter-am1-migrated/test_kh_adaptation.py'):
+            r=route(c,c,{path})
+            self.assertTrue(r['scope_resolved'])
+            self.assertFalse(r['rtpc_required'])
+            self.assertEqual(r['compile_books'],[])
+            self.assertIn('measure_theory',r['books'])
+        self.assertFalse(route(c,c,{'tools/tests/test_measure_theory_ch99_audit.py'})['scope_resolved'])
     def test_migration_fixture_is_independent_test_input(self):
         c=self.cat()
         p='application/tests/canonical_migration_fixture.py'
