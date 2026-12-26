@@ -387,6 +387,22 @@ class ActualScopeTests(unittest.TestCase):
         self.assertTrue(r['reference_required'])
         self.assertFalse(r['rtpc_required'])
 
+    def test_gmt_probability_geometry_reader_split_scope(self):
+        names=('measure_theory','geometric_measure_theory','differential_geometry_and_topology',
+               'linear_algebra','extended_differentiation_integration',
+               'probability_volume_i','probability_volume_iii','algebraic_geometry')
+        books={n:{'id':n,'language':'pl','entrypoint':f'books/pl/{n}.tex',
+                  'chapters':[f'chapters/pl/{n}/01.tex']} for n in names}
+        c={'schema_version':1,'books':list(books.values())},books
+        p='application/tests/test_measure_geometry_probability_links.py'
+        r=route(c,c,{p})
+        self.assertTrue(r['scope_resolved'])
+        self.assertEqual(r['unclassified_paths'],[])
+        self.assertEqual(r['compile_books'],[])
+        self.assertTrue(r['reference_required'])
+        self.assertNotIn('algebraic_geometry',r['books'])
+        self.assertEqual(set(r['books']),set(names)-{'algebraic_geometry'})
+
     def test_algebra_workflow_routes_actual_books(self):
         c=self.cat()
         r=route(c,c,{'.github/workflows/aa-tg-validation.yml'})

@@ -126,6 +126,10 @@ GMT_READER_TESTS = {
     'application/tests/test_differential_geometry_reference_coverage.py':
         {'geometric_measure_theory', 'differential_geometry_and_topology'},
     'application/tests/test_reader_plot_assets.py': {'geometric_measure_theory'},
+    'application/tests/test_measure_geometry_probability_links.py':
+        {'measure_theory','geometric_measure_theory','differential_geometry_and_topology',
+         'linear_algebra','extended_differentiation_integration',
+         'probability_volume_i','probability_volume_iii'},
     'application/tests/test_remaining_measure_cross_volume_links.py':
         {'measure_theory','geometric_measure_theory','general_topology',
          'mathematical_analysis_i','linear_algebra','functional_analysis',

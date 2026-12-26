@@ -12,7 +12,9 @@ NEW_LABELS = {
     "thm:gmt08-bilipschitz-pieces", "cor:gmt08-bilipschitz-chain",
     "lem:gmt09-ap-limit-density-one",
     "thm:gmt10-linear-area", "thm:gmt10-area-lipschitz",
-    "cor:gmt10-area-injective", "thm:gmt10-manifold-area", "cor:gmt10-integrable-area", "ch:gmt11-coarea", "thm:gmt11-coarea-lipschitz",
+    "cor:gmt10-area-injective", "thm:gmt10-manifold-area", "cor:gmt10-integrable-area", "ch:gmt11-coarea", "thm:gmt11-coarea-lipschitz", "cor:gmt11-local-coarea",
+    "thm:gmt11-pushforward-regular", "thm:gmt11-manifold-lipschitz",
+    "cor:gmt11-slicing-bound", "cor:gmt11-fibre-induced-hausdorff",
 }
 def combined_source():
     return "\n".join(p.read_text(encoding="utf-8") for p in SOURCES)
@@ -161,6 +163,27 @@ class Chapter28(unittest.TestCase):
             self.assertEqual(total-4*h,h)
         # A rank-deficient map with positive-domain volume has zero k-Jacobian.
         self.assertEqual(det(mul(transpose([[1,2],[2,4],[0,0]]),[[1,2],[2,4],[0,0]])),0)
+
+    def test_coarea_metric_comparison_exact(self):
+        # Bounds for constant diagonal metrics are exact rational models of the localization.
+        for n in range(1,6):
+            for m in range(1,n+1):
+                eps=Q(1,10)
+                lo,hi=1-eps,1+eps
+                for gs in (lo,Q(1),hi):
+                    for hs in (lo,Q(1),hi):
+                        j=(hs/gs)**m
+                        self.assertLessEqual((lo/hi)**m,j)
+                        self.assertLessEqual(j,(hi/lo)**m)
+                        # normal Jacobian times domain-volume multiplier equals target times fibre volume
+                        self.assertEqual(j*gs**n,hs**m*gs**(n-m))
+
+    def test_regular_pushforward_fold(self):
+        # q(y)=h/sqrt(y) on (0,1), h/(2sqrt(y)) on (1,4).
+        for h in (Q(1,5),Q(1),Q(7,3)):
+            self.assertEqual(h*2*(1-0)+h*(2-1),3*h)
+        # max(t,0) on (-1,1): continuous part mass 1 and atom mass 1.
+        self.assertEqual(Q(1)+Q(1),Q(2))
 
     def test_linear_coarea_nonorthogonal_fibres(self):
         # A=[2,1], G=[[1/2,-1/2],[0,1]], so AG=[1,0].
