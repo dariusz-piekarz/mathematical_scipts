@@ -1,6 +1,6 @@
 # Plan geometrii metrycznej (GMET)
 
-Zatwierdzony 26 XII 2026 17:35 CET. Właściciel: Cody; GMET-01–02 odebrane produkcyjnie; GMET-03 audyty merytoryczne zakończone, produkcja oczekuje.
+Zatwierdzony 26 XII 2026 17:35 CET. Właściciel: Cody; GMET-01–03 odebrane produkcyjnie; GMET-04 audyty merytoryczne zakończone, produkcja oczekuje.
 
 
 

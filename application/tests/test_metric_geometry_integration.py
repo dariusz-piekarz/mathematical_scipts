@@ -78,4 +78,24 @@ class MetricGeometryIntegration(unittest.TestCase):
             self.assertEqual(sum(l.name==label for l in owner.labels),1)
         self.assertTrue(all(r.target in labels or r.target in expected for r in doc.references),doc.references)
 
+    def test_ch04_identity_and_references(self):
+        books=json.loads((ROOT/'catalog/books.json').read_text(encoding='utf-8'))['books']
+        book=next(b for b in books if b['id']=='metric_geometry')
+        docs=[parse_document((ROOT/p).read_text(encoding='utf-8'),p) for p in book['chapters'][:4]]
+        doc=docs[3]
+        self.assertEqual(doc.id,'GMET-04')
+        self.assertEqual(doc.domain,'geometria metryczna')
+        self.assertFalse(doc.warnings,doc.warnings)
+        labels=[x.name for d in docs for x in d.labels]
+        self.assertEqual(len(labels),len(set(labels)))
+        expected={'DG-13::thm:hopf-rinow-geodezyjne':('differential_geometry_and_topology',13),'GT-11::def:topog-baire-ciag-cauchyego':('general_topology',11),'GT-07::thm:topog-zwartosc-fip':('general_topology',7),'GT-14::def:topog-baire-lokalna-zwartosc':('general_topology',14),'ME-14::thm:riesz-fischer-14':('measure_theory',14),'AM2-19::ma2:thm:ascoli-compact':('mathematical_analysis_ii',19)}
+        self.assertEqual({r.target for r in doc.references if r.command=='atlasref'},set(expected))
+        for target,(bid,i) in expected.items():
+            source=next(b for b in books if b['id']==bid)['chapters'][i-1]
+            owner=parse_document((ROOT/source).read_text(encoding='utf-8'),source)
+            module,label=target.split('::')
+            self.assertEqual(owner.id,module)
+            self.assertEqual(sum(l.name==label for l in owner.labels),1)
+        self.assertTrue(all(r.target in labels or r.target in expected for r in doc.references),doc.references)
+
 if __name__=='__main__':unittest.main()
