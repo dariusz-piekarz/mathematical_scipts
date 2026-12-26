@@ -128,6 +128,10 @@ class TestMeasureTheoryBookIntegrity(unittest.TestCase):
         chapter29 = next(path for path in paths if path.name.startswith("29-"))
         self.assertIn("Warifoldy", chapter29.read_text(encoding="utf-8"))
 
+    def test_gmt_title_has_no_duplicate_page_anchor(self):
+        entry = (ROOT / "books/pl/geometric_measure_theory.tex").read_text(encoding="utf-8")
+        self.assertIn("\\hypersetup{pageanchor=false}\n\\maketitle\n\\clearpage\n\\hypersetup{pageanchor=true}", entry)
+
     def test_gmt_test_objects_have_mathematical_names(self):
         paths = imported_sources(ROOT / "books/pl/geometric_measure_theory.tex", "../../chapters/pl/geometric_measure_theory/")
         for path in paths:
