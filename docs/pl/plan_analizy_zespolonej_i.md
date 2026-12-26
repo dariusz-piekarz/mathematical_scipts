@@ -3536,3 +3536,10 @@ Raport `audits/complex_analysis_i/2026-12-26-AZ1-global-consistency-50-part3.md`
 Raport `audits/complex_analysis_i/2026-12-26-AZ1-global-consistency-50-part4.md`. 7/7 nowych źródeł rozliczonych, 245 odsyłaczy kwalifikowanych, 86/86 przypisań (65 identycznych, 21 rewalidowanych; 11 właścicieli, 33 etykiety/54 wystąpienia). Kontrola rozdzielenia zakresu AZ/HA/OP/FA/GT bez usterek wymagających zmian źródeł. Cały zakres 50/50 rozliczony w przeglądzie, formalny globalny S nadal otwarty do wpisania do rejestru.
 
 **AZ I — Następnie:** finalizacja globalnego S 50/50 na aktualnych wejściach, z zachowaniem historii i dowodów z etapów I–IV, bez powtarzania zgodnych audytów i bez PDF.
+
+
+### 26.12.2026 — AZ I: formalny odbiór globalny S 50/50
+
+Raport `audits/complex_analysis_i/2026-12-26-AZ1-global-consistency-50.md`, kandydat wejść `06bcc20c12e0fe677c658cc8a2212dc30a226cf5`. E3 50/50, DG-01 50/50, S 50/50 PASS. 597 aktualnych przypisań S (500 historycznych + 4 nowe AZ1-48 + 86 nowych właścicieli + 7 masterów); 25 przypisań R w 6 rekordach rewalidowanych bez zmiany statusu i z zachowaniem historii. 1080 unikalnych etykiet, 1692 kwalifikowane odsyłacze, brak usterek wewnętrznych. Zachowane zgodne wcześniejsze CI/resolver/PDF; nie wykonywano nowych PDF, nie powtarzano E3/DG-01. Pełny odbiór aplikacji to odrębna wspólna bramka.
+
+**AZ I — zakres 01–50 zakończony.** Przy kolejnym poleceniu rewalidować wyłącznie zmienione wejścia lub uzgodnione rozszerzenia; nie otwierać ukończonego S bez podstawy.
