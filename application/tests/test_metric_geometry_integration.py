@@ -1,0 +1,40 @@
+"""GMET source identity, order, preamble, and reference resolution."""
+import json,re,sys,unittest
+from pathlib import Path
+ROOT=Path(__file__).resolve().parents[2]
+sys.path.insert(0,str(ROOT/'application'))
+from backend.latex_parser import parse_document
+from backend.generator import MODULE_ID,PROJECT_TEMPLATE_KEYS
+
+class MetricGeometryIntegration(unittest.TestCase):
+    def test_book_order_and_template(self):
+        books=json.loads((ROOT/'catalog/books.json').read_text(encoding='utf-8'))['books']
+        book=next(b for b in books if b['id']=='metric_geometry')
+        text=(ROOT/book['entrypoint']).read_text(encoding='utf-8')
+        self.assertEqual(re.findall(r"\\input\{\.\./\.\./(chapters/pl/[^{}]+)\}",text),book['chapters'])
+        self.assertEqual([Path(p).name[:2] for p in book['chapters']],[f'{i:02}' for i in range(1,len(book['chapters'])+1)])
+        self.assertEqual(sorted(book['chapters']),sorted(p.relative_to(ROOT).as_posix() for p in (ROOT/'chapters/pl/metric_geometry').glob('*.tex')))
+        self.assertEqual((ROOT/'application/config/preambles/GMET.tex').read_text(encoding='utf-8').strip(),text.split(r'\begin{document}',1)[0].strip())
+        self.assertEqual(PROJECT_TEMPLATE_KEYS['GMET'],'GMET')
+
+    def test_ch01_identity_and_references(self):
+        books=json.loads((ROOT/'catalog/books.json').read_text(encoding='utf-8'))['books']
+        b=next(b for b in books if b['id']=='metric_geometry')
+        p=b['chapters'][0]
+        doc=parse_document((ROOT/p).read_text(encoding='utf-8'),p)
+        self.assertEqual(doc.id,'GMET-01')
+        self.assertEqual(doc.domain,'geometria metryczna')
+        self.assertIsNotNone(MODULE_ID.fullmatch(doc.id))
+        self.assertFalse(doc.warnings,doc.warnings)
+        labels=[x.name for x in doc.labels];self.assertEqual(len(labels),len(set(labels)))
+        expected={'GT-01::def:topog-metryka':('general_topology',1),'GMK-55::gmk:ch:klein-izometrie-podobienstwa':('model_geometries',55),'GWY-14::gwy:def:hausdorff-metric':('convex_geometry',14),'GT-11::def:topog-baire-ciag-cauchyego':('general_topology',11),'GT-10::prop:topog-min-metryka':('general_topology',10),'GMT-04::thm:hausdorff-lipschitz-26':('geometric_measure_theory',4)}
+        self.assertEqual({r.target for r in doc.references if r.command=='atlasref'},set(expected))
+        for target,(bid,i) in expected.items():
+            source=next(b for b in books if b['id']==bid)['chapters'][i-1]
+            owner=parse_document((ROOT/source).read_text(encoding='utf-8'),source)
+            module,label=target.split('::')
+            self.assertEqual(owner.id,module)
+            self.assertEqual(sum(l.name==label for l in owner.labels),1)
+        self.assertTrue(all(r.target in labels or r.target in expected for r in doc.references),doc.references)
+
+if __name__=='__main__':unittest.main()

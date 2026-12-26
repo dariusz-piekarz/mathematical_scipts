@@ -1,0 +1,491 @@
+% GMET-01
+\chapter[Przestrzenie metryczne i izometrie]{Przestrzenie metryczne i odwzorowania geometryczne}
+\label{gmet:ch:metric-geometry}
+\providecommand{\atlasref}[2]{#2}
+
+Geometria metryczna bada odległości jako dane geometryczne, nie tylko
+jako środek do określenia topologii. Będziemy porównywać przestrzenie,
+w których nie ma ani współrzędnych liniowych, ani struktury rozmaitości.
+Podstawowe aksjomaty metryki, kule i topologię metryczną wprowadzono w
+\atlasref{GT-01::def:topog-metryka}{GT-01}.
+Przyjmujemy tę terminologię i wyodrębniamy własności zależne od samych
+odległości. W szczególności nie odtwarzamy klasyfikacji izometrii
+modeli euklidesowych i hiperbolicznych z tomu GMK
+(por. \atlasref{GMK-55::gmk:ch:klein-izometrie-podobienstwa}{GMK-55}).
+
+\section{Odległość i dane geometryczne}
+
+\begin{definicja}[Przestrzeń metryczna i podprzestrzeń]
+\label{gmet:def:metric-space}
+Przestrzenią metryczną jest para $(X,d_X)$, gdzie $X$ jest zbiorem,
+a $d_X:X\times X\to[0,\infty)$ jest odwzorowaniem symetrycznym,
+spełniającym $d_X(x,y)=0$ wtedy i tylko wtedy, gdy $x=y$,
+oraz nierówność trójkąta
+$d_X(x,z)\le d_X(x,y)+d_X(y,z)$.
+Na $A\subseteq X$ rozważamy metrykę indukowaną, tj.
+$d_A=d_X|_{A\times A}$.
+Dla $a\in X$, $r>0$ oznaczamy
+\[
+ B_X(a,r)=\{x\in X:d_X(a,x)<r\},\qquad
+ \overline B_X(a,r)=\{x\in X:d_X(a,x)\le r\}.
+\]
+Symbol $\overline B_X(a,r)$ oznacza kulę domkniętą, niekoniecznie
+domknięcie kuli otwartej.
+\end{definicja}
+
+\begin{lemat}[Odwrotna nierówność trójkąta]
+\label{gmet:lem:reverse-triangle}
+Dla wszystkich $x,y,a,b\in X$ zachodzą oszacowania
+\[
+ |d_X(x,a)-d_X(y,a)|\le d_X(x,y),\qquad
+ |d_X(x,a)-d_X(y,b)|\le d_X(x,y)+d_X(a,b).
+\]
+\end{lemat}
+\begin{proof}
+Nierówność trójkąta daje $d_X(x,a)-d_X(y,a)\le d_X(x,y)$.
+Po zamianie $x$ z $y$ uzyskujemy dolne ograniczenie
+$-d_X(x,y)$. To dowodzi pierwszego oszacowania.
+Z nierówności trójkąta dla liczb rzeczywistych mamy
+\[
+ |d_X(x,a)-d_X(y,b)|
+ \le |d_X(x,a)-d_X(y,a)|+|d_X(y,a)-d_X(y,b)|.
+\]
+Pierwsze oszacowanie, użyte dwukrotnie (w drugim składniku
+po wykorzystaniu symetrii metryki), daje tezę.
+\end{proof}
+
+\begin{definicja}[Odcinek metryczny]
+\label{gmet:def:metric-interval}
+Dla $x,y\in X$ określamy
+\[
+ [x,y]_{d_X}=\{z\in X:d_X(x,z)+d_X(z,y)=d_X(x,y)\}.
+\]
+Mówimy, że $z$ leży między $x$ i $y$ w sensie metrycznym,
+jeżeli $z\in[x,y]_{d_X}$.
+\end{definicja}
+
+\begin{przyklad}[Odcinki i prostokąty metryczne]
+\label{gmet:ex:metric-intervals}
+Niech $x=(0,0)$ i $y=(2,1)$ w $\mathbb R^2$. Oznaczamy
+$d_2(u,v)=\sqrt{(u_1-v_1)^2+(u_2-v_2)^2}$ dla $u,v\in\mathbb R^2$.
+Dla tej metryki euklidesowej równość w nierówności trójkąta
+dla wektorów $z-x$ oraz $y-z$ zachodzi dokładnie wtedy,
+gdy są zgodnie skierowane (z uwzględnieniem wektora zerowego).
+Stąd $[x,y]_{d_2}=\{(2t,t):0\le t\le1\}$.
+Dla metryki $d_1(u,v)=|u_1-v_1|+|u_2-v_2|$ warunek ma postać
+\[
+ |z_1|+|2-z_1|+|z_2|+|1-z_2|=3.
+\]
+Każda z dwóch sum współrzędnych jest nie mniejsza odpowiednio
+niż $2$ i $1$. Ich łączna równość zachodzi wtedy i tylko wtedy,
+gdy $0\le z_1\le2$ oraz $0\le z_2\le1$.
+Zatem $[x,y]_{d_1}=[0,2]\times[0,1]$.
+Dla tych metryk $d_2(u,v)\le d_1(u,v)\le\sqrt{2}d_2(u,v)$:
+po podniesieniu do kwadratu pierwsza nierówność wynika z nieujemności
+$2|u_1-v_1||u_2-v_2|$, druga z $(|u_1-v_1|-|u_2-v_2|)^2\ge0$.
+Kule każdej z metryk zawierają zatem odpowiednio mniejsze kule
+drugiej metryki. Obie wyznaczają tę samą topologię, lecz inne
+odcinki metryczne.
+\begin{center}
+\begin{tikzpicture}[scale=1.1]
+\draw[->,gray] (-.25,0)--(2.45,0);
+\draw[->,gray] (0,-.25)--(0,1.35);
+\draw[blue,very thick] (0,0)--(2,1);
+\fill (0,0) circle(1.7pt) node[below left]{$x$};
+\fill (2,1) circle(1.7pt) node[above right]{$y$};
+\node at (1,-.55){$d_2$};
+\begin{scope}[xshift=4cm]
+\fill[blue!12] (0,0) rectangle (2,1);
+\draw[->,gray] (-.25,0)--(2.45,0);
+\draw[->,gray] (0,-.25)--(0,1.35);
+\draw[blue,thick] (0,0) rectangle (2,1);
+\fill (0,0) circle(1.7pt) node[below left]{$x$};
+\fill (2,1) circle(1.7pt) node[above right]{$y$};
+\node at (1,-.55){$d_1$};
+\end{scope}
+\end{tikzpicture}
+\end{center}
+Odcinek metryczny jest zbiorem punktów; istnienie i parametryzacja
+krzywej geodezyjnej będą przedmiotem dalszych rozdziałów.
+\end{przyklad}
+
+\begin{definicja}[Średnica i odległość od zbioru]
+\label{gmet:def:diam-distance}
+Dla niepustego $A\subseteq X$ i $x\in X$ kładziemy
+\[
+ \operatorname{diam}_{d_X}A=\sup_{a,b\in A}d_X(a,b)\in[0,\infty],
+ \qquad d_X(x,A)=\inf_{a\in A}d_X(x,a).
+\]
+Zbiór jest ograniczony, jeżeli jego średnica jest skończona.
+Dla dwóch niepustych zbiorów $A,B$ definiujemy też
+$d_X(A,B)=\inf_{a\in A,b\in B}d_X(a,b)$.
+\end{definicja}
+
+\begin{twierdzenie}[Odległość od zbioru]
+\label{gmet:thm:distance-to-set}
+Niech $A\subseteq X$ będzie niepusty oraz $x,y\in X$. Wtedy
+\[
+ |d_X(x,A)-d_X(y,A)|\le d_X(x,y),\qquad
+ d_X(x,A)=0\ \Longleftrightarrow\ x\in\overline A,
+\]
+gdzie $\overline A$ oznacza domknięcie w topologii metrycznej.
+Ponadto $d_X(x,A)=d_X(x,\overline A)$.
+Jeśli $A$ jest zwarty, istnieje $a\in A$ taki, że
+$d_X(x,a)=d_X(x,A)$.
+\end{twierdzenie}
+\begin{proof}
+Dla dowolnego $a\in A$ mamy $d_X(x,A)\le d_X(x,a)
+\le d_X(x,y)+d_X(y,a)$.
+Kres dolny po $a\in A$ daje
+$d_X(x,A)\le d_X(x,y)+d_X(y,A)$; zamiana $x$ i $y$ daje
+pierwszą tezę. Warunek $d_X(x,A)=0$ oznacza, że dla każdego
+$r>0$ istnieje $a\in A$ z $d_X(x,a)<r$, co jest równoważne
+$x\in\overline A$. Ponieważ $A\subseteq\overline A$,
+$d_X(x,\overline A)\le d_X(x,A)$. Jeśli $b\in\overline A$,
+to $d_X(b,A)=0$, więc pierwsze oszacowanie daje
+$d_X(x,A)\le d_X(x,b)$. Biorąc kres dolny po $b\in\overline A$,
+otrzymujemy przeciwną nierówność.
+Dla zwartego $A$ funkcja $a\mapsto d_X(x,a)$ jest ciągła
+na $A$ według Lematu~\ref{gmet:lem:reverse-triangle}.
+Jej obraz jest niepustym zwartym podzbiorem $\mathbb R$,
+więc zawiera swój kres dolny.
+\end{proof}
+
+\begin{uwaga}
+Odległość $d_X(A,B)$ nie jest metryką na rodzinie niepustych
+zbiorów. Na prostej rzeczywistej dla
+$A=\{0\}$, $B=\{0,2\}$, $C=\{2\}$ mamy
+$d(A,B)=d(B,C)=0$ i $d(A,C)=2$.
+Metryka Hausdorffa używa natomiast kresów górnych odległości
+od drugiego zbioru; jej wariant dla ciał wypukłych jest
+w \atlasref{GWY-14::gwy:def:hausdorff-metric}{GWY-14}.
+\end{uwaga}
+
+\section{Izometrie i podobieństwa}
+
+\begin{definicja}[Zanurzenie izometryczne i izometria]
+\label{gmet:def:isometry}
+Odwzorowanie $f:X\to Y$ jest zanurzeniem izometrycznym, jeżeli
+$d_Y(f(x),f(y))=d_X(x,y)$ dla każdych $x,y\in X$.
+Jeżeli dodatkowo jest surjekcją, nazywamy je izometrią $X$ na $Y$.
+Odwzorowanie $f:X\to Y$ nazywamy podobieństwem o skali $c>0$,
+jeżeli jest surjekcją i
+$d_Y(f(x),f(y))=c\,d_X(x,y)$.
+Bez warunku surjektywności mówimy o zanurzeniu o stałej skali.
+\end{definicja}
+
+\begin{twierdzenie}[Działanie podobieństwa na podstawowe dane]
+\label{gmet:thm:similarity-invariants}
+Niech $f:X\to Y$ będzie podobieństwem o skali $c$.
+Odwzorowanie jest bijekcją; odwrotność ma skalę $1/c$.
+Dla $a,x,y\in X$, $r>0$ i niepustego $A\subseteq X$ zachodzi
+\[
+ \begin{aligned}
+ f(B_X(a,r))&=B_Y(f(a),cr),&
+ f(\overline B_X(a,r))&=\overline B_Y(f(a),cr),\\
+ \operatorname{diam}_{d_Y}f(A)&=c\operatorname{diam}_{d_X}A,&
+ d_Y(f(a),f(A))&=c\,d_X(a,A),\\
+ f([x,y]_{d_X})&=[f(x),f(y)]_{d_Y}.
+ \end{aligned}
+\]
+\end{twierdzenie}
+\begin{proof}
+Jeżeli $f(x)=f(y)$, to $c d_X(x,y)=0$, skąd $x=y$.
+Surjektywność daje odwrotność; dla $u=f(x)$, $v=f(y)$
+mamy $d_X(f^{-1}(u),f^{-1}(v))=c^{-1}d_Y(u,v)$.
+Punkt $f(x)$ należy do kuli otwartej po prawej dokładnie wtedy,
+gdy $c d_X(a,x)<cr$, czyli $x\in B_X(a,r)$.
+Warunek dla kuli domkniętej to $c d_X(a,x)\le cr$,
+równoważny $d_X(a,x)\le r$, ponieważ $c>0$.
+Każdy punkt kuli w $Y$
+ma przeciwobraz, toteż uzyskujemy równości, nie tylko zawierania.
+Wzory dotyczące średnicy i odległości od zbioru wynikają przez
+wzięcie kresu górnego i dolnego po odpowiednich parach lub punktach,
+z uwzględnieniem $c\cdot\infty=\infty$.
+Ostatnia równość wynika z przemnożenia warunku
+$d_X(x,z)+d_X(z,y)=d_X(x,y)$ przez $c$ i z surjektywności.
+\end{proof}
+
+\begin{wniosek}
+\label{gmet:cor:bounded-self-similarity}
+Na ograniczonej przestrzeni metrycznej zawierającej co najmniej
+dwa punkty każde podobieństwo przestrzeni na siebie jest izometrią.
+\end{wniosek}
+\begin{proof}
+Średnica $D=\operatorname{diam}_{d_X}X$ jest dodatnia i skończona.
+Z surjektywności i Twierdzenia~\ref{gmet:thm:similarity-invariants}
+mamy $D=cD$. Dzieląc przez $D$, otrzymujemy $c=1$.
+\end{proof}
+
+\begin{lemat}[Izometrie na przestrzeni zwartej]
+\label{gmet:lem:compact-self-isometry}
+Każde zanurzenie izometryczne niepustej zwartej przestrzeni metrycznej
+$X$ w samą siebie jest surjekcją.
+\end{lemat}
+\begin{proof}
+Niech $f:X\to X$ będzie zanurzeniem izometrycznym.
+Jest ciągłe, stąd $f(X)$ jest niepustym zbiorem zwartym, a więc
+domkniętym w $X$. Przypuśćmy, że $x_0\notin f(X)$.
+Wówczas $\delta=d_X(x_0,f(X))>0$ na mocy
+Twierdzenia~\ref{gmet:thm:distance-to-set}.
+Dla $n\ge0$ kładziemy $x_n=f^n(x_0)$, gdzie $f^0$ jest identycznością.
+Jeżeli $n>m$, $m$-krotne zastosowanie równości zachowania
+odległości przez $f$ daje
+\[
+ d_X(x_n,x_m)=d_X(f^{n-m}(x_0),x_0)\ge\delta,
+\]
+bo $f^{n-m}(x_0)\in f(X)$.
+Zwartość daje skończone podpokrycie pokrycia $X$ kulami o promieniu
+$\delta/3$. Każda taka kula zawiera najwyżej jeden element ciągu,
+gdyż odległość punktów tej kuli jest mniejsza od $2\delta/3$.
+Nieskończenie wiele różnych punktów $x_n$ nie może być pokrytych
+skończenie wieloma kulami. Sprzeczność dowodzi surjektywności.
+\end{proof}
+
+\begin{przyklad}[Zanurzenie niebędące surjekcją]
+\label{gmet:ex:nononto}
+Warunek zwartości nie jest zbędny: na $\mathbb N_0$ z metryką
+$d(m,n)=|m-n|$ odwzorowanie $n\mapsto n+1$ zachowuje wszystkie
+odległości i nie osiąga $0$.
+\end{przyklad}
+
+\begin{definicja}[Grupa izometrii]
+\label{gmet:def:isometry-group}
+Przez $\operatorname{Isom}(X)$ oznaczamy zbiór izometrii $X$ na $X$,
+z działaniem składania. Zbiór ten jest grupą, ponieważ identyczność
+jest izometrią, złożenie zachowuje odległości, a odwrotności
+izometrii są izometriami. Analogicznie definiujemy grupę
+podobieństw, a w przypadku co najmniej dwóch punktów
+odwzorowanie przypisujące podobieństwu jego skalę jest
+homomorfizmem do $(0,\infty)$ z mnożeniem: skala złożenia
+wynosi iloczyn skal, co wynika z dwukrotnego zastosowania
+równości odległości z odpowiednim czynnikiem.
+\end{definicja}
+
+\section{Odwzorowania bi-Lipschitzowskie i ich niezmienniki}
+
+\begin{definicja}[Ograniczenia Lipschitza]
+\label{gmet:def:bilipschitz}
+Niech $0<m\le M<\infty$.
+Odwzorowanie $f:X\to Y$ jest $(m,M)$-bi-Lipschitzowskie na obraz,
+jeżeli dla każdych $x,y\in X$
+\[
+ m d_X(x,y)\le d_Y(f(x),f(y))\le M d_X(x,y).
+\]
+Jeżeli ponadto $f(X)=Y$, mówimy o bijekcji bi-Lipschitzowskiej.
+Samo górne ograniczenie definiuje odwzorowanie $M$-Lipschitzowskie.
+\end{definicja}
+
+\begin{twierdzenie}[Odwrotność i składanie]
+\label{gmet:thm:bilipschitz-composition}
+Niech $f:X\to Y$ będzie $(m,M)$-bi-Lipschitzowskie na obraz,
+a $g:Y\to Z$ będzie $(n,N)$-bi-Lipschitzowskie na obraz.
+Wtedy $f$ jest iniekcją, $f^{-1}:f(X)\to X$ jest
+$(1/M,1/m)$-bi-Lipschitzowskie, a złożenie $g\circ f$ jest
+$(nm,NM)$-bi-Lipschitzowskie. W szczególności $f$ jest
+homeomorfizmem na obraz.
+\end{twierdzenie}
+\begin{proof}
+Z $f(x)=f(y)$ oraz dolnej nierówności otrzymujemy $md_X(x,y)=0$,
+czyli $x=y$. Dla punktów $u=f(x)$, $v=f(y)$ obie nierówności
+z definicji przekształcamy do postaci
+\[
+ M^{-1}d_Y(u,v)\le d_X(f^{-1}(u),f^{-1}(v))
+ \le m^{-1}d_Y(u,v).
+\]
+W przypadku złożenia mamy
+\[
+ nm d_X(x,y)\le n d_Y(f(x),f(y))
+ \le d_Z(g(f(x)),g(f(y)))\le N d_Y(f(x),f(y))
+ \le NM d_X(x,y).
+\]
+Górne ograniczenia Lipschitza dla $f$ i $f^{-1}$ dają
+ciągłość obu odwzorowań: aby odległość obrazu była mniejsza
+od $\varepsilon>0$, wystarczy odległość argumentów mniejsza
+od $\varepsilon/M$ dla $f$ i $m\varepsilon$ dla $f^{-1}$.
+\end{proof}
+
+\begin{twierdzenie}[Zachowanie własności metrycznych]
+\label{gmet:thm:bilipschitz-invariants}
+Niech $f:X\to Y$ będzie bijekcją $(m,M)$-bi-Lipschitzowską.
+Dla niepustego $A\subseteq X$ zachodzi
+\[
+ m\operatorname{diam}A\le\operatorname{diam}f(A)
+ \le M\operatorname{diam}A .
+\]
+Każda z własności: ograniczoność, całkowita ograniczoność,
+zupełność i zwartość zachodzi dla $A$ dokładnie wtedy, gdy
+zachodzi dla $f(A)$.
+Ponadto $X$ jest przestrzenią właściwą (każda kula domknięta
+o skończonym promieniu jest zwarta) dokładnie wtedy, gdy $Y$ jest właściwa.
+\end{twierdzenie}
+\begin{proof}
+Oszacowanie średnicy uzyskujemy biorąc kres górny po $x,y\in A$.
+Całkowita ograniczoność oznacza istnienie dla każdego $r>0$
+skończonego pokrycia przez kule o promieniu $r$ i o środkach
+w rozważanej przestrzeni. Jeżeli $A$ ma tę własność,
+wybieramy dla $\varepsilon>0$ skończone pokrycie $A$
+kulami w $A$ o promieniu $\varepsilon/M$.
+Obrazy środków dają pokrycie $f(A)$ przez kule o promieniu
+$\varepsilon$, zgodnie z górnym ograniczeniem Lipschitza.
+Odwrotna implikacja wynika z zastosowania tego argumentu do $f^{-1}$.
+
+Dla zupełności przypomnijmy, że ciąg Cauchy'ego zdefiniowano w
+\atlasref{GT-11::def:topog-baire-ciag-cauchyego}{GT-11}.
+Niech $(y_j)$ będzie ciągiem Cauchy'ego w $f(A)$.
+Ciąg $x_j=f^{-1}(y_j)$ jest ciągiem Cauchy'ego w $A$,
+bo $d_X(x_j,x_k)\le m^{-1}d_Y(y_j,y_k)$.
+Jeśli $A$ jest zupełny, istnieje jego granica $x\in A$.
+Górne ograniczenie Lipschitza daje
+$d_Y(y_j,f(x))\le M d_X(x_j,x)\to0$.
+Stąd $f(A)$ jest zupełny. Dla implikacji przeciwnej
+zamieniamy $f$ na $f^{-1}$. Zwartość jest niezmiennikiem
+homeomorfizmu, a jego istnienie wykazano w
+Twierdzeniu~\ref{gmet:thm:bilipschitz-composition}.
+
+Jeżeli $X$ jest właściwy, dowolny zbiór
+$f^{-1}(\overline B_Y(y,r))$ jest domknięty w $X$ dzięki ciągłości $f$,
+i zawiera się w $\overline B_X(f^{-1}(y),r/m)$.
+Ta ostatnia kula jest zwarta, więc jej domknięty podzbiór
+jest zwarty. Jego obraz to $\overline B_Y(y,r)$, zatem $Y$ jest właściwy.
+Kierunek odwrotny wynika z zastosowania tego rozumowania do $f^{-1}$.
+\end{proof}
+
+\begin{przyklad}[Porównanie metryk na zbiorze skończonym]
+\label{gmet:ex:finite-bilipschitz}
+Niech $X$ będzie skończonym zbiorem o co najmniej dwóch punktach
+i niech $d_1,d_2$ będą metrykami na $X$. Kładziemy
+\[
+ m=\min_{x\ne y}\frac{d_2(x,y)}{d_1(x,y)},\qquad
+ M=\max_{x\ne y}\frac{d_2(x,y)}{d_1(x,y)}.
+\]
+Minimum i maksimum istnieją i są dodatnie, bo zbiór ilorazów
+jest skończony i niepusty, a mianowniki i liczniki są dodatnie.
+Identyczność $(X,d_1)\to(X,d_2)$ jest zatem bi-Lipschitzowska.
+Dla zbioru jednoelementowego tę własność otrzymujemy dla $m=M=1$.
+Nie wynika stąd isometryczność. Niech $X=\{a,b,c\}$,
+$d_1$ wynosi $1$ poza przekątną, a $d_2(a,b)=d_2(b,c)=1$,
+$d_2(a,c)=2$, z symetrią i zerami na przekątnej. Obie są
+metrykami: jedyna nierówność dla największej odległości w $d_2$
+ma postać $2\le1+1$. Identyczność ma $m=1,M=2$, natomiast
+średnice wynoszą odpowiednio $1$ i $2$, więc isometria nie istnieje.
+\end{przyklad}
+
+\begin{przyklad}[Homeomorfizm nie musi być bi-Lipschitzowski]
+\label{gmet:ex:home-not-bilip}
+Odwzorowanie $f:[0,1]\to[0,1]$, $f(t)=t^3$, jest homeomorfizmem,
+ponieważ zarówno ono, jak i jego odwrotność $u\mapsto\sqrt[3]{u}$
+są ciągłe na przedziale $[0,1]$.
+Dla $0<t\le1$ iloraz
+$|f(t)-f(0)|/|t-0|=t^2$ dąży do zera przy $t\downarrow0$.
+Nie istnieje więc dodatnie dolne ograniczenie Lipschitza.
+\end{przyklad}
+
+\begin{przyklad}[Obcięcie odległości]
+\label{gmet:ex:truncated-metric}
+Na $\mathbb R$ metryki $d(x,y)=|x-y|$ oraz
+$\rho(x,y)=\min\{1,|x-y|\}$ mają te same kule o promieniach
+mniejszych niż $1$, wyznaczają więc tę samą topologię.
+Metryczność obcięcia wykazano w
+\atlasref{GT-10::prop:topog-min-metryka}{GT-10}.
+Przestrzeń $(\mathbb R,\rho)$ jest jednak ograniczona,
+podczas gdy $(\mathbb R,d)$ nie jest ograniczona.
+Twierdzenie~\ref{gmet:thm:bilipschitz-invariants}
+wyklucza jakąkolwiek bijekcję bi-Lipschitzowską między nimi.
+\end{przyklad}
+
+\section{Zniekształcenie odległości}
+
+\begin{definicja}[Zniekształcenie multiplikatywne]
+\label{gmet:def:distortion}
+Dla zanurzenia bi-Lipschitzowskiego $f:X\to Y$ i przestrzeni $X$
+z co najmniej dwoma punktami określamy
+\[
+ L(f)=\sup_{x\ne y}\frac{d_Y(f(x),f(y))}{d_X(x,y)},\qquad
+ l(f)=\inf_{x\ne y}\frac{d_Y(f(x),f(y))}{d_X(x,y)},\qquad
+ D(f)=\frac{L(f)}{l(f)}.
+\]
+Z założenia $0<l(f)\le L(f)<\infty$, zatem $D(f)\ge1$.
+\end{definicja}
+
+\begin{twierdzenie}[Własności zniekształcenia]
+\label{gmet:thm:distortion}
+Niech $f:X\to Y$ i $g:Y\to Z$ będą zanurzeniami
+bi-Lipschitzowskimi, a $X$ zawiera co najmniej dwa punkty. Wtedy
+\[
+ D(f^{-1})=D(f),\qquad D(g\circ f)\le D(g)D(f).
+\]
+Tutaj $f^{-1}$ ma dziedzinę $f(X)$ z metryką indukowaną.
+Ponadto $D(f)=1$ wtedy i tylko wtedy, gdy $f$ jest zanurzeniem
+o stałej skali. Przeskalowanie metryki w przestrzeni docelowej
+przez dodatnią stałą nie zmienia $D(f)$.
+\end{twierdzenie}
+\begin{proof}
+Ilorazy dla $f^{-1}$ to dokładnie odwrotności ilorazów dla $f$,
+bo każda para różnych punktów obrazu ma jedyny przeciwobraz.
+Biorąc kresy, mamy $L(f^{-1})=1/l(f)$ i $l(f^{-1})=1/L(f)$.
+Dla złożenia $g\circ f$ każdy iloraz jest iloczynem dwóch ilorazów,
+z argumentami $x,y$ dla $f$ i $f(x),f(y)$ dla $g$.
+Stąd $L(g\circ f)\le L(g)L(f)$ oraz
+$l(g\circ f)\ge l(g)l(f)$, co daje drugą nierówność.
+Równość $D(f)=1$ oznacza $L(f)=l(f)$, więc każdy iloraz
+jest równy jednej liczbie $c>0$; dla $x=y$ równość odległości
+z czynnikiem $c$ zachodzi z definicji metryki.
+Odwrotnie, jeżeli wszystkie ilorazy są równe $c$, ich kresy są równe.
+Przeskalowanie docelowej metryki przez $s>0$ mnoży obydwa kresy
+przez $s$, lecz nie zmienia ich ilorazu.
+\end{proof}
+
+\begin{przyklad}[Jednakowa topologia, różna geometria małych skal]
+\label{gmet:ex:snowflake}
+Niech $0<\alpha<1$. Na przedziale $[0,1]$ rozważamy
+metrykę zwykłą $d(s,t)=|s-t|$ oraz $d_\alpha(s,t)=|s-t|^\alpha$. Jest to metryka:
+symetria i dodatnia określoność są bezpośrednie, a dla $u,v\ge0$,
+\[
+ (u+v)^\alpha\le u^\alpha+v^\alpha.
+\]
+Dla $u+v>0$ dzielimy przez $(u+v)^\alpha$ i korzystamy z
+$a^\alpha\ge a$ dla $a\in[0,1]$, przy $a=u/(u+v)$ i
+$a=v/(u+v)$. Dla $u=v=0$ mamy równość.
+Potęgując nierówność trójkąta dla zwykłej odległości, otrzymujemy
+żądaną nierówność dla $d_\alpha$.
+Kule $d_\alpha$ mają zwykły promień $r^{1/\alpha}$,
+więc obie metryki wyznaczają tę samą topologię.
+
+Nie ma bijekcji bi-Lipschitzowskiej z $([0,1],d_\alpha)$ na
+$([0,1],d)$. Gdyby taka bijekcja $f$ istniała, byłaby ciągłą
+iniekcją przedziału w przedział, a więc ściśle monotoniczna.
+Niech $m>0$ będzie jej dolną stałą Lipschitza.
+Dla podziału $t_j=j/n$, $0\le j\le n$, z monotoniczności mamy
+\[
+ 1=|f(1)-f(0)|
+ =\sum_{j=1}^{n}|f(t_j)-f(t_{j-1})|
+ \ge m\sum_{j=1}^{n}n^{-\alpha}=mn^{1-\alpha}.
+\]
+Ponieważ $1-\alpha>0$, prawa strona rośnie nieograniczenie,
+co jest sprzecznością. To przykład pokazujący, że nawet na
+zwartym przedziale równoważność topologiczna i równoważność
+bi-Lipschitzowska są różnymi pojęciami.
+\end{przyklad}
+
+\begin{uwaga}[Własności wymiarowe]
+Twierdzenie o zachowaniu górnego oszacowania miary Hausdorffa
+przez odwzorowania Lipschitzowskie znajduje się w
+\atlasref{GMT-04::thm:hausdorff-lipschitz-26}{GMT-04}.
+Dla bijekcji $(m,M)$-bi-Lipschitzowskiej $f:X\to Y$ i zbioru
+$A\subseteq X$ stosujemy to twierdzenie do $f$ z $L=M$ i do
+$f^{-1}$ z $L=1/m$. Otrzymujemy dla $s>0$
+\[
+ m^s\mathcal H_X^s(A)\le\mathcal H_Y^s(f(A))\le
+ M^s\mathcal H_X^s(A).
+\]
+W szczególności zbiór dodatnich $s$, dla których miara Hausdorffa
+jest zerowa, jest ten sam dla $A$ i $f(A)$; więc ich wymiary
+Hausdorffa są równe.
+Nie powtarzamy tu teorii miar Hausdorffa; dalszy rozdział o wymiarach
+metrycznych rozwinie aspekt liczby kul potrzebnych do pokryć.
+\end{uwaga}
+
+W kolejnym rozdziale rozważymy sposoby konstruowania nowych
+przestrzeni metrycznych, a następnie przejdziemy od danych
+odległościowych do długości krzywych i geodezyjnych.

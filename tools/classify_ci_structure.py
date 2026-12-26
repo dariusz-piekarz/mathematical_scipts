@@ -29,6 +29,7 @@ GROUPS = {
     "gwy": ("convex_geometry",),
     "awy": ("convex_analysis",),
     "prmo": ("mathematical_programming",),
+    "gmet": ("metric_geometry",),
     "grtop": ("topological_groups",),
     "da": ("differential_algebra",),
     "am1": ("mathematical_analysis_i",),
