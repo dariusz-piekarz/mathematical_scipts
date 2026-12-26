@@ -1,4 +1,4 @@
-name: Geometric measure theory chapters 12–26 stabilization
+name: Geometric measure theory chapters 12–27 stabilization
 
 on:
   push:
@@ -35,7 +35,7 @@ jobs:
       workflow: measure-theory-ch29
   tests:
     needs: scope
-    name: GMT chapters 12–26 source and mathematical regressions
+    name: GMT chapters 12–27 source and mathematical regressions
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
@@ -49,7 +49,7 @@ jobs:
           python-version: '3.12'
       - name: Validate test script syntax
         run: python -m py_compile tools/tests/test_measure_theory_ch29.py
-      - name: Run GMT chapters 12–26 finite model and source regressions
+      - name: Run GMT chapters 12–27 finite model and source regressions
         run: python -m unittest discover -s tools/tests -p 'test_measure_theory_ch29.py' -v
       - name: Audit cross-file labels, references and ME/GMT structure
         run: python -m unittest discover -s tools/tests -p 'test_measure_theory_book_integrity.py' -v
@@ -92,14 +92,14 @@ jobs:
               assert phrase not in content, f'Unresolved full-book cross-reference: {phrase}'
           print('Full book PDF:', pdf.stat().st_size, 'bytes, no unresolved references')
           PY
-      - name: Generate isolated GMT chapters 12–26 with verified external cross-references
+      - name: Generate isolated GMT chapters 12–27 with verified external cross-references
         run: |
           python - <<'PY'
           import re
           from pathlib import Path
 
           root = Path('books/pl')
-          source_paths = [Path('chapters/pl/geometric_measure_theory/12-zbiory-prostowalne-i-czysto-nieprostowalne.tex'), Path('chapters/pl/geometric_measure_theory/13-miary-prostowalne-gestosci-i-plaszczyzny-styczne.tex'), Path('chapters/pl/geometric_measure_theory/14-miary-styczne-przeskalowania-i-kryteria-prostowalnosci.tex'), Path('chapters/pl/geometric_measure_theory/15-rzuty-i-twierdzenia-projekcyjne.tex'), Path('chapters/pl/geometric_measure_theory/16-funkcje-bv-i-pochodne-dystrybucyjne.tex'), Path('chapters/pl/geometric_measure_theory/17-aproksymacja-polciaglosc-i-zwartosc-bv.tex'), Path('chapters/pl/geometric_measure_theory/18-zbiory-o-skonczonym-obwodzie.tex'), Path('chapters/pl/geometric_measure_theory/19-brzeg-miarowy-i-zredukowany.tex'), Path('chapters/pl/geometric_measure_theory/20-twierdzenie-strukturalne-de-giorgiego.tex'), Path('chapters/pl/geometric_measure_theory/21-struktura-pochodnej-bv-i-przestrzenie-sbv.tex'), Path('chapters/pl/geometric_measure_theory/22-koobszar-slady-i-rachunek-bv.tex'), Path('chapters/pl/geometric_measure_theory/23-gauss-green-i-izoperymetria.tex'), Path('chapters/pl/geometric_measure_theory/24-prady-masa-i-orientacja.tex'), Path('chapters/pl/geometric_measure_theory/25-prady-prostowalne-i-integralne.tex'), Path('chapters/pl/geometric_measure_theory/26-obrazy-przekroje-i-homotopie-pradow.tex')]
+          source_paths = [Path('chapters/pl/geometric_measure_theory/12-zbiory-prostowalne-i-czysto-nieprostowalne.tex'), Path('chapters/pl/geometric_measure_theory/13-miary-prostowalne-gestosci-i-plaszczyzny-styczne.tex'), Path('chapters/pl/geometric_measure_theory/14-miary-styczne-przeskalowania-i-kryteria-prostowalnosci.tex'), Path('chapters/pl/geometric_measure_theory/15-rzuty-i-twierdzenia-projekcyjne.tex'), Path('chapters/pl/geometric_measure_theory/16-funkcje-bv-i-pochodne-dystrybucyjne.tex'), Path('chapters/pl/geometric_measure_theory/17-aproksymacja-polciaglosc-i-zwartosc-bv.tex'), Path('chapters/pl/geometric_measure_theory/18-zbiory-o-skonczonym-obwodzie.tex'), Path('chapters/pl/geometric_measure_theory/19-brzeg-miarowy-i-zredukowany.tex'), Path('chapters/pl/geometric_measure_theory/20-twierdzenie-strukturalne-de-giorgiego.tex'), Path('chapters/pl/geometric_measure_theory/21-struktura-pochodnej-bv-i-przestrzenie-sbv.tex'), Path('chapters/pl/geometric_measure_theory/22-koobszar-slady-i-rachunek-bv.tex'), Path('chapters/pl/geometric_measure_theory/23-gauss-green-i-izoperymetria.tex'), Path('chapters/pl/geometric_measure_theory/24-prady-masa-i-orientacja.tex'), Path('chapters/pl/geometric_measure_theory/25-prady-prostowalne-i-integralne.tex'), Path('chapters/pl/geometric_measure_theory/26-obrazy-przekroje-i-homotopie-pradow.tex'), Path('chapters/pl/geometric_measure_theory/27-norma-plaska-deformacja-i-zwartosc.tex')]
           chapter = '\n'.join(path.read_text(encoding='utf-8') for path in source_paths)
           own = set(re.findall(r'\\label\{([^}]+)\}', chapter))
           referenced = set(re.findall(r'\\(?:ref|eqref|pageref|autoref|nameref)\{([^}]+)\}', chapter))
@@ -140,7 +140,7 @@ jobs:
           )
           print(f'Imported {len(selected)} external GMT chapter 12 labels; retained {len(own)} local labels')
           PY
-      - name: Compile isolated GMT chapters 12–26 PDF and verify cross-references
+      - name: Compile isolated GMT chapters 12–27 PDF and verify cross-references
         run: |
           cd books/pl
           latexmk -pdf -interaction=nonstopmode -halt-on-error -file-line-error geometric_measure_theory_ch12.tex
@@ -173,7 +173,19 @@ jobs:
           chapter = Path('books/pl/geometric_measure_theory_ch12.pdf')
           book_pages, chapter_pages = pages(book), pages(chapter)
           assert book_pages >= 100, f'Unexpectedly short full book: {book_pages} pages'
-          assert 20 <= chapter_pages <= 120, f'Unexpected chapter PDF size: {chapter_pages} pages'
+          # This job now compiles a growing block of chapters, not one fixed chapter.
+          # Check the actual isolated inputs against the canonical catalog before
+          # computing a page budget proportional to the block's size.
+          import json, re
+          catalog = json.loads(Path('catalog/books.json').read_text(encoding='utf-8'))
+          gmt = next(item for item in catalog['books'] if item['id'] == 'geometric_measure_theory' and item['language'] == 'pl')
+          expected = [Path(item).name for item in gmt['chapters']
+                      if re.match(r'^\d{2}-', Path(item).name) and int(Path(item).name[:2]) >= 12]
+          actual = re.findall(r'\\input\{\.\./\.\./chapters/pl/geometric_measure_theory/([^}]+)\}',
+                              chapter.with_suffix('.tex').read_text(encoding='utf-8'))
+          assert actual == expected, f'Isolated GMT inputs mismatch: {actual} != {expected}'
+          low, high = max(20, 2 * len(expected)), max(120, 12 * len(expected))
+          assert low <= chapter_pages <= high, f'Unexpected GMT chapter block PDF size: {chapter_pages} pages, expected {low}–{high}'
           print(f'Valid PDF page counts: book={book_pages}, chapter={chapter_pages}')
           PY
           mkdir -p books/pl/gmt_ch12_previews
