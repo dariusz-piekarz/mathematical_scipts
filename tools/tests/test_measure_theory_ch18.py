@@ -303,7 +303,7 @@ class TestMeasureTheoryChapter18(unittest.TestCase):
         self.assertIn(r"\nu(E_m)=\infty", source)
         self.assertIn(r"\kappa\perp\mu", source)
         self.assertNotRegex(source, r"\\(?:mathbf|mathbb)\{1\}_")
-        finite_proof = source.split(r"\begin{twierdzenie}[Radon--Nikodym dla miar skończonych]", 1)[1]
+        finite_proof = source.split(r"\begin{twierdzenie}[Twierdzenie Radona--Nikodyma dla miar skończonych]", 1)[1]
         finite_proof = finite_proof.split(r"\end{proof}", 1)[0]
         self.assertNotIn(r"\ref{thm:RN-sigfin-18}", finite_proof)
 
