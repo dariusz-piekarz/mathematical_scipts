@@ -6,7 +6,7 @@ import re
 import unittest
 
 ROOT = Path(__file__).resolve().parents[2]
-SOURCES = (ROOT / "chapters/pl/geometric_measure_theory/12-zbiory-prostowalne-i-czysto-nieprostowalne.tex", ROOT / "chapters/pl/geometric_measure_theory/15-funkcje-bv-zbiory-o-skonczonym-obwodzie-i-prady.tex" )
+SOURCES = (ROOT / "chapters/pl/geometric_measure_theory/12-zbiory-prostowalne-i-czysto-nieprostowalne.tex", ROOT / "chapters/pl/geometric_measure_theory/16-funkcje-bv-zbiory-o-skonczonym-obwodzie-i-prady.tex" )
 
 def combined_source():
     return "\n".join(p.read_text(encoding="utf-8") for p in SOURCES)
@@ -153,6 +153,44 @@ class Chapter29(unittest.TestCase):
             b = math.exp(-2*math.pi*j-math.pi/2)
             self.assertAlmostEqual(math.cos(math.log(a)), 1.0)
             self.assertAlmostEqual(math.sin(math.log(b)), -1.0)
+
+    def test_gmt15_labels_and_dependencies(self):
+        path = ROOT / "chapters/pl/geometric_measure_theory/15-rzuty-i-twierdzenia-projekcyjne.tex"
+        body = path.read_text(encoding="utf-8")
+        labels = re.findall(r"\\label\{([^}]+)\}", body)
+        self.assertEqual(set(labels), {'thm:gmt15-rectifiable-projection-area', 'thm:gmt15-besicovitch-federer', 'thm:gmt15-l2-projections', 'ex:gmt15-segment', 'thm:gmt15-projected-energy', 'ex:gmt15-critical-cantor', 'lem:gmt15-invariant-grassmann', 'lem:gmt15-generic-rank', 'cor:gmt15-crofton-rectifiable', 'cor:gmt15-projection-kernel', 'cor:gmt15-borel-projections', 'def:gmt15-grassmann-measure', 'ch:gmt15-projections', 'thm:gmt15-marstrand-mattila', 'lem:gmt15-small-projections'})
+        self.assertEqual(len(labels), len(set(labels)))
+        expected = {"def:energy-26", "cor:energy-dimension-26",
+                     "thm:energy-dimension-26", "thm:gmt12-rectifiable-equivalence",
+                     "thm:gmt13-flat-blowup", "thm:rectifiable-decomposition-29",
+                     "cor:gmt10-area-injective", "thm:graph-area-28",
+                     "ex:gmt12-four-corners"}
+        refs = set(re.findall(r"\\(?:ref|eqref)\{([^}]+)\}", body)) - set(labels)
+        self.assertTrue(expected <= refs, expected - refs)
+
+    def test_gmt15_small_projection_constants_and_l2_bound(self):
+        for m in range(1, 8):
+            for s in (Q(1,2), Q(m, 2)):
+                self.assertGreater(m-s, 0)
+                c = Q(5, 2)
+                self.assertEqual((1+s*c/(m-s))*(m-s), m-s+s*c)
+            for a in (Q(1, 5),Q(1, 17),Q(2)):
+                self.assertEqual((2*a)**m/a**m, 2**m)
+
+    def test_gmt15_projection_examples(self):
+        import math
+        L = 3.0
+        count = 2000
+        estimate = sum(L*abs(math.cos(math.pi*(j+0.5)/count))
+                       for j in range(count))/count
+        self.assertAlmostEqual(estimate, 2*L/math.pi, places=5)
+        for j in range(1, 6):
+            side = Q(1, 4**j)
+            starts = [sum((Q(3*d,4**i) for i,d in enumerate(word,1)),Q(0))
+                      for word in product((0,1), repeat=j)]
+            sums = {a+2*b for a,b in product(starts, repeat=2)}
+            self.assertEqual(sums,{3*side*i for i in range(4**j)})
+        self.assertAlmostEqual(3/math.sqrt(5), math.hypot(3/5,6/5))
 
     def test_step_derivative_and_current_boundary_sign(self):
         knots = [Q(-2), Q(-1), Q(1), Q(4)]

@@ -63,11 +63,11 @@ class TestMeasureTheoryBookIntegrity(unittest.TestCase):
                 f"Expected exactly one chapter declaration: {path.name}",
             )
 
-    def test_gmt_imports_fifteen_ordered_chapters_and_two_supplements(self):
+    def test_gmt_imports_sixteen_ordered_chapters_and_two_supplements(self):
         paths = imported_sources(ROOT / "books/pl/geometric_measure_theory.tex", "../../chapters/pl/geometric_measure_theory/")
-        self.assertEqual(len(paths), 17)
+        self.assertEqual(len(paths), 18)
         self.assertEqual({p.name for p in paths if not re.match(r"\d{2}-", p.name)}, {"spis_oznaczen.tex", "indeks_definicji_i_twierdzen.tex"})
-        self.assertEqual([p.name[:2] for p in paths if re.match(r"\d{2}-", p.name)], [f"{n:02}" for n in range(1, 16)])
+        self.assertEqual([p.name[:2] for p in paths if re.match(r"\d{2}-", p.name)], [f"{n:02}" for n in range(1, 17)])
         for path in paths:
             self.assertTrue(path.is_file(), str(path))
 
