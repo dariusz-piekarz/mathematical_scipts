@@ -433,6 +433,33 @@ class RoutingTests(unittest.TestCase):
                 self.assertIn("test_rrz_interactive_figures_browser.py", source)
                 self.assertNotIn(f"./.github/workflows/{workflow}", router)
                 continue
+            if group in {"grf", "agrf", "tgrf", "dgr", "twz"}:
+                # The five canonical graph/knot books share one dedicated
+                # source/manifest, model, PDF and Reader workflow. Do not
+                # duplicate that validation via the historical routers.
+                book = {"grf": "graph_theory", "agrf": "graph_algorithms",
+                        "tgrf": "topological_graph_theory", "dgr": "discrete_geometry",
+                        "twz": "knot_theory"}[group]
+                self.assertEqual(ids, (book,))
+                workflow = "graph-knot-split-validation.yml"
+                source = (WORKFLOWS / workflow).read_text(encoding="utf-8")
+                for event in ("push", "pull_request"):
+                    block = re.search(r"^  " + event + r":\n((?:    [^\n]*\n)+)", source, re.M)
+                    self.assertIsNotNone(block, event)
+                    self.assertIn("biblioteka-matematyczna-iteracja-6", block[1])
+                    for path in (f"books/pl/{book}.tex", f"chapters/pl/{book}/**",
+                                 f"catalog/{book}_manifest.json",
+                                 f"application/config/preambles/{group.upper()}.tex",
+                                 "sources/pl/gw_split_2026_12_25/**"):
+                        self.assertIn(f"      - '{path}'", block[1], (event, path))
+                self.assertRegex(source, rf"family: \[.*\b{group}\b.*\]")
+                self.assertRegex(source, rf"book: \[.*\b{book}\b.*\]")
+                self.assertIn("latexmk -pdf", source)
+                self.assertIn('generate_measure_manifests.py --book "$prefix" --check', source)
+                self.assertIn("browser_graph_knot_split.py", source)
+                self.assertIn('git","diff","--name-only",base,"HEAD"', source)
+                self.assertNotIn(f"./.github/workflows/{workflow}", router)
+                continue
             if group in {"gwy", "awy", "prmo"}:
                 # The three books have dedicated source/manifest workflows.
                 book = {"gwy": "convex_geometry", "awy": "convex_analysis", "prmo": "mathematical_programming"}[group]

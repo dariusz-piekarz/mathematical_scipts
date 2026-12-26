@@ -2,7 +2,8 @@ name: Graph and knot split - canonical volumes and Reader
 
 on:
   push:
-    branches: [biblioteka-matematyczna-iteracja-6]
+    branches:
+      - biblioteka-matematyczna-iteracja-6
     paths:
       - 'chapters/pl/graph_theory/**'
       - 'chapters/pl/graph_algorithms/**'
@@ -29,6 +30,43 @@ on:
       - 'application/config/preambles/DGR.tex'
       - 'application/config/preambles/TWZ.tex'
       - 'application/frontend/preview.js'
+      - 'application/frontend/plots/gw_*.html'
+      - 'tools/tests/test_graph_and_knot*'
+      - 'application/config/ALIASY_PO_SCALENIACH.json'
+      - 'application/tests/browser_graph_knot_split.py'
+      - 'tools/tests/test_graph_knot_split_integration.py'
+      - '.github/workflows/graph-knot-split-validation.yml'
+  pull_request:
+    branches:
+      - biblioteka-matematyczna-iteracja-6
+    paths:
+      - 'chapters/pl/graph_theory/**'
+      - 'chapters/pl/graph_algorithms/**'
+      - 'chapters/pl/topological_graph_theory/**'
+      - 'chapters/pl/discrete_geometry/**'
+      - 'chapters/pl/knot_theory/**'
+      - 'chapters/pl/graph_and_knot_theory/**'
+      - 'books/pl/graph_theory.tex'
+      - 'books/pl/graph_algorithms.tex'
+      - 'books/pl/topological_graph_theory.tex'
+      - 'books/pl/discrete_geometry.tex'
+      - 'books/pl/knot_theory.tex'
+      - 'books/pl/graph_and_knot_theory.tex'
+      - 'catalog/graph_theory_manifest.json'
+      - 'catalog/graph_algorithms_manifest.json'
+      - 'catalog/topological_graph_theory_manifest.json'
+      - 'catalog/discrete_geometry_manifest.json'
+      - 'catalog/knot_theory_manifest.json'
+      - 'catalog/graph_and_knot_theory_manifest.json'
+      - 'sources/pl/gw_split_2026_12_25/**'
+      - 'application/config/preambles/GRF.tex'
+      - 'application/config/preambles/AGRF.tex'
+      - 'application/config/preambles/TGRF.tex'
+      - 'application/config/preambles/DGR.tex'
+      - 'application/config/preambles/TWZ.tex'
+      - 'application/frontend/preview.js'
+      - 'application/frontend/plots/gw_*.html'
+      - 'tools/tests/test_graph_and_knot*'
       - 'application/config/ALIASY_PO_SCALENIACH.json'
       - 'application/tests/browser_graph_knot_split.py'
       - 'tools/tests/test_graph_knot_split_integration.py'
@@ -48,20 +86,28 @@ jobs:
     steps:
       - uses: actions/checkout@v4
         with:
-          fetch-depth: 2
+          fetch-depth: 0
       - id: scope
         env:
           EVENT: ${{ github.event_name }}
+          BEFORE: ${{ github.event.before }}
+          PR_BASE: ${{ github.event.pull_request.base.sha }}
         run: |
           python - <<'PY'
           import os,subprocess
-          paths=subprocess.check_output(["git","diff","--name-only","HEAD^","HEAD"],text=True).splitlines()
+          event=os.environ["EVENT"]
+          base=os.environ["PR_BASE"] if event=="pull_request" else os.environ["BEFORE"]
+          manual=event=="workflow_dispatch" or not base or not base.strip("0")
+          if manual:
+              paths=[]
+          else:
+              subprocess.run(["git","merge-base","--is-ancestor",base,"HEAD"],check=True)
+              paths=subprocess.check_output(["git","diff","--name-only",base,"HEAD"],text=True).splitlines()
           prefixes=("graph_theory","graph_algorithms","topological_graph_theory","discrete_geometry","knot_theory","graph_and_knot_theory")
           source=any(p.startswith(tuple("chapters/pl/"+b+"/" for b in prefixes)) or p in {"books/pl/"+b+".tex" for b in prefixes} or p in {"catalog/"+b+"_manifest.json" for b in prefixes} for p in paths)
           preamble=any(p.startswith("application/config/preambles/") for p in paths)
           reader=source or preamble or any(p.startswith("application/frontend/") or p=="application/config/ALIASY_PO_SCALENIACH.json" or p=="application/tests/browser_graph_knot_split.py" for p in paths)
           legacy=source or any(p.startswith("tools/tests/test_graph_and_knot") or "/legacy/" in p for p in paths)
-          manual=os.environ["EVENT"]=="workflow_dispatch"
           with open(os.environ["GITHUB_OUTPUT"],"a") as out:
               for k,v in (("pdf",source or preamble),("reader",reader),("legacy",legacy)):
                   out.write(k+"="+str(manual or v).lower()+"\n")
