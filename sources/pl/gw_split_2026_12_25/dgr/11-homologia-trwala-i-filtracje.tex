@@ -1,0 +1,1119 @@
+\chapter{Homologia trwała i filtracje kompleksów}
+\label{ch:dgr-persistence}
+
+Grafy Reeba i dyskretne parowania gradientowe
+prowadzą do pytania o to, które klasy homologii
+przeżywają na różnych poziomach filtracji.
+Najpierw rozpatrzymy filtracje grafów, gdzie
+algorytm lasu rozpinającego daje jawny opis
+kodów kreskowych. Następnie przejdziemy do
+kompleksów symplicjalnych dowolnego wymiaru,
+redukcji macierzy brzegu oraz filtracji
+związanych ze skończonymi zbiorami punktów.
+Na koniec porównamy stabilność i rolę
+filtrowanych redukcji Morse'a.
+
+\section{Filtracje skończonych grafów}
+\label{sec:gw-ms-filtered-graphs}
+
+\begin{definicja}[Filtracja przez wartości komórek]
+Niech $G=(V,E)$ będzie skończonym grafem
+z ewentualnymi krawędziami równoległymi
+i pętlami. Niech $w\colon V\sqcup E\to\mathbb R$
+będzie funkcją wartości komórek, spełniającą
+$w(v)\le w(e)$, gdy wierzchołek $v$ jest
+końcem krawędzi $e$.
+Dla $t\in\mathbb R$ definiujemy podgraf
+\[
+G_t=\bigl(\{v\in V:w(v)\le t\},
+          \{e\in E:w(e)\le t\}\bigr).
+\]
+Jest to filtracja, ponieważ $G_s\subseteq G_t$
+dla $s\le t$. Warunek na $w$ zapewnia,
+że koniec każdej obecnej krawędzi już należy
+do grafu. Szczególnym przypadkiem jest
+filtracja wyznaczona przez wartości wierzchołków,
+gdzie $w(uv)=\max(w(u),w(v))$.
+Analogicznie dla skończonego kompleksu
+symplicjalnego $K$ i funkcji na sympleksach
+niemalejącej ze względu na zawieranie
+otrzymujemy podkompleksy $K_t$.
+\end{definicja}
+
+\begin{definicja}[Moduł trwałości i rząd trwały]
+Dla ustalonego ciała $\mathbb F$ i nieujemnego
+stopnia $k$ rodzinę
+\[
+P_k(t)=H_k(|G_t|;\mathbb F),
+\qquad
+P_k(s\le t)=(i_{s,t})_*
+\colon P_k(s)\to P_k(t)
+\]
+nazywamy modułem trwałości (homologii trwałej, ang. \emph{persistent homology})
+filtracji w stopniu $k$, gdzie
+$i_{s,t}\colon |G_s|\hookrightarrow|G_t|$
+jest zanurzeniem podgrafu.
+Rząd trwały między $s$ i $t$ to
+\[
+\rho_k(s,t)=\dim_{\mathbb F}
+        \operatorname{im}P_k(s\le t),\qquad s\le t.
+\]
+\end{definicja}
+
+Rząd trwały mierzy, ile niezależnych klas
+z poziomu $s$ przechodzi do poziomu $t$.
+Nie jest jedynie różnicą liczb Bettiego,
+ponieważ zależy od samego odwzorowania
+indukowanego przez zanurzenie.
+W analogiczny sposób definiujemy moduły i rzędy trwałe
+dla dowolnej filtracji kompleksów symplicjalnych.
+Wartości funkcji $w$ są skończonym zbiorem,
+więc graf zmienia się jedynie na tych
+poziomach, a po ostatnim poziomie jest stały.
+
+\begin{stwierdzenie}[Filtracja grafu wysokościowego]
+\label{prop:gw-ms-reeb-filtration}
+Niech $R$ będzie skończonym grafem z ciągłą
+funkcją wysokości $h\colon R\to\mathbb R$
+ściśle monotoniczną na każdej krawędzi
+(np. grafem Reeba z rozdziału \ref{ch:tg-reeb}).
+Wybierzmy $w(v)=h(v)$ i
+$w(e)=\max_{v\in\partial e}h(v)$.
+Wtedy zanurzenie
+$|G_t|\hookrightarrow h^{-1}((-\infty,t])$
+jest równoważnością homotopijną dla każdego
+$t\in\mathbb R$. Indukowane izomorfizmy homologii
+są zgodne z odwzorowaniami filtracji dla $s\le t$.
+\end{stwierdzenie}
+\begin{proof}
+Na krawędzi $e$ podzbiór $h\le t$ jest pusty,
+całą krawędzią lub domkniętym odcinkiem
+przy wierzchołku o niższej wysokości (może
+redukować się do pojedynczego punktu).
+Pierwsze dwa przypadki odpowiadają brakowi
+lub obecności krawędzi w $G_t$, a w trzecim
+przypadku niepełny odcinek jest przyczepiony
+tylko przez swój dolny koniec do $|G_t|$.
+Każdy z tych odcinków można ściągnąć
+liniowo do dolnego końca we współrzędnej
+wysokości. Ponieważ ich wnętrza są rozłączne
+i nie identyfikujemy innych końców z
+pozostałymi odcinkami, homotopie zgadzają
+się z identycznością na $|G_t|$. Sklejamy
+skończenie wiele homotopii na domkniętych
+podzbiorach i otrzymujemy silną retrakcję
+deformacyjną. Obejmuje to również przypadek
+pustego $G_t$, w którym cały podpoziom
+jest pusty.
+Zgodność izomorfizmów wynika z przemienności
+kwadratu z czterech zanurzeń:
+$|G_s|\subseteq |G_t|$ oraz
+$h^{-1}((-\infty,s])\subseteq h^{-1}((-\infty,t])$.
+Nie potrzeba, aby wybrane retrakcje dla
+różnych $t$ były zgodne.
+\end{proof}
+
+\begin{stwierdzenie}[Trwałość cykli w grafie]
+\label{prop:gw-ms-h1-persistent}
+Dla $s\le t$ odwzorowanie
+$H_1(|G_s|;\mathbb F)\to H_1(|G_t|;\mathbb F)$
+jest injektywne. W szczególności
+\[
+\rho_1(s,t)=b_1(G_s)=|E_s|-|V_s|+c(G_s),
+\]
+gdzie $c(G_s)$ jest liczbą spójnych składowych
+grafu (dla pustego grafu przyjmujemy zero).
+\end{stwierdzenie}
+\begin{proof}
+W komórkowym kompleksie łańcuchowym grafu
+nie ma dwukomórek, więc $H_1=\ker\partial_1$.
+Zanurzenie jest w stopniu jeden injekcją
+łańcuchów, zachowuje brzegi i nie może
+przekształcić niezerowego cyklu w brzeg,
+ponieważ jedyny brzeg dwuwymiarowy w grafie
+jest zerowy. Z naturalności homologii
+komórkowej względem podgrafów wynika
+injektywność odwzorowania.
+Wzór na wymiar jądra wynika z rzędu
+macierzy incydencji $|V_s|-c(G_s)$,
+również dla pętli i krawędzi równoległych.
+\end{proof}
+
+Analogicznie dla stopnia zero
+$\rho_0(s,t)$ jest liczbą składowych
+$G_t$, do których wchodzi co najmniej
+jedna składowa $G_s$: każda składowa
+daje generator homologii $H_0$ (nad
+$\mathbb F$), a zanurzenie wysyła go na
+generator zawierającej składowej.
+
+\section{Przedziały trwałości i algorytm lasu}
+\label{sec:gw-ms-barcode}
+
+Dla $a<b$ (dopuszczamy $b=+\infty$)
+przez przedziałowy moduł $\mathbb F_{[a,b)}$
+rozumiemy rodzinę przestrzeni równą $\mathbb F$
+dla $a\le t<b$ i zero poza tym przedziałem.
+Odwzorowania są identycznościami, gdy oba
+parametry należą do przedziału, a zerem
+w pozostałych przypadkach. Rodzinę
+przedziałów w rozkładzie modułu trwałości
+na sumę prostą takich modułów nazywamy
+jego kodem kreskowym.
+Dla skończonej filtracji grafu wyznaczymy
+ten rozkład bez odwoływania się do
+ogólnego twierdzenia o klasyfikacji modułów.
+
+Uszeregujmy komórki grafu zgodnie z wartością
+$w$, umieszczając na tej samej wartości
+wierzchołki przed krawędziami
+i wybierając dowolny ustalony porządek
+wewnątrz każdej z tych grup.
+W trakcie algorytmu utrzymujemy las
+rozpinający aktualnego grafu i wskazujemy
+w każdej jego składowej \emph{najstarszego reprezentanta} w porządku wstawiania
+wierzchołków. Po dodaniu wierzchołka
+powstaje nowa składowa. Przy dodaniu
+krawędzi $uv$ rozróżniamy:
+\begin{enumerate}[label=(\roman*)]
+\item $u,v$ należą do różnych składowych.
+Dołączamy krawędź do lasu. Składowe się
+łączą, a pozostaje starszy z dwóch
+reprezentantów. Dla młodszego reprezentanta
+$v_y$ zapisujemy przedział
+$[w(v_y),w(uv))$ w stopniu zero.
+\item $u,v$ należą do tej samej składowej.
+Nie dołączamy krawędzi do lasu.
+W stopniu jeden zapisujemy przedział
+$[w(uv),+\infty)$. Obejmuje to pętlę.
+\end{enumerate}
+Na końcu dla każdego pozostałego
+reprezentanta $v$ zapisujemy przedział
+$[w(v),+\infty)$ w stopniu zero.
+Puste przedziały $[a,a)$ pomijamy
+w obu stopniach.
+
+\begin{twierdzenie}[Kod kreskowy filtracji grafu]
+\label{thm:gw-ms-graph-barcode}
+Algorytm lasu daje rozkłady modułów $P_0$
+i $P_1$ na sumy przedziałowych modułów
+odpowiadających zapisanym przedziałom.
+Wszystkie moduły $P_k$ dla $k\ge2$ są zerowe.
+\end{twierdzenie}
+\begin{proof}
+Dla stopnia jeden każda odrzucona krawędź $e$
+tworzy cykl wraz z unikalną drogą w aktualnym
+lesie pomiędzy jej końcami. Wybieramy orientację
+krawędzi $e$ i odpowiednie znaki na drodze,
+aby uzyskać łańcuch $z_e$ o brzegu zero
+ze współczynnikiem $1$ przy $e$.
+Dla pętli droga jest pusta. Raz utworzony
+cykl jest zachowany na wszystkich późniejszych
+poziomach. Różne cykle $z_e$ mają różne
+wyróżnione krawędzie spoza lasu; żaden
+cykl nie zawiera innej odrzuconej krawędzi,
+ponieważ poza własną krawędzią używa
+wyłącznie krawędzi dodanych do lasu.
+Są więc liniowo niezależne.
+Na dowolnym poziomie $t$ las ma
+$|V_t|-c(G_t)$ krawędzi, a liczba
+odrzuconych krawędzi wynosi
+$|E_t|-|V_t|+c(G_t)=b_1(G_t)$.
+Cykle z odrzuconych krawędzi o wartości
+$w(e)\le t$ stanowią więc bazę homologii
+na tym poziomie. Zanurzenia zachowują
+te same cykle, a zatem otrzymujemy
+przedziały $[w(e),+\infty)$.
+
+Dla stopnia zero oznaczmy przez $[v]_t$
+klasę wierzchołka $v$ w $H_0(|G_t|;\mathbb F)$,
+gdy $w(v)\le t$.
+Jeżeli reprezentant $y$ przegrywa
+przy łączeniu składowej z reprezentantem $o$
+starszym od niego na poziomie $d$,
+to definiujemy wektor
+$[y]_t-[o]_t$ dla $w(y)\le t<d$.
+Oba wierzchołki są obecne, bo $w(o)\le w(y)$.
+Ich składowe są rozłączne do chwili połączenia
+(gdyby wcześniej się zetknęły, $y$ nie byłby
+reprezentantem w chwili $d$).
+Wektor ten przechodzi bez zmiany formuły
+przez wszystkie zanurzenia dla $w(y)\le s\le t<d$,
+a w chwili $d$ znika, bo obie klasy są równe.
+Dla nieskończonego przedziału reprezentanta
+$v$ używamy klasy $[v]_t$.
+
+Sprawdźmy, że na każdym poziomie zapisane
+wektory z aktywnych przedziałów tworzą bazę.
+Po zakończeniu wszystkich operacji o wartości
+$\le t$ każdy aktualny reprezentant jest
+dokładnie jednym reprezentantem, którego
+przedział zaczyna się nie później niż $t$
+i nie zakończył się jeszcze na $t$.
+Zatem aktywne przedziały odpowiadają
+aktualnym składowym. Jako bazę standardową
+przyjmujemy klasy ich reprezentantów,
+uporządkowane według wieku.
+W przypadku przedziału skończonego
+wektor ma współczynnik $1$ przy aktualnym
+reprezentancie $y$ i współczynnik $-1$
+przy starszym aktualnym reprezentancie
+składowej zawierającej $o$ (ten
+reprezentant nie jest młodszy od $o$).
+Ponieważ $t<d$, są to różne składowe.
+W przypadku przedziału nieskończonego
+wektor jest po prostu klasą
+swojego reprezentanta.
+Macierz zmiany bazy jest zatem trójkątna
+z jedynkami na przekątnej. Otrzymaliśmy
+bazę, a zgodność z zanurzeniami
+udowodniliśmy już dla każdego wektora.
+Daje to rozkład $P_0$ na przedziały.
+
+Jeżeli kilka komórek pojawia się na
+tej samej wartości, w obliczeniu
+$H_k(|G_t|;\mathbb F)$ uwzględniamy
+stan po wszystkich operacjach o
+wartościach $\le t$. Para narodzin
+i śmierci na tej samej wartości daje
+pusty przedział i żaden wektor aktywny.
+Argument bazowy działa dla każdego
+ustalonego porządku remisów.
+Stopnie $k\ge2$ znikają, ponieważ
+graf nie ma komórek tych wymiarów.
+\end{proof}
+
+\begin{przyklad}[Trwałość grafu trójkąta z opóźnionymi krawędziami]
+\label{ex:gw-ms-graph-barcode}
+Niech graf trójkąta ma wierzchołki $u,v,w$
+o wartościach $0,1,2$ oraz krawędzie
+$uv,vw,wu$ o wartościach $3,4,5$.
+W stopniu zero:
+$u$ rodzi się w chwili $0$, składowa
+$\{v\}$ łączy się ze starszą w chwili $3$,
+a składowa $\{w\}$ w chwili $4$.
+Przedziały to $[0,+\infty),[1,3),[2,4)$.
+Pierwsze dwie krawędzie przybywają w lesie,
+natomiast ostatnia zamyka cykl.
+W stopniu jeden otrzymujemy $[5,+\infty)$.
+Na przykład
+$\rho_0(2,3)=2$, ponieważ składowe
+$\{u\},\{v\}$ są już połączone na poziomie $3$,
+a $w$ pozostaje osobno.
+\end{przyklad}
+
+\begin{samepage}
+\begin{center}
+\begin{minipage}{.96\linewidth}\centering
+\begin{tikzpicture}[scale=.90,>=Stealth,line cap=round]
+\draw[tgEdge,->] (-.15,0)--(6.7,0) node[right] {$t$};
+\foreach \x in {0,1,2,3,4,5}{
+ \draw[tgEdge] (\x,-.08)--(\x,.08);
+ \node[font=\scriptsize,anchor=north] at (\x,-.13) {$\x$};
+}
+\draw[tgBlue,line width=2pt,->] (0,2.1)--(6.35,2.1);
+\fill[tgBlue] (0,2.1) circle (2pt);
+\draw[tgBlue,line width=2pt] (1,1.65)--(3,1.65);
+\fill[tgBlue] (1,1.65) circle (2pt);
+\draw[tgBlue,fill=white,thick] (3,1.65) circle (2pt);
+\draw[tgBlue,line width=2pt] (2,1.2)--(4,1.2);
+\fill[tgBlue] (2,1.2) circle (2pt);
+\draw[tgBlue,fill=white,thick] (4,1.2) circle (2pt);
+\draw[tgAccent,line width=2pt,->] (5,.55)--(6.35,.55);
+\fill[tgAccent] (5,.55) circle (2pt);
+\node[font=\small,text=tgNavy,anchor=east] at (-.3,1.65) {$H_0$};
+\node[font=\small,text=tgNavy,anchor=east] at (-.3,.55) {$H_1$};
+\end{tikzpicture}\par\smallskip
+{\footnotesize Kod kreskowy z przykładu: pełny
+punkt oznacza należenie końca do przedziału,
+pusty punkt jego wyłączenie, strzałka brak
+skończonego czasu śmierci klasy.}
+\end{minipage}
+\end{center}
+\end{samepage}
+
+\section{Kody kreskowe kompleksów dowolnego wymiaru}
+\label{sec:dgr-persistence-column-reduction}
+
+Dotychczas brak komórek o wymiarze co najmniej dwa
+powodował, że klasy homologii stopnia jeden
+w filtracji grafu nie mogły znikać.
+W ogólnym kompleksie każdy sympleks może
+albo tworzyć klasę w swoim stopniu, albo
+usuwać klasę w stopniu o jeden niższym.
+Opis tego zjawiska uzyskamy przez eliminację
+w macierzy brzegu.
+
+Niech $K$ będzie skończonym kompleksem symplicjalnym,
+$w$ funkcją wartości filtracji niemalejącą względem
+zawierania, a $\mathbb F$ dowolnym ciałem.
+Uporządkujmy wszystkie niepuste sympleksy jako
+$\sigma_1,\ldots,\sigma_m$, w porządku
+niemalejących wartości $w_j=w(\sigma_j)$,
+zawsze umieszczając właściwą ścianę przed
+zawierającym ją sympleksem, gdy ich wartości
+są równe (np. porządkując wtedy według wymiaru).
+W pustym kompleksie wszystkie poniższe
+rodziny są puste i moduły homologii zerowe.
+Niech $K_{[j]}$ oznacza podkompleks złożony
+z pierwszych $j$ sympleksów i pustego sympleksu.
+Oznaczenie to jest prefiksem porządku,
+a nie szkieletem według wymiaru.
+W ustalonych orientacjach sympleksów
+macierz $D$ łącznego operatora brzegu
+ma kolumny $D_j=\partial\sigma_j$, indeksowane
+po wszystkich stopniach, oraz wiersze
+w tej samej kolejności. Jej niezerowe
+współczynniki w kolumnie $j$ leżą w
+wierszach o indeksach mniejszych niż $j$,
+a $D^2=0$.
+
+\begin{definicja}[Najpóźniejszy niezerowy wiersz]
+Dla niezerowej kolumny $R_j$ przez
+$\operatorname{low}(R_j)$ oznaczamy największy
+indeks jej niezerowego wiersza.
+Dla kolumny zerowej tego symbolu nie definiujemy.
+\end{definicja}
+
+Przeprowadzamy algorytm redukcji od lewej
+do prawej. Początkowo kolumny $R_j$ są równe
+$D_j$. Dopóki w bieżącej niezerowej kolumnie
+$R_j$ najpóźniejszy niezerowy wiersz
+$i=\operatorname{low}(R_j)$ występuje także
+jako najpóźniejszy niezerowy wiersz pewnej
+wcześniejszej zredukowanej kolumny $R_l$
+($l<j$), podstawiamy
+\[
+ R_j\ \longleftarrow\
+ R_j-\frac{(R_j)_i}{(R_l)_i}R_l .
+\]
+Tym samym usuwamy wpis w wierszu $i$;
+nowy najpóźniejszy indeks jest mniejszy,
+o ile kolumna nie jest zerowa. Dlatego
+algorytm kończy się po skończenie wielu
+operacjach i ma wynik $R$ taki, że
+wszystkie niezerowe kolumny mają parami
+różne najpóźniejsze wiersze. Wykonujemy
+te same operacje kolumnowe, rozpoczynając
+od macierzy identyczności, uzyskując
+macierz $U$ spełniającą $R=DU$.
+Ponieważ zawsze dodajemy do kolumny
+kombinację wcześniejszej kolumny,
+macierz $U$ jest górnotrójkątna z jedynkami
+na przekątnej.
+
+\begin{twierdzenie}[Redukcja brzegu i rozkład na przedziały]
+\label{thm:dgr-persistence-barcode-general}
+W powyższej redukcji każda niezerowa kolumna
+$R_j$ o najpóźniejszym wierszu $i$
+ma $R_i=0$ i $\dim\sigma_j=\dim\sigma_i+1$.
+Zerowa kolumna $R_i$ odpowiada klasie
+narodzonej przy $w_i$ w stopniu
+$\dim\sigma_i$:
+\begin{enumerate}[label=(\roman*)]
+\item jeśli $i=\operatorname{low}(R_j)$
+dla pewnej (z konieczności jedynej) kolumny
+$R_j\ne0$, to klasie odpowiada przedział
+$[w_i,w_j)$;
+\item jeżeli $i$ nie występuje jako najpóźniejszy
+wiersz żadnej kolumny, to przedział wynosi
+$[w_i,+\infty)$.
+\end{enumerate}
+Pomijając puste przedziały, otrzymujemy
+rozkład modułu homologii trwałej
+$H_p(K_t;\mathbb F)$ na sumę prostą
+modułów przedziałowych dla każdego $p$.
+\end{twierdzenie}
+\begin{proof}
+Początkowo każda niezerowa kolumna $D_j$
+ma współczynniki tylko w stopniu
+$\dim\sigma_j-1$. Jeśli dwa niezerowe
+kolumny mają ten sam najpóźniejszy
+wiersz, to odpowiadają tej samej
+różnicy stopni. Dlatego algorytm
+modyfikuje tylko kolumny odpowiadające
+sympleksom tego samego wymiaru,
+a macierz $U$ zachowuje stopnie.
+Wiersz $i$ niezerowej kolumny $R_j$
+spełnia $i<j$, ponieważ każda kolumna
+jest kombinacją kolumn $D_l$ dla $l\le j$.
+
+Przez $u_j$ oznaczamy $j$-tą kolumnę
+$U$, traktowaną jako wektor łańcuchów.
+Wektory $u_j$ tworzą nową bazę,
+a $D u_j=R_j$.
+Niezerowe kolumny $R_j$ są liniowo
+niezależne: w dowolnej nietrywialnej
+kombinacji takich kolumn wybieramy
+największy z ich najpóźniejszych
+wierszy. Należy on do dokładnie
+jednej kolumny w kombinacji, więc
+jego współczynnik nie może się skasować.
+Ponieważ $D^2=0$, każdy $R_j$ jest
+cyklem. Jeśli $i=\operatorname{low}(R_j)$,
+to rozkład $R_j=\sum_l a_lu_l$ ma
+$a_l=0$ dla $l>i$ oraz $a_i\ne0$:
+zmiana z bazy sympleksów na bazę $U$
+jest górnotrójkątna z odwracalną
+przekątną. Zastosowanie operatora
+brzegu daje
+\[
+ 0=DR_j=\sum_l a_lR_l.
+\]
+Niezależność wszystkich niezerowych
+kolumn $R_l$ wymusza $a_l=0$ dla
+każdego indeksu z $R_l\ne0$.
+W szczególności $a_i\ne0$ daje $R_i=0$.
+
+Zbudujemy teraz jedną bazę cykli,
+która jednocześnie opisuje wszystkie
+prefiksy $K_{[r]}$. Dla każdego indeksu
+$i$ z $R_i=0$ wybieramy cykl $z_i$:
+jeśli istnieje $R_j$ z
+$\operatorname{low}(R_j)=i$, przyjmujemy
+$z_i=R_j$; w przeciwnym przypadku
+$z_i=u_i$. Każdy z tych cykli
+ma stopień $\dim\sigma_i$ i największy
+indeks bazowego sympleksu równy $i$,
+z niezerowym współczynnikiem.
+Dlatego należy do $C_*(K_{[i]};\mathbb F)$
+i nie należy do wcześniejszego prefiksu.
+
+Dla każdego prefiksu $K_{[r]}$
+wektory $u_i$ dla $i\le r$ tworzą
+jego bazę łańcuchów, ponieważ odwracalna
+górnotrójkątna macierz $U$ i jej
+odwrotność zachowują prefiksy.
+W tej bazie cykle są dokładnie
+rozpiętością tych $u_i$ z $i\le r$,
+dla których $R_i=0$: wynika to
+z niezależności niezerowych $R_i$.
+Z kolei wektory $z_i$ z tymi samymi
+indeksami tworzą również bazę cykli
+na tym prefiksie, ponieważ mają
+odpowiednie największe indeksy
+i niezerowe współczynniki w tych indeksach.
+Dokładniej, każdy $z_i$ wyraża się
+w bazie zerowych kolumn $u_l$
+za pomocą indeksów $l\le i$
+z niezerowym współczynnikiem przy $u_i$,
+co daje odwracalną trójkątną zmianę bazy
+na każdym prefiksie.
+
+Przestrzeń brzegów w prefiksie $K_{[r]}$
+jest rozpiętością wszystkich niezerowych
+$R_j$ z $j\le r$. Jest to rozpiętość
+dokładnie tych $z_i$, których indeks
+$i$ jest wierszem najpóźniejszym
+pewnej $R_j$ z $j\le r$.
+W homologii prefiksu bazą są zatem
+klasy $[z_i]$ dla $i\le r$ z pominięciem
+tych, których odpowiadająca niezerowa
+kolumna pojawiła się już do poziomu $r$.
+Przy przejściu do większego prefiksu
+każda klasa przechodzi w tę samą
+klasę, jeśli nie stała się brzegiem,
+a w zero w przeciwnym przypadku.
+Dostaliśmy jawne sumy modułów przedziałowych
+w indeksie dyskretnym $r$.
+Grupując prefiksy według rzeczywistych
+wartości $w_j$, otrzymujemy przedziały
+$[w_i,w_j)$ i $[w_i,+\infty)$;
+kiedy $w_i=w_j$, odpowiadający moduł
+nad $\mathbb R$ jest zerowy i pomijamy go.
+To daje rozkład trwałości w każdym stopniu.
+\end{proof}
+
+\begin{wniosek}[Odczyt rzędów trwałych z kodu kreskowego]
+Dla $s\le t$ rząd trwały $\rho_p(s,t)$
+jest liczbą przedziałów $[a,b)$ w stopniu $p$
+spełniających $a\le s\le t<b$, liczonych z krotnościami.
+W szczególności $\rho_p(t,t)$ jest
+liczbą przedziałów stopnia $p$
+zawierających $t$.
+\end{wniosek}
+\begin{proof}
+Moduł przedziałowy ma odwzorowanie
+o rzędzie jeden dokładnie wtedy,
+gdy oba parametry należą do przedziału,
+a w przeciwnym razie rząd zero.
+Rząd sumy prostej odwzorowań jest
+sumą rzędów, więc wynik otrzymujemy
+z twierdzenia \ref{thm:dgr-persistence-barcode-general}.
+\end{proof}
+
+\begin{przyklad}[Narodziny i śmierć cyklu trójkąta]
+Dla trzech wierzchołków o wartościach zero,
+trzech krawędzi o wartościach
+$1,2,3$ (kolejno $01,12,02$)
+i trójkąta $012$ o wartości $4$,
+nad dowolnym ciałem otrzymujemy
+w stopniu zero przedziały
+$[0,1),[0,2),[0,+\infty)$.
+Dwie pierwsze krawędzie łączą składowe;
+trzecia tworzy cykl w chwili $3$.
+Brzeg trójkąta jest właśnie tym cyklem,
+więc w stopniu jeden otrzymujemy
+$[3,4)$, a w stopniach co najmniej
+dwa brak niepustych przedziałów.
+W przeciwieństwie do filtracji samego
+grafu klasa stopnia jeden może umrzeć.
+\end{przyklad}
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[x=1.35cm,y=.56cm]
+ \draw[->] (-.15,0)--(5.2,0) node[right]{$t$};
+ \foreach \x in {0,1,2,3,4,5}{
+   \draw (\x,.1)--(\x,-.1) node[below]{$\x$};
+ }
+ \foreach \y/\end in {1/1,2/2}{
+   \draw[blue!65!black,very thick] (0,\y)--(\end,\y);
+   \fill[blue!65!black] (0,\y) circle(1.7pt);
+   \draw[blue!65!black,fill=white] (\end,\y) circle(1.7pt);
+ }
+ \draw[blue!65!black,very thick,-{Stealth}] (0,3)--(5,3);
+ \fill[blue!65!black] (0,3) circle(1.7pt);
+ \node[anchor=east] at (-.2,2) {$H_0$};
+ \draw[red!75!black,very thick] (3,4.4)--(4,4.4);
+ \fill[red!75!black] (3,4.4) circle(1.7pt);
+ \draw[red!75!black,fill=white] (4,4.4) circle(1.7pt);
+ \node[anchor=east] at (-.2,4.4) {$H_1$};
+\end{tikzpicture}
+\caption{Kod kreskowy filtracji trójkąta: w stopniu zero
+dwie składowe znikają i jedna pozostaje na zawsze;
+cykl w stopniu jeden pojawia się w chwili $3$
+i znika w chwili $4$. Kółka puste oznaczają
+prawy koniec wyłączony z przedziału.}
+\label{fig:dgr-persistence-triangle}
+\end{figure}
+
+
+\section{Stabilność filtracji i danych grafu Reeba}
+\label{sec:gw-ms-stability}
+
+Niech $X$ będzie niepustą zwartą przestrzenią
+topologiczną, a $f,g\colon X\to\mathbb R$
+funkcjami ciągłymi. Oznaczamy zbiory podpoziomowe
+przez $X^f_t=f^{-1}((-\infty,t])$ i analogicznie
+$X^g_t$. W tej sekcji symbol $g$ oznacza drugą
+funkcję, nie metrykę riemannowską. Norma różnicy to
+$\|f-g\|_\infty=\sup_{x\in X}|f(x)-g(x)|$.
+
+\begin{definicja}[Przeplot modułów trwałości]
+\label{def:gw-ms-interleaving}
+Niech $P,Q$ będą modułami trwałości
+nad ciałem $\mathbb F$, indeksowanymi przez
+$t\in\mathbb R$, z odwzorowaniami strukturalnymi
+$P(s\le t),Q(s\le t)$.
+Dla $\varepsilon\ge0$ przez $\varepsilon$-przeplot
+rozumiemy rodziny odwzorowań liniowych
+\[
+A_t\colon P(t)\to Q(t+\varepsilon),\qquad
+B_t\colon Q(t)\to P(t+\varepsilon)
+\]
+zgodne z odwzorowaniami strukturalnymi
+(tzn. oba kwadraty z $A$ lub $B$ i
+odwzorowaniami dla $s\le t$ są przemienne),
+spełniające
+\[
+B_{t+\varepsilon}A_t=P(t\le t+2\varepsilon),
+\qquad
+A_{t+\varepsilon}B_t=Q(t\le t+2\varepsilon).
+\]
+Odległość przeplotowa $d_I(P,Q)$ to
+infimum $\varepsilon\ge0$ dopuszczających
+taki przeplot, z wartością $+\infty$,
+jeśli nie ma żadnego.
+\end{definicja}
+
+\begin{twierdzenie}[Stabilność modułów podpoziomowych]
+\label{thm:gw-ms-sublevel-stability}
+Jeżeli $\|f-g\|_\infty\le\varepsilon$,
+to moduły trwałości
+$P_k^f(t)=H_k(X^f_t;\mathbb F)$ oraz
+$P_k^g(t)=H_k(X^g_t;\mathbb F)$
+są $\varepsilon$-przeplecione dla każdego
+$k\ge0$. W szczególności
+\[
+d_I(P_k^f,P_k^g)\le\|f-g\|_\infty.
+\]
+\end{twierdzenie}
+\begin{proof}
+Dla wszystkich $t\in\mathbb R$ z nierówności
+$|f(x)-g(x)|\le\varepsilon$ wynikają zanurzenia
+\[
+X^f_t\subseteq X^g_{t+\varepsilon}
+     \subseteq X^f_{t+2\varepsilon},
+\qquad
+X^g_t\subseteq X^f_{t+\varepsilon}
+     \subseteq X^g_{t+2\varepsilon}.
+\]
+Indukowane przez pierwsze zanurzenia
+odwzorowania homologii oznaczamy $A_t,B_t$.
+Przemienność wynika z faktu, że wszystkie
+odwzorowania topologiczne są zanurzeniami
+zbiorów do większych zbiorów; ich złożenia
+to również te same zanurzenia niezależnie
+od wybranej kolejności. Funktorialność
+homologii daje też obie identyczności
+wprost z dwóch przedstawionych ciągów
+zawierań. Jest to żądany przeplot.
+\end{proof}
+
+\begin{wniosek}[Ograniczenia rzędów trwałych]
+Jeżeli $\|f-g\|_\infty\le\varepsilon$ i
+$s+\varepsilon\le t-\varepsilon$, to
+\[
+\rho_k^f(s,t)\le\rho_k^g(s+\varepsilon,t-\varepsilon),
+\qquad
+\rho_k^g(s,t)\le\rho_k^f(s+\varepsilon,t-\varepsilon),
+\]
+o ile rzędy są skończone.
+\end{wniosek}
+\begin{proof}
+Mamy ciąg zawierań
+$X^f_s\subseteq X^g_{s+\varepsilon}
+\subseteq X^g_{t-\varepsilon}\subseteq X^f_t$.
+Zatem odwzorowanie z poziomu $s$ do $t$
+w module $f$ faktoryzuje się przez
+odwzorowanie pomiędzy wskazanymi poziomami
+w module $g$. Rząd złożenia odwzorowań
+liniowych nie przekracza rzędu jego
+środkowego składnika. Drugą nierówność
+otrzymujemy po zamianie $f$ i $g$.
+\end{proof}
+
+\begin{uwaga}[Odległość kodów kreskowych]
+Dla modułów będących skończonymi sumami przedziałów
+typu $[a,b)$ odległość wąskiego gardła
+(ang. \emph{bottleneck distance}) jest zdefiniowana
+przez optymalne częściowe skojarzenie przedziałów
+obu kodów kreskowych. Koszt skojarzenia dwóch
+przedziałów skończonych to maksimum różnic
+bezwzględnych lewych i prawych końców.
+Przedziały o prawym końcu $+\infty$ można
+skojarzyć ze skończonym kosztem wyłącznie
+z innym takim przedziałem, z kosztem równym
+różnicy bezwzględnej lewych końców.
+Nieskojarzony przedział skończony
+$[a,b)$ jest dopasowany do przekątnej
+z kosztem $(b-a)/2$; nieskojarzony
+przedział nieskończony ma koszt $+\infty$.
+Odległość $d_B$ to infimum maksymalnego
+kosztu po wszystkich takich skojarzeniach.
+
+Przyjmujemy w tym miejscu zewnętrzne
+twierdzenie izometryczne dla jednoparametrowych
+modułów trwałości, w szczególności dla
+skończonych sum przedziałów:
+$d_B=d_I$. Z niego i twierdzenia
+\ref{thm:gw-ms-sublevel-stability}
+wynika ograniczenie $d_B\le\|f-g\|_\infty$,
+jeżeli oba moduły mają takie rozkłady.
+Nie jest to stwierdzenie o niezmienności
+liczby przedziałów (krótkie przedziały
+mogą zniknąć).
+Literatura: D.~Cohen-Steiner, H.~Edelsbrunner,
+J.~Harer, \emph{Stability of persistence diagrams},
+Discrete \& Computational Geometry 37 (2007),
+103--120; M.~Lesnick, \emph{The Theory of the
+Interleaving Distance on Multidimensional
+Persistence Modules}, Foundations of
+Computational Mathematics 15 (2015).
+Dowód ogólnego twierdzenia izometrycznego
+wykracza poza ten rozdział.
+\end{uwaga}
+
+\begin{uwaga}[Filtracje na ustalonym grafie]
+Jeżeli porównujemy dwie funkcje komórek
+$w,w'$, spełniające warunek incydencji
+z sekcji \ref{sec:gw-ms-filtered-graphs},
+to z oszacowania
+$\max_{x\in V\sqcup E}|w(x)-w'(x)|\le\varepsilon$
+wynikają takie same zawierania
+$G_t^w\subseteq G_{t+\varepsilon}^{w'}$ i
+$G_t^{w'}\subseteq G_{t+\varepsilon}^w$.
+Dowód przeplotu działa bez zmian
+dla homologii tych podgrafów (nie musimy
+interpretować $w$ jako funkcji ciągłej
+na realizacji). Ponieważ rozkłady modułów
+grafowych udowodniliśmy w twierdzeniu
+\ref{thm:gw-ms-graph-barcode}, twierdzenie
+izometryczne stosuje się bez dodatkowych
+hipotez o istnieniu kodów kreskowych.
+\end{uwaga}
+
+\subsection{Stabilność składowych przedziałów grafu Reeba}
+
+Jeżeli $X$ jest zwartą przestrzenią Hausdorffa,
+a przestrzeń Reeba $R_f$ jest Hausdorffa
+(na przykład jest skończonym grafem),
+to odwzorowanie ilorazowe $q_f\colon X\to R_f$
+jest domknięte i ma spójne włókna.
+
+\begin{stwierdzenie}[Składowe nad przedziałem]
+\label{prop:gw-ms-interval-components}
+Niech $I\subset\mathbb R$ będzie otwartym
+przedziałem, a $R_f$ skończonym grafem Reeba
+z funkcją indukowaną $\bar f$ ściśle
+monotoniczną na każdej krawędzi.
+Wtedy odwzorowanie $q_f$ daje bijekcję
+\[
+\pi_0(f^{-1}(I))\longrightarrow
+\pi_0(\bar f^{-1}(I)),
+\]
+gdzie przez $\pi_0$ rozumiemy zbiór
+spójnych składowych. Bijekcje te są
+zgodne z zawieraniem otwartych przedziałów.
+\end{stwierdzenie}
+\begin{proof}
+Niech $C$ będzie składową spójną
+$\bar f^{-1}(I)$. Jej przeciwobraz
+$q_f^{-1}(C)$ jest spójny:
+gdyby istniał rozkład na dwa niepuste
+względnie domknięte rozłączne zbiory
+$A,B$, to spójność włókien gwarantuje
+że każde włókno leży całkowicie
+w jednym z nich. Ponadto obrazy
+$q_f(A),q_f(B)$ są domknięte względnie
+w $C$. Na przykład dla $A$ istnieje
+domknięty w $X$ zbiór $D$ taki, że
+$A=D\cap q_f^{-1}(C)$, więc
+$q_f(A)=q_f(D)\cap C$; korzystamy
+z domkniętości $q_f$. Obrazy w ten
+sposób dałyby rozspójnienie $C$.
+
+Każdy spójny podzbiór $f^{-1}(I)$
+ma spójny obraz w $\bar f^{-1}(I)$,
+więc zawiera się w przeciwobrazie
+jednej składowej. Z uwagi na spójność
+tych przeciwobrazów są one dokładnie
+składowymi $f^{-1}(I)$. Bijekcja
+przypisuje składowej jej obraz, więc
+jest automatycznie zgodna z zawieraniem
+przedziałów.
+\end{proof}
+
+Dla otwartego ograniczonego przedziału
+$I=(a,b)$ oznaczamy przez $I^\varepsilon=
+(a-\varepsilon,b+\varepsilon)$ jego
+$\varepsilon$-poszerzenie.
+
+\begin{twierdzenie}[Stabilność przedziałowego opisu Reeba]
+\label{thm:gw-ms-reeb-interleaving}
+Niech $f,g\colon X\to\mathbb R$ będą
+ciągłymi funkcjami na tej samej zwartej
+przestrzeni Hausdorffa, których grafy Reeba
+spełniają hipotezy stwierdzenia
+\ref{prop:gw-ms-interval-components}.
+Jeżeli $\|f-g\|_\infty\le\varepsilon$,
+to dla wszystkich otwartych ograniczonych
+przedziałów $I$ istnieją odwzorowania
+zbiorów składowych
+\[
+\begin{aligned}
+\alpha_I&\colon\pi_0(\bar f^{-1}(I))
+            \longrightarrow
+\pi_0(\bar g^{-1}(I^\varepsilon)),\\
+\beta_I&\colon\pi_0(\bar g^{-1}(I))
+            \longrightarrow
+\pi_0(\bar f^{-1}(I^\varepsilon)).
+\end{aligned}
+\]
+Są zgodne z zawieraniem przedziałów,
+a złożenia $\beta_{I^\varepsilon}\alpha_I$ i
+$\alpha_{I^\varepsilon}\beta_I$
+są odwzorowaniami składowych indukowanymi
+przez odpowiednie zawierania poziomów
+nad $I$ do poziomów nad $I^{2\varepsilon}$.
+\end{twierdzenie}
+\begin{proof}
+Z $|f(x)-g(x)|\le\varepsilon$ wynika
+\[
+f^{-1}(I)\subseteq g^{-1}(I^\varepsilon)
+   \subseteq f^{-1}(I^{2\varepsilon})
+\]
+oraz analogiczny ciąg w drugą stronę.
+Zawieranie wysyła każdą składową
+do jednej składowej większego zbioru,
+gdyż obraz spójnego zbioru pozostaje
+spójny. Oznaczmy odpowiednie odwzorowania
+składowych przez $\widehat\alpha_I$
+i $\widehat\beta_I$.
+Wszystkie kwadraty dla zawierań $I\subseteq J$
+są przemienne, bo otrzymujemy te same
+zawierania podzbiorów $X$.
+Złożenia odwzorowań odpowiadają
+dwóm podanym ciągom zawierań.
+Stosując naturalne bijekcje
+z poprzedniego stwierdzenia, przenosimy
+te odwzorowania i identyczności na
+grafy Reeba, otrzymując $\alpha_I,\beta_I$.
+\end{proof}
+
+\begin{uwaga}[Co oznacza stabilność]
+Rozdział \ref{ch:tg-reeb} definiował
+metrykę długości i metrykę rozpiętości
+wysokości na jednym grafie Reeba.
+Tutaj porównujemy dwa grafy przez dane
+ich składowych nad przedziałami.
+Zgodne rodziny $\alpha,\beta$ tworzą
+$\varepsilon$-przeplot tak rozumianych
+danych przedziałowych. W teorii skategoryfikowanych
+grafów Reeba takie dane są odpowiednimi
+kosnopami (ang. \emph{cosheaves}) na prostej. Korzystając z twierdzenia
+o równoważności kategorii grafów Reeba
+i odpowiadających im konstruowalnych
+kosnopów, można przenieść odległość
+przeplotową na grafy Reeba.
+Zob. V.~de Silva, E.~Munch, A.~Patel,
+\emph{Categorified Reeb Graphs},
+Discrete \& Computational Geometry, 2016.
+Nie twierdzimy, że dwa grafy muszą być
+izomorficzne abstrakcyjnie, ani że powyższe
+odwzorowania składowych są pojedynczym
+odwzorowaniem izometrycznym między
+metrykami z rozdziału \ref{ch:tg-reeb}.
+Dowiedliśmy stabilności w precyzyjnym
+sensie danych o przedziałach wysokości.
+\end{uwaga}
+
+\section{Redukcja Morse'a zgodna z filtracją}
+\label{sec:gw-ms-filtered-morse}
+
+Wróćmy do skończonego kompleksu symplicjalnego
+$K$ z filtracją $K_t$ wyznaczoną przez funkcję
+$w\colon K\to\mathbb R$ niemalejącą względem
+zawierania. Niech $\mathcal V$ będzie acyklicznym
+parowaniem Formana. Nawet jeśli eliminacja
+wszystkich par zachowuje homologie całego $K$,
+nie musi zachowywać homologii na każdym
+poziomie filtracji. Wymagamy zatem zgodności
+parowania z wartościami filtracji.
+
+\begin{twierdzenie}[Filtrowana redukcja Morse'a]
+\label{thm:gw-ms-filtered-cancellation}
+Jeżeli dla każdej pary
+$(\alpha,\beta)\in\mathcal V$ zachodzi
+$w(\alpha)=w(\beta)$,
+to kompleks łańcuchowy Morse'a $(M_*,d_*)$
+zbudowany przez algebraiczną eliminację
+par ma naturalną filtrację:
+generator odpowiadający komórce krytycznej
+$\sigma$ należy od poziomu $w(\sigma)$
+do wszystkich późniejszych poziomów.
+Istnieją odwzorowania łańcuchowe
+i homotopia łańcuchowa zachowujące
+poziomy filtracji, które dają
+równoważność homotopijną na każdym poziomie.
+W szczególności moduły trwałości
+$H_k(K_t;\mathbb F)$ oraz
+$H_k(M_{*,t};\mathbb F)$ są izomorficzne
+dla każdego $k$, gdzie $\mathbb F$ jest
+dowolnym ciałem.
+Analogiczna równoważność filtrowana
+zachodzi nad $\mathbb Z$.
+\end{twierdzenie}
+\begin{proof}
+Dla współczynników z dowolnego ciała $\mathbb F$
+jest to bezpośrednio twierdzenie
+\ref{thm:dgr-filtered-morse-cancellation}
+z rozdziału o dyskretnej teorii Morse'a,
+po przyjęciu $b=w$. W jego dowodzie
+wszystkie eliminowane współczynniki
+w symplicjalnym kompleksie całkowitoliczbowym
+pozostają jednostkami $\lambda=\pm1$,
+zatem zmiany bazy i homotopia
+$a'\mapsto\lambda^{-1}b$ są określone
+również nad $\mathbb Z$.
+Ograniczenia na poziomy wszystkich
+składników zmian bazy i ich odwrotności
+zależą jedynie od położenia incydencji
+i równości wartości pary, a nie od ciała
+współczynników. Cały dowód zachowuje
+więc filtrację również nad $\mathbb Z$.
+Przejście do homologii na każdym poziomie
+i zgodność z inkluzjami podkompleksów
+dają stwierdzony izomorfizm modułów.
+\end{proof}
+
+\begin{uwaga}
+Kontrprzykład \ref{ex:dgr-filtered-cancellation-failure}
+pokazuje, że skasowanie pary wierzchołek--krawędź
+o różnych momentach pojawienia się może usunąć
+przedział $[0,1)$ z kodu kreskowego, mimo
+zachowania homologii całego kompleksu.
+\end{uwaga}
+
+\begin{uwaga}[Dwie role funkcji wartości]
+Dyskretna funkcja Morse'a z rozdziału
+\ref{ch:tg-forman} może odwracać nierówność
+wzdłuż sparowanej incydencji.
+Funkcja filtracji $w$ jest natomiast
+niemalejąca względem zawierania, a
+dla redukcji z poprzedniego twierdzenia
+ma jednakowe wartości na obu komórkach pary.
+Są to dwie różne funkcje: pierwsza opisuje
+dyskretne trajektorie, druga określa
+momenty dołączania sympleksów do filtracji.
+Zgodność parowania z filtracją zapewnia
+równoważność filtrowaną; acykliczność
+sama zapewnia jedynie odpowiednią
+redukcję całego kompleksu.
+\end{uwaga}
+
+\section{Filtracje Čecha i Vietorisa--Ripsa}
+\label{sec:dgr-cech-rips}
+
+\begin{definicja}[Kompleksy z punktów przestrzeni metrycznej]
+\label{def:dgr-cech-rips}
+Niech $(Y,d)$ będzie przestrzenią metryczną,
+a $P\subset Y$ skończonym niepustym zbiorem.
+Dla $r\ge0$ określamy kompleksy symplicjalne
+o zbiorze wierzchołków $P$:
+\[
+ \begin{split}
+ \check C_r(P)&=\{A\subseteq P:
+              \bigcap_{p\in A}\overline B_Y(p,r)\ne\varnothing\},\\
+ \operatorname{VR}_r(P)&=\{A\subseteq P:
+                         d(p,q)\le r\text{ dla wszystkich }p,q\in A\},
+ \end{split}
+\]
+gdzie $\overline B_Y(p,r)$ jest domkniętą
+kulą w $Y$ (dla $A=\varnothing$ przyjmujemy
+pusty sympleks w obu kompleksach).
+Są to odpowiednio kompleks Čecha o promieniu $r$
+i kompleks Vietorisa--Ripsa o progu odległości $r$.
+Dla $r<0$ oba kompleksy przyjmujemy puste
+w sensie pustej realizacji geometrycznej.
+\end{definicja}
+
+Skończoność $P$ zapewnia, że w obu rodzinach
+może nastąpić jedynie skończenie wiele zmian,
+chociaż w ogólnej przestrzeni metrycznej
+domknięte kule w definicji Čecha nie muszą
+uzyskiwać najmniejszego promienia
+wspólnego przecięcia. W przypadku euklidesowym
+ten problem nie występuje: dla niepustego $A$
+funkcja $y\mapsto\max_{p\in A}\|y-p\|$
+jest ciągła, dąży do nieskończoności
+ze wzrostem $\|y\|$, więc osiąga minimum.
+Dlatego dla $Y=\mathbb R^n$ każdy sympleks
+Čecha ma określoną chwilę narodzin,
+a filtracja ma postać użytą w twierdzeniu
+\ref{thm:dgr-persistence-barcode-general}.
+Kompleks Vietorisa--Ripsa ma zawsze taki moment,
+równy średnicy odpowiedniego zbioru punktów.
+
+\begin{stwierdzenie}[Porównanie obu konstrukcji]
+\label{prop:dgr-cech-rips-inclusions}
+Przy powyższych konwencjach promienia i progu,
+dla każdego $r\ge0$ zachodzą inkluzje
+\[
+ \operatorname{VR}_r(P)\subseteq\check C_r(P)
+                      \subseteq\operatorname{VR}_{2r}(P).
+\]
+\end{stwierdzenie}
+\begin{proof}
+Jeśli niepusty zbiór $A$ należy do
+$\operatorname{VR}_r(P)$, ustalony
+punkt $p_0\in A$ jest w odległości
+co najwyżej $r$ od wszystkich punktów $A$,
+czyli należy do ich wspólnego
+przecięcia domkniętych kul.
+Jeśli $A$ jest sympleksem Čecha,
+istnieje wspólny punkt $y$ tych kul.
+Dla $p,q\in A$ z nierówności trójkąta
+$d(p,q)\le d(p,y)+d(y,q)\le2r$,
+co dowodzi drugiej inkluzji.
+Pusty sympleks jest w obu kompleksach.
+\end{proof}
+
+\begin{przyklad}[Różnica w trwałości dla trzech punktów]
+\label{ex:dgr-cech-rips-triangle}
+Niech $P\subset\mathbb R^2$ stanowią
+wierzchołki równobocznego trójkąta o boku
+$2a$, gdzie $a>0$. W kompleksie Čecha
+krawędzie pojawiają się przy $r=a$,
+gdy dwie odpowiednie kule spotykają się
+w środku krawędzi. Wszystkie trzy
+mają wspólny punkt dopiero przy
+$r=2a/\sqrt3$. Istotnie, jeśli $o$
+jest środkiem okręgu opisanego, a
+$R=2a/\sqrt3$ jego promieniem, to
+dla dowolnego $y\in\mathbb R^2$
+\[
+ \frac13\sum_{p\in P}\|y-p\|^2
+       =\|y-o\|^2+R^2\ge R^2,
+\]
+bo $\sum_{p\in P}(p-o)=0$.
+Największa odległość od wierzchołka
+wynosi więc co najmniej $R$ i ta granica
+jest osiągana dla $y=o$.
+Stąd kod kreskowy w stopniu jeden
+dla Čecha zawiera dokładnie przedział
+$[a,2a/\sqrt3)$.
+W kompleksie Vietorisa--Ripsa przy progu
+$r=2a$ pojawiają się jednocześnie
+wszystkie trzy krawędzie i wypełniający
+je trójkąt. Nie powstaje więc
+żaden niepusty przedział w stopniu jeden.
+\end{przyklad}
+
+\begin{stwierdzenie}[Stabilność przy przesunięciu miejsc]
+\label{prop:dgr-cech-rips-point-stability}
+Niech $P,Q$ będą skończonymi niepustymi
+zbiorami w tej samej przestrzeni metrycznej
+$(Y,d)$, a $h\colon P\to Q$ bijekcją
+spełniającą $d(p,h(p))\le\varepsilon$
+dla każdego $p\in P$.
+Dla każdego stopnia homologii
+moduły trwałości kompleksów Čecha
+tych zbiorów są $\varepsilon$-przeplecione,
+natomiast moduły kompleksów
+Vietorisa--Ripsa są $2\varepsilon$-przeplecione,
+w sensie definicji \ref{def:gw-ms-interleaving}.
+\end{stwierdzenie}
+\begin{proof}
+Przenosimy etykiety wierzchołków $Q$
+na $P$ przez bijekcję $h$.
+Jeżeli $A$ jest sympleksem Čecha
+dla $P$ przy promieniu $r\ge0$,
+to wspólny punkt $y$ kul spełnia
+$d(y,h(p))\le d(y,p)+d(p,h(p))
+ \le r+\varepsilon$ dla $p\in A$.
+Uzyskujemy inkluzję do kompleksu
+Čecha dla przesuniętych punktów
+przy promieniu $r+\varepsilon$.
+Argument z $h^{-1}$ daje przeciwną
+inkluzję z tym samym przesunięciem.
+Dla Vietorisa--Ripsa korzystamy z
+\[
+ |d(p,p')-d(h(p),h(p'))|\le2\varepsilon,
+\]
+co wynika z dwukrotnego zastosowania
+nierówności trójkąta. Daje to inkluzje
+w obu kierunkach z przesunięciem
+$2\varepsilon$. Dla ujemnych
+parametrów startujemy z pustego
+kompleksu, więc inkluzje nadal zachodzą.
+Ponieważ etykiety zostały utożsamione
+jedną ustaloną bijekcją, wszystkie złożenia
+inkluzji są odpowiednimi zwykłymi
+inkluzjami. Indukowane odwzorowania
+homologii są więc przeplotami
+w podanych odległościach.
+\end{proof}
+
+\begin{uwaga}
+Parametr skali w literaturze bywa definiowany
+inaczej, np. promień $r$ dla Čecha
+porównuje się z progiem $2r$ dla Ripsa.
+Powyższe nierówności są zapisane dla
+jednoznacznych konwencji definicji
+\ref{def:dgr-cech-rips}, dlatego czynniki
+dwa nie mogą być opuszczone ani
+automatycznie przeniesione do innej
+normalizacji.
+\end{uwaga}

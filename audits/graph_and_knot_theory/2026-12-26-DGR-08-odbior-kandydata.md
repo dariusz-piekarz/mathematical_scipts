@@ -1,7 +1,7 @@
 # DGR-08 — grafy Reeba i funkcje Morse'a
 
 Nieaktywny kandydat, blob
-`445b4aad2f94f8ac86af5f1b4e125d3a789b1b89`.
+`dd2601a9681ff436ac08accf31a4ce91de5d304a`.
 Podstawa: cały GW14 (blob
 `c2a56cefb27ed85776f5eefe6e787608a4bb9b4c`).
 Zachowano wszystkie 18 dawnych etykiet,
@@ -100,3 +100,10 @@ Skład kumulatywny 73 strony, SHA256
 Oględziny 59–73, 3 odziedziczone underfull,
 brak overfull i ostrzeżeń referencji.
 Bez częściowego PDF.
+
+Delta po odebraniu DGR11: zmiana jednego kwalifikowanego celu
+GW-56::ch:gw-morse-smale-persistence na dokładny cel sekcji
+GW-56::sec:gw-ms-stability; cel i zakres odniesienia zweryfikowane
+w bazowym GW56 i DGR11. Tekst widoczny PDF nie zmienia się,
+nie powtarzano audytów matematycznych niezmienionej treści.
+Blob przed zmianą: 445b4aad2f94f8ac86af5f1b4e125d3a789b1b89; nowy blob podano wyżej.
