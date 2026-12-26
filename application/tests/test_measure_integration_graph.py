@@ -31,7 +31,7 @@ class MeasureIntegrationGraphTest(unittest.TestCase):
             ("RTPC-05", "it:thm:mcshane-absolute"),
             ("RTPC-06", "ma1:kh:thm:kh-acgstar-characterization"),
             ("RTPC-08", "tw:denjoy-szeroka-ftc"),
-            ("GMT-03", "thm:hausdorff-borel-26"),
+            ("GMT-04", "thm:hausdorff-borel-26"),
             ("RTPC-13", "ch:daniell-stone-32"),
             ("RTPC-13", "it:thm:daniell-stone"),
             ("ME-07", "ch:calkowanie-lebesgue"),
@@ -60,7 +60,7 @@ class MeasureIntegrationGraphTest(unittest.TestCase):
         needed.update(doc for doc, _ in migrated_targets)
         needed.update("ME-%02d" % n for n in range(1, 23))
         needed.update(("GRTOP-02", "GRTOP-03", "GRTOP-04", "GRTOP-05"))
-        needed.update("GMT-%02d" % n for n in range(1, 8))
+        needed.update("GMT-%02d" % n for n in range(1, 9))
         catalog = json.loads((repository / "catalog" / "books.json").read_text(encoding="utf-8"))
         sources = {}
         for book in catalog["books"]:

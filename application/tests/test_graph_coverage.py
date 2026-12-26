@@ -294,9 +294,9 @@ class GraphCoverageTest(unittest.TestCase):
             "differential_geometry_and_topology/10-formy-rozniczkowe-orientacja-i-kohomologia-de-rhama.tex",
             "differential_geometry_and_topology/11-tensor-metryczny-dlugosc-i-miara.tex",
             "differential_geometry_and_topology/15-twierdzenie-sarda-i-transwersalnosc.tex",
-            "geometric_measure_theory/04-miary-na-rozmaitosciach-ujecie-miarowo-teoretyczne.tex",
-            "geometric_measure_theory/05-wzor-na-pole-powierzchni-krotnosci-i-koobszar.tex",
-            "geometric_measure_theory/07-dzety-od-geometrii-rozniczkowej-do-teorii-miary.tex",
+            "geometric_measure_theory/05-miary-na-rozmaitosciach-ujecie-miarowo-teoretyczne.tex",
+            "geometric_measure_theory/06-wzor-na-pole-powierzchni-krotnosci-i-koobszar.tex",
+            "geometric_measure_theory/08-dzety-od-geometrii-rozniczkowej-do-teorii-miary.tex",
         )
         expected = (
             ("ME-27", "DG-10", "thm:stokes-formy"),

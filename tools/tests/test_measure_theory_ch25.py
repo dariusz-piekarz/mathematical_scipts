@@ -7,6 +7,8 @@ import unittest
 
 SOURCE = Path(__file__).resolve().parents[2] / "chapters/pl/geometric_measure_theory/02-rozniczkowanie-calek-i-miar.tex"
 
+SOURCE03 = SOURCE.with_name("03-rozniczkowanie-miar-radona-i-gestosci.tex")
+
 class TestDifferentiationChapter25(unittest.TestCase):
     def test_atomic_derivative(self):
         for mu in product(range(3), repeat=3):
@@ -79,7 +81,12 @@ class TestDifferentiationChapter25(unittest.TestCase):
             self.assertLessEqual(exact_lp_power, Fraction(p*2**p*5,p-1))
 
     def test_source(self):
-        s = SOURCE.read_text(encoding="utf8")
+        s02 = SOURCE.read_text(encoding="utf8")
+        s03 = SOURCE03.read_text(encoding="utf8")
+        self.assertIn(r"\label{thm:lebesgue-diff-25}", s02)
+        self.assertIn(r"\label{thm:relative-radon-25}", s03)
+        self.assertNotIn(r"\label{thm:relative-radon-25}", s02)
+        s = s02 + "\n" + s03
         labels = re.findall(r"\\label\{([^}]+)\}",s)
         self.assertEqual(len(labels),len(set(labels)))
         for token in (r"cor:lebesgue-density-25",r"thm:gmt02-maximal-strong",r"ex:gmt02-maximal-not-l1",r"lem:relative-maximal-25",

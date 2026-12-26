@@ -41,7 +41,11 @@ class ConvexGeometryIntegration(unittest.TestCase):
         for target,path in expected.items():
             owner=parse_document((ROOT/path).read_text(encoding="utf-8"),path)
             module,label=target.split("::")
-            self.assertEqual(owner.id,module)
+            if module.startswith("GMT-") and owner.id != module:
+                aliases=json.loads((ROOT/"application/config/ALIASY_PO_SCALENIACH.json").read_text())["qualified_label_aliases"]
+                self.assertIn({"old_document":module,"old_label":label,"target_document":owner.id,"target_label":label},aliases)
+            else:
+                self.assertEqual(owner.id,module)
             self.assertEqual(sum(l.name==label for l in owner.labels),1)
         self.assertTrue(all(r.target in labels or r.target in expected for r in doc.references),doc.references)
 
@@ -107,7 +111,11 @@ class ConvexGeometryIntegration(unittest.TestCase):
         for target,path in expected.items():
             owner=parse_document(path.read_text(encoding="utf-8"),path.relative_to(ROOT).as_posix())
             module,label=target.split("::")
-            self.assertEqual(owner.id,module)
+            if module.startswith("GMT-") and owner.id != module:
+                aliases=json.loads((ROOT/"application/config/ALIASY_PO_SCALENIACH.json").read_text())["qualified_label_aliases"]
+                self.assertIn({"old_document":module,"old_label":label,"target_document":owner.id,"target_label":label},aliases)
+            else:
+                self.assertEqual(owner.id,module)
             self.assertEqual(sum(l.name==label for l in owner.labels),1)
         self.assertTrue(all(r.target in labels or r.target in expected for r in doc.references))
 
@@ -137,7 +145,11 @@ class ConvexGeometryIntegration(unittest.TestCase):
         for target,path in expected.items():
             owner=parse_document(path.read_text(encoding="utf-8"),path.relative_to(ROOT).as_posix())
             module,label=target.split("::")
-            self.assertEqual(owner.id,module)
+            if module.startswith("GMT-") and owner.id != module:
+                aliases=json.loads((ROOT/"application/config/ALIASY_PO_SCALENIACH.json").read_text())["qualified_label_aliases"]
+                self.assertIn({"old_document":module,"old_label":label,"target_document":owner.id,"target_label":label},aliases)
+            else:
+                self.assertEqual(owner.id,module)
             self.assertEqual(sum(l.name==label for l in owner.labels),1)
         self.assertTrue(all(r.target in labels or r.target in expected for r in doc.references))
 
@@ -263,7 +275,11 @@ class ConvexGeometryIntegration(unittest.TestCase):
         for target,path in expected.items():
             owner=parse_document(path.read_text(encoding="utf-8"),path.relative_to(ROOT).as_posix())
             module,label=target.split("::")
-            self.assertEqual(owner.id,module)
+            if module.startswith("GMT-") and owner.id != module:
+                aliases=json.loads((ROOT/"application/config/ALIASY_PO_SCALENIACH.json").read_text())["qualified_label_aliases"]
+                self.assertIn({"old_document":module,"old_label":label,"target_document":owner.id,"target_label":label},aliases)
+            else:
+                self.assertEqual(owner.id,module)
             self.assertEqual(sum(l.name==label for l in owner.labels),1)
         self.assertTrue(all(r.target in labels or r.target in expected for r in doc.references))
 
@@ -295,7 +311,11 @@ class ConvexGeometryIntegration(unittest.TestCase):
         for target,path in expected.items():
             owner=parse_document(path.read_text(encoding="utf-8"),path.relative_to(ROOT).as_posix())
             module,label=target.split("::")
-            self.assertEqual(owner.id,module)
+            if module.startswith("GMT-") and owner.id != module:
+                aliases=json.loads((ROOT/"application/config/ALIASY_PO_SCALENIACH.json").read_text())["qualified_label_aliases"]
+                self.assertIn({"old_document":module,"old_label":label,"target_document":owner.id,"target_label":label},aliases)
+            else:
+                self.assertEqual(owner.id,module)
             self.assertEqual(sum(l.name==label for l in owner.labels),1)
         self.assertTrue(all(r.target in labels or r.target in expected for r in doc.references))
 
@@ -322,7 +342,11 @@ class ConvexGeometryIntegration(unittest.TestCase):
         for target,path in expected.items():
             owner=parse_document(path.read_text(encoding="utf-8"),path.relative_to(ROOT).as_posix())
             module,label=target.split("::")
-            self.assertEqual(owner.id,module)
+            if module.startswith("GMT-") and owner.id != module:
+                aliases=json.loads((ROOT/"application/config/ALIASY_PO_SCALENIACH.json").read_text())["qualified_label_aliases"]
+                self.assertIn({"old_document":module,"old_label":label,"target_document":owner.id,"target_label":label},aliases)
+            else:
+                self.assertEqual(owner.id,module)
             self.assertEqual(sum(l.name==label for l in owner.labels),1)
         self.assertTrue(all(r.target in labels or r.target in expected for r in doc.references))
 
@@ -339,16 +363,20 @@ class ConvexGeometryIntegration(unittest.TestCase):
         for name in ("gwy:thm:radial-gauge-polar","gwy:thm:support-differentiability","gwy:thm:regular-boundary-polar-duality","gwy:thm:convex-boundary-ae-regular"):
             self.assertIn(name,labels)
         az=ROOT/"chapters/pl/complex_analysis_i";gmt=ROOT/"chapters/pl/geometric_measure_theory"
-        az31=next(az.glob("31-*.tex"));gmt03=next(gmt.glob("03-*.tex"))
+        az31=next(az.glob("31-*.tex"));gmt03=next(gmt.glob("04-*.tex"))
         expected={"AZ1-24::az1:def:polar-set":next(az.glob("24-*.tex")),
                   "AZ1-31::az1:thm:starlike-criterion":az31,"AZ1-31::az1:thm:convex-criterion":az31,
                   "GMT-03::thm:hausdorff-lipschitz-26":gmt03,"GMT-03::thm:hausdorff-calibration-26":gmt03,
-                  "GMT-05::thm:rademacher-28":next(gmt.glob("05-*.tex"))}
+                  "GMT-05::thm:rademacher-28":next(gmt.glob("06-*.tex"))}
         self.assertEqual({r.target for r in doc.references if r.command=="atlasref"},set(expected))
         for target,path in expected.items():
             owner=parse_document(path.read_text(encoding="utf-8"),path.relative_to(ROOT).as_posix())
             module,label=target.split("::")
-            self.assertEqual(owner.id,module)
+            if module.startswith("GMT-") and owner.id != module:
+                aliases=json.loads((ROOT/"application/config/ALIASY_PO_SCALENIACH.json").read_text())["qualified_label_aliases"]
+                self.assertIn({"old_document":module,"old_label":label,"target_document":owner.id,"target_label":label},aliases)
+            else:
+                self.assertEqual(owner.id,module)
             self.assertEqual(sum(l.name==label for l in owner.labels),1)
         self.assertTrue(all(r.target in labels or r.target in expected for r in doc.references))
 
@@ -368,14 +396,18 @@ class ConvexGeometryIntegration(unittest.TestCase):
         dg14=next(dg.glob("14-*.tex"))
         expected={"DG-14::def:druga-forma-podstawowa":dg14,"DG-14::thm:egregium":dg14,
                   "AM2-22::ma2:thm:implicit-function":next(am.glob("22-*.tex")),"AM2-21::ma2:thm:inverse-function":next(am.glob("21-*.tex")),
-                  "AM2-35::ma2:thm:curve-c1-length":next(am.glob("35-*.tex")),"GMT-03::lem:hausdorff-threshold-26":next(gmt.glob("03-*.tex")),
+                  "AM2-35::ma2:thm:curve-c1-length":next(am.glob("35-*.tex")),"GMT-03::lem:hausdorff-threshold-26":next(gmt.glob("04-*.tex")),
                   "AM2-40::ma2:ex:green-area":next(am.glob("40-*.tex")),"AM2-36::ma2:cor:line-first-speed":next(am.glob("36-*.tex")),
                   "AZ1-31::az1:thm:convex-criterion":next(az.glob("31-*.tex"))}
         self.assertEqual({r.target for r in doc.references if r.command=="atlasref"},set(expected))
         for target,path in expected.items():
             owner=parse_document(path.read_text(encoding="utf-8"),path.relative_to(ROOT).as_posix())
             module,label=target.split("::")
-            self.assertEqual(owner.id,module)
+            if module.startswith("GMT-") and owner.id != module:
+                aliases=json.loads((ROOT/"application/config/ALIASY_PO_SCALENIACH.json").read_text())["qualified_label_aliases"]
+                self.assertIn({"old_document":module,"old_label":label,"target_document":owner.id,"target_label":label},aliases)
+            else:
+                self.assertEqual(owner.id,module)
             self.assertEqual(sum(l.name==label for l in owner.labels),1)
         self.assertTrue(all(r.target in labels or r.target in expected for r in doc.references))
 
@@ -401,7 +433,11 @@ class ConvexGeometryIntegration(unittest.TestCase):
         for target,path in expected.items():
             owner=parse_document(path.read_text(encoding="utf-8"),path.relative_to(ROOT).as_posix())
             module,label=target.split("::")
-            self.assertEqual(owner.id,module)
+            if module.startswith("GMT-") and owner.id != module:
+                aliases=json.loads((ROOT/"application/config/ALIASY_PO_SCALENIACH.json").read_text())["qualified_label_aliases"]
+                self.assertIn({"old_document":module,"old_label":label,"target_document":owner.id,"target_label":label},aliases)
+            else:
+                self.assertEqual(owner.id,module)
             self.assertEqual(sum(l.name==label for l in owner.labels),1)
         self.assertTrue(all(r.target in labels or r.target in expected for r in doc.references))
 
@@ -418,14 +454,18 @@ class ConvexGeometryIntegration(unittest.TestCase):
             self.assertIn(name,labels)
         me=ROOT/"chapters/pl/measure_theory";gmt=ROOT/"chapters/pl/geometric_measure_theory"
         expected={"ME-12::thm:tonelli-12":next(me.glob("12-*.tex")),
-                  "GMT-03::thm:hausdorff-lipschitz-26":next(gmt.glob("03-*.tex")),
-                  "GMT-05::thm:lipschitz-area-coarea-28":next(gmt.glob("05-*.tex")),
-                  "GMT-05::lem:c1-general-area-28":next(gmt.glob("05-*.tex"))}
+                  "GMT-03::thm:hausdorff-lipschitz-26":next(gmt.glob("04-*.tex")),
+                  "GMT-05::thm:lipschitz-area-coarea-28":next(gmt.glob("06-*.tex")),
+                  "GMT-05::lem:c1-general-area-28":next(gmt.glob("06-*.tex"))}
         self.assertEqual({r.target for r in doc.references if r.command=="atlasref"},set(expected))
         for target,path in expected.items():
             owner=parse_document(path.read_text(encoding="utf-8"),path.relative_to(ROOT).as_posix())
             module,label=target.split("::")
-            self.assertEqual(owner.id,module)
+            if module.startswith("GMT-") and owner.id != module:
+                aliases=json.loads((ROOT/"application/config/ALIASY_PO_SCALENIACH.json").read_text())["qualified_label_aliases"]
+                self.assertIn({"old_document":module,"old_label":label,"target_document":owner.id,"target_label":label},aliases)
+            else:
+                self.assertEqual(owner.id,module)
             self.assertEqual(sum(l.name==label for l in owner.labels),1)
         self.assertTrue(all(r.target in labels or r.target in expected for r in doc.references))
 
@@ -449,7 +489,11 @@ class ConvexGeometryIntegration(unittest.TestCase):
         for target,path in expected.items():
             owner=parse_document(path.read_text(encoding="utf-8"),path.relative_to(ROOT).as_posix())
             module,label=target.split("::")
-            self.assertEqual(owner.id,module)
+            if module.startswith("GMT-") and owner.id != module:
+                aliases=json.loads((ROOT/"application/config/ALIASY_PO_SCALENIACH.json").read_text())["qualified_label_aliases"]
+                self.assertIn({"old_document":module,"old_label":label,"target_document":owner.id,"target_label":label},aliases)
+            else:
+                self.assertEqual(owner.id,module)
             self.assertEqual(sum(l.name==label for l in owner.labels),1)
         self.assertTrue(all(r.target in labels or r.target in expected for r in doc.references))
 
@@ -466,12 +510,16 @@ class ConvexGeometryIntegration(unittest.TestCase):
             self.assertIn(name,labels)
         me=ROOT/"chapters/pl/measure_theory";gmt=ROOT/"chapters/pl/geometric_measure_theory"
         expected={"ME-14::thm:minkowski-14":next(me.glob("14-*.tex")),
-                  "GMT-06::lem:dg-relative-isoperimetric":next(gmt.glob("06-*.tex"))}
+                  "GMT-06::lem:dg-relative-isoperimetric":next(gmt.glob("07-*.tex"))}
         self.assertEqual({r.target for r in doc.references if r.command=="atlasref"},set(expected))
         for target,path in expected.items():
             owner=parse_document(path.read_text(encoding="utf-8"),path.relative_to(ROOT).as_posix())
             module,label=target.split("::")
-            self.assertEqual(owner.id,module)
+            if module.startswith("GMT-") and owner.id != module:
+                aliases=json.loads((ROOT/"application/config/ALIASY_PO_SCALENIACH.json").read_text())["qualified_label_aliases"]
+                self.assertIn({"old_document":module,"old_label":label,"target_document":owner.id,"target_label":label},aliases)
+            else:
+                self.assertEqual(owner.id,module)
             self.assertEqual(sum(l.name==label for l in owner.labels),1)
         self.assertTrue(all(r.target in labels or r.target in expected for r in doc.references))
 
@@ -487,7 +535,7 @@ class ConvexGeometryIntegration(unittest.TestCase):
         for name in ("gwy:thm:surface-area-gauss-pushforward","gwy:thm:discrete-minkowski-existence","gwy:thm:minkowski-area-existence","gwy:thm:smooth-minkowski-equation","gwy:cor:christoffel-equation"):
             self.assertIn(name,labels)
         me=ROOT/"chapters/pl/measure_theory";gmt=ROOT/"chapters/pl/geometric_measure_theory"
-        gmt5=next(gmt.glob("05-*.tex"))
+        gmt5=next(gmt.glob("06-*.tex"))
         expected={"ME-12::thm:tonelli-12":next(me.glob("12-*.tex")),
                   "GMT-05::thm:rademacher-28":gmt5,
                   "GMT-05::thm:lipschitz-area-coarea-28":gmt5,
@@ -496,7 +544,11 @@ class ConvexGeometryIntegration(unittest.TestCase):
         for target,path in expected.items():
             owner=parse_document(path.read_text(encoding="utf-8"),path.relative_to(ROOT).as_posix())
             module,label=target.split("::")
-            self.assertEqual(owner.id,module)
+            if module.startswith("GMT-") and owner.id != module:
+                aliases=json.loads((ROOT/"application/config/ALIASY_PO_SCALENIACH.json").read_text())["qualified_label_aliases"]
+                self.assertIn({"old_document":module,"old_label":label,"target_document":owner.id,"target_label":label},aliases)
+            else:
+                self.assertEqual(owner.id,module)
             self.assertEqual(sum(l.name==label for l in owner.labels),1)
         self.assertTrue(all(r.target in labels or r.target in expected for r in doc.references))
 
@@ -513,7 +565,7 @@ class ConvexGeometryIntegration(unittest.TestCase):
             self.assertIn(name,labels)
         tg=ROOT/"chapters/pl/topological_groups";gmt=ROOT/"chapters/pl/geometric_measure_theory"
         haar=next(tg.glob("07-*.tex"))
-        expected={"GMT-05::thm:graph-area-28":next(gmt.glob("05-*.tex")),
+        expected={"GMT-05::thm:graph-area-28":next(gmt.glob("06-*.tex")),
                   "ME-12::thm:tonelli-12":next((ROOT/"chapters/pl/measure_theory").glob("12-*.tex")),
                   "GRTOP-07::thm:haar-main-23":haar,
                   "GRTOP-07::thm:haar-unique-23":haar}
@@ -521,7 +573,11 @@ class ConvexGeometryIntegration(unittest.TestCase):
         for target,path in expected.items():
             owner=parse_document(path.read_text(encoding="utf-8"),path.relative_to(ROOT).as_posix())
             module,label=target.split("::")
-            self.assertEqual(owner.id,module)
+            if module.startswith("GMT-") and owner.id != module:
+                aliases=json.loads((ROOT/"application/config/ALIASY_PO_SCALENIACH.json").read_text())["qualified_label_aliases"]
+                self.assertIn({"old_document":module,"old_label":label,"target_document":owner.id,"target_label":label},aliases)
+            else:
+                self.assertEqual(owner.id,module)
             self.assertEqual(sum(l.name==label for l in owner.labels),1)
         self.assertTrue(all(r.target in labels or r.target in expected for r in doc.references))
 
@@ -539,12 +595,16 @@ class ConvexGeometryIntegration(unittest.TestCase):
         me=ROOT/"chapters/pl/measure_theory";gmt=ROOT/"chapters/pl/geometric_measure_theory"
         expected={"ME-12::thm:tonelli-12":next(me.glob("12-*.tex")),
                   "ME-13::thm:linear-change-13":next(me.glob("13-*.tex")),
-                  "GMT-05::thm:lipschitz-area-coarea-28":next(gmt.glob("05-*.tex"))}
+                  "GMT-05::thm:lipschitz-area-coarea-28":next(gmt.glob("06-*.tex"))}
         self.assertEqual({r.target for r in doc.references if r.command=="atlasref"},set(expected))
         for target,path in expected.items():
             owner=parse_document(path.read_text(encoding="utf-8"),path.relative_to(ROOT).as_posix())
             module,label=target.split("::")
-            self.assertEqual(owner.id,module)
+            if module.startswith("GMT-") and owner.id != module:
+                aliases=json.loads((ROOT/"application/config/ALIASY_PO_SCALENIACH.json").read_text())["qualified_label_aliases"]
+                self.assertIn({"old_document":module,"old_label":label,"target_document":owner.id,"target_label":label},aliases)
+            else:
+                self.assertEqual(owner.id,module)
             self.assertEqual(sum(l.name==label for l in owner.labels),1)
         self.assertTrue(all(r.target in labels or r.target in expected for r in doc.references))
 
@@ -567,7 +627,11 @@ class ConvexGeometryIntegration(unittest.TestCase):
         for target,path in expected.items():
             owner=parse_document(path.read_text(encoding="utf-8"),path.relative_to(ROOT).as_posix())
             module,label=target.split("::")
-            self.assertEqual(owner.id,module)
+            if module.startswith("GMT-") and owner.id != module:
+                aliases=json.loads((ROOT/"application/config/ALIASY_PO_SCALENIACH.json").read_text())["qualified_label_aliases"]
+                self.assertIn({"old_document":module,"old_label":label,"target_document":owner.id,"target_label":label},aliases)
+            else:
+                self.assertEqual(owner.id,module)
             self.assertEqual(sum(l.name==label for l in owner.labels),1)
         self.assertTrue(all(r.target in labels or r.target in expected for r in doc.references))
 
@@ -592,7 +656,11 @@ class ConvexGeometryIntegration(unittest.TestCase):
         for target,path in expected.items():
             owner=parse_document(path.read_text(encoding="utf-8"),path.relative_to(ROOT).as_posix())
             module,label=target.split("::")
-            self.assertEqual(owner.id,module)
+            if module.startswith("GMT-") and owner.id != module:
+                aliases=json.loads((ROOT/"application/config/ALIASY_PO_SCALENIACH.json").read_text())["qualified_label_aliases"]
+                self.assertIn({"old_document":module,"old_label":label,"target_document":owner.id,"target_label":label},aliases)
+            else:
+                self.assertEqual(owner.id,module)
             self.assertEqual(sum(l.name==label for l in owner.labels),1)
         self.assertTrue(all(r.target in labels or r.target in expected for r in doc.references))
 
@@ -620,7 +688,11 @@ class ConvexGeometryIntegration(unittest.TestCase):
         for target,path in expected.items():
             owner=parse_document(path.read_text(encoding="utf-8"),path.relative_to(ROOT).as_posix())
             module,label=target.split("::")
-            self.assertEqual(owner.id,module)
+            if module.startswith("GMT-") and owner.id != module:
+                aliases=json.loads((ROOT/"application/config/ALIASY_PO_SCALENIACH.json").read_text())["qualified_label_aliases"]
+                self.assertIn({"old_document":module,"old_label":label,"target_document":owner.id,"target_label":label},aliases)
+            else:
+                self.assertEqual(owner.id,module)
             self.assertEqual(sum(l.name==label for l in owner.labels),1)
         self.assertTrue(all(r.target in labels or r.target in expected for r in doc.references))
 
@@ -642,7 +714,11 @@ class ConvexGeometryIntegration(unittest.TestCase):
         for target,path in expected.items():
             owner=parse_document(path.read_text(encoding="utf-8"),path.relative_to(ROOT).as_posix())
             module,label=target.split("::")
-            self.assertEqual(owner.id,module)
+            if module.startswith("GMT-") and owner.id != module:
+                aliases=json.loads((ROOT/"application/config/ALIASY_PO_SCALENIACH.json").read_text())["qualified_label_aliases"]
+                self.assertIn({"old_document":module,"old_label":label,"target_document":owner.id,"target_label":label},aliases)
+            else:
+                self.assertEqual(owner.id,module)
             self.assertEqual(sum(l.name==label for l in owner.labels),1)
         self.assertTrue(all(r.target in labels or r.target in expected for r in doc.references))
 

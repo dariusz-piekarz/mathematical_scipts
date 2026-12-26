@@ -16,13 +16,13 @@ EXPECTED = {
     "ME-01": {"GT-19::def:topog-polskie-borel", "LST-08::def:image-preimage"},
     "ME-02": {"LST-03::def:set-liminf-limsup"},
     "ME-03": {"P1-02::ch:probability"},
-    "ME-04": {"AM1-19::ma1:thm:cantor-properties", "LST-26::def:choice"},
+    "ME-04": {"AM1-20::ma1:thm:cantor-properties", "LST-26::def:choice"},
     "ME-05": {"GT-04::def:topog-iloczyn", "GT-19::def:topog-polskie"},
     "ME-06": {"AM1-08::ma1:def:liminf-limsup"},
     "ME-07": {"P1-05::ch:expectation"},
-    "ME-08": {"AM1-29::ma1:thm:riemann-darboux-equivalence"},
+    "ME-08": {"AM1-30::ma1:thm:riemann-darboux-equivalence"},
     "ME-10": {"GT-05::thm:topog-tietze", "DT-01::lem:cutoffs17"},
-    "ME-11": {"AM1-32::ma1:thm:parameter-differentiation"},
+    "ME-11": {"AM1-33::ma1:thm:parameter-differentiation"},
     "ME-12": {"P1-02::ch:probability"},
     "ME-16": {"FA-12::def:banach12"},
     "ME-17": {"P3-08::ch:girsanov"},
@@ -35,9 +35,9 @@ EXPECTED = {
 
 class RemainingMeasureCrossVolumeLinks(unittest.TestCase):
     def test_canonical_references_and_graph(self):
-        am1_owners = {"AM1-19::ma1:thm:cantor-properties": "AM1-20",
-                      "AM1-29::ma1:thm:riemann-darboux-equivalence": "AM1-30",
-                      "AM1-32::ma1:thm:parameter-differentiation": "AM1-33"}
+        am1_owners = {"AM1-20::ma1:thm:cantor-properties": "AM1-20",
+                      "AM1-30::ma1:thm:riemann-darboux-equivalence": "AM1-30",
+                      "AM1-33::ma1:thm:parameter-differentiation": "AM1-33"}
         required = {(canonical_owner(src), lab, am1_owners.get(lab, canonical_owner(lab.split("::", 1)[0])))
                     for src, labels in EXPECTED.items() for lab in labels}
         self.assertEqual(len(required), 22)

@@ -79,9 +79,9 @@ const local = literal(/const ATLAS_LOCAL_PLOT_ANCHORS=(Object\.freeze\(\{[\s\S]*
 const standalone = literal(/const standalone=(\[[^\n]+?\])\.includes\(id\)/);
 const parts = literal(/const recoveredParts=(\{[^}]+\})\[id\]/);
 assert.equal(local["AM1-20"]["am1_20_takagi.html"], "prz:am1-20-takagi");
-assert.equal(local["GMT-03"]["gmt_03_cantor_iterations_archive.html"], "thm:cantor-dimension-26");
+assert.equal(local["GMT-04"]["gmt_03_cantor_iterations_archive.html"], "thm:cantor-dimension-26");
 for (const id of ["gmt_03_koch.html", "gmt_03_sierpinski.html"])
-    assert.equal(local["GMT-03"][id], "prz:gmt-03-koch-sierpinski");
+    assert.equal(local["GMT-04"][id], "prz:gmt-03-koch-sierpinski");
 const gmk = {
   "GMK-21": ["gmk_21_antipodal_quotient.html", "gmk:fig:klein-eliptyczna-iloraz"],
   "GMK-31": ["dg_13_hyperbolic_models.html", "gmk:fig:hip-modele"],

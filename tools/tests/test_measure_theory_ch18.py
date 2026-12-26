@@ -280,10 +280,16 @@ class TestMeasureTheoryChapter18(unittest.TestCase):
             "ME-16": "measure_theory/16-*.tex",
             "ME-17": "measure_theory/17-*.tex",
             "GMT-02": "geometric_measure_theory/02-*.tex",
+            "GMT-03": "geometric_measure_theory/03-*.tex",
         }
         for code, label in re.findall(r"\\atlasref\{([^{}:]+)::([^{}]+)\}", source):
             with self.subTest(code=code, label=label):
                 self.assertIn(code, atlas_targets)
+                if code == "GMT-02" and label in ("it:thm:stieltjes-generator-decomposition","it:cor:stieltjes-signed-integrability"):
+                    import json
+                    aliases = json.loads((ROOT / "application/config/ALIASY_PO_SCALENIACH.json").read_text())["qualified_label_aliases"]
+                    self.assertIn({"old_document":code,"old_label":label,"target_document":"GMT-03","target_label":label},aliases)
+                    code = "GMT-03"
                 targets = list((ROOT / "chapters/pl").glob(atlas_targets[code]))
                 self.assertEqual(len(targets), 1)
                 self.assertIn(r"\label{" + label + "}", targets[0].read_text(encoding="utf-8"))
