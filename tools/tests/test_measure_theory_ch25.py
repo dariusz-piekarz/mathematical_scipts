@@ -65,11 +65,24 @@ class TestDifferentiationChapter25(unittest.TestCase):
             a,b = Fraction(1,2**(2*n)),Fraction(1,2**n)
             self.assertEqual((a+b)/a,1+2**n)
 
+    def test_maximal_interval_example(self):
+        # On x>1 the maximum average of the indicator of (0,1)
+        # is attained at radius x. All quantities here are exact.
+        for n in range(2, 20):
+            x = Fraction(n, 2) + 1
+            for r in (x-1, x-Fraction(1,2), x, x+1, 2*x):
+                length = max(Fraction(0), min(x+r, 1)-max(x-r, 0))
+                self.assertLessEqual(length/(2*r), 1/(2*x))
+            self.assertEqual(Fraction(1)/(2*x), (min(2*x, 1)-0)/(2*x))
+        for p in (2, 3, 4):
+            exact_lp_power = 1 + Fraction(2, 2**p*(p-1))
+            self.assertLessEqual(exact_lp_power, Fraction(p*2**p*5,p-1))
+
     def test_source(self):
         s = SOURCE.read_text(encoding="utf8")
         labels = re.findall(r"\\label\{([^}]+)\}",s)
         self.assertEqual(len(labels),len(set(labels)))
-        for token in (r"cor:lebesgue-density-25",r"lem:relative-maximal-25",
+        for token in (r"cor:lebesgue-density-25",r"thm:gmt02-maximal-strong",r"ex:gmt02-maximal-not-l1",r"lem:relative-maximal-25",
                       r"thm:relative-lebesgue-25",r"thm:relative-radon-25",r"cor:relative-signed-25",
                       r"r_n\uparrow r",r"\mu(S^c)=0",r"\nu_s(K^c)<\varepsilon"):
             self.assertIn(token,s)
