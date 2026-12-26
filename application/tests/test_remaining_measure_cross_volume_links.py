@@ -29,7 +29,7 @@ EXPECTED = {
     "ME-19": {"P4-01::ch:eksperyment"},
     "ME-24": {"LA-12::thm:lin12-cauchy-schwarz"},
     "GMT-16": {'ME-16::thm:complete-measures-16', 'RTPC-27::rtpc:ch:vector-measures-comparison', 'PDE-07::sec:pde7-def', 'ME-21::thm:riesz-complex-21', 'RTPC-03::ma1:thm:bv-banach', 'DT-03::def:distribution19', 'PDE-07::def:pde7-derivative', 'ME-16::it:thm:stieltjes-signed-bv', 'PDE-09::def:pde9-Wkp', 'ME-18::thm:RN-sigfin-18', 'ME-17::ex:cantor-measure-17'},
-    "GMT-17": {'RTPC-16::rtpc:def:pfeffer-r', 'RTPC-28::rtpc:ex:BV-gradient-polar', 'DG-11::ch:metryka-riemannowska', 'RTPC-27::rtpc:ch:vector-measures-comparison'},
+    "GMT-18": {'RTPC-16::rtpc:def:pfeffer-r', 'RTPC-28::rtpc:ex:BV-gradient-polar', 'DG-11::ch:metryka-riemannowska', 'RTPC-27::rtpc:ch:vector-measures-comparison'},
     "GMT-15": {"FA-13::thm:riesz-hilbert13", "GRTOP-07::thm:haar-main-23"},
 }
 
