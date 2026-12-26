@@ -1,0 +1,3 @@
+# GMET08 — odbiór techniczny
+
+Dokładne źródło produkcyjne 146832202c0fb88035dc75319bd24c1fe2b6a393, blob 292cc769c9c84ec3aa7307e5b3c70251e7d7e5ec. Dedykowane Metric geometry book 52022405540 SUCCESS, canonical 52022405571 SUCCESS, notation 52022405495 SUCCESS, router1/3 52022405791 SUCCESS, pełna aplikacja 52022405678 SUCCESS. Artefakt GMET-PDF 17940537556, ZIP SHA256 e98d8495654f10301895390b9b83cb94bca65371cb64a1f87f1149eed5ac9825 zgodny z metadanymi. PDF SHA256 8da36ffbf17322043e91ba85f6794f746339ef03dd9addfb8b0a77729eabb952, 58 stron, 129 linków wszystkie poprawne, 42 zakładki, strony fizyczne 54–58 wyrenderowane i obejrzane, log bez przepełnień, niezdefiniowanych odsyłaczy i zdublowanych kotwic. Nie ponawiano zamkniętych audytów matematycznych.
