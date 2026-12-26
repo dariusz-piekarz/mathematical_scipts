@@ -1,0 +1,1991 @@
+\chapter{Grafy Cayleya, działania na drzewach i teoria Bassa--Serre'a}
+\label{ch:tg-bass-serre}
+
+Po rozważaniach o kodowaniu rozmaitości wracamy do grafów jako
+jednowymiarowych kompleksów CW, również nieskończonych. Niektóre z nich,
+jak graf Cayleya grupy względem skończonego zbioru generatorów,
+są lokalnie skończone: każdy wierzchołek ma skończony stopień.
+Natomiast drzewa pojawiające się w teorii Bassa--Serre'a mogą
+mieć wierzchołki nieskończonego stopnia. Grafy nieskończone
+występują naturalnie jako nakrycia kompleksów oraz przestrzenie,
+na których działają grupy. Działania na drzewach pozwalają
+odczytywać rozkłady grup fundamentalnych, a następnie rozkłady rozmaitości.
+
+\section{Grafy Cayleya i prezentacje grup}
+\label{sec:tg-cayley}
+
+\begin{definicja}[Graf Cayleya]
+Niech $G$ będzie grupą, a $S\subseteq G\setminus\{1\}$
+skończonym, symetrycznym zbiorem, czyli $S=S^{-1}$.
+\emph{Grafem Cayleya} $\operatorname{Cay}(G,S)$ nazywamy graf,
+którego zbiorem wierzchołków jest $G$, a krawędzie łączą
+$g$ z $gs$ dla wszystkich $g\in G$ i $s\in S$.
+Każdą nieorientowaną krawędź $\{g,gs\}$ liczymy jednokrotnie,
+także gdy $s=s^{-1}$. Ponieważ $1\notin S$,
+graf nie ma pętli, a skracanie w grupie pokazuje,
+że różne elementy $S$ dają różnych sąsiadów $g$.
+Stopień każdego wierzchołka wynosi więc $|S|$.
+Lewa translacja $L_h:g\mapsto hg$ jest automorfizmem
+zachowującym etykiety: krawędź $g\to gs$ przechodzi
+na $hg\to(hg)s$, a odwrotnością jest $L_{h^{-1}}$.
+Gdy potrzebujemy zachować pełną informację o generatorach,
+rozpatrujemy graf skierowany z łukami $g\to gs$
+etykietowanymi przez $s$. W niezorientowanym grafie
+utożsamiamy łuk $(g,s)$ z łukiem $(gs,s^{-1})$.
+\end{definicja}
+
+\begin{stwierdzenie}
+Niech $G$ będzie grupą, a $S\subseteq G\setminus\{1\}$
+skończonym zbiorem symetrycznym. Graf $\operatorname{Cay}(G,S)$
+jest spójny wtedy i tylko wtedy, gdy $S$ generuje $G$.
+\end{stwierdzenie}
+\begin{proof}
+Jeżeli $S$ generuje $G$, to dla dowolnego $g\in G$ istnieje
+rozkład $g=s_1\cdots s_k$, gdzie $s_i\in S$. Kolejne
+wierzchołki $1,s_1,s_1s_2,\ldots,g$ tworzą spacer od
+jedności do $g$. Ponieważ z każdego $g$ otrzymujemy
+spacer do $h$ przez translację spaceru od $1$ do
+$g^{-1}h$, graf jest spójny. Odwrotnie, jeżeli istnieje
+spacer $1=g_0,g_1,\ldots,g_k=g$, to dla każdego $i$
+z definicji krawędzi $g_{i-1}^{-1}g_i\in S$.
+Po wymnożeniu równości dostajemy
+$g=(g_0^{-1}g_1)\cdots(g_{k-1}^{-1}g_k)$, a więc
+każdy element należy do podgrupy generowanej przez $S$.
+\end{proof}
+
+\begin{przyklad}[Trzy rodziny grafów Cayleya]
+Dla $G=\mathbb Z$ i $S=\{-1,1\}$ otrzymujemy
+nieskończoną prostą, z wierzchołkami oznaczonymi liczbami całkowitymi.
+Dla $G=\mathbb Z/n\mathbb Z$, $n\ge3$, oraz $S=\{-1,1\}$
+otrzymujemy cykl $C_n$. Dla $G=\mathbb Z^2$ i
+$S=\{(\pm1,0),(0,\pm1)\}$ powstaje kwadratowa sieć
+płaszczyzny. W dwóch ostatnich przykładach odczytujemy
+z etykietowanych zamkniętych spacerów odpowiednio relację $a^n=1$ i przemienność
+generatorów odpowiadających przesunięciom poziomym
+oraz pionowym.
+\end{przyklad}
+
+\begin{center}
+\begin{tikzpicture}[line cap=round,>=Stealth,scale=.94]
+ \foreach \x in {-2,-1,0,1,2} {
+   \node[tgBlueVertex,minimum size=4mm,inner sep=0pt] (z\x) at (\x*.82,0) {};
+   \node[font=\scriptsize,text=tgNavy] at (\x*.82,-.48) {$\x$};
+ }
+ \draw[tgEdge] (z-2)--(z-1)--(z0)--(z1)--(z2);
+ \draw[tgEdge,dashed] (-2.25,0)--(z-2.west) (z2.east)--(2.25,0);
+ \node[font=\small,text=tgNavy] at (0,.62) {$\operatorname{Cay}(\mathbb Z,\{\pm1\})$};
+ \begin{scope}[shift={(4.95,0)}]
+  \foreach \a in {0,60,...,300} {
+    \node[tgTealVertex,minimum size=4mm,inner sep=0pt] (c\a) at (\a:1.02) {};
+    \node[font=\scriptsize,text=tgNavy] at (\a:1.52) {$\pgfmathparse{int(\a/60)}\pgfmathresult$};
+  }
+  \foreach \a [evaluate=\a as \b using {int(mod(\a+60,360))}] in {0,60,...,300} {
+    \draw[tgTree] (c\a)--(c\b);
+  }
+  \node[font=\small,text=tgNavy] at (0,-1.96) {$\operatorname{Cay}(\mathbb Z/6\mathbb Z,\{\pm1\})$};
+ \end{scope}
+\end{tikzpicture}
+\end{center}
+
+\begin{twierdzenie}[Graf Cayleya grupy wolnej]
+\label{thm:gw-free-group-cayley-tree}
+Niech $F_r$, $r\ge1$, będzie grupą wolną
+z ustaloną wolną bazą $a_1,\ldots,a_r$, a $S=\{a_1^{\pm1},\ldots,a_r^{\pm1}\}$.
+Wtedy $\operatorname{Cay}(F_r,S)$ jest drzewem,
+a każdy jego wierzchołek ma stopień $2r$
+(również dla $r=1$, gdy otrzymujemy prostą).
+\end{twierdzenie}
+\begin{proof}
+Z poprzedniego stwierdzenia graf jest spójny. Gdyby istniał
+cykl prosty $g_0,g_1,\ldots,g_k=g_0$, $k\ge3$, to
+kolejne etykiety krawędzi dawałyby relację
+$s_1\cdots s_k=1$ w $F_r$. Ponieważ cykl nie zawraca
+natychmiast tą samą krawędzią, słowo nie zawiera sąsiedniej
+pary $a_i a_i^{-1}$ ani $a_i^{-1}a_i$; jest więc słowem
+zredukowanym i niepustym. W grupie wolnej słowo takie
+nie reprezentuje jedności (por. definicję grupy wolnej
+w rozdziale \ref{ch:tg-topology}), co daje sprzeczność.
+Spójny graf bez cykli jest drzewem. Dla każdego
+$r\ge1$ różne generatory i ich odwrotności
+dają $2r$ różnych sąsiadów wierzchołka,
+gdyż w wolnej grupie żaden z tych elementów
+nie jest równy innemu.
+\end{proof}
+
+\section{Metryka słowna i działania izometryczne}
+\label{sec:gw-cayley-word-metric}
+
+Do grafu Cayleya możemy zastosować
+konstrukcję grafu metrycznego
+z rozdziału \ref{ch:gw-metric-trees}.
+Każdej krawędzi przypiszemy długość jeden.
+Wówczas odległości między wierzchołkami
+odczytujemy bezpośrednio z zapisów elementów
+grupy jako iloczynów generatorów.
+
+\begin{definicja}[Długość słowna i metryka słowna]
+\label{def:gw-word-length}
+Niech $G$ będzie grupą, a $S$ jej skończonym
+symetrycznym zbiorem generatorów, niezawierającym
+jedności. Dla $g\in G$ określamy
+\[
+ |g|_S=\min\{k\in\mathbb N_0:
+ g=s_1\cdots s_k,\ s_i\in S\}.
+\]
+Iloczyn pusty oznacza jedność.
+Metryką słowną względem $S$ nazywamy
+odwzorowanie
+\[
+ d_S\colon G\times G\to[0,\infty),\qquad
+ d_S(g,h)=|g^{-1}h|_S.
+\]
+\end{definicja}
+
+\begin{stwierdzenie}[Własności i interpretacja metryki słownej]
+\label{prop:gw-word-metric}
+Odwzorowanie $d_S$ jest metryką
+niezmienniczą względem lewych translacji.
+Jest to metryka grafowa grafu Cayleya
+oraz ograniczenie jego metryki długościowej
+do zbioru wierzchołków.
+Każda kula o skończonym promieniu
+w $(G,d_S)$ jest skończona.
+\end{stwierdzenie}
+\begin{proof}
+Z założenia o generatorach zbiór,
+w którym obliczamy minimum, jest niepusty.
+Zbiór liczb naturalnych z zerem
+jest dobrze uporządkowany, więc minimum
+jest osiągane. Długość $|g|_S$ jest
+nieujemna i znika dokładnie wtedy,
+gdy $g=1$. Odwrócenie słowa zmienia
+kolejność jego liter i zastępuje
+każdą literę przez jej odwrotność,
+która należy do $S$. Otrzymujemy
+$|g^{-1}|_S\le |g|_S$,
+a zamiana $g$ z $g^{-1}$ daje równość.
+Złączenie dwóch słów minimalnej długości
+reprezentujących $g,h$ daje słowo
+reprezentujące $gh$, więc
+$|gh|_S\le |g|_S+|h|_S$.
+Z tych trzech własności wynikają
+niezdegenerowanie, symetria
+i nierówność trójkąta dla $d_S$;
+w ostatnim przypadku używamy rozkładu
+$g^{-1}k=(g^{-1}h)(h^{-1}k)$.
+
+Dla $a,g,h\in G$ mamy
+\[
+ d_S(ag,ah)=|g^{-1}a^{-1}ah|_S=d_S(g,h).
+\]
+Każde słowo długości $k$ reprezentujące
+$g^{-1}h$ wyznacza spacer od $g$ do $h$
+o $k$ krawędziach. Odwrotnie, z takiego
+spaceru odczytujemy słowo długości $k$:
+dla kolejnych wierzchołków $g_i$ bierzemy
+$s_i=g_{i-1}^{-1}g_i\in S$.
+Minimum długości spaceru jest więc
+dokładnie $d_S(g,h)$.
+Jeśli krawędzie mają długość jeden,
+odległość dwóch wierzchołków w realizacji
+metrycznej jest tą samą liczbą, zgodnie
+z definicją \ref{def:gw-metric-graph}.
+
+Dla $R\ge0$ element kuli domkniętej
+o środku $1$ i promieniu $R$ ma
+reprezentację przez nie więcej niż
+$\lfloor R\rfloor$ liter. Zbiór takich
+słów jest skończony: dla $S\ne\varnothing$
+ich liczba nie przekracza
+$\sum_{k=0}^{\lfloor R\rfloor}|S|^k$.
+Jeżeli $S=\varnothing$, grupa jest
+trywialna. Lewa translacja przenosi kulę
+o środku $1$ na kulę o dowolnym środku.
+\end{proof}
+
+\begin{stwierdzenie}[Zmiana skończonego zbioru generatorów]
+\label{prop:gw-word-metric-equivalent}
+Jeżeli $S$ i $Q$ są dwoma skończonymi
+symetrycznymi zbiorami generatorów
+nietrywialnej grupy $G$, niezawierającymi
+jedności, to istnieje $C\ge1$ takie, że
+dla wszystkich $g,h\in G$
+\[
+ C^{-1}d_S(g,h)\le d_Q(g,h)\le C d_S(g,h).
+\]
+W szczególności identyczność
+$(G,d_S)\to(G,d_Q)$ jest odwzorowaniem
+bi-Lipschitzowskim.
+\end{stwierdzenie}
+\begin{proof}
+Niech
+$A=\max_{s\in S}|s|_Q$ i
+$B=\max_{q\in Q}|q|_S$.
+Oba zbiory są skończone i niepuste,
+a ich elementy są dodatnimi
+liczbami całkowitymi. Dla dowolnego
+$g\in G$ wybieramy słowo
+$g=s_1\cdots s_k$ minimalnej długości
+w alfabecie $S$. Zastępując każdą literę
+słowem minimalnej długości w alfabecie $Q$
+otrzymujemy zapis długości co najwyżej $Ak$.
+Zatem $|g|_Q\le A|g|_S$.
+Analogicznie $|g|_S\le B|g|_Q$.
+Wybierając $C=\max(A,B)$
+i podstawiając $g^{-1}h$ za $g$,
+otrzymujemy żądane nierówności.
+\end{proof}
+
+\begin{przyklad}[Trzy metryki słowne]
+\label{ex:gw-word-metric}
+Na $\mathbb Z$ z generatorem $1$
+i jego odwrotnością $-1$ mamy
+$d_{\{-1,1\}}(m,n)=|m-n|$:
+przejście o jeden krok zmienia liczbę
+o jeden, a ciąg kroków w odpowiednim
+kierunku realizuje tę odległość.
+Jeżeli dodatkowo dopuszczamy kroki
+$\pm3$, to $d_{\{-3,-1,1,3\}}(0,3)=1$
+zamiast $3$, ale dla dowolnych $m,n$
+\[
+ \tfrac13|m-n|\le
+ d_{\{-3,-1,1,3\}}(m,n)\le |m-n|.
+\]
+Wynika to z poprzedniego stwierdzenia
+z $A=1$ oraz $B=3$.
+
+Na $\mathbb Z^2$ z generującym zbiorem
+$S=\{(\pm1,0),(0,\pm1)\}$ mamy
+\[
+ d_S((m,n),(k,l))=|m-k|+|n-l|.
+\]
+Każda krawędź zmienia dokładnie jedną
+współrzędną o jeden, więc co najmniej
+tyle kroków jest koniecznych. Najpierw
+zmieniając pierwszą współrzędną,
+a następnie drugą, otrzymujemy spacer
+o dokładnie tej długości.
+\end{przyklad}
+
+\begin{przyklad}[Prawa translacja nie musi być izometrią]
+\label{ex:gw-word-right-translation}
+Niech $G=F_2$ będzie grupą wolną
+o bazie $a,b$ i niech
+$S=\{a,a^{-1},b,b^{-1}\}$. Mamy
+$d_S(1,a)=1$. Po prawej translacji
+przez $b$ otrzymujemy
+$d_S(b,ab)=|b^{-1}ab|_S=3$,
+gdyż słowo $b^{-1}ab$ jest zredukowane.
+Zatem ta prawa translacja nie jest
+izometrią. Lewa translacja przez $b$
+nadal jest izometrią, zgodnie ze
+stwierdzeniem \ref{prop:gw-word-metric}.
+\end{przyklad}
+
+\begin{uwaga}[Działanie na realizacji metrycznej]
+Lewa translacja działa również przez
+izometrie na całej realizacji grafu
+Cayleya z jednostkowymi krawędziami:
+przedłużamy ją liniowo po każdej
+krawędzi. Zachowuje długości dróg,
+a jej odwrotność jest takiego samego
+rodzaju, zatem zachowuje infimum
+długości dróg między dowolnymi punktami.
+Działanie jest swobodne na wierzchołkach,
+ale może odwracać krawędź: jeżeli
+$s\in S$ ma rząd dwa, lewa translacja
+przez $gsg^{-1}$ zamienia wierzchołki
+$g,gs$. Po podziale barycentrycznym
+krawędzi każda nowa krawędź łączy
+wierzchołek pierwotny ze środkiem
+krawędzi; oba typy są zachowywane
+przez działanie, więc nie ma inwersji.
+Nie musi już ono być swobodne na
+wszystkich wierzchołkach podziału,
+ponieważ taki odwracający element
+ustala środek dawnej krawędzi.
+\end{uwaga}
+
+\section{Działania grup na drzewach i ilorazy}
+\label{sec:tg-tree-actions}
+
+\begin{definicja}[Działanie bez inwersji]
+Niech grupa $G$ działa przez automorfizmy na drzewie $T$.
+Mówimy, że działanie jest \emph{bez inwersji}, jeżeli
+żaden element $g\in G$ nie zamienia końców krawędzi,
+pozostawiając tę krawędź jako zbiór niezmienniczy.
+Stabilizatorem wierzchołka $v$ jest
+$G_v=\{g\in G:gv=v\}$, a krawędzi $e$ stabilizator
+$G_e=\{g\in G:ge=e\}$. Przy działaniu bez inwersji
+dla krawędzi o końcach $v,w$ zachodzi
+$G_e=G_v\cap G_w$: stabilizacja krawędzi wymusza
+ustalenie obu końców, a ustalenie końców ustala
+ich jedyną krawędź w drzewie.
+\end{definicja}
+
+\begin{stwierdzenie}[Wolne działania na drzewach]
+Niech grupa $G$ działa swobodnie na wierzchołkach
+niepustego drzewa $T$ i bez inwersji, przez automorfizmy grafu.
+Realizacje grafów wyposażamy w topologię kompleksów CW,
+także przy nieskończonych stopniach wierzchołków. Wtedy odwzorowanie
+$T\to G\backslash T$ jest nakryciem grafów, $T$ jest
+nakryciem uniwersalnym ilorazu, a grupa $G$ jest wolna.
+Jeżeli iloraz jest skończonym grafem spójnym z $v$
+wierzchołkami i $e$ krawędziami, to $G\cong F_{e-v+1}$.
+\end{stwierdzenie}
+\begin{proof}
+Niech $q:T\to G\backslash T$ będzie odwzorowaniem
+ilorazowym. Wierzchołki ilorazu to orbity wierzchołków,
+a zorientowane krawędzie to orbity zorientowanych
+krawędzi $T$. Odwrócenie orientacji indukuje
+inwolucję bez punktów stałych na tych orbitach:
+gdyby $e$ i $\bar e$ leżały w jednej orbicie,
+pewien element grupy odwracałby krawędź.
+Początek i koniec są dobrze określone jako orbity
+odpowiednich końców. Ustalmy wierzchołek $v\in T$.
+Dla dowolnej zorientowanej półkrawędzi ilorazu
+rozpoczynającej się w $q(v)$ wybierzmy jej
+reprezentanta $e$ o początku $gv$ dla pewnego
+$g\in G$. Wtedy półkrawędź $g^{-1}e$
+rozpoczyna się w $v$ i ma żądany obraz.
+To dowodzi surjektywności odwzorowania gwiazd.
+
+Gdy dwie półkrawędzie $e_1,e_2$ o początku $v$
+mają ten sam obraz, istnieje $g\in G$,
+który przenosi jedną na drugą. Automorfizm zachowuje początek zorientowanej
+półkrawędzi, więc $gv=v$, a swoboda działania
+na wierzchołkach wymusza $g=1$ i $e_1=e_2$.
+Założenie braku inwersji było potrzebne wcześniej,
+aby odwrócone półkrawędzie wyznaczały różne orbity.
+Gwiazdy odwzorowują się więc bijektywnie.
+W realizacji CW wybieramy po jednej orientacji
+każdej krawędzi ilorazu i orientujemy krawędzie $T$
+zgodnie z jej podniesieniami. Na odcinkach
+parametryzujących krawędzie działanie grupy
+przedłużamy liniowo; zachowuje ono parametr
+w wybranej orientacji. Odwzorowanie $q$ jest
+liniowe na każdej krawędzi i ciągłe w topologii CW.
+Otwarte gwiazdy z ramionami krótszymi niż połowa
+krawędzi są równomiernie nakryte: ich przeciwobrazy
+są rozłącznymi gwiazdami, a bijekcja ramion daje
+homeomorfizm każdej z nich na gwiazdę bazową.
+Nawet przy nieskończonej liczbie ramion ciągłość
+w obie strony wynika z topologii CW, w której
+otwartość sprawdza się na każdej domkniętej krawędzi.
+Wnętrza krawędzi są również równomiernie nakryte.
+
+Drzewo jest spójne i po prostu spójne: każda pętla
+ma zwarty obraz, a zwarty podzbiór kompleksu CW
+jest zawarty w skończonym podkompleksie
+(standardowa własność kompleksów CW).
+Skończenie wiele krawędzi drzewa można zawrzeć
+w skończonym poddrzewie, dołączając jedyne drogi
+do ustalonego korzenia. Takie poddrzewo jest
+kontraktowalne przez kolejne usuwanie liści
+(por. dowód twierdzenia \ref{thm:tg-wedge}).
+Zatem każda pętla jest ściągalna, a $q$ jest
+nakryciem uniwersalnym.
+
+Grupa przekształceń pokładowych tego nakrycia
+jest dokładnie $G$: zawiera ona dane działanie,
+a każde przekształcenie pokładowe jest jednoznacznie
+wyznaczone obrazem jednego wierzchołka: dwa takie
+przekształcenia zgodne w punkcie bazowym są
+podniesieniami tego samego odwzorowania $q$,
+więc z jednoznaczności podniesienia dróg i spójności
+drogowej drzewa są zgodne wszędzie.
+Ponieważ wierzchołki w tym samym włóknie
+stanowią jedną orbitę $G$, taki obraz można
+zrealizować odpowiednim elementem $G$.
+Stosując standardowe twierdzenie o przekształceniach
+pokładowych nakrycia uniwersalnego, dostajemy
+$G\cong\pi_1(|G\backslash T|)$.
+Można jawnie ustalić konwencję tego izomorfizmu:
+ustalmy $v_0\in T$ i pętlę $\alpha$ w ilorazie
+o punkcie bazowym $q(v_0)$. Jej podniesienie
+od $v_0$ kończy się w $g_\alpha v_0$ dla jedynego
+$g_\alpha\in G$. Podniesienie drugiej pętli $\beta$
+od $g_\alpha v_0$ jest lewą translacją przez
+$g_\alpha$ jej podniesienia od $v_0$; kończy się
+więc w $g_\alpha g_\beta v_0$. Dla konkatenacji
+od lewej do prawej mamy
+$g_{\alpha\beta}=g_\alpha g_\beta$.
+Niezmienniczość względem homotopii wynika
+z własności podnoszenia homotopii. Surjektywność
+wynika z istnienia drogi od $v_0$ do $gv_0$,
+a iniektywność z prostej spójności $T$:
+gdy $g_\alpha=1$, podniesienie jest pętlą,
+której kontrakcja rzutuje się na kontrakcję $\alpha$.
+Grupa fundamentalna spójnego grafu jest wolna
+również w przypadku nieskończonym. Istotnie,
+wybieramy drzewo rozpinające (istnieje na mocy
+lematu Zorna, stosowanego do lasów zawierających
+wszystkie wierzchołki grafu, uporządkowanych
+przez inkluzję krawędzi: suma łańcucha lasów
+nie zawiera cyklu, gdyż cykl ma skończenie wiele
+krawędzi. Maksymalny las musi być spójny, ponieważ
+w przeciwnym razie można dodać krawędź łączącą
+dwie różne składowe, korzystając ze spójności grafu). Wybieramy jedną orientację każdej
+krawędzi spoza drzewa. Generatory to pętle od
+korzenia po drzewie do początku takiej krawędzi,
+przez nią i z powrotem po drzewie.
+Każda pętla i każda homotopia pętli ma obraz
+zawarty w skończonym podkompleksie CW.
+Dołączając do niego skończenie wiele dróg drzewowych
+od korzenia do jego wierzchołków, otrzymujemy
+skończony spójny graf, którego część drzewowa jest
+drzewem rozpinającym. Twierdzenie
+\ref{thm:tg-free-pi1} dowodzi zarówno generowania,
+jak i braku relacji między wybranymi generatorami:
+każda ewentualna relacja miałaby homotopię
+w takim skończonym grafie. Dla skończonego ilorazu
+liczba generatorów wynosi $e-v+1$.
+\end{proof}
+
+\section{Grafy grup i twierdzenie van Kampena}
+\label{sec:tg-graphs-of-groups}
+
+\begin{definicja}[Graf grup]
+Niech $\Gamma$ będzie niepustym spójnym grafem, którego każdą
+krawędź rozpatrujemy w dwóch przeciwnych orientacjach
+$e$ oraz $\bar e$. \emph{Graf grup} składa się z grup
+$G_v$ przypisanych wierzchołkom, grup $G_e=G_{\bar e}$
+przypisanych krawędziom oraz monomorfizmów
+$\iota_{e,-}:G_e\hookrightarrow G_{o(e)}$ i
+$\iota_{e,+}:G_e\hookrightarrow G_{t(e)}$.
+Zmiana orientacji krawędzi wymienia oba monomorfizmy:
+$\iota_{\bar e,-}=\iota_{e,+}$ oraz
+$\iota_{\bar e,+}=\iota_{e,-}$.
+\end{definicja}
+
+\begin{definicja}[Grupa fundamentalna grafu grup]
+Ustalmy drzewo rozpinające $D$ grafu $\Gamma$.
+Grupę fundamentalną grafu grup względem $D$
+definiujemy przez prezentację
+\[
+ \left\langle *_{v\in V(\Gamma)}G_v,\ t_e
+ \ \middle|\
+ \begin{array}{l}
+ t_{\bar e}=t_e^{-1},\\
+ t_e=1\quad(e\in D),\\
+ t_e\iota_{e,-}(c)t_e^{-1}=\iota_{e,+}(c)
+       \quad(c\in G_e)
+ \end{array}\right\rangle .
+\]
+Oznacza to iloraz iloczynu wolnego grup
+wierzchołkowych i grupy wolnej na literach
+$t_e$ przez podgrupę normalną generowaną
+przez wypisane relacje. W szczególności zachowujemy
+wszystkie relacje wewnętrzne grup wierzchołkowych.
+Wybór jednej orientacji krawędzi pozwala usunąć
+litery $t_{\bar e}$; relacje dla krawędzi drzewa
+utożsamiają oba obrazy grupy krawędziowej.
+Niezależność typu izomorfizmu od $D$ oraz
+iniektywność naturalnych homomorfizmów
+grup wierzchołkowych wykażemy poniżej
+za pomocą postaci normalnej dróg.
+\end{definicja}
+
+\subsection{Grupoid dróg i postać normalna}
+\label{sec:gw-bass-normal-form}
+
+Dla grafu grup $\mathcal G$ wprowadzimy
+grupoid, w którym obiektami są wierzchołki
+grafu bazowego $\Gamma$. Znaczenie grupoidu
+jest tu następujące: każda droga ze
+współczynnikami ma źródło i cel, drogi
+składamy tylko przy zgodnych końcach,
+a każda droga ma odwrotność.
+Zapis iloczynu oznacza przechodzenie
+od lewej do prawej.
+
+\begin{definicja}[Drogi ze współczynnikami]
+\label{def:gw-bass-path}
+Dla skierowanej krawędzi $e$ oznaczmy
+przez $s_e$ formalny symbol drogi
+od $o(e)$ do $t(e)$.
+Droga ze współczynnikami jest słowem
+\[
+ a_0 s_{e_1}a_1\cdots s_{e_k}a_k,
+\]
+gdzie $(e_1,\ldots,e_k)$ jest drogą
+krawędziową (dopuszczamy nawroty)
+o kolejnych wierzchołkach $v_0,\ldots,v_k$,
+a $a_i\in G_{v_i}$. Dla $k=0$ słowo
+składa się z elementu grupy wierzchołkowej.
+Składamy zgodne słowa przez konkatenację
+i mnożenie sąsiednich współczynników
+w tej samej grupie. Wprowadzamy relacje
+\[
+ s_{\bar e}=s_e^{-1},\qquad
+ \iota_{e,-}(c)s_e=s_e\iota_{e,+}(c)
+ \quad(c\in G_e)
+\]
+oraz relacje grup wierzchołkowych.
+Zbiór klas słów z tymi relacjami tworzy
+grupoid $\mathcal P$.
+Jego przestrzeń morfizmów z $v$ do $w$
+oznaczamy $\mathcal P(v,w)$.
+\end{definicja}
+
+Relacje nie zmieniają końców drogi.
+Odwrotność powstaje przez odwrócenie
+kolejności liter, zastąpienie $s_e$
+przez $s_{\bar e}$ i odwrócenie
+współczynników w ich grupach.
+Konkatenacja jest łączna i zachowuje
+relacje; element neutralny w wierzchołku
+$v$ to klasa $1\in G_v$.
+
+Dla każdej skierowanej krawędzi $e$
+wybierzmy zbiór $R_e$ przedstawicieli
+lewych klas bocznych grupy
+$\iota_{e,-}(G_e)$ w $G_{o(e)}$,
+z przedstawicielem $1$ dla samej podgrupy.
+Każdy element $a\in G_{o(e)}$ ma wówczas
+jednoznaczny zapis
+$a=r\iota_{e,-}(c)$ z $r\in R_e$, $c\in G_e$,
+gdyż $\iota_{e,-}$ jest monomorfizmem.
+
+\begin{twierdzenie}[Postać normalna drogi]
+\label{thm:gw-bass-normal-form}
+Każda klasa drogi w $\mathcal P(v,w)$
+ma dokładnie jednego przedstawiciela postaci
+\[
+ r_1s_{e_1}r_2s_{e_2}\cdots r_ks_{e_k}a,
+\]
+gdzie $r_i\in R_{e_i}$, $a\in G_w$,
+a jeśli $e_{i+1}=\bar e_i$, to
+$r_{i+1}\ne1$. Dopuszczamy $k=0$
+i wtedy $v=w$. W szczególności
+$G_v\to\mathcal P(v,v)$ jest iniekcją.
+\end{twierdzenie}
+\begin{proof}
+Ustalamy początek $v$ i bierzemy
+formalny zbiór wszystkich zapisów
+spełniających warunki tezy, o początku $v$.
+Każdy zapis ma końcowy współczynnik
+$a$ w grupie końcowego wierzchołka.
+Przedłużenie zapisu o element $b$
+tej grupy zastępuje $a$ przez $ab$.
+
+Przedłużenie o krawędź $s_e$ z tego
+wierzchołka wykonujemy następująco.
+Rozkładamy $a=r\iota_{e,-}(c)$.
+Jeśli zapis nie kończy się krawędzią
+$\bar e$ lub $r\ne1$, zastępujemy
+końcowy współczynnik przez
+$r s_e\iota_{e,+}(c)$.
+Jeśli ostatnia krawędź to $\bar e$
+i $r=1$, zapis ma końcówkę
+$r_k s_{\bar e}\iota_{e,-}(c)$;
+wraz z nowym $s_e$ zastępujemy
+ją przez $r_k\iota_{e,+}(c)$.
+Obie operacje wynikają z relacji
+grupoidu. W drugim przypadku znikają
+dwie przeciwne krawędzie, a pozostałe
+wcześniejsze przedstawiciele zachowują
+warunki postaci normalnej.
+
+Czytając dowolne słowo od lewej do
+prawej i rozpoczynając od zapisu $1$
+w punkcie $v$, uzyskujemy postać
+normalną równoważną temu słowu.
+Aby wykazać jednoznaczność,
+sprawdzimy zgodność operacji z
+relacjami grupoidu.
+
+Mnożenie końcowego współczynnika
+przez $b$, a następnie przez $d$,
+jest tym samym co mnożenie przez $bd$,
+na mocy łączności grupy wierzchołkowej.
+Przedłużenia o $s_e$ i $s_{\bar e}$
+są wzajemnie odwrotne. Jeżeli przy
+pierwszym przedłużaniu nie nastąpiło
+skrócenie, nowy współczynnik
+$\iota_{e,+}(c)$ należy do podgrupy
+dla krawędzi $\bar e$ i ma
+przedstawiciela $1$. Drugie
+przedłużenie skraca obie krawędzie,
+przywracając $r\iota_{e,-}(c)=a$.
+Jeżeli przy pierwszym przedłużaniu
+nastąpiło skrócenie, nowy współczynnik
+jest równy $r_k\iota_{e,+}(c)$,
+a $r_k\in R_{\bar e}$. Przedłużenie
+o $s_{\bar e}$ przywraca
+$r_ks_{\bar e}\iota_{e,-}(c)$:
+nie może nastąpić kolejne skrócenie,
+bo gdyby wcześniejsza krawędź była
+równa $e$ i $r_k=1$, pierwotny zapis
+nie byłby normalny.
+W ten sam sposób otrzymujemy odwrotność
+w przeciwnej kolejności.
+
+Sprawdzamy jeszcze relację
+$\iota_{e,-}(c)s_e=s_e\iota_{e,+}(c)$.
+Jeśli współczynnik końcowy jest
+$a=r\iota_{e,-}(b)$, to po pomnożeniu
+przez $\iota_{e,-}(c)$ jego przedstawiciel
+pozostaje równy $r$, a element grupy
+krawędziowej zmienia się na $bc$.
+Decyzja o skróceniu zależy tylko od
+$r$ i ostatniej krawędzi, więc jest
+taka sama w obu przypadkach.
+Nowy współczynnik jest w obu ścieżkach
+rachunku pomnożony przez
+$\iota_{e,+}(c)$ po prawej, ponieważ
+$\iota_{e,+}(bc)=\iota_{e,+}(b)\iota_{e,+}(c)$.
+Wyniki są zatem identyczne.
+
+Każde zastąpienie fragmentu słowa
+przez drugą stronę relacji pozostawia
+więc wynik normalizacji niezmieniony:
+normalizujemy ten sam prefiks, stosujemy
+sprawdzone operacje, a następnie
+ten sam sufiks.
+Normalizacja słowa znajdującego się
+już w postaci normalnej przywraca
+dokładnie to słowo. Dwa równoważne
+zapisy normalne muszą więc być równe.
+Zapisy bez krawędzi reprezentujące
+różne elementy $G_v$ są różne, co daje
+ostatni wniosek.
+\end{proof}
+
+\begin{wniosek}[Słowo bez możliwego nawrotu]
+\label{cor:gw-bass-reduced}
+Jeżeli w drodze $a_0s_{e_1}a_1\cdots s_{e_k}a_k$
+przy każdym $e_{i+1}=\bar e_i$ zachodzi
+$a_i\notin\iota_{e_i,+}(G_{e_i})$, to
+normalizacja zachowuje wszystkie $k$
+krawędzi. W szczególności dla $k>0$
+taka droga zamknięta nie jest równoważna
+elementowi grupy swego wierzchołka początkowego.
+\end{wniosek}
+\begin{proof}
+Po przejściu kolejnej krawędzi
+przy braku skracania współczynnik
+końcowy należy do $\iota_{e_i,+}(G_{e_i})$.
+Po pomnożeniu przez $a_i$ nowy
+współczynnik jest postaci $h a_i$
+dla pewnego $h$ z tej podgrupy.
+Jeżeli następną krawędzią jest $\bar e_i$,
+mamy $h a_i\notin\iota_{e_i,+}(G_{e_i})$,
+bo w przeciwnym razie pomnożenie
+po lewej przez $h^{-1}$ dałoby
+$a_i$ w tej podgrupie.
+Przedstawiciel odpowiedniej klasy
+bocznej nie jest więc jednością.
+W innych przypadkach skrócenie
+nie zachodzi z definicji procedury.
+Prowadząc indukcję względem liczby
+przetworzonych krawędzi, stwierdzamy,
+że żadna nie znika.
+Ostatnia teza wynika z jednoznaczności
+postaci normalnej.
+\end{proof}
+
+\begin{stwierdzenie}[Grupa fundamentalna jako grupa pętli]
+\label{prop:gw-bass-loop-group}
+Dla dowolnego wierzchołka $v_0$ grupa
+$\mathcal P(v_0,v_0)$ jest izomorficzna
+z grupą fundamentalną grafu grup.
+W szczególności typ izomorfizmu
+tej drugiej nie zależy od drzewa
+rozpinającego, a odwzorowania grup
+wierzchołkowych do niej są iniektywne.
+\end{stwierdzenie}
+\begin{proof}
+Niech $D$ będzie drzewem rozpinającym,
+a $p_v$ jedyną drogą w $D$ od $v_0$
+do $v$, ze współczynnikami równymi
+jedności. Definiujemy odwzorowania
+grup wierzchołkowych do grupy pętli
+przez $a\mapsto p_v a p_v^{-1}$,
+a literom $t_e$ przypisujemy pętle
+$p_{t(e)}s_e^{-1}p_{o(e)}^{-1}$.
+Dla $e\in D$ zachodzi
+$p_{o(e)}s_e=p_{t(e)}$ w grupoidzie,
+ponieważ obie drogi w drzewie po
+redukcji nawrotów są tą samą drogą.
+Stąd obraz $t_e$ jest jednością.
+Relacja dla $t_{\bar e}$ wynika z
+odwrócenia drogi, a relacja sprzężenia
+wynika z
+$s_e^{-1}\iota_{e,-}(c)s_e=\iota_{e,+}(c)$
+po dołączeniu dróg bazowych.
+Otrzymujemy zatem homomorfizm
+z zadanej prezentacji do grupy pętli.
+
+Odwrotnie, każdej pętli ze współczynnikami
+przypisujemy element prezentacji
+otrzymany przez zastąpienie każdego
+$s_e$ literą $t_e^{-1}$, a współczynników
+ich obrazami w prezentacji.
+Relacje grupoidu przechodzą na relacje
+prezentacji, więc jest to dobrze
+określony homomorfizm. Wszystkie
+litery w słowach $p_v$ odpowiadają
+krawędziom drzewa $D$ i mają obraz
+jedności. Zatem złożenie homomorfizmów
+w kolejności od prezentacji przez
+grupę pętli do prezentacji jest
+identycznością na wszystkich generatorach.
+W przeciwną stronę, podstawiając
+do słowa pętli obrazy współczynników
+i krawędzi, otrzymujemy między kolejnymi
+literami pary $p_v^{-1}p_v$; ich
+usunięcie przywraca pętlę wyjściową.
+Homomorfizmy są więc wzajemnie odwrotne.
+
+Uniezależnienie od $D$ wynika z tego,
+że sam grupoid nie jest definiowany
+przez drzewo rozpinające. Z kolei
+iniektywność grup wierzchołkowych
+wynika z twierdzenia
+\ref{thm:gw-bass-normal-form}:
+jeżeli $p_va p_v^{-1}=1$, to po
+dołączeniu $p_v^{-1}$ i $p_v$ dostajemy
+$a=1$ w $\mathcal P(v,v)$, a więc
+$a=1$ w $G_v$.
+\end{proof}
+
+\begin{stwierdzenie}[Konstrukcja drzewa klas bocznych]
+\label{prop:gw-bass-coset-tree}
+Niech $v_0$ będzie ustalonym wierzchołkiem
+grafu grup i $\Pi=\mathcal P(v_0,v_0)$.
+Tworzymy graf $T_{\mathcal G}$ w następujący
+sposób:
+\begin{itemize}
+\item wierzchołki typu $v$ są klasami
+$[w]_v$ morfizmów $w\in\mathcal P(v_0,v)$
+modulo prawe mnożenie przez elementy $G_v$;
+\item skierowane półkrawędzie typu $e$ są
+klasami $[w]_e$ morfizmów
+$w\in\mathcal P(v_0,o(e))$ modulo prawe
+mnożenie przez elementy $\iota_{e,-}(G_e)$;
+\item początek, koniec oraz odwrócenie
+półkrawędzi $[w]_e$ definiujemy odpowiednio jako
+\[
+ [w]_{o(e)},\qquad [w s_e]_{t(e)},\qquad
+ [w s_e]_{\bar e}.
+\]
+\end{itemize}
+Wtedy $T_{\mathcal G}$ jest drzewem,
+a działanie $\Pi$ przez lewą konkatenację
+jest bez inwersji. Iloraz grafu jest
+izomorficzny z $\Gamma$.
+\end{stwierdzenie}
+\begin{proof}
+Typy wierzchołków i półkrawędzi są
+częścią danych. Jeśli zastąpimy $w$
+przez $w\iota_{e,-}(c)$, to początek
+nie zmienia się. Dla końca i odwrócenia
+korzystamy z relacji
+\[
+ w\iota_{e,-}(c)s_e=w s_e\iota_{e,+}(c).
+\]
+Drugi współczynnik należy do
+$G_{t(e)}$ i jest elementem
+$\iota_{\bar e,-}(G_{\bar e})$,
+więc także te dwie klasy się
+nie zmieniają. Dwukrotne odwrócenie
+przywraca pierwotną półkrawędź,
+bo $s_es_{\bar e}=1$.
+Nie ma punktów stałych tej inwolucji,
+ponieważ typy $e$ i $\bar e$ są różne.
+
+Wierzchołek $[1]_{v_0}$ istnieje.
+Jeżeli $w=a_0s_{e_1}a_1\cdots s_{e_k}a_k$
+jest drogą od $v_0$ do $v$, to
+kolejne prefiksy kończące się krawędzią
+wyznaczają drogę w $T_{\mathcal G}$
+od $[1]_{v_0}$ do $[w]_v$:
+przed przejściem $s_{e_i}$ dołączamy
+współczynnik $a_{i-1}$, co nie zmienia
+klasy wierzchołka, a wybiera
+półkrawędź wychodzącą z niego.
+Końcowy współczynnik $a_k$ także
+nie zmienia klasy. Graf jest więc spójny.
+
+Przyjmijmy, że istnieje niepusta zamknięta
+droga krawędziowa bez bezpośredniego
+nawrotu. Ustalmy przedstawiciela $w$
+jej początkowego wierzchołka typu $v$.
+Każdy kolejny wybór półkrawędzi o typie
+$e_i$ można zapisać jako dołączenie
+$ a_{i-1}s_{e_i}$ do bieżącego
+przedstawiciela, gdzie $a_{i-1}$
+należy do grupy tego wierzchołka.
+Przyjmujemy tak otrzymany morfizm
+za przedstawiciela kolejnego wierzchołka.
+
+Jeżeli po krawędzi $e_i$ następuje
+krawędź typu $\bar e_i$, to rzeczywisty
+nawrót nastąpiłby dokładnie wtedy,
+gdy $a_i\in\iota_{e_i,+}(G_{e_i})$.
+Istotnie odwrócenie poprzedniej
+półkrawędzi jest reprezentowane
+przez bieżący morfizm i typ $\bar e_i$,
+a dołączenie $a_i$ daje tę samą
+klasę dokładnie dla elementów tej
+podgrupy. Brak nawrotów spełnia zatem
+warunki wniosku \ref{cor:gw-bass-reduced}
+dla drogi
+$u=a_0s_{e_1}\cdots a_{k-1}s_{e_k}$.
+Zamknięcie drogi oznacza
+$[wu]_v=[w]_v$, czyli $wu=wa$
+dla pewnego $a\in G_v$. Mnożąc
+przez $w^{-1}$ po lewej, otrzymujemy
+$u=a$, wbrew wnioskowi o słowach
+bez możliwego nawrotu.
+Zatem graf nie zawiera cyklu
+(również pętla lub para krawędzi
+równoległych dawałaby taki spacer).
+Spójność i brak cykli dają drzewo.
+
+Grupa $\Pi$ działa przez lewą
+konkatenację zarówno na wierzchołkach,
+jak i półkrawędziach. Operacje
+są zgodne z ilorazami przez prawe
+mnożenie oraz zachowują początki,
+końce i odwrócenia.
+Działanie zachowuje typ
+skierowanej półkrawędzi, więc jest
+bez inwersji. Dla morfizmów $w,u$
+z $v_0$ do tego samego wierzchołka
+$p=uw^{-1}\in\Pi$ spełnia $pw=u$.
+W konsekwencji każde dwa wierzchołki
+tego samego typu oraz każde dwie
+półkrawędzie tego samego typu leżą
+w jednej orbicie. Różne typy nie mogą
+leżeć w tej samej orbicie. Otrzymujemy
+izomorfizm grafu ilorazowego z $\Gamma$.
+\end{proof}
+
+\begin{uwaga}[Stabilizatory w drzewie klas bocznych]
+\label{rem:gw-bass-coset-stabilizers}
+Stabilizator wierzchołka $[w]_v$ w $\Pi$
+jest równy $wG_v w^{-1}$:
+warunek $g[w]_v=[w]_v$ jest równoważny
+istnieniu $a\in G_v$ takiego, że
+$gw=wa$. Analogicznie stabilizator
+półkrawędzi typu $e$ jest równy
+$w\iota_{e,-}(G_e)w^{-1}$.
+Wybierając przedstawicieli
+$[p_v]_v$ oraz półkrawędź
+$[p_{o(e)}]_e$, otrzymujemy
+zanurzenie grupy krawędziowej
+w grupę początkową przez
+$\iota_{e,-}$. Jej koniec
+$[p_{o(e)}s_e]_{t(e)}$ przenosimy
+na $[p_{t(e)}]_{t(e)}$ przez lewą
+konkatenację pętlą
+$p_{t(e)} s_e^{-1}p_{o(e)}^{-1}$.
+Po tym sprzężeniu druga inkluzja
+jest dokładnie $\iota_{e,+}$,
+na mocy relacji grupoidu.
+W ten sposób stabilizatory i oba
+monomorfizmy odtwarzają wyjściowy
+graf grup.
+\end{uwaga}
+
+\begin{twierdzenie}[Dwa podstawowe przypadki van Kampena]
+\label{thm:tg-vk-amalgam-hnn}
+\begin{enumerate}[label=(\roman*)]
+\item Niech $X=A\cup B$ będzie łukowo spójną
+przestrzenią, gdzie $A,B,A\cap B$ są otwarte,
+łukowo spójne i zawierają wspólny punkt bazowy.
+Załóżmy, że homomorfizmy
+$\pi_1(A\cap B)\to\pi_1(A)$ i
+$\pi_1(A\cap B)\to\pi_1(B)$ są iniekcjami.
+Wtedy
+$\pi_1(X)\cong\pi_1(A)*_{\pi_1(A\cap B)}\pi_1(B)$.
+\item Niech $Y,Z$ będą łukowo spójnymi przestrzeniami,
+a $\iota_-,\iota_+\colon Z\to Y$ ciągłymi odwzorowaniami
+indukującymi monomorfizmy na grupach fundamentalnych
+(po wyborze zgodnych punktów bazowych). Jeśli przestrzeń
+jest ilorazem powstałym przez dołączenie cylindra $Z\times[0,1]$ do $Y$
+za pomocą $\iota_-$ i $\iota_+$ na jego końcach,
+to jej grupa fundamentalna jest
+rozszerzeniem HNN grupy $\pi_1(Y)$ po odpowiednio
+utożsamionych obrazach $\pi_1(Z)$.
+\end{enumerate}
+\end{twierdzenie}
+\begin{proof}
+W przypadku (i) klasyczne twierdzenie van Kampena stwierdza, że
+$\pi_1(X)$ jest ilorazem iloczynu wolnego
+$\pi_1(A)*\pi_1(B)$ przez relacje utożsamiające
+oba obrazy każdego elementu $\pi_1(A\cap B)$.
+Ponieważ oba odwzorowania są iniektywne, jest to
+właśnie iloczyn wolny z amalgamacją. W przypadku (ii) przestrzenie $Y$ i $Z$ są łukowo spójne,
+a iloraz powstaje ze $Y\sqcup(Z\times[0,1])$ przez
+utożsamienie $(z,0)$ z $\iota_-(z)$ i $(z,1)$ z
+$\iota_+(z)$; oba homomorfizmy $\pi_1(Z)\to\pi_1(Y)$
+są iniekcjami. Ustalmy $z_0\in Z$, $y_0\in Y$
+oraz ścieżki w $Y$ od $y_0$ do obrazów $z_0$.
+Oznaczmy te ścieżki przez $p_-,p_+$ i niech
+$\gamma$ będzie drogą $s\mapsto(z_0,s)$ od końca
+minus do końca plus. W tym dowodzie drogi
+składamy od lewej do prawej. Homomorfizmy bazowe
+oznaczamy przez $\iota_{\pm*}$, zatem
+$\iota_{\pm*}([c])=[p_\pm\,\iota_\pm(c)\,p_\pm^{-1}]$.
+Wybieramy literę
+$t=[p_+\gamma^{-1}p_-^{-1}]$.
+
+W przestrzeni ilorazowej bierzemy otwarty zbiór
+$U$ złożony z $Y$ oraz kołnierzy cylindra
+$Z\times([0,1/3)\cup(2/3,1])$ oraz zbiór
+$V=Z\times(1/4,3/4)$. Otwartość wynika
+z otwartości ich przeciwobrazów w rozłącznej sumie.
+Zbiór $U$ deformacyjnie ściąga się na $Y$:
+na $Y$ homotopia jest identycznością, a na dolnym
+kołnierzu zastępujemy parametr $s$ przez $(1-u)s$,
+na górnym przez $1-(1-u)(1-s)$, gdzie $u\in[0,1]$.
+Definicje są zgodne z utożsamieniami na końcach
+cylindra. Ciągłość homotopii wynika z topologii
+ilorazowej: ograniczenie odwzorowania ilorazowego do
+przeciwobrazu otwartego $U$ jest ilorazowe, a jego
+iloczyn z identycznością przedziału $[0,1]$
+pozostaje ilorazowy (por. dowód lematu
+\ref{lem:tg-collapse-CW}).
+Zbiór $V$ deformacyjnie ściąga się na kopię $Z$
+w połowie cylindra przez liniową zmianę parametru.
+Przecięcie ma dokładnie dwie łukowo spójne składowe,
+$Z\times(1/4,1/3)$ i $Z\times(2/3,3/4)$.
+Grupoidowa wersja twierdzenia van Kampena
+(z dwoma punktami bazowymi, po jednym w każdej
+składowej przecięcia) daje prezentację z grupami
+$\pi_1(Y)$ i $\pi_1(Z)$ oraz jedną dodatkową
+literą odpowiadającą połączeniu obu punktów
+przez $V$ i powrotowi przez $U$.
+Relacje z pierwszej składowej eliminują grupę
+$\pi_1(Z)$ przez utożsamienie jej z obrazem
+$\iota_{-*}$, a relacje z drugiej składowej
+utożsamiają jej sprzężony obraz z $\iota_{+*}$.
+Kierunek sprzężenia sprawdzamy w cylindrze:
+dla pętli $c:[0,1]\to Z$ o końcach $z_0$
+kwadrat $(r,s)\mapsto[(c(r),s)]$ w ilorazie
+ma dolny i górny bok odpowiadające
+$\iota_-(c)$ i $\iota_+(c)$, a oba pionowe
+boki odpowiadają $\gamma$.
+Stąd droga $\gamma^{-1}\iota_-(c)\gamma$
+jest homotopijna relatywnie do końców
+z $\iota_+(c)$.
+Stąd $t\iota_{-*}([c])t^{-1}=\iota_{+*}([c])$.
+Dostajemy prezentację
+\[
+\langle \pi_1(Y),t\mid t\iota_{-*}(c)t^{-1}=\iota_{+*}(c)
+\ \text{dla wszystkich }c\in\pi_1(Z)\rangle.
+\]
+Ta prezentacja definiuje rozszerzenie HNN.
+Jeżeli zmienimy ścieżki bazowe na $p'_\pm$,
+oznaczmy $u_\pm=[p'_\pm p_\pm^{-1}]$.
+Nowe homomorfizmy są postaci
+$\iota'_{\pm*}(c)=u_\pm\iota_{\pm*}(c)u_\pm^{-1}$,
+a nowa litera to $t'=u_+tu_-^{-1}$.
+Podstawienie tych wzorów przenosi relacje
+jednej prezentacji na drugą; podstawienie
+odwrotne daje izomorfizm. W szczególności nie można
+pominąć nowego generatora $t$: homomorfizm na
+$\mathbb Z$ przypisujący $t$ liczbę $1$, a całej
+grupie $\pi_1(Y)$ liczbę $0$ jest dobrze określony,
+ponieważ obie strony każdej relacji HNN mają
+obraz zero.
+\end{proof}
+
+\begin{przyklad}[Iloczyn wolny i torus jako HNN]
+Gdy graf grup jest odcinkiem, grupy na jego końcach to
+$\mathbb Z=\langle a\rangle$ i
+$\mathbb Z=\langle b\rangle$, a grupa krawędzi jest
+trywialna, otrzymujemy $\mathbb Z*\mathbb Z\cong F_2$.
+Gdy graf jest jedną pętlą, grupa wierzchołka i krawędzi
+są równe $\mathbb Z$, a oba monomorfizmy grupy krawędzi
+w grupę wierzchołka są identycznościami, otrzymujemy
+\[
+\langle a,t\mid tat^{-1}=a\rangle\cong\mathbb Z^2.
+\]
+W pierwszej prezentacji nie pozostaje żadna relacja
+między $a$ i $b$, ponieważ krawędź należy do drzewa
+rozpinającego, a jej grupa jest trywialna.
+W drugiej prezentacji relacja oznacza $ta=at$.
+Homomorfizm do $\mathbb Z^2$ zadany przez
+$a\mapsto(1,0)$, $t\mapsto(0,1)$ ma odwrotność
+$(m,n)\mapsto a^m t^n$: jest ona homomorfizmem
+dzięki przemienności tych generatorów.
+Oba złożenia są identycznościami na generatorach,
+a zatem na całych grupach.
+Pierwszy przykład odpowiada sklejaniu dwóch okręgów
+w punkcie (por. twierdzenie \ref{thm:tg-free-pi1}).
+W drugim bierzemy $Y=Z=S^1$ i oba odwzorowania końcowe
+równe identyczności. Iloraz podwójnego cylindra
+jest homeomorficzny z $S^1\times S^1$:
+odwzorowanie $(z,s)\mapsto(z,e^{2\pi is})$ po utożsamieniu
+końców indukuje ciągłą bijekcję ze zwartego
+ilorazu do przestrzeni Hausdorffa.
+\end{przyklad}
+
+\begin{center}
+\begin{tikzpicture}[>=Stealth,scale=1]
+ \node[tgBlueVertex] (a) at (-2.5,0) {};
+ \node[tgRedVertex] (b) at (-.5,0) {};
+ \draw[tgEdge] (a)--node[above,font=\small] {$G_e$}(b);
+ \node[below=5pt of a,font=\scriptsize] {$G_{v_1}$};
+ \node[below=5pt of b,font=\scriptsize] {$G_{v_2}$};
+ \node[tgTealVertex] (c) at (2.5,0) {};
+ \draw[tgAccent] (c) .. controls (1.65,.95) and (3.35,.95) .. (c);
+ \node[font=\scriptsize,text=tgNavy] at (2.5,.98) {$G_e$};
+ \node[font=\scriptsize,text=tgNavy] at (2.5,1.45) {jedna krawędź pętlowa};
+ \node[below=5pt of c,font=\scriptsize] {$G_v$};
+ \node[text=tgNavy,font=\scriptsize] at (-1.5,-1.35) {amalgamacja};
+ \node[text=tgNavy,font=\scriptsize] at (2.5,-1.35) {rozszerzenie HNN};
+\end{tikzpicture}
+\end{center}
+
+\begin{uwaga}[Wymagane dane grafu grup]
+Nie wystarcza znajomość abstrakcyjnego grafu ilorazowego
+$G\backslash T$. Konstrukcja potrzebuje stabilizatorów
+wierzchołków i krawędzi, zanurzeń oraz
+wybranych elementów realizujących zmianę przedstawicieli orbit.
+Dwa działania o jednakowym grafie ilorazowym mogą dawać
+nieizomorficzne grupy fundamentalne.
+Ponadto drzewo Bassa--Serre'a nie musi być lokalnie skończone:
+stopnie wierzchołków zależą od indeksów podgrup krawędziowych.
+\end{uwaga}
+
+\begin{twierdzenie}[Fundamentalne twierdzenie Bassa--Serre'a]
+\label{thm:gw-bass-serre}
+Niech $G$ działa bez inwersji na niepustym drzewie $T$.
+Po wybraniu drzewa rozpinającego grafu ilorazowego,
+przedstawicieli orbit wierzchołków i krawędzi
+oraz odpowiednich elementów grupy,
+działanie określa graf grup na grafie ilorazowym
+$G\backslash T$. Jego grupami wierzchołków i krawędzi
+są stabilizatory, a monomorfizmy krawędziowe pochodzą
+z inkluzji stabilizatorów po potrzebnych sprzężeniach. Grupa fundamentalna tego
+grafu grup jest izomorficzna z $G$. Odwrotnie, każdy graf
+grup posiada drzewo Bassa--Serre'a, na którym jego grupa
+fundamentalna działa bez inwersji, a otrzymany graf grup
+jest izomorficzny z wyjściowym (po odpowiednich wyborach).
+\end{twierdzenie}
+
+\begin{proof}
+Niech $\Gamma=G\backslash T$ i niech $D$ będzie
+jego drzewem rozpinającym. Ustalmy korzeń $v_0$
+i jego reprezentanta $\widetilde v_0$ w $T$.
+Każdy wierzchołek $D$ jest połączony z korzeniem
+jedyną skończoną drogą. Wybieramy reprezentantów
+kolejno według odległości od korzenia: podnosimy
+krawędź drzewa wychodzącą od już wybranego
+reprezentanta, a jej koniec przyjmujemy za
+reprezentanta następnego wierzchołka.
+Takie podniesienie istnieje, ponieważ każdą
+krawędź ilorazu można przenieść elementem $G$
+do wybranego reprezentanta jej początku.
+W ten sposób otrzymujemy kopię $D$ w $T$.
+
+Dla jednej orientacji każdej krawędzi $e$
+wybieramy podniesienie $\widetilde e$ o początku
+$\widetilde{o(e)}$ (dla $e\in D$ wybieramy
+podniesienie z tej kopii drzewa).
+Wybieramy $h_e\in G$ tak, aby
+$h_e t(\widetilde e)=\widetilde{t(e)}$;
+dla krawędzi drzewa możemy przyjąć $h_e=1$.
+Ustalamy grupy wierzchołkowe
+$G_v=\operatorname{Stab}_G(\widetilde v)$,
+a grupę krawędziową
+$G_e=\operatorname{Stab}_G(\widetilde e)$.
+Wówczas
+\[
+ \iota_{e,-}(c)=c,\qquad
+ \iota_{e,+}(c)=h_e c h_e^{-1}.
+\]
+Pierwsze odwzorowanie ma wartości w $G_{o(e)}$,
+gdyż działanie jest bez inwersji, a drugie w
+$G_{t(e)}$, ponieważ sprzężenie przenosi
+stabilizator końca na stabilizator jego obrazu.
+Oba są iniektywne. Dla odwróconej orientacji
+zamieniamy te monomorfizmy, pozostawiając
+tę samą abstrakcyjną grupę krawędziową.
+Prezentacja grafu grup daje zatem homomorfizm
+do $G$, który na grupach wierzchołkowych
+jest zanurzeniem, a na literach $t_e$ ma wartości
+$h_e$ (oraz $h_e^{-1}$ dla orientacji odwrotnej).
+Wszystkie relacje są spełnione z konstrukcji.
+Surjektywność tego homomorfizmu można uzasadnić
+bez twierdzenia o postaci normalnej. Oznaczmy
+przez $H$ podgrupę $G$ generowaną przez
+wszystkie $G_v$ i elementy $h_e$.
+Dla przeciwnej orientacji krawędzi wybieramy
+podniesienie $\widetilde{\bar e}=h_e\overline{\widetilde e}$
+oraz $h_{\bar e}=h_e^{-1}$. Wtedy dla obu
+orientacji koniec wybranego podniesienia to
+$h_e^{-1}\widetilde{t(e)}$.
+
+Niech $g\in G$. Rozważmy drogę w drzewie $T$
+od $\widetilde v_0$ do $g\widetilde v_0$.
+Wykażemy indukcyjnie, że każdy jej wierzchołek
+nad $v\in V(\Gamma)$ ma postać $k\widetilde v$
+dla pewnego $k\in H$. Na początku bierzemy $k=1$.
+Jeżeli kolejna zorientowana krawędź ma typ $e$
+i początek $k\widetilde v$, to po translacji
+przez $k^{-1}$ jest krawędzią nad $e$
+o początku $\widetilde v$.
+Istnieje zatem $a\in G$ przenoszący
+$\widetilde e$ na tę krawędź, gdyż obie
+należą do jednej orbity. Element $a$ ustala
+$\widetilde v$, a więc $a\in G_v\subseteq H$.
+Koniec kolejnej krawędzi ma postać
+$ka h_e^{-1}\widetilde{t(e)}$, gdzie
+$ka h_e^{-1}\in H$. To kończy indukcję.
+W szczególności $g\widetilde v_0=k\widetilde v_0$
+dla pewnego $k\in H$. Stąd
+$k^{-1}g\in G_{v_0}\subseteq H$, czyli $g\in H$.
+Otrzymujemy $H=G$.
+
+Oznaczmy grupę danej prezentacji przez
+$\Pi$ i skonstruowany homomorfizm
+przez $\Phi\colon\Pi\to G$.
+Z poprzedniego rachunku jest on surjektywny.
+Wykorzystujemy izomorfizm z grupą pętli
+ze stwierdzenia \ref{prop:gw-bass-loop-group}
+oraz drzewo $T_{\mathcal G}$ ze
+stwierdzenia \ref{prop:gw-bass-coset-tree}.
+Przy identyfikacji przez drogi $p_v$
+wierzchołki tego drzewa odpowiadają
+klasom $kG_v$, a półkrawędzie typu $e$
+klasom $k\iota_{e,-}(G_e)$ w $\Pi$.
+Ich początki i końce to odpowiednio
+$kG_{o(e)}$ i $kt_e^{-1}G_{t(e)}$,
+gdyż $s_e$ staje się literą $t_e^{-1}$.
+
+Na wierzchołkach definiujemy
+$F(kG_v)=\Phi(k)\widetilde v$, a
+na półkrawędziach typu $e$ przyjmujemy
+$F(k\iota_{e,-}(G_e))=\Phi(k)\widetilde e$.
+Odwzorowania są dobrze określone,
+bo grupy wierzchołkowe i obrazy
+grup krawędziowych składają się
+z odpowiednich stabilizatorów.
+Dla przeciwnej orientacji używamy
+podniesienia $\widetilde{\bar e}$,
+dla którego monomorfizm początkowy
+jest sprzężeniem przez $h_e$.
+Początek i koniec półkrawędzi są
+zachowane: dla końca mamy
+\[
+ F(kt_e^{-1}G_{t(e)})
+ =\Phi(k)h_e^{-1}\widetilde{t(e)}
+ =\Phi(k)t(\widetilde e).
+\]
+Odwrócenie półkrawędzi
+także jest zachowane, ponieważ
+jego klasa typu $\bar e$ ma
+przedstawiciela $kt_e^{-1}$,
+a $h_e^{-1}\widetilde{\bar e}
+=\overline{\widetilde e}$.
+
+Dla ustalonego typu $e$ wychodzącego
+z $v$ półkrawędzie drzewa klas bocznych
+o początku $G_v$ są indeksowane
+przez $G_v/\iota_{e,-}(G_e)$.
+Z kolei półkrawędzie drzewa $T$
+wychodzące z $\widetilde v$ i
+mające typ $e$ są dokładnie obrazami
+$\widetilde e$ przez działanie $G_v$:
+każde dwie półkrawędzie tego samego
+typu należą do jednej orbity $G$,
+a element przenoszący jedną na drugą
+ustala ich wspólny początek.
+Stabilizatorem $\widetilde e$ w $G_v$
+jest dokładnie $\iota_{e,-}(G_e)$.
+Zatem $F$ odpowiada bijekcji tych
+półkrawędzi dla każdego typu $e$,
+a typy nie mieszają się. Dzięki
+$\Phi$-ekwiwariantności $F$ otrzymujemy
+taką bijekcję przy każdym wierzchołku
+$kG_v$. Odwzorowanie jest lokalnie
+bijektywne na gwiazdach.
+
+Oba grafy są drzewami i $F$ przenosi
+wierzchołek bazowy na wierzchołek
+bazowy. Podnosząc kolejno krawędzie
+jedynej drogi od niego do dowolnego
+wierzchołka w $T$, otrzymujemy
+surjektywność na wierzchołkach.
+Jeżeli dwa różne wierzchołki
+w $T_{\mathcal G}$ mają ten sam obraz,
+ich jedyna droga prosta jest niepusta,
+a jej obraz nie zawiera bezpośredniego
+nawrotu dzięki lokalnej iniektywności.
+Byłaby więc niepusta zamknięta droga
+bez nawrotu w drzewie $T$,
+co jest niemożliwe. Stąd $F$ jest
+bijekcją na wierzchołkach,
+a z bijekcji gwiazd wynika bijekcja
+na półkrawędziach. Jest izomorfizmem
+grafów.
+
+Niech teraz $k\in\ker\Phi$.
+Ekwiwariantność i iniektywność $F$
+implikują, że $k$ ustala każdy
+wierzchołek drzewa $T_{\mathcal G}$.
+W szczególności ustala klasę
+$G_{v_0}$, więc $k\in G_{v_0}$
+(por. uwagę
+\ref{rem:gw-bass-coset-stabilizers}).
+Ograniczenie $\Phi$ do $G_{v_0}$
+jest identycznością na danym
+stabilizatorze w $G$, zatem $k=1$.
+To dowodzi iniektywności, czyli
+$\Phi$ jest izomorfizmem.
+
+Odwrotny kierunek twierdzenia jest
+dokładnie konstrukcją drzewa
+$T_{\mathcal G}$ dla zadanego grafu
+grup. Stwierdzenie
+\ref{prop:gw-bass-coset-tree}
+daje działanie bez inwersji i
+właściwy graf ilorazowy, a uwaga
+\ref{rem:gw-bass-coset-stabilizers}
+identyfikuje wszystkie stabilizatory
+i oba monomorfizmy każdej krawędzi.
+\end{proof}
+
+\begin{stwierdzenie}[Stopnie w drzewie Bassa--Serre'a]
+Niech $\mathcal G$ będzie spójnym grafem grup o grafie bazowym
+$\Gamma$, a $T$ jego drzewem Bassa--Serre'a. Dla
+wierzchołka $\widetilde v\in T$ nad $v\in V(\Gamma)$
+liczba półkrawędzi wychodzących z $\widetilde v$ wynosi
+\[
+\deg_T(\widetilde v)=
+\sum_{e\colon o(e)=v}[G_v:\iota_{e,-}(G_e)],
+\]
+przy czym sumujemy po wszystkich zorientowanych
+półkrawędziach grafu $\Gamma$ rozpoczynających się w $v$;
+w pętli obie orientacje są osobnymi składnikami.
+Sumy i indeksy mogą być nieskończone.
+\end{stwierdzenie}
+\begin{proof}
+W konstrukcji drzewa Bassa--Serre'a wierzchołki nad $v$
+są lewymi klasami bocznymi grupy $G_v$ w grupie
+fundamentalnej grafu grup. Wystarczy więc rozpatrzyć
+wierzchołek odpowiadający klasie $G_v$, którego
+stabilizator to $G_v$ (pozostałe mają sprzężone
+stabilizatory i tę samą liczbę incydencji).
+W konstrukcji klas bocznych półkrawędź typu $e$
+jest określona przez klasę $g\iota_{e,-}(G_e)$.
+Przy przyjętej wcześniej konwencji
+$t_e\iota_{e,-}(c)t_e^{-1}=\iota_{e,+}(c)$
+jej początek to $gG_{o(e)}$, a koniec
+$gt_e^{-1}G_{t(e)}$. Typy wierzchołków i krawędzi
+zachowujemy jako część danych, nawet gdy
+odpowiednie podgrupy są równe.
+Jeżeli zmienimy $g$ na $g\iota_{e,-}(c)$,
+początek pozostaje ten sam, a koniec też,
+ponieważ $\iota_{e,-}(c)t_e^{-1}
+=t_e^{-1}\iota_{e,+}(c)$. Odwrócona półkrawędź
+ma typ $\bar e$ i klasę
+$gt_e^{-1}\iota_{e,+}(G_e)$.
+Ponowne odwrócenie daje pierwotną klasę,
+gdyż $t_{\bar e}^{-1}=t_e$. Lewa translacja
+przez grupę fundamentalną zachowuje te dane.
+Fakt, że tak skonstruowany graf jest drzewem,
+wykazano w stwierdzeniu \ref{prop:gw-bass-coset-tree}.
+Dla początku $G_v$
+mamy $g\in G_v$. Półkrawędzie tego typu odpowiadają
+zatem bijektywnie lewym klasom bocznym
+$G_v/\iota_{e,-}(G_e)$, rozumianym jako zbiór,
+nie jako grupa ilorazowa. Ich liczba to podany indeks.
+Zsumowanie po różnych orbitach krawędzi daje wzór.
+\end{proof}
+\begin{przyklad}
+Dla iloczynu wolnego $C_2*C_3$ graf grup ma dwa wierzchołki
+z grupami $C_2$ i $C_3$ oraz jedną krawędź z grupą trywialną.
+Drzewo Bassa--Serre'a jest dwudzielne: stopnie wierzchołków
+obu typów wynoszą odpowiednio $2$ i $3$:
+dla $G=C_2*C_3$ wierzchołki to klasy $gC_2$
+i $gC_3$, a każda krawędź odpowiada elementowi $g$
+i łączy te dwie klasy. Krawędzie wychodzące
+z $gC_2$ są indeksowane elementami $gC_2$,
+a wychodzące z $gC_3$ elementami $gC_3$,
+ponieważ grupa krawędziowa jest trywialna.
+Natomiast
+$\mathbb Z*\mathbb Z$ otrzymane z dwóch grup $\mathbb Z$
+i trywialnej grupy krawędzi daje drzewo o nieskończonych
+stopniach wierzchołków. Nie można więc zakładać lokalnej
+skończoności drzew Bassa--Serre'a bez dodatkowych hipotez.
+\end{przyklad}
+
+\begin{przyklad}[Przypadek pętlowy: grupa Baumslaga--Solitara]
+Rozważmy graf grup o jednym wierzchołku, jednej
+krawędzi pętlowej i grupach wierzchołka oraz
+krawędzi równych $\mathbb Z=\langle a\rangle$.
+Niech $\iota_{e,-}$ będzie identycznością,
+a $\iota_{e,+}$ mnożeniem przez dwa.
+Wtedy fundamentalna grupa grafu grup ma prezentację
+\[
+BS(1,2)=\langle a,t\mid tat^{-1}=a^2\rangle.
+\]
+W odpowiadającym mu drzewie Bassa--Serre'a
+każdy wierzchołek ma stopień trzy:
+dwie orientacje pętli wnoszą odpowiednio indeksy
+$[\mathbb Z:\mathbb Z]=1$ i
+$[\mathbb Z:2\mathbb Z]=2$.
+W przeciwieństwie do przykładu torusa
+z relacją $tat^{-1}=a$,
+grupa ta jest nieprzemienna. Istotnie
+można zdefiniować homomorfizm do grupy
+przekształceń afinicznych prostej,
+przypisując $a:x\mapsto x+1$ i
+$t:x\mapsto 2x$. Oznaczmy te przekształcenia przez $A,T$.
+Wtedy $TAT^{-1}(x)=2(x/2+1)=x+2=A^2(x)$,
+więc prezentacja wyznacza homomorfizm.
+Jednak $TA(x)=2x+2$, a $AT(x)=2x+1$.
+Obraz homomorfizmu jest nieprzemienny,
+a zatem sama grupa także jest nieprzemienna.
+\end{przyklad}
+
+\begin{uwaga}[Literatura]
+Pełną konstrukcję drzew i grafów grup opisuje J.-P. Serre,
+\emph{Trees} oraz wykład J. F. Manninga
+\emph{Bass--Serre Theory and Complexes of Groups}.
+\end{uwaga}
+
+\section{Punkty stałe i grupy skończone na drzewach}
+\label{sec:tgrf-tree-fixed-points}
+
+\begin{stwierdzenie}[Usunięcie inwersji przez podział]
+\label{prop:tgrf-tree-remove-inversions}
+Każde działanie grupy
+na drzewie przez
+automorfizmy grafowe
+indukuje działanie
+bez inwersji na
+jego pierwszym
+podziale
+barycentrycznym,
+czyli na drzewie
+otrzymanym przez
+umieszczenie
+nowego wierzchołka
+w środku każdej
+krawędzi.
+\end{stwierdzenie}
+\begin{proof}
+Każdy automorfizm
+drzewa przenosi
+pierwotny wierzchołek
+na pierwotny
+wierzchołek, a
+środek krawędzi
+na środek jej
+obrazu.
+Przedłużenie
+na podziale
+jest automorfizmem,
+a jego zgodność
+ze składaniem
+wynika z
+jednoznacznego
+przypisania
+środka krawędzi.
+Podział drzewa
+jest nadal
+drzewem:
+zachowuje
+spójność,
+a ewentualny
+cykl po
+pominięciu
+nowych
+wierzchołków
+dawałby cykl
+pierwotnego
+drzewa.
+Każda krawędź
+podziału
+łączy wierzchołek
+pierwotny
+z nowym,
+więc żaden
+element grupy,
+zachowujący
+oba typy,
+nie może
+zamieniać
+ich miejsc.
+Stąd działanie
+jest bez
+inwersji.
+\end{proof}
+
+\begin{twierdzenie}[Własność punktu stałego dla grup skończonych]
+\label{thm:tgrf-finite-tree-fixed}
+Jeżeli skończona
+grupa działa
+bez inwersji
+na niepustym
+drzewie,
+to ma wspólny
+punkt stały
+będący
+wierzchołkiem.
+Bez założenia
+o braku inwersji
+ma wspólny
+punkt stały
+w realizacji
+geometrycznej
+drzewa.
+\end{twierdzenie}
+\begin{proof}
+Wybierzmy
+wierzchołek
+$v$ i jego
+skończoną
+orbitę
+$Gv$.
+Suma wszystkich
+jedynych
+dróg prostych
+między parami
+punktów orbity
+jest skończonym
+poddrzewem
+$T_0$,
+niezmienniczym
+względem działania
+całej grupy.
+Jeżeli $T_0$
+ma jeden
+wierzchołek,
+koniec dowodu.
+W przeciwnym
+razie usuwamy
+jednocześnie
+wszystkie liście
+i ich krawędzie,
+o ile drzewo
+ma więcej niż
+dwa wierzchołki.
+Pozostały
+podgraf jest
+niepustym
+spójnym drzewem:
+droga prosta
+między dwoma
+pozostałymi
+wierzchołkami
+nie może
+przechodzić
+przez
+wierzchołek
+będący liściem,
+a skończone
+drzewo mające
+co najmniej
+trzy wierzchołki
+ma wierzchołek
+stopnia
+co najmniej
+dwa.
+Każdy
+automorfizm
+zachowuje
+stopnie,
+więc każdy
+taki krok
+daje
+niezmiennicze
+poddrzewo.
+Proces kończy
+się jednym
+wierzchołkiem
+albo jedną
+krawędzią.
+W pierwszym
+przypadku
+wierzchołek
+jest ustalony
+przez wszystkie
+elementy.
+W drugim
+każdy element
+zachowuje
+krawędź jako
+zbiór, a wobec
+braku inwersji
+ustala oba
+końce.
+Bez tego
+założenia
+każdy element
+ustala
+środek
+ostatniej
+krawędzi,
+który jest
+punktem
+realizacji
+geometrycznej.
+\end{proof}
+
+\begin{wniosek}[Skończone podgrupy grafu grup]
+\label{cor:tgrf-finite-subgroup-bass}
+Niech $\mathcal G$
+będzie spójnym
+grafem grup,
+a $\Pi$
+jego grupą
+fundamentalną.
+Każda
+skończona
+podgrupa
+$H\le\Pi$
+jest zawarta
+w sprzężeniu
+jednej z grup
+wierzchołkowych.
+W szczególności
+$\Pi$ jest
+beztorsyjna
+wtedy i tylko
+wtedy, gdy
+wszystkie grupy
+wierzchołkowe
+są beztorsyjne.
+\end{wniosek}
+\begin{proof}
+Grupa $\Pi$
+działa bez
+inwersji
+na swoim
+drzewie
+Bassa--Serre'a.
+Ograniczamy
+działanie do
+skończonej
+podgrupy $H$.
+Na mocy
+poprzedniego
+twierdzenia
+podgrupa
+ustala pewien
+wierzchołek.
+Jego stabilizator
+ma postać
+$kG_vk^{-1}$,
+więc
+$H\subseteq kG_vk^{-1}$.
+Dla elementu
+torsyjnego
+$a$ stosujemy
+to do skończonej
+podgrupy
+$\langle a\rangle$.
+Jeżeli wszystkie
+grupy
+wierzchołkowe
+są beztorsyjne,
+to otrzymana
+podgrupa
+jest trywialna,
+czyli $a=1$.
+Odwrotnie
+każda grupa
+wierzchołkowa
+zanurza się
+w $\Pi$,
+więc jest
+beztorsyjna,
+gdy $\Pi$
+jest
+beztorsyjna.
+\end{proof}
+
+\section{Skończone grafy grup skończonych}
+\label{sec:tgrf-virtually-free}
+
+\begin{definicja}[Grupa wirtualnie wolna]
+Grupę nazywamy
+wirtualnie
+wolną, jeżeli
+zawiera
+podgrupę
+wolną
+skończonego
+indeksu.
+W tym rozdziale
+nie wymagamy
+od razu,
+aby ta
+podgrupa
+była normalna,
+lecz taką
+podgrupę
+zdołamy
+skonstruować.
+\end{definicja}
+
+\begin{twierdzenie}[Skończone grafy skończonych grup są wirtualnie wolne]
+\label{thm:tgrf-finite-graph-groups-virtually-free}
+Niech $\mathcal G$
+będzie skończonym
+spójnym
+grafem grup,
+w którym
+wszystkie grupy
+wierzchołkowe
+są skończone.
+Niech
+$\Pi=\pi_1(\mathcal G)$.
+Istnieje
+normalna
+wolna
+podgrupa
+$K\lhd\Pi$
+skończonego
+indeksu $d$
+i skończonego
+rzędu
+\[
+ \operatorname{rk}K
+ =1+d\left(
+ \sum_{e\in E(\Gamma)}
+       \frac{1}{|G_e|}
+ -\sum_{v\in V(\Gamma)}
+       \frac{1}{|G_v|}
+ \right),
+\]
+gdzie sumujemy
+każdą
+nieorientowaną
+krawędź
+dokładnie raz.
+\end{twierdzenie}
+\begin{proof}
+Wybierzmy
+dodatnią liczbę
+całkowitą $N$,
+będącą wspólną
+wielokrotnością
+rzędów wszystkich
+grup
+wierzchołkowych.
+Na ustalonym
+zbiorze $\Omega$
+o $N$ elementach
+każdą grupę
+$G_v$
+reprezentujemy
+przez wolne
+działanie
+permutacyjne:
+bierzemy
+$N/|G_v|$
+rozłącznych
+kopii jej
+lewego
+regularnego
+działania.
+Otrzymujemy
+iniektywne
+homomorfizmy
+$\rho_v:G_v\to
+\operatorname{Sym}(\Omega)$.
+Dla dowolnej
+krawędzi
+ograniczenia
+tych działań
+do $G_e$
+przez właściwe
+monomorfizmy
+są wolne:
+jeżeli
+nieidentyczny
+element
+$G_e$ ustalałby
+punkt,
+to jego
+obraz
+w grupie
+wierzchołkowej
+ustalałby
+punkt, wbrew
+wolności
+działania.
+Oba działania
+$G_e$
+mają zatem
+$N/|G_e|$
+orbit,
+z których
+każda
+jest
+regularna.
+
+Dwa wolne
+działania
+tej samej
+grupy skończonej
+na zbiorze
+o tej samej
+liczebności
+są sprzężone
+przez permutację
+tego zbioru:
+wybieramy
+bijekcję
+między
+orbitami,
+po jednym
+punkcie w
+każdej
+z par
+orbit
+i definiujemy
+bijekcję
+przez
+przenoszenie
+$x$-translacji
+na
+$x$-translację
+odpowiadającego
+punktu.
+Tak
+uzyskana
+bijekcja
+przeplata
+działania.
+
+Ustalmy
+drzewo
+rozpinające
+$D$ grafu
+i korzeń.
+Idziemy
+od korzenia
+po krawędziach
+drzewa.
+Jeżeli
+reprezentacja
+rodzica
+jest już
+ustalona,
+to
+sprzęgamy
+całą
+reprezentację
+dziecka
+odpowiednią
+permutacją
+tak, aby
+na grupie
+krawędziowej
+obie
+reprezentacje
+się zgadzały.
+Nie naruszamy
+wcześniejszych
+zgodności,
+bo dziecko
+ma dokładnie
+jednego
+poprzednika
+w drzewie.
+Po wszystkich
+takich
+zmianach
+spełnione
+są relacje
+drzewa
+$\rho_{o(e)}\iota_{e,-}
+=\rho_{t(e)}\iota_{e,+}$.
+
+Dla każdej
+krawędzi
+spoza drzewa
+wybieramy
+permutację
+$T_e$,
+która
+sprzęga
+odpowiednie
+dwa działania
+$G_e$.
+Możemy więc
+spełnić
+relacje
+$T_e\rho_{o(e)}\iota_{e,-}(a)
+T_e^{-1}
+=\rho_{t(e)}\iota_{e,+}(a)$
+dla wszystkich
+$a\in G_e$.
+Z prezentacji
+grupy
+fundamentalnej
+grafu grup
+otrzymujemy
+homomorfizm
+$\rho:\Pi\to
+\operatorname{Sym}(\Omega)$,
+będący
+na każdej
+grupie
+wierzchołkowej
+iniekcją.
+
+Niech
+$K=\ker\rho$.
+Jest to
+normalna
+podgrupa
+skończonego
+indeksu
+$d=|\rho(\Pi)|$.
+Dla każdego
+$k\in\Pi$
+i wierzchołka
+$T_{\mathcal G}$
+o stabilizatorze
+$kG_vk^{-1}$
+zachodzi
+\[
+ K\cap kG_vk^{-1}
+ =k(K\cap G_v)k^{-1}
+ =\{1\},
+\]
+bo $K$ jest
+normalna,
+a ograniczenie
+$\rho$ do $G_v$
+jest iniektywne.
+Działanie
+$K$ na drzewie
+Bassa--Serre'a
+jest
+swobodne
+na wierzchołkach
+i bez
+inwersji.
+Z dowodu
+stwierdzenia
+o wolnych
+działaniach
+na drzewach
+wynika,
+że $K$
+jest
+grupą wolną.
+
+Graf
+$K\backslash T_{\mathcal G}$
+jest skończony.
+Dokładniej,
+orbity $K$
+w zbiorze
+wierzchołków
+typu $v$,
+czyli w
+$\Pi/G_v$,
+odpowiadają
+klasom
+bocznym
+$\rho(\Pi)/\rho(G_v)$
+po utożsamieniu
+$\Pi/K$
+z obrazem
+$\rho$.
+Ich liczba to
+$d/|G_v|$.
+Podobnie
+orbity
+nieorientowanych
+krawędzi
+typu $e$
+mają
+liczność
+$d/|G_e|$,
+bo
+$G_e$
+zanurza się
+w odpowiedniej
+grupie
+wierzchołkowej,
+a zatem
+$\rho$
+ogranicza się
+do iniekcji
+na $G_e$.
+W ilorazie
+nie liczymy
+obu orientacji
+krawędzi
+osobno.
+Ponieważ
+$K$ działa
+na spójnym
+drzewie,
+iloraz
+jest
+spójny.
+Wzór
+na rząd
+podgrupy
+wolnej
+wynika
+więc z
+liczby
+krawędzi
+minus
+liczba
+wierzchołków
+plus jeden.
+\end{proof}
+
+\begin{przyklad}[Podgrupa wolna indeksu sześć]
+Dla
+$\Pi=C_2*C_3$
+możemy użyć
+naturalnego
+homomorfizmu
+$\Pi\to C_2\times C_3$,
+iniektywnego
+na obu
+grupach
+wierzchołkowych.
+Jego jądro
+ma indeks
+$d=6$
+i działa
+swobodnie
+na drzewie
+Bassa--Serre'a.
+Graf
+ilorazowy
+tego działania
+ma
+$6/2+6/3=5$
+wierzchołków
+oraz
+$6/1=6$
+krawędzi.
+Zatem
+jądro
+jest
+wolne rzędu
+$6-5+1=2$.
+W szczególności
+$C_2*C_3$
+jest
+wirtualnie
+wolna,
+choć
+sama
+nie jest
+wolna
+z powodu
+elementów
+torsyjnych.
+\end{przyklad}
