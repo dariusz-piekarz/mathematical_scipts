@@ -3459,3 +3459,10 @@ Właściciel: czat AZ I, wyłącznie `drafts/pl/complex_analysis_i/46-zaawansowa
 Raport `audits/complex_analysis_i/2026-12-26-AZ1-46-preparation-part2.md`. Baza `aa75ffa94c0a2f2145829360fdf4bf7cc8aa6353`, rodzic `a05ccadffddc33146f41ef174b05a14661c8d58e`, niezwiązana delta odbioru GW zachowana. Statusy M/E pochodzą z bazy; bez zmian rejestrów. Szkic `a0e8932731d425518c40b297a62c97e6c0005a91` → `c38ab15257a063cab1dbd84dd3387f9b8b5e3880`, niezmienione wprowadzenie i §1, dopisana §2 (833 wierszy łącznie). Pełne twierdzenie interpolacyjne Carlesona (4 równoważne warunki), nieskończone Pick/Montel, jednostajna stała interpolacji, separacja iloczynowa i miara dyskretna Carlesona, obustronne oszacowania Grama i kontrola normy interpolantu. 52/52 źródeł zgodnych, 14 etykiet, 16/16 kwalifikowanych, 11/11 lokalnych, skaner 0 kandydatów i self-test PASS. FA-11/12 i ME-12 pozostają pending/E0, użyte twierdzenia rozliczone na aktualnym materiale. Bez formalnego odbioru, bez CI/PDF; 49/50 aktywnych. Właściciel AZ I wyłącznie szkic, plan, raporty AZ1-46.
 
 **AZ1-46 — Następnie:** §3 — pełny dowód twierdzenia o koronie i potrzebne oszacowania; potem jeden naprawczy, wspólny E3/DG-01 i wspólny R3/S3.
+
+
+### 26.12.2026 — AZ1-46: przygotowanie, partia 3
+
+Raport `audits/complex_analysis_i/2026-12-26-AZ1-46-preparation-part3.md`. Baza `9c924af5931ebb0c8b509e70863c80c892a47019`, rodzic `2d0275bf19d6652b2aa8ea06d1a81ff2cf5f30c3`, zachowano niezwiązane delty HA-24 i ME-01. Szkic `c38ab15257a063cab1dbd84dd3387f9b8b5e3880` → `20a4a484dc478a975ac22abb8c70333ffe2070d9` (1349 wierszy). Dopisana §3: ważone oszacowania pochodnych, rozkład H¹, rozwiązanie d-bar z kontrolą śladu, pełny dowód twierdzenia o koronie z jawną nieoptymalną stałą, gęstość charakterów ewaluacji. 53/53 źródeł i 4/4 narzędzi zgodnych, 22 etykiety, 27/27 kwalifikowanych, 20/20 lokalnych, skaner 0 kandydatów, self-test PASS. FA-06/11/12 i ME-12 nadal pending/E0. Przygotowanie 3/3 zakończone; 49/50 aktywnych, brak odbioru formalnego i CI/PDF.
+
+**AZ1-46 — Następnie:** jeden audyt naprawczy całego rozdziału, potem wspólny E3/DG-01 i R3/S3.

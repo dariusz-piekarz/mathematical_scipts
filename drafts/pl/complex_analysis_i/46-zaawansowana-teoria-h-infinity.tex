@@ -1,4 +1,4 @@
-% AZ1-46 — szkic, przygotowanie §1; nieaktywny, bez statusów odbioru.
+% AZ1-46 — szkic kompletny, przed audytem naprawczym; nieaktywny.
 \chapter{Zaawansowana teoria $H^\infty$}
 \label{az1:ch:advanced-h-infinity}
 
@@ -831,3 +831,519 @@ Dolna i górna stała w warunku 4 dotyczą macierzy
 dowolnie dużych, z tymi samymi $\alpha$ i $\beta$;
 sama dodatnia określoność każdej skończonej macierzy
 Grama nie zapewnia takiego dolnego oszacowania.
+
+\section{Twierdzenie o koronie}
+\label{az1:sec:corona}
+
+Punktowy dolny warunek na moduły skończonej rodziny
+funkcji z $H^\infty$ okazuje się wystarczający do
+rozwiązania równania Bézouta w tej algebrze.
+Przygotujemy oszacowanie rozwiązania równania
+$\bar\partial u=g$ na podstawie miar Carlesona
+związanych z pochodnymi funkcji ograniczonych.
+
+W tej sekcji $\mathrm dA=\pi^{-1}\mathrm d\lambda_2$
+oznacza unormowaną miarę pola na $\mathbb D$.
+Przyjmujemy $L(z)=\log(1/|z|^2)$ dla $z\ne0$
+oraz $L(0)=0$ (wartość w punkcie $0$ nie wpływa
+na całki względem $A$). Operatory
+$\partial_z=\frac12(\partial_x-i\partial_y)$ i
+$\bar\partial_z=\frac12(\partial_x+i\partial_y)$
+mają znaczenie przyjęte w AZ1-12.
+
+\begin{lemat}[Oszacowania pochodnych w przestrzeni Hardy'ego]
+\label{az1:lem:corona-derivative-estimates}
+Dla $v\in H^2$ mamy
+\[
+ \begin{aligned}
+ \int_{\mathbb D}|v'(z)|^2 L(z)\,\mathrm dA(z)
+ &=\|v\|_{H^2}^2-|v(0)|^2,\\
+ \int_{\mathbb D}|v(z)|^2 L(z)\,\mathrm dA(z)
+ &\le\|v\|_{H^2}^2.
+ \end{aligned}
+\]
+Jeżeli ponadto $f\in H^\infty$, to
+\[
+ \int_{\mathbb D}|f'(z)|^2|v(z)|^2L(z)\,\mathrm dA(z)
+ \le4\|f\|_{H^\infty}^2\|v\|_{H^2}^2.
+\]
+W szczególności $|f'|^2 L\,\mathrm dA$ jest miarą Carlesona.
+\end{lemat}
+\begin{proof}
+Niech $v(z)=\sum_{k=0}^\infty a_kz^k$ będzie rozwinięciem
+Taylora funkcji $v$. Z ortogonalności jednomianów na
+okręgu, dla $0<r<1$, wynika
+\[
+ \int_{\mathbb T}|v'(r\zeta)|^2\,\mathrm dm(\zeta)
+ =\sum_{k\ge1} k^2|a_k|^2 r^{2k-2}.
+\]
+Równość uzyskujemy najpierw dla sum częściowych,
+a następnie z jednostajnej zbieżności szeregu
+pochodnych na okręgu o promieniu $r$.
+Całkując względem $2r\log(1/r^2)\,\mathrm dr$
+i stosując twierdzenie Tonellego, otrzymujemy
+\[
+ \int_{\mathbb D}|v'|^2L\,\mathrm dA
+ =\sum_{k\ge1}|a_k|^2
+       \left(2k^2\int_0^1 r^{2k-1}\log(1/r^2)\,\mathrm dr\right).
+\]
+Całka w nawiasie wynosi $1$: po podstawieniu $t=r^2$
+jest to $k^2\int_0^1t^{k-1}\log(1/t)\,\mathrm dt$,
+a całkowanie przez części daje $k^2/k^2=1$.
+Z ortogonalności, tym razem dla samej funkcji $v$,
+i przejścia z $r\uparrow1$ mamy
+$\|v\|_{H^2}^2=\sum_{k\ge0}|a_k|^2$, co dowodzi
+pierwszej równości. Z definicji normy $H^2$ wynika
+\[
+ \int_{\mathbb D}|v|^2L\,\mathrm dA
+ \le\|v\|_{H^2}^2\int_0^1 2r\log(1/r^2)\,\mathrm dr
+ =\|v\|_{H^2}^2.
+\]
+Iloczyn $fv$ należy do $H^2$, a jego norma nie
+przekracza $\|f\|_{H^\infty}\|v\|_{H^2}$, co widać
+na każdym okręgu o promieniu $r<1$.
+Z równości $f'v=(fv)'-fv'$ i nierówności
+$|s-t|^2\le 2|s|^2+2|t|^2$ otrzymujemy
+\[
+ \begin{aligned}
+ \int_{\mathbb D}|f'v|^2L\,\mathrm dA
+ &\le2\int_{\mathbb D}|(fv)'|^2L\,\mathrm dA
+     +2\|f\|_{H^\infty}^2\int_{\mathbb D}|v'|^2L\,\mathrm dA\\
+ &\le 4\|f\|_{H^\infty}^2\|v\|_{H^2}^2.
+ \end{aligned}
+\]
+Ostatni wniosek wynika z Twierdzenia~\ref{az1:thm:carleson-embedding}
+dla $p=2$.
+\end{proof}
+
+\begin{lemat}[Rozkład iloczynowy funkcji z $H^1$]
+\label{az1:lem:corona-h1-factorization}
+Dla każdej $h\in H^1$ istnieją $a,b\in H^2$ takie, że
+$h=ab$ i
+$\|a\|_{H^2}\|b\|_{H^2}=\|h\|_{H^1}$.
+\end{lemat}
+\begin{proof}
+Dla $h=0$ bierzemy $a=b=0$. Dla $h\ne0$ stosujemy
+\atlasref{AZ1-43::az1:thm:hardy-factorization}{faktoryzację Hardy'ego}:
+$h=cBS_\sigma O_u$, gdzie $u=\log|h^*|\in L^1(\mathbb T,m)$
+i $|c|=1$. Z definicji funkcji zewnętrznej
+$O_{u/2}^2=O_u$, a jej moduł w punkcie $r\zeta$
+jest równy $\exp(\mathcal P(u/2)(r\zeta))$.
+Nierówność Jensena względem probabilistycznej miary
+Poissona daje
+\[
+ |O_{u/2}(r\zeta)|^2
+ =\exp(\mathcal Pu(r\zeta))
+ \le\mathcal P(e^u)(r\zeta).
+\]
+Całkując po $\zeta\in\mathbb T$ i wykorzystując
+całkę jądra Poissona równą $1$, dostajemy
+$\|O_{u/2}\|_{H^2}^2\le\int_{\mathbb T}|h^*|\,\mathrm dm$.
+Z \atlasref{AZ1-43::az1:prop:outer-singular-properties}{własności funkcji zewnętrznych}
+mamy $|(O_{u/2})^*|^2=e^u=|h^*|$ prawie wszędzie.
+Przyjmijmy $a=cBS_\sigma O_{u/2}$ i $b=O_{u/2}$.
+Iloczyn $cBS_\sigma$ jest funkcją wewnętrzną, a więc
+jest ograniczony przez $1$ i ma moduł granicy
+niestycznej równy $1$ prawie wszędzie.
+Stąd $a,b\in H^2$ oraz $h=ab$.
+Izometria śladu z
+\atlasref{AZ1-42::az1:thm:hardy-boundary-fourier}{charakterystyki Fouriera}
+daje
+\[
+ \|a\|_{H^2}^2=\|b\|_{H^2}^2
+ =\int_{\mathbb T}|h^*|\,\mathrm dm=\|h\|_{H^1}.
+\]
+\end{proof}
+
+\begin{lemat}[Równanie $\bar\partial$ z ograniczonym śladem]
+\label{az1:lem:corona-dbar}
+Niech $n\ge1$ i $f_1,\ldots,f_n\in H^\infty$
+spełniają $\|f_j\|_{H^\infty}\le1$. Oznaczmy
+$F=(\sum_{j=1}^n|f_j'|^2)^{1/2}$.
+Niech $g$ będzie funkcją zespoloną klasy $C^\infty$
+na otwartym otoczeniu $\overline{\mathbb D}$.
+Załóżmy, że dla pewnych $A_0,B_0\ge0$ na $\mathbb D$
+zachodzą oszacowania
+\[
+ |g|\le A_0F,\qquad |\partial_zg|\le B_0F^2.
+\]
+Wówczas istnieją $u\in C^\infty(\mathbb D,\C)$
+i $q\in L^\infty(\mathbb T,m)$ takie, że
+\[
+ \bar\partial_z u=g,\qquad
+ \sup_{0<r<1}\|u(r\,\cdot)\|_{L^2(\mathbb T,m)}<\infty,
+ \qquad u(r\,\cdot)\longrightarrow q
+ \quad\text{w }L^2(\mathbb T,m)\text{ przy }r\uparrow1,
+\]
+przy czym $\|q\|_{L^\infty(\mathbb T,m)}
+\le 6\sqrt n\,A_0+4n B_0$.
+\end{lemat}
+\begin{proof}
+Z Lematu~\ref{az1:lem:corona-derivative-estimates}
+dla dowolnego $a\in H^2$ mamy
+\[
+ \int_{\mathbb D}F^2|a|^2L\,\mathrm dA
+ \le4n\|a\|_{H^2}^2.
+\]
+Niech $h$ będzie wielomianem holomorficznym.
+Najpierw wykażemy równość
+\begin{equation}
+ \label{az1:eq:corona-weighted-green}
+ \int_{\mathbb D}gh\,\mathrm dA
+ =\int_{\mathbb D}\partial_z(zgh)L\,\mathrm dA.
+\end{equation}
+Dla $z\ne0$ mamy $\partial_zL=-1/z$, a zatem
+$\partial_z(zghL)=\partial_z(zgh)L-gh$.
+Całkujemy tę równość po pierścieniu
+$\{z:\varepsilon<|z|<1\}$. Z postaci zespolonej
+\atlasref{AZ1-07::az1:prop:complex-green}{wzoru Greena}
+(po sprzężeniu zespolonym odpowiedniej równości)
+całka z $\partial_z(zghL)$ względem $A$ jest równa
+$-1/(2\pi i)$ razy całka z $zghL\,\mathrm d\bar z$
+po dodatnio zorientowanym brzegu pierścienia.
+Na zewnętrznym okręgu $L=0$, a moduł całki po
+wewnętrznym okręgu jest ograniczony przez
+$2\pi\,\varepsilon^2\log(1/\varepsilon^2)$
+razy supremum $|gh|$ na domkniętym dysku.
+Oszacowanie dąży do zera przy $\varepsilon\downarrow0$.
+Ponieważ $gh$ i $\partial_z(zgh)$ są ograniczone
+na domkniętym dysku, a $L$ jest całkowalna,
+przejście graniczne dowodzi \eqref{az1:eq:corona-weighted-green}.
+
+Z Lematu~\ref{az1:lem:corona-h1-factorization}
+zapisujemy $h=ab$ z $a,b\in H^2$.
+Oznaczmy $N=\|a\|_{H^2}\|b\|_{H^2}=\|h\|_{H^1}$.
+Z nierówności Cauchy'ego--Schwarza względem
+miary $L\,\mathrm dA$ oraz poprzedniego oszacowania
+dla $F$ dostajemy
+\[
+ \begin{aligned}
+ \int_{\mathbb D}|g||h|L\,\mathrm dA
+ &\le A_0
+ \left(\int_{\mathbb D}F^2|a|^2L\,\mathrm dA\right)^{1/2}
+ \left(\int_{\mathbb D}|b|^2L\,\mathrm dA\right)^{1/2}
+ \le 2\sqrt n\,A_0N,\\
+ \int_{\mathbb D}|\partial_zg||h|L\,\mathrm dA
+ &\le B_0
+ \left(\int_{\mathbb D}F^2|a|^2L\,\mathrm dA\right)^{1/2}
+ \left(\int_{\mathbb D}F^2|b|^2L\,\mathrm dA\right)^{1/2}
+ \le 4n B_0N.
+ \end{aligned}
+\]
+Podobnie, wykorzystując $h'=a'b+ab'$ i pierwszą
+równość w Lemacie~\ref{az1:lem:corona-derivative-estimates},
+otrzymujemy
+\[
+ \begin{aligned}
+ \int_{\mathbb D}|g||h'|L\,\mathrm dA
+ &\le A_0\int_{\mathbb D}
+             F(|a'||b|+|a||b'|) L\,\mathrm dA\\
+ &\le A_0\bigl(\|a'\|_{L^2(\mathbb D,L\,\mathrm dA)}
+                      \|Fb\|_{L^2(\mathbb D,L\,\mathrm dA)}
+              +\|Fa\|_{L^2(\mathbb D,L\,\mathrm dA)}
+                      \|b'\|_{L^2(\mathbb D,L\,\mathrm dA)}\bigr)
+ \le4\sqrt n\,A_0N.
+ \end{aligned}
+\]
+Ponieważ $\partial_z(zgh)=gh+z(\partial_zg)h+zgh'$,
+z \eqref{az1:eq:corona-weighted-green} i $|z|\le1$
+wnioskujemy, że
+\begin{equation}
+ \label{az1:eq:corona-functional-bound}
+ \left|\int_{\mathbb D}gh\,\mathrm dA\right|
+ \le C\|h\|_{H^1},\qquad C=6\sqrt n\,A_0+4n B_0.
+\end{equation}
+
+Wybierzmy $R>1$ tak, aby dysk domknięty o promieniu $R$
+był zawarty w otoczeniu, na którym $g$ jest gładka.
+Mnożąc $g$ przez gładką funkcję o zwartym nośniku
+w dysku o promieniu $R$, równą $1$ w otoczeniu
+$\overline{\mathbb D}$, i przedłużając przez zero,
+otrzymujemy funkcję testową na $\C$.
+Z \atlasref{AZ1-12::az1:cor:cauchy-transform-smooth}{własności transformaty Cauchy'ego}
+istnieje zatem $v\in C^\infty(\C,\C)$ z
+$\bar\partial_z v=g$ na $\mathbb D$.
+Z zespolonego wzoru Greena i holomorficzności $h$ mamy
+\[
+ \int_{\mathbb D}gh\,\mathrm dA
+ =\frac{1}{2\pi i}\int_{\mathbb T}vh\,\mathrm d\zeta
+ =\int_{\mathbb T} v(\zeta)\zeta h(\zeta)\,\mathrm dm(\zeta).
+\]
+Niech $X$ będzie podprzestrzenią liniową w $L^1(\mathbb T,m)$
+złożoną ze śladów wielomianów holomorficznych
+o zerowym wyrazie wolnym, czyli funkcji postaci
+$\zeta\mapsto\zeta h(\zeta)$.
+Każdy taki element $X$ jednoznacznie określa
+wielomian $h$, ponieważ dwa wielomiany o tych samych
+wartościach brzegowych prawie wszędzie są równe.
+Określmy funkcjonał $\Lambda$ na $X$ wzorem
+\[
+ \Lambda(\zeta h)=\int_{\mathbb D}gh\,\mathrm dA.
+\]
+Jest on $\C$-liniowy, a z \eqref{az1:eq:corona-functional-bound}
+oraz $\|\zeta h\|_{L^1(\mathbb T,m)}=\|h\|_{H^1}$
+wynika $\|\Lambda\|\le C$.
+Z \atlasref{FA-06::thm:hb-normed}{twierdzenia Hahna--Banacha}
+przedłużamy $\Lambda$ do ciągłego funkcjonału
+$\C$-liniowego na $L^1(\mathbb T,m)$ o tej samej normie.
+Z \atlasref{FA-12::thm:lp-dual12}{opisu przestrzeni sprzężonej do $L^1$}
+istnieje $q\in L^\infty(\mathbb T,m)$ o normie
+nie większej niż $C$, reprezentująca przedłużony
+funkcjonał przez całkowanie iloczynu z $q$.
+W szczególności dla $k\ge1$ (podstawiamy $h(z)=z^{k-1}$)
+mamy
+\[
+ \int_{\mathbb T}(v(\zeta)-q(\zeta))\zeta^k\,\mathrm dm(\zeta)=0.
+\]
+Funkcja $v|_{\mathbb T}-q$ należy więc do
+$L^2_+(\mathbb T)$: jest kwadratowo całkowalna
+i wszystkie jej współczynniki Fouriera o ujemnych
+indeksach są zerowe. Z
+\atlasref{AZ1-42::az1:thm:hardy-boundary-fourier}{charakterystyki śladu $H^2$}
+istnieje $V\in H^2$ o śladzie $v|_{\mathbb T}-q$.
+Ustalmy $u=v-V$ na $\mathbb D$. Jest to funkcja
+gładka spełniająca $\bar\partial_z u=g$.
+Ponieważ $v(r\,\cdot)$ zbiega jednostajnie do
+$v|_{\mathbb T}$, a $V(r\,\cdot)$ zbiega do
+$V^*$ w $L^2(\mathbb T,m)$ na mocy
+\atlasref{AZ1-42::az1:thm:hardy-fatou}{twierdzenia Fatou},
+mamy $u(r\,\cdot)\to q$ w $L^2(\mathbb T,m)$.
+Jednostajne ograniczenie norm promieniowych
+wynika z ograniczoności $v$ na domkniętym dysku
+i $V\in H^2$. To kończy dowód.
+\end{proof}
+
+Wniosek lematu dotyczy ograniczoności śladu,
+nie zaś ograniczoności $u$ w całym dysku.
+W dowodzie poniżej ograniczoność funkcji
+holomorficznych odzyskamy ze śladów po
+skorygowaniu rozwiązania gładkiego.
+
+\begin{twierdzenie}[Twierdzenie Carlesona o koronie]
+\label{az1:thm:corona}
+Niech $n\ge1$ i $f_1,\ldots,f_n\in H^\infty$.
+Następujące warunki są równoważne:
+\begin{enumerate}
+ \item Istnieje $\delta>0$ takie, że
+ $\sum_{j=1}^n|f_j(z)|^2\ge\delta^2$ dla każdego
+ $z\in\mathbb D$.
+ \item Istnieją $h_1,\ldots,h_n\in H^\infty$
+ takie, że $\sum_{j=1}^n f_jh_j=1$ na $\mathbb D$.
+\end{enumerate}
+Jeżeli dodatkowo $\sum_{j=1}^n|f_j|^2\le1$ na
+$\mathbb D$, to w warunku 2 można wybrać rozwiązanie z
+$\max_j\|h_j\|_{H^\infty}\le K(n,\delta)$,
+gdzie
+\[
+ K(n,\delta)=\delta^{-2}
+ +2n\bigl(6\sqrt n(\delta^{-4}+\delta^{-6})
+             +12n(\delta^{-6}+\delta^{-8})\bigr).
+\]
+Nie twierdzimy, że jest to optymalna stała.
+\end{twierdzenie}
+\begin{proof}
+Jeżeli zachodzi 2, to z nierówności
+Cauchy'ego--Schwarza dostajemy dla $z\in\mathbb D$
+\[
+ 1\le
+ \left(\sum_{j=1}^n|f_j(z)|^2\right)^{1/2}
+ \left(\sum_{j=1}^n\|h_j\|_{H^\infty}^2\right)^{1/2}.
+\]
+Drugi czynnik jest dodatni i niezależny od $z$,
+co dowodzi 1.
+
+Załóżmy 1 i najpierw rozpatrzmy dane unormowane,
+$\delta^2\le S=\sum_{j=1}^n|f_j|^2\le1$ na
+$\mathbb D$, z dodatkowym założeniem, że wszystkie
+$f_j$ są holomorficzne na otwartym otoczeniu
+$\overline{\mathbb D}$. Przez ciągłość $S\ge\delta^2$
+również na $\overline{\mathbb D}$; na pewnym jego
+otwartym otoczeniu $S$ jest dodatnia.
+Definiujemy tam gładkie funkcje
+\[
+ \phi_j=\frac{\overline{f_j}}{S},\qquad 1\le j\le n.
+\]
+Spełniają one
+\[
+ \sum_{j=1}^n f_j\phi_j=1,\qquad
+ \sum_{j=1}^n f_j\bar\partial_z\phi_j=0.
+\]
+Druga równość wynika z różniczkowania pierwszej
+i holomorficzności wszystkich $f_j$.
+
+Niech $F=(\sum_{j=1}^n|f_j'|^2)^{1/2}$ oraz
+$P=\partial_z S=\sum_{j=1}^n f_j'\overline{f_j}$.
+Mamy $\bar\partial_z S=\overline P$,
+$\partial_z\bar\partial_zS=F^2$ i, na $\mathbb D$,
+$|P|\le F\sqrt S\le F$. Z $|f_j|\le1$ i
+$S\ge\delta^2$ otrzymujemy $|\phi_j|\le\delta^{-2}$.
+Bezpośrednie różniczkowanie daje
+\[
+ \begin{aligned}
+ \partial_z\phi_j&=-\overline{f_j}P/S^2,\\
+ \bar\partial_z\phi_j&=\overline{f_j'}/S
+                         -\overline{f_j}\overline P/S^2,\\
+ \partial_z\bar\partial_z\phi_j
+ &=-\overline{f_j'}P/S^2-\overline{f_j}F^2/S^2
+                +2\overline{f_j}|P|^2/S^3.
+ \end{aligned}
+\]
+W konsekwencji na $\mathbb D$ zachodzą oszacowania
+\[
+ \begin{aligned}
+ |\partial_z\phi_j|&\le\delta^{-4}F,\\
+ |\bar\partial_z\phi_j|&\le(\delta^{-2}+\delta^{-4})F,\\
+ |\partial_z\bar\partial_z\phi_j|
+ &\le(2\delta^{-4}+2\delta^{-6})F^2.
+ \end{aligned}
+\]
+Dla $1\le j,k\le n$ niech $g_{jk}=\phi_j\bar\partial_z\phi_k$.
+Wykorzystując powyższe nierówności i regułę
+różniczkowania iloczynu, dostajemy
+\[
+ |g_{jk}|\le(\delta^{-4}+\delta^{-6})F,qquad
+ |\partial_zg_{jk}|\le(3\delta^{-6}+3\delta^{-8})F^2.
+\]
+Każda $g_{jk}$ jest gładka w otoczeniu
+$\overline{\mathbb D}$. Stosujemy
+Lemat~\ref{az1:lem:corona-dbar} z
+$A_0=\delta^{-4}+\delta^{-6}$ i
+$B_0=3\delta^{-6}+3\delta^{-8}$.
+Dostajemy gładkie rozwiązania $u_{jk}$ równania
+$\bar\partial_z u_{jk}=g_{jk}$, o jednostajnie
+ograniczonych normach promieniowych $L^2(\mathbb T,m)$
+i śladach $q_{jk}$ w sensie zbieżności w $L^2(\mathbb T,m)$,
+takich że
+\[
+ \|q_{jk}\|_{L^\infty(\mathbb T,m)}
+ \le C=6\sqrt n(\delta^{-4}+\delta^{-6})
+               +12n(\delta^{-6}+\delta^{-8}).
+\]
+Definiujemy na $\mathbb D$
+\[
+ h_j=\phi_j+\sum_{k=1}^n f_k(u_{jk}-u_{kj}),
+ \qquad 1\le j\le n.
+\]
+Z antysymetrii wyrażeń $u_{jk}-u_{kj}$ wynika
+\[
+ \sum_{j=1}^n f_jh_j
+ =\sum_{j=1}^n f_j\phi_j+
+       \sum_{j,k=1}^n f_jf_k(u_{jk}-u_{kj})=1.
+\]
+Ponadto, korzystając z równań dla $u_{jk}$, mamy
+\[
+ \begin{aligned}
+ \bar\partial_z h_j
+ &=\bar\partial_z\phi_j+
+       \sum_{k=1}^n f_k(\phi_j\bar\partial_z\phi_k
+                             -\phi_k\bar\partial_z\phi_j)\\
+ &=\bar\partial_z\phi_j+
+       \phi_j\sum_{k=1}^n f_k\bar\partial_z\phi_k
+       -\left(\sum_{k=1}^n f_k\phi_k\right)\bar\partial_z\phi_j
+ =0.
+ \end{aligned}
+\]
+Każda $h_j$ jest więc holomorficzna.
+Z ograniczoności $\phi_j$, $f_k$ i jednostajnego
+ograniczenia norm promieniowych $u_{jk}$ w $L^2(\mathbb T,m)$
+wynika $h_j\in H^2$.
+Ponieważ $f_k(r\,\cdot)$ i $\phi_j(r\,\cdot)$
+zbiegają jednostajnie do swoich ograniczeń do $\mathbb T$,
+a $u_{jk}(r\,\cdot)\to q_{jk}$ w $L^2(\mathbb T,m)$,
+ślad $h_j^*$ ma postać
+\[
+ h_j^*=\phi_j|_{\mathbb T}+
+            \sum_{k=1}^n f_k|_{\mathbb T}(q_{jk}-q_{kj}).
+\]
+Istotnie, dla każdego iloczynu $f_k(r\,\cdot)u_{jk}(r\,\cdot)$
+różnicę z iloczynem granic zapisujemy jako sumę
+różnicy pierwszych czynników pomnożonej przez
+$u_{jk}(r\,\cdot)$ oraz różnicy drugich
+pomnożonej przez $f_k|_{\mathbb T}$.
+Obie normy $L^2$ dążą do zera.
+Stąd $\|h_j^*\|_{L^\infty(\mathbb T,m)}\le\delta^{-2}+2nC$.
+Z reprezentacji Poissona śladu $H^2$ w
+\atlasref{AZ1-42::az1:thm:hardy-boundary-fourier}{charakterystyce Fouriera}
+wynika $|h_j(z)|\le\delta^{-2}+2n C$ w całym dysku,
+ponieważ jądro Poissona jest nieujemne i ma całkę $1$.
+W szczególności $h_j\in H^\infty$. Otrzymaliśmy
+stałą $K(n,\delta)$ niezależną od rozmiaru otoczenia
+$\overline{\mathbb D}$.
+
+Dla ogólnych danych unormowanych bierzemy ciąg
+$r_l\in(0,1)$ dążący do $1$ i funkcje
+$f_j^{(l)}(z)=f_j(r_lz)$, holomorficzne na dysku
+o promieniu $1/r_l$. Zachowują one na $\mathbb D$
+nierówności $\delta^2\le\sum_j|f_j^{(l)}|^2\le1$.
+Z wykazanego kroku istnieją $h_j^{(l)}\in H^\infty$,
+dla których $\sum_j f_j^{(l)}h_j^{(l)}=1$ oraz
+$\|h_j^{(l)}\|_{H^\infty}\le K(n,\delta)$.
+Z \atlasref{AZ1-27::az1:thm:montel-holomorphic}{twierdzenia Montela}
+każda z $n$ rodzin jest normalna. Wybierając kolejno
+podciągi dla $j=1,\ldots,n$, uzyskujemy jeden podciąg,
+na którym wszystkie $h_j^{(l)}$ zbiegają lokalnie
+jednostajnie do funkcji holomorficznych $h_j$.
+Ograniczenie norm przechodzi punktowo do granicy.
+Ponadto $f_j^{(l)}\to f_j$ lokalnie jednostajnie,
+więc przechodząc do granicy w równaniu Bézouta,
+otrzymujemy $\sum_jf_jh_j=1$.
+
+Wreszcie dla dowolnych danych spełniających 1
+niech $M=(\sum_{j=1}^n\|f_j\|_{H^\infty}^2)^{1/2}$.
+Mamy $M\ge\delta>0$, więc rodzina $(f_j/M)_{j=1}^n$
+spełnia warunki unormowane z dolną stałą $\delta/M$.
+Jeżeli $(b_j)_{j=1}^n$ jest rozwiązaniem dla tej
+rodziny, to $h_j=b_j/M$ jest rozwiązaniem dla
+pierwotnej. Każda $h_j$ należy do $H^\infty$.
+\end{proof}
+
+Warunek braku wspólnego zera nie wystarcza: na
+przykład dla $n=1$ i $f(z)=1-z$ nie ma zer
+w dysku, jednak $1/f$ jest nieograniczona. Warunek
+1 w twierdzeniu daje jednostajną separację od zera,
+także dla ciągów punktów zbliżających się do brzegu.
+
+Aby wyjaśnić nazwę twierdzenia, niech
+$\mathfrak M(H^\infty)$ oznacza zbiór niezerowych
+ciągłych funkcjonałów $\C$-liniowych
+$\chi:H^\infty\to\C$ spełniających
+$\chi(fg)=\chi(f)\chi(g)$ dla wszystkich
+$f,g\in H^\infty$; nazywamy je charakterami.
+Z niezerowości i multiplikatywności wynika $\chi(1)=1$.
+Zbiór ten wyposażamy w topologię zbieżności
+punktowej na $H^\infty$. Każdy punkt $z\in\mathbb D$
+wyznacza charakter $e_z(f)=f(z)$: normę
+funkcjonału ogranicza $1$, a $e_z(1)=1$.
+
+\begin{wniosek}[Gęstość charakterów ewaluacji]
+\label{az1:cor:corona-density}
+Zbiór $\{e_z:z\in\mathbb D\}$ jest gęsty w
+$\mathfrak M(H^\infty)$.
+\end{wniosek}
+\begin{proof}
+Gdyby $\chi\in\mathfrak M(H^\infty)$ nie należał
+do domknięcia tego zbioru, to istniałyby
+$f_1,\ldots,f_n\in H^\infty$ i $\varepsilon>0$
+takie, że otoczenie
+\[
+ \{\eta\in\mathfrak M(H^\infty):
+             |\eta(f_j)-\chi(f_j)|<\varepsilon
+             \text{ dla wszystkich }1\le j\le n\}
+\]
+nie zawierałoby żadnego $e_z$.
+Zatem dla każdego $z\in\mathbb D$ co najmniej
+jedna z liczb $|f_j(z)-\chi(f_j)|$ byłaby nie mniejsza
+niż $\varepsilon$. Funkcje $g_j=f_j-\chi(f_j)1$
+spełniałyby $\sum_j|g_j|^2\ge\varepsilon^2$.
+Z Twierdzenia~\ref{az1:thm:corona} istniałyby
+$h_j\in H^\infty$ z $\sum_jg_jh_j=1$.
+Stosując $\chi$ do obu stron, otrzymalibyśmy
+$1=\sum_j\chi(g_j)\chi(h_j)=0$, wbrew
+$\chi(g_j)=0$ i $\chi(1)=1$.
+\end{proof}
+
+Tak więc wszystkie charaktery można przybliżać
+w topologii zbieżności punktowej przez ewaluacje
+w punktach dysku; domniemana otwarta część
+przestrzeni charakterów pozbawiona ewaluacji
+jest pusta. Nie wynika z tego, że każdy charakter jest ewaluacją.
