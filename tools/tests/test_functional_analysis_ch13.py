@@ -26,7 +26,7 @@ class Chapter13Audit(unittest.TestCase):
 
     def test_core_theorem_labels(self):
         for label in (
-            "lem:cs13", "prop:parallelogram13", "thm:projection-convex13",
+            "lem:cs13", "prop:parallelogram13", "thm:jordan-von-neumann13", "thm:projection-convex13",
             "thm:orth-decomposition13", "thm:riesz-hilbert13", "lem:bessel13",
             "thm:countable-fourier-support13", "thm:parseval13",
             "thm:hilbert-basis13", "thm:hilbert-hamel-uncountable13",
@@ -37,7 +37,7 @@ class Chapter13Audit(unittest.TestCase):
 
     def test_environment_counts(self):
         expected = {
-            "proof": 14, "twierdzenie": 10, "stwierdzenie": 2,
+            "proof": 15, "twierdzenie": 11, "stwierdzenie": 2,
             "lemat": 2, "definicja": 4, "przyklad": 5, "uwaga": 5,
         }
         for env, n in expected.items():
@@ -51,10 +51,10 @@ class Chapter13Audit(unittest.TestCase):
         ]
         labels = [m for text in texts for m in re.findall(r"\\label\{([^}]+)\}", text)]
         self.assertEqual(len(labels), len(set(labels)))
-        self.assertEqual(len(re.findall(r"\\label\{([^}]+)\}", self.source)), 30)
+        self.assertEqual(len(re.findall(r"\\label\{([^}]+)\}", self.source)), 31)
         refs = re.findall(r"\\(?:ref|eqref|pageref)\{([^}]+)\}", self.source)
         refs += re.findall(r"\\hyperref\[([^\]]+)\]", self.source)
-        self.assertEqual(len(refs), 17)
+        self.assertEqual(len(refs), 18)
         self.assertEqual(sorted(set(refs) - set(labels)), [])
 
     def test_polish_terminology(self):
@@ -86,6 +86,19 @@ class Chapter13Audit(unittest.TestCase):
         z = (norm(add(x,y))**2 - norm(minus(x,y))**2
              + 1j*norm(add(x,iy))**2 - 1j*norm(minus(x,iy))**2)/4
         self.assertAlmostEqual(abs(z-inner(x, y)), 0)
+
+    def test_jordan_von_neumann_reconstruction(self):
+        x, y, z = [2+1j, -1j], [3j, 1-2j], [1, 2j]
+        add = lambda a, b: [u+v for u, v in zip(a, b)]
+        sub = lambda a, b: [u-v for u, v in zip(a, b)]
+        times_i = lambda a: [1j*u for u in a]
+        Q = lambda a: inner(a, a).real
+        B = lambda a, b: (Q(add(a,b))-Q(sub(a,b)))/4
+        self.assertAlmostEqual(B(add(x,z),y)+B(sub(x,z),y), 2*B(x,y))
+        self.assertAlmostEqual(B(times_i(x),y), -B(x,times_i(y)))
+        self.assertAlmostEqual(abs(B(x,y)+1j*B(x,times_i(y))-inner(x,y)),0)
+        self.assertAlmostEqual(B(x,x),Q(x))
+        self.assertIn(r"HA-03::thm:dt-series-fejer",self.source)
 
     def test_cauchy_schwarz_and_bessel(self):
         x = [1+1j, 2-1j, -4j]
