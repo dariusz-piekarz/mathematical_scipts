@@ -55,6 +55,7 @@ jobs:
           canonical = Path("latex/pl/code-listings.tex").read_text(encoding="utf-8")
           assert master.count(canonical) == 1
           assert Path("application/config/preambles/PDE.tex").read_text(encoding="utf-8").count(canonical) == 1
+          assert len(manifest["chapters"]) == 33
           definitions = collections.defaultdict(list)
           references = collections.defaultdict(list)
           chapter_rows = []
@@ -62,6 +63,9 @@ jobs:
           for number, name in enumerate(inputs, 1):
               path = Path(name)
               data = path.read_bytes()
+              row = manifest["chapters"][number-1]
+              assert row["bytes"] == len(data), (name, "manifest bytes")
+              assert row["sha256"] == hashlib.sha256(data).hexdigest(), (name, "manifest SHA-256")
               source = data.decode("utf-8")
               blocks = re.findall(pattern, source)
               prose = re.sub(pattern, "", source)
