@@ -9,6 +9,7 @@ on:
       - '.github/ci-requests/partial-differential-equations-ch25.json'
       - 'latex/pl/code-listings.tex'
       - 'application/config/preambles/PDE.tex'
+      - 'tests/mathematical/partial_differential_equations/chapter-25/**'
   workflow_dispatch:
 
 permissions:
@@ -25,6 +26,8 @@ jobs:
         env:
           CI_BEFORE: ${{ github.event.before }}
         run: python3 tools/validate_ci_request.py --workflow partial-differential-equations-ch25 --before "$CI_BEFORE" --head "$GITHUB_SHA" --fetch-missing
+      - name: Verify finite semilinear checks
+        run: python3 tests/mathematical/partial_differential_equations/chapter-25/test_semilinear.py
       - name: Check references and prepare standalone chapter
         run: |
           python3 - <<'PY'
@@ -37,7 +40,7 @@ jobs:
           assert len(labels) == len(set(labels)), "Duplicate labels"
           root = Path("chapters/pl/partial_differential_equations")
           dependencies = [p for p in root.glob("*.tex") if p.name[:2] in
-                          {"06", "14", "18", "27"}]
+                          {"06", "07", "10", "14", "16", "18", "20", "24", "27"}]
           external = {}
           for target in dependencies:
               target_labels = re.findall(r"\\label\{([^}]+)\}", target.read_text(encoding="utf-8"))
