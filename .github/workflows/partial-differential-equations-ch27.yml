@@ -9,6 +9,7 @@ on:
       - '.github/ci-requests/partial-differential-equations-ch27.json'
       - 'latex/pl/code-listings.tex'
       - 'application/config/preambles/PDE.tex'
+      - 'tests/mathematical/partial_differential_equations/chapter-27/**'
   workflow_dispatch:
 
 permissions:
@@ -25,6 +26,8 @@ jobs:
         env:
           CI_BEFORE: ${{ github.event.before }}
         run: python3 tools/validate_ci_request.py --workflow partial-differential-equations-ch27 --before "$CI_BEFORE" --head "$GITHUB_SHA" --fetch-missing
+      - name: Verify finite reaction-diffusion checks
+        run: python3 tests/mathematical/partial_differential_equations/chapter-27/test_reaction_diffusion.py
       - name: Check references and prepare standalone chapter
         run: |
           python3 - <<'PY'
