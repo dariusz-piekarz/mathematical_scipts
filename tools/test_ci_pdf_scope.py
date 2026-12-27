@@ -38,6 +38,13 @@ class PdfScopeTests(unittest.TestCase):
             self.assertEqual(result['compile_books'], [])
             self.assertEqual(result['classification_reasons'][path],
                              'registered_rrc_chapter_regression')
+        for path in ('tests/mathematical/partial_differential_equations/chapter-05/test_wave.py',
+                     'tests/mathematical/partial_differential_equations/chapter-06/test_fourier.py'):
+            result = route(books, books, [path])
+            self.assertTrue(result['scope_resolved'])
+            self.assertEqual(result['books'], ['partial_differential_equations'])
+            self.assertEqual(result['compile_books'], [])
+            self.assertEqual(result['classification_reasons'][path], 'registered_rrc_chapter_regression')
         for path in ('tests/mathematical/partial_differential_equations/chapter-00/regression.md',
                      'tests/mathematical/partial_differential_equations/chapter-34/regression.md',
                      'tests/mathematical/partial_differential_equations/chapter-03/unknown.md'):

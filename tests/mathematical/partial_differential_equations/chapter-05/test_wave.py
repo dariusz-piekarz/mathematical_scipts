@@ -60,6 +60,38 @@ class WaveRegression(unittest.TestCase):
         # normalized disk mean of each coordinate squared is 1/3.
         self.assertAlmostEqual(radial_second/2, 1/3, places=7)
 
+    def test_huygens_odd_dimensional_polynomial(self):
+        # PDE-05-018A/B: radial differential formula at x=0 for h=|x|^(2j).
+        # Independent comparison with the finite time Taylor sum for the PDE.
+        for m in range(1, 7):
+            n = 2*m+1
+            cm = math.prod(range(3, 2*m, 2))
+            for j in range(7):
+                coeff = math.prod(2*m-1+2*j-2*k for k in range(m-1))
+                lap = math.prod(2*k*(2*k+n-2) for k in range(1, j+1))
+                self.assertEqual(F(coeff, cm), F(lap, math.factorial(2*j+1)))
+                for c,t in ((F(1, 3),F(2)),(F(2),F(3,5))):
+                    self.assertEqual(F(coeff, cm)*(c*t)**(2*j+1)/c,
+                                     F(lap, math.factorial(2*j+1))*c**(2*j)*t**(2*j+1))
+
+    def test_huygens_radial_intertwining(self):
+        # Apply the two identities to monomials r^k, with exact coefficients.
+        for a in range(3, 16, 2):
+            for k in range(0, 15):
+                self.assertEqual(k*(k-a)*(k-2), k*(k-2)*(k-2-(a-2)))
+                self.assertEqual((k+a)*(k+a-a), k*(k+a))
+
+    def test_huygens_even_dimensional_interior_kernel(self):
+        # D acts on functions of s=r^2-b as 2*d/ds.
+        # Binomial-series coefficients of (s+2e)^(-1/2) give an independent
+        # exact expression for the k-th derivative at s=1.
+        coefficient = F(1)
+        for k in range(0, 8):
+            expected = (-1)**k*math.prod(2*j-1 for j in range(1,k+1))
+            self.assertEqual(coefficient*math.factorial(k), expected)
+            self.assertNotEqual(expected, 0)
+            coefficient *= F(-(2*k+1), k+1)
+
     def test_duhamel_polynomial(self):
         # PDE-05-019–022: f(s,y)=y²+s, zero initial data.
         # integral over the cone gives v=x²t²/2+c²t⁴/12+t³/6.

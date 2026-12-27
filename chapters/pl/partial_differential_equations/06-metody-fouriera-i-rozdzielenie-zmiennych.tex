@@ -1,12 +1,15 @@
 \chapter[Metody Fouriera i rozdzielenie zmiennych]{Szeregi Fouriera, rozdzielenie zmiennych i zagadnienia Sturma--Liouville'a}
 \label{chap:pde-fourier}
+\providecommand{\atlasref}[2]{#2}
 
 W rozdziałach~\ref{chap:pde-heat} i~\ref{chap:pde-wave} uzyskaliśmy rozwiązania na
 całej przestrzeni i w prostych obszarach. Na przedziale lub prostokącie
 bardziej naturalne jest korzystanie z \emph{modów własnych} operatora
 przestrzennego. Metoda rozdzielenia zmiennych będzie skuteczna tylko wtedy,
 gdy uzasadnimy, że funkcje własne tworzą dostatecznie bogatą rodzinę.
-Najpierw przeprowadzimy odpowiedni rachunek dla szeregów Fouriera,
+Najpierw przypomnimy odpowiedni rachunek dla szeregów Fouriera
+(\atlasref{HA-03::thm:dt-series-fejer}{twierdzenie Fejéra} i \atlasref{HA-03::thm:dt-series-parseval}{identyczność Parsevala})
+w normalizacji potrzebnej do zagadnień brzegowych,
 a następnie zbadamy jego wersję dla regularnych zagadnień
 Sturma--Liouville'a. Formalny rachunek dystrybucji przedstawimy w rozdziale~\ref{chap:pde-distributions},
 a transformatę Fouriera na $\R^n$ i dystrybucje temperowane ---
@@ -25,13 +28,13 @@ do zbioru miary zero; wartości na końcach przedziału
 nie wpływają na całki. Dla takiej funkcji definiujemy
 $\widehat f(k)=(2\pi)^{-1}\int_{-\pi}^{\pi}f(x)e^{-ikx}\,\mathrm d\lambda_1(x)$,
 $k\in\mathbb Z$, oraz sumę częściową
-$S_Nf(x)=\sum_{|k|\le N}\widehat f(k)e^{ikx}$.
+$S_Nf(x)=\sum_{|k|\le N}\widehat f(k)e^{ikx}$ dla całkowitego $N\geq0$.
 W tym rozdziale $L^2(\mathbb T)$ oznacza zespoloną przestrzeń Hilberta
 z iloczynem skalarnym
 $\langle f,g\rangle=(2\pi)^{-1}\int_{-\pi}^{\pi}f(x)\overline{g(x)}\,\mathrm d\lambda_1(x)$.
 Pojęcie całki Lebesgue'a i podstawowe własności $L^p$ traktujemy
-jako znane; szerszą teorię funkcjonalną rozwiniemy w dalszych tomach.
-Zwracamy uwagę na normalizację: w tym rozdziale norma $L^2(\T)$
+jako znane z ME oraz analizy funkcjonalnej.
+Funkcje w tym rozdziale mogą być zespolone. Zwracamy uwagę na normalizację: w tym rozdziale norma $L^2(\T)$
 pochodzi od miary $\mathrm d\lambda_1(x)/(2\pi)$.
 W dalszych rozdziałach o PDE na torusie stosujemy zwykle
 nieznormalizowaną miarę $\mathrm d\lambda_d(x)$; wzory
@@ -87,22 +90,28 @@ Do tego potrzebujemy zupełności układu wykładniczego.
 
 \begin{lemat}[Jądro Fejéra]
 \label{lem:pde6-fejer}
-Dla całkowitego $N\geq0$ niech
+Dla całkowitego $N\geq0$ i $t\in\R$ niech
 \begin{equation}\label{eq:pde6-fejer}
  F_N(t)=\frac1{N+1}\left|\sum_{j=0}^Ne^{ijt}\right|^2
  =\frac1{N+1}\left(\frac{\sin((N+1)t/2)}{\sin(t/2)}\right)^2
 \end{equation}
 (w punktach $t\in2\pi\mathbb Z$ przyjmujemy
-$F_N(t)=N+1$, zgodnie z pierwszą postacią wzoru). Wówczas $F_N\ge0$,
-$(2\pi)^{-1}\int_{-\pi}^{\pi}F_N(t)\,\mathrm d\lambda_1(t)=1$ oraz
-dla każdego $\delta\in(0,\pi)$
-$\int_{\delta\le|t|\le\pi}F_N(t)\,\mathrm d\lambda_1(t)\to0$.
+$F_N(t)=N+1$, zgodnie z pierwszą postacią wzoru).
+Wówczas $F_N\geq0$ oraz
+\[
+ \frac1{2\pi}\int_{-\pi}^{\pi}F_N(t)\,\mathrm d\lambda_1(t)=1.
+\]
+Dla każdego $\delta\in(0,\pi)$ zachodzi
+\[
+ \int_{\delta\leq|t|\leq\pi}F_N(t)\,\mathrm d\lambda_1(t)\to0
+ \quad\text{gdy } N\to\infty.
+\]
 \end{lemat}
 \begin{proof}
 Nieujemność jest bezpośrednia z definicji.
 Dla $t\notin2\pi\mathbb Z$ z sumy geometrycznej
 $\sum_{j=0}^N e^{ijt}=(1-e^{i(N+1)t})/(1-e^{it})$
-i tożsamości $|1-e^{i\alpha}|=2|\sin(\alpha/2)|$
+i identyczności $|1-e^{i\alpha}|=2|\sin(\alpha/2)|$
 otrzymujemy drugą postać~\eqref{eq:pde6-fejer}.
 Rozwijając kwadrat modułu, mamy
 \[
@@ -125,7 +134,7 @@ Dlatego
 \]
 \end{proof}
 
-\begin{twierdzenie}[Fejér i zupełność układu trygonometrycznego]
+\begin{twierdzenie}[Twierdzenie Fejéra i zupełność układu trygonometrycznego]
 \label{thm:pde6-fejer}
 Niech $f\in C(\mathbb T)$. Średnie Cesàra
 $\sigma_N f=(N+1)^{-1}\sum_{j=0}^N S_jf$
@@ -161,7 +170,7 @@ oraz $\delta\le|t|\le\pi$. Z jednostajnej ciągłości $f$
 możemy dobrać $\delta$ tak, aby pierwszy składnik
 miał moduł co najwyżej $\varepsilon$ dla wszystkich $x,N$.
 Drugi ma moduł nie większy niż
-$2\|f\|_\infty(2\pi)^{-1}\int_{|t|\ge\delta}F_N(t)
+$2\|f\|_\infty(2\pi)^{-1}\int_{\delta\le|t|\le\pi}F_N(t)
 \,\mathrm d\lambda_1(t)$, co dąży do zera.
 Ponieważ $F_N$ ma unormowaną całkę $1$, pierwszy
 składnik jest rzeczywiście ograniczony przez
@@ -201,7 +210,7 @@ Ponieważ $\|g-p\|_2\leq\|g-p\|_\infty$,
 mamy $\|f-p\|_2<\varepsilon$.
 \end{proof}
 
-\begin{twierdzenie}[Zbieżność w $L^2$ i tożsamość Parsevala]
+\begin{twierdzenie}[Zbieżność w $L^2$ i identyczność Parsevala]
 \label{thm:pde6-parseval}
 Dla dowolnego $f\in L^2(\mathbb T)$ zachodzą
 $S_Nf\to f$ w normie $L^2$ oraz
@@ -222,7 +231,7 @@ $S_Nf-p$, zachodzi
 Zatem $\|f-S_Nf\|_2\leq\|f-p\|_2<\varepsilon$,
 co dowodzi zbieżności.
 W konsekwencji $\|S_Nf\|_2\to\|f\|_2$,
-a z tożsamości $\|S_Nf\|_2^2=
+a z identyczności $\|S_Nf\|_2^2=
 \sum_{|k|\leq N}|\widehat f(k)|^2$
 w lemacie~\ref{lem:pde6-bessel} otrzymujemy
 \eqref{eq:pde6-parseval}, ponieważ sumy
@@ -303,7 +312,7 @@ Dla $L>0$ rozważmy
 \begin{twierdzenie}[Pełne spektrum Dirichleta w jednym wymiarze]
 \label{thm:pde6-spectrum}
 Dla $L>0$ zagadnienie~\eqref{eq:pde6-eigen} ma
-nietrywialne rozwiązanie $X\in C^2([0,L])$
+niezerowe rozwiązanie $X\in C^2([0,L])$
 wtedy i tylko wtedy, gdy
 $\lambda=\lambda_n=(n\pi/L)^2$ dla pewnego całkowitego $n\ge1$.
 Jego przestrzeń rozwiązań jest rozpięta przez
@@ -323,13 +332,13 @@ Wtedy $X$ byłaby stała, a z $X(0)=0$ wynikałoby $X=0$,
 sprzecznie z założeniem. Stąd $\lambda$ jest rzeczywista
 i dodatnia. Ogólne rozwiązanie ODE to
 $A\sin(\sqrt\lambda x)+B\cos(\sqrt\lambda x)$.
-Warunek w $0$ daje $B=0$, a nietrywialność wymusza $A\ne0$.
+Warunek w $0$ daje $B=0$, a niezerowość funkcji $X$ wymusza $A\ne0$.
 Warunek w $L$ jest więc równoważny
 $\sqrt\lambda L=n\pi$ dla pewnego całkowitego $n\ge1$.
 Odwrotnie, bezpośrednie różniczkowanie $X_n$ daje
 $-X_n''=\lambda_n X_n$ i oba warunki brzegowe.
 
-Dla $m,n\ge1$ tożsamość
+Dla całkowitych $m,n\ge1$ identyczność
 $2\sin a\sin b=\cos(a-b)-\cos(a+b)$ daje
 \[
  \int_0^L\sin(m\pi x/L)\sin(n\pi x/L)\,
@@ -341,8 +350,8 @@ Stąd rodzina $(e_n)$ jest ortonormalna.
 
 Dla zupełności niech $f\in L^2(0,L)$. Przedłużamy ją
 nieparzyście do $(-L,L)$, otrzymując $\widetilde f$.
-Mamy $\int_{-L}^L|\widetilde f|^2\,\mathrm d\lambda_1
-=2\int_0^L|f|^2\,\mathrm d\lambda_1$.
+Mamy $\int_{-L}^L|\widetilde f(x)|^2\,\mathrm d\lambda_1(x)
+=2\int_0^L|f(x)|^2\,\mathrm d\lambda_1(x)$.
 Podstawienie $x=L\theta/\pi$ pozwala zastosować
 twierdzenie~\ref{thm:pde6-parseval} do funkcji
 $\theta\mapsto\widetilde f(L\theta/\pi)$.
@@ -389,11 +398,11 @@ dla $n\ge1$. Całkowanie przez części daje
  = (n\pi/L)v_n,
 \]
 gdyż $v$ znika na obu końcach i $d_n'=-(n\pi/L)e_n$.
-Z tożsamości $2\cos a\cos b=\cos(a-b)+\cos(a+b)$
+Z identyczności $2\cos a\cos b=\cos(a-b)+\cos(a+b)$
 i całek kosinusów obliczonych w poprzednim dowodzie
 wynika ortonormalność $(d_n)_{n\ge1}$.
 Nierówność Bessela dla tej rodziny (nie potrzebujemy
-jej zupełności) i tożsamość Parsevala dla bazy sinusowej dają
+jej zupełności) i identyczność Parsevala dla bazy sinusowej dają
 \[
  \|v'\|_2^2\ge\sum_{n\ge1}(n\pi/L)^2|v_n|^2
  \ge(\pi/L)^2\sum_{n\ge1}|v_n|^2
@@ -419,7 +428,7 @@ równania ciepła i najniższą częstość drgań struny.
 Niech $\kappa,L>0$, a $u_t=\kappa u_{xx}$ dla $t>0$,
 $x\in(0,L)$, z $u(t,0)=u(t,L)=0$ i $u(0,x)=g(x)$.
 Podstawienie $u(t,x)=T(t)X(x)$ daje
-$T'X=\kappa TX''$. Dla nietrywialnego iloczynu wybieramy
+$T'X=\kappa TX''$. Dla niezerowego iloczynu wybieramy
 $t_*$ z $T(t_*)\ne0$ i kładziemy
 $\lambda=-T'(t_*)/(\kappa T(t_*))$. Otrzymujemy
 $-X''=\lambda X$ dla wszystkich $x$, wraz z zerowymi
@@ -427,8 +436,8 @@ warunkami Dirichleta. Wybór $x_*$ z $X(x_*)\ne0$
 daje następnie $T'=-\kappa\lambda T$ dla wszystkich $t$.
 Nie dzielimy przez funkcje w ich punktach zerowych.
 Dla $\lambda=\lambda_n$ otrzymujemy
-$T(t)=T(0)e^{-\kappa\lambda_nt}$; stałą $T(0)$ włączamy
-do amplitudy modu.
+$T(t)=T(0)e^{-\kappa\lambda_nt}$; stała $T(0)$ jest
+amplitudą początkową modu.
 
 
 \begin{lemat}[Jądro Gaussa i kontrakcja na odcinku]
@@ -455,7 +464,7 @@ Przedłużenie jest ciągłe i jednostajnie ciągłe na $\R$,
 a jego norma supremum jest równa normie $g$.
 Oznaczmy jądro Gaussa w definicji przez $G_t(z)$.
 Jest ono nieujemne, a podstawienie $z=2\sqrt{\kappa t}\,r$
-i całka Gaussa dają $\int_{\R}G_t\,\mathrm d\lambda_1=1$.
+i całka Gaussa dają $\int_{\R}G_t(z)\,\mathrm d\lambda_1(z)=1$.
 Stąd bezwzględna zbieżność całki i kontrakcja.
 Ten sam wzór określa funkcję na całej prostej.
 Jednostajna ciągłość $\widetilde g$ i normalizacja jądra
@@ -563,7 +572,8 @@ zbieżności zwykłych sum częściowych szeregu Fouriera $g$.
 Jednoznaczność wynika z parabolicznej zasady maksimum
 z rozdziału~\ref{chap:pde-heat}, zastosowanej do różnicy
 i jej przeciwieństwa na każdym skończonym przedziale
-czasowym. Dla funkcji zespolonych stosujemy ten argument
+czasowym zawartym w przedziale istnienia (ewentualny
+końcowy punkt czasu uzyskujemy przez ciągłość). Dla funkcji zespolonych stosujemy ten argument
 osobno do części rzeczywistej i urojonej.
 \end{proof}
 
@@ -608,7 +618,7 @@ Dla $t\ge0$ szereg zbiega w $L^2$, a
  |e^{-\kappa\lambda_nt}-1|^2|g_n|^2\longrightarrow0
  \quad(t\downarrow0)
 \]
-na mocy twierdzenia o zbieżności zmajoryzowanej
+na mocy twierdzenia o zbieżności zdominowanej
 dla szeregów, ponieważ każdy składnik jest ograniczony
 przez $|g_n|^2$. Dla dowolnej chwili $t_0\ge0$
 stosujemy ten sam argument do
@@ -656,7 +666,8 @@ co sprawdzamy przez różniczkowanie i podstawienie $t=0$.
 
 \begin{twierdzenie}[Struna: reprezentacja modalna]
 \label{thm:pde6-wave}
-Niech $c,L>0$ i $g,h\in C_c^\infty(0,L)$.
+Niech $c,L>0$ i $g,h\in C_c^\infty(0,L)$,
+przedłużone przez zero na $[0,L]$.
 Niech $a_n=(2/L)\int_0^Lg(x)\sin(n\pi x/L)
 \,\mathrm d\lambda_1(x)$ i
 $b_n=(2/L)\int_0^Lh(x)\sin(n\pi x/L)\,\mathrm d\lambda_1(x)$.
@@ -704,14 +715,15 @@ wynika ich zbieżność w $L^2(0,L)$ do $g,h$;
 zbieżność jednostajna daje ciągłe sumy, więc równości
 z $g,h$ zachodzą w każdym punkcie $[0,L]$.
 
-Dla dowolnego rozwiązania klasy $C^2(\R\times[0,L])$
-z zerowymi warunkami Dirichleta różniczkowanie energii
-pod znakiem całki i całkowanie przez części dają
+Dla rozwiązania klasy $C^2(\R\times[0,L])$
+z zerowymi danymi brzegowymi różniczkujemy energię
+i całkujemy przez części:
 \[
  \begin{aligned}
  E'(t)
  &=\operatorname{Re}\int_0^L
- (u_{tt}\overline{u_t}+c^2u_x\overline{u_{xt}})
+ (u_{tt}(t,x)\overline{u_t(t,x)}+
+ c^2u_x(t,x)\overline{u_{xt}(t,x)})
  \,\mathrm d\lambda_1(x)\\
  &=c^2\operatorname{Re}[u_x\overline{u_t}]_0^L=0.
  \end{aligned}
@@ -719,7 +731,7 @@ pod znakiem całki i całkowanie przez części dają
 W drugim kroku użyliśmy równania falowego,
 równości pochodnych mieszanych i $u_t(t,0)=u_t(t,L)=0$,
 wynikającej z różniczkowania warunków brzegowych po $t$.
-Rachunek jest wersją tożsamości energii z rozdziału
+Rachunek jest wersją identyczności energii z rozdziału
 ~\ref{chap:pde-wave}, poprawną także dla funkcji zespolonych.
 Jeżeli $w$ jest różnicą dwóch rozwiązań o tych samych danych,
 to $w_t(0,x)=w_x(0,x)=0$, a więc $E_w(0)=0$.
@@ -755,7 +767,7 @@ nie tylko sumy wszystkich modów.
 Dla równania ciepła amplituda modu $n$ zanika jak
 $e^{-\kappa(n\pi/L)^2t}$. Dla równania falowego
 współczynnik czasowy modu oscyluje, może chwilowo
-znikać, lecz energia nietrywialnego modu pozostaje
+znikać, lecz energia niezerowego modu pozostaje
 dodatnia i stała. Na przykład dla
 $g(x)=\sin(n\pi x/L)$, $h=0$ otrzymujemy odpowiednio
 $e^{-\kappa\lambda_nt}g(x)$ i
@@ -786,7 +798,8 @@ Niech $\kappa,L,T>0$. Rozważmy zagadnienie
 Zakładamy, że $f\in C^\infty([0,T]\times[0,L])$
 oraz istnieje zbiór zwarty $K\subset(0,L)$ taki, że
 $\operatorname{supp}f(t,\cdot)\subset K$ dla każdego $t\in[0,T]$.
-Ponadto niech $g\in C_c^\infty(0,L)$.
+Ponadto niech $g\in C_c^\infty(0,L)$,
+przedłużone przez zero na $[0,L]$.
 Oznaczmy $X_n(x)=\sin(n\pi x/L)$ i $\lambda_n=(n\pi/L)^2$
 dla $n\ge1$. Wprowadzamy współczynniki sinusowe
 \[
@@ -806,10 +819,10 @@ Ciągłość $u_t$ na zbiorze zwartym pozwala różniczkować
 pod znakiem całki. Dwukrotne całkowanie przez części daje
 \[
  \begin{aligned}
- \int_0^L u_{xx}X_n\,\mathrm d\lambda_1
- &=[u_xX_n-uX_n']_0^L
-   +\int_0^L u X_n''\,\mathrm d\lambda_1\\
- &=-\lambda_n\int_0^L u X_n\,\mathrm d\lambda_1 .
+ \int_0^L u_{xx}(t,x)X_n(x)\,\mathrm d\lambda_1(x)
+ &=[u_x(t,x)X_n(x)-u(t,x)X_n'(x)]_{x=0}^{x=L}\\
+ &\quad+\int_0^L u(t,x)X_n''(x)\,\mathrm d\lambda_1(x)\\
+ &=-\lambda_n\int_0^L u(t,x)X_n(x)\,\mathrm d\lambda_1(x).
  \end{aligned}
 \]
 Wyrazy brzegowe znikają, ponieważ zarówno $X_n$,
@@ -909,6 +922,114 @@ Całkowanie wyraz po wyrazie daje dokładnie
 \eqref{eq:pde6-duhamel}. Jest to zasada Duhamela
 dla rozważanego zagadnienia Dirichleta.
 
+\begin{twierdzenie}[Modalny wzór Duhamela dla struny]
+\label{thm:pde6-wave-duhamel}
+Niech $c,L,T>0$, $g,h\in C_c^\infty(0,L)$ oraz
+$f\in C^\infty([0,T]\times[0,L])$ o wspólnym zwartym
+nośniku przestrzennym w $(0,L)$ dla $t\in[0,T]$.
+Dane $g,h$ przedłużamy przez zero na $[0,L]$.
+Wówczas jednorodne warunki Dirichleta, dane
+$u(0,\cdot)=g$, $u_t(0,\cdot)=h$ i równanie
+$u_{tt}-c^2u_{xx}=f$ mają dokładnie jedno rozwiązanie
+klasy $C^2([0,T]\times[0,L])$. Jest ono klasy
+$C^\infty$ i dane szeregiem
+\[
+ u(t,x)=\sum_{n\geq1} A_n(t)X_n(x),
+\]
+gdzie $X_n(x)=\sin(n\pi x/L)$, $\omega_n=cn\pi/L$,
+$a_n=\frac2L\int_0^Lg(y)X_n(y)\,\mathrm dy$,
+$b_n=\frac2L\int_0^Lh(y)X_n(y)\,\mathrm dy$,
+$f_n(s)=\frac2L\int_0^L f(s,y)X_n(y)\,\mathrm dy$, oraz
+\begin{equation}\label{eq:pde6-wave-duhamel}
+ \begin{aligned}
+ A_n(t)={}&a_n\cos(\omega_nt)
+       +\frac{b_n}{\omega_n}\sin(\omega_nt)\\
+ &+\frac1{\omega_n}\int_0^t
+       \sin(\omega_n(t-s))f_n(s)\,\mathrm ds.
+ \end{aligned}
+\end{equation}
+\end{twierdzenie}
+\begin{proof}
+Dla dowolnego klasycznego rozwiązania w podanej
+klasie regularności jego współczynnik sinusowy
+$A_n(t)=\frac2L\int_0^L u(t,x)X_n(x)\,\mathrm dx$
+jest klasy $C^2$ względem $t$ (różniczkowanie pod
+całką po zwartym odcinku). Dwukrotne całkowanie
+przez części względem $x$, tak jak dla równania
+ciepła w tej sekcji, wykorzystuje znikanie $u$
+i $X_n$ na obu końcach odcinka. Daje równanie
+$A_n''+\omega_n^2 A_n=f_n$ wraz z
+$A_n(0)=a_n$ i $A_n'(0)=b_n$. Dla członu całkowego
+$J_n(t)$ ze wzoru~\eqref{eq:pde6-wave-duhamel}
+reguła Leibniza daje
+\[
+ \begin{aligned}
+ J_n'(t)&=\int_0^t\cos(\omega_n(t-s))f_n(s)\,\mathrm ds,\\
+ J_n''(t)&=f_n(t)-\omega_n^2J_n(t).
+ \end{aligned}
+\]
+Wyraz brzegowy w pierwszej równości znika, bo
+$\sin(0)=0$; w drugiej równości jest równy $f_n(t)$.
+Pochodne na końcach przedziału rozumiemy
+jednostronnie. Zatem $J_n(0)=J_n'(0)=0$ i
+\eqref{eq:pde6-wave-duhamel} rozwiązuje dokładnie
+wskazany problem początkowy dla współczynnika.
+Jednoznaczność tego równania zwyczajnego wynika
+z jednoznaczności równania jednorodnego drugiego
+rzędu, po odjęciu dwóch rozwiązań (jego rozwiązania
+to kombinacje sinusa i kosinusa).
+
+Zdefiniujmy teraz $A_n$ przez ten wzór, nie zakładając
+istnienia rozwiązania równania cząstkowego.
+Wielokrotne całkowanie przez części, jak dla
+równania ciepła, daje dla wszystkich całkowitych
+$m,j\geq0$ stałe $C_m,C_{m,j}$ takie, że
+\[
+ |a_n|+|b_n|\leq C_m n^{-m},\qquad
+ \sup_{t\in[0,T]}|f_n^{(j)}(t)|\leq C_{m,j}n^{-m}.
+\]
+Wynika to ze wspólnego zwartego nośnika, przez
+co wszystkie wyrazy brzegowe znikają, oraz
+ograniczoności pochodnych $f$ na zwartym prostokącie.
+Z jawnych wzorów dla $A_n$ i $A'_n$ otrzymujemy
+\[
+ \begin{aligned}
+ \sup_t|A_n(t)|&\leq |a_n|+\omega_n^{-1}|b_n|
+                  +T\omega_n^{-1}\sup_s|f_n(s)|,\\
+ \sup_t|A'_n(t)|&\leq \omega_n|a_n|+|b_n|
+                  +T\sup_s|f_n(s)|,
+ \end{aligned}
+\]
+gdzie oba suprema czasowe obejmują $[0,T]$.
+Oba wyrażenia zanikają szybciej niż dowolna
+odwrotna potęga $n$, ponieważ $\omega_n=cn\pi/L$.
+Dla $j\geq0$ mamy
+$A_n^{(j+2)}=f_n^{(j)}-\omega_n^2 A_n^{(j)}$.
+Indukcja na podstawie dwóch powyższych oszacowań
+daje ten sam szybki zanik wszystkich pochodnych
+czasowych. Dla każdej pochodnej przestrzennej
+rzędu $r$ mamy $|X_n^{(r)}(x)|\leq(n\pi/L)^r$.
+Zatem dla dowolnych całkowitych $r,j\geq0$
+szereg pochodnych $\partial_x^r\partial_t^j$
+jest jednostajnie zbieżny na domkniętym
+prostokącie na mocy kryterium Weierstrassa.
+
+Wynika stąd gładkość rozwiązania oraz możliwość
+różniczkowania wyraz po wyrazie. Równanie
+$u_{tt}-c^2u_{xx}=f$ i obie dane początkowe
+wynikają z równań współczynników i zupełności
+bazy sinusowej: odpowiednie jednostajnie
+zbieżne szeregi odtwarzają $f(t,\cdot),g,h$
+w normie $L^2$, a przez ciągłość także punktowo.
+Warunki Dirichleta zachodzą dla każdego składnika
+i przechodzą do granicy. Jeśli dwa rozwiązania
+mają te same dane i wymuszenie, to ich różnica
+spełnia równanie jednorodne i ma zerowe dane;
+rachunek energii z dowodu
+Twierdzenia~\ref{thm:pde6-wave} wymusza
+zerowanie różnicy na całym prostokącie.
+\end{proof}
+
 \section{Regularne zagadnienie Sturma--Liouville'a}
 \label{sec:pde6-sturm}
 
@@ -940,7 +1061,7 @@ Norma $H$ jest więc równoważna zwykłej normie $L^2$,
 a $H$ jest przestrzenią Hilberta.
 \end{definicja}
 
-\begin{lemat}[Tożsamość Lagrange'a i rzeczywistość widma]
+\begin{lemat}[Identyczność Lagrange'a i rzeczywistość widma]
 \label{lem:pde6-lagrange}
 Niech $y,z\in C^2([0,L])$. Wtedy
 \begin{equation}\label{eq:pde6-lagrange}
@@ -956,13 +1077,15 @@ wartości własnych są ortogonalne w $H$.
 \begin{proof}
 Całkowanie przez części, przy rzeczywistych $p,q$, daje
 \[
- \int_0^L(\mathcal Ly)\overline z\,\mathrm d\lambda_1
- =[-py'\overline z]_0^L
- +\int_0^L(py'\overline{z'}+qy\overline z)\,
- \mathrm d\lambda_1.
+ \begin{aligned}
+ \int_0^L(\mathcal Ly)(x)\overline{z(x)}\,\mathrm dx
+ &=[-p(x)y'(x)\overline{z(x)}]_{x=0}^{x=L}\\
+ &\quad+\int_0^L\bigl(p(x)y'(x)\overline{z'(x)}
+              +q(x)y(x)\overline{z(x)}\bigr)\,\mathrm dx.
+ \end{aligned}
 \]
 Odejmując analogiczną równość dla
-$\int_0^L y\overline{\mathcal Lz}\,\mathrm d\lambda_1$,
+$\int_0^L y(x)\overline{(\mathcal Lz)(x)}\,\mathrm dx$,
 otrzymujemy~\eqref{eq:pde6-lagrange}.
 Dla funkcji własnej $y$ z warunkami Dirichleta
 powyższa równość z $z=y$ daje
@@ -977,7 +1100,7 @@ na całym odcinku, a $y(0)=0$ dawałoby $y=0$.
 Ponieważ $\|y\|_H^2>0$, liczba $\lambda$ jest
 rzeczywista i dodatnia.
 Dla pary funkcji własnych $y,z$ o wartościach
-$\lambda,\mu$ stosujemy tożsamość Lagrange'a;
+$\lambda,\mu$ stosujemy identyczność Lagrange'a;
 ze znikania brzegów i rzeczywistości liczb własnych
 wynika $(\lambda-\mu)\langle y,z\rangle_H=0$.
 \end{proof}
@@ -995,8 +1118,10 @@ a każda z nich jest prosta.
 \begin{proof}
 Skonstruujemy zwarty operator samosprzężony na $H$,
 będący odwrotnością zagadnienia Dirichleta z wagą.
-Użyjemy twierdzenia spektralnego dla zwartych
-operatorów samosprzężonych w przestrzeni Hilberta:
+Użyjemy szczególnego przypadku
+\atlasref{OP-14::thm:op14-compact-normal}{twierdzenia spektralnego
+dla zwartych operatorów normalnych}, dotyczącego operatorów
+samosprzężonych w przestrzeni Hilberta:
 istnieje baza ortonormalna złożona z wektorów własnych
 o niezerowych wartościach własnych oraz bazy jądra;
 niezerowe wartości własne mają skończone krotności
@@ -1008,11 +1133,13 @@ Niech $v_1,v_2$ będą rzeczywistymi rozwiązaniami
 $\mathcal Lv=0$ o danych
 $v_1(0)=0$, $v_1'(0)=1$ oraz
 $v_2(L)=0$, $v_2'(L)=-1$.
-Istnienie i jednoznaczność wynikają z twierdzenia
-dla liniowych układów ODE o ciągłych współczynnikach:
+Istnienie i jednoznaczność wynikają z
+\atlasref{RRZ-13::rrz:thm:variable-linear-global}{twierdzenia
+o liniowych układach równań różniczkowych zwyczajnych
+o ciągłych współczynnikach}:
 równanie zapisujemy jako układ $v'=z/p$, $z'=qv$,
 gdzie $z=pv'$.
-Nietrywialne rozwiązanie równania jednorodnego
+Niezerowe rozwiązanie równania jednorodnego
 nie może znikać na obu końcach, ponieważ rachunek
 energii z lematu~\ref{lem:pde6-lagrange} przy $\lambda=0$
 wymusza wtedy $v=0$.
@@ -1068,8 +1195,9 @@ w przestrzeni rozpiętej przez $\theta_0,\ldots,\theta_N$,
 a więc ma skończony rząd. Powyższe oszacowanie
 zastosowane do różnicy jąder daje
 $\|T_N-T\|_{H\to H}\le M\|G_N-G\|_\infty\to0$.
-Korzystamy z faktu, że granica operatorów zwartych
-w normie operatorowej jest zwarta, więc $T$ jest zwarty.
+Z \atlasref{OP-04::thm:op04-ideal-compact}{domkniętości
+klasy operatorów zwartych w normie operatorowej}
+wynika, że $T$ jest zwarty.
 
 Dla $f,h\in H$ całka podwójna z modułu
 $G(x,s)f(s)\overline{h(x)}$ względem $\nu\otimes\nu$
@@ -1132,8 +1260,9 @@ $py'$ jest absolutnie ciągła, $y\in C^1$ i $y(0)=y(L)=0$.
 Z równania dla $y=Tf$ wynika
 \[
  \langle Tf,f\rangle_H
- =\int_0^L y\overline{\mathcal Ly}\,\mathrm d\lambda_1
- =\int_0^L(p|y'|^2+q|y|^2)\,\mathrm d\lambda_1\ge0.
+ =\int_0^L y(x)\overline{(\mathcal Ly)(x)}\,\mathrm d\lambda_1(x)
+ =\int_0^L\bigl(p(x)|y'(x)|^2+q(x)|y(x)|^2\bigr)\,
+       \mathrm d\lambda_1(x)\ge0.
 \]
 Jeśli energia jest zerowa, ciągłość $y'$ i dodatniość $p$
 dają $y'=0$, a warunki brzegowe dają $y=0$.
@@ -1166,7 +1295,7 @@ z wykazanej regularności wynika $y_n\in C^2([0,L])$
 oraz równanie punktowe. Stąd $\lambda_n=\mu_n^{-1}$
 są wartościami własnymi rozważanego zagadnienia.
 Odwrotnie, jeśli $\mathcal Ly=\lambda wy$ dla
-nietrywialnego $y$ z warunkami Dirichleta, to
+niezerowego $y$ z warunkami Dirichleta, to
 $\lambda>0$ z lematu~\ref{lem:pde6-lagrange}.
 Funkcje $T(\lambda y)$ i $y$ rozwiązują to samo
 zagadnienie z ciągłym wymuszeniem $\lambda wy$;
@@ -1177,7 +1306,7 @@ Dla ustalonej $\lambda$ rozwiązanie równania
 $(py')'=(q-\lambda w)y$ z $y(0)=0$ jest jednoznacznie
 wyznaczone przez $y'(0)$, z twierdzenia o liniowych
 układach ODE. Gdyby również $y'(0)=0$, rozwiązanie
-byłoby zerowe. Dwa nietrywialne rozwiązania z zerowym
+byłoby zerowe. Dwa niezerowe rozwiązania z zerowym
 warunkiem w $0$ są więc proporcjonalne, co daje
 prostotę wartości własnych. Ostatecznie możemy
 uporządkować je ściśle rosnąco,
@@ -1193,10 +1322,12 @@ możemy zwykle nie znać ich w postaci elementarnej,
 ale nadal mamy dyskretne wartości własne oraz
 zupełny układ modów. To właśnie uzasadnia metodę
 rozdzielenia zmiennych również bez jawnych wzorów.
-Twierdzenie o oscylacji Sturma, mówiące o liczbie
-zer kolejnych funkcji własnych, omówimy osobno,
-gdy będziemy dysponować szerszą teorią ODE i
-zagadnień spektralnych.
+\atlasref{RRZ-19::rrz:thm:sturm-oscillation}{Twierdzenie Sturma
+o oscylacji}, udowodnione w RRZ-19 również dla ogólniejszych
+warunków brzegowych, mówi ponadto, że $n$-ta funkcja
+własna ma dokładnie $n-1$ zer w $(0,L)$, wszystkie proste.
+Tutaj dowód zupełności ilustruje konstrukcję operatora
+Greena potrzebną w teorii równań cząstkowych.
 \end{uwaga}
 
 \section{Wyższe wymiary: prostokąt i geometria widma}
@@ -1207,7 +1338,7 @@ Rozważamy klasyczne zagadnienie własne Dirichleta
 $-\Delta X=\lambda X$ w $\Omega$, $X|_{\partial\Omega}=0$,
 dla $X\in C^2(\overline\Omega)$.
 Pojedyncze rozwiązania rozdzielone szukamy w postaci
-$X(x,y)=U(x)V(y)$. Jeśli iloczyn jest nietrywialny,
+$X(x,y)=U(x)V(y)$. Jeśli iloczyn jest niezerowy,
 to wybór punktu $y_*$, w którym $V(y_*)\ne0$, w równaniu
 $-U''V-UV''=\lambda UV$ daje
 $-U''=\alpha U$, gdzie
@@ -1222,7 +1353,7 @@ Z twierdzenia~\ref{thm:pde6-spectrum} wynika więc,
  X_{mn}(x,y)=\sin\left(\frac{m\pi x}{L_1}\right)
  \sin\left(\frac{n\pi y}{L_2}\right),\quad
  \lambda_{mn}=\pi^2\left(\frac{m^2}{L_1^2}
- +\frac{n^2}{L_2^2}\right),\quad m,n\ge1.
+ +\frac{n^2}{L_2^2}\right),\quad m,n\in\mathbb N,\ m,n\ge1.
 \end{equation}
 Odwrotnie, każda z tych funkcji spełnia równanie
 i wszystkie warunki brzegowe, co wynika bezpośrednio
@@ -1342,7 +1473,7 @@ i stwierdzenia~\ref{prop:pde6-L2-semigroup} wynika
  \lambda_n=(n\pi/L)^2.
 \]
 Szereg zbiega w $H$, a operator jest liniowy i ograniczony:
-z tożsamości Parsevala wynika
+z identyczności Parsevala wynika
 $\|P_Tg\|_H\le e^{-\kappa\lambda_1T}\|g\|_H$.
 
 Rozważmy zagadnienie odwrotne: dla danych końcowych
@@ -1410,7 +1541,7 @@ niestabilności Hadamarda z rozdziału~\ref{chap:pde-heat}.
 Średnie Fejéra zbiegają jednostajnie do funkcji
 ciągłych na torusie. Wynik ten pozwolił wykazać
 zupełność układu trygonometrycznego, zbieżność zwykłych
-sum częściowych w normie $L^2$ i tożsamość Parsevala
+sum częściowych w normie $L^2$ i identyczność Parsevala
 (twierdzenia~\ref{thm:pde6-fejer} i~\ref{thm:pde6-parseval}).
 Nie utożsamiamy tych różnych rodzajów zbieżności.
 
@@ -1434,7 +1565,9 @@ Dla gładkich danych początkowych o zwartym nośniku
 w $(0,L)$ oraz gładkiego wymuszenia o wspólnym
 zwartym nośniku przestrzennym modalny wzór Duhamela
 ~\eqref{eq:pde6-duhamel} daje rozwiązanie
-niejednorodnego równania ciepła.
+niejednorodnego równania ciepła; analogiczna reprezentacja
+dla struny została wykazana w Twierdzeniu~\ref{thm:pde6-wave-duhamel},
+przy czym jądro czasowe jest teraz sinusowe.
 
 Dla regularnego zagadnienia Sturma--Liouville'a,
 przy założeniach dodatniości i regularności

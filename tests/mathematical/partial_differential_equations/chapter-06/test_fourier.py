@@ -87,6 +87,18 @@ class FourierRegression(unittest.TestCase):
                 self.assertAlmostEqual(value,expected,places=7)
                 self.assertAlmostEqual(-math.expm1(-rate*t)/rate+rate*expected,t)
 
+    def test_wave_duhamel(self):
+        # PDE-06-026A: f_n(s)=s. Compare quadrature with the exact oscillator solution.
+        for omega in (.4, 2., 5.):
+            for t in (0., .1, 1., 2.):
+                expected = t/omega**2-math.sin(omega*t)/omega**3
+                value = midpoint(lambda s: math.sin(omega*(t-s))*s/omega, 0, t, 8192)
+                self.assertAlmostEqual(value, expected, places=7)
+                derivative = (1-math.cos(omega*t))/omega**2
+                self.assertAlmostEqual(midpoint(lambda s: math.cos(omega*(t-s))*s, 0, t, 8192),
+                                       derivative, places=7)
+                self.assertAlmostEqual(math.sin(omega*t)/omega+omega**2*expected, t, places=10)
+
     def test_green(self):
         # PDE-06-029,031: p=1,q=0, w=2, f=1.
         for L in (.5,2.,4.):
