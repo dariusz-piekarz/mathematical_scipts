@@ -458,4 +458,24 @@ class MetricGeometryIntegration(unittest.TestCase):
             self.assertEqual(sum(l.name==label for l in owner.labels),1)
         self.assertTrue(all(r.target in labels or r.target in expected for r in doc.references),doc.references)
 
+    def test_ch23_identity_and_references(self):
+        books=json.loads((ROOT/'catalog/books.json').read_text(encoding='utf-8'))['books']
+        book=next(b for b in books if b['id']=='metric_geometry')
+        docs=[parse_document((ROOT/p).read_text(encoding='utf-8'),p) for p in book['chapters'][:23]]
+        doc=docs[22]
+        self.assertEqual(doc.id,'GMET-23')
+        self.assertEqual(doc.domain,'geometria metryczna')
+        self.assertFalse(doc.warnings,doc.warnings)
+        labels=[x.name for d in docs for x in d.labels]
+        self.assertEqual(len(labels),len(set(labels)))
+        expected={'TGRF-03::def:gw-real-tree': ('topological_graph_theory',3), 'TGRF-03::thm:gw-real-tree-four-point': ('topological_graph_theory',3), 'TGRF-03::thm:gw-real-tree-projection': ('topological_graph_theory',3), 'GT-19::ex:topog-polskie-cantor-baire': ('general_topology',19)}
+        self.assertEqual({r.target for r in doc.references if r.command=='atlasref'},set(expected))
+        for target,(bid,i) in expected.items():
+            source=next(b for b in books if b['id']==bid)['chapters'][i-1]
+            owner=parse_document((ROOT/source).read_text(encoding='utf-8'),source)
+            module,label=target.split('::')
+            self.assertEqual(owner.id,module)
+            self.assertEqual(sum(l.name==label for l in owner.labels),1)
+        self.assertTrue(all(r.target in labels or r.target in expected for r in doc.references),doc.references)
+
 if __name__=='__main__':unittest.main()
