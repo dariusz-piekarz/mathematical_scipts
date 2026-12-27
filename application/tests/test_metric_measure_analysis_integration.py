@@ -458,4 +458,24 @@ class MetricMeasureAnalysisIntegration(unittest.TestCase):
             self.assertEqual(sum(l.name==label for l in owner.labels),1)
         self.assertTrue(all(r.target in labels or r.target in expected for r in doc.references),doc.references)
 
+    def test_ch23_identity_and_references(self):
+        books=json.loads((ROOT/'catalog/books.json').read_text(encoding='utf-8'))['books']
+        book=next(b for b in books if b['id']=='metric_measure_analysis')
+        docs=[parse_document((ROOT/p).read_text(encoding='utf-8'),p) for p in book['chapters'][:23]]
+        doc=docs[22]
+        self.assertEqual(doc.id,'AMM-23')
+        self.assertEqual(doc.domain,'analiza na przestrzeniach metryczno-miarowych')
+        self.assertIsNotNone(MODULE_ID.fullmatch(doc.id))
+        self.assertFalse(doc.warnings,doc.warnings)
+        labels=[x.name for d in docs for x in d.labels];self.assertEqual(len(labels),len(set(labels)))
+        expected={'ME-22::thm:prokhorov-22': ('measure_theory',22), 'ME-22::thm:portmanteau-22': ('measure_theory',22), 'DGR-07::thm:dgr-finite-transport-dual': ('discrete_geometry',7)}
+        self.assertEqual({r.target for r in doc.references if r.command=='atlasref'},set(expected))
+        for target,(bid,i) in expected.items():
+            source=next(b for b in books if b['id']==bid)['chapters'][i-1]
+            owner=parse_document((ROOT/source).read_text(encoding='utf-8'),source)
+            module,label=target.split('::')
+            self.assertEqual(owner.id,module)
+            self.assertEqual(sum(l.name==label for l in owner.labels),1)
+        self.assertTrue(all(r.target in labels or r.target in expected for r in doc.references),doc.references)
+
 if __name__=='__main__':unittest.main()
