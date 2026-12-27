@@ -73,8 +73,24 @@ class FunctionalReferenceCoverageTest(unittest.TestCase):
             "FA-15B": {f"RTPC-{n:02d}" for n in range(22, 30)},
             "FA-16": {"FSG-04"},
         }
+        renumbering = json.loads((ROOT / "catalog/functional_analysis_renumbering_preflight.json").read_text(encoding="utf-8"))
+        reused = set()
+        if renumbering["stage"] == "cutover_accepted":
+            reused = {row["new_document"] for row in renumbering["renames"]}
+            reused.update(f"FA-{n:02d}" for n in renumbering["new_chapter_numbers"])
+        alias_config = json.loads((ROOT / "application/config/ALIASY_PO_SCALENIACH.json").read_text(encoding="utf-8"))
         for old, successors in redistributed.items():
-            self.assertNotIn(old, fa_ids)
+            if old in reused:
+                self.assertIn(old, fa_ids)
+                historical = [a for a in alias_config["qualified_label_aliases"] if a["old_document"] == old]
+                self.assertTrue(historical, old)
+                for alias in historical:
+                    self.assertIn(alias["target_document"], successors)
+                    self.assertNotIn(alias["old_label"], {x.name for x in load(old).labels},
+                                     f"retired label shadows historical alias: {old}::{alias['old_label']}")
+                    self.assertEqual(sum(x.name == alias["target_label"] for x in load(alias["target_document"]).labels), 1)
+            else:
+                self.assertNotIn(old, fa_ids)
             self.assertLessEqual(successors, paths.keys())
             groups.append(successors)
         if active(catalog):
