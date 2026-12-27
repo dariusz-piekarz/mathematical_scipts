@@ -554,4 +554,35 @@ class MetricGeometryIntegration(unittest.TestCase):
         self.assertEqual(len(labels),len(set(labels)))
         self.assertTrue(all(r.target in labels for r in doc.references),doc.references)
 
+    def test_ch28_identity_and_references(self):
+        books=json.loads((ROOT/'catalog/books.json').read_text(encoding='utf-8'))['books']
+        book=next(b for b in books if b['id']=='metric_geometry')
+        docs=[parse_document((ROOT/p).read_text(encoding='utf-8'),p) for p in book['chapters'][:28]]
+        doc=docs[27]
+        self.assertEqual(doc.id,'GMET-28')
+        self.assertEqual(doc.domain,'geometria metryczna')
+        self.assertFalse(doc.warnings,doc.warnings)
+        labels=[x.name for d in docs for x in d.labels]
+        self.assertEqual(len(labels),len(set(labels)))
+        expected='GMT-02::cor:lebesgue-density-25'
+        self.assertEqual({r.target for r in doc.references if r.command=='atlasref'},{expected})
+        ownerbook=next(b for b in books if b['id']=='geometric_measure_theory')
+        source=ownerbook['chapters'][1]
+        owner=parse_document((ROOT/source).read_text(encoding='utf-8'),source)
+        self.assertEqual(owner.id,'GMT-02')
+        self.assertEqual(sum(l.name==expected.split('::')[1] for l in owner.labels),1)
+        self.assertTrue(all(r.target in labels or r.target==expected for r in doc.references),doc.references)
+
+    def test_ch29_identity_and_references(self):
+        books=json.loads((ROOT/'catalog/books.json').read_text(encoding='utf-8'))['books']
+        book=next(b for b in books if b['id']=='metric_geometry')
+        docs=[parse_document((ROOT/p).read_text(encoding='utf-8'),p) for p in book['chapters'][:29]]
+        doc=docs[28]
+        self.assertEqual(doc.id,'GMET-29')
+        self.assertEqual(doc.domain,'geometria metryczna')
+        self.assertFalse(doc.warnings,doc.warnings)
+        labels=[x.name for d in docs for x in d.labels]
+        self.assertEqual(len(labels),len(set(labels)))
+        self.assertTrue(all(r.target in labels for r in doc.references),doc.references)
+
 if __name__=='__main__':unittest.main()
