@@ -1,0 +1,4 @@
+# AMM25 — odbiór techniczny
+
+Dokładne źródło produkcyjne cf94c228a9fe9f124e888fff8f23996878d5f3d9, blob 912e024019998d03a1a5c15a851f4c71328f84b9. Metric measure analysis 52049603178, canonical 52049603165, notation 52049603174, router1/3 52049603307, full app 52050012736 SUCCESS. Pełny app na późniejszym dokładnym źródle 5d6a05e7d5c44aa99c48776fee437e1dc3b0498d, blob rozdziału identyczny. Artefakt AMM-PDF 17952330560, ZIP SHA256 58d382053ecdc07743543c5ecda216c302197e104234881529e9ff4d8c86b9f3 zgodny z metadanymi. PDF SHA256 4fa3a97537b3fb6eaca664425496076b08376509bba6ef07361e8ea3d243d62d, 110 stron, 289 linków wszystkie poprawne, 110 zakładek; strony fizyczne 106–110 wyrenderowane i obejrzane, log czysty. Bez częściowego PDF na polecenie użytkownika.
+Weryfikacja braku zmian w źródle rozdziału i jego testach między dokładnym źródłem a pełnym CI na AMM-26.
