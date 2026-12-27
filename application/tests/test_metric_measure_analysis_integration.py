@@ -255,7 +255,7 @@ class MetricMeasureAnalysisIntegration(unittest.TestCase):
         self.assertIsNotNone(MODULE_ID.fullmatch(doc.id))
         self.assertFalse(doc.warnings,doc.warnings)
         labels=[x.name for d in docs for x in d.labels];self.assertEqual(len(labels),len(set(labels)))
-        expected={'GMT-08::thm:rademacher-28': ('geometric_measure_theory',8), 'GMET-03::gmet:thm:arclength-param': ('metric_geometry',3)}
+        expected={'GMT-08::thm:rademacher-28': ('geometric_measure_theory',8), 'GMET-03::gmet:thm:arclength-param': ('metric_geometry',3), 'ME-09::thm:egorov-9': ('measure_theory',9), 'ME-10::cor:countable-lusin-10': ('measure_theory',10)}
         self.assertEqual({r.target for r in doc.references if r.command=='atlasref'},set(expected))
         for target,(bid,i) in expected.items():
             source=next(b for b in books if b['id']==bid)['chapters'][i-1]
@@ -264,6 +264,8 @@ class MetricMeasureAnalysisIntegration(unittest.TestCase):
             self.assertEqual(owner.id,module)
             self.assertEqual(sum(l.name==label for l in owner.labels),1)
         self.assertTrue(all(r.target in labels or r.target in expected for r in doc.references),doc.references)
+        self.assertTrue({'amm:thm:kirchheim','amm:cor:md-two-point', 'amm:prop:lip-lip',
+                         'amm:thm:cheeger-dimension-bound','amm:thm:cheeger'} <= set(labels))
 
     def test_ch13_identity_and_references(self):
         books=json.loads((ROOT/'catalog/books.json').read_text(encoding='utf-8'))['books']
