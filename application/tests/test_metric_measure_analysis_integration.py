@@ -201,7 +201,7 @@ class MetricMeasureAnalysisIntegration(unittest.TestCase):
     def test_ch10_identity_and_references(self):
         books=json.loads((ROOT/'catalog/books.json').read_text(encoding='utf-8'))['books']
         book=next(b for b in books if b['id']=='metric_measure_analysis')
-        docs=[parse_document((ROOT/p).read_text(encoding='utf-8'),p) for p in book['chapters'][:10]]
+        docs=[parse_document((ROOT/p).read_text(encoding='utf-8'),p) for p in book['chapters'][:12]]
         doc=docs[9]
         self.assertEqual(doc.id,'AMM-10')
         self.assertEqual(doc.domain,'analiza na przestrzeniach metryczno-miarowych')
@@ -217,6 +217,13 @@ class MetricMeasureAnalysisIntegration(unittest.TestCase):
             self.assertEqual(owner.id,module)
             self.assertEqual(sum(l.name==label for l in owner.labels),1)
         self.assertTrue(all(r.target in labels or r.target in expected for r in doc.references),doc.references)
+        earlier={x.name for d in docs[:10] for x in d.labels}
+        self.assertEqual({r.target for r in doc.references if r.command!='atlasref' and r.target not in earlier},
+                         {'amm:cor:speed-integral','amm:thm:metric-speed'})
+        self.assertTrue({'amm:thm:keith-zhong','amm:thm:ap-self-improvement',
+                         'amm:thm:pi-ap-connectivity','amm:thm:ap-connectivity-pi',
+                         'amm:lem:ap-lsc-majorant'} <= set(labels))
+        self.assertTrue(book['chapters'][9].endswith('-pi.tex'))
 
     def test_ch11_identity_and_references(self):
         books=json.loads((ROOT/'catalog/books.json').read_text(encoding='utf-8'))['books']

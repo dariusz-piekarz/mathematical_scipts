@@ -1,0 +1,14 @@
+# AMM — mapa 17 dawnych przytoczeń i ponowne otwarcie zakresu
+
+Zgodnie z `audits/2026-12-27-GMET-AMM-ponowne-otwarcie-zakresu.md` wcześniejszy techniczny odbiór 133 stron jest historyczny. Weryfikujemy pełność treści, nie liczbę testów. 17 jednostek bez pełnego dowodu; 10 uzupełnione w bieżącym etapie, pozostałych 16 otwartych.
+
+- AMM-10: `amm:thm:keith-zhong` — dowód uzupełniony, odbiór techniczny oczekuje.
+- AMM-12: `amm:thm:kirchheim`, `amm:thm:cheeger` — otwarte.
+- AMM-18: `amm:thm:metric-bv-radon` — otwarte.
+- AMM-22: `amm:thm:harnack` — otwarte.
+- AMM-25: `amm:thm:cd-riemannian`, `amm:thm:cd-bishop-gromov` — otwarte.
+- AMM-28: `amm:thm:rcd-heat-evi`, `amm:thm:rcd-heat-lipschitz` — otwarte.
+- AMM-29: `amm:prop:pmg-pmgh`, `amm:thm:mosco-cheeger` — otwarte.
+- AMM-30: `amm:thm:rcd-tangent-existence`, `amm:thm:rcd-splitting`, `amm:thm:rcd-rectifiability`, `amm:thm:rcd-essential-dimension`, `amm:thm:nc-rcd-collapse`, `amm:thm:rcd-perimeter-tangent` — otwarte.
+
+Kolejność: 10, 12 (Kirchheim, Cheeger i zaplecze), 18 (miara wariacji), 22 (Harnack), 25 (CD/Ricci i Bishop–Gromov), 28 (EVI/Bakry–Émery i regularizacja), 29 (pmG/pmGH i Mosco), 30 (styczne, rozszczepienie, prostowalność, wymiar, granice zbiorów o skończonym obwodzie). Zależności i konieczne lematy mogą wymagać nowych rozdziałów. Dotychczasowe poprawne wyniki techniczne przechowujemy jako historyczne i nie ogłaszamy pełnego odbioru tomu.
