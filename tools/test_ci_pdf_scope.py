@@ -54,7 +54,8 @@ class PdfScopeTests(unittest.TestCase):
                      'tests/mathematical/partial_differential_equations/chapter-22/test_schrodinger.py',
                      'tests/mathematical/partial_differential_equations/chapter-23/test_hamilton_jacobi.py',
                      'tests/mathematical/partial_differential_equations/chapter-24/test_conservation.py',
-                     'tests/mathematical/partial_differential_equations/chapter-25/test_semilinear.py'):
+                     'tests/mathematical/partial_differential_equations/chapter-25/test_semilinear.py',
+                     'tests/mathematical/partial_differential_equations/chapter-26/test_monotone.py'):
             result = route(books, books, [path])
             self.assertTrue(result['scope_resolved'])
             self.assertEqual(result['books'], ['partial_differential_equations'])
