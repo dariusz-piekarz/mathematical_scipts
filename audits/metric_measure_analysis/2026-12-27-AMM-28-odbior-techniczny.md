@@ -1,0 +1,3 @@
+# AMM28 — odbiór techniczny
+
+Dokładne źródło produkcyjne d897775834c7e076f7058540d6b0b79c0edf341f, blob 60c43193dbd047037bde4ee36dc439fa8019df27. Metric measure analysis 52052758381, canonical 52052758405, notation 52052758397, router1/3 52052758550, full app 52052758411 SUCCESS. Artefakt AMM-PDF 17952189293, ZIP SHA256 87fa2d8915064dbd46c3cc07452f8381aac2e28c1548ddc5f4b38e4a6620e4a0 zgodny z metadanymi. PDF SHA256 e97d28c085c7e2b26e57f513bc286e961411a59eeb2222597bc56cd80465d6a4, 133 stron, 335 linków wszystkie poprawne, 135 zakładek; strony fizyczne 119–133 wyrenderowane i obejrzane, log czysty. Bez częściowego PDF na polecenie użytkownika.
