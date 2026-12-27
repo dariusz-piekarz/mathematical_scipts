@@ -1,0 +1,4 @@
+# AMM-28 — odbiór zakresowy produkcyjny uzupełnienia
+
+Dokładny commit `672501707b224e96979da797029f253795fa1052`; blob `732580a1c8f71f9109704b12ebeb2c17eae82040` identyczny z aktualnym wejściem. AMM book 52187361696, canonical 52187361610, notacja 52187361569, mapa 52187361527, język 52187361634, grading 52187361607, sequential 52187361604, linear/control 52187361600 SUCCESS. AMM-PDF 18006613646, 190 stron, 478 linków, 154 zakładki, SHA-256 c0f5826308b92014cee68e46730b88f23063af750c261bfb2e01653625b0c325. Log czysty; zakres 145–166 obejrzany.
+Artefakt ZIP SHA-256 e647adfeb6601e668d7e35ac7c634a78615bc379d6f3fa0b8e6caaaf7dbfb5c0. Audyt źródłowy: 2026-12-27-AMM-28-uzupelnienie-EVI.md. Ogólny przebieg aplikacji 52187361598 nie jest zaliczany do podstawy odbioru zakresowego; nie stwierdzamy pełnego odbioru tomu. AMM-29–30 podlegają ponownej walidacji.

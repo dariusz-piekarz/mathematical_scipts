@@ -605,7 +605,10 @@ class MetricMeasureAnalysisIntegration(unittest.TestCase):
         self.assertIsNotNone(MODULE_ID.fullmatch(doc.id))
         self.assertFalse(doc.warnings,doc.warnings)
         labels=[x.name for d in docs for x in d.labels];self.assertEqual(len(labels),len(set(labels)))
-        expected={}
+        expected={
+            'AWY-22::awy:thm:subgradient-maximal-banach':('convex_analysis',22),
+            'AWY-24::awy:thm:yosida-properties':('convex_analysis',24),
+        }
         self.assertEqual({r.target for r in doc.references if r.command=='atlasref'},set(expected))
         for target,(bid,i) in expected.items():
             source=next(b for b in books if b['id']==bid)['chapters'][i-1]
