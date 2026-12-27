@@ -95,6 +95,7 @@ Kryteria semantyczne wymagają ręcznej lektury matematycznej; nie są wykonanym
 | PDE-08-088 | thm:pde8-uncertainty | Równość wymaga niezerowych norm i liniowej zależności pochodnej od x_j f, współczynnik rzeczywisty ujemny; równość prawie wszędzie przechodzi w punktową przez ciągłość, rozwiązanie ODE daje Gaussa w jednej współrzędnej. | semantyczna |
 | PDE-08-089 | thm:pde8-uncertainty | Ślad g w S pozostałych współrzędnych, osobno d=1, odwrotnie iloczyn Gaussa i g należy do S i daje równość; przykład niezerowy w każdym d dowodzi optymalności. | semantyczna |
 | PDE-08-090 | sec:pde8-uncertainty | Nierówność z przesuniętymi środkami a,b przez h(x)=exp(-ibx_j) f(x+ae_j); zachowanie S, jawna transformata z fazą exp(ia(xi_j+b)), wszystkie cztery normy po podstawieniu. | semantyczna |
+| PDE-08-090A | sec:pde8-uncertainty | Ostry warunek równości przesuniętej nierówności: odwrócenie przesunięcia i modulacji z wcześniejszej nierówności daje exp(ib x_j) exp(-lambda(x_j-a)^2/2) g(x'), lambda>0, z niezerowym g, w d=1 stałą; wchłonięcie stałej fazy, oba kierunki. | semantyczna |
 | PDE-08-091 | sec:pde8-uncertainty | Wybór środków jako wartości oczekiwanych miar znormalizowanych przez kwadraty norm, bezwzględna całkowalność pierwszych momentów, wariancje i nierówność odchyleń standardowych, zależność stałej od konwencji. | semantyczna |
 | PDE-08-092 | chap:pde-fourier-Rd | Podsumowanie rozróżnia automorfizmy S i S' ze słabą*, znormalizowaną unitarność na L², zakres kryterium mnożników, regularność eliptyczną i przeszkodę niskoczęstotliwościową Poissona; nie sugeruje automatycznej rozwiązywalności problemów brzegowych. | semantyczna |
 
@@ -215,3 +216,6 @@ Druga lektura sekcji 8.11 i podsumowania. Sprawdzono 7 kryteriów 086–092; wsz
 - Druga lektura zakończona: 92/92 kryteriów, 42 bez zmian, 50 po uściśleniu. Brak potwierdzenia CI najnowszej wersji; formalizacji Lean nie wykonano. Wymagana jeszcze kontrola techniczna i niezależna lektura kontrolna, zanim rozdział zostanie oznaczony jako stabilny.
 
 Następna iteracja 122: weryfikacja wyników CI dla aktualnych blobów, analiza diagnostyki kompilacji i usunięcie ewentualnych regresji.
+
+## Aktualny odczyt 2026-12-27
+Blob 4deea8b64c90a25428c56eb2e63ad1153f4d42c0. Pełny odczyt §1–12, 24/24 formalnych jednostek, 3+0 przykłady; uściślone warunki równości Heisenberga, normalizacja i referencje DT/HA, całki i słownictwo. 12/12 testów lokalnych PASS, pełny raport: audits/partial_differential_equations/2026-12-27-RRC-08-audyt.md. Odbiór produkcyjny oczekuje.
