@@ -24,6 +24,7 @@ Kryteria semantyczne są punktami ręcznego audytu matematycznego, a nie formaln
 | PDE-11-017 | thm:pde11-LM | Przypadek q=0, indukcja dla kolejnych różnic i suma geometryczna. | semantyczna |
 | PDE-11-018 | thm:pde11-LM | Zupełność, ciągłość S_t, punkt stały, oszacowanie błędu iteracji. | semantyczna |
 | PDE-11-019 | thm:pde11-LM | Jednoznaczność z koercywności, oszacowanie rozwiązania, bijekcja T i ograniczoność odwrotności. | semantyczna |
+| PDE-11-019A | cor:pde11-hminus1 | Reprezentacja H^{-1} przez dywergencję wektora L², gradient reprezentanta Riesza osiąga minimalną normę, gęstość i przypadek dowolnego innego strumienia. | semantyczna |
 | PDE-11-020 | cor:pde11-stability | Stabilność różnicy rozwiązań względem funkcjonału; poprawność Hadamarda dla ustalonej formy. | semantyczna |
 | PDE-11-021 | thm:pde11-elliptic | Normy macierzy i wektorów, mierzalność i całkowalność składników, dwuliniowość. | semantyczna |
 | PDE-11-022 | thm:pde11-elliptic | Ograniczoność i koercywność z eliptyczności, c>=0, bez symetrii; oszacowanie rozwiązania. | semantyczna |
@@ -50,6 +51,7 @@ Kryteria semantyczne są punktami ręcznego audytu matematycznego, a nie formaln
 | PDE-11-041 | lem:pde11-weakcompact | Ograniczoność współrzędnych, zagnieżdżone nieskończone zbiory indeksów i wybór przekątniowy. | semantyczna |
 | PDE-11-042 | lem:pde11-weakcompact | Dowód nierówności Bessela, skończone sumy i konstrukcja granicy przez zupełność. | semantyczna |
 | PDE-11-043 | lem:pde11-weakcompact | Przejście od skończonych kombinacji do ogólnego wektora, redukcja przez rzut ortogonalny, przypadki zerowy i skończeniewymiarowy. | semantyczna |
+| PDE-11-043A | cor:pde11-neumann-dual | Dane w przestrzeni sprzężonej H^{1/2}, zgodność na stałej, norma ilorazowa śladu i LM na przestrzeni o średniej zero, oszacowanie i identyfikacja słabej pochodnej normalnej. | semantyczna |
 | PDE-11-044 | lem:pde11-weaklsc | Dolna półciągłość normy i dodatnich potęg, przypadek granicy dolnej nieskończonej, ciągłość funkcjonału liniowego względem zbieżności słabej. | semantyczna |
 | PDE-11-045 | lem:pde11-weaklsc | Zachowanie dolnej półciągłości po dodaniu ciągłego funkcjonału liniowego, arytmetyka rozszerzonej granicy dolnej. | semantyczna |
 | PDE-11-046 | thm:pde11-direct | Funkcjonał właściwy, ograniczenie z dołu, skończone infimum, ograniczony ciąg minimalizujący, słaba granica i osiągnięcie minimum. | semantyczna |
@@ -74,6 +76,9 @@ Kryteria semantyczne są punktami ręcznego audytu matematycznego, a nie formaln
 | PDE-11-063 | thm:pde11-cea | Ortogonalność Galerkina, koercywność, oszacowanie Céi i przypadek zerowego błędu. | semantyczna |
 | PDE-11-064 | thm:pde11-cea | Symetryczna forma jako iloczyn skalarny, rzut i tożsamość Pitagorasa, poprawiona stała pierwiastek z M/alpha. | semantyczna |
 | PDE-11-065 | cor:pde11-galerkin-density | Jednostajne stałe, warunek aproksymacji, zagnieżdżenie i gęstość, kontrprzykład naprzemiennych podprzestrzeni. | semantyczna |
+| PDE-11-065A | thm:pde11-bnb | Warunek infimum–supremum daje domknięty obraz operatora T, drugi warunek daje zerowe dopełnienie ortogonalne, bijekcję i oszacowanie; konieczność obu warunków. | semantyczna |
+| PDE-11-065B | cor:pde11-petrov | Dwie przestrzenie dyskretne i oba warunki stabilności, równy wymiar, oszacowanie błędu i wymóg jednostajnej stałej. | semantyczna |
+| PDE-11-065C | thm:pde11-brezzi | Forma koercywna na jądrze B, dolny warunek dla B*, obraz B*=K perp, podniesienie przez BB*, rozwiązanie w K i rekonstrukcja mnożnika; oszacowania i jednoznaczność. | semantyczna |
 | PDE-11-066 | sec:pde11-fem | Absolutna ciągłość funkcji odcinkami afinicznych, przynależność do H_0^1, funkcje kapeluszowe i dowód własności bazy. | semantyczna |
 | PDE-11-067 | sec:pde11-fem | Wyprowadzenie układu KU=b z testów bazowych, indeksy i wymiary. | semantyczna |
 | PDE-11-068 | sec:pde11-fem | Dokładne elementy macierzy sztywności, sąsiedztwo i całka funkcji kapeluszowej. | semantyczna |
@@ -111,3 +116,6 @@ Odczytano sekcje Laxa–Milgrama i form eliptycznych w blobie 6ee929ca29b3b7df13
 
 ## Iteracja 175 — druga lektura 027–037
 Odczytano sekcje podnoszenia i Neumanna w blobie e83b9e1649608d65538f0aa6eaf8bcc7906b0f74. 027: jawna konstrukcja u=w+g i obie implikacje. 028: dokładniejsza stała C_0=sqrt(K²+C_c² C_P²), uzasadnienie liniowości G, całkowalność i jawna stała końcowa. 029–030: poprawna niezależność od podniesienia i przypadek d=1. 031: dodano liniowość i ciągłość operatora rozwiązania z danymi w przestrzeni śladów. 032: doprecyzowano regularność w klasycznym wzorze Greena. 033: poprawna konieczność zgodności. 034: dokładna definicja funkcjonału całki i dodatnia określoność iloczynu skalarnego. 035: jawna stała C_Omega=max(D_N C_N,C_T D_N²). 036: konstrukcja słabej pochodnej normalnej jako funkcjonału na H^{1/2}, niezależność od podniesienia, ciągłość, zgodność z tożsamością Neumanna; poprawiono interpunkcję przy rozkładzie testu. 037: poprawna jednoznaczność modulo stałe i normalizacja. Dziewięć zmian źródłowych, 7 kryteriów doprecyzowanych i 4 bez zmian. Commit 3cdf11a2e2f215d4d4dfc6a15b4f0bc8ea81cbc2, blob 60ab2b444873c32174d7be14fad936883efeb1e1. Zachowano 36 unikatowych etykiet w tej samej kolejności; 49/49 odsyłaczy rozwiązanych w 09,10,11,13; stos środowisk poprawny, pozostałe sekcje niezmienione. Druga lektura 37/75; pierwsza 75/75. Nie uruchamiano testów, kompilacji, CI ani Lean. Następna iteracja: druga lektura 038–048, słaba zbieżność, słaba zwartość ciągowa, dolna półciągłość i metoda bezpośrednia.
+
+## Aktualny odczyt 2026-12-27
+Blob 01f8fd1a5bbd18375fb399d50c3dbf0692009bf8. Pełny odczyt §1–12, 21/21 formalnych jednostek, 4+1 przykłady; uzupełniono reprezentację H^{−1}, Neumann H^{−1/2}, metodę Petrowa–Galerkina, twierdzenia Babuški–Nečasa i Brezziego; konkretne odsyłacze AF. 9/9 testów lokalnych PASS, pełny raport: audits/partial_differential_equations/2026-12-27-RRC-11-audyt.md. Odbiór produkcyjny oczekuje.
