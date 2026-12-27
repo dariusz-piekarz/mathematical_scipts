@@ -1,0 +1,41 @@
+"""AMM source identity, order, preamble, and reference resolution."""
+import json,re,sys,unittest
+from pathlib import Path
+ROOT=Path(__file__).resolve().parents[2]
+sys.path.insert(0,str(ROOT/'application'))
+from backend.latex_parser import parse_document
+from backend.generator import MODULE_ID,PROJECT_TEMPLATE_KEYS
+
+class MetricMeasureAnalysisIntegration(unittest.TestCase):
+    def test_book_order_and_template(self):
+        books=json.loads((ROOT/'catalog/books.json').read_text(encoding='utf-8'))['books']
+        book=next(b for b in books if b['id']=='metric_measure_analysis')
+        text=(ROOT/book['entrypoint']).read_text(encoding='utf-8')
+        self.assertEqual(re.findall(r"\\input\{\.\./\.\./(chapters/pl/[^{}]+)\}",text),book['chapters'])
+        self.assertEqual([Path(p).name[:2] for p in book['chapters']],[f'{i:02}' for i in range(1,len(book['chapters'])+1)])
+        self.assertEqual(sorted(book['chapters']),sorted(p.relative_to(ROOT).as_posix() for p in (ROOT/'chapters/pl/metric_measure_analysis').glob('*.tex')))
+        self.assertEqual((ROOT/'application/config/preambles/AMM.tex').read_text(encoding='utf-8').strip(),text.split(r'\begin{document}',1)[0].strip())
+        self.assertEqual(PROJECT_TEMPLATE_KEYS['AMM'],'AMM')
+        self.assertIn(r'\hypersetup{pageanchor=false}'+'\n'+r'\maketitle'+'\n'+r'\clearpage'+'\n'+r'\hypersetup{pageanchor=true}',text)
+
+    def test_ch01_identity_and_references(self):
+        books=json.loads((ROOT/'catalog/books.json').read_text(encoding='utf-8'))['books']
+        b=next(b for b in books if b['id']=='metric_measure_analysis')
+        p=b['chapters'][0]
+        doc=parse_document((ROOT/p).read_text(encoding='utf-8'),p)
+        self.assertEqual(doc.id,'AMM-01')
+        self.assertEqual(doc.domain,'analiza na przestrzeniach metryczno-miarowych')
+        self.assertIsNotNone(MODULE_ID.fullmatch(doc.id))
+        self.assertFalse(doc.warnings,doc.warnings)
+        labels=[x.name for x in doc.labels];self.assertEqual(len(labels),len(set(labels)))
+        expected={'ME-02::thm:completion': ('measure_theory', 2), 'ME-20::thm:polish-tight-20': ('measure_theory', 20), 'ME-20::thm:finite-metric-regular-20': ('measure_theory', 20), 'ME-20::def:support-radon-20': ('measure_theory', 20), 'ME-20::thm:support-fullmass-20': ('measure_theory', 20), 'ME-02::def:pushforward': ('measure_theory', 2), 'GMET-02::gmet:thm:product-complete-proper': ('metric_geometry', 2), 'ME-12::thm:product-measure-12': ('measure_theory', 12), 'GMET-26::gmet:thm:alexandrov-full-support': ('metric_geometry', 26)}
+        self.assertEqual({r.target for r in doc.references if r.command=='atlasref'},set(expected))
+        for target,(bid,i) in expected.items():
+            source=next(b for b in books if b['id']==bid)['chapters'][i-1]
+            owner=parse_document((ROOT/source).read_text(encoding='utf-8'),source)
+            module,label=target.split('::')
+            self.assertEqual(owner.id,module)
+            self.assertEqual(sum(l.name==label for l in owner.labels),1)
+        self.assertTrue(all(r.target in labels or r.target in expected for r in doc.references),doc.references)
+
+if __name__=='__main__':unittest.main()
