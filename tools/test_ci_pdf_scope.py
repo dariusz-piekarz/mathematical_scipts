@@ -49,7 +49,8 @@ class PdfScopeTests(unittest.TestCase):
                      'tests/mathematical/partial_differential_equations/chapter-17/test_regularity_dgn.py',
                      'tests/mathematical/partial_differential_equations/chapter-18/test_elliptic_spectrum.py',
                      'tests/mathematical/partial_differential_equations/chapter-19/test_capacity.py',
-                     'tests/mathematical/partial_differential_equations/chapter-20/test_parabolic.py'):
+                     'tests/mathematical/partial_differential_equations/chapter-20/test_parabolic.py',
+                     'tests/mathematical/partial_differential_equations/chapter-21/test_hyperbolic.py'):
             result = route(books, books, [path])
             self.assertTrue(result['scope_resolved'])
             self.assertEqual(result['books'], ['partial_differential_equations'])
