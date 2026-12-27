@@ -468,6 +468,8 @@ class MetricMeasureAnalysisIntegration(unittest.TestCase):
             self.assertEqual(owner.id,module)
             self.assertEqual(sum(l.name==label for l in owner.labels),1)
         self.assertTrue(all(r.target in labels or r.target in expected for r in doc.references),doc.references)
+        self.assertTrue({'amm:lem:dg-expansion-of-positivity','amm:thm:harnack',
+                         'amm:ex:harnack-dilation-counterexample','amm:thm:oscillation-decay'} <= set(labels))
 
     def test_ch23_identity_and_references(self):
         books=json.loads((ROOT/'catalog/books.json').read_text(encoding='utf-8'))['books']
