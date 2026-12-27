@@ -5,7 +5,7 @@
 
 29.11.2026. Gałąź robocza biblioteka-matematyczna-iteracja-6. OP jest skrótem roboczym; TO pozostaje topologią ogólną. Bez nowych samodzielnych części o algebrach operatorowych, półgrupach, przestrzeniach operatorowych i teorii modularnej. Potrzebne podstawy algebr Banacha i przemiennych C*-algebr zachować jako narzędzia rachunku funkcyjnego.
 
-## Plan docelowy (28 rozdziałów)
+## Pierwotny zakres (OP01–28, istniejące rozdziały)
 
 ### I. Podstawy
 1. Operatory ograniczone, sprzężenie i topologie operatorowe.
@@ -45,7 +45,38 @@
 
 Kolejność dowodów może wymagać przesunięcia części OP03 (istnienie i jednoznaczność pierwiastka) po OP13 albo niezależnego dowodu bez rachunku spektralnego; nie dopuszczać do cyklu zależności.
 
-## Priorytet końcowy i odłożona rozbudowa widm wspólnych (29.11.2026)
+## Decyzja użytkownika 27.12.2026 — docelowo OP01–39
+
+Zatwierdzono rozbudowę OP z 28 istniejących rozdziałów do **39 docelowych rozdziałów**. Dotychczasową numerację, źródła, wyniki i dowody zachować. Nie aktywować nowych rozdziałów ani nie przypisywać im statusów przed opracowaniem. Poniższe uzupełnienia i kolejność zastępują wcześniejszy limit 28 rozdziałów oraz odłożenie decyzji o numeracji; historyczne bramki rozliczać według aktualnych AGENTS.md i rejestrów, nie ponawiać odebranych zakresów.
+
+### V. Wielowymiarowa teoria spektralna (priorytet po AZ III)
+
+| ID | Zakres | Pokrycie |
+|---|---|---|
+| OP-29 | Porównanie widm wspólnych Hartego, Taylora, Słodkowskiego, punktowego i przybliżonego; hipotezy i kontrprzykłady. | Nowe rozwinięcie względem OP24. |
+| OP-30 | Wspólne miary spektralne i borelowski rachunek układów normalnych. | Rozwinięcie OP14/24, nie powtarzać istniejącego wspólnego rachunku ciągłego. |
+| OP-31 | Ogólny holomorficzny rachunek Taylora; pełny dowód w wybranym ujęciu i ogólne holomorficzne odwzorowanie spektralne. | OP24 zawiera definicje, własność projekcji, wielomianowe odwzorowanie spektralne, dowód na polidysku; ogólne twierdzenie przytoczone z literatury. |
+| OP-32 | Wielowymiarowa teoria Fredholma, indeks i istotne widma wspólne. | Nowe rozwinięcie względem OP05, OP10 i OP24. |
+| OP-33 | Wielowymiarowe nierówności von Neumanna w skończonym wymiarze, pełne dowody i ostre oszacowania w znanym zakresie. | Rozwinięcie OP28: istnieją redukcje i oszacowania macierzowe, lecz twierdzenia Hartza–Richtera–Shalita i Knese’a są przytoczone bez pełnego dowodu. |
+
+### VI. Zaawansowana teoria operatorów (drugi etap)
+
+| ID | Zakres | Pokrycie |
+|---|---|---|
+| OP-34 | Klasy Schattena, wartości osobliwe, ślady i wyznaczniki Fredholma. | Rozwinięcie OP06; klasa Hilberta–Schmidta i klasa śladowa już istnieją. |
+| OP-35 | Teoria perturbacji operatorów i pseudowidma. | Nowy dział, wykorzystywać lokalne narzędzia z OP07–15. |
+| OP-36 | Zbiór wartości numerycznych, promień numeryczny i nierówności Crouzeix. | Nowy dział. |
+| OP-37 | Jądra zupełnego Picka i algebry mnożników. | Rozwinięcie OP25–27, bez powtarzania Moore’a–Aronszajna i kryterium mnożników. |
+| OP-38 | Pełne zbiory spektralne, dylatacje wymierne i brzeg Szyłowa. | Rozwinięcie OP19, OP22–23; definicja pełnej spektralności już istnieje. |
+| OP-39 | Operatory Toeplitza i Hankela. | Nowy dział; wykorzystywać AZ I, AZ III i HA, bez dublowania klasycznej analizy brzegowej. |
+
+Kolejność: zakończyć AZ II → AZ III → domknąć rzeczywiste zależności OP01–28 od AZ I i AZ III (zob. przekrojową kontrolę CA/SCV z 04.12) → OP29–33 → OP34–39. Ostatnie sześć rozdziałów to zatwierdzony drugi etap rozbudowy, nie warunek wstępnego domknięcia dotychczasowych 28 rozdziałów. Przed każdym nowym rozdziałem wykonać lokalną kontrolę pokrycia istniejących tez, dowodów i przykładów.
+
+Właściciel holomorficzności, różniczkowania, wzorów Cauchy’ego, problemu Gleasona, holomorficznych równań Bézouta i potrzebnych narzędzi Dolbeaulta, wypukłości holomorficznej i geometrii interpolacji: [AZ III](plan_analizy_zespolonej_iii.md) (AZ I dla jednej zmiennej). Właściciel kompleksu Koszula operatorów, widm wspólnych, rachunku funkcyjnego, abstrakcyjnych RKHS, mnożników, dylatacji, nierówności von Neumanna: OP. Ustalić zależności pełnego dowodu rachunku Taylora na poziomie konkretnych wyników; nie wymagać całej GAZ. Odsyłacze wprowadzać do faktycznie istniejących celów.
+
+Osobne przyszłe skrypty: algebry C* (GNS, ogólna reprezentacja Gelfanda–Naimarka, całkowita dodatniość, Stinespring, przestrzenie operatorowe), algebry von Neumanna (twierdzenie o bikomutancie, faktory, ślady i wagi, teoria modularna) oraz półgrupy operatorów. OP zachowuje potrzebne podstawy przemiennych algebr C*, twierdzenie Stone’a i podstawy spektralne; nierówności von Neumanna pozostają w OP.
+
+## Priorytet końcowy i odłożona rozbudowa widm wspólnych (29.11.2026 — zapis historyczny)
 
 Decyzja: najpierw zakończyć migrację AF29–33, dokończyć OP28 i odebrać audytowo dotychczasowe 28 rozdziałów. Nie rozpoczynać nowych rozdziałów o widmach wspólnych przed tym odbiorem. Zachować już dodany materiał o układach normalnych w OP24 (00ba76b).
 
