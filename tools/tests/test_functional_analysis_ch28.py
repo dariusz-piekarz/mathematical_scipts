@@ -81,6 +81,28 @@ class Chapter28(unittest.TestCase):
         for norm, eps in itertools.product((F(0), F(1), F(3,2), F(10)), (F(1,9), F(1), F(7,3))):
             self.assertLess(norm*eps/(1+norm), eps)
 
+    def test_null_hull_weights(self):
+        for N in range(1,20):
+            self.assertEqual(F(1,2)+sum(F(1,2**(j+1)) for j in range(1,N+1)),1-F(1,2**(N+1)))
+            self.assertLessEqual(2**(N+1)*(F(1,2**(2*N))+F(1,2**(2*N+2))),F(5,2**(N+1)))
+        self.assertIn(r"lem:ap-compact-null28",S)
+
+    def test_trace_zero_finite_model(self):
+        # two opposite copies of one rank-one tensor, plus another pair
+        x=[(1,2),(1,2),(3,1),(3,1)]
+        f=[(2,-1),(-2,1),(1,4),(-1,-4)]
+        self.assertEqual(sum(sum(a*b for a,b in zip(g,y)) for g,y in zip(f,x)),0)
+        for y in itertools.product(range(-3,4),repeat=2):
+            for i in range(2):
+                self.assertEqual(sum(sum(a*b for a,b in zip(g,y))*v[i] for g,v in zip(f,x)),0)
+        self.assertIn(r"thm:ap-trace28",S)
+        self.assertIn(r"thm:ap-compact-character28",S)
+
+    def test_dual_compact_contract(self):
+        self.assertIn(r"thm:ap-dual28",S)
+        self.assertIn(r"OP-04::thm:op04-schauder-adjoint",S)
+        self.assertIn(r"T'e_n^*=f_n",S)
+
     def test_FA28_compact_cover_01(self):
         self.assertIn(r"\|Tx-y_j\|\le\|(T-T_n)x\|+\|T_nx-y_j\|<2\varepsilon/3", S)
         self.assertIn(r"T(X)$, która jest domknięta", S)
