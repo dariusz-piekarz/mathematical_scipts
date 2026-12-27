@@ -574,13 +574,17 @@ class MetricMeasureAnalysisIntegration(unittest.TestCase):
     def test_ch28_identity_and_references(self):
         books=json.loads((ROOT/'catalog/books.json').read_text(encoding='utf-8'))['books']
         book=next(b for b in books if b['id']=='metric_measure_analysis')
-        docs=[parse_document((ROOT/p).read_text(encoding='utf-8'),p) for p in book['chapters'][:28]]
+        docs=[parse_document((ROOT/p).read_text(encoding='utf-8'),p) for p in book['chapters']]
         doc=docs[27]
         self.assertEqual(doc.id,'AMM-28')
         self.assertEqual(doc.domain,'analiza na przestrzeniach metryczno-miarowych')
         self.assertIsNotNone(MODULE_ID.fullmatch(doc.id))
         self.assertFalse(doc.warnings,doc.warnings)
         labels=[x.name for d in docs for x in d.labels];self.assertEqual(len(labels),len(set(labels)))
+        # Forward reference to the independent compact cost duality in AMM-31.
+        self.assertEqual(docs[30].id,'AMM-31')
+        self.assertEqual(sum(l.name=='amm:thm:compact-cost-duality' for l in docs[30].labels),1)
+        self.assertEqual(sum(r.target=='amm:thm:compact-cost-duality' for r in doc.references),2)
         expected={}
         self.assertEqual({r.target for r in doc.references if r.command=='atlasref'},set(expected))
         for target,(bid,i) in expected.items():

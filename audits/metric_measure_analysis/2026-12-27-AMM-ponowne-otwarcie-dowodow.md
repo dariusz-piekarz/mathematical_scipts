@@ -1,13 +1,13 @@
 # AMM — mapa 17 dawnych przytoczeń i ponowne otwarcie zakresu
 
-Zgodnie z `audits/2026-12-27-GMET-AMM-ponowne-otwarcie-zakresu.md` wcześniejszy techniczny odbiór 133 stron jest historyczny. Weryfikujemy pełność treści, nie liczbę testów. 17 jednostek bez pełnego dowodu; 10 uzupełnione w bieżącym etapie, pozostałych 16 otwartych.
+Zgodnie z `audits/2026-12-27-GMET-AMM-ponowne-otwarcie-zakresu.md` wcześniejszy techniczny odbiór 133 stron jest historyczny. Weryfikujemy pełność treści, nie liczbę testów. 17 dawnych jednostek bez pełnego dowodu. Siedem uzupełniono i odebrano; dwa kolejne przytoczenia z AMM-28 mają obecnie pełne dowody, oczekują odbioru produkcyjnego. Osiem pozostaje otwartych w AMM-29–30.
 
-- AMM-10: `amm:thm:keith-zhong` — dowód uzupełniony, odbiór techniczny oczekuje.
-- AMM-12: `amm:thm:kirchheim`, `amm:thm:cheeger` — otwarte.
-- AMM-18: `amm:thm:metric-bv-radon` — otwarte.
-- AMM-22: `amm:thm:harnack` — otwarte.
-- AMM-25: `amm:thm:cd-riemannian`, `amm:thm:cd-bishop-gromov` — otwarte.
-- AMM-28: `amm:thm:rcd-heat-evi`, `amm:thm:rcd-heat-lipschitz` — otwarte.
+- AMM-10: `amm:thm:keith-zhong` — dowód uzupełniony i odebrany.
+- AMM-12: `amm:thm:kirchheim`, `amm:thm:cheeger` — oba uzupełnione i odebrane.
+- AMM-18: `amm:thm:metric-bv-radon` — uzupełnione i odebrane.
+- AMM-22: `amm:thm:harnack` — uzupełnione i odebrane.
+- AMM-25: `amm:thm:cd-riemannian`, `amm:thm:cd-bishop-gromov` — oba uzupełnione i odebrane, wraz z AMM-31.
+- AMM-28: `amm:thm:rcd-heat-evi`, `amm:thm:rcd-heat-lipschitz` — oba wyprowadzone, odbiór produkcyjny oczekuje.
 - AMM-29: `amm:prop:pmg-pmgh`, `amm:thm:mosco-cheeger` — otwarte.
 - AMM-30: `amm:thm:rcd-tangent-existence`, `amm:thm:rcd-splitting`, `amm:thm:rcd-rectifiability`, `amm:thm:rcd-essential-dimension`, `amm:thm:nc-rcd-collapse`, `amm:thm:rcd-perimeter-tangent` — otwarte.
 
