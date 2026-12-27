@@ -1,0 +1,3 @@
+# AMM12 — odbiór techniczny
+
+Dokładne źródło produkcyjne 14b0d67d4962866be5b1c38acfb3f92302d7b8a9, blob a10a9d674a507506f473afe1a92c3325278871ad. Metric measure analysis 52043203109, canonical 52043203229, notation 52043203188, router1/3 52043203663, full app 52044027926 SUCCESS. Pełny app na późniejszym dokładnym źródle 4e9277bac8a119f885f1e8a36a683028a4219ee4, blob rozdziału identyczny. Artefakt AMM-PDF 17948867700, ZIP SHA256 df01c7202b90bf9f28f8149bf48212add4ade1b2bb7e76c425eebd88e5b3e833 zgodny z metadanymi. PDF SHA256 3579ad9bf4f9b22adefbd779f2e246a77d69a1415f450e3e0c4b0d212864d4c0, 55 stron, 125 linków wszystkie poprawne, 53 zakładek; strony fizyczne 52–55 wyrenderowane i obejrzane, log czysty. Bez częściowego PDF na polecenie użytkownika.
