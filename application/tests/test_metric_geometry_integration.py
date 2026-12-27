@@ -321,7 +321,7 @@ class MetricGeometryIntegration(unittest.TestCase):
     def test_ch16_identity_and_references(self):
         books=json.loads((ROOT/'catalog/books.json').read_text(encoding='utf-8'))['books']
         book=next(b for b in books if b['id']=='metric_geometry')
-        docs=[parse_document((ROOT/p).read_text(encoding='utf-8'),p) for p in book['chapters'][:17]]
+        docs=[parse_document((ROOT/p).read_text(encoding='utf-8'),p) for p in book['chapters']]
         doc=docs[15]
         self.assertEqual(doc.id,'GMET-16')
         self.assertEqual(doc.domain,'geometria metryczna')
@@ -525,7 +525,7 @@ class MetricGeometryIntegration(unittest.TestCase):
     def test_ch26_identity_and_references(self):
         books=json.loads((ROOT/'catalog/books.json').read_text(encoding='utf-8'))['books']
         book=next(b for b in books if b['id']=='metric_geometry')
-        docs=[parse_document((ROOT/p).read_text(encoding='utf-8'),p) for p in book['chapters'][:26]]
+        docs=[parse_document((ROOT/p).read_text(encoding='utf-8'),p) for p in book['chapters']]
         doc=docs[25]
         self.assertEqual(doc.id,'GMET-26')
         self.assertEqual(doc.domain,'geometria metryczna')
@@ -645,7 +645,7 @@ class MetricGeometryIntegration(unittest.TestCase):
     def test_ch33_identity_and_references(self):
         books=json.loads((ROOT/'catalog/books.json').read_text(encoding='utf-8'))['books']
         book=next(b for b in books if b['id']=='metric_geometry')
-        docs=[parse_document((ROOT/p).read_text(encoding='utf-8'),p) for p in book['chapters'][:33]]
+        docs=[parse_document((ROOT/p).read_text(encoding='utf-8'),p) for p in book['chapters']]
         doc=docs[32]
         self.assertEqual(doc.id,'GMET-33')
         self.assertEqual(doc.domain,'geometria metryczna')
@@ -660,5 +660,24 @@ class MetricGeometryIntegration(unittest.TestCase):
         self.assertEqual(owner.id,'LST-26')
         self.assertEqual(sum(l.name==expected.split('::')[1] for l in owner.labels),1)
         self.assertTrue(all(r.target in labels or r.target==expected for r in doc.references),doc.references)
+
+    def test_ch34_36_identity_and_references(self):
+        books=json.loads((ROOT/'catalog/books.json').read_text(encoding='utf-8'))['books']
+        book=next(b for b in books if b['id']=='metric_geometry')
+        docs=[parse_document((ROOT/p).read_text(encoding='utf-8'),p) for p in book['chapters']]
+        self.assertEqual(len(docs),36)
+        labels=[x.name for d in docs for x in d.labels]
+        self.assertEqual(len(labels),len(set(labels)))
+        for n in (34,35,36):
+            doc=docs[n-1]
+            self.assertEqual(doc.id,f'GMET-{n:02}')
+            self.assertEqual(doc.domain,'geometria metryczna')
+            self.assertFalse(doc.warnings,doc.warnings)
+            self.assertTrue(all(r.target in labels for r in doc.references),doc.references)
+        owners={l.name:d.id for d in docs for l in d.labels}
+        self.assertEqual(owners['gmet:thm:petrunin-gluing'],'GMET-16')
+        self.assertEqual(owners['gmet:thm:petrunin-gluing-complete-metric'],'GMET-34')
+        self.assertEqual(owners['gmet:thm:perelman-stability'],'GMET-26')
+        self.assertEqual(owners['gmet:thm:perelman-stability-sequence'],'GMET-36')
 
 if __name__=='__main__':unittest.main()
