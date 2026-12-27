@@ -35,6 +35,16 @@ class BoundaryTests(unittest.TestCase):
                                 lam*x*x+b*x*y+(c+mu)*y*y,
                                 lam/2*(x*x+y*y))
 
+    def test_mixed_dirichlet_robin(self):
+        # u(0)=0, -u''=1, u'(1)+beta*u(1)=h.
+        for beta in (Q(0), Q(1, 3), Q(1), Q(5)):
+            for h in (Q(-2), Q(0), Q(3)):
+                a = (h+1+beta/2)/(1+beta)
+                u = lambda x: a*x-x*x/2
+                du = lambda x: a-x
+                self.assertEqual(u(Q(0)), 0)
+                self.assertEqual(du(Q(1))+beta*u(Q(1)), h)
+
     def test_robin_one_endpoint(self):
         # On (0,1), u=a+b*x; positive Robin weight only at x=0.
         # D=sqrt(2), trace bound 2, r=1/sqrt(beta).
