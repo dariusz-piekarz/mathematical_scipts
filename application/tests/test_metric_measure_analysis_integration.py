@@ -38,4 +38,24 @@ class MetricMeasureAnalysisIntegration(unittest.TestCase):
             self.assertEqual(sum(l.name==label for l in owner.labels),1)
         self.assertTrue(all(r.target in labels or r.target in expected for r in doc.references),doc.references)
 
+    def test_ch02_identity_and_references(self):
+        books=json.loads((ROOT/'catalog/books.json').read_text(encoding='utf-8'))['books']
+        book=next(b for b in books if b['id']=='metric_measure_analysis')
+        docs=[parse_document((ROOT/p).read_text(encoding='utf-8'),p) for p in book['chapters'][:2]]
+        doc=docs[1]
+        self.assertEqual(doc.id,'AMM-02')
+        self.assertEqual(doc.domain,'analiza na przestrzeniach metryczno-miarowych')
+        self.assertIsNotNone(MODULE_ID.fullmatch(doc.id))
+        self.assertFalse(doc.warnings,doc.warnings)
+        labels=[x.name for d in docs for x in d.labels];self.assertEqual(len(labels),len(set(labels)))
+        expected={'GMET-22::gmet:thm:doubling-iteration': ('metric_geometry',22),'GMET-04::gmet:lem:compact-complete-total': ('metric_geometry',4),'GMET-22::gmet:thm:assouad-doubling': ('metric_geometry',22),'GMT-01::thm:5r-24': ('geometric_measure_theory',1),'GMT-05::cor:hausdorff-union-26': ('geometric_measure_theory',5)}
+        self.assertEqual({r.target for r in doc.references if r.command=='atlasref'},set(expected))
+        for target,(bid,i) in expected.items():
+            source=next(b for b in books if b['id']==bid)['chapters'][i-1]
+            owner=parse_document((ROOT/source).read_text(encoding='utf-8'),source)
+            module,label=target.split('::')
+            self.assertEqual(owner.id,module)
+            self.assertEqual(sum(l.name==label for l in owner.labels),1)
+        self.assertTrue(all(r.target in labels or r.target in expected for r in doc.references),doc.references)
+
 if __name__=='__main__':unittest.main()
