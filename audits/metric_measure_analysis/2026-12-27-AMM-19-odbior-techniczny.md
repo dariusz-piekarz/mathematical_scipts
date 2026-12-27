@@ -1,0 +1,3 @@
+# AMM19 — odbiór techniczny
+
+Dokładne źródło produkcyjne aa57711b45b3566af7ecee5780653afc1e8c4e1d, blob a0e1835025adb25fe0650dff35bdf89168b50541. Metric measure analysis 52046906122, canonical 52046906075, notation 52046906346, router1/3 52046906775, full app 52047262012 SUCCESS. Pełny app na późniejszym dokładnym źródle 87d5c02a97bbf927b0413fbc5d03fbcd76f82670, blob rozdziału identyczny. Artefakt AMM-PDF 17951250504, ZIP SHA256 814ad6ee58e8ae08fe8cfa066061d6fcdbd018d7f94d3b6d1902ad0c0e87b21f zgodny z metadanymi. PDF SHA256 fb30079000fb84abe70166b52379d7f3da6274164f11dba8a8bb311eca6363e2, 85 stron, 222 linków wszystkie poprawne, 82 zakładek; strony fizyczne 82–85 wyrenderowane i obejrzane, log czysty. Bez częściowego PDF na polecenie użytkownika.
