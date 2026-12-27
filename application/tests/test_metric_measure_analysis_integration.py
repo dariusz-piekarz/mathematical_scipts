@@ -514,14 +514,14 @@ class MetricMeasureAnalysisIntegration(unittest.TestCase):
     def test_ch25_identity_and_references(self):
         books=json.loads((ROOT/'catalog/books.json').read_text(encoding='utf-8'))['books']
         book=next(b for b in books if b['id']=='metric_measure_analysis')
-        docs=[parse_document((ROOT/p).read_text(encoding='utf-8'),p) for p in book['chapters'][:25]]
+        docs=[parse_document((ROOT/p).read_text(encoding='utf-8'),p) for p in book['chapters']]
         doc=docs[24]
         self.assertEqual(doc.id,'AMM-25')
         self.assertEqual(doc.domain,'analiza na przestrzeniach metryczno-miarowych')
         self.assertIsNotNone(MODULE_ID.fullmatch(doc.id))
         self.assertFalse(doc.warnings,doc.warnings)
         labels=[x.name for d in docs for x in d.labels];self.assertEqual(len(labels),len(set(labels)))
-        expected={'ME-20::thm:cc-dense-lp-radon-20': ('measure_theory',20)}
+        expected={'ME-20::thm:cc-dense-lp-radon-20': ('measure_theory',20),'ME-18::thm:RN-sigfin-18': ('measure_theory',18),'DG-13::thm:wspolrzedne-normalne': ('differential_geometry_and_topology',13),'DG-13::thm:lokalna-minimalnosc-geodezyjnej': ('differential_geometry_and_topology',13),'DG-14::thm:jacobi-wariacja-geodezyjnych': ('differential_geometry_and_topology',14)}
         self.assertEqual({r.target for r in doc.references if r.command=='atlasref'},set(expected))
         for target,(bid,i) in expected.items():
             source=next(b for b in books if b['id']==bid)['chapters'][i-1]
@@ -622,6 +622,26 @@ class MetricMeasureAnalysisIntegration(unittest.TestCase):
         self.assertFalse(doc.warnings,doc.warnings)
         labels=[x.name for d in docs for x in d.labels];self.assertEqual(len(labels),len(set(labels)))
         expected={}
+        self.assertEqual({r.target for r in doc.references if r.command=='atlasref'},set(expected))
+        for target,(bid,i) in expected.items():
+            source=next(b for b in books if b['id']==bid)['chapters'][i-1]
+            owner=parse_document((ROOT/source).read_text(encoding='utf-8'),source)
+            module,label=target.split('::')
+            self.assertEqual(owner.id,module)
+            self.assertEqual(sum(l.name==label for l in owner.labels),1)
+        self.assertTrue(all(r.target in labels or r.target in expected for r in doc.references),doc.references)
+
+    def test_ch31_identity_and_references(self):
+        books=json.loads((ROOT/'catalog/books.json').read_text(encoding='utf-8'))['books']
+        book=next(b for b in books if b['id']=='metric_measure_analysis')
+        docs=[parse_document((ROOT/p).read_text(encoding='utf-8'),p) for p in book['chapters'][:31]]
+        doc=docs[30]
+        self.assertEqual(doc.id,'AMM-31')
+        self.assertEqual(doc.domain,'analiza na przestrzeniach metryczno-miarowych')
+        self.assertIsNotNone(MODULE_ID.fullmatch(doc.id))
+        self.assertFalse(doc.warnings,doc.warnings)
+        labels=[x.name for d in docs for x in d.labels];self.assertEqual(len(labels),len(set(labels)))
+        expected={'ME-10::cor:countable-lusin-10': ('measure_theory',10),'DG-14::thm:druga-wariacja-energii': ('differential_geometry_and_topology',14),'PRMO-05::prmo:thm:lp-strong-duality': ('mathematical_programming',5),'GMT-08::thm:rademacher-28': ('geometric_measure_theory',8),'GMT-10::thm:gmt10-area-lipschitz': ('geometric_measure_theory',10),'AWY-08::awy:thm:interior-subgradient-support': ('convex_analysis',8),'DG-14::thm:minimalna-bez-sprzezonego-wewnatrz': ('differential_geometry_and_topology',14),'DG-14::thm:jacobi-wariacja-geodezyjnych': ('differential_geometry_and_topology',14)}
         self.assertEqual({r.target for r in doc.references if r.command=='atlasref'},set(expected))
         for target,(bid,i) in expected.items():
             source=next(b for b in books if b['id']==bid)['chapters'][i-1]

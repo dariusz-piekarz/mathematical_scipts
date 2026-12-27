@@ -1,0 +1,1235 @@
+% AMM-31
+\chapter[Transport optymalny na rozmaitościach]{Transport optymalny na rozmaitościach i różniczkowanie drugiego rzędu}
+\label{amm:ch:riemannian-optimal-transport}
+\providecommand{\atlasref}[2]{#2}
+
+W tym rozdziale budujemy zaplecze gładkiego przypadku
+warunku CD. Zaczynamy od dualności dla zwartego nośnika,
+a następnie przechodzimy do prawie wszędzie określonych
+pochodnych potencjałów transportowych. Nie zakładamy
+wcześniej warunku CD ani gładkości tych potencjałów.
+
+\section{Dualność dla kosztu na zwartych nośnikach}
+
+\begin{twierdzenie}[Dualność Kantorowicza dla ciągłego kosztu]
+\label{amm:thm:compact-cost-duality}
+Niech $K_0,K_1$ będą niepustymi zwartymi przestrzeniami
+metrycznymi, $\nu_i$ miarami prawdopodobieństwa na nich,
+a $c:K_0\times K_1\to\mathbb R$ funkcją ciągłą.
+Wówczas istnieją funkcje ciągłe
+$\phi:K_0\to\mathbb R$, $\psi:K_1\to\mathbb R$
+spełniające $\phi(x)+\psi(y)\le c(x,y)$ dla każdej
+pary oraz
+\[
+ \min_{\pi\in\Pi(\nu_0,\nu_1)}\int_{K_0\times K_1}c(x,y)\,
+ \mathrm d\pi(x,y)
+ =\int_{K_0}\phi(x)\,\mathrm d\nu_0(x)
+ +\int_{K_1}\psi(y)\,\mathrm d\nu_1(y).
+\]
+Możemy wybrać $\phi(x)=\min_{y\in K_1}(c(x,y)-\psi(y))$.
+Dla każdego sprzężenia optymalnego zachodzi
+$\phi(x)+\psi(y)=c(x,y)$ prawie wszędzie względem niego.
+Jeżeli koszt jest jednolicie lipschitzowski od każdej
+zmiennej z osobna, to również potencjały mogą być
+wybrane z odpowiednimi stałymi Lipschitza.
+\end{twierdzenie}
+\begin{proof}
+Zbiór sprzężeń jest niepusty (zawiera produkt), zwarty
+w topologii wąskiej: na zwartym produkcie rodzina
+prawdopodobieństw jest zwarta, a warunki na marginesy
+są domknięte z ciągłości projekcji. Ciągłość kosztu
+daje istnienie minimum. Dla każdej dopuszczalnej pary
+potencjałów jej wartość dualna nie przewyższa tego
+minimum, przez scałkowanie nierówności względem
+sprzężenia i podstawienie marginesów.
+
+Dla $\varepsilon>0$ rozbijamy oba zwarte zbiory na
+skończenie wiele borelowskich komórek o średnicy
+co najwyżej $\varepsilon$, wybierając reprezentantów
+$x_i\in K_0$ i $y_j\in K_1$ w ich komórkach
+(komórki puste pomijamy). Piszemy $a_i^0,b_j^0$
+na oznaczenie mas tych komórek. Każde sprzężenie
+daje nieujemną macierz mas komórek produktu o tych
+sumach wierszy i kolumn. Odwrotnie, każdą taką macierz
+$P_{ij}$ można podnieść do sprzężenia na produkcie:
+w komórce o dodatnich masach bierzemy produkt
+znormalizowanych ograniczeń $\nu_0,\nu_1$ do komórek,
+pomnożony przez $P_{ij}$, a następnie sumujemy;
+jeżeli jedna masa jest zerowa, to $P_{ij}=0$ i
+pomijamy takie składniki. Marginesy tej sumy są
+dokładnie zadane. Koszt dyskretny $\sum_{i,j}c(x_i,y_j)P_{ij}$
+różni się od kosztu dowolnego odpowiadającego sprzężenia
+o co najwyżej $\omega_c(2\varepsilon)$, gdzie $\omega_c$
+jest modułem ciągłości kosztu w metryce produktowej
+$d_0+d_1$. W szczególności oba minima różnią się
+o co najwyżej tę liczbę.
+
+Z silnej dualności programowania liniowego
+(\atlasref{PRMO-05::prmo:thm:lp-strong-duality}{PRMO-05})
+wybieramy potencjały dyskretne $a_i,b_j$ z
+$a_i+b_j\le c(x_i,y_j)$ i wartością dualną równą
+minimum kosztu dyskretnego. Problem jest dopuszczalny
+i ograniczony (macierz prawdopodobieństwa, koszt
+skończony), toteż jest to przypadek osiąganego optimum.
+Na zwartych zbiorach definiujemy
+\[
+ \psi_\varepsilon(y)=\min_i(c(x_i,y)-a_i),\qquad
+ \phi_\varepsilon(x)=\min_{y\in K_1}(c(x,y)-\psi_\varepsilon(y)).
+\]
+Z definicji mamy $\psi_\varepsilon(y_j)\ge b_j$ oraz
+$\phi_\varepsilon(x_i)\ge a_i$, a dla wszystkich
+$x,y$ zachodzi $\phi_\varepsilon(x)+\psi_\varepsilon(y)\le c(x,y)$.
+Minimum funkcji o wspólnym module ciągłości zachowuje
+ten moduł. Dlatego potencjały mają wspólne moduły
+ciągłości wynikające z $c$ osobno w obu zmiennych.
+Ich wartość dualna względem pierwotnych miar jest
+co najmniej optimum dyskretne pomniejszone o sumę
+błędów dwóch modułów ciągłości w skali $\varepsilon$.
+
+Wybieramy $x_*\in K_0$ i normalizujemy potencjały
+przez odjęcie $\phi_\varepsilon(x_*)$ od pierwszego
+i dodanie jej do drugiego. Nie zmieniamy ani nierówności,
+ani wartości dualnej, gdyż obie miary mają masę $1$,
+ani relacji transformacji względem kosztu. Po normalizacji
+$\phi_\varepsilon(x_*)=0$, a z minimum w definicji
+istnieje $y_*\in K_1$ takie, że
+$\psi_\varepsilon(y_*)=c(x_*,y_*)$. Ponieważ $c$ jest
+ograniczona, wspólny moduł ciągłości na obu kompaktach
+daje jednolite ograniczenie obu potencjałów.
+Twierdzenie Arzelà--Ascoliego o zwartości jednakowo ciągłych rodzin
+daje dla ciągu $\varepsilon\downarrow0$ podciąg zbiegający
+jednostajnie do funkcji $\phi,\psi$. Relacje transformacji względem kosztu
+i nierówności zachowują się przy granicy jednostajnej.
+Porównanie optimów dyskretnego i ciągłego oraz błąd
+całek dążący do zera dają żądaną równość wartości.
+Scałkowana różnica $c-\phi-\psi$ jest zatem zerowa
+względem każdego optymalnego sprzężenia; z nieujemności
+wynika równość prawie wszędzie. Jeżeli moduły ciągłości
+kosztu są liniowe, otrzymane funkcje są lipschitzowskie
+z tymi samymi stałymi.
+\end{proof}
+
+\section{Lokalna półwklęsłość kosztu na rozmaitości}
+
+Niech $(M,g)$ będzie zupełną spójną gładką
+rozmaitością Riemanna i $K_1\subset M$ zwarty.
+Koszt $c(x,y)=d_g(x,y)^2/2$ jest lokalnie jednolicie
+lipschitzowski względem obu zmiennych w ograniczonych
+częściach $M$. Potencjał z poprzedniego twierdzenia
+możemy przedłużyć w zmiennej $x$ do całej rozmaitości
+wzorem $\phi(x)=\min_{y\in K_1}(c(x,y)-\psi(y))$.
+Funkcja jest lokalnie lipschitzowska.
+
+\begin{lemat}[Gładkie podpory kosztu od góry]
+\label{amm:lem:smooth-upper-support-cost}
+W otoczeniu każdego punktu źródłowego można wybrać
+małą kulę współrzędnych $U$, wypukłą w zwykłych
+współrzędnych, i stałą $C<\infty$ o następującej
+własności. Dla każdej pary $x\in U$, $y\in K_1$
+ istnieje gładka funkcja $b_{x,y}$ na $U$ spełniająca
+$b_{x,y}(z)\ge c(z,y)$ dla $z\in U$ oraz
+$b_{x,y}(x)=c(x,y)$, której hesjan we współrzędnych
+jest ograniczony od góry przez $CI$.
+Jej gradient riemannowski w $x$ można wybrać
+równy $-d_g(x,y)$ razy jednostkowy kierunek
+początkowy dowolnej wybranej minimalnej geodezyjnej
+z $x$ do $y$ (dla $x=y$ gradient jest zerowy).
+\end{lemat}
+\begin{proof}
+Rozpatrujemy małe zwarte otoczenie punktu źródłowego
+w karcie współrzędnych. Z lokalnej gładkości
+odwrotności wykładniczego przy przekątnej i zwartego
+pokrycia istnieje liczba $a>0$, taka że funkcja
+$d_g(z,w)^2/2$ jest gładka w otoczeniu par z tego
+obszaru o odległości co najwyżej $4a$; dla $w$ w
+$4a$-otoczeniu zwartego obszaru można uzyskać to samo
+po zmniejszeniu $a$. Wynika to z lokalnej jednoznaczności
+krótkich minimalnych geodezyjnych i odwrotności
+$(z,v)\mapsto(z,\exp_z v)$; odpowiednie lokalne fakty
+są omówione w DG-13. Wybieramy małą wypukłą kulę
+współrzędnych $U$ o zwartym domknięciu w tym otoczeniu
+i średnicy metrycznej mniejszej niż $a/4$.
+
+Jeżeli $d_g(x,y)<2a$, możemy przyjąć
+$b_{x,y}(z)=c(z,y)$; dla $z\in\overline U$
+odległości od $y$ są mniejsze niż $3a$, a wszystkie
+pary należą do zwartego obszaru gładkości kosztu,
+więc hesjan ma wspólne ograniczenie.
+Dla $d_g(x,y)\ge2a$ wybieramy z danej geodezyjnej
+minimalizującej punkt $w$ w odległości $a$ od $x$.
+Dla $z\in\overline U$ mamy $3a/4<d_g(z,w)<5a/4$.
+W tym zwartym obszarze, oddalonym od przekątnej
+i miejsca cięcia, funkcja $d_g(z,w)$ jest gładka
+w zmiennej $z$, z równomiernie ograniczonymi
+pochodnymi do rzędu dwa. Ustalamy
+\[
+ b_{x,y}(z)=\tfrac12(d_g(z,w)+d_g(w,y))^2.
+\]
+Nierówność trójkąta daje podporę od góry,
+a minimalność wybranej geodezyjnej daje równość
+w $x$. Zbiór $K_1$ jest zwarty, a $w$ leży w zwartym
+otoczeniu źródła, więc współczynnik $d_g(w,y)$
+i hesjan $b_{x,y}$ są wspólnie ograniczone.
+Pierwsza wariacja odległości w punkcie $x$ daje
+$\nabla_z d_g(z,w)|_{z=x}$ równe ujemnemu
+jednostkowemu kierunkowi początkowemu geodezyjnej;
+po pomnożeniu przez $d_g(x,w)+d_g(w,y)=d_g(x,y)$
+otrzymujemy wymagany gradient podpory.
+Dla kosztu gładkiego w pierwszym przypadku ta sama
+własność wynika z pierwszej wariacji kwadratu
+odległości (gradient w $x=y$ jest zerowy).
+\end{proof}
+
+\begin{twierdzenie}[Potencjały półwklęsłe i jednoznaczność transportu]
+\label{amm:thm:semiconcave-optimal-map}
+Niech $\nu_0,\nu_1$ będą miarami prawdopodobieństwa
+o zwartych nośnikach w zupełnej spójnej rozmaitości
+Riemanna $(M,g)$, przy czym
+$\nu_0\ll\operatorname{vol}_g$.
+Dla kosztu $c=d_g^2/2$ istnieje lokalnie półwklęsły
+potencjał $\phi:M\to\mathbb R$ taki, że każde optymalne
+sprzężenie jest postaci $(\operatorname{id}_M,T)_*\nu_0$,
+gdzie dla $\nu_0$-prawie każdego $x$
+\[
+ T(x)=\exp_x(-\nabla_g\phi(x)).
+\]
+Dla tych punktów jedyną minimalną geodezyjną
+z $x$ do $T(x)$ jest
+$\gamma_x(t)=\exp_x(-t\nabla_g\phi(x))$, $0\le t\le1$.
+Jeżeli również $\nu_1\ll\operatorname{vol}_g$, to
+$T$ po odrzuceniu zbioru zerowej miary źródłowej
+jest injekcją.
+\end{twierdzenie}
+\begin{proof}
+Bierzemy parę z Twierdzenia~\ref{amm:thm:compact-cost-duality},
+na zwartych nośnikach miar, i przedłużamy pierwszy
+potencjał przez transformację względem kosztu. W wypukłym
+otoczeniu współrzędnych $U$ z Lematu~\ref{amm:lem:smooth-upper-support-cost}
+dla każdego $x\in U$ wybieramy punkt $y$ osiągający
+minimum w definicji $\phi(x)$. Wtedy $b_{x,y}-\psi(y)$
+jest gładką podporą $\phi$ od góry w $x$.
+Jeżeli $x-h,x+h\in U$, to z jednolitego ograniczenia
+hesjanu podpory wynika
+\[
+ \phi(x+h)+\phi(x-h)-2\phi(x)\le C|h|^2.
+\]
+Stąd $\phi(x)-C|x|^2/2$ jest wklęsła najpierw względem
+środków odcinków, a następnie względem wszystkich
+kombinacji wypukłych przez iterację dwójkową
+i ciągłość. To właśnie lokalna półwklęsłość we
+współrzędnych. Nie jest wymagane, aby koszt
+był gładki dla wszystkich par kontaktowych.
+
+W każdej mapie współrzędnych potencjał jest
+lokalnie lipschitzowski, więc z twierdzenia Rademachera
+(\atlasref{GMT-08::thm:rademacher-28}{GMT-08})
+jest różniczkowalny prawie wszędzie względem
+miary Lebesgue'a. Gładka dodatnia gęstość objętości
+Riemanna i przeliczalny atlas dają tę samą
+własność względem $\nu_0$. Jeżeli $x$ jest punktem
+różniczkowalności i $\phi(x)+\psi(y)=c(x,y)$,
+to gradient każdej gładkiej podpory w $x$ jest
+równy gradientowi $\phi(x)$: różniczkowalna różnica
+ma tam minimum. Stosujemy lemat o podporze do
+każdej minimalnej geodezyjnej z $x$ do $y$.
+Wynika stąd, że jej prędkość początkowa w parametryzacji
+na $[0,1]$ jest równa $-\nabla_g\phi(x)$.
+Z jednoznaczności rozwiązania równania geodezyjnych
+wynika jednoznaczność całej geodezyjnej i jej końca,
+także dla $x=y$.
+
+Pochodną dokładnego ciągłego reprezentanta $\phi$
+można wybrać jako odwzorowanie borelowskie na
+zbiorze punktów różniczkowalności (w mapach
+współrzędnych przez granice ilorazów różnicowych).
+Poza nim przyjmujemy zerowy wektor styczny.
+Wtedy $T$ jest borelowskie. Każde optymalne
+sprzężenie jest skupione na zbiorze kontaktu
+i na punktach różniczkowalności pierwszej zmiennej,
+czyli na wykresie $T$. Pierwszy margines
+jednoznacznie wyznacza miarę na tym wykresie.
+
+Jeżeli drugi margines jest również absolutnie ciągły,
+stosujemy poprzedni argument do sprzężenia
+z zamienionymi współrzędnymi, wybierając potencjały
+dla zamienionych nośników. Otrzymujemy borelowskie
+odwzorowanie $S$, takie że $S(T(x))=x$ dla
+$\nu_0$-prawie każdego $x$. Zbiór spełniający tę
+równość jest borelowski i $T$ jest na nim injekcją.
+\end{proof}
+
+\section{Różniczkowanie drugiego rzędu funkcji półwypukłych}
+
+\begin{twierdzenie}[Twierdzenie Aleksandrowa o drugim różniczkowaniu]
+\label{amm:thm:alexandrov-strong-second-differentiability}
+Niech $U\subset\mathbb R^n$ będzie otwarte, a
+$f:U\to\mathbb R$ lokalnie półwypukła, to znaczy
+lokalnie $f+ C|\cdot|^2/2$ jest wypukła dla pewnego
+$C\ge0$. Dla $\lambda_n$-prawie każdego $x\in U$
+istnieją gradient $\nabla f(x)$ i symetryczna
+macierz $H(x)$ takie, że
+\[
+ f(x+h)=f(x)+\langle\nabla f(x),h\rangle
+       +\tfrac12\langle H(x)h,h\rangle+o(|h|^2).
+\]
+Ponadto dla punktów $z\to x$, w których $f$
+jest różniczkowalna, zachodzi silniejsze rozwinięcie
+\[
+ \nabla f(z)=\nabla f(x)+H(x)(z-x)+o(|z-x|).
+\]
+Obie własności zachodzą również dla funkcji lokalnie
+półwklęsłych, przez zmianę znaku.
+\end{twierdzenie}
+\begin{proof}
+Z przeliczalności pokrycia wystarczy wykazać
+twierdzenie w małych wypukłych kulach, gdzie po
+dodaniu gładkiego wielomianu kwadratowego funkcja
+jest wypukła. Dalszy dowód prowadzimy dla funkcji
+wypukłej. Wybieramy zamkniętą kulę $K$
+o niepustym wnętrzu, zawartą w takiej otwartej
+kuli $V$. Funkcja jest lokalnie lipschitzowska
+na $V$; wszystkie jej subgradienty w $K$ mają
+jednolite ograniczenie, korzystając z nierówności
+subgradientowej w obu kierunkach na odcinkach
+o długości mniejszej od $d(K,\mathbb R^n\setminus V)$.
+Subgradient istnieje w każdym punkcie $K$
+(\atlasref{AWY-08::awy:thm:interior-subgradient-support}{AWY-08}).
+Definiujemy na całej $\mathbb R^n$
+\[
+ \widetilde f(z)=\sup_{u\in K,\,p\in\partial f(u)}
+                   \bigl(f(u)+\langle p,z-u\rangle\bigr).
+\]
+Jest to skończona funkcja wypukła i globalnie
+lipschitzowska dzięki jednolitemu ograniczeniu $p$.
+Nierówność subgradientowa i wybór $u=z$ dla
+$z\in K$ dają $\widetilde f=f$ na $K$.
+Wystarczy więc udowodnić wynik dla $\widetilde f$,
+którą dalej oznaczamy przez $f$.
+
+Niech $F(x)=f(x)+|x|^2/2$. Dla każdego
+$y\in\mathbb R^n$ funkcja $x\mapsto F(x)-\langle y,x\rangle$
+ma dokładnie jedno minimum $q(y)$: jest koercywna
+przez globalne ograniczenie Lipschitza $f$ i silnie
+wypukła. Warunek minimum jest równoważny
+$y\in\partial F(q(y))$. Mamy
+$\partial F(x)=\partial f(x)+x$; aby uzyskać
+nieoczywistą inkluzję, z nierówności dla $F$ wzdłuż
+odcinka $x+t(z-x)$ odejmujemy różnicę składnika
+kwadratowego, dzielimy przez $t>0$ i przechodzimy
+do granicy dolnej przy $t\downarrow0$, stosując
+wypukłość $f$.
+Dla $y\in\partial F(x)$ i $y'\in\partial F(x')$
+monotoniczność subgradientów $f$ (dodajemy ich
+dwie nierówności podpierające) daje
+\[
+ \langle y-y',x-x'\rangle\ge |x-x'|^2.
+\]
+Zatem $q$ jest $1$-lipschitzowskie.
+Funkcja sprzężona
+$F^*(y)=\sup_x(\langle y,x\rangle-F(x))$
+jest skończona, a jej supremum osiągane dokładnie
+w $q(y)$. Podstawienie minimizatorów w obu
+punktach daje
+\[
+ \langle h,q(y)\rangle\le F^*(y+h)-F^*(y)
+ \le \langle h,q(y+h)\rangle.
+\]
+Z lipschitzowskości $q$ wynika $\nabla F^*=q$.
+
+Twierdzenie Rademachera zastosowane do $q$ daje
+różniczkowalność prawie wszędzie. Obraz zbioru,
+na którym $q$ nie jest różniczkowalne, ma zerową
+$\lambda_n$-miarę przez lipschitzowskość (pokrywamy
+zbiór sześcianami o dowolnie małej sumie objętości,
+a obrazy mieszczą się w kulach o porównywalnych
+średnicach). Obraz zbioru punktów różniczkowalności
+z $\det Dq=0$ również ma zerową miarę:
+zastosowanie wzoru na pole powierzchni
+(\atlasref{GMT-10::thm:gmt10-area-lipschitz}{GMT-10})
+na kolejnych ograniczonych częściach tego zbioru
+daje zerową całkę z krotności włókien po obrazie.
+Krotność jest co najmniej $1$ na obrazie.
+Tak więc dla prawie każdego $x$, który dodatkowo
+jest punktem różniczkowalności $F$, jedyny
+subgradient $y=\nabla F(x)$ jest punktem
+różniczkowalności $q$ z odwracalną macierzą
+$A=Dq(y)$. Rzeczywiście $q(y)=x$, a wykluczyliśmy
+obrazy obu wyjątkowych zbiorów.
+
+Ustalmy taki punkt $x$. Dla $z\to x$ weźmy
+dowolny $y_z\in\partial F(z)$. Subgradienty są
+lokalnie ograniczone, a ich wykres jest domknięty:
+granica nierówności subgradientowej dla każdego
+ustalonego punktu dziedziny daje nierówność
+w punkcie granicznym. Skoro $\partial F(x)=\{y\}$,
+każdy taki wybór spełnia $y_z\to y$.
+Różniczkowalność $q$ i relacja $q(y_z)=z$ dają
+\[
+ z-x=A(y_z-y)+o(|y_z-y|).
+\]
+Jeżeli $a>0$ jest najmniejszą wartością osobliwą
+$A$, to dla $z$ wystarczająco bliskich $x$
+mamy $|z-x|\ge (a/2)|y_z-y|$.
+Po odwróceniu macierzy otrzymujemy, jednolicie
+dla wszystkich wyborów subgradientów,
+\[
+ y_z=y+B(z-x)+o(|z-x|),\qquad B=A^{-1}.
+\]
+
+Macierz $B$ jest symetryczna. Pokażmy to bez
+zakładania dwukrotnej ciągłej różniczkowalności.
+Dla dowolnego odcinka $z(t)=z_0+tv$, ograniczenie
+wypukłej funkcji $F$ do odcinka jest absolutnie
+ciągłe, a jego pochodna w punktach istnienia
+jest równa $\langle p,v\rangle$ dla każdego
+$p\in\partial F(z(t))$ (dwustronne ilorazy
+różnicowe ograniczają tę liczbę). Przechodzimy po
+czterech krawędziach prostokąta o wierzchołkach
+$x,x+r e_i,x+r(e_i+e_j),x+r e_j$. Suma zmian
+$F$ jest zerowa. W każdej z czterech całek
+zastępujemy subgradient przez $y+B(z-x)$,
+z błędem $o(r^2)$, ponieważ błąd w podgradiencie
+jest jednolicie $o(r)$, a długość krawędzi jest $r$.
+Całka stałego wektora po obwodzie jest zerowa,
+a całka liniowej części jest
+$r^2(\langle Be_i,e_j\rangle-\langle Be_j,e_i\rangle)$.
+Po podzieleniu przez $r^2$ i przejściu do granicy
+wynika symetria.
+
+Stosując tę samą własność pochodnej ograniczenia
+do odcinka $x+th$, dostajemy
+\[
+ F(x+h)-F(x)=\langle y,h\rangle
+ +\tfrac12\langle Bh,h\rangle+o(|h|^2).
+\]
+W każdym punkcie różniczkowalności $z$ jedyny
+subgradient jest gradientem, więc oszacowanie
+dla $y_z$ jest również rozwinięciem gradientu.
+Odejmujemy od $F$ składnik $|\cdot|^2/2$,
+a następnie początkowy wielomian półwypukłości.
+Dla otrzymanego $H$ obie żądane własności
+pozostają prawdziwe; symetria zachowuje się.
+Przeliczalne pokrycie wnętrzami kul $K$ kończy dowód.
+\end{proof}
+
+\begin{lemat}[Przeliczalny rozkład na części lipschitzowskie]
+\label{amm:lem:second-order-lipschitz-pieces}
+Niech $E\subset\mathbb R^n$ będzie borelowski,
+a $G:E\to\mathbb R^m$ borelowskie.
+Załóżmy, że dla prawie każdego $x\in E$ istnieje
+odwzorowanie liniowe $L_x$ takie, że
+\[
+ G(z)=G(x)+L_x(z-x)+o(|z-x|)
+ \quad(z\in E,\ z\to x).
+\]
+Istnieje przeliczalna rodzina zwartych podzbiorów
+$E_j\subset E$, na których $G$ jest lipschitzowskie
+i których suma pokrywa $E$ z pominięciem zbioru
+zerowej $\lambda_n$-miary. Dla prawie każdego
+$x\in E_j$ pochodna dowolnego lipschitzowskiego
+przedłużenia do $\mathbb R^n$ jest równa $L_x$.
+\end{lemat}
+\begin{proof}
+Na ograniczonych częściach $E$ twierdzenie Łuzina (\atlasref{ME-10::cor:countable-lusin-10}{ME-10})
+i wewnętrzna regularność miary Lebesgue'a dają
+przeliczalne pokrycie z pominięciem zbioru miary
+zero zwartymi zbiorami $K$, na których $G$ jest
+ciągłe. Ustalamy jeden taki zbiór i przeliczalny
+gęsty w nim zbiór $D$. Dla $a\in\mathbb N$, $a\ge1$,
+definiujemy
+\[
+ K_a=\{x\in K: |G(z)-G(x)|\le a|z-x|
+             \text{ dla }z\in D,\ |z-x|<1/a\}.
+\]
+Jest to zbiór borelowski, gdyż wymagamy przeliczalnie
+wielu nierówności, każdej pod otwartym warunkiem
+odległości. Przez ciągłość nierówność zachodzi
+dla wszystkich $z\in K$ z $|z-x|<1/a$.
+Jeżeli rozwinięcie w założeniu zachodzi w $x$,
+to $x\in K_a$ dla dostatecznie dużego $a$.
+Dzielimy $K_a$ na borelowskie części średnicy
+mniejszej od $1/a$ przy użyciu siatki sześcianów.
+Na każdej części $G$ jest $a$-lipschitzowskie.
+Wewnętrzna regularność dostarcza przeliczalnie
+wielu zwartych podzbiorów każdej części pokrywających
+ją z pominięciem zbioru miary zero.
+
+Dla zupełności wyjaśnijmy identyfikację pochodnej.
+Każdą współrzędną lipschitzowskiego odwzorowania
+przedłużamy na całe $\mathbb R^n$ przez infimum
+$G_i(z)+a|x-z|$ po punktach danego zwartego zbioru.
+Nierówność trójkąta daje lipschitzowskość
+przedłużenia, a nierówność Lipschitza na zbiorze
+daje zgodność z oryginalnymi wartościami.
+Przez twierdzenie Rademachera przedłużenie
+$\widehat G$ jest różniczkowalne prawie wszędzie.
+Prawie każdy $x\in E_j$ jest zarazem punktem
+gęstości $E_j$ i ma rozwinięcie z założenia.
+Dla każdego wektora jednostkowego $v$ i ciągu
+$r\downarrow0$ można wybrać $z_r\in E_j$ z
+$z_r=x+rv+o(r)$. W przeciwnym razie pewna kula
+o promieniu proporcjonalnym do $r$ i środku $x+rv$
+byłaby zawarta w dopełnieniu $E_j$, w sprzeczności
+z gęstością $1$ w $x$. Porównanie dwóch rozwinięć
+wzdłuż $z_r$ daje $(D\widehat G(x)-L_x)v=0$.
+Stąd równość odwzorowań liniowych.
+\end{proof}
+
+W szczególności gradient potencjału z
+Twierdzenia~\ref{amm:thm:semiconcave-optimal-map}
+we współrzędnych jest różniczkowalny w silnym
+sensie z Twierdzenia~\ref{amm:thm:alexandrov-strong-second-differentiability}
+prawie wszędzie i ma przeliczalny rozkład opisany
+w lemacie. Przechodząc do gradientu riemannowskiego,
+mnożymy współrzędne gradientu przez gładką
+macierz odwrotną do macierzy metryki. Na zwartych
+częściach mapy współrzędnych nie narusza to
+lipschitzowskości. Pochodna kowariantna gradientu
+w dobrych punktach jest hesjanem: do zwykłej
+macierzy drugich pochodnych dodajemy człon
+z pierwszą pochodną i symbolami Christoffela
+(we współrzędnych $H_{ij}=\partial_i\partial_j\phi-\Gamma^k_{ij}\partial_k\phi$ z sumowaniem po $k$). W normalnych
+współrzędnych w punkcie $x$ symbole Christoffela
+znikają i hesjan jest macierzą $H(x)$ z twierdzenia.
+Symetria jest więc własnością niezależną od
+wyboru współrzędnych.
+
+Dla $0\le t\le1$ definiujemy
+$T_t(x)=\exp_x(-t\nabla_g\phi(x))$
+na zbiorze różniczkowalności potencjału.
+Na każdym ze zwartych kawałków, gdzie gradient
+jest lipschitzowski, $T_t$ jest lipschitzowskie
+względem odległości riemannowskiej. Wynika to
+z gładkości odwzorowania wykładniczego na
+wiązce stycznej i ograniczenia jego pochodnych
+na zwartych częściach (lokalnie przez mapy,
+a dla odległych par przez ograniczenie obrazu).
+Pochodna na dobrym zbiorze, w sensie rozwinięcia
+wzdłuż punktów różniczkowalności, jest pochodną
+złożenia gładkiego odwzorowania wykładniczego
+z gradientem, którego silna pochodna została
+wykazana. Oznaczymy tę pochodną przez $A_x(t)$
+w równoległych ortonormalnych bazach
+wzdłuż $\gamma_x$. Identyfikacja z pochodnymi
+lipschitzowskich przedłużeń na kawałkach wynika
+z lematu i lokalizacji w mapach współrzędnych.
+
+\section{Jakobiany interpolacji transportowej}
+
+\begin{lemat}[Ścisłe porównanie hesjanów kosztu wzdłuż geodezyjnej]
+\label{amm:lem:cost-hessian-strict}
+Niech $\gamma:[0,1]\to M$ będzie minimalną geodezyjną
+parametryzowaną ze stałą prędkością, $x=\gamma(0)$,
+$y_t=\gamma(t)$. Dla $0<t<1$ koszt $c=d_g^2/2$
+jest gładki w otoczeniu pary $(x,y_t)$, a jego
+pochodna mieszana względem obu zmiennych jest
+odwracalnym odwzorowaniem między odpowiednimi
+przestrzeniami stycznymi i sprzężonymi.
+Dla $0<t<s<1$ ścisła nierówność form kwadratowych
+\[
+ \frac1t\operatorname{Hess}_x c(x,y_t)>
+ \frac1s\operatorname{Hess}_x c(x,y_s)
+\]
+zachodzi na niezerowych wektorach $T_xM$.
+\end{lemat}
+\begin{proof}
+Dla geodezyjnej stałej mamy $\operatorname{Hess}_x
+c(x,x)=g_x$ i pochodną mieszaną równą $-g_x$,
+co daje obie własności. W przeciwnym razie
+$y_t$ leży ściśle przed czasem cięcia, bo segment
+do czasu $1$ jest jeszcze minimalny.
+W szczególności nie jest punktem sprzężonym z $x$
+(\atlasref{DG-14::thm:minimalna-bez-sprzezonego-wewnatrz}{DG-14})
+i jedyna minimalna geodezyjna łączy $x$ z $y_t$.
+Wynika stąd gładkość lokalnego odwzorowania
+$(z,w)\mapsto\exp_z^{-1}(w)$: stosujemy twierdzenie
+o odwzorowaniu odwrotnym do $(z,v)\mapsto(z,\exp_z v)$.
+Dla par bliskich $(x,y_t)$ ta lokalna gałąź nadal
+wyznacza minimalną geodezyjną. Gdyby nie, istniałby
+ciąg par zbiegający do $(x,y_t)$ z minimalnymi
+wektorami początkowymi poza tą gałęzią. Ich długości
+są ograniczone, a bazy leżą w zwartym sąsiedztwie,
+więc podciąg tych wektorów zbiegałby do wektora
+minimalnej geodezyjnej z $x$ do $y_t$; z jednoznaczności
+i lokalnej odwracalności musiałby ostatecznie
+należeć do tej samej gałęzi. Sprzeczność.
+Koszt jest więc gładki, a z identyczności gradientu
+$\nabla_z c(z,w)=-\exp_z^{-1}(w)$ (pierwsza wariacja)
+wynika odwracalność pochodnej mieszanej.
+
+Rozpatrzmy formę indeksową wzdłuż $\gamma$,
+dla ciągłych odcinkami gładkich pól $V,W$ na $[0,u]$:
+\[
+ I_u(V,W)=\int_{[0,u]}\bigl(
+ \langle D_rV,D_rW\rangle_g
+ -\langle R(V,\dot\gamma)\dot\gamma,W\rangle_g
+ \bigr)\,d\lambda_1(r),\qquad u<1.
+\]
+Dla $w\in T_xM$ istnieje dokładnie jedno pole
+Jacobiego $J_u$ z $J_u(0)=w$, $J_u(u)=0$:
+różnica dwóch rozwiązań znikałaby na końcach,
+a przestrzeń rozwiązań liniowego równania pozwala
+dopasować pochodną początkową przez odwracalność
+macierzy końcowej dla zerowego warunku początkowego
+(brak sprzężenia). Niech $z(a)=\exp_x(aw)$.
+Gładka wariacja minimalnych geodezyjnych z
+$z(a)$ do $y_u$, parametryzowanych na $[0,u]$,
+ma pole wariacji $J_u$. Jej energia jest
+$c(z(a),y_u)/u$. Druga wariacja energii daje
+\[
+ \frac1u\operatorname{Hess}_x c(x,y_u)[w,w]
+ =I_u(J_u,J_u).
+\]
+Istotnie człony brzegowe z przyspieszeniem
+podróży końców znikają, gdyż $z(a)$ jest geodezyjną,
+a drugi koniec jest stały; pozostały człon to
+forma indeksowa. Dokładniej, dla geodezyjnej
+wariacji $F(a,r)$ pierwsza wariacja energii
+wynosi $[\langle\partial_aF,\partial_rF\rangle_g]_0^u$.
+Różniczkując względem $a$ w $0$, otrzymujemy
+$[\langle D_a\partial_aF,\dot\gamma\rangle_g
++\langle J_u,D_rJ_u\rangle_g]_0^u$;
+pierwszy człon jest zerowy właśnie z wyboru
+końcowych krzywych. Drugi jest równy
+$I_u(J_u,J_u)$ po całkowaniu przez części
+i użyciu równania Jacobiego
+(\atlasref{DG-14::thm:druga-wariacja-energii}{DG-14}).
+Nie wymagamy jednostkowej prędkości $\gamma$,
+gdyż energia i forma w podanej parametryzacji
+uwzględniają jej rzeczywistą prędkość.
+
+Na polach $Z$ zerujących się na obu końcach
+forma $I_u(Z,Z)$ jest nieujemna, z minimalności
+energii $\gamma|_{[0,u]}$ oraz drugiej wariacji.
+Można realizować również pola odcinkami gładkie
+przez wariacje wykładnicze odcinkami gładkie,
+lub przybliżać je gładkimi w normie $W^{1,2}$
+w równoległej bazie z zachowaniem końców.
+Jeżeli $I_u(Z,Z)=0$, to z nieujemności
+$I_u(Z+\alpha W,Z+\alpha W)$ dla każdego
+$\alpha\in\mathbb R$ i każdego pola $W$
+o zerowych końcach wynika $I_u(Z,W)=0$.
+W równoległej bazie jest to słabe równanie
+$Z''=-R(\cdot,\dot\gamma)\dot\gamma\,Z$.
+Prawa strona jest ciągła; dwukrotne całkowanie
+pokazuje, że $Z$ różni się od gładkiego
+rozwiązania o funkcję afiniczną (dystrybucja
+o zerowej drugiej pochodnej jest afiniczna).
+Stąd $Z$ jest polem Jacobiego o zerowych
+końcach, czyli $Z=0$.  Wykazaliśmy ścisłą
+dodatniość formy indeksowej na niezerowych
+polach o zerowych końcach.
+
+Całkując przez części, zyskujemy
+$I_u(J_u,Z)=0$ dla pól $Z$ o zerowych końcach.
+Zatem $J_u$ jest jedynym minimizatorem $I_u(V,V)$
+wśród pól z $V(0)=w$, $V(u)=0$. Przedłużmy $J_t$
+od czasu $t$ do $s$ przez pole zerowe.
+Przedłużenie ma energię indeksową $I_t(J_t,J_t)$.
+Jeżeli $w\ne0$, to nie jest polem Jacobiego na
+$[0,s]$: takie pole znikające na całym $[t,s]$
+znikałoby przez jednoznaczność równania także
+w $0$. Ścisła minimalność $J_s$ daje
+$I_t(J_t,J_t)>I_s(J_s,J_s)$. To żądana
+nierówność hesjanów.
+\end{proof}
+
+\begin{twierdzenie}[Nieosobliwość transportu przed końcem interpolacji]
+\label{amm:thm:intermediate-transport-jacobian}
+Przy założeniach
+Twierdzenia~\ref{amm:thm:semiconcave-optimal-map}
+i $\nu_1\ll\operatorname{vol}_g$ niech $T_t$ będzie
+opisaną interpolacją. Dla $\nu_0$-prawie każdego $x$
+jej silna pochodna $A_x(t)$ w równoległych
+ortonormalnych bazach jest rozwiązaniem
+\[
+ A_x''(t)+\mathsf R_x(t)A_x(t)=0,\qquad
+ A_x(0)=I,\quad A_x'(0)=-\operatorname{Hess}_g\phi(x),
+\]
+gdzie $\mathsf R_x(t)$ reprezentuje operator
+$w\mapsto R(w,\dot\gamma_x(t))\dot\gamma_x(t)$.
+Dla tych punktów $\det A_x(t)>0$ dla $0\le t\le1$.
+Odwzorowania $T_t$ są injektywne na wspólnym
+zbiorze pełnej $\nu_0$-miary.
+Dla każdego $t$ miara $(T_t)_*\nu_0=\rho_t\operatorname{vol}_g$
+jest absolutnie ciągła, a prawie wszędzie względem $\nu_0$
+zachodzi
+\[
+ \rho_t(T_t(x))\det A_x(t)=\rho_0(x).
+\]
+\end{twierdzenie}
+\begin{proof}
+Wybieramy zbiór $E$ pełnej $\nu_0$-miary, skupiony
+w nośniku źródła, na którym $\rho_0$ jest dodatnia
+i skończona, potencjał ma silne rozwinięcie
+drugiego rzędu i każda para $(x,T(x))$ jest
+kontaktowa. Zbiór można wybrać borelowski:
+wszystkie warunki zachodzą poza zbiorami
+miary zero, a można wyjąć borelowskie nadzbiory
+tych wyjątków. Odrzucamy ponadto punkty, które
+nie są punktami gęstości $E$ względem objętości
+w lokalnych mapach; z twierdzenia o różniczkowaniu
+całek i bezwzględnej ciągłości nie tracimy
+$\nu_0$-masy. Dla każdego $x$ z pozostałego zbioru
+rozwiązanie równania Jacobiego określa
+różniczkę interpolacji. Aby to zobaczyć, w
+mapie w punkcie $x$ zastępujemy pole
+$-\nabla_g\phi$ gładkim lokalnym polem
+o tej samej wartości i tej samej pochodnej
+kowariantnej w $x$ (afiniczny model współrzędny).
+Różniczka złożenia z $\exp$ wzdłuż zbioru
+różniczkowalności nie zmienia się. Gładkie pole
+daje przez wykładnicze wariację geodezyjnych,
+a więc pole Jacobiego dla każdej początkowej
+wariacji $w$; warunki początkowe są $w$ i
+$-\operatorname{Hess}_g\phi(x)w$. Otrzymujemy
+wskazane równanie macierzowe i warunki
+początkowe (twierdzenie o wariacji geodezyjnych
+w \atlasref{DG-14::thm:jacobi-wariacja-geodezyjnych}{DG-14}).
+
+Ustalmy $x\in E$, $y=T(x)$ i $0<t<1$.
+Z nierówności trójkąta i ważonej nierówności
+Cauchy'ego--Schwarza wynika
+\[
+ c(z,y)\le \frac{c(z,T_t(x))}{t}
+              +\frac{c(T_t(x),y)}{1-t}.
+\]
+Równość zachodzi dla $z=x$.
+Kontakt pierwotnego potencjału z kosztem daje
+\[
+ \phi(z)-\phi(x)\le
+ \frac{c(z,T_t(x))-c(x,T_t(x))}{t}.
+\]
+W otoczeniu $x$ prawa strona jest gładka.
+Porównanie pochodnych pierwszego i drugiego
+rzędu w punkcie kontaktu daje
+\[
+ \nabla_x c(x,T_t(x))=t\nabla_g\phi(x),\qquad
+ \operatorname{Hess}_g\phi(x)
+ \le \frac1t\operatorname{Hess}_x c(x,T_t(x)).
+\]
+Zastosowanie drugiej nierówności dla $s\in(t,1)$
+oraz Lematu~\ref{amm:lem:cost-hessian-strict} pokazuje,
+że ostatnia nierówność dla $t$ jest ścisła
+na niezerowych wektorach.
+
+Pierwsza równość zachodzi na całym zbiorze
+kontaktowym $E$. Różniczkujemy ją w $x$ w sensie
+rozwinięcia wzdłuż $E$; w normalnych
+współrzędnych otrzymujemy
+\[
+ D_{xx}^2c(x,T_t(x))+
+ D_{xy}^2c(x,T_t(x))A_x(t)
+ = t\operatorname{Hess}_g\phi(x).
+\]
+Jest to równość odwzorowań liniowych na całym
+$T_xM$, gdyż $x$ jest punktem gęstości $E$
+i w każdym kierunku można dobrać z $E$ ciąg
+przybliżający przesunięcia w tym kierunku
+z błędem $o$ odległości, jak w dowodzie
+Lematu~\ref{amm:lem:second-order-lipschitz-pieces}.
+Macierz mieszana jest odwracalna, a różnica
+prawej strony i pierwszego składnika lewej
+jest ujemnie określona, więc $A_x(t)$
+jest odwracalna. Argument dotyczy każdego
+$t\in(0,1)$ na tym samym zbiorze dobrych punktów.
+Ciągłość wyznacznika i $A_x(0)=I$ dają dodatni
+wyznacznik dla $0\le t<1$.
+
+Sprawdźmy injektywność w czasie pośrednim.
+Dla dwóch par kontaktowych $(x,y),(x',y')$
+dopuszczalność potencjałów i równość na parach
+dają nierówność
+\[
+ d_g(x,y)^2+d_g(x',y')^2\le
+ d_g(x,y')^2+d_g(x',y)^2.
+\]
+Jeżeli minimalne geodezyjne spotykają się w
+czasie $t\in(0,1)$, pisząc
+$l=d_g(x,y)$ i $l'=d_g(x',y')$, z dróg
+przechodzących przez punkt spotkania mamy
+\[
+ \begin{split}
+ d_g(x,y')^2+d_g(x',y)^2
+ &\le (tl+(1-t)l')^2+(tl'+(1-t)l)^2\\
+ &=l^2+(l')^2-2t(1-t)(l-l')^2.
+ \end{split}
+\]
+Zatem $l=l'$ i obie krzyżowe drogi są
+minimalnymi geodezyjnymi. W przypadku dodatniej
+długości nie mogą mieć narożnika: prędkości
+przychodzące jednej muszą być równe wychodzącym
+drugiej, a długości są jednakowe. Jednoznaczność
+równania geodezyjnych od wspólnego punktu
+i prędkości oznacza $x=x'$ (i $y=y'$).
+Długość zero oznacza, że obie geodezyjne są
+stałe i wniosek jest natychmiastowy.
+Dla $t=0$ injektywność jest oczywista, zaś
+dla $t=1$ wynika po odrzuceniu zbioru
+zerowej miary z odwzorowania odwrotnego
+w Twierdzeniu~\ref{amm:thm:semiconcave-optimal-map}.
+
+Pozostaje końcowy wyznacznik i rachunek gęstości.
+Pokrywamy dobry zbiór z pominięciem zbioru
+zerowej miary przeliczalnymi zwartymi
+kawałkami, na których gradient jest lipschitzowski.
+Rozkład ten uzyskaliśmy po Twierdzeniu~\ref{amm:thm:alexandrov-strong-second-differentiability};
+można ograniczać do $E$ i ponownie stosować
+wewnętrzną regularność. Rozbijamy sumę
+na rozłączne borelowskie kawałki $P_j$ przez
+odjęcie poprzednich. Wzór na pole powierzchni
+w lokalnych mapach współrzędnych (GMT-10)
+mówi dla każdego takiego kawałka, każdego
+nieujemnego borelowskiego $h$ i każdego $t$,
+\[
+ \int_{P_j} h(T_t(x))|\det A_x(t)|\,
+                          d\operatorname{vol}_g(x)
+ =\int_{T_t(P_j)}h(z)\,d\operatorname{vol}_g(z).
+\]
+Wynika to z lipschitzowskości, identyfikacji
+pochodnej w punktach gęstości kawałka
+oraz injektywności. Jakobian jest mierzalny na kawałkach, ponieważ prawie
+wszędzie jest wyznacznikiem pochodnej lipschitzowskiego
+przedłużenia; bierzemy mierzalnych reprezentantów.
+Przejście od współrzędnych
+do objętości polega na pomnożeniu
+jakobianu współrzędnego przez iloraz gładkich
+gęstości objętości w obrazie i w źródle.
+Jeżeli potrzeba kilku map, rozbijamy kawałek
+na części o obrazie w poszczególnych mapach,
+stosujemy twierdzenie dla przedłużenia
+lipschitzowskiego w tych mapach, a następnie
+sumujemy. Obrazy części są mierzalne:
+ograniczenie $T_t$ do każdego zwartego
+kawałka jest ciągłą injekcją, więc jest
+homeomorfizmem na obraz i przenosi podzbiory
+borelowskie na borelowskie.
+
+Z wzoru dla $t=1$ zastosowanego do części,
+na której $\det A_x(1)=0$, wynika, że jej
+obraz ma zerową objętość. Ponieważ
+$(T_1)_*\nu_0=\nu_1\ll\operatorname{vol}_g$,
+sama część ma zerową $\nu_0$-miarę.
+Odrzucamy te części, zatem na zbiorze pełnej
+miary $\det A_x(1)>0$ z ciągłości i
+wcześniejszych dodatnich wyznaczników.
+
+Po tym odrzuceniu wzór na pole pokazuje,
+że przeciwobraz zbioru zerowej objętości
+ma zerową objętość na każdym kawałku,
+bo wyznacznik jest dodatni. To daje
+$\nu_t\ll\operatorname{vol}_g$.
+Dla dowolnej nieujemnej borelowskiej funkcji
+$h$ na obrazie i każdego $j$ stosujemy
+wzór na pole do wagi
+$h(z)\rho_0(T_t^{-1}(z))/\det A_{T_t^{-1}(z)}(t)$.
+Otrzymujemy
+\[
+ \int_{P_j} h(T_t(x))\rho_0(x)\,d\operatorname{vol}_g(x)
+ =\int_{T_t(P_j)} h(z)
+ \frac{\rho_0(T_t^{-1}(z))}{\det A_{T_t^{-1}(z)}(t)}
+ \,d\operatorname{vol}_g(z).
+\]
+Obrazy rozłącznych kawałków są rozłączne,
+więc po zsumowaniu i porównaniu z definicją
+miary obrazu dostajemy formułę gęstości.
+Wszystkie wnioski o jakobianach i injektywności
+dotyczą wspólnego zbioru, a formuła gęstości
+zachodzi dla każdego ustalonego $t$ prawie
+wszędzie względem miary źródłowej.
+\end{proof}
+
+\section{Porównanie jakobianów przy dolnym ograniczeniu krzywizny Ricciego}
+
+\begin{lemat}[Porównanie skalarne z ustalonymi wartościami brzegowymi]
+\label{amm:lem:scalar-boundary-comparison}
+Niech $b:[0,1]\to(0,\infty)$ będzie klasy $C^2$
+i niech $b''+k b\le0$ dla $k\in\mathbb R$.
+Jeżeli $k>0$, to $k<\pi^2$. Dla każdego $t\in[0,1]$
+zachodzi
+\[
+ b(t)\ge \frac{s_k(1-t)}{s_k(1)}b(0)
+           +\frac{s_k(t)}{s_k(1)}b(1),
+\]
+gdzie $s_k$ jest funkcją modelową z
+Definicji~\ref{amm:def:distortion-coefficients}.
+\end{lemat}
+\begin{proof}
+Dwa całkowania przez części dają
+\[
+ 0\ge \int_{[0,1]}(b''(r)+kb(r))\sin(\pi r)\,d\lambda_1(r)
+ =\pi(b(0)+b(1))+
+ (k-\pi^2)\int_{[0,1]}b(r)\sin(\pi r)\,d\lambda_1(r).
+\]
+Jeżeli $k\ge\pi^2$, prawa strona jest dodatnia,
+co jest niemożliwe. Funkcja
+$c(t)=s_k(1-t)b(0)/s_k(1)+s_k(t)b(1)/s_k(1)$
+jest więc dobrze określona, spełnia $c''+kc=0$
+i ma te same wartości brzegowe. Niech $w=b-c$
+i $w_-:=\max(-w,0)$. Mnożymy nierówność
+$w''+kw\le0$ przez $w_-$ i całkujemy przez
+części, używając $w_-(0)=w_-(1)=0$:
+\[
+ \int_{[0,1]}|(w_-)'(r)|^2\,d\lambda_1(r)
+ -k\int_{[0,1]}w_-(r)^2\,d\lambda_1(r)\le0.
+\]
+Dla $k\le0$ już stąd wynika $w_-=0$.
+Dla $0<k<\pi^2$ stosujemy nierówność
+Wirtingera dla funkcji zerujących się na
+końcach,
+\[
+ \int_{[0,1]}|v'(r)|^2\,d\lambda_1(r)
+ \ge\pi^2\int_{[0,1]}v(r)^2\,d\lambda_1(r).
+\]
+Przypomnijmy krótki dowód w potrzebnym
+tu przypadku lipschitzowskiej $v$:
+dla funkcji znikającej w sąsiedztwach
+końców rozwinięcie kwadratu i całkowanie
+przez części dają
+\[
+ \int_{[0,1]}\bigl(|v'(r)|^2-\pi^2v(r)^2\bigr)\,d\lambda_1(r)
+ =\int_{[0,1]}\sin^2(\pi r)
+ \left|\frac{d}{dr}\frac{v(r)}{\sin(\pi r)}\right|^2
+ d\lambda_1(r)\ge0.
+\]
+Mnożenie $v$ przez liniowe funkcje odcinające
+w przedziałach długości $2\varepsilon$ przy
+końcach daje przybliżenie w normie $W^{1,2}$,
+gdyż $v=O(\varepsilon)$ w tych przedziałach
+i pochodna funkcji odcinającej jest
+$O(1/\varepsilon)$. Przechodzimy do granicy.
+Dla $v=w_-$ dostajemy
+$(\pi^2-k)\int_{[0,1]}w_-(r)^2\,d\lambda_1(r)\le0$,
+zatem $w_-=0$. Ciągłość daje nierówność
+w każdym punkcie.
+\end{proof}
+
+\begin{twierdzenie}[Właściwe współczynniki zniekształcenia jakobianu]
+\label{amm:thm:riemannian-jacobian-distortion}
+Niech $(M,g)$ będzie zupełną spójną gładką
+rozmaitością wymiaru $n\ge1$ i niech
+$\operatorname{Ric}\ge K g$.
+Przy założeniach
+Twierdzenia~\ref{amm:thm:intermediate-transport-jacobian}
+dla każdego $N'\ge n$ z $N'>1$ i każdego $t\in[0,1]$
+na wspólnym zbiorze pełnej $\nu_0$-miary
+zachodzi
+\[
+ \begin{split}
+ (\det A_x(t))^{1/N'}\ge{}&
+ \tau_{K,N'}^{(1-t)}(d_g(x,T(x)))\,
+                       (\det A_x(0))^{1/N'}\\
+ &+\tau_{K,N'}^{(t)}(d_g(x,T(x)))\,
+                       (\det A_x(1))^{1/N'}.
+ \end{split}
+\]
+W szczególności nie występuje tu zamiana
+współczynników $\tau$ na współczynniki
+zredukowanego warunku krzywiznowo-wymiarowego.
+\end{twierdzenie}
+\begin{proof}
+Ustalmy dobry punkt $x$. Skracamy oznaczenia
+$A=A_x$, $J=\det A$, $\gamma=\gamma_x$,
+$\theta=|\dot\gamma|_g=d_g(x,T(x))$.
+Rozwiązanie macierzowego równania Jacobiego
+spełnia $A''=-\mathsf R A$, gdzie
+$\mathsf R=\mathsf R_x$ jest symetryczna.
+Macierz $A^{\mathsf T}A'-A'^{\mathsf T}A$
+ma więc zerową pochodną; wartość w $0$ jest
+zerowa przez symetrię hesjanu potencjału.
+Stąd $W=A'A^{-1}$ jest symetryczna i spełnia
+\[
+ W'=-W^2-\mathsf R,\qquad (\log J)'=\operatorname{tr}W.
+\]
+Wybieramy równoległą ortonormalną bazę tak,
+by jej pierwszy wektor był kierunkiem
+$\dot\gamma/\theta$ gdy $\theta>0$.
+Dla geodezyjnej stałej wybieramy dowolną
+bazę. Symetrie tensora krzywizny dają
+$\mathsf R_{1i}=\mathsf R_{i1}=0$ dla każdego $i$;
+ślad $\mathsf R$ jest równy
+$\operatorname{Ric}(\dot\gamma,\dot\gamma)$.
+
+Rozdzielamy kierunek geodezyjnej od pozostałych.
+Niech
+\[
+ a(t)=\exp\left(\int_{[0,t]}W_{11}(r)\,d\lambda_1(r)\right),
+ \qquad b(t)=\left(\frac{J(t)}{a(t)}\right)^{1/(N'-1)}.
+\]
+Obie funkcje są dodatnie klasy $C^2$ na
+całym przedziale. Z równania dla $W$ mamy
+\[
+ \frac{a''}{a}=W'_{11}+W_{11}^2
+              =-\sum_{i=2}^{n}W_{1i}^2\le0.
+\]
+Stąd $a(t)\ge(1-t)a(0)+t a(1)$.
+Niech $W_\perp$ będzie blokiem na
+współrzędnych $2,\ldots,n$ i
+$h=\operatorname{tr}W_\perp$. Wtedy
+\[
+ \begin{split}
+ (\log b)'&=\frac{h}{N'-1},\\
+ h'&=-\operatorname{Ric}(\dot\gamma,\dot\gamma)
+       -\operatorname{tr}(W_\perp^2)-\sum_{i=2}^nW_{1i}^2.
+ \end{split}
+\]
+Dla $n\ge2$ z symetrii $W_\perp$ i nierówności
+Cauchy'ego--Schwarza dla wartości własnych wynika
+$h^2\le(n-1)\operatorname{tr}(W_\perp^2)
+\le(N'-1)\operatorname{tr}(W_\perp^2)$.
+Dla $n=1$ przyjmujemy zerowy blok, ślad jest
+zerowy i nierówność również zachodzi.
+W konsekwencji
+\[
+ \frac{b''}{b}=
+ \frac{h'}{N'-1}+\frac{h^2}{(N'-1)^2}
+ \le -\frac{K\theta^2}{N'-1}.
+\]
+Stosujemy Lemat~\ref{amm:lem:scalar-boundary-comparison}
+z $k=K\theta^2/(N'-1)$. Dostajemy dodatnią
+funkcję modelową z $k<\pi^2$ gdy $k>0$,
+oraz
+\[
+ b(t)\ge \sigma^{(1-t)}b(0)+\sigma^{(t)}b(1),
+ \qquad
+ \sigma^{(u)}=\frac{s_{K/(N'-1)}(u\theta)}
+                    {s_{K/(N'-1)}(\theta)}
+\]
+dla $\theta>0$, z graniczną wartością
+$\sigma^{(u)}=u$ dla $\theta=0$.
+Użyliśmy $s_{\kappa\theta^2}(u)=s_\kappa(u\theta)/\theta$.
+Jeżeli $K>0$, w szczególności
+$\theta<\pi\sqrt{(N'-1)/K}$, więc żaden
+współczynnik nie jest nieskończony.
+
+Zastosowanie dwuskładnikowej nierówności
+Höldera dla wykładników $N'$ i $N'/(N'-1)$
+daje dla $u=1-t$ i $v=t$
+\[
+ \begin{split}
+ J(t)^{1/N'}&=a(t)^{1/N'}b(t)^{1-1/N'}\\
+ &\ge (u a(0)+v a(1))^{1/N'}
+       (\sigma^{(u)}b(0)+\sigma^{(v)}b(1))^{1-1/N'}\\
+ &\ge (u a(0))^{1/N'}(\sigma^{(u)}b(0))^{1-1/N'}\\
+ &\quad +(v a(1))^{1/N'}(\sigma^{(v)}b(1))^{1-1/N'}\\
+ &=\tau_{K,N'}^{(u)}(\theta)J(0)^{1/N'}
+    +\tau_{K,N'}^{(v)}(\theta)J(1)^{1/N'}.
+ \end{split}
+\]
+Warunki dobrych punktów użyte w dowodzie
+nie zależą od $N'$ ani od $t$.
+\end{proof}
+
+\section{Od nierówności jakobianów do warunku CD}
+
+\begin{twierdzenie}[Warunek CD dla zupełnej rozmaitości Riemanna]
+\label{amm:thm:ricci-implies-cd}
+Niech $(M,g)$ będzie zupełną spójną rozmaitością
+Riemanna wymiaru $n$ z $\operatorname{Ric}\ge Kg$.
+Jeżeli $N\ge n$, $N>1$, to
+$(M,d_g,\operatorname{vol}_g)$ spełnia
+$\mathrm{CD}(K,N)$ w sensie
+Definicji~\ref{amm:def:cd-finite}.
+\end{twierdzenie}
+\begin{proof}
+Dla $n=0$ spójna rozmaitość jest jednym
+punktem, więc twierdzenie wynika wprost
+z definicji (jedyna miara prawdopodobieństwa
+jest stałą geodezyjną i $\tau_{K,N'}^{(t)}(0)=t$).
+Niech $n\ge1$ i niech
+$\nu_i=\rho_i\operatorname{vol}_g\in\mathcal P_2(M)$.
+Najpierw zakładamy zwarte nośniki. Optymalny
+transport z Twierdzenia~\ref{amm:thm:semiconcave-optimal-map}
+daje sprzężenie $\pi=(\operatorname{id}_M,T)_*\nu_0$.
+Rodzina minimalnych geodezyjnych $\gamma_x$
+z tego twierdzenia jest borelowska jako
+odwzorowanie do $C([0,1],M)$ (mierzalność
+ewaluacji w czasach wymiernych wystarcza,
+gdyż topologia jest wyznaczona przez
+jednostajną metrykę); jest skupiona na
+krzywych o koszcie minimalnego kwadratu
+odległości. Stąd $\nu_t=(T_t)_*\nu_0$ jest
+geodezyjną w $W_2$ z Twierdzenia~\ref{amm:thm:wasserstein-geodesic}.
+W szczególności to samo sprzężenie $\pi$
+jest sprzężeniem końców wybranej
+interpolacji, nie niezależnym wyborem.
+Z Twierdzenia~\ref{amm:thm:intermediate-transport-jacobian}
+wszystkie $\nu_t$ są absolutnie ciągłe.
+
+Mnożymy nierówność z
+Twierdzenia~\ref{amm:thm:riemannian-jacobian-distortion}
+przez $\rho_0(x)^{-1/N'}$.
+Dzięki $J(0)=1$ i formule zmiany gęstości
+otrzymujemy dla każdego ustalonego $t$
+\[
+ \begin{split}
+ \rho_t(T_t(x))^{-1/N'}\ge{}&
+ \tau_{K,N'}^{(1-t)}(d_g(x,T(x)))\rho_0(x)^{-1/N'}\\
+ &+\tau_{K,N'}^{(t)}(d_g(x,T(x)))\rho_1(T(x))^{-1/N'}
+ \end{split}
+\]
+dla $\nu_0$-prawie każdego $x$.
+Całkowanie względem $\nu_0$ i
+$(T_t)_*\nu_0=\nu_t$ pokazuje, że lewa całka
+jest równa
+$\int_M\rho_t(z)^{1-1/N'}\,d\operatorname{vol}_g(z)$,
+a prawa jest całką względem $\pi$ z definicji CD.
+Po pomnożeniu przez $-1$ otrzymujemy
+żądaną nierówność entropii.
+
+Dla ogólnych nośników nie wolno po prostu
+założyć, że potencjał globalny jest półwklęsły
+z ograniczeniem na całej rozmaitości.
+Bierzemy optymalne sprzężenie $\pi$ z Twierdzenia~\ref{amm:thm:wasserstein-metric}.
+Niech $K_m=\overline B(o,m)$, $m\ge1$;
+są to zbiory zwarte przez twierdzenie
+Hopfa--Rinowa. Ograniczenia
+$\pi_m=\pi|_{K_m\times K_m}$ mają masy
+$\alpha_m\uparrow1$. Pomijamy $m$
+z $\alpha_m=0$. Ich marginesy oznaczmy
+przez $\nu_i^m$ (miary o masie $\alpha_m$).
+Sprzężenie $\alpha_m^{-1}\pi_m$ jest optymalne
+dla znormalizowanych własnych marginesów:
+gdyby istniało lepsze, jego przemnożenie
+przez $\alpha_m$ i zastąpienie nim $\pi_m$
+w $\pi$ zmniejszyłoby koszt przy tych samych
+marginesach. Oba marginesy są bezwzględnie
+ciągłe, więc do każdego $m$ stosujemy dowód
+dla zwartego nośnika, uzyskując
+$T^{m}$, $T_t^{m}$ i $A^{m}_x(t)$.
+
+Ponieważ $\pi_m\le\pi_l$ dla $m\le l$,
+otrzymane odwzorowania $T^{m}$ oraz $T^{l}$
+zgadzają się $\nu_0^m$-prawie wszędzie.
+Istotnie $\pi_l$ jest skupione na wykresie
+$T^{l}$, więc to samo zachodzi dla $\pi_m$,
+które jest również skupione na wykresie
+$T^{m}$. Wspólny koniec i jednoznaczność
+minimalnej geodezyjnej dają zgodność
+$T_t^{m}(x)=T_t^{l}(x)$ dla wszystkich $t$
+w tych samych punktach. Niech
+$r_m=d\nu_0^m/d\nu_0$.
+Możemy wybrać borelowskie reprezentanty
+$r_m$ z $0\le r_m\le r_{m+1}\le1$ i
+$r_m\uparrow1$ prawie wszędzie, bo
+marginesy rosną do $\nu_0$.
+Na zbiorze $\{r_m>0\}$ ograniczenie $\nu_0$
+i $\nu_0^m$ mają te same zbiory zerowe.
+Po usunięciu przeliczalnej sumy wyjątków
+wszystkie zgodności na zbiorach $\{r_m>0\}$
+zachodzą punktowo, a wszystkie wnioski
+o dobrych punktach dla każdego $m$ są ważne
+na odpowiednim zbiorze.
+
+Dzielimy pozostały zbiór pełnej $\nu_0$-miary
+na rozłączne borelowskie części $Q_m$,
+wybierając pierwszy $m$ z $r_m(x)>0$.
+Definiujemy $T(x)=T^m(x)$ i
+$T_t(x)=T_t^m(x)$ dla $x\in Q_m$.
+Jest to rodzina borelowska i
+$\pi=(\operatorname{id}_M,T)_*\nu_0$,
+gdyż każda $\pi_m$ jest skupiona na tym
+wykresie, a $\pi_m\uparrow\pi$.
+Dla dowolnych $x\in Q_m$, $x'\in Q_l$
+istnieje wspólny większy indeks $j\ge m,l$,
+na którego dobrym zbiorze oba punkty
+leżą przez zgodność i monotoniczność $r_j$.
+Injektywność wszystkich $T_t^j$ daje
+injektywność wszystkich sklejonych $T_t$.
+W szczególności nie sumujemy nakładających
+się obrazów różnych kompaktów.
+
+Na każdej części $Q_m$ używamy jej
+przeliczalnego rozkładu na kawałki, na
+których $T_t^m$ jest lipschitzowskie
+(ograniczenie zwartych kawałków
+z wcześniejszego dowodu).
+Jakobian w punktach gęstości tych
+części jest $J_x(t)=\det A_x^m(t)>0$.
+Stosując wzór na pole do całkowitej
+gęstości źródła $\rho_0$, a nie do
+gęstości normalizowanej restrykcji,
+i sumując po rozłącznych obrazach,
+dokładnie jak w dowodzie
+Twierdzenia~\ref{amm:thm:intermediate-transport-jacobian},
+dostajemy
+\[
+ \nu_t=(T_t)_*\nu_0\ll\operatorname{vol}_g,
+ \qquad \rho_t(T_t(x))J_x(t)=\rho_0(x)
+\]
+dla $\nu_0$-prawie każdego $x$ i każdego
+ustalonego $t$. Mierzalność obrazów wynika
+jak poprzednio przez rozkład na borelowskie
+podzbiory kompaktów, na których odwzorowanie
+jest ciągłą injekcją; dodatkowe przycięcia
+nie zmieniają wzoru na pole.
+Rodzina geodezyjnych użyta do konstrukcji
+$T_t$ ma optymalne sprzężenie końców $\pi$,
+więc wyznacza geodezyjną $W_2$ z
+zadanych, nie obciętych marginesów (Twierdzenie~\ref{amm:thm:wasserstein-geodesic}).
+
+Na każdym $Q_m$ nierówność jakobianów
+zachodzi dla każdego $N'\ge N$ i $t$;
+mnożymy ją przez pełną gęstość
+$\rho_0^{-1/N'}$ i stosujemy relację
+z pełną $\rho_t,\rho_1$. Wszystkie składniki
+są nieujemne przed zmianą znaku, więc
+całkowanie po sumie części jest poprawne
+również przy nieskończonych całkach.
+Otrzymujemy tę samą nierówność entropii
+co dla zwartych nośników. Sprzężenie i
+geodezyjna są wybrane niezależnie od $N'$,
+co kończy dowód pełnego, a nie zredukowanego
+warunku CD.
+\end{proof}
+
+\begin{przyklad}[Anizotropowy transport prostokąta]
+\label{amm:ex:jacobian-anisotropic-rectangle}
+W $\mathbb R^2$ z miarą Lebesgue'a rozważmy miarę
+$\nu_0$ jednostajną na $[-1,1]^2$ oraz jej obraz
+$\nu_1$ przez $T(x_1,x_2)=(2x_1,x_2/2)$.
+Transport jest optymalny: jeżeli $(X,Y)$ ma
+dowolny rozkład o tych marginesach, to
+\[
+ \mathbb E\langle X,Y\rangle
+ \le (\mathbb E X_1^2\,\mathbb E Y_1^2)^{1/2}
+       +(\mathbb E X_2^2\,\mathbb E Y_2^2)^{1/2}.
+\]
+Równość daje $Y=T(X)$, wobec czego minimalizuje
+on kwadrat odległości przez rozwinięcie
+$\mathbb E|X-Y|^2$. Potencjał
+$\phi(x_1,x_2)=-x_1^2/2+x_2^2/4$ daje
+$T=\operatorname{id}-\nabla\phi$, a interpolacja
+jest liniowa w czasie z różniczką
+$A(t)=\operatorname{diag}(1+t,1-t/2)$.
+Mamy
+\[
+ J(t)=(1+t)(1-t/2)=1+\tfrac12t(1-t).
+\]
+Oba jakobiany brzegowe są równe $1$, ale
+$J(t)>1$ w $(0,1)$: obraz kwadratu jest
+prostokątem o większym polu pośrednim.
+Gęstość $\rho_t(T_t(x))=1/(4J(t))$
+i nierówność jakobianów dla $K=0,N'=2$
+są tu jawne: $J(t)^{1/2}\ge1$.
+Entropia Rényiego jest równa $-2\sqrt{J(t)}$,
+ściśle mniejsza od obu wartości brzegowych
+dla $t\in(0,1)$.
+\end{przyklad}
+
+\paragraph{Literatura.}
+Związek transportu optymalnego z porównaniem
+jakobianów na rozmaitościach rozwijają
+D. Cordero-Erausquin, R. J. McCann i M. Schmuckenschläger,
+\emph{A Riemannian interpolation inequality à la
+Borell, Brascamp and Lieb}, Invent. Math. 146 (2001),
+219--257, DOI 10.1007/s002220100160.
+Dla warunku CD zob. K.-Th. Sturm, \emph{On the
+geometry of metric measure spaces II}, Acta Math.
+196 (2006), 133--177, Twierdzenie 1.7(i).
+Dowód przedstawiony w tym rozdziale opiera się
+na wyprowadzonych tu własnościach potencjału,
+formie indeksowej i rozdzieleniu równania Riccatiego
+na kierunek geodezyjnej i kierunki poprzeczne,
+a nie na samym przytoczeniu gotowej nierówności
+transportowej.

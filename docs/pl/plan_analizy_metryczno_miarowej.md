@@ -1,6 +1,6 @@
 # Analiza na przestrzeniach metryczno-miarowych (AMM) — plan
 Zatwierdzony 26 XII 2026 17:35 CET. Realizacja po odbiorze technicznym GMET 27 XII 02:25 CET. AMM-01–30: techniczny odbiór 133 stron; merytoryczny zakres ponownie otwarty 27 XII 2026, 09:08 CET po uwadze Dariusza. Szczególnie Cheeger i RCD wymagają rozwinięcia dowodów. Nie utożsamiamy poprzedniego odbioru technicznego z kompletnością wykładu.
-**II. Analiza na przestrzeniach metryczno-miarowych (AMM) — 30 rozdziałów**
+**II. Analiza na przestrzeniach metryczno-miarowych (AMM) — pierwotnie 30 rozdziałów, rozszerzenie dowodowe w toku**
 
 **A. Miara i lokalna geometria**
 1. Przestrzenie metryczno-miarowe, nośniki, miary Radona i lokalna skończoność.
@@ -39,6 +39,9 @@ Zatwierdzony 26 XII 2026 17:35 CET. Realizacja po odbiorze technicznym GMET 27 X
 28. Oszacowania ciepła, związki krzywizny z analizą i nierównościami funkcjonalnymi.
 29. Zbieżność metryczno-miarowa Gromowa–Hausdorffa, stabilność struktur i funkcjonałów.
 30. Przestrzenie styczne, rozszczepienie, regularność i osobliwości przestrzeni RCD; związki z GMT.
+
+**E. Zaplecze dowodowe warunku CD/RCD.**
+31. Transport optymalny na rozmaitościach i różniczkowanie drugiego rzędu: dualność Kantorowicza, półwklęsłość i jednoznaczność transportu, pełne twierdzenie Aleksandrowa, wzór na pole powierzchni i jakobiany, porównanie Riccatiego i dowód Ric≥Kg ⇒ CD(K,N). Ten rozdział jest rozwinięciem dowodu z AMM-25, do czytania razem z nim.
 
 Szacunkowo 280–400 stron. Głębokie twierdzenia Cheegera, Aleksandrowa i RCD wymagają osobnego rygorystycznego opracowania; nie będziemy zastępować ich dowodów zdawkowymi szkicami.
 
