@@ -47,6 +47,23 @@ class DistributionRegression(unittest.TestCase):
         rhs=2*midpoint(bump,-1,0)-3*midpoint(bump,0,1)+(right(0)-left(0))*bump(0)
         self.assertAlmostEqual(lhs,rhs,places=7)
 
+    def test_graph_flux(self):
+        # PDE-07-021A: direct integration on a slanted graph y=a*x+b.
+        # Polynomial w=(1-x^2)(1-y^2) vanishes on the outer square boundary.
+        primitive = lambda y: y-y**3/3
+        for a,b in ((.5,0.),(-.4,.2),(.3,-.25)):
+            graph = lambda x: a*x+b
+            trace = lambda x: (1-x*x)*(1-graph(x)**2)
+            surface = midpoint(trace,-1,1,8192)
+            dx_lower = midpoint(lambda x:-2*x*(primitive(graph(x))-primitive(-1)),-1,1,8192)
+            dx_upper = midpoint(lambda x:-2*x*(primitive(1)-primitive(graph(x))),-1,1,8192)
+            dy_lower = midpoint(lambda x:(1-x*x)*(1-graph(x)**2),-1,1,8192)
+            dy_upper = midpoint(lambda x:(1-x*x)*(graph(x)**2-1),-1,1,8192)
+            self.assertAlmostEqual(dx_lower,-a*surface,places=7)
+            self.assertAlmostEqual(dx_upper,a*surface,places=7)
+            self.assertAlmostEqual(dy_lower,surface,places=10)
+            self.assertAlmostEqual(dy_upper,-surface,places=10)
+
     def test_reflected_kernel(self):
         # PDE-07-035: asymmetric kernel detects wrong reflection.
         mass=midpoint(bump,-1,1)
