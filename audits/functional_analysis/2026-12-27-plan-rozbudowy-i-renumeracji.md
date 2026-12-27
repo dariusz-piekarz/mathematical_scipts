@@ -29,8 +29,10 @@ dopełnialne w geometrii rozmaitości. W AF-18 rozwinąć strukturę przestrzeni
 Banacha i zastosowanie do ciągów bazowych, nie definicje od nowa.
 
 ## Renumeracja i odbiór
-PDF już numeruje sekcje według kolejności wejść; historyczne nazwy plików
-i identyfikatory czytnika FA-26, FA-27, FA-28 nie odpowiadają tej numeracji.
+PDF zawiera luki, ponieważ w źródłach istnieją jawne setcounter{section}
+z wartościami 25, 26 i 27. Również historyczne nazwy plików i identyfikatory
+czytnika FA-26, FA-27, FA-28 wymagają migracji. Uzgodnić liczniki z numerami
+docelowymi (13, 16, 18), a w nowych rozdziałach z ich numeracją.
 Przygotować migrację atomową: FA-26→FA-14, FA-27→FA-17, FA-28→FA-19.
 Nowe rozdziały mają numery docelowe 15,16,18,20,21,22. Przed przełączeniem:
 spisać wszystkie etykiety trzech przenoszonych rozdziałów i ich bloby,
