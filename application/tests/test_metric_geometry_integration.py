@@ -268,7 +268,7 @@ class MetricGeometryIntegration(unittest.TestCase):
         self.assertFalse(doc.warnings,doc.warnings)
         labels=[x.name for d in docs for x in d.labels]
         self.assertEqual(len(labels),len(set(labels)))
-        expected={}
+        expected={'GT-11::thm:topog-baire-metryczne': ('general_topology', 11), 'GT-07::lem:topog-zwartosc-ultrafiltr-zorn': ('general_topology', 7)}
         self.assertEqual({r.target for r in doc.references if r.command=='atlasref'},set(expected))
         for target,(bid,i) in expected.items():
             source=next(b for b in books if b['id']==bid)['chapters'][i-1]
