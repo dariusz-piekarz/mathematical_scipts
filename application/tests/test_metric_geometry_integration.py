@@ -321,11 +321,15 @@ class MetricGeometryIntegration(unittest.TestCase):
     def test_ch16_identity_and_references(self):
         books=json.loads((ROOT/'catalog/books.json').read_text(encoding='utf-8'))['books']
         book=next(b for b in books if b['id']=='metric_geometry')
-        docs=[parse_document((ROOT/p).read_text(encoding='utf-8'),p) for p in book['chapters'][:16]]
+        docs=[parse_document((ROOT/p).read_text(encoding='utf-8'),p) for p in book['chapters'][:17]]
         doc=docs[15]
         self.assertEqual(doc.id,'GMET-16')
         self.assertEqual(doc.domain,'geometria metryczna')
         self.assertFalse(doc.warnings,doc.warnings)
+        # GMET-16 uses the independently proved cone criterion in GMET-17.
+        self.assertEqual(docs[16].id,'GMET-17')
+        forward={x.name for x in docs[16].labels}
+        self.assertTrue({'gmet:thm:cone-curvature','gmet:eq:cone-cos-cat1'} <= forward)
         labels=[x.name for d in docs for x in d.labels]
         self.assertEqual(len(labels),len(set(labels)))
         expected={}
