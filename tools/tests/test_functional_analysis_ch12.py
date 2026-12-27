@@ -18,7 +18,7 @@ class Chapter12Audit(unittest.TestCase):
 
     def test_proofs_definitions_and_examples_balanced(self):
         expected = {"proof": 10, "definicja": 4, "stwierdzenie": 2,
-                    "twierdzenie": 5, "lemat": 3, "przyklad": 2, "uwaga": 2}
+                    "twierdzenie": 5, "lemat": 3, "przyklad": 2, "uwaga": 3}
         for environment, count in expected.items():
             self.assertEqual(
                 self.source.count(r"\begin{" + environment + "}"), count,
@@ -42,7 +42,8 @@ class Chapter12Audit(unittest.TestCase):
         self.assertEqual(len(re.findall(r"\\label\{([^}]+)\}", self.source)), 19)
         refs = re.findall(r"\\(?:ref|eqref|pageref)\{([^}]+)\}", self.source)
         refs += re.findall(r"\\hyperref\[([^\]]+)\]", self.source)
-        self.assertEqual(len(refs), 5)
+        self.assertEqual(len(refs), 6)
+        self.assertIn(r"\atlasref{ME-21::thm:riesz-complex-21}", self.source)
         self.assertEqual(sorted(set(refs) - set(labels)), [])
 
     def test_conjugate_space_terminology_and_characteristic_functions(self):
