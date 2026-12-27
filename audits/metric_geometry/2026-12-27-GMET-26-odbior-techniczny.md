@@ -1,0 +1,3 @@
+# GMET26 — odbiór techniczny
+
+Dokładne źródło produkcyjne 36930b1d1fc911cc9f5ab1a09a803d5e1797ae65, blob eee6d3cb34e6c457a3a90df0f38fd451846ad9ab. Metric geometry 52035880178, canonical 52035880155, notation 52035880482, router1/3 52035880661, full app 52035880322 SUCCESS. Artefakt GMET-PDF 17945884836, ZIP SHA256 3dd57aa72df3a43841c3896d674a0e42fc43633cfbc29e0d007d71e6c6e6c8d0 zgodny z metadanymi. PDF SHA256 da2bbef217317e9b1acb82541618a2f5d3225b7b27f683d2acefcc43f819cba5, 156 stron, 492 linków wszystkie poprawne, 133 zakładek; strony fizyczne 151–156 wyrenderowane i obejrzane, log czysty. Bez częściowego PDF na polecenie użytkownika.

@@ -1,6 +1,6 @@
 # Plan geometrii metrycznej (GMET)
 
-Zatwierdzony 26 XII 2026 17:35 CET. Właściciel: Cody; GMET-01–03 odebrane produkcyjnie; GMET-04 audyty merytoryczne zakończone, produkcja oczekuje.
+Zatwierdzony 26 XII 2026 17:35 CET. GMET-01–26 formalnie odebrane 27 XII 2026; 156 stron, 198 dowodów, 66 przykładów, 28 środowisk TikZ; audyt globalny, pełne CI i PDF PASS.
 
 
 
