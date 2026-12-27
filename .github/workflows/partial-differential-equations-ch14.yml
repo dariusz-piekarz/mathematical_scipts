@@ -9,7 +9,7 @@ on:
       - '.github/ci-requests/partial-differential-equations-ch14.json'
       - 'latex/pl/code-listings.tex'
       - 'application/config/preambles/PDE.tex'
-      - 'tests/mathematical/partial_differential_equations/chapter-13/**'
+      - 'tests/mathematical/partial_differential_equations/chapter-14/**'
   workflow_dispatch:
 
 # Coalesce obsolete queued runs without interrupting an active audit.
@@ -31,6 +31,8 @@ jobs:
         env:
           CI_BEFORE: ${{ github.event.before }}
         run: python3 tools/validate_ci_request.py --workflow partial-differential-equations-ch14 --before "$CI_BEFORE" --head "$GITHUB_SHA" --fetch-missing
+      - name: Check finite regression identities
+        run: python3 tests/mathematical/partial_differential_equations/chapter-14/test_maximum.py -v
       - name: Check references and prepare standalone chapter
         run: |
           python3 - <<'PY'
@@ -162,6 +164,8 @@ jobs:
           if-no-files-found: warn
 
   audit-figures:
+    # Full-tome Atlas figure audit is manual; pushed chapter PDF renders its own figure.
+    if: github.event_name == 'workflow_dispatch'
     runs-on: ubuntu-24.04
     timeout-minutes: 35
     steps:
