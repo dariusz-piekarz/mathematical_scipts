@@ -180,7 +180,7 @@ class Chapter26(unittest.TestCase):
             r"\delta_X(\varepsilon)",
             r"\ref{prop:parallelogram13}",
             r"\|(x+y)/2\|^2=1-\|x-y\|^2/4",
-            r"\delta_H(\varepsilon)=1-\sqrt{1-\varepsilon^2/4}>0",
+            r"\delta_H(\varepsilon)\geq1-\sqrt{1-\varepsilon^2/4}>0",
             r"\Phi/\|\Phi\|",
             r"\operatorname{Re}\Phi(f)>1-\delta/2",
             r"|f(x_\alpha)-\Phi(f)|<\delta/2",
@@ -221,6 +221,23 @@ class Chapter26(unittest.TestCase):
                     continue
                 self.assertLess(sq(sub(u,v)),(eps/2)**2)
                 self.assertLess(sq(sub(x,y)),eps**2)
+
+    def test_modulus_dual_formula_and_reflexive_quotient(self):
+        import math
+        s = SOURCE.read_text(encoding="utf-8")
+        for label in ("cor:reflexive-quotient26", "thm:convex-smooth-duality26"):
+            self.assertIn(r"\label{"+label+"}",s)
+        for t in (0,0.125,0.5,1,2,4):
+            eps = 2*t/math.sqrt(1+t*t)
+            value = t*eps/2 - (1-math.sqrt(1-eps*eps/4))
+            self.assertAlmostEqual(value,math.sqrt(1+t*t)-1)
+            for k in range(101):
+                e = k/50
+                self.assertLessEqual(t*e/2-(1-math.sqrt(1-e*e/4)),value+1e-12)
+            self.assertAlmostEqual(max(0,t-1),(abs(1+t)+abs(1-t))/2-1)
+        # Quotient of real Euclidean 2-space by its second coordinate axis.
+        for a,b in product(range(-3,4),repeat=2):
+            self.assertEqual(min(a*a+(b+y)**2 for y in range(-4,5)),a*a)
 
     def test_FA26_weak_sphere_01(self):
         s = SOURCE.read_text(encoding="utf-8")
