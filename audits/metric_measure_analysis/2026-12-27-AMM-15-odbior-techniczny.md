@@ -1,0 +1,3 @@
+# AMM15 — odbiór techniczny
+
+Dokładne źródło produkcyjne 5f906dde3c595ce7298fe3804305f4b18781f4f5, blob 5a7b31784412e67f384932a636ca5760cfcece43. Metric measure analysis 52044982031, canonical 52044981948, notation 52044981989, router1/3 52044982158, full app 52044981970 SUCCESS. Artefakt AMM-PDF 17950006802, ZIP SHA256 7f84b59e887288d1211d6718eb17f03c884463c374a260aa5b0a1f0acffd37e2 zgodny z metadanymi. PDF SHA256 c0bc144f52d2cd28e23a02c5de51df5be1183a4985c002a12bd7ee7dd5406e13, 68 stron, 174 linków wszystkie poprawne, 65 zakładek; strony fizyczne 65–68 wyrenderowane i obejrzane, log czysty. Bez częściowego PDF na polecenie użytkownika.
