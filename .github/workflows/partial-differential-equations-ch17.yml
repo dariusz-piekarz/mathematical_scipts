@@ -9,6 +9,7 @@ on:
       - '.github/ci-requests/partial-differential-equations-ch17.json'
       - 'latex/pl/code-listings.tex'
       - 'application/config/preambles/PDE.tex'
+      - 'tests/mathematical/partial_differential_equations/chapter-17/**'
   workflow_dispatch:
 
 # Preserve independent manual audits; coalesce only obsolete queued pushes.
@@ -30,6 +31,8 @@ jobs:
         env:
           CI_BEFORE: ${{ github.event.before }}
         run: python3 tools/validate_ci_request.py --workflow partial-differential-equations-ch17 --before "$CI_BEFORE" --head "$GITHUB_SHA" --fetch-missing
+      - name: Verify finite iteration checks
+        run: python3 tests/mathematical/partial_differential_equations/chapter-17/test_regularity_dgn.py
       - name: Check references and prepare standalone chapter
         run: |
           python3 - <<'PY'
@@ -42,7 +45,7 @@ jobs:
           assert len(labels) == len(set(labels)), "Duplicate labels"
           root = Path("chapters/pl/partial_differential_equations")
           dependencies = [p for p in root.glob("*.tex") if p.name[:2] in
-                          {"09", "10", "14", "15", "16"}]
+                          {"09", "10", "13", "14", "15", "16"}]
           external = {}
           for target in dependencies:
               target_labels = re.findall(r"\\label\{([^}]+)\}", target.read_text(encoding="utf-8"))
