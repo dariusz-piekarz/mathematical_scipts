@@ -377,7 +377,7 @@ class MetricMeasureAnalysisIntegration(unittest.TestCase):
         self.assertIsNotNone(MODULE_ID.fullmatch(doc.id))
         self.assertFalse(doc.warnings,doc.warnings)
         labels=[x.name for d in docs for x in d.labels];self.assertEqual(len(labels),len(set(labels)))
-        expected={'GMT-08::thm:rademacher-28': ('geometric_measure_theory',8), 'GMT-17::thm:gmt17-bv-lsc': ('geometric_measure_theory',17), 'GMT-17::lem:BV-strict-approx': ('geometric_measure_theory',17)}
+        expected={'GMT-08::thm:rademacher-28': ('geometric_measure_theory',8), 'GMT-17::thm:gmt17-bv-lsc': ('geometric_measure_theory',17), 'GMT-17::lem:BV-strict-approx': ('geometric_measure_theory',17), 'ME-21::lem:metric-outer-borel-21': ('measure_theory',21), 'ME-03::thm:caratheodory': ('measure_theory',3), 'ME-20::thm:finite-metric-regular-20': ('measure_theory',20)}
         self.assertEqual({r.target for r in doc.references if r.command=='atlasref'},set(expected))
         for target,(bid,i) in expected.items():
             source=next(b for b in books if b['id']==bid)['chapters'][i-1]
@@ -386,6 +386,8 @@ class MetricMeasureAnalysisIntegration(unittest.TestCase):
             self.assertEqual(owner.id,module)
             self.assertEqual(sum(l.name==label for l in owner.labels),1)
         self.assertTrue(all(r.target in labels or r.target in expected for r in doc.references),doc.references)
+        self.assertTrue({'amm:lem:bv-inner-open','amm:cor:bv-open-subadditive',
+                         'amm:thm:metric-bv-radon'} <= set(labels))
 
     def test_ch19_identity_and_references(self):
         books=json.loads((ROOT/'catalog/books.json').read_text(encoding='utf-8'))['books']
