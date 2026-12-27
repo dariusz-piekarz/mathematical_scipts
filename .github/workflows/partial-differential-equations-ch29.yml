@@ -7,6 +7,7 @@ on:
     paths:
       - '.github/workflows/partial-differential-equations-ch29.yml'
       - '.github/ci-requests/partial-differential-equations-ch29.json'
+      - 'tests/mathematical/partial_differential_equations/chapter-29/**'
       - 'latex/pl/code-listings.tex'
       - 'application/config/preambles/PDE.tex'
   workflow_dispatch:
@@ -25,6 +26,8 @@ jobs:
         env:
           CI_BEFORE: ${{ github.event.before }}
         run: python3 tools/validate_ci_request.py --workflow partial-differential-equations-ch29 --before "$CI_BEFORE" --head "$GITHUB_SHA" --fetch-missing
+      - name: Finite mathematical regressions
+        run: python3 tests/mathematical/partial_differential_equations/chapter-29/test_obstacle.py
       - name: Check references and prepare standalone chapter
         run: |
           python3 - <<'PY'
@@ -37,7 +40,7 @@ jobs:
           assert len(labels) == len(set(labels)), "Duplicate labels"
           root = Path("chapters/pl/partial_differential_equations")
           dependencies = [p for p in root.glob("*.tex") if p.name[:2] in
-                          {"09", "10", "15"}]
+                          {"07", "09", "10", "14", "15", "16", "19"}]
           external = {}
           for target in dependencies:
               target_labels = re.findall(r"\\label\{([^}]+)\}", target.read_text(encoding="utf-8"))
