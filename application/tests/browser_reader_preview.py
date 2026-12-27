@@ -1028,7 +1028,12 @@ with sync_playwright() as pw:
     controls = frame.locator('select, input[type=range]')
     assert controls.count()==1
     for stage in (0,1,2,1,0):
+        # Synchronize with the visible iframe, as for the other AT figures.
+        # The path and filled complex have identical Betti numbers, so wait
+        # for the complete stage title, then retain the independent trace check.
+        controls.first.scroll_into_view_if_needed()
         controls.first.evaluate("(el,v)=>{el.value=String(v);el.dispatchEvent(new Event(el.tagName==='SELECT'?'change':'input',{bubbles:true}));}",stage)
+        wait_for_plot(host)
         frame.locator('#plot .gtitle').filter(has_text=f'β₀=1, β₁={int(stage==1)}, β₂=0').wait_for(timeout=15000)
         assert plot.evaluate("""(el,k)=>{
             const d=el.data;
