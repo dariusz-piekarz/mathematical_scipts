@@ -1,6 +1,6 @@
 # AMM-25 i AMM-31 — pełne dowody CD i porównania objętości
 
-AMM-25: blob `aac7ed335f49b1ff20bf6e1fcbd9fcbc0f967ed4` → `cc6e936bb309e31b01c33739cbdeebd968ab60a1`. AMM-31: nowy blob `9e0f80f628fc23cc913204b9c25be461e65519b4`. Razem 22/22 formalnych jednostek z dowodami, 2 przykłady. Nie zwiększamy sztucznie liczby starych luk: zamknięte dwa przytoczenia z AMM-25, pozostaje dziesięć pierwotnych luk w AMM-28–30. Ocena gotowości całego tomu nadal otwarta.
+AMM-25: blob `aac7ed335f49b1ff20bf6e1fcbd9fcbc0f967ed4` → `f11fab17daa43498f8ec97660ea434f33731edd9`. AMM-31: nowy blob `b2a1f261c027058df1b8d902a7ea2caa80797ff8`. Razem 22/22 formalnych jednostek z dowodami, 2 przykłady. Nie zwiększamy sztucznie liczby starych luk: zamknięte dwa przytoczenia z AMM-25, pozostaje dziesięć pierwotnych luk w AMM-28–30. Ocena gotowości całego tomu nadal otwarta.
 
 ## Odczyt matematyczny
 - AMM-25: definicja CD używa wspólnego optymalnego planu dynamicznego dla sprzężenia końców i geodezyjnej. Zmiana jawnie utrzymuje wszystkie wcześniejsze wnioski. W dowodzie konieczności lokalny koszt jest gładki na małym produkcie współrzędnych, funkcja c(·,y)+h f jednolicie ściśle wypukła; ma jedyne minimum w x=T_h^-1(y). Daje jedyny transport i jedyną geodezyjną. Z Jacobi A'(0)=Hess f, A''(0)=-R(·,v)v. Taylor J^(1/N), τ = s + K s(1-s²) h² |v|²/(6N)+o(h²); sumowanie obu składników τ, dzielenie przez ujemny s²-s z odwróceniem znaku daje Ric(v,v)+||Hess f||²−(Δf)²/N≥K|v|². Zawężenie średnich do o, niezależny wybór gradientu i hesjanu daje obie konieczności, także n=1.
@@ -21,3 +21,5 @@ Własne pełne dowody; podstawowe uprzednio wyprowadzone wyniki linkowane do DG,
 135/135 AMM, 32/32 Reader, 0/338 notacji. Lokalny skład i przegląd stron odnotowane po końcowym przebiegu. Nie dostarczamy częściowego PDF.
 
 Końcowy lokalny PDF: 172 strony, 433 odsyłacze, 151 zakładek, dokładnie 31 rozdziałów, 0 błędnych celów. Fizyczne strony 129–137 i 160–172 obejrzane; po korekcie formy „Subgradient” ponowiono skład i sprawdzono fizyczne strony 163–164. Log bez przepełnień, niezdefiniowanych odsyłaczy, powtórzonych kotwic i brakujących znaków. Autotest standardów PASS. Czekamy na produkcyjną kompilację i weryfikację artefaktu na dokładnym commicie.
+
+Korekta zakresowa 27 XII: chart gate 52136224652 oraz canonical 52136224497 na commicie c011d8f9 zgłosiły dwa wystąpienia „karcie” w AMM-25 i AMM-31; resolver miał 0 nierozwiązanych i 0 niejednoznacznych odsyłaczy. Zmieniono wyłącznie oba słowa na „mapie”, zweryfikowano kontekst i identyczność dowodów. Dedykowane CI 52136224667 PASS dla poprzedniego bloba; po korekcie odbiór exact head ponawiamy.
