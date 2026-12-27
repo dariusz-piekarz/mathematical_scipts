@@ -97,7 +97,7 @@ Obcięcia skończonego rzędu
 $K_T^{(N)}f=\sum_{k=1}^Ne^{-T\lambda_k}(f,e_k)e_k$
 spełniają
 $\|K_T-K_T^{(N)}\|=\sup_{k>N}e^{-T\lambda_k}\to0$.
-Istotnie, tożsamość Parsevala daje ograniczenie normy
+Istotnie, identyczność Parsevala daje ograniczenie normy
 przez ten kres górny, a testowanie na $e_k$ dla $k>N$
 daje nierówność przeciwną. Zatem $K_T$ jest zwarty. Dodatnie rzeczywiste
 mnożniki dają samosprzężoność i dodatniość;
@@ -109,7 +109,7 @@ Dokładniej, dla $g=\sum_k g_ke_k\in H$ zachodzi
  \sum_k e^{2T\lambda_k}|g_k|^2<\infty.
 \]
 Jeżeli $g=K_Tf$, to $g_k=e^{-T\lambda_k}f_k$,
-a warunek wynika z tożsamości Parsevala.
+a warunek wynika z identyczności Parsevala.
 Odwrotnie, gdy szereg jest zbieżny, funkcja
 $f=\sum_k e^{T\lambda_k}g_ke_k$ należy do $H$
 i spełnia $K_Tf=g$.
@@ -135,6 +135,59 @@ dodaje regularyzację, nie odtwarza utraconej
 stabilności nieuregulowanej odwrotności.
 \end{uwaga}
 
+
+\begin{twierdzenie}[Warunkowa stabilność logarytmiczna problemu wstecznego ciepła]
+\label{thm:pde32-log-stability}
+W założeniach Stwierdzenia~\ref{prop:pde-v44-heat-inverse}
+niech $s>0$ i
+$\|(I-\Delta_D)^{s/2}f\|_H\le M$,
+$g^\delta\in H$, $\|g^\delta-K_Tf\|\le\delta<M$.
+Dla $L=(2T)^{-1}\log(M/\delta)$ definiujemy rekonstrukcję
+\[
+ f_L^\delta=\sum_{\lambda_k\le L}e^{T\lambda_k}(g^\delta,e_k)e_k.
+\]
+Wtedy
+\[
+ \|f_L^\delta-f\|_H\le
+ \sqrt{M\delta}+M(1+L)^{-s/2}.
+\]
+Również różnica dwóch danych początkowych z
+normą a priori co najwyżej $M$ ma normę w $H$
+ograniczoną logarytmicznie przez różnicę ich obserwacji.
+Nie można zastąpić tego rodzaju zależności
+oszacowaniem Hölderowskim na całej tej klasie danych.
+\end{twierdzenie}
+\begin{proof}
+Dla składowych z $\lambda_k\le L$ z Parsevala wynika
+błąd co najwyżej $e^{TL}\delta=\sqrt{M\delta}$.
+Kwadrat normy składowych odciętych nie przekracza
+$(1+L)^{-s}M^2$, dzięki definicji potęgi spektralnej
+operatora. Trójkąt daje oszacowanie.
+Dla różnicy dwóch stanów stosujemy ten sam podział
+bez szumu do różnicy o normie wyższej co najwyżej $2M$
+i z obserwacją o normie nie większej niż znana różnica:
+część niskoczęstotliwościowa ma normę nie większą
+niż wykładniczy mnożnik razy różnica obserwacji,
+a ogon jak wyżej. W przypadku obserwacji równej zero
+wnioskujemy z różnowartościowości.
+
+Dla $f_k=M(1+\lambda_k)^{-s/2}e_k$ norma a priori
+jest dokładnie $M$. Mamy
+$\|K_Tf_k\|=M(1+\lambda_k)^{-s/2}e^{-T\lambda_k}$
+i $\|f_k\|=M(1+\lambda_k)^{-s/2}$.
+Dla dowolnego $\theta>0$ iloraz
+$\|f_k\|/\|K_T f_k\|^\theta$ dąży do nieskończoności
+(wykładnik dominuje nad dowolną potęgą).
+Porównanie $f_k$ z zerem wyklucza stałą w oszacowaniu
+Höldera. Dodatkowo przy szumie
+$\delta_k=\|K_Tf_k\|$ te same dane zerowe mogą
+pochodzić od $f_k$ lub od $0$; każda rekonstrukcja
+ma dla przynajmniej jednej z tych możliwości błąd
+co najmniej $\|f_k\|/2$ z nierówności trójkąta.
+Ponieważ $\log(M/\delta_k)=T\lambda_k+
+\tfrac s2\log(1+\lambda_k)$, błąd ten jest rzędu
+$M(\log(M/\delta_k))^{-s/2}$ wzdłuż tej skali szumu.
+\end{proof}
 
 \section{Regularyzacja Tichonowa: istnienie i równanie normalne}
 \begin{twierdzenie}[Regularyzacja kwadratowa]\label{thm:pde32-tikhonov}
@@ -232,7 +285,7 @@ Ponieważ $(A_0+\alpha I)^{-1}$ jest samosprzężony,
  =(A_0+\alpha I)^{-1}A_0(A_0+\alpha I)^{-1}
  =A_0(A_0+\alpha I)^{-2}.
 \]
-Z tożsamości $\|B_\alpha\|^2=\|B_\alpha B_\alpha^*\|$
+Z identyczności $\|B_\alpha\|^2=\|B_\alpha B_\alpha^*\|$
 i rachunku spektralnego wynika
 \[
  \|B_\alpha\|^2
@@ -432,6 +485,119 @@ dla $\alpha>0$, ponieważ $(A_0+\alpha I)^{-1}$
 jest różnowartościowy.
 \end{przyklad}
 
+\subsection{Dobór parametru na podstawie reszty}
+\begin{twierdzenie}[Zasada rozbieżności Morozowa]
+\label{thm:pde32-morozov}
+Przy założeniach Twierdzenia~\ref{thm:pde32-tikhonov}
+niech $\tau>1$, $y=Kf^\dagger$ i
+$\|y^\delta-y\|_Y\le\delta$, gdzie $\delta>0$.
+Jeżeli $\|y^\delta\|_Y>\tau\delta$, istnieje dokładnie
+jeden parametr $\alpha>0$ taki, że
+$\|Kf_\alpha^\delta-y^\delta\|_Y=\tau\delta$.
+Jeśli $\|y^\delta\|_Y\le\tau\delta$, wybieramy
+$f^\delta=0$, a w przeciwnym razie
+$f^\delta=f_\alpha^\delta$ z tak określonym parametrem.
+Gdy $\delta\downarrow0$, zachodzi $f^\delta\to f^\dagger$
+w $X$. Jeżeli $f^\dagger=(K^*K)^\nu w$ dla
+$0<\nu\le1/2$, otrzymujemy
+$\|f^\delta-f^\dagger\|_X\le
+C_\nu\|w\|_X^{1/(2\nu+1)}
+ ((\tau+1)\delta)^{2\nu/(2\nu+1)}$.
+\end{twierdzenie}
+\begin{proof}
+Niech $B=KK^*$. Z równań normalnych i
+$(B+\alpha I)K=K(K^*K+\alpha I)$ wynika
+$y^\delta-Kf_\alpha^\delta=\alpha(B+\alpha I)^{-1}y^\delta$.
+Kwadrat normy reszty w rachunku spektralnym
+jest całką mnożnika $(\alpha/(t+\alpha))^2$
+względem miary spektralnej wektora $y^\delta$
+na $[0,\|B\|]$. Jest ciągły w $\alpha>0$ i
+ściśle rosnący, o ile miara ma dodatnią masę na
+$(0,\|B\|]$. Jego granice dla $\alpha\downarrow0$
+i $\alpha\to\infty$ to odpowiednio
+$\|P_{\ker K^*}y^\delta\|^2$ i $\|y^\delta\|^2$,
+przez zbieżność zmajoryzowaną.
+Ponieważ $y\in\operatorname{Ran}K$, pierwsza norma
+jest nie większa niż $\delta$. Przy
+$\|y^\delta\|>\tau\delta$ miara nie może być
+skupiona w zerze, więc ciągłość i ścisła monotoniczność
+dają istnienie i jednoznaczność parametru.
+
+Minimalność $f_\alpha^\delta$ i warunek rozbieżności
+dają
+$\tau^2\delta^2+\alpha\|f^\delta\|^2
+\le\delta^2+\alpha\|f^\dagger\|^2$,
+więc $\|f^\delta\|\le\|f^\dagger\|$.
+Ta nierówność zachodzi również w przypadku wyboru
+zera. W obu przypadkach
+$\|Kf^\delta-y\|\le(\tau+1)\delta$.
+Dla dowolnego ciągu $\delta\downarrow0$ wydzielamy
+słabo zbieżny podciąg $f^\delta\rightharpoonup f$.
+Ciągłość liniowa $K$ i zbieżność reszty dają $Kf=y$,
+a słaba półciągłość normy $\|f\|\le\|f^\dagger\|$,
+więc $f=f^\dagger$ z minimalności normy.
+Normy zbiegają do $\|f^\dagger\|$ dzięki dolnej i górnej
+granicy, a słaba zbieżność i zbieżność norm w
+Hilbercie dają zbieżność silną.
+Argument podciągowy kończy dowód dla całej rodziny.
+
+Dla oszacowania tempa połóżmy $e=f^\delta-f^\dagger$.
+Z nierówności norm otrzymujemy
+$\|e\|^2\le-2(f^\dagger,e)_X
+\le2\|w\|\|(K^*K)^\nu e\|$.
+Z rachunku spektralnego i nierówności Höldera
+dla miary spektralnej wektora $e$ zachodzi
+$\|(K^*K)^\nu e\|\le\|Ke\|^{2\nu}\|e\|^{1-2\nu}$
+dla $0<2\nu<1$; przy $2\nu=1$ wprost z
+$(K^*Ke,e)=\|Ke\|^2$. Dla $e\ne0$ dzielimy
+przez $\|e\|^{1-2\nu}$ i stosujemy oszacowanie reszty.
+Stąd żądana nierówność ze stałą $2^{1/(2\nu+1)}$.
+\end{proof}
+
+\subsection{Iteracja Landwebera}
+\begin{twierdzenie}[Regularyzacja iteracyjna i warunek zatrzymania]
+\label{thm:pde32-landweber}
+Niech $K\ne0$, $0<\gamma<2/\|K\|^2$, $f_0^\delta=0$
+oraz $f_{j+1}^\delta=f_j^\delta+\gamma K^*(y^\delta-Kf_j^\delta)$.
+Dla danych dokładnych $y=Kf^\dagger$, gdzie $f^\dagger$
+ma najmniejszą normę, $f_j^0\to f^\dagger$.
+Jeśli $\|y^\delta-y\|\le\delta$, $j=j(\delta)\to\infty$
+i $\delta\sqrt j\to0$, to $f_j^\delta\to f^\dagger$
+w normie. Dla $f^\dagger=(K^*K)^\nu w$ z dowolnym
+$\nu>0$ mamy dla $j\ge1$
+\[
+ \|f_j^\delta-f^\dagger\|\le C_{\nu,\gamma,K}j^{-\nu}\|w\|
+   +C_{\gamma,K}\delta\sqrt j.
+\]
+\end{twierdzenie}
+\begin{proof}
+Niech $A=K^*K$ i $r(t)=1-\gamma t$ na $[0,\|K\|^2]$.
+Indukcja w równaniu iteracyjnym daje
+$f_j^0-f^\dagger=-r(A)^j f^\dagger$ i
+$f_j^\delta-f_j^0=g_j(A)K^*(y^\delta-y)$,
+gdzie $g_j(t)=\gamma\sum_{k=0}^{j-1}r(t)^k$,
+a dla $t>0$ $g_j(t)=(1-r(t)^j)/t$.
+Mamy $|r(t)|\le1$, a dla $t>0$ ścisłą nierówność.
+Miara spektralna $f^\dagger$ nie ma masy w zerze.
+Zbieżność zmajoryzowana daje zanik błędu dokładnego.
+Dla szumu $\|g_j(A)K^*\|^2\le\sup_t t|g_j(t)|^2$.
+Z $|g_j(t)|\le\gamma j$ oraz $|g_j(t)|\le2/t$
+dostajemy
+$t|g_j(t)|^2\le\min(t\gamma^2j^2,4/t)\le2\gamma j$.
+Stąd warunek zatrzymania.
+
+Ponieważ $\gamma\|K\|^2<2$, istnieje $c>0$
+takie, że $|1-\gamma t|\le e^{-ct}$ na całym
+widmie: dla małych $t$ wystarcza $c\le\gamma$,
+a na zwartym podprzedziale z dala od zera
+$|1-\gamma t|$ jest ograniczona przez liczbę mniejszą
+od $1$, co daje wspólną mniejszą stałą $c$.
+Z rachunku spektralnego i maksimum funkcji
+$t^\nu e^{-cjt}$ otrzymujemy
+$\|r(A)^j A^\nu\|\le(\nu/(ecj))^\nu$.
+Po zsumowaniu obu składowych błędu mamy tezę.
+\end{proof}
+
 \section{Sterowanie rozłożone w obszarze: operator stanu}
 Niech $\Omega\subset\R^d$ będzie ograniczonym obszarem
 Lipschitzowskim, $V=H_0^1(\Omega)$ i $H=L^2(\Omega)$
@@ -515,7 +681,7 @@ $y(u_n)\rightharpoonup y(\bar u)$ w $H$.
 Słaba dolna półciągłość norm daje
 $\mathcal J(\bar u)\le\liminf\mathcal J(u_n)$.
 Dla $u,v\in H$ i $0\le\theta\le1$ z afiniczności
-stanu i tożsamości dla kwadratu normy w przestrzeni
+stanu i identyczności dla kwadratu normy w przestrzeni
 Hilberta otrzymujemy
 \[
  \begin{aligned}
@@ -568,8 +734,10 @@ niepusty domknięty wypukły podzbiór przestrzeni Hilberta.
 Jeżeli $U_{\mathrm{ad}}=\{v\in L^2(\Omega):a\le v\le b
 \text{ prawie wszędzie}\}$ dla liczb $a<b$,
 to powyższe warunki są równoważne warunkowi
-$\bar u(x)=\min\{b,\max\{a,-\bar p(x)/\alpha\}\}$
-dla prawie każdego $x\in\Omega$.
+\[
+ \bar u(x)=\min\{b,\max\{a,-\bar p(x)/\alpha\}\}
+ \qquad \text{dla prawie każdego }x\in\Omega.
+\]
 \end{twierdzenie}
 \begin{proof}
 Forma $\mathfrak a$ jest ograniczona i koercywna,
@@ -626,7 +794,7 @@ w przestrzeni Hilberta. Jego charakterystyka
 \]
 wynika w jedną stronę z różniczkowania
 $\|z+t(v-z)-w\|_H^2$ w $t=0$ od prawej,
-a w drugą z tożsamości
+a w drugą z identyczności
 $\|v-w\|_H^2=\|z-w\|_H^2+
 2(z-w,v-z)_H+\|v-z\|_H^2$.
 Podstawiając $C=U_{\mathrm{ad}}$ i $w=-\bar p/\alpha$
@@ -751,8 +919,8 @@ otrzymujemy
 W ostatnim kroku użyliśmy formuły całkowania
 przez części w trójce Gelfanda, wynikającej
 z Lematu~\ref{lem:pde20-energy} przez polaryzację:
-dla $z_h+p$ oraz $z_h-p$ odejmujemy tożsamości
-energii i dzielimy przez dwa, uzyskując tożsamość
+dla $z_h+p$ oraz $z_h-p$ odejmujemy identyczności
+energii i dzielimy przez dwa, uzyskując identyczność
 dla przyrostu iloczynu skalarnego $(z_h,p)_H$.
 Odsyłamy do rozdziału~\ref{chap:pde20}.
 Wyrazy przestrzenne znoszą się
@@ -768,9 +936,63 @@ Rozwinięcie kwadratów w funkcjonale daje
  \end{aligned}
 \]
 Reszta jest $O(\|h\|_{L^2(Q)}^2)$ z oszacowania
-operatora stanu. Podstawiając wykazaną tożsamość
+operatora stanu. Podstawiając wykazaną identyczność
 do części liniowej, otrzymujemy pochodną Frécheta
 z tezy.
+\end{proof}
+
+\begin{twierdzenie}[Paraboliczne sterowanie z kosztem końcowym]
+\label{thm:pde32-terminal-opt}
+W założeniach Stwierdzenia~\ref{prop:pde32-heat-adjoint}
+niech dodatkowo $y_T\in H$, $\beta\ge0$, i niech
+$C$ będzie niepustym domkniętym wypukłym podzbiorem
+$L^2(Q)$, $Q=(0,T)\times\Omega$. Problem minimalizacji
+\[
+ J(v)=\mathcal J_T(v)+\tfrac\beta2\|y(v)(T)-y_T\|_H^2,
+ \qquad v\in C,
+\]
+ma dokładnie jeden minimizator $\bar v$.
+Jest on scharakteryzowany przez
+$\bar v=P_C(-p/\alpha)$, gdzie
+\[
+ -p_t-\Delta p=y(\bar v)-y_d,\qquad
+ p|_{\partial\Omega}=0,\qquad
+ p(T)=\beta(y(\bar v)(T)-y_T).
+\]
+\end{twierdzenie}
+\begin{proof}
+Dla różnicy stanów $z_h$ ze Stwierdzenia
+~\ref{prop:pde32-heat-adjoint} oszacowanie energetyczne
+daje także $\sup_{0\le t\le T}\|z_h(t)\|_H
+\le C_P\|h\|_{L^2(Q)}$. Zatem zarówno odwzorowanie stanu
+w $L^2(Q)$, jak i odwzorowanie stanu końcowego w $H$
+są ciągłe i afiniczne. Funkcjonał $J$ jest koercywny
+dzięki $\alpha>0$, słabo dolnie półciągły
+i ściśle wypukły; domkniętość słaba $C$ i
+refleksywność $L^2(Q)$ dają istnienie minimum,
+a ścisła wypukłość jednoznaczność.
+
+Dla dowolnego $v$ konstruujemy $p$ przez odwrócenie
+czasu w zwykłym równaniu ciepła z początkowym
+stanem $\beta(y(v)(T)-y_T)$; rozwiązanie należy
+do przestrzeni $W$ z poprzedniego dowodu.
+Całkowanie przez części w trójce Gelfanda daje
+\[
+ \int_0^T(h,p)_H\,\mathrm d\lambda_1(t)
+ =\int_0^T(y(v)-y_d,z_h)_H\,\mathrm d\lambda_1(t)
+   +(z_h(T),p(T))_H,
+\]
+bo $z_h(0)=0$.
+Rozwinięcia kwadratów i oszacowanie liniowych operatorów
+stanu identyfikują to z pochodną części kosztu zależnej
+od stanu, a dodanie $\alpha(v,h)_{L^2(Q)}$ daje
+$J'(v)h=(p+\alpha v,h)_{L^2(Q)}$.
+Jak w Twierdzeniu~\ref{thm:pde32-adjoint},
+nierówność wariacyjna dla wszystkich elementów $C$
+jest konieczna przez wypukłość zbioru i wystarczająca
+przez wypukłość kosztu (jego reszta kwadratowa
+jest nieujemna). Charakterystyka rzutu metrycznego
+daje dokładnie warunek z tezy.
 \end{proof}
 
 \section{Odtwarzanie współczynnika i granice identyfikowalności}
@@ -926,6 +1148,266 @@ funkcji $y$ nie wyznacza $a$ bez odpowiedniego pobudzenia.
 To nie jest wada regularyzacji, lecz strukturalny brak informacji.
 \end{kontrprzyklad}
 
+\begin{twierdzenie}[Jednowymiarowa identyfikacja dyfuzji ze źródła dodatniego]
+\label{thm:pde32-ident1d}
+Niech $a\in L^\infty(0,L)$, $0<\lambda\le a\le\Lambda$,
+$L>0$. Niech $y\in H_0^1(0,L)$ rozwiązuje
+$-(ay')'=1$ na $(0,L)$. Z pełnej obserwacji $y$
+można jednoznacznie odtworzyć $a$ prawie wszędzie.
+Dokładnie, jeśli $x_*$ jest jedynym punktem maksimum
+ciągłego reprezentanta $y$, to
+$a(x)=(x_*-x)/y'(x)$ prawie wszędzie poza $x_*$.
+\end{twierdzenie}
+\begin{proof}
+Równanie dystrybucyjne daje $ay'=C-x$ prawie wszędzie
+dla pewnej stałej $C$.
+Z absolutnej ciągłości $y$ i warunków brzegowych
+otrzymujemy
+$0=\int_0^L(C-x)a(x)^{-1}\,\mathrm d\lambda_1(x)$.
+Ponieważ $a^{-1}>0$ prawie wszędzie, stała $C$ jest
+ważoną średnią $x$ na $(0,L)$ i należy do $(0,L)$.
+Pochodna $y'$ jest dodatnia prawie wszędzie na
+$(0,C)$ i ujemna prawie wszędzie na $(C,L)$.
+Absolutna ciągłość daje ścisłą monotoniczność
+na obu przedziałach, więc jedyne maksimum
+wypada w $x_*=C$. Zatem $y'$ nie znika prawie
+wszędzie poza $x_*$, a podany wzór wynika z równania.
+Zbiór jednoelementowy ma miarę zero, dlatego
+odtwarzamy klasę $L^\infty$ jednoznacznie.
+Nie twierdzimy, że dzielenie przez pochodną
+w pobliżu $x_*$ jest stabilne w obecności szumu.
+\end{proof}
+
+\subsection{Regularyzowany nieliniowy problem współczynnika}
+\begin{twierdzenie}[Istnienie minimizatora przy regularyzacji współczynnika]
+\label{thm:pde32-coeff-min}
+Niech $\Omega$ będzie ograniczonym obszarem Lipschitzowskim,
+$0<\lambda<\Lambda$, $f\in H^{-1}(\Omega)$,
+$y_d\in L^2(\Omega)$, $a_0\in H^1(\Omega)$ i $\alpha>0$.
+Dla $a\in K=\{a\in H^1(\Omega):\lambda\le a\le\Lambda
+\text{ prawie wszędzie}\}$ niech $y(a)$ oznacza jedyne
+rozwiązanie słabe $-\diver(a\nabla y)=f$ w $H_0^1(\Omega)$.
+Problem
+\[
+ \min_{a\in K}\left[
+ \tfrac12\|y(a)-y_d\|_2^2+
+ \tfrac\alpha2\|a-a_0\|_{H^1(\Omega)}^2\right]
+\]
+ma co najmniej jeden minimizator. Nie wnioskujemy o jego
+jednoznaczności. Każdy minimizator $\bar a$ spełnia
+dla $b\in K$ nierówność
+\[
+ -\int_\Omega(b-\bar a)\nabla y(\bar a)\cdot\nabla p
+ \,\mathrm d\lambda_d(x)
+ +\alpha(\bar a-a_0,b-\bar a)_{H^1}\ge0,
+\]
+gdzie $p$ jest stanem sprzężonym z
+Stwierdzenia~\ref{prop:pde32-coeff-gradient}.
+\end{twierdzenie}
+\begin{proof}
+Zbiór $K$ jest niepusty (zawiera stałą $\lambda$)
+i wypukły. Ciąg minimalizujący $(a_n)$ jest ograniczony
+w $H^1$ dzięki składnikowi regularyzacyjnemu.
+Wydzielamy podciąg słabo zbieżny w $H^1$,
+silnie zbieżny w $L^2$ przez twierdzenie Rellicha,
+oraz zbieżny prawie wszędzie do $a$.
+Ograniczenia punktowe przechodzą do granicy, więc $a\in K$.
+
+Pokażemy silną zbieżność stanów $y(a_n)\to y(a)$
+w $H_0^1$, mimo że nie zakładamy zbieżności
+w $L^\infty$. Odejmując równania i testując przez
+$w_n=y(a_n)-y(a)$, otrzymujemy
+\[
+ \lambda\|\nabla w_n\|_2^2
+ \le\left|\int_\Omega(a-a_n)\nabla y(a)\cdot\nabla w_n
+ \,\mathrm d\lambda_d(x)\right|
+ \le\|(a-a_n)\nabla y(a)\|_2\|\nabla w_n\|_2.
+\]
+Pierwszy czynnik po prawej dąży do zera przez
+zbieżność prawie wszędzie $a_n$, ograniczenie
+$|a-a_n|\le2\Lambda$ i całkowalność
+$|\nabla y(a)|^2$. Daje to silną zbieżność.
+Pierwszy składnik kosztu jest więc zbieżny,
+a drugi słabo półciągły z dołu w $H^1$.
+Zatem $a$ minimalizuje koszt.
+
+Dla dowolnego $b\in K$ kierunek $h=b-\bar a$
+należy do $H^1\cap L^\infty$, a odcinek
+$\bar a+th$ dla $0\le t\le1$ jest dopuszczalny.
+Różniczkujemy koszt od prawej w $t=0$.
+Pochodna części zależnej od stanu jest dana przez
+Stwierdzenie~\ref{prop:pde32-coeff-gradient},
+drugi człon różniczkujemy w normie $H^1$.
+Minimum daje żądaną nierówność.
+Nie jest ona na ogół warunkiem wystarczającym
+wobec nieliniowej zależności $y(a)$ od $a$.
+\end{proof}
+
+\begin{twierdzenie}[Analityczność odwzorowania stanu i druga pochodna kosztu]
+\label{thm:pde32-coeff-analytic}
+Na otwartym zbiorze współczynników
+$\{a\in L^\infty(\Omega):\operatorname*{ess\,inf}a>0\}$
+odwzorowanie $a\mapsto y(a)\in H_0^1(\Omega)$
+jest rzeczywiście analityczne. Oznaczmy
+$z_h=y'(a)h$ oraz $A_a:V\to V'$,
+$\langle A_a y,v\rangle=\int_\Omega a\nabla y\cdot\nabla v\,
+\mathrm d\lambda_d(x)$, gdzie $V=H_0^1(\Omega)$.
+Wówczas dla $h,k\in L^\infty(\Omega)$
+druga pochodna $z_{h,k}=y''(a)(h,k)$ spełnia
+\[
+ A_a z_{h,k}=-A_h z_k-A_k z_h.
+\]
+Dla kosztu $\mathcal F(a)=\tfrac12\|y(a)-y_d\|_2^2$ zachodzi
+\[
+ \mathcal F''(a)(h,k)
+ =(z_h,z_k)_2-
+ \int_\Omega(h\nabla z_k+k\nabla z_h)\cdot\nabla p
+ \,\mathrm d\lambda_d(x).
+\]
+\end{twierdzenie}
+\begin{proof}
+Dla ustalonego $a$ z istotnym kresem dolnym $\lambda>0$
+mamy $\|A_a^{-1}\|_{V'\to V}\le1/\lambda$
+oraz $\|A_h\|_{V\to V'}\le\|h\|_\infty$.
+Jeżeli $\|h\|_\infty<\lambda$, to
+$\|A_a^{-1}A_h\|<1$. Z szeregu Neumanna
+\[
+ y(a+h)=(I+A_a^{-1}A_h)^{-1}y(a)
+ =\sum_{j=0}^\infty(-A_a^{-1}A_h)^j y(a).
+\]
+Każdy składnik jest ciągłym jednorodnym
+wielomianem stopnia $j$ względem $h$, a szereg
+zbiega jednostajnie w mniejszej kuli
+$\|h\|_\infty\le r<\lambda$.
+Jest to definicyjna analityczność rzeczywista.
+Różniczkujemy dwa razy równanie $A_a y(a)=f$:
+pierwsza pochodna daje $A_a z_h=-A_h y(a)$,
+a druga $A_a z_{h,k}=-A_k z_h-A_h z_k$.
+Z reguły iloczynu i łańcuchowej dostajemy
+$\mathcal F''(a)(h,k)=(z_h,z_k)_2+
+(y(a)-y_d,z_{h,k})_2$.
+Z definicji stanu sprzężonego drugi składnik
+jest równy $\langle A_a z_{h,k},p\rangle$,
+gdyż $A_a$ jest symetryczny.
+Podstawiając równanie dla $z_{h,k}$, otrzymujemy wzór.
+Wszystkie całki są określone dzięki
+ograniczoności $h,k$ i kwadratowej całkowalności gradientów.
+\end{proof}
+
+\subsection{Odwzorowanie Dirichleta--Neumanna}
+\begin{twierdzenie}[Identyczność Alessandriniego i monotoniczność danych brzegowych]
+\label{thm:pde32-dn}
+Niech $\Omega$ będzie ograniczonym obszarem Lipschitzowskim,
+$a\in L^\infty(\Omega)$, $0<\lambda\le a\le\Lambda$.
+Wprowadzamy przestrzeń danych brzegowych
+$X=H^1(\Omega)/H_0^1(\Omega)$ z normą ilorazową.
+Dla $g\in X$ niech $u_a^g\in H^1(\Omega)$ będzie
+jedyną funkcją o klasie $g$ spełniającą
+$\int_\Omega a\nabla u_a^g\cdot\nabla v\,
+\mathrm d\lambda_d(x)=0$ dla każdego $v\in H_0^1(\Omega)$.
+Definiujemy odwzorowanie Dirichleta--Neumanna
+$\Lambda_a:X\to X'$ przez
+\[
+ \langle\Lambda_a g,h\rangle
+ =\int_\Omega a\nabla u_a^g\cdot\nabla H\,
+ \mathrm d\lambda_d(x),\qquad [H]=h.
+\]
+Jest ono ograniczone, symetryczne i dodatnio półokreślone.
+Dla dwóch współczynników $a,b$ powyższego typu
+oraz dowolnych $g,h\in X$ zachodzi
+\[
+ \langle(\Lambda_a-\Lambda_b)g,h\rangle
+ =\int_\Omega(a-b)\nabla u_a^g\cdot\nabla u_b^h
+ \,\mathrm d\lambda_d(x).
+\]
+Jeżeli $a\ge b$ prawie wszędzie, to
+$\langle(\Lambda_a-\Lambda_b)g,g\rangle\ge0$
+dla wszystkich $g\in X$.
+Odwzorowanie $a\mapsto\Lambda_a$ jest różniczkowalne
+w normie operatorowej $\mathcal L(X,X')$, a dla
+$k\in L^\infty(\Omega)$ pochodna spełnia
+\[
+ \langle\Lambda'_a[k]g,h\rangle
+ =\int_\Omega k\nabla u_a^g\cdot\nabla u_a^h
+ \,\mathrm d\lambda_d(x).
+\]
+\end{twierdzenie}
+\begin{proof}
+Dla reprezentanta $G\in H^1$ klasy $g$ rozwiązujemy
+w $V$ równanie
+$\int_\Omega a\nabla z\cdot\nabla v\,\mathrm d\lambda_d(x)
+=-\int_\Omega a\nabla G\cdot\nabla v\,\mathrm d\lambda_d(x)$,
+z twierdzenia Laxa--Milgrama.
+Funkcja $u=G+z$ spełnia równanie i ma klasę $g$.
+Dwie takie funkcje różnią się o element $V$;
+testując równanie różnicy przez ten element,
+otrzymujemy równość zera z koercywności.
+Dlatego rozwiązanie nie zależy od reprezentanta.
+Oszacowanie $\|z\|_V\le(\Lambda/\lambda)\|\nabla G\|_2$
+oraz nierówność Poincarégo dają
+$\|u_a^g\|_{H^1}\le C\|G\|_{H^1}$.
+Biorąc infimum po wszystkich reprezentantach, dostajemy
+ograniczoność mapy stanu względem normy $X$.
+Liniowość wynika z jednoznaczności.
+
+W definicji $\Lambda_a$ różnica dwóch reprezentantów
+$H$ tej samej klasy należy do $V$, więc z równania
+dla $u_a^g$ całka się nie zmienia.
+Z oszacowania stanu i wzięcia infimum po $H$
+wynika ograniczoność $\Lambda_a:X\to X'$.
+Wybierając $H=u_a^h$, z symetrii całki dostajemy
+symetrię operatora, a dla $h=g$ nieujemność energii.
+
+Dla pierwszej całki w różnicy odwzorowań wybieramy
+$H=u_b^h$. Dla drugiej
+$\int_\Omega b\nabla u_b^g\cdot\nabla u_b^h\,
+\mathrm d\lambda_d(x)$ możemy zastąpić $u_b^g$
+przez $u_a^g$, bo ich różnica należy do $V$ i
+$u_b^h$ spełnia równanie. Odejmowanie daje identyczność.
+Funkcja $u_a^g$ minimalizuje energię
+$\int_\Omega a|\nabla u|^2\,\mathrm d\lambda_d(x)$
+w klasie $g$, ponieważ każdy inny reprezentant jest
+jej sumą z elementem $V$, a składnik mieszany
+znika przez równanie. Zatem dla $a\ge b$
+\[
+ \langle\Lambda_a g,g\rangle
+ =\int_\Omega a|\nabla u_a^g|^2\,\mathrm d\lambda_d(x)
+ \ge\int_\Omega b|\nabla u_a^g|^2\,\mathrm d\lambda_d(x)
+ \ge\langle\Lambda_b g,g\rangle.
+\]
+
+Dla $\|k\|_\infty\le\lambda/2$, z odjęcia równań
+i testowania różnicą rozwiązań (które mają tę samą
+klasę brzegową) dostajemy
+$\|u_{a+k}^g-u_a^g\|_V\le C\|k\|_\infty\|g\|_X$.
+Stosując identyczność z $a+k$ zamiast $a$ i $a$
+zamiast $b$, otrzymujemy
+\[
+ \langle(\Lambda_{a+k}-\Lambda_a)g,h\rangle
+ =\int_\Omega k\nabla u_{a+k}^g\cdot\nabla u_a^h
+ \,\mathrm d\lambda_d(x).
+\]
+Po zastąpieniu $u_{a+k}^g$ przez $u_a^g$ błąd jest
+nie większy niż $C\|k\|_\infty^2\|g\|_X\|h\|_X$.
+Część liniowa jest ograniczona w normie
+$L^\infty\to\mathcal L(X,X')$, więc oszacowanie
+jest dokładnie warunkiem różniczkowalności Frécheta.
+\end{proof}
+\begin{przyklad}[Stała przewodność i brak ogólnego wniosku o identyfikacji]
+Jeśli $a$ jest dodatnią stałą, to dla danych brzegowych
+$g=[x_1]$ rozwiązanie $u_a^g=x_1$ jest harmoniczne
+(z całkowania pochodnej funkcji testowej).
+Zatem
+$\langle\Lambda_a g,g\rangle=a\lambda_d(\Omega)$,
+co identyfikuje nieznaną stałą przy jednym takim pomiarze.
+Dla ogólnego mierzalnego współczynnika identyczność
+Alessandriniego sama nie dowodzi jednoznaczności
+odtworzenia z danych brzegowych; wymagałoby to
+dodatkowej informacji o iloczynach gradientów
+rozwiązań. Nie utożsamiamy monotoniczności z pełnym
+twierdzeniem o problemie Calderóna.
+\end{przyklad}
+
 \section{Sterowanie modalne i osiągalność stanów równania ciepła}
 \begin{twierdzenie}[Dokładny koszt sterowania pojedynczego modu]
 \label{thm:pde32-gramian}
@@ -994,7 +1476,7 @@ Minimalny kwadrat normy sterowania jest równy tej
 sumie i jest osiągany przez dokładnie jedno sterowanie.
 \end{twierdzenie}
 \begin{proof}
-Dla $h_k(t)=(h(t),e_k)_{L^2(\Omega)}$ tożsamość
+Dla $h_k(t)=(h(t),e_k)_{L^2(\Omega)}$ identyczność
 Parsevala i twierdzenie Tonellego dają
 \[
  \|h\|_{L^2((0,T)\times\Omega)}^2
@@ -1023,14 +1505,14 @@ Każdy współczynnik końcowy tego rozwiązania
 jest równy $a_k$ z twierdzenia o pojedynczym
 modzie. Zupełność bazy daje $y(T)=a$ w $L^2$.
 Norma $h^*$ osiąga dolne ograniczenie.
-Jednoznaczność wynika z tożsamości
+Jednoznaczność wynika z identyczności
 \[
  \|h\|_{L^2((0,T)\times\Omega)}^2
  =\|h^*\|_{L^2((0,T)\times\Omega)}^2+
  \|h-h^*\|_{L^2((0,T)\times\Omega)}^2
 \]
 dla każdego sterowania osiągającego $a$,
-otrzymanej przez zsumowanie tożsamości
+otrzymanej przez zsumowanie identyczności
 dla poszczególnych modów.
 \end{proof}
 \begin{uwaga}[Zasięg twierdzenia o sterowalności]
@@ -1063,8 +1545,7 @@ $a_{k_j}=1/j$, a pozostałe równe zero, dostajemy
 $a\in L^2$ oraz $\sum_k\lambda_k|a_k|^2=\infty$.
 Dowodzi to sterowalności przybliżonej, ale nie
 dokładnej w $L^2$ dla opisanego operatora sterowania.
-Nie rozstrzyga to sterowalności przy sterowaniu
-ograniczonym do właściwego podobszaru.
+Nie rozstrzyga to sterowalności przy sterowaniu ograniczonym do właściwego podobszaru; poniżej podamy wyniki dla tej sytuacji.
 \end{uwaga}
 
 \begin{wniosek}[Sterowalność do zera przy sterowaniu na całym obszarze]
@@ -1094,7 +1575,7 @@ początkowego. Koszt modalny spełnia
  \le\frac{|u_{0,k}|^2}{T},
 \]
 gdzie użyliśmy nierówności $e^r-1\ge r$ dla $r\ge0$.
-Sumowanie i tożsamość Parsevala dają skończony
+Sumowanie i identyczność Parsevala dają skończony
 koszt nie większy niż $T^{-1}\|u_0\|_2^2$.
 Istnienie i jednoznaczność sterowania o najmniejszej
 normie wynikają teraz z twierdzenia
@@ -1104,6 +1585,282 @@ swobodna ewolucja cieplna wygładza stan początkowy,
 a do zera trzeba skompensować jedynie ten wygładzony
 stan.
 \end{proof}
+
+\subsection{Dualność osiągalności i obserwowalności}
+\begin{twierdzenie}[Kryterium dualne sterowalności do zera]
+\label{thm:pde32-hum}
+Niech $H,Z$ będą rzeczywistymi przestrzeniami Hilberta,
+$L:Z\to H$ operatorem końcowego stanu ze sterowania,
+a $S:H\to H$ operatorem swobodnej ewolucji
+od chwili początkowej do końcowej. Dla $C\ge0$
+następujące warunki są równoważne:
+\begin{enumerate}
+ \item dla każdego $y_0\in H$ istnieje $h\in Z$ z
+ $Lh=-Sy_0$ i $\|h\|_Z\le C\|y_0\|_H$;
+ \item dla każdego $p\in H$ zachodzi
+ $\|S^*p\|_H\le C\|L^*p\|_Z$.
+\end{enumerate}
+Minimalne sterowanie w punkcie pierwszym jest
+jednoznaczne, należy do $\overline{\operatorname{Ran}L^*}$,
+a jego norma jest nie większa niż podana stała.
+Ponadto sterowalność przybliżona ze stanu zero
+($\overline{\operatorname{Ran}L}=H$) jest równoważna
+$\ker L^*=\{0\}$.
+\end{twierdzenie}
+\begin{proof}
+Dla dopuszczalnego $h$ mamy
+$|(y_0,S^*p)_H|=|(h,L^*p)_Z|
+\le C\|y_0\|_H\|L^*p\|_Z$.
+Biorąc supremum po kuli jednostkowej $y_0$, dostajemy
+drugą własność.
+Odwrotnie, dla $y_0\in H$ definiujemy na
+$\operatorname{Ran}L^*$ funkcjonał
+$\ell(L^*p)=-(Sy_0,p)_H$.
+Warunek obserwowalności zapewnia poprawność:
+$L^*p=0$ implikuje $(Sy_0,p)=0$, oraz ograniczoność
+$|\ell(L^*p)|\le C\|y_0\|\|L^*p\|$.
+Przedłużamy jednoznacznie przez ciągłość na
+$\overline{\operatorname{Ran}L^*}$.
+Twierdzenie Riesza o reprezentacji funkcjonału
+daje dokładnie jeden $h_*$ w tej podprzestrzeni
+z $\ell(z)=(h_*,z)_Z$, $\|h_*\|\le C\|y_0\|$.
+Dla każdego $p$ mamy
+$(Lh_*,p)=(h_*,L^*p)=-(Sy_0,p)$,
+więc $Lh_*=-Sy_0$.
+Każdy inny dopuszczalny element różni się
+o element $\ker L=(\operatorname{Ran}L^*)^\perp$,
+więc twierdzenie Pitagorasa daje minimalność i
+jednoznaczność. Na koniec
+$(\operatorname{Ran}L)^\perp=\ker L^*$
+wynika bezpośrednio z definicji operatora sprzężonego,
+co dowodzi równoważności przybliżonej osiągalności.
+\end{proof}
+
+\begin{twierdzenie}[Przybliżona sterowalność ciepła z otwartego podobszaru]
+\label{thm:pde32-subdomain-approx}
+Niech $\Omega$ będzie spójnym ograniczonym obszarem
+Lipschitzowskim, a $\omega\subset\Omega$ niepustym otwartym
+podzbiorem. Niech $T>0$. Równanie ciepła z jednorodnym
+warunkiem Dirichleta, sterowane przez funkcję
+$h\in L^2((0,T)\times\omega)$ przedłużoną przez zero
+poza $\omega$, jest przybliżenie sterowalne w $L^2(\Omega)$
+w chwili $T$: zbiór stanów osiągalnych z dowolnego
+ustalonego stanu początkowego jest gęsty.
+\end{twierdzenie}
+\begin{proof}
+Niech $A=-\Delta_D$, $H=L^2(\Omega)$, a operator
+$B:L^2(\omega)\to H$ będzie przedłużeniem przez zero,
+więc $B^*$ jest ograniczeniem.
+Operator końcowy ze stanu zero jest dany wzorem
+$Lh=\int_0^T e^{-(T-t)A}Bh(t)\,\mathrm d\lambda_1(t)$,
+co wynika z rozwiązania modalnego jak w
+Twierdzeniu~\ref{thm:pde32-reachable}.
+Całka Bochnera jest dobrze określona, ponieważ
+półgrupa jest kontraktywna, a $h\in L^2$ także
+jest całkowalne w czasie. Z samosprzężoności
+półgrupy wynika
+$(L^*p)(t)=B^*e^{-(T-t)A}p$.
+Z Twierdzenia~\ref{thm:pde32-hum} wystarczy wykazać
+$L^*p=0\Longrightarrow p=0$.
+
+Niech $L^*p=0$. Dla każdego $q\in L^2(\omega)$
+funkcja
+\[
+ F_q(s)=(e^{-sA}p,Bq)_H
+ =\sum_k e^{-s\lambda_k}(p,e_k)_H(Bq,e_k)_H
+\]
+znika dla prawie każdego $s\in(0,T)$, a z ciągłości
+dla wszystkich takich $s$.
+Jest rzeczywiście analityczna na $(0,\infty)$:
+dla $s_0>0$ i $|s-s_0|<s_0/2$ rozwijamy
+$e^{-(s-s_0)\lambda_k}$ w szereg potęgowy.
+Suma całkowitych modułów jest ograniczona przez
+$\sum_k |(p,e_k)(Bq,e_k)|e^{-s_0\lambda_k/2}
+\le\|p\|\|Bq\|$ z nierówności Cauchy'ego--Schwarza.
+Możemy więc sumować wyrazy w dowolnej kolejności,
+co daje zbieżny szereg potęgowy.
+Z zasady identyczności dla funkcji rzeczywiście
+analitycznych na spójnym przedziale $F_q(s)=0$
+dla wszystkich $s>0$ i wszystkich $q$, czyli
+$B^*e^{-sA}p=0$ dla wszystkich $s>0$.
+
+Niech $\Lambda_1<\Lambda_2<\cdots$ będą różnymi
+wartościami własnymi, a $P_j$ rzutami na odpowiadające
+im przestrzenie własne (skończenie wymiarowe).
+Mnożąc powyższe równanie przez $e^{s\Lambda_1}$
+i przechodząc z $s\to\infty$ w $H$ przed ograniczeniem,
+otrzymujemy $B^*P_1p=0$: ogon zbiega do zera przez
+oszacowanie $e^{-s(\Lambda_2-\Lambda_1)}\|p\|$.
+Każdy wektor $w=P_jp$ spełnia $-\Delta w=\Lambda_j w$
+w sensie dystrybucji. Funkcja
+$W(x,z)=e^{\sqrt{\Lambda_j}z}w(x)$ jest harmoniczna
+dystrybucyjnie na $\Omega\times\R$.
+Z lematu Weyla~\ref{thm:pde7-weyl} i
+Twierdzenia~\ref{thm:pde3-analytic} ma gładkiego
+rzeczywiście analitycznego reprezentanta;
+jeżeli $w$ znika na $\omega$ prawie wszędzie,
+to $W$ znika na otwartym $\omega\times\R$.
+Z zasady identyczności na spójnym $\Omega\times\R$
+wynika $W=0$, a więc $w=0$.
+W szczególności $P_1p=0$. Indukcyjnie mnożymy
+przez $e^{s\Lambda_j}$ po wyeliminowaniu
+wcześniejszych przestrzeni własnych, otrzymując
+$P_jp=0$ dla wszystkich $j$. Zupełność widmowa daje $p=0$.
+Zatem $\operatorname{Ran}L$ jest gęsty.
+Dla niezerowego stanu początkowego osiągalne stany
+to translacja tego zbioru o stan swobodny, co
+zachowuje gęstość.
+\end{proof}
+\begin{uwaga}
+Dowód daje jednoznaczność obserwacji, a nie ilościową
+nierówność obserwowalności z
+Twierdzenia~\ref{thm:pde32-hum}. Nie wnioskujemy z niego sterowalności do zera ani kosztu takiego sterowania. W wymiarze jeden pokażemy osobno nierówność ilościową.
+\end{uwaga}
+
+\subsection{Ilościowa obserwowalność na podprzedziale}
+\begin{lemat}[Nierówność spektralna na przedziale]
+\label{lem:pde32-spectral1d}
+Niech $I=(0,L)$ i $J\Subset I$ będzie niepustym otwartym
+podprzedziałem. Dla $N\ge1$ i
+$v(x)=\sum_{k=1}^N a_k\sin(k\pi x/L)$ zachodzi
+\[
+ \|v\|_{L^2(I)}\le C\exp(CN^{3/2})\|v\|_{L^2(J)},
+\]
+ze stałą zależną od $L,J$, nie od $N$ i współczynników.
+\end{lemat}
+\begin{proof}
+Przez skalowanie redukujemy do $I=(0,\pi)$.
+Oznaczmy długość $J$ przez $\ell>0$.
+Dla $z=e^{ix}$ funkcja $z^Nv(x)$ jest ograniczeniem
+wielomianu $P(z)$ stopnia co najwyżej $2N$, gdyż
+$\sin(kx)=(z^k-z^{-k})/(2i)$.
+Dzielimy $J$ na $4N+2$ przedziałów równych długości
+$h=\ell/(4N+2)$ i wybieramy co drugi z nich.
+W każdym z $2N+1$ wybranych przedziałów istnieje punkt
+$x_j$ taki, że $|v(x_j)|\le h^{-1/2}\|v\|_{L^2(J)}$,
+bo w przeciwnym razie całka kwadratu na tym
+przedziale przekraczałaby całkę po $J$.
+Punkty są oddalone o co najmniej $h$.
+Dla $z_j=e^{ix_j}$ mamy
+$|z_j-z_i|=2|\sin((x_j-x_i)/2)|\ge 2h/\pi$
+(długość różnicy jest mniejsza niż $\pi$).
+Wzór interpolacyjny Lagrange'a
+\[
+ P(z)=\sum_{j=0}^{2N}P(z_j)
+ \prod_{i\ne j}\frac{z-z_i}{z_j-z_i}
+\]
+wynika z tego, że obie strony mają stopień co najwyżej
+$2N$ i tę samą wartość w $2N+1$ różnych punktach.
+Dla $|z|=1$ licznik każdego czynnika nie przekracza $2$,
+a mianownik jest nie mniejszy niż $2h/\pi$.
+Ponieważ $|P(z_j)|=|v(x_j)|$, otrzymujemy
+$\sup_I|v|\le(2N+1)h^{-1/2}(\pi/h)^{2N}\|v\|_{L^2(J)}$.
+Mnożąc przez $\sqrt\pi$ i używając
+$N\log(N+1)\le C N^{3/2}$ dla $N\ge1$,
+otrzymujemy żądane oszacowanie.
+\end{proof}
+
+\begin{twierdzenie}[Sterowalność do zera ciepła z podprzedziału]
+\label{thm:pde32-null1d}
+Niech $I=(0,L)$, $J\subset I$ będzie niepustym otwartym
+podprzedziałem, a $A=-\Delta_D$. Dla każdego $T>0$
+istnieje stała $C_T<\infty$ taka, że dla $p\in L^2(I)$
+\[
+ \|e^{-TA}p\|_{L^2(I)}^2
+ \le C_T\int_0^T\|e^{-tA}p\|_{L^2(J)}^2\,\mathrm d\lambda_1(t).
+\]
+W szczególności równanie ciepła z jednorodnym
+warunkiem Dirichleta jest sterowalne do zera
+przez sterowanie z $L^2((0,T)\times J)$, o normie
+nie większej niż $C_T^{1/2}\|y_0\|_{L^2(I)}$.
+\end{twierdzenie}
+\begin{proof}
+Wybieramy mniejszy podprzedział o zwartym domknięciu
+wewnątrz $J$, więc Lemat~\ref{lem:pde32-spectral1d}
+obowiązuje dla normy na $J$. Niech $H=L^2(I)$,
+$z(t)=e^{-tA}p$, $P_N$ będzie rzutem na pierwsze $N$
+funkcji własnych sinusowych (wartości własne
+$\lambda_k=(k\pi/L)^2$).
+Dla $0\le a<b\le T$, $\ell=b-a$ oraz
+$t\in[a+\ell/2,b]$ mamy
+\[
+ \begin{aligned}
+ \|z(b)\|_H
+ &\le\|z(t)\|_H\le\|P_N z(t)\|_H+\|(I-P_N)z(t)\|_H\\
+ &\le C_N\|z(t)\|_{L^2(J)}
+    +(1+C_N)e^{-\lambda_{N+1}\ell/2}\|z(a)\|_H,
+ \end{aligned}
+\]
+gdzie $C_N=C\exp(CN^{3/2})$.
+Pierwsza nierówność wynika z kontraktywności półgrupy,
+a ostatnia z nierówności spektralnej, ograniczenia
+do $J$ oraz zaniku wysokich modów po czasie co najmniej
+$\ell/2$. Podnosząc do kwadratu i całkując po $t$
+na ostatniej połowie przedziału, dostajemy
+\[
+ \|z(b)\|_H^2
+ \le\frac{4C_N^2}{\ell}\int_a^b\|z(t)\|_{L^2(J)}^2
+                  \,\mathrm d\lambda_1(t)
+    +2(1+C_N)^2e^{-\lambda_{N+1}\ell}\|z(a)\|_H^2.
+\]
+Niech chwilowo $\ell\le1$ i wybierzmy
+$N=\lceil M\ell^{-2}\rceil$, $M\ge1$.
+Ponieważ $N\le(M+1)\ell^{-2}$,
+istnieje $c_1>0$ niezależne od $M,\ell$ takie, że
+$4C_N^2/\ell\le\exp(c_1(M+1)^{3/2}\ell^{-3})$.
+Analogicznie drugi współczynnik jest nie większy
+niż $\exp((c_2(M+1)^{3/2}-c_3M^2)\ell^{-3})$
+z $c_3=(\pi/L)^2>0$.
+Wybierając raz na zawsze dostatecznie duże $M$,
+możemy zapewnić $B\ge 8D>0$, gdzie
+$D=c_1(M+1)^{3/2}$,
+$B=c_3M^2-c_2(M+1)^{3/2}$.
+Mamy zatem dla $\ell\le1$
+\begin{equation}\label{eq:pde32-observe-step}
+ \|z(b)\|_H^2\le e^{D\ell^{-3}}
+ \int_a^b\|z(t)\|_{L^2(J)}^2\,\mathrm d\lambda_1(t)
+ +e^{-B\ell^{-3}}\|z(a)\|_H^2.
+\end{equation}
+
+Bierzemy $T_0=\min(T,1)$, $t_j=T_0/2^j$ i
+$\ell_j=t_j-t_{j+1}=T_0/2^{j+1}$. Stosujemy
+~\eqref{eq:pde32-observe-step} z $a=t_{j+1}$, $b=t_j$
+i iterujemy od $j=0$ do $j=n$. Otrzymujemy
+\[
+ \begin{aligned}
+ \|z(T_0)\|_H^2
+ &\le\sum_{j=0}^{n}e^{D\ell_j^{-3}-B\sum_{i<j}\ell_i^{-3}}
+ \int_{t_{j+1}}^{t_j}\|z(t)\|_{L^2(J)}^2
+ \,\mathrm d\lambda_1(t)\\
+ &\quad+e^{-B\sum_{i=0}^n\ell_i^{-3}}\|z(t_{n+1})\|_H^2.
+ \end{aligned}
+\]
+Dla $j\ge1$ mamy $\ell_j^{-3}=8\ell_{j-1}^{-3}$,
+więc wykładnik przy całce nie przekracza zera
+z $B\ge8D$. Dla $j=0$ współczynnik jest
+$e^{D\ell_0^{-3}}$. Ostatni człon dąży do zera,
+gdyż $\|z(t_{n+1})\|\le\|p\|$ i suma wykładników
+dąży do nieskończoności.
+Z przeliczalnej addytywności całek nieujemnych
+otrzymujemy nierówność dla $T_0$ ze stałą
+$e^{D(2/T_0)^3}$. Kontraktywność półgrupy daje
+$\|z(T)\|\le\|z(T_0)\|$, a prawa strona
+dla pełnego $T$ tylko rośnie. To dowodzi obserwowalności.
+Dla operatora końcowego $L$ z dowodu
+Twierdzenia~\ref{thm:pde32-subdomain-approx} oraz
+$S=e^{-TA}$ otrzymana nierówność jest dokładnie
+warunkiem drugim Twierdzenia~\ref{thm:pde32-hum}
+ze stałą $C_T^{1/2}$ po zamianie $t\mapsto T-t$.
+Stąd żądane sterowanie do zera.
+\end{proof}
+\begin{uwaga}
+Oszacowanie stałej dla małego czasu uzyskane tutaj
+jest celowo nieoptymalne. W wyższych wymiarach
+nierówność spektralna oraz obserwowalność
+na dowolnym podobszarze wymagają odrębnych
+argumentów; nie wynikają z interpolacji wielomianu
+na łuku jednowymiarowym.
+\end{uwaga}
 
 \section{Podsumowanie metod i ograniczeń}
 Regularyzacja stabilizuje problem odwrotny, lecz nie przywraca
@@ -1116,7 +1873,7 @@ Równanie sprzężone pozwala obliczyć pochodną
 kosztu bez rozwiązywania osobnego PDE dla każdego kierunku.
 Ogólna teoria identyfikacji współczynników z danych brzegowych
 (np. problem Calderóna), nierówności obserwowalności,
-sterowalność przy sterowaniu na właściwym podobszarze
+sterowalność do zera przy sterowaniu na właściwym podobszarze w wyższych wymiarach
 oraz problemy optymalizacji nieliniowych układów PDE
 wymagają dodatkowych metod. Wynik o osiągalności
 stanów końcowych dotyczy tutaj równania ciepła

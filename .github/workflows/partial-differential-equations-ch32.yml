@@ -28,6 +28,8 @@ jobs:
         env:
           CI_BEFORE: ${{ github.event.before }}
         run: python3 tools/validate_ci_request.py --workflow partial-differential-equations-ch32 --before "$CI_BEFORE" --head "$GITHUB_SHA" --fetch-missing
+      - name: Finite mathematical regressions
+        run: python3 tests/mathematical/partial_differential_equations/chapter-32/test_inverse_control.py
       - name: Check references and prepare standalone chapter
         run: |
           python3 - <<'PY'
@@ -40,7 +42,7 @@ jobs:
           assert len(labels) == len(set(labels)), "Duplicate labels"
           root = Path("chapters/pl/partial_differential_equations")
           dependencies = [p for p in root.glob("*.tex") if p.name[:2] in
-                          {"18", "20", "31"}]
+                          {"03", "07", "18", "20", "31"}]
           external = {}
           for target in dependencies:
               target_labels = re.findall(r"\\label\{([^}]+)\}", target.read_text(encoding="utf-8"))
