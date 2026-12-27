@@ -10,6 +10,22 @@ class PdfScopeTests(unittest.TestCase):
     def evidence(self,workflow,paths=(),unknown=()):
         return {b:{'paths':list(paths),'uncertainty':list(unknown),'aux_producers':[]}
                 for b in PDF_WORKFLOW_BOOKS[workflow]}
+    def test_active_af_chapter_workflow_and_regression_ownership(self):
+        from ci_scope_router import catalog, route
+        root = Path(__file__).resolve().parents[1]
+        books = catalog(root)
+        for suffix in ('09', '11', '26', '28'):
+            for path in (f'.github/workflows/functional-analysis-ch{suffix}.yml',
+                         f'tools/tests/test_functional_analysis_ch{suffix}.py'):
+                result = route(books, books, [path])
+                self.assertTrue(result['scope_resolved'])
+                self.assertEqual(result['books'], ['functional_analysis'])
+                self.assertEqual(result['compile_books'], [])
+                self.assertEqual(result['classification_reasons'][path],
+                                 'registered_af_chapter_regression')
+        self.assertFalse(route(books, books, ['.github/workflows/functional-analysis-ch99.yml'])['scope_resolved'])
+        self.assertFalse(route(books, books, ['tools/tests/test_functional_analysis_ch99.py'])['scope_resolved'])
+
     def test_measure_chapter_regression_input_ownership(self):
         from ci_scope_router import catalog, route
         root = Path(__file__).resolve().parents[1]

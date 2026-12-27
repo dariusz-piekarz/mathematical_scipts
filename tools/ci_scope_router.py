@@ -469,6 +469,15 @@ def route(before,after,changed,*,rtpc_validation_unchanged=False,alias_delta=Non
             # jobs before TeX; changing them is not itself a PDF dependency.
             full=True
             reasons[p]='registered_source_regression_input'
+        elif p in ({f'.github/workflows/functional-analysis-ch{n}.yml'
+                    for n in ('01','02','03','04','05','06','07','08','09','10','11','12','13','26','27','28')} |
+                   {f'tools/tests/test_functional_analysis_ch{n}.py'
+                    for n in ('01','02','03','04','05','06','07','08','09','10','11','12','13','26','27','28')}):
+            # Active standalone AF chapter workflow and exact regression
+            # inputs; these do not modify TeX. Historical migrated AF14–25
+            # and AF29–33 remain with their current owner rules below/above.
+            reference_test_books |= all_books & {'functional_analysis'}
+            reasons[p]='registered_af_chapter_regression'
         elif p in {f'tools/tests/test_measure_theory_ch{n}.py'
                    for n in ('16','17','18','19','22')}:
             # Existing source/finite-model suites executed by the ME global

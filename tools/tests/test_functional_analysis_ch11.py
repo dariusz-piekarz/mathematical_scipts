@@ -46,7 +46,8 @@ class Chapter11Audit(unittest.TestCase):
         self.assertEqual(len(labels), len(set(labels)))
         references = re.findall(r"\\(?:ref|eqref|pageref)\{([^}]+)\}", self.source)
         references += re.findall(r"\\hyperref\[([^\]]+)\]", self.source)
-        self.assertEqual(len(references), 16)
+        self.assertEqual(len(references), 17)
+        self.assertIn("def:frechet-space", references)
         self.assertEqual([], sorted(set(references) - set(labels)))
 
     def test_convention_for_cauchy_sequences(self):
@@ -57,7 +58,7 @@ class Chapter11Audit(unittest.TestCase):
     def test_complete_smooth_functions_uses_integral_identity(self):
         self.assertIn(r"g_j'=g_{j+1}", self.source)
         self.assertIn(r"g_0\in C^\infty([0,1])", self.source)
-        self.assertIn(r"\int_{[0,t]}f_n^{(j+1)}", self.source)
+        self.assertIn(r"\int_0^t f_n^{(j+1)}", self.source)
         self.assertIn(r"p_m(f_n-g_0)\to0", self.source)
 
     def test_frechet_metric_is_finite(self):
