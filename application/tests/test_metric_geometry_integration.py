@@ -623,4 +623,23 @@ class MetricGeometryIntegration(unittest.TestCase):
             self.assertEqual(sum(l.name==label for l in owner.labels),1)
         self.assertTrue(all(r.target in labels or r.target in expected for r in doc.references),doc.references)
 
+    def test_ch32_identity_and_references(self):
+        books=json.loads((ROOT/'catalog/books.json').read_text(encoding='utf-8'))['books']
+        book=next(b for b in books if b['id']=='metric_geometry')
+        docs=[parse_document((ROOT/p).read_text(encoding='utf-8'),p) for p in book['chapters'][:32]]
+        doc=docs[31]
+        self.assertEqual(doc.id,'GMET-32')
+        self.assertEqual(doc.domain,'geometria metryczna')
+        self.assertFalse(doc.warnings,doc.warnings)
+        labels=[x.name for d in docs for x in d.labels]
+        self.assertEqual(len(labels),len(set(labels)))
+        expected='LST-26::thm:choice-zorn'
+        self.assertEqual({r.target for r in doc.references if r.command=='atlasref'},{expected})
+        ownerbook=next(b for b in books if b['id']=='logic_and_set_theory')
+        source=next(p for p in ownerbook['chapters'] if '/26-aksjomat-wyboru-' in p)
+        owner=parse_document((ROOT/source).read_text(encoding='utf-8'),source)
+        self.assertEqual(owner.id,'LST-26')
+        self.assertEqual(sum(l.name==expected.split('::')[1] for l in owner.labels),1)
+        self.assertTrue(all(r.target in labels or r.target==expected for r in doc.references),doc.references)
+
 if __name__=='__main__':unittest.main()
