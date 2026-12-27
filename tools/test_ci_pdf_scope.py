@@ -44,7 +44,8 @@ class PdfScopeTests(unittest.TestCase):
                      'tests/mathematical/partial_differential_equations/chapter-12/test_spectral.py',
                      'tests/mathematical/partial_differential_equations/chapter-13/test_boundary.py',
                      'tests/mathematical/partial_differential_equations/chapter-14/test_maximum.py',
-                     'tests/mathematical/partial_differential_equations/chapter-15/test_regularity.py'):
+                     'tests/mathematical/partial_differential_equations/chapter-15/test_regularity.py',
+                     'tests/mathematical/partial_differential_equations/chapter-16/test_regularity_lp.py'):
             result = route(books, books, [path])
             self.assertTrue(result['scope_resolved'])
             self.assertEqual(result['books'], ['partial_differential_equations'])
