@@ -68,8 +68,10 @@
 | PDE-09-058 | cor:pde9-truncation | Jawne gładkie aproksymanty G_n=eta_n*G-(eta_n*G)(0) dla dodatniej części i T_M; G_n(0)=0, 0<=G_n'<=1, błąd <=2/n, zgodność pochodnej poza skończonym zbiorem punktów załamania. | semantyczna |
 | PDE-09-059 | cor:pde9-truncation | Zbieżność złożeń i pochodnych w L^p z majorantami, zanik gradientu na przeciwobrazach punktów załamania, zamkniętość pochodnej; wzory dla dodatniej i ujemnej części, modułu i T_M, także p=infty przez lokalizację. | semantyczna |
 | PDE-09-060 | cor:pde9-truncation | T_M(u) zbiega do u w W^1,p dla p skończonego: oszacowania błędów funkcji i pochodnych przez ogony, zbieżność zmajoryzowana, skończona liczba składowych. Nie twierdzić tej zbieżności dla ogólnych nieskończonych wykładników przez ten argument. | semantyczna |
-| PDE-09-061 | sec:pde9-calculus | Rozróżnienie udowodnionej reguły dla C¹ oraz obcięć ze skończoną liczbą punktów załamania od ogólnej reguły dla funkcji lipschitzowskich; nie podstawiać dowolnego reprezentanta pochodnej bez uzasadnienia. | semantyczna |
+| PDE-09-061 | sec:pde9-calculus | Rozróżnienie reguły dla C¹, obcięć oraz ogólnej reguły lipschitzowskiej z pełnym uzasadnieniem w kryteriach 061A–B; nie podstawiać reprezentanta pochodnej bez kontroli przeciwobrazu zbioru wyjątkowego. | semantyczna |
 
+| PDE-09-061A | thm:pde9-acl | Na przeliczalnej bazie prostopadłościanów wybór wygładzeń z sumowalnymi błędami W^1,1, Tonelli i zamkniętość jednowymiarowej pochodnej; sklejanie reprezentantów, niezależne zbiory wyjątkowe, odwrotność przez Fubiniego i lokalność; d=1, p=infty. | semantyczna |
+| PDE-09-061B | cor:pde9-chain-lip | Przeciwobraz zbioru zerowego przy niezerowej pochodnej na prostej: przeliczalne zbiory z dolnym oszacowaniem ilorazu różnicowego, ograniczenie do krótkich przedziałów i lipschitzowska odwrotność; dowolny borelowski reprezentant pochodnej F, zanik gradientu na przeciwobrazie wyjątkowym; ograniczenie normy także p=infty. | semantyczna |
 | PDE-09-062 | sec:pde9-extension | Przesunięcie do wnętrza, tożsamość testowa dla każdej pochodnej, osobne przedłużenia L^p bez założenia, że są pochodnymi przedłużenia u. | semantyczna |
 | PDE-09-063 | sec:pde9-extension | Splot z promieniem mniejszym od h/2; lokalna identyfikacja pochodnych i globalna zbieżność norm na półprzestrzeni, wybór ciągu diagonalnego. | semantyczna |
 | PDE-09-064 | thm:pde9-reflection | Odbicie dobrze określone na klasach, jawne zniesienie składników brzegowych, znaki pochodnych, przypadek d=1 i dokładny czynnik 2^(1/p). | semantyczna |
@@ -276,3 +278,6 @@ Bilans: 12/12 kryteriów poddano ponownej lekturze, 7 uściślono w 8 zmianach t
 Zakończono drugą lekturę wszystkich 81 kryteriów (iteracje 135–140). Łącznie 37 kryteriów uściślono, 43 nie wymagały zmian, jedno dotyczy kontroli źródła rysunku bez renderu. Są to wyniki lektury semantycznej, nie wykonania automatycznych testów. Nie wykonano w tej iteracji kompilacji, testów wykonawczych ani Lean.
 
 Następna iteracja 141: końcowa kontrola strukturalna, rzeczywisty przebieg CI i kontrola wizualna PDF (w jednej iteracji, o ile dostępne wykonanie i artefakty); następnie niezależny audyt kontrolny przed decyzją o stabilizacji.
+
+## Aktualny odczyt 2026-12-27
+Blob 0fb2754a2a64fb4d228723b5bdc815123e985af9. Pełny odczyt §1–13, 21/21 formalnych jednostek, 5+0 przykłady; uzupełniono ACL, ogólną regułę łańcuchową Lipschitza i zanik gradientu na przeciwobrazach zbiorów zerowych; wszystkie całki i słownictwo. 5/5 testów lokalnych PASS, pełny raport: audits/partial_differential_equations/2026-12-27-RRC-09-audyt.md. Odbiór produkcyjny oczekuje.
