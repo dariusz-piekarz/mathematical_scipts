@@ -26,6 +26,23 @@ class PdfScopeTests(unittest.TestCase):
         self.assertFalse(route(books, books, ['.github/workflows/functional-analysis-ch99.yml'])['scope_resolved'])
         self.assertFalse(route(books, books, ['tools/tests/test_functional_analysis_ch99.py'])['scope_resolved'])
 
+    def test_rrc_chapter_regression_input_ownership(self):
+        from ci_scope_router import catalog, route
+        root = Path(__file__).resolve().parents[1]
+        books = catalog(root)
+        for n in (1, 2, 3, 4, 11, 33):
+            path = f'tests/mathematical/partial_differential_equations/chapter-{n:02d}/regression.md'
+            result = route(books, books, [path])
+            self.assertTrue(result['scope_resolved'])
+            self.assertEqual(result['books'], ['partial_differential_equations'])
+            self.assertEqual(result['compile_books'], [])
+            self.assertEqual(result['classification_reasons'][path],
+                             'registered_rrc_chapter_regression')
+        for path in ('tests/mathematical/partial_differential_equations/chapter-00/regression.md',
+                     'tests/mathematical/partial_differential_equations/chapter-34/regression.md',
+                     'tests/mathematical/partial_differential_equations/chapter-03/unknown.md'):
+            self.assertFalse(route(books, books, [path])['scope_resolved'])
+
     def test_measure_chapter_regression_input_ownership(self):
         from ci_scope_router import catalog, route
         root = Path(__file__).resolve().parents[1]

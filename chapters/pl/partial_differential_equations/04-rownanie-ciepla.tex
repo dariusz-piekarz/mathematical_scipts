@@ -1,5 +1,6 @@
 \chapter[Równanie ciepła]{Równanie ciepła: jądro Gaussa, maksimum, wygładzanie i ewolucja}
 \label{chap:pde-heat}
+\providecommand{\atlasref}[2]{#2}
 
 W poprzednim rozdziale warunek $\Delta u=0$ wymuszał silną
 sztywność funkcji. Teraz badamy równanie, w którym laplasjan
@@ -30,10 +31,13 @@ przestrzeń funkcji ograniczonych i jednostajnie
 ciągłych z normą supremum. W dalszych twierdzeniach
 \emph{silna ciągłość} oznacza zbieżność w normie danej
 przestrzeni, a nie tylko punktową ani słabą. Będziemy korzystać z elementarnych
-twierdzeń o całkowaniu: Fubiniego--Tonellego, zbieżności
-zdominowanej, nierówności Minkowskiego i ciągłości przesunięć
-w $L^p$; w rozdziałach o analizie funkcjonalnej wrócimy
-do ich szerszego kontekstu.
+twierdzeń o całkowaniu:
+\atlasref{ME-12::thm:tonelli-12}{twierdzenia Tonellego},
+\atlasref{ME-12::thm:fubini-12}{twierdzenia Fubiniego},
+\atlasref{ME-08::thm:dct}{twierdzenia o zbieżności zdominowanej}
+oraz \atlasref{ME-14::thm:holder-14}{nierówności Höldera}.
+Całkową nierówność Minkowskiego i ciągłość przesunięć
+w $L^p$ uzasadnimy w sekcji~\ref{sec:pde4-semigroup}.
 
 \section{Jądro Gaussa: skąd bierze się rozwiązanie?}
 \label{sec:pde4-gauss}
@@ -123,8 +127,7 @@ Reguła łańcuchowa daje
 Czas skaluje się zatem jak kwadrat odległości,
 w odróżnieniu od skali falowej $t\sim|x|$.
 
-Skalowanie sugeruje poszukiwanie rozwiązania o stałej
-masie w postaci $v(t,x)=t^{-n/2}F(x/\sqrt t)$.
+Skalowanie sugeruje rozwiązanie o stałej masie w postaci $v(t,x)=t^{-n/2}F(x/\sqrt t)$.
 Dla $z=x/\sqrt t$ rachunek daje
 \[
  (\partial_t-\kappa\Delta_x)v(t,x)
@@ -201,7 +204,7 @@ $z=y-sx/(t+s)$ otrzymujemy
  \end{aligned}
 \]
 W drugiej równości wykorzystaliśmy normalizację
-jądra w chwili $a$, a w trzeciej tożsamość
+jądra w chwili $a$, a w trzeciej identyczność
 $a/(ts)=1/(t+s)$.
 \end{proof}
 
@@ -268,11 +271,43 @@ z jednostajnej ciągłości i wspólnego ograniczonego
 nośnika dla $|y|\leq1$.
 Dla dowolnego $g\in L^p$ wybieramy
 $\phi\in C_c^\infty(\R^n)$ z $\|g-\phi\|_p<\eps$,
-korzystając z gęstości tej klasy, i otrzymujemy
+korzystając z \atlasref{ME-10::thm:cc-in-lp-10}{gęstości tej klasy}, i otrzymujemy
 $\|\tau_yg-g\|_p\leq2\eps+\|\tau_y\phi-\phi\|_p$.
 Zatem przesunięcia są ciągłe w normie $L^p$.
 
-Nierówność całkowa Minkowskiego i normalizacja
+Wykażmy całkową nierówność
+Minkowskiego w potrzebnej tu postaci. Jeżeli
+$F\colon\R^n\times\R^n\to[0,\infty]$ jest
+borelowska, $1\leq p<\infty$ oraz
+$A=\int_{\R^n}\|F(\cdot,y)\|_p\,\mathrm d\lambda_n(y)<\infty$,
+to dla $H(x)=\int_{\R^n}F(x,y)\,\mathrm d\lambda_n(y)$
+mamy $\|H\|_p\leq A$.
+Dla $p=1$ wynika to z twierdzenia Tonellego.
+Dla $p>1$ nie zakładamy z góry, że $H\in L^p$:
+kładziemy $H_j=\min(H,j)\chi_{B_j(0)}$,
+$j\in\mathbb N$, $j\geq1$. Z nierówności $H_j\leq H$,
+twierdzenia Tonellego i nierówności Höldera
+otrzymujemy
+\[
+ \begin{aligned}
+ \|H_j\|_p^p
+ &\leq\int_{\R^n}\int_{\R^n}
+ F(x,y)H_j(x)^{p-1}\,\mathrm d\lambda_n(y)
+                         \,\mathrm d\lambda_n(x)\\
+ &\leq\|H_j\|_p^{p-1}
+       \int_{\R^n}\|F(\cdot,y)\|_p\,\mathrm d\lambda_n(y)
+ =A\|H_j\|_p^{p-1}.
+ \end{aligned}
+\]
+Jeżeli $\|H_j\|_p>0$, dzielimy przez
+$\|H_j\|_p^{p-1}$, a gdy jest zerowa, szukana
+nierówność jest natychmiastowa. Ponieważ
+$H_j\uparrow H$, twierdzenie o zbieżności
+monotonicznej daje $\|H\|_p\leq A$.
+W przypadku funkcji ze znakiem stosujemy tę nierówność
+do modułu. Dla klas funkcji Lebesgue'a w splocie
+wybieramy reprezentanty borelowskie, co nie zmienia
+wartości splotu. Całkowa nierówność Minkowskiego i normalizacja
 jądra dają
 \[
  \begin{aligned}
@@ -473,8 +508,7 @@ nie korzysta z obecnej reprezentacji całkowej.
 \begin{wniosek}[Natychmiastowe rozchodzenie się zaburzenia]
 \label{cor:pde4-positive}
 Niech $n\geq1$, $\kappa>0$, a
-$g\in C_c(\R^n)$ będzie nieujemna i nierówna identycznie
-zeru. Wówczas rozwiązanie~\eqref{eq:pde4-cauchy}
+$g\in C_c(\R^n)$ będzie nieujemna i niezerowa. Wówczas rozwiązanie~\eqref{eq:pde4-cauchy}
 ma własność $u(t,x)>0$ dla każdego $t>0$, $x\in\R^n$.
 \end{wniosek}
 \begin{proof}
@@ -895,11 +929,11 @@ otrzymujemy
  \int_{\R^n}\partial_{z_j}E(z_0,y)g(y)\,\mathrm d\lambda_n(y)
  +O(|h|^2).
 \]
-Wyraz liniowy jest zespolono-liniowy względem $h$.
+Wyraz liniowy jest $\C$-liniowy względem $h$.
 Funkcja $U_t$ jest różniczkowalna w sensie Frécheta
 nad $\C$ w każdym punkcie $\C^n$, a zatem holomorficzna.
 Jej ograniczenie do $\R^n$ jest równe $P_tg$,
-w szczególności jest rzeczywiście analityczne.
+w szczególności jest analityczne w zmiennych rzeczywistych.
 \end{proof}
 
 \begin{przyklad}[Wygasanie wysokich częstości]
@@ -950,11 +984,16 @@ Alternatywnie można przenieść laplasjan z jądra
 na dane. Ustalmy $s>0$, $x\in\R^n$ i oznaczmy
 $K_x(y)=\Gamma_\kappa(s,x-y)$. Mamy
 $\Delta_x K_x=\Delta_y K_x$. Całkowanie przez części
-na $B_R(0)$ daje
+na $B_R(0)$, gdzie $\nu$ jest jednostkowym
+zewnętrznym wektorem normalnym, a $\sigma=\mathcal H^{n-1}$
+oznacza miarę powierzchniową na rozważanej sferze, daje
 \[
- \int_{B_R}(h\Delta_y K_x-K_x\Delta h)\,\mathrm d\lambda_n
- =\int_{\partial B_R}(h\partial_\nu K_x-K_x\partial_\nu h)
- \,\mathrm d\sigma.
+ \begin{aligned}
+ \int_{B_R(0)}(h(y)\Delta_y K_x(y)-K_x(y)\Delta h(y))\,
+                  \mathrm d\lambda_n(y)
+ &=\int_{\partial B_R(0)}(h(\zeta)\partial_\nu K_x(\zeta)\\
+ &\qquad{}-K_x(\zeta)\partial_\nu h(\zeta))\,\mathrm d\sigma(\zeta).
+ \end{aligned}
 \]
 Dla $R>|x|$ moduł całki brzegowej jest nie większy niż
 \[
@@ -971,7 +1010,7 @@ Oszacowanie dąży do zera przy $R\to\infty$.
 Całki objętościowe są bezwzględnie zbieżne,
 gdyż $h,\Delta h$ są ograniczone, a jądro
 i jego pochodne są całkowalne. Przejście do granicy
-daje tę samą tożsamość $\Delta_xP_sh=P_s(\Delta h)$.
+daje tę samą identyczność $\Delta_xP_sh=P_s(\Delta h)$.
 
 Dla $0<\delta<t$ całkujemy punktowo równanie
 względem czasu, otrzymując
@@ -1081,7 +1120,7 @@ na dane, jak w dowodzie lematu
 \ref{lem:pde-v31-heat-generator}. Ograniczoność
 odpowiednich pochodnych i całkowalność jądra
 uzasadniają ten rachunek przez zbieżność zdominowaną.
-Dla $r=0$ ta sama tożsamość wynika z definicji $P_0$.
+Dla $r=0$ ta sama identyczność wynika z definicji $P_0$.
 Zatem
 $D_x^\alpha(P_rf(s,\cdot))=P_rF_\alpha(s)$
 oraz $D_x^\alpha P_rg=P_rD^\alpha g$.
@@ -1110,13 +1149,13 @@ $F=F_0$, $G(s)=\Delta_x f(s,\cdot)$ oraz
 $V(t)=\int_0^tP_{t-s}F(s)\,\mathrm d\lambda_1(s)$.
 Z lematu~\ref{lem:pde-v31-heat-generator}
 i własności półgrupy wynika dla $0\leq r_1\leq r_2$
-oraz $0\leq s\leq T$ tożsamość w $X$
+oraz $0\leq s\leq T$ identyczność w $X$
 \[
  P_{r_2}F(s)-P_{r_1}F(s)
  =\kappa\int_{r_1}^{r_2}P_qG(s)\,\mathrm d\lambda_1(q).
 \]
 Istotnie, stosujemy lemat dla $h=F(s)$,
-odejmując tożsamości dla $r_2$ i $r_1$;
+odejmując identyczności dla $r_2$ i $r_1$;
 przy $r_1=0$ korzystamy z $P_0F(s)=F(s)$.
 Nie pojawia się więc osobliwość przy $r_1=0$.
 
@@ -1177,7 +1216,7 @@ W szczególności $V'(0)=F(0)$.
 Lemat~\ref{lem:pde-v31-heat-generator} daje również
 $\frac{\mathrm d}{\mathrm dt}P_tg=\kappa P_t\Delta g$
 w normie $X$ (dla $t=0$ prawostronnie).
-Sumując tożsamości, dostajemy
+Sumując identyczności, dostajemy
 $\partial_tu-\kappa\Delta_xu=f$ i $u(0,\cdot)=g$,
 a w chwili początkowej
 $\partial_tu(0,\cdot)=\kappa\Delta g+F(0)$.
@@ -1272,7 +1311,7 @@ pochodnych na końcach, oraz
 $E'(t)=\int_\Omega u(t,x)\partial_tu(t,x)
 \,\mathrm d\lambda_n(x)$.
 Dla $0<t<T$ podstawiamy równanie ciepła
-i stosujemy pierwszą tożsamość Greena
+i stosujemy pierwszą identyczność Greena
 \eqref{eq:pde3-green1} dla ustalonego $t$:
 \[
  \begin{aligned}
@@ -1284,7 +1323,7 @@ i stosujemy pierwszą tożsamość Greena
  u(t,\zeta)\partial_\nu u(t,\zeta)\,\mathrm d\sigma(\zeta).
  \end{aligned}
 \]
-Tutaj $\nu$ jest jednostkową normalną zewnętrzną,
+Tutaj $\nu$ jest jednostkowym zewnętrznym wektorem normalnym,
 a $\sigma$ miarą powierzchniową.
 W wymiarze $n=1$ ograniczony obszar jest przedziałem
 $(a,b)$; ten sam rachunek wynika bezpośrednio
@@ -1334,7 +1373,7 @@ i $v|_{\partial\Omega}=0$, to
 \end{lemat}
 \begin{proof}
 Przedłużamy $v$ przez zero do domkniętego sześcianu
-$\overline Q=[-L,L]^n$, otrzymując funkcję $V$.
+$\overline Q=[-L,L]^n$, gdzie $Q=(-L,L)^n$, otrzymując funkcję $V$.
 Jest ona ciągła: w punktach brzegu $\Omega$
 wartości funkcji $v$ dążą do zera, a poza
 $\overline\Omega$ przedłużenie jest lokalnie zerowe.
@@ -1391,8 +1430,8 @@ Całkując względem $q$ na przedziale długości $2L$
 i następnie względem $x'$ na $(-L,L)^{n-1}$,
 na mocy twierdzenia Tonellego otrzymujemy
 \[
- \int_Q |V|^2\,\mathrm d\lambda_n
- \leq4L^2\int_Q|W|^2\,\mathrm d\lambda_n.
+ \int_Q |V(x)|^2\,\mathrm d\lambda_n(x)
+ \leq4L^2\int_Q|W(x)|^2\,\mathrm d\lambda_n(x).
 \]
 Dla $n=1$ stosujemy bezpośrednio ten sam argument
 na przedziale $[-L,L]$, bez zmiennej $x'$.
@@ -1573,7 +1612,7 @@ jest dobrze określone i ma postać
  =\sum_{m=1}^N e^{-m^2T}c_m\phi_m.
 \]
 Funkcje $\phi_m$ są liniowo niezależne:
-z tożsamości
+z identyczności
 $2\sin(mx)\sin(kx)=\cos((m-k)x)-\cos((m+k)x)$
 otrzymujemy dla $m\ne k$
 $\int_0^\pi\phi_m(x)\phi_k(x)\,\mathrm d\lambda_1(x)=0$,
@@ -1662,7 +1701,7 @@ Funkcja $z\mapsto e^{-1/z^2}$ jest holomorficzna
 na otoczeniu domkniętego dysku o środku $t$
 i promieniu $t/4$, gdyż dysk nie zawiera zera.
 Na jego brzegu moduł tej funkcji nie przekracza
-$e^{-c/t^2}$. Oszacowanie Cauchy'ego na tym okręgu
+$e^{-c/t^2}$. \atlasref{AZ1-08::az1:thm:cauchy-estimates}{Oszacowanie Cauchy'ego} na tym okręgu
 daje dla każdego całkowitego $k\geq0$
 \begin{equation}\label{eq:pde4-tychonoff-est}
  |h^{(k)}(t)|\leq k!\left(\frac4t\right)^k

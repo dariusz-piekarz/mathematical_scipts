@@ -516,6 +516,11 @@ def route(before,after,changed,*,rtpc_validation_unchanged=False,alias_delta=Non
             # global regression gate, independently of TeX dependencies.
             reference_test_books |= all_books & {'measure_theory'}
             reasons[p]='registered_me_standalone_regression'
+        elif re.fullmatch(r'tests/mathematical/partial_differential_equations/chapter-(?:0[1-9]|[12][0-9]|3[0-3])/regression\.md',p):
+            # RRC chapter semantic criteria are checked by the chapter audit jobs.
+            # They are not TeX or dependencies of DT (or other PDF workflows).
+            reference_test_books |= all_books & {'partial_differential_equations'}
+            reasons[p]='registered_rrc_chapter_regression'
         elif p == 'tests/mathematical/integration_theory/chapter-am1-migrated/test_kh_adaptation.py':
             # Executed by the migrated integration regression workflow;
             # its checked book/label targets include the migrated Haar owner.
