@@ -165,8 +165,15 @@ def audit_active(plan, catalog, config, migration):
                 assert owners.get(resolved[1]) == resolved[0], (source,doc,label)
     imports = set(re.findall(r"(?m)^\\importDTreference\{([^}]+)\}", read("books/pl/harmonic_analysis.tex")))
     assert imports == {l for labels in cross.values() for l in labels}, (imports, cross)
-    assert not any(re.fullmatch(r"chapters/pl/functional_analysis/(1[789]|2[0-5])-[^/]+\.tex", p)
-                   for book in catalog["books"] for p in book["chapters"])
+    # Historical chapter numbers can be reused by unrelated new AF chapters.
+    # Require the migrated source paths and label sets to be absent in AF.
+    old_paths = {p for row in migration["chapters"] for p in row["source_paths"]}
+    registered = {p for book in catalog["books"] for p in book["chapters"]}
+    assert not old_paths & registered
+    migrated_labels = {label for row in migration["chapters"] for label in row["labels"]}
+    af_labels = {label for p in registered if p.startswith("chapters/pl/functional_analysis/")
+                 for label in re.findall(r"\\label\{([^}]+)\}", read(p))}
+    assert not af_labels & migrated_labels, af_labels & migrated_labels
     report = {
         "status": "active_pass",
         "active_counts": {prefix: sum(r["new_document"].startswith(prefix+"-") for r in rows)

@@ -408,7 +408,7 @@ class MetricMeasureAnalysisIntegration(unittest.TestCase):
         self.assertIsNotNone(MODULE_ID.fullmatch(doc.id))
         self.assertFalse(doc.warnings,doc.warnings)
         labels=[x.name for d in docs for x in d.labels];self.assertEqual(len(labels),len(set(labels)))
-        expected={'ME-15::thm:reflexive-lp-15': ('measure_theory',15), 'FA-26::thm:reflexive-ball26': ('functional_analysis',14), 'FA-26::thm:eberlein-smulian26': ('functional_analysis',14)}
+        expected={'ME-15::thm:reflexive-lp-15': ('measure_theory',15), 'FA-14::thm:reflexive-ball26': ('functional_analysis',14), 'FA-14::thm:eberlein-smulian26': ('functional_analysis',14)}
         self.assertEqual({r.target for r in doc.references if r.command=='atlasref'},set(expected))
         for target,(bid,i) in expected.items():
             source=next(b for b in books if b['id']==bid)['chapters'][i-1]

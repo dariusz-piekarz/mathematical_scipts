@@ -391,8 +391,8 @@ class ConvexAnalysisIntegration(unittest.TestCase):
         for name in ("awy:thm:weak-compact-sublevel-minimum","awy:thm:reflexive-direct-method","awy:thm:strong-convex-banach-minimum","awy:thm:weakstar-direct-method"):
             self.assertIn(name,labels)
         root=ROOT/"chapters/pl";fa=root/"functional_analysis";fsg=root/"function_space_geometry"
-        expected={"FA-26::thm:reflexive-ball26":next(fa.glob("26-*.tex")),
-                  "FA-26::thm:eberlein-smulian26":next(fa.glob("26-*.tex")),
+        expected={"FA-14::thm:reflexive-ball26":next(fa.glob("14-*.tex")),
+                  "FA-14::thm:eberlein-smulian26":next(fa.glob("14-*.tex")),
                   "FA-09::cor:alaoglu-norm":next(fa.glob("09-*.tex")),
                   "FA-09::thm:weakstar-metrizable-equicont":next(fa.glob("09-*.tex")),
                   "FSG-04::thm:direct-method16":next(fsg.glob("04-*.tex"))}
@@ -473,8 +473,8 @@ class ConvexAnalysisIntegration(unittest.TestCase):
         self.assertEqual(len(labels),len(set(labels)))
         for name in ("awy:thm:epi-pk-convergence","awy:thm:epi-limit-properties","awy:thm:epi-minimum-stability","awy:thm:mosco-minimum-stability","awy:thm:mosco-prox-convergence"):
             self.assertIn(name,labels)
-        fa=next((ROOT/"chapters/pl/functional_analysis").glob("26-*.tex"))
-        expected={"FA-26::thm:reflexive-ball26":fa,"FA-26::thm:eberlein-smulian26":fa}
+        fa=next((ROOT/"chapters/pl/functional_analysis").glob("14-*.tex"))
+        expected={"FA-14::thm:reflexive-ball26":fa,"FA-14::thm:eberlein-smulian26":fa}
         self.assertEqual({r.target for r in doc.references if r.command=="atlasref"},set(expected))
         for target,path in expected.items():
             owner=parse_document(path.read_text(encoding="utf-8"),path.relative_to(ROOT).as_posix())
@@ -521,7 +521,7 @@ class ConvexAnalysisIntegration(unittest.TestCase):
         fa=root/"functional_analysis"
         pde=next((root/"partial_differential_equations").glob("26-*.tex"))
         expected={"FA-10::cor:uniform-boundedness":next(fa.glob("10-*.tex")),
-                  "FA-26::thm:reflexive-ball26":next(fa.glob("26-*.tex")),
+                  "FA-14::thm:reflexive-ball26":next(fa.glob("14-*.tex")),
                   "PDE-26::def:pde26-monotone":pde,"PDE-26::thm:pde26-minty":pde}
         self.assertEqual({r.target for r in doc.references if r.command=="atlasref"},set(expected))
         for target,path in expected.items():
@@ -569,9 +569,9 @@ class ConvexAnalysisIntegration(unittest.TestCase):
             self.assertIn(name,labels)
         root=ROOT/"chapters/pl/functional_analysis"
         fa13=next(root.glob("13-*.tex"))
-        fa26=next(root.glob("26-*.tex"))
+        fa26=next(root.glob("14-*.tex"))
         expected={"FA-13::thm:projection-convex13":fa13,
-                  "FA-26::thm:reflexive-ball26":fa26,"FA-26::thm:eberlein-smulian26":fa26}
+                  "FA-14::thm:reflexive-ball26":fa26,"FA-14::thm:eberlein-smulian26":fa26}
         self.assertEqual({r.target for r in doc.references if r.command=="atlasref"},set(expected))
         for target,path in expected.items():
             owner=parse_document(path.read_text(encoding="utf-8"),path.relative_to(ROOT).as_posix())
@@ -663,10 +663,10 @@ class ConvexAnalysisIntegration(unittest.TestCase):
             self.assertIn(name,labels)
         root=ROOT/"chapters/pl"
         fa13=next((root/"functional_analysis").glob("13-*.tex"))
-        fa26=next((root/"functional_analysis").glob("26-*.tex"))
+        fa26=next((root/"functional_analysis").glob("14-*.tex"))
         pde=next((root/"partial_differential_equations").glob("29-*.tex"))
         expected={"FA-13::thm:projection-convex13":fa13,
-                  "FA-26::thm:reflexive-ball26":fa26,
+                  "FA-14::thm:reflexive-ball26":fa26,
                   "PDE-29::thm:pde29-existence":pde}
         self.assertEqual({r.target for r in doc.references if r.command=="atlasref"},set(expected))
         for target,path in expected.items():

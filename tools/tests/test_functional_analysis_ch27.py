@@ -5,7 +5,7 @@ from pathlib import Path
 from fractions import Fraction as F
 
 DIR = Path(__file__).resolve().parents[2] / "chapters/pl/functional_analysis"
-S = next(DIR.glob("27-*.tex")).read_text(encoding="utf-8")
+S = next(DIR.glob("17-*.tex")).read_text(encoding="utf-8")
 
 class Chapter27(unittest.TestCase):
     def test_structure(self):

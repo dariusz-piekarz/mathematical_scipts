@@ -39,7 +39,7 @@ PDF_WORKFLOW_BOOKS.update({w: ('algebraic_topology','differential_geometry_and_t
 PDF_WORKFLOW_BOOKS.update({
     'mathematical_analysis_i': ('mathematical_analysis_i',),
     'mathematical_analysis_ii': ('mathematical_analysis_ii',),
-    'functional-analysis-book': ('functional_analysis','distribution_theory','harmonic_analysis',),
+    'functional-analysis-book': ('functional_analysis',),
     'operator-theory-book': ('operator_theory',),
     'harmonic-analysis-book': ('harmonic_analysis',),
     'functional-analysis-ch29': ('operator_theory',),
@@ -51,7 +51,7 @@ PDF_WORKFLOW_BOOKS.update({
 ANALYSIS_WRAPPERS = {
     'mathematical_analysis_i': {"job":"validate","steps":["Install LaTeX","Bootstrap RTPC auxiliary reference context","Generate RTPC external labels","Restore runner ownership of generated TeX files","Compile book"],"unnamed":"normal","always":["Preserve final compilation diagnostics"]},
     'mathematical_analysis_ii': {"job":"validate","steps":["Bootstrap RTPC auxiliary reference context","Generate RTPC external labels","Compile book"],"reader":True,"unnamed":"always_both"},
-    'functional-analysis-book': {"job":"full-book","steps":[],"always":["Compile actual master with title and table of contents","Compile distribution theory with AF reference context","Recompile AF after DT reference generation","Compile independent harmonic analysis book","Verify PDF and final diagnostics"],"keepArtifact":True},
+    'functional-analysis-book': {"job":"full-book","steps":[],"always":["Compile actual master with title and table of contents","Verify PDF and final diagnostics"],"keepArtifact":True},
     'operator-theory-book': {"job":"compile","steps":["Install TeX","Compile OP","Check final log"],"unnamed":"normal"},
     'harmonic-analysis-book': {"job":"book","steps":["Compile AF reference context","Compile DT reference context","Compile active HA","Verify PDF, dynamic TOC and final log"],"always":["Archive PDF and diagnostics"]},
     'functional-analysis-ch29': {"job":"audit-ch29","steps":["Compile actual OP master","Verify OP diagnostics"],"unnamed":"normal"},

@@ -108,7 +108,7 @@ class MetricGeometryIntegration(unittest.TestCase):
         self.assertFalse(doc.warnings,doc.warnings)
         labels=[x.name for d in docs for x in d.labels]
         self.assertEqual(len(labels),len(set(labels)))
-        expected={'FA-26::def:uniform-convex26':('functional_analysis',14),'GWY-15::gwy:def:strictly-convex-body':('convex_geometry',15),'FA-06::cor:norming':('functional_analysis',6),'ME-15::thm:uniform-convexity-15':('measure_theory',15)}
+        expected={'FA-14::def:uniform-convex26':('functional_analysis',14),'GWY-15::gwy:def:strictly-convex-body':('convex_geometry',15),'FA-06::cor:norming':('functional_analysis',6),'ME-15::thm:uniform-convexity-15':('measure_theory',15)}
         self.assertEqual({r.target for r in doc.references if r.command=='atlasref'},set(expected))
         for target,(bid,i) in expected.items():
             source=next(b for b in books if b['id']==bid)['chapters'][i-1]
@@ -208,7 +208,7 @@ class MetricGeometryIntegration(unittest.TestCase):
         self.assertFalse(doc.warnings,doc.warnings)
         labels=[x.name for d in docs for x in d.labels]
         self.assertEqual(len(labels),len(set(labels)))
-        expected={'FA-26::def:uniform-convex26': ('functional_analysis', 14), 'ME-15::thm:uniform-convexity-15': ('measure_theory', 15)}
+        expected={'FA-14::def:uniform-convex26': ('functional_analysis', 14), 'ME-15::thm:uniform-convexity-15': ('measure_theory', 15)}
         self.assertEqual({r.target for r in doc.references if r.command=='atlasref'},set(expected))
         for target,(bid,i) in expected.items():
             source=next(b for b in books if b['id']==bid)['chapters'][i-1]

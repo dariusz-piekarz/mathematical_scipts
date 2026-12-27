@@ -6,7 +6,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[2]
 DIR = ROOT / "chapters/pl/functional_analysis"
-SOURCE = next(DIR.glob("26-*.tex"))
+SOURCE = next(DIR.glob("14-*.tex"))
 
 
 class Chapter26(unittest.TestCase):

@@ -432,7 +432,7 @@ const ATLAS_AM2_PLOTS=Object.freeze({
   'AT-10':["at_10_nerve.html","at_10_hawaiian_earring.html","at_10_solenoid.html"],
   'FA-12':["af_12_norms.html"],
   'FA-13':["af_13_projection.html"],
-  'FA-26':["af_26_convexity.html","af_26_smoothness.html"],
+  'FA-14':["af_26_convexity.html","af_26_smoothness.html"],
   'FA-06':["af_06_hahn_banach.html"],
   'FA-07':["af_07_polar.html","af_07_separation.html"],
   'FA-09':["af_09_krein_milman.html"],
@@ -523,7 +523,7 @@ const ATLAS_AM2_PLOTS=Object.freeze({
 const ATLAS_CHAPTER_PLOT_ANCHORS=Object.freeze({
   'FA-12':'sec:klasyczne-banach12',
   'FA-13':'sec:hilbert13',
-  'FA-26':'sec:geometria26',
+  'FA-14':'sec:geometria26',
   'FA-06':'sec:hahn-banach',
   'FA-07':'sec:separacja-bipolarne',
   'FA-09':'sec:alaoglu-mackey',
@@ -1277,7 +1277,7 @@ const ATLAS_LOCAL_PLOT_ANCHORS=Object.freeze({
   "DT-16": {"dt_16_paley_wiener_static.html":"ex:dt-pws-examples"},
   "DT-23": {"dt_wavefront.html": "ex:dt-wf-transverse-product"},
   "AT-10": {"at_10_nerve.html": "ex:cech-nerve-circle10", "at_10_hawaiian_earring.html": "def:cech-hawaiian-earring10", "at_10_solenoid.html": "def:cech-solenoid10"},
-  "FA-26": {
+  "FA-14": {
     "af_26_convexity.html": "ex:modulus-hilbert26",
     "af_26_smoothness.html": "ex:smoothness-hilbert26"
   }

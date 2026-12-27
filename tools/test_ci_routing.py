@@ -128,7 +128,7 @@ class RoutingTests(unittest.TestCase):
     def test_fa_scope_and_preserved_cross_book_dependencies(self):
         for path in ["chapters/pl/functional_analysis/01-example.tex", "books/pl/functional_analysis.tex"]:
             with self.subTest(path=path):
-                self.assertFalse(self.routes(path).intersection(FA_NAMES))
+                self.assertEqual(self.routes(path).intersection(FA_NAMES), {"functional-analysis-book"})
                 self.assertIn("distribution-theory-ch21-audit", self.routes(path))
         self.assertIn("distribution-theory-ch22-draft",
                       self.routes("chapters/pl/differential_geometry_and_topology/01-example.tex"))
@@ -136,6 +136,9 @@ class RoutingTests(unittest.TestCase):
         for i in list(range(1, 14)) + [26, 27, 28]:
             self.assertIn(f"functional-analysis-ch{i:02d}",
                           self.routes(f"tools/tests/test_functional_analysis_ch{i:02d}.py"))
+
+        for i in range(14,23):
+            self.assertIn("functional-analysis-book", self.routes(f"tools/tests/test_af_current_ch{i:02d}.py"))
 
     def test_me_pde_scope_and_preserved_dependencies(self):
         for names, paths in [

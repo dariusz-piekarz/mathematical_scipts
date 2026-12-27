@@ -66,6 +66,15 @@ def successor_source(source, qualified):
 
 
 def migrated_source(source, qualified):
+    # Source IDs FA-26..28 refer to the former active chapters, not the
+    # older FA-14..25 material migrated to RTPC/DT/HA.
+    cutover = ROOT / "catalog/functional_analysis_renumbering_preflight.json"
+    if cutover.exists():
+        plan = json.loads(cutover.read_text(encoding="utf-8"))
+        if plan["stage"].startswith("cutover"):
+            renames = {r["old_document"]: r["new_document"] for r in plan["renames"]}
+            if source in renames:
+                return renames[source]
     original = SPLIT.get((source, qualified), SOURCES.get(source, source))
     return successor_source(original, qualified) if restructured() else original
 

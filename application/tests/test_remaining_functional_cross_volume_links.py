@@ -21,7 +21,7 @@ EXPECTED = {
     "FA-22": {"PDE-08::def:pde8-tempered", "PDE-08::def:pde8-distFT"},
     "FA-23": {"GT-07::thm:topog-zwartosc-sieci", "LA-10::thm:lin10-istnienie"},
     "FA-25": {"PDE-07::def:pde7-test", "KAT-09::cat:ex:tensor-rep"},
-    "FA-26": {"LA-07::thm:lin7-bidualnosc", "ME-15::thm:uniform-convexity-15",
+    "FA-14": {"LA-07::thm:lin7-bidualnosc", "ME-15::thm:uniform-convexity-15",
               "ME-15::thm:reflexive-lp-15"},
 }
 

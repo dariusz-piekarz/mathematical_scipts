@@ -14,8 +14,8 @@ from backend.latex_parser import build_database, module_id
 ROOT = Path(__file__).resolve().parents[2]
 EXPECTED = {
     "ME-14": {"FA-12::thm:lp-banach12"},
-    "ME-15": {"FA-08::def:slaba-gwiazdka", "FA-26::thm:reflexive-ball26",
-              "FA-26::thm:eberlein-smulian26"},
+    "ME-15": {"FA-08::def:slaba-gwiazdka", "FA-14::thm:reflexive-ball26",
+              "FA-14::thm:eberlein-smulian26"},
     "ME-20": {"GT-19::def:topog-polskie-borel", "GT-19::def:topog-polskie",
               "GT-14::def:topog-baire-lokalna-zwartosc"},
     "ME-21": {"FA-12::thm:riesz-markov12"},

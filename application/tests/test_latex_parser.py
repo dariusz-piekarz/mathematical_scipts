@@ -79,7 +79,7 @@ class ParserTests(unittest.TestCase):
         self.assertIn("FA-13::thm:orth-decomposition13", targets)
         self.assertIn("AM2-01::prop:operator-norm12", targets)
         self.assertIn("LA-24::def:lin21-commutant", targets)
-        self.assertIn("FA-28::def:topologies-ap28", targets)
+        self.assertIn("FA-19::def:topologies-ap28", targets)
 
     def test_operator_theory_second_chapter_references(self):
         root = Path(__file__).resolve().parents[2]
@@ -120,11 +120,11 @@ class ParserTests(unittest.TestCase):
         targets = {r.target for r in doc.references}
         for target in (
             "thm:op04-compact-criteria", "thm:op04-schauder-adjoint",
-            "thm:op04-tails", "FA-28::def:compact-approximable28",
-            "FA-28::thm:hilbert-map28", "FA-28::thm:ap-compact-operators28",
+            "thm:op04-tails", "FA-19::def:compact-approximable28",
+            "FA-19::thm:hilbert-map28", "FA-19::thm:ap-compact-operators28",
             "FA-13::thm:riesz-hilbert13", "FA-13::thm:adjoint13",
             "OP-06::thm:op06-integral-compact", "OP-05::lem:op05-compact-eigenvalue",
-            "FA-26::thm:schur-l1-26", "GT-07::thm:topog-zwartosc-sieci",
+            "FA-14::thm:schur-l1-26", "GT-07::thm:topog-zwartosc-sieci",
             "AA-15::aa:def:nc-ideals", "LA-07::thm:lin7-jadro-obraz-dualnego",
         ):
             self.assertIn(target, targets)

@@ -472,12 +472,27 @@ def route(before,after,changed,*,rtpc_validation_unchanged=False,alias_delta=Non
         elif p in ({f'.github/workflows/functional-analysis-ch{n}.yml'
                     for n in ('01','02','03','04','05','06','07','08','09','10','11','12','13','26','27','28')} |
                    {f'tools/tests/test_functional_analysis_ch{n}.py'
-                    for n in ('01','02','03','04','05','06','07','08','09','10','11','12','13','26','27','28')}):
+                    for n in ('01','02','03','04','05','06','07','08','09','10','11','12','13','26','27','28')} |
+                   {f'tools/tests/test_af_current_ch{n:02d}.py' for n in range(14,23)} |
+                   {'catalog/functional_analysis_renumbering_preflight.json', '.github/workflows/functional-analysis-book.yml'}):
             # Active standalone AF chapter workflow and exact regression
             # inputs; these do not modify TeX. Historical migrated AF14–25
             # and AF29–33 remain with their current owner rules below/above.
             reference_test_books |= all_books & {'functional_analysis'}
             reasons[p]='registered_af_chapter_regression'
+        elif p in {'application/tests/distribution_graph_migration.py',
+                   'application/tests/test_distribution_theory_migration.py',
+                   'application/tests/test_operator_cross_volume_links.py',
+                   'application/tests/test_remaining_functional_cross_volume_links.py',
+                   'tools/tests/test_functional_analysis_book_integrity.py'}:
+            # Explicit dependencies of the AF renumbering and retained
+            # distribution/operator reference regressions, not TeX sources.
+            reference_test_books |= all_books & {
+                'functional_analysis','distribution_theory','harmonic_analysis',
+                'operator_theory','extended_differentiation_integration',
+                'measure_theory','general_topology','linear_algebra',
+                'partial_differential_equations','category_theory'}
+            reasons[p]='registered_af_migration_reference_test'
         elif p in {f'tools/tests/test_measure_theory_ch{n}.py'
                    for n in ('16','17','18','19','22')}:
             # Existing source/finite-model suites executed by the ME global

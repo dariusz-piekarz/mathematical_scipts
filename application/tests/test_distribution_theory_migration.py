@@ -104,9 +104,12 @@ class DistributionTheoryMigrationTest(unittest.TestCase):
         registered = {p for b in catalog["books"] for p in b["chapters"]}
         self.assertFalse(registered.intersection(
             r["candidate_path"] for r in rows if r.get("candidate_path")))
-        self.assertFalse(any(re.fullmatch(
-            r"chapters/pl/functional_analysis/(1[789]|2[0-5])-[^/]+\.tex", p)
-            for p in registered))
+        historical_paths = {p for c in migration["chapters"] for p in c["source_paths"]}
+        self.assertFalse(registered & historical_paths)
+        historical_labels = {l for c in migration["chapters"] for l in c["labels"]}
+        af_labels = {l for p in registered if p.startswith("chapters/pl/functional_analysis/")
+                     for l in labels(p)}
+        self.assertFalse(af_labels & historical_labels)
         actual = {}
         for row in rows:
             path = row["target_path"]

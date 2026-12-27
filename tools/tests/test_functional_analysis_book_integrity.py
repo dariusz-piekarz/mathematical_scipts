@@ -33,32 +33,17 @@ def without_comments_and_code(s):
 class FunctionalAnalysisBook(unittest.TestCase):
     def test_FA_BOOK_inventory_01(self):
         book, paths, texts = sources()
-        expected = [i for i in IDS if not (dt_active() and i.isdigit()
-                                          and 17 <= int(i) <= 25)]
-        op_migration = json.loads((ROOT / "catalog/operator_theory_migration.json").read_text(encoding="utf-8"))
-        if op_migration["status"] in {"active_pending_validation", "active"}:
-            expected.remove("29")
-        af30 = json.loads((ROOT / "catalog/operator_theory_af30_preflight.json").read_text(encoding="utf-8"))
-        if af30["status"] in {"active_pending_validation", "active"}:
-            expected.remove("30")
-        af31 = json.loads((ROOT / "catalog/operator_theory_af31_preflight.json").read_text(encoding="utf-8"))
-        if af31["status"] in {"active_pending_validation", "active"}:
-            expected.remove("31")
-        spectral = json.loads((ROOT / "catalog/operator_theory_af32_af33_preflight.json").read_text(encoding="utf-8"))
-        for row in spectral["migrations"]:
-            if row["status"] in {"active_pending_validation", "active"}:
-                expected.remove(row["source_document"].split("-")[1])
-        if any(b["id"] == "extended_differentiation_integration" for b in catalog()["books"]):
-            expected = [i for i in expected if i not in {"14", "15", "15A", "15B"}]
-        if any(b["id"] == "function_space_geometry" for b in catalog()["books"]):
-            expected.remove("16")
+        expected = [f"{i:02d}" for i in range(1,23)]
         self.assertEqual([p.name.split("-")[0] for p in paths], expected)
         self.assertEqual(len(set(paths)), len(expected))
         self.assertEqual(set(paths), set(CHAPTERS.glob("*.tex")))
         self.assertIn(r"\maketitle", book)
         self.assertIn(r"\tableofcontents", book)
         self.assertTrue(all(t.strip() for t in texts))
+        self.assertEqual([str(p.relative_to(ROOT)) for p in paths], next(b["chapters"] for b in catalog()["books"] if b["id"]=="functional_analysis"))
         tests = ROOT / "tools/tests"
+        for i in range(14,23):
+            self.assertTrue((tests / f"test_af_current_ch{i:02d}.py").is_file())
         for identifier in IDS:
             self.assertTrue((tests / f"test_functional_analysis_ch{identifier.lower()}.py").is_file())
 
