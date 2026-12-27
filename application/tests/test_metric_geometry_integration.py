@@ -542,4 +542,16 @@ class MetricGeometryIntegration(unittest.TestCase):
             self.assertEqual(sum(l.name==label for l in owner.labels),1)
         self.assertTrue(all(r.target in labels or r.target in expected for r in doc.references),doc.references)
 
+    def test_ch27_identity_and_references(self):
+        books=json.loads((ROOT/'catalog/books.json').read_text(encoding='utf-8'))['books']
+        book=next(b for b in books if b['id']=='metric_geometry')
+        docs=[parse_document((ROOT/p).read_text(encoding='utf-8'),p) for p in book['chapters'][:27]]
+        doc=docs[26]
+        self.assertEqual(doc.id,'GMET-27')
+        self.assertEqual(doc.domain,'geometria metryczna')
+        self.assertFalse(doc.warnings,doc.warnings)
+        labels=[x.name for d in docs for x in d.labels]
+        self.assertEqual(len(labels),len(set(labels)))
+        self.assertTrue(all(r.target in labels for r in doc.references),doc.references)
+
 if __name__=='__main__':unittest.main()
