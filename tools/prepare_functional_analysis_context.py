@@ -32,6 +32,12 @@ def prepare(chapter):
     for row in spectral["migrations"]:
         if row["status"] in {"active_pending_validation", "active"}:
             ids.remove(row["source_document"].split("-")[1])
+    if any(b["id"] == "extended_differentiation_integration" for b in catalog["books"]):
+        ids = [i for i in ids if i not in {"14", "15", "15A", "15B"}]
+    if any(b["id"] == "function_space_geometry" for b in catalog["books"]):
+        ids.remove("16")
+    active_book = next(b for b in catalog["books"] if b["id"] == "functional_analysis" and b["language"] == "pl")
+    assert [str(Path(p).relative_to("../..")) for p in inputs] == active_book["chapters"]
     actual = [Path(p).name.split("-", 1)[0] for p in inputs]
     assert actual == ids, (actual, ids)
     # The last three historical audits deliberately use the full book.

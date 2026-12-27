@@ -102,6 +102,42 @@ class Chapter27(unittest.TestCase):
                                  tuple(weights[j]*a[j] if j==n-1 else 0 for j in range(3)))
                 self.assertLessEqual(abs(a[n-1])*weights[n-1], 2*max(map(abs,x)))
 
+    def test_faber_schauder_quadratic_interpolation(self):
+        for j in range(5):
+            step=F(1,2**j)
+            for k in range(2**j):
+                a=k*step;b=(k+1)*step;m=(a+b)/2
+                c=m*m-(a*a+b*b)/2
+                self.assertEqual(c,-step*step/4)
+                self.assertEqual((a*a+b*b)/2+c,m*m)
+                self.assertLessEqual(max(abs(a*a),abs(b*b),abs(m*m)),1)
+        self.assertIn(r"ex:faber-schauder27",S)
+
+    def test_haar_l1_conditional(self):
+        for N in range(1,10):
+            norm=F(0)
+            for j in range(N):
+                z=1+sum((-2)**i for i in range(j))-(-2)**j
+                self.assertEqual(z,F(4,3)*(1-(-2)**j))
+                norm+=abs(z)*F(1,2**(j+1))
+            norm+=abs(1+sum((-2)**i for i in range(N)))*F(1,2**N)
+            self.assertGreaterEqual(norm,F(N-1,3))
+        self.assertIn(r"ex:haar-conditional-l1-27",S)
+
+    def test_multiplier_convex_sign_weights(self):
+        for b in itertools.product((F(-1),F(-1,2),F(0),F(1,2),F(1)),repeat=3):
+            weights={}
+            for signs in itertools.product((-1,1),repeat=3):
+                w=F(1)
+                for e,t in zip(signs,b):
+                    w*=F(1+e*t,2)
+                weights[signs]=w
+            self.assertEqual(sum(weights.values()),1)
+            for j in range(3):
+                self.assertEqual(sum(w*e[j] for e,w in weights.items()),b[j])
+        for label in ("thm:multipliers27","cor:basis-renorm27","prop:shrinking-criterion27"):
+            self.assertIn(r"\label{"+label+"}",S)
+
     def test_FA27_conditional_even_tail_01(self):
         self.assertIn(r"a_{2k}\ge1/\sqrt{2k}\ge1/(2k)", S)
         self.assertIn(r"\|\sum_{n\in F}a_ns_n\|_\infty\ge|\sum_{n\in F}a_n|\ge1", S)
