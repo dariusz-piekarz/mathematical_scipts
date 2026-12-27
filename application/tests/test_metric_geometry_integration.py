@@ -597,4 +597,30 @@ class MetricGeometryIntegration(unittest.TestCase):
         self.assertEqual(len(labels),len(set(labels)))
         self.assertTrue(all(r.target in labels for r in doc.references),doc.references)
 
+    def test_ch31_identity_and_references(self):
+        books=json.loads((ROOT/'catalog/books.json').read_text(encoding='utf-8'))['books']
+        book=next(b for b in books if b['id']=='metric_geometry')
+        docs=[parse_document((ROOT/p).read_text(encoding='utf-8'),p) for p in book['chapters'][:31]]
+        doc=docs[30]
+        self.assertEqual(doc.id,'GMET-31')
+        self.assertEqual(doc.domain,'geometria metryczna')
+        self.assertFalse(doc.warnings,doc.warnings)
+        labels=[x.name for d in docs for x in d.labels]
+        self.assertEqual(len(labels),len(set(labels)))
+        expected={
+            'GMT-04::thm:hausdorff-lipschitz-26':('geometric_measure_theory',4),
+            'GMT-08::thm:rademacher-28':('geometric_measure_theory',8),
+            'ME-12::thm:fubini-12':('measure_theory',12),
+            'ME-12::thm:tonelli-12':('measure_theory',12),
+            'ME-22::thm:portmanteau-22':('measure_theory',22),
+        }
+        self.assertEqual({r.target for r in doc.references if r.command=='atlasref'},set(expected))
+        for target,(bid,i) in expected.items():
+            source=next(b for b in books if b['id']==bid)['chapters'][i-1]
+            owner=parse_document((ROOT/source).read_text(encoding='utf-8'),source)
+            module,label=target.split('::')
+            self.assertEqual(owner.id,module)
+            self.assertEqual(sum(l.name==label for l in owner.labels),1)
+        self.assertTrue(all(r.target in labels or r.target in expected for r in doc.references),doc.references)
+
 if __name__=='__main__':unittest.main()
