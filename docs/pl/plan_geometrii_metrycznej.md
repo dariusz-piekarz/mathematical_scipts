@@ -1,6 +1,6 @@
 # Plan geometrii metrycznej (GMET)
 
-Zatwierdzony 26 XII 2026 17:35 CET. GMET-01–26 formalnie odebrane 27 XII 2026; 156 stron, 198 dowodów, 66 przykładów, 28 środowisk TikZ; audyt globalny, pełne CI i PDF PASS.
+Zatwierdzony 26 XII 2026 17:35 CET. GMET-01–26 przeszły odbiór techniczny 27 XII 2026; 156 stron, 198 dowodów, 66 przykładów, 28 środowisk TikZ; audyt spójności, pełne CI i PDF PASS. Merytoryczny zakres ponownie otwarty 27 XII 2026, 09:10 CET po uwadze Dariusza: głębokie wyniki i brakujące rozwinięcia wymagają uzupełnienia. Dotychczasowy techniczny odbiór nie oznacza kompletności wykładu.
 
 
 

@@ -1,5 +1,5 @@
 # Analiza na przestrzeniach metryczno-miarowych (AMM) — plan
-Zatwierdzony 26 XII 2026 17:35 CET. Realizacja po formalnym odbiorze GMET 27 XII 02:25 CET.
+Zatwierdzony 26 XII 2026 17:35 CET. Realizacja po odbiorze technicznym GMET 27 XII 02:25 CET. AMM-01–30: techniczny odbiór 133 stron; merytoryczny zakres ponownie otwarty 27 XII 2026, 09:08 CET po uwadze Dariusza. Szczególnie Cheeger i RCD wymagają rozwinięcia dowodów. Nie utożsamiamy poprzedniego odbioru technicznego z kompletnością wykładu.
 **II. Analiza na przestrzeniach metryczno-miarowych (AMM) — 30 rozdziałów**
 
 **A. Miara i lokalna geometria**
