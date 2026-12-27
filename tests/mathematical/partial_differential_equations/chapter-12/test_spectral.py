@@ -15,7 +15,10 @@ class SpectralChecks(unittest.TestCase):
         source = SOURCE.read_text(encoding="utf-8")
         labels = re.findall(r"\\label\{([^}]+)\}", source)
         self.assertEqual(len(labels), len(set(labels)))
-        self.assertEqual(len(labels), 33)
+        self.assertEqual(len(labels), 36)
+        self.assertIn("thm:pde12-closed-form", labels)
+        self.assertIn("cor:pde12-friedrichs", labels)
+        self.assertIn("thm:pde12-maximal-l2", labels)
         self.assertEqual(len(re.findall(r"\\section\{", source)), 9)
         stack = []
         for kind, name in re.findall(r"\\(begin|end)\{([^}]+)\}", source):
@@ -78,6 +81,21 @@ class SpectralChecks(unittest.TestCase):
         # Weighted squares therefore produce the harmonic series.
         for n, lam in enumerate(ls, 1):
             self.assertAlmostEqual(lam**2*(1/(math.sqrt(n)*lam))**2, 1/n)
+
+    def test_maximal_l2_identity(self):
+        # For constant forcing f=b, u=b/lam+d*exp(-lam*t).
+        for lam in (1, 4, 17):
+            for t in (.05, .6, 2):
+                a, b = .7+.2j, -1.3+.4j
+                d = a-b/lam
+                e = math.exp(-lam*t)
+                int_derivative_sq = lam*abs(d)**2*(1-e*e)/2
+                int_A_sq = (abs(b)**2*t
+                            + 2*(b.conjugate()*d).real*(1-e)
+                            + lam*abs(d)**2*(1-e*e)/2)
+                terminal = lam*abs(b/lam+d*e)**2
+                self.assertAlmostEqual(int_derivative_sq+int_A_sq+terminal,
+                                       abs(b)**2*t+lam*abs(a)**2, places=10)
 
     def test_wave_energy(self):
         for lam in (1, 4, 9, 25):
