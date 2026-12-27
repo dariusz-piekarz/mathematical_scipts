@@ -1,0 +1,3 @@
+# GMET21 — odbiór techniczny
+
+Dokładne źródło produkcyjne 78383b96a3a215be6726b1ef738fbe9bcbe782e0, blob afed76fc95b6690416bfd0f41bff939689e4cc31. Metric geometry 52032357060, canonical 52032357057, notation 52032357089, router1/3 52032357260, full app 52032357111 SUCCESS. Artefakt GMET-PDF 17944084930, ZIP SHA256 291cf401db6760f200c4cf83c4d0832a9116b97f3b5afbb75884122eabac5835 zgodny z metadanymi. PDF SHA256 dc4865d5b5ce16add1d9c4dbfa561b01a4308d5bc9ad66c91b5b19a3dbf579ba, 128 stron, 407 linków wszystkie poprawne, 105 zakładek; strony fizyczne 124–128 wyrenderowane i obejrzane, log czysty. Bez częściowego PDF na polecenie użytkownika.
