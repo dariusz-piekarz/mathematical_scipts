@@ -93,4 +93,61 @@ class MetricGeometryCh26(unittest.TestCase):
             self.assertIn(r"\begin{proof}",text.split(r"\end{proof}",1)[0])
         self.assertIn("o średnicy co najwyżej $\\pi$ posiada",source)
 
+    def test_spherical_diameter_midpoint_inequality(self):
+        for a in (1.7,2.1,2.7):
+            r=min(.03,(math.pi-a)/4,(a-math.pi/2)/4)
+            A=math.cos(a)*math.cos(r);B=math.sin(a)*math.sin(r)
+            for theta in (.2,.7,1.3,1.6,2.9):
+                self.assertLess(math.acos(A+B*math.cos(theta))+math.acos(A-B*math.cos(theta)),2*a)
+
+    def test_near_rays_model_angles(self):
+        for k,b,ratio,phi in product((-1,0,1),(.1,.2),(.05,.25,.5),(.005,.02,.1)):
+            a=b*ratio
+            if k==1:
+                c=math.acos(math.cos(a)*math.cos(b)+math.sin(a)*math.sin(b)*math.cos(phi))
+                cosB=(math.sin(a)*math.cos(b)-math.cos(a)*math.sin(b)*math.cos(phi))/math.sin(c)
+                sinB=math.sin(b)*math.sin(phi)/math.sin(c)
+            elif k==-1:
+                c=math.acosh(math.cosh(a)*math.cosh(b)-math.sinh(a)*math.sinh(b)*math.cos(phi))
+                cosB=(math.sinh(a)*math.cosh(b)-math.cosh(a)*math.sinh(b)*math.cos(phi))/math.sinh(c)
+                sinB=math.sinh(b)*math.sin(phi)/math.sinh(c)
+            else:
+                c=math.sqrt((a-b)**2+2*a*b*(1-math.cos(phi)))
+                cosB=(a-b*math.cos(phi))/c
+                sinB=b*math.sin(phi)/c
+            self.assertLess(cosB,0)
+            self.assertAlmostEqual(cosB*cosB+sinB*sinB,1,places=9)
+            self.assertLessEqual(sinB,3*math.sin(phi))
+
+    def test_model_radial_monotonicity(self):
+        for k,r,s,a,b in product((-1,0,1),(.15,.7),(.3,.9),(.0,.3,1.4),(1.6,2.2,math.pi)):
+            def dist(t):
+                if k==1:return math.acos(math.cos(r)*math.cos(s)+math.sin(r)*math.sin(s)*math.cos(t))
+                if k==-1:return math.acosh(math.cosh(r)*math.cosh(s)-math.sinh(r)*math.sinh(s)*math.cos(t))
+                return math.sqrt((r-s)**2+2*r*s*(1-math.cos(t)))
+            self.assertLessEqual(dist(a),dist(b))
+
+    def test_inverse_approximation_squeeze(self):
+        # A finite mesh and a nonmeasurability-independent membership witness.
+        eps=.06
+        X=[j/20 for j in range(21)]
+        Xi=[j/50 for j in range(51)]
+        f=lambda x:x
+        g=lambda y:min(X,key=lambda x:(abs(x-y),x))
+        A=[x for x in X if .3<=x<=.7]
+        for y in Xi:
+            inner=min(abs(g(y)-x) for x in X if x not in A)>5*eps
+            in_image=min(abs(y-f(x)) for x in A)<eps
+            outer=min(abs(g(y)-x) for x in A)<5*eps
+            if inner:self.assertTrue(in_image)
+            if in_image:self.assertTrue(outer)
+
+    def test_volume_and_singular_full_proofs(self):
+        from pathlib import Path
+        source=next((Path(__file__).resolve().parents[2]/"chapters/pl/metric_geometry").glob("26-*.tex")).read_text()
+        for label in ("gmet:thm:alexandrov-singular-dimension","gmet:thm:alexandrov-volume-comparison","gmet:thm:alexandrov-volume-convergence","gmet:lem:alexandrov-model-noncontracting","gmet:lem:alexandrov-positive-diameter"):
+            text=source.split(r"\label{"+label+"}",1)[1]
+            self.assertIn(r"\begin{proof}",text.split(r"\end{proof}",1)[0])
+        self.assertIn("gmet:eq:alexandrov-chart-measure-limit",source)
+
 if __name__=='__main__':unittest.main()

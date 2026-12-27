@@ -484,6 +484,7 @@ def route(before,after,changed,*,rtpc_validation_unchanged=False,alias_delta=Non
                    'application/tests/test_distribution_theory_migration.py',
                    'application/tests/test_operator_cross_volume_links.py',
                    'application/tests/test_remaining_functional_cross_volume_links.py',
+                   'application/tests/test_functional_reference_coverage.py',
                    'tools/tests/test_functional_analysis_book_integrity.py'}:
             # Explicit dependencies of the AF renumbering and retained
             # distribution/operator reference regressions, not TeX sources.

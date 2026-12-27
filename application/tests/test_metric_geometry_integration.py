@@ -532,7 +532,7 @@ class MetricGeometryIntegration(unittest.TestCase):
         self.assertFalse(doc.warnings,doc.warnings)
         labels=[x.name for d in docs for x in d.labels]
         self.assertEqual(len(labels),len(set(labels)))
-        expected={'LA-14::thm:lin14-real-spectral': ('linear_algebra',14),'GMT-05::def:hausdorff-dimension-26': ('geometric_measure_theory',5),'GMT-05::cor:hausdorff-union-26': ('geometric_measure_theory',5),'GMT-04::thm:hausdorff-borel-26': ('geometric_measure_theory',4),'ME-20::thm:lch-secondcountable-radon-20': ('measure_theory',20),'GMT-04::thm:hausdorff-lipschitz-26': ('geometric_measure_theory',4),'GMT-04::thm:gmt04-geometric-calibration': ('geometric_measure_theory',4)}
+        expected={'ME-22::thm:portmanteau-22': ('measure_theory',22),'ME-22::thm:prokhorov-22': ('measure_theory',22),'LA-14::thm:lin14-real-spectral': ('linear_algebra',14),'GMT-05::def:hausdorff-dimension-26': ('geometric_measure_theory',5),'GMT-05::cor:hausdorff-union-26': ('geometric_measure_theory',5),'GMT-04::thm:hausdorff-borel-26': ('geometric_measure_theory',4),'ME-20::thm:lch-secondcountable-radon-20': ('measure_theory',20),'GMT-04::thm:hausdorff-lipschitz-26': ('geometric_measure_theory',4),'GMT-04::thm:gmt04-geometric-calibration': ('geometric_measure_theory',4)}
         self.assertEqual({r.target for r in doc.references if r.command=='atlasref'},set(expected))
         for target,(bid,i) in expected.items():
             source=next(b for b in books if b['id']==bid)['chapters'][i-1]
