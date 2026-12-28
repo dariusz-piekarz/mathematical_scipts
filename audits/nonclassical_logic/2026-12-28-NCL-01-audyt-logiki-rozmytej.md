@@ -6,3 +6,5 @@ Wejście: 76b18f56338d50cd9e96ddafecb8759fb28452f3. Odczytano wszystkie 69 dotyc
 - Sprawdzono kontrmodele, McNaughtona (obcięcie i reprezentacja kratowa), podstawienie i kwantyfikatory, relacje rozmyte. Rozpisano indukcję potęg Łukasiewicza i formułę ścieżkową wraz z wymianą supremów w domknięciu przechodnim. Sprawdzono Warshalla, ultrametryki, liczby rozmyte, metrykę jednostajną, Mamdaniego i Sugeno; uściślono całkę symetryczną i oba kierunki kryterium dodatniej całki.
 - DG-01/S3/R3/E3: typy, warunki pustości, terminologia „identyczność”, „indukcja względem”, „inkluzja”; brak ostrzeżeń parsera, NCL-01 106/106 odsyłaczy i 127 etykiet. 17/17 kontroli, w tym wyczerpująca kontrola wstawiania punktu dla wszystkich norm na łańcuchach 2–5-elementowych i wszystkich luk; 0 nierozwiązanych /331 kandydatów globalnej bramki standardów, 0 naruszeń terminologii rozdziału. Testy skończone nie zastępują dowodów.
 - Odbiór techniczny całego tomu pozostaje otwarty.
+
+- Korekta globalna R3: Tożsamość → Identyczność, blob poprzedni `3089fe6c62df40b4b32cfb0b880c77710e39eeff`, aktualny `4e141e0f36d63760ded5c2a35633b5dbe896fa5e`. Rewalidacja zmienionej frazy oraz testów całego tomu.

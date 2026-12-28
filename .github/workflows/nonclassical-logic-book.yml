@@ -9,6 +9,7 @@ on:
       - '.github/ci-requests/nonclassical-logic-book.json'
       - 'application/config/preambles/NCL.tex'
       - 'tools/tests/test_nonclassical_logic.py'
+      - 'tools/tests/test_nonclassical_logic_ch*.py'
       - 'latex/pl/**'
       - 'shared/pl/**'
       - 'application/config/preambles/**'
@@ -33,49 +34,60 @@ jobs:
           CI_BEFORE: ${{ github.event.before }}
         run: python3 tools/validate_ci_request.py --workflow nonclassical-logic-book --before "$CI_BEFORE" --head "$GITHUB_SHA" --fetch-missing
       - name: Validate NCL sources and finite quantum model
-        run: python -m unittest tools.tests.test_nonclassical_logic -v
+        run: |
+          python -m unittest discover -s tools/tests -p 'test_nonclassical_logic*.py' -v
+          python tools/check_terminology.py --paths chapters/pl/nonclassical_logic/*.tex
+      - name: Install NCL TeX packages
+        if: needs.scope.outputs.required == 'true'
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y --no-install-recommends latexmk lmodern texlive-latex-extra texlive-lang-polish texlive-fonts-recommended texlive-science
+          mkdir -p "$RUNNER_TEMP/ncl"
+          kpsewhich stmaryrd.sty
       - name: Prepare logic and set theory references
         if: needs.scope.outputs.required == 'true'
-        uses: xu-cheng/latex-action@v3
-        with:
-          root_file: logic_and_set_theory.tex
-          working_directory: books/pl
-          args: -pdf -interaction=nonstopmode -halt-on-error -file-line-error
+        working-directory: books/pl
+        run: |
+          export TEXINPUTS="$RUNNER_TEMP/ncl:"
+          pdflatex -draftmode -interaction=nonstopmode -halt-on-error -file-line-error "-output-directory=$RUNNER_TEMP/ncl" logic_and_set_theory.tex
       - name: Prepare model theory references
         if: needs.scope.outputs.required == 'true'
-        uses: xu-cheng/latex-action@v3
-        with:
-          root_file: model_theory.tex
-          working_directory: books/pl
-          args: -pdf -interaction=nonstopmode -halt-on-error -file-line-error
+        working-directory: books/pl
+        run: |
+          export TEXINPUTS="$RUNNER_TEMP/ncl:"
+          pdflatex -draftmode -interaction=nonstopmode -halt-on-error -file-line-error "-output-directory=$RUNNER_TEMP/ncl" model_theory.tex
       - name: Prepare general topology references
         if: needs.scope.outputs.required == 'true'
-        uses: xu-cheng/latex-action@v3
-        with:
-          root_file: general_topology.tex
-          working_directory: books/pl
-          args: -pdf -interaction=nonstopmode -halt-on-error -file-line-error
+        working-directory: books/pl
+        run: |
+          export TEXINPUTS="$RUNNER_TEMP/ncl:"
+          pdflatex -draftmode -interaction=nonstopmode -halt-on-error -file-line-error "-output-directory=$RUNNER_TEMP/ncl" general_topology.tex
       - name: Prepare measure theory references
         if: needs.scope.outputs.required == 'true'
-        uses: xu-cheng/latex-action@v3
-        with:
-          root_file: measure_theory.tex
-          working_directory: books/pl
-          args: -pdf -interaction=nonstopmode -halt-on-error -file-line-error
+        working-directory: books/pl
+        run: |
+          export TEXINPUTS="$RUNNER_TEMP/ncl:"
+          pdflatex -draftmode -interaction=nonstopmode -halt-on-error -file-line-error "-output-directory=$RUNNER_TEMP/ncl" measure_theory.tex
       - name: Compile nonclassical logic PDF
         if: needs.scope.outputs.required == 'true'
-        uses: xu-cheng/latex-action@v3
-        with:
-          root_file: nonclassical_logic.tex
-          working_directory: books/pl
-          args: -pdf -g -interaction=nonstopmode -halt-on-error -file-line-error
+        working-directory: books/pl
+        run: |
+          export TEXINPUTS="$RUNNER_TEMP/ncl:"
+          latexmk -pdf -interaction=nonstopmode -halt-on-error -file-line-error "-outdir=$RUNNER_TEMP/ncl" nonclassical_logic.tex
       - name: Validate final NCL PDF and log
         if: needs.scope.outputs.required == 'true'
         working-directory: books/pl
         run: |
-          test -s nonclassical_logic.pdf
-          test -s nonclassical_logic.log
-          if grep -Ei 'Undefined control sequence|undefined references|multiply defined labels|Overfull \\hbox|Missing character|destination with the same identifier|Token not allowed in a PDF string' nonclassical_logic.log; then
+          out="$RUNNER_TEMP/ncl"
+          test -s "$out/nonclassical_logic.pdf"
+          test -s "$out/nonclassical_logic.log"
+          expected=$(python -c 'import json; d=json.load(open("../../catalog/books.json")); print(len(next(b for b in d["books"] if b["id"]=="nonclassical_logic")["chapters"]))')
+          test "$(grep -F -c '\contentsline {chapter}' "$out/nonclassical_logic.toc")" -eq "$expected"
+          for aux in logic_and_set_theory model_theory general_topology measure_theory; do
+            test -s "$out/$aux.aux"
+            test ! -f "$out/$aux.pdf"
+          done
+          if grep -Ei 'Undefined control sequence|undefined references|multiply defined labels|Overfull \\[hv]box|Missing character|destination with the same identifier|Token not allowed in a PDF string' "$out/nonclassical_logic.log"; then
             exit 1
           fi
       - name: Archive NCL PDF and log
@@ -84,6 +96,5 @@ jobs:
         with:
           name: nonclassical-logic-pdf
           path: |
-            books/pl/nonclassical_logic.pdf
-            books/pl/nonclassical_logic.log
+            ${{ runner.temp }}/ncl/nonclassical_logic.*
           if-no-files-found: warn

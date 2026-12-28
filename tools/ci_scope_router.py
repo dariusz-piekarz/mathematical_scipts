@@ -475,6 +475,9 @@ def route(before,after,changed,*,rtpc_validation_unchanged=False,alias_delta=Non
             # jobs before TeX; changing them is not itself a PDF dependency.
             full=True
             reasons[p]='registered_source_regression_input'
+        elif p in {f'tools/tests/test_nonclassical_logic_ch{n:02d}.py' for n in range(1,11)}:
+            reference_test_books |= all_books & {'nonclassical_logic'}
+            reasons[p]='registered_ncl_chapter_regression'
         elif p in ({f'.github/workflows/functional-analysis-ch{n}.yml'
                     for n in ('01','02','03','04','05','06','07','08','09','10','11','12','13','26','27','28')} |
                    {f'tools/tests/test_functional_analysis_ch{n}.py'

@@ -9,3 +9,5 @@
 - E3/S3/R3: zgodność źródeł i numeracji etykiet, korekta terminologii identyczności, odwzorowania i indukcji względem budowy formuły. Parser bez ostrzeżeń; 127/127 odsyłaczy rozstrzygnięte, 96 etykiet; bramka standardów 0/331, terminologia 0 naruszeń.
 - Kontrole niezależne od dowodu: enumeracja jąder na algebrach zbiorów górnych małych porządków, porównanie filtrów głównych i zamkniętych zbiorów górnych, wszystkie wartościowania jednej zmiennej na naturalnie ponumerowanych porządkach do pięciu punktów oraz warunek podnoszenia i oszacowanie indeksów. Łącznie 23/23 testy NCL.
 - Odbiór lokalny źródła: PASS. Końcowy PDF i globalny odbiór produkcyjny pozostają etapem całego tomu.
+
+- Korekta globalna R3: Indukujemy po budowie → Indukujemy względem budowy, blob poprzedni `bbacc201c9808784f4d97765ab8e6b1c70b7f487`, aktualny `3db2a3d9b86696719b6221bc2f3b09a29b4a9c89`. Rewalidacja zmienionej frazy oraz testów całego tomu.

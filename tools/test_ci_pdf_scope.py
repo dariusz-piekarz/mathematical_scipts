@@ -26,6 +26,25 @@ class PdfScopeTests(unittest.TestCase):
         self.assertFalse(route(books, books, ['.github/workflows/functional-analysis-ch99.yml'])['scope_resolved'])
         self.assertFalse(route(books, books, ['tools/tests/test_functional_analysis_ch99.py'])['scope_resolved'])
 
+    def test_ncl_dedicated_workflow_and_regression_ownership(self):
+        from ci_scope_router import catalog, route
+        root = Path(__file__).resolve().parents[1]
+        books = catalog(root)
+        result = route(books, books, ['.github/workflows/nonclassical-logic-book.yml'])
+        self.assertTrue(result['scope_resolved'])
+        self.assertEqual(result['books'], ['nonclassical_logic'])
+        self.assertEqual(result['compile_books'], ['nonclassical_logic'])
+        self.assertNotIn('nonclassical_logic', PDF_WORKFLOW_BOOKS['logic-and-set-theory-chapter'])
+        for n in range(1, 11):
+            path = f'tools/tests/test_nonclassical_logic_ch{n:02d}.py'
+            result = route(books, books, [path])
+            self.assertTrue(result['scope_resolved'])
+            self.assertEqual(result['books'], ['nonclassical_logic'])
+            self.assertEqual(result['compile_books'], [])
+            self.assertEqual(result['classification_reasons'][path],
+                             'registered_ncl_chapter_regression')
+        self.assertFalse(route(books, books, ['tools/tests/test_nonclassical_logic_ch99.py'])['scope_resolved'])
+
     def test_lst_standalone_workflow_owner(self):
         from ci_scope_router import catalog, route
         root = Path(__file__).resolve().parents[1]

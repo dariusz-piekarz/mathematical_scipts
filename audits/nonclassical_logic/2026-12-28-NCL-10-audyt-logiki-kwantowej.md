@@ -10,3 +10,5 @@
 - E3/S3/R3: 35/35 odsyłaczy rozstrzygnięte, 82 etykiety, parser bez ostrzeżeń; standardy 0/329 usterek, terminologia 0 naruszeń.
 - Kontrole uzupełniające: dokładna arytmetyka macierzy Pauliego i rzutów wspólnych, zgodność faz Wignera, rozkłady przemiennych rzutów. Pierwsze uruchomienie ujawniło błąd porównania zmiennoprzecinkowego w regresji; zastąpiono porównanie arytmetyką dokładną, usunięto zależność od numpy; 39/39 końcowych testów NCL.
 - Odbiór lokalny źródła: PASS; globalny techniczny i PDF następnie.
+
+- Korekta globalna E3: oba historyczne odwołania do AF-32 zmieniono na aktualne AL-14/OP-14 i OP-14/OP-06; blob przed korektą `a6fef276fa102832d46f6bcec60d160592102771`, po korekcie `daab16beab11a6fb472fab3572125fc7632b0927`. Rewalidacja tych fragmentów i testów tomu.

@@ -216,8 +216,7 @@ FINAL_WRAPPERS = {
         "owners": [
             "logic_and_set_theory",
             "model_theory",
-            "metamathematics",
-            "nonclassical_logic"
+            "metamathematics"
         ],
         "jobs": [
             [
@@ -252,6 +251,7 @@ FINAL_WRAPPERS = {
             ]
         ],
         "steps": [
+            "Install NCL TeX packages",
             "Prepare logic and set theory references",
             "Prepare model theory references",
             "Prepare general topology references",
