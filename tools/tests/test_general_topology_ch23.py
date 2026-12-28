@@ -169,6 +169,7 @@ def source_integration() -> tuple[int, int]:
     assert len(labels) == len(set(labels)), "Duplicate chapter labels"
     assert set(refs) <= set(labels), sorted(set(refs) - set(labels))
     assert "AT-20::thm:lefschetz-v10" in chapter
+    assert "GMT-05::def:hausdorff-dimension-26" in chapter
     for label in (
         "def:topog23-order", "def:topog23-dim",
         "prop:topog23-homeomorphism", "lem:topog23-closed-shrinking",

@@ -127,6 +127,7 @@ def source_integrity() -> tuple[int, int]:
     ):
         assert formula in text, formula
 
+    assert "AM2-19::ma2:thm:ascoli-compact" in text
     # A basic product condition can require different target values.
     maps = {(a,b) for a in range(2) for b in range(2)}
     subbasic = []
