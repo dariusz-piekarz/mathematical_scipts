@@ -1,0 +1,18 @@
+# DG — pierwszy nieaktywny pakiet podstaw (28.12.2026)
+
+Właściciel: kontynuacja podstawowego DG (odrębnie od kontynuacji DG4/TD4). Stan: złożenie kandydatów, nie odbiór matematyczny. Baza ITER6 `21fc0b0f0eefada1360eb46ef2f5ef2decc21504`. [Plan lokalny DG](../../../../docs/pl/plan_dg_geometria_rozniczkowa.md), [mapa zakresów i dowody zachowania](routing.json).
+
+| Kandydat | Wiersze | Etykiety | Dowody | TikZ |
+| --- | ---: | ---: | ---: | ---: |
+| [DG-01-rozmaitosci-gladkie.tex](DG-01-rozmaitosci-gladkie.tex) | 4489 | 59 | 37 | 13 |
+| [DG-02-wiazki-wektorowe.tex](DG-02-wiazki-wektorowe.tex) | 1953 | 15 | 3 | 6 |
+| [DG-03-pola-wektorowe-i-przeplywy.tex](DG-03-pola-wektorowe-i-przeplywy.tex) | 2809 | 46 | 11 | 10 |
+| [fragment-TD-04-rozszerzanie-izotopii-i-kolnierz.tex](fragment-TD-04-rozszerzanie-izotopii-i-kolnierz.tex) | 135 | 1 | 1 | 0 |
+
+**Wynik strukturalny:** wszystkie 120/120 historycznych etykiet zachowane w trzech rozdziałach i odłożonym fragmencie; jedna nowa kotwica rozdziałowa, 0 duplikatów. 52/52 bloki dowodów i 29/29 bloków TikZ identyczne tekstowo. 41/41 przykładów zachowanych, w jednym wyłącznie korekta językowa „tożsamość” → „identyczność”. Środowiska zbilansowane. 133/137 zwykłych odsyłaczy ma cel w pakiecie; cztery pozostałe odpowiadają istniejącym etykietom starego DG16/17/18/14, lecz wymagają docelowego routingu. Dwa wcześniejsze kwalifikowane odsyłacze (KAT, AA) pozostają do sprawdzenia. Jest to kontrola strukturalna, nie produkcyjny resolver.
+
+Rozdział DG-01 obejmuje przestrzenie styczne i kostyczne oraz różniczkowanie odwzorowań, lokalne immersje, submersje i zanurzenia. Przeniesiono kompletny przykład rzutowań po konstrukcji wiązki stycznej w DG-02, a przykład wiązki normalnej po teorii sklejania. DG-03 zachowuje rachunek pól, pochodną Liego dla funkcji i pól oraz ewolucje. Twierdzenie o rozszerzaniu izotopii wraz z dowodem, przykładem i uwagą o kołnierzu zostało wydzielone do osobnego, nieaktywnego fragmentu oczekującego na TD-04. Nie przeniesiono ani nie zmieniono aktywnych źródeł.
+
+Otwarte: DG-02 musi jeszcze uzgodnić materiał DG16 o wiązce normalnej (bez powielenia dowodu) i DG04 o Grassmannianach (właściciel liniowej teorii LA; zastosowania geometryczne w DG). Podstawy rozmaitości zespolonych pozostają tymczasowo przy DG-01, bez kopiowania do DG-17; granica zakresu do rozliczenia przed aktywacją. Rozliczenie wcześniejszych właścicieli, odsyłaczy i wszystkich audytów pozostaje otwarte: obecny rejestr wejściowy dla starych DG01/DG02 ma DG-01 pending, E0.
+
+Następny krok: naprawczy odczyt DG-01 sekcje 1–3 wraz z tekstem ciągłym, następnie pozostałe sekcje; DG-02 po scaleniu wymienionych materiałów. Brak CI/PDF, formalnych statusów i zmian aktywnego katalogu.

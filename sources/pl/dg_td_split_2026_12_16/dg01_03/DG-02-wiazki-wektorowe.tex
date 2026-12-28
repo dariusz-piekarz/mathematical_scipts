@@ -1,0 +1,1953 @@
+\chapter{Wiązki wektorowe i przekroje}
+\label{ch:dg-wiazki-wektorowe}
+\providecommand{\atlasref}[2]{#2}
+
+W Rozdziale~\ref{ch:rozmaitosci} skonstruowaliśmy przestrzenie styczne
+i kostyczne w punktach rozmaitości oraz różniczki odwzorowań gładkich.
+Teraz składamy rodziny przestrzeni wektorowych w jeden obiekt
+geometryczny: wiązkę. Wprowadzamy jej lokalny opis, konstrukcję
+za pomocą funkcji przejścia i przykłady, a następnie przechodzimy
+do wiązki normalnej podrozmaitości.
+
+
+\section{Wiązki wektorowe}\label{sec:wiazki-wektorowe}
+Motywacją do wprowadzenia pojęcia wiązki wektorowej jest chęć badania przestrzeni wektorowych zależnych od punktu rozmaitości. Klasycznym przykładem jest rozmaitość $M$, dla której każdemu punktowi $p \in M$ przypisana jest przestrzeń styczna $T_pM$. Ponieważ przestrzenie te zmieniają się wraz z punktem, wygodnie jest traktować je jako jeden geometryczny obiekt. Wiązka wektorowa formalizuje tę ideę: nad każdym punktem przestrzeni bazowej umieszczone jest włókno będące przestrzenią wektorową, a lokalnie wiązka rzędu $k$ wygląda jak iloczyn kartezjański $U \times \R^k$. Globalnie jednak może mieć nietrywialną strukturę topologiczną, co pozwala opisywać zjawiska niedostrzegalne z lokalnego punktu widzenia.
+\begin{definicja}[Wiązka wektorowa]
+\index{wiazka wektorowa@Wiązka wektorowa}
+\index{trywializacja wiazki@Trywializacja wiązki}
+\label{def:wiazka-wektorowa}
+\emph{Wiązką wektorową} rzędu $k$ nad rozmaitością gładką $M$
+wymiaru $n$ nazywamy rozmaitość gładką $E$ wymiaru $n+k$ wraz
+z odwzorowaniem gładkim
+$
+\pi\colon E\to M,
+$
+zwanym \emph{rzutowaniem}, takim że:
+\begin{enumerate}[label=(\roman*)]
+\item dla każdego $p\in M$ włókno
+$
+E_p:=\pi^{-1}(p)
+$
+jest wyposażone w strukturę $k$-wymiarowej rzeczywistej przestrzeni
+wektorowej;
+
+\item dla każdego $p\in M$ istnieje otwarte otoczenie $U\subseteq M$
+punktu $p$ oraz dyfeomorfizm
+$
+\Psi\colon \pi^{-1}(U)\to U\times\R^k
+$
+spełniający
+$
+\operatorname{pr}_1\circ\Psi
+=
+\pi|_{\pi^{-1}(U)},
+$
+taki że dla każdego $q\in U$ ograniczenie
+$
+\Psi|_{E_q}\colon E_q\to\{q\}\times\R^k\cong\R^k
+$
+jest izomorfizmem liniowym.
+\end{enumerate}
+Odwzorowanie $\Psi$ nazywamy \emph{lokalną trywializacją} wiązki.
+Rozmaitość $M$ nazywamy \emph{bazą} wiązki, natomiast $E$ jej
+\emph{przestrzenią całkowitą}.
+\end{definicja}
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[>=Stealth,scale=1.05,line cap=round]
+\fill[manifoldblue!12] (-3.1,1.0)
+ .. controls (-2.1,.92) and (-1.1,1.15) .. (0,1.04)
+ .. controls (1.1,.94) and (2.1,1.18) .. (3.1,1.08)
+ --(3.1,-.39)
+ .. controls (2.1,-.30) and (1.1,-.52) .. (0,-.43)
+ .. controls (-1.1,-.35) and (-2.1,-.55) .. (-3.1,-.47) --cycle;
+\draw[manifoldblue!75!black,very thick]
+ plot[domain=-3.1:3.1,samples=35] ({\x},{1.04+.10*sin(50*\x)});
+\draw[manifoldblue!75!black,thick]
+ plot[domain=-3.1:3.1,samples=35] ({\x},{-.43+.10*sin(50*\x)});
+\foreach \xx in {-2.65,-1.95,-1.3,-.65,.65,1.3,1.95,2.65}
+ \draw[manifoldblue!52,thin] (\xx,{-.43+.10*sin(50*\xx)})
+ --(\xx,{1.04+.10*sin(50*\xx)});
+\draw[manifoldgreen!65!black,very thick] (0,-.43)--(0,1.04);
+\draw[manifoldgreen!65!black,very thick]
+ plot[domain=-3.15:3.15,samples=40] ({\x},{-2.04+.10*sin(50*\x)});
+\fill[manifoldred] (0,.42) circle (2.6pt) node[right,font=\small] {$e\in E_p$};
+\fill[manifoldred] (0,-2.04) circle (2.6pt) node[below,font=\small] {$p=\pi(e)$};
+\draw[->,thick,manifoldred] (0,-.52)--(0,-1.9)
+ node[midway,right,font=\small] {$\pi$};
+\node[manifoldblue!75!black,font=\large\bfseries] at (-2.9,1.4) {$E$};
+\node[manifoldgreen!60!black,font=\large\bfseries] at (3.45,-2.03) {$M$};
+\end{tikzpicture}
+\caption{Lokalny obraz wiązki $\pi\colon E\to M$. Wyróżniono wektor $e$ i jego rzut $\pi(e)=p$. Włókna narysowano jako fragmenty prostych; ogólnie mają wymiar $k$.}
+\label{fig:diagram-wiazki}
+\end{figure}
+
+
+
+
+
+
+
+Rysunek~\ref{fig:trywializacja} przedstawia lokalną trywializację
+z Definicji~\ref{def:wiazka-wektorowa}: zachowuje ona punkt bazy
+i jest liniowa na każdym włóknie.
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[>=Stealth,scale=.95,line cap=round]
+\fill[manifoldblue!13] (-4.4,1.16)
+ .. controls (-3.55,1.22) and (-2.2,.93) .. (-1.35,.98)
+ --(-1.35,-.46)
+ .. controls (-2.2,-.51) and (-3.55,-.23) .. (-4.4,-.28) --cycle;
+\draw[manifoldblue!75!black,thick]
+ plot[domain=-4.4:-1.35,samples=25] ({\x},{1.08+.11*sin(52*\x)});
+\draw[manifoldblue!75!black,thick]
+ plot[domain=-4.4:-1.35,samples=25] ({\x},{-.36+.11*sin(52*\x)});
+\foreach \xx in {-3.9,-3.35,-2.8,-2.25,-1.7}
+ \draw[manifoldblue!50,thin] (\xx,{-.36+.11*sin(52*\xx)})
+ --(\xx,{1.08+.11*sin(52*\xx)});
+\fill[manifoldgreen!13] (1.35,-.36) rectangle (4.4,1.08);
+\draw[manifoldgreen!65!black,thick] (1.35,-.36) rectangle (4.4,1.08);
+\foreach \xx in {1.85,2.4,2.95,3.5,4.05}
+ \draw[manifoldgreen!55,thin] (\xx,-.36)--(\xx,1.08);
+\fill[manifoldred] (-2.8,.6) circle (2.4pt)
+ node[below,font=\small] {$e\in E_p$};
+\fill[manifoldred] (2.95,.6) circle (2.4pt)
+ node[below,font=\small] {$\Phi(e)=(p,a)$};
+\draw[->,very thick,manifoldred] (-1.14,.39)--(1.12,.39)
+ node[midway,above,font=\small] {$\Phi$};
+\draw[manifoldblue!75!black,thick]
+ plot[domain=-4.4:-1.35,samples=25] ({\x},{-1.6+.07*sin(52*\x)});
+\draw[manifoldgreen!65!black,thick] (1.35,-1.6)--(4.4,-1.6);
+\fill[manifoldred] (-2.8,-1.6) circle (2.2pt) node[below,font=\small] {$p$};
+\fill[manifoldred] (2.95,-1.6) circle (2.2pt) node[below,font=\small] {$p$};
+\draw[->,manifoldblue!70!black,thick] (-2.8,-.47)--(-2.8,-1.4)
+ node[midway,left,font=\small] {$\pi$};
+\draw[->,manifoldgreen!65!black,thick] (2.95,-.47)--(2.95,-1.4)
+ node[midway,right,font=\small] {$\operatorname{pr}_1$};
+\draw[->,manifoldgold!75!black,thick] (-1.12,-1.6)--(1.12,-1.6)
+ node[midway,above,font=\small] {$\mathrm{id}_U$};
+\node[manifoldblue!75!black,font=\small\bfseries] at (-2.85,1.5) {$E|_U$};
+\node[manifoldgreen!65!black,font=\small\bfseries] at (2.9,1.5) {$U\times\R^k$};
+\end{tikzpicture}
+\caption{Trywializacja $\Phi\colon E|_U\to U\times\R^k$ jest liniowa na włóknach i zachowuje punkt bazy: $\operatorname{pr}_1\circ\Phi=\pi$. Linie przedstawiają włókna schematycznie.}
+\label{fig:trywializacja}
+\end{figure}
+
+\begin{definicja}[Sekcja wiązki wektorowej]
+\index{sekcja wiazki wektorowej@Sekcja wiązki wektorowej}
+Niech $\pi\colon E\to M$ będzie wiązką wektorową. \emph{Sekcją}
+(inaczej: \emph{przekrojem}) wiązki $E$ nazywamy
+gładkie odwzorowanie $s\colon M\to E$ spełniające $\pi\circ s=\id_M$.
+Zatem dla każdego $p\in M$ mamy $s(p)\in E_p$. Sekcja wybiera dokładnie jeden wektor
+z każdego włókna i robi to w sposób gładki.
+\end{definicja}
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[>=Stealth,scale=1.06,line cap=round]
+\fill[manifoldblue!11] (-3.05,1.07)
+ .. controls (-1.8,.99) and (-.8,1.22) .. (0,1.13)
+ .. controls (1.6,1.05) and (2.2,1.27) .. (3.05,1.19)
+ --(3.05,-.32)
+ .. controls (2.2,-.26) and (1.6,-.46) .. (0,-.38)
+ .. controls (-.8,-.29) and (-1.8,-.52) .. (-3.05,-.44) --cycle;
+\draw[manifoldblue!75!black,thick]
+ plot[domain=-3.05:3.05,samples=34] ({\x},{1.13+.11*sin(48*\x)});
+\draw[manifoldblue!75!black,thick]
+ plot[domain=-3.05:3.05,samples=34] ({\x},{-.38+.11*sin(48*\x)});
+\foreach \xx in {-2.65,-1.95,-1.3,-.65,0,.65,1.3,1.95,2.65}
+ \draw[manifoldblue!50,thin] (\xx,{-.38+.11*sin(48*\xx)})
+ --(\xx,{1.13+.11*sin(48*\xx)});
+\draw[manifoldgreen!65!black,very thick]
+ plot[domain=-3.12:3.12,samples=38] ({\x},{-1.85+.09*sin(48*\x)});
+\draw[manifoldred,very thick]
+ plot[domain=-3.05:3.05,samples=40] ({\x},{.34+.13*sin(48*\x)});
+\fill[manifoldred] (0,.34) circle (2.6pt) node[above left,font=\small] {$s(p)$};
+\fill[manifoldred] (0,-1.85) circle (2.6pt) node[below,font=\small] {$p$};
+\draw[->,manifoldred,thick] (0,-.5)--(0,-1.7)
+ node[midway,right,font=\small] {$\pi$};
+\node[font=\small\bfseries,manifoldred!85!black] at (3.7,.72) {$s(U)$};
+\node[font=\small\bfseries,manifoldgreen!65!black] at (3.43,-2.22) {$U\subset M$};
+\node[font=\small,manifoldblue!75!black] at (-3.5,1.35) {$E|_U$};
+\end{tikzpicture}
+\caption{Sekcja $s$ wybiera dokładnie jeden wektor $s(p)$ w każdym włóknie nad $p$. Czerwona krzywa przedstawia jej obraz nad pokazanym fragmentem $U$.}
+\label{fig:sekcja}
+\end{figure}
+
+\begin{przyklad}[Sekcja zerowa]
+Każda wiązka wektorowa posiada naturalną \emph{sekcję zerową} $s_0\colon M\to E,\ s_0(p)=0_p$,
+gdzie $0_p$ jest wektorem zerowym we włóknie $E_p$.
+Gładkość wynika z lokalnego zapisu $p\mapsto(p,0)$.
+\end{przyklad}
+
+
+\begin{przyklad}[Wiązka trywialna]
+Najprostszym przykładem jest $E=M\times\R^k$ z $\pi=\mathrm{pr}_1$ i $\Psi=\id$ — wiązka ta
+nosi nazwę \emph{trywialnej}.
+\end{przyklad}
+
+\begin{definicja}[Izomorfizm wiązek wektorowych]
+\index{izomorfizm wiazek wektorowych@Izomorfizm wiązek wektorowych}
+\label{def:izomorfizm-wiazek}
+Niech
+$
+\pi_E\colon E\to M,
+\
+\pi_F\colon F\to M
+$
+będą wiązkami wektorowymi tego samego rzędu nad $M$.
+\emph{Izomorfizmem wiązek wektorowych nad $M$} nazywamy
+dyfeomorfizm
+$
+\Phi\colon E\to F
+$
+taki, że
+$
+\pi_F\circ\Phi=\pi_E,
+$
+oraz dla każdego $p\in M$ ograniczenie
+$
+\Phi_p:=\Phi|_{E_p}\colon E_p\to F_p
+$
+jest izomorfizmem liniowym.
+
+
+Warunek
+$
+\pi_F\circ\Phi=\pi_E
+$
+oznacza, że $\Phi$ zachowuje punkt bazy: dla każdego $v\in E_p$
+mamy
+$
+\Phi(v)\in F_p.
+$
+\end{definicja}
+
+
+\begin{uwaga}
+\index{wiazka wektorowa@Wiązka wektorowa!trywialnosc lokalna@trywialność lokalna}
+\index{wiazka wektorowa@Wiązka wektorowa!trywialnosc globalna@trywialność globalna}
+Każda wiązka wektorowa jest z definicji \emph{lokalnie trywialna}:
+dla każdego $p\in M$ istnieje otwarte otoczenie $U\ni p$ takie, że
+$
+\pi^{-1}(U)\cong U\times\R^k
+$
+jako wiązki wektorowe nad $U$.
+
+Nie każda wiązka lokalnie trywialna jest jednak globalnie trywialna.
+Innymi słowy, z istnienia lokalnych izomorfizmów
+$
+\pi^{-1}(U)\cong U\times\R^k
+$
+nie wynika istnienie jednego globalnego izomorfizmu
+$
+E\cong M\times\R^k.
+$
+\end{uwaga}
+\begin{przyklad}[Wstęga Möbiusa jako nietrywialna wiązka rzędu $1$]
+\label{prz:mobius}
+\index{wstega Mobiusa\@Wstęga Möbiusa}
+\index{wiazka wektorowa\@Wiązka wektorowa!wstega Mobiusa\@wstęga Möbiusa}
+
+Niech
+$
+M=S^1=\R/2\pi\Z.
+$
+Na przestrzeni $\R^2=\R\times\R$ definiujemy relację
+\[
+(x,t)\sim(y,s)
+\quad\Longleftrightarrow\quad
+\exists k\in\Z
+\quad\text{takie, że}\quad
+y=x+2\pi k,\qquad s=(-1)^k t.
+\]
+Definiujemy przestrzeń ilorazową
+$
+E:=\R^2/\sim.
+$
+Klasę równoważności punktu $(x,t)\in\R^2$ oznaczamy przez
+$
+[x,t].
+$
+
+Interpretacja tej definicji jest następująca:
+przesunięcie pierwszej współrzędnej o jeden pełny obrót, czyli o $2\pi$,
+powoduje zmianę znaku drugiej współrzędnej:
+$
+[x,t]=[x+2\pi,-t].
+$
+Po dwóch pełnych obrotach znak wraca do pierwotnego:
+$
+[x,t]=[x+4\pi,t].
+$
+Właśnie to odwrócenie znaku po jednym obejściu okręgu odpowiada
+skręceniu charakterystycznemu dla wstęgi Möbiusa.
+
+Definiujemy rzutowanie $\pi\colon E\longrightarrow S^1, \ \pi([x,t])=[x]$.
+Jest ono dobrze określone, ponieważ jeśli
+$
+(x,t)\sim(y,s),
+$
+to
+$
+y=x+2\pi k
+$
+dla pewnego $k\in\Z$, a więc
+$
+[y]=[x]
+\quad\text{w}\quad
+\R/2\pi\Z=S^1.
+$
+
+\medskip
+\emph{Lokalna trywialność poza punktem sklejenia.}
+
+Niech $I\subset S^1$ będzie otwartym łukiem, który nie zawiera punktu $[0]$.
+Możemy wtedy wybrać przedział $(a,b)\subset\R, \ b-a\leq2\pi$,
+taki, że każdy punkt $p\in I$ ma dokładnie jednego reprezentanta
+$x\in(a,b)$.
+
+Definiujemy
+\[
+\Psi_I\colon \pi^{-1}(I)\longrightarrow I\times\R,
+\qquad
+\Psi_I([x,t])=([x],t),
+\qquad x\in(a,b).
+\]
+Odwrotność ma postać $\Psi_I^{-1}([x],t)=[x,t], \ x\in(a,b)$.
+Ponieważ na otwartym przedziale długości co najwyżej $2\pi$
+nie trzeba przechodzić
+przez punkt sklejenia, współrzędna włókna nie zmienia znaku i otrzymujemy
+zwykłą lokalną trywializację.
+
+\medskip
+\emph{Lokalna trywialność w otoczeniu punktu $[0]$.}
+
+Wybierzmy
+$
+0<\varepsilon<\pi
+$
+i rozważmy otwarty łuk
+$
+I_0:=\{[a]\in S^1:\,-\varepsilon<a<\varepsilon\}.
+$
+Każdy punkt tego łuku ma dokładnie jednego reprezentanta
+$
+a\in(-\varepsilon,\varepsilon).
+$
+Definiujemy odwrotność lokalnej trywializacji przez $\Psi_0^{-1}\colon I_0\times\R\longrightarrow \pi^{-1}(I_0)$,
+\[
+\Psi_0^{-1}([a],v)=
+\begin{cases}
+[a,v],& a\ge 0,\\[1mm]
+[a+2\pi,-v],& a<0.
+\end{cases}
+\]
+
+To jest właśnie miejsce, w którym pojawia się zmiana znaku.
+Jeżeli $a\ge 0$, to wybieramy reprezentanta $a$ leżącego blisko $0$
+z prawej strony i nic nie zmieniamy.
+Jeżeli natomiast $a<0$, to aby opisać ten sam punkt okręgu za pomocą
+reprezentanta z przedziału bliskiego $2\pi$, musimy zastąpić $a$
+przez $a+2\pi$. Z definicji relacji równoważności mamy wtedy
+$
+[a,v]=[a+2\pi,-v].
+$
+A zatem przejście od reprezentanta $a$ do reprezentanta $a+2\pi$
+wymusza zmianę współrzędnej włókna z $v$ na $-v$.
+To nie jest dodatkowa konwencja, lecz bezpośrednia konsekwencja definicji
+relacji
+$
+(x,t)\sim(x+2\pi,-t).
+$
+
+Odpowiadająca trywializacja ma postać
+\[
+\Psi_0([x,t])=
+\begin{cases}
+([x],t),& -\varepsilon<x<\varepsilon,\\[1mm]
+([x-2\pi],-t),& 2\pi-\varepsilon<x<2\pi+\varepsilon.
+\end{cases}
+\]
+W drugim przypadku odejmujemy $2\pi$, aby wrócić do reprezentanta
+z przedziału $(-\varepsilon,\varepsilon)$, a współrzędna włókna
+musi zmienić znak dokładnie z tego samego powodu co wyżej.
+
+\medskip
+\emph{Funkcje przejścia.}
+
+Wybierzmy dwa otwarte łuki $U_0,U_1\subset S^1$, które pokrywają okrąg,
+przy czym $U_0$ jest małym łukiem wokół punktu $[0]$, a $U_1=S^1\setminus\{[0]\}$.
+Na $U_1$ używamy trywializacji
+$
+\Psi_1([x,t])=([x],t),
+\ x\in(0,2\pi),
+$
+natomiast na $U_0$ trywializacji $\Psi_0$ zdefiniowanej wyżej.
+
+Przecięcie $U_0\cap U_1$ ma dwie składowe spójne:
+jedną w pobliżu punktu $[0]$ od strony dodatniej,
+oraz drugą w pobliżu tego samego punktu od strony ujemnej
+(czyli po identyfikacji: w pobliżu $2\pi$).
+
+Na składowej dodatniej oba opisy używają tego samego reprezentanta $x$,
+więc współrzędna włókna się nie zmienia:
+$
+v\longmapsto v.
+$
+Funkcja przejścia jest tam więc równa
+$
+g=+1.
+$
+
+Na składowej ujemnej jedna trywializacja używa reprezentanta bliskiego $0$,
+a druga reprezentanta bliskiego $2\pi$.
+Przejście między tymi reprezentantami odbywa się przez dodanie lub odjęcie
+$2\pi$, a więc z definicji relacji
+$
+[x,t]=[x+2\pi,-t]
+$
+współrzędna włókna musi zmienić znak:
+$
+v\longmapsto -v.
+$
+Funkcja przejścia jest tam zatem równa
+$
+g=-1.
+$
+
+To dokładnie pokazuje, gdzie geometrycznie pojawia się skręt:
+lokalnie mamy produkt $I\times\R$, lecz przy obejściu bazy dookoła
+współrzędna włókna wraca z przeciwnym znakiem.
+
+\medskip
+Sprawdźmy jeszcze, że otrzymane opisy zgadzają się z topologią
+ilorazową $E$. Niech $q:\R^2\to E$ będzie odwzorowaniem ilorazowym.
+Jest ono otwarte: dla otwartego $A\subset\R^2$ przeciwobraz
+$q^{-1}(q(A))$ jest sumą obrazów $A$ przez homeomorfizmy
+$(x,t)\mapsto(x+2\pi k,(-1)^k t)$, $k\in\Z$.
+Jeżeli otwarty łuk $I\subset S^1$ jest obrazem przedziału
+$J\subset\R$ długości mniejszej niż $2\pi$, to
+$q|_{J\times\R}:J\times\R\to\pi^{-1}(I)$ jest bijekcją:
+każda klasa ma reprezentanta o pierwszej współrzędnej w $J$,
+a dwóch takich reprezentantów nie może różnić przesunięcie
+o niezerową wielokrotność $2\pi$. Jest to homeomorfizm,
+bo jest ciągły i otwarty. Przejścia między tymi współrzędnymi
+mają lokalnie postać
+$(x,t)\mapsto(x+2\pi k,(-1)^k t)$ ze stałym $k$,
+więc są gładkie.
+
+Punkty nad różnymi punktami bazy rozdzielają przeciwobrazy
+rozłącznych łuków w $S^1$. Dwa różne punkty tego samego
+włókna rozdzielają otoczenia w jednym z powyższych
+otwartych iloczynów. Zatem $E$ jest Hausdorffa.
+Przeliczalne pokrycie okręgu takimi łukami i przeliczalne
+bazy iloczynów $J\times\R$ dają drugi aksjomat
+przeliczalności. W konsekwencji $E$ jest gładką
+dwuwymiarową rozmaitością, a odwzorowanie
+$
+\pi\colon E\to S^1
+$
+jest gładką rzeczywistą wiązką liniową rzędu $1$.
+
+\end{przyklad}
+
+\begin{figure}[h]
+\centering
+\begin{minipage}{0.43\textwidth}
+\centering
+\begin{tikzpicture}[>=Stealth,scale=0.82]
+  \fill[manifoldblue!8] (0,-1.25) rectangle (6.3,1.25);
+  \draw[thick,manifoldblue] (0,-1.25) rectangle (6.3,1.25);
+  \foreach \x in {0.9,1.8,2.7,3.6,4.5,5.4}
+    \draw[manifoldblue!35] (\x,-1.25)--(\x,1.25);
+  \draw[very thick,->,manifoldred] (-0.05,1.05) -- (-0.05,-1.05);
+  \draw[very thick,->,manifoldred] (6.35,-1.05) -- (6.35,1.05);
+  \node[above] at (0,1.28) {$0$};
+  \node[above] at (6.3,1.28) {$2\pi$};
+  \node[manifoldred] at (3.15,-1.65) {$t\mapsto-t$};
+\end{tikzpicture}
+
+\smallskip
+\small (a) Prostokąt przed sklejeniem
+\end{minipage}
+\hfill
+\begin{minipage}{0.53\textwidth}
+\centering
+\begin{tikzpicture}
+\begin{axis}[
+  width=\linewidth,
+  height=5.4cm,
+  view={55}{25},
+  axis lines=none,
+  ticks=none,
+  z buffer=sort,
+  clip=false
+]
+\addplot3[
+  surf,
+  shader=faceted,
+  faceted color=manifoldgreen!55!black,
+  draw=manifoldgreen!70!black,
+  domain=0:360,
+  y domain=-0.55:0.55,
+  samples=34,
+  samples y=8
+]
+({(1+y*cos(x/2))*cos(x)},
+ {(1+y*cos(x/2))*sin(x)},
+ {y*sin(x/2)});
+\end{axis}
+\end{tikzpicture}
+
+\smallskip
+\small (b) Model geometryczny w $\R^3$
+\end{minipage}
+\caption{Wstęga Möbiusa: (a) konstrukcja przez sklejenie boków prostokąta z
+odwróceniem współrzędnej włókna, (b) odpowiadająca jej klasyczna powierzchnia
+zanurzona w $\R^3$. Parametryzacja w części (b) ma postać
+$x=(1+t\cos(\theta/2))\cos\theta$,
+$y=(1+t\cos(\theta/2))\sin\theta$,
+$z=t\sin(\theta/2)$. Rysunek pokazuje tylko pas $|t|\leq0.55$;
+w całej wiązce wektorowej $t$ przebiega $\R$.}
+\label{fig:mobius}
+\end{figure}
+
+\begin{stwierdzenie}[Brak globalnej trywializacji]
+\label{prop:mobius-nietrywialna}
+\index{wstega Mobiusa\@Wstęga Möbiusa!nietrywialnosc\@nietrywialność}
+
+Wiązka
+$
+\pi\colon E\to S^1
+$
+z Przykładu~\ref{prz:mobius} nie jest izomorficzna
+z wiązką trywialną
+$
+S^1\times\R\to S^1.
+$
+Inaczej mówiąc, nie istnieje globalna trywializacja
+$
+E\cong S^1\times\R
+$
+jako wiązek nad $S^1$.
+\end{stwierdzenie}
+
+\begin{proof}
+Pokażemy najpierw, że każda ciągła sekcja wiązki $E$
+musi gdzieś znikać.
+
+Niech
+$
+s\colon S^1\to E
+$
+będzie ciągłą sekcją, czyli
+$
+\pi\circ s=\operatorname{id}_{S^1}.
+$
+Podnosząc ją do funkcji na $\R$, możemy zapisać
+$
+s([x])=[x,f(x)]
+$
+dla pewnej ciągłej funkcji
+$
+f\colon\R\to\R.
+$
+Ponieważ
+$
+[x]=[x+2\pi]
+\quad\text{w }S^1,
+$
+musimy mieć
+$
+s([x])=s([x+2\pi]).
+$
+To znaczy
+$
+[x,f(x)]=[x+2\pi,f(x+2\pi)].
+$
+Z definicji relacji równoważności wynika stąd
+$
+f(x+2\pi)=-f(x)
+\ \text{dla każdego }x\in\R.
+$
+
+Załóżmy teraz, że sekcja $s$ jest nigdzie niezerowa.
+Wtedy
+$
+f(x)\neq 0
+\ \text{dla każdego }x\in\R.
+$
+Jako funkcja ciągła na spójnym zbiorze $\R$,
+funkcja $f$ musi mieć stały znak.
+W szczególności liczby $f(0)$ i $f(2\pi)$
+muszą mieć ten sam znak.
+
+Z drugiej strony z warunku
+$
+f(2\pi)=-f(0)
+$
+wynika, że mają znaki przeciwne, o ile tylko $f(0)\neq 0$.
+To sprzeczność. Zatem każda ciągła sekcja wiązki $E$
+musi mieć co najmniej jedno zero.
+
+Tymczasem wiązka trywialna
+$
+S^1\times\R\to S^1
+$
+ma globalną nigdzie niezerową sekcję, na przykład
+$
+s_1(p)=(p,1).
+$
+
+Gdyby istniał izomorfizm wiązek
+$
+\Phi\colon S^1\times\R\longrightarrow E,
+$
+to sekcja
+$
+\Phi\circ s_1
+$
+byłaby globalną nigdzie niezerową sekcją wiązki $E$.
+Jest to niemożliwe na mocy poprzedniego argumentu.
+
+Otrzymujemy sprzeczność. Zatem globalna trywializacja nie istnieje.
+\end{proof}
+
+\begin{uwaga}[Znaczenie topologiczne]
+Wstęga Möbiusa jest podstawowym przykładem sytuacji, w której
+lokalna trywialność nie pociąga za sobą globalnej trywialności.
+Na każdym dostatecznie małym łuku
+$
+I\subset S^1
+$
+mamy izomorfizm
+$
+\pi^{-1}(I)\cong I\times\R,
+$
+jednak nie istnieje jeden globalny izomorfizm
+$
+E\cong S^1\times\R.
+$
+
+Źródłem tej przeszkody jest dokładnie zmiana znaku
+$
+t\longmapsto -t
+$
+po jednym pełnym obejściu bazy.
+To ona powoduje, że lokalne układy współrzędnych na włóknach
+nie mogą zostać sklejone w jeden globalny wybór współrzędnej.
+\end{uwaga}
+
+\begin{przyklad}[Wiązka tautologiczna nad $\mathbb{RP}^1$]
+\label{prz:tautologiczna-rp1}
+\index{wiazka tautologiczna\@Wiązka tautologiczna}
+\index{przestrzen rzutowa\@Przestrzeń rzutowa!wiazka tautologiczna\@wiązka tautologiczna}
+
+Przykład wstęgi Möbiusa ma naturalny związek z rzeczywistą
+przestrzenią rzutową $\mathbb{RP}^1$.
+
+Przypomnijmy, że $\mathbb{RP}^1$ jest przestrzenią
+jednowymiarowych podprzestrzeni liniowych $\R^2$.
+Jej punkty zapisujemy w postaci
+$
+[x_1:x_2],
+\ (x_1,x_2)\in\R^2\setminus\{0\},
+$
+przy czym
+$
+[x_1:x_2]=[\lambda x_1:\lambda x_2]
+\ \text{dla każdego }\lambda\in\R\setminus\{0\}.
+$
+
+
+Każdemu punktowi $[x]\in\mathbb{RP}^1$,
+gdzie $x=(x_1,x_2)\neq0$, odpowiada prosta $L_{[x]}:=\operatorname{span}(x) =\{tx:t\in\R\}\subset\R^2$.
+Definicja ta nie zależy od wyboru reprezentanta,
+ponieważ
+$
+\operatorname{span}(\lambda x)
+=\operatorname{span}(x)
+\ (\lambda\neq0).
+$
+
+Definiujemy przestrzeń całkowitą
+\[
+\boxed{
+\gamma^1
+:=
+\bigl\{
+([x],v)\in\mathbb{RP}^1\times\R^2:
+v\in\operatorname{span}(x)
+\bigr\}
+}
+\]
+oraz rzutowanie
+\[
+\pi_\gamma\colon\gamma^1\longrightarrow\mathbb{RP}^1,
+\qquad
+\pi_\gamma([x],v)=[x].
+\]
+
+Włókno nad punktem $[x]$ ma zatem postać
+$
+\gamma^1_{[x]}
+=
+\bigl\{
+([x],v):v\in\operatorname{span}(x)
+\bigr\}.
+$
+Po utożsamieniu włókna z jego drugą współrzędną
+otrzymujemy
+$
+\gamma^1_{[x]}\cong\operatorname{span}(x)\cong\R.
+$
+Poniższe trywializacje pokażą, że otrzymujemy
+rzeczywistą wiązkę liniową rzędu $1$,
+nazywaną \emph{wiązką tautologiczną}
+lub \emph{kanoniczną wiązką liniową} nad $\mathbb{RP}^1$.
+
+Geometrycznie konstrukcja polega na tym, że nad
+każdym punktem przestrzeni rzutowej umieszczamy
+dokładnie tę prostą w $\R^2$, którą dany punkt
+reprezentuje.
+
+\medskip
+\emph{Lokalne trywializacje.}
+
+Rozważmy standardowe otwarte podzbiory
+$
+U_i:=\{[x_1:x_2]\in\mathbb{RP}^1:x_i\neq0\},\ i=1,2.
+$
+
+
+Na $U_1$ używamy współrzędnej $z=\frac{x_2}{x_1}, \ [x_1:x_2]=[1:z]$.
+Prosta odpowiadająca punktowi $[1:z]$
+jest rozpięta przez wektor $(1,z)$.
+Wybierzmy na niej wektor jednostkowy $u_1(z):=\frac{(1,z)}{\sqrt{1+z^2}}$.
+
+Każdy wektor należący do tej prostej
+można jednoznacznie zapisać jako
+$
+v=t\,u_1(z),
+\ t\in\R.
+$
+Ponieważ $u_1(z)$ jest jednostkowy,
+współczynnik ten wynosi
+$s
+t=\langle v,u_1(z)\rangle,
+$
+gdzie $\langle\cdot,\cdot\rangle$
+oznacza standardowy iloczyn skalarny w $\R^2$.
+
+Definiujemy lokalną trywializację
+$
+\Psi_1\colon
+\pi_\gamma^{-1}(U_1)\longrightarrow U_1\times\R
+$
+wzorem $\Psi_1([1:z],v) = \bigl([1:z],\langle v,u_1(z)\rangle\bigr)$.
+Jej odwrotność ma postać $\Psi_1^{-1}([1:z],t) = \bigl([1:z],t\,u_1(z)\bigr)$.
+
+Analogicznie na $U_2$ używamy współrzędnej $w=\frac{x_1}{x_2}, \ [x_1:x_2]=[w:1]$,
+i wybieramy wektor jednostkowy $u_2(w):=\frac{(w,1)}{\sqrt{1+w^2}}$.
+Otrzymujemy drugą lokalną trywializację $\Psi_2([w:1],v) = \bigl([w:1],\langle v,u_2(w)\rangle\bigr)$,
+której odwrotność jest dana przez $\Psi_2^{-1}([w:1],t) = \bigl([w:1],t\,u_2(w)\bigr)$.
+
+Sprawdźmy strukturę gładką przestrzeni całkowitej,
+którą na razie traktujemy jako podzbiór
+$\mathbb{RP}^1\times\R^2$ z topologią podprzestrzeni.
+Nad $U_1$ współrzędne $(z,v_1,v_2)$ spełniają
+$v_2=zv_1$. Jest to wykres gładkiej funkcji
+$(z,v_1)\mapsto zv_1$, a zatem gładka powierzchnia
+w $U_1\times\R^2$. W tych współrzędnych
+$t=\langle v,u_1(z)\rangle=v_1\sqrt{1+z^2}$,
+więc $\Psi_1$ i jej odwrotność są gładkie.
+Analogicznie nad $U_2$ mamy wykres $v_1=wv_2$
+oraz $t=v_2\sqrt{1+w^2}$. Obszary $U_1,U_2$
+pokrywają $\mathbb{RP}^1$, toteż $\gamma^1$
+jest gładką dwuwymiarową podrozmaitością produktu,
+a $\Psi_1,\Psi_2$ są lokalnymi trywializacjami
+liniowymi na każdym włóknie.
+
+\medskip
+\emph{Funkcje przejścia i zmiana znaku.}
+
+Obliczmy funkcję przejścia między
+trywializacjami $\Psi_1$ i $\Psi_2$.
+
+Na przecięciu $U_1\cap U_2$ mamy $z\neq0, \ w=\frac1z$.
+Zatem
+$
+u_2(w)=\operatorname{sgn}(z)\,u_1(z)
+$
+oraz
+$
+u_2(1/z)=\operatorname{sgn}(z)\,u_1(z).
+$
+
+Wyjaśnijmy jej znaczenie.
+
+Jeżeli $z>0$, to
+$
+u_2(1/z)=u_1(z),
+$
+a więc oba lokalnie wybrane wektory jednostkowe
+mają ten sam zwrot.
+
+Jeżeli natomiast $z<0$, to
+$
+u_2(1/z)=-u_1(z).
+$
+Oba wektory rozpinają tę samą prostą,
+ale mają przeciwne zwroty.
+
+Niech teraz
+$
+v=t_1u_1(z)=t_2u_2(1/z).
+$
+Z poprzedniej równości dostajemy
+$
+t_1u_1(z)
+=
+t_2\operatorname{sgn}(z)u_1(z),
+$
+a zatem
+$
+t_2=\operatorname{sgn}(z)t_1.
+$
+
+Funkcja przejścia ma więc postać
+\[
+\boxed{
+g_{21}([1:z])
+=
+\begin{cases}
++1,&z>0,\\
+-1,&z<0.
+\end{cases}
+}
+\]
+
+Przecięcie $U_1\cap U_2$ ma dwie składowe
+spójności, odpowiadające $z>0$ oraz $z<0$.
+Na jednej z nich współrzędna włókna
+pozostaje niezmieniona, a na drugiej
+zmienia znak.
+
+Zmiana znaku nie oznacza zmiany samego
+wektora $v\in\R^2$.
+Wektor ten pozostaje ten sam.
+Zmienia się jedynie jego współrzędna
+względem innego wyboru wektora jednostkowego
+rozpinającego tę samą prostą.
+
+W szczególności
+$
+v=t\,u=(-t)(-u).
+$
+Ta prosta równość algebraiczna wyjaśnia
+geometrycznie występowanie funkcji przejścia
+równej $-1$.
+
+\medskip
+\emph{Identyfikacja $\mathbb{RP}^1$ z okręgiem.}
+
+Pokażemy teraz, że wiązka $\gamma^1$
+jest izomorficzna z wstęgą Möbiusa
+skonstruowaną w Przykładzie~\ref{prz:mobius}.
+
+
+Zdefiniujmy odwzorowanie
+$
+F\colon S^1\longrightarrow\mathbb{RP}^1
+$
+wzorem $F([\theta]) = [\cos(\theta/2):\sin(\theta/2)]$.
+
+Najpierw sprawdźmy, że jest ono dobrze określone.
+Jeżeli
+$
+[\theta]=[\varphi]\in S^1,
+$
+to
+$
+\varphi=\theta+2\pi k
+$
+dla pewnego $k\in\Z$.
+Wówczas
+\[
+\begin{aligned}
+\cos(\varphi/2)
+&=\cos(\theta/2+\pi k)
+=(-1)^k\cos(\theta/2),\\
+\sin(\varphi/2)
+&=\sin(\theta/2+\pi k)
+=(-1)^k\sin(\theta/2).
+\end{aligned}
+\]
+Ponieważ w przestrzeni rzutowej
+utożsamiamy niezerowe wielokrotności
+tego samego wektora, otrzymujemy
+$
+[\cos(\varphi/2):\sin(\varphi/2)]
+=
+[\cos(\theta/2):\sin(\theta/2)].
+$
+
+Pokażemy, że $F$ jest dyfeomorfizmem.
+
+Różnowartościowość wynika z faktu, że
+jeśli
+$
+[\cos(\theta/2):\sin(\theta/2)]
+=
+[\cos(\varphi/2):\sin(\varphi/2)],
+$
+to odpowiadające im wektory jednostkowe
+różnią się co najwyżej znakiem:
+\[
+\begin{pmatrix}
+\cos(\varphi/2)\\
+\sin(\varphi/2)
+\end{pmatrix}
+=
+\pm
+\begin{pmatrix}
+\cos(\theta/2)\\
+\sin(\theta/2)
+\end{pmatrix}.
+\]
+Stąd
+$
+\frac{\varphi}{2}
+=
+\frac{\theta}{2}+\pi k
+$
+dla pewnego $k\in\Z$, czyli
+$
+\varphi=\theta+2\pi k.
+$
+A zatem $[\varphi]=[\theta]$.
+
+Aby wykazać surjektywność, weźmy dowolny
+punkt $[x_1:x_2]\in\mathbb{RP}^1$.
+Normalizując jego reprezentanta, możemy zapisać $\frac{(x_1,x_2)}{\sqrt{x_1^2+x_2^2}} = (\cos\alpha,\sin\alpha)$
+dla pewnego $\alpha\in\R$.
+Wtedy
+$
+F([2\alpha])
+=
+[\cos\alpha:\sin\alpha]
+=
+[x_1:x_2].
+$
+
+Dla pełności wskażmy również gładką
+odwrotność. Utożsamiając $S^1$
+z okręgiem jednostkowym w $\mathbb C$,
+otrzymujemy wzór
+\[
+\boxed{
+F^{-1}([x_1:x_2])
+=
+\frac{(x_1+ix_2)^2}{x_1^2+x_2^2}.
+}
+\]
+Wyrażenie po prawej stronie należy do $S^1$,
+ponieważ jego moduł wynosi $1$.
+Nie zależy ono od reprezentanta:
+zastąpienie $(x_1,x_2)$ przez
+$(\lambda x_1,\lambda x_2)$ mnoży
+licznik i mianownik przez $\lambda^2$.
+
+Jeżeli
+$
+(x_1,x_2)=(\cos\alpha,\sin\alpha),
+$
+to
+$
+F^{-1}([x_1:x_2])
+=(\cos\alpha+i\sin\alpha)^2
+=e^{2i\alpha}.
+$
+Widzimy więc, że jest to rzeczywiście
+odwrotność $F$.
+
+Zarówno $F$, jak i $F^{-1}$
+są gładkie w lokalnych współrzędnych,
+a zatem
+$
+S^1\cong\mathbb{RP}^1
+$
+jako rozmaitości gładkie.
+
+\medskip
+\emph{Jawny izomorfizm wiązek.}
+
+Dla $\theta\in\R$ oznaczmy
+\[
+u(\theta)
+:=
+\begin{pmatrix}
+\cos(\theta/2)\\
+\sin(\theta/2)
+\end{pmatrix}.
+\]
+Jest to wektor jednostkowy rozpinający
+prostą odpowiadającą punktowi $F([\theta])$.
+
+Zdefiniujmy odwzorowanie
+$
+\Phi\colon E\longrightarrow\gamma^1
+$
+wzorem
+\[
+\Phi([\theta,t])
+=
+\bigl(
+[\cos(\theta/2):\sin(\theta/2)],
+t\,u(\theta)
+\bigr).
+\]
+
+Wartość $\Phi([\theta,t])$ rzeczywiście
+należy do $\gamma^1$, ponieważ
+$
+t\,u(\theta)
+\in\operatorname{span}(u(\theta)).
+$
+
+Sprawdźmy dokładnie, że $\Phi$
+jest dobrze określone na klasach równoważności.
+
+Jeżeli
+$
+(\theta,t)\sim(\varphi,s),
+$
+to dla pewnego $k\in\Z$ mamy
+$
+\varphi=\theta+2\pi k,
+\ 
+s=(-1)^k t.
+$
+Jednocześnie
+$
+u(\varphi)
+=
+u(\theta+2\pi k)
+=
+(-1)^k u(\theta).
+$
+Stąd
+$
+s\,u(\varphi)=t\,u(\theta).
+$
+Ponadto
+$
+[u(\varphi)]=[u(\theta)]
+\ \text{w }\mathbb{RP}^1.
+$
+W konsekwencji
+$
+\Phi([\varphi,s])=\Phi([\theta,t]).
+$
+Odwzorowanie $\Phi$ jest więc
+dobrze określone.
+
+W szczególności dla jednego pełnego obrotu
+otrzymujemy rachunek
+\[
+\begin{aligned}
+\Phi([\theta+2\pi,-t])
+&=
+\bigl([u(\theta+2\pi)],-t\,u(\theta+2\pi)\bigr)\\
+&=
+\bigl([-u(\theta)],(-t)(-u(\theta))\bigr)\\
+&=
+\bigl([u(\theta)],t\,u(\theta)\bigr)\\
+&=\Phi([\theta,t]).
+\end{aligned}
+\]
+Widzimy zatem, że zmiana znaku
+współrzędnej włókna w definicji wstęgi Möbiusa
+jest dokładnie kompensowana zmianą znaku
+wektora jednostkowego reprezentującego
+punkt przestrzeni rzutowej.
+
+Odwzorowanie $\Phi$ zachowuje rzutowania,
+gdyż
+\[
+\begin{aligned}
+\pi_\gamma(\Phi([\theta,t]))
+&=[\cos(\theta/2):\sin(\theta/2)]\\
+&=F([\theta])\\
+&=F(\pi([\theta,t])).
+\end{aligned}
+\]
+
+Otrzymujemy więc przemienny diagram
+\begin{center}
+\begin{tikzcd}
+E \arrow[r,"\Phi"] \arrow[d,"\pi"']
+&
+\gamma^1 \arrow[d,"\pi_\gamma"]
+\\
+S^1 \arrow[r,"F"']
+&
+\mathbb{RP}^1
+\end{tikzcd}
+\end{center}
+Pokażemy teraz, że $\Phi$ jest bijekcją.
+Niech
+$
+([x],v)\in\gamma^1.
+$
+Wybierzmy jednostkowy wektor $u$
+rozpinający prostą $[x]$.
+Możemy zapisać
+$
+u=(\cos\alpha,\sin\alpha)
+$
+dla pewnego $\alpha\in\R$.
+Ponieważ $v\in\operatorname{span}(u)$,
+istnieje dokładnie jedna liczba $t\in\R$
+taka, że
+$
+v=tu.
+$
+Jest nią
+$
+t=\langle v,u\rangle.
+$
+Wówczas
+$
+\Phi([2\alpha,t])
+=
+([u],tu)
+=
+([x],v),
+$
+co dowodzi surjektywności.
+
+Sprawdźmy również, że otrzymana klasa
+$[2\alpha,t]\in E$ nie zależy od wyboru
+wektora jednostkowego $u$.
+
+Na tej samej prostej istnieją dokładnie
+dwa wektory jednostkowe: $u$ oraz $-u$.
+Jeżeli zastąpimy $u$ przez $-u$, to możemy
+zastąpić $\alpha$ przez $\alpha+\pi$,
+natomiast współczynnik $t$ przez $-t$:
+$
+v=tu=(-t)(-u).
+$
+Otrzymujemy wtedy parę
+$
+(2\alpha+2\pi,-t),
+$
+która jest równoważna z $(2\alpha,t)$,
+ponieważ
+$
+(2\alpha,t)\sim(2\alpha+2\pi,-t).
+$
+Dodanie do $\alpha$ całkowitej wielokrotności
+$2\pi$ również nie zmienia klasy w $E$.
+
+Możemy zatem zdefiniować odwrotność $\Phi^{-1}([x],v) = [2\alpha,\langle v,u\rangle]$,
+gdzie $u=(\cos\alpha,\sin\alpha)$
+jest dowolnym wektorem jednostkowym
+rozpinającym $[x]$.
+
+Wykazaliśmy, że wzór ten nie zależy
+od dokonanych wyborów.
+Bezpośrednio otrzymujemy
+\[
+\Phi^{-1}\circ\Phi=\operatorname{id}_E,
+\qquad
+\Phi\circ\Phi^{-1}=\operatorname{id}_{\gamma^1}.
+\]
+
+Pozostaje uzasadnić gładkość.
+
+Wybierzmy dostatecznie mały otwarty łuk
+$I\subset S^1$, na którym można gładko
+wybrać reprezentanta kąta $\theta$.
+Na $\pi^{-1}(I)$ używamy trywializacji
+wstęgi Möbiusa zapisującej każdy punkt
+jednoznacznie jako $[\theta,t]$.
+
+Na odpowiadającym mu obszarze $F(I)\subset\mathbb{RP}^1$
+wybieramy gładki wektor jednostkowy
+$
+u(F([\theta]))=u(\theta).
+$
+Otrzymujemy wówczas trywializację
+wiązki tautologicznej $([x],v)\longmapsto ([x],\langle v,u([x])\rangle)$.
+
+W tych lokalnych trywializacjach
+odwzorowanie $\Phi$ ma szczególnie prostą postać:
+$
+([\theta],t)\longmapsto(F([\theta]),t).
+$
+Jest więc gładkie, ponieważ $F$
+jest dyfeomorfizmem.
+Jego lokalna odwrotność ma postać
+$
+([x],t)\longmapsto(F^{-1}([x]),t)
+$
+i również jest gładka.
+
+Ponadto na każdym włóknie $\Phi$
+jest izomorfizmem liniowym:
+$
+t\longmapsto t\,u(\theta).
+$
+
+Ostatecznie $\Phi$ jest izomorfizmem
+gładkich wiązek wektorowych nad
+dyfeomorfizmem baz $F$:
+\[
+(E\xrightarrow{\pi}S^1)
+\cong
+(\gamma^1\xrightarrow{\pi_\gamma}\mathbb{RP}^1).
+\]
+Definicja~\ref{def:izomorfizm-wiazek} dotyczy wiązek
+nad tą samą bazą; tutaj utożsamiamy bazy przez $F$,
+a równanie $\pi_\gamma\circ\Phi=F\circ\pi$
+zastępuje warunek zachowania punktu bazy.
+
+\medskip
+\emph{Geometryczna interpretacja skręcenia.}
+
+Wyjaśnijmy jeszcze, dlaczego w tej konstrukcji
+naturalnie pojawia się wstęga Möbiusa,
+a nie wiązka trywialna.
+
+Punkt $F([\theta]) = [\cos(\theta/2):\sin(\theta/2)]$
+reprezentuje prostą przechodzącą przez początek
+układu współrzędnych, tworzącą z dodatnią
+półosią poziomą kąt $\theta/2$.
+
+Kiedy $\theta$ przebiega przedział
+$[0,2\pi]$, prosta wykonuje obrót o kąt $\pi$.
+Jest to pełne obejście przestrzeni $\mathbb{RP}^1$,
+ponieważ proste rozpięte przez $u$ i $-u$
+są identyczne.
+
+Jednak wybrany w sposób ciągły
+wektor jednostkowy
+$
+u(\theta)
+=
+(\cos(\theta/2),\sin(\theta/2))
+$
+nie wraca do swojej początkowej wartości: $u(0)=(1,0),\ u(2\pi)=(-1,0)=-u(0)$.
+
+Aby ten sam wektor $v$ we włóknie
+przedstawić po pełnym obejściu bazy,
+jego współczynnik musi więc zmienić znak:
+$
+v=t\,u(0)=(-t)\,u(2\pi).
+$
+Otrzymujemy dokładnie identyfikację
+$
+(0,t)\sim(2\pi,-t)
+$
+charakterystyczną dla wstęgi Möbiusa.
+
+\medskip
+\emph{Nietrywialność wiązki tautologicznej.}
+
+Z wykazanego izomorfizmu i
+Stwierdzenia~\ref{prop:mobius-nietrywialna}
+wynika już, że $\gamma^1$ nie jest trywialna.
+Można to również zobaczyć bezpośrednio
+z jej geometrycznej konstrukcji.
+
+Przypuśćmy, że istnieje globalna
+nigdzie niezerowa ciągła sekcja
+$
+s\colon\mathbb{RP}^1\longrightarrow\gamma^1.
+$
+Dla $\theta\in[0,2\pi]$ możemy zapisać $s(F([\theta])) = \bigl(F([\theta]),a(\theta)u(\theta)\bigr)$,
+gdzie $a\colon[0,2\pi]\to\R$
+jest funkcją ciągłą.
+
+Ponieważ
+$
+F([0])=F([2\pi]),
+$
+wartości przekroju na końcach przedziału
+muszą być równe:
+$
+a(0)u(0)=a(2\pi)u(2\pi).
+$
+Korzystając z równości
+$
+u(2\pi)=-u(0),
+$
+otrzymujemy
+$
+a(0)u(0)=-a(2\pi)u(0),
+$
+a więc
+$
+a(2\pi)=-a(0).
+$
+
+Z twierdzenia o wartości pośredniej
+wynika, że funkcja $a$ musi mieć zero
+w przedziale $[0,2\pi]$.
+Istnieje zatem $\theta_0$ takie, że
+$
+a(\theta_0)=0,
+$
+czyli
+$
+s(F([\theta_0]))
+=
+(F([\theta_0]),0).
+$
+Jest to sprzeczne z założeniem,
+że przekrój jest nigdzie niezerowy.
+
+Tymczasem każda trywialna wiązka
+liniowa rzędu $1$ posiada globalny
+nigdzie niezerowy przekrój.
+
+W konsekwencji
+$
+\gamma^1\not\cong\mathbb{RP}^1\times\R
+$
+jako wiązki wektorowe nad $\mathbb{RP}^1$.
+
+Wiązka tautologiczna nad $\mathbb{RP}^1$
+jest więc dokładnie tą samą
+nietrywialną wiązką liniową,
+którą geometrycznie opisuje wstęga Möbiusa.
+\end{przyklad}
+
+\subsection*{Wiązka styczna}
+
+Pokażemy, że zbiór $TM:=\bigsqcup_{p\in M}T_pM$
+można w naturalny sposób wyposażyć w strukturę rozmaitości gładkiej
+wymiaru $2n$, tak by rzutowanie $\pi\colon TM\to M, \ \pi(v)=p \quad\text{dla }v\in T_pM$,
+było wiązką wektorową rzędu $n$.
+Punkt $p=\pi(v)$ nazywamy \emph{podstawą}, natomiast
+$T_pM=\pi^{-1}(p)$ jest włóknem wiązki stycznej nad $p$.
+
+Niech $\{(U_\alpha,\varphi_\alpha)\}$ będzie atlasem na $M$,
+$\varphi_\alpha=(x^1_\alpha,\dots,x^n_\alpha)$.
+Definiujemy $\tilde U_\alpha:=\pi^{-1}(U_\alpha)\subseteq TM$
+oraz
+\[
+\tilde\varphi_\alpha\colon
+\tilde U_\alpha\to
+\varphi_\alpha(U_\alpha)\times\R^n\subseteq\R^{2n},
+\]
+\[
+\tilde\varphi_\alpha\Big(
+\sum_{i=1}^n v^i
+\left.\frac{\partial}{\partial x^i_\alpha}\right|_p
+\Big)
+:=
+(\varphi_\alpha(p),v^1,\dots,v^n).
+\]
+
+Każde $\tilde\varphi_\alpha$ jest bijekcją na $\varphi_\alpha(U_\alpha)\times\R^n$
+(dla ustalonego $p$, współrzędne $v^i$ względem bazy $\{\partial/\partial x^i_\alpha|_p\}$
+wyznaczają bijekcję liniową $T_pM\to\R^n$).
+
+Z reguły transformacji~\eqref{eq:transformacja-derywacji} wynika,
+że dla $x\in\varphi_\alpha(U_\alpha\cap U_\beta)$ i $v\in\R^n$
+odwzorowanie przejścia ma postać
+\[
+\big(\tilde\varphi_\beta\circ\tilde\varphi_\alpha^{-1}\big)(x,v)=\Big(
+(\varphi_\beta\circ\varphi_\alpha^{-1})(x),\ D(\varphi_\beta\circ\varphi_\alpha^{-1})(x)
+\cdot v\Big).
+\]
+Najpierw określamy topologię na $TM$: zbiór $A\subset TM$
+jest otwarty wtedy i tylko wtedy, gdy każdy
+$\tilde\varphi_\alpha(A\cap\tilde U_\alpha)$ jest otwarty.
+Zmiany współrzędnych powyżej są homeomorfizmami, a ich dziedziny
+$\varphi_\alpha(U_\alpha\cap U_\beta)\times\R^n$ są otwarte.
+Wynika stąd, że $\tilde U_\alpha$ są otwarte, a
+$\tilde\varphi_\alpha$ są homeomorfizmami: obraz dowolnego otwartego
+zbioru z jednej mapy jest otwarty także w każdej nakładającej się mapie.
+Rzutowanie $\pi$ jest ciągłe, bo lokalnie ma postać $(x,v)\mapsto x$.
+Gładkość zmiany współrzędnych wynika z reguły
+\eqref{eq:transformacja-derywacji}. Zatem $\{(\tilde
+U_\alpha,\tilde\varphi_\alpha)\}$ jest atlasem na $TM$. Punkty o różnych
+podstawach rozdzielają przeciwobrazy rozłącznych otoczeń w $M$;
+dwa różne wektory w jednym włóknie rozdzielają kule w jednej mapie
+$\tilde\varphi_\alpha$. Stąd $TM$ jest Hausdorffa. Z przeliczalności
+bazy $M$ wybieramy przeliczalną rodzinę dziedzin map pokrywającą $M$.
+Obrazy tych map w $TM$ mają przeliczalne bazy euklidesowe, których
+przeciwobrazy tworzą przeliczalną bazę $TM$.
+
+Tak skonstruowana rozmaitość $TM$, wraz z rzutowaniem $\pi$ i lokalnymi trywializacjami
+$\Psi_\alpha=(\varphi_\alpha^{-1}\times\id)\circ\tilde\varphi_\alpha$, jest wiązką
+wektorową rzędu $n$ nad $M$ — \emph{wiązką styczną}.
+
+\subsection*{Wiązka kostyczna}
+
+Definiujemy teraz \emph{wiązkę kostyczną}
+$T^*M:=\bigsqcup_{p\in M}T_p^*M$ oraz rzutowanie
+$\pi^*\colon T^*M\to M$, $\pi^*(\omega)=p$ dla $\omega\in T_p^*M$.
+Nad $U_\alpha$ określamy mapę
+\[
+\tilde\varphi_\alpha^*\Big(\sum_i\xi_i\,dx^i_\alpha|_p\Big)
+:=(\varphi_\alpha(p),\xi_1,\ldots,\xi_n).
+\]
+Jest ona bijekcją na $\varphi_\alpha(U_\alpha)\times\R^n$,
+ponieważ $\{dx^i_\alpha|_p\}$ jest bazą każdego włókna.
+Dla $x\in\varphi_\alpha(U_\alpha\cap U_\beta)$
+reguła~\eqref{eq:transformacja-wspolrzednych-kowektora} daje
+\[
+\big(\tilde\varphi_\beta^*\circ(\tilde\varphi_\alpha^*)^{-1}\big)(x,\xi)
+=\Big(\varphi_\beta\circ\varphi_\alpha^{-1}(x),
+D(\varphi_\beta\circ\varphi_\alpha^{-1})(x)^{-\mathsf T}\xi\Big).
+\]
+Pochodna odwzorowania przejścia jest gładka i odwracalna,
+więc również jej odwrotna transpozycja zależy gładko od $x$.
+Wzory te pozwalają określić topologię i atlas na $T^*M$
+tak samo jak dla $TM$; są też liniowe na każdym włóknie.
+Dowód, że $T^*M$ jest wiązką wektorową rzędu $n$ nad $M$,
+dopełnia to samo sprawdzenie:
+punkty o różnych podstawach rozdzielają przeciwobrazy otoczeń bazy,
+punkty jednego włókna rozdzielają kule współrzędnych dualnych; bazy
+euklidesowe w przeliczalnym pokryciu map dają drugi aksjomat przeliczalności.
+
+\begin{definicja}
+\emph{Polem wektorowym} na $M$ nazywamy gładką sekcję wiązki stycznej, tzn.\ gładkie
+odwzorowanie $X\colon M\to TM$ z $\pi\circ X=\id_M$ (a więc $X(p)\in T_pM$ dla każdego
+$p$). \emph{Polem kowektorowym} na $M$ nazywamy gładką sekcję wiązki kostycznej $T^*M$.
+\end{definicja}
+
+\begin{definicja}[Ramka i ramka lokalna]
+\label{def:ramka-lokalna}
+\index{ramka@Ramka}
+\index{ramka@Ramka!lokalna}
+\index{ramka@Ramka!dualna}
+\emph{Ramką} w przestrzeni wektorowej $V$ wymiaru $r$
+nazywamy uporządkowaną bazę $(e_1,\ldots,e_r)$.
+Kolejność wektorów jest częścią danych.
+Uporządkowany układ $k$ liniowo niezależnych wektorów,
+gdzie $k\leq r$, nazywamy \emph{$k$-ramką};
+gdy trzeba podkreślić $k=r$, mówimy o ramce pełnej.
+
+Niech $\pi:E\to M$ będzie gładką wiązką wektorową rzędu $r$,
+a $U\subseteq M$ zbiorem otwartym.
+\emph{Gładka ramka lokalna} $E$ nad $U$ to układ
+gładkich sekcji $e_1,\ldots,e_r:U\to E|_U$ taki, że
+$(e_1(p),\ldots,e_r(p))$ jest bazą $E_p$ dla każdego $p\in U$.
+Jeśli $U=M$, ramkę nazywamy \emph{globalną}.
+Analogicznie lokalna $k$-ramka składa się z $k$ sekcji
+liniowo niezależnych w każdym punkcie.
+Intuicyjnie ramka lokalna wybiera gładko bazę w każdym włóknie;
+ramka w jednym punkcie jest tylko jedną taką bazą.
+
+Jeśli we włóknach zadano iloczyn skalarny, ramka jest
+\emph{ortonormalna}, gdy
+$\langle e_i(p),e_j(p)\rangle=\delta_{ij}$.
+\emph{Ramką dualną} do $(e_i)$ nazywamy rodzinę baz dualnych
+$(e^1,\ldots,e^r)$, określoną przez
+$e^i_p(e_j(p))=\delta^i_j$.
+Dla wiązki zespolonej stosujemy te same definicje z bazami
+nad $\C$; przy ortonormalności używamy iloczynu hermitowskiego.
+\end{definicja}
+
+\begin{stwierdzenie}[Ramka a trywializacja]
+\label{prop:ramka-trywializacja}
+Gładka ramka $(e_1,\ldots,e_r)$ wiązki $E$ nad $U$
+wyznacza trywializację
+\[
+ \Psi_e:E|_U\longrightarrow U\times\R^r,\qquad
+ \Psi_e\!\left(\sum_{i=1}^r a^i e_i(p)\right)
+       =(p,(a^1,\ldots,a^r)).
+\]
+Odwrotnie, każda trywializacja wyznacza taką ramkę.
+W szczególności ramki lokalne istnieją wokół każdego punktu,
+a ramka globalna istnieje dokładnie wtedy, gdy wiązka jest trywialna.
+\end{stwierdzenie}
+\begin{proof}
+Jeśli $\Psi:E|_U\to U\times\R^r$ jest trywializacją,
+niech $b_1,\ldots,b_r$ będzie standardową bazą $\R^r$.
+Kładziemy $e_i(p)=\Psi^{-1}(p,b_i)$.
+Są to gładkie sekcje, a liniowy izomorfizm na każdym
+włóknie przenosi bazę $(b_i)$ na bazę $(e_i(p))$.
+
+W drugą stronę jednoznaczność współczynników w bazie
+daje bijektywność podanego $\Psi_e$.
+Sprawdźmy gładkość obu kierunków.
+W dowolnej pomocniczej trywializacji
+$\Phi:E|_V\to V\times\R^r$, gdzie $V\subset U$,
+zapiszmy $\Phi(e_i(p))=(p,A_i(p))$.
+Kolumny $A_i(p)$ tworzą gładką macierz $A(p)$
+o niezerowym wyznaczniku, ponieważ $(e_i(p))$ jest bazą.
+W tych współrzędnych $\Psi_e^{-1}$ ma postać
+$(p,a)\mapsto(p,A(p)a)$, a $\Psi_e$ postać
+$(p,v)\mapsto(p,A(p)^{-1}v)$.
+Macierz odwrotna jest gładka, gdyż jej współczynniki
+są ilorazami dopełnień algebraicznych przez niezerowy $\det A(p)$.
+Oba odwzorowania są więc gładkie i liniowe na włóknach.
+Ramka dualna także jest gładka: jej współczynniki
+w dualnej bazie pomocniczej są wierszami $A(p)^{-1}$.
+Wybór $U=M$ dowodzi stwierdzenia o ramce globalnej.
+\end{proof}
+
+W mapie $(U,x)$ rozmaitości $M^n$ pola
+$(\partial/\partial x^1,\ldots,\partial/\partial x^n)$
+tworzą \emph{ramkę współrzędnościową} $TM|_U$,
+a $(\dd x^1,\ldots,\dd x^n)$ jest ramką dualną.
+Ogólna ramka styczna jest gładkim wyborem bazy;
+nie wymagamy, by pochodziła od jednego układu współrzędnych.
+
+\begin{przyklad}[Ramka o zmiennych współczynnikach]
+\label{prz:ramka-plaszczyzna}
+Na $\R^2$ weźmy $e_1=\partial_x$ i
+$e_2=x\partial_x+\partial_y$.
+Macierz ich współczynników w ramce
+$(\partial_x,\partial_y)$ to
+$A(x,y)=\begin{psmallmatrix}1&x\\0&1\end{psmallmatrix}$.
+Ma wyznacznik $1$ w każdym punkcie, zatem $(e_1,e_2)$
+jest ramką globalną.
+Z odwrotnej macierzy
+$A^{-1}=\begin{psmallmatrix}1&-x\\0&1\end{psmallmatrix}$
+otrzymujemy ramkę dualną
+$e^1=\dd x-x\dd y$, $e^2=\dd y$.
+Istotnie, $e^1(e_1)=1$, $e^1(e_2)=x-x=0$,
+$e^2(e_1)=0$, $e^2(e_2)=1$.
+Dlatego wektor $v=a\partial_x+b\partial_y$
+ma współczynniki $(a-xb,b)$ w nowej ramce:
+$v=(a-xb)e_1+be_2$.
+Wektor pozostaje ten sam; zmieniają się jego współczynniki.
+\end{przyklad}
+
+\section{Funkcje przejścia i operacje na wiązkach}
+
+Lokalna trywialność pozwala opisywać wiązkę macierzami. Ta postać jest
+szczególnie użyteczna przy konstruowaniu wiązek normalnych podrozmaitości.
+
+Niech $\Psi_i:E|_{U_i}\to U_i\times\R^r$ będą trywializacjami.
+Dla każdego $p\in U_i$ mają one postać $\Psi_i(e)=(p,\psi_{i,p}(e)),\ e\in E_p$,
+gdzie $\psi_{i,p}:E_p\to\R^r$ jest izomorfizmem liniowym.
+Na przecięciu $U_i\cap U_j$ otrzymujemy więc zmianę trywializacji daną wzorem $\Psi_j\circ\Psi_i^{-1}(p,v)=(p,g_{ji}(p)v)$,
+gdzie $g_{ji}(p)\in\mathrm{GL}(r,\R)$ jest macierzą izomorfizmu
+liniowego $\psi_{j,p}\circ\psi_{i,p}^{-1}$.
+W ten sposób otrzymujemy gładkie odwzorowania $g_{ji}:U_i\cap U_j\longrightarrow\mathrm{GL}(r,\R)$,
+zwane \emph{funkcjami przejścia}. Na przecięciach spełniają one
+\begin{equation}\label{eq:warunek-kocyklu-wiazki}
+g_{ii}=I,\qquad g_{ij}=g_{ji}^{-1},\qquad
+g_{ki}=g_{kj}g_{ji}\quad\text{na }U_i\cap U_j\cap U_k.
+\end{equation}
+Ostatnia równość porównuje bezpośrednie przejście z $i$ do $k$
+z przejściem przez $j$; nazywamy ją warunkiem kocyklu.
+
+
+\begin{twierdzenie}[Sklejanie wiązki z funkcji przejścia]
+Niech $\{U_i\}$ będzie otwartym pokryciem rozmaitości $M$, a gładkie funkcje
+$g_{ji}:U_i\cap U_j\to\mathrm{GL}(r,\R)$ spełniają
+warunek~\eqref{eq:warunek-kocyklu-wiazki}. Wtedy istnieje
+wiązka wektorowa rzędu $r$ o tych funkcjach przejścia.
+\end{twierdzenie}
+
+\begin{proof}
+Na sumie rozłącznej $Z:=\bigsqcup_i(U_i\times\R^r)$ wprowadzamy relację
+\[
+(p,v)_i\sim(p,w)_j
+\quad\Longleftrightarrow\quad
+p\in U_i\cap U_j,\quad w=g_{ji}(p)v.
+\]
+Jest to relacja równoważności: pierwsza i druga tożsamość
+w~\eqref{eq:warunek-kocyklu-wiazki}
+dają zwrotność i symetrię, trzecia zaś przechodniość.
+
+Niech $E:=Z/\sim$ będzie zbiorem klas równoważności i określmy
+$\pi:E\to M$ wzorem $\pi([p,v]_i)=p$.
+Dla każdego $i$ definiujemy odwzorowanie
+\[
+\Psi_i:\pi^{-1}(U_i)\longrightarrow U_i\times\R^r,
+\qquad
+\Psi_i([p,v]_j)=(p,g_{ij}(p)v).
+\]
+Jest ono dobrze określone: jeżeli $(p,v)_j\sim(p,w)_k$, to
+$w=g_{kj}(p)v$, a z warunku kocyklu wynika $g_{ik}(p)w =g_{ik}(p)g_{kj}(p)v =g_{ij}(p)v$.
+Ponadto $\Psi_i$ jest bijekcją, której odwrotność ma postać $\Psi_i^{-1}(p,v)=[p,v]_i$.
+
+Nadajemy teraz $E$ topologię, przyjmując, że zbiór $A\subset E$
+jest otwarty wtedy i tylko wtedy, gdy dla każdego $i$ zbiór $\Psi_i\bigl(A\cap\pi^{-1}(U_i)\bigr)$
+jest otwarty w $U_i\times\R^r$.
+Warunki te rzeczywiście określają topologię: zbiór pusty i całe $E$
+są otwarte, a ponieważ każde $\Psi_i$ jest bijekcją,
+obrazy sum dowolnych rodzin oraz przecięć skończonych
+odpowiadają odpowiednio sumom i przecięciom ich obrazów.
+
+Wykażemy, że każda $\Psi_i$ jest homeomorfizmem.
+
+Najpierw zauważmy, że $\pi^{-1}(U_i)$ jest zbiorem otwartym
+w $E$. Istotnie, dla każdego $j$ mamy
+\[
+\Psi_j\bigl(
+\pi^{-1}(U_i)\cap\pi^{-1}(U_j)
+\bigr)
+=(U_i\cap U_j)\times\R^r,
+\]
+a zbiór po prawej stronie jest otwarty w $U_j\times\R^r$.
+
+Niech następnie $V\subset U_i\times\R^r$ będzie otwarty.
+Zbadamy otwartość zbioru $\Psi_i^{-1}(V)$ w $E$.
+Dla każdego $j$ zachodzi
+\[
+\begin{aligned}
+&\Psi_j\bigl(
+\Psi_i^{-1}(V)\cap\pi^{-1}(U_j)
+\bigr)\\
+&\qquad =
+(\Psi_j\circ\Psi_i^{-1})
+\bigl(V\cap((U_i\cap U_j)\times\R^r)\bigr).
+\end{aligned}
+\]
+Odwzorowanie przejścia ma postać $\Psi_j\circ\Psi_i^{-1}(p,v) =(p,g_{ji}(p)v)$.
+Jest ono homeomorfizmem zbioru
+$(U_i\cap U_j)\times\R^r$ na siebie, gdyż $g_{ji}$
+jest gładka, a odwrotność jest dana wzorem $(p,w)\longmapsto(p,g_{ij}(p)w)$.
+Wobec tego rozważany obraz jest otwarty w
+$(U_i\cap U_j)\times\R^r$, a więc również
+w $U_j\times\R^r$. Z definicji topologii na $E$
+wynika, że $\Psi_i^{-1}(V)$ jest otwarty.
+Dowodzi to ciągłości $\Psi_i$.
+
+Z drugiej strony, jeżeli
+$A\subset\pi^{-1}(U_i)$ jest otwarty, to jest również
+otwarty w $E$, ponieważ $\pi^{-1}(U_i)$ jest otwarty.
+Z definicji topologii otrzymujemy, że $\Psi_i(A) =\Psi_i\bigl(A\cap\pi^{-1}(U_i)\bigr)$
+jest otwarty w $U_i\times\R^r$.
+Zatem $\Psi_i$ jest odwzorowaniem otwartym.
+Ponieważ jest także ciągłą bijekcją, jest homeomorfizmem.
+
+Skonstruujemy teraz na $E$ gładki atlas wymiaru
+$\dim M+r$. Niech $(W_\alpha,\varphi_\alpha)$ będzie
+mapą rozmaitości $M$ i oznaczmy $n:=\dim M$.
+Na zbiorze $\pi^{-1}(U_i\cap W_\alpha)$ definiujemy
+\[
+\widetilde\varphi_{i\alpha}
+:=
+(\varphi_\alpha\times\operatorname{id}_{\R^r})
+\circ\Psi_i.
+\]
+Jest to homeomorfizm na otwarty podzbiór $\varphi_\alpha(U_i\cap W_\alpha)\times\R^r \subset\R^{n+r}$.
+Otrzymane odwzorowania tworzą atlas topologiczny na $E$.
+
+Na przecięciu dziedzin dwóch takich map
+zmiana współrzędnych ma postać
+\[
+\begin{aligned}
+&\widetilde\varphi_{j\beta}
+\circ\widetilde\varphi_{i\alpha}^{-1}(x,v)\\
+&\qquad =
+\Bigl(
+\varphi_\beta\circ\varphi_\alpha^{-1}(x),
+g_{ji}(\varphi_\alpha^{-1}(x))v
+\Bigr).
+\end{aligned}
+\]
+Jest ona gładka, ponieważ zmiany współrzędnych na
+$M$ oraz funkcje przejścia $g_{ji}$ są gładkie.
+Jej odwrotność otrzymujemy przez zamianę
+$(i,\alpha)$ z $(j,\beta)$, zatem także jest gładka.
+Otrzymany atlas jest gładki.
+
+Włókna $E_p=\pi^{-1}(\{p\})$ wyposażamy w działania
+liniowe przeniesione z $\R^r$ przez dowolną
+trywializację $\Psi_i$, dla której $p\in U_i$.
+Działania te nie zależą od wyboru trywializacji,
+ponieważ wszystkie funkcje przejścia $g_{ji}(p)$
+są izomorfizmami liniowymi.
+Ponadto w lokalnych współrzędnych rzutowanie
+$\pi$ przyjmuje postać $(x,v)\longmapsto x$,
+jest więc gładkie.
+
+Pozostaje uzasadnić, że $E$ jest przestrzenią
+Hausdorffa i spełnia drugi aksjomat przeliczalności.
+
+Najpierw zauważmy, że $\pi$ jest ciągłe.
+Istotnie, dla każdego otwartego $O\subset M$ mamy
+\[
+\Psi_i\bigl(
+\pi^{-1}(O)\cap\pi^{-1}(U_i)
+\bigr)
+=(O\cap U_i)\times\R^r,
+\]
+co jest zbiorem otwartym w $U_i\times\R^r$.
+Zatem $\pi^{-1}(O)$ jest otwarty w $E$.
+
+Niech $e_1,e_2\in E$ będą różnymi punktami.
+Jeżeli $\pi(e_1)\ne\pi(e_2)$, to ponieważ $M$
+jest przestrzenią Hausdorffa, istnieją rozłączne
+otwarte otoczenia $V_1,V_2\subset M$ punktów
+$\pi(e_1)$ i $\pi(e_2)$. Wówczas
+$\pi^{-1}(V_1)$ i $\pi^{-1}(V_2)$ są rozłącznymi
+otwartymi otoczeniami punktów $e_1$ i $e_2$.
+
+Jeżeli natomiast $\pi(e_1)=\pi(e_2)=p$,
+wybieramy $i$ takie, że $p\in U_i$.
+Ponieważ $\Psi_i$ jest bijekcją, istnieją różne
+$v_1,v_2\in\R^r$ takie, że $\Psi_i(e_1)=(p,v_1), \ \Psi_i(e_2)=(p,v_2)$.
+Wybieramy rozłączne otwarte kule
+$B_1,B_2\subset\R^r$ wokół $v_1$ i $v_2$.
+Wówczas $\Psi_i^{-1}(U_i\times B_1), \ \Psi_i^{-1}(U_i\times B_2)$
+są rozłącznymi otwartymi otoczeniami
+punktów $e_1$ i $e_2$.
+Stąd $E$ jest przestrzenią Hausdorffa.
+
+Na koniec wykażemy drugi aksjomat przeliczalności.
+Ponieważ $M$ ma przeliczalną bazę topologii,
+pokrycie $\{U_i\}$ ma przeliczalne podpokrycie
+$\{U_{i_k}\}_{k\in\N}$.
+Każda przestrzeń $U_{i_k}\times\R^r$ ma
+przeliczalną bazę $\mathcal B_k$.
+Ponieważ $\Psi_{i_k}$ jest homeomorfizmem
+i $\pi^{-1}(U_{i_k})$ jest otwarty w $E$,
+rodzina
+\[
+\mathcal B:=
+\bigcup_{k\in\N}
+\left\{
+\Psi_{i_k}^{-1}(B):B\in\mathcal B_k
+\right\}
+\]
+jest przeliczalną rodziną zbiorów otwartych w $E$.
+
+Jest ona bazą topologii na $E$. Istotnie, jeżeli
+$A\subset E$ jest otwarty i $e\in A$, to istnieje
+$k$ takie, że $\pi(e)\in U_{i_k}$.
+Zbiór $\Psi_{i_k}\bigl( A\cap\pi^{-1}(U_{i_k}) \bigr)$
+jest otwarty i zawiera $\Psi_{i_k}(e)$.
+Możemy więc wybrać $B\in\mathcal B_k$ takie, że
+\[
+\Psi_{i_k}(e)\in B
+\subset
+\Psi_{i_k}\bigl(
+A\cap\pi^{-1}(U_{i_k})
+\bigr).
+\]
+Wówczas $e\in\Psi_{i_k}^{-1}(B)\subset A$.
+Zatem $E$ spełnia drugi aksjomat przeliczalności.
+Wraz z opisanym wyżej atlasem daje to strukturę
+rozmaitości gładkiej na $E$ i żądaną wiązkę wektorową
+rzędu $r$.
+\end{proof}
+
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[>=Stealth,scale=1.02,line cap=round]
+\node[font=\small] at (0,1.75) {ten sam $e\in E_p$, gdzie $p\in U_i\cap U_j$};
+\fill[manifoldblue!12] (-3,0) ellipse (1.27 and .83);
+\draw[manifoldblue!70!black,thick] (-3,0) ellipse (1.27 and .83);
+\draw[->,manifoldblue!45!black,thin] (-4.08,0)--(-1.96,0);
+\draw[->,manifoldblue!45!black,thin] (-3,-.62)--(-3,.63);
+\draw[->,manifoldred,very thick] (-3,0)--(-2.35,.47)
+ node[pos=.72,above,font=\small] {$v_i$};
+\fill[manifoldgreen!12] (3,0) ellipse (1.27 and .83);
+\draw[manifoldgreen!65!black,thick] (3,0) ellipse (1.27 and .83);
+\draw[->,manifoldgreen!45!black,thin] (1.92,0)--(4.04,0);
+\draw[->,manifoldgreen!45!black,thin] (3,-.62)--(3,.63);
+\draw[->,manifoldred,very thick] (3,0)--(3.79,.29)
+ node[pos=.68,above,font=\small] {$v_j$};
+\draw[->,very thick,manifoldgold!75!black] (-1.45,0)--(1.45,0)
+ node[midway,above,font=\small] {$g_{ji}(p)$};
+\node[font=\small,manifoldblue!75!black] at (-3,-1.2)
+ {$\Psi_i(E_p)=\{p\}\times\R^r$};
+\node[font=\small,manifoldgreen!65!black] at (3,-1.2)
+ {$\Psi_j(E_p)=\{p\}\times\R^r$};
+\node[font=\small\bfseries,manifoldred!85!black] at (0,-1.85)
+ {$v_j=g_{ji}(p)v_i$};
+\end{tikzpicture}
+\caption{Dwie trywializacje tego samego włókna $E_p$. Wektor $e$ ma współrzędne $v_i$ i $v_j$, związane macierzą przejścia $g_{ji}(p)$.}
+\end{figure}
+
+\begin{uwaga}[Grupa strukturalna]
+Wybór gładkich ramek lokalnych, równoważny wyborowi trywializacji
+na mocy Stwierdzenia~\ref{prop:ramka-trywializacja},
+daje funkcje przejścia o wartościach w
+$\mathrm{GL}(r,\R)$; jest to
+naturalna grupa strukturalna wiązki rzędu $r$. Jeżeli można dobrać
+trywializacje tak, aby wszystkie macierze przejścia należały do podgrupy
+$G\subseteq\mathrm{GL}(r,\R)$, mówimy o redukcji grupy strukturalnej do $G$.
+Na przykład lokalne bazy ortonormalne wiązki z gładkim iloczynem
+skalarnym we włóknach mają macierze przejścia w $\mathrm{O}(r)$.
+W modelu wstęgi Möbiusa utożsamienie końców przedziału
+zmienia znak współrzędnej włóknowej.
+\end{uwaga}
+
+
+\begin{przyklad}[Sekcje w zapisie lokalnym]
+Niech $\pi:E\to M$ będzie wiązką wektorową rzędu $r$
+z lokalnymi trywializacjami
+$\Psi_i:E|_{U_i}\to U_i\times\R^r$ i funkcjami przejścia
+$g_{ji}$.
+
+Jeżeli $s:M\to E$ jest sekcją, to dla każdego $p\in U_i$
+mamy $s(p)\in E_p$, a zatem $\Psi_i(s(p))=(p,s_i(p))$,
+gdzie $s_i:U_i\to\R^r$ jest gładkim odwzorowaniem,
+zwanym \emph{lokalnym zapisem sekcji} w trywializacji
+$\Psi_i$.
+
+Na przecięciu $U_i\cap U_j$ otrzymujemy
+\[
+\begin{aligned}
+(p,s_j(p))
+&=\Psi_j(s(p))\\
+&=(\Psi_j\circ\Psi_i^{-1})(p,s_i(p))\\
+&=(p,g_{ji}(p)s_i(p)),
+\end{aligned}
+\]
+skąd $s_j(p)=g_{ji}(p)s_i(p)$.
+
+Odwrotnie, jeżeli rodzina gładkich odwzorowań
+$s_i:U_i\to\R^r$ spełnia powyższe warunki zgodności,
+to wzór $s(p)=\Psi_i^{-1}(p,s_i(p)),\ p\in U_i$,
+określa globalną sekcję wiązki $E$.
+Istotnie, na przecięciu $U_i\cap U_j$ mamy
+\[
+\begin{aligned}
+\Psi_j^{-1}(p,s_j(p))
+&=\Psi_j^{-1}(p,g_{ji}(p)s_i(p))\\
+&=\Psi_i^{-1}(p,s_i(p)),
+\end{aligned}
+\]
+więc definicja nie zależy od wyboru indeksu.
+Gładkość sekcji wynika z gładkości jej lokalnych
+zapisów.
+
+W szczególności, dla wiązki skonstruowanej przez
+sklejanie z funkcji przejścia otrzymujemy $s(p)=[p,s_i(p)]_i$.
+
+Rozważmy teraz wstęgę Möbiusa jako wiązkę liniową
+nad okręgiem $S^1$. Możemy przedstawić ją jako
+przestrzeń ilorazową $E=([0,2\pi]\times\R)/\sim$,
+gdzie utożsamiamy $(0,v)\sim(2\pi,-v)$.
+Rzutowanie na bazę jest dane wzorem $\pi([\theta,v])=e^{i\theta}$.
+
+Sekcję opisujemy w tych współrzędnych za pomocą
+funkcji $f:[0,2\pi]\to\R$, przypisując punktowi
+$e^{i\theta}$ klasę $[\theta,f(\theta)]$.
+Aby otrzymać dobrze określoną sekcję ciągłą,
+funkcja $f$ musi być ciągła i spełniać $f(2\pi)=-f(0)$.
+Dla sekcji gładkiej funkcja $f$ musi być gładka na domkniętym
+przedziale i spełniać warunki zgodności wszystkich pochodnych
+na utożsamianych końcach: $f^{(k)}(2\pi)=-f^{(k)}(0), \ k=0,1,2,\ldots$.
+
+Pokażemy, że każda ciągła sekcja wstęgi Möbiusa
+ma miejsce zerowe. Jeżeli $f(0)=0$, to teza
+jest natychmiastowa. W przeciwnym razie
+$f(2\pi)=-f(0)$ ma znak przeciwny do $f(0)$,
+więc z twierdzenia o wartości pośredniej istnieje
+$\theta_0\in(0,2\pi)$ takie, że $f(\theta_0)=0$.
+Oznacza to, że $s(e^{i\theta_0})=0_{e^{i\theta_0}}$.
+
+W szczególności wstęga Möbiusa nie posiada
+globalnej sekcji nigdzie niezerowej, co stanowi
+kolejny dowód jej nietrywialności jako wiązki
+liniowej.
+\end{przyklad}
+
+
+\begin{definicja}[Suma i wiązka dualna]
+\index{suma i wiazka dualna@Suma i wiązka dualna}
+Dla wiązek $E,F$ nad tą samą bazą definiujemy włókna
+$(E\oplus F)_p=E_p\oplus F_p$ oraz
+$(E^*)_p=\mathrm{Hom}(E_p,\R)$. Przy macierzach przejścia $g_{ji}$
+i $h_{ji}$ odpowiednie macierze to $g_{ji}\oplus h_{ji},\ (g_{ji}^{-1})^{\mathsf T}$.
+Ostatni wzór wymusza zachowanie wartości funkcjonału:
+jeżeli $v_j=g_{ji}v_i$ oraz $\xi_i(v_i)=\xi_j(v_j)$, to
+$\xi_j=(g_{ji}^{-1})^{\mathsf T}\xi_i$. Obie rodziny spełniają
+warunek kocyklu, więc twierdzenie o sklejaniu tworzy z nich wiązki.
+\end{definicja}
+
+
+
+
+\subsection{Rzutowania jako submersje}
+
+
+\begin{przyklad}
+Rzutowanie kanoniczne $\mathrm{pr}_1\colon M\times N\to M$ jest submersją: w mapach
+produktowych, $\mathrm{pr}_1$ przyjmuje postać rzutowania liniowego $\R^m\times\R^n\to
+\R^m$, którego różniczka (ono samo) jest surjektywna. Podobnie, rzutowanie wiązki
+stycznej $\pi\colon TM\to M$ jest submersją — w mapach $\tilde\varphi_\alpha$ z Sekcji~\ref{sec:wiazki-wektorowe},
+$\pi$ przyjmuje postać $(x,v)\mapsto x$.
+\end{przyklad}
+
+\section{Wiązka normalna podrozmaitości}
+
+
+\begin{przyklad}[Wiązka normalna jako wiązka ilorazowa]
+Niech $S\subset M$ będzie podrozmaitością zanurzoną wymiaru $k$,
+gdzie $\dim M=n$. Na mocy Stwierdzenia~\ref{stw:styczna-podrozmaitosci}
+poprzez różniczkę inkluzji utożsamiamy
+$T_pS$ z podprzestrzenią $T_pM$, a $TS$ traktujemy jako
+podwiązkę wiązki ograniczonej $TM|_S$.
+
+\emph{Wiązkę normalną} podrozmaitości $S$ definiujemy jako
+wiązkę ilorazową $\nu S:=TM|_S/TS, \ \nu_pS:=T_pM/T_pS$.
+Jej włókna są przestrzeniami wektorowymi wymiaru $n-k$.
+Konstrukcja ta nie wymaga wyboru metryki ani dopełnienia
+podprzestrzeni $T_pS$ w $T_pM$.
+
+Pokażemy, że $\nu S$ jest wiązką wektorową rzędu $n-k$.
+W mapie plasterkowej o współrzędnych $(x,y)$, gdzie
+$x\in\R^k$ i $y\in\R^{n-k}$, podrozmaitość $S$ jest
+opisana równaniem $y=0$. Wówczas
+\[
+T_pM=T_pS\oplus
+\operatorname{span}\left\{
+\left.\frac{\partial}{\partial y^1}\right|_p,
+\ldots,
+\left.\frac{\partial}{\partial y^{n-k}}\right|_p
+\right\}.
+\]
+Każda klasa $[v]\in T_pM/T_pS$ ma zatem jednoznaczny
+reprezentant w kierunkach $\partial/\partial y^a$,
+co pozwala utożsamić lokalnie $\nu_pS$ z $\R^{n-k}$.
+
+Sprawdźmy zmiany współrzędnych. Przejście między dwiema
+mapami plasterkowymi ma postać $(x,y)\longmapsto(a(x,y),b(x,y))$,
+przy czym $b(x,0)=0$. Różniczkując tę identyczność
+względem $x$, otrzymujemy $D_xb(x,0)=0$, więc
+różniczka przejścia w punktach $S$ ma postać blokową
+\[
+\begin{pmatrix}
+A&B\\
+0&C
+\end{pmatrix}.
+\]
+Cała macierz jest odwracalna, zatem kwadratowy blok
+$C$ również jest odwracalny. Wektor o współrzędnych
+$(u,v)\in\R^k\oplus\R^{n-k}$ przechodzi na $(u,v)\longmapsto(Au+Bv,Cv)$.
+Ponieważ wektory styczne do $S$ odpowiadają
+składowym $(u,0)$, klasa wektora w ilorazie
+zmienia współrzędne według wzoru $[v]\longmapsto[Cv]$.
+Zmiana ta zależy wyłącznie od składowej poprzecznej.
+
+Macierze $C$ są gładkie i spełniają warunek kocyklu,
+ponieważ różniczki przejść się składają, a iloczyn
+macierzy blokowych zachowuje powyższą postać.
+Twierdzenie o sklejaniu daje więc wiązkę wektorową
+rzędu $n-k$ o włóknach $T_pM/T_pS$.
+
+Otrzymujemy w ten sposób naturalny ciąg dokładny
+wiązek wektorowych
+\[
+0\longrightarrow TS
+\longrightarrow TM|_S
+\longrightarrow \nu S
+\longrightarrow 0.
+\]
+W szczególności konstrukcja wiązki normalnej jest
+kanoniczna i nie wymaga żadnej dodatkowej struktury
+geometrycznej na $M$.
+\end{przyklad}
