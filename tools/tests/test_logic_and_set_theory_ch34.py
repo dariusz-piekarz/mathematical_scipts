@@ -24,8 +24,8 @@ class TestContinuumForcingChapter34(unittest.TestCase):
 
     def test_environment_structure_and_inventory(self):
         expected = {
-            "definicja": 5, "lemat": 7, "twierdzenie": 5,
-            "przyklad": 2, "uwaga": 3, "proof": 12, "wniosek": 0,
+            "definicja": 5, "lemat": 9, "twierdzenie": 7,
+            "przyklad": 2, "uwaga": 3, "proof": 16, "wniosek": 0,
             "figure": 0,
         }
         stack = []
@@ -42,7 +42,7 @@ class TestContinuumForcingChapter34(unittest.TestCase):
                 self.assertEqual(TEXT.count(r"\end{" + env + "}"), count)
 
         labels = re.findall(r"\\label\{([^}]+)\}", TEXT)
-        self.assertEqual(len(labels), 23)
+        self.assertEqual(len(labels), 27)
         self.assertEqual(len(labels), len(set(labels)))
         self.assertTrue(all(label.startswith((
             "ch:forcing-", "def:forcing34-", "lem:forcing34-",
@@ -56,7 +56,7 @@ class TestContinuumForcingChapter34(unittest.TestCase):
                 r"\\label\{([^}]+)\}", source.read_text("utf8")
             ))
         refs = re.findall(r"\\(?:ref|eqref|autoref)\{([^}]+)\}", TEXT)
-        self.assertEqual(len(refs), 24)
+        self.assertEqual(len(refs), 41)
         self.assertFalse(set(refs) - all_labels, set(refs) - all_labels)
         self.assertIn("ch:constructible", refs)
         self.assertIn("thm:forcing33-zfc", refs)
@@ -73,7 +73,7 @@ class TestContinuumForcingChapter34(unittest.TestCase):
         section = TEXT[TEXT.index(r"\label{lem:forcing34-delta}"):
                        TEXT.index(r"\end{proof}", TEXT.index(r"\label{lem:forcing34-delta}"))]
         self.assertIn("regularności", section)
-        self.assertIn("Indukujemy po $n$", section)
+        self.assertIn("Indukujemy względem $n$", section)
         self.assertIn(r"R\cup\{x\}", section)
         self.assertIn("parami", section)
         # A sample nontrivial delta system: a common root and disjoint petals.
@@ -402,6 +402,25 @@ class TestContinuumForcingChapter34(unittest.TestCase):
         self.assertIn(r"\operatorname{Coll}(\omega_1,\lambda)", TEXT)
         self.assertIn(r"\label{thm:forcing34-ch}", TEXT)
 
+    def test_nice_names_and_continuum_coding(self):
+        # Finite binary tree: maximal terminal antichain decides each bit.
+        from itertools import product
+        terminals = set(product((0,1), repeat=3))
+        positive = [{s for s in terminals if s[n] == 1} for n in range(3)]
+        for t in terminals:
+            # The generic filter through a terminal contains that terminal only
+            # from the maximal terminal antichain.
+            self.assertEqual({n for n, B in enumerate(positive) if t in B},
+                             {n for n, bit in enumerate(t) if bit == 1})
+        # Distinct rows encode distinct finite sequences of row indices.
+        rows = list(terminals)
+        codes = {tuple(rows[i][j] for i in seq for j in range(3))
+                 for seq in product(range(len(rows)), repeat=2)}
+        self.assertEqual(len(codes), len(rows) ** 2)
+        self.assertIn(r"\label{lem:forcing34-nice-names}", TEXT)
+        self.assertIn(r"\label{thm:forcing34-exact-continuum}", TEXT)
+        self.assertIn(r"\label{thm:forcing34-ccc-cofinality}", TEXT)
+
     def test_proof_contains_cardinal_preservation_and_ch_dichotomy(self):
         for label in (
             "lem:forcing34-no-ordinals", "lem:forcing34-add-ccc",
@@ -416,7 +435,7 @@ class TestContinuumForcingChapter34(unittest.TestCase):
         self.assertIn(r"\mathcal P(\omega)^{M[H]}", TEXT)
         self.assertIn(r"\mathcal P(\omega)^M", TEXT)
         self.assertIn("maksymalny", TEXT)
-        self.assertIn(r"\operatorname{ran}f^H\subseteq S", TEXT)
+        self.assertIn(r"\operatorname{ran}f\subseteq S", TEXT)
 
 
 if __name__ == "__main__":
