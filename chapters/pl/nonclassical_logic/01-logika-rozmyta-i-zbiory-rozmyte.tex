@@ -149,9 +149,19 @@ Konorma trójkątna $S:[0,1]^2\to[0,1]$ jest przemienna,
 łączna, niemalejąca w obu argumentach i spełnia $S(a,0)=a$.
 \end{definicja}
 Konorma dualna względem negacji $N(a)=1-a$ ma postać
-$S(a,b)=1-T(1-a,1-b)$. Przemienność i łączność wynikają z
-przemienności i łączności $T$, monotoniczność z dwukrotnego
-odwrócenia porządku, a $S(a,0)=a$ z elementu neutralnego $T$.
+$S(a,b)=1-T(1-a,1-b)$. Sprawdźmy wszystkie aksjomaty. Ponieważ $N(N(a))=a$,
+przemienność $T$ daje $S(a,b)=S(b,a)$. Ponadto
+\[
+\begin{aligned}
+ S(S(a,b),c)&=N(T(T(N(a),N(b)),N(c)))\\
+ &=N(T(N(a),T(N(b),N(c))))=S(a,S(b,c)).
+\end{aligned}
+\]
+Jeżeli $a\leq a'$, to $N(a')\leq N(a)$, zatem
+$T(N(a'),N(b))\leq T(N(a),N(b))$. Odwrócenie porządku
+przez $N$ daje $S(a,b)\leq S(a',b)$. Przemienność
+uzasadnia monotoniczność w drugim argumencie. Wreszcie
+$S(a,0)=N(T(N(a),1))=N(N(a))=a$.
 Definicja daje $N(S(a,b))=T(N(a),N(b))$, a inwolucja $N$
 daje drugie prawo de Morgana.
 
@@ -234,9 +244,18 @@ spełnia $T(a,c)\leq b$ wtedy i tylko wtedy, gdy $c\leq a\Rightarrow_T b$.
 \begin{proof}
 Zbiór pod supremum jest niepustym przedziałem początkowym na mocy
 Lematu~\ref{lem:lst-fuzzy-tnorm-bound} i monotoniczności.
-Jeśli jego supremum $r>0$, ciąg elementów tego zbioru rosnący do $r$
-i lewostronna ciągłość dają $T(a,r)\leq b$; dla $r=0$ wynika to z lematu.
-Zbiór jest więc równy $[0,r]$.
+Oznaczmy ten zbiór przez $C$ i jego supremum przez $r$.
+Dla każdego $c\in[0,r)$ istnieje $d\in C$ z $c<d$,
+inaczej $c$ byłoby ograniczeniem górnym $C$. Monotoniczność
+daje $T(a,c)\leq T(a,d)\leq b$, więc $c\in C$.
+Jeżeli $r>0$, połóżmy $c_n=r(1-1/n)$ dla $n\geq1$.
+Mamy $c_n\in[0,r)\subseteq C$, ciąg jest niemalejący
+i $c_n\to r$. Z lewostronnej ciągłości
+$T(a,r)=\lim_{n\to\infty}T(a,c_n)\leq b$.
+Dla $r=0$ już wiemy, że $0\in C$.
+Zatem $r\in C$, a skoro $r$ jest ograniczeniem górnym $C$,
+otrzymujemy $C=[0,r]$. To jest dokładnie równoważność
+$T(a,c)\leq b\iff c\leq r$.
 \end{proof}
 W szczególności $a\Rightarrow_T b=1$ wtedy i tylko wtedy, gdy $a\leq b$,
 przez podstawienie $c=1$, a $T(a,a\Rightarrow_T b)\leq b$ przez
@@ -300,7 +319,7 @@ i niemalejąca w drugim. Ponadto
 \]
 \end{lemat}
 \begin{proof}
-Pierwsze trzy tożsamości wynikają z residuacji oraz
+Pierwsze trzy identyczności wynikają z residuacji oraz
 $T(1,c)=c$, $T(0,c)=0$ i $T(a,c)\leq1$.
 Jeżeli $a\leq a'$, to z monotoniczności $T$
 zbiór dopuszczalnych $c$ dla pary $(a',b)$
@@ -309,7 +328,7 @@ Porównanie supremów daje $a'\Rightarrow_T b\leq a\Rightarrow_T b$.
 Jeżeli $b\leq b'$, to inkluzja zbiorów dopuszczalnych
 $c$ daje $a\Rightarrow_T b\leq a\Rightarrow_T b'$.
 W szczególności $n$ jest nierosnąca, a wartości na końcach
-wynikają z pierwszych tożsamości.
+wynikają z pierwszych identyczności.
 Z residuacji $T(a,n(a))=0$; przez przemienność i ponowną
 residuację mamy $a\leq n(n(a))$. Zastosowanie nierosnącej
 funkcji $n$ daje $n(n(n(a)))\leq n(a)$, natomiast
@@ -505,22 +524,49 @@ Dla pierwszego schematu wystarczy dowieść
 \]
 Mnożąc lewą stronę przez $a$, otrzymujemy element nie większy od
 $b*(b\to c)$, a ten jest nie większy od $c$. Stosujemy łączność,
-monotoniczność i residuację. Kolejne cztery schematy wynikają
-z nierówności $a*b\leq a$, $a\wedge b\leq a$ i przemienności.
-Szósty schemat wynika z nierówności $a*(a\to b)\leq b$ oraz
-$a*(a\to b)\leq a$. Dwa następne wynikają z tożsamości
+monotoniczność i residuację. Dla pozostałych schematów rozpiszmy osobno wymagane
+nierówności, korzystając z kryterium $x\to y=1\iff x\leq y$:
+\begin{align*}
+ a*b&\leq a*1=a,\\
+ a*b&=b*a\leq b*a,\\
+ a\wedge b&\leq a,\\
+ a\wedge b&=b\wedge a\leq b\wedge a.
+\end{align*}
+Są to odpowiednio schematy drugi, trzeci, czwarty i piąty.
+Dla szóstego schematu residuacja zastosowana do
+$a\to b\leq a\to b$ daje $a*(a\to b)\leq b$.
+Jednocześnie $a\to b\leq1$, a więc
+$a*(a\to b)\leq a*1=a$. Z własności kresu dolnego
+wynika $a*(a\to b)\leq a\wedge b$. Dwa następne wynikają z identyczności
 \[
  (a*b)\to c=a\to(b\to c).
 \]
 Istotnie, porównanie dowolnego $d$ z lewą stroną jest równoważne
 $(a*b)*d\leq c$, a przez łączność, przemienność i dwukrotną
 residuację jest to równoważne $d\leq a\to(b\to c)$.
-W przedostatnim schemacie, gdy $a\leq b$, mamy $a\to b=1$,
-więc wystarczy $c*((b\to a)\to c)\leq c$, co wynika z całkowitości.
-Gdy $b\leq a$, mamy $b\to a=1$ i wewnętrzna implikacja ma wartość
-$c\to c=1$. Ostatni schemat wynika z $0\leq a$.
-Modus ponens zachowuje wartość $1$, gdyż $a=1$ oraz $a\to b=1$
-pociągają $1=a\leq b$. Indukcja po długości dowodu kończy argument.
+Przedostatni schemat jest równoważny nierówności
+\[
+ ((a\to b)\to c)*((b\to a)\to c)\leq c
+\]
+na mocy residuacji. Ponieważ porządek jest liniowy,
+$a\leq b$ lub $b\leq a$. Gdy $a\leq b$, pierwszy czynnik
+jest równy $1\to c=c$, a drugi jest nie większy od $1$.
+Ich iloczyn jest więc nie większy od $c*1=c$.
+Gdy $b\leq a$, drugi czynnik jest równy $c$,
+a pierwszy jest nie większy od $1$, więc znów mamy
+żądaną nierówność.
+Ostatni schemat wynika z $0\leq a$.
+Modus ponens zachowuje wartość $1$: jeżeli $a=1$
+i $a\to b=1$, to $1=a\leq b\leq1$, więc $b=1$.
+Niech $(d_1,\ldots,d_n)$ będzie dowodem z $\Gamma$.
+Indukujemy względem indeksu wiersza $i$: jeśli $d_i$ jest
+przesłanką, otrzymuje wartość $1$ z założenia; jeśli
+jest instancją aksjomatu, otrzymuje $1$ z powyższych
+obliczeń zastosowanych do wartości podstawionych formuł;
+jeśli powstaje przez modus ponens, oba wcześniejsze
+wiersze mają wartość $1$ z hipotezy indukcyjnej,
+a sprawdzone zachowanie reguły daje $v(d_i)=1$.
+Stąd $v(d_n)=1$, co kończy dowód.
 \end{proof}
 Dodatkowy schemat $(p\wedge q)\to(p\mathbin{\&}(p\to q))$
 prowadzi do logiki BL; szósty schemat MTL daje odwrotną nierówność.
@@ -628,7 +674,7 @@ argumencie (bezpośredni skutek residuacji) daje $a\to b\in F$.
 Ponieważ $1\to a=a$ i $a\to1=1$, dostajemy drugą równoważność.
 
 Aksjomaty ograniczonej kraty i przemiennego monoidu są
-tożsamościami, więc przechodzą na iloraz. Residuację sprawdzamy
+identycznościami, więc przechodzą na iloraz. Residuację sprawdzamy
 za pomocą udowodnionej charakterystyki porządku:
 \[
 \begin{split}
@@ -639,7 +685,7 @@ za pomocą udowodnionej charakterystyki porządku:
 \end{split}
 \]
 Prelinearność, podzielność BL oraz inwolucja negacji MV są
-tożsamościami, dlatego również przechodzą na iloraz.
+identycznościami, dlatego również przechodzą na iloraz.
 \end{proof}
 
 \begin{twierdzenie}[Odpowiedniość filtrów i kongruencji]
@@ -784,10 +830,10 @@ jest zatem różnowartościowy, a jego rzuty na czynniki są
 surjektywne. Jest to reprezentacja przez podprosty iloczyn
 łańcuchów.
 \end{proof}
-W szczególności prawdziwość tożsamości w łańcuchach MTL
+W szczególności prawdziwość identyczności w łańcuchach MTL
 pociąga jej prawdziwość we wszystkich algebrach MTL:
 wystarczy sprawdzić współrzędne obrazu przez powyższy homomorfizm
-(algebra trywialna spełnia każdą tożsamość).
+(algebra trywialna spełnia każdą identyczność).
 Stąd także poprawność MTL względem wszystkich algebr wynika
 z poprawności względem łańcuchów.
 
@@ -929,8 +975,16 @@ Definiujemy $a\sim b$, gdy $a\preccurlyeq b$ i
 $b\preccurlyeq a$. Jest to relacja równoważności.
 Monotoniczność produktu i odpowiednia monotoniczność
 implikacji dają zgodność tych operacji z $\sim$.
-Zgodność $\wedge,\vee$ wynika z udowodnionych własności
-kresów. Na zbiorze klas $A_\Gamma$ definiujemy operacje
+Dla kresu dolnego niech $a\sim a'$ i $b\sim b'$.
+Mamy $a\wedge b\preccurlyeq a\preccurlyeq a'$ i
+$a\wedge b\preccurlyeq b\preccurlyeq b'$.
+Własność kresu dolnego daje $a\wedge b\preccurlyeq a'\wedge b'$.
+Zamiana argumentów daje odwrotną nierówność.
+Dla kresu górnego $a\preccurlyeq a'\preccurlyeq a'\vee b'$
+oraz $b\preccurlyeq b'\preccurlyeq a'\vee b'$ dają
+$a\vee b\preccurlyeq a'\vee b'$; zamiana argumentów
+znów daje odwrotny kierunek. Zatem również $\wedge,\vee$
+są zgodne z $\sim$. Na zbiorze klas $A_\Gamma$ definiujemy operacje
 przez zastosowanie danego spójnika do reprezentantów,
 a porządek przez $[a]\leq[b]$ wtedy i tylko wtedy,
 gdy $a\preccurlyeq b$. Przechodniość gwarantuje niezależność
@@ -946,9 +1000,21 @@ czyli $[r]=[t]$ na mocy Kroku 1. Jest to prelinearność,
 więc $A_\Gamma$ jest algebrą MTL.
 
 \emph{Krok 5: wartościowanie kanoniczne i kontrmodel.}
-Przypiszmy każdej zmiennej $p$ klasę $[p]$. Indukcja
-po budowie formuły pokazuje, że wartość dowolnej formuły
-$a$ jest równa $[a]$. Z Kroku 1 mamy
+Przypiszmy każdej zmiennej $p$ klasę $[p]$.
+Wartościowanie $v$ rozszerzamy rekurencyjnie na wszystkie
+formuły. Udowodnimy $v(a)=[a]$ indukcją względem budowy $a$.
+Dla zmiennych jest to definicja, a dla $\bot$ mamy
+$v(\bot)=0=[\bot]$. Jeśli $v(b)=[b]$ i $v(c)=[c]$,
+to z definicji działań na klasach
+\[
+\begin{aligned}
+ v(b*c)&=[b]*[c]=[b*c],\\
+ v(b\wedge c)&=[b]\wedge[c]=[b\wedge c],\\
+ v(b\to c)&=[b]\to[c]=[b\to c].
+\end{aligned}
+\]
+To obejmuje wszystkie spójniki pierwotne; pozostałe
+są skrótami formuł złożonych z tych spójników. Z Kroku 1 mamy
 \[
  [a]=[t]\iff\Gamma\vdash_{\mathrm{MTL}}a.
 \]
@@ -989,7 +1055,7 @@ wynika, że $h$ jest homomorfizmem; w szczególności
 $h([\bot])=0$ i $h([\bot\to\bot])=1$.
 Każdy homomorfizm o zadanych wartościach na klasach
 zmiennych musi mieć tę samą wartość na klasie dowolnej
-formuły, co wynika przez indukcję po jej budowie.
+formuły, co wynika przez indukcję względem jej budowy.
 \end{proof}
 Dla $\Gamma=\varnothing$ jest to własność uniwersalna
 algebry wolnej MTL na zbiorze zmiennych zdaniowych.
@@ -1031,7 +1097,7 @@ Zatem $B\in\mathcal K_{\mathsf L}$.
 Oddzielamy $e(p)$ od $\{1\}$ w $B$ za pomocą
 Twierdzenia~\ref{thm:lst-fuzzy-prime-separation}. Iloraz $B/P$
 jest łańcuchem i spełnia dodatkowe aksjomaty: są to
-tożsamości postaci $t=1$, zachowywane przez homomorfizm
+identyczności postaci $t=1$, zachowywane przez homomorfizm
 surjektywny. Złożenie wartościowania z homomorfizmem
 ilorazowym zachowuje wartość $1$ wszystkich przesłanek,
 ale wartość $p$ jest różna od $1$. To przeczy trzeciemu
@@ -1087,7 +1153,7 @@ formułom $\Gamma$ oraz $a$ wartość $1$, natomiast
 $b$ wartość różną od $1$
 (Twierdzenie~\ref{thm:lst-fuzzy-filter-quotient}).
 Iloraz należy do $\mathcal K_{\mathsf L}$, ponieważ
-dodatkowe aksjomaty wyrażają tożsamości.
+dodatkowe aksjomaty wyrażają identyczności.
 Przeczyłoby to poprawności dowodu $b$ z $\Gamma\cup\{a\}$.
 Zatem $v\in F$ i Lemat~\ref{lem:lst-fuzzy-generated-filter}
 daje $u^n\leq v$ dla pewnego całkowitego $n\geq0$.
@@ -1131,7 +1197,7 @@ Pierwsza równoważność wynika przez indukcję z łączności
 i neutralności jednostki w preorderze. Ostatnia nierówność
 wynika z residuacji i zwrotności $e\to d\preccurlyeq e\to d$.
 Definicja preorderu daje żądany dowód
-$a^{k+\ell}\to d$. Indukcja po wierszach kończy argument.
+$a^{k+\ell}\to d$. Indukcja względem wierszy kończy argument.
 Jeżeli ostatni wykładnik jest zerowy, można go zastąpić
 jedynką, ponieważ $a\preccurlyeq a^0$.
 \end{proof}
@@ -1147,7 +1213,7 @@ $\Gamma\cup\{a\}\vdash_{\mathsf L}b$ wynika
 $\Gamma\vdash_{\mathsf L}a^m\to b$;
 \item $\vdash_{\mathsf L}p^m\to p^{m+1}$ dla zmiennej $p$;
 \item we wszystkich algebrach $\mathcal K_{\mathsf L}$
-zachodzi tożsamość $x^m=x^{m+1}$ dla każdego elementu $x$.
+zachodzi identyczność $x^m=x^{m+1}$ dla każdego elementu $x$.
 \end{enumerate}
 \end{twierdzenie}
 \begin{proof}
@@ -1266,7 +1332,7 @@ jest zwarta na mocy twierdzenia Tychonoffa
 Wartość każdej formuły jest ciągłą funkcją na tej
 przestrzeni: rzuty współrzędne są ciągłe, a wszystkie
 standardowe operacje Łukasiewicza są ciągłe, więc
-stosujemy indukcję po budowie formuły.
+stosujemy indukcję względem budowy formuły.
 Zbiór wartościowań nadających formule $\gamma$
 wartość $1$ jest zatem domknięty.
 Jeżeli każdy skończony podzbiór $\Gamma$ ma model,
@@ -1320,6 +1386,243 @@ Oba ograniczenia różnią się od $T(a_0,b_0)$ o mniej niż
 $\varepsilon$, co dowodzi ciągłości.
 \end{proof}
 
+\begin{lemat}[Wstawienie punktu do luki w łańcuchu MTL]
+\label{lem:ncl-mtl-fill-gap}
+Niech $A$ będzie łańcuchem MTL, a $g<h$ jego elementami,
+między którymi nie ma żadnego elementu $A$. Istnieje
+łańcuch MTL $B$ zawierający $A$ jako podalgebrę
+i element $p$ taki, że $g<p<h$.
+\end{lemat}
+\begin{proof}
+Do zbioru $A$ dołączamy nowy element $p$, umieszczając go
+między $g$ a $h$. Porządek liniowy wyznacza minimum
+i maksimum, a elementy $0,1$ pozostają bez zmian.
+Niech $\pi:B\to A$ będzie funkcją identycznościową na $A$
+i niech $\pi(p)=h$. Jest niemalejąca i zachowuje końce.
+Piszemy $xy$ dla iloczynu w $A$, natomiast $x\star y$
+dla nowego iloczynu. Definiujemy
+\[
+ x\star y=
+ \begin{cases}
+ p,& p\in\{x,y\}\text{ i }\pi(x)\pi(y)=h,\\
+ \pi(x)\pi(y),&\text{w przeciwnym przypadku}.
+ \end{cases}
+\]
+Jeżeli któryś czynnik jest $p$, iloczyn jego obrazów
+jest nie większy od $h$; w drugim przypadku, gdy jest
+ściśle mniejszy od $h$, należy więc do $A$ i jest nie
+większy od $g$. W szczególności $\pi(x\star y)=\pi(x)\pi(y)$.
+
+Przemienność wynika z przemienności w $A$; jednostką jest
+$1$, ponieważ dla $x=p$ mamy $\pi(p)1=h$ i $p\star1=p$.
+Dla $a\in A$ mamy $a\star0=a0=0$; dla $p$ mamy $h0=0<h$,
+więc również $p\star0=0$.
+
+\emph{Łączność.} Ustalmy $x,y,z\in B$ i oznaczmy
+$w=\pi(x)\pi(y)\pi(z)$. Jeżeli żaden czynnik nie jest równy
+$p$, obie strony łączności są równe $w$ w $A$. Jeżeli
+co najmniej jeden czynnik jest $p$, to $w\leq h$.
+Gdy $w<h$, obie strony mają obraz $w$ przez $\pi$,
+a ponieważ tylko włókno nad $h$ ma dwa elementy, obie
+są równe $w$. Gdy $w=h$, każdy pośredni iloczyn obrazów
+zawierający obraz choć jednego czynnika $p$ jest równy $h$:
+jest nie większy od $h$ przez całkowitość i nie mniejszy
+od $w$ przez tę samą własność. Zatem po mnożeniu dwóch
+czynników wynik jest równy $p$, jeśli wśród nich występuje
+$p$, a jeśli $p$ występuje dopiero jako trzeci czynnik,
+nowa para zawiera $p$. W obu kolejnościach końcowy iloczyn
+jest równy $p$. Dowodzi to łączności.
+
+\emph{Monotoniczność.} Dla ustalonego $a\in A$ funkcja
+$x\mapsto a\star x$ na starych elementach jest niemalejąca.
+W nowym punkcie $p$ zachodzą nierówności
+$ag\leq a\star p\leq ah$: gdy $ah=h$, mamy
+$ag\leq g<p<h=ah$, w przeciwnym przypadku $a\star p=ah$.
+Ponieważ każdy stary element jest nie większy od $g$
+lub nie mniejszy od $h$, to wystarcza do monotoniczności.
+Dla ustalonego $p$ rozważmy najpierw $x\in A$.
+Gdy $hx<h$, mamy $p\star x=hx\leq g$, a gdy $hx=h$,
+mamy $p\star x=p$. Z monotoniczności $x\mapsto hx$ istnieje
+zatem monotoniczność na $A$. Pozostaje wstawić argument $p$.
+Jeżeli $h^2<h$, to $hg\leq h^2$ i
+$p\star p=h^2=p\star h$, a $p\star g=hg$.
+Jeżeli $h^2=h$, to $p\star g=hg\leq g<p$ oraz
+$p\star p=p=p\star h$. To daje monotoniczność także w $p$.
+Przemienność daje ją w drugim argumencie.
+
+\emph{Residuacja.} W poniższych wzorach $\to_A$ oznacza
+operację w $A$. Dla $a,b\in A$ i $c\in B$ zachodzi
+\[
+ a\star c\leq b
+ \ \Longleftrightarrow\ a\pi(c)\leq b.
+\]
+Jedyną możliwą rozbieżnością wartości iloczynów jest
+$h$ zastąpione przez $p$, lecz dla starego $b$ nierówności
+$p\leq b$ i $h\leq b$ są równoważne.
+Zatem warunek zachodzi dokładnie wtedy, gdy
+$\pi(c)\leq a\to_A b$. Ponieważ dla każdego $r\in A$
+$\pi(c)\leq r$ jest równoważne $c\leq r$, residuum
+dwóch starych elementów pozostaje równe $a\to_A b$.
+
+Analogicznie dla $c\in B$ oraz $b\in A$ mamy
+$p\star c\leq b$ dokładnie wtedy, gdy
+$h\pi(c)\leq b$, zatem residuum $p\to_B b$ jest równe
+$h\to_A b$.
+
+Dla $a\in A$ i celu $p$ rozróżniamy dwa przypadki.
+Jeżeli $ah=h$, to $a\star p=p$, a dla $c>p$ mamy
+$c\in A$, $c\geq h$ i $a\star c=ac\geq h>p$.
+Dla $c\leq p$ nierówność $a\star c\leq p$ wynika
+z monotoniczności. Stąd $a\to_B p=p$.
+Jeżeli $ah<h$, to $ah\leq g$. Dla $c\in A$ mamy
+$a\star c\leq p$ dokładnie wtedy, gdy $ac\leq g$.
+Stary element $r=a\to_A g$ spełnia $h\leq r$, gdyż
+$ah\leq g$. Nowy element $p$ spełnia $p\leq r$
+oraz $a\star p=ah\leq p$. Zatem dla wszystkich
+$c\in B$ zachodzi $a\star c\leq p\iff c\leq r$,
+czyli $a\to_B p=r$.
+Wreszcie $p\star c\leq p\star1=p$ dla każdego $c\in B$,
+więc $p\to_B p=1$.
+
+Tak zdefiniowana operacja jest residuum $\star$ we
+wszystkich przypadkach. Liniowość porządku daje
+prelinearność, ponieważ z $x\leq y$ wynika
+$x\to_B y=1$. Otrzymaliśmy algebrę MTL, w której
+wszystkie działania ograniczone do $A$ są pierwotnymi
+działaniami.
+\end{proof}
+Konstrukcja wstawiania punktu jest szczególnym przypadkiem
+metody zagęszczania opisanej przez P.~Baldiego i K.~Teruiego,
+\emph{Densification of FL chains via residuated frames},
+Algebra Universalis 75 (2016), 169--195, s.~173--174,
+DOI: 10.1007/s00012-016-0372-5. Powyżej podaliśmy
+bezpośredni dowód w przypadku przemiennym i ograniczonym.
+
+\begin{twierdzenie}[Zanurzenie przeliczalnego łańcucha MTL w standardowym]
+\label{thm:ncl-mtl-standard-embedding}
+Każdy nietrywialny, co najwyżej przeliczalny łańcuch MTL
+zanurza się w algebrze standardowej MTL z zachowaniem
+wszystkich operacji i obu stałych.
+\end{twierdzenie}
+\begin{proof}
+\emph{Krok 1: zagęszczenie.}
+Niech $A_0=A$. Mając przeliczalny lub skończony łańcuch
+$A_n$, wypiszmy wszystkie uporządkowane pary $a<b$ jego
+elementów. Zaczynając od $A_n$, przechodzimy przez tę listę.
+Jeśli rozpatrywana para nadal wyznacza lukę, stosujemy
+Lemat~\ref{lem:ncl-mtl-fill-gap}; jeśli między elementami
+jest już punkt, nie zmieniamy łańcucha.
+Suma otrzymanego rosnącego ciągu algebr jest przeliczalna,
+zawiera $A_n$ i pomiędzy każdymi dwoma różnymi
+elementami $A_n$ ma element pośredni. Oznaczamy ją przez
+$A_{n+1}$. W sumie rosnącego ciągu podalgebr każde działanie
+na skończonej liczbie argumentów ma wartość wyznaczoną
+w jednym z wcześniejszych łańcuchów, niezależnie od wyboru
+etapu; zarówno nierówność, jak i równoważność residuacyjna
+dla trzech elementów obowiązują na tym samym etapie.
+Zatem suma $C=\bigcup_{n\geq0}A_n$ jest łańcuchem MTL.
+Jest przeliczalna oraz gęsto uporządkowana: jeżeli
+$x<y$ należą do $C$, należą razem do pewnego $A_n$,
+a w $A_{n+1}$ istnieje element między nimi.
+Końce $0,1$ pozostały końcami $C$.
+
+\emph{Krok 2: identyfikacja porządku.}
+Niech $D=\Q\cap[0,1]$. Zbiory $C\setminus\{0,1\}$
+oraz $D\setminus\{0,1\}$ są przeliczalnie nieskończone:
+gęstość między różnymi elementami daje dowolnie długie
+skończone ciągi elementów wewnętrznych.
+Ustalmy ich numeracje. Budujemy rosnący ciąg skończonych
+izomorfizmów porządkowych między podzbiorami $C,D$.
+Zaczynamy od przyporządkowania końców. W kroku parzystym
+bierzemy pierwszy nienależący do dziedziny element $C$.
+Wśród skończenie wielu już użytych elementów istnieje
+największy mniejszy i najmniejszy większy, ponieważ
+końce są w dziedzinie. Gęstość $D$ pozwala wybrać nowy
+obraz między ich obrazami. W kroku nieparzystym bierzemy
+pierwszy niewystępujący jeszcze w obrazie element $D$
+i analogicznie, używając gęstości $C$, dobieramy mu
+przeciwobraz. Każdy krok zachowuje ścisły porządek.
+Suma funkcji jest ściśle rosnącą bijekcją $C\to D$;
+argument parzystych i nieparzystych kroków daje odpowiednio
+całą dziedzinę i cały obraz. Przenosimy przez tę bijekcję
+operacje algebry na $D$, zachowując nazwy $*,\to_D$.
+
+\emph{Krok 3: rozszerzenie mnożenia do przedziału.}
+Dla $x,y\in[0,1]$ definiujemy
+\[
+ T(x,y)=\sup\{a*b:a,b\in D,\ a\leq x,\ b\leq y\}.
+\]
+Zbiór jest niepusty (zawiera $0*0=0$) i ograniczony
+przez $1$. Operacja jest symetryczna i monotoniczna.
+Na $D\times D$ pozostaje równa $*$, ponieważ $x*y$
+jest wówczas największym elementem zbioru pod supremum.
+Ponadto $T(x,0)=0$ oraz $T(x,1)=x$: dla $a\in D$ z
+$a\leq x$ można wziąć $b=1$ i otrzymać $a*1=a$,
+natomiast wszystkie iloczyny są nie większe od $x$;
+gęstość $D$ daje $\sup(D\cap[0,x])=x$.
+
+Pokażemy, że $T$ zachowuje dowolne suprema w drugim
+argumencie. Najpierw dla $a,b\in D$, $b>0$, udowodnimy
+\[
+ a*b=\sup\{a*c:c\in D,\ c<b\}
+\]
+jako równość liczb rzeczywistych. Lewa strona jest
+ograniczeniem górnym. Jeżeli $d\in D$ byłoby
+ograniczeniem górnym prawej strony z $d<a*b$, to
+residuacja dawałaby $c\leq a\to_D d$ dla każdego $c<b$
+w $D$. Gęstość $D$ wymusza $b\leq a\to_D d$, więc
+$a*b\leq d$, sprzeczność. Gdyby supremum w $\R$ było
+ściśle mniejsze od $a*b$, istniałoby takie $d\in D$
+między tymi liczbami. To dowodzi równości.
+
+Niech $Y\subseteq[0,1]$ i $y=\sup Y$ (dla $Y=\varnothing$
+przyjmujemy $y=0$). Monotoniczność daje
+$\sup_{z\in Y}T(x,z)\leq T(x,y)$. Jeśli $y=0$, obie
+strony są zerowe. Dla $y>0$ i $b\in D$ z $b<y$
+istnieje $z\in Y$ z $b<z$, więc dla każdego $a\leq x$
+w $D$ mamy $a*b\leq T(x,z)$.
+Jeśli $b=y\in D$, tę samą nierówność dla $a*b$
+otrzymujemy ze wzoru o supremum z poprzedniego akapitu.
+Biorąc supremum po wszystkich $a,b$ w definicji $T$,
+dostajemy nierówność odwrotną. Wobec przemienności
+operacja zachowuje suprema również w pierwszej zmiennej.
+
+Zatem
+\[
+\begin{aligned}
+ T(T(x,y),z)
+ &=\sup_{\substack{a,b,c\in D\\a\leq x,\ b\leq y,\ c\leq z}}
+          (a*b)*c\\
+ &=\sup_{\substack{a,b,c\in D\\a\leq x,\ b\leq y,\ c\leq z}}
+          a*(b*c)=T(x,T(y,z)).
+\end{aligned}
+\]
+Pierwsza i ostatnia równość wykorzystują zachowywanie
+supremum i zgodność $T$ z $*$ na $D$; środkowa wynika
+z łączności $*$ w $D$. Tym samym $T$ jest normą
+trójkątną, a zachowanie supremów i
+Twierdzenie~\ref{thm:ncl-residuation-equivalences}
+dają lewostronną ciągłość oraz residuum $\Rightarrow_T$.
+
+\emph{Krok 4: zachowanie implikacji.}
+Dla $a,b\in D$ i $x\in[0,1]$ z definicji operacji
+i monotoniczności w pierwszej zmiennej mamy
+\[
+\begin{aligned}
+ T(a,x)\leq b
+ &\iff (\forall c\in D,\ c\leq x)\ a*c\leq b\\
+ &\iff (\forall c\in D,\ c\leq x)\ c\leq a\to_D b\\
+ &\iff x\leq a\to_D b .
+\end{aligned}
+\]
+W ostatnim kroku używamy $x=\sup(D\cap[0,x])$.
+Z jednoznaczności residuum
+$a\Rightarrow_T b=a\to_D b$. Inkluzja $D\subseteq[0,1]$
+zachowuje więc także implikację, minimum, maksimum i końce.
+Złożenie zanurzeń $A\subseteq C\cong D\subseteq[0,1]$
+jest żądanym zanurzeniem algebr.
+\end{proof}
+
 \begin{twierdzenie}[Silna pełność standardowa MTL]
 \label{thm:lst-fuzzy-mtl-standard}
 W przeliczalnym języku zdaniowym $\Gamma\vdash_{\mathrm{MTL}}p$
@@ -1336,15 +1639,16 @@ jest co najwyżej przeliczalna: jej elementy są wartościami
 skończonych formuł. Zachowuje wszystkie wartościowania
 potrzebne do kontrmodelu.
 
-W tym miejscu korzystamy z twierdzenia o zanurzaniu
-Jeneiego i Montagni: każdy co najwyżej przeliczalny
-nietrywialny łańcuch MTL zanurza się w standardowym łańcuchu
-MTL z zachowaniem wszystkich operacji i stałych. Jest to
-zewnętrzny wynik, którego dowodu tutaj nie przytaczamy.
-Por. S. Jenei, F. Montagna, \emph{A proof of standard
+Z Twierdzenia~\ref{thm:ncl-mtl-standard-embedding}
+istnieje zanurzenie $B$ w standardowym łańcuchu MTL.
+Wynik ten, wraz z wnioskiem o pełności standardowej,
+jest twierdzeniem Jeneiego i Montagni:
+S.~Jenei, F.~Montagna, \emph{A proof of standard
 completeness for Esteva and Godo's logic MTL},
 Studia Logica 70 (2002), 183--192,
 DOI: 10.1023/A:1015122331293.
+Powyżej odtworzyliśmy dowód zanurzenia za pomocą
+zagęszczenia i rozszerzenia mnożenia na przedział jednostkowy.
 Złożenie wartościowania w $B$ z tym zanurzeniem zachowuje
 wartość $1$ przesłanek i wartość różną od $1$ wniosku.
 Stwierdzenie~\ref{prop:lst-fuzzy-standard-chains} identyfikuje
@@ -1399,7 +1703,7 @@ Logika produktowa $\Pi$ jest rozszerzeniem BL o schematy
  &(p\wedge\neg p)\to\bot.
 \end{align*}
 Algebry produktowe to algebry BL spełniające odpowiadające
-im tożsamości (wartość każdego schematu jest równa $1$).
+im identyczności (wartość każdego schematu jest równa $1$).
 \end{definicja}
 \begin{stwierdzenie}\label{prop:lst-fuzzy-product-sound}
 Standardowa algebra z $T_P(a,b)=ab$ jest algebrą produktową.
@@ -1489,13 +1793,39 @@ Mnożenie nierówności przez dodatnią liczbę całkowitą
 jest równoważne nierówności wyjściowej, ponieważ
 porządek jest liniowy i zgodny z dodawaniem.
 W szczególności grupa nie ma torsji.
-Po sprowadzeniu do wspólnego dodatniego mianownika
-otrzymujemy przechodniość relacji, niezależność operacji
-i porządku od reprezentantów oraz aksjomaty grupy.
-Odwzorowanie $g\mapsto g/1$ jest zanurzeniem.
+Dla $(g,n)\sim(h,m)$ i $(h,m)\sim(k,r)$ mamy
+$mg=nh$ i $rh=mk$. Mnożąc pierwsze równanie przez $r$,
+a drugie przez $n$, dostajemy $rm g=nm k$.
+Brak torsji daje $rg=nk$, zatem relacja jest przechodnia;
+zwrotność i symetria są bezpośrednie.
+Jeśli $g/n=g'/n'$ oraz $h/m=h'/m'$, to
+$n'g=ng'$ i $m'h=mh'$. Zatem
+\[
+ n'm'(mg+nh)=nm(m'g'+n'h'),
+\]
+co dowodzi niezależności dodawania od reprezentantów.
+Nierówność $mg\leq nh$ można pomnożyć przez $n'm'$,
+a następnie, korzystając z tych samych równości
+i skracając dodatni czynnik $nm$, otrzymać
+$m'g'\leq n'h'$. Rozumowanie jest odwracalne.
+Przechodniość porządku wynika przez sprowadzenie
+trzech ułamków do wspólnego mianownika $nmr$.
+Antysymetria wynika z definicji relacji; porządek jest
+liniowy dzięki liniowości $G$.
+Przy wspólnym mianowniku dodawanie jest dodawaniem
+liczników, co daje łączność, przemienność i zachowanie
+porządku przy dodawaniu. W szczególności $0/1$
+jest zerem, a $(-g)/n$ elementem przeciwnym.
+Odwzorowanie $g\mapsto g/1$ jest homomorfizmem
+różnowartościowym i zachowuje oraz odzwierciedla porządek.
 W $D$ można jednoznacznie dzielić przez dodatnie liczby
-całkowite: $(g/n)/k=g/(nk)$. Tym samym $D$ jest
-uporządkowaną przestrzenią wektorową nad $\Q$.
+całkowite: $(g/n)/k=g/(nk)$, ponieważ $k\cdot g/(nk)=g/n$,
+a grupa uporządkowana nie ma torsji.
+Mnożenie przez wymierną $r/k$ określamy przez
+$(r/k)(g/n)=rg/(kn)$ dla $r\in\Z$, $k\geq1$.
+Sprowadzenie do wspólnego mianownika daje
+niezależność działania od zapisu i aksjomaty przestrzeni
+wektorowej. Dodatnie skalary zachowują porządek.
 
 Pracujemy teraz z układami jednorodnymi o współczynnikach
 wymiernych, zastępując równość dwiema nierównościami
@@ -1562,6 +1892,38 @@ zewnętrznego wyniku. Por. C.~C. Chang,
 Lukasiewicz axioms}, Transactions of the American
 Mathematical Society 93 (1959), 74--80,
 DOI: 10.1090/S0002-9947-1959-0122718-1.
+Dokładne sformułowanie reprezentacji wraz z konstrukcją
+grupy i dowodem: D.~Mundici, \emph{MV-algebras: A short
+tutorial}, wersja z 26 maja 2007, rozdział 6,
+Proposition 6.0.14 i Theorem 6.0.15, s.~25--26,
+łącznie z uwagą o przypadku liniowo uporządkowanym
+bezpośrednio po dowodzie.
+
+Wyjaśnijmy zgodność używanej tu sygnatury z sygnaturą MV
+w twierdzeniu reprezentacyjnym. W łańcuchu BL z inwolucją
+$\neg a=a\to0$ residuacja i łączność dają
+$a\to b=\neg(a*\neg b)$: dla każdego $c$ mamy
+$c\leq a\to b$ wtedy i tylko wtedy, gdy $c*a\leq b$,
+co przez inwolucję i residuację jest równoważne
+$c*a*\neg b\leq0$, czyli $c\leq\neg(a*\neg b)$.
+Wynika stąd także $a\to b=\neg b\to\neg a$.
+Definiujemy $a\oplus b=\neg(\neg a*\neg b)$.
+Przemienność, łączność i element neutralny $0$ wynikają
+z przemienności, łączności i jednostki $1$ mnożenia oraz
+inwolucji; ponadto $a\oplus1=1$, bo $\neg1=0$ i
+$0$ jest pochłaniające. Z podzielności BL
+\[
+ (a\to b)*\neg b=(\neg b\to\neg a)*\neg b
+                     =\neg b\wedge\neg a.
+\]
+Po zastosowaniu $\neg$ dostajemy
+$(a\to b)\to b=a\vee b=(b\to a)\to a$, czyli
+równość $\neg(\neg a\oplus b)\oplus b=
+\neg(\neg b\oplus a)\oplus a$ wymaganą w sygnaturze MV.
+W reprezentacji grupowej $\neg a=u-a$ oraz
+$a\oplus b=\min(u,a+b)$; odtwarzając
+$a*b=\neg(\neg a\oplus\neg b)$ i $a\to b=\neg a\oplus b$,
+otrzymujemy dokładnie podane wzory.
 Poniższy dowód pełności skończonej nie korzysta natomiast
 z samego twierdzenia o pełności standardowej.
 
@@ -1614,7 +1976,7 @@ spełniony w $G$. Lemat~\ref{lem:lst-fuzzy-ordered-linear-transfer}
 daje rozwiązanie wymierne. Dzielimy wszystkie jego
 współrzędne przez dodatnie $U$, otrzymując
 $U=1$ i $X_r\in[0,1]\cap\Q$.
-Warunki gałęzi gwarantują, przez indukcję po budowie
+Warunki gałęzi gwarantują, przez indukcję względem budowy
 podformuły, że $X_r$ jest jej wartością przy
 wartościowaniu $X_q$ zmiennych zdaniowych $q$.
 Pozostałym zmiennym przypisujemy zero.
@@ -1653,17 +2015,33 @@ przy relacji $(a,b)\sim(c,d)$ wtedy i tylko wtedy,
 gdy $a*d=b*c$. Mnożenie dwóch klas określamy
 przez $[a,b][c,d]=[a*c,b*d]$,
 element neutralny to $[1,1]$, odwrotność
-$[a,b]^{-1}=[b,a]$. Skracalność pokazuje
-przechodniość relacji, a przemienność i łączność
-gwarantują niezależność iloczynu od reprezentantów.
-Przykładowo z $a*d=b*c$ i $c*f=d*e$ otrzymujemy
-$a*d*f=b*d*e$, stąd $a*f=b*e$.
+$[a,b]^{-1}=[b,a]$. Zwrotność i symetria relacji wynikają z przemienności.
+Z $a*d=b*c$ i $c*f=d*e$ otrzymujemy
+$a*d*f=b*d*e$, stąd $a*f=b*e$ przez skrócenie
+dodatniego $d$; daje to przechodniość.
+Jeśli $a*b'=b*a'$ i $c*d'=d*c'$, to
+\[
+ (a*c)*(b'*d')=(a*b')*(c*d')
+ =(b*a')*(d*c')=(b*d)*(a'*c').
+\]
+Iloczyn klas nie zależy zatem od reprezentantów.
+Aksjomaty grupy wynikają z aksjomatów monoidu;
+w szczególności $[a,b][b,a]=[a*b,a*b]=[1,1]$.
 Porządek określamy przez
 $[a,b]\leq[c,d]$ wtedy i tylko wtedy, gdy $a*d\leq b*c$.
-Po przemnożeniu nierówności przez wspólne dodatnie
-czynniki, a następnie ich skróceniu, otrzymujemy
-niezależność od reprezentantów, przechodniość
-i zgodność z mnożeniem. Antysymetria wynika
+Przy $[a,b]=[a',b']$ i $[c,d]=[c',d']$
+pomnożenie $a*d\leq b*c$ przez $b'*d'$
+i użycie równości $a*b'=b*a'$, $c*d'=d*c'$ daje
+$b*d*a'*d'\leq b*d*b'*c'$. Skrócenie $b*d>0$
+daje $a'*d'\leq b'*c'$. Zamiana reprezentantów
+dowodzi równoważności. Z $a*d\leq b*c$ i $c*f\leq d*e$
+otrzymujemy
+$a*d*f\leq b*c*f\leq b*d*e$, zatem $a*f\leq b*e$
+po skróceniu $d$. To jest przechodniość.
+Pomnożenie obu klas przez $[u,v]$ zamienia nierówność
+$a*d\leq b*c$ na $(a*u)*(d*v)\leq(b*v)*(c*u)$,
+równoważną wyjściowej przez skracalność nierówności
+względem $u*v>0$. Antysymetria wynika
 z definicji relacji, a liniowość z liniowości $A$.
 
 Homomorfizm $a\mapsto[a,1]$ jest ściśle rosnący.
@@ -1749,7 +2127,7 @@ Przez liniowo uporządkowany hoop rozumiemy tutaj przemienny
 monoid rezyduowany z największym elementem $1$, spełniający
 podzielność $a*(a\to b)=a\wedge b$. Nie wymagamy
 istnienia elementu najmniejszego. Hoop Wajsberga
-spełnia dodatkowo tożsamość
+spełnia dodatkowo identyczność
 \[
  (a\to b)\to b=(b\to a)\to a.
 \]
@@ -1769,7 +2147,12 @@ a każda składowa jest albo ograniczona, albo skracalna.
 Przywołujemy twierdzenie reprezentacyjne z literatury:
 P. Aglianò, F. Montagna, \emph{Varieties of BL-algebras I:
 general properties}, Journal of Pure and Applied Algebra
-181 (2003), 105--129, DOI: 10.1016/S0022-4049(02)00329-8.
+181 (2003), 105--129, DOI: 10.1016/S0022-4049(02)00329-8,
+Theorem 3.7, s.~113, oraz klasyfikacja składowych
+bezpośrednio po Theorem 3.8, s.~113--114.
+Jest to wynik zewnętrzny; dowód pełności standardowej BL
+poniżej wykorzystuje wyłącznie tę reprezentację,
+a nie samą pełność.
 Nie zakładamy, że składowe są archimedesowe.
 W sumie porządkowej składowe mają wspólną jednostkę
 $1$, a ich pozostałe elementy są rozłączne.
@@ -2021,7 +2404,14 @@ Niech $q^n$ oznacza $n$-krotną koniunkcję monoidalną $q$ z samą sobą
 \[
 v(q^n)=\max(0,nt-(n-1)).
 \]
-Krok indukcyjny wynika z $t-1\leq0$ po zagnieżdżeniu maksimum.
+Dla $n=1$ wzór daje $t$. Jeśli zachodzi dla $n$, to
+\[
+\begin{aligned}
+ v(q^{n+1})&=\max(0,\max(0,nt-(n-1))+t-1)\\
+ &=\max(0,t-1,(n+1)t-n)=\max(0,(n+1)t-n),
+\end{aligned}
+\]
+gdyż $t-1\leq0$.
 Weźmy $\Gamma=\{p\to q^n:n\geq1\}$ i $u=q\vee\neg p$.
 Jeżeli wszystkie przesłanki mają wartość $1$ i $v(q)<1$, to dla
 dostatecznie dużego $n$ mamy $v(q^n)=0$, a zatem $v(p)=0$.
@@ -2080,7 +2470,7 @@ Niech $\Gamma_0\subseteq\Gamma$ będzie skończony i niech
 $N\geq1$ ogranicza z góry występujące wykładniki.
 Dla normy produktowej wybieramy $a=1/2$ i
 $b=1-1/(2N)$. Z nierówności Bernoulliego (lub indukcji
-po $n$) mamy $b^n\geq1-n/(2N)\geq1/2$ dla $n\leq N$.
+względem $n$) mamy $b^n\geq1-n/(2N)\geq1/2$ dla $n\leq N$.
 Zatem przesłanki z $\Gamma_0$ mają wartość $1$, lecz
 $a*b=ab<a$, więc $v(u)<1$.
 Jest to kontrmodel dla BL i logiki produktowej.
@@ -2119,7 +2509,7 @@ kiedy $a*(a\to b)=b$. Prelinearność wynika
 z liniowości porządku, a negacja $u-a$ jest inwolucją.
 
 Ustalmy wartości $v(p)=(0,1)$, $v(q)=(1,-1)$.
-Wszystkie należą do $[0,u]$. Indukcja po $n$
+Wszystkie należą do $[0,u]$. Indukcja względem $n$
 daje $v(q^n)=(1,-n)$ dla każdego $n\geq1$:
 w kroku indukcyjnym odejmujemy $u$ od sumy
 $(1,-n)+(1,-1)$, a otrzymany element jest
@@ -2163,7 +2553,7 @@ Wzory $T_L(a,b)=\max(0,a+b-1)$ oraz
 $a\Rightarrow_L b=\min(1,1-a+b)$ dają analogiczne skończone
 rozdrobnienia przez porównanie funkcji afinicznej ze stałą.
 Ciągłość i całkowitość współczynników zachowują się we wszystkich
-tych operacjach. Indukcja po budowie formuły daje tezę.
+tych operacjach. Indukcja względem budowy formuły daje tezę.
 \end{proof}
 \begin{definicja}[Operacje MV na odcinku jednostkowym]\label{def:lst-fuzzy-mv-operations}
 W standardowej algebrze Łukasiewicza piszemy
@@ -2199,7 +2589,7 @@ Dla $m\geq0$ i $k\in\Z$ określmy
  F_{m,k}(y_1,\ldots,y_m)=
  \left[\sum_{j=1}^m y_j-k\right]_0^1.
 \]
-Dla $m=0$ są to stałe $0$ lub $1$. Udowodnimy tożsamość
+Dla $m=0$ są to stałe $0$ lub $1$. Udowodnimy identyczność
 \begin{equation}\label{eq:lst-fuzzy-clipped-recurrence}
  F_{m,k}=F_{m-1,k}\oplus(F_{m-1,k-1}\odot y_m).
 \end{equation}
@@ -2210,8 +2600,8 @@ $0\oplus([t+1]_0^1\odot y)=\max(0,t+y)$,
 a $t+y\leq1$. Jeżeli $0\leq t\leq1$, prawa strona to
 $t\oplus(1\odot y)=\min(1,t+y)$.
 Jeżeli $t\geq1$, obie strony są równe $1$.
-To dowodzi tożsamości również na granicach przypadków.
-Indukcja po $m$ buduje formułę z operacji MV i stałych $0,1$.
+To dowodzi identyczności również na granicach przypadków.
+Indukcja względem $m$ buduje formułę z operacji MV i stałych $0,1$.
 Podstawiając za $y_j$ odpowiedni literał, otrzymujemy tezę.
 \end{proof}
 
@@ -2413,7 +2803,7 @@ formuły $\varphi$, to nadają jej tę samą wartość.
 \end{lemat}
 \begin{proof}
 Dla termów analogiczna własność wynika przez indukcję
-po ich budowie: wartość zmiennej jest dana przez wartościowanie,
+względem ich budowy: wartość zmiennej jest dana przez wartościowanie,
 wartość stałej nie zależy od wartościowania, a zastosowanie
 funkcji zależy jedynie od wartości jej argumentów.
 Daje to tezę dla atomów. Krok dla spójnika wynika z hipotezy
@@ -2446,7 +2836,7 @@ wartościowaniu $s$, to
 Dla termu $u$ analogiczna równość
 $(u[t/x])^{\mathfrak M}[s]
 =u^{\mathfrak M}[s[x\mapsto t^{\mathfrak M}[s]]]$
-wynika przez indukcję po budowie termu: dla zmiennej
+wynika przez indukcję względem budowy termu: dla zmiennej
 $x$ obie strony są wartością $t$, dla innej zmiennej
 i stałej podstawienie nie zmienia wartości, a dla
 symbolu funkcyjnego stosujemy hipotezę do argumentów.
@@ -2501,7 +2891,7 @@ $T(0,a)=0$, $T(1,a)=a$ oraz residuacji.
 Infimum niepustej rodziny zer i jedynek jest jedynką
 dokładnie wtedy, gdy wszystkie wartości są jedynkami;
 supremum jest jedynką dokładnie wtedy, gdy przynajmniej
-jedna wartość jest jedynką. Indukcja po budowie formuły
+jedna wartość jest jedynką. Indukcja względem budowy formuły
 daje tezę.
 \end{proof}
 
@@ -2533,7 +2923,7 @@ w każdej strukturze rozmytej:
 Niech $b=\|\psi\|_s$ i $a_m=\|\varphi\|_{s[x\mapsto m]}$.
 Z Lematu~\ref{lem:lst-fuzzy-free-variables} wartość $b$
 nie zmienia się przy modyfikowaniu $x$. Z residuacji
-wynikają tożsamości
+wynikają identyczności
 \[
 \begin{split}
  T(b,\sup_m a_m)&=\sup_m T(b,a_m),\\
@@ -2550,7 +2940,7 @@ $c\leq b\Rightarrow_T a_m$ dla wszystkich $m$.
 W trzeciej, warunek
 $c\leq(\sup_m a_m)\Rightarrow_T b$ jest równoważny
 $T(c,\sup_m a_m)\leq b$ przez residuację i przemienność.
-Pierwsza tożsamość sprowadza to do $T(c,a_m)\leq b$
+Pierwsza identyczność sprowadza to do $T(c,a_m)\leq b$
 dla wszystkich $m$, czyli $c\leq a_m\Rightarrow_T b$
 dla wszystkich $m$. Podstawienie interpretacji
 kwantyfikatorów kończy dowód.
@@ -2602,14 +2992,14 @@ w drugim przypadku.
 \end{stwierdzenie}
 \begin{proof}
 Niech $a_m=\|\varphi\|_{s[x\mapsto m]}$ oraz $n(a)=a\Rightarrow_T0$.
-Trzecia tożsamość z dowodu
+Trzecia identyczność z dowodu
 Stwierdzenia~\ref{prop:lst-fuzzy-quantifier-laws}
 dla $b=0$ daje $n(\sup_m a_m)=\inf_m n(a_m)$.
 Ponieważ $n$ jest nierosnąca, z $\inf_m a_m\leq a_m$
 wynika $n(a_m)\leq n(\inf_m a_m)$ dla każdego $m$.
 Biorąc supremum, otrzymujemy żądaną nierówność.
 Jeżeli $n(n(a))=a$, to $n$ jest odwracającą porządek
-bijekcją, a z pierwszej tożsamości zastosowanej do
+bijekcją, a z pierwszej identyczności zastosowanej do
 rodziny $(n(a_m))_m$ otrzymujemy
 $n(\sup_m n(a_m))=\inf_m a_m$.
 Ponowne zastosowanie $n$ daje
@@ -2877,20 +3267,42 @@ Jeżeli $X$ ma $m\geq1$ elementów, to wystarczy supremum
 po $1\leq n\leq m$.
 \end{twierdzenie}
 \begin{proof}
-Zachowywanie supremów przez $T$ oraz łączność składania
-dają
+Zachowywanie supremów przez $T$ w obu argumentach
+daje dla $x,z\in X$
 \[
- R^+\circ_T R^+=\sup_{i,j\geq1}R^{i+j}\leq R^+,
+\begin{aligned}
+ (R^+\circ_T R^+)(x,z)
+ &=\sup_{y\in X}T(\sup_{i\geq1}R^i(x,y),
+                         \sup_{j\geq1}R^j(y,z))\\
+ &=\sup_{i,j\geq1}\sup_{y\in X}T(R^i(x,y),R^j(y,z))\\
+ &=\sup_{i,j\geq1}R^{i+j}(x,z)\leq R^+(x,z).
+\end{aligned}
 \]
-gdzie suprema relacji są punktowe. Relacja $R^+$ jest
+Przedostatnia równość wynika z łączności składania
+i definicji potęg: $R^j\circ_T R^i=R^{i+j}$,
+co sprawdzamy indukcją względem $j$.
+Zmiana kolejności supremów jest dozwolona, gdyż
+każde iterowane supremum jest supremum tej samej
+rodziny wartości. Relacja $R^+$ jest
 więc przechodnia i zawiera $R$. Jeśli $S\geq R$ jest
 $T$-przechodnia, to przez indukcję
 $R^{n+1}\leq S\circ_T S\leq S$, zaczynając od $R^1\leq S$.
 Stąd $R^+\leq S$.
 
-Dla skończonego $X$, rozwijając definicję składania,
-otrzymujemy maksimum iloczynów w sensie $T$ stopni relacji
-na ścieżkach długości $n$ od $x$ do $y$.
+Rozwijając definicję składania, dowodzimy przez indukcję
+względem $n$, że $R^n(x,y)$ jest supremum wartości
+wszystkich ścieżek długości $n$ od $x$ do $y$,
+gdzie wartość ścieżki jest iloczynem w sensie $T$
+wartości kolejnych krawędzi. Dla $n=1$ jest to $R(x,y)$.
+W kroku indukcyjnym rozkładamy ścieżkę długości $n+1$
+na ścieżkę długości $n$ i ostatnią krawędź.
+Zachowanie supremum w pierwszym argumencie $T$ pozwala
+przenieść supremum po wszystkich początkowych ścieżkach
+poza mnożenie przez wartość ostatniej krawędzi.
+Biorąc następnie supremum po wierzchołku poprzedzającym
+$y$, otrzymujemy dokładnie definicję $R^{n+1}(x,y)$.
+Dla skończonego $X$ i ustalonych końców rodzina ścieżek
+jest skończona i niepusta, więc supremum jest maksimum.
 Jeśli ścieżka ma długość większą niż $m$, to wśród
 jej wierzchołków przed wierzchołkiem końcowym występuje
 powtórzenie. Usuwamy fragment pomiędzy tymi dwoma
@@ -3014,7 +3426,7 @@ Połączenie dwóch dróg osiągających maksima daje
 $T$-przechodniość otrzymanej relacji. Zawiera ona
 $R$ i $I$. Każda zwrotna i $T$-przechodnia relacja
 zawierająca $R$ ogranicza z góry wartość każdej
-drogi przez indukcję po jej długości, co daje
+drogi przez indukcję względem jej długości, co daje
 minimalność. Dla lewostronnie ciągłej $T$ wzór
 $I\vee R^+$ ma tę samą własność: zawiera $R,I$,
 a z rozdzielności składania względem maksimum
@@ -3183,7 +3595,7 @@ Odwrotnie, dla każdego $\alpha\in(0,1]$ mamy
 $l(\alpha)\leq l(1)\leq r(1)\leq r(\alpha)$.
 Zatem przedziały są niepuste, zwarte i zagnieżdżone.
 Lewostronna ciągłość daje dokładnie powyższą
-tożsamość z przecięciem przekrojów.
+identyczność z przecięciem przekrojów.
 Twierdzenie~\ref{thm:ncl-cut-characterization}
 zapewnia istnienie i jednoznaczność funkcji
 przynależności o tych przekrojach.
@@ -3508,7 +3920,9 @@ Z definicji minimum i maksimum mamy
 \]
 Całka funkcji nieujemnej jest dodatnia dokładnie wtedy,
 gdy zbiór, na którym funkcja jest dodatnia, ma dodatnią
-miarę. Istotnie, zbiór ten jest sumą zbiorów
+miarę. Jeżeli ten zbiór ma miarę zero, funkcja jest równa
+zero prawie wszędzie, więc całka jest zerowa.
+W drugą stronę zbiór ten jest sumą zbiorów
 $\{y:\nu(y)\geq1/k\}$, $k\geq1$, więc jeśli ma
 dodatnią miarę, jeden z tych zbiorów ma dodatnią miarę,
 co daje dodatnie ograniczenie dolne całki.
@@ -3656,8 +4070,11 @@ oraz podstawienie $t=|y-c|$ dają
  \int_\R y\nu_w(y)\,\mathrm d\lambda_1(y)&=cI(w).
 \end{split}
 \]
-W ostatnim wzorze całka z $(y-c)\nu_w(y)$ jest zerem
-przez symetrię. Dla $h=2$ otrzymujemy
+W ostatnim wzorze
+$\int_\R (y-c)\nu_w(y)\,\mathrm d\lambda_1(y)=0$
+przez symetrię względem $c$:
+po podstawieniu $y=c+t$ funkcja $t\mapsto t\nu_w(c+t)$
+jest nieparzysta i znika poza $[-h,h]$. Dla $h=2$ otrzymujemy
 $I(1/4)=7/8$ i $I(3/4)=15/8$. W konsekwencji
 \[
  y_*=\frac{2\cdot7/8+6\cdot15/8}{7/8+15/8}
