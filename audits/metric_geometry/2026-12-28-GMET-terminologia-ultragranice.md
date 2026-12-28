@@ -18,3 +18,13 @@ Nie ponawiano zamkniętych audytów matematycznych; produkcyjny CI/PDF dla zmien
 | `chapters/pl/metric_geometry/23-drzewa-rzeczywiste-i-ultrametryki.tex` | `afc3c0bd40014c78e670dec8eb13f298baf42a77` | `4737bddd1e5d4152998f9b5ec13d6be74f2e49f0` |
 | `chapters/pl/metric_geometry/24-hiperbolicznosc-gromowa-i-brzeg.tex` | `a946493943ed0174babdb554210df7ce4e62316b` | `1ba5918707c3ea26e3866c22e8fdac161ef3cd2d` |
 | `docs/pl/plan_geometrii_metrycznej.md` | `0e3114f1817841bff967abdcb33c2aafb88e029e` | `523dfd6da583776ab17969a891d5eaacbf0bddcd` |
+
+## Odbiór produkcyjny korekty
+
+Commit z manifestem dla nowych źródeł: `c61ef9c0dfd510c3b795f719807eb9300123b1e1`.
+- GMET CI 52316648032: success; artefakt GMET-PDF 18059896035, head zgodny. ZIP SHA-256 `f81a0c4770623e420ae397080b01d5659ab295b1b9f89ddc11e0624c6dbb2bcf`.
+- PDF 338 stron, SHA-256 pliku z artefaktu `8ae3cc4cfbf3a1d9d4f00aaeb678caebb0f2b3de56c6f7e8642ad5da334b27d0`. Brak pustych stron, nierozwiązanych odsyłaczy i błędnych celów wewnętrznych; log bez Overfull/undefined/warnings. Tekst PDF: 48 wystąpień rdzenia „ultragranic” łącznie z tytułami i nagłówkami, 0 starego rdzenia „ultralimit”.
+- Pozostałe bramki dla commitu korekty źródeł: kanoniczny indeks/odsyłacze oraz 5 bramek terminologii: success.
+- Dostarczony wcześniej pełny tom zaktualizowany do wersji 2, po zapisie potwierdzono 338 stron, nowe nazewnictwo w rozdz. 20 i spisie treści, brak starego rdzenia.
+
+Korekta odebrana bez ponawiania zamkniętych audytów matematycznych.
