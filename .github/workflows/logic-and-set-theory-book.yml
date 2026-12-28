@@ -1,0 +1,53 @@
+name: Logic and set theory standalone book
+on:
+  push:
+    branches: [biblioteka-matematyczna-iteracja-6]
+    paths:
+      - 'chapters/pl/logic_and_set_theory/**'
+      - 'books/pl/logic_and_set_theory.tex'
+      - 'tools/tests/test_logic_and_set_theory_ch*.py'
+      - 'tools/tests/test_logic_and_set_theory_cross_ch32_36.py'
+      - '.github/workflows/logic-and-set-theory-book.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  lst-pdf:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Validate LST source and mathematical regression controls
+        run: |
+          python -m unittest discover -s tools/tests -p 'test_logic_and_set_theory_ch*.py' -v
+          python -m unittest tools.tests.test_logic_and_set_theory_cross_ch32_36 -v
+          python tools/check_terminology.py --paths chapters/pl/logic_and_set_theory/*.tex
+      - name: Install TeX packages
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y --no-install-recommends latexmk lmodern texlive-latex-extra texlive-lang-polish texlive-fonts-recommended texlive-science
+      - name: Compile only LST and indispensable cross-book AUX
+        working-directory: books/pl
+        run: |
+          out="$RUNNER_TEMP/lst"
+          mkdir -p "$out"
+          export TEXINPUTS="$out:"
+          # The two declared externaldocument inputs require label anchors.
+          # Draft mode generates AUX without producing unrelated PDFs.
+          for dependency in model_theory metamathematics; do
+            pdflatex -draftmode -interaction=nonstopmode -halt-on-error -file-line-error "-output-directory=$out" "$dependency.tex"
+          done
+          latexmk -pdf -interaction=nonstopmode -halt-on-error -file-line-error "-outdir=$out" logic_and_set_theory.tex
+          expected=$(python -c 'import json; d=json.load(open("../../catalog/books.json")); print(len(next(b for b in d["books"] if b["id"]=="logic_and_set_theory")["chapters"]))')
+          test "$(grep -F -c '\contentsline {chapter}' "$out/logic_and_set_theory.toc")" -eq "$expected"
+          if grep -aE 'undefined references|multiply defined|destination with the same identifier|Overfull \\[hv]box|Missing character|Token not allowed in a PDF string|LaTeX Warning: Reference .* undefined' "$out/logic_and_set_theory.log"; then
+            exit 1
+          fi
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: LST-PDF
+          path: |
+            ${{ runner.temp }}/lst/logic_and_set_theory.*

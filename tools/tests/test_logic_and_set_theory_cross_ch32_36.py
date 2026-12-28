@@ -64,6 +64,11 @@ class TestForcingIndependenceCrossChapter(unittest.TestCase):
         # target label exists globally would not detect a lost dependency.
         edges = [
             (33, 32, "def:forcing-names"),
+            (33, 26, "thm:choice-equivalence"),
+            (34, 28, "thm:card-successor-regular"),
+            (34, 28, "lem:card-indexed-sum-bound"),
+            (35, 28, "lem:card-indexed-sum-bound"),
+            (36, 27, "ch:cardinals"),
             (33, 32, "cor:countable-generic"),
             (33, 32, "thm:forcing-extension-first"),
             (34, 33, "thm:forcing33-zfc"),
@@ -81,13 +86,15 @@ class TestForcingIndependenceCrossChapter(unittest.TestCase):
         for source, target, label in edges:
             with self.subTest(source=source, target=target, label=label):
                 self.assertIn(label, references(SOURCES[source]))
-                self.assertIn(label, labels(SOURCES[target]))
+                target_source = (SOURCES[target] if target in SOURCES else
+                                 next(CHAPTERS.glob(f"{target:02d}-*.tex")).read_text("utf-8"))
+                self.assertIn(label, labels(target_source))
 
     def test_all_local_references_and_environments_are_valid(self):
         label_list = [label for text in SOURCES.values() for label in labels(text)]
         self.assertEqual(len(label_list), len(set(label_list)))
         external_labels = set()
-        for chapter in (30, 31):
+        for chapter in (26, 27, 28, 30, 31):
             filename = next(CHAPTERS.glob(f"{chapter:02d}-*.tex"))
             external_labels.update(labels(filename.read_text(encoding="utf-8")))
         all_labels = set(label_list) | external_labels
