@@ -24,7 +24,7 @@
 
 [Pakiet DG-01–03](../../sources/pl/dg_td_split_2026_12_16/dg01_03/README.md): 120/120 etykiet historycznych, 52/52 zachowane dowody, 29/29 oryginalne rysunki, wszystkie 41 przykładów. Fragment przenoszony do TD-04 pozostaje odłożony. 0 zgłoszeń PASS formalnego. Audyty, CI/PDF i aktywacja otwarte. 
 
-Następnie: jeden wspólny merytoryczny odczyt E3/DG-01 całego kandydata DG-01, potem S3/R3 z DK-01 i odbiór techniczny; DG-02 — ustalić kanoniczne definicje ograniczeń, podwiązek, ilorazów i wiązki normalnej z DG16 i rozliczyć zastosowania Grassmannianów z DG04. Bez ponawiania udokumentowanych odbiorów zgodnego zakresu; dla obecnych wejść DG01/DG02 rejestry wskazują E0 i oczekujący DG-01. Procedura: jeden audyt naprawczy, jeden E3/DG-01, jeden R3/S3, techniczny i przekazanie centralne. Brak formalnego awansu przed dowodami.
+Następnie: kontynuacja jednego wspólnego merytorycznego odczytu E3/DG-01 kandydata DG-01 (sekcje 4–6, po części 1–3), potem S3/R3 z DK-01 i odbiór techniczny; DG-02 — ustalić kanoniczne definicje ograniczeń, podwiązek, ilorazów i wiązki normalnej z DG16 i rozliczyć zastosowania Grassmannianów z DG04. Bez ponawiania udokumentowanych odbiorów zgodnego zakresu; dla obecnych wejść DG01/DG02 rejestry wskazują E0 i oczekujący DG-01. Procedura: jeden audyt naprawczy, jeden E3/DG-01, jeden R3/S3, techniczny i przekazanie centralne. Brak formalnego awansu przed dowodami.
 
 ## Odczyt naprawczy DG-01, partia 1 (28.12.2026)
 
@@ -45,3 +45,7 @@ Następnie: jeden wspólny merytoryczny odczyt E3/DG-01 całego kandydata DG-01,
 ## Odczyt naprawczy DG-01, partia 5 (28.12.2026)
 
 [Raport](../../sources/pl/dg_td_split_2026_12_16/dg01_03/DG-01-audyt-naprawczy-05.md): pozostała część sekcji 9 i cała sekcja 10, 18 jednostek, 11 dowodów, 4 przykłady, 64 grup napraw. Blob `678badbe19388833de4aaee47f05a91931795a27`; 59/59 etykiet, 13/13 TikZ, 37/37 środowisk dowodów zachowane; sekcje 1–8 i pierwsza część 9 identyczne. Łącznie 10/10 sekcji odczytu naprawczego i 243 grupy napraw. 185 pomocniczych kontroli numerycznych bez rozbieżności ponad tolerancję. Formalne bramki otwarte. Następnie jeden wspólny E3/DG-01 aktualnego kandydata, potem S3/R3 z DK-01. Bez zmian w DG4/TD4.
+
+## Wspólny E3/DG-01 DG-01, część 1 (28.12.2026)
+
+[Raport](../../sources/pl/dg_td_split_2026_12_16/dg01_03/DG-01-E3-DG01-01.md): sekcje 1–3, 24 jednostki, 5 dowodów, 3 jawne przykłady, 2 rysunki, tekst ciągły. 7 lokalnych doprecyzowań; blob `7e6e9a99399c4281f4f5944b712ea252d300b00b`. 59/59 etykiet, 13/13 TikZ, 37 proof i 15 przykładów zachowane; sekcje 4–10 identyczne. Sześć istniejących kwalifikowanych wystąpień zgodnych źródłowo; wcześniejsze rachunki zachowują ważność. Odczyt 3/10, E3/DG-01 nienadane, S3/R3 i DK-01, CI/PDF oraz aktywacja otwarte. Następnie sekcje 4–6 w ramach tego samego odczytu, potem 7–10. Bez zmian w DG4/TD4.
