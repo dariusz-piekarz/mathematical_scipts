@@ -52,9 +52,9 @@ class Chapter39Audits(unittest.TestCase):
 
     def test_env_inventory_and_balance(self):
         expected = {
-            "definicja": 4, "lemat": 4, "twierdzenie": 6,
+            "definicja": 4, "lemat": 4, "twierdzenie": 7,
             "wniosek": 2, "uwaga": 4, "przyklad": 1,
-            "proof": 12, "figure": 0,
+            "proof": 13, "figure": 0,
         }
         stack = []
         for action, env in re.findall(r"\\(begin|end)\{([^}]+)\}", TEXT):
@@ -70,14 +70,26 @@ class Chapter39Audits(unittest.TestCase):
     def test_labels_and_references(self):
         labels = re.findall(r"\\label\{([^}]+)\}", TEXT)
         refs = re.findall(r"\\(?:ref|eqref|autoref)\{([^}]+)\}", TEXT)
-        self.assertEqual(len(labels), 22)
+        self.assertEqual(len(labels), 23)
         self.assertEqual(len(set(labels)), len(labels))
-        self.assertEqual(len(refs), 25)
+        self.assertEqual(len(refs), 33)
         all_labels = set()
         for path in logic_model_sources(DIRECTORY):
             all_labels.update(re.findall(
                 r"\\label\{([^}]+)\}", path.read_text("utf-8")))
         self.assertFalse(set(refs) - all_labels, set(refs) - all_labels)
+
+    def test_lex_monotone_sequence_has_distinct_crossing_prefixes(self):
+        # Finite analogue of the Sierpinski coloring obstruction.
+        from itertools import product
+        sequences = sorted(product((0,1), repeat=5))
+        for chain in (sequences, list(reversed(sequences))):
+            prefixes = []
+            for x,y in zip(chain, chain[1:]):
+                i = next(i for i in range(len(x)) if x[i] != y[i])
+                prefixes.append(x[:i])
+            self.assertEqual(len(prefixes), len(set(prefixes)))
+        self.assertIn(r"\label{thm:lc39-partition-strong-limit}", TEXT)
 
     def test_no_abbreviated_cardinal_noun_in_any_chapter(self):
         # Every Polish chapter must use the full noun "liczba kardynalna".
