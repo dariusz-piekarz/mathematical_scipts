@@ -21,9 +21,9 @@ class TestChapter33(unittest.TestCase):
 
     def test_complete_environment_inventory(self):
         counts = {
-            "definicja": 4, "lemat": 6, "twierdzenie": 6,
+            "definicja": 4, "lemat": 8, "twierdzenie": 7,
             "wniosek": 0, "przyklad": 3, "uwaga": 5,
-            "proof": 12, "figure": 0,
+            "proof": 15, "figure": 0,
         }
         stack = []
         for op, env in re.findall(r"\\(begin|end)\{([^}]+)\}", TEXT):
@@ -38,7 +38,7 @@ class TestChapter33(unittest.TestCase):
                 self.assertEqual(TEXT.count(r"\begin{" + env + "}"), expected)
                 self.assertEqual(TEXT.count(r"\end{" + env + "}"), expected)
         labels = re.findall(r"\\label\{([^}]+)\}", TEXT)
-        self.assertEqual(len(labels), 25)
+        self.assertEqual(len(labels), 28)
         self.assertEqual(len(labels), len(set(labels)))
         self.assertTrue(all(name.startswith(("ch:forcing-", "def:forcing33-",
             "lem:forcing33-", "thm:forcing33-", "rem:forcing33-",
@@ -51,19 +51,48 @@ class TestChapter33(unittest.TestCase):
                 r"\\label\{([^}]+)\}", path.read_text("utf8")
             ))
         refs = re.findall(r"\\(?:ref|eqref|autoref)\{([^}]+)\}", TEXT)
-        self.assertEqual(len(refs), 26)
+        self.assertEqual(len(refs), 35)
         self.assertEqual(set(refs) - all_labels, set())
 
     def test_recursion_and_atomic_clauses(self):
         self.assertIn(r"\label{def:forcing33-atomic}", TEXT)
         self.assertIn(r"p\Vdash\sigma\in\tau", TEXT)
         self.assertIn(r"p\Vdash\sigma=\tau", TEXT)
-        self.assertIn(r"\mathbin{\#}", TEXT)
+        self.assertIn(r"R(\sigma,\tau)", TEXT)
         self.assertIn(r"\operatorname{rk}(\tau)", TEXT)
         self.assertNotIn(r"\rho(\tau)", TEXT)
-        self.assertIn("ściśle rosnąca", TEXT)
+        self.assertIn("ściśle maleje", TEXT)
         self.assertIn(r"\label{lem:forcing33-atomic-monotone}", TEXT)
         self.assertIn(r"\label{lem:forcing33-atomic-dense}", TEXT)
+
+    def test_symmetric_rank_measure(self):
+        from itertools import product
+        def rank_pair(a,b):
+            return tuple(sorted((a,b), reverse=True))
+        for a,b in product(range(5), repeat=2):
+            self.assertEqual(rank_pair(a,b), rank_pair(b,a))
+            for x in range(a):
+                self.assertLess(rank_pair(x,b), rank_pair(a,b))
+            for y in range(b):
+                self.assertLess(rank_pair(a,y), rank_pair(a,b))
+
+    def test_mixing_on_finite_antichain(self):
+        top, left, right = (), (0,), (1,)
+        P = (top, left, right)
+        leq = lambda q,p: q[:len(p)] == p
+        zero = frozenset()
+        one = frozenset({(zero, top)})
+        names = {left: zero, right: one}
+        mixed = frozenset((sub, r)
+                          for a, name in names.items()
+                          for sub, s in name for r in P
+                          if leq(r,a) and leq(r,s))
+        def evaluate(name,G):
+            return frozenset(evaluate(sub,G) for sub, p in name if p in G)
+        for a,name in names.items():
+            G = {p for p in P if leq(a,p)}
+            self.assertEqual(evaluate(mixed,G),evaluate(name,G))
+        self.assertIn(r"\label{thm:forcing33-maximum}", TEXT)
 
     def test_schema_not_tarski_truth_predicate(self):
         self.assertIn(r"\label{thm:forcing33-definability}", TEXT)
