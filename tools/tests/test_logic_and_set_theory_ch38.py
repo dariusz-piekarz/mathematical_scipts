@@ -45,9 +45,9 @@ class TestChapter38(unittest.TestCase):
                       FILENAME + "}", main)
 
     def test_exact_environment_inventory_and_balance(self):
-        counts = {"definicja": 8, "lemat": 4, "twierdzenie": 5,
+        counts = {"definicja": 8, "lemat": 6, "twierdzenie": 6,
                   "wniosek": 1, "uwaga": 5, "przyklad": 2,
-                  "proof": 10, "figure": 0}
+                  "proof": 13, "figure": 0}
         for env, expected in counts.items():
             self.assertEqual(TEXT.count(r"\begin{" + env + "}"), expected, env)
         stack = []
@@ -62,9 +62,9 @@ class TestChapter38(unittest.TestCase):
     def test_labels_references_and_terminology(self):
         labels = re.findall(r"\\label\{([^}]+)\}", TEXT)
         refs = re.findall(r"\\(?:ref|eqref|autoref)\{([^}]+)\}", TEXT)
-        self.assertEqual(len(labels), 26)
-        self.assertEqual(len(set(labels)), 26)
-        self.assertEqual(len(refs), 19)
+        self.assertEqual(len(labels), 29)
+        self.assertEqual(len(set(labels)), 29)
+        self.assertEqual(len(refs), 27)
         existing = set()
         for path in logic_model_sources(DIRECTORY):
             existing.update(re.findall(r"\\label\{([^}]+)\}",
@@ -74,6 +74,20 @@ class TestChapter38(unittest.TestCase):
                     "pierwszoprzeliczalna", "drugoprzeliczalna",
                     "tensorowanie"):
             self.assertNotIn(bad, TEXT.lower())
+
+    def test_normal_measure_finite_arity_colorings(self):
+        # Finite principal ultrafilter: the principal singleton is large.
+        # This checks only the diagonal selection mechanism, not the
+        # existence of nonprincipal normal measures.
+        universe = set(range(6))
+        principal = 4
+        family = [universe - {i} if i != principal else universe
+                  for i in range(6)]
+        diagonal = {x for x in universe if all(x in family[i] for i in range(x))}
+        self.assertIn(principal, diagonal)
+        self.assertIn(r"\label{lem:lc38-stationary-cofinalities}", TEXT)
+        self.assertIn(r"\label{lem:lc38-mahlo-strict}", TEXT)
+        self.assertIn(r"\label{thm:lc38-measurable-finite-partitions}", TEXT)
 
     def test_required_results_and_no_unproven_converse(self):
         required = (
