@@ -33,7 +33,7 @@ class Chapter19(unittest.TestCase):
             r"T_f-T_g=T_{f-g}",
             r"f\chi_V",
             r"\overline B(x,\varepsilon)\subseteq V",
-            r"\int_K|f|\,\mathrm d\lambda_d=0",
+            r"\int_K|f(x)|\,\mathrm d\lambda_d(x)=0",
             r"\partial^\alpha\psi(0)=\alpha!\ne0",
             r"\varepsilon^{|\alpha|-|\beta|}",
             r"\varphi(t)-\varphi(-t)=\int_{-t}^t",
