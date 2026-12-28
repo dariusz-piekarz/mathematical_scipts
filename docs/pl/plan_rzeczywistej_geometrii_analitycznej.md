@@ -73,3 +73,5 @@ RGA-01: dostępny lokalny odbiór zakończony, resolver 39/39, diagnostyczna kom
 RGA-02: szkic przygotowawczy, blob `cb9e59daceed8bb2657af2c68b65b8144cde8d45`, [raport](../../audits/real_analytic_geometry/2026-12-28-RGA-02-przygotowanie.md). Dalej audyt naprawczy.
 
 RGA-02: audyt naprawczy, E3/DG-01 i R3/S3 na blobie `bedd6b90fbc471571dc5af4036ce2b6cbd615770`, 10 dowodów, 5 przykładów, 20 jednostek formalnych + konteksty. [Naprawczy](../../audits/real_analytic_geometry/2026-12-28-RGA-02-audyt-naprawczy.md), [E3/DG-01](../../audits/real_analytic_geometry/2026-12-28-RGA-02-E3-DG01.md), [DK01](../../audits/real_analytic_geometry/2026-12-28-RGA-02-DK01.md), [lokalny techniczny](../../audits/real_analytic_geometry/2026-12-28-RGA-02-odbior-techniczny-lokalny.md). Diagnostyczny resolver 22/22, PDF 21 stron RGA-01–02. Centralny resolver i standardowe CI/PDF otwarte. Następnie RGA-03.
+
+RGA-03: szkic przygotowawczy, blob `fac37c7fa277c5011a452c4206b09f716d4126cf`, [raport](../../audits/real_analytic_geometry/2026-12-28-RGA-03-przygotowanie.md). Dalej audyt naprawczy.
