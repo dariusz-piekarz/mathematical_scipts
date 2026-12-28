@@ -69,3 +69,5 @@ RGA-01: wspólny odczyt E3/DG-01 wykonany, 15 dowodów, 6 przykładów; blob `8b
 RGA-01: wspólny R3/S3, 27 jednostek i pełny kontekst, blob `c7cfe76d1afc09b175c8244d65e0f553065e7dfa`. [Raport](../../audits/real_analytic_geometry/2026-12-28-RGA-01-DK01.md). Następnie techniczny i przekazanie.
 
 RGA-01: dostępny lokalny odbiór zakończony, resolver 39/39, diagnostyczna kompilacja 13 stron; standardowy polski TeX i aktywacja otwarte. [Raport](../../audits/real_analytic_geometry/2026-12-28-RGA-01-odbior-techniczny-lokalny.md). Następnie RGA-02.
+
+RGA-02: szkic przygotowawczy, blob `cb9e59daceed8bb2657af2c68b65b8144cde8d45`, [raport](../../audits/real_analytic_geometry/2026-12-28-RGA-02-przygotowanie.md). Dalej audyt naprawczy.
