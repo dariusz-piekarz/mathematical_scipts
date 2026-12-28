@@ -159,6 +159,8 @@ def source_integration() -> tuple[int, int]:
     refs = re.findall(r"\\(?:ref|eqref|pageref)\{([^}]+)\}", source)
     assert len(labels) == len(set(labels)), "duplicate labels"
     assert set(refs) <= set(labels), sorted(set(refs)-set(labels))
+    assert "GT-26::thm:topog26-hahn-mazurkiewicz" in chapter
+    assert "w dalszej iteracji." not in chapter
     own_labels = re.findall(r"\\label\{([^}]+)\}", chapter)
     assert len(own_labels) >= 32
     for expected in (
