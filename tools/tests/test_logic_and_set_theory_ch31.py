@@ -1,5 +1,5 @@
 """Chapter 31: constructible universe, finite Gödel operations, condensation, GCH."""
-from itertools import combinations
+from itertools import combinations, product
 from pathlib import Path
 from tools.tests.logic_model_sources import logic_model_sources
 import re
@@ -19,9 +19,9 @@ class TestChapter31(unittest.TestCase):
 
     def test_inventory_and_environment_balance(self):
         expected = {
-            "definicja": 6, "lemat": 27, "przyklad": 9,
+            "definicja": 6, "lemat": 28, "przyklad": 9,
             "twierdzenie": 5, "uwaga": 16, "wniosek": 2,
-            "proof": 34,
+            "proof": 35,
         }
         for env, num in expected.items():
             with self.subTest(env=env):
@@ -36,7 +36,7 @@ class TestChapter31(unittest.TestCase):
                 self.assertEqual(stack.pop(), env)
         self.assertFalse(stack)
         labels = re.findall(r"\\label\{([^}]+)\}", TEXT)
-        self.assertEqual(len(labels), 68)
+        self.assertEqual(len(labels), 69)
         self.assertEqual(len(set(labels)), len(labels))
 
     def test_references_have_targets_and_counts(self):
@@ -44,7 +44,7 @@ class TestChapter31(unittest.TestCase):
         for path in logic_model_sources(DIR):
             all_labels.update(re.findall(r"\\label\{([^}]+)\}", path.read_text("utf8")))
         refs = re.findall(r"\\(?:ref|eqref|autoref)\{([^}]+)\}", TEXT)
-        self.assertEqual(len(refs), 87)
+        self.assertEqual(len(refs), 98)
         self.assertEqual(set(refs) - all_labels, set())
 
     def test_first_finite_hierarchy_levels(self):
@@ -109,6 +109,46 @@ class TestChapter31(unittest.TestCase):
         self.assertIn(r"\sigma_*", TEXT)
         self.assertIn("skończon", TEXT)
         self.assertIn("Nie zakładamy", TEXT)
+
+    def test_godel_relation_coordinate_realization(self):
+        # Left-nested tuples: the last two coordinates are transposed
+        # by G9, and G10 rotates the last pair behind the prefix.
+        from itertools import product
+        domains = [[frozenset(), frozenset({1})],
+                   [1, 2], [frozenset({1, 2}), frozenset()], [1, 2]]
+        def nested(t):
+            out = t[0]
+            for x in t[1:]:
+                out = (out, x)
+            return out
+        def g9(rel):
+            return {((a, c), b) for ((a, b), c) in rel}
+        def g10(rel):
+            return {((c, a), b) for ((a, b), c) in rel}
+        # Atom u_2 in u_3, first in original coordinate order.
+        expected = {nested(t) for t in product(*domains)
+                    if t[1] in t[2]}
+        transformed = {nested((a, b, d, c))
+                       for a, b, c, d in product(*domains) if b in c}
+        self.assertEqual(g9(transformed), expected)
+        # Last pair atom u_4 in u_3: rotate the relation behind prefix.
+        expected = {nested(t) for t in product(*domains)
+                    if t[3] in t[2]}
+        rel = {((c, d), (a, b)) for a, b, c, d in product(*domains)
+               if d in c}
+        self.assertEqual(g10(rel), expected)
+
+    def test_mostowski_collapse_on_finite_extensional_relation(self):
+        pred = {10: (), 20: (10,), 30: (10, 20)}
+        pi = {}
+        for x in pred:
+            pi[x] = frozenset(pi[y] for y in pred[x])
+        self.assertEqual(len(set(pi.values())), len(pred))
+        for x, y in product(pred, repeat=2):
+            self.assertEqual(y in pred[x], pi[y] in pi[x])
+        for z in pi.values():
+            self.assertTrue(z.issubset(set(pi.values())))
+        self.assertIn(r"\label{lem:l-mostowski-collapse-proof}", TEXT)
 
     def test_gch_is_relative_to_internal_cardinals(self):
         self.assertIn(r"\label{thm:l-gch}", TEXT)
