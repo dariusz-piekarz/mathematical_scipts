@@ -1,0 +1,12 @@
+# AMM — odbiór globalny po naprawach, 31 rozdziałów
+
+Dokładne źródło produkcyjne `86bc9a8824993684be0d4d70c53868acc616a8c2`, drzewo `f324aaa9f67e2e0766ce88cb444e2389b5853dc6`.
+Audyt spójności: audits/metric_measure_analysis/2026-12-28-AMM-audyt-globalny-spojnosci.md. Wszystkie 17 uprzednio otwartych luk dowodowych otrzymało rozwinięte dowody; AMM-31 jest dodatkowym zapleczem gładkiego przypadku CD. Końcowy zakres 31 rozdziałów, 337 formalnych jednostek i 337 bloków proof, 55 definicji, 46 przykładów, 6 TikZ; 477 etykiet, 630 odsyłaczy lokalnych (0 brakujących/duplikatów), 70 kwalifikowanych, 56 różnych celów. Jawny graf logiczny 337 węzłów i 519 krawędzi bez cykli. Dane ilościowe są kontrolami, nie substytutem merytorycznego odczytu. E3 oraz DG-01/S3/R3 na bieżących blobach w raportach rozdziałowych, z przyrostową rewalidacją zmienionych zależności.
+
+AMM book 52207839058, canonical 52207839126, notation 52207839133, Polish 52207839070, chart 52207839060, manifest 52207839144, grading 52207839179, sequential 52207839204 — wszystkie osiem przebiegów SUCCESS. Pełne CI aplikacji 52205568305 SUCCESS na poprzednim źródle `fa5c6849cc6fc0f8519e4fac19f63e4c71479a64`; od tego commitu nie zmieniono kodu ani testów aplikacji, najnowsze zmiany źródłowe AMM zweryfikowały Reader i canonical. Nie przypisujemy temu przebiegowi nowego SHA. 
+
+AMM-PDF artifact 18015895340, 294 strony, 805 linków, 175 zakładek; ZIP SHA256 7ae06cbe1b1311af6971625b86135a21dcea349cfaa124416cd8964a53cd7447; PDF SHA256 e58a434a90eccf4afd6ffdc1e5eed07a0adc7b9b2e509b5a641c37d12d4f7d83. Wszystkie 294 strony wyrenderowane i obejrzane (17 arkuszy kontaktowych); log czysty, brak pustych stron, znaków zastępczych i błędnych wewnętrznych celów linków. Artefakt wydawany jest oryginalnym PDF produkcyjnym. Nie używamy jako finalnego wcześniejszego PDF 133 stron ani wersji pośredniej 293 stron.
+
+Formalny odbiór 31/31 w uzgodnionym zakresie: M/E (verified/E3) oraz J/R/CI/PDF/S. Historyczne O unknown w niezmienionych rozdziałach bez odrębnego dowodu tego pola nie są sztucznie awansowane; nie oznaczają braku zachowanych audytów DG-01/E3/S3/R3 ani formalizacji Lean. Raport nie jest certyfikacją Lean ani niezależną recenzją ludzką. Pełna teoria śladów i wzoru Gaussa–Greena pozostaje wyraźnie oznaczonym odniesieniem zewnętrznym (poza 17 uzupełnieniami).
+
+Końcowy commit odbioru zawiera tylko rejestry, raporty i plan, nie zmienia źródeł książki ani wejść jej walidacji.

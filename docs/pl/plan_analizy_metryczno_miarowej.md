@@ -1,6 +1,6 @@
 # Analiza na przestrzeniach metryczno-miarowych (AMM) — plan
 Zatwierdzony 26 XII 2026 17:35 CET. Realizacja po odbiorze technicznym GMET 27 XII 02:25 CET. AMM-01–30: techniczny odbiór 133 stron; merytoryczny zakres ponownie otwarty 27 XII 2026, 09:08 CET po uwadze Dariusza. Szczególnie Cheeger i RCD wymagają rozwinięcia dowodów. Nie utożsamiamy poprzedniego odbioru technicznego z kompletnością wykładu.
-**II. Analiza na przestrzeniach metryczno-miarowych (AMM) — 31 rozdziałów, rozszerzenie dowodowe po odczytach merytorycznych; produkcja oczekuje**
+**II. Analiza na przestrzeniach metryczno-miarowych (AMM) — 31 rozdziałów, rozszerzenie dowodowe zakończone i odebrane**
 
 **A. Miara i lokalna geometria**
 1. Przestrzenie metryczno-miarowe, nośniki, miary Radona i lokalna skończoność.
@@ -47,4 +47,4 @@ Szacunkowo 280–400 stron. Głębokie twierdzenia Cheegera, Aleksandrowa i RCD 
 
 **Granice między tomami:** GT pozostaje źródłem topologii i zupełności; GMK — modeli klasycznych; DG — geometrii gładkiej; TGRF i DGR — geometrii grafów i kompleksów; ME/GMT — teorii miary i prostowalności; AF/PDE/RTPC — klasycznej analizy i rachunku Sobolewa. Nowe skrypty uogólniają te wyniki tam, gdzie jest to rzeczywiście możliwe.
 
-28 XII 2026: wszystkie 17 dawnych luk dowodowych rozwinięto, AMM-30 po pełnym odczycie naprawczym, E3/DG-01 i S3/R3. Raport audits/metric_measure_analysis/2026-12-28-AMM-30-E3-DG01-S3-R3.md; audyt globalny audits/metric_measure_analysis/2026-12-28-AMM-audyt-globalny-spojnosci.md. Odbiór produkcyjny aktualnego źródła pozostaje otwarty.
+28 XII 2026: wszystkie 17 dawnych luk dowodowych rozwinięto, AMM-30 po pełnym odczycie naprawczym, E3/DG-01 i S3/R3. Raport audits/metric_measure_analysis/2026-12-28-AMM-30-E3-DG01-S3-R3.md; audyt globalny audits/metric_measure_analysis/2026-12-28-AMM-audyt-globalny-spojnosci.md. Odbiór produkcyjny aktualnego źródła 86bc9a8 zakończony: 294 strony, 31 rozdziałów, wszystkie bramki zakresowe PASS. Raport audits/metric_measure_analysis/2026-12-28-AMM-odbior-globalny-po-naprawach.md.
