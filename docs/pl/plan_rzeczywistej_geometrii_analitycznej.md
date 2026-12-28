@@ -65,3 +65,7 @@ RGA-01: przygotowany szkic (blob `95df561aa54ee55db07d1e6f626fe2b5888d61f1`), [r
 RGA-01: audyt naprawczy i uzupełnienie kompleksyfikacji zmian map, blob `b6ea6875b88968d72c54faf408654e92128b469a`. [Raport](../../audits/real_analytic_geometry/2026-12-28-RGA-01-audyt-naprawczy.md). Następnie E3/DG-01 i DK-01.
 
 RGA-01: wspólny odczyt E3/DG-01 wykonany, 15 dowodów, 6 przykładów; blob `8b779b0c0bb2e8faaca4e6dc7f3502f683f2699f`. [Raport](../../audits/real_analytic_geometry/2026-12-28-RGA-01-E3-DG01.md). Następnie jednostkowy R3/S3, techniczny i przekazanie.
+
+RGA-01: wspólny R3/S3, 27 jednostek i pełny kontekst, blob `c7cfe76d1afc09b175c8244d65e0f553065e7dfa`. [Raport](../../audits/real_analytic_geometry/2026-12-28-RGA-01-DK01.md). Następnie techniczny i przekazanie.
+
+RGA-01: dostępny lokalny odbiór zakończony, resolver 39/39, diagnostyczna kompilacja 13 stron; standardowy polski TeX i aktywacja otwarte. [Raport](../../audits/real_analytic_geometry/2026-12-28-RGA-01-odbior-techniczny-lokalny.md). Następnie RGA-02.
