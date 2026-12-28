@@ -61,3 +61,5 @@ Podstawowe źródła do dokładnego przypięcia przy każdym użyciu twierdzenia
 Właściciel RGA-owner (ten proces), zakres wyłącznie `drafts/pl/real_analytic_geometry`, plan i `audits/real_analytic_geometry`. Najpierw przygotowanie, audyt naprawczy, wspólny E3/DG-01, jeden wspólny S3/R3 z jednostkowym pokryciem, lokalny odbiór techniczny i scalenie po odbiorze centralnym. Nie aktywować pustych rozdziałów. Pełny tom PDF dopiero po przyjęciu całości, bez częściowych PDF w rozmowie. Na dzień 28 XII: RGA-01 rozpoczęty, RGA-02–30 zaplanowane, brak formalnego odbioru.
 
 RGA-01: przygotowany szkic (blob `95df561aa54ee55db07d1e6f626fe2b5888d61f1`), [raport](../../audits/real_analytic_geometry/2026-12-28-RGA-01-przygotowanie.md). Następny etap: audyt naprawczy, nie formalny PASS.
+
+RGA-01: audyt naprawczy i uzupełnienie kompleksyfikacji zmian map, blob `b6ea6875b88968d72c54faf408654e92128b469a`. [Raport](../../audits/real_analytic_geometry/2026-12-28-RGA-01-audyt-naprawczy.md). Następnie E3/DG-01 i DK-01.
