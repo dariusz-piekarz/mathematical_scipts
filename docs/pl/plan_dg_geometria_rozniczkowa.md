@@ -24,7 +24,7 @@
 
 [Pakiet DG-01–03](../../sources/pl/dg_td_split_2026_12_16/dg01_03/README.md): 120/120 etykiet historycznych, 52/52 zachowane dowody, 29/29 oryginalne rysunki, wszystkie 41 przykładów. Fragment przenoszony do TD-04 pozostaje odłożony. 0 zgłoszeń PASS formalnego. Audyty, CI/PDF i aktywacja otwarte. 
 
-Następnie: kontynuacja jednego wspólnego merytorycznego odczytu E3/DG-01 kandydata DG-01 (sekcje 8–9, po częściach 1–7), potem S3/R3 z DK-01 i odbiór techniczny; DG-02 — ustalić kanoniczne definicje ograniczeń, podwiązek, ilorazów i wiązki normalnej z DG16 i rozliczyć zastosowania Grassmannianów z DG04. Bez ponawiania udokumentowanych odbiorów zgodnego zakresu; dla obecnych wejść DG01/DG02 rejestry wskazują E0 i oczekujący DG-01. Procedura: jeden audyt naprawczy, jeden E3/DG-01, jeden R3/S3, techniczny i przekazanie centralne. Brak formalnego awansu przed dowodami.
+Następnie: kontynuacja jednego wspólnego merytorycznego odczytu E3/DG-01 kandydata DG-01 (sekcja 10, po częściach 1–9), potem S3/R3 z DK-01 i odbiór techniczny; DG-02 — ustalić kanoniczne definicje ograniczeń, podwiązek, ilorazów i wiązki normalnej z DG16 i rozliczyć zastosowania Grassmannianów z DG04. Bez ponawiania udokumentowanych odbiorów zgodnego zakresu; dla obecnych wejść DG01/DG02 rejestry wskazują E0 i oczekujący DG-01. Procedura: jeden audyt naprawczy, jeden E3/DG-01, jeden R3/S3, techniczny i przekazanie centralne. Brak formalnego awansu przed dowodami.
 
 ## Odczyt naprawczy DG-01, partia 1 (28.12.2026)
 
@@ -57,3 +57,7 @@ Następnie: kontynuacja jednego wspólnego merytorycznego odczytu E3/DG-01 kandy
 ## Wspólny E3/DG-01 DG-01, część 3 (28.12.2026)
 
 [Raport](../../sources/pl/dg_td_split_2026_12_16/dg01_03/DG-01-E3-DG01-03.md): sekcja 7, 12 jednostek i 3 modele, 10 dowodów, 1 przykład, 4 rysunki, tekst ciągły; 15 lokalnych doprecyzowań. Blob `bf6fd9b5b9168e16e4f2d0e3987de89665fda3a3`. 59/59 etykiet, 13/13 TikZ, 37 proof i 15 przykładów zachowane; sekcje 1–6 i 8–10 identyczne. Domknięto argumenty równoważności modeli, niezależności współczynników derywacji od f, derywacji globalnych/kiełków oraz przestrzeni stycznej brzegu; wcześniejsze kontrole rachunkowe ważne. Łącznie 7/10 sekcji wspólnego odczytu, formalne E3/DG-01 nienadane, S3/R3 i DK-01, CI/PDF oraz aktywacja otwarte. Następnie sekcja 8 (w. 3718–3887) i sekcja 9 od w. 3888, potem 10. Bez zmian w DG4/TD4.
+
+## Wspólny E3/DG-01 DG-01, część 4 (28.12.2026)
+
+[Raport](../../sources/pl/dg_td_split_2026_12_16/dg01_03/DG-01-E3-DG01-04.md): sekcje 8–9, 17 jednostek, 12 dowodów, 1 przykład w środowisku, 1 TikZ i tekst ciągły; 16 lokalnych doprecyzowań. Blob `73ee4b6dc21cdf793ae1b2233dec0e597d5227e2`. 59/59 etykiet, 13/13 TikZ, 37 proof i 15 przykładów zachowane; sekcje 1–7 i 10 identyczne. Uzupełniono argument gęstości nawinięcia niewymiernego, przypadek rzędu zerowego i wnętrza rozmaitości z brzegiem oraz rachunek różniczek identyczności i odwrotności. Łącznie 9/10 sekcji wspólnego odczytu; bramki formalne otwarte. Następnie sekcja 10 (od w. 4902), S3/R3 z DK-01 i odbiór techniczny. Bez zmian w DG4/TD4.
