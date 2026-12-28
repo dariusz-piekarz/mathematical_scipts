@@ -1,0 +1,17 @@
+# LST-27 — audyt matematyczny i rozszerzenie podstaw arytmetyki mocy
+
+Podstawa ITER6: `32d3c7b124e598f634c30ef02f22fd041b3f7443`. Blob pierwotny `6e84cc1c9e350373c0b075616688e892433ae3d4`, po rozszerzeniu `a779628f9af4f22fce3c36a1742576c2d77f9d55`. Odczyt wszystkich 13 dotychczasowych dowodów, 5 przykładów i uwag. Wcześniejszy audyt przykładów E2 nie stanowi formalnego odbioru.
+
+## Merytoryka i DG-01
+- Zawieranie i skończoność: dodano pełny dowód indukcyjny braku iniekcji n→n−1, z permutacją obrazu ostatniego argumentu; zakaz równoliczności właściwego podzbioru skończonego bez ukrytej zasady szufladkowej.
+- Twierdzenie Cantora–Bernsteina w ZF: rekurencja na ω jako funkcja stanów P(A), identyczność zbioru C, funkcja dana dwoma rozłącznymi przypadkami, iniekcja i surjekcja osobno; brak AC. Wniosek antysymetrii.
+- Wcześniejsze działania na mocach: jawne bijekcje sumy i rozdzielności, funkcje na sumie, potęgowanie potęgi; przypadki pustych dziedzin. Dodano przemienność/łączność iloczynu, neutralne 0 i 1, monotoniczność podstawy, wykładnika (z warunkiem niepustej podstawy i kontrprzykładem 0^0) oraz sum i iloczynów, każdorazowo jawne odwzorowania i odwrotności.
+- Suma i iloczyn rodziny: zbiory zbudowane w ZF przez zastępowanie/sumę/separację; identyczność mocy przy rodzinie bijekcji, miejsce AC przy wyborze rodziny bijekcji, iloczyn pustej rodziny.
+- Twierdzenie Königa: pełny dwuczęściowy dowód (jawna iniekcja oznakowanej sumy do iloczynu z wyróżnionym elementem spoza obrazu; osobna diagonalizacja wykluczająca dowolną surjekcję). W każdym użyciu AC wskazano rodzinę zbiorów niepustych, także przy surjekcji i wyborze przeciwobrazów. Rodzina pusta rozliczona odrębnie. Przykład specjalizujący do klasycznej diagonalizacji 2^ω w ZF. To podstawowy lemat przed rozbudową współkońcowości LST-28 oraz wymuszaniem.
+- Twierdzenie Cantora: korzysta z dokładnego wyniku LST25, charakterystyczne funkcje dają bijekcję. Parowanie Cantora i odwrócenie: wartości całkowite, nieograniczoność liczb trójkątnych, rozłączność przedziałów; enumeracja dowolnego nieskończonego podzbioru ω przez kolejne minima, rekurencja totalna także dla niemożliwego stanu końcowego; brak ukrytego wyboru.
+- Moc kontinuum: dopisano istnienie granicy szeregu trójkowego przez ograniczone monotoniczne sumy częściowe; oszacowanie ogona, najmniejszy różniący indeks, Dedekindowe cięcia, kod zredukowanego ułamka i Cantor–Bernstein. Osobny pełny argument diagonalny przeciw enumeracji R, funkcja n↦S_n z jednoznacznego zastępowania.
+- Bijekcje R↔(0,1) i (0,1)↔(0,1]: obie identyczności składania, rozłączne przypadki przesunięcia, funkcje odwrotne, nie utożsamiano mocy z długością. Porównywalność mocy ↔ AC: dobrze uporządkowany zbiór Hartogsa z LST26, nie ma błędnego koła z ordynałami.
+- S3/R3: identyczności, indukcja względem, różnowartościowość, zasięg twierdzeń ZF/ZFC. Wszystkie dodane działania mają podane dziedziny i przeciwdziedziny; 15 dowodów, 6 przykładów, 27 etykiet. Użytkownik wymaga szczególnego rozpisania teorii mocy przed dowodami Cohena.
+
+## Odbiór lokalny
+14/14 testów regresji (w tym nowa kontrola skończonych modeli konstrukcji Königa, a nie automatyczny dowód ogólnego twierdzenia). Zachowano wszystkie dotychczasowe etykiety, dodano trzy (lem:card-order-arithmetic, def:card-indexed-operations, thm:card-koenig). Formalny odbiór całego LST, PDF i CI pozostaje otwarty. Następnie LST-28: kardynały początkowe, następnik kardynalny, alefy, nieskończone sumy i iloczyny (pełny dowód κ²=κ), współkońcowość, regularność i wnioski Königa.

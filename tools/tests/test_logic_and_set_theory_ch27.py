@@ -29,8 +29,8 @@ class TestChapter27(unittest.TestCase):
                 self.assertTrue(stack)
                 self.assertEqual(stack.pop(),env)
         self.assertFalse(stack)
-        expected={"definicja":4,"twierdzenie":11,"proof":13,
-                  "przyklad":5,"wniosek":2,"uwaga":6,"figure":1}
+        expected={"definicja":5,"twierdzenie":12,"lemat":1,"proof":15,
+                  "przyklad":6,"wniosek":2,"uwaga":6,"figure":1}
         for env,num in expected.items():
             with self.subTest(env=env):
                 self.assertEqual(SOURCE.count(r"\begin{"+env+"}"),num)
@@ -42,8 +42,8 @@ class TestChapter27(unittest.TestCase):
         labels=re.findall(r"\\label\{([^}]+)\}",full)
         refs=re.findall(r"\\(?:ref|eqref|autoref)\{([^}]+)\}",SOURCE)
         self.assertEqual(len(labels),len(set(labels)))
-        self.assertEqual(len(re.findall(r"\\label\{([^}]+)\}",SOURCE)),24)
-        self.assertEqual(len(refs),16)
+        self.assertEqual(len(re.findall(r"\\label\{([^}]+)\}",SOURCE)),27)
+        self.assertEqual(len(refs),17)
         self.assertEqual(set(refs)-set(labels),set())
 
     def test_full_original_material_retained(self):
@@ -61,6 +61,20 @@ class TestChapter27(unittest.TestCase):
         self.assertIn(r"\mathcal P(A\times B)",SOURCE)
         self.assertIn(r"\beta\circ h\circ\alpha^{-1}",SOURCE)
         self.assertIn(r"\beta^{-1}\circ k\circ\alpha",SOURCE)
+
+    def test_indexed_cardinal_operations_and_koenig(self):
+        for label in ("lem:card-order-arithmetic", "def:card-indexed-operations", "thm:card-koenig"):
+            self.assertIn(r"\label{"+label+"}",SOURCE)
+        for sizes in itertools.product(range(1,4),repeat=3):
+            # A_i=[0,b_i-1), B_i=[0,b_i); reserve b_i-1 in the product.
+            B=list(itertools.product(*(range(b) for b in sizes)))
+            D=[(i,a) for i,b in enumerate(sizes) for a in range(b-1)]
+            image={tuple(a if k==i else sizes[k]-1 for k in range(len(sizes))) for i,a in D}
+            self.assertEqual(len(image),len(D))
+            self.assertTrue(image < set(B))
+            self.assertLess(len(D),len(B))
+        self.assertIn(r"c(i)\notin C_i",SOURCE)
+        self.assertIn(r"0^0=1",SOURCE)
 
     def test_countable_subset_induction_is_grounded(self):
         self.assertIn(r"\sum_{k\in s}(k+1)",SOURCE)
