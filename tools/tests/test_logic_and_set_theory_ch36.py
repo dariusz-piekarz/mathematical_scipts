@@ -38,8 +38,8 @@ class TestSymmetricChoiceChapter36(unittest.TestCase):
 
     def test_environment_inventory_and_labels(self):
         counts = {
-            "definicja": 5, "lemat": 7, "twierdzenie": 4,
-            "uwaga": 3, "przyklad": 1, "proof": 12,
+            "definicja": 5, "lemat": 9, "twierdzenie": 4,
+            "uwaga": 3, "przyklad": 1, "proof": 14,
         }
         stack = []
         for act, env in re.findall(r"\\(begin|end)\{([^}]+)\}", TEXT):
@@ -53,14 +53,14 @@ class TestSymmetricChoiceChapter36(unittest.TestCase):
             with self.subTest(environment=env):
                 self.assertEqual(TEXT.count(r"\begin{" + env + "}"), expected)
         labels = re.findall(r"\\label\{([^}]+)\}", TEXT)
-        self.assertEqual(len(labels), 21)
+        self.assertEqual(len(labels), 23)
         self.assertEqual(len(labels), len(set(labels)))
         self.assertTrue(all(name.startswith(
             ("ch:symmetric-", "def:sym36-", "lem:sym36-",
              "thm:sym36-", "rem:sym36-", "ex:sym36-")
         ) for name in labels))
         refs = re.findall(r"\\(?:ref|eqref|autoref)\{([^}]+)\}", TEXT)
-        self.assertEqual(len(refs), 27)
+        self.assertEqual(len(refs), 45)
         available = set()
         for chapter in logic_model_sources(CHAPTERS):
             available.update(re.findall(
@@ -150,12 +150,27 @@ class TestSymmetricChoiceChapter36(unittest.TestCase):
                     checked += 1
         self.assertEqual(checked, 729 * (3 + 2 + 2))
 
+    def test_quotient_downward_closure_witness(self):
+        # Finite extensional membership structure: a closed substructure
+        # can retain members even if the original ambient representative
+        # is not in the chosen names. The witness is a retained equivalent.
+        empty, one, two = frozenset(), frozenset({frozenset()}), None
+        two = frozenset({empty, one})
+        names = {"zero": empty, "one": one, "two": two, "other_zero": empty}
+        hs = {"zero", "one"}
+        N = {names[n] for n in hs}
+        self.assertNotIn("other_zero", hs)
+        self.assertIn(names["other_zero"], N)
+        self.assertTrue(all(x in N for y in N for x in y))
+        self.assertIn(r"\label{lem:sym36-quotient-framework}", TEXT)
+        self.assertIn(r"\label{lem:sym36-regularity}", TEXT)
+
     def test_nontransitive_model_distinction_and_truth_lemma(self):
         self.assertIn("Nie zakładamy zewnętrznego dobrego ufundowania", TEXT)
         self.assertIn("przeliczalnym modelem zbiorowym", TEXT)
         self.assertIn(r"\sigma\equiv_G\tau", TEXT)
         self.assertIn(r"\Vdash_{\mathrm{HS}}", TEXT)
-        self.assertIn("przez filtr generyczny", TEXT)
+        self.assertIn(r"U=\{b\in\mathbb B^M", TEXT)
         self.assertIn("Klasy i relacja są \\emph{zbiorami zewnętrznymi}", TEXT)
 
 
