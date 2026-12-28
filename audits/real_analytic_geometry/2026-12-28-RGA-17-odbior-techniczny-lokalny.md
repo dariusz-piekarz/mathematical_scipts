@@ -1,0 +1,4 @@
+# RGA-17 — lokalna diagnoza techniczna
+Źródło ebac01bb49152310ec528b2406015322b0567c3a, master b558bb1e1a87fee60424b1c8ca89602c7665c238. RGA-01–16 bez zmian.
+Parser: 24 etykiety, 11 odsyłaczy, zero ostrzeżeń; rzeczywiste ścieżki 4/11 (4 miejscowe), 7 braków wyłącznie do nieaktywnej kategorii RGA; płaskie identyfikatory diagnostyczne 11/11 jednoznacznych.
+Trzy przebiegi pdflatex na kopii mastera z lokalną zmianą babel polish,provide=* (polish.ldf niedostępny). Bez błędów, ostrzeżeń i Overfull. PDF diagnostyczny 155 stron, SHA256 f1dc84d11cfbecf41b5b5ee0f3433a2cdf26368e241edb036c568bca085cb843, 184 środowiska proof w RGA-01–17, 254 linki, 0 błędnych celów wewnętrznych, 0 wyrazów poza stroną, 0 ??. Strony 5–147 poprzedniego i nowego PDF identyczne rastrowo (143/143); obejrzano spis i wszystkie nowe strony 148–155, bez usterek układu. Nie przekazano PDF częściowego. Pełny resolver i polski TeX/CI po aktywacji książki.
