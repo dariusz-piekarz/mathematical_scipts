@@ -19,7 +19,7 @@ class TestChapter30(unittest.TestCase):
 
     def test_environment_inventory_and_balance(self):
         expected={"definicja":12,"przyklad":7,"twierdzenie":15,
-                  "lemat":9,"wniosek":4,"uwaga":15,"proof":26,
+                  "lemat":12,"wniosek":4,"uwaga":15,"proof":29,
                   "figure":1,"tikzpicture":1}
         for env,count in expected.items():
             with self.subTest(env=env):
@@ -34,7 +34,7 @@ class TestChapter30(unittest.TestCase):
                 self.assertEqual(stack.pop(),env)
         self.assertFalse(stack)
         labels=re.findall(r"\\label\{([^}]+)\}",TEXT)
-        self.assertEqual(len(labels),57)
+        self.assertEqual(len(labels),60)
         self.assertEqual(len(set(labels)),len(labels))
 
     def test_all_references_resolve_in_existing_chapters(self):
@@ -42,7 +42,7 @@ class TestChapter30(unittest.TestCase):
         for path in logic_model_sources(DIR):
             labels.update(re.findall(r"\\label\{([^}]+)\}",path.read_text("utf8")))
         refs=re.findall(r"\\(?:ref|eqref|autoref)\{([^}]+)\}",TEXT)
-        self.assertEqual(len(refs),50)
+        self.assertEqual(len(refs),67)
         self.assertIn("thm:weak-choice-baire-dc", refs)
         self.assertEqual(set(refs)-labels,set())
 
@@ -149,7 +149,11 @@ class TestChapter30(unittest.TestCase):
         self.assertIn(
             r"$\mathrm{ZF}+\mathrm{DC}+\mathrm{AD}$", TEXT
         )
-        self.assertIn("Nie jest samodzielnym dowodem tego wyniku", TEXT)
+        self.assertIn(r"\label{lem:ad-analytic-meas-dc}", TEXT)
+        self.assertIn(r"$H=[0,1]\cap\bigcap_n U_n$", TEXT)
+        self.assertIn(r"\lambda(P)\ge c(Z)-\varepsilon", TEXT)
+        self.assertIn(r"\label{lem:ad-coding-strategies}", TEXT)
+        self.assertIn(r"\label{lem:ad-irrationals-homeomorphism}", TEXT)
         self.assertIn("nie jest tutaj przedstawiany jako udowodniony", " ".join(TEXT.split()))
         self.assertIn(r"\label{rem:ad-analytic-input}", TEXT)
         self.assertIn(r"$A\setminus U$ jest rzutowy", TEXT)
