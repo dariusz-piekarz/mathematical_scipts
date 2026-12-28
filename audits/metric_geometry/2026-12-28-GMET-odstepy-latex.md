@@ -12,3 +12,5 @@ Zgłoszenie autora: GMET 35.23, brak ukośnika przed qquad w formule lokalnego r
 | `chapters/pl/metric_geometry/31-geometria-objetosciowa-kierunkow.tex` | 1 | 0 | `4c00c18e98548f1a9d1d8e3114a8fbcb807d6069` | `0c0ae3919f324e470aee141bb2b1886bc0a5b6be` |
 | `chapters/pl/metric_geometry/32-istnienie-i-przedluzanie-kwazigeodezyjnych.tex` | 1 | 0 | `2b95c36c79506ec852a8b08a4fe62f58800becd9` | `f82a3333b504a8405f6f049f636253f990c04a7d` |
 | `chapters/pl/metric_geometry/35-odwzorowania-dopuszczalne-i-lokalne-rozwloknienia.tex` | 2 | 0 | `deb98d6f960625f5dbeb2b2d3235563a44d35a0d` | `7be01bcf34259ce064aa06c2c0b61b12b456cac5` |
+
+Kontrola: manifest odtworzony po utworzeniu commitu źródłowego d4be0557f3da49bdc277767b1e37673458785db4 (generator czyta HEAD), --check PASS; zmieniło się dokładnie osiem hashy/rozmiarów plików. 195/195 regresji rozdziałowych i 35/35 integracyjnych PASS. Brak gołych quad, qquad w 36 rozdziałach; etykiety, odsyłacze i skład matematyczny z wyjątkiem wskazanej notacji i odstępów identyczne. Produkcyjny CI/PDF oczekuje.
