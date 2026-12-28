@@ -20,9 +20,9 @@ class TestChapter32(unittest.TestCase):
 
     def test_environments_and_labels(self):
         counts = {
-            "definicja": 11, "lemat": 7, "twierdzenie": 4,
+            "definicja": 11, "lemat": 9, "twierdzenie": 6,
             "wniosek": 1, "przyklad": 4, "uwaga": 4,
-            "proof": 12, "figure": 1, "tikzpicture": 1,
+            "proof": 16, "figure": 1, "tikzpicture": 1,
         }
         stack = []
         for op, env in re.findall(r"\\(begin|end)\{([^}]+)\}", TEXT):
@@ -37,7 +37,7 @@ class TestChapter32(unittest.TestCase):
                 self.assertEqual(TEXT.count(r"\begin{" + env + "}"), expected)
                 self.assertEqual(TEXT.count(r"\end{" + env + "}"), expected)
         labels = re.findall(r"\\label\{([^}]+)\}", TEXT)
-        self.assertEqual(len(labels), 33)
+        self.assertEqual(len(labels), 37)
         self.assertEqual(len(set(labels)), len(labels))
 
     def test_references_have_targets(self):
@@ -47,7 +47,7 @@ class TestChapter32(unittest.TestCase):
             for label in re.findall(r"\\label\{([^}]+)\}", path.read_text("utf8"))
         }
         refs = re.findall(r"\\(?:ref|eqref|autoref)\{([^}]+)\}", TEXT)
-        self.assertEqual(len(refs), 11)
+        self.assertEqual(len(refs), 17)
         self.assertEqual(set(refs) - all_labels, set())
 
     def test_rasiowa_sikorski_general_poset_and_countable_family(self):
@@ -104,6 +104,38 @@ class TestChapter32(unittest.TestCase):
         self.assertIn(r"\label{thm:forcing-dense-suborder}", TEXT)
         self.assertIn(r"D_{\mathbb Q}", TEXT)
         self.assertIn(r"2^{<\omega}", TEXT)
+
+    def test_dense_suborder_bijection_and_name_translation(self):
+        # Finite prefix tree, dense suborder of terminal strings.
+        P = {(), (0,), (1,), (0, 0), (0, 1), (1, 0), (1, 1)}
+        Q = {q for q in P if len(q) == 2}
+        leq = lambda q, p: q[:len(p)] == p
+        for leaf in Q:
+            H = {leaf}
+            G = {p for p in P if any(leq(q, p) for q in H)}
+            self.assertEqual(Q & G, H)
+            empty = frozenset()
+            tau = frozenset({(empty, (0,)), (empty, (1, 1))})
+            def translate(name):
+                return frozenset((translate(sub), q)
+                                 for sub, p in name for q in Q if leq(q, p))
+            def evaluate(name, filter_):
+                return frozenset(evaluate(sub, filter_)
+                                 for sub, p in name if p in filter_)
+            self.assertEqual(evaluate(translate(tau), H), evaluate(tau, G))
+        self.assertIn(r"\label{thm:forcing-dense-suborder-both}", TEXT)
+
+    def test_dense_open_cylinder_code(self):
+        # A finite analogue: all terminal cylinders form the whole space.
+        from itertools import product
+        terminals = set(product((0, 1), repeat=3))
+        S = terminals
+        compatible = lambda s, t: s[:min(len(s), len(t))] == t[:min(len(s), len(t))]
+        prefixes = {t[:i] for t in terminals for i in range(4)}
+        self.assertTrue(all(any(compatible(s,t) for s in S) for t in prefixes))
+        for c in terminals:
+            self.assertTrue(any(c[:len(s)] == s for s in S))
+        self.assertIn(r"\label{thm:cohen-coded-dense-open}", TEXT)
 
     def test_name_hierarchy_and_extension_discipline(self):
         self.assertIn(r"N_{\alpha+1}=\mathcal P(N_\alpha\times\mathbb P)", TEXT)
@@ -164,7 +196,7 @@ class TestChapter32(unittest.TestCase):
         self.assertIn(r"\emph{absolutność bycia nazwą}", TEXT)
         self.assertIn(r"N_{\alpha+1}^M", TEXT)
         self.assertIn("wewnętrznym i zewnętrznym", TEXT)
-        self.assertIn("po zwykłej randze", TEXT)
+        self.assertIn("względem zwykłej rangi", TEXT)
 
     def test_cohen_finite_conditions_and_new_real_witness(self):
         # A concrete finite-prefix analogue of the dense set E_x:
