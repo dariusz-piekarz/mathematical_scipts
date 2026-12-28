@@ -132,6 +132,11 @@ def integration_and_source() -> tuple[int, int]:
     ):
         assert rf"\label{{{label}}}" in text, label
 
+    for label in ('thm:topog20-analytic-separation','cor:topog20-suslin-borel',
+                  'lem:topog20-borel-graph','thm:topog20-lusin-souslin',
+                  'thm:topog20-perfect-set','thm:topog20-standard-borel-isomorphism',
+                  'thm:topog20-universal-measurability','cor:topog20-analytic-lebesgue'):
+        assert label in text, label
     for env in ("twierdzenie", "lemat", "definicja",
                 "stwierdzenie", "wniosek", "uwaga", "przyklad", "proof"):
         assert text.count(r"\begin{" + env + "}") == text.count(

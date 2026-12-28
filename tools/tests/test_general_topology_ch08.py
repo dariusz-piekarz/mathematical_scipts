@@ -71,6 +71,15 @@ def finite_model_checks(topologies):
                 assert all(u==0 or u==universe or (universe^u) not in tau for u in tau)
             cs=components(tau,n)
             for x,c in enumerate(cs):
+                q=universe
+                for u in tau:
+                    if u&(1<<x) and (universe^u) in tau:
+                        q &= u
+                assert not(c&~q), (n,tau,x)
+                assert closure(tau,q,universe)==q
+                # Every finite Hausdorff space is discrete.
+                if len(tau)==1<<n:
+                    assert q==c==1<<x
                 assert c&(1<<x) and connected(tau,c)
                 assert closure(tau,c,universe)==c
                 assert all(not connected(tau,a) or not(a&(1<<x)) or (a&c)==a for a in range(1<<n))
@@ -158,7 +167,7 @@ def lint():
     for env in ('twierdzenie','lemat','stwierdzenie','wniosek','definicja','przyklad','uwaga','proof','figure'):
         assert src.count(r'\begin{'+env+'}')==src.count(r'\end{'+env+'}'),env
     assert not re.search(r'\b(kofinita|unia|sekwencj\w*|tensorowanie)\b',re.sub(r'\\label\{[^}]+\}','',src),re.I)
-    required=('thm:topog-spojnosc-charakteryzacje','thm:topog-spojnosc-przedzialy','thm:topog-spojnosc-iloczyn','thm:topog-spojnosc-skladowe','thm:topog-spojnosc-droga-implikuje','ex:topog-spojnosc-sinus','thm:topog-spojnosc-lokalna-komponenty')
+    required=('thm:topog-spojnosc-charakteryzacje','thm:topog-spojnosc-przedzialy','thm:topog-spojnosc-iloczyn','thm:topog-spojnosc-skladowe','thm:topog-spojnosc-droga-implikuje','ex:topog-spojnosc-sinus','thm:topog-spojnosc-lokalna-komponenty','thm:topog-quasi-component-compact','cor:topog-compact-zero-dimensional','ex:topog-quasi-component-noncompact','ex:topog-totally-disconnected-not-zero')
     assert all(l in labels for l in required)
     return len(labels),len(refs)
 

@@ -39,6 +39,10 @@ def test_relocation():
     assert r"\label{ex:topog-lokalna-dyskretna-nie-sigma}" in c14
     assert r"\label{def:topog-lokalna-przeliczalnosc-nieskonczonosc}" in c14
     assert r"\label{def:topog-lokalna-sigma-zwarta}" in c14
+    for label in ('def:topog-perfect-proper','lem:topog-perfect-tube',
+                  'thm:topog-perfect-proper','prop:topog-perfect-composition',
+                  'thm:topog-perfect-local-compact'):
+        assert rf"\label{{{label}}}" in c14
     assert "nieprzeliczalnym" in c14
     assert r"\label{ex:topog-lokalna-q-sigma-nieskonczonosc}" in c14
     assert r"L_n=\bigcup_{j=1}^nK_j" in c14

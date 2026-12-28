@@ -59,6 +59,11 @@ def sources() -> tuple[int, int]:
         "thm:topog-uzwarcenia-cech-stone-maksymalne",
         "cor:topog-uzwarcenia-krance",
         "ex:topog-uzwarcenia-beta-n",
+        "def:topog-cech-complete",
+        "thm:topog-cech-compactification-independence",
+        "thm:topog-cech-completeness-cases",
+        "thm:topog-cech-baire",
+        "def:topog-uzwarcenia-wlasciwe",
     )
     for label in required:
         assert r"\label{"+label+"}" in src, label

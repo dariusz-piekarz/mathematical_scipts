@@ -555,3 +555,5 @@ nie zastępują tych kontroli.
 
 ## 28 XII 2026 — ponowne otwarcie zakresu
 Po zakończeniu RRC i AMM rozpoczęto uzupełnianie TOP. Plan: [2026-12-28-TOP-plan-uzupelnien.md](../../audits/general_topology/2026-12-28-TOP-plan-uzupelnien.md). Pierwsza partia 06–07: [2026-12-28-TOP-06-07-uzupelnienia-ciagowosc-zwartosc.md](../../audits/general_topology/2026-12-28-TOP-06-07-uzupelnienia-ciagowosc-zwartosc.md). Historyczne audyty nie są automatycznie nowymi odbiorami na zmienionych źródłach.
+
+Druga partia 05, 08, 14–15, 17–20: [2026-12-28-TOP-05-08-14-15-17-20-uzupelnienia.md](../../audits/general_topology/2026-12-28-TOP-05-08-14-15-17-20-uzupelnienia.md). Zakres rozszerzony o pełną teorię rozdzielania i mierzalności zbiorów analitycznych; dalsze uzupełnienia i odbiór oczekują.

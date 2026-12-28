@@ -122,6 +122,22 @@ for n in range(5):
         space_count+=1
     print(f'PASS separation n={n}: {len(ts)} topologies')
 
+# Completely normal iff every subspace is normal (finite witnesses).
+hereditary_checks = 0
+for n in range(5):
+    x=frozenset(range(n))
+    for t in topologies(x):
+        separated=all(any(a<=u and b<=v and not(u&v) for u in t for v in t)
+                      for a in subsets(x) for b in subsets(x)
+                      if not(closure(x,t,a)&b or a&closure(x,t,b)))
+        hereditary=all(normal(a,frozenset(u&a for u in t)) for a in subsets(x))
+        assert separated==hereditary, (n,t)
+        # In finite spaces all G-delta sets are already open.
+        perfect=normal(x,t) and all(f in t for f in closedsets(x,t))
+        if perfect:
+            assert hereditary
+        hereditary_checks+=1
+print(f'PASS T5 finite-model equivalence: {hereditary_checks} topologies')
 # Strict first implications and normality without regularity.
 sier=frozenset((frozenset(),frozenset({1}),frozenset({0,1})))
 x=frozenset({0,1})
@@ -176,7 +192,7 @@ assert r'\input{../../chapters/pl/general_topology/05-aksjomaty-oddzielania.tex}
 assert r'\chapter{Aksjomaty oddzielania}' in s
 assert r'\label{thm:topog-tietze}' in s
 assert r'\label{fig:topog-t1-t2-porownanie}' in s
-# All five consecutive strictness statements must have explicit, labelled
+# All seven consecutive strictness statements must have explicit, labelled
 # counterexamples (the non-finite Mysior construction requires a proof).
 for label in (
     'ex:topog-sierpinski-oddzielanie',
@@ -184,6 +200,10 @@ for label in (
     'ex:topog-k-topologia',
     'ex:topog-mysior-t3-nie-tych',
     'thm:topog-sorgenfrey-plane',
+    'ex:topog-t4-not-t5',
+    'ex:topog-t5-not-t6',
+    'thm:topog-t5-hereditary',
+    'thm:topog-t6-zero-sets',
 ):
     assert r'\label{' + label + '}' in s, label
 assert r'\label{fig:topog-mysior-baza}' in s

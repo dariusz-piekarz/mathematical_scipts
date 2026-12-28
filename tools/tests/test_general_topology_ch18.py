@@ -127,6 +127,16 @@ def source_integrity() -> tuple[int, int]:
     ):
         assert formula in text, formula
 
+    for label in ('def:topog-kification','thm:topog-kification-universal',
+                  'lem:topog-kspace-compact-product','thm:topog-k-exponential',
+                  'ex:topog-pointwise-not-compact-open'):
+        assert rf"\label{{{label}}}" in text
+    for n in range(2,100):
+        f=lambda x:max(0,1-n*n*abs(x-1/n))
+        assert f(0)==0 and f(1/n)==1
+        if n>5:
+            assert f(0.5)==0
+
     for env in ("definicja", "lemat", "twierdzenie",
                 "stwierdzenie", "wniosek", "przyklad", "uwaga",
                 "proof"):
