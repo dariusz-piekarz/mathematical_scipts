@@ -15,7 +15,7 @@ class GOM03(unittest.TestCase):
  def test_unbounded_finite_fibers_counterexample(self):
   self.assertTrue(all(len(set(range(k+1)))==k+1 for k in range(20)))
  def test_references(self):
-  s=P.read_text();files=list(P.parent.glob('0[1-3]-*'));labels={l for p in files for l in re.findall(r'\\label\{([^}]+)\}',p.read_text())}
+  s=P.read_text();files=list(P.parent.glob('0[1-5]-*'));labels={l for p in files for l in re.findall(r'\\label\{([^}]+)\}',p.read_text())}
   self.assertFalse(set(re.findall(r'\\ref\{([^}]+)\}',s))-labels)
   self.assertEqual(s.count(r'\begin{proof}'),8);self.assertEqual(s.count(r'\end{proof}'),8)
   for n,target in re.findall(r'\\atlasref\{MOD-(\d+)::([^}]+)\}',s):
