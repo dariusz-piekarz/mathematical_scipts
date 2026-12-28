@@ -25,8 +25,8 @@ class TestBooleanModelsChapter35(unittest.TestCase):
 
     def test_environment_nesting_and_inventory(self):
         counts = {
-            "definicja": 8, "lemat": 8, "twierdzenie": 6,
-            "uwaga": 4, "przyklad": 1, "proof": 14,
+            "definicja": 8, "lemat": 12, "twierdzenie": 6,
+            "uwaga": 4, "przyklad": 1, "proof": 18,
             "wniosek": 0, "figure": 0,
         }
         stack = []
@@ -43,7 +43,7 @@ class TestBooleanModelsChapter35(unittest.TestCase):
                 self.assertEqual(TEXT.count(r"\end{" + env + "}"), count)
 
         labels = re.findall(r"\\label\{([^}]+)\}", TEXT)
-        self.assertEqual(len(labels), 28)
+        self.assertEqual(len(labels), 32)
         self.assertEqual(len(labels), len(set(labels)))
         self.assertTrue(all(label.startswith((
             "ch:boolean-", "def:boolean35-", "lem:boolean35-",
@@ -57,10 +57,37 @@ class TestBooleanModelsChapter35(unittest.TestCase):
                 r"\\label\{([^}]+)\}", source.read_text("utf8")
             ))
         refs = re.findall(r"\\(?:ref|eqref|autoref)\{([^}]+)\}", TEXT)
-        self.assertEqual(len(refs), 35)
+        self.assertEqual(len(refs), 62)
         self.assertEqual(set(refs) - all_labels, set())
         self.assertIn("ch:forcing-continuum", refs)
         self.assertIn("thm:boolean35-zfc", refs)
+
+    def test_boolean_bounded_quantifier_and_ccc_row(self):
+        # Finite powerset Boolean algebra on three atoms (encoded as bits).
+        top = 7
+        domain_weights = [3, 5, 6]
+        formula_values = [1, 4, 2]
+        existential = 0
+        universal = top
+        for w, v in zip(domain_weights, formula_values):
+            existential |= w & v
+            universal &= (top ^ w) | v
+        for bit in (1, 2, 4):
+            self.assertEqual(bool(existential & bit), any(
+                (w & bit) and (v & bit) for w,v in zip(domain_weights,formula_values)))
+            self.assertEqual(bool(universal & bit), all(
+                not (w & bit) or bool(v & bit) for w,v in zip(domain_weights,formula_values)))
+        # Restrict a deterministic function's possible values to a nonzero fragment.
+        weights = [1, 2, 4, 0]
+        fragment = 5
+        row = [fragment & w for w in weights]
+        nonzero = [w for w in row if w]
+        self.assertEqual(len(nonzero), 2)
+        self.assertEqual(nonzero[0] & nonzero[1], 0)
+        self.assertEqual(nonzero[0] | nonzero[1], fragment)
+        self.assertIn(r"\label{lem:boolean35-bounded}", TEXT)
+        self.assertIn(r"\label{lem:boolean35-check-delta0}", TEXT)
+        self.assertIn(r"\label{lem:boolean35-logic-soundness}", TEXT)
 
     def test_exact_relative_consistency_is_proved(self):
         self.assertIn(r"\label{thm:boolean35-relative-consistency}", TEXT)

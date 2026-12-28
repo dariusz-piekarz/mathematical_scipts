@@ -61,6 +61,37 @@ Implikację boolowską oznaczamy
 $b\Rightarrow c:=\neg b\vee c$.
 \end{definicja}
 
+\begin{lemat}[Rozdzielność przecięcia względem dowolnych kresów]
+\label{lem:boolean35-inf-distributivity}
+W zupełnej algebrze Boole'a, dla
+$a,b,c\in\mathbb B$ i dowolnego zbioru
+$S\subseteq\mathbb B$ zachodzą
+\[
+ b\wedge a\le c\iff a\le(\neg b\vee c),
+ \qquad
+ b\wedge\bigvee S=\bigvee_{a\in S}(b\wedge a).
+\]
+\end{lemat}
+\begin{proof}
+Jeśli $b\wedge a\le c$, to
+$a=(a\wedge b)\vee(a\wedge\neg b)\le c\vee\neg b$.
+Odwrotnie, z $a\le\neg b\vee c$ wynika
+$b\wedge a\le b\wedge(\neg b\vee c)=b\wedge c\le c$.
+Dla dowolnego $a\in S$ mamy
+$b\wedge a\le b\wedge\bigvee S$, stąd
+$p:=\bigvee_{a\in S}(b\wedge a)\le b\wedge\bigvee S$.
+Z drugiej strony $b\wedge a\le p$ dla każdego
+$a\in S$, więc na mocy pierwszej równoważności
+$a\le\neg b\vee p$ dla każdego $a\in S$.
+Definicja kresu górnego daje
+$\bigvee S\le\neg b\vee p$, a ponowne
+zastosowanie równoważności daje
+$b\wedge\bigvee S\le p$. To kończy dowód.
+Stosujemy tu rozdzielność ustalonego mnożnika
+względem dowolnych kresów, a nie silniejszy
+warunek całkowitej rozdzielności kraty.
+\end{proof}
+
 \begin{definicja}[Algebra zbiorów regularnie otwartych]
 \label{def:boolean35-regular-open}
 Niech $(X,\mathcal T)$ będzie przestrzenią
@@ -104,21 +135,71 @@ to $U\cap V$ jest otwarty i
  U\cap V\subseteq r(U\cap V)
  \subseteq r(U)\cap r(V)=U\cap V.
 \]
-Wskazany wzór na dopełnienie daje
-zbiór regularnie otwarty rozłączny z $U$;
-suma boolowska obu jest równa $X$,
-ponieważ ich suma jest gęsta w $X$.
-Wzór na dowolny kres górny jest
-najmniejszym regularnie otwartym
-zbiorem zawierającym wszystkie $U_i$.
-Kres dolny dowolnej rodziny definiujemy
-z praw de Morgana; dla pustej rodziny
-są to odpowiednio $0$ i $1$.
-Pozostałe tożsamości boolowskie
-wynikają z powyższych działań,
-w szczególności z rozdzielności
-przecięcia względem regularnego
-domknięcia sumy zbiorów otwartych.
+Dla dowolnego zbioru otwartego $U$
+zbiór $X\setminus\overline U$ jest otwarty.
+Jeśli $U$ jest regularnie otwarty, to
+\[
+ X\setminus\overline{X\setminus\overline U}
+ =\operatorname{int}\overline U=U.
+\]
+Operacja $U\mapsto U^*=X\setminus\overline U$
+jest antymonotoniczna i $U^{**}=U$ dla
+regularnie otwartego $U$. Ponadto
+$\operatorname{int}\overline{U^*}
+=X\setminus\overline{U^{**}}=U^*$,
+więc $U^*$ jest regularnie otwarty.
+Oczywiście $U\cap U^*=\varnothing$.
+Dopełnienie $U\cup U^*$ jest brzegiem $U$,
+czyli $\overline U\setminus U$.
+Żaden niepusty otwarty zbiór nie może
+być zawarty w tym brzegu: otwarty podzbiór
+$\overline U$ musi przecinać $U$,
+z definicji domknięcia. Zatem $U\cup U^*$ jest
+gęsty w $X$ i $r(U\cup U^*)=X$.
+
+Wzór na dowolny kres górny jest najmniejszym
+regularnie otwartym zbiorem zawierającym
+wszystkie $U_i$: regularność wynika z
+idempotentności $r$, a jeśli regularnie
+otwarty $W$ zawiera wszystkie $U_i$, to
+$r(\bigcup_iU_i)\subseteq r(W)=W$ przez
+monotoniczność. Dla dowolnej rodziny
+regularnie otwartych zbiorów jej kres dolny
+to $(\bigvee_iU_i^*)^*$: antymonotoniczność
+i inwolutywność operacji $*$ pokazują,
+że jest on dolnym ograniczeniem oraz że
+każde dolne ograniczenie jest w nim zawarte.
+Dla pustej rodziny otrzymujemy odpowiednio
+$\varnothing$ i $X$.
+
+Pozostaje rozdzielność kraty. Niech
+$U$ będzie regularnie otwarty, a $V$ otwarty.
+Zachodzi
+\[
+ U\cap r(V)=r(U\cap V).
+\]
+Jedno zawieranie wynika z monotoniczności:
+$r(U\cap V)\subseteq r(U)\cap r(V)
+=U\cap r(V)$. W drugą stronę, jeśli
+$x\in U\cap r(V)$, to każde otwarte otoczenie
+$W$ punktu $x$ przecina $U\cap V$:
+$W\cap U$ jest otwartym otoczeniem $x\in\overline V$.
+Zatem $U\cap r(V)\subseteq\overline{U\cap V}$,
+a ponieważ lewa strona jest otwarta, zawiera
+się w $r(U\cap V)$.
+Dla $V=V_1\cup V_2$ dostajemy
+\[
+ U\wedge(V_1\vee V_2)
+ =r((U\cap V_1)\cup(U\cap V_2))
+ =(U\wedge V_1)\vee(U\wedge V_2).
+\]
+Drugie prawo rozdzielności wynika z pierwszego
+i praw kraty (lub przez zastosowanie inwolucji
+odwracającej porządek).
+Otrzymaliśmy ograniczoną rozdzielną kratę,
+w której każdy element ma dopełnienie;
+jest to algebra Boole'a. Wymienione kresy
+dowodzą jej zupełności.
 \end{proof}
 
 \begin{definicja}[Uzupełnienie boolowskie wymuszania]
@@ -166,12 +247,22 @@ $r\le p,q$, to $r$ należy do przecięcia
 stożków i jego regularne otwarte
 otoczenie świadczy o niezerowości
 $i(p)\cap i(q)$. Gdy wspólnego
-wzmocnienia nie ma, stożki są rozłączne,
-a przecięcie ich regularnych otwartych
-domknięć jest puste: gdyby było
-niepuste, zawierałoby stożek i na nim
-oba pierwotne stożki byłyby gęste,
-co dostarczyłoby wspólnego wzmocnienia.
+wzmocnienia nie ma, załóżmy dla sprzeczności,
+że $t\in i(p)\cap i(q)$.
+Ponieważ oba zbiory są otwarte, stożek
+$\mathbb P_{\le t}$ zawiera się w ich
+przecięciu (każdy otwarty zbiór zawierający
+$t$ zawiera ten stożek).
+W szczególności $t\in\overline{\mathbb P_{\le p}}$,
+więc otoczenie $\mathbb P_{\le t}$ spotyka
+$\mathbb P_{\le p}$ w pewnym $r$.
+Mamy $r\le t,p$ oraz $r\in i(q)$
+dzięki otwartości $i(q)$.
+Ponieważ $r\in\overline{\mathbb P_{\le q}}$,
+otoczenie $\mathbb P_{\le r}$ spotyka
+$\mathbb P_{\le q}$ w pewnym $s$.
+Wtedy $s\le r\le p$ i $s\le q$, co przeczy
+niezgodności. Zatem $i(p)\cap i(q)=\varnothing$.
 \end{proof}
 
 \section{Nazwy boolowskie i wartości formuł}
@@ -268,19 +359,67 @@ jest definiowalna w ZFC przy
 ustalonej formule $\varphi$.
 \end{lemat}
 \begin{proof}
-Klauzule atomowe są poprawnie
-ufundowane przez rekurencję
-względem \emph{symetrycznej miary rang}
-dwóch nazw, podobnie jak w
-Uwadze~\ref{rem:forcing33-ranks}.
-Przy każdej rekurencyjnej zależności
-jedna z nazw jest zastępowana nazwą
-ze zbioru wartości współrzędnych
-pierwszej nazwy, o ściśle mniejszej
-randze. Kresy w obu klauzulach
-dotyczą zbiorów, a ich istnienie
-zapewnia zupełność $\mathbb B$.
+Najpierw hierarchia $V_\alpha^{\mathbb B}$
+jest rosnąca. W kroku następczym funkcja
+o dziedzinie zawartej w mniejszym poziomie
+ma dziedzinę zawartą w większym poziomie,
+a w kroku granicznym korzystamy z sumy
+wcześniejszych poziomów. Dokładnie:
+$V_0^{\mathbb B}\subseteq V_1^{\mathbb B}$,
+jeśli $V_\alpha^{\mathbb B}\subseteq
+V_{\alpha+1}^{\mathbb B}$, to z definicji
+$V_{\alpha+1}^{\mathbb B}\subseteq
+V_{\alpha+2}^{\mathbb B}$. Dla granicznej $\lambda$
+każda nazwa z $V_\lambda^{\mathbb B}$ należy
+do wcześniejszego poziomu następnikowego,
+więc jej dziedzina jest zawarta w $V_\lambda^{\mathbb B}$
+i sama nazwa należy do $V_{\lambda+1}^{\mathbb B}$.
+Indukcja daje monotoniczność przy dowolnych
+dwóch indeksach. Każdy poziom jest zbiorem:
+funkcje w kroku następnikowym są podzbiorami
+$V_\alpha^{\mathbb B}\times\mathbb B$;
+na granicy stosujemy zastępowanie i sumę.
+Definiowalność rangi i bycia nazwą wynika
+z jednoznacznego opisu rekurencji na liczbach
+porządkowych, jak w przypadku poziomów
+nazw porządkowych.
 
+Klauzule atomowe są poprawnie ufundowane
+przez rekurencję względem symetrycznej
+miary rang dwóch nazw, z
+Uwagi~\ref{rem:forcing33-ranks}.
+Dla ustalonych nazw $\sigma,\tau$ tworzymy
+zbiór $C$ domknięty na ich podnazwy:
+$C_0=\{\sigma,\tau\}$,
+$C_{n+1}=C_n\cup\bigcup_{\nu\in C_n}\operatorname{dom}\nu$,
+$C=\bigcup_{n\in\omega}C_n$.
+Zastępowanie i suma dają $C$ jako zbiór,
+a rangi jego elementów są wspólnie ograniczone.
+Na $C^2$ rekurencja względem uporządkowanych
+par rang przypisuje każdej parze $(u,v)$
+dwie wartości $I(u,v),E(u,v)\in\mathbb B$.
+Dla $I(u,v)$ korzystamy z wartości $E(u,\pi)$
+dla $\pi\in\operatorname{dom}v$,
+a dla $E(u,v)$ z $I(\pi,v)$ i $I(\pi,u)$
+dla odpowiednich podnazw. Każde przywołanie
+dotyczy wcześniejszego etapu rekurencji.
+Zastępowanie tworzy zbiory współczynników
+występujące w klauzulach, zupełność zapewnia
+istnienie ich kresów; wynik jest jednoznaczny.
+
+Istnienie zbioru domkniętego $C$ i dwóch
+funkcji $I,E$ na $C^2$ spełniających atomowe
+równania jest zdaniem języka teorii mnogości:
+kres określa się jako najmniejsze górne
+lub największe dolne ograniczenie w $\mathbb B$.
+Dla dwóch różnych zbiorów domkniętych
+wyniki na wspólnych parach są identyczne,
+co wynika z indukcji względem symetrycznej
+miary rang, gdyż wszystkie podnazwy wspólnej
+pary należą do obu zbiorów domkniętych.
+Relacje $I(\sigma,\tau)=b$ i $E(\sigma,\tau)=b$
+mają więc ustalone pierwszorzędowe definicje
+w ZFC.
 Pozostaje uzasadnić kwantyfikator
 egzystencjalny. Choć
 $V^{\mathbb B}$ jest klasą właściwą,
@@ -296,7 +435,7 @@ wyróżnianie, gdy klauzula dla
 $\varphi$ jest już ustalona.
 Zupełność $\mathbb B$ daje
 $\bigvee S_\varphi$.
-Indukcja po budowie każdej
+Indukcja względem budowy każdej
 ustalonej formuły kończy dowód.
 Nie twierdzimy, że zbiór
 wszystkich nazw jest elementem
@@ -348,7 +487,7 @@ $\pi\in\operatorname{dom}\sigma$, mamy
 Analogiczna nierówność zachodzi
 po zamianie $\sigma$ i $\tau$.
 Refleksyjność wynika przez indukcję
-po randze $\sigma$: każdy składnik
+względem rangi $\sigma$: każdy składnik
 $\sigma(\pi)$ daje
 $\sigma(\pi)\le\llbracket\pi\in\sigma
 \rrbracket$, gdyż
@@ -396,27 +535,58 @@ rozwijamy
 Stosujemy przechodniość dla nazw,
 wśród których $\pi$ ma mniejszą
 rangę niż $\rho$. Podstawianie
-w drugim argumencie dowodzimy,
-rozwijając
-$\llbracket\eta\in\sigma\rrbracket$
-po $\pi\in\operatorname{dom}\sigma$:
-na fragmencie
-$\llbracket\sigma=\tau\rrbracket
-\wedge\sigma(\pi)$ mamy
-$\llbracket\pi\in\tau\rrbracket$,
-a rozwinięcie tej przynależności
-i przechodniość równości dają
-$\llbracket\eta\in\tau\rrbracket$.
+w drugim argumencie przynależności rozpiszmy
+dla nazw $\eta,\sigma,\tau$. Niech
+$e=\llbracket\sigma=\tau\rrbracket$.
+Wtedy, korzystając z
+Lematu~\ref{lem:boolean35-inf-distributivity}
+i definicji równości, mamy
+\begin{align*}
+ e\wedge\llbracket\eta\in\sigma\rrbracket
+ &=\bigvee_{\pi\in\operatorname{dom}\sigma}
+   e\wedge\sigma(\pi)\wedge\llbracket\eta=\pi\rrbracket\\
+ &\le\bigvee_{\pi\in\operatorname{dom}\sigma}
+   \llbracket\pi\in\tau\rrbracket
+                \wedge\llbracket\eta=\pi\rrbracket\\
+ &=\bigvee_{\pi\in\operatorname{dom}\sigma}
+     \bigvee_{\zeta\in\operatorname{dom}\tau}
+       \tau(\zeta)\wedge\llbracket\pi=\zeta\rrbracket
+                  \wedge\llbracket\eta=\pi\rrbracket\\
+ &\le \bigvee_{\zeta\in\operatorname{dom}\tau}
+       \tau(\zeta)\wedge\llbracket\eta=\zeta\rrbracket
+ =\llbracket\eta\in\tau\rrbracket.
+\end{align*}
+Ostatnia nierówność pochodzi z przechodniości
+dla trzech nazw $\eta,\pi,\zeta$;
+rangi $\pi,\zeta$ są mniejsze odpowiednio
+od rang $\sigma,\tau$, więc jest to wcześniejszy
+krok indukcji. Jeżeli któraś z dziedzin
+jest pusta, odpowiedni kres górny jest $0$
+i nierówność nadal zachodzi.
 Wszystkie użyte tu wystąpienia
 przechodniości dotyczą argumentu
 o mniejszej randze, co zamyka
 równoczesną indukcję.
 
+Dla atomowej równości podstawianie dowolnego
+argumentu wynika z symetrii i przechodniości:
+na przykład $\llbracket\sigma=\tau\rrbracket
+\wedge\llbracket\sigma=\eta\rrbracket
+\le\llbracket\tau=\eta\rrbracket$.
+Jeżeli podstawiana zmienna występuje w obu
+argumentach atomu, stosujemy podstawianie
+kolejno w pierwszym i drugim argumencie;
+mnożenie przez wartość równości $e$ dwukrotnie
+nie zmienia wyniku, gdyż $e\wedge e=e$.
 Dla formuły złożonej prowadzimy
-indukcję po jej budowie. Dla
-atomów nierówność jest już
-udowodniona; dla koniunkcji
-stosujemy monotoniczność $\wedge$.
+indukcję względem jej budowy. Dla
+atomów nierówność jest już udowodniona;
+dla koniunkcji obie indukcyjne nierówności
+dajemy pod wspólny czynnik $e$:
+$e\wedge\llbracket\psi(\sigma)\rrbracket
+\wedge\llbracket\chi(\sigma)\rrbracket
+\le\llbracket\psi(\tau)\rrbracket
+\wedge\llbracket\chi(\tau)\rrbracket$.
 Jeżeli $e=\llbracket\sigma=\tau\rrbracket$,
 to dzięki symetrii także
 $e\wedge\llbracket\psi(\sigma)\rrbracket
@@ -425,7 +595,7 @@ Po dopełnieniu obu wartości
 \emph{wewnątrz fragmentu $e$}
 otrzymujemy tę samą równość dla
 $\neg\psi$. Dla egzystencji
-korzystamy z pełnej rozdzielności
+korzystamy z Lematu~\ref{lem:boolean35-inf-distributivity}
 \[
  e\wedge\bigvee_{\rho}
    \llbracket\psi(\sigma,\rho)\rrbracket
@@ -438,6 +608,55 @@ od wartości
 $\llbracket\exists y\,\psi(\tau,y)\rrbracket$.
 W ten sposób podstawianie zachodzi
 dla każdej ustalonej formuły.
+\end{proof}
+
+\begin{lemat}[Kwantyfikatory ograniczone w uniwersum boolowskim]
+\label{lem:boolean35-bounded}
+Dla każdej nazwy $\sigma$ i ustalonej formuły
+$\varphi(x)$ (z ustalonymi dodatkowymi nazwami)
+zachodzą wzory
+\[
+\begin{aligned}
+ \llbracket\exists x\in\sigma\ \varphi(x)\rrbracket
+  &=\bigvee_{\pi\in\operatorname{dom}\sigma}
+        \bigl(\sigma(\pi)\wedge\llbracket\varphi(\pi)\rrbracket\bigr),\\
+ \llbracket\forall x\in\sigma\ \varphi(x)\rrbracket
+  &=\bigwedge_{\pi\in\operatorname{dom}\sigma}
+        \bigl(\sigma(\pi)\Rightarrow\llbracket\varphi(\pi)\rrbracket\bigr).
+\end{aligned}
+\]
+\end{lemat}
+\begin{proof}
+Dla dowolnej nazwy $\eta$ klauzula przynależności,
+Lemat~\ref{lem:boolean35-inf-distributivity}
+i podstawianie z Lematu~\ref{lem:boolean35-equality}
+dają
+\begin{align*}
+ \llbracket\eta\in\sigma\land\varphi(\eta)\rrbracket
+ &=\bigvee_{\pi\in\operatorname{dom}\sigma}
+  \sigma(\pi)\wedge\llbracket\eta=\pi\rrbracket
+                  \wedge\llbracket\varphi(\eta)\rrbracket\\
+ &\le\bigvee_{\pi\in\operatorname{dom}\sigma}
+                \sigma(\pi)\wedge\llbracket\varphi(\pi)\rrbracket.
+\end{align*}
+Biorąc kres po wszystkich nazwach $\eta$
+(jest to kres zbioru wartości, nie klasy nazw),
+otrzymujemy nierówność od lewej do prawej
+w pierwszym wzorze. Dla każdej
+$\pi\in\operatorname{dom}\sigma$ mamy
+$\sigma(\pi)\le\llbracket\pi\in\sigma\rrbracket$
+przez refleksyjność. Zatem
+$\sigma(\pi)\wedge\llbracket\varphi(\pi)\rrbracket$
+nie przekracza wartości egzystencji ograniczonej,
+a kres tych składników także jej nie przekracza.
+To dowodzi równości. Drugi wzór otrzymujemy
+przez zapis $\forall x\in\sigma\,\varphi(x)$ jako
+$\neg\exists x\in\sigma\,\neg\varphi(x)$.
+Prawo de Morgana dla dowolnych kresów wynika
+z faktu, że dopełnienie odwraca porządek
+i jest inwolucją. W szczególności dopełnienie
+$\sigma(\pi)\wedge\neg\llbracket\varphi(\pi)\rrbracket$
+to $\sigma(\pi)\Rightarrow\llbracket\varphi(\pi)\rrbracket$.
 \end{proof}
 
 \section{Mieszanie nazw i lemat o świadkach}
@@ -481,18 +700,43 @@ Definiujemy na $D$ funkcję
 Jest to nazwa, ponieważ wszystkie
 jej współczynniki należą do $\mathbb B$.
 Dla ustalonego $a\in A$ i $\pi\in D$
-rozdzielność i rozłączność
-antyłańcucha dają
+Lemat~\ref{lem:boolean35-inf-distributivity}
+i rozłączność antyłańcucha dają
 $a\wedge\tau(\pi)=
  a\wedge\tau_a(\pi)$, gdy
 $\pi\in\operatorname{dom}\tau_a$,
 oraz $a\wedge\tau(\pi)=0$ w przeciwnym
-przypadku. Wstawiając te równości
-do atomowych klauzul
-Definicji~\ref{def:boolean35-values}
-i korzystając z refleksyjności
-równości z Lematu~\ref{lem:boolean35-equality},
-otrzymujemy
+przypadku.
+
+Dla każdej $\pi\in\operatorname{dom}\tau$
+mamy zatem
+$a\wedge\tau(\pi)\le
+\llbracket\pi\in\tau_a\rrbracket$:
+jeśli $\pi$ nie jest w dziedzinie $\tau_a$,
+lewa strona jest zerem, a jeśli jest,
+$\tau_a(\pi)\le\llbracket\pi\in\tau_a\rrbracket$
+wynika z refleksyjności
+$\llbracket\pi=\pi\rrbracket=1$.
+Odwrotnie, dla każdej
+$\pi\in\operatorname{dom}\tau_a$ mamy
+$a\wedge\tau_a(\pi)=a\wedge\tau(\pi)
+\le\llbracket\pi\in\tau\rrbracket$.
+Równoważność $a\wedge b\le c$
+z $a\le(b\Rightarrow c)$ daje z pierwszej
+rodziny nierówności
+\[
+ a\le\bigwedge_{\pi\in\operatorname{dom}\tau}
+            (\tau(\pi)\Rightarrow
+                          \llbracket\pi\in\tau_a\rrbracket)
+\]
+i z drugiej
+\[
+ a\le\bigwedge_{\pi\in\operatorname{dom}\tau_a}
+            (\tau_a(\pi)\Rightarrow
+                          \llbracket\pi\in\tau\rrbracket).
+\]
+Przecięcie tych dwóch kresów jest z definicji
+$\llbracket\tau=\tau_a\rrbracket$, więc
 $a\le\llbracket\tau=\tau_a\rrbracket$.
 \end{proof}
 
@@ -528,9 +772,18 @@ $c\wedge\bigvee S_\varphi=c>0$
 i rozdzielności istnieje
 $b\in S_\varphi$ z $c\wedge b>0$;
 wówczas $c\wedge b\in D$.
-Wybierzmy maksymalny antyłańcuch
-$A\subseteq D$, którego kres górny
-jest równy $u$.
+Lemat Kuratowskiego--Zorna, zastosowany
+do antyłańcuchów zawartych w $D$, daje maksymalny
+względem inkluzji antyłańcuch $A\subseteq D$:
+suma łańcucha antyłańcuchów jest antyłańcuchem.
+Mamy $\bigvee A\le u$, a gdyby zachodziła
+nierówność ścisła, to
+$c=u\wedge\neg\bigvee A$ byłoby niezerowe.
+Gęstość $D$ poniżej $u$ dawałaby $d\in D$
+z $0<d\le c$, niezgodne z każdym $a\in A$.
+Dołączenie $d$ powiększałoby $A$,
+co jest sprzeczne z maksymalnością.
+Zatem $\bigvee A=u$.
 
 Dla każdego $a\in A$ istnieje
 nazwa $\rho_a$ taka, że
@@ -541,8 +794,8 @@ wybieramy \emph{najmniejszą rangę}
 nazwy spełniającej nierówność.
 Istnienie minimum wynika ze
 znalezienia jednej nazwy i
-minimalizacji w zbiorze liczb
-porządkowych poniżej jej rangi.
+minimalizacji w zbiorze liczb porządkowych
+nie większych od jej rangi.
 Zastępowanie na zbiorze $A$
 ogranicza wszystkie minimalne
 rangi wspólną liczbą porządkową
@@ -568,53 +821,26 @@ wynika z definicji $u$ jako kresu
 wszystkich wartości formuły.
 \end{proof}
 
-\section{Aksjomaty ZFC w uniwersum boolowskim}
-
-\begin{twierdzenie}[Boolowska poprawność ZFC]
-\label{thm:boolean35-zfc}
-Niech $\mathbb B$ będzie
-niezerową zupełną algebrą Boole'a.
-Wtedy dla każdego \emph{ustalonego}
-aksjomatu ZFC oraz każdego
-ustalonego wystąpienia schematów
-wyróżniania i zastępowania,
-oznaczonego przez $\theta$,
-zachodzi
-$\llbracket\theta\rrbracket=1$.
-Dotyczy to także wszystkich
-aksjomatów logicznych i
-reguł poprawnego wnioskowania.
-\end{twierdzenie}
-\begin{proof}
-Poniżej wskazujemy konstrukcje nazw
-i uzasadnienie wartości $1$ dla
-każdej grupy aksjomatów. W całym
-dowodzie korzystamy z
-Lematu~\ref{lem:boolean35-equality},
-w szczególności z podstawiania.
-
-\emph{Ekstensjonalność.}
-Klauzula równości stwierdza, że
-każdy element nazwy $\sigma$,
-z odpowiednim współczynnikiem,
-należy do $\tau$ i odwrotnie.
-Użycie obu implikacji boolowskich
-oraz podstawiania daje
+\begin{lemat}[Nazwy kanoniczne i prawdziwość formuł ograniczonych]
+\label{lem:boolean35-check-delta0}
+Dla dowolnych zbiorów $a_1,\ldots,a_n$ oraz
+ustalonej formuły ograniczonej $\varphi(\vec x)$
+w języku teorii mnogości zachodzi
 \[
- \llbracket\forall x\,
- (x\in\sigma\leftrightarrow x\in\tau)
- \rrbracket
- \le\llbracket\sigma=\tau\rrbracket.
+ \llbracket\varphi(\check a_1,\ldots,\check a_n)\rrbracket
+ =\begin{cases}
+  1,&\varphi(a_1,\ldots,a_n),\\
+  0,&\neg\varphi(a_1,\ldots,a_n).
+ \end{cases}
 \]
-W drugą stronę stosujemy podstawianie.
-Zatem ekstensjonalność ma wartość $1$.
-
-\emph{Pusty zbiór, para i nieskończoność.}
-Zacznijmy od nazw kanonicznych.
+Prawdziwość po prawej stronie jest rozumiana
+w uniwersum, w którym budujemy nazwy.
+\end{lemat}
+\begin{proof}
 Dla dowolnych zbiorów $a,b$
 z modelu wyjściowego
-równoczesna indukcja po ich
-rangach daje
+równoczesna indukcja względem symetrycznej
+miary ich rang daje
 \[
 \begin{aligned}
  \llbracket\check a=\check b\rrbracket
@@ -643,6 +869,156 @@ równości wynosi $1$ przez
 Lemat~\ref{lem:boolean35-equality}.
 To dowodzi obu wzorów.
 
+Dla formuł ograniczonych przeprowadzamy indukcję
+względem budowy formuły. Dla atomów mamy
+właśnie udowodnione wzory. Negacja zamienia
+$0$ i $1$; koniunkcja ma wartość $1$
+dokładnie wtedy, gdy oba składniki mają $1$.
+Dla ograniczonego kwantyfikatora egzystencjalnego
+Lemat~\ref{lem:boolean35-bounded} daje
+\[
+ \llbracket\exists x\in\check b\
+                    \psi(x,\check a_1,\ldots,\check a_n)\rrbracket
+ =\bigvee_{y\in b}\llbracket\psi(\check y,\check a_1,\ldots,\check a_n)\rrbracket.
+\]
+Hipoteza indukcyjna mówi, że każdy składnik
+ma wartość $0$ lub $1$ zgodną z prawdziwością
+w uniwersum wyjściowym. Kres jest $1$
+dokładnie wtedy, gdy pewien $y\in b$
+spełnia $\psi(y,\vec a)$, a w przeciwnym
+wypadku wynosi $0$ (również dla pustego $b$).
+Kwantyfikator ogólny wynika z negacji
+i egzystencji ograniczonej. Indukcja jest zakończona.
+\end{proof}
+
+\begin{lemat}[Poprawność logiczna wartości boolowskich]
+\label{lem:boolean35-logic-soundness}
+Dla ustalonej standardowej formuły
+i dowolnego przypisania jej zmiennym wolnym nazw,
+każdy aksjomat klasycznej logiki pierwszego rzędu
+z równością ma wartość $1$. Reguły modus ponens
+oraz uogólniania zachowują własność posiadania
+wartości $1$ dla każdego przypisania.
+W szczególności każde zdanie dowiedzione
+z ustalonej skończonej listy zdań o wartości $1$
+ma wartość $1$.
+\end{lemat}
+\begin{proof}
+Dla formuł rachunku zdań spójniki są działaniami
+algebry Boole'a. Możemy sprawdzić każdą tautologię
+na skończonym podziale jedności: dla wartości
+$b_1,\ldots,b_n$ podstawowych formuł bierzemy
+wszystkie $2^n$ iloczyny, wybierając dla każdego
+$i$ czynnik $b_i$ lub $\neg b_i$.
+Są parami rozłączne, a ich kres górny jest $1$
+przez rozdzielność i $b_i\vee\neg b_i=1$.
+Na każdym niezerowym fragmencie tego podziału
+wartości logiczne wszystkich formuł odczytujemy
+przez zwykłe dwuwartościowe tablice spójników.
+Tautologia ma więc wartość co najmniej
+każdego fragmentu, stąd $1$.
+
+Dla kwantyfikatora ogólnego mamy
+\[
+ \llbracket\forall x\,\psi(x)\rrbracket
+ =\bigwedge_{\rho\in V^{\mathbb B}}
+                 \llbracket\psi(\rho)\rrbracket,
+\]
+gdzie kres dotyczy zbioru wartości dzięki
+Lematowi~\ref{lem:boolean35-well-defined} i prawu
+de Morgana. W szczególności jest on nie większy
+od wartości dowolnej instancji, co daje aksjomat
+specjalizacji. Jeśli $x$ nie jest zmienną wolną
+$\chi$, oznaczmy $b=\llbracket\chi\rrbracket$.
+Wtedy
+\[
+ b\wedge\bigwedge_\rho
+       (b\Rightarrow\llbracket\psi(\rho)\rrbracket)
+       \le \bigwedge_\rho\llbracket\psi(\rho)\rrbracket,
+\]
+ponieważ lewa strona nie przekracza
+$\llbracket\psi(\rho)\rrbracket$ dla każdej
+nazwy $\rho$. Jest to dokładnie nierówność
+gwarantująca wartość $1$ schematu
+$\forall x\,(\chi\Rightarrow\psi(x))
+\Rightarrow(\chi\Rightarrow\forall x\,\psi(x))$.
+Formuły z kwantyfikatorem egzystencjalnym
+są definiowane przez negację i kwantyfikator
+ogólny. Podstawienia bez przechwytywania
+zmiennych są zgodne z definicją wartości
+przez indukcję syntaktyczną.
+Aksjomaty równości (refleksyjność
+i podstawianie) mają wartość $1$ na mocy
+Lematu~\ref{lem:boolean35-equality}.
+Daje to aksjomaty standardowego układu
+Hilberta z tymi spójnikami i kwantyfikatorami.
+
+Modus ponens jest poprawny, ponieważ
+$b=1$ i $b\Rightarrow c=1$ implikują $c=1$.
+Jeżeli każda wartość $\psi(x)$ przy każdym
+przypisaniu nazw wynosi $1$, wartość ogólnego
+zdania jest kresem dolnym samych jedynek,
+czyli $1$. To weryfikuje uogólnianie.
+W skończonym dowodzie indukcja względem
+liczby wierszy daje wartość $1$ każdej
+jego tezy.
+\end{proof}
+
+\section{Aksjomaty ZFC w uniwersum boolowskim}
+
+\begin{twierdzenie}[Boolowska poprawność ZFC]
+\label{thm:boolean35-zfc}
+Niech $\mathbb B$ będzie
+niezerową zupełną algebrą Boole'a.
+Wtedy dla każdego \emph{ustalonego}
+aksjomatu ZFC oraz każdego
+ustalonego wystąpienia schematów
+wyróżniania i zastępowania,
+oznaczonego przez $\theta$,
+zachodzi
+$\llbracket\theta\rrbracket=1$.
+Dotyczy to także wszystkich
+aksjomatów logicznych i
+reguł poprawnego wnioskowania.
+\end{twierdzenie}
+\begin{proof}
+Poniżej wskazujemy konstrukcje nazw
+i uzasadnienie wartości $1$ dla
+każdej grupy aksjomatów. W całym
+dowodzie korzystamy z
+Lematu~\ref{lem:boolean35-equality},
+w szczególności z podstawiania.
+
+\emph{Ekstensjonalność.}
+Niech
+$b=\llbracket\forall x\
+ (x\in\sigma\leftrightarrow x\in\tau)\rrbracket$.
+Dla każdej $\pi\in\operatorname{dom}\sigma$
+mamy $\sigma(\pi)\le\llbracket\pi\in\sigma\rrbracket$
+na mocy refleksyjności. Stąd
+\[
+ b\wedge\sigma(\pi)\le
+ b\wedge\llbracket\pi\in\sigma\rrbracket
+ \le\llbracket\pi\in\tau\rrbracket.
+\]
+Równoważnie
+$b\le\sigma(\pi)\Rightarrow\llbracket\pi\in\tau\rrbracket$.
+Analogicznie dla każdej $\pi\in\operatorname{dom}\tau$
+otrzymujemy $b\le\tau(\pi)\Rightarrow
+\llbracket\pi\in\sigma\rrbracket$.
+Biorąc oba kresy dolne, z definicji atomowej
+równości dostajemy $b\le\llbracket\sigma=\tau\rrbracket$.
+W drugą stronę, podstawianie dowodzi dla
+każdej nazwy $\eta$ równości jej wartości
+przynależności po ograniczeniu do fragmentu
+$\llbracket\sigma=\tau\rrbracket$. Kres dolny
+po wszystkich $\eta$ daje odwrotną nierówność.
+Zatem ekstensjonalność ma wartość $1$.
+
+\emph{Pusty zbiór, para i nieskończoność.}
+Lemat~\ref{lem:boolean35-check-delta0}
+daje atomowe wzory dla nazw kanonicznych,
+których użyjemy przy nieskończoności.
 Pusta funkcja jest nazwą
 zbioru pustego: dla każdej
 nazwy $\eta$ jej wartość
@@ -702,10 +1078,29 @@ otrzymujemy
      (y=x\cup\{x\})
  \rrbracket=1.
 \]
-Zatem $\check\omega$ jest
-z wartością $1$ zbiorem
-induktywnym, co dowodzi
-aksjomatu nieskończoności.
+Zatem $\check\omega$ jest z wartością $1$
+zbiorem induktywnym, co dowodzi aksjomatu
+nieskończoności. Wykażmy również, że jest to
+\emph{najmniejszy} zbiór induktywny:
+dla dowolnej nazwy $\tau$ niech
+$b=\llbracket\tau\text{ jest induktywny}\rrbracket$.
+Indukcja względem $n\in\omega$ w uniwersum
+wyjściowym daje
+$b\le\llbracket\check n\in\tau\rrbracket$.
+Z definicji induktywności dotyczy to $n=0$.
+Jeżeli zachodzi dla $n$, definicja induktywności,
+podstawianie oraz identyczność
+$\check{n+1}=\check n\cup\{\check n\}$
+z wartością $1$ (to formuła ograniczona po
+rozpisaniu obu inkluzji, więc wynika
+z Lematu~\ref{lem:boolean35-check-delta0}) dają nierówność dla $n+1$.
+Z Lematu~\ref{lem:boolean35-bounded} wynika
+$b\le\llbracket\check\omega\subseteq\tau\rrbracket$,
+bo każdy czynnik kresu dolnego dla
+$\forall x\in\check\omega\ (x\in\tau)$
+ma postać $\llbracket\check n\in\tau\rrbracket$.
+W konsekwencji $\check\omega$ jest nazwą
+zbioru liczb naturalnych z wartością $1$.
 
 \emph{Aksjomat sumy.}
 Dla nazwy $\sigma$ ustalamy
@@ -720,15 +1115,24 @@ Tworzymy na $D$ nazwę
 \]
 przyjmując $\pi(\rho)=0$ dla
 $\rho\notin\operatorname{dom}\pi$.
-Klauzule atomowe, rozdzielność
-kresów i podstawianie pokazują,
-że dla każdej nazwy $\eta$
-\[
+Dla dowolnej nazwy $\eta$, z dwóch
+klauzul atomowych i rozdzielności otrzymujemy
+\begin{align*}
  \llbracket\eta\in U_\sigma\rrbracket
- =\llbracket
-    \exists x\in\sigma\ (\eta\in x)\rrbracket.
-\]
-To jest aksjomat sumy z wartością $1$.
+ &=\bigvee_{\rho\in D}\bigvee_{\pi\in\operatorname{dom}\sigma}
+      \sigma(\pi)\wedge\pi(\rho)
+                 \wedge\llbracket\eta=\rho\rrbracket\\
+ &=\bigvee_{\pi\in\operatorname{dom}\sigma}
+      \sigma(\pi)\wedge
+       \bigvee_{\rho\in\operatorname{dom}\pi}
+                   \pi(\rho)\wedge\llbracket\eta=\rho\rrbracket\\
+ &=\bigvee_{\pi\in\operatorname{dom}\sigma}
+           \sigma(\pi)\wedge\llbracket\eta\in\pi\rrbracket\\
+ &=\llbracket\exists x\in\sigma\ (\eta\in x)\rrbracket,
+\end{align*}
+gdzie ostatni krok korzysta z
+Lematu~\ref{lem:boolean35-bounded}.
+To dowodzi aksjomatu sumy z wartością $1$.
 
 \emph{Schemat wyróżniania.}
 Niech $\varphi(x,\vec\tau)$ będzie
@@ -739,15 +1143,28 @@ definiujemy nazwę
  S(\rho)=\sigma(\rho)\wedge
       \llbracket\varphi(\rho,\vec\tau)\rrbracket.
 \]
-Podstawianie oraz rozdzielność
-dają dla każdej nazwy $\eta$
-\[
+Dla dowolnej nazwy $\eta$ mamy
+\begin{align*}
  \llbracket\eta\in S\rrbracket
- =\llbracket\eta\in\sigma\land
-                  \varphi(\eta,\vec\tau)\rrbracket.
-\]
-To potwierdza każdy ustalony
-przypadek schematu wyróżniania.
+ &=\bigvee_{\rho\in\operatorname{dom}\sigma}
+     \sigma(\rho)\wedge\llbracket\varphi(\rho,\vec\tau)\rrbracket
+                   \wedge\llbracket\eta=\rho\rrbracket\\
+ &=\bigvee_{\rho\in\operatorname{dom}\sigma}
+     \sigma(\rho)\wedge\llbracket\eta=\rho\rrbracket
+                   \wedge\llbracket\varphi(\eta,\vec\tau)\rrbracket\\
+ &=\llbracket\eta\in\sigma\rrbracket
+                   \wedge\llbracket\varphi(\eta,\vec\tau)\rrbracket.
+\end{align*}
+Drugi krok wynika z podstawiania w obu
+kierunkach: po przecięciu z wartością
+$\llbracket\eta=\rho\rrbracket$ obie wartości
+formuły są równe. Ostatni krok to
+Lemat~\ref{lem:boolean35-inf-distributivity}
+i definicja przynależności.
+Równość dla każdej nazwy daje wartość $1$
+dla ogólnej równoważności, następnie dla
+egzystencji świadka $S$. To potwierdza każdy
+ustalony przypadek schematu wyróżniania.
 
 \emph{Aksjomat zbioru potęgowego.}
 Niech $D=\operatorname{dom}\sigma$.
@@ -926,16 +1343,21 @@ $b\wedge\sigma(\pi)$ zachodzi
 $\varphi(\pi,\rho_\pi,\vec\tau)$,
 zatem podstawianie daje
 nierówność od lewej do prawej.
-W drugim kierunku rozwijamy
-wartość egzystencji ograniczonej
-do $\sigma$; każdą niezerową
-część otrzymujemy z pewnej
-$\pi\in\operatorname{dom}\sigma$.
+W drugim kierunku, Lemat~\ref{lem:boolean35-bounded}
+daje
+\[
+ \llbracket\exists x\in\sigma\
+                    \varphi(x,\eta,\vec\tau)\rrbracket
+ =\bigvee_{\pi\in\operatorname{dom}\sigma}
+      \sigma(\pi)\wedge
+              \llbracket\varphi(\pi,\eta,\vec\tau)\rrbracket .
+\]
 Na fragmencie $b\wedge\sigma(\pi)$
 formuła $\varphi(\pi,y,\vec\tau)$
 wyznacza jedyną wartość,
 a świadek $\rho_\pi$ spełnia
-ją na całym tym fragmencie.
+ją na całym tym fragmencie, ponieważ jego
+wartość jest wartością egzystencji.
 Podstawianie i jednoznaczność
 dają
 \[
@@ -943,6 +1365,12 @@ dają
  \llbracket\varphi(\pi,\eta,\vec\tau)\rrbracket
  \le\llbracket\eta=\rho_\pi\rrbracket.
 \]
+Przecinając jeszcze z $b\wedge\sigma(\pi)$
+i biorąc kres po $\pi\in\operatorname{dom}\sigma$,
+otrzymujemy
+$b\wedge\llbracket\exists x\in\sigma\
+\varphi(x,\eta,\vec\tau)\rrbracket
+\le b\wedge\llbracket\eta\in R_\sigma\rrbracket$.
 Po złączeniu tych nierówności
 otrzymujemy zapowiedzianą
 równość dla dowolnej $\eta$.
@@ -1025,7 +1453,7 @@ fragmenty $d$ tworzą zbiór
 \[
  D=\{d\in\mathbb B^+:
    d\le b\ \land\
-   \exists\pi\ 
+   \exists\pi\
       d\le\llbracket\pi\in\sigma
       \land\neg\exists y\,
         (y\in\pi\land y\in\sigma)\rrbracket\}.
@@ -1060,6 +1488,23 @@ aksjomat ufundowania ma
 wartość $1$.
 
 \emph{Aksjomat wyboru.}
+Dla każdej liczby porządkowej $\kappa$
+nazwa kanoniczna $\check\kappa$ jest liczbą
+porządkową z wartością $1$.
+Istotnie, warunek że zbiór jest tranzytywny
+i każdy jego element jest tranzytywny jest
+formułą ograniczoną, prawdziwą dla $\kappa$.
+Z Lematu~\ref{lem:boolean35-check-delta0}
+ma ona wartość $1$ dla $\check\kappa$.
+W ZF, przy aksjomacie ufundowania,
+warunek ten charakteryzuje liczby porządkowe
+(zob. dowód w Rozdziale~\ref{ch:constructible}).
+Zatem po wcześniejszej weryfikacji aksjomatów ZF
+$\check\kappa$ jest dobrze uporządkowana przez
+przynależność z wartością $1$.
+Nie potrzebujemy tutaj aksjomatu wyboru
+w samym uniwersum boolowskim.
+
 Ustalmy nazwę $\sigma$ i oznaczmy
 $D=\operatorname{dom}\sigma$.
 W modelu wyjściowym wybieramy
@@ -1075,7 +1520,7 @@ Tworzymy też nazwę grafu $F$
 ze współczynnikami
 $\sigma(e(\xi))$ przy nazwach
 par uporządkowanych
-$(\check\xi,e(\xi))$.
+$\langle\check\xi,e(\xi)\rangle_{\mathbb B}$.
 Istnienie tych nazw wynika
 z zastępowania w modelu
 wyjściowym i z konstrukcji
@@ -1085,31 +1530,71 @@ Sprawdźmy bez zakładania wyboru
 \emph{w uniwersum boolowskim},
 że wartość zdania
 „$F:K\to\sigma$ jest surjekcją”
-wynosi $1$. Dla każdego
-$\xi<\kappa$ wskazany graf
-zawiera dokładnie parę
-o pierwszej współrzędnej
-$\check\xi$ i drugiej
-$e(\xi)$ na fragmencie
-$\sigma(e(\xi))$. Dla dowolnej
-nazwy $\eta$ mamy
+wynosi $1$. Dla nazw $\eta,\zeta$ nazwę pary uporządkowanej
+$\langle\eta,\zeta\rangle_{\mathbb B}$ tworzymy
+z wcześniej skonstruowanych nazw par i singletonów
+zgodnie z definicją Kuratowskiego.
+Twierdzenie o równości par uporządkowanych
+jest twierdzeniem ZF, a jego dowód używa
+tylko ekstensjonalności i par.
+Z Lematu~\ref{lem:boolean35-logic-soundness}
+wynika, że
 \[
- \llbracket\eta\in\sigma\rrbracket
- =\bigvee_{\xi<\kappa}
-   \sigma(e(\xi))\wedge
-   \llbracket\eta=e(\xi)\rrbracket,
+ \llbracket
+ \langle\eta,\zeta\rangle_{\mathbb B}
+   =\langle\eta',\zeta'\rangle_{\mathbb B}
+ \rrbracket
+ =\llbracket\eta=\eta'\rrbracket\wedge
+              \llbracket\zeta=\zeta'\rrbracket.
 \]
-więc każdy element $\sigma$
-ma przeciwobraz w $K$.
-Z drugiej strony każdy element
-obrazu $F$ należy do $\sigma$,
-ponieważ współczynniki grafu
-nie przekraczają odpowiednich
-współczynników $\sigma$.
-Jednoznaczność wartości $F$
-przy ustalonym indeksie
-wynika z jego konstrukcji i
-podstawiania w równości nazw.
+Nie używamy tu wyboru. W szczególności wartości
+przynależności do skonstruowanego grafu są równe
+\[
+ \llbracket\langle\eta,\zeta\rangle_{\mathbb B}
+                    \in F\rrbracket
+ =\bigvee_{\xi<\kappa}\sigma(e(\xi))
+      \wedge\llbracket\eta=\check\xi\rrbracket
+      \wedge\llbracket\zeta=e(\xi)\rrbracket.
+\]
+Każdy składnik nie przekracza
+$\llbracket\eta\in K\rrbracket$ ani
+$\llbracket\zeta\in\sigma\rrbracket$,
+więc graf ma właściwą dziedzinę i wartości
+w $\sigma$. Dla każdego $\eta$ kres
+po wszystkich $\zeta$ wartości pary
+$(\eta,\zeta)$ w grafie wynosi dokładnie
+$\bigvee_{\xi<\kappa}\sigma(e(\xi))
+                 \wedge\llbracket\eta=\check\xi\rrbracket
+=\llbracket\eta\in K\rrbracket$:
+każdy składnik jest osiągany przez wybór
+$\zeta=e(\xi)$ dzięki refleksyjności.
+Analogicznie dla każdego $\zeta$ kres
+po wszystkich $\eta$ jest równy
+$\bigvee_{\xi<\kappa}\sigma(e(\xi))
+                  \wedge\llbracket\zeta=e(\xi)\rrbracket
+=\llbracket\zeta\in\sigma\rrbracket$
+przez surjektywność $e$ na dziedzinę nazwy.
+
+Dla jednoznaczności rozpatrujemy iloczyn wartości
+dwóch zdań o przynależności par $(\eta,\zeta)$
+i $(\eta,\zeta')$ do $F$. Po rozdzieleniu
+na kres po $\xi,\xi'<\kappa$ każdy składnik z
+$\xi\ne\xi'$ jest zerem dzięki
+\[
+ \llbracket\eta=\check\xi\rrbracket\wedge
+ \llbracket\eta=\check{\xi'}\rrbracket
+ \le\llbracket\check\xi=\check{\xi'}\rrbracket=0.
+\]
+Dla $\xi=\xi'$ składnik zawiera oba czynniki
+$\llbracket\zeta=e(\xi)\rrbracket$ i
+$\llbracket\zeta'=e(\xi)\rrbracket$,
+których przecięcie nie przekracza
+$\llbracket\zeta=\zeta'\rrbracket$
+przez przechodniość i symetrię.
+Kres wszystkich składników spełnia
+tę samą nierówność.
+To dowodzi funkcjonalności na $K$ i surjektywności
+na $\sigma$ z wartością $1$.
 
 W ZF dowodzi się, że surjektywny
 obraz zbioru dobrze uporządkowanego
@@ -1136,18 +1621,13 @@ dobrego uporządkowania, a więc
 równoważny mu w ZF aksjomat
 wyboru, ma wartość $1$.
 
-Pozostają logiczne reguły
-rachunku pierwszego rzędu.
-Wszystkie aksjomaty logiczne
-mają wartość $1$ na mocy
-tożsamości algebry Boole'a,
-a modus ponens zachowuje
-wartość $1$. Reguła uogólniania
-zachowuje wartość $1$, ponieważ
-kres dolny rodziny wartości
-równych $1$ jest równy $1$.
-Jest to poprawność boolowska
-całego rachunku.
+Lemat~\ref{lem:boolean35-logic-soundness}
+zapewnia przenoszenie każdego skończonego
+dowodu z już zweryfikowanych aksjomatów
+na zdanie o wartości $1$. W szczególności
+stosowane powyżej twierdzenia ZF
+przy konstrukcji dobrego uporządkowania
+są poprawne boolowsko bez zakładania AC.
 \end{proof}
 
 \section{Iloraz przez ultrafiltr}
@@ -1187,14 +1667,23 @@ elemencie łańcucha.
 Lemat Kuratowskiego--Zorna
 daje filtr maksymalny $U$.
 Jeżeli dla pewnego $b$
-ani $b$, ani $\neg b$
-nie należałyby do $U$,
-to maksymalność obu filtrów
-generowanych przez dołączenie
-tych elementów wymuszałaby
-istnienie $u,v\in U$ z
-$u\wedge b=0$ i
-$v\wedge\neg b=0$.
+ani $b$, ani $\neg b$ nie należą do $U$,
+rozważamy filtr generowany przez
+$U\cup\{b\}$:
+\[
+ U[b]=\{c\in\mathbb B:\exists u\in U\ (u\wedge b\le c)\}.
+\]
+Zawiera $U$ i $b$; domknięcie w górę
+jest bezpośrednie, a przecięcie dwóch
+świadków $u_1,u_2\in U$ daje świadka
+$u_1\wedge u_2\in U$ dla kresu dolnego
+dowolnych dwóch elementów $U[b]$.
+Gdyby dla każdego $u\in U$ zachodziło
+$u\wedge b\ne0$, filtr $U[b]$ byłby właściwy
+i ściśle większy od maksymalnego $U$.
+Istnieje zatem $u\in U$ z $u\wedge b=0$.
+Analogicznie rozważamy $U[\neg b]$
+i otrzymujemy $v\in U$ z $v\wedge\neg b=0$.
 Wtedy $u\le\neg b$ oraz $v\le b$,
 co przeczy $u\wedge v\in U$.
 Zatem $U$ jest ultrafiltrem.
@@ -1266,7 +1755,8 @@ nietranzytywnym modelu $M$.
 
 Ponieważ $|M|$ jest zewnętrznie
 zbiorem, $\mathcal N_M^{\mathbb B}$
-jest jego podzbiorem.
+jest jego niepustym podzbiorem (model $M$
+uznaje pustą funkcję za nazwę).
 Relacje $\equiv_U$ i
 przynależność między klasami
 są relacjami na tym zbiorze,
@@ -1296,7 +1786,7 @@ zachodzi
 \]
 \end{twierdzenie}
 \begin{proof}
-Indukujemy po budowie \emph{standardowej}
+Indukujemy względem budowy \emph{standardowej}
 formuły $\varphi$.
 Dla formuł atomowych równoważność
 jest definicją relacji $\in_U$
@@ -1407,7 +1897,7 @@ poprzedniego rozdziału.
 \begin{lemat}[Relacja z wymuszaniem porządkowym]
 \label{lem:boolean35-poset-truth}
 Niech $\mathbb P$ będzie niepustym
-pojęciem wymuszania, a
+pojęciem wymuszania z największym warunkiem, a
 $\mathbb B_{\mathbb P}$ jego
 uzupełnieniem boolowskim.
 Dla każdej ustalonej formuły
@@ -1439,6 +1929,16 @@ współczynniki łączymy kresem
 górnym. Rekurencja jest
 poprawna, gdyż każda nazwa
 porządkowa jest zbiorem par.
+
+W szczególności $i(1_{\mathbb P})=1_{\mathbb B}$,
+ponieważ stożek pod warunkiem największym
+jest całym $\mathbb P$. Indukcja względem
+rangi zbioru $x$ pokazuje, że przekład
+porządkowej nazwy kanonicznej $\check x$
+jest boolowską nazwą kanoniczną $\check x$:
+każda podnazwa $\check y$ dla $y\in x$
+przechodzi na boolowską $\check y$,
+a wszystkie współczynniki wynoszą $1_{\mathbb B}$.
 
 Potrzebujemy też przejścia
 w przeciwną stronę. Dla
@@ -1474,7 +1974,7 @@ Wykażemy dokładnie, że
       (\tau^{\mathbb P})^{\mathbb B}
        \rrbracket_{\mathbb B}=1.
 \]
-Indukujemy po randze $\tau$.
+Indukujemy względem rangi $\tau$.
 Dla $\rho\in\operatorname{dom}\tau$
 połóżmy
 $\rho_*=(\rho^{\mathbb P})^{\mathbb B}$;
@@ -1513,7 +2013,7 @@ przekładu i otrzymać
 Druga równość wynika z
 podstawiania na fragmencie
 $\llbracket\rho=\rho_*\rrbracket=1$.
-Ponieważ tożsamość zachodzi
+Ponieważ identyczność zachodzi
 dla każdej nazwy $\eta$,
 boolowska ekstensjonalność,
 udowodniona w
@@ -1529,9 +2029,9 @@ przedstawiciela.
 
 Dowód zgodności obu definicji
 wymuszania prowadzimy przez
-równoczesną indukcję po rangach
-nazw w klauzulach atomowych,
-a następnie po budowie formuły.
+równoczesną indukcję względem symetrycznej miary
+rang nazw w klauzulach atomowych,
+a następnie względem budowy formuły.
 Przyda nam się następujące
 kryterium dla $b\in\mathbb B$:
 \[
@@ -1669,7 +2169,7 @@ dokładnie definicję wartości
 $\llbracket\sigma^{\mathbb B}
             =\tau^{\mathbb B}\rrbracket$.
 Jeśli kilka par daje ten sam
-argument, używamy tożsamości
+argument, używamy identyczności
 \[
  \bigwedge_j(a_j\Rightarrow c)
  =\bigl(\bigvee_j a_j\bigr)\Rightarrow c.
@@ -1696,7 +2196,7 @@ Dla egzystencji rozpatrujemy
 $u=\llbracket\exists x\,
 \psi(x,\vec\tau^{\mathbb B})
 \rrbracket_{\mathbb B}$.
-Lemat~\ref{thm:boolean35-fullness}
+Twierdzenie~\ref{thm:boolean35-fullness}
 daje nazwę boolowską $\rho$
 z
 $u=\llbracket\psi(\rho,
@@ -1859,68 +2359,67 @@ będzie nazwą funkcji, której
 surjektywność
 $\check\beta\to\check\lambda$
 ma dodatnią wartość boolowską
-$b$. Dla każdego $\xi<\beta$
-Twierdzenie~\ref{thm:boolean35-fullness}
-dostarcza
-nazwę $\dot v_\xi$ wartości
-$\dot f(\check\xi)$ na
-fragmencie $b$.
-W szczególności
+$b$. Zamiast wybierać nazwy wszystkich wartości
+$\dot f(\check\xi)$, tworzymy bezpośrednio
+zbiór wartości boolowskich
 \[
- b=\bigvee_{\eta<\lambda}
-       \bigl(b\wedge
-       \llbracket\dot v_\xi
-               =\check\eta\rrbracket\bigr).
+ a_{\xi,\eta}
+ =b\wedge\llbracket
+       \dot f(\check\xi)=\check\eta\rrbracket,
+ \qquad \xi<\beta,\quad\eta<\lambda,
 \]
-Jest to rozwinięcie relacji
-$\dot v_\xi\in\check\lambda$:
-kanoniczna nazwa
-$\check\lambda$ ma współczynnik
-$1$ przy każdej $\check\eta$,
-$\eta<\lambda$.
-
-Dla każdego $\xi<\beta$
-wybieramy więc maksymalny
-antyłańcuch $A_\xi$ poniżej
-$b$, którego każdy element
-leży poniżej wartości
-$\llbracket\dot v_\xi
-=\check\eta\rrbracket$
-dla pewnego $\eta<\lambda$.
-Istnienie antyłańcucha
-o kresie $b$ wynika
-z rozdzielności i
-lematu Kuratowskiego--Zorna,
-jak w dowodzie pełności.
-Ponieważ $\mathbb B_{\mathrm C}$
-spełnia ccc, $A_\xi$
+gdzie zapis o wartości funkcji jest formułą
+o przynależności odpowiedniej pary
+do grafu $\dot f$.
+Na fragmencie $b$ funkcja jest całkowita
+z $\check\beta$ w $\check\lambda$;
+Lemat~\ref{lem:boolean35-bounded}
+daje dla każdej $\xi<\beta$
+\[
+ \bigvee_{\eta<\lambda}a_{\xi,\eta}=b.
+\]
+Dla $\eta\ne\eta'$ jednoznaczność wartości
+funkcji na tym fragmencie implikuje
+\[
+ a_{\xi,\eta}\wedge a_{\xi,\eta'}
+ \le\llbracket\check\eta=\check{\eta'}\rrbracket=0.
+\]
+W ostatnim kroku stosujemy
+Lemat~\ref{lem:boolean35-check-delta0}.
+Zbiór dodatnich elementów rodziny
+$(a_{\xi,\eta})_{\eta<\lambda}$ jest
+więc antyłańcuchem. Różne $\eta$ o
+dodatnich wartościach dają różne elementy
+antyłańcucha, ponieważ przecięcie elementu
+z nim samym nie jest zerem.
+Warunek ccc daje zatem, że
+\[
+ S_\xi=\{\eta<\lambda:a_{\xi,\eta}>0\}
+\]
 jest co najwyżej przeliczalny.
-Niech $S_\xi\subseteq\lambda$
-zawiera jedną taką wartość
-$\eta$ dla każdego elementu
-$A_\xi$. Otrzymujemy
+Definiowalność wartości i zastępowanie
+w ZFC tworzą rodzinę $(S_\xi)_{\xi<\beta}$
+bez wybierania nazw z klasy właściwej.
+Na mocy Lematu~\ref{lem:card-indexed-sum-bound}
 \[
- |S|<\lambda,\qquad
- S=\bigcup_{\xi<\beta}S_\xi,
+ |S|\le\max(\aleph_0,|\beta|)<\lambda,
+ \qquad S=\bigcup_{\xi<\beta}S_\xi.
 \]
-gdyż $\lambda$ jest jedną
-z liczb $\omega_1,\omega_2$
-i
-$|S|\le\max(\aleph_0,|\beta|)$.
-Wybierzmy $\eta\in\lambda
-\setminus S$. Dla każdego
-$\xi<\beta$ mamy
-$b\wedge\llbracket
-\dot v_\xi=\check\eta\rrbracket=0$,
-ponieważ antyłańcuch
-$A_\xi$ pokrywa $b$,
-a różne kanoniczne liczby
-porządkowe mają wartość
-równości równą $0$.
-Jest to sprzeczne
-z założeniem, że na
-fragmencie $b$ funkcja
-$\dot f$ jest surjekcją.
+Wybierzmy $\eta\in\lambda\setminus S$.
+Dla każdego $\xi<\beta$
+$a_{\xi,\eta}=0$. Stąd
+\begin{align*}
+ b\wedge\llbracket\exists x\in\check\beta\
+                 (\dot f(x)=\check\eta)\rrbracket
+ &=\bigvee_{\xi<\beta}
+        b\wedge\llbracket\dot f(\check\xi)=\check\eta\rrbracket\\
+ &=\bigvee_{\xi<\beta}a_{\xi,\eta}=0.
+\end{align*}
+Jeżeli na fragmencie $b$ funkcja jest surjekcją,
+każdy element $\check\lambda$, w szczególności
+$\check\eta$, ma przeciwobraz, więc wartość
+po lewej musi wynosić $b$. Otrzymujemy
+$b=0$, wbrew założeniu.
 
 Zatem obie kanoniczne
 liczby porządkowe
@@ -1930,9 +2429,17 @@ Dla każdej liczby
 porządkowej $\alpha<\omega_2$,
 która nie jest liczbą kardynalną,
 stara bijekcja świadcząca
-o tym fakcie zachowuje
-wartość boolowską $1$
-jako nazwa kanoniczna.
+o tym fakcie zachowuje wartość
+boolowską $1$ jako nazwa kanoniczna:
+własność bycia bijekcją między dwoma
+ustalonymi zbiorami jest formułą
+ograniczoną, więc stosujemy
+Lemat~\ref{lem:boolean35-check-delta0}.
+Analogicznie kanoniczne $\omega$ oraz
+skończone liczby porządkowe pozostają
+liczbami kardynalnymi na mocy
+identyfikacji $\check\omega$ z najmniejszym
+zbiorem induktywnym i twierdzeń ZF.
 Co ważne, \emph{każda}
 nazwa $\rho$ spełniająca
 $\rho\in\check{\omega_2}$
@@ -1965,48 +2472,99 @@ przy $\check n$ równym
        (\alpha,n)\in\operatorname{dom}p,\
        p(\alpha,n)=1\}.
 \]
-Zbiory warunków rozstrzygających
-wartość na $(\alpha,n)$
-są gęste. Nazwa
-$\dot c_\alpha$ reprezentuje
-podzbiór $\omega$, który
-odpowiada funkcji binarnej
-o współrzędnych
-indeksowanych przez $n$.
-Jeżeli $\alpha\ne\beta$,
-zbiór warunków nadających
-odmienne wartości
-$(\alpha,n)$ oraz
-$(\beta,n)$ dla pewnego
-$n$ jest gęsty: wybieramy
-wolny numer $n$ i wpisujemy
+Z atomowej klauzuli przynależności i
+Lematu~\ref{lem:boolean35-check-delta0} wynika
+\[
+ \llbracket\check n\in\dot c_\alpha\rrbracket
+ =b_{\alpha,n},
+\]
+gdyż składniki dla innych $\check m$ są zerowe.
+Ponadto $\dot c_\alpha$ ma dziedzinę złożoną
+wyłącznie z kanonicznych liczb naturalnych,
+więc
+$\llbracket\dot c_\alpha\subseteq\check\omega\rrbracket=1$.
+Jeżeli $p(\alpha,n)=1$, to $i(p)\le b_{\alpha,n}$
+z definicji kresu. Jeśli $p(\alpha,n)=0$,
+to $p$ jest niezgodny z każdym warunkiem $q$
+występującym w tym kresie, zatem
+$i(p)\wedge i(q)=0$ na mocy
+Lematu~\ref{lem:boolean35-dense-completion}.
+Rozdzielność wobec dowolnych kresów daje
+$i(p)\wedge b_{\alpha,n}=0$, czyli
+$i(p)\le\neg b_{\alpha,n}$.
+
+Dla $\alpha\ne\beta$ wzmocnienia nadające
+odmienne wartości na współrzędnych
+$(\alpha,n),(\beta,n)$ dla pewnego $n$
+są gęste: dla dowolnego skończonego warunku
+wybieramy $n$ poza obiema skończonymi
+projekcjami jego dziedziny, dopisując
 odpowiednio $0$ i $1$.
-Stąd
+Jeżeli $p$ jest takim wzmocnieniem, to na
+fragmencie $i(p)$ przynależności
+$\check n\in\dot c_\alpha$ i
+$\check n\in\dot c_\beta$ mają przeciwne
+wartości. Podstawianie równych nazw
+wyklucza wtedy ich równość:
+$i(p)\wedge\llbracket\dot c_\alpha=\dot c_\beta\rrbracket=0$.
+Ponieważ obrazy tych warunków mają kres
+$1_{\mathbb B_{\mathrm C}}$ (kryterium gęstości
+w Lemacie~\ref{lem:boolean35-poset-truth}),
+otrzymujemy
 \[
  \llbracket\dot c_\alpha
            \ne\dot c_\beta
            \rrbracket=1.
 \]
-W modelu wyjściowym można
-więc utworzyć nazwę grafu
-$\check{\omega_2}\to
-\Pi_{\check\omega}$
-złożoną z nazw par
-$(\check\alpha,\dot c_\alpha)$,
-o współczynnikach $1$.
-Tutaj $\Pi_{\check\omega}$
-jest nazwą zbioru potęgowego
-skonstruowaną wcześniej
-w dowodzie poprawności ZFC.
-Każda $\dot c_\alpha$
-należy do niej z wartością $1$;
-otrzymany graf jest
-nazwą iniekcji
-z wartością $1$.
-Zachowanie $\omega_2$
-wykazane wyżej daje
-$\llbracket\neg\mathrm{CH}
-\rrbracket_{\mathbb B_{\mathrm C}}=1$.
+
+W modelu wyjściowym tworzymy nazwę grafu
+$F$, której dziedziną jest zbiór
+nazw par uporządkowanych
+$\langle\check\alpha,\dot c_\alpha\rangle_{\mathbb B}$
+dla $\alpha<\omega_2$, a współczynniki wynoszą $1$.
+Zastępowanie i ograniczenie rang dają nazwę.
+Rozwinięcie wartości przynależności pary
+$(\eta,\zeta)$ do $F$ daje
+\[
+ \llbracket\langle\eta,\zeta\rangle_{\mathbb B}
+                        \in F\rrbracket
+ =\bigvee_{\alpha<\omega_2}
+      \llbracket\eta=\check\alpha\rrbracket
+         \wedge\llbracket\zeta=\dot c_\alpha\rrbracket .
+\]
+Jest to dokładnie obliczenie grafu
+z dowodu aksjomatu wyboru, tutaj bez
+współczynników innych niż $1$.
+Wartość istnienia drugiej współrzędnej
+dla ustalonej $\eta$ jest równa
+$\llbracket\eta\in\check{\omega_2}\rrbracket$;
+jednoznaczność wynika z rozłączności
+$\llbracket\eta=\check\alpha\rrbracket$
+dla różnych $\alpha$.
+Każdy składnik kresu leży poniżej
+$\llbracket\zeta\in\Pi_{\check\omega}\rrbracket$,
+bo $\dot c_\alpha$ jest podzbiorem
+$\check\omega$ z wartością $1$.
+Dla różnowartościowości, jeśli dwie pary
+mają wspólną drugą współrzędną $\zeta$,
+ich wartości rozpisujemy na kres
+po $\alpha,\beta<\omega_2$.
+Jeżeli $\alpha\ne\beta$, składnik z
+$\llbracket\zeta=\dot c_\alpha\rrbracket
+\wedge\llbracket\zeta=\dot c_\beta\rrbracket$
+jest $0$. Jeśli $\alpha=\beta$, oba
+pierwsze argumenty są na rozpatrywanym
+fragmencie równe $\check\alpha$,
+więc są sobie równe.
+Stąd $F$ jest iniekcją z
+$\check{\omega_2}$ do $\Pi_{\check\omega}$
+z wartością $1$. Ponieważ $\check\omega$
+jest zbiorem liczb naturalnych, a
+$\check{\omega_1},\check{\omega_2}$
+są kolejnymi nieprzeliczalnymi
+liczbami kardynalnymi z wartością $1$,
+ZFC daje
+$\llbracket\neg\mathrm{CH}\rrbracket_{\mathbb B_{\mathrm C}}=1$.
 
 \emph{Algebra wymuszająca CH.}
 Niech $\lambda=2^{\aleph_0}$,
@@ -2068,21 +2626,41 @@ wyjściowym określamy
  x=\{n\in\omega:
         i(q)\le b_n\}.
 \]
-Wówczas $q$ rozstrzyga
-wszystkie przynależności
-$\check n\in\dot x$
-dokładnie tak jak
-$\check n\in\check x$.
-Ponieważ $q\le p$,
-na fragmencie $i(q)$
-zachodzi też
-$\dot x\subseteq\check\omega$;
-ekstensjonalność boolowska
-daje
+Wówczas dla $e=i(q)$ mamy dla każdego
+$n\in\omega$
 \[
- i(q)\le\llbracket
-      \dot x=\check x\rrbracket.
+ e\wedge\llbracket\check n\in\dot x\rrbracket
+ = e\wedge\llbracket\check n\in\check x\rrbracket.
 \]
+Jeżeli $n\in x$, obie strony są $e$;
+jeżeli $n\notin x$, warunek $q$ rozstrzyga
+negację i obie strony są zerem.
+Ponadto $e\le\llbracket\dot x\subseteq\check\omega\rrbracket$
+i $\llbracket\check x\subseteq\check\omega\rrbracket=1$.
+Dla dowolnej nazwy $\eta$ rozpisujemy
+przynależność do $\check\omega$ jako
+kres $\bigvee_{n<\omega}\llbracket\eta=\check n\rrbracket$.
+Na fragmencie $e$ przynależność do obu
+rozważanych nazw implikuje przynależność
+do $\check\omega$. Zatem
+\begin{align*}
+ e\wedge\llbracket\eta\in\dot x\rrbracket
+ &=\bigvee_{n<\omega}
+ e\wedge\llbracket\eta=\check n\rrbracket
+                  \wedge\llbracket\eta\in\dot x\rrbracket\\
+ &=\bigvee_{n<\omega}
+ e\wedge\llbracket\eta=\check n\rrbracket
+                  \wedge\llbracket\check n\in\dot x\rrbracket\\
+ &=\bigvee_{n<\omega}
+ e\wedge\llbracket\eta=\check n\rrbracket
+                  \wedge\llbracket\check n\in\check x\rrbracket\\
+ &=e\wedge\llbracket\eta\in\check x\rrbracket .
+\end{align*}
+W drugim i ostatnim kroku stosujemy
+podstawianie, a w trzecim równość dla
+wszystkich kanonicznych $n$.
+Boolowska ekstensjonalność daje
+$i(q)\le\llbracket\dot x=\check x\rrbracket$.
 Konstrukcja działa poniżej
 każdego $p$, więc zbiór
 warunków rozstrzygających
@@ -2106,45 +2684,64 @@ nowych podzbiorów $\omega$.
 
 W ten sam sposób wykażemy,
 że $\omega_1$ pozostaje
-nieprzeliczalna. Dla nazwy
-$\dot f$ funkcji
+nieprzeliczalna. Niech $\dot f$ będzie dowolną nazwą, a
+$p$ warunkiem takim, że
+$i(p)\le\llbracket\dot f
+                \text{ jest funkcją }\check\omega\to\check{\omega_1}
+                \rrbracket$.
+Dla każdego $n<\omega$ definiujemy zbiory
+wartości $a_{n,\xi}=
+\llbracket\dot f(\check n)=\check\xi\rrbracket$,
+$\xi<\omega_1$. Z całkowitości i ograniczonego
+kwantyfikatora (Lemat~\ref{lem:boolean35-bounded})
+wynika $i(p)\le\bigvee_{\xi<\omega_1}a_{n,\xi}$.
+Dla dowolnego $r\le p$ rozdzielność pozwala
+wybrać $\xi<\omega_1$ z $i(r)\wedge a_{n,\xi}>0$.
+Wzmacniamy $r$ do warunku $s$ z
+$0<i(s)\le a_{n,\xi}$, używając
+gęstości obrazów i zgodności warunków.
+Ustalamy dobry porządek pojęcia wymuszania
+oraz używamy zwykłego porządku liczby
+porządkowej $\omega_1$. Rekurencja względem
+$n\in\omega$, każdorazowo wybierająca
+najmniejszy dopuszczalny warunek i jego
+najmniejszą dopuszczalną wartość $\xi_n$,
+daje malejący ciąg warunków $p_n$
+zaczynający się od $p$.
+Z przeliczalnej domkniętości otrzymujemy
+$q\le p_n$ dla wszystkich $n$.
+Zastępowanie w uniwersum wyjściowym daje
+funkcję $g:\omega\to\omega_1$, $g(n)=\xi_n$.
+Zatem dla każdego $n$ zachodzi
+$i(q)\le\llbracket\dot f(\check n)=\check{g(n)}\rrbracket$.
+Nazwa kanoniczna $\check g$ jest funkcją
 $\check\omega\to\check{\omega_1}$
-wartości na każdej
-$\check n$ można na
-każdym fragmencie, na którym
-$\dot f$ jest funkcją,
-przedstawić przez nazwy
-$\dot v_n$ na mocy pełności.
-Ponieważ
-\[
- \llbracket\dot v_n
-       \in\check{\omega_1}\rrbracket
- =\bigvee_{\xi<\omega_1}
-   \llbracket\dot v_n
-           =\check\xi\rrbracket,
-\]
-każdy warunek wymuszający
-funkcjonalność można wzmocnić
-do warunku rozstrzygającego
-$\dot v_n=\check\xi$
-dla pewnego $\xi<\omega_1$.
-Wykonujemy to kolejno dla
-$n\in\omega$ i wybieramy
-wspólne wzmocnienie $q$
-przez przeliczalną domkniętość.
-Otrzymujemy starą funkcję
-$g:\omega\to\omega_1$,
-taką że
-\[
- i(q)\le\llbracket
-        \dot f=\check g\rrbracket.
-\]
-Żadna taka $g$ nie jest
-surjekcją na $\omega_1$;
-zatem żaden warunek
-nie może wymusić, że
-$\omega_1$ staje się
-przeliczalna.
+z wartością $1$ (własność funkcji i jej
+dziedziny/codziedziny jest ograniczona).
+Lemat~\ref{lem:boolean35-bounded}
+oznacza, że na fragmencie $i(q)$
+obie funkcje mają tę samą dziedzinę i
+dla każdego jej elementu tę samą wartość.
+Z ekstensjonalności grafów wynika
+$i(q)\le\llbracket\dot f=\check g\rrbracket$.
+
+Jeżeli $i(p)$ wymuszał także surjektywność,
+to na fragmencie $i(q)>0$ stara funkcja
+$\check g$ byłaby surjekcją na
+$\check{\omega_1}$. Jest to niemożliwe:
+w uniwersum wyjściowym $g$ nie jest
+surjekcją, a negacja surjektywności
+funkcji między ustalonymi zbiorami
+jest ograniczona i zachowuje wartość $1$
+dla nazw kanonicznych.
+Zatem nie istnieje niezerowy fragment
+wymuszający taką surjekcję: każdy
+niezerowy element algebry ma niezerowy
+obraz pewnego warunku poniżej siebie.
+Lemat o pełności świadków lub definicja
+egzystencji wyklucza dodatnią wartość
+zdania o istnieniu surjekcji
+$\check\omega\to\check{\omega_1}$.
 
 Wreszcie zbiory warunków
 określonych na ustalonej
@@ -2172,13 +2769,51 @@ równy $1$. Dla każdego
 $\eta<\lambda$ również
 $\bigvee_{\xi<\omega_1}
  d_{\xi,\eta}=1$.
-Nazwa grafu o współczynnikach
-$d_{\xi,\eta}$ przy parach
-$(\check\xi,\check\eta)$
-jest zatem nazwą
-funkcji całkowitej
-$\check{\omega_1}\to\check\lambda$,
-która jest surjekcją
+Rozłączność w ustalonym wierszu wynika
+z niezgodności warunków przypisujących
+różne wartości na tej samej współrzędnej
+i rozdzielności dowolnych kresów.
+Równości kresów z $1$ wynikają z gęstości
+odnośnych zbiorów warunków i kryterium
+gęstości w Lemacie~\ref{lem:boolean35-poset-truth}.
+
+Tworzymy nazwę $J$ grafu o współczynnikach
+$d_{\xi,\eta}$ przy nazwach par
+$\langle\check\xi,\check\eta\rangle_{\mathbb B}$
+dla $\xi<\omega_1,\eta<\lambda$.
+Dzięki kanoniczności i równości par
+dla dowolnych nazw $u,v$ mamy
+\[
+ \llbracket\langle u,v\rangle_{\mathbb B}\in J\rrbracket
+ =\bigvee_{\xi<\omega_1}\bigvee_{\eta<\lambda}
+    d_{\xi,\eta}\wedge\llbracket u=\check\xi\rrbracket
+               \wedge\llbracket v=\check\eta\rrbracket.
+\]
+Kres po wszystkich nazwach $v$ jest równy
+$\bigvee_{\xi<\omega_1}\llbracket u=\check\xi\rrbracket$
+(dla każdego $\xi,\eta$ w szczególności
+można wybrać $v=\check\eta$, a kres po $\eta$
+w każdym wierszu jest $1$).
+Oznacza to całkowitość na $\check{\omega_1}$.
+Dla jednoznaczności drugiej współrzędnej
+rozpisujemy przecięcie dwóch wartości
+przynależności par o tym samym $u$.
+Składniki dla różnych $\xi$ są zerowe
+przez niesprzeczność równych kanonicznych
+pierwszych współrzędnych; dla tej samej $\xi$
+i różnych $\eta,\eta'$ są zerowe przez
+$d_{\xi,\eta}\wedge d_{\xi,\eta'}=0$.
+W pozostałym przypadku oba argumenty
+$v,v'$ są na fragmencie równe tej samej
+$\check\eta$, więc wartość fragmentu
+nie przekracza $\llbracket v=v'\rrbracket$.
+Otrzymujemy funkcjonalność z wartością $1$.
+Kres po wszystkich $u$ dla ustalonego $v$
+jest analogicznie równy
+$\bigvee_{\eta<\lambda}\llbracket v=\check\eta\rrbracket$
+dzięki kolumnowym równościom kresów z $1$.
+To dowodzi, że $J$ jest surjekcją
+$\check{\omega_1}\to\check\lambda$
 z wartością $1$.
 
 Pozostaje wskazać, że
@@ -2193,9 +2828,45 @@ $\alpha<\omega_1$,
 a takie liczby porządkowe
 pozostają przeliczalne
 za sprawą starych bijekcji.
-Brak nowych podzbiorów
-$\omega$ i zachowanie
-$\omega_1$ pokazują
+Precyzyjnie, stara funkcja
+$b_\alpha:\omega\twoheadrightarrow\alpha$
+dla niezerowych $\alpha<\omega_1$,
+która istnieje dla przeliczalnych
+nieskończonych $\alpha$ (dla skończonych
+również istnieje, o ile $\alpha>0$),
+ma nazwę kanoniczną będącą taką surjekcją
+z wartością $1$ dzięki
+Lematowi~\ref{lem:boolean35-check-delta0}.
+Przypadek $\alpha=0$ jest oczywisty.
+Z kwantyfikatorem ograniczonym do
+$\check{\omega_1}$ i brakiem surjekcji
+z $\check\omega$ na $\check{\omega_1}$
+wynika, że $\check{\omega_1}$ jest wewnętrzną
+liczbą $\omega_1$ z wartością $1$.
+
+Z dowiedzionego braku nowych podzbiorów
+$\omega$ mamy
+$\llbracket\Pi_{\check\omega}
+               =\check{\mathcal P(\omega)}\rrbracket=1$,
+z ekstensjonalności i równości wartości
+przynależności dla dowolnej nazwy
+$\dot x$. W uniwersum wyjściowym wybieramy
+bijekcję $h:\lambda\to\mathcal P(\omega)$.
+Lemat~\ref{lem:boolean35-check-delta0}
+daje, że $\check h$ jest bijekcją
+$\check\lambda\to\check{\mathcal P(\omega)}$
+z wartością $1$: warunki określające graf,
+całkowitość, różnowartościowość i surjektywność
+wyrażają się przez kwantyfikatory
+ograniczone do tych trzech zbiorów.
+Złożenie skonstruowanej wcześniej surjekcji
+$\check{\omega_1}\to\check\lambda$ z $\check h$
+jest surjekcją z $\check{\omega_1}$ do
+$\Pi_{\check\omega}$ z wartością $1$.
+Stąd w uniwersum boolowskim
+$2^{\aleph_0}\le\aleph_1$ z wartością $1$.
+Nierówność odwrotna wynika z twierdzenia
+Cantora i ZFC. Razem dają
 $\llbracket\mathrm{CH}
 \rrbracket_{\mathbb B_{\mathrm H}}=1$.
 
@@ -2206,7 +2877,7 @@ konstruują skończone lub
 przeliczalne ciągi
 \emph{wewnątrz ZFC}.
 Własność wartości $1$ jest
-więc formalizowalnym
+więc dowiedzionym w ZFC
 twierdzeniem pierwszego rzędu
 o każdym z dwóch wskazanych
 parametrów, także gdy
