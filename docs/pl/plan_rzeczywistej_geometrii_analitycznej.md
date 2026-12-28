@@ -1,0 +1,63 @@
+# RGA — rzeczywista geometria analityczna
+
+Zakres zatwierdzony w rozmowie 27–28 XII 2026: 30 rozdziałów, docelowo samodzielny tom, orientacyjnie 300–400 stron (objętość wynika z materiału, nie zastępuje kryterium kompletności). RGA dotyczy lokalnej i globalnej geometrii zbiorów rzeczywiście analitycznych i oswojonych, nie klasycznej geometrii współrzędnych płaszczyzny.
+
+## Granice własności i zależności
+AM2-24: szeregi zbieżne, różniczkowanie, działania, twierdzenia o identyczności, odwrotne i o funkcji uwikłanej, zera i miara — odsyłać do pełnych dowodów. DG-01/15/16: rozmaitości gładkie, twierdzenia o rzędzie, transwersalność i zanurzenia — RGA ustala wersje analityczne i różnice regularności. AZ1-09: holomorficzność i szeregi Taylora; AG-09: zespolone lokalne pierścienie i przygotowanie Weierstrassa; AP: algebra lokalna i noetherowskość; MOD-32: eliminacja kwantyfikatorów w ciałach rzeczywiście domkniętych, twierdzenie Tarskiego–Seidenberga — nie powielać tych dowodów. AG-05: algebraiczne rozdmuchania, transformaty i modele krzywych — tu rzeczywiste włókna, kontrprzykłady i analityczne rozdmuchania. GT/AT: podstawy topologii i triangulacje, GMT/GMET: wymiary, stożki metryczne i miary; RGA rozwija specjalne własności zbiorów analitycznych, subanalitycznych i definiowalnych. W szczególności nie utożsamiać wymiaru rzeczywistego zbioru zer z wymiarem pierścienia ilorazowego.
+
+Podstawowe źródła do dokładnego przypięcia przy każdym użyciu twierdzenia głębokiego: Bierstone–Milman, *Semianalytic and subanalytic sets*; Bochnak–Coste–Roy, *Real Algebraic Geometry*; van den Dries–Miller, *Geometric Categories and O-Minimal Structures*. Każde twierdzenie zewnętrzne ma mieć precyzyjnie rozliczone hipotezy, wersję, numer i stronę (lub sekcję); jasna granica dowodu własnego. Wyniki podstawowe i ich zastosowania z pełnymi dowodami. Nie kończyć rozdziału na samych definicjach ani zastępować planowanej teorii katalogiem cytatów.
+
+## I. Geometria lokalna i algebra analityczna
+| ID | Rozdział | Kryterium pokrycia |
+|---|---|---|
+| RGA-01 | Rozmaitości i odwzorowania rzeczywiście analityczne | atlasy, struktura gładka, podrozmaitości i rząd, kiełki, lokalne przedłużenia zespolone i rzeczywista struktura; przykłady braku analitycznej funkcji odcięcia |
+| RGA-02 | Pierścienie kiełków i twierdzenia Weierstrassa | zbieżne szeregi, pierścień lokalny, dzielenie i przygotowanie w wersji rzeczywistej, noetherowskość, kontrast z formalnymi i gładkimi |
+| RGA-03 | Zbiory i przestrzenie analityczne | lokalne ideały, snop strukturalny, redukcja, morfizmy, różnica między zbiorem a przestrzenią z nilpotentami |
+| RGA-04 | Rzeczywiste twierdzenie o zerach | ideał znikania, rzeczywisty radykał, lokalne warunki twierdzenia, przykłady x²+y² i sum kwadratów, porównanie algebraiczne |
+| RGA-05 | Wymiar, punkty regularne i składowe lokalne | definicje i kryteria, miejsca regularne i osobliwe, wymiar rzeczywisty vs algebra lokalna, rozkłady lokalne |
+| RGA-06 | Kompleksyfikacja zbiorów i kiełków | minimalny zespolony kiełek, sprzężenie, dobór ideału, rzeczywisty ślad, niejednoznaczność złych równań |
+| RGA-07 | Koherencja i niekoherencja | relacje, snopy koherentne, przypadki koherentne, parasol Whitneya i kontrast z teorią zespoloną |
+
+## II. Klasy zbiorów oswojonych
+| ID | Rozdział | Kryterium pokrycia |
+|---|---|---|
+| RGA-08 | Zbiory semialgebraiczne | domknięcie operacji i projekcji przez MOD-32, wymiar, składowe, odwzorowania, przykłady |
+| RGA-09 | Funkcje i rozmaitości Nasha | równoważne opisy lokalne i globalne z właściwymi hipotezami, algebraiczność funkcji, przykłady i aproksymacja w odpowiednim zakresie |
+| RGA-10 | Zbiory semianalityczne | lokalne postacie boolowskie, domknięcie i wnętrze, składowe w otoczeniu, przykłady rozróżniające klasy |
+| RGA-11 | Zbiory subanalityczne | lokalnie właściwe rzuty, obrazy właściwe, rachunek zbiorów i odwzorowań, konieczność względnej zwartości |
+| RGA-12 | Twierdzenie Gabrielova o dopełnieniu | twierdzenie Gabrielova i konsekwencje; jawne rozróżnienie semianalityczności i subanalityczności, przykład niesemianalityczny |
+| RGA-13 | Stożki styczne i geometria radialna | granice siecznych, modele algebraiczne i analityczne, stożek metryczny vs algebraiczny, wymiar i kierunki |
+| RGA-14 | Lematy wyboru krzywej i szeregi Puiseux | wybór krzywej analitycznej dla odpowiednich klas, parametryzacje, jeden wymiar, przykłady |
+
+## III. Stratyfikacje i topologia
+| ID | Rozdział | Kryterium pokrycia |
+|---|---|---|
+| RGA-15 | Stratyfikacje analityczne | lokalna skończoność, warunek brzegu, zgodność z rodzinami podzbiorów, konstrukcje i wymiar |
+| RGA-16 | Warunki Whitneya | warunki (a),(b), relacje, kontrprzykłady, istnienie stratyfikacji |
+| RGA-17 | Odwzorowania stratyfikowane i warunek Thoma | warunek a_f, pola kontrolowane, lematy izotopii z poprawnym zakresem właściwości |
+| RGA-18 | Lokalna struktura stożkowa i łącze | lokalna trywializacja radialna, niezależność małej sfery, topologiczna lokalność i granice Lipschitza |
+| RGA-19 | Triangulacja subanalityczna | zgodność z rodzinami, lokalna skończoność, wersje zwarte, konsekwencje topologiczne i ograniczenia regularności |
+| RGA-20 | Trywialność Hardta | skończone rozłożenie przestrzeni parametrów (globalnie oswojone), włókna, zgodność z podzbiorami, kontrast lokalnej właściwości |
+
+## IV. Rozwiązywanie osobliwości i nierówności
+| ID | Rozdział | Kryterium pokrycia |
+|---|---|---|
+| RGA-21 | Rzeczywiste rozdmuchania analityczne | mapy, centra gładkie, włókna rzutowe, transformaty, właściwość, kontrast z rozdmuchaniem zorientowanym |
+| RGA-22 | Rozwiązywanie osobliwości krzywych i powierzchni | konkretne obliczenia rzeczywiste, rozdzielanie gałęzi, wielokrotności, normalizacja i modele powierzchni |
+| RGA-23 | Rozwiązywanie osobliwości i principalizacja | normalne skrzyżowania, właściwe wersje twierdzeń, rozdmuchania ideałów, odróżnić od redukcji przestrzeni |
+| RGA-24 | Uniformizacja i rektylinearyzacja | właściwe obrazy rozmaitości, lokalne skończone modele, znaki i kwadranty, parametry, zastosowania |
+| RGA-25 | Nierówności Łojasiewicza | lokalna odległość do zbioru zer, wersje porównawcze, zwarty zakres, wykładniki, przykłady ostre |
+| RGA-26 | Nierówność gradientowa i trajektorie | postać gradientowa, skończona długość i zbieżność przy założeniach, kontrprzykłady bez analityczności |
+
+## V. Geometria globalnie subanalityczna i definiowalna
+| ID | Rozdział | Kryterium pokrycia |
+|---|---|---|
+| RGA-27 | Struktura R_an i o-minimalność | globalna subanalityczność, definiowalność, własności R_an, przykłady na nieskończoności |
+| RGA-28 | Rozkład na komórki, monotoniczność i wymiar | pełne konsekwencje, włókna, ciągłość fragmentami, skończoność topologiczna |
+| RGA-29 | Geometria metryczna zbiorów oswojonych | metryka wewnętrzna i zewnętrzna, normalne zanurzenie Lipschitzowskie, stożki i deformacje, przykłady nierównoważności |
+| RGA-30 | Funkcje analityczne wzdłuż łuków | definicja, przykłady nieciągłości/nieanalityczności z właściwym zakresem, oswojone modele, rektylinearyzacja i zastosowania |
+
+## Przebieg i przydział
+Właściciel RGA-owner (ten proces), zakres wyłącznie `drafts/pl/real_analytic_geometry`, plan i `audits/real_analytic_geometry`. Najpierw przygotowanie, audyt naprawczy, wspólny E3/DG-01, jeden wspólny S3/R3 z jednostkowym pokryciem, lokalny odbiór techniczny i scalenie po odbiorze centralnym. Nie aktywować pustych rozdziałów. Pełny tom PDF dopiero po przyjęciu całości, bez częściowych PDF w rozmowie. Na dzień 28 XII: RGA-01 rozpoczęty, RGA-02–30 zaplanowane, brak formalnego odbioru.
+
+RGA-01: przygotowany szkic (blob `95df561aa54ee55db07d1e6f626fe2b5888d61f1`), [raport](../../audits/real_analytic_geometry/2026-12-28-RGA-01-przygotowanie.md). Następny etap: audyt naprawczy, nie formalny PASS.
