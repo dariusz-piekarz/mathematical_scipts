@@ -426,7 +426,7 @@ def route(before,after,changed,*,rtpc_validation_unchanged=False,alias_delta=Non
                 if p=='catalog/distribution_harmonic_split_plan.json' else {'functional_analysis'})
             reasons[p]='pdf_toc_validation_input'
         elif (p in {f'tools/tests/test_logic_and_set_theory_ch{n:02d}.py' for n in range(16,23)}
-              or p == 'tools/tests/test_metamathematics_ch23_24.py'):
+              or p in {'tools/tests/test_metamathematics_ch23_24.py', 'tools/tests/test_metamathematics_ch25.py','tools/tests/test_metamathematics_ch26.py','tools/tests/test_metamathematics_ch27.py'}):
             # These legacy filenames 16–22 and current MMT tests exercise
             # active MMT chapters, not the LST book.
             reference_test_books |= all_books & {'metamathematics'}

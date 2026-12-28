@@ -141,7 +141,7 @@ class TestLogic18AuditIIOnIII(unittest.TestCase):
         self.assertEqual(len(set(own_labels)), 13)
         all_labels = set(own_labels) | set(re.findall(r'\\label\{([^}]+)\}', PREV))
         refs = re.findall(r'\\(?:ref|eqref|autoref)\{([^}]+)\}', SOURCE)
-        self.assertEqual(len(refs), 31)
+        self.assertEqual(len(refs), 32)
         self.assertIn('ch:derivability-proof', FORWARD_LABELS)
         self.assertIn('ch:derivability-proof', refs)
         self.assertEqual(set(refs) - all_labels, {'ch:derivability-proof'})
@@ -231,7 +231,7 @@ class TestLogic18AuditIII(unittest.TestCase):
         self.assertEqual(len(labels),13)
         self.assertEqual(len(set(labels)),13)
         refs=re.findall(r'\\(?:ref|eqref|autoref)\{([^}]+)\}',S)
-        self.assertEqual(len(refs),31)
+        self.assertEqual(len(refs),32)
         self.assertEqual(set(refs)-set(labels)-set(re.findall(r'\\label\{([^}]+)\}',P)), {'ch:derivability-proof'})
         self.assertIn('ch:derivability-proof', FORWARD_LABELS)
         stack=[]

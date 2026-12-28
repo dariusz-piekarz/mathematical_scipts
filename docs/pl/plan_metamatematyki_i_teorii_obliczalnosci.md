@@ -56,3 +56,11 @@ MMT-17: [odbiór źródłowy](../../audits/metamathematics/2026-12-28-MMT-17.md)
 MMT-23: [odbiór źródłowy](../../audits/metamathematics/2026-12-28-MMT-23.md), blob 62bc072f96eb80fa1e6af81e5929685bc480b8bf; pełna rekonstrukcja obu symulacji i pięciu dowodów, w szczególności Rice, zupełność H/K i redukcje Turinga. 4/4 dedykowanych regresji, 5/5 integracji. Kolejny MMT-24 — rachunek lambda.
 
 MMT-24: [odbiór źródłowy](../../audits/metamathematics/2026-12-28-MMT-24.md), blob eab4510f9516fe12879f8cdc0036011091a1d9c8. Szczegółowe podstawienia, Church–Rosser, ważony dowód normalizacji, selekcja gałęzi i pełna symulacja programów w rachunku lambda. 11 dowodów, 6 przykładów, 6/6 dedykowanych regresji, 5/5 integracji. Kolejny MMT-25 — twierdzenia Kleene'ego.
+
+MMT-25: [audyt źródłowy](../../audits/metamathematics/2026-12-28-MMT-25.md), blob 8adac4de64757ac69e8c2fa2c6739a50a23d6d80. Osiem dowodów, pięć przykładów; pełny test śladu Kleene, p.r. kompilacja s-m-n, rekursja i wersja parametryczna. 6/6 dedykowanych regresji; integracja+MMT 21/21. Pierwszy batch 16/17/23/24 CI 11/11 PASS (w tym MMT 52385243248); nie jest to finalny PDF. Następny MMT-18.
+
+MMT-18: [audyt źródłowy](../../audits/metamathematics/2026-12-28-MMT-18.md), blob dc83223bf142ccd537af54aaeeed30cce6c8891d, siedem dowodów i cztery przykłady. Jawne formuły instrukcji, dowody PA i Q rozdzielone, krok po kroku reprezentowalność, dodatkowe warunki niestandardowych świadków, predykat dowodu i diagonalizacja. 17/17 lokalnych regresji. Następny MMT-26.
+
+MMT-26: [audyt źródłowy](../../audits/metamathematics/2026-12-28-MMT-26.md), blob f0e34cf02a8c5f5b51b9c1f28356c89d20176086, 14 dowodów, 2 przykłady, pełne rozpisanie domknięć, kwantyfikacji ograniczonej, uniwersalności/ścisłości, klasyfikacji TOT/FIN/INF/EQ. 7/7 dedykowanych regresji, 28/28 integracji i nowych kontroli. Kolejny MMT-27.
+
+MMT-27: [audyt źródłowy](../../audits/metamathematics/2026-12-28-MMT-27.md), blob 79e5158ec1101b3d8839318c15a86c6816c2b72b. 7 dowodów, 3 przykłady, szczegółowy przekład do języka relacyjnego, redukcje i kontrola przypadków. 6/6 dedykowanych regresji, 34/34 testów MMT i integracji. Kolejny MMT-19.
