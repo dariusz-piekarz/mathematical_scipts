@@ -10,3 +10,6 @@ Pełny odczyt 7/7 własnych dowodów: mała derywacja (także silniejszy warunek
 
 ## S3/R3
 Pełne jednostki i tekst ciągły odczytano: dziedziny wartościowań i funkcji ψ, nietrywialność, niezerowe mianowniki, reprezentanci kiełków i progi, porównania granic rozszerzonych, hipotezy o R, rozróżnienie dokładnej całki i asymptotycznej. 7 dowodów własnych, 2 przykłady, 14 etykiet, 15/15 odsyłaczy rozwiązywalnych na dokładnych źródłach, 0 standardów notacji. Szkic nieaktywny, odbiór techniczny po pełnym zakresie.
+
+## Rewalidacja delty DA-24
+Kandydat po korekcie definicji: de0d83c07e9cc826e0afe52d29b71a8f4d53f0ce. W ADH §4.4 (Lemat 4.4.2, definicja bezpośrednio po nim) mała derywacja zachowuje ideał maksymalny, nie tylko pierścień wartościowania. Rozróżniono małą i bardzo małą derywację; DA-24 zawiera dowód implikacji, kontrprzykład dla odwrócenia oraz twierdzenie o ciągłości. Dotychczasowy dowód DA-22 o pochodnych ograniczonych funkcji wykazuje silniejszy warunek, więc pozostałe dowody i przykłady nie zmieniły się.
