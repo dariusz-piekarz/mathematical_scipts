@@ -416,3 +416,8 @@ DA-19 — ograniczone przekazanie do AP-12 zatwierdzone przez użytkownika, comm
 
 
 DA — [odbiór migracji AP-12, partia 07](../../audits/commutative_algebra/2026-12-13-AP-12-formal-local-acceptance-07.md): CI 49153094196 PASS, PDF 195 stron; wizualnie DA-02/10/19, spis treści i okładka odebrane; resolver 49152069514 PASS. Formalne rozliczenie aktualnych blobów DA-02/10/19, historia odbiorów zachowana, brak powtórzenia matematyki. Scalenie PR #44 po aktualnych bramkach, pozostałe przydziały bez zmian.
+
+## Rozbudowa asymptotyczna — decyzja użytkownika 28.12.2026
+DA-owner; uzgodniony zakres DA-20–27: uporządkowane ciała z wartościowaniem, ciała Hardiego, derywacje i twierdzenia Rosenlichta oraz całkowanie asymptotyczne, ciała i pary asymptotyczne, różniczkowe ciała z wartościowaniem i różniczkowa własność Hensela, H-ciała i domknięcia Liouville’a, szeregi Hahna i transszeregi, równania różniczkowe i teoria modeli. Bez dublowania DA-01–19, AP-15, AM1-03/04, MOD-32 i RGA. Pełny odbiór po przygotowaniu zakresu, technika ograniczona do DA i niezbędnych AUX. Następnie osobny GOM, nie rozbudowa DA.
+
+DA-20: [audyt źródłowy](../../audits/differential_algebra/2026-12-28-DA-20-wartosciowania-wypukle.md), szkic `drafts/pl/differential_algebra/20-uporzadkowane-ciala-z-wartosciowaniem.tex` blob `9deafb0cc276a490d3605112b82f8e3e912ad094`, 11 dowodów, 2 przykłady, 4/4 lokalnych kontroli rachunkowych/strukturalnych; nieaktywny kandydat czekający na wspólną aktywację i PDF. Następny DA-21 — ciała Hardiego.
