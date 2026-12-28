@@ -102,6 +102,9 @@ def lint() -> tuple[int, int]:
     assert r"$K_1\supseteq K_2\supseteq\cdots$" in src
     assert r"\label{def:topog-baire-lokalna-zwartosc}" not in src
     assert r"\label{thm:topog-baire-lokalnie-zwarte}" not in src
+    assert r"GT-07::thm:topog-zwartosc-odcinek" in src
+    assert r"GT-07::thm:topog-weaker-compactness" in src
+    assert r"q_n=10^{-n}\lfloor 10^n\sqrt2\rfloor" in src
     assert r"$\Q$ jest pierwszej kategorii w sobie" in src
     assert not re.search(r"\b(?:sekwencj\w*|tensorowanie|zwartościowani\w*)\b", src, re.I)
     assert not re.search(r"\b(?:pierwszoprzeliczaln\w*|drugoprzeliczaln\w*)\b", src, re.I)
