@@ -48,7 +48,7 @@ jobs:
           latexmk -pdf -interaction=nonstopmode -halt-on-error "-outdir=$out" real_analytic_geometry.tex
           expected=$(python -c 'import json; d=json.load(open("../../catalog/books.json")); print(len(next(b for b in d["books"] if b["id"]=="real_analytic_geometry")["chapters"]))')
           test "$(grep -F -c '\contentsline {chapter}' "$out/real_analytic_geometry.toc")" -eq "$expected"
-          if grep -E 'undefined references|multiply defined|destination with the same identifier|Overfull \[[hv]box|Token not allowed in a PDF string' "$out/real_analytic_geometry.log"; then
+          if grep -aE 'undefined references|multiply defined|destination with the same identifier|Overfull \\[hv]box|Missing character|Token not allowed in a PDF string' "$out/real_analytic_geometry.log"; then
             exit 1
           fi
       - uses: actions/upload-artifact@v4
