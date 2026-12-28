@@ -77,3 +77,5 @@ RGA-02: audyt naprawczy, E3/DG-01 i R3/S3 na blobie `bedd6b90fbc471571dc5af4036c
 RGA-03: szkic przygotowawczy, blob `fac37c7fa277c5011a452c4206b09f716d4126cf`, [raport](../../audits/real_analytic_geometry/2026-12-28-RGA-03-przygotowanie.md). Dalej audyt naprawczy.
 
 RGA-03: audyt naprawczy, E3/DG-01 i R3/S3, blob `e22cd6d8c155d620a9f82411c417a09e2117bff0`, 12 dowodów, 6 przykładów, 25 jednostek i pełny kontekst. [Naprawczy](../../audits/real_analytic_geometry/2026-12-28-RGA-03-audyt-naprawczy.md), [E3/DG-01](../../audits/real_analytic_geometry/2026-12-28-RGA-03-E3-DG01.md), [DK01](../../audits/real_analytic_geometry/2026-12-28-RGA-03-DK01.md), [lokalny techniczny](../../audits/real_analytic_geometry/2026-12-28-RGA-03-odbior-techniczny-lokalny.md). Diagnostyczny resolver 29/29, PDF 31 stron RGA-01–03; centralne CI/PDF otwarte. Następnie RGA-04.
+
+RGA-04: szkic przygotowawczy, blob `1235304dccb11c081ea744de84174bbb0286d1c7`, [raport](../../audits/real_analytic_geometry/2026-12-28-RGA-04-przygotowanie.md). Zweryfikowany wynik zewnętrzny Rislera (tw. 4.1, s. 121–122), dowody własne algebry i konsekwencji. Dalej audyt naprawczy.
