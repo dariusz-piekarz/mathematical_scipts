@@ -18,8 +18,8 @@ class TestChapter30(unittest.TestCase):
         self.assertIn(r"\label{ch:determinacy}",TEXT)
 
     def test_environment_inventory_and_balance(self):
-        expected={"definicja":12,"przyklad":7,"twierdzenie":15,
-                  "lemat":12,"wniosek":4,"uwaga":15,"proof":29,
+        expected={"definicja":12,"przyklad":7,"twierdzenie":16,
+                  "lemat":12,"wniosek":4,"uwaga":16,"proof":30,
                   "figure":1,"tikzpicture":1}
         for env,count in expected.items():
             with self.subTest(env=env):
@@ -34,7 +34,7 @@ class TestChapter30(unittest.TestCase):
                 self.assertEqual(stack.pop(),env)
         self.assertFalse(stack)
         labels=re.findall(r"\\label\{([^}]+)\}",TEXT)
-        self.assertEqual(len(labels),60)
+        self.assertEqual(len(labels),61)
         self.assertEqual(len(set(labels)),len(labels))
 
     def test_all_references_resolve_in_existing_chapters(self):
@@ -42,7 +42,7 @@ class TestChapter30(unittest.TestCase):
         for path in logic_model_sources(DIR):
             labels.update(re.findall(r"\\label\{([^}]+)\}",path.read_text("utf8")))
         refs=re.findall(r"\\(?:ref|eqref|autoref)\{([^}]+)\}",TEXT)
-        self.assertEqual(len(refs),67)
+        self.assertEqual(len(refs),74)
         self.assertIn("thm:weak-choice-baire-dc", refs)
         self.assertEqual(set(refs)-labels,set())
 
@@ -114,6 +114,24 @@ class TestChapter30(unittest.TestCase):
         self.assertIn(r"\ref{thm:ad-measurability}",TEXT)
         self.assertIn(r"\ref{lem:ad-covering-game}",TEXT)
         self.assertIn(r"\label{lem:projective-same-reals}",TEXT)
+
+    def test_rational_quotient_cardinality_both_directions(self):
+        from fractions import Fraction as F
+        body=TEXT.split(r"\label{thm:ad-rational-quotient-cardinality}",1)[1].split(r"\end{proof}",1)[0]
+        for anchor in (r"p_b-p_{b'}\notin\Q",r"i:\R/\Q\to\R",r"f(x+q)=f(x)",
+                       r"G\subseteq x_0+\Q",r"\ref{lem:ad-meager-countable-union}",
+                       r"\ref{lem:ad-irrationals-homeomorphism}"):
+            self.assertIn(anchor,body)
+        # Finite regression for the rational interval separation estimate.
+        rationals=[F(0),F(1,2),F(-1,2),F(1),F(-1)]
+        centers=[F(1,12),F(3,12),F(5,12),F(6,12)]
+        excluded=rationals[:3]
+        minimum=min(abs(a-b-q) for a,b in itertools.permutations(centers,2) for q in excluded)
+        self.assertGreater(minimum,0)
+        e=minimum/4
+        for a,b in itertools.permutations(centers,2):
+            for q in excluded:
+                self.assertGreater(abs(a-b-q)-2*e,0)
 
     def test_wadge_continuity_and_semi_linearity(self):
         self.assertIn(r"\label{thm:pd-projective-wadge}",TEXT)
