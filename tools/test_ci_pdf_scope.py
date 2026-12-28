@@ -65,6 +65,15 @@ class PdfScopeTests(unittest.TestCase):
                    self.evidence('logic-and-set-theory-chapter'))
         self.assertFalse(r['required'])
 
+    def test_da_standalone_workflow_owner(self):
+        from ci_scope_router import catalog, route
+        root = Path(__file__).resolve().parents[1]
+        books = catalog(root)
+        result = route(books, books, ['.github/workflows/differential-algebra-book.yml'])
+        self.assertTrue(result['scope_resolved'])
+        self.assertEqual(result['books'], ['differential_algebra'])
+        self.assertEqual(result['compile_books'], ['differential_algebra'])
+
     def test_lst_standalone_workflow_owner(self):
         from ci_scope_router import catalog, route
         root = Path(__file__).resolve().parents[1]

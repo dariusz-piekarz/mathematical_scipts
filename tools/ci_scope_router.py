@@ -325,6 +325,8 @@ def route(before,after,changed,*,rtpc_validation_unchanged=False,alias_delta=Non
         paths['.github/workflows/logic-and-set-theory-book.yml']={'logic_and_set_theory'}
     if 'metamathematics' in all_books:
         paths['.github/workflows/metamathematics-book.yml']={'metamathematics'}
+    if 'differential_algebra' in all_books:
+        paths['.github/workflows/differential-algebra-book.yml']={'differential_algebra'}
     if 'real_analytic_geometry' in all_books:
         paths['.github/workflows/real-analytic-geometry-validation.yml']={'real_analytic_geometry'}
     if 'metric_geometry' in all_books:

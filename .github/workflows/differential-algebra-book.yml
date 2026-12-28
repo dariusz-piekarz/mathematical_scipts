@@ -1,0 +1,58 @@
+name: Differential algebra standalone book
+on:
+  push:
+    branches: [biblioteka-matematyczna-iteracja-6]
+    paths:
+      - 'chapters/pl/differential_algebra/**'
+      - 'books/pl/differential_algebra.tex'
+      - 'catalog/differential_algebra_manifest.json'
+      - 'audits/differential_algebra/da2*-regression.py'
+      - '.github/workflows/differential-algebra-book.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  da-pdf:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Validate manifest and DA source regression controls
+        run: |
+          python tools/generate_measure_manifests.py --book DA --check
+          for n in 20 21 22 23 24 25 26 27; do
+            cmp drafts/pl/differential_algebra/$n-*.tex chapters/pl/differential_algebra/$n-*.tex
+            python audits/differential_algebra/da$n-*-regression.py
+          done
+          python tools/check_terminology.py --paths chapters/pl/differential_algebra/*.tex
+      - name: Install TeX packages
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y --no-install-recommends latexmk lmodern texlive-latex-extra texlive-lang-polish texlive-fonts-recommended texlive-science
+      - name: Compile DA and indispensable cross-book AUX only
+        working-directory: books/pl
+        run: |
+          out="$RUNNER_TEMP/da"
+          mkdir -p "$out"
+          export TEXINPUTS="$out:"
+          for dependency in galois_theory abstract_algebra commutative_algebra category_theory; do
+            pdflatex -draftmode -interaction=nonstopmode -halt-on-error -file-line-error "-output-directory=$out" "$dependency.tex"
+            test -s "$out/$dependency.aux"
+            test ! -f "$out/$dependency.pdf"
+          done
+          latexmk -pdf -interaction=nonstopmode -halt-on-error -file-line-error "-outdir=$out" differential_algebra.tex
+          test -s "$out/differential_algebra.pdf"
+          test -s "$out/differential_algebra.log"
+          expected=$(python -c 'import json; d=json.load(open("../../catalog/books.json")); print(len(next(b for b in d["books"] if b["id"]=="differential_algebra")["chapters"]))')
+          test "$(grep -F -c '\contentsline {chapter}' "$out/differential_algebra.toc")" -eq "$expected"
+          if grep -aE 'undefined references|multiply defined|destination with the same identifier|Overfull \\[hv]box|Missing character|Token not allowed in a PDF string|LaTeX Warning: Reference .* undefined' "$out/differential_algebra.log"; then
+            exit 1
+          fi
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: DA-PDF
+          path: |
+            ${{ runner.temp }}/da/differential_algebra.*

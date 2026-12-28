@@ -10,3 +10,5 @@ Dwa autonomiczne przykłady, w tym stopień dominujący 2, stopień Newtona 1 dl
 
 ## S3/R3
 22 etykiety, 17/17 odsyłaczy, 9 dowodów, 2 przykłady, 0 naruszeń kontekstowego skanera standardów. Ustalono dziedziny wartościowania, predykaty Lambda/Omega, język eliminacji, zakres modelowego towarzysza, małą derywację, ograniczenie o-minimalności i rozróżnienie domkniętości w klasach różnych struktur. Nie utożsamiamy transszeregów z o-minimalną strukturą.
+
+DA-26 rewalidowany po czysto typograficznym przeniesieniu definicji szeregów e i ℓ do bloku matematycznego: d2cf4d303ac1e6eee7bfcefaeff6c0c98e9c5964. Wszystkie używane wyniki, etykiety, dowody i hipotezy są identyczne; w DA-27 nie jest potrzebna zmiana treści. DOI rozdz. 16 10.23943/princeton/9780691175423.003.0017 zweryfikowany u wydawcy (s. 678–711).

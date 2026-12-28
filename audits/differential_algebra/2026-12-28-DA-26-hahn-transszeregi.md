@@ -10,3 +10,5 @@ Kandydat 5ac37b1dbe61d24bb33c69d1d7259922b5f5ee1f. Zależności DA-20–25, szcz
 
 ## S3/R3
 16 etykiet, 16/16 odsyłaczy, 9 dowodów, 3 przykłady, 0 naruszeń kontekstowego skanera standardów. Sprawdzono wykładniki addytywnych grup, indeksowanie, formalną sumowalność, różnice między exp lokalną i globalną, wartościowania, granicę konstrukcji i terminologię. Odbiór techniczny po pełnym zakresie.
+
+Rewalidacja delty składu: d2cf4d303ac1e6eee7bfcefaeff6c0c98e9c5964. Dwie formalne definicje szeregów e i ℓ wyniesiono do jednej formuły wyśrodkowanej (przekroczenie szerokości w lokalnym składzie diagnostycznym). Treść matematyczna, etykiety, odsyłacze, dowody i przykłady nie zmieniają się.
