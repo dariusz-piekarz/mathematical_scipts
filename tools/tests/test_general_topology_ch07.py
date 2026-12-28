@@ -246,3 +246,21 @@ def main():
 
 if __name__=='__main__':
     main()
+
+# Finite shadow of the product-space obstruction: every finite subsequence
+# of the canonical sequence has a coordinate separating its even/odd indices.
+if __name__ == '__main__':
+    from itertools import combinations
+    for n in range(2, 8):
+        for k in range(2, n+1):
+            for indices in combinations(range(n), k):
+                A = set(indices[1::2])
+                assert [int(i in A) for i in indices] == [j % 2 for j in range(k)]
+    source = SRC.read_text(encoding='utf-8')
+    for label in ('def:topog-weaker-compactness', 'thm:topog-weaker-compactness',
+                  'ex:topog-compact-not-sequentially-compact',
+                  'ex:topog-omega1-countable-compactness', 'def:topog-pseudocompactness',
+                  'thm:topog-pseudocompactness', 'ex:topog-mad-pseudocompact',
+                  'def:topog-k-space', 'thm:topog-k-space-criteria'):
+        assert r'\label{' + label + '}' in source
+    print('PASS Ch. 07 extension: finite coordinate witnesses and labels')

@@ -551,3 +551,7 @@ pozostałych dowodów i inspekcji
 rysunków całego 190-stronicowego
 wydania. Testy strukturalne i CI
 nie zastępują tych kontroli.
+
+
+## 28 XII 2026 — ponowne otwarcie zakresu
+Po zakończeniu RRC i AMM rozpoczęto uzupełnianie TOP. Plan: [2026-12-28-TOP-plan-uzupelnien.md](../../audits/general_topology/2026-12-28-TOP-plan-uzupelnien.md). Pierwsza partia 06–07: [2026-12-28-TOP-06-07-uzupelnienia-ciagowosc-zwartosc.md](../../audits/general_topology/2026-12-28-TOP-06-07-uzupelnienia-ciagowosc-zwartosc.md). Historyczne audyty nie są automatycznie nowymi odbiorami na zmienionych źródłach.

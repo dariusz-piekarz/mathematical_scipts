@@ -240,3 +240,16 @@ assert eps_y - tail_y >= 0.40, (eps_y, tail_y)
 
 print(f'PASS Ch. 06: filter/closure/sequence cases={filter_cases}, map/filter cases={map_checks}, '
       f'local labels={len(labels)}, total labels={len(all_labels)}, refs={len(refs)}')
+
+# Finite witnesses for the diagonal arguments in the new continuity section;
+# the infinite topology assertions themselves require the written proofs.
+for n in range(1, 8):
+    thresholds = [[1 + (i + 2*j) % 5 for j in range(n)] for i in range(n)]
+    diagonal = [thresholds[i][i] + 1 for i in range(n)]
+    assert all(thresholds[i][i] < diagonal[i] for i in range(n))
+for label in ('def:topog-frechet-sequential', 'thm:topog-sequential-criteria',
+              'ex:topog-sequential-fan', 'ex:topog-arens-sequential',
+              'prop:topog-sequentialization', 'thm:topog-countable-tightness',
+              'ex:topog-arens-fort-tightness'):
+    assert label in labels
+print('PASS Ch. 06 extension: finite diagonal threshold witnesses and labels')
