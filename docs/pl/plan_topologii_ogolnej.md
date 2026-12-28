@@ -561,3 +561,7 @@ Druga partia 05, 08, 14–15, 17–20: [2026-12-28-TOP-05-08-14-15-17-20-uzupeln
 Trzecia partia TOP-23/24 oraz naprawy CI: [2026-12-28-TOP-23-24-wymiar-grtop-i-naprawa-CI.md](../../audits/general_topology/2026-12-28-TOP-23-24-wymiar-grtop-i-naprawa-CI.md). Zakres równości trzech wymiarów na razie zwarty metryzowalny; pełne audyty pozostają.
 
 Czwarta partia TOP-23: [2026-12-28-TOP-23-pelna-teoria-wymiaru-i-inwentarz-historyczny.md](../../audits/general_topology/2026-12-28-TOP-23-pelna-teoria-wymiaru-i-inwentarz-historyczny.md). Pełne twierdzenie o równości wymiarów ośrodkowych metryzowalnych wraz z dowodem opublikowane; rozpoczęto audyt na poziomie jednostek.
+
+
+## 28 XII 2026 — końcowy odbiór po uzupełnieniach
+26/26 rozdziałów, 366 dowodów, 144 przykłady, 27 rysunków, produkcyjny tom 222 stron. DG-01, E3, S3, R3 i globalny odbiór oraz CI/PDF zakończone. Raport [końcowy](../../audits/general_topology/2026-12-28-TOP-globalny-odbior-koncowy.md) rozlicza odpowiadające dokładnie źródła, każdy zakres i wcześniejsze audyty.
