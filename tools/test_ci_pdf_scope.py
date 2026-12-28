@@ -55,7 +55,7 @@ class PdfScopeTests(unittest.TestCase):
         self.assertEqual(result['books'], ['metamathematics'])
         self.assertEqual(result['compile_books'], ['metamathematics'])
         self.assertNotIn('metamathematics', PDF_WORKFLOW_BOOKS['logic-and-set-theory-chapter'])
-        for path in [f'tools/tests/test_logic_and_set_theory_ch{n:02d}.py' for n in range(16,23)] + ['tools/tests/test_metamathematics_ch23_24.py','tools/tests/test_metamathematics_ch25.py','tools/tests/test_metamathematics_ch26.py','tools/tests/test_metamathematics_ch27.py']:
+        for path in [f'tools/tests/test_logic_and_set_theory_ch{n:02d}.py' for n in range(16,23)] + ['tools/tests/test_metamathematics_ch23_24.py','tools/tests/test_metamathematics_ch25.py','tools/tests/test_metamathematics_ch26.py','tools/tests/test_metamathematics_ch27.py','tools/tests/test_metamathematics_ch28_29.py','tools/tests/test_metamathematics_ch30_31.py']:
             result = route(books, books, [path])
             self.assertTrue(result['scope_resolved'])
             self.assertEqual(result['books'], ['metamathematics'])

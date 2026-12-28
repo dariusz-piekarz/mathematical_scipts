@@ -72,3 +72,11 @@ MMT-20: [audyt źródłowy](../../audits/metamathematics/2026-12-28-MMT-20.md), 
 MMT-21: [audyt źródłowy](../../audits/metamathematics/2026-12-28-MMT-21.md), blob f6e7b276261bd74ec456a4a068cc8ec6b7dea1f6. Siedem dowodów, trzy przykłady, wewnętrzny dowód beta-append, pełne grafy p.r., certyfikowane modus ponens i kompilator dodatnich/ujemnych dowodów formuł ograniczonych, formalna Sigma_1-zupełność i HBL. 18/18 regresji, 29 odsyłaczy. Następny MMT-22.
 
 MMT-22: [audyt źródłowy](../../audits/metamathematics/2026-12-28-MMT-22.md), blob f42caef1ca36aca56835b93492b6e91479ee884c. Osiem dowodów, trzy przykłady, pełne rozpisanie D1/D2/D3, drugiego twierdzenia Gödla, równoważności G i Con, twierdzenia Löba, refleksji i niestandardowych świadków. 12/12 regresji, 34 odsyłacze. Kolejny MMT-28. Druga partia 25/18/26/27: CI 10/10 PASS (MMT 52387318775, canonical 52387319271).
+
+MMT-28: [audyt źródłowy](../../audits/metamathematics/2026-12-28-MMT-28.md), blob 0504a3e05d9840021d3b49d3d92d2fa8146115bf. 9 dowodów i 4 przykłady, krotności w LK/LJ, obie translacje ND, model termowy bez równości, podstawienie i rozwinięcie identyczności. 4/4 dedykowanych kontroli. Następny MMT-29.
+
+MMT-29: [audyt źródłowy](../../audits/metamathematics/2026-12-28-MMT-29.md), blob 40825a592711699102a3270bbf194bb5d5ad8859. 6 dowodów, 5 przykładów, multicut i oczyszczanie oznaczeń, pełne rozpisanie przesuwania i redukcji, miara leksykograficzna i operator nasycenia. 3/3 dedykowanych kontroli, 7/7 łącznie MMT28/29, 28/28 scope. Następny MMT-30.
+
+MMT-30: [audyt źródłowy](../../audits/metamathematics/2026-12-28-MMT-30.md), blob 1444eb17dbdd4581f77a8052e99b740330bb4b49. 8 dowodów i 4 przykłady, podstawienia, zachowanie konkluzji, podstawienie dziedziczne ze ściśle malejącą miarą oraz silna normalizacja fragmentu implikacyjno-koniunkcyjnego. 4/4 dedykowanych kontroli. Następny MMT-31.
+
+MMT-31: [audyt źródłowy](../../audits/metamathematics/2026-12-28-MMT-31.md), blob c9d9a8b4493e04b17a24451a01f9a8d5ac7e94fb. 10 dowodów, 8 przykładów, algorytmy i przekłady, typowanie zależne w ograniczonym zakresie, brak ogólnego operatora DNE. 4/4 dedykowanych kontroli, 8/8 w partii 30/31, 49/49 wszystkich dedykowanych kontroli z integracją, 28/28 scope. 16/16 rozdziałów po audytach źródłowych; pozostał odbiór globalny i techniczny.
