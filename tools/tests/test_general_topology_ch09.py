@@ -128,6 +128,8 @@ def lint():
     assert r'\input{../../chapters/pl/general_topology/09-aksjomaty-przeliczalnosci.tex}' in full
     assert r'\setcounter{chapter}{8}' in standalone
     assert r'\input{../../chapters/pl/general_topology/09-aksjomaty-przeliczalnosci.tex}' in standalone
+    assert r"$n\in\mathbb N$" in src
+    assert not re.search(r"\\N(?![A-Za-z])", src), "undefined natural-number shorthand"
     assert 'quasi-składow' not in src.lower()
     # Keep the final counterexample together and do not repeat
     # the metric equivalence in the figure and in its caption.

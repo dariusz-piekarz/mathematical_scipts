@@ -127,6 +127,16 @@ def source_integrity() -> tuple[int, int]:
     ):
         assert formula in text, formula
 
+    # A basic product condition can require different target values.
+    maps = {(a,b) for a in range(2) for b in range(2)}
+    subbasic = []
+    for k_mask in range(4):
+        for u_mask in range(4):
+            subbasic.append({f for f in maps if all(
+                not (k_mask & (1 << x)) or (u_mask & (1 << f[x]))
+                for x in range(2))})
+    assert all(len(s) != 1 for s in subbasic if (0,1) in s)
+    assert r"[\{a\},\{0\}]\cap[\{b\},\{1\}]" in text
     for label in ('def:topog-kification','thm:topog-kification-universal',
                   'lem:topog-kspace-compact-product','thm:topog-k-exponential',
                   'ex:topog-pointwise-not-compact-open'):
