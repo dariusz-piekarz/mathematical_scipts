@@ -1,0 +1,5 @@
+# GOM-01 — struktury o-minimalne
+
+Kandydat 3402ec605605e3e3f90da4b9fb2f90019f2aa84e. Źródło van den Dries, Tame Topology and O-Minimal Structures, Cambridge 1998, rozdz. 1, §§1–3, s.11–30 (zweryfikowane u wydawcy). Przejrzano rzeczywiste MOD-24/25/32, RGA-27/28, DA-27 i TOP: pierwszeństwo ma ogólna teoria struktur, nie kopiujemy R_an ani metryki.
+
+M/DG-01: 6 własnych dowodów: działania na zbiorach definiowalnych; równoważność opisu aksjomatycznego rodziny z relacyjnym językiem pierwszego rzędu, także zmienne powtarzające się i parametry; rachunek wykresów; skończona normalna postać i definiowalny brzeg; definiowalna zupełność bez domniemania dedekindowskiej; redukty i rozszerzenia definicyjne. Dwa przykłady, pełne rozumowanie dla automorfizmu Q nad parametrami i RCF (odsyłacz dokładny do MOD32) z nie-o-minimalnymi rozszerzeniami przez Z/sin. Nie wyprowadzamy jeszcze jednostajnej skończoności ani elementarnego zachowania o-minimalności. 3/3 diagnostyk skończonych; E3/S3/R3 z kontrolą typów, kwantyfikatorów, brak końców i parametrów, 0 naruszeń kontekstowego skanera. Rozdział nieaktywny do odbioru pełnego tomu.
