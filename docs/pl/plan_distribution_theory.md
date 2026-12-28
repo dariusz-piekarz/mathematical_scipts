@@ -182,3 +182,7 @@ Transformata Laplace'a dystrybucji o odpowiednim nośniku i wzroście, tłumieni
 ## Uzgodnione ograniczenia
 
 Dawny DT38 (Mellin/Hankel) włączony do DT24. Radon (dawny DT39) odłożony. Podstawy Fouriera pozostają w DT, szeregi i całki osobliwe w HA.
+
+
+## 28 XII 2026 — końcowy odbiór
+26/26 rozdziałów, 302 dowody, 125 przykładów, 533 jednostki R3/S3. Historyczny DG-01/E3 zachowany po lokalnych rewalidacjach §5.1; globalna spójność i CI/PDF PASS (265 stron). [Raport końcowy](../../audits/distribution_theory/2026-12-28-DT-globalny-odbior-koncowy.md). Statusy historyczne powyżej nie zastępują aktualnych blobów i wyników z tego raportu.
