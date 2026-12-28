@@ -13,3 +13,5 @@ Pełne jednostki i tekst ciągły odczytano: dziedziny wartościowań i funkcji 
 
 ## Rewalidacja delty DA-24
 Kandydat po korekcie definicji: de0d83c07e9cc826e0afe52d29b71a8f4d53f0ce. W ADH §4.4 (Lemat 4.4.2, definicja bezpośrednio po nim) mała derywacja zachowuje ideał maksymalny, nie tylko pierścień wartościowania. Rozróżniono małą i bardzo małą derywację; DA-24 zawiera dowód implikacji, kontrprzykład dla odwrócenia oraz twierdzenie o ciągłości. Dotychczasowy dowód DA-22 o pochodnych ograniczonych funkcji wykazuje silniejszy warunek, więc pozostałe dowody i przykłady nie zmieniły się.
+
+Rewalidacja delty składu PDF: 68d5be0aa07d7f2a50852123b7852813e3a048c2. Usunięto dwuwierszowe przejście do DA-23, które w produkcyjnym PDF (artefakt 18092859279) zajmowało samotną stronę 217. Wstęp DA-23 już zawierał tę samą informację; żadnych wyników, dowodów, przykładów, etykiet ani odsyłaczy nie zmieniono.
