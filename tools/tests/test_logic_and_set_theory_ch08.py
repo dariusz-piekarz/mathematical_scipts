@@ -113,6 +113,18 @@ class TestLogicAndSetTheoryChapter08(unittest.TestCase):
                                              surjective(f, m))
         self.assertEqual(checked, 22356)
 
+    def test_all_intersections_characterization(self):
+        for n in range(4):
+            for m in range(4):
+                for f in maps(n, m):
+                    nonempty_ok = all(
+                        image(f, s & u) == image(f, s) & image(f, u)
+                        for s in powerset(n) for u in powerset(n))
+                    empty_ok = image(f, range(n)) == set(range(m))
+                    self.assertEqual(nonempty_ok, injective(f))
+                    self.assertEqual(nonempty_ok and empty_ok,
+                                     injective(f) and surjective(f, m))
+
     def test_composition(self):
         checked = 0
         for n in range(4):
