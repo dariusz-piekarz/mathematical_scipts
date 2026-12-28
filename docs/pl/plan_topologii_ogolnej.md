@@ -559,3 +559,5 @@ Po zakończeniu RRC i AMM rozpoczęto uzupełnianie TOP. Plan: [2026-12-28-TOP-p
 Druga partia 05, 08, 14–15, 17–20: [2026-12-28-TOP-05-08-14-15-17-20-uzupelnienia.md](../../audits/general_topology/2026-12-28-TOP-05-08-14-15-17-20-uzupelnienia.md). Zakres rozszerzony o pełną teorię rozdzielania i mierzalności zbiorów analitycznych; dalsze uzupełnienia i odbiór oczekują.
 
 Trzecia partia TOP-23/24 oraz naprawy CI: [2026-12-28-TOP-23-24-wymiar-grtop-i-naprawa-CI.md](../../audits/general_topology/2026-12-28-TOP-23-24-wymiar-grtop-i-naprawa-CI.md). Zakres równości trzech wymiarów na razie zwarty metryzowalny; pełne audyty pozostają.
+
+Czwarta partia TOP-23: [2026-12-28-TOP-23-pelna-teoria-wymiaru-i-inwentarz-historyczny.md](../../audits/general_topology/2026-12-28-TOP-23-pelna-teoria-wymiaru-i-inwentarz-historyczny.md). Pełne twierdzenie o równości wymiarów ośrodkowych metryzowalnych wraz z dowodem opublikowane; rozpoczęto audyt na poziomie jednostek.

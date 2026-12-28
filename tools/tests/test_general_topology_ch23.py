@@ -209,6 +209,11 @@ def source_integration() -> tuple[int, int]:
         "thm:topog23-separable-zero",
         "lem:topog23-product-triangulation",
         "thm:topog23-compact-product-dim",
+        "lem:topog23-ind-hereditary",
+        "thm:topog23-dimension-compactification",
+        "lem:topog23-zero-sum",
+        "thm:topog23-three-dimensions-separable",
+        "cor:topog23-separable-product-dim",
     ):
         assert rf"\label{{{new_label}}}" in chapter, new_label
     assert "twierdzenia Brouwera" in chapter
