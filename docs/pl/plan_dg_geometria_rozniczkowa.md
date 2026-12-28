@@ -24,7 +24,7 @@
 
 [Pakiet DG-01–03](../../sources/pl/dg_td_split_2026_12_16/dg01_03/README.md): 120/120 etykiet historycznych, 52/52 zachowane dowody, 29/29 oryginalne rysunki, wszystkie 41 przykładów. Fragment przenoszony do TD-04 pozostaje odłożony. 0 zgłoszeń PASS formalnego. Audyty, CI/PDF i aktywacja otwarte. 
 
-Następnie: naprawczy odczyt DG-01 pozostałej części sekcji 9 (twierdzenie o rzędzie stałym), potem 10; DG-02 — ustalić kanoniczne definicje ograniczeń, podwiązek, ilorazów i wiązki normalnej z DG16 i rozliczyć zastosowania Grassmannianów z DG04. Bez ponawiania udokumentowanych odbiorów zgodnego zakresu; dla obecnych wejść DG01/DG02 rejestry wskazują E0 i oczekujący DG-01. Procedura: jeden audyt naprawczy, jeden E3/DG-01, jeden R3/S3, techniczny i przekazanie centralne. Brak formalnego awansu przed dowodami.
+Następnie: jeden wspólny merytoryczny odczyt E3/DG-01 całego kandydata DG-01, potem S3/R3 z DK-01 i odbiór techniczny; DG-02 — ustalić kanoniczne definicje ograniczeń, podwiązek, ilorazów i wiązki normalnej z DG16 i rozliczyć zastosowania Grassmannianów z DG04. Bez ponawiania udokumentowanych odbiorów zgodnego zakresu; dla obecnych wejść DG01/DG02 rejestry wskazują E0 i oczekujący DG-01. Procedura: jeden audyt naprawczy, jeden E3/DG-01, jeden R3/S3, techniczny i przekazanie centralne. Brak formalnego awansu przed dowodami.
 
 ## Odczyt naprawczy DG-01, partia 1 (28.12.2026)
 
@@ -41,3 +41,7 @@ Następnie: naprawczy odczyt DG-01 pozostałej części sekcji 9 (twierdzenie o 
 ## Odczyt naprawczy DG-01, partia 4 (28.12.2026)
 
 [Raport](../../sources/pl/dg_td_split_2026_12_16/dg01_03/DG-01-audyt-naprawczy-04.md): sekcja 8 i pierwsza część sekcji 9, 12 jednostek, 7 dowodów, 1 przykład w środowisku i 3 w tekście, 38 grup napraw. Blob `e20e1cb70c4e0eb3e1022276fc1020ceea4ed538`; 59/59 etykiet, 13/13 TikZ, 37/37 środowisk dowodów zachowane; sekcje 1–7, końcówka 9 i sekcja 10 identyczne. Łącznie 8/10 sekcji odczytu naprawczego oraz część sekcji 9. 81 pomocniczych kontroli numerycznych bez rozbieżności ponad tolerancję. Formalne bramki otwarte. Następnie twierdzenie o rzędzie stałym, potem 10. Bez zmian w DG4/TD4.
+
+## Odczyt naprawczy DG-01, partia 5 (28.12.2026)
+
+[Raport](../../sources/pl/dg_td_split_2026_12_16/dg01_03/DG-01-audyt-naprawczy-05.md): pozostała część sekcji 9 i cała sekcja 10, 18 jednostek, 11 dowodów, 4 przykłady, 64 grup napraw. Blob `678badbe19388833de4aaee47f05a91931795a27`; 59/59 etykiet, 13/13 TikZ, 37/37 środowisk dowodów zachowane; sekcje 1–8 i pierwsza część 9 identyczne. Łącznie 10/10 sekcji odczytu naprawczego i 243 grupy napraw. 185 pomocniczych kontroli numerycznych bez rozbieżności ponad tolerancję. Formalne bramki otwarte. Następnie jeden wspólny E3/DG-01 aktualnego kandydata, potem S3/R3 z DK-01. Bez zmian w DG4/TD4.
