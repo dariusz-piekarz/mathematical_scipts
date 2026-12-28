@@ -44,8 +44,8 @@ class TestLargeCardinalsChapter37(unittest.TestCase):
 
     def test_environment_inventory_and_reference_integrity(self):
         expected = {
-            "definicja": 7, "lemat": 4, "twierdzenie": 7,
-            "wniosek": 1, "uwaga": 5, "przyklad": 1, "proof": 12,
+            "definicja": 7, "lemat": 7, "twierdzenie": 7,
+            "wniosek": 1, "uwaga": 5, "przyklad": 1, "proof": 15,
         }
         for env, count in expected.items():
             with self.subTest(env=env):
@@ -59,15 +59,31 @@ class TestLargeCardinalsChapter37(unittest.TestCase):
                 self.assertEqual(st.pop(), env)
         self.assertFalse(st)
         labels = re.findall(r"\\label\{([^}]+)\}", TEXT)
-        self.assertEqual(len(labels), 26)
-        self.assertEqual(len(set(labels)), 26)
+        self.assertEqual(len(labels), 29)
+        self.assertEqual(len(set(labels)), 29)
         refs = re.findall(r"\\(?:ref|eqref|autoref)\{([^}]+)\}", TEXT)
-        self.assertEqual(len(refs), 21)
+        self.assertEqual(len(refs), 31)
         all_labels = set()
         for chapter in logic_model_sources(DIRECTORY):
             all_labels.update(re.findall(
                 r"\\label\{([^}]+)\}", chapter.read_text("utf-8")))
         self.assertFalse(set(refs) - all_labels, set(refs) - all_labels)
+
+    def test_local_collapse_consistency_on_overlapping_closures(self):
+        # Finite extensional relation: both local closures share a predecessor.
+        pred = {10: (), 20: (10,), 30: (10, 20)}
+        def collapse(domain):
+            out = {}
+            for x in pred:
+                if x in domain:
+                    out[x] = frozenset(out[y] for y in pred[x])
+            return out
+        small = collapse({10,20})
+        large = collapse({10,20,30})
+        self.assertEqual(small, {x:large[x] for x in small})
+        self.assertIn(r"\label{lem:lc37-class-collapse}", TEXT)
+        self.assertIn(r"\label{lem:lc37-ultrapower-closure}", TEXT)
+        self.assertIn(r"\label{lem:lc37-normal-seed}", TEXT)
 
     def test_mathematical_scope_and_terminology(self):
         required = [
