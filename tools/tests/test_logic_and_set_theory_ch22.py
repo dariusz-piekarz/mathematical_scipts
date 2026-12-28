@@ -49,7 +49,7 @@ class TestLogicChapter22(unittest.TestCase):
         own = re.findall(r"\\label\{([^}]+)\}", SOURCE)
         self.assertEqual(len(own), 15)
         self.assertTrue({'cor:mmt-godel-con', 'cor:mmt-local-reflection'} <= set(own))
-        self.assertEqual(len(refs), 33)
+        self.assertEqual(len(refs), 34)
         self.assertEqual(len(labels), len(set(labels)))
         self.assertFalse(set(refs) - set(labels))
 

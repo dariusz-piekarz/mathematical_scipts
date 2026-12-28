@@ -64,3 +64,11 @@ MMT-18: [audyt źródłowy](../../audits/metamathematics/2026-12-28-MMT-18.md), 
 MMT-26: [audyt źródłowy](../../audits/metamathematics/2026-12-28-MMT-26.md), blob f0e34cf02a8c5f5b51b9c1f28356c89d20176086, 14 dowodów, 2 przykłady, pełne rozpisanie domknięć, kwantyfikacji ograniczonej, uniwersalności/ścisłości, klasyfikacji TOT/FIN/INF/EQ. 7/7 dedykowanych regresji, 28/28 integracji i nowych kontroli. Kolejny MMT-27.
 
 MMT-27: [audyt źródłowy](../../audits/metamathematics/2026-12-28-MMT-27.md), blob 79e5158ec1101b3d8839318c15a86c6816c2b72b. 7 dowodów, 3 przykłady, szczegółowy przekład do języka relacyjnego, redukcje i kontrola przypadków. 6/6 dedykowanych regresji, 34/34 testów MMT i integracji. Kolejny MMT-19.
+
+MMT-19: [audyt źródłowy](../../audits/metamathematics/2026-12-28-MMT-19.md), blob baf76294351620bb62e2890f2b1b96c4217b3103; 8 dowodów, pierwsze twierdzenie Gödla, Sigma_1-poprawność i Rosser, szczegółowe rozliczenie reprezentowania negacji oraz przypadków kodów dowodów. 11/11 regresji. Następny MMT-20.
+
+MMT-20: [audyt źródłowy](../../audits/metamathematics/2026-12-28-MMT-20.md), blob dc16047d94ff4fb87a10ae2da31b3d06fbf48dd7; 5 dowodów i 6 przykładów, semantyczna/syntaktyczna wersja Tarskiego, prawda cząstkowa i jawny argument niedefiniowalności jednostajnej. 27/27 regresji. Następny MMT-21.
+
+MMT-21: [audyt źródłowy](../../audits/metamathematics/2026-12-28-MMT-21.md), blob f6e7b276261bd74ec456a4a068cc8ec6b7dea1f6. Siedem dowodów, trzy przykłady, wewnętrzny dowód beta-append, pełne grafy p.r., certyfikowane modus ponens i kompilator dodatnich/ujemnych dowodów formuł ograniczonych, formalna Sigma_1-zupełność i HBL. 18/18 regresji, 29 odsyłaczy. Następny MMT-22.
+
+MMT-22: [audyt źródłowy](../../audits/metamathematics/2026-12-28-MMT-22.md), blob f42caef1ca36aca56835b93492b6e91479ee884c. Osiem dowodów, trzy przykłady, pełne rozpisanie D1/D2/D3, drugiego twierdzenia Gödla, równoważności G i Con, twierdzenia Löba, refleksji i niestandardowych świadków. 12/12 regresji, 34 odsyłacze. Kolejny MMT-28. Druga partia 25/18/26/27: CI 10/10 PASS (MMT 52387318775, canonical 52387319271).

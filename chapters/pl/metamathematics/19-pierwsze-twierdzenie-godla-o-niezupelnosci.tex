@@ -54,8 +54,11 @@ To znaczy: teoria nie może udowodnić, że istnieje
 Każda $\omega$-niesprzeczna teoria arytmetyczna jest niesprzeczna.
 \end{lemat}
 \begin{proof}
-Gdyby $T$ była sprzeczna, dowodziłaby dowolnego zdania
-oraz jego negacji. Biorąc $\theta(x):=(x=x)$, otrzymalibyśmy
+Gdyby $T$ była sprzeczna, istniałoby zdanie $\sigma$ takie, że
+$T\vdash\sigma$ i $T\vdash\neg\sigma$. W klasycznym rachunku
+z tych dwóch dowodów otrzymujemy dowód $\bot$, a z eliminacji
+$\bot$ dowód dowolnego ustalonego zdania, również jego negacji.
+Biorąc $\theta(x):=(x=x)$, otrzymalibyśmy
 $T\vdash\exists x\,(x=x)$ i dla każdego $n\in\N$
 $T\vdash\neg(\overline n=\overline n)$. Jest to dokładnie
 sytuacja wykluczona w Definicji~\ref{def:omega-consistency-incomp}.
@@ -106,7 +109,7 @@ pozostają odpowiednie zmienne.
 
 \begin{lemat}[Dwie podstawowe własności predykatu dowodu]\label{lem:incomp-proof-check}
 Niech $T\supseteq Q$ będzie teorią o efektywnie wyliczalnych
-aksjomatach i $g\in\N$ liczbą kodującą zdanie.
+aksjomatach w ustalonym efektywnym języku rozszerzającym $\mathcal L_{\mathrm{ar}}$, a $g\in\N$ niech będzie arytmetycznym kodem zdania języka $\mathcal L_{\mathrm{ar}}$.
 \begin{enumerate}[label=(\roman*)]
 \item Jeśli $p\in\N$ rzeczywiście koduje pełny dowód zdania
 o kodzie $g$, to $Q\vdash\operatorname{Prf}_T(\overline p,\overline g)$.
@@ -118,7 +121,17 @@ W pierwszym przypadku ponadto $T\vdash\operatorname{Bew}_T(\overline g)$.
 \begin{proof}
 Formuła $\operatorname{Prf}_T$ jest $\Delta_0$,
 a jej prawdziwość w $\mathfrak N$ jest równoważna
-rzeczywistemu przejściu algorytmicznej weryfikacji.
+rzeczywistemu przejściu algorytmicznej weryfikacji. Ustalmy
+dwie liczby naturalne $p,g$. Z konstrukcji predykatu w Lemacie~\ref{res:7:7}
+wynika, że jeśli $p$ jest pełnym kodem dowodu zdania o kodzie $g$,
+to odczyt danych z $p$ daje poprawny surowy dowód, a dołączony
+ślad jest obliczeniem kończącym się wynikiem $1$. Odwrotnie,
+jeśli predykat jest prawdziwy przy tych standardowych danych,
+z zakodowanego śladu otrzymujemy rzeczywiste zaakceptowanie
+surowego dowodu przez weryfikator i zgodność jego konkluzji z $g$.
+Weryfikator jest totalny, a ślad i kodowanie są sprawdzane
+przez formułę ograniczoną, więc fałszywy kod nie spełnia tej
+formuły, nawet gdy odrębny dowód tego zdania istnieje.
 Lemat~\ref{res:4:7} mówi, że $Q$ dowodzi każdej prawdziwej
 instancji zamkniętej formuły $\Delta_0$ i zaprzeczenia
 każdej fałszywej. To dowodzi (i) i (ii).
@@ -190,9 +203,14 @@ Dla każdego ustalonego $p$ stosujemy część (ii) Lematu
 \[
 T\vdash\neg\operatorname{Prf}_T(\overline p,\overline g).
 \]
-Gdyby jednak $T\vdash\neg G_T$, to z dowodliwej
-równoważności dla $G_T$ i klasycznej eliminacji podwójnej
-negacji wynikałoby
+Gdyby jednak $T\vdash\neg G_T$, to w $T$ mielibyśmy również
+dowód implikacji $\neg\operatorname{Bew}_T(\overline g)\to G_T$,
+otrzymanej z równoważności udowodnionej w $Q$.
+Gdyby przyjąć $\neg\operatorname{Bew}_T(\overline g)$ jako
+założenie pomocnicze, implikacja dawałaby $G_T$, sprzecznie
+z ustalonym dowodem $\neg G_T$. Przez wprowadzenie negacji
+otrzymujemy $\neg\neg\operatorname{Bew}_T(\overline g)$,
+a przez klasyczną eliminację podwójnej negacji wynikałoby
 $T\vdash\operatorname{Bew}_T(\overline g)$, czyli
 \[
 T\vdash\exists u\,\operatorname{Prf}_T(u,\overline g).
@@ -274,7 +292,7 @@ na mocy Lematu~\ref{res:4:7}. Formuła $\delta$ narusza
 zatem założony warunek. Jeżeli $r=0$, otrzymujemy sprzeczność
 w $T$, ponieważ $Q$ dowodzi negacji $\delta$. Teoria sprzeczna
 narusza warunek dla $\theta(x):=(x=x)$.
-W obu przypadkach uzyskujemy sprzeczność z założeniem.
+W obu przypadkach założenie o braku takiej formuły wyklucza dowodliwość fałszywego zdania $\Sigma_1$, czyli daje dokładnie $\Sigma_1$-poprawność.
 
 Wreszcie przy pozostałych założeniach pierwszego twierdzenia Gödla i przy $\Sigma_1$-poprawności teoria $T$ jest niesprzeczna,
 więc na mocy punktu (a) nie dowodzi $G_T$.
@@ -332,10 +350,21 @@ jest w $Q$ równoważna formule
 \land\forall q<p\,\neg\operatorname{Prf}_T(q,\overline{r^-})\bigr).
 \]
 Jest to równoważność dowodliwa w $Q$, nie tylko
-równoważność zachodząca w modelu standardowym:
-silna reprezentowalność daje dla ustalonego $r$
-zarówno istnienie właściwego $z$, jak i wykluczenie
-wszystkich innych wartości $z$. Symbol
+równoważność zachodząca w modelu standardowym.
+W prawo eliminujemy oba kwantyfikatory egzystencjalne
+w definicji Rossera. Wybrany świadek $z$ spełnia
+$N(\overline r,z)$, stąd $z=\overline{r^-}$.
+Podstawiając równe termy w ograniczonym warunku o dowodach
+negacji, zachowujemy pierwszy czynnik i uzyskujemy
+żądaną koniunkcję dla świadka $p$; wprowadzamy $\exists p$.
+W lewo bierzemy świadka $p$ prawej formuły, a jako
+świadka dla $z$ wybieramy $\overline{r^-}$.
+Z równoważności reprezentującej negację i zwrotności
+równości wynika $Q\vdash N(\overline r,\overline{r^-})$.
+Wprowadzając obie kwantyfikacje egzystencjalne otrzymujemy
+definicję $\operatorname{RosPr}_T(\overline r)$.
+Silna reprezentowalność dostarcza więc zarówno istnienia
+właściwej wartości, jak i eliminacji innych wartości $z$. Symbol
 $\operatorname{neg}$ pozostaje wyłącznie w metajęzyku.
 \end{uwaga}
 
@@ -377,7 +406,7 @@ $q=\overline0\lor\cdots\lor q=\overline{a-1}$.
 W każdej jej gałęzi zastępujemy $q$ odpowiednim numerałem
 i korzystamy z jednej z uzyskanych negacji
 $\operatorname{Prf}_T(\overline q,\overline{r^-})$.
-Generalizacja po $q$ daje
+Generalizacja względem $q$ daje
 $Q\vdash\forall q<\overline a\,\neg\operatorname{Prf}_T(q,\overline{r^-})$.
 Gdy $a=0$, alternatywa jest pusta, a wynik pochodzi
 z $Q\vdash\forall q\,\neg(q<\overline0)$.
@@ -423,6 +452,15 @@ $\neg\operatorname{Prf}_T(p,\overline r)$.
 W drugiej mamy konkretnego świadka $q=\overline b$
 dla zaprzeczenia drugiego czynnika, gdyż
 $q<p$ i $\operatorname{Prf}_T(q,\overline{r^-})$.
+Jawnie: z założenia $\overline b<p$ i
+dowodu $Q\vdash\operatorname{Prf}_T(\overline b,\overline{r^-})$
+łączymy koniunkcję i wprowadzamy $\exists q$ ze świadkiem
+$\overline b$. Gdyby dodatkowo zachodził warunek
+$\forall q<p\,\neg\operatorname{Prf}_T(q,\overline{r^-})$,
+jego podstawienie dla $q=\overline b$ razem z $\overline b<p$
+dawałoby negację znanego predykatu dowodu, sprzeczność.
+Nie potrzebujemy rozstrzygać wartości predykatu dla
+niestandardowego $p$ w tej gałęzi.
 Formalnie dla dowolnego $p$ w $Q$ otrzymujemy
 \[
 \operatorname{Prf}_T(p,\overline r)
@@ -568,9 +606,15 @@ Nie oznacza to, że zdanie $\rho$ jest fałszywe, ani że nie ma żadnego modelu
 w którym zachodzi. Przeciwnie, przez twierdzenie Gödla o pełności
 (tego nie mylić z jego twierdzeniem o niezupełności)
 teorie $T+\rho$ i $T+\neg\rho$ mają modele:
-gdyby pierwsza była sprzeczna, to z twierdzenia o dedukcji
-uzyskalibyśmy $T\vdash\neg\rho$; analogicznie dla drugiej
-(w drugim przypadku stosujemy także klasyczną negację podwójną).
+gdyby pierwsza była sprzeczna, to z dowodu sprzeczności
+z przesłanek $T\cup\{\rho\}$ przez twierdzenie o dedukcji
+uzyskalibyśmy $T\vdash\rho\to\bot$, czyli $T\vdash\neg\rho$.
+Gdyby druga była sprzeczna, z dowodu sprzeczności w
+$T\cup\{\neg\rho\}$ uzyskalibyśmy $T\vdash\neg\rho\to\bot$,
+czyli $T\vdash\neg\neg\rho$, a w rachunku klasycznym
+$T\vdash\rho$. Oba wnioski przeczą niezależności.
+Zatem rozszerzenia są niesprzeczne i pełność daje model
+każdej z tych teorii.
 
 Możemy dołączyć $\rho$ jako nowy aksjomat i wtedy rozstrzygniemy ten jeden przypadek.
 Jednak każde niesprzeczne efektywnie aksjomatyzowalne rozszerzenie $Q$

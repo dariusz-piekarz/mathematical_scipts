@@ -38,7 +38,7 @@ class TestChapter19(unittest.TestCase):
         self.assertEqual(len(local),len(set(local)))
         self.assertTrue({'lem:mmt-omega-consistency', 'def:mmt-sigma1-soundness',
                          'lem:mmt-sigma1-omega', 'cor:mmt-rosser-truth'} <= set(local))
-        self.assertEqual(len(refs),32)
+        self.assertEqual(len(refs),33)
         external=set()
         for f in logic_model_sources(CHAPTERS):
             if f.name.startswith('19-'): continue

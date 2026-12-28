@@ -54,7 +54,7 @@ class TestChapter21(unittest.TestCase):
         refs = re.findall(r'\\(?:ref|eqref|autoref)\{([^}]+)\}', self.s)
         self.assertEqual(len(labels), 8)
         self.assertEqual(len(set(labels)), 8)
-        self.assertEqual(len(refs), 24)
+        self.assertEqual(len(refs), 29)
         other = set()
         for f in logic_model_sources(CHAPTERS):
             if f.parent == CHAPTERS and f.name.startswith('21-'):
@@ -89,7 +89,7 @@ class TestChapter21(unittest.TestCase):
         self.assertNotIn(r'm_i\ge M+1', self.s)
 
     def test_pa_induction_not_q(self):
-        self.assertIn('indukcyjnie po $k', self.s)
+        self.assertIn('indukcyjnie względem $k', self.s)
         self.assertIn('Nie używamy tu jeszcze totalności', self.s)
         self.assertIn('Nie', self.s)
         self.assertIn(r'\ref{lem:xi-append-beta}', self.s)

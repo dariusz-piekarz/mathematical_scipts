@@ -152,15 +152,22 @@ T\vdash L\leftrightarrow\neg\operatorname{Tr}(\overline\ell),
 ponieważ $T\supseteq Q$. Założenie zastosowane
 \emph{do zdania $L$} daje jednocześnie
 $T\vdash L\leftrightarrow\operatorname{Tr}(\overline\ell)$.
-Złożenie obu równoważności daje
-$T\vdash L\leftrightarrow\neg L$.
-Ten krok jest czysto syntaktyczny: nie zakłada, że zdania
-dowodliwe w $T$ są prawdziwe w $\mathfrak N$.
-Wyprowadźmy jawnie sprzeczność.
-Z kierunku $L\to\neg L$ i klasycznego rozumowania
-przez sprzeczność otrzymujemy $T\vdash\neg L$.
-Z drugiego kierunku $\neg L\to L$ otrzymujemy następnie
-$T\vdash L$. Zatem $T$ dowodzi zdania i jego negacji,
+Oznaczmy $P:=\operatorname{Tr}(\overline\ell)$. Z dwóch
+równoważności w $T$ otrzymujemy cztery implikacje:
+$L\to P$, $P\to L$, $L\to\neg P$, $\neg P\to L$.
+Wyprowadźmy jawnie sprzeczność. Zakładając pomocniczo $L$,
+przez modus ponens otrzymujemy jednocześnie $P$ i $\neg P$,
+zatem eliminujemy to założenie przez wprowadzenie negacji
+i otrzymujemy $T\vdash\neg L$. Aby uzyskać drugą stronę,
+zakładamy pomocniczo $P$. Z $P\to L$ i już otrzymanego
+$\neg L$ dostajemy sprzeczność, więc $T\vdash\neg P$.
+Następnie z $\neg P\to L$ otrzymujemy $T\vdash L$.
+Jeśli chcemy zapisać ten sam argument jako
+$T\vdash L\leftrightarrow\neg L$, to przy założeniu $L$ dwie
+implikacje wymuszają sprzeczność i stąd $\neg L$;
+przy założeniu $\neg L$ kontrapozycja $P\to L$ daje
+$\neg P$, a $\neg P\to L$ daje $L$.
+Ten argument jest czysto syntaktyczny: nie zakłada, że zdania dowodliwe w $T$ są prawdziwe w $\mathfrak N$. Zatem $T$ dowodzi zdania i jego negacji,
 co przeczy niesprzeczności.
 \end{proof}
 
@@ -204,7 +211,15 @@ $T\vdash\sigma\leftrightarrow
 Gdyby wszystkie te równoważności były dowodliwe,
 formuła $\operatorname{Tr}(x):=\operatorname{Bew}_T(x)$
 spełniałaby warunek wykluczony w
-Twierdzeniu~\ref{thm:tarski-syntactic}. Ponieważ $T$
+Twierdzeniu~\ref{thm:tarski-syntactic}: jest formułą
+arytmetyczną z jedyną możliwą zmienną wolną $x$, gdyż
+$\operatorname{Bew}_T(x)=\exists p\,\operatorname{Prf}_T(p,x)$
+dla ustalonego $T$; a zakładane równoważności obejmują
+każde zdanie, w szczególności zdanie diagonalne
+dla tej właśnie formuły. Dla $g=\ulcorner G_T\urcorner$
+mielibyśmy zarówno $T\vdash G_T\leftrightarrow
+\operatorname{Bew}_T(\overline g)$, jak i
+$T\vdash G_T\leftrightarrow\neg\operatorname{Bew}_T(\overline g)$. Ponieważ $T$
 jest niesprzeczna i zawiera $Q$, otrzymujemy sprzeczność.
 \end{proof}
 
@@ -422,7 +437,7 @@ każdy z tych zbiorów jest definiowalny arytmetycznie.
 Najpierw konstruujemy jednostajny algorytm wartościowania
 formuł $\Delta_0$ przy zadanych wartościach ich zmiennych
 wolnych. Rozpoznajemy składnię i obliczamy wartości termów
-przez rekursję po drzewie składniowym. Atomy rozstrzygamy
+przez rekursję względem budowy drzewa składniowym. Atomy rozstrzygamy
 przez porównanie liczb. Dla spójników obliczamy wartości
 składników, a dla $\exists x<t$ oraz $\forall x<t$
 obliczamy wartość $m$ termu $t$ przy zadanym wartościowaniu
@@ -434,7 +449,7 @@ wywołaniu rekurencyjnym przechodzimy do podformuły
 o mniejszej liczbie spójników i kwantyfikatorów; zbiór
 wywołań bezpośrednich jest skończony. Dlatego obliczenie
 kończy się dla każdej poprawnej formuły i wartościowania.
-Indukcja po drzewie dowodzi zgodności wyniku z definicją
+Indukcja względem budowy drzewa dowodzi zgodności wyniku z definicją
 spełniania w $\mathfrak N$. W szczególności dla zdań,
 które nie potrzebują wartościowania wolnych zmiennych,
 otrzymujemy rozstrzygalność $B^{\mathrm{tr}}$.
@@ -470,11 +485,28 @@ Otrzymujemy dla klasy egzystencjalnej równoważność
  E(e,u_1,\ldots,u_n),
 \]
 gdzie $Q_n$ jest właściwym ostatnim kwantyfikatorem.
-Dla klasy ogólnej zaczynamy od $\forall u_1$ i używamy
-analogicznej relacji testującej jej składnię. Ponieważ
-$\N$ jest niepusta, każdy taki prefiks zastosowany do
-macierzy identycznie fałszywej daje fałsz; niepoprawne
-kody są więc wykluczone także dla prefiksu ogólnego.
+Dla klasy ogólnej definiujemy osobną relację
+$E_\forall(e,u_1,\ldots,u_n)$, która sprawdza poprawność
+$n$ bloków zaczynających się od $\forall$ i spełnianie
+macierzy przy odkodowanych krotkach; dla kodu spoza klasy
+jej wartość jest zawsze fałszywa. Wówczas
+\[
+ e\in P_n^{\mathrm{tr}}\iff
+ \forall u_1\,\exists u_2\cdots Q'_nu_n\,
+ E_\forall(e,u_1,\ldots,u_n).
+\]
+Każde zastąpienie bloku jednym kwantyfikatorem zachowuje
+prawdę niezależnie od poprzednich wartościowań:
+dla $\exists$ świadkiem po stronie kodów jest dowolny kod
+świadka krotkowego, w przeciwnym kierunku odczyt kodu;
+dla $\forall$ test wszystkich kodów pokrywa wszystkie
+krotki dzięki surjektywności, a jeśli wszystkie krotki
+spełniają warunek, spełniają go również odczyty każdego kodu.
+Ponieważ $\N$ jest niepusta, kwantyfikowanie stałego fałszu
+przez $\exists$ lub $\forall$ daje fałsz. Indukcja
+od ostatniego kwantyfikatora pokazuje, że każdy taki
+prefiks zastosowany do macierzy identycznie fałszywej
+daje fałsz; niepoprawne kody są wykluczone w obu klasach.
 Na mocy Definicji~\ref{def:mmt-arith-hierarchy}
 otrzymujemy odpowiednie przynależności do klas
 $\Sigma^0_n$ i $\Pi^0_n$.
@@ -495,8 +527,18 @@ por. Lemat~\ref{res:6:5}). Z definicji $A$ i $S_n^{\mathrm{tr}}$
 otrzymujemy
 $k\in A$ wtedy i tylko wtedy, gdy
 $\ulcorner\alpha(\overline k)\urcorner\in S_n^{\mathrm{tr}}$.
-Jest to redukcja wiele do jednego. Dla $P_n^{\mathrm{tr}}$
-dowód jest taki sam z prefiksem ogólnym.
+Jest to redukcja wiele do jednego. Dla $P_n^{\mathrm{tr}}$ bierzemy dowolny
+$A\in\Pi^0_n$ i na mocy Twierdzenia~\ref{thm:mmt-arith-syntax}
+wybieramy definiującą go formułę z $n$ blokami zaczynającymi się od
+$\forall$ i ograniczoną macierzą. Podstawienie numerału
+za jedyną możliwą zmienną wolną nie zmienia tych bloków,
+a gdy zmienna w ogóle nie występuje wolno, zwracamy ten
+sam kod zdania dla każdego $k$. Ewentualne nieużywane
+zmienne bloków pozostają legalne, ponieważ dziedzina
+jest niepusta. Funkcja kodująca $\alpha(\overline k)$
+jest totalna rekurencyjna i $k\in A$ wtedy i tylko wtedy,
+gdy jej wartość należy do $P_n^{\mathrm{tr}}$, co daje
+$\Pi^0_n$-zupełność.
 
 Definiowalność arytmetyczna wynika z
 Twierdzenia~\ref{thm:mmt-arith-syntax} dla poziomów dodatnich,
@@ -541,9 +583,28 @@ dowolnego zdania do postaci preneksowej moglibyśmy
 zdefiniować pełną prawdę arytmetyczną: obliczamy kod
 równoważnej formuły, liczbę bloków i rodzaj pierwszego
 kwantyfikatora, a następnie używamy hipotetycznego predykatu.
-Grafy tych efektywnych operacji są arytmetycznie definiowalne
-na mocy Twierdzenia~\ref{thm:mmt-arith-union}. Dla zdań
-bez bloków stosujemy test $B^{\mathrm{tr}}$.
+Rozpiszmy tę redukcję jako jedną formułę. Dla poprawnego kodu
+zdania $s$ niech $P(s)$ oznacza kod ustalonego równoważnego
+preneksu, $N(s)$ liczbę jego bloków, a $K(s)$ rodzaj prefiksu
+($0$ dla egzystencjalnego, $1$ dla ogólnego oraz $2$ przy
+$N(s)=0$). Na błędnych kodach wszystkie funkcje mają ustalone
+wartości zastępcze, dzięki czemu są totalne rekurencyjne.
+Niech $\Gamma(s,e,n,k)$ arytmetycznie definiuje wspólny graf
+tych trzech funkcji (jest rekurencyjny, gdyż obliczamy
+wszystkie trzy wartości i porównujemy z danymi wejściowymi;
+stosujemy Twierdzenie~\ref{thm:mmt-arith-union}).
+Niech $D(s)$ będzie arytmetyczną formułą rozpoznającą
+kody zdań, $B(e)$ formułą definiującą $B^{\mathrm{tr}}$,
+a $U(n,k,e)$ hipotetycznym jednostajnym predykatem
+prawdy cząstkowej dla $n\ge1$ i $k=0,1$. Wówczas formuła
+\[
+ D(s)\land\exists e\,\exists n\,\exists k\,
+ \bigl(\Gamma(s,e,n,k)\land
+ ((n=0\land B(e))\lor(n\ne0\land U(n,k,e)))\bigr)
+\]
+definiowałaby prawdę wszystkich zdań: dla poprawnego $s$
+graf wyznacza jedyne rzeczywiste wartości $e,n,k$,
+a stosowna gałąź testuje prawdziwość równoważnego preneksu.
 Taka definicja przeczyłaby Twierdzeniu~\ref{thm:tarski-semantic}.
 Chodzi o prawdę w modelu standardowym, nie o automatyczną
 dowodliwość wszystkich odpowiednich równoważności w PA.
