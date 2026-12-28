@@ -54,7 +54,7 @@ class TestChapter26(unittest.TestCase):
 
     def test_wellorder_comparison_has_valid_induction(self):
         proof=TEXT.split(r"\begin{lemat}[Dobre porządki",1)[1].split(r"\end{proof}",1)[0]
-        self.assertIn("indukcję po dobrym porządku",proof)
+        self.assertIn("indukcję względem dobrego porządku",proof)
         self.assertIn(r"f(y)\ge y=f(x)",proof)
         self.assertIn(r"f(y)<f(x)",proof)
         self.assertNotIn("nieskończony ściśle malejący ciąg",proof)

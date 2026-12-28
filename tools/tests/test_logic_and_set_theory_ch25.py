@@ -83,6 +83,12 @@ class TestChapter25(unittest.TestCase):
         self.assertIn("Schemat zastępowania, zastosowany do jednoznacznego",TEXT)
         self.assertIn(r"f_n(n)",TEXT)
 
+    def test_axiom_schema_hygiene_and_recursion_step(self):
+        self.assertIn("Zmienna $b$ jest świeża", TEXT)
+        self.assertIn("Zmienną $b$ wybieramy świeżą", TEXT)
+        self.assertIn(r"$S(k)=S(n)$", TEXT)
+        self.assertIn(r"$S(S(n))\notin S(S(n))$", TEXT)
+
     def test_division_proof_explains_strict_descent(self):
         section=TEXT.split(r"\begin{twierdzenie}[Dzielenie z resztą]",1)[1]
         self.assertIn(r"$0\le b$",section)
