@@ -16,16 +16,16 @@ from backend.generator import MODULE_ID, PROJECT_TEMPLATE_KEYS
 class RealAnalyticGeometryIntegration(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
-        cls.books = json.loads((ROOT / 'catalog/books.json').read_text())['books']
+        cls.books = json.loads((ROOT / 'catalog/books.json').read_text(encoding='utf-8'))['books']
         cls.book = next(b for b in cls.books if b['id'] == 'real_analytic_geometry')
-        cls.docs = [parse_document((ROOT / p).read_text(), p) for p in cls.book['chapters']]
+        cls.docs = [parse_document((ROOT / p).read_text(encoding='utf-8'), p) for p in cls.book['chapters']]
 
     def test_book_order_and_template(self):
-        master = (ROOT / self.book['entrypoint']).read_text()
+        master = (ROOT / self.book['entrypoint']).read_text(encoding='utf-8')
         self.assertEqual(len(self.book['chapters']), 30)
         self.assertEqual(re.findall(r"\\input\{\.\./\.\./(chapters/pl/[^{}]+)\}", master), self.book['chapters'])
         self.assertEqual(sorted(self.book['chapters']), sorted(p.relative_to(ROOT).as_posix() for p in (ROOT / 'chapters/pl/real_analytic_geometry').glob('*.tex')))
-        self.assertEqual((ROOT / 'application/config/preambles/RGA.tex').read_text().strip(), master.split(r'\begin{document}', 1)[0].strip())
+        self.assertEqual((ROOT / 'application/config/preambles/RGA.tex').read_text(encoding='utf-8').strip(), master.split(r'\begin{document}', 1)[0].strip())
         self.assertEqual(PROJECT_TEMPLATE_KEYS['RGA'], 'RGA')
         self.assertIn(r'\hypersetup{pageanchor=false}'+'\n'+r'\maketitle'+'\n'+r'\clearpage'+'\n'+r'\hypersetup{pageanchor=true}', master)
 
@@ -47,7 +47,7 @@ class RealAnalyticGeometryIntegration(unittest.TestCase):
         for owner in sorted(qualified - {d.id for d in self.docs}):
             self.assertIn(owner, paths)
             p=paths[owner]
-            docs.append(parse_document((ROOT/p).read_text(), p))
+            docs.append(parse_document((ROOT/p).read_text(encoding='utf-8'), p))
         owners=[Owner(d.id,l.name) for d in docs for l in d.labels]
         for d in self.docs:
             for r in d.references:
