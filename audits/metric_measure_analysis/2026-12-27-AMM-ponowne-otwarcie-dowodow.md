@@ -1,6 +1,6 @@
 # AMM — mapa 17 dawnych przytoczeń i ponowne otwarcie zakresu
 
-Zgodnie z `audits/2026-12-27-GMET-AMM-ponowne-otwarcie-zakresu.md` wcześniejszy techniczny odbiór 133 stron jest historyczny. Weryfikujemy pełność treści, nie liczbę testów. 17 dawnych jednostek bez pełnego dowodu. Dziewięć uzupełniono i odebrano; dwa kolejne przytoczenia z AMM-29 mają dowody i oczekują odbioru produkcyjnego. Sześć pozostaje otwartych w AMM-30.
+Zgodnie z `audits/2026-12-27-GMET-AMM-ponowne-otwarcie-zakresu.md` wcześniejszy techniczny odbiór 133 stron jest historyczny. Weryfikujemy pełność treści, nie liczbę testów. 17 dawnych jednostek bez pełnego dowodu. Jedenaście uzupełniono i odebrano zakresowo; trzy następne otrzymały robocze pełne łańcuchy dowodowe, jeszcze bez końcowego odbioru. Trzy główne luki AMM-30 i oszacowanie warstw osobliwych pozostają otwarte.
 
 - AMM-10: `amm:thm:keith-zhong` — dowód uzupełniony i odebrany.
 - AMM-12: `amm:thm:kirchheim`, `amm:thm:cheeger` — oba uzupełnione i odebrane.
@@ -8,7 +8,7 @@ Zgodnie z `audits/2026-12-27-GMET-AMM-ponowne-otwarcie-zakresu.md` wcześniejszy
 - AMM-22: `amm:thm:harnack` — uzupełnione i odebrane.
 - AMM-25: `amm:thm:cd-riemannian`, `amm:thm:cd-bishop-gromov` — oba uzupełnione i odebrane, wraz z AMM-31.
 - AMM-28: `amm:thm:rcd-heat-evi`, `amm:thm:rcd-heat-lipschitz` — oba wyprowadzone i odebrane.
-- AMM-29: `amm:prop:pmg-pmgh`, `amm:thm:mosco-cheeger` — oba wyprowadzone, odbiór produkcyjny oczekuje.
-- AMM-30: `amm:thm:rcd-tangent-existence`, `amm:thm:rcd-splitting`, `amm:thm:rcd-rectifiability`, `amm:thm:rcd-essential-dimension`, `amm:thm:nc-rcd-collapse`, `amm:thm:rcd-perimeter-tangent` — otwarte.
+- AMM-29: `amm:prop:pmg-pmgh`, `amm:thm:mosco-cheeger` — oba wyprowadzone i odebrane.
+- AMM-30: `amm:thm:rcd-tangent-existence`, `amm:thm:rcd-splitting`, `amm:thm:rcd-rectifiability`, `amm:thm:rcd-essential-dimension`, `amm:thm:nc-rcd-collapse`, `amm:thm:rcd-perimeter-tangent` — trzy pierwsze wyprowadzone w roboczej wersji (wymagają sceptycznego odbioru), trzy ostatnie otwarte.
 
 Kolejność: 10, 12 (Kirchheim, Cheeger i zaplecze), 18 (miara wariacji), 22 (Harnack), 25 (CD/Ricci i Bishop–Gromov), 28 (EVI/Bakry–Émery i regularizacja), 29 (pmG/pmGH i Mosco), 30 (styczne, rozszczepienie, prostowalność, wymiar, granice zbiorów o skończonym obwodzie). Zależności i konieczne lematy mogą wymagać nowych rozdziałów. Dotychczasowe poprawne wyniki techniczne przechowujemy jako historyczne i nie ogłaszamy pełnego odbioru tomu.

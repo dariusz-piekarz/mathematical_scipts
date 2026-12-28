@@ -1,5 +1,7 @@
 ﻿"""Contracts for indexed figure rendering; no installed TeX is needed here."""
 import hashlib
+import json
+import re
 from pathlib import Path
 import subprocess
 import tempfile
@@ -10,6 +12,18 @@ from backend import figure_preview as renderer
 SOURCE = r'\begin{tikzpicture}\draw (0,0)--(1,1);\end{tikzpicture}'
 
 class FigurePreviewTests(unittest.TestCase):
+    def test_curated_pde_13_tikz_sources_match_current_chapter(self):
+        root = renderer.ROOT.parent
+        chapter = next((root / "chapters/pl/partial_differential_equations").glob("13-*.tex"))
+        source = chapter.read_text(encoding="utf-8")
+        app = (renderer.ROOT / "frontend/app.js").read_text(encoding="utf-8")
+        figures = re.findall(r"\\begin\{tikzpicture\}.*?\\end\{tikzpicture\}", source, re.S)
+        self.assertEqual(len(figures), 2)
+        for figure in figures:
+            self.assertIn(json.dumps(figure, ensure_ascii=False), app)
+        svg = (renderer.ROOT / "frontend/figures/pde13-interface.svg").read_text(encoding="utf-8")
+        self.assertIn("granica ośrodków", svg)
+
     def test_figures_address_only_exact_indexed_source(self):
         figure_id = hashlib.sha256(SOURCE.encode()).hexdigest()
         self.assertEqual(renderer.figures(SOURCE), {figure_id: SOURCE})

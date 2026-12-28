@@ -628,7 +628,7 @@ class MetricMeasureAnalysisIntegration(unittest.TestCase):
         self.assertIsNotNone(MODULE_ID.fullmatch(doc.id))
         self.assertFalse(doc.warnings,doc.warnings)
         labels=[x.name for d in docs for x in d.labels];self.assertEqual(len(labels),len(set(labels)))
-        expected={}
+        expected={'GMET-19::gmet:thm:pointed-gromov-compactness': ('metric_geometry',19)}
         self.assertEqual({r.target for r in doc.references if r.command=='atlasref'},set(expected))
         for target,(bid,i) in expected.items():
             source=next(b for b in books if b['id']==bid)['chapters'][i-1]

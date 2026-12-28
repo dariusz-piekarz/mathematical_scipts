@@ -589,7 +589,7 @@ const atlasTikzPreviews = new Map([
     }
   ],
   [
-    "\\begin{tikzpicture}[x=3.1cm,y=0.7cm,>=Stealth]\n  \\fill[blue!8] (-1,0) rectangle (0,1.35);\n  \\fill[orange!13] (0,0) rectangle (1,1.35);\n  \\draw[thick] (-1,0) rectangle (1,1.35);\n  \\draw[thick,dashed] (0,0)--(0,1.35);\n  \\node at (-.52,.87) {$a_-=1$};\n  \\node at (.52,.87) {$a_+=4$};\n  \\node at (-.52,.38) {ośrodek I};\n  \\node at (.52,.38) {ośrodek II};\n  \\draw[->] (-1.15,-.24)--(1.18,-.24) node[right] {$x$};\n  \\foreach \\x/\\lab in {-1/-1,0/0,1/1}{\n    \\draw (\\x,-.31)--(\\x,-.17);\\node[below] at (\\x,-.31) {$\\lab$};}\n  \\node[above] at (0,1.35) {interfejs};\n\\end{tikzpicture}",
+    "\\begin{tikzpicture}[x=3.1cm,y=0.7cm,>=Stealth]\n  \\fill[blue!8] (-1,0) rectangle (0,1.35);\n  \\fill[orange!13] (0,0) rectangle (1,1.35);\n  \\draw[thick] (-1,0) rectangle (1,1.35);\n  \\draw[thick,dashed] (0,0)--(0,1.35);\n  \\node at (-.52,.87) {$a_-=1$};\n  \\node at (.52,.87) {$a_+=4$};\n  \\node at (-.52,.38) {ośrodek I};\n  \\node at (.52,.38) {ośrodek II};\n  \\draw[->] (-1.15,-.24)--(1.18,-.24) node[right] {$x$};\n  \\foreach \\x/\\lab in {-1/-1,0/0,1/1}{\n    \\draw (\\x,-.31)--(\\x,-.17);\\node[below] at (\\x,-.31) {$\\lab$};}\n  \\node[above] at (0,1.35) {granica ośrodków};\n\\end{tikzpicture}",
     {
       "file": "pde13-interface.svg",
       "alt": "Dwa ośrodki z różnymi współczynnikami"
