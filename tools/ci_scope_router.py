@@ -321,6 +321,8 @@ def route(before,after,changed,*,rtpc_validation_unchanged=False,alias_delta=Non
         paths['.github/workflows/convex-geometry-validation.yml']={'convex_geometry'}
     if 'convex_analysis' in all_books:
         paths['.github/workflows/convex-analysis-validation.yml']={'convex_analysis'}
+    if 'logic_and_set_theory' in all_books:
+        paths['.github/workflows/logic-and-set-theory-book.yml']={'logic_and_set_theory'}
     if 'real_analytic_geometry' in all_books:
         paths['.github/workflows/real-analytic-geometry-validation.yml']={'real_analytic_geometry'}
     if 'metric_geometry' in all_books:

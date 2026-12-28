@@ -26,6 +26,16 @@ class PdfScopeTests(unittest.TestCase):
         self.assertFalse(route(books, books, ['.github/workflows/functional-analysis-ch99.yml'])['scope_resolved'])
         self.assertFalse(route(books, books, ['tools/tests/test_functional_analysis_ch99.py'])['scope_resolved'])
 
+    def test_lst_standalone_workflow_owner(self):
+        from ci_scope_router import catalog, route
+        root = Path(__file__).resolve().parents[1]
+        books = catalog(root)
+        path = '.github/workflows/logic-and-set-theory-book.yml'
+        result = route(books, books, [path])
+        self.assertTrue(result['scope_resolved'])
+        self.assertEqual(result['books'], ['logic_and_set_theory'])
+        self.assertEqual(result['compile_books'], ['logic_and_set_theory'])
+
     def test_rrc_chapter_regression_input_ownership(self):
         from ci_scope_router import catalog, route
         root = Path(__file__).resolve().parents[1]
