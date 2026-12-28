@@ -65,4 +65,83 @@ class AMM30(unittest.TestCase):
                 # Exact integral for V(s)=s**n from r to 1.
                 F=(r**(2-n)-1)/(n-2)
                 self.assertAlmostEqual(F*r**(n-2),(1-r**(n-2))/(n-2))
+    def test_tau_dominates_reduced_sigma(self):
+        def distortion(K,M,t,r):
+            if K==0 or r==0: return t
+            q=math.sqrt(abs(K)/M)*r
+            if K>0:
+                return math.inf if q>=math.pi else math.sin(t*q)/math.sin(q)
+            return math.sinh(t*q)/math.sinh(q)
+        for N in (1.3,2.,4.,8.):
+            for K in (-4.,0.,1.,3.):
+                for r in (.01,.3,.8,2.):
+                    for t in (.1,.5,.9):
+                        sigma=distortion(K,N,t,r)
+                        tau=t**(1/N)*distortion(K,N-1,t,r)**(1-1/N)
+                        self.assertTrue(tau>=sigma-1e-12 or math.isinf(tau))
+
+    def test_refined_volume_coefficient(self):
+        for N in (2,3,7):
+            for K in (-1,-4,-10):
+                for r in (.02,.7,4.0):
+                    for t in (.1,.5,.9):
+                        a=math.sqrt(-K/N)*r
+                        sigma=math.sinh(t*a)/math.sinh(a)
+                        self.assertGreaterEqual(sigma+1e-12,t*math.exp(-(1-t)*a))
+
+    def test_product_reverse_volume_growth(self):
+        # A discrete radial model of the Fubini formula for X x R^3.
+        masses=[(Q(0),Q(1,3)),(Q(1,2),Q(2)),(Q(3,2),Q(5,2))]
+        volumes=[]
+        for r in (Q(1,4),Q(1),Q(2),Q(3)):
+            # common positive Euclidean unit-ball factor omitted
+            volumes.append(sum(float(m)*(1-float((d/r)**2))**1.5
+                               for d,m in masses if d<r))
+        self.assertEqual(volumes,sorted(volumes))
+
+    def test_green_dyadic_sum(self):
+        # Reverse growth of order 3 controls the far-annulus sum.
+        for r in (Q(1,100),Q(2),Q(5)):
+            for V in (Q(1,7),Q(3)):
+                terms=[(2**j*r)**2/(2**(3*j)*V) for j in range(20)]
+                self.assertLess(sum(terms),2*r*r/V)
+
+    def test_harnack_square_completion(self):
+        for p in (Q(2),Q(5,2),Q(7)):
+            for q in (Q(1),p):
+                for w in (Q(0),Q(1,3),Q(5)):
+                    for e in (Q(0),Q(1,2),Q(5)):
+                        for I in (Q(1,2),Q(2)):
+                            lhs=float(p-1)*float(e)/(float(q)**2)-float(w/q)*math.sqrt(float(e/I))
+                            self.assertGreaterEqual(lhs,-float(w*w/(4*(p-1)*I))-1e-12)
+
+    def test_no_lower_stratum_exponent(self):
+        for n in range(2,12):
+            for k in range(1,n):
+                # Product has regular dimensions n+3 and k+3.
+                self.assertEqual((n+1)*(k+3)-(n+3)*(k+1),2*(n-k))
+                self.assertGreater(Q(n+1,k+1)*Q(k+3),n+3)
+
+    def test_heat_defect_reverse_conditioning(self):
+        # Finite Markov witness: conditional averaging propagates the
+        # defect inequality in the reverse-time supermartingale direction.
+        m=(Q(1,4),Q(3,4))
+        P=((Q(3,4),Q(1,4)),(Q(1,2),Q(1,2)))
+        h=(Q(1),Q(2,3))
+        m2=tuple(sum(m[i]*P[i][j] for i in range(2)) for j in range(2))
+        h2=tuple(sum(m[i]*h[i]*P[i][j] for i in range(2))/m2[j]
+                 for j in range(2))
+        for j in range(2):
+            reverse=sum(m[i]*(1-h[i])*P[i][j] for i in range(2))/m2[j]
+            self.assertEqual(1-h2[j],reverse)
+
+    def test_perimeter_penalty_sign(self):
+        # Scalar analogue of the obstacle equation and signs.
+        a,b,lam=Q(-1),Q(2),Q(1,10)
+        for u in (Q(-3),Q(-1),Q(0),Q(2),Q(3)):
+            forcing=max(a-u,0)/lam-max(u-b,0)/lam
+            if u<a:self.assertGreater(forcing,0)
+            elif u>b:self.assertLess(forcing,0)
+            else:self.assertEqual(forcing,0)
+
 if __name__ == '__main__': unittest.main()
