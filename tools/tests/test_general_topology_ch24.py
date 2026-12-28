@@ -127,14 +127,22 @@ def test_source():
     labels = re.findall(r"\\label\{([^}]+)\}", chapter)
     refs = re.findall(r"\\(?:ref|eqref|pageref)\{([^}]+)\}", chapter)
     assert len(labels) == len(set(labels)) and len(labels) >= 30
-    assert set(refs) <= set(labels), sorted(set(refs)-set(labels))
+    all_labels=set(re.findall(r"\\label\{([^}]+)\}",
+        "\n".join((ROOT/c).read_text(encoding="utf-8") for c in chapters)))
+    assert set(refs) <= all_labels, sorted(set(refs)-all_labels)
+    grtop=next(x["chapters"] for x in cat["books"] if x["id"]=="topological_groups")
+    targets=re.findall(r"\\atlasref\{GRTOP-(\d+)::([^}]+)\}",chapter)
+    assert len(targets)>=20
+    for n,label in targets:
+        target=(ROOT/grtop[int(n)-1]).read_text(encoding="utf-8")
+        assert rf"\label{{{label}}}" in target,(n,label)
     for label in ("thm:topog24-difference", "lem:topog24-closure",
                   "thm:topog24-regular", "thm:topog24-subgroup-closure",
                   "thm:topog24-open-quotient", "thm:topog24-coset-action",
                   "thm:topog24-coset-hausdorff",
                   "thm:topog24-normal-quotient", "thm:topog24-isomorphism",
                   "thm:topog24-coset-compact", "thm:topog24-identity-component",
-                  "thm:topog24-uniformities", "thm:topog24-birkhoff-kakutani",
+                  "thm:topog24-uniformities", "thm:topog24-birkhoff-kakutani", "thm:topog24-perfect-coset",
                   "cor:topog24-right-metric"):
         assert rf"\label{{{label}}}" in chapter
     for env in ("definicja", "twierdzenie", "stwierdzenie", "wniosek",

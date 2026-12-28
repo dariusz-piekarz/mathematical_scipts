@@ -203,6 +203,12 @@ def source_integration() -> tuple[int, int]:
         "lem:topog23-generic-vectors",
         "thm:topog23-cube-dimension",
         "cor:topog23-box-dimension",
+        "thm:topog23-extension-sphere",
+        "thm:topog23-closed-sum",
+        "thm:topog23-three-dimensions-compact-metric",
+        "thm:topog23-separable-zero",
+        "lem:topog23-product-triangulation",
+        "thm:topog23-compact-product-dim",
     ):
         assert rf"\label{{{new_label}}}" in chapter, new_label
     assert "twierdzenia Brouwera" in chapter
