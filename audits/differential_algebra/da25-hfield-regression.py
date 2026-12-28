@@ -19,6 +19,7 @@ class DA25(unittest.TestCase):
             if n<0: self.assertGreater(-n,0)
     def test_references(self):
         s=P.read_text()
+        self.assertNotRegex(s, r'(?<!\\)\b(?:Longrightarrow|Rightarrow|Leftarrow|Leftrightarrow|qquad|quad)\b')
         files=list((ROOT/'chapters/pl/differential_algebra').glob('*.tex'))+list(P.parent.glob('2[0-5]-*'))
         labels={l for p in files for l in re.findall(r'\\label\{([^}]+)\}',p.read_text())}
         self.assertFalse(set(re.findall(r'\\ref\{([^}]+)\}',s))-labels)
