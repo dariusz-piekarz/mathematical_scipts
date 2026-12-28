@@ -315,6 +315,8 @@ def route(before,after,changed,*,rtpc_validation_unchanged=False,alias_delta=Non
             paths['.github/workflows/'+workflow+'.yml']=owners
     if 'algebraic_geometry' in all_books:
         paths['sources/pl/geometria_algebraiczna(1).tex']={'algebraic_geometry'}
+    if 'distribution_theory' in all_books:
+        paths['.github/workflows/distribution-theory-book.yml']={'distribution_theory'}
     if 'convex_geometry' in all_books:
         paths['.github/workflows/convex-geometry-validation.yml']={'convex_geometry'}
     if 'convex_analysis' in all_books:

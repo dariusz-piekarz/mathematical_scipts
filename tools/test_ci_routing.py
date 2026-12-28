@@ -14,7 +14,7 @@ AT_NAMES = [
     f"algebraic-topology-audit-ch{i:02d}-{i+1:02d}"
     for i in range(1, 31, 2)
 ] + ["algebraic-topology-global-audit"]
-DT_NAMES = [f"distribution-theory-ch{i:02d}-{'audit' if i <= 21 else 'draft'}" for i in range(1, 27)]
+DT_NAMES = [f"distribution-theory-ch{i:02d}-{'audit' if i <= 21 else 'draft'}" for i in range(1, 27)] + ["distribution-theory-book"]
 FA_NAMES = [f"functional-analysis-ch{i:02d}" for i in list(range(1, 14)) + [26, 27, 28]] + ["functional-analysis-book"]
 ME_NAMES = [f"measure-theory-ch{i:02d}" for i in range(1, 24)] + ["measure-theory-global"]
 PDE_NAMES = [f"partial-differential-equations-ch{i:02d}" for i in range(1, 34)] + ["partial-differential-equations-global"]
@@ -83,6 +83,15 @@ class RoutingTests(unittest.TestCase):
             paths_for(source, "aa-tg-validation")
         with self.assertRaises(ValueError):
             paths_for(source.replace("at-34-integration-staging", "unexpected-ref"), name)
+
+    def test_full_dt_workflow_has_narrow_owner(self):
+        from ci_scope_router import catalog, route
+        current = catalog(ROOT)
+        result = route(current, current, {".github/workflows/distribution-theory-book.yml"})
+        self.assertTrue(result["scope_resolved"])
+        self.assertEqual(result["books"], ["distribution_theory"])
+        self.assertEqual(result["compile_books"], ["distribution_theory"])
+        self.assertFalse(result["full"])
 
     def test_unique_marker(self):
         for name in NAMES:
