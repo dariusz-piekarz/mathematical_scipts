@@ -62,7 +62,7 @@ class TestLargeCardinalsChapter37(unittest.TestCase):
         self.assertEqual(len(labels), 26)
         self.assertEqual(len(set(labels)), 26)
         refs = re.findall(r"\\(?:ref|eqref|autoref)\{([^}]+)\}", TEXT)
-        self.assertEqual(len(refs), 18)
+        self.assertEqual(len(refs), 21)
         all_labels = set()
         for chapter in logic_model_sources(DIRECTORY):
             all_labels.update(re.findall(

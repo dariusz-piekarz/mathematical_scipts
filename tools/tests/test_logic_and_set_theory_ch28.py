@@ -1,4 +1,4 @@
-"""Audyt 28: ordynały, supremum, indukcja, rekurencja i kardynały."""
+"""Audyt 28: ordynały, supremum, indukcja, rekurencja i liczby kardynalne."""
 from pathlib import Path
 from tools.tests.logic_model_sources import logic_model_sources
 import re
@@ -27,14 +27,14 @@ class TestChapter28(unittest.TestCase):
         self.assertFalse(stack)
 
     def test_complete_original_inventory(self):
-        counts={"definicja":4,"przyklad":5,"lemat":2,
-                "twierdzenie":5,"wniosek":1,"uwaga":3,"proof":8}
+        counts={"definicja":6,"przyklad":7,"lemat":6,
+                "twierdzenie":10,"wniosek":2,"uwaga":3,"proof":18}
         for env,count in counts.items():
             with self.subTest(env=env):
                 self.assertEqual(TEXT.count(r"\begin{"+env+"}"),count)
                 self.assertEqual(TEXT.count(r"\end{"+env+"}"),count)
         labels=re.findall(r"\\label\{([^}]+)\}",TEXT)
-        self.assertEqual(len(labels),17)
+        self.assertEqual(len(labels),29)
         self.assertEqual(len(labels),len(set(labels)))
 
     def test_required_material(self):
@@ -53,8 +53,27 @@ class TestChapter28(unittest.TestCase):
         for file in files:
             labels.update(re.findall(r"\\label\{([^}]+)\}",file.read_text("utf8")))
         refs=re.findall(r"\\(?:ref|eqref|autoref)\{([^}]+)\}",TEXT)
-        self.assertEqual(len(refs),20)
+        self.assertEqual(len(refs),33)
         self.assertFalse(set(refs)-labels)
+
+    def test_cardinal_foundations(self):
+        for label in ("lem:card-infinite-limit-ordinal","thm:card-successor-exists",
+                      "def:card-alephs","lem:card-aleph-exhaustion",
+                      "thm:card-infinite-square","cor:card-infinite-arithmetic",
+                      "lem:card-indexed-sum-bound","def:ordinal-cofinality",
+                      "lem:cofinal-increasing-sequence","thm:cofinality-regular",
+                      "thm:card-successor-regular","thm:cofinality-power"):
+            self.assertIn(r"\label{"+label+"}",TEXT)
+        # Finite initial segments of the actual well-order on pairs:
+        for bound in range(1,8):
+            pairs=sorted(((i,j) for i in range(bound) for j in range(bound)),
+                         key=lambda pair:(max(pair),pair[0],pair[1]))
+            for k,(i,j) in enumerate(pairs):
+                m=max(i,j)
+                self.assertTrue(all(max(x,y)<=m for x,y in pairs[:k]))
+                self.assertLess(k,(m+1)**2)
+        self.assertIn(r"\ref{thm:card-koenig}",TEXT)
+        self.assertIn(r"\theta^\kappa=(2^\kappa)^\kappa",TEXT)
 
     def test_ordinal_successors_and_unions_on_finite_models(self):
         # 0,...,6 jako zbiory przechodnie von Neumanna.
