@@ -46,7 +46,7 @@ class Chapter20(unittest.TestCase):
             r"\partial^\alpha(e_U\varphi)=e_U(\partial^\alpha\varphi)",
             r"\langle T|_U,\partial^\alpha\varphi\rangle",
             r"Przedłużenie $F$ funkcji $\chi f$",
-            r"\int_{\R^d}F\,\partial_j\Phi",
+            r"\int_{\R^d}F(x)\,\partial_j\Phi(x)\,\mathrm d\lambda_d(x)",
             r"\langle T_{\partial^\alpha f},\varphi\rangle",
             r"\ref{prop:regular-injective19}",
         ):
