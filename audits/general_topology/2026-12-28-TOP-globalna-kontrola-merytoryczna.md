@@ -31,7 +31,10 @@ W trakcie zestawienia z planem zidentyfikowano dwa brakujące odsyłacze, nie lu
 |20| `5e9802d7b5ba2794ba55ce0a2351cd27f1617f3c` | 19 | 1 | 0 |
 |21| `84a156ef2d7f63e735eb1d22780d2598cdd3c748` | 15 | 2 | 1 |
 |22| `e6c9bf8f53c72518f61258b40fc2113cbfe807d3` | 11 | 5 | 1 |
-|23| `812cdb4f9e21621d5151b36bbbcc3a2690e8ee4a` | 34 | 1 | 1 |
+|23| `181dda677675f4fab5cb72897029a64ff464f7c1` | 34 | 1 | 1 |
 |24| `bb353b81930e4debba4113217edfe0827797aba5` | 7 | 5 | 1 |
 |25| `e4066fa164ea9a6667a3cee9f70c52022dab1958` | 14 | 2 | 1 |
 |26| `832e0fb4169a0da3e4bf6b39ae911bbaffe20cf4` | 9 | 2 | 1 |
+
+## Korekta identyfikatora routingu AT-20
+CI kanoniczny fe35638 (52219838644) wykazał jedyny nierozwiązany odsyłacz GT23: AT-20::thm:lefschetz-v10. Etykieta i źródło rozdziału topologii algebraicznej są prawidłowe, lecz resolver rejestruje ten rozdział jako TOP-20; poprzednia, produkcyjnie rozwiązywana postać odsyłacza z 6bd6bb0 była TOP-20::thm:lefschetz-v10. Przywrócono dokładny identyfikator resolvera (tekst wyświetlany pozostaje AT-20 z jawną nazwą skryptu), bez żadnej zmiany treści twierdzenia. GT23 `812cdb4f9e21621d5151b36bbbcc3a2690e8ee4a`→`181dda677675f4fab5cb72897029a64ff464f7c1`. Ponowny końcowy CI wymagany.
