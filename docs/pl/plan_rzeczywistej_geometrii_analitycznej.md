@@ -81,3 +81,5 @@ RGA-03: audyt naprawczy, E3/DG-01 i R3/S3, blob `e22cd6d8c155d620a9f82411c417a09
 RGA-04: szkic przygotowawczy, blob `1235304dccb11c081ea744de84174bbb0286d1c7`, [raport](../../audits/real_analytic_geometry/2026-12-28-RGA-04-przygotowanie.md). Zweryfikowany wynik zewnętrzny Rislera (tw. 4.1, s. 121–122), dowody własne algebry i konsekwencji. Dalej audyt naprawczy.
 
 RGA-04: audyt naprawczy na blobie `7633919a98730d44306f180d6e20d78e68433dbf`, uzupełniony dowód rzeczywistości minimalnych ideałów pierwszych. [Raport](../../audits/real_analytic_geometry/2026-12-28-RGA-04-audyt-naprawczy.md). Następnie E3/DG01.
+
+RGA-04: wspólny E3/DG01, DK01 i techniczna diagnoza na blobie `d746f470578c17c64fb2311d2a28efa91ad98105`, 9 dowodów (w tym wyprowadzenie z dokładnie cytowanego zewnętrznego kierunku Rislera), 4 przykłady, 15 jednostek formalnych. [E3/DG01](../../audits/real_analytic_geometry/2026-12-28-RGA-04-E3-DG01.md), [DK01](../../audits/real_analytic_geometry/2026-12-28-RGA-04-DK01.md), [lokalny techniczny](../../audits/real_analytic_geometry/2026-12-28-RGA-04-odbior-techniczny-lokalny.md). Diagnostyczny resolver 19/19 i PDF 38 stron RGA-01–04. Następnie RGA-05.
