@@ -1,0 +1,494 @@
+% RGA-22 — materiał roboczy, nieaktywny katalogowo.
+\chapter{Rozwiązywanie osobliwości krzywych i powierzchni}
+\label{rga:ch:curve-surface-resolution}
+
+Rozdmuchania punktów pozwalają rozwiązać osobliwości
+rzeczywistych krzywych płaskich. Wyprowadzimy skończoność
+tego procesu z rzeczywistych parametryzacji analitycznych
+otrzymanych w RGA-14. Następnie rozliczymy normalizację
+pierścienia jednej gałęzi oraz dwa modele powierzchni.
+Ogólne rozwiązanie osobliwości i principalizacja wymagają
+odrębnego twierdzenia, które omówimy w RGA-23.
+
+\section{Parametryzacja pierwotna i rząd gałęzi}
+\label{rga:sec:primitive-curve}
+
+Niech $\mathbb K\{t\}$ będzie pierścieniem zbieżnych
+szeregów potęgowych jednej zmiennej nad
+$\mathbb K\in\{\R,\C\}$, a $\operatorname{ord}_t h$
+oznacza najmniejszy indeks niezerowego współczynnika
+$h$, z konwencją $\operatorname{ord}_t0=+\infty$.
+Ciało ułamków oznaczamy przez $\operatorname{Frac}$.
+
+\begin{definicja}[Parametryzacja pierwotna]
+\label{rga:def:primitive-parametrization}
+Niech $\gamma(t)=(a(t),b(t))$, gdzie $a,b\in\R\{t\}$,
+$a(0)=b(0)=0$ i $\gamma$ nie jest stała.
+Oznaczmy przez
+$\C\{a,b\}$ obraz homomorfizmu
+$\C\{X,Y\}\to\C\{t\}$ danego podstawieniem
+$(X,Y)=(a(t),b(t))$.
+Parametryzację nazywamy pierwotną, gdy
+\[
+ \operatorname{Frac}(\C\{a,b\})=
+ \operatorname{Frac}(\C\{t\}).
+\]
+Rzędem parametryzacji nazywamy
+$\min(\operatorname{ord}_t a,\operatorname{ord}_t b)$.
+\end{definicja}
+
+\begin{lemat}[Test pierwotności]
+\label{rga:lem:primitive-gcd}
+Jeżeli $a(t)=\epsilon t^m$, $\epsilon\in\{-1,1\}$,
+$m\geq1$ i $b(t)=\sum_{j\geq1}b_jt^j$, to $\gamma$ jest
+pierwotna wtedy i tylko wtedy, gdy
+\[
+ \gcd(\{m\}\cup\{j:b_j\ne0\})=1.
+\]
+\end{lemat}
+\begin{proof}
+Niech $L=\operatorname{Frac}(\C\{t\})$ i
+$K=\operatorname{Frac}(\C\{t^m\})$.
+Każdy zbieżny szereg w $t$ rozkłada się w postaci
+$\sum_{r=0}^{m-1}t^r h_r(t^m)$ z szeregiem $h_r$
+zbieżnym w otoczeniu zera, przez pogrupowanie według
+reszt modulo $m$. Każdy ułamek szeregu jest
+szeregiem Laurenta o skończonej części głównej,
+ponieważ niezerowy mianownik jest iloczynem potęgi
+$t$ i jednostki. Analogiczne pogrupowanie
+daje rozwinięcie w bazie $1,t,\ldots,t^{m-1}$
+nad $K$. Niezależność wynika z rozłączności klas
+wykładników modulo $m$. Stąd $[L:K]=m$.
+Jeżeli $d>1$ dzieli $m$ i każdy indeks $j$
+z $b_j\ne0$, to obraz podstawienia zawiera się
+w $\C\{t^d\}$; wszystkie jego ułamki mają
+wyłącznie wykładniki podzielne przez $d$,
+a więc nie zawierają $t$.
+
+Jeśli wspólny dzielnik wynosi jeden, to $m$
+automorfizmów $t\mapsto\zeta t$, gdzie
+$\zeta^m=1$, daje parami różne elementy $b(\zeta t)$.
+Istotnie równość dla dwóch pierwiastków oznacza,
+że ich iloraz ma potęgę $j$ równą jeden dla każdego
+niezerowego współczynnika. Jego rząd dzieli także
+$m$, a więc jest jeden.
+Wielomian minimalny $b$ nad $K$ ma zatem
+co najmniej $m$ różnych pierwiastków, gdyż każdy
+z tych automorfizmów ustala $K$.
+Jego stopień nie przekracza $m=[L:K]$.
+W konsekwencji $K(b)=L$, a ciało ułamków
+$\C\{a,b\}$ zawiera $K(b)$. Dowodzi to żądanej równości.
+\end{proof}
+
+\begin{wniosek}[Usuwanie wspólnej ramifikacji]
+\label{rga:cor:primitive-arc}
+Każdy jednostronny łuk płaskiego zbioru analitycznego
+z Twierdzenia~\ref{rga:thm:analytic-plane-branches}
+ma pierwotną parametryzację analityczną po zmianie
+dodatniego parametru.
+\end{wniosek}
+\begin{proof}
+W parametryzacji $(\epsilon t^m,b(t))$ przyjmujemy
+$d=\gcd(\{m\}\cup\{j:b_j\ne0\})$ i $s=t^d$ dla $t>0$.
+Wówczas $a=\epsilon s^{m/d}$, a drugi szereg jest
+zbieżnym szeregiem w $s$ o współczynnikach $b_{dj}$.
+Nowe wykładniki mają wspólny dzielnik jeden,
+więc stosujemy poprzedni lemat.
+Zmiana $t\mapsto s$ jest bijekcją na odpowiednio
+małych dodatnich przedziałach. Szeregi dają
+również analityczne przedłużenie przez zero.
+Jeżeli równanie analityczne znika na łuku dodatnim,
+to złożenie z przedłużoną parametryzacją jest
+analityczną funkcją jednej zmiennej i znika
+na całym dostatecznie małym przedziale.
+\end{proof}
+
+\section{Zmniejszanie rzędu przez rozdmuchania}
+\label{rga:sec:curve-order-reduction}
+
+\begin{lemat}[Podniesienie parametryzacji]
+\label{rga:lem:curve-arc-lift}
+Niech $a$ będzie składową parametryzacji $\gamma$
+o minimalnym skończonym rzędzie. W mapie rozdmuchania
+początku (Twierdzenie~\ref{rga:thm:blowup-charts}) $x=s$, $y=sw$ podniesienie ma postać
+$(a(t),b(t)/a(t))$. Iloraz jest analityczny po
+uzupełnieniu w zerze. Podniesienie zachowuje
+pierwotność; po przesunięciu punktu podniesienia do
+początku możemy ponownie obliczyć jego rząd.
+Jeśli $\gamma'(0)\ne0$, to podniesienie jest gładkim
+analitycznym łukiem z niezerową pochodną w zerze.
+\end{lemat}
+\begin{proof}
+Rozkład $a=t^m u$, $u(0)\ne0$, oraz podzielność
+$b$ przez $t^m$ dowodzą analityczności ilorazu.
+Poza $t=0$ formuła jest wymuszona przez
+$\pi(a,b/a)=(a,b)$ i rozszerza się na zero.
+Po przesunięciu $w$ o stałą $c=(b/a)(0)$
+nowe kiełki to $a$ i $q=b/a-c$.
+Dla każdego zbieżnego szeregu $F(X,Y)$ złożenie
+$F(X,X(Q+c))$ jest zbieżnym szeregiem w $(X,Q)$,
+więc $F(a,b)=F(a,a(q+c))$ należy do nowego
+pierścienia. Stare ciało ułamków zawiera się zatem
+w nowym; nowe z kolei jest podciałem
+$\operatorname{Frac}(\C\{t\})$. Jeśli stare jest
+całym tym ciałem, równość zachodzi także dla nowego.
+To dowodzi zachowania pierwotności.
+Jeżeli stary rząd jest jeden, minimalna składowa
+$a$ ma niezerową pochodną, która pozostaje
+pierwszą współrzędną podniesienia; twierdzenie
+o funkcji odwrotnej daje analityczne osadzenie łuku.
+\end{proof}
+
+\begin{twierdzenie}[Skończoność rozwiązania jednej gałęzi]
+\label{rga:thm:single-branch-resolution}
+Każdą pierwotną parametryzację analityczną krzywej
+płaskiej można po skończenie wielu rozdmuchaniach
+kolejnych punktów podniesienia doprowadzić do
+parametryzacji o niezerowej pochodnej w zerze.
+\end{twierdzenie}
+\begin{proof}
+Przenosimy punkt parametryzacji do początku mapy lokalnej
+i w razie potrzeby zamieniamy składowe.
+Niech rząd minimalny wynosi $m$,
+$a(t)=t^m u(t)$, $u(0)\ne0$.
+Po zmianie parametru
+$\tau=t(|u(t)|)^{1/m}$, analitycznej i o niezerowej
+pochodnej w zerze, mamy $a=\epsilon\tau^m$,
+$\epsilon=\operatorname{sgn}u(0)$.
+Pierwotność zachowuje się, ponieważ zmiana parametru
+indukuje izomorfizm pierścieni zbieżnych szeregów
+i ich ciał ułamków.
+Jeśli $m=1$, teza jest spełniona.
+
+Załóżmy $m>1$. Z Lematu~\ref{rga:lem:primitive-gcd}
+wynika istnienie najmniejszego indeksu $q$ niepodzielnego
+przez $m$, przy którym współczynnik $b$ jest niezerowy.
+Wszystkie wcześniejsze niezerowe wyrazy mają
+stopnie podzielne przez $m$, mogą więc zostać usunięte
+przez analityczną zmianę współrzędnych $y\mapsto y-P(x)$
+z odpowiednim wielomianem $P$ bez wyrazu stałego.
+Nie zmienia to przestrzeni ani pierwotności,
+a $\operatorname{ord}_\tau(b-P(a))=q$.
+Ponieważ $m$ był minimalnym rzędem, mamy $q>m$.
+Zapiszmy $q=hm+r$, $h\geq1$, $0<r<m$.
+Kolejno $h$ razy rozdmuchujemy punkt podniesienia,
+używając mapy, w której pierwsza współrzędna
+pozostaje $a=\epsilon\tau^m$, a druga jest dzielona
+przez $a$. Przed ostatnim dzieleniem jej rząd
+wynosi co najmniej $m+r>m$, zatem każdorazowo
+iloraz jest analityczny i znika w zerze.
+Po $h$ krokach druga składowa ma rząd $r$.
+Na mocy poprzedniego lematu nadal mamy
+parametryzację pierwotną. Minimalny rząd zmalał
+z dodatniej liczby całkowitej $m$ do $r$.
+Indukcja względem $m$ kończy dowód.
+\end{proof}
+
+\section{Rozdzielanie gałęzi i przecięcia normalne}
+\label{rga:sec:plane-embedded-resolution}
+
+\begin{definicja}[Przecięcia normalne krzywych na powierzchni]
+\label{rga:def:surface-normal-crossing}
+Domknięty zbiór krzywych na rozmaitości analitycznej
+wymiaru dwa ma proste przecięcia normalne, jeżeli
+w otoczeniu każdego punktu jest opisany, w pewnych
+współrzędnych analitycznych, jednym z równań
+$x=0$, $y=0$, $xy=0$ (albo jest pusty).
+Składowe lokalne są więc gładkie
+i dwie różne składowe przecinają się poprzecznie.
+\end{definicja}
+
+\begin{lemat}[Rozdzielanie i zachowanie przecięć normalnych]
+\label{rga:lem:separate-smooth-branches}
+Dwie różne gładkie analityczne gałęzie krzywej
+przechodzące przez jeden punkt można rozdzielić
+przez skończenie wiele rozdmuchań punktów.
+Rozdmuchanie punktu zbioru o prostych przecięciach
+normalnych na powierzchni zachowuje tę własność
+dla sumy transformat właściwych i nowego dzielnika.
+\end{lemat}
+\begin{proof}
+Wybieramy współrzędną $x$, której różniczka
+nie zeruje się na żadnym z dwóch kierunków
+stycznych. Obie krzywe są wykresami funkcji
+analitycznych $y=f_i(x)$, $f_i(0)=0$.
+Różność kiełków oznacza
+$d=\operatorname{ord}_x(f_1-f_2)<+\infty$.
+W mapie $y=xw$ po rozdmuchaniu funkcje wykresów
+to $f_i(x)/x$. Jeśli $d=1$, punkty na dzielniku
+są różne. Jeśli $d>1$, oba ilorazy mają tę samą
+wartość w zerze i po przesunięciu tej wartości
+do zera ponownie są wykresami, z różnicą
+rzędu $d-1$. Indukcja względem $d$ daje rozdzielenie.
+
+Dla lokalnego równania $x=0$ mapy rozdmuchania
+mają postać $(x,y)=(s,sw)$ i $(x,y)=(sw,s)$.
+W pierwszej sumą dzielnika i transformaty jest $s=0$,
+w drugiej $sw=0$. Dla $xy=0$ w obu mapach suma
+ma równanie $sw=0$. Poza centrum nic się nie zmienia;
+jeśli centrum leży poza starym zbiorem, pojawia się
+jedynie gładki dzielnik.
+\end{proof}
+
+\begin{lemat}[Poprzeczność z dzielnikiem]
+\label{rga:lem:curve-transverse-exceptional}
+Niech $C$ będzie kiełkiem gładkiej gałęzi przy punkcie
+zbioru $D$ o prostych przecięciach normalnych na
+powierzchni, niezawartym w kiełku $D$.
+Po skończenie wielu rozdmuchaniach punktów gałęzi
+nad rozważanym punktem jej transformata właściwa spotyka
+sumę dzielników w punktach należących do jednej
+składowej i poprzecznie.
+\end{lemat}
+\begin{proof}
+Rozważamy kiełek przy jednym punkcie przecięcia.
+Współrzędne $x(t),y(t)$ gładkiej parametryzacji
+mają minimalny rząd jeden.
+Jeśli $D=\{x=0\}$, to $a=\operatorname{ord}_t x$
+jest skończony. Dla $a=1$ krzywa jest już poprzeczna.
+Dla $a>1$ druga współrzędna ma rząd jeden.
+W mapie $y=s$, $x=sw$ nowy dzielnik ma równanie $s=0$,
+a stara transformata $w=0$; rzędy odpowiednich
+składowych gałęzi wynoszą $1,a-1$.
+
+Jeśli $D=\{xy=0\}$, to oba rzędy są skończone
+(gałąź nie leży w $D$) i co najmniej jeden jest równy
+jeden. Gdy rzędy są różne, wybieramy mapę z
+minimalną składową jako $s$, dzielimy składową
+o większym rzędzie przez $s$ i otrzymujemy nowe rzędy
+$1,b-1$ dla $b>1$. Gdy oba wynoszą jeden, iloraz
+ma niezerową wartość w zerze; w punkcie podniesienia
+pozostaje tylko nowy dzielnik $s=0$ i gałąź przecina
+go poprzecznie, ponieważ $s'(0)\ne0$.
+Gałąź przez cały proces pozostaje gładka na mocy
+Lematu~\ref{rga:lem:curve-arc-lift}, a dzielniki
+mają proste przecięcia normalne na mocy poprzedniego
+lematu. Indukcja względem większego rzędu
+kończy argument.
+\end{proof}
+
+\begin{twierdzenie}[Lokalne rozwiązanie rzeczywistej krzywej płaskiej]
+\label{rga:thm:real-plane-curve-resolution}
+Niech $X$ będzie kiełkiem zbioru analitycznego
+w $0\in\R^2$, różnym od kiełka całego otoczenia.
+Istnieje skończony ciąg rozdmuchań punktów nad zerem
+taki, że domknięcie przeciwobrazu $X\setminus\{0\}$
+(czyli transformata właściwa względem zera) jest, w otoczeniu włókna nad zerem, sumą rozłącznych
+gładkich krzywych analitycznych, a każda przecina
+dzielnik wyjątkowy poprzecznie w punktach
+należących tylko do jednej jego składowej.
+Dzielniki wyjątkowe mają proste przecięcia normalne.
+Jeśli $0$ jest izolowany w $X$, transformata ta
+jest pusta.
+\end{twierdzenie}
+\begin{proof}
+Kiełek $X$ można opisać jednym równaniem,
+sumą kwadratów skończenie wielu równań.
+Ponieważ $X$ nie wypełnia otoczenia,
+równanie nie jest identycznie zerowe.
+Twierdzenie o parametryzacji krzywej płaskiej
+z RGA-14 i Wniosek~\ref{rga:cor:primitive-arc}
+dają skończoną rodzinę łuków analitycznych przez zero,
+pierwotnych i przedłużonych na obie strony parametru.
+Równanie $X$ znika na tych przedłużeniach, a względem
+odpowiedniego reprezentanta ich obrazy wraz z zerem
+pokrywają $X$. Jeśli nie ma łuków, jeden
+rozdmuchanie wystarcza do otrzymania pustej transformaty.
+
+Wykonujemy najpierw rozwiązanie każdej z
+skończenie wielu parametryzacji przez
+Twierdzenie~\ref{rga:thm:single-branch-resolution}.
+Każde rozdmuchanie rozważamy globalnie nad
+małym otoczeniem, więc inne łuki mogą być
+dotknięte tylko wtedy, gdy ich podniesienia
+przechodzą przez centrum. Jeśli łuk był już gładki,
+pozostaje gładki dzięki Lematowi~\ref{rga:lem:curve-arc-lift}.
+Po skończenie wielu krokach wszystkie podniesienia
+są gładkie. Łuki o identycznych kiełkach obrazu
+traktujemy jako jedną gałąź. Rozdzielamy skończenie
+wiele par różnych gałęzi o wspólnym punkcie
+nad zerem za pomocą
+Lematu~\ref{rga:lem:separate-smooth-branches}.
+Para już rozdzielona nie może ponownie spotkać się
+w dalszych rozdmuchaniach, ponieważ obrazy przez
+odwzorowanie rozdmuchania musiałyby być równe.
+Następnie poprawiamy poprzeczność każdej pozostałej
+gałęzi zgodnie z Lematem~\ref{rga:lem:curve-transverse-exceptional}.
+Rozdzielone wcześniej gałęzie nie są dotknięte
+przez centra wybrane na innej gałęzi.
+Pierwsze rozdmuchanie daje jeden gładki dzielnik;
+kolejne zachowują proste przecięcia normalne.
+
+Pozostaje ustalić, czy uzyskane gładkie łuki są
+całą transformatą. Za każdym razem ich analityczne
+podniesienie zgadza się poza wyjątkowym włóknem
+z wymuszonym podniesieniem przez izomorfizm.
+Każdy reprezentant łuku z parametrem w dostatecznie
+małym domkniętym przedziale ma zwarty obraz,
+a zatem jego domknięcie przy zerze zawiera tylko
+punkt określony przez podniesioną parametryzację.
+Dla dowolnego ciągu punktów transformaty
+nad punktami $X$ zbiegającymi do zera wybieramy
+podciąg odpowiadający jednemu z łuków.
+Jego punkty parametrów zbiegają do zera
+zgodnie z pierwotnymi współrzędnymi
+$x=\epsilon t^m$.
+Ciąg podniesiony zbiega więc do określonego punktu
+gładkiej gałęzi. Nie pojawiają się inne punkty
+włókna. Po zmniejszeniu otoczenia własności lokalne
+wynikają z przedstawionych parametryzacji
+i skończoności gałęzi.
+\end{proof}
+
+\begin{przyklad}[Ostrze półsześcienne]
+\label{rga:ex:semicubical-resolution}
+Niech $X=\{y^2=x^3\}$ z parametryzacją
+$(x,y)=(t^2,t^3)$. W mapie pierwszego rozdmuchania
+$x=s$, $y=sw$ transformata właściwa ma równanie
+$s=w^2$. Jest gładka, ale styczna do $s=0$.
+Rozdmuchujemy punkt $(s,w)=(0,0)$ w mapie
+$w=r$, $s=rv$; transformata ma równanie $v=r$,
+a stary i nowy dzielnik równanie $rv=0$.
+Gałąź przechodzi przez ich punkt przecięcia.
+Po trzecim rozdmuchaniu $r=q$, $v=qz$ jej
+transformata ma równanie $z=1$. Jest poprzeczna
+do $q=0$, a stara transformata $v=0$ ma $z=0$.
+Transformata $r=0$ leży w drugiej mapie i
+nie spotyka gałęzi przy $z=1$.
+Rozwiązanie gładkości wymagało jednego kroku,
+uzyskanie opisanej postaci przecięć normalnych trzech.
+\end{przyklad}
+
+\section{Normalizacja jednej gałęzi}
+\label{rga:sec:curve-normalization}
+
+\begin{twierdzenie}[Domknięcie całkowite pierścienia gałęzi]
+\label{rga:thm:primitive-normalization}
+Niech $\gamma(t)=(\epsilon t^m,b(t))$ będzie pierwotną
+parametryzacją rzeczywistą. Dla pierścienia
+$A=\R\{\epsilon t^m,b(t)\}$ jego ciało ułamków
+jest równe $\operatorname{Frac}(\R\{t\})$, a
+domknięciem całkowitym $A$ w tym ciele jest
+$\R\{t\}$. Ponadto $\R\{t\}$ jest skończonym
+$A$-modułem.
+\end{twierdzenie}
+\begin{proof}
+Przez pierwotność ciało ułamków zespolonego
+pierścienia podstawień jest $\operatorname{Frac}(\C\{t\})$.
+Każdy zespolony szereg podstawień ma część rzeczywistą
+i urojoną w $A$, ponieważ $a,b$ mają rzeczywiste
+współczynniki. Dla rzeczywistego ułamka $\eta$
+piszemy $\eta=(p+iq)/(r+is)$ z $p,q,r,s\in A$
+i $r+is\ne0$. Mnożąc licznik i mianownik przez
+$r-is$, otrzymujemy rzeczywisty mianownik
+$r^2+s^2\ne0$; ponieważ $\eta$ jest rzeczywisty,
+część urojona licznika jest zerowa. Zatem
+$\eta\in\operatorname{Frac}(A)$.
+To daje równość ciał.
+
+Rozkład według klas wykładników modulo $m$
+przedstawia każdy element $\R\{t\}$ jako
+$\sum_{j=0}^{m-1}t^j h_j(t^m)$ z $h_j\in\R\{T\}$.
+Pierścień $A$ zawiera $\R\{t^m\}$.
+Stąd $\R\{t\}$ jest generowany nad $A$ przez
+$1,t,\ldots,t^{m-1}$. Jest całkowy nad $A$:
+dla elementu $z\in\R\{t\}$ mnożenie przez $z$
+na skończenie generowanym module daje relacje
+$zt^i=\sum_j c_{ij}t^j$ z $c_{ij}\in A$;
+pomnożenie układu przez macierz dołączoną daje
+$\det(zI-C)t^i=0$ dla wszystkich generatorów.
+Generator $1$ pokazuje, że $z$ spełnia moniczne
+równanie $\det(zI-C)=0$ nad $A$.
+
+Jeśli $z$ z ciała ułamków jest całkowy nad $\R\{t\}$,
+musi mieć nieujemny rząd. Gdyby jego rząd wynosił
+$-d<0$, w monicznym równaniu stopnia $N$ wyraz
+$z^N$ miałby rząd $-Nd$, ściśle mniejszy od
+każdego pozostałego wyrazu ze współczynnikami
+analitycznymi. Nie mógłby ulec skróceniu.
+Ułamek o nieujemnym rzędzie sam jest zbieżnym
+szeregiem potęgowym, bo niezerowy mianownik jest
+potęgą $t$ pomnożoną przez jednostkę.
+Wynika stąd całkowite domknięcie $\R\{t\}$.
+Każdy element całkowy nad $A$ jest także całkowy
+nad $\R\{t\}$ w tym samym ciele, więc należy
+do $\R\{t\}$. Wraz z całkowością rozszerzenia
+daje to żądaną równość.
+\end{proof}
+
+\begin{przyklad}[Normalizacja ostrza]
+\label{rga:ex:cusp-normalization}
+Dla $(t^2,t^3)$ mamy
+$A=\R\{t^2,t^3\}$. Element $t=t^3/t^2$
+należy do ciała ułamków $A$, ale nie do $A$,
+ponieważ każdy szereg podstawień ma zerowy
+współczynnik przy $t^1$.
+Spełnia równanie $T^2-t^2=0$ nad $A$.
+Domknięcie całkowite to $\R\{t\}$,
+generowane przez $1,t$. Normalizacja rozdziela
+parametr od osobliwej geometrii jego obrazu.
+\end{przyklad}
+
+W normalizacji powyżej rozpatrywaliśmy konkretny
+pierścień jednej parametryzowanej gałęzi. Nie jest
+to twierdzenie o skończoności normalizacji dowolnego
+rzeczywistego lokalnego pierścienia analitycznego.
+
+\section{Modele powierzchni}
+\label{rga:sec:surface-models}
+
+\begin{przyklad}[Rozwiązanie rzeczywistego stożka kwadratowego]
+\label{rga:ex:quadratic-cone-resolution}
+Niech $X=\{z^2=x^2+y^2\}\subset\R^3$.
+Rozdmuchujemy początek układu. W mapie $z=s$,
+$x=su$, $y=sv$ otrzymujemy
+$s^2(1-u^2-v^2)=0$. Równanie resztowe to
+$u^2+v^2=1$, o niezerowej różniczce w kierunkach
+$(u,v)$. Każdy jego punkt na $s=0$ należy
+do transformaty właściwej, przez zmianę $s$ przy
+ustalonych $(u,v)$.
+W mapach $x=s$ i $y=s$ dostajemy odpowiednio
+równania $v^2=1+u^2$ z odpowiednią zamianą
+nazw współrzędnych; także tam różniczka
+w zmiennych kierunkowych jest niezerowa.
+Wynika stąd gładkość transformaty i poprzeczność
+do dzielnika we wszystkich mapach.
+Włókno nad początkiem to rzeczywista stożkowa
+$[x:y:z]$ spełniająca $z^2=x^2+y^2$.
+Każdy jej punkt ma $z\ne0$, a podział przez $z$
+daje identyfikację z okręgiem jednostkowym.
+\end{przyklad}
+
+\begin{przyklad}[Parasol Whitneya i centrum dodatniego wymiaru]
+\label{rga:ex:whitney-umbrella-blowup}
+Niech $X=\{x^2=y^2z\}\subset\R^3$.
+Zbiór zer, w których różniczka funkcji definiującej
+znika, to oś $Z=\{x=y=0\}$,
+ponieważ wektor pochodnych tej funkcji jest
+$(2x,-2yz,-y^2)$. Rozdmuchujemy tę gładką oś.
+W mapie $y=s$, $x=sw$ równanie całkowite
+to $s^2(w^2-z)=0$. Równanie resztowe $z=w^2$
+jest gładkie i poprzeczne do $s=0$, więc na mocy Twierdzenia~\ref{rga:thm:blowup-normal-order}
+opisuje transformatę właściwą rzeczywistego zbioru,
+przy czym do równości wystarcza niezerowa pochodna
+względem $z$ na $s=0$.
+W drugiej mapie $x=s$, $y=sw$ równanie resztowe
+to $w^2z=1$, gdzie $w\ne0$, i również ma
+niezerową pochodną względem $z$.
+Nad punktem osi o $z>0$ są dwie proste kierunkowe
+$w=\pm\sqrt z$ w pierwszej mapie; dla $z=0$
+jest jedna. Nad $z<0$ nie ma punktu transformaty właściwej:
+w pobliżu takiego punktu oś jest całym rzeczywistym
+zbiorem zer. Sama oś nie może więc być odzyskana
+jako obraz tej transformaty. To rozdmuchanie rozwiązuje
+dwuwymiarową część parasola, lecz nie jest
+surjekcyjną desingularizacją całego niejednorodnego
+rzeczywistego zbioru $X$. Należałoby uwzględnić
+również składnik osi.
+\end{przyklad}
+
+Rozdmuchania punktów oraz gładkich centrów dodatniego
+wymiaru mają zatem odmienną rolę. W następnym rozdziale
+rozróżnimy rozwiązanie osobliwości, rozwiązanie
+osadzone, principalizację ideału i redukcję
+przestrzeni analitycznej.

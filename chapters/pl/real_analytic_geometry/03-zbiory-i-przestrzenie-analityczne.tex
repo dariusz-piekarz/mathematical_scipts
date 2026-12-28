@@ -1,0 +1,954 @@
+% RGA-03 — materiał roboczy, nieaktywny katalogowo.
+\chapter{Zbiory i przestrzenie rzeczywiście analityczne}
+\label{rga:ch:analytic-spaces}
+
+\noindent\textbf{Cel.}
+Zbiory rozwiązań analitycznych równań opisujemy lokalnie
+za pomocą skończenie wielu równań, ale sam zbiór punktów
+nie przechowuje pełnej informacji algebraicznej.
+Rozróżnimy trzy operacje: wzięcie zbioru zer, zbudowanie
+przestrzeni lokalnie określonej równaniami oraz usunięcie
+nilpotentów. Pokażemy też, jak odczytać odwzorowania
+przestrzeni analitycznych z morfizmów snopów i jak realizować
+je lokalnie przez odwzorowania otoczeń euklidesowych.
+Pracujemy nad $\R$.
+
+\section{Zbiory analityczne i ich kiełki}
+\label{rga:sec:analytic-sets}
+
+Dla rozmaitości rzeczywiście analitycznej $M$ i jej
+otwartego podzbioru $U$ oznaczamy pierścień rzeczywistych
+funkcji analitycznych na $U$ przez $\mathcal O_M(U)$.
+Dla $p\in M$ pierścień kiełków oznaczamy $\mathcal O_{M,p}$,
+jak w \atlasref{RGA-01::rga:def:analytic-germ}{RGA-01}.
+
+\begin{definicja}[Zbiór rzeczywiście analityczny]
+\label{rga:def:analytic-set}
+Podzbiór $X\subseteq M$ nazywamy rzeczywiście analitycznym
+w $M$, jeżeli dla każdego $p\in M$ istnieje otwarte
+otoczenie $U\subseteq M$ punktu $p$, liczba $s\in\N_0$
+i $s$ funkcji $f_1,\ldots,f_s\in\mathcal O_M(U)$
+takie, że
+\[
+ X\cap U=Z_U(f_1,\ldots,f_s)
+ :=\{q\in U:f_i(q)=0\text{ dla każdego }1\leq i\leq s\}.
+\]
+Dla $s=0$ przyjmujemy $Z_U()=U$.
+W tej definicji warunek dotyczy wszystkich punktów
+otoczenia $M$, także punktów spoza $X$.
+\end{definicja}
+
+\begin{stwierdzenie}[Operacje lokalne na zbiorach analitycznych]
+\label{rga:prop:analytic-set-operations}
+Zbiór analityczny w $M$ jest domknięty w $M$.
+Skończone przecięcie i skończona suma zbiorów analitycznych
+w tej samej rozmaitości są analityczne.
+Jeśli $F:N\to M$ jest odwzorowaniem analitycznym rozmaitości,
+a $X$ jest analityczny w $M$, to $F^{-1}(X)$ jest analityczny
+w $N$.
+\end{stwierdzenie}
+\begin{proof}
+Dla danego $p\in M$ mamy $X\cap U$ względnie domknięty w $U$,
+gdyż wszystkie funkcje $f_i$ są ciągłe, a $\{0\}$ jest
+domknięty w $\R$. Dla każdego $p\in M\setminus X$
+otoczenie $U\setminus (X\cap U)$ jest otwarte w $M$,
+zawiera $p$ i jest rozłączne z $X$. Dopełnienie $X$
+jest więc otwarte.
+Dla dwóch zbiorów $X,Y$ zmniejszamy otoczenie punktu
+tak, by obie lokalne prezentacje obowiązywały na tym
+samym $U$. Niech $X\cap U=Z_U(f_1,\ldots,f_s)$,
+$Y\cap U=Z_U(g_1,\ldots,g_r)$. Przecięcie jest zbiorem
+zer wszystkich $f_i$ i $g_j$. Suma jest zbiorem zer
+wszystkich iloczynów $f_i g_j$, $1\leq i\leq s$,
+$1\leq j\leq r$: jeśli punkt nie należy do żadnego
+ze zbiorów, to pewne $f_i$ i pewne $g_j$ mają w nim
+wartości niezerowe, zatem także ich iloczyn.
+Jeśli punkt należy do jednego ze zbiorów, wszystkie
+iloczyny w nim znikają. Przypadek pustej rodziny równań
+daje całe $U$ i odpowiada pustej rodzinie iloczynów.
+Indukcja dowodzi obu tez dla skończonych rodzin.
+Dla przecięcia rodziny pustej mamy $M$, a dla sumy
+rodziny pustej zbiór pusty, określony równaniem $1=0$.
+
+Dla $p\in N$ wybieramy lokalny układ równań $f_i$
+dla $X$ w otoczeniu $U$ punktu $F(p)$.
+Ciągłość $F$ daje otwarte otoczenie $F^{-1}(U)$ punktu $p$;
+tam przeciwobraz $X$ jest zbiorem zer funkcji
+$f_i\circ F$, które są analityczne.
+\end{proof}
+
+\begin{przyklad}[Krzywa z osobliwością i zbiór nieanalityczny]
+\label{rga:ex:cross-and-halfline}
+W $\R^2$ zbiór $X=\{(x,y)\in\R^2:xy=0\}$ jest sumą osi
+współrzędnych. Poza początkiem jest lokalnie
+jednowymiarową podrozmaitością analityczną; w początku
+nie istnieje otoczenie początku, na którym jest podrozmaitością analityczną.
+Istotnie, gdyby był w początku podrozmaitością
+jednowymiarową, jego przestrzeń styczna zawierałaby
+wektory prędkości w $t=0$ dwóch analitycznych krzywych
+$t\mapsto(t,0)$ i $t\mapsto(0,t)$, czyli oba wektory
+bazy standardowej $\R^2$, co jest niemożliwe.
+Wymiar zero wymagałby izolowanego punktu, a wymiar dwa
+otwartego otoczenia w $\R^2$.
+
+Domknięta półprosta $Y=[0,\infty)\subseteq\R$ nie jest
+analityczna w $\R$. Gdyby lokalnie przy $0$ była
+zbiorem zer funkcji analitycznych $h_i$, to każda
+z nich znikałaby na pewnym przedziale $(0,\varepsilon)$.
+Po ograniczeniu ich dziedziny do $(-\varepsilon,\varepsilon)$
+twierdzenie o identyczności dla funkcji rzeczywiście
+analitycznych (\atlasref{RGA-01::rga:thm:analytic-map-identity}{RGA-01})
+dawałoby znikanie każdej $h_i$ na całym przedziale.
+Wtedy także punkty ujemne należałyby do $Y$.
+\end{przyklad}
+
+\begin{definicja}[Kiełek zbioru i jego ideał znikania]
+\label{rga:def:set-germ-ideal}
+Niech $p\in M$. Dwa podzbiory $X,Y$ otoczeń punktu $p$
+wyznaczają ten sam kiełek zbioru w $p$, gdy istnieje
+otwarte otoczenie $U$ punktu $p$ zawarte w obu
+otoczeniach, na którym $X\cap U=Y\cap U$.
+Klasę oznaczamy $X_p$.
+Dla kiełka zbioru $X_p$ definiujemy jego ideał znikania
+\[
+ I_p(X)=\{[h]_p\in\mathcal O_{M,p}:
+ h|_{X\cap V}=0\text{ na pewnym otwartym otoczeniu }V\ni p\},
+\]
+gdzie $V$ wybieramy także w dziedzinie reprezentanta $h$
+i w otoczeniu, w którym jest określony reprezentant $X$.
+\end{definicja}
+
+Warunek w definicji ideału jest niezależny od reprezentantów,
+bo wspólne mniejsze otoczenie zachowuje zarówno równość
+funkcji, jak i równość zbiorów. Sumowanie dwóch funkcji
+znikających na kiełku i mnożenie dowolnej funkcji
+analitycznej przez taką funkcję zachowuje znikanie:
+wystarczy przeciąć odpowiednie otoczenia.
+
+Dla ideału $J\subseteq\mathcal O_{M,p}$ wybieramy
+skończoną rodzinę generatorów $[f_1]_p,\ldots,[f_s]_p$,
+która istnieje na mocy
+\atlasref{RGA-02::rga:thm:noetherian}{noetherowskości
+pierścienia zbieżnych szeregów} oraz lokalnej mapy.
+Definiujemy $Z_p(J)$ jako kiełek zbioru zer $Z_U(f_1,\ldots,f_s)$,
+gdzie reprezentanty określono na wspólnym otwartym
+otoczeniu $U$ punktu $p$.
+
+\begin{lemat}[Niezależność zbioru zer od generatorów]
+\label{rga:lem:germ-zero-well-defined}
+Kiełek $Z_p(J)$ jest niezależny od skończonego układu
+generatorów ideału $J$ i od ich reprezentantów.
+\end{lemat}
+\begin{proof}
+Niech $([f_i]_p)_{1\leq i\leq s}$ i
+$([g_j]_p)_{1\leq j\leq r}$ będą dwoma układami
+generatorów. W pierścieniu kiełków mamy
+$[g_j]_p=\sum_{i=1}^s[a_{ji}]_p[f_i]_p$ dla pewnych
+$[a_{ji}]_p\in\mathcal O_{M,p}$ oraz
+$[f_i]_p=\sum_{j=1}^r[b_{ij}]_p[g_j]_p$ dla pewnych
+$[b_{ij}]_p\in\mathcal O_{M,p}$.
+Wybieramy jedno otoczenie, na którym wszystkie
+przedstawiciele są określone i wszystkie te równości
+zachodzą jako równości funkcji, co jest możliwe
+dzięki skończoności rodzin. Zerowanie wszystkich $f_i$
+wymusza zerowanie wszystkich $g_j$ i odwrotnie.
+Kiełki zbiorów zer są więc identyczne.
+Jeśli jedna rodzina generatorów jest pusta, to $J=(0)$,
+a pozostałe generatory reprezentują zerowe kiełki
+i znikają wspólnie po zmniejszeniu otoczenia.
+\end{proof}
+
+\begin{stwierdzenie}[Odpowiedniość ideałów i kiełków zer]
+\label{rga:prop:germ-galois}
+Niech $p\in M$. Dla dowolnego kiełka zbioru $X_p$ i dowolnego ideału
+$J\subseteq\mathcal O_{M,p}$ zachodzi równoważność
+\[
+ X_p\subseteq Z_p(J)
+ \quad\Longleftrightarrow\quad J\subseteq I_p(X).
+\]
+Zawieranie kiełków oznacza zawieranie reprezentantów
+na pewnym wspólnym otoczeniu $p$.
+Jeżeli $X_p$ jest kiełkiem zbioru analitycznego w otoczeniu
+$p$, to
+\[
+ Z_p(I_p(X))=X_p.
+\]
+\end{stwierdzenie}
+\begin{proof}
+Jeżeli $X_p\subseteq Z_p(J)$, to każdy generator $J$
+znika na $X_p$, więc $J\subseteq I_p(X)$.
+Odwrotnie, jeśli $J\subseteq I_p(X)$, to dla każdego
+z jego skończenie wielu generatorów istnieje
+otoczenie, na którym znika on na reprezentancie $X$.
+Po przecięciu tych otoczeń wszystkie generatory
+znikają jednocześnie, więc $X_p\subseteq Z_p(J)$.
+Obie implikacje obejmują $J=(0)$, dla którego
+$Z_p(J)=M_p$, oraz $J=\mathcal O_{M,p}$, dla którego
+$Z_p(J)$ jest kiełkiem pustym.
+
+Dla analitycznego $X_p$ istnieje skończony układ
+lokalnych równań $f_i$, więc $X_p=Z_p(J_0)$,
+gdzie $J_0=([f_i]_p)_i$. Mamy $J_0\subseteq I_p(X)$
+i dlatego $Z_p(I_p(X))\subseteq Z_p(J_0)=X_p$,
+a z równoważności zastosowanej do $J=I_p(X)$
+otrzymujemy inkluzję przeciwną.
+\end{proof}
+
+Nie twierdzimy, że $I_p(Z_p(J))=J$ dla każdego ideału.
+O dokładniejszym algebraicznym opisie ideału znikania
+będzie mowa w RGA-04. Co więcej, twierdzenie o
+noetherowskości jest twierdzeniem o pojedynczym
+pierścieniu kiełków; z niego samego nie wynika
+koherencja snopa wszystkich ideałów znikania na
+całym zbiorze analitycznym.
+
+\begin{przyklad}[Ideał obu osi w początku]
+\label{rga:ex:cross-ideal}
+Niech $X=Z_{\R^2}(xy)$ i $p=(0,0)$. W identyfikacji
+$\mathcal O_{\R^2,p}=\R\{x,y\}$ zachodzi
+\[
+ I_p(X)=(xy).
+\]
+Istotnie, niech $h(x,y)=\sum_{a,b\in\N_0}h_{ab}x^a y^b$
+będzie reprezentantem kiełka znikającego na $X_p$.
+Na obu osiach mamy $h(x,0)=0$ oraz $h(0,y)=0$ jako
+identyczności kiełków jednej zmiennej. Jednoznaczność
+rozwinięcia daje $h_{a0}=h_{0b}=0$ dla wszystkich
+$a,b\in\N_0$. Każdy pozostały wyraz zawiera czynnik
+$xy$. Dla promienia sumowalności $\rho>0$ szeregu $h$
+szereg
+\[
+ k=\sum_{a,b\geq1}h_{ab}x^{a-1}y^{b-1}
+\]
+ma ważoną sumę modułów współczynników nie większą
+niż $\rho^{-2}\sum_{a,b\in\N_0}|h_{ab}|\rho^{a+b}$, więc należy
+do $\R\{x,y\}$. Mamy $h=xyk$. Odwrotnie, każda
+wielokrotność $xy$ znika na obu osiach.
+W szczególności $(xy)$ jest ideałem radykalnym:
+jeśli $g^l\in(xy)$ dla $l\in\N$, to na osiach
+$g^l=0$ w pewnym otoczeniu zera, więc $g=0$ na nich.
+Z już udowodnionej równości mamy $g\in(xy)$.
+\end{przyklad}
+
+\section{Snop strukturalny modelu analitycznego}
+\label{rga:sec:analytic-structure-sheaf}
+
+Korzystamy z pojęć snopa i włókna snopa (pierścienia
+kiełków) rozwiniętych w
+\atlasref{ALG-04::def:snop}{geometrii algebraicznej}
+oraz \atlasref{ALG-04::def:stalk}{definicji włókna}.
+Dla $n\in\N_0$ i otwartego $U\subseteq\R^n$ funkcje analityczne
+tworzą snop $\mathcal O_U$ algebr nad $\R$: funkcje
+sklejają się na zgodnych otwartych częściach,
+a analityczność jest własnością lokalną.
+Wyrażenie $\mathcal O_{U,p}$ oznacza pierścień kiełków
+w $p\in U$. Przez snop lokalnych algebr nad $\R$
+rozumiemy snop algebr, którego włókna są lokalnymi
+pierścieniami.
+
+\begin{definicja}[Model przestrzeni rzeczywiście analitycznej]
+\label{rga:def:analytic-model}
+Niech $n,s\in\N_0$, $U\subseteq\R^n$ otwarty,
+$f_1,\ldots,f_s\in\mathcal O_U(U)$ oraz
+$X=Z_U(f_1,\ldots,f_s)$ z topologią podprzestrzeni.
+Dla $p\in X$ definiujemy pierścień
+\[
+ B_p=\mathcal O_{U,p}/([f_1]_p,\ldots,[f_s]_p).
+\]
+Dla otwartego $W\subseteq X$ definiujemy
+$\mathcal O_{X,f}(W)$ jako zbiór rodzin
+$(b_p)_{p\in W}\in\prod_{p\in W} B_p$, które
+są lokalnie reprezentowane przez funkcje analityczne:
+dla każdego $p\in W$ istnieje otwarte otoczenie
+$V\subseteq U$ punktu $p$ z $X\cap V\subseteq W$
+oraz $h\in\mathcal O_U(V)$ takie, że
+\[
+ b_q=[h]_q\bmod([f_1]_q,\ldots,[f_s]_q)
+ \qquad(q\in X\cap V).
+\]
+Działania są współrzędnościowe, a ograniczenia do
+otwartych podzbiorów $W$ są ograniczeniami rodzin.
+Parę $(X,\mathcal O_{X,f})$ nazywamy modelem analitycznym
+określonym układem $f=(f_1,\ldots,f_s)$.
+\end{definicja}
+
+\begin{stwierdzenie}[Snop i jego włókna]
+\label{rga:prop:model-sheaf-stalk}
+Konstrukcja z Definicji~\ref{rga:def:analytic-model}
+daje snop algebr nad $\R$ na $X$.
+Dla każdego $p\in X$ jego włókno
+$(\mathcal O_{X,f})_p$ jest kanonicznie izomorficzne z
+$B_p$. Jest to noetherowski lokalny pierścień o
+ciele reszt $\R$.
+\end{stwierdzenie}
+\begin{proof}
+Rodziny lokalnie reprezentowane przez funkcje
+analityczne tworzą algebrę: dla dwóch rodzin wybieramy
+w każdym punkcie wspólne mniejsze otoczenie, na którym
+mają reprezentanty $h,k$; sumę, iloczyn i mnożenie
+przez skalar reprezentują odpowiednio $h+k$, $hk$
+i wielokrotność $h$. Stałe rodziny reprezentują
+odpowiednie funkcje stałe. Ograniczenia zachowują
+warunek lokalności. Jeżeli rodziny na otwartym
+pokryciu są zgodne na przecięciach, to sklejają się
+do dokładnie jednej rodziny punktowej; przy każdym
+punkcie własność lokalnej reprezentowalności pochodzi
+z jednego elementu pokrycia. Dostajemy aksjomaty snopa.
+
+Ewaluacja rodziny w punkcie $p$ wyznacza homomorfizm
+$(\mathcal O_{X,f})_p\to B_p$ niezależny od reprezentanta
+kiełka sekcji. Jest surjektywny: element $B_p$ ma
+reprezentant $[h]_p$ z funkcją analityczną $h$
+określoną na pewnym otoczeniu $V\subseteq U$; rodzina
+jej klas na $X\cap V$ jest sekcją. Aby wykazać
+injektywność, weźmy kiełek sekcji o wartości $b_p=0$.
+Po zmniejszeniu otoczenia sekcja ma reprezentant
+$h$. Warunek $b_p=0$ znaczy, że w $\mathcal O_{U,p}$
+zachodzi $[h]_p=\sum_{i=1}^s[a_i]_p[f_i]_p$.
+Skończona suma jest równością funkcji na pewnym
+wspólnym mniejszym otoczeniu. Na wszystkich jego
+punktach w $X$ rodzina klas $h$ jest zerowa. Kiełek
+sekcji jest więc zerowy.
+
+Pierścień $\mathcal O_{U,p}$ jest lokalny i noetherowski
+na mocy \atlasref{RGA-02::rga:prop:local-ring}{lokalności}
+oraz \atlasref{RGA-02::rga:thm:noetherian}{noetherowskości}
+i przesunięcia współrzędnych do $p$.
+Ponieważ $f_i(p)=0$, ideał równań zawiera się w jego
+jedynym ideale maksymalnym; iloraz jest zatem niezerowym
+lokalnym pierścieniem, którego ideał maksymalny jest
+obrazem ideału maksymalnego $\mathcal O_{U,p}$.
+Ciało reszt jest $\R$. Iloraz pierścienia noetherowskiego
+jest noetherowski, co wynika przez podniesienie ideału
+ilorazu do pierścienia wyjściowego i rzutowanie
+skończonej rodziny generatorów.
+\end{proof}
+
+Jeżeli $i:X\hookrightarrow U$ jest włączeniem, a
+$\mathcal J$ snopem ideałów lokalnie generowanym przez funkcje
+$f_1,\ldots,f_s$ (sekcja należy do niego, gdy w każdym punkcie
+ma lokalną reprezentację sumą $\sum_{i=1}^s h_i f_i$, gdzie $h_i$
+są lokalnymi funkcjami analitycznymi),
+to powyższa konstrukcja jest konkretnym opisem snopa
+$i^{-1}(\mathcal O_U/\mathcal J)$. Istotnie, sekcja snopa
+ilorazowego jest lokalnie reprezentowana przez klasę funkcji
+analitycznej modulo $\mathcal J$, a po ograniczeniu snopa
+do $X$ jest lokalnie reprezentowana przez takie klasy na
+otoczeniach punktów $X$ w $U$. Włókno ilorazu w $p\in X$ jest
+$B_p$, ponieważ relacja równości klas w kiełku jest dokładnie
+relacją modulo ideał generowany przez $[f_1]_p,\ldots,[f_s]_p$.
+Rodziny tych klas sklejają się według aksjomatów snopa,
+zatem otrzymujemy właśnie $\mathcal O_{X,f}$.
+W szczególności nie wolno bez uzasadnienia utożsamiać
+jego sekcji na dowolnym względnie otwartym $W$
+z ilorazem pierścieni funkcji globalnych na jednym
+ustalonym otoczeniu $W$. Definicja~\ref{rga:def:analytic-model}
+używa lokalnych reprezentantów, a nie globalnego przedłużenia.
+
+\begin{stwierdzenie}[Niezależność modelu od generatorów]
+\label{rga:prop:model-generators}
+Niech $U\subseteq\R^n$ będzie otwarty i niech
+$f_1,\ldots,f_s$ oraz $g_1,\ldots,g_r$ będą dwiema
+skończonymi rodzinami funkcji z $\mathcal O_U(U)$.
+Załóżmy, że dla każdego $p\in U$ zachodzi równość
+ideałów w pierścieniu kiełków
+\[
+ ([f_1]_p,\ldots,[f_s]_p)=([g_1]_p,\ldots,[g_r]_p).
+\]
+Wtedy ich modele analityczne są kanonicznie izomorficzne
+przez identyczność zbioru punktów.
+\end{stwierdzenie}
+\begin{proof}
+Dla ustalonego $p$ równość ideałów i ewaluacja w $p$
+dają równoważność $f_i(p)=0$ dla wszystkich $i$ oraz
+$g_j(p)=0$ dla wszystkich $j$. Zatem oba modele mają
+ten sam zbiór punktów $X$ z tą samą topologią.
+Dla każdego $p\in X$ oba pierścienie $B_p$ są
+ilorazami tego samego pierścienia przez ten sam ideał,
+więc są identyczne. W Definicji~\ref{rga:def:analytic-model}
+warunek reprezentowalności rodzin nie zależy od
+nazw generatorów, lecz tylko od klas w tych ilorazach.
+Otrzymujemy zatem identyczne algebry sekcji na każdym
+otwartym $W\subseteq X$ i te same ograniczenia.
+To daje kanoniczny izomorfizm snopów.
+\end{proof}
+
+\begin{definicja}[Rzeczywista przestrzeń analityczna]
+\label{rga:def:analytic-space}
+Rzeczywistą przestrzenią analityczną nazywamy parę
+$(X,\mathcal O_X)$, gdzie $X$ jest przestrzenią
+Hausdorffa z przeliczalną bazą, $\mathcal O_X$ jest
+snopem lokalnych algebr nad $\R$ i każdy punkt
+$X$ ma otwarte otoczenie izomorficzne, jako
+przestrzeń z takim snopem, z modelem z
+Definicji~\ref{rga:def:analytic-model}.
+Izomorfizm oznacza homeomorfizm otoczeń oraz zgodne
+z nim wzajemnie odwrotne izomorfizmy snopów algebr.
+Wszystkie włókna mają wtedy ciało reszt $\R$.
+\end{definicja}
+
+Rozmaitość rzeczywiście analityczna z RGA-01 jest
+przestrzenią analityczną z naturalnym snopem funkcji
+analitycznych, ponieważ mapa analityczna identyfikuje
+ją lokalnie z modelem bez równań w otwartym zbiorze
+euklidesowym. Dla gładkiej podrozmaitości
+analitycznej lokalny model równań współrzędnych
+ma taki sam snop, jak to zaraz wykażemy.
+
+\begin{stwierdzenie}[Model regularnej podrozmaitości]
+\label{rga:prop:coordinate-model}
+Niech $U\subseteq\R^n\times\R^r$, $n,r\in\N_0$, będzie
+otwarty, a $X=\{(x,y)\in U:y=0\}$.
+Model analityczny określony funkcjami współrzędnymi
+$y_1,\ldots,y_r$ jest izomorficzny z otwartym zbiorem
+$V=\{x\in\R^n:(x,0)\in U\}$ z jego snopem funkcji analitycznych.
+\end{stwierdzenie}
+\begin{proof}
+Rzut $(x,0)\mapsto x$ jest homeomorfizmem na $V$.
+Dla $p=(a,0)\in X$ rozważmy homomorfizm
+$\mathcal O_{U,p}\to\mathcal O_{V,a}$ dany
+ograniczeniem $h\mapsto h(\cdot,0)$. Jest surjektywny,
+bo funkcja analityczna $k(x)$ z otoczenia $a$ przedłuża się
+na otoczenie $(a,0)$ przez niezależność od $y$.
+Jego jądro jest ideałem $(y_1,\ldots,y_r)$.
+Istotnie, dla szeregu $h$ wokół $(a,0)$ warunek
+$h(x,0)=0$ jako kiełek oznacza, że wszystkie wyrazy
+bez współrzędnych $y$ są zerowe. Każdy pozostały
+monomian przypisujemy do pierwszej zmiennej $y_j$,
+w której jego wykładnik jest dodatni, i dzielimy
+przez $y_j$. Zbieżność powstałych szeregów wynika
+z oszacowania ważonych sum współczynników jak w
+\atlasref{RGA-02::rga:prop:local-ring}{dowodzie
+generatorów ideału maksymalnego} — przy promieniu
+sumowalności $\rho>0$ każda suma jest nie większa
+niż $\rho^{-1}$ razy odpowiednia suma szeregu $h$.
+Otrzymujemy $h=\sum_{j=1}^r y_j h_j$ w pierścieniu
+kiełków. Inkluzja przeciwna wynika z podstawienia $y=0$.
+
+Te lokalne izomorfizmy ilorazów są zgodne
+z ograniczeniami, ponieważ oba kierunki uzyskujemy
+przez ograniczenie lub lokalne przedłużenie niezależne
+od $y$. Dokładniej, każda lokalnie reprezentowana
+rodzina klas przechodzi przez ograniczenie w lokalnie
+zgodne kiełki funkcji na $V$; funkcje te sklejają się
+do sekcji $\mathcal O_V$ na odpowiadającym zbiorze
+otwartym. Odwrotnie, funkcję na tym zbiorze przedłużamy
+lokalnie przez niezależność od $y$, co odtwarza
+daną rodzinę klas. Otrzymujemy izomorfizm snopów.
+Jeśli $r=0$, układ równań jest pusty i otrzymujemy
+identyczność; jeśli $n=0$, stwierdzenie dotyczy
+co najwyżej jednego punktu i dowód pozostaje ważny.
+\end{proof}
+
+\begin{wniosek}[Regularna prezentacja analityczna]
+\label{rga:cor:regular-presentation}
+Niech $U\subseteq\R^N$ będzie otwarty, gdzie
+$N\in\N$, $1\leq r\leq N$, oraz niech
+$F=(f_1,\ldots,f_r):U\to\R^r$ będzie rzeczywiście
+analityczny. Jeżeli $F(p)=0$ i
+$\operatorname{rank} DF(p)=r$, to w pewnym
+otoczeniu $p$ model analityczny równań $F=0$
+jest izomorficzny z otwartym podzbiorem
+$\R^{N-r}$ ze snopem funkcji analitycznych.
+\end{wniosek}
+\begin{proof}
+Macierz $DF(p)$ ma niezerowy minor stopnia $r$.
+Po permutacji współrzędnych opisujemy punkt
+w zmiennych $(x,y)\in\R^{N-r}\times\R^r$
+tak, aby macierz pochodnych $D_yF(p)$ była odwracalna.
+Odwzorowanie analityczne
+$G:U\to\R^{N-r}\times\R^r$, $G(x,y)=(x,F(x,y))$,
+ma w $p$ odwracalną pochodną, o blokach górnych
+$I_{N-r},0$ i odwracalnym dolnym bloku $D_yF(p)$.
+Z \atlasref{AM2-24::ma2:thm:analytic-inverse}
+{analitycznego twierdzenia o funkcji odwrotnej}
+jest dyfeomorfizmem analitycznym pomiędzy pewnymi
+otwartymi otoczeniami $p$ i $G(p)$. W nowych
+współrzędnych funkcje $f_j\circ G^{-1}$ są
+ostatnimi współrzędnymi. Dyfeomorfizm $G$ identyfikuje
+pierścienie kiełków przez składanie z $G^{-1}$
+i przenosi ideał generowany przez funkcje $f_j$
+na ideał generowany przez ostatnie współrzędne.
+Lokalna reprezentowalność rodzin klas zachowuje
+się przy tym składaniu, więc otrzymujemy izomorfizm
+modeli analitycznych. Stosujemy
+Stwierdzenie~\ref{rga:prop:coordinate-model}.
+\end{proof}
+
+\section{Punkty, nilpotenty i redukcja}
+\label{rga:sec:reduction}
+
+\begin{przyklad}[Punkt zwykły i punkt podwójny]
+\label{rga:ex:double-point}
+W $\R$ niech $X=\{0\}$. Model równania $t=0$ ma
+pierścień włókna $\R\{t\}/(t)\cong\R$. Model
+równania $t^2=0$ ma to samo $X$, ale pierścień włókna
+to $\R\{t\}/(t^2)\cong\R[\epsilon]/(\epsilon^2)$:
+każdy kiełek ma jednoznaczną klasę $a+b t\bmod(t^2)$
+z $a,b\in\R$, gdyż wyrazy stopnia co najmniej $2$
+tworzą dokładnie ideał $(t^2)$, jak w
+\atlasref{RGA-02::rga:cor:order-m-adic}{RGA-02}.
+Klasa $\epsilon=t\bmod(t^2)$ jest niezerowa i
+$\epsilon^2=0$. Pierścienie nie są izomorficzne,
+bo $\R$ nie zawiera niezerowego nilpotentu.
+Oba modele nie są więc izomorficznymi przestrzeniami
+analitycznymi, choć mają dokładnie ten sam zbiór punktów.
+\end{przyklad}
+
+\begin{definicja}[Redukcja jako przestrzeń lokalnie upierścieniona]
+\label{rga:def:reduced-space}
+Rozważmy przestrzeń analityczną $(X,\mathcal O_X)$.
+Element pierścienia jest nilpotentny, jeśli pewna jego
+dodatnia całkowita potęga jest zerowa. Dla otwartego
+$W\subseteq X$ niech
+\[
+ \mathcal N_X(W)=
+ \{s\in\mathcal O_X(W):s_p\text{ jest nilpotentny w }
+ (\mathcal O_X)_p\text{ dla każdego }p\in W\}.
+\]
+Przestrzeń analityczna jest zredukowana, jeśli
+$\mathcal N_X=0$. Przez redukcję jako przestrzeń
+lokalnie upierścienioną rozumiemy
+$(X,\mathcal O_X/\mathcal N_X)$, gdzie iloraz oznacza
+snop ilorazowy, czyli snop skojarzony z presnopem
+ilorazów sekcji.
+\end{definicja}
+
+\begin{stwierdzenie}[Włókna redukcji]
+\label{rga:prop:reduction-stalks}
+$\mathcal N_X$ jest snopem ideałów.
+Dla każdego $p\in X$ jego włókno jest nilradykałem
+pierścienia $(\mathcal O_X)_p$, a włókno redukcji
+jest pierścieniem zredukowanym:
+\[
+ (\mathcal O_X/\mathcal N_X)_p
+ \cong (\mathcal O_X)_p/\sqrt{(0)}.
+\]
+Ciała reszt nie zmieniają się.
+\end{stwierdzenie}
+\begin{proof}
+W pierścieniu przemiennym nilpotenty tworzą ideał:
+jeśli $a^k=0$, $b^l=0$ dla $k,l\in\N$, to
+$(a+b)^{k+l-1}=0$ na mocy wzoru dwumianowego,
+a $(ca)^k=0$ dla każdego $c$ z pierścienia.
+Własność nilpotentności kiełka jest zgodna z ograniczeniem
+sekcji; warunek ze wszystkich punktów otwartego zbioru
+jest lokalny, więc rodziny sekcji z $\mathcal N_X$
+sklejają się w sekcje tego ideału. Jest to snop.
+
+Każdy kiełek sekcji $\mathcal N_X$ w $p$ jest
+nilpotentny. Odwrotnie, jeżeli $a\in(\mathcal O_X)_p$
+i $a^k=0$, wybieramy lokalną sekcję $s$ reprezentującą
+$a$. Równość $s_p^k=0$ znaczy, że po zmniejszeniu
+otoczenia zachodzi $s^k=0$ jako równość sekcji.
+Wtedy wszystkie kiełki tej sekcji są nilpotentne,
+więc $a$ należy do $(\mathcal N_X)_p$.
+Mamy zatem $(\mathcal N_X)_p=\sqrt{(0)}$.
+Iloraz snopowy ma włókna ilorazów włókien:
+lokalny reprezentant klasy jest sekcją licznika,
+a klasa jest zerowa w kiełku wtedy i tylko wtedy,
+gdy po stosownym ograniczeniu reprezentant należy
+do snopa ideałów. Odpowiedni homomorfizm włókien
+jest więc surjektywny z jądrem $(\mathcal N_X)_p$.
+Iloraz przez nilradykał jest zredukowany, bo jeżeli
+$[a]^k=0$, to $a^k$ jest nilpotentny, a zatem $a$
+jest nilpotentny. Nilradykał jest zawarty w każdym
+ideale maksymalnym: jego obraz w ciele reszt jest
+nilpotentny, czyli zerowy. Dlatego ciała reszt
+pozostają niezmienione.
+\end{proof}
+
+Dowód ten daje redukcję w kategorii przestrzeni
+lokalnie upierścienionych. Na tym etapie nie
+przypisujemy automatycznie redukcji skończonej
+prezentacji analitycznej na wspólnym otoczeniu:
+do takich twierdzeń potrzebne są informacje
+o lokalnym generowaniu snopów ideałów. Jeżeli w
+modelu redukcja odpowiada skończenie generowanemu
+snopowi ideałów o tym samym zbiorze zer, wówczas
+jest znów modelem analitycznym z definicji.
+
+\begin{przyklad}[Zredukowany model z jednym rzeczywistym punktem]
+\label{rga:ex:isolated-reduced}
+W $\R^2$ rozważmy równanie $f(x,y)=x^2+y^2=0$.
+Rzeczywisty zbiór zer to jednoelementowy zbiór
+$X=\{(0,0)\}$, lecz model analityczny ma w tym punkcie
+pierścień $B=\R\{x,y\}/(x^2+y^2)$.
+Pokażemy, że $B$ jest dziedziną całkowitości, a w
+szczególności jest zredukowany.
+
+Rozważmy homomorfizm algebr nad $\R$
+$\varphi:\R\{x,y\}\to\C\{t\}$ dany przez
+$f\mapsto f(t,it)$, gdzie $i^2=-1$.
+Podstawienie zachowuje zbieżność: dla promienia
+sumowalności $r>0$ współczynników $g$, ważona suma modułów współczynników
+szeregu po podstawieniu przy promieniu $r$ nie przekracza
+ważonej sumy modułów współczynników $g$ przy tym promieniu.
+Mamy $(x^2+y^2)\subseteq\ker\varphi$.
+Dla dowolnego $g\in\R\{x,y\}$ zastosujmy
+\atlasref{RGA-02::rga:thm:weierstrass-division}{dzielenie
+Weierstrassa} względem $y$ przez $y^2+x^2$, regularny
+szereg rzędu $2$. Otrzymujemy
+$g=q(y^2+x^2)+a(x)+y b(x)$ dla
+$a,b\in\R\{x\}$, $q\in\R\{x,y\}$.
+Jeśli $\varphi(g)=0$, mamy identyczność zbieżnych
+szeregów $a(t)+itb(t)=0$. Ponieważ współczynniki
+$a,b$ są rzeczywiste, każdy współczynnik tej
+identyczności ma zerową część rzeczywistą i
+urojoną, więc $a=0$ i $tb=0$, skąd $b=0$.
+W konsekwencji $\ker\varphi=(x^2+y^2)$, a $B$
+zanurza się algebraicznie w dziedzinie całkowitości
+$\C\{t\}$ (\atlasref{RGA-02::rga:prop:order-product}{RGA-02}).
+Jest więc dziedziną całkowitości.
+
+Nie jest jednak izomorficzny z pierścieniem zwykłego
+punktu $\R$ jako algebra nad $\R$: klasa $x$ jest
+niezerowa, bo jej obraz przez indukowane zanurzenie
+to $t$; nie może być jednostką, gdyż ma wartość
+zero w początku. Ciało $\R$ nie posiada niezerowych
+niejednostek. Ponadto $x$ znika na całym rzeczywistym
+zbiorze $X$, mimo że jego klasa w $B$ nie jest zerowa.
+To pokazuje, że redukcja nie jest tym samym co
+zastąpienie ideału równań ideałem znikania na zbiorze
+rzeczywistym. Dokładny charakter tej różnicy zostanie
+ustalony w RGA-04.
+\end{przyklad}
+
+\section{Morfizmy przestrzeni analitycznych}
+\label{rga:sec:analytic-space-morphisms}
+
+\begin{definicja}[Morfizm przestrzeni analitycznych]
+\label{rga:def:analytic-space-morphism}
+Niech $(X,\mathcal O_X)$ i $(Y,\mathcal O_Y)$ będą
+rzeczywistymi przestrzeniami analitycznymi.
+Morfizmem $F:X\to Y$ nazywamy parę $(f,f^\#)$,
+gdzie $f:X\to Y$ jest ciągły, a $f^\#$ przypisuje
+każdemu otwartemu $W\subseteq Y$ homomorfizm algebr
+nad $\R$
+\[
+ f_W^\#:\mathcal O_Y(W)\longrightarrow
+ \mathcal O_X(f^{-1}(W)),
+\]
+zgodny z ograniczeniami.
+Wymagamy, aby dla każdego $p\in X$
+indukowany homomorfizm włókien
+$f_p^\#:\mathcal O_{Y,f(p)}\to\mathcal O_{X,p}$
+był lokalny, czyli przeciwobraz ideału maksymalnego
+pierścienia celu był ideałem maksymalnym pierścienia
+źródła. Homomorfizmy algebr zachowują jedynkę i skalary.
+\end{definicja}
+
+Homomorfizm włókien jest dobrze określony przez
+wybór reprezentanta sekcji w otoczeniu $f(p)$ i
+wzięcie kiełka jej obrazu w $p$. Zgodność z ograniczeniami
+i ciągłość $f$ gwarantują niezależność od przedstawiciela.
+Lokalność wraz z liniowością nad $\R$ zapewnia zgodność
+ewaluacji w punktach: morfizm indukuje homomorfizm
+ciał reszt $\R\to\R$, który zachowuje skalary,
+jest więc identycznością.
+Złożenie morfizmów jest morfizmem: dla
+$f:X\to Y$ i $g:Y\to Z$ na otwartym $W\subseteq Z$
+stosujemy najpierw $g_W^\#$, potem
+$f_{g^{-1}(W)}^\#$; złożenie lokalnych homomorfizmów
+jest lokalne. Identyczność otrzymuje się z identyczności
+przestrzeni i sekcji.
+
+\begin{lemat}[Wyznaczanie lokalnego homomorfizmu przez współrzędne]
+\label{rga:lem:local-hom-coordinate}
+Niech $B$ będzie niezerową noetherowską lokalną algebrą
+nad $\R$, o ideale maksymalnym $\mathfrak n$,
+a $A=\R\{u_1,\ldots,u_m\}$ dla $m\in\N_0$.
+Jeżeli $\psi,\chi:A\to B$ są lokalnymi homomorfizmami
+algebr nad $\R$ i $\psi(u_j)=\chi(u_j)$ dla
+$1\leq j\leq m$, to $\psi=\chi$.
+\end{lemat}
+\begin{proof}
+Niech $a\in A$. Dla każdego $k\in\N$ wybieramy
+wielomian $P_{<k}$ z wyrazów stopnia mniejszego od
+$k$ szeregu $a$. Różnica $a-P_{<k}$ należy do
+$\mathfrak m^k$, gdzie $\mathfrak m=(u_1,\ldots,u_m)$
+jest ideałem maksymalnym $A$, na mocy
+\atlasref{RGA-02::rga:cor:order-m-adic}{RGA-02}.
+Lokalność daje $\psi(\mathfrak m)\subseteq\mathfrak n$
+oraz $\chi(\mathfrak m)\subseteq\mathfrak n$,
+więc oba homomorfizmy wysyłają $\mathfrak m^k$
+do $\mathfrak n^k$.
+Na wielomianie $P_{<k}$ są równe, bo są równe na
+zmiennych i skalarach. Zatem
+$\psi(a)-\chi(a)\in\mathfrak n^k$ dla każdego $k\in\N$.
+Z \atlasref{AP-14::ga:thm:local-krull-intersection}
+{twierdzenia Krulla o przecięciu} dla modułu $B$ nad sobą
+wynika $\bigcap_{k\geq1}\mathfrak n^k=0$; hipotezy
+noetherowskości, lokalności oraz skończonej generowalności
+modułu $B$ (generator 1) są spełnione.
+Wobec tego $\psi(a)=\chi(a)$.
+Dla $m=0$ oba homomorfizmy zachowują skalary,
+co daje tę samą tezę.
+\end{proof}
+
+\begin{twierdzenie}[Lokalna realizacja morfizmu]
+\label{rga:thm:morphism-lift}
+Niech $(X,\mathcal O_{X,a})$, $(Y,\mathcal O_{Y,b})$
+będą modelami w zbiorach otwartych
+$U\subseteq\R^n$ i $V\subseteq\R^m$,
+określonymi układami
+$a=(a_1,\ldots,a_s)$, $b=(b_1,\ldots,b_r)$
+funkcji analitycznych, gdzie $n,m,s,r\in\N_0$.
+Niech $(f,f^\#):X\to Y$ będzie morfizmem.
+Dla każdego $p\in X$ istnieje otwarte otoczenie
+$U_0\subseteq U$ punktu $p$ i analityczne
+odwzorowanie $H:U_0\to V$ takie, że
+\begin{enumerate}
+\item $H|_{X\cap U_0}=f|_{X\cap U_0}$;
+\item dla każdego $q\in X\cap U_0$ i każdego $j$
+z $1\leq j\leq r$ zachodzi
+$[b_j\circ H]_q\in([a_1]_q,\ldots,[a_s]_q)$;
+\item morfizm $f^\#$ na tym otoczeniu jest dany
+przez lokalne składanie reprezentantów funkcji
+z $H$ i wzięcie ich klas.
+\end{enumerate}
+Odwrotnie, jeśli $H:U_0\to V$ jest analityczne,
+$H(X\cap U_0)\subseteq Y$ i spełnia warunek 2,
+to $H|_{X\cap U_0}$ wraz ze składaniem reprezentantów
+definiuje morfizm z ograniczenia modelu $X$ do modelu $Y$.
+\end{twierdzenie}
+\begin{proof}
+Niech $v_j:V\to\R$ ($1\leq j\leq m$) będą
+funkcjami współrzędnymi. Ich klasy są sekcjami
+snopa $\mathcal O_{Y,b}$ na $Y$. Morfizm wysyła
+je na sekcje nad $X$; w otoczeniu $p$ każda
+sekcja ma analityczny reprezentant $H_j$ na
+otwartym podzbiorze $U$. Przecinając skończenie
+wiele otoczeń, otrzymujemy wspólne $U_0$ i
+odwzorowanie $H=(H_1,\ldots,H_m)$.
+Zgodność morfizmu z ciałami reszt daje
+$H_j(q)=v_j(f(q))$ dla każdego $q\in X\cap U_0$,
+zatem $H(p)=f(p)$ i $H=f$ na $X\cap U_0$.
+Ciągłość $H$ oraz otwartość $V$ pozwalają
+zmniejszyć $U_0$ tak, aby $H(U_0)\subseteq V$.
+Przy $m=0$ odwzorowanie $H$ ma wartość w
+jednopunktowej przestrzeni $\R^0$; ponieważ
+$f(p)$ istnieje, $V=\R^0$ i warunki te są automatyczne.
+
+Ustalmy $q\in X\cap U_0$ i $z=f(q)=H(q)$.
+Istnieją dwa homomorfizmy $\R$-algebr
+$\mathcal O_{V,z}\to B_q$, gdzie
+$B_q=\mathcal O_{U,q}/([a_1]_q,\ldots,[a_s]_q)$.
+Pierwszy jest złożeniem naturalnego rzutu na
+$(\mathcal O_{Y,b})_z$ oraz $f_q^\#$.
+Drugi to $[h]_z\mapsto[h\circ H]_q\bmod(a)$.
+Drugi jest dobrze określony, bo $H(q)=z$,
+$H$ jest ciągły i analityczny, więc można
+lokalnie ograniczyć reprezentant $h$ i złożyć
+z $H$. Oba homomorfizmy są lokalne: dla
+pierwszego wynika to z lokalności morfizmu
+i naturalnego rzutu, dla drugiego z równości
+wartości w $q$ i w $z$.
+Oba wysyłają kiełek współrzędnej $v_j-z_j$
+na tę samą klasę $[H_j-z_j]_q$.
+Identyfikując $\mathcal O_{V,z}$ z
+$\R\{u_1,\ldots,u_m\}$ przez przesunięcie
+do punktu $z$, możemy zastosować
+Lemat~\ref{rga:lem:local-hom-coordinate},
+bo $B_q$ jest lokalnym pierścieniem noetherowskim
+według Stwierdzenia~\ref{rga:prop:model-sheaf-stalk}.
+Homomorfizmy są więc równe na całym
+$\mathcal O_{V,z}$.
+Pierwszy zeruje wszystkie $[b_j]_z$ jako
+elementy ideału równań $Y$; drugi zeruje je
+zatem również. To daje warunek 2.
+Ta sama równość na wszystkich włóknach
+dowodzi warunku 3: dwie sekcje snopa równe
+w każdym kiełku są równe, ponieważ równość
+kiełków daje lokalne równości, które z kolei
+dają globalną równość z aksjomatu snopa.
+
+Odwrotnie, niech $H$ spełnia 1 i 2. Dla sekcji
+nad otwartym $W\subseteq Y$ wybieramy lokalne
+analityczne reprezentanty $h$ na otoczeniach
+punktów w $W$. W punkcie $q\in X\cap U_0\cap f^{-1}(W)$
+przyjmujemy klasę $[h\circ H]_q\bmod(a)$.
+Jeśli inny reprezentant $k$ wyznacza tę samą
+klasę w $f(q)$, to $[h-k]_{f(q)}$
+należy do ideału generowanego przez $[b_j]_{f(q)}$;
+po złożeniu z $H$ należy do $(a)_q$, bo tak
+jest dla każdego $b_j\circ H$. Wynik nie
+zależy więc od reprezentanta.
+Rodzina klas jest lokalnie reprezentowana:
+wystarczy wybrać $h$ reprezentującą sekcję
+na otoczeniu $f(q)$ i ograniczyć do
+przeciwobrazu tego otoczenia przez $H$.
+Otrzymujemy sekcję snopa modelu $X$.
+Konstrukcja zachowuje działania i ograniczenia,
+a homomorfizm włókien jest lokalny przez
+równość wartości w punktach. Definiuje więc
+morfizm analityczny.
+\end{proof}
+
+\begin{stwierdzenie}[Iloczyn dwóch modeli analitycznych]
+\label{rga:prop:model-product}
+Niech $X=Z_U(a_1,\ldots,a_s)$, $Y=Z_V(b_1,\ldots,b_r)$
+będą modelami analitycznymi z opisem jak w
+Twierdzeniu~\ref{rga:thm:morphism-lift}.
+Na zbiorze $X\times Y\subseteq U\times V$
+określamy model analityczny przez rodzinę równań
+$a_i(x)=0$ ($1\leq i\leq s$) i $b_j(y)=0$
+($1\leq j\leq r$), gdzie $(x,y)\in U\times V$.
+Z projekcjami na $X$ i $Y$ jest on iloczynem
+tych modeli w kategorii przestrzeni analitycznych:
+dla dowolnej przestrzeni analitycznej $T$ i
+morfizmów $T\to X$, $T\to Y$ istnieje dokładnie
+jeden morfizm do tego modelu iloczynowego, którego
+złożenia z projekcjami są zadanymi morfizmami.
+\end{stwierdzenie}
+\begin{proof}
+Wszystkie podane funkcje są analityczne na
+$U\times V$ jako złożenia funkcji równań
+z rzutami współrzędnościowymi.
+Ich wspólny zbiór zer to $X\times Y$.
+Rzuty otoczeń euklidesowych na $U$ i $V$
+przenoszą równania celu na odpowiednie równania
+modelu iloczynowego. Na mocy
+Twierdzenia~\ref{rga:thm:morphism-lift}
+indukują morfizmy projekcji.
+
+Niech $F:T\to X$ i $G:T\to Y$ będą zadanymi morfizmami.
+Dla każdego punktu $p\in T$ wybieramy lokalny model
+$T$ i w jego otoczeniu euklidesowym lokalne
+analityczne reprezentanty $H$ i $K$ morfizmów
+$F,G$ odpowiednio, dane przez
+Twierdzenie~\ref{rga:thm:morphism-lift}.
+Po wzięciu wspólnego mniejszego otoczenia
+odwzorowanie $(H,K)$ ma wartości w $U\times V$.
+Wysyła wszystkie równania modelu iloczynowego
+do ideału równań lokalnego modelu $T$, ponieważ
+$a_i\circ H$ i $b_j\circ K$ mają tę własność.
+Na punktach daje $(F,G)$, zatem definiuje lokalny
+morfizm do modelu iloczynowego. Jego złożenia
+z projekcjami są zadanymi morfizmami lokalnymi.
+
+Jednoznaczność lokalną otrzymujemy na każdym włóknie:
+dwa morfizmy z tymi samymi złożeniami z projekcjami
+mają takie samo odwzorowanie punktów oraz równe
+obrazy wszystkich współrzędnych $U\times V$ w każdym
+włóknie źródła. Po złożeniu z rzutem z pierścienia
+kiełków otoczenia euklidesowego w $\R^{n+m}$ ich
+homomorfizmy są więc równe na współrzędnych.
+Z Lematu~\ref{rga:lem:local-hom-coordinate}
+są identyczne; surjektywność rzutu na włókno
+modelu iloczynowego daje identyczność homomorfizmów
+włókien. Równość morfizmów snopów wynika z ich
+równości we wszystkich włóknach. W szczególności
+lokalnie zbudowane morfizmy zgadzają się na
+przecięciach. Ich obrazy sekcji sklejają się
+jednoznacznie w snopie $\mathcal O_T$, co daje
+morfizm globalny, i ta sama jednoznaczność
+lokalna dowodzi jego jednoznaczności globalnej.
+\end{proof}
+
+\begin{przyklad}[Różne morfizmy o tym samym odwzorowaniu punktów]
+\label{rga:ex:nilpotent-morphism}
+Niech $D$ będzie modelem punktu podwójnego
+$t^2=0$ z Przykładu~\ref{rga:ex:double-point},
+a $Y=\R$ zwykłą prostą analityczną.
+Dla każdego $\lambda\in\R$ odwzorowanie
+$H_\lambda:\R\to\R$, $H_\lambda(t)=\lambda t$,
+wysyła podzbiór $\{0\}$ na $0$.
+Model $Y$ nie ma równań, więc drugi warunek
+Twierdzenia~\ref{rga:thm:morphism-lift}
+jest pusty. Powstają morfizmy $D\to Y$,
+które na punktach są identyczne, ale na
+pierścieniach kiełków wysyłają współrzędną
+$u$ w $0$ na $\lambda\epsilon$.
+Dla $\lambda\ne\mu$ te klasy są różne, gdyż
+$\epsilon\ne0$ i $\lambda-\mu$ jest niezerowym
+skalarem. Morfizmu przestrzeni analitycznych
+nie można więc w ogólności odtworzyć z samej
+funkcji między zbiorami punktów.
+\end{przyklad}
+
+\begin{stwierdzenie}[Własność uniwersalna redukcji]
+\label{rga:prop:reduction-factor}
+Niech $X,Y$ będą przestrzeniami analitycznymi i
+$X_{\mathrm{red}}=(X,\mathcal O_X/\mathcal N_X)$
+redukcją w sensie Definicji~\ref{rga:def:reduced-space}.
+Jeżeli $Y$ jest zredukowana, to każdy morfizm
+$F:Y\to X$ faktoryzuje się jednoznacznie przez
+naturalny morfizm $j:X_{\mathrm{red}}\to X$,
+w kategorii przestrzeni lokalnie upierścienionych
+nad $\R$. Morfizm $j$ jest identycznością na punktach,
+a na snopach jest rzutem na iloraz.
+\end{stwierdzenie}
+\begin{proof}
+Morfizm $j$ jest lokalny na włóknach, ponieważ
+rzut na iloraz przez nilradykał w pierścieniu
+lokalnym zachowuje ciało reszt i przeciwobraz
+ideału maksymalnego. Niech $F=(f,f^\#)$.
+Każdy lokalnie nilpotentny kiełek sekcji snopa
+$\mathcal O_X$ przechodzi przez $f_p^\#$ do
+nilpotentu w $(\mathcal O_Y)_p$, który musi
+być zerowy. Zatem każda sekcja $\mathcal N_X(W)$
+dla $W\subseteq X$ otwartego przechodzi do
+sekcji zerowej nad $f^{-1}(W)$, bo jej wszystkie
+kiełki są zerowe. Morfizm snopów faktoryzuje
+się przez snop ilorazowy: lokalnie definiujemy
+obraz klasy przez obraz reprezentanta, niezależność
+wynika z zerowania $\mathcal N_X$, a obrazy
+zgodnych klas sklejają się jednoznacznie.
+Na włóknach otrzymany homomorfizm jest lokalny,
+bo jego złożenie z naturalnym rzutem jest lokalnym
+$f_p^\#$, a rzut zachowuje ciało reszt.
+Otrzymujemy morfizm $Y\to X_{\mathrm{red}}$ o
+tym samym odwzorowaniu punktów. Jednoznaczność
+wynika z lokalnej surjektywności rzutu na snop
+ilorazowy oraz jednoznaczności sklejania.
+\end{proof}
+
+\begin{przyklad}[Iloczyn dwóch punktów podwójnych]
+\label{rga:ex:double-product}
+Niech oba czynniki będą modelem punktu podwójnego,
+odpowiednio określonym równaniami $x^2=0$ i $y^2=0$
+w prostych rzeczywistych. Na mocy
+Stwierdzenia~\ref{rga:prop:model-product} ich iloczyn
+ma jeden punkt i pierścień
+\[
+ D=\R\{x,y\}/(x^2,y^2).
+\]
+Każda klasa ma jednoznacznego reprezentanta
+$a+bx+cy+dxy$ z $a,b,c,d\in\R$.
+Aby to sprawdzić, niech
+$h=\sum_{k,l\in\N_0}h_{kl}x^ky^l$ będzie zbieżnym
+szeregiem. Dzielimy wyrazy na trzy grupy:
+$k,l\leq1$, $k\geq2$, oraz $k\leq1$, $l\geq2$.
+Druga grupa jest podzielna przez $x^2$, trzecia przez
+$y^2$, a szeregi po podzieleniu są zbieżne: w normie
+współczynników przy promieniu sumowalności $\rho>0$
+każda grupa ma sumę po podzieleniu nie większą
+niż $\rho^{-2}$ razy sumę dla $h$. Pierwsza grupa
+daje postulowany reprezentant. Jeśli taki reprezentant
+należy do $(x^2,y^2)$, to wszystkie cztery współczynniki
+muszą być zerowe, ponieważ żaden wyraz iloczynu szeregu
+przez $x^2$ ani przez $y^2$ nie ma jednocześnie obu
+wykładników mniejszych od $2$.
+W szczególności $D$ ma wymiar $4$ jako przestrzeń
+wektorowa nad $\R$. Jego ideał maksymalny to
+$(\bar x,\bar y)$, gdzie kreska oznacza klasę w $D$.
+Kwadrat tego ideału jest jednowymiarowy z bazą
+$\bar x\bar y\ne0$, natomiast jego trzecia potęga
+jest zerowa, bo każdy monomian stopnia co najmniej
+trzy zawiera czynnik $x^2$ lub $y^2$.
+Iloczyn zachowuje informację o obu nilpotentnych
+kierunkach, choć iloczyn samych zbiorów punktów
+pozostaje jednoelementowy.
+\end{przyklad}
+
+\begin{uwaga}[Granica lokalnego opisu]
+\label{rga:rem:analytic-space-next}
+Mamy lokalne pierścienie i skończone układy równań,
+lecz ogólny ideał znikania na rzeczywistym zbiorze
+zer może być ściśle większy od radykału algebraicznego.
+Problemu nie rozwiązuje ani redukcja, ani dowolny
+wybór generatorów pierwotnego ideału. W następnym
+rozdziale przejdziemy do rzeczywistego radykału i
+twierdzenia o zerach dla kiełków analitycznych.
+\end{uwaga}

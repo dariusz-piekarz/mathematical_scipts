@@ -472,9 +472,9 @@ class RoutingTests(unittest.TestCase):
                 self.assertIn('git","diff","--name-only",base,"HEAD"', source)
                 self.assertNotIn(f"./.github/workflows/{workflow}", router)
                 continue
-            if group in {"gwy", "awy", "prmo", "gmet", "amm"}:
+            if group in {"gwy", "awy", "prmo", "gmet", "rga", "amm"}:
                 # The three books have dedicated source/manifest workflows.
-                book = {"gwy": "convex_geometry", "awy": "convex_analysis", "prmo": "mathematical_programming", "gmet": "metric_geometry", "amm": "metric_measure_analysis"}[group]
+                book = {"gwy": "convex_geometry", "awy": "convex_analysis", "prmo": "mathematical_programming", "gmet": "metric_geometry", "rga": "real_analytic_geometry", "amm": "metric_measure_analysis"}[group]
                 workflow = book.replace("_", "-") + "-validation.yml"
                 code = group.upper()
                 self.assertEqual(ids, (book,))

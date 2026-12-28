@@ -30,6 +30,7 @@ GROUPS = {
     "awy": ("convex_analysis",),
     "prmo": ("mathematical_programming",),
     "gmet": ("metric_geometry",),
+    "rga": ("real_analytic_geometry",),
     "amm": ("metric_measure_analysis",),
     "grtop": ("topological_groups",),
     "da": ("differential_algebra",),
