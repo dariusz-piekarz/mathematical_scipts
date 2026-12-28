@@ -37,10 +37,18 @@ a słowo $1010$ należy, bo ma ich dwie.
 Możemy rozstrzygnąć przynależność do $L$,
 przechodząc po słowie raz i zapamiętując tylko,
 czy dotychczas napotkaliśmy parzystą, czy nieparzystą liczbę jedynek.
+Niech stan pamięci $p\in\{0,1\}$ przyjmuje początkowo wartość $0$.
+Po odczytaniu symbolu $a\in\{0,1\}$ zastępujemy $p$ przez
+$(p+a)\bmod 2$. Indukcja względem długości przeczytanego
+prefiksu pokazuje, że $p$ jest resztą liczby jedynek tego
+prefiksu z dzielenia przez dwa: zachodzi to dla pustego
+prefiksu, a dołączenie $a$ zwiększa liczbę jedynek o $a$.
+Po przeczytaniu całego słowa akceptujemy dokładnie dla $p=0$.
+Dla słowa pustego akceptujemy bez zmiany stanu pamięci.
 \end{przyklad}
 
 \begin{definicja}[Kodowanie par słów]
-Dla słów binarnych $u,v$ określmy
+Dla $u,v\in\{0,1\}^*$ określmy odwzorowanie $\operatorname{code}:\{0,1\}^*\times\{0,1\}^*\longrightarrow\{0,1\}^*$ wzorem
 \[
 \operatorname{code}(u,v):=0^{|u|}1uv.
 \]
@@ -78,6 +86,14 @@ odkodowania: liczymy początkowe zera do pierwszej jedynki,
 po czym odczytujemy tyle bitów pierwszego składnika.
 Brak jedynki rozdzielającej albo zbyt mało dalszych bitów
 oznacza, że napis nie jest kodem żadnej pary.
+Dokładniej, jeśli napis ma postać $0^m1z$, gdzie $m\geqslant0$
+i $z$ jest pozostałym słowem, warunek $|z|\geqslant m$ jest konieczny
+i dostateczny: podział $z$ na jego prefiks długości $m$ i pozostały sufiks
+daje słowa $u,v$ o żądanym kodzie. Dotyczy to również $m=0$,
+gdy $u=\varepsilon$, oraz $|z|=m$, gdy $v=\varepsilon$.
+Zatem zarówno sprawdzenie, czy kod należy do obrazu odwzorowania,
+jak i obie współrzędne odwzorowania odwrotnego na tym obrazie
+otrzymuje się po skończonym przeglądzie bitów.
 \end{proof}
 
 \section{Maszyna Turinga: elementarne instrukcje}
@@ -129,6 +145,8 @@ Maszyna może w stanie $q_0$ odczytać pierwszy symbol
 wejściowego słowa. Jeśli jest to $1$, przechodzi
 bezpośrednio do $q_{\mathrm{tak}}$, a jeśli jest to $0$
 lub symbol pusty, przechodzi do $q_{\mathrm{nie}}$.
+Przejścia dla ewentualnych innych symboli alfabetu taśmy
+możemy przyjąć jako odrzucające; na wejściu nigdy ich nie czytamy.
 Każde obliczenie kończy się po jednym kroku.
 Jest to prosty algorytm rozstrzygający własność
 „słowo zaczyna się od jedynki”.
@@ -177,16 +195,31 @@ Dlatego ta sama maszyna $M$ rozpoznaje $L$.
 Każda maszyna Turinga ma skończenie wiele stanów,
 symboli i wpisów w tabeli przejść. Możemy więc
 zapisać jej cały opis jako skończone słowo binarne.
-Ustalamy numerację stanów i symboli, zapisujemy ich liczby
-oraz kolejne wpisy tabeli przejść, oddzielając pola kodami
-ich długości (na przykład przez prefiks długościowy,
-jak w Lemacie~\ref{lem:computability-pair-code}).
-Zapis obejmuje także stan początkowy, dwa stany końcowe,
-symbol pusty i alfabet wejściowy. Kodowanie to jest
-jednoznacznie odczytywalne; skończona procedura sprawdza,
-czy liczby symboli i stanów są poprawne, czy tabela jest
-zupełna i jednoznaczna dla par $(q,a)$ ze stanu niekońcowego
-oraz czy przejścia mają dozwolone kierunki.
+Przykładowa ustalona konwencja jest następująca.
+Numerujemy stany liczbami od $0$ do $n-1$, symbole taśmy od
+$0$ do $m-1$, gdzie $n=|Q|$ i $m=|\Omega|$.
+Każdą liczbę całkowitą nieujemną $j$ zapisujemy jej niepustym
+kanonicznym słowem binarnym $b(j)$ (w szczególności $b(0)=0$).
+Każde pole $v$ zapisujemy jako $0^{|v|}1v$. Wykaz pól obejmuje
+kolejno $n,m$, trzy numery wyróżnionych stanów, numer pustego
+symbolu, liczbę symboli wejściowych i ich numery, a następnie
+w kolejności par $(q,a)$, najpierw według $q$, potem według $a$,
+trójki wyjściowe $(q',b,d)$ dla każdego stanu niekońcowego i
+każdego symbolu. Kierunki $L,P,S$ oznaczamy liczbami $0,1,2$.
+W przypadku binarnego alfabetu wejściowego wyróżniamy ponadto
+ustaloną kolejność numerów symboli reprezentujących bity $0,1$.
+Czytanie pola polega na zliczeniu zer do separatora i odczytaniu
+dokładnie tylu następnych bitów; brak separatora, zbyt krótki
+napis, niekanoniczny zapis liczby lub nadmiar bitów po ostatnim
+polu oznaczają błąd. Sprawdzamy $n\geqslant3$, $m\geqslant2$,
+zakresy numerów, odrębność stanów wyróżnionych, niepustość
+i brak powtórzeń symboli wejściowych oraz nieobecność wśród nich
+symbolu pustego. Liczba pozostałych pól musi wynosić $3(n-2)m$;
+w każdej trójce kontrolujemy zakres numeru stanu i symbolu oraz
+$d\in\{0,1,2\}$. Ponieważ lista argumentów tabeli jest ustalona,
+poprawny odczyt zawiera dokładnie jedno przejście dla każdego
+dozwolonego argumentu. Wszystkie te testy kończą się po skończonej
+liczbie operacji na skończonym napisie, także gdy kod jest błędny.
 W ten sposób każdej maszynie przypisujemy pewien napis,
 który nazywamy \emph{kodem maszyny}. Przyjmujemy odtąd
 jedną ustaloną, efektywną metodę takiego kodowania.
@@ -222,8 +255,12 @@ oraz konfigurację początkową $M_e$ na $w$.
 
 Konfigurację przedstawiamy skończonym napisem: obejmuje
 stan, numer komórki pod głowicą (z zapisem znaku dla indeksów
-ujemnych) i listę par „numer odwiedzonej komórki -- zapisany
-symbol”. Indeksy zapisujemy w ustalonym kanonicznym kodzie binarnym
+ujemnych) i skończoną listę par „numer komórki -- zapisany
+symbol”. Lista ma różne indeksy i zawiera każdą komórkę z
+niepustym symbolem oraz każdą komórkę dotychczas odwiedzoną.
+W konfiguracji początkowej wpisujemy wszystkie komórki
+$0,\ldots,|w|-1$ ze słowem $w$ i, jeśli $w=\varepsilon$,
+komórkę $0$ z symbolem pustym. Indeksy zapisujemy w ustalonym kanonicznym kodzie binarnym
 ze znakiem, bez nieistotnych zer wiodących; symbole kodujemy
 binarnie, a kolejne pola jednoznacznie rozdzielamy.
 Poza tą listą na taśmie symulowanej maszyny stoją symbole
@@ -231,8 +268,10 @@ puste. W każdej rundzie $U$ odczytuje symbol spod
 symulowanej głowicy (z listy albo jako symbol pusty),
 wyszukuje w zakodowanej tabeli odpowiedni wpis
 $\delta(q,a)=(q',b,d)$, zmienia zapis wskazanej komórki,
-stan i pozycję głowicy. Jeśli głowica wejdzie na nową
-komórkę, dodaje do listy jej numer i dotychczasowy symbol pusty.
+stan i pozycję głowicy. Jeśli po przesunięciu numer nowej komórki nie występuje
+jeszcze na liście, dodaje do niej ten numer i symbol pusty.
+Jeśli numer już występuje, nie zmienia zapisanego symbolu,
+nawet gdy głowica dotąd nie odwiedziła tej komórki.
 
 Każdą z tych czynności wykonuje się przez skończone
 przeszukiwanie i przepisywanie zakodowanych napisów.
@@ -245,17 +284,53 @@ przez porównanie znaków i długości, a następnie odpowiednich
 bitów, zaś dodanie lub odjęcie jedności -- przez skończony
 przebieg z przeniesieniem albo pożyczką. Usunięcie lub dopisanie
 pola do listy wymaga tylko przesunięcia skończonego fragmentu
-zapisu na taśmie symulatora. Wszystkie te czynności można
-złożyć w skończony zestaw podprogramów, niezależny od
-liczby symboli zapisanych w aktualnej konfiguracji.
+zapisu na taśmie symulatora. Aby precyzyjnie uzasadnić realizowalność na jednej taśmie,
+przechowujemy pola w skończonym bloku ograniczonym dwoma
+znacznikami, na alfabecie roboczym zawierającym bity, separatory
+oraz oznaczone wersje tych symboli. Operacja przejścia do
+początku lub końca bloku jest pętlą przesuwającą głowicę do
+odpowiedniego znacznika. Aby porównać dwa pola, zaznaczamy
+pierwszy jeszcze nieporównany bit każdego pola, przenosząc
+jego wartość w stanie sterowania; przerywamy przy różnych
+bitach lub gdy dokładnie jedno pole się skończyło. Po
+porównaniu usuwamy znaczniki przez jeden przebieg bloku.
+Aby skopiować pole, powtarzamy zaznaczenie kolejnego bitu,
+przejście na koniec pola docelowego, dopisanie bitu i powrót.
+Gdy przepisanie wymaga dodatkowego miejsca, przesuwamy
+sufiks bloku o jedną komórkę, zaczynając od jego prawego
+znacznika i przenosząc kolejno pojedyncze symbole w stanie
+sterowania; usuwanie komórki odbywa się w przeciwnym kierunku.
+Każde skanowanie kończy się, gdyż szukamy istniejącego
+znacznika w skończonym bloku. Kopiowanie i porównywanie
+kończą się, gdyż po każdym pełnym przebiegu zmniejsza się
+liczba nieoznaczonych bitów w polu źródłowym.
+Przy inkrementacji i dekrementacji liczb ze znakiem rozróżniamy
+zero i znak, aktualizujemy wartość bezwzględną, a ewentualne
+wiodące zera usuwamy; przejścia $-1\mapsto0$ i $0\mapsto-1$
+są osobnymi skończonymi przypadkami. Tak otrzymujemy wymienione
+podprogramy: każda pętla wymaga jedynie skończonego zbioru
+stanów sterujących, a nie osobnego stanu dla każdej długości
+danych. Skończenie wiele wywołań o ustalonych miejscach
+powrotu realizujemy przez osobne kopie stanów podprogramu.
+Wszystkie te czynności składają się więc w jedną skończoną
+tabelę przejść.
 Kod $e$ jest \emph{danymi},
 a procedura realizująca te operacje ma stałą, skończoną
 tabelę instrukcji; nie zależy od konkretnej symulowanej maszyny.
 
-Indukcyjnie po liczbie rund zapis $U$ reprezentuje dokładnie
-konfigurację $M_e$ po tej samej liczbie kroków: początek
-jest poprawny, a opisany odczyt i aktualizacja realizują
-jedno przejście $\delta$. Jeśli $M_e$ wejdzie do stanu
+Uzasadniamy niezmiennik przez indukcję względem liczby $t$
+zakończonych rund symulacji. Dla $t=0$ stan to $q_0$,
+głowica stoi nad komórką zero, a lista koduje całe wejście i
+puste komórki poza nim. Załóżmy, że niezmiennik zachodzi
+po $t$ rundach i stan nie jest końcowy. Jednoznaczność
+odczytu listy daje dokładnie symbol aktualnej komórki;
+jednoznaczność tabeli daje właściwą trójkę przejścia.
+Aktualizacja zmienia tylko wskazaną komórkę, odczytany stan
+i indeks głowicy, a dopisanie nowego indeksu nie zmienia
+symboli żadnej innej komórki. Lista nadal zawiera wszystkie
+niepuste komórki i nie powtarza indeksu. Zatem po jednej
+skończonej rundzie koduje dokładnie konfigurację po $t+1$
+krokach. Jeśli $M_e$ wejdzie do stanu
 $q_{\mathrm{tak}}$ lub $q_{\mathrm{nie}}$, $U$ kończy pracę
 z tą samą odpowiedzią. Jeśli $M_e$ nie zatrzyma się, każda
 jej kolejna konfiguracja zostanie zasymulowana,
@@ -309,10 +384,22 @@ Następnie \emph{postępuje odwrotnie} do otrzymanej odpowiedzi:
 \item jeśli $D$ przewiduje, że $M_x$ się nie zatrzyma,
       program $K$ natychmiast kończy pracę.
 \end{enumerate}
-Każdy z tych kroków da się opisać przez maszynę Turinga:
-wykonujemy obliczenie $D$ (które zawsze się kończy),
-a potem albo zatrzymujemy się, albo powtarzamy jeden krok bez końca.
-Zatem $K$ jest poprawnie opisanym programem i ma własny kod $k$.
+Konstrukcja jest efektywna na poziomie tabel przejść.
+Po kontroli poprawności kodu kopiujemy $x$ do dwóch pól
+i wypisujemy $|x|$ zer, separator oraz obie kopie.
+Operacje te realizują podprogramy z dowodu
+Twierdzenia~\ref{thm:computability-universal}. Następnie
+symulujemy początkową konfigurację $D$ na otrzymanym napisie.
+Gdy $D$ zakończy pracę akceptacją, przechodzimy w nowy stan
+niekońcowy $q_*$ z przejściami $(q_*,a,S)$ dla każdego symbolu
+$a$ (taśma, stan i położenie głowicy pozostają niezmienione).
+Gdy $D$ zakończy pracę odrzuceniem, przechodzimy do stanu
+końcowego; wybór akceptacji lub odrzucenia w tym przypadku
+nie ma znaczenia dla problemu stopu. Zbiory stanów składowych
+można ponumerować rozłącznie, a wszystkie nieużywane przejścia
+uzupełnić odrzuceniem. Otrzymujemy zatem rzeczywiście skończony
+deterministyczny program $K$ o binarnym wejściu, z poprawnym
+kodem $k$.
 
 Uruchommy teraz $K$ na jego własnym kodzie $k$.
 Jeśli $D$ na wejściu $\operatorname{code}(k,k)$ odpowie,
@@ -405,9 +492,18 @@ z punktu widzenia rozpoznawalności negatywny wynik
 nie jest świadectwem przynależności do jej zbioru.
 Zatrzymanej bez akceptacji symulacji nie wznawiamy,
 a drugą kontynuujemy.
-Każde $w$ należy albo do $L$, albo do jego dopełnienia,
-więc przynajmniej jeden rozpoznający musi je po skończonej
-liczbie kroków zaakceptować. Opisana procedura
+Technicznie utrzymujemy dwa zakodowane opisy konfiguracji
+oraz dwa znaczniki informujące, które symulacje są nadal aktywne;
+runda składa się z co najwyżej dwóch kroków symulacji
+z Twierdzenia~\ref{thm:computability-universal}. Indukcyjnie
+po $n$ rundach każda aktywna symulacja wykonała $n$ kroków
+swojej maszyny, chyba że zakończyła się wcześniej. Każde
+$w$ należy dokładnie do jednego ze zbiorów $L$ i
+$\{0,1\}^*\setminus L$. Jeśli rozpoznający właściwy zbiór
+akceptuje po $t$ krokach, to najpóźniej w rundzie $t$ wypisujemy
+odpowiadającą mu decyzję. Rozpoznający drugi zbiór nie może
+przedtem zaakceptować $w$, bo jego język akceptowany nie
+zawiera $w$. Opisana procedura
 zawsze się zatem zatrzymuje i poprawnie rozstrzyga $L$.
 \end{proof}
 
@@ -437,8 +533,8 @@ Niech $\mathcal L$ będzie językiem pierwszego rzędu,
 w którym poprawność kodów symboli, ich rodzaje i arności
 można rozstrzygać algorytmicznie. Zakładamy, że termy,
 formuły oraz zdania języka $\mathcal L$ mają skończone
-kody binarne, których poprawność można sprawdzać
-algorytmicznie. Niech $T$ będzie rozstrzygalnym zbiorem zdań
+jednoznaczne, efektywnie kodowalne i odkodowywalne kody
+binarne, których poprawność można sprawdzać algorytmicznie. Niech $T$ będzie rozstrzygalnym zbiorem zdań
 tego języka, a sprawdzanie wszystkich reguł dedukcji naturalnej
 (wraz z warunkami ubocznymi) niech będzie algorytmiczne.
 Wtedy zbiór kodów zdań $\sigma$ spełniających
@@ -449,8 +545,21 @@ Na wejściu najpierw sprawdzamy, czy otrzymany napis
 jest kodem zdania $\sigma$; w przeciwnym razie go odrzucamy.
 Następnie wypisujemy kolejno wszystkie skończone słowa
 binarne, na przykład według długości i leksykograficznie.
-Każdy dowód formalny jest skończonym drzewem o skończonym
-kodzie binarnym, więc jego kod pojawi się w tym przeglądzie.
+Dla ustalonej długości $n\geqslant0$ istnieje dokładnie
+$2^n$ słów binarnych, a wszystkie długości można generować
+kolejno. Drzewo dowodu zapisujemy jako skończony wykaz
+węzłów z numerami, formułami, nazwami reguł, numerami
+poprzedników i oznaczeniami zwalnianych założeń. Węzły
+numerujemy w porządku, w którym poprzedniki mają mniejsze
+numery. Długości wykazów i każde pole są kodowane za pomocą
+kodów długościowych z niniejszego rozdziału. Sprawdzamy
+zakresy numerów, odrębność węzłów, istnienie jednego korzenia
+i że od korzenia przez poprzedniki osiągamy wszystkie węzły
+dokładnie raz; pozwala to odrzucić kod niepoprawnego,
+cyklicznego lub rozłącznego opisu. Warunek mniejszych
+numerów gwarantuje brak cykli. Każdy rzeczywisty skończony
+dowód ma taki kod, który pojawi się po skończonej liczbie
+wcześniejszych napisów.
 Dla każdego słowa sprawdzamy,
 czy koduje poprawne drzewo: czy wszystkie węzły
 zawierają poprawne formuły, czy każdy krok używa
@@ -491,6 +600,14 @@ przez $R$; dla drzewa bez otwartych założeń warunek jest
 spełniony od razu. Jeżeli któraś symulacja odrzuci, możemy
 porzucić odpowiednie drzewo. Każdy etap ma skończenie wiele
 operacji, a każda nieporzucona symulacja otrzymuje kolejne kroki.
+Jeżeli kod rzeczywistego dowodu pojawi się w etapie $n_0$
+i ma $k$ otwartych założeń, wszystkie te założenia należą
+do $T$. Niech $t_i$ oznacza liczbę kroków potrzebnych do
+zaakceptowania $i$-tego założenia przez $R$, dla $1\leqslant i\leqslant k$.
+Po co najwyżej $\max\{t_1,\ldots,t_k,0\}$ dodatkowych etapach
+wszystkie symulacje mają stan akceptujący; żadna z nich
+nie zostanie porzucona, gdyż $R$ nie odrzuca poprawnych
+kodów należących do swego języka.
 
 Akceptacja świadczy o istnieniu dowodu z założeń należących
 do $T$. Jeżeli istnieje dowód $\sigma$ z $T$, jego kod zostanie
@@ -514,8 +631,12 @@ dowodu ma skończony ślad akceptujący.
 \end{uwaga}
 
 \begin{przyklad}[Nie mylmy sprawdzenia dowodu ze znalezieniem dowodu]
-Gdy ktoś poda nam \emph{konkretne} drzewo dowodu,
-możemy krok po kroku skontrolować jego poprawność.
+Przy rozstrzygalnym zbiorze aksjomatów i założeniach
+Twierdzenia~\ref{thm:computability-proof-recognizable}, gdy
+ktoś poda nam \emph{konkretne} drzewo dowodu, możemy
+krok po kroku skontrolować jego poprawność. Przy zbiorze
+jedynie rozpoznawalnym taką samą kontrolę wykonujemy dla
+rozszerzonego certyfikatu z akceptującymi śladami.
 Nie oznacza to jednak, że istnieje algorytm,
 który dla dowolnego zdania zawsze rozstrzygnie,
 czy \emph{jakieś} poprawne drzewo dowodu istnieje.
@@ -558,7 +679,10 @@ Jeśli $r>0$, nowo odczytany symbol jest równy
 $a'=R\bmod B$, zaś $R'=\lfloor R/B\rfloor$ i $r'=r-1$.
 Jeśli $r=0$, otrzymujemy $a'=0$, $R'=0$ i $r'=0$.
 
-Analogicznie, jeśli $d=L$, to $R'=c+BR$ i $r'=r+1$.
+Jeśli $d=L$, zapisany symbol $c$ staje się pierwszym
+symbolem po prawej stronie nowego położenia głowicy, a każdy
+dotychczasowy prawy symbol odsuwa się o jedną pozycję w kodzie;
+stąd $R'=c+BR$ i $r'=r+1$.
 Dla $\ell>0$ otrzymujemy $a'=L\bmod B$,
 $L'=\lfloor L/B\rfloor$ i $\ell'=\ell-1$,
 a dla $\ell=0$ otrzymujemy $a'=0$, $L'=0$ i $\ell'=0$.
@@ -568,6 +692,13 @@ We wszystkich trzech przypadkach nowy stan wynosi $q'$.
 
 Wzory te realizują zapis i ruch głowicy także wtedy,
 gdy głowica przechodzi na dotąd nieodwiedzoną komórkę.
+Istotnie, jeśli skończony fragment ma cyfry
+$a_0,\ldots,a_{k-1}$, dopisanie cyfry $c$ na początku
+zastępuje sumę $\sum_{i=0}^{k-1}a_iB^i$ sumą
+$c+\sum_{i=0}^{k-1}a_iB^{i+1}=c+BA$. Usunięcie pierwszej
+cyfry daje iloraz całkowity przez $B$, bo
+$A=a_0+B\sum_{i=1}^{k-1}a_iB^{i-1}$ i $0\leqslant a_0<B$.
+Dla $k=0$ nie usuwamy cyfry: sąsiednia komórka jest pusta.
 Oddzielne długości zapobiegają utracie końcowych zer
 w kodach fragmentów taśmy. W ten sposób \emph{cały krok}
 maszyny (zapis, przesunięcie i zmiana stanu) zostaje wyrażony

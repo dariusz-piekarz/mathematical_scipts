@@ -323,6 +323,8 @@ def route(before,after,changed,*,rtpc_validation_unchanged=False,alias_delta=Non
         paths['.github/workflows/convex-analysis-validation.yml']={'convex_analysis'}
     if 'logic_and_set_theory' in all_books:
         paths['.github/workflows/logic-and-set-theory-book.yml']={'logic_and_set_theory'}
+    if 'metamathematics' in all_books:
+        paths['.github/workflows/metamathematics-book.yml']={'metamathematics'}
     if 'real_analytic_geometry' in all_books:
         paths['.github/workflows/real-analytic-geometry-validation.yml']={'real_analytic_geometry'}
     if 'metric_geometry' in all_books:
@@ -423,6 +425,12 @@ def route(before,after,changed,*,rtpc_validation_unchanged=False,alias_delta=Non
             selected |= all_books & ({'functional_analysis','distribution_theory','harmonic_analysis'}
                 if p=='catalog/distribution_harmonic_split_plan.json' else {'functional_analysis'})
             reasons[p]='pdf_toc_validation_input'
+        elif (p in {f'tools/tests/test_logic_and_set_theory_ch{n:02d}.py' for n in range(16,23)}
+              or p == 'tools/tests/test_metamathematics_ch23_24.py'):
+            # These legacy filenames 16–22 and current MMT tests exercise
+            # active MMT chapters, not the LST book.
+            reference_test_books |= all_books & {'metamathematics'}
+            reasons[p]='registered_mmt_chapter_regression'
         elif (p in AM2_READER_INPUTS or
               p.startswith(('tests/mathematical/mathematical_analysis_i/',
                             'tests/mathematical/mathematical_analysis_ii/')) or

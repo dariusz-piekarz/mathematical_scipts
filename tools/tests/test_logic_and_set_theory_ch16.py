@@ -166,7 +166,10 @@ class AuditII(unittest.TestCase):
         self.assertEqual(len(labels),14)
         self.assertIn('cor:mmt-ce-axioms', labels)
         self.assertEqual(len(labels),len(set(labels)))
-        self.assertEqual(len(re.findall(r'\\(?:ref|eqref|autoref)\{([^}]+)\}',txt)),13)
+        refs=re.findall(r'\\(?:ref|eqref|autoref)\{([^}]+)\}',txt)
+        self.assertEqual(len(refs),15)
+        self.assertEqual(refs.count('thm:computability-universal'),3)
+        self.assertEqual(refs.count('thm:computability-proof-recognizable'),2)
 
 class AuditIII(unittest.TestCase):
     def test_explicit_effectivity_of_language(self):

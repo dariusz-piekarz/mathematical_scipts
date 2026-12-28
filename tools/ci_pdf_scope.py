@@ -215,8 +215,7 @@ FINAL_WRAPPERS = {
     "logic-and-set-theory-chapter": {
         "owners": [
             "logic_and_set_theory",
-            "model_theory",
-            "metamathematics"
+            "model_theory"
         ],
         "jobs": [
             [

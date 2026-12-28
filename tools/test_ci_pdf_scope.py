@@ -45,6 +45,26 @@ class PdfScopeTests(unittest.TestCase):
                              'registered_ncl_chapter_regression')
         self.assertFalse(route(books, books, ['tools/tests/test_nonclassical_logic_ch99.py'])['scope_resolved'])
 
+    def test_mmt_standalone_workflow_and_regression_ownership(self):
+        from ci_scope_router import catalog, route
+        root = Path(__file__).resolve().parents[1]
+        books = catalog(root)
+        path = '.github/workflows/metamathematics-book.yml'
+        result = route(books, books, [path])
+        self.assertTrue(result['scope_resolved'])
+        self.assertEqual(result['books'], ['metamathematics'])
+        self.assertEqual(result['compile_books'], ['metamathematics'])
+        self.assertNotIn('metamathematics', PDF_WORKFLOW_BOOKS['logic-and-set-theory-chapter'])
+        for path in [f'tools/tests/test_logic_and_set_theory_ch{n:02d}.py' for n in range(16,23)] + ['tools/tests/test_metamathematics_ch23_24.py']:
+            result = route(books, books, [path])
+            self.assertTrue(result['scope_resolved'])
+            self.assertEqual(result['books'], ['metamathematics'])
+            self.assertEqual(result['compile_books'], [])
+            self.assertEqual(result['classification_reasons'][path], 'registered_mmt_chapter_regression')
+        r=decision(self.report(['metamathematics']), 'logic-and-set-theory-chapter',
+                   self.evidence('logic-and-set-theory-chapter'))
+        self.assertFalse(r['required'])
+
     def test_lst_standalone_workflow_owner(self):
         from ci_scope_router import catalog, route
         root = Path(__file__).resolve().parents[1]
