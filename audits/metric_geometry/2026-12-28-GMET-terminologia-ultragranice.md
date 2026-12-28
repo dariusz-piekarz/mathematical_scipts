@@ -5,7 +5,7 @@ Zmiana dotyczy 41 wystąpień w GMET-13, 15, 20, 21, 23 i 24 oraz jednego w plan
 Uwzględniono tytuły, odmianę, zgodność rodzaju i zaimki.
 Identyfikatory techniczne, etykiety, ścieżki i odsyłacze pozostawiono bez zmian.
 
-Kontrola różnic: wszystkie wyrażenia matematyczne w delimitowanych fragmentach oraz etykiety i odsyłacze identyczne; w źródłach rozdziałów nie pozostały stare wystąpienia poza identyfikatorami. Manifest GMET: --check PASS.
+Kontrola różnic: wszystkie wyrażenia matematyczne w delimitowanych fragmentach oraz etykiety i odsyłacze identyczne; w źródłach rozdziałów nie pozostały stare wystąpienia poza identyfikatorami. Manifest GMET: pierwszy lokalny --check czytał stary HEAD (generator korzysta z git show HEAD), więc nie był dowodem zgodności nowych źródeł. CI 52314851261 zatrzymał się na nieaktualnym manifeście. Po zatwierdzeniu źródeł wygenerowano manifest ponownie, teraz dla nowych blobów; --check PASS.
 Regresje lokalne: 195/195 rozdziałowe i 35/35 integracyjne PASS.
 Nie ponawiano zamkniętych audytów matematycznych; produkcyjny CI/PDF dla zmienionych źródeł oczekuje na osobny odbiór.
 
