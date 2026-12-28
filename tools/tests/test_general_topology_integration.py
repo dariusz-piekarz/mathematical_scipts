@@ -62,6 +62,8 @@ assert len(set(labels)) == len(labels)
 assert set(refs) <= set(labels), set(refs) - set(labels)
 assert r'\input{../../chapters/pl/general_topology/01-przestrzenie-topologiczne.tex}' in book
 assert 'topologia koskończona' in src.lower()
+assert r'Dla $u,v\in\R^n$ i $v\ne0$' in src
+assert 'Brzeg $A$ to różnica jego domknięcia i wnętrza.' in src
 assert not re.search(r'\b(kofinita|unia)\b', re.sub(r'\\label\{[^}]+\}', '', src), re.I)
 for env in ('twierdzenie','stwierdzenie','definicja','przyklad','uwaga','proof','figure'):
     assert src.count(r'\begin{' + env + '}') == src.count(r'\end{' + env + '}')

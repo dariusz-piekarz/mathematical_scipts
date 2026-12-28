@@ -252,4 +252,16 @@ assert r'\input{../../chapters/pl/general_topology/04-konstrukcje-przestrzeni-to
 for env in ('twierdzenie','stwierdzenie','definicja','przyklad','uwaga','proof','figure'):
     assert src.count(r'\begin{'+env+'}')==src.count(r'\end{'+env+'}')
 assert not re.search(r'\b(kofinita|unia|sekwencyjn[ayie])\b',re.sub(r'\\label\{[^}]+\}','',src),re.I)
+# Relative coordinate estimates: the epsilon/3 rectangle lies in the
+# radius epsilon ball about its centre; its two corners can be farther
+# from each other, so the estimate must not be phrased as a diameter.
+from math import sqrt,atan,pi,tan
+for eps in (0.01,1,7):
+    assert sqrt(2)*eps/3 < eps
+    assert 2*sqrt(2)*eps/3 > sqrt(2)*eps/3
+assert 'od jego środka nie przekracza' in src
+for t in (-10,-1,0,1,10):
+    h=.5+atan(t)/pi
+    assert 0<h<1 and 2<h+2<3
+    assert abs(tan(pi*(h-.5))-t)<1e-10
 print(f'PASS LaTeX: {len(labels)} distinct labels; {len(refs)} resolved references, environments and terminology')

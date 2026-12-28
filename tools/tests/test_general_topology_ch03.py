@@ -138,6 +138,9 @@ def extra():
     assert not all(fw(U) in anti for U in disc)
     assert not all(pre(V) in anti for V in disc)
     assert all(fw(U) in disc for U in anti)
+    # An image of an intersection need not equal intersection of images.
+    const=lambda a: {0 for _ in a}
+    assert const({0}&{1})==set() and const({0})&const({1})=={0}
 
 def lint():
     paths=sorted(CP.glob('*.tex'))
