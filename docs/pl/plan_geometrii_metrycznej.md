@@ -28,7 +28,7 @@ Zatwierdzony 26 XII 2026 17:35 CET. GMET-01–26 przeszły odbiór techniczny 27
 **C. Granice przestrzeni**
 18. Odległość Gromowa–Hausdorffa: korespondencje, dystorsja, oszacowania.
 19. Zbieżność wskazanych przestrzeni metrycznych, twierdzenie Gromowa o zwartości.
-20. Ultralimity, przeskalowania i stożki asymptotyczne.
+20. Ultragranice, przeskalowania i stożki asymptotyczne.
 21. Stabilność własności geodezyjnych, CAT/CBB i badanie zapadania się przestrzeni.
 22. Geometria wymiaru i pokryć: liczby pokrycia, podwajanie metryczne, wymiar Assouada. Wymiar Hausdorffa i Minkowskiego odsyłamy do GMT.
 
