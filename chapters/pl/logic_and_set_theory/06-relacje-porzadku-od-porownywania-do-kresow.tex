@@ -270,11 +270,15 @@ maksymalny. Niekoniecznie ma element najmniejszy lub
 największy.
 \end{twierdzenie}
 \begin{proof}
-Wybierzmy $a_0\in A$; można to zrobić, ponieważ $A$
-jest niepusty. Jeśli $a_0$ jest minimalny, mamy tezę.
+Ustalmy wyliczenie skończonego zbioru $A$.
+Wybierzmy pierwszy element $a_0\in A$; jest on
+określony, ponieważ $A$ jest niepusty. Jeśli $a_0$ jest minimalny, mamy tezę.
 W przeciwnym razie istnieje $a_1\in A$ z
 $a_1\prec a_0$. Jeżeli $a_1$ nie jest minimalny,
 znajdujemy $a_2\in A$ z $a_2\prec a_1$ itd.
+Przy każdym kroku bierzemy pierwszy w ustalonym
+wyliczeniu element spełniający nierówność,
+więc nie używamy przeliczalnego wyboru.
 W każdym kroku otrzymujemy element różny od wszystkich
 wcześniejszych: gdyby $a_j=a_i$ dla $j>i$, to z
 przechodniości wynikłoby $a_i\prec a_i$, sprzecznie
@@ -531,7 +535,7 @@ a maksimum to $18$.
 
 \section{Kraty i działania kresowe}\label{sec:order-lattices}
 \begin{definicja}[Krata]\label{def:lattice}
-Zbiór częściowo uporządkowany $(L,\preceq)$ jest
+Niepusty zbiór częściowo uporządkowany $(L,\preceq)$ jest
 \emph{kratą}, jeśli każda para $a,b\in L$ ma kres
 dolny $a\wedge b$ i kres górny $a\vee b$ w $L$.
 Krata jest \emph{zupełna}, jeśli \emph{każdy} podzbiór
@@ -569,6 +573,48 @@ i maksimum, lecz cały zbiór $\N$ nie ma ograniczenia
 górnego w $\N$: dla każdego $u\in\N$ zachodzi
 $u<u+1$. Zatem $\sup_{\N}\N$ nie istnieje.
 \end{proof}
+\begin{twierdzenie}[Kryterium zupełności przez jeden rodzaj kresu]
+\label{thm:lst06-one-sided-completeness}
+Dla zbioru częściowo uporządkowanego $(L,\preceq)$
+następujące warunki są równoważne:
+\begin{enumerate}
+\item każdy podzbiór $A\subseteq L$ ma kres górny i dolny;
+\item każdy podzbiór $A\subseteq L$ ma kres górny;
+\item każdy podzbiór $A\subseteq L$ ma kres dolny.
+\end{enumerate}
+W każdym z warunków uwzględniamy pusty podzbiór.
+\end{twierdzenie}
+\begin{proof}
+Z (i) oba pozostałe warunki wynikają bezpośrednio.
+Załóżmy (ii) i weźmy dowolny $A\subseteq L$.
+Niech
+\[
+ D_A=\{d\in L:\forall a\in A\ (d\preceq a)\}
+\]
+będzie zbiorem wszystkich ograniczeń dolnych $A$.
+Z założenia istnieje $t=\sup D_A$,
+również wtedy, gdy $D_A=\varnothing$.
+Każdy $a\in A$ jest ograniczeniem górnym $D_A$,
+więc $t\preceq a$. Zatem $t$ sam jest
+ograniczeniem dolnym $A$. Każde ograniczenie
+dolne $d$ należy do $D_A$, skąd $d\preceq t$.
+W konsekwencji $t=\inf A$.
+Argument jest ważny również dla $A=\varnothing$:
+warunek $t\preceq a$ dla wszystkich $a\in A$
+jest wtedy pusty, a $D_A=L$.
+
+Załóżmy teraz (iii) i niech
+$U_A=\{u\in L:\forall a\in A\ (a\preceq u)\}$
+będzie zbiorem wszystkich ograniczeń górnych.
+Istnieje $s=\inf U_A$. Każdy $a\in A$ jest
+ograniczeniem dolnym $U_A$, więc $a\preceq s$.
+Zatem $s$ jest górnym ograniczeniem $A$,
+a dla każdego $u\in U_A$ mamy $s\preceq u$,
+czyli $s=\sup A$. Dla pustego $A$ argument
+pozostaje ważny, bo $U_A=L$.
+Odwrotne implikacje zostały wykazane.
+\end{proof}
+
 \begin{przyklad}[Krata, która nie jest zupełna]
 \label{ex:lattice-not-complete-xliii}
 Rozważmy $L=\N$ ze zwykłym porządkiem (z zerem).
@@ -627,6 +673,43 @@ $a\wedge(a\vee b)=a$. Analogicznie
 $a\wedge b\preceq a$ i każde ograniczenie górne
 pary $\{a,a\wedge b\}$ leży powyżej $a$;
 stąd $a\vee(a\wedge b)=a$.
+\end{proof}
+
+\begin{lemat}[Porządek i działania kresowe]
+\label{lem:lst06-lattice-order}
+Dla dowolnej kraty $(L,\preceq)$ i $a,b\in L$
+następujące warunki są równoważne:
+\[
+ a\preceq b,\qquad a\wedge b=a,\qquad a\vee b=b.
+\]
+Ponadto oba działania są monotoniczne w każdym
+argumencie: jeśli $a\preceq a'$ oraz $b\preceq b'$,
+to $a\wedge b\preceq a'\wedge b'$ i
+$a\vee b\preceq a'\vee b'$.
+\end{lemat}
+\begin{proof}
+Jeśli $a\preceq b$, element $a$ jest dolnym
+ograniczeniem $\{a,b\}$. Każde dolne ograniczenie
+jest mniejsze lub równe $a$, więc $a\wedge b=a$.
+Odwrotnie, z $a\wedge b=a$ i tego, że kres dolny
+leży poniżej $b$, wynika $a\preceq b$.
+Analogicznie dla kresu górnego: jeśli
+$a\preceq b$, element $b$ jest górnym
+ograniczeniem pary i leży poniżej każdego
+górnego ograniczenia, więc $a\vee b=b$;
+kierunek odwrotny wynika z $a\preceq a\vee b$.
+
+Jeśli $a\preceq a'$ i $b\preceq b'$, mamy
+$a\wedge b\preceq a\preceq a'$ i
+$a\wedge b\preceq b\preceq b'$.
+Zatem $a\wedge b$ jest dolnym ograniczeniem
+pary $\{a',b'\}$ i
+$a\wedge b\preceq a'\wedge b'$.
+W drugą stronę, $a\preceq a'\preceq a'\vee b'$
+i $b\preceq b'\preceq a'\vee b'$,
+więc $a'\vee b'$ jest górnym ograniczeniem
+pary $\{a,b\}$. Stąd
+$a\vee b\preceq a'\vee b'$.
 \end{proof}
 
 \begin{uwaga}[Nie każda krata jest rozdzielna]
@@ -856,9 +939,16 @@ naturalną $n$ na tyle dużą, że $n(b-a)>1$.
 Można to zrobić dzięki \emph{własności Archimedesa}
 liczb rzeczywistych: dla każdej liczby rzeczywistej
 $u>0$ istnieje $n\in\N$ z $nu>1$.
-Z archimedesowości $\R$ istnieje liczba całkowita większa
-od $na$. Zbiór takich liczb całkowitych jest niepusty
-i ograniczony od dołu, ma więc element najmniejszy $k$.
+Z archimedesowości $\R$ istnieje liczba całkowita
+większa od $na$ i liczba całkowita $m<na$:
+wystarczy naturalna $N>|na|$ i liczby $N,-N$.
+Zbiór liczb całkowitych większych od $na$
+jest niepusty i ograniczony od dołu przez $m$.
+Po przesunięciu o $-m$ otrzymujemy niepusty
+podzbiór $\N$, który ma najmniejszy element
+(Twierdzenie~\ref{thm:zf-wellordered-omega}).
+Odwracając to przesunięcie, otrzymujemy
+najmniejszy element $k$ wyjściowego zbioru.
 Z minimalności $k$ wynika $k-1\le na$, stąd
 $na<k\le na+1<nb$.
 Zatem liczba $d:=k/n$ jest wymierna i spełnia $a<d<b$.
@@ -1012,12 +1102,25 @@ a wszystkie $w\in W$ spełniają $P(w)$.
 W dalszej części teorii mnogości spotkamy ogólniejsze pojęcie
 relacji dobrze ufundowanej, w której każdy niepusty podzbiór
 ma element minimalny, ale porządek nie musi być liniowy.
-W ZFC własność tę można też opisać przez brak nieskończonych
-ściśle malejących ciągów. W samej ZF nie należy bez dodatkowej
-zasady wyboru utożsamiać tych dwóch sformułowań: wyprowadzanie
-z braku elementu minimalnego nieskończonego ciągu kolejnych
-wyborów wymaga ostrożności. Rozwiniemy to szczegółowo przy
-aksjomacie wyboru i rekurencji pozaskończonej.
+W ZF z dobrego ufundowania wynika brak nieskończonych
+ściśle malejących ciągów: gdyby
+$w_{n+1}\prec w_n$ dla wszystkich $n\in\omega$,
+zbiór wartości ciągu byłby niepusty
+i nie miałby elementu minimalnego,
+bo dla każdego $w_n$ zawiera również
+$w_{n+1}\prec w_n$.
+Odwrotna implikacja wymaga dodatkowego założenia:
+jeżeli niepusty zbiór $A$ nie ma elementu
+minimalnego, dla każdego $a\in A$ istnieje
+$b\in A$ z $b\prec a$. Aksjomat wyborów
+zależnych DC pozwala wybrać ciąg $a_0,a_1,\ldots$
+z $a_{n+1}\prec a_n$. W ZFC mamy DC
+(wynika z AC), stąd obie charakterystyki
+są w ZFC równoważne.
+W samej ZF nie wolno w tym kroku
+automatycznie zakładać możliwości wszystkich
+kolejnych wyborów. Zob. Definicję~\ref{def:dc} i dalsze
+wyniki o słabszych zasadach wyboru.
 \end{uwaga}
 
 
