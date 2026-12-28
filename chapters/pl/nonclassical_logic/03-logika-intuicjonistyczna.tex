@@ -135,7 +135,16 @@ Przy jednolitym podstawieniu zastępujemy wszystkie
 formuły ich obrazami, zachowując strukturę drzewa
 oraz indeksy zamykanych wystąpień założeń.
 Każdy schemat reguły pozostaje instancją tej samej reguły.
-W szczególności $\bot$ pozostaje stałą.
+Jeżeli na przykład w pierwotnym drzewie krok $\to I_i$
+zamyka oznaczone wystąpienia $\alpha$, po podstawieniu
+zamyka dokładnie odpowiadające im wystąpienia $\sigma(\alpha)$
+i daje $\sigma(\alpha)\to\sigma(\beta)$.
+Nawet jeśli $\sigma(\alpha)=\sigma(\delta)$ dla innego
+otwartego założenia $\delta$, jego wystąpienia zachowują
+inne oznaczenia i pozostają otwarte. Analogicznie
+$\vee E_{i,j}$ zamyka dokładnie odpowiednie wystąpienia
+obu podstawionych formuł. W szczególności $\bot$
+pozostaje stałą.
 
 Dla ostatniej reguły weźmy skończone wyprowadzenie
 $\varphi$ z $\Delta$. Każdy jego otwarty liść
@@ -343,8 +352,8 @@ Dla dowolnego zbioru formuł $\Gamma$ zachodzi
 \end{twierdzenie}
 \begin{proof}
 Niech $\beta_1,\ldots,\beta_n=\beta$ będzie dowodem
-z $\Gamma\cup\{\alpha\}$. Indukcyjnie po kolejnych
-wierszach dowodu konstruujemy dowody
+z $\Gamma\cup\{\alpha\}$. Indukcyjnie względem kolejnych
+wierszy dowodu konstruujemy dowody
 $\Gamma\vdash_{\mathrm H}\alpha\to\beta_i$.
 
 Jeśli $\beta_i=\alpha$, stosujemy
@@ -450,10 +459,10 @@ w odwrotnej kolejności zamykają pozostałe
 założenia i dają H8. Schemat H9 wynika z reguły
 $\bot E$ i zamknięcia założenia $\bot$.
 Ponieważ modus ponens jest regułą $\to E$,
-indukcja po ciągu dowodu Hilberta daje kierunek
+indukcja względem długości dowodu Hilberta daje kierunek
 od lewej do prawej.
 
-Dla kierunku odwrotnego indukujemy po drzewie
+Dla kierunku odwrotnego indukujemy względem wysokości drzewa
 dedukcji naturalnej, biorąc dla każdego
 podwyprowadzenia zbiór jego otwartych założeń.
 Liść będący założeniem jest dowodem Hilberta
@@ -462,12 +471,27 @@ zbiory przesłanek podwyprowadzeń do wspólnego
 kontekstu, korzystając z monotoniczności
 (Stwierdzenie~\ref{prop:ncl-ipc-hilbert-structural}).
 
-Reguły $\wedge E_1,\wedge E_2$ realizujemy przez
-H3, H4 i modus ponens. Dla $\wedge I$ stosujemy
-H5 i dwa razy modus ponens; reguły $\vee I_1$,
-$\vee I_2$ realizują H6 i H7. Reguła $\bot E$
-odpowiada H9 i modus ponens, a $\to E$ jest
-modus ponens.
+Dla reguł bez zamykania założeń niech $\Gamma$
+będzie sumą kontekstów wszystkich podwyprowadzeń.
+Po przeniesieniu ich dowodów do wspólnego kontekstu
+otrzymujemy następujące wyprowadzenia w rachunku Hilberta:
+\begin{itemize}
+\item $\wedge E_1$: z $\alpha\wedge\beta$ oraz
+  $\alpha\wedge\beta\to\alpha$ (H3) przez MP otrzymujemy
+  $\alpha$; dla $\wedge E_2$ analogicznie z H4 otrzymujemy
+  $\beta$.
+\item $\wedge I$: z $\alpha$ i H5 otrzymujemy
+  $\beta\to\alpha\wedge\beta$, a z $\beta$ i tej implikacji
+  otrzymujemy $\alpha\wedge\beta$.
+\item $\vee I_1$: z $\alpha$ i H6 otrzymujemy
+  $\alpha\vee\beta$; dla $\vee I_2$ z $\beta$ i H7
+  otrzymujemy ten sam wniosek.
+\item $\bot E$: z $\bot$ i H9 otrzymujemy dowolny wniosek.
+\item $\to E$: z $\alpha$ i $\alpha\to\beta$ otrzymujemy
+  $\beta$ przez modus ponens.
+\end{itemize}
+Żadna z tych operacji nie wymaga dodatkowego założenia
+spoza $\Gamma$.
 
 Dla $\to I$ hipoteza indukcyjna daje
 $\Gamma\cup\{\alpha\}\vdash_{\mathrm H}\beta$,
@@ -490,8 +514,18 @@ i monotoniczność dają
 Dwukrotne zastosowanie twierdzenia o dedukcji daje
 $\Gamma\vdash_{\mathrm H}\alpha\to\gamma$ oraz
 $\Gamma\vdash_{\mathrm H}\beta\to\gamma$.
-Schemat H8 i trzy zastosowania modus ponens
-dają $\Gamma\vdash_{\mathrm H}\gamma$.
+Piszemy jawnie instancję H8:
+\[
+ (\alpha\to\gamma)\to((\beta\to\gamma)
+                  \to((\alpha\vee\beta)\to\gamma)).
+\]
+Z $\alpha\to\gamma$ i tej instancji otrzymujemy
+$(\beta\to\gamma)\to((\alpha\vee\beta)\to\gamma)$.
+Drugie zastosowanie modus ponens z $\beta\to\gamma$
+daje $(\alpha\vee\beta)\to\gamma$, a trzecie
+z $\alpha\vee\beta$ daje $\gamma$.
+Każdy z tych wierszy ma dowód z $\Gamma$,
+więc $\Gamma\vdash_{\mathrm H}\gamma$.
 Rozpatrzyliśmy wszystkie reguły dedukcji naturalnej,
 co kończy indukcję.
 \end{proof}
@@ -582,7 +616,7 @@ zachodzi
 \]
 \end{lemat}
 \begin{proof}
-Indukujemy po budowie formuły.
+Indukujemy względem budowy formuły.
 Dla zmiennych teza wynika z domknięcia $V(p)$
 ku górze, a dla $\bot$ założenia nie mogą zachodzić.
 Dla koniunkcji stosujemy hipotezę indukcyjną
@@ -691,17 +725,25 @@ Na mocy Twierdzenia~\ref{thm:ncl-ipc-hilbert-equivalence}
 ta sama teza obowiązuje dla $\vdash_{\mathrm H}$.
 \end{twierdzenie}
 \begin{proof}
-Indukujemy po drzewie dedukcji naturalnej.
+Indukujemy względem wysokości drzewa dedukcji naturalnej.
 Dla każdego podwyprowadzenia dowodzimy, że w
 dowolnym świecie dowolnego modelu wymuszanie
 wszystkich jego otwartych założeń pociąga wymuszanie
 wniosku. Dla liścia będącego założeniem teza
 jest natychmiastowa.
 
-Reguły $\wedge I,\wedge E_1,\wedge E_2$ oraz
-$\vee I_1,\vee I_2$ są poprawne na mocy
-odpowiednich warunków z
-Definicji~\ref{def:ncl-ipc-forcing}.
+Dla reguł $\wedge I,\wedge E_1,\wedge E_2$ oraz
+$\vee I_1,\vee I_2$ ustalmy świat $w$ wymuszający
+wszystkie otwarte założenia wniosku. Są to między innymi
+wszystkie otwarte założenia jego podwyprowadzeń.
+Dla $\wedge I$ hipoteza indukcyjna daje $w\Vdash\alpha$
+i $w\Vdash\beta$, a klauzula koniunkcji
+$w\Vdash\alpha\wedge\beta$. Dla każdej eliminacji
+hipoteza indukcyjna daje $w\Vdash\alpha\wedge\beta$,
+a klauzula wymusza oba człony, w tym żądany wniosek.
+Dla $\vee I_1$ hipoteza daje $w\Vdash\alpha$,
+zatem $w\Vdash\alpha\vee\beta$; dla $\vee I_2$
+hipoteza daje $w\Vdash\beta$ i ten sam wniosek.
 Jeżeli $w$ wymusza otwarte założenia wniosku
 reguły $\vee E$, to z hipotezy indukcyjnej
 wymusza $\alpha\vee\beta$. Zatem wymusza
@@ -997,16 +1039,33 @@ $\alpha\vee\beta\in T$, dają $T\vdash\theta$.
 Sprzeczność dowodzi pierwszości.
 \end{proof}
 W przypadku przeliczalnego języka można uniknąć
-bezpośredniego stosowania lematu Kuratowskiego--Zorna:
-enumerujemy wszystkie formuły i kolejno dołączamy
-formułę, o ile po jej dołączeniu nadal nie można
-dowieść $\theta$. Suma otrzymanego rosnącego ciągu
-zbiorów nie dowodzi $\theta$ dzięki skończoności
-dowodów. Każda pominięta formuła już w chwili
-rozpatrywania umożliwiała wyprowadzenie $\theta$,
-więc przez monotoniczność umożliwia je również
-po dołączeniu do sumy. Suma jest zatem maksymalna
-w rodzinie $\mathcal P$. Jest to konstrukcja
+bezpośredniego stosowania lematu Kuratowskiego--Zorna.
+Niech $(\eta_n)_{n\geq0}$ będzie numeracją wszystkich
+formuł. Ustalamy $Y_0=X$ oraz rekurencyjnie
+\[
+ Y_{n+1}=
+ \begin{cases}
+ Y_n\cup\{\eta_n\},&Y_n\cup\{\eta_n\}\nvdash\theta,\\
+ Y_n,&Y_n\cup\{\eta_n\}\vdash\theta.
+ \end{cases}
+\]
+Indukcja względem $n$ daje $Y_n\nvdash\theta$.
+Niech $T=\bigcup_{n\geq0}Y_n$. Gdyby $T\vdash\theta$,
+skończenie wiele wykorzystanych przesłanek należałoby
+do pewnego $Y_N$ (dla każdej przesłanki bierzemy
+indeks jej wystąpienia, a następnie maksimum tych
+skończenie wielu indeksów; dla pustego zbioru $N=0$).
+Monotoniczność dawałaby $Y_N\vdash\theta$, sprzecznie
+z indukcją. Zatem $T\in\mathcal P$.
+Dla dowolnej $\eta\notin T$ istnieje $n$ z $\eta_n=\eta$.
+Gdyby w kroku $n$ zaszedł pierwszy przypadek definicji,
+mielibyśmy $\eta\in Y_{n+1}\subseteq T$. Zachodzi więc
+$Y_n\cup\{\eta\}\vdash\theta$ i z monotoniczności
+$T\cup\{\eta\}\vdash\theta$. Każde właściwe rozszerzenie
+$T$ zawiera taką formułę, a więc nie należy do
+$\mathcal P$. Otrzymaliśmy jej element maksymalny.
+Dalszy argument o domknięciu i pierwszości z dowodu
+twierdzenia stosuje się bez zmian. Jest to konstrukcja
 w klasycznym metajęzyku; nie zakładamy na tym
 etapie algorytmu rozstrzygającego dowodliwość.
 
@@ -1093,7 +1152,7 @@ formuły $\varphi$ zachodzi
 \]
 \end{twierdzenie}
 \begin{proof}
-Indukujemy po budowie $\varphi$, dowodząc tezy
+Indukujemy względem budowy $\varphi$, dowodząc tezy
 jednocześnie dla wszystkich światów modelu.
 Dla zmiennej jest to definicja $V_{\mathrm c}$.
 Dla $\bot$ żadna strona równoważności nie zachodzi:
@@ -1249,9 +1308,11 @@ $\operatorname{Sub}(\varphi)\subseteq\Sigma$.
 Skróty takie jak $\neg,\top,\leftrightarrow$
 rozwijamy przed wyznaczeniem podformuł.
 \end{definicja}
-Każda formuła ma skończenie wiele podformuł,
-co wynika z indukcji po jej skończonym drzewie
-składniowym. W szczególności dla skończonego $E$
+Każda formuła ma skończenie wiele podformuł:
+każdemu węzłowi skończonego drzewa składniowego odpowiada
+formuła reprezentowana przez poddrzewo o tym korzeniu.
+Wszystkie podformuły powstają w ten sposób, więc ich
+liczba jest nie większa od liczby węzłów. W szczególności dla skończonego $E$
 zbiór $\operatorname{Sub}(E)$ jest skończony
 i domknięty względem podformuł.
 
@@ -1313,7 +1374,7 @@ zachodzi
 \]
 \end{twierdzenie}
 \begin{proof}
-Indukujemy po budowie $\varphi$, jednocześnie
+Indukujemy względem budowy $\varphi$, jednocześnie
 dla wszystkich światów modelu wyjściowego.
 Wszystkie podformuły używane w indukcji należą
 do $\Sigma$.
@@ -1323,9 +1384,19 @@ $w\Vdash_{\mathcal M}p$ dokładnie wtedy, gdy
 $p\in t_\Sigma(w)$, czyli wtedy, gdy
 $t_\Sigma(w)\in V_\Sigma(p)$.
 Dla $\bot$ obie strony równoważności są fałszywe.
-Dla koniunkcji i alternatywy stosujemy odpowiednie
-klauzule wymuszania oraz hipotezę indukcyjną
-do obu argumentów.
+Dla koniunkcji mamy
+\[
+\begin{aligned}
+ w\Vdash_{\mathcal M}\alpha\wedge\beta
+ &\iff w\Vdash_{\mathcal M}\alpha\text{ i }w\Vdash_{\mathcal M}\beta\\
+ &\iff t_\Sigma(w)\Vdash_{\mathcal M_\Sigma}\alpha
+          \text{ i }t_\Sigma(w)\Vdash_{\mathcal M_\Sigma}\beta\\
+ &\iff t_\Sigma(w)\Vdash_{\mathcal M_\Sigma}\alpha\wedge\beta.
+\end{aligned}
+\]
+W alternatywie analogiczne równoważności otrzymujemy
+z klauzuli „lub” zamiast „i”, stosując hipotezę
+indukcyjną do obu członów.
 
 Niech $\varphi=\alpha\to\beta$.
 Załóżmy najpierw $w\Vdash_{\mathcal M}\alpha\to\beta$.
@@ -1447,6 +1518,91 @@ każdy model skończony jest modelem Kripkego.
 Dla kierunku odwrotnego stosujemy kontrapozycję
 Twierdzenia~\ref{thm:ncl-ipc-finite-model-property}.
 \end{proof}
+Możemy ponadto wzmocnić postać kontrmodelu:
+wystarczy skończona rama drzewiasta, której wysokość
+jest ograniczona liczbą podformuł. Szczegóły podajemy
+poniżej, ponieważ zwykłe utożsamianie węzłów drzewa
+z ich ostatnimi elementami może zmienić implikacje,
+jeśli nie sprawdzimy własności odwzorowania.
+
+\begin{lemat}[Zachowanie wymuszania przez morfizm z własnością podnoszenia]
+\label{lem:ncl-ipc-bounded-morphism}
+Niech $\mathcal M'=(W',\leq',V')$ i
+$\mathcal M=(W,\leq,V)$ będą modelami Kripkego, a
+$f:W'\to W$ odwzorowaniem niemalejącym. Załóżmy, że
+dla każdego $x\in W'$ i każdej zmiennej $p$ mamy
+$x\in V'(p)\iff f(x)\in V(p)$ oraz że dla każdego
+$y\geq f(x)$ istnieje $z\geq' x$ z $f(z)=y$.
+Wtedy dla każdej formuły $\psi$ zachodzi
+$x\Vdash_{\mathcal M'}\psi\iff f(x)\Vdash_\mathcal M\psi$.
+\end{lemat}
+\begin{proof}
+Indukujemy względem budowy $\psi$ jednocześnie dla
+wszystkich $x\in W'$. Dla zmiennych teza jest założeniem,
+dla $\bot$ obie strony są fałszywe, a dla koniunkcji
+i alternatywy stosujemy hipotezę do obu argumentów
+i odpowiednie klauzule wymuszania.
+Niech $\psi=\alpha\to\beta$.
+Jeżeli $f(x)\Vdash_\mathcal M\alpha\to\beta$, weźmy
+dowolny $z\geq' x$ wymuszający $\alpha$. Monotoniczność
+daje $f(z)\geq f(x)$, a hipoteza indukcyjna
+$f(z)\Vdash_\mathcal M\alpha$. Z implikacji w $f(x)$
+wynika $f(z)\Vdash_\mathcal M\beta$, zatem
+$z\Vdash_{\mathcal M'}\beta$ przez tę samą hipotezę.
+Otrzymujemy $x\Vdash_{\mathcal M'}\alpha\to\beta$.
+Odwrotnie, jeśli $x\Vdash_{\mathcal M'}\alpha\to\beta$,
+ustalmy $y\geq f(x)$ z $y\Vdash_\mathcal M\alpha$.
+Własność podnoszenia daje $z\geq' x$ z $f(z)=y$.
+Hipoteza indukcyjna daje $z\Vdash_{\mathcal M'}\alpha$,
+więc $z\Vdash_{\mathcal M'}\beta$ i
+$y=f(z)\Vdash_\mathcal M\beta$. Dowolność $y$
+daje implikację w $f(x)$. Indukcja jest zakończona.
+\end{proof}
+
+\begin{wniosek}[Skończone modele drzewiaste]
+\label{cor:ncl-ipc-finite-tree}
+Jeżeli $\Gamma$ jest skończony, $\Sigma$ jest zbiorem
+podformuł $\Gamma\cup\{\varphi\}$ i
+$\Gamma\nvdash_{\mathrm I}\varphi$, to istnieje
+skończony ukorzeniony drzewiasty model Kripkego,
+którego korzeń wymusza $\Gamma$, lecz nie wymusza
+$\varphi$. Wysokość drzewa, liczona liczbą węzłów
+najdłuższej gałęzi, jest nie większa od $|\Sigma|+1$.
+\end{wniosek}
+\begin{proof}
+Weźmy model filtracyjny z dowodu
+Twierdzenia~\ref{thm:ncl-ipc-finite-model-property},
+o skończonym zbiorze profili $W_\Sigma$ i najmniejszym
+profilu $S_0$. Węzłami nowego modelu są wszystkie
+skończone ściśle rosnące łańcuchy
+$(S_0,S_1,\ldots,S_k)$ profili, uporządkowane
+przez bycie początkowym fragmentem ciągu.
+Korzeniem jest $(S_0)$. Każdy węzeł różny od
+korzenia ma jedynego bezpośredniego poprzednika
+otrzymanego przez usunięcie ostatniego profilu.
+Jest to więc rama drzewiasta.
+Każda właściwa inkluzja $S_{i-1}\subsetneq S_i$
+zwiększa liczbę elementów podzbioru $\Sigma$ o co
+najmniej jeden, więc $k\leq|\Sigma|$.
+Zbiór profili jest skończony i długości ciągów
+są ograniczone, a zatem drzewo jest skończone.
+
+Niech $f(S_0,\ldots,S_k)=S_k$. Jest to odwzorowanie
+niemalejące dzięki ściśle rosnącym profilom.
+Wartościowanie w drzewie definiujemy przez
+$V'(p)=f^{-1}[V_\Sigma(p)]$, które jest domknięte
+ku górze dzięki monotoniczności $f$.
+Dla węzła $x=(S_0,\ldots,S_k)$ i $S\supseteq f(x)$
+gdy $S=f(x)$ wybieramy $z=x$; gdy inkluzja jest
+właściwa, wybieramy $z=(S_0,\ldots,S_k,S)$.
+W obu przypadkach $z\geq' x$ i $f(z)=S$.
+Lemat~\ref{lem:ncl-ipc-bounded-morphism}
+gwarantuje zachowanie wymuszania wszystkich formuł
+w korzeniu, którego obrazem jest $S_0$.
+Filtracyjny korzeń był kontrmodelem, więc nowy korzeń
+również jest kontrmodelem.
+\end{proof}
+
 Skończoność $\Gamma$ jest istotna: silna pełność
 względem wszystkich modeli nie zachodzi względem
 samych modeli skończonych.
@@ -1655,7 +1811,7 @@ modelu wyjściowym.
 Dla $w\in W_i$ zbiór jego rozszerzeń w nowym
 modelu jest identyczny jak w $\mathcal M_i$.
 Wymuszanie zmiennych i $\bot$ nie zmienia się,
-a indukcja po budowie formuły daje zachowanie
+a indukcja względem budowy formuły daje zachowanie
 koniunkcji, alternatywy i implikacji. W przypadku
 implikacji używamy właśnie równości zbiorów
 rozszerzeń i hipotezy indukcyjnej dla argumentów.
@@ -1663,7 +1819,7 @@ rozszerzeń i hipotezy indukcyjnej dla argumentów.
 Jeżeli nośniki modeli nie są rozłączne, najpierw
 zastępujemy je rozłącznymi kopiami, np.
 $W_i\times\{i\}$, przenosząc porządki i wartościowania
-wzdłuż naturalnych bijekcji. Indukcja po formułach
+wzdłuż naturalnych bijekcji. Indukcja względem budowy formuł
 pokazuje, że takie przeniesienie zachowuje wymuszanie.
 
 \begin{center}
@@ -1791,7 +1947,7 @@ Lemacie~\ref{lem:ncl-ipc-root-amalgamation} zachowuje
 w nich wymuszanie wszystkich formuł.
 
 Kierunek prosty równoważności wynika z trwałości.
-Kierunek odwrotny dowodzimy indukcją po konstrukcji
+Kierunek odwrotny dowodzimy indukcją względem konstrukcji
 $H$. Dla zmiennych jest to definicja nowego
 wartościowania, dla $\bot$ założenie o wymuszaniu
 przez oba korzenie jest niemożliwe, a dla koniunkcji
@@ -1977,7 +2133,7 @@ określamy zbiór literałów
  L_e=\{p_j:e(p_j)=1\}\cup
      \{\neg p_j:e(p_j)=0\}.
 \]
-Indukcja po budowie dowolnej formuły $\psi$
+Indukcja względem budowy dowolnej formuły $\psi$
 o zmiennych spośród $p_1,\ldots,p_n$ daje:
 jeśli $e(\psi)=1$, to $L_e\vdash_{\mathrm I}\psi$;
 jeśli $e(\psi)=0$, to $L_e\vdash_{\mathrm I}\neg\psi$.
@@ -2120,7 +2276,7 @@ Dla każdej formuły $\varphi$ zachodzą:
 \]
 \end{lemat}
 \begin{proof}
-Dla pierwszej tezy indukujemy po budowie formuły.
+Dla pierwszej tezy indukujemy względem budowy formuły.
 Translacja zmiennej jest negacją formuły $\neg p$,
 a translacja $\bot$ jest stabilna na mocy
 Lematu~\ref{lem:ncl-ipc-stability-closure}.
@@ -2153,16 +2309,31 @@ Z Twierdzenia~\ref{thm:ncl-ipc-classical-extension}
 wystarczy dla kierunku prostego wykazać, że
 $\Gamma\vdash_{\mathrm C}\varphi$ implikuje
 $\Gamma^N\vdash_{\mathrm I}\varphi^N$.
-Indukujemy po drzewie klasycznej dedukcji naturalnej.
+Indukujemy względem wysokości drzewa klasycznej dedukcji naturalnej.
 Otwarte założenia każdego podwyprowadzenia
 zastępujemy ich translacjami. Jeżeli różne
 formuły mają tę samą translację, zachowujemy
 oznaczenia zamykanych wystąpień założeń.
 
-Reguła założenia oraz reguły dotyczące
-$\wedge,\to,\bot$ przechodzą bezpośrednio
-w odpowiednie reguły intuicjonistyczne, ponieważ
-translacja zachowuje te spójniki i stałą.
+Reguła założenia przechodzi w założenie o przetłumaczonej
+formule. Dla $\wedge I$ z przetłumaczonych dowodów
+$\alpha^N,\beta^N$ otrzymujemy
+$\alpha^N\wedge\beta^N=(\alpha\wedge\beta)^N$;
+dla obu eliminacji koniunkcji z tej formuły
+otrzymujemy odpowiedni przetłumaczony człon.
+Dla $\to E$ z $\alpha^N$ oraz
+$(\alpha\to\beta)^N=\alpha^N\to\beta^N$
+otrzymujemy $\beta^N$. Dla $\to I$ po translacji
+podwyprowadzenia otrzymujemy $\beta^N$ przy dodatkowych
+założeniach $\alpha^N$ o tych samych oznaczeniach
+wystąpień, które pierwotnie zamykano.
+Zamykamy dokładnie je, otrzymując
+$\alpha^N\to\beta^N=(\alpha\to\beta)^N$; reguła
+nie wymaga zamknięcia żadnego dodatkowego wystąpienia,
+jeżeli inne założenie ma tę samą translację.
+Dla $\bot E$ przetłumaczona przesłanka jest nadal
+$\bot$, a więc otrzymujemy tłumaczenie dowolnego wniosku
+przez intuicjonistyczną regułę $\bot E$.
 Reguła DNE przechodzi w wnioskowanie
 z $\neg\neg\alpha^N$ do $\alpha^N$, dozwolone
 na mocy Lematu~\ref{lem:ncl-ipc-negative-stability}.
