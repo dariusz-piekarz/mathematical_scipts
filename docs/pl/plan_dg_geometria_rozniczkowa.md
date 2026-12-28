@@ -24,7 +24,7 @@
 
 [Pakiet DG-01–03](../../sources/pl/dg_td_split_2026_12_16/dg01_03/README.md): 120/120 etykiet historycznych, 52/52 zachowane dowody, 29/29 oryginalne rysunki, wszystkie 41 przykładów. Fragment przenoszony do TD-04 pozostaje odłożony. 0 zgłoszeń PASS formalnego. Audyty, CI/PDF i aktywacja otwarte. 
 
-Następnie: naprawczy odczyt DG-01 sekcji 7, potem 8–10; DG-02 — ustalić kanoniczne definicje ograniczeń, podwiązek, ilorazów i wiązki normalnej z DG16 i rozliczyć zastosowania Grassmannianów z DG04. Bez ponawiania udokumentowanych odbiorów zgodnego zakresu; dla obecnych wejść DG01/DG02 rejestry wskazują E0 i oczekujący DG-01. Procedura: jeden audyt naprawczy, jeden E3/DG-01, jeden R3/S3, techniczny i przekazanie centralne. Brak formalnego awansu przed dowodami.
+Następnie: naprawczy odczyt DG-01 sekcji 8–10; DG-02 — ustalić kanoniczne definicje ograniczeń, podwiązek, ilorazów i wiązki normalnej z DG16 i rozliczyć zastosowania Grassmannianów z DG04. Bez ponawiania udokumentowanych odbiorów zgodnego zakresu; dla obecnych wejść DG01/DG02 rejestry wskazują E0 i oczekujący DG-01. Procedura: jeden audyt naprawczy, jeden E3/DG-01, jeden R3/S3, techniczny i przekazanie centralne. Brak formalnego awansu przed dowodami.
 
 ## Odczyt naprawczy DG-01, partia 1 (28.12.2026)
 
@@ -33,3 +33,7 @@ Następnie: naprawczy odczyt DG-01 sekcji 7, potem 8–10; DG-02 — ustalić ka
 ## Odczyt naprawczy DG-01, partia 2 (28.12.2026)
 
 [Raport](../../sources/pl/dg_td_split_2026_12_16/dg01_03/DG-01-audyt-naprawczy-02.md): sekcje 4–6, 17 jednostek, 4 dowody, 6 przykładów, 45 grup napraw. Blob `01260ea1bf8c13cefa13d6077b56bf3c865a6491`; 59/59 etykiet, 13/13 TikZ, 37/37 środowisk dowodów zachowane; sekcje 1–3 i 7–10 identyczne. Łącznie 6/10 sekcji odczytu naprawczego. 84 pomocnicze kontrole numeryczne bez rozbieżności powyżej tolerancji. Formalne bramki niezaliczone. Następnie sekcja 7 (przestrzeń styczna), potem 8–10. Bez zmian w DG4/TD4.
+
+## Odczyt naprawczy DG-01, partia 3 (28.12.2026)
+
+[Raport](../../sources/pl/dg_td_split_2026_12_16/dg01_03/DG-01-audyt-naprawczy-03.md): sekcja 7, 12 jednostek w środowiskach i 3 modele definicyjne, 10 dowodów, 1 przykład, 55 grup napraw. Blob `7ebff6c4712582aa1f5d1f35ac6af297cd32fe1e`; 59/59 etykiet, 13/13 TikZ, 37/37 środowisk dowodów zachowane; sekcje 1–6 i 8–10 identyczne. Łącznie 7/10 sekcji odczytu naprawczego. 54 pomocnicze kontrole numeryczne bez rozbieżności ponad tolerancję. Formalne bramki otwarte. Następnie sekcja 8 (przestrzeń kostyczna), potem 9–10. Bez zmian w DG4/TD4.
