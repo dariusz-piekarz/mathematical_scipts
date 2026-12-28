@@ -263,4 +263,9 @@ if __name__ == '__main__':
                   'thm:topog-pseudocompactness', 'ex:topog-mad-pseudocompact',
                   'def:topog-k-space', 'thm:topog-k-space-criteria'):
         assert r'\label{' + label + '}' in source
+    # Explicit discontinuity witness for g on [0,1].
+    for n in range(2, 20):
+        x=1-1/n
+        assert x<1 and abs(abs(x-1)-1/n)<1e-15
+    assert r'g(x_n)\to1\ne g(1)' in source
     print('PASS Ch. 07 extension: finite coordinate witnesses and labels')

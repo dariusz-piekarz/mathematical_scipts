@@ -253,3 +253,5 @@ for label in ('def:topog-frechet-sequential', 'thm:topog-sequential-criteria',
               'ex:topog-arens-fort-tightness'):
     assert label in labels
 print('PASS Ch. 06 extension: finite diagonal threshold witnesses and labels')
+
+assert r'$(x_n)_{n\ge1}$ ciągiem w $X$.' in text
