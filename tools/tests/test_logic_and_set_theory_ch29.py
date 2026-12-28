@@ -18,8 +18,8 @@ class TestChapter29(unittest.TestCase):
         self.assertIn(r"\label{ch:weak-choice}",TEXT)
 
     def test_inventory_and_balanced_environments(self):
-        expected={"definicja":6,"twierdzenie":7,"proof":8,"lemat":1,
-                  "przyklad":5,"uwaga":7}
+        expected={"definicja":7,"twierdzenie":8,"proof":10,"lemat":2,
+                  "przyklad":5,"uwaga":8}
         for env,count in expected.items():
             with self.subTest(env=env):
                 self.assertEqual(TEXT.count(r"\begin{"+env+"}"),count)
@@ -33,7 +33,7 @@ class TestChapter29(unittest.TestCase):
                 self.assertEqual(stack.pop(),env)
         self.assertFalse(stack)
         labels=re.findall(r"\\label\{([^}]+)\}",TEXT)
-        self.assertEqual(len(labels),24)
+        self.assertEqual(len(labels),27)
         self.assertEqual(len(labels),len(set(labels)))
 
     def test_all_references_resolve(self):
@@ -41,7 +41,7 @@ class TestChapter29(unittest.TestCase):
         for f in logic_model_sources(DIR):
             labels.update(re.findall(r"\\label\{([^}]+)\}",f.read_text("utf8")))
         refs=re.findall(r"\\(?:ref|eqref|autoref)\{([^}]+)\}",TEXT)
-        self.assertEqual(len(refs),12)
+        self.assertEqual(len(refs),15)
         self.assertFalse(set(refs)-labels)
 
     def test_all_full_book_sections_retained(self):
@@ -55,6 +55,21 @@ class TestChapter29(unittest.TestCase):
             with self.subTest(label=label):
                 self.assertIn(r"\label{"+label+"}",TEXT)
         self.assertIn("Twierdzenie Baire'a z DC",TEXT)
+
+    def test_dedekind_and_boolean_foundations(self):
+        for label in ("def:dedekind-finite","thm:dedekind-infinite-cc","lem:bpi-boolean-calculus"):
+            self.assertIn(r"\label{"+label+"}",TEXT)
+        S=set(range(4)); generators=({0,1},{1,2})
+        atoms=[]
+        for mask in product((False,True),repeat=len(generators)):
+            cell=set(S)
+            for bit,g in zip(mask,generators):
+                cell &= g if bit else S-g
+            atoms.append(cell)
+        self.assertEqual(set.union(*atoms),S)
+        self.assertTrue(all(not(a&b) for a,b in combinations(atoms,2)))
+        self.assertIn(r"a_{m-n}=f(a_{m-n-1})",TEXT)
+        self.assertIn(r"\ref{thm:countable-union-cc}",TEXT)
 
     def test_baire_uses_closed_ball_containment(self):
         self.assertIn(r"\overline B(z_0,r_0)\subseteq U\cap D_0",TEXT)
