@@ -31,7 +31,7 @@ class GOM15(unittest.TestCase):
   self.assertEqual(s.count(r'\begin{proof}'),11)
   self.assertEqual(s.count(r'\end{proof}'),11)
   self.assertNotRegex(s,r'(?<!\\)\b(?:Longrightarrow|Rightarrow|Leftarrow|Leftrightarrow|qquad|quad)\b')
-  targets=re.findall(r'\\atlasref\{AT-(\d+)::([^}]+)\}',s)
+  targets=re.findall(r'\\atlasref\{TOP-(\d+)::([^}]+)\}',s)
   self.assertEqual(len(targets),2)
   for n,label in targets:
    target_file=next((ROOT/'chapters/pl/algebraic_topology').glob(n+'-*'))

@@ -31,6 +31,7 @@ GROUPS = {
     "prmo": ("mathematical_programming",),
     "gmet": ("metric_geometry",),
     "rga": ("real_analytic_geometry",),
+    "gom": ("o_minimal_geometry",),
     "amm": ("metric_measure_analysis",),
     "grtop": ("topological_groups",),
     "da": ("differential_algebra",),
