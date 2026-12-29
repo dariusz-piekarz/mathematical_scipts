@@ -1,0 +1,737 @@
+\chapter{Regresja nieparametryczna i wygładzanie}
+\label{ch:rp4-35-nonparametric-regression}
+\providecommand{\atlasref}[2]{#2}
+\paragraph{Powiązania i odsyłacze.}
+Rozdział~\ref{ch:linear-regression} opisuje regresję
+liniową, definicja~\ref{def:kde} estymację jądrową
+gęstości, a twierdzenie~\ref{thm:rp4-34-two-point}
+dwupunktowe ograniczenia minimaksowe. W tym rozdziale
+estymujemy funkcję regresji bez narzucania jej postaci
+skończenie parametrycznej.
+
+\section{Cel regresji i ryzyko predykcji}
+
+\begin{definicja}[Funkcja regresji]
+Niech $(X_i,Y_i)_{i\ge1}$ będą niezależnymi parami
+o wspólnym rozkładzie, $X_i\in\R^d$, $Y_i\in\R$,
+$\E Y_i^2<\infty$. Oznaczamy
+$m(x)=\E[Y\mid X=x]$ i
+$\sigma^2(x)=\E[(Y-m(X))^2\mid X=x]$.
+Wersje tych funkcji ustalamy mierzalnie i w zadaniach
+punktowych narzucamy ich lokalną regularność.
+W zapisie $Y=m(X)+\varepsilon$ zachodzi
+$\E(\varepsilon\mid X)=0$; nie zakładamy niezależności
+błędu od $X$ ani stałości wariancji warunkowej.
+\end{definicja}
+
+\begin{stwierdzenie}[Optymalność regresji w stracie kwadratowej]
+Dla mierzalnego $g$ z $\E g(X)^2<\infty$ zachodzi
+\[
+ \E(Y-g(X))^2=\E(Y-m(X))^2+\E(m(X)-g(X))^2.
+\]
+W szczególności funkcja regresji jest jednoznaczna
+jako minimalizator ryzyka z dokładnością do zbiorów
+$P_X$-miary zero.
+\end{stwierdzenie}
+\begin{proof}
+Rozwijamy kwadrat po podstawieniu
+$Y-g(X)=(Y-m(X))+(m(X)-g(X))$.
+Iloczyn mieszany jest całkowalny przez Cauchy'ego--Schwarza,
+a jego średnia jest zerowa po warunkowaniu względem
+$X$, gdyż $\E(Y-m(X)\mid X)=0$.
+Drugi składnik daje minimalizację i warunek równości.
+\end{proof}
+Jeżeli $X$ ma gęstość, wartość $m(x)$ w pojedynczym
+punkcie może zależeć od wersji warunkowej wartości
+oczekiwanej. Dlatego przy estymacji punktowej
+regularność $m$ w otoczeniu $x$ jest częścią modelu,
+a nie wnioskiem z samej definicji regresji.
+
+\section{Estymator Nadarayi--Watsona}
+
+\begin{definicja}[Lokalna średnia z wagami jądrowymi]
+Niech $K:\R^d\to[0,\infty)$ będzie ograniczonym
+mierzalnym jądrem o zwartym nośniku i
+$\int_{\R^d}K(u)\,\dd\lambda_d(u)=1$.
+Dla pasma $h>0$ estymujemy $m(x)$ przez
+\[
+ \widehat m_{n,h}(x)=
+ \frac{\sum_{i=1}^n K((X_i-x)/h)Y_i}
+      {\sum_{i=1}^n K((X_i-x)/h)}
+\]
+na zdarzeniu dodatniego mianownika; poza nim
+można przyjąć dowolną stałą. Jest to estymator
+Nadarayi--Watsona, czyli rozwiązanie ważonej
+minimalizacji względem stałej
+$\sum_i K((X_i-x)/h)(Y_i-c)^2$.
+\end{definicja}
+Gdy mianownik jest dodatni, wagi po normalizacji
+są nieujemne i sumują się do jedności. Lokalna
+średnia jest zatem kombinacją wypukłą obserwowanych
+odpowiedzi. Nie wymusza jednak reprodukowania
+funkcji liniowych.
+
+\begin{twierdzenie}[Zgodność lokalnej średniej w wymiarze $d$]
+\label{thm:rp4-35-nw-consistency}
+Niech $X$ ma gęstość $f$ względem $\lambda_d$,
+ciągłą i dodatnią w $x$, a $m$ będzie ciągła w $x$.
+Jeżeli warunkowy drugi moment $\E(Y^2\mid X=t)$
+jest ograniczony w pewnym otoczeniu $x$, to dla
+pasma $h_n\downarrow0$, $nh_n^d\to\infty$
+mamy $\widehat m_{n,h_n}(x)\to m(x)$
+w prawdopodobieństwie.
+\end{twierdzenie}
+\begin{proof}
+Oznaczmy
+\[
+ D_n=\frac1{nh^d}\sum_i K((X_i-x)/h),\qquad
+ A_n=\frac1{nh^d}\sum_i K((X_i-x)/h)Y_i.
+\]
+Zmiana zmiennej $t=x+hu$ daje
+\[
+ \E D_n=\int_{\R^d} K(u)f(x+hu)\,\dd\lambda_d(u),\quad
+ \E A_n=\int_{\R^d} K(u)m(x+hu)f(x+hu)\,\dd\lambda_d(u).
+\]
+Przez zwarty nośnik jądra i lokalną ciągłość
+średnie dążą odpowiednio do $f(x)$ i $m(x)f(x)$.
+Wariancja $D_n$ jest nie większa niż
+$(nh^d)^{-1}\int_{\R^d}K(u)^2 f(x+hu)\,\dd\lambda_d(u)$,
+która dąży do zera przez przyjęte pasmo i
+ograniczoność gęstości w używanym otoczeniu.
+Dla $A_n$ do tej samej całki wchodzi dodatkowo
+warunkowy drugi moment $Y$ w punkcie $x+hu$.
+Jest ograniczony w tym otoczeniu, więc również
+wariancja $A_n$ dąży do zera.
+Otrzymujemy zbieżność obu składników
+w prawdopodobieństwie. Ponieważ $f(x)>0$,
+prawdopodobieństwo zerowego mianownika zanika,
+a iloraz zbiega do $m(x)$.
+\end{proof}
+
+\begin{twierdzenie}[Punktowy rozkład graniczny dla regresji jądrowej]
+\label{thm:rp4-35-nw-clt}
+Niech $f,m$ będą klasy $C^2$ na otoczeniu
+ustalonego punktu wewnętrznego $x$, $f(x)>0$,
+a $\sigma^2(t)$ będzie ciągła w $x$ i
+$\sigma^2(x)>0$. Załóżmy, że warunkowy moment
+$\E[|Y|^{2+\delta}\mid X=t]$ jest lokalnie ograniczony
+dla pewnego $\delta>0$.
+Jądro $K$ przyjmiemy symetryczne, $K(u)=K(-u)$;
+niech $R(K)=\int_{\R^d}K(u)^2\,\dd\lambda_d(u)$
+oraz $M_2=\int_{\R^d}uu^\top K(u)\,\dd\lambda_d(u)$.
+Dla $h_n\downarrow0$, $nh_n^d\to\infty$
+definiujemy
+\[
+ m_h=\frac{\int_{\R^d}K(u)m(x+hu)f(x+hu)\,\dd\lambda_d(u)}
+            {\int_{\R^d}K(u)f(x+hu)\,\dd\lambda_d(u)}.
+\]
+Wtedy
+\[
+ \begin{aligned}
+ m_h-m(x)&=\frac{h^2}{2}\operatorname{tr}(M_2D^2m(x))
+        +h^2\frac{\nabla m(x)^\top M_2\nabla f(x)}{f(x)}
+        +o(h^2),\\
+ \sqrt{nh^d}(\widehat m_{n,h}(x)-m_h)
+   &\Rightarrow\Normal\left(0,\frac{\sigma^2(x)R(K)}{f(x)}\right).
+ \end{aligned}
+\]
+Jeśli dodatkowo $nh^{d+4}\to0$, w centrowaniu
+można zastąpić $m_h$ przez $m(x)$.
+\end{twierdzenie}
+\begin{proof}
+Symetria jądra implikuje zerowy wektor pierwszych
+momentów. Rozwinięcie Taylora, jednostajne
+dla $u$ w zwartym nośniku $K$, daje dla dowolnej
+funkcji $a$ klasy $C^2$ w otoczeniu $x$
+\[
+ \int_{\R^d}K(u)a(x+hu)\,\dd\lambda_d(u)
+ =a(x)+\tfrac12h^2\operatorname{tr}(M_2D^2a(x))+o(h^2).
+\]
+Rzeczywiście, reszta jest $o(h^2)$ jednostajnie
+po $u$ przez ciągłość drugiej pochodnej; po
+scałkowaniu zachowuje rząd.
+Stosujemy to do $a=f$ i $a=mf$. Ponieważ $f(x)>0$,
+po odjęciu $m(x)$ i podzieleniu przez mianownik
+otrzymujemy współczynnik drugiego rzędu
+$[\operatorname{tr}(M_2D^2(mf))-
+ m\operatorname{tr}(M_2D^2 f)]/(2f)$,
+gdzie wszystkie funkcje są obliczone w $x$.
+Reguła iloczynu dla Hessianu i symetria $M_2$
+dają zadeklarowaną postać.
+
+Dla granicy probabilistycznej niech
+$W_{ni}=K((X_i-x)/h)(Y_i-m_h)$. Są to niezależne
+zmienne w każdym wierszu, o średniej zero z definicji
+$m_h$. Zmiana zmiennej i warunkowanie względem $X_i$
+dają
+\[
+ \frac{\E W_{ni}^2}{h^d}=
+ \int_{\R^d}K(u)^2
+    [\sigma^2(x+hu)+(m(x+hu)-m_h)^2]
+               f(x+hu)\,\dd\lambda_d(u)
+ \to \sigma^2(x)f(x)R(K).
+\]
+Dominuje lokalna ograniczoność drugich momentów
+i zwarty nośnik jądra; $m_h\to m(x)$.
+Z lokalnego ograniczenia momentu $2+\delta$,
+ograniczoności $K$ i gęstości $f$ na nośniku
+po przeskalowaniu dostajemy
+$\E|W_{ni}|^{2+\delta}=O(h^d)$.
+Warunek Lyapunova dla sumy
+$\sum_iW_{ni}/\sqrt{nh^d}$ wynika z
+$n O(h^d)/(nh^d)^{1+\delta/2}\to0$.
+Centralne twierdzenie graniczne dla schematu
+trójkątnego (\atlasref{P1-11::ch:advancedlimits}{RP I, rozdział 11}) daje granicę normalną o wariancji
+$\sigma^2(x)f(x)R(K)$.
+Ponieważ $D_n\to f(x)>0$ z poprzedniego twierdzenia,
+a
+$\sqrt{nh^d}(\widehat m-m_h)
+ =D_n^{-1}\sum_iW_{ni}/\sqrt{nh^d}$,
+Slutsky daje wskazany rozkład. Ostatnie stwierdzenie
+wynika z $\sqrt{nh^d}|m_h-m(x)|=O(\sqrt{nh^{d+4}})$.
+\end{proof}
+
+\begin{uwaga}[Pasmo i wymiar]
+Kwadrat głównego obciążenia jest rzędu $h^4$,
+a główny składnik wariancji w powyższym wyniku
+rzędu $(nh^d)^{-1}$. Ich formalne zrównoważenie
+daje $h\asymp n^{-1/(d+4)}$ i rząd
+$n^{-4/(d+4)}$ przy niezerowym składniku obciążenia.
+Jest to analiza składników asymptotycznych,
+nie automatyczna gwarancja optymalnego ryzyka
+skończonopróbkowego przy dowolnym projekcie.
+Wysoki wymiar utrudnia lokalne próbkowanie:
+prawdopodobieństwo małego otoczenia ma zwykle
+rząd $h^d$.
+\end{uwaga}
+
+\section{Wielomian lokalny, reprodukcja i zachowanie na brzegu}
+
+\begin{definicja}[Jednowymiarowa regresja wielomianem lokalnym]
+Dla $d=1$, rzędu $r\ge0$, $u_i=(X_i-x)/h$
+i $v(u)=(1,u,\ldots,u^r)^\top$
+minimalizujemy po $b\in\R^{r+1}$
+\[
+ \sum_i K(u_i)(Y_i-v(u_i)^\top b)^2.
+\]
+Jeżeli macierz
+$S_n=(nh)^{-1}\sum_iK(u_i)v(u_i)v(u_i)^\top$
+jest odwracalna, estymatorem jest
+$\widehat m_r(x)=e_0^\top S_n^{-1}T_n$,
+gdzie $e_0=(1,0,\ldots,0)^\top$ i
+$T_n=(nh)^{-1}\sum_iK(u_i)v(u_i)Y_i$.
+Przy osobliwej $S_n$ przyjmujemy dowolną stałą. Dla $r=0$ otrzymujemy estymator Nadarayi--Watsona,
+a dla $r=1$ lokalną regresję liniową.
+\end{definicja}
+
+\begin{stwierdzenie}[Dokładna reprodukcja wielomianów]
+Na zdarzeniu odwracalności $S_n$ estymator jest
+liniowy w odpowiedziach:
+$\widehat m_r(x)=\sum_i w_{ni}(x)Y_i$, gdzie
+\[
+ w_{ni}(x)=\frac1{nh}K(u_i)e_0^\top S_n^{-1}v(u_i).
+\]
+Ponadto $\sum_i w_{ni}u_i^j=\chi_{\{j=0\}}$
+dla $0\le j\le r$. Jeśli dane bez błędu
+pochodzą z wielomianu stopnia nie większego niż $r$,
+estymator daje dokładnie jego wartość w $x$.
+\end{stwierdzenie}
+\begin{proof}
+Macierz $S_n$ jest dodatnio półokreślona jako
+suma nieujemnie ważonych dyad. Odwracalność
+oznacza dodatnią określoność, więc równanie
+gradientu $S_nb=T_n$ daje jedyne minimum.
+Rozwinięcie $e_0^\top S_n^{-1}T_n$ daje wzór wag.
+Dla wektora wartości $u_i^j=v(u_i)^\top e_j$
+mamy
+$\sum_iw_{ni}u_i^j=e_0^\top S_n^{-1}S_ne_j
+=\chi_{\{j=0\}}$.
+Wielomian stopnia co najwyżej $r$ w zmiennej $X_i$
+ma także postać wielomianu stopnia co najwyżej
+$r$ w $u_i=(X_i-x)/h$. Współczynnik stały
+jest wartością w $x$, a pozostałe wyrazy w
+ważonej sumie znikają.
+\end{proof}
+
+\begin{twierdzenie}[Asymptotyka wielomianu lokalnego, również na brzegu]
+\label{thm:rp4-35-local-polynomial}
+Niech $X$ będzie rzeczywista, a $x$ będzie albo
+punktem wewnętrznym nośnika, albo jego lewym
+końcem, przy założeniu, że po prawej stronie
+istnieje otoczenie zawarte w nośniku, zaś po lewej
+nie ma masy. Niech $K$ będzie ograniczonym
+jądrem nieujemnym o zwartym nośniku, dodatnim
+na pewnym otwartym przedziale po właściwej stronie.
+Niech $f$ ma dodatnią skończoną granicę $f(x)$
+w otoczeniu wewnętrznym (prawostronnie na brzegu),
+$m$ niech ma $r+1$ ciągłych pochodnych w tym
+otoczeniu (na brzegu prawostronnie), a $\sigma^2$
+niech będzie tam ciągła z $\sigma^2(x)>0$.
+Zakładamy lokalne ograniczenie
+$\E[|Y|^{2+\delta}\mid X=t]$ dla $\delta>0$.
+Niech $D=\R$ w punkcie wewnętrznym i $D=[0,\infty)$
+na lewym brzegu. Definiujemy
+\[
+ \begin{aligned}
+ S&=\int_D K(u)v(u)v(u)^\top\,\dd\lambda_1(u),&
+ S_2&=\int_D K(u)^2v(u)v(u)^\top\,\dd\lambda_1(u),\\
+ c&=\int_D K(u)v(u)u^{r+1}\,\dd\lambda_1(u),&
+ B&=\frac{m^{(r+1)}(x)}{(r+1)!}\,e_0^\top S^{-1}c.
+ \end{aligned}
+\]
+Przy $h\downarrow0$, $nh\to\infty$ macierz $S_n$
+jest odwracalna z prawdopodobieństwem dążącym
+do jeden. Warunkowo względem $X_1,\ldots,X_n$
+mamy
+\[
+ \begin{aligned}
+ \E(\widehat m_r(x)\mid X)-m(x)
+     &=h^{r+1}B+o_\Prob(h^{r+1}),\\
+ nh\Var(\widehat m_r(x)\mid X)
+     &\to\frac{\sigma^2(x)}{f(x)}
+          e_0^\top S^{-1}S_2 S^{-1}e_0
+          \quad\text{w prawdopodobieństwie}.
+ \end{aligned}
+\]
+Jeżeli $nh^{2r+3}=O(1)$, to
+\[
+ \sqrt{nh}(\widehat m_r(x)-m(x)-h^{r+1}B)
+ \Rightarrow\Normal\left(0,
+  \frac{\sigma^2(x)}{f(x)}e_0^\top S^{-1}S_2S^{-1}e_0\right).
+\]
+\end{twierdzenie}
+\begin{proof}
+Macierz $S$ jest dodatnio określona: dla niezerowego
+wektora $a$, niezerowy wielomian $a^\top v(u)$
+ma skończenie wiele zer, więc całka
+$\int_D K(u)(a^\top v(u))^2\,\dd\lambda_1(u)>0$
+na przedziale dodatniości jądra.
+Dla każdego ograniczonego, zwartego nośnikiem
+składnika $A(u)$ z występujących tu momentów
+\[
+ \frac1{nh}\sum_i A(u_i)\to
+ f(x)\int_D A(u)\,\dd\lambda_1(u)
+ \quad\text{w prawdopodobieństwie}.
+\]
+Rzeczywiście, zmiana zmiennej w średniej daje
+całkę z $A(u)f(x+hu)$, która przez zbieżność
+zdominowaną dąży do podanego wyrażenia
+(na brzegu gęstość po stronie ujemnej jest zerowa).
+Wariancja nie przekracza
+$(nh)^{-1}\int_{\R}A(u)^2 f(x+hu)\,\dd\lambda_1(u)$
+i zanika. Stąd $S_n\to f(x)S$, a jego odwrotność
+jest określona z prawdopodobieństwem dążącym
+do jeden i zbiega do $f(x)^{-1}S^{-1}$.
+
+Dla ustalonego projektu z odwracalnym $S_n$,
+$\E(\widehat m_r(x)\mid X)=\sum_iw_{ni}m(X_i)$.
+Taylor z jednostajną resztą na zwartym nośniku $K$
+daje
+$m(x+hu)=\sum_{j=0}^r m^{(j)}(x)h^ju^j/j!
++h^{r+1}m^{(r+1)}(x)u^{r+1}/(r+1)!+o(h^{r+1})$.
+Na brzegu używamy rozwinięcia prawostronnego.
+Dokładna reprodukcja wielomianów kasuje wszystkie
+wyrazy od $j=1$ do $j=r$.
+Ponadto $\sum_i|w_{ni}|=O_\Prob(1)$:
+na zwartym nośniku $K$ wektor $v$ jest ograniczony,
+a $\|S_n^{-1}\|=O_\Prob(1)$ i
+$(nh)^{-1}\sum_iK(u_i)=O_\Prob(1)$.
+Wobec tego ważona reszta Taylorowska jest
+$o_\Prob(h^{r+1})$, zaś
+\[
+ \sum_i w_{ni}u_i^{r+1}
+ =e_0^\top S_n^{-1}\frac1{nh}\sum_i
+ K(u_i)v(u_i)u_i^{r+1}\to e_0^\top S^{-1}c.
+\]
+To dowodzi obciążenia warunkowego.
+
+Warunkowo względem projektu błędy
+$\varepsilon_i=Y_i-m(X_i)$ są niezależne,
+scentrowane o wariancjach $\sigma^2(X_i)$.
+Zatem dokładną wariancją estymatora jest
+$\sum_i w_{ni}^2\sigma^2(X_i)$.
+Po wstawieniu wag
+\[
+ nh\Var(\widehat m_r(x)\mid X)
+  =e_0^\top S_n^{-1}
+    \left(\frac1{nh}\sum_i K(u_i)^2
+         v(u_i)v(u_i)^\top\sigma^2(X_i)\right)
+      S_n^{-1}e_0.
+\]
+Macierz w nawiasie zbiega do $f(x)\sigma^2(x)S_2$
+przez rachunek momentów i lokalną ciągłość wariancji.
+Daje to drugą tezę, z dodatnią granicą
+($S_2$ dodatnio określona tym samym argumentem co $S$).
+
+Dla rozkładu granicznego bierzemy warunkowe sumy
+$\sum_i \sqrt{nh}w_{ni}\varepsilon_i$.
+Przy założeniu o momencie, warunkowe momenty
+$2+\delta$ błędów są ograniczone na nośniku wag.
+Z oszacowania wag
+$\max_i\sqrt{nh}|w_{ni}|=O_\Prob((nh)^{-1/2})$
+i $nh\sum_iw_{ni}^2=O_\Prob(1)$,
+które wynika z tego samego rachunku macierzy z
+$\sigma^2$ zastąpionym przez jeden, dostajemy
+\[
+ \sum_i\E[|\sqrt{nh}w_{ni}\varepsilon_i|^{2+\delta}\mid X]
+ =o_\Prob(1).
+\]
+Warunkowy warunek Lyapunova jest więc spełniony
+w prawdopodobieństwie. Dokładniej dla każdego
+podciągu można wybrać dalszy, na którym powyższa
+suma momentów i warunkowa wariancja zbiegają
+prawie na pewno; dla tak ustalonego ciągu projektów
+stosujemy zwykłe CTG trójkątne. To daje zbieżność
+warunkowych całek ograniczonych funkcji ciągłych
+w prawdopodobieństwie, a przez uśrednienie
+także bezwarunkową zbieżność rozkładów.
+Wreszcie przy $nh^{2r+3}=O(1)$,
+$\sqrt{nh}\,o_\Prob(h^{r+1})=o_\Prob(1)$.
+Slutsky uzasadnia centrowanie wokół $m(x)+h^{r+1}B$.
+\end{proof}
+
+\begin{wniosek}[Lokalna liniowość we wnętrzu i na brzegu]
+Dla $r=1$ niech $\mu_j=\int_D u^jK(u)\,\dd\lambda_1(u)$,
+$D_K=\mu_0\mu_2-\mu_1^2>0$. Wówczas główny
+człon obciążenia warunkowego to
+\[
+ \frac{h^2m''(x)}2\,
+      \frac{\mu_2^2-\mu_1\mu_3}{D_K}.
+\]
+We wnętrzu dla symetrycznego znormalizowanego
+jądra mamy $\mu_0=1$, $\mu_1=\mu_3=0$, a zatem
+obciążenie to $h^2\mu_2m''(x)/2$, bez składnika
+zależącego od $f'(x)$. Na lewym brzegu rząd
+pozostaje $h^2$ także dla $\mu_1\ne0$.
+Dla lokalnej stałej $r=0$ na brzegu podstawienie do
+tego samego twierdzenia daje główny człon
+$h m'(x)\mu_1/\mu_0$, o ile jest niezerowy.
+\end{wniosek}
+\begin{proof}
+Dla $r=1$ mamy
+$S=\begin{pmatrix}\mu_0&\mu_1\\\mu_1&\mu_2\end{pmatrix}$
+i $c=(\mu_2,\mu_3)^\top$.
+Wzór na odwrotność macierzy $2\times2$ daje
+$e_0^\top S^{-1}c=(\mu_2^2-\mu_1\mu_3)/D_K$.
+Symetria i normalizacja we wnętrzu upraszczają
+wzór do $\mu_2$. Na brzegu dowód twierdzenia
+\ref{thm:rp4-35-local-polynomial} nadal stosuje się
+do jednostronnych momentów i Taylorowskiego
+rozwinięcia prawostronnego. Dla $r=0$ mamy
+$S=\mu_0$, $c=\mu_1$ i wskazaną formułę.
+\end{proof}
+
+\begin{przyklad}[Dokładność na brzegu dla funkcji liniowej]
+Niech $X$ ma nośnik $[0,1]$, $Y=2+3X$ bez błędu
+i estymujemy wartość w zerze. Lokalna stała, jeśli
+korzysta z dodatnich obserwacji o nieujemnych wagach,
+jest większa od $2$ przy każdej niepustej próbce
+z dodatnimi wagami. Lokalna liniowa, z co najmniej
+dwiema różnymi obserwacjami o dodatnich wagach,
+zwraca dokładnie $2$ przez reprodukcję funkcji
+liniowych także przy jednostronnym rozmieszczeniu danych.
+Na przykład dla pomiarów $(0{,}1,2{,}3)$,
+$(0{,}2,2{,}6)$ i jednakowych dodatnich wag
+lokalna średnia wynosi $2{,}45$, natomiast
+prosta przechodząca przez oba punkty ma wyraz
+wolny $2$ i nachylenie $3$.
+\end{przyklad}
+
+\section{Najbliżsi sąsiedzi i walidacja pasma}
+
+\begin{definicja}[Regresja najbliższych sąsiadów]
+Dla punktu $x\in\R^d$ porządkujemy indeksy według
+rosnących odległości $\|X_i-x\|_2$, przy remisach
+według rosnących indeksów. Niech $J_n(x)$ oznacza
+pierwsze $k_n$ indeksów, $1\le k_n\le n$.
+Estymator $k_n$ najbliższych sąsiadów ma postać
+$\widehat m_{k_n}(x)=k_n^{-1}\sum_{i\in J_n(x)}Y_i$.
+Jego wagami są odwrotność liczby sąsiadów w
+dobieranym lokalnie otoczeniu i zero poza nim.
+\end{definicja}
+
+\begin{twierdzenie}[Punktowa zgodność regresji najbliższych sąsiadów]
+Niech $m$ będzie ciągła w $x$,
+$P(\|X-x\|_2\le r)>0$ dla każdego $r>0$,
+a $\sigma^2(t)$ będzie ograniczona w pewnym
+otoczeniu $x$. Gdy $k_n\to\infty$ i $k_n/n\to0$,
+mamy $\widehat m_{k_n}(x)\to m(x)$
+w prawdopodobieństwie.
+\end{twierdzenie}
+\begin{proof}
+Niech $R_n$ będzie odległością $k_n$-tego najbliższego
+sąsiada. Dla dowolnego ustalonego $r>0$ liczba
+obserwacji w kuli o promieniu $r$ podzielona przez $n$
+zbiega prawie na pewno do jej dodatniego
+prawdopodobieństwa. Ponieważ $k_n/n\to0$,
+wynika $R_n\to0$ w prawdopodobieństwie, a nawet
+prawie na pewno przez przeliczalny ciąg promieni.
+Warunkowo względem wszystkich $X_i$ estymowana
+średnia jest $k_n^{-1}\sum_{i\in J_n}m(X_i)$,
+której odchylenie od $m(x)$ nie przekracza
+$\sup_{\|t-x\|\le R_n}|m(t)-m(x)|\to0$
+prawie na pewno z ciągłości.
+Warunkowa wariancja części błędowej to
+$k_n^{-2}\sum_{i\in J_n}\sigma^2(X_i)$
+z warunkowej niezależności obserwacji.
+Na zdarzeniu, że $R_n$ jest mniejsza od ustalonego
+lokalnego promienia, jest ona ograniczona przez
+$C/k_n\to0$. Dla każdego progu z nierówności
+Czebyszewa wynika zanikanie prawdopodobieństwa
+odchylenia części błędowej na tym zdarzeniu;
+prawdopodobieństwo jego dopełnienia dąży do zera.
+To daje tezę.
+\end{proof}
+
+\begin{stwierdzenie}[Walidacja leave-one-out lokalnej średniej]
+Dla ustalonego pasma $h$, niech
+$S_{ij}=K((X_j-X_i)/h)/\sum_l K((X_l-X_i)/h)$
+i $\widehat Y_i=\sum_j S_{ij}Y_j$.
+Jeśli wskazane mianowniki są dodatnie i $S_{ii}<1$,
+to estymator w punkcie $X_i$ po usunięciu
+$i$-tej obserwacji spełnia
+\[
+ Y_i-\widehat m_{-i,h}(X_i)
+       =\frac{Y_i-\widehat Y_i}{1-S_{ii}}.
+\]
+\end{stwierdzenie}
+\begin{proof}
+Usuwając składnik $i$ z licznika i mianownika
+estymatora Nadarayi--Watsona, otrzymujemy
+$\widehat m_{-i,h}(X_i)
+=(\widehat Y_i-S_{ii}Y_i)/(1-S_{ii})$.
+Po odjęciu od $Y_i$ dostajemy identyczny wzór.
+Zatem walidacyjną średnią kwadratów odchyleń
+można obliczyć bez $n$ niezależnych dopasowań
+dla każdego pasma. Wybór pasma za pomocą tej samej
+walidacji nie daje automatycznie nieobciążonej
+oceny ryzyka wybranego pasma (por. rozdział
+\ref{ch:model-selection}).
+\end{proof}
+
+\section{Wygładzanie splajnami kubicznymi}
+
+\begin{definicja}[Zadanie wariacyjne splajnu wygładzającego]
+Dla ustalonych, parami różnych $x_i\in[a,b]$,
+$n\ge2$, i odpowiedzi $y_i$, rozważamy przestrzeń
+$H^2([a,b])$ rzeczywistych funkcji o dwóch słabych
+pochodnych w $L^2([a,b],\lambda_1)$, z
+reprezentantami klasy $C^1$ o bezwzględnie ciągłej
+pierwszej pochodnej. Dla $\lambda>0$ minimalizujemy
+\[
+ J_\lambda(g)=\sum_{i=1}^n(y_i-g(x_i))^2+
+             \lambda\int_a^b(g''(t))^2\,\dd\lambda_1(t).
+\]
+Kara znika dokładnie na funkcjach afinicznych.
+\end{definicja}
+
+\begin{twierdzenie}[Istnienie i struktura naturalnego splajnu]
+\label{thm:rp4-35-spline}
+Przy powyższych założeniach istnieje jedyny
+minimalizator $g_\lambda$. Jest klasy $C^2$ i
+jest wielomianem stopnia co najwyżej trzy na
+każdym przedziale między kolejnymi punktami $x_i$.
+Jego druga pochodna znika poza przedziałem
+$[\min_ix_i,\max_ix_i]$ i na obu końcach $[a,b]$.
+Wektor wartości $(g_\lambda(x_i))_i$ zależy liniowo
+od danych $(y_1,\ldots,y_n)$.
+\end{twierdzenie}
+\begin{proof}
+Każde $g\in H^2([a,b])$ ma jednoznaczną reprezentację
+\[
+ g(x)=c_0+c_1(x-a)+\int_a^b (x-t)_+u(t)\,\dd\lambda_1(t),
+ \qquad u=g''\in L^2([a,b],\lambda_1).
+\]
+Istotnie, dwukrotne całkowanie pochodnych daje
+ten wzór z $c_0=g(a)$, $c_1=g'(a)$, przez
+twierdzenie Fubiniego na skończonym przedziale.
+Odwrotnie taki wzór definiuje funkcję o
+wskazanych dwóch słabych pochodnych.
+Niech $k_i(t)=(x_i-t)_+$ i $V=\operatorname{span}\{k_i\}$
+w $L^2([a,b])$. Jeśli $u=u_V+u_\perp$ jest
+rozkładem ortogonalnym względem $V$, to wartości
+we wszystkich $x_i$ zależą tylko od $u_V$,
+a kara wynosi $\lambda(\|u_V\|_2^2+\|u_\perp\|_2^2)$.
+Każdy minimalizator musi więc mieć $u_\perp=0$.
+Otrzymujemy zadanie na skończenie wymiarowej
+przestrzeni $\R^2\times V$, ze ściśle wypukłą
+funkcją kwadratową: jej część jednorodna
+$\sum_i(g(x_i))^2+\lambda\|u\|_2^2$
+zeruje się tylko gdy $u=0$ i funkcja afiniczna
+zeruje się w dwóch różnych punktach, a więc
+$c_0=c_1=0$. Stąd w dowolnej bazie tej przestrzeni
+macierz formy kwadratowej jest dodatnio określona.
+Istnieje dokładnie jedno rozwiązanie równań
+normalnych i jest ono globalnym minimum.
+
+Niech $e_i=y_i-g_\lambda(x_i)$. Warunki minimalizacji
+w kierunkach $c_0,c_1$ dają
+$\sum_i e_i=0$ i $\sum_i e_i(x_i-a)=0$.
+Minimalizując w kierunku dowolnego $v\in L^2$
+otrzymujemy
+\[
+ \lambda\langle u,v\rangle_{L^2}
+ =\sum_i e_i\langle k_i,v\rangle_{L^2}.
+\]
+Ponieważ zachodzi to dla każdego $v$, odjęcie stron
+i wybór $v=\lambda u-\sum_i e_i k_i$
+dowodzi równości w $L^2$:
+$u=\lambda^{-1}\sum_i e_i k_i$.
+Prawa strona jest ciągła i odcinkami liniowa, więc
+$g_\lambda''$ ma tę samą ciągłą wersję.
+Całkując dwukrotnie, otrzymujemy funkcję $C^2$
+odcinkami kubiczną. Dla $t\ge\max_ix_i$ wszystkie
+$k_i(t)=0$. Dla $t\le\min_ix_i$ mamy
+$\lambda u(t)=\sum_ie_i(x_i-t)
+=\sum_i e_i(x_i-a)+(a-t)\sum_i e_i=0$.
+To daje naturalne warunki brzegowe (także gdy
+skrajne punkty pokrywają się z $a$ lub $b$).
+Równania normalne w skończenie wymiarowej
+przestrzeni mają ustaloną od projektu i $\lambda$
+macierz oraz prawą stronę liniową względem $y_i$,
+więc rozwiązanie i wartości dopasowania są liniowe.
+\end{proof}
+
+\begin{wniosek}[Granice wygładzania]
+Przy oznaczeniach poprzedniego twierdzenia, wektor
+dopasowanych wartości $g_\lambda(x_i)$ zbiega
+do $(y_i)_i$ przy $\lambda\downarrow0$, natomiast
+przy $\lambda\to\infty$ zbiega do wartości
+zwykłego dopasowania afinicznego MNK.
+\end{wniosek}
+\begin{proof}
+Istnieje wielomian interpolacyjny w $n$ różnych
+punktach; należy do $H^2$ na przedziale skończonym
+i ma skończoną karę $C$.
+Minimalność daje $\sum_i(y_i-g_\lambda(x_i))^2\le\lambda C$,
+więc przy $\lambda\downarrow0$ otrzymujemy pierwszą tezę.
+Niech $\ell$ będzie zwykłym afinicznym dopasowaniem
+MNK i $R=\sum_i(y_i-\ell(x_i))^2$.
+Jego kara jest zerowa, stąd
+$\lambda\|g_\lambda''\|_2^2\le R$ i
+suma kwadratów reszt $g_\lambda$ nie przekracza $R$.
+Z reprezentacji całkowej część nieliniowa w każdym
+$x_i$ ma moduł nie większy od
+$\|(x_i-t)_+\|_{L^2([a,b])}\|g_\lambda''\|_2\to0$.
+Zatem wektory wartości $g_\lambda(x_i)$ są ograniczone
+i ich odległość od podprzestrzeni wektorów wartości
+funkcji afinicznych dąży do zera. Każdy podciąg ma
+dalszy zbieżny podciąg wektorów wartości, którego
+granica należy do tej domkniętej podprzestrzeni
+i ma resztową sumę kwadratów co najwyżej $R$.
+Dzięki jednoznaczności rzutu MNK granica jest
+wektorem wartości $\ell$, co dowodzi zbieżności
+całego ciągu.
+\end{proof}
+
+\section{Granice szybkości estymacji przy rosnącym wymiarze}
+
+\begin{twierdzenie}[Dolne ograniczenie minimaksowe dla dwukrotnie gładkiej regresji]
+\label{thm:rp4-35-minimax}
+Niech $X$ będzie jednostajny na $[-1,1]^d$, a
+$Y=m(X)+\varepsilon$, gdzie $\varepsilon\sim\Normal(0,\sigma^2)$
+z $\sigma>0$ jest niezależny od $X$.
+Dla $L>0$ niech $\mathcal M_L$ będzie zbiorem
+funkcji klasy $C^2(\R^d)$ z ograniczeniami
+$\sup_x|m(x)|$, $\sup_x\|\nabla m(x)\|_2$,
+$\sup_x\|D^2m(x)\|$ nieprzekraczającymi $L$.
+Istnieje $c>0$ zależna od $d,L,\sigma$ taka, że
+dla dostatecznie dużego $n$ zachodzi
+\[
+ \inf_{\widehat m}\sup_{m\in\mathcal M_L}
+ \E_m\big(\widehat m(0)-m(0)\big)^2
+ \ge c n^{-4/(d+4)},
+\]
+gdzie infimum dotyczy wszystkich mierzalnych
+estymatorów z $n$ niezależnych par.
+\end{twierdzenie}
+\begin{proof}
+Ustalmy nieujemną funkcję $\psi\in C_c^2(\R^d)$
+o nośniku w $[-1/2,1/2]^d$ i $\psi(0)=1$
+(np. iloczyn jednowymiarowych funkcji
+$\psi_1(t)=(1-4t^2)_+^3$, z dwiema ciągłymi
+pochodnymi). Przy $0<h\le1$ rozważmy
+$m_0=0$ i $m_1(x)=a h^2\psi(x/h)$, gdzie
+wybieramy stałą $a>0$ wystarczająco małą, aby
+obie funkcje należały do $\mathcal M_L$:
+ich normy pochodnych rzędu zero, jeden i dwa są
+ograniczone odpowiednio przez $a h^2\|\psi\|_\infty$,
+$a h\|\nabla\psi\|_\infty$ oraz $a\|D^2\psi\|_\infty$.
+Prognozowane wartości w zerze różnią się o $a h^2$.
+
+Dla jednej obserwacji $(X,Y)$ obydwie gęstości
+względem $\lambda_{d+1}$ różnią się wyłącznie
+przesunięciem warunkowej gęstości normalnej.
+Bezpośrednie dopełnienie kwadratu w iloczynie
+pierwiastków dwóch gęstości normalnych o wspólnej
+wariancji daje powinowactwo
+$\exp(-m_1(x)^2/(8\sigma^2))$.
+Istotnie, $(y-0)^2+(y-m_1)^2=
+2(y-m_1/2)^2+m_1^2/2$, a całka pozostałej
+gęstości normalnej względem $y\in\R$ wynosi jeden.
+Zatem powinowactwo w modelu wspólnym spełnia
+\[
+ 1-\rho(P_0,P_1)
+ =\E_X[1-\exp(-m_1(X)^2/(8\sigma^2))]
+ \le\frac{\E_X m_1(X)^2}{8\sigma^2}
+ =C h^{d+4},
+\]
+gdzie $C=a^2\,2^{-d}\int_{\R^d}\psi(u)^2
+\,\dd\lambda_d(u)/(8\sigma^2)$;
+ostatnia równość wynika ze zmiany zmiennej
+i nośnika funkcji.
+Wybierzmy $h=c_0 n^{-1/(d+4)}$ z $c_0>0$
+tak małym, aby $nCh^{d+4}\le1/4$.
+Wtedy
+$\rho(P_0^n,P_1^n)=\rho(P_0,P_1)^n
+\ge(1-1/(4n))^n\ge3/4$
+z nierówności Bernoulliego.
+Z ograniczenia TV przez Hellingera
+w rozdziale~\ref{ch:rp4-34-lan-lecam-gmm}
+mamy $\|P_0^n-P_1^n\|_{TV}\le\sqrt{7}/4<1$.
+Dwupunktowe ograniczenie minimaksowe
+twierdzenia~\ref{thm:rp4-34-two-point}, zastosowane
+do skalarnego parametru $m(0)$ o różnicy $a h^2$,
+daje dolną granicę
+$a^2h^4(1-\sqrt7/4)/8$.
+To jest stała dodatnia razy $n^{-4/(d+4)}$.
+\end{proof}
+
+\begin{wniosek}[Dopasowana górna granica w tym modelu]
+W modelu z poprzedniego twierdzenia istnieje
+estymator o jednostajnym ryzyku punktowym w klasie
+$\mathcal M_L$ nie większym niż $C n^{-4/(d+4)}$.
+Wystarczy użyć symetrycznego, ograniczonego,
+o zwartym nośniku jądra $K$ i znanej stałej gęstości
+$2^{-d}$ projektu w otoczeniu zera:
+\[
+ \widetilde m_{n,h}(0)=\frac{2^d}{nh^d}
+                 \sum_{i=1}^n K(X_i/h)Y_i,
+ \qquad h\asymp n^{-1/(d+4)}.
+\]
+\end{wniosek}
+\begin{proof}
+Dla małego $h$ nośnik $K(X/h)$ mieści się
+wewnątrz $[-1,1]^d$. Zmiana zmiennej i
+warunkowanie względem $X$ dają
+$\E_m\widetilde m_{n,h}(0)=
+\int_{\R^d}K(u)m(hu)\,\dd\lambda_d(u)$.
+Taylor z jednostajną granicą Hessianu $L$
+i zerowym pierwszym momentem jądra daje
+$|\E_m\widetilde m-m(0)|\le
+(Lh^2/2)\int_{\R^d}\|u\|_2^2 K(u)\,\dd\lambda_d(u)$.
+Wariancja, przez niezależność obserwacji, jest
+nie większa niż
+\[
+ \frac{2^d}{nh^d}\int_{\R^d}K(u)^2
+      (m(hu)^2+\sigma^2)\,\dd\lambda_d(u)
+ \le\frac{2^d(L^2+\sigma^2)R(K)}{nh^d}.
+\]
+Zatem ryzyko punktowe jest jednostajnie ograniczone
+przez stałą razy $h^4+(nh^d)^{-1}$.
+Wybór podanego pasma daje górną granicę o tym
+samym rzędzie co w poprzednim twierdzeniu.
+Nie wnioskujemy stąd o dokładnym ryzyku dla
+dowolnej gęstości projektu lub nieznanej
+wariancji; tu wykorzystaliśmy szczególny model.
+\end{proof}
