@@ -21,7 +21,7 @@
 | P2-05 | `9abbfcfe0f86d41760390c30d27ee02135b8a618` | 22 | 15 |
 | P2-06 | `f622c457da888cc8feb6ee8ea2ef3a5c10019178` | 17 | 9 |
 | P2-07 | `b2c6ba7284bce16f471c18babe8eaf200064082b` | 24 | 10 |
-| P2-08 | `b40ca38c51456978b46963c538234a5790ded4db` | 20 | 9 |
+| P2-08 | `43f107d1488b6a5092b2106a1705fad7b8294ac9` | 20 | 9 |
 | P2-09 | `0b6ac6ccab87fb7430d2f3de7c1f0186c94952f3` | 24 | 9 |
 | P2-10 | `524053b980e81bacba8cb2ef922b7f11e0bf0c53` | 29 | 9 |
 | P2-11 | `83f9a2ca2b58bd9f8cc3aefee25c3c789be92b48` | 20 | 8 |
@@ -77,3 +77,5 @@
 | P4-18 | `aadfd0828cafe9f0ece63df18fd74d0b5ca3bf95` |
 | P4-23 | `fdacba438e77cca2f430cb1937a3d75a6690a621` |
 | P4-24 | `e9fd639b185baab21c842793ccceb3bdceb13afe` |
+
+Korekta składu RP2-08: rysunek i podpis połączone w minipage; identyczna treść i odsyłacze, nowy blob w tabeli.
