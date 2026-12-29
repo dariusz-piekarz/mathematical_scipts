@@ -1,5 +1,6 @@
 \chapter{Procesy rozgałęziające: losowy wzrost i wymieranie populacji}
 \label{ch:branching}
+\providecommand{\atlasref}[2]{#2}
 
 \section{Od niezależnych osobników do zależnych pokoleń}
 W procesie odnowy po każdej wymianie mechanizmu zaczyna się nowy
@@ -131,11 +132,11 @@ Warunkowanie względem wspólnej historii i następnie
 względem historii samej sumy daje macierz przejścia
 $P$ z poprzedniego dowodu.
 Stan początkowy sumy wynosi $z$, więc indukcja
-po liczbie chwil identyfikuje jej rozkłady
+względem liczby chwil identyfikuje jej rozkłady
 skończeniewymiarowe z rozkładami pierwotnego procesu.
 Dla drugiej tezy niezależność wszystkich przyszłych
 wierszy tablicy od $\calF_n$ pozwala powtórzyć
-ten rachunek przy ustalonym $Z_n=k$. Tożsamości dla
+ten rachunek przy ustalonym $Z_n=k$. Identyczności dla
 cylindrów rozszerzamy argumentem $\pi$--$\lambda$
 na $\sigma$-ciało produktowe przyszłych trajektorii.
 \end{proof}
@@ -164,9 +165,9 @@ Całkowalność każdego wyrazu wykazaliśmy wcześniej.
 
 \section{Prawdopodobieństwo wymarcia jako punkt stały}
 \begin{definicja}[Wymarcie]
-Dla procesu Galtona--Watsona z $Z_0=1$ definiujemy
+Dla procesu Galtona--Watsona z dowolnym $Z_0=z$ definiujemy
 $\mathrm{Ext}:=\{\exists n\ge0:Z_n=0\}$ oraz
-$q:=\Prob(\mathrm{Ext})$.
+$q:=\Prob_1(\mathrm{Ext})$, gdzie $\Prob_1$ oznacza prawo procesu rozpoczynającego się od jednego przodka.
 Ponieważ stan $0$ jest pochłaniający,
 zdarzenie wymarcia jest sumą rosnącą zdarzeń $\{Z_n=0\}$.
 \end{definicja}
@@ -263,30 +264,93 @@ Markowa dla zdarzeń $\{Z_{n+k}=0\}$ i warunkowej
 zbieżności monotonicznej przy $k\to\infty$.
 \end{proof}
 
-\begin{zadanie}[Dwoje dzieci albo brak]
+\begin{twierdzenie}[Proces warunkowany na ostateczne wymarcie]
+\label{thm:gw-conditioned-ext}
+Niech $Z_0=z\ge1$, $m>1$ (także $m=\infty$)
+oraz $p_0>0$, więc $q\in(0,1)$.
+Pod miarą $\Prob(\,\cdot\mid\mathrm{Ext})$ proces
+jest procesem Galtona--Watsona z prawem potomstwa
+\[
+p_k^*=q^{k-1}p_k\quad(k\in\N_0),
+\qquad f_*(s)=\frac{f(qs)}q.
+\]
+Ma skończoną średnią $m_*=f'(q)<1$ i wszystkie
+momenty skończone. W szczególności jego oczekiwana
+całkowita liczebność wynosi $z/(1-m_*)$.
+\end{twierdzenie}
+\begin{proof}
+Mamy $\sum_{k\ge0}p_k^*=f(q)/q=1$. Dla zdarzenia
+$A\in\calF_n$ oraz $i,j\in\N_0$ warunkowanie na
+ostateczne wymarcie daje
+\begin{align*}
+\Prob(A\cap\{Z_n=i,Z_{n+1}=j\}\mid\mathrm{Ext})
+&=q^{j-z}\Prob(A\cap\{Z_n=i,Z_{n+1}=j\})\\
+&=q^{j-z}P(i,j)\Prob(A\cap\{Z_n=i\}).
+\end{align*}
+Z drugiej strony
+$\Prob(A\cap\{Z_n=i\}\mid\mathrm{Ext})
+=q^{i-z}\Prob(A\cap\{Z_n=i\})$.
+Stąd macierz przejścia pod zmienioną miarą jest
+$P_*(i,j)=q^{j-i}P(i,j)$. Jej suma w każdym wierszu
+wynosi $q^{-i}f(q)^i=1$. Dla $i\ge1$ i $j\ge0$,
+sumując po wszystkich $k_1+\cdots+k_i=j$,
+otrzymujemy
+\[
+P_*(i,j)=
+\sum_{k_1+\cdots+k_i=j}\prod_{a=1}^i q^{k_a-1}p_{k_a}.
+\]
+Jest to dokładnie $i$-krotny splot prawa $(p_k^*)$.
+Dla $i=0$ stan zero pozostaje pochłaniający.
+Macierz i stan początkowy identyfikują prawo
+trajektorii przez indukcję i twierdzenie
+o jednoznaczności miary na cylindrach.
+Ponieważ $q<1$, dla każdego całkowitego $r\ge1$
+ciąg $k^r q^{k-1}$ jest ograniczony,
+więc $\sum_{k\ge0}k^r p_k^*<\infty$.
+Ścisła wypukłość $f$ (gdyż $\Prob(\xi\ge2)>0$)
+daje $f'(q)<(f(1)-f(q))/(1-q)=1$.
+Istotnie dla dowolnego $s\in(q,1)$
+pochodna w $q$ nie przekracza nachylenia
+cięciwy od $q$ do $s$, a to jest ściśle
+mniejsze od nachylenia cięciwy od $q$ do $1$.
+Wzór na średnią pokolenia daje $\E_* Z_n=z m_*^n$;
+sumowanie na mocy twierdzenia Tonellego kończy dowód.
+\end{proof}
+
+\begin{przyklad}[Nadkrytyczne potomstwo warunkowane na wymarcie]
+Jeśli $p_0=1/3$, $p_2=2/3$, to $q=1/2$.
+Prawo warunkowe ma $p_0^*=2/3$, $p_2^*=1/3$,
+a średnia wynosi $2/3$. Od jednego przodka
+oczekiwana całkowita liczebność pod warunkiem
+ostatecznego wymarcia wynosi $3$, mimo że
+bez warunkowania oczekiwana liczebność
+jest nieskończona.
+\end{przyklad}
+
+\begin{przyklad}[Dwoje dzieci albo brak]
 Każdy osobnik ma dwoje dzieci z prawdopodobieństwem $2/3$
 albo nie ma dzieci z prawdopodobieństwem $1/3$.
-Obliczyć prawdopodobieństwo wymarcia i średnią liczbę
+Obliczymy prawdopodobieństwo wymarcia i średnią liczbę
 osobników w pokoleniu $n$.
 
-\emph{Rozwiązanie.} Funkcja tworząca ma postać
+Funkcja tworząca ma postać
 $f(s)=\frac13+\frac23s^2$, a średnia potomstwa
 $m=4/3>1$. Równanie $f(q)=q$ daje
 $2q^2-3q+1=0$, czyli pierwiastki $q=1/2$ i $q=1$.
 Najmniejszy to $q=1/2$. Pomimo tego, że średnia
 liczba osobników rośnie jak $(4/3)^n$, prawdopodobieństwo
 całkowitego wymarcia wynosi aż $1/2$.
-\end{zadanie}
+\end{przyklad}
 
 
-\begin{zadanie}[Prawdopodobieństwo wymarcia dla trzech możliwości]
+\begin{przyklad}[Prawdopodobieństwo wymarcia dla trzech możliwości]
 Niech liczba potomków ma rozkład
 $\Prob(\xi=0)=1/4$, $\Prob(\xi=1)=1/4$,
-$\Prob(\xi=2)=1/2$. Obliczyć średnią liczbę potomków
+$\Prob(\xi=2)=1/2$. Obliczymy średnią liczbę potomków
 oraz prawdopodobieństwo ostatecznego wymarcia populacji
 rozpoczętej od dwóch osobników.
 
-\emph{Rozwiązanie.} Średnia wynosi
+Średnia wynosi
 $m=0\cdot\tfrac14+1\cdot\tfrac14+2\cdot\tfrac12=5/4>1$.
 Funkcja tworząca to
 $f(s)=\tfrac14+\tfrac14s+\tfrac12s^2$. Równanie
@@ -296,15 +360,15 @@ $q=1/2$. Dwie niezależne linie genealogiczne wymierają
 jednocześnie z prawdopodobieństwem $q^2=1/4$.
 Przykład pokazuje, dlaczego na ogół nie wolno zastąpić
 liczby przodków przez zmianę średniej $m$.
-\end{zadanie}
+\end{przyklad}
 
 
-\begin{zadanie}[Wymarcie w skończonej liczbie pokoleń]
+\begin{przyklad}[Wymarcie w skończonej liczbie pokoleń]
 Niech $\Prob(\xi=0)=\Prob(\xi=2)=1/2$ i $Z_0=1$.
-Obliczyć prawdopodobieństwa wymarcia do drugiego i trzeciego
-pokolenia; wyjaśnić różnicę między nimi a ostatecznym wymarciem.
+Obliczymy prawdopodobieństwa wymarcia do drugiego i trzeciego
+pokolenia; wyjaśnimy różnicę między nimi a ostatecznym wymarciem.
 
-\emph{Rozwiązanie.} Funkcja tworząca wynosi
+Funkcja tworząca wynosi
 $f(s)=(1+s^2)/2$. W pierwszym pokoleniu
 $q_1=f(0)=1/2$. W drugim $q_2=f(q_1)=5/8$,
 a w trzecim $q_3=f(q_2)=\tfrac12(1+25/64)=89/128$.
@@ -312,7 +376,7 @@ To konkretne kolejne przybliżenia rosną do $q=1$,
 gdyż $m=1$ i $p_0>0$. Zdarzenie wymarcia do pokolenia
 $n$ jest zdarzeniem $\{Z_n=0\}$, a ciąg tych zdarzeń
 rośnie: raz wymarła populacja już się nie odradza.
-\end{zadanie}
+\end{przyklad}
 
 \begin{przyklad}[Interaktywne porównanie wzrostu i wymierania]
 Niech $Z_0=1$, a liczba potomków każdego osobnika wynosi $2$
@@ -382,8 +446,7 @@ $\Var(W_n)=m^{-2n}v_n
 =\frac{\sigma^2}{m(m-1)}(1-m^{-n})$.
 Ponieważ $\E W_n=1$, drugie momenty są jednostajnie
 ograniczone. Z twierdzenia o zbieżności martyngałów
-ograniczonych w $L^2$ (tom I,
-rozdział~\ref{I-ch:nadmartyngaly}) dostajemy granicę w $L^2$ i p.n.;
+ograniczonych w $L^2$ (tom I, martyngały i nadmartyngały\IfFileExists{probability_volume_i.aux}{, rozdział~\ref{I-ch:nadmartyngaly}}{}) dostajemy granicę w $L^2$ i p.n.;
 przejście do granicy w pierwszych i drugich momentach daje
 deklarowane wzory.
 \end{proof}
@@ -415,7 +478,7 @@ przypadkach $Z_n/m^n\to W>0$ prawie na pewno.
 \end{twierdzenie}
 \begin{proof}
 Twierdzenie o zbieżności nieujemnych martyngałów
-(tom I, rozdział~\ref{I-ch:nadmartyngaly}) daje granicę $W\ge0$ skończoną prawie na pewno,
+(tom I, martyngały i nadmartyngały\IfFileExists{probability_volume_i.aux}{, rozdział~\ref{I-ch:nadmartyngaly}}{}) daje granicę $W\ge0$ skończoną prawie na pewno,
 z $\E W\le1$ na mocy lematu Fatou.
 Na zdarzeniu wymarcia $Z_n=0$ od pewnego indeksu,
 więc $W=0$.
@@ -597,7 +660,7 @@ Nie trzeba zakładać skończonego drugiego momentu.
 Gdy $p_0>0$, mamy $0<q<1$. Warunkowe
 prawdopodobieństwa wymarcia są równe $q^{Z_n}$.
 Z twierdzenia Lévy'ego o rosnącej informacji
-(tom I, rozdział~\ref{I-ch:nadmartyngaly})
+(tom I, martyngały i nadmartyngały\IfFileExists{probability_volume_i.aux}{, rozdział~\ref{I-ch:nadmartyngaly}}{})
 zbiegają prawie na pewno do
 $\chi_{\mathrm{Ext}}$, ponieważ zdarzenie
 wymarcia jest mierzalne względem
@@ -636,6 +699,87 @@ $\E\tau=\sum_{n=0}^\infty\Prob(\tau>n)$.
 Sumując oszacowania, otrzymujemy deklarowaną granicę.
 \end{proof}
 
+\begin{twierdzenie}[Podkrytyczny rozkład warunkowy liczebności]
+\label{thm:gw-subcritical-yaglom}
+Niech $Z_0=1$, $0<m<1$ i $\E\xi^2<\infty$.
+Istnieje stała $C\in(0,1]$ taka, że
+$\Prob(Z_n>0)\sim C m^n$. Rozkłady
+$\Law(Z_n\mid Z_n>0)$ zbiegają według rozkładu
+do pewnego prawa $\nu$ na $\N$ o średniej $1/C$.
+Prawo $\nu$ jest quasi-stacjonarne: jeżeli
+$Z_0$ ma rozkład $\nu$, to
+$\Prob(Z_1>0)=m$ i $\Law(Z_1\mid Z_1>0)=\nu$.
+\end{twierdzenie}
+\begin{proof}
+Niech $G(u)=1-f(1-u)$, $u\in[0,1]$,
+i $A=\E[\xi(\xi-1)]/2<\infty$.
+Dla $k\ge2$ z rozwinięcia Taylora
+$ku-\tfrac12 k(k-1)u^2\le1-(1-u)^k\le ku$
+dla $u\in[0,1]$ (dla $k=0,1$ równość).
+Zatem
+\[
+0<G(u)\le mu,\qquad G(u)\ge mu-Au^2
+\quad(0<u\le1).
+\]
+Dodatniość wynika z $\Prob(\xi>0)>0$.
+Ustalmy $u\in(0,1]$, niech $b_0=u$,
+$b_{j+1}=G(b_j)$ oraz $d_j=b_j/m^j$.
+Ciąg $d_j$ maleje, $b_j\le m^j u$,
+a dla wszystkich dostatecznie dużych $j$
+\[
+1\ge\frac{d_{j+1}}{d_j}
+=\frac{G(b_j)}{mb_j}\ge 1-\frac Am b_j\ge\frac12.
+\]
+Suma $\sum_j b_j$ jest skończona,
+a dla $0\le x\le1/2$ mamy $\log(1-x)\ge-2x$.
+Jeśli $A=0$, wszystkie ilorazy są równe $1$.
+W przeciwnym razie oszacowanie logarytmów
+pokazuje, że iloczyn ilorazów od pewnego
+indeksu ma dodatnią granicę. Początkowych
+skończenie wiele czynników jest dodatnich.
+Stąd $d_j\downarrow C(u)>0$ i $C(u)\le u$.
+Przyjmijmy także $C(0)=0$.
+Dla $u=1$ mamy $b_n=\Prob(Z_n>0)=a_n$,
+zatem $a_n/m^n\to C=C(1)>0$.
+
+Dla $s\in[0,1]$ funkcja tworząca warunkowego prawa
+wynosi
+\[
+H_n(s)=\frac{f^{\circ n}(s)-f^{\circ n}(0)}{a_n}
+=1-\frac{G^{\circ n}(1-s)}{G^{\circ n}(1)}
+\longrightarrow H(s)=1-\frac{C(1-s)}C .
+\]
+Średnie warunkowe $m^n/a_n$ są ograniczone,
+więc prawa warunkowe są ciasne na $\N$:
+ich masy poza $\{1,\ldots,K\}$ są jednostajnie
+ograniczone przez stałą razy $1/K$.
+Z dowolnego podciągu przez diagonalizację
+można wybrać podciąg zbieżny w każdym punkcie $k$;
+ciasność zapewnia, że suma granicznych mas
+wynosi $1$. Ciasność pozwala również przejść
+do granicy w funkcjach tworzących (odcinamy
+ogon z błędem nie większym od jego masy).
+Otrzymane prawo ma funkcję tworzącą $H$.
+Współczynniki szeregu potęgowego są jednoznaczne,
+więc wszystkie granice podciągowe są takie same.
+Stąd zbieżność według rozkładu do prawa $\nu$.
+
+Wzór na wariancję pokolenia dla $m<1$
+daje $\E Z_n^2\le m^{2n}+\sigma^2m^{n-1}/(1-m)$
+dla $n\ge1$. Po podzieleniu przez $a_n$ drugie
+momenty warunkowe są jednostajnie ograniczone,
+więc pierwsze momenty są jednostajnie całkowalne
+i przechodzą do granicy $1/C$.
+
+Z definicji $C(G(u))=mC(u)$ dla $u\in[0,1]$.
+W szczególności $H(f(s))=1-m+mH(s)$.
+Dla procesu zaczynającego od niezależnego
+$Z_0\sim\nu$ funkcją tworzącą $Z_1$ jest $H(f(s))$,
+co daje masę $1-m$ w zerze, a po warunkowaniu
+na dodatnią liczebność funkcję tworzącą
+$(H(f(s))-(1-m))/m=H(s)$. To kończy dowód.
+\end{proof}
+
 \begin{twierdzenie}[Asymptotyka Kołmogorowa w przypadku krytycznym]
 \label{thm:gw-critical-survival}
 Niech $Z_0=1$, $\E\xi=1$ i
@@ -663,8 +807,8 @@ Dla $0<s<1$ różniczkowanie szeregu potęgowego
 daje $f''(s)=\sum_{k\ge2} k(k-1)p_k s^{k-2}$.
 Skończoność drugiego momentu daje jednostajną
 zbieżność szeregu pochodnych do rzędu drugiego
-na $[0,1]$ (każdy wyraz jest ograniczony przez
-$k(k-1)p_k$ dla drugiej pochodnej).
+na $[0,1]$ (majoranty dla pierwszej i drugiej pochodnej
+wynoszą odpowiednio $kp_k$ oraz $k(k-1)p_k$).
 W szczególności $f'(1)=1$ oraz
 $f''(1)=\E[\xi(\xi-1)]=\sigma^2$,
 gdzie pochodne w $1$ są lewostronne.
@@ -785,7 +929,7 @@ $m=1$, $\sigma^2=1$ i
 $a_{n+1}=a_n-a_n^2/2$, $a_0=1$.
 Wymarcie następuje prawie na pewno, lecz
 $\Prob(Z_n>0)\sim2/n$.
-Warunkowo względem przetrwania liczebność jest
+Pod warunkiem przetrwania liczebność jest
 rzędu $n$, a $Z_n/n$ ma graniczny rozkład
 wykładniczy o średniej $1/2$.
 Nie ma sprzeczności z $\E Z_n=1$:
@@ -880,7 +1024,7 @@ $\E[s^H\mid Z_1]=s\,h(s)^{Z_1}$ prawie na pewno
 uśrednieniu $h(s)=sf(h(s))$.
 \end{proof}
 
-\begin{twierdzenie}[Tożsamość Dwassa]
+\begin{twierdzenie}[Identyczność Dwassa]
 \label{thm:gw-dwass}
 Niech $\xi_1,\xi_2,\ldots$ będą niezależnymi kopiami
 liczby potomków $\xi$. Dla całkowitej liczebności
@@ -948,20 +1092,71 @@ otrzymujemy $n\Prob(H=n)=
 \Prob(\sum_{i=1}^n\xi_i=n-1)$.
 \end{proof}
 
-\begin{zadanie}[Potomstwo Poissona]
+\begin{wniosek}[Ogon całkowitej liczebności drzewa krytycznego]
+\label{cor:gw-critical-total-tail}
+Niech $Z_0=1$, $\E\xi=1$ i
+$0<\sigma^2=\Var(\xi)<\infty$.
+Niech $h=\gcd\{k\ge1:p_k>0\}$.
+Wtedy $H$ przyjmuje wyłącznie wartości
+$n\equiv1\pmod h$, a na tym ciągu
+\[
+\Prob(H=n)\sim\frac{h}{\sigma\sqrt{2\pi}}n^{-3/2}.
+\]
+Bez ograniczenia na klasę reszt zachodzi
+$\Prob(H>N)\sim\sqrt{2/\pi}\,\sigma^{-1}N^{-1/2}$.
+\end{wniosek}
+\begin{proof}
+Warunki krytyczności i dodatniej wariancji dają
+$p_0>0$. Maksymalny krok kraty prawa $\xi$ to
+zatem $h$ (każda krata zawierająca zero i nośnik
+ma krok dzielący wszystkie dodatnie wartości;
+skończony podzbiór ma już ten sam największy
+wspólny dzielnik). Suma $n$ potomków należy do
+$h\Z$, więc identyczność Dwassa daje zerową masę,
+jeżeli $n-1\notin h\Z$.
+Dla pozostałych $n$, wykorzystując
+\atlasref{P1-19::thm:rp1-19-lattice-llt}{lokalne centralne twierdzenie graniczne dla rozkładów kratowych},
+otrzymujemy
+\[
+\frac{\sigma\sqrt n}{h}\Prob\left(\sum_{i=1}^n\xi_i=n-1\right)
+\longrightarrow \frac1{\sqrt{2\pi}},
+\]
+ponieważ standaryzowana odległość od średniej
+wynosi $-1/(\sigma\sqrt n)\to0$.
+Po podzieleniu przez $n$ dostajemy pierwszą
+asymptotykę. Wymarcie następuje prawie na pewno,
+więc $\Prob(H>N)$ jest sumą mas dla $n>N$.
+Niech $n_0$ będzie pierwszą liczbą $>N$ z
+$n_0\equiv1\pmod h$. Porównanie monotonicznego
+szeregu z całką Riemanna daje
+\[
+\int_0^\infty(n_0+hx)^{-3/2}\,\mathrm dx
+\le\sum_{j=0}^\infty(n_0+jh)^{-3/2}
+\le n_0^{-3/2}+\int_0^\infty(n_0+hx)^{-3/2}\,\mathrm dx.
+\]
+Całka wynosi $2/(h\sqrt{n_0})$, przy czym
+$n_0/N\to1$. Dla dowolnego $\varepsilon>0$
+odpowiednie masy są od pewnego miejsca
+między $(1\pm\varepsilon)h/(\sigma\sqrt{2\pi})$
+razy $n^{-3/2}$. Sumujemy te oszacowania,
+a następnie przechodzimy z $\varepsilon$ do zera.
+Otrzymujemy zadeklarowaną stałą.
+\end{proof}
+
+\begin{przyklad}[Potomstwo Poissona]
 Niech liczba potomków każdego osobnika ma rozkład
 $\mathrm{Poisson}(\lambda)$, $0<\lambda<1$.
-Obliczyć średnią całkowitą liczebność i równanie
+Obliczymy średnią całkowitą liczebność i równanie
 dla jej funkcji tworzącej.
 
-\emph{Rozwiązanie.} Mamy
+Mamy
 $f(s)=\exp(\lambda(s-1))$ i $m=\lambda$.
 Stąd $\E H=1/(1-\lambda)$ oraz
 $h(s)=s\exp(\lambda(h(s)-1))$.
 Ponieważ suma $n$ niezależnych zmiennych
 Poissona o parametrze $\lambda$ ma rozkład
 Poissona o parametrze $n\lambda$ (przez
-mnożenie funkcji tworzących), tożsamość Dwassa
+mnożenie funkcji tworzących), identyczność Dwassa
 (twierdzenie~\ref{thm:gw-dwass}) daje jawny wzór
 \[
 \Prob(H=n)=\frac{e^{-n\lambda}(n\lambda)^{n-1}}{n!},
@@ -974,7 +1169,7 @@ gdy rozkład jest właściwy, lecz średnia jest
 nieskończona. Przy $\lambda>1$ suma podanych
 mas wynosi $q<1$, a brakująca masa $1-q$
 odpowiada zdarzeniu $H=\infty$.
-\end{zadanie}
+\end{przyklad}
 
 \section{Markowowskie procesy rozgałęziające w czasie ciągłym}
 
@@ -1024,10 +1219,16 @@ pokolenia $j$ jest sumą $j$ niezależnych czasów
 wykładniczych o intensywności $c$.
 Dla $j\ge1$ prawdopodobieństwo, że suma nie
 przekracza $t$, jest nie większe niż
-$(ct)^j/j!$: całkujemy wspólną gęstość
-$c^j e^{-c(s_1+\cdots+s_j)}$ po sympleksie
-$s_i\ge0$, $\sum_i s_i\le t$, którego objętość
-$t^j/j!$ wynika przez iterowane całkowanie.
+$(ct)^j/j!$: dla $D_j(t)=\{s\in[0,\infty)^j:
+\sum_{i=1}^j s_i\le t\}$ mamy
+\[
+\int_{D_j(t)}c^j e^{-c\sum_{i=1}^j s_i}
+\,\mathrm d\lambda_j(s)\le c^j\lambda_j(D_j(t))=(ct)^j/j!.
+\]
+Ostatnią równość otrzymujemy indukcyjnie z
+$\lambda_1(D_1(t))=t$ i
+$\lambda_j(D_j(t))=\int_0^t
+\lambda_{j-1}(D_{j-1}(t-v))\,\mathrm d\lambda_1(v)$.
 Dla $j=0$ prawdopodobieństwo wynosi $1$.
 Zatem oczekiwana liczba wszystkich urodzonych
 do chwili $t$ (łącznie z korzeniami) jest
@@ -1057,7 +1258,7 @@ Zatem resztkowe zegary są niezależne od pary
 $(V,J)$ i mają pierwotne prawo wykładnicze;
 typ zdarzenia jest od nich niezależny.
 Po dodaniu świeżych zegarów dzieci otrzymujemy
-ten sam warunek indukcyjnie po kolejnych zdarzeniach.
+ten sam warunek indukcyjnie względem liczby kolejnych zdarzeń.
 Jeżeli od ostatniego zdarzenia do deterministycznej
 chwili $t$ nie nastąpiło nowe zdarzenie, to
 warunkowanie na przeżycie tego dodatkowego czasu
@@ -1117,7 +1318,7 @@ własności martyngałowej.
 \begin{twierdzenie}[Równanie funkcji tworzącej]
 \label{thm:ct-branching-pgf}
 Niech $f(s)=\E s^\xi$, a
-$G_t(s)=\E[s^{Z_t}\mid Z_0=1]$ dla $s\in[0,1]$.
+$G_t(s)=\E_1[s^{Z_t}]$ dla $s\in[0,1]$, gdzie $\E_1$ oznacza średnią przy starcie od jednego osobnika.
 Przy założeniach twierdzenia~\ref{thm:ct-branching-general}
 zachodzi
 \[
@@ -1138,8 +1339,10 @@ G_t(s)=s e^{-ct}
 \]
 Po podstawieniu $w=t-v$ i pomnożeniu przez $e^{ct}$
 dostajemy
-$e^{ct}G_t(s)=s+\int_0^t c e^{cw}f(G_w(s))
-\,\mathrm d\lambda_1(w)$.
+\[
+e^{ct}G_t(s)=s+\int_0^t c e^{cw}f(G_w(s))
+\,\mathrm d\lambda_1(w).
+\]
 Mierzalność $w\mapsto G_w(s)$ wynika z mierzalności
 procesu o prawostronnie ciągłych trajektoriach
 i z twierdzenia Fubiniego. Prawa strona jest
@@ -1177,7 +1380,7 @@ kolejnego niezależnie z intensywnością $\lambda$.
 \end{definicja}
 
 \begin{twierdzenie}[Brak eksplozji i rozkład geometryczny]
-Proces Yule'a rozpoczynający się od $Z_0=1$ nie wybucha
+Proces Yule'a rozpoczynający się od $Z_0=1$ nie eksploduje
 w skończonym czasie. Dla wszystkich $t\ge0$ i $n\ge1$
 \[
 \Prob(Z_t=n)=e^{-\lambda t}(1-e^{-\lambda t})^{n-1},
@@ -1248,13 +1451,13 @@ ale inne trajektorie, rozkłady i narzędzia obliczeniowe.
 \end{uwaga}
 
 
-\begin{zadanie}[Wzrost procesu Yule'a]
+\begin{przyklad}[Wzrost procesu Yule'a]
 Niech $Z$ będzie procesem Yule'a o intensywności $\lambda>0$
-z jednym osobnikiem początkowym. Wyznaczyć
+z jednym osobnikiem początkowym. Wyznaczymy
 $\Prob(Z_t\ge k)$, $\Var(Z_t)$ i
 $\Prob(Z_t\ge3\mid Z_t\ge2)$ dla $t>0$, $k\ge1$.
 
-\emph{Rozwiązanie.} Wprowadzamy $a=e^{-\lambda t}$.
+Wprowadzamy $a=e^{-\lambda t}$.
 Z udowodnionego wzoru $\Prob(Z_t=n)=a(1-a)^{n-1}$
 otrzymujemy przez zsumowanie szeregu geometrycznego
 $\Prob(Z_t\ge k)=(1-a)^{k-1}$.
@@ -1269,7 +1472,7 @@ Wreszcie
 To przykład odrębnej własności braku pamięci
 \emph{rozkładu geometrycznego liczebności},
 a nie wykładniczego rozkładu czasów między skokami.
-\end{zadanie}
+\end{przyklad}
 
 \section{Urodzenia i śmierci w czasie ciągłym}
 \begin{twierdzenie}[Prawdopodobieństwo wymarcia liniowego procesu urodzin i śmierci]
@@ -1481,7 +1684,7 @@ $\Var(W_t)=(\lambda+\delta)(1-e^{-rt})/r$,
 więc martyngał o prawostronnie ciągłych trajektoriach
 jest ograniczony w $L^2$.
 Z twierdzenia o zbieżności martyngałów w czasie
-ciągłym (rozdział~\ref{ch:stop-cont}) dostajemy
+ciągłym (udowodnionego w rozdziale~\ref{ch:stop-cont}, do którego odsyłamy wyprzedzająco) dostajemy
 granicę p.n. (ograniczenie w $L^2$ daje też
 ograniczenie w $L^1$).
 Dla $s\le t$ własność martyngałowa i całkowalność
@@ -1528,8 +1731,7 @@ i $\E\tau=\lambda^{-1}\log(\delta/(\delta-\lambda))$.
 Stan zero jest pochłaniający, więc zdarzenie
 $\{\tau\le t\}$ jest równe $\{Z_t=0\}$.
 W przypadku krytycznym wzór na ogon wynika
-z postaci $a_t$, a jego całka po $[0,\infty)$
-jest rozbieżna. Dla $x\ge0$ warunkowy ogon
+z postaci $a_t$, a całka $\int_0^\infty (1+\lambda t)^{-1}\,\mathrm d\lambda_1(t)$ jest rozbieżna. Dla $x\ge0$ warunkowy ogon
 liczebności z twierdzenia~\ref{thm:bd-explicit-law}
 wynosi
 \[
@@ -1578,20 +1780,20 @@ granica wynosi $1/2$, w krytycznym zanik jest
 wielomianowy, a w podkrytycznym wykładniczy.
 \end{center}
 
-\begin{zadanie}[Próg przeżycia populacji]
+\begin{przyklad}[Próg przeżycia populacji]
 Niech każda żyjąca cząstka rodzi nową z intensywnością
 $\lambda=3$ i ginie z intensywnością $\delta=2$,
 niezależnie od pozostałych. Rozpoczynamy od jednej cząstki.
-Jakie jest prawdopodobieństwo, że populacja kiedyś wymrze?
+Obliczymy prawdopodobieństwo ostatecznego wymarcia populacji.
 
-\emph{Rozwiązanie.} Pierwsze zdarzenie jest śmiercią
+Pierwsze zdarzenie jest śmiercią
 z prawdopodobieństwem $2/5$ lub narodzinami z prawdopodobieństwem
 $3/5$. Stąd $q=2/5+(3/5)q^2$, więc
 $(3q-2)(q-1)=0$.
 Wybieramy mniejsze rozwiązanie: $q=2/3$.
 Średni dodatni przyrost liczby osobników nie gwarantuje
 przetrwania konkretnego drzewa genealogicznego.
-\end{zadanie}
+\end{przyklad}
 
 
 
@@ -1607,7 +1809,7 @@ w kolejnych pokoleniach i w czasie ciągłym.
 Twierdzenia Kołmogorowa i Yagloma opisują przypadek
 krytyczny, twierdzenie Kestena--Stiguma rozstrzyga
 o niezerowej granicy znormalizowanej populacji
-nadkrytycznej, a tożsamość Dwassa opisuje całkowitą
+nadkrytycznej, a identyczność Dwassa opisuje całkowitą
 liczebność drzewa. Dalszym krokiem będą martyngały w czasie ciągłym, lokalizacja,
 zatrzymywanie i wariacja kwadratowa. Całka Itô i równania
 stochastyczne zostaną skonstruowane dopiero w tomie III.
