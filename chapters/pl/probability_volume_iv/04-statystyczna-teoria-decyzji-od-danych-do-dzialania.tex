@@ -1,5 +1,6 @@
 \chapter{Statystyczna teoria decyzji: od danych do działania}
 \label{ch:decision}
+\providecommand{\atlasref}[2]{#2}
 \paragraph{Powiązania i odsyłacze.} Różnice między regułą klasyczną a bayesowską stają się szczególnie istotne w rozdziałach~\ref{ch:bayes-foundations} i~\ref{ch:bayes-estimation-prediction}.
 
 
@@ -20,12 +21,12 @@ w statystyce trzeba jawnie sformułować funkcję straty.
 \end{przyklad}
 
 \begin{definicja}[Problem decyzji statystycznej]\label{def:decision-problem}
-Niech $\mathcal E=(\mathsf X,\calA,\{P_\theta:\theta\in\Theta\})$ będzie
+Niech $\mathcal E=(\mathsf X,\calA,(P_\theta)_{\theta\in\Theta})$ będzie
 eksperymentem statystycznym, $(\mathsf A,\mathcal C)$ przestrzenią
 mierzalną \emph{działań}, a $L:\Theta\times\mathsf A\to[0,\infty]$
 \emph{funkcją straty}; zakładamy mierzalność $a\mapsto L(\theta,a)$
 dla każdego $\theta\in\Theta$. \emph{Nielosową regułą decyzyjną}
-nazywamy odwzorowanie mierzalne $\delta:\mathsf X\to\mathsf A$.
+nazywamy odwzorowanie mierzalne $\delta:(\mathsf X,\calA)\to(\mathsf A,\mathcal C)$.
 Jej \emph{funkcją ryzyka} jest
 \[
 R(\theta,\delta)
@@ -37,6 +38,63 @@ Dopuszczamy wartość $+\infty$. W szczególności reguła estymacji
 $\delta(X)\in\Theta$ jest przypadkiem decyzji, ale przestrzeń działań
 nie musi być równa przestrzeni parametrów.
 \end{definicja}
+
+\begin{definicja}[Losowa reguła decyzyjna]
+\label{def:rp4-04-randomized}
+Losową regułą decyzyjną nazywamy jądro
+probabilistyczne
+$K:(\mathsf X,\calA)\to(\mathsf A,\mathcal C)$.
+Po zaobserwowaniu $x$ rozkładem działania jest
+$K(x,\cdot)$. Jądro jest ustalone niezależnie od
+nieznanego parametru.
+Jej ryzyko definiujemy przez
+\[
+ R(\theta,K)=\int_{\mathsf X}\int_{\mathsf A}
+                 L(\theta,a)K(x,\mathrm da)\,P_\theta(\mathrm dx).
+\]
+Mierzalność wewnętrznej całki względem $x$
+wynika z twierdzenia o całkowaniu względem jądra
+(\atlasref{P1-16::lem:rp1-16-kernel-integral}{tom I}).
+Reguła nielosowa $\delta$ odpowiada jądru
+$K(x,\cdot)=\delta_{\delta(x)}$, gdzie
+$\delta_a$ oznacza miarę Diraca w punkcie $a$.
+\end{definicja}
+
+\begin{stwierdzenie}[Uśrednianie reguły losowej przy wypukłej stracie]
+\label{prop:rp4-04-randomization-convex}
+Niech przestrzeń działań będzie $\R^d$,
+a dla każdego $\theta$ funkcja $a\mapsto L(\theta,a)$
+nieujemną skończoną funkcją wypukłą.
+Jeśli dla każdego $x$ zachodzi
+$\int_{\R^d}\norm a\,K(x,\mathrm da)<\infty$,
+to reguła
+\[
+ \delta_K(x)=\int_{\R^d}a\,K(x,\mathrm da)
+\]
+jest mierzalna i spełnia
+$R(\theta,\delta_K)\le R(\theta,K)$
+dla wszystkich $\theta$.
+\end{stwierdzenie}
+\begin{proof}
+Całkę wektorową definiujemy współrzędnie.
+Mierzalność wynika z twierdzenia o całkowaniu
+względem jądra, zastosowanego do części dodatnich
+i ujemnych współrzędnych.
+Z nierówności Jensena względem miary
+$K(x,\cdot)$ mamy
+\[
+ L(\theta,\delta_K(x))\le
+     \int_{\R^d}L(\theta,a)\,K(x,\mathrm da).
+\]
+Jeżeli prawa strona jest nieskończona,
+nierówność nadal zachodzi; w przeciwnym przypadku
+stosujemy wersję całkową nierówności Jensena.
+Całkując względem $P_\theta$ otrzymujemy tezę.
+Wniosek nie dotyczy dowolnej przestrzeni
+działań: dla działań dyskretnych uśredniona
+wartość mogłaby w ogóle nie należeć
+do przestrzeni działań.
+\end{proof}
 
 \begin{uwaga}[Na czym polega częstotliwościowy charakter ryzyka?]
 Dla każdego ustalonego $\theta$ liczymy wartość oczekiwaną względem
@@ -77,7 +135,7 @@ $T-\theta=(T-\E_\theta T)+(\E_\theta T-\theta)$.
 Po podniesieniu do kwadratu i wzięciu wartości oczekiwanej
 wyraz mieszany znika. Pozostałe składniki to odpowiednio wariancja
 i kwadrat obciążenia. Warunek drugiego momentu zapewnia skończoność
-każdego użytego składnika. Jest to tożsamość już poznana w rozdziale 2,
+każdego użytego składnika. Jest to identyczność już poznana w rozdziale 2,
 teraz interpretowana jako funkcja ryzyka reguły decyzyjnej.
 \end{proof}
 
@@ -115,68 +173,140 @@ Dla reguły decyzyjnej $\delta$ definiujemy
 $R^{\max}(\delta)=\sup_{\theta\in\Theta}R(\theta,\delta)$.
 Jeśli reguła $\delta^*$ spełnia
 $R^{\max}(\delta^*)=\inf_\delta R^{\max}(\delta)$, to nazywamy ją
-\emph{minimaksową} w danej klasie dopuszczalnych reguł.
+\emph{minimaksową} w danej klasie reguł.
 Dla ogólnej przestrzeni $\Theta$ ani istnienie, ani jednoznaczność
 takiej reguły nie są automatyczne.
 \end{definicja}
 
-\begin{twierdzenie}[Dokładna reguła minimaksowa z jednej próby Bernoulliego]
-\label{thm:minimax-bernoulli-one}
-Niech $X\sim\operatorname{Bernoulli}(p)$, $p\in[0,1]$.
-Szacujemy $p$ za pomocą dowolnej mierzalnej reguły
-$\delta:\{0,1\}\to\R$ przy stracie kwadratowej.
-Wtedy reguła
+\begin{twierdzenie}[Dokładna reguła minimaksowa dla próby Bernoulliego]
+\label{thm:rp4-04-minimax-bernoulli-n}
+Niech $n\ge1$, $X_1,\ldots,X_n$ będą
+niezależnymi zmiennymi o rozkładzie
+$\operatorname{Bernoulli}(p)$, $p\in[0,1]$.
+Przy stracie kwadratowej, w klasie wszystkich
+reguł o wartościach w $\R$, także losowych,
+estymator
 \[
-\delta^*(0)=\frac14,\qquad \delta^*(1)=\frac34
+ \delta_n^*(X)=\frac{S+\sqrt n/2}{n+\sqrt n},
+ \qquad S=\sum_{i=1}^n X_i,
 \]
-ma stałe ryzyko $R(p,\delta^*)=1/16$ dla każdego $p\in[0,1]$
-i jest minimaksowa w klasie wszystkich takich reguł.
-Ten sam dolny kres obowiązuje także dla reguł losowych, jeżeli
-losowanie dodatkowe jest niezależne od parametru przy ustalonych danych.
+jest minimaksowy. Jego ryzyko jest stałe:
+\[
+ R(p,\delta_n^*)=\frac{1}{4(\sqrt n+1)^2}
+ \qquad(0\le p\le1).
+\]
+Jest jedyną regułą minimaksową, z dokładnością
+do identyczności dla wszystkich możliwych wektorów
+danych (w klasie losowej jądro ma być skoncentrowane
+w podanym działaniu).
 \end{twierdzenie}
 \begin{proof}
-Najpierw obliczamy bezpośrednio
+Dla $a>0$ połóżmy $\delta_a=(S+a)/(n+2a)$.
+Ponieważ $\E_p S=np$ i
+$\Var_p S=np(1-p)$, mamy
 \[
-R(p,\delta^*)=(1-p)(\tfrac14-p)^2+p(\tfrac34-p)^2
-=\frac1{16},
+ R(p,\delta_a)=
+ \frac{np(1-p)+a^2(1-2p)^2}{(n+2a)^2}.
 \]
-gdyż po rozwinięciu składniki zawierające $p$, $p^2$ i $p^3$
-wzajemnie się redukują. To daje górne ograniczenie wartości
-minimaksowej przez $1/16$.
+Dla $a=\sqrt n/2$ licznik wynosi
+$n[p(1-p)+(1-2p)^2/4]=n/4$, co daje
+podaną stałą.
 
-Potrzebujemy \emph{dolnego} ograniczenia dla dowolnej konkurencyjnej
-reguły. Wykorzystamy do tego pomocniczy rozkład na przestrzeni
-parametrów: niech $\Pi$ ma rozkład
-$\operatorname{Beta}(1/2,1/2)$, a warunkowo na $\Pi=p$ niech
-$X\sim\operatorname{Bernoulli}(p)$. Jest to sposób ważenia ryzyk,
-nie zmiana definicji częstotliwościowego ryzyka $R(p,\delta)$.
-Z rachunku rozkładu beta dostajemy $\Prob(X=1)=\E\Pi=1/2$.
-Dla $x=0,1$ warunkowy rozkład $\Pi$ po ustaleniu $X=x$ ma gęstość
-proporcjonalną do
-$p^{x-1/2}(1-p)^{1-x-1/2}$, czyli jest równy
-$\operatorname{Beta}(x+1/2,3/2-x)$.
-Jego średnia wynosi $(x+1/2)/2$, a wariancja
+Aby otrzymać dolną granicę ryzyka,
+wprowadzamy pomocnicze prawo parametru:
+$\Pi\sim\operatorname{Beta}(a,a)$ i
+warunkowo przy $\Pi=p$, $X_1,\ldots,X_n$
+mają prawo produktu Bernoulliego.
+To jest sposób uśredniania ryzyka
+częstotliwościowego, nie zmiana jego definicji.
+Dla każdego wektora $x\in\{0,1\}^n$
+z sumą $s$ prawdopodobieństwo brzegowe
+jest ściśle dodatnie, bo
+$p^s(1-p)^{n-s}$ jest dodatnie na $(0,1)$
+i rozkład beta ma tam dodatnią gęstość.
+Ze wzoru Bayesa gęstość warunkowa parametru
+jest proporcjonalna do
+$p^{s+a-1}(1-p)^{n-s+a-1}$, czyli
+ma rozkład $\operatorname{Beta}(s+a,n-s+a)$.
+Jej średnia to $(s+a)/(n+2a)$
+z elementarnych momentów rozkładu beta
+(\atlasref{P1-06::ch:distributions}{tom I}).
+Przy stracie kwadratowej dla dowolnej
+reguły $\delta$,
 \[
-\Var(\Pi\mid X=x)
-=\frac{(x+1/2)(3/2-x)}{2^2(2+1)}
-=\frac1{16}.
+ \E[(\Pi-\delta(X))^2\mid X]
+ =\Var(\Pi\mid X)+(\delta(X)-\delta_a(X))^2.
 \]
-Dla każdej reguły $\delta$ zachodzi warunkowa tożsamość Pitagorasa
+Wynika to z rozwinięcia kwadratu
+i zerowej warunkowej średniej
+$\Pi-\delta_a(X)$.
+Jest to minimalne ryzyko warunkowe
+dokładnie przy $\delta=\delta_a$.
+Po wzięciu oczekiwania i z Tonellego
+dostajemy, dla $a=\sqrt n/2$,
 \[
-\E[(\delta(X)-\Pi)^2\mid X]
-=(\delta(X)-\E[\Pi\mid X])^2+\Var(\Pi\mid X)
-\ge\frac1{16}.
+ \sup_{p\in[0,1]}R(p,\delta)
+ \ge\int_{[0,1]}R(p,\delta)\,\pi_a(\mathrm dp)
+ \ge\int_{[0,1]}R(p,\delta_n^*)\,\pi_a(\mathrm dp)
+ =\frac1{4(\sqrt n+1)^2},
 \]
-Po wzięciu wartości oczekiwanej i użyciu Tonellego otrzymujemy
-$\int_0^1R(p,\delta)\,\dd\Pi(p)\ge1/16$.
-Zawsze
-$\sup_pR(p,\delta)\ge\int_{p\in[0,1]}R(p,\delta)\,\dd\Pi(p)$,
-zatem $R^{\max}(\delta)\ge1/16$.
-Dodatkowe losowanie nie może obniżyć warunkowego błędu kwadratowego:
-dla losowej akcji $A$ i danej $X$ nierówność Jensena daje
-$\E[(A-\Pi)^2\mid X,\Pi]\ge(\E[A\mid X]-\Pi)^2$,
-jeśli losowanie akcji warunkowo na $X$ jest niezależne od $\Pi$.
-To kończy dowód także dla reguł losowych.
+gdzie $\pi_a$ jest prawem $\Pi$.
+To jest równe stałemu ryzyku reguły
+$\delta_n^*$, więc reguła jest minimaksowa.
+
+Dla reguły losowej $K$ przy skończonym
+uśrednionym ryzyku akcja $A$ ma skończony
+drugi moment pod wspólnym prawem
+($\Pi\in[0,1]$), a jej warunkowa
+niezależność od $\Pi$ przy zadanym $X$
+wynika z konstrukcji wspólnego prawa
+$\pi_a(\mathrm dp)P_p(\mathrm dx)K(x,\mathrm da)$:
+dla ustalonego $x$ o dodatniej masie
+brzegowej prawo warunkowe $(\Pi,A)$
+jest iloczynem prawa warunkowego parametru
+i $K(x,\cdot)$.
+Zatem warunkując względem $(X,A)$
+mamy tę samą średnią i wariancję
+parametru co przy $X$, czyli
+\[
+ \E[(A-\Pi)^2\mid X,A]
+ =\Var(\Pi\mid X)+(A-\delta_a(X))^2.
+\]
+Jeśli ryzyko uśrednione jest nieskończone,
+dolne ograniczenie jest trywialne.
+Jeśli jest skończone, to powyższy
+wzór daje tę samą dolną granicę
+i równość tylko wtedy, gdy $A=\delta_a(X)$
+prawie na pewno. Każdy możliwy wektor
+danych ma dodatnią masę brzegową
+w przyjętym modelu pomocniczym,
+więc w przypadku minimaksowym jądro
+jest skupione w tym działaniu dla
+każdego wektora danych.
+Dowodzi to również jednoznaczności.
+\end{proof}
+
+\begin{twierdzenie}[Dokładna reguła minimaksowa z jednej próby Bernoulliego]
+\label{thm:minimax-bernoulli-one}
+Dla $n=1$ reguła
+\[
+ \delta^*(0)=\frac14,\qquad \delta^*(1)=\frac34
+\]
+ma stałe ryzyko $R(p,\delta^*)=1/16$
+dla każdego $p\in[0,1]$ i jest minimaksowa
+w klasie wszystkich reguł nielosowych i losowych.
+\end{twierdzenie}
+\begin{proof}
+Podstawiamy $n=1$ w
+Twierdzeniu~\ref{thm:rp4-04-minimax-bernoulli-n}.
+Wartości estymatora to $(X+1/2)/2$,
+a stałe ryzyko wynosi
+$1/(4(1+1)^2)=1/16$.
+Wprost
+\[
+ (1-p)(\tfrac14-p)^2+p(\tfrac34-p)^2=\tfrac1{16},
+\]
+co zgadza się z ogólnym wzorem.
 \end{proof}
 
 \emph{Co jest zaskakujące?} MLE $\widehat p=X$ przy jednej obserwacji
@@ -229,25 +359,183 @@ a priori i a posteriori. Tutaj rozpatrujemy tylko niezbędną
 konstrukcję decyzyjną.
 \end{definicja}
 
+\begin{twierdzenie}[Reguła Bayesa o stałym ryzyku i dopuszczalność]
+\label{thm:rp4-04-bayes-principle}
+Niech $\pi$ będzie rozkładem parametru,
+dla którego ryzyka są mierzalne, a $\delta^*$
+regułą Bayesa o skończonym ryzyku uśrednionym.
+Jeżeli $R(\theta,\delta^*)$ jest stałe na $\Theta$,
+to $\delta^*$ jest minimaksowa.
+Jeżeli ponadto $\Theta$ jest przestrzenią topologiczną z borelowską miarą $\pi$, a $\pi$ ma pełny nośnik (każdy niepusty zbiór
+otwarty ma dodatnią miarę), a wszystkie
+ryzyka w rozważanej klasie są skończone
+i ciągłe w $\theta$, to każda reguła
+Bayesa o skończonym ryzyku uśrednionym
+jest dopuszczalna w tej klasie.
+\end{twierdzenie}
+\begin{proof}
+Dla każdej reguły $\delta$
+\[
+ \sup_\theta R(\theta,\delta)
+ \ge\int_\Theta R(\theta,\delta)\,\mathrm d\pi(\theta)
+ \ge\int_\Theta R(\theta,\delta^*)\,\mathrm d\pi(\theta).
+\]
+Jeżeli ryzyko $\delta^*$ jest stałe,
+ostatnia całka jest równa jej ryzyku maksymalnemu.
+Otrzymujemy minimaksowość.
+Jeśli $\delta$ dominuje regułę Bayesa $\delta^*$,
+to różnica $R(\theta,\delta^*)-R(\theta,\delta)$
+jest nieujemna, ciągła i ściśle dodatnia
+dla pewnego $\theta_0$. Istnieje otwarte
+otoczenie $U$ punktu $\theta_0$, na którym
+różnica jest większa niż pewne $\varepsilon>0$.
+Z pełnego nośnika $\pi(U)>0$,
+więc różnica ryzyk uśrednionych
+jest co najmniej $\varepsilon\pi(U)>0$.
+Całka ryzyka $\delta^*$ była skończona,
+zatem otrzymujemy regułę o ściśle mniejszym
+ryzyku Bayesa, sprzecznie z jej wyborem.
+\end{proof}
+
+\begin{twierdzenie}[Skończony problem minimaksowy z regułami losowymi]
+\label{thm:rp4-04-finite-minimax}
+Niech przestrzenie parametrów, obserwacji
+i działań będą niepustymi zbiorami skończonymi,
+z $\sigma$-ciałami wszystkich podzbiorów.
+Niech strata będzie skończona i nieujemna.
+W klasie wszystkich losowych reguł
+decyzyjnych $K$ zachodzi
+\[
+ \min_K\max_{\theta\in\Theta}R(\theta,K)
+ =\max_{\pi}\min_K\sum_{\theta\in\Theta}
+                        \pi(\theta)R(\theta,K),
+ \tag{4.1}\label{eq:rp4-04-minimax}
+\]
+gdzie maksimum biegnie po wszystkich
+miarach probabilistycznych na $\Theta$.
+Oba ekstrema są osiągane.
+Rozkład $\pi^*$ osiągający prawe maksimum
+nazywamy najmniej korzystnym rozkładem
+a priori. Każda reguła minimaksowa
+jest regułą Bayesa względem $\pi^*$.
+\end{twierdzenie}
+\begin{proof}
+Niech $k$ będzie liczebnością
+$\Theta$, z ustaloną enumeracją stanów.
+Każde jądro $K$ to wybór wektora
+prawdopodobieństw działań dla każdego
+$x\in\mathsf X$.
+Przestrzeń wszystkich jąder jest
+skończonym iloczynem sympleksów,
+więc jest zwarta i wypukła.
+Odwzorowanie przypisujące $K$
+wektor ryzyk $r(K)\in\R^k$
+jest liniowe w współrzędnych jądra:
+\[
+ R(\theta,K)=
+ \sum_{x\in\mathsf X}\sum_{a\in\mathsf A}
+                P_\theta(\{x\}) K(x,\{a\}) L(\theta,a).
+\]
+Dlatego obraz $C=\{r(K)\}$ jest
+niepustym zwartym wypukłym zbiorem.
+Niech $v=\min_{r\in C}\max_{1\le i\le k}r_i$;
+minimum istnieje przez ciągłość maksimum
+skończonej liczby współrzędnych.
+Dla dowolnego wektora wag $\pi$
+z sympleksu $\Delta_k$
+mamy $\min_{r\in C}\pi\cdot r\le v$,
+gdyż dla minimizatora $r^*$ wszystkie
+współrzędne są nie większe niż $v$.
+
+Wykażemy istnienie $\pi^*$
+dającej odwrotną nierówność.
+Dla $\varepsilon>0$ niech
+$D_\varepsilon=\{y\in\R^k:y_i\le v-\varepsilon
+\text{ dla wszystkich }i\}$.
+Z definicji $v$ zbiory $C$ i $D_\varepsilon$
+są rozłączne. Dla $r\in C$
+najbliższy punkt $D_\varepsilon$
+ma współrzędne $\min(r_i,v-\varepsilon)$,
+co wynika z osobnej minimalizacji
+każdego kwadratu odległości.
+Odległość od $D_\varepsilon$ jest
+ciągła w $r$, więc osiąga na $C$
+minimum w pewnym $r^\varepsilon$.
+Niech $y^\varepsilon$ będzie opisanym
+rzutem $r^\varepsilon$ na $D_\varepsilon$.
+Wektor $u=r^\varepsilon-y^\varepsilon$
+jest nieujemny i niezerowy.
+Dla dowolnego $r\in C$ odcinek
+$r^\varepsilon+t(r-r^\varepsilon)$,
+$t\in[0,1]$, pozostaje w $C$.
+Z minimalności odległości pary
+$(r^\varepsilon,y^\varepsilon)$
+prawostronna pochodna kwadratu
+odległości tego odcinka od
+$y^\varepsilon$ w $t=0$ jest nieujemna.
+Daje to
+$u\cdot(r-r^\varepsilon)\ge0$.
+Normalizujemy $u$ przez sumę
+jego współrzędnych, otrzymując
+$\pi^\varepsilon\in\Delta_k$.
+Jeżeli $u_i>0$, to
+$r_i^\varepsilon>v-\varepsilon$;
+zatem
+\[
+ \pi^\varepsilon\cdot r
+ \ge\pi^\varepsilon\cdot r^\varepsilon\ge v-\varepsilon
+ \qquad(r\in C).
+\]
+Wybieramy $\varepsilon_n\downarrow0$
+i podciąg $\pi^{\varepsilon_n}$ zbieżny
+do $\pi^*\in\Delta_k$ dzięki zwartości
+sympleksu. Przechodząc w nierówności
+do granicy dla dowolnego $r\in C$
+dostajemy $\pi^*\cdot r\ge v$.
+Dowodzi to \eqref{eq:rp4-04-minimax}
+i osiągania obu ekstremów.
+Jeśli $K^*$ jest minimaksowa, to
+$\max_{1\le i\le k}r_i(K^*)=v$, więc
+$\pi^*\cdot r(K^*)\le v$.
+Z drugiej strony każda reguła ma
+uśrednione ryzyko względem $\pi^*$
+co najmniej $v$, zatem $K^*$ jest
+regułą Bayesa.
+\end{proof}
+
+\begin{uwaga}
+W skończonym problemie reguły losowe
+są konieczne dla ogólnej równości minimaksowej.
+Na przykład dla dwóch stanów, bez
+obserwacji i ze stratą $\ind{\{\theta\ne a\}}$,
+każda reguła nielosowa wybiera jeden
+stan i ma ryzyko maksymalne 1.
+Losując oba działania z prawdopodobieństwem
+$1/2$, otrzymujemy ryzyko stałe $1/2$.
+Rozkład a priori jednostajny na stanach
+daje dolną granicę $1/2$, więc reguła
+losowa jest minimaksowa.
+\end{uwaga}
+
 \begin{stwierdzenie}[Punktowa minimalizacja warunkowej straty]
 \label{prop:conditional-decision}
-Niech $\Theta$ i $\mathsf X$ będą skończone, $\pi$ rozkładem na
+Niech $\Theta$ i $\mathsf X$ będą niepustymi zbiorami skończonymi, $\pi$ rozkładem na
 $\Theta$, a $P_\theta$ prawami obserwacji na $\mathsf X$.
-Niech $\mathsf A$ będzie skończonym zbiorem akcji i
+Niech $\mathsf A$ będzie niepustym skończonym zbiorem działań i
 $L:\Theta\times\mathsf A\to[0,\infty)$ funkcją straty.
 Dla $x$ o dodatnim prawdopodobieństwie brzegowym
-$w_x=\sum_{\theta}\pi(\theta)P_\theta(\{x\})$ zdefiniujmy
+$w_x=\sum_{\theta\in\Theta}\pi(\theta)P_\theta(\{x\})$ zdefiniujmy
 $q_x(\theta)=\pi(\theta)P_\theta(\{x\})/w_x$.
 Reguła $\delta$ minimalizuje ryzyko Bayesa wtedy i tylko wtedy,
 gdy dla każdego $x$ z $w_x>0$ wybiera akcję minimalizującą
-$\sum_{\theta}L(\theta,a)q_x(\theta)$.
+$\sum_{\theta\in\Theta}L(\theta,a)q_x(\theta)$.
 \end{stwierdzenie}
 \begin{proof}
 Rozwijamy skończoną sumę i grupujemy składniki według obserwacji:
 \[
 \rho_\pi(\delta)
-=\sum_{\theta,x}\pi(\theta)P_\theta(\{x\})L(\theta,\delta(x))
-=\sum_{x:w_x>0}w_x\sum_{\theta}q_x(\theta)L(\theta,\delta(x)).
+=\sum_{\theta\in\Theta}\sum_{x\in\mathsf X}\pi(\theta)P_\theta(\{x\})L(\theta,\delta(x))
+=\sum_{x:w_x>0}w_x\sum_{\theta\in\Theta}q_x(\theta)L(\theta,\delta(x)).
 \]
 Każdy współczynnik $w_x$ jest dodatni, a wybór $\delta(x)$ dla
 jednego $x$ nie ogranicza wyboru $\delta(y)$ dla $y\ne x$.
@@ -258,7 +546,7 @@ można określić dowolnie.
 
 \begin{uwaga}[Kiedy której reguły używać?]
 Ryzyko Bayesa zależy od wagi $\pi$, a minimaksowe od najgorszej
-wartości parametru. Priory zbyt arbitralne lub niewiarygodne mogą
+wartości parametru. Rozkłady a priori zbyt arbitralne lub niewiarygodne mogą
 prowadzić do decyzji nieodpowiednich dla celu. Jeśli nie umiemy
 uzasadnić żadnego rozkładu a priori, nie wolno przedstawiać
 reguły Bayesa jako decyzji wynikającej wyłącznie z danych.
@@ -268,45 +556,62 @@ ostrożność w typowych sytuacjach.
 
 \section{Od testu diagnostycznego do decyzji: koszty błędów i częstość bazowa}
 \begin{twierdzenie}[Optymalny próg dla dwóch stanów]\label{thm:decision-lr}
-Niech nieznany stan $\Theta\in\{0,1\}$ ma w modelu decyzyjnym
-prawdopodobieństwo a priori $\Prob(\Theta=1)=q\in(0,1)$.
-Niech $X$ ma warunkową funkcję masy $f_j(x)$ przy $\Theta=j$
+Niech nieznany stan $J\in\{0,1\}$ ma w modelu decyzyjnym
+prawdopodobieństwo a priori $\Prob(J=1)=q\in(0,1)$.
+Niech $X$ ma warunkową funkcję masy $f_j(x)$ przy $J=j$
 na wspólnym przeliczalnym zbiorze obserwacji $\mathsf X$.
 Możliwe akcje to $a=0$ i $a=1$; koszt pomyłki przy
-$(\Theta,a)=(0,1)$ wynosi $c_{\mathrm{FP}}>0$, a przy $(1,0)$
+$(J,a)=(0,1)$ wynosi $c_{\mathrm{FP}}>0$, a przy $(1,0)$
 wynosi $c_{\mathrm{FN}}>0$; poprawne decyzje kosztują zero.
 Dla $x$ z dodatnią mieszaną masą
 $(1-q)f_0(x)+qf_1(x)$ reguła minimalizująca ryzyko Bayesa
-wybiera $a=1$ wtedy i tylko wtedy, gdy
+musi wybrać $a=1$, gdy
 \[
  c_{\mathrm{FN}}\,q f_1(x)
 >c_{\mathrm{FP}}\,(1-q) f_0(x),
 \]
-a przy równości obie akcje są optymalne. Dla $f_0(x)>0$ jest to
+a przy nierówności przeciwnej musi wybrać $a=0$. Przy równości obie akcje są optymalne. Dla $f_0(x)>0$ jest to
 równoważne nierówności ilorazu wiarygodności
 $f_1(x)/f_0(x)>c_{\mathrm{FP}}(1-q)/(c_{\mathrm{FN}}q)$.
 \end{twierdzenie}
 \begin{proof}
 Po obserwacji $X=x$ warunkowy oczekiwany koszt akcji $a=1$ to
-$c_{\mathrm{FP}}\Prob(\Theta=0\mid X=x)$; dla $a=0$ jest to
-$c_{\mathrm{FN}}\Prob(\Theta=1\mid X=x)$.
+$c_{\mathrm{FP}}\Prob(J=0\mid X=x)$; dla $a=0$ jest to
+$c_{\mathrm{FN}}\Prob(J=1\mid X=x)$.
 Dzieląc przez dodatni mianownik rozkładu warunkowego, widzimy, że
 pierwszy koszt jest mniejszy od drugiego dokładnie przy podanej
-nierówności. Z poprzedniego stwierdzenia minimalizacja warunkowa dla
-każdej wartości $x$ minimalizuje całkowite ryzyko Bayesa.
+nierówności. Ponieważ przestrzeń obserwacji jest przeliczalna,
+ryzyko Bayesa jest sumą nieujemnych
+składników: dla każdego $x$ o dodatniej
+masie brzegowej jest to masa brzegowa
+pomnożona przez koszt warunkowy.
+Wybór działań dla różnych $x$ jest niezależny
+w sensie decyzyjnym, więc minimalizacja
+każdego składnika daje minimalizację sumy
+również przy nieskończenie wielu $x$.
+Jeżeli któryś z dodatnio ważonych
+składników nie jest minimalny, jego poprawienie
+ściśle obniża ryzyko (koszty są ograniczone
+przez stałe $c_{\mathrm{FP}},c_{\mathrm{FN}}$,
+więc ryzyko jest skończone).
+Przy $f_0(x)=0$ i dodatniej masie brzegowej
+musi być $f_1(x)>0$ i wybieramy $a=1$;
+przy $f_1(x)=0<f_0(x)$ wybieramy $a=0$.
+W punktach o masie brzegowej zero
+decyzja jest dowolna.
 \end{proof}
 
-\begin{zadanie}[Rzadkie zdarzenie i dodatni wynik testu]\label{zad:rare-classification}
+\begin{przyklad}[Rzadkie zdarzenie i dodatni wynik testu]\label{zad:rare-classification}
 W populacji częstość groźnej usterki to $q=0{,}01$.
 Test wykrywa usterkę z czułością $0{,}90$ i ma swoistość $0{,}95$.
-Dodatni wynik pojawił się na sprawdzanym urządzeniu. Porównaj decyzję
+Dodatni wynik pojawił się na sprawdzanym urządzeniu. Porównamy decyzję
 „interweniować” przy jednakowych kosztach pomyłek z sytuacją,
 gdy przeoczenie usterki kosztuje dziesięć razy więcej niż fałszywy alarm.
-\par\emph{Rozwiązanie.}
+\par\emph{Obliczenia.}
 Dla wyniku dodatniego $f_1(+)=0{,}90$ i $f_0(+)=0{,}05$.
 Iloraz wiarygodności wynosi $18$, lecz stosując rachunek warunkowy,
 \[
-\Prob(\Theta=1\mid +)
+\Prob(J=1\mid X=+)
 =\frac{0{,}01\cdot0{,}90}
  {0{,}01\cdot0{,}90+0{,}99\cdot0{,}05}
 =\frac{0{,}009}{0{,}0585}\approx0{,}154.
@@ -321,7 +626,7 @@ pozytywnym wynosi około $10\cdot0{,}154=1{,}54$, podczas gdy koszt
 fałszywego alarmu to około $1\cdot0{,}846=0{,}846$.
 \emph{Wniosek:} jeden wynik badania może uzasadniać różne działania przy
 różnych kosztach. Test nie jest decyzją; jest źródłem informacji dla decyzji.
-\end{zadanie}
+\end{przyklad}
 
 \section{Wybór straty: średnia, mediana i kwantyle}
 \begin{stwierdzenie}[Najlepsza stała przy różnych stratach]
@@ -334,9 +639,9 @@ rozkładu $Y$, tj. zbiorem tych $a$, dla których
 $\Prob(Y\le a)\ge1/2$ i $\Prob(Y\ge a)\ge1/2$.
 \end{stwierdzenie}
 \begin{proof}
-Dla $Y\in L^2$ tożsamość
+Dla $Y\in L^2$ identyczność
 $\E(Y-a)^2=\Var(Y)+(a-\E Y)^2$ dowodzi pierwszej tezy.
-Dla straty absolutnej funkcja $g(a)=\E|Y-a|$ jest skończona
+Dla straty bezwzględnej funkcja $g(a)=\E|Y-a|$ jest skończona
 i wypukła. Różnicę ilorazową
 $\bigl(|Y-a-h|-|Y-a|\bigr)/h$ dla $h>0$
 można ograniczyć co do modułu przez $1$.
@@ -349,14 +654,14 @@ $g'_-(a)\le0\le g'_+(a)$, co jest równoważne warunkom mediany.
 \end{proof}
 
 
-\begin{stwierdzenie}[Asymetryczna strata absolutna prowadzi do kwantyla]
+\begin{stwierdzenie}[Asymetryczna strata bezwzględna prowadzi do kwantyla]
 \label{prop:pinball-quantile}
 Niech $Y\in L^1$ będzie rzeczywistą zmienną losową, a $\tau\in(0,1)$.
 Dla decyzji $a\in\R$ określmy
 $L_\tau(Y,a)=\tau(Y-a)_++(1-\tau)(a-Y)_+$.
 Wtedy zbiór minimizatorów $a\mapsto\E L_\tau(Y,a)$
 składa się dokładnie z tych $a$, które spełniają
-$P(Y<a)\le\tau\le P(Y\le a)$.
+$\Prob(Y<a)\le\tau\le\Prob(Y\le a)$.
 \end{stwierdzenie}
 \begin{proof}
 Funkcja $g(a)=\E L_\tau(Y,a)$ jest skończona, ponieważ
@@ -372,8 +677,107 @@ wtedy, gdy $g'_-(a)\le0\le g'_+(a)$. Po podstawieniu obu
 pochodnych otrzymujemy wskazane nierówności dla dystrybuanty.
 \end{proof}
 
+\begin{twierdzenie}[Warunkowa średnia i warunkowy kwantyl jako reguły optymalne]
+\label{thm:rp4-04-conditional-optimal}
+Niech $Y$ będzie rzeczywistą zmienną losową,
+$X$ obserwacją o wartościach w przestrzeni
+mierzalnej $(\mathsf X,\calA)$.
+Dla $Y\in L^2$ reguła $a(X)=\E[Y\mid X]$
+minimalizuje oczekiwany błąd kwadratowy
+wśród mierzalnych reguł rzeczywistych.
+Dla $Y\in L^1$ i $\tau\in(0,1)$
+niech $K(x,\cdot)$ będzie regularnym
+rozkładem warunkowym $Y$ przy $X=x$.
+Reguła
+\[
+ q_\tau(x)=\inf\{r\in\mathbb Q:
+                                 K(x,(-\infty,r])\ge\tau\}
+\]
+jest mierzalna i minimalizuje
+oczekiwaną asymetryczną stratę bezwzględną
+$\E L_\tau(Y,a(X))$.
+Dla $\tau=1/2$ otrzymujemy medianę warunkową,
+która minimalizuje także $\E|Y-a(X)|$.
+\end{twierdzenie}
+\begin{proof}
+Dla kwadratowej straty i dowolnej
+reguły $a$ o skończonym ryzyku
+mamy $a(X)\in L^2$ przez nierówność
+$|a(X)|^2\le2|Y-a(X)|^2+2|Y|^2$.
+Zatem przez rozwinięcie kwadratu
+i warunkowanie względem $X$
+\[
+ \E[(Y-a(X))^2\mid X]=
+ \Var(Y\mid X)+(\E[Y\mid X]-a(X))^2.
+\]
+Przez warunkową nierówność Jensena
+$\E[Y\mid X]\in L^2$, więc jest
+dopuszczalnym działaniem o skończonym
+ryzyku i daje minimum. Reguły
+z nieskończonym ryzykiem nie mogą
+być lepsze. Wersję mierzalnej
+funkcji $a(x)$ można otrzymać
+z jądra warunkowego przez
+całkowanie $y$ (zastępcza
+wartość 0 na zbiorze, gdzie
+pierwszy moment jest nieskończony).
+
+Niech $Y\in L^1$. Jądro $K$ istnieje
+z twierdzenia o regularnym rozkładzie
+warunkowym
+(\atlasref{P1-16::thm:rp1-16-rcd}{tom I}),
+gdyż wartości $Y$ należą do standardowej
+przestrzeni borelowskiej $\R$.
+Zbiory obserwacji, dla których
+$\int_{\R}|y|\,K(x,\mathrm dy)<\infty$,
+mają pełne prawdopodobieństwo:
+wynika to z całkowalności $Y$
+i warunkowania.
+Dla każdego $x$ dystrybuanta
+$K(x,(-\infty,r])$ ma granice
+0 i 1, więc $q_\tau(x)$ jest skończony.
+Z ciągłości prawostronnej dystrybuanty
+i jej monotoniczności mamy
+\[
+ K(x,(-\infty,q_\tau(x)))\le\tau\le
+ K(x,(-\infty,q_\tau(x)]) .
+\]
+Istotnie dla każdego $u<q_\tau(x)$
+wybieramy wymierne $r$ z $u<r<q_\tau(x)$,
+zatem $K(x,(-\infty,u])\le K(x,(-\infty,r])<\tau$;
+przejście $u\uparrow q_\tau(x)$ daje
+lewą nierówność. Z definicji infimum
+istnieją wymierne $r_j\ge q_\tau(x)$
+zbieżne do niego i z dystrybuantą
+nie mniejszą niż $\tau$.
+Prawostronność daje prawą nierówność.
+Mierzalność kwantyla wynika z
+\[
+ \{x:q_\tau(x)<b\}
+ =\bigcup_{r\in\mathbb Q,\ r<b}
+     \{x:K(x,(-\infty,r])\ge\tau\},
+ \qquad b\in\R.
+\]
+Dla prawie wszystkich obserwacji
+$K(x,\cdot)$ ma skończony pierwszy
+moment, więc Stwierdzenie~\ref{prop:pinball-quantile}
+pokazuje, że $q_\tau(x)$ minimalizuje
+całkę straty względem tej miary.
+Względem prawa $X$ całkujemy
+punktowe nierówności ryzyka
+warunkowego, korzystając z
+własności regularnego rozkładu
+i twierdzenia Tonellego.
+Minimum jest skończone, bo działanie
+stałe 0 ma skończone ryzyko
+z całkowalności $Y$.
+Dla $\tau=1/2$ strata $L_\tau$ to
+połowa modułu błędu, więc otrzymujemy
+ostatni wniosek.
+\end{proof}
+
 \begin{przyklad}[Zapas magazynowy: koszt nadmiaru i niedoboru]
-Jeśli popyt $Y$ jest nieujemny, koszt każdej niezaspokojonej
+Jeśli popyt $Y$ jest nieujemny i całkowalny, koszt każdej niezaspokojonej
 jednostki wynosi $c_u>0$, a nadmiarowej $c_o>0$, oczekiwany koszt
 przy zamówieniu $a$ jest równy
 $c_u\E(Y-a)_++c_o\E(a-Y)_+$. Jest to dodatnia wielokrotność
@@ -405,7 +809,7 @@ Dobre oszacowanie w błędzie kwadratowym & MSE; porównanie obciążenia i wari
 Ochrona najgorszego przypadku & Minimax: $\inf_\delta\sup_\theta R(\theta,\delta)$ & Bywa konserwatywny w typowych sytuacjach\\
 Ważenie realistycznych scenariuszy & Średnie ryzyko przy jawnej $\pi$ & Wynik zależy od przyjętego rozkładu scenariuszy\\
 Wykrywanie groźnego zdarzenia & Strata asymetryczna; koszty FP i FN & Częstość bazowa i błędna kalibracja zmieniają decyzję\\
-Prognoza typowej wartości & Strata absolutna; mediana & Inny cel niż prognoza sumy i średniej\\
+Prognoza typowej wartości & Strata bezwzględna; mediana & Inny cel niż prognoza sumy i średniej\\
 Prognoza całkowitego kosztu & Strata kwadratowa lub odpowiednio dobrana ekonomiczna & Ekstremalne obserwacje mogą być istotne dla kosztu\\
 \bottomrule
 \end{tabular}
@@ -443,13 +847,13 @@ Ten kod pozwala przeprowadzić \emph{analizę wrażliwości}: należy
 zmieniać częstość bazową, czułość, swoistość i koszty, a następnie
 obserwować, kiedy optymalna decyzja ulega zmianie.
 
-\section{Zadanie łączące wiarygodność i teorię decyzji}
-\begin{zadanie}[Ta sama próba, różne kryteria]\label{zad:compare-likelihood-decision}
+\section{Przykład łączący wiarygodność i teorię decyzji}
+\begin{przyklad}[Ta sama próba, różne kryteria]\label{zad:compare-likelihood-decision}
 Niech $X\sim\operatorname{Bernoulli}(p)$, $p\in[0,1]$.
-Wyznacz MLE $p$ i porównaj jego ryzyko kwadratowe z regułą minimaksową
+Wyznaczymy MLE $p$ i porównamy jego ryzyko kwadratowe z regułą minimaksową
 z twierdzenia~\ref{thm:minimax-bernoulli-one} dla
 $p\in\{0,1/4,1/2,3/4,1\}$.
-\par\emph{Rozwiązanie.} MLE wynosi $\widehat p=X$.
+\par\emph{Obliczenia.} MLE wynosi $\widehat p=X$.
 Jego ryzyko to $p(1-p)$; wartości przy wymienionych parametrach to
 odpowiednio $0$, $3/16$, $1/4$, $3/16$, $0$.
 Dla reguły $\delta^*(X)=1/4+X/2$ ryzyko jest stale równe $1/16$.
@@ -458,7 +862,7 @@ $p=0$ albo $p=1$. MLE odpowiada na pytanie, który parametr
 maksymalizuje wiarygodność zaobserwowanego wyniku, a reguła
 minimaksowa na pytanie o najniższy możliwy największy koszt
 szacowania. Są to inne cele matematyczne.
-\end{zadanie}
+\end{przyklad}
 
 \paragraph{Zakończenie części wprowadzającej.}
 Rozdziały 1--4 rozdzielają cztery poziomy wnioskowania:
