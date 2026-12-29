@@ -1,6 +1,10 @@
 \chapter{Własności rozwiązań SDE, procesy Markowa i aproksymacje}
 \label{ch:sde-properties}
-\paragraph{Odsyłacze międzytomowe.} Estymację parametrów procesów zależnych i dobór modeli omawia tom IV, rozdziały~\ref{IV-ch:time-series} i~\ref{IV-ch:model-selection}.
+\providecommand{\atlasref}[2]{#2}
+\paragraph{Odsyłacze międzytomowe.}
+Estymację parametrów procesów zależnych i dobór modeli
+omawia tom IV, rozdziały o szeregach czasowych i doborze modeli
+\IfFileExists{probability_volume_iv.aux}{(rozdziały~\ref{IV-ch:time-series} i~\ref{IV-ch:model-selection})}{}.
 
 
 \section{Od równania do ewolucji prawdopodobieństwa}
@@ -88,44 +92,81 @@ Własność ta dotyczy \emph{całej przeszłości} zawartej
 w $\calF_s$, a nie tylko pojedynczej zmiennej $X_s$.
 \end{twierdzenie}
 \begin{proof}
-Ustalmy $s$ i rozważmy szum przesunięty
-$\widehat W_u=W_{s+u}-W_s$. Jest on procesem Wienera
-niezależnym od $\calF_s$. Na przedziale $[s,s+t]$
-proces $Z_u=X_{s+u}$ spełnia równanie
+Ustalmy $s$ i rozważmy proces
+$\widehat W_u=W_{s+u}-W_s$, $u\ge0$, względem
+filtracji $(\calF_{s+u})_{u\ge0}$.
+Jest to proces Wienera; cała jego trajektoria
+jest niezależna od $\calF_s$, ponieważ skończone
+wektory kolejnych przyrostów są od niej niezależne
+przez iterowane warunkowanie, a przeliczalne
+ewaluacje generują borelowskie $\sigma$-ciało
+przestrzeni ciągłych trajektorii na każdym horyzoncie.
+Z własności całki Itô po przesunięciu czasu
+$Z_u=X_{s+u}$ spełnia
 \[
-Z_u=X_s+\int_0^u b(Z_v)\,\dd v
-+\int_0^u\sigma(Z_v)\,\dd\widehat W_v.
+ Z_u=X_s+\int_0^u b(Z_v)\,\mathrm d\lambda_1(v)
+             +\int_0^u\sigma(Z_v)\,\dd\widehat W_v .
 \]
-Porównajmy go z iteracjami Picarda uruchomionymi
-w chwili $s$: $Z^{(0)}_u=X_s$ i
-$Z^{(n+1)}_u=X_s+\int_0^u b(Z_v^{(n)})\,\dd v
-+\int_0^u\sigma(Z_v^{(n)})\,\dd\widehat W_v$.
-Dla deterministycznego $x$ analogiczne iteracje
-zaczynają się w $x$ i korzystają wyłącznie z
-$\widehat W$. Dla dowolnej ograniczonej funkcji
-borelowskiej $f$ wartość warunkowa
-$\E[f(Z_t^{(n)})\mid\calF_s]$ zależy wyłącznie od
-$X_s$: w kroku indukcyjnym korzystamy z niezależności
-całego procesu $\widehat W$ od $\calF_s$ oraz z
-mierzalności iteracji względem $X_s$ i $\widehat W$.
-Dokładniej, dla skończenie wielu prostych przybliżeń
-całek Itô jest to zwykła własność warunkowania
-funkcji dwóch niezależnych zmiennych losowych;
-przejście do granicy w $L^2$ uzasadnia tę samą
-własność dla iteracji Picarda.
+Istotnie przesunięcie równań całkowych jest bezpośrednie
+dla prostych przewidywalnych funkcji podcałkowych
+(przy rozdrobnieniu zawierającym $s$), a izometria
+i aproksymacja przenoszą je na całki $L^2$.
+W przypadku lokalnym stosujemy zatrzymywanie.
 
-Z twierdzenia \ref{th:sde-global} iteracje zbiegają do
-$Z$ w $L^2(\Omega;C([0,t];\R^d))$.
-Dla ograniczonego ciągłego $f$ wynika stąd
-zbieżność $f(Z_t^{(n)})\to f(Z_t)$ w $L^1$.
-Odpowiednie prawa dla deterministycznego $x$
-zbiegać będą do $P_tf(x)$; zatem
-$\E[f(Z_t)\mid\calF_s]=P_tf(X_s)$.
-Przejście do ograniczonych funkcji borelowskich
-uzyskujemy przez klasę monotoniczną, używając
-lematu \ref{lem:sde-kernel} dla mierzalności
-prawej strony. Na końcu korzystamy z tower property:
-$P_{s+t}f(x)=\E[P_tf(X_s^x)]=P_s(P_tf)(x)$.
+Wybieramy $\calF_s$-mierzalne zmienne proste
+$\xi_n$ o skończonej liczbie wartości, zbieżne do
+$X_s$ w $L^2$: obcięcie i kwantyzacja dają taki ciąg,
+bo $X_s\in L^2$ dzięki oszacowaniu momentów.
+Piszemy $\xi_n=\sum_j x_{nj}\ind{A_{nj}}$,
+gdzie $A_{nj}\in\calF_s$ tworzą skończony podział.
+Dla każdego deterministycznego $x_{nj}$ budujemy
+silne rozwiązanie $Z^{x_{nj}}$ napędzane przez
+$\widehat W$, adaptowane do jego uzupełnionej,
+prawostronnie ciągłej filtracji naturalnej.
+Wartość $Z^{x_{nj}}_t$ jest niezależna od $\calF_s$:
+jest mierzalną funkcją trajektorii przesuniętego
+procesu z dokładnością do zbioru zerowego, a ta
+trajektoria jest niezależna od $\calF_s$.
+Zmiany na zbiorach zerowych nie wpływają na niezależność.
+
+Na $A_{nj}$ definiujemy $Z^{(n)}=Z^{x_{nj}}$.
+Jest to rozwiązanie przesuniętego równania z warunkiem
+początkowym $\xi_n$: zwykłą całkę ograniczamy do
+każdego zdarzenia $A_{nj}$, a całkę stochastyczną
+przez lemat~\ref{lem:rp3-03-pullout} (tu zdarzenie
+znane w chwili zerowej przesuniętej filtracji).
+Jednoznaczność i stabilność z poprzedniego rozdziału
+dają
+\[
+ \E\sup_{u\le t}\norm{Z^{(n)}_u-Z_u}^2
+ \le C(t,L)\E\norm{\xi_n-X_s}^2\longrightarrow0.
+\]
+Dla dowolnej ograniczonej borelowskiej $f$
+i skończonego $n$ niezależność daje dokładnie
+\[
+ \E[f(Z_t^{(n)})\mid\calF_s]
+ =\sum_j\ind{A_{nj}}\E[f(Z_t^{x_{nj}})]
+ =P_tf(\xi_n).
+\]
+Jeśli $f$ jest ograniczona i ciągła, lewa strona
+zbiega w $L^1$ do $\E[f(Z_t)\mid\calF_s]$,
+bo zbieżność według prawdopodobieństwa oraz ograniczenie
+dają zbieżność $L^1$ i warunkowanie jest kontrakcją.
+Prawa strona zbiega w $L^1$ do $P_tf(X_s)$
+z lematu~\ref{lem:sde-kernel} oraz zbieżności $\xi_n$.
+Otrzymujemy tezę bez zakładania jednej wersji funkcjonału
+rozwiązania obowiązującej dla wszystkich punktów startowych.
+
+Dla funkcji borelowskich rozpatrujemy klasę ograniczonych
+$f$, dla których zachodzi równość. Zawiera ona
+ograniczone funkcje ciągłe, jest liniowa i zamknięta
+na wspólnie ograniczone granice monotoniczne
+przez własności warunkowej wartości oczekiwanej,
+zwykłą zbieżność zmajoryzowaną w jądrze i jego
+mierzalność. Twierdzenie o klasie monotonicznej
+daje wszystkie ograniczone funkcje borelowskie.
+Na końcu dla deterministycznego $x$ własność wieży
+daje $P_{s+t}f(x)=\E[P_tf(X_s^x)]=P_s(P_tf)(x)$.
 \end{proof}
 
 \begin{twierdzenie}[Mocna własność Markowa]
@@ -142,17 +183,25 @@ ograniczonej funkcji borelowskiej $f$ zachodzi
 \end{twierdzenie}
 \begin{proof}
 Najpierw niech $\tau$ przyjmuje skończenie wiele
-wartości $s_1,\ldots,s_N$. Mnożąc
-\eqref{eq:sde-markov} przez wskaźnik
-$\ind{\{\tau=s_k\}}\in\calF_{s_k}$ i sumując,
-otrzymujemy warunkową równość dla $\tau$.
+wartości $s_1,\ldots,s_N$. Dla $A\in\calF_\tau$ mamy
+$A\cap\{\tau=s_k\}\in\calF_{s_k}$.
+Mnożąc \eqref{eq:sde-markov} przez wskaźnik tego
+zdarzenia, biorąc wartości oczekiwane i sumując,
+otrzymujemy
+$\E[\ind A f(X_{\tau+t})]=\E[\ind A P_tf(X_\tau)]$.
+Prawa strona jest całką $\calF_\tau$-mierzalnej
+zmiennej, ponieważ $X_\tau$ jest mierzalne względem
+$\calF_\tau$ na mocy adaptacji i ciągłości trajektorii.
+To dowodzi warunkowej równości.
 
 Następnie niech $\tau\le R$ prawie na pewno.
 Przybliżamy ją z góry czasami
 $\tau_n=2^{-n}\lceil2^n\tau\rceil$,
-które są czasami zatrzymania dla filtracji
-prawostronnie ciągłej, przyjmują skończenie wiele
-wartości i spełniają $\tau_n\downarrow\tau$.
+które są czasami zatrzymania: dla ustalonego $u$
+zdarzenie $\{\tau_n\le u\}$ jest równe
+$\{\tau\le 2^{-n}\lfloor 2^nu\rfloor\}\in\calF_u$.
+Przyjmują skończenie wiele wartości i spełniają
+$\tau_n\downarrow\tau$ przez zagnieżdżenie siatek.
 Dla $A\in\calF_\tau$ mamy $A\in\calF_{\tau_n}$,
 zatem
 \[
@@ -165,14 +214,43 @@ i zbieżność zdominowana pozwalają przejść do granicy,
 dając identyczną równość z $\tau$.
 Dla ograniczonej funkcji borelowskiej $f$ stosujemy
 ponownie twierdzenie o klasie monotonicznej.
-Ograniczenie $\tau\le R$ usuwamy przez zastosowanie
-wyniku do $\tau\wedge R$ i przejście $R\to\infty$;
-na zdarzeniu $\{\tau\le R\}$ odpowiednie tożsamości
-pokrywają się, zaś $\Prob(\tau>R)\to0$.
+Ograniczenie $\tau\le R$ usuwamy dla każdego
+$A\in\calF_\tau$, stosując wynik do $\tau\wedge R$
+na zdarzeniu $A_R=A\cap\{\tau\le R\}$.
+Mamy $A_R\in\calF_{\tau\wedge R}$:
+dla $u<R$ przecięcie z $\{\tau\wedge R\le u\}$
+jest $A\cap\{\tau\le u\}$, a dla $u\ge R$
+jest $A\cap\{\tau\le R\}\in\calF_R\subset\calF_u$.
+Wobec tego
+$\E[\ind{A_R}f(X_{\tau+t})]=\E[\ind{A_R}P_tf(X_\tau)]$.
+Ponieważ $\tau<\infty$ prawie na pewno i $f$ jest
+ograniczona, przechodzimy w tej identyczności do
+granicy $R\to\infty$ przez zbieżność zmajoryzowaną.
+\end{proof}
+
+\begin{wniosek}[Własności Markowa bez początkowych momentów]
+Własność Markowa i mocna własność Markowa zachodzą
+również dla dowolnego skończonego prawie na pewno
+stanu początkowego $X_0$, mierzalnego względem $\calF_0$.
+\end{wniosek}
+\begin{proof}
+Dzielimy przestrzeń na $\calF_0$-zdarzenia
+$A_n=\{n-1\le\norm{X_0}<n\}$.
+Z wniosku~\ref{cor:rp3-05-arbitrary-initial}
+rozwiązanie $X$ jest zgodne na $A_n$ z rozwiązaniem
+dla ograniczonego początkowego $X_0\ind{A_n}$,
+przy tym samym $W$. Dla każdego ustalonego $s$,
+a także dla skończonego czasu zatrzymania $\tau$,
+zdarzenie $A_n$ należy do odpowiedniego $\sigma$-ciała
+informacji. Mnożymy udowodnione warunkowe
+identyczności dla rozwiązania z ograniczonym
+startem przez $\ind{A_n}$ i sumujemy po $n$.
+Ograniczoność $f$ i przeliczalny rozłączny podział
+zapewniają przejście do granicy w $L^1$.
 \end{proof}
 
 \begin{przyklad}[Co proces Markowa naprawdę „pamięta”?]
-Dla procesu Ornsteina--Uhlenbecka z zadania
+Dla procesu Ornsteina--Uhlenbecka z przykładu
 \ref{zad:ou}, przy ustalonych $s,t\ge0$,
 \[
 \E[X_{s+t}\mid\calF_s]
@@ -188,6 +266,95 @@ wzorów po ustaleniu $X_s$. Nie jest to jednak
 niezależność kolejnych wartości procesu.
 \end{przyklad}
 
+\begin{twierdzenie}[Własność Fellera półgrupy dyfuzji]
+\label{thm:rp3-06-feller}
+Przy założeniach \eqref{eq:timehom-sde}
+operatory $P_t$ odwzorowują $C_0(\R^d)$ w siebie,
+są dodatnimi kontrakcjami i tworzą silnie ciągłą
+półgrupę:
+$\norm{P_tf-f}_\infty\to0$ dla każdego
+$f\in C_0(\R^d)$ przy $t\downarrow0$.
+\end{twierdzenie}
+\begin{proof}
+Dodatniość i kontrakcja wynikają wprost z wartości
+oczekiwanej, a własność półgrupowa z
+twierdzenia~\ref{th:sde-markov}.
+Ciągłość $P_tf$ dla ograniczonej ciągłej $f$
+wykazano w lemacie~\ref{lem:sde-kernel}.
+Musimy jednak dodatkowo sprawdzić zanik w nieskończoności
+oraz silną ciągłość w normie supremum.
+
+Połóżmy $g(x)=(1+\norm x^2)^{-1}$.
+Dla $r=\norm x$ mamy
+$\nabla g(x)=-2x/(1+r^2)^2$ i
+$D^2g(x)=-2I_d/(1+r^2)^2+8xx^{\mathsf T}/(1+r^2)^3$.
+Stąd
+$\norm{\nabla g(x)}\le2r/(1+r^2)^2$,
+$\norm{D^2g(x)}_{\rm op}\le10/(1+r^2)^2$.
+Liniowy wzrost współczynników daje dla pewnej
+stałej $C\ge0$, niezależnej od $x$,
+\[
+ |b(x)\cdot\nabla g(x)|
+ +\tfrac12\left|\sum_{k=1}^m
+    (\sigma_{\cdot k}(x))^{\mathsf T}
+    D^2g(x)\sigma_{\cdot k}(x)\right|
+ \le Cg(x).
+\]
+Istotnie pierwszy wyraz jest ograniczony przez
+stałą razy $(1+r)r/(1+r^2)^2$, a drugi przez
+$5\norm{\sigma(x)}_{\mathrm F}^2/(1+r^2)^2$.
+Ponadto $\norm{\nabla g(x)\sigma(x)}$ jest globalnie
+ograniczona. Wzór Itô dla $g(X_t^x)$ ma więc
+kwadratowo całkowalną część martyngałową na każdym
+skończonym horyzoncie. Biorąc oczekiwania, dostajemy
+$\E g(X_t^x)\le g(x)+C\int_0^t\E g(X_s^x)\,
+\mathrm d\lambda_1(s)$.
+Ciągłość tej średniej wynika z ciągłości trajektorii
+i ograniczoności $g$. Nierówność Gronwalla daje
+$\E g(X_t^x)\le e^{Ct}g(x)$.
+W szczególności dla $R>0$ i $0\le t\le T$
+\[
+ \Prob(\norm{X_t^x}\le R)
+ \le (1+R^2)e^{CT}g(x)\longrightarrow0
+ \quad (\norm x\to\infty),
+\]
+jednostajnie w tym horyzoncie.
+
+Jeżeli $f\in C_0$, dla dowolnego $\varepsilon>0$
+wybierzmy $R$, tak że $|f(y)|\le\varepsilon$
+poza kulą promienia $R$. Wtedy
+$|P_tf(x)|\le\varepsilon+\norm f_\infty
+\Prob(\norm{X_t^x}\le R)$.
+Poprzednie oszacowanie dowodzi zaniku $P_tf$
+przy nieskończoności, jednostajnie po $t\le T$.
+W szczególności poza odpowiednio dużą kulą
+różnica $|P_tf(x)-f(x)|$ jest jednostajnie mała.
+
+Na ustalonej kuli $\norm{x}\le R'$ oszacowanie
+momentów z twierdzenia~\ref{th:sde-global}
+daje wspólne ograniczenie
+$\E\sup_{u\le T}\norm{X_u^x}^2\le C_{R',T}$.
+Z równania oraz lematu~\ref{lem:sde-sup} wynika
+$\E\sup_{u\le t}\norm{X_u^x-x}^2\le C'_{R',T}t$.
+Funkcja $f\in C_0$ jest jednostajnie ciągła
+na $\R^d$ (ciągłość na dużym kompakcie i zanik poza nim).
+Dla $\delta>0$ mamy
+$|P_tf(x)-f(x)|\le\omega_f(\delta)
++2\norm f_\infty\Prob(\norm{X_t^x-x}>\delta)$.
+Nierówność Markowa daje zbieżność do zera jednostajnie
+po $\norm{x}\le R'$, najpierw $t\downarrow0$, potem
+$\delta\downarrow0$. Wraz z kontrolą poza kulą
+dowodzi to silnej ciągłości.
+\end{proof}
+
+Powyższe półgrupy są zatem szczególną klasą półgrup
+Fellera z tomu II
+(\atlasref{P2-19::ch:feller-processes}{procesy Fellera i generatory}).
+Nie twierdzimy, że każda dyfuzja Lipschitzowska
+ma silną własność Fellera: np. gdy $b=\sigma=0$,
+$P_t$ jest odwzorowaniem identyczności, które nie
+wygładza nieciągłych funkcji borelowskich.
+
 \section{Generator dyfuzji i wzór Dynkina}
 \begin{definicja}[Operator generatora]
 Dla funkcji $f\in C_c^2(\R^d)$ określamy
@@ -200,7 +367,7 @@ Lf(x)=\sum_{i=1}^d b_i(x)\partial_i f(x)
 Operator $L$ nazywamy \emph{generatorem różniczkowym}
 dyfuzji. Nie zakładamy w tej definicji, że funkcja
 $f$ leży już w dziedzinie generatora silnej półgrupy
-w przestrzeni funkcji ograniczonych.
+w przestrzeni $C_0(\R^d)$; wykażemy to poniżej.
 \end{definicja}
 
 \begin{twierdzenie}[Wzór Dynkina w skończonym horyzoncie]
@@ -261,6 +428,27 @@ $\E Lf(X_s^x)\to Lf(x)$.
 $Lf(x)$, co dowodzi tezy.
 \end{proof}
 
+\begin{wniosek}[Dziedzina generatora półgrupy na $C_0$]
+Niech $A$ będzie generatorem silnie ciągłej półgrupy
+z twierdzenia~\ref{thm:rp3-06-feller}, w normie $C_0$.
+Wówczas $C_c^2(\R^d)\subset D(A)$ i $Af=Lf$
+dla $f\in C_c^2(\R^d)$.
+\end{wniosek}
+\begin{proof}
+Dla $f\in C_c^2$ funkcja $Lf$ jest ciągła o zwartym
+nośniku, a z identyczności Dynkina po wzięciu oczekiwań
+mamy punktowo
+$P_tf-f=\int_0^t P_sLf\,\mathrm d\lambda_1(s)$.
+Silna ciągłość dla $Lf\in C_0$ daje
+\[
+ \left\|\frac{P_tf-f}{t}-Lf\right\|_\infty
+ \le\sup_{s\le t}\norm{P_sLf-Lf}_\infty
+ \longrightarrow0 .
+\]
+To dokładnie warunek dziedziny generatora silnego
+w przestrzeni $C_0$ i żądana wartość.
+\end{proof}
+
 \begin{uwaga}[Co mierzy generator?]
 Dla bardzo małego $h>0$ mamy w przybliżeniu
 $\E[f(X_{t+h})\mid X_t=x]-f(x)\approx hLf(x)$.
@@ -272,14 +460,14 @@ będzie rozwijany w rozdziałach o półgrupach i
 wzorze Feynmana--Kaca.
 \end{uwaga}
 
-\begin{zadanie}[Wyjście dyfuzji z przedziału: generator i warunek brzegowy]
+\begin{przyklad}[Wyjście dyfuzji z przedziału: generator i warunek brzegowy]
 \label{zad:exit-drift}
 Niech $a>0$, $\mu\in\R$, $\sigma_0>0$ i niech
 $X_t=x+\mu t+\sigma_0W_t$, gdzie $x\in(0,a)$.
-Dla $\tau=\inf\{t\ge0:X_t\notin(0,a)\}$ obliczyć
+Dla $\tau=\inf\{t\ge0:X_t\notin(0,a)\}$ obliczymy
 $\Prob_x(X_\tau=a)$.
 
-\emph{Rozwiązanie.} W pierwszym kroku dowodzimy, że
+\emph{Obliczenia.} W pierwszym kroku dowodzimy, że
 $\tau<\infty$ prawie na pewno. Ustalmy $\delta>0$.
 Niezależnie od położenia procesu w $(0,a)$ na początku
 przedziału długości $\delta$, zdarzenie
@@ -306,7 +494,10 @@ u(x)=\frac{1-\exp(-2\mu x/\sigma_0^2)}
 Dla $\mu=0$ równanie $u''=0$ daje $u(x)=x/a$.
 
 Aby wykazać, że to rzeczywiście szukane prawdopodobieństwo,
-stosujemy wzór Itô do $u(X_{t\wedge\tau})$.
+stosujemy wzór Itô do $u(X_{t\wedge\tau})$:
+podane jawne wzory na $u$ przedłużają się jako
+funkcje $C^2$ na całą prostą, więc hipotezy wzoru
+Itô są spełnione.
 Ponieważ $Lu=0$ przed wyjściem, jest to lokalny
 martyngał. Jest on jednak ograniczony przez $1$,
 więc jest prawdziwym martyngałem i
@@ -317,7 +508,7 @@ $u(x)=\E_xu(X_\tau)=\Prob_x(X_\tau=a)$.
 Nie wyciągamy zatem wyniku z samego formalnego rozwiązania
 równania różniczkowego: wskazaliśmy, dlaczego jego
 rozwiązanie przedstawia prawdopodobieństwo zdarzenia.
-\end{zadanie}
+\end{przyklad}
 
 \section{Równanie w przód: rozkład prawdopodobieństwa jako rozwiązanie słabe}
 \begin{twierdzenie}[Słabe równanie Fokkera--Plancka]
@@ -333,11 +524,12 @@ $f\in C_c^2(\R^d)$
 \tag{6.9}\label{eq:fp-weak}
 \]
 Jeśli ponadto dla $t>0$ rozkład $\mu_t$ ma gęstość
-$\rho(t,\cdot)$, funkcja $\rho$ jest klasy $C^1$
-w zmiennej $t$, a funkcje $b_i\rho$ i $a_{ij}\rho$
-mają ciągłe pochodne przestrzenne odpowiednio rzędu
-pierwszego i drugiego, przy lokalnej całkowalności
-umożliwiającej różniczkowanie całek funkcji testowych,
+$\rho(t,\cdot)$, a funkcje $\rho$, $\partial_t\rho$,
+$\partial_i(b_i\rho)$ i $\partial_{ij}(a_{ij}\rho)$
+istnieją i są wspólnie ciągłe na $(0,\infty)\times\R^d$
+(przy odpowiednich ciągłych pochodnych przestrzennych
+pierwszego rzędu $b_i\rho$ i do drugiego rzędu
+$a_{ij}\rho$),
 to $\rho$ spełnia klasycznie równanie
 \[
 \partial_t\rho
@@ -359,12 +551,25 @@ oczekiwanych jako całek względem rozkładów $\mu_s$.
 W przypadku istnienia regularnej gęstości podstawiamy
 $\dd\mu_s(x)=\rho(s,x)\,\dd\lambda_d(x)$.
 Dla każdej funkcji testowej o zwartym nośniku możemy
-różniczkować lewą stronę względem czasu (na dowolnym
-zwartym podprzedziale dodatnich chwil). Po scałkowaniu
+różniczkować lewą stronę względem czasu: na
+zwartym podprzedziale dodatnich chwil razy zwarty
+nośnik $f$ ciągła pochodna $\partial_t\rho$
+ma wspólne skończone ograniczenie. Zbieżność
+zmajoryzowana ilorazów różnicowych uzasadnia
+przejście pochodnej pod całkę. Prawa strona po
+zróżniczkowaniu daje $\int_{\R^d}Lf(x)\rho(t,x)\,
+\mathrm d\lambda_d(x)$, ponieważ ciągłość trajektorii
+i ograniczoność $Lf$ zapewniają ciągłość średniej. Po scałkowaniu
 przez części w przestrzeni dostajemy
-$\int_{\R^d} f\,\partial_t\rho\,\dd\lambda_d(x)
-=\int_{\R^d} f[-\partial_i(b_i\rho)+\frac12\partial_{ij}(a_{ij}\rho)]
-\,\dd\lambda_d(x)$ (z sumowaniem po indeksach).
+\[
+ \begin{aligned}
+ \int_{\R^d} f(x)\partial_t\rho(t,x)\,\dd\lambda_d(x)
+  =\int_{\R^d} f(x)
+ \left[-\sum_i\partial_i(b_i\rho)(t,x)
+ +\tfrac12\sum_{i,j}\partial_{ij}(a_{ij}\rho)(t,x)\right]
+ \,\dd\lambda_d(x).
+ \end{aligned}
+\]
 Wszystkie te funkcje są ciągłe na rozpatrywanym obszarze.
 Lemat podstawowy rachunku wariacyjnego, stosowany do
 $C_c^\infty(\R^d)$, utożsamia ich wartości punktowo.
@@ -372,11 +577,11 @@ To uzasadnia postać klasyczną \eqref{eq:fp-formal},
 a nie tylko jej zapis formalny.
 \end{proof}
 
-\begin{zadanie}[Ruch Browna i równanie ciepła]
-Niech $X_t=x+W_t$ w $\R^d$. Wykazać, że jego gęstość
+\begin{przyklad}[Ruch Browna i równanie ciepła]
+Niech $X_t=x+W_t$ w $\R^d$. Wykażemy, że jego gęstość
 spełnia równanie ciepła z generatorem $\tfrac12\Delta$.
 
-\emph{Rozwiązanie.} Tutaj $b=0$, $\sigma=I_d$,
+\emph{Obliczenia.} Tutaj $b=0$, $\sigma=I_d$,
 a więc $Lf=\tfrac12\Delta f$. Dla $t>0$ gęstość
 \[
 p_t(x,y)=\frac1{(2\pi t)^{d/2}}
@@ -387,20 +592,20 @@ bezpośrednie różniczkowanie daje
 $\partial_t p_t=p_t(-d/(2t)+\norm{y-x}^2/(2t^2))$
 oraz
 $\Delta_y p_t=p_t(-d/t+\norm{y-x}^2/t^2)$.
-Tożsamość jest zatem sprawdzona wprost.
+Identyczność jest zatem sprawdzona wprost.
 Co ważne, w chwili $t=0$ prawo procesu jest miarą
 Diraca $\delta_x$, nie zwykłą funkcją-gęstością.
 Stąd naturalne jest słabe sformułowanie
 \eqref{eq:fp-weak}.
-\end{zadanie}
+\end{przyklad}
 
-\begin{zadanie}[Rozkład stacjonarny procesu Ornsteina--Uhlenbecka]
-Niech $X$ spełnia równanie z zadania \ref{zad:ou}
+\begin{przyklad}[Rozkład stacjonarny procesu Ornsteina--Uhlenbecka]
+Niech $X$ spełnia równanie z przykładu \ref{zad:ou}
 ze stałymi $\theta,\eta>0$ i $m\in\R$.
-Znaleźć rozkład niezmienniczy i sprawdzić jego
+Wyznaczymy rozkład niezmienniczy i sprawdzimy jego
 niezmienniczość.
 
-\emph{Rozwiązanie.} Z \eqref{eq:ou-solution}
+\emph{Obliczenia.} Z \eqref{eq:ou-solution}
 wynika, że dla deterministycznego $X_0=x$ rozkład
 $X_t$ jest normalny o średniej
 $m+(x-m)e^{-\theta t}$ i wariancji
@@ -418,11 +623,19 @@ wynosi $m$ i wariancja
 =\frac{\eta^2}{2\theta}.
 \]
 Stąd $\Law(X_t)=\pi$ dla każdego $t\ge0$.
-To sprawdza niezmienniczość. Zbieżność rozkładów
-przy deterministycznym punkcie startowym, otrzymana
-w poprzednim rozdziale, wyjaśnia fizyczną intuicję
-powrotu do równowagi.
-\end{zadanie}
+To sprawdza niezmienniczość. Jest to również
+jedyny rozkład niezmienniczy. Istotnie dla dowolnego
+skończonego prawie na pewno $X_0$ niezależnego od
+Wienera jawny wzór rozwiązania nadal obowiązuje
+(wynik o dowolnym stanie początkowym z rozdziału 5).
+Mamy $e^{-\theta t}(X_0-m)\to0$ prawie na pewno,
+a niezależna całka gaussowska ma wariancję dążącą
+do $\eta^2/(2\theta)$. Z twierdzenia Slutsky'ego
+$X_t$ zbiega według rozkładu do $\pi$. Jeżeli początkowe
+prawo jest niezmiennicze, to całe prawo $X_t$ jest
+od niego niezależne czasowo, więc musi być równe
+tej jedynej granicy.
+\end{przyklad}
 
 \section{Porównywanie rozwiązań w jednym wymiarze}
 \begin{twierdzenie}[Zasada porównania]
@@ -450,7 +663,11 @@ przy $z\le0$ oraz $g(z)=1$ przy $z\ge1$.
 Istnieje stała $C_g<\infty$ taka, że
 $0\le g'(z)\le C_g\ind{\{0<z<1\}}$.
 Dla $\varepsilon>0$ określmy
-$\psi_\varepsilon(z)=\int_0^{z^+}g(u/\varepsilon)\,\dd u$.
+$\psi_\varepsilon(z)=\int_0^{z^+}g(u/\varepsilon)\,\mathrm d\lambda_1(u)$.
+Taki $g$ można uzyskać całkując od $0$ do $z$
+nieujemną gładką funkcję o nośniku zwartym w $(0,1)$
+i całce równej $1$ (dla $z\le0$ bierzemy zero,
+dla $z\ge1$ jedynkę).
 Jest to funkcja klasy $C^2$, wypukła, spełniająca
 \[
 0\le\psi_\varepsilon'(z)\le\ind{\{z>0\}},\quad
@@ -494,6 +711,9 @@ $\E\psi_\varepsilon(D_t)
 Ponieważ $0\le D_t^+-\psi_\varepsilon(D_t)\le\varepsilon$,
 po przejściu $\varepsilon\downarrow0$ mamy
 $\E D_t^+\le L\int_0^t\E D_s^+\,\mathrm d\lambda_1(s)$.
+Funkcja $t\mapsto\E D_t^+$ jest ciągła, ponieważ
+trajektorie są ciągłe i supremum modułu różnicy
+jest całkowalne z oszacowania momentów.
 Lemat Gronwalla daje $\E D_t^+=0$ dla każdego $t$.
 Na przeliczalnym zbiorze gęstym i dzięki ciągłości
 trajektorii otrzymujemy żądaną nierówność
@@ -503,8 +723,13 @@ jednocześnie dla wszystkich chwil.
 \begin{uwaga}
 Kluczowym założeniem jest \emph{wspólny} współczynnik
 dyfuzji $\sigma$, a nie tylko porządek dryfów.
-Jeśli różne szumy działają na oba procesy, nawet
-początkowy porządek nie musi się utrzymać.
+Jeśli różne współczynniki dyfuzji działają na oba procesy,
+nawet początkowy porządek nie musi się utrzymać.
+Dla przykładu $X_t=W_t$, $Y_t=0$, $X_0=Y_0=0$,
+oba dryfy są zerowe i oba procesy napędzane tym samym
+$W$, ale dyfuzje wynoszą odpowiednio $1$ i $0$.
+Dla $t>0$ mamy $\Prob(X_t>Y_t)=1/2$.
+Nie można zatem opuścić wspólności dyfuzji.
 \end{uwaga}
 
 \section{Metoda Eulera--Maruyamy: pierwszy schemat numeryczny}
@@ -522,8 +747,23 @@ $\bar X_0=X_0$ oraz
 Ciągły interpolant \emph{stochastyczny} definiujemy
 przez $X_t^h=X_0+\int_0^t b(\eta_h(s),X^h_{\eta_h(s)})\,\mathrm d\lambda_1(s)
 +\int_0^t\sigma(\eta_h(s),X^h_{\eta_h(s)})\,\dd W_s$,
-gdzie $\eta_h(s)=t_k$ dla $s\in[t_k,t_{k+1})$.
+gdzie $\eta_h(s)=t_k$ dla $s\in(t_k,t_{k+1}]$
+i $\eta_h(0)=0$. Wartości w samych węzłach poza zerem
+wybrano zgodnie z konwencją przewidywalnych procesów
+prostych; różnica od konwencji lewostronnie domkniętych
+jest produktowo niemal wszędzie zerowa.
 W punktach siatki $X_{t_k}^h=\bar X_k$.
+Dla $t\in[t_k,t_{k+1}]$ interpolant jest jawnie równy
+\[
+ \bar X_k+b(t_k,\bar X_k)(t-t_k)
+      +\sigma(t_k,\bar X_k)(W_t-W_{t_k}).
+\]
+Indukcyjnie $\bar X_k$ jest $\calF_{t_k}$-mierzalna,
+więc funkcje podcałkowe są przewidywalne. Przy
+warunku liniowego wzrostu i $X_0\in L^2$ każdy
+węzeł ma skończony drugi moment z niezależności
+przyszłego przyrostu, a skończony podział i nierówność
+Dooba zapewniają całkowalność kwadratu supremum interpolantu.
 \end{definicja}
 
 \begin{uwaga}[Dwa rodzaje błędu]
@@ -535,8 +775,9 @@ Poniżej dowodzimy wyłącznie oszacowania silnego;
 błędy słabe wymagają odrębnych założeń i analizy.
 \end{uwaga}
 
-\noindent Interaktywny wykres porównania schematu Eulera--Maruyamy z rozwiązaniem dokładnym geometrycznego ruchu Browna:
-\texttt{rp3\_euler\_maruyama.html}.
+\noindent Interaktywny wykres aproksymacji geometrycznego ruchu Browna
+(Euler--Maruyama oraz ilustracyjne porównanie z metodą Milsteina):\par
+\noindent\texttt{rp3\_euler\_maruyama.html}.
 
 \begin{twierdzenie}[Silna zbieżność metody Eulera--Maruyamy]
 \label{th:em-rate}
@@ -552,7 +793,11 @@ i $x\in\R^d$
 \le K(1+\norm{x})|t-s|^{1/2}.
 \tag{6.12}\label{eq:time-holder}
 \]
-Wówczas dla pewnej stałej $C=C(T,L,K,\E\norm{X_0}^2)$,
+Niech $K_0$ oznacza wspólne ograniczenie
+$\norm{b(t,0)}+\norm{\sigma(t,0)}_{\mathrm F}$
+z twierdzenia~\ref{th:sde-global}.
+Wówczas dla pewnej stałej
+$C=C(T,L,K,K_0,\E\norm{X_0}^2)$,
 niezależnej od $N$,
 \[
 \E\sup_{t\le T}\norm{X_t-X_t^h}^2\le Ch.
@@ -563,8 +808,11 @@ $\|\sup_{t\le T}\norm{X_t-X_t^h}\|_{L^2}$.
 \end{twierdzenie}
 \begin{proof}
 \emph{Krok 1: jednostajne ograniczenie momentów schematu.}
-Z definicji interpolantu, liniowego wzrostu
-współczynników i lematu \ref{lem:sde-sup} otrzymujemy
+Niech $K_1$ będzie stałą liniowego wzrostu wynikającą
+z $L,K_0$. Każdy interpolant ma skończone
+$\E\sup_{t\le T}\norm{X_t^h}^2$ z poprzedniej definicji.
+Z nierówności dla kwadratu normy sumy dwóch wektorów,
+liniowego wzrostu i lematu~\ref{lem:sde-sup} otrzymujemy
 \[
 \E\sup_{r\le t}\norm{X_r^h}^2
 \le C_0(1+\E\norm{X_0}^2)
@@ -573,6 +821,11 @@ współczynników i lematu \ref{lem:sde-sup} otrzymujemy
 Ponieważ $\eta_h(s)\le s$, ostatnia wartość
 oczekiwana jest nie większa niż
 $\E\sup_{u\le s}\norm{X_u^h}^2$.
+Stałe $C_0,C_1$ można wybrać jako
+$2+2(2T+8)K_1 T$ oraz $2(2T+8)K_1$;
+nie zależą od $h$.
+Z ciągłości trajektorii i całkowalności supremum
+funkcja pod gronwallowskim oszacowaniem jest ciągła.
 Z lematu Gronwalla
 \[
 \sup_{N\ge1}\E\sup_{t\le T}\norm{X_t^h}^2<\infty.
@@ -580,8 +833,9 @@ Z lematu Gronwalla
 \]
 
 \emph{Krok 2: przyrost wewnątrz pojedynczego kroku.}
-Dla $s\in[t_k,t_{k+1})$, warunkując względem
-$\calF_{t_k}$ i korzystając z izometrii,
+Dla $s\in(t_k,t_{k+1}]$, warunkując względem
+$\calF_{t_k}$ i korzystając z jawnej formuły interpolantu
+oraz niezależności przyrostu Wienerowskiego,
 otrzymujemy
 \[
 \begin{split}
@@ -609,8 +863,16 @@ rozkładamy różnice współczynników na trzy składniki:
 \end{split}
 \]
 i analogiczną nierówność dla macierzy $\sigma$.
-Po podniesieniu do kwadratu, scałkowaniu i
-wykorzystaniu kroków 1--2 otrzymujemy
+Z nierówności $(a+b+c)^2\le3(a^2+b^2+c^2)$
+suma kwadratów różnic współczynników jest ograniczona
+przez
+\[
+ 6L^2\norm{e_s}^2+
+ 6L^2\norm{X_s^h-X_{\eta_h(s)}^h}^2+
+ 6K^2(1+\norm{X_{\eta_h(s)}^h})^2h.
+\]
+Wstawiając do lematu~\ref{lem:sde-sup} i korzystając
+z kroków 1--2 oraz $(1+r)^2\le2(1+r^2)$ otrzymujemy
 \[
 \E\sup_{r\le t}\norm{e_r}^2
 \le C_3\int_0^t\E\sup_{u\le s}\norm{e_u}^2\,\mathrm d\lambda_1(s)
@@ -621,12 +883,12 @@ Oszacowanie jest jednostajne na całym przedziale,
 a nie tylko w punktach siatki.
 \end{proof}
 
-\begin{zadanie}[Schemat Eulera dla procesu Ornsteina--Uhlenbecka]
+\begin{przyklad}[Schemat Eulera dla procesu Ornsteina--Uhlenbecka]
 Dla równania $\dd X_t=\theta(m-X_t)\,\dd t+\eta\,\dd W_t$
-z deterministycznym $X_0=x_0$ wyznaczyć rekurencję
+z deterministycznym $X_0=x_0$ wyznaczymy rekurencję
 Eulera, jej średnią i wariancję po $k$ krokach.
 
-\emph{Rozwiązanie.} Ze wzoru \eqref{eq:em}
+\emph{Obliczenia.} Ze wzoru \eqref{eq:em}
 \[
 \bar X_{k+1}=(1-\theta h)\bar X_k+\theta hm
 +\eta\Delta_kW.
@@ -647,9 +909,11 @@ stacjonarnej $\eta^2/(2\theta)$.
 To pokazuje, dlaczego dyskretyzacja może zmieniać
 własności długoczasowe, nawet gdy zbiega na każdym
 ustalonym przedziale wraz z $h\downarrow0$.
-\end{zadanie}
+\end{przyklad}
 
 \begin{center}
+\begin{minipage}{0.95\linewidth}
+\centering
 \begin{tikzpicture}[>=Latex,x=1cm,y=.7cm]
 \draw[->] (0,0)--(10,0) node[right] {$t$};
 \draw[->] (0,-.3)--(0,3) node[above] {$X_t$};
@@ -666,9 +930,71 @@ ustalonym przedziale wraz z $h\downarrow0$.
 {przybliżenie na siatce};
 \end{tikzpicture}
 \par\smallskip\small Ilustracja idei dyskretyzacji; nie przedstawia obliczonej próbki konkretnego SDE.
+\end{minipage}
 \end{center}
 
 \section{Kryterium nieeksplozji poza przypadkiem liniowego wzrostu}
+\begin{twierdzenie}[Kryterium Lapunowa dla braku eksplozji]
+\label{thm:rp3-06-lyapunov}
+Niech $b(t,x),\sigma(t,x)$ spełniają na każdym
+skończonym horyzoncie warunki lokalnego Lipschitza
+i ograniczenia w zerze z twierdzenia
+\ref{thm:rp3-05-maximal}. Niech $X$ będzie maksymalnym
+rozwiązaniem z czasem życia $\zeta$.
+Załóżmy istnienie $V\in C^2(\R^d)$, $V\ge1$,
+z $V(x)\to\infty$ przy $\norm x\to\infty$ oraz
+$\E V(X_0)<\infty$, dla której na każdym skończonym
+horyzoncie istnieje stała $C_T\ge0$ taka, że
+\[
+ L_tV(x)=b(t,x)\cdot\nabla V(x)
+ +\tfrac12\sum_{i,j}
+ (\sigma(t,x)\sigma(t,x)^{\mathsf T})_{ij}
+ \partial_{ij}V(x)\le C_T V(x).
+\]
+Wtedy $\zeta=\infty$ prawie na pewno.
+\end{twierdzenie}
+\begin{proof}
+Dla całkowitego $R$ bierzemy czas $\tau_R$
+pierwszego osiągnięcia promienia $R$ z konstrukcji
+maksymalnego rozwiązania w RP3-05, rozumiejąc
+$X^{\tau_R}$ jako odpowiednie zatrzymane rozwiązanie
+obcięte. Jeżeli $\norm{X_0}\ge R$, czas $\tau_R$ jest
+równy zero. Na zbiorze $\{\norm{X_0}<R\}$ trajektoria
+przed zatrzymaniem jest w kuli. Funkcja
+$\ind{\{0<s\le\tau_R\}}\nabla V(X_s)\sigma(s,X_s)$
+jest ograniczona na tym horyzoncie, bo współczynniki
+są tam lokalnie ograniczone, a w przypadku $\tau_R=0$
+całka znika. Jest przewidywalna, więc całka
+stochastyczna po zatrzymaniu jest martyngałem L².
+Wzór Itô zastosowany na obciętym rozwiązaniu i
+zatrzymanie dają dla $t\le T$
+\[
+ \begin{aligned}
+ \E V(X_{t\wedge\tau_R})
+ &\le\E V(X_0)+C_T\E\int_0^{t\wedge\tau_R}
+                           V(X_s)\,\mathrm d\lambda_1(s)\\
+ &\le\E V(X_0)+C_T\int_0^t
+                     \E V(X_{s\wedge\tau_R})\,\mathrm d\lambda_1(s).
+ \end{aligned}
+\]
+W ostatnim kroku używamy nieujemności $V$.
+Średnia zatrzymanego $V$ jest skończona i ciągła:
+potrzebną dominacją jest suma $V(X_0)$ i maksimum
+$V$ na kuli promienia $R$.
+Z nierówności Gronwalla
+$\E V(X_{t\wedge\tau_R})\le e^{C_Tt}\E V(X_0)$.
+Niech $m_R=\inf_{\norm y\ge R}V(y)$; $m_R\to\infty$.
+Na $\{\tau_R\le T\}$ mamy
+$V(X_{T\wedge\tau_R})\ge m_R$, także wtedy,
+gdy $\tau_R=0$. Stąd
+\[
+ \Prob(\tau_R\le T)\le e^{C_TT}\E V(X_0)/m_R\to0.
+\]
+Ponieważ $\tau_R\uparrow\zeta$, zdarzenie $\zeta\le T$
+jest zawarte w każdym $\{\tau_R\le T\}$.
+Zatem dla każdego całkowitego $T>0$ ma prawdopodobieństwo
+zero, co daje $\zeta=\infty$ prawie na pewno.
+\end{proof}
 \begin{twierdzenie}[Przykład kryterium Lapunowa]
 \label{th:lyapunov-example}
 Niech $W$ będzie jednowymiarowym procesem Wienera,
@@ -681,9 +1007,10 @@ nie ma liniowego wzrostu. Mimo tego rozwiązanie jest
 nieeksplozywne na każdym skończonym przedziale.
 \end{twierdzenie}
 \begin{proof}
-Z obcięcia współczynników, jak w dowodzie twierdzenia
-\ref{th:sde-local}, otrzymujemy zgodne lokalne
-rozwiązania do czasów $\tau_R=\inf\{t:\abs{X_t}\ge R\}$.
+Z twierdzenia
+\ref{thm:rp3-05-maximal} otrzymujemy zgodne lokalne
+rozwiązania do czasów $\tau_R=\inf\{t:\abs{X_t}\ge R\}$;
+dalej bierzemy $R>|x|$.
 Stosujemy wzór Itô do $V(x)=x^2$ i procesu
 zatrzymanego w chwili $\tau_R$:
 \[
@@ -691,7 +1018,7 @@ zatrzymanego w chwili $\tau_R$:
 =x^2+\int_0^{t\wedge\tau_R}(1-2X_s^4)\,\mathrm d\lambda_1(s)
 +2\int_0^{t\wedge\tau_R}X_s\,\dd W_s.
 \]
-Na przedziale przed $\tau_R$ integrand ostatniej
+Na przedziale przed $\tau_R$ funkcja podcałkowa ostatniej
 całki jest ograniczony przez $R$, a więc całka
 ma średnią zero. Dostajemy
 $\E\abs{X_{t\wedge\tau_R}}^2\le x^2+t$.
