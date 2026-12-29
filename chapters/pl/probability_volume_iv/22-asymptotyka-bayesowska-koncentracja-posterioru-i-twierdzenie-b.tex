@@ -24,11 +24,12 @@ jako wystarczającej bez kontroli ogonów posterioru.
 
 \begin{definicja}[Zgodność posterioru]
 \label{def:posterior-consistency}
-Niech $(\Theta,d)$ będzie przestrzenią metryczną,
+Niech $(\Theta,d)$ będzie przestrzenią metryczną z borelowską sigma-algebrą,
 $\theta_0\in\Theta$ prawdziwym parametrem, a
 $X_1,X_2,\ldots$ niezależnymi obserwacjami o wspólnym
 prawie $P_{\theta_0}$. Niech $\Pi_n(\cdot\mid X_1,\ldots,X_n)$
-stanowi posterior na $\Theta$.
+stanowi mierzalne jądro posterioru na $\Theta$, określone
+$P_{\theta_0}$-prawie na pewno dla każdego $n$.
 Posterior jest \emph{zgodny w punkcie $\theta_0$ według
 prawdopodobieństwa}, jeśli dla każdych $\varepsilon,\eta>0$
 \[
@@ -123,6 +124,43 @@ $\Pi_n(\{\theta_0\}\mid X)
  \Pi_n(\{\theta_0\}\mid X))^{-1}\to1$.
 \end{proof}
 
+
+\begin{stwierdzenie}[Możliwość zerowej wiarygodności i nieskończonego KL]
+W twierdzeniu~\ref{thm:finite-bayes-consistency} wystarcza
+założenie $P_\theta\ne P_{\theta_0}$ dla każdej
+$\theta\ne\theta_0$, bez dodatniości i całkowalności
+logarytmu ilorazu.
+\end{stwierdzenie}
+\begin{proof}
+Oznaczmy $P_0=P_{\theta_0}$. Dla ustalonej alternatywy niech
+$L=f_\theta(X_1)/f_{\theta_0}(X_1)\ge0$, określone
+$P_{\theta_0}$-p.n. Dla gęstości skończonych p.n.
+mamy $\E_0 L=\int_{\{x:f_{\theta_0}(x)>0\}} f_\theta(x)\,\dd\nu(x)\le1$.
+Jeżeli $P_0(L=0)>0$, to z niezależności obserwacji
+prawdopodobieństwo, że żaden z pierwszych $n$ ilorazów
+nie jest zerowy, dąży do zera. Z prawdopodobieństwem jeden
+wiarygodność alternatywy jest od pewnej chwili zerowa.
+Jeżeli $L>0$ p.n., oznaczmy $W=\log L$.
+Mamy $W_+\le L$, więc dodatnia część jest całkowalna.
+Ponadto $\log t\le t-1$ dla $t>0$, z równością tylko dla $t=1$.
+Jeżeli $P_0(L\ne1)>0$, to
+$\E_0 W=\E_0(L-1)-\E_0(L-1-\log L)<0$,
+dopuszczając wartość $-\infty$.
+Gdyby $L=1$ p.n., to $\E_0 L=1$, gęstości byłyby równe
+na nośniku $f_{\theta_0}$, a alternatywa nie miałaby
+dodatniej masy poza nim; wynikałoby $P_\theta=P_{\theta_0}$,
+sprzecznie z założeniem.
+Dla $W_M=\max(W,-M)$, $M>0$, zachodzi skończoność
+wartości oczekiwanej i $\E_0 W_M\downarrow\E_0 W$:
+dodatnia część pozostaje stała, a część ujemna rośnie
+monotonicznie. Wybieramy $M$ odpowiednio duże, by
+$\E_0 W_M<0$. Mocne prawo wielkich liczb daje
+$\limsup_n n^{-1}\sum_i W(X_i)\le\E_0W_M<0$ p.n.
+Zatem iloraz wiarygodności dąży do zera.
+Skończoność zbioru alternatyw i dodatnie masy priorowe
+pozwalają zakończyć dowód jak poprzednio.
+\end{proof}
+
 \begin{uwaga}[Czego nie dowodzi ostatnie twierdzenie]
 Skończoność przestrzeni parametrów pozwala przejść od
 zbieżności każdego ilorazu do zbieżności ich sumy.
@@ -131,6 +169,83 @@ kontrola złożoności modelu i zachowania prioru. Zgodność
 w modelu skończonym nie stanowi dowodu ogólnego twierdzenia
 o zgodności dowolnych nieparametrycznych posteriorów.
 \end{uwaga}
+
+
+\begin{twierdzenie}[Zgodność na zwartym zbiorze z jednostajną granicą wiarygodności]
+\label{thm:rp4-22-compact-consistency}
+Niech $\Theta\subset\R^d$ będzie niepustym zbiorem zwartym,
+$\theta_0\in\Theta$, a $X_i\iid P_{\theta_0}$.
+Niech $\pi$ będzie właściwym priorem przypisującym dodatnią
+masę każdemu otoczeniu $\theta_0$ względem $\Theta$.
+Załóżmy, że $n^{-1}\ell_n(\theta)$ zbiega jednostajnie
+według prawdopodobieństwa do ciągłej funkcji $M(\theta)$
+o jedynym maksimum w $\theta_0$ i że posterior jest właściwy.
+Wtedy posterior jest zgodny według prawdopodobieństwa.
+Jeśli zbieżność jednostajna zachodzi p.n., zgodność jest p.n.
+\end{twierdzenie}
+\begin{proof}
+Dla $\varepsilon>0$ zbiór
+$F=\{\theta\in\Theta:\|\theta-\theta_0\|\ge\varepsilon\}$
+jest zwarty. Jeżeli jest pusty, masa jest zerowa.
+W przeciwnym razie
+$\delta=M(\theta_0)-\max_FM(\theta)>0$.
+Z ciągłości wybieramy względne otoczenie $U$ punktu $\theta_0$
+tak, aby $M(\theta)\ge M(\theta_0)-\delta/4$ dla $\theta\in U$;
+$\pi(U)>0$.
+Na zdarzeniu $\sup_{\theta\in\Theta}|n^{-1}\ell_n(\theta)-M(\theta)|<\delta/4$
+mamy
+$\sup_F\ell_n/n\le M(\theta_0)-3\delta/4$, podczas gdy
+$\inf_U\ell_n/n\ge M(\theta_0)-\delta/2$.
+Zatem masa posterioru $F$ spełnia
+\[
+ \Pi_n(F\mid X)\le
+ \frac{\int_F e^{\ell_n(\theta)}\,\dd\pi(\theta)}
+      {\int_U e^{\ell_n(\theta)}\,\dd\pi(\theta)}
+ \le\frac{e^{-n\delta/4}}{\pi(U)}.
+\]
+Prawa strona dąży do zera deterministycznie, a zdarzenie
+jednostajnej kontroli zachodzi z prawdopodobieństwem
+dążącym do jedności (lub ostatecznie p.n. w drugim przypadku).
+\end{proof}
+
+\begin{przyklad}[Użycie jednostajnego prawa wielkich liczb]
+Jeżeli $M(\theta)=\E_{\theta_0}\log f_\theta(X_1)$
+jest skończona i maksimum jednoznaczne z identyfikowalności
+i dodatniości dywergencji KL, a log-gęstości spełniają
+warunek Lipschitza i całkowalnej majoranty z
+lematu~\ref{lem:uniform-lln}, otrzymujemy jednostajną
+zbieżność p.n. na zwartym zbiorze parametrów. Poprzednie
+twierdzenie daje wówczas zgodność posterioru dla każdego
+właściwego prioru, który ma $\theta_0$ w swoim nośniku.
+\end{przyklad}
+
+\begin{lemat}[Ciągłość rozkładów normalnych w całkowitej wariacji]
+\label{lem:rp4-22-normal-tv}
+Jeżeli $m_k\to m\in\R^d$ oraz $V_k\to V$ (macierze
+kowariancji dodatnio określone, $V\succ0$), to
+$\|\Normal_d(m_k,V_k)-\Normal_d(m,V)\|_{\rm TV}\to0$.
+Wniosek pozostaje prawdziwy przy zbieżności parametrów
+według prawdopodobieństwa.
+\end{lemat}
+\begin{proof}
+Gęstości $f_k$ zbiegają punktowo do $f$ przez ciągłość
+wyznacznika i odwrotności w zbiorze macierzy odwracalnych.
+Ponieważ $\min(f_k,f)\to f$ punktowo i
+$0\le\min(f_k,f)\le f$, twierdzenie o zbieżności
+zdominowanej daje
+$\int_{\R^d}\min(f_k(x),f(x))\,\dd\lambda_d(x)\to1$.
+W konsekwencji
+\[
+ \int_{\R^d}|f_k(x)-f(x)|\,\dd\lambda_d(x)
+ =2-2\int_{\R^d}\min(f_k(x),f(x))\,\dd\lambda_d(x)\to0.
+\]
+Jest to dowód lematu Scheffégo w tej sytuacji.
+Dla gęstości probabilistycznych odległość TV jest równa
+połowie ich odległości $L^1$: dodatnia i ujemna część
+różnicy mają równe całki, a supremum po zbiorach osiąga
+zbiór $\{f_k\ge f\}$. Wersja losowa wynika przez tę
+ciągłość i definicję zbieżności według prawdopodobieństwa.
+\end{proof}
 
 \section{Dokładny model normalny: co dzieje się z priorem?}
 \begin{twierdzenie}[Normalny posterior i asymptotyczna normalność]
@@ -168,9 +283,7 @@ mnożenie przez $\sqrt n$ daje granicę zero.
 Z kolei $nv_n=\sigma^2n\tau^2/(\sigma^2+n\tau^2)\to\sigma^2$.
 Rozkład przeskalowanego parametru jest dokładnie
 $\Normal(\sqrt n(m_n-\overline X_n),nv_n)$.
-Ciągłość gęstości normalnej względem parametrów
-w $L^1(\lambda_1)$, którą otrzymujemy z lematu Scheffégo,
-daje zbieżność w całkowitej wariacji.
+Lemat~\ref{lem:rp4-22-normal-tv} daje zbieżność w całkowitej wariacji.
 Centralny przedział ma końce
 $m_n\pm z_{1-\alpha/2}\sqrt{v_n}$,
 gdzie $z_{1-\alpha/2}$ jest kwantylem standardowego
@@ -230,9 +343,9 @@ $\theta_0\in\Theta$, a dane $X^{(n)}$ pochodziły z
 modelu zdominowanego z log-wiarygodnością $\ell_n$.
 Zakładamy, że:
 \begin{enumerate}
-\item model spełnia LAN z macierzą $I_0$ w sensie
-definicji~\ref{def:lan};
-\item prior ma gęstość $\pi$ względem $\lambda_d$,
+\item model spełnia LAN z macierzą $I_0$ w sensie definicji~\ref{def:lan};
+log-wiarygodność w $\theta_0$ jest skończona $P_{\theta_0}^{(n)}$-p.n.;
+\item prior ma właściwą gęstość $\pi$ względem $\lambda_d$,
 ciągłą i ściśle dodatnią w punkcie $\theta_0$;
 \item posterior jest właściwy oraz spełnia warunek
 z definicji~\ref{def:root-n-tightness}.
@@ -259,45 +372,71 @@ posterior ma względem $\lambda_d$ gęstość proporcjonalną do
  g_n(h)=\exp\big(\ell_n(\theta_0+h/\sqrt n)-\ell_n(\theta_0)\big)
  \pi(\theta_0+h/\sqrt n).
 \]
-Czynnik $n^{-d/2}$ po zmianie zmiennych jest wspólny
-i skraca się przy normalizacji.
-Z warunku LAN i ciągłości prioru, na każdej kuli
-$K_M=\{h:\norm h\le M\}$ funkcja $g_n(h)$
-po podzieleniu przez stałą $\pi(\theta_0)$ jest
-jednostajnie, w prawdopodobieństwie, bliska
-$g_n^0(h)=\exp(h^\top\Delta_n-h^\top I_0h/2)$.
-Aby sformułować to bez niejawnego ograniczenia $\Delta_n$,
-ustalamy $C>0$. Na zdarzeniu $\norm{\Delta_n}\le C$
-obie funkcje są na $K_M$ ograniczone z góry i z dołu
-przez dodatnie stałe zależne od $C,M,I_0$.
-Ponieważ $\Delta_n=O_{P_{\theta_0}}(1)$,
-można dobrać $C$ tak, aby dopełnienie tego zdarzenia
-miało dowolnie małe prawdopodobieństwo.
-Stąd unormowane ograniczenia $\mathcal Q_n$ i $\mathcal G_n$
-do $K_M$ (po podzieleniu przez ich masy na $K_M$)
-zbliżają się do siebie w całkowitej wariacji.
-Istotnie, zbieżność jednostajna ich nieunormowanych
-gęstości na $K_M$ pociąga zbieżność całek normalizujących
-i następnie gęstości unormowanych w $L^1(\lambda_d)$.
-Dla dowolnych miar prawdopodobieństwa $Q,G$ oraz zbioru
-$K$ o dodatnich masach mamy oszacowanie
+Poza przeskalowaną dziedziną przedłużamy $g_n$ przez zero.
+Czynnik $n^{-d/2}$ po zamianie zmiennych i dodatnia
+wiarygodność w $\theta_0$ skracają się w normalizacji.
+Na każdej ustalonej kuli $K_M=\{h:\|h\|\le M\}$, $M>0$,
+z warunku LAN i ciągłości dodatniego prioru wynika
 \[
- \norm{Q-G}_{\rm TV}
- \le \norm{Q(\cdot\mid K)-G(\cdot\mid K)}_{\rm TV}
-       +Q(K^c)+G(K^c).
+ \sup_{h\in K_M}\left|
+ \frac{g_n(h)}{\pi(\theta_0)g_n^0(h)}-1
+ \right|\xrightarrow{P_{\theta_0}}0,
+ \quad
+ g_n^0(h)=\exp(h^{\mathsf T}\Delta_n-h^{\mathsf T}I_0h/2).
 \]
-Wybieramy $M$ tak duże, aby warunek koncentracji posterioru
-zapewniał małą masę $\mathcal Q_n(K_M^c)$ z dużym
-prawdopodobieństwem. Jednocześnie
-$\mathcal G_n(K_M^c)$ jest mała z dużym prawdopodobieństwem,
-ponieważ $\Delta_n=O_P(1)$ i macierz kowariancji
-$I_0^{-1}$ jest stała. Następnie stosujemy zbieżność
-na kuli, a na końcu pozwalamy zwiększać $M$.
-Daje to pierwszą tezę.
-Druga wynika przez przesunięcie obu miar o
-$-\sqrt n(\widehat\theta_n-\theta_0)$ i z ciągłości
-w całkowitej wariacji rodziny normalnej względem wektora
-średnich, gdy różnica średnich jest $o_P(1)$.
+Istotnie, iloraz jest iloczynem
+$\exp(r_n(h))$ z $\sup_{K_M}|r_n(h)|\xrightarrow{P}0$
+i $\pi(\theta_0+h/\sqrt n)/\pi(\theta_0)$ zbieżnego
+jednostajnie do $1$. Uzupełnienie kwadratu w $g_n^0$
+pokazuje, że po normalizacji na całej $\R^d$ jest to
+gęstość $\mathcal G_n$.
+Niech $A_n=\int_{K_M}g_n(h)\,\dd\lambda_d(h)$ i
+$A_n^0=\int_{K_M}g_n^0(h)\,\dd\lambda_d(h)>0$.
+Na zdarzeniu, na którym powyższe supremum jest nie większe
+niż $\varepsilon<1/2$, mamy
+$1-\varepsilon\le A_n/(\pi(\theta_0)A_n^0)\le1+\varepsilon$.
+Zatem stosunek znormalizowanych gęstości na $K_M$
+różni się od $1$ o co najwyżej $2\varepsilon/(1-\varepsilon)$.
+Całka $L^1$ ich różnicy jest ograniczona przez tę liczbę,
+a masa $K_M$ pod obu rozkładami jest dodatnia na tym zdarzeniu.
+W konsekwencji odległość TV rozkładów warunkowych na
+$K_M$ dąży do zera według prawdopodobieństwa dla każdego
+ustalonego $M>0$.
+
+Dla dowolnych $Q,G$ oraz $K$ o dodatnich masach
+$\|Q-Q(\cdot\mid K)\|_{\rm TV}=Q(K^c)$, bo dla każdego
+$A$ różnica jest równa
+$Q(A\cap K^c)-Q(A\cap K)Q(K^c)/Q(K)$, ma więc moduł
+co najwyżej $Q(K^c)$ i równość zachodzi dla $A=K^c$.
+Z nierówności trójkąta otrzymujemy zatem
+\[
+ \|Q-G\|_{\rm TV}\le
+ Q(K^c)+G(K^c)+\|Q(\cdot\mid K)-G(\cdot\mid K)\|_{\rm TV}.
+\]
+Dla każdych $\eta,\delta>0$ z warunku ciasności wybieramy
+$M$ duże tak, by $\limsup_n P(\mathcal Q_n(K_M^c)>\eta/3)<\delta/3$.
+Jednocześnie z ciasności $\Delta_n$ dla pewnego $C$
+mamy $\limsup_nP(\|I_0^{-1}\Delta_n\|>C)<\delta/3$.
+Na pozostałym zdarzeniu, dla $M>C$,
+$\mathcal G_n(K_M^c)\le
+ P(\|Z\|>M-C)\le\operatorname{tr}(I_0^{-1})/(M-C)^2$,
+gdzie $Z\sim\Normal_d(0,I_0^{-1})$.
+Zwiększając $M$ otrzymujemy ograniczenie mniejsze niż
+$\eta/3$. Dla tego ustalonego $M$ odległość rozkładów
+warunkowych przekracza $\eta/3$ z prawdopodobieństwem
+dążącym do zera. Nierówność trójkąta daje więc
+$\limsup_n P(\|\mathcal Q_n-\mathcal G_n\|_{\rm TV}>\eta)
+\le2\delta/3$. Dowolność $\delta$ kończy pierwszą część.
+
+Druga część wynika z przesunięcia obu rozkładów o
+$-\sqrt n(\widehat\theta_n-\theta_0)$. Odległość TV
+nie zmienia się przy tym samym przesunięciu, gdyż zbiory
+borelowskie są przenoszone bijektywnie. Przesunięty
+$\mathcal G_n$ ma średnią $I_0^{-1}\Delta_n-
+\sqrt n(\widehat\theta_n-\theta_0)=o_P(1)$ i stałą
+kowariancję $I_0^{-1}$. Z lematu~\ref{lem:rp4-22-normal-tv}
+jego odległość TV od $\Normal_d(0,I_0^{-1})$ dąży do zera
+według prawdopodobieństwa. Stosujemy nierówność trójkąta.
 \end{proof}
 
 \begin{uwaga}[Dlaczego założenie o ogonach jest istotne?]
@@ -310,6 +449,89 @@ regularności i istnienia odpowiednich testów lub oszacowań
 wiarygodności. Tego głębokiego kroku nie zastępujemy
 samym rozwinięciem Taylora.
 \end{uwaga}
+
+
+\begin{twierdzenie}[Ciasność posterioru z lokalnej krzywizny i zgodności]
+\label{thm:rp4-22-curvature}
+Niech prior ma gęstość ciągłą i dodatnią w $\theta_0$,
+a właściwy posterior będzie zgodny w $\theta_0$ według
+prawdopodobieństwa. Niech na pewnej zamkniętej kuli
+$K$ o dodatnim promieniu wokół $\theta_0$, zawartej w
+$\Theta$, log-wiarygodność będzie klasy $C^2$ z
+prawdopodobieństwem dążącym do jedności.
+Załóżmy, że
+$n^{-1/2}\nabla\ell_n(\theta_0)=O_P(1)$ i
+istnieją $0<c<C<\infty$ takie, że z prawdopodobieństwem
+dążącym do jedności dla wszystkich $\theta\in K$ zachodzi
+\[
+ c I_d\preceq -n^{-1}D^2\ell_n(\theta)\preceq C I_d.
+\]
+Wtedy posterior jest ciasny w skali $n^{-1/2}$.
+\end{twierdzenie}
+\begin{proof}
+Zmniejszamy promień $K$ tak, by $0<\pi_-\le\pi(\theta)\le\pi_+<\infty$
+na $K$, możliwe z ciągłości i dodatniości w $\theta_0$.
+Ustalmy $D>0$ i pracujmy na zdarzeniu obu ograniczeń
+hesjanu i $\|n^{-1/2}\nabla\ell_n(\theta_0)\|\le D$.
+Taylor wzdłuż odcinka od $\theta_0$ do
+$\theta=\theta_0+h/\sqrt n$ w kuli $K$ daje
+\[
+ -D\|h\|-C\|h\|^2/2\le
+ \ell_n(\theta)-\ell_n(\theta_0)
+ \le D\|h\|-c\|h\|^2/2.
+\]
+Dla dużego $n$ kula jednostkowa w zmiennej $h$ zawiera się
+w przeskalowanej kuli $K$. Mianownik normalizacji posterioru
+po zmianie zmiennych, z pominięciem wspólnego
+$e^{\ell_n(\theta_0)}n^{-d/2}$, jest co najmniej
+$\pi_- e^{-D-C/2}\lambda_d(\{\|h\|\le1\})>0$.
+Natomiast wkład do licznika dla $\|h\|>M$ i
+$\theta_0+h/\sqrt n\in K$ jest ograniczony przez
+\[
+ \pi_+\int_{\|h\|>M}e^{D\|h\|-c\|h\|^2/2}\,\dd\lambda_d(h).
+\]
+Całka jest skończona i dąży do zera przy $M\to\infty$;
+np. dla $\|h\|\ge4D/c$ wykładnik jest ograniczony
+przez $-c\|h\|^2/4$.
+Wniosek: przy ustalonym $D$ iloraz tych dwóch ograniczeń
+dąży do zera jednostajnie względem $n$ na rozważanym
+zdarzeniu. Masa posterioru poza $K$ jest $o_P(1)$
+ze zgodności (jeśli promień kuli to $r>0$, poza $K$
+odległość od $\theta_0$ jest większa niż $r$). Teraz
+dla zadanych $\eta,\delta>0$ wybieramy najpierw $D$
+tak, aby prawdopodobieństwo naruszenia ograniczenia
+score miało granicę górną poniżej $\delta/2$, a następnie
+$M$ tak, by lokalny iloraz był mniejszy niż $\eta/2$.
+Pozostałe zdarzenia mają prawdopodobieństwo dążące do zera.
+Dostajemy $\limsup_n P(\Pi_n(\|H_n\|>M\mid X)>\eta)\le\delta/2$
+dla wszystkich dostatecznie dużych $M$, co dowodzi ciasności.
+\end{proof}
+
+\begin{przyklad}[LAN bez koncentracji: nieidentyfikowalne znaki]
+Niech $X_i\iid\Normal(\theta^2,1)$, $\theta\in\R$,
+prawdziwy $\theta_0>0$, a prior będzie standardowym
+rozkładem normalnym. Dla każdego $n$ posterior jest
+symetryczny względem zera, ponieważ zarówno prior,
+jak i funkcja wiarygodności są parzyste. Ma gęstość
+i przypisuje $( -\infty,0)$ masę dokładnie $1/2$.
+Zatem dla każdego ustalonego $M$ i dostatecznie dużego $n$
+posteriorowa masa $\{\sqrt n|\theta-\theta_0|>M\}$
+jest co najmniej $1/2$, więc warunek ciasności zawodzi.
+
+Jednocześnie LAN w $\theta_0$ zachodzi. Niech
+$Z_n=\sqrt n(\bar X_n-\theta_0^2)\sim\Normal(0,1)$.
+Względna log-wiarygodność dla $\theta_0+h/\sqrt n$ to
+\[
+ Z_n(2\theta_0h+h^2/\sqrt n)
+ -\tfrac12(2\theta_0h+h^2/\sqrt n)^2.
+\]
+Jednostajnie dla ograniczonych $h$ różnica od
+$2\theta_0 h Z_n-(4\theta_0^2)h^2/2$ jest $o_P(1)$.
+Zatem $\Delta_n=2\theta_0 Z_n$, $I_0=4\theta_0^2>0$,
+lecz lokalna normalność nie usuwa drugiej, symetrycznej
+części posterioru. Jest to konkretny kontrprzykład dla
+pomijania warunku globalnej koncentracji.
+\end{przyklad}
 
 \section{Model Bernoulliego: pełna weryfikacja warunków LAN i koncentracji}
 \begin{twierdzenie}[Bernstein--von Mises dla prioru beta we wnętrzu]
@@ -364,7 +586,7 @@ $I_0^{-1}\Delta_n=\sqrt n(\widehat p_n-p_0)$
 wynika pierwsza teza.
 Zbieżność całkowitej wariacji do normalnego rozkładu
 o dodatniej gęstości implikuje zbieżność posteriorowych
-kwantyli po standaryzacji. Z CLT dla $\widehat p_n$
+kwantyli po standaryzacji. Z centralnego twierdzenia granicznego dla $\widehat p_n$
 wynika wtedy asymptotyczne pokrycie centralnego
 przedziału.
 \end{proof}
@@ -377,8 +599,7 @@ W analizie użyjmy prioru $\operatorname{Beta}(a,b)$,
 a więc posterioru $p\mid X\sim\operatorname{Beta}(a,b+n)$.
 Wtedy
 \[
- \Law(np\mid X_1,\ldots,X_n)
- \Rightarrow\operatorname{Gamma}(a,1),
+ \bigl\|\Law(np\mid X_1,\ldots,X_n)-\operatorname{Gamma}(a,1)\bigr\|_{\rm TV}\longrightarrow0,
 \]
 gdzie $\operatorname{Gamma}(a,1)$ oznacza rozkład gamma
 z parametrem kształtu $a$ i intensywnością $1$.
@@ -392,16 +613,54 @@ $\lambda_1$ jest dla $0<u<n$ równa
 \[
  f_n(u)=\frac{u^{a-1}(1-u/n)^{n+b-1}}{n^a B(a,b+n)}.
 \]
-Z asymptotyki funkcji gamma, wynikającej np. ze wzoru
-Stirlinga, $n^a B(a,b+n)\to\Gamma(a)$.
+Wykażemy granicę normalizatora bez używania asymptotyki gamma.
+Podstawienie $u=np$ daje
+\[
+ n^a B(a,b+n)=\int_0^\infty
+ u^{a-1}(1-u/n)^{n+b-1}\ind{\{0<u<n\}}\,\dd\lambda_1(u).
+\]
+Rozumiemy funkcję podcałkową jako zero poza $(0,n)$.
+Dla dużych $n$ mamy $n+b-1\ge n/2$, a z nierówności
+$\log(1-z)\le-z$ dla $0<z<1$ wynika majoranta
+$u^{a-1}e^{-u/2}$, całkowalna na $(0,\infty)$ dla $a>0$.
+Punktowo dla $u>0$ wyrażenie zbiega do $u^{a-1}e^{-u}$.
+Z twierdzenia o zbieżności zdominowanej normalizator
+dąży zatem do $\Gamma(a)$.
 Dla ustalonego $u>0$ mamy
 $(1-u/n)^{n+b-1}\to e^{-u}$, stąd
 $f_n(u)\to u^{a-1}e^{-u}/\Gamma(a)$.
 Granica jest gęstością probabilistyczną na $(0,\infty)$.
-Lemat Scheffégo (zbieżność prawie wszędzie nieujemnych
-gęstości o całce jeden do gęstości o całce jeden)
+Lemat Scheffégo udowodniony w
+lemacie~\ref{lem:rp4-22-normal-tv} (argument minimum gęstości)
 daje nawet zbieżność w $L^1(\lambda_1)$, a zatem
 zbieżność w całkowitej wariacji.
+\end{proof}
+
+
+\begin{wniosek}[Lokalna alternatywa przy brzegu]
+Niech dla każdego $n$ obserwacje będą niezależne
+$\operatorname{Bernoulli}(\lambda/n)$, gdzie $\lambda>0$
+jest ustalone i $n>\lambda$. Przy priorze $\operatorname{Beta}(a,b)$
+odległość TV posteriorowego rozkładu $np$ od
+$\operatorname{Gamma}(a+S_n,1)$ dąży do zera według
+prawdopodobieństwa. Ponadto $S_n\xrightarrow{d}\operatorname{Pois}(\lambda)$.
+\end{wniosek}
+\begin{proof}
+Dla ustalonego $k\ge0$, na zdarzeniu $S_n=k$ posterior
+to $\operatorname{Beta}(a+k,b+n-k)$.
+Dowód poprzedniego twierdzenia z $a$ zastąpionym przez $a+k$,
+a wykładnikiem $n+b-k-1$ w miejsce $n+b-1$ daje
+zbieżność TV po przeskalowaniu do $\operatorname{Gamma}(a+k,1)$.
+Dla ustalonego $K$ jest to zbieżność jednostajna po
+skończonym zbiorze $k=0,\ldots,K$.
+Z nierówności Markowa $P(S_n>K)\le\lambda/K$,
+więc dla dowolnej tolerancji wybieramy najpierw duże $K$,
+następnie duże $n$ i otrzymujemy zbieżność TV według
+prawdopodobieństwa. Granica dwumianowa–Poissona została
+udowodniona w rozdziale~\ref{ch:asymptotic-estimation}
+dla $p_n=\lambda/n$. Losowa liczba sukcesów w kształcie
+gamma nie zanika, więc nie jest to normalna aproksymacja
+wewnętrzna.
 \end{proof}
 
 \begin{przyklad}[Próba bez wad nie uzasadnia normalnego przedziału]
@@ -433,8 +692,16 @@ Wtedy $P_{\theta_0}(\theta_0\in[L_n,U_n])\to1-\alpha$.
 Po standaryzacji $\sqrt n(\theta-\widehat\theta_n)$
 posterior zbiega w całkowitej wariacji do
 $\Normal(0,I_0^{-1})$ w prawdopodobieństwie.
-Ponieważ dystrybuanta tego rozkładu jest ciągła i ściśle
-rosnąca, dolny i górny posteriorowy kwantyl mają postać
+Dokładniej, jeśli $F_n$ jest dystrybuantą przeskalowanego
+posterioru, a $F$ dystrybuantą granicy, to
+$\sup_t|F_n(t)-F(t)|\le\|Q_n-Q\|_{\rm TV}=o_P(1)$.
+Dla $q\in(0,1)$ i $c_q=F^{-1}(q)$, przy dowolnym $\varepsilon>0$
+mamy $F(c_q-\varepsilon)<q<F(c_q+\varepsilon)$.
+Zatem z prawdopodobieństwem dążącym do jedności
+$F_n(c_q-\varepsilon)<q<F_n(c_q+\varepsilon)$,
+więc kwantyl uogólniony $F_n^{-1}(q)$ jest pomiędzy tymi
+punktami. To dowodzi jego zbieżności do $c_q$. Dlatego
+dolny i górny posteriorowy kwantyl mają postać
 $\sqrt n(L_n-\widehat\theta_n)
  =-z_{1-\alpha/2}/\sqrt{I_0}+o_P(1)$ i
 $\sqrt n(U_n-\widehat\theta_n)
@@ -442,11 +709,17 @@ $\sqrt n(U_n-\widehat\theta_n)
 Z założenia dotyczącego estymatora i z LAN
 $\sqrt n(\widehat\theta_n-\theta_0)
  \Rightarrow\Normal(0,I_0^{-1})$.
-Wobec tego zdarzenie pokrycia jest asymptotycznie
-równoważne nierówności
-$|\sqrt{nI_0}(\widehat\theta_n-\theta_0)|
- \le z_{1-\alpha/2}+o_P(1)$, której prawdopodobieństwo
-zbiega do $1-\alpha$.
+Niech $Z_n=\sqrt{nI_0}(\widehat\theta_n-\theta_0)$ i
+$z=z_{1-\alpha/2}$. Zdarzenie pokrycia ma postać
+$-z+o_P(1)\le Z_n\le z+o_P(1)$ po przestawieniu
+obu nierówności. Dla każdej $0<\varepsilon<z$, na zdarzeniu
+na którym obie reszty mają moduł co najwyżej $\varepsilon$,
+\[\{|Z_n|\le z-\varepsilon\}\subseteq\{\theta_0\in[L_n,U_n]\}\subseteq\{|Z_n|\le z+\varepsilon\}.\]
+Prawdopodobieństwo dopełnienia tego zdarzenia dąży do zera.
+Zbieżność $Z_n$ do standardowej normalnej daje dolną i
+górną granicę prawdopodobieństwa pokrycia; przechodząc
+z $\varepsilon$ do zera z ciągłości granicy otrzymujemy
+$1-\alpha$.
 \end{proof}
 
 \begin{center}\small
@@ -457,9 +730,9 @@ zbiega do $1-\alpha$.
 Duża próba, parametr we wnętrzu regularnego modelu & Często tak, przy spełnieniu LAN i koncentracji & Porównać kwantyle posterioru z aproksymacją normalną.\\
 Prawdopodobieństwo bliskie $0$ lub $1$ & Aproksymacja może być zła, na brzegu bywa fałszywa & Dokładny posterior beta, przedział jednostronny.\\
 Model mieszaninowy z zamiennymi etykietami & Lokalna LAN nie wyklucza wielomodalnego posterioru & Parametry identyfikowalne lub funkcjonały niezmiennicze.\\
-Mało grup, nieznana wariancja międzygrupowa & Hyperposterior może być bardzo szeroki & Pełny Bayes i analiza wrażliwości hiperprioru.\\
+Mało grup, nieznana wariancja międzygrupowa & Hiperposterior może być bardzo szeroki & Pełny Bayes i analiza wrażliwości hiperprioru.\\
 Liczba parametrów rośnie z $n$ & Klasyczne twierdzenie o ustalonym $d$ nie wystarcza & Osobne warunki wysokowymiarowe.\\
-Źle określony model & Koncentracja może zajść wokół pseudo-prawdy & Diagnostyka i odporna niepewność.\\
+Źle określony model & Koncentracja może zajść wokół parametru pseudoprawdziwego & Diagnostyka i odporna niepewność.\\
 \bottomrule
 \end{tabular}
 \end{center}
@@ -522,7 +795,7 @@ w kodzie symulacyjnym służy jedynie generowaniu danych
 i ocenie błędu, nie konstruowaniu przedziału.
 \end{uwaga}
 
-\begin{zadanie}[Asymptotyka przy nieznanej jakości]
+\begin{przyklad}[Asymptotyka przy nieznanej jakości]
 W modelu Bernoulliego z priorem $\operatorname{Beta}(1,1)$
 zaobserwowano $S_n$ wad na $n$ niezależnych prób.
 Zakładając $p_0\in(0,1)$ i $S_n/n\to p_0$,
@@ -538,5 +811,5 @@ To zgadza się z odwrotnością jednostkowej informacji
 Fishera $I_0^{-1}=p_0(1-p_0)$; samo takie dopasowanie
 wariancji nie dowodzi jeszcze zbieżności całego rozkładu
 posterioru do normalnego.
-\end{zadanie}
+\end{przyklad}
 
