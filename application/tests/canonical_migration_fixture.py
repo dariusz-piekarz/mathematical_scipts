@@ -306,6 +306,10 @@ def expected_label(literal):
 
 
 def reading_literal(source, historical_target, label):
+    # AP-18–21 now address the canonical KAT owners directly; historical
+    # CAT alias tests and exact occurrence counts remain intact.
+    if source in {"AP-18", "AP-19", "AP-20", "AP-21"} and historical_target in {"CAT-23", "CAT-24"}:
+        return CAT_TO_KAT[historical_target] + "::" + label
     key = (source, historical_target, label)
     return AP_REWRITTEN.get(key, CURRENT_READING_LITERALS.get(key, historical_target)) + "::" + label
 
