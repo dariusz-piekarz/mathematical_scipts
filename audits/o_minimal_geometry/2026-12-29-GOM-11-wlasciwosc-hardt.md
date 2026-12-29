@@ -11,3 +11,5 @@ Domknięcie zależności na etapie GOM-13. Blob 2431bd5ff6fb241421dcb2aba7d0b54d
 ## Delta składu produkcyjnego
 
 Blob 2431bd5ff6fb241421dcb2aba7d0b54d98be25cd → 884c13cdd39ee66f7b1246717fc495e1961cd146. Skrócono wyłącznie powtórzenie tekstowe ostatniego przykładu i przejście; 4/4 regresji. Bez zmiany treści twierdzeń ani dowodów.
+
+Druga delta typograficzna: 884c13cdd39ee66f7b1246717fc495e1961cd146 → 4b5af21dc918d3aea83c578aa726dd9520efc44e. W artefakcie 18104013503 pozostały dwie linie przykładu na samodzielnej stronie 89. Skrócono sformułowania przykładu i poprzedniego dowodu bez usuwania przesłanek, rachunku ani argumentów; 4/4 regresji.

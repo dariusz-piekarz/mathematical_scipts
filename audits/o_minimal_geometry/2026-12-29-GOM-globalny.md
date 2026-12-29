@@ -12,3 +12,5 @@
 ## Korekta po pierwszym składzie produkcyjnym
 
 Run 52425270823 ujawnił ostrzeżenie hyperref w nagłówku GOM09 i niemal puste strony 89/106 artefaktu diagnostycznego 18105375376 (194 strony). Artefaktu nie wydano. Wprowadzono jawny tekst zakładki GOM09, zwięźlejsze zakończenie GOM11 oraz przeniesienie zastrzeżenia GOM13 do wstępu; bez zmian twierdzeń i dowodów. Regresje dotkniętych rozdziałów 14/14 PASS, zaktualizowana macierz blobów i manifest. Ponowny skład diagnostyczny 189 stron bez ostrzeżeń; wymagany odbiór nowego artefaktu produkcyjnego.
+
+Drugi skład produkcyjny (52425966506, 18104013503) przeszedł wszystkie bramki CI; 193 strony, 554 poprawne odsyłacze wewnętrzne, bez ostrzeżeń. Pozostały dwie linie przykładu GOM11 na osobnej stronie 89, zatem dodatkowa redakcja typograficzna tego przykładu i poprzedzającego dowodu bez zmiany matematyki (4/4 regresji); globalna macierz nadal 427/427, 251 dowodów, 48 przykładów. Artefakt zastąpiony po ponownym składzie.
