@@ -1,6 +1,11 @@
 \chapter{Stochastyczne równania różniczkowe: konstrukcja rozwiązań}
 \label{ch:sde-existence}
-\paragraph{Odsyłacze międzytomowe.} Numeryczne zastosowania SDE łączą się z aproksymacją z rozdziału~\ref{ch:sde-properties} oraz symulacyjnymi narzędziami tomu IV, rozdziału~\ref{IV-ch:monte-carlo}.
+\providecommand{\atlasref}[2]{#2}
+\paragraph{Odsyłacze międzytomowe.}
+Numeryczne zastosowania stochastycznych równań różniczkowych
+łączą się z aproksymacją z rozdziału~\ref{ch:sde-properties}
+oraz symulacyjnymi narzędziami tomu IV, rozdziału o metodach Monte Carlo
+\IfFileExists{probability_volume_iv.aux}{(rozdział~\ref{IV-ch:monte-carlo})}{}.
 
 
 \section{Dlaczego równanie stochastyczne nie jest zwykłym równaniem różniczkowym?}
@@ -13,7 +18,7 @@ została zdefiniowana przez domknięcie w przestrzeni procesów
 przewidywalnych, a nie jako klasyczna całka wzdłuż trajektorii.
 Zapis różniczkowy jest więc skrótem równania całkowego.
 
-W teorii RÓR zadane pole wektorowe i punkt początkowy wyznaczają
+W teorii równań różniczkowych zwyczajnych zadane pole wektorowe i punkt początkowy wyznaczają
 trajektorię. Tu do tych danych dochodzi \emph{realizacja szumu}.
 Pytamy osobno, czy rozwiązanie istnieje, czy jest jednoznaczne
 przy ustalonym szumie, czy jego rozkład jest jednoznaczny i czy
@@ -22,17 +27,20 @@ formalnością: brak odpowiedniej regularności współczynników
 może zniszczyć jednoznaczność nawet w równaniu deterministycznym.
 
 \begin{center}
+\begin{minipage}{0.95\linewidth}
+\centering
 \begin{tikzpicture}[>=Latex,node distance=6mm]
 \node[draw,rounded corners,align=center,fill=blue!5,minimum width=31mm] (data)
   {$X_0$, $b$, $\sigma$\\oraz proces $W$};
 \node[draw,rounded corners,align=center,fill=orange!9,right=13mm of data,minimum width=37mm] (eq)
-  {$X_t=X_0+\int_0^t b(s,X_s)\,\dd s$\\$\displaystyle+\int_0^t\sigma(s,X_s)\,\dd W_s$};
+  {$X_t=X_0+\int_0^t b(s,X_s)\,\mathrm d\lambda_1(s)$\\$\displaystyle+\int_0^t\sigma(s,X_s)\,\dd W_s$};
 \node[draw,rounded corners,align=center,fill=green!8,right=13mm of eq,minimum width=32mm] (sol)
   {ciągły proces\\adaptowany $X$};
 \draw[->,thick] (data)--(eq);
 \draw[->,thick] (eq)--(sol);
 \end{tikzpicture}
 \par\smallskip\small Równanie stochastyczne jest warunkiem na \emph{cały proces}, nie wzorem na pochodną jego trajektorii.
+\end{minipage}
 \end{center}
 
 \section{Definicje i dokładne znaczenie całek}
@@ -46,7 +54,7 @@ $m$-wymiarowym względem tej filtracji. Niech $X_0$ będzie
 $\calF_0$-mierzalną zmienną o wartościach w $\R^d$.
 Niech $b:[0,T]\times\R^d\to\R^d$ i
 $\sigma:[0,T]\times\R^d\to\R^{d\times m}$
-będą funkcjami borelowskimi. \emph{Silnym rozwiązaniem} równania
+będą funkcjami borelowskimi. \emph{Rozwiązaniem na ustalonej przestrzeni} równania
 \[
 \dd X_t=b(t,X_t)\,\dd t+\sigma(t,X_t)\,\dd W_t,
 \qquad X_0\text{ zadane},
@@ -54,20 +62,38 @@ będą funkcjami borelowskimi. \emph{Silnym rozwiązaniem} równania
 \]
 nazywamy ciągły, adaptowany proces $X$ o wartościach w $\R^d$,
 dla którego prawie na pewno
-$\int_0^T (\norm{b(s,X_s)}+\norm{\sigma(s,X_s)}_{\mathrm F}^2)\,\dd s<\infty$
+$\int_0^T (\norm{b(s,X_s)}+\norm{\sigma(s,X_s)}_{\mathrm F}^2)\,\mathrm d\lambda_1(s)<\infty$
 oraz, z prawdopodobieństwem jeden jednocześnie dla wszystkich $t$,
 \[
-X_t=X_0+\int_0^tb(s,X_s)\,\dd s
+X_t=X_0+\int_0^tb(s,X_s)\,\mathrm d\lambda_1(s)
        +\int_0^t\sigma(s,X_s)\,\dd W_s.
 \]
-Druga całka jest sumą $m$ całek Itô po kolumnach macierzy $\sigma$.
+Druga całka jest wektorową sumą $m$ całek Itô po kolumnach
+macierzy $\sigma$; każda współrzędna jest całką zdefiniowaną
+w rozdziale~\ref{ch:ito-construction}.
+Przez $\norm{\cdot}_{\mathrm F}$ rozumiemy normę Frobeniusa.
+
+Rozwiązanie na ustalonej przestrzeni nazywamy \emph{silnym},
+jeśli jest adaptowane do filtracji $\mathcal G_t$
+otrzymanej przez zwykłe uzupełnienie i prawostronne
+uściślenie filtracji
+$\sigma(X_0,W_s:0\le s\le t)$.
+Mamy $\mathcal G_t\subset\calF_t$, ponieważ wyjściowa
+filtracja spełnia warunki zwykłe. W szczególności nie
+potrzebujemy żadnego dodatkowego źródła losowości.
+Wszystkie podane poniżej konstrukcje dają właśnie
+takie rozwiązania silne.
 \end{definicja}
 
 \begin{uwaga}[Mierzalność i rola filtracji]
 Ponieważ $X$ jest ciągły i adaptowany, jest przewidywalny.
-Borelowskość $b$ i $\sigma$ zapewnia, że
+Proces deterministyczny $t\mapsto t$ również jest
+przewidywalny. Para $(t,X_t)$ jest zatem mierzalna
+względem przewidywalnego $\sigma$-ciała i borelowskiego
+$\sigma$-ciała produktu. Borelowskość $b$ i $\sigma$
+daje przewidywalność złożeń
 $(t,\omega)\mapsto b(t,X_t(\omega))$ i
-$(t,\omega)\mapsto\sigma(t,X_t(\omega))$ są przewidywalne,
+$(t,\omega)\mapsto\sigma(t,X_t(\omega))$,
 a więc całki w definicji mają sens. Ważne jest, że nie wystarcza
 samo istnienie procesu Wienera jako rodziny zmiennych losowych:
 jego przyszłe przyrosty muszą być niezależne od aktualnej filtracji.
@@ -76,7 +102,8 @@ jego przyszłe przyrosty muszą być niezależne od aktualnej filtracji.
 \begin{definicja}[Jednoznaczność ścieżkowa i jednoznaczność co do prawa]
 Dla ustalonych danych $b,\sigma$ mówimy o
 \emph{jednoznaczności ścieżkowej}, gdy dowolne dwa rozwiązania
-silne $X,Y$ zbudowane na tej samej filtrowanej przestrzeni,
+adaptowane $X,Y$ zbudowane na tej samej filtrowanej przestrzeni
+(nie wymagamy silności),
 z tym samym procesem Wienera i tym samym warunkiem początkowym
 ($X_0=Y_0$ prawie na pewno), są nierozróżnialne:
 $\Prob(X_t=Y_t\ \text{dla wszystkich }t\in[0,T])=1$.
@@ -91,7 +118,9 @@ Niech $\mu$ będzie miarą probabilistyczną na $\R^d$.
 początkowym $\mu$ nazywamy pewną filtrowaną przestrzeń
 probabilistyczną, pewien $m$-wymiarowy proces Wienera $W$
 względem jej filtracji oraz ciągły proces adaptowany $X$
-spełniający równanie całkowe i $\Law(X_0)=\mu$.
+spełniający wszystkie warunki całkowalności oraz
+równanie całkowe z definicji~\ref{def:sde-strong},
+i $\Law(X_0)=\mu$. Filtracja spełnia warunki zwykłe.
 W tej definicji przestrzeń probabilistyczna i szum nie są
 a priori zadane. Słowo „słaby” nie oznacza, że równanie
 obowiązuje tylko po scałkowaniu z funkcją testową.
@@ -103,13 +132,13 @@ obowiązuje tylko po scałkowaniu z funkcją testową.
 Niech $T>0$, $A$ będzie procesem progresywnie mierzalnym
 o wartościach w $\R^d$, a $B$ przewidywalnym o wartościach
 w $\R^{d\times m}$. Załóżmy, że
-$\E\int_0^T(\norm{A_s}^2+\norm{B_s}_{\mathrm F}^2)\,\dd s<\infty$.
+$\E\int_0^T(\norm{A_s}^2+\norm{B_s}_{\mathrm F}^2)\,\mathrm d\lambda_1(s)<\infty$.
 Wówczas dla $0\le t\le T$
 \[
-\E\sup_{r\le t}\norm{\int_0^r A_s\,\dd s+
+\E\sup_{r\le t}\norm{\int_0^r A_s\,\mathrm d\lambda_1(s)+
 \int_0^r B_s\,\dd W_s}^2
-\le 2t\int_0^t\E\norm{A_s}^2\,\dd s
-+8\int_0^t\E\norm{B_s}_{\mathrm F}^2\,\dd s.
+\le 2t\int_0^t\E\norm{A_s}^2\,\mathrm d\lambda_1(s)
++8\int_0^t\E\norm{B_s}_{\mathrm F}^2\,\mathrm d\lambda_1(s).
 \tag{5.2}\label{eq:sde-basic-est}
 \]
 \end{lemat}
@@ -117,16 +146,20 @@ Wówczas dla $0\le t\le T$
 Z nierówności $(u+v)^2\le2u^2+2v^2$ dla norm wektorowych
 wystarczy osobno oszacować obie całki. Dla pierwszej,
 przez Cauchy'ego--Schwarza, dla każdego $r\le t$ mamy
-$\norm{\int_0^r A_s\,\dd s}^2
-\le r\int_0^r\norm{A_s}^2\,\dd s
-\le t\int_0^t\norm{A_s}^2\,\dd s$.
-Dla drugiej, stosując nierówność Dooba w $L^2$
-do kwadratu normy martyngału (lub do jego współrzędnych),
-uzyskujemy
+$\norm{\int_0^r A_s\,\mathrm d\lambda_1(s)}^2
+\le r\int_0^r\norm{A_s}^2\,\mathrm d\lambda_1(s)
+\le t\int_0^t\norm{A_s}^2\,\mathrm d\lambda_1(s)$.
+Dla drugiej stosujemy nierówność Dooba w $L^2$
+osobno do każdej rzeczywistej współrzędnej martyngału.
+Ponieważ supremum sumy kwadratów nie przekracza
+sumy supremów poszczególnych kwadratów, uzyskujemy
 $\E\sup_{r\le t}\norm{\int_0^rB_s\,\dd W_s}^2
 \le4\E\norm{\int_0^tB_s\,\dd W_s}^2$.
-Izometria Itô daje $\E\norm{\int_0^tB_s\,\dd W_s}^2
-=\E\int_0^t\norm{B_s}_{\mathrm F}^2\,\dd s$.
+Sumując izometrie Itô, z uwzględnieniem ortogonalności
+całek względem różnych współrzędnych Wienera z lematu
+\ref{lem:multi-orthogonality}, dostajemy
+$\E\norm{\int_0^tB_s\,\dd W_s}^2
+=\E\int_0^t\norm{B_s}_{\mathrm F}^2\,\mathrm d\lambda_1(s)$.
 Po połączeniu oszacowań otrzymujemy tezę.
 \end{proof}
 
@@ -154,8 +187,9 @@ $\norm{b(t,x)-b(t,y)}+\norm{\sigma(t,x)-\sigma(t,y)}_{\mathrm F}
 \item dla pewnego $K<\infty$ i wszystkich $t\in[0,T]$
 mamy $\norm{b(t,0)}+\norm{\sigma(t,0)}_{\mathrm F}\le K$.
 \end{enumerate}
-Wówczas równanie \eqref{eq:sde} ma dokładnie jedno silne
-rozwiązanie w sensie nierozróżnialności. Ponadto dla pewnej
+Wówczas równanie \eqref{eq:sde} ma silne rozwiązanie
+i zachodzi jednoznaczność ścieżkowa w klasie wszystkich
+rozwiązań adaptowanych. Ponadto dla pewnej
 stałej $C=C(T,L,K)$ zachodzi
 \[
 \E\sup_{0\le t\le T}\norm{X_t}^2
@@ -172,12 +206,17 @@ $\norm{b(t,x)}^2+\norm{\sigma(t,x)}_{\mathrm F}^2
 \emph{Krok 2: iteracje Picarda.} Ustalmy $X^{(0)}_t=X_0$
 i dla $n\ge0$ zdefiniujmy
 \[
-X_t^{(n+1)}=X_0+\int_0^tb(s,X_s^{(n)})\,\dd s
+X_t^{(n+1)}=X_0+\int_0^tb(s,X_s^{(n)})\,\mathrm d\lambda_1(s)
 +\int_0^t\sigma(s,X_s^{(n)})\,\dd W_s.
 \tag{5.4}\label{eq:sde-picard}
 \]
+Iterujemy w filtracji $\mathcal G_t$ z definicji
+rozwiązania silnego. Proces $W$ jest procesem Wienera
+względem niej: jest adaptowany, a przyszłe przyrosty
+niezależne od $\calF_t$ są niezależne od jej
+pod-$\sigma$-ciała $\mathcal G_t$.
 Przez indukcję wszystkie iteracje są ciągłymi procesami
-adaptowanymi i należą do przestrzeni
+$\mathcal G_t$-adaptowanymi i należą do przestrzeni
 $L^2(\Omega;C([0,T];\R^d))$; w kroku indukcyjnym
 stosujemy liniowy wzrost i lemat \ref{lem:sde-sup}.
 Nie postulujemy zatem istnienia całek przed wykazaniem
@@ -188,11 +227,13 @@ Niech $D_n(t)=\E\sup_{r\le t}
 \norm{X_r^{(n+1)}-X_r^{(n)}}^2$.
 Z lematu \ref{lem:sde-sup} i warunku Lipschitza,
 po zastosowaniu nierówności $r\le T$, otrzymujemy
-$D_n(t)\le C_0\int_0^t D_{n-1}(s)\,\dd s$
+$D_n(t)\le C_0\int_0^t D_{n-1}(s)\,\mathrm d\lambda_1(s)$
 dla $n\ge1$ i $C_0=L^2(2T+8)$.
 Pierwszy przyrost jest całkowalny:
-$D_0(T)<\infty$ na mocy oszacowania zastosowanego
-do $b(s,X_0),\sigma(s,X_0)$. Indukcja daje
+$D_0(T)\le(2T+8)K_1T(1+\E\norm{X_0}^2)$
+z lematu zastosowanego do $b(s,X_0),\sigma(s,X_0)$.
+Indukcja przez całkowanie
+$D_n(t)\le D_0(T) C_0^n t^n/n!$ daje
 \[
 D_n(T)\le D_0(T)\frac{(C_0T)^n}{n!}.
 \tag{5.5}\label{eq:picard-factorial}
@@ -200,19 +241,32 @@ D_n(T)\le D_0(T)\frac{(C_0T)^n}{n!}.
 Zatem
 $\sum_{n=0}^\infty\|X^{(n+1)}-X^{(n)}\|_{L^2(\Omega;C)}
 \le\sqrt{D_0(T)}\sum_{n=0}^\infty(C_0T)^{n/2}/\sqrt{n!}<\infty$.
+Szereg po prawej zbiega przez kryterium ilorazowe.
+Każdy ciągły proces jest zmienną losową w ośrodkowej
+przestrzeni trajektorii, bo jej borelowskie $\sigma$-ciało
+jest generowane przez ewaluacje na przeliczalnym
+zbiorze gęstym (tom II, rozdział o zbieżności praw).
 Przestrzeń $L^2(\Omega;C([0,T];\R^d))$ jest zupełna,
 więc istnieje jej element $X$ będący granicą iteracji.
-Możemy wybrać podciąg zbieżny jednostajnie niemal
-na pewno; wynika to np. z nierówności Markowa i
-lematu Borela--Cantellego. W tej wersji $X$ ma
-ciągłe trajektorie i jest adaptowany.
+Ponadto z Cauchy'ego--Schwarza i Tonellego
+\[
+ \E\sum_{n\ge0}\sup_{t\le T}\norm{X_t^{(n+1)}-X_t^{(n)}}
+ \le\sum_{n\ge0}\sqrt{D_n(T)}<\infty.
+\]
+Cały ciąg zbiega więc jednostajnie prawie na pewno
+do ciągłej trajektorii. Wyjątkowy zbiór zerowy należy
+do $\mathcal G_0$; przyjmując na nim stałą trajektorię,
+otrzymujemy ciągłą $\mathcal G_t$-adaptowaną wersję $X$.
+Jest ona wersją granicy w normie $L^2(\Omega;C)$
+przez jednoznaczność granic w prawdopodobieństwie.
 
 \emph{Krok 4: przejście do granicy w równaniu.}
 Z warunku Lipschitza i lematu \ref{lem:sde-sup}
 wynika, że różnica między procesami całkowymi po
 podstawieniu $X^{(n)}$ i $X$ zbiega do zera
-w normie $L^2(\Omega;C)$, ponieważ jest ograniczona
-przez $C_0\int_0^T\E\norm{X_s^{(n)}-X_s}^2\,\dd s$.
+w normie $L^2(\Omega;C)$, ponieważ kwadrat tej normy
+jest ograniczony przez
+$C_0\int_0^T\E\norm{X_s^{(n)}-X_s}^2\,\mathrm d\lambda_1(s)$.
 Granica spełnia więc równanie całkowe. Liniowy
 wzrost oraz $X\in L^2(\Omega;C)$ gwarantują
 wszystkie warunki całkowalności z definicji.
@@ -221,7 +275,7 @@ wszystkie warunki całkowalności z definicji.
 rozwiązaniami o tym samym warunku początkowym i
 przyrostach Wienera, oszacowanie z kroku 3 daje
 $u(t):=\E\sup_{r\le t}\norm{X_r-Y_r}^2
-\le C_0\int_0^t u(s)\,\dd s$.
+\le C_0\int_0^t u(s)\,\mathrm d\lambda_1(s)$.
 Lemat Gronwalla implikuje $u(t)=0$ dla każdego $t$,
 co oznacza nierozróżnialność.
 Jeśli $X,Y$ są jedynie rozwiązaniami w sensie definicji
@@ -230,29 +284,47 @@ supremów, nie można stosować powyższego oszacowania wprost.
 Dla $R>0$ wprowadzamy wspólny czas zatrzymania
 $\tau_R=\inf\{t\in[0,T]:\norm{X_t}\vee\norm{Y_t}\ge R\}\wedge T$.
 Ponieważ procesy są ciągłe, a $X_0=Y_0$ prawie na pewno,
-na $[0,\tau_R]$ integrandy różnic są ograniczone przez
-stałą zależną od $R$. Stosujemy lemat \ref{lem:sde-sup}
+na $(0,\tau_R]$ funkcje podcałkowe różnic po zatrzymaniu
+są ograniczone przez stałą zależną od $R$: jeśli wspólna
+wartość początkowa znajduje się poza kulą, to $\tau_R=0$,
+a wszystkie zatrzymane całki różnicy znikają.
+Inaczej na odcinku do $\tau_R$ obie trajektorie
+pozostają w domkniętej kuli. Zatrzymywanie całek
+stochastycznych wynika z twierdzenia~\ref{th:ito-local},
+zatrzymywanie zwykłych całek przez cięcie dziedziny. Stosujemy lemat \ref{lem:sde-sup}
 do różnicy całek zatrzymanych, uzyskując
 $u_R(t):=\E\sup_{r\le t}\norm{X_{r\wedge\tau_R}-Y_{r\wedge\tau_R}}^2
-\le C_0\int_0^t u_R(s)\,\dd s$.
-Lemat Gronwalla daje $u_R(t)=0$. Dla prawie każdej trajektorii
+\le C_0\int_0^t u_R(s)\,\mathrm d\lambda_1(s)$.
+Funkcja $u_R$ jest skończona i ciągła: gdy
+$\tau_R=0$, zatrzymana różnica jest identycznie zerowa;
+w pozostałych przypadkach norma różnicy zatrzymanych
+procesów jest ograniczona przez $2R$, a supremum
+ciągłej trajektorii po $[0,t]$ zależy ciągle od $t$.
+Zatem zbieżność zmajoryzowana daje ciągłość
+wartości oczekiwanej i lemat Gronwalla
+daje $u_R(t)=0$. Dla prawie każdej trajektorii
 ciągłe procesy $X,Y$ są ograniczone na $[0,T]$, więc
 $\tau_R=T$ dla wszystkich dostatecznie dużych $R$.
 Przechodząc do granicy po rosnącym ciągu promieni,
 otrzymujemy nierozróżnialność na całym $[0,T]$.
 
 \emph{Krok 6: ograniczenie momentów.}
-Z równania i nierówności
-$\norm{u+v+w}^2\le3(\norm u^2+\norm v^2+\norm w^2)$,
-po zastosowaniu lematu \ref{lem:sde-sup} do obu części,
-otrzymujemy
+Niech $v(t)=\E\sup_{r\le t}\norm{X_r}^2$.
+Z równania, nierówności $(u+v)^2\le2u^2+2v^2$
+dla norm oraz lematu~\ref{lem:sde-sup} mamy
 \[
-\E\sup_{r\le t}\norm{X_r}^2
-\le3\E\norm{X_0}^2+C_1\int_0^t(1+
-\E\sup_{u\le s}\norm{X_u}^2)\,\dd s,
+ v(t)\le2\E\norm{X_0}^2+C_1\int_0^t(1+v(s))\,
+                                        \mathrm d\lambda_1(s),
+ \qquad C_1=2(2T+8)K_1.
 \]
-gdzie $C_1$ zależy tylko od $T,L,K$.
-Z lematu Gronwalla wynika \eqref{eq:sde-moment}.
+Funkcja $v$ jest ciągła przez ciągłość trajektorii
+oraz dominację całkowalnym supremum na $[0,T]$.
+Z nierówności Gronwalla
+(\atlasref{RRZ-09::rrz:thm:gronwall-measurable}{wersja z mierzalnymi współczynnikami})
+otrzymujemy $1+v(t)\le(1+2\E\norm{X_0}^2)e^{C_1t}$.
+Daje to \eqref{eq:sde-moment}. Ważne, że stała
+zależy jedynie od $T$ i stałej liniowego wzrostu $K_1$,
+nie od osobnej stałej Lipschitza.
 \end{proof}
 
 \begin{uwaga}[Dlaczego w dowodzie pojawia się silnia?]
@@ -264,11 +336,11 @@ simpleksu $0<s_n<\dots<s_1<T$ wynosi $T^n/n!$;
 to właśnie źródło silni w \eqref{eq:picard-factorial}.
 \end{uwaga}
 
-\begin{zadanie}[Dlaczego regularność współczynników ma znaczenie?]
-Rozważyć równanie $\dd X_t=2\sqrt{|X_t|}\,\dd t$
+\begin{przyklad}[Dlaczego regularność współczynników ma znaczenie?]
+Rozważmy równanie $\dd X_t=2\sqrt{|X_t|}\,\dd t$
 z warunkiem $X_0=0$, bez składnika szumowego.
 
-\emph{Rozwiązanie.} Dla każdego $c\ge0$ proces
+\emph{Obliczenia.} Dla każdego $c\ge0$ proces
 deterministyczny $X_t=(t-c)_+^2$ spełnia równanie:
 dla $t\le c$ obie strony są zerowe, a dla $t>c$
 mamy $\dot X_t=2(t-c)=2\sqrt{X_t}$. Istnieje
@@ -276,7 +348,7 @@ więc nieskończenie wiele rozwiązań. Współczynnik
 $b(x)=2\sqrt{|x|}$ nie jest lokalnie Lipschitzowski
 w zerze. Nawet bez szumu warunku tego nie można
 w ogólności po prostu pominąć.
-\end{zadanie}
+\end{przyklad}
 
 \begin{lemat}[Mierzalna konstrukcja iteracji Picarda]
 \label{lem:picard-measurable}
@@ -290,39 +362,94 @@ $\R^d\times C_0([0,T];\R^m)$, niezależnie od
 filtrowanej przestrzeni probabilistycznej.
 \end{lemat}
 \begin{proof}
-Dla $n=0$ proces jest stały $X_0$, więc wniosek jest oczywisty.
-Załóżmy, że proces $X^{(n)}$ otrzymaliśmy jako mierzalny
-funkcjonał pary $(X_0,W)$ (z dokładnością do zbioru miary
-zero wyznaczonego przez jej prawo). Proces
-$H_t=\sigma(t,X_t^{(n)})$ jest przewidywalny i należy
-do $L^2(\dd t\otimes\Prob)$; analogicznie
-$b(t,X_t^{(n)})$ jest całkowalny po czasie.
-Dla $h=T/N$ i $k\ge1$ określamy
-$H_k^{(h)}=h^{-1}\int_{(k-1)h}^{kh}H_s\,\dd s$,
-a następnie proces schodkowy równy $H_k^{(h)}$
-na $[kh,(k+1)h)$, z wartością zero na $[0,h)$.
-Każda wartość $H_k^{(h)}$ jest $\calF_{kh}$-mierzalna;
-więc przybliżenie jest przewidywalne i jego całka
-Itô jest skończoną sumą
-$\sum_k H_k^{(h)}(W_{t\wedge t_{k+1}}-W_{t\wedge t_k})$.
-Jest to funkcjonał mierzalny pary $(X_0,W)$.
+Ustalmy prawo pary $(X_0,W)$ na
+$E=\R^d\times C_0([0,T];\R^m)$.
+Budujemy borelowskie odwzorowania
+$F_n:E\to C([0,T];\R^d)$, niezależne od realizacji
+pary o tym prawie, takie że
+$X^{(n)}=F_n(X_0,W)$ prawie na pewno jako trajektoria.
+Dla $n=0$ odwzorowanie $F_0(x,w)$ to stała trajektoria $x$.
 
-Dla dowolnego procesu z klasy $L^2(\dd t\otimes\Prob)$
-przesunięte średnie na poprzednim przedziale zbiegają
-do oryginalnego procesu w tej normie. Najpierw sprawdzamy
-to dla funkcji schodkowych w czasie, a następnie dla
-wszystkich funkcji $L^2$ przez ich gęstość i fakt, że
-uśrednianie jest kontrakcją w $L^2$ (Jensen oraz Fubini).
-Izometria Itô i nierówność maksymalna Dooba dają stąd
-zbieżność całek w $L^2(\Omega;C([0,T]))$.
-Dla całki względem czasu mierzalność funkcjonału
-jest bezpośrednia z aproksymacji całek Lebesgue'a.
-Wybór podciągu zbieżnego niemal na pewno pozwala
-zidentyfikować całe $X^{(n+1)}$ jako mierzalny
-funkcjonał tej samej pary. Wszystkie konstrukcje
-odbywają się względem ustalonego wspólnego prawa
-$(X_0,W)$, więc prawo iteracji nie zależy od
-konkretnej realizacji przestrzeni probabilistycznej.
+Załóżmy, że $F_n$ skonstruowano. Oznaczamy
+$H_s=\sigma(s,X_s^{(n)})$. Z liniowego wzrostu i
+ograniczenia momentów iteracji $H$ należy do $L^2$
+w mierze $\lambda_1^B|_{[0,T]}\otimes\Prob$.
+Dla $h=T/N$ i $k=1,\ldots,N-1$ definiujemy
+\[
+ H_k^{(h)}=h^{-1}\int_{(k-1)h}^{kh}H_s\,\mathrm d\lambda_1(s),
+ \qquad
+ H_s^{(h)}=\sum_{k=1}^{N-1}H_k^{(h)}\ind{(kh,(k+1)h]}(s).
+\]
+Na pierwszej komórce i w zerze kładziemy zero.
+Współczynnik $H_k^{(h)}$ jest $\mathcal G_{kh}$-mierzalny
+z mierzalności ograniczenia procesu do $[0,kh]\times\Omega$.
+Wybraliśmy komórki otwarte z lewej,
+więc proces jest prosty przewidywalny. Jensen i Fubini dają
+\[
+ \E\int_0^T\norm{H_s^{(h)}}_{\mathrm F}^2\,\mathrm d\lambda_1(s)
+ \le\E\int_0^T\norm{H_s}_{\mathrm F}^2\,\mathrm d\lambda_1(s).
+\]
+
+Dla dowolnej funkcji w produktowym $L^2$ operator
+zastępowania przez przesunięte średnie jest zatem
+kontrakcją. Dla funkcji postaci $\xi(\omega)\ind{(a,b]}(s)$,
+$\xi\in L^2$, zmiana występuje jedynie w komórkach
+oddalonych od końców $a,b$ o co najwyżej $2h$,
+z dodatkową początkową komórką. Moduł błędu nie
+przekracza $|\xi|$. Jego kwadratowa norma produktowa
+dąży więc do zera. Skończone kombinacje takich funkcji
+są gęste w produktowym $L^2$: prostokąty generują
+produktowe $\sigma$-ciało, a argument klas Dynkina
+w skończonej mierze jest dokładnie argumentem
+lematu~\ref{lem:pred-dense}, tym razem bez warunku
+adaptacji współczynników. Z gęstości i kontrakcji
+otrzymujemy $H^{(h)}\to H$ w produktowym $L^2$.
+Izometria oraz nierówność maksymalna Dooba
+w każdej współrzędnej dają zbieżność całek
+w $L^2(\Omega;C([0,T];\R^d))$.
+
+Zaobserwujmy teraz, że przy ustalonym $h$ cała
+aproksymująca trajektoria jest borelowskim funkcjonałem
+$(x,w)\in E$. Odwzorowanie
+$(s,x,w)\mapsto F_n(x,w)(s)$ jest borelowskie
+z borelowskości $F_n$ i wspólnej ciągłości ewaluacji
+$(s,f)\mapsto f(s)$. Złożenia z $b,\sigma$ są zatem
+borelowskie. Dla każdej ustalonej pary $(x,w)$
+trajektoria $F_n(x,w)$ jest ograniczona na $[0,T]$,
+więc liniowy wzrost współczynników zapewnia
+skończoność wszystkich zwykłych całek czasu.
+Całka funkcji borelowskiej z parametrem jest
+borelowska względem parametru: najpierw dla
+wskaźników prostokątów, potem na mocy klasy
+monotonicznej i przez części dodatnią i ujemną.
+Dla każdego ustalonego $t$ borelowska jest w konsekwencji
+całka dryfu oraz skończona suma
+\[
+ \sum_{k=1}^{N-1} H_k^{(h)}
+       (w(t\wedge (k+1)h)-w(t\wedge kh)),
+\]
+gdzie współczynniki są poprzednimi średnimi
+obliczonymi z $F_n(x,w)$. Obie trajektorie są ciągłe
+dla każdej pary $(x,w)$, więc ich suma z $x$ jest
+borelowskim odwzorowaniem do przestrzeni trajektorii
+przez kryterium ewaluacji na gęstym zbiorze.
+
+Wybieramy ciąg $h_j\downarrow0$ taki, że różnice
+kolejnych aproksymujących trajektorii mają sumowalne
+prawdopodobieństwa błędu w normie supremum względem
+ustalonego prawa na $E$ (można wybrać sumowalne normy
+$L^2$, ponieważ ciąg jest Cauchy'ego). Zbiór zbieżności
+w zupełnej przestrzeni trajektorii jest borelowski
+przez kryterium Cauchy'ego i ma pełną miarę.
+Definiujemy $F_{n+1}$ jako granicę na tym zbiorze
+i jako stałą trajektorię $x$ poza nim. Jest to
+borelowskie odwzorowanie. Wybór podciągu zależy
+tylko od ustalonego prawa, ponieważ wszystkie
+aproksymujące trajektorie są tymi samymi funkcjonałami
+na $E$. Dla każdej innej realizacji pary z tym prawem
+podciąg też zbiega prawie na pewno; jego granica
+zgadza się z prawdziwą iteracją $X^{(n+1)}$
+przez udowodnioną zbieżność w $L^2$.
 Indukcja kończy dowód.
 \end{proof}
 
@@ -333,13 +460,21 @@ niech $\mu$ będzie rozkładem probabilistycznym
 na $\R^d$ o skończonym drugim momencie.
 Wówczas wszystkie rozwiązania słabe równania
 \eqref{eq:sde} z $\Law(X_0)=\mu$ mają ten sam
-rozkład na $C([0,T];\R^d)$.
+rozkład na $C([0,T];\R^d)$. Mają nawet to samo
+wspólne prawo trójki $(X_0,W,X)$.
 \end{wniosek}
 \begin{proof}
 Dla każdego rozwiązania słabego $X_0$ jest
 $\calF_0$-mierzalny, a $W$ jest procesem Wienera
-względem tej filtracji. Cała trajektoria $W$
-jest więc niezależna od $X_0$, a wspólne prawo pary
+względem tej filtracji. Wektor skończonej liczby kolejnych przyrostów
+Wienera jest niezależny od $\calF_0$ przez kolejne
+warunkowanie (jak w rozdziale pierwszym).
+Każdy skończony wektor wartości $W$ jest funkcją
+takich przyrostów. Przez klasę monotoniczną i
+generowanie borelowskiego $\sigma$-ciała przestrzeni
+ciągłych trajektorii przez ewaluacje na gęstym zbiorze
+cała trajektoria $W$ jest niezależna od $X_0$.
+Wspólne prawo pary
 $(X_0,W)$ jest zawsze równe
 $\mu\otimes\mu_W$, gdzie $\mu_W$ jest miarą Wienera.
 Lemat \ref{lem:picard-measurable} daje mierzalną
@@ -351,9 +486,14 @@ szumu: uzyskujemy ją jako granicę jawnych sum
 z przewidywalnymi współczynnikami. Na mocy
 \eqref{eq:picard-factorial} iteracje zbiegają w
 prawdopodobieństwie w przestrzeni trajektorii
-do rozwiązania. Ponieważ rozkład granicy w
-przestrzeni metrycznej jest wyznaczony przez rozkłady
-przybliżeń, otrzymujemy tezę.
+do rozwiązania. Ponieważ $X^{(n)}=F_n(X_0,W)$ prawie na pewno,
+wspólne prawo $(X_0,W,X^{(n)})$ jest zawsze to samo.
+Jednoznaczność ścieżkowa identyfikuje każde rozwiązanie
+słabe z granicą iteracji zbudowanych na jego
+przestrzeni. Zbieżność w prawdopodobieństwie
+$X^{(n)}\to X$ daje zbieżność według rozkładu wspólnej
+trójki, a jedyność słabej granicy miar
+daje obie tezy.
 \end{proof}
 
 \begin{przyklad}[Ten sam rozkład nie oznacza tych samych trajektorii]
@@ -383,12 +523,12 @@ Wówczas dla pewnego $C=C(T,L)$
 \end{twierdzenie}
 \begin{proof}
 Odejmujemy równania całkowe. Ponieważ
-$X_t-Y_t=X_0-Y_0+\int_0^t(b(s,X_s)-b(s,Y_s))\,\dd s
+$X_t-Y_t=X_0-Y_0+\int_0^t(b(s,X_s)-b(s,Y_s))\,\mathrm d\lambda_1(s)
 +\int_0^t(\sigma(s,X_s)-\sigma(s,Y_s))\,\dd W_s$,
 z lematu \ref{lem:sde-sup} i nierówności
 $\norm{u+v}^2\le2\norm u^2+2\norm v^2$
 otrzymujemy
-$u(t)\le2\E\norm{X_0-Y_0}^2+C_2\int_0^t u(s)\,\dd s$,
+$u(t)\le2\E\norm{X_0-Y_0}^2+C_2\int_0^t u(s)\,\mathrm d\lambda_1(s)$,
 gdzie $u(t)=\E\sup_{r\le t}\norm{X_r-Y_r}^2$.
 Lemat Gronwalla daje \eqref{eq:sde-stability}.
 \end{proof}
@@ -410,15 +550,26 @@ Dla procesu ciągłego $X$ określonego do losowej chwili
 $\zeta$ i wartościowanego w $\R^d$ definiujemy
 $\tau_R=\inf\{t<\zeta:\norm{X_t}\ge R\}$
 (przyjmujemy $\inf\varnothing=\infty$).
-Jeżeli $\tau_R\uparrow\zeta$, to $\zeta$ nazywamy
-\emph{czasem życia} procesu. Proces jest
-\emph{nieeksplozywny} na $[0,T]$, jeśli $\Prob(\zeta>T)=1$.
+Jeżeli $\tau_R\uparrow\zeta$ i $\zeta<\infty$,
+to $\zeta$ jest czasem eksplozji, jeśli proces
+nie może być przedłużony przez $\zeta$ jako
+ciągły proces o skończonych wartościach w $\R^d$.
+Na całej półprostej rozwiązanie jest
+\emph{nieeksplozywne} do chwili $T$, jeśli
+$\Prob(\zeta>T)=1$. Gdy współczynniki są określone
+tylko na $[0,T]$, przez brak eksplozji do $T$
+rozumiemy istnienie ciągłego rozwiązania o skończonych
+wartościach na całym domkniętym przedziale,
+łącznie z $T$; nie orzekamy o czasach poza jego dziedziną.
 \end{definicja}
 
 \begin{twierdzenie}[Lokalny Lipschitz i liniowy wzrost]
 \label{th:sde-local}
-Niech $T>0$, niech $X_0\in L^2(\Omega;\R^d)$,
-a $b,\sigma$ będą borelowskie i dla każdego $R>0$
+Niech $T>0$, filtracja i $W$ będą jak w definicji
+\ref{def:sde-strong}, a $X_0\in L^2(\Omega;\R^d)$
+będzie $\calF_0$-mierzalny. Niech
+$b,\sigma$ będą borelowskie o wskazanych wcześniej
+typach i dla każdego $R>0$
 istnieje $L_R<\infty$, takie że dla wszystkich
 $t\in[0,T]$, $\norm x,\norm y\le R$ zachodzi
 $\norm{b(t,x)-b(t,y)}+\norm{\sigma(t,x)-\sigma(t,y)}_{\mathrm F}
@@ -432,8 +583,20 @@ oszacowanie momentów analogiczne do \eqref{eq:sde-moment}.
 \end{twierdzenie}
 \begin{proof}
 \emph{Obcięcie.} Niech $\rho_R(x)$ będzie rzutem
-na domkniętą kulę promienia $R$; jest on $1$-Lipschitzowski
-i równy identyczności w tej kuli. Definiujemy
+na domkniętą kulę promienia $R$; jest równy identyczności
+w tej kuli, a poza nią wynosi $Rx/\norm x$.
+Dla $z$ w kuli zachodzi
+$\langle x-\rho_R(x),z-\rho_R(x)\rangle\le0$:
+wewnątrz jest to zero, poza kulą wynika z
+$\langle \rho_R(x),z\rangle\le R^2$.
+Stosujemy tę nierówność dla $z=\rho_R(y)$
+oraz tę samą po zamianie $x,y$. Po dodaniu otrzymujemy
+\[
+ \norm{\rho_R(x)-\rho_R(y)}^2
+ \le\langle \rho_R(x)-\rho_R(y),x-y\rangle.
+\]
+Cauchy--Schwarz daje $1$-Lipschitzowskość.
+Definiujemy
 $b_R(t,x)=b(t,\rho_R(x))$,
 $\sigma_R(t,x)=\sigma(t,\rho_R(x))$.
 Nowe współczynniki są globalnie Lipschitzowskie
@@ -443,39 +606,190 @@ $\norm{\rho_R(x)}\le\norm x$.
 Z twierdzenia \ref{th:sde-global} otrzymujemy
 globalne rozwiązania $X^{(R)}$.
 
-\emph{Zgodność rozwiązań.} Dla $S>R$ rozwiązania
-$X^{(R)}$ i $X^{(S)}$ mają identyczne współczynniki,
-gdy oba przebywają w kuli promienia $R$.
-Stosujemy oszacowanie różnicy z dowodu jednoznaczności
-do procesów zatrzymanych przy pierwszym opuszczeniu tej kuli
-przez którykolwiek z nich. Ponieważ różnica początkowa
-wynosi zero, Gronwall daje zgodność do tej chwili;
-a więc również zgodność czasów pierwszego wyjścia.
-Można zatem skleić lokalne rozwiązania na przedziale
-przed granicą tych czasów.
+\emph{Zgodność rozwiązań.}
+Dla całkowitego $R\ge1$ połóżmy
+$\tau_R=\inf\{t\in[0,T]:\norm{X_t^{(R)}}\ge R\}$,
+z konwencją $\inf\varnothing=\infty$.
+Dla $S>R$ porównujemy $X^{(R)}$ i $X^{(S)}$ aż do
+pierwszego osiągnięcia promienia $R$ przez którykolwiek
+z nich, uciętego w $T$. Jeżeli $\norm{X_0}\ge R$,
+oba czasy pierwszego osiągnięcia są równe zero.
+W przeciwnym razie obie zatrzymane trajektorie
+przed wyjściem pozostają w kuli, w której współczynniki
+obciętych równań są oryginalnymi $b,\sigma$.
+Stosujemy oszacowanie różnicy z kroku 5 dowodu
+twierdzenia~\ref{th:sde-global}, tym razem ze stałą $L_R$.
+Gronwall daje nierozróżnialność aż do wspólnego
+zatrzymania, także w chwili wyjścia.
+Dlatego czasy pierwszego osiągnięcia promienia $R$
+dla $X^{(R)}$ i $X^{(S)}$ są równe, łącznie
+z przypadkiem braku osiągnięcia na $[0,T]$
+(wtedy są równe $\infty$). W szczególności
+$\tau_R\le\tau_S$ oraz
+$X^{(R)}=X^{(S)}$ do $\tau_R\wedge T$,
+poza wspólnym zbiorem zerowym dla wszystkich
+całkowitych par $R,S$.
 
-\emph{Wykluczenie eksplozji.} Oszacowanie momentów z
-kroku 6 poprzedniego dowodu zależy od stałej liniowego
-wzrostu $K$, nie od stałej Lipschitza $L_R$.
-Zatem $\sup_R\E\sup_{t\le T}\norm{X_t^{(R)}}^2
-\le C(T,K)(1+\E\norm{X_0}^2)$.
-Dla czasu wyjścia $\tau_R$ z kuli o promieniu $R$
-wynika z nierówności Markowa
+\emph{Wykluczenie eksplozji.} Oszacowanie momentów
+z kroku 6 poprzedniego dowodu zależy tylko od
+stałej liniowego wzrostu (wspólnej dla obcięć), nie od
+$L_R$. Zatem
 \[
-\Prob(\tau_R\le T)\le
-\frac{C(T,K)(1+\E\norm{X_0}^2)}{R^2}.
+ \sup_R\E\sup_{t\le T}\norm{X_t^{(R)}}^2
+ \le C(T,K)(1+\E\norm{X_0}^2).
 \]
-Prawa strona dąży do zera. Stąd z prawdopodobieństwem
-jeden lokalne rozwiązanie można przedłużyć na cały
-$[0,T]$ i otrzymujemy jednoznaczność przez zgodność
-obciętych równań.
+Z nierówności Markowa
+\[
+ \Prob(\tau_R\le T)
+ =\Prob\left(\sup_{t\le T}\norm{X_t^{(R)}}\ge R\right)
+ \le\frac{C(T,K)(1+\E\norm{X_0}^2)}{R^2}.
+\]
+Ponieważ czasy $\tau_R$ rosną, prawdopodobieństwo
+zdarzenia, że dla każdego całkowitego $R$ istnieje
+wyjście do $T$, jest granicą tych prawdopodobieństw
+i równa się zero. Stąd z prawdopodobieństwem jeden
+pewne $\tau_R=\infty$. Na tym zdarzeniu wszystkie
+$X^{(S)}$ dla $S\ge R$ są identyczne na $[0,T]$.
+Definiujemy $X$ jako stabilizującą się granicę procesów
+$X^{(R)}$ (na zbiorze zerowym z $\calF_0$ bierzemy
+stałą trajektorię). Granica jest ciągła, adaptowana
+do $\mathcal G_t$, a równość z obciętymi procesami
+do każdego $\tau_R\wedge T$ daje równanie całkowe
+przez własność zatrzymywania z P3-02.
+Każda trajektoria od pewnego $R$ nie wychodzi poza
+kulę, więc warunki całkowalności są zachowane.
+Z lematu Fatou dostajemy podane oszacowanie momentów.
+
+Jednoznaczność między dowolnymi rozwiązaniami
+adaptowanymi wynika z tego samego porównania
+z lokalną stałą $L_R$ na wspólnej kuli i usunięcia
+czasów wyjścia z powiększających się kul.
 \end{proof}
 
-\begin{zadanie}[Eksplozja bez warunku liniowego wzrostu]
-Rozwiązać równanie $\dd X_t=X_t^2\,\dd t$,
-$X_0=x_0>0$, i wyznaczyć czas jego eksplozji.
+\begin{wniosek}[Skończony stan początkowy bez drugiego momentu]
+\label{cor:rp3-05-arbitrary-initial}
+Przy założeniach o współczynnikach twierdzenia
+\ref{th:sde-global} albo \ref{th:sde-local} istnienie
+silnego rozwiązania i jednoznaczność ścieżkowa zachodzą
+również dla dowolnej skończonej prawie na pewno
+zmiennej $\calF_0$-mierzalnej $X_0$.
+Nie twierdzimy wtedy, że supremum rozwiązania ma
+skończony drugi moment.
+\end{wniosek}
+\begin{proof}
+Dzielimy przestrzeń na $\calF_0$-zdarzenia
+$A_n=\{n-1\le\norm{X_0}<n\}$, $n\ge1$,
+z pominięciem zbioru zerowego. Dla każdego $n$
+rozwiązujemy równanie z ograniczonym stanem
+$X_0^{(n)}=X_0\ind{A_n}$, otrzymując silne
+rozwiązanie $X^{(n)}$. Definiujemy $X$ na $A_n$
+jako $X^{(n)}$ (dowolna stała trajektoria na wspólnym
+zbiorze zerowym). Jest adaptowany do filtracji
+generowanej przez $X_0,W$, ciągły i spełnia
+warunki trajektoryjnej całkowalności.
+Równość całki Itô po ograniczeniu do zdarzenia
+$A_n\in\calF_0$ wynika z lematu~\ref{lem:rp3-03-pullout}
+dla $u=0$, a dla czasu jest bezpośrednia.
+Na $A_n$ równanie dla $X$ jest więc równaniem
+dla $X^{(n)}$; przeliczalna unia daje równość prawie
+na pewno dla wszystkich chwil.
+Jednoznaczność ścieżkowa przez wspólne zatrzymanie
+na kuli w dowodach twierdzeń nie wymaga momentu
+$X_0$, gdyż różnica początkowa jest równa zero.
+\end{proof}
 
-\emph{Rozwiązanie.} Równanie jest deterministyczne.
+\begin{twierdzenie}[Maksymalne rozwiązanie lokalne i kryterium eksplozji]
+\label{thm:rp3-05-maximal}
+Niech $W$ będzie $m$-wymiarowym procesem Wienera
+na $[0,\infty)$ względem zadanej filtracji spełniającej
+warunki zwykłe. Niech współczynniki $b,\sigma$ będą
+borelowskie na $[0,\infty)\times\R^d$, o typach jak wyżej.
+Na każdym skończonym horyzoncie czasowym załóżmy
+lokalny, jednostajny względem czasu warunek
+Lipschitza w stanie oraz ograniczenie
+$\sup_{0\le t\le T}(\norm{b(t,0)}+\norm{\sigma(t,0)}_{\mathrm F})<\infty$.
+Dla $\calF_0$-mierzalnego $X_0$ skończonego prawie na pewno
+istnieje jednoznaczne z dokładnością do
+nierozróżnialności przed eksplozją maksymalne
+silne rozwiązanie na losowym przedziale $[0,\zeta)$,
+gdzie $\zeta$ jest czasem zatrzymania. Jeżeli
+$\zeta<\infty$, to prawie na pewno
+\[
+ \limsup_{t\uparrow\zeta}\norm{X_t}=\infty.
+\]
+Jeżeli ponadto na każdym skończonym horyzoncie
+obowiązuje warunek liniowego wzrostu, to $\zeta=\infty$
+prawie na pewno.
+\end{twierdzenie}
+\begin{proof}
+Dla każdego całkowitego $R$ obcinamy współczynniki
+rzutem na kulę promienia $R$. Dla każdego
+całkowitego horyzontu czasowego są globalnie
+Lipschitzowskie i mają ograniczony wzrost w stanie
+(dzięki lokalnemu ograniczeniu współczynników w zerze).
+Twierdzenie~\ref{th:sde-global} i poprzedni wniosek
+dają ciągłe rozwiązania dla obciętych współczynników;
+ich ograniczenia do krótszych horyzontów są zgodne
+z jednoznaczności ścieżkowej. Na wspólnym zbiorze
+pełnej miary sklejamy je w proces $X^{(R)}$
+określony na $[0,\infty)$.
+
+Niech $\tau_R=\inf\{t\ge0:\norm{X_t^{(R)}}\ge R\}$.
+Z argumentu zgodności obciętych rozwiązań
+(zastosowanego dla każdego całkowitego horyzontu)
+czasy pierwszego osiągnięcia promienia $R$
+dla $X^{(R)}$ i $X^{(S)}$, $S>R$, są identyczne,
+a trajektorie zgodne aż do tego czasu.
+W szczególności $\tau_R\uparrow\zeta\le\infty$.
+Granica rosnących czasów zatrzymania jest czasem
+zatrzymania, bo $\{\zeta\le t\}=\bigcap_R\{\tau_R\le t\}$.
+Na zdarzeniu $\{t<\zeta\}$ definiujemy
+$X_t=X_t^{(R)}$, gdy $t<\tau_R$. Wybieramy najmniejszy
+całkowity $R$ o tej własności dla ustalonego $t$;
+zdarzenia $\{t<\tau_R\}$ należą do $\mathcal G_t$,
+więc jest to adaptowana definicja (poza czasem
+życia możemy przypisać umowną wartość).
+Jednoznaczność i ciągłość przed $\zeta$ wynikają ze
+zgodności obcięć, a lokalne równanie całkowe do
+każdego $\tau_R\wedge T$ wynika ze stopowania całek.
+Dla dowolnego innego rozwiązania na przedziale
+życia porównanie do wspólnych wyjść z kul
+daje zgodność przed oboma czasami życia.
+
+Jeżeli $\zeta<\infty$, to dla każdego dostatecznie
+dużego $R>\norm{X_0}$ wszystkie rozważane czasy
+$\tau_R$ są skończone. Ciągłość trajektorii daje
+$\norm{X^{(R)}_{\tau_R}}=R$. Dla $S>R$ mamy
+$\norm{X^{(S)}_{\tau_R}}=R$, zatem $\tau_S>\tau_R$
+(na $[0,\tau_R]$ obie trajektorie są zgodne
+i nie przekraczają R). W szczególności $\tau_R<\zeta$
+i $\norm{X_{\tau_R}}=R$. Ponieważ $\tau_R\uparrow\zeta$,
+otrzymujemy żądane limsup. Takiej trajektorii
+nie można przedłużyć ciągle do skończonej wartości
+w chwili $\zeta$, co daje maksymalność.
+Gdyby inne maksymalne rozwiązanie miało krótszy czas
+życia, zgodność przed oboma czasami życia dawałaby
+jego przedłużenie przez naszą trajektorię, sprzecznie
+z maksymalnością. Zamiana ról daje równe czasy życia
+i zgodność rozwiązań przed nimi.
+Nie twierdzimy, że sama norma ma granicę
+nieskończoną (wystarcza limsup).
+
+Jeżeli obowiązuje liniowy wzrost, twierdzenie
+\ref{th:sde-local} i poprzedni wniosek dają
+rozwiązanie na każdym całkowitym horyzoncie.
+Zgodność z maksymalnym rozwiązaniem przed
+wspólnymi czasami życia i ograniczoność każdej
+trajektorii na tych horyzontach wykluczają
+skończoną eksplozję. Z przeliczalnego przecięcia
+otrzymujemy $\zeta=\infty$ prawie na pewno.
+\end{proof}
+
+\begin{przyklad}[Eksplozja bez warunku liniowego wzrostu]
+Rozwiążemy równanie $\dd X_t=X_t^2\,\dd t$,
+$X_0=x_0>0$, i wyznaczymy czas jego eksplozji.
+
+\emph{Obliczenia.} Równanie jest deterministyczne.
 Rozdzielenie zmiennych prowadzi do
 $X_t=x_0/(1-x_0t)$ dla $t<1/x_0$.
 W chwili $t\uparrow1/x_0$ rozwiązanie dąży do
@@ -484,20 +798,20 @@ $b(x)=x^2$ jest lokalnie Lipschitzowska, ale nie
 spełnia globalnego warunku liniowego wzrostu.
 To pokazuje, dlaczego w poprzednim twierdzeniu
 występują dwa odrębne założenia.
-\end{zadanie}
+\end{przyklad}
 
 \section{Rozwiązane modele: wykładniczy i liniowy}
-\begin{zadanie}[Geometryczny ruch Browna: rozwiązanie i rozkład]
+\begin{przyklad}[Geometryczny ruch Browna: rozwiązanie i rozkład]
 \label{zad:gbm}
-Niech $a,c\in\R$ i $x_0>0$. Rozwiązać
+Niech $a,c\in\R$ i $x_0>0$. Rozwiążemy
 \[
 \dd X_t=aX_t\,\dd t+cX_t\,\dd W_t,
 \qquad X_0=x_0,
 \]
-i wyznaczyć $\E X_t$, $\Var(X_t)$ oraz
+i wyznaczymy $\E X_t$, $\Var(X_t)$ oraz
 $\Prob(X_t>K)$ dla ustalonego $K>0$ i $t>0$.
 
-\emph{Rozwiązanie.} Ponieważ współczynniki są
+\emph{Obliczenia.} Ponieważ współczynniki są
 Lipschitzowskie, rozwiązanie istnieje i jest jednoznaczne.
 Szukamy postaci $X_t=x_0e^{Y_t}$, gdzie
 $Y_t=(a-c^2/2)t+cW_t$. Wzór Itô dla funkcji
@@ -524,20 +838,20 @@ Gdy $c=0$, proces jest deterministyczny i powyższe
 prawdopodobieństwo wynosi $\ind{\{x_0e^{at}>K\}}$.
 W szczególności $X_t>0$ prawie na pewno dla wszystkich $t$,
 co nie jest oczywiste z samej postaci różniczkowej.
-\end{zadanie}
+\end{przyklad}
 
-\noindent Interaktywny wykres rozwiązania geometrycznego ruchu Browna:
-\texttt{rp3\_05\_geometric\_brownian.html}.
+\noindent Interaktywny wykres geometrycznego ruchu Browna:\par
+\noindent\texttt{rp3\_05\_geometric\_brownian.html}.
 
 
-\begin{zadanie}[Proces Ornsteina--Uhlenbecka]
+\begin{przyklad}[Proces Ornsteina--Uhlenbecka]
 \label{zad:ou}
 Niech $\theta>0$, $m\in\R$, $\eta>0$ i
-$X_0=x_0\in\R$. Rozwiązać
+$X_0=x_0\in\R$. Rozwiążemy
 $\dd X_t=\theta(m-X_t)\,\dd t+\eta\,\dd W_t$
-i obliczyć rozkład $X_t$ oraz $\Cov(X_s,X_t)$ dla $s\le t$.
+i obliczymy rozkład $X_t$ oraz $\Cov(X_s,X_t)$ dla $s\le t$.
 
-\emph{Rozwiązanie.} Wprowadzamy czynnik całkujący
+\emph{Obliczenia.} Wprowadzamy czynnik całkujący
 $e^{\theta t}$. Wzór na iloczyn Itô i zerowa
 kowariacja funkcji czasu z $X$ dają
 $\dd(e^{\theta t}(X_t-m))=\eta e^{\theta t}\,\dd W_t$.
@@ -548,10 +862,12 @@ X_t=m+(x_0-m)e^{-\theta t}
 \tag{5.8}\label{eq:ou-solution}
 \]
 Ostatnia całka jest gaussowska, ma średnią zero
-i wariancję $\eta^2\int_0^t e^{-2\theta(t-u)}\,\dd u
+i wariancję $\eta^2\int_0^t e^{-2\theta(t-u)}\,\mathrm d\lambda_1(u)
 =\eta^2(1-e^{-2\theta t})/(2\theta)$.
 Dla $s\le t$ rozbijamy całkę w chwili $s$.
-Przyrost od $s$ do $t$ jest niezależny od $\calF_s$,
+Całka z deterministycznego jądra na $(s,t]$
+jest niezależna od $\calF_s$ na mocy twierdzenia
+o procesie całek Wienera z rozdziału pierwszego,
 a część wcześniejsza jest równa
 $e^{-\theta(t-s)}(X_s-\E X_s)$. Dlatego
 \[
@@ -561,24 +877,40 @@ $e^{-\theta(t-s)}(X_s-\E X_s)$. Dlatego
 Z rozkładu widać, że gdy $t\to\infty$,
 $X_t$ zbiega według rozkładu do
 $\Normal(m,\eta^2/(2\theta))$.
-Nie oznacza to, że $X_t$ zbiega prawie na pewno
-do stałej $m$: w stanie równowagi szum nadal działa.
-\end{zadanie}
+Nie zachodzi zbieżność prawie na pewno (ani nawet
+w prawdopodobieństwie) do stałej $m$, ponieważ
+implikowałaby zbieżność według rozkładu do $\delta_m$,
+a graniczny rozkład normalny ma dodatnią wariancję.
+\end{przyklad}
 
 \begin{przyklad}[Liniowe równanie o zmiennym dryfie]
-Dla deterministycznych, ograniczonych funkcji $a,g$
-i $h\in L^2([0,T])$ rozwiązanie
+Dla deterministycznych, borelowskich i ograniczonych
+funkcji $a,g:[0,T]\to\R$ i $h\in L^2([0,T])$,
+z wybranym borelowskim reprezentantem, rozwiązanie
 $\dd X_t=(a(t)X_t+g(t))\,\dd t+h(t)\,\dd W_t$
 ma postać
 \[
-X_t=e^{A(t)}\left(X_0+\int_0^te^{-A(s)}g(s)\,\dd s
+X_t=e^{A(t)}\left(X_0+\int_0^te^{-A(s)}g(s)\,\mathrm d\lambda_1(s)
 +\int_0^te^{-A(s)}h(s)\,\dd W_s\right),
-\qquad A(t)=\int_0^t a(s)\,\dd s.
+\qquad A(t)=\int_0^t a(s)\,\mathrm d\lambda_1(s).
 \]
-Wystarczy zastosować wzór na iloczyn do
-$e^{-A(t)}X_t$. Jeżeli $X_0$ jest deterministyczny,
-proces jest gaussowski: jest sumą funkcji deterministycznej
-i całki Wienera z deterministycznym integrandem.
+Weryfikacja: $A$ jest absolutnie ciągła,
+więc $e^{-A(t)}$ jest absolutnie ciągła o pochodnej
+$-a(t)e^{-A(t)}$ prawie wszędzie. Ma zero kowariacji
+z ciągłym procesem Itô. Wzór na iloczyn daje
+\[
+ e^{-A(t)}X_t=X_0+
+ \int_0^t e^{-A(s)}g(s)\,\mathrm d\lambda_1(s)
+ +\int_0^t e^{-A(s)}h(s)\,\dd W_s.
+\]
+Czynnik $e^{-A}$ jest ograniczony na $[0,T]$,
+zatem ostatnia całka istnieje w $L^2$.
+Odwrotnie, pomnożenie przez $e^{A(t)}$ i ten sam
+wzór na iloczyn sprawdza równanie oraz warunek
+początkowy; identyczność dowodzi także jednoznaczności.
+Jeżeli $X_0$ jest deterministyczny, proces jest
+gaussowski przez wspólną gaussowskość skończonego
+wektora całek Wienera (deterministyczne funkcje podcałkowe).
 \end{przyklad}
 
 \section{Podsumowanie i granica teorii}
