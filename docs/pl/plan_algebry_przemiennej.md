@@ -762,3 +762,32 @@ Integracja: odczyt porównania gałęzi na bazie ITER6 d8ef8bc85a500bf0c6843a496
 AP-13–22 — centralne uzgodnienie i aktywacja uzupełnień na osobnym kandydacie: audits/commutative_algebra/2026-12-15-AP-13-22-reconciled-foundations-activation-15.md. Uzgodniono ITER6 d8ef8bc85a500bf0c6843a4965800a97199a2f4a z centralnym kandydatem bd5a7b351d5560ffc9e6c4d31a049b825663ba98 w 67cc366284eef87ce920b12b8dc346513fe017b8. Pięć katalogów rozłączne na poziomie rekordów książek; 38 pozostałych zmian ITER6 zachowane bajtowo. AP-22 aktywowany wyłącznie w nowym kandydacie, dca7c523fe635c26d43e67ad9806f84b578cd8db; graf, migracje, manifest i rejestry przygotowane, technika nieodebrana. Historyczny E3 na 9056bc... potwierdzony w nowszym centralnym kandydacie; nie ponawiać przykładów. ITER6 i zamrożone gałęzie nietknięte. Następnie celowany odbiór techniczny po rozliczeniu routingu #58/#68.
 
 AP-22 — korekta techniczna identyfikatora odsyłacza: produkcyjny routing PASS, migracje 20/20 PASS, test dokładnego grafu FAIL w run 49570749395 (job 152635307647) przez niekanoniczny identyfikator AL-05. Właściciel fizyczny LA-05 (parser REPOSITORY_CATEGORIES: linear_algebra → LA), etykieta thm:lin5-gauss w niezmienionym blobie ce54c806a22816b51bdeff322dbaab776f1f1cd2. W źródle aktywnym i szkicu poprawiono wyłącznie pierwszy argument atlasref AL-05 → LA-05, wyświetlany AL-05 pozostaje. Nowy blob ec671b8cf82253196d84666f89f74e7b880a3b2d, poprzedni dca7c523fe635c26d43e67ad9806f84b578cd8db; odwrócenie jednej zamiany odtwarza poprzedni tekst. Manifest i bieżące wskaźniki czterech rejestrów uzgodnione; historia odbiorów zachowana, brak awansu formalnego. Test grafu zachowuje dokładną asercję, wymaga LA-05. Raport audits/commutative_algebra/2026-12-15-AP-13-22-canonical-la05-repair-16.md. Następnie aktualny odbiór grafu, resolvera i CI/PDF, bez ponawiania matematyki.
+
+## Zatwierdzona rozbudowa AP — 29 XII 2026
+
+Decyzja Dariusza: plan AP-23–40 oraz pięć celowanych aktualizacji AP-05/10/13/16/22 zaakceptowany 29 XII o 21:34:55 CET. AP-owner, jeden rozdział kolejno; punkt wejścia ITER6 d622ed884ea9e0aa93b93a0d4e64bab88f5e3a00. Historyczne bloby i statusy AP-01–22 zachowane do odpowiednich celowanych uzupełnień. Nowe rozdziały przygotowywane w drafts/pl/commutative_algebra i odbierane osobno; aktywacja całego nowego zakresu po ukończeniu, jeden dedykowany odbiór produkcyjny AP, bez częściowych PDF.
+
+| Rozdział | Zatwierdzony temat |
+|---|---|
+| 23 | Uzupełnienia adyczne pierścieni i modułów |
+| 24 | Pierścienie henselowskie, lemat Hensela i henselizacja |
+| 25 | Twierdzenie strukturalne Cohena |
+| 26 | Pierścienie wartościowań i Prüfera |
+| 27 | Zstępowanie ideałów pierwszych i normalizacja |
+| 28 | Katenarność, wymiar względny, konstruowalność |
+| 29 | Kryteria płaskości, wolność generyczna, miracle flatness |
+| 30 | Zstępowanie wiernie płaskie |
+| 31 | Rezolucje wolne, liczby Bettiego, syzygie Hilberta |
+| 32 | Wzór Auslandera–Buchsbauma i homologiczna regularność |
+| 33 | Kohomologia lokalna |
+| 34 | Dualność Matlisa i dualność lokalna |
+| 35 | Krotności Hilberta–Samuela |
+| 36 | Całkowite domknięcia i redukcje ideałów |
+| 37 | Frobenius, twierdzenie Kunza, podstawy F-osobliwości |
+| 38 | Geometryczna regularność oraz gładkość |
+| 39 | Pierścienie Nagaty, własności excellent |
+| 40 | Algebra przemienna poza klasą noetherowską |
+
+Celowane aktualizacje AP-05 (Fitting i zmiana bazy), AP-10 (izolowane składowe pierwotne), AP-13 (stopień wielomianu Hilberta i wymiar), AP-16 (odsyłacz do krotności AP-35), AP-22 (gładkość przez AP-38). KAT-23/24/38 zachowują ogólne rezolucje, Ext/Tor, zstępowanie, AG-22 kompleks kotangensowy, DA-20 uporządkowane ciała z wartościowaniem. Nie powtarzać tych dowodów. Po nowych rozdziałach i pięciu korektach: globalna spójność, resolver, adekwatne CI/PDF, rejestry exact blob, kompletna wersja w bibliotece.
+
+AP-23 — lokalny odbiór szkicu: blob e2145450b78884239e5d609ccc288b97c9a3d101; 21 jednostek, 15 pełnych dowodów, 4 przykłady, 32/32 odsyłaczy, siedem zamrożonych blobów zależności, 9887 dokładnych regresji. M1/M2 i E3/DG-01/S3/R3 rozliczone w audits/commutative_algebra/2026-12-29-AP-23-audyt.md. Diagnostyczny skład Unicode 9 stron AP-23, bez nowych błędów; formalny odbiór produkcyjny po aktywacji pełnego AP. Przydział AP-23 zamknięty lokalnie, następnie AP-24.
