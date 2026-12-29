@@ -24,6 +24,7 @@ class TLCompleteness(unittest.TestCase):
                 self.assertFalse(re.search(r'(?<![\\A-Za-z])(?:qquad|quad)\b',source))
                 self.assertFalse(re.search(r'\\begin\{(?:zadanie|exercise|problem|cwiczenie)\}',source))
                 self.assertFalse(context_scan(source,p))
+                self.assertFalse(re.search(r"\\(?:gcd|lcm)\b|\\(?:operatorname\*?|mathrm|text)\{(?:gcd|lcm|nwd|nww)\}",source))
                 reports=list((ROOT/'audits/elementary_number_theory').glob(f'*-TL-{i:02}-*'))
                 blob=subprocess.check_output(['git','hash-object',str(file)],cwd=ROOT,text=True).strip()
                 self.assertTrue(any(blob in r.read_text(encoding='utf-8') for r in reports),(i,blob))
