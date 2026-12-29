@@ -1,16 +1,22 @@
 \chapter{Eksperyment statystyczny i model danych}
 \label{ch:eksperyment}
-\paragraph{Powiązania i odsyłacze.} Przypomnienie konstrukcji przestrzeni probabilistycznej i zmiennych losowych znajduje się w tomie I, rozdziałach~\ref{I-ch:probability} i~\ref{I-ch:random-variables}. Zależność czasową obserwacji formalizujemy w tomie II, rozdziale~\ref{II-ch:procesy}.
+\providecommand{\atlasref}[2]{#2}
+\paragraph{Powiązania i odsyłacze.}
+Konstrukcja przestrzeni probabilistycznej i zmiennych losowych:
+\atlasref{P1-02::ch:probability}{tom I, przestrzeń probabilistyczna}
+oraz \atlasref{P1-04::ch:random-variables}{rozkłady probabilistyczne}.
+Zależność czasową formalizujemy w
+\atlasref{P2-01::ch:procesy}{tomie II, procesy stochastyczne}.
 
 \section{Od problemu praktycznego do modelu probabilistycznego}
 Rozważmy urządzenie, które przy każdym użyciu może ulec awarii. Jeżeli interesuje nas \emph{tylko} liczba awarii w $n$ niezależnych próbach o jednakowym prawdopodobieństwie awarii $p$, naturalnym modelem jest rozkład dwumianowy. W praktyce nie wiemy, czy wartość $p$ wynosi $0{,}01$, $0{,}05$ czy $0{,}2$. Rozważamy więc całą rodzinę prawdopodobieństw. Każda z nich opisuje inny, możliwy mechanizm powstawania danych.
 
 \begin{definicja}[Eksperyment statystyczny]\label{def:eksperyment}
-Niech $(\mathsf X,\calA)$ będzie przestrzenią mierzalną, $\Theta$ niepustym zbiorem oraz $\{P_\theta:\theta\in\Theta\}$ rodziną miar probabilistycznych na $(\mathsf X,\calA)$. Trójkę
+Niech $(\mathsf X,\calA)$ będzie przestrzenią mierzalną, $\Theta$ niepustym zbiorem oraz $(P_\theta)_{\theta\in\Theta}$ rodziną miar probabilistycznych na $(\mathsf X,\calA)$. Trójkę
 \[
-\mathcal E=(\mathsf X,\calA,\{P_\theta:\theta\in\Theta\})
+\mathcal E=(\mathsf X,\calA,(P_\theta)_{\theta\in\Theta})
 \]
-nazywamy \emph{eksperymentem statystycznym}. Zbiór $\Theta$ jest \emph{przestrzenią parametrów}, a $(\mathsf X,\calA)$ \emph{przestrzenią obserwacji}. W modelu klasycznym nieznany $\theta\in\Theta$ jest ustalony: losowe są obserwacje o prawie $P_\theta$.
+nazywamy \emph{eksperymentem statystycznym}. Zbiór $\Theta$ jest \emph{przestrzenią parametrów}, a $(\mathsf X,\calA)$ \emph{przestrzenią obserwacji}. Rodzina praw jest indeksowana przez parametry: różne indeksy mogą opisywać to samo prawo. W modelu klasycznym nieznany $\theta\in\Theta$ jest ustalony: losowe są obserwacje o prawie $P_\theta$.
 \end{definicja}
 
 Przestrzenią obserwacji może być zbiór $\{0,1\}^{100}$, przestrzeń $\R^n$, przestrzeń wszystkich tabel kontyngencji albo przestrzeń trajektorii procesu. Nie wolno utożsamiać parametru z konkretną obserwacją: parametr indeksuje \emph{rozkład}, z którego może powstać każda z wielu prób.
@@ -19,9 +25,12 @@ Przestrzenią obserwacji może być zbiór $\{0,1\}^{100}$, przestrzeń $\R^n$, 
 Dla jednej sztuki niech $\mathsf X=\{0,1\}$, gdzie $1$ oznacza wadę. Model Bernoulliego przyjmuje $\Theta=[0,1]$ oraz $P_p(\{1\})=p$, $P_p(\{0\})=1-p$. Dla $n$ niezależnych sztuk model ma postać
 \[
 \mathsf X_n=\{0,1\}^n,\qquad
-P_p^{\otimes n}(\{(x_1,\ldots,x_n)\})=p^{\sum_i x_i}(1-p)^{n-\sum_i x_i}.
+P_p^{\otimes n}(\{(x_1,\ldots,x_n)\})=
+p^{\sum_{i=1}^n x_i}(1-p)^{n-\sum_{i=1}^n x_i}.
 \]
-Dla $p\in\{0,1\}$ stosujemy naturalną interpretację prawdopodobieństw zdarzeń niemożliwych i pewnych. Statystyka $S=\sum_iX_i$ ma rozkład $\Bin(n,p)$, ale pełna próba to uporządkowany wektor $(X_1,\ldots,X_n)$: przejście do $S$ jest osobną decyzją o redukcji danych, którą uzasadnimy później teorią dostateczności.
+Dla $p\in\{0,1\}$ przyjmujemy $0^0=1$
+w tym zapisie iloczynu: przy $p=0$ masa 1 przypada
+wektorowi samych zer, a przy $p=1$ wektorowi samych jedynek. Statystyka $S=\sum_{i=1}^nX_i$ ma rozkład $\Bin(n,p)$, ale pełna próba to uporządkowany wektor $(X_1,\ldots,X_n)$: przejście do $S$ jest osobną decyzją o redukcji danych, którą uzasadnimy później teorią dostateczności.
 \end{przyklad}
 
 \begin{przyklad}[Pomiar ciągły]
@@ -40,12 +49,17 @@ Niech $(\mathsf S,\mathcal S)$ będzie przestrzenią mierzalną, a $Q_\theta$ mi
 Próba prosta to założenie probabilistyczne, nie automatyczna cecha tabeli danych. Powtarzane pomiary tej samej osoby, kolejne dni działania jednej maszyny czy transakcje pochodzące z jednego silnego zdarzenia rynkowego zwykle nie są niezależnymi obserwacjami. Liczba wierszy tabeli nie musi zatem być liczbą niezależnych jednostek informacji.
 
 \begin{przyklad}[Dwie konstrukcje próby z urny]\label{ex:replacement}
-W urnie znajduje się $N$ kul, z czego $K$ jest oznaczonych. Losujemy $n\le N$ kul i zapisujemy liczbę oznaczonych jako $S$. Jeśli po każdym losowaniu zwracamy kulę do urny, to kolejne wskaźniki oznaczenia są niezależne o prawdopodobieństwie $K/N$ i $S\sim\Bin(n,K/N)$. Jeśli losujemy \emph{bez zwracania}, wskaźniki nie są niezależne i
+W urnie znajduje się $N\in\mathbb N$, $N\ge1$, kul, z czego $K\in\{0,\ldots,N\}$ jest oznaczonych. Losujemy jednostajnie $1\le n\le N$ kul i zapisujemy liczbę oznaczonych jako $S$. Jeśli po każdym losowaniu zwracamy kulę do urny, to kolejne wskaźniki oznaczenia są niezależne o prawdopodobieństwie $K/N$ i $S\sim\Bin(n,K/N)$. Jeśli losujemy \emph{bez zwracania}, wskaźniki nie są niezależne i
 \[
 \Prob(S=k)=\frac{\binom Kk\binom{N-K}{n-k}}{\binom Nn},\qquad
 \max(0,n-N+K)\le k\le\min(n,K).
 \]
-\emph{Wyprowadzenie.} Wśród $\binom Nn$ jednakowo prawdopodobnych nieuporządkowanych prób dokładnie $\binom Kk\binom{N-K}{n-k}$ zawiera $k$ kul oznaczonych. Warunków brzegowych nie można pominąć: zapis z symbolami Newtona jest równoważny jedynie przy przyjęciu, że $\binom ab=0$ poza zakresem $0\le b\le a$.
+\emph{Wyprowadzenie.} W losowaniu bez zwracania każdy uporządkowany
+ciąg $n$ różnych kul ma prawdopodobieństwo
+$1/(N(N-1)\cdots(N-n+1))$. Każdy podzbiór $n$ kul
+ma $n!$ takich uporządkowań, zatem wszystkie podzbiory
+są jednakowo prawdopodobne. Wśród $\binom Nn$
+nieuporządkowanych prób dokładnie $\binom Kk\binom{N-K}{n-k}$ zawiera $k$ kul oznaczonych. Warunków brzegowych nie można pominąć: zapis z symbolami Newtona jest równoważny jedynie przy przyjęciu, że $\binom ab=0$ poza zakresem $0\le b\le a$.
 \end{przyklad}
 
 \begin{stwierdzenie}[Zależność przy losowaniu bez zwracania]\label{prop:without-replacement-cov}
@@ -56,8 +70,26 @@ Niech $N\ge2$ i $K\in\{0,\ldots,N\}$. Jeśli $X_1,X_2$ są wskaźnikami oznaczen
 \]
 \end{stwierdzenie}
 \begin{proof}
-Warunkowo względem $X_1=1$ w urnie pozostaje $K-1$ oznaczonych kul spośród $N-1$, zatem $\E(X_1X_2)=\Prob(X_1=1,X_2=1)=K(K-1)/(N(N-1))$. Odejmując $p^2=K^2/N^2$ i sprowadzając do wspólnego mianownika, otrzymujemy
-$\Cov(X_1,X_2)=-K(N-K)/(N^2(N-1))$, co jest równoważne tezie.
+Każda pozycja w jednostajnym losowaniu
+bez zwracania ma marginalnie prawdopodobieństwo
+oznaczenia $K/N$ (symetria wszystkich kul).
+Uporządkowana para dwóch różnych kul ma
+prawdopodobieństwo $1/(N(N-1))$, a obie kule
+są oznaczone w dokładnie $K(K-1)$ takich parach.
+Zatem dla wszystkich $0\le K\le N$, także $K=0,N$,
+\[
+ \E(X_1X_2)=\Prob(X_1=1,X_2=1)=\frac{K(K-1)}{N(N-1)}.
+\]
+Nie warunkujemy na zdarzeniu o prawdopodobieństwie
+zero w przypadku $K=0$. Odejmując
+$p^2=K^2/N^2$ i sprowadzając do wspólnego mianownika,
+otrzymujemy
+\[
+ \Cov(X_1,X_2)
+ =\frac{NK(K-1)-K^2(N-1)}{N^2(N-1)}
+ =-\frac{K(N-K)}{N^2(N-1)}
+ =-\frac{p(1-p)}{N-1}.
+\]
 \end{proof}
 
 \section{Jakie dane mamy? Jednostka obserwacji i typ zmiennej}
@@ -81,17 +113,17 @@ Przed wyborem wzoru trzeba ustalić, czym jest obserwowana jednostka. \emph{Zmie
 \noindent\emph{Rysunek 1.1.} Łańcuch wnioskowania statystycznego. Źle dobranego schematu obserwacji nie naprawi późniejszy wybór bardziej wyrafinowanego testu.
 
 \paragraph{Trzy układy danych.}
-Dla \emph{niezależnych grup} każda osoba lub maszyna należy do jednej grupy. Dla \emph{prób sparowanych} ten sam obiekt obserwujemy przed i po interwencji, a właściwą jednostką analizy jest para (lub różnica w parze). Dla \emph{szeregu czasowego} obserwacje są uporządkowane i zależność może dotyczyć wielu opóźnień. W tomie IV wrócimy do tego rozróżnienia przy teście Welcha, teście t dla prób zależnych, ANOVA z powtarzanymi pomiarami i modelach mieszanych.
+Dla \emph{niezależnych grup} każda osoba lub maszyna należy do jednej grupy. Dla \emph{prób sparowanych} ten sam obiekt obserwujemy przed i po interwencji, a właściwą jednostką analizy jest para (lub różnica w parze). Dla \emph{szeregu czasowego} obserwacje są uporządkowane i zależność może dotyczyć wielu opóźnień. W tym tomie wrócimy do tego rozróżnienia przy teście Welcha, teście t dla prób zależnych, ANOVA z powtarzanymi pomiarami i modelach mieszanych.
 
 
 \begin{twierdzenie}[Ile niezależnej informacji zawierają pomiary w grupach?]\label{thm:cluster-design}
-Niech $g,m\ge1$ i niech $X_{ji}$, $j=1,\ldots,g$, $i=1,\ldots,m$,
+Niech $g,m\in\mathbb N$, $g,m\ge1$ i niech $X_{ji}$, $j=1,\ldots,g$, $i=1,\ldots,m$,
 będą rzeczywistymi kwadratowo całkowalnymi zmiennymi losowymi.
 Załóżmy, że wszystkie mają średnią $\mu$ i wariancję $\sigma^2>0$,
 że różne grupy są niezależne, a kowariancja dwóch różnych pomiarów
 w tej samej grupie jest równa $\rho\sigma^2$ (dla wartości $\rho$
-zgodnych z nieujemną określonością macierzy kowariancji).
-Dla średniej $\overline X=(gm)^{-1}\sum_{j,i}X_{ji}$ zachodzi
+zgodnych z dodatnią półokreślonością macierzy kowariancji).
+Dla średniej $\overline X=(gm)^{-1}\sum_{j=1}^g\sum_{i=1}^m X_{ji}$ zachodzi
 \[
 \Var(\overline X)=\frac{\sigma^2}{gm}\bigl(1+(m-1)\rho\bigr).
 \]
@@ -103,6 +135,16 @@ $gm(m-1)$ uporządkowanych par różnych obserwacji z tej samej grupy,
 każdą o kowariancji $\rho\sigma^2$. Pary z różnych grup wnoszą zero.
 Stąd $\Var(S)=gm\sigma^2+gm(m-1)\rho\sigma^2$.
 Dzieląc przez $(gm)^2$, otrzymujemy tezę.
+Dla $m\ge2$ macierz kowariancji jednej grupy
+to $\sigma^2((1-\rho)I_m+\rho\mathbf 1\mathbf 1^{\mathsf T})$,
+gdzie $\mathbf 1=(1,\ldots,1)^{\mathsf T}$.
+Na rozpiętości $\mathbf 1$ ma wartość własną
+$\sigma^2(1+(m-1)\rho)$, a na przestrzeni
+ortogonalnej $\sigma^2(1-\rho)$.
+Nieujemność obu daje dokładny dopuszczalny
+przedział $-1/(m-1)\le\rho\le1$.
+Dla $m=1$ nie ma par różnych pomiarów,
+więc $\rho$ nie występuje w wariancji.
 \end{proof}
 \begin{przyklad}[Sto pomiarów nie musi oznaczać stu niezależnych obserwacji]
 Zmierzono $20$ urządzeń po $5$ razy, razem $100$ wyników.
@@ -117,7 +159,7 @@ analizę do poziomu niezależnych jednostek, jeżeli odpowiada to celowi.
 
 \section{Identyfikowalność: czy parametr da się w ogóle odzyskać?}
 \begin{definicja}[Identyfikowalność]\label{def:ident}
-Eksperyment statystyczny $\mathcal E=(\mathsf X,\calA,\{P_\theta:\theta\in\Theta\})$ nazywamy \emph{identyfikowalnym}, jeżeli dla dowolnych $\theta_1,\theta_2\in\Theta$ zachodzi implikacja
+Eksperyment statystyczny $\mathcal E=(\mathsf X,\calA,(P_\theta)_{\theta\in\Theta})$ nazywamy \emph{identyfikowalnym}, jeżeli dla dowolnych $\theta_1,\theta_2\in\Theta$ zachodzi implikacja
 \[
 P_{\theta_1}=P_{\theta_2}\quad\Longrightarrow\quad \theta_1=\theta_2.
 \]
@@ -129,14 +171,22 @@ Niech $\Theta=\R$ i $X\sim\Normal(\theta^2,1)$. Wówczas dla dowolnego $a>0$ roz
 \end{przyklad}
 
 \begin{twierdzenie}[Brak zgodności przy braku identyfikowalności]\label{thm:no-consistency}
-Niech $\Theta$ będzie przestrzenią metryczną z metryką $d$, a dla każdego $n\ge1$ dane $(X_1,\ldots,X_n)$ mają prawo $P_\theta^{\otimes n}$ na przestrzeni $\mathsf X^n$. Załóżmy, że istnieją różne $\theta_1,\theta_2\in\Theta$ takie, że $P_{\theta_1}=P_{\theta_2}$. Nie istnieje ciąg estymatorów $T_n:\mathsf X^n\to\Theta$, który byłby zgodny według prawdopodobieństwa jednocześnie dla $\theta_1$ i $\theta_2$, tzn. dla obu wartości miałby $d(T_n,\theta_j)\to0$ według $P_{\theta_j}^{\otimes n}$.
+Niech $\mathcal E=(\mathsf X,\calA,(P_\theta)_{\theta\in\Theta})$ będzie eksperymentem statystycznym, gdzie $\Theta$ jest przestrzenią metryczną z metryką $d$, a dla każdego $n\ge1$ dane $(X_1,\ldots,X_n)$ mają prawo $P_\theta^{\otimes n}$ na przestrzeni $\mathsf X^n$. Załóżmy, że istnieją różne $\theta_1,\theta_2\in\Theta$ takie, że $P_{\theta_1}=P_{\theta_2}$. Nie istnieje ciąg mierzalnych estymatorów $T_n:(\mathsf X^n,\calA^{\otimes n})\to(\Theta,\mathcal B(\Theta))$, który byłby zgodny według prawdopodobieństwa jednocześnie dla $\theta_1$ i $\theta_2$, tzn. dla obu wartości miałby $d(T_n,\theta_j)\to0$ według $P_{\theta_j}^{\otimes n}$.
 \end{twierdzenie}
 \begin{proof}
 Niech $\varepsilon=d(\theta_1,\theta_2)/3>0$ i zdefiniujmy zdarzenia $A_{n,j}=\{d(T_n,\theta_j)<\varepsilon\}$ dla $j=1,2$. Nierówność trójkąta daje $A_{n,1}\cap A_{n,2}=\varnothing$, ponieważ na ich przecięciu mielibyśmy $d(\theta_1,\theta_2)<2\varepsilon<d(\theta_1,\theta_2)$. Z drugiej strony rozkłady danych dla obu parametrów są takie same dla każdego $n$, gdyż równość miar zachowuje się przy iloczynie. Oznaczmy to wspólne prawo przez $Q_n$. Zgodność w $\theta_1$ oznacza $Q_n(A_{n,1})\to1$, a zgodność w $\theta_2$ oznacza $Q_n(A_{n,2})\to1$. To przeczy $Q_n(A_{n,1})+Q_n(A_{n,2})\le1$.
+W istocie dla każdego $n$ co najmniej dla jednego
+parametru $\theta_j$ prawdopodobieństwo błędu
+$d(T_n,\theta_j)\ge\varepsilon$ jest co najmniej $1/2$:
+suma tych dwóch prawdopodobieństw wynosi
+$2-Q_n(A_{n,1})-Q_n(A_{n,2})\ge1$.
 \end{proof}
 
 \begin{uwaga}
-Identyfikowalność nie wystarcza sama w sobie do istnienia estymatora o dobrych własnościach. Jest \emph{warunkiem koniecznym}, lecz do zgodności potrzebujemy również odpowiednio rozróżnialnych rozkładów oraz kontroli zachowania statystyk przy rosnącej próbie.
+Identyfikowalność modelu jest konieczna dla zgodnej estymacji całego parametru we wszystkich jego punktach, lecz nie wystarcza sama w sobie do istnienia estymatora o dobrych własnościach. Do zgodności potrzebujemy również odpowiednio rozróżnialnych rozkładów oraz kontroli zachowania statystyk przy rosnącej próbie.
+Funkcja parametru może być identyfikowalna nawet
+w nieidentyfikowalnym modelu; w przykładzie
+\ref{ex:not-identifiable} taką funkcją jest $\theta^2$.
 \end{uwaga}
 
 \section{Model zdominowany, gęstość i dlaczego nie zaczynamy od wiarygodności}
@@ -144,10 +194,47 @@ Identyfikowalność nie wystarcza sama w sobie do istnienia estymatora o dobrych
 Eksperyment $\mathcal E$ nazywamy \emph{zdominowanym}, jeżeli istnieje miara $\sigma$-skończona $\mu$ na $(\mathsf X,\calA)$ taka, że $P_\theta\ll\mu$ dla każdego $\theta\in\Theta$. Wówczas istnieją pochodne Radona--Nikodyma $p_\theta=\dd P_\theta/\dd\mu$. Dla każdej mierzalnej $A\subseteq\mathsf X$ zachodzi $P_\theta(A)=\int_Ap_\theta(x)\,\dd\mu(x)$.
 \end{definicja}
 
-W rodzinie Bernoulliego wybieramy miarę liczącą, a w rodzinie normalnej miarę Lebesgue'a. Dominacja pozwala później zdefiniować funkcję wiarygodności $L(\theta;x)$ poprzez $p_\theta(x)$ dla zaobserwowanego $x$. Trzeba jednak pamiętać, że funkcja wiarygodności \emph{nie jest rozkładem prawdopodobieństwa parametru} w podejściu klasycznym. Rozkłady a priori i a posteriori pojawią się w części bayesowskiej; do tej pory zmienna losowa jest obserwacją, a parametr pozostaje ustalony.
+W rodzinie Bernoulliego wybieramy miarę liczącą na
+$\{0,1\}$, a w rodzinie normalnej miarę Lebesgue'a
+$\lambda_1$ na $\R$. Dominacja pozwala zdefiniować
+funkcję wiarygodności $L(\theta;x)=p_\theta(x)$
+dla wybranej wersji gęstości i zaobserwowanego $x$.
+Wybór wersji przy nieprzeliczalnej przestrzeni
+parametrów ma znaczenie; odróżnimy go od
+równości miar w rozdziale~\ref{ch:likelihood}. Trzeba jednak pamiętać, że funkcja wiarygodności \emph{nie jest rozkładem prawdopodobieństwa parametru} w podejściu klasycznym. Rozkłady a priori i a posteriori pojawią się w części bayesowskiej; do tej pory zmienna losowa jest obserwacją, a parametr pozostaje ustalony.
+
+\begin{przyklad}[Identyfikowalny model niezdominowany]
+Niech $\mathsf X=\Theta=\R$ i $P_\theta=\delta_\theta$.
+Model identyfikuje parametr bez błędu w jednej
+obserwacji, ale nie jest zdominowany przez
+żadną $\sigma$-skończoną miarę borelowską $\mu$.
+\end{przyklad}
+\begin{proof}
+Gdyby $\delta_\theta\ll\mu$ dla każdego
+$\theta\in\R$, to $\mu(\{\theta\})>0$
+dla każdego $\theta$, gdyż
+$\delta_\theta(\{\theta\})=1$.
+Niech $\R=\bigcup_{n\ge1}E_n$ z $\mu(E_n)<\infty$.
+Dla ustalonych $n,k\ge1$ zbiór punktów
+$x\in E_n$ takich, że $\mu(\{x\})\ge 1/k$,
+jest skończony: dowolne $l$ różnych takich
+punktów mają sumaryczną masę co najmniej $l/k$,
+nie większą niż $\mu(E_n)$.
+Każdy punkt o dodatniej masie należy do
+jednego z tych zbiorów, a ich suma jest
+przeliczalna. To sprzeczność, ponieważ $\R$
+jest nieprzeliczalna. Identyfikowalność
+wynika z różności miar Diraca,
+zaś estymator $T(X)=X$ jest równy
+$\theta$ prawie na pewno względem $P_\theta$.
+\end{proof}
 
 \begin{przyklad}[Parametr wpływający na nośnik]\label{ex:uniform-support}
-Dla $\theta>0$ niech $X\sim\operatorname{Unif}(0,\theta)$, czyli $p_\theta(x)=\theta^{-1}\ind{(0,\theta)}(x)$. Obserwacja $x>0$ wyklucza wszystkie $\theta<x$. Nie wolno więc w analizie tego modelu pomijać zależności nośnika od parametru. Później zobaczymy, dlaczego standardowe twierdzenia asymptotyczne o MLE wymagają osobnego sprawdzenia warunków regularności.
+Dla $\theta>0$ niech $X\sim\operatorname{Unif}(0,\theta)$, czyli $p_\theta(x)=\theta^{-1}\ind{(0,\theta)}(x)$. Przy wskazanej wersji gęstości obserwacja $x>0$
+ma wiarygodność zero dla $\theta\le x$.
+Można nadać gęstości w punkcie $x=\theta$
+wartość $\theta^{-1}$ bez zmiany rozkładu;
+to pokazuje znaczenie ustalonej wersji gęstości. Nie wolno więc w analizie tego modelu pomijać zależności nośnika od parametru. Później zobaczymy, dlaczego standardowe twierdzenia asymptotyczne o MLE wymagają osobnego sprawdzenia warunków regularności.
 \end{przyklad}
 
 \section{Próba reprezentatywna, selekcja i obciążenie}
@@ -155,11 +242,16 @@ Dla $\theta>0$ niech $X\sim\operatorname{Unif}(0,\theta)$, czyli $p_\theta(x)=\t
 W modelu \emph{superpopulacyjnym} wartości badanych jednostek są zmiennymi losowymi o określonym rozkładzie. W modelu \emph{losowania z populacji skończonej} wartości $y_1,\ldots,y_N$ mogą być ustalone, a losowy jest wybór jednostek. Rozróżnienie ma znaczenie przy interpretacji wartości oczekiwanej i przy obliczaniu błędu estymatora.
 
 \begin{przyklad}[Nierówna reprezentacja grup]\label{ex:selection}
-Populacja zawiera 90 pracowników z grupy $A$, których średni wynik wynosi $10$, oraz 10 pracowników z grupy $B$, których średni wynik wynosi $50$. Średnia populacyjna to $0{,}9\cdot10+0{,}1\cdot50=14$. Jeśli z każdej grupy weźmiemy po 10 osób, otrzymamy w tych dwóch próbach średnie równe odpowiednio $10$ i $50$ oraz policzymy nieważoną średnią tych średnich grupowych, dostaniemy $30$, a nie $14$. To \emph{nie} oznacza, że średnia arytmetyczna jest złym wzorem; oznacza, że w próbie inna jest struktura grup niż w populacji. Poprawna średnia ważona udziałami populacyjnymi odzyskuje $14$, o ile średnie w grupach są reprezentatywne dla tych grup.
+Populacja zawiera 90 pracowników z grupy $A$, których średni wynik wynosi $10$, oraz 10 pracowników z grupy $B$, których średni wynik wynosi $50$. Średnia populacyjna to $0{,}9\cdot10+0{,}1\cdot50=14$. Jeśli z każdej grupy weźmiemy po 10 osób, otrzymamy w tych dwóch próbach średnie równe odpowiednio $10$ i $50$ oraz policzymy nieważoną średnią tych średnich grupowych, dostaniemy $30$, a nie $14$. To \emph{nie} oznacza, że średnia arytmetyczna jest złym wzorem; oznacza, że w próbie inna jest struktura grup niż w populacji. Średnia ważona udziałami populacyjnymi daje $0{,}9\cdot10+0{,}1\cdot50=14$
+dla podanych średnich grupowych. Ogólnie jest
+nieobciążonym estymatorem średniej populacyjnej,
+jeżeli obie średnie próbne są nieobciążone dla
+odpowiednich średnich grupowych, z liniowości
+wartości oczekiwanej.
 \end{przyklad}
 
 \begin{twierdzenie}[Nieobciążoność estymatora Horvitza--Thompsona]\label{thm:HT}
-Niech populacja składa się z $N\ge1$ jednostek o ustalonych wartościach $y_1,\ldots,y_N\in\R$. Niech $I_i\in\{0,1\}$ będzie wskaźnikiem włączenia jednostki $i$ do próby według dowolnego probabilistycznego schematu, dla którego $\pi_i=\E I_i=\Prob(I_i=1)>0$. Estymator sumy populacyjnej
+Niech populacja składa się z $N\ge1$ jednostek o ustalonych wartościach $y_1,\ldots,y_N\in\R$. Niech $I_i\in\{0,1\}$ będzie wskaźnikiem wyboru jednostki $i$ do próby według dowolnego probabilistycznego schematu, dla którego $\pi_i=\E I_i=\Prob(I_i=1)>0$. Estymator sumy populacyjnej
 \[
 \widehat T_{\mathrm{HT}}=\sum_{i=1}^N\frac{I_i y_i}{\pi_i}
 \]
@@ -167,35 +259,151 @@ spełnia $\E\widehat T_{\mathrm{HT}}=\sum_{i=1}^Ny_i$. Nie wymaga to niezależno
 \end{twierdzenie}
 \begin{proof}
 Każdy składnik jest całkowalny, ponieważ liczba jednostek jest skończona, a $\pi_i>0$. Z liniowości wartości oczekiwanej,
-$\E\widehat T_{\mathrm{HT}}=\sum_i(y_i/\pi_i)\E I_i=\sum_i y_i$. W dowodzie nie obliczamy żadnego iloczynu $I_iI_j$, dlatego założenie niezależności nie jest potrzebne. Przy liczeniu \emph{wariancji} trzeba byłoby uwzględnić wspólne prawdopodobieństwa włączenia jednostek.
+$\E\widehat T_{\mathrm{HT}}=\sum_{i=1}^N(y_i/\pi_i)\E I_i=\sum_{i=1}^N y_i$. W dowodzie nie obliczamy żadnego iloczynu $I_iI_j$, dlatego założenie niezależności nie jest potrzebne. Przy liczeniu \emph{wariancji} trzeba uwzględnić prawdopodobieństwa wspólnego wyboru jednostek, jak w następnym wniosku.
+\end{proof}
+
+\begin{wniosek}[Wariancja estymatora ważonego i prosty schemat bez zwracania]
+\label{cor:rp4-01-ht-variance}
+Przy założeniach Twierdzenia~\ref{thm:HT}
+niech $\pi_{ij}=\Prob(I_i=I_j=1)$,
+z konwencją $\pi_{ii}=\pi_i$. Wówczas
+\[
+ \Var(\widehat T_{\mathrm{HT}})
+ =\sum_{i,j=1}^N
+    (\pi_{ij}-\pi_i\pi_j)\frac{y_i y_j}{\pi_i\pi_j}.
+\]
+Jeżeli wybieramy jednostajnie $n$ różnych jednostek
+populacji o rozmiarze $N\ge2$, $1\le n\le N$, to dla
+$\overline y_N=N^{-1}\sum_{i=1}^N y_i$,
+$S_N^2=(N-1)^{-1}\sum_{i=1}^N(y_i-\overline y_N)^2$
+i średniej z próby $\overline Y=n^{-1}\sum_{i=1}^N I_i y_i$:
+\[
+ \E\overline Y=\overline y_N,
+ \qquad \Var(\overline Y)=\frac{1-n/N}{n}S_N^2.
+\]
+\end{wniosek}
+\begin{proof}
+Ponieważ $I_i$ są ograniczone,
+rozwinięcie wariancji skończonej sumy daje
+$\Cov(I_i,I_j)=\pi_{ij}-\pi_i\pi_j$
+dla wszystkich par, również dla $i=j$.
+Podstawiając współczynniki $y_i/\pi_i$
+otrzymujemy pierwszą formułę.
+W losowaniu jednostajnym bez zwracania
+$\pi_i=n/N$ z symetrii i $\sum_{i=1}^N I_i=n$.
+Dla $i\ne j$ mamy
+$\pi_{ij}=n(n-1)/(N(N-1))$, ponieważ para
+należy do dokładnie $\binom{N-2}{n-2}$ prób
+dla $n\ge2$, natomiast dla $n=1$
+prawdopodobieństwo wynosi zero.
+Pierwsza formuła na wartość oczekiwaną
+wynika z $\E I_i=n/N$.
+Dla wariancji połóżmy $z_i=y_i-\overline y_N$.
+Wówczas $\sum_{i=1}^Nz_i=0$ i
+$\overline Y-\overline y_N=n^{-1}\sum_{i=1}^N I_i z_i$.
+Jego średnia jest zerowa, więc po rozwinięciu kwadratu
+\[
+ \Var(\overline Y)=\frac1{n^2}
+ \left(\frac nN\sum_{i=1}^N z_i^2+
+       \frac{n(n-1)}{N(N-1)}\sum_{i\ne j} z_i z_j\right).
+\]
+Druga suma, po wszystkich $1\le i,j\le N$,
+$i\ne j$, to $-\sum_{i=1}^Nz_i^2$,
+gdyż kwadrat całej sumy to zero.
+Po podstawieniu otrzymujemy
+\[
+ \Var(\overline Y)=\frac{N-n}{nN(N-1)}
+                          \sum_{i=1}^Nz_i^2
+                  =\frac{1-n/N}{n}S_N^2 .
+\]
+Przy $n=N$ wariancja jest zerowa, gdyż obserwujemy
+całą populację. Dla $N=1$ i $n=1$ średnia
+jest deterministyczna, a $S_N^2$ w tej normalizacji
+nie jest określona.
 \end{proof}
 
 \begin{uwaga}[Kiedy nawet ważenie nie rozwiązuje problemu?]
-Jeśli nie znamy prawdopodobieństw włączenia lub ich oszacowania są błędne, waga $1/\pi_i$ może nie korygować selekcji. Jeśli dla pewnej jednostki $\pi_i=0$, nie można w ten sposób odzyskać jej wkładu do sumy z dostępnego schematu. Ponadto ekstremalnie duże wagi zwiększają wariancję. Statystyczna poprawność i precyzja to dwa różne zagadnienia.
+Jeśli nie znamy prawdopodobieństw wyboru lub ich oszacowania są błędne, waga $1/\pi_i$ może nie korygować selekcji. Jeśli dla pewnej jednostki $\pi_i=0$, nie można w ten sposób odzyskać jej wkładu do sumy z dostępnego schematu. Jeżeli wartości populacji są dowolne, a jednostka
+z $\pi_i=0$ nigdy nie jest obserwowana,
+dwie populacje różniące się tylko jej wartością
+prowadzą do tego samego prawa obserwacji i różnych sum.
+Nie istnieje więc estymator sumy nieobciążony
+dla wszystkich takich populacji.
+Ponadto bardzo duże wagi mogą zwiększać wariancję;
+dokładny wpływ zależy też od $\pi_{ij}$ i wartości $y_i$. Statystyczna poprawność i precyzja to dwa różne zagadnienia.
 \end{uwaga}
 
 \section{Obserwacje brakujące, cenzorowanie i mechanizm zbierania danych}
 Brak danej nie zawsze oznacza pustą komórkę, którą można bez szkody usunąć. Niech $X$ oznacza wartość, którą chcielibyśmy zaobserwować, $Z$ zmienne pomocnicze dostępne dla każdej jednostki, a $R\in\{0,1\}$ wskaźnik obserwacji $X$. Rozróżniamy trzy klasyczne sytuacje opisowe:
 \begin{itemize}
-\item \emph{MCAR} (brak całkowicie losowy): $R$ jest niezależny od $(X,Z)$; usuwanie rekordów nie powoduje selekcji względem tych zmiennych, lecz zmniejsza liczebność próby.
+\item \emph{MCAR} (brak całkowicie losowy): $R$ jest niezależny od $(X,Z)$; rozkład pojedynczego $(X,Z)$ warunkowo względem $R=1$ jest taki sam jak bez warunkowania, jeżeli $\Prob(R=1)>0$; nie daje to samo w sobie niezależności całej próby.
 \item \emph{MAR} (brak losowy warunkowo): $R$ i $X$ są warunkowo niezależne przy zadanym $Z$; po uwzględnieniu obserwowanych zmiennych $Z$ brak nie zależy już od niezaobserwowanego $X$.
 \item \emph{MNAR} (brak zależny od niezaobserwowanych wartości): zależność braków od $X$ pozostaje nawet po warunkowaniu względem $Z$; z danych obserwowanych zwykle nie da się jej jednoznacznie rozpoznać bez dodatkowych założeń.
 \end{itemize}
 Powyższe sformułowania dotyczą uproszczonego przypadku, w którym $Z$ jest zawsze obserwowana, a brak może dotyczyć tylko $X$. Nie wynika z nich, że zwykłe usuwanie brakujących rekordów przy MAR daje nieobciążone oszacowania: potrzebne jest poprawne uwzględnienie $Z$ i mechanizmu selekcji. Terminologia jest zależna od tego, które zmienne uznajemy za obserwowane. W rzeczywistych problemach z wieloma brakującymi zmiennymi formalne definicje odnoszą się do całej maski braków i części obserwowanej danych.
 
+\begin{przyklad}[Brak warunkowo losowy nie gwarantuje poprawności nieważonej średniej]
+Niech $Z\sim\operatorname{Bernoulli}(1/2)$,
+$X=Z+\varepsilon$, gdzie $\varepsilon$ jest
+niezależna od $Z$ i przyjmuje $-1,1$ po $1/2$.
+Warunkowo względem $Z$ losujemy $R$
+niezależnie od $\varepsilon$ z
+$\Prob(R=1\mid Z=0)=1/4$,
+$\Prob(R=1\mid Z=1)=3/4$.
+Wtedy mechanizm jest MAR, zaś
+$\E X=1/2$ i $\E[X\mid R=1]=3/4$.
+\end{przyklad}
+\begin{proof}
+Niezależność warunkowa $R,\varepsilon$ względem
+$Z$ oznacza niezależność $R,X$ względem $Z$,
+ponieważ $X=Z+\varepsilon$.
+Zatem zachodzi MAR. Z twierdzenia o prawdopodobieństwie
+całkowitym $\Prob(R=1)=\tfrac12\cdot\tfrac14+
+\tfrac12\cdot\tfrac34=1/2$,
+a $\Prob(Z=1\mid R=1)=(1/2\cdot3/4)/(1/2)=3/4$.
+Mamy $\E[\varepsilon\mid Z,R]=0$,
+więc $\E[X\mid R=1]=3/4$, mimo że $\E X=1/2$.
+Przy znanej funkcji $\pi(Z)=\Prob(R=1\mid Z)$
+i dodatnim $\pi(Z)$,
+\[
+ \E\left[\frac{RX}{\pi(Z)}\right]
+ =\E\left[X\frac{\E[R\mid X,Z]}{\pi(Z)}\right]
+ =\E X=\tfrac12.
+\]
+To pokazuje rolę znajomości mechanizmu
+braków; ogólne metody estymacji i imputacji
+przedstawimy dalej.
+\end{proof}
+
 \begin{przyklad}[Cenzorowanie a brak danych]
-W badaniu awaryjności obserwujemy maszynę przez $T=100$ godzin. Jeśli do chwili $T$ nie uległa awarii, nie wiemy, kiedy awaria wystąpi, ale wiemy, że czas życia przekracza $100$. Jest to \emph{prawostronne cenzorowanie}, a nie obserwacja, którą można utożsamiać z czasem awarii równym $100$. Późniejsze metody analizy przeżycia muszą włączyć tę informację do modelu.
+W badaniu awaryjności obserwujemy maszynę przez $T=100$ godzin. Jeśli do chwili $T$ nie uległa awarii, nie wiemy, kiedy awaria wystąpi, ale wiemy, że czas życia przekracza $100$. Jest to \emph{prawostronne cenzorowanie}, a nie obserwacja, którą można utożsamiać z czasem awarii równym $100$. Późniejsze metody analizy przeżycia muszą uwzględnić tę informację w modelu.
 \end{przyklad}
 
 \section{Czego nie zapewniają same dane: zależność, mylenie korelacji z przyczynowością i błędna specyfikacja}
 Przyjmijmy, że mamy dane o liczbie reklamacji i czasie pracy urządzenia. Obserwowana korelacja może pochodzić z tego, że dłużej pracujące urządzenia częściej ulegają awarii, bez różnicy w ich niezawodności. Wnioskowanie o przyczynach wymaga osobnego modelu mechanizmu interwencji lub kontroli zmiennych zakłócających. Zależność statystyczna nie jest równoznaczna ze związkiem przyczynowym.
 
 \begin{przyklad}[Przybliżony model dwumianowy może zawodzić]
-Jeśli wadliwość zależy od partii, to warunkowo na losowym parametrze partii $P$ wyniki mogą być niezależnymi zmiennymi Bernoulliego, ale bez warunkowania dodatnio skorelowane. Przy $X_i\mid P\sim\operatorname{Bernoulli}(P)$ i niezależności warunkowej,
+Jeśli wadliwość zależy od partii, to warunkowo na losowym parametrze partii $P$ wyniki mogą być niezależnymi zmiennymi Bernoulliego, ale bez warunkowania dodatnio skorelowane. Niech $P$ będzie zmienną losową o wartościach w $[0,1]$. Przy $X_i\mid P\sim\operatorname{Bernoulli}(P)$ i niezależności warunkowej,
 \[
 \Cov(X_i,X_j)=\Var(P),\qquad i\neq j.
 \]
-\emph{Uzasadnienie.} Wzór na kowariancję całkowitą daje $\Cov(X_i,X_j)=\E\Cov(X_i,X_j\mid P)+\Cov(\E[X_i\mid P],\E[X_j\mid P])=0+\Var(P)$. Jeśli $P$ nie jest stałe prawie na pewno, liczba obserwacji nie zapewnia informacji takiej jak w niezależnym modelu $\Bin(n,p)$.
+\emph{Uzasadnienie.} Warunkowo względem $P$,
+$\E[X_i\mid P]=P$, a dla $i\ne j$ niezależność
+warunkowa daje $\E[X_iX_j\mid P]=P^2$.
+Z wieży mamy $\E X_iX_j=\E P^2$
+oraz $\E X_i=\E X_j=\E P$,
+więc $\Cov(X_i,X_j)=\E P^2-(\E P)^2=\Var(P)$. Dodatkowo, z wieży wartości oczekiwanych
+$\E X_i=\bar p:=\E P$, a ponieważ $X_i\in\{0,1\}$,
+$\Var(X_i)=\bar p(1-\bar p)$.
+Dla $S_n=\sum_{i=1}^n X_i$ mamy więc
+\[
+ \Var(S_n)=n\bar p(1-\bar p)+n(n-1)\Var(P).
+\]
+Jeśli $P$ nie jest stałe prawie na pewno i $n\ge2$,
+wariancja jest ściśle większa od wariancji
+niezależnego modelu $\Bin(n,\bar p)$.
+Nie można zatem wnioskować o precyzji średniej
+na podstawie samej liczby obserwacji.
 \end{przyklad}
 
 \section{Jak w praktyce wybrać model?}
@@ -216,15 +424,15 @@ Wielokrotne pomiary & Model zależności, model mieszany & Identyfikator jednost
 \end{tabular}
 \end{center}
 
-\begin{zadanie}[Pierwsza analiza jakości produkcji]\label{zad:quality-case}
+\begin{przyklad}[Pierwsza analiza jakości produkcji]\label{zad:quality-case}
 W próbie $100$ produktów stwierdzono $7$ wadliwych. Wiadomo, że $80$ produktów pochodzi z jednej zmiany, a pozostałe $20$ z innej. Jakie informacje mamy, co możemy obliczyć i czego jeszcze nie wolno wnioskować?
-\par\emph{Rozwiązanie.} Wskaźnik wadliwości próby wynosi $\widehat p=7/100=0{,}07$. Nie jest on automatycznie prawdopodobieństwem wady w całej produkcji. Do tego potrzebujemy określić populację, sposób losowania i zależność między wynikami. Jeśli produkty pobrano losowo i niezależnie z procesu o wspólnym parametrze $p$, liczba wad ma prawo $\Bin(100,p)$; w innym przypadku może być potrzebny model z efektem zmiany lub model hierarchiczny. Bez podania liczby wad na każdej zmianie nie możemy również porównać zmian. Testowanie hipotezy $p=0{,}05$ albo przedział ufności dla $p$ należy do kolejnych rozdziałów, ponieważ wymaga jeszcze zdefiniowania poziomu błędu i metody konstrukcji wniosku.
-\end{zadanie}
+\par\emph{Analiza.} Wskaźnik wadliwości próby wynosi $\widehat p=7/100=0{,}07$. Nie jest on automatycznie prawdopodobieństwem wady w całej produkcji. Do tego potrzebujemy określić populację, sposób losowania i zależność między wynikami. Jeśli produkty pobrano losowo i niezależnie z procesu o wspólnym parametrze $p$, liczba wadliwych produktów ma prawo $\Bin(100,p)$; w innym przypadku może być potrzebny model z efektem zmiany lub model hierarchiczny. Bez podania liczby wad na każdej zmianie nie możemy również porównać zmian. Testowanie hipotezy $p=0{,}05$ albo przedział ufności dla $p$ należy do kolejnych rozdziałów, ponieważ wymaga jeszcze zdefiniowania poziomu błędu i metody konstrukcji wniosku.
+\end{przyklad}
 
-\begin{zadanie}[Kiedy próba prosta nie jest właściwym modelem?]
+\begin{przyklad}[Kiedy próba prosta nie jest właściwym modelem?]
 Dla każdego z $40$ pacjentów wykonano po $3$ pomiary ciśnienia w kolejnych dniach. Czy dysponujemy próbą prostą o liczności $120$?
-\par\emph{Rozwiązanie.} Nie wynika to z opisu. Pomiary tej samej osoby mogą dzielić wspólną nieobserwowaną cechę. Nie wolno więc traktować liczby $120$ jako liczby niezależnych pacjentów. Potrzebujemy identyfikatora osoby i modelu korelacji wewnątrzosobniczej (np. modelu efektów losowych) lub statystyki sprowadzającej dane do poziomu pacjenta, jeśli to odpowiada celowi analizy. Dalsze porównania powtórzonych pomiarów przedstawimy przy modelach mieszanych.
-\end{zadanie}
+\par\emph{Analiza.} Nie wynika to z opisu. Pomiary tej samej osoby mogą dzielić wspólną nieobserwowaną cechę. Nie wolno więc traktować liczby $120$ jako liczby niezależnych pacjentów. Potrzebujemy identyfikatora osoby i modelu korelacji wewnątrzosobniczej (np. modelu efektów losowych) lub statystyki sprowadzającej dane do poziomu pacjenta, jeśli to odpowiada celowi analizy. Dalsze porównania powtórzonych pomiarów przedstawimy przy modelach mieszanych.
+\end{przyklad}
 
 \paragraph{Podsumowanie praktyczne rozdziału 1.}
 Statystyka zaczyna się \emph{przed} obliczeniem pierwszej średniej. Trzeba ustalić: (i) populację docelową, (ii) mechanizm pomiaru i selekcji, (iii) przestrzeń możliwych rozkładów, (iv) parametr lub wielkość, którą chcemy poznać, (v) rodzaj zależności między obserwacjami i (vi) możliwe naruszenia założeń. Gdy te elementy nie są określone, nawet poprawny algebraicznie test może odpowiadać na niewłaściwe pytanie.
