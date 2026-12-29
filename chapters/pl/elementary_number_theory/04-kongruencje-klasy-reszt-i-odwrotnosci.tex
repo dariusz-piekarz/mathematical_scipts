@@ -1,0 +1,526 @@
+% TL-04 — Elementarna teoria liczb
+\chapter{Kongruencje, klasy reszt i odwrotności modularne}
+\label{tl:ch:congruences}
+\providecommand{\atlasref}[2]{#2}
+
+Podzielność różnicy dwóch liczb określa zgodność ich reszt
+z dzielenia przez ustalony moduł. Ten prosty warunek
+pozwala zastąpić arytmetykę nieskończonego zbioru
+$\mathbb Z$ rachunkiem na skończonym zbiorze klas.
+W tym rozdziale korzystamy z własności NWD
+z rozdziału~\ref{tl:ch:divisibility} i rozwiązywalności
+równań całkowitych z rozdziału~\ref{tl:ch:linear-diophantine}.
+Uogólnioną konstrukcję pierścienia ilorazowego
+wyłożono w \atlasref{AA-09::aa:tw:ring-quotient}{algebrze abstrakcyjnej}.
+Wyprowadzamy konkretne reguły rachunku modularnego
+wraz z warunkami skracania i odwracalności.
+
+\section{Relacja kongruencji}
+
+\begin{definicja}[Kongruencja modulo $m$]
+\label{tl:def:congruence}
+Dla ustalonego $m\in\mathbb N$ oraz $a,b\in\mathbb Z$
+piszemy
+$a\equiv b\pmod m$, jeżeli $m\mid(a-b)$.
+Wówczas $a,b$ są przystające modulo $m$,
+a relację tę nazywamy kongruencją modulo $m$.
+\end{definicja}
+Moduł jest dodatni. Dla $m=1$ każde dwie liczby
+całkowite są przystające; w dalszych stwierdzeniach
+o jednostkach rozpatrujemy głównie $m\ge2$,
+aby rozróżniać klasy zera i jedności.
+
+\begin{twierdzenie}[Kongruencja i dzielenie z resztą]
+\label{tl:thm:congruence-remainders}
+Dla każdego $m\ge1$ kongruencja modulo $m$ jest
+relacją równoważności na $\mathbb Z$.
+Dwie liczby są przystające dokładnie wtedy,
+gdy mają tę samą nieujemną resztę z dzielenia przez $m$.
+Zbiór klas równoważności to
+$\mathbb Z/m\mathbb Z$ i ma dokładnie $m$ elementów,
+z przedstawicielami $0,1,\ldots,m-1$.
+Klasa liczby $a$ jest zbiorem
+$[a]_m=a+m\mathbb Z$.
+\end{twierdzenie}
+\begin{proof}
+Zwrotność wynika z $m\mid0$.
+Z podzielności $a-b$ przez $m$ wynika podzielność
+$b-a=-(a-b)$, co daje symetrię.
+Jeżeli $m\mid(a-b)$ i $m\mid(b-c)$, to
+$m\mid(a-b+b-c)=a-c$, stąd przechodniość.
+Z definicji $[a]_m=\{b:m\mid b-a\}=a+m\mathbb Z$.
+
+Dzieląc $a,b$ przez $m$ z resztą, zapisujemy
+$a=mq+r$, $b=mq'+r'$ przy $0\le r,r'<m$.
+Jeżeli $r=r'$, różnica $a-b=m(q-q')$ jest podzielna
+przez $m$. Jeżeli natomiast $m\mid a-b$,
+to $m\mid r-r'$ po odjęciu $m(q-q')$.
+Ponieważ $|r-r'|<m$, wynika $r=r'$.
+Każda liczba jest więc przystająca do dokładnie
+jednego elementu $\{0,\ldots,m-1\}$,
+a różne elementy tego zbioru nie są przystające.
+Zatem klas jest dokładnie $m$.
+\end{proof}
+
+\begin{przyklad}[Przedstawiciele tej samej klasy]
+Modulo $7$ liczby $-23,5,12,19$ są przystające,
+bo wszystkie należą do $5+7\mathbb Z$.
+Liczba $-2$ także należy do tej klasy,
+ale jej nieujemna reszta wynosi $5$.
+Zapis klasy $[-2]_7=[5]_7$ nie oznacza równości
+$-2=5$ jako liczb całkowitych.
+\end{przyklad}
+
+\begin{stwierdzenie}[Rodziny modułów]
+\label{tl:prop:moduli}
+Niech $m,n\in\mathbb N$. Jeżeli $m\mid n$ i
+$a\equiv b\pmod n$, to $a\equiv b\pmod m$.
+Ponadto
+\[
+ a\equiv b\pmod m\text{ oraz }a\equiv b\pmod n
+ \quad\Longleftrightarrow\quad
+ a\equiv b\pmod{\operatorname{NWW}(m,n)}.
+\]
+\end{stwierdzenie}
+\begin{proof}
+Jeżeli $n\mid(a-b)$ i $m\mid n$, z przechodniości
+podzielności wynika $m\mid(a-b)$.
+Obie kongruencje oznaczają, że $a-b$ jest wspólną
+wielokrotnością $m,n$. Z definicji NWW z rozdziału
+\ref{tl:ch:divisibility} jest to równoważne
+$\operatorname{NWW}(m,n)\mid(a-b)$.
+\end{proof}
+W następnym rozdziale przejdziemy od wspólnej klasy reszt
+do układów, w których zadane moduły i różne reszty
+trzeba pogodzić.
+
+\section{Rachunek w pierścieniu klas reszt}
+
+\begin{twierdzenie}[Zgodność kongruencji z działaniami]
+\label{tl:thm:congruence-ring}
+Jeżeli $a\equiv a'\pmod m$ i $b\equiv b'\pmod m$, to
+\[
+ a\pm b\equiv a'\pm b'\pmod m,\qquad
+ ab\equiv a'b'\pmod m.
+\]
+W szczególności wzory
+$[a]_m+[b]_m=[a+b]_m$ i
+$[a]_m[b]_m=[ab]_m$ są niezależne od wyboru
+przedstawicieli i określają na $\mathbb Z/m\mathbb Z$
+pierścień przemienny z jedynką.
+\end{twierdzenie}
+\begin{proof}
+Różnice sum i różnic są odpowiednio równe
+$(a-a')+(b-b')$ i $(a-a')-(b-b')$,
+oba składniki są podzielne przez $m$.
+Dla iloczynu używamy rozkładu
+\[
+ ab-a'b'=a(b-b')+b'(a-a').
+\]
+Każdy składnik jest podzielny przez $m$,
+więc również ich suma. To uzasadnia niezależność
+wyników działań od reprezentantów.
+Łączność i przemienność obu działań oraz rozdzielność
+mnożenia względem dodawania wynikają z odpowiadających
+identyczności w $\mathbb Z$, przeniesionych do klas.
+Elementami neutralnymi są $[0]_m$ i $[1]_m$,
+a odwrotnością addytywną $[a]_m$ jest $[-a]_m$.
+Konstrukcja daje pierścień przemienny z jedynką,
+przy czym dla $m=1$ jedynka jest równa zeru.
+\end{proof}
+Przyjmując $m\ge2$, klasa $[1]_m$ nie jest zerem.
+Względem tworzonego pierścienia naturalne
+odwzorowanie $\pi_m:\mathbb Z\to\mathbb Z/m\mathbb Z$,
+$\pi_m(a)=[a]_m$, jest homomorfizmem surjektywnym:
+zachowanie działań wynika z definicji, a surjektywność
+z istnienia reprezentantów. Jego jądro jest dokładnie
+$m\mathbb Z$, ponieważ $\pi_m(a)=[0]_m$
+oznacza $m\mid a$.
+
+\begin{wniosek}[Potęgi i wielomiany]
+\label{tl:cor:poly-cong}
+Jeżeli $a\equiv b\pmod m$, to dla każdego
+$k\in\mathbb N_0$ mamy $a^k\equiv b^k\pmod m$,
+przy konwencji $a^0=1$ również dla $a=0$.
+Jeżeli $P(X)\in\mathbb Z[X]$, to
+$P(a)\equiv P(b)\pmod m$.
+\end{wniosek}
+\begin{proof}
+Dla $k=0$ obie potęgi są jedynkami.
+Jeżeli $a^k\equiv b^k\pmod m$, to zgodność
+mnożenia z twierdzenia~\ref{tl:thm:congruence-ring}
+daje $a^{k+1}=a^ka\equiv b^kb=b^{k+1}$.
+Dowód przez indukcję daje pierwszą tezę.
+Wielomian jest skończoną sumą jednomianów
+$c_ka^k$ z całkowitymi współczynnikami.
+Każdy taki jednomian zachowuje kongruencję,
+a zgodność dodawania przenosi ją na całą sumę.
+\end{proof}
+Analogicznie dla wielomianu wielu zmiennych:
+jeżeli wszystkie współrzędne są parami przystające
+modulo $m$, to każda potęga i iloczyn współrzędnych
+zachowują przystawanie, a więc również ich skończona suma.
+
+\begin{przyklad}[Redukowanie w trakcie rachunku]
+Aby obliczyć resztę z $23^4+17^3-9$ przez $11$,
+redukujemy argumenty do $23\equiv1$, $17\equiv6$
+i $9\equiv-2$ modulo $11$.
+Następnie $6^2=36\equiv3$ i $6^3\equiv18\equiv7$.
+Otrzymujemy $1^4+7+2=10\pmod{11}$.
+Nie było potrzeby obliczania pełnych potęg.
+\end{przyklad}
+
+\section{Skracanie i dzielniki zera}
+
+\begin{twierdzenie}[Poprawna reguła skracania]
+\label{tl:thm:cong-cancel}
+Niech $m\in\mathbb N$, $c\in\mathbb Z$ i
+$d=\operatorname{NWD}(c,m)>0$.
+Dla dowolnych $a,b\in\mathbb Z$ zachodzi równoważność
+\[
+ ca\equiv cb\pmod m
+ \quad\Longleftrightarrow\quad
+ a\equiv b\pmod{m/d}.
+\]
+W szczególności, jeśli $c,m$ są względnie pierwsze,
+skracamy $c$ bez zmiany modułu.
+\end{twierdzenie}
+\begin{proof}
+Kongruencja po lewej oznacza $m\mid c(a-b)$.
+Niech $m=dm'$ i $c=dc'$, gdzie
+$\operatorname{NWD}(m',c')=1$. Poprzedni rachunek
+podzielności z rozdziału~\ref{tl:ch:divisibility}
+pozwala skrócić niezerowe $d$:
+$m'\mid c'(a-b)$. Z lematu Euklidesa i względnej
+pierwszości wynika $m'\mid(a-b)$.
+Odwrotnie, jeśli $m'\mid a-b$, to
+$m'=m/d$ i $c=dc'$ implikują $m\mid c(a-b)$.
+Wynika stąd równoważność, również gdy $c=0$:
+wówczas $d=m$ i prawa strona ma moduł $1$.
+\end{proof}
+\begin{przyklad}[Skrócenie zmieniające moduł]
+Mamy $6\cdot1\equiv6\cdot3\pmod{12}$,
+ale $1\not\equiv3\pmod{12}$.
+Ponieważ $\operatorname{NWD}(6,12)=6$,
+poprawny wniosek to $1\equiv3\pmod2$.
+Skracanie jak w zwykłych równaniach liczbowych
+bez uwzględnienia NWD może więc dać fałszywy wynik.
+\end{przyklad}
+
+\begin{twierdzenie}[Jednostki i niezerowe dzielniki zera]
+\label{tl:thm:units}
+Dla $m\ge2$ klasa $[a]_m$ jest odwracalna
+w pierścieniu $\mathbb Z/m\mathbb Z$ dokładnie wtedy,
+gdy $\operatorname{NWD}(a,m)=1$.
+Każda niezerowa klasa nieodwracalna jest dzielnikiem zera.
+W szczególności $\mathbb Z/m\mathbb Z$ jest ciałem
+wtedy i tylko wtedy, gdy $m$ jest liczbą pierwszą.
+\end{twierdzenie}
+\begin{proof}
+Klasa $[a]_m$ jest odwracalna dokładnie wtedy,
+gdy istnieje $b\in\mathbb Z$, dla którego $ab\equiv1\pmod m$,
+czyli $ab-1=mk$ dla pewnego $k\in\mathbb Z$.
+To równoważne istnieniu kombinacji
+$a b+m(-k)=1$. Z identyczności Bézouta
+(twierdzenie~\ref{tl:thm:bezout})
+jest to równoważne warunkowi $\operatorname{NWD}(a,m)=1$.
+
+Jeśli $[a]_m\ne[0]_m$ jest nieodwracalna,
+to $d=\operatorname{NWD}(a,m)>1$ i $d<m$,
+gdyż $d=m$ oznaczałoby $m\mid a$.
+Liczba $m/d$ jest całkowita i leży ściśle między
+$0$ i $m$, więc jej klasa jest niezerowa.
+Jednocześnie $a(m/d)=(a/d)m$, zatem
+$[a]_m[m/d]_m=[0]_m$.
+Jest to definicja niezerowego dzielnika zera.
+
+Jeśli $m=p$ jest pierwsza, każdy niezerowy
+przedstawiciel $1\le a<p$ ma NWD z $p$ równy $1$;
+każda niezerowa klasa posiada zatem odwrotność.
+Pierścień jest przemienny i $[1]\ne[0]$, więc jest ciałem.
+Jeżeli natomiast $m$ jest złożona, to $m=uv$
+dla $1<u,v<m$. Obie klasy $[u]_m,[v]_m$ są niezerowe,
+a ich iloczyn jest zerem. Ciało nie może mieć
+niezerowych dzielników zera, gdyż pomnożenie
+$[u][v]=0$ przez odwrotność $[u]$ dałoby $[v]=0$.
+Stąd nie jest ciałem.
+\end{proof}
+Pierścień klas reszt dla $m\ge2$ ma więc szczególnie
+prostą strukturę: każda niezerowa klasa jest albo jednostką,
+albo dzielnikiem zera. Grupa wszystkich jednostek
+$(\mathbb Z/m\mathbb Z)^\times$ jest zamknięta
+na mnożenie i odwracanie. Przemienność pochodzi z pierścienia,
+a neutralny element to $[1]_m$.
+Szczegółowe własności tej grupy i jej struktury
+rozwiniemy później.
+
+\begin{stwierdzenie}[Wyznaczanie odwrotności]
+Jeśli $\operatorname{NWD}(a,m)=1$, to rozszerzony
+algorytm Euklidesa dla pary $(a,m)$ wyznacza liczby
+$u,v\in\mathbb Z$ takie, że $au+mv=1$.
+Wtedy $[u]_m$ jest odwrotnością $[a]_m$
+i jest jedyną taką klasą.
+\end{stwierdzenie}
+\begin{proof}
+Istnienie współczynników i algorytm wynikają z
+twierdzenia~\ref{tl:thm:extended-euclid}.
+Po odjęciu $mv$ mamy $au\equiv1\pmod m$,
+więc $[u]_m$ jest odwrotnością.
+Jeżeli $au\equiv aw\equiv1\pmod m$,
+z twierdzenia~\ref{tl:thm:cong-cancel} i względnej
+pierwszości otrzymujemy $u\equiv w\pmod m$.
+Zatem klasa jest jedna.
+\end{proof}
+
+\begin{przyklad}[Odwrotności przy module pierwszym i złożonym]
+Dla $a=37$, $m=101$ algorytm daje
+$101=2\cdot37+27$, $37=27+10$,
+$27=2\cdot10+7$, $10=7+3$, $7=2\cdot3+1$.
+Podstawiając wstecz:
+\[
+ 1=7-2\cdot3=3\cdot7-2\cdot10
+  =3\cdot27-8\cdot10
+  =11\cdot27-8\cdot37=11\cdot101-30\cdot37.
+\]
+Stąd odwrotność $37$ modulo $101$ to klasa $[-30]_{101}$
+czyli $[71]_{101}$.
+Dla przykładu złożonego modułu $m=35$,
+$3\cdot12=36\equiv1\pmod{35}$,
+więc $[12]_{35}$ jest odwrotnością $[3]_{35}$.
+Natomiast $[5]_{35}$ nie ma odwrotności:
+$[5]_{35}[7]_{35}=[0]_{35}$.
+\end{przyklad}
+
+\section{Kongruencje liniowe}
+
+\begin{twierdzenie}[Pełny opis $ax\equiv b\pmod m$]
+\label{tl:thm:linear-congruence}
+Niech $a,b\in\mathbb Z$, $m\in\mathbb N$ i
+$d=\operatorname{NWD}(a,m)$.
+Kongruencja $ax\equiv b\pmod m$ ma rozwiązanie
+dokładnie wtedy, gdy $d\mid b$.
+Wtedy, pisząc $a'=a/d$, $b'=b/d$, $m'=m/d$,
+ma jedną klasę rozwiązań modulo $m'$,
+$[x_0]_{m'}$, a wśród klas modulo $m$ dokładnie $d$
+rozwiązań:
+\[
+ [x_0+jm']_m,\qquad j=0,\ldots,d-1.
+\]
+Jeżeli $m'=1$, klasa modulo $1$ oznacza cały zbiór
+$\mathbb Z$ i wszystkie $m$ klas modulo $m$
+są rozwiązaniami.
+\end{twierdzenie}
+\begin{proof}
+Kongruencja jest równoważna istnieniu $k\in\mathbb Z$
+takiego, że $ax-mk=b$. Z twierdzenia~\ref{tl:thm:linear-dio}
+rozwiązanie istnieje dokładnie wtedy, gdy
+$\operatorname{NWD}(a,-m)=d$ dzieli $b$.
+Jeżeli $d\mid b$, po skróceniu $d$ w równaniu
+otrzymujemy równoważną kongruencję
+$a'x\equiv b'\pmod{m'}$.
+Gdy $m'>1$, liczby $a',m'$ są względnie pierwsze,
+zatem klasa $[a']_{m'}$ ma odwrotność
+i istnieje jednoznaczne rozwiązanie
+$x_0\equiv(a')^{-1}b'\pmod{m'}$.
+Jeśli $m'=1$, każda liczba jest rozwiązaniem
+tej kongruencji, co odpowiada jednej klasie modulo $1$.
+
+W obu przypadkach całkowite rozwiązania tworzą zbiór
+$x_0+m'\mathbb Z$.
+Klasy $[x_0+jm']_m$ dla $j=0,\ldots,d-1$
+są różne: z $m\mid(j-j')m'$ i $m=dm'$ wynika
+$d\mid j-j'$, a $|j-j'|<d$ daje $j=j'$.
+Dla każdej liczby $x_0+qm'$, dzielimy $q$ przez $d$,
+$q=d\ell+j$, $0\le j<d$. Stąd
+$x_0+qm'=x_0+jm'+\ell m$, więc rozpatrzona lista
+zawiera wszystkie klasy rozwiązujące kongruencję.
+\end{proof}
+
+\begin{przyklad}[Trzy rozwiązania i przypadek bez rozwiązań]
+Dla $9x\equiv12\pmod{15}$ mamy $d=3$.
+Redukujemy do $3x\equiv4\pmod5$.
+Ponieważ $3^{-1}\equiv2\pmod5$, otrzymujemy
+$x\equiv8\equiv3\pmod5$, czyli klasy
+$3,8,13$ modulo $15$.
+Dla równania $9x\equiv11\pmod{15}$ nie ma
+rozwiązania, ponieważ $3\nmid11$.
+\end{przyklad}
+
+\begin{wniosek}[Jądro i obraz mnożenia przez stałą klasę]
+Dla $m\ge1$ i $a\in\mathbb Z$ odwzorowanie
+$f_a:\mathbb Z/m\mathbb Z\to\mathbb Z/m\mathbb Z$,
+$f_a([x]_m)=[ax]_m$, jest homomorfizmem grup addytywnych.
+Przy $d=\operatorname{NWD}(a,m)$ ma jądro o liczności $d$,
+obraz o liczności $m/d$, a każdy element obrazu ma
+dokładnie $d$ przeciwobrazów. Obraz składa się z klas
+reprezentowanych przez wielokrotności $d$.
+\end{wniosek}
+\begin{proof}
+Dobrą określoność i zachowanie dodawania daje
+twierdzenie~\ref{tl:thm:congruence-ring}.
+Przeciwobrazy klasy $[b]_m$ to rozwiązania
+kongruencji z poprzedniego twierdzenia:
+jest ich zero, jeśli $d\nmid b$, a dokładnie $d$,
+jeśli $d\mid b$. Ponieważ $d\mid m$, podzielność
+przedstawiciela przez $d$ nie zależy od jego wyboru.
+Reprezentantów z zakresu $0,\ldots,m-1$ podzielnych
+przez $d$ jest $m/d$,
+a klasa zerowa ma $d$ przeciwobrazów.
+\end{proof}
+
+\section{Rachunek ułamków przy odwracalnych mianownikach}
+
+\begin{definicja}[Liczby wymierne o mianowniku względnie pierwszym z modułem]
+Dla $m\ge2$ niech
+\[
+ R_m=\{a/b\in\mathbb Q:a,b\in\mathbb Z,\ b\ne0,
+                                  \ \operatorname{NWD}(b,m)=1\}.
+\]
+Dla takiego ułamka chcemy zdefiniować jego klasę modulo
+$m$ wzorem $[a]_m[b]_m^{-1}$.
+\end{definicja}
+
+\begin{twierdzenie}[Redukcja ułamków modulo $m$]
+Zbiór $R_m$ jest podpierścieniem $\mathbb Q$,
+a odwzorowanie
+\[
+ \rho_m:R_m\to\mathbb Z/m\mathbb Z,\qquad
+ \rho_m(a/b)=[a]_m[b]_m^{-1}
+\]
+jest dobrze określonym surjektywnym homomorfizmem
+pierścieni. Jego jądrem jest
+$mR_m=\{mx:x\in R_m\}$.
+\end{twierdzenie}
+\begin{proof}
+Jeśli $b,d$ są względnie pierwsze z $m$, to ich
+iloczyn jest względnie pierwszy z $m$. Istotnie,
+gdyby $\operatorname{NWD}(bd,m)>1$, pewna liczba
+pierwsza $p$ z rozkładu tego NWD dzieliłaby
+$m$ i $bd$, a z twierdzenia~\ref{tl:thm:prime-divides-product}
+wynikałoby $p\mid b$ lub $p\mid d$, sprzeczność.
+Wobec tego sumę, różnicę i iloczyn ułamków o takich
+mianownikach można zapisać z mianownikiem $bd$,
+też względnie pierwszym z $m$. Zbiór zawiera $0,1$,
+więc jest podpierścieniem.
+
+Jeżeli $a/b=c/d$ i oba mianowniki spełniają warunek,
+to $ad=bc$. W pierścieniu klas reszt mamy
+$[a]_m[d]_m=[b]_m[c]_m$.
+Oba mianowniki są jednostkami
+z twierdzenia~\ref{tl:thm:units},
+więc możemy pomnożyć przez
+$[b]_m^{-1}[d]_m^{-1}$ i otrzymujemy
+$[a]_m[b]_m^{-1}=[c]_m[d]_m^{-1}$.
+To dowodzi niezależności definicji od przedstawienia.
+
+Dodawanie i mnożenie są zachowane: na przykład
+\[
+ \begin{aligned}
+ \rho_m(a/b+c/d)
+ &=([a]_m[d]_m+[c]_m[b]_m)([b]_m[d]_m)^{-1}\\
+ &=[a]_m[b]_m^{-1}+[c]_m[d]_m^{-1}.
+ \end{aligned}
+\]
+Mnożenie sprawdza się przez pomnożenie liczników
+i mianowników oraz przemienność odwrotności; $\rho_m(1)=1$.
+Każda klasa $[a]_m$ jest obrazem całkowitej $a=a/1\in R_m$,
+więc $\rho_m$ jest surjektywne.
+Dla $a/b\in R_m$, $\rho_m(a/b)=0$
+jest równoważne $[a]_m=0$, gdyż $[b]_m$ jest odwracalna.
+Zatem $a=mc$ dla całkowitego $c$, a $a/b=m(c/b)\in mR_m$.
+Odwrotnie, $\rho_m(mx)=[m]_m\rho_m(x)=0$.
+Stąd jądro.
+\end{proof}
+Nie wolno redukować przez mianownik podzielny przez
+dzielnik pierwszy modułu, jeśli ułamka nie da się
+wcześniej zapisać z mianownikiem względnie pierwszym
+z $m$. Na przykład dla modułu $6$
+ułamek $\frac12$ nie ma obrazu w tym sensie:
+odwrotność $[2]_6$ nie istnieje. Każde przedstawienie
+$1/2=c/d$ ma zresztą $d=2c$, więc mianownik jest parzysty.
+
+\section{Kongruencje a zapis pozycyjny i szybkie potęgowanie}
+
+\begin{stwierdzenie}[Reguły podzielności z zapisu pozycyjnego]
+\label{tl:prop:digits}
+Niech $B\ge2$, a $n\in\mathbb N_0$ ma zapis
+$n=\sum_{j=0}^k d_j B^j$, $0\le d_j<B$.
+Dla dodatniego całkowitego $m$:
+\begin{enumerate}
+\item jeśli $m\mid(B-1)$, to
+$n\equiv\sum_{j=0}^k d_j\pmod m$;
+\item jeśli $m\mid(B+1)$, to
+$n\equiv\sum_{j=0}^k(-1)^j d_j\pmod m$;
+\item jeśli $m\mid B^s$ dla pewnego $s\ge1$,
+to reszta $n$ modulo $m$ zależy tylko od ostatnich
+$s$ cyfr (przy krótszym zapisie dopisujemy z przodu zera).
+\end{enumerate}
+\end{stwierdzenie}
+\begin{proof}
+Z $B\equiv1$ albo $B\equiv-1\pmod m$,
+przez potęgowanie i sumowanie w kongruencjach,
+otrzymujemy odpowiednio dwie pierwsze formuły.
+W trzecim przypadku każdy składnik $d_jB^j$
+dla $j\ge s$ zawiera czynnik $B^s$, więc jest
+podzielny przez $m$. Ich suma jest podzielna przez $m$,
+zatem $n$ jest przystające do
+$\sum_{j=0}^{s-1}d_jB^j$ (przy brakujących cyfrach
+$ d_j=0$).
+\end{proof}
+Dla podstawy dziesiętnej dostajemy m.in. reguły
+sumy cyfr modulo $3$ i $9$, sumy naprzemiennej
+modulo $11$ i dwóch ostatnich cyfr modulo $4$.
+W ogólności zgodność reszty nie daje jedyności
+początkowej liczby, tylko jej klasę.
+
+\begin{twierdzenie}[Szybkie potęgowanie modularne]
+\label{tl:thm:mod-pow}
+Dla $a\in\mathbb Z$, $n\in\mathbb N_0$ i $m\ge2$
+można obliczyć przedstawiciela klasy $[a^n]_m$
+za pomocą co najwyżej $2L$ mnożeń modularnych,
+gdzie $L$ jest długością binarnego zapisu $n$
+(dla $n=0$ nie wykonujemy mnożeń).
+Procedura utrzymuje $r=1$, $s$ równe nieujemnej
+reszcie $a$ modulo $m$, i $e=n$.
+Dopóki $e>0$:
+\begin{enumerate}
+\item jeśli $e$ jest nieparzyste, zastępujemy $r$
+nieujemną resztą $rs$ modulo $m$;
+\item zastępujemy $s$ nieujemną resztą $s^2$ modulo $m$;
+\item zastępujemy $e$ przez $\lfloor e/2\rfloor$.
+\end{enumerate}
+Po zakończeniu $r\equiv a^n\pmod m$ i $0\le r<m$.
+\end{twierdzenie}
+\begin{proof}
+Niezmiennikiem pętli jest kongruencja
+$r s^e\equiv a^n\pmod m$. Początkowo zachodzi
+z $r=1$, $s\equiv a$ i $e=n$.
+Gdy $e=2q$ jest parzyste, po kroku otrzymujemy
+$r'=r$, $s'\equiv s^2$, $e'=q$,
+więc $r'(s')^{e'}\equiv r s^{2q}=r s^e$.
+Gdy $e=2q+1$ jest nieparzyste, mamy
+$r'\equiv rs$, $s'\equiv s^2$, $e'=q$,
+zatem $r'(s')^{e'}\equiv r s\cdot s^{2q}=r s^e$.
+W obu przypadkach niezmiennik jest zachowany.
+Każdy krok odrzuca ostatnią cyfrę binarną $e$,
+bo dzieli $e$ przez $2$ z zaokrągleniem w dół.
+Po najwyżej $L$ krokach $e=0$; wówczas
+niezmiennik mówi $r\equiv a^n$.
+Procedura używa co najwyżej jednego mnożenia przy
+aktualizacji $r$ i jednego kwadratu przy aktualizacji $s$,
+łącznie co najwyżej $2L$ mnożeń modularnych.
+Wartości $r,s$ są za każdym razem resztami modulo $m$,
+więc także końcowy $r$ jest w żądanym przedziale.
+\end{proof}
+Ograniczenie liczby mnożeń nie jest równoznaczne
+z liczbą operacji bitowych; jest jednak podstawą
+efektywnego rachunku modularnych potęg dużych wykładników.
+
+\begin{przyklad}[Obliczenie potęgi modularnej]
+Obliczmy $3^{101}\pmod{17}$. Mamy
+$3^2\equiv9$, $3^4\equiv13$, $3^8\equiv16\equiv-1$,
+$3^{16}\equiv1$, $3^{32}\equiv1$, $3^{64}\equiv1$.
+Ponieważ $101=64+32+4+1$,
+$3^{101}\equiv1\cdot1\cdot13\cdot3
+\equiv39\equiv5\pmod{17}$.
+\end{przyklad}

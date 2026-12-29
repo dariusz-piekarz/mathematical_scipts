@@ -1,0 +1,543 @@
+% TL-16 — Elementarna teoria liczb
+\chapter{Funkcje sumujące i elementarne oszacowania asymptotyczne}
+\label{tl:ch:summatory-functions}
+\providecommand{\atlasref}[2]{#2}
+
+Wartości funkcji arytmetycznych często są bardzo
+nieregularne. Stabilniejsze zachowanie wykazują
+ich sumy po początkowych przedziałach liczb całkowitych.
+W tym rozdziale wyprowadzimy elementarne asymptotyki
+takich sum, wykorzystując skończone sploty, sumowanie
+przez części oraz metodę hiperboli Dirichleta,
+bez używania analitycznej teorii funkcji zeta i funkcji $L$.
+
+\section{Funkcje sumujące i oznaczenia asymptotyczne}
+
+\begin{definicja}[Funkcja sumująca]
+Dla funkcji arytmetycznej $f$ definiujemy jej
+funkcję sumującą
+\[
+ A_f(x)=\sum_{1\le n\le x}f(n)
+ \qquad(x\in\mathbb R,\ x\ge0).
+\]
+Suma jest zerowa dla $0\le x<1$.
+\end{definicja}
+
+Dla funkcji określonych dla dostatecznie dużych
+dodatnich argumentów zapis $F(x)=O(G(x))$ dla
+$x\to\infty$ i $G(x)>0$ oznacza istnienie
+stałych $C,x_0>0$ takich, że $|F(x)|\le CG(x)$
+dla $x\ge x_0$.
+Zapis $O_k(G(x))$ dopuszcza zależność stałej
+$C$ i progu $x_0$ od ustalonego parametru $k$.
+Zapis $F(x)=o(G(x))$ oznacza
+$F(x)/G(x)\to0$, a $F(x)\sim G(x)$ oznacza
+$F(x)/G(x)\to1$. Wszystkie asymptotyki tego rozdziału
+dotyczą $x\to+\infty$.
+
+\begin{przyklad}[Proste funkcje sumujące]
+Dla funkcji $\mathbf{u}(n)=1$ mamy
+$A_{\mathbf{u}}(x)=\lfloor x\rfloor=x+O(1)$.
+Natomiast dla $I(n)=n$:
+\[
+ A_I(x)=\frac{\lfloor x\rfloor(\lfloor x\rfloor+1)}2
+ =\frac{x^2}{2}+O(x).
+\]
+Druga asymptotyka wynika z podstawienia
+$\lfloor x\rfloor=x+O(1)$ do dokładnego wzoru
+na sumę kolejnych liczb.
+\end{przyklad}
+
+\section{Sumowanie przez części}
+
+\begin{twierdzenie}[Wzór Abela na sumowanie przez części]
+\label{tl:thm:abel-summation}
+Niech $a_n\in\mathbb C$ dla $n\in\mathbb N$,
+niech $A(t)=\sum_{1\le n\le t}a_n$
+i $g\in C^1([1,x];\mathbb C)$, gdzie $x\ge1$.
+Wtedy
+\[
+ \sum_{n\le x} a_n g(n)
+ =A(x)g(x)-\int_1^x A(t)g'(t)\,\mathrm dt.
+\]
+Całka po prawej jest całką Riemanna
+(części rzeczywistej i urojonej).
+\end{twierdzenie}
+\begin{proof}
+Dla $t\in[1,x]$ funkcja $A(t)$ jest skończoną sumą
+\[
+ A(t)=\sum_{n=1}^{\lfloor x\rfloor}
+         a_n\chi_{[n,x]}(t).
+\]
+Mnożenie przez ciągłą funkcję $g'$ daje funkcję
+ograniczoną, przedziałami ciągłą, a więc całkowalną
+w sensie Riemanna. Korzystając z liniowości
+dla sumy skończonej:
+\[
+ \begin{aligned}
+ \int_1^x A(t)g'(t)\,\mathrm dt
+ &=\sum_{n\le x}a_n\int_n^x g'(t)\,\mathrm dt\\
+ &=\sum_{n\le x}a_n(g(x)-g(n))\\
+ &=A(x)g(x)-\sum_{n\le x}a_n g(n).
+ \end{aligned}
+\]
+Użyliśmy podstawowego twierdzenia rachunku
+różniczkowego i całkowego dla każdej całki.
+Przeniesienie składników daje wzór.
+Dla $x=1$ całka ma przedział długości 0,
+więc wzór pozostaje prawdziwy.
+\end{proof}
+
+\begin{przyklad}[Suma ważona logarytmem]
+Dla $a_n=1$, $g(t)=\log t$, na mocy wzoru Abela
+\[
+ \sum_{n\le x}\log n
+ =\lfloor x\rfloor\log x
+ -\int_1^x\frac{\lfloor t\rfloor}{t}\,\mathrm dt.
+\]
+Ponieważ $|\lfloor t\rfloor-t|<1$, całka jest równa
+\[
+ \int_1^x1\,\mathrm dt
+ +O\left(\int_1^x\frac1t\,\mathrm dt\right)
+ =x-1+O(\log x).
+\]
+Pierwszy składnik jest równy $x\log x+O(\log x)$.
+W rezultacie
+$\sum_{n\le x}\log n=x\log x-x+O(\log x+1)$.
+\end{przyklad}
+
+\begin{twierdzenie}[Asymptotyka liczb harmonicznych]
+\label{tl:thm:harmonic-asymptotic}
+Niech $H_N=\sum_{j=1}^N 1/j$.
+Istnieje stała $\gamma\in\mathbb R$ taka, że
+\[
+ 0\le H_N-\log N-\gamma\le\frac1N,
+ \qquad
+ H_N=\log N+\gamma+O(1/N).
+\]
+Liczbę $\gamma$ nazywamy stałą Eulera--Mascheroniego.
+\end{twierdzenie}
+\begin{proof}
+Niech $b_N=H_N-\log N$. Z monotoniczności funkcji
+$t\mapsto1/t$ mamy
+\[
+ \frac1{N+1}\le\int_N^{N+1}\frac1t\,\mathrm dt
+ \le\frac1N.
+\]
+Ponieważ całka wynosi $\log(N+1)-\log N$,
+otrzymujemy
+\[
+ 0\le b_N-b_{N+1}
+ \le\frac1N-\frac1{N+1}.
+\]
+Ciąg $b_N$ jest zatem nierosnący.
+Ponownie z monotoniczności funkcji odwrotnej
+\[
+ H_N\ge\sum_{j=1}^N\int_j^{j+1}\frac1t\,\mathrm dt
+ =\log(N+1),
+\]
+więc $b_N>0$. Ciąg ma granicę $\gamma\ge0$.
+Dla $M>N$ sumujemy skończenie oszacowania różnic:
+\[
+ 0\le b_N-b_M
+ =\sum_{j=N}^{M-1}(b_j-b_{j+1})
+ \le\sum_{j=N}^{M-1}\left(\frac1j-\frac1{j+1}\right)
+ =\frac1N-\frac1M.
+\]
+Przechodząc do granicy $M\to\infty$, otrzymujemy
+żądane ograniczenie.
+\end{proof}
+
+Dla rzeczywistego $x\ge2$ możemy przyjąć
+$N=\lfloor x\rfloor$, wtedy $N\ge x/2$ i
+$\log x-\log N=\int_N^x\frac1t\,\mathrm dt\le1/N$.
+W rezultacie również $\sum_{n\le x}1/n=\log x+\gamma+O(1/x)$.
+
+\section{Metoda hiperboli Dirichleta}
+
+\begin{twierdzenie}[Dokładna formuła metody hiperboli]
+\label{tl:thm:dirichlet-hyperbola}
+Niech $f,g$ będą funkcjami arytmetycznymi,
+$x\ge1$ i $y,z\in\mathbb N$ takimi, że
+$yz\le x<(y+1)(z+1)$.
+Oznaczmy $F(t)=\sum_{n\le t}f(n)$,
+$G(t)=\sum_{n\le t}g(n)$.
+Wówczas
+\[
+ \begin{aligned}
+ \sum_{n\le x}(f*g)(n)
+ &=\sum_{a\le y}f(a)G(x/a)\\
+ &\quad+\sum_{b\le z}g(b)F(x/b)-F(y)G(z).
+ \end{aligned}
+\]
+W szczególności możemy przyjąć
+$y=z=\lfloor\sqrt x\rfloor$.
+\end{twierdzenie}
+\begin{proof}
+Z twierdzenia~\ref{tl:thm:summatory-convolution}
+lewa strona jest sumą $f(a)g(b)$ po wszystkich
+parach $a,b\in\mathbb N$ z $ab\le x$.
+Jeżeli $a>y$ i $b>z$, to $ab\ge(y+1)(z+1)>x$,
+więc żadna dopuszczalna para nie spełnia obu
+nierówności jednocześnie.
+Zatem każda para spełnia $a\le y$ lub $b\le z$.
+Sumowanie najpierw po parach z $a\le y$ i $ab\le x$
+daje $\sum_{a\le y}f(a)G(x/a)$,
+a po parach z $b\le z$ daje drugą sumę.
+Pary spełniające oba ograniczenia zostały policzone
+dwukrotnie. Ponieważ $yz\le x$, cały prostokąt
+$1\le a\le y$, $1\le b\le z$ leży w obszarze
+$ab\le x$. Jego suma jest równa
+\[
+ \sum_{a\le y}\sum_{b\le z}f(a)g(b)=F(y)G(z).
+\]
+Odejmując ją raz, otrzymujemy dokładnie postulowany wzór.
+Dla $y=z=\lfloor\sqrt x\rfloor$ mamy
+$y^2\le x<(y+1)^2$, co sprawdza założenia.
+\end{proof}
+
+\begin{twierdzenie}[Asymptotyka sumy funkcji dzielnikowej]
+\label{tl:thm:divisor-summatory}
+Dla $x\to\infty$:
+\[
+ \sum_{n\le x}\tau(n)
+ =x\log x+(2\gamma-1)x+O(\sqrt x).
+\]
+\end{twierdzenie}
+\begin{proof}
+Ponieważ $\tau=\mathbf{u}*\mathbf{u}$,
+stosujemy twierdzenie
+\ref{tl:thm:dirichlet-hyperbola}
+z $y=z=\lfloor\sqrt x\rfloor$.
+Obie sumy częściowe są jednakowe, a $F(y)=G(y)=y$:
+\[
+ \sum_{n\le x}\tau(n)
+ =2\sum_{d=1}^y\left\lfloor\frac xd\right\rfloor-y^2.
+\]
+Każdą część całkowitą zastępujemy przez $x/d$
+z błędem bezwzględnym mniejszym od 1.
+Błąd całej sumy jest $O(y)$, zatem
+\[
+ \sum_{n\le x}\tau(n)=2xH_y-y^2+O(y).
+\]
+Z twierdzenia~\ref{tl:thm:harmonic-asymptotic}:
+$H_y=\log y+\gamma+O(1/y)$.
+Dla $x\ge4$ mamy $\sqrt x/2\le y\le\sqrt x$
+oraz $0\le\sqrt x-y<1$, więc
+\[
+ 0\le\tfrac12\log x-\log y
+ =\int_y^{\sqrt x}\frac1t\,\mathrm dt\le\frac1y
+ =O(1/\sqrt x).
+\]
+Ponadto
+$0\le x-y^2=(\sqrt x-y)(\sqrt x+y)<2\sqrt x$.
+Wstawiając te oszacowania, otrzymujemy
+\[
+ \begin{aligned}
+ 2xH_y-y^2+O(y)
+ &=2x(\tfrac12\log x+\gamma+O(1/\sqrt x))
+   -x+O(\sqrt x)\\
+ &=x\log x+(2\gamma-1)x+O(\sqrt x).
+ \end{aligned}
+\]
+To kończy dowód.
+\end{proof}
+
+\begin{przyklad}[Dokładna suma do 100]
+Dla $x=100$ mamy $y=10$, więc
+\[
+ \sum_{n\le100}\tau(n)
+ =2(100+50+33+25+20+16+14+12+11+10)-100
+ =482.
+\]
+Formuła wymagała obliczenia tylko dziesięciu
+części całkowitych zamiast osobnego zliczania
+dzielników stu liczb.
+\end{przyklad}
+
+\section{Suma potęg i zbieżne sumy odwrotności potęg}
+
+\begin{lemat}[Elementarne oszacowanie sumy potęg]
+\label{tl:lem:power-sum-asymptotic}
+Dla ustalonego $k\in\mathbb N$ oraz $t\ge1$:
+\[
+ \sum_{n\le t}n^k=\frac{t^{k+1}}{k+1}+O_k(t^k).
+\]
+\end{lemat}
+\begin{proof}
+Niech $N=\lfloor t\rfloor$.
+Funkcja $u\mapsto u^k$ jest niemalejąca na $[0,\infty)$,
+więc dla $1\le n\le N$
+\[
+ \int_{n-1}^n u^k\,\mathrm du\le n^k
+ \le\int_n^{n+1}u^k\,\mathrm du.
+\]
+Sumując od 1 do $N$, dostajemy
+\[
+ \frac{N^{k+1}}{k+1}\le\sum_{n=1}^N n^k
+ \le\frac{(N+1)^{k+1}-1}{k+1}.
+\]
+Różnica $(N+1)^{k+1}-N^{k+1}$ jest $O_k(N^k)$
+z dwumianowego rozwinięcia lub twierdzenia
+o wartości średniej.
+Ponieważ $N\le t<N+1$, zastąpienie $N^{k+1}$
+przez $t^{k+1}$ wprowadza również błąd $O_k(t^k)$.
+To daje tezę.
+\end{proof}
+
+\begin{definicja}[Zbieżna suma odwrotności potęg]
+Dla rzeczywistego $s>1$ oznaczmy
+\[
+ Z_s=\sum_{n=1}^\infty\frac1{n^s}.
+\]
+Zbieżność wynika z porównania z całką funkcji
+$t\mapsto t^{-s}$.
+\end{definicja}
+
+Przy tych rzeczywistych argumentach liczba $Z_s$
+jest wartością funkcji zeta Riemanna $\zeta(s)$.
+Nie korzystamy tu z jej przedłużenia analitycznego
+ani z twierdzeń o rozmieszczeniu zer. Dokładna wartość
+$Z_2=\pi^2/6$ została już wyprowadzona w
+\atlasref{HA-03::ex:dt-parseval-zeta}{przykładzie o sumach odwrotności kwadratów i czwartych potęg}
+z analizy harmonicznej.
+
+\begin{lemat}[Kontrola ogona szeregu]
+\label{tl:lem:p-series-tail}
+Dla $s>1$ i $N\ge1$:
+\[
+ \sum_{n>N}\frac1{n^s}\le
+ \int_N^\infty t^{-s}\,\mathrm dt
+ =\frac{N^{1-s}}{s-1}.
+\]
+W szczególności dla $x\ge2$
+\[
+ \sum_{n\le x}\frac1{n^s}=Z_s+O_s(x^{1-s}).
+\]
+\end{lemat}
+\begin{proof}
+Dla $n>N$ mamy $n^{-s}\le t^{-s}$
+na przedziale $[n-1,n]$.
+Sumując skończenie i przechodząc do granicy dodatnich
+sum, otrzymujemy nierówność.
+Całka niewłaściwa ma wskazaną wartość, ponieważ
+$s>1$. Dla $N=\lfloor x\rfloor\ge x/2$ ograniczenie
+ogona jest $O_s(x^{1-s})$, co daje ostatnią równość.
+\end{proof}
+
+\begin{twierdzenie}[Odwrotność sumy odwrotności potęg]
+\label{tl:thm:mobius-series-real}
+Dla rzeczywistego $s>1$ zachodzi
+\[
+ \sum_{n=1}^\infty\frac{\mu(n)}{n^s}=\frac1{Z_s}.
+\]
+\end{twierdzenie}
+\begin{proof}
+Ponieważ $|\mu(n)|\le1$, obie sumy
+$\sum n^{-s}$ i $\sum \mu(n)n^{-s}$ są bezwzględnie
+zbieżne. Podwójny szereg
+$\sum_{a,b\ge1}\mu(a)/(ab)^s$ jest również
+bezwzględnie zbieżny: suma modułów jest nie większa
+od $Z_s^2<\infty$, co wynika przez mnożenie
+skończonych sum i przejście do granicy ich modułów.
+Można zatem przegrupować jego wyrazy według
+wartości $n=ab$. Dostajemy
+\[
+ \begin{aligned}
+ Z_s\sum_{a=1}^\infty\frac{\mu(a)}{a^s}
+ &=\sum_{a,b\ge1}\frac{\mu(a)}{(ab)^s}\\
+ &=\sum_{n=1}^\infty\frac{1}{n^s}\sum_{a\mid n}\mu(a)
+ =1,
+ \end{aligned}
+\]
+gdyż suma po dzielnikach jest równa 1 dla $n=1$
+i 0 dla $n>1$
+(twierdzenie~\ref{tl:thm:mobius-sum}).
+Liczba $Z_s$ jest dodatnia, więc dzieląc przez nią,
+uzyskujemy wynik.
+\end{proof}
+
+\section{Sumy funkcji dzielnikowych i funkcji Jordana}
+
+\begin{twierdzenie}[Sumy funkcji dzielnikowych o dodatnim wykładniku całkowitym]
+\label{tl:thm:sigma-summatory}
+Dla ustalonego $k\in\mathbb N$:
+\[
+ \sum_{n\le x}\sigma_k(n)
+ =\frac{Z_{k+1}}{k+1}x^{k+1}
+  +\begin{cases}
+     O(x\log x),&k=1,\\
+     O_k(x^k),&k\ge2 .
+   \end{cases}
+\]
+W szczególności
+\[
+ \sum_{n\le x}\sigma(n)=\frac{\pi^2}{12}x^2
+                         +O(x\log x).
+\]
+\end{twierdzenie}
+\begin{proof}
+Ponieważ $\sigma_k=I_k*\mathbf{u}$,
+ze skończonego wzoru sumacyjnego
+(twierdzenie~\ref{tl:thm:summatory-convolution})
+mamy
+\[
+ \sum_{n\le x}\sigma_k(n)
+ =\sum_{b\le x}\sum_{a\le x/b}a^k.
+\]
+Dla każdej wartości $b\le x$ mamy $x/b\ge1$.
+Lemat~\ref{tl:lem:power-sum-asymptotic}
+ma stałą błędu zależną tylko od $k$, więc daje
+\[
+ \begin{aligned}
+ \sum_{n\le x}\sigma_k(n)
+ &=\sum_{b\le x}
+ \left(\frac{(x/b)^{k+1}}{k+1}
+                  +O_k((x/b)^k)\right)\\
+ &=\frac{x^{k+1}}{k+1}\sum_{b\le x}\frac1{b^{k+1}}
+   +O_k\left(x^k\sum_{b\le x}\frac1{b^k}\right).
+ \end{aligned}
+\]
+Ogon pierwszej sumy jest $O_k(x^{-k})$ z lematu
+\ref{tl:lem:p-series-tail}, więc zastąpienie jej przez
+$Z_{k+1}$ daje dodatkowy błąd $O_k(x)$.
+Dla $k=1$ druga suma jest harmoniczna,
+więc wynosi $O(\log x)$, a dla $k\ge2$ jest
+ograniczona przez zbieżną sumę $Z_k$.
+W pierwszym przypadku dodatkowy błąd $O(x)$
+jest wchłonięty przez $O(x\log x)$,
+w drugim przez $O_k(x^k)$.
+To dowodzi asymptotyki.
+Wstawiając $k=1$ i $Z_2=\pi^2/6$, otrzymujemy
+ostatni wzór.
+\end{proof}
+
+\begin{twierdzenie}[Sumy funkcji Jordana]
+\label{tl:thm:jordan-summatory}
+Dla ustalonego $k\in\mathbb N$:
+\[
+ \sum_{n\le x} J_k(n)
+ =\frac{x^{k+1}}{(k+1)Z_{k+1}}
+  +\begin{cases}
+     O(x\log x),&k=1,\\
+     O_k(x^k),&k\ge2 .
+   \end{cases}
+\]
+W szczególności
+\[
+ \sum_{n\le x}\varphi(n)=\frac{3}{\pi^2}x^2
+                         +O(x\log x).
+\]
+\end{twierdzenie}
+\begin{proof}
+Z wniosku~\ref{tl:cor:convolution-classical}
+mamy $J_k=I_k*\mu$, więc
+\[
+ \begin{aligned}
+ \sum_{n\le x}J_k(n)
+ &=\sum_{b\le x}\mu(b)\sum_{a\le x/b}a^k\\
+ &=\frac{x^{k+1}}{k+1}
+       \sum_{b\le x}\frac{\mu(b)}{b^{k+1}}
+   +O_k\left(x^k\sum_{b\le x}\frac{|\mu(b)|}{b^k}\right).
+ \end{aligned}
+\]
+Pierwszą sumę zastępujemy przez $1/Z_{k+1}$
+na mocy twierdzenia~\ref{tl:thm:mobius-series-real}.
+Błąd jest ograniczony przez
+$\sum_{b>x}1/b^{k+1}=O_k(x^{-k})$, a zatem
+po pomnożeniu głównego składnika jest $O_k(x)$.
+Ponieważ $|\mu(b)|\le1$, błąd z sumy potęg
+jest ograniczony tak samo jak w twierdzeniu
+\ref{tl:thm:sigma-summatory}.
+Otrzymujemy zadeklarowany wzór. Dla $k=1$ mamy
+$J_1=\varphi$ i
+$1/(2Z_2)=3/\pi^2$.
+\end{proof}
+
+\begin{wniosek}[Liczba względnie pierwszych par]
+\label{tl:cor:coprime-pairs-count}
+Dla $x\ge1$ niech $C(x)$ oznacza liczbę par
+$(a,b)\in\mathbb N^2$ z $a,b\le x$ i $\gcd(a,b)=1$.
+Wtedy
+\[
+ C(x)=2\sum_{n\le x}\varphi(n)-1
+     =\frac6{\pi^2}x^2+O(x\log x).
+\]
+Stąd udział względnie pierwszych par w kwadracie
+$\{1,\ldots,N\}^2$ dąży do $6/\pi^2$.
+\end{wniosek}
+\begin{proof}
+Dla $b\ge2$ liczba $a\in\{1,\ldots,b-1\}$
+względnie pierwszych z $b$ wynosi $\varphi(b)$,
+gdyż sama klasa $b$ nie jest jednostką modulo $b$.
+Dla $b=1$ nie ma par z $a<b$.
+Zatem dla $a<b\le x$ jest
+$\sum_{2\le b\le x}\varphi(b)$ względnie pierwszych
+par. Symetria $(a,b)\mapsto(b,a)$ daje tyle samo
+dla $b<a\le x$. Na przekątnej $a=b$ warunek
+$\gcd(a,a)=1$ spełnia tylko para $(1,1)$.
+Wobec $\varphi(1)=1$ otrzymujemy
+$C(x)=2(\sum_{n\le x}\varphi(n)-1)+1$.
+Asymptotyka wynika z twierdzenia
+\ref{tl:thm:jordan-summatory}.
+Dzieląc przez $N^2$ dla całkowitych $N\to\infty$,
+dostajemy graniczny udział, gdyż $\log N/N\to0$.
+\end{proof}
+
+\section{Średnie ważone i zakres metody}
+
+\begin{stwierdzenie}[Średnia funkcji sigma podzielonej przez argument]
+\label{tl:prop:average-sigma-ratio}
+Dla $x\to\infty$:
+\[
+ \sum_{n\le x}\frac{\sigma(n)}n
+ =\frac{\pi^2}{6}x+O(\log x).
+\]
+\end{stwierdzenie}
+\begin{proof}
+Z wniosku~\ref{tl:cor:divisor-product} mamy
+$\sigma(n)/n=\sigma_{-1}(n)=\sum_{d\mid n}1/d$.
+Stąd
+\[
+ \begin{aligned}
+ \sum_{n\le x}\frac{\sigma(n)}n
+ &=\sum_{d\le x}\frac1d\left\lfloor\frac xd\right\rfloor\\
+ &=x\sum_{d\le x}\frac1{d^2}
+   +O\left(\sum_{d\le x}\frac1d\right).
+ \end{aligned}
+\]
+Harmoniczna suma błędów jest $O(\log x)$.
+Z lematu~\ref{tl:lem:p-series-tail}
+$\sum_{d\le x}d^{-2}=Z_2+O(1/x)$,
+więc składnik główny to $xZ_2+O(1)$.
+Po podstawieniu $Z_2=\pi^2/6$ teza jest dowiedziona.
+\end{proof}
+
+\begin{przyklad}[Dwie średnie funkcji dzielnikowych]
+Wyniki
+\[
+ \frac1N\sum_{n=1}^N\tau(n)
+ =\log N+2\gamma-1+O(N^{-1/2}),
+ \qquad
+ \frac1N\sum_{n=1}^N\frac{\sigma(n)}n
+ =\frac{\pi^2}{6}+O\left(\frac{\log N}{N}\right)
+\]
+pokazują odmienne zachowanie średnich:
+pierwsza rośnie logarytmicznie, druga ma skończoną
+granicę. Nie oznacza to zbieżności ciągu samych
+wartości $\sigma(n)/n$. Dla liczb pierwszych $p$
+wartość wynosi $1+1/p\to1$, a dla $n=2^e$
+jest równa $2-2^{-e}\to2$.
+Ponieważ istnieją dowolnie duże liczby pierwsze,
+obie podciągi mają różne granice.
+\end{przyklad}
+
+Metoda użyta powyżej nie dowodzi istotnego oszacowania
+sumy funkcji Möbiusa
+$M(x)=\sum_{n\le x}\mu(n)$: sama nierówność
+$|\mu(n)|\le1$ daje jedynie $|M(x)|\le\lfloor x\rfloor$.
+Znacznie silniejsze wnioski wiążą się z rozkładem
+liczb pierwszych. W dalszej części skryptu ograniczymy
+się do elementarnych metod oraz oddzielimy je
+od argumentów analitycznych wykorzystujących
+własności funkcji zeta Riemanna.

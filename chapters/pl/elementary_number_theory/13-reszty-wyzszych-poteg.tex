@@ -1,0 +1,518 @@
+% TL-13 — Elementarna teoria liczb
+\chapter{Reszty wyższych potęg i kongruencje potęgowe}
+\label{tl:ch:higher-power-residues}
+\providecommand{\atlasref}[2]{#2}
+
+Rozwiązywanie kongruencji kwadratowych można potraktować
+jako szczególny przypadek badania homomorfizmów
+potęgowych w grupach jednostek. W rozdziale tym
+podamy warunki istnienia i dokładną liczbę rozwiązań
+kongruencji $x^k\equiv a\pmod m$ dla dowolnego
+całkowitego $k\ge1$, również wtedy, gdy $a$
+nie jest jednostką modulo $m$.
+
+\section{Odwzorowanie potęgowe w grupie cyklicznej}
+
+\begin{twierdzenie}[Kongruencja potęgowa w grupie cyklicznej]
+\label{tl:thm:cyclic-power}
+Niech $G=\langle g\rangle$ będzie skończoną grupą
+cykliczną rzędu $N\ge1$ i $k\ge1$.
+Niech $d=\gcd(k,N)$. Dla $a=g^h$ następujące
+warunki są równoważne:
+\begin{enumerate}
+ \item istnieje $x\in G$ o $x^k=a$;
+ \item $d\mid h$;
+ \item $a^{N/d}=1_G$.
+\end{enumerate}
+Jeżeli te warunki zachodzą, dokładnie $d$ elementów
+spełnia $x^k=a$. Jeżeli wykładnik $t_0$ spełnia
+$kt_0\equiv h\pmod N$, to pełna lista ma postać
+\[
+ x=g^{t_0+jN/d},\qquad j=0,\ldots,d-1.
+\]
+\end{twierdzenie}
+\begin{proof}
+Każde $x\in G$ ma postać $g^t$ dla pewnego $t$,
+a dwa wykładniki dają ten sam element dokładnie wtedy,
+gdy są przystające modulo $N$.
+Kongruencja $x^k=a$ jest więc równoważna
+$kt\equiv h\pmod N$.
+Z teorii kongruencji liniowych
+(rozdział~\ref{tl:ch:congruences}) wynika, że
+rozwiązania istnieją dokładnie wtedy, gdy $d\mid h$.
+Jeżeli warunek zachodzi i $d<N$, po podzieleniu
+przez $d$ dostajemy
+\[
+ \frac{k}{d}t\equiv\frac hd\pmod{N/d}.
+\]
+Ponieważ $\gcd(k/d,N/d)=1$, istnieje dokładnie jedna
+klasa $t_0$ modulo $N/d$ spełniająca tę kongruencję.
+Jej podniesienia modulo $N$ to dokładnie
+$t_0+jN/d$, $0\le j<d$, parami nieprzystające modulo $N$.
+Jeśli $d=N$, to warunek $N\mid h$ oznacza $a=1_G$,
+a każde z $N$ elementów spełnia $x^k=1_G$,
+co odpowiada tej samej liście z $t_0=0$.
+Uwzględnia to też grupę trywialną $N=1$.
+Wreszcie
+$a^{N/d}=g^{hN/d}=1_G$ dokładnie wtedy,
+gdy $N\mid hN/d$, co jest równoważne $d\mid h$.
+\end{proof}
+
+\begin{wniosek}[Obraz i jądro odwzorowania potęgowego]
+\label{tl:cor:power-kernel-image}
+W warunkach poprzedniego twierdzenia odwzorowanie
+$P_k:G\to G$, $P_k(x)=x^k$, jest homomorfizmem
+o jądrze $\langle g^{N/d}\rangle$ rzędu $d$
+i obrazie $\langle g^d\rangle$ rzędu $N/d$.
+Jest automorfizmem dokładnie wtedy, gdy $d=1$.
+\end{wniosek}
+\begin{proof}
+Grupa cykliczna jest przemienna, więc
+$P_k(xy)=x^ky^k=P_k(x)P_k(y)$.
+Dla $a=1_G$ lista z twierdzenia
+\ref{tl:thm:cyclic-power} to właśnie wszystkie
+potęgi $g^{N/d}$, czyli jądro o $d$ elementach.
+Z warunku $d\mid h$ wynika, że obraz jest
+zbiorem wszystkich potęg $g^d$; ma $N/d$ elementów.
+Odwzorowanie jest bijekcją wtedy i tylko wtedy,
+gdy jądro ma jeden element, czyli $d=1$.
+\end{proof}
+
+\begin{przyklad}[Trzy pierwiastki sześcienne modulo 13]
+W $\mathbb F_{13}^\times$ klasa 2 ma rząd 12:
+$2^6\equiv-1$, $2^4\equiv3$ i $2^{12}\equiv1$,
+zatem żaden właściwy dzielnik 12 nie jest jej rzędem.
+Rozwiązujemy $x^3\equiv8\pmod{13}$.
+Mamy $8=2^3$, więc dla $x=2^t$ trzeba rozwiązać
+$3t\equiv3\pmod{12}$, czyli $t\equiv1\pmod4$.
+Wykładniki to $1,5,9$ modulo 12.
+Odpowiednie pierwiastki to $2,6,5$ modulo 13.
+Warunek istnienia możemy też sprawdzić bez logarytmu:
+$8^4\equiv1\pmod{13}$, zgodnie z twierdzeniem.
+\end{przyklad}
+
+\section{Potęgi w iloczynie grup cyklicznych}
+
+\begin{twierdzenie}[Wieloczynnikowe kryterium potęgowe]
+\label{tl:thm:product-power}
+Niech $G\cong\prod_{i=1}^r C_{N_i}$ będzie skończoną
+grupą abelową o podanym rozkładzie na grupy cykliczne,
+z generatorami $g_i$ odpowiednich czynników.
+Niech element $a$ odpowiada krotce
+$(g_i^{h_i})_{i=1}^r$, a $d_i=\gcd(k,N_i)$.
+Równanie $x^k=a$ ma rozwiązanie wtedy i tylko wtedy,
+gdy
+\[
+ d_i\mid h_i\quad\text{dla każdego }i.
+\]
+Wtedy liczba rozwiązań wynosi $\prod_i d_i$,
+a gdy dowolny warunek zawodzi, wynosi 0.
+W szczególności liczba rozwiązań $x^k=1_G$
+wynosi $\prod_i d_i$.
+\end{twierdzenie}
+\begin{proof}
+Izomorfizm grup zachowuje podnoszenie do potęgi.
+Zatem równanie $x^k=a$ odpowiada układowi
+niezależnych równań $x_i^k=g_i^{h_i}$.
+Na mocy twierdzenia~\ref{tl:thm:cyclic-power}
+każde z nich ma dokładnie $d_i$ rozwiązań
+lub żadnego, zależnie od warunku $d_i\mid h_i$.
+Pełny zbiór rozwiązań jest iloczynem kartezjańskim
+zbiorów składowych, co daje kryterium i liczność.
+Dla $a=1_G$ wszystkie wykładniki można przyjąć równe 0.
+Dla pustego iloczynu grup otrzymujemy grupę
+trywialną z jednym rozwiązaniem, zgodnie z konwencją
+pustego iloczynu liczb.
+\end{proof}
+
+Rozkład grupy jednostek modulo dowolnej liczby
+całkowitej $m\ge2$ znamy z twierdzenia
+\ref{tl:thm:unit-structure}. Możemy więc od razu
+zastosować powyższy wynik bez potrzeby wprowadzania
+ogólnej klasyfikacji skończonych grup abelowych.
+
+\section{Potęgi jednostek modulo nieparzyste potęgi pierwsze}
+
+\begin{wniosek}[Kryterium dla nieparzystej liczby pierwszej]
+\label{tl:cor:power-odd-prime}
+Niech $p$ będzie nieparzystą liczbą pierwszą,
+$e,k\ge1$ i $p\nmid a$. Połóżmy
+$N=p^{e-1}(p-1)$, $d=\gcd(k,N)$.
+Kongruencja $x^k\equiv a\pmod{p^e}$ jest
+rozwiązywalna dokładnie wtedy, gdy
+\[
+ a^{N/d}\equiv1\pmod{p^e}.
+\]
+Przy spełnieniu tego warunku ma $d$ rozwiązań
+modulo $p^e$, wszystkie odwracalne.
+\end{wniosek}
+\begin{proof}
+Jeżeli $p\mid x$, to $p\mid x^k$, co wyklucza
+kongruencję z $p\nmid a$. Szukamy więc rozwiązań
+w grupie jednostek modulo $p^e$.
+Twierdzenie~\ref{tl:thm:primitive-pk} zapewnia,
+że grupa ta jest cykliczna rzędu $N$.
+Zastosowanie twierdzenia~\ref{tl:thm:cyclic-power}
+daje warunek i dokładną liczność.
+\end{proof}
+
+\begin{przyklad}[Sześciany jednostek modulo 27]
+Dla $p=3$, $e=3$ i $k=3$ mamy $N=18$, $d=3$.
+Jednostka $a$ jest sześcianem dokładnie wtedy, gdy
+$a^6\equiv1\pmod{27}$, a jeśli jest sześcianem,
+ma dokładnie trzy pierwiastki.
+Dla $a=8$ warunek zachodzi, ponieważ
+$8=2^3$ i $2^{18}\equiv1\pmod{27}$.
+Bezpośrednio trzy pierwiastki to $2,11,20$ modulo 27.
+Każdy z nich ma sześcian przystający do 8,
+a liczność została wcześniej ustalona.
+\end{przyklad}
+
+\section{Potęgi jednostek modulo potęgi liczby 2}
+
+\begin{twierdzenie}[Pełne kryterium dla nieparzystej prawej strony modulo potęgi 2]
+\label{tl:thm:power-units-two}
+Niech $e,k\ge1$, $a$ nieparzysta.
+\begin{enumerate}
+ \item Jeżeli $k$ jest nieparzyste, kongruencja
+ $x^k\equiv a\pmod{2^e}$ ma dokładnie jedno rozwiązanie.
+ \item Jeżeli $k$ jest parzyste, niech $r=v_2(k)\ge1$.
+ Warunek istnienia rozwiązania dla każdego $e$ to
+ \[
+ a\equiv1\pmod{2^{\min(e,r+2)}}.
+ \]
+ W przypadku spełnienia warunku liczba rozwiązań wynosi
+ \[
+ \begin{cases}
+ 1,&e=1,\\
+ 2,&e=2,\\
+ 2^{1+\min(r,e-2)},&e\ge3 .
+ \end{cases}
+ \]
+\end{enumerate}
+\end{twierdzenie}
+\begin{proof}
+Rozwiązanie musi być nieparzyste, więc pracujemy w grupie
+jednostek. Dla $e=1$ grupa jest trywialna.
+Dla $e=2$ jest cykliczna rzędu 2, więc przy nieparzystym
+$k$ odwzorowanie potęgowe jest automorfizmem,
+a przy parzystym $k$ obraz to tylko klasa 1 i jądro ma
+dwa elementy. Jest to zgodne z podanymi wzorami.
+
+Niech teraz $e\ge3$. Z twierdzenia
+\ref{tl:thm:units-two} każdy element grupy ma
+jednoznaczną postać $(-1)^\varepsilon 5^h$,
+$\varepsilon\in\{0,1\}$, $0\le h<2^{e-2}$.
+Zapiszmy więc $a=(-1)^\varepsilon 5^h$.
+Dla $x=(-1)^\eta5^t$ równanie przyjmuje postać
+układu kongruencji
+\[
+ k\eta\equiv\varepsilon\pmod2,\qquad
+ kt\equiv h\pmod{2^{e-2}}.
+\]
+Jeżeli $k$ jest nieparzyste, jest względnie pierwsze
+z obydwoma modułami i układ ma dokładnie jedno
+rozwiązanie w parach klas $(\eta,t)$.
+
+Jeżeli $k$ jest parzyste, pierwsza kongruencja
+jest możliwa tylko dla $\varepsilon=0$
+(co odpowiada $a\equiv1\pmod4$).
+Przy $\varepsilon=0$ ma dwa rozwiązania.
+Druga ma rozwiązanie dokładnie wtedy, gdy
+$2^{\min(r,e-2)}\mid h$, i wtedy ma
+$2^{\min(r,e-2)}$ rozwiązań.
+Zatem warunkiem jest
+$\varepsilon=0$ oraz podzielność wykładnika $h$,
+a liczba rozwiązań to podany iloczyn.
+Jeżeli $h=0$, warunek podzielności zachodzi
+i $a\equiv1\pmod{2^e}$.
+Jeżeli $h>0$, lemat~\ref{tl:lem:five-valuation} daje
+$v_2(5^h-1)=2+v_2(h)$.
+Ponieważ $a\equiv5^h\pmod{2^e}$, dla każdej
+liczby $l\le e$ warunek $a\equiv1\pmod{2^l}$
+jest równoważny $5^h\equiv1\pmod{2^l}$.
+Dla $l=2+\min(r,e-2)=\min(e,r+2)$
+równoważność ta jest właśnie warunkiem
+$2^{\min(r,e-2)}\mid h$, przy $\varepsilon=0$.
+Odwrotnie przystawanie do 1 modulo tej potęgi
+wymusza $a\equiv1\pmod4$, zatem $\varepsilon=0$,
+i daje żądaną podzielność.
+To kończy dowód.
+\end{proof}
+
+Dla $k=2$ dostajemy dla $e\ge3$ warunek
+$a\equiv1\pmod8$ i dokładnie cztery rozwiązania.
+Jest to więc drugie wyprowadzenie wyniku z twierdzenia
+\ref{tl:thm:unit-square-two}, tym razem z rozkładu
+grupy jednostek.
+
+\begin{przyklad}[Czwarte potęgi modulo 32]
+Niech $e=5$ i $k=4$, zatem $r=2$.
+Nieparzysta klasa jest czwartą potęgą modulo 32
+dokładnie wtedy, gdy jest przystająca do 1 modulo 16.
+Są to klasy $1,17$.
+Każda ma $2^{1+\min(2,3)}=8$ pierwiastków.
+Na przykład dla $a=17=5^4\bmod32$
+warunek na wykładnik $t$ ma postać
+$4t\equiv4\pmod8$, czyli $t$ jest nieparzysty.
+Możemy dowolnie wybrać znak i jedną z potęg
+$5,5^3,5^5,5^7$, uzyskując osiem klas.
+\end{przyklad}
+
+\section{Rozwiązywanie kongruencji liniowej w wykładniku}
+
+Kryterium potęgowe w grupie cyklicznej pozwala
+sprawdzić istnienie rozwiązania bez wyznaczania
+wykładnika $h$. Aby skonstruować wszystkie rozwiązania
+za pomocą generatora, należy jednak ten wykładnik
+znać. Poniżej podajemy skończony algorytm
+wyznaczający go szybciej od pełnej enumeracji potęg.
+
+\begin{definicja}[Logarytm dyskretny]
+Niech $G=\langle g\rangle$ będzie skończoną grupą
+cykliczną rzędu $N$. Dla każdego $a\in G$ jednoznaczna
+klasa $h\in\mathbb Z/N\mathbb Z$ taka, że $a=g^h$,
+nazywa się logarytmem dyskretnym elementu $a$
+względem generatora $g$.
+\end{definicja}
+
+\begin{twierdzenie}[Wyznaczanie logarytmu dyskretnego metodą małych i wielkich kroków]
+\label{tl:thm:baby-giant}
+Niech $G=\langle g\rangle$ ma znany rząd $N\ge1$
+i niech $a\in G$. Niech $B=\lceil\sqrt N\rceil$.
+Tworzymy tablicę wartości $g^j$, $0\le j<B$.
+Następnie dla $i=0,\ldots,B-1$ porównujemy
+$a g^{-iB}$ z wartościami tablicy.
+Jeżeli $a g^{-iB}=g^j$, to $iB+j\bmod N$
+jest szukanym logarytmem. Co najmniej jedno
+porównanie zakończy się równością.
+Faza tablicowania i przeszukiwania wymaga
+$O(\sqrt N)$ operacji grupowych i pamięci na
+$O(\sqrt N)$ elementów grupy. Dla klas modularnych
+z haszowaniem można oczekiwać $O(\sqrt N)$
+wyszukań i wstawek tablicowych o średnim stałym koszcie;
+przy sortowaniu i wyszukiwaniu binarnym liczba porównań
+wynosi $O(\sqrt N\log N)$.
+\end{twierdzenie}
+\begin{proof}
+Niech $0\le h<N$ będzie reprezentantem logarytmu.
+Dzieląc $h$ przez $B$ z resztą, otrzymujemy
+$h=iB+j$ z $0\le j<B$ i $0\le i<B$,
+gdyż $h<N\le B^2$.
+Wtedy
+$a g^{-iB}=g^{h-iB}=g^j$, więc procedura
+znajdzie co najmniej jedną zgodność.
+Odwrotnie każda zgodność daje
+$a=g^{iB+j}$, a z jednoznaczności wykładnika
+modulo $N$ otrzymujemy poprawną klasę.
+Dla $N=1$ tablica zawiera tylko $g^0=1_G$,
+a procedura zwraca jedyną klasę modulo 1.
+
+Pierwszą tablicę możemy budować rekurencyjnie,
+mnożąc poprzedni element przez $g$,
+co wymaga $B-1$ mnożeń.
+Obliczenie $g^{-B}$ przez podnoszenie do potęgi
+i odwrócenie wymaga $O(\log B)$ mnożeń
+i jednej operacji odwracania.
+Drugi ciąg tworzymy przez mnożenie poprzedniego
+elementu przez $g^{-B}$, również najwyżej
+$B-1$ razy. Liczba operacji grupowych i rozmiar
+tablicy są więc $O(B)$.
+W przypadku klas modularnych można stosować
+reprezentantów całkowitych jako klucze.
+Przy tablicy haszującej średni stały koszt
+operacji tablicowej jest założeniem modelu,
+nie gwarantowanym kosztem najgorszego przypadku.
+W deterministycznym wariancie sortujemy $B$ kluczy
+w czasie $O(B\log B)$ porównań i wykonujemy
+$B$ wyszukań binarnych, każde o koszcie $O(\log B)$
+porównań. Otrzymujemy zadeklarowane oszacowania.
+\end{proof}
+
+\begin{przyklad}[Logarytm i pierwiastek potęgowy]
+Modulo 17 generator 3 ma rząd 16.
+Dla $a=13$ mamy $B=4$. Tablica ma wartości
+$3^0=1$, $3^1=3$, $3^2=9$, $3^3=10$.
+Ponieważ $3^4=13$ w $\mathbb F_{17}$, to
+$13\cdot3^{-4}=1$, więc $i=1,j=0$ daje
+wykładnik $h=4$.
+Dla kongruencji $x^4\equiv13\pmod{17}$
+wystarczy rozwiązać $4t\equiv4\pmod{16}$:
+$t\equiv1\pmod4$. Otrzymujemy cztery klasy:
+$3^1,3^5,3^9,3^{13}$, czyli $3,5,14,12$.
+\end{przyklad}
+
+Wynik nie stwierdza, że logarytmy dyskretne
+można wyznaczać w czasie wielomianowym względem
+długości zapisu rzędu grupy. W szczególności
+$\sqrt N$ może być wykładnicze względem liczby bitów $N$.
+
+\section{Prawe strony nieodwracalne}
+
+\begin{twierdzenie}[Redukcja wartościowania dla dowolnej potęgi]
+\label{tl:thm:power-valuation}
+Niech $p$ będzie liczbą pierwszą, $e,k\ge1$
+i $a\in\mathbb Z$.
+\begin{enumerate}
+ \item Jeżeli $p^e\mid a$, kongruencja
+ $x^k\equiv a\pmod{p^e}$ jest równoważna
+ $p^{\lceil e/k\rceil}\mid x$. Liczba rozwiązań
+ wynosi $p^{e-\lceil e/k\rceil}$.
+ \item Jeżeli $v_p(a)<e$ i $k\nmid v_p(a)$,
+ nie ma rozwiązań.
+ \item Jeżeli $v_p(a)=ks<e$, piszemy
+ $a=p^{ks}u$ z $p\nmid u$ i $l=e-ks$.
+ Niech $Y$ będzie zbiorem reprezentantów rozwiązań
+ $y^k\equiv u\pmod{p^l}$.
+ Wtedy wszystkie rozwiązania modulo $p^e$ mają postać
+ \[
+ x=p^s(y+p^l j)\bmod p^e,
+ \qquad y\in Y,\quad 0\le j<p^{(k-1)s}.
+ \]
+ Liczba rozwiązań wynosi $p^{(k-1)s}|Y|$.
+\end{enumerate}
+\end{twierdzenie}
+\begin{proof}
+Jeżeli $p^e\mid a$, kongruencja jest równoważna
+$p^e\mid x^k$. Dla $x\ne0$ jest to równoważne
+$kv_p(x)\ge e$, czyli $p^{\lceil e/k\rceil}\mid x$.
+Dla $x=0$ oba warunki zachodzą.
+Wśród klas modulo $p^e$ jest
+$p^{e-\lceil e/k\rceil}$ wielokrotności wskazanej
+potęgi $p$.
+
+Niech teraz $v=v_p(a)<e$. Jeżeli istnieje rozwiązanie,
+to $x^k=a+p^e z$ dla pewnego $z\in\mathbb Z$.
+Dzieląc prawą stronę przez $p^v$, otrzymujemy
+$a/p^v+p^{e-v}z$, co nie jest podzielne przez $p$.
+Zatem $x\ne0$ i
+$v_p(x^k)=v=kv_p(x)$.
+Jeśli $k\nmid v$, jest to sprzeczność.
+
+Niech $v=ks<e$. Każde rozwiązanie ma postać
+$x=p^s w$ z $p\nmid w$.
+Po podzieleniu kongruencji przez $p^{ks}$
+dostajemy dokładnie $w^k\equiv u\pmod{p^l}$.
+Ta równoważność działa w obie strony.
+Każdy taki $w$ jest jednostką modulo $p$, gdyż
+$u$ jest jednostką.
+Klasy $p^s w$ modulo $p^e$ są w bijekcji z klasami
+$w$ modulo $p^{e-s}$ (na zbiorze klas $x$
+podzielnych przez $p^s$). Ponieważ
+$e-s=l+(k-1)s$, każda klasa $y$ modulo $p^l$
+ma dokładnie $p^{(k-1)s}$ różnych podniesień
+modulo $p^{e-s}$, postaci $y+p^l j$ dla
+$0\le j<p^{(k-1)s}$.
+Po pomnożeniu przez $p^s$ wszystkie dają rozwiązania,
+każde inne rozwiązanie jest jednym z nich, i żadne
+dwie tak otrzymane klasy nie są identyczne modulo $p^e$.
+\end{proof}
+
+\begin{przyklad}[Sześcian niejednostki modulo 243]
+Rozwiążmy $x^3\equiv27\pmod{243}$.
+Tutaj $p=3$, $e=5$, $v_3(27)=3$, więc
+$k=3$, $s=1$, $l=2$, $u=1$.
+Kongruencja jednostkowa $y^3\equiv1\pmod9$
+ma trzy rozwiązania $y=1,4,7$, zgodnie z wnioskiem
+\ref{tl:cor:power-odd-prime}.
+Wszystkie rozwiązania pierwotne mają postać
+$x=3(y+9j)$, gdzie $0\le j<9$.
+Ich liczba to $3^2\cdot3=27$. Każda z tych klas składa się z liczb o wartościowaniu $v_3=1$.
+Dla porównania $x^3\equiv9\pmod{243}$ nie ma
+rozwiązań, gdyż $3\nmid v_3(9)=2$.
+\end{przyklad}
+
+\section{Dowolny moduł}
+
+\begin{wniosek}[Pełne kryterium i liczba rozwiązań]
+\label{tl:cor:power-crt}
+Niech $m\ge2$, $k\ge1$ i $a\in\mathbb Z$.
+Rozłóżmy $m=\prod_{i=1}^r p_i^{e_i}$ na potęgi
+różnych liczb pierwszych. Niech $N_i$ oznacza liczbę
+rozwiązań $x^k\equiv a\pmod{p_i^{e_i}}$.
+Wtedy
+\[
+ \#\{x\bmod m:x^k\equiv a\pmod m\}
+ =\prod_{i=1}^rN_i.
+\]
+Każde $N_i$ obliczamy wzorami z twierdzenia
+\ref{tl:thm:power-valuation}, używając w razie potrzeby
+wniosku~\ref{tl:cor:power-odd-prime}
+lub twierdzenia~\ref{tl:thm:power-units-two}.
+Wszystkie rozwiązania konstruujemy przez połączenie
+rozwiązań lokalnych chińskim twierdzeniem o resztach.
+\end{wniosek}
+\begin{proof}
+Jest to zastosowanie chińskiego twierdzenia o resztach
+do wielomianu $X^k-a$, czyli stwierdzenia
+\ref{tl:prop:poly-crt}. Rozwiązanie modulo $m$
+jest jednoznacznie wyznaczone przez krotkę rozwiązań
+modulo każdej potęgi pierwszej. Każda krotka daje
+rozwiązanie, więc liczba krotek jest iloczynem
+liczby możliwości składowych.
+Lokalne wyniki wyznaczają wszystkie możliwości,
+zarówno dla prawej strony odwracalnej, jak i nieodwracalnej.
+Dla $m=1$ każda kongruencja ma jedną klasę rozwiązania.
+\end{proof}
+
+\begin{przyklad}[Kongruencja sześcienna modulo 35]
+Rozwiązujemy $x^3\equiv8\pmod{35}$.
+Modulo 5 grupa jednostek ma rząd 4 i $\gcd(3,4)=1$,
+zatem jedynym rozwiązaniem jest 2.
+Modulo 7 mamy kongruencję $x^3\equiv1\pmod7$;
+trzy rozwiązania to $1,2,4$.
+Spośród klas przystających do 2 modulo 5 wybieramy
+te, które mają jedną z tych trzech reszt modulo 7.
+Chińskie twierdzenie o resztach daje $22,2,32$
+modulo 35, bez dalszych rozwiązań.
+\end{przyklad}
+
+\section{Charakter wykrywający reszty potęgowe}
+
+\begin{stwierdzenie}[Charakter grupy cyklicznej wykrywający obraz potęgi]
+\label{tl:prop:power-character}
+Niech $G=\langle g\rangle$ będzie grupą cykliczną
+rzędu $N$, $k\ge1$ i $d=\gcd(k,N)$.
+Oznaczmy $\zeta=\exp(2\pi i/d)$.
+Odwzorowanie
+\[
+ \chi:G\longrightarrow\mathbb C^\times,
+ \qquad \chi(g^h)=\zeta^h,
+\]
+jest dobrze określonym homomorfizmem, którego jądro
+to zbiór $k$-tych potęg w $G$.
+Ponadto funkcja charakterystyczna tego zbioru
+jest dana wzorem
+\[
+ \chi_{P_k(G)}(a)=\frac1d\sum_{j=0}^{d-1}\chi(a)^j.
+\]
+\end{stwierdzenie}
+\begin{proof}
+Jeśli $g^h=g^{h'}$, to $N\mid h-h'$ i w konsekwencji
+$d\mid h-h'$, gdyż $d\mid N$.
+Stąd $\zeta^h=\zeta^{h'}$. Dodawanie wykładników
+przy mnożeniu elementów grupy daje multiplikatywność.
+Ponieważ $\zeta$ ma rząd dokładnie $d$,
+$\chi(g^h)=1$ dokładnie wtedy, gdy $d\mid h$.
+Z twierdzenia~\ref{tl:thm:cyclic-power} warunek ten
+charakteryzuje elementy będące $k$-tymi potęgami.
+Dla $\chi(a)=1$ wszystkie $d$ składników sumy to 1.
+Jeśli $\chi(a)\ne1$, to $\chi(a)^d=1$ i z formuły
+na sumę szeregu geometrycznego:
+\[
+ \sum_{j=0}^{d-1}\chi(a)^j
+ =\frac{1-\chi(a)^d}{1-\chi(a)}=0.
+\]
+Po podzieleniu przez $d$ dostajemy dokładnie funkcję
+charakterystyczną zbioru. Obejmuje to także $d=1$,
+gdy charakter jest stały równy 1.
+\end{proof}
+
+Dla $G=\mathbb F_p^\times$ oraz $k=2$ i $p$ nieparzystej,
+$d=2$, a $\zeta=-1$. Charakter na jednostkach jest
+wtedy dokładnie symbolem Legendre'a, na mocy
+wniosku~\ref{tl:cor:legendre-generator}.
+Dla wyższych potęg wybór generatora wpływa na
+konkretne wartości charakteru, lecz nie na jego jądro.
+Rozwiniemy podejście wykorzystujące charaktery
+w rozdziale o charakterach Dirichleta.

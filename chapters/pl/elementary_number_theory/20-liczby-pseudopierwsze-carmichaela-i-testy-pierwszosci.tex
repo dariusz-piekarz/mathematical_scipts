@@ -1,0 +1,656 @@
+% TL-20 — Elementarna teoria liczb
+\chapter{Liczby pseudopierwsze, liczby Carmichaela i testy pierwszości}
+\label{tl:ch:primality-tests}
+\providecommand{\atlasref}[2]{#2}
+
+Małe twierdzenie Fermata daje konieczny warunek
+pierwszości, ale nie jest on wystarczający.
+Ustalimy, które liczby złożone spełniają ten warunek
+dla wszystkich odwracalnych podstaw, oraz wyprowadzimy
+warunki i oszacowania błędu silniejszych testów.
+Oddzielimy testy dające pewne świadectwo złożoności
+od kryteriów mogących dać pewne świadectwo pierwszości.
+
+\section{Test Fermata i liczby pseudopierwsze}
+
+\begin{definicja}[Liczba pseudopierwsza Fermata]
+Liczba złożona $n>1$ jest pseudopierwsza Fermata
+względem podstawy $a\in\mathbb Z$,
+jeżeli $\gcd(a,n)=1$ i $a^{n-1}\equiv1\pmod n$.
+Dla ustalonego $n$ podstawę, dla której ta kongruencja
+nie zachodzi przy $\gcd(a,n)=1$, nazywamy
+świadkiem Fermata złożoności $n$.
+Podstawa nieodwracalna może dać świadectwo złożoności
+już przez znalezienie dzielnika $1<\gcd(a,n)<n$.
+\end{definicja}
+
+Jeżeli $n$ jest pierwsza i $\gcd(a,n)=1$,
+małe twierdzenie Fermata
+(wniosek~\ref{tl:cor:fermat}) daje
+$a^{n-1}\equiv1\pmod n$.
+Weryfikacja kongruencji wymaga jedynie potęgowania
+modularnego z rozdziału~\ref{tl:ch:congruences},
+ale jej spełnienie nie dowodzi pierwszości.
+
+\begin{przyklad}[Liczba 341]
+Mamy $341=11\cdot31$ i $2^{10}=1024=3\cdot341+1$.
+Stąd $2^{340}=(2^{10})^{34}\equiv1\pmod{341}$,
+chociaż 341 jest złożona. Jest więc pseudopierwsza
+Fermata względem podstawy 2.
+\end{przyklad}
+
+\begin{stwierdzenie}[Podgrupa podstaw spełniających warunek Fermata]
+\label{tl:prop:fermat-liars}
+Dla ustalonej liczby $n\ge2$ zbiór
+\[
+ F_n=\{a\in U_n:a^{n-1}=1\text{ w }U_n\},
+ \qquad U_n=(\mathbb Z/n\mathbb Z)^\times,
+\]
+jest podgrupą $U_n$. Jeżeli $F_n\ne U_n$, to
+$|F_n|\le\varphi(n)/2$.
+\end{stwierdzenie}
+\begin{proof}
+Grupa $U_n$ jest przemienna. Odwzorowanie
+$a\mapsto a^{n-1}$ jest więc homomorfizmem $U_n\to U_n$,
+a zbiór $F_n$ jest dokładnie jego jądrem.
+Jeżeli podgrupa jest właściwa, to jej indeks
+jest całkowitą liczbą co najmniej 2, ponieważ
+jej warstwy rozbijają skończoną grupę na
+równoliczne rozłączne zbiory.
+Stąd $|F_n|\le|U_n|/2=\varphi(n)/2$.
+\end{proof}
+
+\section{Liczby Carmichaela i kryterium Korselta}
+
+\begin{definicja}[Liczba Carmichaela]
+\label{tl:def:carmichael-number}
+Liczba złożona $n>1$ jest liczbą Carmichaela,
+jeżeli $a^{n-1}\equiv1\pmod n$
+dla każdej liczby całkowitej $a$ względnie pierwszej z $n$,
+czyli gdy $F_n=U_n$.
+\end{definicja}
+
+Przypomnijmy, że wykładnik Carmichaela $\lambda(n)$
+z rozdziału~\ref{tl:ch:primitive-roots} jest
+najmniejszym dodatnim wspólnym wykładnikiem grupy
+$U_n$. Wynika stąd równoważność
+\[
+ F_n=U_n\quad\Longleftrightarrow\quad\lambda(n)\mid n-1.
+\]
+Rzeczywiście wspólny wykładnik jest najmniejszą
+wspólną wielokrotnością rzędów wszystkich elementów,
+więc każdy wspólny wykładnik jest jego wielokrotnością.
+Samo $\lambda(n)\mid n-1$ nie rozróżnia liczby
+Carmichaela od liczby pierwszej; dlatego w definicji
+wymagamy złożoności.
+
+\begin{twierdzenie}[Kryterium Korselta]
+\label{tl:thm:korselt}
+Liczba złożona $n\ge2$ jest liczbą Carmichaela
+wtedy i tylko wtedy, gdy jest bezkwadratowa i dla
+każdej liczby pierwszej $p\mid n$ zachodzi
+$p-1\mid n-1$.
+\end{twierdzenie}
+\begin{proof}
+Załóżmy, że $n$ jest liczbą Carmichaela.
+Najpierw pokażemy, że $n$ jest bezkwadratowa.
+Gdyby dla pewnego $p$ zachodziło
+$p^e\mid n$ z dokładnym wykładnikiem $e\ge2$,
+w grupie jednostek modulo $p^e$ rozważylibyśmy
+klasę $u=1+p^{e-1}$.
+Dla dowolnego $j\ge1$ mamy, z rozwinięcia dwumianowego,
+\[
+ (1+p^{e-1})^j\equiv1+jp^{e-1}\pmod{p^e}.
+\]
+Rzeczywiście każdy wyraz z potęgą co najmniej 2
+czynnika $p^{e-1}$ jest podzielny przez
+$p^{2e-2}$, a $2e-2\ge e$.
+Stąd rząd $u$ modulo $p^e$ wynosi dokładnie $p$:
+powyższa potęga jest równa 1 modulo $p^e$
+dokładnie wtedy, gdy $p\mid j$.
+Przez chińskie twierdzenie o resztach wybieramy
+jednostkę $a$ modulo $n$, która modulo $p^e$
+redukuje się do $u$, a modulo wszystkich
+pozostałych potęg pierwszych dzielących $n$
+redukuje się do 1.
+Warunek Carmichaela daje $a^{n-1}\equiv1\pmod n$,
+a więc $u^{n-1}\equiv1\pmod{p^e}$.
+Z rzędu $u$ wynika $p\mid n-1$, w sprzeczności z $p\mid n$.
+Nie może więc istnieć taki wykładnik $e\ge2$.
+
+Dla każdego $p\mid n$ wybieramy pierwiastek pierwotny
+modulo $p$, który istnieje na mocy
+twierdzenia~\ref{tl:thm:primitive-prime}.
+Ponownie przez CRT wybieramy jednostkę $a$ modulo $n$
+o redukcji równej temu generatorowi modulo $p$
+i 1 modulo pozostałych liczb pierwszych.
+Warunek $a^{n-1}\equiv1\pmod n$ po redukcji modulo $p$
+wymusza, aby rząd generatora $p-1$ dzielił $n-1$.
+To daje drugi warunek.
+
+Odwrotnie niech $n$ będzie bezkwadratowa i
+$p-1\mid n-1$ dla każdego $p\mid n$.
+Dla każdej jednostki $a$ modulo $n$ i każdego $p\mid n$
+z małego twierdzenia Fermata mamy $a^{p-1}\equiv1\pmod p$.
+Ponieważ $n-1$ jest wielokrotnością $p-1$,
+wynika $a^{n-1}\equiv1\pmod p$.
+Liczby pierwsze dzielące $n$ są różne, więc
+$n\mid a^{n-1}-1$ na mocy CRT.
+Z definicji $n$ jest liczbą Carmichaela.
+\end{proof}
+
+\begin{wniosek}[Postać liczb Carmichaela]
+\label{tl:cor:carmichael-structure}
+Każda liczba Carmichaela jest nieparzystym iloczynem
+co najmniej trzech różnych liczb pierwszych.
+\end{wniosek}
+\begin{proof}
+Bezkwadratowość wynika z kryterium Korselta.
+Jeżeli liczba Carmichaela byłaby parzysta,
+jako liczba złożona bezkwadratowa miałaby
+także nieparzysty dzielnik pierwszy $p$.
+Wtedy $p-1$ jest parzyste i nie może dzielić
+nieparzystej liczby $n-1$, wbrew kryterium.
+
+Gdyby $n=pq$ dla różnych nieparzystych liczb
+pierwszych $p<q$, kryterium wymuszałoby
+$q-1\mid pq-1$.
+Ponieważ $pq-1=p(q-1)+(p-1)$, wynikałoby
+$q-1\mid p-1$, co jest niemożliwe przy
+$0<p-1<q-1$. Złożona liczba bezkwadratowa ma
+co najmniej dwa czynniki pierwsze, a przypadek
+dwóch został wykluczony.
+\end{proof}
+
+\begin{wniosek}[Warunek Fermata dla wszystkich podstaw]
+Liczba złożona $n\ge2$ jest liczbą Carmichaela
+dokładnie wtedy, gdy
+$a^n\equiv a\pmod n$ dla każdego $a\in\mathbb Z$.
+\end{wniosek}
+\begin{proof}
+Jeżeli zachodzi ostatnia kongruencja, dla
+$\gcd(a,n)=1$ skracamy klasę $a$ i uzyskujemy
+warunek Carmichaela.
+Odwrotnie niech $n$ będzie liczbą Carmichaela.
+Z kryterium Korselta jest bezkwadratowa.
+Dla każdego $p\mid n$ jeżeli $p\mid a$, to
+$a^n\equiv a\equiv0\pmod p$. W przeciwnym
+przypadku $a^{p-1}\equiv1\pmod p$, a ponieważ
+$p-1\mid n-1$, dostajemy $a^n\equiv a\pmod p$.
+Różne dzielniki pierwsze tworzą cały moduł $n$,
+więc CRT daje kongruencję modulo $n$.
+\end{proof}
+
+\begin{przyklad}[Liczby 561 i 1105]
+Mamy $561=3\cdot11\cdot17$ i $561-1=560$.
+Liczby $2,10,16$ dzielą 560, więc kryterium Korselta
+dowodzi, że 561 jest liczbą Carmichaela.
+Podobnie $1105=5\cdot13\cdot17$ jest bezkwadratowa,
+a $1104$ dzieli się przez $4,12,16$.
+Obie liczby są pseudopierwsze Fermata względem
+każdej podstawy względnie pierwszej z nimi.
+\end{przyklad}
+
+\section{Test Eulera--Jacobiego}
+
+\begin{definicja}[Warunek Eulera--Jacobiego]
+\label{tl:def:euler-jacobi}
+Dla nieparzystego $n\ge3$ i $a\in U_n$ mówimy,
+że podstawa $a$ spełnia warunek Eulera--Jacobiego, jeżeli
+\[
+ a^{(n-1)/2}\equiv J(a,n)\pmod n,
+\]
+gdzie $J$ jest symbolem Jacobiego z rozdziału
+\ref{tl:ch:jacobi-quadratics}.
+Jeżeli $n$ jest złożona i warunek zachodzi,
+nazywamy $n$ liczbą pseudopierwszą Eulera--Jacobiego
+względem tej podstawy.
+\end{definicja}
+
+Dla nieparzystej liczby pierwszej warunek jest
+spełniony na mocy kryterium Eulera, ponieważ wtedy
+symbol Jacobiego jest symbolem Legendre'a.
+Możemy więc używać go w teście złożoności.
+
+\begin{twierdzenie}[Oszacowanie liczby podstaw spełniających warunek Eulera--Jacobiego]
+\label{tl:thm:euler-jacobi-bound}
+Dla każdej nieparzystej złożonej liczby $n$
+zbiór $E_n$ podstaw w $U_n$ spełniających warunek
+Eulera--Jacobiego jest właściwą podgrupą $U_n$.
+W szczególności $|E_n|\le\varphi(n)/2$.
+\end{twierdzenie}
+\begin{proof}
+Na $U_n$ wartość symbolu Jacobiego należy do
+$\{-1,1\}$, a symbol jest multiplikatywny.
+Po utożsamieniu znaków z ich klasami w $U_n$
+odwzorowanie
+\[
+ a\longmapsto a^{(n-1)/2}J(a,n)^{-1}
+\]
+jest homomorfizmem grupy przemiennej $U_n$ w siebie.
+Jego jądro jest dokładnie zbiorem $E_n$,
+więc jest podgrupą. Wystarczy wykazać, że jest właściwa.
+
+Jeżeli $n$ nie jest bezkwadratowa, wybieramy dokładną
+potęgę $p^e\mid n$ z $e\ge2$.
+Nieparzystość $n$ daje $p$ nieparzyste.
+Jak w dowodzie kryterium Korselta, przez CRT wybieramy
+$a$ równe $1+p^{e-1}$ modulo $p^e$ i 1 modulo
+pozostałych potęg pierwszych w rozkładzie $n$.
+Dla każdej liczby pierwszej $l\mid n$ mamy
+$a\equiv1\pmod l$, więc $J(a,n)=1$.
+Rząd redukcji $a$ modulo $p^e$ wynosi dokładnie $p$.
+Gdyby warunek Eulera--Jacobiego zachodził, to
+$p\mid(n-1)/2$, co implikowałoby $p\mid n-1$,
+w sprzeczności z $p\mid n$. Zatem $a\notin E_n$.
+
+Jeżeli $n$ jest bezkwadratowa i złożona, ma
+co najmniej dwa różne nieparzyste dzielniki pierwsze.
+Wybieramy jeden z nich $p$, wybieramy nieresztę
+kwadratową $u$ modulo $p$ i przez CRT konstruujemy
+jednostkę $a$ o redukcji $u$ modulo $p$ i 1 modulo
+każdego innego dzielnika pierwszego $n$.
+Ponieważ w rozkładzie $n$ wykładniki wynoszą 1,
+symbol Jacobiego $J(a,n)$ jest iloczynem jednego
+znaku $-1$ i znaków $1$, czyli wynosi $-1$.
+Jeżeli $l\ne p$ jest innym dzielnikiem pierwszym $n$,
+to $a^{(n-1)/2}\equiv1\pmod l$, a $J(a,n)=-1$.
+Liczby 1 i $-1$ reprezentują różne klasy modulo
+nieparzystej liczby pierwszej $l$, więc warunek
+Eulera--Jacobiego nie może zachodzić.
+Zatem także w tym przypadku $E_n\ne U_n$.
+
+W obu przypadkach jądro jest właściwą podgrupą
+skończonej grupy, więc ma indeks co najmniej 2
+i liczność co najwyżej $\varphi(n)/2$.
+\end{proof}
+
+\begin{wniosek}[Test Solovaya--Strassena]
+Dla nieparzystej liczby $n>3$ wykonujemy
+niezależne próby polegające na wyborze podstawy
+równomiernie ze zbioru $\{1,\ldots,n-1\}$.
+Jeżeli $\gcd(a,n)>1$ lub warunek
+Eulera--Jacobiego nie zachodzi, odrzucamy $n$ jako złożoną.
+Jeżeli $n$ jest złożona, prawdopodobieństwo,
+że przejdzie wszystkie $k$ prób, nie przekracza $2^{-k}$.
+Liczba pierwsza nigdy nie zostaje odrzucona.
+\end{wniosek}
+\begin{proof}
+Liczba pierwsza spełnia warunek dla każdej podstawy
+z podanego zbioru i wszystkie te podstawy są jednostkami.
+Dla złożonej $n$ dokładnie $|E_n|$ podstaw przechodzi
+jedną próbę: każda niejednostka jest odrzucana.
+Zatem prawdopodobieństwo przejścia jednej próby
+wynosi $|E_n|/(n-1)$ i jest nie większe od
+$\varphi(n)/(2(n-1))\le1/2$.
+Niezależność wyborów podstaw daje iloczyn
+prawdopodobieństw, czyli ograniczenie $2^{-k}$.
+\end{proof}
+
+\section{Silny test pierwszości Millera--Rabina}
+
+\begin{definicja}[Silny warunek pierwszości]
+\label{tl:def:strong-primality-condition}
+Dla nieparzystej liczby $n\ge3$ zapisujemy
+$n-1=2^s d$, gdzie $s\ge1$ i $d$ jest nieparzysta.
+Jednostkę $a$ modulo $n$ nazywamy podstawą spełniającą
+silny warunek pierwszości, jeżeli
+\[
+ a^d\equiv1\pmod n
+ \quad\text{lub}\quad
+ a^{2^j d}\equiv-1\pmod n
+ \ \text{dla pewnego }0\le j<s.
+\]
+Jeżeli $n$ jest złożona i dana podstawa spełnia ten
+warunek, liczba $n$ jest silnie pseudopierwsza
+względem tej podstawy.
+\end{definicja}
+
+\begin{stwierdzenie}[Konieczność silnego warunku dla liczb pierwszych]
+\label{tl:prop:strong-prime-necessary}
+Jeżeli $n$ jest nieparzystą liczbą pierwszą,
+każda jednostka modulo $n$ spełnia silny warunek
+pierwszości.
+Każda podstawa spełniająca silny warunek spełnia
+również warunek Fermata.
+\end{stwierdzenie}
+\begin{proof}
+Niech $n$ będzie nieparzystą liczbą pierwszą.
+Z małego twierdzenia Fermata
+$(a^d)^{2^s}=a^{n-1}=1$ w $\mathbb F_n$.
+Jeżeli $a^d=1$, warunek zachodzi.
+W przeciwnym przypadku wybieramy najmniejsze
+$l\in\{1,\ldots,s\}$ takie, że $a^{2^l d}=1$.
+Istnieje ono z poprzedniej równości.
+Wtedy $x=a^{2^{l-1}d}\ne1$, ale $x^2=1$.
+Ponieważ w ciele $\mathbb F_n$ mamy
+$(x-1)(x+1)=0$, wynika $x=-1$.
+Indeks $j=l-1$ należy do $\{0,\ldots,s-1\}$,
+więc silny warunek zachodzi.
+
+Dla dowolnego nieparzystego $n$, jeśli $a^d=1$,
+podniesienie do potęgi $2^s$ daje warunek Fermata.
+Jeżeli natomiast $a^{2^j d}=-1$ z $j<s$,
+podnosimy tę równość do parzystej potęgi $2^{s-j}$
+i również uzyskujemy $a^{n-1}=1$.
+\end{proof}
+
+\begin{przyklad}[Liczba 341 nie przechodzi silnego testu]
+Dla $n=341$ mamy $n-1=2^2\cdot85$.
+Względem podstawy 2 liczba przechodzi test Fermata.
+Z $2^{10}\equiv1\pmod{341}$ otrzymujemy jednak
+$2^{85}\equiv2^5=32$, a
+$32^2=1024\equiv1\pmod{341}$.
+Żadna z klas $32,1$ nie jest $-1$ i pierwsza nie jest 1,
+więc silny warunek nie zachodzi. Ponadto pojawił się
+nietrywialny pierwiastek z jedności:
+$32^2\equiv1$, $32\not\equiv\pm1\pmod{341}$.
+Jest to niemożliwe dla modułu pierwszego;
+w tym przypadku $\gcd(32-1,341)=31$
+daje również właściwy dzielnik.
+\end{przyklad}
+
+\begin{twierdzenie}[Dokładna liczba podstaw spełniających silny warunek]
+\label{tl:thm:strong-liar-count}
+Niech $n\ge3$ będzie nieparzysta,
+$n=\prod_{i=1}^r p_i^{e_i}$ i $n-1=2^s d$,
+$d$ nieparzysta. Zapiszmy
+\[
+ \varphi(p_i^{e_i})=2^{s_i}u_i,
+ \qquad u_i\text{ nieparzysta},\qquad
+ t=\min(s,s_1,\ldots,s_r),\qquad
+ D=\prod_{i=1}^r\gcd(d,u_i).
+\]
+Wtedy liczba jednostek modulo $n$ spełniających
+silny warunek pierwszości wynosi
+\[
+ L_n=D\left(1+\sum_{j=0}^{t-1}2^{rj}\right).
+\]
+\end{twierdzenie}
+\begin{proof}
+Na mocy CRT grupa jednostek modulo $n$
+jest iloczynem grup jednostek modulo $p_i^{e_i}$.
+Ponieważ wszystkie $p_i$ są nieparzyste,
+każda z tych grup jest cykliczna rzędu
+$N_i=2^{s_i}u_i$ (twierdzenie
+\ref{tl:thm:primitive-pk}).
+Ustalmy jej generator $g_i$.
+W rozkładzie CRT jednostka $a$ odpowiada
+elementom $g_i^{h_i}$ z wykładnikami
+$h_i\bmod N_i$.
+
+Warunek $a^d=1$ w $U_n$ jest równoważny
+kongruencjom $d h_i\equiv0\pmod{N_i}$ dla wszystkich $i$.
+Każda ma dokładnie $\gcd(d,N_i)=\gcd(d,u_i)$
+rozwiązań (bo $d$ jest nieparzysta),
+na mocy teorii kongruencji liniowych.
+Zatem ten przypadek daje dokładnie $D$ jednostek.
+
+Rozważmy teraz ustalony indeks $0\le j<s$.
+Warunek $a^{2^j d}=-1$ w $U_n$ jest równoważny
+układowi
+\[
+ 2^j d h_i\equiv N_i/2\pmod{N_i}
+ \qquad(i=1,\ldots,r).
+\]
+Użyliśmy faktu $g_i^{N_i/2}=-1$: jest to
+element rzędu 2, jedyny taki element w grupie
+cyklicznej parzystego rzędu, a $-1$ ma rząd 2
+modulo nieparzystej potęgi liczby pierwszej.
+Jeżeli $j\ge s_i$, największy wspólny dzielnik
+współczynnika $2^j d$ i $N_i$ ma wykładnik $s_i$
+przy liczbie 2, podczas gdy $N_i/2$ ma wykładnik
+$s_i-1$, więc dana kongruencja nie ma rozwiązań.
+Jeżeli $j<s_i$, największy wspólny dzielnik jest równy
+$2^j\gcd(d,u_i)$, który dzieli $N_i/2$:
+część nieparzysta dzieli $u_i$, a $j\le s_i-1$.
+Wtedy kongruencja ma dokładnie
+$2^j\gcd(d,u_i)$ rozwiązań.
+Wniosek: układ ma rozwiązania dokładnie dla
+$0\le j<t$, a dla takiego $j$ jest ich
+$2^{rj}D$.
+
+Na koniec sprawdzamy rozłączność tych przypadków.
+Jeśli $a^d=1$, wszystkie kolejne kwadraty są 1,
+więc nie może wystąpić $-1$. Jeśli dla pewnego $j$
+mamy $a^{2^j d}=-1$, to przy każdym większym
+indeksie odpowiednia potęga jest już równa 1.
+Nie może więc wystąpić $-1$ dla dwóch różnych
+indeksów. Ponieważ $n$ jest nieparzysta, klasy $1,-1$
+są różne modulo $n$.
+Sumując liczności rozłącznych przypadków,
+otrzymujemy żądany wzór.
+\end{proof}
+
+\begin{twierdzenie}[Ograniczenie jednej czwartej]
+\label{tl:thm:miller-rabin-bound}
+Jeżeli $n$ jest nieparzystą liczbą złożoną,
+to liczba $L_n$ jednostek spełniających silny
+warunek pierwszości nie przekracza $(n-1)/4$.
+\end{twierdzenie}
+\begin{proof}
+Zachowujemy oznaczenia z twierdzenia
+\ref{tl:thm:strong-liar-count} i kładziemy
+$S=\sum_{i=1}^r s_i$, $U=\prod_{i=1}^r u_i$.
+Mamy $\varphi(n)=2^S U$, $D\mid U$ i $S\ge rt$.
+Wszystkie $s_i,s,t$ są dodatnie,
+gdyż $n$ oraz wszystkie $p_i$ są nieparzyste.
+Z dokładnego wzoru:
+\[
+ \frac{L_n}{\varphi(n)}
+ =\frac D U\frac{1+\sum_{j=0}^{t-1}2^{rj}}{2^S}.
+\]
+Rozpatrzymy osobno liczbę czynników pierwszych.
+
+Jeżeli $r\ge3$, to $D/U\le1$ i $2^S\ge2^{rt}$.
+Zatem
+\[
+ \frac{L_n}{\varphi(n)}
+ \le\frac{1+(2^{rt}-1)/(2^r-1)}{2^{rt}}
+ =\frac1{2^r-1}+\left(1-\frac1{2^r-1}\right)2^{-rt}.
+\]
+Ponieważ $t\ge1$, wyrażenie nie przekracza
+jego wartości dla $t=1$, równej $2/2^r\le1/4$.
+
+Jeżeli $r=2$, to w przypadku $S\ge2t+1$:
+\[
+ \frac{L_n}{\varphi(n)}
+ \le\frac12\left(\frac13+\frac{2}{3\cdot4^t}\right)
+ \le\frac14,
+\]
+gdyż $t\ge1$. Pozostaje $S=2t$, czyli $s_1=s_2=t$.
+Pokażemy, że w tym przypadku $D/U\le1/3$.
+Jeżeli pewne $e_i\ge2$, to nieparzysta liczba
+pierwsza $p_i$ dzieli $u_i$,
+ale nie dzieli $d$, ponieważ $d\mid n-1$ i $p_i\mid n$.
+Wtedy $u_i/\gcd(d,u_i)$ jest podzielne przez $p_i$,
+a zatem $U/D\ge3$.
+Jeżeli oba wykładniki $e_i$ wynoszą 1,
+to $n=p_1p_2$. Gdyby $D=U$, mielibyśmy
+$u_i\mid d$ dla obu $i$. Ponieważ $s_i=t\le s$,
+wynikałoby $p_i-1=2^t u_i\mid n-1$.
+Dla $p_1<p_2$ otrzymujemy
+$p_2-1\mid p_1p_2-1$ i w konsekwencji
+$p_2-1\mid p_1-1$, co jest niemożliwe.
+Zatem $D<U$. Liczby $D$ i $U$ są nieparzyste
+i $D\mid U$, więc $U/D$ jest nieparzystą liczbą
+całkowitą większą od 1, czyli co najmniej 3.
+We wszystkich przypadkach $D/U\le1/3$.
+Podstawiając do wzoru przy $r=2$, $S=2t$:
+\[
+ \frac{L_n}{\varphi(n)}
+ \le\frac13\left(\frac13+
+                        \frac{2}{3\cdot4^t}\right)
+ \le\frac16<\frac14.
+\]
+
+Jeżeli $r=1$, to $n=p^e$ z $e\ge2$,
+bo $n$ jest złożona. Dokładny wzór daje
+$L_n=D2^t$ i $\varphi(n)=2^{s_1}u_1$.
+Ponieważ $p^{e-1}\mid u_1$, lecz $p\nmid d$,
+mamy $D/u_1\le p^{-(e-1)}$.
+Z $t\le s_1$ wynika więc
+$L_n/\varphi(n)\le p^{-(e-1)}$.
+Jeżeli $p\ge5$ lub $e\ge3$, ostatni wyraz
+nie przekracza $1/4$. Jedyny pozostały przypadek to
+$n=9$. Tutaj $n-1=2^3\cdot1$, $\varphi(9)=2\cdot3$,
+więc $t=1$, $D=1$ i $L_9=2=(9-1)/4$.
+
+We wszystkich przypadkach poza 9 uzyskaliśmy
+silniejsze ograniczenie $L_n\le\varphi(n)/4$,
+a ponieważ $\varphi(n)\le n-1$, daje ono tezę.
+Dla $n=9$ teza została sprawdzona bezpośrednio.
+\end{proof}
+
+\begin{wniosek}[Test Millera--Rabina]
+\label{tl:cor:miller-rabin}
+Dla nieparzystej liczby $n>3$ wykonujemy
+$k$ niezależnych prób z podstawą losowaną
+równomiernie ze zbioru $\{1,\ldots,n-1\}$.
+Jeśli $\gcd(a,n)>1$ lub silny warunek pierwszości
+nie zachodzi, odrzucamy $n$ jako złożoną.
+Liczba pierwsza nigdy nie jest odrzucona, a dla
+złożonej $n$ prawdopodobieństwo przejścia
+wszystkich prób jest co najwyżej $4^{-k}$.
+\end{wniosek}
+\begin{proof}
+Poprawność dla liczb pierwszych wynika ze
+stwierdzenia~\ref{tl:prop:strong-prime-necessary}.
+Dla liczby złożonej dokładnie $L_n$ spośród $n-1$
+podstaw spełnia warunek i jest jednostką.
+Twierdzenie~\ref{tl:thm:miller-rabin-bound} daje
+prawdopodobieństwo przejścia jednej próby
+$L_n/(n-1)\le1/4$.
+Niezależne wybory podstaw prowadzą więc do
+iloczynu co najwyżej $4^{-k}$.
+\end{proof}
+
+Ograniczenia prawdopodobieństw w tych testach
+przyjmują założenie o złożoności ustalonego $n$.
+Nie mówią bez dodatkowych założeń o rozkładzie
+losowanych kandydatów, jakie jest prawdopodobieństwo
+pierwszości liczby, która przeszła test.
+Jedna próba Millera--Rabina wymaga obliczenia $a^d$
+przez potęgowanie binarne i co najwyżej $s-1$
+dalszych podniesień do kwadratu modulo $n$.
+Łącznie wykonuje się $O(\log n)$ mnożeń modularnych.
+Obliczanie największego wspólnego dzielnika
+jest osobnym etapem.
+Nie zakładamy tutaj żadnego ustalonego zestawu podstaw,
+który miałby być deterministyczny dla wszystkich $n$.
+
+\section{Deterministyczne świadectwa pierwszości}
+
+Testy Fermata, Solovaya--Strassena i Millera--Rabina
+mogą dawać pewne świadectwa złożoności, lecz samo
+przejście skończonego zbioru prób losowych nie jest
+dowodem pierwszości. Następne dwa kryteria
+mogą natomiast dać taki dowód przez wykorzystanie
+rozkładu $n-1$ na czynniki pierwsze lub znajomości
+jego wystarczająco dużego dzielnika.
+
+\begin{twierdzenie}[Kryterium Lucasa pierwszości]
+\label{tl:thm:lucas-primality}
+Niech $n\ge2$. Liczba $n$ jest pierwsza wtedy i tylko wtedy,
+gdy istnieje $a\in\mathbb Z$ takie, że
+\[
+ a^{n-1}\equiv1\pmod n,
+ \qquad a^{(n-1)/p}\not\equiv1\pmod n
+ \quad\text{dla każdej liczby pierwszej }p\mid n-1.
+\]
+\end{twierdzenie}
+\begin{proof}
+Dla liczby pierwszej $n$ grupa jednostek modulo $n$
+ma pierwiastek pierwotny rzędu $n-1$
+(twierdzenie~\ref{tl:thm:primitive-prime}).
+Wybierając taki generator jako $a$, otrzymujemy
+obie własności, również dla $n=2$,
+gdy zbiór dzielników pierwszych $n-1=1$ jest pusty.
+
+Odwrotnie z $a^{n-1}\equiv1\pmod n$ wynika,
+że klasa $a$ jest odwracalna, i że jej rząd $r$
+dzieli $n-1$. Jeśli $r<n-1$, to iloraz $(n-1)/r>1$
+ma pewien dzielnik pierwszy $p$.
+Wtedy $r\mid(n-1)/p$, więc
+$a^{(n-1)/p}\equiv1\pmod n$, sprzecznie z założeniem.
+Zatem $r=n-1$.
+Grupa $U_n$ zawiera co najmniej $r=n-1$ różnych
+potęg klasy $a$, a z drugiej strony
+$|U_n|=\varphi(n)\le n-1$.
+Wobec tego $\varphi(n)=n-1$, więc każda klasa
+$1,\ldots,n-1$ jest względnie pierwsza z $n$.
+Gdyby $n$ była złożona, miałaby właściwy dodatni
+dzielnik większy od 1, sprzecznie z tym warunkiem.
+Zatem $n$ jest liczbą pierwszą.
+\end{proof}
+
+\begin{twierdzenie}[Kryterium Pocklingtona]
+\label{tl:thm:pocklington}
+Niech $n\ge2$ i $n-1=FR$, gdzie $F,R\in\mathbb N$
+i $F>\sqrt n$. Załóżmy, że dla każdej liczby
+pierwszej $p\mid F$ istnieje całkowita podstawa $a_p$
+taka, że
+\[
+ a_p^{n-1}\equiv1\pmod n,
+ \qquad
+ \gcd\left(a_p^{(n-1)/p}-1,n\right)=1.
+\]
+Wtedy $n$ jest pierwsza.
+\end{twierdzenie}
+\begin{proof}
+Niech $l$ będzie dowolnym dzielnikiem pierwszym $n$.
+Dla każdego $p\mid F$ redukujemy pierwszą kongruencję
+modulo $l$. W szczególności $a_p$ jest jednostką
+modulo $l$, a rząd $r_p$ jej klasy dzieli $n-1$.
+Drugi warunek zapewnia, że $l$ nie dzieli
+$a_p^{(n-1)/p}-1$, a więc
+$r_p\nmid(n-1)/p$.
+
+Niech $v_p(n-1)=e$. Ponieważ $r_p\mid n-1$,
+wykładnik $p$ w $r_p$ jest nie większy od $e$.
+Jeżeli byłby mniejszy od $e$, to każdy wykładnik
+w rozkładzie $r_p$ nie przekraczałby odpowiedniego
+wykładnika w $(n-1)/p$, zatem
+$r_p\mid(n-1)/p$, co jest sprzecznością.
+W konsekwencji $p^e\mid r_p$.
+Rząd $r_p$ dzieli także liczność grupy
+$\mathbb F_l^\times$, równą $l-1$.
+Stąd $p^{v_p(F)}\mid l-1$, gdyż $F\mid n-1$.
+Powtarzając rozumowanie dla każdej liczby pierwszej
+dzielącej $F$, otrzymujemy $F\mid l-1$.
+To znaczy, że każdy dzielnik pierwszy $l\mid n$
+jest co najmniej $F+1>\sqrt n$.
+Liczba złożona $n$ ma dzielnik pierwszy nie większy
+od $\sqrt n$, co wykazano w lemacie~\ref{tl:lem:least-prime-divisor}.
+Otrzymalibyśmy sprzeczność, więc $n$ jest pierwsza.
+\end{proof}
+
+\begin{przyklad}[Świadectwo pierwszości liczby 101]
+Dla $n=101$ mamy $n-1=25\cdot4$, wybieramy
+$F=25>\sqrt{101}$ i $R=4$.
+Jedyną liczbą pierwszą dzielącą $F$ jest 5.
+Dla podstawy 2 bezpośrednio przez potęgowanie modularne
+otrzymujemy
+\[
+ 2^{10}\equiv14\pmod{101},\qquad 2^{20}\equiv95\pmod{101},\qquad
+ 2^{100}\equiv95^5\equiv1\pmod{101}.
+\]
+Ponadto $\gcd(2^{20}-1,101)=\gcd(94,101)=1$.
+Kryterium Pocklingtona dowodzi zatem pierwszości 101,
+a w warunkach kryterium potrzebowaliśmy jedynie
+rozkładu $F=5^2$.
+\end{przyklad}
+
+Najprostszy deterministyczny test pierwszości polega
+na próbnym dzieleniu przez liczby pierwsze
+nieprzekraczające $\sqrt n$: jeśli żadna nie dzieli $n$,
+to $n$ jest pierwsza. Uzasadnienie wynika z istnienia
+dzielnika pierwszego nie większego od $\sqrt n$
+dla każdej liczby złożonej. W praktyce koszt takiego
+testu rośnie jednak wraz z wartością $\sqrt n$, nie
+tylko z długością zapisu liczby $n$.
+Kryteria Lucasa i Pocklingtona mają odmienny charakter:
+do sprawdzenia świadectwa wystarczą podany rozkład
+na liczby pierwsze i skończona liczba potęgowań
+modularnych oraz obliczeń największego wspólnego
+dzielnika.

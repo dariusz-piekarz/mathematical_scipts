@@ -1,0 +1,627 @@
+% TL-08 — Elementarna teoria liczb
+\chapter{Kongruencje wielomianowe i lemat Hensela}
+\label{tl:ch:hensel}
+\providecommand{\atlasref}[2]{#2}
+
+Poznaliśmy kryterium rozwiązalności kongruencji liniowej
+i rozkład układów modularnych przez chińskie
+twierdzenie o resztach. Następnym krokiem jest badanie
+kongruencji $f(x)\equiv0\pmod m$ dla wielomianu
+całkowitoliczbowego. Najważniejsza metoda polega
+na znalezieniu rozwiązań modulo liczby pierwszej,
+a potem rozstrzyganiu, które rozwiązania można
+podnosić modulo kolejne potęgi tej pierwszej.
+Ogólny lemat o podnoszeniu prostego pierwiastka
+w skończonych algebrach nad $\mathbb Z_p$
+podano w \atlasref{TG-15::aa:lem:hensel-simple}{teorii Galois}.
+Tutaj rozwijamy konkretne obliczenia całkowitoliczbowe,
+także dla pierwiastków wielokrotnych.
+
+\section{Redukcja wielomianu modulo modułu}
+
+\begin{definicja}[Rozwiązanie kongruencji wielomianowej]
+Niech $f(X)\in\mathbb Z[X]$ i $m\in\mathbb N$, $m\ge2$.
+Zbiór rozwiązujących klas oznaczamy
+\[
+ R_m(f)=\{[a]_m\in\mathbb Z/m\mathbb Z:
+                               f(a)\equiv0\pmod m\}.
+\]
+Definicja nie zależy od reprezentanta klasy, gdyż
+z $a\equiv b\pmod m$ wynika $f(a)\equiv f(b)\pmod m$
+(wniosek~\ref{tl:cor:poly-cong}).
+Liczbę tych klas oznaczamy $N_m(f)=|R_m(f)|$.
+\end{definicja}
+
+\begin{stwierdzenie}[Rozkład kongruencji przez CRT]
+\label{tl:prop:poly-crt}
+Niech $m=\prod_{i=1}^r p_i^{e_i}$ będzie rozkładem
+na potęgi różnych pierwszych. Wtedy
+\[
+ R_m(f)\cong\prod_{i=1}^r R_{p_i^{e_i}}(f),
+ \qquad N_m(f)=\prod_{i=1}^r N_{p_i^{e_i}}(f),
+\]
+gdzie pierwsza relacja oznacza bijekcję zbiorów.
+\end{stwierdzenie}
+\begin{proof}
+Potęgi różnych pierwszych są parami względnie pierwsze.
+Z twierdzenia~\ref{tl:thm:crt-ring} redukcja odpowiada
+izomorfizmowi pierścienia klas modulo $m$ z iloczynem
+pierścieni klas modulo $p_i^{e_i}$.
+Wielomian o całkowitych współczynnikach jest zgodny
+z tym odwzorowaniem, gdyż zachowuje ono sumę,
+iloczyn i obrazy współczynników.
+Stąd $f([a]_m)=0$ wtedy i tylko wtedy, gdy wszystkie
+składowe $f([a]_{p_i^{e_i}})$ są zerami.
+Ograniczenie izomorfizmu do zbiorów tych rozwiązań
+daje bijekcję, z której wynika wzór na liczności.
+\end{proof}
+Ustalenie rozwiązań modulo $m$ sprowadza się zatem
+do niezależnego ustalenia rozwiązań modulo potęg
+pierwszych oraz końcowej rekonstrukcji CRT.
+
+\begin{stwierdzenie}[Ograniczenie liczby rozwiązań modulo pierwszej]
+\label{tl:prop:prime-roots-bound}
+Dla pierwszej $p$ niech $\bar f$ oznacza wielomian
+powstały z $f$ przez redukcję wszystkich współczynników
+modulo $p$. Jeśli $\bar f$ jest niezerowy stopnia $d$,
+to $N_p(f)\le d$.
+Jeżeli $\bar f$ jest wielomianem zerowym,
+to $N_p(f)=p$.
+\end{stwierdzenie}
+\begin{proof}
+Pierścień $\mathbb Z/p\mathbb Z$ jest ciałem
+(twierdzenie~\ref{tl:thm:units}).
+W dowodzie istnienia pierwiastka pierwotnego
+w rozdziale~\ref{tl:ch:primitive-roots} wykazaliśmy
+elementarne ograniczenie liczby pierwiastków
+niezerowego wielomianu nad tym ciałem przez jego stopień.
+Ocena $\bar f([a]_p)$ jest obrazem całkowitej wartości
+$f(a)$, więc liczba zer jest dokładnie $N_p(f)$.
+Gdy $\bar f=0$, wszystkie $p$ klas są rozwiązaniami.
+\end{proof}
+Dla modułu złożonego takie ograniczenie stopniem
+na ogół nie zachodzi. Równanie $x^2\equiv1\pmod8$
+ma cztery rozwiązania (wszystkie klasy nieparzyste).
+Nie przeczy to ograniczeniu dla ciała, ponieważ
+pierścień klas modulo 8 nie jest ciałem.
+
+\section{Rozwinięcie Taylora w arytmetyce całkowitej}
+
+\begin{lemat}[Rozwinięcie wielomianu przy przesunięciu]
+\label{tl:lem:taylor-int}
+Dla $f(X)\in\mathbb Z[X]$ i dowolnych $a,h\in\mathbb Z$
+istnieje wielomian $H(A,T)\in\mathbb Z[A,T]$
+taki, że
+\[
+ f(a+h)=f(a)+h f'(a)+h^2 H(a,h).
+\]
+Tutaj $f'$ oznacza formalną pochodną wielomianu.
+\end{lemat}
+\begin{proof}
+Dla jednomianu $X^j$, $j\ge1$, wzór dwumianowy daje
+\[
+ (a+h)^j
+ =a^j+j a^{j-1}h+
+   h^2\sum_{k=2}^j\binom jk a^{j-k}h^{k-2}.
+\]
+Jeżeli $j=1$, ostatnia suma jest pusta.
+Dla $j=0$ różnica jest równa zero.
+Współczynniki dwumianowe są całkowite.
+Mnożąc przez współczynniki $f$ i sumując po jednomianach,
+otrzymujemy wielomian $H$ o współczynnikach całkowitych
+oraz wskazany wzór.
+\end{proof}
+Nie potrzebujemy rachunku różniczkowego nad liczbami
+rzeczywistymi. Jest to identyczność wielomianowa
+w dwóch zmiennych, ważna nad dowolnym pierścieniem
+przemiennym.
+
+\begin{twierdzenie}[Wszystkie podniesienia o jeden poziom]
+\label{tl:thm:step-lift}
+Niech $p$ będzie pierwsza, $k\ge1$ i $a\in\mathbb Z$
+spełnia $p^k\mid f(a)$. Wszystkie klasy modulo $p^{k+1}$
+redukujące się do $[a]_{p^k}$ mają postać
+$[a+p^k t]_{p^{k+1}}$ dla $0\le t<p$.
+Klasa taka rozwiązuje kongruencję
+$f(x)\equiv0\pmod{p^{k+1}}$ dokładnie wtedy,
+gdy
+\[
+ f(a)/p^k+t f'(a)\equiv0\pmod p.
+\]
+W szczególności liczba podniesień wynosi:
+\begin{itemize}
+\item dokładnie jedno, gdy $p\nmid f'(a)$;
+\item zero, gdy $p\mid f'(a)$ i $p^{k+1}\nmid f(a)$;
+\item dokładnie $p$, gdy $p\mid f'(a)$ i $p^{k+1}\mid f(a)$.
+\end{itemize}
+\end{twierdzenie}
+\begin{proof}
+Dowolna liczba przystająca do $a$ modulo $p^k$
+ma postać $a+p^ku$ z $u\in\mathbb Z$.
+Dzieląc $u$ przez $p$ z resztą, otrzymujemy
+reprezentanta $a+p^kt$ z $0\le t<p$ modulo $p^{k+1}$.
+Dwa takie reprezentanty są przystające modulo
+$p^{k+1}$ wtedy i tylko wtedy, gdy $p\mid(t-t')$,
+co w danym zakresie oznacza $t=t'$.
+Lista zdaje więc wszystkie możliwe klasy dokładnie raz.
+Z lematu~\ref{tl:lem:taylor-int} mamy
+\[
+ f(a+p^kt)=f(a)+p^k t f'(a)+p^{2k}t^2H(a,p^kt).
+\]
+Ponieważ $2k\ge k+1$, ostatni składnik jest
+podzielny przez $p^{k+1}$.
+Z założenia $p^k\mid f(a)$, więc podzielenie
+pierwszych dwóch składników przez $p^k$ daje
+warunek kongruencji modulo $p$.
+Jeżeli $f'(a)$ nie jest podzielna przez $p$, jej klasa
+jest jednostką i kongruencja liniowa w $t$ ma jedną
+klasę rozwiązania modulo $p$.
+Jeśli pochodna jest podzielna przez $p$, warunek
+nie zależy od $t$. Jest wtedy spełniony dla wszystkich
+$t$ dokładnie wtedy, gdy $p\mid f(a)/p^k$,
+a inaczej dla żadnego. To rozstrzyga wszystkie
+możliwości.
+\end{proof}
+Wszystkie rozstrzygnięcia zależą od klasy $[a]_{p^k}$:
+gdy wybierzemy $a'=a+p^k u$, pochodne są przystające
+modulo $p$, a z rozwinięcia
+$f(a')/p^k\equiv f(a)/p^k+u f'(a)\pmod p$.
+Zmienia się więc jedynie indeks $t$ na $t-u$ modulo $p$;
+zbiór podniesionych klas pozostaje ten sam.
+
+\section{Prosta wersja lematu Hensela}
+
+\begin{definicja}[Pierwiastek prosty i osobliwy modulo $p$]
+Pierwiastkiem prostym kongruencji $f(x)\equiv0\pmod p$
+nazywamy rozwiązanie $[a]_p$ takie, że
+$f'(a)\not\equiv0\pmod p$.
+Jeżeli $f'(a)\equiv0\pmod p$, pierwiastek
+kongruencji nazywamy osobliwym.
+Warunek na pochodną nie zależy od wyboru
+reprezentanta, gdyż $f'$ także jest wielomianem
+całkowitoliczbowym.
+\end{definicja}
+
+\begin{twierdzenie}[Lemat Hensela dla prostego pierwiastka]
+\label{tl:thm:hensel-simple}
+Niech $f\in\mathbb Z[X]$ i $p$ będzie pierwsza.
+Jeżeli $[a_1]_p$ jest prostym pierwiastkiem
+$f(x)\equiv0\pmod p$, to dla każdego $k\ge1$
+istnieje dokładnie jedna klasa $[a_k]_{p^k}$
+taka, że
+\[
+ f(a_k)\equiv0\pmod{p^k},\qquad
+ a_k\equiv a_1\pmod p.
+\]
+Klasy są zgodne przy redukcji: $a_{k+1}\equiv a_k
+\pmod{p^k}$. Algorytm wyznaczania następnej klasy
+ma postać $a_{k+1}=a_k+p^k t_k$, gdzie
+\[
+ t_k\equiv-\bigl(f(a_k)/p^k\bigr)(f'(a_k))^{-1}
+                                                      \pmod p,
+ \quad 0\le t_k<p.
+\]
+\end{twierdzenie}
+\begin{proof}
+Dla $k=1$ klasa jest dana.
+Załóżmy, że dla pewnego $k$ istnieje dokładnie jedna
+klasa o podanych własnościach.
+Ponieważ $a_k\equiv a_1\pmod p$, zachodzi także
+$f'(a_k)\equiv f'(a_1)\not\equiv0\pmod p$.
+Z twierdzenia~\ref{tl:thm:step-lift}
+istnieje dokładnie jedno jej podniesienie do
+rozwiązania modulo $p^{k+1}$, dane podanym wzorem
+na $t_k$. Każde rozwiązanie modulo $p^{k+1}$
+redukujące się do $a_1$ musi po redukcji modulo $p^k$
+dać tę jedyną klasę $[a_k]_{p^k}$, a następnie
+być jej podniesieniem.
+Zatem również na poziomie $k+1$ istnieje dokładnie
+jedna klasa, zgodna z poprzednią. Indukcja kończy dowód.
+\end{proof}
+
+\begin{przyklad}[Podnoszenie pierwiastka $x^2-2$]
+Modulo $7$ liczba $3$ jest zerem $f(X)=X^2-2$,
+bo $9-2=7$. Pochodna $f'(3)=6$ jest niezerowa modulo 7.
+Aby podnieść $a_1=3$ modulo $49$, obliczamy
+$f(3)/7=1$ i rozwiązujemy $1+6t\equiv0\pmod7$.
+Stąd $t=1$ i $a_2=10$.
+Mamy $f(10)=98=2\cdot49$.
+Aby przejść modulo $343$, rozwiązujemy
+$2+20t\equiv0\pmod7$, czyli $2+6t\equiv0\pmod7$.
+Rozwiązaniem jest $t=2$, więc $a_3=10+49\cdot2=108$.
+Istotnie $108^2-2=11662=34\cdot343$.
+Drugi pierwiastek modulo 7 to $4\equiv-3$,
+a jego jedyne podniesienie modulo $343$ ma klasę
+$[-108]_{343}=[235]_{343}$, ponieważ wielomian
+jest parzysty.
+\end{przyklad}
+
+\begin{wniosek}[Stała liczba prostych pierwiastków]
+Jeżeli wszystkie pierwiastki wielomianu $f$
+modulo pierwszej $p$ są proste, to
+$N_{p^k}(f)=N_p(f)$ dla każdego $k\ge1$.
+Jeżeli $f$ nie ma pierwiastka modulo $p$,
+to nie ma rozwiązania modulo żadnej dodatniej
+potęgi $p$.
+\end{wniosek}
+\begin{proof}
+Każde rozwiązanie modulo $p^k$ redukuje się
+do rozwiązania modulo $p$. Każdy prosty pierwiastek
+modulo $p$ ma dokładnie jedno podniesienie
+z twierdzenia~\ref{tl:thm:hensel-simple}.
+Różne pierwiastki dają różne podniesienia, gdyż
+zgodność podniesień implikowałaby taką samą
+redukcję modulo $p$.
+Jeżeli nie ma żadnego rozwiązania modulo $p$,
+redukcja jakiegokolwiek rozwiązania wyższej potęgi
+prowadziłaby do sprzeczności.
+\end{proof}
+
+\section{Osobliwe pierwiastki i rozgałęzianie}
+
+\begin{przyklad}[Pierwiastek bez podniesienia]
+Rozważmy $f(X)=X^2-p$ i dowolną pierwszą $p$.
+Modulo $p$ jedynym rozwiązaniem jest $x\equiv0$,
+gdyż $p\mid x^2$ implikuje $p\mid x$.
+Jest to pierwiastek osobliwy: $f'(0)=0$.
+Mamy $f(0)=-p$, więc $p^2\nmid f(0)$.
+Z twierdzenia~\ref{tl:thm:step-lift} nie ma
+żadnego podniesienia modulo $p^2$.
+Można to też sprawdzić wprost:
+dla $x=pt$, $f(x)=p^2 t^2-p$ nie jest
+podzielne przez $p^2$.
+\end{przyklad}
+
+\begin{przyklad}[Wielokrotne podnoszenie]
+Niech $f(X)=X^2-1$ i $p=2$.
+Modulo $2$ rozwiązaniem jest klasa 1, osobliwa,
+bo pochodna $2x$ jest zawsze podzielna przez 2.
+Modulo 4 rozwiązaniami są klasy 1 i 3,
+a modulo 8 wszystkie cztery klasy nieparzyste.
+Nie każde z tych czterech rozwiązań ma
+podniesienie modulo 16. Dla $a=3,5$
+odpowiednie wartości $a^2-1=8,24$ nie są
+podzielne przez 16, więc żadne podniesienie
+nie istnieje; dla $a=1,7$ są dwa podniesienia.
+Dostajemy klasy $1,7,9,15$ modulo 16.
+Odpowiada to też
+lematowi~\ref{tl:lem:roots-2power}.
+\end{przyklad}
+
+\begin{twierdzenie}[Liczba podniesień i rozkład zbioru zer]
+\label{tl:thm:singular-count}
+Dla $k\ge1$ oznaczmy przez $S_k$ zbiór
+rozwiązań modulo $p^k$ z $p\nmid f'(a)$,
+a przez $T_k$ zbiór tych rozwiązań modulo $p^k$
+z $p\mid f'(a)$ i $p^{k+1}\mid f(a)$,
+gdzie w obu definicjach wybieramy dowolnego
+całkowitego reprezentanta $a$.
+Wtedy
+\[
+ N_{p^{k+1}}(f)=|S_k|+p|T_k|.
+\]
+\end{twierdzenie}
+\begin{proof}
+Warunek na pochodną jest niezależny od reprezentanta.
+Dla pierwiastka osobliwego $a'=a+p^k t$
+rozwinięcie Taylora daje
+$f(a')-f(a)=p^k t f'(a)+p^{2k}t^2H(a,p^k t)$
+podzielne przez $p^{k+1}$,
+gdyż $p\mid f'(a)$ i $2k\ge k+1$.
+W szczególności warunek $p^{k+1}\mid f(a)$
+jest również niezależny od reprezentanta osobliwej klasy.
+
+Każde rozwiązanie modulo $p^{k+1}$ redukuje się
+do pewnego rozwiązania modulo $p^k$.
+Zbiory podniesień różnych klas modulo $p^k$
+są rozłączne, ponieważ wspólne podniesienie
+wymusza zgodność ich redukcji.
+Twierdzenie~\ref{tl:thm:step-lift} daje po jednym
+podniesieniu dla każdej klasy $S_k$,
+po $p$ podniesień dla każdej klasy $T_k$
+i zero dla pozostałych klas.
+Sumując liczności rozłącznych zbiorów,
+otrzymujemy formułę.
+\end{proof}
+
+\begin{stwierdzenie}[Kongruencja zerowej potęgi]
+Dla $d,k\in\mathbb N$ i pierwszej $p$ kongruencja
+$x^d\equiv0\pmod{p^k}$ jest równoważna
+$p^{\lceil k/d\rceil}\mid x$.
+Ma dokładnie $p^{k-\lceil k/d\rceil}$ klas rozwiązań
+modulo $p^k$.
+\end{stwierdzenie}
+\begin{proof}
+Dla $x\ne0$, $p^k\mid x^d$ jest równoważne
+$d\,v_p(x)\ge k$, co z całkowitości wartościowania
+jest równoważne $v_p(x)\ge\lceil k/d\rceil$.
+Dla $x=0$ obie podzielności zachodzą.
+Wśród nieujemnych przedstawicieli mniejszych od $p^k$
+wielokrotności $p^{\lceil k/d\rceil}$ są postaci
+$j p^{\lceil k/d\rceil}$ dla
+$j=0,\ldots,p^{k-\lceil k/d\rceil}-1$.
+Liczność jest więc podaną potęgą.
+\end{proof}
+Dla kongruencji $x^2\equiv0\pmod{p^k}$
+dostajemy w szczególności $p^{\lfloor k/2\rfloor}$
+rozwiązań. Wzrost liczby rozwiązań w miarę podnoszenia
+poziomu może być znaczny i nie jest kontrolowany
+przez stopień wielomianu tak jak nad ciałem.
+
+\section{Zgodne rodziny reszt i pierścień p-adyczny}
+
+Aby przejść od rozwiązań modulo każdej potęgi do
+jednego obiektu, wygodnie pracować ze zgodnymi resztami.
+Konstrukcję addytywnej grupy całkowitych liczb
+$p$-adycznych jako granicy odwrotnej przedstawiono
+w \atlasref{GRTOP-06::grtop:ex:zp-granica}{teorii grup proskończonych}.
+Użyjemy jedynie jej postaci algebraicznej.
+
+\begin{definicja}[Zgodna rodzina reszt]
+Niech $p$ będzie pierwsza. Definiujemy
+\[
+ \mathbb Z_p=\left\{(x_k)_{k\ge1}:
+ x_k\in\mathbb Z/p^k\mathbb Z,\ 
+ x_{k+1}\equiv x_k\pmod{p^k}\text{ dla wszystkich }k\right\}.
+\]
+Równość rodzin oznacza równość we wszystkich
+współrzędnych. Dodawanie i mnożenie określamy
+po współrzędnych. Zapis $x\equiv a\pmod{p^k}$
+dla $x\in\mathbb Z_p$ i $a\in\mathbb Z$ oznacza
+$x_k=[a]_{p^k}$.
+\end{definicja}
+
+\begin{stwierdzenie}[Działania i podzielność w rodzinach reszt]
+\label{tl:prop:padic-limit}
+Powyższy zbiór jest pierścieniem przemiennym z jedynką.
+Odwzorowanie
+$a\mapsto([a]_{p^k})_{k\ge1}$ jest iniektywnym
+homomorfizmem $\mathbb Z\to\mathbb Z_p$.
+Dla $s\ge1$ i $x\in\mathbb Z_p$, zerowanie
+się $s$-tej współrzędnej jest równoważne istnieniu
+jednego $y\in\mathbb Z_p$ takiego, że $x=p^s y$.
+W szczególności mnożenie przez $p^s$ jest różnowartościowe.
+\end{stwierdzenie}
+\begin{proof}
+Redukcje $\mathbb Z/p^{k+1}\mathbb Z\to
+\mathbb Z/p^k\mathbb Z$ zachowują działania klas.
+Jeżeli dwie rodziny są zgodne, to ich suma i iloczyn
+także są zgodne. Jedynka, zero i odwrotności addytywne
+to odpowiednie rodziny współrzędnych.
+Aksjomaty pierścienia wynikają z aksjomatów
+w każdej współrzędnej.
+Zapis całkowitej liczby przez jej reszty jest
+homomorfizmem. Jeśli obraz $a$ jest zerowy, to
+$p^k\mid a$ dla każdego $k$. Dla $a\ne0$
+wybranie $p^k>|a|$ daje sprzeczność, więc $a=0$
+i homomorfizm jest iniektywny.
+
+Jeżeli $x=p^s y$, współrzędna $x_s$ jest zerowa.
+Odwrotnie, załóżmy $x_s=0$.
+Dla każdego $k\ge1$ wybieramy całkowitego
+reprezentanta $a_{k+s}$ klasy $x_{k+s}$.
+Ponieważ jej redukcja modulo $p^s$ jest zerem,
+$p^s\mid a_{k+s}$. Definiujemy
+$y_k=[a_{k+s}/p^s]_{p^k}$.
+Wybór innego reprezentanta zmienia iloraz o
+wielokrotność $p^k$, więc klasa jest dobrze określona.
+Zgodność kolejnych $x_{k+s}$ implikuje
+$p^{k+s}\mid a_{k+s+1}-a_{k+s}$, zatem
+$p^k\mid a_{k+s+1}/p^s-a_{k+s}/p^s$.
+Rodzina $y_k$ jest więc zgodna.
+W jej $k$-tej współrzędnej
+$p^s y_k=[a_{k+s}]_{p^k}=x_k$ z zgodności reszt,
+stąd $x=p^s y$.
+Jeżeli $p^s y=p^s z$, to dla każdej współrzędnej
+$k+s$ zachodzi
+$p^s y_{k+s}\equiv p^s z_{k+s}\pmod {p^{k+s}}$
+w sensie reprezentantów. Skrócenie oznacza
+$y_{k+s}\equiv z_{k+s}\pmod{p^k}$,
+co z redukcji daje $y_k=z_k$.
+Wszystkie współrzędne są równe, więc $y=z$.
+\end{proof}
+Dzięki temu zapis $x=a+p^s y$ dla $x\equiv a\pmod{p^s}$
+ma jednoznaczny sens w $\mathbb Z_p$.
+Nie potrzebujemy tutaj topologicznej teorii uzupełniania
+ani ogólnych ciał z wartościowaniem.
+
+\begin{wniosek}[Pierwiastek w $\mathbb Z_p$]
+\label{tl:cor:hensel-padic}
+Jeżeli $f\in\mathbb Z[X]$ i $[a]_p$ jest prostym
+pierwiastkiem modulo $p$, to istnieje dokładnie jeden
+$x\in\mathbb Z_p$ taki, że $f(x)=0$ oraz $x\equiv a\pmod p$.
+\end{wniosek}
+\begin{proof}
+Z twierdzenia~\ref{tl:thm:hensel-simple}
+dostajemy zgodną rodzinę $([a_k]_{p^k})_{k\ge1}$,
+która definiuje element $x$.
+Ocena wielomianu jest wyznaczona po współrzędnych,
+a $f(a_k)\equiv0\pmod{p^k}$ dla każdego $k$,
+więc $f(x)=0$ w pierścieniu rodzin.
+Każdy inny pierwiastek o redukcji $[a]_p$
+musiałby w każdej współrzędnej stanowić
+jedyny pierwiastek modulo odpowiedniej potęgi $p$
+redukujący się do $[a]_p$.
+Jego wszystkie współrzędne są więc takie same jak $x$,
+co daje jednoznaczność.
+\end{proof}
+
+\section{Mocniejsza, arytmetyczna wersja lematu Hensela}
+
+Warunek $p\nmid f'(a)$ wystarcza do podnoszenia
+o jeden poziom, ale nie jest potrzebny, jeśli wartość
+wielomianu jest dostatecznie podzielna przez $p$.
+Dokładne porównanie wartościowania z wartościowaniem
+pochodnej daje następujący wynik.
+
+\begin{twierdzenie}[Mocny lemat Hensela]
+\label{tl:thm:strong-hensel}
+Niech $f\in\mathbb Z[X]$, $a\in\mathbb Z$, $p$ pierwsza.
+Załóżmy, że $f'(a)\ne0$ i
+\[
+ s=v_p(f'(a))<\infty,\qquad v_p(f(a))>2s.
+\]
+Wtedy dla każdego $k\ge1$ istnieje dokładnie jedna
+klasa $[y_k]_{p^k}$ taka, że
+\[
+ f(a+p^{s+1}y_k)\equiv0\pmod{p^{2s+1+k}}.
+\]
+Klasy są zgodne względem redukcji, a w pierścieniu
+$\mathbb Z_p$ istnieje dokładnie jeden pierwiastek
+$x$ wielomianu $f$, który spełnia
+$x\equiv a\pmod{p^{s+1}}$.
+Dla każdego $k$ jego klasa modulo $p^{s+1+k}$
+wynosi $[a+p^{s+1} y_k]_{p^{s+1+k}}$.
+\end{twierdzenie}
+\begin{proof}
+Warunek wartościowania oznacza, że $p^{2s+1}\mid f(a)$.
+Dla indeterminatu $Y$ rozwinięcie
+z lematu~\ref{tl:lem:taylor-int} daje
+\[
+ f(a+p^{s+1}Y)=f(a)+p^{s+1}Y f'(a)
+                 +p^{2s+2}Y^2 H(a,p^{s+1}Y).
+\]
+Po podzieleniu przez $p^{2s+1}$ otrzymujemy wielomian
+całkowitoliczbowy
+\[
+ G(Y)=\frac{f(a)}{p^{2s+1}}+
+       \frac{f'(a)}{p^s}Y+pY^2H(a,p^{s+1}Y).
+\]
+Jego redukcja modulo $p$ jest liniowa o współczynniku
+$f'(a)/p^s$ niepodzielnym przez $p$.
+Ma więc dokładnie jeden prosty pierwiastek modulo $p$.
+Z lematu Hensela~\ref{tl:thm:hensel-simple}
+istnieje dokładnie jedna klasa rozwiązująca
+$G(Y)\equiv0\pmod{p^k}$ dla wszystkich $k$,
+bo wszystkie takie rozwiązania redukują się do jednego
+rozwiązania modulo $p$. Są one zgodne.
+Z definicji $G$ ostatnia kongruencja jest równoważna
+$f(a+p^{s+1}y_k)\equiv0\pmod{p^{2s+1+k}}$.
+Zmiana $y_k$ o wielokrotność $p^k$ zachowuje tę
+kongruencję, ponieważ $G$ ma współczynniki całkowite.
+
+Z wniosku~\ref{tl:cor:hensel-padic} rodzina $y_k$
+daje pierwiastek $y\in\mathbb Z_p$ wielomianu $G$.
+Po podstawieniu $x=a+p^{s+1}y$ w identyczności
+wielomianowej mamy $f(x)=p^{2s+1}G(y)=0$,
+a $x\equiv a\pmod{p^{s+1}}$.
+Odwrotnie, każdy pierwiastek $x'$ o tej kongruencji
+ma jednoznaczną postać $a+p^{s+1}y'$ przez
+stwierdzenie~\ref{tl:prop:padic-limit}.
+Z identyczności wielomianowej
+$0=f(x')=p^{2s+1}G(y')$.
+Ponieważ mnożenie przez $p^{2s+1}$ jest iniektywne
+w $\mathbb Z_p$, wnioskujemy $G(y')=0$,
+a jedyność pierwiastka $G$ daje $y'=y$ i $x'=x$.
+Własność klas modulo $p^{s+1+k}$ wynika z
+definicji zgodnych rodzin i faktu, że różnica
+$y-y_k$ zeruje się modulo $p^k$,
+więc po pomnożeniu przez $p^{s+1}$ zeruje się
+modulo $p^{s+1+k}$.
+\end{proof}
+Jeżeli $f(a)=0$, zakładane wartościowanie jest nieskończone
+i warunek na wartościowanie zachodzi; otrzymany
+pierwiastek jest wtedy po prostu całkowitą liczbą $a$.
+Dla $s=0$ twierdzenie sprowadza się do prostej wersji
+lematu, z jednoznacznością w klasie modulo $p$.
+
+\begin{wniosek}[Dokładna bliskość pierwiastka]
+Jeżeli dodatkowo $f(a)\ne0$ i
+$t=v_p(f(a))>2s$ w warunkach mocnego lematu Hensela,
+to otrzymany pierwiastek $x$ spełnia
+\[
+ x\equiv a\pmod{p^{t-s}},
+ \qquad x\not\equiv a\pmod{p^{t-s+1}}.
+\]
+\end{wniosek}
+\begin{proof}
+Wielomian $G$ z dowodu ma
+$G(0)=f(a)/p^{2s+1}$, czyli
+$v_p(G(0))=t-2s-1=:h\ge0$.
+Dla $1\le k\le h$ klasa zero jest rozwiązaniem
+kongruencji $G(Y)\equiv0\pmod{p^k}$, a ponieważ
+$G$ ma jedyny pierwiastek modulo $p$ i jest on prosty,
+jest ona jedynym rozwiązaniem modulo $p^k$.
+Na poziomie $h+1$ klasa zero nie jest rozwiązaniem,
+gdyż $p^{h+1}\nmid G(0)$.
+Jeśli $h=0$, wniosek ten dotyczy już pierwszego poziomu.
+Zatem zgodny pierwiastek $y$ wielomianu $G$ jest
+przystający do zera modulo $p^h$ (moduł 1 przy $h=0$
+nie nakłada warunku), lecz nie modulo $p^{h+1}$.
+Ponieważ $x-a=p^{s+1}y$, na mocy wzoru na redukcje
+i możliwości skracania potęgi $p$ w klasach,
+$ x-a\equiv0\pmod{p^{s+1+h}}$,
+ale nie modulo $p^{s+2+h}$. Podstawienie
+$h=t-2s-1$ daje tezę.
+\end{proof}
+
+\begin{przyklad}[Pierwiastek osobliwy modulo 2 podnoszony mocnym lematem]
+Dla $f(X)=X^2-17$, $p=2$, $a=1$
+mamy $f(a)=-16$ i $f'(a)=2$.
+Zatem $v_2(f(a))=4>2v_2(f'(a))=2$,
+choć pochodna nie jest jednostką modulo 2.
+Podstawiając $x=1+4Y$, otrzymujemy
+\[
+ f(1+4Y)=8(-2+Y+2Y^2).
+\]
+Wielomian $G(Y)=-2+Y+2Y^2$ ma prosty
+pierwiastek $0$ modulo 2. Zatem istnieje
+dokładnie jeden pierwiastek $x$ wielomianu $f$
+w $\mathbb Z_2$, który jest przystający do $1$
+modulo 4. Pierwsze podniesienie $Y$ modulo 4
+rozwiązuje $G(2)=8\equiv0\pmod4$, dając
+$x\equiv1+4\cdot2=9\pmod{16}$.
+Na wyższych poziomach analogicznie podnosimy
+pierwiastek $G$, zamiast rozgałęziać wszystkie
+rozwiązania pierwotnej kongruencji.
+\end{przyklad}
+
+\section{Algorytmiczne wyszukiwanie i złożoność}
+
+\begin{stwierdzenie}[Drzewo rozwiązań kongruencji]
+Niech $f\in\mathbb Z[X]$, $p$ pierwsza i $K\ge1$.
+Można znaleźć wszystkie rozwiązania modulo $p^K$
+przez następującą procedurę:
+\begin{enumerate}
+\item sprawdzamy $a=0,\ldots,p-1$ i zachowujemy
+dokładnie te, dla których $f(a)\equiv0\pmod p$;
+\item dla każdego zachowanego reprezentanta
+$a\in\{0,\ldots,p^k-1\}$ (przy $k<K$) stosujemy
+twierdzenie~\ref{tl:thm:step-lift}; zachowujemy
+dokładnie rozwiązujące podniesienia $a+p^kt$
+dla $0\le t<p$;
+\item po poziomie $K$ kończymy.
+\end{enumerate}
+Wynik zawiera wszystkie rozwiązania bez powtórzeń.
+\end{stwierdzenie}
+\begin{proof}
+Pierwszy poziom jest kompletny i bez powtórzeń,
+bo przebiegamy wszystkie klasy modulo $p$ dokładnie raz.
+Załóżmy tę własność na pewnym poziomie $k$.
+Każde rozwiązanie modulo $p^{k+1}$ redukuje się
+do rozwiązania modulo $p^k$, więc należy do rodziny
+podniesień badanego reprezentanta na poziomie $k$.
+Twierdzenie o podniesieniach rozstrzyga konieczny
+i wystarczający warunek ich przyjęcia.
+W obrębie jednej klasy $a$, różne $t$ dają różne
+klasy modulo $p^{k+1}$; dla różnych klas $a$
+redukcje są różne, więc także podniesienia są różne.
+Ponadto $0\le a+p^kt<p^{k+1}$,
+stąd wszystkie reprezentanty są standardowe.
+Indukcja dowodzi kompletności i braku powtórzeń.
+\end{proof}
+Jeżeli każde zero modulo $p$ jest proste,
+na kolejnych poziomach liczba zerów nie wzrasta
+i wystarczy jedno obliczenie podniesienia
+dla każdego z nich na każdym poziomie.
+Dla pierwiastków osobliwych drzewo może zawierać
+wiele rozgałęzień; sama liczba rozwiązań
+może rosnąć wykładniczo względem $K$.
+Nie ma więc ogólnej gwarancji małego kosztu
+wypisania wszystkich rozwiązań.
+Po wykonaniu procedury dla potęg pierwszych
+w rozkładzie modułu $m$, stosujemy CRT
+z twierdzenia~\ref{tl:thm:crt-coprime}
+do każdej krotki lokalnych rozwiązań.
+Z bijekcji w stwierdzeniu~\ref{tl:prop:poly-crt}
+uzyskujemy wszystkie klasy modulo $m$ dokładnie raz.

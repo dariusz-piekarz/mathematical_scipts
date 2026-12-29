@@ -1,0 +1,521 @@
+% TL-09 — Elementarna teoria liczb
+\chapter{Kongruencje dwumianowe: twierdzenia Lucasa i Kummera}
+\label{tl:ch:binomial-congruences}
+\providecommand{\atlasref}[2]{#2}
+
+Wzór Legendre'a dla silni pozwolił obliczać wykładnik
+liczby pierwszej w silni, a przez odejmowanie wykładników
+także w symbolu dwumianowym. Teraz wyprowadzimy
+dokładne wzory oparte na cyfrach w podstawie $p$:
+resztę symbolu dwumianowego modulo $p$ oraz
+wartościowanie tego symbolu za pomocą przeniesień.
+Następnie rozszerzymy obliczenia na pewne kongruencje
+modulo wyższych potęg liczby pierwszej oraz damy algorytm
+obliczania reszty dowolnego symbolu dwumianowego
+modulo $p^e$, bez rozwijania pełnej silni.
+
+\section{Redukcja dwumianu modulo liczby pierwszej}
+
+Przyjmujemy $\binom nk=0$ dla całkowitych $k$ poza
+zakresem $0\le k\le n$, jeśli $n\in\mathbb N_0$.
+W przedziale $0\le k\le n$ symbol dwumianowy
+definiujemy jako $n!/(k!(n-k)!)$. Jest to liczba całkowita:
+każdy $k$-elementowy podzbiór $n$-elementowego
+zbioru pojawia się jako zbiór pierwszych $k$ elementów
+dokładnie w $k!(n-k)!$ spośród $n!$ permutacji.
+
+\begin{lemat}[Potęga pierwsza sumy w charakterystyce $p$]
+\label{tl:lem:frobenius-binomial}
+Niech $p$ będzie liczbą pierwszą.
+W pierścieniu wielomianów $(\mathbb Z/p\mathbb Z)[X]$
+dla dowolnych wielomianów $A,B$ zachodzi
+$(A+B)^p=A^p+B^p$.
+W szczególności dla $j\in\mathbb N_0$
+\[
+ (1+X)^{p^j}=1+X^{p^j}
+ \quad\text{w }(\mathbb Z/p\mathbb Z)[X].
+\]
+\end{lemat}
+\begin{proof}
+Dla $1\le k\le p-1$ mamy
+$k\binom pk=p\binom{p-1}{k-1}$, czyli
+$p\mid k\binom pk$. Ponieważ $p\nmid k$,
+twierdzenie o podzielności iloczynu przez liczbę pierwszą
+(twierdzenie~\ref{tl:thm:prime-divides-product})
+daje $p\mid\binom pk$.
+Rozwijając dwumian w pierścieniu, wszystkie składniki
+mieszane znikają, więc zostaje $A^p+B^p$.
+Przy $j=0$ formuła dla $1+X$ jest oczywista.
+Jeżeli zachodzi dla $j$, podnosimy obie strony do $p$:
+$(1+X)^{p^{j+1}}=(1+X^{p^j})^p=1+X^{p^{j+1}}$.
+Indukcja kończy dowód.
+\end{proof}
+
+\section{Twierdzenie Lucasa}
+
+\begin{twierdzenie}[Twierdzenie Lucasa]
+\label{tl:thm:lucas}
+Niech $p$ będzie liczbą pierwszą, $n,k\in\mathbb N_0$,
+a ich zapisy w podstawie $p$ niech będą
+\[
+ n=\sum_{j=0}^r n_j p^j,\qquad
+ k=\sum_{j=0}^r k_j p^j,
+ \qquad 0\le n_j,k_j<p
+\]
+(po dopisaniu zer z przodu krótszego zapisu).
+Wówczas
+\[
+ \binom nk\equiv\prod_{j=0}^r\binom{n_j}{k_j}\pmod p.
+\]
+\end{twierdzenie}
+\begin{proof}
+Wielomian $(1+X)^n$ redukujemy modulo $p$,
+korzystając z zapisu $n$ i lematu~\ref{tl:lem:frobenius-binomial}:
+\[
+ \begin{aligned}
+ (1+X)^n
+ &=\prod_{j=0}^r ((1+X)^{p^j})^{n_j}\\
+ &=\prod_{j=0}^r(1+X^{p^j})^{n_j}
+ =\prod_{j=0}^r\sum_{t_j=0}^{n_j}
+                   \binom{n_j}{t_j}X^{t_jp^j}.
+ \end{aligned}
+\]
+Równości od drugiej linii są w pierścieniu
+$(\mathbb Z/p\mathbb Z)[X]$.
+W rozwinięciu iloczynu wykładnik jednomianu wynosi
+$\sum_j t_j p^j$, a ponieważ $0\le t_j\le n_j<p$,
+jest to już zapis w podstawie $p$.
+Z jednoznaczności cyfr wykładnik może być równy $k$
+wyłącznie dla $t_j=k_j$ przy każdym $j$.
+Jeżeli któryś $k_j>n_j$, nie występuje żaden
+taki składnik, więc współczynnik $X^k$ jest zerem.
+W przeciwnym przypadku dokładnie jeden składnik
+ma wykładnik $k$, a jego współczynnik to
+$\prod_j\binom{n_j}{k_j}$.
+Po lewej stronie współczynnik wynosi
+$\binom nk$, z dowolnością $k>n$ dzięki konwencji zera.
+Porównanie współczynników daje kongruencję.
+\end{proof}
+
+\begin{wniosek}[Niepodzielne współczynniki dwumianowe]
+\label{tl:cor:lucas-nonzero}
+Przy oznaczeniach poprzedniego twierdzenia
+$p\nmid\binom nk$ wtedy i tylko wtedy,
+gdy $k_j\le n_j$ dla wszystkich $j$.
+W szczególności liczba indeksów $k$ z przedziału
+$0\le k\le n$ o współczynniku niepodzielnym przez $p$
+jest równa
+\[
+ \prod_{j=0}^r(n_j+1).
+\]
+\end{wniosek}
+\begin{proof}
+Dla $0\le u\le v<p$ liczba $v!$ nie jest podzielna
+przez $p$, gdyż wszystkie jej czynniki są mniejsze
+od $p$ i dodatnie. Również $u!$ i $(v-u)!$
+nie są podzielne przez $p$. Z rachunku wartościowań
+wynika $v_p(\binom vu)=0$.
+Gdy $u>v$, symbol dwumianowy jest zerem.
+Stąd każdy czynnik iloczynu Lucasa jest niezerowy
+modulo $p$ dokładnie przy $k_j\le n_j$.
+Ponieważ pierścień reszt modulo liczby pierwszej jest
+ciałem, iloczyn jest niezerowy dokładnie wtedy,
+gdy wszystkie czynniki są niezerowe.
+Warunki wyboru cyfr są niezależne, a każda wybrana
+krotka dopuszczalnych cyfr wyznacza jedyne $k\le n$,
+bo $\sum k_jp^j\le\sum n_jp^j=n$.
+Dla $j$-tej cyfry jest $n_j+1$ możliwości,
+co daje iloczyn.
+\end{proof}
+
+\begin{przyklad}[Kongruencja Lucasa w dużym symbolu]
+Dla $p=7$ i $n=100$, $k=24$ mamy
+$100=2\cdot7^2+0\cdot7+2$ oraz
+$24=0\cdot7^2+3\cdot7+3$.
+Już środkowa cyfra liczby $k$ jest większa
+od odpowiedniej cyfry $n$, więc
+$\binom{100}{24}\equiv0\pmod7$.
+Natomiast $n=100$ i $k=51=1\cdot7^2+0\cdot7+2$
+dają kongruencję
+$\binom{100}{51}\equiv\binom21\binom00\binom22=2\pmod7$.
+Nie obliczaliśmy żadnego dużego współczynnika.
+\end{przyklad}
+Dla $p=2$ wszystkie cyfry $n_j$ są zerami lub jedynkami.
+Jeżeli zapis $n$ ma dokładnie $r_1$ jedynek,
+liczba nieparzystych współczynników $\binom nk$
+wynosi $2^{r_1}$. Nieparzystość zachodzi dokładnie
+wtedy, gdy każda jedynka w zapisie $k$ występuje na
+pozycji odpowiadającej jedynce w zapisie $n$.
+
+\section{Twierdzenie Kummera i przeniesienia cyfr}
+
+\begin{twierdzenie}[Twierdzenie Kummera]
+\label{tl:thm:kummer}
+Niech $p$ będzie liczbą pierwszą i $0\le k\le n$.
+Wartościowanie $v_p(\binom nk)$ jest równe liczbie
+przeniesień w dodawaniu liczb $k$ oraz $n-k$
+w podstawie $p$, licząc każde przeniesienie do
+następnej pozycji oddzielnie.
+\end{twierdzenie}
+\begin{proof}
+Z wniosku~\ref{tl:cor:legendre-digits} mamy
+\[
+ v_p\left(\binom nk\right)
+ =v_p(n!)-v_p(k!)-v_p((n-k)!)
+ =\frac{s_p(k)+s_p(n-k)-s_p(n)}{p-1},
+\]
+gdzie $s_p$ to suma cyfr w podstawie $p$.
+Niech $A=k$, $B=n-k$, z cyframi $a_j,b_j$,
+a $n=A+B$ z cyframi $n_j$.
+Uzupełniamy zapisy zerami aż do wspólnej długości
+$L$, większej również od długości zapisu sumy.
+Niech $c_j$ będzie przeniesieniem wchodzącym
+na pozycję $j$, więc $c_0=0$.
+Dla $j=0,\ldots,L-1$ wykonując dodawanie z resztą mamy
+\[
+ a_j+b_j+c_j=n_j+p c_{j+1}.
+\]
+Ponieważ $0\le a_j,b_j<p$, przy $c_j\in\{0,1\}$
+lewa strona nie przekracza $2p-1$,
+zatem $c_{j+1}\in\{0,1\}$. Indukcja od $c_0=0$
+dowodzi tej własności dla wszystkich przeniesień.
+Z wyboru dostatecznej liczby zer $c_L=0$.
+Sumując równości po $j$ i przenosząc sumę cyfr $n$,
+otrzymujemy
+\[
+ \begin{aligned}
+ s_p(A)+s_p(B)-s_p(n)
+ &=p\sum_{j=1}^{L}c_j-\sum_{j=0}^{L-1} c_j\\
+ &=(p-1)\sum_{j=1}^{L}c_j.
+ \end{aligned}
+\]
+W ostatnim kroku użyliśmy zerowych końcowych
+przeniesień. Wobec $p-1>0$, po podzieleniu
+dostajemy $v_p(\binom nk)=\sum_{j=1}^L c_j$,
+a ponieważ każde przeniesienie jest równe 0 lub 1,
+jest to dokładnie ich liczba.
+\end{proof}
+
+\begin{wniosek}[Brak przeniesień i twierdzenie Lucasa]
+Warunek $p\nmid\binom nk$ jest równoważny temu,
+że przy dodawaniu $k$ i $n-k$ w podstawie $p$
+nie występuje przeniesienie.
+Jest to też równoważne nierównościom $k_j\le n_j$
+dla wszystkich cyfr.
+\end{wniosek}
+\begin{proof}
+Pierwsza równoważność wynika z twierdzenia
+\ref{tl:thm:kummer}, bo $\binom nk$ jest dodatnią
+liczbą całkowitą dla $0\le k\le n$.
+Druga wynika z wniosku~\ref{tl:cor:lucas-nonzero}.
+Można ją też zobaczyć bezpośrednio:
+jeśli każda cyfra $k_j$ jest nie większa od $n_j$,
+to odejmowanie $n-k$ nie wymaga pożyczki
+i jego cyfry wynoszą $n_j-k_j$.
+Dodawanie do $k$ nie daje wtedy przeniesień.
+Odwrotnie bez przeniesień zachodzi dla każdego
+$j$ równość $k_j+(n-k)_j=n_j$, więc $k_j\le n_j$.
+\end{proof}
+
+\begin{przyklad}[Przeniesienia w podstawie 5]
+Dla $n=125=1000_5$, $k=1$ mamy
+$n-k=124=444_5$. Dodanie $1_5+444_5$
+wymaga kolejno trzech przeniesień.
+Zatem $v_5(\binom{125}{1})=3$,
+co zgadza się z $125=5^3$.
+Dla $n=36=121_5$, $k=7=12_5$
+mamy $n-k=29=104_5$. Dodajemy
+$012_5+104_5=121_5$:
+w jednostkach $2+4=6$, przeniesienie wynosi 1,
+w następnej pozycji $1+0+1=2$ i nie ma
+dalszego przeniesienia.
+Stąd $v_5(\binom{36}{7})=1$.
+\end{przyklad}
+
+\section{Uogólnienia na symbole wielomianowe}
+
+\begin{twierdzenie}[Wielomianowe wersje Lucasa i Kummera]
+\label{tl:thm:multinomial}
+Niech $r\ge2$, $n=k_1+\cdots+k_r$,
+gdzie $k_i\in\mathbb N_0$.
+Dla liczby pierwszej $p$ i zapisów w podstawie $p$
+$n=\sum_j n_jp^j$, $k_i=\sum_j k_{ij}p^j$
+zachodzi
+\[
+ \binom n{k_1,\ldots,k_r}
+ \equiv\prod_j\binom{n_j}{k_{1j},\ldots,k_{rj}}
+                                                   \pmod p.
+\]
+Przyjmujemy, że symbol wielomianowy po prawej
+jest zerem, jeżeli suma jego dolnych indeksów
+nie jest równa górnemu indeksowi.
+Ponadto
+\[
+ v_p\left(\binom n{k_1,\ldots,k_r}\right)
+ =\frac{\sum_{i=1}^r s_p(k_i)-s_p(n)}{p-1}.
+\]
+Przy jednoczesnym dodawaniu $r$ składników
+wartościowanie to suma wielkości wszystkich
+przeniesień, nie tylko liczba pozycji, na których
+przeniesienie jest niezerowe.
+\end{twierdzenie}
+\begin{proof}
+Symbol wielomianowy
+$\binom n{k_1,\ldots,k_r}=n!/(k_1!\cdots k_r!)$
+jest całkowity, gdyż zlicza podziały uporządkowanego
+$n$-elementowego zbioru na oznaczone podzbiory
+liczności $k_1,\ldots,k_r$: w $n!$ permutacjach
+każdy podział występuje $k_1!\cdots k_r!$ razy.
+W charakterystyce $p$, przez powtarzanie
+lematu~\ref{tl:lem:frobenius-binomial} dla wielu
+składników, mamy
+$(X_1+\cdots+X_r)^{p^j}=X_1^{p^j}+\cdots+X_r^{p^j}$.
+Stąd
+\[
+ (X_1+\cdots+X_r)^n
+ =\prod_j(X_1^{p^j}+\cdots+X_r^{p^j})^{n_j}.
+\]
+W $j$-tym czynniku rozkładu wielomianowego dolne
+indeksy $t_{ij}$ sumują się do $n_j<p$,
+więc każdy leży w $[0,p-1]$.
+Wystąpienie jednomianu $X_1^{k_1}\cdots X_r^{k_r}$
+wymusza, przez jednoznaczność cyfr każdego wykładnika,
+$t_{ij}=k_{ij}$ dla wszystkich par $i,j$.
+Jeżeli suma dolnych indeksów na pewnej pozycji
+nie zgadza się z $n_j$, taki składnik nie istnieje;
+inaczej współczynnik jest iloczynem wskazanych
+symboli. Porównanie współczynników daje kongruencję.
+Wzór wartościowania wynika z odejmowania wartościowań
+silni i wniosku~\ref{tl:cor:legendre-digits}.
+
+Dla jednoczesnego dodawania ustalmy dostatecznie długie
+zapisy cyfr z zerami na końcu. Niech $c_j\in\mathbb N_0$
+będzie przeniesieniem wchodzącym na pozycję $j$,
+$c_0=0$, a końcowe $c_L=0$. Z dzielenia z resztą
+sumy cyfr:
+$\sum_i k_{ij}+c_j=n_j+p c_{j+1}$.
+Sumujemy po $j$:
+$\sum_i s_p(k_i)-s_p(n)=(p-1)\sum_{j=1}^L c_j$.
+Przy wielu składnikach liczby $c_j$ mogą być
+większe od 1, więc po podzieleniu otrzymujemy sumę
+ich wielkości. To dowodzi ostatniego stwierdzenia.
+\end{proof}
+
+\begin{przyklad}[Przeniesienie o wartości większej od jedności]
+W podstawie 3 dodajemy $2+2+2=6=20_3$.
+Na pierwszej pozycji suma cyfr wynosi 6,
+więc cyfra końcowa to 0 i przeniesienie wynosi 2.
+Nie występuje dalsze przeniesienie.
+Stąd $v_3(\binom6{2,2,2})=2$.
+Rachunek bezpośredni daje
+$\binom6{2,2,2}=720/8=90=3^2\cdot10$,
+więc rzeczywiście wartościowanie to 2,
+a nie 1.
+\end{przyklad}
+
+\section{Kongruencje modulo wyższe potęgi liczby pierwszej}
+
+Dla liczby pierwszej $p$ oznaczmy
+\[
+ B_p(N)=\prod_{\substack{1\le i\le N\\p\nmid i}}i
+ \qquad(N\in\mathbb N_0).
+\]
+Iloczyn pusty jest równy 1. Wszystkie jego czynniki
+są odwracalne modulo każdą potęgę $p$.
+W kongruencjach zawierających ułamki o mianownikach
+niepodzielnych przez $p$ stosujemy ich redukcję
+modularną z rozdziału~\ref{tl:ch:congruences}.
+
+\begin{twierdzenie}[Kongruencja Babbage'a]
+\label{tl:thm:babbage}
+Jeżeli $p$ jest nieparzystą liczbą pierwszą i
+$0\le k\le n$, to
+\[
+ \binom{pn}{pk}\equiv\binom nk\pmod{p^2}.
+\]
+\end{twierdzenie}
+\begin{proof}
+Dla $h\in\mathbb N_0$ rozwijamy iloczyn:
+\[
+ \prod_{i=1}^{p-1}(ph+i)
+ \equiv (p-1)!\left(1+ph\sum_{i=1}^{p-1}\frac1i\right)
+ \pmod{p^2}.
+\]
+Wszystkie składniki pochodzące z wyboru co najmniej
+dwóch czynników $ph/i$ zawierają $p^2$.
+Redukcja klas $1,\ldots,p-1$ przez odwracanie
+jest permutacją niezerowych elementów $\mathbb F_p$,
+a ich suma jest równa $p(p-1)/2\equiv0\pmod p$.
+Zatem każdy pełny blok ma iloczyn przystający
+do $(p-1)!$ modulo $p^2$ i
+$B_p(pn)\equiv((p-1)!)^n\pmod{p^2}$.
+Rozdzielenie czynników silni na wielokrotności $p$
+i pozostałe daje dokładnie
+\[
+ (pn)!=p^n n!B_p(pn).
+\]
+Po zastosowaniu tego rozkładu do trzech silni:
+\[
+ B_p(pk)B_p(p(n-k))\binom{pn}{pk}
+ =B_p(pn)\binom nk.
+\]
+Oba iloczyny po lewej i prawej stronie są
+odwracalne modulo $p^2$ i przystają do
+$((p-1)!)^n$. Po skróceniu otrzymujemy tezę.
+\end{proof}
+
+\begin{twierdzenie}[Kongruencja Wolstenholme'a]
+\label{tl:thm:wolstenholme}
+Jeżeli $p\ge5$ jest liczbą pierwszą, to
+\[
+ \binom{2p-1}{p-1}\equiv1\pmod{p^3},
+ \qquad
+ \binom{2p}{p}\equiv2\pmod{p^3}.
+\]
+\end{twierdzenie}
+\begin{proof}
+Niech
+$H=\sum_{i=1}^{p-1}1/i$ oraz
+$S=\sum_{i=1}^{p-1}1/i^2$.
+Odwracanie niezerowych klas modulo $p$ daje
+\[
+ S\equiv\sum_{i=1}^{p-1}i^2
+ =\frac{(p-1)p(2p-1)}6\equiv0\pmod p,
+\]
+gdyż $p\nmid6$. Łącząc składniki o indeksach $i$
+i $p-i$, otrzymujemy
+\[
+ H=\sum_{i=1}^{(p-1)/2}\frac{p}{i(p-i)}
+ \equiv-p\sum_{i=1}^{(p-1)/2}\frac1{i^2}\pmod{p^2}.
+\]
+Modulo $p$ wartości $1/(p-i)^2$ i $1/i^2$ są równe.
+Suma w ostatnim wyrażeniu jest więc przystająca
+do $S/2$, czyli do zera modulo $p$. Stąd
+$H\equiv0\pmod{p^2}$.
+Dla $E_2=\sum_{1\le i<j\le p-1}1/(ij)$
+mamy dokładnie $2E_2=H^2-S$, więc
+$E_2\equiv0\pmod p$.
+Wreszcie
+\[
+ \binom{2p-1}{p-1}
+ =\prod_{i=1}^{p-1}\left(1+\frac pi\right)
+ \equiv1+pH+p^2E_2\equiv1\pmod{p^3}.
+\]
+Druga kongruencja wynika z identyczności
+$\binom{2p}{p}=2\binom{2p-1}{p-1}$.
+\end{proof}
+
+\begin{przyklad}[Znaczenie ograniczenia na liczbę pierwszą]
+Dla $p=3$ mamy $\binom52=10\not\equiv1\pmod{27}$.
+Dla $p=5$ natomiast $\binom94=126=1+5^3$.
+\end{przyklad}
+
+\section{Obliczanie symboli Newtona modulo dowolny moduł}
+
+\begin{definicja}[Część silni niepodzielna przez liczbę pierwszą]
+Dla $n\in\mathbb N_0$ definiujemy dodatnią liczbę całkowitą
+\[
+ U_p(n)=\frac{n!}{p^{v_p(n!)}}.
+\]
+W szczególności $U_p(0)=1$ i $p\nmid U_p(n)$.
+\end{definicja}
+
+\begin{stwierdzenie}[Rekurencja części odwracalnej]
+\label{tl:prop:unit-factorial}
+Niech $q=p^e$, gdzie $e\ge1$, i niech
+$W(q)=\prod_{1\le i\le q,\,p\nmid i}i$.
+Wówczas
+\[
+ U_p(n)=B_p(n)U_p(\lfloor n/p\rfloor),
+\]
+a jeżeli $n=aq+r$, $0\le r<q$, to
+\[
+ B_p(n)\equiv W(q)^a B_p(r)\pmod q.
+\]
+\end{stwierdzenie}
+\begin{proof}
+Wszystkie czynniki silni podzielne przez $p$ mają
+postać $pj$, $1\le j\le\lfloor n/p\rfloor$.
+Ich iloczyn wynosi
+$p^{\lfloor n/p\rfloor}\lfloor n/p\rfloor!$.
+Reszta czynników daje $B_p(n)$.
+Dzieląc obie strony tej dokładnej identyczności
+przez największą potęgę $p$ dzielącą silnię,
+otrzymujemy pierwszą równość.
+Dzielimy teraz przedział liczb od 1 do $n$ na
+$a$ pełnych bloków długości $q$ i końcowy blok długości $r$.
+W każdym pełnym bloku czynniki niepodzielne przez $p$
+reprezentują te same klasy co w pierwszym bloku.
+Końcowy blok daje modulo $q$ dokładnie $B_p(r)$.
+Mnożąc kongruencje, dostajemy drugą tezę.
+\end{proof}
+
+Klasę $W(q)$ wyznacza twierdzenie
+\ref{tl:thm:gauss-wilson}.
+
+\begin{twierdzenie}[Symbol Newtona modulo potęgę liczby pierwszej]
+\label{tl:thm:binomial-prime-power}
+Niech $0\le k\le n$, $e\ge1$ i
+$v=v_p(n!)-v_p(k!)-v_p((n-k)!)$.
+Jeżeli $v\ge e$, to $\binom nk\equiv0\pmod{p^e}$.
+Jeżeli $v<e$, obliczamy klasę
+\[
+ u=U_p(n)U_p(k)^{-1}U_p(n-k)^{-1}
+ \quad\text{modulo }p^{e-v}.
+\]
+Wtedy dla dowolnego całkowitego reprezentanta tej klasy
+$\binom nk\equiv p^v u\pmod{p^e}$.
+\end{twierdzenie}
+\begin{proof}
+Z definicji części odwracalnych i symbolu Newtona
+otrzymujemy dokładnie
+\[
+ U_p(k)U_p(n-k)\binom nk=p^v U_p(n).
+\]
+Wartość $v$ jest nieujemna, gdyż symbol Newtona
+jest całkowity; wynosi ona dokładnie
+$v_p(\binom nk)$. Pierwsza teza jest oczywista.
+Jeżeli $v<e$, iloraz całkowity
+$\binom nk/p^v$ spełnia kongruencję
+\[
+ U_p(k)U_p(n-k)\frac{\binom nk}{p^v}
+ \equiv U_p(n)\pmod{p^{e-v}}.
+\]
+Oba czynniki silni po lewej są odwracalne modulo
+$p^{e-v}$. Ich skrócenie wyznacza wskazaną klasę $u$.
+Mnożenie przez $p^v$ przenosi kongruencję na
+moduł $p^e$.
+\end{proof}
+
+\begin{przyklad}[Obliczenie modulo 27]
+Dla $p=3$, $n=10$, $k=3$ wartościowania silni
+wynoszą odpowiednio $4,1,2$, zatem $v=1$.
+Wystarczy obliczyć części odwracalne modulo 9.
+Z rekurencji i iloczynu w blokach:
+\[
+ U_3(3)=2,\qquad
+ U_3(10)\equiv 8\cdot2\equiv7\pmod9,
+ \qquad U_3(7)\equiv280\cdot2\equiv2\pmod9.
+\]
+Ponieważ $4^{-1}\equiv7\pmod9$, otrzymujemy
+$u\equiv7\cdot7\equiv4\pmod9$, a więc
+$\binom{10}{3}\equiv3\cdot4=12\pmod{27}$.
+Rzeczywiście $\binom{10}{3}=120$.
+\end{przyklad}
+
+Dla ustalonego $q$ można tablicować wszystkie
+$B_p(r)$, $0\le r<q$, kolejnymi mnożeniami
+modulo $q$, pomijając wielokrotności $p$.
+Rekurencja dla $U_p(n)$ ma
+$1+\lfloor\log_p n\rfloor$ niezerowych argumentów
+dla $n\ge1$, a potęgi $W(q)^a$ obliczamy przez
+kolejne podnoszenie do kwadratu.
+Wstępna tablica wymaga jednak $O(q)$ operacji
+i pamięci, więc nie jest to oszacowanie wielomianowe
+względem długości zapisu modułu.
+
+Jeżeli $m\ge2$ i $m=\prod_{j=1}^s p_j^{e_j}$,
+obliczamy symbol Newtona modulo każdą z tych
+potęg, a jego jedyną klasę modulo $m$ rekonstruujemy
+za pomocą chińskiego twierdzenia o resztach
+z rozdziału~\ref{tl:ch:crt}.
