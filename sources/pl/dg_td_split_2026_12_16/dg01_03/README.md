@@ -24,3 +24,7 @@ Odczyt naprawczy pełnego DG-02 zakończony: [raport](DG-02-audyt-naprawczy.md),
 ## Aktualizacja DG-02 — wspólny E3/DG-01
 
 [Raport](DG-02-E3-DG01.md): Wspólny E3/DG-01 DG-02: 4/4 sekcje, E3 11/11 przykładów i obliczenia w tekście ciągłym, DG-01 31/31 jednostek i 5/5 jawnych dowodów wraz z dowodami w tekście ciągłym. 50 lokalnych doprecyzowań. Blob `b1bd1563af89ff0b8e61ea1a18f7bdb2bc0ba1ce`. 26/26 etykiet, 6/6 TikZ, 18/18 wcześniejszych zwykłych i 4/4 kwalifikowanych wystąpień zachowane, 22/22 zwykłe cele i 4/4 kwalifikowane zgodne źródłowo. Wcześniejsze 53 kontrole rachunkowe nadal ważne. Formalne bramki otwarte, bez CI/PDF i aktywacji; następnie wspólny S3/R3 z DK-01 całego DG-02. Bez zmian DG4/TD4.
+
+## Aktualizacja DG-02 — wspólny S3/R3 z DK-01
+
+[Raport](DG-02-DK01.md). Wspólny S3/R3 z DK-01 DG-02: pełne 4/4 sekcje, R3 31/31, S3 31/31 lokalnie, 5 dowodów, 11 przykładów, 6 TikZ i tekst ciągły. 110 lokalnych doprecyzowań. Blob `c7120705c353adf4db0b6cf28383debae6574cdc`. Zachowano 26/26 etykiet, 6/6 TikZ, 22 wcześniejsze zwykłe i 4 kwalifikowane odsyłacze; 23/23 zwykłe i 4/4 kwalifikowane cele zgodne źródłowo. Nie ponawiano E3/DG-01 ani 53 kontroli rachunkowych; rewalidacja delty lokalna. Formalne bramki, odbiór techniczny i aktywacja otwarte. Następnie DG-03 odczyt naprawczy, równolegle centralne rozliczenie DG-01/02. Bez zmian DG4/TD4.
