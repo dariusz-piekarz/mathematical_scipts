@@ -1,6 +1,7 @@
 \chapter{Metody Monte Carlo: symulacja, błąd i redukcja wariancji}
 \label{ch:monte-carlo}
-\paragraph{Powiązania i odsyłacze.} Prawo wielkich liczb i CTG pochodzą z tomu I (rozdziały~\ref{I-ch:lln} i~\ref{I-ch:clt}); symulacje procesów dyfuzyjnych omawia tom III, rozdział~\ref{III-ch:sde-properties}.
+\providecommand{\atlasref}[2]{#2}
+\paragraph{Powiązania i odsyłacze.} Prawo wielkich liczb i CTG pochodzą z tomu I (rozdziały~\atlasref{P1-08::ch:lln}{o prawach wielkich liczb} i~\atlasref{P1-09::ch:clt}{o centralnym twierdzeniu granicznym}); symulacje procesów dyfuzyjnych omawia tom III, rozdział~\atlasref{P3-06::ch:sde-properties}{o aproksymacjach procesów dyfuzyjnych}.
 
 
 \section{Dlaczego losować, skoro mamy całkę?}
@@ -52,11 +53,13 @@ rodziny pozwala uzyskać wspólne zdarzenie prawdopodobieństwa jeden.
 
 \begin{wniosek}[Przybliżony błąd Monte Carlo i liczba losowań]
 \label{cor:mc-se}
-W założeniach twierdzenia~\ref{thm:mc-lln-clt}, przy $N\ge2$, niech
+W założeniach twierdzenia~\ref{thm:mc-lln-clt} z $0<\sigma_f^2<\infty$
+i przy $N\ge2$, niech
 $S_N^2=(N-1)^{-1}\sum_{i=1}^N(f(X_i)-\widehat\mu_N)^2$.
 Wtedy $S_N^2\to\sigma_f^2$ prawie na pewno i
-$\widehat{\mathrm{SE}}_{\rm MC}=S_N/\sqrt N$ jest zgodnym
-oszacowaniem błędu standardowego Monte Carlo. Dla dużego $N$
+$\widehat{\mathrm{SE}}_{\rm MC}=S_N/\sqrt N$ jest względnie zgodnym
+oszacowaniem błędu standardowego Monte Carlo (iloraz
+do $\sigma_f/\sqrt N$ zbiega do $1$). Dla $0<\alpha<1$ i dużego $N$
 przedział $\widehat\mu_N\pm z_{1-\alpha/2}S_N/\sqrt N$
 ma asymptotyczne pokrycie $1-\alpha$ dla ustalonej całki $\mu$.
 Aby zmniejszyć błąd standardowy dwukrotnie, przy niezmienionej
@@ -65,9 +68,14 @@ zwiększyć $N$.
 \end{wniosek}
 \begin{proof}
 Z mocnego prawa wielkich liczb dla $f(X_i)^2$ oraz dla $f(X_i)$
+oraz identyczności
+$S_N^2=\frac N{N-1}(N^{-1}\sum_i f(X_i)^2-\widehat\mu_N^2)$
 wynika $S_N^2\to\sigma_f^2$ prawie na pewno.
 Twierdzenie~\ref{thm:mc-lln-clt} i twierdzenie Slutsky'ego
 dają normalną granicę statystyki po podstawieniu $S_N$.
+Na zdarzeniu $S_N=0$ możemy przyjąć dowolną stałą wersję
+statystyki, ponieważ jego prawdopodobieństwo dąży do zera.
+Ciągły rozkład graniczny zapewnia podane pokrycie.
 Zależność od $N^{-1/2}$ wyjaśnia ostatnie stwierdzenie.
 \end{proof}
 
@@ -92,12 +100,43 @@ to oczekiwana liczba trafień to $0{,}01$, a prawdopodobieństwo
 Otrzymane zero nie dowodzi, że zdarzenie jest niemożliwe.
 \end{przyklad}
 
-\section{Dwa sposoby zmniejszania kosztu: warunkowanie i zmienna kontrolna}
+
+\begin{twierdzenie}[Dokładna symulacja przez akceptację i odrzucanie]
+Niech $p,q$ będą gęstościami probabilistycznymi względem
+wspólnej miary $\nu$, a $p(x)\le Mq(x)$ $\nu$-p.n.
+dla znanego $1\le M<\infty$. Losujemy niezależne pary
+$(Y_i,U_i)$, gdzie $Y_i\sim q\nu$ i $U_i\sim\operatorname{Unif}(0,1)$
+są niezależne. Akceptujemy pierwszą propozycję spełniającą
+$U_i\le p(Y_i)/(Mq(Y_i))$ (iloraz zero dla $q=0$).
+Zaakceptowana propozycja ma prawo $p\nu$, a liczba
+propozycji jest geometryczna o średniej $M$.
+Powtarzając procedurę na niezależnych strumieniach par,
+otrzymujemy niezależną próbę z $p\nu$.
+\end{twierdzenie}
+\begin{proof}
+Dla pojedynczej pary i mierzalnego zbioru $A$ mamy
+\[
+ P(Y\in A,\text{akceptacja})=
+ \int_A\frac{p(y)}{Mq(y)}q(y)\,\dd\nu(y)
+ =\frac1M\int_Ap(y)\,\dd\nu(y).
+\]
+Zatem prawdopodobieństwo akceptacji wynosi $1/M$.
+Z niezależności par dla indeksu $K$ pierwszej akceptacji
+$P(K=k)=(1-1/M)^{k-1}/M$ dla $k\ge1$
+i $P(K<\infty)=1$. Średnia to
+$\sum_{k\ge0}P(K>k)=\sum_{k\ge0}(1-1/M)^k=M$.
+Dla zdarzenia $Y_K\in A$ sumujemy po $k$ prawdopodobieństwa
+$P(K=k,Y_k\in A)=(1-1/M)^{k-1}M^{-1}\int_Ap(y)\,\dd\nu(y)$,
+co daje $\int_Ap(y)\,\dd\nu(y)$. Niezależność
+powtórzeń wynika z niezależności użytych strumieni.
+\end{proof}
+
+\section{Redukcja wariancji: warunkowanie i zmienna kontrolna}
 Idea warunkowania nawiązuje do twierdzenia Rao--Blackwella z rozdziału~\ref{ch:sufficiency}; tym razem służy redukcji błędu numerycznego, a nie ocenie ryzyka estymatora parametru.
 \begin{twierdzenie}[Rao--Blackwell dla symulacji]
 \label{thm:mc-rao-blackwell}
 Niech $Z\in L^2(P)$ i $\mathcal G\subseteq\mathcal A$ będzie
-pod-$\sigma$-ciałem. Wtedy
+pod-$\sigma$-algebrą. Wtedy
 $\E[\E(Z\mid\mathcal G)]=\E Z$ oraz
 $\Var(\E(Z\mid\mathcal G))\le\Var(Z)$,
 z równością wtedy i tylko wtedy, gdy
@@ -138,6 +177,59 @@ $\Var(Z_\beta)=\Var(C)(\beta-\beta_*)^2+
 Wzór na korelację daje postać końcową.
 \end{proof}
 
+
+\begin{stwierdzenie}[Wielowymiarowa zmienna kontrolna]
+Niech $Y\in L^2(P)$ i $C\in L^2(P;\R^k)$
+z dokładnie znaną średnią $c=\E C$. Niech
+$V=\Cov(C)\succeq0$ i $b=\Cov(C,Y)\in\R^k$.
+Dla $a\in\R^k$ estymowana zmienna to
+$Z_a=Y-a^{\mathsf T}(C-c)$. Minimalna wariancja wynosi
+$\Var(Y)-b^{\mathsf T}V^+b$, gdzie $V^+$ jest
+pseudoodwrotnością Moore'a--Penrose'a; wszystkie
+minimizatory mają postać $V^+b+\ker V$.
+\end{stwierdzenie}
+\begin{proof}
+Dla $v\in\ker V$ mamy
+$\E(v^{\mathsf T}(C-c))^2=v^{\mathsf T}Vv=0$,
+a więc $v^{\mathsf T}b=0$. Stąd
+$b\in(\ker V)^\perp=\operatorname{im}V$ i $VV^+b=b$.
+Wariancja wynosi
+$\Var(Y)-2a^{\mathsf T}b+a^{\mathsf T}Va$. Uzupełniamy
+kwadrat przy $a_*=V^+b$:
+$\Var(Z_a)=\Var(Y)-b^{\mathsf T}V^+b+
+(a-a_*)^{\mathsf T}V(a-a_*)$.
+Ostatnia forma jest nieujemna i znika dokładnie
+gdy $a-a_*\in\ker V$. To dowodzi obu tez.
+\end{proof}
+
+\begin{stwierdzenie}[Oszacowany współczynnik kontrolny]
+Przy założeniach twierdzenia~\ref{thm:control-variate}
+niech $\widehat\beta_N\xrightarrow{P}\beta_*$, nawet
+gdy estymator wykorzystuje tę samą próbę iid par $(Y_i,C_i)$.
+Wtedy
+\[
+ \sqrt N\bigl(\bar Y_N-\widehat\beta_N(\bar C_N-c)-\E Y\bigr)
+ \xrightarrow{d}\Normal(0,\Var(Z_{\beta_*})).
+\]
+Jeżeli natomiast $\widehat\beta$ jest całkowalna i
+wyznaczona z niezależnej próby pilotażowej, estymator z
+nowej niezależnej próby ma dokładną nieobciążoność.
+\end{stwierdzenie}
+\begin{proof}
+Po odjęciu wersji z ustaloną $\beta_*$ różnica przeskalowanych
+estymatorów to
+$-(\widehat\beta_N-\beta_*)\sqrt N(\bar C_N-c)=o_P(1)$
+z ciasności drugiego czynnika (CLT; gdy wariancja zero,
+czynnik jest zerowy p.n.). Do wersji z ustalonym
+$\beta_*$ stosujemy twierdzenie~\ref{thm:mc-lln-clt},
+także przy zerowej wariancji, i twierdzenie Slutsky'ego.
+Dla niezależnej próby pilotażowej warunkowanie względem
+$\widehat\beta$ daje
+$\E[\bar Y_N-\widehat\beta(\bar C_N-c)\mid\widehat\beta]=\E Y$.
+Całkowalność wynika z niezależności i skończonych pierwszych
+momentów. Reguła wieży daje dokładną nieobciążoność.
+\end{proof}
+
 \begin{uwaga}[Pułapka doboru współczynnika na tych samych symulacjach]
 Twierdzenie~\ref{thm:control-variate} dotyczy \emph{ustalonego}
 $\beta$. Jeżeli wybieramy $\widehat\beta$ na podstawie tych
@@ -152,7 +244,10 @@ użyciu go jako stałej w nowej próbie.
 Niech $Z\sim\Normal(0,1)$ i
 $Y=e^Z$, $C=Z$. Wiemy, że $\E C=0$,
 $\E Y=e^{1/2}$, $\Cov(Y,Z)=\E[Ze^Z]=e^{1/2}$
-oraz $\Var(e^Z)=e^2-e$.
+oraz $\Var(e^Z)=e^2-e$. Wynika to z funkcji tworzącej
+momenty standardowej normalnej $\E e^{tZ}=e^{t^2/2}$,
+którą wolno różniczkować przy $t=1$ przez dominację
+gaussowskich ogonów; drugi moment otrzymujemy dla $t=2$.
 Najlepszy współczynnik kontrolny to $\beta_*=e^{1/2}$,
 a wariancja maleje z $e^2-e$ do $e^2-2e$.
 W przykładzie traktujemy $\E Y$ jako szukaną całkę,
@@ -167,6 +262,9 @@ Wtedy $\Cov(f(U),f(1-U))\le0$.
 Zatem estymator $[f(U)+f(1-U)]/2$ ma wariancję
 nie większą niż $\Var(f(U))/2$.
 Dla $N$ niezależnych par dzielimy tę wariancję przez $N$.
+Porównujemy z $2N$ niezależnymi ewaluacjami, których średnia
+ma wariancję $\Var(f(U))/(2N)$, czyli przy tym samym
+budżecie ewaluacji nie uzyskujemy większej wariancji.
 \end{stwierdzenie}
 \begin{proof}
 Niech $V$ będzie niezależną kopią $U$. Dla monotonicznej
@@ -179,6 +277,47 @@ wartość oczekiwana lewej strony jest dwukrotnością
 $\Cov(f(U),f(1-U))$, co daje tezę.
 Wariancja średniej dwóch zmiennych o tej samej wariancji
 wynosi $(\Var(f(U))+\Cov(f(U),f(1-U)))/2$.
+\end{proof}
+
+
+\begin{twierdzenie}[Próbkowanie warstwowe i optymalna alokacja]
+Niech $A_1,\ldots,A_k$ będzie mierzalnym podziałem przestrzeni
+obserwacji, $p_j=P(A_j)>0$, $\sum_j p_j=1$ i $f\in L^2(P)$.
+W każdej warstwie losujemy niezależną próbę z prawa
+$P(\cdot\mid A_j)$ o rozmiarze $n_j\ge1$ i oznaczamy
+jej średnią przez $\bar f_j$, a wariancję funkcji przez
+$\sigma_j^2$. Przy niezależności prób warstwowych
+$\widehat\mu=\sum_jp_j\bar f_j$ jest nieobciążony i
+\[
+ \Var\widehat\mu=\sum_j\frac{p_j^2\sigma_j^2}{n_j}.
+\]
+Jeśli wszystkie $\sigma_j>0$, to w ciągłym problemie
+alokacji (dodatnie rzeczywiste $n_j$, suma $N$)
+minimum wariancji wynosi
+$N^{-1}(\sum_jp_j\sigma_j)^2$ przy
+$n_j=Np_j\sigma_j/\sum_l p_l\sigma_l$.
+\end{twierdzenie}
+\begin{proof}
+Z prawa całkowitej wartości oczekiwanej
+$\sum_jp_j\E(f\mid A_j)=\E f$, co daje nieobciążoność.
+Niezależność i wariancja średniej w każdej warstwie dają
+podaną sumę. Z nierówności Cauchy'ego--Schwarza
+\[
+ \left(\sum_jp_j\sigma_j\right)^2
+ =\left(\sum_j(p_j\sigma_j/\sqrt{n_j})\sqrt{n_j}\right)^2
+ \le\left(\sum_jp_j^2\sigma_j^2/n_j\right)N.
+\]
+Równość wymaga proporcjonalności $p_j\sigma_j/\sqrt{n_j}$
+do $\sqrt{n_j}$, czyli $n_j\propto p_j\sigma_j$.
+Warunek sumy wyznacza podane wartości. Dla całkowitych
+liczebności należy je zaokrąglić zachowując $n_j\ge1$
+i całkowity budżet; rozwiązanie ciągłe jest dolną granicą
+wariancji. Przy zerowych wariancjach można przeznaczyć
+na takie warstwy minimalny koszt konieczny do obliczenia
+ich średnich. Przy dokładnie proporcjonalnych liczebnościach
+$n_j=Np_j$ wariancja wynosi $N^{-1}\sum_jp_j\sigma_j^2$,
+co jest nie większe od zwykłego Monte Carlo
+$\Var(f)/N$ na mocy rozkładu całkowitej wariancji.
 \end{proof}
 
 \section{Importance sampling: zmiana rozkładu losowania}
@@ -208,7 +347,7 @@ $\int_{\mathsf X}f(x)^2p(x)^2/q(x)\,\dd\nu(x)<\infty$
  \left(\int_{\mathsf X}\frac{f(x)^2p(x)^2}{q(x)}\,
        \dd\nu(x)-\mu^2\right).
 \]
-Spośród wszystkich gęstości $q$ dodatnich na $\{|f|p>0\}$
+Spośród wszystkich gęstości $q$ dodatnich $\nu$-p.n. na $\{|f|p>0\}$
 minimum drugiego momentu osiąga $q_*(x)=|f(x)|p(x)/A$,
 gdzie $A=\int_{\mathsf X}|f(x)|p(x)\,\dd\nu(x)>0$.
 Dla nieujemnego $f$ wariancja przy $q_*$ wynosi zero,
@@ -223,22 +362,26 @@ Rachunek drugiego momentu i niezależność $X_i$ dają wariancję.
 Dla dowolnej dopuszczalnej gęstości $q$, z nierówności
 Cauchy'ego--Schwarza,
 \[
- A^2=\left(\int_{\mathsf X}
-       \frac{|f|p}{\sqrt q}\sqrt q\,\dd\nu(x)\right)^2
- \le\left(\int_{\mathsf X}\frac{f^2p^2}{q}\,\dd\nu(x)\right)
-       \int_{\mathsf X}q(x)\,\dd\nu(x)
- =\int_{\mathsf X}\frac{f^2p^2}{q}\,\dd\nu(x).
+ \begin{aligned}
+ A^2&=\left(\int_{\{q>0\}}\frac{|f(x)|p(x)}{\sqrt{q(x)}}\sqrt{q(x)}\,\dd\nu(x)\right)^2\\
+ &\le\left(\int_{\mathsf X}\frac{f(x)^2p(x)^2}{q(x)}\,\dd\nu(x)\right)
+       \int_{\mathsf X}q(x)\,\dd\nu(x)\\
+ &=\int_{\mathsf X}\frac{f(x)^2p(x)^2}{q(x)}\,\dd\nu(x).
+ \end{aligned}
 \]
-Równość zachodzi, gdy $|f|p/q$ jest stałe na nośniku $q$;
-stąd $q_*=|f|p/A$. Gdy $f\ge0$, ważona wartość
+Równość zachodzi dokładnie, gdy $|f|p/q$ jest stałe na
+nośniku $q$ (uwzględniamy zerowy iloczyn poza nim).
+Stała musi być równa $A>0$, stąd $q_*=|f|p/A$
+$\nu$-p.n., co jest dopuszczalną znormalizowaną gęstością. Gdy $f\ge0$, ważona wartość
 $f(X)w(X)$ przy tym $q_*$ jest prawie na pewno równa $A$.
 \end{proof}
 
 \begin{uwaga}[Kiedy optymalny rozkład propozycji jest praktycznie nieosiągalny]
 Gęstość $q_*$ z twierdzenia~\ref{thm:is-variance} jest optymalna dla
 \emph{konkretnego} funkcjonału $f$, a nie jednocześnie dla wszystkich
-całek względem $p$. Dla $f$ zmieniającej znak minimalna wariancja
-wynosi $A^2-\mu^2$, która jest dodatnia, chyba że $f$ ma stały znak
+całek względem $p$. Dla $f$ zmieniającej znak minimalna wariancja pojedynczego ważonego losowania
+wynosi $A^2-\mu^2$ (dla średniej $N$ losowań dzielimy
+przez $N$), która jest dodatnia, chyba że $f$ ma stały znak
 $p$-prawie wszędzie. W praktycznych algorytmach przybliżamy $q_*$
 rozwiązaniem parametrycznym, a potem oceniamy drugi moment wag:
 duże ESS nie zastępuje weryfikacji pokrycia nośnika.
@@ -283,18 +426,67 @@ prawie na pewno. Ponadto
 \]
 Licznik jest średnią niezależnych, wycentrowanych
 zmiennych o skończonej wariancji wskazanej w tezie.
-Z CLT i twierdzenia Slutsky'ego uzyskujemy normalną granicę.
+Z centralnego twierdzenia granicznego i twierdzenia Slutsky'ego uzyskujemy normalną granicę.
 Iloraz losowych średnich nie musi mieć wartości oczekiwanej
 równej ilorazowi ich wartości oczekiwanych; już dla $N=1$
 i różnych $p,q$ samonormalizowana średnia równa się
 $f(X_1)$ przy $w_1>0$, więc jej wartość oczekiwana
-może być inna niż $\mu$.
+może być inna niż $\mu$. Na przykład dla przestrzeni
+$\{0,1\}$, $p(1)=1/2$, $q(1)=1/4$ i $f(x)=x$,
+wszystkie wagi są dodatnie i $\widetilde\mu_1=X_1$.
+Mamy zatem $\E_q\widetilde\mu_1=1/4\ne\mu=1/2$.
+\end{proof}
+
+
+\begin{stwierdzenie}[Błąd standardowy i nieznany normalizator SNIS]
+Przy założeniach twierdzenia~\ref{thm:sn-is} przyjmijmy
+dodatkowo $\E_q w^2<\infty$ oraz $\E_q[w^2(f-\mu)^2]<\infty$.
+Wtedy
+\[
+ \widehat V_N=
+ \frac{N^{-1}\sum_i w_i^2(f(X_i)-\widetilde\mu_N)^2}
+ {(N^{-1}\sum_iw_i)^2}
+ \xrightarrow{P}\E_q[w^2(f-\mu)^2].
+\]
+Jeżeli granica jest dodatnia, $\sqrt{\widehat V_N/N}$
+jest względnie zgodnym oszacowaniem błędu standardowego
+w granicznym przybliżeniu normalnym.
+Wszystkie wzory pozostają niezmienione, gdy wagi
+zastąpimy $w_i'=Zw_i$ dla nieznanej stałej $Z>0$.
+\end{stwierdzenie}
+\begin{proof}
+Silne prawo wielkich liczb stosujemy do $w_i^2$,
+$w_i^2(f(X_i)-\mu)^2$ oraz $w_i^2(f(X_i)-\mu)$,
+który jest całkowalny z nierówności Cauchy'ego--Schwarza.
+Rozpisanie licznika daje
+\[
+ \begin{aligned}
+ &N^{-1}\sum_i w_i^2(f(X_i)-\widetilde\mu_N)^2\\
+ &=N^{-1}\sum_iw_i^2(f(X_i)-\mu)^2
+ -2(\widetilde\mu_N-\mu)N^{-1}\sum_iw_i^2(f(X_i)-\mu)\\
+ &\quad+(\widetilde\mu_N-\mu)^2 N^{-1}\sum_iw_i^2.
+ \end{aligned}
+\]
+Zgodność SNIS sprawia, że dwa ostatnie składniki
+dążą do zera p.n., a pierwszy do żądanej wartości.
+Mianownik dąży do $1$ p.n. z prawa wielkich liczb dla $w_i$.
+Twierdzenie~\ref{thm:sn-is} oraz Slutsky uzasadniają
+estymację asymptotycznego błędu standardowego.
+Po pomnożeniu wszystkich wag przez $Z$ iloraz definiujący
+SNIS nie zmienia się, zaś w $\widehat V_N$ licznik
+i mianownik mnożą się przez $Z^2$.
 \end{proof}
 
 \begin{uwaga}[Efektywna liczebność próby ważonej]
 W praktyce oblicza się
 $\mathrm{ESS}_{\rm w}=(\sum_iw_i)^2/\sum_iw_i^2\in[1,N]$
-na zdarzeniu, że suma wag jest dodatnia.
+na zdarzeniu, że suma wag jest dodatnia. Dolne ograniczenie
+wynika z $(\sum_iw_i)^2\ge\sum_iw_i^2$ dla nieujemnych wag,
+a górne z nierówności Cauchy'ego--Schwarza. Jeśli
+$\E_q w^2<\infty$ i $\E_q w=1$, to z prawa wielkich liczb
+$\mathrm{ESS}_{\rm w}/N\to1/\E_q w^2$ prawie na pewno.
+Ta granica dotyczy samych wag, nie wariancji konkretnego
+funkcjonału $f$.
 Jest to \emph{wskaźnik koncentracji wag}, a nie dokładna
 gwarancja błędu $\widetilde\mu_N$; przy wagach zerowych
 liczymy tylko dodatnie składniki. Mała wartość oznacza,
@@ -317,7 +509,27 @@ $\E W(Y)=p$. Wybór przesunięcia $a$ sprawia, że
 przekroczenie progu występuje pod propozycją
 z prawdopodobieństwem $1/2$, zamiast bardzo rzadko.
 Dobre ustawienie propozycji trzeba jednak ocenić przez
-wariancję wag, a nie samą częstość przekroczeń.
+wariancję wag, a nie samą częstość przekroczeń. Dokładnie,
+\[
+ \E_q W^2=\int_a^\infty\frac{\varphi(y)^2}{\varphi(y-a)}\,\dd\lambda_1(y)
+ =e^{a^2}\int_a^\infty\varphi(y+a)\,\dd\lambda_1(y)
+ =e^{a^2}(1-\Phi(2a)).
+\]
+W drugiej równości uzupełniono kwadrat wykładnika.
+Wariancja jednej ważonej obserwacji to
+$e^{a^2}(1-\Phi(2a))-p^2$, dla średniej dzielimy przez $N$.
+Możemy również ocenić zachowanie przy $a\to\infty$.
+Dla $x>0$ całkowanie przez części z $\varphi'(t)=-t\varphi(t)$
+daje
+$1-\Phi(x)=\varphi(x)/x-\int_x^\infty\varphi(t)/t^2\,\dd\lambda_1(t)$.
+Druga całka jest między $0$ a $(1-\Phi(x))/x^2$,
+stąd $1-\Phi(x)\sim\varphi(x)/x$ dla $x\to\infty$.
+Zatem $\E_q W^2/p^2\sim a\sqrt{\pi/2}$, podczas gdy
+naiwny estymator pojedynczego wskaźnika ma względny
+drugi moment $1/p$, rosnący wykładniczo w $a^2$.
+Zysk przenosi się więc na wariancję średniej przy tej
+samej liczbie losowań.
+
 \end{przyklad}
 
 \section{Co kiedy stosować? Porównanie w jednym miejscu}
@@ -389,7 +601,7 @@ println("importance sampling tail estimate: ", mean(wis))
 println("IS estimated standard error: ", std(wis) / sqrt(N))
 \end{lstlisting}
 
-\begin{zadanie}[Dwie metody dla tej samej całki]
+\begin{przyklad}[Dwie metody dla tej samej całki]
 Niech $U\sim\operatorname{Unif}(0,1)$ i $f(u)=u^2$.
 Porównać wariancje pojedynczej wartości $f(U)$ i
 średniej antytetycznej $[f(U)+f(1-U)]/2$.
@@ -402,6 +614,6 @@ $\tfrac12(4/45-7/90)=1/180$.
 Przy dwóch niezależnych próbach wariancja ich średniej
 wynosiłaby $2/45$. Para antytetyczna jest więc przy
 tej samej liczbie dwóch ewaluacji znacznie dokładniejsza.
-\end{zadanie}
+\end{przyklad}
 
 
