@@ -64,12 +64,17 @@ wraz z liczebnością $n_j$ i wraz ze zmiennością $\tau^2$.
 Warunkowa gęstość $\theta_j=t$ po zaobserwowaniu $Y_j=y_j$
 jest proporcjonalna do
 $\exp[-(t-\mu)^2/(2\tau^2)-(y_j-t)^2/(2v_j)]$.
-Współczynnik przy $t^2$ po rozwinięciu wynosi
-$\tau^{-2}+v_j^{-1}$, a liniowy
+Dwukrotność ujemnego wykładnika jest funkcją kwadratową;
+współczynnik przy $t^2$ wynosi
+$\tau^{-2}+v_j^{-1}$, a współczynnik przy $-2t$ wynosi
 $\mu\tau^{-2}+y_jv_j^{-1}$. Uzupełnienie kwadratu
 daje wariancję $s_j^2$ i średnią
 $s_j^2(\mu/\tau^2+y_j/v_j)=m_j$.
-Iloczynowy charakter prioru i wiarygodności dowodzi
+Wspólne jądro posterioru jest iloczynem takich czynników;
+każdy ma dodatnią skończoną całkę normalizującą (normalny
+czynnik po uzupełnieniu kwadratu). Z Tonellego całka iloczynu
+jest iloczynem całek, zatem unormowana wspólna gęstość
+jest iloczynem gęstości marginalnych. To dowodzi
 warunkowej niezależności po aktualizacji. Zapis
 $w_j=n_j\tau^2/(n_j\tau^2+\sigma^2)$ wyjaśnia monotoniczność.
 \end{proof}
@@ -102,8 +107,10 @@ zerową średnią szumu oraz $\Var(Y_j\mid\theta_j=t)=v_j$.
 Uśrednienie ostatniego wzoru po $t$ daje
 $w_j^2v_j+(1-w_j)^2\tau^2=s_j^2$.
 Z uwagi na $v_j,\tau^2>0$ mamy
-$s_j^2<v_j$ i $s_j^2<\tau^2$. Ryzyko warunkowe rośnie
-natomiast kwadratowo z $|t-\mu|$, co wyklucza dominację
+$s_j^2<v_j$ i $s_j^2<\tau^2$. Dokładnie, ryzyko warunkowe jest większe od $v_j$
+wtedy i tylko wtedy, gdy $|t-\mu|^2>v_j(1+w_j)/(1-w_j)$,
+po odjęciu $w_j^2v_j$ i podzieleniu przez $(1-w_j)^2>0$.
+Ryzyko warunkowe rośnie zatem kwadratowo z $|t-\mu|$, co wyklucza dominację
 przy wszystkich $t$ w tym jednowymiarowym porównaniu.
 \end{proof}
 
@@ -143,9 +150,10 @@ dla grupy z wieloma pomiarami. Nie oznacza to automatycznie,
 \section{Prognoza dla znanej i nowej grupy}
 \begin{twierdzenie}[Dwie różne predykcje]
 \label{thm:hierarchical-predictive}
-W modelu~\ref{def:normal-hierarchical} niech przyszły pomiar
+W modelu~\ref{def:normal-hierarchical} niech $\sigma^2>0$ i przyszły pomiar
 $Z_j\mid\theta_j\sim\Normal(\theta_j,\sigma^2)$ będzie warunkowo
-niezależny od dotychczasowych danych dla znanej grupy $j$,
+niezależny od całych dotychczasowych danych przy znanym
+$\theta_j$ i hiperparametrach, dla znanej grupy $j$,
 a $Z_{\rm nowy}\mid\theta_{\rm nowy}\sim\Normal(\theta_{\rm nowy},\sigma^2)$
 dla nowej grupy, gdzie $\theta_{\rm nowy}\mid\mu,\tau^2\sim\Normal(\mu,\tau^2)$
 i jest niezależny od istniejących grup. Wtedy
@@ -192,8 +200,8 @@ $Y_j\mid\mu,u\sim\Normal(\mu,u+v_j)$ są niezależne,
 a posterior hiperparametrów ma gęstość proporcjonalną do
 \[
  \exp\!\left[-\frac{(\mu-m_0)^2}{2V_0}\right]
- u^{-a-1}e^{-b/u}\prod_{j=1}^J(u+v_j)^{-1/2}
- \exp\!\left[-\frac{(y_j-\mu)^2}{2(u+v_j)}\right].
+ u^{-a-1}e^{-b/u}\prod_{j=1}^J\left[(u+v_j)^{-1/2}
+ \exp\!\left(-\frac{(y_j-\mu)^2}{2(u+v_j)}\right)\right].
 \]
 Dla ustalonego $u$ posterior $\mu\mid u,Y=y$ jest normalny
 o wariancji $V(u)=(V_0^{-1}+\sum_j(u+v_j)^{-1})^{-1}$
@@ -206,14 +214,86 @@ Po scałkowaniu niezależnych $\theta_j$ każda obserwacja
 $Y_j$ jest sumą dwóch niezależnych zmiennych normalnych,
 stąd wynika jej gęstość i niezależność warunkowa.
 Mnożąc iloczyn tych gęstości przez priory otrzymujemy
-pierwszy wzór. Jako funkcja $\mu$, wykładnik jest
-ujemną połową dodatnio określonej funkcji kwadratowej;
-uzupełnienie kwadratu daje $M(u)$ i $V(u)$.
+pierwszy wzór. Dla ustalonego $u$ zależność od $\mu$ w wykładniku to
+$-[(\mu-m_0)^2/V_0+\sum_j(y_j-\mu)^2/(u+v_j)]/2$.
+Po rozpisaniu kwadratów współczynnik przy $\mu^2$ to
+$V_0^{-1}+\sum_j(u+v_j)^{-1}>0$, a przy $-2\mu$ to
+$m_0/V_0+\sum_jy_j/(u+v_j)$. Uzupełnienie kwadratu
+i normalizacja normalna daje $M(u)$ i $V(u)$.
 Ponieważ $u+v_j\ge v_j>0$, marginalna wiarygodność
 $\prod_j\varphi(y_j;\mu,u+v_j)$ jest ograniczona
 z góry przez $\prod_j(2\pi v_j)^{-1/2}$.
 Jej całka względem właściwego prioru jest skończona
 i dodatnia, co dowodzi normalizowalności posterioru.
+To samo ograniczenie pomnożone przez $\mu^2$ jest
+całkowalne względem prioru (normalny prior ma drugi moment),
+więc posterior ma skończony drugi moment $\mu$.
+Dla $u\ge1$ wiarygodność jest ograniczona przez
+$(2\pi u)^{-J/2}$; po pomnożeniu przez $u$ i prior $u$,
+a następnie scałkowaniu po priorze $\mu$, jest ograniczona
+przez stałą razy $u^{-a-J/2}$, całkowalne dla $a+J/2>1$.
+Na $u<1$ czynnik $u$ jest ograniczony. Ponieważ $J\ge2$ i
+$a>0$, posteriorowy pierwszy moment $u$ jest skończony.
+Wreszcie $s_j^2(\mu,u)\le v_j$ i $|m_j(\mu,u)|\le|y_j|+|\mu|$,
+więc $\E[\theta_j^2\mid Y=y]<\infty$ z drugiego momentu
+$\mu$ i wzorów warunkowych.
+\end{proof}
+
+
+\begin{wniosek}[Marginalny posterior wariancji międzygrupowej]
+Przy założeniach twierdzenia~\ref{thm:normal-hyperposterior}
+gęstość posterioru $u$ jest proporcjonalna do
+\[
+ u^{-a-1}e^{-b/u}\sqrt{V(u)}
+ \prod_{j=1}^J(u+v_j)^{-1/2}\exp(-C(u)/2),
+\]
+gdzie
+$C(u)=m_0^2/V_0+\sum_j y_j^2/(u+v_j)-M(u)^2/V(u)$.
+\end{wniosek}
+\begin{proof}
+Wyrażenie kwadratowe w $\mu$ z dowodu poprzedniego
+twierdzenia ma dokładnie postać
+$(\mu-M(u))^2/V(u)+C(u)$. Stąd całkowanie po $\mu$
+przy ustalonym $u$ daje czynnik $\sqrt{2\pi V(u)}$ z
+całki Gaussa, a $\exp(-C(u)/2)$ pozostaje bez zmian.
+Stałe niezależne od $u$ można w tej gęstości pominąć.
+Normalizowalność wynika z właściwości wspólnego
+posterioru i twierdzenia Tonellego.
+\end{proof}
+
+\begin{twierdzenie}[Pełne rozkłady warunkowe w modelu hierarchicznym]
+Przy założeniach twierdzenia~\ref{thm:normal-hyperposterior}
+i zachowaniu parametrów grup $\theta_j$ w modelu wspólnym,
+pełne rozkłady warunkowe mają postać
+\[
+ \begin{aligned}
+ \theta_j\mid\mu,u,Y&\sim\Normal(m_j,s_j^2),\\
+ \mu\mid u,\theta,Y&\sim\Normal(M_*,V_*),\\
+ u\mid\mu,\theta,Y&\sim\operatorname{InvGamma}
+ \left(a+J/2,b+\tfrac12\sum_j(\theta_j-\mu)^2\right),
+ \end{aligned}
+\]
+gdzie $V_*=(V_0^{-1}+J/u)^{-1}$ i
+$M_*=V_*(m_0/V_0+\sum_j\theta_j/u)$.
+\end{twierdzenie}
+\begin{proof}
+Wspólne jądro gęstości posterioru to iloczyn prioru
+$\mu$, prioru $u$, gęstości $\theta_j\mid\mu,u$ oraz
+wiarygodności $Y_j\mid\theta_j$.
+Przy ustalonych $\mu,u$ czynnik zależny od $\theta_j$
+jest identyczny jak w twierdzeniu~\ref{thm:normal-partial-pooling}.
+Przy ustalonych $\theta,u$ zależność od $\mu$ zawarta jest
+w $\exp(-[(\mu-m_0)^2/V_0+\sum_j(\theta_j-\mu)^2/u]/2)$.
+Rozwijając kwadraty uzyskujemy precyzję $V_0^{-1}+J/u$
+oraz współczynnik liniowy $m_0/V_0+\sum_j\theta_j/u$;
+uzupełnienie kwadratu daje normalny rozkład $M_*,V_*$.
+Przy ustalonych $\theta,\mu$ zależne od $u$ czynniki
+to $u^{-a-1}e^{-b/u}\cdot u^{-J/2}
+ e^{-\sum_j(\theta_j-\mu)^2/(2u)}$. Jest to jądro
+odwrotne gamma o podanych parametrach, dodatnich z $a,b>0$.
+Wszystkie pełne rozkłady są zatem dobrze określone.
+Stanowią składniki algorytmu Gibbsa, którego uzasadnienie
+podamy w rozdziale o metodach Monte Carlo z łańcuchami Markowa.
 \end{proof}
 
 \begin{stwierdzenie}[Dodatkowa niepewność hiperparametrów]
@@ -235,6 +315,72 @@ gdy posteriorowa średnia grupy nie zależy losowo od $H$.
 Pierwszy wzór to własność iterowanej warunkowej wartości
 oczekiwanej, drugi to prawo całkowitej wariancji
 z warunkowaniem najpierw po $H$, a następnie po $Y$.
+\end{proof}
+
+
+\begin{wniosek}[Kowariancja międzygrupowa po scałkowaniu hiperparametrów]
+Jeżeli drugie momenty parametrów istnieją, to w modelu
+z losowymi hiperparametrami $H=(\mu,u)$
+\[
+ \Cov(\theta_i,\theta_j\mid Y)=
+ \Cov(m_i(H),m_j(H)\mid Y)\qquad(i\ne j).
+\]
+\end{wniosek}
+\begin{proof}
+Z twierdzenia~\ref{thm:normal-partial-pooling} mamy
+warunkową niezależność $\theta_i,\theta_j$ przy znanych
+$H,Y$, więc $\E[\theta_i\theta_j\mid H,Y]=m_i(H)m_j(H)$.
+Warunkujemy ponownie względem $Y$ i odejmujemy iloczyn
+dwóch średnich z poprzedniego stwierdzenia. Istnienie
+drugich momentów gwarantuje całkowalność iloczynów.
+\end{proof}
+
+\begin{stwierdzenie}[Predykcja nowej grupy przy nieznanych hiperparametrach]
+W modelu z losowymi $H=(\mu,u)$, przy skończonych odpowiednich
+drugich momentach, przyszły pomiar dla nowej grupy ma
+posteriorową średnią $\E[\mu\mid Y]$ i wariancję
+$\sigma^2+\E[u\mid Y]+\Var(\mu\mid Y)$.
+Dla dotychczasowej grupy $j$ ma średnią $\E[m_j(H)\mid Y]$
+oraz wariancję
+$\sigma^2+\E[s_j^2(H)\mid Y]+\Var(m_j(H)\mid Y)$.
+\end{stwierdzenie}
+\begin{proof}
+Warunkowo względem $H,Y$ predykcje dwóch typów mają
+rozkłady normalne z twierdzenia~\ref{thm:hierarchical-predictive}.
+Z prawa całkowitej wartości oczekiwanej i wariancji
+otrzymujemy ich średnie i wariancje po całkowaniu względem
+posterioru $H$. Marginalne rozkłady nie muszą być normalne,
+ponieważ stanowią mieszanki normalnych rozkładów
+o różnych średnich i wariancjach.
+\end{proof}
+
+\begin{stwierdzenie}[Empiryczny Bayes przy jednakowych wariancjach grup]
+Niech $v_j=v>0$ dla wszystkich $j$, a $Y_j\mid\mu,u$
+będą niezależne $\Normal(\mu,v+u)$, $u\ge0$, z ustalonymi
+nieznanymi hiperparametrami. Niech
+$\bar Y=J^{-1}\sum_jY_j$ i
+$S^2=(J-1)^{-1}\sum_j(Y_j-\bar Y)^2$.
+Empiryczny estymator momentowy $S^2-v$ jest nieobciążony
+dla $u$, lecz może być ujemny. Estymator największej
+wiarygodności w domkniętym modelu $u\ge0$ to
+\[
+ \widehat\mu=\bar Y,\qquad
+ \widehat u_{\rm ML}=\max\left(0,\frac{J-1}{J}S^2-v\right).
+\]
+\end{stwierdzenie}
+\begin{proof}
+Z rozkładu statystyk normalnych $\E S^2=u+v$, więc
+$\E(S^2-v)=u$. Dla każdego ustalonego $u$
+log-wiarygodność po $\mu$ maksymalizuje $\bar Y$.
+Po jej podstawieniu log-wiarygodność z pominięciem stałej
+to $-J\log(u+v)/2-(J-1)S^2/[2(u+v)]$.
+Pochodna względem $w=u+v>0$ ma znak
+$(J-1)S^2-Jw$. Jeżeli nieograniczone maksimum
+$w_*=(J-1)S^2/J$ jest większe od $v$, to osiągamy je
+dla $u=w_*-v$; w przeciwnym razie funkcja jest nierosnąca
+na $[v,\infty)$ i maksimum osiąga się przy $u=0$.
+W modelu $u>0$ przypadek brzegowy oznacza tylko supremum,
+a nie wewnętrzny estymator.
 \end{proof}
 
 \begin{uwaga}[Kiedy wersja empirical Bayes może mylić?]
@@ -304,12 +450,42 @@ ustalonym $m$ ten efekt może jednak prowadzić do błędnego
 diagnostyce i analizie wrażliwości.
 \end{przyklad}
 
+
+\begin{stwierdzenie}[Hiperposterior beta--dwumianowy i jego właściwość]
+Niech w modelu z twierdzenia~\ref{thm:hierarchical-beta-binomial}
+hiperparametry $(m,\kappa)$ mają dowolny właściwy wspólny
+prior $\Lambda$ na $(0,1)\times(0,\infty)$.
+Dla zliczeń $s=(s_1,\ldots,s_J)$ w dopuszczalnych zakresach
+posterior hiperparametrów jest miarą o gęstości względem
+$\Lambda$ proporcjonalnej do
+\[
+ \prod_{j=1}^J\binom{n_j}{s_j}
+ \frac{B(\kappa m+s_j,\kappa(1-m)+n_j-s_j)}
+      {B(\kappa m,\kappa(1-m))}.
+\]
+Jest właściwy dla wszystkich takich danych.
+\end{stwierdzenie}
+\begin{proof}
+Po scałkowaniu indywidualnych $p_j$ każda masa warunkowa
+$S_j=s_j$ jest dokładnie czynnikiem beta--dwumianowym
+z rozdziału~\ref{ch:conjugate-families}; z niezależności
+grup przy ustalonych hiperparametrach mnożymy te masy.
+Każdy czynnik należy do $(0,1]$, bo jest całką dodatniej
+na $(0,1)$ masy dwumianowej względem właściwego rozkładu beta.
+Cały iloczyn jest dodatni i ograniczony przez $1$.
+Zatem jego całka względem właściwego $\Lambda$ należy
+do $(0,1]$, co zapewnia właściwość posterioru przez Bayesa.
+Warunkowe posteriory $p_j$ z poprzedniego twierdzenia
+pozostają ważne przy ustalonych hiperparametrach; marginalne
+posteriory są ich mieszankami względem tej nowej miary.
+\end{proof}
+
 \section{Zaskakujący rezultat: ściąganie może pomagać bez prioru}
 Poniższe twierdzenie nie zakłada, że nieznany wektor średnich
 został wylosowany z rozkładu. Stanowi częstościowy argument,
 dlaczego estymowanie grup w pełnej izolacji może być nieefektywne.
 
-\begin{twierdzenie}[Fenomen Jamesa--Steina]
+\begin{twierdzenie}[Twierdzenie o estymatorze Jamesa--Steina]
 \label{thm:james-stein}
 Niech $d\ge3$, $\sigma^2>0$ i
 $X\sim\Normal_d(\theta,\sigma^2 I_d)$, gdzie
@@ -335,9 +511,17 @@ $\norm{g(x)}^2=a^2/\norm{x}^2$ oraz
 $\operatorname{div}g(x)=-a(d-2)/\norm{x}^2$.
 Dla gęstości normalnej $f_\theta$ mamy
 $\partial_i f_\theta(x)=-(x_i-\theta_i)f_\theta(x)/\sigma^2$.
-Całkowanie przez części po obszarze
-$\{\varepsilon<\norm{x}<R\}$, a następnie przejście
-$\varepsilon\downarrow0$, $R\uparrow\infty$, daje
+Dla obszaru $D_{\varepsilon,R}=\{x:\varepsilon<\norm{x}<R\}$
+wzór Gaussa--Greena dla pola $g f_\theta$ daje
+\[
+\begin{aligned}
+\int_{D_{\varepsilon,R}}(x-\theta)\cdot g(x) f_\theta(x)\,\dd\lambda_d(x)
+&=\sigma^2\int_{D_{\varepsilon,R}}\operatorname{div}g(x) f_\theta(x)\,\dd\lambda_d(x)\\
+&\quad-\sigma^2\int_{\partial D_{\varepsilon,R}} f_\theta(x)g(x)\cdot n(x)\,\dd\mathcal H^{d-1}(x),
+\end{aligned}
+\]
+gdzie $n$ jest zewnętrznym wektorem normalnym.
+Przejście $\varepsilon\downarrow0$, $R\uparrow\infty$ daje
 \[
  \E_\theta[(X-\theta)\cdot g(X)]
    =\sigma^2\E_\theta[\operatorname{div}g(X)].
@@ -346,12 +530,18 @@ Istotnie, wyraz brzegowy na sferze o promieniu
 $\varepsilon$ jest rzędu $O(\varepsilon^{d-2})$,
 ponieważ $\norm{g(x)}=a/\varepsilon$, pole sfery ma
 rząd $\varepsilon^{d-1}$, a $f_\theta$ jest lokalnie
-ograniczona. Zewnętrzny wyraz brzegowy zanika dzięki
-gaussowskiemu zanikowi gęstości.
+ograniczona. Zewnętrzny wyraz brzegowy zanika, gdyż jego moduł jest
+ograniczony przez stałą razy $R^{d-2}\exp(-(R-\|\theta\|)^2/(2\sigma^2))$
+dla $R>\|\theta\|$.
 Całkowalność $\norm{X}^{-2}$ w otoczeniu zera
 wynika z $\int_0^1r^{d-3}\,\dd\lambda_1(r)<\infty$,
 co wymaga $d\ge3$; poza kulą jednostkową funkcja
-$\norm{x}^{-2}$ jest ograniczona.
+$\norm{x}^{-2}$ jest ograniczona. To uzasadnia całkowalność
+$\operatorname{div}g(X)$ i $\norm{g(X)}^2$. Iloczyn
+$(X-\theta)\cdot g(X)$ jest całkowalny z nierówności
+Cauchy'ego--Schwarza, więc oba całkowania po obszarach
+zbiegają do całek po całej przestrzeni z twierdzenia o
+zbieżności zdominowanej.
 Rozwijając błąd kwadratowy $X+g(X)-\theta$ dostajemy
 \[
  R(\theta,X+g)=d\sigma^2
@@ -364,6 +554,49 @@ Dla $a=(d-2)\sigma^2$ współczynnik wynosi
 $-(d-2)^2\sigma^4<0$. Ponieważ rozkład normalny nie
 przypisuje dodatniej masy punktowi zero, definicja w zerze
 nie wpływa na ryzyko.
+\end{proof}
+
+
+\begin{twierdzenie}[Estymator Jamesa--Steina z dodatnią częścią]
+W założeniach twierdzenia~\ref{thm:james-stein} estymator
+$\delta_+(x)=\max(0,1-(d-2)\sigma^2/\|x\|^2)x$
+dla $x\ne0$ (w zerze przyjmujemy zero) ma ściśle mniejsze
+ryzyko od $\delta_{\rm JS}$ przy każdym $\theta\in\R^d$.
+\end{twierdzenie}
+\begin{proof}
+Niech $R=\|X\|$ i $k(r)=1-(d-2)\sigma^2/r^2$.
+Poza kulą $r^2<(d-2)\sigma^2$ oba estymatory są zgodne.
+Wewnątrz tej kuli $k(r)<0$ i $\delta_+=0$.
+Warunkowa na $R=r$ różnica ryzyka starego i nowego
+estymatora jest równa
+\[
+ k(r)^2 r^2-2k(r)\E_\theta[\theta^{\mathsf T}X\mid R=r].
+\]
+Wykażemy, że warunkowa wartość oczekiwana jest nieujemna.
+W rozkładzie normalnym po przejściu do współrzędnych
+sferycznych $X=rU$ warunkowy rozkład kierunku
+$U\in S^{d-1}$ względem miary powierzchniowej jest
+proporcjonalny do $\exp(r\theta^{\mathsf T}U/\sigma^2)$
+dla $r>0$, ponieważ pozostała część gęstości zależy
+tylko od $r$. Całka licznika warunkowej średniej
+$\theta^{\mathsf T}X$ jest więc równa
+\[
+ \frac r2\int_{S^{d-1}}(\theta^{\mathsf T}u)
+ \left(e^{r\theta^{\mathsf T}u/\sigma^2}
+       -e^{-r\theta^{\mathsf T}u/\sigma^2}\right)
+ \,\dd\mathcal H^{d-1}(u)\ge0,
+\]
+gdzie skorzystaliśmy z niezmienniczości miary sfery przy
+$u\mapsto -u$. Iloczyn $z(e^z-e^{-z})$ jest nieujemny dla
+każdego rzeczywistego $z$. Normalizator jest dodatni i
+skończony. Zatem przy $k(r)<0$ różnica warunkowych ryzyk
+jest ściśle dodatnia przez pierwszy składnik $k(r)^2r^2$.
+Zdarzenie $0<R<\sqrt{(d-2)\sigma^2}$ ma dodatnie
+prawdopodobieństwo dla każdego $\theta$, ponieważ gęstość
+normalna jest wszędzie dodatnia. Oba ryzyka są skończone:
+dla starego estymatora z poprzedniego twierdzenia, dla nowego
+np. z $\|\delta_+(X)\|\le\|X\|$. Po wzięciu oczekiwań
+różnica jest więc ściśle dodatnia.
 \end{proof}
 
 \begin{uwaga}[Nie należy nadinterpretować twierdzenia]
@@ -411,14 +644,19 @@ d, sigma, repetitions = 5, 2.0, 100000
 theta = np.zeros(d)
 X = rng.normal(theta, sigma, size=(repetitions, d))
 r2 = np.sum(X**2, axis=1)
-js = (1.0 - (d - 2) * sigma**2 / r2)[:, None] * X
+factor = np.ones_like(r2)
+mask = r2 > 0
+factor[mask] -= (d - 2) * sigma**2 / r2[mask]
+js = factor[:, None] * X
+js_plus = np.maximum(0.0, factor)[:, None] * X
 risk_raw = np.mean(np.sum((X - theta)**2, axis=1))
 risk_js = np.mean(np.sum((js - theta)**2, axis=1))
 print("empirical risks raw/JS:", risk_raw, risk_js)
 print("theoretical risk raw:", d * sigma**2)
+print("empirical risk JS+:", np.mean(np.sum((js_plus-theta)**2, axis=1)))
 \end{lstlisting}
 
-\begin{zadanie}[Rola precyzji i zmienności międzygrupowej]
+\begin{przyklad}[Rola precyzji i zmienności międzygrupowej]
 Przy znanym $\mu=0$ i $v_j=1$ dwie analizy używają
 odpowiednio $\tau^2=1/9$ oraz $\tau^2=9$.
 Obliczyć $w_j$ i wyjaśnić różnicę.
@@ -429,7 +667,7 @@ do zera. W drugim obserwowana grupa może wyraźnie
 różnić się od populacji, więc wynik jest bliski średniej
 z jej własnych pomiarów. Przed wyborem $\tau^2$ trzeba
 sprawdzić zakres możliwej heterogeniczności i liczbę grup.
-\end{zadanie}
+\end{przyklad}
 
 % ================================================================
 % ROZDZIAL 22 -- ASYMPTOTYKA BAYESOWSKA
