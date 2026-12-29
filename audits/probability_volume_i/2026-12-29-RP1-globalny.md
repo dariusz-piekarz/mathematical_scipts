@@ -17,3 +17,8 @@ Pierwszy przebieg 52475113935 wygenerował 269 stron, ale bramka odnotowała 3 p
 - RP1-09: przeniesienie identyczności dla reszty funkcji charakterystycznej do wzoru wydzielonego; `d03d48f70daea658df738c4d6dd8101068a18b45` → `c3b22b4b9acbb53b4cc8f2c2559cb32a31a470a2`. Odbiór zmienionego fragmentu: M/DG-01/E3/S3/R3 bez zmiany matematyki.
 - RP1-10: wydzielenie trójki definiującej przestrzeń probabilistyczną; `c8880ae5824fe7e53288df9a2675bb84afa6b528` → `eca85f95bdfbb5c44ff715cc52a9a05f1b193a9e`. Odbiór zmienionego fragmentu: M/DG-01/E3/S3/R3 bez zmiany matematyki.
 - W masterze wyłączono kotwiczenie strony tytułowej i przywrócono je po niej. 536/536 Reader i 419/419 fizycznych odsyłaczy nadal poprawne.
+
+## Delta bramek standardów i routingu
+
+- RP1-02: nagłówek „Zasada włączeń i wyłączeń dla prawdopodobieństw” (nie chodzi o zanurzenie). `179c5e4e7e5e5607f9b7e266464be105d3ba932a` → `c9944675d157910b303ecfcd7b48077ca4413f31`. Jedyna zmiana terminologiczna; dowód bez zmian.
+- Test globalny P1 przypisano jawnie do zakresu referencyjnego P1; nie jest wejściem PDF innych tomów. Poprzednie awarie routera wynikały z niezarejestrowanego testu, nie z kompilacji innych tomów.
