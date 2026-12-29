@@ -1,0 +1,646 @@
+% TL-02 — Elementarna teoria liczb
+\chapter{Liniowe równania diofantyczne}
+\label{tl:ch:linear-diophantine}
+\providecommand{\atlasref}[2]{#2}
+
+Rozwiązywanie równania liniowego nad $\mathbb R$ lub
+$\mathbb Q$ jest zagadnieniem algebry liniowej.
+Warunek całkowitości niewiadomych prowadzi jednak
+do dodatkowych przeszkód arytmetycznych.
+Wykorzystamy NWD i identyczność Bézouta
+z twierdzenia~\ref{tl:thm:bezout}, aby opisać
+wszystkie rozwiązania całkowite, ich ograniczenia
+nierównościowe, a następnie rozwiązania nieujemne.
+Ogólny problem układów liniowych nad dziedziną
+ideałów głównych wiąże się z
+\atlasref{AA-17::aa:tw:smith-normal-form}{postacią Smitha};
+tutaj wyprowadzamy bezpośrednio całkowitoliczbowe
+kryteria i algorytmy.
+
+\section{Równanie liniowe z dwiema niewiadomymi}
+
+\begin{definicja}[Równanie diofantyczne]
+Równanie diofantyczne to równanie, w którym
+szukamy rozwiązań całkowitych (lub, jeśli wyraźnie
+wskazano, rozwiązań w określonym podzbiorze liczb
+całkowitych). Rozważamy równania liniowe
+$ax+by=c$ z zadanymi $a,b,c\in\mathbb Z$
+i niewiadomymi $x,y\in\mathbb Z$.
+\end{definicja}
+
+\begin{twierdzenie}[Kryterium istnienia i parametryzacja]
+\label{tl:thm:linear-dio}
+Niech $a,b,c\in\mathbb Z$.
+Jeżeli $a=b=0$, równanie $ax+by=c$ ma wszystkie
+pary całkowite jako rozwiązania dla $c=0$,
+a dla $c\ne0$ nie ma żadnego rozwiązania.
+Jeżeli $(a,b)\ne(0,0)$ i $d=\operatorname{NWD}(a,b)>0$,
+to rozwiązanie całkowite istnieje dokładnie wtedy,
+gdy $d\mid c$.
+Jeśli $(x_0,y_0)$ jest jednym rozwiązaniem, to wszystkie
+rozwiązania mają jednoznaczną parametryzację
+\[
+ x=x_0+\frac bd t,\qquad y=y_0-\frac ad t,
+ \qquad t\in\mathbb Z.
+\]
+\end{twierdzenie}
+\begin{proof}
+Przypadek obu współczynników zerowych wynika
+z równania $0=c$.
+W przeciwnym przypadku $d\mid a,b$,
+więc dla każdego rozwiązania $d\mid ax+by=c$.
+Odwrotnie, jeśli $c=dk$ dla $k\in\mathbb Z$,
+z identyczności Bézouta mamy $as+bt=d$
+dla pewnych całkowitych $s,t$.
+Stąd $a(ks)+b(kt)=c$ daje rozwiązanie szczególne.
+
+Ustalmy je i zapiszmy $a'=a/d$, $b'=b/d$.
+Dla dowolnego innego rozwiązania zachodzi
+\[
+ a'(x-x_0)+b'(y-y_0)=0.
+\]
+Wiemy, że $\operatorname{NWD}(a',b')=1$.
+Jeżeli $b'\ne0$, to z równania
+$b'\mid a'(x-x_0)$. Lemat Euklidesa
+(lemat~\ref{tl:lem:euclid}) daje $b'\mid x-x_0$.
+Istnieje zatem jedyne całkowite $t$,
+dla którego $x-x_0=b't$. Po podstawieniu
+$b'(a't+y-y_0)=0$, więc $y-y_0=-a't$.
+Jeżeli $b'=0$, z względnej pierwszości wynika $a'=\pm1$,
+zatem $x=x_0$, a $y$ jest dowolna. Wtedy
+również istnieje jedyne $t=-a'(y-y_0)$,
+dla którego $y=y_0-a't$.
+W drugą stronę, podstawiając podaną parametryzację
+otrzymujemy
+$a x+b y=a x_0+b y_0+(a b'-b a')t=c$.
+Zatem otrzymaliśmy wszystkie rozwiązania.
+\end{proof}
+
+\begin{przyklad}[Użycie algorytmu rozszerzonego]
+Rozwiążmy $84x+30y=18$. Kolejne reszty:
+$84=2\cdot30+24$, $30=24+6$, $24=4\cdot6$.
+Stąd $6=30-24=3\cdot30-84$.
+Po pomnożeniu przez $3$ mamy
+$18=(-3)84+9\cdot30$.
+Wszystkie rozwiązania to zatem
+$x=-3+5t$, $y=9-14t$, $t\in\mathbb Z$.
+Dla $84x+30y=17$ rozwiązanie nie istnieje,
+ponieważ $6\nmid17$.
+\end{przyklad}
+
+\begin{wniosek}[Jedna klasa rozwiązań po normalizacji]
+\label{tl:cor:normal-solution}
+Jeżeli $ax+by=c$ ma rozwiązanie i $b\ne0$,
+to istnieje dokładnie jedno rozwiązanie $(x_*,y_*)$
+spełniające $0\le x_*<|b|/d$,
+gdzie $d=\operatorname{NWD}(a,b)$.
+\end{wniosek}
+\begin{proof}
+Na mocy twierdzenia~\ref{tl:thm:linear-dio} zbiór
+pierwszych współrzędnych jest postaci
+$x_0+(b/d)\mathbb Z=x_0+(|b|/d)\mathbb Z$.
+Dzieląc $x_0$ przez dodatnie $|b|/d$ z resztą,
+otrzymujemy jedynego przedstawiciela $x_*$ we wskazanym
+przedziale. Ponieważ $b\ne0$, odpowiada mu dokładnie
+jedna druga współrzędna
+$y_*=(c-a x_*)/b$. Parametryzacja twierdzenia
+gwarantuje, że jest to liczba całkowita.
+\end{proof}
+Jeśli normalizujemy współrzędną drugą przy $a\ne0$,
+otrzymujemy analogiczne rozwiązanie z
+$0\le y_*<|a|/d$. Nie muszą one się pokrywać.
+
+\section{Dodatniość, ograniczenia i optymalizacja}
+
+\begin{lemat}[Przecięcie prostoliniowej rodziny z przedziałami]
+\label{tl:lem:linear-bounds}
+Niech $v_j,w_j\in\mathbb Z$, a
+$\ell_j,u_j\in\mathbb Z$ z $\ell_j\le u_j$
+dla $j=1,\ldots,s$. Zbiór całkowitych $t$
+spełniających
+\[
+ \ell_j\le v_j+w_jt\le u_j\qquad (j=1,\ldots,s)
+\]
+jest pusty lub jest przedziałem liczb całkowitych
+o końcach w $\mathbb Z\cup\{-\infty,+\infty\}$.
+Dla $w_j>0$ warunek $j$ jest równoważny
+\[
+ \left\lceil\frac{\ell_j-v_j}{w_j}\right\rceil
+ \le t\le
+ \left\lfloor\frac{u_j-v_j}{w_j}\right\rfloor.
+\]
+Dla $w_j<0$ końce otrzymujemy po zamianie $\ell_j,u_j$
+w odpowiednich licznikach. Przy $w_j=0$ warunek jest
+automatyczny, jeśli $v_j\in[\ell_j,u_j]$, a w przeciwnym
+razie nie ma żadnego rozwiązania.
+\end{lemat}
+\begin{proof}
+Dla dodatniego $w_j$ odejmujemy $v_j$ i dzielimy
+obie nierówności przez $w_j$. Ponieważ $t$ jest całkowite,
+zaokrąglenie dolnej granicy w górę, a górnej w dół
+zachowuje równoważność.
+Dla ujemnego $w_j$ znaki nierówności się odwracają,
+więc
+$\lceil(u_j-v_j)/w_j\rceil\le t\le
+\lfloor(\ell_j-v_j)/w_j\rfloor$.
+Przy zerowym $w_j$ wyrażenie $v_j+w_jt$ nie zależy od $t$.
+Przecięcie skończonej liczby takich przedziałów
+jest przedziałem o dolnym końcu równym maksimum
+dolnych końców i górnym równym minimum górnych końców.
+Jeśli dolny koniec jest większy od górnego
+lub któraś stała współrzędna narusza warunek, przecięcie
+jest puste. Jeśli żadna nierówność nie ogranicza dołu
+lub góry, stosujemy odpowiednią nieskończoność.
+\end{proof}
+Ten sam rachunek działa dla jednostronnych ograniczeń
+(np. $x\ge0$), pomijając drugą nierówność.
+
+\begin{twierdzenie}[Rozwiązania nieujemne przy dodatnich współczynnikach]
+\label{tl:thm:nonnegative}
+Niech $a,b\in\mathbb N$, $c\in\mathbb Z$,
+$d=\operatorname{NWD}(a,b)$.
+Jeśli $d\nmid c$, nie ma rozwiązań całkowitych.
+W przeciwnym przypadku weźmy rozwiązanie szczególne
+$(x_0,y_0)$ i oznaczmy $a'=a/d$, $b'=b/d$. Liczba
+rozwiązań $(x,y)\in\mathbb N_0^2$ równania $ax+by=c$ to
+\[
+ \max\left(0,\left\lfloor\frac{y_0}{a'}\right\rfloor
+             -\left\lceil\frac{-x_0}{b'}\right\rceil+1\right).
+\]
+Jeżeli wymagamy $x,y\ge1$, podstawiamy $c-a-b$ za $c$
+w formule dla rozwiązań nieujemnych.
+\end{twierdzenie}
+\begin{proof}
+Z twierdzenia~\ref{tl:thm:linear-dio}
+$x=x_0+b't$ i $y=y_0-a't$ dla $t\in\mathbb Z$.
+Ponieważ oba współczynniki $a',b'$ są dodatnie,
+warunek $x\ge0$ daje $t\ge\lceil -x_0/b'\rceil$,
+a $y\ge0$ daje $t\le\lfloor y_0/a'\rfloor$.
+Przedział całkowity jest pusty, gdy dolna granica
+przekracza górną; inaczej jego liczność jest
+górną granicą minus dolna plus jeden.
+Parametryzacja jest różnowartościowa, stąd wzór
+zlicza pary dokładnie raz.
+Przesunięcie $x=x'+1$, $y=y'+1$
+ustanawia bijekcję między rozwiązaniami dodatnimi
+i nieujemnymi równania $a x'+b y'=c-a-b$.
+\end{proof}
+
+\begin{przyklad}[Przedział parametrów]
+Dla równania $84x+30y=18$ rozwiązania całkowite
+$x=-3+5t$, $y=9-14t$ nie zawierają pary nieujemnej:
+$t\ge1$ i $t\le0$.
+Natomiast $84x+30y=420$ po podzieleniu przez $6$
+daje $14x+5y=70$. Rozwiązanie $(0,14)$
+prowadzi do parametryzacji $(5t,14-14t)$.
+Warunki nieujemności dają $0\le t\le1$,
+czyli pary $(0,14)$ i $(5,0)$.
+\end{przyklad}
+
+\begin{stwierdzenie}[Minimum i maksimum kosztu liniowego]
+Dla równania $ax+by=c$ z $a,b>0$ mającego co najmniej
+jedno rozwiązanie nieujemne, niech
+$L(x,y)=ux+vy$, $u,v\in\mathbb R$.
+Jeżeli $ub'-va'>0$, najmniejszy koszt jest osiągany
+przy najmniejszym dopuszczalnym $t$, a największy
+przy największym $t$. Gdy $ub'-va'<0$, role się odwracają;
+gdy $ub'-va'=0$, wszystkie koszty są takie same.
+\end{stwierdzenie}
+\begin{proof}
+Po podstawieniu parametryzacji do kosztu
+$L(x,y)=u x_0+v y_0+(ub'-va')t$.
+Ze względu na $a',b'>0$ zbiór dopuszczalnych
+$t$ jest niepustym skończonym przedziałem liczb
+całkowitych, jak w poprzednim twierdzeniu.
+Funkcja afiniczna jest rosnąca, malejąca lub stała
+odpowiednio do znaku współczynnika przy $t$.
+Dokładne ekstrema przyjmują więc opisane wartości.
+\end{proof}
+
+\section{Jedno równanie z wieloma niewiadomymi}
+
+\begin{twierdzenie}[Kryterium dla dowolnej liczby argumentów]
+\label{tl:thm:linear-many}
+Niech $n\ge1$, $a_1,\ldots,a_n,c\in\mathbb Z$
+i $d=\operatorname{NWD}(a_1,\ldots,a_n)$.
+Jeżeli co najmniej jeden współczynnik jest niezerowy,
+to równanie
+$\sum_{j=1}^na_jx_j=c$ ma rozwiązanie
+w liczbach całkowitych dokładnie wtedy, gdy $d\mid c$.
+Dla wszystkich współczynników zerowych rozwiązania
+istnieją jedynie przy $c=0$ i wtedy każda
+$(x_1,\ldots,x_n)\in\mathbb Z^n$ jest rozwiązaniem.
+\end{twierdzenie}
+\begin{proof}
+Każde $a_j$ jest podzielne przez $d$, więc
+każda kombinacja $\sum a_jx_j$ również.
+Jeżeli $d>0$ i $c=dk$, to na mocy
+wniosku~\ref{tl:cor:gcd-many} istnieje
+kombinacja całkowitoliczbowa $d=\sum_j a_j u_j$.
+Mnożąc ją przez $k$ dostajemy rozwiązanie
+$x_j=ku_j$ dla $1\le j\le n$.
+Przypadek zerowy redukuje się do $0=c$.
+\end{proof}
+
+Kryterium istnienia daje jedno rozwiązanie, lecz
+szukamy pełnego opisu zbioru rozwiązań.
+Do tego celu użyjmy konstrukcji z macierzy całkowitych.
+
+\begin{twierdzenie}[Jawna redukcja wiersza całkowitego]
+\label{tl:thm:row-reduction}
+Niech $a=(a_1,\ldots,a_n)\in\mathbb Z^{1\times n}$
+będzie niezerowym wierszem, $d=\operatorname{NWD}(a_1,\ldots,a_n)>0$.
+Istnieje macierz $U\in\mathbb Z^{n\times n}$ z
+$\det U=\pm1$ taka, że $aU=(d,0,\ldots,0)$.
+Można ją uzyskać przez skończone mnożenie
+macierzy obliczonych rozszerzonym algorytmem Euklidesa.
+Jeżeli $d\mid c$, wszystkie rozwiązania $ax=c$ to
+\[
+ x=U(c/d,t_2,\ldots,t_n)^\top,
+ \qquad t_2,\ldots,t_n\in\mathbb Z.
+\]
+Parametry są jednoznaczne, a kolumny $2,\ldots,n$
+macierzy $U$ tworzą bazę $\mathbb Z$-modułu
+rozwiązań równania jednorodnego.
+\end{twierdzenie}
+\begin{proof}
+Najpierw przestawiamy niezerową współrzędną na początek
+i w razie potrzeby mnożymy ją przez $-1$.
+Odpowiada to mnożeniu $a$ z prawej przez macierz
+permutacji i macierz diagonalną o przekątnej $\pm1$,
+co zachowuje całkowitość i moduł wyznacznika.
+Dla $n=1$ ta operacja już daje $(d)$.
+
+Indukcyjnie po odtworzeniu pierwszych $j-1$ współrzędnych
+jako $(e,0,\ldots,0)$ z $e>0$,
+następna współrzędna wynosi $b=a_j'$.
+Połóżmy $f=\operatorname{NWD}(e,b)>0$.
+Znajdujemy z rozszerzonego algorytmu Euklidesa
+całkowite $s,t$ takie, że $es+bt=f$.
+W dwóch współrzędnych $1,j$ stosujemy macierz
+\[
+ B=\begin{pmatrix}s&-b/f\\ t&e/f\end{pmatrix}.
+\]
+Ma ona elementy całkowite i wyznacznik
+$se/f+bt/f=1$. Bezpośrednie przemnożenie daje
+$(e,b)B=(f,0)$.
+Rozszerzamy $B$ do macierzy rozmiaru $n$ przez działanie
+identyczności na pozostałych współrzędnych.
+Wcześniejsze zera pozostają zerami.
+Po $n-1$ krokach pierwszy współczynnik jest NWD
+wszystkich początkowych współczynników, przez
+wniosek~\ref{tl:cor:gcd-many}.
+Iloczyn wszystkich macierzy kroków jest żądanym $U$.
+Każdy z czynników ma całkowitoliczbową odwrotność
+(z wzoru na odwrotność macierzy o wyznaczniku $\pm1$),
+więc $U$ wyznacza bijekcję $\mathbb Z^n\to\mathbb Z^n$.
+Podstawiając $x=Uv$ otrzymujemy $ax=dv_1=c$.
+Stąd $v_1=c/d$, a pozostałe współrzędne są dowolne,
+i parametry są jednoznaczne. Przy $c=0$ całkowite
+kombinacje kolumn $2,\ldots,n$ opisują jądro
+$\{x:ax=0\}$. Ich liniowa niezależność nad
+$\mathbb Z$ wynika z odwracalności $U$.
+\end{proof}
+
+\begin{przyklad}[Trzy niewiadome]
+Dla $(a_1,a_2,a_3)=(6,10,15)$ pierwsza redukcja
+$6\cdot2+10\cdot(-1)=2$ daje macierz
+\[
+ U_1=\begin{pmatrix}2&-5&0\\-1&3&0\\0&0&1\end{pmatrix},
+ \qquad (6,10,15)U_1=(2,0,15).
+\]
+Następnie $2\cdot(-7)+15=1$, więc
+\[
+ U_2=\begin{pmatrix}-7&0&-15\\0&1&0\\1&0&2\end{pmatrix},
+ \qquad (2,0,15)U_2=(1,0,0).
+\]
+Iloczyn
+\[
+ U=U_1U_2=
+ \begin{pmatrix}-14&-5&-30\\7&3&15\\1&0&2\end{pmatrix}
+\]
+ma wyznacznik $1$.
+Wszystkie rozwiązania $6x+10y+15z=c$ mają więc postać
+\[
+ (x,y,z)=(-14c-5u-30v,\ 7c+3u+15v,\ c+2v),
+ \quad u,v\in\mathbb Z.
+\]
+Podstawienie i jedyność parametrów wynikają
+z macierzy $U$, nie z samego wskazania rozwiązania
+szczególnego.
+\end{przyklad}
+
+\section{Układy dwóch równań z dwiema niewiadomymi}
+\begin{twierdzenie}[Nieosobliwy układ równań całkowitych]
+\label{tl:thm:cramer-integers}
+Niech wszystkie współczynniki układu
+\[
+ ax+by=e,\qquad cx+dy=f
+\]
+będą całkowite i $\Delta=ad-bc\ne0$.
+Układ ma rozwiązanie całkowite wtedy i tylko wtedy,
+gdy $\Delta\mid de-bf$ oraz $\Delta\mid af-ce$.
+Wtedy jedynym rozwiązaniem jest
+$x=(de-bf)/\Delta$, $y=(af-ce)/\Delta$.
+\end{twierdzenie}
+\begin{proof}
+Mnożąc pierwsze równanie przez $d$, a drugie przez $b$,
+i odejmując, uzyskujemy $\Delta x=de-bf$.
+Mnożąc drugie przez $a$, pierwsze przez $c$ i odejmując,
+otrzymujemy $\Delta y=af-ce$. Konieczność podzielności
+oraz jednoznaczność wynikają z $\Delta\ne0$.
+Odwrotnie, gdy obie podzielności zachodzą,
+wskazane ilorazy są całkowite. Bezpośrednio
+\[
+ a(de-bf)+b(af-ce)=\Delta e,\quad
+ c(de-bf)+d(af-ce)=\Delta f
+\]
+i dzielenie przez $\Delta$ daje oba równania.
+\end{proof}
+
+\begin{stwierdzenie}[Przypadek osobliwy]
+Przy $\Delta=0$, jeśli przynajmniej jeden wiersz
+współczynników jest niezerowy, wybierzmy go jako pierwszy
+(po ewentualnej zamianie równań).
+Układ ma rozwiązanie całkowite dokładnie wtedy, gdy
+\[
+ af=ce,\qquad bf=de,\qquad \operatorname{NWD}(a,b)\mid e.
+\]
+Wtedy wszystkie rozwiązania są rozwiązaniami pierwszego
+równania, opisanymi w twierdzeniu~\ref{tl:thm:linear-dio}.
+Jeżeli oba wiersze współczynników są zerowe, warunek
+istnienia rozwiązań to $e=f=0$.
+\end{stwierdzenie}
+\begin{proof}
+Jeżeli rozwiązanie istnieje, mamy
+$af-ce=(ad-bc)y=0$, $bf-de=(bc-ad)x=0$.
+Warunek NWD jest konieczny z pierwszego równania.
+Odwrotnie, gdy $a\ne0$, z $ad=bc$ i $af=ce$
+wynika $d=bc/a$, $f=ce/a$. Drugie równanie jest więc
+pierwszym pomnożonym przez $c/a$.
+Gdy $a=0$, mamy $b\ne0$, a z $ad-bc=0$ wynika $c=0$.
+Z $bf=de$ dostajemy $f=de/b$, więc drugie równanie
+jest pierwszym pomnożonym przez $d/b$.
+W obu przypadkach pierwsze równanie ma całkowite
+rozwiązania z kryterium NWD i każde spełnia drugie.
+Przypadek obu zerowych wierszy jest oczywisty osobno.
+\end{proof}
+
+\section{Problem Frobeniusa dla dwóch generatorów}
+
+Dla dodatnich liczb całkowitych $a,b$ rozważmy zbiór
+\[
+ S(a,b)=\{ax+by:x,y\in\mathbb N_0\}\subset\mathbb N_0.
+\]
+Pytamy, które kwoty można utworzyć przy użyciu
+nieujemnych liczb egzemplarzy dwóch nominałów.
+Kryterium dla rozwiązań całkowitych nie wystarcza,
+gdyż nie uwzględnia nieujemności.
+
+\begin{lemat}[Najmniejsze reprezentowalne liczby w poszczególnych resztach]
+\label{tl:lem:apery-two}
+Niech $a,b\in\mathbb N$ będą względnie pierwsze.
+Dla każdego $r\in\{0,\ldots,a-1\}$ istnieje jedyne
+$j\in\{0,\ldots,a-1\}$ takie, że reszta z dzielenia $bj$
+przez $a$ jest równa $r$.
+Najmniejszym elementem $S(a,b)$ o tej reszcie jest $bj$;
+pozostałe reprezentowalne liczby o tej samej reszcie
+to $bj+ka$ dla $k\in\mathbb N_0$.
+\end{lemat}
+\begin{proof}
+Dwie liczby całkowite mają taką samą resztę
+z dzielenia przez $a$ dokładnie wtedy, gdy ich różnica
+jest podzielna przez $a$. Wynika to z dzielenia z resztą.
+Jeżeli $bj_1$ i $bj_2$ mają tę samą resztę, to
+$a\mid b(j_1-j_2)$. Z lematu Euklidesa i względnej
+pierwszości wynika $a\mid j_1-j_2$.
+Ponieważ oba indeksy należą do $\{0,\ldots,a-1\}$,
+ich różnica ma moduł mniejszy od $a$, zatem jest zerowa.
+Odwzorowanie wskaźnika $j$ na resztę $bj$
+jest różnowartościowe między dwoma zbiorami
+o tej samej liczności $a$, więc jest bijekcją.
+Argument obowiązuje także dla $a=1$.
+
+Weźmy liczbę $s=ax+by\in S(a,b)$ o reszcie $r$.
+Dzieląc $y$ przez $a$, zapisujemy
+$y=qa+j'$ z $q\in\mathbb N_0$ i
+$0\le j'<a$. Wtedy
+$s=bj'+a(x+bq)$.
+Z jednoznaczności reszty indeks $j'$ musi być równy
+wybranemu $j$. Ponieważ $x+bq\ge0$, mamy $s\ge bj$.
+Odwrotnie, każda liczba $bj+ka$ z $k\ge0$
+jest reprezentowalna (bierzemy $x=k$, $y=j$)
+i ma właściwą resztę. To dowodzi charakterystyki.
+\end{proof}
+
+\begin{twierdzenie}[Wzór Frobeniusa--Sylvestera]
+\label{tl:thm:frobenius-two}
+Niech $a,b\ge2$ będą względnie pierwszymi liczbami
+naturalnymi. Największą liczbą z $\mathbb N_0$,
+której nie da się przedstawić w postaci $ax+by$
+z $x,y\in\mathbb N_0$, jest
+\[
+ g(a,b)=ab-a-b.
+\]
+Liczba wszystkich dodatnich niereprezentowalnych liczb
+wynosi $(a-1)(b-1)/2$.
+Jeżeli $a=1$ lub $b=1$, wszystkie nieujemne liczby
+są reprezentowalne; umownie w tym przypadku $g(a,b)=-1$,
+a liczba luk jest zerowa.
+\end{twierdzenie}
+\begin{proof}
+W przypadku $a,b\ge2$, dla każdego
+$j=0,\ldots,a-1$ poprzedni lemat określa najmniejszą
+reprezentowalną liczbę w danej reszcie jako $bj$.
+Jeśli niereprezentowalne liczby o tej reszcie występują,
+największa jest równa $bj-a$. Jeżeli $bj-a<0$,
+nie występuje żadna nieujemna luka w tej reszcie.
+Ponieważ $b>0$, maksimum liczb $bj-a$ to
+$b(a-1)-a=ab-a-b$. Jest nieujemne:
+$ab-a-b=(a-1)(b-1)-1$ i dla względnie pierwszych
+$a,b\ge2$ mamy $(a-1)(b-1)\ge2$.
+Jest to więc rzeczywista luka w reszcie odpowiadającej
+$j=a-1$. Każda większa liczba całkowita jest
+reprezentowalna w swojej reszcie.
+Dowodzi to pierwszego wzoru.
+
+Dla $j$ oznaczmy $bj=a q_j+r_j$ z $q_j\ge0$,
+$0\le r_j<a$. Liczby o tej reszcie i mniejsze od $bj$
+to $r_j,r_j+a,\ldots,r_j+(q_j-1)a$,
+dokładnie $q_j$ liczb (jeśli $q_j=0$, lista jest pusta).
+Z lematu $r_j$ przebiegają wszystkie liczby od $0$ do $a-1$,
+każdą raz. Zatem suma liczby luk wynosi
+\[
+ \sum_{j=0}^{a-1} q_j
+ =\frac1a\left(b\sum_{j=0}^{a-1}j-
+                     \sum_{j=0}^{a-1}r_j\right)
+ =\frac{(b-1)(a-1)}2.
+\]
+Zero nie jest luką, bo $0=a\cdot0+b\cdot0$,
+więc to liczba dodatnich niereprezentowalnych liczb.
+Gdy któryś generator wynosi jeden, wystarczy użyć
+samego tego generatora. Oba wzory mają wtedy
+wskazany umowny sens.
+\end{proof}
+
+\begin{wniosek}[Symetria luk]
+\label{tl:cor:frobenius-symmetry}
+Przy założeniach twierdzenia~\ref{tl:thm:frobenius-two}
+i $g=ab-a-b$, dla każdej liczby całkowitej $0\le n\le g$
+dokładnie jedna z liczb $n,g-n$ należy do $S(a,b)$.
+\end{wniosek}
+\begin{proof}
+Jeżeli obie liczby byłyby reprezentowalne, to ich suma
+$g$ byłaby reprezentowalna (zbiór $S(a,b)$ jest zamknięty
+na dodawanie), co przeczy definicji $g$.
+Zatem dla każdej pary co najmniej jedna jest luką.
+Na odcinku $0,1,\ldots,g$ jest dokładnie $g+1=(a-1)(b-1)$
+liczb. Liczba ta jest parzysta, gdyż względnie pierwsze
+$a,b$ nie mogą być obie parzyste; przynajmniej jedna
+z liczb $a-1,b-1$ jest parzysta.
+Wobec tego $g$ jest nieparzyste i nie ma punktu
+stałego odwzorowania $n\mapsto g-n$.
+Odcinek rozkłada się na $(g+1)/2$ rozłącznych par.
+Twierdzenie o liczbie luk daje dokładnie $(g+1)/2$ luk;
+zatem w każdej parze musi wystąpić dokładnie jedna luka.
+\end{proof}
+
+\begin{przyklad}[Nominały 4 i 7]
+Najmniejsze reprezentowalne liczby o resztach
+$0,1,2,3$ względem $4$ to odpowiednio
+$0,21,14,7$. Niereprezentowalne dodatnie liczby
+to $1,2,3,5,6,9,10,13,17$.
+Największa luka to $4\cdot7-4-7=17$,
+a ich liczba to $3\cdot6/2=9$.
+Na przykład $5$ jest luką, natomiast
+$17-5=12=3\cdot4$ jest reprezentowalne.
+\end{przyklad}
+Jeżeli $d=\operatorname{NWD}(a,b)>1$,
+każdy element $S(a,b)$ jest wielokrotnością $d$,
+więc istnieje nieskończenie wiele luk.
+Wśród wielokrotności $d$ problem sprowadza się
+do generatorów $a/d,b/d$; dokładnie te wielokrotności
+z reprezentacją znormalizowanej wartości są reprezentowalne.
+
+\section{Więcej niż dwa generatory}
+
+\begin{twierdzenie}[Skończoność luk i reprezentanci minimalni]
+\label{tl:thm:apery-many}
+Niech $a_1,\ldots,a_k\in\mathbb N$, $k\ge2$ oraz
+$\operatorname{NWD}(a_1,\ldots,a_k)=1$.
+Zbiór
+$S=\{\sum_{j=1}^k a_jx_j:x_j\in\mathbb N_0\}$
+zawiera wszystkie dostatecznie duże liczby całkowite.
+Ustalmy $m=a_1$. Dla każdej reszty
+$r\in\{0,\ldots,m-1\}$ istnieje najmniejszy element
+$w_r\in S$ o tej reszcie. Zachodzą:
+\[
+ S\cap\{r+qm:q\in\mathbb N_0\}
+      =\{w_r+qm:q\in\mathbb N_0\},
+ \qquad
+ w_r\le(m-1)\sum_{j=2}^k a_j.
+\]
+Jeśli $S\ne\mathbb N_0$, największa luka wynosi
+$\max_r w_r-m$, a liczba luk jest równa
+\[
+ \frac1m\sum_{r=0}^{m-1} w_r-\frac{m-1}2.
+\]
+Formuła na liczbę luk obowiązuje także wtedy,
+gdy $S=\mathbb N_0$.
+\end{twierdzenie}
+\begin{proof}
+Z twierdzenia~\ref{tl:thm:linear-many}, przy NWD równym
+$1$, dla każdej reszty $r$ istnieją całkowite
+$u_1,\ldots,u_k$ z $\sum_{j=1}^k a_j u_j=r$.
+Dla $j\ge2$ dzielimy $u_j$ przez $m$ z resztą:
+$u_j=mq_j+v_j$, $0\le v_j<m$.
+Liczba $s_r=\sum_{j=2}^k a_j v_j$ jest nieujemnym
+elementem $S$, a jej różnica z $r$ to
+\[
+ r-s_r=m u_1+m\sum_{j=2}^k a_j q_j,
+\]
+podzielna przez $m$. Zatem $s_r$ ma resztę $r$,
+a $s_r\le(m-1)\sum_{j=2}^k a_j$.
+Niepusty zbiór reprezentowalnych liczb o tej reszcie
+ma element najmniejszy $w_r$ z zasady dobrego uporządkowania,
+i $w_r\le s_r$.
+
+Każda liczba reprezentowalna o reszcie $r$
+jest większa lub równa $w_r$, a różnica jest
+nieujemną wielokrotnością $m$. Z kolei skoro $m=a_1\in S$,
+każda liczba $w_r+qm$, $q\ge0$, należy do $S$.
+Stąd charakterystyka. W szczególności liczby większe
+niż $\max_r w_r-m$ są reprezentowalne, gdyż dla
+niereprezentowalnej liczby o reszcie $r$ musiałaby
+zachodzić nierówność $n\le w_r-m$.
+Jeśli którakolwiek luka istnieje, maksimum
+$\max_r(w_r-m)$ jest nieujemne i jest luką w swojej
+reszcie, więc jest największą luką.
+
+Zapiszmy $w_r=r+m q_r$ z $q_r\in\mathbb N_0$.
+Dokładnie $q_r$ nieujemnych liczb o tej reszcie
+jest niereprezentowalnych, a suma wszystkich luk
+w sensie liczności to
+$\sum_r q_r=(\sum_r w_r-\sum_r r)/m$.
+Ponieważ $\sum_{r=0}^{m-1}r=m(m-1)/2$,
+otrzymujemy podaną formułę.
+\end{proof}
+Przy NWD generatorów większym od jedności nieskończenie
+wiele liczb nie ma reprezentacji, ponieważ nie są
+wielokrotnościami NWD. Twierdzenie nie podaje prostego
+zamkniętego wzoru na największą lukę dla dowolnej
+liczby generatorów, ale daje skończony sposób znalezienia
+wszystkich $w_r$.
+
+\begin{przyklad}[Trzy nominały]
+Dla generatorów $4,7,9$ minimalne reprezentowalne
+liczby w resztach $0,1,2,3$ modulo $4$ to
+$0,9,14,7$. Dla reszty $1$ kandydat $9$ jest osiągalny,
+a wcześniejsze $1,5$ są mniejsze od $7$ i nie są
+wielokrotnościami $4$.
+Dla reszty $2$ kandydat $14=2\cdot7$ jest osiągalny;
+mniejsze liczby $2,6,10$ nie są reprezentowalne:
+$2<4$, $6$ nie jest sumą $4,7,9$, a $10$ nie jest
+ani wielokrotnością $4$, ani sumą $7$ lub $9$
+z nieujemną wielokrotnością $4$. Dwie kopie
+generatorów $7,9$ są większe niż $10$.
+Dla reszty $3$ kandydat $7$ jest reprezentowalny,
+a mniejsze $3$ nie. Największa luka to $14-4=10$,
+a liczba luk wynosi
+$(0+9+14+7)/4-3/2=6$ (są to $1,2,3,5,6,10$).
+\end{przyklad}
+
+\begin{stwierdzenie}[Rekurencyjne wyznaczanie reprezentantów]
+\label{tl:prop:apery-algo}
+W warunkach poprzedniego twierdzenia wybierzmy
+$H=(m-1)\sum_{j=2}^k a_j$.
+W skończonym przedziale $[0,H]\cap\mathbb N_0$
+możemy obliczyć funkcję $I(s)$ przyjmującą wartość
+$1$ dla liczb reprezentowalnych i $0$ dla pozostałych
+za pomocą $I(0)=1$ i rekurencji
+\[
+ I(s)=\max_{j:a_j\le s} I(s-a_j)\qquad (s=1,\ldots,H),
+\]
+z maksimum pustego zbioru równym $0$.
+Pierwsze $s$ w każdej reszcie z $I(s)=1$ to $w_r$.
+Liczba operacji porównań jest $O(kH)$.
+\end{stwierdzenie}
+\begin{proof}
+Dla $s=0$ reprezentacja zerowa jest możliwa.
+Jeżeli $s>0$ jest reprezentowalne, w pewnym przedstawieniu
+co najmniej jeden współczynnik $x_j$ jest dodatni,
+więc $s\ge a_j$, a $s-a_j$ jest reprezentowalne.
+Odwrotnie, każda reprezentacja $s-a_j$ uzupełniona
+jednym egzemplarzem generatora $a_j$ daje reprezentację $s$.
+Ponieważ $a_j>0$, wszystkie argumenty rekurencji
+są ściśle mniejsze od $s$, więc obliczamy je kolejno
+od zera. Indukcja daje poprawność.
+Górna granica $w_r\le H$ została uzasadniona w twierdzeniu
+\ref{tl:thm:apery-many}. Po obliczeniu do $H$ znamy więc
+wszystkie $w_r$. W każdym kroku $s$ porównujemy
+co najwyżej $k$ wartości, co daje $O(kH)$ operacji
+na wartościach zero-jedynkowych i indeksach.
+Nie jest to automatycznie złożoność wielomianowa
+w długości binarnego zapisu generatorów, ponieważ
+liczba $H$ może rosnąć wykładniczo z tą długością.
+\end{proof}
