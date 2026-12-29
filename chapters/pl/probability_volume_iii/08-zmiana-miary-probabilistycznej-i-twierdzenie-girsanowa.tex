@@ -20,7 +20,8 @@ liczymy oczekiwania.
 
 Niech $(\Omega,\calF,(\calF_t)_{0\le t\le T},\Prob)$
 będzie filtrowaną przestrzenią probabilistyczną spełniającą
-warunki zwykłe. Jeżeli $Z_T>0$ prawie na pewno i
+warunki zwykłe; $T>0$. Jeżeli $Z_T$ jest
+$\calF_T$-mierzalną zmienną, $Z_T>0$ prawie na pewno i
 $\E_{\Prob}Z_T=1$, to możemy zdefiniować nową miarę
 $\mathbf Q$ na $\calF_T$ przez
 $\mathbf Q(A)=\E_{\Prob}[Z_T\ind A]$.
@@ -51,7 +52,16 @@ $A=\{Z_t=0\}\in\calF_t$ miało dodatnie prawdopodobieństwo,
 to $\E[Z_T\ind A]=\E[Z_t\ind A]=0$,
 co przeczyłoby dodatniości $Z_T$. Zatem mianownik
 jest dodatni prawie na pewno. Oznaczmy prawą stronę
-przez $U$. Dla każdego $A\in\calF_t$ mamy
+przez $U$ (biorąc zero na zbiorze zerowego mianownika).
+Najpierw sprawdzamy całkowalność. Z własności wieży
+dla funkcji nieujemnej i nierówności Jensena mamy
+\[
+ \E_{\mathbf Q}|U|
+ =\E_{\Prob}[Z_t|U|]
+ =\E_{\Prob}|\E_{\Prob}[Z_TY\mid\calF_t]|
+ \le\E_{\Prob}[Z_T|Y|]=\E_{\mathbf Q}|Y|<\infty.
+\]
+Dla każdego $A\in\calF_t$ mamy
 \[
 \E_{\mathbf Q}[\ind A U]
 =\E_{\Prob}[Z_T\ind A U]
@@ -62,23 +72,25 @@ przez $U$. Dla każdego $A\in\calF_t$ mamy
 W drugim przejściu użyliśmy $\calF_t$-mierzalności $U$;
 dla nieograniczonych zmiennych najpierw rozpatrujemy
 część dodatnią i ujemną albo obcięcia i granicę monotoniczną.
-Ponadto $\E_{\mathbf Q}|U|\le\E_{\mathbf Q}|Y|$.
 Jest to dokładnie definicja wartości oczekiwanej warunkowej.
 \end{proof}
 
 \section{Wykładnik stochastyczny: skąd pochodzi gęstość?}
 
 Niech $W=(W^1,\ldots,W^m)$ będzie $m$-wymiarowym
-procesem Wienera, a $\theta=(\theta_t)_{0\le t\le T}$
-procesem przewidywalnym o wartościach w $\R^m$.
-Na razie załóżmy, że istnieje deterministyczna stała
-$K<\infty$ taka, iż $\norm{\theta_t}\le K$
-dla $\dd t\otimes\Prob$-prawie wszystkich $(t,\omega)$.
+procesem Wienera względem danej filtracji, a
+$\theta=(\theta_t)_{0\le t\le T}$ przewidywalnym procesem
+o wartościach w $\R^m$. Załóżmy skończoność energii
+$\int_0^T\norm{\theta_s}^2\,\mathrm d\lambda_1(s)<\infty$
+prawie na pewno. Wówczas całka
+$\int_0^t\langle\theta_s,\dd W_s\rangle$ oznacza sumę
+$\sum_{k=1}^m\int_0^t\theta_s^k\,\dd W_s^k$,
+zdefiniowaną lokalnie w rozdziale~\ref{ch:ito-construction}.
 Definiujemy
 \[
 M_t=-\int_0^t\langle\theta_s,\dd W_s\rangle,
 \qquad
-Z_t=\exp\left(M_t-\frac12\int_0^t\norm{\theta_s}^2\,\dd s\right).
+Z_t=\exp\left(M_t-\frac12\int_0^t\norm{\theta_s}^2\,\mathrm d\lambda_1(s)\right).
 \tag{8.2}\label{eq:girsanov-density}
 \]
 Zastosowanie wzoru Itô do $e^{M_t-[M]_t/2}$
@@ -90,12 +102,22 @@ pokazuje, że
 \]
 Poprawka $-\frac12[M]_t$ jest niezbędna: bez niej
 wykładnik zwykłej całki martyngałowej ma na ogół
-niezerowy dryf.
+niezerowy dryf. Proces $Z$ jest zatem ciągłym,
+ściśle dodatnim lokalnym martyngałem. W szczególności
+jest nadmartyngałem: lokalizujemy go i stosujemy
+warunkowy lemat Fatou do nieujemnych wartości.
+Zachodzi $\E Z_t\le1$. Jeżeli $\E Z_T=1$, to średnie
+są równe $1$ we wszystkich chwilach, więc warunkowa
+nierówność nadmartyngałowa ma równe średnie po
+obu stronach i jest identycznością. Wtedy
+$Z_t=\E[Z_T\mid\calF_t]$ i proces jest martyngałem
+klasy $(D)$ na $[0,T]$. Odwrotnie, dla martyngału
+$\E Z_T=Z_0=1$.
 
-\begin{lemat}[Wykładnik ograniczonego integrandu jest martyngałem]
+\begin{lemat}[Wykładnik ograniczonej funkcji podcałkowej jest martyngałem]
 \label{lem:bounded-exponential}
 Jeśli $\theta$ jest przewidywalny i
-$\norm{\theta}\le K$ $\dd t\otimes\Prob$-prawie wszędzie,
+$\norm{\theta}\le K$ $\lambda_1^B|_{[0,T]}\otimes\Prob$-prawie wszędzie,
 to $Z$ z \eqref{eq:girsanov-density} jest ściśle dodatnim,
 ciągłym, jednostajnie całkowalnym martyngałem na $[0,T]$.
 Dla każdego $p>1$ zachodzi
@@ -113,19 +135,27 @@ Z wzoru Itô dla $Z^2$ otrzymujemy
 \[
 Z_{t\wedge\tau_n}^2
 =1-2\int_0^{t\wedge\tau_n}Z_s^2\langle\theta_s,\dd W_s\rangle
-+\int_0^{t\wedge\tau_n}Z_s^2\norm{\theta_s}^2\,\dd s.
++\int_0^{t\wedge\tau_n}Z_s^2\norm{\theta_s}^2\,\mathrm d\lambda_1(s).
 \]
-Po zatrzymaniu całka stochastyczna ma zerową średnią,
-a $\E Z_{t\wedge\tau_n}^2\le
-1+K^2\int_0^t\E Z_{s\wedge\tau_n}^2\,\dd s$.
-Gronwall daje oszacowanie jednostajne w $n$.
+Dla $n\ge2$ współczynnik stochastyczny
+$-2Z_s^2\theta_s\ind{\{s\le\tau_n\}}$
+jest ograniczony przez $2n^2K$, więc całka
+ma zerową średnią. Także $Z^{\tau_n}$ jest
+martyngałem (jego współczynnik przed zatrzymaniem
+jest ograniczony przez $nK$). Mamy zatem
+$\E Z_{t\wedge\tau_n}^2\le
+1+K^2\int_0^t\E Z_{s\wedge\tau_n}^2\,\mathrm d\lambda_1(s)$.
+Lewa średnia jest ciągła względem $t$ dzięki
+ciągłości i ograniczeniu przez $n^2$.
+Gronwall daje $\E Z_{t\wedge\tau_n}^2\le e^{K^2t}$,
+jednostajnie w $n$.
 Ponieważ ciągłe trajektorie $Z$ są ograniczone na
 $[0,T]$, mamy $\tau_n=T$ od pewnego losowego $n$;
 Fatou i oszacowanie dają $\E Z_t^2\le e^{K^2T}$.
-Rodzina zatrzymanych martyngałów $Z^{\tau_n}$
-jest zatem jednostajnie całkowalna w każdej ustalonej
-chwili (ma jednostajnie ograniczone drugie momenty).
-Przechodząc do granicy w warunkowych tożsamościach
+Rodzina zmiennych $Z_{t\wedge\tau_n}$ dla ustalonego $t$
+jest jednostajnie całkowalna już z oszacowania
+zatrzymanych drugich momentów, jednostajnego w $n$.
+Przechodząc do granicy w warunkowych identycznościach
 martyngałowych otrzymujemy $\E(Z_t\mid\calF_s)=Z_s$.
 W szczególności $\E Z_t=1$.
 
@@ -133,12 +163,12 @@ Dla dowolnego $p>1$ zapisujemy
 \[
 Z_t^p=\underbrace{\exp\left(
 -p\int_0^t\langle\theta_s,\dd W_s\rangle
--\frac{p^2}2\int_0^t\norm{\theta_s}^2\,\dd s\right)}_{Z_t^{(p)}}
-\exp\left(\frac{p(p-1)}2\int_0^t\norm{\theta_s}^2\,\dd s\right).
+-\frac{p^2}2\int_0^t\norm{\theta_s}^2\,\mathrm d\lambda_1(s)\right)}_{Z_t^{(p)}}
+\exp\left(\frac{p(p-1)}2\int_0^t\norm{\theta_s}^2\,\mathrm d\lambda_1(s)\right).
 \]
 Proces $Z^{(p)}$ jest martyngałem na mocy właśnie
-udowodnionego przypadku stosowanego do ograniczonego
-integrandu $p\theta$; stąd
+udowodnionego przypadku stosowanego do ograniczonej
+funkcji podcałkowej $p\theta$; stąd
 $\E Z_t^p\le e^{p(p-1)K^2T/2}\E Z_t^{(p)}$.
 Wreszcie proces $Z_t=\E[Z_T\mid\calF_t]$ jest
 jednostajnie całkowalny jako rodzina wartości oczekiwanych
@@ -149,101 +179,160 @@ warunkowych jednej zmiennej całkowalnej.
 Założenie ograniczoności $\theta$ jest wystarczające,
 lecz niekonieczne. W dalszej teorii używa się m.in.
 warunku Novikova
-$\E\exp(\frac12\int_0^T\norm{\theta_s}^2\,\dd s)<\infty$.
-W tej iteracji pełny dowód przeprowadzamy przy
-ograniczonym integrandzie; nie utożsamiamy lokalnej
-martyngałowości wykładnika z zachowaniem jego średniej.
+$\E\exp(\frac12\int_0^T\norm{\theta_s}^2\,\mathrm d\lambda_1(s))<\infty$.
+Poniżej udowodnimy zmianę miary przy założeniu
+normalizacji wykładnika, a ograniczoność funkcji
+podcałkowej stanowi wystarczający warunek tej
+normalizacji. Nie utożsamiamy lokalnej martyngałowości
+wykładnika z zachowaniem jego średniej; pełne
+kryteria dla bardziej ogólnych martyngałów będą
+przedmiotem dalszego rozdziału.
 \end{uwaga}
 
 \section{Twierdzenie Girsanowa z pełnym dowodem}
 
-\begin{twierdzenie}[Girsanow przy ograniczonym dryfie]
-\label{th:girsanov-bounded}
-Niech $T>0$, niech $W$ będzie $m$-wymiarowym
-procesem Wienera względem filtracji $(\calF_t)$
-spełniającej warunki zwykłe i niech $\theta$ będzie
-przewidywalnym procesem o wartościach w $\R^m$,
-$\norm{\theta_t}\le K$ dla $\dd t\otimes\Prob$-prawie
-wszystkich $(t,\omega)$. Niech $Z$ określa
-\eqref{eq:girsanov-density} i niech $\mathbf Q$ na
-$\calF_T$ będzie zadana przez $\dd\mathbf Q=Z_T\,\dd\Prob$.
-Wówczas proces
+\begin{twierdzenie}[Twierdzenie Girsanowa dla zmiany miary Wienera]
+\label{thm:rp3-08-girsanov-density}
+Niech $T>0$, $W$ będzie $m$-wymiarowym procesem Wienera
+względem zwykłej filtracji, a $\theta$ przewidywalnym
+procesem o skończonej energii trajektorii
+$\int_0^T\norm{\theta_s}^2\,\mathrm d\lambda_1(s)<\infty$
+prawie na pewno. Niech $Z$ będzie wykładnikiem
+\eqref{eq:girsanov-density} i załóżmy
+$\E_{\Prob}Z_T=1$. Określamy
+$\dd\mathbf Q=Z_T\,\dd\Prob$ na $\calF_T$.
+Wtedy
 \[
-\widetilde W_t=W_t+\int_0^t\theta_s\,\dd s,
-\qquad 0\le t\le T,
-\tag{8.5}\label{eq:shifted-wiener}
+ \widetilde W_t=W_t+\int_0^t\theta_s\,\mathrm d\lambda_1(s),
+ \qquad 0\le t\le T ,
+ \tag{8.5}\label{eq:shifted-wiener}
 \]
-jest standardowym $m$-wymiarowym procesem Wienera
-względem tej samej filtracji, ale pod miarą $\mathbf Q$.
-Ponadto $\Prob$ i $\mathbf Q$ są równoważne na
-$\calF_T$ (mają te same zbiory miary zero).
+jest standardowym procesem Wienera względem tej samej
+filtracji pod $\mathbf Q$. Miary $\Prob,\mathbf Q$
+są równoważne na $\calF_T$ i zgadzają się na $\calF_0$.
 \end{twierdzenie}
 \begin{proof}
-\emph{Krok 1: zmiana miary jest prawidłowa.}
-Z lematu \ref{lem:bounded-exponential} otrzymujemy
-$Z_T>0$ i $\E Z_T=1$. Jest więc to gęstość miary
-probabilistycznej. Ścisła dodatniość zapewnia
-równoważność miar.
+Z $\E_{\Prob}Z_T=1$ wynika, że $Z$ jest martyngałem klasy
+$(D)$, jak wykazano wcześniej. Ścisła dodatniość
+zapewnia równoważność; po ograniczeniu do $\calF_0$
+gęstość jest równa $Z_0=1$, stąd zgodność miar.
+Zwykłe warunki filtracji są zachowane: zbiory zerowe
+obu miar są te same, a prawostronna ciągłość
+filtracji nie zależy od miary.
+Cauchy--Schwarz daje skończoność
+$\int_0^T\norm{\theta_s}\,\mathrm d\lambda_1(s)$,
+więc $\widetilde W$ jest ciągły, adaptowany i zeruje się w $0$.
 
-\emph{Krok 2: warunkowa funkcja charakterystyczna.}
 Ustalmy $u\in\R^m$ i oznaczmy
-\[
-H_t=\exp\left(i\langle u,\widetilde W_t\rangle
-                    +\frac12\norm u^2t\right).
-\]
-Na mocy wzoru Itô dla rzeczywistej i urojonej
-części (albo przez bezpośredni rachunek pochodnych)
+$H_t=\exp(i\langle u,\widetilde W_t\rangle+\tfrac12\norm u^2t)$.
+Stosując wzór Itô osobno do rzeczywistej i urojonej
+części, z $[\widetilde W^i,\widetilde W^j]_t=\delta_{ij}t$
+i dryfem $\theta$, otrzymujemy
 $\dd H_t=H_t(i\langle u,\dd W_t\rangle
 +i\langle u,\theta_t\rangle\,\dd t)$.
-Ze wzoru na iloczyn i \eqref{eq:density-sde} mamy
+Wzór na iloczyn (lub wersja wielowymiarowa Itô)
+oraz \eqref{eq:density-sde} dają
 \[
-\dd(Z_tH_t)=Z_tH_t\langle iu-\theta_t,\dd W_t\rangle.
-\tag{8.6}\label{eq:girsanov-product}
+ \dd(Z_tH_t)=Z_tH_t\langle iu-\theta_t,\dd W_t\rangle .
+ \tag{8.6}\label{eq:girsanov-product}
 \]
-Wynika to z \emph{dokładnego skasowania} dwóch
-członów dryfu: $+iZ_tH_t\langle u,\theta_t\rangle\,\dd t$
+Dwa składniki dryfu,
+$+iZ_tH_t\langle u,\theta_t\rangle\,\dd t$
 i $-iZ_tH_t\langle u,\theta_t\rangle\,\dd t$
-pochodzącego z kowariacji.
+z kowariacji, dokładnie się znoszą.
+Część stochastyczna istnieje lokalnie, ponieważ
+$Z$ i $H$ są ograniczone na każdej ustalonej
+ciągłej trajektorii, a $\theta$ ma skończoną energię.
 
-\emph{Krok 3: lokalny martyngał jest prawdziwy.}
-Na $[0,T]$ moduł $H_t$ jest ograniczony przez
-$e^{\norm u^2T/2}$. Proces $Z$ ma ograniczone
-drugie momenty z \eqref{eq:z-moments}; przy
-ograniczonym $\theta$ kwadrat integrandu w
-\eqref{eq:girsanov-product} ma skończoną wartość
-oczekiwaną po scałkowaniu w czasie. Zatem $ZH$
-jest (zespolonym) kwadratowo całkowalnym martyngałem.
-Dla $s\le t$ dostajemy
+Proces $ZH$ jest zespolonym lokalnym martyngałem.
+Jego moduł jest ograniczony przez
+$e^{\norm u^2T/2}Z_t$. Dla wszystkich czasów
+zatrzymania $\tau\le T$ rodzina $Z_\tau$ jest
+jednostajnie całkowalna, bo
+$Z_\tau=\E[Z_T\mid\calF_\tau]$.
+W konsekwencji rodzina $(ZH)_\tau$ jest również
+jednostajnie całkowalna. Zatrzymując na ciągu
+czasów lokalizujących i przechodząc w identyczności
+warunkowej w $L^1$, dostajemy prawdziwy martyngał:
+$\E_{\Prob}[Z_tH_t\mid\calF_s]=Z_sH_s$.
+Własność wieży dla $Z_T$ i mierzalnego $H_t$, a potem
+lemat~\ref{lem:bayes-change} zastosowany do części
+rzeczywistej i urojonej, dają
+$\E_{\mathbf Q}[H_t\mid\calF_s]=H_s$.
+Po podzieleniu przez odpowiedni niezerowy
+$\calF_s$-mierzalny czynnik otrzymujemy
 \[
-\E_{\Prob}[Z_tH_t\mid\calF_s]=Z_sH_s.
+ \E_{\mathbf Q}[e^{i\langle u,\widetilde W_t-\widetilde W_s\rangle}
+                   \mid\calF_s]
+ =e^{-\norm u^2(t-s)/2}.
+ \tag{8.7}\label{eq:girsanov-char}
 \]
-Ponieważ $Z_t=\E_{\Prob}[Z_T\mid\calF_t]$,
-wzór Bayesa \eqref{eq:bayes-measure} zastosowany do
-$H_t$ daje $\E_{\mathbf Q}[H_t\mid\calF_s]=H_s$.
-Po podzieleniu przez niezerowy $\calF_s$-mierzalny
-czynnik $e^{\norm u^2s/2}e^{i\langle u,\widetilde W_s\rangle}$
-otrzymujemy
-\[
-\E_{\mathbf Q}[e^{i\langle u,\widetilde W_t-\widetilde W_s\rangle}
-\mid\calF_s]
-=e^{-\norm u^2(t-s)/2}.
-\tag{8.7}\label{eq:girsanov-char}
-\]
-\emph{Krok 4: identyfikacja ruchu Browna.}
-Prawa strona jest funkcją charakterystyczną rozkładu
-$\Normal(0,(t-s)I_m)$ i nie zależy od $\calF_s$.
-Jednoznaczność funkcji charakterystycznych i
-argument z klasą monotoniczną dają niezależność
-przyrostu od $\calF_s$. Proces $\widetilde W$ ma
-ciągłe trajektorie i $\widetilde W_0=0$, zatem
-spełnia definicję procesu Wienera pod $\mathbf Q$.
+
+Dla każdego $A\in\calF_s$ skończona miara
+$B\mapsto\mathbf Q(A\cap
+\{\widetilde W_t-\widetilde W_s\in B\})$
+ma zatem funkcję charakterystyczną równą
+$\mathbf Q(A)e^{-\norm u^2(t-s)/2}$ dla każdego $u$.
+Jest to funkcja charakterystyczna
+$\mathbf Q(A)\Normal(0,(t-s)I_m)$.
+Jednoznaczność funkcji charakterystycznych
+daje niezależność przyrostu od $\calF_s$ i jego
+gaussowskie prawo; nie wymaga to wspólnej wersji
+warunkowania dla nieprzeliczalnie wielu $u$.
+Wraz z ciągłością i wartością początkową dowodzi
+to żądanej własności Wienera pod $\mathbf Q$.
 \end{proof}
+
+\begin{twierdzenie}[Girsanow przy ograniczonym dryfie]
+\label{th:girsanov-bounded}
+Przy zwykłej filtracji i $m$-wymiarowym $W$ jak wyżej
+niech $\theta$ będzie przewidywalny i
+$\norm{\theta}\le K$
+$(\lambda_1^B|_{[0,T]}\otimes\Prob)$-prawie wszędzie.
+Wówczas $Z$ z \eqref{eq:girsanov-density} definiuje
+prawdopodobieństwo $\mathbf Q=Z_T\cdot\Prob$,
+a proces $\widetilde W$ z \eqref{eq:shifted-wiener}
+jest procesem Wienera pod $\mathbf Q$.
+\end{twierdzenie}
+\begin{proof}
+Ograniczenie $\theta$ zapewnia skończoną energię.
+Lemat~\ref{lem:bounded-exponential} daje
+$\E_{\Prob}Z_T=1$; stosujemy więc
+twierdzenie~\ref{thm:rp3-08-girsanov-density}.
+\end{proof}
+
+\begin{przyklad}[Nieograniczona deterministyczna funkcja zmiany miary]
+Dla rzeczywistego procesu Wienera weźmy
+$\theta_s=s^{-1/4}$ dla $0<s\le T$ i $\theta_0=0$.
+Jest to deterministyczny proces przewidywalny,
+nieograniczony w każdym otoczeniu zera, ale
+\[
+ \int_0^T\theta_s^2\,\mathrm d\lambda_1(s)
+ =2\sqrt T<\infty.
+\]
+Całka $\int_0^T\theta_s\,\dd W_s$ jest całką Wienera
+o rozkładzie $\Normal(0,2\sqrt T)$ (zgodność
+obu całek udowodniono w RP3-02). Z wzoru
+na moment wykładniczy rozkładu normalnego
+otrzymujemy $\E Z_T=e^{\sqrt T}e^{-\sqrt T}=1$.
+Twierdzenie~\ref{thm:rp3-08-girsanov-density}
+daje proces Wienera pod $\mathbf Q$:
+\[
+ \widetilde W_t=W_t+\int_0^t s^{-1/4}\,\mathrm d\lambda_1(s)
+                =W_t+\tfrac43 t^{3/4}.
+\]
+Pokazuje to, że globalna ograniczoność funkcji
+podcałkowej nie jest konieczna. Ogólne
+deterministyczne przesunięcia trajektorii
+zbadamy dokładniej w rozdziale o twierdzeniu
+Camerona--Martina.
+\end{przyklad}
 
 \begin{uwaga}[Jak odczytywać znak?]
 W naszej konwencji wykładnik gęstości zawiera
 $-\int_0^T\langle\theta_s,\dd W_s\rangle$,
 a nowy ruch Browna ma postać
-$\widetilde W_t=W_t+\int_0^t\theta_s\,\dd s$.
+$\widetilde W_t=W_t+\int_0^t\theta_s\,\mathrm d\lambda_1(s)$.
 Spotyka się także przeciwną konwencję, w której
 w wykładniku stoi znak dodatni. Wtedy znak przed
 dryfem w nowym procesie Wienera również się zmienia.
@@ -274,100 +363,127 @@ a nie wartości $W_t(\omega)$:
 
 \begin{wniosek}[Transformacja dryfu w SDE]
 \label{cor:girsanov-sde}
-Załóżmy warunki twierdzenia \ref{th:girsanov-bounded}
+Załóżmy warunki twierdzenia~\ref{thm:rp3-08-girsanov-density}
+(w szczególności mogą zachodzić warunki wersji ograniczonej)
 i niech proces $X$ spełnia pod $\Prob$, dla
 $t\in[0,T]$, równanie
 \[
-X_t=X_0+\int_0^tb_s\,\dd s+\int_0^t\sigma_s\,\dd W_s,
+X_t=X_0+\int_0^tb_s\,\mathrm d\lambda_1(s)+\int_0^t\sigma_s\,\dd W_s,
 \]
-gdzie $b$ jest progresywnie mierzalny,
-$\int_0^T\norm{b_s}\,\dd s<\infty$ prawie na pewno,
-a $\sigma$ jest przewidywalny i
-$\int_0^T\norm{\sigma_s}_{\mathrm F}^2\,\dd s<\infty$
+gdzie $X_0$ jest $\calF_0$-mierzalny o wartościach w $\R^d$,
+$b$ jest progresywnie mierzalnym procesem $\R^d$-wartościowym,
+$\int_0^T\norm{b_s}\,\mathrm d\lambda_1(s)<\infty$ prawie na pewno,
+a $\sigma$ jest przewidywalnym procesem o wartościach
+w $\R^{d\times m}$ i
+$\int_0^T\norm{\sigma_s}_{\mathrm F}^2\,\mathrm d\lambda_1(s)<\infty$
 prawie na pewno. Wtedy pod $\mathbf Q$ ten sam proces $X$
 spełnia
 \[
-X_t=X_0+\int_0^t(b_s-\sigma_s\theta_s)\,\dd s
+X_t=X_0+\int_0^t(b_s-\sigma_s\theta_s)\,\mathrm d\lambda_1(s)
         +\int_0^t\sigma_s\,\dd\widetilde W_s.
 \tag{8.8}\label{eq:girsanov-sde}
 \]
 \end{wniosek}
 \begin{proof}
-Tożsamość dla prostych procesów przewidywalnych wynika
-z $W_t=\widetilde W_t-\int_0^t\theta_s\,\dd s$
-po zastosowaniu liniowości sum całkowych.
-Dla ogólnego $\sigma$ wprowadźmy czasy
-$\tau_n=\inf\{t:\int_0^t\norm{\sigma_s}_{\mathrm F}^2\,\dd s\ge n\}\wedge T$.
-Na przedziale zatrzymanym proces $\sigma$ należy do
-$L^2(\dd t\otimes\Prob)$; ponadto zmiana miary może
-pozbawić nas globalnego $L^2(\mathbf Q)$, ale przez
-zatrzymanie dodatkowo w chwilach, gdy $Z$ lub $1/Z$
-opuszczają przedział $[1/n,n]$, otrzymujemy równoważne
-normy $L^2$ na zatrzymanym przedziale.
-Przybliżając $\sigma$ prostymi procesami w obu normach,
-otrzymujemy tożsamość całek najpierw lokalnie, a następnie
-na całym $[0,T]$, dzięki wyczerpaniu przedziału przez
-czasy lokalizujące. Ponieważ $\theta$ jest ograniczony,
-całka $\int_0^t\sigma_s\theta_s\,\dd s$ jest określona
-na mocy nierówności Cauchy'ego--Schwarza.
+Równoważność miar zapewnia te same własności
+trajektoryjne i tę samą mierzalność przewidywalną.
+Dla prostych procesów przewidywalnych, których
+współczynniki są skończone (nie wymagamy ich $L^2$
+w obu miarach), identyczność
+\[
+ \int_0^t\sigma_s\,\dd W_s
+ =\int_0^t\sigma_s\,\dd\widetilde W_s
+        -\int_0^t\sigma_s\theta_s\,\mathrm d\lambda_1(s)
+\]
+wynika z dokładnej postaci skończonych sum lokalnych
+z RP3-02 i z \eqref{eq:shifted-wiener}. Całki po obu
+stronach względem procesów Wienera są zdefiniowane
+odpowiednio pod $\Prob$ i $\mathbf Q$.
+
+Dla ogólnego $\sigma$ zatrzymajmy jego skumulowaną
+energię przy osiągnięciu poziomu $n$, w chwili $\tau_n$,
+uciętej w $T$. Proces zatrzymany
+$\sigma\ind{(0,\tau_n]}$ ma energię nie większą niż $n$,
+więc jest w produktowym $L^2$ pod $\Prob$.
+Z gęstości prostych procesów przewidywalnych
+wybieramy prosty $H^n$ taki, że
+\[
+ \E_{\Prob}\int_0^T
+ \norm{H_s^n-\sigma_s\ind{(0,\tau_n]}(s)}_{\mathrm F}^2
+ \,\mathrm d\lambda_1(s)<1/n.
+\]
+Czasy $\tau_n$ są ostatecznie równe $T$ prawie na pewno.
+Stąd skumulowana energia błędu
+$E_n=\int_0^T\norm{H_s^n-\sigma_s}_{\mathrm F}^2\,
+\mathrm d\lambda_1(s)$ dąży do zera
+według prawdopodobieństwa pod $\Prob$.
+Z równoważności obu skończonych miar wynika
+zbieżność według prawdopodobieństwa także pod $\mathbf Q$:
+dla zdarzeń $E$ o $\Prob(E)\to0$ mamy
+$\mathbf Q(E)=\E_{\Prob}[Z_T\ind E]\to0$
+z całkowalności gęstości i absolutnej ciągłości całki.
+Odwrotnie stosujemy gęstość odwrotną.
+
+Każdy z prostych $H^n$ ma skończoną energię
+prawie na pewno pod obiema miarami.
+Twierdzenie~\ref{thm:rp3-02-local-bracket-ucp}
+zastosowane w odpowiedniej mierze i do odpowiedniego
+procesu Wienera daje zbieżność ucp obu całek
+do całek z $\sigma$. Obie zbieżności zachodzą
+również pod $\mathbf Q$ z równoważności miar.
+Dla zwykłej całki Cauchy--Schwarz daje
+\[
+ \sup_{t\le T}\left\|
+ \int_0^t(H_s^n-\sigma_s)\theta_s\,\mathrm d\lambda_1(s)
+ \right\|
+ \le E_n^{1/2}
+      \left(\int_0^T\norm{\theta_s}^2\,\mathrm d\lambda_1(s)\right)^{1/2}
+ \longrightarrow0
+\]
+według prawdopodobieństwa pod $\mathbf Q$, gdyż
+drugi czynnik jest skończony prawie na pewno.
+Jednoznaczność granicy w prawdopodobieństwie
+w normie supremum przenosi identyczność dla prostych
+na ogólną funkcję $\sigma$, jednocześnie dla wszystkich
+chwil. Ten sam argument Cauchy'ego--Schwarza zapewnia
+trajektoryjną całkowalność dryfu $\sigma\theta$.
+Podstawiając do wyjściowego równania $X$,
+otrzymujemy \eqref{eq:girsanov-sde}.
 \end{proof}
 
-
-\begin{uwaga}[Dokładne znaczenie lokalizacji przy zmianie miary]
-W dowodzie wniosku \ref{cor:girsanov-sde} trzeba zachować
-równoważność norm pod dwiema miarami, ale tylko na
-zatrzymanych przedziałach. Dla ustalonego $n$ wybieramy
-$\rho_n=\inf\{t\le T:Z_t\notin[1/n,n]\}\wedge T$.
-Dla $n\ge2$ ciągłość i $Z_0=1$ zapewniają
-$1/n\le Z_{\rho_n}\le n$ (przy pierwszym
-opuszczeniu przedziału osiągamy jego brzeg).
-Proces $Z$ jest ciągły i ściśle dodatni; na zbiorze
-pełnej miary mamy
-$\inf_{t\le T}Z_t>0$ i $\sup_{t\le T}Z_t<\infty$,
-a zatem $\rho_n=T$ od pewnego losowego $n$.
-Jeśli $H$ jest przewidywalny i zeruje się po $\rho_n$,
-to na $\calF_{\rho_n}$ zachodzi
-$\dd\mathbf Q=Z_{\rho_n}\,\dd\Prob$, skąd
-\[
-  \frac1n\E_{\Prob}\int_0^{\rho_n}|H_s|^2\,\dd s
- \le \E_{\mathbf Q}\int_0^{\rho_n}|H_s|^2\,\dd s
- \le n\E_{\Prob}\int_0^{\rho_n}|H_s|^2\,\dd s.
-\]
-Istotne jest zastosowanie gęstości \emph{zatrzymanej}
-$Z_{\rho_n}=\E[Z_T\mid\calF_{\rho_n}]$,
-a nie gęstości końcowej $Z_T$ bez kontroli.
-Przyjmijmy $\gamma_n=\tau_n\wedge\rho_n$, gdzie
-$\tau_n$ jest czasem z dowodu Wniosku~\ref{cor:girsanov-sde}.
-Proces $\sigma\ind{[0,\gamma_n]}$ ma kwadratową
-całkę w czasie nie większą niż $n$.
-Wybieramy proste procesy przewidywalne $H^{(j)}$
-zbiegające do tego procesu w $L^2(\dd t\otimes\Prob)$,
-a następnie zatrzymujemy je w $\gamma_n$.
-Zatrzymane procesy proste całkujemy przez zatrzymanie
-odpowiednich sum Itô; tożsamość dla nich wynika
-z równości przyrostów zatrzymanych procesów.
-Błąd po zatrzymaniu ma kwadratową całkę
-$\calF_{\rho_n}$-mierzalną, więc powyższe oszacowanie
-daje także zbieżność w $L^2(\dd t\otimes\mathbf Q)$.
-Izometrie Itô pod odpowiednimi miarami dają
-zbieżność całek stochastycznych w $L^2$.
-Ponadto dla różnicy integrandów $D$ po zatrzymaniu
-\[
- \left\|\int_0^t D_s\theta_s\,\dd s\right\|^2
- \le K^2T\int_0^T\norm{D_s}_{\mathrm F}^2\,\dd s.
-\]
-Także składnik dryfu zbiega więc w $L^2$.
-Zbieżność w prawdopodobieństwie pod jedną z dwóch
-równoważnych miar implikuje zbieżność pod drugą
-(z bezwzględnej ciągłości skończonych miar).
-Możemy zatem przejść do granicy w tej samej
-tożsamości pod $\mathbf Q$.
-Równości dla ustalonego $t$ rozszerzamy na wszystkie
-$t$ przez przeliczalny zbiór gęsty i ciągłość procesów.
-Czasy $\gamma_n$ wyczerpują $[0,T]$ prawie na pewno
-pod obiema miarami. To uzasadnia podstawienie
-$\dd W_t=\dd\widetilde W_t-\theta_t\,\dd t$.
+\begin{uwaga}[Zmiana miary a całkowalność]
+Równoważność miar nie zachowuje na ogół kwadratowej
+całkowalności zmiennych. W powyższym dowodzie
+nie postulowaliśmy wspólnej zbieżności w normach
+$L^2(\Prob)$ i $L^2(\mathbf Q)$. Zbieżność energii
+trajektorii według prawdopodobieństwa wystarcza
+dzięki lokalnej konstrukcji całki Itô.
 \end{uwaga}
+
+\begin{wniosek}[Odwrotna gęstość]
+Pod $\mathbf Q$ proces $1/Z_t$ jest martyngałem
+klasy $(D)$ oraz
+\[
+ \frac1{Z_t}=\exp\left(
+   \int_0^t\langle\theta_s,\dd\widetilde W_s\rangle
+   -\tfrac12\int_0^t\norm{\theta_s}^2\,\mathrm d\lambda_1(s)
+                 \right).
+\]
+\end{wniosek}
+\begin{proof}
+Gęstość $\Prob$ względem $\mathbf Q$ na $\calF_T$
+to $1/Z_T$, która ma pod $\mathbf Q$ średnią $1$.
+Z wzoru Bayesa
+$\E_{\mathbf Q}[1/Z_T\mid\calF_t]=1/Z_t$.
+Wynika stąd własność klasy $(D)$.
+Stosując poprzedni dowód zmiany całkownika do
+$\sigma=\theta$ (w zapisie skalarnym jako wektor wierszowy),
+mamy
+$\int_0^t\langle\theta_s,\dd W_s\rangle
+=\int_0^t\langle\theta_s,\dd\widetilde W_s\rangle
+-\int_0^t\norm{\theta_s}^2\,\mathrm d\lambda_1(s)$.
+Wstawiając do wykładnika $1/Z_t$, dostajemy tezę.
+\end{proof}
 
 \begin{uwaga}[Co pozostaje niezmienione?]
 Równoważna zmiana miary nie zmienia własności
@@ -390,7 +506,7 @@ Niech $W$ będzie jednowymiarowym procesem Wienera
 na $[0,\infty)$ względem filtracji spełniającej
 warunki zwykłe, $c\in\R\setminus\{0\}$ i $T>0$.
 Oznaczmy przez $P_T$ prawo procesu $W$ na
-$C([0,T];\R)$ z borelowską $\sigma$-algebrą,
+$C([0,T];\R)$ z borelowską $\sigma$-ciałem,
 a przez $P_T^c$ prawo procesu $(W_t+ct)_{0\le t\le T}$.
 Wykażemy, że
 \[
@@ -412,7 +528,7 @@ otrzymujemy
 \]
 Gęstość jest wszędzie dodatnia, więc prawa są
 równoważne. Znak w wykładniku dotyczy tutaj prawa
-\emph{z dryfem względem prawa bez dryfu}; w zadaniu
+\emph{z dryfem względem prawa bez dryfu}; w przykładzie
 o usuwaniu dryfu użyjemy znaku przeciwnego. Nie istnieje jednak
 jedna gęstość na całym nieskończonym horyzoncie,
 która czyniłaby te prawa równoważnymi na
@@ -458,16 +574,16 @@ na pewno do zera dawałaby zbieżność w $L^1$
 i sprzeczną z normalizacją granicę średnich.
 \end{przyklad}
 
-\section{Zadania rozwiązane i kontrprzykłady intuicyjne}
+\section{Przykłady rachunkowe i kontrprzykłady}
 
-\begin{zadanie}[Ruch Browna z dryfem jako ruch Browna pod nową miarą]
+\begin{przyklad}[Ruch Browna z dryfem jako ruch Browna pod nową miarą]
 Niech $W$ będzie jednowymiarowym procesem Wienera
 pod $\Prob$ względem filtracji spełniającej warunki zwykłe,
-$T>0$, $c,a\in\R$ i $X_t=W_t+ct$ na $[0,T]$. Skonstruować miarę,
-pod którą $X$ jest ruchem Browna, i porównać
+$T>0$, $c,a\in\R$ i $X_t=W_t+ct$ na $[0,T]$. Skonstruujemy miarę,
+pod którą $X$ jest ruchem Browna, i porównamy
 prawdopodobieństwo zdarzenia $\{X_T>a\}$.
 
-\emph{Rozwiązanie.} Wybieramy $\theta_t=c$ i
+\emph{Obliczenia.} Wybieramy $\theta_t=c$ i
 \[
 Z_T=\exp(-cW_T-\tfrac12c^2T),\qquad
 \dd\mathbf Q=Z_T\,\dd\Prob.
@@ -500,9 +616,9 @@ Dla $c\ne0$ są to zatem różne liczby mimo tego, że $X_t(\omega)$
 jest dosłownie tą samą funkcją na obu przestrzeniach
 probabilistycznych. Na tym polega zmiana miary, a nie
 „usunięcie dryfu z trajektorii”.
-\end{zadanie}
+\end{przyklad}
 
-\begin{zadanie}[Usuwanie ograniczonego dryfu przez zmianę miary]
+\begin{przyklad}[Usuwanie ograniczonego dryfu przez zmianę miary]
 Na filtrowanej przestrzeni z warunkami zwykłymi
 niech $W$ będzie jednowymiarowym procesem Wienera,
 $T>0$ i $x\in\R$. Niech $b:\R\to\R$ będzie
@@ -510,21 +626,21 @@ ograniczoną funkcją Lipschitzowską, $\sigma_0>0$
 i niech $X$ będzie ciągłym adaptowanym rozwiązaniem
 na $[0,T]$, które spełnia
 $\dd X_t=b(X_t)\,\dd t+\sigma_0\,\dd W_t$, $X_0=x$.
-Znaleźć miarę $\mathbf Q$, pod którą $X_t-x$
+Wyznaczymy miarę $\mathbf Q$, pod którą $X_t-x$
 jest ruchem Browna przeskalowanym przez $\sigma_0$.
 
-\emph{Rozwiązanie.} Chcemy, aby dryf w
+\emph{Obliczenia.} Chcemy, aby dryf w
 \eqref{eq:girsanov-sde} zniknął, więc ustawiamy
 $\theta_t=b(X_t)/\sigma_0$.
 Proces $\theta$ jest ciągły i adaptowany,
 ponieważ $b$ jest ciągła, a $X$ ciągły i adaptowany;
 jest więc przewidywalny.
 Ponadto $|\theta_t|\le\sup_{y\in\R}|b(y)|/\sigma_0=:K$.
-W szczególności $\int_0^T|\theta_t|^2\,\dd t\le K^2T$.
+W szczególności $\int_0^T|\theta_t|^2\,\mathrm d\lambda_1(t)\le K^2T$.
 Definiujemy jawnie
 \[
  Z_T=\exp\left(-\frac1{\sigma_0}\int_0^T b(X_s)\,\dd W_s
- -\frac1{2\sigma_0^2}\int_0^T b(X_s)^2\,\dd s\right).
+ -\frac1{2\sigma_0^2}\int_0^T b(X_s)^2\,\mathrm d\lambda_1(s)\right).
 \]
 Lemat~\ref{lem:bounded-exponential} daje dodatniość
 i normalizację gęstości, więc $\mathbf Q=Z_T\cdot\Prob$
@@ -533,7 +649,7 @@ W warunkach Wniosku~\ref{cor:girsanov-sde} całka
 z modułu dryfu nie przekracza $T\sup|b|$,
 a całka z kwadratu współczynnika dyfuzji wynosi
 $T\sigma_0^2<\infty$. Wówczas
-$\widetilde W_t=W_t+\int_0^t\theta_s\,\dd s$
+$\widetilde W_t=W_t+\int_0^t\theta_s\,\mathrm d\lambda_1(s)$
 jest procesem Wienera pod $\mathbf Q$, a
 $\dd X_t=(b(X_t)-\sigma_0\theta_t)\,\dd t
 +\sigma_0\,\dd\widetilde W_t=\sigma_0\,\dd\widetilde W_t$.
@@ -545,20 +661,20 @@ To uzasadnia dokładnie żądaną własność procesu.
 Jeśli dryf $b$ nie byłby ograniczony,
 nie moglibyśmy bez dalszego sprawdzenia zastosować
 udowodnionej wersji twierdzenia.
-\end{zadanie}
+\end{przyklad}
 
-\begin{zadanie}[Wartość oczekiwana pod inną miarą]
+\begin{przyklad}[Wartość oczekiwana pod inną miarą]
 Niech $W$ będzie jednowymiarowym procesem Wienera,
 względem filtracji spełniającej warunki zwykłe,
 $T>0$, a $\mathbf Q=Z_T\cdot\Prob$ będzie określona
 przez $Z_T=e^{-cW_T-c^2T/2}$, gdzie $c\in\R$.
-Stały integrand $\theta_t=c$ spełnia warunki
+Stała funkcja podcałkowa $\theta_t=c$ spełnia warunki
 Lematu~\ref{lem:bounded-exponential}, więc $Z_T$
 jest dodatni i ma średnią $1$.
-Obliczyć $\E_{\mathbf Q}W_T$ i sprawdzić wynik
+Obliczymy $\E_{\mathbf Q}W_T$ i sprawdzimy wynik
 dwiema metodami.
 
-\emph{Rozwiązanie.} Ponieważ $\widetilde W_t=W_t+ct$
+\emph{Obliczenia.} Ponieważ $\widetilde W_t=W_t+ct$
 jest ruchem Browna pod $\mathbf Q$,
 $\E_{\mathbf Q}W_T=-cT$.
 Z drugiej strony
@@ -575,7 +691,7 @@ a więc
 \]
 Różniczkowanie pod znakiem całki jest dozwolone:
 dla ustalonego $u_0$ i $|u-u_0|\le1$ moduł
-pochodnej integrandu jest nie większy niż
+pochodnej funkcji podcałkowej jest nie większy niż
 $|x|e^{(|u_0|+1)|x|}\varphi_T(x)$.
 Funkcja ta jest całkowalna, gdyż dla
 $A=|u_0|+1$ nierówność
@@ -588,9 +704,9 @@ Po podstawieniu $u=-c$ otrzymujemy
 $(-cT)e^{c^2T/2}e^{-c^2T/2}=-cT$.
 Dwie metody dają ten sam wynik, a druga pokazuje
 jak w praktyce wykorzystuje się gęstość Radona--Nikodyma.
-\end{zadanie}
+\end{przyklad}
 
-\begin{przyklad}[Dlaczego integrand zmiany miary musi być przewidywalny?]
+\begin{przyklad}[Dlaczego funkcja podcałkowa przy zmianie miary musi być przewidywalna?]
 Niech $W$ będzie jednowymiarowym procesem Wienera
 względem naturalnej filtracji uzupełnionej
 i prawostronnie ciągłej. Ustalmy $T>0$.
@@ -603,7 +719,7 @@ Proces jest wspólnie mierzalny: ciągłość trajektorii
 zapewnia wspólną mierzalność $(t,\omega)\mapsto W_t(\omega)$,
 a wskaźnik dodatniości jest borelowski.
 Ponadto $|\theta_t|\le1$, więc
-$\int_0^T|\theta_t|^2\,\dd t\le T$.
+$\int_0^T|\theta_t|^2\,\mathrm d\lambda_1(t)\le T$.
 Te warunki nie wystarczają jednak do zdefiniowania
 całki Itô w używanej tutaj konstrukcji.
 
@@ -626,7 +742,7 @@ przewidywalny.
 
 Nie da się również naprawić problemu przez zastąpienie
 $\theta$ procesem przewidywalnym $H$ równym mu
-$\dd t\otimes\Prob$-prawie wszędzie.
+$\lambda_1^B|_{[0,T]}\otimes\Prob$-prawie wszędzie.
 Z twierdzenia Fubiniego wynikałoby, że dla prawie
 każdego $t<T$ mamy $H_t=\theta_t$ $\Prob$-prawie
 na pewno. Zmienna $H_t$ jest $\calF_t$-mierzalna,
@@ -637,9 +753,9 @@ $\int_0^T\theta_t\,\dd W_t$ nie jest określona
 w standardowej przestrzeni całkowania Itô,
 mimo ograniczoności $\theta$.
 Można nawet obliczyć odległość od przestrzeni
-przewidywalnych integrandów kwadratowo całkowalnych.
+przewidywalnych funkcji podcałkowych kwadratowo całkowalnych.
 Dla rzeczywistego przewidywalnego $H$ należącego
-do $L^2(\dd t\otimes\Prob)$, dla prawie każdego $t<T$,
+do $L^2(\lambda_1^B|_{[0,T]}\otimes\Prob)$, dla prawie każdego $t<T$,
 \[
  \E_{\Prob}[(\theta_t-H_t)^2\mid\calF_t]
  =\tfrac12-H_t+H_t^2
@@ -649,13 +765,13 @@ Użyliśmy $\theta_t^2=\theta_t$ i warunkowej
 średniej $1/2$. Po scałkowaniu i wzięciu oczekiwania
 (Tonelli) dostajemy
 \[
- \E_{\Prob}\int_0^T|\theta_t-H_t|^2\,\dd t
- =\frac T4+\E_{\Prob}\int_0^T|H_t-\tfrac12|^2\,\dd t.
+ \E_{\Prob}\int_0^T|\theta_t-H_t|^2\,\mathrm d\lambda_1(t)
+ =\frac T4+\E_{\Prob}\int_0^T|H_t-\tfrac12|^2\,\mathrm d\lambda_1(t).
 \]
 Minimum wynosi $T/4$ i jest osiągane dla
 stałego procesu $H_t=1/2$.
 Proces antycypujący nie może więc być nawet granicą
-w tej normie przewidywalnych integrandów.
+w tej normie przewidywalnych funkcji podcałkowych.
 Samo formalne wystąpienie przyszłej zmiennej
 nie przesądza o braku przewidywalności:
 na przykład proces $W_T-W_T+W_t=W_t$ jest
@@ -664,23 +780,29 @@ względem filtracji, a nie postać zapisu.
 \end{przyklad}
 
 \begin{center}
+\begin{minipage}{0.95\linewidth}
+\centering
 \begin{tikzpicture}[>=Latex,node distance=8mm]
 \node[draw,rounded corners,fill=blue!6,minimum width=35mm,align=center] (p)
 {$\Prob$\\$W$ jest procesem Wienera};
 \node[draw,rounded corners,fill=orange!8,minimum width=36mm,align=center,right=18mm of p] (q)
-{$\mathbf Q=Z_T\cdot\Prob$\\$\widetilde W_t=W_t+\int_0^t\theta_s\,\dd s$\\jest procesem Wienera};
+{$\mathbf Q=Z_T\cdot\Prob$\\$\widetilde W_t=W_t+\int_0^t\theta_s\,\mathrm d\lambda_1(s)$\\jest procesem Wienera};
 \draw[->,very thick] (p)--node[above,align=center,scale=.85]
 {ważenie trajektorii\\przez $Z_T$}(q);
 \end{tikzpicture}
 \par\smallskip\small Zmiana miary przekształca prawo szumu, nie jego realizacje.
+\end{minipage}
 \end{center}
 
 \section{Co dalej?}
-Udowodniona wersja twierdzenia Girsanowa ma przejrzysty
-zakres: ograniczony przewidywalny dryf, skończony horyzont,
-ciągły szum Wienera. Wersje z integrandami nieograniczonymi,
-warunkami Novikova i Kazamakiego oraz z miarami losowymi
-skoków wymagają odrębnych twierdzeń.
+Udowodniona wersja twierdzenia Girsanowa obejmuje
+przewidywalną funkcję podcałkową o skończonej energii
+na skończonym horyzoncie, pod warunkiem że wykładnik
+jest prawdziwym martyngałem. Udowodniliśmy,
+że ograniczoność funkcji podcałkowej to warunek
+wystarczający. Dokładne kryteria Novikova i Kazamakiego
+oraz zmiana miary dla ogólnych lokalnych martyngałów
+i procesów ze skokami będą przedmiotem dalszej części tomu.
 W kolejnych rozdziałach wrócimy do zmiany miary przy
 rozważaniu przestrzeni trajektorii i twierdzenia
 Camerona--Martina, a później przy procesach Lévy'ego
