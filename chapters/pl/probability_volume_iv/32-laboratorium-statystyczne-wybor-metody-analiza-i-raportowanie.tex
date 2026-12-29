@@ -72,11 +72,90 @@ Obserwacje nierandomizowane, efekt działania & Standaryzacja, IPW/AIPW, DiD & W
 Platforma wylosowała jeden z dwóch wariantów interfejsu dla każdego z $5000$ użytkowników. Interesuje nas, czy nowy wariant zwiększa prawdopodobieństwo dokonania zakupu w ciągu ustalonego okna obserwacji. Jednostką randomizacji i analizy jest \emph{użytkownik}, nie odsłona strony. Głównym parametrem jest różnica prawdopodobieństw konwersji $\Delta=p_1-p_0$, a nie iloraz szans z regresji logistycznej. Przed rozpoczęciem eksperymentu ustalamy też minimalną praktycznie istotną poprawę, np. $\Delta_\star=0{,}01$; sam fakt otrzymania $p<0{,}05$ nie dowodzi przekroczenia tego progu.
 \end{przyklad}
 
-Dla dwóch niezależnych prób Bernoulliego o licznościach $n_0,n_1$, przy $0<p_0,p_1<1$, niech $K_a$ oznacza liczbę zakupów i $\widehat p_a=K_a/n_a$. Przy niezależności jednostek oraz rosnących $n_a$, dwuwymiarowe centralne twierdzenie graniczne i twierdzenie Slutsky'ego prowadzą do przybliżenia
+\begin{stwierdzenie}[Błąd standardowy różnicy konwersji]
+Dla dwóch niezależnych prób Bernoulliego o licznościach
+$n_0,n_1\to\infty$, ze stałymi $0<p_0,p_1<1$,
+niech $\widehat p_a=K_a/n_a$, gdzie $K_a$ oznacza liczbę
+sukcesów w grupie $a$. Wtedy
 \[
-\frac{(\widehat p_1-\widehat p_0)-(p_1-p_0)}{\sqrt{\widehat p_1(1-\widehat p_1)/n_1+\widehat p_0(1-\widehat p_0)/n_0}}\ \overset{d}{\longrightarrow}\ \Normal(0,1).
+ \frac{(\widehat p_1-\widehat p_0)-(p_1-p_0)}
+ {\sqrt{\widehat p_1(1-\widehat p_1)/n_1+
+               \widehat p_0(1-\widehat p_0)/n_0}}
+ \Rightarrow\Normal(0,1).
 \]
-Gdy konwersji jest bardzo mało, gdy $\widehat p_a$ leży na brzegu $\{0,1\}$ albo gdy jednostki są zależne, powyższa normalizacja nie uzasadnia stosowania naiwnego przedziału Walda. Warto wówczas rozważyć dokładniejsze metody dla danych binarnych albo procedury uwzględniające zależność.
+Na zdarzeniu zerowego mianownika można przypisać
+statystyce dowolną stałą; jego prawdopodobieństwo
+dąży do zera.
+\end{stwierdzenie}
+\begin{proof}
+Niech $v_a=p_a(1-p_a)>0$,
+$V=v_1/n_1+v_0/n_0$.
+Z CTG niezależne zmienne
+$Z_a=\sqrt{n_a/v_a}(\widehat p_a-p_a)$
+zbiegają łącznie do dwóch niezależnych standardowych
+normalnych. Licznik podzielony przez $\sqrt V$
+jest równy $b_1Z_1-b_0Z_0$, gdzie
+$b_a=\sqrt{v_a/(n_a V)}$, $b_0^2+b_1^2=1$.
+Każdy podciąg ma dalszy podciąg, na którym wektor
+$(b_0,b_1)$ jest zbieżny do jednostkowego wektora.
+Wtedy granica kombinacji jest standardowym
+normalnym, niezależnie od limitu wag; zbieżność
+zachodzi więc dla całego ciągu.
+Z prawa wielkich liczb $\widehat v_a=
+\widehat p_a(1-\widehat p_a)\to v_a$ w prawdopodobieństwie.
+Wobec tego
+$|\widehat V/V-1|\le\max_a|\widehat v_a/v_a-1|
+\to0$; to także dowodzi, że prawdopodobieństwo
+zerowego mianownika zanika. Slutsky daje tezę.
+\end{proof}
+Gdy konwersji jest bardzo mało albo gdy jednostki
+są zależne, ten wynik ze stałymi $p_a$ nie uzasadnia
+bezwarunkowego stosowania przybliżenia Walda.
+Warto rozważyć dokładniejsze metody dla danych
+binarnych albo procedury uwzględniające zależność.
+
+\begin{stwierdzenie}[Próg praktyczny i równoważność]
+Niech $\theta$ będzie efektem na skali wyniku, a
+$\widehat\theta\sim\Normal(\theta,s^2)$ z $s>0$
+znanym. Dla $0<\alpha<1/2$ i progu $\delta$
+test hipotezy $H_0:\theta\le\delta$ odrzucający,
+gdy $\widehat\theta-z_{1-\alpha}s>\delta$, ma poziom
+dokładnie $\alpha$ (osiągnięty na brzegu).
+Dla ustalonej tolerancji $\delta>0$ test równoważności
+$H_0:\theta\le-\delta$ lub $\theta\ge\delta$,
+odrzucający wtedy i tylko wtedy, gdy przedział
+\[
+ [\widehat\theta-z_{1-\alpha}s,\,
+  \widehat\theta+z_{1-\alpha}s]\subset(-\delta,\delta),
+\]
+ma poziom nie większy od $\alpha$.
+\end{stwierdzenie}
+\begin{proof}
+Przy $\theta\le\delta$ pierwszy warunek odrzucenia
+jest równoważny
+$(\widehat\theta-\theta)/s>
+z_{1-\alpha}+(\delta-\theta)/s$.
+Prawa strona jest nie mniejsza od $z_{1-\alpha}$,
+więc prawdopodobieństwo jest co najwyżej $\alpha$,
+z równością przy $\theta=\delta$.
+W teście równoważności oba warunki
+$\widehat\theta-z_{1-\alpha}s>-\delta$ i
+$\widehat\theta+z_{1-\alpha}s<\delta$ muszą zachodzić
+jednocześnie. Gdy $\theta\le-\delta$, pierwsze zdarzenie
+ma prawdopodobieństwo co najwyżej $\alpha$ z poprzedniego
+argumentu. Gdy $\theta\ge\delta$, analogicznie
+drugie zdarzenie ma prawdopodobieństwo co najwyżej
+$\alpha$ przez symetrię rozkładu normalnego.
+Ponieważ hipoteza zerowa jest sumą tych dwóch
+przypadków, wspólne odrzucenie ma kontrolowany poziom.
+Przedział jest dwustronnym przedziałem poziomu
+$1-2\alpha$, a nie $1-\alpha$.
+\end{proof}
+W praktyce, przy asymptotycznie normalnym studentyzowanym
+estymatorze, analogiczny rachunek ma charakter
+asymptotyczny. Przedział zawierający zero nie jest
+dowodem praktycznej równoważności; wymaga ona zawierania
+się przedziału w wcześniej ustalonej tolerancji.
 
 \begin{stwierdzenie}[Efekt standardyzowany z regresji logistycznej]\label{prop:logit-std}
 Niech dla każdego $x\in\R^q$ i $a\in\{0,1\}$ model warunkowej średniej ma postać $m_a(x;\beta)=g(v_a(x)^\top\beta)$, gdzie $g(u)=(1+e^{-u})^{-1}$, $v_a(x)\in\R^r$ jest zadanym wektorem cech zawierającym m.in. wartość $a$, a $\beta\in\R^r$. Dla ustalonych kowariant $x_1,\ldots,x_n$ definiujemy \emph{standaryzowaną różnicę ryzyka}
@@ -85,21 +164,120 @@ Wtedy gradient ma postać
 \[
 \nabla D(\beta)=\frac1n\sum_{i=1}^n\left[g'(v_1(x_i)^\top\beta)v_1(x_i)-g'(v_0(x_i)^\top\beta)v_0(x_i)\right],
 \]
-gdzie $g'(u)=g(u)(1-g(u))$. Jeśli $\widehat\beta$ jest asymptotycznie normalny, a $\widehat\Sigma_\beta$ estymuje jego macierz kowariancji w skali estymatora, to warunkowy, pierwszorzędowy przybliżony błąd standardowy $D(\widehat\beta)$ można obliczyć jako $\sqrt{\nabla D(\widehat\beta)^\top\widehat\Sigma_\beta\nabla D(\widehat\beta)}$.
+gdzie $g'(u)=g(u)(1-g(u))$. Dla ciągu projektów o ustalonych kowariantach, jeśli
+$\sqrt n(\widehat\beta-\beta)\Rightarrow\Normal_r(0,V)$,
+$n^{-1}\sum_{i,a}\|v_a(x_i)\|_2^2$ jest ograniczone,
+$\nabla D_n(\beta)\to g_*$ i
+$n\widehat\Sigma_\beta\to V$ w prawdopodobieństwie
+(symbol $D_n$ podkreśla zależność od projektu), to
+$\sqrt n(D_n(\widehat\beta)-D_n(\beta))
+\Rightarrow\Normal(0,g_*^\top Vg_*)$.
+Warunkowy, pierwszorzędowy przybliżony błąd standardowy
+to $\sqrt{\nabla D_n(\widehat\beta)^\top\widehat\Sigma_\beta
+          \nabla D_n(\widehat\beta)}$.
 \end{stwierdzenie}
 \begin{proof}
-Pochodna funkcji logistycznej wynika bezpośrednio z reguły łańcuchowej. Skończoną sumę można różniczkować wyraz po wyrazie, otrzymując wzór na gradient. Drugie stwierdzenie jest zastosowaniem wielowymiarowej metody delty do różniczkowalnego odwzorowania $D$. Dla losowych kowariant z próby populacyjnej dochodzi również niepewność wynikająca z estymacji rozkładu $X$; nie wolno bez dodatkowych warunków utożsamiać powyższego rachunku z pełnym bezwarunkowym błędem standardowym populacyjnego ATE.
+Pochodna funkcji logistycznej wynika bezpośrednio
+z reguły łańcuchowej; skończoną sumę różniczkujemy
+wyraz po wyrazie. Ponadto $|g''(u)|=
+|g'(u)(1-2g(u))|\le1/4$, więc norma Hessianu
+funkcji $D_n$ jest jednostajnie ograniczona
+przez $n^{-1}\sum_{i,a}\|v_a(x_i)\|_2^2/4$.
+Wzór Taylora daje
+$D_n(\widehat\beta)-D_n(\beta)
+=\nabla D_n(\beta)^\top(\widehat\beta-\beta)
+ +O_\Prob(\|\widehat\beta-\beta\|_2^2)$.
+Z ciasności $\sqrt n(\widehat\beta-\beta)$
+reszta po pomnożeniu przez $\sqrt n$ znika.
+Granica gradientu i Slutsky dają rozkład normalny.
+Oszacowanie Hessianu implikuje także
+$\|\nabla D_n(\widehat\beta)-\nabla D_n(\beta)\|_2
+=O_\Prob(n^{-1/2})$, stąd
+$n\nabla D_n(\widehat\beta)^\top
+\widehat\Sigma_\beta\nabla D_n(\widehat\beta)
+\to g_*^\top Vg_*$.
+Dla losowych kowariant z próby populacyjnej dochodzi
+również niepewność wynikająca z estymacji rozkładu $X$;
+nie wolno utożsamiać powyższego rachunku z pełnym
+bezwarunkowym błędem standardowym populacyjnego ATE.
+\end{proof}
+
+\begin{twierdzenie}[Bezwarunkowa niepewność standaryzowanego efektu]
+Niech $O_i=(X_i,A_i,Y_i)$ będą iid, a model
+$m_a(X;\beta_0)$ niech opisuje prawdziwe średnie
+warunkowe. Niech
+$d(x;\beta)=m_1(x;\beta)-m_0(x;\beta)$,
+$D_*=\E d(X;\beta_0)$ oraz
+$g_* = \E\nabla_\beta d(X;\beta_0)$.
+Załóżmy, że $\E\|v_a(X)\|_2^2<\infty$ i
+estymator ma reprezentację
+\[
+ \sqrt n(\widehat\beta-\beta_0)
+ =\frac1{\sqrt n}\sum_i\xi(O_i)+o_\Prob(1),
+ \qquad \E\xi=0,\ \E\|\xi\|_2^2<\infty.
+\]
+Wtedy dla $\widehat D=n^{-1}\sum_i d(X_i;\widehat\beta)$
+\[
+ \sqrt n(\widehat D-D_*)=
+ \frac1{\sqrt n}\sum_i\big(d(X_i;\beta_0)-D_*+
+                              g_*^\top\xi(O_i)\big)+o_\Prob(1).
+\]
+Graniczny rozkład jest normalny o wariancji
+$\Var(d(X;\beta_0)+g_*^\top\xi(O))$.
+Składniki nie muszą być niezależne.
+\end{twierdzenie}
+\begin{proof}
+Funkcja logistyczna ma ograniczoną pierwszą i drugą
+pochodną; istotnie $g'=g(1-g)$, $g''=g'(1-2g)$.
+Hessian $d(x;\beta)$ ma więc normę ograniczoną
+przez stałą razy $\|v_0(x)\|_2^2+\|v_1(x)\|_2^2$,
+niezależnie od $\beta$. Taylor daje
+\[
+ \widehat D=\frac1n\sum_i d(X_i;\beta_0)
+ +\left(\frac1n\sum_i\nabla d(X_i;\beta_0)\right)^\top
+          (\widehat\beta-\beta_0)+R_n
+\]
+z $|R_n|\le C\|\widehat\beta-\beta_0\|_2^2
+ n^{-1}\sum_{i,a}\|v_a(X_i)\|_2^2$.
+Średnia w oszacowaniu jest $O_\Prob(1)$ z prawa
+wielkich liczb, a reprezentacja estymatora daje
+$\widehat\beta-\beta_0=O_\Prob(n^{-1/2})$.
+Dlatego $\sqrt n R_n=o_\Prob(1)$.
+Średnia gradientów dąży do $g_*$ z prawa wielkich
+liczb, więc jej zastąpienie przez $g_*$ w członie
+pierwszego rzędu powoduje błąd $o_\Prob(n^{-1/2})$.
+Wstawiając reprezentację $\widehat\beta$ i odejmując
+$D_*$ otrzymujemy tezę. Składniki sumy są iid,
+scentrowane i mają skończony drugi moment
+($d$ jest ograniczona). CTG i Slutsky dają granicę.
 \end{proof}
 
 \begin{uwaga}[Współczynnik logitowy to nie różnica ryzyka]
 Regresja logistyczna podaje zwykle $e^{\widehat\beta_A}$, czyli \emph{warunkowy iloraz szans}. Nawet w poprawnym modelu nie jest on tym samym co iloraz ryzyka $p_1/p_0$ ani różnica ryzyka $p_1-p_0$. Dla komunikacji biznesowej różnica ryzyka w punktach procentowych bywa bardziej zrozumiała, ale trzeba zawsze podać także wyjściowy poziom ryzyka i horyzont obserwacji.
 \end{uwaga}
 
-\begin{lstlisting}[language=Python,caption={Kompletny program: A/B testing z analizą podstawową, standaryzacją logistyczną i posteriorowym porównaniem odsetków (Python, NumPy, SciPy, statsmodels).}]
+\begin{przyklad}[Warunkowy i marginalny iloraz szans]
+Niech $X$ przyjmuje dwa poziomy równie prawdopodobnie
+i będzie niezależny od losowego przydziału $A$.
+Niech ryzyka kontrolne wynoszą $1/10$ i $1/2$,
+a iloraz szans leczenia do kontroli niech wynosi
+dokładnie $2$ w każdej warstwie.
+Przeliczenie szans na ryzyko daje w grupie leczonej
+$2/11$ i $2/3$. Ryzyka marginalne wynoszą więc
+$p_0=3/10$, $p_1=14/33$, a marginalny iloraz szans to
+\[
+ \frac{p_1/(1-p_1)}{p_0/(1-p_0)}=\frac{98}{57}\ne2.
+\]
+Występuje to mimo braku zakłócenia między $A$ i $X$:
+iloraz szans nie jest ogólnie agregowalny
+względem kowariant.
+\end{przyklad}
+
+\begin{lstlisting}[language=Python,caption={Kompletny program: testy A/B z analizą podstawową, standaryzacją logistyczną i posteriorowym porównaniem odsetków (Python, NumPy, SciPy).}]
 import numpy as np
-from scipy import stats
+from scipy import stats, integrate
 from scipy.special import expit
-import statsmodels.api as sm
+from scipy.optimize import root
 
 rng = np.random.default_rng(2032)
 n = 5000
@@ -125,21 +303,35 @@ print("pre-treatment baseline imbalance:", x[A == 1].mean() -
       x[A == 0].mean())
 
 # Pre-specified adjusted analysis, with A and baseline x.
-X = sm.add_constant(np.column_stack((A, x)))
-fit = sm.GLM(y, X, family=sm.families.Binomial()).fit(
-    cov_type="HC3")
+X = np.column_stack((np.ones(n), A, x))
+def score(beta):
+    return X.T @ (y-expit(X @ beta))
+def score_derivative(beta):
+    p = expit(X @ beta)
+    return -X.T @ ((p*(1-p))[:, None]*X)
+fit = root(score, np.zeros(X.shape[1]), jac=score_derivative)
+if np.linalg.norm(score(fit.x), ord=np.inf) > 1e-6:
+    raise RuntimeError("logistic score has not converged")
+beta = fit.x
+p_hat = expit(X @ beta)
+w = p_hat*(1-p_hat)
+bread = np.linalg.inv(X.T @ (w[:, None]*X))
+h = w*np.einsum("ij,jk,ik->i", X, bread, X)
+if np.any(h >= 1):
+    raise RuntimeError("invalid leverage for HC3")
+S = X*((y-p_hat)/(1-h))[:, None]
+cov_beta = bread @ (S.T @ S) @ bread
 X0, X1 = X.copy(), X.copy()
 X0[:, 1], X1[:, 1] = 0, 1
-eta0, eta1 = X0 @ fit.params, X1 @ fit.params
-m0, m1 = expit(eta0), expit(eta1)
+m0, m1 = expit(X0 @ beta), expit(X1 @ beta)
 adjusted = (m1 - m0).mean()
-# This Delta-method SE conditions on the observed covariate values.
+# Conditional-on-X Delta-method SE using a sandwich correction.
 grad = ((m1*(1-m1))[:, None] * X1 -
         (m0*(1-m0))[:, None] * X0).mean(axis=0)
-adjusted_se = np.sqrt(grad @ fit.cov_params() @ grad)
+adjusted_se = np.sqrt(grad @ cov_beta @ grad)
 print("conditional-on-X adjusted difference:", adjusted)
 print("conditional-on-X delta-method SE:", adjusted_se)
-print("adjusted conditional odds ratio:", np.exp(fit.params[1]))
+print("adjusted conditional odds ratio:", np.exp(beta[1]))
 
 # Independent Beta(1, 1) priors for the two conversion rates.
 draw0 = rng.beta(k0 + 1, n0 - k0 + 1, size=100000)
@@ -147,20 +339,74 @@ draw1 = rng.beta(k1 + 1, n1 - k1 + 1, size=100000)
 difference = draw1 - draw0
 print("posterior 95% credible interval:",
       np.quantile(difference, [0.025, 0.975]))
-print("posterior P(p1 > p0 | data):", np.mean(difference > 0))
+print("posterior MC P(p1 > p0 | data):", np.mean(difference > 0))
+# Integrate the smaller tail directly; simulation can return 1.0.
+tail, error = integrate.quad(
+    lambda t: stats.beta.cdf(t, k1+1, n1-k1+1) *
+              stats.beta.pdf(t, k0+1, n0-k0+1),
+    0, 1, points=[p0, (p0+p1)/2, p1], epsabs=1e-14)
+print("posterior P(p1 <= p0 | data), quadrature:", tail, error)
 # Randomization targets effect of assignment (intention to treat).
 \end{lstlisting}
+
+\begin{stwierdzenie}[Dokładna posteriorowa różnica i błąd Monte Carlo]
+Dla niezależnych odsetków posteriorowych $P_0,P_1$
+o gęstościach beta $f_0,f_1$ na $(0,1)$, niech
+$F_1$ będzie dystrybuantą $P_1$.
+Dla $t\in[-1,1]$ dystrybuanta różnicy spełnia
+\[
+ \Prob(P_1-P_0\le t\mid\text{dane})
+ =\int_0^1 F_1(x+t) f_0(x)\,\dd\lambda_1(x),
+\]
+gdzie $F_1$ jest przedłużona jako zero poniżej
+zera i jeden powyżej jedności.
+Dla $0\le\delta\le1$ prawdopodobieństwo poprawy
+większej od progu wynosi
+\[
+ q_\delta=\int_0^{1-\delta}
+   (1-F_1(x+\delta)) f_0(x)\,\dd\lambda_1(x).
+\]
+Jeśli symulujemy $B$ niezależnych par posteriorowych,
+częstość przekroczeń $\widehat q_\delta$ jest
+nieobciążonym estymatorem $q_\delta$ o wariancji
+$q_\delta(1-q_\delta)/B\le1/(4B)$.
+\end{stwierdzenie}
+\begin{proof}
+Warunkowo względem $P_0=x$ dzięki niezależności
+posteriorów zdarzenie $P_1-P_0\le t$ ma
+prawdopodobieństwo $F_1(x+t)$. Uśredniając po gęstości
+$P_0$ dostajemy pierwszy wzór. Dla progu $\delta$
+powyżej $1-\delta$ przekroczenie jest niemożliwe,
+więc całka dopełniająca redukuje się do wskazanego
+przedziału. W symulacji każdy wskaźnik przekroczenia
+ma rozkład Bernoulliego o parametrze $q_\delta$,
+a wskaźniki są niezależne. Średnia i wariancja
+średniej Bernoulliego dają obie ostatnie własności,
+z $q(1-q)\le1/4$. Ten błąd jest błędem numerycznym
+Monte Carlo, a nie niepewnością samego parametru.
+\end{proof}
 
 \begin{przyklad}[Interpretacja wyników z wygenerowanego eksperymentu A/B]
 Przy ustalonym ziarnie powyższy program daje $200/2500=0{,}080$ konwersji w grupie kontrolnej i $305/2500=0{,}122$ w grupie testowej. Różnica wynosi $0{,}042$, czyli $4{,}2$ punktu procentowego, a normalny przedział ufności $95\%$ wynosi w przybliżeniu $[0{,}0253,0{,}0587]$. Test dwóch proporcji daje wartość p około $8{,}31\cdot10^{-7}$. Po uwzględnieniu mierzonej przed interwencją cechy $x$ model logistyczny i standaryzacja dają różnicę około $0{,}0415$; iloraz szans około $1{,}61$ jest wielkością na innej skali, nie zastępuje różnicy ryzyka. W tym sztucznym przykładzie cały przedział dla różnicy leży powyżej wcześniej ustalonego progu praktycznego $0{,}01$. Nie oznacza to jednak, że identyczna dokładność wystąpi przy mniejszych próbach, rzadkich zdarzeniach lub zależnych użytkownikach.
 \end{przyklad}
+
+W tej realizacji wszystkie $100000$ losowań posterioru
+dają dodatnią różnicę. Wynik częstości Monte Carlo
+równy jeden nie oznacza, że posteriorowe prawdopodobieństwo
+poprawy wynosi dokładnie jeden: oba niezależne rozkłady
+beta mają dodatnie gęstości w całym $(0,1)$, więc
+zdarzenie $P_1<P_0$ ma dodatnie prawdopodobieństwo.
+Całkowanie numeryczne mniejszego ogona bez odejmowania
+od jedności pozwala oszacować tę małą
+wartość ($\Prob(P_1\le P_0\mid\text{dane})\approx3{,}927\cdot10^{-7}$ w tej realizacji). Błąd całkowania numerycznego także nie jest
+błędem standardowym estymatora statystycznego.
 
 \begin{uwaga}[Porównywanie podejść klasycznego i bayesowskiego]
 Przedział ufności w pierwszej części programu ma interpretację częstościową w hipotetycznie powtarzanych próbach, natomiast przedział z losowań posterioru opisuje niepewność parametru warunkową względem danych i konkretnego prioru. Nie należy bezpośrednio porównywać wartości p z $\Prob(p_1>p_0\mid\text{dane})$ jako dwóch estymatorów tej samej wielkości. Powyższy rozkład beta przyjmuje niezależne prawdopodobieństwa konwersji; nie jest to model warunkowy z kowariantą $x$.
 \end{uwaga}
 
 \section{Studium II: obserwacyjne porównanie i paradoks Simpsona}
-\begin{zadanie}[Ta sama tabela, sprzeczny wniosek po agregacji]\label{ex:simpson-decision}
+\begin{przyklad}[Ta sama tabela, sprzeczny wniosek po agregacji]\label{ex:simpson-decision}
 W badaniu obserwacyjnym porównano sukces dwóch metod w dwóch warstwach o różnym bazowym prawdopodobieństwie sukcesu. Zliczenia przedstawia tabela:
 \begin{center}\small
 \begin{tabular}{lcc}
@@ -172,9 +418,9 @@ Wysoka skuteczność & $72/90$ & $9/10$\\
 \bottomrule
 \end{tabular}
 \end{center}
-Oblicz różnicę sukcesu bez uwzględnienia warstw oraz różnice wewnątrz warstw. Zastanów się, czy wynik jest przyczynowy.\par
+Obliczymy różnicę bez uwzględnienia warstw oraz różnice wewnątrz warstw; następnie ustalimy, co można powiedzieć o przyczynowości.\par
 \emph{Rozwiązanie.} Dla metody 0 otrzymujemy łącznie $73/100=0{,}73$, a dla metody 1 $27/100=0{,}27$. Naiwna różnica wynosi $-0{,}46$. Jednak w warstwie o niskiej bazowej skuteczności metoda 1 daje $0{,}20-0{,}10=0{,}10$, a w warstwie o wysokiej bazowej skuteczności $0{,}90-0{,}80=0{,}10$. Po standaryzacji do populacji, w której każda warstwa ma wagę $1/2$, różnica wynosi $0{,}10$. Agregacja zmieniła kierunek porównania, ponieważ metody stosowano u pacjentów z bardzo różnym bazowym prawdopodobieństwem sukcesu. Samo skorygowanie o znane warstwy nie gwarantuje przyczynowości: potrzeba dodatkowo wiarygodnej wymienności warunkowej, dodatniości i spójności interwencji.
-\end{zadanie}
+\end{przyklad}
 
 \begin{center}
 \begin{tikzpicture}[x=1cm,y=1cm,>=Latex]
@@ -211,7 +457,7 @@ Oblicz różnicę sukcesu bez uwzględnienia warstw oraz różnice wewnątrz war
 {\small\emph{Rysunek 32.2.} Paradoks Simpsona. Metoda 1 ma wyższy odsetek sukcesów osobno w każdej warstwie, lecz niższy w próbie połączonej z powodu różnych proporcji warstw.}
 \end{center}
 
-\section{Studium III: pary, klastry i wielokrotność -- nie zamieniaj jednostek}
+\section{Studium III: pary, klastry i wielokrotność}
 \begin{przyklad}[Pomiary tej samej osoby]
 Jeżeli $40$ osób otrzymuje po dwa pomiary, testujemy średnią różnicę na \emph{czterdziestu} wartościach $D_i=Y_{i,2}-Y_{i,1}$, a nie na osiemdziesięciu niezależnych pomiarach. Wnioskowanie za pomocą sparowanego testu t wymaga niezależnych osób i odpowiednich warunków normalności różnic przy małej próbie. Test Wilcoxona wymaga innych założeń i dotyczy funkcjonału rozkładu różnic, nie po prostu tej samej średniej. Przy więcej niż dwóch wizytach lub nierównych odstępach lepszy może być model mieszany.
 \end{przyklad}
@@ -220,10 +466,10 @@ Jeżeli $40$ osób otrzymuje po dwa pomiary, testujemy średnią różnicę na \
 Załóżmy, że porównujemy pięć wariantów interfejsu, z których żaden nie różni się od kontrolnego. Wykonując niezależnie pięć testów o poziomie $0{,}05$, otrzymalibyśmy prawdopodobieństwo co najmniej jednego fałszywego odrzucenia równe $1-0{,}95^5\approx0{,}226$ (przy niezależności testów). Jeśli zależności nie znamy, nierówność Bonferroniego daje uniwersalne ograniczenie $\mathrm{FWER}\le\sum_{j=1}^5\alpha_j$. Dobór korekty zależy od tego, czy kontrolujemy ryzyko choć jednego fałszywego odkrycia, czy oczekiwany odsetek błędnych odkryć.
 \end{przyklad}
 
-\begin{lstlisting}[language=Python,caption={Kompletny program: dane sparowane, poprawny test różnic i ilustracja wielokrotności (Python, NumPy, SciPy, statsmodels).}]
+\begin{lstlisting}[language=Python,caption={Kompletny program: dane sparowane, poprawny test różnic i ilustracja wielokrotności (Python, NumPy, SciPy).}]
 import numpy as np
 from scipy import stats
-from statsmodels.stats.multitest import multipletests
+
 
 rng = np.random.default_rng(2033)
 subjects = 40
@@ -237,12 +483,76 @@ print("wrong independent Welch p:", wrong.pvalue)
 print("difference variance:", np.var(diff, ddof=1))
 
 pvalues = np.array([.008, .02, .045, .09, .17])
-reject, adjusted, _, _ = multipletests(pvalues, .05,
-                                      method="holm")
+order = np.argsort(pvalues)
+m = len(pvalues)
+adjusted_sorted = np.minimum(1, np.maximum.accumulate(
+    (m-np.arange(m))*pvalues[order]))
+adjusted = np.empty(m)
+adjusted[order] = adjusted_sorted
+reject = adjusted <= .05
 print("raw p:", pvalues)
 print("Holm adjusted p:", adjusted)
 print("Holm rejection:", reject)
 \end{lstlisting}
+
+\begin{twierdzenie}[Wnioskowanie przy niezależnych klastrach]
+Niech $n_a$ niezależnych klastrów z grupy $a=0,1$
+ma obserwowane średnie klastrowe $M_{ai}$,
+niezależne także między grupami, iid w obrębie grupy
+o średniej $\mu_a$ i skończonej wariancji
+$\sigma_a^2>0$. Przy ustalonym celu równoważenia
+klastrów naturalna różnica to
+$\widehat D=\bar M_1-\bar M_0$. Jej wariancja
+wynosi $\sigma_1^2/n_1+\sigma_0^2/n_0$, a przy
+$\min(n_0,n_1)\to\infty$ studentyzacja z klastrowych
+wariancji próby daje rozkład graniczny standardowy normalny.
+\end{twierdzenie}
+\begin{proof}
+Średnie $\bar M_a$ są nieobciążone dla $\mu_a$,
+niezależne i mają wariancje $\sigma_a^2/n_a$,
+co dowodzi wzoru. CLT dla dwóch niezależnych prób
+klastrowych i zgodność ich wariancji empirycznych
+z prawa wielkich liczb dają granicę przez ten sam
+argument unormowanych wag i podciągów co w różnicy
+konwersji. Nie wykorzystujemy niezależności pomiarów
+w obrębie klastrów.
+\end{proof}
+Jeśli klastry mają różne rozmiary, średnia ich średnich
+i średnia ze wszystkich osób na ogół celują w różne
+parametry. Przykładowo dwa klastry o rozmiarach
+$1,9$ i średnich $0,1$ dają średnią klastrową $1/2$
+i średnią indywidualną $9/10$. Dobór wag powinien
+wynikać z określonej populacji docelowej i schematu
+losowania, nie z liczby dostępnych wierszy w pliku.
+
+\begin{stwierdzenie}[Granice wrażliwości przy brakujących wynikach binarnych]
+W grupie $a$ przydzielono $n_a$ jednostek, z czego
+$k_a$ ma zaobserwowany sukces, a $r_a$ nie ma
+zaobserwowanego wyniku. Pełny odsetek sukcesów
+w przydzielonych jednostkach, niezależnie od mechanizmu
+brakowania, należy do $[k_a/n_a,(k_a+r_a)/n_a]$.
+W konsekwencji pełna różnica odsetków należy do
+\[
+ \left[
+ \frac{k_1}{n_1}-\frac{k_0+r_0}{n_0},\,
+ \frac{k_1+r_1}{n_1}-\frac{k_0}{n_0}
+ \right].
+\]
+Granice są ostre, jeśli nie nakładamy żadnych ograniczeń
+na brakujące wartości. Jest to zakres identyfikacji
+pełnych odsetków w badanej próbie, nie przedział ufności
+dla populacyjnej różnicy.
+\end{stwierdzenie}
+\begin{proof}
+Każdy z $r_a$ nieznanych wyników binarnych może
+dodać zero albo jeden do liczby sukcesów.
+Stąd najmniejsza i największa łączna liczba sukcesów
+to $k_a$ i $k_a+r_a$, obie osiągalne.
+Najmniejsza różnica jest uzyskana przez najmniejszy
+odsetek w grupie $1$ i największy w grupie $0$,
+a największa odwrotnie. Oba skrajne przypisania
+brakujących wyników są dopuszczalne.
+\end{proof}
 
 \section{Raportowanie niepewności i audyt decyzji}
 \begin{definicja}[Minimalny raport wyniku]
@@ -259,7 +569,7 @@ Projekt & Czy jednostki były losowane / przydzielane niezależnie?\\
 Braki danych & Czy mechanizm brakowania może zależeć od nieobserwowanego wyniku?\\
 Estymacja & Czy estymator jest zgodny z celem i typem danych?\\
 Niepewność & Czy błąd standardowy uwzględnia klastry, dobór i selekcję?\\
-Diagnostyka & Czy analizujemy model reszt i wpływ obserwacji, nie tylko p-value Shapiro--Wilka?\\
+Diagnostyka & Czy analizujemy model reszt i wpływ obserwacji, nie tylko wartość p testu Shapiro--Wilka?\\
 Wielokrotność & Czy wynik jest pierwotny, czy wybrany spośród wielu prób?\\
 Praktyka & Czy oszacowana różnica przekracza próg istotności praktycznej?\\
 Replikacja & Czy kod, ziarno losowania, wersje bibliotek i dane są możliwe do odtworzenia?\\
@@ -267,11 +577,11 @@ Replikacja & Czy kod, ziarno losowania, wersje bibliotek i dane są możliwe do 
 \end{tabular}
 \end{center}
 
-\begin{zadanie}[Sformułuj obronny wniosek]
-W eksperymencie A/B uzyskano oszacowaną różnicę konwersji $0{,}006$, asymptotyczny przedział ufności $95\%$ równy $[-0{,}002,0{,}014]$, a biznesowy próg opłacalności to $0{,}01$. Jak sformułować wniosek?\par
+\begin{przyklad}[Wniosek przy niejednoznacznym przedziale]
+W eksperymencie A/B uzyskano oszacowaną różnicę konwersji $0{,}006$, asymptotyczny przedział ufności $95\%$ równy $[-0{,}002,0{,}014]$, a biznesowy próg opłacalności to $0{,}01$. Rozważmy, jaki wniosek uzasadniają te dane.\par
 \emph{Rozwiązanie.} Dane są zgodne zarówno z niewielką stratą, jak i poprawą przekraczającą próg biznesowy. Nie ma podstaw do stwierdzenia, że udowodniono wzrost konwersji; nie można też uznać braku odrzucenia za dowód nieistnienia efektu. Jeśli celem jest wykazanie poprawy co najmniej $0{,}01$, należy zaplanować jednostronny test lub przedział dla takiego progu z odpowiednią mocą i regułą decyzji. Decyzja może dodatkowo wymagać analizy kosztów, ryzyka i kolejnych danych.
-\end{zadanie}
+\end{przyklad}
 
 \paragraph{Podsumowanie praktyczne.}
-\emph{Nie istnieje jeden ``najlepszy test statystyczny'' niezależny od pytania i projektu.} Nawet matematycznie dokładny test Shapiro--Wilka, Wilksa lub t-Studenta odpowiada na określoną hipotezę i wymaga określonych warunków. Zadaniem analityka jest najpierw zdefiniować problem, a potem dopasować do niego model, estymator i kontrolę niepewności. Statystyka nie zastępuje projektu badania; dobrze wykonany projekt czyni późniejszą statystykę wiarygodną.
+\emph{Nie istnieje jeden ``najlepszy test statystyczny'' niezależny od pytania i projektu.} Nawet matematycznie dokładny test Shapiro--Wilka, ilorazu wiarygodności lub test t-Studenta odpowiada na określoną hipotezę i wymaga określonych warunków. Zadaniem analityka jest najpierw zdefiniować problem, a potem dopasować do niego model, estymator i kontrolę niepewności. Statystyka nie zastępuje projektu badania; dobrze wykonany projekt czyni późniejszą statystykę wiarygodną.
 
