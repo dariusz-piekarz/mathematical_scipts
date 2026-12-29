@@ -493,11 +493,11 @@ statystyki porządkowej jednostajnej próby. Jego
 dystrybuanta jest ciągła i ściśle rosnąca na $(0,1)$,
 więc poziomy kwantyli dają dokładne prawdopodobieństwo.
 Ścisła monotoniczność $F_0$ pozwala odwrócić nierówności.
-Dla pasa równoczesnego używamy
-twierdzenia~\ref{prop:ks-distributionfree}:
-$\sup_t|F_n(t)-F_0(t)|\le d$ jest równoważne dla
-próby bez remisów obu nierównościom
-$i/n-F_0(X_{(i)})\le d$ i
+Dla pasa równoczesnego stosujemy
+twierdzenie~\ref{prop:ks-distributionfree}.
+Przy braku remisów nierówność
+$\sup_t|F_n(t)-F_0(t)|\le d$ jest równoważna
+warunkom $i/n-F_0(X_{(i)})\le d$ oraz
 $F_0(X_{(i)})-(i-1)/n\le d$ dla wszystkich $i$.
 Wniosek~\ref{cor:rp4-26-ecdf-band} zapewnia
 prawdopodobieństwo co najmniej $1-\alpha$.
@@ -577,6 +577,20 @@ opartej na teście normalności.
 \begin{uwaga}[Próba zamiast samej wartości p: przykład praktyczny]\label{rem:diagnostic-workflow}
 Dla trzech niezależnych grup przed wykonaniem ANOVA zapisz \emph{jednostkę losowania}, szacowany parametr (np. różnicę średnich) i planowane kontrasty. Następnie zestaw średnie, odchylenia standardowe i liczności grup oraz wykresy reszt względem wartości dopasowanych i Q--Q. Testy Shapiro--Wilka oraz Browna--Forsythe'a można podać jako dodatkową diagnostykę, lecz ich wartości p nie są automatycznym przełącznikiem między ANOVA i Kruskalem--Wallisem. Jeżeli najważniejszy jest efekt w średniej przy nierównych wariancjach, rozważ test Welcha; jeśli badamy różnicę rozkładów lub dominację stochastyczną, pytanie odpowiadające testowi rangowemu jest inne. Przy małej liczbie niezależnych jednostek rozważ czułość wniosku na model i obserwacje skrajne.\end{uwaga}
 
+\begin{przyklad}[Czy Shapiro--Wilk rozstrzyga o użyciu testu Welcha?]
+Dwie niezależne próby po $400$ obserwacji mają
+skośne rozkłady o skończonych wariancjach.
+W obu test Shapiro--Wilka daje wartość p poniżej $0{,}001$. Odrzucenie normalności nie dowodzi
+zawodności przybliżenia normalnego dla różnicy średnich.
+Ważne są ogony, skończoność wariancji, nierównowaga
+grup i wpływ obserwacji skrajnych.
+Przy warunkach CTG test Welcha może być adekwatny.
+Dla ciężkich ogonów sprawdzamy stabilność i rozważamy
+odporną estymację lub właściwy bootstrap.
+Test rangowy dotyczy innej hipotezy, chyba że przyjęto
+dodatkowy wspólny kształt rozkładów.
+\end{przyklad}
+
 \section{Laboratorium: normalność i jednorodność wariancji}
 \begin{lstlisting}[language=Python,caption={Kompletny program: normalność w grupach, normalność połączonych danych i testy jednorodności wariancji (Python, NumPy, SciPy).}]
 import numpy as np
@@ -609,7 +623,7 @@ normalnej grupie około $0{,}0425$. Jest to możliwe
 odrzucenie prawdziwej hipotezy zerowej, nie dowód
 nienormalności drugiej grupy. Wartości dla reszt są
 wyłącznie opisowe, ponieważ środki oszacowano z danych.
-\begin{lstlisting}[language=Julia,caption={Kompletny program: diagnostyczne statystyki odchyleń bezwzględnych od median i wariancje grup (Julia, Random i Statistics).}]
+\begin{lstlisting}[language=Julia,caption={Odchylenia bezwzględne od median i wariancje grup (Julia).}]
 using Random, Statistics
 Random.seed!(2026)
 groups = [mu .+ randn(45) for mu in (-5.0, 0.0, 5.0)]
@@ -625,7 +639,5 @@ end
 # or the corresponding scipy.stats.levene(..., center="median") routine.
 \end{lstlisting}
 
-\begin{przyklad}[Czy Shapiro--Wilk rozstrzyga o użyciu testu Welcha?]
-Niech w dwóch niezależnych grupach obserwujemy wyniki o skośnych rozkładach, ale skończonych wariancjach. Obie próby mają po $400$ obserwacji. Wartość p testu Shapiro--Wilka w obu grupach wynosi mniej niż $0{,}001$. Czy oznacza to, że nie wolno porównywać średnich testem Welcha?\par\emph{Rozwiązanie.} Nie. Odrzucenie dokładnej normalności nie dowodzi zawodności przybliżenia normalnego dla różnicy średnich; o jego adekwatności decydują m.in. ogony, skończoność wariancji, nierównowaga grup i wpływ obserwacji skrajnych. Przy dostatecznych warunkach CLT test Welcha może być sensowny mimo małych wartości p testu Shapiro--Wilka. Dla ciężkich ogonów należy sprawdzić stabilność, rozważyć odporne oszacowanie średniej albo właściwy bootstrap. Test rangowy odpowiada na inne pytanie, chyba że założono dodatkowy wspólny kształt rozkładów.
-\end{przyklad}
+
 

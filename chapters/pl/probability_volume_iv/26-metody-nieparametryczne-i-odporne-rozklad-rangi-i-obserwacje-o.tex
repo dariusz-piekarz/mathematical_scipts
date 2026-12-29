@@ -383,6 +383,16 @@ jest symetryczna względem zera i efekt z połową remisów
 wynosi dokładnie $1/2$.
 \end{przyklad}
 
+\begin{przyklad}[Test Manna--Whitneya a równość średnich]
+Niech $X=0$, a $Y$ przyjmuje $-1$ z prawdopodobieństwem
+$0{,}9$ i $9$ z prawdopodobieństwem $0{,}1$.
+Mamy $\E X=0$, $\E Y=-0{,}9+0{,}9=0$,
+ale $\Prob(X<Y)=\Prob(Y=9)=0{,}1$.
+Równość średnich nie wymusza zatem
+$\Prob(X<Y)=1/2$: hipotezy o średniej i o porządku
+obserwacji są różne.
+\end{przyklad}
+
 \section{Dane sparowane: test znaków i Wilcoxona}
 \begin{twierdzenie}[Test Wilcoxona rangowanych znaków]
 \label{thm:wilcoxon-signed-rank}
@@ -1031,7 +1041,6 @@ using Random, Statistics
 Random.seed!(2026)
 x = vcat(randn(80), [15.0, 20.0])
 println("mean: ", mean(x), " median: ", median(x))
-
 # Huber location with robust initial MAD scale.
 scale = 1.4826 * median(abs.(x .- median(x)))
 scale > 0 || error("MAD scale must be positive")
@@ -1048,7 +1057,6 @@ for _ in 1:100
     center = nextcenter
 end
 println("Huber location: ", center)
-
 # Gaussian KDE implemented with elementary functions.
 n = length(x)
 sigma = std(x)
@@ -1059,18 +1067,6 @@ for point in (-1.0, 0.0, 1.0)
 end
 \end{lstlisting}
 
-\begin{przyklad}[Dlaczego test Manna--Whitneya nie zawsze bada średnią?]
-Niech $X$ będzie stała równa zero, a $Y$ przyjmuje
-wartość $-1$ z prawdopodobieństwem $0{,}9$ i wartość
-$9$ z prawdopodobieństwem $0{,}1$. Wyznaczyć
-$\E X$, $\E Y$ oraz $\Prob(X<Y)$.
-\par\emph{Rozwiązanie.} Mamy $\E X=0$,
-$\E Y=-0{,}9+0{,}9=0$, ale
-$\Prob(X<Y)=\Prob(Y=9)=0{,}1$.
-Wobec tego równość średnich nie wymusza
-$\Prob(X<Y)=1/2$. Test oparty na porządku obserwacji
-może wykrywać różnicę mimo równości średnich;
-nie jest to sprzeczność, lecz różnica między hipotezami.
-\end{przyklad}
+
 
 

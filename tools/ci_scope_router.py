@@ -333,6 +333,8 @@ def route(before,after,changed,*,rtpc_validation_unchanged=False,alias_delta=Non
         paths['.github/workflows/probability-volume-ii-validation.yml']={'probability_volume_ii'}
     if 'probability_volume_iii' in all_books:
         paths['.github/workflows/probability-volume-iii-validation.yml']={'probability_volume_iii'}
+    if 'probability_volume_iv' in all_books:
+        paths['.github/workflows/probability-volume-iv-validation.yml']={'probability_volume_iv'}
     if 'o_minimal_geometry' in all_books:
         paths['.github/workflows/o-minimal-geometry-validation.yml']={'o_minimal_geometry'}
     if 'real_analytic_geometry' in all_books:
@@ -502,6 +504,9 @@ def route(before,after,changed,*,rtpc_validation_unchanged=False,alias_delta=Non
         elif p == 'tools/tests/test_probability_volume_iii_global.py':
             reference_test_books |= all_books & {'probability_volume_iii'}
             reasons[p]='registered_probability_volume_iii_regression'
+        elif p == 'tools/tests/test_probability_volume_iv_global.py' or re.fullmatch(r'audits/probability_volume_iv/rp4-\d{2}-[^/]+\.py',p):
+            reference_test_books |= all_books & {'probability_volume_iv'}
+            reasons[p]='registered_probability_volume_iv_regression'
         elif p in {f'tools/tests/test_nonclassical_logic_ch{n:02d}.py' for n in range(1,11)}:
             reference_test_books |= all_books & {'nonclassical_logic'}
             reasons[p]='registered_ncl_chapter_regression'
