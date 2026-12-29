@@ -1,0 +1,810 @@
+% AP-29 — Algebra przemienna
+\chapter{Kryteria płaskości i wolność generyczna}
+\label{ap:ch:advanced-flatness}
+\providecommand{\atlasref}[2]{#2}
+
+W rozdziale~\ref{ap:ch:flatness} ustaliliśmy
+kryterium ideałowe oraz własności lokalne
+i zmianę bazy dla modułów płaskich.
+Teraz wyrazimy płaskość za pomocą funktora
+$\operatorname{Tor}_1$ i zbadamy, jak sprawdzać
+ją dla modułu skończenie generowanego
+nad algebrą, który nie musi być skończenie
+generowany nad pierścieniem bazowym.
+Najważniejsze wyniki to lokalne kryterium
+płaskości, wolność generyczna, otwartość
+zbioru punktów płaskości oraz kryterium
+płaskości przez regularność bazy i wymiar.
+
+Wszystkie pierścienie w rozdziale są
+przemienne z jedynką, homomorfizmy zachowują
+jedynkę, a moduły są unitarne.
+
+\section{Kryteria homologiczne}
+
+Korzystamy z definicji, zrównoważoności
+oraz długich ciągów funktora $\operatorname{Tor}$
+z \atlasref{KAT-24::cat:def:ext-tor}{KAT-24},
+\atlasref{KAT-24::cat:thm:tor-balanced}{KAT-24}
+i \atlasref{KAT-24::cat:thm:derived-les}{KAT-24}.
+W szczególności do obliczenia $\operatorname{Tor}$
+można użyć rezolucji wolnej którejkolwiek zmiennej.
+
+\begin{twierdzenie}[Kryterium przez zanik funktora Tor]
+\label{ap:thm:tor-flat-criterion}
+Dla $A$-modułu $M$ równoważne są warunki:
+\begin{enumerate}
+\item $M$ jest płaski nad $A$;
+\item $\operatorname{Tor}_i^A(N,M)=0$
+dla każdego $A$-modułu $N$ i $i>0$;
+\item $\operatorname{Tor}_1^A(A/I,M)=0$
+dla każdego skończenie generowanego ideału
+$I$ pierścienia $A$.
+\end{enumerate}
+\end{twierdzenie}
+\begin{proof}
+Implikacja 1 $\Rightarrow$ 2 wynika z możliwości
+użycia rezolucji płaskiej
+(\atlasref{KAT-24::cat:cor:tor-flat}{KAT-24}),
+a 2 $\Rightarrow$ 3 jest szczególnym przypadkiem.
+Dla 3 $\Rightarrow$ 1 stosujemy długi ciąg
+funktora $\operatorname{Tor}^A(-,M)$ do ciągu
+\[
+ 0\longrightarrow I\longrightarrow A
+ \longrightarrow A/I\longrightarrow0.
+\]
+Moduł $A$ jest wolny, więc
+$\operatorname{Tor}_1^A(A,M)=0$. Dostajemy
+dokładny ciąg
+\[
+ 0\longrightarrow\operatorname{Tor}_1^A(A/I,M)
+ \longrightarrow I\otimes_A M
+ \longrightarrow M
+ \longrightarrow M/IM\longrightarrow0,
+\]
+gdzie strzałka do $M$ wysyła $a\otimes m$
+na $am$ przez kanoniczną identyfikację
+$A\otimes_A M\cong M$.
+Z założenia środkowe odwzorowanie jest
+iniektywne dla każdego skończenie
+generowanego $I$. Kryterium ideałowe
+(twierdzenie~\ref{ap:thm:flat-ideal-criterion})
+dowodzi płaskości $M$.
+Wskazana identyfikacja $\operatorname{Tor}_1$
+z jądrem jest naturalna względem zawierania
+ideałów, ponieważ pochodzi z naturalnego
+długiego ciągu.
+\end{proof}
+
+\begin{lemat}[Zanik Tor dla modułów skończonej długości]
+\label{ap:lem:tor-finite-length}
+Niech $(A,\mathfrak m)$ będzie pierścieniem
+lokalnym o ciele reszt $k$.
+Jeżeli $\operatorname{Tor}_1^A(k,M)=0$,
+to $\operatorname{Tor}_1^A(N,M)=0$
+dla każdego $A$-modułu $N$ skończonej długości.
+\end{lemat}
+\begin{proof}
+Stosujemy indukcję względem długości $N$.
+Jeśli długość jest zerowa, to $N=0$.
+Każdy prosty niezerowy $A$-moduł jest
+izomorficzny z $k$: dowolny niezerowy
+element generuje go, a anihilator tego
+elementu jest maksymalny, zatem równy
+$\mathfrak m$.
+Dla dodatniej długości wybieramy
+podmoduł $N'\subset N$ taki, że $N/N'\cong k$,
+korzystając z ciągu kompozycyjnego.
+W długim ciągu mamy odcinek dokładny
+\[
+ \operatorname{Tor}_1^A(N',M)
+ \longrightarrow \operatorname{Tor}_1^A(N,M)
+ \longrightarrow \operatorname{Tor}_1^A(k,M).
+\]
+Skrajne wyrazy są zerowe, pierwszy
+na mocy indukcji, drugi z hipotezy.
+Środkowy moduł również jest zerowy.
+\end{proof}
+
+\section{Lokalne kryterium płaskości}
+
+\begin{twierdzenie}[Lokalne kryterium płaskości]
+\label{ap:thm:local-tor-flatness}
+Niech $f:(A,\mathfrak m)\to(B,\mathfrak n)$
+będzie lokalnym homomorfizmem noetherowskich
+pierścieni lokalnych, $k=A/\mathfrak m$,
+a $M$ skończenie generowanym $B$-modułem.
+Wówczas $M$ jest płaski nad $A$
+wtedy i tylko wtedy, gdy
+\[
+ \operatorname{Tor}_1^A(k,M)=0.
+\]
+\end{twierdzenie}
+\begin{proof}
+Konieczność wynika z twierdzenia
+\ref{ap:thm:tor-flat-criterion}.
+Załóżmy zanik $\operatorname{Tor}_1^A(k,M)$.
+Ustalmy dowolny ideał $I\subseteq A$
+i dodatnią liczbę całkowitą $r$.
+Ciąg
+\[
+ 0\longrightarrow A/(I\cap\mathfrak m^r)
+ \xrightarrow{\alpha} A/I\oplus A/\mathfrak m^r
+ \xrightarrow{\beta} A/(I+\mathfrak m^r)
+ \longrightarrow0
+\]
+z odwzorowaniami $\alpha([a])=([a],[a])$,
+$\beta([b],[c])=[b-c]$ jest dokładny.
+Iniektywność $\alpha$ wynika z definicji
+przecięcia, a $\beta$ jest surjektywne.
+Gdy $b-c=i+u$ z $i\in I$, $u\in\mathfrak m^r$,
+to $b-i=c+u$, więc element jądra ma
+postać $\alpha([b-i])$.
+
+Moduły $A/\mathfrak m^r$ oraz
+$A/(I+\mathfrak m^r)$ mają skończoną długość.
+Istotnie kolejne ilorazy
+$\mathfrak m^j/\mathfrak m^{j+1}$ dla $j<r$
+są skończenie wymiarowe nad $k$, gdyż
+$A$ jest noetherowski, a drugi moduł
+jest ilorazem pierwszego.
+Lemat~\ref{ap:lem:tor-finite-length}
+daje zanik ich pierwszych funktorów Tor.
+Długi ciąg zastosowany do powyższego
+krótkiego ciągu pokazuje więc, że
+odwzorowanie
+\[
+ \operatorname{Tor}_1^A(A/(I\cap\mathfrak m^r),M)
+ \longrightarrow\operatorname{Tor}_1^A(A/I,M)
+\]
+indukowane przez iloraz jest surjektywne.
+
+Z naturalnego izomorfizmu z dowodu
+twierdzenia~\ref{ap:thm:tor-flat-criterion}
+wynika, że każdy element jądra
+$I\otimes_A M\to M$ jest obrazem elementu
+jądra $(I\cap\mathfrak m^r)\otimes_A M\to M$.
+W szczególności należy do obrazu całego
+$(I\cap\mathfrak m^r)\otimes_A M$ w $I\otimes_A M$.
+
+Z lematu Artina--Reesa
+(twierdzenie~\ref{ga:thm:local-artin-rees})
+dla podmodułu $I\subseteq A$ i ideału
+$\mathfrak m$ istnieje $c\ge0$ takie, że
+\[
+ I\cap\mathfrak m^r\subseteq\mathfrak m^{r-c}I
+ \quad\text{dla }r\ge c.
+\]
+Obraz odpowiedniego iloczynu tensorowego
+zawiera się w $\mathfrak m^{r-c}(I\otimes_A M)$:
+każdy element $\mathfrak m^{r-c}I$ jest
+skończoną sumą iloczynów, a działanie
+$A$ na iloczyn tensorowy można przenosić
+między czynnikami.
+Wobec tego
+\[
+ \ker(I\otimes_A M\longrightarrow M)
+ \subseteq\bigcap_{s\ge0}\mathfrak m^s(I\otimes_A M).
+\]
+Moduł $I\otimes_A M$ jest skończenie
+generowany nad $B$: jeżeli $a_i$ generują
+$I$ nad $A$, a $m_j$ generują $M$ nad $B$,
+to $a_i\otimes m_j$ generują iloczyn tensorowy
+nad $B$ (działanie w drugim czynniku).
+Ponieważ $f$ jest lokalny,
+$\mathfrak mB\subseteq\mathfrak n$,
+i $(\mathfrak mB)^s(I\otimes_A M)
+=\mathfrak m^s(I\otimes_A M)$.
+Twierdzenie Krulla o przecięciu potęg ideału
+(twierdzenie~\ref{ga:thm:local-krull-intersection})
+zastosowane nad $B$ daje zerowe przecięcie.
+Wykazaliśmy iniektywność dla każdego ideału $I$,
+a więc $M$ jest płaski nad $A$.
+\end{proof}
+
+\begin{twierdzenie}[Lokalne kryterium z ilorazem]
+\label{ap:thm:local-flatness-quotient}
+W hipotezach twierdzenia~\ref{ap:thm:local-tor-flatness}
+niech $J\subseteq\mathfrak m$ będzie ideałem $A$.
+$M$ jest płaski nad $A$ wtedy i tylko wtedy, gdy
+\[
+ \operatorname{Tor}_1^A(A/J,M)=0,\qquad
+ M/JM\text{ jest płaski nad }A/J.
+\]
+\end{twierdzenie}
+\begin{proof}
+Jeśli $M$ jest płaski, zanik Tor wynika
+z kryterium homologicznego, a płaskość
+ilorazu z twierdzenia o zmianie bazy
+\ref{ap:thm:flat-base-change}.
+
+Odwrotnie, wybierzmy wolną rezolucję
+$F_\bullet\to M$ nad $A$. Moduły $F_i$
+mogą być nieskończenie generowane.
+Niech $\overline F_i=F_i/JF_i$ i niech
+$\overline d_i$ będą indukowanymi
+różniczkami.
+$\overline F_i$ są wolne nad $\overline A=A/J$.
+Prawostronna dokładność iloczynu tensorowego
+daje
+$\operatorname{coker}\overline d_1=M/JM$,
+zaś warunek zaniku $\operatorname{Tor}_1$
+daje $\ker\overline d_1=\operatorname{im}\overline d_2$.
+Zatem sekwencja
+\[
+ \overline F_2\longrightarrow\overline F_1
+ \longrightarrow\overline F_0
+ \longrightarrow M/JM\longrightarrow0
+\]
+jest dokładna w stopniach jeden, zero
+oraz przy augmentacji.
+Dołączając w wyższych stopniach wolne
+moduły surjektywnie odwzorowywane na
+kolejne jądra (zaczynając od
+$\ker\overline d_2$), dostajemy wolną
+rezolucję $M/JM$ nad $\overline A$,
+której stopnie 0, 1 i 2 są dokładnie
+podanymi modułami i różniczkami.
+Ponieważ $J\subseteq\mathfrak m$,
+$k$ jest także ciałem reszt $\overline A$.
+Izomorfizmy
+$k\otimes_A F_i\cong
+k\otimes_{\overline A}\overline F_i$
+komutują z różniczkami, więc homologie
+stopnia pierwszego są identyczne:
+\[
+ \operatorname{Tor}_1^A(k,M)
+ \cong\operatorname{Tor}_1^{A/J}(k,M/JM)=0.
+\]
+Ostatni zanik wynika z płaskości
+$M/JM$ nad $A/J$. Twierdzenie
+\ref{ap:thm:local-tor-flatness}
+daje płaskość $M$ nad $A$.
+\end{proof}
+
+\begin{wniosek}[Jednoelementowe kryterium]
+\label{ap:cor:flatness-regular-element}
+W hipotezach lokalnego kryterium
+niech $x\in\mathfrak m$ będzie niedzielnikiem
+zera w $A$. Jeśli mnożenie przez $f(x)$
+jest iniektywne na $M$ i $M/xM$
+jest płaski nad $A/(x)$, to $M$ jest
+płaski nad $A$.
+\end{wniosek}
+\begin{proof}
+Ciąg
+$0\to A\xrightarrow{x\cdot}A\to A/(x)\to0$
+jest wolną rezolucją $A/(x)$, więc
+$\operatorname{Tor}_1^A(A/(x),M)$ jest
+jądrem mnożenia przez $f(x)$ na $M$.
+Jądro jest zerowe z założenia.
+Stosujemy twierdzenie
+\ref{ap:thm:local-flatness-quotient} dla $J=(x)$.
+\end{proof}
+
+\begin{przyklad}[Zerowe włókno a zanik funktora Tor]
+\label{ap:ex:tor-local-finiteness}
+Niech $A=B=\mathbb Z_{(p)}$, gdzie $p$
+jest liczbą pierwszą, a $M=\mathbb Q/A$.
+Mnożenie przez $p$ na $M$ nie jest iniektywne,
+bo niezerowa klasa $1/p+A$ jest zabijana przez $p$.
+Zatem $M$ nie jest płaski nad $A$.
+Ten przykład pokazuje użycie warunku
+zaniku Tor: z rezolucji
+$0\to A\xrightarrow{p\cdot}A\to A/(p)\to0$
+wynika
+$\operatorname{Tor}_1^A(A/(p),M)
+=\ker(p\cdot:M\to M)\cong A/(p)$,
+gdyż klasy zabijane przez $p$ to
+$p^{-1}A/A$, izomorficzne z $A/pA$.
+Natomiast $M/pM=0$: dla każdej klasy $u+A$
+klasa $u/p+A$ jest jej przeciwobrazem przy
+mnożeniu przez $p$. Sam zerowy moduł
+po przejściu do ciała reszt nie implikuje
+płaskości ani zaniku Tor.
+\end{przyklad}
+
+\begin{przyklad}[Kryterium lokalne bez skończoności może zawodzić]
+\label{ap:ex:local-flat-nonfinite}
+Niech $A=B=k[x,y]_{(x,y)}$ i $M=A_x/yA_x$.
+Moduł $M$ nie jest zerowy, ponieważ
+$(A/(y))_x$ jest ciałem $k(x)$:
+lokalizacja $k[x]$ najpierw w $(x)$,
+następnie w $x$, odwraca każdy niezerowy
+wielomian. Element $y\ne0$ zabija cały $M$,
+więc $M$ nie jest płaski nad dziedziną $A$,
+bo płaskość zachowywałaby iniekcję
+$A\xrightarrow{y\cdot}A$.
+Z drugiej strony $\operatorname{Tor}_1^A(k,M)=0$.
+Aby to sprawdzić, wybierzmy wolną rezolucję
+$F_\bullet\to k$ nad $A$.
+Lokalizacja $F_{\bullet,x}$ jest dokładnym
+kompleksem wolnych $A_x$-modułów,
+augmentowanym do $k_x=0$.
+Jest to więc wolna rezolucja modułu zerowego.
+Mamy naturalny izomorfizm kompleksów
+$F_\bullet\otimes_A M\cong
+F_{\bullet,x}\otimes_{A_x}M$,
+gdyż $x$ działa na $M$ odwracalnie.
+Wszystkie dodatnie homologie znikają,
+bo obliczają Tor z modułem zerowym.
+Moduł $M$ nie jest skończenie generowany
+nad $B=A$: zachodzi $xM=M$, zatem
+$M=\mathfrak mM$, co dla niezerowego
+skończenie generowanego modułu przeczyłoby
+lematowi Nakayamy.
+\end{przyklad}
+
+\section{Wolność generyczna}
+
+\begin{twierdzenie}[Wolność generyczna]
+\label{ap:thm:generic-freeness}
+Niech $A$ będzie dziedziną noetherowską,
+$B$ algebrą skończonego typu nad $A$,
+a $M$ skończenie generowanym $B$-modułem.
+Istnieje $f\in A\setminus\{0\}$ takie, że
+$M_f$ jest wolnym $A_f$-modułem.
+Jego rząd nie musi być skończony.
+\end{twierdzenie}
+\begin{proof}
+Niech $P=A[X_1,\ldots,X_n]$ będzie pierścieniem
+wielomianów surjektywnie odwzorowywanym na $B$.
+Moduł $M$ jest skończenie generowany nad $P$,
+więc możemy zapisać $M=P^s/N$ dla
+podmodułu $N\subseteq P^s$.
+Połóżmy $K=\operatorname{Frac}A$.
+Lokalizacja daje
+$M_K=K[X_1,\ldots,X_n]^s/N_K$,
+gdzie $N_K$ jest podmodułem
+$K[X_1,\ldots,X_n]^s$.
+
+Przez jednomian modułowy rozumiemy
+$X^\alpha e_j$, gdzie
+$\alpha\in\mathbb N_0^n$, $1\le j\le s$,
+a $e_j$ to standardowe wektory.
+Porządkujemy jednomiany najpierw według
+całkowitego stopnia $|\alpha|$, następnie
+leksykograficznie według $\alpha$, na końcu
+według $j$. Jest to dobry porządek:
+dla danego ograniczenia stopnia jest tylko
+skończenie wiele jednomianów, więc każdy
+niepusty zbiór ma najmniejszy element.
+Mnożenie przez dowolny jednomian zachowuje
+ścisły porządek, gdyż dodaje ten sam wektor
+wykładników i nie zmienia $j$.
+Wektor wielomianowy niezerowy ma największy
+jednomian, nazywany wiodącym.
+
+Niech $L\subseteq K[X_1,\ldots,X_n]^s$
+będzie podmodułem generowanym przez wszystkie
+jednomiany wiodące niezerowych elementów $N_K$.
+Jest skończenie generowany, ponieważ
+$K[X_1,\ldots,X_n]$ jest noetherowski
+i wolny moduł rzędu $s$ jest skończenie
+generowany. Możemy zatem wybrać skończenie
+wiele jednomianów z pierwotnego zbioru,
+które generują $L$: każdy z dowolnych
+skończenie wielu generatorów $L$ można
+wyrazić jako skończoną kombinację
+pierwotnych jednomianów i zebrać wszystkie
+występujące w tych wyrażeniach.
+Oznaczmy wybrane jednomiany przez
+$u_1,\ldots,u_\ell$; dla każdego $u_i$
+wybierzmy $g_i\in N_K$ o jednomianie
+wiodącym $u_i$ oraz współczynniku wiodącym
+równym jeden (dzieląc przez współczynnik
+w ciele $K$).
+Każdy $g_i$ można przedstawić jako
+$h_i/a_i$ z $h_i\in N$ i $0\ne a_i\in A$.
+Wybierając $f=\prod_i a_i$ (dla $\ell=0$
+przyjmujemy $f=1$), otrzymujemy
+$g_i\in N_f$ i wszystkie ich współczynniki
+należą do $A_f$, a współczynniki wiodące
+nadal wynoszą jeden.
+
+Niech $\mathcal S$ będzie zbiorem
+jednomianów modułowych, które nie są
+podzielne przez żaden $u_i$ (podzielność
+wymaga tego samego wektora $e_j$
+oraz współrzędnościowego porównania
+wykładników). Pokażemy, że obrazy
+$\mathcal S$ tworzą bazę $M_f$ nad $A_f$.
+
+Dla dowolnego $v\in P_f^s$ usuwamy jego
+największy jednomian, który jest podzielny
+przez pewien $u_i$: odejmujemy odpowiedni
+$A_f$-współczynnik razy jednomian razy $g_i$.
+Jest to możliwe bez dzielenia w $A_f$,
+gdyż $g_i$ jest moniczny.
+Wszystkie wprowadzone w ten sposób
+jednomiany są od usuniętego mniejsze,
+gdyż porządek zachowuje się po
+mnożeniu. Największy jednomian podzielny
+ściśle maleje w każdym kroku, więc przez
+dobry porządek redukcja kończy się
+po skończenie wielu krokach.
+Otrzymujemy wektor będący kombinacją
+elementów $\mathcal S$, różniący się
+od $v$ o element $N_f$.
+To dowodzi generowania.
+
+Gdyby niezerowa skończona kombinacja
+elementów $\mathcal S$ należała do $N_f$,
+jej obraz po lokalizacji względem
+$A\setminus\{0\}$ byłby niezerowym elementem $N_K$,
+gdyż $A_f$ zanurza się w $K$.
+Jego jednomian wiodący należałby do $L$.
+W podmodule generowanym przez jednomiany
+$u_i$ każdy jednomian o niezerowym
+współczynniku w dowolnym elemencie jest
+podzielny przez któreś $u_i$: rozwijając
+każdą wielomianową kombinację generatorów,
+otrzymujemy tylko takie jednomiany, a
+redukcja współczynników nie tworzy nowych.
+Stąd nasz jednomian wiodący nie należy
+do $\mathcal S$, sprzeczność.
+Obrazy $\mathcal S$ są liniowo niezależne.
+Otrzymaliśmy bazę wolnego $A_f$-modułu
+$M_f$, dopuszczając również bazę pustą.
+\end{proof}
+
+\begin{przyklad}[Wolność tylko nad otwartym podzbiorem bazy]
+\label{ap:ex:generic-free-module}
+Niech $A=k[t]$, $B=A[x]$ oraz
+$M=B/(tx)$. Po odwróceniu $t$ mamy
+$M_t\cong A_t[x]/(x)\cong A_t$,
+więc moduł staje się wolny rzędu jeden.
+Przed lokalizacją niezerowa klasa $x$
+jest zabijana przez $t$.
+Jej niezerowość wynika na przykład z
+redukcji modulo $t$, gdzie obrazem jest
+niezerowy wielomian $x\in k[x]$.
+Zatem $M$ nie jest płaski nad dziedziną $A$.
+Z kolei sam $B=A[x]$ jest wolny nad $A$
+o bazie $1,x,x^2,\ldots$, której
+liczność jest nieskończona.
+Nawet moduł skończenie generowany nad
+$B$ nie musi mieć skończonej rangi nad $A_f$:
+dla $M=B$ i każdego $f\ne0$ po przejściu
+do ciała ułamków otrzymujemy
+$k(t)[x]$ o nieskończonym wymiarze.
+\end{przyklad}
+
+\section{Otwartość zbioru punktów płaskości}
+
+\begin{lemat}[Lokalizacja i skończoność modułu Tor]
+\label{ap:lem:tor-localization-finite}
+Niech $A\to B$ będzie homomorfizmem
+pierścieni noetherowskich, $N$ skończenie
+generowanym $A$-modułem, a $M$ skończenie
+generowanym $B$-modułem. Dla $i\ge0$
+moduł $\operatorname{Tor}_i^A(N,M)$
+jest skończenie generowany nad $B$.
+Jeśli $\mathfrak q$ jest ideałem pierwszym
+$B$ o kontrakcji $\mathfrak p$ w $A$, to
+\[
+ (\operatorname{Tor}_i^A(N,M))_{\mathfrak q}
+ \cong\operatorname{Tor}_i^{A_{\mathfrak p}}
+       (N_{\mathfrak p},M_{\mathfrak q}).
+\]
+\end{lemat}
+\begin{proof}
+Konstruujemy wolną rezolucję $F_\bullet\to N$
+nad $A$ o skończenie generowanych wyrazach.
+Istotnie wybieramy skończenie wiele generatorów
+$N$, a następnie skończenie wiele generatorów
+każdego jądra, możliwych dzięki noetherowskości.
+Przez zrównoważoność Tor obliczamy
+$\operatorname{Tor}_i^A(N,M)$ jako homologię
+$F_\bullet\otimes_A M$.
+Każdy wyraz jest skończoną sumą prostą
+kopii $M$ jako $B$-moduł.
+Różniczki są $B$-liniowe,
+gdyż $B$ działa na drugim czynniku,
+zatem homologie są skończenie generowanymi
+$B$-modułami przez noetherowskość.
+Lokalizacja modułów nad $B$ jest dokładna,
+więc komutuje z przejściem do jąder,
+obrazów i ilorazów w homologii.
+Ponadto
+\[
+ (F_j\otimes_A M)_{\mathfrak q}
+ \cong (F_j)_{\mathfrak p}
+                \otimes_{A_{\mathfrak p}}M_{\mathfrak q},
+\]
+gdyż elementy $A\setminus\mathfrak p$
+działają na $M_{\mathfrak q}$ odwracalnie.
+Izomorfizmy są naturalne w $F_j$,
+więc zgodne z różniczkami.
+Kompleks $(F_\bullet)_{\mathfrak p}$
+jest wolną rezolucją $N_{\mathfrak p}$
+nad $A_{\mathfrak p}$.
+Obliczenie homologii daje żądany izomorfizm.
+\end{proof}
+
+\begin{lemat}[Zbiory konstruowalne stabilne przy generyzacji]
+\label{ap:lem:constructible-generization-open}
+W spektrum pierścienia noetherowskiego
+zbiór konstruowalny $E$, który z każdym
+ideałem pierwszym zawiera także każdy
+mniejszy ideał pierwszy, jest otwarty.
+\end{lemat}
+\begin{proof}
+Niech $C=X\setminus E$, gdzie
+$X=\operatorname{Spec}A$.
+Zbiór $C$ jest konstruowalny i stabilny
+przy specjalizacji, tzn. z każdym pierwszym
+zawiera każdy większy pierwszy.
+Napiszmy $C=\bigcup_{j=1}^r(U_j\cap Z_j)$,
+gdzie $U_j$ są otwarte, $Z_j$ domknięte.
+Każdy $Z_j$ jest skończoną sumą
+nieprzywiedlnych domkniętych zbiorów
+$V(\mathfrak p_{jh})$.
+Dla każdego takiego zbioru, który przecina
+$U_j$, punkt generyczny $\mathfrak p_{jh}$
+należy do $U_j$:
+gdyby nie należał, domknięty zbiór
+$X\setminus U_j$ zawierałby jego domknięcie
+$V(\mathfrak p_{jh})$, sprzeczność.
+A więc $\mathfrak p_{jh}\in C$
+i przez stabilność przy specjalizacji
+całe $V(\mathfrak p_{jh})$ jest zawarte w $C$.
+Zatem $C$ jest dokładnie skończoną sumą
+tych składowych, które przecinają odpowiednie
+$U_j$, a więc jest domknięty.
+\end{proof}
+
+\begin{twierdzenie}[Otwartość zbioru punktów płaskości]
+\label{ap:thm:flat-locus-open}
+Niech $A$ będzie pierścieniem noetherowskim,
+$B$ algebrą skończonego typu nad $A$,
+a $M$ skończenie generowanym $B$-modułem.
+Wówczas zbiór
+\[
+ E=\{\mathfrak q\in\operatorname{Spec}B:
+ M_{\mathfrak q}\text{ jest płaski nad }
+ A_{\mathfrak q\cap A}\}
+\]
+jest otwarty w $\operatorname{Spec}B$.
+Dla homomorfizmu strukturalnego, który
+nie jest iniektywny, symbol
+$\mathfrak q\cap A$ oznacza przeciwobraz
+ideału $\mathfrak q$.
+\end{twierdzenie}
+\begin{proof}
+Niech $\pi:\operatorname{Spec}B\to\operatorname{Spec}A$
+będzie odwzorowaniem indukowanym przez
+homomorfizm strukturalny.
+Pierścień $B$ jest noetherowski z twierdzenia
+Hilberta o bazie.
+Najpierw pokażemy konstruowalność $E$,
+stosując indukcję noetherowską po
+domkniętych podzbiorach $Z$ podstawy.
+Teza indukcyjna: $E\cap\pi^{-1}(Z)$
+jest konstruowalny w $\operatorname{Spec}B$.
+Dla pustego zbioru jest to oczywiste.
+Jeśli $Z$ ma więcej niż jedną
+nieprzywiedlną składową domkniętą,
+stosujemy założenie indukcyjne do każdej
+z nich i bierzemy skończoną sumę.
+
+Dla niepustego nieprzywiedlnego $Z=V(\mathfrak p)$
+przechodzimy do dziedziny $A'=A/\mathfrak p$,
+algebry $B'=B/\mathfrak pB$ i skończenie
+generowanego $B'$-modułu $M'=M/\mathfrak pM$.
+Wolność generyczna
+(twierdzenie~\ref{ap:thm:generic-freeness})
+daje $0\ne\bar f\in A'$ takie, że
+$M'_{\bar f}$ jest wolny nad $A'_{\bar f}$.
+Dla reprezentanta $f\in A$ niech
+$U=Z\cap D(f)$; jest to niepusty względnie
+otwarty podzbiór $Z$.
+
+Ustalmy $\mathfrak q\in\pi^{-1}(U)$
+i $\mathfrak r=\pi(\mathfrak q)$.
+Wówczas $\mathfrak p\subseteq\mathfrak r$
+i $f\notin\mathfrak r$.
+Moduł $M_{\mathfrak q}/\mathfrak p M_{\mathfrak q}$
+jest płaski nad $A_{\mathfrak r}/\mathfrak pA_{\mathfrak r}$:
+najpierw lokalizujemy $M'_{\bar f}$
+w elementach bazy poza
+$\mathfrak r/\mathfrak p$, co zachowuje
+płaskość przez zmianę bazy,
+a następnie w obrazach elementów $B\setminus\mathfrak q$.
+Druga lokalizacja jest płaska nad bazą,
+ponieważ jest dokładną lokalizacją
+względem pierścienia działania i komutuje
+z iloczynem tensorowym nad bazą:
+dla dowolnej iniekcji modułów nad bazą
+najpierw stosujemy płaskość modułu,
+następnie dokładność lokalizacji.
+Tak otrzymujemy wymagany moduł ilorazowy.
+
+Homomorfizm lokalny
+$A_{\mathfrak r}\to B_{\mathfrak q}$
+spełnia hipotezy twierdzenia
+\ref{ap:thm:local-flatness-quotient}
+z $J=\mathfrak p A_{\mathfrak r}$
+i modułem $M_{\mathfrak q}$.
+Ponieważ warunek płaskości po ilorazie
+już zachodzi, mamy równoważność
+\[
+ \mathfrak q\in E
+ \iff\operatorname{Tor}_1^{A_{\mathfrak r}}
+ (A_{\mathfrak r}/\mathfrak p A_{\mathfrak r},
+                 M_{\mathfrak q})=0
+ \iff T_{\mathfrak q}=0,
+\]
+gdzie $T=\operatorname{Tor}_1^A(A/\mathfrak p,M)$;
+druga równoważność korzysta z lematu
+\ref{ap:lem:tor-localization-finite}.
+Ten sam lemat daje skończone generowanie
+$T$ nad $B$. Dla każdego skończenie
+generowanego modułu $T$ zbiór punktów
+zaniku lokalizacji jest otwarty i równy
+$\operatorname{Spec}B\setminus V(\operatorname{Ann}_B T)$:
+jeśli $T_{\mathfrak q}=0$, dla każdego
+z jego skończenie wielu generatorów
+istnieje element spoza $\mathfrak q$
+zabijający go, a iloczyn tych elementów
+zabija wszystkie. W drugą stronę
+element anihilatora spoza $\mathfrak q$
+staje się jednostką.
+
+Zatem $E\cap\pi^{-1}(U)$ jest przecięciem
+zbioru otwartego ze zbiorem lokalnie
+domkniętym $\pi^{-1}(U)$ i jest
+konstruowalny. Z założenia indukcyjnego
+$E\cap\pi^{-1}(Z\setminus U)$ również
+jest konstruowalny, ponieważ $Z\setminus U$
+jest właściwym podzbiorem domkniętym $Z$.
+Otrzymujemy tezę indukcyjną, biorąc ich sumę.
+Na całej podstawie dowodzi to konstruowalności $E$.
+
+Pozostaje dowieść stabilności przy generyzacji.
+Jeśli $\mathfrak q'\subseteq\mathfrak q$ i
+$\mathfrak q\in E$, to lokalizacja
+$M_{\mathfrak q}$ w obrazach
+$B\setminus\mathfrak q'$ daje $M_{\mathfrak q'}$.
+Jest to nadal moduł płaski nad
+$A_{\mathfrak r}$ przez dokładność
+lokalizacji nad $B_{\mathfrak q}$.
+Niech $\mathfrak r'=\pi(\mathfrak q')$.
+Ponieważ elementy $A\setminus\mathfrak r'$
+działają na $M_{\mathfrak q'}$ odwracalnie,
+przejście do iloczynu tensorowego z
+$A_{\mathfrak r'}$ daje ten sam moduł,
+teraz płaski nad $A_{\mathfrak r'}$
+przez zmianę bazy. Zatem $\mathfrak q'\in E$.
+Lemat~\ref{ap:lem:constructible-generization-open}
+daje otwartość $E$.
+\end{proof}
+
+\begin{przyklad}[Zbiór płaskości algebry z dwiema składowymi]
+\label{ap:ex:flat-locus-tx}
+Niech $A=k[t]$ i $B=A[x]/(tx)$.
+Jeśli $\mathfrak q$ nie zawiera $t$,
+to $B_{\mathfrak q}$ jest lokalizacją
+$B_t\cong A_t$, a więc płaski nad
+$A_{\mathfrak q\cap A}$.
+Dla $\mathfrak q$ zawierającego $t$
+klasa $x$ jest niezerowa w $B_{\mathfrak q}$.
+Istotnie anihilator $x$ w $B$ jest równy
+$(t)$, gdyż w $k[t,x]$ warunek
+$hx\in(tx)$ oznacza $h\in(t)$ przez
+skracanie niezerowego $x$.
+Jeśli $(t)\subseteq\mathfrak q$, żaden
+element spoza $\mathfrak q$ nie zabija $x$.
+Niezerowe $t$ w dziedzinie $A_{(t)}$
+zabija więc niezerowy element lokalizacji,
+co wyklucza płaskość.
+Zbiór płaskości wynosi dokładnie $D_B(t)$.
+\end{przyklad}
+
+\section{Kryterium płaskości przez regularną bazę}
+
+\begin{twierdzenie}[Kryterium płaskości przez wymiar (ang. miracle flatness)]
+\label{ap:thm:miracle-flatness}
+Niech $f:(A,\mathfrak m)\to(B,\mathfrak n)$
+będzie lokalnym homomorfizmem niezerowych
+noetherowskich pierścieni lokalnych.
+Załóżmy, że $A$ jest regularny, a $B$
+jest pierścieniem Cohena--Macaulaya.
+Jeżeli
+\[
+ \dim B=\dim A+\dim(B/\mathfrak mB),
+\]
+to $B$ jest płaski, a nawet wiernie płaski
+nad $A$.
+\end{twierdzenie}
+\begin{proof}
+Niech $d=\dim A$, $e=\dim(B/\mathfrak mB)$.
+Wybieramy regularny układ parametrów
+$x_1,\ldots,x_d$ pierścienia $A$,
+czyli podniesienia bazy $\mathfrak m/\mathfrak m^2$.
+Z twierdzenia~\ref{ga:thm:local-regular-parameters}
+elementy te generują $\mathfrak m$,
+tworzą ciąg regularny i po każdym ilorazie
+$A_i=A/(x_1,\ldots,x_i)$ otrzymujemy
+regularny pierścień lokalny wymiaru $d-i$.
+W szczególności obraz $x_{i+1}$ jest
+niedzielnikiem zera w $A_i$ dla $i<d$.
+
+W noetherowskim lokalnym pierścieniu
+$B/\mathfrak mB$ wybieramy układ parametrów
+długości $e$ i podnosimy jego elementy
+do $y_1,\ldots,y_e\in\mathfrak n$.
+Ideał $B$ generowany przez
+$f(x_1),\ldots,f(x_d),y_1,\ldots,y_e$
+ma pierwiastnik $\mathfrak n$:
+zawiera $\mathfrak mB$, a modulo ten ideał
+jego obrazy tworzą układ parametrów
+lokalnego włókna. Liczba generatorów
+jest równa $\dim B$ na mocy hipotezy.
+Otrzymaliśmy więc układ parametrów $B$.
+Ponieważ $B$ jest pierścieniem
+Cohena--Macaulaya, każdy taki układ
+jest ciągiem regularnym
+(twierdzenie~\ref{ga:thm:local-cm-parameters}
+dla $B$ jako własnego modułu).
+W szczególności jego początkowy odcinek
+$f(x_1),\ldots,f(x_d)$ jest regularny.
+Dla
+$B_i=B/(f(x_1),\ldots,f(x_i))$
+mnożenie przez obraz $f(x_{i+1})$
+jest zatem iniektywne na $B_i$ dla $i<d$.
+Wszystkie $B_i$ są noetherowskimi
+pierścieniami lokalnymi, niezerowymi,
+bo ideały ilorazu zawierają się
+w $\mathfrak n$.
+
+Homomorfizm $A_d\to B_d$ jest płaski,
+gdyż $A_d=A/\mathfrak m$ jest ciałem.
+Stosujemy indukcję w dół, od $i=d$.
+Jeżeli $B_{i+1}$ jest płaski nad $A_{i+1}$,
+stosujemy wniosek~\ref{ap:cor:flatness-regular-element}
+do lokalnego homomorfizmu $A_i\to B_i$
+i $B_i$ jako modułu nad samym sobą,
+ze wskazanym niedzielnikiem zera $x_{i+1}$.
+Iloraz modułu jest $B_{i+1}$, więc
+otrzymujemy płaskość $B_i$ nad $A_i$.
+Tak dochodzimy do $B=B_0$ płaskiego nad $A=A_0$.
+Dla $d=0$ wystarcza pierwszy krok nad ciałem.
+Wierność wynika z kryterium
+\ref{ap:thm:faithful-flat-criteria}, gdyż
+$B/\mathfrak mB\ne0$ dla homomorfizmu
+lokalnego niezerowych pierścieni.
+\end{proof}
+
+\begin{przyklad}[Płaska rodzina z osobliwym włóknem]
+\label{ap:ex:miracle-flat-hyperbola}
+Niech $A=k[t]_{(t)}$, $B=k[x,y]_{(x,y)}$,
+a $f:A\to B$ niech będzie indukowany
+przez przyporządkowanie $t\mapsto xy$.
+Jest to homomorfizm lokalny; wielomian
+w $t$ o niezerowym wyrazie stałym
+przechodzi na jednostkę $B$.
+Pierścienie $A$ i $B$ są regularne
+wymiarów odpowiednio jeden i dwa:
+w obu przypadkach wysokość ideału
+współrzędnościowego wynika ze wzoru
+\ref{ap:cor:height-polynomial-field},
+a liczba minimalnych generatorów
+ideału maksymalnego jest równa wymiarowi.
+Zatem $B$ jest Cohena--Macaulaya
+(wniosek~\ref{ga:cor:local-regular-cm}).
+Lokalne włókno
+$B/tB=k[x,y]_{(x,y)}/(xy)$ ma wymiar jeden.
+Każdy pierwszy zawierający $(xy)$ zawiera
+$(x)$ lub $(y)$, a odpowiednie ilorazy
+są lokalnymi pierścieniami wielomianów
+jednej zmiennej o wymiarze jeden.
+Stąd $\dim B=2=1+1$ i kryterium
+\ref{ap:thm:miracle-flatness} daje
+wierną płaskość $B$ nad $A$.
+Włókno nie jest regularne: jego ideał
+maksymalny modulo kwadrat ma wymiar dwa
+nad $k$ (relacja $xy$ ma stopień dwa),
+a wymiar Krulla wynosi jeden.
+Płaskość nie wymaga regularności włókna.
+\end{przyklad}
