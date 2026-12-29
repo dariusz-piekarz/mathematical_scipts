@@ -31,7 +31,7 @@
 | P2-15 | `9522824329632b8bcdca29f6de7f53087af0f47c` | 17 | 7 |
 | P2-16 | `58f52dfb4d331f66ba4e74036e41a304022cd4ee` | 14 | 3 |
 | P2-17 | `bae4c4592a031499388e548b59d5e6bd6d26a45c` | 18 | 6 |
-| P2-18 | `e7b2797f5e3ba62ab432b454e677daa079a56a3e` | 15 | 3 |
+| P2-18 | `45005fbbbbf25aaadd5e6f5c299a42f12038bda0` | 15 | 3 |
 | P2-19 | `84d32eb498e4912b0a9a385c414763c331576f68` | 12 | 4 |
 | P2-20 | `fdd08d9f5d001b93105a64e1254e2c019e7bc8c6` | 12 | 2 |
 
@@ -85,3 +85,5 @@ Korekta standardów RP2-09: Termin „przypisanie punktu S_n do kolejnego przedz
 Korekta standardów RP2-15: W ostatnim przejściu granicznym jawnie dopisano S, zmienną x i miarę dρ(x), zgodnie z poprzednią nierównością dla tej samej całki.
 
 Korekta standardów RP2-16: W trzech miejscach użyto „odwzorowanie inkluzji” zamiast „włożenie”; jest to kanoniczne C₁→D₁, ciągłe dzięki d₀(f,g)≤||f−g||∞.
+
+Korekta standardów RP2-18: „Z uwzględnieniem ich długości” precyzyjniej opisuje niezależność pełnych cykli regeneracyjnych wraz z długościami.
