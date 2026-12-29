@@ -47,6 +47,7 @@ class CommutativeAlgebraIntegration(unittest.TestCase):
                 self.assertEqual(s.count(r'\begin{proof}'),s.count(r'\end{proof}'))
                 self.assertFalse(re.search(r'(?<![\\A-Za-z])(?:qquad|quad)\b',s))
                 self.assertFalse(re.search(r'tożsamoś|prymarn|CAT-2[34]',s,re.I))
+                self.assertFalse(re.search(r'\bmap(?:a|y|ę|ie|ą)\b',s,re.I))
                 self.assertFalse(re.search(r'\\begin\{(?:zadanie|exercise|problem|cwiczenie)\}',s))
                 self.assertFalse(context_scan(s,p))
                 all_labels.extend(l.name for l in d.labels)
