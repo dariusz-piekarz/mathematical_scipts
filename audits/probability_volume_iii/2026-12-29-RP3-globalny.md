@@ -5,7 +5,7 @@
 - 23/23 aktywnych jednostek (22 rozdziały + wprowadzenie), kolejność P3-00–22 identyczna w katalogu, masterze i manifeście. 430 jednostek formalnych, 227 własnych dowodów, 108 przykładów i kontrprzykładów; brak środowisk zadań.
 - 757/757 odsyłaczy Reader (676 do właścicieli RP3, 81 zewnętrznych), 680/680 fizycznych odsyłaczy LaTeX (w tym 5 XR do innych tomów), 417 etykiet Reader, bez zduplikowanych etykiet i nierozwiązanych celów. 32 właścicieli zewnętrznych. Dwa odsyłacze wprowadzenia do RP3-01/02 oraz RP3-05→RP3-06 są odsyłaczami organizacyjnymi, nie założeniami w dowodach.
 - Przejście od deterministycznej całki Wienera do losowej Itô i wzoru Itô, następnie SDE/Feynman–Kac/Girsanow i miara Wienera, procesy Lévy'ego/Poisson/skoki, słabe i silne rozwiązania, całki po trajektoriach, rachunek ogólnych półmartyngałów, zmiana miary i czas lokalny, problem martyngałowy ↔ słabe SDE, Milstein. RP3-17 korzysta z dokładnych wyników P2-13/20; RP3-18 z RP3-11/12/17 i P2-03/14/20; RP3-19–22 z wcześniejszych wyników i właściwych właścicieli spoza tomu. Nie utożsamiamy ciągłych i skokowych całkowników, nawiasu opcjonalnego z przewidywalnym, słabej i ścieżkowej jednoznaczności ani silnego i słabego rzędu.
-- DG-01/E3/S3/R3 z audytów jednostkowych i zweryfikowanych blobów; standardy 0 unresolved/326. Zmienione po audycie jednostkowym są wyłącznie określone fragmenty: RP3-03 fleksja i RP3-00 skład trzech całek. Są rozliczone w odpowiednich raportach. Nie powtarzano dowodów niezmienionych.
+- DG-01/E3/S3/R3 z audytów jednostkowych i zweryfikowanych blobów; standardy 0 unresolved/326. Zmienione po audycie jednostkowym są wyłącznie określone fragmenty: RP3-03 fleksja, RP3-00 skład trzech całek oraz skrócenie redundantnych podsumowań RP3-04/07 po wykryciu dwóch trzywierszowych stron w poprawnie złożonym PDF produkcyjnym. Są rozliczone w odpowiednich raportach. Pierwszy dedykowany CI/PDF 52528774530 PASS, ale artefakt 239-stronicowy nie został przekazany ze względu na te dwie strony. Nowa kompilacja będzie odbiorem dokładnych zmienionych źródeł. Nie powtarzano dowodów niezmienionych.
 - Diagnostyczny pełny skład Unicode: 241 stron, bez błędów poleceń, niezdefiniowanych odsyłaczy, powielonych etykiet/kotwic, braków znaków i overfull. To nie jest PDF produkcyjny. Dedykowany workflow P3 sprawdzi manifest, strukturę i PDF pdfLaTeX. Router: workflow i manifest trafiają tylko do RP3, test strukturalny do RP3 bez dodatkowej kompilacji, full=false. Testy kontraktu routera 23/23 PASS.
 
 ## Dokładne źródła rozdziałów
@@ -15,10 +15,10 @@
 | P3-01 | `d3790ba3d907804570688e49d772cbbc2fa5ea19` | 12 | 9 |
 | P3-02 | `66641d6f3796e7125398dce3abaa565ffe20975d` | 14 | 10 |
 | P3-03 | `babdcf3413ff56e620eb67bd9ccf1b9de10ccb6f` | 9 | 6 |
-| P3-04 | `2eb5d207e9693542779537fc117a4b218165a994` | 8 | 7 |
+| P3-04 | `f054b04687adbd2929ff81b3328e65342c9edda1` | 8 | 7 |
 | P3-05 | `b393446c5306d501a76bac0bdf43b68957f8f682` | 8 | 7 |
 | P3-06 | `e8ebfc5fc5c6f8fb829412c5ccbadcda01c9128d` | 13 | 7 |
-| P3-07 | `758e4d7b0bdb88d4f028926c1beb321b050d63a9` | 8 | 4 |
+| P3-07 | `e8d5438c14b6ef49a1661590419e3043dbdba9dc` | 8 | 4 |
 | P3-08 | `543f4301c59158ffe07eda7f3c27255ef8235026` | 6 | 6 |
 | P3-09 | `7c2bb83173155548ed94ac1ac8a484aedd3cf5d5` | 12 | 5 |
 | P3-10 | `9dfc7faef2126c5fe34bd094da7fb7bb469bc749` | 11 | 6 |
