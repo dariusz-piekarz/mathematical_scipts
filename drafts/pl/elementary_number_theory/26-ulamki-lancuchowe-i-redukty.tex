@@ -1,0 +1,515 @@
+% TL-26 — Elementarna teoria liczb
+\chapter{Ułamki łańcuchowe i redukty}
+\label{tl:ch:continued-fractions}
+\providecommand{\atlasref}[2]{#2}
+
+Ułamki łańcuchowe dostarczają kanonicznego opisu
+liczb wymiernych oraz niekończących się rozwinięć
+liczb niewymiernych, z których kolejne skrócone
+ułamki dają coraz dokładniejsze przybliżenia.
+W tym rozdziale wyprowadzimy ich podstawowe
+własności algebraiczne i analityczne.
+Będzie to punkt wyjścia do periodyczności
+rozwinięć niewymierności kwadratowych, aproksymacji
+diofantycznej i równań Pella.
+
+Właściwy zakres to regularne, dodatnie ułamki
+łańcuchowe (poza pierwszym współczynnikiem).
+W topologii pojawiają się także rozwinięcia
+z dowolnymi współczynnikami całkowitymi, por.
+\atlasref{TWZ-12::def:gw-rational-cf}{definicję ułamka łańcuchowego splotu wymiernego},
+oraz rozwinięcia ujemne, por.
+\atlasref{TGRF-16::thm:tg-cf-algorithm}{algorytm ujemnego rozwinięcia}.
+Różnią się one konwencjami i nie należy mylić
+ich współczynników z regularnymi rozwinięciami
+rozpatrywanymi poniżej.
+
+\section{Skończone rozwinięcia regularne}
+
+\begin{definicja}[Regularny skończony ułamek łańcuchowy]
+\label{tl:def:finite-cf}
+Dla $a_0\in\mathbb Z$ i $a_1,\ldots,a_n\in\mathbb N$
+definiujemy
+\[
+ [a_0;a_1,\ldots,a_n]
+ =a_0+\frac{1}{a_1+\dfrac{1}{\ddots+
+                                      \dfrac{1}{a_n}}}.
+\]
+Dla $n=0$ przyjmujemy $[a_0]=a_0$.
+Wartość definiujemy od końca: ostatni ogon to $a_n$,
+a każdy wcześniejszy ma postać $a_j+1/t$,
+gdzie $t$ jest wartością następnego ogona.
+Skończone rozwinięcie nazywamy kanonicznym, jeżeli
+$n=0$ lub $a_n\ge2$.
+\end{definicja}
+
+Dodatniość współczynników od $a_1$ wzwyż oznacza,
+że wszystkie dzielenia w powyższym wzorze są
+dobrze określone, ponieważ kolejne ogony są dodatnie.
+Jeśli ostatni współczynnik wynosi 1, zachodzi
+\[
+ [a_0;a_1,\ldots,a_{n-1},1]
+ =[a_0;a_1,\ldots,a_{n-1}+1]
+ \quad(n\ge1),
+\]
+gdzie dla $n=1$ prawa strona to po prostu $[a_0+1]$.
+To wyjaśnia potrzebę konwencji dotyczącej
+ostatniego współczynnika.
+
+\begin{twierdzenie}[Algorytm rozwinięcia liczby wymiernej]
+\label{tl:thm:rational-cf-algorithm}
+Każda liczba wymierna $x$ ma dokładnie jedno
+skończone regularne rozwinięcie kanoniczne.
+Otrzymuje się je następującą procedurą.
+Najpierw $x_0=x$, $a_0=\lfloor x_0\rfloor$.
+Jeżeli $x_j=a_j$, procedura się kończy;
+w przeciwnym przypadku określamy
+\[
+ x_{j+1}=\frac1{x_j-a_j},
+ \qquad a_{j+1}=\lfloor x_{j+1}\rfloor.
+\]
+\end{twierdzenie}
+\begin{proof}
+Dla każdego niekończącego się kroku mamy
+$0<x_j-a_j<1$, więc $x_{j+1}>1$ i
+$a_{j+1}\ge1$. Jeżeli procedura kończy się
+w kroku $j\ge1$, to $x_j=a_j>1$,
+zatem $a_j\ge2$. Otrzymane rozwinięcie jest kanoniczne.
+
+Pokażemy, że dla liczby wymiernej algorytm
+musi się zakończyć. Zapiszmy dowolny aktualny ogon
+$x_j=P_j/Q_j$ jako ułamek nieskracalny z $Q_j>0$.
+Z dzielenia z resztą całkowitej liczby $P_j$
+przez $Q_j$ mamy
+$P_j=a_jQ_j+R_j$, gdzie $0\le R_j<Q_j$,
+również wtedy, gdy $P_j$ jest ujemne.
+Jeżeli $R_j=0$, kończymy.
+Jeżeli $R_j>0$, to
+$x_{j+1}=Q_j/R_j$. Ponieważ
+$\gcd(Q_j,R_j)=\gcd(Q_j,P_j)=1$,
+nowy ułamek jest nieskracalny, a jego mianownik
+$R_j$ jest dodatni i mniejszy od poprzedniego
+mianownika $Q_j$. Nie może istnieć nieskończony
+ściśle malejący ciąg dodatnich liczb całkowitych,
+więc procedura kończy się.
+Odwrócenie kolejnych równości
+$x_j=a_j+1/x_{j+1}$ wyznacza rozwinięcie $x$.
+
+Dla jednoznaczności rozpatrzmy dowolne
+kanoniczne rozwinięcie $[b_0;b_1,\ldots,b_k]$.
+Jeżeli $k=0$, wartość jest całkowita i
+algorytm kończy się natychmiast.
+Jeżeli $k\ge1$, wszystkie ogony zaczynające się
+od $b_j$ dla $j\ge1$ są większe od 1:
+ostatni ma $b_k\ge2$, a wcześniejszy to
+$b_j+1/t>1$. Stąd w każdym niekońcowym kroku
+wartość ogona leży ściśle między $b_j$ i $b_j+1$.
+Zatem jej część całkowita to $b_j$,
+a odwrócenie części ułamkowej daje następny ogon.
+Algorytm części całkowitych odtwarza więc
+dokładnie wszystkie współczynniki $b_j$.
+Ponieważ jego kroki są jednoznaczne, także
+kanoniczne rozwinięcie jest jednoznaczne.
+\end{proof}
+
+\begin{przyklad}[Liczba wymierna ujemna]
+Dla $x=-13/8$ mamy $a_0=-2$,
+gdyż $-2<-13/8<-1$.
+Kolejne ogony to $8/3$, $3/2$ i 2.
+Otrzymujemy
+\[
+ -\frac{13}{8}=[-2;2,1,2].
+\]
+Ostatni współczynnik jest równy 2, więc jest to
+rozwinięcie kanoniczne.
+Możemy również zapisać niekanonicznie
+$[-2;2,1,1,1]$, używając identyczności
+$[\ldots,1,1]=[\ldots,2]$.
+\end{przyklad}
+
+\section{Redukty i rekurencje}
+
+\begin{definicja}[Redukty ułamka łańcuchowego]
+Dla skończonego lub nieskończonego ciągu
+współczynników $a_0\in\mathbb Z$,
+$a_j\in\mathbb N$ dla $j\ge1$,
+jego $j$-tym reduktem nazywamy skończony
+ułamek łańcuchowy $[a_0;a_1,\ldots,a_j]$.
+\end{definicja}
+
+\begin{twierdzenie}[Rekurencje liczników i mianowników]
+\label{tl:thm:convergent-recurrence}
+Niech
+\[
+ p_{-2}=0,\quad p_{-1}=1,\qquad
+ q_{-2}=1,\quad q_{-1}=0
+\]
+i dla $j\ge0$ definiujemy
+\[
+ p_j=a_jp_{j-1}+p_{j-2},\qquad
+ q_j=a_jq_{j-1}+q_{j-2}.
+\]
+Wtedy dla każdego istniejącego reduktu
+$q_j>0$ oraz
+\[
+ [a_0;a_1,\ldots,a_j]=\frac{p_j}{q_j}.
+\]
+Ponadto dla $j\ge0$ mamy iloczyn macierzy
+\[
+ \begin{pmatrix}a_0&1\\1&0\end{pmatrix}
+ \cdots
+ \begin{pmatrix}a_j&1\\1&0\end{pmatrix}
+ =\begin{pmatrix}p_j&p_{j-1}\\q_j&q_{j-1}\end{pmatrix}.
+\]
+\end{twierdzenie}
+\begin{proof}
+Dla $j=0$ rekurencje dają $p_0=a_0$, $q_0=1$,
+więc macierz i pierwszy redukt mają postulowaną postać.
+Załóżmy, że wzór na iloczyn macierzy zachodzi
+do indeksu $j-1$.
+Mnożąc tę macierz przez
+$\begin{pmatrix}a_j&1\\1&0\end{pmatrix}$,
+otrzymujemy
+\[
+ \begin{pmatrix}
+ a_jp_{j-1}+p_{j-2}&p_{j-1}\\
+ a_jq_{j-1}+q_{j-2}&q_{j-1}
+ \end{pmatrix}
+ =\begin{pmatrix}p_j&p_{j-1}\\q_j&q_{j-1}\end{pmatrix}.
+\]
+To dowodzi wzoru dzięki indukcji.
+Mamy $q_0=1$, $q_1=a_1\ge1$ (jeżeli $a_1$ istnieje),
+a z rekurencji i $a_j\ge1$ dla $j\ge1$
+wynika $q_j>0$ dla wszystkich $j\ge0$.
+
+Pozostaje dowieść, że iloraz daje wartość reduktu.
+Macierz $M(a)=\begin{pmatrix}a&1\\1&0\end{pmatrix}$
+przenosi kolumnę $(P,Q)^{\mathsf T}$ na $(aP+Q,P)^{\mathsf T}$.
+Jeżeli $P,Q>0$, odpowiada to zastąpieniu dodatniej
+liczby $P/Q$ przez $a+Q/P$.
+Zaczynając od kolumny $(a_j,1)^{\mathsf T}$ dla $j\ge1$
+i kolejno stosując $M(a_{j-1}),\ldots,M(a_0)$,
+otrzymujemy wektor reprezentujący wartość
+rozwinięcia od końca. Aż do ostatniego kroku
+współczynniki są dodatnie, więc wszystkie
+odwracane ilorazy są dodatnie; ostatni krok może
+zmienić znak licznika, lecz nie mianownika.
+Zauważmy także, że
+$(a_j,1)^{\mathsf T}=M(a_j)(1,0)^{\mathsf T}$.
+Iloczyn macierzy daje zatem dokładnie
+pierwszą kolumnę $(p_j,q_j)^{\mathsf T}$,
+co dowodzi wzoru na redukt. Przypadek $j=0$
+został już sprawdzony.
+\end{proof}
+
+\begin{twierdzenie}[Wyznacznik i nieskracalność reduktów]
+\label{tl:thm:convergent-determinant}
+Dla każdego $j\ge0$ zachodzi
+\[
+ p_jq_{j-1}-p_{j-1}q_j=(-1)^{j+1}.
+\]
+W szczególności $\gcd(p_j,q_j)=1$.
+Dla $j\ge1$:
+\[
+ \frac{p_j}{q_j}-\frac{p_{j-1}}{q_{j-1}}
+ =\frac{(-1)^{j+1}}{q_jq_{j-1}}.
+\]
+\end{twierdzenie}
+\begin{proof}
+Każda macierz $M(a_l)$ ma wyznacznik $-1$.
+Z multiplikatywności wyznacznika i
+twierdzenia~\ref{tl:thm:convergent-recurrence}
+wyznacznik iloczynu $j+1$ macierzy wynosi
+$(-1)^{j+1}$. Jest to dokładnie pierwsza równość.
+Każdy wspólny dzielnik $p_j,q_j$ dzieli
+lewą stronę, a więc dzieli 1 lub $-1$.
+Zatem NWD wynosi 1.
+Dla $j\ge1$ oba mianowniki są dodatnie, więc
+dzieląc identyczność przez $q_jq_{j-1}$,
+otrzymujemy wzór na różnicę.
+\end{proof}
+
+\begin{stwierdzenie}[Wzrost mianowników]
+\label{tl:prop:convergent-denominators}
+Mamy $q_0=1$, $q_1=a_1\ge1$, a dla $j\ge2$
+\[
+ q_j\ge q_{j-1}+q_{j-2}>q_{j-1}.
+\]
+W szczególności dla nieskończonego rozwinięcia
+$q_j\to\infty$.
+\end{stwierdzenie}
+\begin{proof}
+Dla $j\ge2$ współczynnik $a_j\ge1$,
+a oba wcześniejsze mianowniki są dodatnie.
+Rekurencja daje
+$q_j=a_jq_{j-1}+q_{j-2}\ge q_{j-1}+q_{j-2}>
+q_{j-1}$.
+Od indeksu 2 mianowniki rosną ściśle jako
+dodatnie liczby całkowite. Dla nieskończonego
+ciągu muszą więc dążyć do nieskończoności.
+\end{proof}
+
+\begin{przyklad}[Rekurencje na przykładzie 13/8]
+Dla $13/8=[1;1,1,1,2]$ rekurencje dają
+\[
+ \begin{array}{c|ccccc}
+ j&0&1&2&3&4\\ \hline
+ a_j&1&1&1&1&2\\
+ p_j&1&2&3&5&13\\
+ q_j&1&1&2&3&8
+ \end{array}
+\]
+Różnice sąsiednich reduktów mają naprzemienne
+znaki, a ich liczniki po sprowadzeniu do wspólnego
+mianownika $q_jq_{j-1}$ to $\pm1$.
+\end{przyklad}
+
+\section{Wzór z ogonem i dokładny błąd}
+
+\begin{stwierdzenie}[Wzór z ogonem]
+\label{tl:prop:cf-tail}
+Niech $p_j,q_j$ będą licznikami i mianownikami
+reduktów pierwszych $j+1$ współczynników.
+Dla $t>0$ mamy
+\[
+ [a_0;a_1,\ldots,a_j,t]
+ =\frac{tp_j+p_{j-1}}{tq_j+q_{j-1}}.
+\]
+W tym zapisie ostatni ogon $t$ może być
+dowolną dodatnią liczbą rzeczywistą.
+\end{stwierdzenie}
+\begin{proof}
+Ułamek z ogonem $t$ powstaje przez złożenie
+przekształceń $u\mapsto a_l+1/u$ od $l=j$ do $l=0$.
+Z notacji macierzowej z dowodu twierdzenia
+\ref{tl:thm:convergent-recurrence} wartość
+odpowiada wektorowi
+\[
+ \begin{pmatrix}p_j&p_{j-1}\\q_j&q_{j-1}\end{pmatrix}
+ \begin{pmatrix}t\\1\end{pmatrix}
+ =\begin{pmatrix}tp_j+p_{j-1}\\tq_j+q_{j-1}\end{pmatrix}.
+\]
+Ponieważ $t>0$, $q_j>0$ i $q_{j-1}\ge0$
+(także $q_{-1}=0$), mianownik jest dodatni,
+więc iloraz jest dobrze określony.
+\end{proof}
+
+Dla dowolnej liczby niewymiernej $\alpha$ stosujemy
+algorytm części całkowitych jak w przypadku
+liczby wymiernej. Nie może się on zatrzymać:
+gdyby pewien ogon $\alpha_j$ był całkowity,
+odwrócenie skończonego ciągu równości
+$\alpha_i=a_i+1/\alpha_{i+1}$ przedstawiałoby
+$\alpha$ jako liczbę wymierną.
+Dostajemy nieskończony ciąg $a_0,a_1,\ldots$ i
+ogony zupełne $\alpha_j$ z
+\[
+ a_j=\lfloor\alpha_j\rfloor,\qquad
+ \alpha_j=a_j+\frac1{\alpha_{j+1}},\qquad
+ \alpha_{j+1}>1.
+\]
+W szczególności dla każdego $j\ge0$
+$\alpha=[a_0;a_1,\ldots,a_j,\alpha_{j+1}]$.
+
+\begin{twierdzenie}[Dokładna formuła błędu reduktu]
+\label{tl:thm:convergent-error}
+Jeżeli $\alpha$ jest niewymierna, to dla każdego
+$j\ge0$
+\[
+ \alpha-\frac{p_j}{q_j}
+ =\frac{(-1)^j}{q_j(q_j\alpha_{j+1}+q_{j-1})}.
+\]
+W szczególności redukty o parzystych indeksach są
+mniejsze od $\alpha$, a o nieparzystych większe.
+Ponadto
+\[
+ \frac{1}{q_j(q_{j+1}+q_j)}
+ <\left|\alpha-\frac{p_j}{q_j}\right|
+ <\frac1{q_jq_{j+1}}.
+\]
+\end{twierdzenie}
+\begin{proof}
+Stosujemy wzór z ogonem $t=\alpha_{j+1}$:
+\[
+ \alpha=\frac{p_j\alpha_{j+1}+p_{j-1}}
+                 {q_j\alpha_{j+1}+q_{j-1}}.
+\]
+Odejmując $p_j/q_j$ i upraszczając licznik:
+\[
+ \alpha-\frac{p_j}{q_j}
+ =\frac{p_{j-1}q_j-p_jq_{j-1}}
+        {q_j(q_j\alpha_{j+1}+q_{j-1})}.
+\]
+Z identyczności wyznacznikowej
+(twierdzenie~\ref{tl:thm:convergent-determinant})
+licznik wynosi $(-1)^j$.
+Mianownik jest dodatni, co daje znaki błędów.
+
+Ponieważ
+$\alpha_{j+1}=a_{j+1}+1/\alpha_{j+2}$,
+z rekurencji mianowników dostajemy
+\[
+ q_j\alpha_{j+1}+q_{j-1}
+ =a_{j+1}q_j+q_{j-1}+\frac{q_j}{\alpha_{j+2}}
+ =q_{j+1}+\frac{q_j}{\alpha_{j+2}}.
+\]
+Z $\alpha_{j+2}>1$ wynika
+$q_{j+1}<q_j\alpha_{j+1}+q_{j-1}<q_{j+1}+q_j$.
+Mnożąc przez dodatnie $q_j$ i odwracając
+nierówności, otrzymujemy oba ograniczenia.
+\end{proof}
+
+\begin{wniosek}[Naprzemienne przybliżanie bez przeskoków]
+\label{tl:cor:convergent-interlacing}
+Dla rozwinięcia liczby niewymiernej $\alpha$
+ciąg reduktów parzystych jest ściśle rosnący,
+a ciąg reduktów nieparzystych jest ściśle malejący.
+Dla wszystkich $j\ge0$ zachodzi
+\[
+ \left|\alpha-\frac{p_j}{q_j}\right|<\frac1{q_j^2},
+ \qquad \frac{p_j}{q_j}\longrightarrow\alpha.
+\]
+\end{wniosek}
+\begin{proof}
+Dla kolejnych reduktów wzór rekurencyjny daje
+\[
+ \frac{p_{j+2}}{q_{j+2}}
+ -\frac{p_j}{q_j}
+ =\frac{a_{j+2}(p_{j+1}q_j-p_jq_{j+1})}{q_{j+2}q_j}.
+\]
+Wyznacznik w liczniku ma znak $(-1)^{j+2}=(-1)^j$,
+a pozostałe czynniki są dodatnie.
+Stąd wzrost ciągu parzystego i spadek nieparzystego.
+Z twierdzenia~\ref{tl:thm:convergent-error}
+wiemy, że każdy ciąg pozostaje po odpowiedniej
+stronie $\alpha$.
+Ponadto $q_{j+1}\ge q_j$ i $q_j\to\infty$ ze
+stwierdzenia~\ref{tl:prop:convergent-denominators},
+więc górne ograniczenie błędu daje
+$|\alpha-p_j/q_j|<1/(q_jq_{j+1})\le1/q_j^2\to0$.
+\end{proof}
+
+\section{Zbieżność dowolnego nieskończonego rozwinięcia}
+
+Do tej pory badaliśmy rozwinięcie uzyskane z
+konkretnej niewymiernej liczby rzeczywistej.
+Pokażemy teraz, że każdy nieskończony ciąg
+dopuszczalnych współczynników wyznacza dokładnie
+jedną liczbę niewymierną.
+
+\begin{twierdzenie}[Zbieżność nieskończonego ułamka łańcuchowego]
+\label{tl:thm:infinite-cf-convergence}
+Niech $a_0\in\mathbb Z$ i $a_j\in\mathbb N$
+dla $j\ge1$.
+Ciąg reduktów $p_j/q_j$ ma granicę $\alpha\in\mathbb R$.
+Liczba $\alpha$ jest niewymierna, a jej rozwinięcie
+uzyskane algorytmem części całkowitych jest dokładnie
+podanym ciągiem współczynników.
+\end{twierdzenie}
+\begin{proof}
+Dla każdego $j\ge0$ oznaczmy przez $I_j$
+zamknięty przedział o końcach
+$p_j/q_j$ oraz $p_{j+1}/q_{j+1}$.
+Z rekurencji:
+\[
+ \frac{p_{j+2}}{q_{j+2}}
+ =\frac{a_{j+2}q_{j+1}}{q_{j+2}}
+       \frac{p_{j+1}}{q_{j+1}}
+  +\frac{q_j}{q_{j+2}}\frac{p_j}{q_j}.
+\]
+Współczynniki obu składników są ściśle dodatnie,
+a ich suma jest równa 1 z rekurencji mianowników.
+Ponieważ sąsiednie redukty są różne na mocy
+identyczności wyznacznikowej, redukt o indeksie
+$j+2$ leży ściśle wewnątrz $I_j$.
+Stąd $I_{j+1}\subset I_j$, a $p_j/q_j$ nie należy
+do $I_{j+1}$.
+Długość przedziału $I_j$ wynosi dokładnie
+$1/(q_jq_{j+1})$ ze wzoru na różnicę sąsiednich
+reduktów. Długości dążą do 0, gdyż mianowniki
+dążą do nieskończoności.
+Z zupełności prostej rzeczywistej i własności
+zagnieżdżonych zamkniętych przedziałów wynika,
+że istnieje dokładnie jedna liczba $\alpha$
+należąca do wszystkich $I_j$.
+Wtedy $|\alpha-p_j/q_j|\le |I_j|\to0$,
+czyli redukty są zbieżne do $\alpha$.
+Ponadto $\alpha$ nie jest żadnym z reduktów,
+ponieważ $\alpha\in I_{j+1}$, a $p_j/q_j\notin I_{j+1}$.
+
+Gdyby $\alpha=P/Q$ była wymierna z $P\in\mathbb Z$,
+$Q\in\mathbb N$, to dla każdego $j$
+różnica $Pq_j-Qp_j$ byłaby niezerową
+liczbą całkowitą. Wtedy
+\[
+ \left|\alpha-\frac{p_j}{q_j}\right|
+ =\frac{|Pq_j-Qp_j|}{Qq_j}\ge\frac1{Qq_j}.
+\]
+Jednocześnie z przynależności $\alpha$ do $I_j$
+wiemy, że ten błąd nie przekracza
+$1/(q_jq_{j+1})$. Porównanie daje $q_{j+1}\le Q$
+dla wszystkich $j$, sprzecznie ze wzrostem mianowników.
+Zatem $\alpha$ jest niewymierna.
+
+Pozostaje dowieść, że rozwinięcie algorytmiczne
+liczby $\alpha$ ma zadane współczynniki.
+Dla każdego $l\ge0$ powtarzamy już udowodnione
+rozumowanie o zbieżności dla nieskończonego ogona
+$a_l,a_{l+1},\ldots$. Oznaczamy jego granicę przez
+$t_l$; w szczególności $t_0=\alpha$.
+Dla $l\ge1$ wszystkie skończone redukty tego ogona
+są dodatnie i nie mniejsze od $a_l\ge1$,
+zatem $t_l\ge a_l\ge1$.
+Dla skończonego ogona mamy dokładnie
+$[a_l;\ldots,a_k]=a_l+1/[a_{l+1};\ldots,a_k]$
+dla $k>l$.
+Przechodząc do granicy $k\to\infty$ i używając
+$t_{l+1}\ge1$, otrzymujemy
+\[
+ t_l=a_l+\frac1{t_{l+1}}.
+\]
+Dla $l\ge1$ wynika stąd $t_l>a_l\ge1$,
+bo $t_{l+1}$ jest dodatnie i skończone.
+Zatem dla każdego $l\ge0$ zachodzi
+$0<1/t_{l+1}<1$ i $\lfloor t_l\rfloor=a_l$.
+Odwrotność części ułamkowej $t_l-a_l$
+jest równa $t_{l+1}$.
+Algorytm części całkowitych startujący od $\alpha=t_0$
+odzyskuje więc dokładnie wszystkie $a_l$.
+\end{proof}
+
+\begin{wniosek}[Jednoznaczność nieskończonych rozwinięć]
+Każda liczba niewymierna ma dokładnie jedno
+nieskończone regularne rozwinięcie ułamkowe.
+\end{wniosek}
+\begin{proof}
+Algorytm części całkowitych określa współczynniki
+jednoznacznie i nie może się zatrzymać
+dla liczby niewymiernej.
+Z wniosku~\ref{tl:cor:convergent-interlacing}
+reduktami przybliżamy tę liczbę zbieżnie,
+więc rozwinięcie ma tę samą granicę.
+Odwrotnie, jeśli dowolny nieskończony ciąg
+dopuszczalnych współczynników ma granicę równą
+danej liczbie niewymiernej, twierdzenie
+\ref{tl:thm:infinite-cf-convergence} mówi, że
+współczynniki muszą być dokładnie wynikiem
+jednoznacznego algorytmu części całkowitych.
+\end{proof}
+
+\begin{przyklad}[Nieskończone rozwinięcie z samymi jedynkami]
+Niech $\alpha=[1;1,1,1,\ldots]$,
+którego zbieżność wynika z powyższego twierdzenia.
+Ogon po odrzuceniu pierwszego współczynnika
+ma identyczny ciąg współczynników, więc tę samą granicę.
+Z równości z dowodu zbieżności dostajemy
+$\alpha=1+1/\alpha$, a więc
+$\alpha^2-\alpha-1=0$.
+Ponieważ $\alpha>1$, rozwiązanie to
+\[
+ \alpha=\frac{1+\sqrt5}{2}.
+\]
+Jest to złota liczba. Kolejne redukty mają liczniki
+i mianowniki odpowiadające rekurencji Fibonacciego,
+co wynika z obu rekurencji przy $a_j=1$.
+\end{przyklad}
