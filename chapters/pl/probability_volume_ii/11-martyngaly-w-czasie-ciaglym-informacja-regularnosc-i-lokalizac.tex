@@ -1,8 +1,9 @@
 \chapter{Martyngały w czasie ciągłym: informacja, regularność i lokalizacja}
 \label{ch:mart-cont}
+\providecommand{\atlasref}[2]{#2}
 
 \section{Dlaczego przejście od czasu dyskretnego nie jest automatyczne?}
-W tomie I (rozdział~\ref{I-ch:nadmartyngaly})
+W tomie I (martyngały i nadmartyngały\IfFileExists{probability_volume_i.aux}{, rozdział~\ref{I-ch:nadmartyngaly}}{})
 badaliśmy martyngały w czasie dyskretnym.
 Martyngał był ciągiem $(M_n)_{n\ge0}$, którego
 warunkowa prognoza następnej wartości, przy znajomości przeszłości,
@@ -57,22 +58,14 @@ $\{\E[X\mid\calG]:\calG\subseteq\calF\text{ jest pod-}\sigma\text{-ciałem}\}$
 jest jednostajnie całkowalna.
 \end{lemat}
 \begin{proof}
-Ustalmy $K>0$ i rozłóżmy $X=U+V$, gdzie
-$U=X\chi_{\{|X|\le K/2\}}$ oraz
-$V=X\chi_{\{|X|>K/2\}}$. Dla dowolnego $\calG$
-połóżmy $Y=\E[X\mid\calG]$. Wówczas
-$|\E[U\mid\calG]|\le K/2$, skąd na zdarzeniu
-$\{|Y|>K\}$ zachodzi $|\E[V\mid\calG]|>K/2$
-i $|Y|\le K/2+|\E[V\mid\calG]|\le2|\E[V\mid\calG]|$.
-Dlatego
+Jest to lemat~\ref{lem:ui-cond} z rozdziału
+o filtracjach: obcięcie $X$ na poziomie $K/2$ daje
+dla dowolnego $\calG$ dokładne oszacowanie
 \[
-\E[|Y|\chi_{\{|Y|>K\}}]
-\le2\E|\E[V\mid\calG]|
-\le2\E|V|
-=2\E[|X|\chi_{\{|X|>K/2\}}].
+\E[|\E[X\mid\calG]|\chi_{\{|\E[X\mid\calG]|>K\}}]
+\le 2\E[|X|\chi_{\{|X|>K/2\}}],
 \]
-Prawa strona nie zależy od $\calG$ i dąży do zera
-przy $K\to\infty$ dzięki całkowalności $X$.
+którego prawa strona dąży do zera niezależnie od $\calG$.
 \end{proof}
 
 \begin{wniosek}[Jednostajna całkowalność na skończonym horyzoncie]
@@ -97,30 +90,11 @@ Wtedy
 $\E[X\mid\calG_n]\to\E[X\mid\calG_\infty]$ w $L^1$.
 \end{lemat}
 \begin{proof}
-Najpierw niech $X\in L^2$ i $Y_n=\E[X\mid\calG_n]$.
-Dla $m\ge n$ mamy $Y_m=\E[Y_n\mid\calG_m]$.
-Ortogonalność rzutu warunkowego daje
-$\|Y_n-Y_m\|_2^2=\|Y_n\|_2^2-\|Y_m\|_2^2$.
-Normy $\|Y_n\|_2$ maleją i są nieujemne, zatem
-$(Y_n)$ jest ciągiem Cauchy'ego w $L^2$. Niech $Y$
-będzie jego granicą. Wybierzmy podciąg $(Y_{n_j})$ zbieżny prawie na pewno
-do $Y$, co jest możliwe dzięki zbieżności w $L^2$.
-Aby uzyskać jedną wersję mierzalną względem
-przecięcia także bez założenia zupełności $\calG_k$,
-definiujemy $\widehat Y$ jako granicę tego podciągu
-tam, gdzie istnieje skończona granica, a poza tym
-jako zero. Dla każdego $k$ definicja zależy wyłącznie
-od ogona podciągu o indeksach $n_j\ge k$, dlatego
-$\widehat Y$ jest $\calG_k$-mierzalna dla wszystkich $k$
-i w konsekwencji $\calG_\infty$-mierzalna.
-Ponadto $\widehat Y=Y$ p.n.; dalej używamy tej wersji.
-Dla $A\in\calG_\infty$ i wszystkich $n$ mamy
-$\E[Y_n\chi_A]=\E[X\chi_A]$; przejście do granicy
-w $L^1$ identyfikuje $Y=\E[X\mid\calG_\infty]$.
-Dla ogólnego $X\in L^1$ przybliżamy $X$ obcięciami
-$X^{(K)}\in L^2$. Kontrakcja warunkowania w $L^1$
-pozwala przenieść zbieżność z $X^{(K)}$ na $X$ po
-przejściu $K\to\infty$.
+Jest to w szczególności zbieżność w $L^1$
+z \atlasref{P1-15::thm:rp1-15-reverse-martingale}{twierdzenia Lévy'ego o malejącej informacji},
+gdzie udowodniono również zbieżność p.n. i mierzalność
+wersji granicznej względem przecięcia $\sigma$-ciał,
+bez założenia ich zupełności.
 \end{proof}
 
 \begin{lemat}[Zbieżność w $L^1$ dla malejącej informacji]
@@ -217,7 +191,7 @@ chwilach. Oczekiwana liczba przekroczeń przedziału
 $[a,b]$ jest ograniczona przez stałą zależną od
 $a,b$ i $\E|X|$, a nie od liczby punktów próbkowania:
 taki wniosek wynika z nierówności przekroczeń
-Dooba z tomu I, rozdział~\ref{I-ch:nadmartyngaly}:
+Dooba z tomu I (martyngały i nadmartyngały\IfFileExists{probability_volume_i.aux}{, rozdział~\ref{I-ch:nadmartyngaly}}{}):
 dla martyngału na skończonej siatce
 $(b-a)\E U[a,b]\le\E[(M_T-a)^+]-\E[(M_0-a)^+]$
 i prawa strona jest nie większa od $\E|X|+|a|$.
@@ -290,6 +264,63 @@ a prawostronna ciągłość rozszerza zgodność
 na wszystkie chwile jednocześnie.
 \end{proof}
 
+\begin{twierdzenie}[Przedłużenie martyngału z gęstej siatki czasu]
+\label{thm:rp2-11-dense-extension}
+Niech filtracja $(\calF_t)$ spełnia warunki zwykłe
+i niech $D\subseteq[0,\infty)$ będzie przeliczalny,
+gęsty, nieograniczony i niech $0\in D$.
+Załóżmy, że dla każdego $r\in D$ dana jest
+zmienna $Y_r\in L^1(\calF_r)$ i że
+$\E[Y_s\mid\calF_r]=Y_r$ p.n. dla $r\le s$ w $D$.
+Wtedy istnieje adaptowany martyngał c\`adl\`ag $M$
+na całej półprostej, taki że $M_r=Y_r$ p.n. dla $r\in D$.
+Jest on wyznaczony jednoznacznie z dokładnością
+do nierozróżnialności.
+\end{twierdzenie}
+\begin{proof}
+Wybierzmy ściśle rosnący ciąg $T_n\in D$ dążący
+do nieskończoności. Na $[0,T_n]$ rozważmy
+$M^{(n)}_t=\E[Y_{T_n}\mid\calF_t]$ i weźmy jego
+modyfikację c\`adl\`ag na mocy
+twierdzenia~\ref{thm:regularizacja}.
+Dla każdego $r\in D\cap[0,T_n]$ mamy
+$M^{(n)}_r=Y_r$ p.n. przez hipotezę.
+Dla $n\le m$ oba procesy zgadzają się p.n.
+w każdej z przeliczalnie wielu chwil z
+$D\cap[0,T_n]$, włącznie z $T_n$.
+Prawostronna ciągłość daje zgodność na całym
+$[0,T_n]$: dla $t<T_n$ wybieramy ciąg punktów
+z $D\cap(t,T_n]$ malejący do $t$, a punkt
+$T_n$ jest już objęty zgodnością.
+Przecinając zbiory pełnej miary dla
+wszystkich par $n,m$, możemy skleić
+$M_t=M^{(n)}_t$ dla dowolnego $n$ z $t\le T_n$.
+Na dopełnieniu tego zbioru przyjmujemy zerową
+trajektorię; zmiana jest $\calF_0$-mierzalna.
+W ten sposób $M$ ma trajektorie c\`adl\`ag
+i jest adaptowany. Dla $0\le s\le t$
+wybieramy $n$ z $t\le T_n$; na tym horyzoncie
+$M$ jest nierozróżnialny od $M^{(n)}$,
+stąd całkowalność i równość martyngałowa.
+Zgodność na $D$ także wynika z konstrukcji.
+Dwa przedłużenia zgadzają się poza jednym zbiorem
+zerowym na $D$, a przez prawostronną ciągłość
+w każdej chwili, co daje jednoznaczność.
+\end{proof}
+
+\begin{przyklad}[Martyngał dany wyłącznie w chwilach wymiernych]
+Dla procesu Wienera $W$ w jego zwykłej filtracji naturalnej i ustalonego $\theta\in\R$
+rodzina $Y_r=\exp(\theta W_r-\theta^2r/2)$,
+$r\in\Q\cap[0,\infty)$, spełnia założenia
+twierdzenia, gdyż niezależne normalne przyrosty
+mają funkcję tworzącą momenty
+$\E\exp(\theta(W_s-W_r))=\exp(\theta^2(s-r)/2)$.
+Przedłużenie można więc odzyskać z przeliczalnej
+siatki. W tym przypadku jest nierozróżnialne od
+ciągłego procesu otrzymanego z tego samego wzoru
+dla wszystkich rzeczywistych chwil.
+\end{przyklad}
+
 \begin{twierdzenie}[Ogólne twierdzenie regularizacyjne Dooba]
 \label{thm:doob-general-regularization}
 Niech $(\calF_t)$ spełnia warunki zwykłe, a $X$ będzie
@@ -306,8 +337,7 @@ o ciągłości średniej. Dla $T>0$ połóżmy
 $D_T=(\Q\cap[0,T])\cup\{T\}$.
 Wybieramy rosnący ciąg skończonych siatek
 zawierających $0,T$ i wyczerpujących $D_T$.
-Na każdej z nich nierówność przekroczeń Dooba (tom I,
-rozdział~\ref{I-ch:nadmartyngaly}) daje
+Na każdej z nich nierówność przekroczeń Dooba (tom I, martyngały i nadmartyngały\IfFileExists{probability_volume_i.aux}{, rozdział~\ref{I-ch:nadmartyngaly}}{}) daje
 $(b-a)\E U[a,b]\le \E[(X_T-a)^+]-
 \E[(X_0-a)^+]$; w szczególności prawa strona
 jest nie większa od $\E|X_T|+|a|$.
@@ -431,20 +461,13 @@ o wszędzie prawostronnie ciągłych trajektoriach, a $\tau$ czasem zatrzymania.
 Dla każdego $t\ge0$ zmienna $X_{t\wedge\tau}$ jest $\calF_t$-mierzalna.
 \end{lemat}
 \begin{proof}
-Ustalmy $t>0$. Przybliżamy $\tau\wedge t$ od góry przez czasy
-$\rho_n=2^{-n}\lceil2^n(\tau\wedge t)\rceil\wedge t$, które
-przyjmują skończenie wiele wartości z $[0,t]$ i są czasami
-zatrzymania. Dla każdego $n$ mamy
-$X_{\rho_n}=\sum_{u\in D_n}X_u\chi_{\{\rho_n=u\}}$,
-gdzie $D_n$ jest skończonym zbiorem wartości $\rho_n$.
-Każdy składnik jest $\calF_t$-mierzalny (ponieważ $u\le t$),
-a $\rho_n\downarrow\tau\wedge t$. Prawostronna ciągłość daje
-$X_{\rho_n}\to X_{\tau\wedge t}$ punktowo, a więc
-ostatnia zmienna jest mierzalna względem $\calF_t$
-bez potrzeby uzupełniania filtracji.
-Dla $t=0$ jest to adaptowana zmienna $X_0$.
-Przy trajektoriach prawostronnie ciągłych jedynie
-p.n. ten sam argument działa przy zupełnej filtracji.
+Adaptowany proces o wszędzie prawostronnie ciągłych
+trajektoriach jest progresywnie mierzalny (rozdział
+o filtracjach). Z twierdzenia~\ref{thm:sampled}
+dla ograniczonego czasu zatrzymania $\rho=t\wedge\tau$
+wynika $\calF_\rho$-mierzalność $X_\rho$.
+Ponieważ $\rho\le t$, mamy $\calF_\rho\subseteq\calF_t$,
+co daje tezę bez potrzeby uzupełniania filtracji.
 \end{proof}
 
 
@@ -547,7 +570,7 @@ deterministycznych.
 Przy drugim warunku dyskretny martyngał $(M_n)$
 jest jednostajnie całkowalny, więc zbiega w $L^1$
 do $X\in L^1(\calF_\infty)$
-(tom I, rozdział~\ref{I-ch:nadmartyngaly}).
+(\atlasref{P1-15::thm:rp1-15-ui-martingale}{kryterium zbieżności martyngałów jednostajnie całkowalnych w $L^1$}).
 Dla każdego ustalonego $t$ i całkowitego $n\ge t$
 mamy $M_t=\E[M_n\mid\calF_t]$.
 Przejście do granicy w $L^1$ daje trzeci warunek.
@@ -586,12 +609,12 @@ i zachowania średniej. Dodatkowe kryteria
 omówimy w rozdziale~\ref{ch:stop-cont}.
 \end{uwaga}
 
-\begin{zadanie}[Co odróżnia martyngał od procesu o niemalejącej średniej?]
+\begin{przyklad}[Co odróżnia martyngał od procesu o niemalejącej średniej?]
 Niech $W$ będzie standardowym procesem Wienera w jego
-filtracji naturalnej. Sprawdzić bez rachunku It\^o, które
+filtracji naturalnej. Sprawdzimy bez rachunku It\^o, które
 z procesów $W_t$, $W_t^2$ i $W_t^2-t$ są martyngałami.
 
-\emph{Rozwiązanie.} Dla $s<t$ zapiszmy
+Dla $s<t$ zapiszmy
 $W_t=W_s+U$, gdzie $U\sim\Normal(0,t-s)$
 i $U$ jest niezależne od $\calF_s$.
 Stąd $\E[W_t\mid\calF_s]=W_s$.
@@ -607,7 +630,7 @@ $\E[W_t^2-t\mid\calF_s]=W_s^2-s$.
 Wyraz $t$ jest dokładnie kompensacją narastającej
 wariancji, którą w rozdziale~\ref{ch:quadratic-cont}
 opiszemy za pomocą nawiasu procesu.
-\end{zadanie}
+\end{przyklad}
 
 \section{Martyngały lokalne}
 \begin{definicja}[Lokalny martyngał i lokalizacja]
@@ -756,9 +779,11 @@ informacji dostępnej dopiero po skoku.
 \end{przyklad}
 
 \begin{uwaga}[Lokalna ograniczoność a lokalna całkowalność]
-Dla procesów ciągłych zatrzymywanie na poziomach
-modułu prowadzi do ograniczonych martyngałów
-(po odjęciu całkowalnego $M_0$).
+Dla ciągłych lokalnych martyngałów zatrzymywanie na poziomach
+modułu procesu $M-M_0$ prowadzi do ograniczonych martyngałów.
+Sam proces z nieograniczonym $M_0$ nie może być lokalizowany
+do deterministycznie ograniczonych procesów, ponieważ żadna
+lokalizacja nie zmienia jego wartości początkowej.
 Dla procesów ze skokami należy kontrolować
 również wielkość skoku w chwili zatrzymania.
 Przykład~\ref{ex:unbounded-jump-local}
@@ -767,20 +792,20 @@ martyngału nie implikuje lokalnej
 kwadratowej całkowalności.
 \end{uwaga}
 
-\begin{zadanie}[Kompensowany proces Poissona i momenty]
+\begin{przyklad}[Kompensowany proces Poissona i momenty]
 Niech $N$ będzie procesem Poissona o intensywności
 $\lambda>0$ w jego filtracji naturalnej
-oraz $M_t=N_t-\lambda t$. Wykazać,
-że $M$ jest martyngałem, i wyznaczyć jego wariancję.
+oraz $M_t=N_t-\lambda t$. Wykażemy,
+że $M$ jest martyngałem, i wyznaczymy jego wariancję.
 
-\emph{Rozwiązanie.} Dla $s<t$ przyrost
+Dla $s<t$ przyrost
 $N_t-N_s$ ma rozkład Poissona z parametrem
 $\lambda(t-s)$ i jest niezależny od $\calF_s$.
 Stąd $\E[M_t-M_s\mid\calF_s]=0$. Ponadto
 $\Var(M_t)=\Var(N_t)=\lambda t$.
 W przeciwieństwie do $W_t$, trajektoria $M$ jest
 odcinkami liniowa i ma skoki wielkości $1$.
-\end{zadanie}
+\end{przyklad}
 
 
 \begin{twierdzenie}[Nieujemny lokalny martyngał jest nadmartyngałem]
@@ -855,6 +880,71 @@ Przy stałych średnich nieujemna różnica
 $M_s-\E[M_t\mid\calF_s]$ ma średnią zero,
 więc znika p.n. Odwrotna implikacja jest
 bezpośrednia.
+\end{proof}
+
+\begin{twierdzenie}[Lokalizacja lokalnego martyngału]
+\label{thm:rp2-11-locality}
+Niech $M$ będzie adaptowanym procesem c\`adl\`ag
+i niech $(\tau_n)$ będzie niemalejącym ciągiem
+czasów zatrzymania z $\tau_n\uparrow\infty$ p.n.
+Jeśli każdy proces $M^{\tau_n}$ jest lokalnym
+martyngałem, to $M$ jest lokalnym martyngałem.
+Własność tę można więc sprawdzać na kolejnych
+zatrzymanych procesach, nawet gdy nie są
+one jeszcze prawdziwymi martyngałami.
+\end{twierdzenie}
+\begin{proof}
+Dla każdego $n\ge1$ wybierzmy ciąg
+$(\sigma_{n,k})_{k\ge1}$ lokalizujący
+$M^{\tau_n}$. Ponieważ $\sigma_{n,k}\uparrow\infty$ p.n.,
+istnieje deterministyczny $k(n)$ taki, że
+$\Prob(\sigma_{n,k(n)}<n)<2^{-n}$.
+Połóżmy $\eta_n=\tau_n\wedge\sigma_{n,k(n)}\wedge n$.
+Proces $M^{\eta_n}$ jest martyngałem:
+najpierw zatrzymujemy $M^{\tau_n}$ w
+$\sigma_{n,k(n)}$, a następnie otrzymany martyngał
+w deterministycznym czasie $n$.
+Pierwszy lemat Borela--Cantellego daje
+$\sigma_{n,k(n)}\ge n$ od pewnego indeksu p.n.
+Razem z $\tau_n\uparrow\infty$ p.n. oznacza to
+$\eta_n\to\infty$ p.n., ale ciąg $(\eta_n)$
+nie musi być monotoniczny.
+
+Definiujemy $\rho_n=\inf_{j\ge n}\eta_j$.
+Jest to czas zatrzymania: dla $t\ge0$
+\[
+\{\rho_n\le t\}
+=\bigcap_{k\ge1}\bigcup_{j\ge n}\{\eta_j<t+1/k\}
+\in\bigcap_{k\ge1}\calF_{t+1/k}=\calF_t.
+\]
+Ciąg $(\rho_n)$ jest niemalejący i rośnie
+do nieskończoności poza zbiorem zerowym,
+bo $\eta_n\to\infty$ p.n. Mamy także
+$\rho_n\le\eta_n$. Wobec twierdzenia
+\ref{thm:mart-cont-stopping}
+$M^{\rho_n}=(M^{\eta_n})^{\rho_n}$ jest
+martyngałem. Otrzymaliśmy wymagany ciąg lokalizujący.
+\end{proof}
+
+\begin{wniosek}[Sklejanie i lokalne identyczności]
+\label{cor:rp2-11-local-gluing}
+Jeśli dla niemalejącego ciągu $\tau_n\uparrow\infty$
+p.n. adaptowane procesy c\`adl\`ag $X,Y$
+mają nierozróżnialne wersje $X^{\tau_n},Y^{\tau_n}$
+dla każdego $n$, to $X,Y$ są nierozróżnialne.
+Jeśli dodatkowo $Y$ jest lokalnym martyngałem,
+to $X$ również nim jest.
+\end{wniosek}
+\begin{proof}
+Na wspólnym zbiorze pełnej miary zgodność
+zachodzi we wszystkich chwilach dla każdego $n$,
+oraz $\tau_n\uparrow\infty$.
+Dla dowolnego $t<\infty$ wybieramy $n$ z
+$\tau_n\ge t$, co daje $X_t=Y_t$ na tym
+samym zbiorze pełnej miary. Własność lokalnego
+martyngału zachowuje się przy nierozróżnialności
+(zatrzymane procesy mają te same wersje
+w każdej ustalonej chwili).
 \end{proof}
 
 \begin{definicja}[Lokalne podmartyngały i nadmartyngały]
@@ -1091,9 +1181,9 @@ w punkcie $y$ wynosi
 $(2\pi t)^{-3/2}\exp(-|y-x|^2/(2t))$.
 We współrzędnych sferycznych
 $\rho=|y|>0$, $\alpha$ jest kątem względem osi
-$x$, a element objętości ma postać
+$x$, $\alpha\in[0,\pi]$, $\beta\in[0,2\pi)$, a element objętości ma postać
 $\rho^2\sin\alpha\,\mathrm d\lambda_3(\rho,\alpha,\beta)$.
-Po całkowaniu po kącie azymutalnym $\beta$
+Po całkowaniu względem kąta $\beta$ (czynnik $\int_0^{2\pi}1\,\mathrm d\lambda_1(\beta)=2\pi$)
 oraz podstawieniu $v=\cos\alpha$ otrzymujemy
 \[
 \begin{aligned}
@@ -1168,19 +1258,9 @@ funkcji tworzącej momenty mamy
 =Z_s\E\exp\bigl(\theta(W_t-W_s)-\tfrac12\theta^2(t-s)\bigr)
 =Z_s.
 \]
-Dla liczb całkowitych $n$, przyrosty
-$W_n-W_{n-1}$ są niezależne i mają ten sam rozkład
-$\Normal(0,1)$; mocne prawo wielkich liczb daje
-$W_n/n\to0$ prawie na pewno.
-Dla $u>0$ zasada odbicia (twierdzenie~\ref{thm:wiener-reflection})
-i symetria dają
-$\Prob(\sup_{0\le s\le1}|W_s|>u)\le
-4(1-\Phi(u))\le C e^{-u^2/2}$ dla $u\ge1$.
-Dlatego dla każdego $\varepsilon>0$ suma
-$\sum_n\Prob(\sup_{n\le t\le n+1}|W_t-W_n|>\varepsilon n)$
-jest skończona. Lemat Borela--Cantellego pokazuje, że
-$\sup_{n\le t\le n+1}|W_t-W_n|/n\to0$ prawie na pewno.
-Stąd $W_t/t\to0$ dla $t\to\infty$, a więc
+Z \atlasref{P2-07::thm:rp2-07-brownian-lil}{prawa iterowanego logarytmu dla procesu Wienera}
+wynika $W_t/t\to0$ p.n. przy $t\to\infty$.
+Zatem
 $t^{-1}\log Z_t=\theta W_t/t-\theta^2/2\to-\theta^2/2<0$.
 To wymusza $Z_t\to0$ prawie na pewno.
 Gdyby rodzina $(Z_t)$ była jednostajnie całkowalna,
@@ -1189,14 +1269,14 @@ a zatem $\E Z_t\to0$. Przeczy to $\E Z_t=1$.
 \end{proof}
 
 \section{Przypadek zatrzymania na pierwszym trafieniu}
-\begin{zadanie}[Dlaczego $\E M_\tau$ może różnić się od $\E M_0$?]
+\begin{przyklad}[Dlaczego $\E M_\tau$ może różnić się od $\E M_0$?]
 Niech $W$ będzie procesem Wienera w jego
 uzupełnionej filtracji naturalnej, a
-$\tau=\inf\{t\ge0:W_t=1\}$. Wykazać, że
+$\tau=\inf\{t\ge0:W_t=1\}$. Wykażemy, że
 $\tau<\infty$ prawie na pewno, lecz
 $\E W_\tau=1\ne0=\E W_0$.
 
-\emph{Rozwiązanie.} Z zasady odbicia (twierdzenie~\ref{thm:wiener-reflection})
+Z zasady odbicia (twierdzenie~\ref{thm:wiener-reflection})
 $\Prob(\tau\le t)=2(1-\Phi(1/\sqrt t))\to1$.
 Z ciągłości trajektorii $W_\tau=1$ na $\{\tau<\infty\}$.
 Dla każdego skończonego $T$ proces $W_{t\wedge\tau}$
@@ -1207,7 +1287,7 @@ jednostajnie całkowalna, skoro granica prawie na pewno
 ma wartość oczekiwaną $1$, a wszystkie zmienne mają
 średnią $0$. To konkretny przykład nieuprawnionego
 stosowania próbkowania opcjonalnego.
-\end{zadanie}
+\end{przyklad}
 
 
 % ================================================================
