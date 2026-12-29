@@ -1,0 +1,946 @@
+\chapter{Różniczkowalność modeli, LAN, teoria Le Cama i GMM}
+\label{ch:rp4-34-lan-lecam-gmm}
+\providecommand{\atlasref}[2]{#2}
+\paragraph{Powiązania i odsyłacze.}
+Rozdziały~\ref{ch:asymptotic-estimation}
+i~\ref{ch:estimators} opisują klasyczną asymptotykę
+estymatorów. W definicji~\ref{def:lan} (asymptotyka
+bayesowska) warunek LAN jest założeniem twierdzenia
+Bernsteina--von Misesa. Tutaj wyprowadzamy lokalną
+normalność z różniczkowalności kwadratowośredniej,
+kontygualność, zmianę rozkładu granicznego pod
+lokalnymi alternatywami, ograniczenia efektywności
+i metodę uogólnionych momentów.
+
+\section{Różniczkowalność kwadratowośrednia}
+
+\begin{definicja}[Różniczkowalność kwadratowośrednia (DQM)]
+\label{def:rp4-34-dqm}
+Niech $\Theta\subset\R^d$ będzie otwarta, a
+$(P_\theta)_{\theta\in\Theta}$ rodziną rozkładów
+na $(\mathsf X,\mathcal X)$ dominowaną przez
+sigma-skończoną miarę $\mu$, o gęstościach $p_\theta$.
+W punkcie $\theta_0\in\Theta$ rodzina jest
+różniczkowalna kwadratowośrednio, jeśli istnieje
+mierzalny wektor $\ell:\mathsf X\to\R^d$ z
+$\E_{\theta_0}\|\ell\|_2^2<\infty$ taki, że
+\[
+ \int_{\mathsf X}
+ \left(\sqrt{p_{\theta_0+t}(x)}-\sqrt{p_{\theta_0}(x)}
+   -\tfrac12 t^\top\ell(x)\sqrt{p_{\theta_0}(x)}\right)^2
+ \,\dd\mu(x)=o(\|t\|_2^2)
+ \quad(t\to0).
+\]
+Wektor $\ell$ nazywamy funkcją wyniku w sensie DQM,
+a $I=\E_{\theta_0}(\ell\ell^\top)$ informacją w tym
+punkcie. Nie zakładamy z góry wspólnego nośnika
+wszystkich rozkładów.
+\end{definicja}
+
+\begin{stwierdzenie}[Centrowanie i jednoznaczność funkcji wyniku]
+Przy DQM funkcja wyniku jest jednoznaczna
+$P_{\theta_0}$-prawie wszędzie, $\E_{\theta_0}\ell=0$,
+a macierz $I$ jest dodatnio półokreślona.
+Ponadto przy oznaczeniu $p_0=p_{\theta_0}$
+\[
+ P_{\theta_0+t}(p_0=0)=o(\|t\|_2^2).
+\]
+\end{stwierdzenie}
+\begin{proof}
+Niech $r_t$ będzie resztą w definicji, więc
+$\|r_t\|_{L^2(\mu)}=o(\|t\|_2)$.
+Gdy istnieją dwie funkcje wyniku, odejmujemy
+obie ekspansje; dla $t=u e_j$ otrzymujemy
+$\|\tfrac12 u(\ell_j-\ell_j')\sqrt{p_0}\|_2=o(|u|)$.
+Stąd $\E_0|\ell_j-\ell_j'|^2=0$ dla każdej
+współrzędnej.
+Z $\|\sqrt{p_{\theta_0+t}}\|_2^2=\|\sqrt{p_0}\|_2^2=1$
+oraz ekspansji normy kwadratu dostajemy
+$0=t^\top\E_0\ell+o(\|t\|_2)$:
+człon liniowy w $r_t$ jest $o(\|t\|_2)$ z Cauchy'ego--Schwarza,
+a wszystkie kwadratowe człony mają rząd
+$O(\|t\|_2^2)$.
+Biorąc dowolny kierunek $t=u e_j$ i dzieląc przez $u$,
+otrzymujemy centrowanie. Dodatnia półokreśloność
+wynika z $a^\top I a=\E_0(a^\top\ell)^2\ge0$.
+Na zbiorze $\{p_0=0\}$ dwa ostatnie wyrazy ekspansji
+znikają, więc masa tego zbioru pod $P_{\theta_0+t}$
+nie przekracza $\|r_t\|_2^2$.
+\end{proof}
+
+\begin{stwierdzenie}[Wystarczający warunek DQM]
+Niech $s(\theta,x)=\sqrt{p_\theta(x)}$.
+Załóżmy, że dla $\mu$-prawie wszystkich $x$
+funkcja $s(\cdot,x)$ jest klasy $C^1$ w otoczeniu
+$\theta_0$ oraz $\|\nabla_\theta s(\theta,x)\|_2\le M(x)$
+dla wszystkich $\theta$ w pewnej kuli wokół $\theta_0$,
+gdzie $M\in L^2(\mu)$.
+Wtedy zachodzi DQM z
+$\ell(x)=2\nabla_\theta s(\theta_0,x)/s(\theta_0,x)$
+na $\{p_0>0\}$ i dowolną wartością na $\{p_0=0\}$.
+\end{stwierdzenie}
+\begin{proof}
+Jeśli $s(\theta_0,x)=0$, to nieujemność $s(\cdot,x)$
+w otwartym otoczeniu i różniczkowalność wymuszają
+$\nabla_\theta s(\theta_0,x)=0$ (lokalne minimum).
+Zatem po zdefiniowaniu funkcji wyniku mamy
+$\tfrac12\ell(x)s(\theta_0,x)=\nabla_\theta s(\theta_0,x)$
+prawie wszędzie i
+$\E_0\|\ell\|_2^2\le 4\int_{\mathsf X}M(x)^2\,\dd\mu(x)<\infty$.
+Dla $t$ dostatecznie małego stosujemy wzór całkowy
+wzdłuż odcinka:
+\[
+ s(\theta_0+t,x)-s(\theta_0,x)-t^\top\nabla s(\theta_0,x)
+ =\int_0^1t^\top
+ (\nabla s(\theta_0+u t,x)-\nabla s(\theta_0,x))\,\dd\lambda_1(u).
+\]
+Po podzieleniu przez $\|t\|_2$ moduł tej różnicy
+dąży do zera przez ciągłość pochodnej
+i nie przekracza $2M(x)$. Zbieżność zdominowana
+dla kwadratów względem $\mu$ daje definicję DQM.
+\end{proof}
+
+\begin{przyklad}[Model Bernoulliego i normalny model położenia]
+Dla $p_\theta(1)=\theta$, $p_\theta(0)=1-\theta$
+na dwupunktowej przestrzeni z miarą zliczającą,
+$0<\theta<1$, różniczkowalność i dominacja pochodnych
+zachodzą w zwartym otoczeniu każdego punktu
+wewnętrznego. Funkcja wyniku to
+$\ell(x)=(x-\theta)/(\theta(1-\theta))$, a
+$I=1/(\theta(1-\theta))$.
+Dla $P_\theta=\Normal(\theta,\sigma^2)$ z
+ustaloną $\sigma>0$ mamy
+$\partial_\theta\sqrt{p_\theta(x)}
+=(x-\theta)\sqrt{p_\theta(x)}/(2\sigma^2)$.
+Przy $|\theta-\theta_0|\le1$ jest ona ograniczona
+co do modułu przez stałą razy
+$(1+|x-\theta_0|)e^{-(x-\theta_0)^2/(8\sigma^2)}$:
+stosujemy nierówność
+$(x-\theta)^2\ge (x-\theta_0)^2/2-(\theta-\theta_0)^2$.
+Ta funkcja jest kwadratowalna względem $\lambda_1$.
+Stąd DQM, $\ell(x)=(x-\theta)/\sigma^2$ i
+$I=1/\sigma^2$.
+\end{przyklad}
+
+\section{Od DQM do lokalnej asymptotycznej normalności}
+
+\begin{twierdzenie}[DQM implikuje punktową lokalną asymptotyczną normalność]
+\label{thm:rp4-34-dqm-lan}
+Niech $X_i$ będą niezależnymi obserwacjami z
+$P_{\theta_0}$ i model będzie DQM w $\theta_0$.
+Dla każdego ustalonego $h\in\R^d$, przy $t_n=h/\sqrt n$
+zachodzi pod $P_{\theta_0}^{\otimes n}$
+\[
+ \log\prod_{i=1}^n
+ \frac{p_{\theta_0+t_n}(X_i)}{p_{\theta_0}(X_i)}
+ =h^\top\Delta_n-\tfrac12h^\top I h+o_\Prob(1),
+ \qquad \Delta_n=\frac1{\sqrt n}\sum_i\ell(X_i)
+ \Rightarrow\Normal_d(0,I).
+\]
+Masa rozkładu lokalnej alternatywy poza nośnikiem
+rozkładu wyjściowego dąży do zera.
+Twierdzenie daje rozwinięcia dla każdego ustalonego
+kierunku; nie twierdzimy stąd bez dodatkowych założeń
+jednostajności reszty po wszystkich $h$ ze zbioru zwartego.
+\end{twierdzenie}
+\begin{proof}
+Niech $P=P_{\theta_0}$, $p_n=p_{\theta_0+t_n}$,
+$p_0=p_{\theta_0}$ oraz
+$s_n=P_{\theta_0+t_n}(p_0=0)=o(1/n)$.
+Na $\{p_0>0\}$ niech
+$a_n=\sqrt{p_n/p_0}-1$.
+DQM daje w $L^2(P)$
+\[
+ a_n=\frac1{2\sqrt n}h^\top\ell+e_n,
+ \qquad n\E_P e_n^2\to0.
+\]
+Stąd $n\E_P a_n^2\to\tfrac14 h^\top I h$, ponieważ
+różnica norm $\sqrt n a_n$ i $\frac12h^\top\ell$
+dąży do zera. Normalizacja gęstości daje
+\[
+ 1-s_n=\E_P(1+a_n)^2\quad\Longrightarrow\quad
+ 2n\E_P a_n=-n\E_P a_n^2-ns_n
+                  \longrightarrow-\tfrac14h^\top I h.
+\]
+Z centrowania $\ell$ otrzymujemy $\E_Pe_n=\E_P a_n$.
+Niezależność obserwacji daje
+$\Var(\sum_i(e_n(X_i)-\E_P e_n))\le n\E_Pe_n^2\to0$.
+Zatem
+\[
+ 2\sum_i a_n(X_i)=h^\top\Delta_n
+                    -\tfrac14 h^\top I h+o_\Prob(1).
+\]
+Ponadto $\sum_i e_n(X_i)^2\to0$ w prawdopodobieństwie
+z Markowa, a prawo wielkich liczb daje
+$n^{-1}\sum_i(h^\top\ell(X_i))^2\to h^\top I h$.
+Stosując Cauchy'ego--Schwarza do składników mieszanych,
+otrzymujemy w prawdopodobieństwie
+\[
+ \sum_i a_n(X_i)^2\to\tfrac14 h^\top I h.
+\]
+Maksimum $\max_i|a_n(X_i)|$ dąży do zera w
+prawdopodobieństwie. Dla $e_n$ suma kwadratów
+jest już $o_\Prob(1)$. Dla składnika wyniku,
+dla każdego $\varepsilon>0$,
+\[
+ \Prob\left(\max_i\frac{|h^\top\ell(X_i)|}{\sqrt n}
+                     >\varepsilon\right)
+ \le \varepsilon^{-2}\E_P[(h^\top\ell)^2
+       \chi_{\{|h^\top\ell|>\varepsilon\sqrt n\}}]\to0
+\]
+przez skończoność drugiego momentu.
+Zatem z prawdopodobieństwem dążącym do jeden
+wszystkie $|a_n(X_i)|\le1/2$ i logarytm jest skończony.
+Na tym zdarzeniu rozwijamy
+$2\log(1+x)=2x-x^2+O(|x|^3)$ jednostajnie;
+suma reszt ma moduł nie większy niż stała razy
+$\max_i|a_n(X_i)|\sum_i a_n(X_i)^2=o_\Prob(1)$.
+Logarytm iloczynu ilorazów gęstości to właśnie suma
+$2\log(1+a_n(X_i))$. Wstawiając oba rachunki
+otrzymujemy LAN. CLT dla $\Delta_n$ wynika z
+scentrowania i skończonej kowariancji funkcji wyniku.
+Masa alternatywy poza zbiorem, gdzie wszystkie $p_0$
+są dodatnie, wynosi co najwyżej $ns_n\to0$
+z nierówności sumy zdarzeń.
+\end{proof}
+
+\begin{przyklad}[Dokładna LAN w modelu normalnego położenia]
+Dla $X_i\sim\Normal(\theta_0,\sigma^2)$
+z ustaloną wariancją, różnica logarytmów gęstości
+w punkcie $\theta_0+h/\sqrt n$ wynosi po zsumowaniu
+dokładnie
+$\frac{h}{\sigma^2\sqrt n}\sum_i(X_i-\theta_0)
+-\frac{h^2}{2\sigma^2}$.
+Nie ma tu reszty. W bardziej ogólnych modelach DQM
+zapewnia istnienie reszty mimo braku klasycznej
+drugiej pochodnej logarytmu gęstości.
+\end{przyklad}
+
+\section{Kontygualność i zmiana rozkładu granicznego}
+
+\begin{definicja}[Kontygualność (asymptotyczna ciągłość bezwzględna)]
+Dla par ciągów miar probabilistycznych $(P_n,Q_n)$
+na przestrzeniach $(\Omega_n,\mathcal F_n)$
+mówimy, że $Q_n$ jest kontygualny względem $P_n$,
+jeśli dla każdego ciągu zdarzeń $A_n\in\mathcal F_n$,
+$P_n(A_n)\to0$ implikuje $Q_n(A_n)\to0$.
+Kontygualność wzajemna oznacza obie implikacje.
+Nie jest to stwierdzenie o zbieżności miar w normie
+wariacji całkowitej.
+\end{definicja}
+
+\begin{twierdzenie}[Kryterium kontygualności przez iloraz wiarygodności]
+\label{thm:rp4-34-contiguity}
+Niech $Q_n=L_nP_n+Q_n^\perp$ będzie rozkładem
+Lebesgue'a, gdzie $L_n\ge0$, $Q_n^\perp\perp P_n$ oraz
+$Q_n^\perp(\Omega_n)\to0$.
+Załóżmy pod $P_n$, że $L_n\Rightarrow L$,
+$L\ge0$, $\E L=1$. Wówczas $Q_n$ jest
+kontygualny względem $P_n$. Jeśli dodatkowo
+$\Prob(L>0)=1$, to zachodzi kontygualność wzajemna.
+\end{twierdzenie}
+\begin{proof}
+Mamy $\E_{P_n}L_n=1-Q_n^\perp(\Omega_n)\to1$.
+Dla $M>0$ funkcja $x\mapsto\min(x,M)$ na
+$[0,\infty)$ jest ograniczona i ciągła, więc
+$\E_{P_n}\min(L_n,M)\to\E\min(L,M)$.
+Odejmując od średnich otrzymujemy
+$\lim_n\E_{P_n}(L_n-M)^+=\E(L-M)^+$.
+Ponieważ $L_n\chi_{\{L_n>2M\}}\le2(L_n-M)^+$,
+mamy asymptotyczną jednostajną całkowalność
+$L_n$ przy $M\to\infty$.
+Dla dowolnego $A_n$
+\[
+ Q_n(A_n)\le M P_n(A_n)+
+       \E_{P_n}[L_n\chi_{\{L_n>M\}}]+Q_n^\perp(\Omega_n).
+\]
+Jeśli $P_n(A_n)\to0$, przejście najpierw z $n$,
+potem z $M$ daje $Q_n(A_n)\to0$.
+Dla kierunku odwrotnego przy $\delta>0$:
+\[
+ P_n(A_n)\le P_n(L_n\le\delta)
+                +\delta^{-1}Q_n(A_n).
+\]
+Jeśli $Q_n(A_n)\to0$, to dla punktów ciągłości
+dystrybuanty $L$ dostajemy
+$\limsup_n P_n(A_n)\le\Prob(L\le\delta)$.
+Dobierając takie $\delta\downarrow0$, z
+$\Prob(L=0)=0$ otrzymujemy drugą kontygualność.
+\end{proof}
+
+\begin{wniosek}[Kontygualność lokalnych alternatyw LAN]
+W modelu z twierdzenia~\ref{thm:rp4-34-dqm-lan}
+dla ustalonego $h$ ciągi
+$P_n=P_{\theta_0}^{\otimes n}$ i
+$Q_n=P_{\theta_0+h/\sqrt n}^{\otimes n}$ są
+wzajemnie kontygualne.
+\end{wniosek}
+\begin{proof}
+Składnik osobliwy $Q_n$ względem $P_n$ ma masę
+co najwyżej $ns_n\to0$ z dowodu LAN.
+Iloraz gęstości na nośniku wyjściowym jest częścią
+absolutnie ciągłą i przez LAN zbiega pod $P_n$
+do $L=\exp(h^\top Z-h^\top I h/2)$,
+$Z\sim\Normal_d(0,I)$.
+Mamy $L>0$ prawie na pewno oraz $\E L=1$
+z funkcji tworzącej momenty
+normalnej zmiennej $h^\top Z$ o wariancji $h^\top I h$,
+także gdy ta wariancja jest zerowa.
+Stosujemy powyższe kryterium kontygualności.
+\end{proof}
+
+\begin{twierdzenie}[Trzeci lemat Le Cama w postaci zmiany miary]
+\label{thm:rp4-34-third}
+W warunkach kryterium kontygualności niech $T_n$
+przyjmuje wartości w polskiej przestrzeni metrycznej
+$S$, a pod $P_n$ niech $(T_n,L_n)\Rightarrow(T,L)$
+we wspólnym rozkładzie, gdzie $\E L=1$.
+Wtedy pod $Q_n$ zmienna $T_n$ zbiega według rozkładu
+do miary określonej przez
+\[
+ \E_Q f(T)=\E[f(T)L]
+\]
+dla każdej ograniczonej ciągłej funkcji $f:S\to\R$.
+\end{twierdzenie}
+\begin{proof}
+Z rozkładu Lebesgue'a
+$\E_{Q_n}f(T_n)=\E_{P_n}[L_n f(T_n)]+r_n$,
+gdzie $|r_n|\le\|f\|_\infty Q_n^\perp(\Omega_n)\to0$.
+Dla ustalonego $M$ funkcja $(t,l)\mapsto
+f(t)\min(l,M)$ na $S\times[0,\infty)$ jest
+ciągła i ograniczona.
+Wspólna słaba granica daje zbieżność jej wartości
+oczekiwanych. Błąd obcięcia w oryginalnym ciągu
+nie przekracza $\|f\|_\infty\E_{P_n}(L_n-M)^+$,
+a w granicy $\|f\|_\infty\E(L-M)^+$.
+Z dowodu kryterium kontygualności obie granice
+obcięcia dążą do zera przy $M\to\infty$.
+Stąd wskazana zbieżność. Ponieważ $L\ge0$ i
+$\E L=1$, miara $A\mapsto\E[\chi_{\{T\in A\}}L]$
+jest miarą prawdopodobieństwa. To uzasadnia
+interpretację jako nowy rozkład graniczny.
+\end{proof}
+
+\begin{wniosek}[Przesunięcie granicy gaussowskiej pod lokalną alternatywą]
+Jeżeli pod $P_{\theta_0}^{\otimes n}$ wektor
+$(T_n,\Delta_n)$ ma granicę wspólnie normalną,
+przy średnich $(m,0)$ i macierzy kowariancji
+\[
+ \begin{pmatrix} V&C\\C^\top&I\end{pmatrix},
+\]
+to pod $P_{\theta_0+h/\sqrt n}^{\otimes n}$ granicą
+$T_n$ jest $\Normal(m+Ch,V)$.
+\end{wniosek}
+\begin{proof}
+LAN i Slutsky dają wspólną granicę
+$(T_n,L_n)\Rightarrow(T,e^{h^\top Z-h^\top I h/2})$.
+Trzeci lemat daje nowy rozkład przez wykładnicze
+ważenie. Dla dowolnego rzeczywistego wektora $t$
+jego funkcja tworząca momenty jest
+\[
+ \E\exp(t^\top T+h^\top Z-h^\top I h/2)
+ =\exp(t^\top(m+Ch)+t^\top Vt/2).
+\]
+To wynika z funkcji tworzącej momenty wspólnie
+normalnego wektora, również przy osobliwej
+kowariancji. Jednoznaczność funkcji tworzącej
+momenty w otoczeniu zera daje tezę.
+\end{proof}
+
+\section{Lokalna moc i ograniczenia efektywności}
+
+\begin{twierdzenie}[Asymptotycznie optymalny test prostej lokalnej alternatywy]
+W warunkach DQM i przy ustalonym $h$ takim, że
+$v=h^\top I h>0$, rozważmy prostą hipotezę
+$P_n=P_{\theta_0}^{\otimes n}$ przeciwko
+$Q_n=P_{\theta_0+h/\sqrt n}^{\otimes n}$.
+Test odrzucający dla
+$h^\top\Delta_n>\sqrt v\,z_{1-\alpha}$
+ma graniczny poziom $\alpha$ oraz moc
+$1-\Phi(z_{1-\alpha}-\sqrt v)$.
+Dla każdego ciągu testów $0\le\varphi_n\le1$
+ze $\limsup_n\E_{P_n}\varphi_n\le\alpha$,
+$0<\alpha<1$, zachodzi
+\[
+ \limsup_n\E_{Q_n}\varphi_n
+ \le1-\Phi(z_{1-\alpha}-\sqrt v).
+\]
+\end{twierdzenie}
+\begin{proof}
+Pod $P_n$ statystyka $h^\top\Delta_n$ zbiega
+do $\Normal(0,v)$, a pod $Q_n$ z trzeciego lematu
+i gaussowskiego przesunięcia do $\Normal(v,v)$.
+Ciągłość obu granic daje pierwszy wynik.
+Niech $L_n$ będzie ilorazem gęstości części
+absolutnie ciągłej $Q_n$ względem $P_n$, a
+$c=\exp(\sqrt v z_{1-\alpha}-v/2)>0$.
+Dla dowolnej wartości $L_n\ge0$ zachodzi
+$(\varphi_n-\chi_{\{L_n>c\}})(L_n-c)\le0$.
+Istotnie, na $L_n>c$ pierwszy czynnik nie jest dodatni,
+a na dopełnieniu nie jest ujemny.
+Po uśrednieniu i przeniesieniu składników
+\[
+ \E_{P_n}(\varphi_n L_n)\le
+ \E_{P_n}(L_n\chi_{\{L_n>c\}})
+ +c(\E_{P_n}\varphi_n-P_n(L_n>c)).
+\]
+Z LAN $L_n\Rightarrow L=e^{N(0,v)-v/2}$ pod $P_n$,
+a rozkład $L$ jest ciągły. Kryterium kontygualności
+daje asymptotyczną jednostajną całkowalność
+$L_n$, więc pierwsza wartość oczekiwana zbiega
+do $\E[L\chi_{\{L>c\}}]$ przez obcięcie ogona.
+Również $P_n(L_n>c)\to\alpha$.
+Do przejścia z $\E_{P_n}\varphi_n L_n$ na
+$\E_{Q_n}\varphi_n$ potrzeba dodać składnik
+osobliwy, ograniczony przez $Q_n^\perp(\Omega_n)\to0$.
+Ostatecznie górna granica mocy jest
+$\E[L\chi_{\{L>c\}}]$.
+Po wykładniczej zmianie miary dla
+$h^\top Z\sim\Normal(0,v)$ otrzymujemy
+rozkład $\Normal(v,v)$, więc ostatnia wartość
+wynosi $1-\Phi(z_{1-\alpha}-\sqrt v)$.
+\end{proof}
+
+\begin{definicja}[Regularny estymator w skali lokalnej]
+\label{def:rp4-34-regular}
+Niech informacja $I$ w modelu DQM będzie dodatnio
+określona. Estymator $T_n\in\R^d$ parametru
+nazywamy regularnym w $\theta_0$, jeśli istnieje
+rozkład $G$ na $\R^d$ taki, że dla każdego
+$h\in\R^d$, pod lokalną alternatywą
+$P_{\theta_0+h/\sqrt n}^{\otimes n}$,
+\[
+ \sqrt n(T_n-\theta_0-h/\sqrt n)\Rightarrow G,
+\]
+z tym samym $G$ dla wszystkich $h$.
+To założenie jest silniejsze od asymptotycznej
+normalności w pojedynczym punkcie $\theta_0$.
+\end{definicja}
+
+\begin{twierdzenie}[Twierdzenie o splocie Le Cama dla regularnego estymatora]
+\label{thm:rp4-34-convolution}
+W modelu DQM o dodatnio określonej informacji $I$
+granica regularnego estymatora z definicji
+\ref{def:rp4-34-regular} ma postać
+\[
+ G=\Normal_d(0,I^{-1})*H
+\]
+dla pewnego rozkładu $H$ na $\R^d$.
+Jeżeli $G$ ma skończony drugi moment, jego macierz
+kowariancji jest nie mniejsza od $I^{-1}$ w
+porządku dodatnio półokreślonych macierzy.
+\end{twierdzenie}
+\begin{proof}
+Niech $W_n=\sqrt n(T_n-\theta_0)$.
+Pod $P_n=P_{\theta_0}^{\otimes n}$ mamy
+$W_n\Rightarrow G$ i $\Delta_n\Rightarrow\Normal_d(0,I)$.
+Oba ciągi praw są ciasne, więc prawa wspólne
+$(W_n,\Delta_n)$ są ciasne na $\R^{2d}$
+(produkt dwóch zwartych zbiorów ma prawdopodobieństwo
+co najmniej jeden minus suma obu prawdopodobieństw
+wyjścia). Wybieramy słabo zbieżny podciąg z granicą
+$(W,Z)$, gdzie $W\sim G$ i $Z\sim\Normal_d(0,I)$.
+Dla dowolnego ustalonego $h$, LAN wraz z trzecim
+lematem daje pod alternatywą rozkład graniczny
+$W$ z wagą $e^{h^\top Z-h^\top I h/2}$ po tym samym
+podciągu. Regularność wymusza, by rozkład ten był
+rozkładem przesuniętego $W+h$.
+Oznaczmy $\varphi(t)=\E e^{\mathrm i t^\top W}$.
+Dla wszystkich rzeczywistych $t,h\in\R^d$ otrzymujemy
+\[
+ \E e^{\mathrm i t^\top W+h^\top Z}
+ =\varphi(t)\exp(\mathrm i t^\top h+\tfrac12 h^\top I h).
+ \tag{1}
+\]
+Równość rozszerza się na $h\in\mathbb C^d$.
+Dla ustalonego $t$ lewa strona jest holomorficzna
+w każdej współrzędnej $h$ na całej płaszczyźnie:
+na każdym zwartym zbiorze parametrów integrand
+i wszystkie pochodne względem tej współrzędnej
+są zdominowane przez wielomian w $\|Z\|_2$
+razy $e^{C\|Z\|_2}$ dla pewnego $C$, całkowalny
+względem rozkładu gaussowskiego. Prawa strona jest
+funkcją całkowitą. Stosując jednowymiarowe twierdzenie
+o identyczności funkcji holomorficznych
+(\atlasref{AZ1-09::az1:thm:identity-principle}{AZ I, rozdział 9}) kolejno
+do każdej współrzędnej, uzyskujemy (1) dla
+zespolonego $h$: podczas każdego kroku pozostałe
+wcześniej rozszerzone współrzędne możemy ustalić
+na dowolnych wartościach zespolonych, a nierozszerzone
+na rzeczywistych.
+
+Niech $R=W-I^{-1}Z$. Dla dowolnych $s,t\in\R^d$
+podstawiamy $h=\mathrm i(s-I^{-1}t)$ do (1).
+Po rozwinięciu wykładnika mamy
+\[
+ \begin{aligned}
+ \E e^{\mathrm i t^\top R+\mathrm i s^\top Z}
+ &=\varphi(t)\exp\left(
+       \tfrac12 t^\top I^{-1}t-\tfrac12 s^\top I s\right)\\
+ &=\E e^{\mathrm i t^\top R}\,\E e^{\mathrm i s^\top Z},
+ \end{aligned}
+\]
+gdzie drugą równość otrzymujemy z pierwszej
+podstawiając osobno $s=0$ oraz $t=0$.
+Jednoznaczność funkcji charakterystycznych rozkładów
+daje niezależność $R,Z$. Wobec tego
+$W=I^{-1}Z+R$ z niezależnym $I^{-1}Z\sim
+\Normal_d(0,I^{-1})$ i $R\sim H$, co dowodzi
+rozkładu splotowego granicy $G$.
+Jeśli $\E\|W\|_2^2<\infty$, to także
+$\E\|R\|_2^2<\infty$, bo $I^{-1}Z$ ma skończone
+momenty. Z niezależności
+$\Cov(W)=I^{-1}+\Cov(R)$.
+Drugi składnik jest dodatnio półokreślony, co daje
+ograniczenie kowariancji.
+\end{proof}
+
+\begin{przyklad}[Regularność nie jest warunkiem pustym]
+W jednowymiarowym normalnym modelu położenia
+o jednostkowej wariancji zdefiniujmy
+$T_n=0$, jeśli $|\bar X_n|\le n^{-1/4}$, a
+$T_n=\bar X_n$ poza tym zdarzeniem.
+W punkcie $\theta_0=0$ mamy
+$\Prob_0(|\bar X_n|> n^{-1/4})
+=\Prob(|Z|>n^{1/4})\to0$,
+więc $\sqrt n T_n\to0$ w prawdopodobieństwie.
+Nie przeczy to twierdzeniu o splocie:
+pod alternatywą $\theta=h/\sqrt n$,
+$\sqrt n\bar X_n\sim\Normal(h,1)$, więc
+$T_n=0$ z prawdopodobieństwem dążącym do jeden.
+Granica $\sqrt n(T_n-h/\sqrt n)$ jest zatem
+stałą $-h$, różną dla różnych $h$.
+Taki estymator nie jest regularny w zerze.
+\end{przyklad}
+
+\section{Dolne ograniczenia minimaksowe}
+
+\begin{twierdzenie}[Dwupunktowe ograniczenie ryzyka]
+\label{thm:rp4-34-two-point}
+Niech $P_0,P_1$ będą miarami dwóch modeli
+z parametrami $\theta_0,\theta_1$ w przestrzeni
+metrycznej $(T,d)$, $\delta=d(\theta_0,\theta_1)>0$.
+Dla dowolnego estymatora $\widehat\theta$
+o wartościach w $T$
+\[
+ \max_{i=0,1}\E_{P_i}d(\widehat\theta,\theta_i)^2
+ \ge\frac{\delta^2}{8}(1-\|P_0-P_1\|_{TV}),
+\]
+gdzie $\|P-Q\|_{TV}=\sup_A|P(A)-Q(A)|$.
+\end{twierdzenie}
+\begin{proof}
+Niech $A=\{d(\widehat\theta,\theta_1)
+                \le d(\widehat\theta,\theta_0)\}$.
+Jeśli prawdziwy parametr to $\theta_0$ i zachodzi $A$,
+nierówność trójkąta daje
+$\delta\le d(\widehat\theta,\theta_0)+
+d(\widehat\theta,\theta_1)\le2d(\widehat\theta,\theta_0)$.
+Analogicznie dla $\theta_1$ na $A^c$.
+Zatem suma obu ryzyk nie jest mniejsza od
+$\delta^2(P_0(A)+P_1(A^c))/4$.
+Ale $P_0(A)+P_1(A^c)=1-(P_1(A)-P_0(A))
+\ge1-\|P_0-P_1\|_{TV}$.
+Maksimum dwóch ryzyk jest co najmniej połową sumy,
+co daje tezę.
+\end{proof}
+
+\begin{stwierdzenie}[Odległość Hellingera i produkty]
+Dla miar $P,Q$ dominowanych przez $\mu$, o
+gęstościach $p,q$, definiujemy
+$\rho(P,Q)=\int_{\mathsf X}\sqrt{p(x)q(x)}\,\dd\mu(x)$.
+Wtedy
+\[
+ \|P-Q\|_{TV}\le\sqrt{1-\rho(P,Q)^2},\qquad
+ \rho(P^{\otimes n},Q^{\otimes n})=\rho(P,Q)^n.
+\]
+\end{stwierdzenie}
+\begin{proof}
+Z $\int_{\mathsf X}p(x)\,\dd\mu(x)=\int_{\mathsf X}q(x)\,\dd\mu(x)=1$ mamy
+$\|P-Q\|_{TV}=\frac12\int_{\mathsf X}|p(x)-q(x)|\,\dd\mu(x)$.
+Istotnie, całki dodatniej i ujemnej części $p-q$
+są sobie równe, a supremum jest osiągane na
+$\{p\ge q\}$ lub $\{p<q\}$.
+Rozkładamy $|p-q|=|\sqrt p-\sqrt q|(\sqrt p+\sqrt q)$.
+Cauchy--Schwarz daje górne ograniczenie
+$\tfrac12\sqrt{(2-2\rho)(2+2\rho)}=\sqrt{1-\rho^2}$.
+Dla produktów gęstości są iloczynami gęstości
+jednostkowych, a nieujemność i Tonelli dają
+rozłożenie całki iloczynowej na $n$ identycznych
+czynników $\rho$.
+\end{proof}
+
+\begin{wniosek}[Dolne ograniczenie lokalnego ryzyka z DQM]
+Dla ustalonego $h\ne0$ w modelu DQM,
+przy $\theta_n=\theta_0+h/\sqrt n$ i euklidesowej stracie,
+\[
+ \liminf_{n\to\infty}\inf_{\widehat\theta}
+ \max_{\theta\in\{\theta_0,\theta_n\}}
+ n\E_\theta\|\widehat\theta-\theta\|_2^2
+ \ge\frac{\|h\|_2^2}{8}
+       \left(1-\sqrt{1-e^{-h^\top I h/4}}\right).
+\]
+\end{wniosek}
+\begin{proof}
+Z DQM
+$\|\sqrt{p_{\theta_n}}-\sqrt{p_{\theta_0}}\|_2^2
+=h^\top I h/(4n)+o(1/n)$,
+bo pierwotna reszta ma normę $o(n^{-1/2})$.
+A z definicji $\rho$ ten kwadrat normy jest
+$2-2\rho(P_{\theta_0},P_{\theta_n})$.
+Stąd $\rho(P_{\theta_0},P_{\theta_n})^n
+\to e^{-h^\top I h/8}$ z granicy logarytmicznej.
+Dla prób iloczynowych stosujemy oba poprzednie wyniki
+i $\delta=\|h\|_2/\sqrt n$.
+Nierówność obowiązuje każdego estymatora, więc
+również infimum. Przechodząc do dolnej granicy
+otrzymujemy podaną stałą.
+\end{proof}
+
+\begin{przyklad}[Dokładna minimaksowość średniej w modelu normalnym]
+Niech $X_i\sim\Normal(\theta,\sigma^2)$ iid,
+$\theta\in\R$, $\sigma^2>0$ znana.
+Dla straty kwadratowej średnia próbna ma stałe
+ryzyko $\sigma^2/n$. Dla dowolnego innego estymatora
+supremum ryzyka jest co najmniej średnim ryzykiem
+względem rozkładu a priori $\theta\sim\Normal(0,\tau^2)$,
+$\tau^2>0$. Z normalnego modelu sprzężonego,
+omówionego w twierdzeniu~\ref{thm:normal-normal},
+posterior ma wariancję $(n/\sigma^2+1/\tau^2)^{-1}$.
+Dla zadanych danych najlepszą decyzją przy stracie
+kwadratowej jest średnia posteriorowa: różnica
+ryzyka dowolnej decyzji i jej ryzyka jest kwadratem
+różnicy decyzji i średniej. A zatem średnie ryzyko
+każdego estymatora jest nie mniejsze niż
+$(n/\sigma^2+1/\tau^2)^{-1}$.
+Przechodząc z $\tau\to\infty$, otrzymujemy
+dolne ograniczenie $\sigma^2/n$ dla maksymalnego ryzyka.
+Średnia próbna osiąga tę wartość, więc jest minimaksowa.
+\end{przyklad}
+
+\section{Uogólniona metoda momentów (GMM)}
+
+\begin{definicja}[Model warunków momentowych]
+Niech $X_i$ będą iid o rozkładzie $P$, a
+$g(x,\theta)\in\R^k$ mierzalną funkcją, $k\ge d$,
+$\theta\in\Theta\subset\R^d$. Zakładamy istnienie
+prawdziwego parametru $\theta_0$, dla którego
+$\gamma(\theta_0)=0$, gdzie
+$\gamma(\theta)=\E_P g(X,\theta)$.
+Definiujemy empiryczne momenty
+$g_n(\theta)=n^{-1}\sum_i g(X_i,\theta)$.
+Dla symetrycznej dodatnio określonej macierzy
+wag $W_n\in\R^{k\times k}$ estymator GMM
+minimalizuje
+\[
+ Q_n(\theta)=g_n(\theta)^\top W_n g_n(\theta)
+\]
+po zadanej przestrzeni parametrów.
+Gdy $k=d$, mamy dokładną liczbę warunków, a $k>d$
+oznacza nadmiar warunków momentowych.
+\end{definicja}
+
+\begin{twierdzenie}[Zgodność GMM na zwartej przestrzeni parametrów]
+\label{thm:rp4-34-gmm-consistency}
+Niech $\Theta$ będzie zwarta,
+$\gamma$ ciągła, $\gamma(\theta)=0$ wtedy i tylko wtedy,
+gdy $\theta=\theta_0$, oraz załóżmy
+$\sup_{\theta\in\Theta}\|g_n(\theta)-\gamma(\theta)\|_2
+=o_\Prob(1)$ i $W_n\to W$ w prawdopodobieństwie
+dla dodatnio określonej $W$.
+Jeśli $\widehat\theta_n$ jest mierzalnym
+przybliżonym minimizatorem, takim że
+$Q_n(\widehat\theta_n)\le\inf_\Theta Q_n+o_\Prob(1)$,
+to $\widehat\theta_n\to\theta_0$ w prawdopodobieństwie.
+\end{twierdzenie}
+\begin{proof}
+Niech $Q(\theta)=\gamma(\theta)^\top W\gamma(\theta)$.
+Norma $\gamma$ jest ograniczona na zwartym $\Theta$;
+jednostajna zbieżność implikuje
+$\sup_\theta\|g_n(\theta)\|=O_\Prob(1)$.
+Rozwijając różnicę form kwadratowych,
+\[
+ |Q_n(\theta)-Q(\theta)|
+ \le \|W_n-W\|\|g_n(\theta)\|^2
+  +\|W\|\|g_n(\theta)-\gamma(\theta)\|
+       (\|g_n(\theta)\|+\|\gamma(\theta)\|).
+\]
+Po supremum prawa strona dąży do zera w
+prawdopodobieństwie.
+Dodatnia określoność $W$ i identyfikowalność
+pokazują, że $Q$ ma jedno minimum zero.
+Dla $\varepsilon>0$ zbiór
+$K_\varepsilon=\{\theta\in\Theta:\|\theta-\theta_0\|
+\ge\varepsilon\}$ jest zwarty; jeśli niepusty,
+to $\inf_{K_\varepsilon}Q(\theta)>0$ przez ciągłość.
+Z jednostajnej zbieżności oraz nierówności
+minimalizatora wynika
+$Q(\widehat\theta_n)\le Q(\theta_0)+o_\Prob(1)
+=o_\Prob(1)$. Stąd
+$\Prob(\widehat\theta_n\in K_\varepsilon)\to0$.
+\end{proof}
+
+\begin{lemat}[Jednostajne prawo wielkich liczb]
+Jeżeli $\Theta$ jest zwarta, dla pewnego $\theta_*\in\Theta$
+mamy $\E\|g(X,\theta_*)\|<\infty$ oraz
+\[
+ \|g(X,\theta)-g(X,\theta')\|\le L(X)\|\theta-\theta'\|
+\]
+jednocześnie dla wszystkich $\theta,\theta'$
+z $\E L(X)<\infty$, to
+$\sup_\Theta\|g_n-\gamma\|\to0$ prawie na pewno.
+\end{lemat}
+\begin{proof}
+Dla ustalonego $\delta>0$ wybieramy skończoną
+$\delta$-sieć $\theta_1,\ldots,\theta_K$ w zwartej
+przestrzeni. Każdy punkt jest odległy od któregoś
+$\theta_j$ o nie więcej niż $\delta$.
+Z Lipschitzowskości dostajemy
+\[
+ \sup_\Theta\|g_n-\gamma\|
+ \le\max_j\|g_n(\theta_j)-\gamma(\theta_j)\|
+   +\delta\left(n^{-1}\sum_i L(X_i)+\E L(X)\right).
+\]
+Wszystkie momenty w punktach sieci są całkowalne
+z warunku w $\theta_*$, ograniczonej średnicy i
+całkowalności $L$. Silne prawo wielkich liczb
+daje zanik pierwszego członu i granicę drugiego
+nie większą niż $2\delta\E L$.
+Wybieramy przeliczalny ciąg $\delta\downarrow0$
+i wspólne zdarzenie pełnej miary, co daje wynik.
+Mierzalność supremum wynika z ciągłości funkcji
+po $\theta$ i ośrodkowości zwartej przestrzeni.
+\end{proof}
+
+\begin{twierdzenie}[Asymptotyczna normalność GMM]
+\label{thm:rp4-34-gmm-normal}
+Niech $\theta_0$ będzie punktem wewnętrznym
+przestrzeni parametrów, $\widehat\theta_n$ zgodnym
+lokalnym minimizatorem $Q_n$, $W_n\to W>0$.
+Niech $g(x,\cdot)$ będzie klasy $C^1$ w otoczeniu
+$\theta_0$, a $G_n(\theta)=n^{-1}\sum_i\nabla_\theta
+g(X_i,\theta)$, gdzie macierze pochodnych mają
+wymiary $k\times d$.
+Załóżmy, że dla pewnego otoczenia
+$\sup_{\theta}\|G_n(\theta)-G(\theta)\|=o_\Prob(1)$,
+gdzie $G(\theta)$ jest ciągła w $\theta_0$, a
+$G=G(\theta_0)$ ma pełną rangę kolumnową $d$.
+Niech $\E_P g(X,\theta_0)=0$,
+$\Omega=\Cov_P(g(X,\theta_0))$ skończona.
+Wtedy
+\[
+ \sqrt n(\widehat\theta_n-\theta_0)
+ =-(G^\top W G)^{-1}G^\top W\sqrt n g_n(\theta_0)
+      +o_\Prob(1)
+\]
+i graniczna macierz kowariancji to
+\[
+ V_W=(G^\top W G)^{-1}
+          G^\top W\Omega W G(G^\top W G)^{-1}.
+\]
+\end{twierdzenie}
+\begin{proof}
+Ze zgodności, z prawdopodobieństwem dążącym
+do jeden minimalizator jest wewnątrz małej kuli,
+w której funkcje momentowe są różniczkowalne.
+Ponieważ $W_n$ nie zależy od argumentu $\theta$,
+warunek pierwszego rzędu to
+$G_n(\widehat\theta_n)^\top W_n
+ g_n(\widehat\theta_n)=0$.
+Wzdłuż odcinka od $\theta_0$ do $\widehat\theta_n$
+mamy dokładnie
+\[
+ g_n(\widehat\theta_n)=g_n(\theta_0)+
+ \overline G_n(\widehat\theta_n-\theta_0),
+ \qquad
+ \overline G_n=\int_0^1G_n(\theta_0+
+      u(\widehat\theta_n-\theta_0))\,\dd\lambda_1(u).
+\]
+Jednostajna zbieżność pochodnych i ciągłość $G(\theta)$
+w $\theta_0$ wraz ze zgodnością dają
+$\overline G_n\to G$ i
+$G_n(\widehat\theta_n)\to G$ w prawdopodobieństwie:
+norma różnic jest ograniczona przez supremum
+błędu empirycznego oraz moduł ciągłości na
+odcinku, którego długość zanika.
+Wstawiając do równania pierwszego rzędu mamy
+\[
+ G_n(\widehat\theta_n)^\top W_n\overline G_n
+ (\widehat\theta_n-\theta_0)
+ =-G_n(\widehat\theta_n)^\top W_n g_n(\theta_0).
+\]
+Macierz po lewej zbiega do $G^\top W G$, która jest
+dodatnio określona, ponieważ $W>0$ i $G$ ma
+pełną rangę kolumnową. Z prawdopodobieństwem
+dążącym do jeden jest więc odwracalna, a jej
+odwrotność zbiega do odwrotności granicy.
+Wielowymiarowe CTG daje
+$\sqrt n g_n(\theta_0)\Rightarrow\Normal_k(0,\Omega)$,
+w szczególności ciasność. Mnożąc powyższe równanie
+przez $\sqrt n$ i zastępując macierze granicami
+z błędem $o_\Prob(1)$ dostajemy reprezentację.
+Transformacja liniowa wektora normalnego daje
+graniczną macierz kowariancji, również w przypadku
+osobliwej $\Omega$.
+\end{proof}
+
+\begin{twierdzenie}[Optymalne wagi GMM]
+Jeżeli w twierdzeniu~\ref{thm:rp4-34-gmm-normal}
+$\Omega$ jest dodatnio określona, to
+$W_*=\Omega^{-1}$ minimalizuje $V_W$ w porządku
+dodatnio półokreślonych macierzy; mianowicie
+\[
+ V_W-(G^\top\Omega^{-1}G)^{-1}\succeq0.
+\]
+\end{twierdzenie}
+\begin{proof}
+Niech $A_W=(G^\top WG)^{-1}G^\top W$ i
+$A_*=(G^\top\Omega^{-1}G)^{-1}G^\top\Omega^{-1}$.
+Obie macierze spełniają $A_WG=A_*G=I_d$.
+Zatem dla $B=A_W-A_*$ mamy $BG=0$.
+Ponieważ $A_*\Omega=(G^\top\Omega^{-1}G)^{-1}G^\top$,
+mieszany człon $A_*\Omega B^\top$ znika, a także
+jego transpozycja. Rozwijając kwadrat macierzowy,
+\[
+ A_W\Omega A_W^\top
+ =A_*\Omega A_*^\top+B\Omega B^\top
+ =(G^\top\Omega^{-1}G)^{-1}+B\Omega B^\top.
+\]
+Drugi składnik jest dodatnio półokreślony, co
+dowodzi tezy. Dla $W=W_*$ znika.
+\end{proof}
+
+\begin{wniosek}[Estymowalna optymalna waga i zgodność wariancji]
+Jeśli istnieje zgodny estymator początkowy
+$\widetilde\theta_n$, a
+$\widehat\Omega_n$ obliczone z empirycznych
+drugich momentów $g(X_i,\widetilde\theta_n)$
+jest zgodne dla dodatnio określonej $\Omega$,
+to wybór $W_n=\widehat\Omega_n^{-1}$ (z dowolną
+dodatnią określoną wartością na zdarzeniu
+osobliwości) daje granicę optymalnej wagi.
+Macierz wariancji asymptotycznej dla GMM można
+zgodnie estymować wstawiając
+$G_n(\widehat\theta_n),W_n,\widehat\Omega_n$
+do wzoru $V_W$.
+\end{wniosek}
+\begin{proof}
+Dodatnia określoność granicy $\Omega$ i ciągłość
+wartości własnych macierzy symetrycznych dają
+odwracalność z prawdopodobieństwem dążącym
+do jeden. Ciągłość odwrotności daje
+$W_n\to\Omega^{-1}$.
+Zgodność $G_n(\widehat\theta_n)$ z poprzedniego
+dowodu oraz ciągłość iloczynów i odwrotności
+w punkcie pełnej rangi dają zgodność przy podanych
+założeniach. Do wariancji samego estymatora
+na skali $1/\sqrt n$ używamy tej macierzy podzielonej przez $n$.
+\end{proof}
+
+\begin{stwierdzenie}[Wystarczające warunki estymacji macierzy momentów]
+Niech $\widetilde\theta_n\to\theta_0$ w prawdopodobieństwie
+i załóżmy lokalnie
+$\|g(X,\theta)-g(X,\theta_0)\|
+\le L(X)\|\theta-\theta_0\|$,
+$\E L(X)^2<\infty$, $\E\|g(X,\theta_0)\|^2<\infty$.
+Wtedy empiryczna macierz kowariancji
+\[
+ \widehat\Omega_n=\frac1n\sum_i
+ (g(X_i,\widetilde\theta_n)-g_n(\widetilde\theta_n))
+ (g(X_i,\widetilde\theta_n)-g_n(\widetilde\theta_n))^\top
+\]
+zbiega w prawdopodobieństwie do $\Omega$.
+\end{stwierdzenie}
+\begin{proof}
+Na zdarzeniu, że $\widetilde\theta_n$ leży w
+rozważanym otoczeniu (o prawdopodobieństwie
+dążącym do jeden), oznaczamy
+$d_i=g(X_i,\widetilde\theta_n)-g(X_i,\theta_0)$.
+Wtedy
+$n^{-1}\sum_i\|d_i\|^2\le
+\|\widetilde\theta_n-\theta_0\|^2 n^{-1}\sum_i L(X_i)^2
+=o_\Prob(1)$ z prawa wielkich liczb.
+Różnica średnich momentów zanika przez
+Cauchy'ego--Schwarza.
+Dla $g_i=g(X_i,\theta_0)$ rozwijamy
+$(g_i+d_i)(g_i+d_i)^\top-g_ig_i^\top$
+na dwa człony mieszane i $d_id_i^\top$.
+Normę średniej tych macierzy ograniczamy przez
+\[
+ 2\left(\frac1n\sum_i\|d_i\|^2\right)^{1/2}
+  \left(\frac1n\sum_i\|g_i\|^2\right)^{1/2}
+  +\frac1n\sum_i\|d_i\|^2=o_\Prob(1).
+\]
+Empiryczne pierwsze i drugie momenty $g_i$
+zbiegają do prawdziwych przez prawo wielkich liczb.
+Odejmując iloczyn średnich, otrzymujemy zgodność
+kowariancji.
+\end{proof}
+
+\begin{twierdzenie}[Test nadmiarowych warunków momentowych]
+\label{thm:rp4-34-gmm-j}
+Niech $k>d$, $\Omega>0$ i założenia asymptotycznej
+normalności GMM będą spełnione z
+$W_n\to\Omega^{-1}$. Pod poprawną specyfikacją
+warunków momentowych
+\[
+ J_n=n g_n(\widehat\theta_n)^\top
+                 W_n g_n(\widehat\theta_n)
+ \Rightarrow\chi^2_{k-d}.
+\]
+\end{twierdzenie}
+\begin{proof}
+Z rozwinięcia w dowodzie normalności GMM i
+reprezentacji estymatora otrzymujemy
+\[
+ \sqrt n g_n(\widehat\theta_n)=
+ (I_k-G(G^\top\Omega^{-1}G)^{-1}G^\top\Omega^{-1})
+       \sqrt n g_n(\theta_0)+o_\Prob(1).
+\]
+Po pomnożeniu przez $\Omega^{-1/2}$ i oznaczeniu
+$B=\Omega^{-1/2}G$ otrzymujemy
+\[
+ (I_k-B(B^\top B)^{-1}B^\top)
+ \Omega^{-1/2}\sqrt n g_n(\theta_0)+o_\Prob(1).
+\]
+Macierz $B$ ma rząd $d$; $P_B=B(B^\top B)^{-1}B^\top$
+jest zatem rzutem ortogonalnym rzędu $d$, a
+$I_k-P_B$ rzędu $k-d$. Centralna suma po wybieleniu
+zbiega rozkładem do standardowego normalnego
+wektora $Z\in\R^k$. Zatem
+$n g_n(\widehat\theta_n)^\top\Omega^{-1}
+ g_n(\widehat\theta_n)\Rightarrow\|(I_k-P_B)Z\|_2^2$,
+co ma rozkład $\chi^2_{k-d}$ po obrocie
+ortonormalnym. Różnica statystyki przy $W_n$
+i $\Omega^{-1}$ nie przekracza
+$\|W_n-\Omega^{-1}\|\|\sqrt n g_n(\widehat\theta_n)\|_2^2
+=o_\Prob(1)$ z ciasności wektora momentów.
+To daje tezę.
+\end{proof}
+
+\begin{przyklad}[Momenty liniowe z instrumentami]
+Niech $Y$ będzie rzeczywistą zmienną wynikową,
+$X\in\R^d$ wektorem cech, a $Z\in\R^k$ wektorem
+instrumentów. Niech
+$\E[Z(Y-X^\top\theta_0)]=0$ i
+$M=\E[ZX^\top]$ ma pełną rangę kolumnową.
+Warunek momentowy $g(X,Y,Z;\theta)=Z(Y-X^\top\theta)$
+ma pochodną $G=-M$, a
+$g_n(\theta)=b_n-M_n\theta$, gdzie
+$b_n=n^{-1}\sum_i Z_iY_i$ i $M_n=n^{-1}\sum_i Z_iX_i^\top$.
+Jeśli $M_n$ ma pełną rangę kolumnową,
+minimalizacja kwadratu ważonego daje jawnie
+\[
+ \widehat\theta=(M_n^\top W_n M_n)^{-1}
+                       M_n^\top W_n b_n.
+\]
+Jest to wynik zerowania gradientu i dodatnio
+określonej macierzy Hessianu $2M_n^\top W_nM_n$.
+Przy $k=d$ i odwracalnym $M_n$ rozwiązanie to
+$M_n^{-1}b_n$ niezależnie od dodatnio określonej wagi.
+Dla $k>d$ waga wpływa na wariancję graniczną,
+a test $J_n$ może wykryć niespójność nadmiarowych
+warunków momentowych. Nie jest on dowodem
+przyczynowej poprawności wszystkich instrumentów;
+identyfikacja przyczynowa wymaga odrębnych założeń
+(por. rozdział~\ref{ch:causal-ab}).
+\end{przyklad}
