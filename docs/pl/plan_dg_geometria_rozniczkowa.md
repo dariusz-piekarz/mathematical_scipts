@@ -24,7 +24,7 @@
 
 [Pakiet DG-01–03](../../sources/pl/dg_td_split_2026_12_16/dg01_03/README.md): 120/120 etykiet historycznych, 52/52 zachowane dowody, 29/29 oryginalne rysunki, wszystkie 41 przykładów. Fragment przenoszony do TD-04 pozostaje odłożony. 0 zgłoszeń PASS formalnego. Audyty, CI/PDF i aktywacja otwarte. 
 
-Następnie: kontynuacja jednego wspólnego S3/R3 z DK-01 kandydata DG-01 (partia 2/3: sekcje 5–7, po sekcjach 1–4; następnie 8–10), potem uzgodniony odbiór techniczny; DG-02 — ustalić kanoniczne definicje ograniczeń, podwiązek, ilorazów i wiązki normalnej z DG16 i rozliczyć zastosowania Grassmannianów z DG04. Bez ponawiania udokumentowanych odbiorów zgodnego zakresu; dla obecnych wejść DG01/DG02 rejestry wskazują E0 i oczekujący DG-01. Procedura: jeden audyt naprawczy, jeden E3/DG-01, jeden R3/S3, techniczny i przekazanie centralne. Brak formalnego awansu przed dowodami.
+Następnie: DG-01 — odczyty E3/DG-01 i S3/R3 z DK-01 domknięte merytorycznie na blobie `8903ab26a5e4b474c284344ea41f1a7b850bcde7`; uzgodniony odbiór techniczny i formalny bez powtarzania audytów. DG-02 — ustalić kanoniczne definicje ograniczeń, podwiązek, ilorazów i wiązki normalnej z DG16 i rozliczyć zastosowania Grassmannianów z DG04. Bez ponawiania udokumentowanych odbiorów zgodnego zakresu; dla obecnych wejść DG01/DG02 rejestry wskazują E0 i oczekujący DG-01. Procedura: jeden audyt naprawczy, jeden E3/DG-01, jeden R3/S3, techniczny i przekazanie centralne. Brak formalnego awansu przed dowodami.
 
 ## Odczyt naprawczy DG-01, partia 1 (28.12.2026)
 
@@ -73,3 +73,7 @@ Następnie: kontynuacja jednego wspólnego S3/R3 z DK-01 kandydata DG-01 (partia
 ## Wspólny S3/R3 z DK-01 DG-01, część 2/3 (29.12.2026)
 
 [Raport](../../sources/pl/dg_td_split_2026_12_16/dg01_03/DG-01-DK01-02.md): sekcje 5–7, R3 26/26, S3 26/26 lokalnie oraz trzy modele przestrzeni stycznej na obu osiach; 14 kontekstów dowodów, 6 przykładów, 7 TikZ i tekst ciągły; 93 lokalne zamiany dotyczące typów, hipotez, dziedzin i notacji. Blob `fcf46219df4a1ad6a63a18a4974f58cdc89b0405`; 59 etykiet, 13 TikZ, 37 proof, 15 przykładów i 88 wystąpień odsyłaczy zachowane, sekcje 1–4 oraz 8–10 identyczne, 9 zależności zgodnych. Bez ponawiania E3/DG-01; rewalidacja delty lokalna. Łącznie 7/10 sekcji DK-01, 53 jednostki i 3 modele. Następnie ostatnia część 3/3, sekcje 8–10 od w. 3782, potem uzgodniony techniczny odbiór. Formalne statusy, CI/PDF i aktywacja otwarte. Bez zmian w DG4/TD4.
+
+## Wspólny S3/R3 z DK-01 DG-01, część 3/3 (29.12.2026)
+
+[Raport](../../sources/pl/dg_td_split_2026_12_16/dg01_03/DG-01-DK01-03.md): sekcje 8–10, R3 30/30, S3 30/30 lokalnie, 18 kontekstów dowodów, 5 przykładów, 3 TikZ i tekst ciągły; 102 lokalne doprecyzowania. Blob `8903ab26a5e4b474c284344ea41f1a7b850bcde7`; 59 etykiet, 13 TikZ, 37 proof, 15 przykładów i 88 wystąpień odsyłaczy zachowane, sekcje 1–7 identyczne, 9 zależności zgodnych. Pełny odczyt DK-01: 10/10 sekcji, 83/83 jednostki i 3/3 modele na obu osiach, 37 dowodów, 15 przykładów, 13 TikZ. Merytorycznie zakończony S3/R3, bez powtarzania E3/DG-01; formalny i techniczny odbiór oraz aktywacja otwarte. Następnie uzgodniony techniczny odbiór DG-01 i DG-02 — rozliczenie właścicieli i zależności, potem odczyt naprawczy. Bez zmian w DG4/TD4.
