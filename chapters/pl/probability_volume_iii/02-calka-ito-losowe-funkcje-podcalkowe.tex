@@ -1,5 +1,14 @@
 \chapter{Całka Itô: losowe funkcje podcałkowe}
 \label{ch:ito-construction}
+\providecommand{\atlasref}[2]{#2}
+Tak jak w rozdziale pierwszym, $T>0$, filtracja
+$(\calF_t)_{t\ge0}$ na $(\Omega,\calF,\Prob)$ spełnia
+warunki zwykłe, a $W$ jest standardowym rzeczywistym
+procesem Wienera względem tej filtracji. W szczególności
+jego przyrosty przyszłe są niezależne od informacji
+w danej chwili. Przestrzeń $L^2(\Omega)$ jest rzeczywista.
+Miarę Lebesgue'a ograniczoną do zbiorów borelowskich
+oznaczamy przez $\lambda_1^B$.
 \section{Dlaczego funkcja podcałkowa musi znać tylko przeszłość?}
 W rozdziale pierwszym współczynnik $a_k$ w sumie
 $\sum a_k\Delta_kW$ był ustaloną liczbą. Jeżeli chcemy
@@ -43,6 +52,8 @@ jest on procesem Wienera.
 \end{uwaga}
 
 \begin{center}
+\begin{minipage}{0.95\linewidth}
+\centering
 \begin{tikzpicture}[>=Latex,x=1cm,y=0.9cm]
 \draw[->] (0,0)--(9.2,0) node[right] {$t$};
 \draw[->] (0,-.35)--(0,2.8) node[above] {$H_t$};
@@ -61,6 +72,7 @@ jest on procesem Wienera.
 \node[scale=.86,blue!55!black] at (7.5,2.12) {$\xi_3$};
 \end{tikzpicture}
 \par\smallskip\small Przewidywalny proces prosty: wysokość przedziału jest znana przy jego lewym końcu.
+\end{minipage}
 \end{center}
 
 \section{Całka prostego procesu i warunkowa izometria}
@@ -72,7 +84,12 @@ I_t(H):=\int_0^t H_s\,\dd W_s
 \big(W_{t\wedge t_{k+1}}-W_{t\wedge t_k}\big).
 \tag{2.2}\label{eq:ito-simple}
 \]
-Zmienna $I_t(H)$ jest $\calF_t$-mierzalna.
+Zmienna $I_t(H)$ jest $\calF_t$-mierzalna:
+składniki z $t\le t_k$ są zerowe, a dla $t>t_k$
+współczynnik i obie wartości $W$ są mierzalne względem
+$\calF_t$. Jeżeli współczynniki należą do $L^2$,
+każdy iloczyn współczynnika i przyrostu ma skończony
+drugi moment, dzięki ich niezależności.
 \end{definicja}
 
 \begin{lemat}[Poprawność definicji]
@@ -143,10 +160,11 @@ wyłącznie wyrazy diagonalne:
 =\sum_k\E(\xi_k\eta_k)\Delta t_k
 =\E\int_0^TH_sK_s\,\mathrm d\lambda_1(s).
 \]
-Gdy $t<T$, wystarczy uciąć procesy na $(0,t]$,
+Gdy $t<T$, dołączamy $t$ do podziału i ucinamy procesy
+na $(0,t]$,
 co dowodzi \eqref{eq:ito-iso-simple}. Analogicznie,
 aby pokazać własność martyngałową, dzielimy $I_t(H)$
-na $I_s(H)$ i sumę przyrostów z $(s,t]$. Każdy taki
+na $I_s(H)$ i sumę przyrostów z $(s,t]$, po dołączeniu $s,t$ do podziału. Każdy taki
 składnik ma warunkową średnią zero względem informacji
 w swoim lewym końcu; iterowane warunkowanie daje
 $\E[I_t(H)-I_s(H)\mid\calF_s]=0$. Ciągłość trajektorii
@@ -188,10 +206,12 @@ $(t,\omega)\mapsto H_t(\omega)$ jest
 $\calP_T/\calB(\R)$-mierzalne.
 Definiujemy
 \[
-\calH_T^2:=\left\{H\text{ przewidywalny}:
-\E\int_0^T H_t^2\,\mathrm d\lambda_1(t)<\infty\right\}\big/\sim,
-\quad H\sim K\iff H=K\quad
+\begin{aligned}
+\calH_T^2&:=\left\{H\text{ przewidywalny}:
+\E\int_0^T H_t^2\,\mathrm d\lambda_1(t)<\infty\right\}\big/\sim,\\
+H\sim K&\iff H=K\quad
 (\lambda_1^B|_{[0,T]}\otimes\Prob)\text{-p.w.}
+\end{aligned}
 \tag{2.5}
 \]
 Norma ma postać
@@ -215,10 +235,16 @@ Przestrzeń $\calS_{\mathrm{pred}}^2$ jest gęsta w
 $\calH_T^2$.
 \end{lemat}
 \begin{proof}
-Przestrzeń $\calH_T^2$ jest zamkniętą podprzestrzenią
-$L^2([0,T]\times\Omega,\calB([0,T])\otimes\calF,
-\lambda_1^B|_{[0,T]}\otimes\Prob)$ z warunkiem mierzalności względem
-$\calP_T$, a więc jest zupełna.
+Przestrzeń $\calH_T^2$ utożsamiamy izometrycznie z
+$L^2$ na przestrzeni mierzalnej $([0,T]\times\Omega,\calP_T)$
+z miarą produktową ograniczoną do $\calP_T$.
+Jest więc zupełna. Jej obraz w $L^2$ dla pełnego
+produktowego $\sigma$-ciała jest domknięty:
+dla zbieżnego ciągu klas przewidywalnych wybrany
+podciąg zbiega prawie wszędzie; zbiór, na którym
+skończona granica istnieje, jest $\calP_T$-mierzalny.
+Granica na tym zbiorze, przedłużona przez zero,
+jest przewidywalnym reprezentantem klasy granicznej.
 Rozważmy rodzinę prostokątów $(s,t]\times A$ z
 $A\in\calF_s$. Ich wskaźniki odpowiadają dokładnie
 prostym procesom przewidywalnym
@@ -301,9 +327,15 @@ wyjątkowym zbiorze (który można wybrać w $\calF_0$
 przez zupełność filtracji).
 
 Ponieważ procesy $M^{n_j}$ są adaptowane, ich granice
-punktowe są $\calF_t$-mierzalne. Z nierówności
-\eqref{eq:ito-doob-cauchy} wynika, że cały ciąg
-$(M^n)$ zbiega do $M$ w normie $\mathbb S^2$.
+punktowe są $\calF_t$-mierzalne. Z lematu Fatou zastosowanego do jednostajnie zbieżnego
+podciągu i \eqref{eq:ito-doob-cauchy} mamy dla każdego $n$
+\[
+ \E\sup_{t\le T}|M_t^n-M_t|^2
+ \le\liminf_j\E\sup_{t\le T}|M_t^n-M_t^{n_j}|^2
+ \le4\norm{H^n-H}_{\calH_T^2}^2.
+\]
+Stąd $M$ ma skończoną normę $\mathbb S^2$ i cały ciąg
+$(M^n)$ zbiega do $M$ w tej normie.
 Dla $s\le t$ mamy
 $\E[M_t^n\mid\calF_s]=M_s^n$; zbieżność w $L^2$
 i kontrakcja warunkowej wartości oczekiwanej pozwalają
@@ -319,6 +351,26 @@ przechodząc do granicy w odpowiedniej równości dla
 procesów prostych, najpierw dla kwadratów, a następnie
 stosując polaryzację. Dokładnie to samo daje
 \eqref{eq:ito-process-limit}.
+\end{proof}
+
+\begin{wniosek}[Zgodność z całką Wienera]
+Dla deterministycznej $f\in L^2([0,T])$ całka Itô
+jest nierozróżnialna od ciągłego procesu całek Wienera
+z rozdziału~\ref{ch:wiener-integral}.
+\end{wniosek}
+\begin{proof}
+Wybierzmy borelowskiego reprezentanta klasy $f$.
+Proces $H_t(\omega)=f(t)$ jest przewidywalny, ponieważ
+borelowskie zbiory czasu razy $\Omega$ należą do $\calP_T$.
+Aproksymujemy $f$ deterministycznymi funkcjami
+schodkowymi z lematu o gęstości z poprzedniego rozdziału.
+Dla nich obie konstrukcje są identycznymi sumami
+po tych samych przyrostach $W$. Dla ogólnego $f$
+obydwie granice istnieją w $L^2$ w każdej chwili
+na mocy odpowiednich izometrii; są zatem równe
+w ustalonej chwili prawie na pewno.
+Z ciągłości obu wersji i zgodności na przeliczalnym
+zbiorze gęstym wynika nierozróżnialność.
 \end{proof}
 
 \begin{wniosek}[Oszacowanie maksymalne]
@@ -345,9 +397,10 @@ uzasadnia wybór ciągłej wersji procesu całkowego.
 \end{uwaga}
 
 
-\begin{lemat}[Ciągły proces adaptowany jest przewidywalny]
+\begin{lemat}[Lewostronnie ciągły proces adaptowany jest przewidywalny]
 Jeżeli $H$ jest rzeczywistym, adaptowanym procesem
-o ciągłych trajektoriach, to jest przewidywalny.
+o lewostronnie ciągłych trajektoriach na $(0,T]$
+(w szczególności o ciągłych trajektoriach), to jest przewidywalny.
 Jeśli ponadto $\E\int_0^TH_t^2\,\mathrm d\lambda_1(t)<\infty$,
 to należy do $\calH_T^2$.
 \end{lemat}
@@ -360,9 +413,10 @@ $H_t^{(n)}=\sum_k H_{t_k^{(n)}}
 a w punkcie zero przyjmijmy $H_0^{(n)}=H_0$.
 Każdy $H^{(n)}$ jest przewidywalny, bo
 $H_{t_k^{(n)}}$ jest $\calF_{t_k^{(n)}}$-mierzalny.
-Dla każdej ciągłej trajektorii mamy
-$H_t^{(n)}\to H_t$ dla każdego $t$ dzięki
-ciągłości w czasie. Granica punktowa funkcji
+Dla każdej lewostronnie ciągłej trajektorii mamy
+$H_t^{(n)}\to H_t$ dla $t>0$, bo wybrany lewy koniec
+jest ściśle mniejszy od $t$ i dąży do $t$.
+W zerze zachodzi równość z definicji. Granica punktowa funkcji
 mierzalnych względem $\calP_T$ pozostaje
 $\calP_T$-mierzalna. Druga część wynika wprost
 z definicji przestrzeni $\calH_T^2$.
@@ -441,7 +495,7 @@ w $L^1(\Omega)$ do $\int_s^tH_u^2\,\mathrm d\lambda_1(u)$,
 co wynika z tej samej nierówności Cauchy'ego--Schwarza
 zastosowanej w przestrzeni produktowej.
 Ponieważ warunkowa wartość oczekiwana jest kontrakcją
-w $L^1$, przechodzimy do granicy w tożsamości
+w $L^1$, przechodzimy do granicy w identyczności
 warunkowej dla procesów prostych.
 \end{proof}
 
@@ -475,9 +529,17 @@ $2M_s\E[M_t-M_s\mid\calF_s]$ znika. Pozostaje
 Odjęcie $\E[\int_0^tH_u^2\,\mathrm d\lambda_1(u)\mid\calF_s]$
 daje $\E[Q_t\mid\calF_s]=Q_s$. Wszystkie wyrazy
 są całkowalne na mocy izometrii.
-Proces $A_t=\int_0^tH_s^2\,\mathrm d\lambda_1(s)$ jest adaptowany,
-ciągły i niemalejący, a więc przewidywalny.
-Z definicji i jednoznaczności przewidywalnego nawiasu
+Proces $A_t=\int_0^tH_s^2\,\mathrm d\lambda_1(s)$ jest
+adaptowany: ograniczenie każdego generatora $\calP_T$
+do $[0,t]\times\Omega$ jest mierzalne względem
+$\calB([0,t])\otimes\calF_t$, więc twierdzenie Tonellego
+daje $\calF_t$-mierzalność całki. Ponieważ
+$\E A_T<\infty$, poza jednym zbiorem zerowym
+trajektorie $A$ są absolutnie ciągłe i niemalejące.
+Przez zerową modyfikację na tym zbiorze z $\calF_0$
+uzyskujemy ciągłą adaptowaną, a więc przewidywalną wersję.
+Z
+\atlasref{P2-20::thm:rp2-20-predictable-bracket}{istnienia i jednoznaczności przewidywalnego nawiasu}
 ciągłego martyngału kwadratowo całkowalnego wynika
 $\langle M\rangle=A$. W tomie II wykazaliśmy,
 że dla ciągłych lokalnych martyngałów wariacja
@@ -486,7 +548,7 @@ ciągłym procesem; stąd ostatnia równość.
 \end{proof}
 
 \begin{uwaga}[Nie jest to jeszcze pełny wzór Itô]
-Tożsamość \eqref{eq:ito-square-mg} identyfikuje
+Identyczność \eqref{eq:ito-square-mg} identyfikuje
 martyngałowy kompensator kwadratu. W kolejnym rozdziale
 wyprowadzimy wzór dla ogólnego $F(t,X_t)$, a także
 rachunek różniczkowy z poprawką wariacji kwadratowej.
@@ -514,7 +576,13 @@ rzeczywiście losowa dla $s>0$. Gdyby
 $M_t-M_s$ był niezależny od $\calF_s$, jego
 warunkowy drugi moment byłby stałą, co przeczy
 otrzymanemu wzorowi. Ta obserwacja odróżnia
-martyngałowość od własności niezależnych przyrostów.
+martyngałowość od niezależności przyrostu od danej filtracji.
+Co więcej, z późniejszego obliczenia~\eqref{eq:W-dW}
+(wykonanego niezależnie od tego przykładu) mamy
+$W_s^2=2M_s+s$. Warunkując powyższą równość względem
+$\sigma(M_s)\subset\calF_s$, dostajemy niezmienioną,
+niestałą prawą stronę. Zatem przyrost nie jest niezależny
+nawet od $M_s$, więc proces $M$ nie ma niezależnych przyrostów.
 \end{przyklad}
 
 \section{Zatrzymywanie i całka stochastyczna}
@@ -574,20 +642,20 @@ $\ind{(0,\tau]}$ jest kontrakcją.
 Nierówność maksymalna \eqref{eq:ito-max} daje zbieżność
 całych procesów $I(H^m)\to I(H)$ oraz
 $I(H^m\ind{(0,\tau]})\to I(H\ind{(0,\tau]})$
-w normie $\mathbb S^2$. Tożsamość dla $H^m$
+w normie $\mathbb S^2$. Identyczność dla $H^m$
 przechodzi zatem do granicy. Równość w chwilach wymiernych
 i ciągłość procesów zapewniają wspólny zbiór pełnego
 prawdopodobieństwa, na którym zachodzi dla wszystkich $t$.
 \end{proof}
 
-\begin{zadanie}[Zatrzymany ruch Browna]
+\begin{przyklad}[Zatrzymany ruch Browna]
 Niech $a>0$, a proces Wienera będzie określony na
 $[0,\infty)$. Niech $\tau_a=\inf\{t\ge0:W_t=a\}$.
-Dla ustalonego $T>0$
-wyznaczyć $\int_0^T\ind{\{t\le\tau_a\}}\,\dd W_t$
-i jego wartość oczekiwaną.
+Dla ustalonego $T>0$ rozważmy
+$\int_0^T\ind{\{t\le\tau_a\}}\,\dd W_t$
+i wyznaczmy jego wartość oczekiwaną.
 
-\emph{Rozwiązanie.} Z twierdzenia \ref{th:ito-stopping}
+\emph{Obliczenia.} Z twierdzenia \ref{th:ito-stopping}
 i równości $\int_0^t1\,\dd W_s=W_t$ otrzymujemy
 $\int_0^T\ind{\{t\le\tau_a\}}\,\dd W_t=W_{T\wedge\tau_a}$.
 Ponieważ czas $T\wedge\tau_a$ jest ograniczony,
@@ -595,12 +663,16 @@ próbkowanie opcjonalne lub bezpośrednia martyngałowość
 całki daje $\E W_{T\wedge\tau_a}=0$.
 Nie wolno bez dodatkowych warunków przechodzić tu do
 $T\to\infty$ pod wartością oczekiwaną:
-$W_{\tau_a}=a$ prawie na pewno, ale $\E W_{\tau_a}=a$,
+z zasady odbicia (\atlasref{P2-07::thm:wiener-reflection}{twierdzenie o odbiciu})
+mamy $\Prob(\tau_a\le T)=2\Prob(W_T\ge a)\to1$
+przy $T\to\infty$. Wobec tego $\Prob(\tau_a<\infty)=1$,
+a ciągłość daje $W_{\tau_a}=a$ prawie na pewno.
+Stąd $\E W_{\tau_a}=a$,
 a nie zero. Przy granicy traci się odpowiednią
 jednostajną całkowalność.
-\end{zadanie}
+\end{przyklad}
 
-\section{Lokalna całkowalność: wyjście poza przestrzeń kwadratowalną}
+\section{Lokalna całkowalność: wyjście poza przestrzeń kwadratowo całkowalną}
 Warunek $\E\int_0^T H_t^2\,\mathrm d\lambda_1(t)<\infty$ jest
 wygodny do konstrukcji, ale w wielu zastosowaniach
 okazuje się zbyt mocny. Proces może mieć dobrze
@@ -633,11 +705,17 @@ prawie na pewno. Całka zachowuje liniowość i własność
 zatrzymywania.
 \end{twierdzenie}
 \begin{proof}
-Proces $A_t=\int_0^tH_s^2\,\mathrm d\lambda_1(s)$ jest adaptowany,
-ciągły i niemalejący, więc $\tau_n$ jest czasem
-zatrzymania. Ciągłość $A$ zapewnia
-$A_{\tau_n}\le n$, chyba że $\tau_n=T$ i $A_T<n$;
-w obu przypadkach nierówność pozostaje prawdziwa.
+Proces $A_t=\int_0^tH_s^2\,\mathrm d\lambda_1(s)$ jest adaptowany
+jak w dowodzie twierdzenia~\ref{th:ito-bracket}.
+Na zbiorze zerowym $\{A_T=\infty\}\in\calF_0$ możemy
+zmienić $H$ na zero, zachowując przewidywalność.
+Od tej chwili trajektorie $A$ są wszędzie absolutnie ciągłe
+i niemalejące. Czasy $\tau_n$ są czasami zatrzymania:
+dla $t<T$ zdarzenie $\{\tau_n\le t\}$ jest równe
+$\{A_t\ge n\}\in\calF_t$. Przyjmujemy $\inf\varnothing=\infty$.
+Jeżeli próg osiągnięto, ciągłość daje $A_{\tau_n}=n$;
+w przeciwnym razie $\tau_n=T$ i $A_T<n$.
+W obu przypadkach $A_{\tau_n}\le n$.
 Zatem
 \[
 \E\int_0^T H_s^2\ind{\{s\le\tau_n\}}\,\mathrm d\lambda_1(s)
@@ -657,13 +735,53 @@ niezależne od dostatecznie dużego $n$.
 Ponieważ $A_T<\infty$ prawie na pewno, dla każdego
 $\omega$ poza zbiorem zerowym przy dostatecznie dużym
 $n$ mamy $\tau_n(\omega)=T$; sklejanie obejmuje więc
-cały przedział. Otrzymany proces jest lokalnym martyngałem,
-bo każdy zatrzymany proces $I_{\cdot\wedge\tau_n}(H)$
+cały przedział. Definiujemy $I_t(H)$ jako granicę
+$I_t(H^{(n)})$ poza wspólnym zbiorem zerowym, gdzie
+ciąg stabilizuje się w całym horyzoncie; na nim bierzemy zero.
+Granica jest adaptowana, a ciągłość wynika ze stabilizacji.
+Otrzymany proces jest lokalnym martyngałem, bo każdy
+zatrzymany proces $I_{\cdot\wedge\tau_n}(H)$
 jest martyngałem kwadratowo całkowalnym.
+Dla przedłużenia procesu przez stałą wartość po $T$
+można użyć czasów równych $\tau_n$ na $\{\tau_n<T\}$
+i $\infty$ na $\{\tau_n=T\}$; rosną do nieskończoności.
 Jednoznaczność wynika z jednoznaczności wszystkich
-zatrzymanych procesów. Liniowość otrzymujemy,
-lokalizując równocześnie dwa integrandy przez
-wspólną sekwencję czasów opartą na sumie ich energii.
+zatrzymanych procesów i faktu, że prawie na pewno
+pewne $\tau_n$ jest równe $T$.
+Jeżeli zastąpimy $H$ innym przewidywalnym reprezentantem
+równym mu produktowo prawie wszędzie, to z twierdzenia
+Tonellego ich trajektorie są równe dla prawie każdego
+czasu, prawie na pewno. Poza wspólnym zbiorem zerowym
+skumulowane energie i czasy lokalizujące są identyczne,
+a zatrzymane funkcje są równe jako klasy w $\calH_T^2$.
+Izometria i jednoznaczność pokazują, że całka lokalna
+zależy jedynie od tej klasy.
+
+Sprawdźmy zatrzymywanie w dowolnym czasie $\theta\le T$.
+Energia $H\ind{(0,\theta]}$ w każdej chwili jest
+nie większa od energii $H$, zatem jej czasy lokalizujące
+są nie mniejsze niż $\tau_n$. Po zatrzymaniu obu całek
+w $\tau_n$ ich równość wynika z twierdzenia
+\ref{th:ito-stopping}:
+\[
+ I_{t\wedge\tau_n}(H\ind{(0,\theta]})
+ =I_t(H^{(n)}\ind{(0,\theta]})
+ =I_{t\wedge\tau_n\wedge\theta}(H).
+\]
+Po wyłączeniu wspólnego zbioru zerowego i użyciu
+$\tau_n=T$ od pewnego indeksu otrzymujemy
+$I_t(H\ind{(0,\theta]})=I_{t\wedge\theta}(H)$
+jednocześnie dla każdego $t$.
+
+Dla dwóch funkcji podcałkowych $H,K$ i stałych $a,b$
+lokalizujemy je równocześnie przez przekroczenie poziomu
+$n$ przez $\int_0^t(H_s^2+K_s^2)\,\mathrm d\lambda_1(s)$.
+Energia liniowej kombinacji jest nie większa od
+$2\max(a^2,b^2)$ razy ta suma, więc wszystkie trzy
+zatrzymane funkcje są w $\calH_T^2$.
+Liniowość w $L^2$ i przedłużenie lokalne przez zatrzymywanie
+dają liniowość aż do tych wspólnych czasów, a ponieważ
+są ostatecznie równe $T$, również na całym przedziale.
 \end{proof}
 
 \begin{uwaga}[Kres własności całki]
@@ -677,23 +795,115 @@ wzór lokalny, po zatrzymaniu na $\tau_n$.
 \end{uwaga}
 
 \begin{przyklad}[Proces lokalnie całkowalny, lecz nie w $\calH_T^2$]
-Niech $Z$ będzie zmienną losową niezależną od $W$,
-$Z<\infty$ prawie na pewno, ale $\E Z^2=\infty$.
-Rozszerzmy filtrację przez ujawnienie $Z$ w chwili $0$
-i zdefiniujmy $H_t=Z$. Proces jest przewidywalny i
+Na produktowym rozszerzeniu przestrzeni weźmy rzeczywistą
+zmienną $Z$ niezależną od całego wyjściowego
+$\sigma$-ciała, skończoną prawie na pewno,
+ale $\E Z^2=\infty$.
+Rozszerzmy filtrację przez ujawnienie $Z$ w chwili $0$.
+Dla $s<t$ niezależność $W_t-W_s$ od $\calF_s\vee\sigma(Z)$
+wynika z niezależności $Z$ od całej pierwotnej przestrzeni
+i z niezależności przyszłego przyrostu od $\calF_s$,
+najpierw na zdarzeniach typu $A\cap\{Z\in B\}$, a potem
+przez klasę monotoniczną. Uzupełnienie i prawostronne
+uściślenie filtracji nie zmienia tej własności:
+dla $s_j\downarrow s$ z $s_j<t$ używamy danej
+niezależności $W_t-W_{s_j}$ od informacji w $s_j$,
+a następnie ciągłości $W$ i zbieżności ograniczonych
+ciągłych funkcji przyrostów. Tak otrzymujemy niezależność
+od przecięcia uzupełnionych $\sigma$-ciał.
+Definiujemy $H_t=Z$. Proces jest przewidywalny i
 $\int_0^TH_t^2\,\mathrm d\lambda_1(t)=TZ^2<\infty$ prawie na pewno,
 lecz jego wartość oczekiwana jest nieskończona.
 Całka lokalna ma postać $I_t(H)=ZW_t$.
-Proces zatrzymujemy po przekroczeniu poziomu energii;
-w tej prostej sytuacji można też bezpośrednio lokalizować
-przez zdarzenia $\{|Z|\le n\}\in\calF_0$.
+Przy czasach zatrzymania $\theta_n=T$ na $\{|Z|\le n\}$
+i $\theta_n=0$ poza tym zdarzeniem, zatrzymana funkcja
+podcałkowa to ograniczona zmienna
+$Z\ind{\{|Z|\le n\}}$ (poza chwilą zerową).
+Definicja całki prostej i zatrzymywanie dają
+$I_{t\wedge\theta_n}(H)=Z\ind{\{|Z|\le n\}}W_t$.
+Ponieważ ostatecznie $\theta_n=T$ prawie na pewno,
+otrzymujemy podaną formułę. Dla $t>0$ niezależność
+i Tonelli dają $\E|ZW_t|^2=t\E Z^2=\infty$.
 \end{przyklad}
 
-\section{Obliczanie całek: trzy szczegółowe przykłady}
-\begin{zadanie}[Podstawowa całka $\int_0^T W_t\,\dd W_t$]\label{zad:W-dW}
-Obliczyć $\int_0^T W_t\,\dd W_t$ bez używania wzoru Itô.
+\begin{twierdzenie}[Nawias i zbieżność całek lokalnych]
+\label{thm:rp3-02-local-bracket-ucp}
+Dla $H,K\in\calH_{\mathrm{loc},T}^2$ zachodzi
+\[
+ [I(H)]_t=\int_0^tH_s^2\,\mathrm d\lambda_1(s),\qquad
+ [I(H),I(K)]_t=\int_0^tH_sK_s\,\mathrm d\lambda_1(s).
+\]
+Jeżeli $H^n,H\in\calH_{\mathrm{loc},T}^2$ i
+$E_n=\int_0^T|H_s^n-H_s|^2\,\mathrm d\lambda_1(s)$
+zbiega do zera według prawdopodobieństwa, to
+\[
+ \sup_{t\le T}|I_t(H^n)-I_t(H)|
+ \longrightarrow0
+ \quad\text{według prawdopodobieństwa}.
+\]
+\end{twierdzenie}
+\begin{proof}
+Dla kwadratu lokalizujemy $H$ przez czasy z twierdzenia
+\ref{th:ito-local}; wtedy twierdzenie~\ref{th:ito-bracket}
+identyfikuje wariację zatrzymanego martyngału. Wariacja
+kwadratowa po zatrzymaniu jest zatrzymanym nawiasem
+(\atlasref{P2-13::thm:stopped-bracket}{twierdzenie o zatrzymywaniu nawiasu}).
+Zgodność do wszystkich czasów lokalizujących i ich
+ostateczna równość $T$ daje pierwszą tezę.
+Dla dwóch funkcji lokalna całkowalność iloczynu wynika
+z nierówności Cauchy'ego--Schwarza względem czasu.
+Polaryzacja i liniowość lokalnej całki dają wzór na kowariację.
 
-\emph{Rozwiązanie.}
+Dla zbieżności połóżmy $D_n=H^n-H$ i dla $\delta>0$
+niech $\kappa_n$ będzie czasem przekroczenia poziomu
+$\delta$ przez ciągłą skumulowaną energię $D_n$,
+uciętym w $T$. Zatrzymana energia jest nie większa
+od $\delta$. Izometria i nierówność Dooba dają
+\[
+ \E\sup_{t\le T}|I_{t\wedge\kappa_n}(D_n)|^2\le4\delta.
+\]
+Na $\{\kappa_n=T\}$ proces zatrzymany jest procesem
+niezatrzymanym, a $\{\kappa_n<T\}\subset\{E_n\ge\delta\}$.
+Z nierówności Markowa i liniowości otrzymujemy
+\[
+ \Prob\left(\sup_{t\le T}|I_t(H^n)-I_t(H)|>\varepsilon\right)
+ \le \Prob(E_n\ge\delta)+4\delta/\varepsilon^2 .
+\]
+Dla ustalonego $\delta$ pierwszy składnik dąży do zera;
+następnie $\delta\downarrow0$ dowodzi tezy.
+\end{proof}
+
+\begin{wniosek}[Proste procesy bez drugiego momentu]
+Niech
+\[
+ H=\sum_{k=0}^{m-1}\xi_k\ind{(t_k,t_{k+1}]}
+\]
+będzie prostym przewidywalnym procesem ze skończonymi
+prawie na pewno współczynnikami. Jego całka lokalna
+jest dokładnie sumą \eqref{eq:ito-simple}, nawet gdy
+współczynniki nie należą do $L^2$.
+\end{wniosek}
+\begin{proof}
+Skończona liczba skończonych współczynników zapewnia
+skończoną energię trajektorii. Obcinamy każdy
+$\xi_k$ do przedziału $[-n,n]$, otrzymując $H^n\in\calH_T^2$.
+Dla prawie każdej realizacji wszystkie obcięcia
+od pewnego $n$ pozostawiają współczynniki bez zmian,
+więc energia błędu dąży do zera prawie na pewno.
+Z poprzedniego twierdzenia całki $I(H^n)$ zbiegają
+jednostajnie według prawdopodobieństwa do $I(H)$.
+Jednocześnie odpowiadające skończone sumy od pewnego
+$n$ są identyczne na całym horyzoncie z sumą
+\eqref{eq:ito-simple} dla $H$. Jednoznaczność
+granicy w prawdopodobieństwie w normie supremum
+dowodzi tezy.
+\end{proof}
+
+\section{Obliczanie całek: trzy szczegółowe przykłady}
+\begin{przyklad}[Podstawowa całka $\int_0^T W_t\,\dd W_t$]\label{zad:W-dW}
+Obliczymy $\int_0^T W_t\,\dd W_t$ bez używania wzoru Itô.
+
+\emph{Obliczenia.}
 Proces $H_t=W_t$ jest adaptowany i ciągły,
 a więc przewidywalny. Ponadto
 $\E\int_0^TW_t^2\,\mathrm d\lambda_1(t)=\int_0^Tt\,\mathrm d\lambda_1(t)=T^2/2<\infty$.
@@ -707,7 +917,7 @@ Z niezależności przyrostów
 \]
 Izometria Itô daje więc zbieżność sum
 $\sum_kW_{t_k}\Delta_kW$ do szukanej całki w $L^2$.
-Z tożsamości algebraicznej
+Z identyczności algebraicznej
 \[
 2\sum_kW_{t_k}\Delta_kW
 =W_T^2-\sum_k(\Delta_kW)^2
@@ -722,18 +932,18 @@ $\sum_k(\Delta_kW)^2\to T$ w $L^2$ otrzymujemy
 Warto zauważyć, że średnia prawej strony wynosi zero,
 a jej wariancja jest równa
 $\frac14\Var(W_T^2)=T^2/2$, zgodnie z izometrią.
-\end{zadanie}
+\end{przyklad}
 
-\begin{zadanie}[Całka $\int_0^T W_t^2\,\dd W_t$ bez wzoru Itô]
-Obliczyć $\int_0^T W_t^2\,\dd W_t$ bez stosowania
+\begin{przyklad}[Całka $\int_0^T W_t^2\,\dd W_t$ bez wzoru Itô]
+Obliczymy $\int_0^T W_t^2\,\dd W_t$ bez stosowania
 rachunku Itô do funkcji $x\mapsto x^3$.
 
-\emph{Rozwiązanie.} Proces $W_t^2$ jest przewidywalny,
+\emph{Obliczenia.} Proces $W_t^2$ jest przewidywalny,
 a $\E\int_0^T W_t^4\,\mathrm d\lambda_1(t)
 =3\int_0^T t^2\,\mathrm d\lambda_1(t)=T^3<\infty$.
 Dla siatki równomiernej $t_k=k\Delta$, $\Delta=T/n$,
 przyrostów $\Delta_kW=W_{t_{k+1}}-W_{t_k}$ mamy
-dokładną tożsamość algebraiczną
+dokładną identyczność algebraiczną
 \[
 W_T^3
 =3\sum_kW_{t_k}^2\Delta_kW
@@ -771,9 +981,13 @@ $\E[(\Delta_kW)^2-\Delta]^2=2\Delta^2$,
 \le2T^2\Delta\longrightarrow0.
 \]
 Suma Riemanna $\sum_kW_{t_k}\Delta$ dąży do
-$\int_0^TW_t\,\mathrm d\lambda_1(t)$ w $L^2$ (na przykład
-z nierówności Cauchy'ego--Schwarza oraz ciągłości
-średniokwadratowej $W$). Wreszcie składniki
+$\int_0^TW_t\,\mathrm d\lambda_1(t)$ w $L^2$.
+Istotnie nierówność Cauchy'ego--Schwarza daje
+\[
+ \E\left|\int_0^T(W_{t_k(t)}-W_t)\,\mathrm d\lambda_1(t)\right|^2
+ \le T\sum_k\int_{t_k}^{t_{k+1}}(t-t_k)\,\mathrm d\lambda_1(t)
+ =\tfrac12 T^2\Delta\to0.
+\] Wreszcie składniki
 $(\Delta_kW)^3$ są niezależne, mają średnią zero
 i szóste momenty $15\Delta^3$. Stąd
 $\E|\sum_k(\Delta_kW)^3|^2=15n\Delta^3=15T\Delta^2\to0$.
@@ -784,19 +998,19 @@ otrzymujemy
 =\frac13W_T^3-\int_0^TW_t\,\mathrm d\lambda_1(t).
 \tag{2.15}\label{eq:W2-dW}
 \]
-Ta tożsamość jest zapowiedzią wzoru Itô dla
+Ta identyczność jest zapowiedzią wzoru Itô dla
 funkcji $x^3$ i pokazuje, skąd bierze się dodatkowy
 wyraz względem zwykłego rachunku różniczkowego.
-\end{zadanie}
+\end{przyklad}
 
-\begin{zadanie}[Strategia zależna od pierwszej obserwacji]
+\begin{przyklad}[Strategia zależna od pierwszej obserwacji]
 Załóżmy, że inwestor obserwuje $W_{T/2}$, a następnie
 w drugiej połowie przedziału utrzymuje pozycję równą
 $1$, jeśli $W_{T/2}>0$, i zero w przeciwnym przypadku.
-Wyznaczyć prawo końcowego zysku
+Wyznaczymy prawo końcowego zysku
 $X=\int_0^T\ind{\{W_{T/2}>0\}}\ind{(T/2,T]}(t)\,\dd W_t$.
 
-\emph{Rozwiązanie.} Funkcja podcałkowa jest prostym
+\emph{Obliczenia.} Funkcja podcałkowa jest prostym
 procesem przewidywalnym: decyzja jest
 $\calF_{T/2}$-mierzalna. Z definicji
 $X=\ind{\{W_{T/2}>0\}}(W_T-W_{T/2})$.
@@ -805,13 +1019,13 @@ niezależny od $W_{T/2}$. Z symetrii rozkładu normalnego
 $\Prob(W_{T/2}>0)=1/2$. Zatem rozkład $X$ jest mieszaniną
 $\frac12\delta_0+\frac12\Normal(0,T/2)$.
 Nie jest rozkładem normalnym, ponieważ ma atom
-w zerze o masie $1/2$. Jednocześnie
+w zerze o masie $1/2$, a zarazem nie jest skupiony w jednym punkcie. Jednocześnie
 $\E X=0$ i $\Var(X)=(1/2)(T/2)=T/4$,
 co potwierdza izometria Itô.
-\end{zadanie}
+\end{przyklad}
 
 \section{Przewidywalność nie jest kosmetycznym założeniem}
-\begin{przyklad}[Integrand antycypujący]
+\begin{przyklad}[Antycypująca funkcja podcałkowa]
 Przypuśćmy błędnie, że moglibyśmy w całej konstrukcji
 brać losowy współczynnik $\xi=W_T$ niezależnie od
 czasu. Formalna suma dawałaby
@@ -836,7 +1050,7 @@ Prawo tej całki jest mieszaniną
 $\frac12\delta_0+\frac12\Normal(0,T)$.
 Choć każdy składnik sumy w definicji całki ma
 normalny przyrost warunkowo względem przeszłości,
-całka z \emph{losowym} integrandem nie musi być
+całka z \emph{losowym} funkcją podcałkową nie musi być
 normalna. Teza o gaussowskości całki z rozdziału
 pierwszego obowiązywała dla funkcji deterministycznych.
 \end{przyklad}
@@ -864,44 +1078,36 @@ zbiegają do $\int_0^tH_s\,\dd W_s$ jednostajnie
 według prawdopodobieństwa.
 \end{lemat}
 \begin{proof}
-Ponieważ każda trajektoria $H$ jest jednostajnie
-ciągła na $[0,T]$, mamy
-$\norm{H^{(n)}-H}_\infty\to0$ prawie na pewno.
-Wprowadźmy czas zatrzymania
-$\tau_m=\inf\{t:\int_0^t\sigma_s^2\,\mathrm d\lambda_1(s)\ge m\}
-\wedge T$ oraz $\rho_m=\inf\{t:|H_t|\ge m\}\wedge T$.
-Rozważmy $\theta_m=\tau_m\wedge\rho_m$.
-Na $[0,\theta_m]$ mamy
-$\int_0^{\theta_m}\sigma_s^2\,\mathrm d\lambda_1(s)\le m$ oraz
-$|H_s|\le m$; dla procesów $H^{(n)}$ po przekroczeniu
-$\theta_m$ nie całkujemy, a ich wartości na
-$[0,\theta_m]$ są ograniczone przez $m$.
-Zatem na mocy izometrii i zbieżności zdominowanej
-na przestrzeni $\Omega$,
+Na wspólnym zbiorze pełnej miary trajektoria $H$ jest
+jednostajnie ciągła, więc
+$\sup_{s\le T}|H_s^{(n)}-H_s|\to0$
+(przy $H_0^{(n)}=H_0$).
+Każdy z procesów $H,H^{(n)}$ ma ograniczoną
+trajektorię na horyzoncie, a $\sigma$ ma skończoną
+energię prawie na pewno. Ich iloczyny z $\sigma$
+są zatem lokalnie kwadratowo całkowalne
+i przewidywalne. Energia różnicy spełnia
 \[
-\E\int_0^{\theta_m}|H_s^{(n)}-H_s|^2
-\sigma_s^2\,\mathrm d\lambda_1(s)
-\le \E\left[
-\Big(\sup_{s\le\theta_m}|H_s^{(n)}-H_s|\Big)^2
-\int_0^{\theta_m}\sigma_s^2\,\mathrm d\lambda_1(s)\right]\longrightarrow0,
+ \int_0^T |H_s^{(n)}-H_s|^2\sigma_s^2\,\mathrm d\lambda_1(s)
+ \le\norm{H^{(n)}-H}_\infty^2
+    \int_0^T\sigma_s^2\,\mathrm d\lambda_1(s)
+ \longrightarrow0
 \]
-ponieważ supremum na zatrzymanym przedziale jest
-ograniczone przez $2m$ i zbiega do zera prawie na pewno.
-Nierówność Dooba zapewnia
-zbieżność zatrzymanych całek w $L^2$ normy supremum.
-Ponieważ $\Prob(\theta_m<T)\to0$, usunięcie
-lokalizacji daje tezę. Dla $\sigma\equiv1$
-pierwsza równość wprost identyfikuje granicę
-sum lewostronnych.
+prawie na pewno, więc również według prawdopodobieństwa.
+Twierdzenie~\ref{thm:rp3-02-local-bracket-ucp}
+daje żądaną zbieżność całek w normie supremum według
+prawdopodobieństwa. Dla $\sigma\equiv1$ wniosek
+o całkach prostych bez drugiego momentu identyfikuje
+te całki z odpowiednimi skończonymi sumami.
 \end{proof}
 
-\begin{zadanie}[Dlaczego zbieżność w $L^2$ nie daje zbieżności
+\begin{przyklad}[Dlaczego zbieżność w $L^2$ nie daje zbieżności
 ścieżkowej dla całego ciągu?]
-Niech $(Y_n)$ będzie ciągiem niezależnych zdarzeń
+Niech $(Y_n)$ będzie ciągiem niezależnych zmiennych losowych
 z $\Prob(Y_n=1)=1/n$ i $\Prob(Y_n=0)=1-1/n$
-($n\ge2$). Wyznaczyć rodzaje zbieżności $Y_n$ do zera.
+($n\ge2$). Porównamy rodzaje zbieżności $Y_n$ do zera.
 
-\emph{Rozwiązanie.} Mamy $\E|Y_n|^2=1/n\to0$,
+\emph{Obliczenia.} Mamy $\E|Y_n|^2=1/n\to0$,
 a zatem $Y_n\to0$ w $L^2$ i według prawdopodobieństwa.
 Ponieważ $\sum_n\Prob(Y_n=1)=\infty$ i zdarzenia są
 niezależne, drugi lemat Borela--Cantellego daje
@@ -912,7 +1118,7 @@ był wybór odpowiedniego podciągu do uzyskania ciągłej
 wersji procesu: z samej zbieżności w $L^2$ całego
 ciągu nie wolno wyciągać wniosku o zbieżności
 ścieżkowej całego ciągu.
-\end{zadanie}
+\end{przyklad}
 
 
 \section{Co udowodniliśmy, a co pozostaje do zrobienia?}
