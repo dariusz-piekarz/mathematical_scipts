@@ -8,3 +8,7 @@
 - DG-01/S3/R3: skaner kontekstowy wszystkich 26 źródeł bez naruszeń, zgodne typy i hipotezy; lokalne raporty dokumentują szczegółowe własne dowody i zewnętrzne twierdzenia. E3: przykłady sprawdzone w raportach; 26/26 zestawów regresji, 120/120 testów; nie zastępują one audytów matematycznych.
 - Regresja integracji źródeł, identyfikatorów, kolejności, preambuły i właścicieli 4/4 PASS; router 23/23 PASS.
 - Diagnostyczny izolowany skład z 26 rozdziałów: 189 stron bez Overfull, niezdefiniowanych odsyłaczy i brakujących znaków; nie jest artefaktem produkcyjnym. Odbiór CI i pełnego PDF pozostaje osobnym krokiem.
+
+## Korekta po pierwszym składzie produkcyjnym
+
+Run 52425270823 ujawnił ostrzeżenie hyperref w nagłówku GOM09 i niemal puste strony 89/106 artefaktu diagnostycznego 18105375376 (194 strony). Artefaktu nie wydano. Wprowadzono jawny tekst zakładki GOM09, zwięźlejsze zakończenie GOM11 oraz przeniesienie zastrzeżenia GOM13 do wstępu; bez zmian twierdzeń i dowodów. Regresje dotkniętych rozdziałów 14/14 PASS, zaktualizowana macierz blobów i manifest. Ponowny skład diagnostyczny 189 stron bez ostrzeżeń; wymagany odbiór nowego artefaktu produkcyjnego.

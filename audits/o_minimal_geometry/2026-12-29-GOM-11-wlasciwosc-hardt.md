@@ -7,3 +7,7 @@ M/DG-01: 9/9 własnych dowodów. Charakteryzacja definiowalnej właściwości w 
 E3: 2 przykłady, właściwość zależna od przeciwdziedziny oraz x↦x² z przeskokiem włókien, 4/4 diagnostyk. S3/R3: 15 etykiet, 12/12 ref, usunięto kontekstowy problem „włożenie”→„inkluzja”, 0 naruszeń kontekstowego skanera. Diagnostyczny GOM01–11: 83 strony, zero overfull, nierozwiązanych odsyłaczy i brakujących znaków; produkcja pełnego tomu osobno.
 
 Domknięcie zależności na etapie GOM-13. Blob 2431bd5ff6fb241421dcb2aba7d0b54d98be25cd. Twierdzenie triangulacyjne, pierwotnie jawnie przyjęte jako wynik zewnętrzny w dowodzie Hardta, otrzymało pełny samodzielny dowód w GOM13 (twierdzenie gom:thm:definable-triangulation), niezależny od Hardta i struktury stożkowej. W GOM11 zmieniono wyłącznie opis zależności i dodano odsyłacz; bez zmian dowodu Hardta. 4/4 diagnostyk ponownie; GOM01–13 skład bez błędów. Tym samym w GOM11–13 nie pozostaje ta zewnętrzna zależność matematyczna.
+
+## Delta składu produkcyjnego
+
+Blob 2431bd5ff6fb241421dcb2aba7d0b54d98be25cd → 884c13cdd39ee66f7b1246717fc495e1961cd146. Skrócono wyłącznie powtórzenie tekstowe ostatniego przykładu i przejście; 4/4 regresji. Bez zmiany treści twierdzeń ani dowodów.
