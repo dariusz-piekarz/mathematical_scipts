@@ -1,0 +1,724 @@
+\chapter{Statystyka wysokowymiarowa i estymacja rzadka}
+\label{ch:rp4-39-high-dimensional}
+\providecommand{\atlasref}[2]{#2}
+\paragraph{Powiązania i odsyłacze.}
+W rozdziale~\ref{ch:linear-regression} rozważaliśmy
+klasyczny model liniowy, a w rozdziale~\ref{ch:rp4-36-multivariate}
+estymację kowariancji w ustalonym wymiarze.
+Tutaj wymiar $p$ może być porównywalny z licznością
+próby $n$ lub ją przekraczać. Wykorzystamy metodę
+wykładniczą z \atlasref{P1-20::thm:rp1-20-bernstein}{nierówności Bernsteina},
+lecz wyprowadzimy potrzebne oszacowania dla kwadratów
+zmiennych podgaussowskich, a następnie dla macierzy.
+Odróżniamy wyniki skończonopróbkowe od asymptotyki.
+
+\section{Koncentracja skalarna i sieci sfery}
+
+\begin{definicja}[Zmienna podgaussowska]
+Scentrowana zmienna losowa $Z$ jest podgaussowska
+z parametrem $K>0$, jeżeli
+$\E\exp(tZ)\le\exp(K^2t^2/2)$ dla każdego $t\in\R$.
+Wektor $X\in\R^p$ jest jednostajnie podgaussowski
+z parametrem $K$, jeżeli $\langle u,X\rangle$ ma tę
+własność dla każdego $u\in\R^p$ o normie jeden.
+Wektor jest izotropowy, jeżeli $\E X=0$
+oraz $\E XX^\top=I_p$.
+\end{definicja}
+
+\begin{lemat}[Koncentracja średniej kwadratów]
+\label{lem:rp4-39-square-tail}
+Niech $Z_1,\ldots,Z_n$ będą niezależnymi,
+scentrowanymi zmiennymi podgaussowskimi o wspólnym
+ograniczeniu parametru $K$ i $\E Z_i^2=1$.
+Istnieje uniwersalna stała $c>0$, taka że dla $d>0$
+\[
+ \Prob\left(\left|\frac1n\sum_i Z_i^2-1\right|>d\right)
+ \le 2\exp\left(-cn\min(d^2/K^4,d/K^2)\right).
+\]
+\end{lemat}
+\begin{proof}
+Dla $a>0$ nierówność Markowa, zastosowana do
+$\exp(tZ_i)$ i $\exp(-tZ_i)$ z $t=a/K^2$,
+daje $\Prob(|Z_i|>a)\le2\exp(-a^2/(2K^2))$.
+Dla całkowitego $k\ge1$ wzór na moment przez ogon
+(Tonelli dla funkcji nieujemnej) daje
+\[
+ \begin{aligned}
+ \E |Z_i|^{2k}
+ &=2k\int_0^\infty a^{2k-1}\Prob(|Z_i|>a)\,\dd a\\
+ &\le 4k\int_0^\infty a^{2k-1}e^{-a^2/(2K^2)}\,\dd a
+ =2(2K^2)^k k!.
+ \end{aligned}
+\]
+W ostatniej równości podstawiamy $v=a^2/(2K^2)$
+i używamy całki gamma dla całkowitego $k$,
+$\int_0^\infty v^{k-1}e^{-v}\,\dd v=(k-1)!$,
+wynikającej z całkowania przez części.
+Z nierówności
+$|b-c|^k\le2^{k-1}(|b|^k+|c|^k)$ oraz Jensena,
+dla $U_i=Z_i^2-\E Z_i^2$,
+$\E|U_i|^k\le 2^k\E|Z_i|^{2k}
+\le2(4K^2)^k k!$.
+Niech $B=4K^2$. Dla $|t|B\le1/2$ szeregi
+wykładnicze są całkowalne bezwzględnie, ponieważ
+suma momentów ważonych przez $|t|^k/k!$
+jest skończona. Korzystając z $\E U_i=0$,
+dostajemy
+\[
+ \E e^{tU_i}\le1+2\sum_{k=2}^\infty(|t|B)^k
+ \le1+4t^2B^2\le e^{4t^2B^2}.
+\]
+Niezależność i metoda wykładnicza dają dla
+$0<t\le1/(2B)$
+\[
+ \Prob\left(\sum_i U_i>nd\right)
+ \le \exp(-ntd+4nt^2B^2).
+\]
+Wybór $t=\min(d/(8B^2),1/(2B))$
+daje wykładnik $-nd^2/(16B^2)$ dla $d\le4B$,
+a dla $d>4B$ wykładnik
+$-nd/(2B)+n\le-nd/(4B)$.
+Identyczny rachunek dla $-U_i$ i zsumowanie
+dwóch ogonów kończą dowód, np. z $c=1/256$.
+\end{proof}
+
+\begin{lemat}[Skończona sieć i norma operatorowa]
+\label{lem:rp4-39-net}
+Dla $0<\varepsilon<1$ sfera jednostkowa
+$S^{d-1}\subset\R^d$ ma $\varepsilon$-sieć $N$
+o liczności co najwyżej $(1+2/\varepsilon)^d$.
+Oznacza to, że każdy punkt sfery ma odległość
+co najwyżej $\varepsilon$ od pewnego punktu $N$.
+Jeżeli $A$ jest rzeczywistą macierzą symetryczną
+i $\varepsilon<1/2$, to
+\[
+ \|A\|_{op}\le\frac1{1-2\varepsilon}
+                  \max_{u\in N}|u^\top Au|.
+\]
+\end{lemat}
+\begin{proof}
+Wybieramy kolejno punkty sfery, odległe o więcej
+niż $\varepsilon$ od już wybranych. Otwarte kule
+o promieniu $\varepsilon/2$ wokół tych punktów są
+rozłączne i zawierają się w kuli o promieniu
+$1+\varepsilon/2$. Ponieważ objętość kuli skaluje
+się jak $d$-ta potęga promienia, porównanie
+objętości ogranicza liczność przez
+$(1+2/\varepsilon)^d$. Procedura musi zatem
+zakończyć się po skończonej liczbie kroków,
+a maksymalność daje pokrycie sfery.
+Dla jednostkowych $v,u$ z $\|v-u\|_2\le\varepsilon$
+mamy
+\[
+ |v^\top Av-u^\top Au|
+ \le |(v-u)^\top Av|+|u^\top A(v-u)|
+ \le 2\varepsilon\|A\|_{op}.
+\]
+Dla symetrycznego $A$ twierdzenie spektralne
+daje $\|A\|_{op}=\sup_{\|v\|_2=1}|v^\top Av|$.
+Biorąc supremum i przenosząc drugi składnik
+na lewą stronę, otrzymujemy wynik.
+\end{proof}
+
+\section{Kowariancja i ograniczona izometria}
+
+\begin{twierdzenie}[Koncentracja kowariancji przy znanej średniej]
+\label{thm:rp4-39-cov}
+Niech $X_i\in\R^p$ będą niezależnymi
+izotropowymi wektorami jednostajnie podgaussowskimi
+z parametrem $K$. Niech
+$\widehat\Sigma=n^{-1}\sum_i X_iX_i^\top$.
+Dla $d>0$
+\[
+ \Prob(\|\widehat\Sigma-I_p\|_{op}>d)
+ \le 2\cdot9^p\exp\left(
+        -cn\min(d^2/(4K^4),d/(2K^2))\right)
+\]
+z uniwersalnym $c>0$.
+W szczególności dla $0<d\le1$, $0<\alpha<1$
+istnieje uniwersalne $C$ takie, że
+$n\ge CK^4d^{-2}(p+\log(2/\alpha))$
+zapewnia prawdopodobieństwo błędu nie większe niż
+$\alpha$.
+\end{twierdzenie}
+\begin{proof}
+Dla ustalonego $u\in S^{p-1}$, zmienne
+$Z_i=u^\top X_i$ spełniają założenia
+lematu~\ref{lem:rp4-39-square-tail}.
+Stąd prawdopodobieństwo
+$|u^\top(\widehat\Sigma-I_p)u|>d/2$
+jest ograniczone przez jego prawą stronę
+z progiem $d/2$. Stosujemy
+lemat~\ref{lem:rp4-39-net} przy $\varepsilon=1/4$,
+dla którego norma jest nie większa od dwa razy
+maksimum formy na sieci z co najwyżej $9^p$ punktami.
+Nierówność sumy zdarzeń daje pierwszy wynik.
+Parametr $K\ge1$, gdyż porównanie drugich
+pochodnych funkcji tworzących momenty w zerze
+daje $\E Z_i^2\le K^2$. Przy $0<d\le1$
+minimum w wykładniku to $d^2/(4K^4)$.
+Rozwiązanie nierówności
+$2\cdot9^p e^{-cnd^2/(4K^4)}\le\alpha$
+względem $n$ daje pozostałą część.
+\end{proof}
+Jeżeli $p>n$, empiryczna macierz ma rząd co najwyżej
+$n$, więc ma zerową wartość własną.
+Wtedy jej odległość od $I_p$ w normie operatorowej
+jest co najmniej jeden, niezależnie od rozkładu.
+Nie można oczekiwać małego błędu w całej przestrzeni
+bez dodatkowej struktury.
+
+\begin{twierdzenie}[Ograniczona izometria dla wektorów rzadkich]
+\label{thm:rp4-39-rip}
+W warunkach twierdzenia~\ref{thm:rp4-39-cov}
+niech $X$ będzie macierzą o wierszach $X_i^\top$.
+Dla $1\le s\le p$, $0<d\le1$, $0<\alpha<1$
+warunek
+\[
+ n\ge CK^4d^{-2}\left(s\log(ep/s)+\log(2/\alpha)\right)
+\]
+zapewnia, z prawdopodobieństwem co najmniej $1-\alpha$,
+jednocześnie dla wszystkich $v\in\R^p$
+o co najwyżej $s$ niezerowych współrzędnych,
+\[
+ (1-d)\|v\|_2^2\le n^{-1}\|Xv\|_2^2
+                      \le(1+d)\|v\|_2^2.
+\]
+\end{twierdzenie}
+\begin{proof}
+Dla ustalonego zbioru współrzędnych $T$ o liczności
+$s$ jego podwektor $X_{i,T}$ jest izotropowy
+i zachowuje parametr podgaussowski, ponieważ
+każdy jednostkowy kierunek w tych współrzędnych
+rozszerza się zerami do jednostkowego kierunku
+w $\R^p$. Wybieramy sieć dla każdej z
+$\binom ps$ podpór, jak w poprzednim dowodzie.
+Prawdopodobieństwo niepowodzenia dla co najmniej
+jednej podpory jest co najwyżej
+$2\binom ps9^s\exp(-cnd^2/(4K^4))$.
+Aby oszacować liczność, zauważmy dla $s\ge1$,
+że
+\[
+ \binom ps (s/p)^s\le(1+s/p)^p\le e^s.
+\]
+Zatem $\binom ps\le(ep/s)^s$ i ponieważ
+$\log(ep/s)\ge1$, można wchłonąć czynnik $9^s$
+w stałą $C$. Jeśli odchylenie formy
+kwadratowej na każdej jednostkowej sferze
+współrzędnych $T$ jest co najwyżej $d$, to
+przez jednorodność nierówność obowiązuje
+dla wszystkich wektorów na tej podporze.
+Każdy wektor o mniejszej podporze można zapisać
+na podporze o liczności $s$ przez uzupełnienie zerami.
+\end{proof}
+
+\begin{lemat}[Od ograniczonej izometrii do kontroli stożka]
+\label{lem:rp4-39-re}
+Niech $A=X/\sqrt n$ spełnia ograniczoną izometrię
+z parametrem $d=1/4$ na wszystkich podporach
+o liczności co najwyżej $\min(p,37s)$.
+Dla każdego zbioru $S$ o $1\le|S|\le s$ oraz
+wektora $h$ spełniającego
+$\|h_{S^c}\|_1\le3\|h_S\|_1$ mamy
+$\|Ah\|_2\ge\kappa\|h\|_2$,
+gdzie
+$\kappa=(\sqrt{3/4}-(1/2)\sqrt{5/4})/(3/2)>0$.
+\end{lemat}
+\begin{proof}
+Uszeregujmy współrzędne $S^c$ według malejących
+modułów i podzielmy je na kolejne bloki
+$T_1,T_2,\ldots$ po $36s$ elementów
+(z wyjątkiem ewentualnego ostatniego).
+Niech $T=S\cup T_1$; jeśli $S^c$ jest puste,
+przyjmujemy $T=S$. Każdy element bloku $T_j$,
+$j\ge2$, jest co do modułu nie większy
+od średniej modułów w poprzednim pełnym bloku.
+Zatem
+\[
+ \sum_{j\ge2}\|h_{T_j}\|_2
+ \le (36s)^{-1/2}\sum_{j\ge1}\|h_{T_j}\|_1
+ \le \tfrac12\|h_S\|_2\le\tfrac12\|h_T\|_2.
+\]
+Pierwsza nierówność pozostaje prawdziwa dla
+ostatniego niepełnego bloku, bo jego liczność
+nie przekracza $36s$. Druga wynika ze stożka
+i $\|h_S\|_1\le\sqrt s\|h_S\|_2$.
+Nierówność trójkąta i założenie o izometrii
+dają
+\[
+ \|Ah\|_2\ge\sqrt{3/4}\|h_T\|_2-
+                \sqrt{5/4}\sum_{j\ge2}\|h_{T_j}\|_2.
+\]
+Ponadto $\|h\|_2\le(3/2)\|h_T\|_2$.
+Po złożeniu obu oszacowań otrzymujemy tezę.
+\end{proof}
+W szczególności dla losowych projektów z
+poprzedniego twierdzenia, jeśli $37s\le p$,
+wystarcza liczność próby rzędu
+$K^4(s\log(ep/s)+\log(2/\alpha))$,
+z odpowiednio większą uniwersalną stałą.
+Przy $37s>p$ stosujemy ograniczenie dla pełnego wymiaru.
+
+\section{Lasso i nierówności estymacji}
+
+\begin{definicja}[Lasso]
+W modelu $Y=X\beta^*+\epsilon$, z
+$X\in\R^{n\times p}$ i $Y,\epsilon\in\R^n$,
+dla parametru $\lambda>0$ estymatorem lasso
+nazywamy dowolny minimizator
+\[
+ \widehat\beta\in\operatorname*{argmin}_{b\in\R^p}
+       \left\{\frac1{2n}\|Y-Xb\|_2^2+\lambda\|b\|_1\right\}.
+\]
+Minimum istnieje, ponieważ funkcja jest ciągła
+i dąży do nieskończoności, gdy $\|b\|_2\to\infty$.
+Współczynniki nie muszą być jednoznaczne, ale
+wartości dopasowane $X\widehat\beta$ są jednoznaczne:
+gdyby dwa minimizatory dawały różne predykcje,
+ścisła wypukłość kwadratu normy względem predykcji
+oraz wypukłość normy $\ell^1$ dawałyby mniejszą
+wartość celu w ich środku.
+\end{definicja}
+
+\begin{lemat}[Warunek wyniku losowego]
+\label{lem:rp4-39-score}
+Dla ustalonej macierzy $X$ o kolumnach
+$\|X_j\|_2\le\sqrt n$ niech składniki
+$\epsilon_i$ będą niezależne, scentrowane
+i podgaussowskie z parametrem $\sigma>0$.
+Jeżeli $0<\alpha<1$ oraz
+$\lambda=2\sigma\sqrt{2\log(2p/\alpha)/n}$, to
+\[
+ \Prob(\|X^\top\epsilon/n\|_\infty\le\lambda/2)
+     \ge1-\alpha.
+\]
+\end{lemat}
+\begin{proof}
+Dla ustalonej kolumny $j$, z niezależności
+\[
+ \E\exp(tX_j^\top\epsilon/n)
+ \le\exp(\sigma^2t^2\|X_j\|_2^2/(2n^2))
+ \le\exp(\sigma^2t^2/(2n)).
+\]
+Optymalizując wykładniczą nierówność Markowa
+dla obu znaków dostajemy
+$\Prob(|X_j^\top\epsilon/n|>a)\le
+2\exp(-na^2/(2\sigma^2))$.
+Sumując po $p$ kolumnach z $a=\lambda/2$,
+otrzymujemy twierdzenie.
+\end{proof}
+
+\begin{twierdzenie}[Nierówności lasso na stożku]
+\label{thm:rp4-39-lasso}
+Niech $S$ będzie podporą $\beta^*$ o liczności
+$s\ge1$ i $h=\widehat\beta-\beta^*$. Na zdarzeniu
+$\|X^\top\epsilon/n\|_\infty\le\lambda/2$ zachodzi
+\[
+ \frac1n\|Xh\|_2^2+\lambda\|h_{S^c}\|_1
+                  \le3\lambda\|h_S\|_1.
+\]
+Jeżeli dla wszystkich wektorów $v$ ze stożka
+$\|v_{S^c}\|_1\le3\|v_S\|_1$ zachodzi
+$\|Xv\|_2/\sqrt n\ge\kappa\|v\|_2$
+z $\kappa>0$, to
+\[
+ \|h\|_2\le3\lambda\sqrt s/\kappa^2,\qquad
+ n^{-1}\|Xh\|_2^2\le9\lambda^2 s/\kappa^2,\qquad
+ \|h\|_1\le12\lambda s/\kappa^2.
+\]
+\end{twierdzenie}
+\begin{proof}
+Minimalność celu w $\widehat\beta$ daje
+\[
+ \frac1{2n}\|Xh\|_2^2
+ \le \frac1n\epsilon^\top Xh+
+       \lambda(\|\beta^*\|_1-\|\beta^*+h\|_1).
+\]
+Pierwszy składnik jest nie większy niż
+$(\lambda/2)\|h\|_1$ na podanym zdarzeniu.
+Rozkładając normę na $S$ i $S^c$, mamy
+$\|\beta^*\|_1-\|\beta^*+h\|_1\le
+\|h_S\|_1-\|h_{S^c}\|_1$ z nierówności trójkąta
+oraz $\beta^*_{S^c}=0$. Po zsumowaniu i
+pomnożeniu przez dwa otrzymujemy pierwszą
+nierówność, a stąd $h$ należy do stożka.
+Jeżeli $h=0$, wszystkie oszacowania są oczywiste.
+W przeciwnym razie
+\[
+ \kappa^2\|h\|_2^2\le n^{-1}\|Xh\|_2^2
+             \le3\lambda\sqrt s\|h\|_2.
+\]
+Dzielimy przez dodatnią normę, uzyskując
+pierwsze oszacowanie, a potem podstawiamy
+je po prawej stronie nierówności predykcji.
+Na końcu $\|h\|_1\le4\|h_S\|_1
+\le4\sqrt s\|h\|_2$ daje ostatnie.
+\end{proof}
+\begin{wniosek}[Losowy projekt i rząd błędu lasso]
+W warunkach twierdzenia~\ref{thm:rp4-39-rip},
+dla $37s\le p$ i niezależnych od projektu
+podgaussowskich błędów o parametrze $\sigma$,
+jeżeli
+\[
+ n\ge C K^4(s\log(ep/s)+\log(4/\alpha)),
+\]
+to przy $\lambda=2\sigma\sqrt{(5/2)\log(4p/\alpha)/n}$
+z prawdopodobieństwem co najmniej $1-\alpha$
+zachodzi $\|\widehat\beta-\beta^*\|_2^2
+\le C'\sigma^2s\log(4p/\alpha)/n$
+dla rzeczywistej podpory liczności co najwyżej $s$.
+\end{wniosek}
+\begin{proof}
+Twierdzenie o ograniczonej izometrii stosujemy
+z rzędem $37s$, parametrem $1/4$ i budżetem błędu
+$\alpha/2$. Na otrzymanym zdarzeniu wszystkie kolumny
+mają normy co najwyżej $\sqrt{5n/4}$, a lemat
+\ref{lem:rp4-39-re} zapewnia uniwersalną dodatnią $\kappa$.
+Warunkowo względem takiej macierzy, dowód
+lematu~\ref{lem:rp4-39-score} obowiązuje z
+parametrem $\sigma\sqrt{5/4}$ zamiast $\sigma$.
+Dla wskazanego $\lambda$ prawdopodobieństwo
+przekroczenia normy wyniku losowego jest
+co najwyżej $\alpha/2$. Suma prawdopodobieństw
+niepowodzeń obu warunków jest co najwyżej $\alpha$;
+na ich przecięciu twierdzenie
+\ref{thm:rp4-39-lasso} po podniesieniu normy
+do kwadratu daje wynik.
+\end{proof}
+Warunek stożka można też zastąpić słabszym
+warunkiem zgodności
+$\|Xv\|_2/\sqrt n\ge\phi\|v_S\|_1/\sqrt s$.
+W tym przypadku z pierwszej nierówności
+dostajemy
+$\|Xh\|_2/\sqrt n\le3\lambda\sqrt s/\phi$
+i $\|h\|_1\le12\lambda s/\phi^2$; nie
+otrzymujemy jednak automatycznie podanej kontroli
+normy $\ell^2$. Gdy $s=0$, pierwsza nierówność
+wymusza $h=0$ na tym samym zdarzeniu wyniku.
+
+\begin{stwierdzenie}[Warunki optymalności i miękkie progowanie]
+Niech $b$ będzie wektorem współczynników.
+Jest minimizatorem lasso wtedy i tylko wtedy, gdy
+dla każdego $j$
+\[
+ \begin{cases}
+ X_j^\top(Y-Xb)/n=\lambda\operatorname{sgn}(b_j),
+      &b_j\ne0,\\
+ |X_j^\top(Y-Xb)/n|\le\lambda,&b_j=0.
+ \end{cases}
+\]
+Jeżeli $X^\top X/n=I_p$, to rozwiązanie jest
+jednoznaczne i ma współrzędne
+$b_j=\operatorname{sgn}(z_j)(|z_j|-\lambda)_+$,
+gdzie $z_j=X_j^\top Y/n$ i $a_+=\max(a,0)$.
+\end{stwierdzenie}
+\begin{proof}
+Dla minimizatora rozważmy zmiany tylko współrzędnej
+$j$. Gdy $b_j\ne0$, pochodna celu w tym kierunku
+musi być równa zeru. Gdy $b_j=0$, pochodna
+prawostronna musi być nieujemna, a lewostronna
+niedodatnia. Daje to warunki konieczne.
+Dla wystarczalności przyjmijmy
+$w_j=X_j^\top(Y-Xb)/(n\lambda)$.
+Warunki zapewniają $w_j=\operatorname{sgn}(b_j)$
+dla $b_j\ne0$ i $|w_j|\le1$ inaczej.
+W obu przypadkach dla każdego $a_j\in\R$
+$|a_j|-|b_j|\ge w_j(a_j-b_j)$.
+Dla dowolnego $a\in\R^p$ przyrost celu to
+\[
+ \frac1{2n}\|X(a-b)\|_2^2
+ -\lambda w^\top(a-b)+\lambda(\|a\|_1-\|b\|_1)
+ \ge0.
+\]
+Stąd wystarczalność.
+Przy ortogonalnym projekcie warunki redukują się
+do $z_j-b_j=\lambda w_j$ dla każdej współrzędnej.
+Dla $|z_j|\le\lambda$ spełnia je $b_j=0$,
+dla $z_j>\lambda$ daje $b_j=z_j-\lambda>0$,
+a dla $z_j<-\lambda$ daje $b_j=z_j+\lambda<0$.
+Są to wszystkie przypadki. Dodatnia określoność
+$X^\top X$ daje ścisłą wypukłość części kwadratowej
+w $b$, stąd jednoznaczność.
+\end{proof}
+
+\begin{przyklad}[Nieidentyfikowalność rzadkiej podpory]
+Jeżeli dwie kolumny $X_1=X_2\ne0$ są identyczne,
+wektory $\beta^*=a e_1$ oraz $\beta^*=a e_2$
+dla $a\ne0$ dają identyczny rozkład $Y$
+przy tym samym addytywnym szumie.
+Żadna procedura nie może zatem odzyskać obu
+podpór z prawdopodobieństwem większym niż $1/2$
+jednocześnie: zdarzenia wskazania dwóch różnych
+podpór są rozłączne w tym samym rozkładzie.
+Dla $a>0$, rozłożenie dodatniego współczynnika
+na dwie identyczne kolumny nie zmienia normy
+$\ell^1$ ani dopasowania.
+Mały błąd predykcji nie oznacza poprawnego
+wyboru wszystkich cech.
+\end{przyklad}
+
+\section{Skończonopróbkowy minimaks dla rzadkiego wektora średnich}
+
+Rozważmy odrębny model sekwencji normalnej
+$Z_j=\beta_j+\tau G_j$ dla $j=1,\ldots,p$,
+gdzie $G_j$ są niezależnymi $\Normal(0,1)$,
+a $\tau>0$ jest znane (np. $\tau=\sigma/\sqrt n$
+w ortogonalnym modelu regresji).
+Niech $\mathcal B_s=\{\beta\in\R^p:\|\beta\|_0\le s\}$,
+gdzie $\|\beta\|_0$ oznacza liczbę niezerowych
+współrzędnych, nie normę. Ryzyko kwadratowe
+to $\E_\beta\|\widehat\beta-\beta\|_2^2$.
+
+\begin{twierdzenie}[Górna granica przez twarde progowanie]
+\label{thm:rp4-39-thresh}
+Jeżeli $1\le s\le p/4$, to dla
+$t=\sqrt{2\log(p/s)}$ oraz
+$\widehat\beta_j=Z_j\chi_{\{|Z_j|>\tau t\}}$
+zachodzi
+\[
+ \sup_{\beta\in\mathcal B_s}
+ \E_\beta\|\widehat\beta-\beta\|_2^2
+ \le C\tau^2s\log(p/s)
+\]
+z uniwersalną stałą $C$. Symbol $\chi_B$ oznacza
+funkcję charakterystyczną zbioru $B$.
+\end{twierdzenie}
+\begin{proof}
+Dla $\beta_j\ne0$, gdy współrzędna zostaje
+zachowana, błąd kwadratowy wynosi $\tau^2G_j^2$.
+Gdy zostaje odrzucona, nierówność
+$|Z_j|\le\tau t$ daje
+$|\beta_j|\le\tau(t+|G_j|)$, a więc
+$\beta_j^2\le2\tau^2(t^2+G_j^2)$.
+Łącznie ryzyko na takiej współrzędnej nie
+przekracza $2\tau^2(t^2+1)$.
+Dla $\beta_j=0$ błąd ma średnią
+$\tau^2\E[G_j^2\chi_{\{|G_j|>t\}}]$.
+Niech $\varphi(x)=(2\pi)^{-1/2}e^{-x^2/2}$
+i $\Phi$ będzie dystrybuantą standardowego
+rozkładu normalnego. Ponieważ
+$\varphi'(x)=-x\varphi(x)$, całkowanie
+przez części daje
+\[
+ \begin{aligned}
+ \E[G_j^2\chi_{\{|G_j|>t\}}]
+ &=2\int_t^\infty x^2\varphi(x)\,\dd x\\
+ &=2(t\varphi(t)+1-\Phi(t)).
+ \end{aligned}
+\]
+Ponadto $1-\Phi(t)=\int_t^\infty\varphi(x)\,\dd x
+\le t^{-1}\int_t^\infty x\varphi(x)\,\dd x
+=\varphi(t)/t$. Ponieważ $e^{-t^2/2}=s/p$,
+po zsumowaniu co najwyżej $p$ ryzyk zerowych
+uzyskujemy ograniczenie
+$2\tau^2s(t+1/t)/\sqrt{2\pi}$.
+Dla $p/s\ge4$ mamy $t>1$, więc suma
+z ryzykiem co najwyżej $s$ niezerowych
+współrzędnych jest ograniczona przez
+uniwersalną stałą razy $\tau^2s\log(p/s)$.
+\end{proof}
+
+\begin{lemat}[Nierówność Fano dla skończonych hipotez]
+\label{lem:rp4-39-fano}
+Niech $J$ będzie jednostajny na
+$\{1,\ldots,m\}$, $m\ge2$, a warunkowe gęstości
+danych $Z$ względem wspólnej miary $\nu$
+będą $f_j$. Niech
+$\bar f=m^{-1}\sum_j f_j$, a $f_0$ będzie
+dowolną gęstością, względem której wszystkie
+dywergencje Kullbacka--Leiblera są skończone.
+Dla dowolnej decyzji $\widehat J(Z)$
+\[
+ \Prob(\widehat J\ne J)
+ \ge 1-\frac{m^{-1}\sum_j D(f_j\|f_0)+\log 2}{\log m},
+\]
+gdzie $D(f\|g)=\int_{\mathsf Z} f(z)\log(f(z)/g(z))\,\dd\nu(z)$
+na wspólnej przestrzeni danych $\mathsf Z$, z konwencją
+$0\log0=0$.
+\end{lemat}
+\begin{proof}
+Na zbiorze $\bar f(z)>0$ prawdopodobieństwo
+posteriorowe hipotezy $j$ jest
+$p_j(z)=f_j(z)/(m\bar f(z))$.
+Entropię wektora $p$ definiujemy jako
+$H(p)=-\sum_j p_j\log p_j$.
+Niech $e(z)=1-p_{\widehat J(z)}(z)$.
+Rozdzielając wyróżnioną hipotezę i pozostałe
+oraz normalizując prawdopodobieństwa tych drugich
+przez $e(z)$ dla $e(z)>0$, dostajemy
+\[
+ H(p(z))=h(e(z))+e(z)H(p_{-\widehat J}(z)/e(z)),
+\]
+gdzie $h(u)=-u\log u-(1-u)\log(1-u)$.
+Dla $e(z)=0$ zależność ma sens przez zerowy
+drugi składnik.
+Entropia rozkładu na $k$ elementach jest
+nie większa niż $\log k$, ponieważ
+$\sum_i p_i\log(1/(kp_i))\le
+\log(\sum_{i:p_i>0}1/k)\le0$
+z nierówności Jensena.
+Stąd $H(p(z))\le\log 2+e(z)\log m$.
+Warunkowanie daje $\E e(Z)=\Prob(\widehat J\ne J)$.
+Z kolei po podstawieniu wzoru Bayesa w entropii,
+\[
+ \log m-\E H(p(Z))
+  =\frac1m\sum_j D(f_j\|\bar f)=:I.
+\]
+Rozbijając logarytm $\log(f_j/f_0)$ na
+$\log(f_j/\bar f)+\log(\bar f/f_0)$
+i uśredniając po $j$ uzyskujemy
+\[
+ \frac1m\sum_j D(f_j\|f_0)=I+D(\bar f\|f_0)\ge I.
+\]
+Całki są dobrze określone: iloraz $f_j/\bar f$
+jest co najwyżej $m$, jego ujemna część
+logarytmu ważona przez $f_j$ jest całkowalna
+z ograniczenia funkcji $-u\log u$ na $[0,1]$,
+a skończoność dywergencji względem $f_0$
+i wypukłość $u\log u$ zapewniają skończoność
+dywergencji mieszaniny. Nieujemność wynika z
+Jensena dla $-\log$ zastosowanego względem $\bar f$,
+z uwzględnieniem ewentualnego nośnika.
+Łącząc dwie nierówności dla $\E H$ i $I$
+i dzieląc przez $\log m>0$, otrzymujemy tezę.
+\end{proof}
+
+\begin{twierdzenie}[Dolna granica minimaksowa w modelu rzadkim]
+\label{thm:rp4-39-minimax}
+Dla $1\le s\le p/4$ istnieje uniwersalne $c>0$,
+takie że
+\[
+ \inf_{\widehat\beta}
+ \sup_{\beta\in\mathcal B_s}
+ \E_\beta\|\widehat\beta-\beta\|_2^2
+ \ge c\tau^2 s\log(p/s).
+\]
+Wraz z twierdzeniem~\ref{thm:rp4-39-thresh}
+daje to dokładny rząd ryzyka minimaksowego.
+\end{twierdzenie}
+\begin{proof}
+Niech $m=\lfloor p/s\rfloor\ge4$.
+W pierwszych $sm$ współrzędnych tworzymy $s$
+rozłącznych bloków po $m$ współrzędnych.
+W każdym bloku niezależnie losujemy jednostajnie
+indeks $J_b\in\{1,\ldots,m\}$, a następnie
+ustawiamy wartość $a>0$ na tej współrzędnej
+i zero w pozostałych. Ostatnie $p-sm$ współrzędnych
+też są zerami. Rozkład a priori skupiony jest
+na $\mathcal B_s$, więc maksymalne ryzyko
+dowolnego estymatora jest nie mniejsze niż
+jego ryzyko uśrednione względem tego rozkładu.
+Dla bloku $b$ niech $\widehat J_b$ będzie
+indeksem wektora najbliższego estymowanej części
+$\widehat\beta_b$ w skończonym zbiorze
+$\{a e_1,\ldots,a e_m\}$ (remisy rozstrzygamy
+najmniejszym indeksem).
+Jeśli $\widehat J_b\ne J_b$, to z nierówności
+trójkąta i definicji najbliższego punktu
+\[
+ \sqrt2 a=\|a e_{\widehat J_b}-a e_{J_b}\|_2
+       \le2\|\widehat\beta_b-a e_{J_b}\|_2.
+\]
+Błąd kwadratowy bloku jest wtedy co najmniej $a^2/2$.
+Warunkowy rozkład wszystkich obserwacji przy
+$J_b=j$ jest iloczynem normalnego rozkładu
+$\Normal_m(ae_j,\tau^2I_m)$ w bloku $b$
+i wspólnego, niezależnego rozkładu pozostałych
+obserwacji (pozostałe indeksy są niezależnie losowane).
+Jako rozkład odniesienia bierzemy ten sam
+rozkład pozostałych obserwacji, a w bloku $b$
+$\Normal_m(0,\tau^2I_m)$. Logarytm ilorazu
+gęstości w bloku to $aZ_j/\tau^2-a^2/(2\tau^2)$,
+więc jego wartość oczekiwana przy $J_b=j$
+wynosi $a^2/(2\tau^2)$. Czynnik dotyczący innych
+obserwacji skraca się w ilorazie.
+Lemat~\ref{lem:rp4-39-fano} z wyborem
+$a^2=(\tau^2/2)\log m$ daje
+\[
+ \Prob(\widehat J_b\ne J_b)
+ \ge1-\tfrac14-\frac{\log2}{\log m}\ge\tfrac14.
+\]
+Wynik obowiązuje nawet, jeśli decyzja w bloku
+wykorzystuje wszystkie pozostałe obserwacje.
+Sumując ryzyka $s$ bloków, otrzymujemy
+dolną granicę $s a^2/8=s\tau^2\log m/16$.
+Ponieważ $m\ge p/(2s)$ i $p/s\ge4$,
+$\log m\ge\tfrac12\log(p/s)$.
+Można zatem wziąć $c=1/32$.
+Dowód dotyczy każdego mierzalnego estymatora;
+nie wymaga ograniczenia jego obliczeniowej złożoności.
+\end{proof}
+
+\section{Rzadka kowariancja i progowanie elementów}
+
+\begin{twierdzenie}[Estymacja rzadkiej macierzy kowariancji]
+Niech $X_i\in\R^p$ będą niezależne, iid, scentrowane,
+jednostajnie podgaussowskie z parametrem $K$
+i macierzą kowariancji $\Sigma$.
+Niech $S=n^{-1}\sum_i X_iX_i^\top$.
+Istnieje uniwersalne $C$ takie, że
+dla $0<\alpha<1$, przy
+$a=CK^2(\sqrt{\log(4p^2/\alpha)/n}
+          +\log(4p^2/\alpha)/n)$
+zachodzi
+$\Prob(\max_{jk}|S_{jk}-\Sigma_{jk}|\le a)\ge1-\alpha$.
+Jeżeli każdy wiersz $\Sigma$ ma co najwyżej $s$
+niezerowych elementów (wliczając przekątną), to
+macierz $\widetilde\Sigma$ powstała przez
+zachowanie przekątnej $S$ i wyzerowanie jego
+pozostałych wpisów o module co najwyżej $a$
+spełnia na tym zdarzeniu
+$\|\widetilde\Sigma-\Sigma\|_{op}\le 2sa+a$.
+\end{twierdzenie}
+\begin{proof}
+Dowód lematu~\ref{lem:rp4-39-square-tail}
+dla $U_i=Z_i^2-\E Z_i^2$ nie używał wartości
+$\E Z_i^2=1$ poza centrowaniem średniej.
+Stąd dla dowolnego jednostkowego kierunku
+dostajemy ten sam ogon dla empirycznej formy
+kwadratowej względem jej wartości oczekiwanej.
+Dla $j\ne k$ identyczność
+\[
+ X_{ij}X_{ik}
+ =\tfrac12\left[
+    ((X_{ij}+X_{ik})/\sqrt2)^2-
+    ((X_{ij}-X_{ik})/\sqrt2)^2\right]
+\]
+sprowadza błąd elementu pozaprzekątnego do
+dwóch takich form. Dla $j=k$ wystarcza
+kierunek $e_j$. Dla każdego z co najwyżej $2p^2$
+kierunków próg $a$ z odpowiednio dużą stałą
+zapewnia $2e^{-cn\min(a^2/K^4,a/K^2)}\le
+\alpha/(2p^2)$. Suma prawdopodobieństw daje
+pierwszą tezę.
+Na otrzymanym zdarzeniu zerowe populacyjne
+elementy pozaprzekątne pozostają zerowe po
+progowaniu; niezerowe zachowane mają błąd
+co najwyżej $a$, a niezerowe wyzerowane mają
+moduł co najwyżej $2a$ z nierówności trójkąta.
+Przekątna ma błąd co najwyżej $a$, nawet gdy
+populacyjna przekątna jest zerowa.
+Maksymalna suma modułów wiersza różnicy jest
+zatem co najwyżej $2sa+a$.
+Dla symetrycznej macierzy $B$ norma operatorowa
+jest nie większa od maksymalnej sumy modułów
+wiersza: dla wektora własnego o wartości własnej
+$\lambda$ wybieramy współrzędną o największym
+module i z równania $Bv=\lambda v$ dostajemy
+$|\lambda|\le\max_i\sum_j|B_{ij}|$.
+Twierdzenie spektralne daje wynik.
+\end{proof}
+Progowanie elementów nie zachowuje automatycznie
+dodatniej półokreśloności. Jeżeli zastąpimy ujemne
+wartości własne macierzy przez zero, otrzymamy
+macierz $\widetilde\Sigma_+$ dodatnio półokreśloną.
+Ponieważ $\Sigma$ jest dodatnio półokreślona,
+dla każdego jednostkowego $u$ mamy
+$u^\top\widetilde\Sigma u\ge
+-\|\widetilde\Sigma-\Sigma\|_{op}$.
+Zatem wielkość każdej usuniętej ujemnej wartości
+własnej jest co najwyżej równa błędowi przed
+projekcją i z nierówności trójkąta
+$\|\widetilde\Sigma_+-\Sigma\|_{op}
+\le2\|\widetilde\Sigma-\Sigma\|_{op}$.
+Ta korekta nie musi zachować rzadkości wpisów.
