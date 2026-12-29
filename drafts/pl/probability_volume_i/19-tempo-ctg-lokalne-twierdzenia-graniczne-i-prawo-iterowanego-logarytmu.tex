@@ -1,0 +1,1105 @@
+\chapter{Tempo CTG, lokalne twierdzenia graniczne i prawo iterowanego logarytmu}
+\label{ch:quantitative-limits}
+
+\section{Trzy różne pytania o fluktuacje}
+
+Centralne twierdzenia graniczne udowodnione w rozdziałach
+\ref{ch:clt} i \ref{ch:advancedlimits} opisują granicę
+rozkładu sumy. W tym rozdziale rozróżnimy:
+jednostajne oszacowanie błędu dystrybuant, prawdopodobieństwa
+pojedynczych punktów lub przedziałów o stałej długości,
+oraz trajektoriową skalę największych fluktuacji sum.
+Nie utożsamiamy tych trzech własności.
+W całym rozdziale dla rozpatrywanego ciągu $(X_k)_{k\geq1}$
+piszemy $S_0=0$, $S_n=\sum_{k=1}^n X_k$.
+Funkcja $\gamma(x)=(2\pi)^{-1/2}e^{-x^2/2}$ jest gęstością
+standardowego rozkładu normalnego, a
+$\Phi(x)=\int_{(-\infty,x]}\gamma(v)\,\dd\lambda_1(v)$
+jego dystrybuantą. Funkcję charakterystyczną rzeczywistej
+zmiennej $X$ oznaczamy przez $\varphi_X(t)=\E e^{itX}$.
+
+\section{Lemat wygładzający dla dystrybuant}
+
+\begin{lemat}[Jądro wygładzające o ograniczonym zakresie częstotliwości]
+\label{lem:rp1-19-smoothing-kernel}
+Zdefiniujmy
+\[
+ k(x)=
+ \begin{cases}
+ \dfrac{1-\cos x}{\pi x^2},&x\ne0,\\[3pt]
+ \dfrac1{2\pi},&x=0.
+ \end{cases}
+\]
+Funkcja $k$ jest ciągła, nieujemna, ma całkę jeden
+względem miary Lebesgue'a na $\R$ i spełnia
+\[
+ k(x)=\frac1{2\pi}\int_{-1}^1(1-|t|)e^{-itx}\,\dd t.
+\]
+Dla $T>0$ połóżmy $k_T(x)=Tk(Tx)$ i
+$w_T(t)=(1-|t|/T)^+$. Wówczas $k_T$ jest gęstością
+probabilistyczną i
+\[
+ k_T(x)=\frac1{2\pi}\int_{-T}^T w_T(t)e^{-itx}\,\dd t,
+ \qquad \int_{|y|>a/T}k_T(y)\,\dd\lambda_1(y)
+          \leq\frac4{\pi a}\quad(a>0).
+\]
+\end{lemat}
+\begin{proof}
+Dla $x\ne0$ symetria całki daje
+\[
+ \int_{-1}^1(1-|t|) e^{-itx}\,\dd t
+ =2\int_0^1(1-t)\cos(tx)\,\dd t
+ =\frac{2(1-\cos x)}{x^2};
+\]
+ostatnia równość wynika z całkowania przez części:
+$\int_0^1(1-t)\cos(tx)\,\dd t=
+x^{-1}\int_0^1\sin(tx)\,\dd t$. Dla $x=0$
+całka po $[-1,1]$ wynosi $1$. Ciągłość wynika
+z formuły całkowej i zbieżności zdominowanej na
+skończonym przedziale, a nieujemność z $1-\cos x\geq0$.
+Funkcja jest całkowalna, bo jest ograniczona na
+otoczeniu zera, a poza nim $k(x)\leq2/(\pi x^2)$.
+
+Aby obliczyć całkę, przez części na $[\delta,R]$
+i przejście przy $\delta\downarrow0$, $R\to\infty$
+otrzymujemy
+\[
+ \int_0^\infty\frac{1-\cos x}{x^2}\,\dd x
+ =\int_0^\infty\frac{\sin x}{x}\,\dd x.
+\]
+Wyrazy brzegowe znikają, ponieważ
+$1-\cos x=O(x^2)$ przy zerze i jest ograniczona w
+nieskończoności. Prawa całka jest niewłaściwa.
+Dla $\varepsilon>0$, z
+$\sin x/x=\int_0^1\cos(tx)\,\dd t$ i bezwzględnej
+całkowalności $e^{-\varepsilon x}\cos(tx)$
+na $(0,\infty)\times(0,1)$, przez twierdzenie
+Fubiniego otrzymujemy
+\[
+ \int_0^\infty e^{-\varepsilon x}\frac{\sin x}{x}\,\dd x
+ =\int_0^1\left(\int_0^\infty e^{-\varepsilon x}\cos(tx)
+                           \,\dd x\right)\dd t
+ =\int_0^1\frac{\varepsilon}{\varepsilon^2+t^2}\,\dd t
+ =\arctan(1/\varepsilon).
+\]
+Wewnętrzną całkę obliczamy jako część rzeczywistą
+$\int_0^\infty e^{-(\varepsilon-it)x}\,\dd x
+=(\varepsilon-it)^{-1}$. Dla $R>0$ całka z
+$e^{-\varepsilon x}\sin x/x$ po $(R,\infty)$
+ma moduł nie większy niż $2/R$, jednostajnie w
+$\varepsilon\geq0$. Istotnie, po całkowaniu przez
+części na $[R,M]$ z malejącą funkcją
+$a(x)=e^{-\varepsilon x}/x$ otrzymujemy graniczne
+oszacowanie $a(R)+\int_R^\infty|a'(x)|\,\dd x
+=2a(R)\leq2/R$. Na $[0,R]$ możemy przejść z
+$\varepsilon\downarrow0$ przez zbieżność zdominowaną,
+a następnie z $R\to\infty$ dzięki jednostajnej
+kontroli ogona. Zatem całka niewłaściwa z sinusa
+podzielonego przez $x$ wynosi $\pi/2$ i przez parzystość
+$\int_\R k(x)\,\dd\lambda_1(x)=1$.
+Podstawienie $t=Tu$ w formule całkowej oraz zmiana
+zmiennej w całce $k_T$ dają pierwsze dwie własności
+skalowania, a z nierówności
+$k(x)\leq2/(\pi x^2)$ wynika
+$\int_{|x|>a}k(x)\,\dd\lambda_1(x)
+\leq4/(\pi a)$, co daje ostatnie oszacowanie.
+\end{proof}
+
+\begin{lemat}[Nierówność wygładzająca]
+\label{lem:rp1-19-smoothing}
+Niech $F,G$ będą dystrybuantami miar probabilistycznych
+$\mu,\nu$ na $\R$, mających skończony pierwszy moment
+absolutny. Załóżmy, że $G$ jest funkcją $L$-Lipschitza
+dla pewnego $L<\infty$. Oznaczmy
+$\varphi_\mu(t)=\int_\R e^{itx}\,\dd\mu(x)$, analogicznie
+$\varphi_\nu$. Dla dowolnego $T>0$ zachodzi
+\[
+ \sup_{x\in\R}|F(x)-G(x)|
+ \leq \frac1\pi\int_{[-T,T]}
+       \frac{|\varphi_\mu(t)-\varphi_\nu(t)|}{|t|}\,
+          \dd\lambda_1(t)+\frac{32L}{T}.
+\]
+Wartość ilorazu w punkcie $t=0$ można przyjąć dowolnie;
+całka jest skończona.
+\end{lemat}
+\begin{proof}
+Niech $\Delta=F-G$ oraz $D=\sup_x|\Delta(x)|$.
+Definiujemy
+$H(x)=\int_\R\Delta(x-y)k_T(y)\,\dd\lambda_1(y)$.
+Pokażemy najpierw, że
+\[
+ |H(x)|\leq\frac1{2\pi}\int_{[-T,T]}
+       \frac{|\varphi_\mu(t)-\varphi_\nu(t)|}{|t|}\,
+                       \dd\lambda_1(t).
+\]
+Niech $K_T(v)=\int_{(-\infty,v]}k_T(y)\,\dd\lambda_1(y)$.
+Z twierdzenia Fubiniego, zastosowanego osobno do
+obu nieujemnych iloczynów funkcji charakterystycznych
+zdarzeń i $k_T$, mamy
+\[
+ H(x)=\int_\R K_T(x-z)\,\dd\mu(z)
+       -\int_\R K_T(x-z)\,\dd\nu(z).
+\]
+Ponieważ $k_T$ jest ciągła i ograniczona przez
+$T/(2\pi)$ z formuły w lemacie
+\ref{lem:rp1-19-smoothing-kernel}, funkcja $K_T$
+jest klasy $C^1$ z ograniczoną pochodną. Ilorazy
+różnicowe $K_T(x-z)$ są jednostajnie ograniczone
+przez $T/(2\pi)$, więc różniczkujemy pod obiema
+całkami przez zbieżność zdominowaną. Z reprezentacji
+$k_T$ i twierdzenia Fubiniego (całki po ograniczonym
+przedziale częstotliwości i względem skończonych miar)
+otrzymujemy
+\[
+ H'(x)=\frac1{2\pi}\int_{-T}^T e^{-itx}w_T(t)
+                 (\varphi_\mu(t)-\varphi_\nu(t))\,\dd t.
+\]
+Ponieważ $|e^{itx}-1|\leq |tx|$, mamy
+$|\varphi_\mu(t)-\varphi_\nu(t)|
+\leq |t|(\int_\R|z|\,\dd\mu(z)+\int_\R|z|\,\dd\nu(z))$.
+Co więcej, iloraz $(\varphi_\mu(t)-\varphi_\nu(t))/t$
+ma skończoną granicę w zerze, bo istnieją pochodne
+obu funkcji charakterystycznych w zerze
+(rozdział~\ref{ch:expectation}, różniczkowanie przez
+pierwszy moment). Zdefiniujmy
+\[
+ J(x)=\frac1{2\pi}\int_{-T}^T e^{-itx} w_T(t)
+             \frac{\varphi_\mu(t)-\varphi_\nu(t)}{-it}\,\dd t,
+\]
+z usuwalnie określoną wartością w zerze.
+Całka po ograniczonym przedziale jest skończona,
+a przez różniczkowanie pod znakiem całki otrzymujemy
+$J'=H'$. Funkcja $H$ dąży do zera przy
+$x\to-\infty$, ponieważ $K_T(x-z)\to0$ dla każdego
+$z$, a $0\leq K_T\leq1$. Także $J(x)\to0$
+przy $|x|\to\infty$: funkcja mnożąca $e^{-itx}$
+w całce jest ciągła na $[-T,T]$ po uzupełnieniu
+wartości w zerze. Aproksymujemy ją jednostajnie
+funkcjami schodkowymi na skończonym podziale
+(poprzez jednostajną ciągłość), więc błąd całki
+jest dowolnie mały, niezależnie od $x$. Dla każdej
+funkcji schodkowej całka jest skończoną kombinacją
+wyrażeń $\int_a^b e^{-itx}\,\dd t=(e^{-iax}-e^{-ibx})/(ix)$,
+które dążą do zera dla $|x|\to\infty$. Otrzymujemy
+żądane zanikanie $J$. Ponieważ $H-J$ ma pochodną
+zero i granicę zero przy $-\infty$, funkcje są
+równe; nierówność dla $|H|$ wynika przez
+nierówność trójkąta i $0\leq w_T\leq1$.
+
+Pozostaje powiązać $D$ z $\sup|H|$.
+Przyjmijmy $a=8$ i
+$p=\int_{|y|>a/T}k_T(y)\,\dd\lambda_1(y)\leq1/(2\pi)<1/4$.
+Dla dowolnego $\varepsilon>0$ istnieje $x$ z
+$|\Delta(x)|>D-\varepsilon$. Jeżeli
+$\Delta(x)>D-\varepsilon$, to dla $|y|\leq a/T$
+punkt $z=x+a/T-y$ należy do $[x,x+2a/T]$.
+Monotoniczność $F$ i Lipschitzowskość $G$ dają
+$\Delta(z)\geq\Delta(x)-2La/T$.
+Poza tym przedziałem używamy $\Delta\geq-D$.
+Zatem
+\[
+ H(x+a/T)\geq(1-p)(D-\varepsilon-2La/T)-pD .
+\]
+Jeżeli natomiast $-\Delta(x)>D-\varepsilon$,
+to dla $|y|\leq a/T$ punkt $z=x-a/T-y$ należy
+do $[x-2a/T,x]$. Mamy $F(z)\leq F(x)$
+i $G(z)\geq G(x)-2La/T$, a więc
+$-\Delta(z)\geq-\Delta(x)-2La/T$.
+Po całkowaniu otrzymujemy to samo oszacowanie
+od dołu dla $-H(x-a/T)$. W obu przypadkach
+\[
+ (1-2p)D\leq\sup_x|H(x)|+(1-p)(\varepsilon+2La/T).
+\]
+Przechodzimy z $\varepsilon\downarrow0$.
+Ponieważ $1-2p\geq1/2$, otrzymujemy
+$D\leq2\sup|H|+4La/T$. Podstawienie $a=8$
+i wykazanego oszacowania Fourierowskiego kończy dowód.
+\end{proof}
+
+\section{Nierówność Berry'ego--Esseena}
+
+\begin{twierdzenie}[Nierówność Berry'ego--Esseena dla niezależnych składników]
+\label{thm:rp1-19-berry-esseen}
+Niech $n\geq1$, a $X_1,\ldots,X_n$ będą niezależnymi rzeczywistymi
+zmiennymi losowymi o średnich zero i skończonych
+trzecich momentach absolutnych. Niech
+$s^2=\sum_{k=1}^n\E X_k^2>0$ i
+$\beta=s^{-3}\sum_{k=1}^n\E|X_k|^3$.
+Wtedy
+\[
+ \sup_{x\in\R}\left|
+ \Prob\left(s^{-1}\sum_{k=1}^nX_k\leq x\right)-\Phi(x)
+ \right|\leq100\beta.
+\]
+Stała $100$ jest jawną, nieoptymalną stałą uniwersalną.
+\end{twierdzenie}
+\begin{proof}
+Normalizujemy $Z_k=X_k/s$ i oznaczamy
+$v_k=\E Z_k^2$, $b_k=\E|Z_k|^3$.
+Mamy $\sum_k v_k=1$ oraz $\sum_k b_k=\beta$.
+Z nierówności Höldera na przestrzeni probabilistycznej
+$v_k^{3/2}\leq b_k$. Jeżeli $\beta\geq1/8$, żądana
+nierówność jest trywialna, ponieważ różnica dwóch
+dystrybuant nie przekracza jedności. Zakładamy więc
+$0<\beta<1/8$, skąd $v_k\leq\beta^{2/3}<1/4$.
+
+Z zastosowania wzoru Taylora z resztą całkową
+do $u\mapsto e^{iu}$ (por. rozdział~\ref{ch:advancedlimits})
+mamy dla $u\in\R$
+$|e^{iu}-1-iu+u^2/2|\leq|u|^3/6$.
+Dla $\psi_k(t)=\E e^{itZ_k}$ daje to
+$|\psi_k(t)-1+v_kt^2/2|\leq b_k|t|^3/6$.
+Niech $G_k$ będzie zmienną o rozkładzie normalnym
+$\Normal(0,v_k)$ (dla $v_k=0$ przyjmujemy $G_k=0$).
+Jej funkcja charakterystyczna to $g_k(t)=e^{-v_kt^2/2}$.
+Ponieważ dla standardowej normalnej $G$ mamy
+$\E|G|^3=2\sqrt{2/\pi}<2$ (całka
+$2\int_0^\infty x^3\gamma(x)\,\dd x$,
+podstawienie $u=x^2/2$ i całkowanie przez części),
+$\E|G_k|^3<2 v_k^{3/2}\leq2b_k$ dla $v_k>0$,
+a w przypadku $v_k=0$ oba momenty są zerowe.
+Z tego samego oszacowania Taylora dla $G_k$
+i nierówności trójkąta otrzymujemy
+\[
+ |\psi_k(t)-g_k(t)|\leq \tfrac12 b_k|t|^3.
+\]
+
+Potrzebujemy również oszacowania modułu $\psi_k$.
+Niech $Z'_k$ będzie niezależną kopią $Z_k$
+na produkcie dwóch kopii przestrzeni probabilistycznej.
+Wartości oczekiwane obejmujące obie kopie liczymy względem
+miary produktowej. Stąd $|\psi_k(t)|^2=\E\cos(t(Z_k-Z'_k))$,
+$\E(Z_k-Z'_k)^2=2v_k$ i
+$\E|Z_k-Z'_k|^3\leq 8b_k$.
+Ostatnia nierówność wynika z $|x-y|^3\leq
+(|x|+|y|)^3\leq4(|x|^3+|y|^3)$ przez wypukłość
+funkcji $u\mapsto u^3$ na $[0,\infty)$.
+Biorąc część rzeczywistą reszty Taylora i
+zastępując ją modułem, dostajemy
+\[
+ |\psi_k(t)|^2\leq1-v_kt^2+\tfrac43 b_k|t|^3
+ \leq\exp\left(-v_kt^2+\tfrac43 b_k|t|^3\right).
+\]
+W ostatnim kroku używamy $1+u\leq e^u$ dla
+każdego $u\in\R$. Po wyciągnięciu pierwiastka kwadratowego
+$|\psi_k(t)|\leq e^{-v_kt^2/2+(2/3)b_k|t|^3}$.
+
+Funkcja charakterystyczna sumy $\sum Z_k$ jest
+iloczynem $\prod_k\psi_k(t)$, a
+$\prod_k g_k(t)=e^{-t^2/2}$, ponieważ $\sum_kv_k=1$.
+Kolejna zamiana czynników daje identyczność
+\[
+ \prod_k\psi_k-\prod_k g_k=
+ \sum_{k=1}^n (\psi_k-g_k)
+         \left(\prod_{j<k}\psi_j\right)
+         \left(\prod_{j>k}g_j\right),
+\]
+gdzie iloczyny puste są równe jeden, a wszystkie
+funkcje liczymy w $t$. Istotnie, kolejne wyrazy po
+rozmnożeniu nawiasów teleskopują.
+Dla $|t|\leq T:=3/(16\beta)$ mamy
+$(2/3)\beta|t|\leq1/8$. Zatem moduł iloczynu
+pozostałych czynników w każdym wyrazie jest
+nie większy niż
+\[
+ \exp\left(-\tfrac12(1-v_k)t^2+
+                \tfrac23\beta|t|^3\right)
+ \leq e^{-t^2/4},
+\]
+gdyż $1-v_k\geq3/4$. Po zsumowaniu oszacowań różnic
+otrzymujemy
+\[
+ \left|\varphi_{\sum Z_k}(t)-e^{-t^2/2}\right|
+ \leq \tfrac12\beta |t|^3 e^{-t^2/4}
+ \qquad (|t|\leq T).
+\]
+Obie miary w lemacie~\ref{lem:rp1-19-smoothing}
+mają skończony pierwszy moment, a $\Phi$ jest
+$(2\pi)^{-1/2}$-Lipschitza, gdyż jej pochodna,
+$\gamma$, jest ograniczona przez $(2\pi)^{-1/2}$.
+Otrzymujemy więc
+\[
+ \begin{aligned}
+ \sup_x|\Prob(\textstyle\sum Z_k\leq x)-\Phi(x)|
+ &\leq\frac{\beta}{\pi}\int_0^\infty t^2e^{-t^2/4}\,\dd t
+             +\frac{512\beta}{3\sqrt{2\pi}}\\
+ &=\beta\left(\frac2{\sqrt\pi}
+              +\frac{512}{3\sqrt{2\pi}}\right)<100\beta .
+ \end{aligned}
+\]
+Całka wynosi $2\sqrt\pi$: podstawiamy $t=2u$,
+całkujemy $\int_0^\infty u^2e^{-u^2}\,\dd u$
+przez części i korzystamy z całki Gaussa.
+Ostatnie oszacowanie wynika np. z $\pi>3$.
+To kończy dowód także dla niezależnych składników
+o różnych rozkładach.
+\end{proof}
+
+\begin{wniosek}[Jednostajne tempo klasycznego CTG]
+Jeśli $X_k$ są niezależne i jednakowo rozłożone ze
+średnią $\mu$, wariancją $\sigma^2\in(0,\infty)$
+oraz $\rho=\E|X_1-\mu|^3<\infty$, to dla $S_n=\sum_{k=1}^nX_k$
+\[
+ \sup_x\left|
+ \Prob\left(\frac{S_n-n\mu}{\sigma\sqrt n}\leq x\right)-\Phi(x)
+ \right|\leq\frac{100\rho}{\sigma^3\sqrt n}.
+\]
+Dla każdego przedziału $(a,b]$ prawdopodobieństwo
+przynależności standaryzowanej sumy do tego przedziału
+różni się od $\Phi(b)-\Phi(a)$ o co najwyżej
+$200\rho/(\sigma^3\sqrt n)$.
+\end{wniosek}
+\begin{proof}
+W poprzednim twierdzeniu przyjmujemy składniki
+$X_k-\mu$, zatem $s=\sigma\sqrt n$ i
+$\beta=n\rho/(\sigma^3n^{3/2})$.
+Dla przedziału odejmujemy wartości dystrybuant
+w $a$ i $b$ i korzystamy z nierówności trójkąta.
+\end{proof}
+
+\begin{przyklad}[Składnik dyskretny nie może mieć jednostajnie lepszego rzędu]
+Niech $X_k$ będą niezależnymi symetrycznymi znakami,
+$S_n=\sum_{k=1}^n X_k$. Dla $n=2m$ dystrybuanta
+$S_n/\sqrt n$ ma w zerze skok o wielkości
+$\Prob(S_{2m}=0)=\binom{2m}{m}2^{-2m}$.
+Jeżeli funkcja ciągła $F_0$ przybliża dystrybuantę
+$F$ na całej prostej z błędem $d$ w normie supremum,
+to dla skoku w $x$ zachodzi
+$|F(x)-F(x^-)|\leq2d$: z lewej strony $x$ bierzemy
+ciąg zbieżny do $x$ i używamy ciągłości $F_0$ oraz
+ograniczenia błędu po obu stronach.
+W szczególności błąd przybliżenia normalnego wynosi
+co najmniej $\tfrac12\binom{2m}{m}2^{-2m}
+\sim(2\sqrt{\pi m})^{-1}$, przez wzór Stirlinga
+jak w rozdziale~\ref{ch:markov}. Pokazuje to,
+że rzędu $n^{-1/2}$ w twierdzeniu Berry'ego--Esseena
+nie można zastąpić przez $o(n^{-1/2})$ dla całej klasy
+rozkładów, nawet klasy rozkładów ograniczonych.
+\end{przyklad}
+
+\section{Lokalne centralne twierdzenie graniczne: przypadek kratowy}
+
+\begin{definicja}[Rozkład kratowy i maksymalny krok kraty]
+Rozkład rzeczywistej zmiennej $X$ nazywamy \emph{kratowym},
+jeżeli istnieją $a\in\R$ i $h>0$ takie, że
+$\Prob(X\in a+h\Z)=1$. Gdy $\Var(X)>0$, maksymalny
+krok kraty oznacza największe takie $h$, z dopuszczeniem
+zmiany przesunięcia $a$. Dla $Y=(X-a)/h$ jest to
+równoważne temu, że zbiór różnic
+$\{j-k:\Prob(Y=j)>0,\Prob(Y=k)>0\}$ ma największy
+wspólny dodatni dzielnik równy jeden.
+\end{definicja}
+
+Aby uzasadnić tę ostatnią własność i istnienie maksymalnego
+kroku, zacznijmy od dowolnego opisu kratowego $a+h\Z$.
+Niech $A=\{k\in\Z:\Prob(X=a+hk)>0\}$.
+Dzięki dodatniej wariancji $A$ ma co najmniej dwa
+elementy. Ustalmy $k_0\in A$ i niech $d\geq1$ będzie
+największym wspólnym dzielnikiem niezerowych
+liczb $|k-k_0|$ dla $k\in A$.
+Istnieje skończony podzbiór tych liczb o NWD $d$,
+ponieważ ciąg NWD kolejnych skończonych podzbiorów
+nie może maleć nieskończenie wiele razy. Wówczas
+$X\in (a+hk_0)+hd\Z$ p.n. Jeżeli $X$ należałaby
+także do $b+g\Z$, to każda różnica wartości
+$a+hk$ i $a+hk_0$ byłaby wielokrotnością $g$,
+więc ze skończonej identyczności Bézouta dla tych liczb
+także $hd$ byłoby wielokrotnością $g$.
+Zatem $g\leq hd$, co dowodzi maksymalności kroku $hd$.
+Po przeskalowaniu do tej kraty NWD różnic jest jeden.
+
+\begin{lemat}[Moduł funkcji charakterystycznej poza zerem]
+\label{lem:rp1-19-nonlattice-freq}
+Dla rzeczywistej zmiennej $X$ i $t\ne0$ zachodzi
+$|\varphi_X(t)|=1$ wtedy i tylko wtedy, gdy $X$
+jest p.n. skupiona na pewnej kracie o kroku
+$2\pi/|t|$.
+\end{lemat}
+\begin{proof}
+Jeżeli $|\varphi_X(t)|=1$, to
+$\E|e^{itX}-\varphi_X(t)|^2=1-|\varphi_X(t)|^2=0$.
+Otrzymujemy $e^{itX}=\varphi_X(t)$ p.n.
+Wybieramy $a\in\R$ z $e^{ita}=\varphi_X(t)$
+(co jest możliwe, bo moduł stałej wynosi jeden).
+Równość wykładników jest równoważna zależności
+$t(X-a)\in2\pi\Z$ p.n. Tak więc
+$X\in a+(2\pi/|t|)\Z$ p.n.
+Odwrotnie, skupienie na takiej kracie powoduje, że
+$e^{itX}=e^{ita}$ p.n.; wartość oczekiwana ma moduł
+jeden.
+\end{proof}
+
+\begin{twierdzenie}[Krata: lokalne centralne twierdzenie graniczne]
+\label{thm:rp1-19-lattice-llt}
+Niech $X_k$ będą niezależne i jednakowo rozłożone
+ze średnią $\mu$ i wariancją $\sigma^2\in(0,\infty)$.
+Załóżmy, że ich wspólny rozkład jest kratowy
+na $a+h\Z$ z maksymalnym krokiem $h>0$.
+Dla $S_n=\sum_{k=1}^nX_k$ zachodzi
+\[
+ \sup_{j\in\Z}\left|
+  \frac{\sigma\sqrt n}{h}\Prob(S_n=na+hj)
+  -\gamma\left(\frac{na+hj-n\mu}{\sigma\sqrt n}\right)
+ \right|\longrightarrow0.
+\]
+\end{twierdzenie}
+\begin{proof}
+Po przejściu do zmiennych $(X_k-a)/h$ wystarczy dowieść
+twierdzenia dla $a=0,h=1$ z maksymalnym krokiem jeden,
+ponieważ średnia i odchylenie standardowe zmieniają
+się odpowiednio na $(\mu-a)/h$ i $\sigma/h$.
+Przyjmijmy więc, że $X_k$ są całkowitoliczbowe.
+Dla $t\ne0$, $|t|\leq\pi$, z lematu
+\ref{lem:rp1-19-nonlattice-freq} i maksymalności
+kroku jeden wynika $|\varphi_X(t)|<1$, bo w
+przeciwnym razie mielibyśmy kratę o kroku
+$2\pi/|t|\geq2$. Z ciągłości funkcji
+charakterystycznej dla $\delta\in(0,\pi)$ istnieje
+$r_\delta<1$ z $|\varphi_X(t)|\leq r_\delta$
+na zwartym zbiorze $\delta\leq|t|\leq\pi$.
+
+Dla dowolnych całkowitych $p,j$ zachodzi
+$(2\pi)^{-1}\int_{-\pi}^\pi e^{it(p-j)}\,\dd t
+=\chi_{\{p=j\}}$. Dla $p=j$ jest to całka ze stałej
+jeden, dla $p\ne j$ obliczamy funkcję pierwotną
+$e^{it(p-j)}/(i(p-j))$. Podstawiamy $p=S_n$ i
+bierzemy wartości oczekiwane; Fubini jest dozwolone,
+bo całkowany moduł wynosi jeden, a przedział ma
+skończoną długość. Z niezależności dostajemy
+\[
+ \Prob(S_n=j)=\frac1{2\pi}\int_{-\pi}^\pi
+                           e^{-itj}\varphi_X(t)^n\,\dd t.
+\]
+Niech $\psi(t)=e^{-it\mu}\varphi_X(t)$ będzie funkcją
+charakterystyczną $X_1-\mu$. Z rozwinięcia przy
+skończonym drugim momencie (rozdział~\ref{ch:clt})
+mamy $\psi(t)=1-\sigma^2t^2/2+o(t^2)$.
+Dla dostatecznie małego $\delta>0$ wynika stąd
+$|\psi(t)|\leq e^{-\sigma^2t^2/4}$, gdy $|t|\leq\delta$:
+wyraz $o(t^2)$ ma moduł nie większy niż
+$\sigma^2t^2/4$, a dla małego $t$ liczba
+$1-\sigma^2t^2/2$ jest nieujemna.
+Po zmianie zmiennej $u=\sigma\sqrt n\,t$ we wzorze
+na masę otrzymujemy
+\[
+ \sigma\sqrt n\,\Prob(S_n=j)
+ =\frac1{2\pi}\int_{-\pi\sigma\sqrt n}^{\pi\sigma\sqrt n}
+  e^{-iu(j-n\mu)/(\sigma\sqrt n)}
+          \psi\left(\frac{u}{\sigma\sqrt n}\right)^n\,\dd u.
+\]
+Ustalmy $u\in\R$. Rozwinięcie $\psi$ i granica potęg
+zespolonych z dowodu CTG dają
+\[
+ \psi(u/(\sigma\sqrt n))^n\longrightarrow e^{-u^2/2}.
+\]
+Na $|u|\leq\delta\sigma\sqrt n$ moduł tej potęgi
+jest ograniczony przez $e^{-u^2/4}$.
+Stosując zbieżność zdominowaną do funkcji
+$\chi_{\{|u|\leq\delta\sigma\sqrt n\}}
+\psi(u/(\sigma\sqrt n))^n$ na $\R$, otrzymujemy
+ich zbieżność do $e^{-u^2/2}$ w $L^1(\lambda_1)$:
+moduł różnicy jest zdominowany przez
+$e^{-u^2/4}+e^{-u^2/2}$. Na pozostałej części
+przedziału całkowania moduł potęgi nie przekracza
+$r_\delta^n$, a długość tej części nie przekracza
+$2\pi\sigma\sqrt n$. Jej całka modułu dąży więc
+do zera. W konsekwencji pełne funkcje pod całką
+bez czynnika oscylacyjnego, przedłużone przez zero
+poza przedziałem, zbiegają w $L^1$ do $e^{-u^2/2}$.
+Z formuły Fouriera dla rozkładu normalnego
+(rozdział~\ref{ch:expectation}),
+$\gamma(v)=(2\pi)^{-1}\int_\R e^{-iuv}e^{-u^2/2}
+\,\dd\lambda_1(u)$. Różnicę obu całek ograniczamy
+modułem przez $1/(2\pi)$ razy opisaną normę $L^1$,
+ponieważ czynnik oscylacyjny ma moduł jeden,
+niezależnie od $j$. Oszacowanie jest jednostajne
+w $j\in\Z$, co dowodzi twierdzenia.
+\end{proof}
+
+\begin{przyklad}[Parzystość a maksymalny krok]
+Dla symetrycznego spaceru o przyrostach $\pm1$
+maksymalny krok kraty wynosi $h=2$, można wybrać
+$a=-1$. Mamy $\mu=0$ i $\sigma=1$. Z poprzedniego
+twierdzenia
+\[
+ \sup_{j\in\Z}\left|
+ \frac{\sqrt n}{2}\Prob(S_n=-n+2j)
+ -\gamma\left(\frac{-n+2j}{\sqrt n}\right)\right|
+ \longrightarrow0.
+\]
+Dla $n=2m$ i $j=m$ w szczególności
+$\Prob(S_{2m}=0)\sim2\gamma(0)/\sqrt{2m}
+=1/\sqrt{\pi m}$, zgodnie z rachunkiem dwumianowym.
+Dla nieparzystych $n$ zero nie należy do kraty
+$-n+2\Z$ i jego prawdopodobieństwo jest zerowe.
+Nie wolno zastosować wersji z krokiem jeden do
+każdego całkowitego punktu sterując tylko zbieżnością
+według rozkładu.
+\end{przyklad}
+
+\section{Lokalne CTG dla rozkładów niekratowych}
+
+W przypadku niekratowym pojedyncze punkty nie
+muszą mieć dodatniej masy. Właściwą ogólną
+wersją jednowymiarowego wyniku lokalnego jest
+asymptotyka prawdopodobieństw przedziałów o
+ustalonej dodatniej długości. Nie zakładamy
+istnienia gęstości.
+
+\begin{twierdzenie}[Niekratowe lokalne centralne twierdzenie graniczne]
+\label{thm:rp1-19-nonlattice-llt}
+Niech $X_k$ będą niezależne i jednakowo rozłożone
+ze średnią $\mu$, wariancją $\sigma^2\in(0,\infty)$
+i wspólnym rozkładem niekratowym, tzn. nie istnieją
+$a\in\R,h>0$ z $\Prob(X_1\in a+h\Z)=1$.
+Dla każdego ustalonego $h>0$ zachodzi
+\[
+ \sup_{x\in\R}\left|
+ \sigma\sqrt n\,\Prob(S_n\in[x,x+h])
+ -h\gamma\left(\frac{x-n\mu}{\sigma\sqrt n}\right)
+ \right|\longrightarrow0.
+\]
+Wynik jest ten sam dla przedziałów otwartych albo
+półotwartych.
+\end{twierdzenie}
+\begin{proof}
+Zacznijmy od wygładzonej funkcji. Dla $a<b$ i
+$T>0$ połóżmy
+\[
+ f_{T,a,b}(v)=\int_a^b k_T(v-y)\,\dd y.
+\]
+Jest nieujemna i ograniczona przez jeden.
+Z lematu~\ref{lem:rp1-19-smoothing-kernel}
+i Fubiniego mamy reprezentację
+\[
+ f_{T,a,b}(v)=\frac1{2\pi}\int_{-T}^T e^{-itv}
+           w_T(t)\left(\int_a^b e^{ity}\,\dd y\right)\dd t.
+\]
+Wprowadzamy $c_{T,a,b}(t)=w_T(t)\int_a^b e^{ity}\,\dd y$.
+Funkcja jest ciągła, ograniczona modułem przez $b-a$
+i ma wartość $b-a$ w zerze. Wstawiamy $v=S_n-x$,
+bierzemy wartości oczekiwane przez Fubiniego i
+korzystamy z niezależności. Zapisując
+$\psi(t)=\varphi_{X_1-\mu}(t)$, po podstawieniu
+$u=\sigma\sqrt n\,t$ otrzymujemy
+\[
+ \begin{aligned}
+ \sigma\sqrt n\,\E f_{T,a,b}(S_n-x)
+ =\frac1{2\pi}\int_{-T\sigma\sqrt n}^{T\sigma\sqrt n}
+ e^{iu(x-n\mu)/(\sigma\sqrt n)}
+ c_{T,a,b}\left(\frac u{\sigma\sqrt n}\right)
+ \psi\left(-\frac u{\sigma\sqrt n}\right)^n\,\dd u .
+ \end{aligned}
+\]
+Dla ustalonego $u$ czynnik z $c$ dąży do $b-a$,
+a potęga do $e^{-u^2/2}$.
+Z tego samego oszacowania blisko zera co w poprzednim
+dowodzie dla dostatecznie małego $\delta\in(0,T)$
+moduł potęgi na $|u|\leq\delta\sigma\sqrt n$
+ogranicza $e^{-u^2/4}$. Z rozkładu niekratowego i
+lematu~\ref{lem:rp1-19-nonlattice-freq} wynika
+$|\psi(t)|<1$ dla każdego $t\ne0$, zatem na
+zwartym zakresie $\delta\leq|t|\leq T$ istnieje
+jednostajne ograniczenie $r<1$. Po przemnożeniu
+przez długość przedziału $2T\sigma\sqrt n$ i
+$b-a$, odpowiednia całka modułu dąży do zera.
+Zbieżność zdominowana na części blisko zera oraz
+Fourierowska reprezentacja $\gamma$ dają zatem
+\[
+ \sup_x\left|
+ \sigma\sqrt n\,\E f_{T,a,b}(S_n-x)
+ -(b-a)\gamma\left(\frac{x-n\mu}{\sigma\sqrt n}\right)
+ \right|\longrightarrow0.\tag{*}
+\]
+Moduł czynnika oscylacyjnego jest jeden, więc
+oszacowanie jest jednostajne w $x$. Znak plus
+w wykładniku daje tę samą gęstość gaussowską
+dzięki parzystości.
+
+Teraz usuwamy wygładzenie. Dla $\delta\in(0,h/2)$
+i $T>0$ niech $p_{T,\delta}=\int_{|y|>\delta}
+k_T(y)\,\dd\lambda_1(y)$; z lematu o jądrze
+$p_{T,\delta}\leq4/(\pi T\delta)\to0$ przy $T\to\infty$.
+Ponieważ $f_{T,a,b}(v)=\int_\R k_T(y)
+\chi_{[a+y,b+y]}(v)\,\dd\lambda_1(y)$,
+z Fubiniego wynika
+\[
+ \E f_{T,a,b}(S_n-x)
+ =\int_\R k_T(y)
+       \Prob(S_n\in[x+a+y,x+b+y])\,\dd\lambda_1(y).
+\]
+Dla $|y|\leq\delta$ przedział
+$[x-\delta+y,x+h+\delta+y]$ zawiera $[x,x+h]$.
+Wobec nieujemności otrzymujemy
+\[
+ (1-p_{T,\delta})\Prob(S_n\in[x,x+h])
+ \leq\E f_{T,-\delta,h+\delta}(S_n-x).
+\]
+Wybieramy na razie $T$ tak, by $p_{T,\delta}<1$,
+mnożymy przez $\sigma\sqrt n$ i stosujemy (*).
+Daje to jednostajne ograniczenie od góry
+\[
+ \sigma\sqrt n\,\Prob(S_n\in[x,x+h])
+ \leq\frac{h+2\delta}{1-p_{T,\delta}}
+       \gamma\left(\frac{x-n\mu}{\sigma\sqrt n}\right)+o(1),
+\]
+gdzie $o(1)$ jest jednostajne w $x$ przy ustalonych
+$T,\delta$. W szczególności, dla jednego takiego
+wyboru $\delta,T$, istnieje stała $C_h<\infty$
+niezależna od $n,x$, dla której
+$\sup_x\sigma\sqrt n\,\Prob(S_n\in[x,x+h])\leq C_h$
+dla wszystkich dostatecznie dużych $n$.
+
+Z drugiej strony, jeśli $|y|\leq\delta$, przedział
+$[x+\delta+y,x+h-\delta+y]$ zawiera się w $[x,x+h]$.
+Dla $|y|>\delta$ prawdopodobieństwo krótszego
+przedziału nie przekracza supremum prawdopodobieństw
+przedziałów długości $h$. Wobec tego
+\[
+ \E f_{T,\delta,h-\delta}(S_n-x)
+ \leq\Prob(S_n\in[x,x+h])
+       +p_{T,\delta}\sup_z\Prob(S_n\in[z,z+h]).
+\]
+Mnożymy przez $\sigma\sqrt n$, stosujemy (*)
+i wcześniejsze ograniczenie przez $C_h$. Otrzymujemy
+\[
+ \sigma\sqrt n\,\Prob(S_n\in[x,x+h])
+ \geq(h-2\delta)\gamma\left(\frac{x-n\mu}{\sigma\sqrt n}\right)
+       -p_{T,\delta}C_h-o(1).
+\]
+Obie granice są jednostajne w $x$. Dla ustalonego
+$\delta$ możemy wybrać $T$ dowolnie duże, aby
+$p_{T,\delta}$ było dowolnie małe (najpierw
+przechodzimy w $n\to\infty$ dla ustalonych $T,\delta$).
+Następnie przechodzimy z $\delta\downarrow0$.
+Ograniczoność $\gamma$ i oba oszacowania dają
+żądany wynik. Aby uzyskać pozostałe konwencje
+końców przedziału zauważmy, że dla każdego $d>0$
+$\Prob(S_n=x)\leq\Prob(S_n\in[x,x+d])$.
+Z wykazanego wyniku z $h=d$ dostajemy
+$\limsup_n\sup_x\sigma\sqrt n\,\Prob(S_n=x)
+\leq d/\sqrt{2\pi}$.
+Dowolność $d>0$ wyklucza wkład pojedynczych
+końców w skali $1/\sqrt n$.
+\end{proof}
+
+\begin{przyklad}[Niekratowość nie oznacza istnienia gęstości]
+Niech niezależne i jednakowo rozłożone zmienne
+$X_k$ przyjmują $0,1,\sqrt2$ z prawdopodobieństwami $1/3$.
+Rozkład jest niekratowy: gdyby wszystkie trzy punkty
+leżały na kracie o kroku $h$, to $1$ i $\sqrt2$
+byłyby całkowitymi wielokrotnościami $h$, a ich
+iloraz byłby wymierny. To przeczy niewymierności
+$\sqrt2$. Suma $S_n$ ma wciąż skończony zbiór wartości
+i nie posiada gęstości względem Lebesgue'a.
+Wszystkie momenty są skończone i wariancja jest
+dodatnia, więc poprzednie twierdzenie stosuje się
+do przedziałów o każdej ustalonej dodatniej długości.
+\end{przyklad}
+
+\section{Prawo iterowanego logarytmu}
+
+Dla $n\geq3$ oznaczmy $b_n=\sqrt{2n\log\log n}$,
+gdzie $\log$ to logarytm naturalny.
+Skala $\sqrt n$ jest naturalna dla CTG przy ustalonym
+indeksie. Skala $b_n$ opisuje natomiast granice
+fluktuacji na pojedynczej nieskończonej trajektorii.
+Najpierw pokażemy kontrolę symetrycznych sum, następnie
+pełny wynik dla ograniczonych składników i wreszcie
+usuniemy ograniczoność przez symetryzację i obcięcia.
+
+\begin{lemat}[Górna granica iterowanego logarytmu dla rozkładów symetrycznych]
+\label{lem:rp1-19-lil-symmetric}
+Niech $X_k$ będą niezależne i jednakowo rozłożone
+z symetrycznym rozkładem rzeczywistym i
+$\E X_1^2=\sigma^2<\infty$. Wtedy
+\[
+ \limsup_{n\to\infty}\frac{|S_n|}{b_n}\leq\sigma
+ \quad\text{p.n.}
+\]
+\end{lemat}
+\begin{proof}
+Dla $\sigma=0$ wszystkie składniki są zerowe p.n.
+jednocześnie (przeliczalnie wiele równości), więc
+teza zachodzi. Niech $\sigma>0$.
+Symetryczny rozkład $X_1$ jest rozkładem iloczynu
+nieujemnej zmiennej $A$ o prawie $|X_1|$ i
+niezależnego symetrycznego znaku $\varepsilon$.
+Rzeczywiście, dla borelowskiego $B\subseteq\R$
+rozkład iloczynu ma wartość
+$\tfrac12\Prob(|X_1|\in B)+\tfrac12\Prob(-|X_1|\in B)$,
+która z symetrii $X_1$ jest równa $\Prob(X_1\in B)$;
+to także obejmuje masę w zerze.
+Na iloczynie dwóch przeliczalnych przestrzeni produktowych
+konstruujemy niezależne ciągi $(A_k)$ i $(\varepsilon_k)$,
+każdy z niezależnymi jednakowo rozłożonymi składowymi
+o podanych rozkładach (rozdział~\ref{ch:probability-kernels}).
+Ciąg $(A_k\varepsilon_k)$ ma takie samo prawo całej
+trajektorii jak $(X_k)$, ponieważ zgadzają się wszystkie
+rozkłady cylindryczne.
+
+Z mocnego prawa wielkich liczb dla niezależnych jednakowo
+rozłożonych zmiennych całkowalnych $A_k^2$
+(rozdział~\ref{ch:lln}) wynika
+$N^{-1}\sum_{k=1}^N A_k^2\to\sigma^2$ p.n.
+Ustalmy dowolną deterministyczną realizację
+$(a_k)$ amplitud, dla której ta zbieżność zachodzi.
+Względem prawa znaków sumy
+$T_n=\sum_{k=1}^n a_k\varepsilon_k$ są martyngałem
+o przyrostach ograniczonych przez deterministyczne
+$c_k=a_k$. Stosujemy maksymalną nierówność
+Azumy--Hoeffdinga (rozdział~\ref{ch:nadmartyngaly},
+twierdzenie~\ref{thm:rp1-15-max-azuma}).
+Przy $N_j=\lfloor q^j\rfloor$ dla $q>1$,
+dla dostatecznie dużych $j$ mamy $N_j>N_{j-1}\geq3$
+oraz $V_{N_j}=\sum_{k=1}^{N_j}a_k^2
+\leq(1+\eta)\sigma^2 N_j$ dla wybranego $\eta>0$.
+Dla $\epsilon>0$ bierzemy $q>1$ i $\eta>0$ tak bliskie
+odpowiednio $1$ i $0$, aby
+$(1+\epsilon)^2/(q(1+\eta))>1$.
+Wtedy
+\[
+ P_\varepsilon\left(\max_{k\leq N_j}|T_k|
+                   >(1+\epsilon)\sigma b_{N_{j-1}}\right)
+ \leq 2\exp\left(
+ -\frac{(1+\epsilon)^2N_{j-1}\log\log N_{j-1}}
+             {(1+\eta)N_j}\right),
+\]
+gdzie $P_\varepsilon$ oznacza prawo niezależnych znaków.
+Jeśli początkowo $V_{N_j}=0$, odpowiednie prawdopodobieństwo
+jest zerowe; dla dużych $j$ wariancja jest dodatnia.
+Mamy $N_{j-1}/N_j\to1/q$ oraz
+$\log\log N_{j-1}=\log j+O(1)$. Zatem dla pewnego
+$\alpha>1$ prawa strona jest nie większa od
+$C j^{-\alpha}$ dla dużych $j$, gdzie $C<\infty$.
+Szereg tych prawdopodobieństw jest zbieżny, a pierwszy
+lemat Borela--Cantellego daje, że dla prawie każdego
+ciągu znaków zewnętrzne maksimum spełnia
+podane ograniczenie od pewnego indeksu $j$.
+Dla $N_{j-1}\leq n\leq N_j$ mamy
+$b_n\geq b_{N_{j-1}}$ (obydwa czynniki pod pierwiastkiem
+rosną dla $n\geq3$). W konsekwencji
+$\limsup_n |T_n|/b_n\leq(1+\epsilon)\sigma$ p.n.
+Przechodząc po przeliczalnym ciągu $\epsilon\downarrow0$,
+otrzymujemy granicę górną $\sigma$.
+
+Zdarzenie tej granicy górnej jest mierzalne względem
+produktu amplitud i znaków, bo wyraża się przez
+mierzalne sumy skończone, limsup i nierówność.
+Dla niemal każdej realizacji amplitud ma warunkowo
+prawo znaków równe jeden. Twierdzenie Fubiniego dla
+indykatora zdarzenia daje jego całkowite
+prawdopodobieństwo jeden. Równość praw trajektorii
+z początku dowodu pozwala przenieść wynik na $(X_k)$.
+\end{proof}
+
+\begin{lemat}[Uniwersalna kontrola bez symetrii]
+\label{lem:rp1-19-lil-coarse}
+Niech $X_k$ będą niezależnymi jednakowo rozłożonymi
+rzeczywistymi zmiennymi o średniej zero i
+wariancji $\sigma^2<\infty$. Wtedy
+\[
+ \limsup_{n\to\infty}\frac{|S_n|}{b_n}
+ \leq\sqrt2\,\sigma\quad\text{p.n.}
+\]
+\end{lemat}
+\begin{proof}
+Przypadek $\sigma=0$ jest deterministyczny.
+Na przestrzeni produktowej dwóch niezależnych kopii
+ciągu niech $X_k'$ będzie drugą kopią,
+$S_n'=\sum_{k=1}^n X_k'$.
+Różnice $X_k-X_k'$ są niezależne, jednakowo rozłożone
+i symetryczne (zamiana obu kopii zmienia znak
+różnicy, lecz nie jej prawo).
+Ich wariancja wynosi $2\sigma^2$ przez niezależność
+i zerowe średnie. Lemat~\ref{lem:rp1-19-lil-symmetric}
+daje
+\[
+ \limsup_n\frac{|S_n-S_n'|}{b_n}\leq\sqrt2\,\sigma
+ \quad\text{p.n. na produkcie}.
+\]
+Twierdzenie Fubiniego zastosowane do tego mierzalnego
+zdarzenia pozwala wybrać zbiór pełnej miary realizacji
+pierwszej kopii, dla których oszacowanie zachodzi
+dla prawie każdej realizacji drugiej kopii.
+Ponadto z nierówności Czebyszewa dla każdego $a>0$
+\[
+ \Prob(|S_n'|/b_n>a)\leq\frac{\sigma^2}{2a^2\log\log n}
+ \longrightarrow0.
+\]
+Ustalmy dowolną realizację pierwszej kopii z
+wybranego zbioru pełnej miary. Gdyby na niej
+$\limsup |S_n|/b_n>\sqrt2\sigma$, można by
+wybrać $d>0$ i rosnący ciąg indeksów $n_j$
+z $|S_{n_j}|/b_{n_j}>\sqrt2\sigma+d$.
+Na tym etapie indeksy są deterministyczne, bo
+pierwszą trajektorię już ustaliliśmy.
+Z powyższej zbieżności według prawdopodobieństwa
+możemy wybrać dalszy podciąg $n_{j_r}$ taki, że
+$\Prob(|S_{n_{j_r}}'|/b_{n_{j_r}}>2^{-r})\leq2^{-r}$.
+Pierwszy lemat Borela--Cantellego daje
+$S_{n_{j_r}}'/b_{n_{j_r}}\to0$ p.n. względem
+drugiej kopii. Dla prawie każdej tej kopii zachodzi
+również oszacowanie symetryzowane. Jednak nierówność
+trójkąta na dalszym podciągu daje
+\[
+ \limsup_r\frac{|S_{n_{j_r}}-S_{n_{j_r}}'|}{b_{n_{j_r}}}
+ \geq\sqrt2\sigma+d,
+\]
+sprzeczność. Zatem na każdej ustalonej trajektorii
+z pierwszego zbioru pełnej miary zachodzi żądana
+granica. Nie wybieraliśmy mierzalnie podciągów — do
+argumentu wystarcza dowolne ustalenie trajektorii.
+\end{proof}
+
+\begin{twierdzenie}[Prawo iterowanego logarytmu dla ograniczonych składników]
+\label{thm:rp1-19-lil-bounded}
+Niech $X_k$ będą niezależne i jednakowo rozłożone,
+$\E X_1=0$, $\Var(X_1)=\sigma^2>0$,
+oraz $|X_1|\leq B<\infty$ p.n. Wtedy
+\[
+ \limsup_n\frac{S_n}{b_n}=\sigma,qquad
+ \liminf_n\frac{S_n}{b_n}=-\sigma\quad\text{p.n.}
+\]
+\end{twierdzenie}
+\begin{proof}
+Dzieląc wszystkie zmienne przez $\sigma$, sprowadzamy
+dowód do przypadku $\sigma=1$.
+\emph{Górna granica.}
+Dla ustalonego parametru $t\in\R$ niech
+$M(t)=\E e^{tX_1}$. Z ograniczoności $X_1$ i
+rozwinięcia Taylora mamy
+$M(t)=1+t^2/2+O(|t|^3)$ przy $t\to0$:
+dla $|t|\leq1$ resztę rozwinięcia $e^{tX_1}$
+ogranicza $e^B B^3|t|^3/6$.
+Zatem $\log M(t)=t^2/2+o(t^2)$.
+Ponadto $\log M(t)\geq0$, ponieważ przez
+nierówność Jensena $M(t)\geq e^{t\E X_1}=1$.
+Dla każdego $\eta>0$ istnieje $t_0>0$ takie, że
+$\log M(t)\leq(1+\eta)t^2/2$ przy $|t|\leq t_0$.
+Proces $e^{tS_k}/M(t)^k$ jest nieujemnym martyngałem
+o średniej jeden (rozdział~\ref{ch:martyngaly}).
+Z nierówności maksymalnej Dooba zastosowanej do tego
+martyngału, dla $u>0$ i $0<t\leq t_0$,
+\[
+ \Prob(\max_{k\leq N}S_k\geq u)
+ \leq\exp(-tu+N\log M(t))
+ \leq\exp(-tu+N(1+\eta)t^2/2).
+\]
+Istotnie, przy osiągnięciu poziomu $u$ w chwili $k\leq N$
+wartość martyngału jest co najmniej
+$e^{tu-N\log M(t)}$ z nieujemności $\log M(t)$.
+Dla $u/(N(1+\eta))\leq t_0$ minimalizujemy wykładnik
+przy $t=u/(N(1+\eta))$, co daje granicę
+$\exp(-u^2/(2N(1+\eta)))$.
+Dla $-X_k$ działa to samo oszacowanie, po ewentualnym
+zmniejszeniu $t_0$ (można też od razu użyć symetrycznego
+zakresu $|t|\leq t_0$).
+Wybieramy $N_j=\lfloor q^j\rfloor$ i parametry
+$q>1,\eta>0$ dla danego $\epsilon>0$ tak, jak w
+dowodzie lematu~\ref{lem:rp1-19-lil-symmetric},
+czyli $(1+\epsilon)^2/(q(1+\eta))>1$.
+Dla $u=(1+\epsilon)b_{N_{j-1}}$ mamy
+$u/(N_j(1+\eta))\to0$, więc powyższe oszacowanie
+obowiązuje dla dużych $j$. Sumując oba ogony
+otrzymujemy
+\[
+ \Prob\left(\max_{k\leq N_j}|S_k|>(1+\epsilon)b_{N_{j-1}}\right)
+ \leq 2\exp\left(
+ -\frac{(1+\epsilon)^2N_{j-1}\log\log N_{j-1}}
+             {(1+\eta)N_j}\right).
+\]
+Prawa strona jest sumowalna w $j$ z tych samych
+jawnych granic $N_{j-1}/N_j\to1/q$ i
+$\log\log N_{j-1}=\log j+O(1)$.
+Pierwszy lemat Borela--Cantellego, monotoniczność
+$b_n$ i przeliczalny ciąg $\epsilon\downarrow0$
+dają $\limsup_n|S_n|/b_n\leq1$ p.n.
+
+\emph{Dolna granica.}
+Ustalmy $0<\epsilon<1$ i połóżmy $d=1-\epsilon/2$.
+Wybieramy teraz duże $q>1$ takie, że jednocześnie
+\[
+ \frac{d^2}{1-1/q}<1,qquad
+ \frac2{\sqrt q}<\epsilon/2 .
+\]
+Niech ponownie $N_j=\lfloor q^j\rfloor$, a
+$m_j=N_j-N_{j-1}>0$ dla dostatecznie dużych $j$.
+Rozważamy rozłączne bloki
+$U_j=S_{N_j}-S_{N_{j-1}}$, które są wzajemnie
+niezależne. Każdy ma rozkład sumy $m_j$ zmiennych
+$X_1$; z ograniczoności $\rho=\E|X_1|^3<\infty$.
+Dla
+$z_j=d b_{N_j}/\sqrt{m_j}$ twierdzenie
+\ref{thm:rp1-19-berry-esseen} daje
+\[
+ \Prob(U_j>d b_{N_j})
+ \geq 1-\Phi(z_j)-100\rho/\sqrt{m_j}.
+\]
+Mamy $m_j/N_j\to1-1/q$ i
+$\log\log N_j=\log j+O(1)$, więc
+$z_j\to\infty$, $z_j=O(\sqrt{\log j})$, oraz
+\[
+ \frac{z_j^2}{2\log j}\longrightarrow
+              \frac{d^2}{1-1/q}<1.
+\]
+Dla $z\geq1$ uzyskujemy dolne oszacowanie ogona
+normalnego przez całkę po krótkim przedziale:
+\[
+ 1-\Phi(z)\geq\int_z^{z+1/z}\gamma(v)\,\dd v
+ \geq\frac1{z\sqrt{2\pi}}e^{-(z+1/z)^2/2}
+ \geq\frac{e^{-3/2}}{\sqrt{2\pi}},
+             \frac{e^{-z^2/2}}{z}.
+\]
+Ostatni krok wykorzystuje
+$(z+1/z)^2/2=z^2/2+1+1/(2z^2)\leq z^2/2+3/2$.
+Wybieramy $\alpha\in(d^2/(1-1/q),1)$.
+Dla dostatecznie dużych $j$, $z_j^2/2\leq\alpha\log j$
+i $z_j\leq C\sqrt{\log j}$, zatem
+$1-\Phi(z_j)\geq C_1 j^{-\alpha}/\sqrt{\log j}$
+dla pewnego $C_1>0$. Błąd Berry'ego--Esseena
+$100\rho/\sqrt{m_j}$ zanika wykładniczo w $j$,
+więc dla dostatecznie dużych $j$ jest nie większy
+niż połowa tej dolnej granicy.
+Otrzymujemy rozbieżny szereg
+$\sum_j\Prob(U_j>d b_{N_j})$: szereg
+$\sum j^{-\alpha}/\sqrt{\log j}$ jest rozbieżny,
+bo dla $\alpha<\alpha'<1$ od pewnego indeksu
+$\sqrt{\log j}\leq j^{\alpha'-\alpha}$.
+Drugi lemat Borela--Cantellego dzięki niezależności
+bloków daje nieskończenie wiele takich przekroczeń p.n.
+
+Z udowodnionej górnej granicy mamy na zbiorze pełnej
+miary $|S_{N_{j-1}}|\leq2 b_{N_{j-1}}$ dla wszystkich
+dostatecznie dużych $j$. Ponieważ
+$b_{N_{j-1}}/b_{N_j}\to1/\sqrt q$, drugi wybór
+$q$ zapewnia $2 b_{N_{j-1}}/b_{N_j}<\epsilon/2$
+dla dużych $j$. W chwilach przekroczenia bloku
+\[
+ S_{N_j}=S_{N_{j-1}}+U_j>
+ -2b_{N_{j-1}}+d b_{N_j}>(1-\epsilon)b_{N_j}.
+\]
+Zatem $\limsup_n S_n/b_n\geq1-\epsilon$ p.n.
+Przechodzimy po przeliczalnym ciągu $\epsilon\downarrow0$.
+Wraz z górną granicą uzyskujemy $\limsup=1$.
+Stosując ten sam już wykazany wynik do $(-X_k)$
+otrzymujemy $\liminf=-1$. Powrót do pierwotnej
+skali przywraca czynnik $\sigma$.
+\end{proof}
+
+\begin{twierdzenie}[Prawo iterowanego logarytmu Hartmana--Wintnera]
+\label{thm:rp1-19-hartman-wintner}
+Niech $X_k$ będą niezależne i jednakowo rozłożone
+ze skończoną średnią $\mu$ i wariancją
+$\sigma^2\in(0,\infty)$. Wówczas
+\[
+ \limsup_{n\to\infty}\frac{S_n-n\mu}
+                   {\sqrt{2\sigma^2 n\log\log n}}=1,
+ \qquad
+ \liminf_{n\to\infty}\frac{S_n-n\mu}
+                   {\sqrt{2\sigma^2 n\log\log n}}=-1
+ \quad\text{p.n.}
+\]
+\end{twierdzenie}
+\begin{proof}
+Po zastąpieniu $X_k$ przez $X_k-\mu$ możemy przyjąć
+$\mu=0$. Dla całkowitego $A\geq1$ rozkładamy
+$X_k=U_k^{(A)}+V_k^{(A)}$, gdzie
+\[
+ \begin{aligned}
+ U_k^{(A)}&=X_k\chi_{\{|X_k|\leq A\}}
+                   -\E[X_k\chi_{\{|X_k|\leq A\}}],\\
+ V_k^{(A)}&=X_k\chi_{\{|X_k|> A\}}
+                   -\E[X_k\chi_{\{|X_k|> A\}}].
+ \end{aligned}
+\]
+Suma jest równa $X_k$, bo $\E X_k=0$.
+Każdy z ciągów $U^{(A)}$ i $V^{(A)}$ osobno składa
+się z niezależnych jednakowo rozłożonych zmiennych
+o średnich zero i skończonych drugich momentach.
+Nie wymagamy niezależności między tymi dwoma ciągami.
+Oznaczmy ich odchylenia standardowe przez
+$\sigma_A$ oraz $r_A$. Mamy
+\[
+ r_A^2\leq\E[X_1^2\chi_{\{|X_1|>A\}}]\longrightarrow0
+\]
+przez zbieżność zdominowaną z dominującą $X_1^2$.
+Ponadto $|\sigma_A-\sigma|\leq r_A$ z nierówności
+trójkąta dla normy $L^2$: obie zmienne $U_1^{(A)}$
+i $X_1$ są wycentrowane, a różnicą jest $V_1^{(A)}$.
+Zatem $\sigma_A\to\sigma$.
+
+Zmienne $U_k^{(A)}$ są ograniczone przez $2A$,
+więc twierdzenie~\ref{thm:rp1-19-lil-bounded} daje
+dla ich sum limsup równy $\sigma_A$ oraz liminf
+równy $-\sigma_A$ po podzieleniu przez $b_n$,
+także dla $\sigma_A=0$ (wtedy wszystkie te składniki
+są zerowe p.n.). Dla sum $V_k^{(A)}$ stosujemy
+lemat~\ref{lem:rp1-19-lil-coarse}, który nie wymaga
+ograniczoności i daje
+\[
+ \limsup_n \frac{|\sum_{k=1}^n V_k^{(A)}|}{b_n}
+ \leq\sqrt2,r_A\quad\text{p.n.}
+\]
+Ponieważ $A$ przebiega przeliczalny zbiór liczb
+całkowitych, wszystkie te nierówności zachodzą na
+jednym zbiorze pełnej miary. Na nim dla każdego
+ustalonego $A$ nierówności między granicami górnymi
+z rozkładu $S_n=\sum U_k^{(A)}+\sum V_k^{(A)}$
+dają
+\[
+ \sigma_A-\sqrt2\,r_A
+ \leq \limsup_n\frac{S_n}{b_n}
+ \leq\sigma_A+\sqrt2\,r_A.
+\]
+Dolna nierówność wynika na przykład z
+$\sum U_k^{(A)}/b_n\leq S_n/b_n+|\sum V_k^{(A)}|/b_n$
+i przejścia do granicy górnej; prawa strona jest
+skończona przez górne ograniczenie.
+Przechodząc z $A\to\infty$, otrzymujemy limsup
+równy $\sigma$. Ten sam dowód dla $-X_k$ daje
+liminf równy $-\sigma$. Dzieląc przez $\sigma$,
+otrzymujemy podane normalizacje.
+\end{proof}
+
+\begin{uwaga}[Zakres i źródło historyczne]
+Pełny wynik dla niezależnych zmiennych jednakowo
+rozłożonych ze skończoną wariancją jest klasycznym
+twierdzeniem P. Hartmana i A. Wintnera,
+\emph{On the Law of the Iterated Logarithm},
+American Journal of Mathematics 63 (1941), 169--176,
+\href{https://doi.org/10.2307/2371287}{DOI 10.2307/2371287}.
+Powyżej podaliśmy samodzielny dowód: symetryczne
+amplitudy i niezależne znaki, symetryzacja dająca
+uniwersalną stałą dla reszty, dowód ograniczonej
+wersji przez martyngały i nierówność Berry'ego--Esseena,
+oraz obcięcia w $L^2$. Nie używamy tu twierdzenia
+o osadzaniu Skorochoda ani silnej aproksymacji procesu
+Browna. Dla $\sigma^2=0$ mamy $X_k=\mu$ p.n.
+jednocześnie dla wszystkich $k$, więc wycentrowane
+sumy są zerowe; podana normalizacja z dzieleniem przez
+$\sigma$ dotyczy wyłącznie wariancji dodatniej.
+\end{uwaga}
+
+\begin{przyklad}[Dokładna skala błędu średniej]
+Dla założeń twierdzenia Hartmana--Wintnera i
+$\overline X_n=S_n/n$ mamy
+\[
+ \limsup_n
+ \sqrt{\frac{n}{2\log\log n}}\,
+       |\overline X_n-\mu|=\sigma\quad\text{p.n.}
+\]
+Wynika to z obu granic twierdzenia oraz
+$n/\sqrt{2n\log\log n}=\sqrt{n/(2\log\log n)}$.
+W szczególności ograniczenie błędu średniej przez
+$(1+\epsilon)\sigma\sqrt{2\log\log n/n}$
+zachodzi p.n. dla wszystkich dostatecznie dużych $n$,
+dla każdego ustalonego $\epsilon>0$, ale zastąpienie
+$1+\epsilon$ przez $1-\epsilon$ dla $0<\epsilon<1$
+jest fałszywe jako ostateczne ograniczenie.
+To dokładna skala trajektoriowa, ostrzejsza od
+prostego oszacowania $\sqrt{\log n/n}$ uzyskanego
+z nierówności Hoeffdinga w rozdziale
+\ref{ch:advancedlimits}, i nie wymaga ograniczonych
+składników.
+\end{przyklad}
