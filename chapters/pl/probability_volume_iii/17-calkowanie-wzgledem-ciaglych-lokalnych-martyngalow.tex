@@ -1,0 +1,1118 @@
+\chapter{Całkowanie względem ciągłych lokalnych martyngałów}
+\label{ch:continuous-local-martingale-integral}
+\providecommand{\atlasref}[2]{#2}
+
+\section{Od czasu Lebesgue'a do losowej miary energii}
+
+W rozdziale~\ref{ch:ito-construction} skonstruowaliśmy
+całkę Itô względem procesu Wienera. W tomie II
+udowodniliśmy już istnienie wariacji kwadratowej
+ciągłego lokalnego martyngału
+(\atlasref{P2-13::thm:general-bracket}{wariacja kwadratowa}),
+nierówność Kunity--Watanabego
+(\atlasref{P2-13::thm:kunita-watanabe}{kowariacja}),
+izometrię strategii elementarnych
+(\atlasref{P2-13::cor:elementary-bracket-isometry}{izometria})
+oraz twierdzenie o zmianie czasu
+(\atlasref{P2-13::thm:dambis-dubins-schwarz}{twierdzenie Dambisa--Dubinsa--Schwarza}).
+Teraz zamiast szczególnego całkownika Wienera
+konstruujemy całkę względem dowolnego ciągłego
+lokalnego martyngału; jej miara energii jest losowa.
+
+Pracujemy na przestrzeni probabilistycznej
+$(\Omega,\mathcal F,\Prob)$ z filtracją
+spełniającą warunki zwykłe i horyzontem $T>0$.
+Przez $\mathcal P$ oznaczamy przewidywalne $\sigma$-ciało
+na $\Omega\times(0,T]$. Całkowniki są rzeczywistymi
+ciągłymi lokalnymi martyngałami, chyba że podano
+inny wymiar. Odejmowanie wartości początkowej
+nie zmienia przyrostów ani nawiasów; dla uproszczenia
+przyjmujemy $M_0=0$.
+Zapis $\mathrm d[M]_s$ oznacza miarę Stieltjesa
+ciągłego niemalejącego procesu $[M]$ z zerową masą
+w chwili 0. Podobnie $\mathrm d[M,N]_s$ oznacza
+miarę ze znakiem indukowaną przez kowariację.
+Dla ciągłego lokalnego martyngału $[M]$ jest
+ciągły, adaptowany, a więc przewidywalny.
+Z jednoznaczności przewidywalnego nawiasu
+(\atlasref{P2-20::thm:rp2-20-predictable-bracket}{przewidywalny nawias})
+wynika $[M]=\langle M\rangle$ dla ciągłego $M$
+startującego od zera; analogicznie dla kowariacji.
+W tym rozdziale nie zakładamy globalnej izometrii
+dla całkowników skokowych; do nich wrócimy dalej.
+
+\begin{definicja}[Przestrzeń energii względem nawiasu]
+\label{def:rp3-17-energy}
+Jeżeli $M$ jest ciągłym lokalnym martyngałem, $M_0=0$,
+i $\E[M]_T<\infty$, definiujemy na $\mathcal P$
+skończoną miarę
+\[
+ \mu_M(D)=\E\int_{(0,T]}\ind{D}(\omega,s)\,\mathrm d[M]_s(\omega),
+ \qquad D\in\mathcal P.
+\]
+Niech $\mathcal L^2(M)=L^2(\mathcal P,\mu_M)$
+będzie rzeczywistą przestrzenią Hilberta
+przewidywalnych funkcji z identyfikacją
+względem $\mu_M$. Jej norma ma postać
+\[
+ \|H\|_{\mathcal L^2(M)}^2=
+ \E\int_{(0,T]}|H_s|^2\,\mathrm d[M]_s.
+\]
+Wersję dla lokalnej energii definiujemy przez wymaganie
+$\int_{(0,T]}|H_s|^2\,\mathrm d[M]_s<\infty$
+prawie na pewno, bez warunku na wartość oczekiwaną.
+\end{definicja}
+
+Miara $\mu_M$ jest prawidłowo zdefiniowana:
+miara Stieltjesa danej trajektorii ma mierzalne
+wartości na przedziałach $(a,b]$,
+bo są to przyrosty $[M]$.
+Klasa monotoniczna daje mierzalność wartości
+na zbiorach borelowskich, a następnie
+mierzalność całek dla łącznie mierzalnych funkcji
+na $\Omega\times(0,T]$. Przeliczalna addytywność
+$\mu_M$ wynika z twierdzenia o zbieżności monotonicznej,
+a jej masa wynosi $\E[M]_T$.
+Dla $M=W$ mamy $[W]_s=s$, więc $\mu_M$ jest
+ograniczeniem produktu $\Prob\otimes\lambda_1$
+do przewidywalnego $\sigma$-ciała.
+W ogólności całka może nie przypisywać energii
+dużym zbiorom o dodatniej mierze Lebesgue'a w czasie.
+Zatem utożsamianie reprezentantów względem
+produktu $\Prob\otimes\lambda_1$ byłoby w ogólności
+niepoprawne.
+
+\section{Konstrukcja izometryczna i lokalizacja}
+
+\begin{twierdzenie}[Całka względem ciągłego martyngału w przestrzeni energii]
+\label{thm:rp3-17-l2-integral}
+Niech $M$ będzie ciągłym lokalnym martyngałem, $M_0=0$,
+$\E[M]_T<\infty$. Istnieje jedyne liniowe
+odwzorowanie $H\mapsto H\cdot M$ z $\mathcal L^2(M)$
+do przestrzeni ciągłych kwadratowo całkowalnych
+martyngałów rozpoczynających się od zera,
+które dla elementarnego
+$H_s=\sum_{j=0}^{n-1}\xi_j\ind{(t_j,t_{j+1}]}(s)$,
+$\xi_j$ ograniczone i $\mathcal F_{t_j}$-mierzalne,
+ma postać
+\[
+ (H\cdot M)_t=\int_{(0,t]}H_s\,\dd M_s
+       =\sum_j\xi_j(M_{t\wedge t_{j+1}}-M_{t\wedge t_j})
+\]
+i jest ciągłe w normie $\E\sup_{t\le T}|\cdot|^2$.
+Zachodzą dla każdego $t\le T$
+\[
+ \E |(H\cdot M)_t|^2=\E\int_{(0,t]}H_s^2\,\mathrm d[M]_s,
+ \qquad
+ \E\sup_{t\le T}|(H\cdot M)_t|^2
+       \le4\|H\|_{\mathcal L^2(M)}^2.
+\]
+\end{twierdzenie}
+\begin{proof}
+Z kryterium
+\atlasref{P2-13::thm:bracket-l2-criterion}{kwadratowej całkowalności}
+proces $M$ jest martyngałem w $L^2$.
+Dla strategii elementarnej wzór sumy definiuje
+ciągły martyngał: po warunkowaniu względem
+przeszłości każda przyszła część przyrostu ma
+średnią zero, a współczynnik znany w lewym
+końcu jest ograniczony. Izometria dla strategii
+elementarnych z P2-13 (odsyłacz powyżej)
+pozwala dokładnie obliczyć drugi moment.
+Rozdrabniamy podział o $t$ dla tezy w dowolnej
+chwili. Nierówność maksymalna Dooba
+(\atlasref{P2-12::thm:doob-cont}{nierówność Dooba})
+daje drugie oszacowanie, również dla różnic
+dowolnych dwóch strategii elementarnych.
+
+Wyjaśniamy gęstość. Prostokąty
+$A\times(s,t]$, $A\in\mathcal F_s$,
+tworzą $\pi$-układ generujący $\mathcal P$.
+Na skończonej przestrzeni miary $\mu_M$
+każde zdarzenie przewidywalne można przybliżyć
+w mierze elementami algebry generowanej przez
+prostokąty: klasa zdarzeń przybliżalnych
+jest zamknięta na dopełnienia i przeliczalne
+sumy (obcinamy sumę do skończonej liczby zbiorów).
+Wobec tego kombinacje liniowe ich wskaźników
+są gęste w $L^2(\mu_M)$ przez aproksymację prostą
+i obcinanie wartości. Każda kombinacja
+może być zapisana w postaci elementarnej po
+wspólnym rozdrobnieniu czasów (współczynniki
+dla komórki są mierzalne w jej lewym końcu).
+Zatem dla każdego $H$ istnieją elementarne $H_n$
+z $\|H_n-H\|_{\mathcal L^2(M)}\to0$.
+
+Izometria i Doob pokazują, że ciąg $H_n\cdot M$
+jest Cauchy'ego w normie kwadratowej średniej
+supremum. Wybieramy rosnący podciąg $n_j$
+z
+$\E\sup_{t\le T}|((H_{n_{j+1}}-H_{n_j})\cdot M)_t|^2
+\le2^{-4j}$, gdzie zapis oznacza supremum
+procesu różnicy całek.
+Nierówność Czebyszewa i Borel--Cantelli
+dają prawie na pewno sumowalność norm różnic
+(od pewnego miejsca są nie większe niż $2^{-j}$).
+Otrzymujemy zatem jednostajną granicę ciągłych
+trajektorii, adaptowaną po zmianie na zbiorze
+zerowym należącym do $\mathcal F_0$.
+Fatou i poprzednie oszacowanie dają
+\[
+ \E\sup_{t\le T}|(H_n\cdot M)_t-(H\cdot M)_t|^2
+     \le4\|H_n-H\|_{\mathcal L^2(M)}^2.
+\]
+Zatem cały ciąg zbiega w tej normie i granica
+nie zależy od przybliżenia (stosujemy to samo
+oszacowanie do dwóch przybliżeń).
+Zbieżność w $L^2$ w każdej chwili przenosi
+warunkową własność martyngału oraz izometrię.
+Liniowość wynika z liniowości sum elementarnych.
+Wszystkie równości procesów rozumiemy
+z dokładnością do nierozróżnialności.
+\end{proof}
+
+\begin{lemat}[Zatrzymanie całki]
+\label{lem:rp3-17-stop}
+Dla $H\in\mathcal L^2(M)$ i czasu zatrzymania
+$\tau\le T$ mamy
+\[
+ (H\cdot M)^\tau_t
+ =(H\ind{\{s\le\tau\}}\cdot M)_t
+ =(H\cdot M^\tau)_t .
+\]
+Ostatnią całkę rozumiemy względem
+$\mu_{M^\tau}$, w której $H$ jest kwadratowo
+całkowalna.
+\end{lemat}
+\begin{proof}
+Dla elementarnego $H$ oraz $\tau$
+przyjmującego skończenie wiele wartości
+rozdrabniamy podział o te wartości.
+Wskaźnik $\ind{\{s\le\tau\}}$
+na komórce $(u,v]$ jest wówczas równy
+$\ind{\{\tau>u\}}$, który jest
+$\mathcal F_u$-mierzalny.
+Wzór sumy daje obie identyczności.
+Dla ogólnego $H\in\mathcal L^2(M)$
+stosujemy izometrię i Dooba: obcięcie
+nie zwiększa błędu energii, a z
+\atlasref{P2-13::thm:stopped-bracket}{nawiasu procesu zatrzymanego}
+wynika $[M^\tau]_t=[M]_{t\wedge\tau}$,
+więc normy błędu dla $M^\tau$ nie są większe.
+Przechodzimy w normie supremum, również
+dla zatrzymanej lewej strony.
+
+Dla dowolnego $\tau$ wybieramy zaokrąglenia w górę
+$\tau_n\downarrow\tau$ na deterministycznych siatkach
+w $[0,T]$. Wskaźniki $\ind{\{s\le\tau_n\}}$
+zbiegają punktowo do $\ind{\{s\le\tau\}}$
+i są przewidywalne. Dominacja przez $H_s^2$
+w $\mu_M$ daje zbieżność w normie energii.
+Lewa strona zbiega jednostajnie p.n. przez
+ciągłość i jednostajną ciągłość trajektorii.
+To dowodzi pierwszej identyczności.
+Dla drugiej, już dla prostego $H$ wzór sumy
+dla $M^\tau$ jest dokładnie zatrzymaniem
+sumy dla $M$; dla ogólnego $H$ przechodzimy
+przez wspólne przybliżenia w obu normach
+jak powyżej.
+\end{proof}
+
+\begin{twierdzenie}[Lokalna całka względem ciągłego lokalnego martyngału]
+\label{thm:rp3-17-local}
+Niech $M$ będzie ciągłym lokalnym martyngałem z $M_0=0$,
+a $H$ przewidywalna i
+$E_T(H)=\int_{(0,T]} H_s^2\,\mathrm d[M]_s<\infty$
+prawie na pewno.
+Istnieje jedyny ciągły lokalny martyngał
+$H\cdot M$ z wartością początkową zero,
+zgodny z całką $L^2$ po lokalizacji. Jest
+liniowy w funkcji podcałkowej i nie zależy
+od reprezentanta na trajektoryjnych zbiorach
+zerowej miary $\mathrm d[M]$. Zachodzą własność
+zatrzymywania i
+\[
+ [H\cdot M]_t=\int_{(0,t]}H_s^2\,\mathrm d[M]_s .
+\]
+Dla dwóch całkowników $M,N$ oraz odpowiednich
+lokalnie całkowalnych $H,K$ zachodzi
+\[
+ [H\cdot M,K\cdot N]_t
+    =\int_{(0,t]}H_sK_s\,\mathrm d[M,N]_s.
+\tag{17.1}\label{eq:rp3-17-cross}
+\]
+\end{twierdzenie}
+\begin{proof}
+Piszemy $A_t=[M]_t$, $E_t(H)=\int_{(0,t]}H_s^2\,
+\mathrm dA_s$. Procesy te są ciągłe, adaptowane,
+niemalejące i skończone p.n. (adaptacja całki
+wynika przez klasę monotoniczną od prostokątów
+przewidywalnych, a ciągłość przez brak atomów
+w mierze $\mathrm dA$).
+Niech $\tau_n=\inf\{t:A_t+E_t(H)>n\}\wedge T$,
+z konwencją pustego kresu dolnego $\infty$.
+$[M^{\tau_n}]_T=A_{\tau_n}\le n$; kryterium
+kwadratowej całkowalności daje martyngał $M^{\tau_n}$
+w $L^2$, a $\E\int_{(0,T]}H_s^2\,
+\mathrm d[M^{\tau_n}]_s\le n$.
+Twierdzenie~\ref{thm:rp3-17-l2-integral}
+definiuje $H\cdot M^{\tau_n}$.
+Lemat~\ref{lem:rp3-17-stop} pokazuje zgodność
+tych całek po zatrzymaniu na mniejszych poziomach.
+Na jednym zdarzeniu pełnej miary od pewnego
+$n$ mamy $\tau_n=T$, więc całki sklejają się
+w jeden ciągły adaptowany proces, którego
+zatrzymania są w $L^2$.
+Dwie lokalizacje porównujemy po wspólnych
+stopach (minimum odpowiednich stopów);
+to daje jednoznaczność i własność zatrzymania.
+Przy skończonej ścieżkowej energii różnicy
+równej zero p.n. izometria po tych stopach
+daje zerową całkę. Liniowość otrzymujemy
+na wspólnych poziomach energii.
+
+Udowodnimy wzór na nawias mieszany, który
+z $K=H, N=M$ daje również wzór na kwadrat.
+Dla elementarnych $H,K$ i kwadratowo całkowalnych
+$M,N$ rozdrabniamy podział. Na pojedynczej
+komórce $(t_j,t_{j+1}]$ przyrosty całek to
+$\xi_j(M_v-M_u)$ i $\eta_j(N_v-N_u)$
+dla $t_j\le u<v\le t_{j+1}$.
+Rozwinięcie iloczynu i warunkowanie względem
+$\mathcal F_u$ zeruje wyrazy mieszane z jednym
+przyrostem. Warunkowa kowariancja przyrostów
+(\atlasref{P2-13::cor:conditional-cross-bracket}{warunkowa kowariancja})
+daje dla ostatniego wyrazu
+$\xi_j\eta_j\E([M,N]_v-[M,N]_u\mid\mathcal F_u)$.
+Jest to dokładnie warunkowa średnia przyrostu
+$\int_{(u,v]}H_sK_s\,\mathrm d[M,N]_s$ na tym odcinku.
+Przez wieżę wzdłuż kolejnych komórek proces
+$((H\cdot M)_t(K\cdot N)_t-\int_{(0,t]}H_sK_s\,\mathrm d[M,N]_s)_{0\le t\le T}$
+jest martyngałem.
+
+Dla $H\in\mathcal L^2(M)$, $K\in\mathcal L^2(N)$
+wybieramy elementarne $H_n,K_n$ zbieżne
+w odpowiednich normach. W każdej chwili
+iloczyny całek zbiegają w $L^1$ przez
+Cauchy'ego--Schwarza i izometrię.
+Nierówność Kunity--Watanabego po trajektorii
+oraz Cauchy'ego--Schwarza w wartości oczekiwanej dają
+\[
+\begin{aligned}
+ &\E\int_{(0,T]}|H_nK_n-HK|\,\mathrm d|[M,N]|_s\\
+ &\le\|H_n-H\|_{\mathcal L^2(M)}\|K_n\|_{\mathcal L^2(N)}
+   +\|H\|_{\mathcal L^2(M)}\|K_n-K\|_{\mathcal L^2(N)}
+ \longrightarrow0 .
+\end{aligned}
+\]
+Zatem warunkowa własność martyngału przechodzi
+do granicy $L^1$. Proces całkowy względem
+$[M,N]$ jest ciągły i ma skończoną wariację,
+więc jednoznaczność kowariacji
+(\atlasref{P2-13::thm:cross-bracket}{kowariacja z polaryzacji})
+identyfikuje go z $[H\cdot M,K\cdot N]$.
+Dla lokalnie całkowalnych $H,K$ zatrzymujemy
+jednocześnie oba nawiasy i obie energie;
+wzór zatrzymania pozwala zastosować poprzednią
+część, a usunięcie zatrzymań daje
+\eqref{eq:rp3-17-cross}. W szczególności
+lokalna, skończona całka kwadratowa jest
+właśnie nawiasem całki.
+\end{proof}
+
+\begin{wniosek}[Test zbieżności i łączność całkowania]
+\label{cor:rp3-17-ucp-assoc}
+Niech $H_n,H$ należą do klasy lokalnej z poprzedniego
+twierdzenia. Wtedy
+\[
+ H_n\cdot M\longrightarrow H\cdot M\text{ w ucp}
+ \quad\Longleftrightarrow\quad
+ \int_{(0,T]}(H_n(s)-H_s)^2\,\mathrm d[M]_s
+       \xrightarrow{\Prob}0
+\]
+na ustalonym horyzoncie $T$.
+Jeżeli $L=H\cdot M$, a przewidywalna $K$ spełnia
+$\int_{(0,T]}K_s^2\,\mathrm d[L]_s<\infty$ p.n.,
+to $(KH)\cdot M$ istnieje lokalnie i
+$K\cdot(H\cdot M)=(KH)\cdot M$.
+\end{wniosek}
+\begin{proof}
+Z liniowości i wzoru na nawias różnicy
+$[(H_n-H)\cdot M]_T=\int_{(0,T]}(H_n(s)-H_s)^2
+\,\mathrm d[M]_s$.
+Przywołujemy dokładnie dwukierunkowe kryterium
+UCP i nawiasu ciągłego lokalnego martyngału
+(\atlasref{P2-13::thm:rp2-13-bracket-ucp}{test nawiasowy UCP}).
+Daje ono tezę zbieżności.
+Dla łączności wzór na nawias pokazuje
+$\int_{(0,T]}K_s^2\,\mathrm d[L]_s=
+\int_{(0,T]}(K_sH_s)^2\,\mathrm d[M]_s$,
+więc prawa całka jest dobrze określona.
+Dla elementarnego $K$ wystarczy pokazać
+$\xi\int_{(u,v]}H_s\,\dd M_s=
+\int_{(u,v]}\xi H_s\,\dd M_s$
+dla ograniczonego $\mathcal F_u$-mierzalnego $\xi$.
+Wynika to z sum elementarnych przy wspólnym
+rozdrobnieniu oraz zatrzymania i aproksymacji
+w normie lokalnej energii (mnożenie przez
+ograniczoną $\xi$ nie zwiększa jej o więcej
+niż kwadrat ograniczenia). Sumujemy po komórkach.
+Dla ogólnego $K$ lokalizujemy $[L]$ i energię $K$
+względem $[L]$; w $L^2(\mu_L)$ wybieramy
+elementarne $K_n$. Kwadratowy błąd energii
+$(K_n-K)H$ względem $M$ jest dokładnie równy
+błędowi $K_n-K$ względem $L$ przez wzór na nawias.
+Z testu UCP obie całki przechodzą do granicy,
+następnie usuwamy zatrzymania.
+\end{proof}
+
+\section{Całki wektorowe i macierzowa energia}
+
+Dla wektora $M=(M^1,\ldots,M^d)$ ciągłych
+lokalnych martyngałów z wartością początkową zero
+piszemy $C_t=([M^i,M^j]_t)_{i,j=1}^d$
+i $A_t=\operatorname{tr} C_t$.
+Przyrosty $C$ są dodatnio półokreślone
+z twierdzenia Kunity--Watanabego w tomie II.
+Na każdej trajektorii macierzowa miara
+$\mathrm dC$ jest dodatnio półokreślona:
+dla każdego ustalonego $v\in\Q^d$ miara
+$v^{\mathsf T}\mathrm dC v$ jest miarą dodatnią,
+a gęstość wymiernych rozszerza to na $v\in\R^d$.
+Każdy wpis signed measure jest bezwzględnie
+ciągły względem $\mathrm dA$:
+gdy $A(B)=0$, dodatnia półokreśloność macierzy
+$C(B)$ i zerowy ślad wymuszają $C(B)=0$.
+Dla danej trajektorii Radon--Nikodym daje
+symetryczną macierz $c(s)$ z
+$\mathrm dC(s)=c(s)\,\mathrm dA(s)$,
+$c(s)\ge0$, $\operatorname{tr}c(s)=1$
+dla $\mathrm dA$-prawie każdego $s$
+(jeśli $A$ zerowe, wybór nie ma znaczenia).
+Dodatniość znów sprawdzamy na przeliczalnych
+wymiernych wektorach, a ślad przez sumę po przekątnej.
+Nie wymaga to wspólnego przewidywalnego wyboru
+gęstości: macierzowa energia poniżej jest
+określona bezpośrednio przez losowe miary $C_{ij}$.
+
+Dla przewidywalnego wiersza $H=(H_1,\ldots,H_d)$
+definiujemy nieujemną energię
+$\mathcal E_t(H)=\int_{(0,t]}H_s\,\mathrm dC_s\,H_s^{\mathsf T}$.
+Dla ograniczonego $H$ jest to suma
+całek $H_iH_j$ względem miar ze znakiem.
+Dla ogólnego skończenie wartościowego $H$
+obcinamy cały wektor na zbiorach $\{\|H_s\|\le n\}$.
+Energia tych obcięć jest niemalejąca,
+jak wynika z trajektoryjnej gęstości PSD;
+definiujemy pełną energię jako granicę.
+Mierzalność i adaptacja wynikają dla ograniczonych
+funkcji przez miary losowe, a ogólnie przez granice.
+Gdy energia jest skończona, proces energii
+jest ciągły (miara energii jest bezatomowa,
+bo jest bezwzględnie ciągła względem $\mathrm dA$).
+
+\begin{twierdzenie}[Ogólna całka wektorowa]
+\label{thm:rp3-17-vector}
+Niech $M$ i $C,A$ będą jak powyżej.
+Jeśli przewidywalna macierz $H$ o rozmiarze
+$k\times d$ spełnia ścieżkowo
+\[
+ \int_{(0,T]}\operatorname{tr}(H_s\,\mathrm dC_s
+                                     H_s^{\mathsf T})<\infty,
+\]
+to istnieje $k$-wymiarowy ciągły lokalny martyngał
+$H\cdot M$ określony jako lokalna granica
+całek elementarnych w normie energii.
+Dla elementarnej macierzy na siatce
+$(H\cdot M)_t=\sum_jH_j(M_{t\wedge t_{j+1}}-M_{t\wedge t_j})$.
+Macierz nawiasów jest równa
+\[
+ [H\cdot M]_t^{\mathrm{mat}}
+       =\int_{(0,t]} H_s\,\mathrm dC_s\,H_s^{\mathsf T}.
+\tag{17.2}\label{eq:rp3-17-matrix-bracket}
+\]
+Nie wymagamy oddzielnej całkowalności każdej
+współrzędnej $H_{ij}$ względem $[M^j]$;
+wspólna energia może być skończona dzięki
+kowariancjom.
+\end{twierdzenie}
+\begin{proof}
+Wystarczy rozważyć jeden wiersz; kilka wierszy
+składamy współrzędnymi, a nawiasy mieszane
+otrzymamy przez polaryzację.
+Załóżmy najpierw $\E A_T<\infty$ i
+$\E\mathcal E_T(H)<\infty$.
+Dla ograniczonych elementarnych wierszy
+izometria mieszana z P2-13 daje
+\[
+ \E| (H\cdot M)_T|^2=\E\sum_j
+             H_j(C_{t_{j+1}}-C_{t_j})H_j^{\mathsf T}
+              =\E\mathcal E_T(H).
+\]
+Martyngałowość wynika z sumy całek
+skalarnych elementarnych. Doob daje
+oszacowanie normy supremum przez czterokrotność
+oczekiwanej energii.
+
+Dla wierszy ograniczonych używamy skończonej
+miary $D\mapsto\E\int_{(0,T]}\ind D\,\mathrm dA_s$
+na przewidywalnym $\sigma$-ciele.
+Przybliżamy współrzędne w jej przestrzeni $L^2$
+przez strategie elementarne i wspólne rozdrobnienie.
+Ponieważ $c(s)\ge0$ i $\operatorname{tr}c(s)=1$,
+zachodzi $v c(s)v^{\mathsf T}\le\|v\|^2$.
+Zatem błąd macierzowej energii jest co najwyżej
+błędem tej skalarnej normy produktowej.
+Dla nieograniczonego $H$ najpierw
+bierzemy obcięcia całego wiersza
+$H^{(n)}=H\ind{\{\|H\|\le n\}}$.
+Z definicji energii i zbieżności monotonicznej
+$\E\mathcal E_T(H-H^{(n)})\to0$,
+bo jest to energia na malejących zbiorach
+$\{\|H\|>n\}$. Dobierając przybliżenia
+elementarne każdego $H^{(n)}$ z błędem
+energii co najwyżej $1/n$, dostajemy jeden ciąg
+zbiegający energetycznie do $H$:
+nierówność trójkąta dla pierwiastka energii
+wynika z macierzowej nieujemności, równoważnie
+z normy $Hc^{1/2}$ w ważonej całce.
+Izometria i Doob dają konstrukcję $L^2$
+normy supremum, jedną ciągłą granicę
+i jednoznaczność dokładnie jak w
+Twierdzeniu~\ref{thm:rp3-17-l2-integral}.
+
+Dla dwóch ograniczonych elementarnych wierszy
+$F,G$ kowariacja z \eqref{eq:rp3-17-cross}
+i dwuliniowości nawiasu daje
+$\int_{(0,t]}F_s\,\mathrm dC_s\,G_s^{\mathsf T}$.
+Dla przybliżeń energetycznych przejście
+jest dozwolone w $L^1$: po trajektorii
+nierówność Cauchy'ego--Schwarza dla macierzy
+$c$ daje
+\[
+ \int_{(0,T]}|F_sc(s)G_s^{\mathsf T}|\,\mathrm dA_s
+ \le\mathcal E_T(F)^{1/2}\mathcal E_T(G)^{1/2},
+\]
+następnie stosujemy ją do błędów i bierzemy
+wartość oczekiwaną, z Cauchy'ego--Schwarza.
+Martyngałowa identyczność iloczynu minus ta
+całka przechodzi w $L^1$, a jednoznaczność
+kowariacji daje wzór dla pełnej energii.
+Polaryzacja wierszy daje wszystkie wpisy macierzy.
+
+W przypadku lokalnym zatrzymujemy $A$
+i sumę energii wierszy w chwili osiągnięcia
+poziomu $n$, z obcięciem w $T$.
+Skończoność ścieżkowa i ciągłość dają
+skończone oczekiwane energie stopów i
+od pewnego poziomu stop jest równy $T$.
+Własność zatrzymania całki wektorowej
+wynika dla elementarnych ze wzoru sumy,
+a dla ogólnych z tej samej aproksymacji
+i przybliżeń stopu jak w Lemacie~\ref{lem:rp3-17-stop}.
+Zatem sklejając zatrzymane całki otrzymujemy
+jednoznaczną lokalną granicę oraz
+\eqref{eq:rp3-17-matrix-bracket}.
+\end{proof}
+
+\begin{wniosek}[Macierzowa łączność i mieszane nawiasy]
+\label{cor:rp3-17-vector-assoc}
+Niech $L=H\cdot M$ będzie $k$-wymiarową całką z
+Twierdzenia~\ref{thm:rp3-17-vector}.
+Dla przewidywalnej macierzy $K$ rozmiaru $l\times k$
+o skończonej ścieżkowej energii względem
+macierzy nawiasów $L$ istnieje całka z macierzy $KH$
+względem $M$ i
+$K\cdot L=(KH)\cdot M$.
+Wzory na mieszane nawiasy dla dwóch różnych
+wektorowych całkowników otrzymujemy, stosując
+\eqref{eq:rp3-17-matrix-bracket} do połączonego
+wektora obu martyngałów.
+\end{wniosek}
+\begin{proof}
+Z macierzowego wzoru na nawias i mnożenia
+macierzy wynika identyczność ścieżkowych energii
+\[
+ \int_{(0,T]}\operatorname{tr}
+        (K_s\,\mathrm d[L]_s^{\mathrm{mat}}K_s^{\mathsf T})
+ =\int_{(0,T]}\operatorname{tr}
+        (K_sH_s\,\mathrm dC_s\,H_s^{\mathsf T}K_s^{\mathsf T}).
+\]
+Najpierw dotyczy ograniczonej $K$ (przez
+skończone sumy wpisów macierzy miar),
+a potem obcięć całego wektora lub macierzy;
+obie strony przechodzą przez zbieżność
+monotoniczną nieujemnych energii.
+Dla elementarnej $K$ łączność wynika z
+wyciągania ograniczonej macierzy mierzalnej
+przed przyrostem, dokładnie jak w
+Wniosku~\ref{cor:rp3-17-ucp-assoc}:
+najpierw dla elementarnej $H$, następnie
+przez lokalną aproksymację macierzowej energii.
+Dla ogólnego $K$ stosujemy aproksymację
+energetyczną z Twierdzenia~\ref{thm:rp3-17-vector}
+po zatrzymaniach śladu nawiasów obu
+całkowników i energii. Wobec podanej
+identyczności błąd energii po obu stronach
+jest ten sam, a izometria i Doob (względnie
+lokalny test UCP współrzędnymi) przenoszą
+równość na całki graniczne.
+Dla mieszanych nawiasów do połączonej
+macierzy całkowników dołączamy dwa wiersze
+z zerami w odpowiednich blokach, a
+\eqref{eq:rp3-17-matrix-bracket} daje żądaną
+kowariancję jako wpis pozadiagonalny.
+\end{proof}
+
+\begin{przyklad}[Kowariacja może skasować energię]
+Niech $M^1=M^2=W$ i
+$H_s=(s^{-1/2},-s^{-1/2})$ dla $0<s\le T$.
+Macierz $\mathrm dC_s$ ma wszystkie cztery wpisy
+równe $\mathrm d\lambda_1(s)$.
+Energia wiersza jest dokładnie zerowa,
+gdyż $H_s(1,1)^{\mathsf T}=0$.
+Obcięte całki wektorowe są niezależnie od progu
+zerowe, zatem $H\cdot M=0$.
+Tymczasem $\int_0^T s^{-1}\,\mathrm d\lambda_1(s)
+=\infty$, więc żadnej z dwóch składowych
+nie można definiować oddzielnie przez lokalną
+całkę Wienera z tym współczynnikiem na $[0,T]$.
+Nie jest to formalne odejmowanie dwóch
+nieistniejących całek: całka wektorowa
+została skonstruowana w normie wspólnej energii.
+\end{przyklad}
+
+\section{Wzór Itô dla ogólnej ciągłej części martyngałowej}
+
+\begin{twierdzenie}[Itô dla ciągłych półmartyngałów]
+\label{thm:rp3-17-cont-ito}
+Niech
+$X_t=X_0+A_t+M_t$ będzie $d$-wymiarowym
+ciągłym procesem adaptowanym, gdzie $A_0=M_0=0$,
+$A$ ma skończoną wariację na $[0,T]$, a $M$
+jest ciągłym lokalnym martyngałem.
+Jeśli $f\in C^{1,2}([0,T]\times\R^d)$, to
+prawie na pewno jednocześnie dla wszystkich $t$
+\[
+\begin{split}
+ f(t,X_t)-f(0,X_0)
+ ={}&\int_0^t f_t(s,X_s)\,\mathrm d\lambda_1(s)
+ +\sum_i\int_{(0,t]}\partial_i f(s,X_s)\,\mathrm dA_s^i\\
+ &+\int_{(0,t]}\nabla f(s,X_s)\,\dd M_s
+ +\tfrac12\sum_{i,j}\int_{(0,t]}
+          \partial_{ij}f(s,X_s)\,\mathrm d[M^i,M^j]_s .
+\end{split}
+\]
+W części martyngałowej stosujemy całkę macierzową
+z jednym wierszem gradientu; pozostałe
+całki są zwykłymi całkami czasu lub Stieltjesa.
+\end{twierdzenie}
+\begin{proof}
+Lokalizacja na trajektoriach zapewnia
+skończoność wszystkich całek: obraz $X$
+na $[0,T]$ jest zwarty, pochodne $f$ są ograniczone
+na odpowiednim zwartym prostokącie, a wariacje
+$A$ i ślad macierzy nawiasów są skończone p.n.
+Aproksymujemy przez deterministyczne podziały
+$0=t_0<\cdots<t_n=t$ o średnicy dążącej do zera.
+Dla każdego przyrostu rozdzielamy czas i przestrzeń:
+\[
+\begin{split}
+ f(t_{j+1},X_{t_{j+1}})-f(t_j,X_{t_j})
+ ={}&f(t_{j+1},X_{t_{j+1}})-f(t_j,X_{t_{j+1}})\\
+ &+f(t_j,X_{t_{j+1}})-f(t_j,X_{t_j}).
+\end{split}
+\]
+Pierwszy wyraz jest całką z $f_t(r,X_{t_{j+1}})$
+po $[t_j,t_{j+1}]$; przez jednostajną
+ciągłość na obrazie trajektorii suma zbiega
+do całki z $f_t(s,X_s)$.
+Rozwijając drugi wyraz Taylorem drugiego rzędu
+w $X_{t_j}$, dostajemy sumy pierwszego i
+drugiego rzędu oraz resztę
+ograniczoną przez $\varepsilon_\pi\sum_j\|\Delta_jX\|^2$,
+gdzie $\varepsilon_\pi\to0$ p.n. z jednostajnej
+ciągłości Hessianu na zwartym zbiorze zawierającym
+trajektorię i wszystkie odcinki między kolejnymi
+wartościami. Sumy kwadratów przyrostów
+są ograniczone w prawdopodobieństwie:
+dla $M$ z P2-13, dla $A$ z
+$\sum_j\|\Delta_j A\|^2\le
+\max_j\|\Delta_j A\|\operatorname{Var}_{[0,T]}(A)\to0$.
+Cauchy'ego--Schwarza daje też zanik
+wyrazów mieszanych $A,M$ w drugim rzędzie.
+Zatem reszta Taylora dąży do zera w
+prawdopodobieństwie.
+
+Sumy pierwszego rzędu dla $A$ zbiegają
+trajektoryjnie, bo schodkowy gradient
+z lewych końców zbiega jednostajnie do
+$\nabla f(s,X_s)$ i miary wariacji są skończone.
+Dla części $M$ błąd energii przybliżenia
+gradientu jest nie większy od błędu jednostajnego
+do kwadratu razy $[M]^{\mathrm{tr}}_T$,
+gdzie $[M]^{\mathrm{tr}}=\sum_i[M^i]$.
+Dąży więc do zera p.n.
+Z \eqref{eq:rp3-17-matrix-bracket} i
+testu nawiasowego UCP sumy całek zbiegają
+do właściwej całki martyngałowej.
+
+Dla sum drugiego rzędu w części martyngałowej
+wystarcza następująca konsekwencja P2-13:
+jeśli $Z$ jest ciągłym adaptowanym procesem,
+to
+\[
+ \sum_j Z_{t_j}(M^i_{t_{j+1}}-M^i_{t_j})
+                 (M^l_{t_{j+1}}-M^l_{t_j})
+ \xrightarrow{\Prob}
+ \int_{(0,t]} Z_s\,\mathrm d[M^i,M^l]_s.
+\]
+Uzasadnienie: najpierw aproksymujemy $Z$ przez
+lewostronne schodki na ustalonym grubszym
+podziale. Rozdrabniamy dokładny podział o
+punkty grubszego; różnica sum przy tych
+skończenie wielu komórkach granicznych
+dąży do zera p.n. przez ciągłość masy
+przyrostów i ograniczoność $Z$ na trajektorii.
+Dla ustalonej funkcji schodkowej używamy
+zbieżności sum kowariancji z P2-13, mnożąc
+przez skończenie wiele skończonych losowych
+współczynników. Błąd na ogólnej trajektorii
+jest ograniczony przez normę supremum
+różnicy funkcji razy
+$\tfrac12\sum_j((\Delta_jM^i)^2+(\Delta_jM^l)^2)$,
+rodzinę ciasną, a błąd całki Stieltjesa przez
+tę samą normę razy całkowitą wariację
+$[M^i,M^l]$, skończoną z Kunity--Watanabego.
+Najpierw wybieramy drobny gruby podział,
+potem przechodzimy z dokładnym podziałem.
+Biorąc $Z_s=\partial_{il}f(s,X_s)$ uzyskujemy
+człon drugiego rzędu.
+
+Zgodność w każdej ustalonej chwili wynika
+z jednoznaczności granic w prawdopodobieństwie
+(sumy po lewej teleskopują do różnicy funkcji).
+Wszystkie składniki mają ciągłe trajektorie,
+więc równość w przeliczalnym gęstym zbiorze
+chwil wraz z $T$ daje równość jednoczesną.
+\end{proof}
+
+\section{Nierówności Burkholdera--Davisa--Gundy'ego}
+
+\begin{twierdzenie}[Nierówności BDG dla ciągłych lokalnych martyngałów]
+\label{thm:rp3-17-bdg}
+Niech $p>0$, $M$ będzie ciągłym lokalnym martyngałem
+o wartościach w $\R^d$, $M_0=0$, a $T<\infty$.
+Niech
+$X=\sup_{t\le T}\|M_t\|$,
+$Y=(\sum_i[M^i]_T)^{1/2}$.
+Istnieją stałe $0<c_p\le C_p<\infty$ zależne
+wyłącznie od $p$, takie że
+\[
+ c_p\E Y^p\le\E X^p\le C_p\E Y^p .
+\]
+Wartości oczekiwane mogą być nieskończone.
+Stałe nie zależą od wymiaru, ponieważ korzystamy
+z normy euklidesowej i śladu macierzy nawiasów.
+\end{twierdzenie}
+\begin{proof}
+Piszemy $A_t=\sum_i[M^i]_t$. Udowodnimy
+dwie nierówności ogonowe typu good-$\lambda$ (z kontrolą
+zdarzenia, na którym jedna zmienna jest duża,
+a druga mała).
+Dla $\beta>1$, $0<\delta<1$ i $\ell>0$ mamy
+\[
+ \Prob(X>\beta\ell,\,Y\le\delta\ell)
+ \le \frac{4\delta^2}{(\beta-1)^2}
+       \Prob(X\ge\ell).
+ \tag{17.3}\label{eq:rp3-17-good-lambda1}
+\]
+Istotnie niech $\tau$ będzie pierwszą chwilą,
+w której $\|M\|\ge\ell$, obciętą w $T$.
+Po $\tau$ zatrzymujemy proces różnicy, gdy
+$A_t-A_\tau$ przekroczy $\delta^2\ell^2$,
+lub w $T$ (oznaczmy stop przez $\sigma$).
+Wektor $L_t=M_{t\wedge\sigma}-M_{t\wedge\tau}$
+jest ciągłym lokalnym martyngałem z zerowym startem.
+Jego ślad nawiasów nie przekracza
+$\delta^2\ell^2\ind{\{X\ge\ell\}}$ na $[0,T]$,
+gdyż jeśli $\tau=T$, różnica jest zerowa.
+Kryterium kwadratowej całkowalności dla każdej
+współrzędnej daje
+$\E\|L_T\|^2=\E[L]^{\mathrm{tr}}_T
+\le\delta^2\ell^2\Prob(X\ge\ell)$.
+Na zdarzeniu z lewej strony \eqref{eq:rp3-17-good-lambda1}
+proces po $\tau$ nie jest wcześniej zatrzymywany
+przez energię (przekroczenie jest ostre).
+Z ciągłości $\|M_\tau\|=\ell$,
+więc $\sup_{t\le T}\|L_t\|>(\beta-1)\ell$.
+Nierówność Dooba dla normy wektora daje
+\eqref{eq:rp3-17-good-lambda1}.
+
+Druga nierówność to
+\[
+ \Prob(Y>\beta\ell,\,X\le\delta\ell)
+ \le\frac{4\delta^2}{\beta^2-1}\Prob(Y\ge\ell).
+ \tag{17.4}\label{eq:rp3-17-good-lambda2}
+\]
+Niech $\tau$ będzie pierwszą chwilą, w której
+$A\ge\ell^2$, obciętą w $T$. Po $\tau$
+bierzemy $\sigma$ równy pierwszej chwili osiągnięcia
+$A=\beta^2\ell^2$, a $\rho$ pierwszej chwili
+przekroczenia $\|M_t-M_\tau\|>2\delta\ell$;
+oba czasy obcinamy w $T$.
+Ciągły lokalny martyngał
+$L_t=M_{t\wedge\sigma\wedge\rho}-M_{t\wedge\tau}$
+ma normę nie większą od $2\delta\ell$,
+więc jest kwadratowo całkowalny.
+Ponieważ $L_T=0$ na $\{Y<\ell\}$,
+\[
+ \E[L]^{\mathrm{tr}}_T=\E\|L_T\|^2
+       \le4\delta^2\ell^2\Prob(Y\ge\ell).
+\]
+Na zdarzeniu z lewej strony \eqref{eq:rp3-17-good-lambda2}
+$A_\tau=\ell^2$, $A_\sigma=\beta^2\ell^2$
+i stop $\rho$ nie przerywa przed $\sigma$,
+bo wszystkie położenia $M_t$ mają normę
+nie większą od $\delta\ell$.
+Zatem ślad nawiasów $L$ osiąga
+co najmniej $(\beta^2-1)\ell^2$.
+Nierówność Markowa daje \eqref{eq:rp3-17-good-lambda2}.
+
+Obie konstrukcje stopów są uprawnione:
+$A$ jest ciągły, adaptowany i niemalejący,
+a po $\tau$ różnica $M_t-M_{t\wedge\tau}$
+jest ciągła adaptowana. Hitting times
+zamkniętych zbiorów są stopami dla procesów
+ciągłych; przy ostrym przekroczeniu stosujemy
+chwile wymierne i prawostronność filtracji.
+Nawias różnicy zatrzymanych procesów
+jest przyrostem nawiasu na $(\tau,\sigma]$
+lub $(\tau,\sigma\wedge\rho]$ przez wzór
+\eqref{eq:rp3-17-matrix-bracket} dla wskaźników.
+Nie użyliśmy żadnych momentów $X,Y$
+przed oszacowaniami ogonowymi.
+
+Użyjemy wzoru ogonowego
+$\E(Z\wedge R)^p=\int_0^R p u^{p-1}
+\Prob(Z>u)\,\mathrm d\lambda_1(u)$
+dla nieujemnej $Z$. Wzór dopuszcza znak
+$\ge$ zamiast $>$ w prawdopodobieństwie:
+różnica występuje najwyżej w przeliczalnych
+atomach rozkładu $Z$ i nie zmienia całki.
+Z \eqref{eq:rp3-17-good-lambda1} otrzymujemy
+\[
+ \Prob(X>\beta\ell)\le
+ \Prob(Y>\delta\ell)+
+ \frac{4\delta^2}{(\beta-1)^2}\Prob(X\ge\ell).
+\]
+Mnożymy przez $p\beta^p\ell^{p-1}$ i
+całkujemy po $(0,R)$ względem $\lambda_1$.
+Po podstawieniach $u=\beta\ell$ i $u=\delta\ell$:
+\[
+ \E(X\wedge\beta R)^p
+ \le (\beta/\delta)^p\E(Y\wedge\delta R)^p
+    +\frac{4\beta^p\delta^2}{(\beta-1)^2}\E(X\wedge R)^p.
+\]
+Ustalamy $\beta=2$ i wybieramy $\delta$
+tak małe, by ostatni współczynnik był
+nie większy niż $1/2$.
+Ponieważ $(X\wedge R)^p\le(X\wedge\beta R)^p$,
+możemy przenieść ostatni składnik na lewo
+dla każdego skończonego $R$, nie odejmując
+nieskończoności.
+Przy $R\to\infty$ twierdzenie o zbieżności
+monotonicznej daje $\E X^p\le C_p\E Y^p$.
+Identyczny rachunek z drugą nierównością,
+z zamianą $X,Y$ i
+$4\delta^2/(\beta^2-1)$ zamiast poprzedniego
+współczynnika, daje $\E Y^p\le c_p^{-1}\E X^p$.
+Wybór $p>0$ był dowolny.
+\end{proof}
+
+\begin{wniosek}[Oszacowania całek stochastycznych]
+Jeżeli $H$ jest lokalnie kwadratowo całkowalna
+względem $M$, to dla $p>0$
+\[
+ c_p\E\left(\int_{(0,T]}H_s^2\,\mathrm d[M]_s\right)^{p/2}
+ \le \E\sup_{t\le T}|(H\cdot M)_t|^p
+ \le C_p\E\left(\int_{(0,T]}H_s^2\,\mathrm d[M]_s\right)^{p/2}.
+\]
+\end{wniosek}
+\begin{proof}
+Podstawiamy $H\cdot M$ w twierdzeniu BDG
+i stosujemy wzór na jego nawias z
+Twierdzenia~\ref{thm:rp3-17-local}.
+\end{proof}
+
+\begin{przyklad}[Martyngał z losowym zegarem]
+Niech $M$ będzie ciągłym lokalnym martyngałem,
+a $\tau$ czasem zatrzymania.
+Z twierdzenia P2-13 o zmianie czasu można po
+ewentualnym rozszerzeniu przestrzeni zapisać
+$M_t=B_{[M]_t}$ dla pewnego Wienera $B$.
+Twierdzenie BDG daje jednak moment maksimum
+bez postulowania niezależności $B$ od zegara:
+dla $p>0$ moment rzędu $p$
+supremum $M$ do $T\wedge\tau$ jest
+porównywalny ze średnią $[M]_{T\wedge\tau}^{p/2}$.
+Nie wolno warunkować tak, jakby $[M]_{T\wedge\tau}$
+był niezależnym losowym czasem Browna.
+W szczególności skończona energia w średniej
+rzędu $p/2$ zapewnia całkowalny w $L^p$ supremum
+procesu, także dla $0<p\le1$, gdzie
+bezpośrednie użycie nierówności Dooba dla $p>1$
+byłoby nieuprawnione.
+\end{przyklad}
+
+\section{Twierdzenie o reprezentacji martyngałów w filtracji Wienera}
+
+\begin{twierdzenie}[Reprezentacja Brownowska w $L^2$]
+\label{thm:rp3-17-brownian-representation}
+Niech $W$ będzie $m$-wymiarowym procesem Wienera
+i niech $(\mathcal F_t)$ będzie jego zwykle
+uzupełnioną naturalną filtracją.
+Dla każdej rzeczywistej zmiennej
+$Z\in L^2(\Omega,\mathcal F_T,\Prob)$ istnieje
+jedyna (z dokładnością do produktu
+$\Prob\otimes\lambda_1$) przewidywalna
+$\R^m$-wartościowa $H$ z
+$\E\int_0^T\|H_s\|^2\,\mathrm d\lambda_1(s)<\infty$,
+dla której
+\[
+ \E[Z\mid\mathcal F_t]
+   =\E Z+\int_0^t\langle H_s,\dd W_s\rangle
+       \qquad(0\le t\le T).
+\]
+Prawą stronę wybieramy jako ciągłą wersję martyngału.
+\end{twierdzenie}
+\begin{proof}
+Niech $\mathcal H$ będzie przestrzenią
+przewidywalnych wektorów o skończonej
+kwadratowej normie produktowej.
+Przez izometrię Wienera dla losowych
+podcałkowych
+(\atlasref{P3-02::ch:ito-construction}{całka Itô})
+odwzorowanie $H\mapsto\int_0^T\langle H_s,\dd W_s\rangle$
+jest liniową izometrią $\mathcal H$ w
+$L^2(\mathcal F_T)$.
+Obraz jest domknięty i ortogonalny do stałych.
+Chcemy wykazać, że prosta suma ze stałymi
+jest całym $L^2$.
+
+W tym celu niech $Y\in L^2(\mathcal F_T)$ będzie
+ortogonalny do stałych i do wszystkich takich całek.
+Możemy testować także całkami zespolonymi,
+stosując osobno rzeczywistą i urojoną część.
+Dla dowolnej deterministycznej schodkowej
+funkcji $h:[0,T]\to\R^m$ wprowadźmy
+\[
+ Z_t(h)=\exp\left(i\int_0^t\langle h(s),\dd W_s\rangle
+                   +\tfrac12\int_0^t\|h(s)\|^2
+                                        \,\mathrm d\lambda_1(s)\right).
+\]
+Wzór Itô dla rzeczywistej i urojonej części
+daje $Z_T(h)=1+\int_0^T i Z_s(h)\langle h(s),\dd W_s\rangle$:
+dryf z drugiej pochodnej $-\|h\|^2/2$
+kasuje się z deterministycznym dodatnim
+składnikiem $\|h\|^2/2$.
+Moduł $Z_s(h)$ jest ograniczony
+deterministycznie przez $e^{\|h\|_2^2/2}$,
+więc zespolona funkcja podcałkowa jest
+kwadratowo całkowalna.
+Ortogonalność daje $\E[Y Z_T(h)]=0$.
+Dzieląc przez deterministyczny niezerowy
+czynnik otrzymujemy
+$\E[Y\exp(i\int_0^T\langle h(s),\dd W_s\rangle)]=0$.
+
+Dla dowolnego skończonego podziału i
+dowolnych wektorów $u_j\in\R^m$
+bierzemy $h=u_j$ na $(t_{j-1},t_j]$.
+Zatem transformata Fouriera skończonej
+miary ze znakiem
+\[
+ \rho(B)=\E\left[Y\ind{\{(W_{t_j}-W_{t_{j-1}})_{j=1}^n\in B\}}\right]
+\]
+na $(\R^m)^n$ znika identycznie.
+Miara jest skończona, bo $Y\in L^1$,
+a jej jednoznaczność wynika z
+\atlasref{DT-14::thm:dt-fourier-measure-unique}{jednoznaczności transformaty skończonej miary}.
+Stąd $\rho=0$. Wektory przyrostów i wartości
+są powiązane przez odwracalne liniowe
+przekształcenie, więc $\E[Y\ind A]=0$
+dla każdego zbioru cylindrycznego surowej
+filtracji terminalnej.
+Klasa $A$ z tą własnością jest $\lambda$-układem
+(prawdziwość dla całej przestrzeni z $\E Y=0$,
+dla rozłącznych sum z $Y\in L^1$).
+Cylindry tworzą $\pi$-układ generujący
+$\sigma(W_{s}:s\le T)$.
+Po uzupełnieniu żadne całki nie zmieniają
+wartości, więc $\E[Y\ind A]=0$ dla wszystkich
+$A\in\mathcal F_T$. To wymusza $Y=0$ p.n.
+Domknięta suma obrazu całkowania i stałych
+ma zatem zerowe dopełnienie ortogonalne
+i równa się całemu $L^2$.
+
+Dla danego $Z$ dostajemy więc
+$Z=\E Z+\int_0^T\langle H_s,\dd W_s\rangle$.
+Warunkowanie względem $\mathcal F_t$
+daje wzór na martyngał przez jego
+kwadratową całkowalność, a izometria daje
+jednoznaczność $H$.
+\end{proof}
+
+\begin{wniosek}[Reprezentacja z początkową informacją]
+Jeśli filtracja jest zwykle uzupełnioną filtracją
+generowaną przez Wienera $W$ i zmienną $\xi$
+niezależną od całego $W$, to dla
+$Z\in L^2(\mathcal F_T)$ istnieje jedyne $H$
+kwadratowo całkowalne jak wyżej takie, że
+\[
+ \E[Z\mid\mathcal F_t]=\E[Z\mid\sigma(\xi)]
+                       +\int_0^t\langle H_s,\dd W_s\rangle .
+\]
+\end{wniosek}
+\begin{proof}
+Z Lematu~\ref{lem:rp3-14-strong-functional}
+uzupełniona filtracja początkowa jest
+uzupełnieniem $\sigma(\xi)$ (przyszłe przyrosty
+są niezależne także od $\xi$).
+Obraz całki Itô jest domknięty w $L^2$
+i ortogonalny do $L^2(\mathcal F_0)$,
+przez warunkową własność martyngału.
+Niech $Y$ będzie ortogonalny do obu
+podprzestrzeni. W dowodzie ostatniego
+twierdzenia mnożymy $Z_T(h)$ przez
+dowolną ograniczoną zmienną
+$g(\xi)\in\mathcal F_0$.
+Iloczyn ma postać $g(\xi)$ plus
+całka o podcałkowej $i g(\xi)Z_s(h)h(s)$
+(przewidywalna i kwadratowo całkowalna),
+więc ortogonalność daje
+$\E[Yg(\xi)e^{i\int_0^T\langle h(s),\dd W_s\rangle}]=0$.
+Dla każdego ustalonego $g=\ind{\{\xi\in B\}}$
+stosujemy jednoznaczność transformaty miary
+skończonego wektora przyrostów, jak poprzednio.
+Otrzymujemy $\E[Y\ind{\{\xi\in B\}}\ind A]=0$
+dla wszystkich cylindrów szumu $A$.
+Produkty generują całe terminalne $\sigma$-ciało
+przed uzupełnieniem, więc $Y=0$.
+Wobec tego obraz całki wraz z $L^2(\mathcal F_0)$
+daje cały $L^2(\mathcal F_T)$.
+Warunkowanie rozkładu względem $\mathcal F_0$
+identyfikuje część początkową jako $\E[Z\mid\sigma(\xi)]$.
+Reszta dowodu jest identyczna.
+\end{proof}
+
+\begin{wniosek}[Reprezentacja lokalna w filtracji Wienera]
+\label{cor:rp3-17-local-representation}
+W zwykle uzupełnionej naturalnej filtracji
+$m$-wymiarowego procesu Wienera każdy rzeczywisty
+lokalny martyngał càdlàg ma ciągłą wersję
+i po odjęciu wartości początkowej postać
+$M_t-M_0=\int_0^t\langle H_s,\dd W_s\rangle$
+z przewidywalnym $H$ lokalnie kwadratowo
+całkowalnym trajektoryjnie.
+\end{wniosek}
+\begin{proof}
+Rozważmy najpierw prawdziwy martyngał na $[0,T]$.
+Jego wartość końcowa $Z\in L^1$ może być
+obcięta do zmiennych $Z_n\in L^2$
+zbiegających w $L^1$ do $Z$.
+Twierdzenie~\ref{thm:rp3-17-brownian-representation}
+daje ciągłe martyngały $M^n_t=\E[Z_n\mid\mathcal F_t]$.
+Dla różnicy dwóch takich martyngałów
+nierówność ogonowa Dooba w $L^1$ daje
+\[
+ \Prob(\sup_{t\le T}|M^n_t-M^l_t|>\varepsilon)
+     \le\varepsilon^{-1}\E|Z_n-Z_l|.
+\]
+Zatem są Cauchy'ego w prawdopodobieństwie
+w normie supremum. Wybieramy podciąg
+jednostajnie zbieżny p.n.; granica jest ciągła.
+Dla każdej chwili zbieżność warunkowych wartości
+w $L^1$ identyfikuje tę granicę z $M_t$.
+Càdlàg własność $M$ daje nierozróżnialność.
+
+Dla lokalnego martyngału stosujemy to do
+zatrzymań, które są prawdziwymi martyngałami,
+i sklejamy ciągłe wersje; od pewnego poziomu
+lokalizacji stop obejmuje dany skończony
+horyzont p.n. Mamy więc ciągły martyngał lokalny
+$M-M_0$ startujący od zera.
+Zatrzymując przy osiągnięciu poziomu
+$|M-M_0|\ge n$ dostajemy ograniczone
+martyngały, a z twierdzenia reprezentacji
+ich całki względem $W$ z funkcjami $H_n$.
+Własność zatrzymania i izometria dają
+zgodność $H_n$ i $H_{n+1}$ na $(0,\tau_n]$
+względem $\Prob\otimes\lambda_1$.
+Wybieramy przewidywalny $H$ przez sklejenie
+na $(0,\tau_1]$ i kolejnych
+$(\tau_n,\tau_{n+1}]$.
+Na każdym zatrzymaniu energia jest skończona
+p.n.; ponieważ dla ustalonego $T$ stop w końcu
+obejmuje cały horyzont, całka ma lokalnie
+skończoną ścieżkową energię.
+Jednoznaczność wynika po zatrzymaniu z izometrii.
+Naturalna uzupełniona filtracja Browna jest
+prawostronnie ciągła, jak udowodniono w
+Lemacie~\ref{lem:rp3-14-strong-functional}; stąd ma
+trywialne $\mathcal F_0$ z dokładnością
+do zbiorów miary zero, więc wartość początkowa
+jest deterministyczna p.n.; odejmujemy ją bez
+wymogu dodatkowych momentów.
+\end{proof}
+
+\begin{przyklad}[Jawny współczynnik reprezentacji]
+Dla jednowymiarowego $W$ i $u\in\R$,
+$Z=\cos(uW_T)$ ma warunkową średnią
+$M_t=e^{-u^2(T-t)/2}\cos(uW_t)$
+z niezależności przyszłych przyrostów i ich
+rozkładu normalnego.
+Wzór Itô daje
+\[
+ M_t=e^{-u^2T/2}
+       -u\int_0^t e^{-u^2(T-s)/2}\sin(uW_s)\,\dd W_s .
+\]
+Człon czasu kasuje się, bo funkcja
+$f(t,x)=e^{-u^2(T-t)/2}\cos(ux)$ spełnia
+$f_t+\frac12 f_{xx}=0$.
+Mamy zatem jawny jedyny współczynnik reprezentacji
+$H_s=-u e^{-u^2(T-s)/2}\sin(uW_s)$.
+Jest przewidywalny, ograniczony i kwadratowo całkowalny.
+Dla $u=0$ martyngał jest stały i całka znika.
+\end{przyklad}
+
+\begin{przyklad}[Dlaczego filtracja ma znaczenie?]
+Jeżeli $W$ jest Wienerem, a $Z$ niezależnym od niego
+drugim Wienerem, rozważmy ich wspólną zwykle
+uzupełnioną filtrację naturalną.
+$Z$ jest w niej ciągłym martyngałem, a $[W,Z]=0$
+(niezależne przyrosty wektora i kowariancja
+z P2-13). Gdyby $Z=H\cdot W$, to z
+\eqref{eq:rp3-17-cross} mielibyśmy
+$0=[Z,W]_t=\int_0^tH_s\,\mathrm d\lambda_1(s)$
+dla wszystkich $t$, stąd $H=0$
+$\Prob\otimes\lambda_1$-p.w., a $Z=0$ p.n.
+To sprzeczne z $[Z]_t=t$.
+Własność reprezentacji jest zatem własnością
+filtracji generowanej przez właściwy wektor szumów,
+nie własnością dowolnego martyngału na dowolnej
+powiększonej przestrzeni.
+\end{przyklad}
+
+\section{Dalszy zakres}
+W tym rozdziale zbudowaliśmy całkę wewnętrznie
+za pomocą macierzy wariacji kwadratowej, nie
+ograniczając całkowników do Wienera. Udowodniliśmy
+pełne nierówności BDG w przypadku ciągłym
+i reprezentację w filtracji naturalnej Browna.
+Dla martyngałów càdlàg ze skokami nie wystarczy
+po prostu zastąpić miary czasu przez nawias
+i powtórzyć każdego argumentu: energia może
+mieć skoki, lokalne martyngały nie zawsze są
+lokalnie kwadratowo całkowalne, a ogólna
+całka względem półmartyngału wymaga osobnego
+sformułowania. Zajmiemy się tym w następnym rozdziale.
