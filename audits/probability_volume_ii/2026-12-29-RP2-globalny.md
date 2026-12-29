@@ -28,7 +28,7 @@
 | P2-12 | `2f4d6447fffe6dec6011c128374de8a9710862b9` | 22 | 6 |
 | P2-13 | `9d933c84dc2074123aa5404fd4d981e09b47f238` | 25 | 4 |
 | P2-14 | `6710c9e48d30e31eb7485acbc8247c08ebb88b6f` | 28 | 8 |
-| P2-15 | `375ccac8996367a45ecde197170a690682a050c9` | 17 | 7 |
+| P2-15 | `9522824329632b8bcdca29f6de7f53087af0f47c` | 17 | 7 |
 | P2-16 | `a33838ab3ff1e41faf64ed128f871b81ea9f284d` | 14 | 3 |
 | P2-17 | `bae4c4592a031499388e548b59d5e6bd6d26a45c` | 18 | 6 |
 | P2-18 | `e7b2797f5e3ba62ab432b454e677daa079a56a3e` | 15 | 3 |
@@ -81,3 +81,5 @@
 Korekta składu RP2-08: rysunek i podpis połączone w minipage; identyczna treść i odsyłacze, nowy blob w tabeli.
 
 Korekta standardów RP2-09: Termin „przypisanie punktu S_n do kolejnego przedziału” dokładnie określa konwencję prawostronnie ciągłych schodków, bez mylącego „włączenia”.
+
+Korekta standardów RP2-15: W ostatnim przejściu granicznym jawnie dopisano S, zmienną x i miarę dρ(x), zgodnie z poprzednią nierównością dla tej samej całki.
