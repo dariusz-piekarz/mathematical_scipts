@@ -1,6 +1,6 @@
 \chapter{Łańcuchy Markowa w czasie ciągłym}
 \label{ch:ctmc}
-\paragraph{Odsyłacze międzytomowe.} Łańcuchy w czasie dyskretnym opisuje tom I, rozdział~\ref{I-ch:markov}, a ich wykorzystanie w MCMC tom IV, rozdział~\ref{IV-ch:mcmc}.
+\paragraph{Odsyłacze międzytomowe.} Łańcuchy w czasie dyskretnym opisuje tom I, rozdział o łańcuchach dyskretnych\IfFileExists{probability_volume_i.aux}{ (rozdział~\ref{I-ch:markov})}{}, a ich wykorzystanie w MCMC tom IV\IfFileExists{probability_volume_iv.aux}{ (rozdział~\ref{IV-ch:mcmc})}{}.
 
 
 \section{Dlaczego macierz przejścia nie wystarcza?}
@@ -225,8 +225,7 @@ Ponieważ $\zeta\ge0$, skończona wartość oczekiwana
 implikuje $\zeta<\infty$ prawie na pewno.
 Nieskończenie wiele skoków występuje więc przed pewną
 skończoną, losową chwilą! To model eksplozji.
-Natomiast dla $\lambda_n=n+1$ zbieżność $\sum1/\lambda_n$
-nie zachodzi; poniższe twierdzenie pokazuje brak eksplozji.
+Natomiast dla $\lambda_n=n+1$ szereg $\sum1/\lambda_n$ jest rozbieżny; poniższe twierdzenie pokazuje brak eksplozji.
 \end{przyklad}
 
 \begin{twierdzenie}[Kryterium eksplozji procesu czystych urodzin]
@@ -478,15 +477,193 @@ Zapisując mnożenie macierzy współrzędnie, uzyskujemy
 obydwa wzory skalarne.
 \end{proof}
 
+
+\begin{twierdzenie}[Równanie wsteczne dla minimalnego procesu przeliczalnego]
+\label{thm:rp2-05-backward-countable}
+Niech $Q$ będzie konserwatywną macierzą intensywności
+na przeliczalnym niepustym $E$ z $q_i<\infty$ dla każdego $i$.
+Dla minimalnego procesu z konstrukcji
+\ref{thm:jump-construction} niech $p_{ij}(t)=\Prob_i(X_t=j)$,
+$i,j\in E$. Wtedy $P(t)=(p_{ij}(t))$ jest substochastyczna
+(tj. nieujemna, z sumami wierszy co najwyżej $1$), a
+\[
+ \begin{aligned}
+ p_{ij}(t)&=e^{-q_i t}\chi_{\{i=j\}}
+  +\int_0^t e^{-q_i s}\sum_{k\ne i}q_{ik}p_{kj}(t-s)
+                \,\mathrm d\lambda_1(s),\\
+ p'_{ij}(t)&=\sum_{k\in E}q_{ik}p_{kj}(t),
+ \qquad p_{ij}(0)=\chi_{\{i=j\}}.
+ \end{aligned}
+\]
+Pochodna w $0$ jest prawostronna. $P$ jest
+najmniejszym nieujemnym rozwiązaniem pierwszego równania
+całkowego w klasie mierzalnych funkcji. Jeżeli proces jest
+nieeksplozywny przy każdym stanie początkowym, $P$ jest
+jedynym rozwiązaniem substochastycznym tego równania.
+\end{twierdzenie}
+\begin{proof}
+Substochastyczność wynika z
+$\sum_j p_{ij}(t)=\Prob_i(t<\zeta)\le1$.
+Jeśli $q_i=0$, proces pozostaje w $i$ i oba równania
+są natychmiastowe. Dla $q_i>0$ rozbijamy zdarzenie
+$\{X_t=j\}$ na brak skoku przed chwilą $t$ oraz pierwszy
+skok w chwili $s\le t$ do stanu $k\ne i$.
+Pierwsze zdarzenie ma prawdopodobieństwo
+$e^{-q_i t}\chi_{\{i=j\}}$. Czas pierwszego skoku ma
+gęstość $q_i e^{-q_i s}$, a jego kierunek
+prawdopodobieństwo $q_{ik}/q_i$, są niezależne.
+Dalsze losowania z konstrukcji są niezależne od użytych
+do pierwszego skoku; warunkowo względem $k,s$ proces
+po skoku ma więc prawo procesu minimalnego rozpoczętego
+w $k$ (stan cmentarny po eksplozji pozostaje możliwy).
+Tonelli dla nieujemnych składników daje pierwsze równanie.
+
+Dla każdego $i,j$ funkcja $t\mapsto p_{ij}(t)$ jest
+mierzalna, gdyż zdarzenie $X_t=j$ ma postać
+przeliczalnej sumy warunków $J_n\le t<J_{n+1}$, $Y_n=j$.
+Po zmianie zmiennej $u=t-s$ równanie przyjmuje postać
+\[
+ p_{ij}(t)=e^{-q_i t}\left(\chi_{\{i=j\}}
+        +\int_0^t e^{q_i u}\sum_{k\ne i}q_{ik}p_{kj}(u)
+                         \,\mathrm d\lambda_1(u)\right).
+\]
+Suma jest nie większa od $q_i$, więc całka zależy
+ciągle od górnej granicy i $p_{ij}$ jest ciągła.
+Dla ustalonego $i$ teraz szereg
+$\sum_{k\ne i}q_{ik}p_{kj}(u)$ jest jednostajnie zbieżny
+na $[0,\infty)$ przez ograniczenie $0\le p_{kj}\le1$
+i skończoność $\sum_{k\ne i}q_{ik}$. Jest więc ciągły.
+Różniczkując ostatni wzór przez twierdzenie
+podstawowe rachunku całkowego, otrzymujemy równanie
+wsteczne, z uwzględnieniem $q_{ii}=-q_i$.
+Brak ograniczenia wszystkich $q_k$ naraz nie jest
+przeszkodą w tym argumencie: sumowanie dotyczy jednego
+ustalonego wiersza $i$.
+
+Dla $n\ge0$ niech $p_{ij}^{(n)}(t)$ będzie
+prawdopodobieństwem, że $X_t=j$ i do chwili $t$
+wystąpiło co najwyżej $n$ rzeczywistych skoków.
+Dla $n=0$ otrzymujemy pierwszy wyraz równania, a
+przez to samo rozbicie względem pierwszego skoku dla $n\ge1$
+\[
+ p_{ij}^{(n)}(t)=e^{-q_i t}\chi_{\{i=j\}}
+ +\int_0^t e^{-q_i s}\sum_{k\ne i}q_{ik}p_{kj}^{(n-1)}(t-s)
+                       \,\mathrm d\lambda_1(s).
+\]
+Jeśli $v_{ij}$ jest dowolnym nieujemnym mierzalnym
+rozwiązaniem równania całkowego, to $v_{ij}\ge p_{ij}^{(0)}$
+przez nieujemność całki. Gdy $v\ge p^{(n-1)}$,
+to po podstawieniu do równania i monotoniczności całki
+$ v\ge p^{(n)}$. Indukcja daje nierówność dla każdego $n$.
+Na zdarzeniu $X_t=j$ z $j\in E$ proces minimalny
+nie eksplodował do chwili $t$, więc przed tą chwilą
+wykonał skończenie wiele rzeczywistych skoków. Wobec
+tego $p_{ij}^{(n)}(t)\uparrow p_{ij}(t)$.
+Stąd $v\ge P$, czyli minimalność. Jeżeli nie ma
+eksplozji, to $\sum_jp_{ij}(t)=1$. Gdy $v$ jest
+substochastyczna, mamy
+$1\le\sum_jv_{ij}(t)\le1$, a nieujemne różnice
+$v_{ij}(t)-p_{ij}(t)$ muszą wszystkie znikać.
+To daje jednoznaczność w podanej klasie.
+\end{proof}
+
+
+\begin{twierdzenie}[Całkowe równanie w przód dla minimalnego procesu]
+\label{thm:rp2-05-forward-countable}
+W założeniach twierdzenia~\ref{thm:rp2-05-backward-countable}
+dla każdego $i,j\in E$ i $t\ge0$ zachodzi
+\[
+ p_{ij}(t)=\chi_{\{i=j\}}
+  +\int_0^t\sum_{k\ne j}p_{ik}(s)q_{kj}\,\mathrm d\lambda_1(s)
+  -\int_0^t p_{ij}(s)q_j\,\mathrm d\lambda_1(s).
+\]
+Pierwsza całka jest skończona na każdym ograniczonym
+przedziale (choć jej funkcja podcałkowa może mieć wartość
+$+\infty$ w niektórych chwilach). W szczególności
+$p_{ij}$ jest lokalnie absolutnie ciągła i prawie wszędzie
+\[
+ p'_{ij}(t)=\sum_{k\in E}p_{ik}(t)q_{kj}.
+\]
+\end{twierdzenie}
+\begin{proof}
+Dla ustalonych różnych stanów $k,j$ niech $C_{kj}(t)$
+oznacza liczbę rzeczywistych skoków z $k$ do $j$
+w $(0,t]$ przed eksplozją. Przy starcie w $i$
+\[
+ C_{kj}(t)=\sum_{n\ge0}
+  \chi_{\{Y_n=k,Y_{n+1}=j,J_n<\infty,J_{n+1}\le t\}}.
+\]
+Dla każdego $n$ warunkujemy względem przeszłości do
+chwili $J_n$, tj. ciągu stanów do $Y_n$ i czasów
+przebywania przed $J_n$. Jeśli $J_n<\infty$, $Y_n=k$
+i $q_k>0$, z konstrukcji czas $H_n$ jest wykładniczy
+z parametrem $q_k$, niezależny od wyboru następnego
+stanu o prawdopodobieństwie $q_{kj}/q_k$.
+Warunkowe prawdopodobieństwo, że skok z $k$ do $j$
+nastąpi przed $t$, wynosi zatem
+\[
+ \chi_{\{J_n\le t\}}q_{kj}
+    \int_0^{(t-J_n)_+} e^{-q_k u}\,\mathrm d\lambda_1(u).
+\]
+Jest to również warunkowa wartość oczekiwana
+$\int_{J_n}^{t}\chi_{\{s<J_{n+1}\}}q_{kj}\,\mathrm d\lambda_1(s)$
+na $\{J_n\le t, Y_n=k\}$.
+Dla $J_n>t$ lub $J_n=\infty$ oba wkłady są zerowe;
+dla $q_k=0$ mamy $q_{kj}=0$, więc również są zerowe.
+Po uśrednieniu, zsumowaniu po $n$ i zastosowaniu
+Tonellego otrzymujemy
+\[
+ \E_i C_{kj}(t)
+ =\E_i\int_0^t q_{kj}\chi_{\{X_s=k\}}\,\mathrm d\lambda_1(s)
+ =\int_0^t p_{ik}(s)q_{kj}\,\mathrm d\lambda_1(s).
+\]
+Przedziały przebywania $[J_n,J_{n+1})$ pokrywają czas
+przed eksplozją; po eksplozji stan cmentarny nie należy do $E$.
+Końce przedziałów nie mają wpływu na całkę względem $\lambda_1$.
+
+Zatem oczekiwana liczba opuszczeń $j$ do chwili $t$ wynosi
+\[
+ \E_i\sum_{k\ne j}C_{jk}(t)
+ =\int_0^t p_{ij}(s)q_j\,\mathrm d\lambda_1(s)\le q_jt.
+\]
+W szczególności liczba tych opuszczeń jest skończona p.n.
+Również liczba wejść do $j$ jest skończona p.n.: wejścia
+i wyjścia muszą następować naprzemiennie, a liczba wejść
+nie może przewyższać liczby wyjść o więcej niż jeden.
+Na wspólnym zbiorze pełnej miary, gdzie dla każdego
+całkowitego horyzontu liczba wyjść z $j$ jest skończona,
+bilans pojedynczej trajektorii ma postać
+\[
+ \chi_{\{X_t=j\}}=\chi_{\{i=j\}}+
+      \sum_{k\ne j}C_{kj}(t)-\sum_{k\ne j}C_{jk}(t).
+\]
+Nawet jeśli $t\ge\zeta$ i eksplozja nastąpiła, bilans
+jest poprawny: po ostatniej wizycie w $j$ nastąpiło
+opuszczenie stanu przed eksplozją, gdyż dalsze
+nieskończone skoki nie mogą zachodzić w $j$ i nie
+odnotowaliśmy sztucznego skoku do $\partial$ z $j$.
+
+Wartości oczekiwane liczby wejść i wyjść są skończone
+(liczba wejść jest ograniczona przez liczbę wyjść plus $1$).
+Stosując poprzednią formułę dla wszystkich par
+i Tonellego, dostajemy całkowy bilans
+z tezy. Obie funkcje podcałkowe są lokalnie całkowalne
+względem miary Lebesgue'a, więc podstawowe twierdzenie
+dla całek Lebesgue'a daje lokalną absolutną ciągłość
+i pochodną prawie wszędzie.
+\end{proof}
+
 \begin{uwaga}[Dlaczego są dwa równania?]
 Równanie wsteczne analizuje \emph{pierwszą decyzję po starcie}:
 pierwszy indeks $i$ należy do stanu startowego.
 Równanie w przód analizuje \emph{dopływ do stanu końcowego}:
 drugi indeks $j$ jest stanem w chwili $t$.
 W skończonym jednorodnym modelu obydwa równania są poprawne
-i prowadzą do tej samej macierzy. Dla modeli z nieskończenie
-wieloma stanami albo z eksplozją przejścia do różniczkowania
-w nieskończonych szeregach wymagają osobnego dowodu.
+i prowadzą do tej samej macierzy. W modelu przeliczalnym
+twierdzenia~\ref{thm:rp2-05-backward-countable}
+i~\ref{thm:rp2-05-forward-countable} uzasadniają osobno
+równanie wsteczne punktowo i równanie w przód prawie wszędzie.
+Rozróżnienie jest istotne przy nieograniczonych intensywnościach.
 \end{uwaga}
 
 
@@ -655,7 +832,7 @@ Zdarzenia cylindryczne $C$ tworzą $\pi$-układ
 generujący $\calF_s^X$. Argument $\pi$--$\lambda$
 (przy funkcji $f$ dowolnego znaku stosujemy równość
 całek jako równość miar skończonych po dodaniu stałej)
-rozszerza tę tożsamość na całe $\calF_s^X$.
+rozszerza tę identyczność na całe $\calF_s^X$.
 Mierzalność $(P_tf)(X_s)$ kończy dowód.
 \end{proof}
 
@@ -835,14 +1012,14 @@ od przyszłych awarii: konieczny jest warunek czasu zatrzymania.
 \end{przyklad}
 
 
-\begin{zadanie}[Pierwszy rzeczywisty skok w trzech stanach]
+\begin{przyklad}[Pierwszy rzeczywisty skok w trzech stanach]
 Niech $E=\{0,1,2\}$, $q_{01}=2$, $q_{10}=1$,
 $q_{12}=3$, a stan $2$ będzie pochłaniający.
 Proces startuje w stanie $1$. Niech $J$ będzie chwilą
 pierwszego skoku i $Y=X_J$. Wyznaczyć prawo $J$, prawo
 $Y$ i obliczyć $\Prob(J\le1,Y=2)$.
 
-\emph{Rozwiązanie.} Całkowita intensywność wyjścia ze
+\emph{Obliczenia.} Całkowita intensywność wyjścia ze
 stanu $1$ wynosi $q_1=q_{10}+q_{12}=4$, wobec czego
 $J\sim\operatorname{Exp}(4)$. Kierunek skoku jest
 niezależny od $J$ i ma rozkład
@@ -859,7 +1036,7 @@ Nie należy tego mylić z $\Prob_1(X_1=2)$:
 ten ostatni wynik obejmuje również ścieżki, na których
 pierwszy skok prowadzi do $0$, a proces dopiero później
 przechodzi przez $1$ do $2$.
-\end{zadanie}
+\end{przyklad}
 
 \section{Dwa stany: pełne rozwiązanie równań}
 \begin{twierdzenie}[Przejścia modelu awarii i napraw]
@@ -930,15 +1107,15 @@ fig.write_html("rp2_05_markov.html")
 \end{lstlisting}
 \end{przyklad}
 
-\begin{zadanie}[Prawdopodobieństwo awarii i informacja o przeszłości]
+\begin{przyklad}[Prawdopodobieństwo awarii i informacja o przeszłości]
 Urządzenie ma intensywność awarii $\alpha=2$ i naprawy
 $\beta=1$ (w jednostkach: godzina$^{-1}$).
-W chwili $0$ działa. Obliczyć prawdopodobieństwo,
+W chwili $0$ działa. Obliczymy prawdopodobieństwo,
 że będzie uszkodzone po godzinie, a następnie
 prawdopodobieństwo, że będzie uszkodzone po dwóch godzinach,
 \emph{jeśli wiadomo, że działało po pierwszej godzinie}.
 
-\emph{Rozwiązanie.} Z powyższego twierdzenia
+\emph{Obliczenia.} Z powyższego twierdzenia
 $\Prob(X_1=1\mid X_0=0)=\tfrac23(1-e^{-3})$.
 W drugim pytaniu warunkujemy względem stanu $X_1=0$,
 a nie stanu początkowego. Własność Markowa daje
@@ -949,7 +1126,7 @@ a nie stanu początkowego. Własność Markowa daje
 Gdybyśmy zamiast tego pytali bez warunku $X_1=0$
 o stan po dwóch godzinach, odpowiedzią byłoby
 $\tfrac23(1-e^{-6})$. To dwa różne pytania probabilistyczne.
-\end{zadanie}
+\end{przyklad}
 
 \section{Generatory, martyngały i wzór Dynkina}
 \begin{definicja}[Generator skończonego łańcucha]
@@ -1031,7 +1208,7 @@ Zatem $M^f$ jest martyngałem. Całkowalność jest
 natychmiastowa, ponieważ $f$ i $Lf$ są ograniczone,
 a rozważamy skończony czas $t$.
 
-Biorąc wartości oczekiwane uzyskujemy pierwszą tożsamość.
+Biorąc wartości oczekiwane uzyskujemy pierwszą identyczność.
 Dla $\tau\le T$ twierdzenie o próbkowaniu opcjonalnym
 (twierdzenie~\ref{thm:optional-cont}) stosuje się do
 prawostronnie ciągłego martyngału $M^f$, ponieważ
@@ -1051,6 +1228,100 @@ Proces
 jest martyngałem. Człon podcałkowy opisuje
 \emph{chwilową przewidywaną zmianę} wskaźnika awarii,
 a jego odjęcie usuwa dryf.
+\end{przyklad}
+
+
+\begin{twierdzenie}[Kryterium nieeksplozywności z funkcją Lapunowa]
+\label{thm:rp2-05-lyapunov-nonexplosion}
+Niech $E$ będzie przeliczalną przestrzenią stanów,
+a $Q$ konserwatywną macierzą intensywności z $q_i<\infty$.
+Załóżmy, że istnieje funkcja $V:E\to[1,\infty)$ o skończonych
+zbiorach podpoziomowych, dla której
+$\sum_{j\ne i}q_{ij}V(j)<\infty$ dla każdego $i$, oraz
+stała $c\ge0$ taka, że
+\[
+ (QV)(i)=\sum_{j\ne i}q_{ij}(V(j)-V(i))\le cV(i)
+       \qquad(i\in E).
+\]
+Wtedy minimalny proces o macierzy $Q$ jest nieeksplozywny
+przy każdym stanie początkowym, a więc także dla dowolnego
+rozkładu początkowego.
+\end{twierdzenie}
+\begin{proof}
+Ustalmy stan początkowy $i$ i liczbę $M>V(i)$.
+Zbiór $K_M=\{j:V(j)<M\}$ jest skończony. Rozważmy
+proces otrzymany z minimalnego łańcucha przez zatrzymanie
+w chwili pierwszego opuszczenia $K_M$ i zastąpienie
+stanu wyjścia dodatkowym pochłaniającym stanem $\dagger$.
+Ma on skończoną przestrzeń stanów $K_M\cup\{\dagger\}$:
+dla $k,\ell\in K_M$, $k\ne\ell$, intensywność przejścia
+jest $q_{k\ell}$, a intensywność przejścia do $\dagger$
+wynosi $\sum_{\ell\notin K_M}q_{k\ell}$.
+Suma intensywności opuszczania $k$ nadal wynosi $q_k$.
+W konstrukcji skokowej używamy tych samych czasów
+i przejść co w procesie minimalnym, tylko wszystkie
+przejścia poza $K_M$ utożsamiamy z przejściem do $\dagger$.
+Nie może dojść do eksplozji przed opuszczeniem $K_M$,
+gdyż na skończonym zbiorze intensywności są ograniczone:
+przy nieskończonej liczbie takich skoków suma czasów
+oczekiwania jest nieskończona na mocy porównania
+z twierdzenia~\ref{thm:bounded-rates}.
+
+Dla skończonego procesu $X^{(M)}$ definiujemy
+$V_M(k)=V(k)$ na $K_M$ i $V_M(\dagger)=M$.
+Wewnątrz $K_M$ generator $Q^{(M)}$ spełnia
+\[
+ \begin{aligned}
+ (Q^{(M)}V_M)(k)
+ &=\sum_{\substack{\ell\in K_M\\\ell\ne k}}
+     q_{k\ell}(V(\ell)-V(k))
+    +\sum_{\ell\notin K_M}q_{k\ell}(M-V(k))\\
+ &\le (QV)(k)\le cV_M(k).
+ \end{aligned}
+\]
+Pierwsza nierówność wynika z $V(\ell)\ge M$
+dla $\ell\notin K_M$. W stanie pochłaniającym generator
+znika, a więc nierówność obowiązuje także tam.
+Skończony wzór Dynkina z twierdzenia~\ref{thm:dynkin}
+daje dla $u_M(t)=\E_i V_M(X_t^{(M)})$
+\[
+ u_M(t)\le V(i)+c\int_0^t u_M(s)\,\mathrm d\lambda_1(s).
+\]
+Wszystkie wartości są skończone, gdyż $V_M$ jest ograniczona.
+Niech
+\[
+ w(t)=V(i)+c\int_0^t u_M(s)\,\mathrm d\lambda_1(s).
+\]
+Wówczas $w'(t)=cu_M(t)\le cw(t)$ (niemal wszędzie),
+a więc $e^{-ct}w(t)$ jest nierosnąca przez całkowanie
+pochodnej. Dostajemy $u_M(t)\le V(i)e^{ct}$.
+Jeśli $\tau_M$ oznacza pierwsze opuszczenie $K_M$, to
+na zdarzeniu $\{\tau_M\le t\}$ mamy
+$V_M(X_t^{(M)})=M$. Stąd
+\[
+ \Prob_i(\tau_M\le t)\le\frac{V(i)e^{ct}}{M}.
+\]
+Dla każdego $M$ poza zbiorem zerowym eksplozja w czasie
+skończonym wymaga opuszczenia $K_M$ przed eksplozją,
+jak wykazano na początku dowodu. Wobec tego
+$\Prob_i(\zeta\le t)\le V(i)e^{ct}/M$ dla wszystkich
+dostatecznie dużych $M$, więc to prawdopodobieństwo
+wynosi zero. Przeliczalna suma po $t\in\N$ daje
+$\Prob_i(\zeta<\infty)=0$. Uśrednienie po dowolnym
+rozkładzie początkowym na przeliczalnym $E$ daje tezę.
+\end{proof}
+
+\begin{przyklad}[Nieograniczone intensywności bez eksplozji]
+W modelu urodzin i śmierci na $\N_0$ niech intensywności
+urodzin spełniają $\lambda_n\le C(n+1)$, $C\ge0$,
+a intensywności śmierci $\mu_n$ są dowolne nieujemne
+i skończone, z $\mu_0=0$.
+Dla $V(n)=n+1$ zbiory podpoziomowe są skończone,
+a $QV(n)=\lambda_n-\mu_n\le C V(n)$.
+Każdy wiersz ma co najwyżej dwa pozadiagonalne składniki,
+więc warunek całkowalności generatora jest spełniony.
+Kryterium Lapunowa daje brak eksplozji, nawet jeśli
+$\sup_n(\lambda_n+\mu_n)=\infty$.
 \end{przyklad}
 
 \section{Rozkłady stacjonarne, równowaga szczegółowa i ergodyczność}
@@ -1103,7 +1374,7 @@ Równowaga szczegółowa oznacza $DQ=Q^{\mathsf T}D$.
 Przez indukcję $DQ^n=(Q^{\mathsf T})^nD$, zatem
 z szeregu wykładnika macierzowego
 $DP(t)=P(t)^{\mathsf T}D$. Odwrotnie, różniczkowanie
-tej tożsamości w zerze daje $DQ=Q^{\mathsf T}D$.
+tej identyczności w zerze daje $DQ=Q^{\mathsf T}D$.
 Nie trzeba zakładać odwracalności macierzy $D$.
 Dla ustalonego ciągu stanów $i_1,\ldots,i_m$,
 ze stacjonarności i własności Markowa mamy
@@ -1497,15 +1768,15 @@ proces nadal istnieje, lecz nie ma rozkładu stacjonarnego
 normalizowalnego na $\N_0$.
 \end{przyklad}
 
-\begin{zadanie}[Kolejka i liczba klientów]
+\begin{przyklad}[Kolejka i liczba klientów]
 Do stanowiska przychodzi średnio $3$ klientów na godzinę,
 a jeden serwer obsługuje średnio $5$ klientów na godzinę;
 napływ i czasy obsługi spełniają założenia modelu $M/M/1$.
-Obliczyć w stanie stacjonarnym: (a) prawdopodobieństwo
+Obliczymy w stanie stacjonarnym: (a) prawdopodobieństwo
 pustego systemu; (b) prawdopodobieństwo obecności co
 najmniej trzech klientów; (c) średnią liczbę klientów.
 
-\emph{Rozwiązanie.} Mamy $\rho=3/5$. Zatem
+\emph{Obliczenia.} Mamy $\rho=3/5$. Zatem
 $\pi_0=1-\rho=2/5$.
 Dalej
 $\Prob(X\ge3)=\sum_{n=3}^\infty(1-\rho)\rho^n
@@ -1514,7 +1785,7 @@ $\Prob(X\ge3)=\sum_{n=3}^\infty(1-\rho)\rho^n
 Wszystkie te wyniki dotyczą \emph{stanu stacjonarnego};
 nie są poprawnymi odpowiedziami na pytania o układ,
 który właśnie został uruchomiony z zerową liczbą klientów.
-\end{zadanie}
+\end{przyklad}
 
 \section{Model Ehrenfesta w czasie ciągłym}
 \begin{przyklad}[Dwie komory]
@@ -1624,23 +1895,23 @@ $G=(-B)^{-1}$. W szczególności wektor $u=(\E_i\tau)_{i\in T}$
 jest jedynym rozwiązaniem układu $-Bu=\mathbf 1$,
 ponieważ $u=G\mathbf 1$, gdzie $\mathbf 1$ jest wektorem
 złożonym z jedynek. Nieujemność wyrazów jest widoczna
-z całkowej reprezentacji. Korzystając z tożsamości
+z całkowej reprezentacji. Korzystając z identyczności
 $\int_0^\tau\sum_{j\in T}\chi_{\{X_t=j\}}\,\mathrm d\lambda_1(t)=\tau$
 (na $[0,\tau)$ proces pozostaje w $T$)
 i liniowości wartości oczekiwanej dla skończonej sumy,
 otrzymujemy drugi wzór.
 \end{proof}
 
-\begin{zadanie}[Pełne obliczenie czasu pochłonięcia]
+\begin{przyklad}[Pełne obliczenie czasu pochłonięcia]
 Rozważmy łańcuch z trzema stanami i intensywnościami
 $0\to1$ z intensywnością $2$, $1\to0$ z intensywnością $1$
 oraz $1\to2$ z intensywnością $3$.
-Stan $2$ jest pochłaniający. Obliczyć oczekiwany czas
+Stan $2$ jest pochłaniający. Obliczymy oczekiwany czas
 osiągnięcia stanu $2$ przy starcie ze stanu $0$ i $1$,
 a także oczekiwany łączny czas spędzony w stanach $0$ i $1$
 przed pochłonięciem przy starcie z $0$.
 
-\emph{Rozwiązanie.} Macierz intensywności jest równa
+\emph{Obliczenia.} Macierz intensywności jest równa
 \[
 Q=\begin{pmatrix}-2&2&0\\1&-4&3\\0&0&0\end{pmatrix},
 \quad
@@ -1673,7 +1944,7 @@ a z $3/4$ do $2$. Stąd
 $u_1=1/4+(1/4)u_0$. Rozwiązanie daje
 $u_0=1$, $u_1=1/2$ zgodnie z rachunkiem macierzowym.
 To jest praktyczna metoda \emph{analizy pierwszego skoku}.
-\end{zadanie}
+\end{przyklad}
 
 \section{Jak czytać prawdopodobieństwa trajektorii?}
 Przy procesie dyskretnym używaliśmy wzoru
