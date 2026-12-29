@@ -1,6 +1,11 @@
 \chapter{Funkcja wiarygodności i informacja zawarta w danych}
 \label{ch:likelihood}
-\paragraph{Powiązania i odsyłacze.} Dalsze zastosowania wiarygodności w MLE i informacji Fishera podajemy w rozdziałach~\ref{ch:estimators} i~\ref{ch:fisher-information}; warunkowanie jest rozwinięte w tomie I, rozdziale~\ref{I-ch:condexp}.
+\providecommand{\atlasref}[2]{#2}
+\paragraph{Powiązania i odsyłacze.}
+Dalsze zastosowania wiarygodności i informacji Fishera:
+rozdziały~\ref{ch:estimators} i~\ref{ch:fisher-information}.
+Warunkowanie rozwinięto w
+\atlasref{P1-10::ch:condexp}{tomie I, warunkowa wartość oczekiwana}.
 
 
 \section{Dlaczego sam rozkład próby nie wystarcza?}
@@ -21,15 +26,22 @@ a nie prawdopodobieństwem, że drugi parametr jest prawdziwy.
 \end{przyklad}
 
 \begin{definicja}[Funkcja wiarygodności]\label{def:likelihood}
-Niech $\mathcal E=(\mathsf X,\calA,\{P_\theta:\theta\in\Theta\})$ będzie
+Niech $\mathcal E=(\mathsf X,\calA,(P_\theta)_{\theta\in\Theta})$ będzie
 modelem zdominowanym przez ustaloną miarę $\sigma$-skończoną $\mu$.
 Wybierzmy dla wszystkich $\theta\in\Theta$ określone wersje gęstości
 $p_\theta=\dd P_\theta/\dd\mu$. Dla zaobserwowanej wartości $x\in\mathsf X$
 \emph{funkcją wiarygodności} nazywamy funkcję
 $L_x:\Theta\to[0,\infty]$, $L_x(\theta)=p_\theta(x)$.
-Jeśli $p_\theta(x)>0$, logarytmiczną funkcją wiarygodności jest
+Jeśli $0<p_\theta(x)<\infty$, logarytmiczną funkcją wiarygodności jest
 $\ell_x(\theta)=\log p_\theta(x)$; dla $p_\theta(x)=0$ przyjmujemy
-$\ell_x(\theta)=-\infty$.
+$\ell_x(\theta)=-\infty$, natomiast dla
+$p_\theta(x)=+\infty$ przyjmujemy $\ell_x(\theta)=+\infty$.
+Dla każdego ustalonego $\theta$ można wybrać
+gęstość wszędzie skończoną, zmieniając jej
+wartości na zbiorze miary zero, gdyż
+$\int_{\mathsf X}p_\theta(x)\,\mathrm d\mu(x)=1$.
+Nie wynika stąd automatycznie wspólny zbiór
+pełnej miary dla całej rodziny.
 \end{definicja}
 
 \begin{uwaga}[Wersje gęstości, nośnik i interpretacja]
@@ -44,6 +56,29 @@ obserwacji zerową gęstość w każdej rozważanej wartości parametru; nie
 wyciągamy wtedy wniosku o maksimum wiarygodności bez osobnej analizy modelu.
 \end{uwaga}
 
+\begin{przyklad}[Wersja gęstości może zmienić MLE bez zmiany modelu]
+Niech $\mathsf X=\Theta=(0,1)$, a wszystkie
+$P_\theta$ będą rozkładem jednostajnym na $(0,1)$.
+Względem miary Lebesgue'a $\lambda_1$ mamy
+dwie wersje rodziny gęstości:
+\[
+ p_\theta(x)=1,\qquad
+ \widetilde p_\theta(x)=1+\ind{\{x=\theta\}}.
+\]
+Dla każdego ustalonego $\theta$ obie funkcje
+są równe $\lambda_1$-prawie wszędzie,
+więc wyznaczają to samo prawo.
+Przy pierwszej wersji każdy parametr
+maksymalizuje wiarygodność; przy drugiej
+dla każdego $x\in(0,1)$ jedynym maksimum
+jest $\theta=x$. Nie pozyskaliśmy jednak
+żadnej informacji o nieidentyfikowalnym
+parametrze. W przykładzie nie istnieje wspólny
+zbiór pełnej miary, na którym obie wersje
+są równe dla wszystkich $\theta$: w dowolnym
+punkcie $x$ różnią się przy $\theta=x$.
+\end{przyklad}
+
 \begin{stwierdzenie}[Zmiana miary dominującej i względna wiarygodność]\label{prop:change-reference}
 Załóżmy, że $\mu$ i $\nu$ są równoważnymi miarami $\sigma$-skończonymi na
 $(\mathsf X,\calA)$ i że wybrano zgodne wersje gęstości $p_\theta^\mu$
@@ -55,11 +90,22 @@ wiarygodności, ilorazy tych wartości i zbiory maksimów pozostają niezmienion
 \begin{proof}
 Dla dowolnych $\theta_1,\theta_2$ mamy
 $L_x^\nu(\theta_1)/L_x^\nu(\theta_2)
-=L_x^\mu(\theta_1)/L_x^\mu(\theta_2)$, o ile mianowniki są dodatnie.
+=L_x^\mu(\theta_1)/L_x^\mu(\theta_2)$, jeśli mianowniki są dodatnie i skończone.
+Dla ilorazów w arytmetyce rozszerzonej
+wykluczamy nieoznaczone postacie $0/0$ i
+$\infty/\infty$.
 Ponadto mnożenie wszystkich wartości przez tę samą dodatnią liczbę nie
-zmienia relacji $\le$ ani argumentów maksimum. Związek wersji gęstości
-wynika z reguły łańcuchowej Radona--Nikodyma, ale jej równość prawie
-wszędzie sama przez się nie daje równości punktowej we wszystkich parametrach.
+zmienia relacji $\le$ ani argumentów maksimum. Z reguły łańcuchowej Radona--Nikodyma,
+dla każdego ustalonego $\theta$ zachodzi
+$p_\theta^\nu(x)=p_\theta^\mu(x)\,\mathrm d\mu/\mathrm d\nu(x)$
+$\nu$-prawie wszędzie. Równoważność $\mu,\nu$
+daje $0<\mathrm d\mu/\mathrm d\nu<\infty$
+$\nu$-prawie wszędzie.
+Dla przeliczalnej rodziny parametrów wybieramy
+jeden wspólny zbiór pełnej miary przez
+przeliczalne przecięcie; dla rodziny
+nieprzeliczalnej potrzeba jawnej
+zgodności wersji, jak pokazuje poprzedni przykład.
 \end{proof}
 
 
@@ -70,27 +116,118 @@ musi być także mierzalne. Przy zwartej przestrzeni parametrów,
 ciągłości odpowiedniej funkcji względem parametru i wspólnych
 warunkach mierzalności można stosować twierdzenia o mierzalnym
 wyborze; nie wynikają one jednak z samej reguły „wyzeruj score”.
-W wszystkich jawnych modelach rozważanych poniżej podajemy
+We wszystkich jawnych modelach rozważanych poniżej podajemy
 bezpośrednie, mierzalne formuły.
+\end{uwaga}
+
+\begin{twierdzenie}[Mierzalny maksymalizator na zwartej przestrzeni parametrów]
+\label{thm:rp4-03-measurable-max}
+Niech $(\Theta,d)$ będzie niepustą zwartą
+przestrzenią metryczną, $(\mathsf X,\calA)$
+przestrzenią mierzalną. Niech
+$L:\mathsf X\times\Theta\to\R$ będzie
+mierzalna względem $x$ dla każdego $\theta$
+oraz ciągła względem $\theta$ dla każdego $x$.
+Wtedy istnieje mierzalne odwzorowanie
+$T:(\mathsf X,\calA)\to(\Theta,\mathcal B(\Theta))$
+takie, że $L(x,T(x))=\max_{\theta\in\Theta}L(x,\theta)$
+dla wszystkich $x$.
+\end{twierdzenie}
+\begin{proof}
+Dla każdej niepustej deterministycznej
+zwartej części $K\subseteq\Theta$ funkcja
+$m_K(x)=\max_{\theta\in K}L(x,\theta)$
+jest mierzalna: ciągłość i zwartość dają
+istnienie maksimum, a ośrodkowość $K$
+daje równość z supremum po przeliczalnym
+gęstym zbiorze $D_K\subset K$.
+Dla $K=\varnothing$ przyjmujemy $m_K=-\infty$.
+Oznaczmy $m=m_\Theta$.
+
+Dla każdego $n\ge1$ wybieramy skończone
+pokrycie $\Theta$ przez domknięte kule
+$B_{n,1},\ldots,B_{n,k_n}$ o promieniu
+$2^{-n}$ i środkach
+$c_{n,1},\ldots,c_{n,k_n}\in\Theta$.
+Istnieją dzięki zwartości (wybieramy
+skończone podpokrycie kulami otwartymi,
+a następnie je domykamy).
+Zaczynając od $K_0(x)=\Theta$,
+wybieramy najmniejszy indeks $j_n(x)$
+taki, że
+\[
+ m_{K_{n-1}(x)\cap B_{n,j_n(x)}}(x)=m(x)
+\]
+i kładziemy $K_n(x)=K_{n-1}(x)\cap B_{n,j_n(x)}$.
+Indeks istnieje, bo przez indukcję
+$K_{n-1}(x)$ zawiera maksymalizator,
+a kule pokrywają $\Theta$.
+Mierzalność $j_n$ wynika przez indukcję:
+dla ustalonego $n$ i wartości
+wcześniejszych indeksów zbiór
+$K_{n-1}$ jest deterministycznym
+przecięciem skończenie wielu kul;
+decyzja jest skończoną kombinacją
+równości funkcji mierzalnych.
+W ten sposób $K_n(x)$ są zstępujące,
+niepuste, zwarte, zawierają maksymalizator
+i mają średnicę co najwyżej $2^{1-n}$.
+Ich przecięcie jest jednoelementowe:
+niepustość wynika ze zwartości,
+a jednoelementowość z zaniku średnic.
+Ponadto zbiory $K_n(x)\cap\{\theta:L(x,\theta)=m(x)\}$
+również są niepuste, zwarte i zstępujące,
+więc ich przecięcie zawiera ten sam
+jedyny punkt $T(x)$ będący maksymalizatorem.
+
+Odwzorowania $x\mapsto c_{n,j_n(x)}$
+mają skończone zbiory wartości i są mierzalne.
+Ponieważ $T(x)\in B_{n,j_n(x)}$,
+ich odległość od $T(x)$ jest nie większa
+od $2^{-n}$, więc zbiegają punktowo
+do $T$. Granica mierzalnych
+odwzorowań do przestrzeni metrycznej
+jest mierzalna: odległości od punktów
+ustalonego przeliczalnego gęstego
+zbioru są granicami funkcji mierzalnych,
+a ich podpoziomice generują otwarte
+zbiory jako przeliczalne sumy kul.
+Otrzymujemy żądanie.
+\end{proof}
+
+\begin{uwaga}
+Twierdzenie dotyczy ciągłej skończonej
+funkcji celu na zwartej przestrzeni parametrów.
+Nie gwarantuje istnienia MLE w modelu
+z otwartą przestrzenią parametrów, z zależnym
+nośnikiem albo z supremum zerowym.
+Jeśli dodatni maksymalny poziom
+wiarygodności zachodzi na zbiorze
+pełnej miary dla wszystkich $P_\theta$,
+powyższy wybór spełnia definicję MLE.
 \end{uwaga}
 
 \section{Próba niezależna i logarytm wiarygodności}
 \begin{stwierdzenie}[Rozkład iloczynowy]\label{prop:product-likelihood}
 Niech $X_1,\ldots,X_n$ będą niezależne i mają wspólny rozkład z gęstością
 $f_\theta$ względem miary $\sigma$-skończonej $\lambda$ na $(\mathsf S,\mathcal S)$.
-Wybierzmy wspólną wersję gęstości iloczynowej
+Wybierzmy nieujemne, wszędzie skończone wersje $f_\theta$ (wartości nieskończone możemy wyzerować na zbiorze zerowym dla każdego ustalonego parametru) i wersję gęstości iloczynowej
 $p_\theta(x_1,\ldots,x_n)=\prod_{i=1}^nf_\theta(x_i)$.
-Wówczas $L_x(\theta)=\prod_i f_\theta(x_i)$, a dla dodatnich czynników
-$\ell_x(\theta)=\sum_i\log f_\theta(x_i)$.
+Wówczas $L_x(\theta)=\prod_{i=1}^n f_\theta(x_i)$, a dla dodatnich czynników
+$\ell_x(\theta)=\sum_{i=1}^n\log f_\theta(x_i)$.
 \end{stwierdzenie}
 \begin{proof}
 Dla mierzalnych prostokątów $A_1\times\cdots\times A_n$ niezależność
-daje $P_\theta(X_i\in A_i,\ i=1,\ldots,n)=\prod_i\int_{A_i}f_\theta\,\dd\lambda$.
-Z twierdzenia Tonellego prawa strona jest całką $\prod_i f_\theta(x_i)$
-na prostokącie względem $\lambda^{\otimes n}$. Prostokąty tworzą klasę
+daje $P_\theta(X_i\in A_i,\ i=1,\ldots,n)=\prod_{i=1}^n\int_{A_i}f_\theta(u_i)\,\mathrm d\lambda(u_i)$.
+Z twierdzenia Tonellego prawa strona jest równa
+\[
+ \int_{A_1\times\cdots\times A_n}
+                  \prod_{i=1}^n f_\theta(x_i)
+                  \,\lambda^{\otimes n}(\mathrm d(x_1,\ldots,x_n)).
+\] Prostokąty tworzą klasę
 $\pi$ generującą \mbox{$\mathcal S^{\otimes n}$}, zatem jednoznaczność
 miar probabilistycznych rozszerza tę równość na całe $\sigma$-ciało.
-Ostatnia równość wynika z $\log\prod_i a_i=\sum_i\log a_i$ dla $a_i>0$.
+Ostatnia równość wynika z $\log\prod_{i=1}^n a_i=\sum_{i=1}^n\log a_i$ dla $a_i>0$.
 \end{proof}
 
 \emph{Motywacja obliczeniowa.} Iloczyn wielu małych wartości może prowadzić
@@ -103,17 +240,19 @@ zawsze przy obliczaniu bezwzględnych wartości funkcji wiarygodności.
 \begin{definicja}[MLE]\label{def:mle}
 W eksperymencie z definicji~\ref{def:likelihood} \emph{estymatorem
 największej wiarygodności} (MLE) nazywamy mierzalny wybór
-$\widehat\theta:\mathsf X\to\Theta$ taki, że dla obserwacji $x$ należących
-do określonego zbioru o pełnej mierze dla każdego $P_\theta$ zachodzi
-$L_x(\widehat\theta(x))=\sup_{\vartheta\in\Theta}L_x(\vartheta)>0$.
-Jeśli maksimum nie jest osiągane lub nie istnieje mierzalny wybór,
+$\widehat\theta:\mathsf X\to\Theta$ względem $\calA$ oraz ustalonego $\sigma$-ciała
+na $\Theta$ taki, że na jednym mierzalnym
+zbiorze obserwacji o pełnej mierze
+dla każdego $P_\theta$ zachodzi
+$0<L_x(\widehat\theta(x))=\sup_{\vartheta\in\Theta}L_x(\vartheta)<\infty$.
+Jeśli skończone dodatnie maksimum nie jest osiągane lub nie istnieje mierzalny wybór,
 MLE w tej postaci może nie istnieć. Gdy maksimów jest kilka, estymator
 nie musi być jednoznaczny.
 \end{definicja}
 
 \begin{twierdzenie}[MLE w modelu Bernoulliego]\label{thm:mle-bernoulli}
-Niech $X_1,\ldots,X_n$ będą niezależne o rozkładzie $\operatorname{Bernoulli}(p)$,
-$p\in[0,1]$, i $S=\sum_iX_i$. Wybierając wersję funkcji wiarygodności
+Niech $n\ge1$ i $X_1,\ldots,X_n$ będą niezależne o rozkładzie $\operatorname{Bernoulli}(p)$,
+$p\in[0,1]$, i $S=\sum_{i=1}^nX_i$. Wybierając wersję funkcji wiarygodności
 $L_x(p)=p^{S(x)}(1-p)^{n-S(x)}$ z interpretacją wartości brzegowych przez
 ciągłość, otrzymujemy jednoznaczny MLE $\widehat p=S/n$.
 \end{twierdzenie}
@@ -128,11 +267,11 @@ i ma maksimum w $p=0$; gdy $S=n$, funkcja $p^n$ jest ściśle rosnąca i ma
 maksimum w $p=1$. Rozpatrzyliśmy wszystkie możliwe wyniki.
 \end{proof}
 
-\begin{zadanie}[Sto produktów: co naprawdę mówi wiarygodność?]\label{zad:lik-quality}
-W $100$ niezależnych kontrolach znaleziono $7$ wad. Oblicz MLE $p$ i iloraz
-wiarygodności hipotez $p=0{,}07$ i $p=0{,}05$. Czy iloraz jest prawdopodobieństwem
-prawdziwości hipotezy?
-\par\emph{Rozwiązanie.} Z twierdzenia~\ref{thm:mle-bernoulli} mamy
+\begin{przyklad}[Sto produktów: co naprawdę mówi wiarygodność?]\label{zad:lik-quality}
+W $100$ niezależnych kontrolach znaleziono $7$ wad. Obliczymy MLE $p$ i iloraz
+wiarygodności hipotez $p=0{,}07$ i $p=0{,}05$
+oraz wyjaśnimy jego interpretację.
+\par\emph{Obliczenia.} Z twierdzenia~\ref{thm:mle-bernoulli} mamy
 $\widehat p=7/100=0{,}07$. Dla dwóch ustalonych parametrów
 \[
 \frac{L_x(0{,}07)}{L_x(0{,}05)}
@@ -140,12 +279,12 @@ $\widehat p=7/100=0{,}07$. Dla dwóch ustalonych parametrów
  \left(\frac{0{,}93}{0{,}95}\right)^{93}
 \approx1{,}457.
 \]
-Dane są około $1{,}46$ raza bardziej wiarygodne pod parametrem $0{,}07$
-niż pod parametrem $0{,}05$. To porównanie \emph{dwóch wartości parametru},
+Wiarygodność dla zaobserwowanych danych przy parametrze $0{,}07$
+jest około $1{,}46$ raza większa niż przy $0{,}05$. To porównanie \emph{dwóch wartości parametru},
 a nie rozkład prawdopodobieństwa na wartościach $p$. Sama liczba nie
 stanowi jeszcze testu o kontrolowanym prawdopodobieństwie błędu ani
 odpowiedzi na pytanie, z jakim prawdopodobieństwem $p=0{,}07$.
-\end{zadanie}
+\end{przyklad}
 
 \begin{center}
 \begin{tikzpicture}[x=28cm,y=3.0cm,>=Latex]
@@ -168,32 +307,36 @@ na osi parametru.
 
 
 \begin{twierdzenie}[MLE intensywności z uwzględnieniem ekspozycji]\label{thm:mle-pois}
-Niech $Y_1,\ldots,Y_m$ będą niezależne, $Y_i\sim\Pois(\lambda t_i)$,
+Niech $m\ge1$ i $Y_1,\ldots,Y_m$ będą niezależne, $Y_i\sim\Pois(\lambda t_i)$,
 gdzie $t_i>0$ są znane, a $\lambda\in[0,\infty)$. Niech
-$S=\sum_iY_i$ i $T=\sum_i t_i$. Wtedy
+$S=\sum_{i=1}^mY_i$ i $T=\sum_{i=1}^m t_i$. Wtedy
 $\widehat\lambda=S/T$ jest jednoznacznym MLE.
 \end{twierdzenie}
 \begin{proof}
 Po pominięciu wyrazów niezależnych od $\lambda$ log-wiarygodność ma dla
 $\lambda>0$ postać $\ell(\lambda)=S\log\lambda-\lambda T+C$.
-Jeżeli $S>0$, jej pochodna znika wyłącznie w $\lambda=S/T$, a druga
-pochodna $-S/\lambda^2$ jest ujemna. Gdy $S=0$, wiarygodność jest
+Jeżeli $S>0$, jej pochodna znika wyłącznie w $\lambda=S/T$, a druga pochodna $-S/\lambda^2$ jest ujemna.
+Dla $S>0$ log-wiarygodność dąży do $-\infty$
+zarówno przy $\lambda\downarrow0$, jak i $\lambda\to\infty$.
+Przy $\lambda=0$ i $S>0$ wiarygodność jest zerowa,
+zatem dodatni punkt maksymalizujący we wnętrzu
+jest maksimum globalnym. Gdy $S=0$, wiarygodność jest
 proporcjonalna do $e^{-\lambda T}$ i przyjmuje maksimum przy $\lambda=0$.
-Pozostałe czynniki $\prod_i t_i^{y_i}/y_i!$ są dodatnie i niezależne
+Pozostałe czynniki $\prod_{i=1}^m t_i^{y_i}/y_i!$ są dodatnie i niezależne
 od $\lambda$, więc nie zmieniają maksymalizatora.
 \end{proof}
 
-\begin{zadanie}[Zgłoszenia przy różnych czasach ekspozycji]
+\begin{przyklad}[Zgłoszenia przy różnych czasach ekspozycji]
 Przez $10$, $20$ i $40$ godzin obserwowano trzy maszyny i zliczono
-odpowiednio $2$, $5$ i $7$ awarii. Oszacuj intensywność w modelu
+odpowiednio $2$, $5$ i $7$ awarii. Oszacujemy intensywność w modelu
 $Y_i\sim\Pois(\lambda t_i)$ niezależnie.
-\par\emph{Rozwiązanie.} Suma zdarzeń to $14$, a czas ekspozycji $70$
+\par\emph{Obliczenia.} Suma zdarzeń to $14$, a czas ekspozycji $70$
 godzin, więc $\widehat\lambda=14/70=0{,}2$ awarii na godzinę.
 Nie uśredniamy bez wag trzech intensywności $2/10$, $5/20$, $7/40$:
 otrzymalibyśmy inną liczbę, która nie jest MLE tego modelu.
 Jeżeli maszyny pracowały w różnych warunkach, model ze wspólnym
 $\lambda$ może być niewiarygodny, niezależnie od poprawności rachunku.
-\end{zadanie}
+\end{przyklad}
 
 \begin{twierdzenie}[MLE w modelu normalnym]\label{thm:mle-normal}
 Niech $n\ge2$, a $X_1,\ldots,X_n$ będą niezależne o rozkładzie
@@ -201,23 +344,30 @@ $\Normal(\mu,\sigma^2)$, gdzie $\mu\in\R$, $\sigma^2>0$. Dla każdej
 próby $x$ o niejednakowych współrzędnych funkcja wiarygodności ma
 jednoznaczne maksimum w
 $\widehat\mu=\bar x$ oraz
-$\widehat{\sigma^2}=n^{-1}\sum_i(x_i-\bar x)^2$.
+$\widehat{\sigma^2}=n^{-1}\sum_{i=1}^n(x_i-\bar x)^2$.
 Jeśli wszystkie obserwacje są identyczne, supremum wiarygodności jest
 nieskończone i nie jest osiągane w przestrzeni parametrów.
 \end{twierdzenie}
 \begin{proof}
 Oznaczmy $v=\sigma^2$. Z dokładnością do stałej log-wiarygodność jest
-$\ell(\mu,v)=-\frac n2\log v-(2v)^{-1}\sum_i(x_i-\mu)^2$.
+$\ell(\mu,v)=-\frac n2\log v-(2v)^{-1}\sum_{i=1}^n(x_i-\mu)^2$.
 Dla każdego ustalonego $v>0$ maksymalizacja względem $\mu$ sprowadza się
 do minimalizacji sumy kwadratów. Z lematu~\ref{lem:sum-of-squares}
 jedynym minimizatorem jest $\mu=\bar x$. Po podstawieniu
-$Q=\sum_i(x_i-\bar x)^2$ otrzymujemy
+$Q=\sum_{i=1}^n(x_i-\bar x)^2$ otrzymujemy
 $\ell(\bar x,v)=-\frac n2\log v-\frac Q{2v}+C$.
 Jeśli $Q>0$, pochodna wynosi $(Q-nv)/(2v^2)$: jest dodatnia dla
 $v<Q/n$ i ujemna dla $v>Q/n$. Gdy $v\downarrow0$ lub $v\uparrow\infty$,
 wartość funkcji dąży do $-\infty$. Jedynym maksimum jest więc $v=Q/n$.
 Gdy $Q=0$, mamy $\ell(\bar x,v)=-\frac n2\log v+C\to\infty$
 przy $v\downarrow0$, co dowodzi ostatniego twierdzenia.
+Dla $n\ge2$ i $v>0$ zdarzenie równych
+wszystkich obserwacji ma prawdopodobieństwo
+zero, gdyż wspólny rozkład próby ma gęstość
+względem $\lambda_n$ i przekątna ma miarę zero.
+Definiując $(\widehat\mu,\widehat v)=(0,1)$
+na tym zdarzeniu, otrzymujemy mierzalny MLE
+na wspólnym zbiorze pełnej miary.
 \end{proof}
 
 \begin{uwaga}[MLE i nieobciążoność to różne kryteria]
@@ -252,7 +402,7 @@ trzeba jawnie ustalić wersję gęstości.
 
 \begin{uwaga}[Kiedy nie używać zwykłych wzorów score?]
 W modelu jednostajnym nośnik zależy od $\theta$. Nie wolno więc
-formalnie różniczkować $\int_0^\theta\theta^{-1}\,\dd x=1$
+formalnie różniczkować $\int_0^\theta\theta^{-1}\,\mathrm d\lambda_1(x)=1$
 tak, jakby granice całkowania były niezależne od parametru.
 W szczególności brak średniego score równego zero przy naiwnym
 różniczkowaniu $\log(1/\theta)$. Ta rodzina nie spełnia typowych
@@ -277,13 +427,12 @@ Jeśli użyjemy całej próby, informacja jej wspólnego prawa może być różn
 od informacji jednej obserwacji; będziemy oznaczać ją przez $I_n(\theta)$.
 \end{definicja}
 
-\begin{twierdzenie}[Tożsamości informacyjne przy jawnych założeniach]\label{thm:fisher-identities}
+\begin{twierdzenie}[Identyczności informacyjne przy jawnych założeniach]\label{thm:fisher-identities}
 Niech $\Theta\subset\R$ będzie otwartym przedziałem, a $(\mathsf X,\calA,\mu)$
 przestrzenią z miarą $\sigma$-skończoną. Załóżmy, że dla każdego
 $\theta\in\Theta$ funkcja $x\mapsto p_\theta(x)$ jest dodatnią gęstością
 probabilistyczną, że istnieje wspólny zbiór $E\in\calA$ o $\mu(\mathsf X\setminus E)=0$,
-na którym $\theta\mapsto p_\theta(x)$ jest dwukrotnie
-różniczkowalna dla każdego $x\in E$, i że w otoczeniu każdej
+na którym $p_\theta(x)>0$ jest skończone dla każdego $\theta$, a $\theta\mapsto p_\theta(x)$ jest dwukrotnie różniczkowalna dla każdego $x\in E$, i że w otoczeniu każdej
 $\theta_0$ istnieją całkowalne względem $\mu$ funkcje dominujące
 $|\partial_\theta p_\theta(x)|$ oraz $|\partial^2_\theta p_\theta(x)|$.
 Dodatkowo załóżmy skończoność $\E_\theta[s_\theta(X)^2]$ i
@@ -297,20 +446,44 @@ Jeśli $X_1,\ldots,X_n$ są niezależne z tym samym prawem $P_\theta$,
 to $I_n(\theta)=nI(\theta)$.
 \end{twierdzenie}
 \begin{proof}
-Z dominacji i twierdzenia o różniczkowaniu pod całką
-$\int_{\mathsf X}\partial_\theta p_\theta\,\dd\mu
-=\partial_\theta\int_{\mathsf X}p_\theta\,\dd\mu=0$ oraz
-$\int_{\mathsf X}\partial_\theta^2p_\theta\,\dd\mu=0$.
-Ponieważ $s_\theta=(\partial_\theta p_\theta)/p_\theta$, mamy
-$\E_\theta s_\theta(X)=\int_{\mathsf X}\partial_\theta p_\theta\,\dd\mu=0$.
-Kolejne różniczkowanie logarytmu daje
-$\partial_\theta^2\log p_\theta
-=(\partial_\theta^2p_\theta)/p_\theta
--((\partial_\theta p_\theta)/p_\theta)^2$.
-Mnożymy przez $p_\theta$, całkujemy i stosujemy poprzednią równość.
-Dla niezależnej próby score jest sumą $\sum_i s_\theta(X_i)$.
+Ustalmy $\theta_0$. Ilorazy różnicowe
+$p_{\theta_0+h}(x)-p_{\theta_0}(x)$
+podzielone przez $h\ne0$ są na wspólnym
+zbiorze pełnej miary ograniczone co do
+modułu przez lokalną całkowalną majorantę
+$|\partial_\theta p_\theta(x)|$,
+z twierdzenia o wartości średniej.
+Zbieżność zdominowana daje
+\[
+ \int_{\mathsf X}\partial_\theta p_\theta(x)\,\mathrm d\mu(x)
+ =\partial_\theta\int_{\mathsf X}p_\theta(x)\,\mathrm d\mu(x)=0.
+\]
+Analogicznie ilorazy różnicowe pierwszej pochodnej
+są zdominowane przez majorantę drugiej,
+co pozwala różniczkować powyższą
+identyczność w każdym $\theta_0$ i daje
+$\int_{\mathsf X}\partial_\theta^2p_\theta(x)\,\mathrm d\mu(x)=0$.
+Pochodne są mierzalne jako granice
+mierzalnych ilorazów różnicowych.
+Z definicji score mamy zatem
+\[
+ \E_\theta s_\theta(X)=
+ \int_{\mathsf X}\frac{\partial_\theta p_\theta(x)}{p_\theta(x)}
+                              p_\theta(x)\,\mathrm d\mu(x)=0.
+\]
+Na wspólnym zbiorze pełnej miary druga pochodna logarytmu wynosi
+\[
+ \partial_\theta^2\log p_\theta
+ =\frac{\partial_\theta^2p_\theta}{p_\theta}
+            -\left(\frac{\partial_\theta p_\theta}{p_\theta}\right)^2.
+\]
+Mnożymy przez $p_\theta(x)$ i całkujemy
+względem $\mu(x)$ po $\mathsf X$:
+pierwszy składnik po prawej ma całkę zero,
+a drugi daje $-I(\theta)$.
+Dla niezależnej próby score jest sumą $\sum_{i=1}^n s_\theta(X_i)$.
 Każdy składnik ma średnią zero i skończony drugi moment, a różne składniki
-są niezależne, toteż $\E(\sum_i s_\theta(X_i))^2=nI(\theta)$.
+są niezależne, toteż $\E_\theta[(\sum_{i=1}^n s_\theta(X_i))^2]=nI(\theta)$.
 \end{proof}
 
 \begin{przyklad}[Informacja dla Bernoulliego i modelu normalnego]
@@ -327,8 +500,8 @@ o różnych jednostkach bez uwzględnienia transformacji.
 
 \section{Rodziny wykładnicze i skąd biorą się proste statystyki}
 \begin{definicja}[Jednoparametrowa naturalna rodzina wykładnicza]\label{def:exp-family}
-Niech $J\subset\R$ będzie otwartym przedziałem, $h:\mathsf X\to[0,\infty)$
-i $T:\mathsf X\to\R$ funkcjami mierzalnymi, a $\mu$ ustaloną miarą.
+Niech $J\subset\R$ będzie otwartym przedziałem, $(\mathsf X,\calA,\mu)$ przestrzenią z miarą $\sigma$-skończoną, $h:\mathsf X\to[0,\infty)$
+i $T:\mathsf X\to\R$ funkcjami mierzalnymi.
 Załóżmy, że
 $0<\int_{\mathsf X}h(x)e^{\eta T(x)}\,\dd\mu(x)<\infty$ dla wszystkich $\eta\in J$.
 Definiujemy
@@ -342,22 +515,50 @@ W definicji~\ref{def:exp-family} załóżmy, że $J$ jest otwarty.
 Wtedy $A$ jest dwukrotnie różniczkowalna na $J$ i
 $A'(\eta)=\E_\eta T(X)$, $A''(\eta)=\Var_\eta(T(X))\ge0$.
 Dla niezależnej próby z tej rodziny log-wiarygodność ma postać
-$\ell(\eta)=\eta\sum_iT(x_i)-nA(\eta)+\sum_i\log h(x_i)$
+$\ell(\eta)=\eta\sum_{i=1}^nT(x_i)-nA(\eta)+\sum_{i=1}^n\log h(x_i)$
 na zbiorze obserwacji o dodatnim $h(x_i)$.
 \end{twierdzenie}
 \begin{proof}
-Niech $Z(\eta)=\int_{\mathsf X}h e^{\eta T}\,\dd\mu$. Dla ustalonego
+Niech $Z(\eta)=\int_{\mathsf X}h(x)e^{\eta T(x)}\,\mathrm d\mu(x)$. Dla ustalonego
 $\eta\in J$ wybierzmy $\delta>0$ tak, że
-$[\eta-2\delta,\eta+2\delta]\subset J$. Dla $k=1,2$ wyrażenie
-$|T|^k e^{\eta T}$ jest z góry ograniczone przez stałą razy
-$e^{(\eta-\delta)T}+e^{(\eta+\delta)T}$.
-Po pomnożeniu przez $h$ otrzymujemy całkowalną funkcję dominującą,
-więc możemy dwukrotnie różniczkować pod całką:
-$Z'(\eta)=\int_{\mathsf X}T h e^{\eta T}\,\dd\mu$,
-$Z''(\eta)=\int_{\mathsf X}T^2 h e^{\eta T}\,\dd\mu$.
+$[\eta-2\delta,\eta+2\delta]\subset J$. Dla $k=0,1,2$ i każdego $\xi\in[\eta-\delta,\eta+\delta]$
+mamy
+\[
+ |T(x)|^k e^{\xi T(x)}
+ \le C_{k,\delta}
+ \big(e^{(\eta-2\delta)T(x)}+
+       e^{(\eta+2\delta)T(x)}\big).
+\]
+Istotnie $|u|^k\le C_{k,\delta} e^{\delta|u|}$
+dla $u\in\R$; rozpatrując $u=T(x)\ge0$
+i $u<0$ oraz krańce przedziału dla $\xi$
+otrzymujemy podaną majorantę. Po pomnożeniu
+przez $h(x)$ prawa strona jest całkowalna
+z założenia definicji rodziny.
+Ilorazy różnicowe zerowej i pierwszej
+pochodnej podcałkowej są zdominowane
+przez te same majoranty z twierdzenia
+o wartości średniej. Z twierdzenia
+o zbieżności zdominowanej wynika
+\[
+ Z'(\eta)=\int_{\mathsf X}T(x)h(x)e^{\eta T(x)}\,\mathrm d\mu(x),
+ \qquad
+ Z''(\eta)=\int_{\mathsf X}T(x)^2h(x)e^{\eta T(x)}\,\mathrm d\mu(x).
+\]
 Ponieważ $A=\log Z$, mamy $A'=Z'/Z=\E_\eta T(X)$ i
 $A''=Z''/Z-(Z'/Z)^2=\Var_\eta T(X)$.
 Ostatnią równość otrzymujemy przez zsumowanie logarytmów gęstości.
+Score pojedynczej obserwacji w naturalnym parametrze
+to $T(X)-A'(\eta)$, zatem $I(\eta)=A''(\eta)$.
+Gdy $T$ nie jest stałe prawie na pewno
+względem $P_\eta$, mamy $A''(\eta)>0$.
+Prawa tej rodziny są równoważne na zbiorze
+$\{h>0\}$, więc własność niestałości zachodzi
+albo dla wszystkich parametrów, albo dla żadnego.
+W pierwszym przypadku $A$ jest ściśle wypukła,
+log-wiarygodność zaś ściśle wklęsła w naturalnym
+parametrze; rozwiązanie równania score we wnętrzu
+jest wtedy jedynym maksymalizatorem, jeżeli istnieje.
 \end{proof}
 
 \begin{przyklad}[Postać kanoniczna Bernoulliego]
@@ -365,7 +566,7 @@ Jeżeli $p\in(0,1)$ i $\eta=\log(p/(1-p))$, to
 $\Prob_\eta(X=x)=\exp\{\eta x-\log(1+e^\eta)\}$ dla $x\in\{0,1\}$.
 Zatem $T(x)=x$, $A(\eta)=\log(1+e^\eta)$, a równanie score dla
 $n$ niezależnych obserwacji ma postać
-$\sum_i x_i-nA'(\eta)=0$. Ponieważ
+$\sum_{i=1}^n x_i-nA'(\eta)=0$. Ponieważ
 $A'(\eta)=e^\eta/(1+e^\eta)=p$, wracamy do
 $\widehat p=\bar x$ dla $0<\bar x<1$.
 Dla $\bar x\in\{0,1\}$ optimum występuje na granicy
@@ -375,10 +576,14 @@ $\eta\to\mp\infty$ i nie ma skończonego MLE w parametryzacji $\eta\in\R$.
 \section{Dlaczego MLE ma sens asymptotyczny? Dywergencja Kullbacka--Leiblera}
 \begin{definicja}[Dywergencja Kullbacka--Leiblera]\label{def:kl}
 Niech $P$ i $Q$ będą miarami probabilistycznymi z gęstościami $p$ i $q$
-względem wspólnej miary $\mu$. Jeśli $P\ll Q$, definiujemy
-$D_{\mathrm{KL}}(P\|Q)=\int_{\mathsf X}p(x)\log\frac{p(x)}{q(x)}\,\dd\mu(x)$,
+względem wspólnej miary $\sigma$-skończonej $\mu$. Jeśli $P\ll Q$, definiujemy
+$D_{\mathrm{KL}}(P\|Q)=\int_{\{x\in\mathsf X:p(x)>0\}}p(x)\log\frac{p(x)}{q(x)}\,\mathrm d\mu(x)$,
 z konwencją, że całkujemy po zbiorze $\{p>0\}$, a iloraz
 $p/q$ ma znaczenie tylko tam, gdzie $q>0$; $0\log0$ interpretujemy jako $0$.
+Dla dowolnych $P,Q$ można wybrać dominującą
+miarę $\mu=P+Q$. Niezależność definicji
+od wyboru miary i istnienie całki rozszerzonej
+wykażemy poniżej.
 Jeśli $P$ nie jest absolutnie ciągła względem $Q$, definiujemy
 $D_{\mathrm{KL}}(P\|Q)=+\infty$.
 \end{definicja}
@@ -395,16 +600,126 @@ $\log p_\theta(X)$ są całkowalne przy $P_{\theta_0}$, to
 \]
 \end{twierdzenie}
 \begin{proof}
-W przypadku $P\ll Q$ zdefiniujmy pochodną $r=\dd P/\dd Q$.
+W przypadku $P\ll Q$ zdefiniujmy pochodną
+$r=\mathrm dP/\mathrm dQ$.
+Względem dowolnej wspólnej miary dominującej
+$\mu$ weźmy nieujemne skończone wersje $p,q$.
+Na zbiorze $\{q=0\}$ mamy $p=0$ $\mu$-prawie
+wszędzie z $P\ll Q$, a na $\{q>0\}$
+funkcja $p/q$ jest wersją $r$,
+bo dla każdego $A\in\calA$:
+\[
+ \int_A (p/q)(x)\,Q(\mathrm dx)
+ =\int_{A\cap\{q>0\}}p(x)\,\mathrm d\mu(x)=P(A).
+\]
+Przyjmujemy iloraz zero na $\{q=0\}$.
+Część ujemna $r\log r$ jest ograniczona
+przez $1/e$ z minimum funkcji $t\log t$,
+więc całka względem miary probabilistycznej
+$Q$ jest dobrze określona, nawet gdy część
+dodatnia jest nieskończona.
+Z powyższej równości
+$D_{\mathrm{KL}}(P\|Q)=\int_{\mathsf X}r(x)\log r(x)\,Q(\mathrm dx)$
+nie zależy od dominującej miary ani wersji
+gęstości.
 Funkcja $\phi(t)=t\log t-t+1$ dla $t\ge0$ jest nieujemna;
 osiąga zero tylko w $t=1$ (pochodna dla $t>0$ to $\log t$, a druga
-pochodna $1/t>0$). Ponieważ $\int_{\mathsf X}r\,\dd Q=1$, mamy
-$\int_{\mathsf X}\phi(r)\,\dd Q=\int_{\mathsf X}r\log r\,\dd Q=D_{\mathrm{KL}}(P\|Q)\ge0$.
+pochodna $1/t>0$). Ponieważ $\int_{\mathsf X}r(x)\,Q(\mathrm dx)=1$, mamy
+$\int_{\mathsf X}\phi(r(x))\,Q(\mathrm dx)=\int_{\mathsf X}r(x)\log r(x)\,Q(\mathrm dx)=D_{\mathrm{KL}}(P\|Q)\ge0$.
 Jeżeli całka jest zerowa, $\phi(r)=0$ $Q$-prawie wszędzie,
 czyli $r=1$ $Q$-prawie wszędzie i $P=Q$.
 Dla $P\not\ll Q$ dywergencja jest nieskończona z definicji.
-Ostatnią równość otrzymujemy przez odjęcie obu całkowalnych logarytmów
-i zastosowanie definicji $D_{\mathrm{KL}}$.
+Dla ostatniej równości zauważmy najpierw, że
+całkowalność $\log p_\theta(X)$ względem $P_{\theta_0}$
+oznacza $p_\theta(X)>0$ prawie na pewno
+względem $P_{\theta_0}$. Jeśli $P_\theta(A)=0$,
+to $p_\theta$ jest zerowa $\mu$-prawie wszędzie na $A$,
+a ponieważ $P_{\theta_0}\ll\mu$, ten zbiór
+ma również zerowe prawdopodobieństwo względem
+$P_{\theta_0}$. Stąd $P_{\theta_0}\ll P_\theta$.
+Pochodna tych praw jest ilorazem gęstości
+względem wspólnej miary, co już udowodniliśmy.
+Odjęcie obu całkowalnych logarytmów daje więc
+dokładnie dywergencję KL i ostatnią identyczność.
+\end{proof}
+
+\begin{wniosek}[Addytywność dywergencji i redukcja danych]
+\label{cor:rp4-03-kl-product-processing}
+Dla par praw $P_i,Q_i$ na przestrzeniach
+mierzalnych $(\mathsf X_i,\calA_i)$,
+$1\le i\le n$, zachodzi
+\[
+ D_{\mathrm{KL}}\left(
+        \bigotimes_{i=1}^nP_i\ \middle\|\
+        \bigotimes_{i=1}^nQ_i\right)
+ =\sum_{i=1}^nD_{\mathrm{KL}}(P_i\|Q_i).
+\]
+Dla miar probabilistycznych $P,Q$ na
+$(\mathsf X,\calA)$ i mierzalnego odwzorowania
+$T:(\mathsf X,\calA)\to(\mathsf Y,\mathcal C)$
+mamy nierówność
+\[
+ D_{\mathrm{KL}}(P\circ T^{-1}\|Q\circ T^{-1})
+ \le D_{\mathrm{KL}}(P\|Q).
+\]
+\end{wniosek}
+\begin{proof}
+Jeżeli dla pewnego $i$ nie zachodzi
+$P_i\ll Q_i$, to istnieje $A\in\calA_i$
+o $Q_i(A)=0$, $P_i(A)>0$.
+Odpowiedni zbiór cylindryczny pokazuje
+brak absolutnej ciągłości miar iloczynowych,
+zatem obie strony pierwszej równości są
+nieskończone.
+W przeciwnym przypadku
+$r_i=\mathrm dP_i/\mathrm dQ_i$,
+a iloczyn $\prod_{i=1}^n r_i(x_i)$
+jest pochodną Radona--Nikodyma miar
+iloczynowych: sprawdzamy to na prostokątach
+z Tonellego, a następnie z jednoznaczności
+miar na generującym $\pi$-układzie.
+Dla $P_i$-prawie wszystkich $x_i$
+mamy $0<r_i(x_i)<\infty$,
+więc logarytm produktu jest
+sumą logarytmów.
+Ponieważ części ujemne $r_i\log r_i$
+są całkowalne względem $Q_i$,
+ujemne części $\log r_i$ są całkowalne
+względem $P_i$. Możemy zatem całkować
+skończoną sumę względem produktu
+$\bigotimes P_i$ (dodatnie części
+mogą mieć całkę nieskończoną).
+Otrzymujemy dokładnie pierwszą równość.
+
+Dla drugiej nierówności wystarcza
+przypadek $P\ll Q$, bo w przeciwnym
+razie prawa strona to $+\infty$.
+Jeśli $r=\mathrm dP/\mathrm dQ$, to
+$P_T=P\circ T^{-1}\ll Q_T=Q\circ T^{-1}$.
+Niech $g=\mathrm dP_T/\mathrm dQ_T$.
+Dla każdego $B\in\mathcal C$
+\[
+ \int_{T^{-1}(B)}g(T(x))\,Q(\mathrm dx)
+ =P_T(B)=\int_{T^{-1}(B)}r(x)\,Q(\mathrm dx).
+\]
+Ponieważ zbiory $T^{-1}(B)$ tworzą
+$\sigma(T)$, jest to dokładnie warunek
+$g\circ T=\E_Q[r\mid\sigma(T)]$.
+Funkcja $\phi(u)=u\log u-u+1$ jest
+nieujemna i wypukła, zatem warunkowa
+nierówność Jensena daje
+\[
+ \E_Q\phi(g\circ T)\le\E_Q\phi(r).
+\]
+Jeżeli prawa strona jest nieskończona,
+nierówność jest trywialna; w przeciwnym
+przypadku stosujemy Jensen do całkowalnej
+$\phi(r)$. Z pierwszej części
+Twierdzenia~\ref{thm:kl-basic} te
+oczekiwania są odpowiednimi dywergencjami.
+Oznacza to, że zastąpienie danych mierzalną
+statystyką nie zwiększa tego miernika
+rozdzielności rozkładów.
 \end{proof}
 
 \emph{Intuicja.} Przy prawdziwym parametrze $\theta_0$ oczekiwany
@@ -414,16 +729,27 @@ $\theta$ mamy zbieżność uśrednionej log-wiarygodności. To jednak nie
 wystarcza do zgodności MLE: maksimum jest wyznaczane po \emph{wszystkich}
 parametrach naraz. Potrzebne jest odpowiednie \emph{jednostajne}
 kontrolowanie log-wiarygodności.
+W Lemacie~\ref{lem:uniform-lln} udowodnimy
+jednostajne prawo wielkich liczb przy
+warunku Lipschitza; tutaj oddzielamy
+deterministyczny argument o maksimum
+od hipotez zapewniających tę zbieżność.
 
 \begin{twierdzenie}[Elementarne twierdzenie o zgodności maksymalizatora]\label{thm:argmax-consistency}
 Niech $(\Theta,d)$ będzie zwartą przestrzenią metryczną,
 $M:\Theta\to\R$ funkcją ciągłą o jedynym maksimum w $\theta_0$.
-Niech $M_n:\Theta\to\R$ będą losowymi funkcjami ciągłymi, dla których
+Niech $M_n:\Theta\to\R$ będą losowymi funkcjami ciągłymi (dla każdego parametru oddzielnie mierzalnymi względem wyniku losowania), dla których
 $\sup_{\theta\in\Theta}|M_n(\theta)-M(\theta)|\to0$ prawie na pewno.
 Jeśli $\widehat\theta_n$ są mierzalnymi maksymalizatorami $M_n$, to
 $\widehat\theta_n\to\theta_0$ prawie na pewno.
 \end{twierdzenie}
 \begin{proof}
+Supremum różnicy jest mierzalne, bo przez
+ciągłość możemy brać je po przeliczalnym
+zbiorze gęstym w zwartej przestrzeni metrycznej.
+Pracujemy na wspólnym zdarzeniu
+prawdopodobieństwa jeden, na którym
+zbieżność jednostajna zachodzi.
 Ustalmy $\varepsilon>0$. Zbiór
 $K_\varepsilon=\{\theta\in\Theta:d(\theta,\theta_0)\ge\varepsilon\}$
 jest zwarty. Jeżeli jest pusty, twierdzenie dla tego $\varepsilon$
@@ -466,7 +792,7 @@ Nie traktujemy $L_{\mathrm{prof}}$ jako rozkładu prawdopodobieństwa na $\Psi$.
 \end{definicja}
 
 \begin{przyklad}[Profilowanie wariancji w modelu normalnym]
-Dla obserwacji $x$ takich, że $Q(\mu)=\sum_i(x_i-\mu)^2>0$
+Dla obserwacji $x$ takich, że $Q(\mu)=\sum_{i=1}^n(x_i-\mu)^2>0$
 dla każdej $\mu$, maksimum wiarygodności względem wariancji przy ustalonym
 $\mu$ osiąga się w $\widehat v_\mu=Q(\mu)/n$. Po podstawieniu
 otrzymujemy $L_{\mathrm{prof}}(\mu;x)\propto Q(\mu)^{-n/2}$.
@@ -476,10 +802,13 @@ lecz rozkład statystyki ilorazu wiarygodności wymaga odrębnej teorii.
 \end{przyklad}
 
 \begin{stwierdzenie}[Niezmienniczość MLE względem zmiany parametryzacji]
-Niech $g:\Theta\to\Phi$ będzie bijekcją, a $\widehat\theta$ maksymalizatorem
+Niech $g:\Theta\to\Phi$ będzie bijekcją mierzalną w obie strony, a $\widehat\theta$ maksymalizatorem
 $L_x$ w $\Theta$. W parametryzacji $\varphi=g(\theta)$ funkcja wiarygodności
 ma postać $\widetilde L_x(\varphi)=L_x(g^{-1}(\varphi))$.
 Wtedy $g(\widehat\theta)$ jest maksymalizatorem $\widetilde L_x$.
+Jeśli $\widehat\theta$ jest mierzalnym MLE na wspólnym
+zbiorze pełnej miary, to $g(\widehat\theta)$ jest mierzalnym MLE
+w nowej parametryzacji.
 \end{stwierdzenie}
 \begin{proof}
 Dla każdego $\varphi\in\Phi$ istnieje $\theta=g^{-1}(\varphi)$.
@@ -490,10 +819,10 @@ $\widetilde L_x(\varphi)=L_x(\theta)\le L_x(\widehat\theta)
 
 \begin{uwaga}[Praktyczna pułapka: transformacja parametru]
 Przy zastąpieniu parametru $\sigma$ parametrem $\sigma^2$ \emph{nie}
-mnożymy wiarygodności przez Jacobian zmiany zmiennej: jest to zmiana
+mnożymy wiarygodności przez Jakobian zmiany zmiennej: jest to zmiana
 \emph{parametryzacji modelu}, a nie transformacja gęstości rozkładu
-losowego parametru. Jacobian pojawiłby się natomiast przy przekształcaniu
-gęstości \emph{prioru} w teorii bayesowskiej.
+losowego parametru. Jakobian pojawiłby się natomiast przy przekształcaniu
+gęstości rozkładu \emph{a priori} w teorii bayesowskiej.
 \end{uwaga}
 
 \section{Jak dobierać narzędzie w praktyce? Porównania i ograniczenia}
@@ -503,7 +832,7 @@ gęstości \emph{prioru} w teorii bayesowskiej.
 \textbf{Problem} & \textbf{Metoda / pierwsze obliczenie} & \textbf{Co koniecznie sprawdzić?}\\
 \midrule
 Odsetek wad & $\widehat p=k/n$ z modelu Bernoulliego & Zależność w partiach; reprezentatywność\\
-Liczba awarii w różnych okresach & $\widehat\lambda=\sum_i y_i/\sum_i t_i$ & Ekspozycję; nadmierną dyspersję\\
+Liczba awarii w różnych okresach & $\widehat\lambda=\sum_{i=1}^m y_i/\sum_{i=1}^m t_i$ & Ekspozycję; nadmierną dyspersję\\
 Pomiar około stałego poziomu & MLE średniej i wariancji w modelu normalnym & Ogony; odstające pomiary; dopasowanie rozkładu\\
 Nieznany górny kres rozkładu & Maksimum próby w modelu $U(0,\theta)$ & Czy rzeczywiście występuje ostry kres nośnika?\\
 Parametry zakłócające & Profilowanie lub wspólna optymalizacja & Wielomodalność; różnice identyfikowalności\\
