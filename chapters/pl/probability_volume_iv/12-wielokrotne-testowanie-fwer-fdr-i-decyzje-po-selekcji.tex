@@ -32,11 +32,14 @@ Dodatkowo $\mathrm{FDP}=V/(R\vee1)$ oznacza
 \emph{zrealizowany} udział fałszywych odkryć.
 \end{definicja}
 
-FWER dotyczy zdarzenia, że \emph{jakikolwiek} wniosek
-jest fałszywy. FDR dopuszcza pewną liczbę błędnych
+FWER dotyczy zdarzenia, że \emph{co najmniej jedna prawdziwa
+hipoteza zerowa została odrzucona}. FDR dopuszcza pewną liczbę błędnych
 odkryć, ale kontroluje \emph{średni} ich udział.
 Nie oznacza to, że w danym konkretnym badaniu udział
-błędnych odkryć jest nie większy niż $5\%$.
+błędnych odkryć jest nie większy niż $5\%$. Punktowo mamy
+$0\le V/(R\vee1)\le\ind{\{V\ge1\}}$, więc
+$\mathrm{FDR}\le\mathrm{FWER}$. Gdy wszystkie hipotezy zerowe
+są prawdziwe, $V=R$, zatem obie miary są równe.
 
 \begin{definicja}[Silna i słaba kontrola FWER]
 Procedura ma \emph{silną kontrolę FWER} na poziomie
@@ -60,8 +63,8 @@ niej nie można go automatycznie stosować.
 
 \section{Bonferroni: prosta gwarancja bez niezależności}
 \begin{twierdzenie}[Procedura Bonferroniego]\label{thm:bonferroni}
-Niech $p_1,\ldots,p_m$ będą mierzalnymi wartościami p
-dla ustalonej rodziny hipotez i niech dla każdego
+Niech $0<\alpha<1$ i $p_1,\ldots,p_m$ będą mierzalnymi
+wartościami p o wartościach w $[0,1]$ dla ustalonej rodziny hipotez i niech dla każdego
 $i\in I_0$ oraz każdego $u\in[0,1]$ zachodzi
 $P(p_i\le u)\le u$. Bez żadnych założeń o wzajemnej
 zależności wartości p reguła
@@ -82,6 +85,22 @@ poszczególnych wartości p otrzymujemy
 \]
 Dowód nie wykorzystuje niezależności ani liczby fałszywych
 hipotez w rodzinie.
+\end{proof}
+
+
+\begin{wniosek}[Ważona procedura Bonferroniego]
+Niech ustalone przed obserwacją danych wagi $w_i\ge0$ spełniają
+$\sum_iw_i\le1$. Przy założeniach twierdzenia~\ref{thm:bonferroni}
+reguła odrzucenia $H_i$ dla $p_i\le\alpha w_i$ ma silną
+kontrolę FWER. Jeśli $w_i=0$, prawdziwa hipoteza zerowa
+nie jest odrzucana z dodatnim prawdopodobieństwem.
+\end{wniosek}
+\begin{proof}
+Nierówność sumy daje
+$P(V\ge1)\le\sum_{i\in I_0}P(p_i\le\alpha w_i)
+\le\alpha\sum_{i\in I_0}w_i\le\alpha$.
+Dla $w_i=0$ korzystamy z $P(p_i\le0)=0$ dla $i\in I_0$.
+Wagi zależne od danych nie są objęte tym dowodem.
 \end{proof}
 
 \begin{wniosek}[Jednoczesne przedziały ufności]
@@ -162,6 +181,49 @@ mamy $p_{(i)}\le p_{(j)}\le\alpha/m\le
 przed pozycją $j$ i również odrzuci $H_{(j)}$.
 \end{proof}
 
+
+\begin{twierdzenie}[Zasada testowania domkniętego]
+\label{thm:rp4-12-closure}
+Dla każdej niepustej podrodziny $J\subseteq\{1,\ldots,m\}$
+niech $\varphi_J$ będzie testem poziomu $\alpha$ złożonej
+hipotezy $H_J=\bigcap_{j\in J}H_j$. Odrzucamy elementarną
+hipotezę $H_i$ wtedy i tylko wtedy, gdy $\varphi_J=1$
+dla każdego $J$ zawierającego $i$. Procedura ma silną
+kontrolę FWER bez założenia niezależności.
+\end{twierdzenie}
+\begin{proof}
+Dla ustalonego prawdziwego modelu niech $I_0$ będzie zbiorem
+prawdziwych hipotez. Jeżeli $I_0=\varnothing$, nie ma błędnych
+odrzuceń. W przeciwnym razie $H_{I_0}$ jest prawdziwa.
+Każde fałszywe odrzucenie $H_i$ z $i\in I_0$ wymaga
+odrzucenia $H_{I_0}$, bo $I_0$ jest jednym ze zbiorów
+zawierających $i$. Zatem
+$P(V\ge1)\le P(\varphi_{I_0}=1)\le\alpha$.
+\end{proof}
+
+\begin{wniosek}[Holm jako testowanie domknięte z Bonferronim]
+Jeśli lokalny test $H_J$ odrzuca wtedy i tylko wtedy, gdy
+$\min_{j\in J}p_j\le\alpha/|J|$, to procedura z
+twierdzenia~\ref{thm:rp4-12-closure} jest dokładnie procedurą Holma.
+\end{wniosek}
+\begin{proof}
+Lokalny test ma poziom co najwyżej $\alpha$ na $H_J$
+z nierówności Bonferroniego, gdyż wszystkie $H_j$, $j\in J$,
+są wtedy prawdziwe. Załóżmy, że Holm odrzuca $H_{(i)}$.
+Dla dowolnego $J$ zawierającego tę hipotezę niech $r\le i$
+będzie najmniejszą pozycją uporządkowanej rodziny należącą do $J$.
+Wtedy $|J|\le m-r+1$ i
+$\min_{j\in J}p_j=p_{(r)}\le\alpha/(m-r+1)\le\alpha/|J|$,
+bo Holm zaliczył wszystkie kroki do $i$. Każdy lokalny test
+wymagany do odrzucenia $H_{(i)}$ zatem odrzuca.
+Odwrotnie, jeśli procedura domknięta odrzuca $H_{(i)}$, to
+dla każdego $r\le i$ zbiór pozycji $J_r=\{(r),(r+1),\ldots,(m)\}$
+zawiera $H_{(i)}$, więc wymaga odrzucenia lokalnego testu.
+Jego warunek to $p_{(r)}\le\alpha/(m-r+1)$.
+Wszystkie kroki do $i$ są więc spełnione i Holm odrzuca
+tę hipotezę. Argument nie wymaga braku remisów.
+\end{proof}
+
 \begin{przyklad}[Cztery porównania zaplanowane z góry]
 Przypuśćmy, że $m=4$, $\alpha=0{,}05$ i obserwowane
 wartości p wynoszą
@@ -234,29 +296,75 @@ Niech $R_i^0\ge1$ oznacza liczbę odrzuceń w tej
 zmodyfikowanej próbie. Z własności krokowej konstrukcji
 BH wynika, że na zdarzeniu, w którym oryginalna
 procedura odrzuca $H_i$, zachodzi $R=R_i^0$.
-Rzeczywiście, ustawienie już odrzuconej wartości p na
-zero nie może zmniejszyć maksymalnego indeksu $R$;
-nie może też go zwiększyć: pozostałe wartości nie
-zmieniły się, a żaden indeks większy niż $R$ nie
-spełniał wcześniej warunku progowego.
-
-Warunek odrzucenia $H_i$ pociąga
-$p_i\le qR_i^0/m$. Zatem, warunkując względem
+Rzeczywiście, jeśli $H_i$ została odrzucona, zajmuje pozycję
+nie większą niż $R$. Zmniejszenie tej wartości p nie zmienia
+żadnej statystyki pozycyjnej o indeksie większym niż $R$,
+a pozostałe nie mogą wzrosnąć. Zatem $R_i^0=R$.
+Odwrotnie, jeżeli $p_i\le qR_i^0/m$, to nawet po przywróceniu
+$p_i$ co najmniej $R_i^0$ wartości pozostaje nie większych
+niż $qR_i^0/m$: w zmodyfikowanej rodzinie jest ich co najmniej
+$R_i^0$, w tym zmienione zero. Przywracamy wartość nie większą
+niż ten sam próg. Stąd $R\ge R_i^0$; jednocześnie $R\le R_i^0$,
+bo zwiększenie wartości p nie może zwiększyć maksymalnego
+indeksu. Więc $R=R_i^0$, a $H_i$ została odrzucona.
+Mamy zatem dokładną równoważność
+$\{H_i\ \text{odrzucona}\}=\{p_i\le qR_i^0/m\}$.
+Zatem, warunkując względem
 wszystkich $p_j$ z $j\ne i$ i używając ich
 niezależności od $p_i$, otrzymujemy
 \[
  \E\left[\frac{\ind{\{H_i\ \text{odrzucona}\}}}{R\vee1}
  \ \middle|\ (p_j)_{j\ne i}\right]
- \le\frac1{R_i^0}P\left(p_i\le\frac{qR_i^0}{m}
+ =\frac1{R_i^0}P\left(p_i\le\frac{qR_i^0}{m}
  \ \middle|\ (p_j)_{j\ne i}\right)
  \le\frac q m.
 \]
-Ostatnia nierówność wynika z ważności $p_i$ i
-$1\le R_i^0\le m$. Sumując po $i\in I_0$
+Ostatnia nierówność wynika z poprawności $p_i$ i
+$1\le R_i^0\le m$. Jeśli prawdziwe wartości p mają dokładnie
+rozkład jednostajny, to zachodzi w niej równość, a więc
+$\mathrm{FDR}=m_0q/m$. Niezależność pomiędzy fałszywymi
+wartościami p nie jest potrzebna: wystarcza, aby każda
+prawdziwa wartość p była niezależna od wektora pozostałych. Sumując po $i\in I_0$
 i biorąc wartości oczekiwane, dostajemy
 $\mathrm{FDR}=\sum_{i\in I_0}
 \E[\ind{\{H_i\ \text{odrzucona}\}}/(R\vee1)]
 \le m_0q/m$, co dowodzi twierdzenia.
+\end{proof}
+
+
+\begin{stwierdzenie}[Wartości p skorygowane dla procedur krokowych]
+Dla uporządkowanych wartości $p_{(1)}\le\cdots\le p_{(m)}$
+definiujemy
+\[
+ \begin{aligned}
+ p^{\rm Bonf}_{(i)}&=\min(1,mp_{(i)}),\\
+ p^{\rm Holm}_{(i)}&=\min\bigl(1,\max_{1\le j\le i}(m-j+1)p_{(j)}\bigr),\\
+ p^{\rm BH}_{(i)}&=\min\bigl(1,\min_{i\le j\le m}mp_{(j)}/j\bigr),\\
+ p^{\rm BY}_{(i)}&=\min\bigl(1,\min_{i\le j\le m}mH_mp_{(j)}/j\bigr),
+ \qquad H_m=\sum_{j=1}^m1/j.
+ \end{aligned}
+\]
+Dla poziomu $\alpha$ (Bonferroni, Holm) lub $q$ (BH, BY)
+odrzucenie danej hipotezy jest równoważne nierówności
+$ p^{\rm skoryg}_{(i)}\le\alpha$ lub $p^{\rm skoryg}_{(i)}\le q$.
+Wartości skorygowane są niemalejące względem pozycji $i$.
+\end{stwierdzenie}
+\begin{proof}
+Dla Bonferroniego równoważność jest bezpośrednia.
+Dla Holma odrzucenie na pozycji $i$ jest równoważne
+spełnieniu nierówności $(m-j+1)p_{(j)}\le\alpha$ dla wszystkich
+$j\le i$, czyli ograniczeniu ich maksimum.
+Dla BH odrzucenie na pozycji $i$ wymaga $R\ge i$, co
+jest równoważne istnieniu indeksu $j\ge i$ spełniającego
+$p_{(j)}\le jq/m$. Przestawiając nierówność otrzymujemy
+ograniczenie minimum $mp_{(j)}/j$. Dla BY argument jest
+ten sam po zastąpieniu $q$ przez $q/H_m$.
+Ponieważ poziomy są mniejsze od $1$, obcięcie do jedności
+nie zmienia decyzji. Maksimum po rosnącym zbiorze indeksów
+nie może maleć, a minimum po malejącym zbiorze nie może
+maleć; stąd monotoniczność. Przy remisach obie procedury
+krokowe mają tę samą decyzję dla wszystkich remisujących
+pozycji, zgodnie z równoważnościami.
 \end{proof}
 
 \begin{przyklad}[Te same cztery testy, inny cel]
@@ -279,9 +387,55 @@ skorelowanych pomiarów. Nie wolno wtedy bez komentarza
 stosować dowodu BH, który wykorzystywał niezależność
 $p_i$ od pozostałych wartości p.
 
+
+\begin{twierdzenie}[Kontrola BH przy dodatniej zależności progowej]
+\label{thm:rp4-12-prds}
+Niech wartości p będą poprawne na prawdziwych hipotezach
+zerowych. Załóżmy dodatkowo, że dla każdego $i\in I_0$ i
+każdego borelowskiego zbioru rosnącego $D\subseteq[0,1]^m$
+funkcja
+$t\mapsto P((p_1,\ldots,p_m)\in D\mid p_i\le t)$
+jest niemalejąca na zbiorze $t$ takich, że $P(p_i\le t)>0$.
+Zbiór rosnący oznacza, że $x\in D$ i $y_j\ge x_j$ dla
+każdego $j$ implikują $y\in D$.
+Wówczas BH spełnia $\mathrm{FDR}\le m_0q/m$.
+\end{twierdzenie}
+\begin{proof}
+Niech $t_r=rq/m$, $1\le r\le m$. Dla ustalonego $i\in I_0$,
+jeśli $R=r\ge1$, odrzucenie $H_i$ następuje dokładnie
+gdy $p_i\le t_r$. Istotnie, $p_{(r)}\le t_r$;
+gdyby dodatkowy indeks miał $p_j\le t_r$, to
+$p_{(r+1)}\le t_r<t_{r+1}$, wbrew maksymalności $r$.
+Zatem wkład $i$-tej hipotezy do FDR wynosi
+\[
+ \sum_{r=1}^m\frac{P(p_i\le t_r,R=r)}r
+ \le\frac qm\sum_{r=r_0}^{m}P(R=r\mid p_i\le t_r),
+\]
+gdzie $r_0$ jest najmniejszym indeksem, dla którego
+$P(p_i\le t_{r_0})>0$ (jeśli nie istnieje, wkład wynosi zero).
+Nierówność wynika z $P(p_i\le t_r)\le t_r$.
+Zbiór $D_s=\{R\le s\}$ jest rosnący:
+zwiększenie współrzędnych p nie może zwiększyć $R$.
+Dla $r>r_0$ z warunku zależności mamy
+\[
+ P(R\le r-1\mid p_i\le t_r)\ge
+ P(R\le r-1\mid p_i\le t_{r-1}).
+\]
+Rozpisując $P(R=r\mid p_i\le t_r)$ jako różnicę
+prawdopodobieństw $R\le r$ i $R\le r-1$, odrzucając
+nieujemny składnik dla $r=r_0$ i stosując powyższą
+nierówność dalej, otrzymujemy teleskopową sumę
+\[
+ \sum_{r=r_0}^{m}P(R=r\mid p_i\le t_r)
+ \le P(R\le m\mid p_i\le t_m)=1.
+\]
+Każdy wkład jest zatem ograniczony przez $q/m$; sumowanie
+po prawdziwych hipotezach kończy dowód.
+\end{proof}
+
 \begin{twierdzenie}[Korekta Benjamini--Yekutieli]\label{thm:by}
-Niech $p_1,\ldots,p_m$ będą dowolnie zależnymi
-wartościami p, przy czym dla każdego $i\in I_0$
+Niech $q\in(0,1)$ i
+$p_1,\ldots,p_m$ będą dowolnie zależnymi wartościami p, przy czym dla każdego $i\in I_0$
 i $u\in[0,1]$ zachodzi $P(p_i\le u)\le u$.
 Niech $H_m=\sum_{r=1}^m1/r$. Jeśli w procedurze BH
 z definicji~\ref{def:bh} zastąpimy próg $iq/m$ progiem
@@ -310,7 +464,7 @@ sumy przez części (współczynniki $1/r$ maleją) wynika
  \le\sum_{r=1}^m\frac{rc-(r-1)c}{r}
  =cH_m=\frac qm.
 \]
-Dla jasności, nierówność wynika z tożsamości
+Dla jasności, nierówność wynika z identyczności
 $\sum_{r=1}^m a_r(F_r-F_{r-1})=
  a_mF_m+\sum_{r=1}^{m-1}(a_r-a_{r+1})F_r$
 i oszacowań $F_r\le rc$; suma podstawionych górnych
@@ -319,12 +473,33 @@ Sumujemy teraz po $i\in I_0$, otrzymując
 $\mathrm{FDR}\le m_0q/m$.
 \end{proof}
 
-Korekta BY jest bezpieczna przy dowolnej zależności,
-ale może istotnie zmniejszać liczbę odkryć. Dla pewnych
-rodzin zależnych testów BH również kontroluje FDR
-(np. przy określonych warunkach dodatniej zależności),
-lecz nie należy przypisywać tej gwarancji wszystkim
-możliwym zależnościom.
+
+Korekta BY zachowuje gwarancję przy dowolnej zależności,
+ale może istotnie zmniejszać liczbę odkryć.
+Następny przykład pokazuje, dlaczego samo założenie o
+poprawności marginalnych wartości p nie wystarcza dla BH.
+
+\begin{przyklad}[Zależność, dla której BH przekracza poziom FDR]
+Niech $m\ge2$, $H_m=\sum_{r=1}^m1/r$, $q\in(0,1/H_m]$,
+a wszystkie hipotezy zerowe będą prawdziwe.
+Z prawdopodobieństwem $q/r$ wybieramy losowy równomiernie
+$r$-elementowy podzbiór indeksów, ustawiamy w nim
+$p_i=rq/m$, a poza nim $p_i=1$. Robimy tak dla
+$r=1,\ldots,m$, a z pozostałym prawdopodobieństwem
+$1-qH_m\ge0$ ustawiamy wszystkie wartości na $1$.
+Dla każdego ustalonego indeksu $i$ masa w $rq/m$ wynosi
+$(q/r)(r/m)=q/m$. Zatem dla $t<1$ dystrybuanta ma wartość
+$(q/m)\#\{r:rq/m\le t\}\le t$; w $t=1$ wynosi $1$.
+Wszystkie marginalne wartości p są więc poprawne.
+Na realizacji z wybranym $r$ procedura BH odrzuca
+dokładnie $r$ hipotez, ponieważ $p_{(r)}=rq/m$,
+a wszystkie późniejsze wartości to $1>jq/m$.
+Poza sumą tych realizacji nie odrzuca żadnej.
+Przy wszystkich prawdziwych hipotezach $V=R$,
+więc $\mathrm{FDR}=P(R>0)=qH_m>q$. Przy takim
+uzależnieniu współczynnik harmoniczny w ograniczeniu
+nie może być ogólnie pominięty.
+\end{przyklad}
 
 \section{Po ANOVA: porównania post hoc i pytania pierwotne}
 W rozdziale~\ref{ch:parametric-tests} test ANOVA badał
@@ -382,6 +557,48 @@ istotności, granice grupowo-sekwencyjne albo testy ważne
 w czasie. Samo dodanie korekty na liczbę raportowanych
 hipotez nie naprawia takiego problemu.
 \end{uwaga}
+
+
+\begin{stwierdzenie}[Wydatkowanie poziomu i dowolny moment zatrzymania]
+Niech dla jednej prawdziwej hipotezy zerowej $p_t$, $t\ge1$,
+będą poprawnymi marginalnymi wartościami p obliczanymi
+w kolejnych, z góry określonych momentach. Niech
+$a_t\ge0$ będą deterministyczne oraz $\sum_{t=1}^\infty a_t\le\alpha$.
+Jeżeli odrzucamy przy pierwszym $t$, dla którego $p_t\le a_t$,
+to prawdopodobieństwo odrzucenia kiedykolwiek nie przekracza
+$\alpha$, nawet gdy wartości p zależą od siebie.
+\end{stwierdzenie}
+\begin{proof}
+Zdarzenie odrzucenia kiedykolwiek to przeliczalna unia
+$\bigcup_{t\ge1}\{p_t\le a_t\}$. Nierówność sumy
+prawdopodobieństw ogranicza jego prawdopodobieństwo przez
+$\sum_tP(p_t\le a_t)\le\sum_t a_t\le\alpha$.
+Dla dowolnego losowego momentu zatrzymania, w którym
+stosujemy tę samą regułę, zdarzenie odrzucenia jest zawarte
+w uprzedniej unii. Przykładowo $a_t=\alpha/(t(t+1))$
+spełniają warunek, ponieważ szereg
+$\sum_{t\ge1}(1/t-1/(t+1))$ ma sumę $1$.
+\end{proof}
+
+\begin{stwierdzenie}[Globalna koniunkcja a kontrola wszystkich deklaracji]
+Niech $H_i$ ($1\le i\le m$) będą hipotezami zerowymi, a
+$\varphi_i$ testami poziomu co najwyżej $\alpha$ dla $H_i$.
+Hipotezę globalną $H_0=\bigcup_{i=1}^m H_i$ (co najmniej jedna
+hipoteza elementarna jest prawdziwa) odrzucamy wtedy i tylko
+wtedy, gdy wszystkie testy elementarne odrzucają.
+Jest to test poziomu $\alpha$ dla alternatywy, że wszystkie
+hipotezy elementarne są fałszywe.
+\end{stwierdzenie}
+\begin{proof}
+Jeżeli $H_0$ jest prawdziwa, istnieje prawdziwa $H_i$.
+Zdarzenie odrzucenia globalnego $\bigcap_j\{\varphi_j=1\}$
+jest zawarte w $\{\varphi_i=1\}$, którego prawdopodobieństwo
+nie przekracza $\alpha$. Żadna korekta poziomu nie jest
+potrzebna do tego pojedynczego wniosku globalnego.
+Nie wynika stąd jednak silna kontrola FWER, jeżeli zamiast
+jednego wniosku o koniunkcji ogłaszamy dowolny podzbiór
+oddzielnych odrzuceń.
+\end{proof}
 
 \section{Dobór procedury w praktyce}
 \begin{center}\small
@@ -461,28 +678,30 @@ zwrócić różne decyzje, mimo że każda jest poprawna
 wybierać między FWER a FDR dopiero na podstawie
 tego, która procedura odrzuciła więcej hipotez.
 
-\section{Zadanie podsumowujące: rekomendacje dla analityka}
-\begin{zadanie}[Cztery lokalizacje, trzy rodzaje pytań]
+\section{Przykład podsumowujący: rekomendacje dla analityka}
+\begin{przyklad}[Cztery lokalizacje, trzy rodzaje pytań]
 Firma porównuje cztery lokalizacje pod kątem wskaźników
 awaryjności. Rozważa trzy cele: (a) potwierdzić, że
 \emph{każda} wskazana lokalizacja spełnia normę;
 (b) znaleźć możliwie wiele lokalizacji wymagających
 interwencji; (c) porównać każdą lokalizację z jedną
 wspólną lokalizacją kontrolną. Jakie metody rozważyć?
-\par\emph{Rozwiązanie.} W (a) wybieramy procedurę
-kontrolującą rodzinny błąd zgodnie z kierunkiem hipotez,
-np. Holm, oraz odpowiednio jednostronne przedziały
-jednoczesne. W (b), jeśli akceptujemy kontrolę
+\par\emph{Rozwiązanie.} W (a) jeśli celem jest pojedynczy wniosek, że wszystkie
+lokalizacje spełniają normę, możemy użyć testu koniunkcji
+z poprzedniego stwierdzenia, odrzucając tylko po odrzuceniu
+wszystkich elementarnych hipotez o niespełnieniu normy.
+Jeśli chcemy wydawać osobne deklaracje dla wybranych lokalizacji,
+wymagamy silnej kontroli FWER (np. Holma) i ewentualnie
+jednostronnych przedziałów jednoczesnych. W (b), jeśli akceptujemy kontrolę
 oczekiwanego udziału błędnych sygnałów i rozumiemy
 koszty pomyłek, możemy rozważyć BH lub BY zależnie od
 struktury zależności. W (c) porównania do wspólnej
 kontroli sugerują procedurę Dunnetta \emph{w odpowiednim
-modelu normalnym}; przy niezależnych prawidłowych
-wartościach p albo bez szczególnego modelu korelacji
-można użyć Holma. W każdym przypadku od wyboru
+modelu normalnym}; przy poprawnych wartościach p można użyć Holma
+bez szczególnych założeń o korelacji. W każdym przypadku od wyboru
 procedury ważniejsza jest poprawność jednostki analizy,
 założeń modelu i interpretacji wyniku.
-\end{zadanie}
+\end{przyklad}
 
 
 
