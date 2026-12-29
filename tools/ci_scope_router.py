@@ -327,6 +327,8 @@ def route(before,after,changed,*,rtpc_validation_unchanged=False,alias_delta=Non
         paths['.github/workflows/metamathematics-book.yml']={'metamathematics'}
     if 'differential_algebra' in all_books:
         paths['.github/workflows/differential-algebra-book.yml']={'differential_algebra'}
+    if 'probability_volume_i' in all_books:
+        paths['.github/workflows/probability-volume-i-validation.yml']={'probability_volume_i'}
     if 'o_minimal_geometry' in all_books:
         paths['.github/workflows/o-minimal-geometry-validation.yml']={'o_minimal_geometry'}
     if 'real_analytic_geometry' in all_books:
