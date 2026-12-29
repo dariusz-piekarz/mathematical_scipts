@@ -26,7 +26,7 @@
 | P2-10 | `524053b980e81bacba8cb2ef922b7f11e0bf0c53` | 29 | 9 |
 | P2-11 | `83f9a2ca2b58bd9f8cc3aefee25c3c789be92b48` | 20 | 8 |
 | P2-12 | `2f4d6447fffe6dec6011c128374de8a9710862b9` | 22 | 6 |
-| P2-13 | `9d933c84dc2074123aa5404fd4d981e09b47f238` | 25 | 4 |
+| P2-13 | `50b68b6d7d8afd6ef7c0bf2f44699a4f864218b6` | 25 | 4 |
 | P2-14 | `6710c9e48d30e31eb7485acbc8247c08ebb88b6f` | 28 | 8 |
 | P2-15 | `9522824329632b8bcdca29f6de7f53087af0f47c` | 17 | 7 |
 | P2-16 | `58f52dfb4d331f66ba4e74036e41a304022cd4ee` | 14 | 3 |
@@ -89,3 +89,5 @@ Korekta standardów RP2-16: W trzech miejscach użyto „odwzorowanie inkluzji�
 Korekta standardów RP2-18: „Z uwzględnieniem ich długości” precyzyjniej opisuje niezależność pełnych cykli regeneracyjnych wraz z długościami.
 
 Korekta składu RP2-01: Schemat losowego wyniku i trajektorii oraz podpis na następnej stronie (strony PDF 10–11) połączono we wspólnym minipage.
+
+Korekta składu RP2-13: Dwa powiązane wykresy: trajektoria i suma kwadratów wraz ze wspólnym podpisem (strony PDF 197–198) połączono we wspólnym minipage.
