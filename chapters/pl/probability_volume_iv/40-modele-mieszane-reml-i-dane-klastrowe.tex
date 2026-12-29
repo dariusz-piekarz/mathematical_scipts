@@ -1,0 +1,885 @@
+\chapter{Modele mieszane, REML i wnioskowanie dla danych klastrowych}
+\label{ch:rp4-40-mixed-cluster}
+\providecommand{\atlasref}[2]{#2}
+\paragraph{Powiązania i odsyłacze.}
+Model mieszany, marginalny rozkład normalny,
+GLS i warunkową predykcję efektów losowych przy znanych
+parametrach wprowadziliśmy w rozdziale~\ref{ch:repeated-measures}.
+Tam też wyprowadziliśmy profilową wiarygodność ML
+dla losowego wyrazu wolnego.
+Tutaj udowodnimy wzory REML, predykcję liniową
+przy nieznanym efekcie stałym, dokładną analizę
+zrównoważonych składowych wariancji i granice
+wnioskowania na brzegu parametru.
+Gdy struktura kowariancji nie jest znana,
+rozważymy ocenę niepewności odporną na zależności
+wewnątrz klastrów, rozwijając macierz kanapkową z
+twierdzenia~\ref{thm:rp4-08-sandwich}, oraz wnioskowanie
+z losowania klastrowego.
+
+\section{Wiarygodność kontrastów resztowych}
+
+W zapisie scalonym niech $Y\in\R^N$,
+$X\in\R^{N\times r}$ ma pełną rangę kolumnową,
+$1\le r<N$, a
+$Y\sim\Normal_N(X\beta,V(\gamma))$,
+gdzie dla każdego dopuszczalnego parametru
+kowariancji $\gamma$ macierz $V=V(\gamma)$
+jest dodatnio określona.
+W szczególności model ten obejmuje bloki
+$Z_i D Z_i^\top+R_i$ z twierdzenia~\ref{thm:lmm-marginal}.
+Oznaczmy
+\[
+ A=X^\top V^{-1}X,\quad
+ \widehat\beta=A^{-1}X^\top V^{-1}Y,\quad
+ P=V^{-1}-V^{-1}XA^{-1}X^\top V^{-1}.
+\]
+Macierz $A$ jest dodatnio określona przez pełną rangę
+$X$. W szczególności wszystkie odwrotności istnieją.
+
+\begin{twierdzenie}[Kontrasty resztowe i postać REML]
+\label{thm:rp4-40-reml}
+Niech $K\in\R^{N\times (N-r)}$ ma ortonormalne
+kolumny rozpinające $\ker X^\top$.
+Wtedy $K^\top Y\sim\Normal_{N-r}(0,K^\top VK)$
+nie zależy od $\beta$. Zachodzą identyczności
+\[
+ \begin{aligned}
+ P&=K(K^\top VK)^{-1}K^\top,\\
+ \det(K^\top VK)&=\frac{\det V\det(X^\top V^{-1}X)}
+                               {\det(X^\top X)}.
+ \end{aligned}
+\]
+Ujemny podwojony logarytm wiarygodności tych kontrastów,
+z pominięciem stałej niezależnej od $\gamma$, to
+\[
+ -2\ell_R(\gamma)=\log\det V+\log\det A+Y^\top PY
+                        +\mathrm{const}.
+\]
+Definiuje on ograniczoną wiarygodność (REML).
+Zmiana ustalonej bazy kontrastów nie zmienia estymacji
+parametru $\gamma$.
+\end{twierdzenie}
+\begin{proof}
+Rozkład kontrastów wynika z liniowego odwzorowania
+wektora normalnego i $K^\top X=0$.
+Macierz $K^\top VK$ jest dodatnio określona,
+bo $K$ ma pełną rangę.
+Z definicji $P$ jest symetryczna, $PX=0$
+oraz $PVK=K$. Istotnie, $PX=V^{-1}X-
+V^{-1}XA^{-1}A=0$, a $PV=I-V^{-1}XA^{-1}X^\top$.
+Wobec symetrii i $PX=0$, obraz $P$ leży w
+$\ker X^\top=\operatorname{im}K$, więc
+$P=K B K^\top$ z $B=K^\top PK$.
+Z $PVK=K$ po pomnożeniu z lewej przez $K^\top$
+mamy $B(K^\top VK)=I_{N-r}$.
+Daje to pierwszą identyczność.
+
+Dla wyznacznika przyjmijmy
+$Q=X(X^\top X)^{-1/2}$ o ortonormalnych
+kolumnach. Macierz $U=[Q\ K]$ jest ortogonalna.
+Rozłóżmy
+\[
+ U^\top VU=\begin{pmatrix} B&C\\ C^\top&D\end{pmatrix},
+ \qquad D=K^\top VK.
+\]
+Eliminacja blokowa, przez pomnożenie z lewej
+przez macierz trójkątną blokową o przekątnej
+jednostkowej, daje
+$\det V=\det D\det(B-CD^{-1}C^\top)$.
+Ponadto pierwszy blok przekątniowy macierzy
+$(U^\top VU)^{-1}=U^\top V^{-1}U$
+to $(B-CD^{-1}C^\top)^{-1}$: rozwiązując
+układ blokowy z prawą stroną $(u,0)$,
+dolną współrzędną wyznacza się jako
+$-D^{-1}C^\top$ razy górna, co daje u góry
+układ z dopełnieniem Schura.
+Zatem
+\[
+ \det V=\det D/\det(Q^\top V^{-1}Q).
+\]
+Po podstawieniu $Q$ mamy
+$\det(Q^\top V^{-1}Q)=\det A/\det(X^\top X)$,
+co daje wymaganą zależność.
+Gęstość kontrastów jest normalna z kwadratową
+formą $Y^\top K(K^\top VK)^{-1}K^\top Y$.
+Podstawiając obie identyczności do logarytmu gęstości
+dostajemy tezę; $\det(X^\top X)$ nie zależy od
+$\gamma$.
+Każdą inną ustaloną bazę kontrastów można
+zapisać jako $K T$ z odwracalną macierzą $T$.
+Zamiana kontrastów przez $T^\top$ zmienia
+gęstość o czynnik $|\det T|^{-1}$ niezależny
+od $\gamma$, więc nie zmienia maksimum.
+\end{proof}
+
+\begin{wniosek}[ML i REML dla parametru skali]
+Jeśli $V=\sigma^2V_0(\lambda)$, gdzie $V_0$ jest
+dodatnio określona, to dla ustalonego $\lambda$
+i $Y\notin\operatorname{im}X$ mamy
+\[
+ \widehat\sigma^2_{ML}(\lambda)=Q_\lambda/N,\qquad
+ \widehat\sigma^2_{REML}(\lambda)=Q_\lambda/(N-r),
+\]
+gdzie
+$Q_\lambda=Y^\top P_0(\lambda)Y$
+i $P_0$ jest macierzą $P$ obliczoną dla $V_0$.
+Przy prawdziwym znanym $\lambda$ zachodzi
+$Q_\lambda/\sigma^2\sim\chi^2_{N-r}$,
+a więc estymator REML skali jest nieobciążony.
+\end{wniosek}
+\begin{proof}
+Przy $u=\sigma^2$ mamy $P=u^{-1}P_0$,
+$A=u^{-1}X^\top V_0^{-1}X$.
+Po minimalizacji względem $\beta$ ujemna podwojona
+log-wiarygodność ML ma składniki zależne od $u$
+równe $N\log u+Q_\lambda/u$.
+W REML z poprzedniego twierdzenia współczynnik
+logarytmu to $N-r$. W obu przypadkach
+$Q_\lambda>0$, ponieważ z pierwszej identyczności
+w twierdzeniu~\ref{thm:rp4-40-reml}
+forma zeruje się dokładnie przy $K^\top Y=0$.
+Dla $d>0$ pochodna $d\log u+Q_\lambda/u$
+to $(du-Q_\lambda)/u^2$, zmieniająca znak
+z ujemnego na dodatni przy $u=Q_\lambda/d$.
+Stąd wzory.
+Przy prawdziwym $\lambda$ wektor
+$(K^\top V_0K)^{-1/2}K^\top Y/\sigma$
+ma standardowy rozkład normalny w wymiarze $N-r$,
+a jego kwadrat normy jest $Q_\lambda/\sigma^2$.
+Średnia rozkładu chi-kwadrat równa się $N-r$.
+\end{proof}
+Nieobciążoność nie przechodzi automatycznie na
+przypadek, gdy $\lambda$ zastąpi się estymatorem.
+Porównanie modeli o różnych przestrzeniach
+$\operatorname{im}X$ nie może opierać się na
+bezpośrednim ilorazie wiarygodności REML:
+zmieniają się kontrasty i przestrzeń ich rozkładu.
+Dla takich porównań stosujemy wiarygodność
+pełnych danych, z odpowiednimi warunkami
+regularności i identyfikowalności.
+
+\section{Wynik wiarygodności i informacja}
+
+\begin{twierdzenie}[Pochodne ograniczonej wiarygodności]
+\label{thm:rp4-40-reml-score}
+Na otwartej dziedzinie parametrów, w której $V$
+jest dodatnio określona i różniczkowalna,
+niech $V_a=\partial V/\partial\gamma_a$.
+Wtedy
+\[
+ \partial_a P=-PV_aP,\qquad
+ S_a:=\partial_a\ell_R=
+       \tfrac12\{Y^\top PV_aPY-\operatorname{tr}(PV_a)\}.
+\]
+W prawdziwym modelu, dla ustalonej wartości $\gamma$,
+\[
+ \E S_a=0,\qquad
+ \Cov(S_a,S_b)=\tfrac12\operatorname{tr}(PV_aPV_b).
+\]
+Jeśli $V$ jest klasy $C^2$, ostatnia macierz
+równa się także ujemnej wartości oczekiwanej
+Hessianu $\ell_R$.
+\end{twierdzenie}
+\begin{proof}
+W bazie kontrastów $D=K^\top VK$, mamy
+$P=KD^{-1}K^\top$. Z różniczkowania
+$D D^{-1}=I$:
+$\partial_a D^{-1}=-D^{-1}(K^\top V_aK)D^{-1}$,
+co daje pierwszą identyczność.
+Niech $z=K^\top Y$; log-wiarygodność, bez stałej,
+to $-(\log\det D+z^\top D^{-1}z)/2$.
+Dla dodatnio określonej $D$
+pochodna $\log\det D$ w kierunku $D_a$ to
+$\operatorname{tr}(D^{-1}D_a)$.
+Wynika to z rozwinięcia
+$\det(I+tB)=1+t\operatorname{tr}B+O(t^2)$
+wielomianu wyznacznikowego, po wyłączeniu
+$\det D$. Z cykliczności śladu i wzoru
+na pochodną odwrotności otrzymujemy tezę o $S_a$.
+
+Przy prawdziwym parametrze
+$G=D^{-1/2}z\sim\Normal_{N-r}(0,I)$ i
+$S_a=(G^\top B_aG-\operatorname{tr}B_a)/2$,
+gdzie $B_a=D^{-1/2}D_aD^{-1/2}$ jest symetryczna.
+Ponieważ niezależne standardowe składowe
+mają średnią zero, drugi moment jeden,
+czwarty moment trzy, mamy
+$\E G_iG_j=\delta_{ij}$ i
+\[
+ \E G_iG_jG_kG_l
+ =\delta_{ij}\delta_{kl}
+  +\delta_{ik}\delta_{jl}+\delta_{il}\delta_{jk},
+\]
+gdzie $\delta_{ij}$ to delta Kroneckera.
+Istotnie, gdy któryś indeks występuje nieparzyście
+średnia jest zero z symetrii, przy dwóch parach
+wynosi jeden, a przy czterech takich samych
+wynosi trzy. Rozwijając obie formy kwadratowe
+po indeksach, dostajemy
+$\E G^\top B_aG=\operatorname{tr}B_a$ oraz
+\[
+ \Cov(G^\top B_aG,G^\top B_bG)
+    =2\operatorname{tr}(B_aB_b).
+\]
+Cykliczność śladu daje
+$\operatorname{tr}(B_aB_b)=\operatorname{tr}(PV_aPV_b)$.
+
+W przypadku klasy $C^2$ różniczkujemy jawny
+wzór wyniku: dla $P_b=-PV_bP$,
+\[
+ \begin{aligned}
+ 2\partial_b S_a={}&Y^\top(P_bV_aP+PV_{ab}P+PV_aP_b)Y\\
+ &-\operatorname{tr}(P_bV_a+PV_{ab}).
+ \end{aligned}
+\]
+Ponieważ $PX=0$ i $PVP=P$ z reprezentacji
+przez $K$, oczekiwane formy pierwszej linii
+to odpowiednio
+$-\operatorname{tr}(PV_bPV_a)$,
+$\operatorname{tr}(PV_{ab})$ oraz
+$-\operatorname{tr}(PV_aPV_b)$.
+Druga linia dodaje
+$\operatorname{tr}(PV_bPV_a)-\operatorname{tr}(PV_{ab})$.
+Pozostaje
+$\E\partial_b S_a=-\operatorname{tr}(PV_aPV_b)/2$.
+Nie jest potrzebne różniczkowanie pod całką
+z gęstością zależną od parametru.
+\end{proof}
+Macierz informacji może być osobliwa: dwa różne
+kierunki zmiany $V$ mogą wywoływać tę samą
+zmianę kowariancji kontrastów. Nie wolno wtedy
+bezwarunkowo odwracać informacji.
+Na brzegu przestrzeni parametrów należy osobno
+rozważyć ograniczenia i asymptotykę.
+
+\section{Najlepsza liniowa nieobciążona predykcja}
+
+\begin{twierdzenie}[BLUP przy znanej kowariancji i nieznanej średniej]
+\label{thm:rp4-40-blup}
+Rozważmy model $Y=X\beta+Zb+\varepsilon$,
+gdzie $X,Z$ są ustalonymi macierzami
+odpowiednio rozmiarów $N\times r$ i $N\times q$,
+$\E b=0$, $\E\varepsilon=0$, $\Cov(b)=D$,
+$\Cov(\varepsilon)=R$, $\Cov(b,\varepsilon)=0$,
+a $V=ZDZ^\top+R$ jest dodatnio określona.
+Niech $D$ będzie dodatnio półokreślona,
+$X$ pełnej rangi, $A=X^\top V^{-1}X$ i
+$C=DZ^\top$.
+W klasie wszystkich liniowych predyktorów
+$LY$ wektora $b$, nieobciążonych dla każdego
+$\beta$, najlepszy w porządku macierzy
+kowariancji błędu jest
+\[
+ \widehat b=CPY=CV^{-1}(Y-X\widehat\beta).
+\]
+Jego macierz błędu predykcji wynosi
+\[
+ D-CV^{-1}C^\top+
+ CV^{-1}XA^{-1}X^\top V^{-1}C^\top.
+\]
+Nie wymaga to normalności rozkładów, jedynie
+wskazanych drugich momentów.
+\end{twierdzenie}
+\begin{proof}
+Nieobciążoność $LY$ dla $b$ oznacza
+$LX\beta=0$ dla wszystkich $\beta$, czyli $LX=0$.
+Ponieważ $PX=0$, macierz $L_*=CP$ ten warunek
+spełnia. Drugi zapis wynika z definicji $P$
+i wzoru GLS. Biorąc dowolny drugi dopuszczalny
+$L=L_*+H$, mamy $HX=0$.
+Kowariancja krzyżowa błędu optymalnego z poprawką
+$HY$ to
+\[
+ \Cov(L_*Y-b,HY)=(CPV-C)H^\top
+ =-CV^{-1}XA^{-1}X^\top H^\top=0.
+\]
+Wobec tego
+$\Cov(LY-b)=\Cov(L_*Y-b)+HVH^\top$.
+Ostatnia macierz jest dodatnio półokreślona,
+a jeśli $H\ne0$, to ma dodatni ślad,
+bo $V$ jest dodatnio określona. Daje to
+optymalność i jednoznaczność liniowej macierzy.
+Rozwinięcie kowariancji przy $L_*=CP$,
+$PVP=P$ oraz symetrii $P$ daje
+\[
+ \Cov(L_*Y-b)=CPVPC^\top-2CPC^\top+D
+             =D-CPC^\top.
+\]
+Po podstawieniu formuły na $P$ uzyskujemy
+podaną dekompozycję.
+\end{proof}
+Gdy $\beta$ jest znane i wektory są wspólnie
+normalne, pierwszy składnik $D-CV^{-1}C^\top$
+jest kowariancją warunkową błędu predykcji
+z rozdziału~\ref{ch:repeated-measures}.
+Dodatkowy dodatnio półokreślony składnik
+pochodzi z estymacji efektu stałego.
+Podstawienie oszacowanych składowych wariancji
+daje empiryczny BLUP i na ogół wymaga dalszej
+korekty oceny niepewności.
+
+\section{Zrównoważony model losowego wyrazu wolnego}
+
+\begin{twierdzenie}[Dokładna dekompozycja wariancji]
+\label{thm:rp4-40-anova}
+Niech $g\ge2$ oznacza liczbę niezależnych klastrów,
+każdy o rozmiarze $m\ge2$, i
+$Y_{ij}=\mu+b_i+\epsilon_{ij}$,
+gdzie $b_i\sim\Normal(0,\tau^2)$,
+$\epsilon_{ij}\sim\Normal(0,\sigma^2)$,
+wszystkie efekty i błędy są niezależne,
+$\sigma^2>0$, $\tau^2\ge0$.
+Definiujemy średnie klastrowe $\bar Y_i$
+i średnią ogólną $\bar Y$, a następnie
+\[
+ W=\sum_{i,j}(Y_{ij}-\bar Y_i)^2,\qquad
+ B=m\sum_{i=1}^g(\bar Y_i-\bar Y)^2.
+\]
+Niech $d_W=g(m-1)$, $d_B=g-1$ oraz
+$a=\sigma^2$, $c=\sigma^2+m\tau^2$.
+Wtedy niezależnie
+\[
+ W/a\sim\chi^2_{d_W},\qquad B/c\sim\chi^2_{d_B}.
+\]
+Ponadto $W,B$ są wspólnie niezależne od $\bar Y$,
+której wariancja wynosi $c/(gm)$.
+Nieograniczone estymatory momentowe wariancji to
+$\widehat\sigma^2=W/d_W$ i
+$\widehat\tau^2=(B/d_B-W/d_W)/m$.
+\end{twierdzenie}
+\begin{proof}
+Dla ustalonego klastra wybieramy ortogonalne
+współrzędne, z pierwszym kierunkiem
+$\mathbf1_m/\sqrt m$. Pierwszą współrzędną
+obserwacji jest $\sqrt m\bar Y_i$ o średniej
+$\sqrt m\mu$ i wariancji $c$.
+Pozostałe $m-1$ współrzędnych mają średnią zero,
+kowariancję $aI_{m-1}$ i zerową kowariancję
+z pierwszą współrzędną, ponieważ wektor
+losowego wyrazu wolnego ma tylko składową w
+pierwszym kierunku, a normalny błąd jest izotropowy.
+Wspólna normalność daje niezależność wszystkich
+współrzędnych ortogonalnych, także między klastrami.
+Suma kwadratów resztowych współrzędnych
+to $W$, więc $W/a$ ma rozkład $\chi^2_{d_W}$.
+Wektor $g$ pierwszych współrzędnych jest normalny
+z jednakową średnią i kowariancją $cI_g$.
+Kolejna transformacja ortogonalna z kierunkiem
+$\mathbf1_g/\sqrt g$ oddziela ogólną średnią
+$\sqrt{gm}\bar Y$ od $g-1$ niezależnych
+kontrastów o wariancji $c$.
+Suma ich kwadratów to $B$ i jest niezależna
+od średniej oraz $W$.
+Wartości oczekiwane $W/d_W=a$, $B/d_B=c$
+dają estymatory momentowe przez rozwiązanie
+$a=\sigma^2$, $c=a+m\tau^2$.
+Estymator $\tau^2$ może jednak być ujemny.
+\end{proof}
+
+\begin{twierdzenie}[Dokładny ograniczony REML i test braku składowej]
+\label{thm:rp4-40-balanced-reml}
+W powyższym modelu, na zdarzeniu $W,B>0$
+(prawie pewnym), połóżmy
+$w=W/d_W$ i $b=B/d_B$. Estymatory REML to
+\[
+ (\widehat a,\widehat c)=
+ \begin{cases}
+ (w,b),& b\ge w,\\
+ ((W+B)/(d_W+d_B),(W+B)/(d_W+d_B)),& b<w.
+ \end{cases}
+\]
+Zatem $\widehat\tau^2=(\widehat c-\widehat a)/m\ge0$.
+Dla hipotezy $H_0:\tau^2=0$ statystyka
+$F=(B/d_B)/(W/d_W)$ ma dokładny rozkład $F_{d_B,d_W}$,
+a przy $\tau^2>0$ rozkład $F$ jest rozkładem
+$F_{d_B,d_W}$ pomnożonym przez $c/a>1$.
+\end{twierdzenie}
+\begin{proof}
+Kontrasty resztowe w dowodzie poprzedniego
+twierdzenia dają ortonormalną bazę dopełnienia
+stałej średniej. Dla $a>0$, $c\ge a$ ich ujemna
+podwojona log-wiarygodność, bez stałej, to
+\[
+ f(a,c)=d_W\log a+W/a+d_B\log c+B/c.
+\]
+Bez ograniczenia niezależne minima to $a=w$,
+$c=b$ przez rachunek pochodnej dla każdej skali.
+Jeżeli $b\ge w$, minimum jest dopuszczalne
+i jednoznaczne. Jeśli $b<w$, przechodzimy
+do precyzji $u=1/a$, $v=1/c$. Dziedzina
+$u\ge v>0$ jest wypukła, a cel wynosi
+$-d_W\log u+Wu-d_B\log v+Bv$.
+Jest ściśle wypukły, dąży do nieskończoności
+gdy któraś precyzja dąży do zera lub
+nieskończoności, więc osiąga jednoznaczne minimum.
+Punkt stacjonarny we wnętrzu byłby
+$(1/w,1/b)$, lecz $1/w<1/b$.
+Minimum leży więc na brzegu $u=v$.
+Na brzegu minimalizujemy
+$-(d_W+d_B)\log u+(W+B)u$,
+co daje wspólną wariancję $(W+B)/(d_W+d_B)$.
+Wzór rozkładu $F$ wynika z niezależności
+dwóch zmiennych chi-kwadrat i ich skal.
+Odrzucenie hipotezy dla $F$ większego niż
+kwantyl rzędu $1-\alpha$ rozkładu
+$F_{d_B,d_W}$ daje dokładny test jednostronny
+poziomu $\alpha\in(0,1)$, gdyż rozkład
+jest ciągły.
+\end{proof}
+
+\begin{twierdzenie}[Brzegowa granica rozkładu ilorazu REML]
+\label{thm:rp4-40-boundary}
+Niech $m\ge2$ będzie ustalone, $g\to\infty$,
+a w prawdziwym modelu $\tau^2=0$ i
+$\sigma^2=a_0>0$. Niech $L_g$ oznacza dwa
+razy różnicę maksimum log-wiarygodności REML
+w modelu $c\ge a>0$ oraz w podmodelu $c=a>0$.
+Wtedy
+\[
+ L_g\Rightarrow(\max(Z,0))^2,\quad Z\sim\Normal(0,1),
+\]
+czyli graniczny rozkład to mieszanina
+$\tfrac12\delta_0+\tfrac12\chi^2_1$.
+\end{twierdzenie}
+\begin{proof}
+Z twierdzenia~\ref{thm:rp4-40-balanced-reml}
+$L_g=0$ przy $b<w$, a przy $b\ge w$, po
+wstawieniu obu maksimów,
+\[
+ L_g=(d_W+d_B)\log\bar v-d_W\log w-d_B\log b,
+ \qquad \bar v=\frac{d_Ww+d_B b}{d_W+d_B}.
+\]
+Człony ilorazowe w log-wiarygodności w obu
+maksimach są równe $d_W+d_B$, więc się skracają.
+Pod $H_0$ mamy niezależne
+$w/a_0\sim\chi^2_{d_W}/d_W$ i
+$b/a_0\sim\chi^2_{d_B}/d_B$.
+Ponieważ oba stopnie swobody są rzędu $g$,
+CTG dla kwadratów niezależnych standardowych
+zmiennych normalnych daje
+$w-a_0=O_\Prob(g^{-1/2})$ i
+$b-a_0=O_\Prob(g^{-1/2})$, oraz
+\[
+ Z_g=\frac{b-w}{a_0\sqrt{2/d_B+2/d_W}}
+       \Rightarrow\Normal(0,1).
+\]
+Istotnie scentrowane zmienne po
+pomnożeniu przez $\sqrt{d_W/2}/a_0$ i
+$\sqrt{d_B/2}/a_0$ niezależnie zbiegają do
+standardowej normalnej; kombinacja w $Z_g$ ma
+kwadraty współczynników sumujące się do jedności
+i współczynniki mają granice, bo $m$ jest ustalone.
+Rozwijamy logarytmy w $a_0$ do drugiego rzędu.
+Na zdarzeniu, że $w,b\in[a_0/2,3a_0/2]$
+(prawdopodobieństwo dąży do jedności),
+reszty są ograniczone przez stałą razy
+$|w-a_0|^3+|b-a_0|^3$, a po pomnożeniu
+przez $d_W+d_B=O(g)$ są $o_\Prob(1)$.
+Człony liniowe skracają się z definicji $\bar v$.
+Człon kwadratowy daje
+\[
+ \begin{aligned}
+ &(d_W+d_B)\log\bar v-d_W\log w-d_B\log b\\
+ &\qquad
+ =\frac{d_Wd_B}{2a_0^2(d_W+d_B)}(b-w)^2
+    +o_\Prob(1)=Z_g^2+o_\Prob(1).
+ \end{aligned}
+\]
+Znak $b-w$ jest znakiem $Z_g$. Uwzględniając
+zerowanie statystyki przy $b<w$,
+$L_g=(\max(Z_g,0))^2+o_\Prob(1)$.
+Ciągłość funkcji dodatniej części i twierdzenie
+Slutsky'ego dają granicę. Symetria standardowej
+normalnej daje masę $1/2$ w zerze, a rozkład
+$Z^2$ warunkowo względem $Z>0$ jest
+$\chi^2_1$. To dowodzi mieszaniny.
+\end{proof}
+Dowód dotyczy jednej składowej na brzegu
+w tym modelu. Różne ograniczenia stożkowe,
+osobliwe informacje lub parametry nieidentyfikowane
+pod hipotezą zerową mogą dać inne granice.
+
+\begin{przyklad}[Efekt wielkości klastra]
+W tym samym modelu niech
+$\rho=\tau^2/(\tau^2+\sigma^2)$.
+Wariancja średniej ogólnej to
+\[
+ \Var(\bar Y)=\frac{\sigma^2+\tau^2}{gm}
+                       \left(1+(m-1)\rho\right).
+\]
+Wynika to z $c/(gm)$ i podstawienia
+$c=\sigma^2+m\tau^2$.
+Przy $g=30$, $m=10$ i $\rho=0{,}2$
+czynnik zwiększenia wariancji wobec fikcyjnej
+niezależności wynosi $2{,}8$. W sensie wariancji
+tej średniej, przy tej samej marginalnej wariancji,
+$300$ skorelowanych wyników odpowiada około $107$
+niezależnym. Jest to równoważność wariancji
+dla konkretnego estymatora, nie rzeczywista liczba
+niezależnych jednostek lub stopni swobody.
+\end{przyklad}
+
+\section{Odporna macierz kowariancji dla klastrów}
+
+\begin{twierdzenie}[Estymator liniowy i klastrowa macierz kanapkowa]
+\label{thm:rp4-40-cluster-sandwich}
+Niech $(Y_i,X_i)$, $i=1,\ldots,g$,
+będą iid klastrami o rozmiarze $m_i\le M$,
+$X_i\in\R^{m_i\times r}$, $Y_i\in\R^{m_i}$,
+z ustalonym $r$ i
+$Y_i=X_i\beta_0+\epsilon_i$,
+$\E(\epsilon_i\mid X_i)=0$.
+Dopuszczamy dowolną zależność składowych
+wewnątrz jednego klastra. Niech
+$\E\|X_i\|_F^4+\E\|\epsilon_i\|_2^4<\infty$
+oraz $A=\E(X_i^\top X_i)$ będzie dodatnio określona.
+Wtedy estymator MNK
+\[
+ \widehat\beta=\left(\sum_i X_i^\top X_i\right)^{-1}
+                  \sum_i X_i^\top Y_i
+\]
+jest zgodny i
+\[
+ \sqrt g(\widehat\beta-\beta_0)
+    \Rightarrow\Normal_r(0,A^{-1}BA^{-1}),
+ \qquad B=\E[X_i^\top\epsilon_i\epsilon_i^\top X_i].
+\]
+Dla reszt $\widehat\epsilon_i=Y_i-X_i\widehat\beta$
+niech
+\[
+ \widehat A=g^{-1}\sum_i X_i^\top X_i,\qquad
+ \widehat B=g^{-1}\sum_i
+                 X_i^\top\widehat\epsilon_i\widehat\epsilon_i^\top X_i.
+\]
+Wtedy $\widehat A^{-1}\widehat B\widehat A^{-1}$
+jest zgodne dla macierzy granicznej,
+a estymator kowariancji w skali $\widehat\beta$ to
+\[
+ \widehat V=\left(\sum_i X_i^\top X_i\right)^{-1}
+  \left(\sum_iX_i^\top\widehat\epsilon_i\widehat\epsilon_i^\top X_i\right)
+  \left(\sum_i X_i^\top X_i\right)^{-1}.
+\]
+\end{twierdzenie}
+\begin{proof}
+Czwarty moment $X_i$ zapewnia całkowalność
+$X_i^\top X_i$. Prawo wielkich liczb daje
+$\widehat A\to A$ prawie na pewno; stąd jest
+odwracalna z prawdopodobieństwem dążącym do jedności.
+Na zdarzeniu osobliwości definiujemy estymator
+dowolnie. Niech $S_i=X_i^\top\epsilon_i$.
+Jego średnia jest zero z warunkowania,
+a drugi moment jest skończony, ponieważ
+\[
+ \E\|S_i\|_2^2\le
+ \E(\|X_i\|_F^2\|\epsilon_i\|_2^2)
+ \le (\E\|X_i\|_F^4\E\|\epsilon_i\|_2^4)^{1/2}.
+\]
+Wobec tego $\E S_iS_i^\top=B$.
+Po podstawieniu modelu
+$\widehat\beta-\beta_0=\widehat A^{-1}g^{-1}\sum_i S_i$.
+PWLL i CTG dla niezależnych identycznie
+rozłożonych wektorów $S_i$, wraz z ciągłością
+odwrotności i twierdzeniem Slutsky'ego,
+dają zgodność i granicę normalną.
+Nie zastosowaliśmy CTG do pojedynczych
+składowych wektora $Y_i$ jako niezależnych.
+
+Dla zgodności oceny macierzy niech
+$T_i=X_i^\top X_i$, $h=\widehat\beta-\beta_0$.
+Wynik resztowy klastra to
+$\widehat S_i=S_i-T_i h$.
+Różnica macierzy momentu drugiego wynosi
+\[
+ \widehat B-g^{-1}\sum_i S_iS_i^\top
+ =\frac1g\sum_i(-S_i h^\top T_i-T_i h S_i^\top+T_i hh^\top T_i).
+\]
+Norma operatorowa prawej strony jest co najwyżej
+\[
+ 2\|h\|_2
+ \left(g^{-1}\sum_i\|S_i\|_2^2\right)^{1/2}
+ \left(g^{-1}\sum_i\|T_i\|_{op}^2\right)^{1/2}
+ +\|h\|_2^2g^{-1}\sum_i\|T_i\|_{op}^2.
+\]
+Z PWLL, założenia momentowego i $h\to0$
+według prawdopodobieństwa dostajemy zbieżność
+do zera. Prawo wielkich liczb dla $S_iS_i^\top$
+daje $\widehat B\to B$. Odwrotność i mnożenie
+macierzy są ciągłe w $A$, stąd zgodność.
+Rozpisując $g^{-1}\widehat A^{-1}\widehat B
+\widehat A^{-1}$ otrzymujemy ostatni wzór.
+\end{proof}
+Dla ustalonego kontrastu $u\in\R^r$, gdy
+$u^\top A^{-1}BA^{-1}u>0$, statystyka
+$u^\top(\widehat\beta-\beta_0)/\sqrt{u^\top\widehat V u}$
+ma graniczny rozkład standardowy normalny.
+W małej liczbie klastrów nie ma gwarancji tego
+przybliżenia. Mnożniki korygujące stopnie
+swobody lub zastępowanie kwantyli normalnych
+kwantylami Studenta są procedurami przybliżonymi,
+nie wynikają jako dokładny rozkład z powyższych
+założeń.
+
+\begin{wniosek}[Ustalona robocza macierz wag]
+Niech w modelu poprzedniego twierdzenia
+$W_i=W(X_i)$ będą mierzalnymi symetrycznymi,
+dodatnio określonymi macierzami o jednostajnie
+ograniczonej normie operatorowej.
+Jeżeli $A_W=\E(X_i^\top W_iX_i)$ jest
+dodatnio określona, estymator rozwiązujący
+$\sum_iX_i^\top W_i(Y_i-X_i\beta)=0$
+ma tę samą postać asymptotyki z $A_W$ i
+$B_W=\E(X_i^\top W_i\epsilon_i\epsilon_i^\top W_iX_i)$.
+Zgodna ocena korzysta z analogicznych
+klastrowych wyników resztowych.
+\end{wniosek}
+\begin{proof}
+Stosujemy poprzednie twierdzenie do
+$\widetilde X_i=W_i^{1/2}X_i$,
+$\widetilde Y_i=W_i^{1/2}Y_i$ oraz
+$\widetilde\epsilon_i=W_i^{1/2}\epsilon_i$.
+Wektory pozostają iid między klastrami,
+bo wagi są ustaloną funkcją klastra i
+$\E(\widetilde\epsilon_i\mid X_i)=0$.
+W szczególności przez iterowane warunkowanie
+średnia warunkowa względem $\widetilde X_i$ jest
+zerowa. Czwarte momenty są skończone dzięki
+jednostajnemu ograniczeniu normy $W_i$.
+Podstawiając te obiekty do wzorów,
+otrzymujemy dokładnie $A_W$ i $B_W$
+oraz odpowiadające oceny z reszt.
+\end{proof}
+Robocza kowariancja nie musi być prawdziwa dla
+zgodności tego estymatora średniej, jeśli
+spełniona jest podana egzogeniczność.
+Przy estymowanych wagach należy dodatkowo
+kontrolować błąd ich podstawienia.
+
+\section{Cel populacyjny przy nierównych rozmiarach klastrów}
+
+\begin{stwierdzenie}[Średnia po klastrach i średnia po jednostkach]
+Niech $(M_i,S_i)$ będą iid, gdzie $M_i\ge1$
+jest licznością klastra, $S_i=\sum_{j=1}^{M_i}Y_{ij}$
+sumą jego wyników i $U_i=S_i/M_i$ jego średnią.
+Przy $\E M_i<\infty$, $\E|S_i|<\infty$ i
+$\E|U_i|<\infty$ mamy
+\[
+ g^{-1}\sum_iU_i\to\theta_C=\E U_i,\qquad
+ \frac{\sum_i S_i}{\sum_i M_i}\to
+             \theta_I=\E S_i/\E M_i
+\]
+prawie na pewno. Ponadto
+\[
+ \theta_I-\theta_C=\frac{\Cov(M_i,U_i)}{\E M_i}.
+\]
+Jeżeli dodatkowo $\E(M_i^2+S_i^2)<\infty$, to
+\[
+ \sqrt g\left(\frac{\sum_i S_i}{\sum_i M_i}-\theta_I\right)
+ \Rightarrow\Normal\left(0,
+  \frac{\Var(S_i-\theta_I M_i)}{(\E M_i)^2}\right).
+\]
+\end{stwierdzenie}
+\begin{proof}
+Prawo wielkich liczb stosujemy do $U_i,S_i,M_i$.
+Ponieważ $\E M_i\ge1$, iloraz ma wskazaną granicę.
+Równość $S_i=M_iU_i$ daje wzór na różnicę
+przez definicję kowariancji (wszystkie trzy
+momenty w nim występujące są skończone).
+Dla reprezentacji asymptotycznej odejmujemy
+$\theta_I$ w ilorazie, dostając
+\[
+ \sqrt g(\widehat\theta_I-\theta_I)=
+ \frac{g^{-1/2}\sum_i(S_i-\theta_IM_i)}
+      {g^{-1}\sum_iM_i}.
+\]
+Licznik ma przez definicję $\theta_I$ składniki
+iid o średniej zero i skończonej wariancji.
+CTG i zbieżność mianownika do dodatniej
+stałej dają wynik.
+\end{proof}
+\begin{przyklad}[Informacyjny rozmiar klastra]
+Z prawdopodobieństwem $1/2$ klaster ma jedną
+jednostkę z wynikiem zero, a z prawdopodobieństwem
+$1/2$ ma trzy jednostki z wynikami jeden.
+Średnia klastra ma wartość oczekiwaną $1/2$,
+natomiast $\E S_i/\E M_i=(3/2)/2=3/4$.
+Ważenie klastrów i ważenie osób odpowiadają
+dwóm różnym celom i żadnego z tych celów
+nie można zastąpić drugim bez sprawdzenia
+założenia o związku rozmiaru z wynikiem.
+\end{przyklad}
+
+\section{Losowanie klastrów z populacji skończonej}
+
+\begin{twierdzenie}[Estymator Horvitza--Thompsona dla sum klastrowych]
+\label{thm:rp4-40-ht}
+Niech populacja skończona będzie podzielona
+na $G$ rozłącznych, niepustych klastrów,
+z ustalonymi wartościami sum $t_i$.
+Losujemy zbiór klastrów, przy wskaźnikach
+wyboru $I_i\in\{0,1\}$,
+$\pi_i=\Prob(I_i=1)>0$,
+$\pi_{ij}=\Prob(I_i=I_j=1)$,
+z konwencją $\pi_{ii}=\pi_i$.
+Estymator sumy populacyjnej $T=\sum_i t_i$,
+\[
+ \widehat T=\sum_{i=1}^G I_i t_i/\pi_i,
+\]
+jest nieobciążony względem planu losowania, a
+\[
+ \Var_d(\widehat T)=\sum_{i,j=1}^G
+       (\pi_{ij}-\pi_i\pi_j)\frac{t_it_j}{\pi_i\pi_j}.
+\]
+Jeżeli wszystkie $\pi_{ij}>0$, to nieobciążona
+ocena tej wariancji jest równa
+\[
+ \widehat V_d=\sum_{i,j=1}^G
+       \frac{I_iI_j(\pi_{ij}-\pi_i\pi_j)}{\pi_{ij}}
+                         \frac{t_it_j}{\pi_i\pi_j}.
+\]
+\end{twierdzenie}
+\begin{proof}
+Wszystkie wartości $t_i$ są ustalone,
+a losowość pochodzi wyłącznie z planu.
+Wartość oczekiwana $I_i$ jest $\pi_i$,
+więc liniowość daje nieobciążoność.
+Kowariancja $I_i,I_j$ to
+$\pi_{ij}-\pi_i\pi_j$; rozwijając wariancję
+skończonej sumy dostajemy pierwszy wzór.
+Dla $\pi_{ij}>0$ oczekiwana wartość
+$I_iI_j/\pi_{ij}$ wynosi jeden. Podstawiając
+do drugiej skończonej sumy dostajemy wariancję.
+Składniki można obliczać tylko dla
+zaobserwowanych par, gdyż wszystkie inne
+mają czynnik $I_iI_j=0$.
+Gdy któraś $\pi_{ij}=0$, ten estymator ogólnie
+nie istnieje; nie można po prostu usunąć
+składnika odpowiadającego niemożliwej parze.
+\end{proof}
+
+\begin{wniosek}[Prosty plan bez zwracania]
+Jeśli losujemy jednostajnie podzbiór $g$
+spośród $G$ klastrów, $2\le g\le G$, to
+$\widehat T=G\bar t_{\rm próba}$
+i
+\[
+ \Var_d(\widehat T)=G^2(1-g/G)S_t^2/g,
+ \qquad S_t^2=\frac1{G-1}\sum_i(t_i-\bar t)^2.
+\]
+Nieobciążony estymator wariancji otrzymujemy,
+zastępując $S_t^2$ wariancją z próby o mianowniku
+$g-1$.
+\end{wniosek}
+\begin{proof}
+Mamy $\pi_i=g/G$ oraz
+$\pi_{ij}=g(g-1)/(G(G-1))$ dla $i\ne j$,
+co wynika z liczby podzbiorów zawierających
+daną jednostkę albo parę.
+W estymatorze odejmujemy $T$, pisząc
+$\widehat T-T=(G/g)\sum_i I_i(t_i-\bar t)$,
+gdyż $\sum_iI_i=g$.
+Dla $a_i=t_i-\bar t$ mamy $\sum_i a_i=0$,
+a więc $\sum_{i\ne j}a_ia_j=-\sum_i a_i^2$.
+Wstawiając prawdopodobieństwa do średniej
+kwadratu, dostajemy
+\[
+ \frac{G^2}{g^2}
+ \left(\frac gG-\frac{g(g-1)}{G(G-1)}\right)
+ \sum_i a_i^2=G^2(1-g/G)S_t^2/g.
+\]
+Dla wariancji z próby stosujemy identyczność
+\[
+ s_t^2=\frac1{g(g-1)}
+       \sum_{\substack{i<j\\ I_i=I_j=1}}(t_i-t_j)^2.
+\]
+Istotnie suma różnic po parach w próbie
+wynosi $g$ razy sumę kwadratów odchyleń od jej
+średniej. Analogicznie suma wszystkich
+różnic po parach w populacji to
+$G\sum_i(t_i-\bar t)^2$. Uśredniając przy
+wspólnym $\pi_{ij}$ dostajemy $\E_d s_t^2=S_t^2$.
+\end{proof}
+
+\begin{twierdzenie}[Dwa etapy losowania]
+\label{thm:rp4-40-two-stage}
+Niech pierwszy etap ma wskaźniki i prawdopodobieństwa
+jak w twierdzeniu~\ref{thm:rp4-40-ht}.
+W każdym wybranym klastrze przeprowadzamy drugi
+etap losowania, dający estymator sumy
+$\widehat t_i$ z warunkową średnią $t_i$
+i wariancją $v_i<\infty$.
+Zakładamy, że warunkowo względem zbioru
+wylosowanych klastrów rozkład procedury
+w każdym klastrze ma te same momenty,
+niezależnie od innych klastrów, a procedury
+są warunkowo niezależne między klastrami.
+Wtedy
+\[
+ \widehat T_2=\sum_i I_i\widehat t_i/\pi_i
+\]
+jest nieobciążony oraz
+\[
+ \Var_d(\widehat T_2)
+ =\Var_{d_1}(\widehat T)+\sum_i v_i/\pi_i.
+\]
+Jeżeli $\pi_{ij}>0$ i każdy drugi etap daje
+nieobciążony estymator $\widehat v_i$ własnej
+wariancji, to nieobciążony estymator całości wynosi
+\[
+ \begin{aligned}
+ \widehat V_2={}&\sum_{i,j}
+ \frac{I_iI_j(\pi_{ij}-\pi_i\pi_j)}{\pi_{ij}\pi_i\pi_j}
+                       \widehat t_i\widehat t_j
+   +\sum_i I_i\widehat v_i/\pi_i .
+ \end{aligned}
+\]
+\end{twierdzenie}
+\begin{proof}
+Warunkowo względem pierwszego etapu
+wartość oczekiwana $\widehat T_2$ to
+$\sum_i I_i t_i/\pi_i=\widehat T$.
+Warunkowa wariancja wynosi
+$\sum_i I_i v_i/\pi_i^2$,
+ponieważ drugi etap jest warunkowo niezależny.
+Prawo wartości oczekiwanej i całkowitej
+wariancji daje pierwsze dwa wyniki.
+Dla estymatora wariancji, w pierwszej sumie,
+gdy $i\ne j$ i oba klastry wybrano,
+$\E(\widehat t_i\widehat t_j\mid I)=t_it_j$
+z warunkowej niezależności.
+Dla $i=j$ warunkowy drugi moment to
+$t_i^2+v_i$. Współczynnik członu przekątniowego
+przy $I_i=1$ wynosi
+$(1-\pi_i)/\pi_i^2$.
+Po uśrednieniu po pierwszym etapie dodatkowy
+człon wynosi $(1-\pi_i)v_i/\pi_i$,
+ponad poprawną wariancję pierwszego etapu.
+Druga suma ma średnią $\sum_i v_i$,
+co dodane do nadwyżki daje $\sum_i v_i/\pi_i$.
+Otrzymujemy zatem dokładnie wariancję
+dwustopniowego estymatora.
+\end{proof}
+Przy prostym losowaniu wewnątrz klastra
+stosujemy poprzedni wniosek do sumy jednostek,
+uzyskując $v_i$ oraz jego nieobciążoną ocenę,
+o ile drugi etap ma co najmniej dwie jednostki
+lub jest spisem całkowitym.
+Jeśli populacyjna liczba wszystkich jednostek
+$N_{pop}$ jest znana i dodatnia,
+dzielenie estymatorów sumy przez $N_{pop}$
+daje nieobciążoną średnią populacyjną z wariancją
+podzieloną przez $N_{pop}^2$.
+Jeśli mianownik również estymujemy, powstaje
+iloraz i dokładna nieobciążoność w ogólności
+nie jest zachowana.
+
+\paragraph{Podsumowanie.}
+Model mieszany jest modelem rozkładu danych;
+REML i BLUP wymagają poprawnie określonej struktury
+kowariancji. Klastrowa macierz kanapkowa
+jest narzędziem asymptotycznej oceny wariancji
+przy wielu niezależnych klastrach, a estymatory
+planowe wykorzystują znane prawdopodobieństwa
+wyboru, traktując populację jako ustaloną.
+Każdy z tych sposobów odpowiada innemu źródłu
+losowości i innym założeniom.
