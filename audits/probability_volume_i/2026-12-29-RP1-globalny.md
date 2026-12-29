@@ -22,3 +22,10 @@ Pierwszy przebieg 52475113935 wygenerował 269 stron, ale bramka odnotowała 3 p
 
 - RP1-02: nagłówek „Zasada włączeń i wyłączeń dla prawdopodobieństw” (nie chodzi o zanurzenie). `179c5e4e7e5e5607f9b7e266464be105d3ba932a` → `c9944675d157910b303ecfcd7b48077ca4413f31`. Jedyna zmiana terminologiczna; dowód bez zmian.
 - Test globalny P1 przypisano jawnie do zakresu referencyjnego P1; nie jest wejściem PDF innych tomów. Poprzednie awarie routera wynikały z niezarejestrowanego testu, nie z kompilacji innych tomów.
+
+## Delta po oględzinach PDF
+
+W PDF po naprawie składu stwierdzono trzy strony końcowe o 2, 5 i 4 wierszach (06, 16, 21).
+- RP1-06: rozszerzono kolumny tabeli modeli w granicach pola tekstowego; `7857893919e4efcacc444f42432edae2aba502ee` → `9bbe6c82672ad239c9fa75da4fc2f2d9efc8b1dc`. Wszystkie twierdzenia, dowody, przykłady, etykiety i odsyłacze bez zmian. Lokalny odbiór delty DG-01/E3/S3/R3.
+- RP1-16: scalono powtarzające się podsumowanie z wprowadzeniem, zachowując rozróżnienie dezintegracji i konstrukcji praw trajektorii; `d1e37cb6788c964e0fd7c4b02439eab5663d0d94` → `6fd0bc139906b9b5caef018941adcc3cf5b7f223`. Wszystkie twierdzenia, dowody, przykłady, etykiety i odsyłacze bez zmian. Lokalny odbiór delty DG-01/E3/S3/R3.
+- RP1-21: scalono powtarzające się podsumowanie z wprowadzeniem, zachowując rozróżnienie praw wielkich liczb, CTG/LIL i skali wykładniczej; `f7f5082b4712e323ac3cabaa8d0eacf8d5ebf508` → `e9f0e1cb9fb4c19655631e261da6b332d01ee050`. Wszystkie twierdzenia, dowody, przykłady, etykiety i odsyłacze bez zmian. Lokalny odbiór delty DG-01/E3/S3/R3.
