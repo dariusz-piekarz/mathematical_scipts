@@ -1,5 +1,6 @@
 \chapter{Przedziały ufności: konstrukcja, pokrycie i interpretacja}
 \label{ch:confidence-intervals}
+\providecommand{\atlasref}[2]{#2}
 \paragraph{Powiązania i odsyłacze.} Związek przedziałów z testami wyjaśnia rozdział~\ref{ch:testing}; przykłady dokładnych rozkładów statystyk podaje rozdział~\ref{ch:parametric-tests}.
 
 
@@ -26,7 +27,8 @@ mierzalnych $L\le U$, nazywamy go \emph{przedziałem ufności}.
 Powyższe prawdopodobieństwo jest \emph{pokryciem} przy $\theta$.
 Gdy dla każdego parametru zachodzi równość, mówimy o
 \emph{dokładnym pokryciu nominalnym}; procedura z pokryciem
-większym od nominalnego jest \emph{konserwatywna}.
+co najmniej nominalnym, które jest ściśle większe
+od nominalnego dla pewnych parametrów, jest \emph{konserwatywna}.
 \end{definicja}
 
 Losowość należy do przedziału $C(X)$, zanim zaobserwujemy próbę.
@@ -35,7 +37,7 @@ $C(x)$. W interpretacji klasycznej nie stwierdzamy wtedy, że
 „parametr z prawdopodobieństwem $95\%$ leży w tym konkretnym
 przedziale”. Stwierdzamy, że \emph{procedura} konstruowania
 przedziałów ma zadane pokrycie w powtarzanych doświadczeniach.
-Rozkład wiarygodności a posteriori prowadzący do innego rodzaju
+Rozkład a posteriori prowadzący do innego rodzaju
 przedziału zostanie wprowadzony w części bayesowskiej.
 
 \begin{uwaga}[Pokrycie punktowe, jednostajne i przybliżone]
@@ -62,9 +64,9 @@ $H_{0,t}:g(\theta)=t$ o poziomie co najwyżej $\alpha$:
 \[
  \sup_{\theta:g(\theta)=t}\E_\theta\varphi_t(X)\le\alpha.
 \]
-Zakładamy ponadto, że zbiór
-$C(x)=\{t\in g(\Theta):\varphi_t(x)=0\}$ ma mierzalne
-zdarzenia przynależności. Wtedy $C(X)$ jest zbiorem ufności
+Definiujemy $C(x)=\{t\in g(\Theta):\varphi_t(x)=0\}$.
+Dla każdego ustalonego $t$ zdarzenie przynależności
+$\{t\in C(X)\}=\{\varphi_t(X)=0\}$ jest mierzalne. Wtedy $C(X)$ jest zbiorem ufności
 dla $g(\theta)$ o pokryciu co najmniej $1-\alpha$.
 \end{twierdzenie}
 \begin{proof}
@@ -90,6 +92,50 @@ różnymi reprezentacjami tej samej reguły wnioskowania,
 i tymi samymi założeniami.
 \end{uwaga}
 
+
+\begin{wniosek}[Odwracanie testu randomizowanego]
+Niech $\varphi_t:\mathsf X\to[0,1]$ będzie rodziną testów
+poziomu co najwyżej $\alpha$ dla hipotez $g(\theta)=t$.
+Niech $U$ ma rozkład jednostajny na $(0,1)$, niezależny od $X$
+pod każdym $P_\theta$. Wtedy zbiór
+$C(X,U)=\{t\in g(\Theta):U>\varphi_t(X)\}$ ma pokrycie
+co najmniej $1-\alpha$ w rozszerzonym eksperymencie.
+Jeżeli $\E_\theta\varphi_{g(\theta)}(X)=\alpha$ dla każdego
+$\theta$, pokrycie jest dokładnie nominalne.
+\end{wniosek}
+\begin{proof}
+Dla ustalonego $\theta$ i $t=g(\theta)$ zdarzenie niepokrycia
+jest równe $\{U\le\varphi_t(X)\}$. Ponieważ $U$ jest niezależna
+od $X$, jego prawdopodobieństwo wynosi
+\[
+ \int_{\mathsf X}\int_0^1
+ \ind{\{u\le\varphi_t(x)\}}\,\dd\lambda_1(u)\,\dd P_\theta(x)
+ =\int_{\mathsf X}\varphi_t(x)\,\dd P_\theta(x)\le\alpha.
+\]
+Całkowanie wewnętrzne jest względem miary Lebesgue'a na
+$(0,1)$, a zamianę porządku zapewnia twierdzenie Tonellego.
+Równość zachodzi przy podanym warunku. Wspólne losowanie
+pomocnicze dla wszystkich $t$ jest wystarczające; nie potrzeba
+nieprzeliczalnie wielu niezależnych losowań.
+\end{proof}
+
+\begin{stwierdzenie}[Konstrukcja przez wielkość pivotalną]
+Niech dla każdego $t\in g(\Theta)$ funkcja
+$R_t:\mathsf X\to\R$ będzie mierzalna. Zakładamy, że
+dla każdego $\theta$ rozkład $R_{g(\theta)}(X)$ jest tym
+samym rozkładem $Q$, niezależnie od wartości parametru.
+Jeżeli borelowski zbiór $A\subseteq\R$ ma $Q(A)\ge1-\alpha$,
+to $\{t\in g(\Theta): R_t(X)\in A\}$ jest zbiorem ufności
+o pokryciu dokładnie $Q(A)$.
+\end{stwierdzenie}
+\begin{proof}
+Zdarzenie pokrycia jest dokładnie zdarzeniem
+$\{R_{g(\theta)}(X)\in A\}$, które ma prawdopodobieństwo
+$Q(A)$ z założenia. Nazywamy $R_{g(\theta)}(X)$ wielkością
+pivotalną, ponieważ jej rozkład nie zależy od nieznanego
+parametru, choć wartość może od niego zależeć.
+\end{proof}
+
 \section{Prawidłowy model normalny: przedział dla średniej i wariancji}
 \begin{twierdzenie}[Średnia i wariancja przy nieznanych parametrach]
 \label{thm:normal-mean-var-ci}
@@ -112,7 +158,7 @@ chi-kwadrat o $\nu>0$ stopniach swobody; symbol
 $t_{\nu,q}$ wprowadzono w rozdziale~\ref{ch:parametric-tests}.
 \end{twierdzenie}
 \begin{proof}
-Rozkład próby normalnej zapewnia niezależne zmienne
+Twierdzenie~\ref{thm:normal-sampling} o rozkładzie próby normalnej zapewnia niezależne zmienne
 $Z=\sqrt n(\bar X-\mu)/\sigma\sim\Normal(0,1)$ i
 $V=(n-1)S^2/\sigma^2\sim\chi^2_{n-1}$. Stąd
 $Z/\sqrt{V/(n-1)}\sim t_{n-1}$. Zdarzenie
@@ -127,11 +173,60 @@ rozkładów; dla obu przedziałów razem nie zadeklarowano
 tu pokrycia jednoczesnego.
 \end{proof}
 
+
+\begin{twierdzenie}[Dokładny jednoczesny obszar ufności dla średniej i wariancji]
+W modelu normalnym z twierdzenia~\ref{thm:normal-mean-var-ci}
+wybierzmy $a,b\in(0,1)$ tak, by $(1-a)(1-b)=1-\alpha$.
+Niech $z=z_{1-a/2}$, $l=\chi^2_{n-1,b/2}$ i
+$u=\chi^2_{n-1,1-b/2}$. Zbiór
+\[
+ C(X)=\left\{(m,v)\in\R\times(0,\infty):
+ \frac{(n-1)S^2}{u}\le v\le\frac{(n-1)S^2}{l},\quad
+ |m-\bar X|\le z\sqrt{v/n}\right\}
+\]
+ma jednoczesne pokrycie dokładnie $1-\alpha$.
+\end{twierdzenie}
+\begin{proof}
+Zdarzenie $(\mu,\sigma^2)\in C(X)$ jest przecięciem
+$\{l\le V\le u\}$ i $\{|Z|\le z\}$, gdzie
+$V=(n-1)S^2/\sigma^2$ oraz $Z=\sqrt n(\bar X-\mu)/\sigma$.
+Są to niezależne zmienne o rozkładach odpowiednio
+$\chi^2_{n-1}$ i $\Normal(0,1)$. Z ciągłości rozkładów
+prawdopodobieństwa obu zdarzeń to $1-b$ oraz $1-a$.
+Niezależność daje iloczyn $1-\alpha$. Zbiór nie jest
+iloczynem dwóch marginalnych przedziałów t i chi-kwadrat:
+dopuszczalna szerokość dla średniej zależy od kandydackiej
+wartości $v$.
+\end{proof}
+
+\begin{stwierdzenie}[Przedział predykcji a przedział ufności]
+Niech w modelu normalnym $X_{n+1}$ będzie dodatkową
+obserwacją niezależną od próby $X_1,\ldots,X_n$,
+o tym samym rozkładzie. Dla $n\ge2$ i $0<\alpha<1$
+przedział predykcji
+\[
+ \bar X\pm t_{n-1,1-\alpha/2}S\sqrt{1+1/n}
+\]
+obejmuje losową przyszłą obserwację $X_{n+1}$ z
+prawdopodobieństwem dokładnie $1-\alpha$.
+\end{stwierdzenie}
+\begin{proof}
+Różnica $X_{n+1}-\bar X$ ma rozkład
+$\Normal(0,\sigma^2(1+1/n))$ z niezależności.
+Jest niezależna od $S^2$, ponieważ $X_{n+1}$ jest niezależna od
+całej próby, a $\bar X$ jest niezależna od $S^2$ w modelu
+normalnym. Zatem po standaryzacji za pomocą $S$ otrzymujemy
+rozkład $t_{n-1}$, jak w dowodzie poprzednich twierdzeń.
+Pokrycie wynika z kwantyli tego ciągłego rozkładu.
+Czynnik $\sqrt{1+1/n}$, zamiast $1/\sqrt n$, uwzględnia
+nieusuwalną losowość przyszłej obserwacji.
+\end{proof}
+
 \begin{stwierdzenie}[Przedział dla ilorazu dwóch wariancji]
 \label{prop:ratio-var-ci}
 Niech próby $X_1,\ldots,X_n\iid\Normal(\mu_X,\sigma_X^2)$
 i $Y_1,\ldots,Y_m\iid\Normal(\mu_Y,\sigma_Y^2)$ będą
-niezależne, $n,m\ge2$, $\sigma_X,\sigma_Y>0$.
+niezależne, $n,m\ge2$, $\sigma_X,\sigma_Y>0$ i $0<\alpha<1$.
 Jeśli $R=S_X^2/S_Y^2$ oraz $q=\sigma_X^2/\sigma_Y^2$,
 to przedział
 \[
@@ -152,7 +247,7 @@ między kwantylami daje wskazany przedział.
 \end{proof}
 
 \begin{przyklad}[Dwie niezależne technologie a pomiary sparowane]
-W zadaniu~\ref{zad:welch-case} dane pochodzą z dwóch
+W przykładzie~\ref{zad:welch-case} dane pochodzą z dwóch
 \emph{niezależnych} grup. Przy nierównych wariancjach
 przedział dla $\mu_X-\mu_Y$ uzyskany metodą Welcha ma
 postać
@@ -161,7 +256,7 @@ $[\bar X-\bar Y\pm t_{\nu,1-\alpha/2}
 zdefiniowano w rozdziale~\ref{ch:parametric-tests}.
 Jest to przedział \emph{przybliżony}, nie dokładny.
 Jeżeli te same jednostki zmierzono dwukrotnie i różnice
-$D_i$ są niezależne między parami oraz normalne,
+$D_i$ są iid normalne o wspólnej dodatniej wariancji,
 przedział oparty na $\bar D\pm t_{n-1,1-\alpha/2}S_D/\sqrt n$
 jest \emph{dokładny}. Nie wolno podmieniać tych procedur
 bez zmiany założeń o zależności.
@@ -180,13 +275,20 @@ Dla $z=z_{1-\alpha/2}$ przedział Walda ma postać
 \widehat p+z\sqrt{\frac{\widehat p(1-\widehat p)}n}\right]
 \cap[0,1].
 \]
-Z twierdzenia centralnego granicznego i twierdzenia Slutsky'ego
+Z centralnego twierdzenia granicznego i twierdzenia Slutsky'ego
 wynika pokrycie zbieżne do $1-\alpha$ \emph{dla każdego
 ustalonego} $p\in(0,1)$. Nie jest to jednak gwarancja
 jednostajna, szczególnie blisko $p=0$ i $p=1$.
 Przy $S=0$ przedział redukuje się do $\{0\}$, więc dla
 każdego prawdziwego $p>0$ ten wynik próby nie pokrywa
-parametru. W praktyce nie zalecamy Walda dla rzadkich
+parametru. Dokładniej, dla sekwencji $p_n=\lambda/n$ i
+ustalonej $\lambda>0$ mamy
+$P_{p_n}(p_n\in C_{\rm Wald})\le 1-P_{p_n}(S=0)
+=1-(1-\lambda/n)^n\to1-e^{-\lambda}$.
+Wybierając $0<\lambda<-\log\alpha$ otrzymujemy górną
+granicę ściśle mniejszą niż $1-\alpha$, co wyklucza
+jednostajne pokrycie asymptotyczne Walda.
+W praktyce nie zalecamy Walda dla rzadkich
 zdarzeń ani małych prób.
 
 \begin{twierdzenie}[Przedział Wilsona przez odwrócenie testu score]
@@ -213,7 +315,7 @@ $1-\alpha$ dla skończonego $n$.
 \begin{proof}
 W modelu Bernoulliego dla ustalonego $p\in(0,1)$
 statystyka score $Z_p=\sqrt n(\widehat p-p)/\sqrt{p(1-p)}$
-ma na mocy CLT rozkład asymptotycznie standardowy normalny.
+ma na mocy centralnego twierdzenia granicznego rozkład asymptotycznie standardowy normalny.
 Nierówność $|Z_p|\le z$ jest równoważna
 $n(\widehat p-p)^2\le z^2p(1-p)$, czyli
 \[
@@ -221,11 +323,18 @@ $n(\widehat p-p)^2\le z^2p(1-p)$, czyli
 \]
 Trójmian kwadratowy o dodatnim współczynniku przy $p^2$
 przyjmuje wartości niedodatnie między pierwiastkami.
-Wzory na środek i połowę ich różnicy upraszczają się
-odpowiednio do $c$ i $h$. Dla $\widehat p=0$ albo $1$
-odpowiednie domknięcie w punkcie brzegowym daje tę samą
-formułę; otrzymane końce zawsze należą do $[0,1]$.
-Przy ustalonym $p\in(0,1)$ na mocy CLT prawdopodobieństwo
+Jego wyróżnik wynosi $z^4+4nz^2\widehat p(1-\widehat p)>0$.
+Zatem środek to $(2n\widehat p+z^2)/(2(n+z^2))$,
+a połowa różnicy pierwiastków to
+$\sqrt{z^4+4nz^2\widehat p(1-\widehat p)}/(2(n+z^2))$;
+po podzieleniu licznika i mianownika przez $n$ otrzymujemy
+wzory $c$ i $h$. Trójmian jest nieujemny w punktach $0,1$
+i niedodatni w $\widehat p$, więc dla $0<\widehat p<1$
+oba pierwiastki są w $[0,1]$. Dla $\widehat p=0$ otrzymujemy pierwiastki $0$ i $z^2/(n+z^2)$,
+a dla $\widehat p=1$ pierwiastki $n/(n+z^2)$ i $1$.
+W tych przypadkach domknięcie rozwiązań dla $0<p<1$
+właśnie dołącza odpowiedni punkt brzegowy.
+Przy ustalonym $p\in(0,1)$ na mocy centralnego twierdzenia granicznego prawdopodobieństwo
 nierówności dąży do $1-\alpha$. Nie wyciągamy wniosku
 o jednostajnym pokryciu bez dodatkowego dowodu.
 \end{proof}
@@ -247,14 +356,24 @@ $p$ wskazanym w indeksie. Wtedy dla każdego $p\in[0,1]$
 \]
 \end{twierdzenie}
 \begin{proof}
-Dla $1\le s\le n$ funkcja
-$p\mapsto P_p(S\ge s)$ jest ciągła i ściśle rosnąca
-na $(0,1)$, z granicami $0$ i $1$; wynika to na przykład
-z różniczkowania sumy dwumianowej albo ze sprzężenia
-wskaźnikami $\ind{\{U_i\le p\}}$ z rozdziału~\ref{ch:testing}.
-Analogicznie $p\mapsto P_p(S\le s)$ dla
-$0\le s\le n-1$ jest ściśle malejąca od $1$ do $0$.
-Zatem końce istnieją i są jednoznaczne.
+Dla $1\le s\le n$ funkcja $G_s(p)=P_p(S\ge s)$
+jest wielomianem $\sum_{j=s}^n\binom nj p^j(1-p)^{n-j}$.
+Różniczkując, przesuwamy indeks w pierwszej sumie
+z użyciem $j\binom nj=n\binom{n-1}{j-1}$ oraz
+$(n-j)\binom nj=n\binom{n-1}j$. Składniki o indeksach
+$s,\ldots,n-1$ skracają się, zostaje
+\[
+G_s'(p)=n\binom{n-1}{s-1}p^{s-1}(1-p)^{n-s}>0
+\qquad(0<p<1).
+\]
+Ponieważ $G_s(0)=0$ i $G_s(1)=1$, funkcja jest ściśle
+rosnąca od zera do jedności. Lewy ogon dla $0\le s<n$
+ma postać $1-G_{s+1}(p)$, a więc jest ściśle malejący.
+Stąd końce istnieją i są jednoznaczne. Dla $1\le s<n$
+w $p=L(s)$ mamy $P_p(S\le s)=1-\alpha/2+P_p(S=s)>\alpha/2$,
+a ponieważ lewy ogon maleje, $L(s)<U(s)$.
+Dla $s=0,n$ nierówność końców wynika bezpośrednio
+z ich definicji.
 
 Ustalmy prawdziwe $p\in(0,1)$ i oznaczmy przez
 $S'$ pomocniczą zmienną o rozkładzie $\Bin(n,p)$.
@@ -275,6 +394,34 @@ Dla $p=0$ lub $p=1$ właściwy koniec przedziału jest
 równy parametrowi z prawdopodobieństwem jeden.
 \end{proof}
 
+
+\begin{wniosek}[Kwantyle beta i jednostronne granice dokładne]
+Jeśli $b_{a,b;q}$ oznacza kwantyl rzędu $q$ rozkładu
+$\operatorname{Beta}(a,b)$, to dla $s>0$
+$L(s)=b_{s,n-s+1;\alpha/2}$, a dla $s<n$
+$U(s)=b_{s+1,n-s;1-\alpha/2}$.
+Jednostronne granice ufności poziomu $1-\alpha$ otrzymujemy
+przez zastąpienie $\alpha/2$ przez $\alpha$ odpowiednio
+w równaniu dolnego lub górnego końca, z drugą granicą
+równą $1$ lub $0$.
+\end{wniosek}
+\begin{proof}
+Z poprzedniego dowodu dla $1\le s\le n$ i $0\le p\le1$
+\[
+ G_s(p)=\int_0^p n\binom{n-1}{s-1}t^{s-1}(1-t)^{n-s}\,\dd t.
+\]
+Ponieważ $G_s(0)=0$ i $G_s(1)=1$, całka gęstości na $(0,1)$
+równa jest $1$; jest to zatem dystrybuanta rozkładu
+$\operatorname{Beta}(s,n-s+1)$.
+Wstawiając $G_s(L(s))=\alpha/2$ oraz
+$G_{s+1}(U(s))=1-\alpha/2$, dostajemy podane kwantyle.
+Dla jednego ogona argument pokrycia z poprzedniego twierdzenia
+daje prawdopodobieństwo przekroczenia granicy co najwyżej
+$\alpha$, a drugi kraniec przestrzeni parametrów nigdy nie
+powoduje niepokrycia. Na przykład przy $s=0$ górna granica
+jednostronna to $1-\alpha^{1/n}$, bo $(1-p)^n=\alpha$.
+\end{proof}
+
 \begin{uwaga}[Dokładny test, lecz niekoniecznie pokrycie równe nominalnemu]
 Słowo „dokładny” odnosi się tu do gwarancji skończonopróbkowej
 bez przybliżenia normalnego. Wskutek dyskretności rozkładu
@@ -284,7 +431,7 @@ Nie należy mówić, że „Clopper--Pearson zawsze pokrywa dokładnie
 $95\%$” w znaczeniu równości dla każdego $p$.
 \end{uwaga}
 
-\begin{zadanie}[7 wad na 100 sztuk: trzy różne odpowiedzi]
+\begin{przyklad}[7 wad na 100 sztuk: trzy różne odpowiedzi]
 \label{zad:ci-seven}
 Dla $n=100$, $s=7$ i $\alpha=0{,}05$ oblicz trzy
 przedziały dla $p$ i zdecyduj, czy istnieją mocne podstawy,
@@ -313,10 +460,10 @@ test dokładny daje $p\text{-value}\approx0{,}20605$.
 nie jest automatycznie dualny do \emph{jednostronnego}
 testu na poziomie $5\%$; ich zgodność tutaj nie
 usprawiedliwia utożsamiania obu procedur.
-\end{zadanie}
+\end{przyklad}
 
-\begin{zadanie}[Przedział dla średniej różnicy w pomiarach sparowanych]
-W zadaniu z rozdziału~\ref{ch:parametric-tests} osiem
+\begin{przyklad}[Przedział dla średniej różnicy w pomiarach sparowanych]
+W przykładzie z rozdziału~\ref{ch:parametric-tests} osiem
 niezależnych par miało różnice
 $D=(3,2,4,3,1,2,5,2)$. Pod założeniem normalności
 różnic przedział $95\%$ dla średniej różnicy $\delta$
@@ -328,7 +475,7 @@ Wnioskujemy o średniej \emph{różnicy wewnątrz jednostki},
 a nie o różnicy średnich z dwóch niezależnych prób.
 Interpretacja przyczynowa nadal wymaga odpowiedniego
 projektu badania.
-\end{zadanie}
+\end{przyklad}
 
 \section{Proces Poissona: przedział dla intensywności zdarzeń}
 Jeśli w czasie ekspozycji $T>0$ zaobserwowano $S=s$
@@ -351,25 +498,43 @@ ma pokrycie co najmniej $1-\alpha$ dla wszystkich
 $\lambda\ge0$.
 \end{twierdzenie}
 \begin{proof}
-Dla $s\ge1$ i $u>0$ związek pomiędzy rozkładami
+Dla $s\ge1$ w pierwszej identyczności i $s\ge0$ w drugiej,
+oraz $u>0$, związek pomiędzy rozkładami
 Poissona i chi-kwadrat daje
 \[
  P_{u}(S\ge s)=P(\chi^2_{2s}\le2u),\qquad
  P_{u}(S\le s)=P(\chi^2_{2(s+1)}>2u),
 \]
 gdzie w ogonach po lewej $S\sim\Pois(u)$.
-Tożsamości wynikają z całkowania gęstości gamma albo
-z pochodnej odpowiednich skończonych sum
-$e^{-u}\sum_{j=0}^{s-1}u^j/j!$ i
-$e^{-u}\sum_{j=0}^{s}u^j/j!$ z warunkiem brzegowym
-przy $u=0$. Stąd $a(s)$ rozwiązuje
+Aby je uzasadnić, dla $s\ge0$ oznaczmy
+$H_s(u)=e^{-u}\sum_{j=0}^su^j/j!$. Z reguły iloczynu
+i skrócenia sąsiednich wyrazów dostajemy
+$H_s'(u)=-e^{-u}u^s/s!$ (dla $s=0$ bezpośrednio).
+Mamy $H_s(0)=1$. Gęstość zmiennej $\chi^2_{2(s+1)}/2$
+to $e^{-t}t^s/s!$ na $(0,\infty)$, z definicji
+rozkładu gamma. Dlatego
+\[
+1-H_s(u)=\int_0^u e^{-t}\frac{t^s}{s!}\,\dd t
+=P(\chi^2_{2(s+1)}\le2u).
+\]
+Stąd $H_s(u)=P(\chi^2_{2(s+1)}>2u)$. Pierwszą
+identyczność uzyskujemy, zastępując $s$ przez $s-1$
+i przechodząc do dopełnienia. Pochodna jest ściśle ujemna
+na $(0,\infty)$, a granica $H_s(u)$ przy $u\to\infty$
+wynosi zero, więc równania ogonowe mają jednoznaczne rozwiązania. Stąd $a(s)$ rozwiązuje
 $P_{a(s)}(S\ge s)=\alpha/2$, a $b(s)$ rozwiązuje
 $P_{b(s)}(S\le s)=\alpha/2$.
-Tak jak w dowodzie twierdzenia~\ref{thm:clopper-pearson},
-przekroczenie dolnego lub górnego końca oznacza wystąpienie
-odpowiedniej jednostronnej wartości p mniejszej niż
-$\alpha/2$. Nierówność sumy prawdopodobieństw kończy
-dowód. Dla $\lambda=0$ mamy $S=0$ prawie na pewno
+Dla $s\ge1$ w $u=a(s)$ lewy ogon wynosi
+$1-\alpha/2+P_{a(s)}(S=s)>\alpha/2$, więc $b(s)>a(s)$
+z jego ścisłej monotoniczności; dla $s=0$ także $b(0)>0$.
+Przy ustalonym $u=\lambda T>0$, zdarzenie $u<a(S)$
+implikuje $P_u(S'\ge S)<\alpha/2$, gdzie $S'$ jest
+pomocniczą zmienną o tym samym prawie co $S$. Zdarzenie
+$u>b(S)$ implikuje $P_u(S'\le S)<\alpha/2$.
+Twierdzenie~\ref{thm:pvalue-valid} dla statystyk $S$ i $-S$
+ogranicza oba prawdopodobieństwa przez $\alpha/2$.
+Ich suma jest co najwyżej $\alpha$, a podzielenie przez
+$T>0$ daje tezę. Dla $\lambda=0$ mamy $S=0$ prawie na pewno
 i przedział zawiera zero.
 \end{proof}
 
@@ -387,7 +552,7 @@ podać w raporcie, że chodzi o granicę jednostronną.
 \section{Gdy nie ufamy rozkładowi: przedział z nierówności Hoeffdinga}
 \begin{twierdzenie}[Przedział rozkładowo niezależny dla średniej]
 \label{thm:hoeffding-ci}
-Niech $X_1,\ldots,X_n$ będą niezależnymi zmiennymi
+Niech $n\ge1$ i $X_1,\ldots,X_n$ będą niezależnymi zmiennymi
 losowymi o wspólnej wartości oczekiwanej $\mu$,
 a przy tym $a\le X_i\le b$ prawie na pewno dla
 pewnych znanych liczb $a<b$. Dla $0<\alpha<1$
@@ -399,8 +564,9 @@ przedział
 ma pokrycie co najmniej $1-\alpha$.
 \end{twierdzenie}
 \begin{proof}
-Nierówność Hoeffdinga dla niezależnych zmiennych
-ograniczonych z tym samym przedziałem wartości zapewnia
+Nierówność Hoeffdinga dla niezależnych składników
+(\atlasref{P1-11::ch:advancedlimits}{tom I}, rozdział o koncentracji)
+zastosowana do sumy $\sum_i(X_i-\mu)$ z progiem $n\varepsilon$ zapewnia
 $P(|\bar X-\mu|\ge\varepsilon)
 \le2\exp[-2n\varepsilon^2/(b-a)^2]$.
 Po podstawieniu
@@ -408,7 +574,7 @@ $\varepsilon=(b-a)\sqrt{\log(2/\alpha)/(2n)}$
 prawa strona jest równa $\alpha$. Ponieważ zdarzenie
 niepokrycia przedziałem implikuje
 $|\bar X-\mu|\ge\varepsilon$, otrzymujemy tezę.
-Nie wymagana jest normalność, ale \emph{znane ograniczenie}
+Nie jest wymagana normalność, ale \emph{znane ograniczenie}
 $a\le X_i\le b$ jest istotnym założeniem.
 \end{proof}
 
