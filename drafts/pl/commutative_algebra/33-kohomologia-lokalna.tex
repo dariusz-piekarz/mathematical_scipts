@@ -1,0 +1,1157 @@
+% AP-33 — Algebra przemienna
+\chapter{Kohomologia lokalna}
+\label{ap:ch:local-cohomology}
+\providecommand{\atlasref}[2]{#2}
+
+Kohomologia lokalna mierzy, w poszczególnych
+stopniach homologicznych, część modułu
+związaną z domkniętym podzbiorem spektrum
+określonym przez dany ideał.
+Rozwiniemy jej opis przez funktor torsji,
+granice proste funktorów Ext oraz kompleks
+Čecha. Udowodnimy twierdzenia o zanikaniu
+i niezanikaniu, a także związek jej
+pierwszego niezerowego stopnia z głębokością.
+Wszystkie pierścienie w rozdziale są
+przemienne i noetherowskie, z jedynką;
+moduły są unitarne, lecz nie zakładamy
+ich skończonego generowania, jeśli nie
+zaznaczono inaczej.
+
+\section{Funktor torsji i jego funktory pochodne}
+
+\begin{definicja}[Torsja względem ideału]
+\label{ap:def:ideal-torsion}
+Dla ideału $I$ pierścienia $A$
+i $A$-modułu $M$ określamy
+\[
+ \Gamma_I(M)=\{m\in M:\ \exists r\ge1,\ I^rm=0\}.
+\]
+Elementy tego podmodułu nazywamy
+elementami torsyjnymi względem $I$.
+\end{definicja}
+
+Istotnie $\Gamma_I(M)$ jest sumą
+wstępującej rodziny podmodułów
+$(0:_M I^r)$, a więc podmodułem $M$.
+Homomorfizmy $A$-modułów zachowują
+tę rodzinę, co określa addytywny
+funktor $\Gamma_I$ na kategorii modułów.
+
+\begin{lemat}[Lewostronna dokładność i zależność od pierwiastnika]
+\label{ap:lem:torsion-left-exact-radical}
+Funktor $\Gamma_I$ jest lewostronnie
+dokładny. Jeżeli $\sqrt I=\sqrt J$,
+to $\Gamma_I=\Gamma_J$ jako podfunktory
+funktora identyczności.
+\end{lemat}
+\begin{proof}
+Dla ciągu dokładnego $0\to L\xrightarrow{u}
+M\xrightarrow{v}N$ ograniczamy
+homomorfizmy do części torsyjnych.
+Iniektywność pierwszego ograniczenia
+jest oczywista. Jeśli $m\in\Gamma_I(M)$
+oraz $v(m)=0$, to $m=u(l)$ dla
+pewnego $l\in L$. Istnieje $r$ takie,
+że $I^rm=0$, a przez iniektywność $u$
+wynika $I^rl=0$, więc $l\in\Gamma_I(L)$.
+To daje lewostronną dokładność.
+
+Niech $\sqrt I=\sqrt J$.
+Ponieważ oba ideały są skończenie
+generowane, istnieją $s,t\ge1$
+z $I^s\subseteq J$, $J^t\subseteq I$:
+dla każdego generatora $I$ pewna
+potęga należy do $J$, a każdy
+jednomian dostatecznie wysokiego
+stopnia w skończonej rodzinie
+generatorów zawiera jeden z nich w tej
+potędze. Zamiana $I,J$ daje drugie
+zawieranie. Jeżeli $I^rm=0$, to
+$J^{tr}m=0$, i analogicznie odwrotnie.
+Równość jest zgodna z każdym
+homomorfizmem modułów.
+\end{proof}
+
+\begin{definicja}[Kohomologia lokalna]
+\label{ap:def:local-cohomology}
+Dla $i\ge0$ definiujemy
+\[
+ H_I^i(M)=R^i\Gamma_I(M),
+\]
+gdzie prawe funktory pochodne obliczamy
+za pomocą rezolucji injektywnej $M$.
+Dla $i<0$ kładziemy $H_I^i(M)=0$.
+\end{definicja}
+
+Definicja jest możliwa dzięki istnieniu
+rezolucji injektywnych
+(\atlasref{KAT-23::cat:thm:enough-injectives-mod}{KAT-23}).
+Z
+\atlasref{KAT-24::cat:prop:derived-degree-zero}{KAT-24}
+mamy $H_I^0(M)=\Gamma_I(M)$.
+Dla każdego ciągu krótkiego dokładnego
+modułów $0\to L\to M\to N\to0$
+otrzymujemy naturalny długi ciąg
+\[
+ \begin{split}
+ 0\to \Gamma_I(L)\to\Gamma_I(M)\to\Gamma_I(N)
+ \to H_I^1(L)\to H_I^1(M)\to H_I^1(N)\to\cdots ,
+ \end{split}
+\]
+z odwzorowaniami łączącymi
+$H_I^i(N)\to H_I^{i+1}(L)$
+na mocy
+\atlasref{KAT-24::cat:thm:derived-les}{KAT-24}.
+Ponadto $H_I^i$ zależy tylko od
+$\sqrt I$, ponieważ po obliczeniu
+na tej samej rezolucji injektywnej
+używamy w każdym wyrazie tego samego
+podfunktora z lematu
+\ref{ap:lem:torsion-left-exact-radical}.
+Każdy element $H_I^i(M)$ jest
+torsyjny względem $I$: jest klasą
+elementu jednego z torsyjnych
+wyrazów kompleksu $\Gamma_I(E^\bullet)$,
+więc odpowiednia potęga $I$ zabija
+również tę klasę.
+
+\begin{twierdzenie}[Kohomologia lokalna przez granice proste Ext]
+\label{ap:thm:local-cohomology-ext-colimit}
+Dla każdego $i\ge0$ istnieje naturalny
+izomorfizm
+\[
+ H_I^i(M)\cong
+ \varinjlim_{r\ge1}\operatorname{Ext}^i_A(A/I^r,M),
+\]
+gdzie homomorfizmy przejścia indukują
+kanoniczne surjekcje $A/I^{r+1}\to A/I^r$
+w kontrawariantnej pierwszej zmiennej.
+\end{twierdzenie}
+\begin{proof}
+Dla dowolnego $A$-modułu $E$
+homomorfizm $\operatorname{Hom}_A(A/I^r,E)
+\to E$ dany przez $f\mapsto f(1+I^r)$
+jest iniektywny i ma obraz $(0:_E I^r)$:
+element anihilowany przez $I^r$ wyznacza
+homomorfizm $a+I^r\mapsto ae$.
+Homomorfizmy przejścia są więc
+kanonicznymi inkluzjami tych podmodułów.
+Stąd
+\[
+ \Gamma_I(E)
+ =\varinjlim_{r\ge1}\operatorname{Hom}_A(A/I^r,E).
+\]
+To jest naturalny izomorfizm w $E$.
+
+Niech $E^\bullet$ będzie rezolucją
+injektywną $M$. Stosujemy ten izomorfizm
+w każdym stopniu. Granice proste
+układów skierowanych modułów są
+dokładne: element granicy reprezentuje
+element z pewnego stopnia układu
+i jest zerowy wtedy i tylko wtedy,
+gdy staje się zerem w pewnym późniejszym
+stopniu. Dla skierowanej rodziny
+krótkich ciągów dokładnych wynika
+stąd iniektywność pierwszej strzałki,
+surjektywność ostatniej oraz
+dokładność pośrodku: jeśli obraz
+reprezentanta znika w granicy,
+przechodzimy do późniejszego stopnia,
+gdzie znika, a tam można go podnieść
+z jądra. Dokładność granicy prostej
+daje zgodność z jądrami i obrazami
+różniczek, a więc z kohomologią kompleksów.
+Otrzymujemy
+\[
+ \begin{split}
+ H_I^i(M)
+ &=H^i(\Gamma_I(E^\bullet))\\
+ &\cong\varinjlim_r
+ H^i(\operatorname{Hom}_A(A/I^r,E^\bullet))\\
+ &\cong\varinjlim_r\operatorname{Ext}^i_A(A/I^r,M).
+ \end{split}
+\]
+Ostatni izomorfizm to obliczenie Ext
+za pomocą rezolucji injektywnej
+drugiej zmiennej; wynika z porównania
+rezolucji obu argumentów
+(\atlasref{KAT-24::cat:thm:ext-balanced}{KAT-24}).
+Wszystkie identyfikacje są zgodne
+z homomorfizmami przejścia i morfizmami
+modułu $M$.
+\end{proof}
+
+\section{Kompleks Čecha}
+
+\begin{definicja}[Rozszerzony kompleks Čecha względem generatorów ideału]
+\label{ap:def:local-cech-complex}
+Niech $I=(f_1,\ldots,f_r)\subseteq A$.
+Dla $J\subseteq\{1,\ldots,r\}$
+oznaczamy $f_J=\prod_{j\in J}f_j$,
+przy czym $f_\varnothing=1$.
+Kompleks Čecha $C^\bullet(f;M)$
+w stopniach $0,\ldots,r$ ma wyrazy
+\[
+ C^q(f;M)=
+       \bigoplus_{\substack{J\subseteq\{1,\ldots,r\}\\
+                            |J|=q}} M_{f_J}.
+\]
+W szczególności $C^0=M$.
+Dla $u=(u_J)_{|J|=q}$ oraz
+$K=\{k_0<\cdots<k_q\}$ definiujemy
+składową różniczki
+\[
+ (d^qu)_K=\sum_{h=0}^q(-1)^h\,
+      (u_{K\setminus\{k_h\}})|_{f_K},
+\]
+gdzie pionowa kreska oznacza
+kanoniczne odwzorowanie lokalizacji
+$M_{f_{K\setminus\{k_h\}}}\to M_{f_K}$.
+Poza stopniami $0,\ldots,r$
+wyrazy są zerowe.
+\end{definicja}
+
+Różniczki składają się do zera:
+dla każdej składowej po dwukrotnym
+zastosowaniu różniczki każda para
+usuwanych indeksów daje dwie
+identyczne lokalizacje ze znakami
+przeciwnymi.
+Każdy funktor $C^q(f;-)$ jest dokładny,
+ponieważ jest skończoną sumą prostą
+funktorów lokalizacji.
+
+\begin{lemat}[Zerowy stopień kompleksu Čecha]
+\label{ap:lem:cech-h-zero}
+Dla $I=(f_1,\ldots,f_r)$ zachodzi
+naturalny izomorfizm
+$H^0(C^\bullet(f;M))=\Gamma_I(M)$.
+\end{lemat}
+\begin{proof}
+Jeśli $r=0$, to $I=0$, kompleks
+składa się z samego $M$ i wynik
+jest oczywisty.
+Dla $r\ge1$ element $m$ należy
+do jądra $d^0$ wtedy i tylko wtedy,
+gdy jego obraz znika w każdym $M_{f_j}$.
+To jest równoważne istnieniu $s_j\ge1$
+takiego, że $f_j^{s_j}m=0$
+dla każdego $j$.
+Wtedy dla $N=\sum_{j=1}^r(s_j-1)+1$
+każdy jednomian łącznego stopnia
+$N$ w $f_1,\ldots,f_r$ zawiera
+czynnik $f_j^{s_j}$ dla pewnego $j$.
+Stąd $I^Nm=0$.
+Odwrotnie, jeśli $I^Nm=0$,
+to $f_j^Nm=0$ dla wszystkich $j$,
+więc wszystkie lokalizacje obrazu
+elementu są zerowe.
+Ponieważ w stopniu $-1$ nie ma
+wyrazu kompleksu, jego zerowa
+kohomologia to dokładnie to jądro.
+\end{proof}
+
+\begin{lemat}[Torsja i lokalizacja modułu injektywnego]
+\label{ap:lem:injective-torsion-localization}
+Jeśli $E$ jest injektywnym $A$-modułem,
+to dla każdego ideału $I$ moduł
+$\Gamma_I(E)$ jest injektywny.
+Ponadto dla każdego $f\in A$
+homomorfizm $E\to E_f$ jest
+surjektywny.
+\end{lemat}
+\begin{proof}
+Stosujemy kryterium Baera
+(\atlasref{KAT-23::cat:thm:baer}{KAT-23}).
+Niech $J\subseteq A$ będzie ideałem,
+a $u:J\to\Gamma_I(E)$ homomorfizmem.
+Ponieważ $J$ jest skończenie generowany,
+istnieje $r\ge1$ takie, że
+$I^r u(J)=0$: wybieramy jedną
+wspólną potęgę zabijającą obrazy
+skończenie wielu generatorów.
+Stąd $u(I^rJ)=0$.
+Z lematu Artina--Reesa
+(twierdzenie~\ref{ga:thm:local-artin-rees})
+dla podmodułu $J\subseteq A$
+wynika, że dla pewnego $n\ge1$
+mamy $I^n\cap J\subseteq I^rJ$.
+Zatem $u$ zabija $I^n\cap J$
+i wyznacza homomorfizm
+$(J+I^n)/I^n\to E$ z podmodułu $A/I^n$.
+Injektywność $E$ pozwala przedłużyć
+go do $v:A/I^n\to E$.
+Cały obraz $v$ jest zabijany
+przez $I^n$, więc należy do $\Gamma_I(E)$.
+Złożenie $A\to A/I^n\xrightarrow{v}\Gamma_I(E)$
+przedłuża $u$. Kryterium Baera
+daje injektywność $\Gamma_I(E)$.
+
+Dla drugiej tezy niech $e/f^r\in E_f$,
+$r\ge0$.
+Rosnący ciąg ideałów $(0:_A f^j)$
+stabilizuje się przez noetherowskość.
+Dobierzmy $s\ge0$ takie, że
+$(0:_A f^{r+s})=(0:_A f^s)$.
+Definiujemy homomorfizm ideału
+$(f^{r+s})\to E$ przez
+$f^{r+s}a\mapsto f^sae$.
+Jeśli $f^{r+s}a=0$, to z wybranej
+równości anihilatorów $f^sa=0$ w $A$,
+więc obraz jest zerowy.
+Wzór jest zatem dobrze określony
+i $A$-liniowy.
+Injektywność $E$ daje przedłużenie
+do homomorfizmu $A\to E$;
+niech $z$ będzie jego wartością
+na jedynce. Wtedy
+$f^{r+s}z=f^se$. Po lokalizacji
+w $f$ możemy skrócić $f^s$
+i odwrócić $f^r$, co daje
+$z/1=e/f^r$.
+To dowodzi surjektywności także
+w przypadku, gdy $E_f=0$.
+\end{proof}
+
+\begin{twierdzenie}[Kompleks Čecha oblicza kohomologię lokalną]
+\label{ap:thm:cech-local-cohomology}
+Dla ideału $I=(f_1,\ldots,f_r)$
+noetherowskiego pierścienia $A$
+istnieją naturalne izomorfizmy
+\[
+ H_I^q(M)\cong H^q(C^\bullet(f;M))
+ \qquad(q\ge0)
+\]
+zgodne z długimi ciągami dokładnymi.
+W szczególności $H_I^q(M)=0$ dla $q>r$.
+\end{twierdzenie}
+\begin{proof}
+Najpierw pokażemy, że dla modułu
+injektywnego $E$
+kohomologia $C^\bullet(f;E)$
+w dodatnich stopniach znika.
+Stosujemy indukcję względem liczby generatorów $r$.
+Dla $r=0$ kompleks jest skoncentrowany
+w stopniu zero.
+Dla $r\ge1$ oznaczmy $g=f_r$,
+$L^\bullet=C^\bullet(f_1,\ldots,f_{r-1};E)$.
+Rozkład sumy prostej według tego,
+czy zbiór indeksów zawiera $r$,
+daje w stopniu $q$
+\[
+ C^q(f;E)=L^q\oplus(L^{q-1})_g.
+\]
+Różniczka składowej niezawierającej $r$
+jest różniczką $L^\bullet$.
+Dla składowej zawierającej $r$
+usunięcie którykolwiek z wcześniejszych
+indeksów zachowuje znak różniczki
+$L^\bullet_g$, a usunięcie ostatniego
+indeksu daje znak $(-1)^q$.
+Dlatego w powyższych współrzędnych
+$d(u,v)=(d_Lu,d_{L_g}v+(-1)^qu|_g)$.
+Przy zmianie współrzędnej
+$v\mapsto(-1)^{q-1}v$ w stopniu $q$
+drugi wzór przyjmuje postać
+$-d_{L_g}v+u|_g$.
+Otrzymujemy krótki ciąg dokładny
+kompleksów
+\[
+ 0\to L^\bullet_g[-1]\to C^\bullet(f;E)
+ \to L^\bullet\to0,
+\]
+gdzie przesunięcie jest określone przez
+$(L_g[-1])^q=(L_g)^{q-1}$ i różniczkę
+$-d_{L_g}$. Odpowiada mu długi ciąg
+\[
+ \cdots\to H^{q-1}(L)_g
+ \to H^q(C^\bullet(f;E))
+ \to H^q(L)\xrightarrow{\mathrm{loc}}H^q(L)_g
+ \to\cdots .
+\]
+Użyliśmy dokładności lokalizacji,
+która daje $H^q(L_g)=H^q(L)_g$;
+odwzorowanie łączące jest lokalizacją,
+co wynika z podanego wzoru różniczki
+na podniesieniu $(u,0)$ cyklu
+$u\in L^q$.
+
+Z założenia indukcyjnego
+$H^q(L)=0$ dla $q>0$.
+Dla $q\ge2$ skrajne wyrazy
+są więc zerowe i
+$H^q(C^\bullet(f;E))=0$.
+Dla $q=1$ zerowość kohomologii jest
+równoważna surjektywności
+$H^0(L)\to H^0(L)_g$.
+Z lematu~\ref{ap:lem:cech-h-zero}
+$H^0(L)=\Gamma_{(f_1,\ldots,f_{r-1})}(E)$,
+jest to moduł injektywny na mocy
+lematu~\ref{ap:lem:injective-torsion-localization}.
+Druga część tego samego lematu
+zapewnia surjektywność jego lokalizacji
+w $g$. Daje to zanik także w stopniu
+pierwszym.
+
+Teraz funktory $H^q(C^\bullet(f;-))$
+tworzą kohomologiczny funktor delta:
+każdy krótki ciąg dokładny modułów
+przechodzi w krótki ciąg dokładny
+kompleksów, a długi ciąg kohomologii
+jest naturalny. Jego stopień zero
+jest kanonicznie $\Gamma_I$,
+a dodatnie stopnie znikają na
+injektywnych modułach.
+Ponieważ każdy moduł zanurza się
+w injektywnym, funktor delta jest
+usuwalny, więc uniwersalny
+(\atlasref{KAT-24::cat:thm:effaceable-universal}{KAT-24}).
+Funktory pochodne $R^q\Gamma_I$
+są również uniwersalnym funktorem delta
+(\atlasref{KAT-24::cat:cor:derived-universal}{KAT-24}).
+Izomorfizm stopni zerowych wyznacza
+jedyny izomorfizm uniwersalnych
+funktorów delta we wszystkich
+stopniach, zgodny z odwzorowaniami
+łączącymi. To daje podane izomorfizmy.
+Ostatnia teza wynika z długości
+kompleksu Čecha.
+\end{proof}
+
+\section{Zmiana bazy i zanik kohomologii lokalnej}
+
+\begin{twierdzenie}[Zmiana bazy, lokalizacja i ograniczenie skalarów]
+\label{ap:thm:local-cohomology-base-change}
+Niech $A\to B$ będzie homomorfizmem
+noetherowskich pierścieni i $I\subseteq A$
+ideałem.
+\begin{enumerate}
+\item Jeżeli $N$ jest $B$-modułem, to
+$H_I^i(N)\cong H_{IB}^i(N)$, gdzie
+po lewej traktujemy $N$ jako $A$-moduł.
+\item Jeżeli $B$ jest płaski nad $A$,
+to dla dowolnego $A$-modułu $M$
+istnieją naturalne izomorfizmy
+\[
+ H_I^i(M)\otimes_A B
+       \cong H_{IB}^i(M\otimes_A B).
+\]
+\end{enumerate}
+W szczególności zachodzi zgodność
+kohomologii lokalnej z lokalizacją.
+\end{twierdzenie}
+\begin{proof}
+Niech $I=(f_1,\ldots,f_r)$.
+Dla $B$-modułu $N$ lokalizacja w $f$
+jako $A$-modułu jest tym samym co
+lokalizacja w obrazie $f$ jako $B$-modułu:
+obie polegają na odwróceniu mnożenia
+przez ten sam element działający na
+$N$. Można je utożsamić za pomocą
+identycznych klas ułamków.
+To daje izomorfizm
+kompleksów Čecha dla obu pierścieni,
+ponieważ wszystkie homomorfizmy
+lokalizacji są zgodne z tym utożsamieniem.
+Z twierdzenia~\ref{ap:thm:cech-local-cohomology}
+otrzymujemy 1.
+
+Dla dowolnego $A$-modułu $M$ zachodzi
+naturalny izomorfizm
+$M_f\otimes_A B\cong(M\otimes_A B)_{\bar f}$,
+gdzie $\bar f$ oznacza obraz $f$ w $B$.
+Wzajemne homomorfizmy są dane
+na prostych tensorach wzorami
+$(m/f^s)\otimes b\mapsto(m\otimes b)/\bar f^s$
+oraz w drugą stronę tą samą
+identyfikacją, rozszerzoną liniowo.
+Zgodność ze zmianą mianownika
+wynika z relacji przenoszenia skalaru
+$f$ w iloczynie tensorowym.
+W każdym wyrazie kompleksu Čecha
+otrzymujemy więc naturalny izomorfizm
+\[
+ C^q(f;M)\otimes_A B
+       \cong C^q(\bar f;M\otimes_A B),
+\]
+zgodny z różniczkami.
+Płaskość $B$ pozwala obliczać
+kohomologię przed iloczynem tensorowym,
+bo zachowuje jądra i obrazy.
+To daje 2. Lokalizacja jest płaska
+i zachowuje noetherowskość, więc
+otrzymujemy ostatni wniosek.
+\end{proof}
+
+\begin{twierdzenie}[Zanik powyżej wymiaru nośnika]
+\label{ap:thm:grothendieck-vanishing}
+Niech $M$ będzie skończenie generowanym
+modułem nad $A$ o skończonym wymiarze
+$\dim_A M=\dim\operatorname{Supp}_A M$.
+Wtedy
+\[
+ H_I^i(M)=0\qquad\text{dla }i>\dim_A M.
+\]
+\end{twierdzenie}
+\begin{proof}
+Dla $M=0$ wszystkie moduły kohomologii
+są zerowe, więc rozważamy $M\ne0$.
+Najpierw skonstruujemy skończoną
+filtrację $M$ o ilorazach izomorficznych
+z $A/\mathfrak p_j$ dla pewnych ideałów
+pierwszych $\mathfrak p_j$.
+W każdym niezerowym skończenie generowanym
+ilorazie $Q$ modułu $M$ wybieramy
+niezerowy element $q$ o maksymalnym
+względem zawierania anihilatorze,
+co jest możliwe przez noetherowskość $A$.
+Jego anihilator $\mathfrak p$ jest
+pierwszy: jeśli $abq=0$, a $bq\ne0$,
+to $\operatorname{Ann}(bq)$ zawiera
+$\operatorname{Ann}(q)$ oraz $a$,
+więc z maksymalności anihilatorów
+$a\in\operatorname{Ann}(q)$.
+Wybieramy podmoduł $Aq\cong A/\mathfrak p$
+i podnosimy go do $M$.
+Powtarzając konstrukcję w kolejnych
+ilorazach, tworzymy ściśle rosnący
+ciąg podmodułów, jeśli nie osiągnęliśmy
+jeszcze $M$. Musi się on zakończyć
+przez noetherowskość $M$.
+Otrzymujemy zatem skończoną filtrację
+o wskazanych ilorazach.
+Każdy z nich ma nośnik zawarty
+w nośniku $M$, przez dokładność
+lokalizacji podmodułów i ilorazów.
+
+Teraz wystarczy udowodnić twierdzenie
+dla dziedziny $C=A/\mathfrak p$,
+traktowanej jako moduł nad $A$.
+Rzeczywiście długi ciąg kohomologii
+lokalnej zastosowany do krótkich
+ciągów związanych z filtracją
+przenosi zanik danego stopnia
+ze skrajnych wyrazów na środkowy.
+Przez twierdzenie
+\ref{ap:thm:local-cohomology-base-change}
+dla ograniczenia skalarów badamy
+kohomologię nad $C$ względem obrazu
+$I$; nazwijmy ten obraz także $I$.
+
+Stosujemy indukcję względem wymiaru
+$d=\dim C$, skończonego z hipotezy.
+Dokładniej na każdym poziomie
+indukcji najpierw dowodzimy zaniku
+dla dziedzin danego wymiaru,
+a następnie dla wszystkich modułów
+skończonych tego wymiaru przez
+wskazaną filtrację.
+Jeżeli $I=0$, kompleks Čecha względem
+pustej rodziny generatorów ma
+tylko stopień zerowy, więc teza
+zachodzi. Jeżeli $I=C$, funktor
+$\Gamma_I$ jest zerowy i wszystkie
+jego funktory pochodne są zerowe.
+Obejmuje to także przypadek $d=0$,
+ponieważ dziedzina wymiaru zero
+jest ciałem.
+
+Niech zatem $d\ge1$ i $I$ będzie
+ideałem niezerowym właściwym dziedziny
+$C$. Wybieramy $0\ne f\in I$.
+Mnożenie przez $f$ jest iniektywne
+i daje dokładny ciąg
+\[
+ 0\longrightarrow C\xrightarrow{f\cdot}C
+       \longrightarrow C/fC\longrightarrow0.
+\]
+Moduł $C/fC$ ma wymiar co najwyżej
+$d-1$: każdy łańcuch pierwszych w
+$C/fC$ odpowiada łańcuchowi pierwszych
+w $C$ zaczynającemu się od niezerowego
+pierwszego, przed który można
+dołączyć ideał zerowy.
+Dla $i>d$ założenie indukcyjne dla
+skończenie generowanego modułu $C/fC$
+daje $H_I^{i-1}(C/fC)=0$.
+Długi ciąg kohomologii daje więc
+iniektywność mnożenia przez $f$
+na $H_I^i(C)$.
+Każdy element tego modułu jest
+jednak zabijany przez pewną potęgę
+ideału $I$, a zatem przez pewną
+potęgę $f$.
+Iniektywność mnożenia przez $f$
+wymusza, że taki element jest zerowy.
+Stąd $H_I^i(C)=0$.
+Indukcja i filtracja kończą dowód.
+\end{proof}
+
+\section{Głębokość jako pierwszy niezerowy stopień}
+
+\begin{twierdzenie}[Głębokość i kohomologia lokalna]
+\label{ap:thm:local-cohomology-depth}
+Niech $(A,\mathfrak m)$ będzie
+niezerowym noetherowskim pierścieniem
+lokalnym, a $M$ niezerowym
+skończenie generowanym $A$-modułem.
+Wtedy
+\[
+ \operatorname{depth}_A M=
+   \min\{i\ge0:H_{\mathfrak m}^i(M)\ne0\}.
+\]
+\end{twierdzenie}
+\begin{proof}
+Niech $b=\operatorname{depth}_AM$.
+Dla $b=0$ istnieje niezerowy element
+$M$ anihilowany przez $\mathfrak m$
+(lemat~\ref{ga:lem:local-depth-zero}).
+W szczególności
+$H_{\mathfrak m}^0(M)=\Gamma_{\mathfrak m}(M)\ne0$.
+Otrzymujemy tezę.
+
+Niech $b>0$. Z definicji głębokości
+istnieje element $x\in\mathfrak m$
+regularny na $M$.
+Moduł $M/xM$ jest niezerowy przez
+Nakayamę, skończenie generowany i ma
+głębokość $b-1$
+(twierdzenie~\ref{ga:thm:local-depth-ext}).
+Stosujemy indukcję względem głębokości.
+Zatem dla $i<b-1$
+$H_{\mathfrak m}^i(M/xM)=0$,
+a $H_{\mathfrak m}^{b-1}(M/xM)\ne0$.
+
+Z krótkiego ciągu
+$0\to M\xrightarrow{x\cdot}M\to M/xM\to0$
+otrzymujemy odcinek dokładny
+\[
+ H_{\mathfrak m}^{i-1}(M/xM)\longrightarrow
+ H_{\mathfrak m}^i(M)\xrightarrow{x\cdot}
+ H_{\mathfrak m}^i(M).
+\]
+Dla $0\le i<b$ lewy moduł jest zerowy
+(w przypadku $i=0$ przez konwencję
+stopnia ujemnego).
+Stąd mnożenie przez $x$ jest iniektywne
+na $H_{\mathfrak m}^i(M)$.
+Ponieważ każdy element jest torsyjny
+względem $\mathfrak m$ i $x\in\mathfrak m$,
+ten moduł musi być zerowy.
+Dla stopnia granicznego odcinek
+\[
+ H_{\mathfrak m}^{b-1}(M)
+ \longrightarrow H_{\mathfrak m}^{b-1}(M/xM)
+ \longrightarrow H_{\mathfrak m}^{b}(M)
+\]
+ma pierwszy wyraz zerowy i
+drugi niezerowy.
+Zatem drugi wyraz zanurza się w trzecim,
+co daje $H_{\mathfrak m}^{b}(M)\ne0$.
+Wykazaliśmy tezę.
+\end{proof}
+
+\section{Niezanikanie w najwyższym stopniu}
+
+\begin{lemat}[Skończone zanurzenie pierścienia parametrów]
+\label{ap:lem:local-cohomology-parameter-subring}
+Niech $(D,\mathfrak n)$ będzie zupełną
+noetherowską dziedziną lokalną
+wymiaru $d$. Istnieje regularna
+zupełna dziedzina lokalna $(R,\mathfrak r)$
+wymiaru $d$ i iniektywny homomorfizm
+lokalny $R\to D$ spełniający:
+$D$ jest skończenie generowanym
+$R$-modułem oraz $\sqrt{\mathfrak rD}=\mathfrak n$.
+Pierścień $R$ można wybrać jako
+$k[[T_1,\ldots,T_d]]$ w przypadku
+równej charakterystyki lub
+$\Lambda[[T_1,\ldots,T_{d-1}]]$
+w charakterystyce mieszanej, gdzie
+$k=D/\mathfrak n$, a $\Lambda$ jest
+pierścieniem Cohena o parametrze $p$
+i ciele reszt $k$.
+\end{lemat}
+\begin{proof}
+W przypadku równej charakterystyki
+twierdzenia o ciele współczynników
+\ref{ap:thm:coefficient-field-char-zero}
+i \ref{ap:thm:coefficient-field-char-p}
+dają zanurzenie $k\to D$ indukujące
+identyczność ciała reszt.
+Wybieramy układ parametrów
+$z_1,\ldots,z_d$ w $D$
+(lemat~\ref{ga:lem:local-system-parameters})
+i rozważamy
+$R=k[[T_1,\ldots,T_d]]$
+z homomorfizmem $T_i\mapsto z_i$.
+Jest dobrze określony przez
+zbieżność szeregów w topologii
+$\mathfrak n$-adycznej zupełnego $D$.
+
+W charakterystyce mieszanej
+$\operatorname{char}D=0$, a
+$\operatorname{char}(D/\mathfrak n)=p>0$.
+Twierdzenia
+\ref{ap:thm:cohen-ring-exists}
+i \ref{ap:thm:coefficient-ring-mixed}
+dają iniektywny homomorfizm
+pierścienia Cohena $\Lambda\to D$,
+indukujący izomorfizm ciał reszt.
+Mamy $p\in\mathfrak n$ i $p\ne0$.
+Ponieważ $D$ jest dziedziną,
+$\dim D/pD\le d-1$ przez wydłużenie
+łańcucha na początku o $(0)$.
+Odwrotna nierówność wynika z
+lokalnej nierówności wymiarowej
+\ref{ap:thm:local-fiber-dimension-inequality}
+dla $\mathbb Z_{(p)}\to D$:
+lokalne włókno to $D/pD$, a
+wymiar bazy jest równy jeden.
+Zatem $d\ge1$ i $\dim D/pD=d-1$.
+Wybieramy układ parametrów
+w $D/pD$ długości $d-1$ i
+podnosimy jego elementy do
+$z_1,\ldots,z_{d-1}\in\mathfrak n$.
+Bierzemy $R=\Lambda[[T_1,\ldots,T_{d-1}]]$,
+$T_i\mapsto z_i$.
+Homomorfizm jest dobrze określony
+z tego samego powodu co wcześniej:
+szeregi formalne w zmiennych
+$T_i$ mają wartości zbieżne w $D$,
+a homomorfizm $\Lambda\to D$
+jest ciągły względem topologii
+$p$-adycznej i $\mathfrak n$-adycznej,
+gdyż $p\in\mathfrak n$.
+
+W obu przypadkach twierdzenie
+\ref{ap:thm:cohen-power-series}
+daje zupełność, regularność i
+wymiar $d$ pierścienia $R$.
+Niech $J=\mathfrak rD$.
+W przypadku równych charakterystyk
+$J=(z_1,\ldots,z_d)$, a w mieszanej
+$J=(p,z_1,\ldots,z_{d-1})$.
+W obu $\sqrt J=\mathfrak n$
+z wyboru parametrów.
+Homomorfizm jest lokalny
+i indukuje izomorfizm ciał reszt.
+
+Pokażemy skończoność $D$ jako
+$R$-modułu, nie zakładając jeszcze
+iniektywności $R\to D$.
+Ponieważ $\sqrt J=\mathfrak n$
+i ideał $\mathfrak n$ jest skończenie
+generowany, istnieje $N$ z
+$\mathfrak n^N\subseteq J$.
+Moduł $D/J$ ma skończoną długość
+nad $D$, gdyż jego filtracja
+potęgami $\mathfrak n$ kończy się
+i kolejne ilorazy są skończenie
+wymiarowe nad $k$.
+Jako moduł nad $R/\mathfrak r=k$
+jest więc skończenie wymiarowy.
+Wybieramy $a_1,\ldots,a_s\in D$
+podnoszące bazę tej przestrzeni.
+Dostajemy $D=\sum_{i=1}^s Ra_i+J$.
+Mnożąc tę równość przez potęgi $J$
+oraz korzystając z $J=\mathfrak rD$,
+otrzymujemy dla każdego $n\ge0$
+\[
+ J^nD\subseteq
+ \sum_{i=1}^s\mathfrak r^n a_i+J^{n+1}D
+\]
+(z działaniem przez $R\to D$):
+zbiór $J^nD$ składa się ze sum
+elementów z obrazu $\mathfrak r^n$
+pomnożonych przez elementy $D$,
+a każdego z nich można
+przedstawić modulo $J$ przez
+kombinację $a_i$.
+
+Dla dowolnego $a\in D$ konstruujemy
+indukcyjnie $c_{in}\in\mathfrak r^n$
+takie, że
+$a-\sum_i\sum_{n=0}^{N'}c_{in}a_i
+ \in J^{N'+1}$ dla każdego $N'\ge0$:
+pierwszy krok wynika z generowania
+$D/J$, a kolejny z ostatniego
+zawierania dla reszty.
+Ponieważ $R$ jest $\mathfrak r$-adycznie
+zupełny, szeregi $c_i=\sum_{n\ge0}c_{in}$
+są zbieżne w $R$.
+Homomorfizm $R\to D$ jest ciągły,
+bo $\mathfrak rD=J\subseteq\mathfrak n$.
+Przechodząc w $D$ do granicy, mamy
+$a=\sum_i c_i a_i$, ponieważ
+$J^{N'+1}\subseteq\mathfrak n^{N'+1}$
+i $D$ jest zupełny oraz rozdzielony.
+To dowodzi skończonego generowania.
+
+W konsekwencji $D$ jest całkowity
+nad obrazem $R$, więc
+$\dim D=\dim(R/\ker(R\to D))$
+z wniosku~\ref{aa:cor:integral-dimension}.
+Pierścień $R$ jest dziedziną
+wymiaru $d$, a $\dim D=d$,
+zatem jego jądro jest zerowe
+na mocy lematu
+\ref{ap:lem:cohen-dimension-injection}.
+Otrzymujemy postulowane zanurzenie.
+\end{proof}
+
+\begin{lemat}[Najwyższa kohomologia pierścienia parametrów]
+\label{ap:lem:local-cohomology-power-series-top}
+Dla $(R,\mathfrak r)$ postaci
+z lematu~\ref{ap:lem:local-cohomology-parameter-subring}
+mamy $H_{\mathfrak r}^{d}(R)\ne0$.
+\end{lemat}
+\begin{proof}
+Dla $d=0$ pierścień $R$ jest ciałem,
+$\mathfrak r=0$, więc $H^0_0(R)=R$.
+Załóżmy $d\ge1$. Niech
+$u_1,\ldots,u_d$ będą generatorami
+$\mathfrak r$, czyli wszystkimi
+zmiennymi formalnymi w równej
+charakterystyce, a w charakterystyce
+mieszanej parametrem $p$ i zmiennymi.
+Niech $u=\prod_{j=1}^d u_j$.
+Ostatnia kohomologia kompleksu Čecha
+ma postać (na mocy
+\ref{ap:thm:cech-local-cohomology})
+\[
+ H_{\mathfrak r}^{d}(R)\cong
+       R_u\bigg/\sum_{j=1}^d R_{u/u_j},
+\]
+gdzie każdą lokalizację w mianowniku
+traktujemy jako podmoduł $R_u$,
+co jest możliwe, ponieważ $R$
+jest dziedziną, a mianowniki
+są niezerowe.
+Obraz różniczki w ostatnim stopniu
+jest dokładnie tą sumą niezależnie
+od znaków.
+
+Pokażemy, że klasa $1/u$ jest niezerowa.
+Gdyby $1/u$ należało do sumy w
+mianowniku, można by je zapisać jako
+\[
+ \frac1u=\sum_{j=1}^d
+             \frac{b_j}{(u/u_j)^{s_j}},
+ \qquad b_j\in R,\quad s_j\ge0.
+\]
+Dobieramy $N\ge1$ nie mniejsze
+od wszystkich $s_j$.
+Po pomnożeniu przez $u^N$
+otrzymalibyśmy
+\[
+ u^{N-1}\in (u_1^N,\ldots,u_d^N)R,
+\]
+gdyż każdy składnik prawej strony
+zawierałby czynnik $u_j^N$.
+Równość po usunięciu mianowników
+zachodzi w $R$, gdyż $R\hookrightarrow R_u$.
+
+Jest to niemożliwe. W równej
+charakterystyce każdy element
+ideału generowanego przez $T_j^N$
+ma zerowy współczynnik przy
+$T_1^{N-1}\cdots T_d^{N-1}$,
+podczas gdy $u^{N-1}$ ma tam
+współczynnik jeden.
+W charakterystyce mieszanej
+każdy element ideału
+$(p^N,T_1^N,\ldots,T_{d-1}^N)R$
+ma współczynnik przy
+$T_1^{N-1}\cdots T_{d-1}^{N-1}$
+należący do $p^N\Lambda$:
+wkłady od $T_j^N$ są zerowe,
+a wkład od $p^N$ jest podzielny
+przez $p^N$.
+Współczynnik $u^{N-1}$ wynosi
+$p^{N-1}\notin p^N\Lambda$
+w pierścieniu Cohena, będącym DVR.
+Dla $d=1$ w mieszanej charakterystyce
+ten argument dotyczy po prostu
+elementów $\Lambda$, bez zmiennych
+formalnych.
+Otrzymujemy sprzeczność i stąd
+niezerowość klasy.
+\end{proof}
+
+\begin{twierdzenie}[Twierdzenie Grothendiecka o niezanikaniu]
+\label{ap:thm:grothendieck-nonvanishing}
+Niech $(A,\mathfrak m)$ będzie
+niezerowym noetherowskim pierścieniem
+lokalnym, a $M$ niezerowym skończenie
+generowanym $A$-modułem wymiaru
+$d=\dim_A M$.
+Wówczas $H_{\mathfrak m}^d(M)\ne0$.
+\end{twierdzenie}
+\begin{proof}
+Najpierw zastępujemy $A$ przez
+$A/\operatorname{Ann}_AM$, a
+$\mathfrak m$ przez jego obraz.
+Z twierdzenia
+\ref{ap:thm:local-cohomology-base-change}
+dla ograniczenia skalarów kohomologia
+lokalna jest ta sama; ponadto
+$M$ jest wiernym modułem nad nową
+bazą i wymiar tej bazy to $d$,
+ponieważ nośnik skończenie
+generowanego modułu jest równy
+$V(\operatorname{Ann}_AM)$
+(definicja~\ref{ga:def:local-module-support}).
+Możemy więc zakładać, że
+$\operatorname{Ann}_AM=0$ i
+$\dim A=d$.
+
+Niech $\widehat A$ będzie uzupełnieniem
+$\mathfrak m$-adycznym, a
+$\widehat M=M\otimes_A\widehat A$.
+Z wniosku~\ref{ap:cor:local-completion}
+pierścień $\widehat A$ jest
+noetherowski zupełny lokalny
+z ideałem maksymalnym
+$\mathfrak m\widehat A$ i jest
+wiernie płaski nad $A$.
+Z twierdzenia
+\ref{ap:thm:completion-dimension-regular}
+mamy $\dim\widehat A=d$.
+Moduł $\widehat M$ jest skończenie
+generowany i wierny nad $\widehat A$:
+jeśli $m_1,\ldots,m_s$ generują $M$,
+to homomorfizm
+$A\to M^s$, $a\mapsto(am_1,\ldots,am_s)$
+jest iniektywny przez wierność,
+a płaska zmiana bazy daje iniekcję
+$\widehat A\to(\widehat M)^s$,
+co wymusza zerowy anihilator.
+W szczególności $\widehat M$ jest
+niezerowy wymiaru $d$.
+Jeżeli udowodnimy
+$H^d_{\mathfrak m\widehat A}(\widehat M)\ne0$,
+to przez płaską zmianę bazy
+(twierdzenie~\ref{ap:thm:local-cohomology-base-change})
+otrzymamy $H^d_\mathfrak m(M)\ne0$.
+Możemy więc zakładać zupełność $A$.
+
+Wybieramy ideał pierwszy
+$\mathfrak p$ taki, że
+$\dim A/\mathfrak p=d$:
+istnieje łańcuch długości $d$
+w spektrum, a jego początkowy
+ideał ma tę własność.
+Niech $D=A/\mathfrak p$.
+Jest to zupełna noetherowska
+dziedzina lokalna z ideałem
+maksymalnym $\mathfrak n=\mathfrak m/\mathfrak p$
+i wymiarem $d$ (zupełność ilorazu
+wynika z dokładności uzupełnienia
+na skończenie generowanych modułach
+i twierdzenia
+\ref{ap:thm:completion-quotients}).
+Moduł $M/\mathfrak pM$ jest skończenie
+generowany nad $D$ i jego lokalizacja
+w niezerowych elementach $D$
+jest niezerowa.
+Istotnie ta lokalizacja jest
+izomorficzna z
+$M_{\mathfrak p}/\mathfrak pM_{\mathfrak p}$.
+Moduł $M_{\mathfrak p}$ jest niezerowy
+przez wierność skończenie
+generowanego $M$, a jego iloraz
+modulo ideał maksymalny lokalnego
+$A_{\mathfrak p}$ jest niezerowy
+z Nakayamy.
+Niech $N$ będzie ilorazem
+$M/\mathfrak pM$ przez jego
+podmoduł torsji jako modułu nad
+dziedziną $D$, czyli elementów
+zabijanych przez pewien niezerowy
+element $D$. Moduł $N$ jest
+skończenie generowany, torsyjnie
+wolny nad $D$ i ma dodatnią rangę:
+przejście do ciała ułamków
+usuwa torsję i niezerowy moduł
+nad tym ciałem pozostaje niezerowy.
+Z surjekcji $M\to N$ oraz zaniku
+powyżej wymiaru nośnika
+(twierdzenie~\ref{ap:thm:grothendieck-vanishing})
+otrzymujemy surjekcję
+$H_\mathfrak m^d(M)\to H_\mathfrak m^d(N)$,
+gdyż jej jądro na poziomie modułów
+jest skończenie generowane
+wymiaru co najwyżej $d$, zatem
+nie ma kohomologii w stopniu $d+1$.
+Wystarczy wykazać niezerowość
+ostatniego modułu.
+
+Z lematu
+\ref{ap:lem:local-cohomology-parameter-subring}
+istnieje podpierścień parametrów
+$(R,\mathfrak r)\subseteq(D,\mathfrak n)$
+o wymiarze $d$, nad którym $D$
+jest skończony, z $\sqrt{\mathfrak rD}=\mathfrak n$.
+Moduł $N$ jest zatem skończenie
+generowany nad $R$ i torsyjnie
+wolny nad $R$, bo $R$ zanurza się w $D$.
+Niech $K=\operatorname{Frac}R$.
+Moduł $N$ zanurza się w $N\otimes_R K$,
+który jest niezerową przestrzenią
+liniową skończonego wymiaru $s$
+nad $K$.
+Wybieramy jej bazę, identyfikując ją
+z $K^s$.
+Współrzędne skończenie wielu generatorów
+$N$ nad $R$ mają wspólny niezerowy
+mianownik w $R$.
+Zatem mnożenie przez ten mianownik
+po wspomnianym zanurzeniu daje
+iniekcję $R$-modułów $\varphi:N\to R^s$.
+Po lokalizacji do $K$ jest ona
+izomorfizmem.
+Jej kojądro $Q$ jest zatem
+skończenie generowanym modułem
+torsyjnym nad dziedziną $R$.
+Pewien niezerowy element $R$
+zabija wszystkie generatory $Q$
+(bierzemy iloczyn elementów zabijających
+pojedyncze generatory).
+Jeżeli $Q\ne0$, to $\dim_R Q\le d-1$:
+nośnik jest zawarty w zbiorze
+pierwszych nad niezerowym ideałem
+i można każdy jego łańcuch wydłużyć
+o pierwszy $(0)$.
+Gdy $Q=0$, kohomologia jest zerowa
+we wszystkich stopniach.
+W każdym razie z twierdzenia o
+zanikaniu $H_{\mathfrak r}^d(Q)=0$.
+Długi ciąg zastosowany do
+$0\to N\to R^s\to Q\to0$
+daje więc surjekcję
+\[
+ H_{\mathfrak r}^d(N)\longrightarrow
+                   H_{\mathfrak r}^d(R^s).
+\]
+Ten ostatni moduł jest niezerowy
+z lematu
+\ref{ap:lem:local-cohomology-power-series-top}
+i $s\ge1$.
+W przypadku $d=0$ moduł torsyjny
+nad ciałem jest zerowy, więc ten sam
+argument działa bez ujemnego wymiaru.
+Otrzymujemy $H_{\mathfrak r}^d(N)\ne0$.
+
+Na koniec, przez ograniczenie skalarów
+i zależność kohomologii od pierwiastnika
+ideału mamy
+$H_{\mathfrak r}^d(N)\cong
+ H_{\mathfrak rD}^d(N)\cong H_\mathfrak n^d(N)
+ \cong H_\mathfrak m^d(N)$.
+Z wcześniejszej surjekcji wynika
+$H_\mathfrak m^d(M)\ne0$, co kończy dowód.
+\end{proof}
+
+\section{Przykłady jawnych obliczeń}
+
+\begin{przyklad}[Kohomologia lokalna w przypadku jednego generatora]
+\label{ap:ex:local-cohom-principal}
+Niech $A=k[x]$ i $I=(x)$.
+Kompleks Čecha jest równy
+$A\to A_x$, gdzie
+$A_x=k[x,x^{-1}]$, a strzałka to
+naturalna iniekcja.
+Stąd
+$H_I^0(A)=0$ oraz
+$H_I^1(A)=k[x,x^{-1}]/k[x]$.
+Jako przestrzeń liniowa nad $k$
+ten drugi moduł ma bazę klas
+$x^{-1},x^{-2},x^{-3},\ldots$,
+ponieważ każdy wielomian Laurenta
+ma jednoznaczny rozkład na część
+nieujemnych i ujemnych potęg.
+Mnożenie przez $x$ wysyła
+$[x^{-j}]$ na $[x^{-j+1}]$
+dla $j>1$, a $[x^{-1}]$ na zero.
+Każdy element jest zatem torsyjny
+względem $(x)$, ale żadna wspólna
+potęga $x$ nie zabija całego modułu.
+W szczególności nie jest on
+skończenie generowany nad $A$:
+gdyby był, jedna potęga zabiłaby
+skończenie wiele generatorów,
+a więc cały moduł.
+Dla $i>1$ kohomologia znika z długości
+kompleksu.
+\end{przyklad}
+
+\begin{przyklad}[Kohomologia w dwóch zmiennych]
+\label{ap:ex:local-cohom-two-variables}
+Niech $A=k[x,y]$ oraz $I=(x,y)$.
+Kompleks Čecha ma postać
+\[
+ 0\longrightarrow A\xrightarrow{d^0}
+ A_x\oplus A_y\xrightarrow{d^1}A_{xy}
+ \longrightarrow0,
+\]
+gdzie $d^0(a)=(a,a)$ i
+$d^1(u,v)=v-u$ po zgłoszeniu
+w obu przypadkach do $A_{xy}$.
+Wewnątrz pierścienia Laurenta
+$A_{xy}=k[x^{\pm1},y^{\pm1}]$
+mamy
+$A_x=k[x^{\pm1},y]$ oraz
+$A_y=k[x,y^{\pm1}]$.
+Dzięki liniowej niezależności
+jednomianów Laurenta przecięcie
+$A_x\cap A_y$ to dokładnie $A$.
+Zatem $\ker d^1$ składa się właśnie
+z par $(a,a)$, $a\in A$,
+więc $H_I^1(A)=0$.
+Mamy również $H_I^0(A)=0$
+przez iniektywność $d^0$.
+Ostatnia kohomologia jest ilorazem
+$A_{xy}/(A_x+A_y)$ i jako przestrzeń
+nad $k$ ma bazę
+\[
+ [x^{-a}y^{-b}],\qquad a,b\ge1.
+\]
+Rzeczywiście wszystkie jednomiany
+o przynajmniej jednym nieujemnym
+wykładniku należą do $A_x$ lub $A_y$,
+a pozostałe są niezależne modulo
+ich sumę przez jednoznaczność
+współczynników Laurenta.
+W szczególności klasa $1/(xy)$
+jest niezerowa i jest zabijana
+przez $x$ oraz $y$.
+Ten rachunek daje jawny przykład
+niezanikania w najwyższym stopniu.
+\end{przyklad}
+
+\begin{przyklad}[Moduł torsyjny]
+\label{ap:ex:local-cohom-torsion-module}
+Niech $A=k[x,y]$, $I=(x,y)$
+i $M=A/(x^2,y^3)$.
+Każdy jednomian łącznego stopnia
+cztery w $x,y$ zawiera $x^2$
+lub $y^3$, zatem $I^4M=0$.
+W konsekwencji $\Gamma_I(M)=M$,
+a obie lokalizacje $M_x,M_y$
+i lokalizacja $M_{xy}$ są zerowe:
+odwrócenie $x$ lub $y$ zeruje
+moduł, ponieważ odpowiednia potęga
+elementu działa jako zero.
+Kompleks Čecha ma więc jedyny
+niezerowy wyraz $M$ w stopniu zero.
+Dostajemy
+$H_I^0(M)=M$ i $H_I^i(M)=0$
+dla wszystkich $i>0$.
+W szczególności wymiar $k$-liniowy
+zerowej kohomologii jest równy sześć,
+z bazą
+$1,x,y,xy,y^2,xy^2$ modulo $(x^2,y^3)$.
+\end{przyklad}
