@@ -1,6 +1,7 @@
 \chapter{Podstawy wnioskowania bayesowskiego: model, prior i posterior}
 \label{ch:bayes-foundations}
-\paragraph{Powiązania i odsyłacze.} Formalne warunkowanie omawia tom I, rozdział~\ref{I-ch:condexp}; funkcję wiarygodności i teorię decyzji — rozdziały~\ref{ch:likelihood} i~\ref{ch:decision}.
+\providecommand{\atlasref}[2]{#2}
+\paragraph{Powiązania i odsyłacze.} Formalne warunkowanie omawia tom I, rozdział~\atlasref{P1-10::ch:condexp}{o wartości oczekiwanej warunkowej}; funkcję wiarygodności i teorię decyzji — rozdziały~\ref{ch:likelihood} i~\ref{ch:decision}.
 
 
 \section{Od wiarygodności do rozkładu warunkowego parametru}
@@ -26,7 +27,7 @@ a $\theta\mapsto K(\theta,A)$ jest mierzalna dla każdego $A\in\mathcal X$.
 obserwacją} jest miarą $M(A)=\int_{\Theta_0}K(\theta,A)\,\dd\pi(\theta)$.
 \emph{Rozkładem a posteriori} nazywamy jądro probabilistyczne
 $\Pi:\mathsf X\times\mathcal T\to[0,1]$ spełniające dla wszystkich
-$B\in\mathcal T$, $A\in\mathcal X$ tożsamość
+$B\in\mathcal T$, $A\in\mathcal X$ identyczność
 \[
  \int_A\Pi(x,B)\,\dd M(x)
  =\int_B K(\theta,A)\,\dd\pi(\theta).
@@ -35,9 +36,9 @@ Jest to regularny rozkład warunkowy $\mathcal L(\Theta\mid X=x)$
 w modelu wspólnym $\dd Q(\theta,x)=\dd\pi(\theta)K(\theta,\dd x)$.
 Jeżeli obie przestrzenie są standardowymi przestrzeniami borelowskimi,
 taki rozkład istnieje; jego wersja jest jednoznaczna tylko $M$-prawie
-wszędzie. Twierdzenie o istnieniu regularnych rozkładów warunkowych
-przyjmujemy z teorii miary, a w poniższych modelach podajemy ich
-konstrukcję jawną.
+wszędzie. Dokładne twierdzenie o istnieniu i jednoznaczności regularnych
+rozkładów warunkowych udowodniono w \atlasref{P1-16::thm:rp1-16-rcd}{tomie I};
+w poniższych modelach podajemy konstrukcję jawną.
 \end{definicja}
 
 \begin{twierdzenie}[Wzór Bayesa dla modelu zdominowanego]
@@ -57,24 +58,35 @@ Dla $x$ takich, że $0<m(x)<\infty$, wzór
 \]
 definiuje rozkład a posteriori. Na pozostałym zbiorze $x$ możemy
 wybrać dowolną ustaloną miarę probabilistyczną na $\Theta_0$;
-wybór ten nie zmienia tożsamości warunkowania.
+wybór ten nie zmienia identyczności warunkowania.
 \end{twierdzenie}
 \begin{proof}
 Z twierdzenia Tonellego $m$ jest mierzalna i
-$\int_{\mathsf X}m(x)\,\dd\nu(x)=
-\int_{\Theta_0}\int_{\mathsf X}p(x\mid\theta)\,\dd\nu(x)\,\dd\pi(\theta)=1$.
-W szczególności $m(x)$ jest dodatnia i skończona dla
-$M$-prawie każdego $x$. Dla takich $x$ licznik jest miarą w
-zmiennej $B$, a mianownik normalizuje ją do jedności.
-Mierzalność $x\mapsto\Pi(x,B)$ wynika z Tonellego i mierzalności
-$p$. Dla $A\in\mathcal X$ i $B\in\mathcal T$ otrzymujemy
 \[
- \int_A\Pi(x,B)m(x)\,\dd\nu(x)
- =\int_A\int_B p(x\mid\theta)\,\dd\pi(\theta)\,\dd\nu(x)
- =\int_BK(\theta,A)\,\dd\pi(\theta),
+ \int_{\mathsf X}m(x)\,\dd\nu(x)=
+ \int_{\Theta_0}\left(\int_{\mathsf X}p(x\mid\theta)\,\dd\nu(x)\right)\dd\pi(\theta)=1.
 \]
-co jest definicją rozkładu warunkowego. Zmiany na zbiorze
-$M$-miary zero nie mają wpływu na tę tożsamość.
+Ponadto $M(A)=\int_A m(x)\,\dd\nu(x)$ z twierdzenia
+Tonellego. Z $\int_{\mathsf X}m(x)\,\dd\nu(x)=1$ wynika, że $m<\infty$
+$\nu$-p.n., a $M(\{m=0\})=M(\{m=\infty\})=0$.
+Zatem zbiór $G=\{0<m<\infty\}$ ma pełną miarę $M$. Dla takich $x$ licznik jest miarą w
+zmiennej $B$, a mianownik normalizuje ją do jedności.
+Mierzalność $x\mapsto\Pi(x,B)$ wynika z lematu o całkowaniu względem jądra
+(\atlasref{P1-16::lem:rp1-16-kernel-integral}{tom I})
+i z mierzalności $p$, przez podzielenie na $G$ przez dodatnie
+$m$ i przyjęcie stałej miary $\pi$ poza $G$.
+Dla $A\in\mathcal X$ i $B\in\mathcal T$ otrzymujemy
+\[
+ \begin{aligned}
+ \int_A\Pi(x,B)\,\dd M(x)&=\int_{A\cap G}\Pi(x,B)m(x)\,\dd\nu(x)\\
+ &=\int_{A\cap G}\int_B p(x\mid\theta)\,\dd\pi(\theta)\,\dd\nu(x)\\
+ &=\int_BK(\theta,A)\,\dd\pi(\theta),
+ \end{aligned}
+\]
+Przejście od $A\cap G$ do $A$ w ostatniej równości jest
+uzasadnione, gdyż całka nieujemnego licznika poza $G$
+jest ograniczona przez $M(G^c)=0$. Jest to definicja
+rozkładu warunkowego, bez potrzeby przyjmowania iloczynu $0\cdot\infty$.
 \end{proof}
 
 \begin{uwaga}[Gęstość posterioru i mianownik]
@@ -92,6 +104,63 @@ ma sens dopiero po sprawdzeniu, że całka normalizująca jest dodatnia
 i skończona. Symbol $\propto$ oznacza równość z dokładnością do
 \emph{dodatniego} czynnika niezależnego od $\theta$.
 \end{uwaga}
+
+
+\begin{wniosek}[Całkowanie dowolnej funkcji względem posterioru]
+\label{cor:rp4-17-kernel-expectation}
+Niech $Q$ będzie wspólnym prawem parametru i obserwacji
+z definicji~\ref{def:bayes-model}, a $\Pi$ regularnym rozkładem
+warunkowym. Dla każdej nieujemnej wspólnie mierzalnej
+$h:\Theta_0\times\mathsf X\to[0,\infty]$ zachodzi
+\[
+ \E_Q[h(\Theta,X)\mid X]
+ =\int_{\Theta_0}h(\theta,X)\,\Pi(X,\dd\theta)
+ \quad Q\text{-p.n.}
+\]
+Dla funkcji rzeczywistej całkowalnej identyczność zachodzi
+po odjęciu części dodatniej i ujemnej.
+\end{wniosek}
+\begin{proof}
+Dla wskaźnika prostokąta $B\times A$ całka po prawej
+to $\ind{X\in A}\Pi(X,B)$, a definicja posterioru
+daje warunkową identyczność po testowaniu przez
+$\ind{X\in D}$ dla każdego $D\in\mathcal X$.
+Klasa mierzalnych zbiorów $E\subseteq\Theta_0\times\mathsf X$,
+dla których zachodzi identyczność dla $h=\ind E$,
+zawiera całą przestrzeń, jest zamknięta na dopełnienia
+i na przeliczalne rozłączne sumy dzięki monotonicznej
+zbieżności dla całek jądra i wartości oczekiwanej.
+Zawiera więc sigma-algebrę generowaną przez prostokąty
+na mocy twierdzenia o klasie Dynkina. Prawa strona jest
+mierzalna z lematu o całkowaniu względem jądra.
+Liniowość daje wynik dla nieujemnych funkcji prostych,
+a rosnąca aproksymacja dowolnej nieujemnej funkcji i
+twierdzenie o zbieżności monotonicznej kończą dowód.
+\end{proof}
+
+\begin{stwierdzenie}[Niezmienniczość posterioru jako miary przy reparametryzacji]
+Niech $f:\Theta_0\to\Psi_0$ będzie mierzalną bijekcją
+z mierzalnym odwzorowaniem odwrotnym. Jeśli parametr
+w nowym modelu to $\psi=f(\theta)$, prior to miara obrazu
+$f_*\pi$, a jądro danych wynosi
+$K'(\psi,A)=K(f^{-1}(\psi),A)$, to posterior nowego
+parametru jest miarą obrazu $f_*\Pi_x$ dla $M$-p.n. $x$.
+\end{stwierdzenie}
+\begin{proof}
+Prawem predykcyjnym w nowym modelu jest to samo $M$,
+bo całkowanie $K'(\psi,A)$ względem $f_*\pi$ daje
+$\int_{\Theta_0}K(\theta,A)\,\dd\pi(\theta)$.
+Dla $B\subseteq\Psi_0$ mierzalnego ustawiamy
+$\Pi'(x,B)=\Pi(x,f^{-1}(B))$. Jest to jądro probabilistyczne.
+Dla każdego mierzalnego $A$ w przestrzeni danych
+\[
+ \int_A \Pi'(x,B)\,\dd M(x)
+ =\int_{f^{-1}(B)}K(\theta,A)\,\dd\pi(\theta)
+ =\int_B K'(\psi,A)\,\dd(f_*\pi)(\psi).
+\]
+Jest więc wersją posterioru. Nie oznacza to niezmienniczości
+maksimum gęstości względem różnych miar odniesienia.
+\end{proof}
 
 \section{Rozkład a priori: informacja, wrażliwość i uczciwość modelowania}
 Rozkład a priori może kodować rzeczywiste wcześniejsze informacje,
@@ -128,15 +197,22 @@ wnioskować o prawidłowej zintegrowanej wiarygodności modelu.
 
 \begin{przyklad}[Prior płaski: posterior poprawny albo niewłaściwy]
 W modelu $X_1,\ldots,X_n\mid\mu\iid\mathcal N(\mu,\sigma^2)$
-przy znanym $\sigma^2>0$, $n\ge1$, formalny prior
-$\dd\lambda_1(\mu)$ na $\R$ daje posterior
-$\mathcal N(\overline X,\sigma^2/n)$, ponieważ w funkcji $\mu$
-wiarygodność jest proporcjonalna do gęstości normalnej.
+przy znanym $\sigma^2>0$, $n\ge1$, dla formalnego prioru
+$\dd\lambda_1(\mu)$ na $\R$ mamy wzór
+$\sum_i(x_i-\mu)^2=\sum_i(x_i-\bar x)^2+n(\mu-\bar x)^2$.
+Zatem likelihood jako funkcja $\mu$ jest dodatnią stałą
+zależną od danych razy $\exp(-n(\mu-\bar x)^2/(2\sigma^2))$.
+Całka tego czynnika względem $\lambda_1$ po $\R$ wynosi
+$\sqrt{2\pi\sigma^2/n}\in(0,\infty)$ przez podstawienie
+$u=\sqrt n(\mu-\bar x)/\sigma$. Po normalizacji
+posterior to dokładnie $\mathcal N(\bar x,\sigma^2/n)$.
 Natomiast przy priorze $\dd\lambda_1(\theta)$ na $\R$ i danych
 $X\mid\theta\sim\operatorname{Bernoulli}(g(\theta))$, gdzie
 $g(\theta)=(1+e^{-\theta})^{-1}$, dla pojedynczej obserwacji
 $X=1$ mamy $\int_\R g(\theta)\,\dd\lambda_1(\theta)=\infty$:
-posterior nie istnieje. Utrzymujące się dodatnie prawdopodobieństwo
+nie istnieje poprawny posterior z tego prioru, gdyż
+$g(\theta)\ge1/2$ dla $\theta\ge0$ i całka po tej półprostej
+jest nieskończona. Utrzymujące się dodatnie prawdopodobieństwo
 na ogonie $\theta\to+\infty$ uniemożliwia normalizację.
 Pierwszy z przykładów dotyczy posterioru dla parametrów przy
 ustalonym $\sigma$; nie można rozszerzyć wniosku bez sprawdzenia
@@ -171,23 +247,39 @@ $\Pi_x(({-}\infty,a])\ge1/2$ i $\Pi_x([a,\infty))\ge1/2$.
 \end{enumerate}
 Dominanta (MAP, \emph{maximum a posteriori}) nie jest ogólnie
 rozwiązaniem żadnego z tych dwóch problemów. Jeśli rozkład ma gęstość
-względem ustalonej miary, MAP oznacza punkt maksymalizujący tę gęstość,
-a wynik zależy od wybranej parametryzacji i miary odniesienia.
+względem ustalonej miary, MAP oznacza punkt maksymalizujący
+wybraną wersję tej gęstości (np. ciągłą, jeżeli istnieje).
+Taki punkt nie musi istnieć ani być jednoznaczny. Ponieważ
+gęstość jest określona jedynie prawie wszędzie względem miary
+odniesienia, arbitralna zmiana wartości na zbiorze miary zero
+może zmienić jej punktowe maksimum nawet w tych samych współrzędnych.
+Wynik zależy również od parametryzacji i miary odniesienia.
 \end{twierdzenie}
 \begin{proof}
 Dla pierwszej części oznaczmy $m=\int_\R\theta\,\dd\Pi_x(\theta)$.
-Z tożsamości $(\theta-a)^2=(\theta-m)^2+(m-a)^2
+Z identyczności $(\theta-a)^2=(\theta-m)^2+(m-a)^2
 +2(\theta-m)(m-a)$ i centrowania otrzymujemy
 $\int_\R(\theta-a)^2\,\dd\Pi_x(\theta)
 =\int_\R(\theta-m)^2\,\dd\Pi_x(\theta)+(m-a)^2$.
 W drugiej części niech $F$ będzie dystrybuantą $\Pi_x$.
-Dla $a<b$ rachunek różnicy funkcji wypukłej daje
+Dla ustalonego $\theta$ funkcja $t\mapsto|\theta-t|$
+jest absolutnie ciągła, o pochodnej $2\ind{\{\theta\le t\}}-1$
+dla $t\ne\theta$. Stąd dla $a<b$ całkując po $[a,b]$
+i następnie względem $\Pi_x$, dzięki ograniczeniu modułu
+funkcji podcałkowej przez $1$ i twierdzeniu Fubiniego, dostajemy
 $\int_\R (|\theta-b|-|\theta-a|)\,\dd\Pi_x(\theta)
 =\int_a^b(2F(t)-1)\,\dd\lambda_1(t)$;
 wartość dystrybuanty w punktach skoku nie ma wpływu na całkę.
-Zatem funkcja jest niemalejąca na prawo od każdej mediany
-i nierosnąca na lewo; odwrotnie, gdyby punkt nie był medianą,
-jedna z jednostronnych pochodnych wskazywałaby kierunek spadku.
+Jeśli $a$ jest medianą, to $F(a)\ge1/2$ oraz $F(a-)\le1/2$.
+Dla $t>a$ mamy $F(t)\ge1/2$, a dla $t<a$ mamy $F(t)\le1/2$.
+Wzór na różnicę daje minimum w $a$. Odwrotnie, prawa pochodna
+funkcji ryzyka w $a$ wynosi $2F(a)-1$ z prawostronnej
+ciągłości $F$, a lewa $2F(a-)-1$ z granicy jednostronnej,
+ponieważ ilorazy różnicowe są średnimi całkowymi funkcji
+$2F(t)-1$ na odpowiednich krótkich przedziałach. W minimum
+prawa pochodna jest nieujemna, a lewa niedodatnia, więc
+$F(a)\ge1/2$ i $F(a-)\le1/2$. Otrzymujemy dokładnie
+warunek mediany, także gdy jest wiele minimów.
 \end{proof}
 
 \begin{przyklad}[Próg decyzji zależy od kosztów]
@@ -197,7 +289,7 @@ Są dwie decyzje: $a=1$ (ogłaszamy zagrożenie) i $a=0$ (brak alarmu).
 Niech fałszywy alarm kosztuje $C_{\rm FP}>0$, a przeoczenie
 $C_{\rm FN}>0$; poprawna decyzja ma stratę zerową.
 Ryzyko posteriorowe alarmu to $C_{\rm FP}(1-q)$,
-a milczenia $C_{\rm FN}q$. Wybieramy alarm wtedy i tylko wtedy, gdy
+a milczenia $C_{\rm FN}q$. Alarm jest ściśle korzystniejszy wtedy i tylko wtedy, gdy
 $q>C_{\rm FP}/(C_{\rm FP}+C_{\rm FN})$;
 przy równości obie decyzje są równoważne.
 W zastosowaniu nie zastępujemy jednak przemyślanej funkcji kosztów
@@ -237,8 +329,15 @@ $r(y\mid\theta)p(x\mid\theta)\pi(\dd\theta)$.
 Ponieważ warunkowa niezależność zapewnia, że wiarygodność
 połączonych danych jest iloczynem $p(x\mid\theta)r(y\mid\theta)$,
 po normalizacji otrzymujemy ten sam posterior.
-Jeżeli jednak $Y$ jest funkcją wcześniej użytych danych albo
-zachodzi zależność warunkowa, takie mnożenie byłoby niepoprawne.
+Jeżeli zachodzi zależność warunkowa, używamy właściwej
+gęstości warunkowej $r(y\mid x,\theta)$ zamiast
+$r(y\mid\theta)$. Jeżeli istnieje wspólna mierzalna wersja
+tej gęstości, rozkład pary ma gęstość
+$p(x\mid\theta)r(y\mid x,\theta)$; dokładnie ten sam
+rachunek normalizacji uzasadnia wówczas aktualizację
+sekwencyjną. Gdy $Y$ jest funkcją wcześniej użytych danych,
+nie wnosi nowej informacji i nie wolno mnożyć przez
+marginalną wiarygodność tych samych obserwacji.
 \end{proof}
 
 \section{Przedziały wiarygodności i ich interpretacja}
@@ -262,6 +361,62 @@ od miary odniesienia i nie jest niezmiennicza względem dowolnej
 nieliniowej reparametryzacji.
 \end{definicja}
 
+
+\begin{twierdzenie}[Minimalna miara zbioru HPD]
+Niech $Q$ będzie rozkładem z gęstością $q\ge0$ względem
+miary $\mu$, $\int_{\Theta_0}q(\theta)\,\dd\mu(\theta)=1$. Ustalmy $0<\alpha<1$.
+Istnieje $c>0$ takie, że
+$Q(q>c)\le1-\alpha\le Q(q\ge c)$.
+Jeżeli można dobrać mierzalny podzbiór $D\subseteq\{q=c\}$
+z $Q(D)=1-\alpha-Q(q>c)$, to zbiór
+$C=\{q>c\}\cup D$ ma masę dokładnie $1-\alpha$ i najmniejszą
+miarę $\mu$ wśród wszystkich mierzalnych zbiorów o masie
+$Q$ co najmniej $1-\alpha$.
+Dla $\Theta_0\subseteq\R$ i $\mu=\lambda_1$ taki podzbiór istnieje.
+\end{twierdzenie}
+\begin{proof}
+Z $Q(q=0)=0$ i skończoności $q$ $Q$-p.n. zmienna $q(\Theta)$
+pod prawem $Q$ jest dodatnia i skończona p.n. Wybieramy
+jej kwantyl rzędu $\alpha$: $c=\inf\{t\ge0:Q(q\le t)\ge\alpha\}$.
+Ciągłość prawdopodobieństwa przy $t\downarrow0$ i
+$\alpha>0$ daje $c>0$, a $\alpha<1$ daje $c<\infty$.
+Własności dystrybuanty dają $Q(q<c)\le\alpha\le Q(q\le c)$,
+czyli żądane nierówności ogonowe.
+Jeżeli $\mu=\lambda_1$ na $\R$, zbiór $E=\{q=c\}$ ma
+skończoną miarę, bo $c\lambda_1(E)=Q(E)\le1$.
+Funkcja $t\mapsto\lambda_1(E\cap(-\infty,t])$ jest
+ciągła i ma granice $0$ oraz $\lambda_1(E)$ dzięki
+brakowi atomów i skończoności miary. Wybierając odcięcie
+w odpowiednim punkcie (lub pusty/cały zbiór przy wartościach
+krańcowych), otrzymujemy żądane $D$.
+
+Dla dowolnego zbioru $A$ o $Q(A)\ge Q(C)$, jeśli
+$\mu(A)=\infty$, teza jest oczywista, bo
+$\mu(C)\le Q(C)/c<\infty$. W przeciwnym razie
+$(q-c)(\ind C-\ind A)\ge0$ punktowo, ponieważ
+na $\{q>c\}$ mamy $\ind C=1$, na $\{q<c\}$ mamy
+$\ind C=0$, a na poziomicy pierwszy czynnik znika.
+Całkowanie względem $\mu$ po $\Theta_0$ daje
+$Q(C)-Q(A)\ge c(\mu(C)-\mu(A))$.
+Lewa strona jest niedodatnia, stąd $\mu(C)\le\mu(A)$.
+To wyjaśnia minimalność miary, a niekoniecznie
+długość przedziału, ponieważ zbiór HPD nie musi być spójny.
+\end{proof}
+
+\begin{przyklad}[Dokładna masa bayesowska i brak punktowego pokrycia]
+Dla jednej obserwacji $X\mid p\sim\operatorname{Bernoulli}(p)$
+z właściwym priorem jednostajnym na $(0,1)$ posterior
+po $X=0$ jest $\operatorname{Beta}(1,2)$, a po $X=1$
+$\operatorname{Beta}(2,1)$. Przy poziomie $1-\alpha=0{,}95$
+dolne końce centralnych przedziałów to odpowiednio
+$1-\sqrt{0{,}975}$ oraz $\sqrt{0{,}025}$, gdyż
+dystrybuanty obu posteriorów wynoszą $1-(1-p)^2$ i $p^2$.
+Dla ustalonego prawdziwego $p=0{,}001$ oba przedziały
+nie zawierają parametru. Zatem pokrycie częstościowe
+wynosi zero, mimo że każdy z tych posteriorów przypisuje
+swojemu przedziałowi masę $0{,}95$.
+\end{przyklad}
+
 \begin{uwaga}[Dwie odmienne gwarancje]
 Klasyczny zbiór ufności $C(X)$ ma gwarancję
 $P_\theta(\theta\in C(X))\ge1-\alpha$ dla każdego $\theta$
@@ -276,21 +431,23 @@ względem prioru, co zaraz udowodnimy.
 \begin{twierdzenie}[Średnie priorowe pokrycie zbiorów wiarygodności]
 \label{thm:prior-coverage}
 Niech $(\Theta,X)$ ma wspólny rozkład $Q$ z definicji
-\ref{def:bayes-model}, a $C:\mathsf X\to\mathcal T$ będzie
-mierzalną wielowartościową regułą w sensie, że
+\ref{def:bayes-model}, a $C$ przypisuje każdej obserwacji podzbiór $C(x)\in\mathcal T$
+i jest mierzalną wielowartościową regułą w sensie, że
 $\{(x,\theta):\theta\in C(x)\}\in\mathcal X\otimes\mathcal T$.
 Jeśli $\Pi(X,C(X))\ge1-\alpha$ $M$-prawie na pewno,
 to $Q(\Theta\in C(X))\ge1-\alpha$. Jeśli masa zbioru
 jest równa $1-\alpha$ prawie na pewno, zachodzi równość.
 \end{twierdzenie}
 \begin{proof}
-Z definicji rozkładu warunkowego i aproksymacji funkcji
-mierzalnych funkcjami prostymi
+Z wniosku~\ref{cor:rp4-17-kernel-expectation} dla wskaźnika
+mierzalnego wykresu $C$
 $\E_Q[\ind{\Theta\in C(X)}\mid X]=\Pi(X,C(X))$
 prawie na pewno. Całkując obie strony względem wspólnego prawa,
 otrzymujemy $Q(\Theta\in C(X))=\E_M\Pi(X,C(X))\ge1-\alpha$.
-Zapis jest tożsamością uśrednioną po priorze, a nie gwarancją
-jednostajną w $\theta$.
+Zapis jest identycznością uśrednioną po priorze, gdyż
+z konstrukcji modelu wspólnego
+$Q(\Theta\in C(X))=\int_{\Theta_0}K(\theta,\{x:\theta\in C(x)\})\,\dd\pi(\theta)$.
+Nie jest to gwarancja jednostajna w $\theta$.
 \end{proof}
 
 \section{Posterior predictive: prognozowanie, nie tylko estymacja}
@@ -309,12 +466,42 @@ Pierwszy składnik to niepewność przyszłej obserwacji przy ustalonym
 parametrze; drugi uwzględnia niepewność samego parametru.
 \end{definicja}
 
+
+\begin{stwierdzenie}[Uzasadnienie rozkładu predykcyjnego i wariancji]
+W modelu określonym powyżej mieszanka
+$\int_{\Theta_0}L(\theta,A)\,\dd\Pi_x(\theta)$
+jest wersją regularnego rozkładu warunkowego $Y$ przy $X=x$.
+Dla $\E Y^2<\infty$ zachodzi podany rozkład wariancji.
+\end{stwierdzenie}
+\begin{proof}
+Dla ustalonego $x$ mieszanka jest miarą probabilistyczną
+(z całkowalności jedności i zbieżności monotonicznej dla
+rozłącznych sum); mierzalność względem $x$ zapewnia całkowanie
+względem jądra. Z niezależności warunkowej
+$\E[\ind{Y\in A}\mid\Theta,X]=L(\Theta,A)$.
+Warunkując następnie względem $X$, stosujemy
+wniosek~\ref{cor:rp4-17-kernel-expectation} do $L(\theta,A)$,
+co daje formułę predykcyjną. Dla wariancji niech
+$M_1=\E[Y\mid\Theta,X]$ i $M_0=\E[Y\mid X]$.
+W rozwinięciu $(Y-M_0)^2=(Y-M_1)^2+(M_1-M_0)^2+
+2(Y-M_1)(M_1-M_0)$ wyraz mieszany ma warunkową średnią
+zero względem $X$: najpierw warunkujemy względem $(\Theta,X)$
+i używamy definicji $M_1$. Wszystkie iloczyny są całkowalne
+z warunku drugich momentów i kontrakcji w $L^2$.
+Pierwsze dwa składniki po warunkowaniu względem $X$
+dają dokładnie oba wyrazy w formule.
+\end{proof}
+
 \begin{przyklad}[Dlaczego prognoza ma szerszą niepewność?]
 Dla $X_i\mid\mu\iid\mathcal N(\mu,\sigma^2)$ przy znanym
 $\sigma^2$ i normalnym posteriorze $\mu\mid X=x\sim
 \mathcal N(m_n,v_n)$ przyszła obserwacja $Y\mid\mu\sim
 \mathcal N(\mu,\sigma^2)$, warunkowo niezależna od danych,
 ma rozkład predykcyjny $Y\mid X=x\sim\mathcal N(m_n,\sigma^2+v_n)$.
+Istotnie, warunkowa funkcja charakterystyczna przy $x$ to
+$\int_\R e^{it\mu-\sigma^2t^2/2}\,\dd\Pi_x(\mu)
+=e^{itm_n-(\sigma^2+v_n)t^2/2}$, a to funkcja charakterystyczna
+podanego rozkładu normalnego.
 Przedział dla przyszłego pomiaru musi więc uwzględniać zarówno
 $\sigma^2$, jak i $v_n$; użycie samego posterioru parametru
 sztucznie zaniżyłoby niepewność prognozy.
@@ -363,7 +550,7 @@ Decyzja przy asymetrycznych kosztach & Reguła minimalizująca stratę posterior
 \end{tabular}
 \end{center}
 
-\begin{zadanie}[Ryzyko alarmu i próg decyzji]
+\begin{przyklad}[Ryzyko alarmu i próg decyzji]
 Załóżmy, że posteriorowe prawdopodobieństwo awarii wynosi $q=0{,}08$.
 Fałszywy alarm kosztuje $3$ jednostki, a przeoczenie awarii $50$.
 Jaką decyzję rekomenduje reguła Bayesa?
@@ -371,7 +558,7 @@ Jaką decyzję rekomenduje reguła Bayesa?
 $3(1-0{,}08)=2{,}76$ jednostki, brak alarmu
 $50\cdot0{,}08=4$. Zatem alarm minimalizuje ryzyko
 posteriorowe, choć prawdopodobieństwo awarii jest niskie.
-\end{zadanie}
+\end{przyklad}
 
 % ================================================================
 % ROZDZIAL 18 -- RODZINY SPRZEZONE
