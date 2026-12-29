@@ -81,3 +81,7 @@ Następnie: DG-01 — odczyty E3/DG-01 i S3/R3 z DK-01 domknięte merytorycznie 
 ## Odczyt naprawczy DG-02 (29.12.2026)
 
 [Raport](../../sources/pl/dg_td_split_2026_12_16/dg01_03/DG-02-audyt-naprawczy.md): pełny rozdział, 4/4 sekcje, 20 jednostek pierwotnych, 31 po naprawach i migracji, 5 dowodów, 11 przykładów. Blob `81059bfeaa1588510bfc5521f9a12db1fe092bfa`. Zachowano wszystkie 15 pierwotnych etykiet i 6/6 TikZ, dodano 4 etykiety definicji, przeniesiono 7 etykiet z DG16 i DG04. Rozliczono normalną i zastosowania Grassmannianów względem LA25; aktywne źródła i DG4/TD4 bez zmian. Formalne bramki otwarte, bez CI/PDF i aktywacji. Następnie E3/DG-01 całego DG-02, potem S3/R3 z DK-01. Centralne usunięcie powtórzeń i routing po uzgodnieniu.
+
+## Wspólny E3/DG-01 DG-02 (29.12.2026)
+
+[Raport](../../sources/pl/dg_td_split_2026_12_16/dg01_03/DG-02-E3-DG01.md): Wspólny E3/DG-01 DG-02: 4/4 sekcje, E3 11/11 przykładów i obliczenia w tekście ciągłym, DG-01 31/31 jednostek i 5/5 jawnych dowodów wraz z dowodami w tekście ciągłym. 50 lokalnych doprecyzowań. Blob `b1bd1563af89ff0b8e61ea1a18f7bdb2bc0ba1ce`. 26/26 etykiet, 6/6 TikZ, 18/18 wcześniejszych zwykłych i 4/4 kwalifikowanych wystąpień zachowane, 22/22 zwykłe cele i 4/4 kwalifikowane zgodne źródłowo. Wcześniejsze 53 kontrole rachunkowe nadal ważne. Formalne bramki otwarte, bez CI/PDF i aktywacji; następnie wspólny S3/R3 z DK-01 całego DG-02. Bez zmian DG4/TD4.

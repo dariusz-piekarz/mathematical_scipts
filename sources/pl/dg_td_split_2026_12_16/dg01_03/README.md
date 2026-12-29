@@ -20,3 +20,7 @@ Następny krok: naprawczy odczyt DG-01 sekcje 1–3 wraz z tekstem ciągłym, na
 ## Aktualizacja DG-02 — 29.12.2026
 
 Odczyt naprawczy pełnego DG-02 zakończony: [raport](DG-02-audyt-naprawczy.md), blob `81059bfeaa1588510bfc5521f9a12db1fe092bfa`. Historyczna tabela powyżej dotyczy pierwotnego złożenia. 15/15 pierwotnych etykiet, wszystkie 6 TikZ zachowane. Dodano definicje operacji i zmigrowano rozszczepienie normalnej oraz dwa przykłady DG16, Gaussa, parabolę i zanurzenie wiązki z DG04/LA25. 26 etykiet, 5 dowodów, 11 przykładów. Następnie wspólny E3/DG-01, potem S3/R3 z DK-01. Migracja w aktywnym katalogu i usunięcie powtórzeń pozostają centralne.
+
+## Aktualizacja DG-02 — wspólny E3/DG-01
+
+[Raport](DG-02-E3-DG01.md): Wspólny E3/DG-01 DG-02: 4/4 sekcje, E3 11/11 przykładów i obliczenia w tekście ciągłym, DG-01 31/31 jednostek i 5/5 jawnych dowodów wraz z dowodami w tekście ciągłym. 50 lokalnych doprecyzowań. Blob `b1bd1563af89ff0b8e61ea1a18f7bdb2bc0ba1ce`. 26/26 etykiet, 6/6 TikZ, 18/18 wcześniejszych zwykłych i 4/4 kwalifikowanych wystąpień zachowane, 22/22 zwykłe cele i 4/4 kwalifikowane zgodne źródłowo. Wcześniejsze 53 kontrole rachunkowe nadal ważne. Formalne bramki otwarte, bez CI/PDF i aktywacji; następnie wspólny S3/R3 z DK-01 całego DG-02. Bez zmian DG4/TD4.
