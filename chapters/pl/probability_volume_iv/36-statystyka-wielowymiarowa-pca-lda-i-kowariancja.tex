@@ -1,0 +1,743 @@
+\chapter{Statystyka wielowymiarowa: kowariancja, PCA, LDA i korelacje kanoniczne}
+\label{ch:rp4-36-multivariate}
+\providecommand{\atlasref}[2]{#2}
+\paragraph{Powiązania i odsyłacze.}
+Rozkład Wisharta i statystyki Hotellinga wyprowadziliśmy
+w rozdziale~\ref{ch:manova-mancova}.
+Konstrukcje spektralne opieramy na
+\atlasref{LA-15::thm:lin15-svd}{rozkładzie SVD}
+i \atlasref{LA-17::thm:lin-spectral-courant-fischer}{zasadzie Couranta--Fischera}.
+Tutaj koncentrujemy się na estymacji kierunków
+zmienności, klasyfikacji i zależności między blokami cech.
+
+\section{Estymacja wektora średnich i macierzy kowariancji}
+
+\begin{definicja}[Empiryczna macierz kowariancji]
+Niech $X_i\in\R^p$ będą niezależnymi wektorami
+o wspólnym rozkładzie, $\E\|X_i\|_2^2<\infty$,
+$\mu=\E X_1$, $\Sigma=\E[(X_1-\mu)(X_1-\mu)^\top]$.
+Definiujemy
+\[
+ \bar X=n^{-1}\sum_i X_i,\qquad
+ S=\frac1{n-1}\sum_{i=1}^n(X_i-\bar X)(X_i-\bar X)^\top
+ \quad(n\ge2).
+\]
+Macierz korelacji populacyjnej to
+$D^{-1/2}\Sigma D^{-1/2}$ dla
+$D=\operatorname{diag}(\Sigma_{11},\ldots,\Sigma_{pp})$
+o dodatnich elementach przekątnej.
+Analogicznie definiujemy empiryczną macierz korelacji,
+jeżeli wszystkie empiryczne wariancje są dodatnie.
+\end{definicja}
+
+\begin{twierdzenie}[Własności i asymptotyka empirycznej kowariancji]
+\label{thm:rp4-36-cov-clt}
+Macierz $S$ jest dodatnio półokreślona, ma rząd
+nie większy od $\min(p,n-1)$, $\E S=\Sigma$ oraz
+$S\to\Sigma$ prawie na pewno w ustalonym wymiarze $p$.
+Jeżeli dodatkowo $\E\|X_1\|_2^4<\infty$, to
+\[
+ \sqrt n\operatorname{vec}(S-\Sigma)
+ =\frac1{\sqrt n}\sum_{i=1}^n
+     \operatorname{vec}((X_i-\mu)(X_i-\mu)^\top-\Sigma)
+     +o_\Prob(1)
+ \Rightarrow\Normal_{p^2}(0,\Gamma),
+\]
+gdzie $\operatorname{vec}$ oznacza kolumnowe
+wektoryzowanie macierzy, a $\Gamma$ jest kowariancją
+wektoryzowanej macierzy
+$(X_1-\mu)(X_1-\mu)^\top$.
+Rozkład graniczny może być zdegenerowany (m.in.
+ze względu na symetrię macierzy).
+\end{twierdzenie}
+\begin{proof}
+Dla dowolnego $a\in\R^p$ forma
+$a^\top Sa=(n-1)^{-1}\sum_i(a^\top(X_i-\bar X))^2$
+jest nieujemna. Macierz wycentrowanych danych
+o wierszach $(X_i-\bar X)^\top$ ma sumę wierszy zero,
+a jej gramowska macierz $S$ ma ten sam rząd
+po pomnożeniu przez $n-1$ (jądra są równe
+przez kwadrat normy). Daje to ograniczenie rzędu.
+Rozwijając sumę iloczynów, otrzymujemy
+\[
+ \frac{n-1}n S=
+ \frac1n\sum_i(X_i-\mu)(X_i-\mu)^\top
+      -(\bar X-\mu)(\bar X-\mu)^\top.
+\]
+Wartość oczekiwana pierwszego składnika to
+$\Sigma$, a drugiego $\Sigma/n$, bo $\bar X$
+jest nieobciążona i ma kowariancję $\Sigma/n$.
+Stąd nieobciążoność $S$. Silne prawo wielkich liczb
+dla wszystkich współrzędnych obu średnich
+i skończony drugi moment dają prawie pewną
+zbieżność $S\to\Sigma$.
+Przy skończonym czwartym momencie wektoryzowane
+iloczyny mają skończony drugi moment.
+Mamy również $\bar X-\mu=O_\Prob(n^{-1/2})$
+z CLT lub wariancji średniej.
+Po pomnożeniu przez $\sqrt n$ składnik
+centrowania zanika w prawdopodobieństwie,
+a czynnik $n/(n-1)$ różni się od jedności o $O(1/n)$.
+Wielowymiarowe CTG dla sumy scentrowanych
+wektoryzowanych iloczynów daje tezę.
+\end{proof}
+W modelu normalnym dokładny rozkład $(n-1)S$
+i niezależność $S$ od $\bar X$ wynikają z
+rozdziału~\ref{ch:manova-mancova}. Powyższy
+wynik o CTG nie potrzebuje normalności.
+
+\begin{wniosek}[Skończonopróbkowa kalibracja odległości nowej obserwacji]
+Niech niezależna nowa obserwacja $X_*$ i próbka
+$X_1,\ldots,X_n$ mają wspólny rozkład
+$\Normal_p(\mu,\Sigma)$ z dodatnio określoną
+$\Sigma$, $n>p$. Niech
+$D_*^2=(X_*-\bar X)^\top S^{-1}(X_*-\bar X)$.
+Wtedy
+\[
+ \frac{n-p}{p(n-1)(1+1/n)}D_*^2
+ \sim F_{p,n-p}.
+\]
+Rozkład ten dotyczy niezależnej od próby obserwacji,
+a nie obserwacji wykorzystanej do dopasowania.
+\end{wniosek}
+\begin{proof}
+Z normalności $X_*-\bar X$ jest scentrowany normalny
+o kowariancji $(1+1/n)\Sigma$.
+Jest niezależny od $S$: $X_*$ jest niezależny od
+całej próby, a średnia próbna i macierz reszt
+są niezależne w modelu normalnym.
+Zatem $z=(1+1/n)^{-1/2}\Sigma^{-1/2}(X_*-\bar X)$
+jest standardowym normalnym, niezależnym od
+$W=(n-1)\Sigma^{-1/2}S\Sigma^{-1/2}\sim
+W_p(I_p,n-1)$.
+Z rachunku ilorazu w dowodzie testu Hotellinga
+(twierdzenie~\ref{thm:hotelling-two-sample}) otrzymujemy
+$z^\top W^{-1}z\stackrel d=U/V$, gdzie niezależne
+$U\sim\chi^2_p$, $V\sim\chi^2_{n-p}$.
+Ponieważ $D_*^2=(1+1/n)(n-1)z^\top W^{-1}z$,
+podany wzór jest ilorazem $F$.
+\end{proof}
+
+\section{Składowe główne: geometria i optymalność}
+
+Niech $\lambda_1\ge\cdots\ge\lambda_p\ge0$
+będą wartościami własnymi $\Sigma$, a
+$v_1,\ldots,v_p$ ortonormalną bazą własną.
+Dla $a\in\R^p$ o normie jeden wariancja
+projekcji skalarnej $a^\top(X-\mu)$ wynosi
+$a^\top\Sigma a$. Pierwsza składowa główna
+maksymalizuje ten iloraz Rayleigha; kolejne
+maksymalizują go przy warunkach ortogonalności
+do wcześniejszych kierunków.
+
+\begin{twierdzenie}[PCA jako maksymalizacja wariancji i minimalizacja błędu rekonstrukcji]
+\label{thm:rp4-36-pca}
+Dla $1\le k\le p$, spośród rzutów ortogonalnych
+$P$ na $k$-wymiarowe podprzestrzenie $\R^p$
+maksimum $\E\|P(X-\mu)\|_2^2$ wynosi
+$\sum_{j=1}^k\lambda_j$, a minimum
+$\E\|(I_p-P)(X-\mu)\|_2^2$ wynosi
+$\sum_{j=k+1}^p\lambda_j$.
+Oba ekstrema osiąga rzut $P_k$ na przestrzeń
+rozpiętą przez $v_1,\ldots,v_k$.
+Jeśli $k<p$ i $\lambda_k>\lambda_{k+1}$,
+maksymalizująca podprzestrzeń jest jednoznaczna.
+\end{twierdzenie}
+\begin{proof}
+Dla dowolnego rzutu $P$ zachodzi
+$\E\|P(X-\mu)\|_2^2=\operatorname{tr}(P\Sigma)$.
+W bazie własnej $\Sigma$ oznaczmy
+$w_j=v_j^\top P v_j=\|Pv_j\|_2^2$.
+Mamy $0\le w_j\le1$ i $\sum_jw_j=\operatorname{tr}P=k$.
+Stąd
+\[
+ \begin{aligned}
+ \sum_{j\le k}\lambda_j-\sum_j\lambda_jw_j
+ &=\sum_{j\le k}\lambda_j(1-w_j)
+           -\sum_{j>k}\lambda_j w_j\\
+ &\ge\lambda_k\sum_{j\le k}(1-w_j)
+           -\lambda_k\sum_{j>k}w_j=0.
+ \end{aligned}
+\]
+Rzut $P_k$ nadaje wagę jeden pierwszym $k$ wektorom,
+zero pozostałym, więc osiąga maksimum.
+Jeśli istnieje ścisła przerwa $\lambda_k>\lambda_{k+1}$,
+to w poprzednim rachunku sumę odejmowaną
+ograniczamy z góry przez $\lambda_{k+1}\sum_{j>k} w_j$.
+Różnica jest nie mniejsza niż
+$(\lambda_k-\lambda_{k+1})\sum_{j>k}w_j$.
+Równość wymusza $w_j=0$ dla $j>k$
+i $w_j=1$ dla $j\le k$. Dla rzutu oznacza to
+odpowiednio $Pv_j=0$ oraz $Pv_j=v_j$ przez
+rozkład Pitagorasa, więc $P=P_k$.
+Błąd rekonstrukcji to
+$\E\|X-\mu\|_2^2-\E\|P(X-\mu)\|_2^2$,
+a pierwsza wartość to $\operatorname{tr}\Sigma$;
+stąd druga teza.
+\end{proof}
+
+\begin{wniosek}[Nieskorelowane składowe]
+Dla $Z_j=v_j^\top(X-\mu)$ mamy
+$\E Z_j=0$, $\Cov(Z_i,Z_j)=\lambda_i\chi_{\{i=j\}}$.
+Jeżeli $X$ jest wielowymiarowo normalny, składowe
+te są niezależne; dla ogólnego rozkładu z samej
+zerowej kowariancji nie wynika niezależność.
+\end{wniosek}
+\begin{proof}
+Kowariancja liniowych projekcji wynosi
+$v_i^\top\Sigma v_j=\lambda_jv_i^\top v_j$.
+Ortonormalność daje podany wzór.
+Przy wspólnej normalności ortogonalne odwzorowanie
+daje wektor normalny o diagonalnej kowariancji,
+a jego funkcja charakterystyczna faktoryzuje się
+na iloczyn, co oznacza niezależność.
+\end{proof}
+Dla $\operatorname{tr}\Sigma>0$ stosunek
+$\sum_{j=1}^k\lambda_j/\operatorname{tr}\Sigma$
+nazywamy udziałem wariancji wyjaśnianej przez
+pierwsze $k$ składowych.
+
+\begin{przyklad}[Kowariancja i korelacja]
+Rozważmy dwie nieskorelowane cechy o wariancjach
+$100$ i $1$. Macierz kowariancji to
+$\operatorname{diag}(100,1)$, więc kierunek
+pierwszej składowej to pierwsza oś, a jej udział
+wyjaśnianej wariancji wynosi $100/101$.
+Po standaryzacji obu cech macierz korelacji jest
+$I_2$: każdy kierunek jednostkowy ma tę samą
+wariancję i żadna pierwsza oś nie jest wyróżniona.
+Wybór PCA z kowariancji albo z korelacji jest
+wyborem skali metrycznej, a nie nieistotną
+zmianą jednostek.
+\end{przyklad}
+
+\begin{stwierdzenie}[Empiryczna PCA i rozkład SVD]
+Niech $A\in\R^{n\times p}$ ma wycentrowane
+wiersze $(X_i-\bar X)^\top$ i SVD
+$A=U\operatorname{diag}(s_1,\ldots,s_r)V^\top$
+z dodatnimi wartościami osobliwymi $s_j$.
+Wtedy dodatnie wartości własne empirycznej
+kowariancji $S=A^\top A/(n-1)$ to $s_j^2/(n-1)$,
+a odpowiadające kierunki składowych to kolumny $V$.
+Wektor punktów pierwszych $k$ składowych
+wyliczamy jako $A V_k$.
+\end{stwierdzenie}
+\begin{proof}
+Z ortonormalności kolumn $U$ w SVD mamy
+$A^\top A=V\operatorname{diag}(s_j^2)V^\top$.
+Na dopełnieniu przestrzeni kolumn $V$ macierz
+jest zerowa, stąd widmo $S$ i kierunki własne.
+Składowe to iloczyny skalarne każdego wiersza
+z kolumnami $V_k$, czyli macierz $AV_k$.
+Gdy $p>n$, empiryczne widmo ma co najmniej
+$p-n+1$ zer; dodatnie wartości osobliwe
+można równoważnie wyznaczać z mniejszej macierzy
+$AA^\top$, co wynika z tej samej dekompozycji.
+\end{proof}
+
+\section{Stabilność i graniczne rozkłady składowych głównych}
+
+\begin{twierdzenie}[Perturbacja wartości własnych i podprzestrzeni]
+\label{thm:rp4-36-pca-stability}
+Niech $A$ i $\widehat A=A+E$ będą rzeczywistymi
+symetrycznymi macierzami $p\times p$,
+$\|E\|=\varepsilon$ w normie operatorowej.
+Ich wartości własne w porządku malejącym
+spełniają $|\widehat\lambda_j-\lambda_j|\le\varepsilon$.
+Jeśli $1\le k<p$ i
+$\delta=\lambda_k-\lambda_{k+1}>\varepsilon$,
+a $P$ i $\widehat P$ rzutują ortogonalnie
+na przestrzenie pierwszych $k$ wektorów własnych
+(odpowiednio $A$ i $\widehat A$), to przy
+jednoznaczności tych przestrzeni
+\[
+ \|P-\widehat P\|_F\le
+ \frac{\sqrt{2k}\,\varepsilon}{\delta-\varepsilon}.
+\]
+W szczególności jednoznaczność obu projekcji jest
+zapewniona przy $\varepsilon<\delta/2$.
+\end{twierdzenie}
+\begin{proof}
+Z normy operatorowej dla $\|u\|_2=1$
+$|u^\top Eu|\le\varepsilon$.
+Stosując zasadę Couranta--Fischera do obu macierzy
+(por. \atlasref{LA-17::thm:lin-spectral-courant-fischer}{AL, rozdział 17}),
+otrzymujemy oba oszacowania wartości własnych,
+ponieważ wartości minimalizowane i maksymalizowane
+różnią się co najwyżej o $\varepsilon$.
+Niech $v_j$ będzie ortonormalną bazą własną $A$,
+a $\widehat v_i$ ortonormalnymi wektorami własnymi
+$\widehat A$ dla $i\le k$.
+Równanie $(A+E)\widehat v_i=\widehat\lambda_i\widehat v_i$
+po zrzutowaniu na $v_j$, $j>k$, daje
+\[
+ (\widehat\lambda_i-\lambda_j)
+ v_j^\top\widehat v_i=v_j^\top E\widehat v_i.
+\]
+Ponieważ $\widehat\lambda_i\ge\lambda_k-\varepsilon$
+i $\lambda_j\le\lambda_{k+1}$,
+różnica w mianowniku wynosi co najmniej
+$\delta-\varepsilon>0$.
+Po podniesieniu do kwadratu i zsumowaniu po $j>k$
+otrzymujemy
+$\|(I-P)\widehat v_i\|^2
+\le\|E\widehat v_i\|^2/(\delta-\varepsilon)^2
+\le\varepsilon^2/(\delta-\varepsilon)^2$.
+Dla rzutów rzędu $k$,
+\[
+ \begin{aligned}
+ \|P-\widehat P\|_F^2
+ &=\operatorname{tr}(P)+\operatorname{tr}(\widehat P)
+                      -2\operatorname{tr}(P\widehat P)\\
+ &=2\sum_{i=1}^k\|(I-P)\widehat v_i\|^2.
+ \end{aligned}
+\]
+Stąd teza. Jeśli $\varepsilon<\delta/2$, to
+$\widehat\lambda_k-\widehat\lambda_{k+1}
+\ge\delta-2\varepsilon>0$, więc obie podprzestrzenie
+są jednoznaczne.
+\end{proof}
+
+\begin{wniosek}[Zgodność PCA]
+Przy ustalonym $p$ i skończonych drugich momentach
+empiryczne wartości własne $S$ zbiegają prawie na pewno
+do wartości własnych $\Sigma$. Przy dodatniej
+przerwie $\lambda_k-\lambda_{k+1}$ empiryczny rzut
+na pierwszych $k$ składowych zbiega prawie na pewno
+w normie Frobeniusa do $P_k$.
+\end{wniosek}
+\begin{proof}
+Z twierdzenia~\ref{thm:rp4-36-cov-clt} mamy
+$S\to\Sigma$ prawie na pewno element po elemencie,
+a przy ustalonym $p$ także w normie operatorowej.
+Stosujemy oszacowanie perturbacyjne dla
+$E=S-\Sigma$, które od pewnego $n$ na zdarzeniu
+pełnej miary spełnia $\|E\|<\delta/2$.
+\end{proof}
+Jeśli wartość własna jest wielokrotna, pojedynczy
+wektor własny wewnątrz jej przestrzeni nie jest
+identyfikowalny. Interpretujemy wtedy odpowiednią
+podprzestrzeń, a nie arbitralną bazę wybraną przez
+algorytm numeryczny.
+
+\begin{twierdzenie}[Pierwszy rząd perturbacji prostej wartości własnej]
+\label{thm:rp4-36-eigenvector}
+Niech $p\ge2$ i $\lambda_i$ będzie prostą wartością własną
+symetrycznej macierzy $A$, $v_i$ odpowiadającym
+unormowanym wektorem, a
+$\delta=\min_{j\ne i}|\lambda_i-\lambda_j|>0$.
+Jeśli $\|E\|<\delta/2$, wybierzmy znak
+$\widehat v_i$ własnego wektora $A+E$ tak, by
+$v_i^\top\widehat v_i\ge0$. Przy $\|E\|\to0$
+zachodzi
+\[
+ \begin{aligned}
+ \widehat\lambda_i-\lambda_i
+   &=v_i^\top Ev_i+O(\|E\|^2),\\
+ \widehat v_i-v_i
+   &=\sum_{j\ne i}
+       \frac{v_j^\top E v_i}{\lambda_i-\lambda_j}v_j
+          +O(\|E\|^2),
+ \end{aligned}
+\]
+ze stałymi zależnymi od ustalonej macierzy $A$ i $p$.
+\end{twierdzenie}
+\begin{proof}
+Podobnie jak w dowodzie perturbacji podprzestrzeni,
+dla $j\ne i$ mamy
+$|\widehat\lambda_i-\lambda_j|\ge\delta-\|E\|$,
+a równanie własne daje
+$(\widehat\lambda_i-\lambda_j)v_j^\top\widehat v_i
+=v_j^\top E\widehat v_i$.
+Zatem norma składowej ortogonalnej do $v_i$
+jest $O(\|E\|)$. Wybór znaku i norma jeden dają
+$v_i^\top\widehat v_i=
+\sqrt{1-\|(I-v_iv_i^\top)\widehat v_i\|^2}
+=1+O(\|E\|^2)$.
+Stąd $\widehat v_i-v_i=O(\|E\|)$.
+Mnożąc równanie własne przez $v_i^\top$,
+otrzymujemy
+$(\widehat\lambda_i-\lambda_i)
+ (v_i^\top\widehat v_i)=v_i^\top E\widehat v_i$.
+Po zastąpieniu $\widehat v_i$ przez $v_i$ błąd jest
+$O(\|E\|^2)$, a współczynnik po lewej bliski jedności;
+to dowodzi pierwszego rozwinięcia.
+Dla $j\ne i$ w równaniu dla składowej
+$v_j^\top\widehat v_i$ licznik można zastąpić
+$v_j^\top Ev_i$ z błędem $O(\|E\|^2)$.
+Mianownik różni się od $\lambda_i-\lambda_j$
+o $O(\|E\|)$ i jest oddalony od zera, więc
+zastąpienie go przez tę stałą zmienia iloraz
+o $O(\|E\|^2)$. Składowa kierunku $v_i$
+zmienia się tylko o $O(\|E\|^2)$.
+Sumując skończoną liczbę składowych dostajemy wynik.
+\end{proof}
+
+\begin{wniosek}[Asymptotyka estymowanych wartości własnych i kierunków]
+Przy ustalonym $p$, skończonych czwartych momentach
+i prostej wartości własnej $\lambda_i$ macierzy
+$\Sigma$, niech $H$ będzie symetryczną losową
+macierzą normalną, dla której $\operatorname{vec}H$
+ma rozkład $\Normal_{p^2}(0,\Gamma)$ z twierdzenia
+\ref{thm:rp4-36-cov-clt}. Wtedy
+\[
+ \begin{aligned}
+ \sqrt n(\widehat\lambda_i-\lambda_i)
+     &\Rightarrow v_i^\top H v_i,\\
+ \sqrt n(\widehat v_i-v_i)
+     &\Rightarrow
+       \sum_{j\ne i}\frac{v_j^\top H v_i}{\lambda_i-\lambda_j}v_j
+ \end{aligned}
+\]
+łącznie, przy wskazanej zgodnej konwencji znaków.
+\end{wniosek}
+\begin{proof}
+Z CTG dla $S$ mamy
+$\sqrt n(S-\Sigma)\Rightarrow H$ i
+$\|S-\Sigma\|=O_\Prob(n^{-1/2})$.
+Wstawiając $E=S-\Sigma$ do poprzedniego twierdzenia,
+reszty po pomnożeniu przez $\sqrt n$ są
+$o_\Prob(1)$. Pozostałe człony są ciągłymi
+liniowymi odwzorowaniami $\sqrt n(S-\Sigma)$,
+więc twierdzenie o odwzorowaniu ciągłym i Slutsky
+dają łączną granicę.
+\end{proof}
+
+\section{Klasyfikacja i liniowa analiza dyskryminacyjna}
+
+\begin{definicja}[Klasyfikacja i ryzyko błędnej klasyfikacji]
+Niech $G\in\{1,\ldots,K\}$ oznacza klasę,
+$\pi_j=\Prob(G=j)>0$, $\sum_j\pi_j=1$, a
+$X\in\R^p$ wektor cech.
+Reguła klasyfikacji $g:\R^p\to\{1,\ldots,K\}$
+jest mierzalna i ma ryzyko
+$R(g)=\Prob(g(X)\ne G)$.
+Z warunkowania względem $X$ wynika, że reguła Bayesa
+wybiera klasę o największym posteriorowym
+prawdopodobieństwie $\Prob(G=j\mid X=x)$
+(przy remisach wybieramy najmniejszy indeks).
+\end{definicja}
+
+\begin{twierdzenie}[LDA w modelu wspólnej kowariancji]
+\label{thm:rp4-36-lda}
+Załóżmy, że warunkowo względem $G=j$ zachodzi
+$X\sim\Normal_p(\mu_j,\Sigma)$ ze wspólną
+dodatnio określoną $\Sigma$.
+Reguła Bayesa wybiera największą wartość
+\[
+ \delta_j(x)=x^\top\Sigma^{-1}\mu_j
+     -\frac12\mu_j^\top\Sigma^{-1}\mu_j+\log\pi_j.
+\]
+Granicę między dwiema klasami, o ile ich średnie
+są różne, wyznacza hiperpłaszczyzna afiniczna
+$\delta_i(x)=\delta_j(x)$. Dla dwóch klas
+o średnich $\mu_0,\mu_1$ i równych prawdopodobieństwach
+a priori, ryzyko Bayesa wynosi
+\[
+ R^*=\Phi\left(-\frac12
+       \sqrt{(\mu_1-\mu_0)^\top\Sigma^{-1}(\mu_1-\mu_0)}\right).
+\]
+\end{twierdzenie}
+\begin{proof}
+Dla dowolnej klasy $j$ warunkowy koszt błędnej
+decyzji wynosi $1-\Prob(G=j\mid X=x)$.
+Minimalizuje go największe prawdopodobieństwo
+posteriorowe, co po uśrednieniu daje globalne
+minimum ryzyka. Przy gęstościach normalnych
+posterior jest proporcjonalny do $\pi_j f_j(x)$.
+Logarytm tego wyrażenia wynosi
+$\log\pi_j-\frac12(x-\mu_j)^\top\Sigma^{-1}(x-\mu_j)$
+plus wspólna stała. Po rozwinięciu kwadratu
+składnik $-x^\top\Sigma^{-1}x/2$ jest wspólny dla
+wszystkich klas, więc wolno go usunąć.
+Pozostaje $\delta_j(x)$; różnica dwóch takich
+funkcji jest afiniczna z niezerowym gradientem
+gdy $\mu_i\ne\mu_j$.
+
+Dla dwóch klas i równych priorów niech
+$d=\mu_1-\mu_0$, $\bar\mu=(\mu_0+\mu_1)/2$,
+$\Delta^2=d^\top\Sigma^{-1}d$.
+Wybór klasy $1$ jest równoważny
+$T=d^\top\Sigma^{-1}(X-\bar\mu)>0$.
+Warunkowo względem klasy $1$ statystyka $T$
+ma rozkład $\Normal(\Delta^2/2,\Delta^2)$,
+a względem klasy $0$ rozkład
+$\Normal(-\Delta^2/2,\Delta^2)$.
+Jeśli $\Delta>0$, oba prawdopodobieństwa
+pomyłki wynoszą $\Phi(-\Delta/2)$.
+Uśrednienie względem dwóch równych priorów
+daje wynik. Dla $\Delta=0$ rozkłady obu klas
+są identyczne i żadna reguła nie osiąga
+ryzyka mniejszego od $1/2=\Phi(0)$.
+\end{proof}
+Przy różnych prawdopodobieństwach a priori
+próg dla $T$ wynosi $\log(\pi_0/\pi_1)$
+zamiast zera. Zatem ryzyko jest sumą
+$\pi_0\Prob_0(T>\log(\pi_0/\pi_1))$ i
+$\pi_1\Prob_1(T\le\log(\pi_0/\pi_1))$, gdzie rozkłady
+warunkowe $T$ wyprowadzono w dowodzie.
+
+\begin{przyklad}[Ten sam model, odmienne wagi klas]
+Dla dwóch jednowymiarowych klas o średnich $-1,1$,
+wspólnej wariancji jeden i równych priorach
+reguła LDA wybiera klasę $1$ dokładnie dla $x>0$.
+Odległość Mahalanobisa między średnimi to $2$,
+a ryzyko Bayesa wynosi $\Phi(-1)\approx0{,}159$.
+Jeśli jednak $\pi_0=3/4$, $\pi_1=1/4$, to próg
+dla $T=2X$ wynosi $\log3$ i reguła wybiera klasę $1$
+dla $x>(\log3)/2$. Zmienia się decyzja klasyfikacyjna,
+mimo że obie gęstości warunkowe pozostają takie same.
+\end{przyklad}
+
+\begin{stwierdzenie}[Kierunek Fishera dla dwóch klas]
+Dla $d=\mu_1-\mu_0\ne0$ i dodatnio określonej
+wewnątrzklasowej macierzy $\Sigma$ iloraz
+$J(a)=(a^\top d)^2/(a^\top\Sigma a)$
+dla $a\ne0$ osiąga maksimum
+$d^\top\Sigma^{-1}d$ dokładnie na kierunku
+$(\Sigma^{-1}d)$ z dowolnym niezerowym mnożnikiem.
+\end{stwierdzenie}
+\begin{proof}
+Piszemy $a^\top d=(\Sigma^{1/2}a)^\top
+\Sigma^{-1/2}d$. Cauchy--Schwarz daje
+$(a^\top d)^2\le(a^\top\Sigma a)(d^\top\Sigma^{-1}d)$
+i równość dokładnie przy proporcjonalności
+wektorów $\Sigma^{1/2}a$ i $\Sigma^{-1/2}d$.
+Otrzymujemy zatem kierunek używany w regule
+LDA z poprzedniego twierdzenia, ale sam rachunek
+optymalnego ilorazu nie wymaga normalności.
+\end{proof}
+
+\begin{stwierdzenie}[Wieloklasowa przestrzeń dyskryminacyjna]
+Niech $K\ge2$ i niech
+$\bar\mu=\sum_j\pi_j\mu_j$,
+$B=\sum_j\pi_j(\mu_j-\bar\mu)(\mu_j-\bar\mu)^\top$,
+a $W$ będzie dodatnio określoną macierzą kowariancji
+wewnątrzklasowej (w modelu LDA $W=\Sigma$).
+Dla $1\le r\le p$ wybieramy macierz $A\in\R^{p\times r}$
+maksymalizującą $\operatorname{tr}(A^\top BA)$
+przy $A^\top WA=I_r$.
+Kierunki rozwiązujące problem to $W^{-1/2}v_i$,
+gdzie $v_i$ są wektorami własnymi odpowiadającymi
+największym wartościom własnym
+$W^{-1/2}BW^{-1/2}$. Co najwyżej $K-1$
+takich kierunków ma dodatnie wartości własne.
+\end{stwierdzenie}
+\begin{proof}
+Niech $U=W^{1/2}A$. Wtedy $U^\top U=I_r$ i
+$\operatorname{tr}(A^\top BA)=
+\operatorname{tr}(UU^\top W^{-1/2}BW^{-1/2})$.
+Macierz $UU^\top$ jest rzutem rzędu $r$.
+Stosujemy rachunek maksymalizacji śladu z
+twierdzenia~\ref{thm:rp4-36-pca} do dodatnio
+półokreślonej macierzy $W^{-1/2}BW^{-1/2}$.
+Stąd kierunki i maksymalna suma wartości własnych.
+Macierz $B$ jest sumą dyad wektorów
+$\sqrt{\pi_j}(\mu_j-\bar\mu)$, które są
+liniowo zależne, gdyż ich kombinacja o wagach
+$\sqrt{\pi_j}$ jest zerowa. Rząd $B$ jest co
+najwyżej $K-1$, a kongruencja odwracalną
+macierzą $W^{-1/2}$ zachowuje rząd.
+\end{proof}
+
+\begin{stwierdzenie}[QDA: różne macierze kowariancji]
+Jeżeli $X\mid G=j\sim\Normal_p(\mu_j,\Sigma_j)$
+z dodatnio określonymi, niekoniecznie równymi
+$\Sigma_j$, reguła Bayesa wybiera największą
+wartość
+\[
+ \delta_j^{Q}(x)=-\tfrac12\log\det\Sigma_j
+ -\tfrac12(x-\mu_j)^\top\Sigma_j^{-1}(x-\mu_j)
+ +\log\pi_j.
+\]
+Granice decyzyjne są zbiorami zerowania różnic
+wielomianów stopnia co najwyżej dwa.
+\end{stwierdzenie}
+\begin{proof}
+Wstawiamy właściwe gęstości normalne do
+posteriorów klas. Czynnik $(2\pi)^{-p/2}$ jest
+wspólny, lecz wyznacznik i forma kwadratowa
+zależą od klasy, więc nie możemy usunąć ich
+wspólnie. Logarytm zachowuje porządek. Różnice form
+są wielomianami stopnia co najwyżej dwa.
+\end{proof}
+
+\begin{twierdzenie}[Zgodność ryzyka klasyfikatora plug-in przy ustalonym wymiarze]
+Niech $n$ niezależnych i jednakowo rozłożonych
+par $(G_i,X_i)$ pochodzi z modelu LDA o
+ustalonym $p,K$ i dodatnich $\pi_j$,
+dodatnio określonej $\Sigma$ oraz parami
+różnych średnich $\mu_j$.
+Niech $\widehat\pi_j$ będą częstościami klas,
+$\widehat\mu_j$ ich średnimi próbnymi, a
+$\widehat\Sigma$ wspólną macierzą kowariancji
+wewnątrzklasowej z mianownikiem $n-K$.
+Niech $\widehat g_n$ wybiera maksymalizator
+oszacowanych funkcji $\delta_j$ z
+twierdzenia~\ref{thm:rp4-36-lda}.
+Jeżeli brakuje którejś klasy lub macierz nie
+jest odwracalna, przyjmujemy dowolną stałą klasę.
+Dla niezależnej od treningu nowej pary $(G,X)$
+ryzyko warunkowe
+$R_n=\Prob(\widehat g_n(X)\ne G\mid (G_i,X_i)_{i=1}^n)$
+zbiega prawie na pewno do ryzyka Bayesa.
+\end{twierdzenie}
+\begin{proof}
+Silne prawo wielkich liczb daje
+$n_j/n\to\pi_j>0$, gdzie $n_j$ to liczba
+obserwacji klasy $j$. Średnie odpowiednio
+$\chi_{\{G_i=j\}} X_i$ i
+$\chi_{\{G_i=j\}} X_i X_i^\top$ zbiegają
+współrzędna po współrzędnej do ich wartości
+oczekiwanych (skończone drugie momenty).
+Dzieląc przez $n_j/n$, otrzymujemy
+$\widehat\mu_j\to\mu_j$ oraz zgodność
+kowariancji wewnątrz każdej klasy.
+Macierz wspólna to ważona średnia tych
+macierzy z wagami $(n_j-1)/(n-K)$,
+które zbiegają do $\pi_j$, więc
+$\widehat\Sigma\to\Sigma$.
+Od pewnego $n$ prawie na pewno wszystkie klasy
+są reprezentowane i $\widehat\Sigma$ jest
+dodatnio określona. Z ciągłości odwrotności i
+logarytmu wszystkie oszacowane $\delta_j(x)$
+zbiegają do prawdziwych dla każdego ustalonego $x$,
+na tym samym zdarzeniu pełnej miary.
+Ponieważ średnie są parami różne, zbiór punktów
+remisu między dowolnymi dwiema klasami jest
+hiperpłaszczyzną afiniczną. Rozkład $X$ jako
+mieszanina niezdegenerowanych normalnych ma gęstość,
+więc suma skończenie wielu takich zbiorów ma
+$P_X$-miarę zero. Dla każdego pozostałego $x$
+maksymalizator jest jednoznaczny i od pewnego
+$n$ oszacowana reguła wybiera tę samą klasę,
+bo liczba funkcji jest skończona.
+Warunkowy koszt błędnej klasyfikacji
+$1-\Prob(G=\widehat g_n(x)\mid X=x)$ jest
+ograniczony przez jeden i dąży $P_X$-prawie wszędzie
+do kosztu Bayesowskiego. Ponieważ nowa para jest
+niezależna od treningu, ryzyko warunkowe jest
+całką tego kosztu względem $P_X$. Zbieżność
+zdominowana daje wynik.
+\end{proof}
+
+\section{Korelacje kanoniczne i zależności między blokami}
+
+\begin{twierdzenie}[Pierwsza korelacja kanoniczna i następne kierunki]
+Niech $(X,Y)\in\R^p\times\R^q$ ma skończone
+drugie momenty, macierze kowariancji $\Sigma_X,\Sigma_Y$
+dodatnio określone i kowariancję krzyżową
+$\Sigma_{XY}=\E[(X-\mu_X)(Y-\mu_Y)^\top]$.
+Niech
+$M=\Sigma_X^{-1/2}\Sigma_{XY}\Sigma_Y^{-1/2}$.
+Maksymalna korelacja liniowych kombinacji
+$a^\top X,b^\top Y$ z dodatnimi wariancjami to
+największa wartość osobliwa $s_1(M)$.
+Dla kolejnych par, przy ortogonalności
+względem wcześniejszych kombinacji wewnątrz
+każdego bloku, otrzymujemy kolejne wartości
+osobliwe $s_j(M)$, które należą do $[0,1]$.
+\end{twierdzenie}
+\begin{proof}
+Możemy bez zmiany korelacji unormować
+$a^\top\Sigma_X a=b^\top\Sigma_Y b=1$.
+Podstawmy $u=\Sigma_X^{1/2}a$,
+$v=\Sigma_Y^{1/2}b$. Wtedy $\|u\|=\|v\|=1$,
+a korelacja wynosi $u^\top Mv$.
+Dla każdego $v$ maksimum po $u$ jest
+$\|Mv\|$ (Cauchy--Schwarz, przy niezerowym
+$Mv$ równość osiąga jego znormalizowany kierunek).
+Maksimum po $v$ to norma operatorowa $M$,
+czyli największa wartość osobliwa.
+Przy rozkładzie SVD $M=U\operatorname{diag}(s_i)V^\top$
+para pierwszych wektorów osobliwych osiąga
+to maksimum. Ortogonalność kombinacji
+w obrębie bloku oznacza zerową kowariancję
+unormowanych projekcji, czyli ortogonalność
+$u$ i $v$ do wcześniejszych wektorów odpowiednio
+w ich zwykłych przestrzeniach euklidesowych.
+Ograniczenie SVD do dopełnień pierwszych kierunków
+pozostawia kolejne wartości osobliwe i z tego
+samego argumentu kolejne maksima.
+Korelacja każdej pary zmiennych jest co do
+modułu nie większa od jedności przez
+Cauchy'ego--Schwarza dla scentrowanych zmiennych.
+Dlatego wszystkie osiągane nieujemne korelacje
+kanoniczne są w $[0,1]$.
+\end{proof}
+
+\begin{wniosek}[Zgodność empirycznych korelacji kanonicznych]
+Dla niezależnej próby z modelu poprzedniego
+twierdzenia i ustalonych $p,q$, empiryczne
+wartości osobliwe macierzy wybielonej kowariancji
+krzyżowej zbiegają prawie na pewno do korelacji
+kanonicznych.
+\end{wniosek}
+\begin{proof}
+Stosujemy silne prawo wielkich liczb do całego
+wektora $(X,Y)$, a więc także do jego bloków
+kowariancji. Dodatnia określoność granicznych
+macierzy zapewnia odwracalność empirycznych
+bloków od pewnego $n$ prawie na pewno.
+Pierwiastkowanie odwrotne jest ciągłe w skończonym
+wymiarze na stożku dodatnio określonych macierzy:
+jeśli $A_n\to A>0$, ich najmniejsze wartości
+własne są od pewnego $n$ oddalone od zera przez
+oszacowanie perturbacyjne. Macierze $A_n^{-1/2}$
+są więc ograniczone. Każdy ich podciąg ma dalszy
+podciąg ze zbieżną macierzą $B\succeq0$ i
+$B^2=A^{-1}$ przez ciągłość iloczynu i odwrotności.
+Jednoznaczność dodatnio określonego pierwiastka
+z twierdzenia spektralnego daje $B=A^{-1/2}$,
+a więc pełną zbieżność.
+Zatem empiryczny $M_n\to M$ w normie.
+Wartości osobliwe są ciągłe, co wynika np.
+z zasady Couranta--Fischera zastosowanej do
+$M_n^\top M_n\to M^\top M$ i ciągłości
+pierwiastka kwadratowego. Stąd teza.
+\end{proof}
+
+\section{Regularizacja macierzy kowariancji}
+
+\begin{stwierdzenie}[Skurcz w stronę macierzy docelowej]
+Niech $\widehat\Sigma$ będzie nieobciążonym
+estymatorem $\Sigma$ o skończonym kwadratowym
+ryzyku w normie Frobeniusa, a $T$ ustaloną
+macierzą symetryczną. Dla $0\le\lambda\le1$
+rozważmy $\widehat\Sigma_\lambda=
+(1-\lambda)\widehat\Sigma+\lambda T$.
+Niech $V=\E\|\widehat\Sigma-\Sigma\|_F^2$ i
+$D=\|T-\Sigma\|_F^2$. Wtedy
+\[
+ \E\|\widehat\Sigma_\lambda-\Sigma\|_F^2
+ =(1-\lambda)^2V+\lambda^2 D.
+\]
+Dla $V+D>0$ minimum w tej rodzinie osiąga
+$\lambda_*=V/(V+D)$. Jeżeli $T$ jest dodatnio
+określona, $\widehat\Sigma$ dodatnio półokreślona
+i $\lambda>0$, to $\widehat\Sigma_\lambda$
+jest odwracalna.
+\end{stwierdzenie}
+\begin{proof}
+Rozkład błędu
+$(1-\lambda)(\widehat\Sigma-\Sigma)+\lambda(T-\Sigma)$
+po rozwinięciu kwadratu normy daje człon mieszany
+$2\lambda(1-\lambda)
+\langle \E\widehat\Sigma-\Sigma,T-\Sigma\rangle_F=0$.
+Pozostają dokładnie oba podane wyrazy. Pochodna
+względem $\lambda$ to
+$2(\lambda(V+D)-V)$, a druga pochodna dodatnia
+dla $V+D>0$. Punkt minimum należy do $[0,1]$.
+Dla niezerowego $u$ forma zregularizowanej
+macierzy jest co najmniej $\lambda u^\top Tu>0$,
+co daje dodatnią określoność i odwracalność.
+\end{proof}
+Wartość $\lambda_*$ jest optymalnym parametrem
+w sensie ryzyka dla nieznanej prawdziwej macierzy
+$\Sigma$, a nie gotową regułą dostępną z próby:
+$V,D$ są na ogół nieznane. Jeśli $T$ jest
+także estymowana z tych samych danych, składnik
+mieszany nie musi zniknąć. Teorię estymowania
+macierzy kowariancji i błędów w rosnącym wymiarze
+rozwiniemy w późniejszym rozdziale o statystyce
+wysokowymiarowej.
