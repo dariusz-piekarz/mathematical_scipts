@@ -282,7 +282,10 @@ Granica jest jednoznaczna jako miara: jeżeli dwie
 dystrybuanty $F,G$ spełniają warunek definicji, to
 są równe w każdym wspólnym punkcie ciągłości.
 Każda z nich ma co najwyżej przeliczalnie wiele
-punktów nieciągłości (rozdział~\ref{ch:random-variables}).
+punktów nieciągłości: z rozdziału~\ref{ch:random-variables} skok
+dystrybuanty w $x$ jest masą punktu $\{x\}$. Dla każdego
+$m\geq1$ punktów o masie większej od $1/m$ jest skończenie wiele,
+a wszystkie punkty dodatniej masy tworzą sumę tych zbiorów po $m$.
 Zatem dla dowolnego $x\in\R$ można wybrać
 ciąg wspólnych punktów ciągłości $x_k\downarrow x$.
 Z prawostronnej ciągłości dostajemy
@@ -433,12 +436,12 @@ Dla dostatecznie dużych $n$ z nierówności trójkąta
 oraz z oszacowań obu ogonów otrzymujemy
 \[
 \begin{aligned}
-\left|\int_\R h\,\dd\mu_n-\int_\R h\,\dd\mu\right|
-&\leq\int_\R|h-s|\,\dd\mu_n
-+\left|\int_\R s\,\dd\mu_n-\int_\R s\,\dd\mu\right|
-+\int_\R|s-h|\,\dd\mu\\
+\left|\int_\R h(u)\,\dd\mu_n(u)-\int_\R h(u)\,\dd\mu(u)\right|
+&\leq\int_\R|h(u)-s(u)|\,\dd\mu_n(u)
++\left|\int_\R s(u)\,\dd\mu_n(u)-\int_\R s(u)\,\dd\mu(u)\right|
++\int_\R|s(u)-h(u)|\,\dd\mu(u)\\
 &\leq 2\eta+3M\eta+
-\left|\int_\R s\,\dd\mu_n-\int_\R s\,\dd\mu\right|.
+\left|\int_\R s(u)\,\dd\mu_n(u)-\int_\R s(u)\,\dd\mu(u)\right|.
 \end{aligned}
 \]
 Przechodząc do granicy górnej po $n$, a następnie
@@ -470,14 +473,21 @@ porównuje wyłącznie miary obrazowe.
 \begin{przyklad}[Interaktywna ilustracja rodzajów zbieżności]
 Panel Atlasu porównuje trzy kontrprzykłady. Dla niezależnych
 zmiennych Bernoulliego z parametrem $1/n$ zachodzi zbieżność
-według prawdopodobieństwa do zera, ale nie prawie na pewno
-(drugi lemat Borela--Cantellego). Wykres pokazuje jedynie
+według prawdopodobieństwa do zera: dla $0<\varepsilon<1$
+prawdopodobieństwo odchylenia jest równe $1/n\to0$. Nie zachodzi
+zbieżność prawie na pewno, ponieważ niezależne zdarzenia $\{X_n=1\}$
+mają rozbieżną sumę prawdopodobieństw $\sum_{n\geq1}1/n$,
+a więc zachodzą nieskończenie często z prawdopodobieństwem jeden
+na mocy drugiego lematu Borela--Cantellego. Wykres pokazuje jedynie
 rozkłady brzegowe, a nie wspólne trajektorie niezależnego ciągu.
 Dla $U\sim\Unif(0,1)$ zmienne
 $X_n=\sqrt n\chi_{\{U<1/n\}}$ zbiegają prawie na pewno do zera,
-lecz $\E|X_n|^2=1$. Wreszcie dla
+lecz $\E|X_n|^2=n\Prob(U<1/n)=1$. Wreszcie dla
 $X=\chi_{\{U>1/2\}}$ i $X_n=1-X$ rozkłady są identyczne,
-ale $\Prob(|X_n-X|>1/2)=1$.
+ale $\Prob(|X_n-X|>1/2)=1$, gdyż $X$ przyjmuje wyłącznie
+wartości $0,1$ i $|1-X-X|=1$.
+Poniższy listing odtwarza tylko profil drugiego przypadku (impulsu)
+dla ustalonego $n$; pełny panel interaktywny Atlasu ma trzy tryby.
 \begin{lstlisting}[language=Python]
 import plotly.graph_objects as go
 
@@ -511,9 +521,11 @@ wystarczy użyć $\varepsilon/2$).
 \begin{lemat}[Zwartość ciągowa dla ciasnych rodzin na prostej]
 Niech $(\mu_n)_{n\geq1}$ będzie ciągiem borelowskich miar
 probabilistycznych na $\R$, którego rodzina wyrazów jest ciasna.
+Por. także ogólne \atlasref{ME-22::thm:prokhorov-22}{twierdzenie Prochorowa na przestrzeni polskiej}.
 Wówczas z każdego jego podciągu można wybrać dalszy
 podciąg zbieżny według rozkładu do pewnej borelowskiej
 miary probabilistycznej na $\R$.
+Por. także \atlasref{ME-22::thm:prokhorov-22}{twierdzenie Prochorowa na przestrzeni polskiej}.
 \end{lemat}
 \begin{proof}
 \emph{Wybór podciągu.} Niech $F_n$ będą dystrybuantami
@@ -837,7 +849,8 @@ istnieje w $[0,\infty]$.
 \end{definicja}
 
 \begin{stwierdzenie}[Kryterium momentowe]
-Jeżeli dla pewnego $p>1$ rodzina $\mathcal H$ spełnia
+Jeżeli dla pewnego rzeczywistego $p>1$ niepusta rodzina
+rzeczywistych zmiennych losowych $\mathcal H$ spełnia
 $\sup_{Y\in\mathcal H}\E|Y|^p<\infty$,
 to jest jednostajnie całkowalna.
 \end{stwierdzenie}
@@ -1182,7 +1195,7 @@ ponieważ $|h(n)|\leq\sup_{x\in\R}|h(x)|<\infty$.
 Dla nieograniczonej funkcji ciągłej $h(x)=x$
 ten sam wzór daje jednak $\E h(X_n)=1$,
 podczas gdy $\E h(X)=0$.
-Nie można więc usunąć ograniczoności testów
+Nie można więc usunąć ograniczoności funkcji testowych
 bez dodatkowej kontroli ogonów.
 \end{przyklad}
 
