@@ -1,0 +1,560 @@
+% TL-15 — Elementarna teoria liczb
+\chapter{Splot Dirichleta i wzór odwrócenia Möbiusa}
+\label{tl:ch:dirichlet-convolution}
+\providecommand{\atlasref}[2]{#2}
+
+Na funkcjach arytmetycznych wprowadzimy działanie,
+które naturalnie odpowiada sumowaniu po dzielnikach.
+Splot Dirichleta tworzy wraz z dodawaniem punktowym
+pierścień przemienny z jedynką. Odwrócenie Möbiusa
+będzie w tym pierścieniu szczególnym przypadkiem
+mnożenia przez element odwrotny.
+
+\section{Splot i pierścień funkcji arytmetycznych}
+
+\begin{definicja}[Splot Dirichleta]
+\label{tl:def:dirichlet-convolution}
+Dla funkcji arytmetycznych $f,g:\mathbb N\to\mathbb C$
+definiujemy
+\[
+ (f*g)(n)=\sum_{d\mid n}f(d)g(n/d)
+ =\sum_{ab=n}f(a)g(b),
+\]
+gdzie sumujemy po dodatnich dzielnikach $d$ lub
+uporządkowanych parach dodatnich liczb $a,b$.
+Dwie równości wynikają z bijekcji
+$d\mapsto(d,n/d)$.
+Oznaczmy przez $\varepsilon$ funkcję
+\[
+ \varepsilon(n)=\begin{cases}1,&n=1,\\0,&n>1,\end{cases}
+\]
+a przez $\mathbf{u}$ funkcję stale równą 1.
+\end{definicja}
+
+Sumy występujące w definicji splotu są zawsze skończone.
+Nie potrzebujemy więc założeń o zbieżności, nawet jeśli
+$ f$ i $g$ przyjmują dowolnie duże wartości.
+
+\begin{twierdzenie}[Własności algebraiczne splotu]
+\label{tl:thm:dirichlet-ring}
+Zbiór wszystkich funkcji arytmetycznych
+z dodawaniem punktowym, mnożeniem $*$ i funkcją
+zerową jako zerem tworzy przemienny pierścień z jedynką
+$\varepsilon$. W szczególności
+\[
+ f*g=g*f,\qquad (f*g)*h=f*(g*h),\qquad
+ f*(g+h)=f*g+f*h,\qquad f*\varepsilon=f.
+\]
+\end{twierdzenie}
+\begin{proof}
+Dla ustalonego $n$ zamiana pary $(a,b)$ na $(b,a)$
+w sumie $ab=n$ daje przemienność.
+Łączność wynika z dwukrotnego rozwinięcia sum:
+\[
+ \begin{aligned}
+ ((f*g)*h)(n)
+ &=\sum_{vc=n}\left(\sum_{ab=v}f(a)g(b)\right)h(c)\\
+ &=\sum_{abc=n}f(a)g(b)h(c)\\
+ &=\sum_{aw=n}f(a)\left(\sum_{bc=w}g(b)h(c)\right)\\
+ &=(f*(g*h))(n).
+ \end{aligned}
+\]
+Każda trójka dodatnich liczb $(a,b,c)$ z $abc=n$
+występuje dokładnie raz w obu rozwinięciach,
+a wszystkie sumy są skończone.
+Rozdzielność względem dodawania wynika z rozdzielenia
+sumy wyraz po wyrazie. Druga rozdzielność wynika
+z przemienności. Dla jedynki:
+\[
+ (f*\varepsilon)(n)
+ =\sum_{d\mid n}f(d)\varepsilon(n/d)=f(n),
+\]
+bo jedyny składnik, który może być niezerowy,
+odpowiada $d=n$.
+Dodawanie punktowe jest działaniem grupy abelowej
+z funkcją zerową; element przeciwny to $-f$.
+Daje to wszystkie aksjomaty pierścienia.
+\end{proof}
+
+\begin{przyklad}[Splot funkcji stale równej 1]
+Mamy
+$(\mathbf{u}*\mathbf{u})(n)=\sum_{d\mid n}1=\tau(n)$.
+Stąd $\mathbf{u}$ nie jest jedynką dla splotu:
+dla $n=6$ jej splot ze sobą ma wartość 4,
+podczas gdy $\mathbf{u}(6)=1$.
+\end{przyklad}
+
+\begin{stwierdzenie}[Brak dzielników zera]
+\label{tl:prop:dirichlet-domain}
+Jeżeli $f$ i $g$ nie są identycznie zerowe,
+to $f*g$ również nie jest identycznie zerowe.
+\end{stwierdzenie}
+\begin{proof}
+Niech $a$ będzie najmniejszą dodatnią liczbą
+o $f(a)\ne0$, a $b$ najmniejszą o $g(b)\ne0$.
+Rozpatrzmy $(f*g)(ab)$.
+Jeśli składnik $f(d)g(ab/d)$ jest niezerowy,
+to $d\ge a$ i $ab/d\ge b$ z minimalności $a,b$.
+Druga nierówność oznacza $d\le a$, więc $d=a$.
+Jedynym niezerowym składnikiem jest zatem
+$f(a)g(b)$, który jest niezerowy w ciele $\mathbb C$.
+To dowodzi tezy.
+\end{proof}
+
+\section{Multiplikatywność i potęgi liczb pierwszych}
+
+\begin{twierdzenie}[Splot funkcji multiplikatywnych]
+\label{tl:thm:convolution-multiplicative}
+Jeżeli $f$ i $g$ są multiplikatywne, to $f*g$
+jest multiplikatywna. Dla dowolnej liczby pierwszej $p$
+i $e\ge0$ zachodzi
+\[
+ (f*g)(p^e)=\sum_{j=0}^e f(p^j)g(p^{e-j}).
+\]
+\end{twierdzenie}
+\begin{proof}
+Dla $n=1$ splot ma wartość $f(1)g(1)=1$.
+Niech $\gcd(m,n)=1$. Każdy dodatni dzielnik $d$
+liczby $mn$ ma jednoznaczny rozkład $d=ab$
+z $a\mid m$, $b\mid n$, ponieważ czynniki pierwsze
+$m$ i $n$ są rozłączne.
+Dodatkowo $\gcd(a,b)=1$ oraz
+$\gcd(m/a,n/b)=1$. Wobec multiplikatywności
+\[
+ \begin{aligned}
+ (f*g)(mn)
+ &=\sum_{a\mid m}\sum_{b\mid n}
+ f(ab)g\left(\frac ma\frac nb\right)\\
+ &=\sum_{a\mid m}\sum_{b\mid n}
+ f(a)f(b)g(m/a)g(n/b)\\
+ &=\left(\sum_{a\mid m}f(a)g(m/a)\right)
+   \left(\sum_{b\mid n}f(b)g(n/b)\right)\\
+ &=(f*g)(m)(f*g)(n).
+ \end{aligned}
+\]
+Ostatni wzór w tezie otrzymujemy, podstawiając
+do definicji pełną listę dzielników $1,p,\ldots,p^e$.
+\end{proof}
+
+Splot nie zachowuje na ogół całkowitej multiplikatywności.
+Na przykład $\mathbf{u}$ jest całkowicie multiplikatywna,
+ale $\mathbf{u}*\mathbf{u}=\tau$, a dla dowolnej
+liczby pierwszej $p$ mamy $\tau(p^2)=3\ne4=\tau(p)^2$.
+
+Skończone wzory dla potęg liczb pierwszych można
+kompaktowo zapisywać jako współczynniki formalnych
+szeregów potęgowych.
+Dla ustalonej liczby pierwszej $p$ przyjmijmy
+\[
+ F_p(T)=\sum_{e=0}^\infty f(p^e)T^e,
+ \qquad G_p(T)=\sum_{e=0}^\infty g(p^e)T^e
+ \quad\text{w }\mathbb C[[T]].
+\]
+Iloczyn formalny nie wymaga zbieżności analitycznej:
+współczynnik przy $T^e$ jest z definicji skończoną sumą
+$\sum_{j=0}^e f(p^j)g(p^{e-j})$.
+Jest to dokładnie $(f*g)(p^e)$.
+Dla funkcji multiplikatywnych te współczynniki
+wyznaczają splot na całej dziedzinie.
+
+\section{Odwracalność względem splotu}
+
+\begin{twierdzenie}[Jednostki pierścienia funkcji arytmetycznych]
+\label{tl:thm:dirichlet-inverse}
+Funkcja arytmetyczna $f$ ma odwrotność
+względem splotu Dirichleta wtedy i tylko wtedy,
+gdy $f(1)\ne0$.
+Wtedy odwrotność $g=f^{*-1}$ wyznaczają jednoznacznie
+rekurencyjne wzory
+\[
+ g(1)=\frac1{f(1)},\qquad
+ g(n)=-\frac1{f(1)}
+       \sum_{\substack{d\mid n\\d>1}}f(d)g(n/d)
+ \quad(n>1).
+\]
+\end{twierdzenie}
+\begin{proof}
+Jeżeli $f*g=\varepsilon$, to dla $n=1$ dostajemy
+$f(1)g(1)=1$, zatem $f(1)\ne0$ i
+$g(1)=1/f(1)$.
+Dla $n>1$ równość $f*g=\varepsilon$ mówi
+\[
+ 0=f(1)g(n)+\sum_{\substack{d\mid n\\d>1}}f(d)g(n/d).
+\]
+Rozwiązując ją względem $g(n)$, uzyskujemy
+wskazany wzór rekurencyjny. Każdy występujący po
+prawej argument $n/d$ jest dodatnią liczbą mniejszą
+od $n$, więc rekurencja wyznacza wartości kolejno
+dla wszystkich $n=1,2,\ldots$ bez sprzeczności.
+Dla funkcji zdefiniowanej w ten sposób podstawienie
+do wyrażenia $(f*g)(n)$ daje 1 przy $n=1$ i 0
+przy $n>1$. Zatem $f*g=\varepsilon$.
+Przemienność splotu daje też $g*f=\varepsilon$.
+Jednoznaczność jest już wymuszona przez rekurencję,
+co kończy dowód.
+\end{proof}
+
+\begin{twierdzenie}[Odwrotność funkcji multiplikatywnej]
+\label{tl:thm:inverse-multiplicative}
+Jeżeli $f$ jest multiplikatywna, to również
+$f^{*-1}$ jest multiplikatywna.
+Jej wartości na potęgach pierwszych spełniają
+\[
+ g(1)=1,\qquad
+ g(p^e)=-\sum_{j=1}^e f(p^j)g(p^{e-j})
+ \quad(e\ge1).
+\]
+\end{twierdzenie}
+\begin{proof}
+Ponieważ $f(1)=1$, twierdzenie
+\ref{tl:thm:dirichlet-inverse} daje odwrotność $g$.
+Aby wykazać jej multiplikatywność, definiujemy najpierw
+dla każdej liczby pierwszej ciąg wartości $h(p^e)$
+podanym wzorem rekurencyjnym z $h(1)=1$.
+Następnie rozszerzamy te wartości na funkcję
+multiplikatywną $h$ za pomocą
+twierdzenia~\ref{tl:thm:multiplicative-prime-powers}.
+Splot $f*h$ jest multiplikatywny na mocy
+twierdzenia~\ref{tl:thm:convolution-multiplicative},
+a dla każdego $p$ i $e\ge1$:
+\[
+ (f*h)(p^e)=h(p^e)+\sum_{j=1}^e f(p^j)h(p^{e-j})=0.
+\]
+Ponadto $(f*h)(1)=1$.
+Z multiplikatywności, jeżeli $n>1$, iloczyn jego
+wartości na czynnikach pierwszych ma przynajmniej
+jeden czynnik równy 0. Zatem $(f*h)(n)=0$.
+W konsekwencji $f*h=\varepsilon$, a jednoznaczność
+odwrotności daje $h=g$. Funkcja $g$ jest więc
+multiplikatywna i spełnia podany wzór.
+\end{proof}
+
+\begin{przyklad}[Odwrotność funkcji całkowicie multiplikatywnej]
+Jeżeli $f$ jest całkowicie multiplikatywna, to
+\[
+ f^{*-1}(n)=\mu(n)f(n).
+\]
+Rzeczywiście funkcja po prawej jest multiplikatywna,
+a na każdej potędze $p^e$ z $e\ge1$
+jej splot z $f$ ma wartość
+$f(p^e)-f(p^{e-1})f(p)=0$; pozostałe wyrazy
+zawierają $\mu(p^j)=0$ dla $j\ge2$.
+Przy $n=1$ splot ma wartość 1.
+Zatem jest to odwrotność, niezależnie od tego,
+czy $f$ przyjmuje zera dla argumentów większych od 1.
+Dla $f(n)=n^s$ daje w szczególności
+$f^{*-1}(n)=\mu(n)n^s$.
+\end{przyklad}
+
+\section{Odwrócenie Möbiusa}
+
+\begin{twierdzenie}[Wzór odwrócenia Möbiusa]
+\label{tl:thm:mobius-inversion}
+Funkcja Möbiusa jest odwrotnością funkcji
+$\mathbf{u}$ względem splotu:
+$\mu*\mathbf{u}=\varepsilon$.
+Dla dowolnych funkcji arytmetycznych $f,F$
+następujące warunki są równoważne:
+\[
+ F(n)=\sum_{d\mid n}f(d)\quad(n\in\mathbb N),
+ \qquad
+ f(n)=\sum_{d\mid n}\mu(d)F(n/d)\quad(n\in\mathbb N).
+\]
+Drugi wzór można równoważnie zapisać jako
+$f(n)=\sum_{d\mid n}\mu(n/d)F(d)$.
+\end{twierdzenie}
+\begin{proof}
+Z twierdzenia~\ref{tl:thm:mobius-sum} mamy
+\[
+ (\mu*\mathbf{u})(n)=\sum_{d\mid n}\mu(d)
+ =\varepsilon(n).
+\]
+Pierwszy z warunków oznacza $F=f*\mathbf{u}$.
+Mnożąc obie strony względem splotu przez $\mu$,
+z łączności i przemienności otrzymujemy
+\[
+ \mu*F=\mu*(f*\mathbf{u})
+ =f*(\mu*\mathbf{u})=f*\varepsilon=f.
+\]
+Rozwinięcie splotu daje drugi wzór.
+Odwrotnie, jeśli $f=\mu*F$, to
+$f*\mathbf{u}=F*(\mu*\mathbf{u})=F$,
+czyli zachodzi pierwszy warunek.
+Zamiana dzielnika $d$ na $n/d$ w skończonej sumie
+daje równoważny zapis.
+\end{proof}
+
+\begin{stwierdzenie}[Odwrócenie sum po wielokrotnościach]
+\label{tl:prop:mobius-multiples}
+Ustalmy $M\ge1$ i funkcje
+$f,F:\{1,\ldots,M\}\to\mathbb C$.
+Wtedy zależności
+\[
+ F(n)=\sum_{1\le j\le M/n} f(nj)
+ \quad(1\le n\le M)
+\]
+są równoważne zależnościom
+\[
+ f(n)=\sum_{1\le d\le M/n}\mu(d)F(nd)
+ \quad(1\le n\le M).
+\]
+W obu sumach indeks przebiega po liczbach całkowitych.
+\end{stwierdzenie}
+\begin{proof}
+Podstawiając pierwszy wzór do sumy drugiej,
+otrzymujemy dla $1\le n\le M$:
+\[
+ \begin{aligned}
+ \sum_{1\le d\le M/n}\mu(d)F(nd)
+ &=\sum_{1\le d\le M/n}\mu(d)
+    \sum_{1\le j\le M/(nd)}f(ndj)\\
+ &=\sum_{1\le l\le M/n}
+       f(nl)\sum_{d\mid l}\mu(d)=f(n).
+ \end{aligned}
+\]
+Każda para $(d,j)$ spełniająca $ndj\le M$
+występuje dokładnie raz jako para $(d,l)$,
+gdzie $l=dj$ i $d\mid l$. Ostatni krok wynika
+z sumy funkcji Möbiusa po dzielnikach.
+Odwrotnie, jeśli zachodzą drugie zależności,
+to
+\[
+ \begin{aligned}
+ \sum_{1\le j\le M/n} f(nj)
+ &=\sum_{1\le j\le M/n}
+   \sum_{1\le d\le M/(nj)}\mu(d)F(njd)\\
+ &=\sum_{1\le l\le M/n}F(nl)\sum_{d\mid l}\mu(d)=F(n).
+ \end{aligned}
+\]
+Wszystkie sumy są skończone, więc zmiany kolejności
+sumowania są dozwolone.
+\end{proof}
+
+\begin{przyklad}[Odzyskanie wartości z sum po dzielnikach]
+Niech $F(n)=n^2$ oraz $F(n)=\sum_{d\mid n} f(d)$.
+Wtedy
+$f(12)=\sum_{d\mid12}\mu(d)(12/d)^2$.
+Dodatnie bezkwadratowe dzielniki 12 to $1,2,3,6$,
+więc
+$f(12)=144-36-16+4=96$.
+Pozostałe dzielniki mają współczynnik Möbiusa równy 0.
+\end{przyklad}
+
+\section{Identyczności splotowe dla klasycznych funkcji}
+
+Dla $s\in\mathbb C$ niech $I_s(n)=n^s$,
+a $I=I_1$. W szczególności $I_0=\mathbf{u}$.
+
+\begin{wniosek}[Funkcje dzielnikowe, Eulera i Jordana]
+\label{tl:cor:convolution-classical}
+Zachodzą identyczności
+\[
+ \sigma_s=I_s*\mathbf{u},\qquad
+ I_k=J_k*\mathbf{u},\qquad
+ J_k=I_k*\mu\quad(k\in\mathbb N).
+\]
+W szczególności
+\[
+ \varphi=I*\mu,\qquad
+ \varphi^{*-1}=\mathbf{u}*(\mu I).
+\]
+W ostatnim wzorze $\mu I$ oznacza iloczyn punktowy
+funkcji $\mu$ i $I$.
+\end{wniosek}
+\begin{proof}
+Pierwsza równość wynika natychmiast z definicji
+sumy dzielników. Druga jest równoważna zależności
+$\sum_{d\mid n}J_k(d)=n^k$ z twierdzenia
+\ref{tl:thm:jordan-divisor-sum}.
+Wzór odwrócenia Möbiusa daje z drugiej równości
+$J_k=I_k*\mu$. Dla $k=1$ mamy $J_1=\varphi$.
+Ponieważ $I$ jest całkowicie multiplikatywna,
+jej odwrotność splotowa to funkcja $\mu I$,
+zgodnie z przykładem po twierdzeniu
+\ref{tl:thm:inverse-multiplicative}.
+Z łączności i przemienności:
+\[
+ (I*\mu)*(\mathbf{u}*(\mu I))
+ =(I*(\mu I))*(\mu*\mathbf{u})
+ =\varepsilon*\varepsilon=\varepsilon .
+\]
+Jednoznaczność odwrotności daje ostatnią równość.
+\end{proof}
+
+\begin{stwierdzenie}[Sploty funkcji bezkwadratowej i Liouville'a]
+\label{tl:prop:convolution-squarefree}
+Niech $Q(n)=\chi_{S_2}(n)=\mu(n)^2$ i
+$R(n)=\chi_{\{j^2:j\in\mathbb N\}}(n)$.
+Wówczas
+\[
+ Q*\mathbf{u}=2^{\omega},\qquad
+ \lambda_{\mathrm L}*\mathbf{u}=R,\qquad
+ Q*R=\mathbf{u}.
+\]
+Ponadto $\lambda_{\mathrm L}^{*-1}=Q$.
+\end{stwierdzenie}
+\begin{proof}
+Pierwsza równość stwierdza, że liczba
+bezkwadratowych dzielników $n$ wynosi $2^{\omega(n)}$.
+Każdy z $\omega(n)$ różnych czynników pierwszych
+można wybrać lub nie wybrać do takiego dzielnika,
+bez możliwości powtórzenia wykładnika.
+Druga równość to twierdzenie
+\ref{tl:thm:mobius-sum} dla funkcji Liouville'a.
+Trzecia wynika z jednoznacznego rozkładu każdej
+liczby $n$ w postaci $n=ab^2$ z $a$ bezkwadratową.
+Istotnie zapisując wykładnik każdego czynnika
+pierwszego $p^e$ jako $e=2q+r$ z $r\in\{0,1\}$,
+dostajemy dokładnie jedną taką parę $(a,b)$.
+Splot $Q*R$ zlicza więc jedną parę dla każdego $n$.
+Podstawiając drugą równość do trzeciej:
+$Q*\lambda_{\mathrm L}*\mathbf{u}=\mathbf{u}$.
+Mnożenie przez $\mu$ i $\mathbf{u}*\mu=\varepsilon$
+daje $Q*\lambda_{\mathrm L}=\varepsilon$,
+czyli ostatnią tezę.
+\end{proof}
+
+\section{Uogólnione funkcje dzielnikowe}
+
+\begin{definicja}[Uogólniona funkcja dzielnikowa]
+Dla $k\in\mathbb N$ przez $d_k(n)$ oznaczamy liczbę
+uporządkowanych $k$-tek dodatnich liczb całkowitych
+$(n_1,\ldots,n_k)$ o iloczynie $n_1\cdots n_k=n$.
+W szczególności $d_1=\mathbf{u}$ i $d_2=\tau$.
+\end{definicja}
+
+\begin{twierdzenie}[Wzór na uogólnione funkcje dzielnikowe]
+\label{tl:thm:generalized-divisors}
+Funkcja $d_k$ jest multiplikatywna,
+$d_k=\mathbf{u}^{*k}$, a dla $n=\prod p_i^{e_i}$
+\[
+ d_k(n)=\prod_i\binom{e_i+k-1}{k-1}.
+\]
+Ponadto, dla $k,l\ge1$,
+$d_k*d_l=d_{k+l}$.
+\end{twierdzenie}
+\begin{proof}
+Dla $k=1$ mamy $d_1=\mathbf{u}$.
+Dla $k+1$ wybieramy ostatni czynnik $d\mid n$.
+Pozostałe $k$ czynników mają iloczyn $n/d$,
+więc istnieje $d_k(n/d)$ możliwości.
+Stąd $d_{k+1}=d_k*\mathbf{u}$.
+Indukcja i łączność daje $d_k=\mathbf{u}^{*k}$.
+Ponieważ $\mathbf{u}$ jest multiplikatywna,
+własność zachowania multiplikatywności przez splot
+daje multiplikatywność $d_k$.
+Łącząc $k$ oraz $l$ czynników splotowych
+otrzymujemy $d_k*d_l=d_{k+l}$.
+
+Dla $n=p^e$ każdy czynnik $n_j$ ma postać $p^{a_j}$
+z $a_j\ge0$, a warunek na iloczyn to
+$a_1+\cdots+a_k=e$.
+Taką krotkę wykładników reprezentujemy ciągiem
+$e$ jednakowych symboli i $k-1$ separatorów,
+gdzie liczby symboli przed pierwszym separatorem,
+między kolejnymi separatorami i za ostatnim
+separatorem są równe odpowiednio $a_1,\ldots,a_k$.
+Puste bloki są dozwolone.
+Krotka i ciąg wyznaczają się jednoznacznie,
+więc liczba krotek jest liczbą wyborów miejsc
+$k-1$ separatorów spośród $e+k-1$ miejsc.
+Otrzymujemy $d_k(p^e)=\binom{e+k-1}{k-1}$,
+również dla $e=0$ i $k=1$. Multiplikatywność daje
+iloczyn po czynnikach pierwszych.
+\end{proof}
+
+\begin{przyklad}[Uporządkowane trójki czynników]
+Dla $n=72=2^3\cdot3^2$ mamy
+$d_3(72)=\binom52\binom42=10\cdot6=60$.
+Każda z 60 trójek może zawierać czynniki równe 1;
+kolejność czynników ma znaczenie.
+\end{przyklad}
+
+\section{Funkcja von Mangoldta}
+
+\begin{definicja}[Funkcja von Mangoldta]
+\label{tl:def:von-mangoldt}
+Dla $n\in\mathbb N$ definiujemy
+\[
+ \Lambda(n)=\begin{cases}
+ \log p,&n=p^e,\ p\text{ pierwsza},\ e\ge1,\\
+ 0,&\text{w przeciwnym przypadku}.
+ \end{cases}
+\]
+W szczególności $\Lambda(1)=0$.
+\end{definicja}
+
+\begin{twierdzenie}[Identyczność logarytmiczna]
+\label{tl:thm:von-mangoldt-identity}
+Niech $L(n)=\log n$. Wówczas $L=\Lambda*\mathbf{u}$
+oraz $\Lambda=\mu*L$.
+Dokładniej
+\[
+ \sum_{d\mid n}\Lambda(d)=\log n,
+ \qquad
+ \Lambda(n)=\sum_{d\mid n}\mu(d)\log(n/d).
+\]
+\end{twierdzenie}
+\begin{proof}
+Dla $n=\prod p_i^{e_i}$ jedynymi dzielnikami
+z niezerową wartością $\Lambda$ są potęgi
+$p_i^j$, $1\le j\le e_i$.
+Suma po dzielnikach wynosi
+$\sum_i\sum_{j=1}^{e_i}\log p_i=\sum_i e_i\log p_i
+=\log n$.
+Dla $n=1$ suma wynosi 0, co zgadza się z $\log1=0$.
+Otrzymaliśmy $L=\Lambda*\mathbf{u}$.
+Mnożenie przez $\mu$ daje $\Lambda=\mu*L$,
+a jej rozwinięcie jest ostatnim wzorem.
+\end{proof}
+
+\begin{przyklad}[Wartość funkcji von Mangoldta]
+Dla $n=18$ mamy
+$\sum_{d\mid18}\Lambda(d)=\log2+\log3+\log3=\log18$.
+Odwrócenie Möbiusa daje
+$\Lambda(18)=\log18-\log9-\log6+\log3=0$.
+Dla $n=8$ natomiast
+$\Lambda(8)=\log8-\log4=\log2$.
+\end{przyklad}
+
+\section{Skończone sumy i sploty}
+
+\begin{twierdzenie}[Zmiana kolejności w sumie splotowej]
+\label{tl:thm:summatory-convolution}
+Niech $f,g$ będą funkcjami arytmetycznymi
+i $x\in\mathbb R$, $x\ge1$.
+Zachodzą równości
+\[
+ \sum_{n\le x}(f*g)(n)
+ =\sum_{ab\le x}f(a)g(b)
+ =\sum_{a\le x}f(a)\sum_{b\le x/a}g(b),
+\]
+gdzie indeksy przebiegają po dodatnich liczbach
+całkowitych. W szczególności
+\[
+ \sum_{n\le x}(f*\mathbf{u})(n)
+ =\sum_{d\le x}f(d)\left\lfloor\frac xd\right\rfloor.
+\]
+\end{twierdzenie}
+\begin{proof}
+Rozwijając splot, otrzymujemy sumę po parach
+$(a,b)$ spełniających $ab=n\le x$.
+Każda para dodatnich liczb z $ab\le x$
+pojawia się dokładnie dla jednego $n$.
+Zatem możemy zamienić indeksację na sumę po tych parach.
+Dla ustalonego $a\le x$ warunek $ab\le x$
+jest równoważny $b\le x/a$, co daje ostatnią
+postać sumy podwójnej. Wszystkie sumy są skończone.
+Dla $g=\mathbf{u}$ wewnętrzna suma jest liczbą
+dodatnich liczb całkowitych nieprzekraczających $x/a$,
+czyli $\lfloor x/a\rfloor$.
+\end{proof}
+
+Na przykład, biorąc $f=\mathbf{u}$, otrzymujemy
+$\sum_{n\le x}\tau(n)=\sum_{d\le x}\lfloor x/d\rfloor$,
+a biorąc $f=\mu$, dostajemy
+$\sum_{d\le x}\mu(d)\lfloor x/d\rfloor=1$,
+gdy $x\ge1$, bo $\mu*\mathbf{u}=\varepsilon$.
+Te dokładne równości stanowią punkt wyjścia
+do elementarnych oszacowań funkcji sumujących,
+które przeprowadzimy w następnym rozdziale.
