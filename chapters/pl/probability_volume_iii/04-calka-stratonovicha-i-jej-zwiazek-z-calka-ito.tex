@@ -1,5 +1,11 @@
 \chapter{Całka Stratonovicha i jej związek z całką Itô}
 \label{ch:stratonovich}
+\providecommand{\atlasref}[2]{#2}
+Pracujemy na ustalonym horyzoncie $[0,T]$, $T>0$,
+w filtracji spełniającej warunki zwykłe. Wspólny
+$m$-wymiarowy proces Wienera $W$ jest procesem Wienera
+względem tej filtracji. Przypadek jednowymiarowy
+odpowiada $m=1$.
 
 \section{Dwie reguły sumowania, dwa rachunki}
 W klasycznym rachunku różniczkowym funkcja złożona
@@ -17,7 +23,7 @@ wybieramy na środku przedziału. Drugie dotyczy tego,
 konstrukcji użyjemy średniej arytmetycznej wartości
 procesu podcałkowego na obu końcach przedziału.
 Takie sumy są symetryczne, lecz w przeciwieństwie do
-sum Itô korzystają z przyszłej wartości integrandu.
+sum Itô korzystają z przyszłej wartości funkcji podcałkowej.
 Nie jest to strategia przewidywalna w rozumieniu
 rozdziału \ref{ch:ito-construction}.
 
@@ -35,10 +41,12 @@ Natomiast $S_\pi^{\mathrm L}\to\frac12(W_T^2-T)$
 w $L^2$. Zatem odpowiednia poprawka wynosi $T/2$.
 \emph{To nie wybór dowolnej estetycznej konwencji}:
 obydwa rachunki odpowiadają różnym konstrukcjom
-matematycznym i różnym sposobom aproksymowania hałasu.
+matematycznym i różnym sposobom aproksymowania szumu.
 \end{przyklad}
 
 \begin{center}
+\begin{minipage}{0.95\linewidth}
+\centering
 \begin{tikzpicture}[>=Latex,x=1.0cm,y=.85cm]
 \draw[->] (0,0)--(8.5,0) node[right] {$t$};
 \draw[->] (0,-.35)--(0,2.5) node[above] {$W_t$};
@@ -58,6 +66,7 @@ matematycznym i różnym sposobom aproksymowania hałasu.
  {Itô: lewy koniec\\Stratonovich: średnia końców};
 \end{tikzpicture}
 \par\smallskip\small Porównanie reguł próbkowania na tym samym odcinku trajektorii.
+\end{minipage}
 \end{center}
 
 \noindent Interaktywny wykres sum lewostronnych i symetrycznych:
@@ -65,89 +74,121 @@ matematycznym i różnym sposobom aproksymowania hałasu.
 
 \section{Kowariacja i zbieżność sum symetrycznych}
 \begin{definicja}[Kowariacja ciągłych procesów Itô]
-Niech $H$ i $X$ będą ciągłymi procesami Itô,
-$H=H_0+\int_0^.\alpha_s\,\mathrm d\lambda_1(s)+
-\int_0^.\beta_s\,\dd W_s$ oraz
-$X=X_0+\int_0^.b_s\,\mathrm d\lambda_1(s)+
-\int_0^.\sigma_s\,\dd W_s$,
-z lokalnymi warunkami całkowalności jak w
-rozdziale \ref{ch:ito-formula}. Definiujemy
+Niech $H,X$ będą rzeczywistymi procesami Itô
+względem tego samego $m$-wymiarowego procesu Wienera:
 \[
-[H,X]_t:=\int_0^t\beta_s\sigma_s\,\mathrm d\lambda_1(s).
-\tag{4.1}\label{eq:HX-bracket}
+ \begin{aligned}
+ H_t&=H_0+\int_0^t\alpha_s\,\mathrm d\lambda_1(s)
+             +\sum_{k=1}^m\int_0^t\beta_s^k\,\dd W_s^k,\\
+ X_t&=X_0+\int_0^tb_s\,\mathrm d\lambda_1(s)
+             +\sum_{k=1}^m\int_0^t\sigma_s^k\,\dd W_s^k.
+ \end{aligned}
 \]
-Jest to dobrze określony ciągły proces skończonej
+Zakładamy warunki lokalnej całkowalności z rozdziału
+\ref{ch:ito-formula}: dryfy progresywnie mierzalne
+i całkowalne trajektoryjnie, a $\beta,\sigma$ przewidywalne
+o wartościach w $\R^m$ i skończonych energiach
+trajektorii. Kowariacja z poprzedniego rozdziału ma postać
+\[
+ [H,X]_t=\int_0^t\beta_s\cdot\sigma_s\,\mathrm d\lambda_1(s).
+ \tag{4.1}\label{eq:HX-bracket}
+\]
+Dla $m=1$ redukuje się to do iloczynu skalarnego
+$\beta_s\sigma_s$. Jest to ciągły proces skończonej
 wariacji, ponieważ
-$\int_0^T|\beta_s\sigma_s|\,\mathrm d\lambda_1(s)
-\le(\int_0^T\beta_s^2\,\mathrm d\lambda_1(s))^{1/2}
-(\int_0^T\sigma_s^2\,\mathrm d\lambda_1(s))^{1/2}<\infty$
+\[
+ \int_0^T|\beta_s\cdot\sigma_s|\,\mathrm d\lambda_1(s)
+ \le\left(\int_0^T\norm{\beta_s}^2\,\mathrm d\lambda_1(s)\right)^{1/2}
+ \left(\int_0^T\norm{\sigma_s}^2\,\mathrm d\lambda_1(s)\right)^{1/2}
+ <\infty
+\]
 prawie na pewno.
 \end{definicja}
 
+Wzór \eqref{eq:HX-bracket} nie zależy od wybranego
+rozkładu Itô: z dowodu twierdzenia~\ref{th:ito-multi}
+jest granicą ucp sum mieszanych przyrostów $H,X$.
+Części skończonej wariacji nie wnoszą wkładu, a
+kowariacje różnych współrzędnych Browna znikają na
+mocy lematu~\ref{lem:multi-orthogonality}. Dla sum
+uciętych w $t$ uwzględnienie ostatniego niepełnego
+przyrostu nie zmienia granicy ucp, dzięki ciągłości
+trajektorii.
+
 \begin{twierdzenie}[Zbieżność symetrycznych sum]
 \label{th:strat-sums}
-Niech $X,H$ będą ciągłymi procesami Itô, jak w
-poprzedniej definicji. Niech $\pi_n$ będą
-\emph{deterministycznymi} podziałami $[0,T]$
-o średnicy dążącej do zera. Dla $t\in[0,T]$
-niech
+Niech $X,H$ będą ciągłymi procesami Itô jak w poprzedniej
+definicji, a $\pi_n=\{0=t_0<\cdots<t_{N_n}=T\}$
+deterministycznymi podziałami o średnicy dążącej do zera.
+Dla $t\in[0,T]$ określamy
 \[
-S_t^{(n)}:=\frac12\sum_k
-(H_{t_k}+H_{t_{k+1}})
-\bigl(X_{t_{k+1}\wedge t}-X_{t_k\wedge t}\bigr)
-\ind{\{t_k<t\}},
+ S_t^{(n)}=\tfrac12\sum_{k=0}^{N_n-1}
+ (H_{t\wedge t_k}+H_{t\wedge t_{k+1}})
+ (X_{t\wedge t_{k+1}}-X_{t\wedge t_k}).
 \]
-przy czym w składniku przeciętym przez $t$
-zastępujemy $H_{t_{k+1}}$ wartością $H_t$.
 Wtedy
 \[
-S_t^{(n)}\ \xrightarrow[n\to\infty]{\mathrm{ucp}}
-\int_0^tH_s\,\dd X_s+\frac12[H,X]_t,
-\tag{4.2}\label{eq:strat-sum}
+ S_t^{(n)}\xrightarrow[n\to\infty]{\mathrm{ucp}}
+ \int_0^tH_s\,\dd X_s+\tfrac12[H,X]_t,
+ \tag{4.2}\label{eq:strat-sum}
 \]
-gdzie $\int_0^t H_s\,\dd X_s:=\int_0^t H_s b_s\,\mathrm d\lambda_1(s)+
-\int_0^t H_s\sigma_s\,\dd W_s$ oznacza całkę Itô.
+gdzie całka Itô względem $X$ oznacza
+\[
+ \int_0^t H_s\,\dd X_s:=
+ \int_0^tH_sb_s\,\mathrm d\lambda_1(s)
+ +\sum_{k=1}^m\int_0^tH_s\sigma_s^k\,\dd W_s^k .
+\]
 \end{twierdzenie}
 \begin{proof}
-Dla $t=T$ rozkładamy sumę na część lewostronną i
-część poprawkową:
+Na całym horyzoncie mamy dokładny rozkład
 \[
-S_T^{(n)}=\sum_kH_{t_k}\Delta_kX
-+\frac12\sum_k\Delta_kH\,\Delta_kX.
-\tag{4.3}\label{eq:strat-decomp}
+ S_t^{(n)}=\sum_k H_{t_k}\Delta_k^tX
+           +\tfrac12\sum_k\Delta_k^tH\,\Delta_k^tX,
+ \tag{4.3}\label{eq:strat-decomp}
 \]
-Dla składnika pierwszego definiujemy
-$H_s^{(n)}=H_{t_k}$ na $(t_k,t_{k+1}]$.
-Jest to proces przewidywalny. Z ciągłości $H$ mamy
-$\sup_s|H_s^{(n)}-H_s|\to0$ ścieżkowo. Część
-całki względem skończonej wariacji spełnia
-\[
-\left|\int_0^T(H_s^{(n)}-H_s)b_s\,\mathrm d\lambda_1(s)\right|
-\le\norm{H^{(n)}-H}_\infty\int_0^T|b_s|\,\mathrm d\lambda_1(s)
-\longrightarrow0
-\]
-prawie na pewno. Dla części stochastycznej
-lokalizujemy energię $\int_0^T\sigma_s^2\,\mathrm d\lambda_1(s)$
-i supremum $|H|$. Wtedy zbieżność zdominowana
-i izometria Itô zapewniają
-$\E|\int_0^T(H_s^{(n)}-H_s)\sigma_s\,\dd W_s|^2\to0$
-po zatrzymaniu. Usuwając lokalizację, otrzymujemy
-zbieżność w prawdopodobieństwie do $\int_0^TH_s\,\dd X_s$.
+gdzie $\Delta_k^tZ=Z_{t\wedge t_{k+1}}-Z_{t\wedge t_k}$.
+Dla $t<t_k$ składnik jest zerowy, a dla $t\ge t_k$
+$H_{t\wedge t_k}=H_{t_k}$.
 
-W drugim składniku \eqref{eq:strat-decomp} korzystamy
-z kowariacji. Z polaryzacji i lematu
-\ref{lem:ito-qv} zastosowanego do $H+X$ i $H-X$
-wynika ucp-zbieżność
-$\sum_{t_{k+1}\le t}\Delta_kH\Delta_kX\to[H,X]_t$.
-Połączenie obydwu granic daje \eqref{eq:strat-sum}
-w chwili końcowej. Dla uciętych sum wszystkie powyższe
-oszacowania zachodzą także w supremum po $t$, ponieważ
-całki stochastyczne kontroluje nierówność maksymalna
-Dooba, a sumy kwadratów przyrostów zbiegają ucp.
-Różnica spowodowana ostatnim, niepełnym odcinkiem
-jest zaniedbywalna wskutek ciągłości $H,X$ i
-ograniczoności odpowiednich sum w prawdopodobieństwie.
-Otrzymujemy zbieżność ucp na całym $[0,T]$.
+Definiujemy proces przewidywalny $H_s^{(n)}=H_{t_k}$
+na $(t_k,t_{k+1}]$ i $H_0^{(n)}=H_0$.
+Jego trajektoryjna norma supremum jest skończona,
+a $\norm{H^{(n)}-H}_\infty\to0$ prawie na pewno.
+Lemat~\ref{lem:rp3-03-pullout} zastosowany do każdej
+współrzędnej Wienera identyfikuje lewostronną sumę
+z $\int_0^t H_s^{(n)}\,\dd X_s$. W szczególności nie
+wymagamy, by $H_{t_k}$ miał skończony drugi moment.
+Błąd części dryfowej spełnia
+\[
+ \sup_{t\le T}
+ \left|\int_0^t(H_s^{(n)}-H_s)b_s\,\mathrm d\lambda_1(s)\right|
+ \le\norm{H^{(n)}-H}_\infty\int_0^T|b_s|\,\mathrm d\lambda_1(s)
+ \longrightarrow0
+\]
+prawie na pewno. Dla każdej współrzędnej stochastycznej
+energia różnicy całkowanych funkcji spełnia
+\[
+ \int_0^T|H_s^{(n)}-H_s|^2|\sigma_s^k|^2\,\mathrm d\lambda_1(s)
+ \le\norm{H^{(n)}-H}_\infty^2
+       \int_0^T|\sigma_s^k|^2\,\mathrm d\lambda_1(s)
+ \longrightarrow0
+\]
+prawie na pewno. Twierdzenie~\ref{thm:rp3-02-local-bracket-ucp}
+daje zbieżność ucp odpowiednich całek. Sumujemy skończoną
+liczbę współrzędnych, otrzymując zbieżność ucp
+pierwszego składnika w \eqref{eq:strat-decomp}.
+
+Dla drugiego składnika korzystamy z kowariacji z
+poprzedniego rozdziału: sumy po pełnych przedziałach
+zbiegają ucp do $[H,X]$ z polaryzacji kwadratów
+$H+X$ i $H-X$. Różnica sumy z ostatnim niepełnym
+przyrostem od sumy pełnych przyrostów jest jednostajnie
+ograniczona przez
+$\omega_H(|\pi_n|)\omega_X(|\pi_n|)$,
+gdzie $\omega_Z$ oznacza trajektoryjny moduł ciągłości.
+Iloczyn ten dąży do zera prawie na pewno.
+Zatem drugi składnik w \eqref{eq:strat-decomp}
+zbiega ucp do $\tfrac12[H,X]$, co dowodzi tezy.
 \end{proof}
 
 \begin{definicja}[Całka Stratonovicha]
@@ -179,14 +220,15 @@ całkę kanoniczną Marcusa). Nie będziemy ich utożsamiać.
 \begin{twierdzenie}[Reguła łańcuchowa Stratonovicha]
 \label{th:strat-chain}
 Niech $X$ będzie jednowymiarowym ciągłym procesem
-Itô. Dla każdej funkcji $F\in C^3(\R)$ zachodzi
+Itô względem rzeczywistego procesu Wienera. Dla każdej funkcji $F\in C^3(\R)$ zachodzi
 prawie na pewno, dla wszystkich $t\in[0,T]$,
 \[
 F(X_t)-F(X_0)=\int_0^t F'(X_s)\circ\dd X_s.
 \tag{4.5}\label{eq:strat-chain}
 \]
-Jeśli $F\in C^{1,3}([0,T]\times\R)$, a pochodna mieszana
-$F_{tx}$ istnieje i jest ciągła, to
+Jeśli $F\in C^{1,2}([0,T]\times\R)$ i
+$F_x\in C^{1,2}([0,T]\times\R)$ (w szczególności
+istnieje ciągła pochodna $F_{xt}$), to
 \[
 F(t,X_t)-F(0,X_0)
 =\int_0^tF_t(s,X_s)\,\mathrm d\lambda_1(s)
@@ -209,18 +251,66 @@ Po podstawieniu definicji \eqref{eq:strat-def}
 człony drugiego rzędu znoszą się i otrzymujemy
 \eqref{eq:strat-chain}. W przypadku funkcji zależnej
 od czasu stosujemy tę samą argumentację do
-$H_s=F_x(s,X_s)$: skończona wariacja składnika
-$\int_0^t F_{xt}(s,X_s)\,\mathrm d\lambda_1(s)$ nie wnosi kowariacji.
+$H_s=F_x(s,X_s)$. Jednowymiarowy wzór Itô dla $H$
+daje współczynnik stochastyczny $F_{xx}(s,X_s)\sigma_s$;
+dryf $F_{xt}+F_{xx}b_s+\tfrac12F_{xxx}\sigma_s^2$
+jest trajektoryjnie całkowalny przez założenia
+i ograniczenie pochodnych na losowym zwartym zakresie.
+Zatem kowariacja $[H,X]$ jest równa
+$\int_0^tF_{xx}(s,X_s)\sigma_s^2\,\mathrm d\lambda_1(s)$.
+Wstawiając ją do wzoru Itô dla $F$, otrzymujemy
+\eqref{eq:strat-chain-time}. Dla $m>1$ identyczny rachunek
+prowadzi do sumowania po współrzędnych; podamy go
+w wersji wielowymiarowej poniżej.
 \end{proof}
 
-\begin{zadanie}[Trzy elementarne całki]
-Obliczyć, bez pozostawiania symboli całek po prawej
-stronie, wyrażenia
+\begin{twierdzenie}[Wielowymiarowa reguła łańcuchowa]
+\label{thm:rp3-04-multi-chain}
+Niech $X$ będzie ciągłym $d$-wymiarowym procesem Itô
+względem $m$-wymiarowego $W$ i niech
+$F\in C^{1,2}([0,T]\times\R^d)$ oraz
+$F_{x_i}\in C^{1,2}([0,T]\times\R^d)$ dla $i=1,\ldots,d$.
+Wtedy
+\[
+ F(t,X_t)-F(0,X_0)
+ =\int_0^tF_t(s,X_s)\,\mathrm d\lambda_1(s)
+  +\sum_{i=1}^d\int_0^tF_{x_i}(s,X_s)\circ\dd X_s^i
+\]
+jednocześnie dla wszystkich $t$, prawie na pewno.
+W przypadku funkcji niezależnej od czasu wystarcza
+$F\in C^3(\R^d)$.
+\end{twierdzenie}
+\begin{proof}
+Oznaczmy $H^i_s=F_{x_i}(s,X_s)$. Wielowymiarowy
+wzór Itô daje dla każdego $H^i$ proces Itô z
+$k$-tym współczynnikiem dyfuzji
+$\sum_j F_{x_ix_j}(s,X_s)\sigma_s^{jk}$.
+Ciągły zakres trajektorii $X$ w skończonym horyzoncie
+zapewnia ograniczenie pochodnych na odpowiednim
+losowym zwartym obszarze, więc warunki lokalnej
+całkowalności są zachowane.
+Z \eqref{eq:HX-bracket} mamy
+\[
+ \sum_i[H^i,X^i]_t
+ =\int_0^t\sum_{i,j,k}
+ F_{x_ix_j}(s,X_s)\sigma_s^{jk}\sigma_s^{ik}
+ \,\mathrm d\lambda_1(s).
+\]
+Suma całek Itô $\int_0^t H_s^i\,\dd X_s^i$
+to dokładnie suma liniowego wyrazu dryfowego
+i stochastycznego we wzorze~\eqref{eq:ito-multi}.
+Po dodaniu połowy sumy powyższych kowariacji
+otrzymujemy dokładnie wyraz drugiego rzędu
+tego wzoru i po definicji Stratonovicha tezę.
+\end{proof}
+
+\begin{przyklad}[Trzy elementarne całki]
+Obliczymy w postaci jawnej wyrażenia
 $\int_0^TW_s\circ\dd W_s$,
 $\int_0^TW_s^2\circ\dd W_s$
 oraz $\int_0^Te^{W_s}\circ\dd W_s$.
 
-\emph{Rozwiązanie.} Z reguły łańcuchowej dla
+\emph{Obliczenia.} Z reguły łańcuchowej dla
 $F(x)=x^2/2$, $F(x)=x^3/3$ i $F(x)=e^x$
 (odpowiednio) otrzymujemy
 \[
@@ -233,10 +323,11 @@ $\int_0^T W_s\circ\dd W_s
 =\int_0^TW_s\,\dd W_s+T/2$.
 Dla drugiej różnica wynosi $\int_0^TW_s\,\mathrm d\lambda_1(s)$;
 nie jest zatem stałą deterministyczną.
-\end{zadanie}
+\end{przyklad}
 
 \begin{twierdzenie}[Iloczyn i całkowanie przez części]
-Dla dwóch ciągłych procesów Itô $X,Y$ zachodzi
+Dla dwóch rzeczywistych ciągłych procesów Itô $X,Y$
+względem wspólnego procesu Wienera (dowolnego wymiaru) zachodzi
 \[
 X_tY_t-X_0Y_0
 =\int_0^tX_s\circ\dd Y_s+
@@ -245,8 +336,9 @@ X_tY_t-X_0Y_0
 \]
 \end{twierdzenie}
 \begin{proof}
-Ze wzoru na iloczyn Itô (twierdzenie
-\ref{th:ito-product}) otrzymujemy
+Ze wzoru na iloczyn Itô otrzymujemy (dla $m=1$
+twierdzenie~\ref{th:ito-product}, dla ogólnego $m$
+twierdzenie~\ref{th:ito-multi} zastosowane do $F(x,y)=xy$)
 $\dd(XY)=X\,\dd Y+Y\,\dd X+\dd[X,Y]$.
 Z kolei \eqref{eq:strat-def} daje
 $\int_0^t X_s\circ\dd Y_s=\int_0^t X_s\,\dd Y_s+\frac12[X,Y]_t$
@@ -276,12 +368,21 @@ trajektorii ciągłego procesu o skończonej wariacji na $[0,T]$
 gdy średnica deterministycznego podziału dąży do zera.
 Z definicji wariacji kwadratowej ciągłego lokalnego
 martyngału wynika więc $[D]_t=0$ dla każdego $t$.
-Zatrzymajmy $D$ tak, aby $D^\tau$ i jego kwadrat były
-całkowalne. Proces $(D^\tau)^2-[D^\tau]$
-jest martyngałem, zatem
-$\E(D_{t\wedge\tau})^2=0$.
-Otrzymujemy $D_{t\wedge\tau}=0$ prawie na pewno.
-Usuwamy lokalizację i korzystamy z ciągłości trajektorii,
+Dla $n\ge1$ połóżmy $\tau_n=\inf\{s:|D_s|\ge n\}\wedge T$.
+Są to czasy zatrzymania; ponieważ $D_0=0$ i $D$
+ma ciągłe trajektorie, $D^{\tau_n}$ jest ograniczonym
+lokalnym martyngałem, więc prawdziwym martyngałem
+w $L^2$. Z twierdzenia
+\atlasref{P2-13::thm:general-bracket}{o wariacji kwadratowej}
+i zatrzymywaniu nawiasu mamy
+$[D^{\tau_n}]=[D]^{\tau_n}=0$, a kwadrat zatrzymanego
+martyngału jest martyngałem (z całkowalności i
+kwadratowego ograniczenia). Stąd
+$\E(D_{t\wedge\tau_n})^2=0$.
+Otrzymujemy $D_{t\wedge\tau_n}=0$ prawie na pewno
+dla każdej chwili; ciągłość daje równość jednoczesną.
+Ponieważ ostatecznie $\tau_n=T$ na każdej ograniczonej
+ciągłej trajektorii, usuwamy lokalizację,
 aby uzyskać $D\equiv0$, co dowodzi obu równości.
 \end{proof}
 
@@ -299,8 +400,9 @@ identyczne.
 
 \begin{twierdzenie}[Konwersja w jednym wymiarze]
 \label{th:ito-strat-conversion}
-Niech $b_S,\sigma\in C^2(\R)$ mają lokalnie ograniczone
-pochodne, a $X$ będzie ciągłym procesem Itô o
+Niech $b_S:\R\to\R$ będzie ciągła, $\sigma\in C^2(\R)$,
+a $X$ będzie ciągłym procesem Itô względem rzeczywistego
+procesu Wienera, o
 wartościach rzeczywistych, dla którego
 \[
 X_t=X_0+\int_0^tb_S(X_s)\,\mathrm d\lambda_1(s)
@@ -333,11 +435,15 @@ X_t=X_0+\int_0^t b_S(X_s)\,\mathrm d\lambda_1(s)
 Ostatni składnik ma skończoną wariację. Na mocy lematu \ref{lem:uniqueness-mart-fv}
 jednoznaczność rozkładu na ciągły lokalny martyngał
 i proces o skończonej wariacji daje
-$\int_0^.\widetilde\sigma_s\,\dd W_s
-=\int_0^.\sigma(X_s)\,\dd W_s$.
-Z izometrii po lokalizacji wnioskujemy
+jednocześnie dla wszystkich $t\in[0,T]$
+$\int_0^t\widetilde\sigma_s\,\dd W_s
+=\int_0^t\sigma(X_s)\,\dd W_s$.
+Różnica całek jest zerowa. Twierdzenie
+\ref{thm:rp3-02-local-bracket-ucp} daje
+$\int_0^T|\widetilde\sigma_s-\sigma(X_s)|^2\,\mathrm d\lambda_1(s)=0$
+prawie na pewno. Stąd z twierdzenia Tonellego
 $\widetilde\sigma_s=\sigma(X_s)$ dla
-$(\lambda_1\otimes\Prob)$-prawie wszystkich $(s,\omega)$.
+$(\lambda_1^B|_{[0,T]}\otimes\Prob)$-prawie wszystkich $(s,\omega)$.
 Teraz wzór Itô dla $\sigma(X)$ pokazuje, że jego
 współczynnik dyfuzji wynosi
 $\sigma'(X_s)\sigma(X_s)$; zatem
@@ -354,15 +460,15 @@ poprawkę. Lokalizacja pozwala kontrolować współczynniki
 bez zakładania ich globalnej ograniczoności.
 \end{proof}
 
-\begin{zadanie}[Geometryczny ruch Browna w obu konwencjach]
+\begin{przyklad}[Geometryczny ruch Browna w obu konwencjach]
 Niech $X_0=x_0>0$, $\mu\in\R$, $\gamma\in\R$.
-Pokazać, że proces
+Wykażemy, że proces
 $X_t=x_0\exp((\mu-\gamma^2/2)t+\gamma W_t)$
 rozwiązuje równanie Itô
 $\dd X_t=\mu X_t\,\dd t+\gamma X_t\,\dd W_t$
-i podać równoważne równanie Stratonovicha.
+i podamy równoważne równanie Stratonovicha.
 
-\emph{Rozwiązanie.} Stosujemy wzór Itô do
+\emph{Obliczenia.} Stosujemy wzór Itô do
 $F(t,w)=x_0\exp((\mu-\gamma^2/2)t+\gamma w)$.
 Ponieważ $F_t=(\mu-\gamma^2/2)F$,
 $F_w=\gamma F$ i $F_{ww}=\gamma^2F$, wynika stąd
@@ -376,7 +482,7 @@ Przy zerowym dryfie \emph{Stratonovicha}, czyli
 $\dd X_t=\gamma X_t\circ\dd W_t$, rozwiązaniem jest
 $x_0e^{\gamma W_t}$, nie
 $x_0e^{\gamma W_t-\gamma^2t/2}$.
-\end{zadanie}
+\end{przyklad}
 
 \begin{przyklad}[Szum addytywny]
 Jeśli $\sigma(x)\equiv\gamma$ jest stała, to
@@ -395,8 +501,8 @@ odpowiedniej zależności współczynnika dyfuzji od stanu.
 Niech $W=(W^1,\ldots,W^m)$ będzie $m$-wymiarowym
 ruchem Browna, $X$ ciągłym procesem Itô w $\R^d$,
 a $b_S:\R^d\to\R^d$ i
-$\sigma:\R^d\to\R^{d\times m}$ będą klasy $C^2$
-z lokalnie ograniczonymi pochodnymi.
+$\sigma:\R^d\to\R^{d\times m}$ będą, odpowiednio,
+ciągła i klasy $C^2$.
 Załóżmy, że $X$ spełnia w sensie całkowym
 \[
 \dd X_t^i=b_S^i(X_t)\,\dd t
@@ -411,6 +517,8 @@ b_I^i(x)=b_S^i(x)+\frac12\sum_{j=1}^d
 \sigma_{jk}(x).
 \tag{4.10}\label{eq:strat-multi-correction}
 \]
+Odwrotnie, każde rozwiązanie tego równania Itô spełnia
+równanie Stratonovicha z wyjściowym dryfem $b_S$.
 \end{twierdzenie}
 \begin{proof}
 Podobnie jak w dowodzie jednowymiarowym, zaczynamy
@@ -418,9 +526,18 @@ od dowolnego rozkładu Itô procesu $X$ o macierzy
 dyfuzji $\widetilde\sigma$. Zapis całkowy równania
 Stratonovicha różni się od całki Itô z macierzą
 $\sigma(X)$ wyłącznie procesem o skończonej wariacji.
-Lemat \ref{lem:uniqueness-mart-fv}, a następnie izometria
-Itô, dają $\widetilde\sigma_s=\sigma(X_s)$ prawie
-wszędzie względem $\lambda_1^B|_{[0,T]}\otimes\Prob$.
+Lemat~\ref{lem:uniqueness-mart-fv} zastosowany do
+każdej współrzędnej identyfikuje oba martyngały.
+Z lematu~\ref{lem:multi-orthogonality} wariacja
+kwadratowa różnicy $i$-tej współrzędnej jest równa
+\[
+ \int_0^T\sum_{k=1}^m
+ |\widetilde\sigma_s^{ik}-\sigma_{ik}(X_s)|^2
+ \,\mathrm d\lambda_1(s)=0
+\]
+prawie na pewno. Stąd przez Tonellego
+$\widetilde\sigma_s=\sigma(X_s)$ produktowo prawie
+wszędzie.
 Dopiero teraz, dla ustalonego $i,k$, stosujemy
 wielowymiarowy wzór Itô do $H_t=\sigma_{ik}(X_t)$.
 Współczynnik przy $\dd W_t^\ell$ w jego części
@@ -429,10 +546,21 @@ $\sum_j\partial_{x_j}\sigma_{ik}(X_t)\sigma_{j\ell}(X_t)$.
 Zatem, z definicji kowariacji,
 $[\sigma_{ik}(X),W^k]_t=
 \int_0^t\sum_j\partial_{x_j}\sigma_{ik}(X_s)
-\sigma_{jk}(X_s)\,\mathrm d\lambda_1(s)$.
+\sigma_{jk}(X_s)\,\mathrm d\lambda_1(s)$;
+korzystamy tu z lematu~\ref{lem:multi-orthogonality},
+bo kowariacja z $W^k$ wybiera współczynnik przy $\dd W^k$.
 Sumujemy to po $k$ i dodajemy połowę kowariacji do
 całek Itô. To jest dokładnie różnica dryfów podana
 we wzorze \eqref{eq:strat-multi-correction}.
+Dla odwrotnej implikacji proces $X$ jest już procesem Itô
+o dyfuzji $\sigma(X)$, więc ten sam rachunek
+kowariacji nie wymaga identyfikowania rozkładu.
+Odejmujemy połowę sumy kowariacji od dryfu $b_I$,
+co daje wyjściowy dryf $b_S$. Wszystkie całki są
+lokalne: na każdej zwartej trajektorii $X$ współczynniki
+i pochodne potrzebne w rachunku są ograniczone,
+a współczynniki pierwotnego rozkładu mają
+skończoną energię i całkę modułu dryfu.
 \end{proof}
 
 \begin{przyklad}[Pole wektorowe na płaszczyźnie]
@@ -445,30 +573,32 @@ Równoważne równanie Itô to
 \[
 \dd X_t=-\frac12X_t\,\dd t+V(X_t)\,\dd W_t.
 \]
-Z reguły łańcuchowej Stratonovicha dla $\norm{x}^2$
+Z wielowymiarowej reguły łańcuchowej
+(twierdzenie~\ref{thm:rp3-04-multi-chain}) dla $\norm{x}^2$
 wynika $\dd\norm{X_t}^2=2X_t\cdot V(X_t)\circ\dd W_t=0$.
 Stąd $\norm{X_t}=\norm{X_0}$ dla wszystkich $t$:
-trajektoria porusza się po okręgu. W konwencji Itô
+dla $X_0\ne0$ trajektoria pozostaje na okręgu
+o promieniu $\norm{X_0}$, a dla $X_0=0$ jest stała. W konwencji Itô
 ten sam wynik wymaga poprawki od wariacji kwadratowej:
 $-\norm{X_t}^2\,\dd t+\norm{V(X_t)}^2\,\dd t=0$.
 To elementarny przykład geometrycznego znaczenia
 rachunku Stratonovicha.
 \end{przyklad}
 
-\section{Aproksymacje gładkimi trajektoriami: elementarny przypadek Wong--Zakaia}
-\begin{zadanie}[Dlaczego wygładzenie szumu prowadzi do Stratonovicha?]
+\section{Aproksymacja trajektoriami odcinkami liniowymi: przypadek Wong--Zakaia}
+\begin{przyklad}[Dlaczego wygładzenie szumu prowadzi do Stratonovicha?]
 Niech $W^{(n)}$ będzie liniową interpolacją
 trajektorii Wienera na deterministycznym podziale
 $\pi_n$ o średnicy dążącej do zera. Dla $x_0>0$
-i $\gamma\in\R$ rozwiązać klasyczne równanie
+i $\gamma\in\R$ rozwiążemy klasyczne równanie
 Riemanna--Stieltjesa
 \[
 X_t^{(n)}=x_0+\gamma\int_0^t
 X_s^{(n)}\,\dd W_s^{(n)}
 \]
-i znaleźć granicę jednostajną na $[0,T]$.
+i wyznaczymy granicę jednostajną na $[0,T]$.
 
-\emph{Rozwiązanie.} Każda trajektoria $W^{(n)}$
+\emph{Obliczenia.} Każda trajektoria $W^{(n)}$
 jest odcinkami liniowa, a więc ma skończoną wariację
 na $[0,T]$. Klasyczna reguła łańcuchowa daje
 $X_t^{(n)}=x_0\exp(\gamma W_t^{(n)})$.
@@ -482,13 +612,124 @@ wartości wszystkich interpolacji zapewnia
 \longrightarrow0\qquad\text{prawie na pewno}.
 \]
 Proces graniczny rozwiązuje
-$\dd X_t=\gamma X_t\circ\dd W_t$,
-a nie $\dd X_t=\gamma X_t\,\dd W_t$.
-Udowodniliśmy zatem elementarną wersję zjawiska
-Wong--Zakaia. Ogólne twierdzenie dla wielowymiarowych,
-nieliniowych układów wymaga dodatkowej teorii i
-nie wynika samo z tego przykładu.
-\end{zadanie}
+$\dd X_t=\gamma X_t\circ\dd W_t$.
+Jeśli $\gamma\ne0$ i $x_0>0$, nie rozwiązuje natomiast
+równania $\dd X_t=\gamma X_t\,\dd W_t$ z zerowym dryfem:
+ze wzoru Itô jego dryf wynosi
+$\frac12\gamma^2X_t$, który nie znika.
+Dla $\gamma=0$ obie konwencje są identyczne.
+Interpolacje zależą od prawego końca komórki,
+więc nie muszą być adaptowane; ich całki są
+trajektoryjnymi całkami Riemanna--Stieltjesa,
+a nie całkami Itô.
+\end{przyklad}
+
+\begin{twierdzenie}[Aproksymacja przez przepływ jednego pola wektorowego]
+\label{thm:rp3-04-wong-one-noise}
+Niech $V:\R^d\to\R^d$ będzie globalnie Lipschitzowskim
+polem klasy $C^2$, $x_0\in\R^d$ ustalonym punktem,
+a $W$ rzeczywistym standardowym procesem Wienera.
+Niech $W^n$ będzie odcinkami liniową interpolacją
+$W$ na deterministycznych podziałach o średnicy
+dążącej do zera. Wówczas klasyczne równania
+\[
+ X^n_t=x_0+\int_0^tV(X^n_s)\,\dd W^n_s
+\]
+mają jednoznaczne ciągłe rozwiązania dla każdej
+ciągłej trajektorii $W$, a $X^n$ zbiega jednostajnie
+na $[0,T]$ prawie na pewno do rozwiązania
+\[
+ X_t=x_0+\int_0^tV(X_s)\circ\dd W_s .
+\]
+W konwencji Itô proces graniczny spełnia
+\[
+ X_t=x_0+\int_0^tV(X_s)\,\dd W_s
+           +\tfrac12\int_0^t DV(X_s)V(X_s)\,
+                            \mathrm d\lambda_1(s).
+\]
+\end{twierdzenie}
+\begin{proof}
+Na całej prostej czasu parametru istnieje jednoznaczne
+rozwiązanie deterministyczne
+$\varphi'(u)=V(\varphi(u))$, $\varphi(0)=x_0$,
+z globalnego twierdzenia o istnieniu i jednoznaczności
+dla pól Lipschitza
+(\atlasref{RRZ-06::rrz:cor:picard-global}{wniosek z twierdzenia Picarda--Lindelöfa}).
+Ponieważ $V\in C^2$, rozwiązanie jest co najmniej
+klasy $C^2$ i $\varphi''(u)=DV(\varphi(u))V(\varphi(u))$.
+Dla każdej ustalonej interpolacji definiujemy
+$X^n_t=\varphi(W^n_t)$. Na wnętrzu każdej komórki
+$W^n$ jest funkcją afiniczną, a klasyczna reguła
+łańcuchowa daje
+$(X^n)'_t=V(X^n_t)(W^n)'_t$.
+Trajektoria $X^n$ jest ciągła także w węzłach.
+Po całkowaniu na wszystkich kolejnych komórkach
+dostajemy dokładnie równanie Riemanna--Stieltjesa.
+Odwrotnie, każde ciągłe rozwiązanie równania
+Riemanna--Stieltjesa jest na wnętrzu komórki
+rozwiązaniem klasycznego równania różniczkowego,
+ponieważ całkownik ma tam stałą pochodną,
+a funkcja podcałkowa jest ciągła.
+Jednoznaczność na każdej komórce wynika z twierdzenia
+Picarda--Lindelöfa dla pola $V$ pomnożonego przez
+stałą pochodną $(W^n)'$; sklejenie w węzłach zachowuje
+jednoznaczność na całym przedziale.
+
+Z jednostajnej ciągłości trajektorii $W$ wynika
+$\norm{W^n-W}_\infty\to0$ prawie na pewno. Wszystkie
+wartości $W^n$ i $W$ leżą w losowym zwartym przedziale
+$[-\norm W_\infty,\norm W_\infty]$ (interpolacja
+nie wychodzi poza zakres wartości w węzłach).
+Funkcja $\varphi$ jest na nim jednostajnie ciągła,
+więc $\norm{\varphi(W^n)-\varphi(W)}_\infty\to0$.
+Granica $X_t=\varphi(W_t)$ jest ciągłym adaptowanym
+procesem.
+
+Stosujemy jednowymiarowy wzór Itô do każdej
+współrzędnej deterministycznego odwzorowania $\varphi$
+i procesu $W$. Mamy
+$\varphi'(W_t)=V(X_t)$ i
+$\varphi''(W_t)=DV(X_t)V(X_t)$, więc otrzymujemy
+podane równanie Itô. W szczególności $X$ jest
+procesem Itô. Z twierdzenia o konwersji wielowymiarowej
+z $m=1$ wynika, że jego równanie Stratonovicha ma
+dryf zero oraz dyfuzję $V$. Całki istnieją lokalnie,
+gdyż $X$ ma ciągłą trajektorię o zwartym zakresie.
+\end{proof}
+
+\begin{uwaga}
+Twierdzenie obejmuje nieliniowe pola w dowolnym wymiarze
+stanu, lecz tylko jedno rzeczywiste źródło szumu i brak
+niezależnego dryfu. Nie jest pełną wersją ogólnego
+twierdzenia Wong--Zakaia dla wielu pól wektorowych:
+w wielu wymiarach napędowych sama jednostajna
+zbieżność trajektorii nie kontroluje całek iterowanych.
+Nie wnioskujemy z powyższego przypadku o zbieżności
+dowolnych wielowymiarowych aproksymacji.
+\end{uwaga}
+
+\begin{przyklad}[Jednostajna zbieżność a pole pętli]
+Niech $w^n=(w_1^n,w_2^n):[0,1]\to\R^2$ wykona
+$n$ kolejnych identycznych, odcinkami liniowych obiegów
+brzegu kwadratu o boku $a_n=n^{-1/2}$.
+Każdy obieg zaczyna się w $(0,0)$ i przechodzi kolejno
+przez $(a_n,0)$, $(a_n,a_n)$, $(0,a_n)$, $(0,0)$,
+w jednakowych odstępach czasu $1/(4n)$.
+Wtedy w normie euklidesowej supremum
+$\norm{w^n}_\infty\le\sqrt2\,a_n\to0$. Jednak
+\[
+ \int_0^1 w_1^n(s)\,\dd w_2^n(s)=n a_n^2=1,
+\]
+ponieważ w jednym obiegu jedynie pionowy bok
+z $w_1^n=a_n$ daje niezerowy wkład, równy $a_n^2$.
+Dla granicznej trajektorii zerowej całka wynosi zero.
+Jest to zwykły deterministyczny kontrprzykład dla
+ciągłości iterowanej całki Riemanna--Stieltjesa
+w topologii jednostajnej, a nie stwierdzenie
+o błędnej aproksymacji konkretnego prawa Browna.
+Wyjaśnia on, dlaczego wiele niezależnych kierunków
+napędowych wymaga dodatkowej kontroli.
+\end{przyklad}
 
 \section{Co otrzymaliśmy i jaką teorię rozwiniemy dalej?}
 Całka Stratonovicha nie jest prostym przemianowaniem
