@@ -9,3 +9,11 @@ Aktywacja RP1-16–21 zachowuje identyczne bloby odebrane w raportach rozdziało
 - RP1-15: `5ff5034b1633cbf4efe7a2cb12e4aeffd7ba4c42` → `d5e8bf6b64481f6ea5e229518c02581f7f6766d3`, udowodnimy w rozdziale~\ref{ch:tail-events-series}.
 
 Każdy rozdział ma odrębny wcześniejszy odbiór; wstęp osobny. Zakres statystyki i procesów ciągłych pozostaje w tomach II–IV. Odbiór produkcyjny PDF/CI pozostaje do wykonania.
+
+## Delta składu po pierwszym CI
+
+Pierwszy przebieg 52475113935 wygenerował 269 stron, ale bramka odnotowała 3 przepełnione pola oraz powtórzony cel page.1. PDF nie został wydany.
+- RP1-07: podział długiej nierówności całkowej na trzy wiersze z zachowaniem wszystkich składników; `6cee52467041a949ffeca457020f37730c63843f` → `cbb20fa4693b850523602ec808a320b29bb0bd09`. Odbiór zmienionego fragmentu: M/DG-01/E3/S3/R3 bez zmiany matematyki.
+- RP1-09: przeniesienie identyczności dla reszty funkcji charakterystycznej do wzoru wydzielonego; `d03d48f70daea658df738c4d6dd8101068a18b45` → `c3b22b4b9acbb53b4cc8f2c2559cb32a31a470a2`. Odbiór zmienionego fragmentu: M/DG-01/E3/S3/R3 bez zmiany matematyki.
+- RP1-10: wydzielenie trójki definiującej przestrzeń probabilistyczną; `c8880ae5824fe7e53288df9a2675bb84afa6b528` → `eca85f95bdfbb5c44ff715cc52a9a05f1b193a9e`. Odbiór zmienionego fragmentu: M/DG-01/E3/S3/R3 bez zmiany matematyki.
+- W masterze wyłączono kotwiczenie strony tytułowej i przywrócono je po niej. 536/536 Reader i 419/419 fizycznych odsyłaczy nadal poprawne.
