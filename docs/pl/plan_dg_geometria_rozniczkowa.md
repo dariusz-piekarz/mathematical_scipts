@@ -77,3 +77,7 @@ Następnie: DG-01 — odczyty E3/DG-01 i S3/R3 z DK-01 domknięte merytorycznie 
 ## Wspólny S3/R3 z DK-01 DG-01, część 3/3 (29.12.2026)
 
 [Raport](../../sources/pl/dg_td_split_2026_12_16/dg01_03/DG-01-DK01-03.md): sekcje 8–10, R3 30/30, S3 30/30 lokalnie, 18 kontekstów dowodów, 5 przykładów, 3 TikZ i tekst ciągły; 102 lokalne doprecyzowania. Blob `8903ab26a5e4b474c284344ea41f1a7b850bcde7`; 59 etykiet, 13 TikZ, 37 proof, 15 przykładów i 88 wystąpień odsyłaczy zachowane, sekcje 1–7 identyczne, 9 zależności zgodnych. Pełny odczyt DK-01: 10/10 sekcji, 83/83 jednostki i 3/3 modele na obu osiach, 37 dowodów, 15 przykładów, 13 TikZ. Merytorycznie zakończony S3/R3, bez powtarzania E3/DG-01; formalny i techniczny odbiór oraz aktywacja otwarte. Następnie uzgodniony techniczny odbiór DG-01 i DG-02 — rozliczenie właścicieli i zależności, potem odczyt naprawczy. Bez zmian w DG4/TD4.
+
+## Odczyt naprawczy DG-02 (29.12.2026)
+
+[Raport](../../sources/pl/dg_td_split_2026_12_16/dg01_03/DG-02-audyt-naprawczy.md): pełny rozdział, 4/4 sekcje, 20 jednostek pierwotnych, 31 po naprawach i migracji, 5 dowodów, 11 przykładów. Blob `81059bfeaa1588510bfc5521f9a12db1fe092bfa`. Zachowano wszystkie 15 pierwotnych etykiet i 6/6 TikZ, dodano 4 etykiety definicji, przeniesiono 7 etykiet z DG16 i DG04. Rozliczono normalną i zastosowania Grassmannianów względem LA25; aktywne źródła i DG4/TD4 bez zmian. Formalne bramki otwarte, bez CI/PDF i aktywacji. Następnie E3/DG-01 całego DG-02, potem S3/R3 z DK-01. Centralne usunięcie powtórzeń i routing po uzgodnieniu.

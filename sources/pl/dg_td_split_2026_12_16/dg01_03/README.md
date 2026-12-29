@@ -16,3 +16,7 @@ Rozdział DG-01 obejmuje przestrzenie styczne i kostyczne oraz różniczkowanie 
 Otwarte: DG-02 musi jeszcze uzgodnić materiał DG16 o wiązce normalnej (bez powielenia dowodu) i DG04 o Grassmannianach (właściciel liniowej teorii LA; zastosowania geometryczne w DG). Podstawy rozmaitości zespolonych pozostają tymczasowo przy DG-01, bez kopiowania do DG-17; granica zakresu do rozliczenia przed aktywacją. Rozliczenie wcześniejszych właścicieli, odsyłaczy i wszystkich audytów pozostaje otwarte: obecny rejestr wejściowy dla starych DG01/DG02 ma DG-01 pending, E0.
 
 Następny krok: naprawczy odczyt DG-01 sekcje 1–3 wraz z tekstem ciągłym, następnie pozostałe sekcje; DG-02 po scaleniu wymienionych materiałów. Brak CI/PDF, formalnych statusów i zmian aktywnego katalogu.
+
+## Aktualizacja DG-02 — 29.12.2026
+
+Odczyt naprawczy pełnego DG-02 zakończony: [raport](DG-02-audyt-naprawczy.md), blob `81059bfeaa1588510bfc5521f9a12db1fe092bfa`. Historyczna tabela powyżej dotyczy pierwotnego złożenia. 15/15 pierwotnych etykiet, wszystkie 6 TikZ zachowane. Dodano definicje operacji i zmigrowano rozszczepienie normalnej oraz dwa przykłady DG16, Gaussa, parabolę i zanurzenie wiązki z DG04/LA25. 26 etykiet, 5 dowodów, 11 przykładów. Następnie wspólny E3/DG-01, potem S3/R3 z DK-01. Migracja w aktywnym katalogu i usunięcie powtórzeń pozostają centralne.
