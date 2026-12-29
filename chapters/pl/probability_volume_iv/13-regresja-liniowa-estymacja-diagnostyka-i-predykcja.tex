@@ -1,5 +1,6 @@
 \chapter{Regresja liniowa: estymacja, diagnostyka i predykcja}
 \label{ch:linear-regression}
+\providecommand{\atlasref}[2]{#2}
 \paragraph{Powiązania i odsyłacze.} Metody predykcji i doboru złożoności rozwija rozdział~\ref{ch:model-selection}, a teorię testów~\ref{ch:parametric-tests}.
 
 
@@ -87,11 +88,72 @@ Ponadto $H^\top=H$ i $H^2=H$, zatem $H$ jest
 rzutem ortogonalnym na $\operatorname{im}X$.
 \end{proof}
 
+
+\begin{twierdzenie}[MNK przy niepełnym rzędzie i identyfikowalność]
+Niech $X\in\R^{n\times p}$ ma rząd $r\le\min(n,p)$,
+niekoniecznie $p$. Dla każdego $y$ zbiór minimów
+$\|y-Xb\|^2$ ma postać $X^+y+\ker X$, gdzie $X^+$ jest
+pseudoodwrotnością Moore'a--Penrose'a. Dopasowanie
+$XX^+y$ jest jednoznaczne, a $X^+y$ jest jedynym minimum
+o najmniejszej normie euklidesowej.
+W modelu z błędami o średniej zero funkcja $c^{\mathsf T}\beta$
+jest identyfikowalna względem średniej $X\beta$ wtedy i tylko
+wtedy, gdy $c\in\operatorname{im}X^{\mathsf T}$.
+\end{twierdzenie}
+\begin{proof}
+Niech $X=U\Sigma V^{\mathsf T}$ będzie rozkładem SVD
+z ortogonalnymi $U,V$, a $s_1,\ldots,s_r>0$ niezerowymi
+wartościami osobliwymi. Dla $z=U^{\mathsf T}y$ i
+$w=V^{\mathsf T}b$ funkcja celu wynosi
+$\sum_{j=1}^r(z_j-s_jw_j)^2+\sum_{j=r+1}^n z_j^2$.
+Minimum uzyskujemy dokładnie dla $w_j=z_j/s_j$ ($j\le r$);
+pozostałe współrzędne $w_j$ są dowolne. Najmniejsza norma
+jest przy ich wyzerowaniu, co z definicji SVD daje
+$X^+y=V\Sigma^+U^{\mathsf T}y$ (odwracamy dodatnie wartości
+osobliwe i pozostawiamy zera, transponując rozmiar macierzy).
+Wektory swobodnych współrzędnych odpowiadają dokładnie
+$\ker X$. Stąd w obrazie $X$ otrzymujemy ten sam wektor
+dla każdego minimum.
+Jeśli $X\beta=X\beta'$, to $\beta'-\beta\in\ker X$.
+Wartość $c^{\mathsf T}\beta$ jest stała na każdym takim
+zbiorze wtedy i tylko wtedy, gdy $c$ jest prostopadły
+do $\ker X$, czyli należy do $\operatorname{im}X^{\mathsf T}$.
+W tym przypadku $c=X^{\mathsf T}a$ dla pewnego $a\in\R^n$,
+a $a^{\mathsf T}Y$ jest nieobciążonym estymatorem
+$c^{\mathsf T}\beta$ z $\E Y=X\beta$.
+\end{proof}
+
+\begin{twierdzenie}[Regresja częściowa Frische'a--Waugha--Lovella]
+\label{thm:rp4-13-fwl}
+Niech $X=[X_1\ X_2]$ ma pełny rząd kolumnowy, a
+$M_1=I_n-X_1(X_1^{\mathsf T}X_1)^{-1}X_1^{\mathsf T}$.
+Współczynnik drugiego bloku w regresji $Y$ na $X$ wynosi
+\[
+ \widehat\beta_2=(X_2^{\mathsf T}M_1X_2)^{-1}X_2^{\mathsf T}M_1Y.
+\]
+Jest to wynik regresji MNK wektora $M_1Y$ na macierz $M_1X_2$,
+czyli po usunięciu rzutów na kolumny $X_1$.
+\end{twierdzenie}
+\begin{proof}
+Dla ustalonego $b_2$ minimalizujemy
+$\|Y-X_2b_2-X_1b_1\|^2$ względem $b_1$.
+Twierdzenie~\ref{thm:ols-formula} daje resztę
+$M_1(Y-X_2b_2)$. Pozostaje zatem minimalizacja
+$\|M_1Y-M_1X_2b_2\|^2$ względem $b_2$.
+Macierz $M_1X_2$ ma pełny rząd kolumnowy: jeśli
+$M_1X_2v=0$, to $X_2v\in\operatorname{im}X_1$,
+zatem $X_2v=X_1w$ dla pewnego $w$, a pełny rząd $[X_1\ X_2]$
+wymusza $v=w=0$. Stosujemy ponownie twierdzenie
+o MNK i korzystamy z $M_1^2=M_1=M_1^{\mathsf T}$.
+\end{proof}
+
 \begin{uwaga}[Dlaczego nie obliczamy odwrotności w programie?]
 Wzór teoretyczny zawiera $(X^\top X)^{-1}$, ale
-jawne wyznaczanie tej odwrotności jest niepotrzebne i
-bywa niestabilne numerycznie, ponieważ liczba uwarunkowania
-$X^\top X$ jest kwadratem liczby uwarunkowania $X$.
+jawne formowanie macierzy Grama i wyznaczanie jej odwrotności
+bywa niestabilne numerycznie. Istotnie, dla normy spektralnej,
+przy wartościach osobliwych $s_1\ge\cdots\ge s_p>0$,
+$\kappa_2(X)=s_1/s_p$ oraz
+$\kappa_2(X^\top X)=s_1^2/s_p^2=\kappa_2(X)^2$.
 W praktyce stosujemy rozkład QR lub SVD (rozkład według
 wartości osobliwych). W przykładzie programistycznym
 użyjemy \texttt{numpy.linalg.lstsq}. Analogicznie,
@@ -111,7 +173,7 @@ spełnia
 \]
 \end{twierdzenie}
 \begin{proof}
-Z tożsamości $\widehat\beta-\beta=A\varepsilon$ dla
+Z identyczności $\widehat\beta-\beta=A\varepsilon$ dla
 $A=(X^\top X)^{-1}X^\top$ wynika
 $\E\widehat\beta-\beta=A\E\varepsilon=0$.
 Ponadto $\Cov(A\varepsilon)=A(\sigma^2I_n)A^\top
@@ -119,14 +181,14 @@ Ponadto $\Cov(A\varepsilon)=A(\sigma^2I_n)A^\top
 $AA^\top=(X^\top X)^{-1}X^\top X(X^\top X)^{-1}$.
 \end{proof}
 
-\begin{twierdzenie}[Gauss--Markow: najlepszy liniowy nieobciążony]
+\begin{twierdzenie}[Twierdzenie Gaussa--Markowa o estymatorze liniowym nieobciążonym]
 \label{thm:gauss-markov}
 W założeniach twierdzenia~\ref{thm:ols-cov}, niech
 $\widetilde\beta=CY$ dla ustalonej macierzy
 $C\in\R^{p\times n}$ takiej, że $CX=I_p$.
 Wtedy różnica
 $\Cov(\widetilde\beta)-\Cov(\widehat\beta)$
-jest nieujemnie określona. Zatem MNK ma najmniejszą
+jest dodatnio półokreślona. Zatem MNK ma najmniejszą
 macierz kowariancji w porządku Loewnera \emph{w klasie
 liniowych nieobciążonych estymatorów}.
 Do twierdzenia nie jest potrzebna normalność błędów.
@@ -141,6 +203,10 @@ W konsekwencji
 $\Cov(CY)-\Cov(AY)=\sigma^2DD^\top$,
 a dla każdego $v\in\R^p$ zachodzi
 $v^\top DD^\top v=\|D^\top v\|_2^2\ge0$.
+Równość macierzy kowariancji zachodzi wtedy i tylko wtedy,
+gdy $DD^\top=0$, co po wzięciu śladu daje $\sum_{ij}D_{ij}^2=0$,
+czyli $D=0$ i $C=A$. Warunek $CX=I_p$ jest równoważny
+nieobciążoności dla wszystkich $\beta$, bo $\E CY=CX\beta$.
 \end{proof}
 
 \begin{uwaga}[Czego twierdzenie Gaussa--Markowa nie dowodzi?]
@@ -153,6 +219,46 @@ to klasyczna minimalność MNK nie wynika z twierdzenia;
 po właściwym opisaniu $\Omega$ można rozważyć ważone
 najmniejsze kwadraty.
 \end{uwaga}
+
+
+\begin{twierdzenie}[Uogólniona metoda najmniejszych kwadratów]
+\label{thm:rp4-13-gls}
+Niech $Y=X\beta+\varepsilon$, $X$ ma pełny rząd kolumnowy,
+$\E\varepsilon=0$ i $\Cov(\varepsilon)=\sigma^2\Omega$,
+gdzie $\Omega$ jest znaną symetryczną dodatnio określoną
+macierzą $n\times n$, a $\sigma^2>0$. Wtedy minimalizator
+$(Y-Xb)^{\mathsf T}\Omega^{-1}(Y-Xb)$ to
+\[
+ \widehat\beta_{\rm GLS}
+ =(X^{\mathsf T}\Omega^{-1}X)^{-1}X^{\mathsf T}\Omega^{-1}Y.
+\]
+Jest nieobciążony i ma kowariancję
+$\sigma^2(X^{\mathsf T}\Omega^{-1}X)^{-1}$.
+Ma najmniejszą macierz kowariancji wśród liniowych
+nieobciążonych estymatorów. Ponadto jeżeli $\varepsilon$
+ma rozkład normalny, to dokładne wnioski o rozkładach
+z normalnego MNK stosują się do przekształconego modelu.
+\end{twierdzenie}
+\begin{proof}
+Symetryczna dodatnio określona macierz $\Omega$ ma
+odwracalny symetryczny pierwiastek $\Omega^{1/2}$.
+Przekształcamy obserwacje i plan przez $\Omega^{-1/2}$:
+$Y_*=\Omega^{-1/2}Y$, $X_*=\Omega^{-1/2}X$,
+$\varepsilon_*=\Omega^{-1/2}\varepsilon$.
+Macierz $X_*$ zachowuje rząd, a
+$\E\varepsilon_*=0$ i $\Cov(\varepsilon_*)=\sigma^2I_n$.
+Ważona funkcja celu jest równa $\|Y_*-X_*b\|^2$.
+Zatem twierdzenie~\ref{thm:ols-formula} zastosowane do
+$X_*,Y_*$ daje wzór na estymator, zaś
+twierdzenie~\ref{thm:ols-cov} daje jego nieobciążoność i
+kowariancję. Każdy liniowy nieobciążony estymator $CY$
+można równoważnie zapisać jako $(C\Omega^{1/2})Y_*$;
+warunek nieobciążoności jest zachowany. Twierdzenie
+Gaussa--Markowa w przekształconym modelu daje optymalność.
+Jeśli $\varepsilon$ jest normalna, przekształcenie liniowe
+również ma rozkład normalny, więc dokładne rozkłady dla
+przekształconego planu i reszt są takie jak poniżej.
+\end{proof}
 
 \section{Reszty, wariancja i dokładne rozkłady w modelu normalnym}
 \begin{twierdzenie}[Rozkład współczynników i sumy kwadratów reszt]
@@ -183,7 +289,7 @@ $\mathrm{RSS}/\sigma^2=\sum_{j=1}^{n-p}Z_j^2$.
 Niezależność wynika z ortogonalności rzutów:
 $\Cov(H\varepsilon,(I_n-H)\varepsilon)=0$,
 a wspólna normalność oznacza niezależność wektorów.
-Estymator zależy jedynie od $HY$, zaś RSS jedynie od
+Estymator zależy jedynie od $HY$ (bo $X^\top H=X^\top$), zaś RSS jedynie od
 $(I_n-H)Y$. Wreszcie średnia rozkładu
 $\chi^2_{n-p}$ wynosi $n-p$.
 \end{proof}
@@ -208,7 +314,36 @@ $\sigma\sqrt{c^\top(X^\top X)^{-1}c}$ ma rozkład
 $\mathcal N(0,1)$; zgodnie z twierdzeniem
 \ref{thm:ols-gaussian} jest niezależny od
 $(n-p)s^2/\sigma^2\sim\chi^2_{n-p}$.
-Ich iloraz ma rozkład $t_{n-p}$.
+Iloraz standardowej normalnej licznika i pierwiastka
+z niezależnej zmiennej chi-kwadrat podzielonej przez $n-p$
+ma z definicji rozkład $t_{n-p}$. Odwrócenie nierówności
+$|T_c|\le t_{n-p,1-\alpha/2}$ daje podany poziom pokrycia.
+\end{proof}
+
+
+\begin{stwierdzenie}[Największa wiarygodność w normalnym modelu liniowym]
+Przy założeniach twierdzenia~\ref{thm:ols-gaussian}
+estymator największej wiarygodności wektora $\beta$ to MNK,
+a estymator wariancji to $\widehat\sigma^2_{\rm ML}=\mathrm{RSS}/n$,
+gdy $\mathrm{RSS}>0$. Jego średnia wynosi
+$(n-p)\sigma^2/n$, podczas gdy $s^2=\mathrm{RSS}/(n-p)$
+jest nieobciążony.
+\end{stwierdzenie}
+\begin{proof}
+Dla ustalonej obserwacji $y$, parametru $b$ i wariancji
+$v>0$ log-wiarygodność to
+$\ell(b,v)=-\frac n2\log(2\pi v)-\frac1{2v}\|y-Xb\|^2$.
+Dla każdego $v$ maksymalizuje ją jedyny minimalizator
+sumy kwadratów. Pozostaje funkcja
+$-\frac n2\log(2\pi v)-\mathrm{RSS}/(2v)$.
+Jej pochodna to $(\mathrm{RSS}-nv)/(2v^2)$, dodatnia
+dla $v<\mathrm{RSS}/n$, ujemna dla większego $v$.
+Jest zatem jedyne maksimum w $\mathrm{RSS}/n$.
+Dla $\mathrm{RSS}=0$ nie ma skończonego maksimum w $v>0$,
+bo log-wiarygodność dąży do nieskończoności przy $v\downarrow0$.
+W modelu $n>p$ zdarzenie to ma prawdopodobieństwo zero
+z rozkładu chi-kwadrat reszt. Obie wartości oczekiwane
+wynikają ze średniej $n-p$ rozkładu $\chi^2_{n-p}$.
 \end{proof}
 
 \begin{przyklad}[Dlaczego zmiana jednostek nie zmienia istotności?]
@@ -225,7 +360,7 @@ niezmieniona. Interpretując efekt, zawsze podajemy
 \begin{twierdzenie}[Przedział ufności i przedział predykcji]
 \label{thm:prediction-vs-mean}
 Przy założeniach twierdzenia~\ref{thm:ols-gaussian}
-ustalmy niezerowy wektor cech $x_0\in\R^p\setminus\{0\}$ i niech
+ustalmy $0<\alpha<1$ i niezerowy wektor cech $x_0\in\R^p\setminus\{0\}$ i niech
 $Y_0=x_0^\top\beta+\varepsilon_0$, gdzie
 $\varepsilon_0\sim\Normal(0,\sigma^2)$ jest niezależna
 od $Y$. Niech $h_0=x_0^\top(X^\top X)^{-1}x_0$.
@@ -250,8 +385,11 @@ składników $\varepsilon_0$ i
 $-x_0^\top(\widehat\beta-\beta)$, ma więc wariancję
 $\sigma^2(1+h_0)$ i rozkład normalny.
 Oba błędy są niezależne od $s^2$, bo $\varepsilon_0$
-jest niezależne od próby, a estymator i RSS są niezależne.
-Standaryzacja przez $s$ prowadzi do rozkładu t.
+jest niezależna od próby (a więc także od pary $(\widehat\beta,s^2)$),
+a estymator i RSS są niezależne. Standaryzacja przez odpowiednią
+teoretyczną wariancję i niezależną resztową sumę kwadratów
+daje rozkład $t_{n-p}$; odwrócenie nierówności pomiędzy
+kwantylami daje oba podane przedziały.
 \end{proof}
 
 \begin{uwaga}[Ekstrapolacja]
@@ -292,10 +430,43 @@ Ponieważ $\mathrm{RSS}_0-\mathrm{RSS}_1
 =\|(H_1-H_0)Y\|_2^2$, ich iloraz ma podany rozkład.
 \end{proof}
 
+
+\begin{wniosek}[Test liniowych ograniczeń współczynników i elipsoida ufności]
+W modelu normalnym niech $C\in\R^{r\times p}$ ma rząd
+$1\le r\le p$, a $d\in\R^r$ będzie ustalony.
+Pod hipotezą $C\beta=d$ zachodzi
+\[
+ \frac{(C\widehat\beta-d)^{\mathsf T}
+ [C(X^{\mathsf T}X)^{-1}C^{\mathsf T}]^{-1}
+ (C\widehat\beta-d)}{r s^2}\sim F_{r,n-p}.
+\]
+Dla $C=I_p$ odwrócenie testu daje jednoczesną elipsoidę
+ufności poziomu $1-\alpha$:
+\[
+ \{b\in\R^p:(\widehat\beta-b)^{\mathsf T}X^{\mathsf T}X
+ (\widehat\beta-b)\le p s^2F_{p,n-p,1-\alpha}\}.
+\]
+\end{wniosek}
+\begin{proof}
+Macierz $K=C(X^{\mathsf T}X)^{-1}C^{\mathsf T}$ jest
+dodatnio określona: dla niezerowego $v$ wektor $C^{\mathsf T}v$
+jest niezerowy, a $(X^{\mathsf T}X)^{-1}$ jest dodatnio określona.
+Pod hipotezą $C\beta=d$ wektor
+$\sigma^{-1}K^{-1/2}(C\widehat\beta-d)$ ma standardowy
+$r$-wymiarowy rozkład normalny z
+twierdzenia~\ref{thm:ols-gaussian}. Jest niezależny od $s^2$.
+Kwadrat normy ma rozkład $\chi^2_r$; dzielimy go przez $r$
+i przez niezależną zmienną $\mathrm{RSS}/(\sigma^2(n-p))$.
+Otrzymujemy rozkład Fishera--Snedecora $F_{r,n-p}$.
+Dla $C=I_p$ oraz $d=b$ odwrócenie nierówności testowej daje
+wskazany zbiór: przy $b=\beta$ zdarzenie jego przynależności
+ma prawdopodobieństwo dokładnie $1-\alpha$.
+\end{proof}
+
 \begin{przyklad}[Jednoczynnikowa ANOVA jako test F regresji]
 Niech $G_i\in\{1,\ldots,k\}$ oznacza grupę obserwacji
-i załóżmy, że w każdej grupie jest przynajmniej jedna
-jednostka. W modelu ograniczonym $V_0$ wszystkie grupy
+i załóżmy, że $2\le k<n$ oraz w każdej grupie jest
+przynajmniej jedna jednostka. W modelu ograniczonym $V_0$ wszystkie grupy
 mają wspólną średnią; w pełnym $V_1$ każda grupa ma
 osobną średnią. Wymiary tych przestrzeni wynoszą
 odpowiednio $1$ i $k$. Resztowe sumy kwadratów to
@@ -330,7 +501,7 @@ $r_i=e_i/(s\sqrt{1-h_{ii}})$.
 
 \begin{stwierdzenie}[Dlaczego obserwacje skrajne mogą mieć małe reszty?]
 W modelu $Y=X\beta+\varepsilon$ z
-$\Cov(\varepsilon)=\sigma^2I_n$ reszta $e=(I_n-H)Y$
+$\E\varepsilon=0$ i $\Cov(\varepsilon)=\sigma^2I_n$ reszta $e=(I_n-H)Y$
 spełnia $\E e=0$ i
 $\Cov(e)=\sigma^2(I_n-H)$.
 W szczególności $\Var(e_i)=\sigma^2(1-h_{ii})$,
@@ -341,8 +512,68 @@ Równość $(I_n-H)X=0$ zapewnia
 $e=(I_n-H)\varepsilon$. Korzystając z
 $(I_n-H)^2=I_n-H=(I_n-H)^\top$,
 otrzymujemy macierz kowariancji. Z własności rzutu
-$h_{ii}=e_i^\top He_i=\|He_i\|_2^2\in[0,1]$,
-a jego ślad jest równy rzędowi $p$.
+$h_{ii}=u_i^\top Hu_i=\|Hu_i\|_2^2\in[0,1]$, gdzie $u_i$
+jest $i$-tym wektorem standardowej bazy $\R^n$, nie resztą.
+Suma $\sum_i h_{ii}$ jest śladem rzutu, czyli sumą jego
+wartości własnych ($p$ jedynek i $n-p$ zer); wynosi $p$.
+\end{proof}
+
+
+\begin{twierdzenie}[Usunięcie obserwacji, reszta zewnętrzna i odległość Cooka]
+\label{thm:rp4-13-deletion}
+Niech plan $X$ ma pełny rząd kolumnowy, $n>p+1$,
+$A=X^{\mathsf T}X$, a $x_i^{\mathsf T}$ oznacza jego $i$-ty wiersz.
+Jeśli $h_{ii}<1$, to po usunięciu obserwacji $i$ plan
+wciąż ma pełny rząd oraz
+\[
+ \widehat\beta_{(-i)}=\widehat\beta-
+ \frac{A^{-1}x_i e_i}{1-h_{ii}},\quad
+ \mathrm{RSS}_{(-i)}=\mathrm{RSS}-\frac{e_i^2}{1-h_{ii}}.
+\]
+Odległość Cooka $D_i=\|X(\widehat\beta-\widehat\beta_{(-i)})\|^2/(ps^2)$
+(w przypadku $s>0$) wynosi $r_i^2 h_{ii}/[p(1-h_{ii})]$.
+W modelu normalnym reszta zewnętrznie studentyzowana
+$e_i/[s_{(-i)}\sqrt{1-h_{ii}}]$ ma rozkład $t_{n-p-1}$,
+gdzie $s_{(-i)}^2=\mathrm{RSS}_{(-i)}/(n-p-1)$.
+\end{twierdzenie}
+\begin{proof}
+Z $h_{ii}=x_i^{\mathsf T}A^{-1}x_i<1$ i nierówności
+Cauchy'ego--Schwarza dla iloczynu skalarnego z macierzą $A$
+dostajemy, dla $v\ne0$,
+$(x_i^{\mathsf T}v)^2\le h_{ii}v^{\mathsf T}Av$, zatem
+$v^{\mathsf T}(A-x_ix_i^{\mathsf T})v\ge
+(1-h_{ii})v^{\mathsf T}Av>0$.
+Plan po usunięciu zachowuje rząd.
+Równanie normalne brzmi
+$(A-x_ix_i^{\mathsf T})\widehat\beta_{(-i)}
+=X^{\mathsf T}Y-x_iY_i$, stąd
+$(A-x_ix_i^{\mathsf T})(\widehat\beta_{(-i)}-\widehat\beta)=-x_i e_i$.
+Ponieważ $(A-x_ix_i^{\mathsf T})A^{-1}x_i=(1-h_{ii})x_i$,
+pierwszy wzór wynika po podzieleniu przez $1-h_{ii}$.
+Niech $d=\widehat\beta_{(-i)}-\widehat\beta$; ortogonalność
+$e$ do kolumn $X$ daje sumę kwadratów dla pełnego planu
+w punkcie $\widehat\beta_{(-i)}$ równą $\mathrm{RSS}+d^{\mathsf T}Ad$.
+Reszta dla usuniętej obserwacji ma wartość
+$e_i-x_i^{\mathsf T}d=e_i/(1-h_{ii})$.
+Dla planu zmniejszonego odejmujemy jej kwadrat, otrzymując
+$\mathrm{RSS}_{(-i)}=\mathrm{RSS}+h_{ii}e_i^2/(1-h_{ii})^2
+-e_i^2/(1-h_{ii})^2$, co daje tezę.
+Wzór na Cooka wynika z
+$d^{\mathsf T}Ad=h_{ii}e_i^2/(1-h_{ii})^2$.
+
+W modelu normalnym niech $u_i$ oznacza $i$-ty wektor bazy
+standardowej; $a=(I_n-H)u_i/\sqrt{1-h_{ii}}$ jest
+jednostkowym wektorem w $\operatorname{im}(I_n-H)$.
+Mamy $a^{\mathsf T}\varepsilon=e_i/\sqrt{1-h_{ii}}$.
+Z udowodnionej identyczności sum kwadratów
+$\mathrm{RSS}_{(-i)}=\|(I_n-H)\varepsilon\|^2-(a^{\mathsf T}\varepsilon)^2$.
+W ortonormalnej bazie przestrzeni resztowej zaczynającej się
+od $a$ współrzędne $\varepsilon/\sigma$ są niezależnymi
+standardowo normalnymi. Pierwsza daje standaryzowaną resztę,
+a suma kwadratów pozostałych $n-p-1$ daje
+$\mathrm{RSS}_{(-i)}/\sigma^2\sim\chi^2_{n-p-1}$.
+Iloraz ma więc rozkład t-Studenta, a mianownik jest dodatni
+prawie na pewno.
 \end{proof}
 
 \paragraph{Pięć pytań diagnostycznych.}
@@ -369,9 +600,8 @@ zależności liniowej $\widehat\beta$ nie jest jednoznaczny.
 
 \begin{stwierdzenie}[Korekta odporna na heteroskedastyczność]
 \label{prop:hetero-ols}
-Jeśli $Y=X\beta+\varepsilon$, $\E\varepsilon=0$ oraz
-$\Cov(\varepsilon)=\Omega$ dla znanej nieujemnie
-określonej macierzy $\Omega$, to
+Jeśli $Y=X\beta+\varepsilon$, $X$ ma pełny rząd, $\E\varepsilon=0$ oraz
+$\Cov(\varepsilon)=\Omega$ dla dodatnio półokreślonej macierzy $\Omega$, to
 \[
  \Cov(\widehat\beta)=(X^\top X)^{-1}X^\top
  \Omega X(X^\top X)^{-1}.
@@ -387,16 +617,102 @@ Wciąż $\widehat\beta-\beta
 =(X^\top X)^{-1}X^\top\varepsilon$.
 Wzór na kowariancję liniowego przekształcenia daje tezę.
 Zastąpienie nieznanych elementów $\Omega$ oszacowaniami
-nie jest tożsamością skończonopróbkową i wymaga osobnej
+nie jest identycznością skończonopróbkową i wymaga osobnej
 analizy asymptotycznej.
+\end{proof}
+
+
+\begin{twierdzenie}[Zgodność HC3 przy regularnym planie deterministycznym]
+\label{thm:rp4-13-hc3}
+Niech $p$ będzie ustalone, $Y_{ni}=x_{ni}^{\mathsf T}\beta+\varepsilon_{ni}$
+dla $1\le i\le n$, z deterministycznymi $x_{ni}\in\R^p$,
+$\sup_{n,i}\|x_{ni}\|<\infty$, oraz niezależnymi w każdym
+wierszu schematu trójkątnego błędami o zerowych średnich,
+wariancjach $\sigma_{ni}^2$ i $\sup_{n,i}\E\varepsilon_{ni}^4<\infty$.
+Załóżmy zbieżności
+\[
+ Q_n=n^{-1}\sum_i x_{ni}x_{ni}^{\mathsf T}\to Q\succ0,\qquad
+ B_n=n^{-1}\sum_i\sigma_{ni}^2 x_{ni}x_{ni}^{\mathsf T}\to B\succeq0.
+\]
+Wtedy dla MNK i jego reszt $e_{ni}$ zachodzą
+\[
+ \sqrt n(\widehat\beta_n-\beta)\xrightarrow{d}\Normal_p(0,Q^{-1}BQ^{-1}),
+ \qquad \widehat B_n=n^{-1}\sum_i
+ \frac{e_{ni}^2}{(1-h_{nii})^2}x_{ni}x_{ni}^{\mathsf T}\xrightarrow{P} B.
+\]
+W szczególności $Q_n^{-1}\widehat B_n Q_n^{-1}$ jest
+zgodnym estymatorem granicznej macierzy kowariancji.
+\end{twierdzenie}
+\begin{proof}
+Dla dostatecznie dużego $n$ macierz $Q_n$ ma odwrotność
+o jednostajnie ograniczonej normie z dodatniej określoności $Q$.
+Mamy dokładnie
+$\sqrt n(\widehat\beta_n-\beta)=Q_n^{-1}n^{-1/2}\sum_i x_{ni}\varepsilon_{ni}$.
+Dla ustalonego $a\in\R^p$ składniki
+$a^{\mathsf T}x_{ni}\varepsilon_{ni}/\sqrt n$ mają zero średnie,
+a suma wariancji dąży do $a^{\mathsf T}Ba$.
+Jeżeli granica jest zerowa, suma dąży do zera w $L^2$.
+Jeśli dodatnia, warunek Lindeberga po podzieleniu przez
+odchylenie standardowe sumy wynika z
+\[
+ \sum_{i=1}^n\E[(a^{\mathsf T}x_{ni}\varepsilon_{ni}/\sqrt n)^4]
+ \le C_a/n\to0,
+\]
+bo dla $|z|>\delta>0$ mamy $z^2\le z^4/\delta^2$.
+Z centralnego twierdzenia granicznego Lindeberga
+(\atlasref{P1-11::ch:advancedlimits}{tom I}) dla każdej
+projekcji liniowej otrzymujemy zbieżność do odpowiedniej normalnej.
+Aby uzasadnić wniosek wektorowy, oznaczmy
+$W_n=n^{-1/2}\sum_i x_{ni}\varepsilon_{ni}$.
+Mamy $\E\|W_n\|^2=\operatorname{tr} B_n$, co jest ograniczone,
+więc prawa $W_n$ są ciasne z nierówności Markowa. Każdy
+podciąg ma słabo zbieżny podpodciąg; granica dowolnego takiego
+podpodciągu ma funkcję charakterystyczną
+$a\mapsto\exp(-a^{\mathsf T}Ba/2)$ na mocy zbieżności każdej
+projekcji. Jednoznaczność funkcji charakterystycznych,
+jak w dowodzie twierdzenia~\ref{thm:mom-clt}, wskazuje jedyną
+możliwą granicę $\Normal_p(0,B)$, także kiedy $B$ jest osobliwa.
+Zatem cały ciąg zbiega do tego rozkładu. Twierdzenie Slutsky'ego
+daje pierwszą granicę.
+
+Dla macierzy z prawdziwymi błędami
+$\widetilde B_n=n^{-1}\sum_i\varepsilon_{ni}^2 x_{ni}x_{ni}^{\mathsf T}$
+każdy element ma średnią odpowiedniego elementu $B_n$
+i wariancję $O(1/n)$ z niezależności, ograniczenia $x_{ni}$
+oraz czwartych momentów. Stąd $\widetilde B_n-B_n\to0$
+według prawdopodobieństwa. Niech
+$d_n=\widehat\beta_n-\beta=O_P(n^{-1/2})$.
+Z $e_{ni}=\varepsilon_{ni}-x_{ni}^{\mathsf T}d_n$ i
+$\|x_{ni}\|\le M$ mamy
+\[
+ n^{-1}\sum_i|e_{ni}^2-\varepsilon_{ni}^2|
+ \le 2M\|d_n\|n^{-1}\sum_i|\varepsilon_{ni}|
+      +M^2\|d_n\|^2=o_P(1).
+\]
+Średnia modułów błędów jest $O_P(1)$ z jednostajnego ograniczenia
+pierwszych momentów i nierówności Markowa. Mnożenie
+przez $x_{ni}x_{ni}^{\mathsf T}$, o normie najwyżej $M^2$,
+zachowuje zbieżność. Wreszcie
+$h_{nii}=x_{ni}^{\mathsf T}Q_n^{-1}x_{ni}/n\le C/n$,
+więc $\sup_i|(1-h_{nii})^{-2}-1|\to0$.
+Ponieważ $n^{-1}\sum_i e_{ni}^2=O_P(1)$ (z powyższej
+nierówności i Markowa dla kwadratów błędów), korekta HC3
+zmienia sumę macierzy o $o_P(1)$. Stąd $\widehat B_n\to B$.
+Ostatnia teza wynika z ciągłości odwrotności i mnożenia.
 \end{proof}
 
 \begin{przyklad}[Pominięta zmienna i pozorna istotność]
 Niech prawdziwa zależność warunkowej średniej ma postać
 $\E(Y\mid x,z)=\beta_0+\beta_1x+\gamma z$.
 Jeżeli regresujemy $Y$ wyłącznie na $1$ i $x$,
-to średnia estymowanego nachylenia, przy ustalonych
-wektorach $x,z$ i błędach o średniej zero, wynosi
+to przy niestałym wektorze $x$, ustalonych wektorach $x,z$
+i błędach o średniej zero, używając twierdzenia~\ref{thm:rp4-13-fwl}
+z $X_1=\mathbf1$, otrzymujemy
+$\widehat b_1=\sum_i(x_i-\bar x)Y_i/\sum_i(x_i-\bar x)^2$.
+Po podstawieniu prawdziwej średniej, składnik $\beta_0$
+znika, bo suma odchyleń $x_i-\bar x$ jest zerowa;
+analogicznie można odjąć $\bar z$ w iloczynie z $z_i$.
+Średnia estymowanego nachylenia wynosi
 \[
  \E\widehat b_1=\beta_1+
  \gamma\frac{\sum_i(x_i-\bar x)(z_i-\bar z)}
@@ -432,12 +748,14 @@ assert rank == p
 residual = y - X @ beta
 rss = residual @ residual
 s2 = rss / (n-p)
-xtx_inv = np.linalg.solve(X.T @ X, np.eye(p))
+Q, R = np.linalg.qr(X, mode="reduced")
+R_inv = np.linalg.solve(R, np.eye(p))
+xtx_inv = R_inv @ R_inv.T
 se = np.sqrt(np.diag(s2 * xtx_inv))
 quant = student.ppf(0.975, n-p)
 ci_slope = (beta[1] - quant*se[1], beta[1] + quant*se[1])
 
-H_diag = np.sum((X @ xtx_inv) * X, axis=1)
+H_diag = np.sum(Q * Q, axis=1)
 standardized_residual = residual / np.sqrt(s2 * (1-H_diag))
 x0 = np.array([1.0, 9.0])
 mean_prediction = x0 @ beta
@@ -461,7 +779,9 @@ beta = X \ y  # stabilniejsze niz inv(X'X) * X'y
 r = y - X * beta
 n, p = size(X)
 s2 = sum(abs2, r) / (n - p)
-xtx_inverse = (X' * X) \ Matrix{Float64}(I, p, p)
+R = Matrix(qr(X).R)
+Rinv = R \ Matrix{Float64}(I, p, p)
+xtx_inverse = Rinv * Rinv'
 se = sqrt.(diag(s2 * xtx_inverse))
 println((beta=beta, se=se, rss=sum(abs2, r)))
 \end{lstlisting}
@@ -496,7 +816,7 @@ Dane binarne lub zliczenia & GLM z odpowiednią rodziną & Przedział wartości 
 \end{tabular}
 \end{center}
 
-\begin{zadanie}[Czy dwa modele mówią to samo?]
+\begin{przyklad}[Czy dwa modele mówią to samo?]
 W badaniu stwierdzono, że współczynnik temperatury jest
 istotny w regresji bez zmiennej opisującej wiek maszyny,
 a nieistotny po jej dodaniu. Czy to dowód, że temperatura
@@ -509,7 +829,7 @@ przedziałów ufności, rozkładu cech oraz celu analizy,
 a przy twierdzeniach przyczynowych także projektu badania.
 Sama zmiana przekroczenia progu $p=0{,}05$ nie dowodzi
 braku efektu.
-\end{zadanie}
+\end{przyklad}
 
 % ================================================================
 % ROZDZIAL 14 -- GLM
