@@ -1,0 +1,1014 @@
+\chapter{Metoda Milsteina i rzędy zbieżności silnej i słabej}
+\label{ch:milstein-convergence}
+\providecommand{\atlasref}[2]{#2}
+
+\section{Cel i założenia}
+
+W Twierdzeniu~\ref{th:em-rate} wykazaliśmy
+silny rząd $1/2$ metody Eulera--Maruyamy
+przy globalnym warunku Lipschitza.
+Teraz rozpiszemy kolejny wyraz rozwinięcia
+Itô--Taylora, udowodnimy silny rząd 1
+metody Milsteina i słaby rząd 1 obu metod
+przy odpowiedniej gładkości.
+Przy szumie wielowymiarowym uwzględnimy
+iterowane całki stochastyczne i wyjaśnimy,
+dlaczego nie zawsze dostateczna jest
+znajomość przyrostów procesu Wienera.
+
+Dla $d,m\ge1$, $T>0$, rozważamy
+\[
+ X_t=x+\int_0^t b(X_s)\,\mathrm d\lambda_1(s)
+             +\sum_{j=1}^m\int_0^t\sigma_j(X_s)\,\mathrm dW_s^j ,
+ \tag{22.1}\label{eq:rp3-22-sde}
+\]
+gdzie $x\in\R^d$, $W$ jest
+$m$-wymiarowym procesem Wienera
+względem zwykłej filtracji,
+$b,\sigma_j:\R^d\to\R^d$.
+Piszemy $C_b^r$ dla klasy funkcji
+$r$ razy ciągle różniczkowalnych,
+ograniczonych wraz ze wszystkimi
+pochodnymi do rzędu $r$.
+Do wyniku silnego wystarczy
+$b,\sigma_j\in C_b^2$.
+Wtedy globalne istnienie i jednoznaczność
+silnego rozwiązania wynikają z
+Twierdzenia~\ref{th:sde-global}.
+Normy wektorowe są euklidesowe,
+normy macierzy mogą być normami
+Hilberta--Schmidta; wszystkie stałe
+zależą od ustalonych wymiarów.
+Oznaczmy
+\[
+ Lf(x)=Df(x)b(x)+\tfrac12\sum_{i=1}^m
+              D^2f(x)[\sigma_i(x),\sigma_i(x)],
+ \qquad G_{ij}(x)=D\sigma_j(x)\sigma_i(x).
+\]
+Operator $L$ stosujemy również
+współrzędnie do funkcji wektorowych.
+W danych założeniach $Lb,L\sigma_j$
+są ograniczone, a $G_{ij}$ są
+ograniczone i globalnie Lipschitzowskie.
+
+\section{Iterowane całki Wienera}
+
+\begin{lemat}[Momenty iterowanych całek]
+\label{lem:rp3-22-iterated}
+Dla deterministycznych $t\ge0$, $h>0$
+oznaczmy
+\[
+ B_u^i=W_{t+u}^i-W_t^i,\qquad
+ I_{ij}(u)=\int_t^{t+u}(W_s^i-W_t^i)\,\mathrm dW_s^j,
+ \quad 0\le u\le h.
+\]
+Cały układ zależy od przyszłych
+przyrostów $W$ i jest niezależny
+od $\mathcal F_t$. Dla każdego $p\ge2$
+istnieją skończone stałe $C_p$ takie, że
+\[
+ \E\sup_{u\le h}|B_u^i|^p\le C_p h^{p/2},
+ \qquad
+ \E\sup_{u\le h}|I_{ij}(u)|^p\le C_p h^p.
+ \tag{22.2}\label{eq:rp3-22-iterated-moments}
+\]
+Ponadto dla $I_{ij}=I_{ij}(h)$,
+$\Delta W^i=B_h^i$ mamy
+\begin{gather*}
+ \E I_{ij}=0,\qquad
+ \E(\Delta W^k I_{ij})=0,\qquad
+ \E(I_{ij}I_{kl})=\tfrac12 h^2\delta_{ik}\delta_{jl},\\
+ I_{ii}=\tfrac12((\Delta W^i)^2-h),
+ \qquad I_{ij}+I_{ji}=\Delta W^i\Delta W^j
+ \quad(i\ne j).
+\end{gather*}
+\end{lemat}
+\begin{proof}
+Przyszłe przyrosty mają prawo procesu
+Wienera i są niezależne od $\mathcal F_t$.
+Iterowane całki są granicami
+elementarnych sum z przyszłych przyrostów
+w normie $L^2$ supremum, więc można
+wybrać je jako mierzalne funkcjonały
+tych przyrostów, niezależne od $\mathcal F_t$.
+Nierówność BDG (Twierdzenie~\ref{thm:rp3-17-bdg})
+dla $B^i$ z nawiasem równym $u$
+daje pierwsze oszacowanie.
+Dla $I_{ij}$ nawias jest równy
+$\int_0^u |B_v^i|^2\,\mathrm d\lambda_1(v)$.
+Z BDG i poprzedniego oszacowania
+\[
+ \E\sup_{u\le h}|I_{ij}(u)|^p\le
+ C_p\E\left(\int_0^h|B_v^i|^2\,\mathrm d\lambda_1(v)\right)^{p/2}
+ \le C_p h^{p/2}\E\sup_{v\le h}|B_v^i|^p
+ \le C'_p h^p.
+\]
+Średnia $I_{ij}$ jest zerowa
+z własności martyngału.
+Mieszana izometria daje
+\[
+ \E(\Delta W^k I_{ij})
+ =\delta_{kj}\int_0^h\E B_u^i\,\mathrm d\lambda_1(u)=0,
+\]
+oraz
+\[
+ \E(I_{ij}I_{kl})
+ =\delta_{jl}\int_0^h\E(B_u^i B_u^k)\,\mathrm d\lambda_1(u)
+ =\delta_{jl}\delta_{ik}\tfrac12 h^2.
+\]
+Ostatnie dwie identyczności wynikają
+ze wzoru Itô dla $(B^i)^2$ i reguły
+iloczynu $B^iB^j$, gdzie dla $i\ne j$
+kowariacja jest zerowa.
+\end{proof}
+
+\section{Lokalne rozwinięcie Itô--Taylora}
+
+\begin{lemat}[Jednokrokowa reszta silna i średnia warunkowa]
+\label{lem:rp3-22-local-error}
+Niech $b,\sigma_j\in C_b^2$.
+Dla $0<h\le1$, $t+h\le T$
+zachodzi
+\[
+ X_{t+h}=X_t+b(X_t)h+
+ \sum_j\sigma_j(X_t)\Delta W^j+
+ \sum_{i,j}G_{ij}(X_t) I_{ij}+R_t(h),
+ \tag{22.3}\label{eq:rp3-22-taylor}
+\]
+gdzie dla reszty $R_t(u)$ z analogicznego
+wzoru na przedziale $[t,t+u]$,
+$0\le u\le h$, mamy niemal na pewno
+\[
+ \E[\sup_{0\le u\le h}\norm{R_t(u)}^2\mid\mathcal F_t]
+ \le C h^3,
+ \qquad
+ \norm{\E[R_t(h)\mid\mathcal F_t]}\le C h^2 .
+ \tag{22.4}\label{eq:rp3-22-local-est}
+\]
+Stała jest niezależna od $t,h,X_t$.
+\end{lemat}
+\begin{proof}
+Z ograniczoności współczynników
+i izometrii warunkowej mamy dla $0\le v\le h$
+\[
+ \E[\norm{X_{t+v}-X_t}^2\mid\mathcal F_t]
+ \le C(v^2+v)\le C'v .
+ \tag{22.5}\label{eq:rp3-22-increment}
+\]
+Izometria warunkowa wynika przez
+pomnożenie nierówności izometrii
+podcałkowej przez wskaźnik dowolnego
+zdarzenia z $\mathcal F_t$ (przedział
+całkowania zaczyna się w $t$).
+Podobnie warunkowa nierówność Dooba
+wynika przez zastosowanie Dooba do
+martyngału przyrostów pomnożonego
+przez taki wskaźnik.
+
+W części dryfu odkładamy resztę
+\[
+ R^b_t(u)=\int_t^{t+u}
+            (b(X_s)-b(X_t))\,\mathrm d\lambda_1(s).
+\]
+Cauchy--Schwarz i warunek Lipschitza
+wraz z \eqref{eq:rp3-22-increment}
+dają
+\[
+ \E[\sup_{u\le h}\norm{R^b_t(u)}^2\mid\mathcal F_t]
+ \le Ch\int_0^h v\,\mathrm d\lambda_1(v)\le C'h^3.
+\]
+Zastosowanie wzoru Itô do każdej
+współrzędnej $b$ daje
+\[
+ \E[b(X_{t+v})-b(X_t)\mid\mathcal F_t]
+ =\E\left[\int_t^{t+v} Lb(X_r)\,\mathrm d\lambda_1(r)
+                   \ \middle|\ \mathcal F_t\right],
+\]
+bo część stochastyczna jest całkowalnym
+martyngałem. Ograniczoność $Lb$
+daje normę $\le Cv$.
+Po scałkowaniu po $v\in[0,h]$
+otrzymujemy warunkową średnią
+$R_t^b(h)$ o normie $\le Ch^2$.
+
+W części dyfuzyjnej stosujemy Itô
+do $\sigma_j$:
+\begin{align*}
+ \sigma_j(X_s)-\sigma_j(X_t)
+ &=\int_t^s L\sigma_j(X_r)\,\mathrm d\lambda_1(r)\\
+ &\quad+\sum_i\int_t^s G_{ij}(X_r)\,\mathrm dW_r^i .
+\end{align*}
+Odejmujemy od prawej strony
+$\sum_iG_{ij}(X_t)(W_s^i-W_t^i)$.
+Pozostałą różnicę oznaczamy $H_j(s)$.
+Dryf wewnętrzny ma moduł $\le C(s-t)$.
+Dla stochastycznej części wewnętrznej
+warunkowa izometria i Lipschitzowskość
+$G_{ij}$ dają
+\[
+ \E[\norm{H_j(t+v)}^2\mid\mathcal F_t]
+ \le Cv^2+C\int_0^v
+       \E[\norm{X_{t+r}-X_t}^2\mid\mathcal F_t]
+                            \,\mathrm d\lambda_1(r)
+ \le C'v^2.
+\]
+Wstawiając do zewnętrznych całek
+w \eqref{eq:rp3-22-sde}, uzyskujemy
+wyrazy $\sigma_j(X_t)\Delta W^j$,
+$G_{ij}(X_t)I_{ij}$ oraz
+\[
+ R_t^\sigma(u)=\sum_j\int_t^{t+u}
+                             H_j(s)\,\mathrm dW_s^j .
+\]
+Izometria warunkowa i Doob dają
+$\E[\sup_{u\le h}\norm{R_t^\sigma(u)}^2
+\mid\mathcal F_t]\le C\int_0^h v^2\,\mathrm d\lambda_1(v)
+\le C'h^3$.
+Średnia warunkowa tej całki jest zero.
+Suma $R_t^b+R_t^\sigma$ daje dokładnie
+\eqref{eq:rp3-22-taylor} oraz
+\eqref{eq:rp3-22-local-est}.
+\end{proof}
+
+\section{Metoda Milsteina i oszacowanie silne}
+
+\begin{definicja}[Metoda Milsteina z iterowanymi całkami]
+\label{def:rp3-22-milstein}
+Dla $N\in\mathbb N$, $N\ge1$,
+$h=T/N\le1$, $t_k=kh$, kładziemy $Z_0=x$ oraz
+\[
+ Z_{k+1}= Z_k+b(Z_k)h+
+ \sum_j\sigma_j(Z_k)\Delta W_k^j+
+ \sum_{i,j}G_{ij}(Z_k) I_{ij,k},
+ \tag{22.6}\label{eq:rp3-22-milstein}
+\]
+gdzie $\Delta W_k^j=W_{t_{k+1}}^j-W_{t_k}^j$
+i $I_{ij,k}=\int_{t_k}^{t_{k+1}}
+(W_s^i-W_{t_k}^i)\,\mathrm dW_s^j$.
+Ciągły interpolant $Z(t)$ na
+$[t_k,t_{k+1}]$ otrzymujemy, zastępując
+$h$ przez $t-t_k$ i ograniczając
+przyrosty oraz iterowane całki do $t$.
+Zakładamy w tym rozdziale dokładne
+iterowane całki, nie dowolne
+ich numeryczne przybliżenia.
+\end{definicja}
+
+\begin{twierdzenie}[Silny rząd 1 metody Milsteina]
+\label{thm:rp3-22-strong}
+Niech $b,\sigma_j\in C_b^2$.
+Istnieje stała $C_T<\infty$ niezależna
+od $N$ taka, że
+\[
+ \E\max_{0\le k\le N}\norm{X_{t_k}-Z_k}^2\le C_T h^2,
+ \qquad
+ \E\sup_{0\le t\le T}\norm{X_t-Z(t)}^2\le C_T h^2 .
+ \tag{22.7}\label{eq:rp3-22-strong}
+\]
+W szczególności błąd w normie
+kwadratowej średniej ma rząd $O(h)$.
+\end{twierdzenie}
+\begin{proof}
+Oznaczmy $e_k=X_{t_k}-Z_k$ oraz
+$\delta b_k=b(X_{t_k})-b(Z_k)$,
+$\delta\sigma_{j,k}$ i $\delta G_{ij,k}$
+analogicznie. Z globalnego warunku
+Lipschitza wszystkie różnice norm
+tych współczynników są $\le C\norm{e_k}$.
+Odjęcie \eqref{eq:rp3-22-milstein}
+od \eqref{eq:rp3-22-taylor} daje
+\[
+ e_{k+1}= e_k+h\delta b_k+U_k+R_k,
+ \qquad
+ U_k=\sum_j\delta\sigma_{j,k}\Delta W_k^j+
+                       \sum_{i,j}\delta G_{ij,k}I_{ij,k},
+ \quad R_k=R_{t_k}(h).
+\]
+Warunkowo względem $\mathcal F_{t_k}$
+z Lematu~\ref{lem:rp3-22-iterated}
+i $h\le1$ mamy
+$\E[U_k\mid\mathcal F_{t_k}]=0$ oraz
+$\E[\norm{U_k}^2\mid\mathcal F_{t_k}]
+\le Ch\norm{e_k}^2$.
+Stąd
+\[
+ \E[\norm{e_k+h\delta b_k+U_k}^2\mid\mathcal F_{t_k}]
+ \le (1+Ch)\norm{e_k}^2.
+\]
+Dla reszty z Lematu~\ref{lem:rp3-22-local-error}
+mamy
+$\E[\norm{R_k}^2\mid\mathcal F_{t_k}]\le Ch^3$,
+$\norm{\E[R_k\mid\mathcal F_{t_k}]}\le Ch^2$.
+Iloczyny mieszane z $R_k$ są kontrolowane
+osobno. Część deterministyczna
+$e_k+h\delta b_k$ ma iloczyn
+z warunkową średnią reszty
+o module $\le Ch^2\norm{e_k}$.
+Dla $U_k$ warunkowy Cauchy--Schwarz
+daje ten sam rząd:
+$\sqrt{Ch\norm{e_k}^2}\sqrt{Ch^3}
+\le C'h^2\norm{e_k}$.
+Nierówność Younga
+$Ch^2\norm{e_k}\le Ch\norm{e_k}^2+C'h^3$
+daje w sumie
+\[
+ \E\norm{e_{k+1}}^2\le
+       (1+C h)\E\norm{e_k}^2+C'h^3 .
+\]
+Ponieważ $e_0=0$, iteracja prowadzi do
+$\E\norm{e_k}^2\le C'h^3\sum_{j=0}^{k-1}(1+Ch)^j
+\le C_T h^2$ (dla $C=0$ suma jest $k$).
+
+Aby kontrolować maksimum na siatce,
+odkładamy $r_k=\E[R_k\mid\mathcal F_{t_k}]$
+i piszemy
+\[
+ e_j=\sum_{k<j}h\delta b_k+\sum_{k<j}r_k+
+       \sum_{k<j}(U_k+R_k-r_k).
+\]
+Pierwsza suma ma oczekiwany kwadrat
+maksimum ograniczony przez
+$T\sum_{k<N}h\E\norm{\delta b_k}^2\le C_T h^2$.
+Druga suma ma supremum normy
+$\le NCh^2=CTh$.
+Trzecia suma jest dyskretnym martyngałem
+z ortogonalnymi w $L^2$ przyrostami:
+$U_k$ i $R_k-r_k$ są
+$\mathcal F_{t_{k+1}}$-mierzalne
+i mają warunkowe średnie zero.
+Ich kwadratowa średnia sumuje się
+z ograniczeniem przez
+$C\sum_{k<N}(h\E\norm{e_k}^2+h^3)
+\le C_T h^2$.
+Nierówność maksymalna Dooba
+dla tego martyngału daje pierwszą
+część \eqref{eq:rp3-22-strong}.
+
+Dla dowolnego $u\in[0,h]$ odjęcie
+wzorów ciągłych prowadzi do
+\[
+ X_{t_k+u}-Z(t_k+u)=e_k+u\delta b_k+
+ \sum_j\delta\sigma_{j,k}B_u^j+
+ \sum_{i,j}\delta G_{ij,k} I_{ij}(u)+R_{t_k}(u),
+\]
+gdzie przyrosty odnoszą się do
+przedziału zaczynającego się w $t_k$.
+Maksimum po wszystkich przedziałach
+pierwszych dwóch składników ma
+średni kwadrat $O(h^2)$
+z pierwszej części twierdzenia.
+Dla składnika z $B$ korzystamy
+z niezależności przyszłych przyrostów
+od $\mathcal F_{t_k}$, oszacowania
+Lematu~\ref{lem:rp3-22-iterated}
+i jawnej sumy:
+\[
+ \E\max_{k<N}\sup_{u\le h}
+      \norm{\textstyle\sum_j\delta\sigma_{j,k}B_u^j}^2
+ \le C\sum_{k<N}h\E\norm{e_k}^2\le C_T h^2 .
+\]
+Analogiczna suma dla wyrazów z $I_{ij}$
+jest ograniczona przez
+$C\sum_{k<N}h^2\E\norm{e_k}^2\le C_T h^3$.
+Dla reszt z \eqref{eq:rp3-22-local-est}
+sumowanie oczekiwanych supremów
+daje $CNh^3=CTh^2$.
+Wszystkie składniki są zatem
+kontrolowane i otrzymujemy drugą
+część \eqref{eq:rp3-22-strong}.
+\end{proof}
+
+\begin{wniosek}[Szum jednowymiarowy i przemienne pola dyfuzji]
+\label{cor:rp3-22-commuting}
+Dla $m=1$ metoda
+\eqref{eq:rp3-22-milstein} ma postać
+\[
+ Z_{k+1}=Z_k+b(Z_k)h+\sigma_1(Z_k)\Delta W_k+
+ \tfrac12 D\sigma_1(Z_k)\sigma_1(Z_k)
+                   ((\Delta W_k)^2-h).
+\]
+Dla $m>1$ wystarczy znać przyrosty
+$\Delta W_k^i$, jeżeli
+$D\sigma_j(x)\sigma_i(x)=D\sigma_i(x)\sigma_j(x)$
+dla wszystkich $i,j,x$. Wtedy suma
+iterowanych całek w kroku Milsteina
+jest równa
+\[
+ \tfrac12\sum_{i,j}G_{ij}(Z_k)
+             (\Delta W_k^i\Delta W_k^j-\delta_{ij}h).
+\]
+\end{wniosek}
+\begin{proof}
+Wstawiamy identyczności z
+Lematu~\ref{lem:rp3-22-iterated}.
+Przy $i=j$ mamy połowę kwadratu
+przyrostu pomniejszonego o $h$.
+Dla $i<j$ i $G_{ij}=G_{ji}$
+para składników ma sumę
+$G_{ij}(I_{ij}+I_{ji})
+ =G_{ij}\Delta W^i\Delta W^j$,
+co daje podaną symetryczną sumę.
+Przy założeniu przemienności obliczamy
+więc dokładnie ten sam krok
+Milsteina, a nie przybliżenie
+pomijające dowolne iterowane całki.
+\end{proof}
+
+\section{Pole Lévy'ego i nieprzemienne pola dyfuzji}
+
+\begin{twierdzenie}[Czego nie wyznaczają przyrosty końcowe]
+\label{thm:rp3-22-levy-area}
+Dla $i\ne j$ i przedziału długości $h$
+niech $\mathcal A_{ij}=I_{ij}-I_{ji}$.
+Wówczas
+\[
+ \E[\mathcal A_{ij}\mid\Delta W]=0,
+ \qquad \E\mathcal A_{ij}^2=h^2 .
+ \tag{22.8}\label{eq:rp3-22-levy-area}
+\]
+Jeżeli $G_{ij}$ i $G_{ji}$ nie są identyczne,
+to w kroku Milsteina występuje składnik
+$\tfrac12(G_{ij}-G_{ji})\mathcal A_{ij}$,
+który w ogólności nie jest funkcją
+samych przyrostów $\Delta W$.
+\end{twierdzenie}
+\begin{proof}
+Dla $t=0$ na $[0,h]$ warunkowy
+rozkład wektora wartości jednego
+współrzędnego procesu Wienera
+przy danej wartości końcowej
+jest gaussowski.
+Z niezależności scentralizowanych
+gaussowskich zmiennych o zerowej
+kowariacji otrzymujemy
+\[
+ \E[B_u^i\mid\Delta W]=\tfrac uh\Delta W^i.
+\]
+Istotnie $B_u^i-(u/h)B_h^i$
+ma zerową kowariację z $B_h^i$,
+a pozostałe współrzędne są niezależne.
+Dla $i\ne j$ procesy współrzędne
+warunkowo względem pełnego wektora
+$\Delta W$ są niezależne:
+każdą trajektorię rozkładamy w ten
+sam sposób na liniowy składnik
+końcowy i niezależny scentralizowany
+most Gaussa, a wektory z różnych
+współrzędnych są niezależne.
+Na dowolnym deterministycznym podziale
+$0=u_0<\ldots<u_n=h$ warunkowa
+wartość oczekiwana sumy
+\[
+ S=\sum_{l=0}^{n-1}B_{u_l}^i
+                          (B_{u_{l+1}}^j-B_{u_l}^j)
+\]
+jest więc
+$\Delta W^i\Delta W^j
+ \sum_l u_l(u_{l+1}-u_l)/h^2$.
+Sumy $S$ zbiegają w $L^2$ do $I_{ij}$
+przez izometrię całki Itô;
+warunkowe wartości oczekiwane
+są kontrakcją w $L^2$.
+Sumy deterministyczne zbiegają
+do $h^{-2}\int_0^h u\,\mathrm d\lambda_1(u)=1/2$,
+zatem
+$\E[I_{ij}\mid\Delta W]
+=\tfrac12\Delta W^i\Delta W^j$.
+To samo dotyczy $I_{ji}$.
+Różnica ma więc warunkową średnią zero.
+Z Lematu~\ref{lem:rp3-22-iterated}
+jej drugi moment to
+$h^2/2+h^2/2-2\cdot0=h^2$.
+Nie może być mierzalna względem
+samych przyrostów końcowych,
+gdyż wówczas byłaby równa zeru
+prawie na pewno.
+Rozkład pary wyrazów
+$G_{ij}I_{ij}+G_{ji}I_{ji}$ na
+połowę sumy współczynników razy
+$\Delta W^i\Delta W^j$ i
+połowę różnicy razy $\mathcal A_{ij}$
+kończy dowód.
+\end{proof}
+
+\begin{przyklad}[Ograniczenie dokładności metod używających tylko przyrostów]
+\label{ex:rp3-22-area-lower-bound}
+Rozważmy jawny układ
+$X_t^1=W_t^1$,
+$X_t^2=\int_0^t X_s^1\,\mathrm dW_s^2$,
+startujący w $(0,0)$.
+Ten przykład ma współczynniki
+nieograniczone, lecz globalnie
+Lipschitzowskie i rozwiązanie jawne.
+Dla siatki równomiernej jak poprzednio
+każda kwadratowo całkowalna aproksymacja
+$\widehat X_T^2$ mierzalna względem
+wszystkich dwuwymiarowych przyrostów
+końcowych $\Delta W_k$ spełnia
+\[
+ \E|X_T^2-\widehat X_T^2|^2\ge Th/4.
+ \tag{22.9}\label{eq:rp3-22-area-lower-bound}
+\]
+\end{przyklad}
+\begin{proof}
+Z addytywności całki
+\[
+ X_T^2=\sum_{k=0}^{N-1}
+            (W_{t_k}^1\Delta W_k^2+I_{12,k}).
+\]
+Niech $\mathcal H=\sigma(\Delta W_k:0\le k<N)$.
+Pierwsze wyrazy w sumie są
+$\mathcal H$-mierzalne, a z tożsamości
+$I_{12,k}=(\Delta W_k^1\Delta W_k^2+
+\mathcal A_{12,k})/2$ i niezależności
+przyszłych przyrostów na rozłącznych
+przedziałach wynika
+$\E[\mathcal A_{12,k}\mid\mathcal H]=0$.
+Istotnie warunkowanie względem
+wszystkich przyrostów jest równoznaczne
+dla tej zmiennej z warunkowaniem
+względem jej własnego przyrostu,
+co sprawdzamy na iloczynach
+zdarzeń z niezależnych przedziałów.
+Zatem
+\[
+ X_T^2-\E[X_T^2\mid\mathcal H]
+ =\tfrac12\sum_{k=0}^{N-1}\mathcal A_{12,k}.
+\]
+Zmienne pól z rozłącznych przedziałów
+są niezależne, o średniej zero,
+każda z wariancją $h^2$.
+Ortogonalna projekcja w $L^2$
+na przestrzeń zmiennych
+$\mathcal H$-mierzalnych ma
+najmniejszy błąd kwadratowy.
+Wobec tego
+$\E|X_T^2-\widehat X_T^2|^2
+\ge \tfrac14 Nh^2=Th/4$.
+W ogólności bez informacji
+o iterowanych całkach nie można
+więc oczekiwać silnego rzędu 1.
+\end{proof}
+
+\section{Słaba zbieżność a gładkość półgrupy}
+
+Silna zbieżność oznacza porównanie
+trajektorii napędzanych tym samym szumem.
+Słaba zbieżność rzędu $p$ oznacza
+oszacowanie
+$|\E f(Z_N)-\E f(X_T)|\le C_f h^p$
+dla odpowiednio zadanej klasy
+funkcji testowych $f$.
+Dla metody Milsteina i Lipschitzowskiej
+$f$ silny rząd 1 w szczególności
+daje słaby rząd co najmniej 1 w tej
+klasie. Udowodnimy teraz słaby rząd 1
+dla metody Eulera--Maruyamy przy
+gładkich współczynnikach i funkcjach
+testowych, bez utożsamiania go
+z jej silnym rzędem $1/2$.
+
+\begin{lemat}[Gładkość półgrupy dyfuzji]
+\label{lem:rp3-22-semigroup-smooth}
+Załóżmy $b,\sigma_j\in C_b^5$, a
+$X^x$ niech oznacza rozwiązanie
+\eqref{eq:rp3-22-sde} z deterministycznego
+stanu $x$. Dla półgrupy
+$P_t f(x)=\E f(X_t^x)$ i $f\in C_b^4(\R^d)$
+mamy $P_t f\in C_b^4(\R^d)$ i
+\[
+ \sup_{0\le t\le T}\norm{P_t f}_{C_b^4}
+ \le C_T\norm f_{C_b^4}.
+ \tag{22.10}\label{eq:rp3-22-semigroup-smooth}
+\]
+Norma po prawej jest sumą norm supremum
+funkcji i pochodnych do rzędu 4.
+\end{lemat}
+\begin{proof}
+Przedstawimy argument przez równania
+wariacyjne i uzasadnimy różniczkowanie
+względem stanu początkowego.
+
+Dla procesu $U$ o trajektoriach
+ciągłych oznaczmy
+$\norm{U}_{p,T}=(\E\sup_{t\le T}\norm{U_t}^p)^{1/p}$,
+$p\ge2$. Różnica równań dla $X^x,X^y$,
+warunek Lipschitza, nierówność
+Höldera dla całki zwykłej i BDG
+dla całek stochastycznych dają
+\[
+ \E\sup_{u\le t}\norm{X^x_u-X^y_u}^p
+ \le C_{p,T}\norm{x-y}^p+
+ C_{p,T}\int_0^t
+      \E\sup_{u\le s}\norm{X^x_u-X^y_u}^p
+                           \,\mathrm d\lambda_1(s).
+\]
+Tutaj dla całki stochastycznej
+korzystamy z
+$(\int_0^t v_s^2\,\mathrm d\lambda_1(s))^{p/2}
+\le t^{p/2-1}\int_0^t |v_s|^p\,\mathrm d\lambda_1(s)$,
+a dla całki zwykłej z analogicznego
+oszacowania z wykładnikiem 1.
+Z nierówności Gronwalla wynika
+$\norm{X^x-X^y}_{p,T}\le C_{p,T}\norm{x-y}$.
+
+Tę samą estymację stosujemy do
+liniowego równania wariacyjnego
+\[
+ U_t=u+\int_0^t(A_sU_s+F_s)\,\mathrm d\lambda_1(s)
+             +\sum_j\int_0^t(B_{j,s}U_s+H_{j,s})\,\mathrm dW_s^j ,
+\]
+gdzie przewidywalne $A,B_j$ są
+wspólnie ograniczone, a $u$ jest
+$\mathcal F_0$-mierzalne i należy do $L^p$.
+Jeśli przewidywalne $F,H_j$ spełniają
+\[
+ \int_0^T\E\left[\norm{F_s}^p+
+                \sum_j\norm{H_{j,s}}^p\right]\,\mathrm d\lambda_1(s)
+ <\infty,
+\]
+to otrzymujemy
+\[
+ \norm{U}_{p,T}^p\le C_{p,T}
+ \left(\E\norm u^p+
+    \int_0^T\E\left[\norm{F_s}^p+
+                     \sum_j\norm{H_{j,s}}^p\right]
+                        \,\mathrm d\lambda_1(s)\right).
+ \tag{22.11}\label{eq:rp3-22-linear-est}
+\]
+Istnienie i jednoznaczność takiego
+równania wynikają z iteracji Picarda:
+na dostatecznie krótkim przedziale
+oszacowanie różnicy dwóch iterat
+w normie $\norm\cdot_{p,T}$ ma
+współczynnik mniejszy od 1
+(z powodu czynników długości
+przedziału z obu całek).
+Sklejamy kolejno skończoną liczbę
+przedziałów do $T$. Całkowalność
+części niejednorodnych daje,
+że odwzorowanie Picarda działa
+w zupełnej przestrzeni adaptowanych
+ciągłych procesów z tą normą.
+Nierówność \eqref{eq:rp3-22-linear-est}
+otrzymuje się z powyższych oszacowań
+i Gronwalla. Można ją także stosować
+do błędu między dwoma rozwiązaniami,
+umieszczając różnicę współczynników
+razy jedno z rozwiązań w $F,H_j$.
+
+Dla indeksów $i_1,\ldots,i_r\in\{1,\ldots,d\}$
+z $1\le r\le4$, oznaczmy listę pozycji
+przez $I=(i_1,\ldots,i_r)$.
+Dla niepustej podlisty $J$ definiujemy
+proces wariacyjny $V_J^x$ rekurencyjnie.
+Wartość początkowa $V_{(i)}^x(0)=e_i$
+(wektor jednostkowy współrzędny), a
+$V_I^x(0)=0$ dla $r>1$.
+Jeżeli $c$ oznacza dowolną z funkcji
+$b,\sigma_1,\ldots,\sigma_m$, definiujemy
+\[
+ \mathcal T_I(c)_s=
+ \sum_{\pi\in\Pi_r}
+ D^{|\pi|}c(X_s^x)
+                [V_{I|B_1}^x(s),\ldots,V_{I|B_{|\pi|}}^x(s)] .
+ \tag{22.12}\label{eq:rp3-22-variations}
+\]
+Tu $\Pi_r$ jest skończonym zbiorem
+podziałów zbioru pozycji $\{1,\ldots,r\}$
+na niepuste bloki $B_1,\ldots,B_{|\pi|}$,
+a $I|B$ oznacza podlistę indeksów
+w pozycjach należących do $B$.
+Pochodne wieloliniowe są symetryczne,
+więc porządek bloków nie ma znaczenia.
+Równanie dla $V_I^x$ ma postać
+\[
+ V_I^x(t)=V_I^x(0)+
+ \int_0^t\mathcal T_I(b)_s\,\mathrm d\lambda_1(s)+
+ \sum_j\int_0^t\mathcal T_I(\sigma_j)_s\,\mathrm dW_s^j .
+\]
+Składnik z jednym blokiem w
+\eqref{eq:rp3-22-variations} to
+$Dc(X_s^x)V_I^x(s)$; wszystkie inne
+bloki mają mniej niż $r$ pozycji.
+Otrzymujemy zatem liniowe równanie
+z ograniczonymi współczynnikami.
+Indukcja względem $r$ i
+\eqref{eq:rp3-22-linear-est}
+dają istnienie i oszacowanie
+$\sup_x\norm{V_I^x}_{p,T}<\infty$
+dla każdego $p\ge2$: dla iloczynu
+czynników pochodzących z mniejszych
+bloków stosujemy Höldera
+z dostatecznie dużymi momentami
+już uzyskanymi w indukcji.
+
+Analogicznie indukcja daje
+$\norm{V_I^x-V_I^y}_{p,T}\le C_{I,p,T}\norm{x-y}$
+dla $r\le4$.
+W równaniu różnicy przenosimy
+$Dc(X^x)(V_I^x-V_I^y)$ do części
+liniowej. Pozostały składnik
+$[Dc(X^x)-Dc(X^y)]V_I^y$
+kontrolujemy przez
+$\norm{X^x-X^y}_{2p,T}\norm{V_I^y}_{2p,T}$
+i ograniczenie drugiej pochodnej $c$.
+Dla każdego z niższych iloczynów
+w \eqref{eq:rp3-22-variations}
+odejmujemy je przez teleskopowanie
+czynników. Różnica współczynnika
+$D^q c(X^x)-D^q c(X^y)$ jest
+Lipschitzowska dzięki ograniczeniu
+$D^{q+1}c$, $q\le r\le4$.
+Różnice niższych procesów $V_J$
+kontroluje hipoteza indukcyjna,
+a pozostałe czynniki mają jednostajnie
+ograniczone momenty. Stosując Höldera
+i \eqref{eq:rp3-22-linear-est}
+dostajemy deklarowaną kontrolę.
+
+Uzasadnimy teraz, że procesy $V_I$
+są rzeczywistymi pochodnymi
+w przestrzeni z normą $\norm\cdot_{p,T}$.
+Dla pierwszej pochodnej odejmujemy
+równania dla $X^{x+he_i},X^x$,
+dzielimy przez $h\ne0$ i
+stosujemy wzór całkowy wartości średniej:
+\[
+ \frac{c(X_s^{x+he_i})-c(X_s^x)}h
+ =\int_0^1 Dc(X_s^x+\theta(X_s^{x+he_i}-X_s^x))
+            \,\frac{X_s^{x+he_i}-X_s^x}{h}
+                     \,\mathrm d\lambda_1(\theta).
+\]
+Ilorazy mają jednostajnie ograniczone
+momenty wszystkich rzędów.
+Macierz w całce zbiega do
+$Dc(X_s^x)$ w normie $\norm\cdot_{p,T}$
+z Lipschitzowskości $Dc$ i stabilności
+$X$. Stosując
+\eqref{eq:rp3-22-linear-est}
+do różnicy ilorazu i $V_{(i)}^x$
+oraz Höldera dla iloczynu błędu
+macierzy z $V_{(i)}^x$
+otrzymujemy zbieżność ilorazu
+do $V_{(i)}^x$ w normie $\norm\cdot_{p,T}$.
+
+Załóżmy teraz istnienie i identyfikację
+pochodnych do rzędu $r<4$.
+W równaniu dla $V_I$ z $|I|=r$
+bierzemy iloraz różnicowy po $x$
+w kierunku kolejnego $e_i$.
+Jego część liniowa to
+$Dc(X^{x+he_i})$ działające na
+iloraz różnicowy $V_I$.
+W wyrazach niejednorodnych każdy
+iloraz różnicowy iloczynu
+rozpisujemy teleskopowo: jeden
+czynnik jest ilorazem różnicowym,
+pozostałe są oceniane w $x+he_i$
+lub $x$. Dla współczynnika $D^q c$
+stosujemy taką samą całkową
+formułę wartości średniej
+jak w przypadku $c$. Zbieżność
+do $D^{q+1}c(X^x)$ działającej
+na $V_{(i)}^x$ wynika z ograniczenia
+pochodnych do rzędu 5, ciągłości
+tych pochodnych oraz zbieżności
+pierwszego ilorazu w wysokich
+momentach. Ściślej, $X^{x+he_i}$
+zbiega jednostajnie w prawdopodobieństwie
+do $X^x$; ciągłość i ograniczoność
+pochodnej na trajektoryjnych zwartych
+otoczeniach dają zbieżność współczynnika
+w każdym skończonym $L^p$ supremum.
+Dla niższych bloków zbieżność
+ilorazów wynika z indukcji,
+a ich jednostajna kontrola momentów
+z Lipschitzowskiego oszacowania
+dla $V_J$. Hölder daje więc
+zbieżność wszystkich iloczynów
+w normach wymaganych w
+\eqref{eq:rp3-22-linear-est}.
+Składniki graniczne są dokładnie
+sumą po podziałach $r+1$ pozycji:
+różniczkując $D^q c$ dodajemy
+nowy blok jednoelementowy,
+a różniczkując $V_{I|B}$ dołączamy
+nową pozycję do bloku $B$.
+Każdy podział występuje dokładnie
+raz, zależnie od bloku nowej pozycji.
+Składnik z jednym blokiem pozostaje
+częścią liniową. Z
+\eqref{eq:rp3-22-linear-est}
+iloraz różnicowy zbiega zatem
+do $V_{(I,i)}^x$ w
+$\norm\cdot_{p,T}$. Indukcja jest
+zakończona.
+Lipschitzowska zależność $V_I^x$
+w tych normach daje ciągłość pochodnych,
+więc $x\mapsto X^x$ jest $C^4$
+jako odwzorowanie do przestrzeni
+procesów z normą $\norm\cdot_{p,T}$.
+
+Dla $f\in C_b^4$ analogiczny
+rachunek ilorazów różnicowych
+z regułą łańcuchową daje
+\[
+ \partial_I (P_t f)(x)=
+ \E\sum_{\pi\in\Pi_r}
+ D^{|\pi|}f(X_t^x)
+ [V_{I|B_1}^x(t),\ldots,V_{I|B_{|\pi|}}^x(t)] .
+\]
+Przejście przez oczekiwanie
+jest uzasadnione zbieżnością
+w $L^1$: ilorazy różnicowe
+pochodnych $f$ do rzędu 3
+mają postać całkową z ograniczoną
+następną pochodną; składniki
+z pochodną rzędu 4 są ciągłe
+i ograniczone, a procesy
+$V_J$ mają dostatecznie wysokie
+momenty. Zbieżność w prawdopodobieństwie
+z jednostajnym ograniczeniem
+tych współczynników i Hölder
+gwarantują zbieżność iloczynów
+w $L^1$. Ten sam argument
+z ciągłością $D^4 f$ dowodzi
+ciągłości pochodnych ostatniego
+rzędu. Sumowanie skończonej
+liczby podziałów i oszacowania
+momentów $V_J$ dają
+\eqref{eq:rp3-22-semigroup-smooth}.
+\end{proof}
+
+\section{Jednokrokowe oszacowanie słabe}
+
+\begin{lemat}[Błąd słaby jednego kroku]
+\label{lem:rp3-22-weak-local}
+Niech $b,\sigma_j\in C_b^2$,
+$v\in C_b^4(\R^d)$ i $0<h\le1$.
+Niech $Q_h^{\mathrm E}$ i $Q_h^{\mathrm M}$
+oznaczają operatory wartości
+oczekiwanej jednego kroku odpowiednio
+metody Eulera--Maruyamy i metody Milsteina,
+startując z deterministycznego $x$,
+z dokładnymi iterowanymi całkami.
+Wówczas dla $Q_h$ równego dowolnemu
+z tych operatorów
+\[
+ \norm{Q_h v-P_h v}_\infty\le
+                      C h^2\norm v_{C_b^4}.
+ \tag{22.13}\label{eq:rp3-22-weak-local}
+\]
+\end{lemat}
+\begin{proof}
+Ze wzoru Itô zastosowanego do $v$,
+a następnie do $Lv\in C_b^2$,
+\[
+ P_h v(x)=v(x)+hLv(x)+
+ \int_0^h\int_0^s P_r(L^2 v)(x)
+                    \,\mathrm d\lambda_1(r)\,\mathrm d\lambda_1(s).
+\]
+Wszystkie oczekiwania części
+stochastycznych znikają, bo
+podcałkowe są ograniczone.
+Ponieważ $\norm{L^2v}_\infty\le C\norm v_{C_b^4}$,
+ostatni składnik ma moduł
+$\le Ch^2\norm v_{C_b^4}$.
+
+Dla jednego kroku obu metod
+zapisujemy $Y=x+\xi$, gdzie
+\[
+ \xi=b(x)h+J+K,\qquad
+ J=\sum_j\sigma_j(x)\Delta W^j,
+ \qquad K=\sum_{i,j}G_{ij}(x)I_{ij}
+\]
+dla Milsteina, a $K=0$ dla Eulera--Maruyamy.
+Z Lematu~\ref{lem:rp3-22-iterated}
+$\norm J_{L^p}\le C_p h^{1/2}$ i
+$\norm K_{L^p}\le C_p h$ dla $p\ge2$,
+a wartości oczekiwane $J,K$ są
+zerowe; $\E(JK^{\mathsf T})=0$.
+Stąd
+$\E\xi=b(x)h$ oraz
+\[
+ \E(\xi\xi^{\mathsf T})=
+ h\sum_j\sigma_j(x)\sigma_j(x)^{\mathsf T}+O(h^2)
+\]
+jednostajnie w $x$ w normie macierzy.
+Trzecie mieszane momenty współrzędnych
+$J$ są zerowe, ponieważ $J$ jest
+scentrowanym wektorem gaussowskim.
+W rozwinięciu trzeciej potęgi
+każdej kombinacji współrzędnych
+$\xi$ wszystkie pozostałe składniki
+zawierają co najmniej jeden czynnik
+$bh+K$, o normie $L^3$ rzędu $h$;
+każdy z dwóch pozostałych ma normę
+$L^3$ rzędu co najwyżej $h^{1/2}$.
+Hölder daje $O(h^2)$
+dla wszystkich takich momentów.
+Ponadto $\E\norm\xi^4\le Ch^2$.
+Rozwijając $v(x+\xi)$ do rzędu 3
+wzdłuż odcinka od $x$ do $x+\xi$,
+otrzymujemy resztę ograniczoną przez
+$C\norm v_{C_b^4}\norm\xi^4$.
+Po wzięciu oczekiwania, korzystając
+z powyższych momentów, dostajemy
+\[
+ Q_h v(x)=v(x)+\nabla v(x)\cdot b(x)h
+          +\tfrac h2\sum_j D^2v(x)[\sigma_j(x),\sigma_j(x)]
+          +O(h^2\norm v_{C_b^4}).
+\]
+Środkowe wyrazy sumują się do $hLv(x)$.
+Porównanie z $P_hv$ daje oszacowanie.
+\end{proof}
+
+\begin{twierdzenie}[Słaby rząd 1 metod Eulera--Maruyamy i Milsteina]
+\label{thm:rp3-22-weak}
+Niech $b,\sigma_j\in C_b^5$ i
+$f\in C_b^4(\R^d)$.
+Dla dowolnej z obu metod,
+startującej z $x$ i używającej
+siatki $h=T/N\le1$,
+\[
+ |\E f(Z_N)-\E f(X_T)|\le
+ C_T\norm f_{C_b^4}\,h
+ \tag{22.14}\label{eq:rp3-22-weak}
+\]
+jednostajnie względem $x$.
+\end{twierdzenie}
+\begin{proof}
+Z Twierdzenia~\ref{th:sde-markov}
+$P_h^N=P_T$. Niezależność przyrostów
+procesu Wienera i iterowanych całek
+z rozłącznych przedziałów sprawia,
+że kroki schematu tworzą łańcuch
+Markowa z operatorem $Q_h$, więc
+$\E f(Z_N)=Q_h^N f(x)$.
+Oba operatory są kontrakcjami
+w normie supremum: są wartościami
+oczekiwanymi względem miar
+probabilistycznych.
+Teleskopując różnicę potęg (bez
+założenia przemienności operatorów)
+dostajemy
+\[
+ Q_h^N f-P_h^N f
+ =\sum_{k=0}^{N-1}Q_h^k(Q_h-P_h)P_h^{N-1-k}f .
+\]
+Dla każdego $k$ funkcja
+$v=P_{(N-1-k)h}f$ spełnia
+$\norm v_{C_b^4}\le C_T\norm f_{C_b^4}$
+na mocy Lematu~\ref{lem:rp3-22-semigroup-smooth}.
+Z Lematu~\ref{lem:rp3-22-weak-local}
+i kontrakcji $Q_h^k$ norma składnika
+sumy jest ograniczona przez
+$C_T h^2\norm f_{C_b^4}$.
+Sumujemy $N=T/h$ składników,
+otrzymując \eqref{eq:rp3-22-weak}.
+\end{proof}
+
+\begin{uwaga}
+Silny i słaby rząd mówią o różnych
+wielkościach błędu. Metoda
+Eulera--Maruyamy ma przy założeniach
+z Twierdzenia~\ref{th:em-rate}
+silny rząd $1/2$ i przy dodatkowej
+gładkości słaby rząd 1.
+Metoda Milsteina ma silny rząd 1
+z Twierdzenia~\ref{thm:rp3-22-strong}
+i, w powyższych założeniach,
+słaby rząd 1. Oszacowania rzędu
+stanowią gwarantowane górne
+ograniczenia błędu; w szczególnych
+równaniach metoda może być dokładna
+lub osiągać wyższy rząd.
+Jeżeli w wielowymiarowej metodzie
+Milsteina iterowane całki są
+aproksymowane, należy osobno
+kontrolować błąd tych aproksymacji.
+Przykład~\ref{ex:rp3-22-area-lower-bound}
+pokazuje, że nie wolno w ogólności
+zastąpić ich wyłącznie funkcjami
+końcowych przyrostów, zachowując
+gwarancję silnego rzędu 1.
+\end{uwaga}
+
+\section{Podsumowanie zakresu}
+
+Dowody rzędu silnego nie opierają się
+tylko na aproksymacji pojedynczego
+kroku: kluczowe są dwa różne
+oszacowania reszty, średniokwadratowe
+i warunkowej średniej, oraz
+kontrola sumy martyngałowych błędów.
+Dla rzędu słabego kontrolowaliśmy
+odrębnie lokalny błąd oczekiwań
+i gładkość funkcji przenoszonych
+przez półgrupę. W przypadku
+nieprzemiennych pól dyfuzji
+iterowana całka zachowuje
+informację nieobecną w samych
+końcowych przyrostach procesu
+Wienera.
