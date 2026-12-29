@@ -1,0 +1,1233 @@
+\chapter{Ogólne łańcuchy Markowa i teoria Harrisa}
+\label{ch:general-markov-harris}
+\providecommand{\atlasref}[2]{#2}
+
+\section{Jądro przejścia na ogólnej przestrzeni stanów}
+W tomie I badaliśmy łańcuchy Markowa o skończonych
+i przeliczalnych przestrzeniach stanów.
+W rozdziale o jądrach probabilistycznych
+(\atlasref{P1-16::ch:probability-kernels}{jądra i rozkłady warunkowe})
+zbudowaliśmy natomiast narzędzia potrzebne do konstrukcji
+łańcuchu, którego stan może należeć np. do $\R^d$.
+Poniżej rozpatrujemy czas dyskretny i standardową
+przestrzeń borelowską $(E,\mathcal E)$.
+Nie zastępujemy mierzalnych zbiorów stanami punktowymi:
+dla wielu jąder na $\R^d$ przejście do pojedynczego
+punktu ma zawsze prawdopodobieństwo zero.
+
+\begin{definicja}[Jądro Markowa i jego iteracje]
+Niech $P:E\times\mathcal E\to[0,1]$ będzie jądrem
+probabilistycznym, czyli $P(x,\cdot)$ jest miarą
+probabilistyczną dla każdego $x$, a $x\mapsto P(x,B)$
+jest mierzalne dla każdego $B\in\mathcal E$.
+Definiujemy $P^0(x,\cdot)=\delta_x$ oraz
+\[
+ P^{n+1}(x,B)=\int_E P^n(y,B)\,P(x,\mathrm dy).
+\]
+Dla nieujemnej mierzalnej lub ograniczonej mierzalnej
+rzeczywistej funkcji $f$ i miary probabilistycznej $\mu$
+piszemy
+\[
+ Pf(x)=\int_E f(y)\,P(x,\mathrm dy),\qquad
+ (\mu P)(B)=\int_E P(x,B)\,\mathrm d\mu(x).
+\]
+Gdy $f\ge0$, dopuszczamy wartości nieskończone.
+Dla funkcji ze znakiem stosujemy tę notację wtedy,
+gdy odnośne całki są dobrze określone.
+\end{definicja}
+
+\begin{twierdzenie}[Konstrukcja i mocna własność Markowa]
+\label{thm:rp2-18-strong-markov}
+Dla dowolnego jądra $P$ oraz prawa początkowego $\mu$
+istnieje jedyne prawo łańcucha na $E^{\N_0}$,
+które spełnia $X_0\sim\mu$ oraz
+\[
+ \E[f(X_{n+1})\mid\mathcal F_n]=Pf(X_n),
+ \qquad \mathcal F_n=\sigma(X_0,\ldots,X_n)
+\]
+dla ograniczonych mierzalnych $f$.
+Dla $m,n\ge0$ zachodzi
+$\E[f(X_{n+m})\mid\mathcal F_n]=P^mf(X_n)$
+i $X_n\sim\mu P^n$.
+Dla skończonego p.n. czasu zatrzymania $\tau$
+w naturalnej filtracji zachodzi mocna własność Markowa:
+\[
+ \E[f(X_{\tau+m})\mid\mathcal F_\tau]
+ =P^mf(X_\tau).
+\]
+Ponadto dla ograniczonej mierzalnej funkcji
+$g:E^{\N_0}\to\R$ całej przyszłej trajektorii
+\[
+ \E[g(X_\tau,X_{\tau+1},\ldots)\mid\mathcal F_\tau]
+ =G(X_\tau),\qquad
+ G(x)=\E_x g(X_0,X_1,\ldots).
+\]
+\end{twierdzenie}
+\begin{proof}
+Twierdzenie Ionescu--Tulcei z tomu I
+(\atlasref{P1-16::thm:rp1-16-ionescu-tulcea}{konstrukcja miary z jąder})
+z prawem początkowym $\mu$ i kolejnymi jądrami
+zależnymi jedynie od ostatniej współrzędnej
+daje miarę na iloczynie i jednoznaczność
+jej wartości na skończonych cylindrach.
+Własność warunkowa dla wskaźników zbiorów
+wynika z całkowania na cylindrach przeszłości.
+Rozszerzamy ją na ogólne $A\in\mathcal F_n$
+i ograniczone $f$ przez klasę monotoniczną.
+Iteracje przez własność wieży dają $P^m$.
+Mierzalność $P^mf$ wynika z lematu o całkowaniu
+jądra
+\atlasref{P1-16::lem:rp1-16-kernel-integral}{mierzalność całki względem jądra}
+i indukcji. Dla $A\in\mathcal F_\tau$
+rozkładamy po zdarzeniach $\{\tau=k\}$.
+Każde $A\cap\{\tau=k\}$ należy do $\mathcal F_k$.
+Stąd
+\[
+\begin{aligned}
+ \E[\chi_A f(X_{\tau+m})]
+ &=\sum_{k\ge0}\E[\chi_{A\cap\{\tau=k\}}f(X_{k+m})]\\
+ &=\sum_{k\ge0}\E[\chi_{A\cap\{\tau=k\}}P^m f(X_k)]
+ =\E[\chi_A P^mf(X_\tau)].
+\end{aligned}
+\]
+Sumy są bezwzględnie zbieżne dzięki ograniczoności $f$.
+To daje własność mocną. Dla cylindrycznego
+$g(x_0,\ldots,x_m)=\prod_{i=0}^m f_i(x_i)$
+analogicznie iterujemy warunkowanie; wówczas
+$G=f_0 P(f_1 P(\cdots P f_m))$ jest mierzalna
+i równość zachodzi ze względu na $\mathcal F_\tau$.
+Ograniczone funkcje cylindryczne generują
+produktowe $\sigma$-ciało. Twierdzenie o klasie
+monotonicznej, najpierw dla mierzalności $G$
+i potem dla równości warunkowej, daje wynik
+dla dowolnej ograniczonej mierzalnej $g$.
+Dla funkcji nieujemnych można przejść od
+obcięć przez zbieżność monotoniczną.
+\end{proof}
+
+\begin{definicja}[Miara niezmiennicza i stacjonarność]
+Miara probabilistyczna $\pi$ jest niezmiennicza,
+jeżeli $\pi P=\pi$. Wtedy dla każdego $n$
+mamy $\pi P^n=\pi$ i łańcuch rozpoczęty od
+$\pi$ jest ściśle stacjonarny: prawa skończonych
+wektorów wynikające z kolejnych całek jąder
+nie zależą od chwili początkowej.
+Nie oznacza to jeszcze, że prawo łańcuchów
+o innych stanach początkowych musi zbiegać do $\pi$.
+\end{definicja}
+
+\section{Wariacja całkowita i sprzężenia}
+
+\begin{definicja}[Odległość w wariacji całkowitej]
+Dla miar probabilistycznych $\mu,\nu$ na $(E,\mathcal E)$
+definiujemy
+\[
+ d_{\mathrm{TV}}(\mu,\nu)=\sup_{B\in\mathcal E}|\mu(B)-\nu(B)|.
+\]
+Jest to połowa normy wariacji całkowitej
+miary znakowanej $\mu-\nu$; nasza konwencja
+daje wartości w $[0,1]$.
+Sprzężeniem $\mu,\nu$ nazywamy miarę probabilistyczną
+na $(E\times E,\mathcal E\otimes\mathcal E)$
+o marginalnych rozkładach $\mu$ i $\nu$.
+\end{definicja}
+
+\begin{twierdzenie}[Wzory na wariację i sprzężenie maksymalne]
+\label{thm:rp2-18-max-coupling}
+Niech $\lambda=\mu+\nu$ i
+$p=\mathrm d\mu/\mathrm d\lambda$,
+$q=\mathrm d\nu/\mathrm d\lambda$.
+Wtedy
+\[
+\begin{aligned}
+ d_{\mathrm{TV}}(\mu,\nu)
+ &=\tfrac12\int_E |p(x)-q(x)|\,\mathrm d\lambda(x)
+ =1-\int_E\min(p(x),q(x))\,\mathrm d\lambda(x),\\
+ d_{\mathrm{TV}}(\mu,\nu)
+ &=\sup_{0\le f\le1}\left|
+       \int_E f(x)\,\mathrm d\mu(x)
+       -\int_E f(x)\,\mathrm d\nu(x)\right|.
+\end{aligned}
+\]
+Supremum jest po funkcjach mierzalnych.
+Dla każdego sprzężenia $(Y,Z)$ mamy
+$d_{\mathrm{TV}}(\mu,\nu)\le\Prob(Y\ne Z)$.
+Istnieje sprzężenie, dla którego zachodzi równość.
+\end{twierdzenie}
+\begin{proof}
+Gęstość $p-q$ ma całkę zero. Na zbiorze
+$D=\{p\ge q\}$ jej całka jest równa
+całce części dodatniej, która jest połową
+całki modułu, a całka nad dowolnym mierzalnym
+zbiorem leży między minus i plus tą wartością.
+Daje to pierwszy wzór. Ponieważ
+$|p-q|=p+q-2\min(p,q)$ i obie gęstości
+mają całkę jeden, wynika drugi zapis.
+Dla $0\le f\le1$ całka $f(p-q)$ jest również
+ograniczona modułem przez całkę części dodatniej,
+a $f=\chi_D$ osiąga równość.
+
+Dla dowolnego sprzężenia i $B\in\mathcal E$
+\[
+ |\mu(B)-\nu(B)|
+ =|\E(\chi_B(Y)-\chi_B(Z))|
+ \le\Prob(Y\ne Z).
+\]
+Zdarzenie równości jest mierzalne, ponieważ
+diagonala standardowej przestrzeni borelowskiej
+jest mierzalna. Weźmy kres dolny wspólnych
+gęstości i miarę
+$\rho(B)=\int_B\min(p(x),q(x))\,\mathrm d\lambda(x)$.
+Jej masa wynosi $r=1-d_{\mathrm{TV}}(\mu,\nu)$.
+Jeśli $0<r<1$, z prawdopodobieństwem $r$
+losujemy $Y=Z$ z prawa $\rho/r$, a z
+prawdopodobieństwem $1-r$ losujemy niezależnie
+$Y$ i $Z$ z praw
+$(\mu-\rho)/(1-r)$ i $(\nu-\rho)/(1-r)$.
+Reszty są wzajemnie osobliwe, ponieważ mają
+rozłączne nośniki gęstości dodatnich
+$(p-q)^+$ i $(q-p)^+$, więc w tym drugim
+przypadku $Y\ne Z$ p.n.
+Marginalne rozkłady wynoszą $\mu,\nu$,
+a $\Prob(Y\ne Z)=1-r$.
+Dla $r=1$ zawsze przyjmujemy równe wartości,
+a dla $r=0$ losujemy z rozłącznych reszt.
+To dowodzi istnienia sprzężenia maksymalnego.
+\end{proof}
+
+\begin{lemat}[Kontrakcja wariacji przez jądro]
+\label{lem:rp2-18-tv-contraction}
+Dla probabilistycznego jądra $P$ mamy
+$d_{\mathrm{TV}}(\mu P,\nu P)\le d_{\mathrm{TV}}(\mu,\nu)$.
+Jeżeli dodatkowo $P(x,B)\ge\varepsilon\rho(B)$ dla
+pewnego prawa $\rho$, $\varepsilon\in(0,1]$
+i wszystkich $x,B$, to
+\[
+ d_{\mathrm{TV}}(\mu P,\nu P)
+ \le(1-\varepsilon)d_{\mathrm{TV}}(\mu,\nu).
+\]
+\end{lemat}
+\begin{proof}
+Dla $B\in\mathcal E$ funkcja $x\mapsto P(x,B)$
+należy do $[0,1]$, więc pierwszy wniosek wynika
+z wzoru na wariację w poprzednim twierdzeniu.
+Jeśli $\varepsilon<1$, definiujemy jądro resztowe
+$R(x,B)=(P(x,B)-\varepsilon\rho(B))/(1-\varepsilon)$.
+Nieujemność, jednostkowa masa i mierzalność
+wynikają bezpośrednio z hipotezy.
+Z $\mu P=\varepsilon\rho+(1-\varepsilon)\mu R$
+oraz analogicznej równości dla $\nu$ dostajemy
+drugą nierówność przez pierwszą zastosowaną do $R$.
+Jeśli $\varepsilon=1$, wszystkie $P(x,\cdot)=\rho$.
+\end{proof}
+
+\begin{twierdzenie}[Jednostajna minoryzacja Doeblina]
+\label{thm:rp2-18-doeblin}
+Jeżeli dla pewnych $r\ge1$, $\varepsilon\in(0,1]$
+i miary probabilistycznej $\rho$ zachodzi
+\[
+ P^r(x,B)\ge\varepsilon\rho(B)
+ \qquad(x\in E,\ B\in\mathcal E),
+\]
+to istnieje dokładnie jedna miara niezmiennicza $\pi$
+i dla wszystkich $x\in E$ oraz $n\ge0$
+\[
+ d_{\mathrm{TV}}(P^n(x,\cdot),\pi)
+       \le(1-\varepsilon)^{\lfloor n/r\rfloor},
+\]
+z konwencją $0^0=1$.
+\end{twierdzenie}
+\begin{proof}
+Jeśli $\varepsilon<1$, odwzorowanie
+$\mu\mapsto\mu P^r$ jest ścisłą kontrakcją
+w metryce $d_{\mathrm{TV}}$.
+Przestrzeń praw jest zupełna w tej metryce.
+Istotnie, dla ciągu Cauchy'ego $(\mu_j)$
+miara $\lambda=\sum_{j\ge1}2^{-j}\mu_j$
+dominuje wszystkie $\mu_j$. Z pierwszego wzoru
+twierdzenia~\ref{thm:rp2-18-max-coupling}
+ich gęstości tworzą ciąg Cauchy'ego w $L^1(\lambda)$.
+Granica jest nieujemna p.w. (np. przez podciąg
+zbieżny p.w.) i ma całkę $1$, więc określa
+graniczne prawo. Twierdzenie Banacha o punkcie
+stałym daje jedyne $\pi$ z $\pi P^r=\pi$.
+Ponieważ $(\pi P)P^r=(\pi P^r)P=\pi P$,
+jednoznaczność punktu stałego implikuje
+$\pi P=\pi$. Każda miara niezmiennicza dla $P$
+jest punktem stałym $P^r$, więc jest tą samą miarą.
+Iterując kontrakcję i stosując zwykłą kontrakcję
+dla pozostałych kroków, otrzymujemy dla $n=kr+l$,
+$0\le l<r$,
+\[
+ d_{\mathrm{TV}}(P^n(x,\cdot),\pi)
+ \le (1-\varepsilon)^k d_{\mathrm{TV}}(\delta_x,\pi)
+ \le(1-\varepsilon)^k.
+\]
+Jeśli $\varepsilon=1$, odwzorowanie $P^r$
+jest stałe i równe $\rho$ dla wszystkich praw.
+Jego jedyny punkt stały to $\rho$, a argument
+z komutacją nadal daje niezmienniczość dla $P$.
+Od kroku $r$ wszystkie prawa są równe $\rho$.
+\end{proof}
+
+\begin{uwaga}[Interpretacja sprzężeniowa]
+Przy minoryzacji jednego kroku $P\ge\varepsilon\rho$
+możemy sprzęgnąć dwa łańcuchy niezależnie od
+ich aktualnych stanów: z prawdopodobieństwem
+$\varepsilon$ oba wybierają wspólną nową wartość
+z $\rho$, a w przeciwnym razie używamy ich
+jąder resztowych. Po spotkaniu używamy jednego
+wspólnego przejścia dla obu. Taka reguła jest
+mierzalnym jądrem na parach stanów (diagonala
+jest mierzalna). Każdy marginalny łańcuch
+ma jądro $P$, a prawdopodobieństwo braku
+wspólnej próby do kroku $n$ jest co najwyżej
+$(1-\varepsilon)^n$. Nierówność sprzężeniowa
+daje oszacowanie Doeblina także tą metodą.
+Globalna minoryzacja jest jednak znacznie
+silniejsza niż minoryzacja tylko na pewnym zbiorze.
+\end{uwaga}
+
+\section{Nieredukowalność, powracanie i małe zbiory}
+
+\begin{definicja}[Nieredukowalność i powracanie Harrisa]
+Niech $\psi$ będzie niezerową $\sigma$-skończoną
+miarą na $(E,\mathcal E)$. Jądro $P$ nazywamy
+$\psi$-nieredukowalnym, jeżeli dla każdego $x\in E$
+i $B\in\mathcal E$ z $\psi(B)>0$
+\[
+ \sum_{n\ge1}P^n(x,B)>0.
+\]
+Dla zbioru mierzalnego $B$ definiujemy
+$\tau_B=\inf\{n\ge0:X_n\in B\}$ oraz
+$\tau_B^+=\inf\{n\ge1:X_n\in B\}$,
+z konwencją $\inf\varnothing=\infty$.
+$\psi$-nieredukowalny łańcuch jest powracający
+w sensie Harrisa, jeżeli dla każdego $B$ z
+$\psi(B)>0$ i każdego $x\in E$
+\[
+ \Prob_x(X_n\in B\text{ dla nieskończenie wielu }n)=1.
+\]
+Nazywamy go dodatnio powracającym w sensie Harrisa,
+jeśli dodatkowo istnieje niezmiennicza miara
+probabilistyczna. W nieredukowalności wystarczy
+dodatnia szansa trafienia; powracanie Harrisa
+wymaga znacznie silniejszego warunku dla każdego
+stanu początkowego.
+\end{definicja}
+
+\begin{lemat}[Maksymalna miara nieredukowalności]
+\label{lem:rp2-18-max-irreducibility}
+Jeśli $P$ jest $\psi_0$-nieredukowalne dla pewnej
+niezerowej $\sigma$-skończonej miary $\psi_0$,
+to istnieje miara probabilistyczna $\psi$
+nieredukowalności, dominująca każdą inną
+miarę nieredukowalności w sensie absolutnej
+ciągłości. Jeżeli $\psi(B)=0$, to
+$(\psi P^k)(B)=0$ dla wszystkich $k\ge0$.
+\end{lemat}
+\begin{proof}
+Wybieramy prawo $\rho_0$ równoważne $\psi_0$,
+na przykład rozkładając przestrzeń na
+przeliczalnie wiele rozłącznych zbiorów
+skończonej dodatniej miary i przypisując
+znormalizowanym ograniczeniom dodatnie
+wagi sumujące się do $1$.
+Niech
+$\psi=\sum_{n\ge0}2^{-n-1}\rho_0 P^n$.
+Jest to miara probabilistyczna. Jeśli
+$\psi(B)>0$, to dla pewnego $n\ge0$ zbiór
+$D=\{y:P^n(y,B)>0\}$ ma dodatnią miarę
+$\rho_0$, a więc dodatnią miarę $\psi_0$.
+Dla dowolnego $x$ istnieje $m\ge1$ z $P^m(x,D)>0$.
+Wówczas $P^{m+n}(x,B)=
+\int_E P^n(y,B)\,P^m(x,\mathrm dy)>0$,
+co daje nieredukowalność względem $\psi$.
+
+Jeśli $\eta$ jest inną miarą nieredukowalności
+i $\eta(B)>0$, dla każdego $x$ suma
+$\sum_{n\ge1}P^n(x,B)$ jest dodatnia.
+Całkując względem $\rho_0$ i stosując Tonellego,
+znajdujemy $n$ z $(\rho_0P^n)(B)>0$,
+więc $\psi(B)>0$. Stąd $\eta\ll\psi$.
+Gdy $\psi(B)=0$, wszystkie $(\rho_0P^j)(B)=0$,
+więc także
+$(\psi P^k)(B)=\sum_j2^{-j-1}(\rho_0P^{j+k})(B)=0$.
+\end{proof}
+
+\begin{lemat}[Jedno trafienie i wielokrotne trafienia]
+Jeżeli dla każdego $x\in E$ i dla danego $B$
+zachodzi $\Prob_x(\tau_B^+<\infty)=1$,
+to dla każdego $x$ łańcuch odwiedza $B$
+nieskończenie wiele razy p.n.
+\end{lemat}
+\begin{proof}
+Definiujemy kolejne czasy trafienia
+$T_1=\tau_B^+$, $T_{j+1}=\inf\{n>T_j:X_n\in B\}$.
+Są to czasy zatrzymania, co wynika z rozkładu
+zdarzeń po możliwych całkowitych wartościach $T_j$.
+Jeśli $T_j<\infty$ p.n., mocna własność Markowa
+twierdzenia~\ref{thm:rp2-18-strong-markov}
+daje warunkowe prawdopodobieństwo
+$\Prob(T_{j+1}<\infty\mid\mathcal F_{T_j})=
+\Prob_{X_{T_j}}(\tau_B^+<\infty)=1$.
+Indukcja i przecięcie zbiorów pełnej miary
+po $j$ kończą dowód.
+\end{proof}
+
+\begin{przyklad}[Nieredukowalność i miara niezmiennicza bez powracania Harrisa]
+Na $E=\N_0$ stan $0$ jest pochłaniający, a dla $n\ge1$
+przyjmujemy $P(n,0)=p_n=2^{-n-1}$ i
+$P(n,n+1)=1-p_n$. Łańcuch jest nieredukowalny
+względem $\psi=\delta_0$, bo każdy stan ma dodatnią
+szansę trafienia do zera (także $0$ wraca do siebie).
+Jednak przy starcie z $1$ prawdopodobieństwo
+ucieczki po kolejnych dodatnich stanach wynosi
+$\prod_{n\ge1}(1-p_n)>0$:
+suma $p_n$ jest skończona i
+$\log(1-p_n)\ge-2p_n$.
+Zatem nie ma powracania Harrisa.
+Miara $\delta_0$ jest niezmiennicza i jedyna:
+każde prawo niezmiennicze musi przypisywać
+masę zero stanowi $1$ (nie ma do niego przejść),
+a następnie indukcyjnie wszystkim dodatnim stanom.
+Mimo to $P^n(1,\cdot)$ nie zbiega do $\delta_0$
+w wariacji, bo masa w dodatnich stanach
+jest ograniczona z dołu dodatnim
+prawdopodobieństwem ucieczki. To pokazuje,
+dlaczego sama nieredukowalność i istnienie
+miary niezmienniczej nie wystarczają do
+zbieżności dla wszystkich stanów.
+\end{przyklad}
+
+\begin{definicja}[Mały i drobny zbiór]
+Mierzalny $C\subset E$ jest \emph{mały w $m$ krokach},
+jeżeli dla pewnych $m\ge1$, $\varepsilon>0$ i prawa $\nu$
+zachodzi
+\[
+ P^m(x,B)\ge\varepsilon\nu(B)
+ \qquad(x\in C,\ B\in\mathcal E).
+\]
+Zbiór jest \emph{drobny} (ang. \emph{petite}),
+jeżeli istnieje ciąg $(a_m)_{m\ge1}$ o
+$a_m\ge0$, $\sum_{m\ge1}a_m=1$, oraz
+$\varepsilon>0$, prawo $\nu$, takie że
+$\sum_{m\ge1}a_mP^m(x,B)\ge\varepsilon\nu(B)$
+dla $x\in C$, $B\in\mathcal E$.
+Każdy zbiór mały jest drobny przez wybór
+$a_m=1$ dla odpowiedniego indeksu, zero poza nim.
+W szczególności pełna minoryzacja Doeblina
+oznacza małość całej przestrzeni.
+\end{definicja}
+
+\begin{twierdzenie}[Istnienie małych zbiorów --- wynik zewnętrzny]
+\label{thm:rp2-18-small-existence}
+Niech $P$ będzie $\psi$-nieredukowalne,
+gdzie $\psi$ jest maksymalną miarą nieredukowalności.
+Każdy zbiór $D$ o $\psi(D)>0$ zawiera mierzalny
+podzbiór $C\subseteq D$ o $\psi(C)>0$, mały
+w pewnej liczbie kroków $m\ge1$; można wybrać
+jego prawo minoryzujące $\nu$ tak, by $\nu(C)>0$.
+\end{twierdzenie}
+\begin{uwaga}[Dokładne źródło twierdzenia]
+To głęboki wynik przywołany bez dowodu.
+Źródło: S.~P.~Meyn, R.~L.~Tweedie,
+\emph{Markov Chains and Stochastic Stability},
+wydanie 1, Springer, 1993 (elektroniczna wersja
+z września 2005), twierdzenie 5.2.2,
+s.~112, rozdział 5, dostęp:
+\url{https://probability.ca/MT/Chap5.pdf}.
+Hipotezy dotyczą ogólnej przeliczalnie generowanej
+przestrzeni mierzalnej; standardowa przestrzeń
+borelowska z naszego założenia je spełnia.
+Własne konsekwencje i konstrukcję regeneracji
+dla małego zbioru w jednym kroku udowodnimy niżej.
+\end{uwaga}
+
+\begin{wniosek}[Pokrycie przestrzeni małymi zbiorami]
+Jeśli $P$ jest $\psi$-nieredukowalne, to $E$
+jest przeliczalną sumą małych zbiorów.
+\end{wniosek}
+\begin{proof}
+Z twierdzenia~\ref{thm:rp2-18-small-existence}
+dla maksymalnej miary wybieramy mały zbiór
+$C$ o dodatniej mierze z minoryzacją $P^m\ge\varepsilon\nu$
+na $C$. Dla każdego $x$ nieredukowalność
+zapewnia istnienie $n\ge1$ z $P^n(x,C)>0$.
+Zbiory $D_{n,k}=\{x:P^n(x,C)\ge1/k\}$,
+$n,k\ge1$, są mierzalne i pokrywają $E$.
+Dla $x\in D_{n,k}$
+\[
+ P^{n+m}(x,B)
+ \ge\int_C P^m(y,B)\,P^n(x,\mathrm dy)
+ \ge(\varepsilon/k)\nu(B).
+\]
+Każdy $D_{n,k}$ jest więc małym zbiorem.
+\end{proof}
+
+\begin{definicja}[Aperiodyczność w ogólnej przestrzeni]
+Dla $\psi$-nieredukowalnego łańcucha, gdzie $\psi$
+jest maksymalna, przez nietrywialny cykl o długości
+$d\ge2$ rozumiemy parami rozłączne mierzalne
+zbiory $D_0,\ldots,D_{d-1}$ o dodatnich miarach $\psi$
+i sumie o dopełnieniu $\psi$-zerowym, takie że
+$P(x,D_{i+1\ (\mathrm{mod}\ d)})=1$
+dla każdego $x\in D_i$.
+Brak takiego cyklu oznacza aperiodyczność.
+W ogólnej teorii jest to równoważne okresowi jeden
+z twierdzenia o cyklicznym rozkładzie małych zbiorów
+(Meyn--Tweedie, wydanie 1, twierdzenie 5.4.4,
+s.~120; wynik zewnętrzny).
+\end{definicja}
+
+\begin{przyklad}[Dodatnie powracanie bez zbieżności praw]
+Na $E=\{0,1\}$ niech $P(0,\{1\})=P(1,\{0\})=1$.
+Łańcuch jest nieredukowalny i powracający w sensie
+Harrisa względem miary zliczającej. Jedynie miara
+$\pi(\{0\})=\pi(\{1\})=1/2$ jest niezmiennicza,
+ale $P^{2k}(0,\cdot)=\delta_0$,
+$P^{2k+1}(0,\cdot)=\delta_1$.
+Odległość od $\pi$ wynosi zatem zawsze $1/2$.
+Średnie czasowe wskaźników stanów zbiegają mimo to
+do ich wartości względem $\pi$. Przeszkodą jest
+właśnie cykl długości dwa, a nie brak stabilnej miary.
+\end{przyklad}
+
+\section{Regeneracja przez rozszczepienie Nummelina}
+
+\begin{twierdzenie}[Konstrukcja regeneracji dla zbioru małego w jednym kroku]
+\label{thm:rp2-18-split}
+Załóżmy, że $C\in\mathcal E$ jest małe w jednym kroku,
+czyli $P(x,\cdot)\ge\varepsilon\nu(\cdot)$ dla
+$x\in C$, gdzie $0<\varepsilon<1$.
+Na przestrzeni rozszerzonej można skonstruować
+łańcuch $(X_n)$ z jądrem $P$ oraz zmiennymi
+$J_n\in\{0,1\}$, które przy wizycie $X_n\in C$
+mają warunkowe prawdopodobieństwo
+$\Prob(J_n=1\mid\mathcal H_n)=\varepsilon$.
+Tu $\mathcal H_n$ zawiera $X_n$ i dotychczasowe
+wartości $J_0,\ldots,J_{n-1}$ oraz wcześniejsze stany.
+Poza $C$ przyjmujemy $J_n=0$.
+Na zdarzeniu $\{J_n=1\}$ stan $X_{n+1}$
+jest losowany z prawa $\nu$ niezależnie od
+całej przeszłości wraz z wynikiem próby.
+Jeśli łańcuch odwiedza $C$ nieskończenie wiele razy p.n.,
+to momenty
+$T_1=\inf\{n\ge1:J_{n-1}=1\}$ i
+$T_{j+1}=\inf\{n>T_j:J_{n-1}=1\}$
+są skończone p.n. i po każdym z nich przyszła trajektoria
+rozpoczyna się od prawa $\nu$ niezależnie od poprzednich
+cykli, z włączeniem ich długości.
+\end{twierdzenie}
+\begin{proof}
+Dla $x\in C$ definiujemy jądro resztowe
+$R(x,B)=(P(x,B)-\varepsilon\nu(B))/(1-\varepsilon)$,
+a poza $C$ przyjmujemy $R=P$.
+Na przestrzeni $\{0,1\}\times E$ definiujemy jądro
+kolejnej pary $(J_n,X_{n+1})$ względem $X_n=x$:
+\[
+\begin{aligned}
+ K(x,\{1\}\times B)&=\varepsilon\chi_C(x)\nu(B),\\
+ K(x,\{0\}\times B)&=(1-\varepsilon\chi_C(x))R(x,B).
+\end{aligned}
+\]
+Nieujemność, jednostkowa masa i mierzalność
+wynikają z minoryzacji. Ponieważ pierwszy i drugi
+składnik sumują się do $P(x,B)$, iteracja
+za pomocą twierdzenia Ionescu--Tulcei (dla
+par typu $\{0,1\}\times E$) daje łańcuch marginalny
+z jądrem $P$. Podana definicja $K$ zapewnia także
+wszystkie warunkowe prawdopodobieństwa: dla
+$D\in\mathcal H_n$ zachodzi
+\[
+ \E[\chi_D\chi_{\{J_n=1\}}f(X_{n+1})]
+ =\E[\chi_D\varepsilon\chi_C(X_n)]\int_E f(y)\,\mathrm d\nu(y)
+\]
+dla ograniczonego mierzalnego $f$.
+To wyraża reset do $\nu$, a nie niezależność
+każdego przejścia od przeszłości.
+
+Jeśli wizyt w $C$ jest p.n. nieskończenie wiele,
+numerujemy je w porządku czasowym $V_1<V_2<\cdots$.
+Są to czasy zatrzymania względem $\mathcal H_n$.
+Warunkowe prawdopodobieństwo porażki w $V_i$
+wynosi $1-\varepsilon$, również gdy bierzemy pod
+uwagę poprzednie porażki: przez rozkład po
+możliwych wartościach $V_i=n$ stosujemy
+warunkowanie względem $\mathcal H_n$.
+Z indukcji prawdopodobieństwo porażki we wszystkich
+pierwszych $k$ wizytach wynosi $(1-\varepsilon)^k$.
+Pierwsza udana próba następuje więc w skończonym
+czasie p.n. Ten sam argument od dowolnego
+skończonego momentu (poprzedniej regeneracji)
+daje skończoność wszystkich $T_j$. Zbiór
+$\{T_j\le n\}$ należy do $\mathcal H_n$,
+więc $T_j$ są czasami zatrzymania.
+
+Na zdarzeniu $\{T_j=n+1\}$ wszystkie dane cykli
+sprzed tej regeneracji, razem z ich długościami,
+można odczytać z $\mathcal H_n$ i $J_n$,
+bez znajomości $X_{n+1}$. Dokładniej dla dowolnego
+zdarzenia określonego przez zakończone cykle
+jego przecięcie z $\{T_j=n+1\}$ ma postać
+$D_n\cap\{J_n=1\}$, $D_n\in\mathcal H_n$,
+z warunkiem, że do chwili $n$ nastąpiło
+dokładnie $j-1$ regeneracji.
+Powyższa równość, a następnie suma po $n$,
+dają dla każdego takiego zdarzenia $D$
+\[
+ \E[\chi_D f(X_{T_j})]=\Prob(D)\int_E f(y)\,\mathrm d\nu(y).
+\]
+Przyszłe jądra par od chwili $T_j$ zależą
+tylko od $X_{T_j}$: możemy zastosować mocną
+własność Markowa do rozszerzonego łańcucha
+lub rozłożyć po $\{T_j=n+1\}$ i iterować jądro $K$.
+Dla każdej ograniczonej funkcji cylindrycznej
+przyszłych stanów i prób ich warunkowa średnia
+względem poprzednich cykli jest więc średnią
+przy starcie z $\nu$, niezależną od $D$.
+Przejście przez klasę monotoniczną na wszystkie
+przyszłe zdarzenia daje pełną niezależność cykli.
+\end{proof}
+
+\begin{uwaga}[Co zawiera cykl?]
+Po chwili $T_j$ nowy stan $X_{T_j}$ należy do
+nowego cyklu, nie do poprzedniego.
+Cykl obejmuje stany $X_{T_j},\ldots,X_{T_{j+1}-1}$
+oraz ich próby do $J_{T_{j+1}-1}$ włącznie,
+a jego długość wynosi $L_j=T_{j+1}-T_j$.
+Wówczas po pierwszej regeneracji cykle są iid.
+To ważne, ponieważ przypisanie stanu
+$X_{T_{j+1}}$ do poprzedniego cyklu zniszczyłoby
+tak sformułowaną niezależność.
+\end{uwaga}
+
+\begin{twierdzenie}[Miara niezmiennicza z cyklu i prawo wielkich liczb]
+\label{thm:rp2-18-regenerative-pi}
+W sytuacji poprzedniego twierdzenia załóżmy,
+że pierwsza regeneracja jest skończona p.n.
+przy każdym starcie $x\in E$, oraz że
+przy starcie z $\nu$ czas $L$ do następnej
+regeneracji jest całkowalny.
+Przyjmując $T_0=0$ dla startu z $\nu$,
+niech $L=T_1$, $\ell=\E_\nu L\in[1,\infty)$.
+Wtedy
+\[
+ \pi(B)=\frac1\ell\E_\nu
+          \sum_{k=0}^{L-1}\chi_B(X_k),\qquad B\in\mathcal E,
+\]
+jest jedyną miarą niezmienniczą.
+Dla każdego $f\in L^1(\pi)$ i każdego startu $x$
+\[
+ \frac1n\sum_{k=0}^{n-1}f(X_k)
+       \longrightarrow\int_E f(y)\,\mathrm d\pi(y)
+       \quad\text{p.n.}
+\]
+Przyjmujemy rzeczywistą skończoną wszędzie wersję $f$
+(po dowolnym uzupełnieniu na $\pi$-zerowych zbiorach).
+Jeżeli ponadto łańcuch jest $\psi$-nieredukowalny,
+to jest dodatnio powracający w sensie Harrisa.
+\end{twierdzenie}
+\begin{proof}
+Z Tonellego $\pi$ jest nieujemną miarą;
+jej całkowita masa to $\E_\nu L/\ell=1$.
+Dla ograniczonego mierzalnego $f$ zdarzenie
+$\{k<L\}$ należy do $\mathcal H_k$,
+a $\E[f(X_{k+1})\mid\mathcal H_k]=Pf(X_k)$.
+Stąd
+\[
+\begin{aligned}
+ \ell\int_E Pf(y)\,\mathrm d\pi(y)
+ &=\E_\nu\sum_{k=0}^{L-1}Pf(X_k)\\
+ &=\E_\nu\sum_{k=0}^{L-1}f(X_{k+1})\\
+ &=\E_\nu\sum_{k=0}^{L-1}f(X_k)
+                +\E_\nu f(X_L)-\E_\nu f(X_0).
+\end{aligned}
+\]
+Wszystkie oczekiwane sumy są skończone
+przez ograniczoność $f$ i całkowalność $L$.
+Oba rozkłady $X_L,X_0$ są równe $\nu$
+na mocy konstrukcji rozszczepienia.
+Otrzymujemy $\pi P=\pi$.
+
+Dla całkowalnego $f$ względem $\pi$ oznaczmy nagrodę
+$j$-tego pełnego cyklu przez
+$Z_j=\sum_{k=T_j}^{T_{j+1}-1}f(X_k)$
+i nagrodę bezwzględną przez
+$A_j=\sum_{k=T_j}^{T_{j+1}-1}|f(X_k)|$.
+Po pierwszej regeneracji trójki $(L_j,Z_j,A_j)$
+są iid, $\E A_j=\ell\int_E|f(y)|\,\mathrm d\pi(y)<\infty$
+i $\E Z_j=\ell\int_E f(y)\,\mathrm d\pi(y)$.
+Mocne prawo wielkich liczb daje
+$\sum_{j=1}^m L_j/m\to\ell$ i
+$\sum_{j=1}^m Z_j/m\to\E Z_1$ p.n.
+Jeśli $N(n)$ jest liczbą pełnych cykli po pierwszej
+regeneracji, zakończonych do chwili $n$, to
+z nierówności odwrotnych dla sum długości
+$N(n)/n\to1/\ell$ p.n. (pierwsze opóźnienie
+jest skończoną zmienną losową).
+Ponieważ $A_j$ są nieujemne i całkowalne,
+$\sum_{j\ge1}\Prob(A_j>\varepsilon j)<\infty$
+dla każdego $\varepsilon>0$ z wzoru ogonowego.
+Stąd $A_j/j\to0$ p.n. Nieukończony cykl
+wnosi do średniej moduł nie większy od
+$A_{N(n)+1}/n\to0$.
+Początkowy odcinek jest skończony p.n.
+i przy wszędzie skończonej wersji $f$ jego
+nagroda podzielona przez $n$ dąży do zera.
+Otrzymujemy żądane mocne prawo.
+
+Jeżeli $\pi'$ jest innym prawem niezmienniczym,
+uruchamiamy łańcuch z $\pi'$. Dla każdego
+ograniczonego mierzalnego $f$ mocne prawo
+zachodzi również przy takim starcie:
+całkujemy prawdopodobieństwo jeden
+po stanie początkowym, korzystając z
+mierzalności praw na trajektoriach.
+Średnia oczekiwana każdego wyrazu wynosi
+$\int_E f(y)\,\mathrm d\pi'(y)$,
+a przez dominację dla ograniczonych $f$
+granica średnich wynosi $\int_E f(y)\,\mathrm d\pi(y)$.
+Stąd $\pi'=\pi$.
+
+Wreszcie niech $\psi(B)>0$.
+Nieredukowalność daje dla każdego stanu
+dodatnie prawdopodobieństwo trafienia do $B$
+w pewnej liczbie kroków, zatem
+$\Prob_\nu(\tau_B<\infty)>0$ (całkowanie
+ściśle dodatniej funkcji względem $\nu$).
+Przy starcie z $\nu$ trajektoria składa się
+z p.n. skończonych iid cykli o dodatniej długości.
+Jeśli szansa odwiedzin $B$ w pojedynczym
+cyklu byłaby zerowa, szansa trafienia w całym
+nieskończonym ciągu cykli również byłaby zerowa,
+co przeczy powyższemu.
+Ta szansa jest więc dodatnia.
+Z niezależności cykli i drugiego lematu
+Borela--Cantellego odwiedziny $B$ występują
+w nieskończenie wielu cyklach p.n.
+Dla dowolnego startu czekamy do pierwszej
+skończonej regeneracji. Otrzymujemy
+powracanie Harrisa, a już skonstruowana
+miara probabilistyczna $\pi$ daje dodatnie powracanie.
+\end{proof}
+
+\section{Zbieżność ergodyczna i nieokresowość regeneracji}
+
+\begin{twierdzenie}[Zbieżność w wariacji z regeneracji aperiodycznej]
+\label{thm:rp2-18-regenerative-tv}
+W sytuacji twierdzenia~\ref{thm:rp2-18-regenerative-pi}
+załóżmy dodatkowo, że
+$\gcd\{j\ge1:\Prob_\nu(L=j)>0\}=1$.
+Wtedy dla każdego $x\in E$
+\[
+ d_{\mathrm{TV}}(P^n(x,\cdot),\pi)\longrightarrow0.
+\]
+Wystarczy w szczególności założyć $\nu(C)>0$,
+ponieważ wtedy $\Prob_\nu(L=1)=\varepsilon\nu(C)>0$.
+\end{twierdzenie}
+\begin{proof}
+Najpierw zaczynamy od $\nu$, przy $T_0=0$.
+Niech $u_j=\Prob_\nu(j\text{ jest chwilą regeneracji})$
+dla $j\ge1$ oraz $u_0=1$. Odstępy między
+regeneracjami są iid o rozkładzie $L$,
+a ich wartości są dodatnimi liczbami całkowitymi.
+Zatem $u_j$ jest masą miary odnowy z rozdziału
+\ref{thm:blackwell-renewal}. Twierdzenie Blackwella
+w wersji kratowej daje $u_j\to1/\ell$,
+gdyż maksymalny krok kraty odstępów (w sensie
+wielokrotności długości odnowy) wynosi $1$
+i $\ell=\E L<\infty$. Mamy $0\le u_j\le1$,
+ponieważ nie można mieć dwóch regeneracji
+w tej samej chwili.
+
+Dla $k\ge0$ definiujemy ułomną miarę
+$b_k(B)=\Prob_\nu(L>k,X_k\in B)$.
+Jej masa wynosi $b_k(E)=\Prob_\nu(L>k)$,
+więc $\sum_{k\ge0}b_k(E)=\ell$.
+Formuła na $\pi$ z poprzedniego twierdzenia
+daje $\pi=\ell^{-1}\sum_{k\ge0}b_k$.
+Rozbijamy zdarzenie $\{X_n\in B\}$ według
+ostatniej regeneracji przed $n$ (włącznie z $n$).
+Jeśli nastąpiła ona w chwili $n-k$,
+kolejny cykl rozpoczął się z $\nu$ i jest
+niezależny od historii sprzed tej regeneracji.
+Warunek braku następnej regeneracji do $n$
+jest dokładnie warunkiem $L>k$.
+Zatem
+\[
+ (\nu P^n)(B)=\sum_{k=0}^n u_{n-k}b_k(B).
+\]
+Wobec tego
+\[
+\begin{aligned}
+ d_{\mathrm{TV}}(\nu P^n,\pi)
+ &\le\sum_{k=0}^n|u_{n-k}-1/\ell|,b_k(E)
+       +\ell^{-1}\sum_{k>n}b_k(E).
+\end{aligned}
+\]
+Dla każdego ustalonego $k$ pierwszy czynnik
+dąży do zera, a $1+1/\ell$ razy sumowalny
+ciąg $b_k(E)$ jest majorantą. Zbieżność
+zmajoryzowana względem miary zliczającej
+oraz zanikanie ogona drugiej sumy dają granicę zero.
+
+Dla dowolnego startu $x$ rozkładamy według
+pierwszej regeneracji $T_1$. Jest ona
+skończona p.n., a warunkowe prawo dalszego
+procesu od tej chwili jest prawem startu z $\nu$
+niezależnie od jej momentu. Dla $B\in\mathcal E$
+\[
+ P^n(x,B)=\Prob_x(T_1>n,X_n\in B)
+       +\sum_{j=1}^n\Prob_x(T_1=j)(\nu P^{n-j})(B).
+\]
+Odejmując $\pi(B)$ i rozbijając ją według
+tych samych wag, dostajemy
+\[
+ d_{\mathrm{TV}}(P^n(x,\cdot),\pi)
+ \le\Prob_x(T_1>n)
+ +\sum_{j=1}^n\Prob_x(T_1=j)d_{\mathrm{TV}}(\nu P^{n-j},\pi).
+\]
+Pierwszy wyraz dąży do zera, a w drugim
+każdy ustalony $j$ daje granicę zero,
+przy majorancie sumowalnej $\Prob_x(T_1=j)$.
+To dowodzi tezy bez dodatkowej całkowalności
+pierwszego opóźnienia dla tego $x$.
+Jeśli $\nu(C)>0$, cykl długości jeden następuje
+po udanej pierwszej próbie, stąd podany wzór
+i warunek na największy wspólny dzielnik.
+\end{proof}
+
+\begin{twierdzenie}[Ogólne twierdzenie ergodyczne Harrisa --- wynik zewnętrzny]
+\label{thm:rp2-18-general-harris}
+Niech łańcuch na standardowej przestrzeni borelowskiej
+będzie nieredukowalny, powracający w sensie Harrisa
+i aperiodyczny. Jeżeli ma miarę niezmienniczą
+probabilistyczną $\pi$, to jest ona jedyna oraz
+dla wszystkich $x\in E$
+\[
+ d_{\mathrm{TV}}(P^n(x,\cdot),\pi)\to0.
+\]
+\end{twierdzenie}
+\begin{uwaga}[Dokładne źródło i zakres]
+Przywołujemy pełną wersję twierdzenia bez dowodu
+w przypadku ogólnej przestrzeni stanów,
+a nie jako wniosek z istnienia dowolnego
+jednokrokowego zbioru małego.
+Źródło: S.~P.~Meyn, R.~L.~Tweedie,
+\emph{Markov Chains and Stochastic Stability},
+wydanie 1, Springer, 1993 (wersja elektroniczna
+wrzesień 2005), twierdzenie 13.0.1,
+s.~313--314, implikacja (i) do (13.4),
+\url{https://probability.ca/MT/Chap13.pdf}.
+W definicji użyto nieokresowości względem
+maksymalnej miary nieredukowalności.
+Ogólny dowód wymaga teorii powracania i rozszczepiania
+dla szkieletów, a nie wyłącznie powyższej
+regeneracji w jednym kroku. W tym rozdziale
+udowodniliśmy samodzielnie konkretną szeroką klasę
+regeneracyjną, w tym istnienie i jednoznaczność
+miary oraz pełne zbieganie w wariacji przy
+aperiodycznych odstępach regeneracji.
+\end{uwaga}
+
+\begin{wniosek}[Zbieżność praw dowolnych startów i mieszanie stacjonarne]
+\label{cor:rp2-18-stationary-mixing}
+Załóżmy, że $\pi$ jest niezmiennicza i
+$d_{\mathrm{TV}}(P^n(x,\cdot),\pi)\to0$
+dla każdego $x$ lub przynajmniej $\pi$-p.w.
+W pierwszym przypadku dla każdego prawa startowego
+$\mu$ zachodzi $d_{\mathrm{TV}}(\mu P^n,\pi)\to0$.
+Dwustronny łańcuch stacjonarny z prawem $\pi$
+jest silnie mieszający w sensie $\alpha$, przy czym
+\[
+ \alpha_X(n)\le
+ \int_E d_{\mathrm{TV}}(P^n(x,\cdot),\pi)\,\mathrm d\pi(x).
+\]
+W szczególności w obu przypadkach łańcuch
+stacjonarny jest ergodyczny, a dla $f\in L^1(\pi)$
+jego średnie czasowe zbiegają p.n. do $\int_E f\,\mathrm d\pi$.
+\end{wniosek}
+\begin{proof}
+Najpierw odwzorowanie $x\mapsto d_{\mathrm{TV}}(P^n(x,\cdot),\pi)$
+jest mierzalne. Istnieje przeliczalna algebra
+$\mathcal A$ generująca $\mathcal E$
+(standardowa przestrzeń borelowska ma przeliczalny
+generator). Dla ustalonego $x$ i dowolnego
+$B\in\mathcal E$ można przybliżyć $B$ zbiorem z
+$\mathcal A$ w mierze $P^n(x,\cdot)+\pi$:
+argument klasy zbiorów aproksymowalnych
+jest taki sam jak w lemacie
+\ref{lem:rp2-17-mixing-generators}.
+Stąd supremum w definicji odległości można
+wziąć po przeliczalnym $\mathcal A$,
+co dowodzi mierzalności.
+Dla dowolnego $B$
+\[
+ |(\mu P^n)(B)-\pi(B)|
+ \le\int_E d_{\mathrm{TV}}(P^n(x,\cdot),\pi)\,\mathrm d\mu(x).
+\]
+Bierzemy supremum po $B$ i stosujemy
+zbieżność zmajoryzowaną w pierwszym przypadku.
+
+Łańcuch dwustronny z prawem $\pi$ istnieje, ponieważ
+jego zgodne rozkłady na skończonych przedziałach
+indeksów są wyznaczone przez $\pi$ i jądro $P$,
+a niezmienniczość $\pi$ umożliwia obcięcie
+lewostronnych współrzędnych bez zmiany rozkładów
+pozostałych. Stosujemy konstrukcję z rozdziału
+\ref{ch:konstrukcja}.
+Dla $B\in\sigma(X_j:j\ge n)$ istnieje mierzalne
+$g_B:E\to[0,1]$ oznaczające prawdopodobieństwo
+odpowiedniego zdarzenia przyszłej trajektorii
+przy starcie w danym stanie w chwili $n$.
+Własność Markowa, najpierw na cylindrach i potem
+przez klasę monotoniczną, daje
+\[
+ \Prob(B\mid\sigma(X_j:j\le0))=P^ng_B(X_0),
+ \qquad\Prob(B)=\int_E g_B(y)\,\mathrm d\pi(y).
+\]
+Dla każdego $A\in\sigma(X_j:j\le0)$
+charakteryzacja wariacji przez funkcje $[0,1]$
+daje więc
+\[
+ |\Prob(A\cap B)-\Prob(A)\Prob(B)|
+ \le \int_E d_{\mathrm{TV}}(P^n(x,\cdot),\pi)\,\mathrm d\pi(x).
+\]
+Bierzemy supremum po $A,B$ i przechodzimy
+do granicy przez zbieżność zmajoryzowaną.
+Wynika silne mieszanie, ergodyczność
+i twierdzenie Birkhoffa z rozdziału
+\ref{ch:stationary-ergodic-processes}.
+\end{proof}
+
+\section{Kryteria dryfu i szybkość zbieżności}
+
+\begin{twierdzenie}[Kryterium dryfu do małego zbioru]
+\label{thm:rp2-18-drift}
+Niech $C$ będzie niepustym zbiorem mierzalnym
+małym w jednym kroku, z
+$P(x,\cdot)\ge\varepsilon\nu$ na $C$,
+$0<\varepsilon<1$.
+Niech $V:E\to[1,\infty)$ będzie mierzalna, skończona
+w każdym punkcie, a dla $c>0$ niech
+\[
+ PV(x)\le V(x)-c\quad(x\notin C),
+ \qquad B:=\sup_{x\in C}PV(x)<\infty.
+\]
+Wtedy dla każdego $x$ zachodzi
+$\E_x\tau_C\le V(x)/c$ i
+$\sup_{x\in C}\E_x\tau_C^+\le1+B/c$.
+Regeneracja z twierdzenia~\ref{thm:rp2-18-split}
+następuje p.n. przy każdym starcie, a przy starcie
+z $\nu$ jej średnia długość jest skończona.
+W szczególności istnieje jedyne prawo
+niezmiennicze i zachodzi regeneracyjne prawo
+wielkich liczb. Jeśli łańcuch jest dodatkowo
+$\psi$-nieredukowalny, jest dodatnio powracający
+w sensie Harrisa.
+Jeżeli $\nu(C)>0$, prawa z każdego stanu
+zbiegają do miary niezmienniczej w wariacji.
+\end{twierdzenie}
+\begin{proof}
+Dla $\tau_C=\inf\{n\ge0:X_n\in C\}$ na zdarzeniu
+$\{k<\tau_C\}$ mamy $X_k\notin C$ i
+$\E[V(X_{k+1})\mid\mathcal F_k]
+=PV(X_k)\le V(X_k)-c$.
+Gdy $k\ge\tau_C$, zatrzymana wartość jest
+stała. Zatem przy starcie z $x$ proces
+\[
+ V(X_{n\wedge\tau_C})+c(n\wedge\tau_C)
+\]
+jest nieujemnym nadmartyngałem:
+warunkowa nierówność wynika z dwóch przypadków.
+Całkowalność w każdym skończonym kroku wynika
+indukcyjnie z warunkowej nierówności i
+skończonej wartości początkowej $V(x)$.
+Wzięcie średniej i pominięcie nieujemnego
+pierwszego składnika daje $c\E_x(n\wedge\tau_C)\le V(x)$.
+Zbieżność monotoniczna zapewnia
+$\E_x\tau_C\le V(x)/c$ i p.n. skończoność.
+Dla $x\in C$ warunkujemy na pierwszym kroku:
+$\tau_C^+=1+\tau_C\circ\theta$,
+gdzie $\theta$ przesuwa trajektorię o jeden krok,
+i dostajemy
+$\E_x\tau_C^+\le1+PV(x)/c\le1+B/c$.
+Mocna własność Markowa przy kolejnych wizytach
+i skończoność powrotów dają
+nieskończenie wiele wizyt w $C$ p.n.
+
+W konstrukcji rozszczepienia warunkowo po
+nieudanej próbie w $x\in C$ sukcesor ma prawo
+$R(x,\cdot)=(P(x,\cdot)-\varepsilon\nu)/(1-\varepsilon)$.
+Stąd $RV(x)\le B/(1-\varepsilon)$.
+Czas od nieudanej próby do następnej wizyty
+w $C$ ma warunkową średnią ograniczoną przez
+$D=1+B/((1-\varepsilon)c)$.
+Pierwsza wizyta ma oczekiwanie co najwyżej
+$V(x)/c$. Liczba porażek przed sukcesem
+ma ogon geometryczny, ponieważ każda próba
+warunkowo udaje się z prawdopodobieństwem
+$\varepsilon$. Zapisując czas regeneracji jako
+czas do pierwszej wizyty, sumę przerw po
+nieudanych próbach i jeden krok udanej próby,
+dostajemy przez Tonellego i warunkowanie
+\[
+ \E_x T_1\le V(x)/c+1+
+             D\sum_{j=1}^\infty(1-\varepsilon)^j<\infty.
+\]
+Ponadto minoryzacja daje
+$\varepsilon\int_E V(y)\,\mathrm d\nu(y)\le PV(x)$
+dla każdego $x\in C$, więc $\nu V\le B/\varepsilon<\infty$.
+Całkując poprzednie oszacowanie względem $\nu$,
+otrzymujemy skończoną oczekiwaną długość cyklu
+przy regeneracji. Twierdzenia
+\ref{thm:rp2-18-regenerative-pi} i
+\ref{thm:rp2-18-regenerative-tv} dają pozostałe
+wnioski, z warunkami wskazanymi w ich tezach.
+\end{proof}
+
+\begin{lemat}[Wykładniczy moment długości cyklu]
+\label{lem:rp2-18-exponential-cycle}
+W sytuacji małego zbioru $C$ z twierdzenia
+\ref{thm:rp2-18-drift} załóżmy silniejszy
+warunek dla pewnego $0<\lambda<1$:
+\[
+ PV(x)\le\lambda V(x)\quad(x\notin C),
+ \qquad \sup_{x\in C}PV(x)\le B<\infty .
+\]
+Wtedy istnieje $s>1$ oraz stała $K<\infty$
+niezależna od $x$, dla których
+$\E_x s^{T_1}\le KV(x)$.
+W szczególności $\E_\nu s^L<\infty$.
+\end{lemat}
+\begin{proof}
+Niech $r=1/\lambda>1$. Przed trafieniem do $C$
+zachodzi warunkowy dryf geometryczny, zatem
+$r^{n\wedge\tau_C}V(X_{n\wedge\tau_C})$
+jest nieujemnym nadmartyngałem (rozbijamy na
+$\{n<\tau_C\}$ i jego dopełnienie, jak poprzednio).
+Wobec $V\ge1$ lemat Fatou daje
+$\E_x r^{\tau_C}\le V(x)$, gdzie na
+$\{\tau_C=\infty\}$ interpretujemy potęgę
+jako nieskończoność. Stąd skończoność trafienia.
+
+Niech $D_j$ oznacza długość przerwy od
+$j$-tej nieudanej próby w $C$ do następnej wizyty.
+Warunkowo względem przeszłości i wyniku
+porażki sukcesor ma jądro $R$.
+Przez warunkowanie na tym sukcesorze
+i oszacowanie momentu trafienia
+\[
+ \E[r^{D_j}\mid\text{historia do porażki}]
+ \le r\int_E V(y)\, R(x,\mathrm dy)
+ \le \frac{rB}{1-\varepsilon}=:K_0.
+\]
+Bierzemy $s=r^\theta$ dla $0<\theta<1$.
+Warunkowa nierówność Jensena dla wklęsłej funkcji
+$u\mapsto u^\theta$ daje
+$\E[s^{D_j}\mid\text{historia do porażki}]
+\le K_0^\theta$.
+Wybieramy $\theta$ na tyle małe, by
+$q=(1-\varepsilon)K_0^\theta<1$.
+Jeśli $L_f$ oznacza liczbę porażek przed sukcesem,
+to przez kolejne warunkowanie dla każdej
+nieudanej próby, jej przerwy i późniejszej próby
+\[
+ \E_x\left[
+   s^{\tau_C+1+\sum_{j=1}^{L_f} D_j}
+     \chi_{\{L_f=k\}}\right]
+ \le s\,\E_x s^{\tau_C}\,\varepsilon q^k
+ \quad(k\ge0).
+\]
+Uzasadnienie jest indukcyjne: czynnik przy
+każdej porażce razem z następującą przerwą
+ma warunkową średnią co najwyżej
+$(1-\varepsilon)K_0^\theta$, a ostatni sukces
+ma warunkowe prawdopodobieństwo $\varepsilon$
+i wnosi jeden krok. Wszystkie czasy wizyt
+są czasami zatrzymania i warunkowanie od ich
+chwil jest prawidłowe przez rozkład po
+ich całkowitych wartościach.
+Ponieważ $T_1=\tau_C+1+\sum_{j=1}^{L_f}D_j$
+i $\E_x s^{\tau_C}\le V(x)$, sumowanie daje
+$\E_x s^{T_1}\le s\varepsilon V(x)/(1-q)$.
+Wybierając dowolne $K$ większe lub równe
+tej stałej otrzymujemy tezę.
+Jak poprzednio $\nu V\le B/\varepsilon$,
+więc całkowanie po $\nu$ daje
+$\E_\nu s^L\le K\nu V<\infty$.
+\end{proof}
+
+\begin{lemat}[Wykładnicze tempo arytmetycznego odnowienia]
+\label{lem:rp2-18-exponential-renewal}
+Niech $L$ przyjmuje dodatnie wartości całkowite,
+$\gcd\operatorname{supp}(\Law(L))=1$ i
+$\E r^L<\infty$ dla pewnego $r>1$.
+Niech $u_0=1$ i
+$u_n=\sum_{k\ge1}\Prob(L_1+\cdots+L_k=n)$
+dla $n\ge1$, gdzie $L_i$ są niezależnymi kopiami $L$.
+Wtedy dla pewnych $C<\infty$ i $q>1$
+\[
+ |u_n-(\E L)^{-1}|\le Cq^{-n}.
+\]
+\end{lemat}
+\begin{proof}
+Niech $F(z)=\E z^L=\sum_{k\ge1}p_kz^k$,
+$p_k=\Prob(L=k)$. Funkcja jest holomorficzna
+dla $|z|<r$ przez bezwzględną zbieżność
+szeregu potęgowego. Dla $|z|<1$ mamy
+$|F(z)|\le F(|z|)<1$ i z niezależności odstępów
+oraz sumowania bezwzględnie zbieżnej serii
+\[
+ \sum_{n=0}^\infty u_nz^n=\sum_{j=0}^\infty F(z)^j
+ =\frac1{1-F(z)}.
+\]
+Jeśli $|z|=1$ i $F(z)=1$, to
+$\sum_k p_k\Re(z^k)=1$ wymusza
+$z^k=1$ dla każdego $k$ z $p_k>0$.
+Warunek największego wspólnego dzielnika jeden
+implikuje $z=1$ (już skończona podrodzina
+indeksów ma ten sam dzielnik).
+W punkcie $1$ funkcja $1-F(z)$ ma zero proste,
+bo $F'(1)=\E L=\ell>0$.
+Istnieje $r_1\in(1,r)$ takie, że
+na $|z|<r_1$ nie ma żadnych innych zer:
+gdyby istniała sekwencja innych zer o modułach
+dążących od góry do $1$, jej podciąg miałby
+granicę na okręgu jednostkowym, czyli $1$,
+sprzecznie z izolowaniem zera prostego.
+Zatem funkcja
+\[
+ G(z)=\frac1{1-F(z)}-\frac1{\ell(1-z)}
+\]
+jest holomorficzna dla $|z|<r_1$,
+po usunięciu osobliwości w $1$
+(principal part obu funkcji jest taka sama).
+Jej współczynniki potęgowe w zerze wynoszą
+$u_n-1/\ell$. Dla $1<q<r_1$
+wzór całkowy Cauchy'ego na współczynniki
+szeregu (\atlasref{AZ1-08::az1:thm:cauchy-higher-derivatives}{wzór Cauchy'ego dla pochodnych})
+daje
+\[
+ |u_n-1/\ell|\le q^{-n}\max_{|z|=q}|G(z)|.
+\]
+Maksimum jest skończone przez ciągłość na okręgu.
+To kończy dowód.
+\end{proof}
+
+\begin{twierdzenie}[Geometryczne tempo zbieżności z dryfu i regeneracji]
+\label{thm:rp2-18-geometric}
+Przy założeniach lematu
+\ref{lem:rp2-18-exponential-cycle}
+załóżmy, że $\nu(C)>0$.
+Istnieją stałe $C_0<\infty$ i $q>1$
+takie, że dla każdego $x\in E,n\ge0$
+\[
+ d_{\mathrm{TV}}(P^n(x,\cdot),\pi)
+ \le C_0 V(x)q^{-n}.
+\]
+Nie jest to twierdzenie o jednostajnym czasie mieszania
+po wszystkich $x$, gdy $V$ jest nieograniczona.
+\end{twierdzenie}
+\begin{proof}
+Z lematu o wykładniczym momencie regeneracji
+$\E_x s^{T_1}\le K V(x)$ i
+$\E_\nu s^L<\infty$. W szczególności zachodzą
+założenia twierdzenia o regeneracyjnym prawie
+niezmienniczym. Ponieważ
+$\Prob_\nu(L=1)=\varepsilon\nu(C)>0$,
+rozkład $L$ ma największy wspólny dzielnik $1$.
+Poprzedni lemat daje stałe $q_1>1,C_1$,
+dla których $|u_j-1/\ell|\le C_1q_1^{-j}$.
+
+Z nierówności Markowa
+$b_k(E)=\Prob_\nu(L>k)\le(\E_\nu s^L)s^{-k}$.
+Ustalmy $1<q<\min(s,q_1)$.
+W oszacowaniu z twierdzenia
+\ref{thm:rp2-18-regenerative-tv}
+pierwsza suma nie przekracza
+\[
+ C_1\E_\nu s^L\sum_{k=0}^n q_1^{-(n-k)}s^{-k}
+ \le C_1\E_\nu s^L\,q^{-n}
+               \sum_{k=0}^\infty(q/s)^k,
+\]
+bo $(q/q_1)^{n-k}\le1$.
+Druga suma ogonowa również jest ograniczona
+przez stałą razy $q^{-n}$. Zatem
+$d_{\mathrm{TV}}(\nu P^n,\pi)\le C_2 q^{-n}$
+dla pewnego $C_2$.
+
+Dla startu $x$ korzystamy z rozkładu względem
+pierwszej regeneracji:
+\[
+ d_{\mathrm{TV}}(P^n(x,\cdot),\pi)
+ \le\Prob_x(T_1>n)
+ +C_2\sum_{j=1}^n \Prob_x(T_1=j)q^{-(n-j)}.
+\]
+Dla pierwszego wyrazu mamy ograniczenie
+\[
+ s^{-n}\E_x s^{T_1}\le q^{-n}KV(x),
+\]
+a dla drugiego ograniczenie
+$C_2q^{-n}\E_x q^{T_1}\le C_2 Kq^{-n}V(x)$.
+Z odpowiednią stałą $C_0$ otrzymujemy wynik.
+\end{proof}
+
+\begin{przyklad}[Gaussowski łańcuch autoregresyjny]
+Niech $|a|<1$, $\sigma>0$ i
+$X_{n+1}=aX_n+Z_{n+1}$, gdzie $Z_n$ są
+iid $\Normal(0,\sigma^2)$, niezależne od $X_0$.
+Jądro na $\R$ ma gęstość
+\[
+ p(x,y)=\frac1{\sigma\sqrt{2\pi}}
+                  \exp\bigl(-(y-ax)^2/(2\sigma^2)\bigr)
+\]
+względem $\lambda_1$. Gęstość jest wszędzie dodatnia,
+więc łańcuch jest nieredukowalny względem miary
+Lebesgue'a. Dla każdego $R>0$ ciągła gęstość
+ma dodatnie minimum $m_R$ na
+$[-R,R]\times[-R,R]$. Zatem $C=[-R,R]$
+jest mały w jednym kroku:
+dla $x\in C$ mamy $P(x,B)\ge m_R\lambda_1(B\cap C)$.
+Wybieramy $\nu$ jednostajne na $C$ i odpowiednie
+$0<\varepsilon<1$ z $\varepsilon\le2Rm_R$,
+więc $\nu(C)=1$.
+
+Dla $V(x)=1+x^2$ zachodzi
+$PV(x)=1+a^2x^2+\sigma^2$.
+Wybierając $\lambda\in(a^2,1)$, a następnie
+$R$ dostatecznie duże, dla $|x|>R$ mamy
+$1+a^2x^2+\sigma^2\le\lambda(1+x^2)$,
+zaś na $C$ wartość $PV$ jest ograniczona.
+Kryteria dryfu i minoryzacji dają więc dodatnie
+powracanie Harrisa oraz
+$d_{\mathrm{TV}}(P^n(x,\cdot),\pi)\le C(1+x^2)q^{-n}$
+dla pewnych $C<\infty,q>1$.
+Niezmienniczą miarę można tu również wyznaczyć jawnie:
+\[
+ \pi=\Normal\left(0,\frac{\sigma^2}{1-a^2}\right).
+\]
+Istotnie, gdy $X_n$ ma ten rozkład i jest
+niezależny od $Z_{n+1}$, to $aX_n+Z_{n+1}$
+jest normalny, scentrowany i ma wariancję
+$a^2\sigma^2/(1-a^2)+\sigma^2=\sigma^2/(1-a^2)$.
+Jednoznaczność z twierdzenia regeneracyjnego
+identyfikuje to prawo z $\pi$.
+\end{przyklad}
+
+\section{Granice stosowania teorii}
+Nieredukowalność na ogólnej przestrzeni nie jest
+tym samym co osiągalność pojedynczych punktów,
+a dodatnio powracający łańcuch Harrisa nie musi
+spełniać globalnego warunku Doeblina.
+Regeneracja i dryf pozwalają przedstawić jawne
+warunki stabilności oraz jakościowe lub ilościowe
+zbieganie praw w wariacji całkowitej.
+Głębokie twierdzenia o istnieniu małych zbiorów
+i ogólnej aperiodycznej ergodyczności przywołaliśmy
+z dokładnym źródłem, oddzielając je od pełnych
+dowodów w klasie jednokrokowej.
+W następnym rozdziale wykorzystamy topologię
+przestrzeni stanów i przejdziemy do procesów
+Fellera, półgrup i generatorów w czasie ciągłym.
