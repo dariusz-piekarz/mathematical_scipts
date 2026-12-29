@@ -1,6 +1,7 @@
 \chapter{Pomiary powtarzane, sferyczność i modele mieszane}
 \label{ch:repeated-measures}
-\paragraph{Powiązania i odsyłacze.} Zależność pomiarów i procesy stochastyczne omawia tom II, rozdział~\ref{II-ch:procesy}; ANOVA oraz MANOVA znajdują się w rozdziałach~\ref{ch:anova-ancova} i~\ref{ch:manova-mancova}.
+\providecommand{\atlasref}[2]{#2}
+\paragraph{Powiązania i odsyłacze.} Zależność pomiarów i procesy stochastyczne omawia tom II, rozdziały~\atlasref{P2-01::ch:procesy}{o procesach stochastycznych} i~\atlasref{P2-06::ch:gauss}{o procesach gaussowskich}; ANOVA oraz MANOVA znajdują się w rozdziałach~\ref{ch:anova-ancova} i~\ref{ch:manova-mancova}.
 
 
 \section{Jednostka badania, powtórzenie i pseudoreplikacja}
@@ -37,6 +38,34 @@ Nie zakładamy niezależności współrzędnych $Y_i$. Projekt określający kol
 Dla dwóch pomiarów $Y_1,Y_2$ jednej osoby o wariancjach $\sigma_1^2,\sigma_2^2$ i korelacji $\rho$ mamy $\Var(Y_2-Y_1)=\sigma_1^2+\sigma_2^2-2\rho\sigma_1\sigma_2$. Przy dodatniej korelacji porównanie \emph{sparowanych różnic} może być znacznie dokładniejsze niż test zakładający dwie niezależne próby. Nie należy jednak zastępować wielu niezależnych osób wieloma replikatami tej samej osoby.
 \end{przyklad}
 
+\begin{stwierdzenie}[Wariancja średniej przy pseudoreplikacji]
+Niech $n$ niezależnych jednostek ma po $k$ pomiarów
+o wspólnej średniej, wariancji $\sigma^2>0$ i
+wewnątrzjednostkowej korelacji $\rho$ wspólnej
+dla wszystkich różnych par. Dopuszczalny zakres
+przy dodatnio określonej macierzy kowariancji to
+$-1/(k-1)<\rho<1$. Dla średniej
+$\bar Y=(nk)^{-1}\sum_{i,j}Y_{ij}$ mamy
+\[
+ \Var(\bar Y)=\frac{\sigma^2}{nk}(1+(k-1)\rho).
+\]
+Jeżeli $\rho>0$, traktowanie $nk$ obserwacji jak
+niezależnych zaniża rzeczywistą wariancję o czynnik
+$1+(k-1)\rho$.
+\end{stwierdzenie}
+\begin{proof}
+Niezależność między jednostkami daje sumę $n$
+wariancji sumy pomiarów. W obrębie jednostki wariancja
+sumy to $k\sigma^2+k(k-1)\rho\sigma^2$, ponieważ
+mamy $k$ elementów diagonalnych oraz $k(k-1)$
+uporządkowanych par różnych wizyt. Po podzieleniu
+przez $(nk)^2$ otrzymujemy wzór.
+Macierz korelacji to $(1-\rho)I_k+\rho\mathbf1\mathbf1^\top$;
+na przestrzeni kontrastów jej wartość własna
+to $1-\rho$, na rozpiętości $\mathbf1$ to $1+(k-1)\rho$.
+Dodatniość obu wartości daje wskazany zakres.
+\end{proof}
+
 \section{Ortogonalne kontrasty i istota sferyczności}
 \begin{definicja}[Kontrasty i sferyczność]\label{def:sphericity}
 Niech $k\ge2$, $d=k-1$ i niech $C\in\R^{d\times k}$ ma ortonormalne wiersze, $CC^\top=I_d$, $C\mathbf1_k=0$. Macierz $C$ nazywamy \emph{macierzą ortonormalnych kontrastów czasowych}. Dla dodatnio określonej macierzy $\Sigma\in\R^{k\times k}$ niech $\Omega=C\Sigma C^\top$. Mówimy, że zachodzi \emph{sferyczność}, jeżeli istnieje $\sigma_c^2>0$ takie, że $\Omega=\sigma_c^2 I_d$. Definicja nie zależy od wyboru macierzy $C$.
@@ -55,8 +84,36 @@ Niech $P=I_k-k^{-1}\mathbf1_k\mathbf1_k^\top=C^\top C$ będzie rzutem na przestr
 Odwrotnie, niech $D\in\R^{k\times k}$ będzie macierzą o wyrazach $D_{jl}=\Var(Y_j-Y_l)$, czyli $D_{jl}=\Sigma_{jj}+\Sigma_{ll}-2\Sigma_{jl}$. Po obustronnym przemnożeniu przez $P$ składniki postaci $a\mathbf1_k^\top$ i $\mathbf1_k a^\top$ znikają, stąd $PDP=-2P\Sigma P$. Jeżeli $D_{jj}=0$ i $D_{jl}=v$ dla $j\ne l$, to $D=v(\mathbf1_k\mathbf1_k^\top-I_k)$ i $PDP=-vP$. Wynika stąd $P\Sigma P=(v/2)P$, a po pomnożeniu przez $C$ i $C^\top$ otrzymujemy $\Omega=(v/2)I_d$. Gdy $k=2$, przestrzeń kontrastów jest jednowymiarowa, więc każda dodatnia forma kwadratowa jest w niej wielokrotnością identyczności.
 \end{proof}
 
+\begin{wniosek}[Niezmienniczość bazy i ogólna postać sferycznej kowariancji]
+Niech $C,C'$ mają ortonormalne wiersze z przestrzeni
+kontrastów wymiaru $d=k-1$. Wtedy $C'=OC$ dla
+ortogonalnej macierzy $O\in\R^{d\times d}$.
+Sferyczność jest równoważna postaci
+\[
+ \Sigma=\sigma_c^2 I_k+\mathbf1_k v^\top+v\mathbf1_k^\top
+\]
+dla pewnego $v\in\R^k$, przy warunku dodatniej
+określoności całej macierzy.
+\end{wniosek}
+\begin{proof}
+$C^\top C=C'^\top C'=P$ to rzut na przestrzeń
+kontrastów. Macierz $O=C'C^\top$ spełnia
+$OO^\top=C'PC'^\top=I_d$ i $OC=C'P=C'$, co
+dowodzi pierwszego wyniku i niezmienniczości
+warunku $C\Sigma C^\top=\sigma_c^2I_d$.
+Niech $e=k^{-1/2}\mathbf1_k$ oraz
+$A=\Sigma-\sigma_c^2 I_k$. Sferyczność jest równoważna
+$PAP=0$, gdzie $P=I_k-ee^\top$.
+Rozwijając $A=(P+ee^\top)A(P+ee^\top)$ otrzymujemy
+$A=e(PAe)^\top+(PAe)e^\top+(e^\top Ae)ee^\top$
+z symetrii $A$. Po przyjęciu
+$v=k^{-1/2}(PAe+(e^\top Ae)e/2)$ daje to
+podaną postać. Odwrotnie, dla takiej macierzy $A$
+z $P\mathbf1_k=0$ wynika $PAP=0$.
+\end{proof}
+
 \begin{uwaga}[Sferyczność to nie to samo co niezależność ani compound symmetry]
-Silniejszym warunkiem jest \emph{symetria złożona} (ang. \emph{compound symmetry}), czyli $\Sigma=\sigma^2I_k+\tau^2\mathbf1_k\mathbf1_k^\top$ w dopuszczalnym zakresie parametrów. Oznacza ona wspólne wariancje i wspólne kowariancje wszystkich par; implikuje sferyczność, ale nie jest z nią równoważna. Na przykład dla $k=3$ wektor $v=(0{,}1,0,-0{,}1)^\top$ i $\Sigma=I_3+\mathbf1_3v^\top+v\mathbf1_3^\top$ dają dodatnio określoną macierz (norma operatorowa perturbacji jest mniejsza od $2\sqrt3\|v\|_2<1$), dla której $P\Sigma P=P$, choć przekątne i pozaprzekątne wyrazy $\Sigma$ nie są stałe.
+Silniejszym warunkiem jest \emph{symetria złożona} (ang. \emph{compound symmetry}), czyli $\Sigma=\sigma^2I_k+\tau\mathbf1_k\mathbf1_k^\top$ dla $\sigma^2>0$ i $\tau>-\sigma^2/k$. Oznacza ona wspólne wariancje i wspólne kowariancje wszystkich par; implikuje sferyczność, ale nie jest z nią równoważna. Na przykład dla $k=3$ wektor $v=(0{,}1,0,-0{,}1)^\top$ i $\Sigma=I_3+\mathbf1_3v^\top+v\mathbf1_3^\top$ dają dodatnio określoną macierz (norma operatorowa perturbacji nie przekracza $2\sqrt3\|v\|_2<1$), dla której $P\Sigma P=P$, choć przekątne i pozaprzekątne wyrazy $\Sigma$ nie są stałe.
 \end{uwaga}
 
 \section{Dokładny test \texorpdfstring{$F$}{F} w klasycznej RM--ANOVA}
@@ -72,9 +129,101 @@ Niech $n\ge2$, $k\ge2$, $d=k-1$, a $Y_i\sim\Normal_k(\mu,\Sigma)$ będą niezale
 W modelu kontrastów $Z_i$ są niezależne o rozkładzie $\Normal_d(C\mu,\sigma_c^2 I_d)$. Pod $H_0$ wektory te są centrowane. Ortogonalny obrót współrzędnych w przestrzeni $\R^n$ osób rozdziela ich macierz na wiersz $\sqrt n\,\bar Z$ oraz $n-1$ wierszy będących kontrastami między osobami. Ze względu na wspólną izotropową macierz kowariancji te $n$ wierszy są niezależne, a ich współrzędne mają rozkład $\Normal(0,\sigma_c^2)$. Zatem $n\|\bar Z\|_2^2/\sigma_c^2\sim\chi_d^2$ oraz $\sum_i\|Z_i-\bar Z\|_2^2/\sigma_c^2\sim\chi_{(n-1)d}^2$, niezależnie. Ich odpowiednio przeskalowany iloraz ma deklarowany rozkład.
 \end{proof}
 
+\begin{wniosek}[Moc pod alternatywą i klasyczne sumy kwadratów]
+Przy sferyczności i dowolnym $\mu$ statystyka
+$F_{\mathrm{RM}}$ ma rozkład niecentralny
+$F_{d,(n-1)d}(n\|C\mu\|_2^2/\sigma_c^2)$.
+Jeśli $\bar Y_{\cdot j}$ oznacza średnią po osobach
+w terminie $j$, $\bar Y_{i\cdot}$ średnią osoby $i$,
+a $\bar Y_{\cdot\cdot}$ średnią globalną, to licznik
+i mianownik przed normalizacją stopniami swobody
+są równe odpowiednio
+\[
+ \begin{aligned}
+ SS_T&=n\sum_j(\bar Y_{\cdot j}-\bar Y_{\cdot\cdot})^2,\\
+ SS_E&=\sum_{i,j}(Y_{ij}-\bar Y_{i\cdot}
+ -\bar Y_{\cdot j}+\bar Y_{\cdot\cdot})^2.
+ \end{aligned}
+\]
+\end{wniosek}
+\begin{proof}
+W dowodzie twierdzenia~\ref{thm:rm-F} pierwszy
+znormalizowany wiersz ma teraz średnią
+$\sqrt n C\mu/\sigma_c$, a pozostałe średnią zero.
+Jego kwadrat normy to niecentralny chi-kwadrat
+z $d$ stopniami swobody i podanym parametrem
+niecentralności, niezależny od centralnej sumy kwadratów
+pozostałych wierszy. To daje rozkład $F$.
+Ponieważ $\|Cx\|_2^2=x^\top Px=\|Px\|_2^2$,
+wektor $P\bar Y$ to średnie terminów po odjęciu
+średniej globalnej, co daje $SS_T$.
+Dla $Y_i-\bar Y$ rzut $P$ odejmuje średnią tego
+wektora, równą $\bar Y_{i\cdot}-\bar Y_{\cdot\cdot}$,
+po czym suma kwadratów jego składowych daje $SS_E$.
+\end{proof}
+
+\begin{twierdzenie}[Dokładna reprezentacja bez sferyczności]
+Przy założeniach normalności i niezależności osób,
+pod $H_0:C\mu=0$, jeśli $\Omega=C\Sigma C^\top$ ma
+wartości własne $\lambda_j>0$, to
+\[
+ F_{\mathrm{RM}}\stackrel d=
+ \frac{\sum_{j=1}^d\lambda_j U_j/d}
+      {\sum_{j=1}^d\lambda_j V_j/((n-1)d)},
+ \quad U_j\sim\chi^2_1,\quad V_j\sim\chi^2_{n-1},
+\]
+gdzie wszystkie $U_j,V_j$ są niezależne.
+Dla ustalonego $d$ i $n\to\infty$ granicą statystyki
+jest $\sum_j\lambda_jU_j/\operatorname{tr}\Omega$.
+\end{twierdzenie}
+\begin{proof}
+Zastosujmy ortogonalną diagonalizację $\Omega$ do
+każdego wektora kontrastów. Norma euklidesowa jest
+zachowana, a składowe są niezależne przez normalność
+i diagonalną kowariancję. Dla każdej współrzędnej
+średnia i reszty mają niezależne rozkłady normalnej
+średniej i chi-kwadrat znane z
+twierdzenia~\ref{thm:normal-sampling}.
+Otrzymujemy niezależność wszystkich składników oraz
+identyczny rozkład ilorazu z definicji.
+Ponieważ $V_j/(n-1)\to1$ w prawdopodobieństwie
+(wariancja $2/(n-1)$), mianownik zbiega
+do $(\operatorname{tr}\Omega)/d>0$.
+Rozkład licznika jest stały, więc Slutsky daje tezę.
+\end{proof}
+
 \begin{uwaga}[Co się zmienia bez sferyczności?]
-Jeżeli $\Omega=C\Sigma C^\top$ ma różne wartości własne $\lambda_1,\ldots,\lambda_d$, to pod $H_0$ kwadrat normy średniej z kontrastów ma rozkład sumy $\sum_{j=1}^d\lambda_j Z_j^2$ z niezależnymi $Z_j\sim\Normal(0,1)$. Odpowiedni iloraz w ogólności nie jest dokładnie rozkładem $F$. Dla dwóch terminów ($d=1$) problem sferyczności nie występuje i test odpowiada sparowanemu testowi $t$ po podniesieniu statystyki do kwadratu.
+Jeżeli $\Omega=C\Sigma C^\top$ ma różne wartości własne $\lambda_1,\ldots,\lambda_d$, to pod $H_0$ $n\|\bar Z\|_2^2$ ma rozkład sumy $\sum_{j=1}^d\lambda_j Z_j^2$ z niezależnymi $Z_j\sim\Normal(0,1)$. Odpowiedni iloraz w ogólności nie jest dokładnie rozkładem $F$. Dla dwóch terminów ($d=1$) problem sferyczności nie występuje i test odpowiada sparowanemu testowi $t$ po podniesieniu statystyki do kwadratu.
 \end{uwaga}
+
+\begin{twierdzenie}[Dokładna alternatywa wielowymiarowa bez sferyczności]
+Jeżeli $n>d=k-1$, to dla niezależnych normalnych
+wektorów kontrastów przy hipotezie $C\mu=0$
+\[
+ \frac{n-d}{d(n-1)}n\bar Z^\top S_C^{-1}\bar Z
+ \sim F_{d,n-d},
+\]
+gdzie $S_C$ jest empiryczną macierzą kowariancji
+kontrastów, bez założenia sferyczności.
+\end{twierdzenie}
+\begin{proof}
+Macierz $\Omega=C\Sigma C^\top$ jest dodatnio określona,
+ponieważ $C$ ma pełną rangę wierszową.
+$Z_i=CY_i$ są niezależne normalne w $\R^d$,
+a hipoteza o równości średnich terminów jest
+równoważna $\E Z_i=0$. Stosujemy test Hotellinga dla
+pojedynczej próby z rozdziału~\ref{ch:manova-mancova}
+w wymiarze $d$, z liczebnością $n$ i nieznaną
+dodatnio określoną kowariancją $\Omega$.
+\end{proof}
+
+Gdy $n\le d$, macierz $S_C$ ma rząd co najwyżej
+$n-1<d$ i nie można odwracać jej w tym teście.
+Nie wolno wtedy bez uzasadnienia zastępować odwrotności
+pseudoodwrotnością i zachowywać tego samego rozkładu $F$.
+Klasyczna RM--ANOVA przy sferyczności pozostaje jednak
+określona dla $n\ge2$ i $d\ge1$, gdyż używa śladu,
+a nie odwrotności macierzy.
 
 \section{Test Mauchly'ego i poprawki Greenhouse'a--Geissera oraz Huynha--Feldta}
 \begin{definicja}[Współczynnik $\epsilon$ i estymator GG]\label{def:gg-epsilon}
@@ -94,6 +243,52 @@ Dla każdej dodatnio określonej macierzy $\Omega\in\R^{d\times d}$, $d\ge1$, za
 Dla dodatnich wartości własnych $\lambda_1,\ldots,\lambda_d$ otrzymujemy $\epsilon=(\sum_j\lambda_j)^2/(d\sum_j\lambda_j^2)$. Górne ograniczenie jest nierównością Cauchy'ego--Schwarza i zamienia się w równość dokładnie przy wszystkich $\lambda_j$ jednakowych. Dolne ograniczenie wynika z $\sum_j\lambda_j^2\le(\sum_j\lambda_j)^2$; dla dodatnio określonej macierzy o $d>1$ jest ono w rzeczywistości ostre jedynie w granicy degeneracji. Dla $d=1$ mamy $\epsilon=1$.
 \end{proof}
 
+\begin{stwierdzenie}[Uzasadnienie momentowe korekty GG]
+W reprezentacji bez sferyczności niech
+$L=\sum_j\lambda_j U_j$, $M=\sum_j\lambda_j V_j$.
+Przybliżamy rozkłady $L,M$ przez niezależne
+$c\chi^2_f$ i $c\chi^2_g$ o tych samych średnich
+i wariancjach co $L,M$. Wtedy
+\[
+ f=d\epsilon,\qquad g=(n-1)d\epsilon,\qquad
+ c=\frac{\sum_j\lambda_j^2}{\sum_j\lambda_j}.
+\]
+Iloraz z twierdzenia o dokładnej reprezentacji
+jest zatem przybliżony przez $F_{d\epsilon,(n-1)d\epsilon}$.
+Nie jest to równość rozkładów przy ogólnej $\Omega$.
+\end{stwierdzenie}
+\begin{proof}
+$\E L=\sum_j\lambda_j$, $\Var(L)=2\sum_j\lambda_j^2$
+z niezależności. Zrównać je z $cf,2c^2f$ można
+jednoznacznie przez
+$c=(\sum_j\lambda_j^2)/(\sum_j\lambda_j)$
+i $f=(\sum_j\lambda_j)^2/\sum_j\lambda_j^2=d\epsilon$.
+Dla $M$ oba momenty są $(n-1)$ razy takie jak dla $L$,
+więc skala $c$ jest ta sama, a liczba stopni swobody
+wynosi $g=(n-1)f$. Wstawiając te zastępniki
+do ilorazu zachowujemy współczynnik $g/f=n-1$,
+co daje rozkład $F_{f,g}$.
+\end{proof}
+
+\begin{wniosek}[Zgodność estymatora niesferyczności]
+Dla ustalonego $d$ i $n\to\infty$ w modelu
+normalnych niezależnych wektorów kontrastów
+$\widehat\epsilon_{\mathrm{GG}}\to\epsilon$ prawie na pewno.
+\end{wniosek}
+\begin{proof}
+Każda współrzędna $S_C$ jest sumą empirycznego
+drugiego momentu i odjętego iloczynu empirycznych
+średnich z nieistotnym czynnikiem $n/(n-1)$.
+Wszystkie momenty pierwszego i drugiego rzędu
+istnieją, więc silne prawo wielkich liczb daje
+$S_C\to\Omega$ współrzędna po współrzędnej.
+Przy ustalonym $d$ jest to zbieżność w normie.
+$\Omega$ jest dodatnio określona, więc od pewnego $n$
+prawie na pewno $S_C$ jest dodatnio określona.
+Ciągłość funkcji śladu i ilorazu z dodatnim
+mianownikiem daje tezę.
+\end{proof}
+
 \begin{definicja}[Statystyka Mauchly'ego]\label{def:mauchly}
 Niech $n>d$, $d=k-1\ge2$, $S_C$ będzie dodatnio określona jak w definicji~\ref{def:gg-epsilon}. Definiujemy $W_M=\det(S_C)/[\operatorname{tr}(S_C)/d]^d$. Z nierówności między średnią geometryczną i arytmetyczną wartości własnych wynika $0<W_M\le1$. Małe wartości sygnalizują odstępstwo od sferyczności. Przy niezależnych normalnych wektorach kontrastów, pod hipotezą \emph{sferyczności macierzy kowariancji}, dla ustalonego $d$ i $n\to\infty$ stosuje się przybliżenie
 \[
@@ -101,6 +296,141 @@ Niech $n>d$, $d=k-1\ge2$, $S_C$ będzie dodatnio określona jak w definicji~\ref
 \]
 Rozkład zerowy statystyki $T_M$ przybliża rozkład $\chi^2_{d(d+1)/2-1}$. Jest to \emph{przybliżenie}, nie skończonopróbkowa równość rozkładów.
 \end{definicja}
+
+\begin{stwierdzenie}[Statystyka Mauchly'ego jako iloraz wiarygodności]
+Dla $n>d$ niezależnych normalnych wektorów kontrastów
+o nieznanej średniej i dodatnio określonej kowariancji
+iloraz zmaksymalizowanych wiarygodności hipotezy
+$\Omega=\sigma_c^2I_d$, $\sigma_c^2>0$, względem modelu
+bez ograniczenia kowariancji wynosi $W_M^{n/2}$.
+\end{stwierdzenie}
+\begin{proof}
+Dla ustalonej kowariancji maksimum po średniej to
+$\bar Z$: suma iloczynów odchyleń od dowolnego $m$
+jest sumą macierzy $(n-1)S_C$ i
+$n(\bar Z-m)(\bar Z-m)^\top$, której drugi składnik
+po pomnożeniu przez $\Omega^{-1}$ ma nieujemny ślad,
+zerowy tylko dla $m=\bar Z$. Niech $T=(n-1)S_C$.
+Po maksymalizacji po średniej ujemny podwojony logarytm
+wiarygodności bez stałej jest
+$n\log\det\Omega+\operatorname{tr}(\Omega^{-1}T)$.
+Jak w dowodzie ilorazu wiarygodności MANOVA,
+minimum po dowolnej dodatnio określonej kowariancji
+to $\widehat\Omega=T/n$ z nierówności
+$\operatorname{tr}A-\log\det A\ge d$.
+Po ograniczeniu $\Omega=uI_d$ minimalizujemy
+$nd\log u+\operatorname{tr}T/u$, którego pochodna
+$(ndu-\operatorname{tr}T)/u^2$ zmienia znak przy
+$\widehat u=\operatorname{tr}T/(nd)$.
+W obu minimach człon śladowy ma wartość $nd$,
+więc iloraz maksimum wiarygodności wynosi
+$(\det(T/n)/[\operatorname{tr}T/(nd)]^d)^{n/2}
+=W_M^{n/2}$. Prawie pewną dodatnią określoność $S_C$
+przy $n>d$ zapewnia rozkład Wisharta.
+\end{proof}
+
+\begin{twierdzenie}[Asymptotyka statystyki Mauchly'ego]
+\label{thm:rp4-30-mauchly-limit}
+Przy niezależnych normalnych wektorach kontrastów
+o kowariancji $\Omega=\sigma_c^2 I_d$, ustalonym $d\ge2$
+i $n\to\infty$ zachodzi
+\[
+ -(n-1)\log W_M\Rightarrow\chi^2_{d(d+1)/2-1}.
+\]
+Wobec tego ten sam rozkład graniczny ma skorygowana
+statystyka $T_M$ z definicji, ponieważ jej czynnik
+przed logarytmem różni się od $n-1$ o stałą
+dla ustalonego $d$.
+\end{twierdzenie}
+\begin{proof}
+Niech $\nu=n-1$. Z wniosku o niezależności
+średniej i macierzy reszt w wielowymiarowym modelu
+normalnym (rozdział~\ref{ch:manova-mancova}) mamy
+$\nu S_C/\sigma_c^2\sim W_d(I_d,\nu)$.
+Wybierając niezależne standardowe wektory normalne
+$G_i\in\R^d$ dla $1\le i\le\nu$, możemy więc
+pracować z równą rozkładem macierzą
+$S_C/\sigma_c^2=\nu^{-1}\sum_iG_iG_i^\top$
+i z perturbacją $A_\nu=S_C/\sigma_c^2-I_d$.
+W przestrzeni symetrycznych macierzy $\mathrm{Sym}_d$
+z iloczynem Frobeniusa $\langle A,B\rangle=\operatorname{tr}(AB)$
+wybierzmy dowolną bazę ortonormalną $M_1,\ldots,M_h$,
+gdzie $h=d(d+1)/2$.
+Dla jednego standardowego $G$ mamy
+$\E\langle GG^\top-I_d,M_i\rangle=0$.
+Z rachunku czwartego momentu normalnego
+w rozdziale~\ref{ch:manova-mancova} otrzymujemy
+\[
+ \begin{aligned}
+ &\Cov(G^\top M_iG,G^\top M_jG)\\
+ &\qquad=
+ \sum_{a,b,c,e}(M_i)_{ab}(M_j)_{ce}
+       (\delta_{ac}\delta_{be}+\delta_{ae}\delta_{bc})\\
+ &\qquad=2\operatorname{tr}(M_iM_j)=2\delta_{ij}.
+ \end{aligned}
+\]
+Zatem wielowymiarowe CTG dla sum niezależnych
+macierzy, traktowanych w tej bazie jako wektory w
+$\R^h$, daje $\sqrt\nu A_\nu\Rightarrow G_*$,
+gdzie $G_*$ ma współrzędne niezależne o
+rozkładzie $\Normal(0,2)$ w tej bazie.
+W szczególności $\|A_\nu\|=O_\Prob(\nu^{-1/2})$.
+Dla macierzy symetrycznej $A$ o małej normie
+jej wszystkie wartości własne mają mały moduł,
+a rozwinięcie logarytmu $\log(1+t)=t-t^2/2+O(|t|^3)$
+daje w ustalonym wymiarze
+\[
+ \log\det(I_d+A)=\operatorname{tr}A-
+       \tfrac12\operatorname{tr}(A^2)+O(\|A\|^3).
+\]
+Analogicznie
+$d\log(1+\operatorname{tr}(A)/d)
+=\operatorname{tr}A-(\operatorname{tr}A)^2/(2d)+O(\|A\|^3)$.
+Z definicji $W_M$ skala $\sigma_c^2$ się skraca;
+po odjęciu obu wzorów i pomnożeniu przez $\nu$ mamy
+\[
+ -\nu\log W_M
+ =\tfrac12\left\|\sqrt\nu\left(
+ A_\nu-\frac{\operatorname{tr}(A_\nu)}dI_d
+ \right)\right\|_F^2+o_\Prob(1).
+\]
+Ostatni błąd jest $O_\Prob(\nu^{-1/2})$.
+Odwzorowanie $A\mapsto A-\operatorname{tr}(A)I_d/d$
+jest rzutem ortogonalnym w $\mathrm{Sym}_d$
+na podprzestrzeń macierzy o śladzie zero,
+o wymiarze $h-1$. W bazie ortonormalnej dostosowanej
+do rzutu współrzędne $G_*$ nadal są niezależnymi
+normalnymi o wariancji $2$, ponieważ ich macierz
+kowariancji to $2I_h$. Kwadrat normy rzutu
+podzielony przez dwa ma więc rozkład $\chi^2_{h-1}$.
+Z CTG i ciągłości rzutu oraz normy dostajemy tezę.
+Ponieważ czynnik korygujący $T_M$ podzielony przez
+$\nu$ dąży do jedności, Slutsky daje drugą tezę.
+\end{proof}
+Dowód ustala rozkład graniczny, a nie dokładność
+wyższych rzędów konkretnego czynnika korygującego.
+
+\begin{wniosek}[Skończonopróbkowa symulacja pod sferycznością]
+Przy $n>d$ pod hipotezą sferyczności rozkład $W_M$
+zależy tylko od $n$ i $d$. Generując niezależne
+$W^{*(b)}\sim W_d(I_d,n-1)$ i dla każdej macierzy
+obliczając $w_b=\det W^{*(b)}/(\operatorname{tr}W^{*(b)}/d)^d$,
+otrzymujemy poprawną symulacyjną wartość p
+\[
+ p_{MC}=\frac{1+\sum_{b=1}^B\ind{\{w_b\le W_M\}}}{B+1}.
+\]
+\end{wniosek}
+\begin{proof}
+Skala $\sigma_c^2$ skraca się w ilorazie, a z
+reprezentacji Wisharta w poprzednim dowodzie wynika
+wspólny rozkład $W_M$ i każdego $w_b$.
+Symulacje są niezależne od siebie i od próby,
+więc lista z obserwowaną statystyką jest wymienna.
+Ranga obserwowanej wartości rosnąco po losowym
+rozstrzygnięciu remisów jest jednostajna, a licznik
+jest nie mniejszy od tej rangi. Stąd
+$\Prob(p_{MC}\le\alpha)\le\lfloor\alpha(B+1)\rfloor/(B+1)$.
+\end{proof}
 
 \begin{uwaga}[Dwa problemy z automatycznym testowaniem sferyczności]
 Test Mauchly'ego wymaga modelowych warunków kalibracji i ma ograniczoną moc przy niewielkiej liczbie osób. Brak odrzucenia nie dowodzi sferyczności. Wybór korekty wyłącznie na podstawie testu Mauchly'ego może dodatkowo komplikować kontrolę poziomu błędu całej procedury. Warto obok testu podać oszacowanie $\widehat\epsilon$, liczbę terminów, wykres średnich i oszacowania różnic wraz z niepewnością.
@@ -114,6 +444,22 @@ W klasycznej jednoczynnikowej RM--ANOVA statystykę liczbową $F_{\mathrm{RM}}$ 
 W praktyce, gdy wzór HF prowadzi poza przedział, używa się ograniczenia do $[1/d,1]$ i trzeba sprawdzić przyjętą w programie odmianę poprawki (niektóre implementacje stosują również modyfikację Lecoutre'a). Te procedury mają naturę przybliżeń; nie odzyskują dokładnego rozkładu $F$ przy dowolnej macierzy kowariancji.
 \end{definicja}
 
+\begin{wniosek}[Granica poprawki Huynha--Feldta]
+Dla ustalonego $d$ wraz z $n\to\infty$ korekta
+Huynha--Feldta z obcięciem do $[1/d,1]$ zbiega
+prawie na pewno do $\epsilon$.
+\end{wniosek}
+\begin{proof}
+Współczynnik przed obcięciem zapisujemy jako
+\[
+ \frac{\widehat\epsilon_{\mathrm{GG}}-2/(nd)}
+ {1-(1+d\widehat\epsilon_{\mathrm{GG}})/n}.
+\]
+Na mocy zgodności GG licznik dąży do $\epsilon$,
+mianownik do jedności, a ciągła funkcja obcięcia
+nie zmienia granicy należącej do $[1/d,1]$.
+\end{proof}
+
 \begin{przyklad}[Dlaczego stopnie swobody bywają niecałkowite?]
 Przy $k=4$ terminach i $n=30$ osobach mamy $d=3$, klasyczne stopnie swobody $3$ i $87$. Jeżeli $\widehat\epsilon_{\mathrm{GG}}=0{,}65$, przy ocenie p pozostawiamy obserwowaną statystykę $F$, ale używamy $F_{1{,}95;\,56{,}55}$. Nie oznacza to, że liczba obserwacji została zmieniona: zmieniamy przybliżenie rozkładu referencyjnego w celu uwzględnienia nierównej zmienności kontrastów.
 \end{przyklad}
@@ -124,7 +470,7 @@ Niech $i=1,\ldots,n$ indeksuje niezależne jednostki, a $m_i\ge1$ ich liczbę po
 \[
  Y_i=X_i\beta+Z_i b_i+\varepsilon_i,
 \]
-gdzie $Y_i\in\R^{m_i}$, $X_i\in\R^{m_i\times r}$, $Z_i\in\R^{m_i\times q}$ są zadane, $\beta\in\R^r$ jest wektorem efektów stałych, $b_i\sim\Normal_q(0,D)$ losowym efektem jednostki, a $\varepsilon_i\sim\Normal_{m_i}(0,R_i)$ błędem wewnątrz jednostki. Zakładamy, że rodziny $(b_i,\varepsilon_i)$ są niezależne między jednostkami i $b_i\perp\varepsilon_i$, przy dodatnio półokreślonej $D$ i dodatnio określonych $R_i$.
+gdzie $Y_i\in\R^{m_i}$, $X_i\in\R^{m_i\times r}$, $Z_i\in\R^{m_i\times q}$ są zadane, $\beta\in\R^r$ jest wektorem efektów stałych, $b_i\sim\Normal_q(0,D)$ losowym efektem jednostki, a $\varepsilon_i\sim\Normal_{m_i}(0,R_i)$ błędem wewnątrz jednostki. Zakładamy, że rodziny $(b_i,\varepsilon_i)$ są niezależne między jednostkami oraz że $b_i$ i $\varepsilon_i$ są niezależne, przy dodatnio półokreślonej $D$ i dodatnio określonych $R_i$.
 \end{definicja}
 
 \begin{twierdzenie}[Marginalny rozkład w modelu mieszanym]\label{thm:lmm-marginal}
@@ -132,18 +478,117 @@ W modelu~\ref{def:lmm}, dla każdej jednostki $i$ zachodzi
 \[
  Y_i\sim\Normal_{m_i}(X_i\beta,V_i),\qquad V_i=Z_iDZ_i^\top+R_i.
 \]
-Jeżeli $V_i$ są znane i dodatnio określone, a $X$ powstała przez pionowe zestawienie $X_i$ ma pełną rangę, uogólniony estymator najmniejszych kwadratów
+Macierze $V_i$ są dodatnio określone z założeń modelu. Jeżeli są znane, a $X$ powstała przez pionowe zestawienie $X_i$ ma pełną rangę, uogólniony estymator najmniejszych kwadratów
 \[
  \widehat\beta_{\mathrm{GLS}}=\left(\sum_iX_i^\top V_i^{-1}X_i\right)^{-1}\sum_iX_i^\top V_i^{-1}Y_i
 \]
-jest nieobciążony i ma macierz kowariancji $\left(\sum_iX_i^\top V_i^{-1}X_i\right)^{-1}$.
+ma rozkład normalny, jest nieobciążony i ma macierz kowariancji $\left(\sum_iX_i^\top V_i^{-1}X_i\right)^{-1}$.
 \end{twierdzenie}
 \begin{proof}
-Wektor $Z_ib_i+\varepsilon_i$ jest sumą niezależnych normalnych wektorów, więc jest normalny, a jego kowariancja jest sumą macierzy $Z_iDZ_i^\top$ i $R_i$. Wstawienie $Y_i=X_i\beta+\xi_i$ do wzoru GLS daje różnicę $\widehat\beta_{\mathrm{GLS}}-\beta=A^{-1}\sum_iX_i^\top V_i^{-1}\xi_i$, gdzie $A=\sum_iX_i^\top V_i^{-1}X_i$. Wartość oczekiwana jest zerowa. Ponieważ $\xi_i$ są niezależne między jednostkami, wariancja sumy jest $\sum_iX_i^\top V_i^{-1}V_iV_i^{-1}X_i=A$. Ostatecznie $\Cov(\widehat\beta_{\mathrm{GLS}})=A^{-1}$.
+Wektor $Z_ib_i+\varepsilon_i$ jest sumą niezależnych normalnych wektorów, więc jest normalny, a jego kowariancja jest sumą macierzy $Z_iDZ_i^\top$ i $R_i$. Dodatnia określoność wynika z $Z_iDZ_i^\top$ dodatnio półokreślonej i $R_i$ dodatnio określonej. Macierz $A=\sum_iX_i^\top V_i^{-1}X_i$ jest dodatnio określona, ponieważ dla $u\ne0$ pełna ranga $X$ zapewnia niezerowość co najmniej jednego $X_i u$, a $u^\top Au=\sum_i\|V_i^{-1/2}X_i u\|_2^2$. Wstawienie $Y_i=X_i\beta+\xi_i$ do wzoru GLS daje różnicę $\widehat\beta_{\mathrm{GLS}}-\beta=A^{-1}\sum_iX_i^\top V_i^{-1}\xi_i$, gdzie $A=\sum_iX_i^\top V_i^{-1}X_i$. Wartość oczekiwana jest zerowa. Ponieważ $\xi_i$ są niezależne między jednostkami, wariancja sumy jest $\sum_iX_i^\top V_i^{-1}V_iV_i^{-1}X_i=A$. Ostatecznie $\Cov(\widehat\beta_{\mathrm{GLS}})=A^{-1}$. Normalność wynika z liniowego odwzorowania niezależnych wektorów normalnych.
+\end{proof}
+
+\begin{stwierdzenie}[Warunkowa predykcja efektu losowego]
+Dla jednej jednostki w modelu mieszanym przy znanych
+$\beta,D,R_i$ zachodzi
+\[
+ \begin{aligned}
+ \E(b_i\mid Y_i)&=DZ_i^\top V_i^{-1}(Y_i-X_i\beta),\\
+ \Cov(b_i\mid Y_i)&=D-DZ_i^\top V_i^{-1}Z_iD.
+ \end{aligned}
+\]
+Wynik jest prawdziwy również dla osobliwej macierzy $D$. Zastąpienie nieznanego $\beta$ i parametrów kowariancji estymatorami wymaga osobnego rachunku niepewności.
+\end{stwierdzenie}
+\begin{proof}
+Wektor $(b_i,Y_i-X_i\beta)$ jest wspólnie normalny
+(możliwie zdegenerowany), z macierzami kowariancji
+bloków $D,V_i$ i kowariancją krzyżową $DZ_i^\top$.
+Niech $K=DZ_i^\top V_i^{-1}$ oraz
+$w=b_i-K(Y_i-X_i\beta)$. Wektor $w$ i wektor
+$Y_i-X_i\beta$ są wspólnie normalne i mają kowariancję
+krzyżową $DZ_i^\top-KV_i=0$. Ich funkcja
+charakterystyczna dzieli się na iloczyn nawet przy
+osobliwej macierzy kowariancji, więc są niezależne.
+Średnia $w$ jest zerowa, stąd wzór warunkowej
+średniej. Rozwinięcie kowariancji reszty daje
+$D-KZ_iD-DZ_i^\top K^\top+KV_iK^\top
+=D-DZ_i^\top V_i^{-1}Z_iD$, co przez niezależność
+jest także kowariancją warunkową.
+\end{proof}
+
+\begin{stwierdzenie}[Losowy wyraz wolny: odwrotność i wyznacznik bloku]
+Dla modelu $Y_i=X_i\beta+a_i\mathbf1_{m_i}+\varepsilon_i$,
+gdzie $a_i\sim\Normal(0,\tau^2)$ z $\tau^2\ge0$
+i $\varepsilon_i\sim\Normal_{m_i}(0,\sigma^2 I_{m_i})$,
+$\sigma^2>0$, z niezależnością, niech
+$\lambda=\tau^2/\sigma^2$. Wtedy
+\[
+ \begin{aligned}
+ V_i&=\sigma^2(I_{m_i}+\lambda\mathbf1\mathbf1^\top),\\
+ V_i^{-1}&=\sigma^{-2}\left(I_{m_i}-
+ \frac{\lambda}{1+m_i\lambda}\mathbf1\mathbf1^\top\right),\\
+ \det V_i&=(\sigma^2)^{m_i}(1+m_i\lambda).
+ \end{aligned}
+\]
+W szczególności korelacja dwóch różnych pomiarów
+w tej samej jednostce wynosi
+$\tau^2/(\sigma^2+\tau^2)$.
+\end{stwierdzenie}
+\begin{proof}
+Pierwszy wzór wynika z marginalnej kowariancji.
+Macierz $I+\lambda\mathbf1\mathbf1^\top$ działa
+jak identyczność na podprzestrzeni ortogonalnej
+do $\mathbf1$, a na rozpiętości $\mathbf1$ przez
+mnożenie przez $1+m_i\lambda>0$. Stąd wyznacznik
+i wzór odwrotności, przy czym
+$m_i^{-1}\mathbf1\mathbf1^\top$ jest rzutem na
+ostatnią podprzestrzeń. Dla $j\ne l$ kowariancja
+wynosi $\tau^2$, a wariancja każdego pomiaru
+$\sigma^2+\tau^2$, co daje korelację.
+\end{proof}
+
+\begin{stwierdzenie}[Profilowanie wiarygodności w modelu losowego wyrazu wolnego]
+Niech $M=\sum_i m_i>r$ i dla ustalonego $\lambda\ge0$
+oznaczmy $K_i=I_{m_i}+\lambda\mathbf1\mathbf1^\top$.
+Przy pełnej randze $X$ i dodatniej resztowej formie
+$Q_\lambda=\sum_i(Y_i-X_i\widehat\beta_\lambda)^\top
+K_i^{-1}(Y_i-X_i\widehat\beta_\lambda)>0$,
+gdzie $\widehat\beta_\lambda$ jest GLS z blokami $K_i$,
+profilowy estymator ML $\sigma^2$ wynosi $Q_\lambda/M$,
+a do wyboru $\lambda$ minimalizujemy
+\[
+ M\log(Q_\lambda/M)+\sum_i\log(1+m_i\lambda)
+\]
+po dziedzinie $\lambda\ge0$ (o ile minimum istnieje).
+\end{stwierdzenie}
+\begin{proof}
+Z niezależności i rozkładów normalnych bloków
+podwojony ujemny logarytm wiarygodności, bez stałej, to
+\[
+ M\log\sigma^2+\sum_i\log\det K_i+
+ \frac1{\sigma^2}\sum_i(Y_i-X_i\beta)^\top K_i^{-1}(Y_i-X_i\beta).
+\]
+Dla ustalonego $\lambda,\sigma^2$ minimalizuje go
+$\widehat\beta_\lambda$ (po wybieleniu bloków
+stosujemy MNK). Pozostający składnik w $u=\sigma^2$
+to $M\log u+Q_\lambda/u$; jego pochodna
+$(Mu-Q_\lambda)/u^2$ zmienia znak z ujemnego na
+dodatni przy $u=Q_\lambda/M$. Wstawiając wartość
+minimum usuwamy stały człon $M$ i z poprzedniego
+stwierdzenia $\det K_i=1+m_i\lambda$, co daje cel
+profilowy. Zdarzenie $Q_\lambda=0$ oznacza
+$Y\in\operatorname{im}X$, gdyż wszystkie $K_i^{-1}$
+są dodatnio określone; przy normalnym niezdegenerowanym
+modelu i $M>r$ ten zbiór ma prawdopodobieństwo zero.
 \end{proof}
 
 \begin{przyklad}[Losowy punkt początkowy i losowe nachylenie]
-Dla czasu $t_{ij}$ można przyjąć $Y_{ij}=\beta_0+\beta_1t_{ij}+b_{0i}+b_{1i}t_{ij}+\varepsilon_{ij}$, gdzie $(b_{0i},b_{1i})$ jest dwuwymiarowym normalnym wektorem losowym. Wariancja $Y_{ij}$ i kowariancja między wizytami zależą teraz od czasów $t_{ij}$, co nie odpowiada na ogół sferyczności. Model mieszany dopuszcza różną liczbę pomiarów na osobę i rzeczywiste, nierównomiernie rozłożone chwile pomiaru. Dla danych bez kompletu wizyt wnioskowanie na podstawie obserwowanych danych wymaga jednak uzasadnionego mechanizmu brakowania, np. MAR, oraz poprawnego modelu warunkowego; sam program nie usuwa problemu MNAR.
+Dla czasu $t_{ij}$ można przyjąć $Y_{ij}=\beta_0+\beta_1t_{ij}+b_{0i}+b_{1i}t_{ij}+\varepsilon_{ij}$, gdzie $(b_{0i},b_{1i})$ jest dwuwymiarowym normalnym wektorem losowym. Jeśli $D=\begin{pmatrix}d_{00}&d_{01}\\d_{01}&d_{11}\end{pmatrix}$
+i błędy są niezależne o wariancji $\sigma^2$, to bezpośrednio
+z macierzy $Z_iDZ_i^\top$ dostajemy
+$\Cov(Y_{ij},Y_{il})=d_{00}+d_{01}(t_{ij}+t_{il})
++d_{11}t_{ij}t_{il}+\sigma^2\ind{\{j=l\}}$.
+Wariancja i kowariancja zależą więc od czasów pomiaru, co nie odpowiada na ogół sferyczności. Model mieszany dopuszcza różną liczbę pomiarów na osobę i rzeczywiste, nierównomiernie rozłożone chwile pomiaru. Dla danych bez kompletu wizyt wnioskowanie na podstawie obserwowanych danych wymaga jednak uzasadnionego mechanizmu brakowania, np. MAR, oraz poprawnego modelu warunkowego; sam program nie usuwa problemu MNAR.
 \end{przyklad}
 
 \begin{uwaga}[ML, REML i estymowana kowariancja]
@@ -201,29 +646,49 @@ print("HF epsilon:", epsHF, "HF p:",
 print("Mauchly W:", W, "approximate p:", p_m)
 \end{lstlisting}
 
-\begin{lstlisting}[language=Python,caption={Kompletny program: liniowy model mieszany z losowym punktem początkowym i różną liczbą wizyt (Python, pandas, statsmodels).}]
+\begin{lstlisting}[language=Python,caption={Kompletny program: profilowe ML dla modelu losowego wyrazu wolnego, niejednakowa liczba wizyt (Python, NumPy, SciPy).}]
 import numpy as np
-import pandas as pd
-import statsmodels.formula.api as smf
+from scipy.optimize import minimize_scalar
 
 rng = np.random.default_rng(2027)
-rows = []
+subjects = []
 for subject in range(80):
     intercept = rng.normal(0, 1.5)
-    # Different visit counts; missingness here is generated independently.
     times = np.sort(rng.choice(np.arange(5),
-                               size=rng.integers(2, 6), replace=False))
-    for time in times:
-        y = 10 + 0.6*time + intercept + rng.normal(0, 0.8)
-        rows.append((subject, float(time), y))
-df = pd.DataFrame(rows, columns=["subject", "time", "response"])
-model = smf.mixedlm("response ~ time", data=df,
-                    groups=df["subject"], re_formula="1")
-fit = model.fit(reml=True, method="lbfgs")
-print(fit.summary())
-print("estimated time effect:", fit.params["time"])
-# Random intercept alone induces compound symmetry, not arbitrary AR(1).
-# For AR-structured within-subject residuals use a suitable GLS/GEE model.
+                              size=rng.integers(2, 6), replace=False))
+    y = 10 + 0.6*times + intercept + rng.normal(0, 0.8, len(times))
+    X = np.column_stack((np.ones(len(times)), times))
+    subjects.append((X, y))
+M = sum(len(y) for X, y in subjects)
+
+def profile(lam):
+    A = np.zeros((2, 2))
+    b = np.zeros(2)
+    logdet = 0.
+    blocks = []
+    for X, y in subjects:
+        m = len(y)
+        Ki = np.eye(m) - lam/(1+m*lam)*np.ones((m, m))
+        A += X.T @ Ki @ X
+        b += X.T @ Ki @ y
+        logdet += np.log1p(m*lam)
+        blocks.append((X, y, Ki))
+    beta = np.linalg.solve(A, b)
+    Q = sum((y-X@beta) @ Ki @ (y-X@beta)
+            for X, y, Ki in blocks)
+    return M*np.log(Q/M)+logdet, beta, Q/M
+
+# Compare the boundary with an interior numerical optimum.
+# The finite search interval is explicit, not a proof of global optimality.
+fit = minimize_scalar(lambda t: profile(t)[0], bounds=(0, 100),
+                      method="bounded")
+grid = np.r_[0., np.geomspace(1e-4, 100, 400), fit.x]
+lam = min(grid, key=lambda t: profile(t)[0])
+objective, beta, sigma2 = profile(lam)
+print("ML fixed effects:", beta)
+print("ML residual variance:", sigma2)
+print("ML random-intercept variance:", lam*sigma2)
+print("profile lambda:", lam)
 \end{lstlisting}
 
 \begin{lstlisting}[language=Julia,caption={Kompletny program: empiryczny współczynnik Greenhouse'a--Geissera z ortonormalnych kontrastów (Julia, Random, Statistics, LinearAlgebra).}]
@@ -243,13 +708,13 @@ println("GG degrees of freedom: ", epsilon_gg*d, ", ", epsilon_gg*(n-1)*d)
 \end{lstlisting}
 
 \begin{przyklad}[Wartości p bez i z korektą sferyczności]
-W laboratorium powyżej zasymulowano $n=36$ niezależnych osób z $k=4$ wizytami i macierzą kowariancji o postaci autoregresyjnej. Wartości p uzyskane po korektach GG/HF są aproksymacjami; ich ważność wymaga założeń dotyczących wspólnej struktury wewnątrzosobowej, nie jest gwarantowana przy dowolnym procesie brakowania wizyt. Dla ustalonego ziarna otrzymujemy $F_{\mathrm{RM}}\approx9{,}259$ i $\widehat\epsilon_{\mathrm{GG}}\approx0{,}782$. Nieskorygowane przybliżenie daje $p\approx1{,}73\cdot10^{-5}$; korekta GG daje $p\approx1{,}04\cdot10^{-4}$, a wersja HF $p\approx6{,}35\cdot10^{-5}$. Wszystkie trzy metody wskazują tutaj odrzucenie, ale niepewność wyraźnie się zmienia. Są to wartości obliczone na \emph{jednym konkretnym zbiorze danych}, a nie uniwersalne gwarancje tych korekt.
+W laboratorium powyżej zasymulowano $n=36$ niezależnych osób z $k=4$ wizytami i macierzą kowariancji o postaci autoregresyjnej. Wartości p uzyskane po korektach GG/HF są przybliżeniami; ich ważność wymaga założeń dotyczących wspólnej struktury wewnątrzosobowej, nie jest gwarantowana przy dowolnym procesie brakowania wizyt. Dla ustalonego ziarna otrzymujemy $F_{\mathrm{RM}}\approx9{,}259$ i $\widehat\epsilon_{\mathrm{GG}}\approx0{,}782$. Nieskorygowane przybliżenie daje $p\approx1{,}73\cdot10^{-5}$; korekta GG daje $p\approx1{,}04\cdot10^{-4}$, a wersja HF $p\approx6{,}35\cdot10^{-5}$. Wszystkie trzy metody wskazują tutaj odrzucenie, ale niepewność wyraźnie się zmienia. Są to wartości obliczone na \emph{jednym konkretnym zbiorze danych}, a nie uniwersalne gwarancje tych korekt.
 \end{przyklad}
 
-\begin{zadanie}[Trzy wizyty, sześć pomiarów -- ile niezależnych jednostek?]
-U $40$ pacjentów wykonano po trzy pomiary w sześciu technicznie powtarzanych próbach. Badacz raportuje $720$ ``niezależnych obserwacji'' i klasyczną ANOVA trzech grup. Oceń ten wybór.\par
+\begin{przyklad}[Trzy wizyty, sześć pomiarów -- ile niezależnych jednostek?]
+U $40$ pacjentów wykonano po trzy pomiary w sześciu technicznie powtarzanych próbach. Badacz raportuje $720$ ``niezależnych obserwacji'' i klasyczną ANOVA trzech grup. Ocenimy ten wybór.\par
 \emph{Rozwiązanie.} Niezależnych pacjentów jest $40$, a nie $720$. Pomiary są zagnieżdżone: repliki techniczne w wizytach, wizyty w pacjentach. Model musi uwzględniać oba poziomy zależności albo najpierw uzasadnić agregację replik technicznych. Test ANOVA niezależnych obserwacji może znacznie zaniżać błąd standardowy. Wybór modelu zależy od tego, czy celem jest zmiana średniej w czasie, porównanie osób czy analiza dokładności technicznego pomiaru.
-\end{zadanie}
+\end{przyklad}
 
 \paragraph{Dalsze źródła dotyczące kalibracji.}
 Dokładną konwencję używaną do korekt $\epsilon$ i testów wielowymiarowych należy sprawdzić w dokumentacji programu. Zarówno test Mauchly'ego, jak i korekty GG/HF odnoszą się do struktury kowariancji \emph{wewnątrz osoby}; nie kontrolują zależności pomiędzy osobami, selektywnych braków danych ani wyboru terminów pomiaru po obejrzeniu wyników. Zobacz także np. \href{https://support.sas.com/documentation/cdl/en/statug/68162/HTML/default/statug_glm_details46.htm}{SAS, Repeated Measures Analysis of Variance} albo \href{https://www.mathworks.com/help/stats/repeatedmeasuresmodel.epsilon.html}{MATLAB, Epsilon Adjustment}. Podstawowe twierdzenie~\ref{thm:rm-F} jest dokładne pod jawnie zapisanymi hipotezami; procedury GG/HF i Mauchly'ego wykorzystują odpowiednie aproksymacje.
