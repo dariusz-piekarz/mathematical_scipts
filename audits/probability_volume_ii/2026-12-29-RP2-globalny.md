@@ -14,7 +14,7 @@
 | ID | Blob | Dowody | Przykłady |
 |---|---|---:|---:|
 | P2-00 | `d60cad278fcf4390565d2b26e5d07671b4e5059c` | 0 | 0 |
-| P2-01 | `7c37e2590c08d7fad91914e8b5c84f5ff5bfc684` | 12 | 11 |
+| P2-01 | `2997ce49c040ed9dcfbb10fd0603e3285061c8c2` | 12 | 11 |
 | P2-02 | `3a246c8a346560457345d1fb3b8ce6c8c5587f43` | 7 | 6 |
 | P2-03 | `a28e0ed2d0063efc1b39ca5393562ea2a0984488` | 21 | 6 |
 | P2-04 | `af5eef12e78621a6fe25f2aed302a93fa02f6bf2` | 22 | 7 |
@@ -87,3 +87,5 @@ Korekta standardów RP2-15: W ostatnim przejściu granicznym jawnie dopisano S, 
 Korekta standardów RP2-16: W trzech miejscach użyto „odwzorowanie inkluzji” zamiast „włożenie”; jest to kanoniczne C₁→D₁, ciągłe dzięki d₀(f,g)≤||f−g||∞.
 
 Korekta standardów RP2-18: „Z uwzględnieniem ich długości” precyzyjniej opisuje niezależność pełnych cykli regeneracyjnych wraz z długościami.
+
+Korekta składu RP2-01: Schemat losowego wyniku i trajektorii oraz podpis na następnej stronie (strony PDF 10–11) połączono we wspólnym minipage.
