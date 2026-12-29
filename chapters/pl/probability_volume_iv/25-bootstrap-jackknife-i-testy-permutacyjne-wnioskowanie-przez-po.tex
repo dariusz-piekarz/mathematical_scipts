@@ -1,5 +1,7 @@
 \chapter{Bootstrap, jackknife i testy permutacyjne: wnioskowanie przez ponowne próbkowanie}
 \label{ch:resampling}
+\providecommand{\atlasref}[2]{#2}
+\providecommand{\atlasref}[2]{#2}
 \paragraph{Powiązania i odsyłacze.} Porównaj estymatory z rozdziału~\ref{ch:estimators}, metody asymptotyczne z rozdziału~\ref{ch:asymptotic-estimation} i analizę procesów zależnych w rozdziale~\ref{ch:time-series}.
 
 
@@ -19,7 +21,7 @@ zmniejsza błąd symulacyjny wyznaczania rozkładu resamplingowego,
 ale nie zwiększa informacji statystycznej zawartej w $n$ obserwacjach.
 
 \section{Bootstrap nieparametryczny: definicja i dokładny rachunek}
-\begin{definicja}[Dystrybuanta empiryczna i próba bootstrapowa]
+\begin{definicja}[Rozkład empiryczny i próba bootstrapowa]
 \label{def:bootstrap-sample}
 Niech $(X_i)_{i\ge1}$ będą niezależnymi zmiennymi losowymi
 o jednakowym rozkładzie $P$ na $(\R,\mathcal B(\R))$.
@@ -66,43 +68,70 @@ wiarygodnego modelu; symulowanie z rozkładu błędnie dobranego
 może prowadzić do błędnych przedziałów mimo ogromnego $B$.
 \end{uwaga}
 
+
 \begin{twierdzenie}[Warunkowe centralne twierdzenie graniczne dla bootstrapu średniej]
 \label{thm:bootstrap-clt}
 Niech $(X_i)_{i\ge1}$ będą niezależne o tym samym rozkładzie,
-$\E|X_1|^3<\infty$ i $\sigma^2=\Var(X_1)>0$.
+$\E X_1^2<\infty$ i $\sigma^2=\Var(X_1)>0$.
 Dla prawie każdej nieskończonej realizacji $(X_i)_{i\ge1}$ zachodzi
 \[
  \mathcal L^*\bigl(\sqrt n(\overline X_n^*-\overline X_n)\bigr)
  \Rightarrow\Normal(0,\sigma^2),\qquad n\to\infty.
 \]
-Jest to ten sam graniczny rozkład co $\sqrt n(\overline X_n-\E X_1)$.
+Jest to ten sam rozkład graniczny co
+$\sqrt n(\overline X_n-\E X_1)$. Zbieżność dystrybuant
+bootstrapowych jest także jednostajna na $\R$.
 \end{twierdzenie}
 \begin{proof}
 Oznaczmy $Y_{n,j}=X_j-\overline X_n$ i
-$m_{k,n}=n^{-1}\sum_{j=1}^n|Y_{n,j}|^k$ dla $k=2,3$.
-Z mocnego prawa wielkich liczb $m_{2,n}\to\sigma^2$
-oraz $m_{3,n}=O(1)$ prawie na pewno.
-Warunkowa funkcja charakterystyczna jednej wycentrowanej
-obserwacji bootstrapowej, podzielonej przez $\sqrt n$, wynosi
-\[
- \psi_n(t)=\frac1n\sum_{j=1}^n
- e^{itY_{n,j}/\sqrt n}
- =1-\frac{t^2m_{2,n}}{2n}+R_n(t),\qquad
- |R_n(t)|\le \frac{|t|^3m_{3,n}}{6n^{3/2}},
-\]
-gdyż $\sum_jY_{n,j}=0$. Dla ustalonego $t$ i niemal każdej
-realizacji $n\log\psi_n(t)\to-t^2\sigma^2/2$.
-Warunkowa niezależność daje funkcję charakterystyczną sumy
-równą $\psi_n(t)^n$, więc dąży ona do
-$\exp(-t^2\sigma^2/2)$. Z twierdzenia Lévy'ego
-o ciągłości funkcji charakterystycznych wynika teza.
-Zwykłe CLT dla średniej z próby stosujemy oddzielnie.
+$m_{2,n}=n^{-1}\sum_{j=1}^nY_{n,j}^2$.
+Z mocnego prawa wielkich liczb dla $X_i,X_i^2$ otrzymujemy
+$m_{2,n}\to\sigma^2$ oraz $\overline X_n\to\E X_1$ p.n.
+Dla każdego $\delta>0$ mamy
+$\sum_{k\ge1}P(|X_k|>\delta\sqrt k)<\infty$,
+bo jest to suma ogonów całkowalnej zmiennej $X_1^2/\delta^2$.
+Z pierwszego lematu Borela--Cantellego dla przeliczalnych
+$\delta=1/l$ mamy $|X_k|/\sqrt k\to0$ p.n.
+Stąd $\max_{j\le n}|X_j|/\sqrt n\to0$ p.n.:
+dla ustalonego $\delta$ od pewnego indeksu $j_0$ wyrażenia
+$|X_j|/\sqrt j$ są mniejsze niż $\delta$, a maksimum ze
+skończonej listy $j<j_0$ podzielone przez $\sqrt n$
+zanika. Odejmując ograniczoną p.n. średnią wnioskujemy
+$\max_{j\le n}|Y_{n,j}|/\sqrt n\to0$ p.n.
+Na wspólnym zdarzeniu pełnej miary, dla ustalonej ścieżki
+danych, warunkowa próba składa się w każdym wierszu z
+$n$ iid zmiennych o średniej zero po odjęciu $\bar X_n$.
+Warunkowa suma wariancji po podzieleniu przez $\sqrt n$
+wynosi $m_{2,n}$. Dla każdego $\eta>0$ od pewnego $n$ każda
+możliwa wartość pojedynczej wycentrowanej zmiennej
+podzielonej przez $\sqrt n$ ma moduł mniejszy od
+$\eta\sqrt{m_{2,n}}$, ponieważ $m_{2,n}\to\sigma^2>0$.
+Warunkowa suma Lindeberga po podzieleniu przez całkowite
+odchylenie standardowe jest więc dokładnie zerowa od
+pewnego indeksu. Z centralnego twierdzenia granicznego
+Lindeberga dla schematów trójkątnych (\atlasref{P1-11::ch:advancedlimits}{tom I},
+rozdział o koncentracji) wynika warunkowa zbieżność
+do $\Normal(0,\sigma^2)$.
+Zwykłe centralne twierdzenie graniczne stosujemy oddzielnie
+do średniej rzeczywistej próby.
+
+Dla jednostajności dystrybuant wybierzmy skończony
+ciąg punktów realnych tak, by wartości dystrybuanty
+granicznej między kolejnymi punktami różniły się o mniej
+niż $\varepsilon>0$, a obydwa ogony miały masę mniejszą
+niż $\varepsilon$. Jest to możliwe z ciągłości i właściwości
+dystrybuanty normalnej. Na tych punktach zachodzi zbieżność
+punktowa; monotoniczność ogranicza różnicę w każdym punkcie
+pośrednim przez największą różnicę na siatce plus
+$\varepsilon$, a tak samo na ogonach. Przechodząc z $n$,
+a potem z $\varepsilon$ do granicy, otrzymujemy
+jednostajną zbieżność.
 \end{proof}
 
 \begin{wniosek}[Metoda delty dla gładkich funkcji średniej]
 \label{cor:bootstrap-delta}
 W założeniach twierdzenia~\ref{thm:bootstrap-clt} niech
-$g\colon\R\to\R$ będzie różniczkowalna w
+$g\colon\R\to\R$ będzie mierzalna i różniczkowalna w
 $\mu=\E X_1$, przy czym $g'$ jest ciągła w otoczeniu $\mu$.
 Wówczas dla prawie każdej realizacji danych
 \[
@@ -116,6 +145,9 @@ bez dalszej analizy stosować zwykłego przybliżenia normalnego.
 Mocne prawo wielkich liczb daje $\overline X_n\to\mu$,
 a twierdzenie~\ref{thm:bootstrap-clt} zapewnia warunkową
 ciasność $\sqrt n(\overline X_n^*-\overline X_n)$.
+Ciasność daje $\bar X_n^*-\bar X_n=o_{\Prob^*}(1)$,
+więc oba argumenty są w dowolnym ustalonym otoczeniu $\mu$
+z warunkowym prawdopodobieństwem dążącym do jedności.
 Z twierdzenia o wartości średniej i ciągłości $g'$ otrzymujemy
 \[
  g(\overline X_n^*)-g(\overline X_n)
@@ -124,6 +156,48 @@ Z twierdzenia o wartości średniej i ciągłości $g'$ otrzymujemy
 \]
 dla niemal każdej ustalonej realizacji danych.
 Wystarczy zastosować warunkowe twierdzenie Slutsky'ego.
+\end{proof}
+
+
+\begin{twierdzenie}[Wielowymiarowy bootstrap średnich i metoda delty]
+Niech $X_i\iid P$ w $\R^d$ z $\E\|X_1\|^2<\infty$,
+średnią $\mu$ i macierzą kowariancji $V\succeq0$.
+Po warunkowym losowaniu $n$ indeksów z rozkładu empirycznego
+dla prawie każdej realizacji danych
+$\sqrt n(\bar X_n^*-\bar X_n)\Rightarrow\Normal_d(0,V)$
+w rozkładzie warunkowym. Jeżeli $g:\R^d\to\R^k$
+jest borelowska i klasy $C^1$ w otoczeniu $\mu$, to
+\[
+ \mathcal L^*(\sqrt n(g(\bar X_n^*)-g(\bar X_n)))
+ \Rightarrow\Normal_k(0,Dg(\mu)V Dg(\mu)^{\mathsf T}).
+\]
+\end{twierdzenie}
+\begin{proof}
+Z prawa wielkich liczb dla współrzędnych i ich iloczynów
+macierz empirycznej kowariancji z mianownikiem $n$
+dąży p.n. do $V$. Jak w poprzednim twierdzeniu,
+z całkowalności $\|X_1\|^2$ mamy
+$\max_{j\le n}\|X_j-\bar X_n\|/\sqrt n\to0$ p.n.
+Dla każdej ustalonej ścieżki danych na tym wspólnym
+zdarzeniu i dowolnego $a\in\R^d$ argument Lindeberga
+dotyczy projekcji $a^{\mathsf T}(X_i^*-\bar X_n)$,
+gdy $a^{\mathsf T}Va>0$; gdy wariancja graniczna jest
+zerowa, zbieżność do zera wynika bezpośrednio z
+nierówności Czebyszewa. Z ciasności wektora (suma
+warunkowych wariancji jest ograniczona) i jednoznaczności
+funkcji charakterystycznych, jak w dowodzie
+twierdzenia~\ref{thm:mom-clt}, otrzymujemy granicę
+wektorową z dowolną dodatnio półokreśloną $V$.
+Dla gładkiej $g$ wzór całkowy wzdłuż odcinka między
+$\bar X_n$ i $\bar X_n^*$ daje
+$g(\bar X_n^*)-g(\bar X_n)=Dg(\mu)(\bar X_n^*-\bar X_n)
++o_{P^*}(n^{-1/2})$. Uzasadnienie: po przemnożeniu
+reszty przez $\sqrt n$ otrzymujemy iloczyn ciasnej
+normy $\sqrt n\|\bar X_n^*-\bar X_n\|$ i supremum
+różnicy $Dg$ od $Dg(\mu)$ na coraz mniejszym otoczeniu
+$\mu$, które dąży do zera w prawdopodobieństwie
+warunkowym. Zastosowanie warunkowego twierdzenia
+Slutsky'ego daje wskazany rozkład.
 \end{proof}
 
 \section{Przedziały bootstrapowe: trzy różne konstrukcje}
@@ -148,11 +222,57 @@ oraz \emph{przedział podstawowy} (basic)
 Jeżeli istnieje dodatnie oszacowanie $\widehat s_n$ błędu
 standardowego i analogiczne $\widehat s_n^*$ w próbie bootstrapowej,
 można też użyć \emph{przedziału studentyzowanego},
-opartego na kwantylach
-$(\widehat\theta_n^*-\widehat\theta_n)/\widehat s_n^*$.
+opartego na kwantylach $r_\gamma^*$ statystyki
+$(\widehat\theta_n^*-\widehat\theta_n)/\widehat s_n^*$:
+$[\widehat\theta_n-r_{1-\alpha/2}^*\widehat s_n,\widehat\theta_n-r_{\alpha/2}^*\widehat s_n]$.
 Wszystkie te konstrukcje wymagają osobnej kontroli pokrycia;
 sama ich definicja nie gwarantuje dokładnego poziomu $1-\alpha$.
 \end{definicja}
+
+
+\begin{twierdzenie}[Pokrycie asymptotyczne przedziałów dla średniej]
+Niech zachodzą założenia twierdzenia~\ref{thm:bootstrap-clt}.
+Dla średniej $\widehat\theta_n=\bar X_n$ przedziały
+percentylowy i podstawowy z dokładnymi kwantylami
+bootstrapowymi mają pokrycie dążące do $1-\alpha$.
+Jeżeli dodatkowo $\E|X_1|^4<\infty$, to również przedział
+studentyzowany z $\widehat s_n=S_n/\sqrt n$ i
+$\widehat s_n^*=S_n^*/\sqrt n$ jest asymptotycznie poprawny.
+Na wyjątkowym zdarzeniu zerowego mianownika możemy
+określić studentyzowaną statystykę dowolnie.
+\end{twierdzenie}
+\begin{proof}
+Z warunkowego CLT i jednostajnej zbieżności dystrybuant
+do rozkładu normalnego o dodatniej wariancji
+kwantyle $\sqrt n(\bar X_n^*-\bar X_n)$ zbiegają p.n.
+do $\sigma z_\gamma$. Istotnie, dla każdego $\eta>0$
+dystrybuanta graniczna w punktach $\sigma z_\gamma-\eta$
+i $\sigma z_\gamma+\eta$ jest odpowiednio mniejsza i
+większa od $\gamma$, więc kwantyl rozkładu warunkowego
+ostatecznie należy do tego przedziału. Wobec tego
+$q_\gamma^*=\bar X_n+n^{-1/2}(\sigma z_\gamma+o_P(1))$.
+Z symetrii normalnej oba przedziały mają końce
+$\bar X_n\pm n^{-1/2}\sigma z_{1-\alpha/2}+o_P(n^{-1/2})$.
+Z centralnego twierdzenia granicznego dla rzeczywistych
+danych i ciągłości rozkładu granicznego wynika pokrycie:
+po przemnożeniu przez $\sqrt n$, na zdarzeniu małych
+reszt oba progi można ograniczyć z góry i z dołu
+przez stałe dowolnie bliskie $\pm\sigma z_{1-\alpha/2}$.
+
+Dla studentyzacji $S_n^2\to\sigma^2$ p.n. Warunkowo
+średnia $n^{-1}\sum_i(X_i^*)^2$ ma wartość oczekiwaną
+$n^{-1}\sum_i X_i^2$ oraz wariancję co najwyżej
+$n^{-2}\sum_i X_i^4=O(1/n)$ p.n. z prawa wielkich liczb.
+Warunkowa średnia $\bar X_n^*$ różni się od $\bar X_n$
+o $o_{P^*}(1)$ z wariancji bootstrapowej. Wobec tego
+$S_n^{*2}=\frac{n}{n-1}(n^{-1}\sum_i(X_i^*)^2-(\bar X_n^*)^2)
+\to\sigma^2$ w prawdopodobieństwie warunkowym p.n.
+Warunkowy Slutsky daje rozkład standardowo normalny
+statystyki $\sqrt n(\bar X_n^*-\bar X_n)/S_n^*$.
+Prawdopodobieństwo zerowej wariancji bootstrapowej dąży
+do zera z dodatniości $\sigma^2$. Argument kwantylowy
+jak wyżej i $S_n\to\sigma$ dają pokrycie trzeciego przedziału.
+\end{proof}
 
 \begin{przyklad}[Dane o wadach: bootstrap może zawieść na brzegu]
 \label{ex:bootstrap-zero}
@@ -176,12 +296,17 @@ Bootstrap percentylowy potrafi uwzględniać asymetrię rozkładu
 statystyki, ale przy małych próbach, silnym obciążeniu lub na
 brzegu przestrzeni parametrów może mieć bardzo złe pokrycie.
 Nawet dla regularnych estymatorów nie zawsze ma pokrycie
-drugiego rzędu ani nie musi zachowywać granic przestrzeni parametrów.
+drugiego rzędu. Jeśli jednak wszystkie repliki statystyki
+należą do pewnego przedziału, przedział percentylowy ma końce
+w jego domknięciu; przedział podstawowy nie musi zachowywać
+tego ograniczenia.
 W praktyce porównujemy co najmniej rozkład replik, liczbę $B$,
 stabilność kwantyli i oszacowanie studentyzowane, jeżeli jest dostępne.
-Metoda BCa koryguje obciążenie i przyspieszenie; jej pełna teoria
-wymaga dodatkowych warunków regularności i nie wynika wyłącznie
-z podstawowego CLT bootstrapowego.
+Metoda BCa koryguje położenie i asymetrię kwantyli;
+jej formułę podajemy po omówieniu jackknife. Gwarancja
+pokrycia drugiego rzędu wymaga dodatkowych warunków
+regularności i nie wynika wyłącznie z podstawowego
+centralnego twierdzenia granicznego bootstrapu.
 \end{uwaga}
 
 \section{Jackknife: usuwanie po jednej obserwacji}
@@ -215,6 +340,90 @@ Wobec tego
 \]
 \end{proof}
 
+
+\begin{stwierdzenie}[Jackknife i gładka funkcja średniej]
+Niech $n\ge2$, $X_i\iid P$ o skończonym drugim momencie
+i średniej $\mu$. Niech $g$ będzie borelowska i klasy
+$C^1$ w otoczeniu $\mu$, $T_n=g(\bar X_n)$.
+Niech $\widehat V_{\rm jack}$ będzie estymatorem z definicji
+\ref{def:jackknife}, to
+$n\widehat V_{\rm jack}\to g'(\mu)^2\sigma^2$ p.n.
+\end{stwierdzenie}
+\begin{proof}
+Dla usunięcia $i$ różnica średnich jest równa
+$d_i=(\bar X_n-X_i)/(n-1)$; $\sum_i d_i=0$ i
+$\max_i|d_i|\to0$ p.n. z dowodu twierdzenia
+\ref{thm:bootstrap-clt}. Z twierdzenia o wartości średniej
+i ciągłości $g'$ mamy
+$T_{(-i)}-T_n=g'(\mu)d_i+r_{ni}$, gdzie
+$|r_{ni}|\le\varepsilon_n|d_i|$ i $\varepsilon_n\to0$ p.n.
+Stąd
+$\sum_i r_{ni}^2\le\varepsilon_n^2\sum_i d_i^2$.
+Wycentrowanie reszt wokół ich średniej tylko zmniejsza
+sumę kwadratów. Po podstawieniu do jackknife, stosując
+Cauchy'ego--Schwarza do składnika mieszanego, dostajemy
+\[
+ n\widehat V_{\rm jack}=(n-1)g'(\mu)^2\sum_i d_i^2+o(1)
+ =g'(\mu)^2 S_n^2+o(1)
+\]
+p.n.; użyliśmy $(n-1)\sum_i d_i^2=S_n^2\to\sigma^2$.
+To daje tezę.
+\end{proof}
+
+\begin{definicja}[Przedział BCa]
+Niech $\Phi$ będzie dystrybuantą standardowej normalnej,
+a $q^*_u$ kwantylem bootstrapowym $\widehat\theta_n^*$.
+Niech
+\[
+ z_0=\Phi^{-1}(P^*(\widehat\theta_n^*<\widehat\theta_n)),\qquad
+ \widehat a=\frac{\sum_i(\bar T_{(-)}-T_{(-i)})^3}
+ {6[\sum_i(\bar T_{(-)}-T_{(-i)})^2]^{3/2}}.
+\]
+Przy skończonym $z_0$, niezerowym mianowniku drugiego
+wzoru i $1-\widehat a(z_0+z_u)>0$ na przedziale
+$u\in[\alpha/2,1-\alpha/2]$, gdzie $z_u=\Phi^{-1}(u)$,
+określamy przekształcone poziomy
+\[
+ u_{\rm BCa}=\Phi\left(z_0+\frac{z_0+z_u}
+ {1-\widehat a(z_0+z_u)}\right).
+\]
+Przedział BCa to $[q^*_{(\alpha/2)_{\rm BCa}},
+q^*_{(1-\alpha/2)_{\rm BCa}}]$.
+Współczynnik $z_0$ koryguje położenie mediany rozkładu
+bootstrapowego, $\widehat a$ oszacowuje przyspieszenie.
+Funkcja $z\mapsto z_0+(z_0+z)/(1-\widehat a(z_0+z))$
+ma pochodną $(1-\widehat a(z_0+z))^{-2}>0$, więc
+przekształcenie zachowuje kolejność poziomów kwantyli
+przy wskazanym warunku. Gdy $z_0=\widehat a=0$,
+otrzymujemy przedział percentylowy.
+Osobliwe przypadki (np. wszystkie repliki równe) nie
+są objęte tym wzorem. Nie wynika z niego automatycznie
+gwarancja pokrycia drugiego rzędu dla dowolnej statystyki.
+\end{definicja}
+
+\begin{stwierdzenie}[Współczynnik przyspieszenia dla średniej]
+Gdy $T_n=\bar X_n$ i $S_n>0$, powyższy jackknife'owy
+współczynnik przyspieszenia wynosi
+\[
+ \widehat a=\frac{\sum_i(X_i-\bar X_n)^3}
+ {6[\sum_i(X_i-\bar X_n)^2]^{3/2}}.
+\]
+Jeżeli dodatkowo $\E|X_1|^3<\infty$ i $\sigma^2>0$, to
+$\sqrt n\widehat a\to\E[(X_1-\mu)^3]/(6\sigma^3)$ p.n.
+\end{stwierdzenie}
+\begin{proof}
+Dla średniej $\bar T_{(-)}-T_{(-i)}=(X_i-\bar X_n)/(n-1)$.
+W sumie sześcianów pojawia się czynnik $(n-1)^{-3}$,
+równy czynnikowi z mianownika po podniesieniu sumy
+kwadratów do potęgi $3/2$. Czynniki skracają się.
+Mnożąc przez $\sqrt n$, otrzymujemy iloraz trzeciego
+empirycznego momentu centralnego i sześciokrotności
+potęgi $3/2$ drugiego. Mocne prawo wielkich liczb dla
+trzech pierwszych momentów i $\bar X_n\to\mu$ dają
+podaną granicę. To rachunek samego współczynnika, nie
+pełna teoria pokrycia BCa.
+\end{proof}
+
 \begin{przyklad}[Dlaczego jackknife zawodzi dla maksimum]
 Jeśli $x_{(n)}>x_{(n-1)}$, to spośród $n$ statystyk
 maksimum po usunięciu jednej obserwacji $n-1$ wynosi
@@ -228,10 +437,14 @@ $\theta^2 n/[(n+1)^2(n+2)]$, ponieważ
 $X_{(n)}/\theta$ ma rozkład $\operatorname{Beta}(n,1)$.
 Odstęp $D_n=X_{(n)}-X_{(n-1)}$ spełnia
 $\Prob(D_n>t)=(1-t/\theta)^n$ dla $0\le t\le\theta$.
-Aby to sprawdzić, całkujemy wspólną gęstość
-$n(n-1)u^{n-2}/\theta^n$ pary
-$(X_{(n-1)},X_{(n)})$ po obszarze
-$0<u<v-t<\theta-t$.
+Aby to sprawdzić, korzystamy z gęstości statystyk porządkowych
+pary $(X_{(n-1)},X_{(n)})$ z wniosku~\ref{cor:rp4-02-order-joint}:
+\[
+\Prob(D_n>t)=\int_t^\theta\int_0^{v-t}
+\frac{n(n-1)u^{n-2}}{\theta^n}\,\dd u\,\dd v
+=\frac n{\theta^n}\int_t^\theta(v-t)^{n-1}\,\dd v
+=(1-t/\theta)^n.
+\]
 Stąd $nD_n/\theta\Rightarrow\operatorname{Exp}(1)$
 i wobec tego
 $\widehat V_{\rm jack}/\Var(X_{(n)})
@@ -242,40 +455,113 @@ nieregularność tej statystyki, nie niedostateczna liczba
 replik.
 \end{przyklad}
 
-\section{Testy permutacyjne: dokładność wynika z wymienności}
-\begin{twierdzenie}[Dokładny test permutacyjny dwóch grup]
-\label{thm:permutation-exact}
-Niech $X_1,\ldots,X_m,Y_1,\ldots,Y_k$ będą niezależne
-i niech wszystkie mają \emph{ten sam} rozkład $P$,
-przy czym $m,k\ge1$, $n=m+k$.
-Niech $t$ będzie dowolną mierzalną statystyką przypisania
-$m$ z $n$ zaobserwowanych wartości do pierwszej grupy,
-a pozostałych $k$ do drugiej. Oznaczmy przez $\mathcal G$
-zbiór wszystkich $\binom nm$ przypisań (traktujemy indeksy
-jako różne, nawet jeśli wartości się powtarzają).
-Dla przypisania obserwowanego $g_0$ definiujemy
-\[
- p_{\rm perm}=
- \frac{\#\{g\in\mathcal G:t(g)\ge t(g_0)\}}{\binom nm}.
-\]
-Wtedy dla każdego $\alpha\in[0,1]$
-$\Prob_{H_0}(p_{\rm perm}\le\alpha)\le\alpha$.
-Przy braku remisów wartości $t(g)$ i na odpowiedniej
-siatce poziomów zachodzi równość.
+
+\begin{twierdzenie}[Niezgodność zwykłego bootstrapu maksimum i naprawa przez m-out-of-n]
+Niech $X_i\iid\operatorname{Unif}(0,\theta)$, $\theta>0$,
+a $M_n=\max_i X_i$. W zwykłym bootstrapie
+rozkład warunkowy $n(M_n-M_n^*)$ nie zbiega słabo do
+granicznego rozkładu $n(\theta-M_n)$.
+Jeśli jednak $m=m_n\to\infty$ i $m/n\to0$, a
+$M_m^*$ jest maksimum $m$ niezależnych losowań z $P_n$,
+to warunkowy rozkład $m(M_n-M_m^*)/\theta$
+zbiega słabo w prawdopodobieństwie do $\operatorname{Exp}(1)$.
 \end{twierdzenie}
 \begin{proof}
-Warunkowo względem nieuporządkowanego multizbioru
-zaobserwowanych wartości, pod hipotezą wspólnego rozkładu
-wszystkie przypisania \emph{indeksowanych obserwacji}
-są jednakowo prawdopodobne. Uporządkujmy wartości statystyki
-$t(g)$ malejąco, dopuszczając remisy. Dla dowolnego
-$r\in\{0,\ldots,\binom nm\}$ liczba przypisań,
-dla których liczba wartości $t$ nie mniejszych od obserwowanej
-nie przekracza $r$, wynosi co najwyżej $r$.
-Dzieląc przez $\binom nm$ uzyskujemy warunkową nierówność
-$\Prob(p_{\rm perm}\le\alpha\mid\text{dane nieuporządkowane})
-\le\alpha$, a całkując po danych, tezę.
+Prawie na pewno maksimum rzeczywistej próby jest jedyne.
+Prawdopodobieństwo, że zostanie wylosowane co najmniej raz
+w $n$ losowaniach bootstrapowych, wynosi
+$1-(1-1/n)^n\to1-e^{-1}$. Jest to dokładnie warunkowa masa
+punktu zero zmiennej $n(M_n-M_n^*)$.
+Natomiast $n(\theta-M_n)/\theta\Rightarrow\operatorname{Exp}(1)$
+(wynik z rozdziału~\ref{ch:asymptotic-estimation}) i granica
+nie ma atomu w zerze. Z twierdzenia o zbiorach domkniętych
+dla zbieżności według rozkładu wynika sprzeczność ze
+zbieżnością rozkładów bootstrapowych do tej granicy.
+
+Dla $t>0$ i dostatecznie dużego $m$ niech
+$K_n(t)=\#\{i:X_i>\theta(1-t/m)\}$.
+Ma rozkład $\Bin(n,t/m)$, więc
+$\E[mK_n(t)/n]=t$ oraz
+$\Var(mK_n(t)/n)=(m/n)t(1-t/m)\to0$.
+Zatem $mK_n(t)/n\xrightarrow{P}t$.
+Warunkowo względem danych prawdopodobieństwo
+$m(\theta-M_m^*)/\theta>t$ (nierówności ścisłe i
+nieścisłe są równoważne dla ustalonego $t$ p.n.)
+jest równe $(1-K_n(t)/n)^m$.
+Ponieważ $K_n(t)/n=O_P(1/m)$,
+$m\log(1-K_n(t)/n)=-mK_n(t)/n+o_P(1)\to-t$.
+Prawdopodobieństwo warunkowe dąży zatem do $e^{-t}$.
+Dla $t=0$ jest równe jeden, ponieważ wszystkie dane
+są mniejsze od $\theta$.
+Jednocześnie $m(\theta-M_n)/\theta=(m/n)O_P(1)=o_P(1)$.
+Centrowanie w $M_n$ zamiast $\theta$ przesuwa
+warunkowy rozkład o $o_P(1)$. Ciągłość granicznej
+dystrybuanty i oszacowanie dystrybuanty przesuniętej
+między wartościami w $t\pm\eta$ dają wskazaną
+zbieżność w prawdopodobieństwie.
 \end{proof}
+
+\section{Testy permutacyjne: dokładność wynika z wymienności}
+
+\begin{twierdzenie}[Dokładność testu z grupy przekształceń]
+\label{thm:permutation-exact}
+Niech skończona grupa $G$ mierzalnych przekształceń
+przestrzeni danych działa tak, że rozkład $Z$ pod
+hipotezą zerową jest niezmienniczy względem każdego $g\in G$.
+Niech $t$ będzie dowolną mierzalną rzeczywistą statystyką
+i $M=|G|$. Definiujemy
+\[
+ p_G(z)=\frac1M\#\{g\in G:t(gz)\ge t(z)\}.
+\]
+Dla każdego $\alpha\in[0,1]$ zachodzi
+$P(p_G(Z)\le\alpha)\le\alpha$.
+Przy braku remisów wartości $t(gZ)$ p.n. i na siatce
+$\alpha=r/M$ zachodzi równość.
+\end{twierdzenie}
+\begin{proof}
+Dla ustalonego $z$ i $h\in G$ mamy
+$Mp_G(hz)=\#\{g:t(ghz)\ge t(hz)\}
+=\#\{u:t(uz)\ge t(hz)\}$, bo $g\mapsto gh$ jest
+permutacją grupy. W skończonej liście wartości
+$t(hz)$, $h\in G$, co najwyżej $r$ pozycji ma liczbę
+wartości nie mniejszych niż ona sama nie większą od $r$.
+Wynika to z uporządkowania listy malejąco: taka pozycja
+musi być wśród pierwszych $r$ (przy remisach liczymy cały
+blok równych wartości). Dla $r=\lfloor M\alpha\rfloor$
+mamy więc $M^{-1}\sum_{h\in G}\ind{\{p_G(hz)\le\alpha\}}
+\le r/M\le\alpha$ punktowo.
+Niezmienniczość prawa danych daje
+\[
+ P(p_G(Z)\le\alpha)
+ =\E\left[\frac1M\sum_{h\in G}\ind{\{p_G(hZ)\le\alpha\}}\right]
+ \le\alpha.
+\]
+Nie wymaga to istnienia warunkowego prawa na orbicie
+ani braku atomów. Jeśli nie ma remisów, liczba
+kwalifikujących się pozycji jest dokładnie $r$, co daje
+równość na siatce.
+\end{proof}
+
+\begin{wniosek}[Dokładny test permutacyjny dwóch grup]
+Niech $X_1,\ldots,X_m,Y_1,\ldots,Y_k$ będą niezależne
+o tym samym rozkładzie $P$, $m,k\ge1$, $n=m+k$.
+Dla statystyki niezmienniczej względem kolejności obserwacji
+wewnątrz każdej grupy permutujemy wszystkie $n$ indeksów.
+Równoważnie liczymy po $\binom nm$ przypisaniach grup.
+Wartość p z udziału przypisań dających statystykę co
+najmniej obserwowaną ma poziom co najwyżej $\alpha$.
+\end{wniosek}
+\begin{proof}
+Wektor połączonej próby ma wymienne współrzędne, więc
+stosujemy twierdzenie~\ref{thm:permutation-exact} do grupy
+$S_n$. Każde przypisanie indeksów do dwóch grup występuje
+dokładnie $m!k!$ razy wśród $n!$ permutacji i te wszystkie
+permutacje dają tę samą statystykę. Skrócenie wspólnego
+czynnika daje dokładnie $\binom nm$ przypisań.
+Indeksy są różne nawet wtedy, gdy ich wartości się powtarzają.
+\end{proof}
+
+
 
 \begin{uwaga}[Nie jest to automatycznie test równości średnich]
 \label{rem:perm-exchangeability}
@@ -308,11 +594,11 @@ wartość p pod wskazaną hipotezą symetrii.
 Rozkład wektora $D=(D_1,\ldots,D_n)$ jest niezmienniczy
 względem grupy wszystkich zmian znaków, ponieważ
 każda współrzędna jest symetryczna i współrzędne są niezależne.
-Warunkowo względem orbity wektora pod tą skończoną grupą,
-zaobserwowany reprezentant jest jednostajny (licząc
-wielokrotności wynikające z zer). Argument rangowy
-z dowodu twierdzenia~\ref{thm:permutation-exact}
-daje nierówność dla wartości p.
+Zastosowanie twierdzenia~\ref{thm:permutation-exact}
+do grupy zmian znaków daje nierówność dla wartości p.
+Zera i remisy są automatycznie uwzględnione przez
+liczenie wszystkich elementów grupy, a nie tylko różnych
+uzyskanych wektorów.
 \end{proof}
 
 \begin{uwaga}[Monte Carlo zamiast wszystkich permutacji]
@@ -327,6 +613,40 @@ raportujemy wartości p równej zeru tylko dlatego,
 że przy skończonym $B$ nie trafiliśmy skrajniejszego wyniku.
 Dokładność zależy od poprawnego mechanizmu randomizacji.
 \end{uwaga}
+
+
+\begin{stwierdzenie}[Dokładność Monte Carlo dla testu z grupy przekształceń]
+W założeniach twierdzenia~\ref{thm:permutation-exact}
+niech $G_1,\ldots,G_B$ będą niezależnymi jednostajnymi
+elementami $G$, niezależnymi od danych. Wtedy
+\[
+ \widehat p=\frac{1+\sum_{j=1}^B
+ \ind{\{t(G_jZ)\ge t(Z)\}}}{B+1}
+\]
+jest poprawną wartością p (nie tylko przybliżeniem
+deterministycznego wyniku pełnej enumeracji).
+\end{stwierdzenie}
+\begin{proof}
+Niech $G_0$ będzie dodatkowym niezależnym jednostajnym
+elementem grupy, niezależnym od $Z$ i wszystkich $G_j$.
+Wektor $(t(Z),t(G_1Z),\ldots,t(G_BZ))$ ma ten sam rozkład
+co $(t(G_0Z),t(G_1G_0Z),\ldots,t(G_BG_0Z))$:
+warunkowo dla ustalonych $G_0,G_1,\ldots,G_B$
+prawo $G_0Z$ jest takie samo jak $Z$.
+Ponadto wektor $(G_0,G_1G_0,\ldots,G_BG_0)$ składa się
+z niezależnych jednostajnych elementów grupy. Istotnie,
+dla dowolnego ustalonego wektora $(h_0,\ldots,h_B)$
+odpowiada mu dokładnie $(h_0,h_1h_0^{-1},\ldots,h_Bh_0^{-1})$
+o prawdopodobieństwie $M^{-(B+1)}$.
+Wobec tego przekształcony wektor statystyk jest wymienny
+(warunkowo względem $Z$ nawet iid). Dla każdej wymiennej
+listy $B+1$ wartości argument rangowy z
+twierdzenia~\ref{thm:permutation-exact}, stosowany do
+wszystkich jej pozycji, ogranicza prawdopodobieństwo, że
+ranga ogonowa pierwszej wartości jest nie większa od
+$\alpha(B+1)$, przez $\alpha$. Nasz licznik zawiera
+samą obserwowaną wartość, więc jest dokładnie taką rangą.
+\end{proof}
 
 \section{Zależność w czasie: dlaczego potrzebny jest bootstrap blokowy?}
 \label{sec:block-bootstrap}
@@ -359,6 +679,56 @@ Losujemy niezależnie i jednostajnie bloki ze zwracaniem,
 Tak otrzymana próba ma długość $n$ i zachowuje
 część lokalnych zależności wewnątrz bloków.
 \end{definicja}
+
+
+\begin{twierdzenie}[Wariancja średniej kołowego bootstrapu blokowego]
+Niech $(X_t)$ będzie słabo stacjonarnym procesem gaussowskim
+o bezwzględnie sumowalnej autokowariancji. Dla próby długości
+$n$ owijamy indeksy modulo $n$ i tworzymy $n$ bloków
+długości $\ell\le n$. Losujemy $b=\lfloor n/\ell\rfloor$
+niezależnych jednostajnych bloków i łączymy bez obcinania
+do długości $m=b\ell$. Wtedy $\E^*\bar X_m^*=\bar X_n$ oraz
+\[
+ m\Var^*(\bar X_m^*)=\widehat\gamma_c(0)
+ +2\sum_{h=1}^{\ell-1}(1-h/\ell)\widehat\gamma_c(h),
+ \quad
+ \widehat\gamma_c(h)=n^{-1}\sum_{t=1}^n z_t z_{t+h},
+\]
+gdzie $z_t=X_t-\bar X_n$ i indeks jest kołowy.
+Przy $\ell\to\infty$ i $\ell=o(\sqrt n)$ prawa strona zbiega
+według prawdopodobieństwa do długookresowej wariancji $\tau^2$.
+\end{twierdzenie}
+\begin{proof}
+Każda obserwacja pojawia się w dokładnie $\ell$ blokach
+spośród $n$, więc średnia jednego losowego bloku ma
+warunkową średnią $\bar X_n$. Dla sumy jego
+wycentrowanych obserwacji $Z^*$ mamy
+$\E^*Z^*=0$ oraz
+$\E^*(Z^*)^2=\ell\widehat\gamma_c(0)+
+2\sum_{h=1}^{\ell-1}(\ell-h)\widehat\gamma_c(h)$,
+z rozwinięcia kwadratu i kołowego przesuwania indeksów.
+Z niezależności $b$ bloków
+$m\Var^*(\bar X_m^*)=(b/m)\E^*(Z^*)^2=\E^*(Z^*)^2/\ell$.
+Otrzymujemy wskazany wzór.
+
+Dla porównania z estymatorem Bartletta z
+twierdzenia~\ref{thm:rp4-16-hac}, przy $h<\ell$ różnica
+$\widehat\gamma_c(h)-\widehat\gamma(h)$ jest sumą $h$
+dodatkowych par zawiniętych przez koniec próby, podzieloną
+przez $n$. Z Cauchy'ego--Schwarza
+$\E|z_t z_s|\le(\E z_t^2\E z_s^2)^{1/2}\le4\gamma(0)$,
+bo $\E(X_t-\mu)^2=\gamma(0)$ i
+$\E(\bar X_n-\mu)^2\le\gamma(0)$ z nierówności
+Jensena dla kwadratu. Zatem oczekiwana wartość modułu
+różnicy obu estymatorów jest ograniczona przez
+$8\gamma(0)n^{-1}\sum_{h=1}^{\ell-1} h=O(\ell^2/n)$.
+Dąży ona do zera, więc różnica jest $o_P(1)$ z Markowa.
+Zgodność zwykłego Bartletta przy $b=\ell-1$ została
+udowodniona w twierdzeniu~\ref{thm:rp4-16-hac},
+zatem zachodzi również tutaj. Jest to dowód zgodności
+wariancji dla konkretnego modelu, nie ogólne twierdzenie
+o rozkładzie dowolnej statystyki bootstrapowej.
+\end{proof}
 
 \begin{uwaga}[Jak dobrać długość bloku?]
 W typowych twierdzeniach dla słabo zależnych,
@@ -475,7 +845,7 @@ end
 println("block bootstrap SE: ", std(block))
 \end{lstlisting}
 
-\begin{zadanie}[Próba z zerową liczbą sukcesów]
+\begin{przyklad}[Próba z zerową liczbą sukcesów]
 W $n=20$ niezależnych próbach Bernoulliego nie obserwowano sukcesów.
 Opisać przedział percentylowy nieparametrycznego bootstrapu
 i wskazać alternatywę o poprawnym skończonopróbkowym pokryciu.
@@ -487,6 +857,6 @@ i górną $1-(\alpha/2)^{1/n}$ w wersji dwustronnej,
 ponieważ $\Prob_p(S_n=0)=(1-p)^n$.
 Dla jednostronnego górnego przedziału ufności na poziomie
 $1-\alpha$ stosujemy granicę $1-\alpha^{1/n}$.
-\end{zadanie}
+\end{przyklad}
 
 
