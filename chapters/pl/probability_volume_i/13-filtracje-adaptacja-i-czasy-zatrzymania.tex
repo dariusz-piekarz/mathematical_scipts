@@ -13,7 +13,9 @@ gwarantuje, że wartość procesu w chwili $n$
 jest mierzalna względem przyjętej informacji
 $\mathcal F_n$. To, czy informacja ta zawiera
 również pewne dane o przyszłości, zależy od
-wyboru filtracji.
+wyboru filtracji. W dalszej części ustalamy przestrzeń
+probabilistyczną $(\Omega,\mathcal F,\Prob)$ oraz filtrację
+w czasie dyskretnym, o ile nie wskazano konkretnego modelu.
 
 \begin{definicja}[Filtracja i proces adaptowany]
 Niech $(\Omega,\mathcal F,\Prob)$ będzie przestrzenią
@@ -48,7 +50,7 @@ filtracją, względem której $X$ jest adaptowany.
 Każdy proces przewidywalny jest adaptowany w chwilach
 $n\geq1$, gdyż $\mathcal F_{n-1}\subseteq\mathcal F_n$.
 Odwrotna implikacja nie zachodzi, jak pokazuje
-następujący przykład z niezależnymi rzutami monetą.
+poniższy przykład strategii wykorzystującej bieżący rzut monetą.
 \end{uwaga}
 
 \begin{przyklad}[Historia, dodatkowa informacja i uprzedzenie przyszłości]
@@ -165,7 +167,7 @@ dla każdego $n\geq0$. Równoważnie,
 $\{\tau=n\}\in\mathcal F_n$ dla każdego $n\geq0$:
 dla $n=0$ oba zdarzenia są identyczne, dla $n\geq1$
 odejmujemy $\{\tau\leq n-1\}$ od $\{\tau\leq n\}$,
-a w drugą stronę korzystamy z tożsamości
+a w drugą stronę korzystamy z identyczności
 $\{\tau\leq n\}=\bigcup_{k=0}^n\{\tau=k\}$.
 Warunki te zapewniają również $\mathcal F$-mierzalność
 $\tau$, ponieważ $\{\tau=\infty\}$ jest dopełnieniem
@@ -363,10 +365,12 @@ poza częściami $\{\tau\leq n\}$. Jest to konwencja
 wygodna dla ogólnych czasów zatrzymania;
 przy zatrzymaniu skończonym p.n. dowolne
 ograniczenie informacji na $\{\tau=\infty\}$
-nie zmienia warunkowania p.n., o ile pozostawia
-wszystkie zdarzenia na $\{\tau<\infty\}$.
-Istotnie, różnice takich zdarzeń są zawarte
-w zbiorze miary zero. Nie należy jednak bez
+nie zmienia warunkowania p.n., o ile mniejsze
+$\sigma$-ciało zawiera wszystkie zdarzenia postaci
+$A\cap\{\tau<\infty\}$ z $A\in\mathcal F_\tau$.
+Istotnie, każde $A\in\mathcal F_\tau$ różni się od takiego
+zdarzenia tylko na zbiorze miary zero, więc oba
+$\sigma$-ciała mają te same klasy zdarzeń modulo zbiory zerowe. Nie należy jednak bez
 dodatkowych założeń utożsamiać samych $\sigma$-ciał.
 \end{uwaga}
 
@@ -435,56 +439,79 @@ atomami $\mathcal F_\tau$.}
 
 \begin{twierdzenie}[Warunkowanie po zatrzymaniu]
 \label{thm:rp1-13-stopped-condexp}
-Niech $\tau$ będzie czasem zatrzymania takim,
-że $\Prob(\tau<\infty)=1$, niekoniecznie
-ograniczonym. Dla $X\in L^1(\Prob)$ oraz
-$Z_n=\E[X\mid\mathcal F_n]$, $n\geq0$, zachodzi
+Niech $\tau$ będzie dowolnym czasem zatrzymania,
+dopuszczającym wartość $\infty$. Dla $X\in L^1(\Prob)$ oraz
+$Z_n=\E[X\mid\mathcal F_n]$, $n\geq0$, przy przyjętej
+definicji $\mathcal F_\tau$ zachodzi
 \[
 \E[X\mid\mathcal F_\tau]
-=Z_\tau=\sum_{n\geq0}\chi_{\{\tau=n\}}Z_n
-\quad\text{p.n.}
+=\sum_{n\geq0}\chi_{\{\tau=n\}}Z_n+
+\chi_{\{\tau=\infty\}}X\quad\text{p.n.}
 \]
-W szczególności, jeśli $\tau\leq N$ p.n. dla
+Jeśli $\Prob(\tau<\infty)=1$, to prawa strona redukuje się
+prawie na pewno do $Z_\tau$. Jeżeli ponadto $\tau\leq N$ p.n. dla
 pewnego $N\in\N_0$, sumę można zakończyć na $N$.
 \end{twierdzenie}
 \begin{proof}
-Wybierzmy $\mathcal F_n$-mierzalne rzeczywiste
-wersje $Z_n$. Prawa strona jest
-$\mathcal F_\tau$-mierzalna na mocy lematu
-o zatrzymywaniu zastosowanego do adaptowanego
-procesu $(Z_n)$, przy umownej wartości zero
-na $\{\tau=\infty\}$.
+Wybierzmy $\mathcal F_n$-mierzalne rzeczywiste wersje $Z_n$.
+Pierwszy składnik prawej strony, oznaczany $Z_\tau$,
+jest $\mathcal F_\tau$-mierzalny na mocy lematu o zatrzymywaniu.
+Drugi składnik $W=X\chi_{\{\tau=\infty\}}$ jest
+$\mathcal F$-mierzalny i dla każdego borelowskiego zbioru
+$B\subseteq\R$ oraz $n\geq0$ mamy
+\[
+ \{W\in B\}\cap\{\tau\leq n\}
+ =\begin{cases}\{\tau\leq n\},&0\in B,\\
+ \varnothing,&0\notin B.\end{cases}
+\]
+Obie możliwości należą do $\mathcal F_n$, więc $W$ jest
+$\mathcal F_\tau$-mierzalna. Wynika to konkretnie z definicji
+zatrzymanej informacji, która na $\{\tau=\infty\}$ nie
+ogranicza zdarzeń z $\mathcal F$.
 Ponieważ $|Z_n|\leq\E[|X|\mid\mathcal F_n]$ p.n.
 na mocy warunkowej nierówności Jensena
-(rozdział~\ref{ch:condexp}), a
-$\{\tau=n\}\in\mathcal F_n$, mamy
+(rozdział~\ref{ch:condexp}), a $\{\tau=n\}\in\mathcal F_n$,
+mamy
 \[
 \E[|Z_n|\chi_{\{\tau=n\}}]
 \leq\E[|X|\chi_{\{\tau=n\}}].
 \]
-Sumując nieujemne wyrazy i stosując twierdzenie
-o zbieżności monotonicznej, otrzymujemy
+Sumując nieujemne wyrazy przez twierdzenie o zbieżności
+monotonicznej, dostajemy
 \[
-\E|Z_\tau|
-=\sum_{n\geq0}\E[|Z_n|\chi_{\{\tau=n\}}]
-\leq\E|X|<\infty.
+\E|Z_\tau|\leq\E[|X|\chi_{\{\tau<\infty\}}].
 \]
-Dla dowolnego $A\in\mathcal F_\tau$ mamy
-$A\cap\{\tau=n\}\in\mathcal F_n$. Dlatego
+Zatem $Z_\tau+W$ jest całkowalna i
+$\E|Z_\tau+W|\leq\E|X|$.
+Dla $A\in\mathcal F_\tau$ mamy $A\cap\{\tau=n\}\in\mathcal F_n$,
+więc
 \begin{align*}
-\E[\chi_A Z_\tau]
-&=\sum_{n\geq0}\E[\chi_{A\cap\{\tau=n\}}Z_n]\\
+\E[\chi_A(Z_\tau+W)]
+&=\sum_{n\geq0}\E[\chi_{A\cap\{\tau=n\}}Z_n]
+ +\E[\chi_{A\cap\{\tau=\infty\}}X]\\
 &=\sum_{n\geq0}\E[\chi_{A\cap\{\tau=n\}}X]
+ +\E[\chi_{A\cap\{\tau=\infty\}}X]
 =\E[\chi_A X].
 \end{align*}
-Oba szeregi całek są absolutnie zbieżne
-na mocy powyższego oszacowania oraz całkowalności
-$X$, a ostatnia równość wykorzystuje
-$\Prob(\tau<\infty)=1$. Otrzymana tożsamość
-dla wszystkich $A\in\mathcal F_\tau$ wraz
-z mierzalnością i całkowalnością $Z_\tau$
-dowodzi tezy.
+Szeregi są absolutnie zbieżne przez całkowalność
+$X$ i powyższe oszacowanie, a zdarzenia $\{\tau=n\}$ oraz
+$\{\tau=\infty\}$ tworzą rozkład całej przestrzeni.
+Wraz z mierzalnością dowodzi to tezy. Dla $\tau<\infty$ p.n.
+składnik $W$ jest zerowy p.n.
 \end{proof}
+
+\begin{przyklad}[Zatrzymanie skończone tylko na części przestrzeni]
+W modelu dwóch rzutów monetą niech $\tau=1$ na $\{OO,OR\}$,
+a $\tau=\infty$ na $\{RO,RR\}$. Jest to czas zatrzymania:
+$\{\tau\leq 0\}=\varnothing$ oraz $\{\tau\leq n\}=\{OO,OR\}$
+dla $n\geq1$. Atomami $\mathcal F_\tau$ według przyjętej
+definicji są $\{OO,OR\}$, $\{RO\}$, $\{RR\}$.
+Dla $X=\chi_{\{RO\}}$ mamy $Z_1=\frac12\chi_{\{RO,RR\}}$,
+więc $Z_\tau=0$ na całej przestrzeni. Tymczasem
+$\E[X\mid\mathcal F_\tau]=X$, ponieważ $\{RO\}$
+jest atomem $\mathcal F_\tau$. Różnicę stanowi dokładnie
+składnik $X\chi_{\{\tau=\infty\}}$.
+\end{przyklad}
 
 \begin{uwaga}
 Powyższe twierdzenie dotyczy procesu
@@ -576,7 +603,7 @@ Dla nadmartyngału nierówności odwracamy.
 
 \section{Zatrzymywanie procesu: podstawowa konstrukcja}
 
-\begin{twierdzenie}[Zatrzymany (nad-, pod-)martyngał]
+\begin{twierdzenie}[Zatrzymany martyngał, podmartyngał i nadmartyngał]
 Niech $(M_n)$ będzie martyngałem, podmartyngałem
 lub nadmartyngałem względem $(\mathcal F_n)$,
 a $\tau$ czasem zatrzymania. Wtedy proces
@@ -588,7 +615,7 @@ Adaptacja wynika z lematu o podstawowych
 własnościach zatrzymania. Ponadto
 $|M_{n\wedge\tau}|\leq\sum_{k=0}^n|M_k|$,
 więc dla każdego $n$ zmienna $M_n^\tau$ jest
-całkowalna. Zachodzi tożsamość
+całkowalna. Zachodzi identyczność
 \[
 M_{(n+1)\wedge\tau}-M_{n\wedge\tau}
 =\chi_{\{\tau>n\}}(M_{n+1}-M_n).
@@ -613,7 +640,7 @@ warunek dla procesu zatrzymanego.
 \end{proof}
 
 \begin{przyklad}[Interaktywna ilustracja procesu zatrzymanego]
-Dla symetrycznego błądzenia losowego $(S_n)$ i całkowitego
+Dla symetrycznego spaceru losowego $(S_n)$ i całkowitego
 $b\geq1$ rozważmy czas zatrzymania
 \[
 \tau_b=\inf\{n\geq0:|S_n|\geq b\}.
@@ -701,8 +728,11 @@ wynika teza dla martyngału na mocy definicji
 warunkowej wartości oczekiwanej.
 Dla podmartyngału wybieramy w szczególności
 $A=\{\E[M_\tau\mid\mathcal F_\sigma]-M_\sigma<0\}$.
-Gdyby $\Prob(A)>0$, całka różnicy po $A$
-byłaby ujemna, wbrew wykazanej nierówności.
+Gdyby $\Prob(A)>0$, to dla pewnego $r\geq1$
+zdarzenie $A_r=\{\E[M_\tau\mid\mathcal F_\sigma]-M_\sigma\leq-1/r\}$
+miałoby dodatnie prawdopodobieństwo, gdyż $A=\bigcup_{r\geq1}A_r$.
+Wówczas $\E[\chi_A(\E[M_\tau\mid\mathcal F_\sigma]-M_\sigma)]
+\leq-\Prob(A_r)/r<0$, wbrew wykazanej nierówności.
 Dla nadmartyngału stosujemy ten argument do $-M$.
 Wreszcie stosując udowodniony wynik z $\sigma=0$
 i biorąc wartość oczekiwaną, otrzymujemy
@@ -722,13 +752,17 @@ może dawać pozornie sprzeczny wynik.
 \end{uwaga}
 
 \begin{twierdzenie}[Zatrzymanie w czasie o skończonej średniej]
-Niech $(M_n)$ będzie martyngałem, $\tau$
-czasem zatrzymania o $\E\tau<\infty$,
-a przyrosty spełniają
-$|M_n-M_{n-1}|\leq c$ p.n. dla wszystkich $n\geq1$,
-gdzie $0\leq c<\infty$ jest stałą deterministyczną.
-Wówczas $M_\tau\in L^1(\Prob)$ i dla każdego
-czasu zatrzymania $\sigma\leq\tau$ p.n. zachodzi
+Niech $(M_n)$ będzie martyngałem, $\tau$ czasem
+zatrzymania o $\E\tau<\infty$. Załóżmy, że dla pewnej
+deterministycznej stałej $0\leq c<\infty$ oraz wszystkich
+$k\geq1$ zachodzi
+\[
+ \E[|M_k-M_{k-1}|\mid\mathcal F_{k-1}]\leq c
+ \quad\text{p.n.}
+\]
+W szczególności wystarcza $|M_k-M_{k-1}|\leq c$ p.n.
+Wtedy $M_\tau\in L^1(\Prob)$ i dla każdego czasu
+zatrzymania $\sigma\leq\tau$ p.n. zachodzi
 \[
 \E[M_\tau\mid\mathcal F_\sigma]=M_\sigma
 \quad\text{p.n.}
@@ -736,58 +770,76 @@ czasu zatrzymania $\sigma\leq\tau$ p.n. zachodzi
 W szczególności $\E M_\tau=\E M_0$.
 \end{twierdzenie}
 \begin{proof}
-Z nieujemności czasu i skończonej średniej
-wynika $\Prob(\tau<\infty)=1$.
-Ponieważ nierówności dla przyrostów są przeliczalną
-rodziną warunków zachodzących p.n., wybieramy
-jeden zbiór pełnej miary, na którym zachodzą
-wszystkie te nierówności i $\tau<\infty$.
-Na tym zbiorze dla każdego $n$
-\[
-|M_{n\wedge\tau}|
-\leq|M_0|+\sum_{k=1}^{n\wedge\tau}|M_k-M_{k-1}|
-\leq |M_0|+c\tau.
-\]
-Na każdej rozważanej trajektorii dla $n\geq\tau$
-mamy $M_{n\wedge\tau}=M_\tau$. Stąd
-$|M_\tau|\leq|M_0|+c\tau$ p.n., więc $M_\tau$
-jest całkowalna. Ponadto
-$|M_{n\wedge\tau}-M_\tau|\leq2(|M_0|+c\tau)$
-p.n. Prawa strona jest całkowalna, dlatego
-twierdzenie o zbieżności zmajoryzowanej daje
-$\E|M_{n\wedge\tau}-M_\tau|\to0$.
-Ponieważ $\sigma\leq\tau$ p.n., analogiczne
-oszacowanie przez $|M_0|+c\tau$ daje całkowalność
-$M_\sigma$ i zbieżność $M_{n\wedge\sigma}\to M_\sigma$
-w $L^1$.
+Nieujemność czasu i skończoność jego średniej
+implikują $\Prob(\tau<\infty)=1$. Oznaczmy
+$\Delta M_k=M_k-M_{k-1}$. Nieujemna zmienna
+$V=\sum_{k\geq1}\chi_{\{\tau\geq k\}}|\Delta M_k|$
+jest mierzalna. Ponieważ $\{\tau\geq k\}=\{\tau>k-1\}
+\in\mathcal F_{k-1}$, twierdzenie o zbieżności monotonicznej
+oraz własność warunkowej wartości oczekiwanej dają
+\begin{align*}
+ \E V
+ &=\sum_{k\geq1}\E[\chi_{\{\tau\geq k\}}|\Delta M_k|]\\
+ &=\sum_{k\geq1}\E[\chi_{\{\tau\geq k\}}
+         \E[|\Delta M_k|\mid\mathcal F_{k-1}]]\\
+ &\leq c\sum_{k\geq1}\Prob(\tau\geq k)=c\E\tau<\infty.
+\end{align*}
+Ostatnia równość wynika z punktowej identyczności
+$\tau=\sum_{k\geq1}\chi_{\{\tau\geq k\}}$ i twierdzenia
+o zbieżności monotonicznej; przy $c=0$ każda suma
+oczekiwań jest zerowa. W szczególności $V$ jest całkowalna.
+Na zbiorze pełnej miary, na którym $\sigma\leq\tau<\infty$,
+dla każdego $n$ mamy przez teleskopowanie
+$|M_{n\wedge\tau}|,|M_{n\wedge\sigma}|\leq |M_0|+V$.
+Od pewnego indeksu zatrzymane wartości są równe
+$M_\tau,M_\sigma$. Obie granice są całkowalne
+i twierdzenie o zbieżności zdominowanej daje
+zbieżność obu zatrzymanych procesów w $L^1$.
 
-Aby otrzymać warunkową równość bez dodatkowego
-założenia o zupełności filtracji, ustalmy
-$A\in\mathcal F_\sigma$. Na zbiorze pełnej
-miary, gdzie $\sigma\leq\tau<\infty$ i wszystkie
-przyrosty są ograniczone przez $c$, mamy
+Ustalmy $A\in\mathcal F_\sigma$. Na tym samym zbiorze
+pełnej miary
 \[
 \chi_A(M_\tau-M_\sigma)
 =\sum_{k\geq1}
- \chi_{A\cap\{\sigma<k\leq\tau\}}(M_k-M_{k-1}).
+ \chi_{A\cap\{\sigma<k\leq\tau\}}\Delta M_k .
 \]
-Suma modułów składników jest ograniczona
-przez $c\tau$, zatem jest całkowalna.
-Można więc zamienić szereg z wartością
-oczekiwaną. Każdy składnik ma średnią zero:
-zbiór $A\cap\{\sigma<k\leq\tau\}$ należy do
+Suma modułów jest ograniczona przez $V$ p.n.,
+co uzasadnia zamianę szeregu z wartością oczekiwaną.
+Zbiór $A\cap\{\sigma<k\leq\tau\}$ należy do
 $\mathcal F_{k-1}$, jak w dowodzie ograniczonego
-próbkowania opcjonalnego, a warunkowa średnia
-przyrostu jest zerowa. Dostajemy
-$\E[\chi_A(M_\tau-M_\sigma)]=0$.
-Ponieważ $M_\sigma$ jest $\mathcal F_\sigma$-mierzalna,
-dowodzi to warunkowej równości.
-Wybór $\sigma=0$ i wzięcie wartości oczekiwanej
-po obu stronach dają $\E M_\tau=\E M_0$.
+próbkowania opcjonalnego. Każdy składnik ma średnią zero
+na mocy warunkowej średniej przyrostu.
+Dlatego $\E[\chi_A(M_\tau-M_\sigma)]=0$.
+Mierzalność $M_\sigma$ względem $\mathcal F_\sigma$ i
+całkowalność obu zmiennych dowodzą warunkowej równości.
+Nie jest potrzebna zupełność filtracji.
+Wybór $\sigma=0$ i wzięcie wartości oczekiwanej dają
+$\E M_\tau=\E M_0$.
 \end{proof}
 
 
-\begin{przyklad}[Zadanie rozwiązane: pierwszy orzeł, ale nie później niż po trzech rzutach]
+\begin{przyklad}[Nieograniczone przyrosty przy skończonej średniej czasu]
+Niech $(\xi_k)_{k\geq1}$ będzie ciągiem niezależnych zmiennych
+o wspólnym rozkładzie
+$\Prob(\xi_k=m)=\Prob(\xi_k=-m)=2^{-(m+1)}$ dla $m\geq1$.
+Z szeregu geometrycznego suma mas wynosi $1$,
+$\E|\xi_k|=\sum_{m\geq1}m2^{-m}=2$,
+a z symetrii $\E\xi_k=0$. Dla naturalnej filtracji
+przyrostów $M_n=\sum_{k=1}^n\xi_k$ i $M_0=0$ tworzą
+martyngał, przy czym
+$\E[|\xi_k|\mid\mathcal F_{k-1}]=2$.
+Nie istnieje deterministyczne ograniczenie $|\xi_k|\leq c$ p.n.,
+lecz hipoteza poprzedniego twierdzenia zachodzi z $c=2$.
+Czas $\tau=\inf\{k\geq1:\xi_k>0\}$ jest czasem zatrzymania
+i ma $\Prob(\tau>n)=2^{-n}$ dla $n\geq0$, zatem
+$\E\tau=\sum_{n\geq0}2^{-n}=2$. Otrzymujemy
+$\E M_\tau=0$ oraz $\E|M_\tau|\leq4$.
+W tym modelu warunkowe ograniczenie pierwszego momentu
+jest rzeczywiście słabsze od jednostajnego ograniczenia
+modułu przyrostów.
+\end{przyklad}
+
+\begin{przyklad}[Pierwszy orzeł, ale nie później niż po trzech rzutach]
 Niech $\xi_1,\xi_2,\xi_3$ będą niezależnymi uczciwymi
 znakami ($+1$ dla orła, $-1$ dla reszki),
 $S_n=\sum_{k=1}^n\xi_k$ i
