@@ -14,17 +14,17 @@
 |---|---|---:|---:|
 | P4-00 | `a62c201784be9d23d7bb542dffab061379a6f81c` | 0 | 0 |
 | P4-01 | `43b873b58320f35b35be517aa505ce5c66d05007` | 7 | 14 |
-| P4-02 | `fb9b5bfbe16f4f2475826d7e8b0826b31f03d8b3` | 20 | 8 |
+| P4-02 | `3c2de1fe0a50f21014ff62134aaefdb173ca2014` | 20 | 8 |
 | P4-03 | `36172f4dcab394b94e00135e3db15fdc576029d4` | 13 | 8 |
 | P4-04 | `b3a07a5c19c1326302d4b96764d769485ad4abcc` | 11 | 5 |
 | P4-05 | `9183e21d8de5807b6346f14425ae8ec059f7d4b1` | 10 | 7 |
 | P4-06 | `07523f0e543004a8556af43fdfa55d4c2da39e95` | 12 | 11 |
 | P4-07 | `0c60477ff29f957c4a739b2ef78e218068f5fa8f` | 11 | 8 |
 | P4-08 | `70f4069f1268bba30521a337d6972e361267c71d` | 13 | 7 |
-| P4-09 | `03faa6aa8053fa69a39afdbe97d09d907e6e40d4` | 11 | 6 |
+| P4-09 | `1ffb5b33317118afc2b7f9b77320abf47adfd2f5` | 11 | 6 |
 | P4-10 | `b8b966ca2ab306dce4d0a902708f2a2a39c040c3` | 15 | 3 |
 | P4-11 | `8a6f384b098cd38f1c7f2a4bee577f1e6eb8bd74` | 12 | 4 |
-| P4-12 | `657f75d905583d2fa2adbeed4bd1c46d14f44e7a` | 12 | 6 |
+| P4-12 | `539c9ae42e1324fe977e29a62061a303aeea3f7e` | 12 | 6 |
 | P4-13 | `658bb2d01945da4287c844e7a30fbf703bd24772` | 16 | 5 |
 | P4-14 | `016575ea484750076d9d894ffe0a1fa30155841f` | 14 | 5 |
 | P4-15 | `71a2faea57a7f7de64670fcc4b65f992438d7080` | 13 | 4 |
@@ -91,3 +91,5 @@
 
 ## Diagnostyka składu
 Pełny skład Unicode: 410 stron, wszystkie rozdziały i wprowadzenie, brak niezdefiniowanych odsyłaczy, powielonych etykiet/kotwic, brakujących znaków, overfull i stron z najwyżej pięcioma liniami treści. Nie jest to artefakt produkcyjny. Produkcyjnie wykonamy odrębny workflow P4 pdfLaTeX, kontrolę wszystkich stron i łączy.
+
+Produkcja pierwszej wersji (52573696992, artefakt 18165269541, 409 stron, gate PASS) ujawniła trzy ostatnie strony o 4–5 liniach (P4-02, P4-09, P4-12). Nie przekazano pliku. Zmieniono wyłącznie powtórzenia i kolejność uwag końcowych; R3/E3/S3 zmienionych fragmentów, wszystkie tezy i listingi zachowane, tabela blobów uaktualniona. Ponowny odbiór produkcyjny dla zmienionych źródeł.
