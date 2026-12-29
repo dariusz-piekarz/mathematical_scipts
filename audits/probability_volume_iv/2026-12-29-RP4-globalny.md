@@ -13,7 +13,7 @@
 | ID | Blob | Dowody | Przykłady |
 |---|---|---:|---:|
 | P4-00 | `a62c201784be9d23d7bb542dffab061379a6f81c` | 0 | 0 |
-| P4-01 | `43b873b58320f35b35be517aa505ce5c66d05007` | 7 | 14 |
+| P4-01 | `eb06456bbecba806231d16410ceaa272f6b3d819` | 7 | 14 |
 | P4-02 | `3c2de1fe0a50f21014ff62134aaefdb173ca2014` | 20 | 8 |
 | P4-03 | `36172f4dcab394b94e00135e3db15fdc576029d4` | 13 | 8 |
 | P4-04 | `b3a07a5c19c1326302d4b96764d769485ad4abcc` | 11 | 5 |
@@ -46,13 +46,13 @@
 | P4-31 | `ca003e26d036acc4847e152ab594a2ff311a05ec` | 19 | 5 |
 | P4-32 | `79b626cd9205d29ee2aeb8ce62d59a60bd658102` | 7 | 7 |
 | P4-33 | `012e8e88862315bf298d1baf8b3dc8d580362330` | 13 | 6 |
-| P4-34 | `54fd1954e561b4a0288b374f996b53a672b8ced7` | 19 | 5 |
+| P4-34 | `5e26289b816784a264f4fb55fd5879fddb0760a9` | 19 | 5 |
 | P4-35 | `74ed7511304c195f51641aa108e122f46c2206c5` | 12 | 1 |
 | P4-36 | `ea8dafe280aa2829242ae7b82923805fef13b2a1` | 17 | 2 |
 | P4-37 | `c090d21c168be520956089833150ac7810c8a04d` | 13 | 4 |
 | P4-38 | `829c51e350a34943106562bc52505e7629b3ffdd` | 15 | 4 |
 | P4-39 | `197d44a74aafbf2b7fb2e97ccef503e7df0c71c0` | 13 | 1 |
-| P4-40 | `f3ae63b975464d7dc3d4c6bbcedd6500a7cd4862` | 13 | 2 |
+| P4-40 | `325f28800cf77ab10f2ac9cdd884fecda9c76cc1` | 13 | 2 |
 
 ## Dokładne wejścia zależności zewnętrznych
 | ID | Blob |
@@ -93,3 +93,5 @@
 Pełny skład Unicode: 410 stron, wszystkie rozdziały i wprowadzenie, brak niezdefiniowanych odsyłaczy, powielonych etykiet/kotwic, brakujących znaków, overfull i stron z najwyżej pięcioma liniami treści. Nie jest to artefakt produkcyjny. Produkcyjnie wykonamy odrębny workflow P4 pdfLaTeX, kontrolę wszystkich stron i łączy.
 
 Produkcja pierwszej wersji (52573696992, artefakt 18165269541, 409 stron, gate PASS) ujawniła trzy ostatnie strony o 4–5 liniach (P4-02, P4-09, P4-12). Nie przekazano pliku. Zmieniono wyłącznie powtórzenia i kolejność uwag końcowych; R3/E3/S3 zmienionych fragmentów, wszystkie tezy i listingi zachowane, tabela blobów uaktualniona. Ponowny odbiór produkcyjny dla zmienionych źródeł.
+
+Drugi CI 52574418447 i 9/9 workflow PASS, art. 18167816646, 406 stron, 776 poprawnych linków, brak stron <=5 linii. Wizualny odbiór ujawnił trzy krótkie strony zawierające tylko podsumowanie/przykład (P4-01,34,40). Uporządkowano końcowe powtórzenia i przykład bez utraty treści; nowy dokładny odbiór PDF.
