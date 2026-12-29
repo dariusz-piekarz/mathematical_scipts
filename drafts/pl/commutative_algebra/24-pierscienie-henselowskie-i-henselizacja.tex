@@ -1,0 +1,1322 @@
+% AP-24 — Algebra przemienna
+\chapter{Pierścienie henselowskie i henselizacja}
+\label{ap:ch:henselian}
+\providecommand{\atlasref}[2]{#2}
+
+W pierścieniu lokalnym przejście do ciała reszt
+pozwala rozwiązywać równania wielomianowe w ciele,
+ale znalezione rozwiązanie nie musi istnieć nad
+samym pierścieniem. Lemat Hensela wyznacza warunki,
+pod którymi można odzyskać rozwiązanie z jego redukcji.
+Przypadek arytmetyczny kongruencji modulo $p^n$
+został omówiony w
+\atlasref{TL-08::tl:thm:hensel-simple}{elementarnej teorii liczb}.
+Tutaj rozwijamy wersję dla dowolnych pierścieni lokalnych,
+podnoszenie rozkładów i idempotentów oraz konstrukcję
+henselizacji, która nie wymaga przejścia do pełnego
+uzupełnienia adycznego.
+
+\section{Proste pierwiastki wielomianów}
+
+Niech $(A,\mathfrak m)$ będzie niezerowym przemiennym
+pierścieniem lokalnym z jedynką i niech
+$k=A/\mathfrak m$ oznacza jego ciało reszt.
+Redukcję elementu $a\in A$ oznaczymy przez
+$\bar a\in k$, a redukcję współczynników
+wielomianu $f\in A[T]$ przez $\bar f\in k[T]$.
+Jeżeli $f=\sum_{j=0}^d c_jT^j$, jego formalna
+pochodna to $f'=\sum_{j=1}^d jc_jT^{j-1}$.
+Definicja ma sens w dowolnej charakterystyce.
+Element $a_0\in k$ jest prostym pierwiastkiem
+$\bar f$, gdy $\bar f(a_0)=0$ i
+$\overline{f'}(a_0)\ne0$.
+
+\begin{lemat}[Reszty wielomianu i równania poprawkowe]
+\label{ap:lem:hensel-polynomial-difference}
+Dla $f\in A[T]$ i $a,b,h\in A$ istnieją
+$D_f(a,b),E_f(a,h)\in A$ takie, że
+\[
+ f(a)-f(b)=(a-b)D_f(a,b),\qquad
+ f(a+h)=f(a)+hf'(a)+h^2E_f(a,h).
+\]
+Jeżeli $\bar a=\bar b=a_0$, to
+$\overline{D_f(a,b)}=\overline{f'}(a_0)$.
+\end{lemat}
+\begin{proof}
+Dla jednomianu $T^j$, $j\ge1$, identyczność
+\[
+ a^j-b^j=(a-b)\sum_{i=0}^{j-1}a^{j-1-i}b^i
+\]
+wynika z pomnożenia sumy i skrócenia wyrazów.
+Mnożąc przez $c_j$ i sumując definiujemy
+$D_f(a,b)=\sum_{j=1}^d c_j\sum_{i=0}^{j-1}a^{j-1-i}b^i$.
+Po redukcji, gdy $\bar a=\bar b=a_0$,
+wewnętrzna suma jest równa $ja_0^{j-1}$.
+Druga identyczność wynika z rozwinięcia
+$(a+h)^j=\sum_{i=0}^j\binom ji a^{j-i}h^i$:
+wyrazy z $i=0$ dają $f(a)$, z $i=1$ dają
+$hf'(a)$, a wszystkie pozostałe są podzielne przez $h^2$.
+Jako $E_f(a,h)$ bierzemy sumę wyrazów po
+wyłączeniu tego czynnika.
+\end{proof}
+
+\begin{wniosek}[Jednoznaczność podniesienia prostego pierwiastka]
+\label{ap:cor:hensel-root-unique}
+Jeśli $a,b\in A$ są pierwiastkami $f\in A[T]$
+o tej samej redukcji $a_0\in k$ będącej prostym
+pierwiastkiem $\bar f$, to $a=b$.
+\end{wniosek}
+\begin{proof}
+Z lematu~\ref{ap:lem:hensel-polynomial-difference}
+mamy $(a-b)D_f(a,b)=0$.
+Redukcja drugiego czynnika jest
+$\overline{f'}(a_0)\ne0$, więc
+$D_f(a,b)\notin\mathfrak m$ i jest jednostką
+w pierścieniu lokalnym
+(twierdzenie~\ref{aa:tw:local-nonunits}).
+Mnożąc przez jego odwrotność otrzymujemy $a=b$.
+\end{proof}
+
+\begin{definicja}[Pierścień henselowski]
+\label{ap:def:henselian-local}
+Pierścień lokalny $(A,\mathfrak m)$ nazywamy
+henselowskim, jeśli dla każdego monicznego wielomianu
+$f\in A[T]$ i każdego prostego pierwiastka
+$a_0\in k$ wielomianu $\bar f$ istnieje $a\in A$
+takie, że $f(a)=0$ i $\bar a=a_0$.
+Jeśli dodatkowo ciało reszt $k$ jest rozdzielczo
+domknięte, to znaczy nie ma właściwego
+skończonego rozdzielczego rozszerzenia algebraicznego,
+mówimy, że $A$ jest ściśle henselowski.
+\end{definicja}
+
+Warunek istnienia w definicji jest istotny;
+jednoznaczność zachodzi z wniosku
+\ref{ap:cor:hensel-root-unique} bez zakładania
+henselowskości. Ścisła henselowskość nie oznacza,
+że ciało reszt jest algebraicznie domknięte:
+w dodatniej charakterystyce różnią się rozszerzenia
+rozdzielcze i czysto nierozdzielcze.
+
+\begin{twierdzenie}[Lemat Hensela w pierścieniu zupełnym]
+\label{ap:thm:complete-henselian}
+Jeżeli homomorfizm
+$A\to\varprojlim_{n\ge1}A/\mathfrak m^n$
+jest izomorfizmem, to $A$ jest henselowski.
+Co więcej, można podnieść jednoznacznie każdy
+prosty pierwiastek redukcji dowolnego wielomianu
+$f\in A[T]$, niekoniecznie monicznego.
+\end{twierdzenie}
+\begin{proof}
+Wybierzmy $a_1\in A$ z redukcją $a_0$.
+Wtedy $f(a_1)\in\mathfrak m$.
+Załóżmy, że wybrano $a_n$ z
+$f(a_n)\in\mathfrak m^n$ i $\bar a_n=a_0$.
+Pochodna $f'(a_n)$ jest jednostką, gdyż
+ma niezerową redukcję. Kładziemy
+\[
+ h_n=-f(a_n)f'(a_n)^{-1}\in\mathfrak m^n,
+ \qquad a_{n+1}=a_n+h_n.
+\]
+Z drugiej identyczności lematu
+\ref{ap:lem:hensel-polynomial-difference}
+otrzymujemy
+$f(a_{n+1})=h_n^2E_f(a_n,h_n)\in\mathfrak m^{2n}
+\subseteq\mathfrak m^{n+1}$, ponieważ $n\ge1$.
+Mamy również
+$a_{n+1}\equiv a_n\pmod{\mathfrak m^n}$.
+Rekurencja wyznacza zgodną rodzinę
+$(a_n+\mathfrak m^n)_{n\ge1}$.
+Z założonej zupełności i rozdzieloności istnieje
+jednoznaczne $a\in A$ reprezentujące tę rodzinę.
+Dla każdego $n\ge1$ mamy
+$f(a)\equiv f(a_n)\equiv0\pmod{\mathfrak m^n}$
+(pierwsza identyczność
+lematu~\ref{ap:lem:hensel-polynomial-difference}).
+Rozdzieloność daje $f(a)=0$. Redukcja modulo
+$\mathfrak m$ jest $a_0$. Jednoznaczność wynika
+z wniosku~\ref{ap:cor:hensel-root-unique}.
+\end{proof}
+
+\begin{przyklad}[Pierwiastek istniejący dopiero po uzupełnieniu]
+\label{ap:ex:hensel-nonhenselian}
+Weźmy $A=\mathbb Z_{(7)}$, czyli lokalizację
+$\mathbb Z$ względem zbioru liczb niepodzielnych przez $7$.
+Jest to podpierścień ciała $\mathbb Q$ z
+ideałem maksymalnym $7A$ i ciałem reszt $\mathbb F_7$.
+Dla $f=T^2-2$ mamy $f(3)=7$ i $f'(3)=6$.
+Klasa $3$ jest więc prostym pierwiastkiem redukcji.
+W $A$ nie ma pierwiastka $f$: gdyby
+$(u/v)^2=2$ dla względnie pierwszych liczb całkowitych
+$u,v$, $v\ne0$, to $u^2=2v^2$ dawałoby parzystość $u$,
+a po podstawieniu $u=2w$ również parzystość $v$,
+co jest sprzeczne z względną pierwszością.
+Zatem $A$ nie jest henselowski.
+Iloraz $A/7^nA$ jest izomorficzny z $\mathbb Z/7^n\mathbb Z$:
+każdy mianownik z $A$ jest odwracalny modulo $7^n$,
+a homomorfizm redukcji jest surjekcją o jądrze $7^nA$.
+Uzupełnienie to więc $\mathbb Z_7$. Jest ono
+zupełnym pierścieniem lokalnym na mocy
+wniosku~\ref{ap:cor:local-completion}, zatem odpowiedni
+pierwiastek istnieje. Modulo $49$ zapisujemy go
+jako $3+7t$ z $t\in\{0,\ldots,6\}$.
+Warunek
+$(3+7t)^2-2\equiv7+42t\equiv0\pmod{49}$
+jest równoważny $1+6t\equiv0\pmod7$,
+czyli $t=1$. Podniesienie wynosi $10$ modulo $49$.
+\end{przyklad}
+
+\section{Podnoszenie rozkładów na względnie pierwsze czynniki}
+
+\begin{lemat}[Macierz poprawki współczynników]
+\label{ap:lem:hensel-factor-linear}
+Niech $g_0,h_0\in k[T]$ będą moniczne,
+stopni $r,s$ odpowiednio, oraz względnie pierwsze.
+Dla $d\ge0$ oznaczmy przez $k[T]_{<d}$
+przestrzeń wielomianów stopnia mniejszego niż $d$,
+z konwencją $k[T]_{<0}=\{0\}$.
+Odwzorowanie liniowe
+\[
+ k[T]_{<r}\oplus k[T]_{<s}\longrightarrow k[T]_{<r+s},
+ \qquad (u,v)\longmapsto h_0u+g_0v
+\]
+jest izomorfizmem.
+\end{lemat}
+\begin{proof}
+Z ograniczeń stopnia wynik należy do wskazanej
+przeciwdziedziny. Jeśli $h_0u+g_0v=0$,
+to $g_0$ dzieli $h_0u$, a z względnej
+pierwszości wynika, że $g_0$ dzieli $u$
+(przemnożyć identyczność Bézouta dla $g_0,h_0$
+przez $u$).
+Warunek $\deg u<r=\deg g_0$ daje $u=0$,
+a następnie $v=0$, ponieważ $g_0\ne0$.
+Gdy $r=0$, z definicji $u=0$ i powyższy
+argument dla $v$ nadal działa.
+Obie przestrzenie mają wymiar $r+s$,
+więc iniekcja jest izomorfizmem.
+\end{proof}
+
+\begin{twierdzenie}[Podnoszenie rozkładu nad pierścieniem zupełnym]
+\label{ap:thm:complete-hensel-factor}
+Niech $A\to\varprojlim A/\mathfrak m^n$
+będzie izomorfizmem. Jeśli $f\in A[T]$ jest moniczny
+i $\bar f=g_0h_0$ z monicznymi, względnie
+pierwszymi $g_0,h_0\in k[T]$, to istnieją
+moniczne $g,h\in A[T]$ o tych samych stopniach
+i redukcjach, spełniające $f=gh$.
+\end{twierdzenie}
+\begin{proof}
+Niech $r=\deg g_0$, $s=\deg h_0$.
+Ponieważ $f$ jest moniczny, $\deg f=r+s$.
+Wybieramy moniczne podniesienia $g_1,h_1$
+tych stopni. Zachodzi
+$f-g_1h_1\in\mathfrak m A[T]$, o stopniu mniejszym
+niż $r+s$ (wyrazy wiodące się skracają).
+Załóżmy, że moniczne $g_n,h_n$ z zadanymi
+redukcjami i stopniami spełniają
+$f-g_nh_n\in\mathfrak m^n A[T]$.
+Oznaczmy $V_n=\mathfrak m^n/\mathfrak m^{n+1}$,
+który jest przestrzenią liniową nad $k$,
+gdyż $\mathfrak m$ działa na nim zerowo.
+Klasy współczynników błędu tworzą element
+$V_n[T]_{<r+s}$ (wielomiany z wektorowymi
+współczynnikami i wskazanym ograniczeniem stopnia).
+Szukamy $u\in V_n[T]_{<r}$ oraz
+$v\in V_n[T]_{<s}$ rozwiązujących równanie
+$h_0u+g_0v=[f-g_nh_n]$.
+Lemat~\ref{ap:lem:hensel-factor-linear} daje
+odwracalną macierz nad $k$ w bazach jednomianów.
+Ta sama macierz oraz jej odwrotność działają
+na wektorach z $V_n$, więc rozwiązanie istnieje
+i jest jednoznaczne, również gdy $V_n$ ma
+nieskończony wymiar.
+Wybierając reprezentantów współczynników,
+dostajemy $U\in\mathfrak m^n A[T]_{<r}$ i
+$V\in\mathfrak m^n A[T]_{<s}$, gdzie zapis
+oznacza wielomiany o współczynnikach w $\mathfrak m^n$
+i podanych stopniach.
+Kładziemy $g_{n+1}=g_n+U$, $h_{n+1}=h_n+V$.
+Mamy
+\[
+ f-g_{n+1}h_{n+1}=f-g_nh_n-h_nU-g_nV-UV.
+\]
+Modulo $\mathfrak m^{n+1}$ wyraz $UV$ znika
+z nierówności $2n\ge n+1$, a suma dwóch
+wyrazów liniowych jest równa błędowi
+z wyboru $u,v$. Stopnie i moniczność nie zmieniły się.
+Współczynniki $g_n,h_n$ tworzą zgodne rodziny
+klas modulo $\mathfrak m^n$. Z zupełności
+otrzymujemy wielomiany $g,h$ o tych stopniach
+i monicznych wyrazach wiodących.
+Ich iloczyn jest zgodny z $f$ modulo każdą
+potęgę $\mathfrak m$, wobec czego $f=gh$
+z rozdzieloności.
+\end{proof}
+
+\begin{lemat}[Względna pierwszość po redukcji]
+\label{ap:lem:hensel-coprime-lifts}
+Jeśli $g,h\in A[T]$, $g$ jest moniczny oraz
+$\bar g,\bar h$ są względnie pierwsze,
+to $(g,h)=A[T]$.
+\end{lemat}
+\begin{proof}
+$A[T]/(g)$ jest skończenie generowanym
+$A$-modułem (klasy $1,T,\ldots,T^{\deg g-1}$
+są bazą przy dodatnim stopniu).
+Zatem $A[T]/(g,h)$ też jest skończenie generowany.
+Po redukcji modulo $\mathfrak m$ otrzymujemy
+$k[T]/(\bar g,\bar h)=0$.
+Lemat Nakayamy
+(twierdzenie~\ref{aa:tw:nakayama-local})
+daje $A[T]/(g,h)=0$. To oznacza istnienie
+$u,v\in A[T]$ z $ug+vh=1$.
+Przy $g=1$ teza zachodzi bez użycia lematu.
+\end{proof}
+
+\begin{stwierdzenie}[Jednoznaczność rozkładu monicznego]
+\label{ap:prop:hensel-factor-unique}
+Niech $f=gh=g'h'$ będą dwoma rozkładami
+na moniczne wielomiany, których redukcje są
+odpowiednio $g_0,h_0$ względnie pierwsze.
+Wtedy $g=g'$ i $h=h'$.
+\end{stwierdzenie}
+\begin{proof}
+Moniczność gwarantuje zachowanie stopni po
+redukcji, więc $\deg g=\deg g'$.
+Z lematu~\ref{ap:lem:hensel-coprime-lifts}
+$(g',h)=A[T]$. W ilorazie przez $(g')$
+element $h$ jest jednostką, a $gh=g'h'$ daje
+$gh=0$ w tym ilorazie. Stąd $g\in(g')$.
+Ponieważ $g'$ jest moniczny, mnożenie
+niezerowego wielomianu przez $g'$ dodaje stopnie:
+współczynnik wiodący iloczynu jest współczynnikiem
+wiodącym tego wielomianu. Równość stopni i
+moniczność dają $g=g'$. Dalej
+$g(h-h')=0$ i ten sam argument o stopniu
+daje $h=h'$, bo $g$ jest moniczny.
+\end{proof}
+
+Aby przejść od wersji jednowymiarowej do
+wielomianowych układów równań z odwracalnym
+jakobianem w dowolnym pierścieniu henselowskim,
+użyjemy wyniku o lokalnej postaci homomorfizmów étale.
+
+\begin{twierdzenie}[Zewnętrzne: lokalna postać étale w jednej zmiennej]
+\label{ap:thm:etale-local-monogenic-external}
+Jeżeli $R\to B$ jest étale w pewnym ideale
+pierwszym $\mathfrak q$ pierścienia $B$,
+to istnieje $b\in B\setminus\mathfrak q$
+takie, że $B_b$ jest izomorficzna jako $R$-algebra
+z $(R[t]/(P))_Q$, gdzie $P\in R[t]$ jest moniczny,
+$Q\in R[t]$, a klasa $P'$ jest jednostką w tej algebrze.
+\end{twierdzenie}
+
+Jest to zewnętrzne twierdzenie strukturalne,
+The Stacks Project, Algebra, Proposition 10.144.4,
+tag \href{https://stacks.math.columbia.edu/tag/00UE}{00UE}
+i Definition 10.144.1 (odczyt 29 XII 2026).
+Wymaga m.in. argumentów związanych z lokalną
+postacią odwzorowań quasi-skończonych;
+nie dowodzimy go w tym rozdziale. Nie mylimy tej
+jednozmiennowej postaci z prezentacją wielu
+równań z definicji~\ref{ap:def:standard-smooth}.
+Poniższe konsekwencje wyprowadzimy jawnie.
+
+\begin{twierdzenie}[Podnoszenie punktu étale]
+\label{ap:thm:hensel-etale-section}
+Niech $A$ będzie henselowski i $B$ niech będzie
+$A$-algebrą étale. Dla dowolnego homomorfizmu
+$\varepsilon\colon B\to k$ $A$-algebr
+(żądamy zgodności z redukcją $A\to k$)
+istnieje dokładnie jeden homomorfizm
+$\sigma\colon B\to A$ $A$-algebr
+spełniający $\overline{\sigma(b)}=\varepsilon(b)$
+dla każdego $b\in B$.
+\end{twierdzenie}
+\begin{proof}
+Jądro $\varepsilon$ jest ideałem maksymalnym,
+bo $\varepsilon(B)$ zawiera obraz $A\to k$
+i jest więc całym $k$.
+Z twierdzenia~\ref{ap:thm:etale-local-monogenic-external}
+wybieramy $b\notin\ker\varepsilon$ oraz
+izomorfizm $B_b\cong(A[t]/(P))_Q$.
+Homomorfizm $\varepsilon$ przedłuża się do $B_b$,
+gdyż $\varepsilon(b)\ne0$.
+Obraz klasy $t$ daje $a_0\in k$ z
+$\bar P(a_0)=0$, $\bar Q(a_0)\ne0$ i
+$\overline{P'}(a_0)\ne0$ (ostatnia nierówność
+wynika z odwracalności $P'$).
+Henselowskość daje jedyne $a\in A$ z
+$P(a)=0$ i $\bar a=a_0$.
+Ponieważ $Q(a)$ jest jednostką w $A$,
+podstawienie $t\mapsto a$ określa homomorfizm
+$(A[t]/(P))_Q\to A$. Jego złożenie z
+$B\to B_b$ jest szukanym $\sigma$.
+Każdy inny homomorfizm o podanej redukcji
+wysyła $b$ na jednostkę, więc musi się
+przedłużać do $B_b$ i wysyłać klasę $t$
+na pierwiastek $P$ o redukcji $a_0$.
+Jednoznaczność podniesienia pierwiastka
+daje jednoznaczność obu homomorfizmów.
+\end{proof}
+
+\begin{twierdzenie}[Podnoszenie rozkładu w pierścieniu henselowskim]
+\label{ap:thm:hensel-factor}
+Dla henselowskiego $A$ i monicznego $f\in A[T]$
+każdy rozkład $\bar f=g_0h_0$ na moniczne
+względnie pierwsze czynniki podnosi się
+jednoznacznie do rozkładu $f=gh$
+na moniczne czynniki z odpowiednimi redukcjami.
+Odwrotnie, jeśli $A$ ma tę własność dla każdego
+monicznego $f$, to jest henselowski.
+\end{twierdzenie}
+\begin{proof}
+Niech $r=\deg g_0$, $s=\deg h_0$.
+Jeśli któryś stopień jest zerowy, odpowiedni
+czynnik jest równy $1$ i teza jest natychmiastowa.
+Załóżmy $r,s>0$. Wprowadzamy niezależne zmienne
+$X_0,\ldots,X_{r-1}$, $Y_0,\ldots,Y_{s-1}$
+i w pierścieniu wielomianowym nad $A$ tworzymy
+moniczne wielomiany
+\[
+ G=T^r+\sum_{i=0}^{r-1}X_iT^i,\qquad
+ H=T^s+\sum_{j=0}^{s-1}Y_jT^j .
+\]
+Niech $F_0,\ldots,F_{r+s-1}$ oznaczają
+współczynniki $GH-f$ przy kolejnych potęgach $T$:
+najwyższy współczynnik zeruje się przez moniczność.
+Algebra
+\[
+ C=\frac{A[X_0,\ldots,X_{r-1},Y_0,\ldots,Y_{s-1}]}{(F_0,\ldots,F_{r+s-1})}
+\]
+reprezentuje rozkłady moniczne o stopniach $r,s$:
+podanie homomorfizmu $C\to D$ $A$-algebr
+jest równoważne podaniu współczynników dwóch
+czynników nad $D$ o iloczynie równym obrazowi $f$.
+Ta równoważność wynika z własności uniwersalnej
+pierścienia wielomianowego i ilorazu.
+Współczynniki $g_0,h_0$ dają homomorfizm
+$\varepsilon\colon C\twoheadrightarrow k$.
+
+Niech $\Delta$ będzie wyznacznikiem jakobianu
+układu $F_0,\ldots,F_{r+s-1}$ względem wszystkich
+$r+s$ zmiennych, w podanej kolejności.
+Po podstawieniu współczynników $g_0,h_0$
+macierz jakobianu przedstawia liniową część
+zmiany iloczynu:
+zmiany $u,v$ współczynników dają $h_0u+g_0v$.
+Można to sprawdzić, rozwijając
+$(g_0+\epsilon u)(h_0+\epsilon v)$ w
+$k[\epsilon,T]/(\epsilon^2)$
+i porównując współczynniki przy $\epsilon T^i$.
+Z lematu~\ref{ap:lem:hensel-factor-linear}
+macierz ta jest odwracalna, więc
+$\varepsilon(\Delta)\ne0$.
+Algebra $C_\Delta$ jest zatem standardowo étale
+w sensie definicji~\ref{ap:def:standard-smooth},
+bo liczba równań równa się liczbie zmiennych,
+a ich pełny minor Jacobiego staje się jednostką.
+Jest étale nad $A$ na mocy
+wniosku~\ref{ap:cor:etale-finite-presentation}.
+Redukcja $\varepsilon$ przedłuża się do $C_\Delta$.
+Twierdzenie~\ref{ap:thm:hensel-etale-section}
+podnosi ją do homomorfizmu $C_\Delta\to A$.
+Obrazy współczynników dają wymagane $g,h$,
+gdyż $F_i$ są zerowe w algebrze ilorazowej.
+Jednoznaczność wynika z
+stwierdzenia~\ref{ap:prop:hensel-factor-unique}.
+Odwrotnie, jeśli $a_0\in k$ jest prostym
+pierwiastkiem monicznego $\bar f$, rozkład
+$\bar f=(T-a_0)h_0$ ma czynniki względnie pierwsze.
+Z założonej własności otrzymujemy moniczny
+czynnik stopnia jeden $T-a$, o redukcji $T-a_0$.
+Wtedy $f(a)=0$ i $\bar a=a_0$, więc $A$ jest henselowski.
+\end{proof}
+
+\section{Idempotenty i skończone algebry lokalne}
+
+Element $e$ pierścienia $D$ nazywamy idempotentem, gdy $e^2=e$.
+Dla $A$-algebry $D$ redukcją jest $\bar D=D/\mathfrak mD$.
+
+\begin{lemat}[Jednoznaczność podniesienia idempotentu]
+\label{ap:lem:hensel-idempotent-unique}
+Niech $D$ będzie przemienną $A$-algebrą
+skończenie generowaną jako $A$-moduł.
+Redukcja $D\to D/\mathfrak mD$ jest iniektywna
+na zbiorze idempotentów.
+\end{lemat}
+\begin{proof}
+Algebra $D$ jest całkowita nad $A$
+(twierdzenie o skończonym module i równaniu monicznym,
+lemat~\ref{aa:lem:integrality-determinant}).
+Każdy ideał maksymalny $\mathfrak n$ w $D$
+ma kontrakcję maksymalną w $A$: dla niezerowego
+$D$ stosujemy lemat~\ref{aa:lem:integral-maximal}
+do całkowitego rozszerzenia $A/\ker(A\to D)\subseteq D$
+i uwzględniamy odpowiedniość ideałów w ilorazie.
+Zatem każdy $\mathfrak n$ zawiera $\mathfrak mD$. Wobec tego
+$\mathfrak mD\subseteq\operatorname{Jac}(D)$.
+Jeśli $e,e'\in D$ są idempotentami
+o tej samej redukcji, to z $e^2=e$,
+$(e')^2=e'$ wynika
+$(e-e')(e+e'-1)=0$.
+Modulo $\mathfrak mD$ drugi czynnik
+jest równy $2\bar e-1$, którego kwadrat
+jest równy $1$ z $\bar e^2=\bar e$.
+Zatem $(e+e'-1)^2=1+u$ z
+$u\in\operatorname{Jac}(D)$, więc jest jednostką
+(twierdzenie~\ref{aa:tw:jacobson-unit-criterion}).
+Element o odwracalnym kwadracie też jest jednostką,
+bo jeśli $w^2v=1$, to $w(wv)=1$.
+Mnożąc równość przez odwrotność,
+otrzymujemy $e=e'$.
+\end{proof}
+
+\begin{twierdzenie}[Podnoszenie idempotentów z faktoryzacji]
+\label{ap:thm:hensel-idempotent-lift}
+Jeżeli $A$ jest henselowski i $D$ jest
+przemienną $A$-algebrą skończenie generowaną
+jako moduł, to każdy idempotent $\bar e\in D/\mathfrak mD$
+podnosi się jednoznacznie do idempotentu $e\in D$.
+\end{twierdzenie}
+\begin{proof}
+Jednoznaczność już wynika z
+lematu~\ref{ap:lem:hensel-idempotent-unique}.
+Jeżeli $D=0$, jedyny idempotent jest zerowy.
+W przeciwnym razie wybieramy $z\in D$
+podnoszący $\bar e$. Z warunku idempotentności
+$\bar e$ operator mnożenia przez $\bar e$
+na skończenie wymiarowej przestrzeni $D/\mathfrak mD$
+jest rzutem: przestrzeń jest sumą prostą jądra i obrazu,
+bo $x=(x-\bar e x)+\bar e x$ i oba składniki
+leżą w odpowiednich podprzestrzeniach.
+Wybieramy bazę złożoną z baz jądra i obrazu,
+o licznościach $r,s\ge0$, oraz podnosimy
+jej elementy do $d_1,\ldots,d_{r+s}\in D$.
+Z lematu Nakayamy generują one $D$ jako $A$-moduł.
+Mamy $r+s>0$, bo inaczej $D=0$ z tego lematu.
+Jeśli $r=0$, $\bar e=1$ (rzut identycznościowy
+działa tak w szczególności na $1$); bierzemy $e=1$.
+Jeżeli $s=0$, podobnie $\bar e=0$ i bierzemy $e=0$.
+Możemy więc założyć $r,s>0$.
+
+Dla każdego $i$ piszemy
+$z d_i=\sum_j a_{ij}d_j$, gdzie $a_{ij}\in A$.
+Niech $U=(a_{ij})$ będzie macierzą tych równości,
+a $F(T)=\det(TI_{r+s}-U)\in A[T]$ .
+W pierścieniu $D$ mamy
+$(zI_{r+s}-U)(d_i)_i=0$.
+Mnożąc przez dołączoną macierz, otrzymujemy
+$F(z)d_i=0$ dla każdego $i$.
+Ponieważ $d_i$ generują $D$, wynika $F(z)1=0$.
+Nie zakładaliśmy, że $D$ jest modułem wolnym.
+Redukcja macierzy $U$ jest diagonalna
+z $r$ zerami i $s$ jedynkami przez wybór bazy
+i jednoznaczność współczynników w ciele $k$.
+Zatem $\bar F=T^r(T-1)^s$.
+Z twierdzenia~\ref{ap:thm:hensel-factor}
+mamy $F=gh$ z monicznymi czynnikami
+$\bar g=T^r$ i $\bar h=(T-1)^s$.
+Lemat~\ref{ap:lem:hensel-coprime-lifts}
+daje $ug+vh=1$ dla pewnych $u,v\in A[T]$.
+
+W ilorazie $A[T]/(F)$ klasa $E=ug$
+jest idempotentna, ponieważ $E(E-1)=-uvgh$
+jest podzielne przez $F$.
+Zatem $e=E(z)$ jest idempotentem w $D$,
+bo $F(z)=0$.
+Redukcja wielomianu $E$ przy $T=0$ wynosi $0$,
+a przy $T=1$ wynosi $1$ (z identyczności Bézouta).
+Dla dowolnego idempotentu $x$ nad $k$ i wielomianu
+$P\in k[T]$ mamy
+$P(x)=P(0)(1-x)+P(1)x$, ponieważ
+$x^j=x$ dla każdego $j\ge1$.
+Stosując to do $x=\bar e$ i $P=\bar E$
+otrzymujemy $\overline{E(z)}=\bar e$.
+To kończy dowód istnienia.
+\end{proof}
+
+\begin{twierdzenie}[Kryterium przez skończone algebry]
+\label{ap:thm:hensel-finite-decomposition}
+Pierścień lokalny $A$ jest henselowski wtedy i tylko wtedy,
+gdy każda przemienna $A$-algebra skończenie generowana
+jako moduł jest skończonym iloczynem pierścieni lokalnych,
+z których każdy jest skończenie generowanym
+$A$-modułem (dla algebry zerowej dopuszczamy pusty iloczyn).
+\end{twierdzenie}
+\begin{proof}
+Załóżmy henselowskość i rozważmy niezerową $D$.
+Algebra $\bar D=D/\mathfrak mD$ jest skończenie
+wymiarowa nad $k$ i niezerowa z lematu Nakayamy.
+Jest artinowska, bo malejący ciąg ideałów
+jest malejącym ciągiem podprzestrzeni liniowych
+skończenie wymiarowej przestrzeni.
+Z twierdzenia~\ref{aa:tw:artin-local-product}
+$\bar D\cong\bar D_1\times\cdots\times\bar D_t$
+dla niezerowych lokalnych pierścieni artinowskich.
+Niech $\bar e_i$ będą idempotentami jedynkowymi
+poszczególnych czynników, czyli $\bar e_i$ ma
+jedynkę w $i$-tej współrzędnej i zera w pozostałych.
+Twierdzenie~\ref{ap:thm:hensel-idempotent-lift}
+daje jednoznaczne idempotenty $e_i\in D$.
+Dla $i\ne j$ iloczyn $e_ie_j$ jest idempotentem
+o redukcji zero, zatem $e_ie_j=0$ z jednoznaczności.
+Suma $\sum_i e_i$ jest więc idempotentem,
+jej redukcja to $1$, zatem jest jedynką.
+Homomorfizm
+$D\to\prod_i e_iD$, $d\mapsto(e_id)_i$
+jest izomorfizmem o odwrotności
+$(d_i)_i\mapsto\sum_i d_i$; zachowywanie mnożenia
+wynika z ortogonalności idempotentów.
+Każde $D_i=e_iD$ jest pierścieniem z jedynką $e_i$
+i skończenie generowanym $A$-modułem
+jako obraz $D$ przez mnożenie przez $e_i$.
+Jego redukcja modulo $\mathfrak mD_i$
+jest $\bar D_i$, bo odpowiednia projekcja
+z rozkładu komutuje z redukcją.
+Każdy ideał maksymalny $D_i$ zawiera
+$\mathfrak mD_i$ tak samo jak w dowodzie
+lematu~\ref{ap:lem:hensel-idempotent-unique}.
+Maksymalne ideały $D_i$ odpowiadają więc
+maksymalnym ideałom $\bar D_i$.
+Ten ostatni pierścień jest lokalny,
+zatem $D_i$ ma dokładnie jeden ideał maksymalny.
+
+Odwrotnie, niech $f\in A[T]$ będzie moniczny
+i $a_0\in k$ prostym pierwiastkiem $\bar f$.
+Algebra $D=A[T]/(f)$ jest wolna skończonej rangi
+nad $A$ i ma z założenia rozkład na skończony
+iloczyn algebr lokalnych $D_i$.
+Redukcja daje rozkład $\bar D\cong\prod_i\bar D_i$,
+przy czym każda $\bar D_i$ jest niezerowa
+(z Nakayamy) i lokalna. Ponieważ
+$\bar f=(T-a_0)h_0$ z $h_0(a_0)\ne0$,
+chińskie twierdzenie o resztach dla dwóch względnie
+pierwszych wielomianów daje
+$\bar D\cong k\times k[T]/(h_0)$.
+Lokalny czynnik $k$ odpowiada dokładnie jednemu
+z lokalnych czynników $\bar D_i$: w lokalnym
+pierścieniu każdy idempotent jest zerem albo jedynką
+(jeśli $e(1-e)=0$, to z $e+(1-e)=1$
+jeden z czynników jest jednostką).
+Idempotent odpowiadający $k$ ma więc jedynkę
+w pojedynczym czynniku, gdyż w przeciwnym razie
+$k$ byłoby iloczynem co najmniej dwóch niezerowych
+pierścieni. Wybierzmy ten $D_i$.
+Zatem $D_i/\mathfrak mD_i\cong k$
+z izomorfizmem zgodnym ze strukturą $A$-algebry.
+
+Moduł $D_i$ jest skończenie generowany i rzutowy,
+bo jest składnikiem prostym wolnego skończenie
+generowanego $D$. Jest także skończenie prezentowany:
+w surjekcji $D\to D_i$ jądro jest dopełnieniem,
+skończenie generowanym jako obraz $D$ przez projekcję.
+Z twierdzenia~\ref{ap:thm:fp-flat-local-free}
+i płaskości modułu rzutowego
+(\atlasref{AA-18::aa:tw:projective-flat}{AA-18})
+jest wolny nad $A$.
+Jego ranga wynosi jeden, bo redukcja jest
+jednowymiarowa. Obraz $1$ generuje $D_i$
+z Nakayamy, a surjekcja $A\to D_i$ jest
+izomorfizmem: po wyborze dowolnej bazy
+modułu wolnego rangi jeden jest to mnożenie
+przez jednostkę, ponieważ surjektywne.
+Wobec tego złożenie
+$A[T]\to D\to D_i\cong A$
+daje homomorfizm $A$-algebr, w którym obraz
+$T$ jest pierwiastkiem $f$ o redukcji $a_0$.
+Tak więc $A$ jest henselowski.
+\end{proof}
+
+\begin{przyklad}[Rozkład nad pierścieniem zupełnym]
+\label{ap:ex:hensel-factor-z7}
+W $\mathbb Z_7[T]$ wielomian $T^2-2$ ma
+redukcję $(T-3)(T-4)$ w $\mathbb F_7[T]$.
+Czynniki są względnie pierwsze, gdyż
+$3\ne4$ w tym ciele.
+W pierścieniu $\mathbb Z_7$ istnieją więc
+jednoznaczne moniczne podniesienia tych czynników,
+postaci $T-a$ i $T-b$ z
+$a+b=0$ oraz $ab=-2$.
+Z pierwszego przykładu $a\equiv10\pmod{49}$,
+zatem $b\equiv-10\equiv39\pmod{49}$.
+Daje to
+$\mathbb Z_7[T]/(T^2-2)\cong\mathbb Z_7\times\mathbb Z_7$,
+ponieważ czynniki są względnie pierwsze na mocy
+lematu~\ref{ap:lem:hensel-coprime-lifts}.
+Idempotent odpowiadający pierwszemu czynnikowi
+ma reprezentanta $(T-b)/(a-b)$: mianownik
+jest jednostką ($a-b\equiv3-4\ne0\pmod7$),
+wartość w $a$ wynosi $1$, a w $b$ wynosi $0$.
+\end{przyklad}
+
+\section{Skończone wieże podnoszenia pierwiastków}
+
+Zbudujemy henselizację przez jednoelementowe
+lokalne rozszerzenia z prostym pierwiastkiem.
+Konstrukcja identyfikuje dokładnie, które nowe
+elementy trzeba dołączyć, a nie odwołuje się
+do istnienia uzupełnienia. Ustalimy rozszerzenie
+$K/k$, równe $k$ lub ustalonemu rozdzielczemu
+domknięciu algebraicznemu $k^{\mathrm{sep}}$ ciała $k$.
+Każdy rozważany pierścień lokalny $B$ nad $A$
+będzie wyposażony w zanurzenie swojego ciała reszt
+$k_B$ do $K$ nad $k$. Możemy utożsamiać obraz
+z podciałem $K$. Homomorfizmem lokalnym nazywamy
+homomorfizm pierścieni lokalnych, dla którego
+przeciwobraz ideału maksymalnego celu jest
+ideałem maksymalnym dziedziny.
+
+\begin{definicja}[Jednokrokowe podniesienie]
+\label{ap:def:hensel-root-step}
+Niech $(B,\mathfrak n)$ będzie takim pierścieniem
+lokalnym, $k_B\subseteq K$, niech
+$P\in B[T]$ będzie moniczny i $\alpha\in K$
+spełnia $\bar P(\alpha)=0$,
+$\overline{P'}(\alpha)\ne0$.
+Tworzymy $D=B[T]/(P)$ i homomorfizm
+$D\to k_B(\alpha)$ zadany redukcją współczynników
+oraz podstawieniem $T\mapsto\alpha$.
+Niech $\mathfrak q$ będzie jego jądrem.
+Jednokrokowym podniesieniem nazywamy
+$B\to B'=D_{\mathfrak q}$.
+Wybieramy na ciele reszt $B'$ zanurzenie do $K$
+indukowane przez powyższy homomorfizm.
+\end{definicja}
+
+\begin{lemat}[Własności jednokrokowego podniesienia]
+\label{ap:lem:hensel-step-properties}
+Homomorfizm z definicji~\ref{ap:def:hensel-root-step}
+jest lokalny i płaski. Ideał maksymalny $B'$ jest
+$\mathfrak nB'$, ciało reszt jest $k_B(\alpha)$,
+a klasa $t$ zmiennej $T$ spełnia $P(t)=0$,
+ma redukcję $\alpha$ i $P'(t)$ jest jednostką.
+Jeśli $C$ jest pierścieniem lokalnym,
+$u\colon B\to C$ lokalnym homomorfizmem oraz dane jest
+zanurzenie $k_B(\alpha)\to k_C$ nad homomorfizmem
+ciał reszt indukowanym przez $u$, to istnieje
+co najwyżej jeden lokalny homomorfizm $B'\to C$
+przedłużający $u$ i indukujący to zanurzenie.
+Istnieje on, jeśli w $C$ wielomian $u(P)$ ma
+pierwiastek o zadanej redukcji $\alpha$;
+w szczególności gdy $C$ jest henselowski.
+\end{lemat}
+\begin{proof}
+Homomorfizm $D\to k_B(\alpha)$ jest surjektywny:
+obraz zawiera $k_B$ i $\alpha$, a $k_B[\alpha]$
+jest ciałem, bo $\alpha$ jest algebraiczny
+nad $k_B$. Stąd $\mathfrak q$ jest maksymalny
+i kontraktuje się do $\mathfrak n$.
+Lokalizacja $D_{\mathfrak q}$ jest lokalna.
+Algebra $D$ jest wolna skończonej rangi nad $B$
+przez dzielenie wielomianów przez moniczny $P$,
+a lokalizacja jest płaska; składanie płaskości
+(twierdzenie~\ref{ap:thm:flat-base-change})
+daje płaskość $B'$ nad $B$.
+
+Redukując przez $\mathfrak nB'$, otrzymujemy
+lokalizację $k_B[T]/(\bar P)$ w ideale wyznaczonym
+przez minimalny wielomian $p_0$ elementu $\alpha$.
+W istocie $p_0\mid\bar P$, a warunek
+$\overline{P'}(\alpha)\ne0$ daje
+$\bar P=p_0 q_0$ z $p_0\nmid q_0$:
+gdyby $p_0^2\mid\bar P$, to pochodna byłaby
+podzielna przez $p_0$. Ponieważ $p_0$ jest
+nierozkładalny, $p_0,q_0$ są względnie pierwsze.
+Chińskie twierdzenie o resztach
+(\atlasref{AA-09::aa:tw:crt-ring}{AA-09}) daje iloczyn
+$k_B[T]/(p_0)\times k_B[T]/(q_0)$,
+a lokalizacja w zadanym ideale zachowuje tylko
+pierwszy czynnik, który jest ciałem $k_B(\alpha)$.
+Zatem $\mathfrak nB'$ jest maksymalny;
+z lokalności jest jedynym ideałem maksymalnym.
+Wyrażenie $(B'/\mathfrak nB')$ ma podane
+zanurzenie dzięki identyfikacji z $k_B(\alpha)$.
+Własności $t$ wynikają z konstrukcji i niezerowej
+redukcji pochodnej.
+
+Niech teraz $u\colon B\to C$ i zanurzenie ciał reszt
+będą jak w tezie. Każdy lokalny homomorfizm
+$B'\to C$ przedłużający $u$ musi wysłać $t$
+na pierwiastek wielomianu $u(P)$ o zadanej redukcji.
+Pochodna przy tej redukcji jest niezerowa,
+bo zanurzenie ciał zachowuje niezerowość.
+Z wniosku~\ref{ap:cor:hensel-root-unique}
+może istnieć co najwyżej jeden taki pierwiastek.
+Jeśli istnieje $c$, podstawienie $T\mapsto c$
+określa homomorfizm $D\to C$.
+Każdy element $D\setminus\mathfrak q$
+ma niezerowy obraz w $k_B(\alpha)$, a więc
+również w $k_C$, toteż jego obraz w $C$ jest
+jednostką. Homomorfizm przedłuża się jednoznacznie
+do lokalizacji i jest lokalny: redukcja w $k_C$
+ma jądro dokładnie $\mathfrak nB'$.
+Jeżeli $C$ jest henselowski, istnienie pierwiastka
+wynika z definicji stosowanej do monicznego $u(P)$.
+\end{proof}
+
+\begin{twierdzenie}[Formalna własność étale lokalnego podniesienia]
+\label{ap:thm:hensel-step-formal-etale}
+Każde jednokrokowe podniesienie $B\to B'$ jest
+formalnie étale, to znaczy dla każdej $B$-algebry
+$C$ i nilpotentnego ideału $L\subseteq C$
+każdy homomorfizm $B'\to C/L$ $B$-algebr
+ma dokładnie jedno podniesienie $B'\to C$.
+\end{twierdzenie}
+\begin{proof}
+Wystarczy rozpatrzyć przypadek $L^2=0$,
+ponieważ dla $L^N=0$ możemy kolejno przechodzić
+od $C/L^r$ do $C/L^{r+1}$ dla $1\le r<N$,
+a jądro $L^r/L^{r+1}$ ma kwadrat zerowy.
+Niech zatem $L^2=0$ i dany będzie homomorfizm
+$\varphi\colon B'\to C/L$.
+Wybierzmy $a\in C$ podnoszący $\varphi(t)$.
+Mamy $P(a)\in L$, a $P'(a)$ jest jednostką w $C$:
+jego klasa jest jednostką w $C/L$ (ponieważ
+$P'(t)$ jest jednostką w $B'$), a jednostki
+podnoszą się przez ideał o kwadracie zerowym.
+Istotnie, gdy $xy-1\in L$, to $(xy)(2-xy)=1$
+przez $(xy-1)^2=0$.
+Jedyna poprawka $u\in L$, dla której $P(a+u)=0$,
+jest równa $-P(a)P'(a)^{-1}$, gdyż rozwinięcie
+wielomianu daje $P(a+u)=P(a)+uP'(a)$.
+Zatem $T\mapsto a+u$ daje jedyny homomorfizm
+$D\to C$ o podanej redukcji.
+Klasy elementów $D\setminus\mathfrak q$ mają
+odwracalne obrazy modulo $L$, więc ich obrazy
+w $C$ są jednostkami przez ten sam argument.
+Własność uniwersalna lokalizacji prowadzi do
+jedynego podniesienia z $B'$. To dowodzi tezy
+dla $L^2=0$, a opisany na początku ciąg kroków
+daje istnienie i jednoznaczność dla każdego
+nilpotentnego $L$.
+\end{proof}
+
+\section{Konstrukcja henselizacji}
+
+\begin{twierdzenie}[Istnienie i własność uniwersalna]
+\label{ap:thm:henselization-universal}
+Dla ustalonego $K=k$ lub $K=k^{\mathrm{sep}}$
+istnieje pierścień lokalny $A^{(K)}$
+z lokalnym homomorfizmem $A\to A^{(K)}$,
+o ideale maksymalnym $\mathfrak mA^{(K)}$
+i ustalonym izomorfizmie ciała reszt z $K$.
+Jest henselowski; dla $K=k^{\mathrm{sep}}$
+jest ściśle henselowski.
+Dla każdego henselowskiego pierścienia lokalnego
+$C$, lokalnego homomorfizmu $A\to C$ oraz
+zanurzenia $K\to k_C$ nad indukowanym $k\to k_C$
+istnieje dokładnie jeden lokalny homomorfizm
+$A^{(K)}\to C$ przedłużający $A\to C$ i
+indukujący wybrane zanurzenie ciał reszt.
+Ponadto $A\to A^{(K)}$ jest wiernie płaski
+i formalnie étale.
+\end{twierdzenie}
+\begin{proof}
+\emph{Krok 1: układ skończonych wież.}
+Rozważamy wszystkie skończone wieże
+$A=B_0\to B_1\to\cdots\to B_l$, $l\ge0$,
+w których każda strzałka jest jednokrokowym
+podniesieniem z definicji~\ref{ap:def:hensel-root-step},
+ze wskazaną redukcją w $K$. Ciało reszt $B_i$
+jest skończonym rozdzielczym rozszerzeniem $k$
+wewnątrz $K$: w każdym kroku dołączany element
+jest algebraiczny i rozdzielczy nad poprzednim
+ciałem reszt, bo jest prostym pierwiastkiem redukcji.
+Każda strzałka jest lokalna, a $\mathfrak mB_l$
+jest ideałem maksymalnym na mocy
+lematu~\ref{ap:lem:hensel-step-properties}
+oraz indukcji względem $l$.
+
+Obiektami są wieże z ich skończoną historią
+konstrukcji; zbiór obiektów rzeczywiście jest
+zbiorem, ponieważ w każdym kroku wybieramy
+wielomian z ustalonego pierścienia, element $K$
+i kanoniczny iloraz z lokalizacją. Rekurencyjnie
+rodzina wszystkich opisów wież długości $l$
+jest zbiorem i bierzemy sumę mnogościową po $l\ge0$.
+Strzałka między wieżami jest lokalnym
+homomorfizmem ich pierścieni końcowych nad $A$,
+który na ciałach reszt jest zgodny z zanurzeniami
+do $K$. Między dwiema wieżami może istnieć
+co najwyżej jedna taka strzałka:
+dla wieży źródłowej indukcyjnie znamy
+homomorfizm z poprzedniego kroku, a z
+lematu~\ref{ap:lem:hensel-step-properties}
+przedłużenie jest jednoznaczne, gdy ustalona
+jest redukcja w ciele reszt celu.
+
+Każde dwie wieże mają wspólną wieżę docelową.
+Zaczynamy od pierwszej z nich, o pierścieniu
+końcowym $C_0$. Druga jest wieżą
+$A=B_0\to B_1\to\cdots\to B_l$.
+Mamy lokalną strzałkę $B_0=A\to C_0$.
+Jeśli skonstruowaliśmy lokalną strzałkę
+$B_i\to C_i$, zgodną z zanurzeniami ciał reszt do $K$,
+następny wielomian $P\in B_i[T]$ wysyłamy
+na moniczny wielomian w $C_i[T]$.
+Element $\alpha\in K$ wybrany w kroku
+$B_i\to B_{i+1}$ jest prostym pierwiastkiem
+jego redukcji w $K$, bo redukcje współczynników
+się zgadzają w $K$.
+Dołączamy właśnie ten element przez
+jednokrokowe podniesienie $C_i\to C_{i+1}$.
+Lemat~\ref{ap:lem:hensel-step-properties}
+zapewnia lokalny homomorfizm $B_{i+1}\to C_{i+1}$,
+gdyż w $C_{i+1}$ mamy wymagany pierwiastek,
+a ciało reszt zawiera $k_{B_i}(\alpha)=k_{B_{i+1}}$.
+Po $l$ krokach otrzymujemy strzałki z obu
+wież do $C_l$. Układ jest filtrowany: jest
+niepusty, każde dwa obiekty mają wspólny cel,
+a równoległe strzałki są równe, więc warunek
+ich uzgadniania zachodzi bez dalszego rozszerzenia.
+
+\emph{Krok 2: granica i struktura lokalna.}
+Tworzymy granicę prostą pierścieni końcowych
+tych wież. Konkretnie jej elementem jest klasa
+pary $(B,b)$ z $b\in B$; dwie pary są
+równoważne, gdy istnieje wspólna wieża docelowa,
+w której obrazy obu elementów są równe.
+Warunek ten jest przechodni: dla dwóch świadków
+równości wybieramy wspólną wieżę docelową,
+a zgodność strzałek wynika z ich jednoznaczności.
+Dodawanie i mnożenie definiujemy przez wybranie
+wspólnej wieży i wykonanie działań w niej.
+Wybór wieży nie zmienia klasy dzięki temu samemu
+argumentowi ze wspólnym celem. Otrzymujemy zatem
+pierścień $H=A^{(K)}$ i kanoniczne homomorfizmy
+ze wszystkich wież, w szczególności $A\to H$.
+Klasy redukcji w $K$ są zachowane przez strzałki,
+więc dają homomorfizm $H\to K$.
+Jest on surjektywny: jeśli $\beta\in K$, jego
+minimalny wielomian nad $k$ jest moniczny
+i rozdzielczy; podnosimy współczynniki do $A$
+i dołączamy $\beta$ w jednym kroku. Wówczas
+jego redukcja realizowana jest w odpowiedniej wieży.
+Dla $K=k$ surjektywność pochodzi już z $A$.
+
+Jeśli element $H$ ma niezerowy obraz w $K$, to
+reprezentant w swoim pierścieniu końcowym
+ma niezerową redukcję, więc jest jednostką,
+a jego odwrotność daje odwrotność w $H$.
+Jeśli ma obraz zero, reprezentant należy do
+ideału maksymalnego wieży, czyli $\mathfrak mB$,
+więc jego klasa należy do $\mathfrak mH$.
+Odwrotnie każdy element $\mathfrak mH$ ma obraz
+zerowy. Zatem jądrem homomorfizmu do $K$
+jest $\mathfrak mH$, wszystkie elementy poza
+tym ideałem są jednostkami, a ideał jest właściwy.
+To daje lokalność i żądane ciało reszt.
+
+\emph{Krok 3: henselowskość i własność uniwersalna.}
+Jeżeli $f\in H[T]$ jest moniczny i $\alpha_0\in K$
+jest prostym pierwiastkiem $\bar f$, to skończenie
+wiele współczynników $f$ możemy reprezentować
+w jednym pierścieniu końcowym $B$,
+wybierając iteracyjnie wspólny cel dla
+skończonej rodziny wież.
+Lider współczynników wybieramy równy $1$.
+Otrzymujemy moniczny $P\in B[T]$ o tej samej
+redukcji w $K$. Jednokrokowe podniesienie
+$B\to B'$ dla tego $P$ i $\alpha_0$ daje
+pierwiastek w $B'$, którego klasa w $H$
+jest żądanym pierwiastkiem $f$.
+Zatem $H$ jest henselowski, a dla $K=k^{\mathrm{sep}}$
+ściśle henselowski.
+
+Niech $C$, $A\to C$ i $K\to k_C$
+będą jak w tezie. W każdej skończonej wieży
+indukcyjnie otrzymujemy jedyny homomorfizm
+lokalny do $C$, zgodny z redukcjami,
+ponieważ w $C$ istnieją i są jedyne
+podniesienia prostych pierwiastków
+(lemat~\ref{ap:lem:hensel-step-properties}).
+Dla strzałki między wieżami dwa możliwe
+homomorfizmy do $C$ są równe z jednoznaczności
+dla wieży źródłowej. Zatem homomorfizmy
+wyznaczają dobrze określony homomorfizm
+$H\to C$ na równoważności z kroku 2.
+Jest lokalny, bo redukcja to wskazane zanurzenie
+$K\to k_C$ i jego jądro w $H$ wynosi $\mathfrak mH$.
+Każde inne przedłużenie ogranicza się do tych
+samych homomorfizmów z każdej wieży,
+więc jest równe skonstruowanemu.
+
+\emph{Krok 4: płaskość i étale formalna.}
+Każda skończona wieża składa się z płaskich
+homomorfizmów, a więc jej pierścień końcowy
+jest płaskim $A$-modułem.
+Aby wykazać płaskość $H$, użyjemy kryterium
+ideałowego~\ref{ap:thm:flat-ideal-criterion}.
+Dla dowolnego ideału $L\subseteq A$ iloczyn
+$L\otimes_A H$ jest granicą prostą
+$L\otimes_A B$ po wieżach: wynika to z
+własności uniwersalnej iloczynu tensorowego.
+Dokładniej, każdy tensor prosty z $H$ ma reprezentanta
+w jakimś $B$, a skończoną sumę tensorów reprezentujemy
+w jednym wspólnym $B$. Równość w granicy
+wynika z tego, że relacje addytywności i
+zbilansowania wykorzystujące skończenie wiele
+elementów $H$ są już spełnione w pewnym wspólnym
+pierścieniu docelowym. Równoważnie,
+homomorfizmy z obu stron do dowolnego $A$-modułu
+odpowiadają kompatybilnym rodzinom odwzorowań
+zbilansowanych z $L\times B$.
+Jeśli element z $L\otimes_A H$ ma obraz zero
+w $H$, to z wybranej reprezentacji w $L\otimes_A B$
+jego obraz w $B$ jest zerowy po przejściu
+do pewnej wspólnej wieży $B'$.
+Ponieważ $B'$ jest płaski, obraz tensora w
+$L\otimes_A B'$ jest zerowy przez kryterium ideałowe,
+a stąd element jest zerowy w $L\otimes_A H$.
+To daje płaskość. Z lokalności,
+$H/\mathfrak mH=K\ne0$, więc płaskość jest
+wierna przez kryterium
+\ref{ap:thm:faithful-flat-criteria}.
+
+Dla formalnej étale ustalmy $A$-algebrę $D$
+i nilpotentny ideał $L\subseteq D$.
+Homomorfizm $H\to D/L$ wyznacza zgodne
+homomorfizmy z każdej skończonej wieży.
+Twierdzenie~\ref{ap:thm:hensel-step-formal-etale}
+daje kolejno jedyne podniesienia w każdym kroku
+wieży do $D$ (struktura $B$-algebry na $D$
+wyznaczona jest przez już otrzymane podniesienie).
+Dla strzałki między wieżami złożenie
+podniesienia celu ze strzałką również jest
+podniesieniem homomorfizmu ze źródła, więc
+jest zgodne z jednoznacznością.
+Stąd istnieje jedyny homomorfizm $H\to D$
+podnoszący pierwotny homomorfizm.
+Zakończono dowód.
+\end{proof}
+
+\begin{definicja}[Henselizacja i ścisła henselizacja]
+\label{ap:def:henselization}
+Pierścienie $A^h=A^{(k)}$ i
+$A^{sh}=A^{(k^{\mathrm{sep}})}$
+z twierdzenia~\ref{ap:thm:henselization-universal}
+nazywamy odpowiednio henselizacją i ścisłą
+henselizacją pierścienia lokalnego $A$
+(w drugim przypadku z ustalonym rozdzielczym
+domknięciem ciała reszt).
+\end{definicja}
+
+\begin{wniosek}[Jednoznaczność i związek obu henselizacji]
+\label{ap:cor:henselization-unique}
+Każdy pierścień spełniający podaną własność
+uniwersalną jest jednoznacznie izomorficzny
+z $A^{(K)}$ w sposób zgodny z $A$ oraz
+ustalonym ciałem reszt. Naturalny homomorfizm
+$A^h\to A^{sh}$ jest wiernie płaski
+i formalnie étale.
+Jeżeli $A$ jest henselowski, to $A\to A^h$
+jest izomorfizmem.
+\end{wniosek}
+\begin{proof}
+Dwa obiekty o tej samej własności uniwersalnej
+dają po jednym homomorfizmie w każdym kierunku,
+indukującym identyczność ciała reszt. Kompozycje
+przedłużają $A$ i indukują identyczność,
+więc są identycznościami z jednoznaczności.
+Otrzymujemy żądany izomorfizm.
+Jeśli $A$ jest henselowski, to dla $K=k$
+sam $A$ ma wymaganą własność: jedyne
+przedłużenie homomorfizmu $A\to C$ to on sam.
+Stąd ostatnia teza.
+
+Henselowskość $A^{sh}$ pozwala z własności
+uniwersalnej $A^h$ otrzymać naturalną lokalną
+strzałkę $A^h\to A^{sh}$.
+Rozważmy ścisłą henselizację $A^h$
+z tym samym $k^{\mathrm{sep}}$.
+Dla dowolnego henselowskiego $C$
+z lokalną strzałką $A\to C$ i danym zanurzeniem
+$k^{\mathrm{sep}}\to k_C$ istnieje jedyna lokalna
+strzałka $A^h\to C$ nad $A$.
+Zatem ścisła henselizacja $A^h$ ma dokładnie
+własność uniwersalną $A^{sh}$.
+Przez pierwszą tezę oba pierścienie są
+kanonicznie izomorficzne, a wierna płaskość
+i formalna étale $A^h\to A^{sh}$
+wynikają z twierdzenia o konstrukcji zastosowanego
+do $A^h$.
+\end{proof}
+
+\section{Henselizacja a uzupełnienie adyczne}
+
+\begin{twierdzenie}[Zgodność kolejnych ilorazów i uzupełnień]
+\label{ap:thm:hensel-completion}
+Dla dowolnego pierścienia lokalnego $A$ i $n\ge1$
+homomorfizm naturalny
+\[
+ A/\mathfrak m^n\longrightarrow A^h/\mathfrak m^nA^h
+\]
+jest izomorfizmem. Zatem
+$\widehat A\cong\widehat{A^h}$ jako pierścienie
+uzupełnione względem ich ideałów maksymalnych.
+\end{twierdzenie}
+\begin{proof}
+Niech $n\ge1$. Rozważmy najpierw jednokrokowe
+podniesienie $B\to B'$ z tym samym ciałem reszt $k$.
+Niech $\mathfrak n=\mathfrak m B$ będzie ideałem
+maksymalnym $B$. Pierścień $E=B/\mathfrak n^n$
+jest lokalny z nilpotentnym ideałem maksymalnym.
+Jego granica ilorazów adycznych stabilizuje się,
+więc $E$ jest zupełny i rozdzielony.
+Z twierdzenia~\ref{ap:thm:complete-henselian}
+jest henselowski.
+Redukcja monicznego $P$ z konstrukcji jednokrokowej
+ma prosty pierwiastek $\alpha\in k$, więc
+istnieje $c\in E$ z $P_E(c)=0$ i redukcją $\alpha$,
+gdzie $P_E$ jest obrazem $P$ w $E[T]$.
+Dzieląc monicznie, piszemy
+$P_E=(T-c)Q$ i $Q(c)=P_E'(c)$ jest jednostką.
+Stąd ideały $(T-c)$ i $(Q)$ są względnie pierwsze
+(klasa $Q$ w ilorazie przez $(T-c)$ jest jednostką),
+a chińskie twierdzenie o resztach
+(\atlasref{AA-09::aa:tw:crt-ring}{AA-09}) daje $E[T]/(P_E)\cong E\times E[T]/(Q)$.
+Lokalizacja w ideale odpowiadającym $\alpha$
+zachowuje tylko czynnik $E$: jego ideał maksymalny
+jest jedynym ideałem oznaczonym danym pierwiastkiem,
+a w drugim czynniku $Q$ redukowany przy
+$\alpha$ ma niezerową wartość.
+Ponieważ lokalizacja komutuje z ilorazowaniem,
+otrzymujemy $B'/\mathfrak m^n B'\cong E$
+z izomorfizmem odwrotnym do naturalnej strzałki
+$B/\mathfrak m^n B\to B'/\mathfrak m^nB'$.
+Równości $\mathfrak n^n=\mathfrak m^n B$ i
+$\mathfrak n'^n=\mathfrak m^nB'$ wynikają
+z opisu ideałów maksymalnych.
+
+W każdej skończonej wieży budującej $A^h$
+ciało reszt pozostaje $k$. Indukcyjnie
+$A/\mathfrak m^n\to B/\mathfrak m^nB$
+jest izomorfizmem, dla każdego pierścienia
+końcowego $B$. Te izomorfizmy komutują
+ze strzałkami wież przez naturalność.
+Przejście do granicy daje izomorfizm ilorazów:
+każda klasa pochodzi z pewnej wieży, a jeśli jej
+reprezentant należy do $\mathfrak m^nA^h$,
+to jest skończoną sumą iloczynów elementów
+$\mathfrak m^n$ z klasami z wież.
+Wybierając wspólną wieżę dla skończenie wielu
+reprezentantów i dla świadectwa ich równości,
+uzyskujemy już zero modulo $\mathfrak m^n B$
+na pewnym poziomie. To sprawdza iniektywność.
+Surjektywność wynika z tego, że wszystkie
+ilorazy wież są obrazem $A/\mathfrak m^n$.
+Izomorfizmy są zgodne z rzutami w $n$, więc
+przejście do granicy odwrotnej daje izomorfizm
+uzupełnień, ponieważ ideałem maksymalnym
+$A^h$ jest $\mathfrak m A^h$.
+\end{proof}
+
+\begin{twierdzenie}[Noetherowskość henselizacji zwykłej]
+\label{ap:thm:henselization-noetherian}
+Jeżeli $A$ jest noetherowski, to $A^h$ jest
+noetherowski, a naturalny homomorfizm
+$A^h\to\widehat A$ jest wiernie płaski
+i iniektywny.
+\end{twierdzenie}
+\begin{proof}
+Uzupełnienie $\widehat A$ jest noetherowskim
+zupełnym pierścieniem lokalnym na mocy
+wniosku~\ref{ap:cor:local-completion}.
+Jest henselowskie z twierdzenia
+\ref{ap:thm:complete-henselian}; własność
+uniwersalna daje więc lokalny homomorfizm
+$A^h\to\widehat A$.
+Dla każdej wieży z konstrukcji $A^h$
+jej pierścień końcowy $B$ jest noetherowski,
+gdyż w każdym kroku tworzymy pierścień
+wielomianów w jednej zmiennej, jego iloraz
+i lokalizację, wszystkie zachowujące noetherowskość
+(twierdzenia~\ref{aa:tw:hilbert-basis},
+\ref{aa:tw:noether-quotients},
+\ref{aa:tw:noether-localizations}).
+Z dowodu twierdzenia~\ref{ap:thm:hensel-completion}
+mamy izomorfizmy $A/\mathfrak m^n\cong B/\mathfrak m^nB$.
+Homomorfizm $B\to\widehat A$ jest zatem
+homomorfizmem uzupełnienia $B\to\widehat B$
+po kanonicznym izomorfizmie $\widehat B\cong\widehat A$:
+obydwa homomorfizmy są lokalne nad $A$ i
+mają tę samą redukcję, a dla wieży każdy taki
+homomorfizm do henselowskiego celu jest jedyny.
+W szczególności $\widehat A$ jest płaski nad
+każdym $B$ na mocy twierdzenia~\ref{ap:thm:completion-flat}.
+
+Oznaczmy $H=A^h$, $C=\widehat A$.
+Dla dowolnego skończenie generowanego ideału
+$L\subseteq H$ weźmy
+$\xi=\sum_{j=1}^t l_j\otimes c_j\in L\otimes_H C$
+o zerowym obrazie w $C$.
+Wybieramy pierścień końcowy $B$ reprezentujący
+wszystkie $l_j$, i ich reprezentantów $b_j\in B$.
+Niech $J=(b_1,\ldots,b_t)\subseteq B$.
+Element $\sum_j b_j\otimes c_j\in J\otimes_B C$
+ma obraz zerowy w $C$, gdyż iloczyny obliczamy
+przez zgodne homomorfizmy $B\to H\to C$.
+Płaskość $C$ nad $B$ daje, że ten element
+jest zerem. Homomorfizm $J\otimes_B C\to L\otimes_H C$,
+$b\otimes c\mapsto\iota_B(b)\otimes c$,
+gdzie $\iota_B\colon B\to H$ jest strzałką graniczną,
+jest dobrze określony przez zbilansowanie
+i wysyła wskazany element na $\xi$.
+Stąd $\xi=0$. Kryterium ideałowe daje płaskość
+$C$ nad $H$. Ponieważ $C/\mathfrak mH C\cong k$,
+homomorfizm jest wiernie płaski z
+twierdzenia~\ref{ap:thm:faithful-flat-criteria}.
+
+Dla każdego ideału $L\subseteq H$ z wierności
+wynika kontrakcja $LC\cap H=L$, rozumiana
+jako przeciwobraz, także bez noetherowskości:
+jeśli $l+L$ ma zerowy obraz w $C/LC$,
+to homomorfizm $H\to H/L$, $1\mapsto l+L$,
+po przejściu do iloczynu tensorowego z $C$
+jest zerowy, a więc był zerowy wcześniej.
+Dla $L=0$ dostajemy iniektywność $H\to C$.
+Ponieważ $C$ jest noetherowski, ideał $LC$
+jest skończenie generowany. Każdy jego generator
+jest skończoną sumą iloczynów elementów z $L$
+i $C$, więc istnieje skończenie wiele
+$l_1,\ldots,l_t\in L$ takich, że
+$LC=(l_1,\ldots,l_t)C$.
+Kontrakcja obu ideałów daje
+$L=(l_1,\ldots,l_t)H$.
+Każdy ideał $H$ jest więc skończenie generowany,
+czyli $H$ jest noetherowski.
+\end{proof}
+
+\begin{twierdzenie}[Zewnętrzne: noetherowskość ścisłej henselizacji]
+\label{ap:thm:strict-hensel-noetherian-external}
+Dla pierścienia lokalnego $A$ następujące
+warunki są równoważne: $A$ jest noetherowski,
+$A^h$ jest noetherowski, $A^{sh}$ jest noetherowski.
+\end{twierdzenie}
+Tradycyjne obiekty z The Stacks Project, Algebra,
+Lemmas 10.155.1--2, §10.155 (tag
+\href{https://stacks.math.columbia.edu/tag/0BSK}{0BSK})
+mają tę samą własność uniwersalną:
+Lemma 10.154.6 (tag
+\href{https://stacks.math.columbia.edu/tag/08HR}{08HR})
+daje jednoznaczne przedłużenie homomorfizmu
+do henselowskiego celu z zadanym homomorfizmem ciał reszt.
+Zatem przez wniosek~\ref{ap:cor:henselization-unique}
+są kanonicznie izomorficzne z konstrukcją
+skończonych wież w tym rozdziale.
+Źródło zewnętrzne dla implikacji dotyczącej
+$A^{sh}$: The Stacks Project, More on Algebra,
+Lemma 15.47.3, tag
+\href{https://stacks.math.columbia.edu/tag/06LJ}{06LJ}
+(odczyt 29 XII 2026; EGA IV$_4$, 18.6.6 i 18.8.8).
+Pełny dowód noetherowskości zwykłej henselizacji
+podaliśmy powyżej; przypadek ścisły wymaga
+dodatkowej kontroli uzupełnienia przy rozszerzeniu
+ciała reszt, w tym płaskości uzupełnienia
+modułów wolnych nieskończonej rangi, i nie jest tu
+przedstawiany jako dowiedziony własnymi siłami.
+Implikacje w dół od $A^{sh}$ do $A$ lub $A^h$
+można również wykazać przez kontrakcję ideałów
+przy wiernej płaskości dokładnie tak, jak w
+dowodzie twierdzenia~\ref{ap:thm:henselization-noetherian}.
+
+\begin{wniosek}[Zachowanie własności lokalnych przy henselizacji zwykłej]
+\label{ap:cor:henselization-permanence}
+Niech $A$ będzie niezerowym noetherowskim
+pierścieniem lokalnym. Wtedy
+$\dim A^h=\dim A$ i $\operatorname{edim}A^h
+=\operatorname{edim}A$. Regularność i własność
+Cohena--Macaulaya zachodzą dla $A^h$ wtedy i tylko
+wtedy, gdy zachodzą dla $A$.
+\end{wniosek}
+\begin{proof}
+Z twierdzenia~\ref{ap:thm:henselization-noetherian}
+$A^h$ jest noetherowski i lokalny.
+Oba pierścienie mają to samo uzupełnienie
+na mocy twierdzenia~\ref{ap:thm:hensel-completion}.
+Wymiar, wymiar zanurzeniowy i regularność
+nie zmieniają się przy uzupełnianiu każdego z nich
+(twierdzenie~\ref{ap:thm:completion-dimension-regular}).
+Własność Cohena--Macaulaya jest zachowywana
+w obie strony przez uzupełnienie z
+twierdzenia~\ref{ap:thm:completion-depth}.
+Przechodząc w obu przypadkach do wspólnego
+uzupełnienia, otrzymujemy wszystkie równoważności
+i równości.
+\end{proof}
+
+\begin{przyklad}[Trzy różne poziomy konstrukcji]
+\label{ap:ex:hensel-levels}
+Dla $A=\mathbb Z_{(7)}$ mamy lokalne włączenia
+$A\hookrightarrow A^h\hookrightarrow\mathbb Z_7$.
+Drugie wynika z
+twierdzenia~\ref{ap:thm:henselization-noetherian}.
+Pierwsze jest iniektywne przez wierną płaskość
+(ten sam argument kontrakcji dla ideału zerowego).
+W $A^h$ znajduje się pierwiastek $T^2-2$
+z redukcją $3$, którego nie ma w $A$
+(przykład~\ref{ap:ex:hensel-nonhenselian}).
+Stąd pierwsze włączenie jest właściwe.
+Także drugie jest właściwe: każdy element $A^h$
+ma reprezentanta w skończonej wieży podniesień.
+Początkowy pierścień $A$ jest przeliczalny,
+pierścień wielomianów nad przeliczalnym
+pierścieniem jest przeliczalny, podobnie ilorazy
+i lokalizacje. Moniczne wielomiany i wybory
+prostej redukcji w skończonym ciele $\mathbb F_7$
+tworzą przeliczalną rodzinę na każdym kroku,
+więc zbiór wszystkich skończonych wież
+budujących $A^h$ jest przeliczalny.
+Suma mnogościowa ich przeliczalnych pierścieni
+jest przeliczalna, a granica prosta jest jej
+ilorazem, więc $A^h$ jest przeliczalny.
+Natomiast $\mathbb Z_7$ jest nieprzeliczalny:
+każdy ciąg $(d_j)_{j\ge0}$ cyfr $d_j\in\{0,1\}$
+wyznacza zgodne klasy
+$\sum_{j=0}^{n-1}d_j 7^j\pmod{7^n}$.
+Jeśli dwa ciągi różnią się po raz pierwszy
+w indeksie $j$, ich klasy modulo $7^{j+1}$
+różnią się o $\pm 7^j$, więc są różne.
+Daje to iniekcję nieprzeliczalnego zbioru
+ciągów dwójkowych do $\mathbb Z_7$.
+Wobec tego nie można utożsamiać henselizacji
+ze zupełnieniem: są to inne pierścienie,
+choć ich uzupełnienia są kanonicznie izomorficzne.
+\end{przyklad}
+
+\begin{przyklad}[Krok ścisłej henselizacji]
+\label{ap:ex:strict-hensel-residue}
+Weźmy $A=\mathbb Z_2$, a więc pierścień
+uzupełniony o ciele reszt $\mathbb F_2$.
+Jest henselowski z twierdzenia
+\ref{ap:thm:complete-henselian}, mimo że
+$P=T^2+T+1$ nie ma pierwiastka w $A$:
+jego redukcja nie ma pierwiastka ani $0$, ani $1$.
+Redukcja ta jest nierozkładalna stopnia dwa
+i ma pochodną $1$, więc jest rozdzielcza.
+W $K=\mathbb F_2^{\mathrm{sep}}$ wybieramy jej
+pierwiastek $\alpha$. Wówczas $k(\alpha)$ ma
+bazę $1,\alpha$ nad $\mathbb F_2$ i cztery
+elementy. W jednokrokowym podniesieniu
+pierścień $D=A[T]/(P)$ jest już lokalny:
+$D/2D=\mathbb F_2[T]/(\bar P)$ jest ciałem,
+a każdy ideał maksymalny $D$ zawiera $2D$
+przez całkowitość nad $A$.
+Zatem lokalizacja w $2D$ niczego nie zmienia.
+Klasa $T$ daje w tym pierścieniu,
+a następnie w $A^{sh}$, pierwiastek $P$
+o redukcji $\alpha$. Ciało reszt ścisłej
+henselizacji zawiera więc czteroelementowe
+rozszerzenie ciała reszt $A$, mimo że
+$A^h\cong A$.
+\end{przyklad}
+
+Henselizacja pozwala podnosić proste rozwiązania
+równań bez dołączania wszystkich adycznie zbieżnych
+ciągów. Ścisła henselizacja dodatkowo zastępuje
+ciało reszt jego rozdzielczym domknięciem.
+Zastosowania do schematów i nakryć étale pozostają
+w geometrii algebraicznej; tutaj otrzymaliśmy
+potrzebne konstrukcje lokalnych pierścieni.
