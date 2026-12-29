@@ -1,0 +1,72 @@
+# TCN — Teoria ciał z wartościowaniem i ciał niearchimedesowych
+
+Decyzja Dariusza: 29 XII 2026, 23:21 CET. Pełny zakres zatwierdzony po AP; w szczególności nie zawężać do liczb p-adycznych i hiperrzeczywistych, lecz szczególnie pogłębić te części. Właściciel: TCN, jeden rozdział jednocześnie. Punkt wyjścia ITER6 a950d39. Wstępnie 42 rozdziały (około 40); korekta numeracji przed aktywacją tylko z zachowaniem etykiet. Bez ćwiczeń. Wymagane pełne uzasadnienia, audyty matematyczny naprawczy, E3/DG-01 i S3/R3 zgodnie z AGENTS oraz drugi krytyczny odczyt matematyczny w tych audytach, dokładne bloby zależności.
+
+## Granice własności po odczycie źródeł aktywnych
+
+| Źródło | Zakres zachowany | Blob na punkcie wyjścia |
+|---|---|---|
+| DA-20 | Krull, kanoniczna grupa wartości i pierścień, podstawowy rachunek, kule, naturalne wartościowanie uporządkowanych ciał, zgrubianie | 9deafb0cc276a490d3605112b82f8e3e912ad094 |
+| DA-26 | Ogólne działania na szeregach Hahna, nośniki, derywacje i transszeregi; TCN skupia się na rozszerzeniach ciał i zupełności | d2cf4d303ac1e6eee7bfcefaeff6c0c98e9c5964 |
+| AP-15 | DVR, Dedekind, normalność | 65780c8a2a6f96cadf135d8642acf260cbef691b |
+| AP-24 | Henselizacja pierścieni lokalnych, rozkłady, idempotenty | 92f8c93d5b7e7b83dfbdaab53faa471fa2b6482a |
+| AP-26 | Łańcuchy ideałów, dominacja, Prüfer | 7ff021c76ea11d6ea9cef47a441b2a861dc1e22c |
+| TL-03 | Arytmetyczne wartościowania pierwsze na całkowitych i wymiernych, Legendre | 5f102e4485db25841ca1e88b37bf09a79302463b |
+| TL-08 | Kongruencje, podnoszenie pierwiastków, zgodne reszty | 93189864458c468b517ab3d5b500db80b59b55ae |
+| GRTOP-06/13 | Grupy proskończone i lokalnie zwarte, Z_p i Q_p w przykładach | 914b81d5e595dad88e6aff62144edf0920a1c824 / 3cb6a676b076311d03e80990873980151f5023ea |
+| AM1-03/04 | Archimedesowość, konstrukcja R*, st i podstawowy transfer | baf4a74bf74bdde7fdc62cae12ca714c57b42995 / 9bb784e2d71eb03180cf14c02bf3ab25039ec0be |
+| MOD-29 | Ultrailoczyny i twierdzenie Łosia; MOD-25 dotyczy wartościowań zmiennych logicznych, nie ciał | ca0bf349fe1088c81d22b89e06e347594773a9dd |
+| GOM-02/23/25 | Grupy i ciała uporządkowane, definiowalne ciała Hardiego, asymptotyka | f196b83d49eb31ba190aa2705d404ff039230c9b / 5376fb1e8288fce215ab12b3348cb12552f27ef5 / 7e43cb48ea55ef8253c30a8603cf9f658b91731d |
+
+Kontrola dokładnych etykiet oraz dalszych źródeł (zwłaszcza TG, KAT, AP-23/25) przed danym rozdziałem. Nie powtarzać dowodów kanonicznych, przypominać ich treść ze stabilnym odsyłaczem. W szczególności analiza niearchimedesowa w osobnym przyszłym skrypcie obejmie funkcje analityczne, rachunek różniczkowy, szeregi Mahlera, całki, przestrzenie Banacha, algebry Tate i geometrię analityczną; TCN zachowuje zbieżność arytmetyczną i podstawowy logarytm/wykładniczą. Rachunek analizy niestandardowej i miara Loeba pozostają poza TCN.
+
+## Kolejność
+
+| TCN | Zakres |
+|---|---|
+| 01 | Wartości bezwzględne, wartościowania Krulla i równoważność; odsyłacze DA-20 i AP-26 |
+| 02 | Uporządkowane grupy wartości, ranga, grupy archimedesowe, zgrubianie i składanie |
+| 03 | Topologia i uzupełnienia ciał z wartościowaniem; ogólna ranga i jednostajność |
+| 04 | Pełne twierdzenie Ostrowskiego dla liczb wymiernych |
+| 05 | Konstrukcje Q_p i Z_p, zgodność modeli, zwartość i działania |
+| 06 | Rozwinięcia p-adyczne, jednoznaczność i okresowość liczb wymiernych |
+| 07 | Algorytmy arytmetyczne, propagacja błędu i precyzja p-adyczna |
+| 08 | Zbieżność szeregów i iloczynów p-adycznych, rachunki arytmetyczne |
+| 09 | Podstawowy p-adyczny logarytm i funkcja wykładnicza, jednostki |
+| 10 | Ciała szeregów Laurenta, F_p((t)), równa charakterystyka |
+| 11 | Istnienie przedłużeń wartościowań na rozszerzenia ciał |
+| 12 | Indeks rozgałęzienia, stopień reszt, nierówność fundamentalna i defekt |
+| 13 | Ciała henselowskie, kryteria jednoznaczności przedłużenia i podnoszenie |
+| 14 | Henselizacja, uzupełnienie i domknięcie algebraiczne |
+| 15 | Wielokąty Newtona i wartości pierwiastków |
+| 16 | Lemat Krasnera i ciało C_p |
+| 17 | Rozszerzenia natychmiastowe i zupełność sferyczna |
+| 18 | Klasyfikacja niearchimedesowych ciał lokalnych |
+| 19 | Rozszerzenia nierozgałęzione, reprezentanci Teichmüllera |
+| 20 | Rozszerzenia całkowicie rozgałęzione, wielomiany Eisensteina |
+| 21 | Wektory Witta i mieszana charakterystyka |
+| 22 | Dyferenta i wyróżnik, dualność śladowa |
+| 23 | Grupy rozkładu, inercji i rozgałęzienia |
+| 24 | Wyższe grupy rozgałęzienia, funkcja Herbranda i numeracja górna |
+| 25 | Normy, ślady i filtracje grup jednostek |
+| 26 | Symbol Hilberta i grupa Brauera ciała lokalnego |
+| 27 | Lokalna teoria ciał klasowych: wzajemność i twierdzenie o istnieniu |
+| 28 | Lokalna teoria ciał klasowych: normy, przewodniki, rozgałęzienia i jawne przykłady |
+| 29 | Ciała maksymalne i ciągi pseudocauchy’ego |
+| 30 | Ciała Hahna i Puiseux, rozszerzenie wartościowań i domknięcie algebraiczne |
+| 31 | Ciała Levi-Civity, porównanie rozszerzeń R, naturalne wartościowanie |
+| 32 | Rzeczywiście domknięte ciała z wartościowaniem i wypukłe pierścienie |
+| 33 | Algebraicznie domknięte ciała z wartościowaniem, ACVF |
+| 34 | Ciała p-adycznie domknięte, pCF, eliminacja kwantyfikatorów |
+| 35 | Zasady Ax–Kochena–Ershova oraz zakres hipotez, defekt i kontrprzykłady |
+| 36 | Hiperrzeczywiste i hipernaturalne; struktura arytmetyczna i porządek |
+| 37 | Obiekty wewnętrzne, zewnętrzne i standardowe |
+| 38 | Nasycenie i realizowanie typów, zależność od ultrafiltru |
+| 39 | Zasady overspill i underspill, dowody i ograniczenia |
+| 40 | Transfer w bogatszych strukturach, języki wielosortowe i superstruktury |
+| 41 | Zbiory hiperskończone, sumy i iloczyny; arytmetyka bez miary Loeba |
+| 42 | Liczby surrealne Conwaya i porównanie z pozostałymi rozszerzeniami |
+
+Stan: 0/42 lokalnie odebranych. Przydział TCN-01, niezależny od innych aktywnych tomów. Aktywacja po odbiorze wszystkich rozdziałów, docelowy master i manifest, rejestry, resolver, dedykowany CI/PDF, kontrola wszystkich stron. Brak częściowych PDF w dostawie.
+
+TCN-01 lokalnie odebrany: blob e95419bd719044a6a729403004588de08ae380ff, 12 jednostek, 7 dowodów, 3 przykłady, 13/13 odsyłaczy, 5 zależności, 492 094 regresje, 6 stron diagnostycznych; M1/M2, DG-01/E3 oraz S3/R3 lokalnie rozliczone w audits/nonarchimedean_fields/2026-12-29-TCN-01-audyt.md. 1/42. Następny właścicielski przydział: TCN-02.
