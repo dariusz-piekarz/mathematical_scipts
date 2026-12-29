@@ -1,5 +1,6 @@
 \chapter{Półmartyngały i wzór Itô dla procesów ze skokami}
 \label{ch:semimartingale-jumps}
+\providecommand{\atlasref}[2]{#2}
 
 \section{Dlaczego połączenie części ciągłej i skokowej wymaga nowego języka?}
 
@@ -27,34 +28,34 @@ jest jednoznaczny przy powyższej normalizacji.
 \end{definicja}
 
 \begin{proof}[Uzasadnienie jednoznaczności rozkładu szczególnego]
-Załóżmy, że $X=X_0+M+A=X_0+M'+A'$, gdzie $A,A'$ są
-przewidywalne i mają lokalnie skończoną wariację.
+Załóżmy, że $X=X_0+M+A=X_0+M'+A'$, gdzie $A,A'$
+są przewidywalne i mają skończoną wariację.
 Proces $L=M-M'=A'-A$ jest przewidywalnym lokalnym
-martyngałem o skończonej wariacji. Ponieważ jego skoki są
-przewidywalne, dla każdego czasu przewidywalnego $\tau$
-warunek martyngałowy daje
-$\E[\Delta L_\tau\mid\calF_{\tau-}]=0$ po lokalizacji.
-Ale $\Delta L_\tau$ jest $\calF_{\tau-}$-mierzalny,
-a więc $\Delta L_\tau=0$. Twierdzenie o anonsowaniu
-skoków procesu przewidywalnego pozwala wywnioskować,
-że $L$ nie ma skoków. Ciągły lokalny martyngał o
-skończonej wariacji jest stały (jego wariacja kwadratowa
-wynosi zero), a $L_0=0$. Otrzymujemy $L=0$.
+martyngałem càdlàg o skończonej wariacji, z $L_0=0$.
+Twierdzenie z tomu II
+(\atlasref{P2-14::thm:predictable-fv-local-constant}{przewidywalny lokalny martyngał o skończonej wariacji jest stały})
+daje $L=0$ z dokładnością do nierozróżnialności.
+Stąd $M=M'$ i $A=A'$.
 \end{proof}
 
-\begin{uwaga}[Granica powyższego argumentu]
-Użyte w ostatnim dowodzie twierdzenie o anonsowaniu skoków
-przewidywalnych jest standardowym wynikiem ogólnej teorii
-procesów; jego pełna konstrukcja nie została tutaj
-przeprowadzona. W dalszych konkretnych przykładach
-jednoznaczność kompensatorów wynika bezpośrednio z
-obliczeń warunkowych. Nie zastępujemy w ten sposób
-pełnego dowodu ogólnego twierdzenia Dooba--Meyera.
+\begin{uwaga}[Zakres rozkładu szczególnego]
+Nie każdy półmartyngał ma rozkład szczególny.
+Istnienie przewidywalnej części rozkładu
+podmartyngału klasy $(D)$ udowodniono w tomie II
+(\atlasref{P2-20::thm:rp2-20-doob-meyer}{twierdzenie Dooba--Meyera}).
+Nie musimy więc zakładać twierdzenia o anonsowaniu
+skoków bez dowodu ani ponawiać całej dekompozycji.
+W rozdziale bieżącym konstruujemy całkę dla klasy
+wystarczającej do dyfuzji ze skokami; ogólna teoria
+całki względem półmartyngału będzie rozwinięta później.
 \end{uwaga}
 
 \begin{przyklad}[Trzy różne półmartyngały]
 \begin{enumerate}
-\item $X_t=W_t+\int_0^tb_s\,\dd s$: część
+\item $X_t=W_t+\int_0^tb_s\,\mathrm d\lambda_1(s)$,
+gdzie $b$ jest przewidywalna i
+$\int_0^T|b_s|\,\mathrm d\lambda_1(s)<\infty$ p.n.:
+część
 lokalnie martyngałowa jest ciągła, a skończona wariacja
 pochodzi z dryfu.
 \item $X_t=N_t-\lambda t$ jest martyngałem, mimo że
@@ -72,27 +73,118 @@ kanonicznej dekompozycji.
 
 \section{Całka względem półmartyngału: konstrukcja w dostępnej klasie}
 
-Zaczynamy od klasy, którą potrafimy zbudować przy pomocy
-już udowodnionych izometrii. Niech $X=X_0+M+A$, gdzie
-$M$ jest sumą całek względem procesu Wienera i
-skompensowanej miary Poissona, lokalnie kwadratowo
-całkowalnych w sensie poprzednich rozdziałów, a $A$
-adaptowanym procesem càdlàg o lokalnie skończonej wariacji.
-Dla ograniczonego procesu przewidywalnego $H$, dla którego
-oba składniki $H$ razy funkcje podcałkowe $M$ należą lokalnie
-do odpowiednich przestrzeni $L^2$, definiujemy
+Niech $W$ będzie procesem Wienera względem ustalonej
+filtracji, a $N$ losową miarą Poissona z Definicji~\ref{def:PRM}
+względem tej samej filtracji. Rozważamy procesy rzeczywiste
 \[
+ X_t=X_0+\int_0^t \sigma_s\,\dd W_s
+       +\int_{(0,t]\times E}g_s(z)\,\widetilde N(\dd s,\dd z)
+       +A_t,
+\]
+gdzie $A_0=0$, $A$ jest adaptowana, càdlàg i ma
+skończoną wariację na $[0,T]$, a przewidywalne
+współczynniki mają skończoną energię ścieżkową
+$\int_0^T(\sigma_s^2+\int_Eg_s(z)^2\,\mathrm d\nu(z))
+\,\mathrm d\lambda_1(s)$ p.n.
+Dla ograniczonego, rzeczywistego przewidywalnego $H$
+definiujemy
+\[
+\begin{split}
 \int_0^t H_s\,\dd X_s
-:=\int_0^tH_s\,\dd M_s+\int_{(0,t]}H_s\,\dd A_s.
+:={}&\int_0^tH_s\sigma_s\,\dd W_s\\
+&+\int_{(0,t]\times E}H_sg_s(z)\,\widetilde N(\dd s,\dd z)\\
+&+\int_{(0,t]}H_s\,\mathrm dA_s .
+\end{split}
 \tag{12.1}\label{eq:semi-integral}
 \]
-Pierwszą całkę definiujemy przez lokalizację w $L^2$,
-a drugą trajektoria po trajektorii jako całkę Lebesgue'a--Stieltjesa.
-W miejscu skoku współczynnik ma wartość $H_s$, dostępną
-z informacji sprzed skoku w sensie przewidywalności. Jeśli
-$H_s=Y_{s-}$ dla adaptowanego procesu càdlàg $Y$, jest to
-konkretnie lewostronna granica $Y$; nie każda przewidywalna
-funkcja podcałkowa musi mieć postać lewostronnej granicy.
+Pierwsze dwie całki istnieją w sensie lokalnego $L^2$,
+a ostatnia jako całka względem skończonej
+miary Stieltjesa ze znakiem na każdej trajektorii.
+Jest to adaptowany proces càdlàg:
+dla części Stieltjesa, dystrybuanta miary
+$H_s\,\mathrm dA_s$ ma własność càdlàg,
+a mierzalność i adaptacja wynikają dla prostokątów
+przewidywalnych ze wzoru przyrostów i następnie
+przez klasę monotoniczną (miary o skończonej wariacji).
+W miejscu skoku współczynnik ma wartość $H_s$,
+na przykład dla $H_s=Y_{s-}$ z adaptowanym $Y$ càdlàg.
+Nie każda funkcja przewidywalna musi jednak być
+lewostronną granicą takiego procesu.
+
+\begin{lemat}[Niezależność całki od rozkładu w tej klasie]
+\label{lem:rp3-12-intrinsic-integral}
+Wzór \eqref{eq:semi-integral} jest niezależny od wybranej
+reprezentacji $X$ w powyższej klasie. Jest liniowy
+w całkowniku i funkcji podcałkowej.
+Co więcej, dla przewidywalnych $H_n$ jednostajnie
+ograniczonych i zbieżnych do $H$ względem miar
+kontrolujących energię i całkowitą wariację,
+opisanych w dowodzie, całki zbiegają ucp.
+\end{lemat}
+\begin{proof}
+Dla elementarnego $H_s=\sum_j\xi_j\ind{(t_j,t_{j+1}]}(s)$,
+gdzie współczynniki są ograniczone i mierzalne
+w lewym końcu, wzór definiujący daje
+$\sum_j\xi_j(X_{t\wedge t_{j+1}}-X_{t\wedge t_j})$.
+Dla martyngałów Browna i Poissona wynika to
+ze wzorów dla prostych procesów i ich lokalnego
+przedłużenia; pullout ograniczonej $\xi_j$
+sprawdzamy przez przybliżenie schodkowe
+i zbieżność lokalnych energii. Dla $A$ jest
+to identyczność całki Stieltjesa.
+Taki wzór nie zależy od reprezentacji.
+
+Rozważmy dwie reprezentacje $X$, z częściami
+$(\sigma_i,g_i,A_i)$, $i=1,2$.
+Na przestrzeni przewidywalnej definiujemy losową
+dodatnią miarę czasu
+\[
+ R(\mathrm ds)=\sum_{i=1}^2
+     \left[\left(\sigma_i(s)^2+\int_Eg_i(s,z)^2\,
+      \mathrm d\nu(z)\right)\mathrm d\lambda_1(s)
+             +\mathrm d|A_i|(s)\right],
+\]
+gdzie $|A_i|$ jest miarą całkowitej wariacji.
+Jej funkcja czasu jest mierzalna, gdyż wariację
+na każdym przedziale càdlàg obliczamy jako kres
+górny po przeliczalnych podziałach z gęstych chwil
+i z dołączonymi końcami. Stąd $R$ jest losową miarą.
+$R((0,T])<\infty$ p.n. Wprowadzamy skończoną
+miarę $\Lambda(D)=\E[(1+R((0,T]))^{-1}
+\int_{(0,T]}\ind D(\omega,s)\,\mathrm dR(s)]$
+na przewidywalnym $\sigma$-ciele.
+Jest miarą przez Tonellego, o masie co najwyżej 1.
+Algebra generowana przez prostokąty przewidywalne
+generuje to $\sigma$-ciało; argument przybliżania
+w skończonej mierze z Twierdzenia~\ref{th:prm-extend}
+daje procesy elementarne $H_n$ z
+$\int_{\Omega\times(0,T]}|H_n(\omega,s)-H(\omega,s)|^2\,\mathrm d\Lambda(\omega,s)\to0$
+(całka po $\Omega\times(0,T]$);
+obcinając ich wartości zachowujemy wspólną granicę
+$\|H\|_\infty$.
+Kwadratowy błąd względem $R$ dąży do zera
+według prawdopodobieństwa: dzielimy jego
+wersję z wagą $(1+R((0,T]))^{-1}$, zbieżną w $L^1$
+do zera, przez tę ściśle dodatnią wagę.
+Z Cauchy'ego--Schwarza błąd w całce $A_i$
+jest kontrolowany przez
+$|A_i|((0,T])^{1/2}
+(\int_{(0,T]}|H_n(s)-H_s|^2\,\mathrm d|A_i|(s))^{1/2}$
+i dąży do zera w prawdopodobieństwie.
+Dla części Browna i Poissona stosujemy testy
+energii z Twierdzenia~\ref{thm:rp3-02-local-bracket-ucp}
+oraz Wniosku~\ref{cor:rp3-11-local-ucp}; obie
+całki zbiegają ucp. Zatem w każdej reprezentacji
+całka jest tą samą granicą ucp sum elementarnych.
+Liniowość wynika z liniowości części lub ze wzoru
+sum, używając wspólnej aproksymacji dla skończenie
+wielu reprezentacji. Jeśli $H$ jest tylko lokalnie
+ograniczony przez skończoną stałą zależną od trajektorii
+(np. $H=Y_-$ dla càdlàg $Y$), każda energia iloczynu
+i całka względem wariacji pozostają skończone;
+obcięcia $H$ dają tę samą granicę ucp.
+Zatem wzór rozszerzamy także na tę klasę.
+\end{proof}
 
 \begin{lemat}[Zatrzymywanie i skok całki]
 \label{lem:semi-jumps}
@@ -109,20 +201,22 @@ to
 \end{lemat}
 \begin{proof}
 Dla całki względem $A$ oba wzory wynikają bezpośrednio
-z definicji całki Stieltjesa z atomami i z własności
-miary $\dd A$. Dla elementarnego przewidywalnego $H$
-są to tożsamości sum przyrostów lokalnego martyngału.
-W ogólnym przypadku wykorzystujemy czasy lokalizacji z konstrukcji
-całek Wienera i Poissona, aby odpowiednie całki miały skończone
-drugie momenty. Aproksymacja
-procesów elementarnych i nierówność maksymalna dla
-całek martyngałowych dają zbieżność ucp, zatem
-przechodzimy do granicy w pierwszej równości.
-Jeśli $Y_n\to Y$ ucp i wszystkie procesy są càdlàg,
-to wzdłuż podciągu zachodzi zbieżność jednostajna
-prawie na pewno, a stąd $\Delta Y_n(t)\to\Delta Y(t)$
-jednostajnie w $t$ na ustalonym zwartym przedziale.
-To przenosi równość o skokach, a lokalizacja kończy dowód.
+z ograniczenia miary Stieltjesa do $(0,\tau]$
+oraz atomu $\mathrm dA(\{t\})=\Delta A_t$.
+Dla Browna stosujemy własność zatrzymania z konstrukcji
+lokalnej RP3-02, a dla Poissona
+Twierdzenie~\ref{th:prm-local}. Skok całki Browna
+jest zerem. Dla Poissona Wniosek~\ref{cor:rp3-11-local-ucp}
+i Twierdzenie~\ref{th:prm-bracket} dają w chwili atomu
+$(t,z_t)$ skok całki $H_tg_t(z_t)$; poza chwilami
+atomów skok ten wynosi zero. To jest dokładnie
+$H_t$ razy skok martyngałowej części $X$.
+Wszystkie wzory o skokach obowiązują na wspólnym
+zdarzeniu pełnej miary, więc po dodaniu części $A$
+uzyskujemy żądany wzór, a nie tylko równość dla
+każdej ustalonej deterministycznej chwili.
+Oba wzory pozostają ważne dla lokalnie ograniczonego $H$
+z końca Lematu~\ref{lem:rp3-12-intrinsic-integral}.
 \end{proof}
 
 \begin{uwaga}[Co zostaje poza konstrukcją?]
@@ -142,69 +236,104 @@ procesów Wienera i skompensowanych miar Poissona.
 \label{th:jump-qv}
 Niech $X$ będzie rzeczywistym procesem postaci
 \[
-X_t=x+\int_0^t b_s\,\dd s+\int_0^t\sigma_s\,\dd W_s
+X_t=x+\int_0^t b_s\,\mathrm d\lambda_1(s)+\int_0^t\sigma_s\,\dd W_s
 +\int_{(0,t]\times E_0}\gamma_s(z)\,\widetilde N(\dd s,\dd z)
 +\int_{(0,t]\times E_1}\Gamma_s(z)\,N(\dd s,\dd z),
 \]
-gdzie $E_0,E_1\subset E$ są rozłączne,
-$\nu(E_1)<\infty$, a współczynniki są przewidywalne i spełniają
-$\int_0^T(|b_s|+\sigma_s^2+\int_{E_0}\gamma_s(z)^2\dd\nu(z))\dd s
+gdzie $W$ i $N$ są jak w poprzedniej sekcji,
+$E=E_0\sqcup E_1$ jest borelowskim podziałem,
+$\nu(E_1)<\infty$, $b,\sigma$ są przewidywalne,
+$\gamma$ jest łącznie przewidywalna oraz
+$\int_0^T(|b_s|+\sigma_s^2+\int_{E_0}\gamma_s(z)^2\,\mathrm d\nu(z))\,\mathrm d\lambda_1(s)
 <\infty$ prawie na pewno.
+Zakładamy, że $\Gamma$ jest łącznie przewidywalna
+i przyjmuje skończone wartości rzeczywiste na atomach
+miary $N$ w $E_1$. Nie trzeba zakładać jej momentów.
 Wówczas dla podziałów deterministycznych o średnicy dążącej
 do zera sumy kwadratów przyrostów zbiegają według
 prawdopodobieństwa do
 \[
-[X]_t=\int_0^t\sigma_s^2\,\dd s
+[X]_t=\int_0^t\sigma_s^2\,\mathrm d\lambda_1(s)
 +\int_{(0,t]\times E_0}\gamma_s(z)^2\,N(\dd s,\dd z)
 +\int_{(0,t]\times E_1}\Gamma_s(z)^2\,N(\dd s,\dd z).
 \tag{12.2}\label{eq:jump-qv}
 \]
-Zbieżność dotyczy każdej ustalonej chwili $t$; przy
-silniejszych oszacowaniach po lokalizacji otrzymujemy ucp.
+Zbieżność dotyczy każdej ustalonej chwili $t$.
+Nie zakładamy w tym twierdzeniu jednostajnej
+zbieżności względem czasu samych schodkowych sum
+kwadratów: przy skokach zależy ona od sposobu
+uwzględniania niedokończonych komórek podziału.
 \end{twierdzenie}
 \begin{proof}
-Najpierw obcinamy zakres małych skoków tak, aby jego
-intensywność była skończona. Dla procesu mającego
-skończenie wiele skoków na $[0,T]$ oraz ciągłą część
-Itô możemy rozbić sumę kwadratów przyrostów na
-wyrazy: kwadrat ciągłej części, kwadrat skokowej
-części i wyrazy mieszane. Dla ciągłej części
-wariacja kwadratowa wynosi $\int_0^t\sigma_s^2\dd s$;
-ciągła część skończonej wariacji ma wariację kwadratową
-zero. Każdy ustalony skok znajdzie się dla dostatecznie
-drobnego podziału w odrębnym przedziale, a ciągłość
-pozostałej części oznacza, że wyrazy mieszane dążą do
-zera. Otrzymujemy \eqref{eq:jump-qv} dla obciętego procesu.
+Z Lematu~\ref{lem:rp3-11-laplace} na wspólnym
+zdarzeniu pełnej miary w każdej chwili jest co
+najwyżej jeden atom, zatem duże i małe skoki
+nie występują jednocześnie.
+Obcinamy $E_0$ rosnącymi zbiorami $E_0^n$ o skończonej
+mierze. Dla $X^n$ z obciętą małą całką skompensowaną,
+ta całka jest skończoną sumą skoków pomniejszoną
+o ciągłą część o skończonej wariacji (Cauchy--Schwarz
+na skończonej mierze czasu i znacznika).
+Piszemy $X^n=C^n+J^n$, gdzie $C^n$ jest ciągłym
+procesem Itô, a $J^n$ czystą sumą skończenie wielu skoków.
+Dla $C^n$ wariacja kwadratowa wynosi
+$\int_0^t\sigma_s^2\,\mathrm d\lambda_1(s)$
+z Twierdzenia~\ref{thm:rp3-02-local-bracket-ucp}
+i zerowej wariacji kwadratowej ciągłego dryfu.
+Dla podziału dostatecznie drobnego każdy skok $J^n$
+leży w osobnej komórce $(t_{j-1},t_j]$.
+Sumy kwadratów jej przyrostów są zatem dokładnie
+sumą kwadratów tych skoków.
+Wyrazy mieszane z ciągłą częścią są ograniczone przez
+$2\max_j|C^n_{t_j}-C^n_{t_{j-1}}|
+\sum_{0<s\le t}|\Delta J_s^n|\to0$.
+To daje tezę dla $X^n$.
 
-Dla części o nieskończonej aktywności stosujemy
-aproksymację $X^{(n)}$ przez ucięcie miary skoków.
-Najpierw lokalizujemy procesy tak, aby całkowita wariacja
-składnika dryfu oraz całki kwadratów współczynników
-ciągłych i małoskokowych były ograniczone stałą. Ponieważ
-dużych skoków jest na $[0,T]$ skończenie wiele i ich rozmiary
-są skończone prawie na pewno, możemy także obciąć ich
-rozmiary i liczbę; prawdopodobieństwo zmiany pierwotnej
-trajektorii przez to obcięcie dąży do zera. W tym
-ograniczonym modelu izometria Poissona i nierówność maksymalna
-dają $X^{(n)}\to X$ ucp oraz
-$\E\int_{(0,T]\times E}\!|(\gamma_s^{(n)}(z))^2-\gamma_s(z)^2|\,N(\dd s,\dd z)\to0$.
-Sama zbieżność ucp nie wystarczyłaby do zbieżności wariacji
-kwadratowej. Aby uzasadnić przejście dla sum kwadratów
-przyrostów, używamy nierówności Cauchy'ego--Schwarza
+Lokalizujemy energię $\int_0^T(\sigma_s^2+
+\int_{E_0}\gamma_s(z)^2\,\mathrm d\nu(z))
+\,\mathrm d\lambda_1(s)$ w chwili przekroczenia $K$,
+a wszystkie współczynniki obcinamy odpowiednim
+przewidywalnym wskaźnikiem zatrzymania.
+Prawdopodobieństwo zmiany procesu do $T$
+dąży do zera przy $K\to\infty$.
+W tak zatrzymanym modelu $D^n=X-X^n$ jest
+martyngałem kwadratowo całkowalnym o energii
+$\E\int_0^T\int_{E_0\setminus E_0^n}\gamma_s(z)^2
+\,\mathrm d\nu(z)\,\mathrm d\lambda_1(s)\to0$.
+Dla każdego podziału $\pi$ i $Q_\pi(Z)=
+\sum_j(Z_{t_j}-Z_{t_{j-1}})^2$ ortogonalność przyrostów
+daje $\E Q_\pi(D^n)=\E|D_t^n|^2\to0$,
+jednostajnie względem $\pi$.
+Rodzina $Q_\pi(X+X^n)$ jest jednostajnie ciasna:
+dla części martyngałowych oczekiwane sumy kwadratów
+są ograniczone jednolicie przez stałą razy $K$
+(z izometrii i nierówności $(a+b)^2\le2a^2+2b^2$),
+a część skończonej wariacji jest ta sama dla
+wszystkich $n$ i ma $Q_\pi(A)\le
+\operatorname{Var}_{[0,T]}(A)^2<\infty$ p.n.
+Nie wymaga to momentów wariacji dużych skoków.
+Nierówność
 \[
-\left|\sum_j(\Delta_jX)^2-\sum_j(\Delta_jX^{(n)})^2\right|
-\le\left(\sum_j(\Delta_j(X-X^{(n)}))^2\right)^{1/2}
-\left(\sum_j(\Delta_j(X+X^{(n)}))^2\right)^{1/2}.
+ |Q_\pi(X)-Q_\pi(X^n)|
+ \le Q_\pi(D^n)^{1/2}Q_\pi(X+X^n)^{1/2}
 \]
-Dla sum martyngałowych po lokalizacji pierwszy czynnik
-ma drugi moment kontrolowany przez izometrię, jednostajnie
-po podziałach, a drugi ma ograniczony drugi moment
-(np. przez zatrzymanie procesów i oszacowania dla części
-skończonej wariacji). Zatem najpierw wybieramy $n$ duże,
-a potem średnicę podziału małą. Otrzymujemy zbieżność
-według prawdopodobieństwa do prawej strony
-\eqref{eq:jump-qv}. Dla nieograniczonych dużych skoków
-stosujemy lokalizację według liczby i rozmiaru skoków.
+daje więc błąd zanikający w prawdopodobieństwie
+jednostajnie względem podziału.
+Również przez formułę kompensacji
+\[
+ \E\int_{(0,t]\times(E_0\setminus E_0^n)}
+        \gamma_s(z)^2\,N(\mathrm ds,\mathrm dz)
+ =\E\int_0^t\int_{E_0\setminus E_0^n}\gamma_s(z)^2
+    \,\mathrm d\nu(z)\,\mathrm d\lambda_1(s)\to0 .
+\]
+Najpierw wybieramy $n$ duże, potem drobny podział.
+Uzyskujemy wzór w modelu zatrzymanym, a następnie
+dla pierwotnego, gdy $K\to\infty$.
+Prawa strona jest skończona i càdlàg p.n.
+(z lokalizacji dla małych skoków i skończonej
+liczby dużych skoków).
+Jednoznaczność granic dla gęstych chwil i $T$
+wyznacza wariację kwadratową jako proces.
 \end{proof}
 
 \begin{przyklad}[Skoki nie tworzą członu $\dd t$ w chwili skoku]
@@ -219,13 +348,17 @@ $W$ mamy $[W+M]_t=t+N_t$.
 \begin{lemat}[Wzór dla skończonej liczby skoków]
 \label{lem:finite-jump-ito}
 Niech $X=C+J$, gdzie $C$ jest ciągłym procesem Itô
-na $[0,T]$, a $J_t=\sum_{k:S_k\le t}U_k$ adaptowanym procesem
-o skończenie wielu skokach na $[0,T]$ (bez dodatkowej
-ciągłej części skończonej wariacji).
+na $[0,T]$, z lokalnie całkowalnym dryfem i lokalnie
+kwadratowo całkowalnym współczynnikiem Browna,
+a $J_t=\sum_{k:0<S_k\le t}U_k$ adaptowanym,
+càdlàg procesem o skończenie wielu skokach na $[0,T]$.
+Chwile $S_k$ są kolejnymi, ściśle rosnącymi
+chwilami niezerowych skoków $J$ (po ostatnim
+przyjmujemy $S_k=\infty$).
 Dla $f\in C^{1,2}([0,T]\times\R)$ zachodzi
 \[
 \begin{split}
-f(t,X_t)-f(0,X_0)={}&\int_0^t f_t(s,X_{s-})\,\dd s
+f(t,X_t)-f(0,X_0)={}&\int_0^t f_t(s,X_{s-})\,\mathrm d\lambda_1(s)
 +\int_0^t f_x(s,X_{s-})\,\dd X_s\\
 &+\frac12\int_0^t f_{xx}(s,X_{s-})\,\dd[C]_s\\
 &+\sum_{0<s\le t}\bigl(f(s,X_s)-f(s,X_{s-})
@@ -235,20 +368,54 @@ f(t,X_t)-f(0,X_0)={}&\int_0^t f_t(s,X_{s-})\,\dd s
 \]
 \end{lemat}
 \begin{proof}
-Uporządkujmy chwile skoków $J$ w $[0,t]$:
-$0<\tau_1<\cdots<\tau_m\le t$. Pomiędzy skokami
-proces $X$ jest ciągłym procesem Itô z dodaną
-ciągłą częścią procesu o skończonej wariacji.
-Zastosowanie ciągłego wzoru Itô na kolejnych przedziałach
-$[0,\tau_1)$, $(\tau_1,\tau_2)$, itd., po lokalizacji i
-przejściu do granic jednostronnych, daje składniki
-całkowe. Przy każdym skoku występuje dokładna różnica
-$f(\tau_j,X_{\tau_j})-f(\tau_j,X_{\tau_j-})$.
-W całce $\int_0^t f_x(s,X_{s-})\,\dd X_s$ skok uwzględniony jest jako
-$f_x(\tau_j,X_{\tau_j-})\Delta X_{\tau_j}$.
-Ich różnica to właśnie składnik sumy w tezie.
-Sumowanie skończonej liczby przedziałów i skoków
-kończy dowód. Nie ma tu przejścia do granicy w liczbie skoków.
+Chwile kolejnych skoków są czasami zatrzymania:
+z Lematu~\ref{lem:rp3-11-path-jumps} liczba
+niezerowych skoków adaptowanego $J$ do $t$
+jest mierzalną funkcją jego trajektorii na $[0,t]$,
+a $\{S_k\le t\}$ to zdarzenie, że ta liczba
+wynosi co najmniej $k$. Przyjmujemy $S_0=0$.
+Dla $S_k\le T$ do następnego skoku proces
+$X_r=C_r+J_{S_k}$, $S_k\le r<S_{k+1}$.
+Trzeba uzasadnić stosowanie ciągłego wzoru Itô
+z dodatkową losową stałą $J_{S_k}$.
+
+Ustalmy $k$; dla każdej deterministycznej $a\in\R$
+stosujemy ciągły wzór Itô (Twierdzenie~\ref{th:ito1})
+do $C+a$, po czym odejmujemy wartości w chwilach
+$S_k\wedge t$ oraz $S_{k+1}\wedge t$,
+na zdarzeniu $S_k\le t$.
+Jeżeli $a$ jest prostą zmienną $\calF_{S_k}$-mierzalną,
+wyjmujemy jej zdarzenia z całek po $(S_k,S_{k+1}]$
+(wskaźnik zdarzenia połączony z $\ind{\{S_k<r\}}$
+jest przewidywalny); sumując po wartościach $a$,
+otrzymujemy tę samą identyczność dla losowej stałej.
+Dla dowolnego skończonego $J_{S_k}$ przybliżamy
+przez skończenie wartościowe zmienne mierzalne
+w $\calF_{S_k}$. Na każdej trajektorii przybliżenia
+i $C$ pozostają w zwartym zbiorze, więc
+ciągłość pochodnych $f$ i skończona energia czasu
+dają zbieżność wszystkich całek zwykłych.
+Dla całki Browna błąd energii dąży do zera
+prawie na pewno przez tę samą kontrolę na trajektorii;
+Twierdzenie~\ref{thm:rp3-02-local-bracket-ucp}
+daje zbieżność ucp. Zatem ciągły wzór stosuje się
+do $C_r+J_{S_k}$ aż do $S_{k+1}$,
+z wartością końcową przed następnym skokiem,
+bo $C$ jest ciągły.
+
+Mamy takie identyczności dla wszystkich $k$
+na wspólnym zdarzeniu pełnej miary, dla wszystkich
+$t$ (przez ciągłość procesów na tych odcinkach).
+Na każdej trajektorii sumujemy skończenie wiele
+odcinków. W chwili skoku $S_k$ dokładny przyrost
+funkcji to $f(S_k,X_{S_k})-f(S_k,X_{S_k-})$.
+Całka względem $J$ wnosi
+$f_x(S_k,X_{S_k-})\Delta X_{S_k}$,
+więc pozostała część jest członem poprawkowym.
+Całki czasowe nie przypisują masy chwilom skoków,
+a całka Brownowska zachowuje wartość przez
+zatrzymywanie. Otrzymujemy \eqref{eq:ito-finite-jumps}
+jednocześnie dla wszystkich $t$.
 \end{proof}
 
 Na poniższej ilustracji pionowy odcinek przy argumencie $x+z$
@@ -264,22 +431,26 @@ oraz położenia i wielkości skoku.
 \begin{twierdzenie}[Wzór Itô dla skokowej dyfuzji]
 \label{th:ito-jump-diffusion}
 Niech $T>0$, $N$ będzie losową miarą Poissona na
-$(0,T]\times E$ o intensywności $\dd s\,\dd\nu(z)$,
-$W$ zaś procesem Wienera względem wspólnej filtracji,
-niezależnym od $N$. Niech $E=E_0\sqcup E_1$ i
+$(0,T]\times E$ o intensywności $\lambda_1\otimes\nu$,
+$W$ zaś procesem Wienera względem wspólnej filtracji
+spełniającej warunki zwykłe, dla której $N$ spełnia
+warunki Definicji~\ref{def:PRM}.
+W dowodzie nie potrzebujemy niezależności $W$ od $N$.
+Niech $E=E_0\sqcup E_1$ i
 $\nu(E_1)<\infty$. Niech $b,\sigma$ będą rzeczywistymi
 procesami przewidywalnymi, a $\gamma,\Gamma$ funkcjami
-przewidywalnymi na $\Omega\times(0,T]\times E_0$ i $E_1$
-odpowiednio, spełniającymi
+łącznie przewidywalnymi na
+$\Omega\times(0,T]\times E_0$ oraz
+$\Omega\times(0,T]\times E_1$ odpowiednio, spełniającymi
 \[
 \E\int_0^T\left(|b_s|+\sigma_s^2+
-\int_{E_0}\gamma_s(z)^2\,\dd\nu(z)\right)\dd s<\infty.
+\int_{E_0}\gamma_s(z)^2\,\dd\nu(z)\right)\,\mathrm d\lambda_1(s)<\infty.
 \]
 Nie nakładamy warunku momentowego na duże skoki $\Gamma$;
 zakładamy jedynie jej wartości rzeczywiste $N$-prawie wszędzie.
 Niech
 \[
-X_t=x+\int_0^tb_s\,\dd s+\int_0^t\sigma_s\,\dd W_s
+X_t=x+\int_0^tb_s\,\mathrm d\lambda_1(s)+\int_0^t\sigma_s\,\dd W_s
 +\int_{(0,t]\times E_0}\gamma_s(z)\,\widetilde N(\dd s,\dd z)
 +\int_{(0,t]\times E_1}\Gamma_s(z)\,N(\dd s,\dd z).
 \]
@@ -289,14 +460,14 @@ jednocześnie dla wszystkich $t\in[0,T]$:
 \[
 \begin{split}
 f(t,X_t)={}&f(0,x)
-+\int_0^t\left(f_t+b_sf_x+\tfrac12\sigma_s^2f_{xx}\right)(s,X_{s-})\,\dd s\\
++\int_0^t\left(f_t+b_sf_x+\tfrac12\sigma_s^2f_{xx}\right)(s,X_{s-})\,\mathrm d\lambda_1(s)\\
 &+\int_0^t\sigma_s f_x(s,X_{s-})\,\dd W_s\\
 &+\int_{(0,t]\times E_0}
 \bigl[f(s,X_{s-}+\gamma_s(z))-f(s,X_{s-})\bigr]
 \,\widetilde N(\dd s,\dd z)\\
 &+\int_0^t\int_{E_0}
 \bigl[f(s,X_{s-}+\gamma_s(z))-f(s,X_{s-})
--f_x(s,X_{s-})\gamma_s(z)\bigr] \,\dd\nu(z)\,\dd s\\
+-f_x(s,X_{s-})\gamma_s(z)\bigr] \,\dd\nu(z)\,\mathrm d\lambda_1(s)\\
 &+\int_{(0,t]\times E_1}
 \bigl[f(s,X_{s-}+\Gamma_s(z))-f(s,X_{s-})\bigr]
 \,N(\dd s,\dd z).
@@ -311,7 +482,7 @@ w punkcie $(s,X_{s-})$, o ile nie zapisano inaczej.
 zbiory $E_0^{(n)}\uparrow E_0$ z
 $\nu(E_0^{(n)})<\infty$ i
 $\E\int_0^T\int_{E_0\setminus E_0^{(n)}}\gamma_s(z)^2
-\,\dd\nu(z)\,\dd s\to0$ (istnieją przez $\sigma$-skończoność
+\,\dd\nu(z)\,\mathrm d\lambda_1(s)\to0$ (istnieją przez $\sigma$-skończoność
 $\nu$ oraz zbieżność zdominowaną).
 Zastępujemy w definicji $X$ małą skompensowaną całkę
 przez całkę po $E_0^{(n)}$, otrzymując $X^{(n)}$.
@@ -319,13 +490,13 @@ Z izometrii \eqref{eq:prm-isometry} i nierówności Dooba
 \[
 \E\sup_{t\le T}|X_t-X_t^{(n)}|^2
 \le4\E\int_0^T\int_{E_0\setminus E_0^{(n)}}\gamma_s(z)^2
-\,\dd\nu(z)\,\dd s\longrightarrow0.
+\,\dd\nu(z)\,\mathrm d\lambda_1(s)\longrightarrow0.
 \]
 
 \emph{Krok 2: skończenie wiele skoków.} Na $E_0^{(n)}$
 całka skompensowana ma postać sumy skoków minus
 ciągły proces skończonej wariacji
-$\int_0^t\int_{E_0^{(n)}}\gamma_s(z)\,\dd\nu(z)\,\dd s$.
+$\int_0^t\int_{E_0^{(n)}}\gamma_s(z)\,\dd\nu(z)\,\mathrm d\lambda_1(s)$.
 Ten drugi proces ma skończoną wariację prawie na pewno,
 ponieważ Cauchy--Schwarz i skończoność $\nu(E_0^{(n)})$
 dają całkowalność bezwzględną. Wobec tego
@@ -334,7 +505,7 @@ Rozpisujemy wszystkie skoki i grupujemy ich wkłady:
 całka $f_x\gamma\,\widetilde N$ oraz suma poprawek
 $R=f(X_-+\gamma)-f(X_-)-f_x(X_-)\gamma$ dają
 po przekształceniu
-$[f(X_-+\gamma)-f(X_-)]\,\widetilde N+R\,\dd s\,\dd\nu$.
+$[f(X_-+\gamma)-f(X_-)]\,\widetilde N+R\,\mathrm d\lambda_1(s)\,\dd\nu$.
 Duże skoki pozostają nieskompensowane. Otrzymujemy
 \eqref{eq:ito-jump-general} z $E_0$ zastąpionym przez
 $E_0^{(n)}$ i $X$ przez $X^{(n)}$.
@@ -349,11 +520,11 @@ zwykłych całek po czasie. Dla całki Wienera stosujemy
 izometrię i ograniczenie $|f_x|\le C$:
 \[
 \E\int_0^T\sigma_s^2
-|f_x(s,X^{(n)}_{s-})-f_x(s,X_{s-})|^2\,\dd s\to0.
+|f_x(s,X^{(n)}_{s-})-f_x(s,X_{s-})|^2\,\mathrm d\lambda_1(s)\to0.
 \]
 Wynika to z dominacji przez $4C^2\sigma_s^2$ oraz
 zbieżności punktowej po podciągu, prawie wszędzie
-w $\Prob\otimes\dd s$.
+w $\Prob\otimes\lambda_1$.
 
 \emph{Krok 4: małe skoki.} Z twierdzenia o wartości
 średniej mamy
@@ -366,7 +537,7 @@ zbiegają punktowo i są dominowane przez $2C|\gamma|$,
 a na usuniętej części $E_0\setminus E_0^{(n)}$
 norma kwadratowa dąży do zera. Podobnie poprawki
 $R(s,X^{(n)}_{s-},\gamma_s(z))$ zbiegają w
-$L^1(\Prob\otimes\dd s\otimes\nu)$ dzięki dominacji
+$L^1(\Prob\otimes\lambda_1\otimes\nu)$ dzięki dominacji
 przez $C\gamma^2$. Po lokalizacji pozostaje też
 ciągłość składnika dużych skoków: na $[0,T]$ jest ich
 skończenie wiele, a argumenty $X^{(n)}_{s-}$ zbiegają
@@ -375,6 +546,89 @@ strony zbiegają zatem do odpowiednich członów w tezie.
 Zbieżność ucp i dobór wspólnego podciągu dla skończonej
 rodziny całek zapewniają równość procesów z dokładnością
 do nierozróżnialności.
+\end{proof}
+
+\begin{twierdzenie}[Wzór Itô dla lokalnej dyfuzji ze skokami]
+\label{thm:rp3-12-local-ito}
+Niech $X$ będzie procesem z Twierdzenia~\ref{th:jump-qv}
+(w szczególności zakładamy tylko ścieżkową
+całkowalność dryfu i energii).
+Dla dowolnej $f\in C^{1,2}([0,T]\times\R)$ zachodzi
+\[
+\begin{split}
+ f(t,X_t)-f(0,X_0)={}&
+ \int_0^t f_t(s,X_{s-})\,\mathrm d\lambda_1(s)
+ +\int_0^t f_x(s,X_{s-})\,\dd X_s\\
+ &+\tfrac12\int_0^t f_{xx}(s,X_{s-})\sigma_s^2
+                         \,\mathrm d\lambda_1(s)\\
+ &+\sum_{0<s\le t}\bigl(f(s,X_s)-f(s,X_{s-})
+                         -f_x(s,X_{s-})\Delta X_s\bigr).
+\end{split}
+\]
+Suma poprawek jest bezwzględnie zbieżna na $[0,T]$
+prawie na pewno, a równość zachodzi jednocześnie
+dla wszystkich $t\le T$.
+Nie twierdzimy, że dla nieograniczonej $f$
+funkcja $f(X_{s-}+\gamma_s(z))-f(X_{s-})$ musi być
+lokalnie kwadratowo całkowalna względem intensywności.
+\end{twierdzenie}
+\begin{proof}
+Najpierw zakładamy ograniczoność $f,f_t,f_x,f_{xx}$
+oraz całkowalność wartości oczekiwanej energii
+jak w Twierdzeniu~\ref{th:ito-jump-diffusion}.
+Oznaczmy $R(s,x,u)=f(s,x+u)-f(s,x)-f_x(s,x)u$.
+Oszacowanie $|R|\le C u^2/2$ i formuła kompensacji
+dają dla $E_0$ całkowalność $R$ zarówno względem $N$,
+jak i względem intensywności (wraz z wartością
+oczekiwaną). Nie trzeba zakładać całkowalności
+kwadratu $R$. Różnica funkcji w całce skompensowanej
+jest w $L^2$, tak samo jak $f_x\gamma$, więc
+$R$ jako ich różnica także jest w $L^2$.
+Korzystamy ze zgodności całek $L^1$ i $L^2$
+z Twierdzenia~\ref{th:prm-extend}:
+przepisanie całki względem $\widetilde N$ w
+\eqref{eq:ito-jump-general} jako całki $f_x\gamma$
+plus całki poprawki $R$ powoduje, że poprawka
+z kompensatorem staje się zwykłą całką względem $N$.
+Na $E_1$ odejmujemy i dodajemy $f_x\Gamma$
+w skończonej sumie skoków.
+Ponieważ w każdej chwili jest co najwyżej jeden atom,
+twierdzenie o skoku całki daje dokładnie sumę w tezie.
+W ten sposób otrzymujemy wzór dla ograniczonych pochodnych.
+
+Dla ścieżkowej energii lokalizujemy ją stopami
+w chwili przekroczenia kolejnych poziomów.
+Wzór dla zatrzymanego $X$ stosujemy do zatrzymanego
+współczynnika dryfu, Wienera i skoków, oraz do
+czasu ograniczonego przez stop (równość procesów
+jest jednoczesna). Dla ustalonej trajektorii od
+pewnego poziomu stop jest równy $T$.
+Daje to wzór dla lokalnej energii.
+
+Na końcu dla ogólnej $f$ korzystamy z gładkich
+obcięć $f^{(R)}(s,x)=\chi_R(x)f(s,x)$,
+gdzie $\chi_R=1$ w otoczeniu $[-R,R]$,
+jest gładka o zwartym nośniku.
+Funkcja i wszystkie potrzebne pochodne są ograniczone
+na $[0,T]\times\R$.
+Do chwili pierwszego wyjścia $X$ z $[-R,R]$
+argumenty $X_{s-}$ pozostają w $[-R,R]$, a więc
+całki z pochodnymi $f^{(R)}$ i $f$ są zgodne
+po tej lokalizacji, przez Lemat~\ref{lem:semi-jumps}.
+Na zdarzeniu $\sup_{s\le T}|X_s|<R$ wszystkie
+wartości $X$ i $X_-$ także przy skokach należą
+do tego przedziału, więc wszystkie wyrazy sumy
+poprawek są te same. Funkcja càdlàg jest
+ograniczona na $[0,T]$, więc te zdarzenia
+wyczerpują przestrzeń z dokładnością do zbioru zerowego.
+Ponadto na każdej takiej trajektorii Taylor
+na odcinku między rzeczywistymi $X_{s-}$ i $X_s$
+daje $|R(s,X_{s-},\Delta X_s)|\le C_R(\Delta X_s)^2$,
+a $\sum_{0<s\le T}(\Delta X_s)^2<\infty$
+z Twierdzenia~\ref{th:jump-qv}.
+Zatem rzeczywista suma poprawek istnieje bezwzględnie,
+niezależnie od zachowania $f$ w hipotetycznych
+argumentach poza trajektorią.
 \end{proof}
 
 \begin{uwaga}[Dlaczego poprawka ma rząd kwadratowy?]
@@ -387,13 +641,13 @@ małych skokach. To jest odpowiednik roli wariacji
 kwadratowej ruchu Browna w ciągłym wzorze Itô.
 \end{uwaga}
 
-\begin{zadanie}[Dlaczego zwykły wzór łańcuchowy jest niepoprawny?]
+\begin{przyklad}[Dlaczego zwykły wzór łańcuchowy jest niepoprawny?]
 Niech $N$ będzie procesem Poissona o intensywności
-$\lambda>0$ i $f(x)=x^2$. Wyznaczyć $N_t^2$ przez
+$\lambda>0$ i $f(x)=x^2$. Wyznaczymy $N_t^2$ przez
 sumowanie po skokach oraz wskazać brakujący człon
 w naiwnym wzorze $\dd f(N_t)=f'(N_{t-})\,\dd N_t$.
 
-\emph{Rozwiązanie.} W każdej chwili skoku $\Delta N_s=1$,
+\emph{Obliczenia.} W każdej chwili skoku $\Delta N_s=1$,
 więc $(N_{s-}+1)^2-N_{s-}^2=2N_{s-}+1$.
 Sumując po chwilach skoków, otrzymujemy
 \[
@@ -405,7 +659,7 @@ Gdybyśmy bez poprawki zastosowali klasyczną
 regułę łańcuchową, zgubilibyśmy jeden przy każdym skoku.
 Dla gładkiego $f$ odpowiednia poprawka jest równa
 $f(N_{s-}+1)-f(N_{s-})-f'(N_{s-})$.
-\end{zadanie}
+\end{przyklad}
 
 \section{Iloczyny, wykładnik stochastyczny i zastosowania}
 
@@ -413,7 +667,8 @@ $f(N_{s-}+1)-f(N_{s-})-f'(N_{s-})$.
 \label{cor:jump-product}
 Dla dwóch procesów $X,Y$ klasy z
 Twierdzenia~\ref{th:ito-jump-diffusion}, napędzanych
-wspólnym procesem Wienera i wspólną miarą Poissona,
+wspólnym procesem Wienera i wspólną miarą Poissona
+przy wspólnym podziale $E=E_0\sqcup E_1$,
 zachodzi
 \[
 X_tY_t=X_0Y_0+\int_0^tX_{s-}\,\dd Y_s
@@ -423,63 +678,125 @@ gdzie $[X,Y]$ zawiera kowariację części ciągłych
 oraz sumę $\sum_{s\le t}\Delta X_s\Delta Y_s$.
 \end{wniosek}
 \begin{proof}
-Stosujemy wzór Itô do dwuwymiarowego procesu
-$(X,Y)$ i funkcji $f(x,y)=xy$, po uprzednim zatrzymaniu
-procesów na przedziałach, na których $|X|+|Y|$ jest
-ograniczone. Poza skokami jedyny składnik drugiego
-rzędu to $\dd[X,Y]^c$, a na skoku zachodzi dokładna
-tożsamość
-$(x+u)(y+v)-xy-yu-xv=uv$.
-Sumowanie tych składników jest definicją kowariacji.
-Formalną wielowymiarową wersję uzyskujemy również
-przez polaryzację jednowymiarowego wzoru dla kwadratu.
+Stosujemy Twierdzenie~\ref{thm:rp3-12-local-ito}
+z $f(x)=x^2$ kolejno do $X$, $Y$ oraz $X+Y$.
+Na wspólnej przestrzeni klasę procesu $X+Y$
+uzyskujemy przez sumowanie współczynników
+(rozdrabniając podziały znacznika, jeśli potrzeba);
+sumy skończone pozostają skończone, a
+lokalna energia przez $(a+b)^2\le2a^2+2b^2$.
+Wzór dla kwadratu daje
+$Z_t^2-Z_0^2=2\int_0^t Z_{s-}\,\dd Z_s+[Z]_t$,
+bo poprawka skokowa kwadratu to $(\Delta Z_s)^2$.
+Odejmujemy od formuły dla $X+Y$
+formuły dla $X$ i $Y$, następnie dzielimy przez dwa;
+liniowość z Lematu~\ref{lem:rp3-12-intrinsic-integral}
+daje wzór w tezie, a
+$[X,Y]=\tfrac12([X+Y]-[X]-[Y])$.
+Z wzoru na wariację kwadratową otrzymujemy
+$[X,Y]_t=\int_0^t\sigma^X_s\sigma^Y_s
+\,\mathrm d\lambda_1(s)+\sum_{0<s\le t}
+\Delta X_s\Delta Y_s$.
+Suma jest bezwzględnie zbieżna przez
+Cauchy'ego--Schwarza i skończone sumy kwadratów.
 \end{proof}
 
 \begin{twierdzenie}[Wykładnik stochastyczny w przypadku skończonej aktywności]
 \label{th:dolean-finite}
 Niech $Z$ będzie rzeczywistym procesem postaci
-$Z_t=\int_0^t a_s\,\dd s+\int_0^t\sigma_s\,\dd W_s
+$Z_t=\int_0^t a_s\,\mathrm d\lambda_1(s)+\int_0^t\sigma_s\,\dd W_s
 +\sum_{k:S_k\le t}U_k$, gdzie na $[0,T]$ suma zawiera
-skończenie wiele skoków, $a,\sigma$ są przewidywalne,
-$\int_0^T(|a_s|+\sigma_s^2)\dd s<\infty$ prawie na pewno, a
-$U_k>-1$. Wówczas równanie
+skończenie wiele skoków w różnych dodatnich
+chwilach zatrzymania $S_k$, a $U_k$ są skończonymi
+zmiennymi $\calF_{S_k}$-mierzalnymi. Procesy $a,\sigma$ są przewidywalne,
+$\int_0^T(|a_s|+\sigma_s^2)\,\mathrm d\lambda_1(s)<\infty$ prawie na pewno, a
+$U_k>-1$. Wówczas dla deterministycznego
+$y_0\in\R$ równanie
 $\dd Y_t=Y_{t-}\,\dd Z_t$, $Y_0=y_0$, ma dokładnie jedno
 adaptowane rozwiązanie càdlàg oraz
 \[
-Y_t=y_0\exp\left(Z_t-Z_0-\frac12\int_0^t\sigma_s^2\,\dd s
+Y_t=y_0\exp\left(Z_t-Z_0-\frac12\int_0^t\sigma_s^2\,\mathrm d\lambda_1(s)
 -\sum_{S_k\le t}U_k\right)
 \prod_{S_k\le t}(1+U_k).
 \tag{12.5}\label{eq:dolean-finite}
 \]
 \end{twierdzenie}
 \begin{proof}
-Między kolejnymi skokami równanie jest ciągłym liniowym
-SDE. Wzór Itô zastosowany do wykładnika pokazuje,
-że jego rozwiązanie ma postać
-$Y_s=Y_r\exp(Z_s-Z_r-\frac12\int_r^s\sigma_u^2\dd u)$.
-W chwili $S_k$ równanie całkowe daje
-$\Delta Y_{S_k}=Y_{S_k-}U_k$, a więc
-$Y_{S_k}=Y_{S_k-}(1+U_k)$.
-Łącząc te równości dla skończonej liczby skoków,
-otrzymujemy \eqref{eq:dolean-finite}. Jednoznaczność
-wynika z jednoznaczności liniowego SDE między skokami
-i jednoznacznego przeliczenia w każdej chwili skoku.
-Dodatniość $1+U_k$ zapewnia zachowanie znaku $Y$;
-gdy $U_k=-1$, rozwiązanie po skoku staje się zerem,
-co wymaga osobnego uwzględnienia we wzorze logarytmicznym.
+Niech
+$C_t=\int_0^t a_s\,\mathrm d\lambda_1(s)
++\int_0^t\sigma_s\,\dd W_s$ i
+$E_t=\exp(C_t-\tfrac12\int_0^t\sigma_s^2\,
+\mathrm d\lambda_1(s))$.
+Ciągły wzór Itô (po lokalizacji) daje
+$\dd E_t=E_t\,\dd C_t$, $E_0=1$, $E_t>0$.
+Dla $P_t=y_0\prod_{0<S_k\le t}(1+U_k)$
+mamy $\Delta P_{S_k}=P_{S_k-}U_k$ i
+$P_t$ jest adaptowaną, skończoną sumą skoków
+plus początkowa wartość $y_0$.
+
+Reguła iloczynu dla dwóch procesów ciągłych
+Itô z dodatkiem skończonej liczby skoków
+wynika z Lematu~\ref{lem:finite-jump-ito}
+dla kwadratów i polaryzacji, dokładnie tak jak
+w Wniosku~\ref{cor:jump-product}.
+Dla $E$ i $P$ wspólna wariacja kwadratowa wynosi zero:
+$E$ jest ciągły i $P$ ma tylko skończenie wiele skoków.
+Stąd $Y=EP$ spełnia
+\[
+ Y_t=y_0+\int_0^tY_{s-}\,\dd C_s
+         +\sum_{0<S_k\le t}Y_{S_k-}U_k
+     =y_0+\int_0^tY_{s-}\,\dd Z_s .
+\]
+Całki są prawidłowo określone, ponieważ
+procesy càdlàg mają ograniczone trajektorie
+na skończonym horyzoncie i energia $C$ jest
+lokalnie skończona.
+Ponieważ $C_t=Z_t-Z_0-\sum_{S_k\le t}U_k$,
+otrzymujemy podaną formułę.
+
+Jeśli $\widetilde Y$ jest innym rozwiązaniem,
+to jest ciągłym procesem Itô
+z dodaną skończoną sumą skoków.
+Stosujemy ciągły wzór Itô do $E^{-1}$:
+$\dd E_t^{-1}=-E_t^{-1}\,\dd C_t
++E_t^{-1}\sigma_t^2\,\dd t$.
+W regule iloczynu dla $R=E^{-1}\widetilde Y$ człony
+ciągłe kasują się:
+dwa składniki pierwszego rzędu
+$E^{-1}\widetilde Y_-\,\dd C$ i jego ujemny
+odpowiednik oraz dwa składniki czasu
+$E^{-1}\widetilde Y_-\sigma^2\,\dd t$
+i kowariancja części ciągłych o znaku przeciwnym:
+$[E^{-1},\widetilde Y]_t=
+-\int_0^t E_s^{-1}\widetilde Y_{s-}\sigma_s^2
+\,\mathrm d\lambda_1(s)$,
+bo część Browna $E^{-1}$ ma współczynnik
+$-E_s^{-1}\sigma_s$, a $\widetilde Y$ współczynnik
+$\widetilde Y_{s-}\sigma_s$.
+Pozostaje
+$R_t=y_0+\sum_{0<S_k\le t}R_{S_k-}U_k$;
+skończona rekurencja wymusza
+$R_t=y_0\prod_{0<S_k\le t}(1+U_k)=P_t$.
+Stąd jednoznaczność z dokładnością
+do nierozróżnialności.
+Dowód iloczynowy działa także dla $U_k=-1$
+lub $U_k<-1$; założenie $U_k>-1$ zapewnia
+zachowanie znaku i pozwala używać rzeczywistego
+logarytmu $1+U_k$ przy dodatnim $y_0$.
+Dla $U_k=-1$ rozwiązanie po skoku jest zerem.
 \end{proof}
 
-\begin{zadanie}[Cena z losowymi skokami i poprawka dryfu]
+\begin{przyklad}[Cena z losowymi skokami i poprawka dryfu]
 Niech $\mu\in\R$, $\sigma\ge0$, $\lambda>0$, $\kappa>-1$
 oraz $N$ będzie procesem Poissona o intensywności $\lambda$,
-niezależnym od $W$. Rozwiązać
+niezależnym od $W$. Rozwiążemy
 \[
 \dd S_t=\mu S_{t-}\,\dd t+\sigma S_{t-}\,\dd W_t
 +\kappa S_{t-}\,\dd(N_t-\lambda t),\qquad S_0=s_0>0.
 \]
-Obliczyć $\E S_t$ i wariancję, jeżeli jest skończona.
+Obliczymy $\E S_t$ i wariancję, jeżeli jest skończona.
 
-\emph{Rozwiązanie.} Między skokami efektywny dryf to
+\emph{Obliczenia.} Między skokami efektywny dryf to
 $\mu-\lambda\kappa$. Każdy skok mnoży wartość procesu
 przez $1+\kappa$. Otrzymujemy
 \[
@@ -500,32 +817,38 @@ Stąd
 \Var(S_t)=s_0^2e^{2\mu t}
 \bigl(e^{(\sigma^2+\lambda\kappa^2)t}-1\bigr).
 \]
-To zadanie pokazuje, dlaczego kompensacja zmienia dryf,
+Ten przykład pokazuje, dlaczego kompensacja zmienia dryf,
 ale nie rozmiar pojedynczego skoku.
-\end{zadanie}
+\end{przyklad}
 
-\begin{zadanie}[Proces Ornsteina--Uhlenbecka wymuszany skokami]
+\begin{przyklad}[Proces Ornsteina--Uhlenbecka wymuszany skokami]
 Niech $N$ będzie procesem Poissona o intensywności
 $\lambda>0$, $a>0$, a $J_t=c(N_t-\lambda t)$ dla
-$c\in\R$. Rozwiązać równanie
+$c\in\R$. Rozwiążemy równanie
 $\dd X_t=-aX_{t-}\dd t+\dd J_t$ z deterministycznym
-$X_0=x$ oraz obliczyć $\E X_t$ i $\Var(X_t)$.
+$X_0=x$ oraz obliczymy $\E X_t$ i $\Var(X_t)$.
 
-\emph{Rozwiązanie.} Całkowanie przez części dla
+\emph{Obliczenia.} Całkowanie przez części dla
 $e^{at}X_t$ (czynnik deterministyczny nie ma skoków)
 daje
 $X_t=xe^{-at}+c\int_0^te^{-a(t-s)}\,\dd(N_s-\lambda s)$.
 Całka ma średnią zero, więc $\E X_t=xe^{-at}$.
 Izometria z Rozdziału~\ref{ch:poisson-random-measure} daje
 \[
-\Var(X_t)=\lambda c^2\int_0^t e^{-2a(t-s)}\,\dd s
+\Var(X_t)=\lambda c^2\int_0^t e^{-2a(t-s)}\,\mathrm d\lambda_1(s)
 =\frac{\lambda c^2}{2a}(1-e^{-2at}).
 \]
 W odróżnieniu od gaussowskiego procesu
-Ornsteina--Uhlenbecka rozkład $X_t$ ma tu, dla
-$c\ne0$, składnik atomowy odpowiadający brakowi skoków
-na $[0,t]$. Nie jest zatem ogólnie rozkładem normalnym.
-\end{zadanie}
+Ornsteina--Uhlenbecka rozkład $X_t$ ma tu, dla $t>0$ i
+$c\ne0$, atom o masie co najmniej $e^{-\lambda t}$
+w punkcie $xe^{-at}-\lambda c(1-e^{-at})/a$,
+odpowiadający brakowi skoków na $[0,t]$.
+Na zdarzeniu dokładnie jednego skoku (o dodatnim
+prawdopodobieństwie) dochodzi do tego punktu
+niezerowy składnik $c e^{-a(t-S_1)}$.
+Rozkład nie jest więc ani zdegenerowaną, ani
+niezdegenerowaną miarą normalną.
+\end{przyklad}
 
 \section{Generator dyfuzji ze skokami i równanie wsteczne}
 
@@ -534,8 +857,9 @@ na $[0,t]$. Nie jest zatem ogólnie rozkładem normalnym.
 Niech $X^x$ będzie czasowo jednorodnym procesem Markowa
 spełniającym równanie skokowe
 z $b=b(x)$, $\sigma=\sigma(x)$, $\gamma=\gamma(x,z)$,
-$\Gamma=\Gamma(x,z)$, z istnieniem rozwiązania i
-odpowiednią ciągłością w warunku początkowym.
+$\Gamma=\Gamma(x,z)$, z istnieniem globalnego rozwiązania w lokalnej
+klasie Twierdzenia~\ref{th:jump-qv} dla każdego $x$
+i deterministycznym $X_0^x=x$.
 Dla $f\in C_b^2(\R)$ niech
 \[
 \begin{split}
@@ -547,28 +871,39 @@ Lf(x)={}&b(x)f'(x)+\frac12\sigma(x)^2f''(x)\\
 \]
 Jeżeli powyższe całki są skończone i $Lf$ jest
 ograniczona oraz ciągła, to
-$f(X_t^x)-f(x)-\int_0^tLf(X_{s-}^x)\,\dd s$
-jest lokalnym martyngałem. Ponadto, gdy można
-uzasadnić zbieżność zdominowaną dla $Lf(X_s^x)$ przy
-$s\downarrow0$, zachodzi
+$f(X_t^x)-f(x)-\int_0^tLf(X_{s-}^x)\,\mathrm d\lambda_1(s)$
+jest martyngałem na każdym skończonym horyzoncie.
+Ponadto zachodzi
 $\lim_{t\downarrow0}t^{-1}(\E f(X_t^x)-f(x))=Lf(x)$.
 \end{twierdzenie}
 \begin{proof}
-Wstawiamy do wzoru \eqref{eq:ito-jump-general}
-$f(t,x)=f(x)$. Dla dużych skoków, których liczba jest
+Przez lokalizację energii stosujemy wzór
+\eqref{eq:ito-jump-general} dla $f(t,x)=f(x)$
+(po stopie, a następnie na rosnących poziomach).
+Pochodne są ograniczone, więc mała całka skompensowana
+jest lokalnie kwadratowo całkowalna. Dla dużych skoków, których liczba jest
 skończona na odcinkach zwartych, formuła kompensacji
 \eqref{eq:compensation} pokazuje, że
 \[
 \int_{(0,t]\times E_1}\Delta_zf(X_{s-})\,N(\dd s,\dd z)
--\int_0^t\int_{E_1}\Delta_zf(X_{s-})\,\dd\nu(z)\,\dd s
+-\int_0^t\int_{E_1}\Delta_zf(X_{s-})\,\dd\nu(z)\,\mathrm d\lambda_1(s)
 \]
-jest lokalnym martyngałem; $\Delta_zf(x)=f(x+\Gamma(x,z))-f(x)$.
+jest martyngałem $L^1$ na każdym skończonym horyzoncie,
+ponieważ $|\Delta_zf|\le2\|f\|_\infty$ i $\nu(E_1)<\infty$;
+$\Delta_zf(x)=f(x+\Gamma(x,z))-f(x)$.
 Składniki Wienera i małych skoków są lokalnymi martyngałami
 z poprzednich rozdziałów. Pozostałe człony skończonej
-wariacji sumują się dokładnie do $\int_0^t Lf(X_{s-})\dd s$.
-Po wzięciu wartości oczekiwanych (przy zapewnionej
-całkowalności) otrzymujemy
-$\E f(X_t^x)-f(x)=\E\int_0^tLf(X_s^x)\dd s$.
+wariacji sumują się dokładnie do $\int_0^t Lf(X_{s-})\,\mathrm d\lambda_1(s)$.
+Cały otrzymany lokalny martyngał jest jednak
+na $[0,T]$ ograniczony deterministycznie
+przez $2\|f\|_\infty+T\|Lf\|_\infty$,
+więc jest prawdziwym martyngałem (zdominowane
+przejście po lokalizacji).
+Po wzięciu wartości oczekiwanych i zauważeniu,
+że càdlàg trajektoria różni się od lewostronnej
+granicy tylko w przeliczalnie wielu chwilach,
+otrzymujemy
+$\E f(X_t^x)-f(x)=\E\int_0^tLf(X_s^x)\,\mathrm d\lambda_1(s)$.
 Ciągłość stochastyczna w zerze i ciągłość $Lf$ prowadzą
 do $\E Lf(X_s^x)\to Lf(x)$ przy $s\downarrow0$,
 a ograniczoność $Lf$ pozwala zastosować zbieżność
@@ -586,11 +921,29 @@ Dla $u(0,x)=f(x)$ jego rozwiązanie dane przez
 półgrupę ma postać
 $u(t,x)=\sum_{n\ge0}e^{-\lambda t}(\lambda t)^n f(x+na)/n!$.
 Sprawdzenie różniczkowania szeregu jest dozwolone dla
-ograniczonej $f$, bo szereg pochodnych po $t$ zbiega
-jednostajnie na zwartych przedziałach czasu.
+ograniczonej $f$, bo dla $0\le t\le T$ jego składniki po
+zróżniczkowaniu są ograniczone przez sumowalny
+mnożnik $\|f\|_\infty\lambda
+((\lambda T)^n/n!+(\lambda T)^{n-1}/(n-1)!)$
+dla $n\ge1$, a wyraz $n=0$ traktujemy osobno.
+Po przesunięciu indeksu otrzymujemy
+$\partial_tu=\lambda[u(t,x+a)-u(t,x)]$.
+W klasie ograniczonych rozwiązań klasycznych
+(jednostajnie ograniczonych na skończonych
+horyzontach) jest ono jednoznaczne:
+różnica $v$ o zerowym warunku początkowym
+spełnia równanie całkowe
+$v(t,x)=\lambda\int_0^t(v(s,x+a)-v(s,x))
+\,\mathrm d\lambda_1(s)$.
+Jeśli $|v(s,x)|\le M$ dla $s\le T$ i wszystkich $x$,
+to przez indukcyjne podstawianie tej identyczności
+otrzymujemy $|v(t,x)|\le M(2\lambda t)^n/n!$
+dla każdego $n$. Granica jest zero.
 \end{przyklad}
 
 \begin{center}
+\begin{minipage}{0.95\linewidth}
+\centering
 \begin{tikzpicture}[>=Latex,scale=.95]
 \draw[->] (0,0)--(9,0) node[right] {$t$};
 \draw[->] (0,-.8)--(0,3.0) node[above] {$X_t$};
@@ -613,6 +966,7 @@ jednostajnie na zwartych przedziałach czasu.
 między skokami zachodzi ciągła ewolucja, a w chwilach
 losowych pojawiają się nieciągłości. Wzór Itô uwzględnia
 obie części i dokładną poprawkę $f(X_s)-f(X_{s-})$.
+\end{minipage}
 \end{center}
 
 \section{Co zostało dowiedzione, a co należy do ogólnej teorii?}
@@ -623,8 +977,8 @@ i skończoną intensywnością dużych skoków}.
 To wystarcza do całych rodzin procesów Lévy'ego oraz
 wielu równań skokowych. Nie dowiedliśmy natomiast
 ogólnego twierdzenia charakteryzującego wszystkie
-półmartyngały jako dobre całkowniki, ani ogólnego
-rozkładu Dooba--Meyera dla podmartyngałów klasy (D).
+półmartyngały jako dobre całkowniki, a ogólny rozkład Dooba--Meyera dla podmartyngałów
+klasy (D) został wykazany w tomie II.
 Podajemy ich właściwe miejsce w teorii, ale nie sugerujemy,
 że wynikają z izometrii Poissona bez dalszej pracy.
 W kolejnej części tomu zastosujemy przedstawiony rachunek
