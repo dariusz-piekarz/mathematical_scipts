@@ -40,3 +40,7 @@ Odczyt naprawczy pełnego DG-02 zakończony: [raport](DG-02-audyt-naprawczy.md),
 ## DG-03 — wspólny E3/DG-01, część 1/2 (30.12.2026)
 
 [Raport](DG-03-E3-DG01-01.md). Wspólny E3/DG-01 DG-03, część 1/2: sekcje 1–3, DG-01 21/47 jednostek i 3/11 proof, E3 8/17 przykładów (direct_e3_review), 3/10 TikZ i tekst ciągły. 19 miejscowych doprecyzowań istniejącego materiału; bez nowych przykładów czy twierdzeń. Blob `3a2298d456bf00a83bd27b3697f91b613d3a74a1`. Zachowano wszystkie 46 etykiet, 10 TikZ, 11 proof, 17 przykładów i wcześniejsze odsyłacze; sekcje 4–7 identyczne. Wykorzystano wcześniejsze zgodne rachunki analityczne. Dalej część 2/2 od w. 1539, potem S3/R3 z DK-01. Formalne bramki i odbiór techniczny otwarte. Bez PDF/CI i zmian DG4/TD4.
+
+## DG-03 — wspólny E3/DG-01, część 2/2 (30.12.2026)
+
+[Raport](DG-03-E3-DG01-02.md). Wspólny E3/DG-01 DG-03, część 2/2 zakończona: sekcje 4–7, 26 jednostek, 8 dowodów, 9 przykładów, 7 TikZ i tekst ciągły. 25 lokalnych doprecyzowań; całkowite pokrycie 7/7 sekcji, DG-01 47/47 jednostek, 11/11 dowodów, E3 17/17 przykładów (direct_e3_review), 10/10 ilustracji. Blob `576d672bf584ab93515404d21e8a281cc0db49c7`. Zachowano 46 etykiet, 10 TikZ, wszystkie dowody i przykłady, 79 wcześniejszych zwykłych i 1 kwalifikowany odsyłacz. Sekcje 1–3 identyczne. Bez nowych twierdzeń, przykładów i ilustracji, bez ponawiania zgodnych obliczeń analitycznych. Dalej S3/R3 z DK-01, następnie centralny odbiór techniczny. Formalne bramki i aktywacja otwarte. Bez PDF/CI i zmian DG4/TD4.
