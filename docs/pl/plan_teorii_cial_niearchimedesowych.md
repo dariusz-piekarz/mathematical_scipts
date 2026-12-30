@@ -132,3 +132,5 @@ TCN-30 lokalnie odebrany: blob b300e359976833f8f80fc2cfc271bf3f40351ebd, 11 jedn
 TCN-31 lokalnie odebrany: blob db2932ca88a18dc24890e98fc15c866db4ab0ed1, 11 jednostek, 8 dowodów, 2 przykłady, 20/20 odsyłaczy, 8 zależności, 125263 regresje, 6 stron nowego materiału; M1/M2 i DG-01/E3/S3/R3 w audits/nonarchimedean_fields/2026-12-30-TCN-31-audyt.md. 31/42. Następny TCN-32.
 
 TCN-32 lokalnie odebrany: blob 81ce38b0039a8bd425656dde52516d8cecd83aea, 15 jednostek, 11 dowodów, 2 przykłady, 39/39 odsyłaczy, 10 zależności, 121074 regresje, 9 stron nowego materiału; M1/M2 i DG-01/E3/S3/R3 w audits/nonarchimedean_fields/2026-12-30-TCN-32-audyt.md. Pełny dowód QE RCVF i słabej o-minimalności. 32/42. Następny TCN-33.
+
+TCN-33 lokalnie odebrany: blob b429f0ca84aaafe074fe8b9ede6be041b2db1b8b, 16 jednostek, 14 dowodów, 1 przykład, 33/33 odsyłaczy, 7 zależności, 339735 regresji, 8 stron nowego materiału; M1/M2 i DG-01/E3/S3/R3 w audits/nonarchimedean_fields/2026-12-30-TCN-33-audyt.md. Pełny dowód QE ACVF, C-minimalności i klasyfikacji teorii zupełnych. 33/42. Następny TCN-34.
