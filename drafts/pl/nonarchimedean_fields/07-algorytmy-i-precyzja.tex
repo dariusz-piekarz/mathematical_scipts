@@ -1,0 +1,502 @@
+% TCN-07
+\chapter{Arytmetyka p-adyczna i precyzja obliczeń}
+\label{tcn:ch:padic-precision}
+\providecommand{\atlasref}[2]{#2}
+
+Nie każdy wynik obliczenia $p$-adycznego jest pojedynczą
+znaną liczbą: w praktyce dysponujemy często skończonym
+początkiem rozwinięcia, czyli klasą reszt. Rozpiszemy
+algorytmy cyfr i wyprowadzimy dokładne reguły, opisujące
+zbiory wszystkich możliwych wyników dodawania,
+mnożenia, odwracania i dzielenia takich przybliżeń.
+
+\section{Skończone działania na cyfrach}
+
+Przez cały rozdział $p$ jest ustaloną liczbą pierwszą,
+$\mathbb Q_p,\mathbb Z_p,v_p$ mają znaczenie z
+definicji~\ref{tcn:def:qp}, a $D_p=\{0,\ldots,p-1\}$.
+Z twierdzenia~\ref{tcn:thm:zp-digits} każdy
+$x\in\mathbb Z_p$ ma jednoznaczne cyfry
+$(a_j)_{j\ge0}$ oraz reprezentanta
+$A_n=\sum_{j=0}^{n-1}a_jp^j$ modulo $p^n$
+dla całkowitego $n\ge1$.
+Przyjmujemy $A_0=0$.
+
+\begin{twierdzenie}[Dodawanie i odejmowanie z przeniesieniem]
+\label{tcn:thm:padic-add-digits}
+Niech $x,y\in\mathbb Z_p$ mają cyfry odpowiednio
+$(a_j)_{j\ge0}$ i $(b_j)_{j\ge0}$.
+Ustalmy $\varepsilon\in\{1,-1\}$. Definiujemy całkowite
+przeniesienia $c_j$ i cyfry $d_j$ przez
+$c_0=0$ oraz, dla każdego całkowitego $j\ge0$,
+jednoznaczne dzielenie z resztą
+\[
+ a_j+\varepsilon b_j+c_j=p c_{j+1}+d_j,
+ \qquad d_j\in D_p.
+\]
+Wtedy dla każdego $n\ge1$ zachodzi
+\[
+ \sum_{j=0}^{n-1}(a_j+\varepsilon b_j)p^j
+ =\sum_{j=0}^{n-1}d_jp^j+c_n p^n.
+\]
+Cyfry $(d_j)_{j\ge0}$ są dokładnie cyframi rozwinięcia
+$x+\varepsilon y$.
+Dla $\varepsilon=1$ wszystkie $c_j\in\{0,1\}$,
+zaś dla $\varepsilon=-1$ wszystkie $c_j\in\{0,-1\}$.
+\end{twierdzenie}
+\begin{proof}
+Dzielenie z resztą przez dodatnie $p$ istnieje i jest
+jednoznaczne nawet dla ujemnej dzielnej na mocy
+\atlasref{TL-01::tl:thm:division}{TL-01}.
+Algorytm determinuje więc wszystkie $c_{j+1},d_j$
+po ustaleniu $c_j$. Po przemnożeniu równości
+definiującej przez $p^j$ i zsumowaniu od $j=0$
+do $j=n-1$ otrzymujemy
+\[
+ \sum_{j=0}^{n-1}(a_j+\varepsilon b_j)p^j
+ +\sum_{j=0}^{n-1}c_jp^j
+ =\sum_{j=0}^{n-1}d_jp^j+\sum_{j=1}^{n}c_jp^j.
+\]
+Wspólne składniki z indeksami $1,\ldots,n-1$
+skracają się z obu stron, a $c_0=0$, co daje tezę.
+Z kolei $x+\varepsilon y$ jest kongruentne
+do lewej strony modulo $p^n$,
+bo $x,y$ są kongruentne do odpowiadających sum
+skończonych, a $p^n\mathbb Z_p$ jest ideałem.
+Stąd $x+\varepsilon y$ ma resztę
+$\sum_{j=0}^{n-1}d_jp^j$ modulo $p^n$.
+Liczba ta należy do $\{0,\ldots,p^n-1\}$ z ograniczenia
+cyfr; jednoznaczność reprezentantów w
+twierdzeniu~\ref{tcn:thm:zp-digits} dla każdego $n$
+wymusza wszystkie cyfry $d_j$.
+
+W przypadku $\varepsilon=1$, jeśli $c_j\in\{0,1\}$,
+to $0\le a_j+b_j+c_j\le2p-1$.
+Zatem iloraz całkowity przy dzieleniu przez $p$
+jest zerem lub jedynką. Indukcja od $c_0=0$
+daje $c_j\in\{0,1\}$ dla każdego $j$.
+W przypadku $\varepsilon=-1$, jeśli $c_j\in\{0,-1\}$,
+to $-p\le a_j-b_j+c_j\le p-1$;
+iloraz z nieujemną resztą jest wtedy $-1$ lub $0$.
+Ponownie indukcja daje wskazane ograniczenie przeniesień.
+\end{proof}
+
+\begin{twierdzenie}[Mnożenie cyfr]
+\label{tcn:thm:padic-mul-digits}
+Dla $x,y\in\mathbb Z_p$ z cyframi $(a_j),(b_j)$
+definiujemy dla każdego całkowitego $j\ge0$
+skończoną sumę
+$t_j=\sum_{k=0}^{j}a_k b_{j-k}\in\mathbb Z_{\ge0}$.
+Ustalamy $c_0=0$ i rekurencyjnie
+\[
+ t_j+c_j=p c_{j+1}+d_j,\qquad d_j\in D_p,
+\]
+przez dzielenie z resztą. Wówczas $c_j\ge0$
+i $(d_j)_{j\ge0}$ są cyframi iloczynu $xy$.
+Do obliczenia pierwszych $n$ cyfr wyniku wystarczy
+znać pierwszych $n$ cyfr obu argumentów.
+\end{twierdzenie}
+\begin{proof}
+Ponieważ $t_j\ge0$, z $c_j\ge0$ wynika $t_j+c_j\ge0$,
+więc także całkowity iloraz $c_{j+1}\ge0$.
+Początkowy $c_0=0$ daje indukcją wszystkie przeniesienia
+nieujemne. Jak w dowodzie
+\ref{tcn:thm:padic-add-digits}, przemnożenie przez $p^j$
+i zsumowanie dla $0\le j<n$ daje
+\[
+ \sum_{j=0}^{n-1}t_jp^j
+ =\sum_{j=0}^{n-1}d_jp^j+c_n p^n.
+\]
+Dla $n\ge1$ niech $A_n=\sum_{j<n}a_jp^j$ oraz
+$B_n=\sum_{j<n}b_jp^j$, gdzie oba indeksy w sumach
+biegają od $0$ do $n-1$.
+W rozwinięciu iloczynu dwóch skończonych sum
+\[
+ A_nB_n=\sum_{0\le k,l<n}a_k b_l p^{k+l}
+\]
+składniki z $k+l\ge n$ są podzielne przez $p^n$,
+a pozostałe po zebraniu równych wykładników dają
+$\sum_{j=0}^{n-1}t_jp^j$ (dla $j<n$ warunki
+$k,l<n$ są automatycznie spełnione).
+Wiemy $x-A_n,y-B_n\in p^n\mathbb Z_p$, więc
+z ideałowości tego zbioru różnica
+$xy-A_nB_n=(x-A_n)y+A_n(y-B_n)$
+również należy do $p^n\mathbb Z_p$.
+Zatem
+\[
+ xy\equiv\sum_{j=0}^{n-1}t_jp^j
+      \equiv\sum_{j=0}^{n-1}d_jp^j\pmod{p^n}.
+\]
+Ponieważ ostatnia suma jest kanonicznym reprezentantem,
+z jednoznaczności cyfr wynika, że $d_j$ są cyframi
+$xy$. Dla każdego $j<n$ suma $t_j$ zależy tylko
+od indeksów $0,\ldots,j$ obu argumentów, więc rekurencję
+do indeksu $n-1$ można obliczyć wyłącznie z ich pierwszych
+$n$ cyfr, co dowodzi ostatniej własności.
+\end{proof}
+
+\begin{przyklad}[Przeniesienia w podstawie pięć]
+\label{tcn:ex:padic-carries}
+Dla $p=5$ liczby całkowite $8,7$ mają cyfry
+$8=3+1\cdot5$ i $7=2+1\cdot5$, a dalsze cyfry
+są zerowe. Przy dodawaniu:
+$a_0+b_0+c_0=5=5\cdot1+0$, więc
+$d_0=0$, $c_1=1$; następnie
+$a_1+b_1+c_1=3=5\cdot0+3$,
+więc $d_1=3$, $c_2=0$. Suma to $0+3\cdot5=15$.
+Przy mnożeniu $t_0=3\cdot2=6=5\cdot1+1$,
+zatem $d_0=1$, $c_1=1$.
+Następnie $t_1=3\cdot1+1\cdot2=5$ i
+$t_1+c_1=6=5\cdot1+1$, czyli $d_1=1,c_2=1$.
+Wreszcie $t_2=1\cdot1=1$, więc
+$t_2+c_2=2=5\cdot0+2$: $d_2=2,c_3=0$.
+Dalsze cyfry są zerowe, zatem iloczyn ma sumę
+$1+5+2\cdot25=56$.
+Przy odejmowaniu $0-1$ pierwsza dzielna
+$-1=5(-1)+4$ daje cyfrę $4$ i przeniesienie $-1$;
+każda dalsza dzielna to także $-1$, więc wszystkie
+cyfry są równe $4$. Wynik to $-1$ zgodnie z przykładem
+\ref{tcn:ex:rational-padics}.
+\end{przyklad}
+
+\section{Przybliżenia i ich precyzja}
+
+\begin{definicja}[Kula precyzji]
+\label{tcn:def:padic-precision}
+Dla całkowitego $N$ oznaczamy $O(p^N)=p^N\mathbb Z_p$.
+Dla $x\in\mathbb Q_p$ zapis
+\[
+ x+O(p^N):=x+p^N\mathbb Z_p
+           =\{z\in\mathbb Q_p:v_p(z-x)\ge N\}
+\]
+oznacza zbiór wszystkich elementów o precyzji
+co najmniej $N$ względem $x$.
+Nie jest to pojedynczy element ani symbol granicy.
+Mówimy, że $N$ jest precyzją absolutną reprezentacji.
+Jeśli $x\ne0$ i $N>v_p(x)$, każdy element zbioru
+ma tę samą skończoną wartość $m=v_p(x)$.
+Definiujemy wtedy precyzję względną jako $N-m$.
+Jeżeli $N\le v_p(x)$ (w tym $x=0$), kula zawiera zero
+i nie wyznacza jednej skończonej wartości $v_p$.
+\end{definicja}
+
+Użyta definicja jest niezależna od wybranego środka
+w obrębie kuli: jeśli $v_p(x-y)\ge N$, to dla
+$z\in\mathbb Q_p$ warunek $v_p(z-x)\ge N$
+jest równoważny $v_p(z-y)\ge N$ z nierówności
+ultrametrycznej zastosowanej do różnic.
+Dla $N>v_p(x)$ z reguły różnych wartości składników
+wynika rzeczywiście $v_p(z)=v_p(x)$ dla wszystkich
+$z=x+h$ z $v_p(h)\ge N$.
+Jeśli zaś $N\le v_p(x)$, kula jest dokładnie
+$p^N\mathbb Z_p$, ponieważ $x$ do tego addytywnego
+podzbioru należy. Zawiera ona także niezerowe
+elementy o każdej wartości całkowitej co najmniej $N$:
+dla $k\ge N$ element $p^k$ należy do niej i ma wartość $k$.
+
+\begin{twierdzenie}[Dokładna precyzja sumy i różnicy]
+\label{tcn:thm:padic-add-precision}
+Dla $x,y\in\mathbb Q_p$ i całkowitych $N,M$
+zbiory wyników działań na dwóch kulach precyzji spełniają
+\[
+ (x+p^N\mathbb Z_p)\mathbin{\pm}(y+p^M\mathbb Z_p)
+ =(x\pm y)+p^{\min\{N,M\}}\mathbb Z_p.
+\]
+Przez działanie na zbiorach rozumiemy wszystkie wyniki
+$a\pm b$ z $a$ z pierwszego i $b$ z drugiego zbioru.
+\end{twierdzenie}
+\begin{proof}
+Niech $k=\min\{N,M\}$. Oba podzbiory
+$p^N\mathbb Z_p,p^M\mathbb Z_p$ zawierają się w
+$p^k\mathbb Z_p$, który jest podgrupą addytywną.
+Każdy wynik sumy lub różnicy ma więc postać
+$x\pm y+h$ z $h\in p^k\mathbb Z_p$.
+Odwrotnie, jeśli $N=k$, wybieramy pierwszy argument
+$x+h$ i drugi argument $y$ dla dowolnego
+$h\in p^k\mathbb Z_p$; wynik jest równy $x\pm y+h$.
+Jeśli $M=k<N$, ustawiamy pierwszy argument
+$x$, a drugi odpowiednio $y+h$ dla sumy i $y-h$
+dla różnicy. W obu przypadkach uzyskujemy każdą
+liczbę z prawej strony. Zatem zachodzą obie inkluzje.
+\end{proof}
+
+\begin{twierdzenie}[Dokładna precyzja iloczynu]
+\label{tcn:thm:padic-mul-precision}
+Dla $x,y\in\mathbb Q_p$ i całkowitych $N,M$ niech
+\[
+ L=\min\{N+v_p(y),\ M+v_p(x),\ N+M\},
+\]
+gdzie sumę całkowitej liczby z $+\infty$ definiujemy
+jako $+\infty$. Wtedy $L\in\mathbb Z$ i
+\[
+ (x+p^N\mathbb Z_p)(y+p^M\mathbb Z_p)
+ =xy+p^L\mathbb Z_p,
+\]
+gdzie lewa strona oznacza wszystkie iloczyny
+jednego elementu z każdej kuli.
+\end{twierdzenie}
+\begin{proof}
+Ponieważ $N+M$ jest całkowite, minimum jest skończone
+i całkowite. Dla $a=x+h$, $b=y+k$ z
+$h\in p^N\mathbb Z_p$, $k\in p^M\mathbb Z_p$ mamy
+$ab-xy=hy+xk+hk$.
+Składniki mają wartości co najmniej odpowiednio
+$N+v_p(y)$, $M+v_p(x)$ i $N+M$.
+W przypadku zerowego składnika odpowiednia wartość
+wynosi $+\infty$, więc nierówność nadal zachodzi.
+Wartość sumy jest co najmniej $L$, co daje inkluzję
+lewej strony w prawą.
+
+Dla odwrotnej inkluzji rozróżniamy, czy kula zawiera zero.
+Jeśli $v_p(x)\ge N$ i $v_p(y)\ge M$, obie kule
+są odpowiednio $p^N\mathbb Z_p,p^M\mathbb Z_p$.
+Ich zbiór iloczynów jest dokładnie
+$p^{N+M}\mathbb Z_p$: każdą liczbę $p^{N+M}u$
+z $u\in\mathbb Z_p$ otrzymujemy jako
+$p^N\cdot(p^M u)$. W tym przypadku $L=N+M$
+i $xy\in p^{N+M}\mathbb Z_p$, więc teza zachodzi.
+
+Jeśli $v_p(x)\ge N$, ale $v_p(y)<M$, pierwsza kula
+jest $p^N\mathbb Z_p$, a $y\ne0$.
+Wtedy $N+v_p(y)<N+M\le M+v_p(x)$,
+zatem $L=N+v_p(y)$. Ustalając w drugiej kuli
+element $y$, jako iloczyny otrzymujemy dokładnie
+$p^N\mathbb Z_p\, y=p^{N+v_p(y)}\mathbb Z_p$:
+mianowicie $y=p^{v_p(y)}u$ dla jednostki $u$
+z twierdzenia~\ref{tcn:thm:qp-units}, a mnożenie
+przez jednostkę permutuje $\mathbb Z_p$ (odwrotność
+jest w tym pierścieniu).
+Ponieważ $xy\in p^{N+v_p(y)}\mathbb Z_p$,
+ten zbiór jest prawą stroną tezy. Jeśli natomiast
+$v_p(x)<N$, $v_p(y)\ge M$, to przez zamianę nazw
+$x,y$ oraz $N,M$ uzyskujemy identyczny argument:
+$L=M+v_p(x)$, ustalenie pierwszego argumentu $x$
+daje $xp^M\mathbb Z_p=p^{M+v_p(x)}\mathbb Z_p$
+i $xy$ należy do tego zbioru.
+
+W ostatnim przypadku $v_p(x)<N$ i $v_p(y)<M$
+oba środki są niezerowe, a $N+M$ jest większe od
+obu $N+v_p(y)$ i $M+v_p(x)$.
+Jeśli $L=N+v_p(y)$, ustalamy drugi argument na $y$
+i zmieniamy pierwszy w kuli. Otrzymujemy cały zbiór
+$xy+p^N\mathbb Z_p\,y=xy+p^L\mathbb Z_p$
+jak wyżej, z rozkładu $y$ na potęgę i jednostkę.
+Jeśli $L=M+v_p(x)$, ustalenie pierwszego argumentu
+na $x$ daje cały zbiór $xy+xp^M\mathbb Z_p
+=xy+p^L\mathbb Z_p$. Wszystkie przypadki zostały
+rozliczone, także gdy obie najmniejsze liczby są równe.
+\end{proof}
+
+\begin{wniosek}[Precyzja względna iloczynu]
+\label{tcn:cor:padic-relative-product}
+Jeśli $v_p(x)=m<N$ i $v_p(y)=n<M$, to iloczyn kul
+ma precyzję absolutną
+$m+n+\min\{N-m,M-n\}$ i precyzję względną
+$\min\{N-m,M-n\}$.
+\end{wniosek}
+\begin{proof}
+W tych warunkach minimum we wzorze
+\ref{tcn:thm:padic-mul-precision}
+to $\min\{N+n,M+m\}$, bo $N+M$ jest większe
+od obu liczb. Przenosząc $m+n$ poza minimum
+otrzymujemy wskazany wykładnik absolutny.
+Ponieważ oba argumenty są niezerowe i mają ustalone
+wartości $m,n$ w całych swoich kulach,
+iloczyn każdego ich wyboru ma wartość $m+n$.
+Odejmując ją od precyzji absolutnej otrzymujemy
+precyzję względną.
+\end{proof}
+
+\section{Odwracanie i dzielenie}
+
+\begin{twierdzenie}[Dokładna precyzja odwrotności]
+\label{tcn:thm:padic-inverse-precision}
+Niech $x\in\mathbb Q_p^\times$, $m=v_p(x)$
+i niech całkowite $N>m$. Wtedy kula
+$x+p^N\mathbb Z_p$ nie zawiera zera, a zbiór
+odwrotności jej elementów jest dokładnie
+\[
+ \{a^{-1}:a\in x+p^N\mathbb Z_p\}
+ =x^{-1}+p^{N-2m}\mathbb Z_p.
+\]
+Precyzja względna jest zachowana. Jeśli zamiast tego
+kula $x+p^N\mathbb Z_p$ zawiera zero, to zbiór
+odwrotności jej niezerowych elementów ma wartości
+nieograniczone z dołu i nie zawiera się w żadnej
+kuli precyzji o skończonym całkowitym wykładniku.
+\end{twierdzenie}
+\begin{proof}
+Jeśli $N>m$, dla $a$ w kuli mamy $v_p(a)=m$,
+więc $a\ne0$. Równość
+$a^{-1}-x^{-1}=(x-a)/(ax)$ daje
+\[
+ v_p(a^{-1}-x^{-1})=v_p(a-x)-2m\ge N-2m
+\]
+i obejmuje $a=x$ z nieskończoną wartością różnicy.
+Otrzymujemy inkluzję w prawą stronę.
+Niech teraz $b\in x^{-1}+p^{N-2m}\mathbb Z_p$.
+Ponieważ $N-2m>-m=v_p(x^{-1})$, mamy
+$v_p(b)=-m$ i $b\ne0$. Ponowne zastosowanie
+oszacowania odwrotności, tym razem z centrum $x^{-1}$
+i progiem $N-2m$, daje
+\[
+ v_p(b^{-1}-x)\ge(N-2m)-2(-m)=N.
+\]
+Stąd $b^{-1}\in x+p^N\mathbb Z_p$,
+a więc $b$ należy do zbioru odwrotności po lewej.
+Precyzja względna prawej strony to
+$(N-2m)-(-m)=N-m$, jak przed odwróceniem.
+
+Jeśli kula zawiera zero, jest równa
+$p^N\mathbb Z_p$. Dla każdego całkowitego
+$k\ge N$ zawiera $p^k\ne0$, którego odwrotność
+$p^{-k}$ ma wartość $-k$. Te wartości nie są
+ograniczone z dołu. Każda kula $y+p^L\mathbb Z_p$
+o skończonym $L\in\mathbb Z$ ma natomiast wszystkie
+wartości ograniczone z dołu przez
+$\min\{v_p(y),L\}\in\mathbb Z$, z nierówności
+dla sum. Wobec tego nie może zawierać wszystkich
+wspomnianych odwrotności.
+\end{proof}
+
+\begin{wniosek}[Dzielenie z certyfikowaną precyzją]
+\label{tcn:cor:padic-division-precision}
+Niech $x,y\in\mathbb Q_p^\times$ oraz
+$m=v_p(x)<N$, $n=v_p(y)<M$ dla całkowitych $N,M$.
+Wtedy zbiór wszystkich ilorazów argumentu z
+$x+p^N\mathbb Z_p$ przez argument z
+$y+p^M\mathbb Z_p$ jest równy
+\[
+ \frac{x}{y}+p^{,m-n+\min\{N-m,M-n\}}\mathbb Z_p.
+\]
+W szczególności precyzja względna ilorazu to minimum
+precyzji względnych jego argumentów.
+\end{wniosek}
+\begin{proof}
+Kula mianownika nie zawiera zera i na mocy twierdzenia
+\ref{tcn:thm:padic-inverse-precision} jej odwrotności
+tworzą kulę o środku $y^{-1}$, wartości środka $-n$
+i precyzji absolutnej $M-2n$. Warunek
+$M-2n>-n$ pozwala zastosować wniosek
+\ref{tcn:cor:padic-relative-product} do pierwszej kuli
+z parametrami $m,N$ i kuli odwrotności z parametrami
+$-n,M-2n$. Otrzymujemy środek $xy^{-1}$ i wykładnik
+$m-n+\min\{N-m,(M-2n)-(-n)\}$, co jest żądaną
+formułą. Ponieważ każda odwrotność w drugiej kuli
+pochodzi od rzeczywistego elementu pierwotnej kuli
+mianownika, wynik określa dokładnie zbiór ilorazów,
+nie tylko jego nadzbiór.
+\end{proof}
+
+\begin{przyklad}[Utrata i przesunięcie precyzji]
+\label{tcn:ex:padic-precision}
+Niech $p=3$. Dla kul przybliżeń $X=18+O(3^6)$ i
+$Y=2/3+O(3^3)$ wartości środków to odpowiednio
+$m=2$ i $n=-1$, więc obie precyzje względne wynoszą
+$4$ (odpowiednio $6-2$ i $3-(-1)$).
+Wniosek~\ref{tcn:cor:padic-division-precision}
+daje zbiór ilorazów
+$27+O(3^{2-(-1)+4})=27+O(3^7)$.
+Każdy element tej kuli ma wartość $3$, a precyzja
+względna pozostała równa $4$.
+
+Natomiast dla $X=3+O(3^3)$ i
+$Y=-3+3^4+O(3^3)$ oba środki mają wartość $1$.
+Zbiór sum to $3^4+O(3^3)=O(3^3)$, ponieważ
+$3^4\in 3^3\mathbb Z_3$. Nie można więc przyjąć,
+że wynik ma wartość $4$ tylko dlatego, że suma
+wybranych środków ma tę wartość.
+Możliwe są między innymi wynik zero (wybierając z $Y$ środek zmieniony
+o $-3^4$) i wynik $3^3$ (wybierając z $Y$ środek zmieniony o
+$3^3-3^4\in3^3\mathbb Z_3$).
+Wartość wyniku jest jedynie ograniczona z dołu przez $3$.
+\end{przyklad}
+
+\begin{twierdzenie}[Arytmetyczny algorytm odwrotności jednostki]
+\label{tcn:thm:padic-newton-inverse}
+Niech $u\in\mathbb Z_p^\times$, a $b_0\in\mathbb Z$
+będzie tak wybrane, że $u b_0\equiv1\pmod p$,
+to znaczy $1-u b_0\in p\mathbb Z_p$.
+Dla każdego całkowitego $j\ge0$ definiujemy
+\[
+ b_{j+1}=b_j(2-u b_j)\in\mathbb Z_p.
+\]
+Wtedy dla każdego $j\ge0$ zachodzi
+$v_p(1-u b_j)\ge 2^j$ i
+$v_p(u^{-1}-b_j)\ge 2^j$.
+Aby obliczyć odwrotność modulo $p^N$ dla
+całkowitego $N\ge1$, wystarczy znać reprezentant
+$A\in\{0,\ldots,p^N-1\}$ liczby $u$ modulo $p^N$,
+użyć tego samego algorytmu z $A$ zamiast $u$
+i wykonać co najwyżej tyle iteracji, ile potrzeba
+do uzyskania $2^j\ge N$. Wszystkie działania można
+wykonać jako arytmetykę reszt modulo $p^N$.
+\end{twierdzenie}
+\begin{proof}
+Ponieważ $u$ jest jednostką, $v_p(u)=0$,
+więc jego reszta modulo $p$ jest niezerowa.
+Istnieje zatem reprezentant całkowity $b_0$
+jej odwrotności w $\mathbb F_p$, która jest ciałem;
+spełnia on podaną kongruencję. Ustalamy
+$e_j=1-u b_j$. Z identyczności pierścieniowej
+\[
+ 1-u b_{j+1}=1-u b_j(2-u b_j)=(1-u b_j)^2
+\]
+dostajemy $e_{j+1}=e_j^2$.
+Z $v_p(e_0)\ge1$ wynika przez indukcję
+$v_p(e_j)\ge2^j$, także w przypadku $e_j=0$,
+gdy wszystkie dalsze błędy są zerowe.
+Ponieważ $u^{-1}-b_j=u^{-1}e_j$ oraz $v_p(u^{-1})=0$,
+otrzymujemy także drugie oszacowanie.
+Co więcej, gdy $e_0\ne0$, mamy dokładnie
+$v_p(e_j)=2^j v_p(e_0)$ dzięki multiplikatywności
+wartościowania. Pokazuje to podwajanie dokładności.
+
+Jeśli znamy tylko klasę $\pi_N(u)$, wybieramy jej
+kanoniczny reprezentant $A$. Ponieważ $N\ge1$ i $u$
+jest jednostką, $p\nmid A$ (redukcja klasy modulo $p$
+jest niezerowa). Zatem $A$ także jest jednostką
+w $\mathbb Z_p$ i ma tę samą odwrotność modulo $p$
+co $u$. Stosujemy dowiedziony algorytm do $A$
+z tym samym $b_0$, otrzymując liczby całkowite
+$\widetilde b_j$ z $v_p(A^{-1}-\widetilde b_j)\ge2^j$.
+Z formuły na różnicę odwrotności wynika
+\[
+ v_p(A^{-1}-u^{-1})
+ =v_p(u-A)-v_p(A)-v_p(u)=v_p(u-A)\ge N.
+\]
+Po wybraniu $j$ z $2^j\ge N$ nierówność
+ultrametryczna daje
+$v_p(u^{-1}-\widetilde b_j)\ge N$.
+Zatem $\pi_N(\widetilde b_j)=\pi_N(u^{-1})$.
+Każdy krok rekurencji jest wielomianem
+z całkowitymi współczynnikami w $A,\widetilde b_j$,
+więc homomorfizm redukcji $\pi_N$ zachowuje go.
+Redukując po każdym kroku do klasy modulo $p^N$,
+nie zmieniamy klasy wyniku. Dlatego nie trzeba
+przechowywać dokładnych, potencjalnie dużych
+liczb całkowitych z algorytmu.
+\end{proof}
+
+\begin{przyklad}[Odwracanie modulo kolejnych potęg]
+\label{tcn:ex:padic-inversion}
+Dla $p=3$ chcemy obliczyć $2^{-1}$ modulo $3^4=81$.
+Zaczynamy od $b_0=2$, gdyż $2\cdot2=4\equiv1\pmod3$.
+Następnie
+\[
+ b_1=2(2-2\cdot2)=-4,\qquad
+ b_2=-4(2-2(-4))=-40.
+\]
+Błędy wynoszą kolejno $1-2\cdot2=-3$,
+$1-2(-4)=9$, $1-2(-40)=81$.
+Zatem $b_2$ jest zgodne z $2^{-1}$ modulo $81$.
+Kanoniczny reprezentant to $41$, bo
+$-40+81=41$, a $2\cdot41=82\equiv1\pmod{81}$.
+Rozwinięcie pierwszych czterech cyfr $2^{-1}$ w
+$\mathbb Z_3$ to $41=2+1\cdot3+1\cdot3^2+1\cdot3^3$.
+Algorytm pozwala odwracać także dowolne niezerowe
+$x\in\mathbb Q_p$: z jednoznacznego rozkładu $x=p^m u$
+z $u\in\mathbb Z_p^\times$ wynika $x^{-1}=p^{-m}u^{-1}$,
+więc wystarczy przesunąć wykładniki rozwinięcia
+odwrotności jednostki.
+\end{przyklad}
