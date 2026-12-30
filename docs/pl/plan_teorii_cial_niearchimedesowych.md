@@ -72,3 +72,5 @@ Stan: 0/42 lokalnie odebranych. Przydział TCN-01, niezależny od innych aktywny
 TCN-01 lokalnie odebrany: blob e95419bd719044a6a729403004588de08ae380ff, 12 jednostek, 7 dowodów, 3 przykłady, 13/13 odsyłaczy, 5 zależności, 492 094 regresje, 6 stron diagnostycznych; M1/M2, DG-01/E3 oraz S3/R3 lokalnie rozliczone w audits/nonarchimedean_fields/2026-12-29-TCN-01-audyt.md. 1/42. Następny właścicielski przydział: TCN-02.
 
 TCN-02 lokalnie odebrany: blob cfe5920e2ea3f5f4b2e78acb5129a6b487b9e590, 11 jednostek, 7 dowodów, 2 przykłady, 20/20 odsyłaczy, 3 zależności, 270 412 regresji, 6 stron nowego materiału w składzie diagnostycznym; M1/M2 i DG-01/E3/S3/R3 lokalnie rozliczone w audits/nonarchimedean_fields/2026-12-29-TCN-02-audyt.md. 2/42. Następny TCN-03.
+
+TCN-03 lokalnie odebrany: blob 96c9ba593bac719a33bba1161d2564277520ebb5, 11 jednostek, 7 dowodów, 2 przykłady, 15/15 odsyłaczy, 5 zależności, 74274 regresji, 6 stron nowego materiału w składzie diagnostycznym; M1/M2 i DG-01/E3/S3/R3 rozliczone w audits/nonarchimedean_fields/2026-12-30-TCN-03-audyt.md. 3/42. Następny TCN-04.
