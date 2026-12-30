@@ -108,3 +108,5 @@ TCN-18 lokalnie odebrany: blob 42beced78efc402829e5df40b134914dac7e6646, 9 jedno
 TCN-19 lokalnie odebrany: blob 4d75d98367fb48dc70504c1d4af0431105d7b65d, 12 jednostek, 9 dowodów, 1 przykład, 26/26 odsyłaczy, 7 zależności, 10100 regresji, 6 stron nowego materiału w składzie diagnostycznym; M1/M2 i DG-01/E3/S3/R3 rozliczone w audits/nonarchimedean_fields/2026-12-30-TCN-19-audyt.md. 19/42. Następny TCN-20.
 
 TCN-20 lokalnie odebrany: blob b7ad91b4a2e3fae4f38dec3129897bdac802861d, 11 jednostek, 5 dowodów, 3 przykłady, 21/21 odsyłaczy, 6 zależności, 15247 regresji, 5 stron nowego materiału w składzie diagnostycznym; M1/M2 i DG-01/E3/S3/R3 rozliczone w audits/nonarchimedean_fields/2026-12-30-TCN-20-audyt.md. 20/42. Następny TCN-21.
+
+TCN-21 lokalnie odebrany: blob 51cc738395c653c22c3ce4ac9d677ba1dd783d60, 16 jednostek, 11 dowodów, 2 przykłady, 24/24 odsyłaczy, 2 zależności, 70102 regresje, 8 stron nowego materiału w składzie diagnostycznym; M1/M2 i DG-01/E3/S3/R3 rozliczone w audits/nonarchimedean_fields/2026-12-30-TCN-21-audyt.md. 21/42. Następny TCN-22.
