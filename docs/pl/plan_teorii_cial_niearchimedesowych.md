@@ -124,3 +124,5 @@ TCN-26 lokalnie odebrany: blob b0fe10cef3fbe901a333b86082483dcfbe37883b, 21 jedn
 TCN-27 lokalnie odebrany: blob b61433edaf8ec330f22af0de7aa056aa9abc245c, 16 jednostek, 11 dowodów, 1 przykład, 3 jawne wyniki zewnętrzne, 44/44 odsyłaczy, 6 zależności, 33717 regresji, 9 stron nowego materiału w składzie diagnostycznym; M1/M2 i DG-01/E3/S3/R3 rozliczone w audits/nonarchimedean_fields/2026-12-30-TCN-27-audyt.md. 27/42. Następny TCN-28.
 
 TCN-28 lokalnie odebrany: blob a811a776a7365a95f83cad2d5dac9b56b890989a, 17 jednostek, 12 dowodów, 3 przykłady, 43/43 odsyłaczy, 9 zależności, 16336 regresji, 12 stron nowego materiału; M1/M2 i DG-01/E3/S3/R3 w audits/nonarchimedean_fields/2026-12-30-TCN-28-audyt.md. Pełne własne dowody jawnej wzajemności, twierdzenia o istnieniu i Hassego–Arfa, domykające wcześniejsze odwołania z TCN24/27. 28/42. Następny TCN-29.
+
+TCN-29 lokalnie odebrany: blob 248c4800948db6a7ab7e34d4e2ced7925df2b8c6, 16 jednostek, 10 dowodów, 3 przykłady, 35/35 odsyłaczy, 5 zależności, 543392 regresje, 7 stron nowego materiału; M1/M2 i DG-01/E3/S3/R3 w audits/nonarchimedean_fields/2026-12-30-TCN-29-audyt.md. 29/42. Następny TCN-30.
