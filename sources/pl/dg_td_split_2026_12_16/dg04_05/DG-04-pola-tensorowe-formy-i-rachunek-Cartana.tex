@@ -1,0 +1,1678 @@
+\chapter{Pola tensorowe, formy różniczkowe i rachunek Cartana}
+\label{ch:dg-tensory-formy}
+
+\providecommand{\atlasref}[2]{#2}
+
+\index{tensor}
+\index{forma rozniczkowa@Forma różniczkowa}
+
+Wykorzystujemy teorię iloczynu tensorowego i algebry
+zewnętrznej przestrzeni wektorowych z
+\atlasref{LA-10::def:lin10-tensorowy}{LA-10}
+oraz \atlasref{LA-11::def:lin11-zewnetrzna}{LA-11}.
+Rozpatrujemy te konstrukcje nad \(\R\) w przestrzeniach
+stycznych i kostycznych, a następnie ich gładkie przekroje.
+Przechodzimy od pól tensorowych do form różniczkowych;
+do rachunku tych form nie potrzeba metryki ani koneksji.
+
+\section{Tensory w punkcie rozmaitości}
+\label{sec:tensory-rozmaitosc}
+
+Dla skończenie wymiarowej rzeczywistej przestrzeni liniowej
+$V$ i liczb całkowitych $r,s\geq0$ przyjmujemy konwencję
+\begin{equation}\label{eq:typ-tensora}
+ T^r_s(V):=V^{\otimes r}\otimes(V^*)^{\otimes s}.
+\end{equation}
+Tensory typu $(r,s)$ mają $r$ czynników wektorowych i $s$
+kowektorowych; powiązane z nimi funkcje wieloliniowe
+przyjmują $r$ kowektorów i $s$ wektorów. Na tensorze prostym
+dla $r+s>0$ wyznacza je wzór
+\[
+ (v_1\otimes\cdots\otimes v_r\otimes
+ \alpha_1\otimes\cdots\otimes\alpha_s)
+ (\xi_1,\ldots,\xi_r;w_1,\ldots,w_s)
+ =\prod_{a=1}^r\xi_a(v_a)\prod_{b=1}^s\alpha_b(w_b),
+\]
+gdzie $v_a,w_b\in V$ oraz $\xi_a,\alpha_b\in V^*$.
+Puste iloczyny mają wartość $1$, a $T^0_0(V)=\R$.
+Korzystamy z baz iloczynów tensorowych i własności
+uniwersalnej (\atlasref{LA-10::thm:lin10-baza}{LA-10: baza iloczynu tensorowego},
+\atlasref{LA-10::thm:lin10-wielokrotny}{LA-10: iloczyn wielu czynników}).
+W szczególności $T^1_1(V)\cong\operatorname{End}(V)$
+przez przyporządkowanie
+\begin{equation}\label{eq:endo-tensor}
+ v\otimes\alpha\longmapsto
+ \bigl(w\longmapsto\alpha(w)v\bigr)
+\end{equation}
+(\atlasref{LA-10::thm:lin10-hom-rzad}{LA-10: naturalny izomorfizm w skończonym wymiarze}).
+Przypominamy także konwencję kontrakcji
+(\atlasref{LA-10::thm:lin10-kontrakcja}{LA-10: kontrakcja}):
+dla $r,s\geq1$ i $1\leq a\leq r$, $1\leq b\leq s$
+operator $C_{a,b}\colon T^r_s(V)\to T^{r-1}_{s-1}(V)$
+na tensorze prostym mnoży przez $\alpha_b(v_a)$,
+usuwa czynniki $v_a$ i $\alpha_b$, a pozostałe zachowuje
+w pierwotnej kolejności; przedłuża się liniowo.
+
+Dla gładkiej rozmaitości $M$ i $p\in M$ bierzemy teraz
+$V=T_pM$ jako rzeczywistą przestrzeń liniową, a
+$V^*=T_p^*M$ z Sekcji~\ref{sec:przestrzen-styczna}
+i~\ref{sec:przestrzen-kostyczna}. Tensor typu $(r,s)$
+\emph{w punkcie} $p$ jest elementem $T^r_s(T_pM)$;
+to pojedynczy obiekt w jednym włóknie.
+
+\begin{stwierdzenie}[Iloczyn tensorowy wiązek]
+\label{prop:tensor-wiazek}
+Niech $E,F\to M$ będą wiązkami wektorowymi rzędów
+odpowiednio $a,b$. Przestrzenie $(E\otimes F)_p:=E_p\otimes F_p$
+tworzą wiązkę wektorową rzędu $ab$ nad $M$. Jeśli
+$g_{ji}$ i $h_{ji}$ są macierzami przejścia wiązek
+$E$ i $F$, to macierzami przejścia $E\otimes F$
+są $g_{ji}\otimes h_{ji}$.
+\end{stwierdzenie}
+
+\begin{proof}
+Na obszarze, gdzie $E$ i $F$ mają bazy lokalne
+$e_1,\ldots,e_a$ oraz $f_1,\ldots,f_b$, ich $ab$
+iloczynów $e_u\otimes f_v$ stanowi bazę każdego włókna
+$E_p\otimes F_p$ na mocy twierdzenia o bazie iloczynu
+tensorowego. Oznaczmy przez $v_i\in\R^a$ i $w_i\in\R^b$
+współrzędne wektorów $v\in E_p$, $w\in F_p$ w lokalnych
+trywializacjach o numerze $i$. Przy konwencji przejścia
+$v_j=g_{ji}(p)v_i$ i $w_j=h_{ji}(p)w_i$ dostajemy
+\[
+ (v\otimes w)_j=(g_{ji}(p)\otimes h_{ji}(p))(v\otimes w)_i.
+\]
+Tensory proste rozpinają włókno, więc ta sama macierz działa
+na wszystkie jego elementy; jej współczynniki są iloczynami
+gładkich funkcji. Na przecięciu
+trzech obszarów własność złożenia z
+\atlasref{LA-10::thm:lin10-odwzorowania}{twierdzenia LA-10 o iloczynie tensorowym odwzorowań} daje
+\[
+ (g_{kj}\otimes h_{kj})(g_{ji}\otimes h_{ji})
+   =(g_{kj}g_{ji})\otimes(h_{kj}h_{ji})
+   =g_{ki}\otimes h_{ki}.
+\]
+Jest to warunek sklejania; macierze są odwracalne,
+bo ich odwrotnościami są $g_{ji}^{-1}\otimes h_{ji}^{-1}$.
+Konstrukcja wiązki z takich danych, podana w
+Sekcji~\ref{sec:wiazki-wektorowe}, kończy dowód.
+\end{proof}
+
+\begin{definicja}[Pole tensorowe]
+\index{pole tensorowe@Pole tensorowe}
+\label{def:pole-tensorowe}
+\emph{Pole tensorowe} typu $(r,s)$ przypisuje każdemu
+$p\in M$ tensor $T_p\in T^r_s(T_pM)$ w sposób gładki.
+Dokładnie: jest gładkim przekrojem wiązki
+\begin{equation}\label{eq:wiazka-tensorowa}
+ T^r_s M:=(TM)^{\otimes r}\otimes(T^*M)^{\otimes s}
+ \longrightarrow M.
+\end{equation}
+Przy wykładniku $0$ rozumiemy czynnik jako wiązkę
+trywialną $M\times\R$.
+Jeśli $\dim M=n$, jej rząd wynosi $n^{r+s}$, przy umowie,
+że pusta potęga tensorowa ma rząd $1$. Przekrój wybiera
+jeden tensor z każdego włókna, a gładkość określa, jak
+ten wybór zmienia się przy przesuwaniu punktu $p$.
+\end{definicja}
+
+W lokalnej mapie $x^1,\ldots,x^n$ bazami włókien są
+$\partial_i:=\partial/\partial x^i$ oraz dualne
+$\dd x^j$, określone przez $\dd x^j(\partial_i)=\delta_i^j$.
+Pole ma zatem postać
+\begin{equation}\label{eq:pole-tensorowe-lokalnie}
+ T=\sum_{\substack{i_1,\ldots,i_r\\j_1,\ldots,j_s}}
+ T^{i_1\cdots i_r}{}_{j_1\cdots j_s}(x)
+ \partial_{i_1}\otimes\cdots\otimes\partial_{i_r}
+ \otimes\dd x^{j_1}\otimes\cdots\otimes\dd x^{j_s}.
+\end{equation}
+Warunek gładkości oznacza dokładnie, że wszystkie funkcje
+$T^{i_1\cdots i_r}{}_{j_1\cdots j_s}(x)$ są gładkie.
+W innej mapie bazowe wektory i kowektory się zmieniają;
+przepisanie tej samej wartości $T_p$ w nowych bazach
+narzuca współczynnikom prawa transformacji, które teraz rozpiszemy.
+Niech $x$ i $y$ będą dwiema mapami wokół $p$, a
+\[
+ A^a{}_i(p)=\frac{\partial y^a}{\partial x^i}(p),\qquad
+ B^j{}_b(p)=\frac{\partial x^j}{\partial y^b}(p),\qquad B(p)=A(p)^{-1}.
+\]
+Reguła łańcucha i dualność dają
+\[
+ \partial_{x^i}=\sum_a A^a{}_i\partial_{y^a},\qquad
+ \dd x^j=\sum_b B^j{}_b\dd y^b.
+\]
+Podstawiając te równości w każdy czynnik
+\eqref{eq:pole-tensorowe-lokalnie}, otrzymujemy
+\begin{equation}\label{eq:tensor-zmiana-wspolrzednych}
+ (T_y)^{a_1\cdots a_r}{}_{b_1\cdots b_s}
+ =\sum_{I,J}
+ \left(\prod_{\mu=1}^r A^{a_\mu}{}_{i_\mu}\right)
+ \left(\prod_{\nu=1}^s B^{j_\nu}{}_{b_\nu}\right)
+ (T_x)^{i_1\cdots i_r}{}_{j_1\cdots j_s}.
+\end{equation}
+Wszystkie wartości odnoszą się do tego samego punktu $p$;
+zmienia się jedynie jego opis i baza. Każdy górny indeks wnosi
+macierz Jacobiego $A$, a każdy dolny jej odwrotność $B$.
+Odwracając zamianę map, odzyskujemy stare współczynniki.
+Ponieważ $A(p),B(p)$ zależą gładko od $p$ na przecięciu
+dziedzin map, gładkość współczynników w jednej
+mapie pociąga ją w każdej innej.
+
+Wiązka~\eqref{eq:wiazka-tensorowa} powstaje
+przez wielokrotne zastosowanie
+Stwierdzenia~\ref{prop:tensor-wiazek} do $TM$ i $T^*M$.
+
+Typ $(0,0)$ to zwykła funkcja gładka, typ $(1,0)$ to
+pole wektorowe z Rozdziału~\ref{ch:pola}, a typ $(0,2)$
+to gładko zmieniająca się rodzina form dwuliniowych
+na przestrzeniach stycznych. Iloczyn tensorowy i kontrakcja
+działają \emph{punkt po punkcie}. Pozostawiają pola gładkie,
+bo w mapach ich współczynniki są sumami iloczynów
+gładkich funkcji współczynnikowych.
+
+\begin{przyklad}[Tensor identycznościowy]
+Operator $\id_{T_pM}$ z~\eqref{eq:endo-tensor} odpowiada
+w dowolnej bazie $e_i$ tensorowi
+\[
+ \mathsf I_p=\sum_i e_i\otimes e^i\in T^1_1(T_pM).
+\]
+Jego zapis w mapie to $\sum_i\partial_i\otimes\dd x^i$.
+Nie zależy od mapy: po przyłożeniu do dowolnego $v$
+odzyskujemy $\sum_i e^i(v)e_i=v$, a izomorfizm
+$T^1_1(T_pM)\cong\operatorname{End}(T_pM)$ jest
+iniektywny. Tensor $\mathsf I$ jest zatem globalnym
+gładkim polem tensorowym, mimo że zapisaliśmy go lokalnie.
+\end{przyklad}
+
+\begin{przyklad}[Tensor jako iloczyn skalarny]
+Na $\R^2$ pole
+$g=\dd x\otimes\dd x+\dd y\otimes\dd y$
+przypisuje każdemu punktowi ten sam iloczyn skalarny.
+Dla $u=a\partial_x+b\partial_y$ i
+$v=c\partial_x+d\partial_y$ mamy
+$g(u,v)=ac+bd$. Oznacza to, że tensor typu $(0,2)$
+można czytać jako przepis przyjmujący \emph{dwa}
+wektory styczne w jednym punkcie i zwracający liczbę.
+Sama lista jego współczynników zmieni się przy zamianie
+współrzędnych, ale wartość $g(u,v)$ pozostanie ta sama.
+Na jednowymiarowym przykładzie widać konkretny czynnik:
+dla $x>0$ i $y=x^2$ tensor $g_1=\dd x\otimes\dd x$ ma zapis
+$\frac1{4y}\dd y\otimes\dd y$, bo
+$\dd x=\frac1{2\sqrt y}\dd y$. Zmiana współrzędnych nie
+pozwala więc po prostu zastąpić symbolu $x$ symbolem $y$
+przy pozostawieniu tych samych współczynników.
+Jeśli $u=\partial_x$ w punkcie $x=a>0$, to
+$u=2a\partial_y$ i w obu mapach otrzymujemy tę samą
+wartość: $g_1(u,u)=1=(4a^2)^{-1}(2a)^2$.
+W tym przykładzie dla tensora identycznościowego typu $(1,1)$
+czynniki Jacobiego się znoszą:
+$\partial_x\otimes\dd x
+ =(2x\partial_y)\otimes((2x)^{-1}\dd y)
+ =\partial_y\otimes\dd y$.
+\end{przyklad}
+
+\begin{przyklad}[Metryka euklidesowa we współrzędnych biegunowych]
+Na $\R^2\setminus\{0\}$, lokalnie przy
+$x=r\cos\theta$, $y=r\sin\theta$, mamy
+\[
+ \dd x=\cos\theta\,\dd r-r\sin\theta\,\dd\theta,
+ \qquad
+ \dd y=\sin\theta\,\dd r+r\cos\theta\,\dd\theta.
+\]
+Po podstawieniu do $g=\dd x\otimes\dd x+
+\dd y\otimes\dd y$ zbieramy współczynniki.
+Przy $\dd r\otimes\dd r$ mamy
+$\cos^2\theta+\sin^2\theta=1$,
+a przy $\dd\theta\otimes\dd\theta$
+$r^2\sin^2\theta+r^2\cos^2\theta=r^2$.
+Przy każdym z dwóch mieszanych tensorów
+$\dd r\otimes\dd\theta$ i $\dd\theta\otimes\dd r$
+współczynnik wynosi
+$-r\cos\theta\sin\theta+r\sin\theta\cos\theta=0$.
+Zatem
+\[
+ g=\dd r\otimes\dd r+r^2\dd\theta\otimes\dd\theta.
+\]
+Istotnie $\partial_r=(\cos\theta,\sin\theta)$ ma
+długość $1$, natomiast
+$\partial_\theta=(-r\sin\theta,r\cos\theta)$ ma
+długość $r$. Zmiana kąta o małą wartość $\delta\theta$
+przemieszcza punkt o długość w przybliżeniu $r|\delta\theta|$.
+Ilustruje to Rysunek~\ref{fig:tensor-biegunowe}.
+\end{przyklad}
+
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}[>=Latex,scale=1.0]
+ \coordinate (O) at (0,0);
+ \coordinate (P) at ({2.3*cos(30)},{2.3*sin(30)});
+ \draw[->,gray!65] (-0.2,0)--(3.4,0) node[right] {$x$};
+ \draw[->,gray!65] (0,-0.2)--(0,3.45) node[above] {$y$};
+ \draw[gray!65] (2.3,0) arc[start angle=0,end angle=70,radius=2.3];
+ \draw[gray!65] (0.62,0) arc[start angle=0,end angle=30,radius=0.62];
+ \draw[->,thick,manifoldblue] (O)--(P)
+    node[pos=0.57,below] {$r$};
+ \fill[manifoldblue] (P) circle (1.5pt) node[below right] {$p$};
+ \draw[->,very thick,manifoldred] (P)--++({cos(30)},{sin(30)})
+    node[right] {$\partial_r$, długość $1$};
+ \draw[->,very thick,manifoldgreen] (P)--++({-2.3*sin(30)},{2.3*cos(30)})
+    node[above] {$\partial_\theta$, długość $r$};
+ \node at (0.87,0.31) {$\theta$};
+\end{tikzpicture}
+\caption{Współrzędne biegunowe: wektor $\partial_r$ jest radialny,
+a $\partial_\theta$ styczny do okręgu o promieniu $r$.
+Współczynnik $r^2$ w metryce jest kwadratem długości drugiego wektora.}
+\label{fig:tensor-biegunowe}
+\end{figure}
+
+Podobnie $\Lambda^k(T_pM)$ ma wymiar $\binom nk$.
+W przypadku różniczki $\dd F_p\colon T_pM\to T_{F(p)}N$
+między rozmaitościami tego samego wymiaru,
+$\Lambda^n(\dd F_p)$ działa między ich jednowymiarowymi
+potęgami zewnętrznymi. Jest niezerowe dokładnie wtedy,
+gdy $\dd F_p$ jest izomorfizmem: wynika to z dowodu
+\atlasref{LA-11::thm:lin11-minory}{twierdzenia LA-11 o minorach}, zastosowanego
+do najwyższych potęg zewnętrznych w wybranych bazach (dla $n=0$
+obie potęgi stopnia zero są równe $\R$, a odwzorowanie jest identycznością). W mapach odpowiada temu
+warunek niezerowego wyznacznika macierzy Jacobiego.
+W odróżnieniu od endomorfizmu jednej przestrzeni, dla odwzorowania
+$T_pM\to T_{F(p)}N$ nie otrzymujemy jednak kanonicznego skalara
+„wyznacznik” bez wyboru baz lub elementów objętości w obu włóknach.
+Kanoniczne jest odwzorowanie $\Lambda^n(\dd F_p)$ między
+dwiema prostymi; jego macierz liczbową określają wybrane mapy.
+
+\begin{uwaga}[Cztery sposoby widzenia tej samej konstrukcji]
+Iloczyn tensorowy powstaje z dwuliniowości
+(\atlasref{LA-10::def:lin10-tensorowy}{LA-10: definicja iloczynu tensorowego});
+algebra tensorowa gromadzi wszystkie stopnie i mnoży przez konkatenację
+(\atlasref{LA-11::def:lin11-tensorowa}{LA-11: algebra tensorowa}).
+Znormalizowany symetryzator wybiera część niezmienniczą względem
+permutacji, zaś znormalizowany antysymetryzator część zmieniającą znak.
+Algebra zewnętrzna jest ilorazem, w którym kwadrat każdego
+wektora znika (\atlasref{LA-11::def:lin11-zewnetrzna}{LA-11: algebra zewnętrzna}).
+\atlasref{LA-11::prop:lin11-projekcje-ilorazy}{LA-11: izomorfizmy ilorazów z obrazami rzutowań}
+mówi dokładnie, jak przejść od tego ilorazu do tensorów antysymetrycznych
+nad $\R$. Dla $k\geq1$ oznaczamy przez $j_k$ odwrotność tego
+izomorfizmu dla potęgi zewnętrznej $\Lambda^k(V^*)$, a przez
+$\mathcal E_k$ utożsamienie form przez wyznacznik
+(\atlasref{LA-11::thm:lin11-formy-alt}{LA-11: formy naprzemienne}).
+Dla kowektorów, po odczytaniu tensorów jako funkcji wieloliniowych,
+zachodzi $\mathcal E_k=k!\,j_k$: wzór wyznacznika zawiera tę samą
+sumę ze znakami co znormalizowana antysymetryzacja, ale bez czynnika $1/k!$.
+W rachunku form poniżej używamy normalizacji $\mathcal E_k$.
+\end{uwaga}
+
+\section{Różniczkowanie pól tensorowych: pochodna Liego}
+\label{sec:lie-tensory}
+
+Pole tensorowe ma wartości w różnych przestrzeniach nad
+różnymi punktami. Dlatego wyrażenie ,,odejmij $T_q-T_p$''
+nie ma sensu, dopóki nie wskażemy sposobu przeniesienia
+obu tensorów do jednego włókna. W Sekcji~\ref{sec:liego}
+przepływ pola $X$ zrobił to dla pól wektorowych;
+ta sama konstrukcja działa na każdym typie tensora.
+
+Samo różniczkowanie współczynników w mapie nie rozwiązuje
+problemu: ich pochodne zmieniają się przy zmianie współrzędnych.
+Na przykład na $(0,\infty)$ wektor $Y=\partial_x$ ma w
+mapie $x$ stały współczynnik $Y^x=1$, więc
+$\partial_xY^x=0$. Po podstawieniu $y=x^2$ mamy
+$Y=2\sqrt y\,\partial_y$ i
+$\partial_yY^y=1/\sqrt y\ne0$.
+Różnica pochodzi od zmiany samej bazy $\partial_y$.
+Pochodna Liego uwzględnia również tę zmianę.
+
+\begin{definicja}[Cofnięcie pola tensorowego]
+\index{cofniecie pola tensorowego@Cofnięcie pola tensorowego}
+\label{def:cofniecie-tensora}
+Niech $F\colon U\to V$ będzie dyfeomorfizmem między
+otwartymi podzbiorami $M$. Dla pola wektorowego $Y$ i
+pola kowektorowego $\alpha$ na $V$ definiujemy w $p\in U$
+\begin{align*}
+ (F^*Y)_p&:=(\dd F_p)^{-1}Y_{F(p)}\in T_pM,\\
+ (F^*\alpha)_p(v)&:=\alpha_{F(p)}(\dd F_pv),
+ \qquad v\in T_pM.
+\end{align*}
+Dla funkcji kładziemy $F^*f=f\circ F$.
+Na tensorach prostych cofamy każdy czynnik osobno,
+np.\ $F^*(Y\otimes\alpha)=F^*Y\otimes F^*\alpha$,
+i przedłużamy liniowo na sumy w każdym włóknie. Do gładkości
+wystarczy lokalne rozwinięcie w bazie tensorowej; nie zakładamy
+istnienia jednej globalnej bazy ani globalnego rozkładu na tensory proste.
+Dostajemy pole
+tego samego typu na $U$. W szczególności
+$F^*(fT)=(f\circ F)F^*T$, a nie $fF^*T$.
+Współczynniki są gładkie: różniczka i jej macierz odwrotna
+zależą gładko od punktu, a działania tensorowe są wieloliniowe.
+\end{definicja}
+
+Przy cofaniu wektora używamy odwrotnej różniczki,
+a przy cofaniu kowektora różniczki bez odwracania:
+obie wartości muszą ostatecznie należeć do włókna nad $p$.
+Wzór dla tensorów prostych jest dobrze określony na
+iloczynach tensorowych, ponieważ każda z operacji na
+czynnikach jest liniowa. W szczególności cofnięcie zachowuje
+iloczyn tensorowy i kontrakcję. To drugie można sprawdzić
+na jednej parze:
+\[
+ (F^*\alpha)_p\bigl((F^*Y)_p\bigr)
+ =\alpha_{F(p)}\bigl(\dd F_p(\dd F_p)^{-1}Y_{F(p)}\bigr)
+ =\alpha_{F(p)}(Y_{F(p)}).
+\]
+Obie strony są cofnięciem funkcji $p\mapsto\alpha_p(Y_p)$;
+z liniowości wynikają analogiczne równości dla innych tensorów.
+
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}[>=Latex]
+ \node (Tp) at (0,2) {$T_pM$};
+ \node (Tq) at (5.2,2) {$T_{\Phi_t(p)}M$};
+ \node (Tps) at (0,0.75) {$T_p^*M$};
+ \node (Tqs) at (5.2,0.75) {$T_{\Phi_t(p)}^*M$};
+ \draw[->,thick,manifoldred] (Tq) --
+    node[above] {$(\dd\Phi_t|_p)^{-1}$} (Tp);
+ \draw[->,thick,manifoldblue] (Tqs) --
+    node[above] {$(\dd\Phi_t|_p)^*$} (Tps);
+ \node at (0,-0.15) {$p$};
+ \node at (5.2,-0.15) {$\Phi_t(p)$};
+ \draw[->,gray!65] (0.65,-0.15) --
+    node[below] {$\Phi_t$} (4.45,-0.15);
+\end{tikzpicture}
+\caption{Cofnięcie przez przepływ przenosi wektor i kowektor
+z włókien nad $\Phi_t(p)$ do włókien nad $p$.
+Wektor przenosi odwrotna różniczka, a kowektor różniczka dualna.}
+\label{fig:lie-tensor-transport}
+\end{figure}
+
+\begin{definicja}[Pochodna Liego dowolnego pola tensorowego]
+\index{pochodna liego dowolnego pola tensorowego@Pochodna Liego dowolnego pola tensorowego}
+\label{def:lie-tensor}
+Niech $\Phi_t=\Phi_t^X$ oznacza lokalny przepływ gładkiego
+pola $X$ na $M$ (przy brzegu zakładamy styczność $X$ do brzegu,
+jak w Twierdzeniu~\ref{thm:przeplyw}).
+Dla pola tensorowego $T$ dowolnego typu kładziemy
+\begin{equation}\label{eq:lie-tensor-def}
+ (\Lie_XT)_p
+ :=\left.\frac{\dd}{\dd t}\right|_{t=0}
+ (\Phi_t^*T)_p.
+\end{equation}
+W otoczeniu każdego $p$ przepływ jest określony dla $t$
+z pewnego przedziału wokół zera; dla takiego $t$
+$\Phi_t$ jest dyfeomorfizmem między odpowiednimi otwartymi
+podzbiorami $M$. Transport obrazuje
+Rysunek~\ref{fig:lie-tensor-transport}.
+Każdy tensor $(\Phi_t^*T)_p$ należy do tej samej
+przestrzeni $T^r_s(T_pM)$, zatem pochodna jest
+zwykłą pochodną krzywej w przestrzeni liniowej. Jest to gładkie
+pole tensorowe: w każdej mapie współczynniki cofnięcia są gładkie
+łącznie w $(t,p)$, więc ich pochodne po $t$ w zerze są gładkie w $p$.
+\end{definicja}
+
+W stopniu $(0,0)$ wzór~\eqref{eq:lie-tensor-def} daje
+$\Lie_Xf=X(f)$, ponieważ $\Phi_t^*f=f\circ\Phi_t$.
+Dla typu $(1,0)$ odzyskujemy dokładnie
+$\Lie_XY=[X,Y]$ z Twierdzenia~\ref{thm:lie-nawias}.
+Dowód tamtego twierdzenia wyjaśnia szczegółowo znak:
+przenosimy $Y_{\Phi_t(p)}$ z powrotem różniczką
+przepływu $\Phi_{-t}$.
+
+\begin{twierdzenie}[Reguła Leibniza i zgodność z kontrakcją]
+\label{thm:lie-tensor-reguly}
+Dla pól tensorowych $S,T$, funkcji $f$, pola wektorowego
+$Y$ i pola kowektorowego $\alpha$ mamy
+\begin{align}
+ \Lie_X(S\otimes T)
+ &= (\Lie_XS)\otimes T+S\otimes(\Lie_XT),
+ \label{eq:lie-tensor-leibniz}\\
+ \Lie_X(fT)&=X(f)T+f\Lie_XT,
+ \label{eq:lie-tensor-funkcja}\\
+ (\Lie_X\alpha)(Y)
+ &=X\bigl(\alpha(Y)\bigr)-\alpha([X,Y]),
+ \label{eq:lie-kowektor}\\
+ \Lie_X(C(S))&=C(\Lie_XS),
+ \label{eq:lie-kontrakcja}
+\end{align}
+gdzie w ostatnim wzorze $C$ jest dowolną kontrakcją
+jednego indeksu wektorowego z jednym kowektorowym.
+\end{twierdzenie}
+\begin{proof}
+Ustalmy punkt $p$. Cofnięcie zachowuje iloczyn tensorowy:
+$\Phi_t^*(S\otimes T)=\Phi_t^*S\otimes\Phi_t^*T$.
+Obie krzywe tensorów po prawej stronie leżą w stałych
+przestrzeniach nad $p$; różniczkując ich iloczyn
+dwuliniowy w $t=0$ dostajemy
+\eqref{eq:lie-tensor-leibniz}. Traktując $f$ jako tensor
+typu $(0,0)$, otrzymujemy
+\eqref{eq:lie-tensor-funkcja} z $\Lie_Xf=X(f)$.
+
+Dla kowektora i wektora równanie o zachowaniu ewaluacji,
+wykazane tuż przed definicją, przyjmuje postać
+\[
+ \Phi_t^*\bigl(\alpha(Y)\bigr)
+ =(\Phi_t^*\alpha)(\Phi_t^*Y).
+\]
+Lewa strona po zróżniczkowaniu w zerze wynosi
+$X(\alpha(Y))$. Prawa, przez zwykłą regułę
+różniczkowania wartości kowektora na wektorze,
+wynosi $(\Lie_X\alpha)(Y)+\alpha(\Lie_XY)$.
+Z~$\Lie_XY=[X,Y]$ otrzymujemy
+\eqref{eq:lie-kowektor}.
+
+Wreszcie, cofnięcie i kontrakcja spełniają
+$\Phi_t^*C(S)=C(\Phi_t^*S)$, co dla pojedynczej
+pary sprawdziliśmy powyżej. Kontrakcja jest liniowym
+odwzorowaniem między przestrzeniami tensorów w $p$, więc
+można ją przenieść przez pochodną po $t$.
+To daje~\eqref{eq:lie-kontrakcja}.
+\end{proof}
+
+\begin{twierdzenie}[Wzór we współrzędnych]
+\label{thm:lie-tensor-wspolrzedne}
+Niech $X=\sum_{a=1}^nX^a\partial_a$ i niech $T$ ma
+współczynniki $T^I{}_J$ z~\eqref{eq:pole-tensorowe-lokalnie},
+gdzie $I=(i_1,\ldots,i_r)$ i $J=(j_1,\ldots,j_s)$.
+Symbol $I_{\mu\leftarrow a}$ oznacza zastąpienie w $I$
+indeksu $i_\mu$ przez $a$, a $J_{\nu\leftarrow a}$
+oznacza to samo w $J$. Wtedy
+\begin{equation}\label{eq:lie-tensor-komponenty}
+\begin{aligned}
+ (\Lie_XT)^I{}_J
+ &=\sum_{a=1}^nX^a\partial_a T^I{}_J
+ -\sum_{\mu=1}^r\sum_{a=1}^n
+   (\partial_aX^{i_\mu})T^{I_{\mu\leftarrow a}}{}_J\\
+ &\quad+\sum_{\nu=1}^s\sum_{a=1}^n
+   (\partial_{j_\nu}X^a)T^I{}_{J_{\nu\leftarrow a}}.
+\end{aligned}
+\end{equation}
+Pierwszy wyraz różniczkuje funkcje współczynnikowe,
+każdy indeks wektorowy wnosi wyraz z minusem,
+a każdy indeks kowektorowy wyraz z plusem.
+Na przykład dla pola operatorów $S\in\Gamma(T^1_1M)$
+wzór ten ma łatwą do odczytania postać
+\[
+ (\Lie_XS)^i{}_j
+ =\sum_a X^a\partial_aS^i{}_j
+  -\sum_a S^a{}_j\partial_aX^i
+  +\sum_a S^i{}_a\partial_jX^a.
+\]
+\end{twierdzenie}
+\begin{proof}
+Z~\eqref{eq:nawias-wspolrzedne}, zastosowanego do
+$Y=\partial_i$, wynika
+\[
+ \Lie_X\partial_i=[X,\partial_i]
+ =-\sum_a(\partial_iX^a)\partial_a,
+\]
+ponieważ współczynniki pola $\partial_i$ są stałe.
+Z kolei $\dd x^j(\partial_i)=\delta_i^j$ jest funkcją
+stałą. Wstawiając $Y=\partial_i$ i $\alpha=\dd x^j$
+do~\eqref{eq:lie-kowektor}, dostajemy
+\[
+ (\Lie_X\dd x^j)(\partial_i)
+ =X(\delta_i^j)-\dd x^j([X,\partial_i])
+ =\partial_iX^j.
+\]
+Wektory $\partial_i$ tworzą bazę, zatem
+$\Lie_X\dd x^j=\sum_i(\partial_iX^j)\dd x^i$.
+Teraz rozwińmy $T$ według~\eqref{eq:pole-tensorowe-lokalnie}
+i stosujmy~\eqref{eq:lie-tensor-leibniz} kolejno
+do funkcji współczynnikowej oraz do każdego czynnika.
+Różniczkowanie funkcji daje pierwszy wyraz
+\eqref{eq:lie-tensor-komponenty}. Dla ustalonego miejsca
+wektorowego $\mu$ współczynnik przy bazowym
+$\partial_{i_\mu}$ po zróżniczkowaniu wcześniejszego
+czynnika $\partial_a$ wynosi
+$-\sum_a(\partial_aX^{i_\mu})T^{I_{\mu\leftarrow a}}{}_J$;
+sumowanie po $\mu$ daje drugi wyraz wzoru.
+Dla ustalonego miejsca kowektorowego $\nu$ wcześniejszy
+czynnik $\dd x^a$ wnosi do współczynnika przy
+$\dd x^{j_\nu}$ sumę
+$\sum_a(\partial_{j_\nu}X^a)T^I{}_{J_{\nu\leftarrow a}}$;
+po zsumowaniu po $\nu$ otrzymujemy trzeci wyraz.
+Ponieważ tensory bazowe są liniowo niezależne,
+ich współczynniki są dokładnie podanymi wyrażeniami.
+\end{proof}
+
+\begin{przyklad}[Sprawdzenie znaków na przepływie]
+Na $\R^2$ weźmy $X=x\partial_x$. Jego przepływ to
+$\Phi_t(x,y)=(e^tx,y)$, więc
+\[
+ \Phi_t^*\partial_x=e^{-t}\partial_x,
+ \qquad \Phi_t^*\dd x=e^t\dd x.
+\]
+Po zróżniczkowaniu w zerze otrzymujemy
+$\Lie_X\partial_x=-\partial_x=[X,\partial_x]$
+oraz $\Lie_X\dd x=\dd x$. Pierwszy znak jest ujemny,
+bo cofamy wektor różniczką odwrotnego przepływu;
+drugi dodatni, bo kowektor działa na różniczce przepływu.
+Wyniki są zgodne z tym, że $\dd x(\partial_x)=1$
+pozostaje funkcją stałą: $1+(-1)=0$ w regule
+Leibniza dla ewaluacji.
+\end{przyklad}
+
+\begin{przyklad}[Znoszenie się znaków w tensorze mieszanym]
+Dla tego samego przepływu weźmy
+$S=\partial_x\otimes\dd x$. Wówczas
+\[
+ \Phi_t^*S=(e^{-t}\partial_x)\otimes(e^t\dd x)=S,
+ \qquad \Lie_XS=0.
+\]
+Formuła współrzędnych potwierdza to dla jedynego
+niezerowego współczynnika $S^x{}_x=1$:
+$X(S^x{}_x)-S^x{}_x\partial_xX^x+
+S^x{}_x\partial_xX^x=0-1+1=0$.
+Kontrakcja $C(S)=\dd x(\partial_x)=1$ również ma
+pochodną Liego równą zeru, zgodnie z
+\eqref{eq:lie-kontrakcja}.
+\end{przyklad}
+
+Jeżeli tensor metryczny ma postać
+$g=\sum_{i,j}g_{ij}\dd x^i\otimes\dd x^j$, to
+ogólny wzór~\eqref{eq:lie-tensor-komponenty} przyjmuje postać
+\[
+ (\Lie_Xg)_{ij}
+ =\sum_a\bigl(X^a\partial_a g_{ij}
+  +g_{aj}\partial_iX^a+g_{ia}\partial_jX^a\bigr).
+\]
+Ostatnie dwa wyrazy opisują zmianę dwóch argumentów
+metryki pod przepływem.
+
+\begin{przyklad}[Jak zmienia się tensor metryczny]
+Dla $g=\dd x\otimes\dd x+\dd y\otimes\dd y$ i
+$X=x\partial_x$ mamy
+\[
+ (\Phi_t^*g)_p(v,w)
+ =g_{\Phi_t(p)}(\dd\Phi_t|_p v,\dd\Phi_t|_p w).
+\]
+Ponieważ $\dd\Phi_t$ mnoży składową $x$ wektora przez
+$e^t$, otrzymujemy
+\[
+ \Phi_t^*g=e^{2t}\dd x\otimes\dd x
+             +\dd y\otimes\dd y,\qquad
+ \Lie_Xg=2\dd x\otimes\dd x.
+\]
+Przepływ rozciąga kierunek $x$; gdy tensor mierzy
+iloczyny skalarne dwóch wektorów, pojawia się czynnik
+$e^t$ dla każdego z dwóch kowektorowych miejsc.
+\end{przyklad}
+
+\begin{uwaga}[Jaką pochodną zdefiniowaliśmy?]
+Pochodna Liego porównuje tensory za pomocą przepływu
+\emph{konkretnego} pola $X$. Jej wzór wymaga tylko struktury
+gładkiej i pola $X$. Jeśli chcielibyśmy porównywać tensory
+wzdłuż dowolnej krzywej bez wskazanego przepływu,
+potrzebowalibyśmy dodatkowej reguły przenoszenia między
+przestrzeniami stycznymi, nazywanej \emph{koneksją} (połączeniem).
+Na przykład $\Lie_{x\partial_x}\partial_x=-\partial_x$
+chociaż współczynniki pola $\partial_x$ są stałe:
+wynik uwzględnia ruch bazy pod przepływem.
+\end{uwaga}
+
+\section{Czym jest forma różniczkowa?}
+\label{sec:formy-definicje}
+
+\noindent\emph{Powiązania tematyczne w Bibliotece matematycznej:} \atlasref{LA-11::thm:lin11-formy-alt}{LA-11: potęgi zewnętrzne i formy naprzemienne}.
+
+
+\begin{definicja}[Formy i ich wartości]
+\index{formy i ich wartosci@Formy i ich wartości}
+\label{def:forma-rozniczkowa}
+Niech $n,k\geq0$ będą liczbami całkowitymi, a $M$
+gładką rozmaitością wymiaru $n$, również z brzegiem.
+Korzystamy z pojęć przestrzeni stycznej i kostycznej
+(\atlasref{DG-01::sec:przestrzen-styczna}{DG-01: przestrzeń styczna},
+\atlasref{DG-01::sec:przestrzen-kostyczna}{DG-01: przestrzeń kostyczna}).
+Dla $p\in M$ przestrzeń $T_p^*M$ to przestrzeń funkcjonałów
+liniowych $T_pM\to\R$. Jej $k$-ta potęga zewnętrzna
+$\Lambda^k T_p^*M$ jest utożsamiana z przestrzenią
+naprzemiennych form $k$-liniowych $(T_pM)^k\to\R$
+przez kanoniczny izomorfizm wskazany w LA-11 powyżej
+(przestrzeń $T_pM$ ma skończony wymiar $n$).
+\emph{Formą różniczkową stopnia $k$} na $M$ nazywamy
+gładkie pole takich form:
+\[
+ \omega_p\in\Lambda^k T_p^*M\quad(p\in M),
+ \qquad \omega\in\Omega^k(M)
+ :=\Gamma(\Lambda^k T^*M),
+\]
+gdzie $\Lambda^k T^*M$ jest wiązką o włóknach
+$\Lambda^k T_p^*M$ nad $p\in M$, a $\Gamma$ oznacza
+rzeczywistą przestrzeń wektorową gładkich przekrojów
+tej wiązki, z działaniami punktowymi. W mapie
+$x:U\to x(U)$ ($U\subseteq M$ otwarty) o współrzędnych
+$x^1,\ldots,x^n$ (obraz jest otwarty w $\R^n$ lub
+w odpowiedniej domkniętej półprzestrzeni) kowektory $\dd x^i|_p$ są różniczkami
+funkcji współrzędnych w $p\in U$; na $v\in T_pM$
+mają wartość $v(x^i)$. Tworzą bazę $T_p^*M$, a ich
+uporządkowane iloczyny zewnętrzne tworzą bazę
+$\Lambda^k T_p^*M$. Gładkość przekroju oznacza gładkość
+współczynników w tych bazach na dziedzinie każdej mapy.
+Zmiana mapy jest gładka, a macierz przejścia kowektorów
+jest macierzą pochodnych zmiany współrzędnych; macierze
+na potęgach zewnętrznych mają więc gładkie współczynniki.
+Warunek gładkości nie zależy od wyboru mapy.
+\[ \Lambda^0 T_p^*M=\R,\qquad \Lambda^k T_p^*M=0\quad(k>n).
+\]
+Przy $k=0$ jest to funkcja gładka o wartościach w $\R$,
+$\Omega^0(M)=C^\infty(M)$ (iloczyn pustej rodziny
+kowektorów oznacza $1$); dla $k>n$ otrzymujemy
+$\Omega^k(M)=0$. Przyjmujemy też $\Omega^k(M)=0$ dla $k<0$.
+Na rozmaitości z brzegiem gładkość
+oznacza lokalne przedłużenie współczynników do
+otwartego otoczenia w $\R^n$.
+\end{definicja}
+
+Zachowujemy powyższe oznaczenia rozmaitości $M$.
+Dla $p\in M$ wartość formy $1$-stopnia w $p$ jest
+funkcjonałem liniowym na $T_pM$. Wartość formy
+$2$-stopnia w $p$ przypisuje liczbę uporządkowanej
+parze wektorów z $T_pM$; zamiana wektorów zmienia znak.
+W standardowej płaszczyźnie forma $\dd x\wedge\dd y$
+mierzy pole ze znakiem, lecz ogólna $2$-forma
+nie musi odpowiadać euklidesowemu polu.
+Dla $\omega\in\Omega^k(M)$ i mapy $x:U\to x(U)$
+o współrzędnych $x=(x^1,\ldots,x^n)$ oznaczamy
+przez $I=(i_1,\ldots,i_k)$ rosnący ciąg indeksów
+$1\leq i_1<\cdots<i_k\leq n$. Wówczas
+\begin{equation}\label{eq:forma-lokalna}
+ \omega|_U=\sum_{i_1<\cdots<i_k}
+ a_{i_1\ldots i_k}\,\dd x^{i_1}\wedge\cdots\wedge\dd x^{i_k},
+ \qquad a_I\in C^\infty(U).
+\end{equation}
+Współczynniki $a_I$ są gładkimi funkcjami rzeczywistymi
+na $U$.
+Dla $k=0$ jest jeden składnik indeksowany pustym ciągiem,
+a dla $k>n$ suma jest pusta i równa zeru.
+Jednoznaczność współczynników
+wynika z tego, że standardowe iloczyny zewnętrzne
+bazowych kowektorów tworzą bazę $\Lambda^k T_p^*M$. Zmiana mapy zmienia
+współczynniki, lecz nie samą formę.
+
+\begin{przyklad}[Dwie formy na płaszczyźnie]
+Na $\R^2$ ze standardowymi współrzędnymi $x,y$
+forma $\alpha=x\,\dd y-y\,\dd x\in\Omega^1(\R^2)$
+w punkcie $(x,y)$ przypisuje wektorowi $(u,v)\in T_{(x,y)}\R^2
+\cong\R^2$ liczbę $xv-yu$.
+Forma $\omega=\dd x\wedge\dd y\in\Omega^2(\R^2)$ spełnia
+dla dwóch wektorów $(u_i,v_i)\in T_{(x,y)}\R^2$, $i=1,2$,
+w tym samym punkcie
+\[
+ \omega_{(x,y)}((u_1,v_1),(u_2,v_2))
+ =u_1v_2-v_1u_2.
+\]
+Jest to wyznacznik: wartość bezwzględna daje pole
+równoległoboku, a znak określa orientację uporządkowanej
+pary względem standardowej orientacji płaszczyzny,
+gdy wektory są liniowo niezależne. Dla pary zależnej
+wyznacznik i pole są zerowe.
+\end{przyklad}
+
+\begin{figure}[!htbp]
+\centering
+\begin{tikzpicture}[>=Stealth,line cap=round,line join=round]
+ \fill[manifoldblue!12] (0,0)--(3.2,.45)--(4.25,2.65)--(1.05,2.2)--cycle;
+ \draw[manifoldblue!70!black,thick]
+  (0,0)--(3.2,.45)--(4.25,2.65)--(1.05,2.2)--cycle;
+ \draw[->,manifoldred,very thick] (0,0)--(3.2,.45)
+  node[pos=.78,below=5pt] {$u$};
+ \draw[->,manifoldgreen!70!black,very thick] (0,0)--(1.05,2.2)
+  node[pos=.8,left=5pt] {$v$};
+ \draw[->,manifoldgold!90!black,thick]
+  (8:1.45) arc[start angle=8,end angle=61,radius=1.45];
+ \node[font=\small,align=left,anchor=west,text width=5.3cm]
+  at (5.05,1.42)
+  {$(\dd x\wedge\dd y)(u,v)=\det(u,v)>0$.
+   Po zamianie $u$ i $v$ ten sam obszar
+   dostaje przeciwny znak.};
+\end{tikzpicture}
+\caption{Forma $\dd x\wedge\dd y$ daje pole ze znakiem
+w standardowych współrzędnych płaszczyzny; $u,v$ są
+wektorami stycznymi w tym samym punkcie, utożsamionymi
+z wektorami $\R^2$. Ogólna $2$-forma
+przypisuje liczbę parze wektorów bez wyboru metryki;
+nie musi być euklidesowym polem ich równoległoboku.}
+\label{fig:forma-zorientowane-pole}
+\end{figure}
+
+\section{Iloczyn zewnętrzny, cofnięcie i różniczka}
+\label{sec:formy-dzialania}
+
+\begin{stwierdzenie}[Działania punkt po punkcie]
+\label{prop:formy-wedge-pullback}
+Niech $M,N,P$ będą gładkimi rozmaitościami,
+również z brzegiem, a $k,\ell\geq0$ liczbami całkowitymi.
+Iloczyn zewnętrzny kowektorów przyjmujemy w konwencji
+algebry zewnętrznej z DG-03 i identyfikacji form
+naprzemiennych z LA-11.
+Dla $\alpha\in\Omega^k(M)$ i $\beta\in\Omega^\ell(M)$
+iloczyn $\alpha\wedge\beta\in\Omega^{k+\ell}(M)$
+określamy punktowo przez
+$(\alpha\wedge\beta)_p=\alpha_p\wedge\beta_p
+\in\Lambda^{k+\ell}T_p^*M$ dla $p\in M$.
+Działania dla wszystkich stopni są $\R$-dwuliniowe
+i składają się na mnożenie łączne na sumie prostej
+$\bigoplus_{k\geq0}\Omega^k(M)$, z jednostką
+$1\in\Omega^0(M)$ (funkcja stale równa $1$). Zachodzi $\alpha\wedge\beta
+=(-1)^{k\ell}\beta\wedge\alpha$.
+Dla każdego gładkiego $F:M\to N$ \emph{cofnięcie}
+$F^*:\Omega^k(N)\to\Omega^k(M)$ jest określone wzorem
+\begin{equation}\label{eq:pullback-formy}
+ (F^*\omega)_p(v_1,\ldots,v_k)
+ =\omega_{F(p)}(\dd F_pv_1,\ldots,\dd F_pv_k),
+ \quad \omega\in\Omega^k(N),\ p\in M,\ v_i\in T_pM\ (1\leq i\leq k).
+\end{equation}
+Tu $\dd F_p:T_pM\to T_{F(p)}N$ jest różniczką
+odwzorowania $F$. Dla $k=0$ wzór oznacza
+$F^*\omega=\omega\circ F$.
+Cofnięcie jest $\R$-liniowe, zachowuje jedynkę
+oraz $\id_M^*$ jest identycznością na $\Omega^k(M)$.
+Dla gładkiego $G:N\to P$ zachodzi
+$(G\circ F)^*=F^*\circ G^*$ jako odwzorowania
+$\Omega^k(P)\to\Omega^k(M)$.
+Dla $\gamma\in\Omega^k(N)$ i $\eta\in\Omega^\ell(N)$ mamy
+$F^*(\gamma\wedge\eta)=F^*\gamma\wedge F^*\eta$.
+\end{stwierdzenie}
+\begin{proof}
+Gładkość iloczynu w mapie wynika z faktu, że jego
+współczynniki są sumami iloczynów gładkich $a_I,b_J$;
+przemienność z odpowiednim znakiem jest własnością
+algebry zewnętrznej z algebry tensorowej. Dwuliniowość,
+łączność i jednostka wynikają z odpowiednich własności
+w każdym włóknie (dla stopnia zero jest to mnożenie
+funkcji rzeczywistych).
+Wzór~\eqref{eq:pullback-formy} jest wieloliniowy i
+naprzemienny, a w mapach używa pochodnych współrzędnych
+$F$, więc wyznacza formę gładką: w mapach źródła
+i celu współczynniki są sumami iloczynów współczynników
+$\omega$ złożonych z $F$ i pochodnych składowych $F$.
+Przy brzegu lokalne gładkie przedłużenia tych funkcji
+dają gładkie przedłużenia współczynników cofnięcia.
+Liniowość, zachowanie jedynki i cofnięcie przez identyczność
+wynikają bezpośrednio ze wzoru. Reguła łańcucha
+$\dd(G\circ F)_p=\dd G_{F(p)}\circ\dd F_p$
+daje własność złożenia. Iloczyn zewnętrzny definiuje
+się sumą wartości na przestawionych argumentach; podstawienie
+do niej tych samych $\dd F_pv_i$ dowodzi ostatniej równości.
+\end{proof}
+
+W szczególności, dla funkcji współrzędnej $y^j$ na
+dziedzinie mapy $V\subseteq N$, na otwartym zbiorze
+$F^{-1}(V)\subseteq M$ mamy
+$F^*(\dd y^j)=\dd(y^j\circ F)$, gdzie cofnięcie rozumiemy
+względem ograniczenia $F:F^{-1}(V)\to V$.
+Jeżeli $F:\R^2\to\R^2$, $F(u,v)=(u^2,v+u)$,
+ze standardowymi współrzędnymi $u,v$ w źródle
+oraz $x,y$ w celu,
+to $F^*(\dd x\wedge\dd y)
+=\dd(u^2)\wedge\dd(v+u)=2u\,\dd u\wedge\dd v$.
+Współczynnik $2u$ jest wyznacznikiem macierzy
+Jacobiego $\begin{pmatrix}2u&0\\1&1\end{pmatrix}$.
+W obu płaszczyznach przyjmujemy standardową orientację.
+W punktach $u\ne0$ twierdzenie o funkcji odwrotnej
+daje lokalny dyfeomorfizm, zachowujący orientację
+dla $u>0$ i odwracający ją dla $u<0$.
+Dla $u=0$ różniczka ma rangę $1$ i nie jest izomorfizmem,
+a wartość cofniętej formy $F^*(\dd x\wedge\dd y)$
+w tych punktach jest zerowa.
+
+\begin{lemat}[Lokalna funkcja odcinająca]
+\label{lem:forma-lokalna-odcinajaca}
+Niech $M$ będzie gładką rozmaitością, również z brzegiem,
+$p\in M$, a $W\subseteq M$ jego otwartym otoczeniem.
+Przez nośnik funkcji rozumiemy domknięcie zbioru punktów,
+w których funkcja jest niezerowa.
+Istnieje gładka funkcja $\chi:M\to[0,1]$ równa $1$
+w otoczeniu $p$, o zwartym nośniku zawartym w $W$
+i w dziedzinie jednej mapy.
+\end{lemat}
+\begin{proof}
+Niech $n=\dim M$ będzie wymiarem rozmaitości. Wybierzmy mapę
+$\varphi:U\to V$ wokół $p$ o dziedzinie $U\subseteq W$,
+gdzie $V$ jest otwartym podzbiorem przestrzeni
+$E=\R^n$ lub domkniętej półprzestrzeni
+$E=\{x\in\R^n:x^n\geq0\}$ (dla $n\geq1$).
+Oznaczmy $a=\varphi(p)$. Z otwartości względnej $V$
+wybieramy rzeczywiste promienie $0<r<R$ tak, by
+$K=\{x\in E:\|x-a\|\leq R\}\subseteq V$.
+Zbiór $K$ jest zwarty, również w wymiarze zero.
+Definiujemy funkcję $h:\R\to\R$ wzorem
+\[
+ h(t)=\begin{cases} e^{-1/t},&t>0,\\0,&t\leq0.\end{cases}
+\]
+Dla $t>0$ i każdej liczby całkowitej $m\geq0$
+mamy $h^{(m)}(t)=e^{-1/t}P_m(1/t)$, gdzie $P_m$
+jest wielomianem rzeczywistym: $P_0=1$, a różniczkowanie
+przy $u=1/t$ daje $P_{m+1}(u)=u^2(P_m(u)-P'_m(u))$.
+Dla każdej liczby całkowitej $j\geq0$ zachodzi
+$\lim_{t\to0^+}t^{-j}e^{-1/t}=0$ (po podstawieniu $u=1/t$
+wykorzystujemy dominację potęg przez funkcję wykładniczą).
+Stąd $h$ jest ciągła w zerze. Indukcyjnie, jeżeli
+$h^{(m)}(0)=0$, to iloraz różnicowy
+$h^{(m)}(t)/t$ dąży do zera z obu stron:
+dla $t<0$ jest zerowy, a dla $t>0$ stosujemy powyższe
+granice. Otrzymujemy $h^{(m+1)}(0)=0$, a ciągłość
+tej pochodnej w zerze wynika z tego samego oszacowania.
+Zatem $h$ jest gładka na $\R$.
+Definiujemy funkcję $\rho:\R^n\to[0,1]$ przez
+\[
+ \rho(x)=
+ \frac{h(R^2-\|x-a\|^2)}
+ {h(R^2-\|x-a\|^2)+h(\|x-a\|^2-r^2)}.
+\]
+Mianownik jest dodatni dla każdego $x\in\R^n$:
+gdy $\|x-a\|<R$, pierwszy składnik jest dodatni,
+a gdy $\|x-a\|\geq R$, dodatni jest drugi.
+Oba składniki są nieujemne, więc iloraz jest gładki
+i przyjmuje wartości w $[0,1]$. Funkcja jest równa $1$ dla
+$\|x-a\|\leq r$, dodatnia dla $\|x-a\|<R$
+i zerowa dla $\|x-a\|\geq R$.
+Definiujemy $\chi:M\to[0,1]$ przez
+$\chi(q)=\rho(\varphi(q))$ dla $q\in U$ oraz
+$\chi(q)=0$ dla $q\notin U$. W obrębie $U$ jest gładka,
+także przy brzegu, ponieważ $\rho$ jest gładka na $\R^n$.
+Zbiór $\varphi^{-1}(K)$ jest zwarty w $M$ jako obraz
+$K$ przez ciągłą odwrotność mapy, więc jest domknięty
+w rozmaitości Hausdorffa. Poza tym zbiorem funkcja
+jest identycznie zerowa na otwartym otoczeniu każdego
+punktu. Tym samym przedłużenie przez zero jest gładkie,
+nośnik jest zwartym podzbiorem $\varphi^{-1}(K)\subseteq U\subseteq W$,
+a $\chi=1$ na otwartym otoczeniu
+$\varphi^{-1}(\{x\in V:\|x-a\|<r\})$ punktu $p$.
+\end{proof}
+
+\begin{twierdzenie}[Różniczka zewnętrzna]
+\label{thm:formy-d}
+Niech $M$ będzie gładką rozmaitością wymiaru $n$,
+również z brzegiem. Istnieje dokładnie jedna rodzina $\R$-liniowych
+operatorów $\dd:\Omega^k(M)\to\Omega^{k+1}(M)$,
+określonych dla wszystkich liczb całkowitych $k\geq0$,
+o następujących własnościach:
+\begin{enumerate}[leftmargin=*]
+\item dla $f\in\Omega^0(M)=C^\infty(M)$ forma
+$\dd f$ jest jej różniczką, czyli $(\dd f)_p(v)=v(f)$
+dla $p\in M$, $v\in T_pM$;
+\item dla $\alpha\in\Omega^k(M)$, $\beta\in\Omega^\ell(M)$,
+$k,\ell\geq0$, zachodzi
+$\dd(\alpha\wedge\beta)=\dd\alpha\wedge\beta
+ +(-1)^k\alpha\wedge\dd\beta$;
+\item złożenie $\Omega^k(M)\xrightarrow{\dd}\Omega^{k+1}(M)
+\xrightarrow{\dd}\Omega^{k+2}(M)$ jest zerowe dla każdego $k\geq0$.
+\end{enumerate}
+W mapie $x:U\to V$ o współrzędnych $x^1,\ldots,x^n$
+zapisujemy formę jako $\sum_I a_I\dd x^I$, gdzie
+$I=(i_1,\ldots,i_k)$, $1\leq i_1<\cdots<i_k\leq n$,
+$a_I\in C^\infty(U)$ i sumujemy po wszystkich takich $I$.
+Wtedy lokalny wzór różniczki ma postać
+\begin{equation}\label{eq:zewnetrzna-lokalnie}
+ \dd\!\left(\sum_I a_I\,\dd x^I\right)
+  =\sum_I\sum_{j=1}^n\frac{\partial a_I}{\partial x^j}
+     \dd x^j\wedge\dd x^I,
+ \qquad \dd x^I=\dd x^{i_1}\wedge\cdots\wedge\dd x^{i_k}.
+\end{equation}
+Dla $k=0$ stosujemy pusty iloczyn $\dd x^\varnothing=1$,
+a dla $k>n$ pusta suma jest zerem. Pochodne współczynników
+rozumiemy we współrzędnych, przy brzegu przez gładkie
+przedłużenia. Dla każdej gładkiej rozmaitości $N$
+(również z brzegiem), gładkiego $F:M\to N$ i
+$\omega\in\Omega^k(N)$ zachodzi
+$F^*\dd\omega=\dd(F^*\omega)$ w $\Omega^{k+1}(M)$.
+W stopniach ujemnych przyjmujemy zerowy operator
+między odpowiednimi przestrzeniami form.
+\end{twierdzenie}
+\begin{proof}
+Najpierw sprawdźmy lokalność dowolnej rodziny operatorów
+spełniających podane warunki. Niech $p\in M$ i
+$\omega\in\Omega^k(M)$. Jeśli $\omega$ znika w otwartym
+otoczeniu $W$ punktu $p$, wybierzmy
+gładką funkcję $\chi$, równą $1$ blisko $p$, z nośnikiem
+w tym otoczeniu. Istnienie takiej funkcji zapewnia
+Lemat~\ref{lem:forma-lokalna-odcinajaca};
+jego dowód nie wymaga różniczki form.
+Ponieważ $\chi\omega=0$ na całej rozmaitości, reguła
+Leibniza daje w $p$
+$0=(\dd(\chi\omega))_p=(\dd\chi)_p\wedge\omega_p+
+\chi(p)(\dd\omega)_p=(\dd\omega)_p$.
+Z liniowości wynika, że dwie formy równe w otoczeniu
+$p$ mają w $p$ równe różniczki. Lokalną formę na otwartym
+$W$ mnożymy przez funkcję odcinającą o nośniku zwartym
+w $W$ i przedłużamy przez zero na $M$; otrzymana forma
+jest gładka i zgadza się z lokalną formą w otoczeniu $p$.
+Wartość różniczki w $p$ nie zależy od wyboru takiego
+przedłużenia. W ten sposób rodzina operatorów wyznacza
+operatory na lokalnych formach, zachowujące podane
+własności (każdą tożsamość sprawdzamy w otoczeniu punktu).
+
+Każda forma lokalnie jest sumą wyrazów $a_I\dd x^I$.
+Możemy już stosować warunki do lokalnych współrzędnych.
+Ponieważ $\dd(\dd x^i)=\dd^2x^i=0$,
+reguła Leibniza \emph{wymusza} wzór
+\eqref{eq:zewnetrzna-lokalnie}; mamy więc jednoznaczność.
+Dla istnienia definiujemy najpierw operator w każdej mapie
+wzorem~\eqref{eq:zewnetrzna-lokalnie}. Jest $\R$-liniowy,
+daje gładką formę stopnia $k+1$ i dla $k=0$ pokrywa się
+z różniczką funkcji. Po powtórnym użyciu wzoru otrzymujemy
+sumę wyrazów
+$(\partial_{x^j}\partial_{x^h}a_I)
+\dd x^j\wedge\dd x^h\wedge\dd x^I$
+po $I$ oraz $1\leq j,h\leq n$. Wyrazy z $j=h$
+są zerowe, a wyrazy z $(j,h)$ i $(h,j)$ znoszą się,
+gdyż pochodne mieszane są równe, a iloczyn zewnętrzny
+zmienia znak. Stąd lokalnie $\dd^2=0$.
+
+Dla dwóch wyrazów $a\dd x^I$ i $b\dd x^J$,
+gdzie $a,b$ są gładkimi funkcjami na dziedzinie mapy,
+a ciągi $I,J$ mają długości $k,\ell$, lokalna różniczka
+iloczynu jest równa
+$\dd(ab)\wedge\dd x^I\wedge\dd x^J$.
+Zwykła reguła iloczynu $\dd(ab)=a\dd b+b\dd a$
+oraz przestawienie $\dd b$ przez $k$ czynników
+$\dd x^I$ dają dokładnie dwa składniki reguły Leibniza:
+$\dd a\wedge\dd x^I\wedge b\dd x^J$ oraz
+$(-1)^k a\dd x^I\wedge\dd b\wedge\dd x^J$.
+Obliczenie obejmuje też puste ciągi i powtarzające się
+indeksy, ponieważ iloczyn z powtórzonym kowektorem znika.
+Liniowość rozszerza to na sumy.
+Sprawdźmy zgodność lokalnych operatorów na przecięciu map.
+Niech $y=y(x)$ będzie gładkim odwzorowaniem przejścia
+ze współrzędnych $x$ do $y$ na obrazach ich wspólnej
+dziedziny, a $a(y)\,\dd y^I$ jednym wyrazem formy
+w drugiej mapie, z $a$ gładkim współczynnikiem na
+obrazie wspólnej dziedziny w tej mapie. Po cofnięciu przez to odwzorowanie
+otrzymujemy
+$(a\circ y)\,\dd(y^{i_1})\wedge\cdots\wedge\dd(y^{i_k})$.
+Stosując już sprawdzoną lokalną regułę Leibniza
+i lokalne $\dd^2=0$, otrzymujemy
+\[
+ \dd(a\circ y)\wedge\dd(y^{i_1})\wedge\cdots
+       \wedge\dd(y^{i_k}).
+\]
+Z reguły łańcucha i zgodności cofnięcia z iloczynem
+zewnętrznym (Stwierdzenie~\ref{prop:formy-wedge-pullback})
+jest to cofnięcie $\dd a\wedge\dd y^I$.
+Liniowość daje równość dla wszystkich form.
+Lokalne wzory sklejają się więc w globalny operator,
+którego własności sprawdziliśmy lokalnie.
+W mapach przy brzegu pochodne przedłużeń współczynników
+nie zależą na dziedzinie mapy od wyboru przedłużenia:
+są zgodne we wnętrzu i na brzegu przez ciągłość.
+Rachunki lokalne wykonujemy na gładkich przedłużeniach,
+a następnie ograniczamy do dziedziny mapy.
+Dla gładkiego odwzorowania $F:M\to N$ wybieramy mapy
+wokół dowolnego $p\in M$ i $F(p)\in N$, zmniejszając
+pierwszą dziedzinę tak, by jej obraz mieścił się w drugiej.
+Ten sam rachunek dla lokalnego przedstawienia $F$,
+z regułą łańcucha dla gładkich przedłużeń także wtedy,
+gdy obraz leży w brzegu $N$, dowodzi
+$F^*\dd\omega=\dd(F^*\omega)$. Nie jest potrzebna
+odwracalność przedstawienia ani równość wymiarów.
+Dla rozmaitości wymiaru zero wzory z pustymi sumami
+również dają żądane tożsamości.
+\end{proof}
+
+\begin{przyklad}[Rachunek na $\R^3$]
+\label{prz:formy-rachunek-r3}
+Niech $x,y,z$ będą standardowymi współrzędnymi
+na $\R^3$, a $P,Q,R:\R^3\to\R$ gładkimi funkcjami.
+Dla formy $\alpha=P\,\dd x+Q\,\dd y+R\,\dd z
+\in\Omega^1(\R^3)$, oznaczając pochodne cząstkowe
+indeksami dolnymi (np. $Q_x=\partial Q/\partial x$), mamy
+\[
+ \dd\alpha=(Q_x-P_y)\,\dd x\wedge\dd y
+ +(R_x-P_z)\,\dd x\wedge\dd z
+ +(R_y-Q_z)\,\dd y\wedge\dd z.
+\]
+Rozpiszmy pochodzenie współczynników. Reguła Leibniza daje
+$\dd\alpha=\dd P\wedge\dd x+\dd Q\wedge\dd y+\dd R\wedge\dd z$,
+gdyż różniczki $\dd x,\dd y,\dd z$ mają zerową różniczkę.
+Po rozwinięciu $\dd P=P_x\dd x+P_y\dd y+P_z\dd z$
+i analogicznie $\dd Q,\dd R$, składniki z powtórzoną
+różniczką znikają. Pozostaje
+\[
+ \begin{aligned}
+ \dd\alpha={}&P_y\,\dd y\wedge\dd x+P_z\,\dd z\wedge\dd x\\
+ &+Q_x\,\dd x\wedge\dd y+Q_z\,\dd z\wedge\dd y\\
+ &+R_x\,\dd x\wedge\dd z+R_y\,\dd y\wedge\dd z.
+ \end{aligned}
+\]
+Odwrócenie każdej pary daje minus, więc grupowanie
+przy $\dd x\wedge\dd y$, $\dd x\wedge\dd z$,
+$\dd y\wedge\dd z$ daje podany wzór.
+Dla $\beta=P\,\dd y\wedge\dd z
++Q\,\dd z\wedge\dd x+R\,\dd x\wedge\dd y
+\in\Omega^2(\R^3)$ otrzymujemy $\dd\beta=(P_x+Q_y+R_z)
+\dd x\wedge\dd y\wedge\dd z$.
+Tu z $\dd P\wedge\dd y\wedge\dd z$ pozostaje tylko
+$P_x\dd x\wedge\dd y\wedge\dd z$, a z pozostałych
+składników odpowiednio $Q_y\dd y\wedge\dd z\wedge\dd x$
+i $R_z\dd z\wedge\dd x\wedge\dd y$.
+Każdą z dwóch ostatnich trójek porządkujemy dwiema zamianami,
+zatem oba znaki są dodatnie.
+Są to wyrażenia występujące w klasycznych wzorach na rotację
+i dywergencję. Utożsamianie tu pól wektorowych z formami
+korzysta ze standardowej struktury euklidesowej $\R^3$;
+sama różniczka zewnętrzna na $M$ nie wymaga metryki.
+\end{przyklad}
+
+\begin{definicja}[Kontrakcja i pochodna Liego]
+\index{kontrakcja i pochodna liego@Kontrakcja i pochodna Liego}
+\label{def:formy-kontrakcja-lie}
+Niech $M$ będzie gładką rozmaitością, również z brzegiem,
+a $X$ gładkim polem wektorowym na $M$, czyli gładkim
+przekrojem wiązki stycznej $TM$. Dla każdej liczby
+całkowitej $k\geq1$ operator kontrakcji
+$\iota_X:\Omega^k(M)\to\Omega^{k-1}(M)$ określamy przez
+\[
+ (\iota_X\omega)_p(v_1,\ldots,v_{k-1})
+ =\omega_p(X_p,v_1,\ldots,v_{k-1}),
+ \qquad \iota_X f=0\quad(f\in\Omega^0(M)).
+\]
+W pierwszym wzorze $\omega\in\Omega^k(M)$, $p\in M$,
+$v_i\in T_pM$ dla $1\leq i\leq k-1$; dla $k=1$
+otrzymujemy funkcję $p\mapsto\omega_p(X_p)$. Wstawienie $X_p$ daje formę
+naprzemienną, a jej współczynniki w mapie są sumami
+iloczynów gładkich współczynników $X$ i $\omega$.
+Kontrakcja jest zatem dobrze określonym operatorem
+$\R$-liniowym; w stopniu zero jej wartość należy do
+$\Omega^{-1}(M)=0$. W stopniach ujemnych przyjmujemy
+operator zerowy.
+
+Jeśli $M$ ma brzeg, w definicji przez dwustronny przepływ
+zakładamy, że $X_p\in T_p\partial M$ dla każdego
+$p\in\partial M$, utożsamiając $T_p\partial M$ z jego
+obrazem w $T_pM$ przez różniczkę włączenia.
+Z teorii lokalnych przepływów pól
+wektorowych (\atlasref{DG-03::thm:przeplyw}{DG-03: lokalny przepływ},
+wraz z uwagą o styczności do brzegu) wynika, że wokół
+każdego $p\in M$ istnieje otwarte otoczenie $U\subseteq M$
+punktu $p$, które możemy wybrać jako dziedzinę mapy,
+oraz liczba rzeczywista $\varepsilon>0$ i gładka rodzina
+$\Phi_t:U\to M$, $|t|<\varepsilon$, spełniająca
+$\Phi_0(q)=q$ i $\partial_t\Phi_t(q)=X_{\Phi_t(q)}$
+dla $q\in U$. Dla całkowitego $k\geq0$ i $\omega\in\Omega^k(M)$
+określamy na $U$ pochodną Liego
+$\Lie_X\omega=\left.\frac{\dd}{\dd t}\right|_{t=0}\Phi_t^*\omega$.
+Różniczkujemy współczynniki formy w ustalonej mapie
+na $U$ (równoważnie, dla każdego $q\in U$ w przestrzeni
+$\Lambda^k T_q^*M$). Gładkość rodziny cofniętych form
+daje gładkość wyniku, także przy brzegu. Jednoznaczność
+lokalnych rozwiązań zapewnia zgodność na częściach
+wspólnych takich otoczeń, więc otrzymujemy globalny
+operator $\R$-liniowy $\Lie_X:\Omega^k(M)\to\Omega^k(M)$.
+Nie zakładamy zupełności pola. Jest to ograniczenie pochodnej
+Liego pól tensorowych z Definicji~\ref{def:lie-tensor} do
+naprzemiennych pól kowariantnych (w identyfikacji przez
+$\mathcal E_k$).
+\end{definicja}
+
+\begin{twierdzenie}[Wzór Cartana]
+\label{thm:cartan-formy}
+Niech $M$ będzie gładką rozmaitością, również z brzegiem,
+a $X$ gładkim polem wektorowym na $M$, stycznym do
+$\partial M$ w każdym punkcie brzegu. Dla każdej formy $\omega\in\Omega^k(M)$,
+gdzie $k\geq0$, mamy
+\begin{equation}\label{eq:cartan-formula}
+ {\ \Lie_X\omega=\dd(\iota_X\omega)
+       +\iota_X(\dd\omega)\ }.
+\end{equation}
+Ponadto $\Lie_X\dd=\dd\Lie_X$ jako operatory
+$\Omega^k(M)\to\Omega^{k+1}(M)$ dla $k\geq0$, oraz dla form
+$\alpha\in\Omega^r(M)$, $\beta\in\Omega^s(M)$,
+gdzie $r,s\geq0$, zachodzi
+$\iota_X(\alpha\wedge\beta)=
+(\iota_X\alpha)\wedge\beta
++(-1)^r\alpha\wedge\iota_X\beta$.
+Ta ostatnia tożsamość zachodzi dla każdego gładkiego pola
+$X$, bez warunku styczności do brzegu; przy $r=s=0$
+obie strony należą do przestrzeni zerowej.
+\end{twierdzenie}
+\begin{proof}
+Najpierw dowodzimy tożsamości kontrakcji punktowo,
+dla dowolnego pola $X$. W ustalonym $p\in M$ niech
+$\theta_1,\ldots,\theta_m\in T_p^*M$, gdzie $m\geq1$.
+Z identyfikacji potęgi zewnętrznej z formami
+naprzemiennymi i rozwinięcia wyznacznika według
+kolumny odpowiadającej $X_p$ wynika
+\[
+ \iota_X(\theta_1\wedge\cdots\wedge\theta_m)
+ =\sum_{j=1}^m(-1)^{j-1}\theta_j(X_p)\,
+   \theta_1\wedge\cdots\wedge\widehat{\theta_j}
+                  \wedge\cdots\wedge\theta_m,
+\]
+gdzie kontrakcję po lewej rozumiemy w punkcie $p$,
+a daszek oznacza pominięcie czynnika.
+Dla iloczynu prostych form o stopniach $r,s$
+dzielimy sumę na $1\leq j\leq r$ oraz $r+1\leq j\leq r+s$.
+W drugiej części $(-1)^{j-1}=(-1)^r(-1)^{j-r-1}$.
+Daje to żądaną tożsamość dla prostych iloczynów
+kowektorów; takie iloczyny rozpinają każdą potęgę
+zewnętrzną, więc dwuliniowość daje ją dla wszystkich
+form. Dla $r=0$ lub $s=0$ odpowiedni czynnik jest
+skalarem i jego kontrakcja jest zerowa; tożsamość
+wynika wtedy z liniowości kontrakcji punktowej.
+Załóżmy teraz styczność do brzegu, jeśli jest niepusty.
+W otoczeniu z lokalnym przepływem cofnięcie zachowuje
+iloczyn zewnętrzny. Różniczkując
+$\Phi_t^*(\alpha\wedge\beta)=
+\Phi_t^*\alpha\wedge\Phi_t^*\beta$ w $t=0$ i używając
+$\Phi_0^*\alpha=\alpha|_U$ oraz $\Phi_0^*\beta=\beta|_U$,
+otrzymujemy regułę Leibniza bez znaku.
+Zatem $\Lie_X$ jest derywacją stopnia $0$ algebry form.
+Prawa strona~\eqref{eq:cartan-formula} również nią jest.
+Dla $\alpha\in\Omega^r(M)$, $\beta\in\Omega^s(M)$
+i $r,s\geq0$, przy konwencji zerowych operatorów
+w stopniach ujemnych, rozwinięcia mają postać
+\[
+\begin{aligned}
+ \dd\iota_X(\alpha\wedge\beta)
+ &=\dd\iota_X\alpha\wedge\beta
+   +(-1)^{r-1}\iota_X\alpha\wedge\dd\beta\\
+ &\quad+(-1)^r\dd\alpha\wedge\iota_X\beta
+   +\alpha\wedge\dd\iota_X\beta,\\
+ \iota_X\dd(\alpha\wedge\beta)
+ &=\iota_X\dd\alpha\wedge\beta
+   +(-1)^{r+1}\dd\alpha\wedge\iota_X\beta\\
+ &\quad+(-1)^r\iota_X\alpha\wedge\dd\beta
+   +\alpha\wedge\iota_X\dd\beta .
+\end{aligned}
+\]
+Wyrazy mieszane znoszą się parami, gdyż
+$(-1)^{r-1}+(-1)^r=0$ i $(-1)^r+(-1)^{r+1}=0$.
+W stopniu $r=0$ wyrazy zawierające $\iota_X\alpha$
+są zerowe, analogicznie dla $\iota_X\beta$ przy $s=0$.
+Rachunek pozostaje zatem poprawny także dla funkcji.
+Otrzymujemy regułę Leibniza stopnia zero.
+
+Obie strony są lokalnymi operatorami: prawa zależy od
+formy w otoczeniu punktu, a lewa od cofnięcia przez
+lokalny przepływ dla dostatecznie małych czasów.
+W mapie o współrzędnych $x^1,\ldots,x^n$, gdzie
+$n=\dim M$, wystarczy więc
+porównać obie derywacje na funkcjach gładkich $f$ i
+formach $\dd x^i$ dla $1\leq i\leq n$; każda lokalna
+forma jest sumą iloczynów tych generatorów
+(por.~\eqref{eq:forma-lokalna}). Dla funkcji
+lewa strona to $Xf=\left.\partial_t(f\circ\Phi_t)\right|_{t=0}$,
+a prawa to $\iota_X\dd f=\dd f(X)=Xf$.
+Dla $\dd x^i$ lewa strona wynosi
+$\dd(\Lie_Xx^i)=\dd(Xx^i)$, gdyż cofnięcie
+komutuje z $\dd$ (Twierdzenie~\ref{thm:formy-d}),
+a pochodna względem $t$ komutuje z pochodnymi
+współrzędnych gładkiej rodziny; prawa wynosi
+$\dd(\iota_X\dd x^i)+\iota_X\dd^2x^i
+=\dd(Xx^i)$. Wzór obowiązuje więc dla
+każdej sumy wyrazów $f\,\dd x^I$ i globalnie.
+Wreszcie, z $\dd^2=0$ dostajemy
+$\dd\Lie_X=\dd\iota_X\dd
+=\Lie_X\dd$.
+\end{proof}
+
+Dla dowolnego gładkiego pola $X$ na rozmaitości z brzegiem
+prawa strona wzoru Cartana nadal określa gładką formę
+stopnia $k$ dla każdej $\omega\in\Omega^k(M)$, $k\geq0$.
+Na wnętrzu $M^\circ=M\setminus\partial M$ zgadza się ona z
+pochodną Liego zdefiniowaną przez lokalny przepływ
+na $M^\circ$. Ponieważ wnętrze jest gęste w $M$,
+jest to jedyne gładkie przedłużenie tej pochodnej
+na $M$ (różnica dwóch takich form ma ciągłe współczynniki
+zerowe na gęstym zbiorze), niezależne od wyboru map i przedłużeń.
+Możemy w ten sposób definiować pochodną Liego również
+dla pola niestycznego do brzegu, nie zakładając istnienia
+dwustronnego przepływu w całej rozmaitości.
+
+\begin{przyklad}[Pochodna Liego formy]
+Na $\R^2$ ze standardowymi współrzędnymi $x,y$
+weźmy gładkie pole $X=\partial_x$ i formę
+$\omega=x\,\dd y\in\Omega^1(\R^2)$.
+Przepływ $\Phi_t:\R^2\to\R^2$ ma postać
+$\Phi_t(x,y)=(x+t,y)$ dla $t\in\R$.
+Zatem $\Phi_t^*\omega=(x+t)\dd y$ oraz
+$\Lie_X\omega=\dd y$. Ze wzoru Cartana:
+$\iota_X\omega=0$, $\dd\omega=\dd x\wedge\dd y$
+i $\iota_X\dd\omega=\dd y$. Oba obliczenia są zgodne.
+\end{przyklad}
+\section{Lokalne istnienie funkcji pierwotnej}
+\label{sec:formy-poincare}
+
+Niech $M$ będzie gładką rozmaitością, również z brzegiem,
+a $k\geq0$ liczbą całkowitą. Formę $\omega\in\Omega^k(M)$
+nazywamy \emph{zamkniętą}, gdy $\dd\omega=0$, a
+\emph{dokładną}, gdy istnieje $\eta\in\Omega^{k-1}(M)$
+taka, że $\omega=\dd\eta$. Równość $\dd^2=0$ mówi,
+że każda forma dokładna jest zamknięta.
+Dla $k=0$ jedyną formą dokładną jest zero, zgodnie
+z konwencją $\Omega^{-1}(M)=0$. W dodatnich stopniach
+odwrotność nie zachodzi globalnie: przeszkodę może
+stanowić topologia. Lokalnie przeszkoda znika,
+co wyjaśnia następujący rachunek.
+Dla zamkniętej $1$-formy $\omega$ szukamy \emph{funkcji
+pierwotnej} $f\in C^\infty(M)$ spełniającej $\omega=\dd f$
+(lokalnie: na odpowiednim otwartym podzbiorze $M$).
+Dla formy stopnia $k>1$ jej odpowiednikiem jest
+\emph{forma pierwotna} $\eta\in\Omega^{k-1}(M)$ z
+$\omega=\dd\eta$. Lemat Poincarégo obejmuje
+oba przypadki.
+
+\begin{lemat}[Homotopia form]
+\label{lem:homotopia-form}
+Niech $M,N$ będą gładkimi rozmaitościami, również z brzegiem,
+a $H:[0,1]\times M\to N$ gładką homotopią.
+Dla $t\in[0,1]$ piszemy $H_t:M\to N$,
+$H_t(x)=H(t,x)$. Przy końcach przedziału, a także
+przy narożach iloczynu, gdy $M$ ma brzeg, gładkość
+rozumiemy jako lokalne gładkie przedłużanie składowych
+do otwartych zbiorów w otaczających przestrzeniach
+euklidesowych. Istnieje rodzina operatorów $\R$-liniowych
+$K:\Omega^k(N)\to\Omega^{k-1}(M)$ dla całkowitych
+$k\geq0$, taka, że dla każdego $\omega\in\Omega^k(N)$
+zachodzi równość w $\Omega^k(M)$
+\begin{equation}\label{eq:homotopia-form}
+ H_1^*\omega-H_0^*\omega
+ =\dd(K\omega)+K(\dd\omega).
+\end{equation}
+\end{lemat}
+\begin{proof}
+Ustalmy $k\geq0$ i $\omega\in\Omega^k(N)$.
+Na iloczynie $[0,1]\times M$ formy i różniczkę
+zewnętrzną rozumiemy lokalnie przez gładkie
+przedłużenia ich współczynników; niezależność
+pochodnych od przedłużenia wynika z gęstości
+wnętrza (także przy narożach).
+Cofnięcie przez $H$ jest dobrze określone przez
+wzór~\eqref{eq:pullback-formy} stosowany w mapach.
+Rozkład przestrzeni stycznej w $(t,x)$ na
+$\R\partial_t\oplus T_xM$ daje jednoznaczny zapis
+$H^*\omega=\dd t\wedge a(t)+b(t)$,
+gdzie $a(t)\in\Omega^{k-1}(M)$ i $b(t)\in\Omega^k(M)$
+dla $t\in[0,1]$; w zapisie rozkładu utożsamiamy te
+formy z rodzinami form w kierunkach stycznych do $M$. Współczynniki obu rodzin są
+gładkie w $(t,x)$. Dokładniej, $b(t)=j_t^*H^*\omega$,
+gdzie $j_t:M\to[0,1]\times M$, $j_t(x)=(t,x)$,
+a $a(t)=j_t^*(\iota_{\partial_t}H^*\omega)$
+(kontrakcja jest tu określona punktowo).
+To rozdziela składniki zawierające $\dd t$ od
+pozostałych. Dla $k=0$ przyjmujemy $a(t)=0$.
+Definicja
+$K\omega:=\int_{[0,1]} a(t)\,\dd t$ oznacza całkowanie
+\emph{współczynników} formy po parametrze.
+Dla $k=0$ daje to $K\omega=0$. Operator jest
+$\R$-liniowy dzięki liniowości cofnięcia, kontrakcji
+i całki. Dla $k\geq1$ na iloczynie $[0,1]$ z
+dostatecznie małym zwartym otoczeniem punktu w mapie
+każda pochodna współczynnika względem $x$ jest
+ciągła i ograniczona (dla każdego ustalonego rzędu).
+Oznaczmy przez $\dd_M$ różniczkę względem zmiennych
+rozmaitości $M$, przy ustalonym $t$. Różniczkowanie pod znakiem
+całki w dowolnym rzędzie (stosowane kolejno do
+ciągłych pochodnych współczynników na tych zwartych
+zbiorach) daje gładkość $K\omega$ we wnętrzu
+i przemienność całkowania z $\dd_M$.
+Zmiana współrzędnych na $M$ działa na współczynniki
+$a(t)$ macierzą zależną od $x$, a nie od $t$,
+więc całkowanie komutuje z tą zmianą.
+Przy brzegu ustalmy punkt $x_0$ w obrazie mapy.
+Dla każdego $t_0\in[0,1]$ współczynnik ma gładkie
+przedłużenie na iloczyn otwartego przedziału wokół
+$t_0$ i otoczenia $x_0$ w $\R^n$, gdzie $n=\dim M$.
+Dla każdego $t_0$ wybieramy taką funkcję odcinającą
+na $\R$, równą $1$ w otoczeniu $t_0$ i o zwartym
+nośniku w odpowiadającym mu przedziale, korzystając
+z Lematu~\ref{lem:forma-lokalna-odcinajaca}.
+Otoczenia, na których funkcje są równe $1$,
+pokrywają $[0,1]$, więc ze zwartości wybieramy
+skończoną rodzinę $\chi_1,\ldots,\chi_m$ z przedziałami
+$J_1,\ldots,J_m$ i lokalnymi przedłużeniami.
+Zmniejszamy otoczenie $x_0$ do wspólnego otoczenia
+przestrzennego tych przedłużeń. Funkcje $\chi_i$
+są nieujemne i ich suma jest dodatnia na $[0,1]$.
+Normalizacja $\chi_i/\sum_j\chi_j$ daje sumę równą $1$
+na otwartym otoczeniu $[0,1]$.
+Mnożąc każde lokalne przedłużenie przez odpowiednią
+znormalizowaną funkcję i przedłużając składnik przez
+zero poza $J_i$, otrzymujemy wspólne gładkie
+przedłużenie współczynnika na otoczeniu
+$[0,1]\times\{x_0\}$. Na właściwej dziedzinie
+wszystkie składniki z niezerową wagą mają tę samą
+pierwotną wartość, więc suma ją zachowuje.
+Całka tego przedłużenia po $[0,1]$ jest gładkim
+przedłużeniem współczynnika $K\omega$, na mocy
+różniczkowania pod znakiem całki.
+Nie korzystamy tu z twierdzenia o podziale jedności
+na rozmaitości, które pojawi się później.
+Ponieważ $\dd b=\dd t\wedge\partial_t b+\dd_M b$
+oraz $\dd(\dd t\wedge a)=-\dd t\wedge\dd_M a$
+(wyraz z $\dd t\wedge\dd t$ znika),
+obliczenie różniczki daje
+\[
+ \dd(H^*\omega)
+ =\dd t\wedge(\partial_tb-\dd_Ma)+\dd_Mb.
+\]
+Równość $H^*(\dd\omega)=\dd(H^*\omega)$ wynika z tego
+samego lokalnego rachunku przez gładkie przedłużenia
+co w Twierdzeniu~\ref{thm:formy-d}; nie wymaga
+twierdzenia o rozmaitościach z narożami.
+Oznaczając część przy $\dd t$ rozkładu $H^*\dd\omega$
+przez $a_{\dd\omega}(t)\in\Omega^k(M)$, dostajemy
+$a_{\dd\omega}(t)=\partial_tb(t)-\dd_Ma(t)$.
+Po scałkowaniu po $[0,1]$ otrzymujemy z podstawowego
+twierdzenia rachunku całkowego dla współczynników
+oraz przemienności $\dd_M$ z całką
+$K\dd\omega=b(1)-b(0)-\dd_MK\omega$.
+Ale $b(i)=H_i^*\omega$ dla $i=0,1$,
+więc jest to dokładnie~\eqref{eq:homotopia-form}.
+\end{proof}
+
+\begin{twierdzenie}[Lemat Poincarégo]
+\label{thm:lemat-poincare-formy}
+Niech $n\geq0$ będzie liczbą całkowitą, a
+$U\subseteq\R^n$ otwartym zbiorem gwiaździstym
+względem $0$, czyli $0\in U$ oraz $tx\in U$
+dla $x\in U$, $t\in[0,1]$.
+Jeżeli $k\geq1$ jest liczbą całkowitą i
+$\omega\in\Omega^k(U)$ spełnia $\dd\omega=0$,
+to istnieje $\eta\in\Omega^{k-1}(U)$ z
+$\omega=\dd\eta$. Każda zamknięta forma stopnia
+$0$ jest stała na $U$.
+\end{twierdzenie}
+\begin{proof}
+W Lemacie~\ref{lem:homotopia-form} dla $M=N=U$
+bierzemy gładką homotopię $H:[0,1]\times U\to U$,
+$H(t,x)=tx$. Mamy $H_1=\id_U$, a dla $k\geq1$
+cofnięcie $H_0^*\omega=0$, bo różniczka stałego
+odwzorowania $H_0$ jest zerowa; dla zamkniętej
+$\omega$ drugi składnik po prawej stronie
+\eqref{eq:homotopia-form} także znika.
+Dostajemy $\omega=\dd(K\omega)$.
+Jeśli chcemy \emph{obliczyć} formę pierwotną
+(dla $k=1$: funkcję pierwotną), to dla $x\in U$
+i $v_1,\ldots,v_{k-1}\in T_xU\cong\R^n$ mamy
+\begin{equation}\label{eq:poincare-pierwotna}
+ (K\omega)_x(v_1,\ldots,v_{k-1})
+ =\int_{[0,1]} t^{k-1}
+   \omega_{tx}(x,v_1,\ldots,v_{k-1})\,\dd t.
+\end{equation}
+Istotnie, $\dd H_{(t,x)}(\partial_t)=x$, podczas gdy
+$\dd H_{(t,x)}(0,v_i)=tv_i$; podstawienie do
+$a(t)=j_t^*(\iota_{\partial_t}H^*\omega)$
+daje $k-1$ czynników $t$.
+Dla $k=1$ czynnik $t^0$ jest równy $1$ także w $t=0$.
+Gwiaździstość zapewnia, że cały odcinek $tx$ leży w $U$.
+Dla $k=0$ i $f\in C^\infty(U)$ warunek $\dd f=0$ mówi, że wszystkie
+pochodne kierunkowe znikają. Zatem pochodna
+$t\mapsto f(tx)$ jest zerowa i $f(x)=f(0)$.
+\end{proof}
+
+Ten sam dowód działa w niepustym wypukłym, względnie
+otwartym podzbiorze $V$ domkniętej półprzestrzeni
+$\{x\in\R^n:x^n\geq0\}$ ($n\geq1$), z gładką kontrakcją
+$H:[0,1]\times V\to V$, $H(t,x)=a+t(x-a)$
+do wybranego punktu $a\in V$.
+Gładkość rozumiemy przez lokalne przedłużenia
+w otaczającej przestrzeni euklidesowej.
+Każdy punkt rozmaitości ma w mapie wypukłe otoczenie
+współrzędnych: dostatecznie małą kulę lub jej
+przecięcie z półprzestrzenią. Cofnięcie przez odwrotność
+mapy zachowuje zamkniętość, a cofnięcie formy pierwotnej
+przez mapę daje formę pierwotną na jej dziedzinie,
+dzięki Twierdzeniu~\ref{thm:formy-d}.
+Otrzymujemy więc lokalne formy pierwotne
+również przy brzegu rozmaitości.
+
+\begin{przyklad}[Obliczenie funkcji pierwotnej]
+Na $\R^2$ ze standardowymi współrzędnymi $x,y$
+forma $\omega=2xy\,\dd x+x^2\,\dd y\in\Omega^1(\R^2)$
+jest zamknięta, bo
+$\dd\omega=(2x-2x)\dd x\wedge\dd y=0$.
+Wzór~\eqref{eq:poincare-pierwotna} dla $k=1$ daje
+\[
+ (K\omega)(x,y)=\int_{[0,1]}
+ \omega_{(tx,ty)}(x,y)\,\dd t
+ =\int_{[0,1]} 3t^2x^2y\,\dd t=x^2y.
+\]
+W środkowym wyrażeniu podstawiliśmy
+$\omega_{(tx,ty)}(x,y)=2(tx)(ty)x+(tx)^2y=3t^2x^2y$.
+Następnie $x,y$ są stałe względem $t$, a
+$\int_{[0,1]} 3t^2\,\dd t=[t^3]_0^1=1$.
+Zatem $f:\R^2\to\R$, $f(x,y)=x^2y$, jest funkcją pierwotną
+$1$-formy $\omega$, ponieważ $\omega=\dd f$.
+Obliczenie pokazuje mechanizm lematu.
+\end{przyklad}
+
+Niech $M$ będzie gładką rozmaitością, również z brzegiem,
+a $\omega\in\Omega^1(M)$. Drogą kawałkami gładką
+nazywamy ciągłe odwzorowanie $\gamma:[0,1]\to M$,
+dla którego istnieje skończony podział
+$0=t_0<t_1<\cdots<t_m=1$, $m\geq1$, taki, że każde ograniczenie
+do $[t_{j-1},t_j]$ jest gładkie, w tym przy końcach
+w sensie lokalnych przedłużeń. Na każdym takim
+przedziale $\dot\gamma(t)\in T_{\gamma(t)}M$ oznacza
+wektor prędkości odpowiedniego ograniczenia; na
+końcach są to prędkości z danego kawałka.
+Całkę $\int_\gamma\omega\in\R$ definiujemy jako sumę całek $\int_{[t_{j-1},t_j]}
+\omega_{\gamma(t)}(\dot\gamma(t))\,\dd t$
+po $j=1,\ldots,m$. Funkcje podcałkowe są ciągłe
+na odpowiednich przedziałach. Z addytywności całki
+wynika, że rozdrobnienie podziału nie zmienia sumy;
+dowolne dwa dopuszczalne podziały mają wspólne
+rozdrobnienie, więc całka jest dobrze określona.
+Jeżeli $\eta:[0,1]\to M$ jest drugą kawałkami
+gładką drogą i $\gamma(1)=\eta(0)$, przez
+$\gamma*\eta$ rozumiemy drogę przebiegającą $\gamma(2t)$
+dla $0\leq t\leq1/2$ i $\eta(2t-1)$ dla $1/2\leq t\leq1$.
+Z reguły łańcucha i podstawień $u=2t$, $u=2t-1$
+na obu połówkach otrzymujemy
+$\int_{\gamma*\eta}\omega=\int_\gamma\omega+\int_\eta\omega$.
+Podstawienie $u=1-t$ daje natomiast $\int_{\overline\gamma}\omega=-\int_\gamma\omega$
+dla drogi odwróconej $\overline\gamma:[0,1]\to M$,
+$\overline\gamma(t)=\gamma(1-t)$. Dla drogi stałej
+całka jest zerowa. Wartość całki po drodze zamkniętej
+($\gamma(0)=\gamma(1)$) nazywamy okresem formy
+wzdłuż tej drogi.
+
+\begin{twierdzenie}[Kryterium istnienia globalnej funkcji pierwotnej]
+\label{thm:forma-okresy-pierwotna}
+Niech $M$ będzie niepustą spójną gładką rozmaitością,
+również z brzegiem, a $\omega\in\Omega^1(M)$
+gładką rzeczywistą $1$-formą.
+Następujące warunki są równoważne:
+\begin{enumerate}[leftmargin=*]
+\item istnieje $f\in C^\infty(M)$ takie, że $\omega=\dd f$;
+\item dla każdej kawałkami gładkiej zamkniętej drogi
+      $\gamma:[0,1]\to M$ zachodzi $\int_\gamma\omega=0$.
+\end{enumerate}
+Jeśli dodatkowo $\dd\omega=0$ i $M$ jest jednospójna,
+obydwa warunki są spełnione.
+\end{twierdzenie}
+\begin{proof}
+Załóżmy (1) i niech $\gamma:[0,1]\to M$ będzie
+kawałkami gładką zamkniętą drogą.
+Dla funkcji pierwotnej $f$ z (1) na każdym
+przedziale gładkości reguła łańcucha daje
+$\gamma^*\omega
+=(f\circ\gamma)'(t)\,\dd t$.
+Całkowanie po przedziałach gładkości
+i zsumowanie przyrostów daje
+$\int_\gamma\omega=f(\gamma(1))-f(\gamma(0))=0$
+dla drogi zamkniętej.
+
+Załóżmy odwrotnie warunek (2).
+Wybierzmy $p_0\in M$. Niech $A\subseteq M$ będzie
+zbiorem punktów osiągalnych z $p_0$ kawałkami
+gładkimi drogami; $p_0\in A$ dzięki drodze stałej.
+Każdy punkt ma otwarte otoczenie będące dziedziną
+mapy o wypukłym obrazie (mała kula lub przecięcie
+kuli z domkniętą półprzestrzenią).
+Dwa punkty takiego otoczenia łączy gładka droga
+otrzymana przez cofnięcie odcinka przez odwrotność
+mapy. Jeśli otoczenie przecina $A$, to przez
+składanie dróg całe zawiera się w $A$.
+Zatem zarówno $A$, jak i $M\setminus A$ są otwarte.
+Ze spójności $M$ wynika $A=M$.
+Dla każdego $p\in M$ wybieramy kawałkami gładką
+drogę $\gamma_{p_0,p}$ od $p_0$ do $p$ i definiujemy
+funkcję $f:M\to\R$ wzorem
+\[
+ f(p)=\int_{\gamma_{p_0,p}}\omega.
+\]
+Wybór drogi nie ma znaczenia: jeśli $\gamma,\eta$
+są kawałkami gładkimi drogami od $p_0$ do $p$,
+to $\gamma*\overline\eta$ jest kawałkami gładką
+zamkniętą drogą. Z (2) i addytywności całki wynika
+$\int_\gamma\omega-\int_\eta\omega=0$.
+Aby sprawdzić gładkość, wybierzmy mapę
+$\varphi:W\to V$ o wypukłym obrazie $V$, otwartym
+w $\R^n$ lub względnie otwartym w domkniętej
+półprzestrzeni (gdzie $n=\dim M$),
+a $W\subseteq M$ jest otwartym otoczeniem dowolnego
+punktu. Piszemy $F=f\circ\varphi^{-1}:V\to\R$
+oraz $\theta=(\varphi^{-1})^*\omega\in\Omega^1(V)$.
+Dla dowolnych $q,x\in V$ do drogi z $p_0$ do
+$\varphi^{-1}(q)$ dołączamy drogę
+$t\mapsto\varphi^{-1}(q+t(x-q))$. Niezależność
+całki od wyboru drogi daje
+\[
+ F(x)-F(q)=\int_{[0,1]}
+ \theta_{q+t(x-q)}(x-q)\,\dd t.
+\]
+Prawa strona jest gładka względem $x$ w otoczeniu
+$q$: przy brzegu wybieramy lokalne gładkie
+przedłużenie współczynników $\theta$ wokół $q$
+i ograniczamy $x$ do dostatecznie małej kuli,
+tak by całe odcinki leżały w tym otoczeniu.
+Różniczkowanie pod znakiem całki jest dozwolone,
+ponieważ parametr $t$ przebiega zwarty przedział,
+a współczynniki i ich pochodne są gładkie.
+Dla $v\in T_q V\cong\R^{\dim M}$, różniczkując
+względem $x$ w punkcie $q$, otrzymujemy
+$\dd F_q(v)=\int_{[0,1]}\theta_q(v)\,\dd t=\theta_q(v)$:
+składnik pochodzący z różniczkowania współczynników
+$\theta$ znika, bo w $x=q$ wektor $x-q$ jest zerowy.
+Rachunek z przedłużeniem obejmuje wszystkie wektory
+styczne także na brzegu. Ponieważ $q$ było dowolne,
+$F$ jest gładka i $\dd F=\theta$ na $V$.
+Cofając przez $\varphi$, otrzymujemy $\dd f=\omega$
+na $W$, a z dowolności mapy na całym $M$.
+
+Jeżeli $\dd\omega=0$ i $M$ jest jednospójna,
+to dla każdego punktu bazowego grupa podstawowa
+jest trywialna (por. \atlasref{AT-04::thm:grupa-podstawowa}{AT-04: grupa podstawowa}).
+Każda kawałkami gładka pętla jest więc homotopijna
+przez ciągłe drogi do pętli stałej z ustalonymi końcami. Uzasadnimy
+niezmienniczość całki także dla homotopii ciągłej,
+bez twierdzenia o wygładzaniu homotopii.
+
+Wybierzmy otwarte pokrycie $\mathcal V$ rozmaitości
+$M$ takie, że dla każdego $V\in\mathcal V$ istnieje
+$f_V\in C^\infty(V)$ z $\dd f_V=\omega|_V$.
+Istnienie takiego pokrycia wynika z lematu Poincarégo
+i jego lokalnej wersji w mapach przy brzegu. Dla ciągłej drogi
+$\lambda:[0,1]\to M$ wybieramy podział
+$0=t_0<\cdots<t_N=1$ taki, że każdy obraz
+$\lambda([t_{j-1},t_j])$ zawiera się w pewnym $V_j$.
+Taki podział istnieje na mocy \atlasref{AT-04::lem:at-liczba-lebesguea}{lematu o liczbie Lebesgue'a w AT-04}
+dla otwartego pokrycia zwartego przedziału przeciwobrazami
+$\lambda^{-1}(V)$, $V\in\mathcal V$: wybieramy podział
+o długościach przedziałów mniejszych od liczby Lebesgue'a.
+Dla każdego fragmentu wybieramy $V_j\in\mathcal V$.
+Definiujemy liczbę
+\[
+ L(\lambda)=\sum_{j=1}^N
+ [f_{V_j}(\lambda(t_j))-f_{V_j}(\lambda(t_{j-1}))].
+\]
+Rozdrobnienie podziału z zachowaniem przypisanych
+otoczeń nie zmienia sumy, bo przyrosty teleskopują.
+Jeżeli jeden fragment leży w dwóch otoczeniach
+$V,W\in\mathcal V$, to $f_V|_{V\cap W}-f_W|_{V\cap W}$
+ma zerową różniczkę na przecięciu i jest lokalnie
+stała (w małych wypukłych mapach wynika to
+z rachunku w stopniu zero w lemacie Poincarégo).
+Obraz fragmentu drogi jest spójny i leży w przecięciu,
+więc różnica ma tę samą wartość na obu końcach.
+Porównując dwa podziały przez ich wspólne
+rozdrobnienie, widzimy, że $L$ jest dobrze określona.
+Dla drogi kawałkami gładkiej, po dalszym
+rozdrobnieniu przez jej podział na przedziały
+gładkości, reguła łańcucha i podstawowe twierdzenie
+rachunku całkowego dla $f_{V_j}\circ\lambda$
+dają $L(\lambda)=\int_\lambda\omega$.
+Dla dowolnych ciągłych dróg $\lambda,\mu:[0,1]\to M$
+o zgodnych końcach $\lambda(1)=\mu(0)$
+$L(\lambda*\mu)=L(\lambda)+L(\mu)$: bierzemy
+podziały obu dróg, przeniesione liniowo na połówki
+przedziału parametru. Odwrócenie podziału daje
+$L(\overline\lambda)=-L(\lambda)$, a dla drogi
+stałej wszystkie przyrosty są zerowe.
+
+Niech $H:[0,1]^2\to M$ będzie ciągłą homotopią pętli
+$\lambda_0,\lambda_1:[0,1]\to M$ opartych w $p_0$,
+z warunkami $H(0,t)=\lambda_0(t)$,
+$H(1,t)=\lambda_1(t)$ oraz $H(s,0)=H(s,1)=p_0$
+dla $s,t\in[0,1]$. Otwarte pokrycie zwartego kwadratu
+przeciwobrazami $H^{-1}(V)$, $V\in\mathcal V$, ma
+dodatnią liczbę Lebesgue'a
+(\atlasref{AT-04::lem:at-liczba-lebesguea}{AT-04: liczba Lebesgue'a}) w metryce euklidesowej.
+Dzielimy kwadrat skończoną siatką prostokątów
+o średnicach mniejszych od tej liczby (wystarczy
+podział obu osi na dostatecznie krótkie odcinki);
+obraz każdego prostokąta leży w pewnym $V$.
+Każdą krawędź parametryzujemy liniowo na $[0,1]$
+i składamy z $H$, otrzymując ciągłą drogę w $M$.
+Orientujemy brzegi wszystkich prostokątów zgodnie
+z orientacją płaszczyzny o współrzędnych $(s,t)$.
+Suma wartości $L$ na czterech tak skierowanych
+krawędziach każdego prostokąta wynosi zero, bo jego
+obraz leży w jednym $V\in\mathcal V$ i przyrosty
+tej samej funkcji $f_V$ teleskopują.
+Sumując po prostokątach, usuwamy krawędzie wewnętrzne,
+które występują w dwóch przeciwnych kierunkach.
+Dwa boki odpowiadające ustalonym końcom pętli są
+stałe, więc mają wartość zero. Addytywność wzdłuż
+pozostałych boków daje $L(\lambda_1)-L(\lambda_0)=0$.
+Dla dowolnej kawałkami gładkiej pętli $\gamma$
+bierzemy za $p_0$ jej punkt bazowy i za
+$\lambda_0=\gamma$; jednospójność daje homotopię
+do stałej $\lambda_1$. Otrzymujemy $L(\gamma)=0$,
+a zatem $\int_\gamma\omega=0$.
+Dowodzi to (2).
+\end{proof}
+
+\begin{przyklad}[Niezerowy okres wykrywa globalną przeszkodę]
+\label{prz:okres-1-formy-pierwotna}
+Niech $U=\R^2\setminus\{0\}$ będzie otwartym
+podzbiorem płaszczyzny o standardowych współrzędnych
+$x,y$. Rozważmy formę
+$\omega=(x\,\dd y-y\,\dd x)/(x^2+y^2)\in\Omega^1(U)$.
+Pisząc $r=\sqrt{x^2+y^2}>0$ oraz
+$\alpha=x\,\dd y-y\,\dd x\in\Omega^1(U)$,
+otrzymujemy
+$\dd\alpha=2\,\dd x\wedge\dd y$,
+$\dd(r^{-2})=-2r^{-4}(x\,\dd x+y\,\dd y)$.
+Ponieważ
+$(x\,\dd x+y\,\dd y)\wedge\alpha=r^2\,\dd x\wedge\dd y$,
+mamy
+\[
+ \dd\omega=-2r^{-2}\,\dd x\wedge\dd y+
+             2r^{-2}\,\dd x\wedge\dd y=0.
+\]
+Jednak dla zamkniętej gładkiej drogi
+$\gamma:[0,1]\to U$,
+$\gamma(t)=(\cos(2\pi t),\sin(2\pi t))$,
+obiegającej okrąg jednostkowy przeciwnie do ruchu
+wskazówek zegara, mamy $\gamma^*\omega=2\pi\,\dd t$,
+a więc $\int_\gamma\omega=2\pi\ne0$.
+Twierdzenie~\ref{thm:forma-okresy-pierwotna}
+wyklucza globalną funkcję pierwotną;
+zarazem Lemat~\ref{thm:lemat-poincare-formy}
+gwarantuje jej istnienie w każdym
+wystarczająco małym wypukłym otoczeniu.
+\end{przyklad}
+
+\par\smallskip
+{\footnotesize\noindent\emph{Dalsza lektura:}
+\href{https://math.stanford.edu/~conrad/diffgeomPage/handouts/tensor.pdf}
+{B. Conrad, \emph{Tensor algebras, tensor pairings, and duality}},
+notatki do Math 396, s. 1--13: własności uniwersalne i dualność;
+\href{https://doi.org/10.1007/978-1-4419-9982-5}
+{J. M. Lee, \emph{Introduction to Smooth Manifolds}, wyd. 2},
+rozdziały 12 i 14: pola tensorowe, formy alternujące
+i pochodne Liego.\par}
+\clearpage

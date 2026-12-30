@@ -1,0 +1,26 @@
+# DG-04–05 — podział istniejącego materiału
+
+30.12.2026. **DG-04 złożony, nieaktywny, oczekuje na odczyt naprawczy.** Przypięty odczyt `16928e6703aa76b29396f6f5300163408d0b9f17`, baza zapisu `17aa3e757c658e927303d62bffa0d071df46126c`. Przed zapisem sprawdzono 35 ścieżek: wszystkie bloby zgodne. Właściciel: kontynuacja podstawowego DG. [Mapa](routing.json).
+
+## DG-04 — pola tensorowe, formy różniczkowe i rachunek Cartana
+
+[Kandydat](DG-04-pola-tensorowe-formy-i-rachunek-Cartana.tex), blob `dd6efa99b734ffe849be4fce62fc561854699beb`. Powstał przez rozdzielenie zastanego materiału, nie napisanie nowego kursu.
+
+| Sekcje | Pochodzenie |
+|---|---|
+| Tensory w punkcie rozmaitości; pochodna Liego pól tensorowych | Stary DG03, w. 1810–2355, 14/14 jednostek DG03-u48–u61 |
+| Definicje form; iloczyn zewnętrzny, cofnięcie, różniczka i Cartan | AT09, w. 18–611; odpowiedniki starszego DG10 |
+| Formy zamknięte i dokładne, lemat Poincarégo, okresy | AT09, w. 612–1043; odpowiedniki starszego DG10 wraz z istniejącymi dodatkowymi rozstrzygnięciami AT09 |
+
+AT09 jest dokładniejszym źródłem i ma formalne E3/verified na zgodnym blobie `192dfb2f4a49c1b71e6f512dd7e37a0343ffd39a` — zachowujemy dowód na jego wejściach. Stary DG03 i DG10 pozostają E0/pending; LA10/11 mają historyczne odbiory, ale bieżące bloby różne od reviewed_blob (szczegóły w mapie). Nie przenosimy automatycznie statusu na złożony rozdział.
+
+- Zachowano wszystkie 37 etykiet z wybranych zakresów starego DG03/DG10; 43 etykiety kandydata, 0 duplikatów. Przywrócono dawną `prz:formy-rachunek-r3`, indeksy oraz dwa lokalne oznaczenia tensorowe `eq:typ-tensora`, `eq:endo-tensor`.
+- 28 środowisk merytorycznych, 10 dowodów, 11 przykładów, 3 oryginalne bloki TikZ. 8/10 dowodów byte-identycznych ze źródłami DG03 i AT09, 2/10 zmienione wyłącznie w odsyłaczach. 9/11 przykładów identycznych z wybranymi źródłami; w dwóch zachowano nowsze sformułowania AT09 i przywrócono szczegółowe rachunki dawnego DG10 (dα, dβ na R³, funkcja pierwotna z lematu Poincarégo). 3/3 bloki TikZ identyczne; bez nowych przykładów i rysunków.
+- Uzupełniono krótkie przypomnienie konwencji tensorów mieszanych i kontrakcji C_{a,b} z istniejącego źródła, przekierowując teorię do LA10/11. Zachowano konwencję normalizacji E_k = k! j_k (stary DG03). Przy przepływie przy brzegu jawnie zachowano założenie styczności do brzegu zgodne z AT09 i DG03 docelowym, oraz związano pochodną Liego form z wcześniejszą pochodną pól tensorowych.
+- 45 zwykłych wystąpień odsyłaczy (8 różnych zewnętrznych celów — wszystkie w DG01–03); 20 kwalifikowanych, 16 różnych celów, wszystkie znalezione w przypiętych źródłach. Zmieniono historyczny odsyłacz DG-02 do lokalnego przepływu na DG-03, a twierdzenia topologiczne na AT-04. Bilans środowisk czysty. To kontrola źródłowa, nie rzeczywisty resolver ani kompilacja.
+
+## Rozdzielenie zakresu
+
+Stara liniowa teoria tensorów i potęg zewnętrznych pozostaje w LA; DG04 zachowuje jedynie oznaczenia i zastosowania do wiązek oraz pól. Kanoniczny właściciel orientacji, całkowania i abstrakcyjnego Stokesa: DG05; gładki podział jedności należy rozliczyć tam, z wykorzystaniem istniejącego dowodu AT09. Niezmienniczość kohomologii przez homotopię (AT09 w. 1044–1082) oraz teoria kohomologii, Mayera–Vietorisa i porównanie singularne pozostają w AT09; DG05 może dać pomost, bez drugiego pełnego dowodu. AM2-38–40 pozostają właścicielem wersji euklidesowej i klasycznych twierdzeń całkowych. Stare etykiety rozdziałów i pozostałe etykiety liniowe rozliczy centralny routing; brak kasowania starych rozdziałów i odsyłaczy na tym etapie.
+
+**Następnie:** odczyt naprawczy DG-04, w tym weryfikacja rzeczywistych delt między wersjami, niepokryte geometryczne jednostki, kontekst scalania i zależności. Nie powtarzać zgodnych dowodów i rachunków odebranego AT09 bez konkretnej potrzeby; nie przyznawać kandydatowi formalnych statusów przed domknięciem dowodów, DK-01, techniki i centralnych bramek. DG05 później. DG-01–03 zamrożone do centralnego odbioru; nie zmieniano aktywnego AT/LA/AM2/DG ani DG4/TD4/TD/TG3.

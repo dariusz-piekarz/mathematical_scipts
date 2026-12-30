@@ -5,7 +5,7 @@
 ## Przydział
 
 - Właściciel: kontynuacja podstawowego DG.
-- Aktualny wyłączny zakres zapisu: `sources/pl/dg_td_split_2026_12_16/dg01_03/` i ten plan; wejścia aktywnego DG01/DG02/DG04/DG16 i rejestry współdzielone tylko do odczytu. Fragment TD-04 jest depozytem do przekazania właścicielowi TD (nie aktywacją ani przejęciem rozdziału).
+- Aktualny wyłączny zakres zapisu: `sources/pl/dg_td_split_2026_12_16/dg04_05/` i ten plan. Pakiet `dg01_03/` przekazany centralnie i zamrożony do odbioru. Aktywne źródła DG/AT/LA/AM2 i rejestry współdzielone tylko do odczytu; brak przejęcia DG4/TD4/TD/TG3. Fragment TD-04 pozostaje depozytem właściciela TD.
 - Ścieżki kolejnych kandydatów otwieramy po odczycie aktualnych źródeł, map i przydziałów. Produkcyjny katalog, aliasy, manifesty, wspólne rejestry, aktywacja i globalny resolver wyłącznie w uzgodnionym centralnym odbiorze.
 - Pinned snapshot: `21fc0b0f0eefada1360eb46ef2f5ef2decc21504`. Szczegóły blobów: [mapa DG-01–03](../../sources/pl/dg_td_split_2026_12_16/dg01_03/routing.json).
 
@@ -13,8 +13,8 @@
 
 | Partia | Zakres | Stan |
 | --- | --- | --- |
-| DG-01–03 | Rozmaitości, wiązki, pola i przepływy | Kandydaci złożeni; relacje DG-02/DG16/DG04, DG-01/DG-17 i TD wymagają rozliczenia |
-| DG-04–05 | Formy, rachunek Cartana, orientacja, Stokes, pomost de Rhama | Oczekuje; wykorzystać mapy dg03_04 i dg10_17 |
+| DG-01–03 | Rozmaitości, wiązki, pola i przepływy | Audyty lokalne i izolowany skład zakończone; centralny routing, CI/PDF i aktywacja otwarte |
+| DG-04–05 | Formy, rachunek Cartana, orientacja, Stokes, pomost de Rhama | DG-04 złożony z DG03 i AT09/DG10, odczyt naprawczy otwarty; DG-05 oczekuje |
 | DG-06–09 | Metryki, koneksje, geodezyjne, krzywizna | Oczekuje; uporządkować stare DG11–14 |
 | DG-10–12 | Wariacja, porównania, holonomia, geometria podrozmaitości | Oczekuje; rozdzielić stare DG14/DG16 i rozliczyć granicę TD |
 | DG-13–16 | Wiązki główne, Chern–Weil, Hodge, Spin/Dirac | Oczekuje; ogólnowymiarowy materiał R27–28, nie przejmować części 4D |
@@ -117,3 +117,7 @@ Następnie: DG-01 — odczyty E3/DG-01 i S3/R3 z DK-01 domknięte merytorycznie 
 ## DG-01–03 — izolowany odbiór techniczny (30.12.2026)
 
 [Raport](../../sources/pl/dg_td_split_2026_12_16/dg01_03/DG-01-03-odbior-techniczny-lokalny.md). Lokalne audyty DG-01–03 zakończone; 21/21 zależności zgodnych na wejściu, 131 unikatowych etykiet, 53 dowody, 43 przykłady, 29 TikZ. Izolowany skład 115 stron, kod 0, zero overfull; 4 znane zewnętrzne odsyłacze oczekują na centralny routing. DG-02 korekta jednego zdania bez zmiany matematyki (blob `c7120705c353adf4db0b6cf28383debae6574cdc` → `d8907d0d22b035d655d53da89b276927eb9a89e0`, lokalna rewalidacja równoważności). Merytoryczny zakres DG-01–03 przekazany do centralnego odbioru produkcyjnego; nie zmieniać wejść ani nie powtarzać audytów. Otwarte: uzgodnienie kanonicznych właścicieli, rzeczywisty resolver, bramka regresji, docelowy CI/PDF, rejestry i aktywacja. Następny lokalny zakres: DG-04–05 (po odczycie źródeł i przydziału). Bez ingerencji w DG4/TD4, TD, TG3 i aktywne źródła.
+
+## DG-04 — złożenie istniejącego materiału (30.12.2026)
+
+[Pakiet DG-04–05](../../sources/pl/dg_td_split_2026_12_16/dg04_05/README.md), blob kandydata `dd6efa99b734ffe849be4fce62fc561854699beb`. Pięć sekcji z geometrycznej końcówki DG03 (14/14 jednostek) i dokładniejszej wersji AT09 (11 odpowiedników dawnego DG10, dodatkowe jednostki AT09); 28 jednostek łącznie, 37/37 historycznych etykiet wybranego zakresu, 43 unikatowe etykiety kandydata, 10 dowodów, 11 przykładów, 3/3 identyczne TikZ. Przywrócono dwa szczegółowe rachunki przykładów z DG10, poprawiono routing do LA10/11, DG03 i AT04. 16 różnych kwalifikowanych celów i 8 różnych zwykłych zewnętrznych znalezionych źródłowo; resolver i formalne odbiory otwarte. AT09 ma zgodny odebrany blob; LA10/11 świadectwa historyczne wymagają sprawdzenia delty. DG05 pozostaje orientacja, podział jedności, całkowanie i Stokes, z pomostem de Rhama; kohomologia i jej niezmienniczość pozostają w AT09. Następnie odczyt naprawczy DG-04, bez ponownego audytu niezmienionych dowodów AT09 bez uzasadnienia. Bez zmian aktywnych źródeł i bez CI/PDF. DG01–03 zamrożone do centralnego odbioru.
