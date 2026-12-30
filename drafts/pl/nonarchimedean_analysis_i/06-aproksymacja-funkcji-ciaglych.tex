@@ -1,0 +1,760 @@
+% ANI1-06
+\chapter{Aproksymacja funkcji ciągłych}
+\chaptermark{Aproksymacja funkcji ciągłych}
+\label{ani1:ch:continuous-approximation}
+\providecommand{\atlasref}[2]{#2}
+
+W rozdziale~\ref{ani1:ch:continuous-local-fields}
+aproksymowaliśmy funkcje ciągłe funkcjami
+lokalnie stałymi. Teraz wykażemy, że na zwartym
+podzbiorze ciała niearchimedesowego można
+aproksymować jednostajnie także wielomianami.
+Główną trudnością jest aproksymacja funkcji
+charakterystycznych zbiorów otwarto-domkniętych.
+Do jej rozwiązania nie potrzebujemy porządku
+ciała skalarów ani lokalnej zwartości całego ciała.
+
+W tym rozdziale niech $K$ będzie zupełnym ciałem
+z rzeczywistą niearchimedesową wartością
+bezwzględną $|\cdot|$. Dla niepustej zwartej
+przestrzeni metrycznej $X$ stosujemy na
+$C(X,K)$ normę $\|f\|_\infty=\sup_{x\in X}|f(x)|$
+z \ref{ani1:cor:bounded-continuous-banach}.
+Wielomian $P\in K[T]$ utożsamiamy w wyrażeniach
+$P(x)$ z jego funkcją wielomianową $K\to K$;
+$P|_S$ oznacza ograniczenie tej funkcji do
+podzbioru $S\subseteq K$.
+
+\section{Wielomianowe wzmacnianie aproksymacji}
+
+\begin{lemat}[Zmniejszanie błędu w pobliżu zera i jedynki]
+\label{ani1:lem:polynomial-sharpening}
+Niech $s(T)=3T^2-2T^3\in K[T]$,
+gdzie liczby całkowite oznaczają ich obrazy
+przez kanoniczny homomorfizm $\mathbb Z\to K$.
+Dla $0\le r<1$ i $z\in K$ zachodzi
+\[
+ |z|\le r\ \Longrightarrow\ |s(z)|\le r^2,
+ \qquad
+ |z-1|\le r\ \Longrightarrow\ |s(z)-1|\le r^2 .
+\]
+Jeżeli $X$ jest niepustym zbiorem, $U\subseteq X$
+i $g:X\to K$ spełnia
+$\sup_{x\in X}|g(x)-\chi_U(x)|\le r$,
+to dla każdego całkowitego $j\ge0$
+\[
+ \sup_{x\in X}|s^{\circ j}(g(x))-\chi_U(x)|
+ \le r^{2^j},
+\]
+gdzie $\chi_U:X\to K$ jest funkcją
+charakterystyczną, a $s^{\circ j}$ oznacza
+$j$-krotne złożenie $s$ ze sobą, przy
+$s^{\circ0}(z)=z$.
+\end{lemat}
+\begin{proof}
+Dla każdej liczby całkowitej $m$ mamy
+$|m\cdot1|\le1$ z silnej nierówności
+trójkąta i $|1|=|-1|=1$.
+Jeśli $|z|\le r$, to
+\[
+ |s(z)|=|z|^2|3-2z|
+ \le r^2\max\{|3|,|2||z|\}\le r^2 .
+\]
+Jeżeli $|z-1|\le r$, mamy $|z|\le1$.
+W pierścieniu wielomianów zachodzi
+identyczność
+\[
+ s(T)-1=-(T-1)^2(2T+1).
+\]
+Po podstawieniu $z$ i zastosowaniu silnej
+nierówności trójkąta otrzymujemy
+$|s(z)-1|\le r^2\max\{|2||z|,1\}\le r^2$.
+Dowody pozostają ważne w każdej charakterystyce,
+bo używaliśmy identyczności wielomianowych
+z całkowitymi współczynnikami i nie dzieliliśmy
+przez $2$ ani $3$.
+
+Ostatnią tezę dowodzimy indukcyjnie względem $j$.
+Dla $j=0$ jest ona założeniem. Jeśli zachodzi
+dla $j$, to $r^{2^j}<1$. Dla $x\notin U$
+stosujemy pierwszą z nierówności do
+$s^{\circ j}(g(x))$, a dla $x\in U$ drugą.
+W obu przypadkach błąd nie przekracza
+$(r^{2^j})^2=r^{2^{j+1}}$.
+Supremum spełnia to samo oszacowanie.
+\end{proof}
+
+\begin{przyklad}[Aproksymacja funkcji charakterystycznej klasy nieparzystej]
+\label{ani1:ex:odd-digit-polynomial}
+Niech $K=\mathbb Q_2$ oraz $U=1+2\mathbb Z_2$.
+Na $\mathbb Z_2$ funkcja $g(x)=x$ spełnia
+$|g(x)-\chi_U(x)|_2\le1/2$: dla
+$x\in2\mathbb Z_2$ mamy $|x|_2\le1/2$,
+a dla $x\in U$ mamy $|x-1|_2\le1/2$.
+Stosując \ref{ani1:lem:polynomial-sharpening}
+do $r=1/2$, otrzymujemy wielomiany
+$P_j(T)=s^{\circ j}(T)$ z błędem
+\[
+ \|P_j|_{\mathbb Z_2}-\chi_U\|_\infty
+ \le 2^{-2^j}.
+\]
+W szczególności $P_1(T)=3T^2-2T^3$,
+a błąd pierwszego przybliżenia nie przekracza
+$1/4$. Dla $x=2$ mamy $P_1(2)=12-16=-4$,
+$\chi_U(2)=0$ i $|-4|_2=1/4$, więc
+w tym przypadku oszacowanie jest dokładne.
+\end{przyklad}
+
+\section{Aproksymacja na zwartych podzbiorach ciała}
+
+\begin{lemat}[Podział zbioru według średnicy]
+\label{ani1:lem:diameter-split}
+Niech $S\subseteq K$ będzie zwartym zbiorem
+zawierającym co najmniej dwa punkty.
+Przyjmijmy
+\[
+ D=\operatorname{diam}S
+   =\max_{x,y\in S}|x-y|>0.
+\]
+Relacja $x\sim y$ na $S$ określona przez
+$|x-y|<D$ wyznacza skończony podział
+$S=C_1\cup\cdots\cup C_m$ na parami rozłączne,
+niepuste, zwarte zbiory otwarto-domknięte w $S$,
+przy czym $m\ge2$,
+\[
+ \operatorname{diam}C_i<D,\qquad
+ |x-y|=D\quad(x\in C_i,\ y\in C_j,\ i\ne j).
+\]
+Dla każdego $i$ funkcja charakterystyczna
+$\chi_{C_i}:S\to K$ jest granicą jednostajną
+ograniczeń wielomianów do $S$.
+\end{lemat}
+\begin{proof}
+Maksimum istnieje, bo funkcja
+$(x,y)\mapsto |x-y|$ jest ciągła na
+zwartym $S\times S$, i jest dodatnie,
+gdyż $S$ zawiera różne punkty.
+Relacja jest relacją równoważności:
+zwrotność i symetria wynikają z aksjomatów
+wartości bezwzględnej, a przechodniość
+z nierówności $|x-z|\le\max\{|x-y|,|y-z|\}$.
+Jej klasy są kulami otwartymi w przestrzeni
+$S$ o promieniu $D$. Na mocy
+\ref{ani1:thm:finite-ball-partitions}
+tworzą skończony podział na zbiory
+otwarto-domknięte, a więc zwarte w $S$.
+Istnieją dwa punkty o odległości $D$,
+więc są co najmniej dwie klasy.
+W każdej klasie odległości są mniejsze
+niż $D$; na iloczynie zwartej klasy przez
+siebie odległość osiąga maksimum, stąd
+średnica klasy jest ściśle mniejsza niż $D$.
+Dla różnych klas odległość nie jest
+mniejsza niż $D$, lecz nie przekracza
+średnicy $S$, zatem wynosi $D$.
+
+Ustalmy $i$, wybierzmy $a\in C_i$ oraz
+$b_j\in C_j$ dla $j\ne i$.
+Wszystkie mianowniki w wielomianie
+\[
+ h_i(T)=\prod_{\substack{1\le j\le m\\ j\ne i}}
+              \frac{T-b_j}{a-b_j}\in K[T]
+\]
+są niezerowe i mają wartość bezwzględną $D$.
+Niech
+$r=\max_{1\le j\le m}\operatorname{diam}C_j/D$.
+Z poprzednich ustaleń $0\le r<1$.
+
+Dla $x\in C_i$ każdy czynnik ma postać
+$1+u_j$, gdzie $u_j=(x-a)/(a-b_j)$
+spełnia $|u_j|\le r$. Jeśli skończony
+iloczyn takich czynników oznaczymy przez $H$,
+to $|H-1|\le r$. Istotnie, zaczynamy
+od pustego iloczynu $H=1$ i jeśli
+$|H-1|\le r$, to $|H|=1$ oraz
+\[
+ |H(1+u_j)-1|
+ =|(H-1)+Hu_j|\le\max\{r,r\}=r.
+\]
+Wynika $|h_i(x)-1|\le r$.
+Dla $x\in C_k$, $k\ne i$, czynnik
+z indeksem $k$ ma normę
+$|x-b_k|/D\le r$. Pozostałe czynniki
+mają normę nie większą niż $1$,
+ponieważ wszystkie odległości w $S$
+nie przekraczają $D$. Stąd $|h_i(x)|\le r$.
+Otrzymaliśmy $\|h_i|_S-\chi_{C_i}\|_\infty\le r<1$.
+Wielomiany $s^{\circ j}\circ h_i$ z
+\ref{ani1:lem:polynomial-sharpening}
+dają błąd $\le r^{2^j}$, który dąży do zera.
+\end{proof}
+
+\begin{lemat}[Przenoszenie aproksymacji na większy zbiór]
+\label{ani1:lem:polynomial-localization}
+Niech $S\subseteq K$ będzie niepustym zbiorem
+zwartym, $V\subseteq S$ niepustym zbiorem
+otwarto-domkniętym, a $U\subseteq V$ zbiorem
+otwarto-domkniętym w $V$. Załóżmy, że
+funkcja charakterystyczna $\chi_V:S\to K$
+jest granicą jednostajną wielomianów na $S$,
+a $\chi_U|_V:V\to K$ jest granicą jednostajną
+wielomianów na $V$. Wtedy $\chi_U:S\to K$
+jest granicą jednostajną wielomianów na $S$.
+\end{lemat}
+\begin{proof}
+Ustalmy $\varepsilon>0$. Wybieramy
+wielomian $h$ z
+$\sup_{x\in V}|h(x)-\chi_U(x)|<\varepsilon$.
+Liczba $M=\max\{1,\sup_{x\in S}|h(x)|\}$
+jest skończona z ciągłości $h$ i zwartości $S$.
+Wybieramy wielomian $g$ z
+$\|g|_S-\chi_V\|_\infty<\varepsilon/M$.
+Jako funkcje na $S$ zachodzi
+\[
+ gh-\chi_U=(g-\chi_V)h+\chi_V(h-\chi_U).
+\]
+Druga część jest zerowa poza $V$,
+a na $V$ ma normę supremum mniejszą
+niż $\varepsilon$. Pierwsza część
+ma normę nie większą niż
+$\|g|_S-\chi_V\|_\infty M<\varepsilon$.
+Stąd $\|gh|_S-\chi_U\|_\infty<\varepsilon$.
+Iloczyn $gh$ jest wielomianem.
+Wybierając kolejno $\varepsilon=1/n$
+dla całkowitych $n\ge1$, otrzymujemy
+żądaną zbieżność jednostajną.
+\end{proof}
+
+\begin{twierdzenie}[Aproksymacja funkcji charakterystycznych wielomianami]
+\label{ani1:thm:clopen-polynomial-approx}
+Niech $S\subseteq K$ będzie niepustym zbiorem
+zwartym. Dla dowolnego zbioru
+otwarto-domkniętego $U\subseteq S$ i
+$\varepsilon>0$ istnieje $P\in K[T]$
+taki, że
+\[
+ \|P|_S-\chi_U\|_\infty<\varepsilon .
+\]
+\end{twierdzenie}
+\begin{proof}
+Dla $U=\varnothing$ oraz $U=S$
+wybieramy wielomiany stałe $0$ i $1$.
+Załóżmy, że oba zbiory $U$ i $S\setminus U$
+są niepuste. Są one zwarte i rozłączne,
+więc ciągła funkcja odległości na
+$U\times(S\setminus U)$ osiąga minimum
+$\delta>0$. Równość $\delta=0$ oznaczałaby
+istnienie punktu wspólnego.
+Na mocy \ref{ani1:thm:finite-ball-partitions}
+podział $S$ na klasy relacji
+$|x-y|<\delta$ jest skończony;
+oznaczmy go przez $\mathcal D$.
+Żadna z jego części nie może zawierać
+punktów z obu zbiorów $U$ i $S\setminus U$.
+
+Wykażemy indukcyjnie względem liczby części
+podziału $\mathcal D$ w zwartym niepustym
+zbiorze $B\subseteq S$, będącym sumą pewnych
+części $\mathcal D$, że każda z tych części
+$A\subseteq B$ ma funkcję charakterystyczną
+$\chi_A|_B$ aproksymowalną wielomianami na $B$.
+
+Jeśli $B$ jest jedną częścią, funkcja
+$\chi_A|_B$ jest stałą $1$.
+Niech teraz $B$ będzie sumą $k\ge2$
+różnych części i załóżmy już wynik dla
+wszystkich takich zbiorów złożonych z mniej
+niż $k$ części. Średnica $D_B$ zbioru $B$
+jest co najmniej $\delta$, ponieważ
+wybierając punkty z dwóch różnych części
+$\mathcal D$ otrzymujemy odległość
+$\ge\delta$. Stosujemy
+\ref{ani1:lem:diameter-split} do $B$, otrzymując
+podział $B=B_1\cup\cdots\cup B_m$ z $m\ge2$.
+Każdy $B_j$ jest sumą pełnych części
+$\mathcal D$: jeśli zawiera $x$, a
+$|x-y|<\delta$ dla $y\in B$, to
+$|x-y|<D_B$, więc $y$ należy do tego samego
+$B_j$. Każdy $B_j$ jest niepusty i zawiera
+ściśle mniej niż $k$ części podziału
+$\mathcal D$, bo istnieją też inne $B_\ell$.
+Dla ustalonej części $A\subseteq B$
+wybieramy jedyne $B_j$ zawierające $A$.
+Z założenia indukcyjnego $\chi_A|_{B_j}$
+jest aproksymowalna wielomianami na $B_j$;
+z \ref{ani1:lem:diameter-split} funkcja
+$\chi_{B_j}|_B$ jest aproksymowalna na $B$.
+Wszystkie rozważane części są
+otwarto-domknięte w odpowiednich zbiorach.
+Lemat \ref{ani1:lem:polynomial-localization}
+daje aproksymację $\chi_A|_B$ na $B$,
+co kończy indukcję.
+
+Stosujemy wynik do $B=S$. Zbiór $U$
+jest sumą skończenie wielu parami rozłącznych
+części $\mathcal D$, powiedzmy $A_1,\ldots,A_l$.
+Dla każdego $A_i$ wybieramy wielomian $P_i$
+z błędem mniejszym niż $\varepsilon$ na $S$.
+Ponieważ $\chi_U=\sum_{i=1}^l\chi_{A_i}$,
+z silnej nierówności trójkąta wynika
+\[
+ \left\|\left.\sum_{i=1}^lP_i\right|_S-\chi_U\right\|_\infty
+ \le\max_{1\le i\le l}\|P_i|_S-\chi_{A_i}\|_\infty
+ <\varepsilon.
+\]
+Suma wielomianów jest żądanym $P$.
+Wszystkie kroki indukcji były skończone;
+nie zakładaliśmy dyskretności grupy wartości.
+\end{proof}
+
+\begin{twierdzenie}[Gęstość wielomianów na zbiorach zwartych]
+\label{ani1:thm:compact-polynomial-density}
+Niech $S\subseteq K$ będzie niepustym zbiorem
+zwartym. Dla każdej $f\in C(S,K)$ i
+$\varepsilon>0$ istnieje wielomian
+$P\in K[T]$ z $\|f-P|_S\|_\infty<\varepsilon$.
+\end{twierdzenie}
+\begin{proof}
+Z ultrametrycznego wyniku o aproksymacji
+funkcjami lokalnie stałymi
+(\ref{ani1:cor:locally-constant-approx})
+wybieramy lokalnie stałą funkcję
+$g:S\to K$ o skończonym obrazie
+$\{c_1,\ldots,c_l\}$ i
+$\|g-f\|_\infty<\varepsilon/2$.
+Zbiory $U_i=g^{-1}(\{c_i\})$ są
+otwarte przez lokalną stałość, a
+dopełnienie każdego jest sumą pozostałych
+otwartych zbiorów, więc są również
+domknięte. Mamy
+$g=\sum_{i=1}^l c_i\chi_{U_i}$.
+Niech $M=\max\{1,|c_1|,\ldots,|c_l|\}$.
+Z \ref{ani1:thm:clopen-polynomial-approx}
+wybieramy wielomiany $P_i$ z
+$\|P_i|_S-\chi_{U_i}\|_\infty
+ <\varepsilon/(2M)$. Dla $P=\sum_{i=1}^l c_iP_i$
+otrzymujemy dzięki nierówności ultrametrycznej
+\[
+ \|P|_S-g\|_\infty
+ \le\max_{1\le i\le l}
+      |c_i|\|P_i|_S-\chi_{U_i}\|_\infty
+ <\varepsilon/2.
+\]
+Ostatecznie $\|P|_S-f\|_\infty
+\le\max\{\|P|_S-g\|_\infty,\|g-f\|_\infty\}
+<\varepsilon$.
+\end{proof}
+
+\begin{przyklad}[Aproksymacja w charakterystyce dodatniej]
+\label{ani1:ex:positive-characteristic-approx}
+Niech $K=\mathbb F_q((t))$, gdzie $q$
+jest potęgą liczby pierwszej, a
+$|t|=\rho\in(0,1)$, oraz
+$A=\mathbb F_q[[t]]$ jak w
+\ref{ani1:ex:laurent-digit-projection}.
+Dla $a\in\mathbb F_q$ rozważmy wielomian
+$h_a(T)=1-(T-a)^{q-1}$ i zbiór
+$U_a=a+tA$. Jeżeli $x\in U_a$, to
+$|h_a(x)-1|=|x-a|^{q-1}\le\rho^{q-1}\le\rho$.
+Jeżeli $x\notin U_a$, jego reszta modulo $t$
+jest różna od $a$. Niezerowy element $u$ ciała
+$\mathbb F_q$ spełnia $u^{q-1}=1$:
+mnożenie przez $u$ permutuje $q-1$
+niezerowych elementów, więc porównanie
+ich iloczynów i skrócenie niezerowego
+iloczynu daje tę równość. Redukcja $h_a(x)$
+modulo $t$ wynosi zatem zero, więc
+$|h_a(x)|\le\rho$. W obu przypadkach
+$\|h_a|_A-\chi_{U_a}\|_\infty\le\rho$.
+Lemat \ref{ani1:lem:polynomial-sharpening}
+daje ciąg wielomianów $s^{\circ j}\circ h_a$
+o błędzie jednostajnym $\le\rho^{2^j}$.
+Dla $q=2$ mamy w charakterystyce $2$
+$s(T)=T^2$; przy $a=0$ wielomian $h_0(T)=1-T$,
+a dla $x=t$ błąd $j$-tego przybliżenia
+wynosi dokładnie $\rho^{2^j}$, ponieważ
+$(1-t)^{2^j}-1=-t^{2^j}$.
+\end{przyklad}
+
+\section{Niearchimedesowskie twierdzenie o aproksymacji przez podalgebry}
+
+Wersję rzeczywistą i zespoloną twierdzenia
+Stone'a--Weierstrassa rozpatrywano w
+\atlasref{AM2-12::ma2:thm:approx-stone-weierstrass}{AM2-12}
+oraz
+\atlasref{AM2-12::ma2:thm:approx-stone-complex}{AM2-12}.
+Tutaj stosujemy inny dowód: zamiast operacji
+maksimum i minimum funkcji rzeczywistych
+korzystamy z funkcji charakterystycznych
+zbiorów otwarto-domkniętych.
+Niech $X$ będzie niepustą zwartą
+przestrzenią ultrametryczną.
+
+\begin{definicja}[Podalgebra rozdzielająca punkty]
+\label{ani1:def:separating-algebra}
+Podalgebrą $C(X,K)$ nad $K$ nazywamy
+podprzestrzeń liniową $\mathcal A\subseteq C(X,K)$,
+dla której $fg\in\mathcal A$ zawsze,
+gdy $f,g\in\mathcal A$; iloczyn jest liczony
+punktowo przez $(fg)(x)=f(x)g(x)$.
+Mówimy, że $\mathcal A$ zawiera stałe,
+jeżeli dla każdego $c\in K$ funkcja
+$x\mapsto c$ należy do $\mathcal A$.
+Rozdziela punkty, jeśli dla dowolnych
+różnych $x,y\in X$ istnieje $f\in\mathcal A$
+taka, że $f(x)\ne f(y)$.
+\end{definicja}
+
+\begin{lemat}[Domknięcie podalgebry i składanie z wielomianami]
+\label{ani1:lem:closed-algebra-calculus}
+Niech $\mathcal A\subseteq C(X,K)$ będzie
+podalgebrą zawierającą stałe.
+Jej domknięcie $\mathcal B=\overline{\mathcal A}$
+w normie supremum jest podalgebrą
+zawierającą stałe. Dla $f\in\mathcal B$
+i $P\in K[T]$ funkcja $P\circ f$
+należy do $\mathcal B$.
+Jeśli $S=f(X)$ i $h\in C(S,K)$, to
+także $h\circ f\in\mathcal B$.
+\end{lemat}
+\begin{proof}
+Niech $f,g\in\mathcal B$;
+istnieją ciągi $f_n,g_n\in\mathcal A$
+zbieżne w normie supremum odpowiednio
+do $f,g$. Silna nierówność trójkąta
+oraz jednorodność normy dają
+$f_n+g_n\to f+g$ i $\alpha f_n\to\alpha f$
+dla każdego $\alpha\in K$. Zatem
+$f+g,\alpha f\in\mathcal B$.
+Ciąg $(g_n)$ jest ograniczony w normie:
+dla dostatecznie dużego $n$ zachodzi
+$\|g_n-g\|_\infty\le1$, więc
+$\|g_n\|_\infty\le\max\{1,\|g\|_\infty\}$,
+a pozostałe wyrazy są skończenie liczne.
+Z identyczności
+$f_ng_n-fg=(f_n-f)g_n+f(g_n-g)$
+wynika oszacowanie
+\[
+ \|f_ng_n-fg\|_\infty
+ \le\max\{\|f_n-f\|_\infty\|g_n\|_\infty,
+          \|f\|_\infty\|g_n-g\|_\infty\},
+\]
+którego prawa strona dąży do zera.
+Stąd $fg\in\mathcal B$. Ponieważ
+$\mathcal A\subseteq\mathcal B$,
+domknięcie zawiera stałe, a ze skończonego
+sumowania i mnożenia wynika
+$P\circ f\in\mathcal B$ dla każdego $P$.
+
+Zbiór $S=f(X)$ jest niepusty i zwarty
+jako obraz zwartej przestrzeni przez
+funkcję ciągłą. Z \ref{ani1:thm:compact-polynomial-density}
+istnieje ciąg wielomianów $P_n$ taki,
+że $\|P_n|_S-h\|_\infty\to0$. Wtedy
+\[
+ \|P_n\circ f-h\circ f\|_\infty
+ =\sup_{z\in S}|P_n(z)-h(z)|\longrightarrow0.
+\]
+Równość wynika z surjektywności
+$f:X\to S$. Z domkniętości $\mathcal B$
+otrzymujemy $h\circ f\in\mathcal B$.
+\end{proof}
+
+\begin{twierdzenie}[Niearchimedesowskie twierdzenie Stone'a--Weierstrassa]
+\label{ani1:thm:nonarch-stone-weierstrass}
+Niech $X$ będzie niepustą zwartą przestrzenią
+ultrametryczną. Podalgebra
+$\mathcal A\subseteq C(X,K)$ jest gęsta
+w normie supremum wtedy i tylko wtedy,
+gdy rozdziela punkty oraz dla każdego
+$x\in X$ istnieje $f\in\mathcal A$
+z $f(x)\ne0$.
+W szczególności dla podalgebry zawierającej
+stałe wystarcza rozdzielanie punktów.
+\end{twierdzenie}
+\begin{proof}
+Najpierw zakładamy, że $\mathcal A$
+zawiera stałe i rozdziela punkty.
+Niech $\mathcal B$ będzie jej domknięciem.
+Z \ref{ani1:lem:closed-algebra-calculus}
+jest to domknięta podalgebra zawierająca
+stałe i zamknięta na składanie funkcji
+z ciągłymi funkcjami na ich obrazach.
+
+\emph{Krok 1. Rozdzielanie par zbiorami.}
+Niech $x\ne y$ w $X$. Wybieramy
+$f\in\mathcal A$ z $f(x)\ne f(y)$.
+W zwartym $S=f(X)$ kula
+\[
+ W=\{z\in S:|z-f(x)|<|f(x)-f(y)|\}
+\]
+jest otwarto-domknięta na mocy
+\ref{ani1:thm:ultrametric-balls}.
+Zatem $\chi_W:S\to K$ jest ciągła
+(jest stała na $W$ i jego otwartym
+dopełnieniu). Z poprzedniego lematu
+$\chi_W\circ f\in\mathcal B$.
+Definiujemy $V_{x,y}=f^{-1}(W)$.
+Jest to zbiór otwarto-domknięty w $X$,
+zawierający $x$, ale nie zawierający $y$,
+a $\chi_{V_{x,y}}=\chi_W\circ f\in\mathcal B$.
+
+\emph{Krok 2. Funkcje charakterystyczne.}
+Niech $U\subseteq X$ będzie otwarto-domknięty.
+Jeśli $U=\varnothing$ lub $U=X$,
+odpowiednia funkcja charakterystyczna
+jest stałą, więc należy do $\mathcal B$.
+W przeciwnym razie ustalmy $x\in U$.
+Dla każdego $y\in X\setminus U$ bierzemy
+$V_{x,y}$ z kroku 1. Zbiory
+$X\setminus V_{x,y}$ tworzą otwarte
+pokrycie zwartego $X\setminus U$;
+wybieramy skończone podpokrycie
+z indeksami $y_1,\ldots,y_l$. Zbiór
+$V_x=\bigcap_{j=1}^l V_{x,y_j}$
+jest otwarto-domknięty, zawiera $x$
+i jest zawarty w $U$. Ponadto
+$\chi_{V_x}=\prod_{j=1}^l\chi_{V_{x,y_j}}$,
+więc należy do $\mathcal B$.
+Rodzina $(V_x)_{x\in U}$ jest otwartym
+pokryciem zwartego $U$; istnieje skończone
+podpokrycie $V_{x_1},\ldots,V_{x_k}$,
+którego suma zbiorów jest dokładnie $U$.
+Identyczność punktowa
+\[
+ \chi_U=1-\prod_{i=1}^k(1-\chi_{V_{x_i}})
+\]
+wynika z tego, że iloczyn po prawej
+przed odjęciem jest równy $1$ dokładnie
+poza sumą zbiorów, a wewnątrz niej $0$.
+Zatem $\chi_U\in\mathcal B$.
+
+\emph{Krok 3. Gęstość.}
+Na mocy \ref{ani1:cor:locally-constant-approx}
+każda $f\in C(X,K)$ jest granicą jednostajną
+funkcji lokalnie stałych o skończonym obrazie.
+Każda z nich jest skończoną kombinacją
+liniową funkcji charakterystycznych jej
+otwarto-domkniętych poziomic, więc należy
+do $\mathcal B$ z kroku 2. Ponieważ
+$\mathcal B$ jest domknięta, $f\in\mathcal B$.
+To dowodzi gęstości w przypadku stałych.
+
+\emph{Krok 4. Podalgebra bez założenia o stałych.}
+Niech $\mathcal A$ rozdziela punkty i
+nie zeruje się jednocześnie w żadnym punkcie.
+Podalgebra
+$\mathcal A^+=\{f+c:f\in\mathcal A,\ c\in K\}$
+zawiera stałe i rozdziela punkty.
+Jest podalgebrą, bo iloczyn
+$(f+c)(g+d)=fg+df+cg+cd$ ma tę samą
+postać. Z kroków 1--3 jest gęsta.
+Oznaczmy $\mathcal B=\overline{\mathcal A}$.
+Dla $f\in\mathcal A$ oraz $h\in C(X,K)$
+wybieramy $h_n=f_n+c_n\in\mathcal A^+$
+z $\|h_n-h\|_\infty\to0$. Każdy iloczyn
+$f h_n=ff_n+c_nf$ należy do $\mathcal A$.
+Z oszacowania
+$\|fh_n-fh\|_\infty\le\|f\|_\infty
+\|h_n-h\|_\infty$ wynika $fh\in\mathcal B$.
+
+Dla każdego $x\in X$ wybieramy
+$f_x\in\mathcal A$ z $f_x(x)\ne0$.
+Otwarte zbiory $W_x=\{y\in X:
+ |f_x(y)-f_x(x)|<|f_x(x)|\}$ pokrywają $X$.
+Są otwarto-domknięte jako przeciwobrazy
+kul otwarto-domkniętych; na $W_x$
+mamy $|f_x(y)|=|f_x(x)|>0$, z reguły
+nierównych wartości z \ref{ani1:lem:nonarch-norm-calculus}. Ze zwartości wybieramy
+skończone pokrycie $W_{x_1},\ldots,W_{x_m}$,
+a następnie tworzymy rozłączny podział
+$U_1=W_{x_1}$,
+$U_i=W_{x_i}\setminus\bigcup_{j<i}W_{x_j}$
+dla $2\le i\le m$. Każdy $U_i$
+jest otwarto-domknięty, może być pusty
+i zawiera się w $W_{x_i}$.
+Definiujemy $h_i:X\to K$ przez
+$h_i(y)=1/f_{x_i}(y)$ dla $y\in U_i$
+i $h_i(y)=0$ poza $U_i$.
+Jest dobrze określona i ciągła,
+bo mianownik jest niezerowy na $U_i$,
+odwracanie w ciele jest ciągłe,
+a obie części dziedziny są otwarte.
+Mamy $f_{x_i}h_i=\chi_{U_i}\in\mathcal B$
+na mocy pierwszego akapitu kroku 4.
+Suma tych iloczynów wynosi $1$,
+gdyż $U_i$ tworzą rozłączny podział $X$.
+Domknięcie $\mathcal B$ jest podprzestrzenią
+liniową i podalgebrą na mocy argumentu
+o ciągłości działań z dowodu
+\ref{ani1:lem:closed-algebra-calculus}
+(nie wymaga on obecności stałych).
+Zatem $\mathcal B$ zawiera $1$ i wszystkie
+stałe oraz rozdziela punkty, gdyż
+zawiera $\mathcal A$. Stosując do niej
+kroki 1--3, otrzymujemy
+$\mathcal B=\overline{\mathcal B}=C(X,K)$.
+
+\emph{Krok 5. Konieczność warunków.}
+Jeżeli dla pewnych $x\ne y$ wszystkie
+$f\in\mathcal A$ spełniają $f(x)=f(y)$,
+ta sama równość zachodzi dla granic w
+normie supremum, ponieważ obliczanie
+wartości w punkcie jest ciągłe
+($|f(x)-g(x)|\le\|f-g\|_\infty$).
+Jednak funkcja charakterystyczna kuli
+$\{z\in X:d_X(z,x)<d_X(x,y)\}$
+jest ciągła i ma wartości $1$ w $x$
+oraz $0$ w $y$. Przeczy to gęstości.
+Jeśli istnieje $x$ z $f(x)=0$
+dla wszystkich $f\in\mathcal A$,
+również wszystkie funkcje z domknięcia
+zerują się w $x$, a stała $1$ nie.
+Także w tym przypadku nie ma gęstości.
+Dowodzi to konieczności obu warunków
+oraz całej równoważności.
+\end{proof}
+
+\begin{przyklad}[Rola poszczególnych założeń o podalgebrze]
+\label{ani1:ex:separating-algebra-failures}
+Dla $X=\mathbb Z_2$ i $K=\mathbb Q_2$
+podalgebra $\mathcal A_1$ funkcji
+$f\in C(X,K)$ spełniających $f(0)=0$
+rozdziela punkty, gdyż zawiera funkcję
+$x\mapsto x$. Nie jest gęsta,
+ponieważ $\|1-f\|_\infty\ge
+|1-f(0)|_2=1$ dla każdego $f\in\mathcal A_1$.
+Brak warunku niezerowania się w punkcie
+$0$ uniemożliwia aproksymację stałej $1$.
+Podalgebra $\mathcal A_2=L_1(K)$ z
+\ref{ani1:def:finite-level-functions}
+zawiera stałe i nie zeruje się jednocześnie
+w żadnym punkcie, ale nie rozdziela
+punktów $0$ i $2$; wszystkie jej funkcje
+są stałe na $2\mathbb Z_2$.
+Funkcja $\chi_{4\mathbb Z_2}$
+ma różne wartości w tych punktach,
+a dla $g\in\mathcal A_2$ zachodzi
+\[
+ 1=|\chi_{4\mathbb Z_2}(0)-\chi_{4\mathbb Z_2}(2)|_2
+ \le \max\{|\chi_{4\mathbb Z_2}(0)-g(0)|_2,
+           |\chi_{4\mathbb Z_2}(2)-g(2)|_2\}
+ \le\|\chi_{4\mathbb Z_2}-g\|_\infty .
+\]
+Zatem także $\mathcal A_2$ nie jest gęsta.
+W obu przypadkach funkcja zerowa
+daje błąd dokładnie $1$.
+\end{przyklad}
+
+\section{Konsekwencje i ograniczenia}
+
+\begin{wniosek}[Aproksymacja na zwartych zbiorach wektorowych]
+\label{ani1:cor:multivariate-polynomial-density}
+Niech $d\ge1$ będzie liczbą całkowitą,
+a $S\subseteq K^d$ niepustym zbiorem zwartym
+w metryce $d_\infty(x,y)=\max_{1\le i\le d}|x_i-y_i|$.
+Ograniczenia wielomianów z $K[T_1,\ldots,T_d]$
+do $S$ są gęste w $C(S,K)$.
+\end{wniosek}
+\begin{proof}
+Metryka $d_\infty$ jest ultrametryką
+na mocy normy maksimum z rozdziału
+\ref{ani1:ch:normed-spaces}. Ograniczenia
+wielomianów są ciągłe jako skończone sumy
+i iloczyny ciągłych współrzędnych.
+Tworzą podalgebrę zawierającą stałe.
+Dla różnych $x,y$ istnieje współrzędna
+$i$ z $x_i\ne y_i$, a funkcja
+wielomianowa $T_i|_S$ rozdziela te punkty.
+Wszystkie hipotezy
+\ref{ani1:thm:nonarch-stone-weierstrass}
+są spełnione, zatem zachodzi gęstość.
+\end{proof}
+
+\begin{wniosek}[Wartości w przestrzeni unormowanej]
+\label{ani1:cor:vector-valued-approx}
+Niech $X$ będzie niepustą zwartą
+przestrzenią ultrametryczną, $E$ niearchimedesową
+przestrzenią Banacha nad $K$, a $\mathcal A$
+podalgebrą spełniającą warunki
+\ref{ani1:thm:nonarch-stone-weierstrass}.
+Dla każdej $f\in C(X,E)$ i $\varepsilon>0$
+istnieją $m\ge1$, $u_i\in E$
+i $a_i\in\mathcal A$, $1\le i\le m$,
+takie, że
+\[
+ \sup_{x\in X}\left\|f(x)-\sum_{i=1}^m a_i(x)u_i\right\|
+ <\varepsilon.
+\]
+W szczególności na zwartym $S\subseteq K^d$
+każdą funkcję ciągłą o wartościach w $E$
+można aproksymować skończonymi sumami
+wielomianów skalarnych pomnożonych przez wektory.
+\end{wniosek}
+\begin{proof}
+Stosujemy \ref{ani1:cor:locally-constant-approx}
+z metryką wyznaczoną przez normę w $E$.
+Istnieje lokalnie stałe $g:X\to E$
+o skończonym obrazie $\{u_1,\ldots,u_m\}$
+z $\|f-g\|_\infty<\varepsilon/2$.
+Jak w dowodzie \ref{ani1:thm:compact-polynomial-density},
+poziomice $U_i=g^{-1}(\{u_i\})$ są
+otwarto-domknięte i
+$g(x)=\sum_{i=1}^m\chi_{U_i}(x)u_i$.
+Niech $M=\max\{1,\|u_1\|,\ldots,\|u_m\|\}$.
+Na mocy \ref{ani1:thm:nonarch-stone-weierstrass}
+dla każdego $i$ wybieramy
+$a_i\in\mathcal A$ z
+$\|a_i-\chi_{U_i}\|_\infty<\varepsilon/(2M)$.
+Funkcja $h(x)=\sum_{i=1}^m a_i(x)u_i$
+jest ciągła przez ciągłość działań.
+Z jednorodności i silnej nierówności
+trójkąta normy w $E$ otrzymujemy
+\[
+ \|g-h\|_\infty
+ \le\max_{1\le i\le m}\|\chi_{U_i}-a_i\|_\infty\|u_i\|
+ <\varepsilon/2.
+\]
+Stąd $\|f-h\|_\infty<\varepsilon$.
+W szczególnym przypadku przyjmujemy
+$\mathcal A$ równą podalgebrze ograniczeń
+wielomianów z \ref{ani1:cor:multivariate-polynomial-density}.
+\end{proof}
+
+\begin{przyklad}[Brak globalnej aproksymacji wielomianowej na ciele lokalnym]
+\label{ani1:ex:noncompact-polynomial-obstruction}
+Niech $p$ będzie liczbą pierwszą, $K=\mathbb Q_p$ i
+$P(T)=\sum_{j=0}^d a_j T^j$
+będzie wielomianem stopnia $d\ge1$,
+z $a_d\ne0$. Dla wszystkich dostatecznie
+dużych $R=|x|_p$ zachodzi
+$|a_j|_p R^j<|a_d|_p R^d$ dla każdego $j<d$:
+dla $a_j\ne0$ wystarczy wybrać
+$R>(|a_j|_p/|a_d|_p)^{1/(d-j)}$,
+a zerowe współczynniki nie wprowadzają
+ograniczenia. Więc na mocy reguły
+jednego dominującego składnika
+(\ref{ani1:lem:nonarch-norm-calculus})
+$|P(x)|_p=|a_d|_p |x|_p^d$ dla takich $x$.
+Podstawiając $x=p^{-n}$ dla $n\to+\infty$,
+otrzymujemy $|P(p^{-n})|_p\to+\infty$.
+Żaden niestały wielomian nie jest ograniczony
+na $\mathbb Q_p$.
+
+Funkcja $\chi_{\mathbb Z_p}:\mathbb Q_p\to\mathbb Q_p$
+jest ograniczona i ciągła o zwartym nośniku.
+Jeżeli jakiś wielomian $P$ miałby skończony
+błąd jednostajny względem tej funkcji,
+to z nierówności
+$|P(x)|_p\le\max\{|P(x)-\chi_{\mathbb Z_p}(x)|_p,1\}$
+byłby ograniczony, czyli musiałby być stały.
+Dla dowolnej stałej $c\in\mathbb Q_p$
+błąd wynosi $\max\{|c|_p,|1-c|_p\}\ge1$,
+bo $1\le\max\{|c|_p,|1-c|_p\}$.
+Stała zerowa daje błąd równy $1$.
+Zatem na całym ciele $\mathbb Q_p$
+aproksymacja jednostajna wielomianami nie
+zastępuje aproksymacji funkcjami lokalnie
+stałymi o zwartym nośniku z
+\ref{ani1:thm:c0-density}.
+\end{przyklad}
