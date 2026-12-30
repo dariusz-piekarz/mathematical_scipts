@@ -89,3 +89,7 @@ Następnie: DG-01 — odczyty E3/DG-01 i S3/R3 z DK-01 domknięte merytorycznie 
 ## Wspólny S3/R3 z DK-01 DG-02 (29.12.2026)
 
 [Raport](../../sources/pl/dg_td_split_2026_12_16/dg01_03/DG-02-DK01.md). Wspólny S3/R3 z DK-01 DG-02: pełne 4/4 sekcje, R3 31/31, S3 31/31 lokalnie, 5 dowodów, 11 przykładów, 6 TikZ i tekst ciągły. 110 lokalnych doprecyzowań. Blob `c7120705c353adf4db0b6cf28383debae6574cdc`. Zachowano 26/26 etykiet, 6/6 TikZ, 22 wcześniejsze zwykłe i 4 kwalifikowane odsyłacze; 23/23 zwykłe i 4/4 kwalifikowane cele zgodne źródłowo. Nie ponawiano E3/DG-01 ani 53 kontroli rachunkowych; rewalidacja delty lokalna. Formalne bramki, odbiór techniczny i aktywacja otwarte. Następnie DG-03 odczyt naprawczy, równolegle centralne rozliczenie DG-01/02. Bez zmian DG4/TD4.
+
+## Audyt naprawczy DG-03, część 1/2 (30.12.2026)
+
+[Raport](../../sources/pl/dg_td_split_2026_12_16/dg01_03/DG-03-audyt-naprawczy-01.md). DG-03, audyt naprawczy część 1/2: sekcje 1–3, 21 jednostek, 3 dowody, 8 przykłady, 3 TikZ i tekst ciągły. 91 lokalnych zmian, w tym uzupełnienie związku ramki z bazą modułu oraz dowodu gładkiej zależności ODE. Blob `562b4486fa4bcad5fd7deb0d1de77274778f4f05`. Wszystkie 46 etykiet, 10 TikZ, 11 proof, 17 przykładów i 65 wcześniejszych wystąpień odsyłaczy zachowane; sekcje 4–7 identyczne. AT-11 potwierdzony jako właściciel Poincarégo–Hopfa, AA-57 jako historyczny odsyłacz do Algebr Liego (rozdział 02), holonomia docelowo DG-11 — centralny resolver otwarty. Dalej część 2/2 od w. 1479; potem wspólny E3/DG-01 i S3/R3 z DK-01. Bez CI/PDF, aktywacji i zmian DG4/TD4.
