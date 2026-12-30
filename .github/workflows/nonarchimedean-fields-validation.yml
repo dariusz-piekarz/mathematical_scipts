@@ -1,0 +1,62 @@
+name: Nonarchimedean fields book
+on:
+  push:
+    branches: [biblioteka-matematyczna-iteracja-6]
+    paths:
+      - 'chapters/pl/nonarchimedean_fields/**'
+      - 'books/pl/nonarchimedean_fields.tex'
+      - 'catalog/nonarchimedean_fields_manifest.json'
+      - 'application/config/preambles/TCN.tex'
+      - 'application/tests/test_nonarchimedean_fields_integration.py'
+      - 'tools/tests/test_nonarchimedean_fields_ch*.py'
+      - 'audits/nonarchimedean_fields/*-regression.py'
+      - '.github/workflows/nonarchimedean-fields-validation.yml'
+  pull_request:
+    branches: [biblioteka-matematyczna-iteracja-6]
+    paths:
+      - 'chapters/pl/nonarchimedean_fields/**'
+      - 'books/pl/nonarchimedean_fields.tex'
+      - 'catalog/nonarchimedean_fields_manifest.json'
+      - 'application/config/preambles/TCN.tex'
+      - 'application/tests/test_nonarchimedean_fields_integration.py'
+      - 'tools/tests/test_nonarchimedean_fields_ch*.py'
+      - 'audits/nonarchimedean_fields/*-regression.py'
+      - '.github/workflows/nonarchimedean-fields-validation.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  tcn-pdf:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Validate TCN source manifest and structure
+        run: |
+          python tools/generate_measure_manifests.py --book TCN --check
+          python -m unittest discover -s tools/tests -p 'test_nonarchimedean_fields_ch*.py' -v
+          python -m unittest application.tests.test_nonarchimedean_fields_integration -v
+          python tools/sync_code_listings.py --check
+          for test in audits/nonarchimedean_fields/*-regression.py; do python "$test"; done
+      - name: Install TeX packages
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y --no-install-recommends latexmk lmodern texlive-latex-extra texlive-lang-polish texlive-fonts-recommended
+      - name: Compile and check TCN
+        working-directory: books/pl
+        run: |
+          out="$RUNNER_TEMP/tcn"
+          mkdir -p "$out"
+          latexmk -pdf -interaction=nonstopmode -halt-on-error "-outdir=$out" nonarchimedean_fields.tex
+          expected=$(python -c 'import json; d=json.load(open("../../catalog/books.json")); print(len(next(b for b in d["books"] if b["id"]=="nonarchimedean_fields")["chapters"]))')
+          test "$(grep -F -c '\contentsline {chapter}' "$out/nonarchimedean_fields.toc")" -eq "$expected"
+          if grep -aE 'undefined references|multiply defined|destination with the same identifier|Overfull \\[hv]box|Missing character|Token not allowed in a PDF string' "$out/nonarchimedean_fields.log"; then
+            exit 1
+          fi
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: TCN-PDF
+          path: ${{ runner.temp }}/tcn/nonarchimedean_fields.*

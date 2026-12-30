@@ -33,6 +33,7 @@ GROUPS = {
     "rga": ("real_analytic_geometry",),
     "gom": ("o_minimal_geometry",),
     "tl": ("elementary_number_theory",),
+    "tcn": ("nonarchimedean_fields",),
     "amm": ("metric_measure_analysis",),
     "grtop": ("topological_groups",),
     "da": ("differential_algebra",),

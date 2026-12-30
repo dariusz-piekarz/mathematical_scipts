@@ -1,0 +1,13 @@
+# TCN — globalny odbiór i aktywacja źródeł
+
+42 rozdziały i wprowadzenie. 523 formalne jednostki, 357 środowisk dowodów, 80 przykładów, 1063 odsyłacze w lokalnych rejestrach. 71 różnych ścieżek zależności, pełne porównanie blobów lokalnych odbiorów z e62dc8e przed aktywacją: 42/42 źródła, wszystkie zależności identyczne.
+
+Globalna kontrola zakresu: podstawy wartościowań i ciała p-adyczne (1–10), rozszerzenia i henselowskość (11–17), ciała lokalne, ramifikacja i CFT (18–28), ciała szeregów i modelowoteoretyczne (29–35), hiperrzeczywiste, transfer i surrealne (36–42). Nie przeniesiono jako duplikatów fundamentów z AM1, MOD, DA, AP, TL, GRTOP. Zależności i dowody zachowano zgodnie z raportami lokalnymi. Rozróżnienie przypadku rangi jeden i dowolnej rangi, charakterystyki równej i mieszanej, ciał z lokalną zwartością oraz bez niej. W rozdziałach 35 i 42 głębokie wyniki oznaczono jako zewnętrzne z dokładnymi źródłami; reszta zgodnie z lokalnymi raportami. Części analityczne i miara Loeba pozostają poza TCN.
+
+Trzy korekty terminologiczne w globalnym przebiegu: TCN-27 „włożeniu” → „zanurzeniu”, 30 „wielu wkładach” → „wielu składnikach”, 40 „włączymy do języka” → „dodamy do języka”. Odczyt zmienionych kontekstów i 5 rekordów zależności dotkniętych terminologicznie; formuły, hipotezy i odsyłacze niezmienione. Raporty punktowe i macierz aktualnych blobów w 2026-12-30-TCN-globalne-wejscia-i-zaleznosci.json. Bez fikcyjnego powtarzania odebranych wcześniej dowodów.
+
+Aktywacja 43 źródeł, kopie bajtowo identyczne z wersjami roboczymi, master, preambuła, manifest z SHA256, Reader, routing i dedykowany workflow. TCN-00 sprawdzono odrębnie. Wstępny lokalny test struktur 2/2 i integracji 3/3 PASS, w tym dokładne cele wszystkich odsyłaczy w Readerze. Synchronizacja listingów PASS. Dotychczasowy PDF diagnostyczny 259 stron, nie jest produkcyjny. Formalne bramki CI/PDF i rejestry przyjęcia pozostają otwarte do potwierdzenia kandydata.
+
+W preflight różnic Git usunięto siedem końcowych białych znaków w sześciu rozdziałach 13/16/22/28/30/35. W miejscach jawnego odstępu LaTeX zachowano komendę odstępu przez komentarz. Rewalidacja techniczna i powiązania zapisane w osobnych raportach oraz macierzy; nie zmieniono dowodów, etykiet ani znaczenia. Nie ponawiano niezmienionych audytów.
+
+Lokalna regresja: 42/42 skrypty wykonane bez błędu; routing 23/23, bramka strukturalna 2/2, Reader 3/3, listingi PASS. Lokalny systemowy pdfTeX nie ma formatu pdflatex, a lokalna paczka Tectonic nie zawiera metryk T1 dla produkcyjnej preambuły; nie oznaczamy tego jako PASS PDF. Dedykowane CI instaluje wymagane pakiety i kompiluje wyłącznie TCN.

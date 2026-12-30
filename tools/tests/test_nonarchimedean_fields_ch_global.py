@@ -1,0 +1,35 @@
+"""Full-source and exact audit identity gate for TCN-00 through TCN-42."""
+from pathlib import Path
+import json,re,subprocess,sys,unittest
+ROOT=Path(__file__).resolve().parents[2]
+sys.path.insert(0,str(ROOT/'tools'))
+from check_math_standards import context_scan
+
+class TCNCompleteness(unittest.TestCase):
+    def test_chapter_sources(self):
+        book=next(b for b in json.loads((ROOT/'catalog/books.json').read_text(encoding='utf-8'))['books'] if b['id']=='nonarchimedean_fields')
+        self.assertEqual(len(book['chapters']),43)
+        for i,p in enumerate(book['chapters']):
+            with self.subTest(chapter=i):
+                file=ROOT/p
+                source=file.read_text(encoding='utf-8')
+                self.assertEqual(Path(p).name[:2],f'{i:02}')
+                self.assertEqual(file.read_bytes(),(ROOT/'drafts/pl/nonarchimedean_fields'/file.name).read_bytes())
+                if i==0:
+                    self.assertEqual(source.count(r'\chapter*{'),1)
+                else:
+                    self.assertEqual(len(re.findall(r'\\chapter(?:\[[^]]*\])?\{', source)),1)
+                    self.assertGreater(source.count(r'\begin{proof}'),0)
+                self.assertEqual(source.count(r'\begin{proof}'),source.count(r'\end{proof}'))
+                self.assertFalse(re.search(r'(?<![\\A-Za-z])(?:qquad|quad)\b',source))
+                self.assertFalse(re.search(r'\\begin\{(?:zadanie|exercise|problem|cwiczenie)\}',source))
+                self.assertFalse(context_scan(source,p))
+                reports=list((ROOT/'audits/nonarchimedean_fields').glob(f'*-TCN-{i:02}-*'))
+                blob=subprocess.check_output(['git','hash-object',str(file)],cwd=ROOT,text=True).strip()
+                self.assertTrue(any(blob in r.read_text(encoding='utf-8') for r in reports),(i,blob))
+    def test_regression_coverage(self):
+        files=sorted(int(re.search(r'(?:tcn|TCN-)([0-9]{2})-regression.py', p.name)[1]) for p in (ROOT/'audits/nonarchimedean_fields').glob('*-regression.py'))
+        self.assertEqual([f'{x:02}' for x in files],[f'{i:02}' for i in range(1,43)])
+
+if __name__=='__main__':
+    unittest.main()
