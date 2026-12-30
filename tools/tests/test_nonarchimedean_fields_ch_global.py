@@ -27,6 +27,24 @@ class TCNCompleteness(unittest.TestCase):
                 reports=list((ROOT/'audits/nonarchimedean_fields').glob(f'*-TCN-{i:02}-*'))
                 blob=subprocess.check_output(['git','hash-object',str(file)],cwd=ROOT,text=True).strip()
                 self.assertTrue(any(blob in r.read_text(encoding='utf-8') for r in reports),(i,blob))
+    def test_explicit_mathematical_names(self):
+        # The owner requires the name of the mathematical object, not just
+        # a surname. Focus this gate on heading shorthand and known defects.
+        forbidden = (
+            r'\\(?:section|subsection|chapter)\*?(?:\[[^]]*\])?\{\s*(?:Frobenius|Lubin--Tate|Levi-Civity)(?=\s|[,}])',
+            r'\\chapter\[\s*(?:Frobenius|Lubin--Tate|Levi-Civity)(?=\s|[,\]])',
+            r'\[(?:Obraz Frobeniusa|Własności konstrukcji Witta|Domkniętość algebraiczna Levi-Civity|Realizacja Levi-Civity|Postać nośników Levi-Civity|Przewodniki poziomów Lubina--Tate)',
+            r'(?m)^Frobenius (?=jest|\$)',
+            r'jako Frobenius\.',
+            r'injektywności Frobeniusa',
+            r'skończonych Laurentów',
+        )
+        for path in (ROOT/'chapters/pl/nonarchimedean_fields').glob('*.tex'):
+            content = path.read_text(encoding='utf-8')
+            for pattern in forbidden:
+                with self.subTest(path=path.name, pattern=pattern):
+                    self.assertIsNone(re.search(pattern, content))
+
     def test_regression_coverage(self):
         files=sorted(int(re.search(r'(?:tcn|TCN-)([0-9]{2})-regression.py', p.name)[1]) for p in (ROOT/'audits/nonarchimedean_fields').glob('*-regression.py'))
         self.assertEqual([f'{x:02}' for x in files],[f'{i:02}' for i in range(1,43)])
