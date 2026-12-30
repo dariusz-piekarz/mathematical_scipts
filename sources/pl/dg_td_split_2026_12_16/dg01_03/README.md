@@ -36,3 +36,7 @@ Odczyt naprawczy pełnego DG-02 zakończony: [raport](DG-02-audyt-naprawczy.md),
 ## DG-03 — audyt naprawczy, część 2/2 (30.12.2026)
 
 [Raport](DG-03-audyt-naprawczy-02.md). DG-03, audyt naprawczy część 2/2: sekcje 4–7, 26 jednostek, 8 dowodów, 9 przykładów, 7 TikZ i tekst ciągły. 55 lokalnych zmian, w tym dziedziny i sklejanie maksymalnego przepływu, rozkład Frobeniusa, lokalność komutowania, cofnięcie pola i ewolucja do końców przedziału. Blob `7b4d7f40037927576cd75f2185f2f12b40af5870`. Pełny odczyt naprawczy: 7/7 sekcji, 47 jednostek, 11 dowodów, 17 przykładów, 10 ilustracji, 146 zmian; sekcje 1–3 identyczne, wszystkie 46 etykiet, 10 TikZ i wcześniejsze odsyłacze zachowane. Trzy centralne cele routingu nadal otwarte. Dalej wspólny E3/DG-01, następnie S3/R3 z DK-01. Formalne bramki, odbiór techniczny i aktywacja otwarte. Bez PDF/CI i zmian DG4/TD4.
+
+## DG-03 — wspólny E3/DG-01, część 1/2 (30.12.2026)
+
+[Raport](DG-03-E3-DG01-01.md). Wspólny E3/DG-01 DG-03, część 1/2: sekcje 1–3, DG-01 21/47 jednostek i 3/11 proof, E3 8/17 przykładów (direct_e3_review), 3/10 TikZ i tekst ciągły. 19 miejscowych doprecyzowań istniejącego materiału; bez nowych przykładów czy twierdzeń. Blob `3a2298d456bf00a83bd27b3697f91b613d3a74a1`. Zachowano wszystkie 46 etykiet, 10 TikZ, 11 proof, 17 przykładów i wcześniejsze odsyłacze; sekcje 4–7 identyczne. Wykorzystano wcześniejsze zgodne rachunki analityczne. Dalej część 2/2 od w. 1539, potem S3/R3 z DK-01. Formalne bramki i odbiór techniczny otwarte. Bez PDF/CI i zmian DG4/TD4.
