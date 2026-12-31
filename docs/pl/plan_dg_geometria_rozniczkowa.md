@@ -14,7 +14,7 @@
 | Partia | Zakres | Stan |
 | --- | --- | --- |
 | DG-01–03 | Rozmaitości, wiązki, pola i przepływy | Audyty lokalne i izolowany skład zakończone; centralny routing, CI/PDF i aktywacja otwarte |
-| DG-04–05 | Formy, rachunek Cartana, orientacja, Stokes, pomost de Rhama | DG-04 przekazany centralnie i zamrożony; DG-05 złożony, odczyt naprawczy następny; aktywacja otwarta |
+| DG-04–05 | Formy, rachunek Cartana, orientacja, Stokes, pomost de Rhama | DG-04 przekazany centralnie i zamrożony; DG-05 po odczycie naprawczym, wspólny E3/DG-01 następny; aktywacja otwarta |
 | DG-06–09 | Metryki, koneksje, geodezyjne, krzywizna | Oczekuje; uporządkować stare DG11–14 |
 | DG-10–12 | Wariacja, porównania, holonomia, geometria podrozmaitości | Oczekuje; rozdzielić stare DG14/DG16 i rozliczyć granicę TD |
 | DG-13–16 | Wiązki główne, Chern–Weil, Hodge, Spin/Dirac | Oczekuje; ogólnowymiarowy materiał R27–28, nie przejmować części 4D |
@@ -141,3 +141,11 @@ Następnie: DG-01 — odczyty E3/DG-01 i S3/R3 z DK-01 domknięte merytorycznie 
 ## DG-05 — złożenie istniejącego materiału (01.01.2027)
 
 [Raport](../../sources/pl/dg_td_split_2026_12_16/dg04_05/DG-05-zlozenie.md). DG-05 złożony na istniejącym materiale DG10/AT09, blob `ff8b0ab0277d923f52375e8e4ed883c47173564d`: 4 sekcje, 16 jednostek, 8 dowodów, 5 przykładów, 3/3 zachowane TikZ, 3/3 indeksy historyczne. 19/19 starych jednostek DG10-u13–u31 rozliczonych: 15 fizycznie w DG05, 4 klasyczne twierdzenia/wzory kanonicznie AM2-40. 25/25 historycznych etykiet (21 fizycznych, 4 wymagają aliasów do AM2-40), 24 etykiety kandydata, 0 kolizji DG01–04; 36/36 zwykłych, 11/11 kwalifikowanych wystąpień źródłowo rozliczone, oba self-testy PASS, 0 naruszeń. AT09 ma zgodny odebrany blob; zachowano dowody i delta do odczytu. DG01–04 zamrożone; bez zmian aktywnych skryptów i centralnych rejestrów. Następnie odczyt naprawczy DG05; formalne E3/DG-01, DK-01, resolver, CI/PDF i aktywacja otwarte.
+
+## Zasada migracji DG (zatwierdzona 01.01.2027)
+
+Przy podziale DG zastępować słabsze istniejące opracowanie pełniejszą zgodną wersją z AT, AM2 lub innego skryptu, zamiast pisać materiał drugi raz. Porównać hipotezy, zakres, konwencje, dowody, przykłady i etykiety; zachować niepokryte treści DG oraz ustalić jednego kanonicznego właściciela, a w pozostałych miejscach stosować odsyłacze i rozliczone aliasy. Świadectwa audytowe przenosić wyłącznie w zakresie zgodnych blobów/jednostek; badać delty i nowy kontekst. Nie zmieniać odebranych kandydatów ani aktywnych skryptów przed centralnym routingiem.
+
+## DG-05 — odczyt naprawczy (01.01.2027)
+
+[Raport](../../sources/pl/dg_td_split_2026_12_16/dg04_05/DG-05-audyt-naprawczy.md). 31 lokalnych zastąpień tekstu; blob `49e1a7c01315a7440b07bd9809eab1c63fa864fa`. Zachowano 4 sekcje, 16 jednostek, 8 dowodów, 5 przykładów, 3/3 TikZ, 3/3 indeksy, 24/24 etykiety. 19/19 jednostek historycznych rozliczonych (15 fizycznie, 4 w AM2-40); 41/41 zwykłych i 11/11 kwalifikowanych wystąpień, 13/13 zależności zgodnych, oba self-testy PASS, 0 naruszeń. Użytkownik zatwierdził zasadę zastępowania słabszego materiału DG pełniejszą zgodną wersją istniejącą w innych skryptach, z zachowaniem niepokrytych treści, etykiet i kanonicznego routingu. DG05 abstrakcyjnie na pełniejszym AT09; AM2-38–40 kanonicznie klasyczne/euklidesowe. Następnie wspólny E3/DG-01 dla rzeczywistych delt i niepokrytego zakresu, później S3/R3 z DK-01 i odbiór techniczny. Formalne bramki, resolver, CI/PDF oraz aktywacja otwarte. DG01–04 zamrożone.
