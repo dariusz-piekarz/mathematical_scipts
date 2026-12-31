@@ -14,7 +14,7 @@
 | Partia | Zakres | Stan |
 | --- | --- | --- |
 | DG-01–03 | Rozmaitości, wiązki, pola i przepływy | Audyty lokalne i izolowany skład zakończone; centralny routing, CI/PDF i aktywacja otwarte |
-| DG-04–05 | Formy, rachunek Cartana, orientacja, Stokes, pomost de Rhama | DG-04 odczyt naprawczy zakończony, E3/DG-01 otwarty; DG-05 oczekuje |
+| DG-04–05 | Formy, rachunek Cartana, orientacja, Stokes, pomost de Rhama | DG-04 lokalny E3/DG-01 zakończony, S3/R3 (DK-01) otwarty; DG-05 oczekuje |
 | DG-06–09 | Metryki, koneksje, geodezyjne, krzywizna | Oczekuje; uporządkować stare DG11–14 |
 | DG-10–12 | Wariacja, porównania, holonomia, geometria podrozmaitości | Oczekuje; rozdzielić stare DG14/DG16 i rozliczyć granicę TD |
 | DG-13–16 | Wiązki główne, Chern–Weil, Hodge, Spin/Dirac | Oczekuje; ogólnowymiarowy materiał R27–28, nie przejmować części 4D |
@@ -125,3 +125,7 @@ Następnie: DG-01 — odczyty E3/DG-01 i S3/R3 z DK-01 domknięte merytorycznie 
 ## DG-04 — odczyt naprawczy (31.12.2026)
 
 [Raport](../../sources/pl/dg_td_split_2026_12_16/dg04_05/DG-04-audyt-naprawczy.md). Cały DG-04 (5 sekcji, 28 jednostek, 10 dowodów, 11 przykładów) po lokalnym odczycie naprawczym. Blob `b3ddd8267b89ccdd4ac15ab3df10164e2277badc`, wszystkie 43 etykiety i 3/3 oryginalne TikZ zachowane. Uściślono warunki algebraiczne, wiązki, pochodną Liego przy brzegu, normalizację form i stopnie ujemne. Porównano 11 odpowiedników DG10 i 12 celów LA10/11 z bloba historycznego i aktualnego. 32/32 wejścia zgodne przed równoległym dopiskiem TD4; na bazie zapisu 31/32 identyczne, jedyna delta w nadrzędnym planie niezależna od DG04; 18 kwalifikowanych i 9 zwykłych różnych zewnętrznych celów istnieje; lokalne skanery 0 naruszeń. Dalej wspólny E3/DG-01 dla niepokrytego zakresu i rzeczywistych delt, następnie S3/R3 z DK-01; bez powtórnego pełnego audytu AT09. Brak formalnego PASS, centralnego resolvera i CI/PDF. DG01–03 zamrożone, DG05 oczekuje; bez zmian DG4/TD4 i aktywnych skryptów.
+
+## DG-04 — wspólny E3/DG-01 (31.12.2026)
+
+[Raport](../../sources/pl/dg_td_split_2026_12_16/dg04_05/DG-04-E3-DG01.md). Wspólny lokalny E3/DG-01 zakończony: 14/14 jednostek geometrycznych bezpośrednio oraz 14/14 jednostek form na podstawie porównania delty i zgodnego AT09; DG-01 28/28, 10/10 dowodów, E3 11/11 (6 direct_e3_review, 2 delty, 3 zgodne świadectwa), 3/3 TikZ. 13 lokalnych grup doprecyzowań; blob `c5a51daf67f013a759e3f16ef30837e8907d9fdc`. Zachowano 43 etykiety, 71 odsyłaczy, wszystkie jednostki i ilustracje; oba self-testy PASS, 0 naruszeń. Bez nowych przykładów i bez powtórnego pełnego audytu AT09. Następnie S3/R3 z DK-01, izolowana technika, przekazanie centralne; DG05 później. Formalne bramki, CI/PDF i aktywacja otwarte.
