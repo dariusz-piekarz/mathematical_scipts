@@ -14,7 +14,7 @@
 | Partia | Zakres | Stan |
 | --- | --- | --- |
 | DG-01–03 | Rozmaitości, wiązki, pola i przepływy | Audyty lokalne i izolowany skład zakończone; centralny routing, CI/PDF i aktywacja otwarte |
-| DG-04–05 | Formy, rachunek Cartana, orientacja, Stokes, pomost de Rhama | DG-04 lokalny E3/DG-01 zakończony, S3/R3 (DK-01) otwarty; DG-05 oczekuje |
+| DG-04–05 | Formy, rachunek Cartana, orientacja, Stokes, pomost de Rhama | DG-04 lokalne E3/DG-01 i S3/R3 (DK-01) zakończone; izolowana technika otwarta, DG-05 oczekuje |
 | DG-06–09 | Metryki, koneksje, geodezyjne, krzywizna | Oczekuje; uporządkować stare DG11–14 |
 | DG-10–12 | Wariacja, porównania, holonomia, geometria podrozmaitości | Oczekuje; rozdzielić stare DG14/DG16 i rozliczyć granicę TD |
 | DG-13–16 | Wiązki główne, Chern–Weil, Hodge, Spin/Dirac | Oczekuje; ogólnowymiarowy materiał R27–28, nie przejmować części 4D |
@@ -129,3 +129,7 @@ Następnie: DG-01 — odczyty E3/DG-01 i S3/R3 z DK-01 domknięte merytorycznie 
 ## DG-04 — wspólny E3/DG-01 (31.12.2026)
 
 [Raport](../../sources/pl/dg_td_split_2026_12_16/dg04_05/DG-04-E3-DG01.md). Wspólny lokalny E3/DG-01 zakończony: 14/14 jednostek geometrycznych bezpośrednio oraz 14/14 jednostek form na podstawie porównania delty i zgodnego AT09; DG-01 28/28, 10/10 dowodów, E3 11/11 (6 direct_e3_review, 2 delty, 3 zgodne świadectwa), 3/3 TikZ. 13 lokalnych grup doprecyzowań; blob `c5a51daf67f013a759e3f16ef30837e8907d9fdc`. Zachowano 43 etykiety, 71 odsyłaczy, wszystkie jednostki i ilustracje; oba self-testy PASS, 0 naruszeń. Bez nowych przykładów i bez powtórnego pełnego audytu AT09. Następnie S3/R3 z DK-01, izolowana technika, przekazanie centralne; DG05 później. Formalne bramki, CI/PDF i aktywacja otwarte.
+
+## DG-04 — wspólny S3/R3 z DK-01 (31.12.2026)
+
+[Raport](../../sources/pl/dg_td_split_2026_12_16/dg04_05/DG-04-DK01.md). Wspólny S3/R3 z DK-01 lokalnie zakończony: S3 28/28, R3 28/28, 5/5 sekcji wraz z tekstem ciągłym, 10/10 dowodów, 11/11 przykładów. 66 lokalnych zastąpień tekstu, blob `0f909e7429893843cd07cf2b622add80a1709f3f`. 43/43 etykiety, 3/3 TikZ, 71 wcześniejszych odsyłaczy i jeden nowy lokalny; 50/50 zwykłych i 22/22 kwalifikowanych źródłowo rozliczone. Oba self-testy PASS, 0 naruszeń. Zachowano wcześniejszy E3/DG-01, bez powtarzania odebranych rachunków. Dalej izolowany odbiór techniczny i przekazanie centralne; DG05 później. Docelowy CI/PDF, resolver i aktywacja otwarte.
