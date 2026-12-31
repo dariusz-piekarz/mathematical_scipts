@@ -75,4 +75,24 @@ for n in range(1,N-2):
     check(v(terms[-1])==n-1)
     # g=t^-n has each shell integral 1-t exactly.
     check(v(sub(mono(0),mono(2)))==0)
+# Normalization of finite exact generalized powers: a_n has
+# exponent -n*alpha and the normalized b_n = t^(n*alpha)*a_n
+# has exponent zero (exp(x/t^alpha)).
+from math import factorial
+for alpha in (Q(1,3),Q(1),Q(3,2),Q(-1,2)):
+    raw={n: {-n*alpha:Q(1,factorial(n))} for n in range(25)}
+    for n,terms in raw.items():
+        check({e+n*alpha:c for e,c in terms.items()}=={Q(0):Q(1,factorial(n))})
+        for beta in (alpha,alpha+Q(1,3),alpha+2):
+            scaled={e+n*beta:c for e,c in terms.items()}
+            check(min(scaled)>=0)
+            check(scaled=={n*(beta-alpha):Q(1,factorial(n))})
+# Monoid support for powers of a unit with positive-valuation tail.
+for alpha,beta in itertools.product((1,2,3),repeat=2):
+    u=add(mono(0,2),add(mono(alpha,Q(1,3)),mono(beta,Q(1,5))))
+    S={0}
+    for n in range(15):
+        w=power(u,n)
+        check(all(not x or i in S for i,x in enumerate(w)))
+        S={i+j for i in S for j in (0,alpha,beta) if i+j<N}
 print(f"{count} exact assertions PASS")
