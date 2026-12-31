@@ -1,6 +1,6 @@
 # AN — Analiza numeryczna
 
-**Proponowany plan 26 rozdziałów.** Po pełnym ANI3, ANI4,
+**Plan 26 rozdziałów zatwierdzony 1 I 2027, 00:52:57 CET.** Po pełnym ANI3, ANI4,
 zatwierdzonych rozszerzeniach ANI i TA-01–26.
 Metody numeryczne równań zwyczajnych, cząstkowych i całkowych
 będą osobnym skryptem, a nie częścią AN.
