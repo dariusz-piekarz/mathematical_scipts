@@ -14,7 +14,7 @@
 | Partia | Zakres | Stan |
 | --- | --- | --- |
 | DG-01–03 | Rozmaitości, wiązki, pola i przepływy | Audyty lokalne i izolowany skład zakończone; centralny routing, CI/PDF i aktywacja otwarte |
-| DG-04–05 | Formy, rachunek Cartana, orientacja, Stokes, pomost de Rhama | DG-04 złożony z DG03 i AT09/DG10, odczyt naprawczy otwarty; DG-05 oczekuje |
+| DG-04–05 | Formy, rachunek Cartana, orientacja, Stokes, pomost de Rhama | DG-04 odczyt naprawczy zakończony, E3/DG-01 otwarty; DG-05 oczekuje |
 | DG-06–09 | Metryki, koneksje, geodezyjne, krzywizna | Oczekuje; uporządkować stare DG11–14 |
 | DG-10–12 | Wariacja, porównania, holonomia, geometria podrozmaitości | Oczekuje; rozdzielić stare DG14/DG16 i rozliczyć granicę TD |
 | DG-13–16 | Wiązki główne, Chern–Weil, Hodge, Spin/Dirac | Oczekuje; ogólnowymiarowy materiał R27–28, nie przejmować części 4D |
@@ -121,3 +121,7 @@ Następnie: DG-01 — odczyty E3/DG-01 i S3/R3 z DK-01 domknięte merytorycznie 
 ## DG-04 — złożenie istniejącego materiału (30.12.2026)
 
 [Pakiet DG-04–05](../../sources/pl/dg_td_split_2026_12_16/dg04_05/README.md), blob kandydata `dd6efa99b734ffe849be4fce62fc561854699beb`. Pięć sekcji z geometrycznej końcówki DG03 (14/14 jednostek) i dokładniejszej wersji AT09 (11 odpowiedników dawnego DG10, dodatkowe jednostki AT09); 28 jednostek łącznie, 37/37 historycznych etykiet wybranego zakresu, 43 unikatowe etykiety kandydata, 10 dowodów, 11 przykładów, 3/3 identyczne TikZ. Przywrócono dwa szczegółowe rachunki przykładów z DG10, poprawiono routing do LA10/11, DG03 i AT04. 16 różnych kwalifikowanych celów i 8 różnych zwykłych zewnętrznych znalezionych źródłowo; resolver i formalne odbiory otwarte. AT09 ma zgodny odebrany blob; LA10/11 świadectwa historyczne wymagają sprawdzenia delty. DG05 pozostaje orientacja, podział jedności, całkowanie i Stokes, z pomostem de Rhama; kohomologia i jej niezmienniczość pozostają w AT09. Następnie odczyt naprawczy DG-04, bez ponownego audytu niezmienionych dowodów AT09 bez uzasadnienia. Bez zmian aktywnych źródeł i bez CI/PDF. DG01–03 zamrożone do centralnego odbioru.
+
+## DG-04 — odczyt naprawczy (31.12.2026)
+
+[Raport](../../sources/pl/dg_td_split_2026_12_16/dg04_05/DG-04-audyt-naprawczy.md). Cały DG-04 (5 sekcji, 28 jednostek, 10 dowodów, 11 przykładów) po lokalnym odczycie naprawczym. Blob `b3ddd8267b89ccdd4ac15ab3df10164e2277badc`, wszystkie 43 etykiety i 3/3 oryginalne TikZ zachowane. Uściślono warunki algebraiczne, wiązki, pochodną Liego przy brzegu, normalizację form i stopnie ujemne. Porównano 11 odpowiedników DG10 i 12 celów LA10/11 z bloba historycznego i aktualnego. 32/32 wejścia zgodne przed równoległym dopiskiem TD4; na bazie zapisu 31/32 identyczne, jedyna delta w nadrzędnym planie niezależna od DG04; 18 kwalifikowanych i 9 zwykłych różnych zewnętrznych celów istnieje; lokalne skanery 0 naruszeń. Dalej wspólny E3/DG-01 dla niepokrytego zakresu i rzeczywistych delt, następnie S3/R3 z DK-01; bez powtórnego pełnego audytu AT09. Brak formalnego PASS, centralnego resolvera i CI/PDF. DG01–03 zamrożone, DG05 oczekuje; bez zmian DG4/TD4 i aktywnych skryptów.

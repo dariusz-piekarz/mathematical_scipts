@@ -1,6 +1,6 @@
 # DG-04–05 — podział istniejącego materiału
 
-30.12.2026. **DG-04 złożony, nieaktywny, oczekuje na odczyt naprawczy.** Przypięty odczyt `16928e6703aa76b29396f6f5300163408d0b9f17`, baza zapisu `17aa3e757c658e927303d62bffa0d071df46126c`. Przed zapisem sprawdzono 35 ścieżek: wszystkie bloby zgodne. Właściciel: kontynuacja podstawowego DG. [Mapa](routing.json).
+30.12.2026. **DG-04 złożony, nieaktywny — stan historyczny przed odczytem naprawczym.** Przypięty odczyt `16928e6703aa76b29396f6f5300163408d0b9f17`, baza zapisu `17aa3e757c658e927303d62bffa0d071df46126c`. Przed zapisem sprawdzono 35 ścieżek: wszystkie bloby zgodne. Właściciel: kontynuacja podstawowego DG. [Mapa](routing.json).
 
 ## DG-04 — pola tensorowe, formy różniczkowe i rachunek Cartana
 
@@ -24,3 +24,7 @@ AT09 jest dokładniejszym źródłem i ma formalne E3/verified na zgodnym blobie
 Stara liniowa teoria tensorów i potęg zewnętrznych pozostaje w LA; DG04 zachowuje jedynie oznaczenia i zastosowania do wiązek oraz pól. Kanoniczny właściciel orientacji, całkowania i abstrakcyjnego Stokesa: DG05; gładki podział jedności należy rozliczyć tam, z wykorzystaniem istniejącego dowodu AT09. Niezmienniczość kohomologii przez homotopię (AT09 w. 1044–1082) oraz teoria kohomologii, Mayera–Vietorisa i porównanie singularne pozostają w AT09; DG05 może dać pomost, bez drugiego pełnego dowodu. AM2-38–40 pozostają właścicielem wersji euklidesowej i klasycznych twierdzeń całkowych. Stare etykiety rozdziałów i pozostałe etykiety liniowe rozliczy centralny routing; brak kasowania starych rozdziałów i odsyłaczy na tym etapie.
 
 **Następnie:** odczyt naprawczy DG-04, w tym weryfikacja rzeczywistych delt między wersjami, niepokryte geometryczne jednostki, kontekst scalania i zależności. Nie powtarzać zgodnych dowodów i rachunków odebranego AT09 bez konkretnej potrzeby; nie przyznawać kandydatowi formalnych statusów przed domknięciem dowodów, DK-01, techniki i centralnych bramek. DG05 później. DG-01–03 zamrożone do centralnego odbioru; nie zmieniano aktywnego AT/LA/AM2/DG ani DG4/TD4/TD/TG3.
+
+## Odczyt naprawczy DG-04 — 31.12.2026
+
+[Raport](DG-04-audyt-naprawczy.md); aktualny blob `b3ddd8267b89ccdd4ac15ab3df10164e2277badc` (poprzedni `dd6efa99b734ffe849be4fce62fc561854699beb`). Pięć sekcji (28 jednostek), 10 dowodów, 11 przykładów, 3/3 bloki TikZ i wszystkie 43 etykiety zachowane. Naprawiono oznaczenia, kocykl produktu wiązek, hipotezy przy brzegu, normalizację form, zerowe stopnie i odsyłacz do jednospójności. Porównano 11 odpowiedników DG10 oraz 12 potrzebnych celów LA10/11 na historycznych i aktualnych blobach. 49 zwykłych i 22 kwalifikowane wystąpienia odsyłaczy: wszystkie cele znalezione źródłowo; lokalne skanery bez naruszeń. **Następnie:** wspólny E3/DG-01 dla zakresu geometrycznego i rzeczywistych delt; potem S3/R3 (DK-01) i technika. Formalne bramki oraz aktywacja pozostają otwarte; bez powtórnego pełnego audytu zgodnego AT09 i bez zmian aktywnych źródeł.
