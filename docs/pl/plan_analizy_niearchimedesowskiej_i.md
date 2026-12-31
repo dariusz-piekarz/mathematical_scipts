@@ -70,4 +70,4 @@ Zatwierdzony przez Dariusza 30 XII 2026 o 07:46 CET plan 38 rozdziałów. TCN od
 
 Praca po jednym rozdziale. Pełne dowody, matematyczna kontrola naprawcza, DG-01/E3 oraz S3/R3 z aktualnymi SHA; dokładne hipotezy i kontrprzykłady, jawne źródło twierdzeń zewnętrznych. Wspólne argumenty tylko raz, zastosowania i ograniczenia osobno dla konkretnych ciał. Lokalny skład i regresje nie zastępują dowodów. Po 38 rozdziałach globalny odbiór, centralny resolver, aktywacja, rejestry, CI/PDF i pełny tom. Nie dostarczać częściowych PDF.
 
-Stan 31 XII 11:03 CET: 38/38 odbiorów lokalnych, globalna spójność na ITER6 f748e17. Aktywacja 39 źródeł i odbiór techniczny w toku. Końcowe CI, rejestry i PDF pozostają do potwierdzenia.
+Stan 31 XII 11:35 CET: 38/38 i wprowadzenie, 364 dowody, 176 przykładów, 1198/1198 odsyłaczy, 8/8 CI SUCCESS na ee75a782e22d2af07921134b75021ba1a92674cf. PDF 316 stron sprawdzony i dostarczony. Rejestry odbioru w niniejszej aktualizacji przyrostowej; dalszy zatwierdzony zakres ANI2.
