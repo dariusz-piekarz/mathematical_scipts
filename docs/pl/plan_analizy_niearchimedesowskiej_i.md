@@ -63,11 +63,11 @@ Zatwierdzony przez Dariusza 30 XII 2026 o 07:46 CET plan 38 rozdziałów. TCN od
 - TCN-16–18: konstrukcja C_p, brak lokalnej zwartości, zupełność, klasyfikacja ciał lokalnych. ANI1-18–20 bada ich konsekwencje analityczne.
 - TCN-30–31 i DA-26: konstrukcja Hahn/Puiseux/Levi-Civita, formalne działania i derywacje; ANI1-26–37 rozróżnia konwergencje i rozwija własności funkcji, bez powielania algebry.
 - TCN-36–41: hiperrzeczywiste, transfer i hiperskończoność. Osobny tom analizy niestandardowej; nie zastępujemy go przez ANI1.
-- ANI2: miary, całki, analiza harmoniczna; ANI3: analiza funkcjonalna; ANI4: geometria analityczna. Nie rozpoczynać ich bez dalszej decyzji użytkownika.
+- ANI2: miary, całki, analiza harmoniczna; ANI3: analiza funkcjonalna; ANI4: geometria analityczna. ANI2 zatwierdzony 30 XII o 20:48 CET, rozpocząć po pełnym odbiorze i dostarczeniu ANI1. Nie rozpoczynać ANI3 ani ANI4 bez dalszej decyzji użytkownika.
 - Weryfikacja źródeł: przed każdym rozdziałem ponownie sprawdzić aktualne bloby właścicieli i dokładne etykiety, uwzględnić zakres istniejącej analizy funkcjonalnej i geometrii metrycznej. Wstępny przegląd repo nie wykazał istniejącej odrębnej serii rozdziałów ANI1; trafienia "Mority" w teorii kategorii nie dotyczą p-adycznej funkcji gamma.
 
 ## Zasady odbioru
 
 Praca po jednym rozdziale. Pełne dowody, matematyczna kontrola naprawcza, DG-01/E3 oraz S3/R3 z aktualnymi SHA; dokładne hipotezy i kontrprzykłady, jawne źródło twierdzeń zewnętrznych. Wspólne argumenty tylko raz, zastosowania i ograniczenia osobno dla konkretnych ciał. Lokalny skład i regresje nie zastępują dowodów. Po 38 rozdziałach globalny odbiór, centralny resolver, aktywacja, rejestry, CI/PDF i pełny tom. Nie dostarczać częściowych PDF.
 
-Stan 30 XII 09:02 CET: plan zatwierdzony, TCN zamknięty. ANI1-01 pierwszy rozdział do realizacji.
+Stan 31 XII 11:03 CET: 38/38 odbiorów lokalnych, globalna spójność na ITER6 f748e17. Aktywacja 39 źródeł i odbiór techniczny w toku. Końcowe CI, rejestry i PDF pozostają do potwierdzenia.

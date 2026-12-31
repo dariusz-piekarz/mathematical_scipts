@@ -1,0 +1,711 @@
+% ANI1-02
+\chapter{Ciągłość, zwartość i punkty stałe}
+\chaptermark{Ciągłość i zwartość}
+\label{ani1:ch:continuity-compactness}
+\providecommand{\atlasref}[2]{#2}
+
+Ultrametryka zmienia geometrię małych otoczeń. W szczególności
+pozwala zastąpić skończone pokrycia kulami przez rozłączne
+podziały. W analizie umożliwia to aproksymację funkcji
+ciągłych funkcjami lokalnie stałymi. Silna nierówność
+trójkąta daje również szczególnie dokładne oszacowania
+w metodzie kolejnych przybliżeń.
+
+\section{Geometria kul i ciągłość}
+
+Niech $(X,d_X)$ będzie przestrzenią ultrametryczną,
+czyli przestrzenią metryczną spełniającą dla wszystkich
+$x,y,z\in X$ nierówność
+$d_X(x,z)\le\max\{d_X(x,y),d_X(y,z)\}$.
+Przykładem jest przestrzeń unormowana z metryką
+z \ref{ani1:prop:norm-metric}.
+Dla $x\in X$ i $r>0$ oznaczamy
+\[
+ B_X(x,r)=\{y\in X:d_X(x,y)<r\},\qquad
+ \overline B_X(x,r)=\{y\in X:d_X(x,y)\le r\}.
+\]
+Drugi symbol oznacza kulę domkniętą, niekoniecznie
+domknięcie kuli otwartej.
+
+\begin{lemat}[Odległość od punktu zewnętrznego]
+\label{ani1:lem:ultrametric-three-points}
+Jeżeli $x,y,z\in X$ oraz $d_X(x,y)<d_X(x,z)$,
+to $d_X(y,z)=d_X(x,z)$.
+\end{lemat}
+\begin{proof}
+Nierówność ultrametryczna daje
+$d_X(y,z)\le\max\{d_X(y,x),d_X(x,z)\}=d_X(x,z)$.
+Z kolei $d_X(x,z)\le\max\{d_X(x,y),d_X(y,z)\}$.
+Ponieważ $d_X(x,y)<d_X(x,z)$, w tym maksimum
+drugi składnik musi być nie mniejszy niż $d_X(x,z)$.
+Obie nierówności dają żądaną równość.
+\end{proof}
+
+\begin{twierdzenie}[Kule ultrametryczne]
+\label{ani1:thm:ultrametric-balls}
+Dla wszystkich $x,y\in X$ oraz $r,s>0$ zachodzą
+następujące własności.
+\begin{enumerate}
+\item Jeżeli $y\in B_X(x,r)$, to $B_X(y,r)=B_X(x,r)$;
+jeżeli $y\in\overline B_X(x,r)$, to
+$\overline B_X(y,r)=\overline B_X(x,r)$.
+\item Dwie otwarte kule, które mają wspólny punkt,
+są porównywalne względem inkluzji. Ta sama własność
+zachodzi dla dwóch kul domkniętych. Jeżeli obie
+kule danego rodzaju mają ten sam promień, to są
+rozłączne albo równe.
+\item Zarówno $B_X(x,r)$, jak i $\overline B_X(x,r)$ są
+otwarte i domknięte. Sfera
+$S_X(x,r)=\{z\in X:d_X(x,z)=r\}$ też jest otwarta i domknięta.
+\end{enumerate}
+\end{twierdzenie}
+\begin{proof}
+Jeśli $d_X(x,y)<r$ i $z\in B_X(y,r)$, to
+$d_X(x,z)\le\max\{d_X(x,y),d_X(y,z)\}<r$.
+Otrzymujemy jedną inkluzję; wymiana $x$ i $y$
+daje drugą. Dla kul domkniętych zastępujemy
+obie ścisłe nierówności przez nierówności
+nieostre, co daje obie inkluzje.
+
+Niech teraz $z\in B_X(x,r)\cap B_X(y,s)$ i $r\le s$.
+Pierwsza część daje
+$B_X(x,r)=B_X(z,r)\subseteq B_X(z,s)=B_X(y,s)$.
+Dla kul domkniętych stosujemy ten sam argument
+z inkluzją $\overline B_X(z,r)\subseteq
+\overline B_X(z,s)$. Dla $r=s$ otrzymujemy równości.
+
+Otwarta kula jest otwarta z definicji topologii
+metrycznej. Jeśli $z\notin B_X(x,r)$, to
+$d_X(x,z)\ge r$; kula $B_X(z,r)$ jest rozłączna
+z $B_X(x,r)$ (inaczej na mocy drugiej części
+obie byłyby równe, wbrew $z\notin B_X(x,r)$).
+Dopełnienie $B_X(x,r)$ jest więc otwarte.
+Kula domknięta $\overline B_X(x,r)$ jest domknięta,
+bo funkcja $z\mapsto d_X(x,z)$ jest ciągła
+z odwrotnej nierówności trójkąta. Dla
+$z\in\overline B_X(x,r)$ i $u\in B_X(z,r)$
+mamy $d_X(x,u)\le\max\{d_X(x,z),d_X(z,u)\}\le r$,
+więc kula domknięta jest otwarta.
+Sfera $S_X(x,r)=\overline B_X(x,r)\setminus B_X(x,r)$
+jest różnicą dwóch zbiorów otwarto-domkniętych,
+a więc sama jest otwarto-domknięta.
+\end{proof}
+
+\begin{wniosek}[Rozdzielanie punktów]
+\label{ani1:cor:totally-disconnected}
+Każda przestrzeń ultrametryczna jest całkowicie
+niespójna (każdy jej niepusty spójny podzbiór
+jest jednopunktowy). Każde dwa różne jej punkty
+można rozdzielić zbiorem otwarto-domkniętym i jego
+dopełnieniem.
+\end{wniosek}
+\begin{proof}
+Dla różnych $x,y\in X$ bierzemy $r=d_X(x,y)>0$.
+Zbiór $B_X(x,r)$ zawiera $x$, nie zawiera $y$
+i jest otwarto-domknięty na mocy
+\ref{ani1:thm:ultrametric-balls}.
+Jeżeli $A\subseteq X$ zawiera oba punkty,
+to $A\cap B_X(x,r)$ oraz $A\setminus B_X(x,r)$
+są niepustymi rozłącznymi względnie otwartymi
+zbiorami, których suma mnogościowa jest równa $A$.
+Zatem $A$ nie jest spójny.
+\end{proof}
+
+\begin{przyklad}[Kule i sfery w liczbach p-adycznych]
+\label{ani1:ex:padic-ball-closure}
+Dla ustalonej liczby pierwszej $p$ oraz $k\in\mathbb Z$
+mamy w $\mathbb Q_p$
+\[
+ B_{\mathbb Q_p}(0,p^{-k})=p^{k+1}\mathbb Z_p,
+ \qquad
+ \overline B_{\mathbb Q_p}(0,p^{-k})=p^k\mathbb Z_p.
+\]
+Dla $x\ne0$ wynika to z warunków
+$v_p(x)>k$ i $v_p(x)\ge k$ oraz całkowitości wartości
+$v_p(x)$; zero należy do obu kul. Definicje
+$\mathbb Q_p,\mathbb Z_p$ przyjęto w
+\atlasref{TCN-05::tcn:def:qp}{TCN-05}.
+Zatem domknięcie kuli otwartej jest tą samą
+kulą otwartą, a nie kulą domkniętą o tym samym
+promieniu: element $p^k$ należy do drugiej,
+ale nie do pierwszej. Sfera o promieniu $p^{-k}$
+jest równa $p^k\mathbb Z_p\setminus p^{k+1}\mathbb Z_p$.
+\end{przyklad}
+
+\begin{definicja}[Ciągłość i jednostajna ciągłość]
+\label{ani1:def:continuity}
+Niech $(X,d_X)$ i $(Y,d_Y)$ będą przestrzeniami
+metrycznymi, a $f:X\to Y$ odwzorowaniem.
+Mówimy, że $f$ jest ciągłe w $x\in X$, jeśli
+dla każdego $\varepsilon>0$ istnieje $\delta>0$
+takie, że dla każdego $y\in X$ zachodzi
+\[
+ d_X(x,y)<\delta\implies d_Y(f(x),f(y))<\varepsilon.
+\]
+Ciągłość na $X$ oznacza ciągłość w każdym
+jego punkcie. Odwzorowanie jest jednostajnie ciągłe,
+jeśli dla każdego $\varepsilon>0$ istnieje $\delta>0$
+takie, że powyższa implikacja zachodzi dla wszystkich
+$x,y\in X$ jednocześnie. W przypadku przestrzeni
+unormowanej korzystamy z metryki danej przez normę.
+\end{definicja}
+
+\begin{stwierdzenie}[Jednostajna ciągłość na zbiorze zwartym]
+\label{ani1:prop:uniform-compact}
+Jeżeli przestrzeń ultrametryczna $X$ jest zwarta,
+to każde ciągłe odwzorowanie $f:X\to Y$ do
+przestrzeni metrycznej $(Y,d_Y)$ jest jednostajnie
+ciągłe.
+\end{stwierdzenie}
+\begin{proof}
+Dla $X=\varnothing$ teza zachodzi bez dodatkowych
+warunków. Niech $X\ne\varnothing$ i $\varepsilon>0$.
+Dla każdego $x\in X$ z ciągłości wybieramy $r_x>0$
+takie, że z $d_X(x,z)<r_x$ wynika
+$d_Y(f(x),f(z))<\varepsilon/2$.
+Kule $B_X(x,r_x)$ pokrywają $X$. Ze zwartości
+możemy wybrać skończone podpokrycie
+$B_X(x_i,r_{x_i})$ dla $1\le i\le m$.
+Kładziemy $\delta=\min_{1\le i\le m}r_{x_i}>0$.
+Jeżeli $u,v\in X$ oraz $d_X(u,v)<\delta$,
+wybieramy $i$ takie, że $u\in B_X(x_i,r_{x_i})$.
+Wtedy
+\[
+ d_X(x_i,v)\le\max\{d_X(x_i,u),d_X(u,v)\}<r_{x_i},
+\]
+więc również $v$ należy do tej kuli. W konsekwencji
+\[
+ d_Y(f(u),f(v))
+ \le d_Y(f(u),f(x_i))+d_Y(f(x_i),f(v))
+ <\varepsilon .
+\]
+W przypadku ultrametrycznego $Y$ można zamiast
+$\varepsilon/2$ użyć od początku $\varepsilon$.
+\end{proof}
+
+\begin{przyklad}[Ciągłość niejednostajna]
+\label{ani1:ex:inverse-not-uniform}
+Na $\mathbb Q_p^\times=\mathbb Q_p\setminus\{0\}$
+odwzorowanie $f(x)=x^{-1}$ jest ciągłe na mocy
+\atlasref{TCN-01::tcn:prop:absolute-metric}{TCN-01}.
+Nie jest jednak jednostajnie ciągłe: dla $n\ge1$
+bierzemy $x_n=p^n$ i $y_n=p^{n+1}$.
+Wtedy
+\[
+ |x_n-y_n|_p=p^{-n},\qquad
+ |x_n^{-1}-y_n^{-1}|_p=p^{n+1},
+\]
+ponieważ $|p-1|_p=1$. Odległość argumentów dąży
+do zera, natomiast odległość ich obrazów nie dąży
+do zera. Dla $\varepsilon=1$ żaden dodatni $\delta$
+nie spełnia warunku z definicji
+\ref{ani1:def:continuity}.
+\end{przyklad}
+
+\section{Zwartość i podziały na kule}
+
+Przestrzeń metryczna jest całkowicie ograniczona,
+jeśli dla każdego $r>0$ można ją pokryć skończoną
+liczbą kul otwartych o promieniu $r$ i środkach
+w tej przestrzeni. Korzystamy z metrycznego
+kryterium zwartości z
+\atlasref{GMET-04::gmet:lem:compact-complete-total}{GMET-04}:
+zwartość jest równoważna zupełności i całkowitej
+ograniczoności, a także ciągowej zwartości.
+
+\begin{twierdzenie}[Skończone podziały zbiorów zwartych]
+\label{ani1:thm:finite-ball-partitions}
+Niech $X$ będzie niepustą przestrzenią ultrametryczną.
+Dla $r>0$ rodzina wszystkich różnych kul
+$B_X(x,r)$, $x\in X$, jest rozłącznym podziałem
+$X$ na zbiory otwarto-domknięte.
+Przestrzeń $X$ jest zwarta wtedy i tylko wtedy,
+gdy jest zupełna i dla każdego $r>0$ wspomniany
+podział jest skończony. Jeśli $0<s\le r$, to
+każda część podziału z promieniem $s$ zawiera się
+w dokładnie jednej części podziału z promieniem $r$.
+\end{twierdzenie}
+\begin{proof}
+Każdy punkt należy do kuli o tym punkcie jako środku.
+Twierdzenie \ref{ani1:thm:ultrametric-balls} mówi,
+że dwie takie kule są rozłączne lub równe i każda
+jest otwarto-domknięta.
+Jeżeli $X$ jest całkowicie ograniczona, istnieje
+skończone pokrycie kulami o promieniu $r$.
+Każdy element dowolnej kuli z rozważanego podziału
+należy do pewnej kuli pokrycia; kule te są równe.
+Zatem pokrycie zawiera wszystkie części podziału
+i jest ich tylko skończenie wiele. Odwrotnie,
+skończoność każdego podziału daje całkowitą
+ograniczoność. Stosując wspomniane metryczne
+kryterium zwartości otrzymujemy równoważność.
+Dla $0<s\le r$ i każdego $x\in X$ mamy
+$B_X(x,s)\subseteq B_X(x,r)$, a jednoznaczność
+większej części wynika z rozłączności podziału.
+\end{proof}
+
+\begin{wniosek}[Aproksymacja odwzorowaniami lokalnie stałymi]
+\label{ani1:cor:locally-constant-approx}
+Niech $X$ będzie niepustą zwartą przestrzenią
+ultrametryczną, $Y$ przestrzenią metryczną,
+a $f:X\to Y$ odwzorowaniem ciągłym.
+Dla każdego $\varepsilon>0$ istnieje odwzorowanie
+$g:X\to Y$ o skończonym obrazie, lokalnie stałe
+(tzn. każdy punkt ma otoczenie, na którym $g$
+jest stałe), takie, że
+\[
+ \sup_{x\in X}d_Y(f(x),g(x))<\varepsilon .
+\]
+\end{wniosek}
+\begin{proof}
+Z \ref{ani1:prop:uniform-compact} wybieramy $r>0$
+takie, że dla $d_X(x,y)<r$ odległość obrazów przez
+$f$ jest mniejsza niż $\varepsilon/2$.
+Niech $B_X(x_1,r),\ldots,B_X(x_m,r)$ będą wszystkimi
+różnymi kulami otwartymi o promieniu $r$
+(istnieją skończenie liczne na mocy
+\ref{ani1:thm:finite-ball-partitions}).
+Definiujemy $g(x)=f(x_i)$ dla $x\in B_X(x_i,r)$.
+Rozłączność pokrycia zapewnia dobre określenie;
+każda kula jest otwarta, więc $g$ jest lokalnie
+stałe, a obraz jest zawarty w zbiorze
+$\{f(x_1),\ldots,f(x_m)\}$.
+Dla każdego $x$ mamy $d_Y(f(x),g(x))<\varepsilon/2$,
+a zatem supremum nie przekracza $\varepsilon/2$.
+\end{proof}
+
+\begin{przyklad}[Podział pierścienia liczb całkowitych]
+\label{ani1:ex:residue-ball-partition}
+Niech $n\ge1$ i $X=\mathbb Z_p$. Z
+\atlasref{TCN-05::tcn:thm:zp-residue-rings}{TCN-05}
+każdy $x\in X$ należy do dokładnie jednej klasy
+$a+p^n\mathbb Z_p$ z $a\in\{0,\ldots,p^n-1\}$.
+Są to dokładnie kule otwarte w $X$ o promieniu
+$p^{-(n-1)}$, ponieważ
+$|x-a|_p<p^{-(n-1)}$ jest równoważne
+$x-a\in p^n\mathbb Z_p$.
+Podział ma $p^n$ części, a każda część rozpada
+się po zwiększeniu $n$ o jeden na $p$ kul:
+$a+jp^n+p^{n+1}\mathbb Z_p$ dla $0\le j<p$.
+Dla przykładu $p=2,n=2$ otrzymujemy
+$4\mathbb Z_2$, $1+4\mathbb Z_2$, $2+4\mathbb Z_2$
+oraz $3+4\mathbb Z_2$.
+Zupełność $\mathbb Z_p$ jest wykazana w
+\atlasref{TCN-05::tcn:cor:zp-topological}{TCN-05}.
+Wybierając $n$ tak duże, by $p^{-(n-1)}<r$,
+dostajemy skończone pokrycie dowolnie małymi
+kulami, co przez \ref{ani1:thm:finite-ball-partitions}
+ponownie potwierdza zwartość.
+\end{przyklad}
+
+\section{Lokalna zwartość przestrzeni unormowanych}
+
+W tej części niech $K$ będzie zupełnym ciałem
+z nietrywialną niearchimedesową wartością bezwzględną,
+a $E$ przestrzenią unormowaną nad $K$.
+Istnieje wtedy $a\in K$ z $0<|a|<1$:
+spośród elementu o wartości bezwzględnej różnej od
+$0,1$ i jego odwrotności wybieramy ten o wartości
+mniejszej niż $1$. Lokalna zwartość oznacza tu
+istnienie zwartego otoczenia każdego punktu
+(otoczenie może nie być otwarte, ale zawiera otwarty
+zbiór zawierający punkt). Dla ustalonego $x\in E$
+przesunięcie $u\mapsto u+x$ jest izometrią,
+ponieważ $\|(u+x)-(v+x)\|=\|u-v\|$.
+Mnożenie przez niezerowy skalar $b$ jest
+homeomorfizmem $E\to E$ (jego odwrotnością jest
+mnożenie przez $b^{-1}$).
+
+\begin{lemat}[Zwartość kuli jednostkowej]
+\label{ani1:lem:unit-ball-local-compactness}
+Przestrzeń $E$ jest lokalnie zwarta wtedy i tylko
+wtedy, gdy kula $D_E=\{x\in E:\|x\|\le1\}$ jest
+zwarta. W takim przypadku wszystkie kule domknięte
+o skończonym dodatnim promieniu są zwarte.
+\end{lemat}
+\begin{proof}
+Jeżeli $D_E$ jest zwarta, to jest zwartym otoczeniem
+zera, ponieważ zawiera kulę otwartą o promieniu $1$.
+Jej przesunięcia są zwartymi otoczeniami
+pozostałych punktów.
+Jeśli $E$ jest lokalnie zwarta, istnieje zwarte
+otoczenie $C$ zera i $r>0$ takie, że
+$\{x:\|x\|<r\}\subseteq C$.
+Wybieramy $n\ge1$ tak, by $|a|^n<r$.
+Mamy $a^nD_E\subseteq C$, gdyż dla $x\in D_E$
+zachodzi $\|a^nx\|\le |a|^n<r$.
+Zbiór $a^nD_E$ jest domknięty w $E$ jako
+obraz $D_E$ przez homeomorfizm, więc jest zwartym
+podzbiorem $C$. Mnożenie przez $a^{-n}$ daje
+zwartość $D_E$.
+Jeżeli $R>0$, wybieramy $m\ge0$ takie, że
+$R\le |a|^{-m}$. Kula domknięta o środku zero i
+promieniu $R$ jest domkniętym podzbiorem zwartego
+zbioru $a^{-m}D_E$. Jest zatem zwarta, a jej
+przesunięcia są pozostałymi kulami o promieniu $R$.
+\end{proof}
+
+\begin{lemat}[Wektor oddzielony od podprzestrzeni]
+\label{ani1:lem:ultrametric-riesz}
+Niech $W$ będzie właściwą domkniętą podprzestrzenią
+liniową $E$, a $0<\theta<1$. Istnieje $x\in E$
+takie, że $|a|<\|x\|\le1$ oraz
+\[
+ \inf_{w\in W}\|x-w\|>\theta\|x\|.
+\]
+\end{lemat}
+\begin{proof}
+Wybieramy $z\in E\setminus W$. Domkniętość $W$
+daje $\delta=\inf_{w\in W}\|z-w\|>0$.
+Ponieważ $\delta/\theta>\delta$, istnieje $w_0\in W$
+takie, że $\|z-w_0\|<\delta/\theta$.
+Piszemy $u=z-w_0$. Wówczas $u\ne0$ oraz
+\[
+ \inf_{w\in W}\|u-w\|
+ =\inf_{w\in W}\|z-(w_0+w)\|
+ =\delta>\theta\|u\|,
+\]
+bo $w\mapsto w_0+w$ jest bijekcją $W\to W$.
+Niech $k$ będzie najmniejszą liczbą całkowitą
+taką, że $|a|^k\|u\|\le1$. Istnieje ona,
+gdyż $|a|^k\|u\|$ dąży do zera dla $k\to+\infty$
+i do nieskończoności dla $k\to-\infty$.
+Dla $x=a^ku$ zachodzą nierówności
+$|a|<\|x\|\le1$ (pierwsza wynika
+z minimalności $k$). Ponieważ mnożenie przez
+$a^{-k}$ odwzorowuje $W$ bijektywnie na $W$,
+\[
+ \inf_{w\in W}\|x-w\|
+ =|a|^k\inf_{w\in W}\|u-w\|
+ >\theta |a|^k\|u\|=\theta\|x\|.
+\]
+\end{proof}
+
+\begin{twierdzenie}[Charakterystyka lokalnej zwartości]
+\label{ani1:thm:locally-compact-normed}
+Jeżeli $E\ne\{0\}$, to $E$ jest lokalnie zwarta
+wtedy i tylko wtedy, gdy $K$ jest lokalnie zwarte
+i $E$ ma skończony wymiar nad $K$.
+\end{twierdzenie}
+\begin{proof}
+Najpierw zakładamy lokalną zwartość $E$.
+Z \ref{ani1:lem:unit-ball-local-compactness}
+kula $D_E$ jest zwarta.
+Wybieramy $e\in E\setminus\{0\}$.
+Prosta $Ke$ jest domknięta w $E$ na mocy
+\ref{ani1:thm:finite-dim-equivalence}.
+Odwzorowanie $K\to Ke$ dane wzorem $b\mapsto be$
+jest homeomorfizmem, gdyż
+$\|be-ce\|=\|e\||b-c|$.
+Zbiór $D_E\cap Ke$ jest zwarty; jego przeciwobrazem
+w $K$ jest kula domknięta o środku zero i promieniu
+$1/\|e\|$, czyli zwarte otoczenie zera w $K$.
+Translacje dają lokalną zwartość $K$.
+
+Załóżmy dla sprzeczności, że $E$ ma nieskończony
+wymiar. Ustalamy $\theta=1/2$ i rozpoczynamy od
+$W_0=\{0\}$. Jeśli wybraliśmy $x_1,\ldots,x_n$
+(w przypadku $n=0$ lista jest pusta), to
+$W_n=\operatorname{span}_K(x_1,\ldots,x_n)$
+jest skończenie wymiarowa i domknięta
+z \ref{ani1:thm:finite-dim-equivalence}
+(dla $n=0$ jest to zbiór jednoelementowy).
+Jest właściwą podprzestrzenią, bo $E$
+ma nieskończony wymiar. Stosując
+\ref{ani1:lem:ultrametric-riesz}, wybieramy
+$x_{n+1}\in D_E$ o odległości od $W_n$
+większej niż $\theta\|x_{n+1}\|>\theta|a|$.
+Dla $1\le j\le n$ mamy $x_j\in W_n$,
+a więc $\|x_{n+1}-x_j\|>\theta|a|$.
+Tak skonstruowany ciąg nie ma podciągu Cauchy'ego,
+bo odległości różnych jego wyrazów są ograniczone
+z dołu dodatnią stałą. Przeczy to ciągowej
+zwartości $D_E$. Stąd wymiar $E$ jest skończony.
+
+Odwrotnie, jeśli $K$ jest lokalnie zwarte
+i $d=\dim_KE$ jest skończone dodatnie,
+kula jednostkowa $D_K=\{b\in K:|b|\le1\}$
+jest zwarta przez \ref{ani1:lem:unit-ball-local-compactness}
+zastosowany do $K$. Iloczyn $D_K^d$
+jest zwarty jako skończony iloczyn zbiorów zwartych.
+Jest to kula domknięta jednostkowa w $K^d$
+z normą maksimum, zatem $K^d$ jest lokalnie
+zwarte. Wybór bazy w $E$ daje liniową bijekcję
+$K^d\to E$; na mocy \ref{ani1:cor:finite-dim-maps}
+jest ona homeomorfizmem. Stąd $E$ jest lokalnie
+zwarta.
+\end{proof}
+
+\begin{przyklad}[Znaczenie hipotez o ciele i wymiarze]
+\label{ani1:ex:local-compactness-examples}
+Przestrzeń $\mathbb Q_p^d$ z dowolną normą
+niearchimedesową, gdzie $1\le d<\infty$,
+jest lokalnie zwarta; ciało $\mathbb Q_p$ ma
+tę własność przez
+\atlasref{TCN-05::tcn:cor:zp-topological}{TCN-05}.
+Natomiast $\mathbb C_p^d$ przy $d\ge1$ nie jest
+lokalnie zwarta przez
+\atlasref{TCN-16::tcn:cor:cp-not-locally-compact}{TCN-16}.
+Oba ciała są zupełne, ale zupełność nie wystarcza
+do lokalnej zwartości.
+Przy wartości bezwzględnej trywialnej na dowolnym
+nieskończonym ciele $K$ (tzn. $|b|=1$ dla
+$b\ne0$ i $|0|=0$) metryka ciała jest dyskretna,
+więc każda jednoelementowa kula o promieniu $1$
+jest zwartym otoczeniem. Kula domknięta jednostkowa
+jest jednak całym nieskończonym $K$, który nie jest
+zwarty: pokrycie jednoelementowymi zbiorami
+otwartymi nie ma skończonego podpokrycia.
+Co więcej, w dowolnej nieskończenie wymiarowej
+przestrzeni liniowej nad takim $K$ norma o wartości
+$1$ dla każdego niezerowego wektora i $0$ dla zera
+spełnia aksjomaty normy i wyznacza metrykę
+dyskretną; przestrzeń jest lokalnie zwarta mimo
+nieskończonego wymiaru.
+To uzasadnia potrzebę nietrywialności wartości
+bezwzględnej w kryterium zwartości kuli i twierdzeniu
+\ref{ani1:thm:locally-compact-normed}.
+\end{przyklad}
+
+\section{Metoda kolejnych przybliżeń}
+
+\begin{definicja}[Odwzorowanie zwężające]
+\label{ani1:def:contraction}
+Niech $(X,d_X)$ będzie przestrzenią ultrametryczną.
+Odwzorowanie $F:X\to X$ nazywamy zwężającym,
+jeśli istnieje $q\in[0,1)$ takie, że
+\[
+ d_X(F(x),F(y))\le qd_X(x,y)\qquad(x,y\in X).
+\]
+Ogólniej, jeśli ta nierówność zachodzi z dowolną
+stałą $q\ge0$, nazywamy $F$ odwzorowaniem
+Lipschitzowskim ze stałą $q$.
+Punktem stałym $F$ nazywamy punkt $x_*\in X$
+spełniający $F(x_*)=x_*$.
+\end{definicja}
+
+\begin{twierdzenie}[Ultrametryczne twierdzenie o punkcie stałym]
+\label{ani1:thm:ultrametric-contraction}
+Niech $X$ będzie niepustą zupełną przestrzenią
+ultrametryczną, a $F:X\to X$ odwzorowaniem
+zwężającym ze stałą $q\in[0,1)$.
+Wtedy istnieje dokładnie jeden punkt stały $x_*$.
+Dla dowolnego $x_0\in X$ ciąg $(x_n)_{n\ge0}$
+dany przez $x_{n+1}=F(x_n)$ dąży do $x_*$ i
+\[
+ d_X(x_n,x_*)\le d_X(x_n,x_{n+1})
+ \le q^nd_X(x_0,x_1)\qquad(n\ge0),
+\]
+gdzie $q^0=1$, także gdy $q=0$.
+\end{twierdzenie}
+\begin{proof}
+Indukcja względem $n$ daje
+$d_X(x_n,x_{n+1})\le q^nd_X(x_0,x_1)$:
+dla $n=0$ jest to równość, a przejście
+z $n$ do $n+1$ wynika z warunku zwężania.
+Ponadto dla $n\le j$ mamy
+$d_X(x_j,x_{j+1})\le q^{j-n}d_X(x_n,x_{n+1})$,
+stosując ten sam argument od indeksu $n$.
+Dla $m>n$ iterujemy silną nierówność trójkąta:
+\[
+ d_X(x_n,x_m)
+ \le\max_{n\le j<m}d_X(x_j,x_{j+1})
+ \le d_X(x_n,x_{n+1})
+ \le q^nd_X(x_0,x_1).
+\]
+Prawa strona dąży do zera wraz z $n$,
+więc $(x_n)$ jest ciągiem Cauchy'ego.
+Zupełność daje $x_*\in X$ takie, że $x_n\to x_*$.
+Z nierówności
+$d_X(F(x_n),F(x_*))\le qd_X(x_n,x_*)$
+wynika $x_{n+1}\to F(x_*)$, lecz również
+$x_{n+1}\to x_*$. Jednoznaczność granicy
+daje $F(x_*)=x_*$. Przechodząc do granicy
+po $m\to\infty$ w nierówności
+$d_X(x_n,x_m)\le d_X(x_n,x_{n+1})$
+(odległość od ustalonego punktu jest ciągła),
+otrzymujemy żądane oszacowanie.
+Jeśli $y_*$ jest drugim punktem stałym, to
+$d_X(x_*,y_*)\le qd_X(x_*,y_*)$, co
+przy $q<1$ implikuje $d_X(x_*,y_*)=0$.
+\end{proof}
+
+W przeciwieństwie do ogólnego metrycznego twierdzenia
+Banacha o punkcie stałym, nie pojawia się tutaj
+czynnik $1/(1-q)$ w oszacowaniu błędu: maksimum
+odległości kolejnych przybliżeń zastępuje sumę tych
+odległości.
+
+\begin{wniosek}[Kula niezmiennicza]
+\label{ani1:cor:invariant-ball}
+Niech $E$ będzie zupełną niearchimedesową
+przestrzenią unormowaną, $c\in E$, $R>0$ i
+$D=\{x\in E:\|x-c\|\le R\}$.
+Niech $f:D\to E$ spełnia dla pewnego $q\in[0,1)$
+warunek $\|f(x)-f(y)\|\le q\|x-y\|$ dla
+wszystkich $x,y\in D$ oraz $\|f(c)-c\|\le R$.
+Wtedy $f(D)\subseteq D$ i $f$ ma dokładnie jeden
+punkt stały w $D$, otrzymywany z iteracji
+z dowolnego punktu $D$.
+\end{wniosek}
+\begin{proof}
+Dla $x\in D$ zachodzi
+\[
+ \|f(x)-c\|
+ \le\max\{\|f(x)-f(c)\|,\|f(c)-c\|\}
+ \le\max\{qR,R\}=R.
+\]
+Zatem $f(x)\in D$. Kula $D$ jest niepusta
+(zawiera $c$) i domknięta w zupełnej przestrzeni
+$E$, więc każdy jej ciąg Cauchy'ego ma granicę
+w $E$ należącą do $D$.
+Ograniczenie przeciwdziedziny $f$ do $D$
+daje zwężające odwzorowanie zupełnej przestrzeni
+$D$ w siebie. Stosujemy
+\ref{ani1:thm:ultrametric-contraction}.
+\end{proof}
+
+\begin{przyklad}[Równanie p-adyczne rozwiązywane przez iterację]
+\label{ani1:ex:contractive-equation}
+Niech $p$ będzie liczbą pierwszą. Rozważmy
+$F:\mathbb Z_p\to\mathbb Z_p$, $F(x)=1+px^2$.
+Dla $x\in\mathbb Z_p$ mamy $|1+px^2|_p\le1$.
+Dla $x,y\in\mathbb Z_p$ otrzymujemy
+\[
+ |F(x)-F(y)|_p
+ =p^{-1}|x-y|_p|x+y|_p
+ \le p^{-1}|x-y|_p .
+\]
+Istnieje więc dokładnie jedno $x_*\in\mathbb Z_p$
+takie, że $x_*=1+px_*^2$; wynika to z
+\ref{ani1:thm:ultrametric-contraction}
+i zupełności $\mathbb Z_p$.
+Przy $p=3$ i $x_0=0$ mamy kolejno
+$x_1=1$, $x_2=4$, $x_3=49$, $x_4=7204$.
+Każdy $x_n$ jest liczbą całkowitą. Ponieważ
+$|x_1-x_0|_3=1$, twierdzenie daje
+$|x_n-x_*|_3\le3^{-n}$; na przykład
+$x_*\equiv49\equiv22\pmod{27}$ w $\mathbb Z_3$.
+Bardziej dokładne przybliżenia uzyskujemy
+bezpośrednio przez następne kroki iteracji,
+z gwarancją błędu wyznaczoną przez twierdzenie.
+\end{przyklad}
+
+\begin{przyklad}[Zupełność i ścisłe zwężanie]
+\label{ani1:ex:contraction-counterexamples}
+Dla ustalonej liczby pierwszej $p$ niech
+$X=\mathbb Z_p\setminus\{0\}$ z ultrametryką
+$p$-adyczną. Odwzorowanie $F(x)=px$ odwzorowuje
+$X$ w siebie, jest zwężające ze stałą $1/p$,
+lecz nie ma punktu stałego: równość $px=x$
+implikuje $x=0\notin X$. Przestrzeń $X$ nie jest
+zupełna, gdyż ciąg $(p^n)_{n\ge1}$ jest
+ciągiem Cauchy'ego, a jego jedyna granica
+w $\mathbb Z_p$ to zero.
+Z drugiej strony odwzorowanie
+$T:\mathbb Z_p\to\mathbb Z_p$ dane przez
+$T(x)=x+1$ jest izometrią (stała Lipschitza $1$),
+ale nie ma punktu stałego. Zastąpienie warunku
+$q<1$ przez $q\le1$ w twierdzeniu
+\ref{ani1:thm:ultrametric-contraction} nie wystarcza,
+nawet jeśli przestrzeń jest zwarta.
+\end{przyklad}
+
+\begin{stwierdzenie}[Ścisłe zmniejszanie odległości na zbiorze zwartym]
+\label{ani1:prop:strict-contraction-compact}
+Niech $X$ będzie niepustą zwartą przestrzenią
+ultrametryczną. Jeśli $F:X\to X$ spełnia
+$d_X(F(x),F(y))<d_X(x,y)$ dla wszystkich różnych
+$x,y\in X$, to ma dokładnie jeden punkt stały,
+a iteracje z dowolnego punktu $X$ dążą do niego.
+\end{stwierdzenie}
+\begin{proof}
+W szczególności $F$ jest odwzorowaniem
+$1$-Lipschitzowskim, a więc ciągłym. Funkcja
+$h:X\to\mathbb R_{\ge0}$, $h(x)=d_X(x,F(x))$,
+jest ciągła: dla $u,v\in X$ z nierówności
+trójkąta wynika
+$|h(u)-h(v)|\le d_X(u,v)+d_X(F(u),F(v))$.
+Istnieje $z\in X$, w którym $h$ osiąga minimum.
+Gdyby $h(z)>0$, punkty $z,F(z)$ byłyby różne,
+skąd
+\[
+ h(F(z))=d_X(F(z),F(F(z)))<d_X(z,F(z))=h(z),
+\]
+co przeczy minimalności.
+Zatem $F(z)=z$. Dwa różne punkty stałe
+przeczyłyby warunkowi ścisłego zmniejszania
+odległości.
+
+Niech $x_0\in X$ i $x_{n+1}=F(x_n)$ dla $n\ge0$.
+Ciąg $r_n=d_X(x_n,z)$ jest nierosnący, a więc
+ma granicę $r\ge0$. Przypuśćmy, że $r>0$.
+Z ciągowej zwartości wybieramy podciąg
+$x_{n_j}\to u\in X$. Ciągłość odległości daje
+$d_X(u,z)=r>0$, a ciągłość $F$ i zbieżność
+$r_{n_j+1}\to r$ dają $d_X(F(u),z)=r$.
+Warunek ścisłego zmniejszania odległości
+zastosowany do $u,z$ prowadzi do
+$d_X(F(u),z)<d_X(u,z)=r$, sprzeczności.
+Stąd $r=0$ i $x_n\to z$.
+\end{proof}
+
+\begin{przyklad}[Ścisłe zmniejszanie odległości bez stałej zwężania]
+\label{ani1:ex:strict-not-uniform}
+Rozważmy kolejno dwa zbiory.
+Na $X=\{0\}\cup\{1/n:n\ge1\}$ kładziemy
+$d_X(x,y)=\max\{x,y\}$ dla $x\ne y$
+oraz $d_X(x,x)=0$. Jest to ultrametryka.
+W istocie gdy $x\ne z$, to jeśli $y=x$ lub $y=z$,
+jedna z odległości $d_X(x,y),d_X(y,z)$
+jest równa $d_X(x,z)$. Jeśli wszystkie trzy
+punkty są różne, maksimum tych odległości wynosi
+$\max\{x,y,z\}\ge\max\{x,z\}$. Pozostałe warunki
+metryki wynikają z nieujemności argumentów
+i faktu, że co najmniej jeden z dwóch różnych
+argumentów jest dodatni.
+Każdy ciąg w $X$ albo ma stały podciąg,
+albo ma podciąg $(1/n_j)$ z $n_j\to\infty$;
+w drugim przypadku $d_X(1/n_j,0)=1/n_j\to0$.
+Zatem $X$ jest ciągowo zwarta, czyli zwarta.
+Odwzorowanie $F(0)=0$, $F(1/n)=1/(n+1)$
+ściśle zmniejsza odległość różnych punktów,
+gdyż jest injektywne i dla każdego dodatniego
+argumentu wartość obrazu jest mniejsza.
+Nie istnieje stała zwężania $q<1$, ponieważ
+\[
+ \frac{d_X(F(1/n),F(0))}{d_X(1/n,0)}
+ =\frac{n}{n+1}\longrightarrow1.
+\]
+Mimo to iteracje dążą do punktu stałego zero.
+
+Na $Y=\{1,2,\ldots\}$ przyjmujemy
+$d_Y(m,n)=1+1/\min\{m,n\}$ dla $m\ne n$
+oraz $d_Y(n,n)=0$. Można tę odległość zapisać
+jako $\max\{1+1/m,1+1/n\}$ dla $m\ne n$.
+Przy trzech różnych punktach maksimum odległości
+od punktu pośredniego jest więc nie mniejsze
+od odległości punktów skrajnych; dla powtarzających
+się punktów nierówność wynika z symetrii i zera
+na przekątnej. Jest to ultrametryka.
+Każdy ciąg Cauchy'ego jest od pewnego miejsca
+stały, bo różne punkty mają odległość większą
+niż $1$; zatem $Y$ jest zupełna.
+Nie jest zwarta, bo ciąg wszystkich kolejnych
+liczb naturalnych nie ma podciągu Cauchy'ego.
+Odwzorowanie $G:Y\to Y$, $G(n)=n+1$, spełnia dla
+$m\ne n$
+\[
+ d_Y(G(m),G(n))=1+\frac1{\min\{m,n\}+1}
+ <1+\frac1{\min\{m,n\}}=d_Y(m,n),
+\]
+ale nie ma punktu stałego.
+Zupełność bez zwartości i bez jednostajnej stałej
+zwężania nie wystarcza do istnienia punktu stałego.
+\end{przyklad}
+
+Zupełność sferyczna i zasady punktu stałego dla
+bardziej ogólnych porządków wartościowania
+wymagają osobnego sformułowania; nie wynikają
+automatycznie z metrycznego twierdzenia
+\ref{ani1:thm:ultrametric-contraction}.

@@ -34,6 +34,7 @@ GROUPS = {
     "gom": ("o_minimal_geometry",),
     "tl": ("elementary_number_theory",),
     "tcn": ("nonarchimedean_fields",),
+    "ani1": ("nonarchimedean_analysis_i",),
     "amm": ("metric_measure_analysis",),
     "grtop": ("topological_groups",),
     "da": ("differential_algebra",),

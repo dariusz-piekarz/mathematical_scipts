@@ -1,0 +1,968 @@
+% ANI1-10
+\chapter{Rachunek różniczkowy wielu zmiennych i ranga pochodnej}
+\chaptermark{Rachunek wielu zmiennych}
+\label{ani1:ch:multivariable}
+\providecommand{\atlasref}[2]{#2}
+
+Niech $K$ będzie zupełnym ciałem o nietrywialnej
+niearchimedesowej wartości bezwzględnej $|\cdot|$.
+Na $K^d$ dla całkowitego $d\ge1$ przyjmujemy
+normę maksimum $\|x\|=\max_{1\le i\le d}|x_i|$,
+gdzie $x=(x_1,\ldots,x_d)$.
+Przyjmujemy także $K^0=\{0\}$ z normą zerową
+dla opisu pustych bloków współrzędnych.
+Odwzorowanie z przestrzeni zerowymiarowej
+lub do przestrzeni zerowymiarowej uznajemy
+za ściśle różniczkowalne z pochodną zerową
+(reszta dwupunktowa jest wówczas zerowa).
+Zupełność tych przestrzeni wynika z
+\ref{ani1:lem:sup-complete}: ciąg jest
+ciągiem Cauchy'ego wtedy i tylko wtedy,
+gdy wszystkie jego ciągi współrzędnych
+są ciągami Cauchy'ego. Kulę domkniętą
+o środku $a$ i promieniu $R>0$ oznaczamy
+$\overline B(a,R)=\{x:\|x-a\|\le R\}$,
+a otwartą $B(a,R)=\{x:\|x-a\|<R\}$.
+Z \ref{ani1:thm:ultrametric-balls}
+obie są otwarto-domknięte.
+Dla $n,m\ge1$ oznaczamy
+$\mathcal L(K^n,K^m)$ przestrzeń
+$K$-liniowych odwzorowań z $K^n$ do $K^m$.
+W standardowych bazach każde takie
+odwzorowanie $A$ ma macierz $(a_{ij})$.
+Norma operatorowa
+\[
+ \|A\|=\sup_{h\in K^n\setminus\{0\}}
+              \frac{\|Ah\|}{\|h\|}
+       =\max_{i,j}|a_{ij}|
+\]
+jest skończona: nierówność $\le$ wynika
+z silnej nierówności trójkąta zastosowanej do
+każdej współrzędnej $Ah$, a nierówność $\ge$
+z wybrania wektora jednostkowego $e_j$
+kolumny zawierającej element największego
+modułu. Jeżeli jeden z wymiarów wynosi zero,
+jedyny operator ma normę zero.
+Dla złożeń operatorów o zgodnych dziedzinach
+i przeciwdziedzinach zachodzi
+$\|AB\|\le\|A\|\|B\|$, gdyż
+$\|ABh\|\le\|A\|\|B\|\|h\|$.
+Wszystkie liniowe odwzorowania są ciągłe
+(por. \ref{ani1:cor:finite-dim-maps}).
+Wymiana norm na równoważne nie zmienia
+zbieżności ani własności małej reszty
+(por. \ref{ani1:lem:equivalence-consequences}).
+
+\section{Pochodna zupełna i ścisła}
+
+\begin{definicja}[Pochodne Frécheta zwykła i ścisła]
+\label{ani1:def:frechet-strict}
+Niech $n,m\ge1$, $U\subseteq K^n$ będzie
+otwarty, $a\in U$ oraz $F:U\to K^m$.
+Mówimy, że $F$ jest różniczkowalne
+w sensie Frécheta w $a$, jeżeli istnieje
+$A\in\mathcal L(K^n,K^m)$ takie, że
+\[
+ \lim_{\substack{h\to0,\ h\ne0\\a+h\in U}}
+ \frac{\|F(a+h)-F(a)-Ah\|}{\|h\|}=0.
+\]
+Mówimy, że $F$ jest ściśle różniczkowalne
+w $a$ z pochodną $A$, jeżeli dla każdego
+$\varepsilon>0$ istnieje otoczenie $N\subseteq U$
+punktu $a$ takie, że dla wszystkich $x,y\in N$
+\[
+ \|F(x)-F(y)-A(x-y)\|\le\varepsilon\|x-y\|.
+\]
+Gdy pochodna istnieje, oznaczamy ją $DF(a)$.
+W wymiarach $n=m=1$ odzyskujemy
+definicje z rozdziału~\ref{ani1:ch:strict-differentiation};
+dla $n=2,m=1$ warunek ścisły jest
+warunkiem z \ref{ani1:def:joint-strict-scalar}.
+Dla porównania pochodną nad $\mathbb R$ lub
+$\mathbb C$ zdefiniowano w
+\atlasref{AM2-15::ma2:def:frechet}{AM2-15}.
+\end{definicja}
+
+\begin{twierdzenie}[Jednoznaczność i macierz pochodnej]
+\label{ani1:thm:frechet-jacobian}
+Jeżeli $F:U\to K^m$ jest różniczkowalne
+w sensie Frécheta w $a\in U$, to pochodna
+$DF(a)$ jest jednoznaczna i $F$ jest
+ciągłe w $a$. Dla każdego $v\in K^n$
+istnieje granica kierunkowa
+\[
+ \lim_{\substack{t\to0\\t\ne0}}
+       \frac{F(a+tv)-F(a)}{t}=DF(a)v.
+\]
+W szczególności pochodne cząstkowe
+$\partial_jF_i(a)$ funkcji współrzędnych
+$F_i:U\to K$, zdefiniowane przez zwykły
+iloraz różnicowy wzdłuż $e_j$, istnieją
+i macierz Jacobiego
+$J_F(a)=(\partial_jF_i(a))_{i,j}$
+jest macierzą $DF(a)$ w bazach standardowych.
+W użytym tu oznaczeniu $J_F(a)$ to macierz
+$m\times n$ typu pochodnej $DF(a)$.
+Ścisła różniczkowalność implikuje
+różniczkowalność w sensie Frécheta.
+\end{twierdzenie}
+\begin{proof}
+Dla ustalonego $v\ne0$ i małych $t\ne0$
+mamy $a+tv\in U$ oraz
+$\|tv\|=|t|\|v\|$. Z definicji
+\[
+ \left\|\frac{F(a+tv)-F(a)}{t}-Av\right\|
+ =\|v\|\frac{\|F(a+tv)-F(a)-A(tv)\|}{\|tv\|}
+ \longrightarrow0.
+\]
+Dla $v=0$ iloraz i $Av$ są zerowe.
+Nietrywialność wartości bezwzględnej
+gwarantuje istnienie niezerowych
+$t$ dowolnie bliskich zeru.
+Jeżeli także $A'$ spełnia definicję,
+jednoznaczność granicy daje $Av=A'v$
+dla wszystkich $v$, więc $A=A'$.
+Dla $v=e_j$ otrzymujemy $j$-tą kolumnę
+macierzy; rzutując na $i$-tą współrzędną
+dostajemy $\partial_jF_i(a)$.
+Wybierając w definicji tolerancję $1$,
+dla małych $h\ne0$ mamy
+\[
+ \|F(a+h)-F(a)\|\le\max\{\|A\|,1\}\|h\|,
+\]
+co również dla $h=0$ zachodzi i daje
+ciągłość. Jeżeli $F$ jest ściśle
+różniczkowalne, podstawiamy $y=a,x=a+h$
+do oszacowania dwupunktowego; każda
+tolerancja jest dostępna, stąd reszta
+znormalizowana dąży do zera.
+\end{proof}
+
+
+\begin{przyklad}[Pochodne cząstkowe nie wystarczają do różniczkowalności]
+\label{ani1:ex:partial-not-frechet}
+Definiujemy $f:K^2\to K$ przez
+\[
+ f(x,y)=
+ \begin{cases}
+  x,& |x|=|y|,\\
+  0,& |x|\ne |y|.
+ \end{cases}
+\]
+W całej dziedzinie $\lvert f(x,y)\rvert
+\le\max\{|x|,|y|\}$, więc $f$ jest
+ciągła w $(0,0)$ i $f(0,0)=0$.
+Dla każdego niezerowego $t\in K$
+mamy $f(t,0)=f(0,t)=0$,
+stąd obie pochodne cząstkowe w $(0,0)$
+są zerowe. Gdyby istniała pochodna
+Frécheta, z \ref{ani1:thm:frechet-jacobian}
+jej macierz byłaby wierszem $(0,0)$,
+czyli pochodna byłaby zerowa.
+Jednak dla $t\ne0$ mamy $f(t,t)=t$
+i
+\[
+ \frac{|f(t,t)-f(0,0)|}{\|(t,t)\|}=1.
+\]
+Nietrywialność wartości bezwzględnej
+pozwala wybrać $t\to0$, a iloraz
+reszty przy pochodnej zerowej nie dąży
+do zera. Funkcja nie jest różniczkowalna
+w sensie Frécheta w $(0,0)$.
+\end{przyklad}
+
+\begin{twierdzenie}[Oszacowanie lokalne i ciągłość pochodnej]
+\label{ani1:thm:strict-frechet-continuity}
+Jeżeli $F:U\to K^m$ jest ściśle różniczkowalne
+w $a\in U$, to w pewnym otoczeniu $a$
+jest lipschitzowskie. Jeżeli jest ściśle
+różniczkowalne w każdym punkcie $U$, to
+$DF:U\to\mathcal L(K^n,K^m)$ jest ciągłe
+w normie operatorowej.
+\end{twierdzenie}
+\begin{proof}
+Dla $\varepsilon>0$ wybieramy z definicji
+otoczenie otwarte $N$ punktu $a$ z oszacowaniem
+dwupunktowym. Dla $x,y\in N$
+\[
+ \|F(x)-F(y)\|
+ \le\max\{\|DF(a)\|,\varepsilon\}\|x-y\|.
+\]
+To jest żądane oszacowanie Lipschitza.
+Przy drugim założeniu niech $x\in N$.
+Dla każdego $j$ i małego niezerowego $t$
+mamy $x+te_j\in N$, zatem
+\[
+ \left\|\frac{F(x+te_j)-F(x)}t-DF(a)e_j\right\|
+ \le\varepsilon.
+\]
+Przechodząc do granicy według
+\ref{ani1:thm:frechet-jacobian}
+otrzymujemy $\|(DF(x)-DF(a))e_j\|\le\varepsilon$.
+Maksimum norm kolumn jest normą operatorową,
+więc $\|DF(x)-DF(a)\|\le\varepsilon$.
+Wybór dowolnie małego $\varepsilon$
+dowodzi ciągłości w $a$.
+\end{proof}
+
+\begin{twierdzenie}[Reguła łańcuchowa]
+\label{ani1:thm:multivariable-chain}
+Niech $U\subseteq K^n$, $V\subseteq K^m$
+będą otwarte, $F:U\to V$, $G:V\to K^\ell$,
+gdzie $n,m,\ell\ge1$, i $a\in U$.
+Jeżeli $F$ jest różniczkowalne w $a$
+i $G$ w $b=F(a)$ w sensie Frécheta,
+to $G\circ F$ jest różniczkowalne w $a$
+i $D(G\circ F)(a)=DG(b)DF(a)$.
+Jeżeli oba założenia różniczkowalności
+są ścisłe, również wniosek jest ścisły.
+\end{twierdzenie}
+\begin{proof}
+Oznaczmy $A=DF(a)$, $B=DG(b)$.
+Ustalmy $\eta>0$. W przypadku ścisłym
+wybieramy otoczenie $N$ punktu $a$ tak,
+by reszta $R_F(x,y)=F(x)-F(y)-A(x-y)$
+spełniała
+$\|R_F(x,y)\|\le\eta\|x-y\|$ dla $x,y\in N$.
+W przypadku zwykłym tę nierówność
+mamy dla $y=a$ i $x$ dostatecznie bliskiego $a$.
+W obu przypadkach
+\[
+ \|F(x)-F(y)\|\le M\|x-y\|,
+ \qquad M=\max\{1,\|A\|,\eta\}.
+\]
+Z ciągłości $F$ w $a$ możemy zmniejszyć
+otoczenie, aby obrazy punktów
+należały do otoczenia $b$, w którym
+$\|R_G(u,v)\|\le\eta\|u-v\|$,
+gdzie $R_G(u,v)=G(u)-G(v)-B(u-v)$.
+W przypadku zwykłym stosujemy oszacowanie
+tylko dla $v=b$. Dla $u=v$ jest ono
+prawdziwe, bo reszta znika.
+Rozkład
+\begin{align*}
+ &G(F(x))-G(F(y))-BA(x-y)\\
+ &\hspace{1em}=R_G(F(x),F(y))+B R_F(x,y)
+\end{align*}
+daje normę co najwyżej
+$\eta\max\{M,\|B\|\}\|x-y\|$.
+Dla $0<\eta\le1$ współczynnik $M$
+jest ograniczony przez $\max\{1,\|A\|\}$,
+więc możemy uzyskać dowolnie małą
+tolerancję. Dla $y=a$ dostajemy
+zwykłą pochodną; dla dwóch dowolnych
+punktów w otoczeniu otrzymujemy ścisłą.
+\end{proof}
+
+\begin{twierdzenie}[Ścisłe różniczkowanie wielomianów]
+\label{ani1:thm:multivariable-polynomial}
+Odwzorowanie wielomianowe $F:K^n\to K^m$,
+czyli odwzorowanie, którego każda
+współrzędna jest wartością wielomianu
+z pierścienia $K[T_1,\ldots,T_n]$,
+jest ściśle różniczkowalne w każdym punkcie.
+Jego pochodna ma macierz formalnych
+pochodnych cząstkowych, obliczonych
+w danym punkcie (w dowolnej charakterystyce).
+\end{twierdzenie}
+\begin{proof}
+Stała ma ścisłą pochodną zero, zaś
+odwzorowanie współrzędniowe
+$x\mapsto x_j$ ma ścisłą pochodną
+$h\mapsto h_j$, gdyż reszta znika.
+Suma i mnożenie przez skalar zachowują
+ścisłą różniczkowalność: reszty dodają się
+lub odpowiednio mnożą przez skalar,
+więc dla każdej tolerancji wybieramy
+dostatecznie małą tolerancję dla
+składników i stosujemy silną
+nierówność trójkąta.
+
+Niech $f,g:U\to K$ mają ścisłe pochodne
+$A,B\in\mathcal L(K^n,K)$ w $a$.
+Piszemy $R_f=f(x)-f(y)-A(x-y)$,
+$R_g=g(x)-g(y)-B(x-y)$.
+Z rozkładu różnicy iloczynów wynika
+\begin{align*}
+ &(fg)(x)-(fg)(y)
+  -[g(a)A+f(a)B](x-y)\\
+ &=(g(x)-g(a))A(x-y)
+   +(f(y)-f(a))B(x-y)\\
+ &\qquad+g(x)R_f+f(y)R_g .
+\end{align*}
+Z ciągłości $f,g$ w $a$
+ich moduły są lokalnie ograniczone,
+a różnice $g(x)-g(a)$, $f(y)-f(a)$
+można uczynić dowolnie małymi.
+Dla dwóch ostatnich składników
+korzystamy ze ścisłego warunku
+dla $R_f,R_g$ i wspólnego lokalnego
+ograniczenia modułów. Każdy z czterech
+składników ma więc normę
+$\le\varepsilon\|x-y\|$ przy odpowiednio
+małym otoczeniu $a$ dla dowolnej
+$\varepsilon>0$. Silna nierówność
+trójkąta daje to samo dla ich sumy.
+Pochodna iloczynu jest zatem
+$g(a)A+f(a)B$.
+Indukcja względem liczby czynników
+pozwala różniczkować każdy jednomian,
+a reguła sumy każdy wielomian.
+Pochodna względem $x_j$ czynnika
+$x_j^k$ wynosi $k x_j^{k-1}$ dla $k\ge1$
+(z indukcji), gdzie $k$ oznacza obraz
+liczby całkowitej w $K$; dla $k=0$
+jest zerowa.
+Dla wektora skończenie wielu wielomianów
+bierzemy maksimum oszacowań reszt,
+co daje pochodną o wierszach równych
+pochodnym współrzędnych.
+\end{proof}
+
+\section{Lokalna odwracalność w skończonym wymiarze}
+
+\begin{lemat}[Stabilność odwracalności macierzy]
+\label{ani1:lem:matrix-invertible-stability}
+Niech $A\in\mathcal L(K^n,K^n)$ będzie
+odwracalne, $n\ge1$, zaś $B\in\mathcal L(K^n,K^n)$
+spełnia $\|A^{-1}(B-A)\|\le q<1$.
+Wtedy $B$ jest odwracalne oraz
+$\|A^{-1}Bh\|=\|h\|$ dla każdego $h\in K^n$.
+W szczególności $\|B^{-1}\|\le\|A^{-1}\|$.
+\end{lemat}
+\begin{proof}
+Piszemy $A^{-1}Bh=h+Eh$,
+gdzie $E=A^{-1}(B-A)$.
+Dla $h\ne0$ norma $Eh$ jest co najwyżej
+$q\|h\|<\|h\|$. Silna nierówność
+trójkąta daje równość normy sumy z
+$\|h\|$; dla $h=0$ równość także zachodzi.
+W szczególności $A^{-1}B$ jest iniektywne,
+a jako endomorfizm przestrzeni skończenie
+wymiarowej jest surjektywne.
+Dla $z\in K^n$ podstawiamy $h=B^{-1}z$,
+otrzymując $\|B^{-1}z\|=\|A^{-1}z\|$.
+Z definicji normy operatorowej dostajemy
+żądane ograniczenie.
+\end{proof}
+
+\begin{twierdzenie}[Wielowymiarowe twierdzenie o funkcji odwrotnej]
+\label{ani1:thm:multivariable-inverse}
+Niech $U\subseteq K^n$ będzie otwarty,
+$n\ge1$, $a\in U$, $F:U\to K^n$
+ściśle różniczkowalne w $a$
+oraz $A=DF(a)$ odwracalne.
+Dla każdego $q\in(0,1)$ istnieje $R>0$,
+takie że $D=\overline B(a,R)\subseteq U$ i
+dla $x,y\in D$
+\[
+ \|A^{-1}(F(x)-F(y))-(x-y)\|\le q\|x-y\|.
+\]
+Dla każdego $0<r\le R$ ograniczenie
+$F:\overline B(a,r)\to
+F(a)+A\overline B(0,r)$ jest bijekcją.
+Również $F(B(a,r))=F(a)+AB(0,r)$.
+Ponadto na $D$
+\[
+ \|A^{-1}(F(x)-F(y))\|=\|x-y\|.
+\]
+Odwrotność $g:F(D)\to D$
+jest ściśle różniczkowalna w $F(a)$
+z pochodną $A^{-1}$. Jeżeli $F$ jest
+ściśle różniczkowalne w każdym punkcie $D$,
+to $g$ jest ściśle różniczkowalne na $F(D)$
+i $Dg(z)=DF(g(z))^{-1}$.
+\end{twierdzenie}
+\begin{proof}
+Wybierzmy otoczenie w definicji ścisłości
+z tolerancją $q/\|A^{-1}\|>0$.
+W nim mieści się dostatecznie mała
+kula domknięta $D\subseteq U$ i zachodzi
+pierwsze oszacowanie po zastosowaniu
+$A^{-1}$. Wprowadźmy $P:D\to K^n$,
+$P(x)=A^{-1}(F(x)-F(a))$. Dla $x\ne y$
+mamy $\|P(x)-P(y)-(x-y)\|\le q\|x-y\|
+<\|x-y\|$, więc
+$\|P(x)-P(y)\|=\|x-y\|$. Dla
+$x=y$ jest to równość zer.
+W szczególności $P$ jest iniektywne, a
+$P(a)=0$ daje $P(\overline B(a,r))
+\subseteq\overline B(0,r)$.
+Dla $z\in\overline B(0,r)$ definiujemy
+\[
+ T_z(x)=x+z-P(x),\qquad x\in\overline B(a,r).
+\]
+Z oszacowania dwupunktowego
+$\|T_z(x)-T_z(y)\|\le q\|x-y\|$.
+Ponadto $\|T_z(a)-a\|=\|z\|\le r$.
+Ponieważ $K^n$ jest zupełne,
+\ref{ani1:cor:invariant-ball} zapewnia
+jedyny punkt stały w kuli. Warunek
+$T_z(x)=x$ oznacza dokładnie $P(x)=z$.
+Dostajemy bijekcję każdej kuli domkniętej
+na odpowiednią kulę domkniętą przez $P$.
+Ze wzoru $\|P(x)\|=\|x-a\|$ wynika
+również bijekcja kul otwartych.
+Po pomnożeniu obrazu przez $A$ i
+przesunięciu o $F(a)$ mamy żądane obrazy.
+W szczególności $F(D)$ jest otwarty,
+gdyż $A^{-1}$ jest ciągłe, a
+$\overline B(0,R)$ jest otwarta.
+
+Z dokładnej równości norm otrzymujemy
+\[
+ \|x-y\|\le\|A^{-1}\|\|F(x)-F(y)\|,
+ \qquad
+ \|F(x)-F(y)\|\le\|A\|\|x-y\|.
+\]
+Stąd $g$ jest ciągła.
+Dla $z,w\in F(D)$ kładziemy
+$x=g(z)$, $y=g(w)$. Gdy $z,w\to F(a)$,
+mamy $x,y\to a$. Dla dowolnego
+$\varepsilon>0$ ścisła pochodna $A$
+daje dla $z,w$ dostatecznie bliskich $F(a)$
+\begin{align*}
+ \|g(z)-g(w)-A^{-1}(z-w)\|
+ &\le\|A^{-1}\|\,
+   \|F(x)-F(y)-A(x-y)\|\\
+ &\le\varepsilon\|A^{-1}\|\|x-y\|\\
+ &\le\varepsilon\|A^{-1}\|^2\|z-w\|.
+\end{align*}
+Wobec dowolności $\varepsilon$
+jest to ścisła pochodna $A^{-1}$.
+
+W drugim przypadku, dla każdego $x\in D$
+i kierunku $h\in K^n$, stosujemy pierwsze
+oszacowanie do $x+th,x$ dla małych $t\ne0$
+(kula $D$ jest otwarta). Dzielimy przez $|t|$
+i przechodzimy do granicy, stosując
+\ref{ani1:thm:frechet-jacobian}.
+Otrzymujemy
+$\|A^{-1}(DF(x)-A)h\|\le q\|h\|$.
+Z definicji normy operatorowej i
+\ref{ani1:lem:matrix-invertible-stability}
+$DF(x)$ jest odwracalne.
+Dla $z_0\in F(D)$ i $x_0=g(z_0)$
+powtarzamy oszacowanie reszty odwrotności
+z pochodną $C=DF(x_0)$ zamiast $A$:
+ciągłość $g$ daje $x,y\to x_0$
+gdy $z,w\to z_0$, a globalne oszacowanie
+$\|x-y\|\le\|A^{-1}\|\|z-w\|$
+nadal obowiązuje. Reszta normy
+$\|g(z)-g(w)-C^{-1}(z-w)\|$
+jest ograniczona przez
+$\varepsilon\|C^{-1}\|\|A^{-1}\|\|z-w\|$
+dla dowolnie małej tolerancji.
+To daje ścisłą pochodną $C^{-1}$ w $z_0$.
+\end{proof}
+
+\begin{przyklad}[Obraz kuli nie musi być kulą]
+\label{ani1:ex:anisotropic-inverse}
+Niech $p$ będzie liczbą pierwszą,
+$K=\mathbb Q_p$ i
+$F:\mathbb Q_p^2\to\mathbb Q_p^2$,
+$F(x,y)=(px,y)$. Pochodna wszędzie
+jest równa $A=\operatorname{diag}(p,1)$:
+reszta dwupunktowa znika.
+Macierz jest odwracalna, z odwrotnością
+$\operatorname{diag}(p^{-1},1)$.
+Dla jednostkowej kuli domkniętej
+$D=\mathbb Z_p^2$ mamy
+$F(D)=p\mathbb Z_p\times\mathbb Z_p$,
+a to nie jest żadna kula w normie maksimum.
+Istotnie zbiór zawiera $0$ i $(0,1)$,
+którego norma wynosi $1$. Gdyby był
+kulą otwartą albo domkniętą, to na mocy
+\ref{ani1:thm:ultrametric-balls}
+moglibyśmy przyjąć środek $0$.
+Ponieważ $(1,0)$ ma tę samą normę co
+$(0,1)$, także należałby do tej kuli.
+Tymczasem $1\notin p\mathbb Z_p$.
+Dokładne twierdzenie o obrazie używa więc
+obrazu liniowego $A D$, nie jednej
+skalarnej zmiany promienia.
+\end{przyklad}
+
+\section{Funkcja uwikłana z wektorem parametrów}
+
+\begin{twierdzenie}[Wielowymiarowe twierdzenie o funkcji uwikłanej]
+\label{ani1:thm:multivariable-implicit}
+Niech $k,\ell\ge1$, $W\subseteq K^k\times K^\ell$
+będzie otwarty, $(a,b)\in W$ oraz
+$F:W\to K^\ell$ ściśle różniczkowalne
+w $(a,b)$. Załóżmy $F(a,b)=0$ i
+\[
+ DF(a,b)(h,v)=Ah+Bv
+ \qquad (h\in K^k,\ v\in K^\ell),
+\]
+gdzie $A\in\mathcal L(K^k,K^\ell)$,
+$B\in\mathcal L(K^\ell,K^\ell)$
+i $B$ jest odwracalne.
+Istnieją kule domknięte
+$X=\overline B(a,r)$ w $K^k$,
+$Y=\overline B(b,s)$ w $K^\ell$,
+o dodatnich promieniach,
+$X\times Y\subseteq W$, oraz dokładnie jedna
+funkcja $\varphi:X\to Y$ taka, że
+zbiór zer $F$ w $X\times Y$ jest jej wykresem.
+Funkcja $\varphi$ jest lipschitzowska,
+$\varphi(a)=b$ i ma ścisłą pochodną
+$D\varphi(a)=-B^{-1}A$.
+Jeżeli $F$ jest ściśle różniczkowalne
+na $X\times Y$, to $\varphi$ jest
+ściśle różniczkowalna w każdym punkcie $X$,
+a dla $x\in X$
+\[
+ D\varphi(x)=
+ -D_y F(x,\varphi(x))^{-1}\,D_x F(x,\varphi(x)).
+\]
+Tutaj $D_x F(u,v)$ i $D_y F(u,v)$
+są ograniczeniami pochodnej $DF(u,v)$
+do pierwszego i drugiego bloku współrzędnych,
+tzn. działają według $h\mapsto DF(u,v)(h,0)$
+i $w\mapsto DF(u,v)(0,w)$.
+\end{twierdzenie}
+\begin{proof}
+Wybierzmy $q\in(0,1)$. Stosujemy
+ścisłą różniczkowalność w $(a,b)$
+z tolerancją $q/\|B^{-1}\|$.
+Istnieją dodatnie $r,s$
+takie, że prostokąt $X\times Y$
+leży w odpowiednim otoczeniu w $W$.
+Dla $(x,y),(u,v)$ z prostokąta
+otrzymujemy
+\begin{align*}
+ &\|B^{-1}(F(x,y)-F(u,v))
+      -B^{-1}A(x-u)-(y-v)\|\\
+ &\hspace{2em}\le q\max\{\|x-u\|,\|y-v\|\}.
+\end{align*}
+Niech $C=\max\{\|B^{-1}A\|,q\}>0$.
+Możemy zmniejszyć $r$ tak, by $Cr\le s$.
+Dla ustalonego $x\in X$ definiujemy
+$T_x:Y\to K^\ell$ przez
+$T_x(y)=y-B^{-1}F(x,y)$.
+Wstawiając $u=x$ do oszacowania
+dostajemy $\|T_x(y)-T_x(v)\|\le q\|y-v\|$.
+Wstawiając $y=v=b,u=a$ i używając
+$F(a,b)=0$, mamy
+$\|B^{-1}F(x,b)\|\le C\|x-a\|\le s$.
+Zatem $\|T_x(b)-b\|\le s$ i z
+\ref{ani1:cor:invariant-ball} na zupełnej
+przestrzeni $K^\ell$ otrzymujemy dokładnie
+jeden punkt stały $\varphi(x)\in Y$.
+Równość $T_x(y)=y$ jest równoważna
+$F(x,y)=0$, bo $B$ odwracalne.
+To daje wykres, jednoznaczność i $\varphi(a)=b$.
+Dla $x,u\in X,v\in Y$ wstawiając $y=v$
+do oszacowania otrzymujemy
+$\|T_x(v)-T_u(v)\|\le C\|x-u\|$.
+Porównanie punktów stałych daje
+\[
+ \|\varphi(x)-\varphi(u)\|
+ \le\max\{q\|\varphi(x)-\varphi(u)\|,C\|x-u\|\}.
+\]
+Jeżeli lewa strona jest dodatnia,
+pierwszy składnik maksimum jest
+od niej ściśle mniejszy; w przypadku
+zerowej lewej strony nie potrzeba
+tego rozróżnienia. W obu przypadkach
+$\|\varphi(x)-\varphi(u)\|\le C\|x-u\|$.
+
+Dla dowolnej $\varepsilon>0$ stosujemy
+teraz ścisłą różniczkowalność $F$
+w $(a,b)$ z tą tolerancją do punktów
+$(x,\varphi(x)),(u,\varphi(u))$.
+Punkty te leżą dostatecznie blisko
+$(a,b)$ gdy $x,u\to a$, ponieważ
+$\varphi$ jest lipschitzowska.
+Obie wartości $F$ na wykresie są zerowe.
+Otrzymujemy
+\[
+ \|A(x-u)+B(\varphi(x)-\varphi(u))\|
+ \le\varepsilon\max\{1,C\}\|x-u\|.
+\]
+Po zastosowaniu $B^{-1}$ dostajemy
+\[
+ \|\varphi(x)-\varphi(u)+B^{-1}A(x-u)\|
+ \le\varepsilon\|B^{-1}\|\max\{1,C\}\|x-u\|.
+\]
+Dowolność $\varepsilon$ daje ścisłą
+pochodną $-B^{-1}A$.
+
+Przy dodatkowym założeniu niech $x\in X$,
+$y=\varphi(x)$ i $B_x=D_yF(x,y)$.
+Kula $Y$ jest otwarta, więc dla
+$h\in K^\ell$ i małych $t\ne0$
+mamy $y+th\in Y$.
+Z pierwszego oszacowania z punktami
+$(x,y+th),(x,y)$ po podzieleniu
+przez $|t|$ i przejściu do granicy
+wynika $\|B^{-1}(B_x-B)h\|\le q\|h\|$.
+Z \ref{ani1:lem:matrix-invertible-stability}
+$B_x$ jest odwracalne.
+Niech $A_x=D_xF(x,y)$. Dla $u,v\to x$
+ciągłość $\varphi$ daje
+$(u,\varphi(u)),(v,\varphi(v))\to(x,y)$.
+Ze ścisłej różniczkowalności w $(x,y)$
+i tego samego oszacowania Lipschitza
+otrzymujemy
+\[
+ \|A_x(u-v)+B_x(\varphi(u)-\varphi(v))\|
+ \le\varepsilon\max\{1,C\}\|u-v\|.
+\]
+Stosując $B_x^{-1}$ i dowolność $\varepsilon$
+dostajemy pochodną ścisłą $-B_x^{-1}A_x$.
+\end{proof}
+
+\begin{przyklad}[Układ dwóch równań kwadratowych]
+\label{ani1:ex:implicit-system}
+Niech $p>2$ będzie liczbą pierwszą,
+$K=\mathbb Q_p$ oraz
+$F:K^2\times K^2\to K^2$ dane przez
+\[
+ F(x,y)=
+ (y_1^2-x_1,\ y_2^2+y_1-x_2).
+\]
+Wybieramy $a=(1,2),b=(1,1)$.
+Mamy $F(a,b)=(0,0)$, a z
+\ref{ani1:thm:multivariable-polynomial}
+\[
+ A=-I_2,\qquad
+ B=\begin{pmatrix}2&0\\1&2\end{pmatrix},\qquad
+ B^{-1}=\begin{pmatrix}1/2&0\\-1/4&1/2\end{pmatrix}.
+\]
+Macierz odwrotna jest poprawna, gdyż
+mnożenie z $B$ w obu kolejnościach daje $I_2$,
+macierz identyczności na $K^2$.
+Norma $\|B^{-1}A\|=\|B^{-1}\|=1$,
+bo $p>2$.
+Dla $x,u\in X=\overline B(a,p^{-1})$
+i $y,v\in Y=\overline B(b,p^{-1})$
+reszta względem $A,B$ to wektor
+\[
+ ((y_1-v_1)(y_1+v_1-2),
+   (y_2-v_2)(y_2+v_2-2)).
+\]
+Dla $i=1,2$ mamy $|y_i+v_i-2|_p\le p^{-1}$,
+więc norma reszty jest co najwyżej
+$p^{-1}\max\{\|x-u\|,\|y-v\|\}$.
+Po zastosowaniu $B^{-1}$ zachowujemy tę
+nierówność. Warunki konstrukcji
+w \ref{ani1:thm:multivariable-implicit}
+są spełnione z $q=p^{-1}$, $C=1$,
+$r=s=p^{-1}$.
+Istnieje zatem dokładnie jedno rozwiązanie
+$\varphi(x)\in Y$ dla każdego $x\in X$.
+W punkcie $a$ jego ścisła pochodna
+wynosi $-B^{-1}A=B^{-1}$.
+Dla każdego $x\in X$, oznaczając
+$\varphi(x)=(u_1,u_2)$, dostajemy
+\[
+ D\varphi(x)=
+ \begin{pmatrix}
+ 1/(2u_1)&0\\
+ -1/(4u_1u_2)&1/(2u_2)
+ \end{pmatrix},
+\]
+gdyż $D_xF=-I_2$ i
+$D_yF=\left(\begin{smallmatrix}2u_1&0\\1&2u_2\end{smallmatrix}\right)$.
+Oba $u_i$ są jednostkami
+($|u_i-1|_p\le p^{-1}<1$), więc
+mianowniki nie znikają. Mnożenie macierzy
+przez $D_yF$ potwierdza identyczność.
+\end{przyklad}
+
+\section{Ranga i ograniczenie twierdzenia o postaci normalnej}
+
+W analizie rzeczywistej twierdzenie o stałej
+randze (\atlasref{AM2-23::ma2:thm:constant-rank}{AM2-23})
+daje lokalną postać odwzorowania jako
+rzut na pierwsze współrzędne z dołączonymi zerami.
+W rozważanym rachunku argument o zerowej
+pochodnej implikującej lokalną stałość
+jest niedostępny. Najpierw ustalimy
+część twierdzenia, która pozostaje prawdziwa.
+
+\begin{definicja}[Ranga pochodnej]
+\label{ani1:def:derivative-rank}
+Jeżeli $F:U\to K^m$ ma pochodną w $a\in U$,
+gdzie $U\subseteq K^n$ jest otwarty,
+$n,m\ge1$, to rangą pochodnej
+$\operatorname{rank} DF(a)$ nazywamy
+wymiar podprzestrzeni $\operatorname{im} DF(a)$
+w $K^m$. Jest on równy randze
+macierzy Jacobiego w bazach standardowych.
+\end{definicja}
+
+\begin{twierdzenie}[Lokalna postać blokowa przy stałej randze]
+\label{ani1:thm:constant-rank-block}
+Niech $U\subseteq K^n$ będzie otwarty,
+$F:U\to K^m$ ściśle różniczkowalne
+w każdym punkcie $U$ i $a\in U$,
+gdzie $n,m\ge1$.
+Załóżmy, że w otoczeniu $a$
+ranga $DF$ jest stała, równa
+$r\in\{0,\ldots,\min(n,m)\}$.
+Wtedy po ewentualnej permutacji
+współrzędnych istnieje otwarte
+otoczenie $U_0\subseteq U$ punktu $a$
+i bijekcja $\Phi:U_0\to P\times Q$,
+gdzie $P\subseteq K^r$ i
+$Q\subseteq K^{n-r}$ są otwarte,
+$\Phi,\Phi^{-1}$ są ściśle różniczkowalne,
+oraz
+\[
+ F\circ\Phi^{-1}(u,v)=(u,H(u,v))
+ \qquad((u,v)\in P\times Q)
+\]
+dla ściśle różniczkowalnego
+$H:P\times Q\to K^{m-r}$
+spełniającego $D_vH(u,v)=0$ wszędzie
+na prostokącie.
+Dla zerowych wymiarów bloków
+pomijamy odpowiednie współrzędne;
+dla odwzorowania do $K^0$
+pochodna jest zerowa.
+\end{twierdzenie}
+\begin{proof}
+Zmniejszamy dziedzinę do otwartego
+otoczenia $a$ o stałej randze $r$.
+Jeżeli $r=0$, wybieramy $P=K^0$,
+$Q$ otwarte otoczenie $a$ w $U$,
+$\Phi(x)=(0,x)$ oraz $H(0,x)=F(x)$.
+Wniosek $D_vH=0$ wynika wprost
+z założenia rangi zero.
+Niech więc $r\ge1$.
+Ranga macierzy Jacobiego w $a$
+jest równa $r$, więc istnieje
+$r$ liniowo niezależnych kolumn.
+W macierzy złożonej z tych kolumn
+wiersze rozpinają $K^r$: w przeciwnym
+przypadku układ jednorodny równań
+wyznaczony przez te wiersze miałby
+niezerowe rozwiązanie, dające
+niezerową kombinację liniową kolumn
+równą zeru. Wybieramy $r$ niezależnych
+wierszy z tego układu, otrzymując
+kwadratową macierz odwracalną.
+Jej wyznacznik jest niezerowym minorem
+stopnia $r$ pierwotnej macierzy.
+Permutując wiersze i kolumny tej macierzy,
+a zatem współrzędne wyjściowe i wejściowe,
+możemy przyjąć, że pierwszych $r$
+wierszy i pierwszych $r$ kolumn
+wyznacza odwracalną macierz $M$.
+Permutacje są liniowymi izometriami
+o odwracalnych pochodnych,
+więc ranga pozostaje niezmieniona.
+Piszemy $(x,y)\in K^r\times K^{n-r}$,
+$F=(F_1,F_2)$ z pierwszym blokiem
+$F_1$ o $r$ współrzędnych.
+Definiujemy na otoczeniu $a$
+$\Phi(x,y)=(F_1(x,y),y)$.
+Pierwszy blok ma pochodną będącą
+odpowiednim rzutem pochodnej $F$,
+drugi jest liniowy. Warunek ścisłości
+dla $\Phi$ wynika z warunków ścisłości
+bloków przez wzięcie maksimum.
+Jej pochodna w $a$ ma postać
+\[
+ D\Phi(a)=
+ \begin{pmatrix}M&N\\0&I_{n-r}\end{pmatrix}
+\]
+dla macierzy $N$ właściwego rozmiaru.
+Macierz jest odwracalna: dla prawej
+strony $(h,k)$ rozwiązanie równania
+$D\Phi(a)(s,t)=(h,k)$ jest jedyne,
+dane przez $t=k$, $s=M^{-1}(h-Nk)$.
+Jeśli $r=n$, blok $y$ jest pusty,
+a macierz jest po prostu $M$.
+Z \ref{ani1:thm:multivariable-inverse}
+otrzymujemy bijekcję na otwarte
+otoczenie $\Phi(a)$, z ściśle
+różniczkowalną odwrotnością.
+W tym otoczeniu wybieramy otwarty
+prostokąt $P\times Q$ zawierający
+$\Phi(a)$ (topologia normy maksimum
+jest topologią produktową).
+Jego przeciwobraz $U_0$ jest otwarty,
+bo $\Phi$ jest ciągła.
+Ograniczamy $\Phi$ i odwrotność
+do tych zbiorów.
+
+Z samej definicji $\Phi$ wynika
+$F_1\circ\Phi^{-1}(u,v)=u$.
+Definiujemy $H=F_2\circ\Phi^{-1}$.
+Jeśli $m>r$, ścisła reguła łańcuchowa
+\ref{ani1:thm:multivariable-chain}
+daje jej ścisłą różniczkowalność;
+jeśli $m=r$, $H$ jest jedynym
+odwzorowaniem o wartościach w $K^0$.
+Dla $r<n$ i $r<m$ pochodna pełnego
+złożenia ma postać
+\[
+ D(F\circ\Phi^{-1})(u,v)
+ =\begin{pmatrix}I_r&0\\D_u H&D_v H\end{pmatrix}.
+\]
+Jej ranga jest równa randze
+$DF(\Phi^{-1}(u,v))$, ponieważ z
+reguły łańcuchowej i wzoru na pochodną
+odwrotności macierz $D\Phi^{-1}(u,v)$
+jest odwracalna. Z drugiej strony,
+przez odjęcie od drugiego bloku
+wierszy iloczynu $D_uH$
+i pierwszego bloku wierszy dostajemy
+macierz blokowo-diagonalną
+o blokach $I_r$ i $D_vH$.
+Operacja jest odwracalna (dodanie
+tych samych wielokrotności wierszy).
+Ranga wynosi więc $r+\operatorname{rank}D_vH$.
+Stała ranga $r$ implikuje
+$\operatorname{rank}D_vH=0$, czyli $D_vH=0$.
+W przypadku $r=n$ albo $r=m$ operator
+$D_vH$ jest zerowy jako operator
+z zerowego wymiaru lub do zerowego wymiaru.
+\end{proof}
+
+\begin{wniosek}[Postać normalna przy maksymalnej randze]
+\label{ani1:cor:maximal-rank-normal-form}
+Niech $F:U\to K^m$ będzie ściśle
+różniczkowalne na otwartym $U\subseteq K^n$,
+$n,m\ge1$, a w $a\in U$
+ranga $DF(a)$ wynosi $\min(n,m)$.
+Istnieją lokalne odwracalne zmiany
+współrzędnych, ściśle różniczkowalne
+wraz z odwrotnościami, w których
+$F$ jest rzutem $(u,v)\mapsto u$
+dla $m\le n$, a odwzorowaniem
+$u\mapsto(u,0)$ dla $n\le m$.
+Przy $n=m$ oba opisy oznaczają
+identyczność.
+\end{wniosek}
+\begin{proof}
+Z \ref{ani1:thm:strict-frechet-continuity}
+$DF$ jest ciągłe, więc wybrany
+niezerowy minor maksymalnego stopnia
+pozostaje niezerowy na pewnym
+otoczeniu $a$: wyznacznik jest
+wielomianem we wpisach macierzy,
+a działania ciałowe są ciągłe.
+Ranga jest tam co najmniej
+$\min(n,m)$ i nie może przekraczać
+tej liczby, zatem jest stała.
+Stosujemy \ref{ani1:thm:constant-rank-block}.
+Gdy $m\le n$, $r=m$ i nie ma
+drugiego bloku wartości, więc
+otrzymujemy rzut.
+Gdy $n<m$, $r=n$ i brak zmiennej $v$:
+otrzymujemy $u\mapsto(u,H(u))$ na $P$.
+Na otwartym zbiorze $P\times K^{m-n}$
+zmieniamy współrzędne wyjściowe
+przez $\Psi(u,w)=(u,w-H(u))$.
+Odwzorowanie ma odwrotność
+$(u,z)\mapsto(u,z+H(u))$, więc
+obie są bijekcjami tego zbioru.
+Ścisła różniczkowalność obu wynika
+z liniowości rzutów i reguły sumy
+reszt (w każdym punkcie $P$ pochodna
+$H$ istnieje ściśle). Po złożeniu
+$\Psi(u,H(u))=(u,0)$, jak chcieliśmy.
+\end{proof}
+
+\begin{wniosek}[Warunek pełnej postaci normalnej przy randze pośredniej]
+\label{ani1:cor:rank-fiber-constancy}
+Przy założeniach i oznaczeniach
+\ref{ani1:thm:constant-rank-block},
+jeżeli dla każdego $u\in P$ funkcja
+$v\mapsto H(u,v)$ jest stała na $Q$,
+to po dodatkowej odwracalnej,
+ściśle różniczkowalnej zmianie
+współrzędnych wyjściowych otrzymujemy
+$(u,v)\mapsto(u,0)$.
+\end{wniosek}
+\begin{proof}
+Zbiór $Q$ jest niepusty, gdyż
+prostokąt zawiera $\Phi(a)$.
+Wybieramy $v_0\in Q$ i definiujemy
+$h:P\to K^{m-r}$ przez $h(u)=H(u,v_0)$.
+Dla $r,m-r>0$ ścisła różniczkowalność
+$h$ wynika z reguły łańcuchowej,
+bo $u\mapsto(u,v_0)$ ma stałą
+pochodną $s\mapsto(s,0)$ i resztę
+identycznie zerową. Jeśli jeden
+z wymiarów jest zerowy, odpowiednia
+funkcja jest stała, z zerową pochodną.
+Z założenia $H(u,v)=h(u)$
+na całym prostokącie.
+Przekształcenie
+$(u,w)\mapsto(u,w-h(u))$
+na $P\times K^{m-r}$ jest bijekcją
+z odwrotnością $(u,z)\mapsto(u,z+h(u))$;
+obie funkcje są ściśle różniczkowalne,
+jak w poprzednim wniosku.
+Złożenie daje $(u,0)$ dla każdego
+$(u,v)\in P\times Q$.
+\end{proof}
+
+\begin{przyklad}[Stała ranga pośrednia bez lokalnej postaci rzutu]
+\label{ani1:ex:constant-rank-failure}
+Niech $p$ będzie liczbą pierwszą,
+$K=\mathbb Q_p$ i niech
+$f:\mathbb Z_p\to\mathbb Z_p$
+będzie iniekcją z
+\ref{ani1:ex:strict-zero-derivative-injective},
+dla której $|f(y)-f(v)|_p=|y-v|_p^2$.
+Definiujemy $F:\mathbb Z_p^2\to K^2$
+wzorem $F(x,y)=(x,f(y))$.
+Dziedzina jest otwarta w $K^2$.
+Dla dowolnego punktu $(a,b)$
+kandydatem na ścisłą pochodną
+jest $A(h,k)=(h,0)$. Dla dwóch punktów
+$(x,y),(u,v)$ z kuli o środku $(a,b)$
+i promieniu $\delta>0$ mamy
+\begin{align*}
+ &\|F(x,y)-F(u,v)-A(x-u,y-v)\|\\
+ &=|f(y)-f(v)|_p=|y-v|_p^2\\
+ &\le\delta\max\{|x-u|_p,|y-v|_p\},
+\end{align*}
+gdyż $|y-v|_p\le\delta$ z silnej
+nierówności trójkąta.
+Wybierając dowolnie małe $\delta$,
+otrzymujemy ścisłą pochodną $A$ w każdym
+punkcie. Jej ranga jest wszędzie równa $1$.
+Odwzorowanie $F$ jest jednak iniektywne,
+bo równość obrazów daje równość pierwszych
+współrzędnych i, przez iniektywność $f$,
+drugich współrzędnych.
+Jeżeli przez lokalne odwracalne zmiany
+współrzędnych można by otrzymać
+$(u,v)\mapsto(u,0)$, to ten ostatni
+rzut byłby iniektywny na niepustym
+otwartym podzbiorze $K^2$,
+ponieważ złożenia funkcji iniektywnych
+są iniektywne. Tymczasem każdy taki
+podzbiór zawiera otwarty prostokąt;
+w jego drugim czynniku są co najmniej
+dwa różne punkty, bo $K$ ma nietrywialną
+wartość bezwzględną. Oba punkty
+z tą samą pierwszą współrzędną
+mają ten sam obraz przez rzut.
+Otrzymana sprzeczność pokazuje,
+że sama stała ranga i ścisła
+różniczkowalność nie wystarczają
+do klasycznej postaci normalnej.
+Już w wymiarze jeden $f$ ma rangę zero,
+ale nie jest lokalnie stała:
+każde otoczenie punktu zawiera co najmniej
+dwa różne punkty, o różnych obrazach.
+\end{przyklad}
+
+Wynik blokowy i przypadek maksymalnej rangi
+nie wymagają założenia lokalnej zwartości
+ani charakterystyki zero. Postać normalna
+dla rangi pośredniej wymaga dodatkowego
+warunku pozwalającego przejść od zerowej
+pochodnej wzdłuż włókna do stałości
+funkcji na włóknie. Dla funkcji analitycznych
+będziemy badać tę kwestię oddzielnie
+po wprowadzeniu szeregów potęgowych.
