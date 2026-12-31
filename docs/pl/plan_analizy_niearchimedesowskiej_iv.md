@@ -1,8 +1,11 @@
 # ANI4: Niearchimedesowska geometria analityczna
 
-**Propozycja planu do zatwierdzenia: 56 rozdziałów, 8 części.**
-Stan: 1 I 2027 (CET). Plan przygotowany w trakcie ANI3. Samo
-przygotowanie planu nie rozpoczyna redakcji ANI4.
+**Plan zatwierdzony: 56 rozdziałów, 8 części.**
+Stan: użytkownik zatwierdził 1 I 2027 o 00:09:57 CET natychmiastowe
+przejście do ANI4 po pełnym odbiorze i dostarczeniu ANI3. Realizacja po
+jednym rozdziale, z pełnymi dowodami i audytami; kolejny rozdział bez
+czekania na zgodę, jeden meldunek o zakończeniu i rozpoczęciu. Pełny
+PDF dopiero po odbiorze tomu. ANI4 oczekuje na zamknięcie ANI3.
 Przegląd źródeł repozytorium ITER6: d53eb61, aktualny HEAD
 przy zapisie: aeb0249.
 
