@@ -14,7 +14,7 @@
 | Partia | Zakres | Stan |
 | --- | --- | --- |
 | DG-01–03 | Rozmaitości, wiązki, pola i przepływy | Audyty lokalne i izolowany skład zakończone; centralny routing, CI/PDF i aktywacja otwarte |
-| DG-04–05 | Formy, rachunek Cartana, orientacja, Stokes, pomost de Rhama | DG-04 lokalne E3/DG-01 i S3/R3 (DK-01) zakończone; izolowana technika otwarta, DG-05 oczekuje |
+| DG-04–05 | Formy, rachunek Cartana, orientacja, Stokes, pomost de Rhama | DG-04 lokalnie domknięty i przekazany centralnie, DG-05 następny; formalna aktywacja otwarta |
 | DG-06–09 | Metryki, koneksje, geodezyjne, krzywizna | Oczekuje; uporządkować stare DG11–14 |
 | DG-10–12 | Wariacja, porównania, holonomia, geometria podrozmaitości | Oczekuje; rozdzielić stare DG14/DG16 i rozliczyć granicę TD |
 | DG-13–16 | Wiązki główne, Chern–Weil, Hodge, Spin/Dirac | Oczekuje; ogólnowymiarowy materiał R27–28, nie przejmować części 4D |
@@ -133,3 +133,7 @@ Następnie: DG-01 — odczyty E3/DG-01 i S3/R3 z DK-01 domknięte merytorycznie 
 ## DG-04 — wspólny S3/R3 z DK-01 (31.12.2026)
 
 [Raport](../../sources/pl/dg_td_split_2026_12_16/dg04_05/DG-04-DK01.md). Wspólny S3/R3 z DK-01 lokalnie zakończony: S3 28/28, R3 28/28, 5/5 sekcji wraz z tekstem ciągłym, 10/10 dowodów, 11/11 przykładów. 66 lokalnych zastąpień tekstu, blob `0f909e7429893843cd07cf2b622add80a1709f3f`. 43/43 etykiety, 3/3 TikZ, 71 wcześniejszych odsyłaczy i jeden nowy lokalny; 50/50 zwykłych i 22/22 kwalifikowanych źródłowo rozliczone. Oba self-testy PASS, 0 naruszeń. Zachowano wcześniejszy E3/DG-01, bez powtarzania odebranych rachunków. Dalej izolowany odbiór techniczny i przekazanie centralne; DG05 później. Docelowy CI/PDF, resolver i aktywacja otwarte.
+
+## DG-04 — izolowany odbiór techniczny i przekazanie (31.12.2026)
+
+[Raport](../../sources/pl/dg_td_split_2026_12_16/dg04_05/DG-04-odbior-techniczny-lokalny.md). Izolowany odbiór techniczny DG-04 zakończony: 11/11 przypiętych zależności zgodnych, 174 unikatowe etykiety DG01–04, 43/43 etykiety DG04 w aux, 50/50 zwykłych i 22/22 kwalifikowanych wystąpień rozliczone źródłowo (18 różnych celów). Dwa przebiegi składu, kod 0, 134 strony z kontekstem, DG04 str. 116–134 (19 stron), zero overfull, jeden niekrytyczny underfull w DG04 i cztery wcześniej znane nierozwiązane odsyłacze DG01–03. Kontrola automatyczna 134 stron oraz wzrokowa 19/19 stron DG04 i trzech rysunków w powiększeniu; bez zmian kandydatów. Blob DG04 `0f909e7429893843cd07cf2b622add80a1709f3f`. Zakres DG04 zamrożony i przekazany centralnie; formalne statusy, kanoniczny routing, rzeczywisty resolver, bramka regresji, docelowy CI/PDF, rejestry i aktywacja pozostają otwarte. Następnie DG-05 — podział istniejącego materiału: orientacja, podział jedności, całkowanie form i Stokes, pomost de Rhama; bez ponawiania DG01–04.
