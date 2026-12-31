@@ -1,6 +1,6 @@
 # ANI3 — Niearchimedesowska analiza funkcjonalna i teoria operatorów
 
-**Plan proponowany, 48 rozdziałów.** Realizacja po pełnym odbiorze ANI2 i zatwierdzeniu zakresu ANI3. Bez ćwiczeń; pełne dowody, ze wskazaniem dokładnych hipotez oraz zewnętrznych głębokich wyników, jeśli dowód wykracza poza zakres.
+**Plan zatwierdzony 31 XII 2026, 21:00:45 CET, 48 rozdziałów.** Realizacja bezpośrednio po pełnym odbiorze i dostarczeniu ANI2, rozdział za rozdziałem, bez oczekiwania na zgodę między rozdziałami. Bez ćwiczeń; pełne dowody, ze wskazaniem dokładnych hipotez oraz zewnętrznych głębokich wyników, jeśli dowód wykracza poza zakres.
 
 ## Granice tomu
 

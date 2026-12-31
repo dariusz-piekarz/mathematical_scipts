@@ -79,4 +79,4 @@ Plan 42 rozdziałów zatwierdzony przez Dariusza 30 XII 2026 o 20:48 CET. Realiz
 - M. Morrow, Integration on valuation fields over local fields, https://arxiv.org/abs/0712.2172; Integration on product spaces and GL_n of a valuation field over a local field, https://arxiv.org/abs/0712.2175.
 - Pozostałe źródła należy zweryfikować przy konkretnym rozdziale, bez zastępowania dowodu samym cytatem. Zawsze wskazać dokładne hipotezy, wersję, numer i stronę/sekcję wyniku zewnętrznego, gdy pełny dowód wykracza poza zatwierdzony zakres.
 
-Stan: ANI1 odebrany produkcyjnie i dostarczony; ANI2-01–42 odebrane lokalnie (42/42). Następny globalny audyt, aktywacja i odbiór produkcyjny ANI2.
+Stan: ANI1 odebrany produkcyjnie i dostarczony; ANI2-01–42 odebrane lokalnie (42/42). Globalny audyt źródeł zakończony na ITER6 c344f1f; 42 rozdziały i wprowadzenie aktywowane, odbiór produkcyjny ANI2 w toku. ANI3 zatwierdzony 31 XII 2026 21:00:45 CET do realizacji bezpośrednio po pełnym dostarczeniu ANI2.

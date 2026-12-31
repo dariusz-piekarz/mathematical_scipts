@@ -1,0 +1,513 @@
+% ANI2-17
+\chapter{Bazy falkowe i falki Kozyreva}
+\chaptermark{Bazy falkowe}
+\label{ani2:ch:local-wavelets}
+\providecommand{\atlasref}[2]{#2}
+
+Niech $K$ będzie niearchimedesowym ciałem lokalnym,
+$\mathcal O$ jego pierścieniem wartościowania,
+$\pi$ parametrem lokalnym, $k=\mathcal O/\pi\mathcal O$
+ciałem reszt, $q=|k|$, $d\ge1$ i $Q=q^d$.
+Niech $\psi$ będzie nietrywialnym charakterem addytywnym
+o przewodniku $c=c(\psi)$, a $\nu=q^{cd/2}\mu_d$
+samodualną miarą Haara na $K^d$ z ANI2-09.
+Piszemy $D_n(b)=b+\pi^n\mathcal O^d$,
+$D_n=D_n(0)$ i $s_n=\nu(D_n)=q^{cd/2}Q^{-n}$.
+W tym rozdziale budujemy ortonormalne bazy $L^2(K^d,\nu)$
+z funkcji o zwartym nośniku i zerowej średniej.
+Konstrukcja zależy od drzewa kul, a transformata
+Fouriera opisuje dokładnie poziom częstotliwości
+każdej falki. W szczególności otrzymamy klasyczne
+falki Kozyreva na $\mathbb Q_p$.
+
+\section{Rozkład wielorozdzielczy}
+
+\begin{definicja}[Podprzestrzenie skali i szczegółu]
+\label{ani2:def:wavelet-scale}
+W przestrzeni Hilberta $H=L^2(K^d,\nu)$
+oznaczamy przez $V_n$ podprzestrzeń klas funkcji,
+które posiadają reprezentant stały na każdej
+kuli $D_n(b)$. Niech
+\[
+ A_nf(x)=\frac1{s_n}\int_{D_n(x)} f(y)\,\mathrm d\nu(y),
+ \qquad W_n=V_{n+1}\cap V_n^\perp.
+\]
+$V_n$ nazywamy podprzestrzenią skali $n$,
+a $W_n$ podprzestrzenią szczegółu między
+skalami $n$ i $n+1$.
+\end{definicja}
+
+\begin{twierdzenie}[Ortogonalny rozkład według skal]
+\label{ani2:thm:wavelet-scale-decomposition}
+Dla wszystkich $n\in\mathbb Z$ przestrzenie $V_n$
+są domknięte, $V_n\subseteq V_{n+1}$, a
+\[
+ P_n=A_{n+1}-A_n
+\]
+jest rzutem ortogonalnym na $W_n$.
+Przestrzenie $W_n$ są parami ortogonalne, zachodzi
+$\bigcap_n V_n=\{0\}$ i
+$\overline{\bigcup_n V_n}=H$.
+Ponadto dla $f\in H$ mamy
+\[
+ f=\sum_{n\in\mathbb Z}P_nf,\qquad
+ \|f\|_2^2=\sum_{n\in\mathbb Z}\|P_nf\|_2^2 .
+\]
+Pierwsza suma zbiega w normie $H$, niezależnie
+od kolejności sumowania.
+\end{twierdzenie}
+\begin{proof}
+Średnie $A_n$ są dokładnie średnimi z ANI2-06,
+ponieważ dodatni czynnik $q^{cd/2}$ skraca się
+w ilorazie. Norma $L^2(\nu)$ jest normą
+$L^2(\mu_d)$ pomnożoną przez $q^{cd/4}$,
+więc domkniętość, ortogonalność i granice
+silne przenoszą się bez zmian.
+Z wniosku~\ref{ani2:cor:average-l2-projection}
+$A_n$ jest rzutem ortogonalnym na $V_n$.
+Rozdrobnienie na podkule daje $V_n\subseteq V_{n+1}$,
+a twierdzenie~\ref{ani2:thm:average-composition}
+daje $A_mA_n=A_nA_m=A_{\min(m,n)}$.
+Zatem $P_n$ jest samosprzężony i
+\[
+ P_n^2=A_{n+1}-A_n-A_n+A_n=P_n.
+\]
+Jego obraz należy do $V_{n+1}$, a
+$A_nP_n=0$, czyli jest ortogonalny do $V_n$.
+Odwrotnie dla $g\in W_n$ mamy $A_{n+1}g=g$
+i $A_ng=0$, a zatem $P_ng=g$. To dowodzi
+charakterystyki rzutu.
+Jeżeli $m<n$, to $W_m\subseteq V_{m+1}\subseteq V_n$,
+podczas gdy $W_n\perp V_n$, co daje ortogonalność.
+
+Z twierdzenia~\ref{ani2:thm:average-lp-limit}
+dla $r=2$ i stwierdzenia~\ref{ani2:prop:large-ball-limit}
+otrzymujemy granice
+$A_nf\to f$ dla $n\to+\infty$ i
+$A_nf\to0$ dla $n\to-\infty$ w normie.
+Pierwsza dowodzi gęstości sumy $V_n$.
+Jeśli $f$ należy do każdego $V_n$, to $A_nf=f$
+dla każdego $n$, więc druga granica daje $f=0$.
+
+Dla całkowitych $l\le m$ mamy teleskopowo
+$\sum_{n=l}^mP_nf=A_{m+1}f-A_lf$.
+Ta suma zbiega do $f$, gdy $l\to-\infty$ i
+$m\to+\infty$. Ortogonalność od razu daje
+$\sum_{n=l}^m\|P_nf\|_2^2=
+\|A_{m+1}f-A_lf\|_2^2$.
+Przechodząc do granicy, dostajemy identyczność
+norm. Dla każdej skończonej podrodziny
+indeksów pominiętych poza $[l,m]$ norma
+sumy jej składników do kwadratu nie
+przekracza $\sum_{n\notin[l,m]}\|P_nf\|_2^2$.
+Ogon ten dąży do zera, co dowodzi
+zbieżności niezależnej od kolejności.
+\end{proof}
+
+\section{Bazy na kulach i ich sklejenie}
+
+Dla każdego $n$ ustalamy układ $C_n$ reprezentantów
+przeliczalnego ilorazu $K^d/D_n$ (przeliczalność
+wynika z rozkładu $K^d=\bigcup_{m\le n}D_m$
+na rosnące kule oraz skończoności ilorazów $D_m/D_n$).
+Kule $D_n(b)$, $b\in C_n$, stanowią
+rozłączny podział $K^d$.
+
+\begin{definicja}[Falki charakterowe]
+\label{ani2:def:character-wavelets}
+Dla $n\in\mathbb Z$ definiujemy
+$\mathcal R_n$ jako układ reprezentantów
+niezerowych klas w
+$D_{c-n-1}/D_{c-n}$. Dla $a\in\mathcal R_n$
+i $b\in C_n$ kładziemy
+\[
+ w_{n,b,a}(x)=s_n^{-1/2}
+      \psi(a\cdot(x-b))\chi_{D_n(b)}(x).
+\]
+Parowanie $a\cdot z=\sum_{j=1}^d a_jz_j$
+jest parowaniem dwuliniowym nad $K$.
+\end{definicja}
+
+\begin{lemat}[Charaktery dzieci kuli]
+\label{ani2:lem:wavelet-finite-characters}
+Dla ustalonego $n$ parowanie
+\[
+ D_{c-n-1}/D_{c-n}\times D_n/D_{n+1}
+ \longrightarrow\mathbb T,\qquad
+ (a+D_{c-n},z+D_{n+1})\longmapsto\psi(a\cdot z)
+\]
+jest dobrze określone i niedegenerowane w obu
+argumentach. Charaktery odpowiadające wszystkim
+$Q$ klasom pierwszego ilorazu stanowią
+ortonormalną bazę funkcji na drugim ilorazie
+z miarą jednostajną o masie całkowitej $1$.
+\end{lemat}
+\begin{proof}
+Anihilatorem $D_j$ względem rozważanego
+parowania jest $D_{c-j}$ z
+wniosku~\ref{ani2:cor:linear-annihilator}
+(z macierzą $\pi^j I$).
+To daje dobre określenie i trywialność
+jąder obu indukowanych odwzorowań:
+jeżeli $a$ anihiluje $D_n$, należy do
+$D_{c-n}$, a jeżeli $z$ anihiluje
+$D_{c-n-1}$, należy do $D_{n+1}$.
+Oba ilorazy mają dokładnie $Q$ elementów.
+Lemat~\ref{ani2:lem:finite-character-cardinality}
+wraz z jego dowodem zapewnia ortogonalność
+różnych charakterów względem miary o masie $1$;
+każdy ma normę $1$.
+Otrzymujemy $Q$ ortonormalnych wektorów
+w przestrzeni wymiaru $Q$, więc bazę.
+\end{proof}
+
+\begin{twierdzenie}[Lokalne ortonormalne bazy szczegółów]
+\label{ani2:thm:wavelet-local-basis}
+Niech $B=D_n(b)$. Przestrzeń $W_{n,B}$
+funkcji z $W_n$ znikających prawie wszędzie poza $B$
+ma wymiar $Q-1$, a rodzina
+$(w_{n,b,a})_{a\in\mathcal R_n}$
+jest jej ortonormalną bazą.
+Każdy z tych wektorów jest funkcją testową,
+a jego całka po $B$ jest zerowa.
+\end{twierdzenie}
+\begin{proof}
+Funkcja z $V_{n+1}$ znikająca poza $B$
+jest określona przez $Q$ wartości na
+$Q$ dzieciach kuli $B$. Każde dziecko
+ma miarę $s_n/Q$.
+Ortogonalność do $V_n$ sprowadza się
+do warunku zerowej całki na $B$.
+Rzeczywiście funkcja charakterystyczna
+$\chi_B$ należy do $V_n$, więc warunek jest
+konieczny. Jeśli całka jest zerowa,
+to iloczyn skalarny z dowolną funkcją
+z $V_n$ wynosi zero, ponieważ na $B$
+wybrany reprezentant tej funkcji jest stały.
+Warunek wycina podprzestrzeń wymiaru $Q-1$.
+
+Dla $x=b+z$ charakter $\psi(a\cdot z)$
+jest stały na klasach względem $D_{n+1}$
+z lematu~\ref{ani2:lem:wavelet-finite-characters}.
+Zwartość i otwartość $B$ oraz
+lokalna stałość dają przynależność do
+przestrzeni funkcji testowych.
+Całka po $B$ jest równa
+$s_n^{1/2}/Q$ razy sumie wartości charakteru
+na $D_n/D_{n+1}$, a ta suma wynosi zero,
+bo charakter jest nietrywialny.
+Podobnie iloczyn skalarny dwóch falek,
+po zamianie całki na sumę po dzieciach, to
+\[
+ \langle w_{n,b,a},w_{n,b,a'}\rangle
+ =\frac1Q\sum_{z+D_{n+1}\in D_n/D_{n+1}}
+                       \psi((a-a')\cdot z).
+\]
+Wynik jest równy $1$ dla $a=a'$ i $0$ dla
+różnych reprezentantów. Liczba falek wynosi
+$Q-1$, czyli dokładnie wymiar przestrzeni.
+\end{proof}
+
+\begin{twierdzenie}[Pełna baza falkowa i wzór Parsevala]
+\label{ani2:thm:wavelet-global-basis}
+Rodzina
+\[
+ \mathcal W=\{w_{n,b,a}:n\in\mathbb Z,\ b\in C_n,
+                            \ a\in\mathcal R_n\}
+\]
+jest przeliczalną ortonormalną bazą $H$.
+Dla $f\in H$ połóżmy
+\[
+ \beta_{n,b,a}(f)=s_n^{-1/2}
+      \int_{D_n(b)} f(x)\overline{\psi(a\cdot(x-b))}
+                                      \,\mathrm d\nu(x).
+\]
+Wtedy
+\[
+ f=\sum_{n,b,a}\beta_{n,b,a}(f)w_{n,b,a},
+ \qquad
+ \|f\|_2^2=\sum_{n,b,a}|\beta_{n,b,a}(f)|^2,
+\]
+zbieżność pierwszej sumy zachodzi w $H$.
+Ponadto suma dla ustalonego $n$ daje $P_nf$.
+\end{twierdzenie}
+\begin{proof}
+Ortogonalność przy różnych $n$ wynika z
+twierdzenia~\ref{ani2:thm:wavelet-scale-decomposition},
+przy tym samym $n$ i różnych $b$ z rozłączności
+nośników, a przy ustalonych $n,b$
+z twierdzenia~\ref{ani2:thm:wavelet-local-basis}.
+Całka definiująca współczynnik jest bezwzględnie
+zbieżna na $B$ przez nierówność Höldera i
+skończoną miarę $B$. Jest dokładnie iloczynem
+skalarnym $\langle f,w_{n,b,a}\rangle$.
+
+Jeśli $g\in W_n$, to $g\chi_B$ należy do
+$W_{n,B}$ dla każdej kuli $B$ poziomu $n$:
+jest stała na dzieciach i ma zerową całkę
+po $B$, bo $g\perp\chi_B$.
+Normy spełniają
+$\sum_{b\in C_n}\|g\chi_{D_n(b)}\|_2^2=\|g\|_2^2$
+z przeliczalnej addytywności całki nieujemnej.
+Suma ograniczeń zbiega w normie do $g$,
+ponieważ norma kwadratowa reszty jest
+sumą pozostałych norm kwadratowych.
+Stosując skończoną bazę na każdej kuli,
+otrzymujemy pełną bazę $W_n$ i rozwinięcie
+$g$ z identycznością norm.
+Dla $g=P_nf$ jej współczynniki są równe
+współczynnikom $f$, ponieważ $P_n$ jest
+samosprzężonym rzutem i $P_nw_{n,b,a}=w_{n,b,a}$.
+Sumujemy po $n$, używając udowodnionej
+dekompozycji ortogonalnej skal.
+Wynika identyczność norm i rozwinięcie.
+Dowolna kolejność daje tę samą granicę:
+dla skończonej podrodziny pominiętych
+wyrazów norma sumy do kwadratu jest
+sumą kwadratów jej współczynników;
+ogony sumy nieujemnej dążą do zera.
+\end{proof}
+
+\begin{wniosek}[Niezależność od reprezentantów]
+\label{ani2:cor:wavelet-representatives}
+Zmiana reprezentantów $C_n$ i $\mathcal R_n$
+zmienia bazę jedynie przez zmianę kolejności
+i mnożenie jej wektorów przez liczby modułu $1$.
+\end{wniosek}
+\begin{proof}
+Jeśli $b'=b+h$ z $h\in D_n$, nośnik
+jest ten sam, a $\psi(a\cdot(x-b'))=
+\psi(-a\cdot h)\psi(a\cdot(x-b))$.
+Jeżeli $a'=a+u$ z $u\in D_{c-n}$, to
+$\psi(u\cdot(x-b))=1$ na $D_n(b)$
+z anihilatora kuli. Poza kulą obie funkcje
+są zerowe. Wynik wynika z obu równości.
+\end{proof}
+
+\section{Falki Kozyreva na ciele liczb p-adycznych}
+
+Źródłem historycznym baz na $\mathbb Q_p$ jest
+S.~V.~Kozyrev, \emph{Wavelet analysis as a p-adic spectral analysis},
+arXiv:math-ph/0012019v3, 23 II 2001, §2,
+twierdzenie 2, wzór (5), s.~5--6.
+W przyjętej tu konwencji znaków i centrowania
+fazy wektory różnią się od tamtego wzoru
+tylko przez stałe fazowe modułu $1$.
+Poniżej uzyskujemy bazę z własnego dowodu
+dla dowolnego ciała lokalnego; własności
+spektralne operatora Vladimirova wyprowadzimy
+w ANI2-18, bez przyjmowania ich z tego źródła.
+
+\begin{stwierdzenie}[Falki Kozyreva jako dylatacje i translacje]
+\label{ani2:prop:kozyrev-wavelet-form}
+Niech $K=\mathbb Q_p$, $d=1$ i niech
+$\psi_p$ będzie charakterem z
+twierdzenia~\ref{ani2:thm:padic-canonical-character},
+o przewodniku $0$.
+Dla $j=1,\ldots,p-1$ definiujemy
+$w_j(t)=\psi_p(p^{-1}jt)\chi_{\mathbb Z_p}(t)$.
+Jeśli $U$ jest układem reprezentantów
+$\mathbb Q_p/\mathbb Z_p$, to rodzina
+\[
+ w_{n,u,j}(x)=p^{n/2}w_j(p^{-n}x-u),
+ \qquad n\in\mathbb Z,\quad u\in U,\quad
+ j\in\{1,\ldots,p-1\},
+\]
+jest ortonormalną bazą $L^2(\mathbb Q_p,\mu_1)$.
+\end{stwierdzenie}
+\begin{proof}
+Można wybrać $U$ złożony z liczb postaci
+$\sum_{i=-m}^{-1}u_ip^i$, gdzie $m\ge0$,
+$u_i\in\{0,\ldots,p-1\}$ (pusta suma to zero);
+bierzemy zbiór różnych wartości tych sum.
+Rozwinięcie p-adyczne każdego elementu
+daje taką część ułamkową, a różnica
+dwóch różnych części ułamkowych ma
+ujemne wartościowanie, więc nie należy
+do $\mathbb Z_p$. Stąd reprezentacja jest
+jednoznaczna modulo $\mathbb Z_p$.
+Na skali $n$ reprezentantami kul są $b=p^nu$.
+Niezerowe klasy
+$p^{-n-1}\mathbb Z_p/p^{-n}\mathbb Z_p$
+reprezentują $a=p^{-n-1}j$ dla
+$j=1,\ldots,p-1$. Ponieważ $s_n=p^{-n}$,
+mamy
+\[
+ w_{n,b,a}(x)=p^{n/2}
+ \psi_p(p^{-1}j(p^{-n}x-u))
+                    \chi_{\mathbb Z_p}(p^{-n}x-u).
+\]
+Jest to dokładnie żądany wzór; pełność
+i ortogonalność wynikają z twierdzenia
+\ref{ani2:thm:wavelet-global-basis}.
+W indeksacji z argumentem $p^\gamma x-u$
+mamy $\gamma=-n$, więc czynnik normalizujący
+ma postać $p^{-\gamma/2}$.
+W oryginalnym wzorze (5) Kozyreva
+faza jest niecentrowana, $\psi_p(p^{\gamma-1}jx)$.
+Nasza faza różni się od niej przez
+stałą $\psi_p(-p^{-1}ju)$ o module $1$.
+\end{proof}
+
+\begin{przyklad}[Falka dwójkowa i falki trójkowe]
+\label{ani2:ex:kozyrev-binary-ternary}
+Dla $p=2$ mamy tylko jeden indeks $j=1$
+i na $\mathbb Z_2$ wartości $1,-1$
+odpowiednio na $2\mathbb Z_2$ i
+$1+2\mathbb Z_2$. W szczególności
+\[
+ w_1=\chi_{2\mathbb Z_2}-\chi_{1+2\mathbb Z_2}.
+\]
+Jej całka jest zerowa, bo obie części
+mają miarę $1/2$, a norma $L^2$ wynosi $1$.
+Dla $p=3$ piszemy $\zeta=\exp(2\pi i/3)$.
+Na trzech częściach $l+3\mathbb Z_3$,
+$l=0,1,2$, wektory wartości falek są
+$(1,\zeta,\zeta^2)$ oraz $(1,\zeta^2,\zeta)$.
+Ich średnie wynoszą zero z
+$1+\zeta+\zeta^2=0$. Iloczyn skalarny
+jest również zerowy (każde dziecko ma
+miarę $1/3$), a normy są równe $1$.
+Wymiar przestrzeni zerowej średniej wynosi
+$2$, więc nie potrzeba trzeciej falki.
+\end{przyklad}
+
+\section{Transformaty falek i pasma częstotliwości}
+
+\begin{twierdzenie}[Transformata Fouriera falki]
+\label{ani2:thm:wavelet-fourier}
+Dla $n,b,a$ z definicji
+\ref{ani2:def:character-wavelets}
+mamy
+\[
+ \widehat w_{n,b,a}(\xi)
+ =s_n^{1/2}\overline{\psi(b\cdot\xi)}
+                        \chi_{a+D_{c-n}}(\xi).
+\]
+Nośnik jest dokładnie kulą $a+D_{c-n}$,
+zawartą w warstwie
+$D_{c-n-1}\setminus D_{c-n}$.
+Dla ustalonego $n$ kule tych nośników
+dla $a\in\mathcal R_n$ są rozłączne i
+dzielą całą tę warstwę.
+\end{twierdzenie}
+\begin{proof}
+Ze zmiany zmiennych $x=b+z$ w całce
+definiującej transformatę otrzymujemy
+\begin{align*}
+ \widehat w_{n,b,a}(\xi)
+ &=s_n^{-1/2}\int_{D_n(b)}
+   \psi(a\cdot(x-b))\overline{\psi(x\cdot\xi)}
+                                      \,\mathrm d\nu(x)\\
+ &=s_n^{-1/2}\overline{\psi(b\cdot\xi)}
+      \int_{D_n}\overline{\psi(z\cdot(\xi-a))}
+                                      \,\mathrm d\nu(z).
+\end{align*}
+Całka wewnętrzna wynosi $s_n$, jeśli
+$\xi-a\in D_{c-n}$, w przeciwnym razie
+zero, z lematu~\ref{ani2:lem:character-integral-subgroup}
+i anihilatora kuli z
+wniosku~\ref{ani2:cor:linear-annihilator}.
+Daje to wzór punktowy.
+Czynnik fazowy ma moduł $1$, dlatego
+zbiór niezerowych wartości to dokładnie
+wskazana zwarta i otwarta kula.
+Ponieważ $a\in D_{c-n-1}\setminus D_{c-n}$,
+każdy element klasy $a+D_{c-n}$ należy
+do tej samej różnicy kul.
+Reprezentanci $\mathcal R_n$ odpowiadają
+wszystkim niezerowym klasom ilorazu;
+ich rozłączne klasy dzielą warstwę.
+\end{proof}
+
+\begin{twierdzenie}[Rzut na warstwę częstotliwości]
+\label{ani2:thm:wavelet-frequency-projection}
+Dla $f\in H$ i $n\in\mathbb Z$ zachodzą
+identyczności w $L^2(K^d,\nu)$:
+\[
+ \mathcal F_{\psi,2}(A_nf)=
+       \chi_{D_{c-n}}\mathcal F_{\psi,2}f,
+ \qquad
+ \mathcal F_{\psi,2}(P_nf)=
+       \chi_{D_{c-n-1}\setminus D_{c-n}}
+                   \mathcal F_{\psi,2}f.
+\]
+W szczególności transformata $W_n$ to
+cała domknięta podprzestrzeń $L^2$
+funkcji znikających prawie wszędzie
+poza tą warstwą.
+\end{twierdzenie}
+\begin{proof}
+Niech $h_n=s_n^{-1}\chi_{D_n}$. Dla
+$f\in\mathcal S$ mamy $A_nf=h_n*f$
+z definicji średniej i symetrii $D_n$.
+Wzór na transformatę kuli z
+lematu~\ref{ani2:lem:fourier-translated-ball}
+daje $\widehat h_n=\chi_{D_{c-n}}$.
+Twierdzenie o transformacie splotu
+\ref{ani2:thm:local-fourier-convolution} daje pierwszą identyczność na
+$\mathcal S$; można też użyć bezpośrednio
+Fubiniego dla $h_n,f\in L^1$.
+Obie strony są ciągłymi operatorami
+na $H$: $A_n$ jest kontrakcją,
+$\mathcal F_{\psi,2}$ jest unitarna z
+twierdzenia~\ref{ani2:thm:local-plancherel},
+a mnożenie przez funkcję charakterystyczną
+jest kontrakcją. Gęstość $\mathcal S$
+z twierdzenia~\ref{ani2:thm:test-density}
+daje identyczność dla dowolnego $f\in H$.
+Odejmując wzory dla $n+1$ i $n$,
+otrzymujemy drugą, bo
+$D_{c-n}\subseteq D_{c-n-1}$.
+Na mocy unitarnej bijektywności transformacji
+obrazy rzutów są dokładnie obrazami
+odpowiadających mnożeń.
+Mnożenie przez funkcję charakterystyczną
+warstwy ma obraz równy wszystkim funkcjom
+$L^2$ znikającym prawie wszędzie poza warstwą,
+co dowodzi ostatniego stwierdzenia.
+\end{proof}
+
+\begin{wniosek}[Działanie mnożnika stałego na warstwach]
+\label{ani2:cor:wavelet-layer-multiplier}
+Niech $m:K^d\to\mathbb C$ będzie
+mierzalna i ograniczona prawie wszędzie,
+o stałej wartości $\lambda_n$ prawie
+wszędzie na każdej warstwie
+$D_{c-n-1}\setminus D_{c-n}$.
+Jeśli $M_m f=\mathcal F_{\psi,2}^{-1}
+(m\mathcal F_{\psi,2}f)$, to
+\[
+ M_mw_{n,b,a}=\lambda_n w_{n,b,a},
+ \qquad M_m f=\sum_n\lambda_nP_nf,\qquad
+ \|M_m\|=\sup_n|\lambda_n|.
+\]
+\end{wniosek}
+\begin{proof}
+Warstwa jest zbiorem dodatniej miary
+$s_{c-n-1}-s_{c-n}>0$, a więc
+$|\lambda_n|\le\|m\|_\infty$.
+Jednostkowość transformacji i wzór
+z twierdzenia~\ref{ani2:thm:wavelet-frequency-projection}
+dają $M_mg=\lambda_ng$ dla każdego
+$g\in W_n$. W szczególności dotyczy
+to falek. Ponieważ $M_m$ jest ograniczony
+przez $\|m\|_\infty$, stosując go do
+rozwinięcia ortogonalnego $f$ z
+twierdzenia~\ref{ani2:thm:wavelet-scale-decomposition}
+otrzymujemy rozwinięcie w normie.
+Z ortogonalności
+$\|M_mf\|_2^2=\sum_n|\lambda_n|^2\|P_nf\|_2^2
+\le(\sup_n|\lambda_n|)^2\|f\|_2^2$.
+W drugą stronę każda z podprzestrzeni $W_n$
+zawiera falkę normy $1$ (bo $Q-1\ge1$),
+na której norma obrazu wynosi $|\lambda_n|$.
+Biorąc supremum, otrzymujemy równość.
+\end{proof}
+
+Szczególny przypadek mnożników radialnych
+prowadzi do operatorów pseudoróżniczkowych.
+W następnym rozdziale dopuścimy nieograniczone
+symbole i określimy ich dziedziny w $L^2$;
+nie wolno wówczas bezwarunkowo przenosić
+powyższego argumentu z ograniczonych operatorów.
