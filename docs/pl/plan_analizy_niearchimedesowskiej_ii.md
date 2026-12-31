@@ -79,4 +79,4 @@ Plan 42 rozdziałów zatwierdzony przez Dariusza 30 XII 2026 o 20:48 CET. Realiz
 - M. Morrow, Integration on valuation fields over local fields, https://arxiv.org/abs/0712.2172; Integration on product spaces and GL_n of a valuation field over a local field, https://arxiv.org/abs/0712.2175.
 - Pozostałe źródła należy zweryfikować przy konkretnym rozdziale, bez zastępowania dowodu samym cytatem. Zawsze wskazać dokładne hipotezy, wersję, numer i stronę/sekcję wyniku zewnętrznego, gdy pełny dowód wykracza poza zatwierdzony zakres.
 
-Stan: ANI1 odebrany produkcyjnie i dostarczony; ANI2-01–25 odebrane lokalnie (25/42). Następny ANI2-26. Odbiór produkcyjny ANI2 po 42/42.
+Stan: ANI1 odebrany produkcyjnie i dostarczony; ANI2-01–26 odebrane lokalnie (26/42). Następny ANI2-27. Odbiór produkcyjny ANI2 po 42/42.
