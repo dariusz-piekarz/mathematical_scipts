@@ -47,7 +47,7 @@ Nie powtarzamy tych konstrukcji.
     Uwaga o źródle: Mészáros–Shamseddine (2015), §3.2, tw.6–7
     nie stosować exp(∫A) dla niekomutujących macierzy bez hipotez.
     Ustalić poprawne znaki redukcji Bessela y''=(ν²/t²−1)y−y'/t.
-42. **Wielowymiarowa analiza Levi-Civity i nieliniowe zagadnienia początkowe.**
+42. **Wielowymiarowa analiza w ciele Levi-Civity i nieliniowe zagadnienia początkowe.**
     Regularne wielowymiarowe cylindry, pochodne mieszane, Taylor
     i dokładne warunki nośników; lokalny nieliniowy IVP chr.0
     z kontrakcją operatora całkowania w algebrze szeregów, jawny
@@ -61,7 +61,7 @@ Nie powtarzamy tych konstrukcji.
     współkońcowości przyrostów wartości, np. exp(aX) formalnie
     sumowalna przy dodatnim wartościowaniu, lecz zbieżność topologiczna
     wymaga odpowiednich cofinal wielokrotności. Char. p i Hasse (ANI1-22/25).
-44. **Równania względem parametru formalnego i nośniki rozwiązań Hahna.**
+44. **Równania względem parametru formalnego i nośniki rozwiązań w ciele Hahna.**
     Derywacja ciągła vs zachowująca formalne sumy, równania diagonalne
     i rezonansowe, integracja monomów z warunkami istnienia.
     Twierdzenie typu różniczkowego Puiseux Matusinskiego: skończona
