@@ -5,7 +5,7 @@
 ## Przydział
 
 - Właściciel: kontynuacja podstawowego DG.
-- Aktualny wyłączny zakres zapisu: `sources/pl/dg_td_split_2026_12_16/dg04_05/` i ten plan. Pakiet `dg01_03/` przekazany centralnie i zamrożony do odbioru. Aktywne źródła DG/AT/LA/AM2 i rejestry współdzielone tylko do odczytu; brak przejęcia DG4/TD4/TD/TG3. Fragment TD-04 pozostaje depozytem właściciela TD.
+- Aktualny wyłączny zakres zapisu: `sources/pl/dg_td_split_2026_12_16/dg06_09/` i ten plan. Pakiet `dg04_05/` przekazany centralnie i zamrożony. Pakiet `dg01_03/` przekazany centralnie i zamrożony do odbioru. Aktywne źródła DG/AT/LA/AM2 i rejestry współdzielone tylko do odczytu; brak przejęcia DG4/TD4/TD/TG3. Fragment TD-04 pozostaje depozytem właściciela TD.
 - Ścieżki kolejnych kandydatów otwieramy po odczycie aktualnych źródeł, map i przydziałów. Produkcyjny katalog, aliasy, manifesty, wspólne rejestry, aktywacja i globalny resolver wyłącznie w uzgodnionym centralnym odbiorze.
 - Pinned snapshot: `21fc0b0f0eefada1360eb46ef2f5ef2decc21504`. Szczegóły blobów: [mapa DG-01–03](../../sources/pl/dg_td_split_2026_12_16/dg01_03/routing.json).
 
@@ -15,7 +15,7 @@
 | --- | --- | --- |
 | DG-01–03 | Rozmaitości, wiązki, pola i przepływy | Audyty lokalne i izolowany skład zakończone; centralny routing, CI/PDF i aktywacja otwarte |
 | DG-04–05 | Formy, rachunek Cartana, orientacja, Stokes, pomost de Rhama | DG-04–05 przekazane centralnie i zamrożone; izolowane odbiory techniczne zakończone; aktywacja otwarta |
-| DG-06–09 | Metryki, koneksje, geodezyjne, krzywizna | Następnie DG-06: złożenie istniejącego DG11 po porównaniu pełniejszych źródeł; DG07–09 oczekują |
+| DG-06–09 | Metryki, koneksje, geodezyjne, krzywizna | DG-06 złożony ze starego DG11 i powiązany z GMT; audyt naprawczy oczekuje; DG07–09 oczekują |
 | DG-10–12 | Wariacja, porównania, holonomia, geometria podrozmaitości | Oczekuje; rozdzielić stare DG14/DG16 i rozliczyć granicę TD |
 | DG-13–16 | Wiązki główne, Chern–Weil, Hodge, Spin/Dirac | Oczekuje; ogólnowymiarowy materiał R27–28, nie przejmować części 4D |
 | DG-17–20 | Geometria zespolona/Kählera, potok Ricciego, pseudo-riemannowska, pomosty | Oczekuje; osobne granice z AZ/GAZ, TG3, GSK i ORB |
@@ -157,3 +157,7 @@ Przy podziale DG zastępować słabsze istniejące opracowanie pełniejszą zgod
 ## DG-05 — izolowany odbiór techniczny i przekazanie centralne (01.01.2027)
 
 [Raport](../../sources/pl/dg_td_split_2026_12_16/dg04_05/DG-05-odbior-techniczny-lokalny.md). Po lokalnym S3/R3 (16/16, 8/8 dowodów, [DK-01](../../sources/pl/dg_td_split_2026_12_16/dg04_05/DG-05-DK01.md)) izolowany odbiór techniczny zakończony. 14/14 zależności, 24/24 etykiety DG05 w aux, 198 unikatowych w kontekście, 42/42 zwykłych i 12/12 kwalifikowanych wystąpień. Dwa przebiegi, kod 0, 150 stron (DG05 135–150), 0 overfull, 0 underfull DG05, cztery znane odsyłacze kontekstu. Wzrokowo 16/16 stron i 3/3 rysunki. Delta układu bez zmian merytorycznych; blob `4feeca669a6b94d654b70f02288a8ba2fed3502b`. DG01–05 zamrożone i przekazane centralnie; cztery aliasy do AM2-40, przychodzące odsyłacze DG01 i AT09, formalne bramki, resolver, docelowy CI/PDF, rejestry i aktywacja pozostają do uzgodnienia centralnego. Następnie DG-06 — złożenie istniejącego DG11: metryki, długość i miara; pełniejsze zgodne wersje z innych skryptów mają pierwszeństwo, z zachowaniem niepokrytej treści, etykiet i routingu.
+
+## DG-06 — złożenie (01.01.2027)
+
+[Raport](../../sources/pl/dg_td_split_2026_12_16/dg06_09/DG-06-zlozenie.md), [kandydat](../../sources/pl/dg_td_split_2026_12_16/dg06_09/DG-06-metryki-dlugosc-i-objetosc.tex) blob `b87d3268f8d140de64ec1346ae22d58b361d61cd`. 70/90 etykiet fizycznie, 12 do DG-19 i 8 do DG-16 archiwalnie, 7/7 TikZ bez zmian w DG06, 14 proof, 13 przykładów. Pełniejsze dowody konstrukcji Hausdorffa i kalibracji GMT04 zastąpiły powtórzenia; zachowano szerszą wersję DG11 dla brzegu i metryki ograniczonej. 11/11 kwalifikowanych wystąpień sprawdzonych źródłowo; 9 zwykłych celów poza kandydatem. Nieaktywny; bez formalnych PASS, bez zmian DG01–05, DG4/TD4 i rejestrów. Następnie audyt naprawczy DG-06 (maksymalnie dwie części), E3/DG-01, S3/R3 i odbiór techniczny.
