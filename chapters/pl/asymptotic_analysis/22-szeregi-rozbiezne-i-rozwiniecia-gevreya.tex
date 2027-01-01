@@ -1,0 +1,603 @@
+% ASY-22
+\chapter[Szeregi rozbieżne i rozwinięcia Gevrey'ego]{Szeregi rozbieżne, rozwinięcia Gevrey'ego i optymalne obcięcie}
+\chaptermark{Szeregi rozbieżne i rozwinięcia Gevrey'ego}
+\label{asy:ch:gevrey-optimal-truncation}
+\providecommand{\atlasref}[2]{#2}
+
+Rozwinięcie Poincarégo zawiera informację
+o reszcie dla każdego ustalonego rzędu.
+Aby dobrać rząd obcięcia zależny od
+małego parametru, potrzebujemy znacznie
+silniejszej kontroli: oszacowania reszty
+ze stałymi niezależnymi od rzędu.
+Przyjrzymy się klasom Gevrey'ego oraz
+dokładnemu przykładowi, w którym można
+wyznaczyć najmniejszy rzeczywisty błąd.
+
+\section{Oszacowania Gevrey'ego}
+
+\begin{definicja}[Formalny szereg i mocne rozwinięcie Gevrey'ego]
+\label{asy:def:gevrey}
+Niech $s\ge0$. Formalny szereg
+$\widehat f(z)=\sum_{n\ge0}a_nz^n$
+nazywamy szeregiem Gevrey'ego rzędu $s$,
+jeśli istnieją $C,A>0$ takie, że
+$|a_n|\le CA^n(n!)^s$ dla wszystkich $n\ge0$.
+Dla funkcji $f$ określonej na obciętym
+sektorze $S$ o wierzchołku $0$ mówimy,
+że ma mocne rozwinięcie Gevrey'ego
+rzędu $s$ w szeregu $\widehat f$,
+jeżeli istnieją $C,A>0$ takie, że
+dla wszystkich $N\ge0$ i $z\in S$
+\[
+ \left|f(z)-\sum_{n=0}^{N-1}a_nz^n\right|
+ \le CA^N(N!)^s|z|^N.
+\]
+Pusta suma dla $N=0$ jest zerem.
+Stałe mogą zależeć od ustalonego sektora,
+lecz nie od $N,z$. Dla funkcji na większym
+sektorze można wymagać tej własności na
+każdym domkniętym właściwym podsektorze.
+Przyjęty indeks $s$ dotyczy współczynników
+szeregu potęgowego; przy szacowaniu
+pochodnych funkcji z dżetu pojawia się
+potęga $(n!)^{s+1}$, ponieważ dżet
+zawiera dodatkowy czynnik $n!$.
+\end{definicja}
+
+\begin{twierdzenie}[Porównanie konwencji i współczynników]
+\label{asy:thm:gevrey-coefficients}
+Dla ustalonego $s>0$ czynniki
+$(n!)^s$ i $\Gamma(1+sn)$ są
+porównywalne z dokładnością do
+mnożników wykładniczych $C A^n$.
+W szczególności istnieją dodatnie
+$C_1,C_2,A_1,A_2$ takie, że
+\[
+ C_1 A_1^n(n!)^s\le
+ \Gamma(1+sn)\le C_2 A_2^n(n!)^s.
+\]
+Jeśli funkcja ma mocne rozwinięcie
+Gevrey'ego rzędu $s\ge0$, to jej formalny
+szereg jest szeregiem Gevrey'ego tego rzędu.
+Dla $s=0$ szereg jest zbieżny w pewnym
+niezerowym otoczeniu zera i reprezentuje
+funkcję w odpowiednio małym sektorze.
+\end{twierdzenie}
+\begin{proof}
+Ze wzoru Stirlinga
+\ref{asy:thm:loggamma-stirling-full}
+dla $n\to\infty$ wynika
+\[
+ \frac{\Gamma(1+sn)}{(n!)^s}
+ \sim \frac{\sqrt{2\pi sn}}{(\sqrt{2\pi n})^s}
+ s^{sn}.
+\]
+Symbol $\sim$ oznacza tu asymptotyczną
+równoważność dwóch dodatnich ciągów.
+Czynnik potęgowy $n^{(1-s)/2}$
+można ograniczyć od góry i od dołu
+przez odpowiednie wykładniki, np.
+$C_1 2^{-n}$ i $C_2 2^n$,
+dla wszystkich $n\ge1$.
+Zwiększamy stałe o skończenie wiele
+początkowych przypadków.
+
+Dla mocnego rozwinięcia oznaczmy
+resztę po $N$ składnikach przez $R_N(z)$.
+Mamy dokładnie
+$a_Nz^N=R_N(z)-R_{N+1}(z)$, więc
+\[
+ |a_N|\le CA^N(N!)^s+
+ CA^{N+1}((N+1)!)^s|z|.
+\]
+Dla każdego ustalonego $N$ przechodzimy
+do granicy $z\to0$ wewnątrz sektora.
+Daje to szacowanie ciągu współczynników.
+Jeżeli $s=0$, szereg zbiega
+bezwzględnie dla $A|z|<1$.
+W tym samym obszarze wewnątrz sektora
+$|R_N(z)|\le C(A|z|)^N\to0$,
+zatem jego suma jest równa $f(z)$.
+\end{proof}
+
+\section{Działania na mocnych rozwinięciach}
+
+\begin{twierdzenie}[Iloczyn i odwrotność]
+\label{asy:thm:gevrey-algebra}
+Niech $f,g$ mają mocne rozwinięcia
+Gevrey'ego rzędu $s\ge0$
+na tym samym obciętym sektorze.
+Wtedy suma i iloczyn mają mocne
+rozwinięcia tego samego rzędu
+z szeregiem formalnym odpowiednio
+$\widehat f+\widehat g$ i $\widehat f\widehat g$.
+Jeśli $a_0\ne0$ dla $\widehat f$,
+to po zmniejszeniu promienia sektora
+funkcja $1/f$ ma mocne rozwinięcie
+Gevrey'ego rzędu $s$, którego szereg
+jest formalną odwrotnością $\widehat f$.
+\end{twierdzenie}
+\begin{proof}
+Dla sumy dodajemy reszty, wybierając
+wspólną większą stałą $A$.
+Niech $a_j,b_k$ będą współczynnikami
+obu szeregów, a $R_N^f,R_N^g$
+ich resztami.
+Dla $N\ge1$ mamy identyczność
+\[
+ fg-\sum_{k=0}^{N-1}z^k\sum_{j=0}^k a_jb_{k-j}
+ =R_N^f g+\sum_{j=0}^{N-1}a_jz^jR_{N-j}^g .
+\]
+Funkcja $g$ jest ograniczona z warunku
+dla $N=0$. Stosujemy
+$((j!)(N-j)!)^s\le(N!)^s$
+i wspólne $A$ dla reszt i współczynników
+(z twierdzenia \ref{asy:thm:gevrey-coefficients}).
+Suma modułów po prawej jest ograniczona
+przez $C(N+1)A^N(N!)^s|z|^N$.
+Czynnik $N+1$ wchłaniamy do $2^N$
+dla $N\ge1$; przypadek $N=0$ wynika
+z ograniczoności iloczynu.
+
+Gdy $a_0\ne0$, mocne oszacowanie dla $N=1$
+zapewnia $|f(z)|\ge|a_0|/2$
+na mniejszym sektorze.
+Niech $b_0=a_0^{-1}$ i
+$b_n=-a_0^{-1}\sum_{j=1}^n a_jb_{n-j}$.
+Wybierzmy $B>A$ tak, aby
+$|a_0|^{-1}C A/(B-A)\le1$,
+gdzie $|a_j|\le CA^j(j!)^s$.
+Indukcja z założeniem
+$|b_k|\le D B^k(k!)^s$ dla $k<n$
+daje
+\[
+ |b_n|\le |a_0|^{-1}CD B^n(n!)^s
+               \sum_{j=1}^n(A/B)^j
+ \le D B^n(n!)^s.
+\]
+Wybieramy $D\ge |b_0|$.
+Z formalnej rekurencji wynika
+\[
+ f(z)\sum_{j=0}^{N-1}b_jz^j-1
+ =\sum_{j=0}^{N-1}b_jz^jR_{N-j}^f(z).
+\]
+Szacujemy prawą stronę analogicznie
+jak przy iloczynie i dzielimy
+przez $f$ o module ograniczonym
+od dołu. Dostajemy mocne rozwinięcie
+dla $1/f$.
+\end{proof}
+
+\section{Dobór rzędu obcięcia}
+
+\begin{twierdzenie}[Wykładnicza dokładność z oszacowania Gevrey'ego]
+\label{asy:thm:gevrey-optimal-bound}
+Niech $s>0$ i niech $f$ ma mocne
+rozwinięcie jak w definicji
+\ref{asy:def:gevrey} ze stałymi $C,A$.
+Dla $z\to0$ w sektorze oznaczmy
+$X=(A|z|)^{-1/s}$ i $N=\lfloor X\rfloor$.
+Wtedy
+\[
+ \left|f(z)-\sum_{n=0}^{N-1}a_nz^n\right|
+ \le C'X^{s/2}e^{-sX}.
+\]
+Dla każdego $0<c<sA^{-1/s}$ błąd
+jest zatem $O(e^{-c|z|^{-1/s}})$
+jednostajnie w tym sektorze.
+\end{twierdzenie}
+\begin{proof}
+Ciąg $T_N=(A|z|)^N(N!)^s$ ma iloraz
+$T_{N+1}/T_N=A|z|(N+1)^s
+=((N+1)/X)^s$.
+Wobec tego jest malejący do indeksu
+około $X$ i rosnący później; jeśli
+$X$ jest liczbą całkowitą, dwa sąsiednie
+wyrazy mogą mieć tę samą wartość.
+Indeks z tezy minimalizuje podaną
+granicę geometryczno-czynnikową.
+Ze wzoru Stirlinga,
+$N!\le C_0N^{1/2}(N/e)^N$ dla $N\ge1$.
+Wtedy
+\[
+ T_N\le C_0^s N^{s/2}
+ \exp(sN(\log(N/X)-1)).
+\]
+Dla $N\le X<N+1$ logarytm
+jest niedodatni, a $-sN<-sX+s$.
+Zatem $T_N\le C_0^s e^s X^{s/2}e^{-sX}$.
+Mocne oszacowanie daje tezę.
+Dla $c<sA^{-1/s}$ różnica wykładników
+jest dodatnia, więc czynnik potęgowy
+$X^{s/2}$ można wchłonąć do stałej
+po osłabieniu wykładnika.
+\end{proof}
+
+\begin{uwaga}[Co dokładnie zostało zoptymalizowane]
+\label{asy:rem:optimal-upper-bound}
+Minimalizacja w poprzednim dowodzie
+dotyczy granicy górnej, a niekoniecznie
+modułu prawdziwej reszty funkcji.
+Z samego ciągu formalnych współczynników
+nie wynika oszacowanie rzeczywistej reszty.
+Można mieć ten sam szereg asymptotyczny
+dla dwóch funkcji różniących się wielkością
+ponad wszystkimi rzędami. Następny
+przykład pozwoli dokonać minimalizacji
+dokładnej reszty, nie tylko jej oszacowania.
+\end{uwaga}
+
+\section{Całka Eulera i dokładny najmniejszy błąd}
+
+\begin{twierdzenie}[Rozbieżny szereg i ścisła reszta całki Eulera]
+\label{asy:thm:euler-factorial-remainder}
+Dla $z\in\mathbb C\setminus(-\infty,0]$
+określamy
+\[
+ F(z)=\int_0^\infty\frac{e^{-t}}{1+zt}\,dt.
+\]
+Funkcja jest holomorficzna i w każdym
+sektorze $|\arg z|\le\pi-\delta$
+($0<\delta<\pi$) ma mocne rozwinięcie
+Gevrey'ego rzędu $1$:
+\[
+ F(z)=\sum_{n=0}^{N-1}(-1)^nn!z^n+R_N(z),
+ \qquad R_N(z)=(-z)^N
+    \int_0^\infty\frac{e^{-t}t^N}{1+zt}\,dt.
+\]
+Zachodzi
+$|R_N(z)|\le (\sin(\delta/2))^{-1}
+N!|z|^N$ dla wszystkich $N\ge0$.
+Szereg formalny jest rozbieżny
+dla każdego $z\ne0$.
+\end{twierdzenie}
+\begin{proof}
+Dla $z$ w zwartym podzbiorze
+płaszczyzny z cięciem argumenty
+są jednostajnie odsunięte od $\pm\pi$.
+Z lematu \ref{asy:lem:gamma-sector-bound}
+(lub bezpośrednio z dowodu tego
+lematu dla $1+zt$) mamy
+$|1+zt|\ge\sin(\delta/2)(1+|z|t)$.
+Ciągły czynnik $e^{-t}$ daje
+całkowalną majorantę, również po
+zróżniczkowaniu względem parametru
+na dowolnym zwartym podzbiorze
+(licznik po zróżniczkowaniu zawiera
+czynnik $t$). Stąd holomorficzność.
+Dokładna identyczność skończonego
+szeregu geometrycznego daje
+\[
+ \frac1{1+zt}=\sum_{n=0}^{N-1}(-zt)^n+
+                 \frac{(-zt)^N}{1+zt}.
+\]
+Całkujemy oba człony po $[0,\infty)$
+z wagą $e^{-t}$, korzystając z
+$\int_0^\infty t^n e^{-t}\,dt=n!$.
+Podane ograniczenie mianownika
+daje oszacowanie reszty.
+Iloraz modułów kolejnych niezerowych
+składników szeregu to $(n+1)|z|$,
+więc dla $z\ne0$ składniki
+nie dążą do zera. Promień zbieżności
+szeregu formalnego jest równy zero.
+\end{proof}
+
+\begin{twierdzenie}[Optymalne obcięcie dokładnej reszty]
+\label{asy:thm:euler-exact-optimal}
+Niech $x>0$, $x\downarrow0$, oraz $N\ge0$.
+Dla reszty z twierdzenia
+\ref{asy:thm:euler-factorial-remainder}
+zachodzą ścisłe oszacowania
+\[
+ \frac{N!x^N}{1+x(N+1)}
+ <|R_N(x)|<N!x^N.
+\]
+Każdy indeks minimalizujący
+$|R_N(x)|$ należy do zbioru
+$\{\lfloor1/x\rfloor,\lceil1/x\rceil\}$.
+Dla dowolnego takiego indeksu
+\[
+ \min_{N\ge0}|R_N(x)|
+ \sim \frac12\sqrt{\frac{2\pi}{x}}\,e^{-1/x}.
+\]
+W szczególności osiągalny błąd
+jest rzędu wykładniczego, a nie
+tylko mniejszy od dowolnej
+ustalonej potęgi $x$.
+\end{twierdzenie}
+\begin{proof}
+Niech $\mu_N=\int_0^\infty
+e^{-t}t^N/(1+xt)\,dt$.
+Dodatniość integrandu daje
+$\mu_N<N!$. Nierówność Cauchy'ego--Schwarza
+dla iloczynu
+$\sqrt{e^{-t}t^N/(1+xt)}
+ \sqrt{e^{-t}t^N(1+xt)}$
+daje
+\[
+ (N!)^2\le\mu_N(N!+x(N+1)!)
+          =\mu_N N!(1+x(N+1)).
+\]
+Zachodzi nierówność ostra, bo
+obie funkcje nie są proporcjonalne
+prawie wszędzie dla $x>0$.
+Mnożąc przez $x^N$, uzyskujemy
+pierwszą parę oszacowań.
+
+Całkujemy pochodną funkcji
+$t^{N+1}e^{-t}/(1+xt)$
+od zera do nieskończoności.
+W obu końcach wartości są zerowe,
+więc
+\[
+ (N+1)\mu_N-\mu_{N+1}
+  =x\int_0^\infty\frac{e^{-t}t^{N+1}}{(1+xt)^2}\,dt .
+\]
+Prawa strona jest ściśle między zerem
+a $\mu_N$, bo czynnik $xt/(1+xt)$
+należy do $(0,1)$ dla $t>0$.
+W konsekwencji
+\[
+ xN<\frac{|R_{N+1}(x)|}{|R_N(x)|}
+ =\frac{x\mu_{N+1}}{\mu_N}<x(N+1).
+\]
+Jeśli $N+1\le1/x$, reszty ściśle maleją,
+a jeśli $N\ge1/x$, to ściśle rosną.
+Minimum jest osiągnięte i wszystkie
+jego indeksy należą do zbioru z tezy.
+Jeśli $1/x$ jest całkowite, oba
+skrajne warunki wskazują ten sam indeks.
+
+Dla $N=1/x+O(1)$ normalizujemy wagę
+$e^{-t}t^N$ przez $N!$.
+Ma ona całkę $1$, wartość oczekiwaną
+$N+1$ i wariancję $N+1$:
+wynika to z całek silniowych
+dla dwóch kolejnych momentów.
+Niech $T$ oznacza zmienną o tej gęstości
+i $W=xT$. Wtedy
+$\mathbb E W=1+O(x)$,
+$\operatorname{Var} W=O(x)$.
+Funkcja $h(w)=1/(1+w)$ ma
+ograniczoną drugą pochodną na $[0,\infty)$.
+Rozwijając ją w punkcie $1$, otrzymujemy
+\[
+ \mathbb E h(W)=h(1)+h'(1)(\mathbb EW-1)
+             +O(\mathbb E(W-1)^2)=1/2+O(x).
+\]
+Zatem $\mu_N/N!=1/2+O(x)$.
+Ze wzoru Stirlinga dla $N=1/x+O(1)$ mamy
+\[
+ N!x^N=\sqrt{2\pi N}(Nx)^N e^{-N}(1+O(N^{-1})).
+\]
+Piszemy $N=X+d$, $X=1/x$, $d=O(1)$.
+Wtedy $(X+d)\log(1+d/X)=d+O(X^{-1})$,
+więc $N!x^N\sim\sqrt{2\pi/x}e^{-1/x}$,
+jednostajnie dla ograniczonych $d$.
+Wynika stąd teza dla wszystkich
+indeksów minimalizujących.
+\end{proof}
+
+\begin{wniosek}[Minimalny rząd Gevrey'ego dla szeregu Eulera]
+\label{asy:cor:euler-gevrey-minimal}
+Szereg z twierdzenia
+\ref{asy:thm:euler-factorial-remainder}
+jest rzędu Gevrey'ego $1$ i nie jest
+rzędu $s$ dla żadnego $0\le s<1$.
+\end{wniosek}
+\begin{proof}
+Współczynniki mają moduł dokładnie $n!$,
+co daje oszacowanie z $s=1$.
+Dla $s<1$ ewentualne oszacowanie
+$ n!\le CA^n(n!)^s$ dawałoby
+$(n!)^{1-s}\le CA^n$; z wzoru
+Stirlinga logarytm lewej strony
+podzielony przez $n$ dąży do nieskończoności,
+a prawej do $\log A$, sprzeczność.
+\end{proof}
+
+\section{Efekty ponad wszystkimi rzędami}
+
+\begin{twierdzenie}[Płaskie rozwinięcia Gevrey'ego]
+\label{asy:thm:gevrey-flat-exponential}
+Niech $s>0$ i $f$ ma mocne zerowe
+rozwinięcie Gevrey'ego rzędu $s$
+na sektorze $S$. Wtedy
+$|f(z)|\le C_1\exp(-c_1|z|^{-1/s})$
+na tym sektorze dla małych $|z|$
+z pewnymi $C_1,c_1>0$.
+Odwrotnie, takie oszacowanie
+implikuje mocne zerowe rozwinięcie
+Gevrey'ego rzędu $s$, po ewentualnym
+zmniejszeniu sektora.
+\end{twierdzenie}
+\begin{proof}
+Pierwsza część wynika z twierdzenia
+\ref{asy:thm:gevrey-optimal-bound}
+po wstawieniu zerowych współczynników.
+Odwrotnie kładziemy $u=|z|^{-1/s}$.
+Dla $N\ge1$ mamy
+$u^{sN}e^{-c_1u}\le(sN/(ec_1))^{sN}$,
+bo maksimum funkcji lewej strony
+dla $u>0$ jest osiągnięte w $u=sN/c_1$.
+Z nierówności
+$\log(N!)\ge\int_1^N\log t\,dt
+=N\log N-N+1$ otrzymujemy
+$N!\ge(N/e)^N$.
+Zatem
+\[
+ |f(z)|\le C_1((s/c_1)^s)^N(N!)^s|z|^N.
+\]
+Dla $N=0$ wystarczy ograniczenie funkcji
+przez $C_1$. Wszystkie stałe
+są niezależne od $N,z$.
+\end{proof}
+
+\begin{przyklad}[Ten sam szereg, większy błąd obcięcia]
+\label{asy:ex:flat-beyond-optimal}
+Niech dla $x>0$ $G(x)=F(x)+e^{-1/\sqrt x}$,
+gdzie $F$ to całka Eulera. Funkcję $G$
+można przedłużyć holomorficznie na płaszczyznę
+z cięciem, wybierając gałąź główną pierwiastka.
+Dodany składnik jest $o(x^N)$ dla
+każdego $N$, więc obie funkcje
+mają ten sam szereg Poincarégo.
+Jednak dla $N(x)=\lfloor1/x\rfloor$
+moduł błędu funkcji $G$ wynosi
+\[
+ \left|G(x)-\sum_{n<N(x)}(-1)^nn!x^n\right|
+ \sim e^{-1/\sqrt x},
+\]
+bo dokładna reszta $F$ z twierdzenia
+\ref{asy:thm:euler-exact-optimal}
+jest $O(x^{-1/2}e^{-1/x})$ i jej stosunek
+do dodanego składnika zmierza do zera.
+Funkcja $G$ nie ma mocnego
+rozwinięcia Gevrey'ego rzędu $1$:
+w przeciwnym razie różnica $G-F$
+miałaby mocne zerowe rozwinięcie
+rzędu $1$, a twierdzenie
+\ref{asy:thm:gevrey-flat-exponential}
+wymuszałoby oszacowanie $O(e^{-c/x})$,
+niemożliwe dla żadnego $c>0$.
+W szczególności sam znany formalny
+szereg nie gwarantuje najmniejszego
+błędu z poprzedniego twierdzenia.
+\end{przyklad}
+
+\section{Rozwinięcia formalne i porządek wartościowania}
+
+\begin{twierdzenie}[Porównanie z formalną sumowalnością Hahna]
+\label{asy:thm:gevrey-hahn-comparison}
+Niech $H=\mathbb R((t^\Gamma))$ będzie
+ciałem szeregów Hahna, a $\gamma>0$
+elementem uporządkowanej grupy wartości
+$\Gamma$. Niech $a_n$ będzie dowolnym
+ciągiem rzeczywistym i
+$h=t^\gamma$. Formalna suma
+\[
+ S=\sum_{n\ge0}a_nh^n\in H
+\]
+istnieje niezależnie od wzrostu $a_n$.
+Sumy częściowe $S_N=\sum_{n=0}^{N-1}a_nh^n$,
+jeśli nieskończenie wiele $a_n$ jest
+niezerowych, zbiegają do $S$ w pełnej
+topologii wartościowania wtedy i tylko wtedy,
+gdy ciąg $(n\gamma)$ jest współkońcowy
+w $\Gamma$. Zawsze mamy
+$v(S-S_N)\ge N\gamma$.
+\end{twierdzenie}
+\begin{proof}
+Nośniki poszczególnych składników
+są pustymi zbiorami lub jednoelementowymi
+zbiorami $\{n\gamma\}$.
+Ich unia jest dobrze uporządkowana,
+bo $\gamma>0$, a każdy wykładnik
+może pojawić się w co najwyżej
+jednym składniku. To daje formalną
+sumowalność według
+\atlasref{DA-26::da:def:hahn-summable-family}{DA-26}
+(oraz szczególny przypadek podstawienia
+z \atlasref{DA-26::da:lem:hahn-formal-substitution}{DA-26}).
+Wartość niezerowego szeregu jest
+najmniejszym wykładnikiem jego nośnika.
+Zatem wartość ogona to najmniejsze
+$n\gamma$ z $n\ge N$ i $a_n\ne0$,
+a dla ogona zerowego przyjmujemy
+wartość $+\infty$. Współkońcowość
+ciągu $N\gamma$ implikuje zbieżność
+w pełnej topologii wartościowania.
+Jeżeli nie zachodzi, istnieje
+$\lambda\in\Gamma$ większa od wszystkich
+$n\gamma$. Ponieważ nieskończenie
+wiele $a_n$ jest niezerowych, każdy
+ogon ma wartość skończoną i poniżej
+$\lambda$. Nie może więc zbiegać
+do zera w tej topologii.
+Rozwój formalny nie wymaga
+żadnych ograniczeń modułu $a_n$,
+a w klasycznym rozwinięciu Gevrey'ego
+kontrola wzrostu jest właśnie
+warunkiem analitycznym.
+\end{proof}
+
+\begin{przyklad}[Silniowe współczynniki w dwóch grupach wartości]
+\label{asy:ex:gevrey-hahn-factorial}
+Niech najpierw $\Gamma=\mathbb Z$
+i $\gamma=1$. W ciele $\mathbb R((t))$
+szereg formalny $\sum_{n\ge0}(-1)^nn!t^n$
+istnieje i jego sumy częściowe zbiegają
+w $t$-adycznej topologii wartościowania.
+Nie jest to stwierdzenie o zbieżności
+dla rzeczywistego dodatniego $t$:
+monom $t$ jest symbolem z definicji
+\atlasref{DA-26::da:def:hahn-series}{DA-26}.
+Przy interpretacji $t$ jako rzeczywistego
+argumentu szereg jest rozbieżny,
+jak udowodniono w
+twierdzeniu \ref{asy:thm:euler-factorial-remainder}.
+
+Niech teraz $\Gamma=\mathbb Z^2$
+z porządkiem leksykograficznym,
+$\gamma=(0,1)$, $h=t^{(0,1)}$
+i $k=t^{(1,0)}$. Ta sama formalna
+suma $S=\sum_{n\ge0}(-1)^nn!h^n$
+istnieje w ciele Hahna, ale wszystkie
+jej ogony mają wartość mniejszą
+od $v(k)=(1,0)$. Dlatego sumy częściowe
+nie zbiegają do $S$ w pełnej topologii
+wartościowania (nie są nawet ciągiem
+Cauchy'ego w tej topologii: kolejne
+różnice mają wartości $n\gamma$).
+Jednocześnie
+$v(k)>n\gamma$ dla każdego $n$.
+Elementy $S$ i $S+k$ mają zatem
+to samo rozwinięcie w potęgowej skali $h$,
+choć są różne. Łączy się to z ogólnym
+kryterium współkońcowości w
+\atlasref{ANI1-46::ani1:thm:hardy-scale-cofinality}{ANI1-46}
+i z opisem jądra mapy rozwinięcia
+dla rzeczywistych kiełków Hardiego
+w twierdzeniu \ref{asy:thm:hardy-expansion-kernel}.
+\end{przyklad}
+
+\begin{uwaga}[Wartościowanie a kontrola analityczna]
+\label{asy:rem:gevrey-hardies}
+W ciele Hardiego zawierającym
+$t\mapsto e^{-t}$ i $t\mapsto t^{-1}$
+pierwszy kiełek jest płaski względem
+każdej potęgi $t^{-1}$. Nie jest przez to
+zerem ciała. Z opisu jądra
+\ref{asy:thm:hardy-expansion-kernel}
+wynika, że wartości skali potęgowej
+nie są współkońcowe w pełnej grupie wartości.
+Ciała Hahna z poprzedniego przykładu
+dają analogiczny formalny model,
+bez utożsamiania symboli formalnych
+z funkcjami rzeczywistego argumentu.
+Warunek Gevrey'ego rozróżnia tempo
+wzrostu rzeczywistych współczynników
+oraz rzeczywistą analityczną resztę:
+te informacje nie są zawarte
+w samym wartościowaniu. Sumowanie
+Borela--Laplace'a w następnym rozdziale
+jest osobną konstrukcją analityczną,
+a nie ponowną definicją formalnej
+sumowalności rodzin szeregów Hahna.
+\end{uwaga}
+
+\paragraph{Literatura i zakres.}
+W. Balser, \emph{From Divergent Power Series to
+Analytic Functions}, LNM 1582, Springer (1994),
+rozdział 1, s. 1--12,
+\url{https://doi.org/10.1007/BFb0073564};
+NIST DLMF \url{https://dlmf.nist.gov/2.11.i}
+(o zagrożeniach oceny dokładności
+wyłącznie z malejących składników).
+Własne oszacowania Gevrey'ego,
+minimalizacja dokładnej reszty
+całki Eulera i porównanie formalne
+z ciałami Hahna nie wymagają
+twierdzenia o sumowalności.

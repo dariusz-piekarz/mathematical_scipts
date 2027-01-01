@@ -1,0 +1,577 @@
+% ASY-19
+\chapter[Wiele skal i uśrednianie]{Metoda wielu skal, metoda Poincarégo--Lindstedta i uśrednianie}
+\chaptermark{Wiele skal i uśrednianie}
+\label{asy:ch:multiple-scales-averaging}
+\providecommand{\atlasref}[2]{#2}
+
+W rozdziale 17 ustaliliśmy warunki
+regularnego rozwinięcia na ustalonym przedziale
+czasu. Przedział rosnący wraz ze zmniejszaniem
+parametru wymaga osobnego uzasadnienia.
+W przypadku drgań przybliżony błąd częstości
+powoduje błąd fazy rosnący z czasem.
+Rozważymy zmianę skali czasu, warunki
+rozwiązywalności okresowej oraz uśrednianie
+z jednostajnym oszacowaniem błędu.
+
+\section{Wyrazy sekularne i rozwiązywalność okresowa}
+
+\begin{przyklad}[Wyraz sekularny jako różnica faz]
+\label{asy:ex:secular-frequency}
+Rozwiązanie $y''+(1+\varepsilon)y=0$
+z danymi $y(0)=1$, $y'(0)=0$ jest
+$y_\varepsilon(t)=\cos(\sqrt{1+\varepsilon}\,t)$.
+Dla ustalonego $t$ rozwinięcie ma postać
+\[
+ y_\varepsilon(t)=\cos t-\frac{\varepsilon t}{2}\sin t
+ +O_t(\varepsilon^2).
+\]
+Wyraz $t\sin t$ nazywamy sekularnym,
+ponieważ nie jest ograniczony na całej
+dodatniej półprostej. Jeżeli zamiast
+rozwijać cosinus fazy przybliżymy częstość,
+to z nierówności
+$|\cos a-\cos b|\le |a-b|$
+dostajemy
+\[
+ |y_\varepsilon(t)-\cos((1+\varepsilon/2)t)|
+ \le C\varepsilon^2 t\qquad(t\ge0).
+\]
+Na $0\le t\le T/\varepsilon$ dla
+$\varepsilon>0$ błąd jest $O_T(\varepsilon)$.
+Okresową postać zachowano, nie przybliżając
+nieliniowo funkcji cosinus przez jej
+rozwinięcie w argumencie rosnącym z czasem.
+\end{przyklad}
+
+\begin{lemat}[Warunki rozwiązywalności równania okresowego]
+\label{asy:lem:oscillator-solvability}
+Niech $g$ będzie ciągłą funkcją rzeczywistą
+$2\pi$-okresową. Równanie
+$w''+w=g$, z warunkami
+$w(0)=w(2\pi)$ i $w'(0)=w'(2\pi)$,
+ma rozwiązanie klasy $C^2$ wtedy i tylko wtedy,
+gdy
+\[
+ \int_0^{2\pi}g(s)\cos s\,ds=0,\qquad
+ \int_0^{2\pi}g(s)\sin s\,ds=0.
+\]
+Wtedy rozwiązania różnią się kombinacją
+$\cos t,\sin t$.
+\end{lemat}
+\begin{proof}
+Dla ustalonych danych $w(0)=a,w'(0)=b$
+rozwiązanie ma postać
+\[
+ w(t)=a\cos t+b\sin t+
+             \int_0^t \sin(t-s)g(s)\,ds.
+\]
+Bezpośrednie dwukrotne różniczkowanie
+potwierdza równanie i dane początkowe.
+Zatem $w(2\pi)-w(0)=
+-\int_0^{2\pi}\sin s\,g(s)\,ds$,
+natomiast $w'(2\pi)-w'(0)=
+\int_0^{2\pi}\cos s\,g(s)\,ds$.
+Warunki są równoważne ich zerowaniu.
+Różnica dwóch rozwiązań spełnia jednorodne
+równanie i jest kombinacją obu funkcji.
+Ponieważ prawa strona jest okresowa,
+zgodne wartości i pochodne na końcach
+określają rozwiązanie okresowe na całej prostej.
+\end{proof}
+
+\begin{przyklad}[Rezonans rzeczywisty]
+\label{asy:ex:forced-resonance}
+Dla $y''+y=\varepsilon\cos t$ i zerowych
+danych początkowych otrzymujemy dokładnie
+$y(t)=(\varepsilon/2)t\sin t$, co sprawdza się
+przez dwa różniczkowania. Warunek z lematu
+\ref{asy:lem:oscillator-solvability}
+nie zachodzi:
+$\int_0^{2\pi}\varepsilon\cos^2s\,ds=
+\pi\varepsilon$. Nie istnieje rozwiązanie
+okresowe przy $\varepsilon\ne0$.
+Usuwanie wyrazu sekularnego nie może być
+zatem dowolnym algorytmem algebraicznym:
+w tym przykładzie wzrost amplitudy jest
+rzeczywistym skutkiem wymuszenia rezonansowego.
+\end{przyklad}
+
+\section{Metoda Poincarégo--Lindstedta}
+
+\begin{twierdzenie}[Okres oscylatora Duffinga]
+\label{asy:thm:duffing-period}
+Niech $A>0$ będzie ustalone i
+$\varepsilon$ rzeczywiste, dostatecznie małe.
+Rozwiązanie zagadnienia
+\[
+ y''+y+\varepsilon y^3=0,\qquad y(0)=A,\quad y'(0)=0
+\]
+jest okresowe. Jego okres i częstość mają
+rozwinięcia
+\[
+ \begin{split}
+ T_\varepsilon
+ &=2\pi\left(1-\frac38 A^2\varepsilon+
+       \frac{57}{256}A^4\varepsilon^2
+       +O(|\varepsilon|^3)\right),\\
+ \omega_\varepsilon=\frac{2\pi}{T_\varepsilon}
+ &=1+\frac38 A^2\varepsilon
+       -\frac{21}{256}A^4\varepsilon^2
+       +O(|\varepsilon|^3).
+ \end{split}
+\]
+\end{twierdzenie}
+\begin{proof}
+Mnożenie równania przez $y'$ daje
+stałość energii
+$(y')^2/2+y^2/2+\varepsilon y^4/4$.
+W przedziale $[-A,A]$ otrzymujemy
+\[
+ (y')^2=(A^2-y^2)\left(1+\frac{\varepsilon}{2}
+                                  (A^2+y^2)\right).
+\]
+Dla $|\varepsilon|A^2<1/2$ drugi czynnik
+jest jednostajnie dodatni. Początkowo
+$y''(0)=-A(1+\varepsilon A^2)<0$,
+więc trajektoria maleje do $-A$;
+we wnętrzu przedziału jej pochodna
+nie może się wyzerować. Czas dojścia
+jest skończony, ponieważ separacja zmiennych daje całkę
+z osobliwością typu odwrotności pierwiastka
+przy obu końcach. Dokładniej czas
+przejścia od $A$ do $0$ jest równy
+\[
+ \int_0^A \frac{du}{
+ \sqrt{(A^2-u^2)(1+\varepsilon(A^2+u^2)/2)}}.
+\]
+Czas przejścia od $0$ do $-A$ jest taki sam
+przez parzystość funkcji podcałkowej.
+W $-A$ pochodna jest zerowa i druga
+pochodna dodatnia; z jednoznaczności
+zagadnienia początkowego oraz symetrii
+$t\mapsto-t$ i $y\mapsto-y$ rozwiązanie
+wraca w tym samym czasie do $A$,
+co daje okres.
+Podstawiając $u=A\sin s$, dostajemy
+\[
+ T_\varepsilon=4\int_0^{\pi/2}
+ \left(1+\frac{\varepsilon A^2}{2}(1+\sin^2s)
+ \right)^{-1/2}ds.
+\]
+Rozwinięcie Taylora
+$(1+h)^{-1/2}=1-h/2+3h^2/8+O(|h|^3)$
+jest tu jednostajne, ponieważ $|h|\le
+|\varepsilon|A^2<1/2$. Z identyczności
+trygonometrycznych wynika
+$\int_0^{\pi/2}\sin^2s\,ds=\pi/4$
+i $\int_0^{\pi/2}\sin^4s\,ds=3\pi/16$.
+Zatem uśrednienie $1+\sin^2s$ wynosi
+$3/2$, a jego kwadratu $19/8$.
+Podstawienie daje wzór na $T_\varepsilon$.
+Rozwijając jego odwrotność do tego samego
+rzędu, dostajemy wzór na $\omega_\varepsilon$.
+\end{proof}
+
+\begin{twierdzenie}[Skorygowana częstość i długi przedział ważności]
+\label{asy:thm:duffing-poincare-lindstedt}
+W sytuacji twierdzenia \ref{asy:thm:duffing-period}
+niech
+$\widetilde\omega=1+3A^2\varepsilon/8$,
+$\tau=\widetilde\omega t$.
+Przybliżenie okresowej postaci
+\[
+ Y_\varepsilon(t)=A\cos\tau+
+ \frac{\varepsilon A^3}{32}(\cos3\tau-\cos\tau)
+\]
+spełnia dla $t\ge0$
+\[
+ |y_\varepsilon(t)-Y_\varepsilon(t)|
+ \le C\varepsilon^2(1+t).
+\]
+Dla $0\le t\le T/\varepsilon$ i małego
+dodatniego parametru błąd jest zatem
+$O_T(\varepsilon)$.
+\end{twierdzenie}
+\begin{proof}
+Wprowadzamy dokładnie
+$u_\varepsilon(\theta)=y_\varepsilon(\theta/\omega_\varepsilon)$.
+Ta funkcja jest $2\pi$-okresowa, a równanie
+przyjmuje postać
+\[
+ \omega_\varepsilon^2u_\varepsilon''+
+ u_\varepsilon+\varepsilon u_\varepsilon^3=0,
+ \qquad u_\varepsilon(0)=A,\quad u_\varepsilon'(0)=0,
+\]
+gdzie pochodne są względem $\theta$.
+Funkcja $\omega_\varepsilon$ jest analityczna
+w otoczeniu zera z dokładnego wzoru
+całkowego na okres (szereg dwumienny
+zbiega jednostajnie).
+Twierdzenie o perturbacji regularnej ODE
+\ref{asy:thm:ode-regular-perturbation}
+na stałym przedziale $[0,2\pi]$ daje
+$u_\varepsilon=u_0+\varepsilon u_1+O(\varepsilon^2)$
+w normie $C^1$, gdzie $u_0=A\cos\theta$.
+Jeśli zapiszemy $\omega_\varepsilon=
+1+\varepsilon\omega_1+O(\varepsilon^2)$,
+równanie pierwszego rzędu to
+\[
+ u_1''+u_1=-2\omega_1u_0''-u_0^3
+ = (2A\omega_1-3A^3/4)\cos\theta
+   -(A^3/4)\cos3\theta .
+\]
+Funkcja $u_1$ ma być okresowa: wynika to
+z okresowości różnicy
+$(u_\varepsilon-u_0)/\varepsilon$ i
+zbieżności w normie $C^1$.
+Z lematu \ref{asy:lem:oscillator-solvability}
+współczynnik $\cos\theta$ musi zniknąć,
+co daje $\omega_1=3A^2/8$, zgodnie
+z niezależnym obliczeniem okresu.
+Warunki $u_1(0)=u_1'(0)=0$ i
+równanie dają
+$u_1=A^3(\cos3\theta-\cos\theta)/32$.
+Jednostajny błąd $O(\varepsilon^2)$
+na $[0,2\pi]$ jest taki sam na całej
+prostej dla dwóch funkcji okresowych:
+$u_\varepsilon$ i $u_0+\varepsilon u_1$.
+Funkcja $u_0+\varepsilon u_1$ ma
+pochodną o module ograniczonym
+jednostajnie dla małych $\varepsilon$.
+Zamiana argumentu $\omega_\varepsilon t$
+na $\widetilde\omega t$ z twierdzenia
+\ref{asy:thm:duffing-period} kosztuje
+co najwyżej $C|\omega_\varepsilon-
+\widetilde\omega|t\le C'\varepsilon^2t$.
+Dodajemy oba błędy.
+\end{proof}
+
+\section{Dwie skale czasu i uśrednianie okresowe}
+
+\begin{definicja}[Szybka i powolna zmienna czasu]
+\label{asy:def:two-time-scales}
+Dla małego dodatniego parametru wprowadzamy
+dwie formalnie niezależne zmienne
+$s=t$ oraz $\tau=\varepsilon t$.
+Jeśli $y(t)=U(t,\varepsilon t)$ i
+$U$ jest odpowiedniej klasy, to pochodne
+na rzeczywistej trajektorii wynoszą
+\[
+ \frac{dy}{dt}=\partial_s U+\varepsilon\partial_\tau U,
+ \qquad
+ \frac{d^2y}{dt^2}=\partial_s^2U+
+ 2\varepsilon\partial_s\partial_\tau U+
+ \varepsilon^2\partial_\tau^2U.
+\]
+Równania dla współczynników ansatzu
+$U=U_0+\varepsilon U_1+\cdots$
+w dwóch zmiennych powstają przez
+porównywanie potęg parametru po
+zastosowaniu tych identyczności.
+Zwykle żąda się okresowości względem
+szybkiej zmiennej, aby uniknąć wyrazów
+sekularnych. Przedział ważności
+wymaga odrębnego oszacowania.
+\end{definicja}
+
+\begin{twierdzenie}[Uśrednianie pierwszego rzędu z korektą okresową]
+\label{asy:thm:periodic-averaging}
+Niech $D\subset\mathbb R^d$ będzie otwarty.
+Niech $f(t,x,\varepsilon)$ będzie ciągła,
+$P$-okresowa względem $t$ dla $P>0$,
+i klasy $C^1$ względem $x$
+z łącznie ciągłymi pochodnymi.
+Na każdym zwartym podzbiorze $D$
+załóżmy jednostajne względem $t$
+i małego $\varepsilon\ge0$ oszacowanie
+$\|f(t,x,\varepsilon)-f(t,x,0)\|\le C\varepsilon$.
+Zdefiniujmy
+\[
+ \bar f(x)=\frac1P\int_0^P f(s,x,0)\,ds,\qquad
+ G(t,x)=\int_0^t(f(s,x,0)-\bar f(x))\,ds .
+\]
+Niech $Z'=\bar f(Z)$, $Z(0)=x_0\in D$,
+ma rozwiązanie na $[0,T]$ dla $T>0$,
+którego obraz jest zwartym podzbiorem $D$.
+Wtedy dla małych $\varepsilon>0$ rozwiązanie
+$y_\varepsilon'=\varepsilon f(t,y_\varepsilon,\varepsilon)$,
+$y_\varepsilon(0)=x_0$ istnieje na
+$[0,T/\varepsilon]$ i spełnia
+\[
+ \sup_{0\le t\le T/\varepsilon}
+ \|y_\varepsilon(t)-Z(\varepsilon t)\|
+ \le C_T\varepsilon .
+\]
+Przybliżenie z korektą
+$w_\varepsilon(t)=Z(\varepsilon t)+
+\varepsilon G(t,Z(\varepsilon t))$
+ma dokładne dane początkowe i residuum
+$O(\varepsilon^2)$ jednostajnie na tym przedziale.
+\end{twierdzenie}
+\begin{proof}
+Niech $K=Z([0,T])$. Wybieramy $r>0$ tak,
+aby domknięte $2r$-otoczenie $K$
+było zwartym podzbiorem $D$.
+Funkcja $G$ jest okresowa względem $t$,
+bo całka funkcji podcałkowej po okresie
+wynosi zero. Jej pochodna względem $x$
+istnieje z różniczkowania pod całką
+i także jest okresowa.
+Wobec tego $G,D_x G,\bar f$
+oraz $f,D_xf$ są jednostajnie ograniczone
+na iloczynie odpowiedniego zwartego
+otoczenia z przedziałem $[0,P]$,
+a okresowość przenosi te ograniczenia
+na każdy $t$.
+
+Piszemy $z(t)=Z(\varepsilon t)$;
+wtedy $z'=\varepsilon\bar f(z)$.
+Dla $w=z+\varepsilon G(t,z)$ mamy
+\[
+ \begin{split}
+ w'&=\varepsilon\bar f(z)+\varepsilon
+        (f(t,z,0)-\bar f(z))
+        +\varepsilon^2 D_x G(t,z)\bar f(z)\\
+ &=\varepsilon f(t,z,0)
+        +\varepsilon^2 D_x G(t,z)\bar f(z).
+ \end{split}
+\]
+Ponieważ $\|w-z\|=O(\varepsilon)$,
+dla małego parametru odcinek między
+$w$ i $z$ leży w zwartym otoczeniu,
+a ograniczenie pochodnej daje
+$\|f(t,w,\varepsilon)-f(t,z,0)\|\le
+C(\|w-z\|+\varepsilon)=O(\varepsilon)$.
+Stąd $w'-\varepsilon f(t,w,\varepsilon)
+=O(\varepsilon^2)$, przy czym
+$G(0,x)=0$ zapewnia poprawne dane początkowe.
+Dla małych $\varepsilon$ kula
+$\overline B(w(t),r)$ mieści się
+w $2r$-otoczeniu $K$. Mamy więc
+stałą Lipschitza $\varepsilon L$
+dla prawej strony równania na tych kulach,
+z $L$ niezależnym od parametru.
+Stosujemy twierdzenie
+\ref{asy:thm:ode-residual}
+na przedziale $[0,T/\varepsilon]$.
+Wartość bariery w końcu wynosi co najwyżej
+\[
+ C\varepsilon^2\int_0^{T/\varepsilon}
+ e^{\varepsilon L(T/\varepsilon-s)}\,ds
+ \le C\varepsilon T e^{LT}<r
+\]
+dla małego parametru.
+Twierdzenie daje istnienie i oszacowanie
+$\|y_\varepsilon-w\|_\infty=O_T(\varepsilon)$
+na tym całym przedziale. Dodanie
+$\|w-z\|_\infty=O(\varepsilon)$
+daje wynik.
+\end{proof}
+
+\begin{wniosek}[Warunek rozwiązywalności w metodzie wielu skal]
+\label{asy:cor:two-scale-solvability}
+Dla równania z twierdzenia
+\ref{asy:thm:periodic-averaging}
+ansatz $U(s,\tau)=U_0(\tau)+
+\varepsilon U_1(s,\tau)$
+z funkcją $U_1$ klasy $C^1$, $P$-okresową względem $s$
+zeruje residuum pierwszego rzędu wówczas
+i tylko wówczas, gdy
+\[
+ U_0'(\tau)=\bar f(U_0(\tau)),\qquad
+ \partial_s U_1(s,\tau)=f(s,U_0(\tau),0)
+                            -\bar f(U_0(\tau)).
+\]
+Wtedy dla dowolnej funkcji $h(\tau)$ klasy $C^1$
+mamy $U_1=G(s,U_0(\tau))+h(\tau)$.
+Wybór $h=0$ daje kontrolowaną konstrukcję
+z poprzedniego twierdzenia.
+\end{wniosek}
+\begin{proof}
+Stosujemy pierwszą identyczność z definicji
+\ref{asy:def:two-time-scales}:
+współczynnik $\varepsilon$ w pochodnej
+wynosi $U_0'+\partial_s U_1$.
+Prawa strona po rozwinięciu wynosi
+$\varepsilon f(s,U_0,0)+O(\varepsilon^2)$.
+Warunkiem zerowania współczynnika
+jest więc równanie
+$\partial_s U_1=f(s,U_0,0)-U_0'$.
+Całka po pełnym okresie lewej strony
+jest zerowa, stąd równanie uśrednione.
+Odwrotnie, dla $U_0$ spełniającej
+to równanie całka względem $s$ daje
+przedstawioną rodzinę okresowych
+funkcji $U_1$. Wybór $h=0$ zapewnia
+$U_1(0,\tau)=0$, w szczególności
+zgodne dane początkowe dla $U_0(0)=x_0$.
+Twierdzenie o uśrednianiu już
+uzasadniło całe przybliżenie.
+\end{proof}
+
+\section{Wolna amplituda i faza oscylatora}
+
+\begin{lemat}[Dokładna zmiana zmiennych w oscylatorze]
+\label{asy:lem:rotating-amplitude}
+Dla równania $y''+y=\varepsilon g(t,y,y')$
+definiujemy
+\[
+ \begin{pmatrix}y\\y'\end{pmatrix}
+ =
+ \begin{pmatrix}\cos t&\sin t\\-\sin t&\cos t\end{pmatrix}
+ \begin{pmatrix}a\\b\end{pmatrix}.
+\]
+Wówczas dokładnie
+\[
+ a'=-\varepsilon\sin t\,g(t,y,y'),\qquad
+ b'=\varepsilon\cos t\,g(t,y,y').
+\]
+Jeśli $g$ jest $2\pi$-okresowa względem $t$,
+to układ dla $(a,b)$ ma okresową prawą
+stronę i czynnik $\varepsilon$.
+\end{lemat}
+\begin{proof}
+Oznaczmy macierz obrotu przez $R(t)$.
+Jej pochodna spełnia
+$R'(t)=JR(t)$ z macierzą
+$J=\begin{pmatrix}0&1\\-1&0\end{pmatrix}$.
+Wektor $p=(y,y')$ spełnia równanie
+$p'=Jp+\varepsilon(0,g)^T$.
+Z $p=R(t)(a,b)^T$ otrzymujemy więc
+$(a',b')^T=\varepsilon R(t)^{-1}(0,g)^T$.
+Wymnożenie macierzy i wektora daje
+podane równania. Z okresowości
+$R,R^{-1}$ i $g$ wynika ostatnie stwierdzenie.
+\end{proof}
+
+\begin{przyklad}[Słabe tłumienie liniowe]
+\label{asy:ex:averaged-damping}
+Niech $y''+y=-\varepsilon\gamma y'$,
+$y(0)=a_0$, $y'(0)=b_0$, gdzie $\gamma>0$.
+W zmiennych lematu
+\ref{asy:lem:rotating-amplitude}
+otrzymujemy
+\[
+ \begin{split}
+ a'&=\varepsilon\gamma(-a\sin^2t+
+ b\sin t\cos t),\\
+ b'&=\varepsilon\gamma(a\sin t\cos t-
+ b\cos^2t).
+ \end{split}
+\]
+Całki $\int_0^{2\pi}\sin^2t\,dt=
+\int_0^{2\pi}\cos^2t\,dt=\pi$
+i $\int_0^{2\pi}\sin t\cos t\,dt=0$
+dają w czasie powolnym
+$A'=-\gamma A/2$, $B'=-\gamma B/2$.
+Zatem twierdzenie \ref{asy:thm:periodic-averaging}
+i ograniczoność macierzy $R(t)$
+dają jednostajnie dla $0\le t\le T/\varepsilon$
+\[
+ y(t)=e^{-\gamma\varepsilon t/2}
+ (a_0\cos t+b_0\sin t)+O_T(\varepsilon).
+\]
+Analogiczne oszacowanie dotyczy
+pochodnej $y'$, po pomnożeniu
+przez drugi wiersz $R(t)$.
+\end{przyklad}
+
+\begin{twierdzenie}[Profil amplitudy oscylatora van der Pola]
+\label{asy:thm:averaged-vanderpol}
+Niech
+$y''+y=\varepsilon(1-y^2)y'$,
+$y(0)=a_0$, $y'(0)=b_0$,
+i niech $r_0=\sqrt{a_0^2+b_0^2}>0$.
+Wtedy na $0\le t\le T/\varepsilon$,
+dla każdego ustalonego $T>0$ i
+dostatecznie małego $\varepsilon>0$ mamy
+\[
+ \begin{split}
+ y(t)&=\frac{r(\varepsilon t)}{r_0}
+          (a_0\cos t+b_0\sin t)+O_T(\varepsilon),\\
+ y'(t)&=\frac{r(\varepsilon t)}{r_0}
+          (-a_0\sin t+b_0\cos t)+O_T(\varepsilon),
+ \end{split}
+\]
+gdzie
+\[
+ r(\tau)^2=\frac4{1+(4/r_0^2-1)e^{-\tau}} .
+\]
+Jeśli $r_0=0$, dokładne rozwiązanie jest zerowe.
+\end{twierdzenie}
+\begin{proof}
+Z lematu \ref{asy:lem:rotating-amplitude}
+prawa strona układu amplitud
+po wyłączeniu $\varepsilon$ jest
+\[
+ (-\sin t,\cos t)^T
+ (1-(a\cos t+b\sin t)^2)
+ (-a\sin t+b\cos t).
+\]
+Oznaczmy tę prawą stronę przez $F(t,z)$,
+$z=(a,b)^T$, a macierz obrotu z lematu
+\ref{asy:lem:rotating-amplitude} przez $R(t)$.
+Jeśli $g_0(y,v)=(0,(1-y^2)v)^T$, to
+$F(t,z)=R(t)^{-1}g_0(R(t)z)$.
+Z identyczności $R(t)R(\eta)=R(t+\eta)$
+wynika $F(t,R(\eta)z)=R(\eta)F(t+\eta,z)$.
+Całkowanie przez pełen okres i zmiana
+zmiennej dają
+$\bar F(R(\eta)z)=R(\eta)\bar F(z)$.
+Średnia jest zatem zgodna z obrotami.
+Wystarczy policzyć średnią dla $(a,b)=(r,0)$.
+Pierwsza składowa to średnia
+$r(1-r^2\cos^2t)\sin^2t$,
+druga średnia
+$-r(1-r^2\cos^2t)\cos t\sin t$.
+Ta druga wynosi zero (przez odbicie
+$t\mapsto-t$). W pierwszej
+średnie $\sin^2t$ oraz
+$\cos^2t\sin^2t$ wynoszą $1/2$ i $1/8$,
+co wynika z identyczności
+$\cos^2t\sin^2t=(1-\cos4t)/8$.
+Zatem uśrednione równanie w czasie
+powolnym brzmi
+\[
+ (A',B')=\frac12\left(1-\frac{A^2+B^2}{4}\right)(A,B).
+\]
+Kierunek wektora nie zmienia się,
+a $r>0$ spełnia
+$r'=r(1-r^2/4)/2$. Dla $q=r^2$ mamy
+$q'=q(1-q/4)$. Wprowadzając $p=1/q$,
+otrzymujemy liniowe równanie $p'=-p+1/4$.
+Jego rozwiązanie jest
+$p(\tau)=1/4+(1/r_0^2-1/4)e^{-\tau}$,
+dodatnie dla $\tau\ge0$.
+Wobec tego uśredniona trajektoria
+jest ograniczona na całym dodatnim czasie,
+w szczególności na każdym $[0,T]$.
+Prawa strona dokładnego układu jest
+wielomianem w $a,b$ z ciągłymi okresowymi
+współczynnikami, więc spełnia hipotezy
+twierdzenia \ref{asy:thm:periodic-averaging}
+na dowolnym zwartym podzbiorze
+$\mathbb R^2$. Mnożymy oszacowanie przez
+macierz $R(t)$, której norma euklidesowa
+jest równa $1$. Dla $r_0=0$ jednoznaczność
+zagadnienia początkowego daje rozwiązanie
+zerowe. Z uzyskanego oszacowania na
+ustalonym przedziale czasu powolnego
+nie wnioskujemy bez dalszych argumentów
+o istnieniu ani stabilności orbity okresowej
+dla ustalonego $\varepsilon$.
+\end{proof}
+
+\paragraph{Literatura i zakres.}
+Do klasycznych metod porównawczo:
+J. A. Sanders, F. Verhulst, J. Murdock,
+\emph{Averaging Methods in Nonlinear Dynamical Systems},
+wyd. 2, Springer (2007), rozdział 2 (przypadek
+okresowy, w szczególności twierdzenie 2.8.1),
+rozdział 3 (metody uśredniania i wiele skal),
+\url{https://doi.org/10.1007/978-0-387-48918-6}.
+Dowód uśredniania i oszacowania ważności
+na skali $1/\varepsilon$ podano bezpośrednio
+z wykorzystaniem residuum i nierówności
+Gronwalla z poprzednich rozdziałów.

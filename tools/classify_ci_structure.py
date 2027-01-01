@@ -38,6 +38,7 @@ GROUPS = {
     "ani2": ("nonarchimedean_analysis_ii",),
     "ani3": ("nonarchimedean_analysis_iii",),
     "ani4": ("nonarchimedean_analysis_iv",),
+    "asy": ("asymptotic_analysis",),
     "amm": ("metric_measure_analysis",),
     "grtop": ("topological_groups",),
     "da": ("differential_algebra",),
