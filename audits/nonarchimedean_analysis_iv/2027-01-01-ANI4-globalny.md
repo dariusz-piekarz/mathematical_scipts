@@ -44,3 +44,19 @@ Formalny odbiór i cztery rejestry dopiero po produkcyjnym
 CI i wizualnej kontroli pełnego PDF. Lokalna kompilacja
 pdflatex nie była możliwa z powodu brakującego formatu
 LaTeX; diagnostyka innego silnika nie jest produkcyjnym PDF.
+
+## Dodatkowa korekta terminologii map
+
+Pierwszy przebieg bramki Chart (53174294888) na 69147e1
+wykrył 62 naruszenia w kopiach kanonicznych i szkicach.
+Przejrzano wszystkie użycia odmienionego słowa „karta”
+w ANI4, ujednolicono 186 rzeczywistych wystąpień w 24
+rozdziałach (372 z kopiami szkiców). Zachowano „kartezjański”.
+Zmiana dotyczy map lokalnych, afinicznych, afinoidalnych
+i współrzędnych, bez zmiany matematyki lub identyfikatorów.
+Odtworzono bieżące bloby i zależności w macierzy, zachowano
+historyczne raporty. Lokalna bramka Chart: 115 źródeł,
+0 naruszeń; struktura 2/2, Reader 3/3, terminologia PASS.
+Przy okazji odczytu zastąpiono siedem anglicyzmów
+„kompaktowy/kompaktowość” przez „zwarty/zwartość”
+oraz „mapy projektowe” przez „mapy rzutowe”.
