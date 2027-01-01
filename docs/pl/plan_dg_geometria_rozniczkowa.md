@@ -15,7 +15,7 @@
 | --- | --- | --- |
 | DG-01–03 | Rozmaitości, wiązki, pola i przepływy | Audyty lokalne i izolowany skład zakończone; centralny routing, CI/PDF i aktywacja otwarte |
 | DG-04–05 | Formy, rachunek Cartana, orientacja, Stokes, pomost de Rhama | DG-04–05 przekazane centralnie i zamrożone; izolowane odbiory techniczne zakończone; aktywacja otwarta |
-| DG-06–09 | Metryki, koneksje, geodezyjne, krzywizna | DG-06 złożony ze starego DG11 i powiązany z GMT; audyt naprawczy oczekuje; DG07–09 oczekują |
+| DG-06–09 | Metryki, koneksje, geodezyjne, krzywizna | DG-06: audyt naprawczy 1/2 (metryki, modele, długość/energia); następnie objętość, metryka indukowana, Hausdorff, Gauss; DG07–09 oczekują |
 | DG-10–12 | Wariacja, porównania, holonomia, geometria podrozmaitości | Oczekuje; rozdzielić stare DG14/DG16 i rozliczyć granicę TD |
 | DG-13–16 | Wiązki główne, Chern–Weil, Hodge, Spin/Dirac | Oczekuje; ogólnowymiarowy materiał R27–28, nie przejmować części 4D |
 | DG-17–20 | Geometria zespolona/Kählera, potok Ricciego, pseudo-riemannowska, pomosty | Oczekuje; osobne granice z AZ/GAZ, TG3, GSK i ORB |
@@ -161,3 +161,7 @@ Przy podziale DG zastępować słabsze istniejące opracowanie pełniejszą zgod
 ## DG-06 — złożenie (01.01.2027)
 
 [Raport](../../sources/pl/dg_td_split_2026_12_16/dg06_09/DG-06-zlozenie.md), [kandydat](../../sources/pl/dg_td_split_2026_12_16/dg06_09/DG-06-metryki-dlugosc-i-objetosc.tex) blob `b87d3268f8d140de64ec1346ae22d58b361d61cd`. 70/90 etykiet fizycznie, 12 do DG-19 i 8 do DG-16 archiwalnie, 7/7 TikZ bez zmian w DG06, 14 proof, 13 przykładów. Pełniejsze dowody konstrukcji Hausdorffa i kalibracji GMT04 zastąpiły powtórzenia; zachowano szerszą wersję DG11 dla brzegu i metryki ograniczonej. 11/11 kwalifikowanych wystąpień sprawdzonych źródłowo; 9 zwykłych celów poza kandydatem. Nieaktywny; bez formalnych PASS, bez zmian DG01–05, DG4/TD4 i rejestrów. Następnie audyt naprawczy DG-06 (maksymalnie dwie części), E3/DG-01, S3/R3 i odbiór techniczny.
+
+## DG-06 — audyt naprawczy 1/2 (01.01.2027)
+
+[Raport](../../sources/pl/dg_td_split_2026_12_16/dg06_09/DG-06-audyt-naprawczy-01.md). Wstęp i sekcje 1–3: 17 jednostek, 5 proof, 7 przykładów, 5 TikZ, 59 grup napraw; blob `796f2b968d7ebc595edd2aa95defb874454b5e64`. 70/70 etykiet, 14 proof, 13 przykładów i 7/7 TikZ w pełnym kandydacie zachowane. Pozostałe sekcje identyczne; 325 pomocniczych kontroli numerycznych, max różnica 5.33e-15. Nowy odsyłacz do Greena w AM2-40 zweryfikowany; 13/13 zależności zgodnych. Następnie część 2/2 od w. 1318 (objętość, metryka indukowana, Hausdorff, Gauss), następnie wspólne E3/DG-01 i S3/R3. Brak formalnego PASS, odbioru technicznego i aktywacji; DG01–05 i DG4/TD4/TG3 bez zmian.

@@ -14,6 +14,13 @@ krzywej, odległość punktów, pole podrozmaitości i objętość.
 Na końcu połączymy te pojęcia z miarą Hausdorffa
 i twierdzeniem Gaussa o dywergencji.
 
+W całym rozdziale, o ile nie zaznaczono inaczej, rozważamy
+gładkie rzeczywiste rozmaitości Hausdorffa o przeliczalnej bazie,
+wymiaru $n\geq0$, dopuszczając brzeg. Symbol $\R^n$ wyposażamy
+w standardowy iloczyn skalarny i normę euklidesową $|\cdot|$.
+W zapisie tensorowym sumujemy po powtarzających się indeksach
+w ich zakresie współrzędnościowym.
+
 \section{Metryka w przestrzeniach stycznych}
 \label{sec:metryka-definicja}
 
@@ -21,15 +28,19 @@ i twierdzeniem Gaussa o dywergencji.
 \index{metryka riemannowska@Metryka riemannowska}
 \label{def:metryka-riemannowska}
 Na gładkiej rozmaitości $M^n$ \emph{metryka riemannowska}
-$g$ jest gładkim polem symetrycznych tensorów typu $(0,2)$
-takim, że dla każdego $p\in M$ i $v\in T_pM\setminus\{0\}$
-zachodzi $g_p(v,v)>0$. Piszemy
+$g$ jest gładkim przekrojem wiązki $T^*M\otimes T^*M$,
+takim że dla każdego $p\in M$ forma dwuliniowa
+$g_p:T_pM\times T_pM\to\R$ jest symetryczna i dodatnio
+określona, tj. $g_p(v,v)>0$ dla każdego $v\ne0$.
+Parę $(M,g)$ nazywamy rozmaitością riemannowską.
+Dla $v,w\in T_pM$ piszemy
 \[
  \langle v,w\rangle_{g,p}:=g_p(v,w),
  \qquad |v|_g:=\sqrt{g_p(v,v)}.
 \]
-Dla niezerowych $v,w$ kąt $\alpha$ wyznacza
-$\cos\alpha=g_p(v,w)/(|v|_g|w|_g)$.
+Dla niezerowych $v,w\in T_pM$ kąt $\alpha\in[0,\pi]$ wyznacza
+$\cos\alpha=g_p(v,w)/(|v|_g|w|_g)$; argument funkcji
+$\arccos$ należy do $[-1,1]$ z nierówności Cauchy'ego--Schwarza.
 \end{definicja}
 
 Intuicja: $g_p$ jest linijką i kątomierzem przyłożonym
@@ -40,7 +51,9 @@ wzdłuż krzywej. Współrzędne mogą deformować rysunek:
 okrąg jednostkowych wektorów $g_p(v,v)=1$ bywa na kartce
 elipsą. To zmiana opisu, nie zmiana pomiaru geometrycznego.
 
-W mapie $x=(x^1,\ldots,x^n)$ zapisujemy
+W mapie $x=(x^1,\ldots,x^n):U\to x(U)$, gdzie $U\subset M$ jest
+otwarte, a $x(U)$ jest otwarte w modelu lokalnym (w przestrzeni
+$\R^n$ albo półprzestrzeni), zapisujemy
 \begin{equation}\label{eq:metryka-macierz}
  g=\sum_{i,j=1}^n g_{ij}(x)\,\dd x^i\otimes\dd x^j,
  \qquad g_{ij}=g\!\left(\frac{\partial}{\partial x^i},
@@ -49,37 +62,66 @@ W mapie $x=(x^1,\ldots,x^n)$ zapisujemy
 Macierz $G=(g_{ij})$ jest symetryczna i dodatnio określona.
 Zapis $g=g_{ij}\dd x^i\dd x^j$ jest skrótem
 dla \eqref{eq:metryka-macierz}: nie chodzi tu o iloczyn
-zewnętrzny form.
+zewnętrzny form. W szczególności $(\dd x^i)^2=\dd x^i\otimes\dd x^i$.
 
 W języku Definicji~\ref{def:ramka-lokalna} metryka $g$
 pozwala mówić o \emph{ramce ortonormalnej} $(E_1,\ldots,E_n)$:
 warunkiem jest $g(E_i,E_j)=\delta_{ij}$ w każdym punkcie
-jej dziedziny. Nie musi to być ramka współrzędnościowa.
-Na przykład dla $g=\dd x^2+4\dd y^2$ pola
+jej otwartej dziedziny. Nie musi to być ramka współrzędnościowa.
+Na przykład na $\R^2$ ze współrzędnymi $(x,y)$ i metryką
+$g=(\dd x)^2+4(\dd y)^2$ pola
 $E_1=\partial_x$, $E_2=\frac12\partial_y$ tworzą taką ramkę,
 bo $g(E_1,E_1)=1$, $g(E_2,E_2)=4/4=1$
 i $g(E_1,E_2)=0$.
+
+\begin{definicja}[Metryka pseudoriemannowska i lorentzowska]
+\index{metryka lorentzowska@Metryka lorentzowska}
+\label{def:metryka-lorentzowska}
+Metryka pseudoriemannowska na $M$ jest gładkim
+przekrojem $T^*M\otimes T^*M$, którego każda forma
+$g_p$ jest symetryczna i \emph{niezdegenerowana}, czyli
+$g_p(v,w)=0$ dla wszystkich $w\in T_pM$ pociąga $v=0$.
+Nie wymagamy dodatniej określoności. W bazie $T_pM$
+niezdegenerowanie oznacza $\det G(p)\ne0$.
+W czterech wymiarach metryka o jednym kierunku ujemnym
+i trzech dodatnich (tj. w odpowiedniej bazie jej macierz
+jest $\operatorname{diag}(-1,1,1,1)$) ma sygnaturę
+$(-,+,+,+)$ i nazywa się \emph{lorentzowską}.
+W tej konwencji znaków niezerowy wektor $v\in T_pM$ jest
+czasopodobny, gdy $g_p(v,v)<0$, światłopodobny, gdy
+$g_p(v,v)=0$, a przestrzennopodobny, gdy $g_p(v,v)>0$.
+\end{definicja}
+
+Tu słowo „metryka” oznacza tensor, a nie funkcję
+odległości na parach punktów. Wzory na riemannowską długość
+i odległość podane dalej nie stosują się do całej rozmaitości
+lorentzowskiej: dla wektora czasopodobnego
+$\sqrt{g_p(v,v)}$ nie jest liczbą rzeczywistą, a dla
+niezerowego wektora światłopodobnego wynosi zero.
 
 \begin{definicja}[Izomorfizmy muzyczne: \texorpdfstring{$\flat$}{flat} i
 \texorpdfstring{$\sharp$}{sharp}]
 \index{izomorfizmy muzyczne@Izomorfizmy muzyczne}
 \label{def:izomorfizmy-muzyczne}
-Niech $g$ będzie metryką riemannowską na $M$.
-Jej niezdegenerowanie pozwala w każdym punkcie utożsamić
-wektory styczne z kowektorami, definiując
+Niech $g$ będzie metryką riemannowską lub
+pseudoriemannowską na $M$. Jej niezdegenerowanie pozwala
+w każdym punkcie $p$ utożsamić wektory z $T_pM$ z kowektorami
+z $T_p^*M$, definiując
 \begin{equation}\label{eq:muzyczne-flat-sharp}
  \flat_g\colon TM\longrightarrow T^*M,\qquad
  v\longmapsto v^\flat:=g(v,\cdot),\qquad
  \sharp_g:=\flat_g^{-1}\colon T^*M\longrightarrow TM,
  \quad \alpha\longmapsto\alpha^\sharp.
 \end{equation}
-Wektor $\alpha^\sharp$ jest więc jednoznacznie określony
-warunkiem $g(\alpha^\sharp,w)=\alpha(w)$ dla każdego $w$.
+Dla $\alpha\in T_p^*M$ wektor $\alpha^\sharp\in T_pM$
+jest jednoznacznie określony warunkiem
+$g_p(\alpha^\sharp,w)=\alpha(w)$ dla każdego $w\in T_pM$.
 Nazwy \emph{obniżanie} i \emph{podnoszenie indeksu}
 odnoszą się do współrzędnych tych odwzorowań.
-Jeżeli $g=g_{ij}\dd x^i\dd x^j$ oraz
-$(g^{ij})=(g_{ij})^{-1}$, to dla
-$X=X^i\partial_i$ i $\alpha=\alpha_i\dd x^i$ mamy
+Jeżeli w mapie $g=g_{ij}\dd x^i\dd x^j$ oraz
+$(g^{ij})=(g_{ij})^{-1}$, gdzie $\partial_i=\partial/\partial x^i$,
+to dla pola wektorowego $X=X^i\partial_i$ i $1$-formy
+$\alpha=\alpha_i\dd x^i$ mamy
 \begin{equation}\label{eq:muzyczne-wspolrzedne}
  X^\flat=g_{ij}X^j\dd x^i,\qquad
  \alpha^\sharp=g^{ij}\alpha_j\partial_i,
@@ -93,10 +135,13 @@ Jeżeli $Y=\alpha^\sharp$, to warunek
 $g(Y,\partial_i)=\alpha_i$ daje układ $g_{ij}Y^j=\alpha_i$.
 Mnożąc go przez $g^{ki}$ i używając
 $g^{ki}g_{ij}=\delta^k_j$, otrzymujemy $Y^k=g^{ki}\alpha_i$.
-Ta sama tożsamość macierzy odwrotnych dowodzi dwóch
+Ta sama identyczność macierzy odwrotnych dowodzi dwóch
 ostatnich równości w \eqref{eq:muzyczne-wspolrzedne}.
-Tak samo podnosimy i obniżamy wybrane indeksy tensorów.
-Dla tensora $S=S_{ij}\dd x^i\otimes\dd x^j$ otrzymujemy
+Tak samo podnosimy i obniżamy wybrane indeksy tensorów,
+stosując $\sharp_g$ lub $\flat_g$ do odpowiedniego czynnika
+tensorowego, a identyczność do pozostałych.
+Dla tensora typu $(0,2)$, $S=S_{ij}\dd x^i\otimes\dd x^j$,
+otrzymujemy
 $(S^{\sharp_1})^i{}_j=g^{ik}S_{kj}$ i
 $(S^{\sharp_1\sharp_2})^{ij}=g^{ik}g^{j\ell}S_{k\ell}$;
 należy wskazać, który indeks podnosimy.
@@ -128,14 +173,16 @@ a jej odwrotność wynosi $G^{-1}=\operatorname{diag}(1,1/4)$.
 Widać, że $X^\flat$ nie jest jedynie zmianą sposobu
 zapisania tych samych współczynników: zależy od metryki.
 
-Dla metryki Minkowskiego
-$g_M=-c^2\dd t^2+\dd x^2+\dd y^2+\dd z^2$ mamy natomiast
+Na $\R^4$ ze współrzędnymi $(t,x,y,z)$ i stałą $c>0$
+dla metryki Minkowskiego
+$g_M=-c^2(\dd t)^2+(\dd x)^2+(\dd y)^2+(\dd z)^2$
+mamy natomiast
 $(\partial_t)^\flat=-c^2\dd t$ oraz
 $(\dd t)^\sharp=-c^{-2}\partial_t$.
 Znak minus wynika z sygnatury lorentzowskiej.
 W szczególności, jeżeli $U=\partial_t$ i $c=1$,
-to $U^\flat=-\dd t$; tego zapisu użyjemy
-później w tensorze energii i pędu płynu doskonałego.
+to $U^\flat=-\dd t$; zapis ten przyda się w modelach
+czasoprzestrzeni (DG-19).
 \end{przyklad}
 
 \begin{figure}[H]
@@ -179,8 +226,12 @@ tworzą okrąg. Oba zaznaczone wektory mają długość $1$.}
 
 \begin{stwierdzenie}[Zmiana współrzędnych]
 \label{prop:metryka-zmiana}
-Jeżeli $x=x(y)$ na przecięciu dwóch map i
-$J=(\partial x^i/\partial y^a)$, to
+Niech $g$ będzie metryką na $M^n$, a $x,y$ dwiema mapami
+o niepustym przecięciu dziedzin. Piszemy $x=x(y)$
+dla przejścia między współrzędnymi i
+$J=(\partial x^i/\partial y^a)$ dla jego odwracalnej
+macierzy różniczki. Jeśli $G_x,G_y$ są macierzami
+tej samej metryki w odpowiadających bazach, to
 \[
  G_y=J^{\mathsf T}G_xJ,\qquad
  \det G_y=(\det J)^2\det G_x.
@@ -211,7 +262,7 @@ metryki z przestrzeni docelowej na dziedzinę oraz
 dyfeomorfizm. Nazwy angielskie to odpowiednio
 \emph{pullback} i \emph{pushforward}.
 
-\begin{definicja}[Pullback i pushforward metryki]
+\begin{definicja}[Cofnięcie i przeniesienie metryki]
 \index{pullback i pushforward metryki@Pullback i pushforward metryki}
 \label{def:metryka-pullback-pushforward}
 Niech $f:M\to N$ będzie gładkim odwzorowaniem, a $h$
@@ -222,11 +273,17 @@ $f^*h$ na $M$ jest określony przez
  =h_{f(p)}(\dd f_pv,\dd f_pw),
  \qquad v,w\in T_pM.
 \end{equation}
-Jeśli $f$ jest immersją, $f^*h$ jest metryką
+W każdej mapie współczynniki $f^*h$ są gładkie,
+ponieważ są sumami iloczynów współczynników $h\circ f$
+i różniczek składowych $f$. Symetria wynika z symetrii $h$.
+Jeśli $f$ jest immersją, tj. $\dd f_p$ jest iniekcją
+dla każdego $p$, to dla $v\ne0$ mamy $\dd f_pv\ne0$,
+a więc $(f^*h)_p(v,v)>0$. Wtedy $f^*h$ jest metryką
 riemannowską, zwaną metryką indukowaną.
 
 Jeżeli $f$ jest dyfeomorfizmem i $g$ jest metryką
-na $M$, definiujemy \emph{przeniesioną metrykę}
+riemannowską na $M$, to dla $q\in N$ i $u,w\in T_qN$
+definiujemy \emph{przeniesioną metrykę}
 na $N$ wzorem
 \begin{equation}\label{eq:metryka-pushforward}
  (f_*g)_q(u,w)
@@ -251,7 +308,10 @@ dyfeomorfizm to gwarantuje.
 
 \begin{stwierdzenie}[Co daje dyfeomorfizm?]
 \label{prop:metryka-dyfeo-izometria}
-Niech $f:M\to N$ będzie dyfeomorfizmem.
+Niech $(M,g)$ i $(N,h)$ będą rozmaitościami riemannowskimi,
+a $f:M\to N$ dyfeomorfizmem. Izometrią riemannowską nazywamy
+taki dyfeomorfizm, którego każda różniczka
+$\dd f_p:T_pM\to T_{f(p)}N$ zachowuje iloczyn skalarny.
 Wtedy $f^*h$ i $f_*g$ są metrykami riemannowskimi,
 a operacje są wzajemnie odwrotne:
 \[
@@ -275,10 +335,14 @@ $\dd(f^{-1})_{f(p)}\circ\dd f_p=\mathrm{Id}$ daje
  =g_p(v,w).
 \]
 Po zamianie $f$ z $f^{-1}$ otrzymujemy drugą
-tożsamość. Warunek $f^*h=g$ mówi dokładnie, że
-$\dd f_p$ zachowuje iloczyn skalarny wszystkich
-wektorów stycznych; jest to definicja izometrii.
-Dla każdej odcinkami gładkiej krzywej $\gamma:[a,b]\to M$
+identyczność. Warunek $f^*h=g$ mówi dokładnie, że
+$\dd f_p$ zachowuje iloczyn skalarny wektorów stycznych
+w tym samym włóknie, a zatem również ich normy i kąty
+między wektorami niezerowymi. Z obu identyczności wynika
+równoważność $f^*h=g$ oraz $f_*g=h$.
+Dla każdej ciągłej, odcinkami $C^1$ krzywej
+$\gamma:[a,b]\to M$ (długość i odległość definiujemy
+w Definicji~\ref{def:dlugosc-energia})
 reguła łańcuchowa daje
 \[
  L_h(f\circ\gamma)
@@ -296,29 +360,60 @@ zapowiedzią pojęć z dwóch następnych rozdziałów.
 Poniższy akapit można przeczytać po poznaniu koneksji
 Leviego-Civity i definicji krzywizny; pozostała część
 obecnego rozdziału nie korzysta z tych dwóch własności.
-Sprawdźmy je, używając wskazanych tam definicji. Dla pól na $M$ połóżmy
+Sprawdźmy je, korzystając z definicji z dalszych rozdziałów.
+Niech $\nabla^g,\nabla^h$ będą koneksjami Leviego-Civity
+odpowiednio dla $g,h$. Dla gładkich pól wektorowych $X,Y$
+na $M$ połóżmy
 \[
  \widetilde\nabla_XY
- :=(f^{-1})_*\bigl(\nabla^h_{f_*X}(f_*Y)\bigr).
+ :=(f^{-1})_*\bigl(\nabla^h_{f_*X}(f_*Y)\bigr),
+ \qquad (f_*X)_{f(p)}=\dd f_pX_p.
 \]
-Ponieważ $f_*[X,Y]=[f_*X,f_*Y]$, torsja tej
-koneksji jest zerowa. Zgodność $\nabla^h$ z $h$
+To koneksja: przeniesienie pól przez dyfeomorfizm jest
+$\R$-liniowe i spełnia $f_*(aX)=(a\circ f^{-1})f_*X$
+dla funkcji gładkiej $a$ na $M$; regułę iloczynu w drugim
+argumencie przenosimy, używając
+$(f_*X)(a\circ f^{-1})=(Xa)\circ f^{-1}$.
+Ponieważ $f_*[X,Y]=[f_*X,f_*Y]$, mamy
+$f_*(\widetilde\nabla_XY-\widetilde\nabla_YX-[X,Y])=0$,
+a odwracalność przeniesienia pól daje zerowanie torsji. Zgodność $\nabla^h$ z $h$
 oraz $g(Y,Z)=h(f_*Y,f_*Z)\circ f$ daje
 \[
  Xg(Y,Z)=g(\widetilde\nabla_XY,Z)
              +g(Y,\widetilde\nabla_XZ).
 \]
 Z jednoznaczności w Twierdzeniu~\ref{thm:levi-civita}
-wynika $\widetilde\nabla=\nabla^g$. Stąd
-$f_*(\nabla^g_{\dot\gamma}\dot\gamma)
-=\nabla^h_{(f\circ\gamma)'}(f\circ\gamma)'$,
-więc obrazy geodezyjnych są geodezyjnymi.
-Podstawienie tej równości do definicji~\eqref{eq:riemann-def}
-pokazuje, że $\dd f_p$ przenosi też operator krzywizny.
+wynika $\widetilde\nabla=\nabla^g$. Stąd dla krzywej klasy $C^2$, korzystając z pochodnej
+kowariantnej wzdłuż krzywej (lokalnie przez rozwinięcie
+w ramce), otrzymujemy
+\[
+ \dd f_{\gamma(t)}\frac{D^g\dot\gamma}{\dd t}(t)
+ =\frac{D^h(f\circ\gamma)'}{\dd t}(t).
+\]
+Istotnie, jeśli $\dot\gamma=\sum_i a_i E_i\circ\gamma$
+w lokalnej ramce, to obie strony mają w przeniesionej
+ramce $f_*E_i$ składniki z pochodnymi $a_i'$
+oraz z przeniesioną koneksją; te ostatnie są równe
+na mocy $f_*(\nabla^g_XY)=\nabla^h_{f_*X}(f_*Y)$.
+Równanie geodezyjnej $D^g\dot\gamma/\dd t=0$ przechodzi
+zatem w równanie geodezyjnej na $N$.
+Dla gładkich pól $X,Y,Z$ stosujemy tę ostatnią
+identyczność do każdego składnika definicji~\eqref{eq:riemann-def}
+i wykorzystujemy naturalność nawiasu:
+\[
+ f_*(R^g(X,Y)Z)=R^h(f_*X,f_*Y)f_*Z.
+\]
+W punkcie $p$ daje to przeniesienie operatora krzywizny
+przez $\dd f_p$. Po sparowaniu z czwartym wektorem
+przez metrykę, która jest zachowana, otrzymujemy
+również zachowanie tensora krzywizny o wszystkich
+indeksach opuszczonych.
 \end{proof}
 
-W mapach, jeśli $J_f$ jest macierzą różniczki $f$,
-to~\eqref{eq:metryka-pullback} przyjmuje postać
+W mapach po obu stronach $f$, zapisując jego reprezentację
+współrzędnościową nadal jako $f$, niech $J_f$ oznacza macierz
+różniczki, a $H$ macierz metryki $h$ w mapie docelowej.
+Wtedy~\eqref{eq:metryka-pullback} przyjmuje postać
 \[
  G_{f^*h}(x)=J_f(x)^{\mathsf T}H(f(x))J_f(x).
 \]
@@ -382,9 +477,9 @@ do $U_{\alpha(j)}$, to nie należy też do domkniętego
 zbioru $\supp\rho_j$, więc w pewnym jego otoczeniu
 przedłużony tensor jest identycznie zerowy.
 Suma jest lokalnie skończona, zatem gładka.
-Jeżeli $v\ne0$ w punkcie $p$, to dla wszystkich $j$
-składniki $\rho_j(p)(g_{\alpha(j)})_p(v,v)$ są
-nieujemne, a przynajmniej jeden jest dodatni:
+Jeżeli $v\in T_pM\setminus\{0\}$, to wartości wszystkich
+przedłużonych tensorów $(\rho_jg_{\alpha(j)})_p(v,v)$ są
+nieujemne (poza mapą są zerowe), a przynajmniej jedna jest dodatnia:
 $\sum_j\rho_j(p)=1$, więc istnieje $j$ z
 $\rho_j(p)>0$. Stąd $g_p(v,v)>0$.
 Ta sama konstrukcja działa w mapach przybrzegowych.
@@ -394,40 +489,21 @@ Twierdzenie zapewnia \emph{istnienie}, nie wskazuje
 jednego wyróżnionego wyboru. Na przykład na $\R^n$, $n\geq1$,
 metryki $\sum_i(\dd x^i)^2$ i
 $e^{2f(x)}\sum_i(\dd x^i)^2$ są różne dla
-niezerowej funkcji gładkiej $f$. Druga mnoży
-długości wektorów w $x$ przez $e^{f(x)}$,
-a objętości $n$-wymiarowe przez $e^{nf(x)}$.
+funkcji gładkiej $f:\R^n\to\R$ niebędącej identycznie zerem.
+Druga mnoży długości wektorów w $x$ przez $e^{f(x)}$,
+a objętości $n$-wymiarowych równoległościanów stycznych
+w $x$ przez $e^{nf(x)}$ (wyznacznik macierzy metryki
+zmienia się z $1$ na $e^{2nf(x)}$).
 
-
-
-\subsection*{Metryki pseudoriemannowskie}
-
-\begin{definicja}[Metryka lorentzowska]
-\index{metryka lorentzowska@Metryka lorentzowska}
-\label{def:metryka-lorentzowska}
-Metryka pseudoriemannowska jest gładkim,
-symetrycznym, \emph{niezdegenerowanym} tensorem
-typu $(0,2)$; dopuszczamy ujemne wartości $g(v,v)$.
-W czterech wymiarach metryka o jednym kierunku
-ujemnym i trzech dodatnich ma sygnaturę $(-,+,+,+)$
-i nazywa się \emph{lorentzowską}.
-\end{definicja}
-
-Tu słowo „metryka” oznacza tensor, a nie funkcję
-odległości na parach punktów. Dla wektora
-czasopodobnego $v$ może być $g(v,v)<0$, a dla
-niezerowego wektora światłopodobnego $g(v,v)=0$.
-Wzory na riemannowską długość i odległość
-podane dalej nie stosują się do całej
-takiej czasoprzestrzeni.
 
 
 \section{Geometrie modelowe}
 \label{sec:metryki-modelowe}
 
 \begin{przyklad}[Przestrzeń euklidesowa]
-Na $\R^n$ bierzemy $g_{\mathrm E}=\sum_i(\dd x^i)^2$.
-Wtedy $G=I_n$ i $|v|_g=\sqrt{\sum_i(v^i)^2}$.
+Na $\R^n$, $n\geq1$, bierzemy $g_{\mathrm E}=\sum_{i=1}^n(\dd x^i)^2$.
+Wtedy $G=I_n$ i dla $v=\sum_i v^i\partial_i\in T_p\R^n$
+mamy $|v|_{g_{\mathrm E}}=\sqrt{\sum_i(v^i)^2}$.
 To punkt odniesienia dla kolejnych modeli.
 \end{przyklad}
 
@@ -435,7 +511,9 @@ To punkt odniesienia dla kolejnych modeli.
 \label{prz:metryka-sfery}
 Dla $R>0$ sfera $S_R^2=\{x\in\R^3:|x|=R\}$ otrzymuje
 metrykę przez ograniczenie euklidesowego iloczynu
-skalarnego do $T_pS_R^2$. Parametryzacja
+skalarnego do $T_pS_R^2$ dla $p\in S_R^2$. Na dziedzinie
+$(0,\pi)\times(0,2\pi)$ odwzorowanie $F$ parametryzuje
+sferę bez biegunów i jednego południka:
 \[
  F(\theta,\phi)
  =R(\sin\theta\cos\phi,\sin\theta\sin\phi,\cos\theta)
@@ -461,13 +539,25 @@ Zanik $\sin\theta$ na biegunie nie oznacza
 degeneracji metryki; współrzędna $\phi$ nie jest
 tam poprawną współrzędną lokalną.
 
-Dla $S_R^n$ współrzędne stereograficzne $u\in\R^n$
+Dla $S_R^n=\{(z,\xi)\in\R^n\times\R:|z|^2+\xi^2=R^2\}$,
+$n\geq1$, współrzędne stereograficzne $u\in\R^n$
 z mapą odwrotną
 \[
+ s:\R^n\to S_R^n\setminus\{(0,R)\},\qquad
  s(u)=\left(\frac{2R^2u}{R^2+|u|^2},
             R\frac{|u|^2-R^2}{R^2+|u|^2}\right)
 \]
-dają
+dają poniższy wzór. Istotnie, suma kwadratów składowych
+$s(u)$ wynosi
+$R^2(4R^2|u|^2+(|u|^2-R^2)^2)/(R^2+|u|^2)^2=R^2$,
+a ostatnia współrzędna jest mniejsza niż $R$.
+Odwzorowanie $(z,\xi)\mapsto Rz/(R-\xi)$ jest gładką
+odwrotnością: z równania sfery mamy
+$|Rz/(R-\xi)|^2=R^2(R+\xi)/(R-\xi)$, co po podstawieniu
+daje $(z,\xi)$; w drugą stronę wstawienie wzoru na
+$s(u)$ do $Rz/(R-\xi)$ daje
+$R(2R^2u/(R^2+|u|^2))/(2R^3/(R^2+|u|^2))=u$.
+W tych współrzędnych metryka ma postać
 \begin{equation}\label{eq:metryka-stereograficzna}
  s^*g_{S_R^n}
  =\left(\frac{2R^2}{R^2+|u|^2}\right)^2
@@ -496,7 +586,8 @@ odtwarza iloczyny mieszane i daje
 \begin{przyklad}[Trzy modele przestrzeni hiperbolicznej]
 \label{prz:trzy-modele-hiperboliczne}
 Niech $n\geq2$. W \emph{modelu półprzestrzeni}
-punkty mają współrzędne $(x,y)\in\R^{n-1}\times(0,\infty)$,
+$\mathbb H^n=\R^{n-1}\times(0,\infty)$ punkty mają
+współrzędne $(x,y)$, gdzie $x=(x^1,\ldots,x^{n-1})$,
 a metryka jest
 \begin{equation}\label{eq:hip-polprzestrzen}
  g_{\mathbb H}=\frac{|\,\dd x\,|^2+\dd y^2}{y^2}.
@@ -504,7 +595,7 @@ a metryka jest
 Przy małej wysokości $y$ ten sam ruch euklidesowy
 staje się długi hiperbolicznie.
 
-W \emph{modelu kuli Poincarégo} $B^n=\{|u|<1\}$,
+W \emph{modelu kuli Poincarégo} $B^n=\{u\in\R^n:|u|<1\}$,
 \begin{equation}\label{eq:hip-kula}
  g_B=\frac{4\sum_i(\dd u^i)^2}{(1-|u|^2)^2}.
 \end{equation}
@@ -514,11 +605,13 @@ Brzeg kuli nie należy do przestrzeni. Wreszcie
  \mathcal H^n=\{(t,z)\in\R\times\R^n:
                     t^2-|z|^2=1,\ t>0\}
 \]
-z ograniczeniem formy $-\dd t^2+\sum_i(\dd z^i)^2$
-do wektorów stycznych. Choć forma w otoczeniu
-ma znak minus, jej ograniczenie do $T\mathcal H^n$
-jest dodatnio określone. Jeśli $(a,w)$ jest styczny,
-to $ta=z\cdot w$ i
+z ograniczeniem formy $-(\dd t)^2+\sum_{i=1}^n(\dd z^i)^2$
+do wektorów stycznych. Jest to gładki wykres funkcji
+$t=\sqrt{1+|z|^2}$ nad $\R^n$. Jeżeli
+$(a,w)\in T_{(t,z)}\mathcal H^n\subset\R\times\R^n$,
+to różniczkowanie równania daje $ta=z\cdot w$.
+Ponieważ $t>0$, niezerowość $(a,w)$ wymusza $w\ne0$.
+Z nierówności Cauchy'ego--Schwarza wynika
 \[
  |w|^2-a^2
  =|w|^2-\frac{(z\cdot w)^2}{t^2}
@@ -555,7 +648,12 @@ Odwzorowanie
  P(u)=\left(\frac{1+|u|^2}{1-|u|^2},
             \frac{2u}{1-|u|^2}\right)
 \]
-ma odwrotność $u=z/(t+1)$.
+przyjmuje wartości w $\mathcal H^n$, gdyż
+$t>0$ oraz $t^2-|z|^2=((1+|u|^2)^2-4|u|^2)/(1-|u|^2)^2=1$.
+Odwrotnością jest $(t,z)\mapsto z/(t+1)$: dla punktu
+hiperboloidy $|z/(t+1)|^2=(t-1)/(t+1)<1$, a podstawienie
+daje $t$ oraz $z$; ponadto po podstawieniu $P(u)$ do
+$z/(t+1)$ otrzymujemy $u$. Oba odwzorowania są gładkie.
 Dla $q=1-|u|^2$ różniczkujemy:
 \[
  \dd t=\frac{4(u\cdot\dd u)}{q^2},
@@ -571,8 +669,9 @@ $4|\,\dd u\,|^2/q^2$, czyli $P^*g_{\mathcal H}=g_B$.
 
 Kula przechodzi na półprzestrzeń przez
 \[
+ F:B^n\to\mathbb H^n,\qquad
  F(u)=\left(\frac{2v}{D},\frac{1-|u|^2}{D}\right),
- \quad u=(v,s),\quad D=|v|^2+(s-1)^2.
+ \quad u=(v,s)\in\R^{n-1}\times\R,\quad D=|v|^2+(s-1)^2.
 \]
 Jest to dyfeomorfizm: dla $(x,y)$ z $y>0$
 odwrotność ma postać
@@ -584,10 +683,17 @@ odwrotność ma postać
 \]
 Mianownik $D$ nie znika w kuli, gdyż punkt $(0,1)$
 leży na jej brzegu. Odwrotność przyjmuje wartości w kuli,
-bo $1-|F^{-1}(x,y)|^2=4y/E>0$; podstawienie w obu
-kierunkach daje odwzorowania tożsamościowe.
+bo $1-|F^{-1}(x,y)|^2=4y/E>0$.
+Dla $(x,y)=F(u)$ mamy $y+1=2(1-s)/D$ i $E=4/D$,
+skąd $2x/E=v$ oraz
+$(|x|^2+y^2-1)/E=1-2(y+1)/E=s$.
+Odwrotnie dla $u=F^{-1}(x,y)$ mamy
+$v=2x/E$, $s-1=-2(y+1)/E$, zatem $D=4/E$
+i $1-|u|^2=4y/E$; stąd $F(u)=(x,y)$.
+Oba wzory są gładkie na swoich dziedzinach.
 Aby sprawdzić metrykę bez długiego rozwijania,
-połóżmy $w=u-e_n$. Wówczas
+połóżmy $w=u-e_n=(w',w_n)$, gdzie $e_n$ jest ostatnim
+wektorem standardowej bazy $\R^n$. Wówczas
 $F(u)=(2w'/|w|^2,-1-2w_n/|w|^2)$.
 Widać więc przesunięcia, inwersję
 $w\mapsto w/|w|^2$, jednokładność o skali $2$
@@ -605,8 +711,10 @@ $y=(1-|u|^2)/D$, więc
  =\frac{4|h|^2/D^2}{(1-|u|^2)^2/D^2}
  =g_B(h,h).
 \]
-Oba odwzorowania zachowują więc długości
-wektorów i krzywych. Sfera i przestrzeń
+W obu rachunkach równość kwadratów norm dla wszystkich
+wektorów daje równość form dwuliniowych przez polaryzację.
+Dyfeomorfizmy $P$ i $F$ są zatem izometriami riemannowskimi
+i zachowują długości wektorów i krzywych. Sfera i przestrzeń
 hiperboliczna są zakrzywione inaczej;
 formalny opis ich krzywizny odłożymy do
 rozdziału o tensorze krzywizny.
@@ -667,10 +775,23 @@ rozdziału o tensorze krzywizny.
 \label{prz:thur-dop-metryki-nil-sol}
 \index{geometria Nil!metryka}
 \index{geometria Sol!metryka}
-W rozdziale o geometryzacji przedstawimy dwie jednorodne metryki
-trójwymiarowe, które nie mają stałej krzywizny sekcyjnej:
+Na $\R^3$ ze współrzędnymi $(x,y,z)$ (Nil) i
+na $\R^3$ ze współrzędnymi $(x,y,t)$ (Sol)
+rozważmy odpowiednio metryki
 $g_N=(\dd x)^2+(\dd y)^2+(\dd z-x\,\dd y)^2$ oraz
 $g_S=e^{-2t}(\dd x)^2+e^{2t}(\dd y)^2+(\dd t)^2$.
+Są to metryki jednorodne, tzn. dla dowolnych dwóch punktów
+istnieje izometria przenosząca pierwszy w drugi.
+W Nil odwzorowania $(x,y,z)\mapsto (x+a,y+b,z+c+ay)$
+($a,b,c\in\R$) są dyfeomorfizmami i zachowują każdą z form
+$\dd x,\dd y,\dd z-x\,\dd y$ (w trzeciej formie składniki
+$a\,\dd y$ się znoszą).
+W Sol odwzorowania $(x,y,t)\mapsto(e^s x+a,e^{-s}y+b,t+s)$
+($a,b,s\in\R$) zachowują formy $e^{-t}\dd x,e^t\dd y,\dd t$.
+W obu przypadkach obraz początku jest dowolnym punktem,
+a więc działanie izometrii jest przechodnie.
+Niejednakowe krzywizny sekcyjne tych metryk obliczymy
+w Rozdziale~\ref{ch:krzywizna}.
 Obie są dodatnio określone: w pierwszej trzy formy podnoszone
 do kwadratu tworzą bazę kowektorów, a w drugiej wszystkie
 współczynniki diagonalne są dodatnie. Zbadamy teraz ich macierze
@@ -683,7 +804,8 @@ Dla $g_N$ macierz w mapie $(x,y,z)$ ma postać
 G_N=\begin{pmatrix}1&0&0\\0&1+x^2&-x\\0&-x&1\end{pmatrix},
 \qquad \det G_N=1.
 \]
-Zatem riemannowska forma objętości przy orientacji $(x,y,z)$ to
+Zatem riemannowska forma objętości przy standardowej
+orientacji współrzędnych $(x,y,z)$ to
 $\dd x\wedge\dd y\wedge\dd z$, mimo że współczynniki metryki
 zależą od $x$. W modelu Sol macierz jest diagonalna,
 $G_S=\operatorname{diag}(e^{-2t},e^{2t},1)$,
@@ -717,9 +839,11 @@ względem płaszczyzny $c=0$ zależy od $x$
 (Rysunek~\ref{fig:metryka-nil-plaszczyzny}).
 Warunek poziomości krzywej $(x(t),y(t),z(t))$
 jest równoważny równaniu $z'(t)=x(t)y'(t)$.
-Dla dowolnej krzywej klasy $C^1$ na płaszczyźnie
-$(x(t),y(t))$ i zadanej wysokości początkowej $z_0$
-istnieje więc dokładnie jedno podniesienie poziome:
+Dla dowolnej krzywej klasy $C^1$, $(x,y):I\to\R^2$
+na przedziale $I\subset\R$, ustalonego $t_0\in I$
+i zadanej wysokości początkowej $z_0\in\R$
+istnieje więc dokładnie jedno podniesienie poziome
+$(x,y,z):I\to\R^3$ o $z(t_0)=z_0$:
 \[
  z(t)=z_0+\int_{t_0}^t x(s)y'(s)\,\mathrm ds .
 \]
@@ -727,15 +851,26 @@ Istnienie wynika z podstawowego twierdzenia rachunku
 całkowego, a jednoznaczność z tego, że różnica dwóch
 rozwiązań ma pochodną zero i wartość początkową zero.
 Dla zamkniętej krzywej $\gamma$ w płaszczyźnie przyrost wysokości
-jest równy $\oint_{\gamma} x\,\mathrm dy$; dla dodatnio
-zorientowanej prostej krzywej zamkniętej jest to pole
-obszaru ograniczonego przez krzywą, na mocy twierdzenia Greena.
+jest równy $\oint_{\gamma}x\,\mathrm dy$. Jeżeli $\gamma$
+obiega jednokrotnie w dodatniej orientacji gładki brzeg
+ograniczonego obszaru $D$ o gładkim domknięciu, to
+\atlasref{AM2-40::ma2:thm:green-circulation}{twierdzenie Greena}
+z $P=0$, $Q=x$ daje $\oint_{\gamma}x\,\mathrm dy=\lambda_2(D)$,
+czyli pole obszaru.
 Ponadto dla $\theta=\mathrm dz-x\,\mathrm dy$ mamy
 $\mathrm d\theta=-\mathrm dx\wedge\mathrm dy$ oraz
 $\theta\wedge\mathrm d\theta=-\mathrm dx\wedge\mathrm dy
 \wedge\mathrm dz\ne0$ w każdym punkcie. Jest to
-warunek kontaktowy: rozkład $\ker\theta$ nie jest
-całkowalny w sensie twierdzenia Frobeniusa.
+warunek kontaktowy dla $1$-formy na rozmaitości
+trójwymiarowej. Rozkład $\ker\theta$ nie jest całkowalny:
+jego przekroje $E_1,E_2$ mają nawias
+$[E_1,E_2]=[\partial_x,\partial_y+x\partial_z]=\partial_z=E_3$,
+który nie należy do $\ker\theta$, bo $\theta(E_3)=1$.
+Warunek inwolutywności konieczny w twierdzeniu Frobeniusa
+zatem nie zachodzi. Równoważnie, na lokalnej powierzchni
+całkowej cofnięcie $\theta$ byłoby zerowe, więc również
+cofnięcie $\dd\theta$ byłoby zerowe, wbrew
+$\dd\theta(E_1,E_2)=-1$.
 
 \begin{figure}[H]
 \centering
@@ -849,10 +984,16 @@ $d_{g_S}$ w rozmaitości.}
 \begin{definicja}[Długość i energia krzywej]
 \index{dlugosc i energia krzywej@Długość i energia krzywej}
 \label{def:dlugosc-energia}
-Niech $a<b$, a $\gamma:[a,b]\to(M,g)$ będzie ciągła
-i odcinkami klasy $C^1$ (na skończonym podziale przedziału).
-Wektor prędkości to $\dot\gamma(t)$, a jego długość,
-nazywana także szybkością, wynosi $|\dot\gamma(t)|_g$.
+Niech $(M,g)$ będzie rozmaitością riemannowską, $a,b\in\R$,
+$a<b$, a $\gamma:[a,b]\to M$ będzie ciągła
+i odcinkami klasy $C^1$, tzn. istnieje skończony podział
+$a=t_0<\cdots<t_m=b$, na którego domkniętych podprzedziałach
+ograniczenia $\gamma$ są klasy $C^1$ (na końcach pochodne jednostronne).
+Wewnątrz tych podprzedziałów wektor prędkości
+$\dot\gamma(t)\in T_{\gamma(t)}M$ ma długość, zwaną
+szybkością, $|\dot\gamma(t)|_g$. W punktach podziału
+można użyć obu jednostronnych wartości albo przypisać
+wartość dowolną; nie wpływa to na całki.
 Jej \emph{długość} i
 \emph{energia} to odpowiednio
 \begin{equation}\label{eq:dlugosc-energia}
@@ -861,16 +1002,21 @@ Jej \emph{długość} i
  E_g(\gamma)=\frac12\int_a^b
                   |\dot\gamma(t)|_g^2\,\dd t.
 \end{equation}
-Dla krzywych łączących $p$ z $q$ definiujemy
+Dla $p,q\in M$ i krzywych łączących $p$ z $q$ definiujemy
 \begin{equation}\label{eq:odleglosc-riemannowska}
  d_g(p,q)=\inf_{\gamma(a)=p,\ \gamma(b)=q}
                  L_g(\gamma).
 \end{equation}
-Infimum bierzemy po krzywych odcinkami $C^1$.
+Infimum bierzemy po wszystkich ciągłych krzywych odcinkami
+$C^1$ o wskazanych końcach, na ustalonym $[a,b]$.
+Zmiana przedziału przez rosnący dyfeomorfizm afiniczny
+nie zmienia długości (Stwierdzenie~\ref{prop:energia-dlugosc}),
+więc wynik nie zależy od wyboru $a,b$.
 Jeśli nie ma takiej krzywej, przyjmujemy $\inf\varnothing=+\infty$.
-Zatem dla rozmaitości niespójnej wzór daje metrykę
-skończoną osobno na każdej składowej; między różnymi
-składowymi ma wartość $+\infty$.
+Twierdzenie~\ref{thm:odleglosc-jest-metryka} pokaże, że
+otrzymujemy rozszerzoną metrykę $d_g:M\times M\to[0,+\infty]$:
+skończoną osobno na każdej składowej spójności;
+między różnymi składowymi ma wartość $+\infty$.
 \end{definicja}
 
 Metryka $g$ mierzy wektor prędkości w każdym
@@ -881,8 +1027,10 @@ możliwej długości. Infimum nie zakłada jeszcze,
 
 \begin{stwierdzenie}[Zmiana parametru i energia]
 \label{prop:energia-dlugosc}
-Jeśli $h:[c,d]\to[a,b]$ jest rosnącym dyfeomorfizmem
-klasy $C^1$, to
+Niech $\gamma:[a,b]\to M$ spełnia założenia
+Definicji~\ref{def:dlugosc-energia}. Jeśli $c<d$ i
+$h:[c,d]\to[a,b]$ jest rosnącym lub malejącym
+dyfeomorfizmem klasy $C^1$, to
 $L_g(\gamma\circ h)=L_g(\gamma)$.
 Ponadto
 \begin{equation}\label{eq:energia-cauchy}
@@ -894,8 +1042,12 @@ Dla regularnej krzywej klasy $C^1$, czyli takiej, że
 $\dot\gamma(t)\ne0$, istnieje przeparametryzowanie klasy
 $C^1$ ze stałą szybkością. Osiąga ono najmniejszą energię
 wśród wszystkich regularnych przeparametryzowań na
-ustalonym $[a,b]$. Dla krzywej odcinkami regularnej
-odpowiednie przeparametryzowanie jest odcinkami klasy $C^1$.
+ustalonym $[a,b]$. Jeżeli $\gamma$ jest odcinkami
+regularna, tj. na każdym domkniętym podprzedziale jej
+ograniczenie jest klasy $C^1$ i nigdzie nie ma zerowej
+prędkości (w tym w sensie jednostronnym na końcach),
+odpowiednie przeparametryzowanie oraz jego odwrotność
+są odcinkami klasy $C^1$.
 \end{stwierdzenie}
 \begin{proof}
 Reguła łańcuchowa daje
@@ -936,8 +1088,20 @@ reguła łańcuchowa daje
  =\frac{|\dot\gamma(t)|_g}{s'(t)}
  =\frac{L_g(\gamma)}{b-a}.
 \]
-Krzywa o tej stałej prędkości osiąga dolną granicę
+Krzywa o tej stałej szybkości osiąga dolną granicę
 energii $L_g(\gamma)^2/[2(b-a)]$.
+W przypadku odcinkami regularnym ten sam wzór na $s$
+określa ciągłe, ściśle rosnące odwzorowanie $[a,b]$
+na siebie. Na każdym domkniętym kawałku jego pochodna
+jednostronna jest dodatnia, więc ograniczenie ma
+odwrotność klasy $C^1$ na obrazie tego kawałka.
+Sklejając te odwrotności, otrzymujemy globalną odwrotność
+odcinkami $C^1$, a powyższy rachunek szybkości działa
+na każdym kawałku. Równość w oszacowaniu energii
+wynika ze stałej szybkości prawie wszędzie.
+Niezmienniczość długości dla takiego kawałkami
+dyfeomorficznego przeparametryzowania wynika z podstawienia
+na każdym kawałku i addytywności całki.
 \end{proof}
 
 Na przykład na $[0,1]$ z metryką euklidesową
@@ -950,10 +1114,14 @@ Nierównomierny ruch po tej samej drodze zwiększył energię.
 
 \begin{twierdzenie}[Odległość riemannowska jest metryką]
 \label{thm:odleglosc-jest-metryka}
-Jeżeli $M$ jest spójna, to \eqref{eq:odleglosc-riemannowska}
-przyjmuje skończone wartości, spełnia aksjomaty
-metryki przestrzeni metrycznej $(M,d_g)$
-i wyznacza pierwotną topologię rozmaitości.
+Jeżeli $(M,g)$ jest spójną niepustą rozmaitością
+riemannowską, również z brzegiem, to
+\eqref{eq:odleglosc-riemannowska} przyjmuje skończone
+wartości, spełnia aksjomaty metryki przestrzeni metrycznej
+$(M,d_g)$ i wyznacza pierwotną topologię rozmaitości.
+Dla rozmaitości niespójnej teza obowiązuje na każdej
+składowej spójności, a między różnymi składowymi
+$d_g=+\infty$.
 \end{twierdzenie}
 \begin{proof}
 W wymiarze $0$ spójna rozmaitość składa się z jednego
@@ -972,7 +1140,9 @@ Zatem $d_g(p,q)<\infty$.
 Długości są nieujemne, stała krzywa ma
 długość zero, odwrócenie kierunku zachowuje
 długość, a długości sklejonych krzywych
-dodają się. Biorąc infima (i drogi o długości
+dodają się: każdą z dwóch krzywych możemy przeparametryzować
+rosnąco afinicznie na jedną połowę $[a,b]$ i połączyć
+w punkcie wspólnym. Biorąc infima (i drogi o długości
 dowolnie bliskiej obu infimom), otrzymujemy
 $d_g(p,p)=0$, symetrię i nierówność trójkąta.
 
@@ -991,8 +1161,8 @@ $x^{-1}(\overline B_{2r})$ dodatnia określoność
 i ciągłość macierzy $G$ dają stałe $c,C>0$,
 takie że
 \[
- c|w|\leq\sqrt{w^{\mathsf T}G(x)w}\leq C|w|
- \quad (x\in\overline B_{2r}).
+ c|w|\leq\sqrt{w^{\mathsf T}G(u)w}\leq C|w|
+ \quad (u\in\overline B_{2r},\ w\in\R^n).
 \]
 Istnienie wspólnego $c$ można zobaczyć,
 minimalizując $w^{\mathsf T}G(x)w$ po zwartym
@@ -1005,8 +1175,12 @@ drogi jest nie mniejsza niż przemieszczenie
 końców. Dla drogi $\gamma:[a,b]\to M$ wychodzącej
 z $x^{-1}(B_{2r})$ niech $\tau$ będzie pierwszym
 momentem osiągnięcia sfery współrzędnych $|x|=2r$.
-Ciągłość drogi i zawieranie domkniętej kuli w mapie
-zapewniają istnienie takiego momentu, zanim droga opuści mapę.
+Przeciwobraz domkniętej kuli (lub półkuli) jest zwarty,
+a więc domknięty w Hausdorffowskiej $M$.
+Droga wychodząca z otwartego przeciwobrazu musi osiągnąć
+jego brzeg względny, czyli sferyczną część brzegu w mapie;
+pierwszy taki moment istnieje jako minimum niepustego
+domkniętego zbioru chwil na $[a,b]$.
 Do chwili $\tau$ możemy stosować oszacowanie metryki, więc
 \[
  L_g(\gamma)\geq L_g(\gamma|_{[a,\tau]})
@@ -1020,13 +1194,21 @@ ma długość co najmniej $cr$. Oba przypadki
 dają dodatnią odległość od $p$.
 
 Te same oszacowania porównują topologie.
-Dla $q$ w $B_r$ odcinek prosty od $0$ do $x(q)$
+Dla $q\in x^{-1}(B_r)$ odcinek prosty od $0$ do $x(q)$
 daje $d_g(p,q)\leq C|x(q)|$.
 Z drugiej strony kula metryczna
 $B_{d_g}(p,cr)$ leży w $x^{-1}(B_r)$,
 a na niej $d_g(p,q)\geq c|x(q)|$.
-Zbieżność w mapie i zbieżność dla $d_g$
-są więc lokalnie równoważne.
+Dla $0<\delta<r$ mamy w konsekwencji
+$x^{-1}(B_\delta)\subset B_{d_g}(p,C\delta)$
+(z oszacowaniem ostrym) i
+$B_{d_g}(p,c\delta)\subset x^{-1}(B_\delta)$.
+Dobierając $\delta$ dowolnie małe, otrzymujemy tę samą
+bazę otoczeń w obu topologiach. Składowe spójności są
+otwarte, ponieważ rozmaitość jest lokalnie łukowo spójna
+(jak w pierwszej części argumentu). Każda krzywa jest
+spójna jako obraz przedziału, nie może zatem połączyć
+różnych składowych. To dowodzi ostatniej części tezy.
 \end{proof}
 
 \begin{figure}[H]
@@ -1065,14 +1247,18 @@ już przebytej długości.}
 \end{figure}
 
 \begin{przyklad}[Niezupełność i brzeg modelu hiperbolicznego]
-Przedział $(0,1)$ z $g=\dd x^2$ ma zwykłą
-odległość $|p-q|$, ale ciąg $1/j$, $j\geq2$, jest
-Cauchy'ego i nie zbiega w tym przedziale.
-Samo istnienie $g$ nie zapewnia zupełności.
+Przedział $(0,1)$ z $g=(\dd x)^2$ ma zwykłą
+odległość $|p-q|$: dla każdej krzywej łączącej $p,q$
+długość jest co najmniej $|p-q|$, a odcinek prosty
+osiąga równość. Ciąg $(1/j)_{j\geq2}$ jest Cauchy'ego,
+bo dla $j,k\geq N$ mamy $|1/j-1/k|\leq 1/N$, lecz
+nie zbiega w $(0,1)$, gdyż jego jedyna granica w $\R$
+to $0$. Samo istnienie $g$ nie zapewnia zupełności.
 
 W półprzestrzeni hiperbolicznej rozważmy dowolną
 odcinkami gładką drogę $\gamma:[0,1]\to\mathbb H^n$
-od $(x,y_0)$ do $(x,y_1)$, zapisaną jako
+od $(x_0,y_0)$ do $(x_0,y_1)$, gdzie
+$x_0\in\R^{n-1}$, $y_0,y_1>0$, zapisaną jako
 $\gamma(t)=(x(t),y(t))$, gdzie $y(t)>0$.
 Z metryki półprzestrzeni i nierówności
 $\sqrt{|\dot x|^2+\dot y^2}\geq|\dot y|$ wynika
@@ -1086,19 +1272,26 @@ $\sqrt{|\dot x|^2+\dot y^2}\geq|\dot y|$ wynika
 Ostatnia równość używa
 $(\log y(t))'=\dot y(t)/y(t)$ i twierdzenia podstawowego
 rachunku całkowego. Dla pionowego odcinka
-$\eta(t)=(x,(1-t)y_0+ty_1)$ współrzędna $x$ jest stała,
+$\eta(t)=(x_0,(1-t)y_0+ty_1)$ współrzędna pozioma jest stała,
 a $\dot y=y_1-y_0$ ma stały znak. Obie nierówności stają
 się równościami; dotyczy to także drogi stałej, gdy $y_0=y_1$.
-Zatem $d_g((x,y_0),(x,y_1))=|\log(y_1/y_0)|$.
+Zatem $d_g((x_0,y_0),(x_0,y_1))=|\log(y_1/y_0)|$.
 Dolne oszacowanie przez zmianę $\log y$ działa również
-przy różnych współrzędnych poziomych, więc dążenie do
-brzegu $y=0$ wymaga nieograniczonej długości.
+przy różnych współrzędnych poziomych, więc dla ustalonego
+punktu wyjścia odległości do punktów o wysokości
+$y\downarrow0$ dążą do $+\infty$.
+Samo to oszacowanie nie stanowi jeszcze dowodu
+zupełności całej półprzestrzeni.
 
 Podobnie w kuli Poincarégo weźmy drogę
 $\gamma:[0,1]\to B^n$ od $0$ do $u$.
 Funkcja
-$\rho(t)=|\gamma(t)|$ jest absolutnie ciągła
-i $|\rho'|\leq|\dot\gamma|$ prawie wszędzie.
+$\rho(t)=|\gamma(t)|$ jest bezwzględnie ciągła:
+$\gamma$ jest odcinkami klasy $C^1$ na zwartym przedziale,
+więc jest lipschitzowska, a norma jest $1$-lipschitzowska.
+Dzieląc $|\rho(t+h)-\rho(t)|\leq|\gamma(t+h)-\gamma(t)|$
+przez $|h|$ i przechodząc do granicy w punktach różniczkowalności,
+otrzymujemy $|\rho'|\leq|\dot\gamma|$ prawie wszędzie.
 Potrzebną funkcję pierwotną wyznaczamy z rozkładu
 $2/(1-s^2)=1/(1+s)+1/(1-s)$:
 $F(s)=\log((1+s)/(1-s))$ spełnia $F'(s)=2/(1-s^2)$
@@ -1113,11 +1306,12 @@ oraz $F(0)=0$. Stąd
  =\log\frac{1+|u|}{1-|u|}.
  \end{aligned}
 \]
-Regułę łańcuchową można zastosować do absolutnie ciągłej
+Regułę łańcuchową można zastosować do bezwzględnie ciągłej
 $\rho$, ponieważ zwarty obraz drogi leży w mniejszej kuli
 o promieniu mniejszym niż $1$, gdzie $F'$ jest ograniczona.
 Droga promieniowa $\eta(t)=tu$ ma
-$|\dot\eta|=|u|=\rho'$ i osiąga wszystkie równości.
+$\rho_\eta(t)=t|u|$ i $|\dot\eta(t)|=|u|=\rho_\eta'(t)$,
+więc osiąga wszystkie równości, także dla $u=0$.
 Otrzymujemy więc $d_g(0,u)=\log((1+|u|)/(1-|u|))$.
 \end{przyklad}
 
