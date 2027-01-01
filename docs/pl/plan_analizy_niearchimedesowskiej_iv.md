@@ -56,8 +56,8 @@ przy zapisie: aeb0249.
 ## II. Geometria sztywna (09–16)
 
 9. Punkty klasyczne i Spm(A), ciała reszt, niewystarczalność zwykłej topologii.
-10. Dziedziny Laurenta, Weierstrassa i wymierne: równania i własności uniwersalne.
-11. Dziedziny afinoidalne i twierdzenie Gerritzena–Grauerta o pokryciach wymiernych.
+10. Obszary Laurenta, Weierstrassa i wymierne: równania i własności uniwersalne.
+11. Obszary afinoidalne i twierdzenie Gerritzena–Grauerta o pokryciach wymiernych.
 12. G-topologia Tate'a, pokrycia dopuszczalne, snop strukturalny.
 13. Twierdzenie Tate'a o acykliczności, kompleksy Čecha; pełny dowód
     w odpowiedniej klasie pokryć wymiernych.
@@ -93,7 +93,7 @@ przy zapisie: aeb0249.
     algebraicznie domkniętym K, rodziny kul, zanik typu 4 przy zupełności sferycznej.
 27. Struktura drzewa, drogi, topologia, retrakcja pierścienia, lokalna
     zwartość mimo braku lokalnej zwartości C_p (w odpowiedniej klasie przestrzeni).
-28. Obszary analityczne i dziedziny wymierne, snop strukturalny, przestrzenie
+28. Obszary analityczne i obszary wymierne, snop strukturalny, przestrzenie
     dobre (good) i ogólne, ścisłe i nieścisłe.
 29. Sklejanie przestrzeni Berkovicha, produkty i rozszerzenia skalarów.
 30. Morfizmy, włókna, względny brzeg, właściwość, étale i gładkość.

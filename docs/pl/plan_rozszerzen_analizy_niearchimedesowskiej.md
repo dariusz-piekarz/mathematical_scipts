@@ -37,7 +37,7 @@ Nie powtarzamy tych konstrukcji.
     f(0)=0, f(z)=t^(2v(z)) dla z≠0; w topologii wartościowania
     pochodna zerowa wszędzie, lecz nie lokalnie stała w 0 i nie
     silnie analityczna. Nie zakładać globalnej identyczności
-    na dowolnych niespójnych dziedzinach. Właścicielem całek jest ANI2-43.
+    na dowolnych niespójnych zbiorach otwartych. Właścicielem całek jest ANI2-43.
 41. **Liniowe równania różniczkowe w Levi-Civicie i funkcje specjalne.**
     Stałe macierze, wykładnicza mocna i słaba w dokładnych klasach;
     zmienne niekomutujące macierze przez rekurencję współczynników
@@ -78,7 +78,7 @@ Nie powtarzamy tych konstrukcji.
     analitycznego ciała Hardiego; nie zakładać, że dowolne takie
     uzupełnienie jest realizowalne w zadanym ciele Hardiego.
     Aschenbrenner–van den Dries, Cor.6.10: przeliczalna współkońcowość
-    i odpowiednia maksymalna dziedzina zawierająca H.
+    i odpowiednie maksymalne ciało Hardiego zawierające H.
 46. **Rachunek asymptotyczny i analityczne ciała Hardiego.**
     Asymptotyczne skale Poincarégo, kontrola reszt i różniczkowanie
     ze ścisłymi warunkami, kontrprzykłady bez nich; zależności
