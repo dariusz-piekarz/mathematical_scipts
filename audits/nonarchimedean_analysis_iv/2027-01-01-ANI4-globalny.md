@@ -60,3 +60,16 @@ historyczne raporty. Lokalna bramka Chart: 115 źródeł,
 Przy okazji odczytu zastąpiono siedem anglicyzmów
 „kompaktowy/kompaktowość” przez „zwarty/zwartość”
 oraz „mapy projektowe” przez „mapy rzutowe”.
+
+## Korekta składu po pierwszym pełnym PDF
+
+Na 7db958b wszystkie siedem wywołanych bramek i algebraiczny
+manifest z niezmienionych wejść zakończyły się SUCCESS.
+Artefakt 18415182592 (422 strony) ma prawidłowe odsyłacze,
+położenie tekstu oraz czysty log, lecz samotny wiersz na
+końcu spisu i dwa wiersze treści na końcu ANI4-23.
+Zastosowano czytelny stopień 10 pt tylko w spisie i zwięźle
+przeredagowano ograniczenie GAGA, pozostawiając odwołanie,
+wszystkie trzy ograniczenia i sens matematyczny bez zmian.
+Zaktualizowano bieżącą macierz, manifest i zlecono ponowną
+kompilację. Ostateczny odbiór po sprawdzeniu nowego PDF.
