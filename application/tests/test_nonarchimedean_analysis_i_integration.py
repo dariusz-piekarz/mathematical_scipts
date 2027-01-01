@@ -22,7 +22,7 @@ class NonarchimedeanAnalysisIIntegration(unittest.TestCase):
 
     def test_book_order_and_template(self):
         master = (ROOT / self.book['entrypoint']).read_text(encoding='utf-8')
-        self.assertEqual(len(self.book['chapters']), 39)
+        self.assertEqual(len(self.book['chapters']), 47)
         self.assertEqual(re.findall(r"\\input\{\.\./\.\./(chapters/pl/[^{}]+)\}", master), self.book['chapters'])
         self.assertEqual(sorted(self.book['chapters']), sorted(p.relative_to(ROOT).as_posix() for p in (ROOT / 'chapters/pl/nonarchimedean_analysis_i').glob('*.tex')))
         self.assertEqual((ROOT / 'application/config/preambles/ANI1.tex').read_text(encoding='utf-8').strip(), master.split(r'\begin{document}', 1)[0].strip())
@@ -41,7 +41,7 @@ class NonarchimedeanAnalysisIIntegration(unittest.TestCase):
         self.assertEqual(len(labels), len(set(labels)))
 
     def test_reference_owners(self):
-        self.assertEqual(sum(len(d.references) for d in self.docs),1198)
+        self.assertEqual(sum(len(d.references) for d in self.docs),1379)
         qualified = {r.target.split('::', 1)[0] for d in self.docs for r in d.references if '::' in r.target}
         paths = {module_id(Path(p)):p for b in self.books for p in b['chapters']+b.get('supplements',[])}
         docs = list(self.docs)

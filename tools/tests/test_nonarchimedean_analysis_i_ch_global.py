@@ -9,13 +9,13 @@ class ANI1Completeness(unittest.TestCase):
     def test_chapter_sources_and_global_evidence(self):
         book=next(b for b in json.loads((ROOT/'catalog/books.json').read_text(encoding='utf-8'))['books'] if b['id']=='nonarchimedean_analysis_i')
         audit=ROOT/'audits/nonarchimedean_analysis_i'
-        global_matrix=json.loads((audit/'2026-12-31-ANI1-globalna-macierz.json').read_text(encoding='utf-8'))
+        global_matrix=json.loads((audit/'2027-01-01-ANI1-globalna-macierz.json').read_text(encoding='utf-8'))
         rows={row['chapter']:row for row in global_matrix['chapters']}
-        self.assertEqual(len(book['chapters']),39)
-        self.assertEqual(set(rows),{f'ANI1-{i:02}' for i in range(1,39)})
-        self.assertEqual(global_matrix['references'],1198)
-        self.assertEqual(global_matrix['proofs'],364)
-        self.assertEqual(global_matrix['examples'],176)
+        self.assertEqual(len(book['chapters']),47)
+        self.assertEqual(set(rows),{f'ANI1-{i:02}' for i in range(1,47)})
+        self.assertEqual(global_matrix['references'],1379)
+        self.assertEqual(global_matrix['proofs'],439)
+        self.assertEqual(global_matrix['examples'],214)
         for i,p in enumerate(book['chapters']):
             with self.subTest(chapter=i):
                 file=ROOT/p
@@ -25,7 +25,7 @@ class ANI1Completeness(unittest.TestCase):
                 blob=subprocess.check_output(['git','hash-object',str(file)],cwd=ROOT,text=True).strip()
                 if i==0:
                     self.assertEqual(source.count(r'\chapter*{'),1)
-                    self.assertIn(blob,(audit/'2026-12-31-ANI1-00-audyt.md').read_text(encoding='utf-8'))
+                    self.assertIn(blob,(audit/'2027-01-01-ANI1-00-audyt.md').read_text(encoding='utf-8'))
                 else:
                     self.assertEqual(len(re.findall(r'\\chapter(?:\[[^]]*\])?\{',source)),1)
                     self.assertGreater(source.count(r'\begin{proof}'),0)
@@ -44,7 +44,7 @@ class ANI1Completeness(unittest.TestCase):
 
     def test_regression_coverage(self):
         files=sorted(int(re.search(r'ani1-(\d{2})-regression.py',p.name)[1]) for p in (ROOT/'audits/nonarchimedean_analysis_i').glob('*-regression.py'))
-        self.assertEqual(files,list(range(1,39)))
+        self.assertEqual(files,list(range(1,47)))
 
 if __name__=='__main__':
     unittest.main()
