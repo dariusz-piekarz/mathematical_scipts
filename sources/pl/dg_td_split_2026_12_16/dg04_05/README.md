@@ -52,3 +52,7 @@ Stara liniowa teoria tensorów i potęg zewnętrznych pozostaje w LA; DG04 zacho
 ## DG-05 — wspólny lokalny E3/DG-01 (01.01.2027)
 
 [Raport](DG-05-E3-DG01.md). DG-01 16/16 jednostek, 8/8 dowodów, 4/4 sekcje; E3 5/5 przykładów jawnych i 8/8 dodatkowych jednostek przykładowych/mostów. Zachowano zgodne świadectwo AT09, rozliczono delty, bez ponawiania rachunków. 18 lokalnych zastąpień, blob `68911cb8d3cd59e13373a1f33e3b99c9b66ae70b`, 24/24 etykiety, 3/3 indeksy i TikZ. 41/41 zwykłych, 12/12 kwalifikowanych odsyłaczy, 14 przypiętych źródeł (13 zgodnych, 1 nowy cel AM2-21), skanery 0 naruszeń. Mapa leksykalna 71 segmentów, bez diagnostyk. S3/R3 z DK-01 następny, później techniczny odbiór i przekazanie. Formalne bramki, rzeczywisty resolver, docelowy CI/PDF i aktywacja otwarte. DG01–04 zamrożone.
+
+## DG-05 — wspólny S3/R3 z DK-01 (01.01.2027)
+
+[Raport](DG-05-DK01.md). Lokalny wspólny S3/R3 z DK-01 zakończony: S3 16/16, R3 16/16, 8/8 dowodów, 4/4 sekcje i tekst ciągły, 5/5 przykładów, 3/3 rysunki semantycznie. 41 lokalnych zastąpień, blob `9c9a41142e20da7c6c9ad1193e8287a0a922244e`. 24/24 etykiety, 3/3 TikZ, 3/3 indeksy; zachowano 53 wcześniejsze odsyłacze i dodano jeden zwykły. 42/42 zwykłych, 12/12 kwalifikowanych rozliczone źródłowo, 14/14 zależności zgodnych. Self-testy PASS, 71 segmentów, 0 diagnostyk/naruszeń. Zachowano wcześniejszy E3/DG-01 i odczyty AT09, bez nowych przykładów i powtarzania odebranych rachunków. Dalej izolowany odbiór techniczny i przekazanie centralne; formalne bramki, resolver, docelowy CI/PDF i aktywacja otwarte. DG01–04 zamrożone.
