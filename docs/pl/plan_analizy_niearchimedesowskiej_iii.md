@@ -92,4 +92,4 @@
 
 Po jednym rozdziale, pełne dowody, DG-01/E3/S3/R3, kontrola terminologii, regresje adekwatne do twierdzeń, bieżące bloby zależności, kontrola PDF. Raport jednocześnie o zakończeniu bieżącego i rozpoczęciu następnego. Po ostatnim rozdziale pełna aktywacja, globalny audyt, produkcyjne CI, Reader, rejestry i PDF.
 
-Stan: ANI2 odebrany produkcyjnie i dostarczony; ANI3-01–47 odebrane lokalnie (47/48). Następny ANI3-48. Odbiór produkcyjny ANI3 po 48/48.
+Stan: ANI2 odebrany produkcyjnie i dostarczony; ANI3-01–48 odebrane lokalnie (48/48). Rozpoczęty globalny odbiór produkcyjny ANI3.
