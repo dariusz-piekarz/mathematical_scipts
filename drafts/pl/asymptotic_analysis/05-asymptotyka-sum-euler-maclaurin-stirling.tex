@@ -1,0 +1,487 @@
+% ASY-05
+\chapter[Asymptotyka sum i rozwinięcie Stirlinga]{Asymptotyka sum: wzór Eulera--Maclaurina i pełne rozwinięcie Stirlinga}
+\chaptermark{Asymptotyka sum i rozwinięcie Stirlinga}
+\label{asy:ch:euler-maclaurin-stirling}
+\providecommand{\atlasref}[2]{#2}
+
+Wzór Eulera--Maclaurina z pełnym dowodem
+i resztą całkową znajduje się w
+\atlasref{AM1-31::ma1:thm:euler-maclaurin}{AM1-31}.
+Wprowadzenie Gamma, równanie funkcyjne
+i wiodąca asymptotyka Stirlinga należą do
+\atlasref{AM1-35::ma1:thm:gamma-properties}{AM1-35}
+oraz \atlasref{AM1-35::ma1:thm:stirling-gamma}{AM1-35}.
+Tutaj rozwijamy ich konsekwencje do wszystkich
+rzędów, w szczególności wyznaczamy znak i moduł
+błędu przez następną liczbę Bernoulliego
+dla dodatniego argumentu. Analiza sektorów
+zespolonych należy do rozdziału 15.
+
+\section{Okresowe wielomiany Bernoulliego i kontrola reszty}
+
+\begin{twierdzenie}[Szereg Fouriera okresowych wielomianów Bernoulliego]
+\label{asy:thm:periodic-bernoulli-fourier}
+Niech $B_j$ będą wielomianami Bernoulliego,
+$b_j=B_j(0)$ oraz
+$\widetilde B_j(t)=B_j(t-\lfloor t\rfloor)$.
+Dla $m\ge1$ zachodzi bezwzględnie i jednostajnie
+zbieżny szereg
+\[
+ \widetilde B_{2m}(t)
+ =\frac{(-1)^{m+1}2(2m)!}{(2\pi)^{2m}}
+       \sum_{k=1}^\infty\frac{\cos(2\pi kt)}{k^{2m}} .
+\]
+W szczególności
+\[
+ M_{2m}:=\sup_{t\in\mathbb R}|\widetilde B_{2m}(t)|
+ =|b_{2m}|=\frac{2(2m)!}{(2\pi)^{2m}}\zeta(2m),
+ \qquad \operatorname{sgn}b_{2m}=(-1)^{m+1},
+\]
+gdzie $\zeta(s)=\sum_{k=1}^\infty k^{-s}$ dla $s>1$.
+\end{twierdzenie}
+\begin{proof}
+Używamy definicji i własności końcowych
+z \atlasref{AM1-31::ma1:def:bernoulli-polynomials}{AM1-31}
+oraz \atlasref{AM1-31::ma1:prop:bernoulli-endpoints}{AM1-31}.
+Dla $k\in\mathbb Z\setminus\{0\}$ niech
+$c_j(k)=\int_0^1B_j(t)e^{-2\pi ikt}\,dt$.
+Z $B_1(t)=t-1/2$ i całkowania przez części
+otrzymujemy $c_1(k)=-1/(2\pi ik)$.
+Dla $j\ge2$ wartość składnika brzegowego
+jest równa zero, ponieważ $B_j(1)=B_j(0)$
+i $e^{-2\pi ik}=1$, a pochodna
+$B_j'=jB_{j-1}$.
+Daje to $c_j(k)=j c_{j-1}(k)/(2\pi ik)$;
+indukcja prowadzi do
+$c_j(k)=-j!/(2\pi ik)^j$ dla $j\ge1$.
+Średnia $c_j(0)$ jest zerowa dla $j\ge1$
+z definicji wielomianów.
+
+Dla $j=2m$ współczynniki są bezwzględnie
+sumowalne, więc ich szereg wykładniczy
+zbiega jednostajnie do ciągłej funkcji okresowej
+o tych samych współczynnikach.
+Różnica między tą funkcją a ciągłym
+przedłużeniem $\widetilde B_{2m}$ ma
+wszystkie współczynniki równe zero.
+Z twierdzenia Fejéra
+\atlasref{HA-03::thm:dt-series-fejer}{HA-03}
+(po zmianie okresu z $2\pi$ na $1$)
+jej sumy Fejéra zbiegają jednostajnie
+do niej, ale wszystkie te sumy są zerowe.
+Różnica znika. Grupując składniki $k,-k$,
+otrzymujemy podaną postać kosinusową.
+Z nierówności $|\cos(2\pi kt)|\le1$
+wynika ograniczenie przez sumę modułów,
+a w $t=0$ wszystkie kosinusy są równe $1$.
+Maksimum modułu jest zatem osiągane w zerze
+i ma wskazaną wartość; znak wynika
+z dodatniości szeregu zeta.
+\end{proof}
+
+\begin{lemat}[Znak i moduł reszty Bernoulliego]
+\label{asy:lem:bernoulli-tail-sign}
+Dla $m\ge1$, $x>0$ i $p>1$ określamy
+\[
+ J_{m,p}(x)=\int_0^\infty
+                \frac{\widetilde B_{2m}(t)}{(x+t)^p}\,dt .
+\]
+Zachodzi
+\[
+ 0<(-1)^{m+1}J_{m,p}(x)
+ <\frac{p|b_{2m+2}|}{(2m+1)(2m+2)}x^{-p-1}.
+\]
+\end{lemat}
+\begin{proof}
+Całka istnieje bezwzględnie, bo
+$|\widetilde B_{2m}|\le|b_{2m}|$ i $p>1$.
+Przez jednostajną zbieżność Fouriera
+z \ref{asy:thm:periodic-bernoulli-fourier}
+możemy całkować wyrazy szeregu względem
+całkowalnej wagi $(x+t)^{-p}$.
+Dla $a>0$ niech
+\[
+ C_a=\int_0^\infty \frac{\cos(at)}{(x+t)^p}\,dt .
+\]
+Podstawienie w definicji funkcji Gamma daje
+$(x+t)^{-p}=\Gamma(p)^{-1}
+\int_0^\infty e^{-(x+t)u}u^{p-1}\,du$.
+Przy zamianie kolejności traktujemy obie całki jako
+całki Lebesgue'a względem miary produktowej
+$\lambda_1\otimes\lambda_1$ (pokrywają się one
+z całkami niewłaściwymi Riemanna). Z twierdzeń
+\atlasref{ME-12::thm:tonelli-12}{ME-12} oraz
+\atlasref{ME-12::thm:fubini-12}{ME-12} zamiana jest
+dopuszczalna bezwzględnie: po zastąpieniu
+kosinusa przez $1$ całka podwójna wynosi
+$\Gamma(p)\int_0^\infty(x+t)^{-p}\,dt<\infty$
+przed podzieleniem przez $\Gamma(p)$.
+Dla $u>0$ proste całkowanie
+(przez część rzeczywistą całki
+$\int_0^\infty e^{-(u-ia)t}\,dt$)
+daje $\int_0^\infty e^{-ut}\cos(at)\,dt=u/(u^2+a^2)$.
+Stąd
+\[
+ C_a=\frac1{\Gamma(p)}
+       \int_0^\infty e^{-xu}u^{p-1}
+                              \frac{u}{u^2+a^2}\,du.
+\]
+Integrand jest dodatni dla $u>0$, a ułamek
+ściśle mniejszy od $u/a^2$. Zatem
+\[
+ 0<C_a<\frac{\Gamma(p+1)}{\Gamma(p)a^2 x^{p+1}}
+       =\frac{p}{a^2 x^{p+1}}
+\]
+przez równanie funkcyjne Gamma.
+Wstawiając $a=2\pi k$ w szereg Fouriera,
+otrzymujemy ścisłą dodatniość
+$(-1)^{m+1}J_{m,p}$ oraz oszacowanie
+\[
+ |J_{m,p}|<
+ \frac{2(2m)!p}{(2\pi)^{2m+2}x^{p+1}}
+       \sum_{k\ge1} k^{-2m-2}.
+\]
+Według wzoru na $|b_{2m+2}|$
+z \ref{asy:thm:periodic-bernoulli-fourier}
+jest to dokładnie prawa strona tezy.
+\end{proof}
+
+\section{Pełne rozwinięcie sum ogonowych}
+
+\begin{twierdzenie}[Ogon sum potęgowych z błędem następnego wyrazu]
+\label{asy:thm:power-sum-tail}
+Niech $s>1$, $n\in\mathbb N_+$, $m\ge1$.
+Wtedy
+\[
+ \begin{split}
+ \sum_{k=n}^\infty k^{-s}
+ &=\frac{n^{1-s}}{s-1}+\frac12 n^{-s}
+   +\sum_{j=1}^m\frac{b_{2j}(s)_{2j-1}}{(2j)!}
+                              n^{-s-2j+1}+R_m,\\
+ (-1)^m R_m&>0,\qquad
+ |R_m|<\frac{|b_{2m+2}|(s)_{2m+1}}{(2m+2)!}
+                                   n^{-s-2m-1},
+ \end{split}
+\]
+gdzie $(s)_j=s(s+1)\cdots(s+j-1)$,
+$(s)_0=1$. Dla każdego ustalonego $m$
+stałe oszacowania można ograniczyć
+jednostajnie dla $s$ w zwartym podzbiorze
+$(1,\infty)$.
+\end{twierdzenie}
+\begin{proof}
+Stosujemy wzór Eulera--Maclaurina z AM1-31
+do $f(t)=t^{-s}$ na przedziale $[n,M]$
+o całkowitych końcach, po czym odejmujemy
+ostatni składnik $f(M)$.
+Dla $j\ge0$ zachodzi
+$f^{(j)}(t)=(-1)^j(s)_j t^{-s-j}$.
+Gdy $M\to\infty$, całka główna
+daje $n^{1-s}/(s-1)$, wszystkie końcowe
+wartości pochodnych przy $M$ zanikają,
+a reszta całkowa zbiega bezwzględnie,
+gdyż $s+2m>1$.
+Zatem dokładną resztą jest
+\[
+ R_m=-\frac{(s)_{2m}}{(2m)!}
+      \int_n^\infty\widetilde B_{2m}(t)t^{-s-2m}\,dt
+     =-\frac{(s)_{2m}}{(2m)!}J_{m,s+2m}(n).
+\]
+Druga równość wynika z podstawienia $t=n+u$
+i okresowości Bernoulliego przy całkowitym $n$.
+Stosujemy \ref{asy:lem:bernoulli-tail-sign}
+z $p=s+2m$. Znak jest $(-1)^m$,
+a ponieważ $(s)_{2m}(s+2m)=(s)_{2m+1}$,
+otrzymujemy dokładnie podaną stałą.
+Iloczyn $(s)_{2m+1}$ jest ograniczony
+na dowolnym zwartym podzbiorze $(1,\infty)$,
+co wykazuje ostatnią tezę.
+\end{proof}
+
+\begin{twierdzenie}[Pełne rozwinięcie sumy harmonicznej]
+\label{asy:thm:harmonic-number-full}
+Istnieje granica
+$\gamma=\lim_{n\to\infty}(H_n-\log n)$,
+gdzie $H_n=\sum_{k=1}^n1/k$.
+Dla $n\ge1$ i $m\ge1$
+\[
+ H_n=\log n+\gamma+\frac1{2n}
+       -\sum_{j=1}^m\frac{b_{2j}}{2j\,n^{2j}}+R_m,
+\]
+przy czym
+$(-1)^{m+1}R_m>0$ oraz
+$|R_m|<|b_{2m+2}|/((2m+2)n^{2m+2})$.
+\end{twierdzenie}
+\begin{proof}
+Różnica $H_n-\log n$ jest nierosnąca,
+ponieważ
+$\log(n+1)-\log n=\int_n^{n+1}dt/t
+\ge1/(n+1)$.
+Jest ograniczona z dołu przez $0$:
+$\log n=\int_1^n dt/t\le H_{n-1}\le H_n$.
+Istnieje więc skończona granica $\gamma$.
+Dla $f(t)=1/t$ stosujemy wzór
+Eulera--Maclaurina do sumy od $n$ do $M-1$
+jak w \ref{asy:thm:power-sum-tail}.
+Różnice końcowe pochodnych dają składniki
+$b_{2j}(n^{-2j}-M^{-2j})/(2j)$.
+Ponieważ $H_{M-1}-\log M\to\gamma$,
+po przejściu do granicy otrzymujemy
+\[
+ H_n=\log n+\gamma+\frac1{2n}
+ -\sum_{j=1}^m\frac{b_{2j}}{2j,n^{2j}}
+ +\int_n^\infty\widetilde B_{2m}(t)t^{-2m-1}\,dt .
+\]
+Całka jest bezwzględnie zbieżna,
+a ostatnia reszta to $J_{m,2m+1}(n)$
+przez okresowość. Lemat
+\ref{asy:lem:bernoulli-tail-sign}
+daje znak i żądane ograniczenie.
+\end{proof}
+
+\begin{przyklad}[Suma harmoniczna i liczby o wysokiej dokładności]
+\label{asy:ex:harmonic-certified-gamma}
+Dla $m=2$, $b_2=1/6$, $b_4=-1/30$
+i $b_6=1/42$, więc
+\[
+ H_n=\log n+\gamma+\frac1{2n}
+          -\frac1{12 n^2}+\frac1{120 n^4}
+          +R_2,\qquad
+ -\frac1{252n^6}<R_2<0 .
+\]
+W konsekwencji, jeśli
+$G_n=H_n-\log n-1/(2n)+1/(12n^2)-1/(120n^4)$,
+to $G_n<\gamma<G_n+1/(252n^6)$.
+Nie trzeba znać wartości dziesiętnej $\gamma$,
+aby uzyskać ścisłe obustronne oszacowanie.
+\end{przyklad}
+
+\section{Rozwinięcie Stirlinga dla logarytmu Gamma}
+
+\begin{twierdzenie}[Pełne rozwinięcie logarytmu Gamma]
+\label{asy:thm:loggamma-stirling-full}
+Dla rzeczywistego $x>0$ i $m\ge1$
+\[
+ \begin{split}
+ \log\Gamma(x)
+ &=\left(x-\frac12\right)\log x-x
+      +\frac12\log(2\pi)
+      +\sum_{j=1}^m\frac{b_{2j}}{2j(2j-1)x^{2j-1}}
+      +R_m(x),\\
+ 0&<(-1)^mR_m(x)
+ <\frac{|b_{2m+2}|}{(2m+2)(2m+1)x^{2m+1}}.
+ \end{split}
+\]
+W szczególności błąd jest tego samego
+znaku co pierwszy pominięty wyraz i ma
+ściśle mniejszy moduł.
+\end{twierdzenie}
+\begin{proof}
+Dla $n\in\mathbb N_+$ równanie funkcyjne
+i dodatniość Gamma na dodatniej półprostej dają
+\[
+ \log\Gamma(x+n)-\log\Gamma(x)
+      =\sum_{k=0}^{n-1}\log(x+k).
+\]
+Stosujemy wzór Eulera--Maclaurina do
+$f(t)=\log(x+t)$ na $[0,n]$ i odejmujemy
+ostatni wyraz $f(n)$.
+Całka główna
+$\int_0^n\log(x+t)\,dt$ jest różnicą
+$[(x+t)\log(x+t)-(x+t)]_0^n$.
+Dla $j\ge1$ mamy
+$f^{(j)}(t)=(-1)^{j-1}(j-1)!/(x+t)^j$.
+Po zebraniu składników końcowych otrzymujemy
+\[
+ \begin{split}
+ \sum_{k=0}^{n-1}\log(x+k)
+ &=\Psi(x+n)-\Psi(x)\\
+ &\quad+\sum_{j=1}^m
+        \frac{b_{2j}}{2j(2j-1)}
+        \bigl((x+n)^{1-2j}-x^{1-2j}\bigr)\\
+ &\quad+\frac1{2m}\int_0^n
+                       \frac{\widetilde B_{2m}(t)}{(x+t)^{2m}}\,dt,
+ \end{split}
+\]
+gdzie $\Psi(y)=(y-1/2)\log y-y$.
+Stąd odejmując tę równość od
+$\log\Gamma(x+n)$ i pozwalając $n\to\infty$,
+możemy użyć wiodącego wzoru Stirlinga
+\atlasref{AM1-35::ma1:thm:stirling-gamma}{AM1-35}
+wraz z $\Gamma(y+1)=y\Gamma(y)$.
+Daje on
+$\log\Gamma(y)-\Psi(y)\to\frac12\log(2\pi)$
+przy $y\to+\infty$.
+Wszystkie $(x+n)^{1-2j}$ zanikają,
+a reszta całkowa zbiega bezwzględnie,
+gdyż $2m\ge2$ i $\widetilde B_{2m}$ jest ograniczony.
+Wynika stąd dokładny wzór z resztą
+\[
+ R_m(x)=-\frac1{2m}J_{m,2m}(x).
+\]
+Lemat \ref{asy:lem:bernoulli-tail-sign}
+daje $0<(-1)^mR_m(x)$ oraz
+żądane ograniczenie. Znak następnego
+współczynnika $b_{2m+2}$ to $(-1)^m$
+według \ref{asy:thm:periodic-bernoulli-fourier}.
+Dowód przeprowadzono dla wszystkich
+dodatnich argumentów i nie założono
+zbieżności nieskończonego szeregu.
+\end{proof}
+
+\begin{stwierdzenie}[Rekurencja liczb Bernoulliego]
+\label{asy:prop:bernoulli-recurrence}
+Z definicji wielomianów Bernoulliego
+wynika dla $n\ge1$
+\[
+ b_n=-\frac1{n+1}\sum_{k=0}^{n-1}
+                           \binom{n+1}{k}b_k .
+\]
+W szczególności $b_1=-1/2$, $b_2=1/6$,
+$b_4=-1/30$ i $b_6=1/42$.
+\end{stwierdzenie}
+\begin{proof}
+Indukcja na podstawie $B_n'=nB_{n-1}$
+i wartości $B_n(0)=b_n$ daje
+\[
+ B_n(t)=\sum_{k=0}^n\binom nk b_k t^{n-k}.
+\]
+Całkując wyrazy na $[0,1]$
+i korzystając z $\int_0^1B_n(t)\,dt=0$,
+dostajemy
+$0=\frac1{n+1}\sum_{k=0}^n\binom{n+1}{k}b_k$.
+Wyraz $k=n$ to $b_n$, a rozwiązanie
+tej równości daje rekurencję.
+Obliczenie pierwszych liczb z $b_0=1$
+oraz $b_3=b_5=0$ (symetria z AM1-31)
+daje wskazane wartości: dla $n=6$ suma
+przy $k<6$ wynosi
+$1-7/2+21/6-35/30=-1/6$,
+więc $b_6=1/42$.
+\end{proof}
+
+\section{Od logarytmu do pełnego rozwinięcia Stirlinga}
+
+\begin{twierdzenie}[Współczynniki Stirlinga i rekurencja wykładnicza]
+\label{asy:thm:gamma-stirling-full}
+Niech
+\[
+ c_{2j-1}=\frac{b_{2j}}{2j(2j-1)}\quad(j\ge1),
+ \qquad c_{2j}=0 .
+\]
+Definiujemy $d_0=1$ oraz
+\[
+ d_n=\frac1n\sum_{j=1}^n j c_j d_{n-j}
+ \quad(n\ge1).
+\]
+Wówczas dla każdego $N\ge0$ istnieje
+stała $C_N<\infty$ taka, że
+\[
+ \left|\frac{\Gamma(x)}
+ {\sqrt{2\pi}\,x^{x-1/2}e^{-x}}
+          -\sum_{n=0}^N d_n x^{-n}\right|
+ \le C_N x^{-N-1}\qquad(x\ge1).
+\]
+Pierwsze współczynniki to
+$d_1=1/12$, $d_2=1/288$,
+$d_3=-139/51840$.
+\end{twierdzenie}
+\begin{proof}
+Niech $t=x^{-1}\in(0,1]$ i
+$A_N(t)=\sum_{j=1}^N c_jt^j$.
+Twierdzenie \ref{asy:thm:loggamma-stirling-full}
+z dostatecznie dużym $m$ daje
+\[
+ \log\frac{\Gamma(x)}
+ {\sqrt{2\pi}x^{x-1/2}e^{-x}}
+       =A_N(t)+r_N(t), \qquad |r_N(t)|\le K_N t^{N+1}.
+\]
+Rzeczywiście wybieramy $m\ge1$ z $2m-1\ge N$,
+a do błędu zaliczamy pominięte wyrazy
+o wykładnikach co najmniej $N+1$ i resztę
+z oszacowania logarytmu; ich stałe
+są jawnie obliczalne. Przy $N=0$ suma jest pusta.
+
+W pierścieniu formalnych szeregów $\mathbb R[[t]]$
+eksponentę $D(t)=\exp(\sum_{j\ge1}c_jt^j)$
+definiujemy przez skończone sumowanie wkładów
+do każdego współczynnika (szereg pod
+eksponentą ma zerowy wyraz stały).
+Formalne różniczkowanie daje
+$D'=D\sum_{j\ge1}jc_jt^{j-1}$.
+Porównanie współczynników
+przy $t^{n-1}$ wyznacza podaną rekurencję.
+Również formalna eksponenta $A_N(t)$
+ma do rzędu $N$ te same współczynniki.
+
+Dla oszacowań rzeczywistych połóżmy
+$L_N=\sum_{j=1}^N|c_j|$.
+Z $|A_N(t)|\le L_N t$ oraz twierdzenia
+o wartości średniej dla funkcji wykładniczej
+otrzymujemy
+$|e^{A_N+r_N}-e^{A_N}|
+ \le e^{L_N+K_N}K_N t^{N+1}$.
+Wzór Taylora dla eksponenty obcięty
+do stopnia $N$ w zmiennej $A_N$ daje
+błąd nie większy niż
+$e^{L_N}L_N^{N+1}t^{N+1}/(N+1)!$.
+Pozostały wielomian
+$\sum_{k=0}^N A_N(t)^k/k!$ ma sumę
+modułów współczynników co najwyżej
+$\sum_{k=0}^N L_N^k/k!$ (dla $k=0$
+składnik wynosi $1$).
+Odrzucone potęgi $t$ mają stopień
+co najmniej $N+1$, więc ich łączny
+moduł nie przekracza
+$t^{N+1}\sum_{k=0}^N L_N^k/k!$.
+Sumując trzy oszacowania otrzymujemy
+podaną tezę, z jawnym wyborem $C_N$
+zależnym tylko od $N$.
+Z rekurencji
+$d_1=c_1=1/12$,
+$d_2=c_1d_1/2=1/288$ i
+$d_3=(c_1d_2+3c_3)/3$,
+gdzie $c_3=b_4/(4\cdot3)=-1/360$.
+To daje $d_3=-139/51840$.
+\end{proof}
+
+\begin{przyklad}[Dokładniejsze rozwinięcie środkowego współczynnika dwumianowego]
+\label{asy:ex:central-binomial-full}
+Dla $n\in\mathbb N_+$ stosujemy
+\ref{asy:thm:loggamma-stirling-full}
+do ilorazu $(2n)!/(n!)^2$ przez
+$\Gamma(x+1)=x\Gamma(x)$.
+Po odjęciu logarytmów otrzymujemy
+\[
+ \log\binom{2n}{n}
+ =n\log4-\frac12\log(\pi n)
+       -\frac1{8n}+\frac1{192n^3}+O(n^{-5}).
+\]
+Potęgowanie (z oszacowaniem przez
+twierdzenie \ref{asy:thm:gamma-stirling-full}
+lub jego dowód) daje
+\[
+ \binom{2n}{n}
+ =\frac{4^n}{\sqrt{\pi n}}
+ \left(1-\frac1{8n}+\frac1{128n^2}
+              +\frac5{1024n^3}+O(n^{-4})\right).
+\]
+Różnica reszt logarytmicznych jest $O(n^{-5})$
+z jawnymi stałymi dla argumentów $n,2n$.
+Nie wynika z tego, że reszta po
+potęgowaniu ma znak pierwszego
+pominiętego wyrazu: to jest odrębna
+własność logarytmicznej formy Stirlinga.
+\end{przyklad}
+
+\noindent\textbf{Uwagi bibliograficzne.}
+Asymptotyka Gamma i Stirlinga, wraz z formułami
+na reszty, ma standardowe oznaczenia w
+NIST DLMF, \href{https://dlmf.nist.gov/5.11}{§5.11}.
+Pełny wzór Eulera--Maclaurina i wiodące twierdzenie
+Stirlinga przyjmujemy z ich kanonicznych rozdziałów
+AM1-31 i AM1-35; tutaj wyprowadzono wszystkie
+wyższe rzędy oraz ścisłe oszacowania błędów
+dla dodatniego argumentu. Jednostajnych sektorowych
+oszacowań logarytmu Gamma nie utożsamiamy
+z wyprowadzonymi nierównościami rzeczywistymi.
