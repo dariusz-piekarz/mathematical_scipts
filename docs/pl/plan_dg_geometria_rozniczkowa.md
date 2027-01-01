@@ -14,7 +14,7 @@
 | Partia | Zakres | Stan |
 | --- | --- | --- |
 | DG-01–03 | Rozmaitości, wiązki, pola i przepływy | Audyty lokalne i izolowany skład zakończone; centralny routing, CI/PDF i aktywacja otwarte |
-| DG-04–05 | Formy, rachunek Cartana, orientacja, Stokes, pomost de Rhama | DG-04 przekazany centralnie i zamrożony; DG-05 po odczycie naprawczym, wspólny E3/DG-01 następny; aktywacja otwarta |
+| DG-04–05 | Formy, rachunek Cartana, orientacja, Stokes, pomost de Rhama | DG-04 przekazany centralnie i zamrożony; DG-05 po lokalnym E3/DG-01, S3/R3 z DK-01 następny; aktywacja otwarta |
 | DG-06–09 | Metryki, koneksje, geodezyjne, krzywizna | Oczekuje; uporządkować stare DG11–14 |
 | DG-10–12 | Wariacja, porównania, holonomia, geometria podrozmaitości | Oczekuje; rozdzielić stare DG14/DG16 i rozliczyć granicę TD |
 | DG-13–16 | Wiązki główne, Chern–Weil, Hodge, Spin/Dirac | Oczekuje; ogólnowymiarowy materiał R27–28, nie przejmować części 4D |
@@ -149,3 +149,7 @@ Przy podziale DG zastępować słabsze istniejące opracowanie pełniejszą zgod
 ## DG-05 — odczyt naprawczy (01.01.2027)
 
 [Raport](../../sources/pl/dg_td_split_2026_12_16/dg04_05/DG-05-audyt-naprawczy.md). 31 lokalnych zastąpień tekstu; blob `49e1a7c01315a7440b07bd9809eab1c63fa864fa`. Zachowano 4 sekcje, 16 jednostek, 8 dowodów, 5 przykładów, 3/3 TikZ, 3/3 indeksy, 24/24 etykiety. 19/19 jednostek historycznych rozliczonych (15 fizycznie, 4 w AM2-40); 41/41 zwykłych i 11/11 kwalifikowanych wystąpień, 13/13 zależności zgodnych, oba self-testy PASS, 0 naruszeń. Użytkownik zatwierdził zasadę zastępowania słabszego materiału DG pełniejszą zgodną wersją istniejącą w innych skryptach, z zachowaniem niepokrytych treści, etykiet i kanonicznego routingu. DG05 abstrakcyjnie na pełniejszym AT09; AM2-38–40 kanonicznie klasyczne/euklidesowe. Następnie wspólny E3/DG-01 dla rzeczywistych delt i niepokrytego zakresu, później S3/R3 z DK-01 i odbiór techniczny. Formalne bramki, resolver, CI/PDF oraz aktywacja otwarte. DG01–04 zamrożone.
+
+## DG-05 — wspólny lokalny E3/DG-01 (01.01.2027)
+
+[Raport](../../sources/pl/dg_td_split_2026_12_16/dg04_05/DG-05-E3-DG01.md). DG-01 16/16 jednostek, 8/8 dowodów, 4/4 sekcje; E3 5/5 przykładów jawnych i 8/8 dodatkowych jednostek przykładowych/mostów. Zachowano zgodne świadectwo AT09, rozliczono delty, bez ponawiania rachunków. 18 lokalnych zastąpień, blob `68911cb8d3cd59e13373a1f33e3b99c9b66ae70b`, 24/24 etykiety, 3/3 indeksy i TikZ. 41/41 zwykłych, 12/12 kwalifikowanych odsyłaczy, 14 przypiętych źródeł (13 zgodnych, 1 nowy cel AM2-21), skanery 0 naruszeń. Mapa leksykalna 71 segmentów, bez diagnostyk. S3/R3 z DK-01 następny, później techniczny odbiór i przekazanie. Formalne bramki, rzeczywisty resolver, docelowy CI/PDF i aktywacja otwarte. DG01–04 zamrożone.
