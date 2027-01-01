@@ -5,7 +5,7 @@ Stan: użytkownik zatwierdził 1 I 2027 o 00:09:57 CET natychmiastowe
 przejście do ANI4 po pełnym odbiorze i dostarczeniu ANI3. Realizacja po
 jednym rozdziale, z pełnymi dowodami i audytami; kolejny rozdział bez
 czekania na zgodę, jeden meldunek o zakończeniu i rozpoczęciu. Pełny
-PDF dopiero po odbiorze tomu. ANI3 odebrany i dostarczony: 342 strony, 8/8 CI, ITER6 b15c009. ANI4 w realizacji; aktualnie 3/56 rozdziałów odebranych lokalnie. Następny ANI4-04.
+PDF dopiero po odbiorze tomu. ANI3 odebrany i dostarczony: 342 strony, 8/8 CI, ITER6 b15c009. ANI4: 56/56 rozdziałów odebranych lokalnie na ITER6 72b655b; aktywacja i globalny odbiór produkcyjny w toku.
 Przegląd źródeł repozytorium ITER6: d53eb61, aktualny HEAD
 przy zapisie: aeb0249.
 
