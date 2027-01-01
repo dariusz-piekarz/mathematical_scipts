@@ -21,7 +21,17 @@ Rozważmy dla $\varepsilon>0$ zagadnienie
  -\varepsilon u''+u'=0\quad (0<x<1),
  \qquad u(0)=0,\quad u(1)=1.
 \]
-Po rozwiązaniu równania dla $u'$ otrzymujemy
+Dla $v=u'$ mamy $v'=v/\varepsilon$, więc
+$(e^{-x/\varepsilon}v(x))'=0$ i
+$v(x)=C e^{x/\varepsilon}$. Całkując od 0 do $x$,
+\[
+ u(x)-u(0)=C\int_0^x e^{s/\varepsilon}\,ds
+ =C\varepsilon(e^{x/\varepsilon}-1).
+\]
+Warunki brzegowe dają
+$C\varepsilon=(e^{1/\varepsilon}-1)^{-1}$,
+a po pomnożeniu licznika i mianownika przez
+$e^{-1/\varepsilon}$ otrzymujemy
 \[
  u_\varepsilon(x)=\frac{e^{-(1-x)/\varepsilon}
                         -e^{-1/\varepsilon}}
@@ -31,7 +41,12 @@ Równanie z $\varepsilon=0$ daje $u'=0$,
 które nie może spełnić jednocześnie obu warunków.
 Dla każdego ustalonego $x<1$ mamy
 $u_\varepsilon(x)\to0$, a $u_\varepsilon(1)=1$.
-Zbieżność nie jest jednostajna.
+Zbieżność nie jest jednostajna, bo granica
+punktowa jest nieciągła w $1$, podczas gdy
+jednostajna granica funkcji ciągłych byłaby ciągła.
+Można to też zobaczyć w punktach $x=1-\varepsilon$,
+gdzie $u_\varepsilon(x)\to e^{-1}>0$, a granica
+punktowa ma wartość zero.
 Dla zmiennej wewnętrznej $t=(1-x)/\varepsilon$
 mamy $u_\varepsilon(1-\varepsilon t)\to e^{-t}$
 jednostajnie dla $t$ w ograniczonym przedziale.
@@ -41,7 +56,10 @@ spełnia nawet oszacowanie
  \sup_{0\le x\le1}|u_\varepsilon(x)-U_\varepsilon(x)|
  \le\frac{e^{-1/\varepsilon}}{1-e^{-1/\varepsilon}},
 \]
-co wynika z bezpośredniego odjęcia wzorów.
+gdyż różnica wynosi
+$-e^{-1/\varepsilon}(1-e^{-(1-x)/\varepsilon})/
+(1-e^{-1/\varepsilon})$, której moduł jest
+ograniczony przez prawą stronę.
 \end{przyklad}
 
 \begin{stwierdzenie}[Równowaga składników różniczkowych]
@@ -122,10 +140,13 @@ na $[0,1]$ z
 \atlasref{RRZ-06::rrz:thm:picard-local}{RRZ-06}
 i przedłużenia jak w dowodzie twierdzenia
 \ref{asy:thm:ode-regular-perturbation}.
-Wartość w $1$ jest afiniczna
-względem $s$, bo różnice rozwiązań
-spełniają równanie jednorodne. Współczynnik
-tej funkcji afinicznej to $v(1)$,
+Niech $u_0$ będzie rozwiązaniem z warunkami
+$u_0(0)=\alpha$, $u_0'(0)=0$. Z liniowości
+i jednoznaczności zagadnienia początkowego
+rozwiązanie o początkowej pochodnej $s$ ma
+postać $u_s=u_0+s v$. Wartość w $1$ jest
+zatem afiniczna i współczynnikiem przy $s$
+jest $v(1)$,
 gdzie $L_\varepsilon v=0$, $v(0)=0$,
 $v'(0)=1$. Gdyby $v(1)=0$, zasada
 porównania zastosowana do $v,-v$
@@ -168,8 +189,10 @@ Wtedy
  \ge\frac{\kappa(b_0-\kappa)}{\varepsilon}E.
 \]
 Ponadto $L_\varepsilon(1+x)\ge b_0$.
-Dla odpowiednio dużej stałej $M$,
-niezależnej od $\varepsilon$, funkcja
+Wybieramy jawnie
+$M\ge C\max\{1,b_0^{-1},[\kappa(b_0-\kappa)]^{-1}\}$.
+Ponieważ $E=e^{-\kappa t}\ge e^{-\sigma t}$
+dla $t\ge0$, funkcja
 $V=M\varepsilon^{p+1}(1+x+E)$
 spełnia
 \[
@@ -225,9 +248,17 @@ Część zewnętrzną konstruujemy z równań
 \]
 Ponieważ $b$ jest dodatnia, są to liniowe
 równania pierwszego rzędu o gładkich
-współczynnikach. Każde ma jedno gładkie
-rozwiązanie na przedziale (np. przez
-czynnik całkujący). Zatem
+współczynnikach. Niech $g_0=f$, $g_k=u_{k-1}''$ dla $k\ge1$
+oraz $A_0=\alpha$, $A_k=0$ dla $k\ge1$.
+Dla $B(x)=\int_0^x c(s)/b(s)\,ds$ równanie
+$bu_k'+cu_k=g_k$ jest równoważne
+$(e^{B(x)}u_k(x))'=e^{B(x)}g_k(x)/b(x)$.
+Całkując, dostajemy jedyne rozwiązanie
+\[
+ u_k(x)=e^{-B(x)}
+ \left(A_k+\int_0^x e^{B(s)}\frac{g_k(s)}{b(s)}\,ds\right).
+\]
+Indukcyjnie jest ono gładkie. Zatem
 $L_\varepsilon\sum_{k=0}^N\varepsilon^ku_k-f
 =-\varepsilon^{N+1}u_N''$.
 
@@ -272,13 +303,19 @@ Dla wielomianu $P$ mamy
 Jeśli prawa strona jest $e^{-b_*t}Q(t)$,
 gdzie $Q$ jest wielomianem, można rozwiązać
 $b_*P'-P''=Q$ przez porównywanie
-współczynników od najwyższej potęgi:
-dla $R=P'$ jest to trójkątowy operator
-$b_*R-R'$ z niezerową przekątną $b_*$,
-odwracalny w przestrzeni wielomianów
-stopnia nie większego niż $\deg Q$.
-Całkując $R$, wybieramy stałą $P(0)$
-z warunku brzegowego. Rozwiązanie
+współczynników od najwyższej potęgi. Jawnie
+dla $R=P'$ i $d=\deg Q$ (dla $Q=0$ przyjmujemy
+$R=0$) mamy
+\[
+ R(t)=\sum_{j=0}^d b_*^{-j-1}Q^{(j)}(t),
+ \qquad P(t)=P(0)+\int_0^t R(s)\,ds.
+\]
+Rzeczywiście $b_*R-R'=Q$, ponieważ suma
+teleskopuje i $Q^{(d+1)}=0$. Gdyby niezerowy
+wielomian $R$ spełniał $b_*R-R'=0$, jego
+współczynnik wiodący pomnożony przez $b_*$
+nie mógłby się wyzerować. Zatem $R$ jest jedyny,
+a $P(0)$ ustalamy z warunku brzegowego. Rozwiązanie
 jest więc jednoznaczne w klasie wielomianu
 razy $e^{-b_*t}$.
 
@@ -298,8 +335,12 @@ potęgę parametru. Wyrazy skończonych
 rozwinięć niezlikwidowane przez rekurencję
 mają wykładnik $\ge N$. Pochodna każdego
 $w_k$ jest wielomianem razy $e^{-b_*t}$.
-Stosując $(1+t)^M e^{-b_*t}\le C_Me^{-b_*t/2}$,
-uzyskujemy residuum całego przybliżenia
+Dla $t\ge1$ z szeregu wykładniczej
+$e^{b_*t/2}\ge(b_*t/2)^M/M!$ wynika
+$(1+t)^M e^{-b_*t/2}\le M!(4/b_*)^M$,
+a na $[0,1]$ czynnik jest ograniczony przez $2^M$.
+Zatem $(1+t)^M e^{-b_*t}\le C_Me^{-b_*t/2}$
+i uzyskujemy residuum całego przybliżenia
 $O(\varepsilon^{N+1})+
 O(\varepsilon^N e^{-b_*t/2})$.
 W punkcie $x=0$ mamy $t=1/\varepsilon$,
@@ -403,13 +444,17 @@ Niech
 Dla ustalonego $x>0$ jest to $o(\varepsilon^M)$
 dla każdego $M>0$, jednostajnie na zwartych
 podprzedziałach $(0,1]$: dla małego parametru
-$|x-\sqrt\varepsilon|\ge x/2$.
+$|x-\sqrt\varepsilon|\ge x/2$. Jeśli $x\ge a>0$,
+to $f_\varepsilon(x)\le e^{-a^2/(4\varepsilon^{3/2})}$;
+dzieląc przez $\varepsilon^M$ otrzymujemy granicę
+zero z przewagi wykładniczej nad potęgą.
 W zmiennej wewnętrznej $t=x/\varepsilon$
 dla $t$ w ograniczonym przedziale
 $|\varepsilon t-\sqrt\varepsilon|\ge
-\sqrt\varepsilon/2$, więc również
-$f_\varepsilon(\varepsilon t)=o(\varepsilon^M)$
-dla każdego $M$. Oba rozwinięcia Poincarégo
+\sqrt\varepsilon/2$, więc
+$f_\varepsilon(\varepsilon t)\le e^{-1/(4\sqrt\varepsilon)}$
+i również $f_\varepsilon(\varepsilon t)=o(\varepsilon^M)$
+dla każdego $M>0$ jednostajnie w tym przedziale. Oba rozwinięcia Poincarégo
 w tych skalach są zerowe i formalnie mają
 zerową część wspólną. Jednak w skali pośredniej
 $x=\sqrt\varepsilon$ wartość wynosi $1$,
@@ -467,10 +512,12 @@ odpowiednio przez $\|c'\|_\infty x$ i
 $\|c'\|_\infty(1-x)$. Ponieważ
 $\sup_{t\ge0} t e^{-at}=1/(ae)$,
 oba składniki residuum mają normę
-$O(\varepsilon)$. Błąd na końcach
-jest wykładniczo mały, bo każdy
-wykładnik z makroskopowej odległości
-od swojego brzegu zanika.
+$O(\varepsilon)$. Istotnie $\sup_{x\in[0,1]}x e^{-ax/\varepsilon}
+\le\varepsilon/(ae)$ i analogicznie dla drugiego
+końca. Błędy brzegowe są dokładnie
+$U(0)-\alpha=(\beta-v(1))e^{-b/\varepsilon}$ oraz
+$U(1)-\beta=(\alpha-v(0))e^{-a/\varepsilon}$;
+oba są wykładniczo małe.
 Dla $e=u_\varepsilon-U$ mamy
 $|M_\varepsilon e|\le C\varepsilon$,
 $|e(0)|,|e(1)|\le C\varepsilon$.
@@ -525,8 +572,9 @@ przedziale z danymi przeciwnymi tym
 błędom. Istnienie i jednoznaczność
 wynikają z liniowego układu
 dla współczynników $e^{x/\varepsilon}$
-i $e^{-x/\varepsilon}$, którego
-wyznacznik ma moduł
+i $e^{-x/\varepsilon}$, którego macierz to
+$\begin{pmatrix}1&1\\e^{1/\varepsilon}&e^{-1/\varepsilon}\end{pmatrix}$.
+Jej wyznacznik ma moduł
 $e^{1/\varepsilon}-e^{-1/\varepsilon}>0$.
 Wtedy $u=U+v$ spełnia wszystkie
 warunki. Stała bariera równa maksimum
@@ -536,10 +584,14 @@ z dowodu twierdzenia
 \ref{asy:thm:reaction-diffusion-layers}.
 Różnica dwóch rozwiązań zagadnienia
 transmisji spełnia jednorodne równanie
-na całym przedziale, gdyż ciągłość
-$u$ oraz równanie implikują równość
-jednostronnych wartości drugiej pochodnej
-w $\xi$. Z jednoznaczności jednorodnego
+na całym przedziale, gdyż dla różnicy $w$ mamy $w''=w/\varepsilon^2$
+po obu stronach, a $w,w'$ są ciągłe w $\xi$.
+Jednostronne granice $w''$ są równe
+$w(\xi)/\varepsilon^2$; z twierdzenia o wartości
+średniej zastosowanego do ciągłej $w'$ na
+każdym z dwóch jednostronnych przedziałów
+wynika istnienie $w''(\xi)$ o tej samej wartości.
+Zatem $w\in C^2([0,1])$. Z jednoznaczności jednorodnego
 zagadnienia dostajemy jedyność.
 \end{proof}
 
@@ -570,13 +622,16 @@ na przedziałach ograniczonych i granic.
 Równanie daje ograniczoność $u''$
 (dla ustalonego $\varepsilon$),
 więc $u'$ jest jednostajnie ciągła.
-Gdyby $u'$ nie zmierzała do zera
-na którymś z końców prostej, jednostajna
-ciągłość i nieujemność dostarczyłyby
-ciągu rozłącznych odcinków jednakowej
-długości z jednakowym dodatnim
-ograniczeniem od dołu; całka byłaby
-nieskończona. Mamy więc $u'\to0$
+Gdyby na przykład na prawym końcu $u'$ nie
+zmierzała do zera, istniałoby $\eta>0$ i ciąg
+$x_n\to+\infty$ z $u'(x_n)\ge2\eta$.
+Z jednostajnej ciągłości istnieje $d>0$ takie,
+że $|u'(x)-u'(x_n)|\le\eta$ dla $|x-x_n|\le d$.
+Wybieramy podciąg o odstępach większych niż $2d$.
+Wtedy całka $u'$ po sumie jego pierwszych $m$
+rozłącznych odcinków wynosi co najmniej $2md\eta$,
+co przeczy całce równej 2. Analogicznie na
+lewym końcu. Mamy więc $u'\to0$
 na obu końcach.
 
 Mnożąc równanie przez $u'$,
@@ -594,9 +649,12 @@ od jedynego punktu $\xi$ z $u(\xi)=0$ daje
 \]
 Funkcja po lewej to $\operatorname{artanh}u(x)$,
 zatem otrzymujemy podaną rodzinę.
-Bezpośrednia kontrola pochodnych
-dowodzi, że każda jej funkcja rozwiązuje
-równanie i spełnia warunki graniczne.
+Odwrotnie, dla $u(x)=\tanh((x-\xi)/(\sqrt2\varepsilon))$
+mamy $u'=(1-u^2)/(\sqrt2\varepsilon)>0$ i
+$u''=-u(1-u^2)/\varepsilon^2$. Stąd
+$-\varepsilon^2u''+u^3-u=u(1-u^2)+u^3-u=0$.
+Z definicji tangensa hiperbolicznego po obu
+stronach granice wynoszą odpowiednio $-1,1$.
 Parametr przesunięcia odpowiada
 niejednoznaczności, a w linearyzacji
 wokół profilu pojawia się niezerowe

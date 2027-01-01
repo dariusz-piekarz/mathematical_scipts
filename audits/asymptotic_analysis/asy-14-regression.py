@@ -43,4 +43,17 @@ for rho in range(1,10):
 # Positive coefficient sequence with alternating values: exact partial sum.
 for n in range(100):
  check(sum(2 if j%2==0 else 0 for j in range(n+1))==2*(n//2+1))
+# Exact Taylor coefficients for the compact-frequency positive kernel.
+# Integral of y^(2n)(2-y) on [0,2] is computed by monomial primitives.
+for n in range(50):
+ moment=Q(1,2)*(Q(2**(2*n+2),2*n+1)-Q(2**(2*n+2),2*n+2))
+ check((-1)**n*moment/factorial(2*n)==Q((-1)**n*2**(2*n+1),factorial(2*n+2)))
+# Monotone discrete averages, both directions, including jump values.
+for n in range(2,30):
+ for m in range(n):
+  for p in (n+1,n+3,n+10):
+   a=[Q(j*j+3*j,7) for j in range(p+1)]
+   left=sum(a[m+1:n+1])/(n-m); right=sum(a[n+1:p+1])/(p-n)
+   check(left<=a[n]<=right)
+   check(-left>=-a[n]>=-right)
 print(f'ASY-14: {count} exact assertions PASS')

@@ -38,7 +38,12 @@ na końcach). Równanie dla $w$ jest
 \end{lemat}
 \begin{proof}
 Pochodna $s'=p>0$ jest ograniczona od dołu,
-więc odwrotność ma odpowiednią regularność.
+więc $s$ jest ściśle rosnąca i odwzorowuje
+$I$ na $[0,S]$. Z twierdzenia o lokalnej funkcji
+odwrotnej $x'(s)=1/p(x(s))$; skoro $p\in C^2$,
+reguła łańcuchowa zastosowana kolejno do tego
+wzoru daje $x\in C^3$, także z pochodnymi
+jednostronnymi przy końcach.
 Niech $h=q^{-1/4}=p^{-1/2}$.
 Różniczkując względem $x$, otrzymujemy
 \[
@@ -49,9 +54,16 @@ Ponieważ $h'/h=-p'/(2p)$,
 współczynnik $w'$ jest zerowy.
 Równanie daje
 $w''=\eta\varepsilon^{-2}w-
-h''w/(hp^2)$. Obliczenie
-$h''/h=-q''/(4q)+5(q')^2/(16q^2)$
-oraz $p^2=q$ kończą dowód.
+h''w/(hp^2)$. Z $h=q^{-1/4}$ mamy
+$h'/h=-q'/(4q)$ i
+\[
+ \frac{h''}h=\left(\frac{h'}h\right)'
+ +\left(\frac{h'}h\right)^2
+ =-\frac{q''}{4q}+\frac{(q')^2}{4q^2}
+ +\frac{(q')^2}{16q^2}
+ =-\frac{q''}{4q}+\frac{5(q')^2}{16q^2}.
+\]
+Po podzieleniu przez $p^2=q$ otrzymujemy wzór na $r$.
 \end{proof}
 
 \section{Równanie całkowe Volterry i rekurencja amplitud}
@@ -103,13 +115,23 @@ Stąd
  \int_{s_0}^s e^{-2\sigma(s-t)/\varepsilon}
                     (r(t)A(t)+g(t))\,dt.
 \]
-Całkujemy od $s_0$ do $s$ i zmieniamy
-kolejność całkowania na skończonym
-trójkącie. Przy $s<s_0$ obie całki
-mają odpowiednią orientację; wynik
-można także sprawdzić przez bezpośrednie
-różniczkowanie równania całkowego.
-Dostajemy wskazane jądro.
+Całka funkcji $e^{-2\sigma(s-s_0)/\varepsilon}$
+od $s_0$ do $s$ jest równa
+$\varepsilon(1-e^{-2\sigma(s-s_0)/\varepsilon})/(2\sigma)$.
+Dla drugiego składnika niech $b(t)=r(t)A(t)+g(t)$.
+Wzór
+$J(s)=\int_{s_0}^s K_\varepsilon(s,t)b(t)\,dt$
+ma $J(s_0)=0$ i, również dla $s<s_0$,
+\[
+ J'(s)=\int_{s_0}^s e^{-2\sigma(s-t)/\varepsilon}
+ b(t)\,dt,
+\]
+ponieważ $K_\varepsilon(s,s)=0$.
+To jest dokładnie całka od $s_0$ do $s$
+druga w równaniu dla pochodnej po jeszcze jednym
+całkowaniu. Zatem równanie Volterry jest równoważne
+równaniu początkowemu: dwukrotne różniczkowanie
+odtwarza równanie i obie dane.
 Dla $\sigma=1$ w przedziale od $s_0=0$
 zachodzi $s-t\ge0$, a dla $\sigma=-1$
 i $s_0=S$ zachodzi $s-t\le0$.
@@ -123,15 +145,24 @@ $\varepsilon(|d_0|+S\|g\|_\infty)$
 i całkę z
 $\varepsilon\|r\|_\infty |A(t)|$
 od początku w kierunku propagacji.
-Do oszacowania stosujemy nierówność
-Gronwalla z RRZ-09
-(\atlasref{RRZ-09::rrz:thm:gronwall-continuous}{RRZ-09}),
-po odwróceniu zmiennej gdy $s_0=S$.
-Jeżeli w nierówności całkowej pozostawimy
-$|r(t)|$ zamiast jego supremum, otrzymujemy
-ostrzejszy czynnik
-$\exp(\varepsilon\int_0^S |r(t)|\,dt)$
-w pierwszym oszacowaniu.
+Parametryzujemy kierunek przez $s=s_0+\delta u$,
+$0\le u\le S$, gdzie $\delta=1$ dla $s_0=0$,
+$\delta=-1$ dla $s_0=S$. Niech
+$C=\varepsilon(|d_0|+S\|g\|_\infty)$ i
+$H(u)=C+\varepsilon\int_0^u
+ |r(s_0+\delta v)|\,|A(s_0+\delta v)|\,dv$.
+Mamy $|A(s_0+\delta u)|\le H(u)$ oraz
+$H'(u)\le\varepsilon|r(s_0+\delta u)|H(u)$.
+Mnożąc przez czynnik całkujący, dostajemy
+\[
+ H(u)\le C\exp\left(\varepsilon\int_0^u
+ |r(s_0+\delta v)|\,dv\right)
+ \le C e^{\varepsilon\|r\|_\infty S}.
+\]
+Otrzymujemy nawet ostrzejszy czynnik
+$\exp(\varepsilon\int_0^S |r(t)|\,dt)$.
+Jest to zastosowanie nierówności Gronwalla
+(\atlasref{RRZ-09::rrz:thm:gronwall-continuous}{RRZ-09}).
 Drugie oszacowanie wynika wprost
 z równania dla pochodnej i ograniczenia
 modułu wykładnika. Różniczkowanie
@@ -192,9 +223,14 @@ Składnik resztowy jest dokładnie równy
  A_N''+2\sigma A_N'/\varepsilon-rA_N
  =\varepsilon^N(a_{N,\sigma}''-r a_{N,\sigma}).
 \]
-Współczynniki są gładkie na zwartym
-przedziale i wyznaczone jednoznacznie
-przez całkowanie z podanego punktu.
+Jawna rekurencja całkowa
+\[
+ a_{k+1,\sigma}(s)=\frac1{2\sigma}\int_{s_\sigma}^s
+ (r(t)a_{k,\sigma}(t)-a_{k,\sigma}''(t))\,dt
+\]
+wyznacza gładkie współczynniki jednoznacznie
+indukcyjnie od $a_{0,\sigma}=1$. Na zwartym
+przedziale wszystkie ich pochodne są ograniczone.
 
 Aby nie wybierać innego rozwiązania dla
 każdego $N$, stosujemy twierdzenie
@@ -222,10 +258,16 @@ $E'(s_\sigma)=O(\varepsilon^{N+1})$
 i spełnia równanie z lematu
 \ref{asy:lem:wkb-volterra}
 z $g=-\varepsilon^N(a_{N,\sigma}''-r a_{N,\sigma})$.
-Oba oszacowania stamtąd dają
-$\|E\|_\infty=O(\varepsilon^{N+1})$
-i $\varepsilon\|E'\|_\infty
-=O(\varepsilon^{N+1})$.
+Dla $0<\varepsilon\le1$ mamy
+$\|g\|_\infty\le C_N\varepsilon^N$,
+$|E'(s_\sigma)|\le C_N\varepsilon^{N+1}$.
+Pierwsze oszacowanie Volterry daje
+$\|E\|_\infty\le C_N'(\varepsilon^{N+2}+S\varepsilon^{N+1})$
+z jednostajnym wykładnikiem.
+Drugie daje
+$\varepsilon\|E'\|_\infty\le C_N''(
+\varepsilon^{N+2}+S\varepsilon^{N+1}+S\varepsilon^{N+2})$.
+Oba są rzędu $O(\varepsilon^{N+1})$.
 Wracamy do zmiennej $x$ przez
 transformację Liouville’a--Greena.
 \end{proof}
@@ -257,9 +299,15 @@ e^{\pm\sigma s/\varepsilon}
 (\pm\sigma+O(\varepsilon))$,
 z twierdzenia \ref{asy:thm:wkb-all-orders}
 dla $N=0$.
-Wrońskian pomnożony przez $\varepsilon$
-jest więc równy $-2\sigma+O(\varepsilon)$,
-niezerowy dla małego parametru.
+Wrońskian po wyłączeniu czynników fazowych
+ma postać
+\[
+ \varepsilon\mathcal W(w_\sigma,w_{-\sigma})
+ =(1+O(\varepsilon))(-\sigma+O(\varepsilon))
+ -(\sigma+O(\varepsilon))(1+O(\varepsilon))
+ =-2\sigma+O(\varepsilon).
+\]
+Nie znika dla małego parametru.
 Transformacja $y=q^{-1/4}w$ z dodatnią
 zmianą zmiennej zachowuje liniową niezależność.
 Dla $\eta=-1$ punkty początkowe obu amplitud
@@ -336,9 +384,11 @@ będzie krzywą klasy $C^1$ o skończonej
 długości $\ell$ i $\sigma\ne0$.
 Załóżmy, że funkcja
 $u\mapsto\Re(\sigma\gamma(u))$ jest
-niemalejąca. Niech funkcje $r,g,A$
-będą holomorficzne w otoczeniu
-krzywej i niech
+niemalejąca. Niech funkcje $r,g,A$ będą holomorficzne
+w otoczeniu krzywej (dopuszczamy również
+kiełki holomorficzne przedłużone wzdłuż krzywej,
+z zachowaniem ich wartości i pochodnych dla
+każdego parametru krzywej) i niech
 $A''+2\sigma A'/\varepsilon=rA+g$
 względem zmiennej zespolonej,
 $A(\gamma(0))=0$, $A'(\gamma(0))=d_0$.
@@ -351,7 +401,8 @@ Dla $\varepsilon>0$ mamy
                     \ell\|r\|_\gamma\right).
 \]
 Tu $\|r\|_\gamma$ oznacza supremum modułu
-po krzywej. Analogiczne oszacowanie
+po parametrze krzywej (dla przedłużanych
+kiełków uwzględniamy aktualną gałąź). Analogiczne oszacowanie
 $\varepsilon\|A'\|_\gamma$
 wynosi
 $\varepsilon(|d_0|+\ell\|g\|_\gamma+
@@ -369,10 +420,26 @@ $s=\gamma(u)$, tak jak w lemacie
  (1-e^{-2\sigma(s-t)/\varepsilon})
  (r(t)A(t)+g(t))\,dt .
 \]
-Można sprawdzić tę identyczność przez
-całkowanie pochodnej czynnika
-całkującego i następnie przez części
-w całce po krzywej.
+Ściślej, w parametrze $u$ reguła łańcuchowa
+daje
+\[
+ \frac d{du}\bigl(e^{2\sigma(\gamma(u)-s_0)/\varepsilon}
+ A'(\gamma(u))\bigr)
+ =e^{2\sigma(\gamma(u)-s_0)/\varepsilon}
+ (rA+g)(\gamma(u))\gamma'(u).
+\]
+Całkujemy od $0$ do $u$. W równaniu na
+$A'(\gamma(u))$ pojawia się jądro
+$e^{-2\sigma(\gamma(u)-\gamma(v))/\varepsilon}$.
+Teraz różniczkujemy prawą stronę wzoru na $A$
+względem $u$: składnik brzegowy jądra znika,
+a pochodna jądra wnosi czynnik
+$\gamma'(u)e^{-2\sigma(\gamma(u)-\gamma(v))/\varepsilon}$.
+Otrzymujemy dokładnie $\gamma'(u)A'(\gamma(u))$;
+zgodność wartości w $u=0$ dowodzi identyczności.
+Rachunek jest ważny również dla przedłużanych
+kiełków, gdyż wykonuje się w parametrze $u$,
+nie wymaga niezależności całki od drogi.
 Dla wcześniejszego punktu $t=\gamma(v)$,
 $v\le u$, założenie daje
 $\Re(\sigma(s-t))\ge0$, zatem
@@ -434,10 +501,21 @@ z poprzedniego dysku. Można ograniczyć
 się do krzywej, nie deklarując
 jednoznaczności na całym obszarze
 o dowolnej topologii.
-Na skończonej krzywej w otwartym
-zbiorze współczynniki i reszty
-są ograniczone (dla przedłużonego
-wzdłuż krzywej kiełka).
+Zwartość obrazu krzywej w obszarze fazowym
+daje dodatnią odległość od jego dopełnienia
+(jeśli obszar jest całą płaszczyzną, wybieramy
+dowolny dodatni promień). Jednostajna ciągłość
+$\gamma$ daje skończony podział parametru,
+na którym każdy fragment mieści się w dysku
+zawartym w obszarze, przecinającym poprzedni
+fragment przy wspólnym punkcie końcowym.
+Indukcyjnie lokalne całkowanie rekurencji
+oraz kontynuacja na kolejny dysk definiują
+kiełki $a_k$ wzdłuż całej krzywej. Na każdym
+zamkniętym podfragmencie współczynniki i ich
+pochodne są ciągłe, stąd dla ustalonego $N$
+residuum $a_N''-ra_N$ jest ograniczone na
+całym parametrze $[0,1]$.
 Dokładne rozwiązanie liniowego
 równania również przedłuża się
 wzdłuż krzywej: na skończonym
@@ -538,6 +616,6 @@ zwrotnych), porównawczo Olver,
 \emph{Asymptotics and Special Functions} (1997).
 Podane konstrukcje i oszacowania
 są własnymi konsekwencjami równania
-Volterry i wcześniejszej realizacji
-dżetów Borela; przypadek prostego zera
+całkowego Volterry i wcześniejszego twierdzenia
+Borela o realizacji dżetów; przypadek prostego zera
 pozostaje zakresem następnego rozdziału.

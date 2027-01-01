@@ -1,6 +1,7 @@
 # RC — Równania całkowe
 
-Propozycja 32 rozdziałów, 1 I 2027, do zatwierdzenia.
+Plan 32 rozdziałów zatwierdzony 1 I 2027, 23:38:49 CET.
+Kolejność: po pełnym odbiorze TA, przed AN i NRC.
 Jeden samodzielny tom teoretyczny. Nie przenosimy dowodów
 kanonicznych z innych tomów; RC ma własną teorię jąder,
 rozwiązywalności, stabilności i zastosowań. Numeryczne równania

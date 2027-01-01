@@ -3,20 +3,21 @@
 **Plan 24 rozdziałów zatwierdzony 1 I 2027 o 00:57:04 CET.**
 **Aktualizacja kolejności 1 I 2027, 20:35 CET:** bezpośrednio po pełnym
 odbiorze i PDF rozszerzonego ANI3. ANI4-57, TA i AN odłożone.
+**Aktualizacja 1 I 23:47 CET:** przed TA ponowny audyt ASY, TCN oraz ANI1–4, następnie TA, RC, AN (z migracją) i NRC.
 Wyraźnie rozwijamy związki z ciałami Hardiego; zachowujemy
 istniejące kanoniczne dowody.
 
 ## Właściciele i granice zakresu
 
 Przegląd ITER6 7b7abb0: AM1-27 rachunek symboli Landaua i skale,
-AM1-31 Euler–Maclaurin z resztami, AM1-35 podstawowa metoda Laplace'a,
-Stirling, Gamma/Beta i funkcje specjalne; AM2-32 całki zależne od parametru.
-AZ1-47/48/50: funkcje Gamma/Beta, theta i transformata Mellina,
-lemat tauberowski Newmana i PNT, Bessel/Airy/hipergeometryczne.
-DT-24/25: transformacje Laplace'a, Mellina/Hankela i odwracanie.
+AM1-31 wzór Eulera–Maclaurina z resztami, AM1-35 podstawowa metoda Laplace'a,
+rozwinięcie Stirlinga, funkcje Gamma i Beta oraz funkcje specjalne; AM2-32 całki zależne od parametru.
+AZ1-47/48/50: funkcje Gamma i Beta, theta i transformata Mellina,
+lemat tauberowski Newmana i PNT, funkcje Bessela, funkcje Airy’ego i funkcje hipergeometryczne.
+DT-24/25: transformaty Laplace'a, Mellina i Hankela oraz ich odwracanie.
 PDE-30/31: homogenizacja, faza niestacjonarna, symbole i eikonal.
-RP1-19/21: Berry–Esseen, LLT, Cramér/Sanov.
-DA-20–27: uporządkowane ciała wartościowane, Hardy, Rosenlicht,
+RP1-19/21: oszacowanie Berry’ego–Esseena, lokalne twierdzenie graniczne, twierdzenia Craméra i Sanova.
+DA-20–27: uporządkowane ciała wartościowane, ciała Hardiego, twierdzenia Rosenlichta,
 asymptotyczne całkowanie, H-ciała, Newtonowskość i formalne transszeregi.
 ANI1-45/46: naturalna topologia, uzupełnienia, rachunek asymptotyczny
 w ciałach Hardiego i realizacje analityczne; ANI3-50: operatory
@@ -30,11 +31,11 @@ nowe rozdziały w istniejących tomach; użyć precyzyjnych atlasref.
 
 1. Rozwinięcia Poincarégo z jawnie oszacowaną resztą, skale
    potęgowo-logarytmiczne, jednostajność i wieloparametrowość.
-   Podrozdział: porządek dominacji na kiełkach Hardiego, wartościowanie
+   Podrozdział: porządek dominacji na kiełkach należących do ciała Hardiego, wartościowanie
    naturalne, skale o współkońcowych i niewspółkońcowych wartościach;
    przykład e^(-x) niewidoczny w skali x^(-n), z odsyłaczem ANI1-46.
 2. Działania na rozwinięciach, składanie i odwracanie,
-   różniczkowanie z dodatkowymi warunkami Cauchy'ego lub sektorowymi,
+   różniczkowanie z dodatkowymi oszacowaniami ze wzoru Cauchy'ego lub sektorowymi,
    całkowanie i kontrprzykłady nieuprawnionych operacji.
    Porównanie pochodnych i asymptotyczne całkowanie w ciele Hardiego
    (DA-22/23, ANI1-46), wskazanie warunków niezerowych wartości
@@ -49,76 +50,77 @@ nowe rozdziały w istniejących tomach; użyć precyzyjnych atlasref.
    Jeśli regularnie zmienny kiełek należy do ciała Hardiego
    zawierającego R(x), to x f'/f ma granicę równą indeksowi;
    pełny dowód z porównaniem ilorazów na [x,λx] i jawne
-   kontrprzykłady poza klasą Hardiego.
+   kontrprzykłady poza ciałami Hardiego.
 
 ## II. Klasyczne metody asymptotyczne (05–12)
 
-5. Sumy i ciągi: Euler–Maclaurin jako narzędzie (odsyłacz AM1-31),
-   pełne rozwinięcie Stirlinga/log Γ, szereg harmoniczny,
+5. Sumy i ciągi: wzór Eulera–Maclaurina jako narzędzie (odsyłacz AM1-31),
+   pełne rozwinięcie Stirlinga/logarytmu funkcji Gamma, szereg harmoniczny,
    dokładne reszty z wielomianami Bernoulliego.
 6. Rekurencje i funkcje tworzące: dominująca osobliwość,
-   Darboux, transfer współczynników w obszarze typu Δ z hipotezami.
+   metoda Darboux, transfer współczynników w obszarze typu Δ z hipotezami.
 7. Lemat Watsona i całki na końcach: ogólne potęgi/logarytmy,
    kontrola ogonów i reszty.
 8. Metoda Laplace'a: wiele maksimów i wymiarów, brzegi
    i ekstrema zdegenerowane; podstawowy przypadek AM1-35.
-9. Całki oscylacyjne, faza niestacjonarna, van der Corput,
+9. Całki oscylacyjne, faza niestacjonarna, oszacowania van der Corputa,
    wielokrotne całkowanie przez części.
 10. Faza stacjonarna, niezdegenerowany Hessian, sygnatura,
     oszacowania pełnej reszty, przykłady zdegenerowane w 1D.
 11. Zespolona metoda punktu siodłowego/największego spadku,
     deformacja konturu, punkt końcowy, osobliwości i gałęzie.
-12. Asymptotyka jednostajna: koalescencja siodeł (Chester–Friedman–Ursell,
-    Airy), siodło z końcem (erfc/parabolic cylinder) przy właściwych warunkach.
+12. Asymptotyka jednostajna: koalescencja siodeł (metoda Chester–Friedmana–Ursella,
+    funkcje Airy’ego), siodło z końcem (dopełniająca funkcja błędu i funkcje parabolicznego walca) przy właściwych warunkach.
 
 ## III. Transformaty i funkcje specjalne (13–16)
 
-13. Mellin: odwracanie, przesunięcie konturu, bieguny/logarytmy,
-    reszta z oszacowania pionowego; Mellin–Barnes i sumy harmoniczne.
+13. Transformata Mellina: odwracanie, przesunięcie konturu, bieguny/logarytmy,
+    reszta z oszacowania pionowego; całki Mellina–Barnesa i sumy harmoniczne.
 14. Twierdzenia abelowskie i tauberowskie, warunki monotoniczności
-    i regularnej zmienności, Hardy–Littlewood–Karamata,
-    Laplace–Stieltjes i monotone density; Wiener–Ikehara tylko
+    i regularnej zmienności, twierdzenie Hardy’ego–Littlewooda–Karamaty,
+    transformata Laplace’a–Stieltjesa i twierdzenie o monotonicznej gęstości;
+    twierdzenie Wienera–Ikehary tylko
     przy dokładnych hipotezach i właściwych podstawach.
-15. Asymptotyka Gamma/Beta i funkcji niezupełnych, erf/E1,
+15. Asymptotyka funkcji Gamma i Beta oraz funkcji niezupełnych, funkcja błędu i całka wykładnicza,
     jednostajne sektory i strefy przejściowe.
-16. Bessel/Hankel dla dużego argumentu i rzędu, Debye,
-    Airy w punkcie przejścia, hipergeometryczne jako przykład,
+16. Funkcje Bessela i Hankela dla dużego argumentu i rzędu, rozwinięcia Debye’a,
+    funkcje Airy’ego w punkcie przejścia, funkcje hipergeometryczne jako przykład,
     bez powtórzeń ich konstrukcji z AZ1 i AM1.
 
 ## IV. Metody perturbacyjne (17–21)
 
-17. Perturbacje regularne, dominant balance, warunki istnienia
+17. Perturbacje regularne, równowaga dominująca, warunki istnienia
     i relacja residuum–błąd.
-18. Perturbacje osobliwe ODE, warstwy brzegowe i wewnętrzne,
-    skalowanie, matching Van Dyke'a, rozwiązania złożone.
-19. Wiele skal, Poincaré–Lindstedt, uśrednianie z przedziałami
+18. Perturbacje osobliwe równań różniczkowych zwyczajnych, warstwy brzegowe i wewnętrzne,
+    skalowanie, reguła dopasowania Van Dyke'a, rozwiązania złożone.
+19. Metoda wielu skal, metoda Poincarégo–Lindstedta, uśrednianie z przedziałami
     ważności, usuwanie sekularności.
-20. WKB/Liouville–Green dla ε²y''=Qy, rekurencja amplitud
-    i kontrola reszty przez równanie Volterry, bez punktów zwrotnych.
-21. Prosty punkt zwrotny, Airy, wzory połączeń i jednostajna reszta;
+20. Metoda WKB i transformacja Liouville’a–Greena dla ε²y''=Qy, rekurencja amplitud
+    i kontrola reszty przez równanie całkowe Volterry, bez punktów zwrotnych.
+21. Prosty punkt zwrotny, funkcje Airy’ego, wzory połączeń i jednostajna reszta;
     odsyłacze do eikonalu/transportu PDE i homogenizacji.
 
 ## V. Szeregi rozbieżne i zaawansowana asymptotyka (22–24)
 
-22. Szeregi rozbieżne, Gevrey, optymalne obcięcie z faktyczną
+22. Szeregi rozbieżne, rozwinięcia Gevrey’ego, optymalne obcięcie z faktyczną
     granicą reszty, efekty ponad wszystkimi rzędami.
     Porównanie z niearchimedesowskim porządkiem wzrostu:
     szeregi formalne a rozwinięcia Poincarégo, płaskie
     kiełki, współkońcowość; wskazane ANI1-46 i DA-26.
 23. Sumowanie Borela–Laplace'a, sektory i wzrost transformaty,
-    sumowanie boczne, Stokes/anty-Stokes z jawną konwencją,
+    sumowanie boczne, kierunki Stokesa i anty-Stokesa z jawną konwencją,
     całka Eulera; nie mylić z lematem Borela.
 24. Podstawy resurgencji na konkretnym przykładzie analitycznej
     kontynuacji transformaty Borela i skoku Stokesa, związki
     z formalnymi transszeregami i ciałami Hardiego: konkretne
     skale logarytmiczno-wykładnicze, operacje formalne i realizacje
     w odpowiednich H-ciałach (DA-24–27, ANI1-45/46). Nie utożsamiać
-    sumowania analitycznego Borela z formalną sumowalnością Hahna
+    sumowania analitycznego metodą Borela z formalną sumowalnością szeregów w ciele Hahna
     ani z pełną topologią wartościowania; jawne kontrprzykłady.
-    Opcjonalny saddlepoint
-    probabilistyczny tylko jeśli nie ma go kanonicznie w RP.
-    Nie obiecywać resurgencji każdego szeregu Gevreya.
-    Pełna teoria Écalle'a/multisummability pozostaje osobnym
+    Opcjonalna metoda punktu siodłowego
+    w rachunku prawdopodobieństwa tylko jeśli nie ma go kanonicznie w RP.
+    Nie obiecywać resurgencji każdego szeregu Gevrey’ego.
+    Pełna teoria resurgencji Écalle’a i multisumowalności pozostaje osobnym
     potencjalnym zaawansowanym tomem.
 
 ## Źródła i odbiór

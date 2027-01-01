@@ -10,7 +10,7 @@ można zmieniać krzywą całkowania,
 ale tylko w granicach dopuszczonych
 przez holomorficzność, gałęzie i
 warunki w nieskończoności.
-Zasady Cauchy'ego i teoria residuów
+Twierdzenia całkowe Cauchy'ego i teoria residuów
 są w
 \atlasref{AZ1-07::az1:thm:global-cauchy}{AZ1-07}
 oraz \atlasref{AZ1-16::az1:thm:residue-theorem}{AZ1-16}.
@@ -109,15 +109,24 @@ Na mocy rozwinięcia Taylora
 \]
 dla funkcji holomorficznej $h$.
 W dostatecznie małym dysku
-$h(z)/h(z_0)$ przyjmuje wartości
-w dysku o środku 1 i promieniu
-mniejszym niż 1. Na tym dysku
-szereg dwumianowy definiuje
-holomorficzny pierwiastek o
-wartości 1 w 1. Wybieramy jeden
-z dwóch pierwiastków $h(z_0)$
-i mnożymy przez ten szereg, uzyskując
-holomorficzną $s(z)$ z $s^2=h$.
+$h(z)/h(z_0)=1+v(z)$ z $|v(z)|<1$.
+Dla $|v|<1$ tworzymy
+$L(v)=\sum_{n\ge1}(-1)^{n-1}v^n/n$.
+Szereg zbiega jednostajnie na mniejszych
+dyskach; przez różniczkowanie szeregu
+potęgowego $L'(v)=1/(1+v)$ i $L(0)=0$.
+Funkcja $e^{L(v)}/(1+v)$ jest holomorficzna
+na dysku, ma pochodną zero i wartość 1
+w zerze, więc $e^{L(v)}=1+v$.
+Wybieramy jedną z dwóch liczb $s_0$
+z $s_0^2=h(z_0)$ i definiujemy
+$s(z)=s_0\exp(L(v(z))/2)$.
+Wówczas $s$ jest holomorficzna i
+$s(z)^2=s_0^2(1+v(z))=h(z)$.
+Każdy inny holomorficzny pierwiastek
+na spójnym dysku różni się przez znak:
+iloraz dwóch jest ciągły i ma wartości
+wyłącznie $1,-1$.
 Połóżmy $w(z)=(z-z_0)s(z)$.
 Wtedy $w'(z_0)=s(z_0)\ne0$,
 więc twierdzenie o lokalnej
@@ -258,19 +267,27 @@ Dla parzystych momentów mamy
  =\sqrt{2\pi}\frac{(2j)!}{2^j j!}
  \lambda^{-j-1/2}.
 \]
-Dla dodatniej rzeczywistej $\lambda$
-wynika to z podstawienia
-$u=\sqrt\lambda w$ i rekurencji
-momentów Gaussa przez całkowanie
-przez części (przykład w
-rozdziale 8). Dla parametru
-zespolonego obie strony są
-holomorficzne w prawej półpłaszczyźnie
-dzięki lokalnej majorancie gaussowskiej
-i zasadzie identyczności; można
-również użyć lematu
-\ref{asy:lem:laplace-log-moments}
-z rozdziału 7.
+Dla dowolnego $\lambda$ z dodatnią częścią
+rzeczywistą korzystamy z parzystości
+i podstawienia $t=w^2/2$ na dodatniej półosi:
+\[
+ \int_{\mathbb R}e^{-\lambda w^2/2}w^{2j}\,dw
+ =2^{j+1/2}\int_0^\infty e^{-\lambda t}
+                                  t^{j-1/2}\,dt
+ =2^{j+1/2}\Gamma(j+1/2)\lambda^{-j-1/2}.
+\]
+Ostatnia równość wynika z Lematu
+\ref{asy:lem:laplace-log-moments} dla $m=0$.
+Z równania funkcyjnego funkcji Gamma
+i $\Gamma(1/2)=\sqrt\pi$ otrzymujemy
+\[
+ \Gamma(j+1/2)=\sqrt\pi\prod_{l=1}^j(l-1/2)
+  =\sqrt\pi\frac{(2j)!}{4^j j!}.
+\]
+Druga równość wynika z podziału iloczynu
+$(2j)!$ na czynniki parzyste i nieparzyste.
+Podstawienie daje dokładnie wcześniej
+wypisany wzór, także dla zespolonego parametru.
 Współczynniki Taylora to
 $A^{(2j)}(0)/(2j)!$,
 co daje podany szereg.
@@ -321,8 +338,11 @@ od $-\delta$ do $\delta$ i
 łukiem od $\delta$ do $w_+$.
 Całka po pierwotnej krzywej
 jest równa całce po tej nowej
-krzywej na mocy Cauchy'ego w
-dysku. Na obu łukach
+krzywej na mocy twierdzenia całkowego
+Cauchy'ego w dysku: ich różnica jest
+zamkniętą krzywą w dysku, a funkcja
+podcałkowa jest holomorficzna w otoczeniu
+jego domknięcia. Na obu łukach
 $\operatorname{Re}(\lambda w^2/2)
 \ge c_1|\lambda|$, ponieważ
 argument $\lambda w^2$ modulo
@@ -411,19 +431,25 @@ daje więc dokładnie
  I(x)=2\pi i\,e^{x(b-a)^2/2}
  +\int_{\mathbb R}\frac{e^{-xu^2/2}}{u+i(b-a)}\,du.
 \]
-Druga całka jest lokalnym modelem
-Gaussa w $u=0$. Dla $d=b-a>0$
-rozwijamy amplitudę
-$1/(u+id)=1/(id)-u/(id)^2+O(u^2)$
-na małym symetrycznym przedziale.
-Wyraz liniowy znika, a reszta
-jest $O(x^{-3/2})$ po skalowaniu
-$u=x^{-1/2}v$. Poza tym przedziałem
-amplituda ma moduł co najwyżej $1/d$,
-więc ogon jest wykładniczy jak
-w dowodzie twierdzenia
-\ref{asy:thm:complex-saddle}.
-Z całki Gaussa dostajemy podany wzór.
+Drugą całkę obliczamy bez dodatkowego
+lokalnego odcięcia. Dla $d=b-a>0$
+i każdego rzeczywistego $u$ mamy identyczność
+\[
+ \frac1{u+id}=\frac1{id}-\frac{u}{(id)^2}
+                  +\frac{u^2}{(id)^2(u+id)}.
+\]
+Po pomnożeniu przez $e^{-xu^2/2}$
+składnik liniowy jest nieparzysty i jego
+całka po $\mathbb R$ znika, a moduł
+ostatniego nie przekracza
+$d^{-3}u^2 e^{-xu^2/2}$, gdyż $|u+id|\ge d$.
+Po podstawieniu $u=x^{-1/2}v$ całka z
+tej majoranty wynosi
+$d^{-3}x^{-3/2}\int_{\mathbb R}v^2e^{-v^2/2}\,dv
+=d^{-3}\sqrt{2\pi}\,x^{-3/2}$.
+Stały składnik całkuje się do
+$\sqrt{2\pi/x}/(id)$, więc otrzymujemy
+podany wzór z jawną stałą błędu.
 W tym przypadku pominięcie residuum
 zmienia nawet wykładniczą skalę wyniku.
 \end{proof}
@@ -482,10 +508,16 @@ daje sumę potęg $v^{j/m}$ oraz
 błąd $O(v^{(N+1)/m})$.
 Twierdzenie
 \ref{asy:thm:watson-quantitative}
-z rozdziału 7 dla tej amplitudy
-daje dokładnie wyrażenie z Gamma
-i oszacowanie reszty, jednostajnie
-w sektorze. Jeśli występują dalsze
+z rozdziału 7 stosujemy dla wykładników
+$a_j=(\beta+j)/m$, $A=(\beta+N+1)/m$,
+stałych wielomianów
+$P_j=h^{(j)}(0)/(m j!)$ i wykładnika
+logarytmu $0$. Wszystkie $a_j$ są dodatnie,
+a ogon po każdym ustalonym małym
+dodatnim końcu jest całkowalny dzięki
+ciągłości $h(v^{1/m})$ na $[0,\delta^m]$.
+Wynika dokładnie wypisana suma z funkcją
+Gamma i oszacowanie reszty jednostajne w sektorze. Jeśli występują dalsze
 fragmenty konturu, po normalizacji
 ich wkład jest ograniczony
 wykładniczo jako długość razy

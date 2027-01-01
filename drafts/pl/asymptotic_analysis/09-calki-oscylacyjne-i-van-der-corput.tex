@@ -47,8 +47,13 @@ znikają na obu końcach, wszystkie
 składniki brzegowe znikają.
 \end{twierdzenie}
 \begin{proof}
-Dzięki warunkowi na pochodną
-$A_j\in C^{N-j}$ indukcyjnie.
+Niech $w=1/\phi'$. Ponieważ $|\phi'|\ge m$,
+funkcja $w$ jest klasy $C^N$.
+Jeżeli $A_j\in C^{N-j}$ dla $j<N$,
+to $wA_j\in C^{N-j}$ i
+$A_{j+1}=(wA_j)'\in C^{N-j-1}$.
+Od $A_0=a\in C^N$ daje to indukcyjnie
+żądaną regularność.
 Z równości
 $(e^{i\lambda\phi(t)})'=i\lambda\phi'(t)
 e^{i\lambda\phi(t)}$ wynika przez całkowanie
@@ -67,10 +72,23 @@ Wstawiając kolejne wyrażenia dla
 $j=0,\ldots,N-1$, otrzymujemy wzór.
 Moduł wykładniczej to 1, więc podana
 reszta wynika z nierówności całkowej.
-Indukcyjnie $A_j$ jest liniową kombinacją
-pochodnych $a$ do rzędu $j$ z ciągłymi
-współczynnikami zależnymi od $\phi'$ i jej
-pochodnych. To dowodzi ostatniej części.
+Ostatnią część uzasadnimy jawnie.
+Piszemy $A_j=\sum_{l=0}^j c_{j,l}a^{(l)}$,
+gdzie $c_{0,0}=1$, a współczynniki poza
+zakresem $0\le l\le j$ uznajemy za zerowe.
+Z $A_{j+1}=(wA_j)'$ i reguły iloczynu
+wynika rekurencja
+\[
+ c_{j+1,l}=(wc_{j,l})'+wc_{j,l-1},
+ \qquad 0\le l\le j+1.
+\]
+Jeżeli $c_{j,l}\in C^{N-j}$, to rekurencja
+daje $c_{j+1,l}\in C^{N-j-1}$.
+Indukcja wykazuje zarówno tę regularność,
+jak i przedstawienie $A_j$ jako liniowej
+kombinacji pochodnych amplitudy.
+Zatem dla $j<N$ wszystkie $A_j(p),A_j(q)$
+są zerowe przy założeniu z tezy.
 \end{proof}
 
 \begin{wniosek}[Oszacowanie z jedną pochodną amplitudy]
@@ -132,9 +150,18 @@ dla $j\ge1$ mamy
 \]
 Indukcja i $|\phi'|\ge m$ dają
 $\|w^{(j)}\|_\infty\le b_j$.
-Ponieważ $A_{n+1}=(A_n w)'$,
-reguła Leibniza i indukcja dają
-oszacowania $B_{n+1,j}$. Ostateczna
+Ponieważ $A_{n+1}=(A_n w)'$, dla
+$n+j+1\le N$ reguła Leibniza daje
+\[
+ A_{n+1}^{(j)}=
+ \sum_{l=0}^{j+1}\binom{j+1}{l}
+ A_n^{(l)}w^{(j+1-l)}.
+\]
+Przyjmując dla ustalonego $n$ oszacowania
+wszystkich $A_n^{(l)}$ z $n+l\le N$,
+nierówność trójkąta i oszacowania $w$
+dają dokładnie $B_{n+1,j}$.
+Początek indukcji to $B_{0,j}$. Ostateczna
 reszta wynika z twierdzenia
 \ref{asy:thm:nonstationary-endpoint}.
 \end{proof}
@@ -229,10 +256,22 @@ Otrzymujemy
  \le 2\alpha/m+2C_{k-1}(\lambda\alpha)^{-1/(k-1)}.
 \]
 Wybór $\alpha=m^{(k-1)/k}\lambda^{-1/k}$
-daje oba składniki rzędu
-$(\lambda m)^{-1/k}$. Stała
-$C_k=2+2C_{k-1}$, $C_1=3$ ma jawne
-rozwiązanie $5\cdot2^{k-1}-2$.
+daje
+\[
+ \alpha/m=m^{-1/k}\lambda^{-1/k}
+       =(\lambda m)^{-1/k},
+\]
+oraz
+\[
+ (\lambda\alpha)^{-1/(k-1)}
+ =((\lambda m)^{(k-1)/k})^{-1/(k-1)}
+ =(\lambda m)^{-1/k}.
+\]
+Otrzymujemy zatem stałą $C_k=2+2C_{k-1}$.
+Po dodaniu 2 do obu stron mamy
+$C_k+2=2(C_{k-1}+2)$.
+Z $C_1+2=5$ przez iterację wynika
+$C_k+2=5\cdot2^{k-1}$, co daje wskazany wzór.
 Przypadek pustych przedziałów tylko
 zmniejsza prawe oszacowanie.
 \end{proof}
@@ -286,9 +325,14 @@ i prawa strona nie zależy od $n$.
 Podstawienie $s=nt$ daje $1/n$ razy
 całkę po $[0,2\pi n]$, a funkcja
 podcałkowa jest $2\pi$-okresowa.
-Dla rzeczywistego $y$ rozwinięcie
-$e^{iy}=1+iy+R(y)$ z całkowej postaci
-reszty daje $|R(y)|\le y^2/2$.
+Dla rzeczywistego $y$ z całkowania
+pochodnej $e^{iy}$ dwa razy mamy
+\[
+ e^{iy}=1+iy+R(y),\qquad
+ R(y)=-y^2\int_0^1(1-s)e^{isy}\,ds .
+\]
+Moduł wykładniczej w tej całce jest 1,
+więc $|R(y)|\le y^2/2$.
 Stąd
 \[
  \begin{split}
@@ -384,9 +428,9 @@ Niech $Q=[p,q]\times B$,
 $B\subset\mathbb R^{d-1}$ będzie
 zwartym prostopadłościanem, $d\ge2$.
 Załóżmy, że $a(t,y)$ i $\partial_t a(t,y)$
-są ciągłe na $Q$, a $\phi$ jest rzeczywista
-i jej pochodne względem $t$ do rzędu
-$k\ge2$ są ciągłe na $Q$. Niech
+są ciągłe na $Q$, a $\phi$ jest rzeczywista oraz $\phi$
+i wszystkie jej pochodne względem $t$
+do rzędu $k\ge2$ są ciągłe na $Q$. Niech
 $|\partial_t^k\phi(t,y)|\ge m>0$.
 Wtedy
 \[
@@ -413,7 +457,7 @@ do fazy $t\mapsto\phi(t,y)$ i amplitudy
 $t\mapsto a(t,y)$ na $[p,q]$.
 Stała jest niezależna od $y$ z
 jednostajnego ograniczenia $m$.
-Całka po $Q$ jest przez Fubiniego
+Z twierdzenia Fubiniego całka po $Q$ jest
 (\atlasref{ME-12::thm:fubini-12}{ME-12}) równa
 \[
  \int_B\left(\int_p^q a(t,y)e^{i\lambda\phi(t,y)}
@@ -423,8 +467,8 @@ Ciągłość na zwartym $Q$ zapewnia
 całkowalność bezwzględną i pozwala
 utożsamić całki przekrojowe Riemanna
 z całkami Lebesgue'a. Całkując
-nierówność po $B$ i stosując Fubiniego
-do $|\partial_t a|$, otrzymujemy tezę.
+nierówność po $B$ i stosując twierdzenie Tonellego
+(\atlasref{ME-12::thm:tonelli-12}{ME-12}) do $|\partial_t a|$, otrzymujemy tezę.
 \end{proof}
 
 \begin{przyklad}[Zanik w obecności parametru liniowego]

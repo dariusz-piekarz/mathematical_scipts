@@ -57,8 +57,13 @@ Ponadto $\|T(u)-v\|\le q\|u-v\|+\|LF(v)\|\le r$,
 więc $T$ odwzorowuje $B$ w $B$.
 Iteracja $u_{n+1}=T(u_n)$ od $u_0=v$
 spełnia $\|u_{n+1}-u_n\|\le q^n\|T(v)-v\|$.
-Suma szeregu geometrycznego daje warunek
-Cauchy'ego; domknięty zbiór $B$ jest zupełny.
+Dla $m>n$ nierówność trójkąta daje
+\[
+ \|u_m-u_n\|\le\sum_{j=n}^{m-1}q^j\|T(v)-v\|
+ \le\frac{q^n}{1-q}\|T(v)-v\|.
+\]
+To jest warunek Cauchy'ego; domknięty zbiór
+$B$ w przestrzeni Banacha jest zupełny.
 Granica należy do $B$ i jest punktem stałym
 przez ciągłość. Dwa punkty stałe muszą
 być równe, bo $q<1$. Z odwracalności $L$
@@ -140,10 +145,22 @@ $\varepsilon,h=u-u_0$ wokół $(0,u_0)$:
  D_\varepsilon^pD_u^qF(0,u_0)[h,\ldots,h]
  +O((|\varepsilon|+\|h\|)^{N+1}).
 \]
-Pochodne wieloliniowe są ograniczone, a jednolita
-reszta w małym otoczeniu wynika z ciągłości
-pochodnej rzędu $N+1$ w $(0,u_0)$
-i wzoru Taylora na odcinku.
+Aby uzasadnić resztę, rozważamy
+$g(t)=F(t\varepsilon,u_0+th)$ dla $0\le t\le1$.
+Dla $v=(\varepsilon,h)$ mamy
+$g^{(j)}(t)=D^jF(t\varepsilon,u_0+th)[v,\ldots,v]$.
+Ciągłość $D^{N+1}F$ w $(0,u_0)$ daje jej
+ograniczenie $M$ na pewnej kuli, nie wymaga
+zwartości tej kuli. Z jednowymiarowego wzoru
+Taylora z całkową resztą w przestrzeni Banacha
+\[
+ R_N=\frac1{N!}\int_0^1(1-t)^N g^{(N+1)}(t)\,dt,
+ \qquad \|R_N\|\le\frac{M}{(N+1)!}
+ (|\varepsilon|+\|h\|)^{N+1}.
+\]
+Rozwinięcie wieloliniowe $D^jF(0,u_0)$ względem
+składowych $(\varepsilon,0)$ i $(0,h)$ daje
+pokazane współczynniki $1/(p!q!)$.
 Zakładamy indukcyjnie, że wyrazy stopni
 $0,\ldots,k-1$ zostały wyzerowane.
 Wstawienie dodatkowego składnika
@@ -203,7 +220,7 @@ Jeśli $F$ w twierdzeniu
 jest klasy $C^\infty$, ta sama rekurencja
 daje rozwinięcie asymptotyczne do każdego rzędu.
 Gdy $X,Y$ są skończenie wymiarowe,
-a $F$ rzeczywiście analityczne, szereg
+a $F$ analityczne w sensie rzeczywistym, szereg
 rekurencyjny jest zbieżny dla dostatecznie
 małych $|\varepsilon|$ i reprezentuje $u$.
 \end{wniosek}
@@ -212,7 +229,7 @@ W przypadku $C^\infty$ stosujemy twierdzenie
 dla każdego $N$, przy czym elementy $u_k$
 są wyznaczone tymi samymi równaniami, niezależnie
 od wybranego rzędu obcięcia.
-W przypadku rzeczywiście analitycznym
+W przypadku analityczności rzeczywistej
 twierdzenie
 \atlasref{AM2-24::ma2:thm:analytic-implicit}{AM2-24}
 zapewnia lokalną analityczną gałąź,
@@ -232,12 +249,21 @@ i $F(\varepsilon,u)=u-\phi(\varepsilon)$.
 Linearyzacja to identyczność. Funkcja $\phi$
 jest klasy $C^\infty$ i każda pochodna w zerze
 wynosi zero: dla niezerowego parametru
-kolejne pochodne mają postać wielomianu
-w $1/\varepsilon$ pomnożonego przez ten sam
-czynnik wykładniczy, który zanika szybciej
-od każdej potęgi $|\varepsilon|$.
-Ilorazy różnicowe w zerze dają kolejno
-pochodną zero. Zatem wszystkie współczynniki
+dla $\varepsilon\ne0$ mamy
+$\phi^{(k)}(\varepsilon)=P_k(1/\varepsilon)e^{-1/\varepsilon^2}$,
+gdzie $P_0=1$, a reguła łańcuchowa daje
+$P_{k+1}(x)=-x^2P_k'(x)+2x^3P_k(x)$.
+Są to wielomiany. Dla dowolnego całkowitego
+$M>0$ mamy $e^{x^2}\ge |x|^{2M}/M!$.
+Wybierając $2M$ większe od stopnia $P_k$
+i od dowolnego ustalonego wykładnika,
+otrzymujemy zanik szybciej od każdej potęgi
+$|\varepsilon|$. W szczególności
+$\phi^{(k)}(\varepsilon)/\varepsilon\to0$.
+Indukcyjnie po przedłużeniu każdej pochodnej
+wartością 0 iloraz różnicowy w zerze daje
+następną pochodną o wartości 0, a jej
+ciągłość wynika z tego samego zaniku. Zatem wszystkie współczynniki
 rozwinięcia rozwiązania $u=\phi$ znikają,
 chociaż rozwiązanie nie jest funkcją zerową
 na żadnym otoczeniu zera.
@@ -263,13 +289,21 @@ $(A+\varepsilon B)u=f$ ma jedno rozwiązanie
 \begin{proof}
 Wyłączamy $A$ po lewej:
 $A+\varepsilon B=A(I_X+\varepsilon A^{-1}B)$.
-W algebrze Banacha $\mathcal L(X,X)$
-twierdzenie o szeregu Neumanna
-\atlasref{AM2-07::ma2:thm:neumann}{AM2-07}
-daje odwrotność
-$\sum_{k\ge0}(-\varepsilon A^{-1}B)^k$.
-Ogon oszacowujemy przez sumę szeregu
-geometrycznego i mnożymy przez $A^{-1}f$.
+Niech $C=-\varepsilon A^{-1}B$ i $q=\|C\|<1$.
+W algebrze Banacha $\mathcal L(X,X)$ szereg
+$S=\sum_{k\ge0}C^k$ jest zbieżny w normie,
+bo $\|C^k\|\le q^k$. Na sumach częściowych
+mamy obustronną identyczność
+\[
+ (I_X-C)\sum_{k=0}^N C^k
+ =\left(\sum_{k=0}^N C^k\right)(I_X-C)=I_X-C^{N+1}.
+\]
+Przechodząc do granicy, dostajemy
+$(I_X-C)^{-1}=S$ (twierdzenie o szeregu Neumanna,
+\atlasref{AM2-07::ma2:thm:neumann}{AM2-07}).
+W konsekwencji $u=SA^{-1}f$, a ogon ma normę
+nie większą niż $\sum_{k>N}q^k\|A^{-1}f\|$,
+czyli dokładnie wskazane oszacowanie.
 Nie zamieniamy kolejności czynników
 $A^{-1}$ i $B$, bo operatory nie muszą
 być przemienne, a ich dziedziny i przeciwdziedziny
@@ -387,7 +421,8 @@ jest $1$. Dla $p=1/3$ równowaga prowadzi
 do $Q_p(c)=c^3-1$, którego jedynym
 rzeczywistym pierwiastkiem jest $1$ i jest on prosty.
 Zatem przy $t=\varepsilon^{1/3}$,
-$u=tv$, mamy $v^3+tv-1=0$.
+$u=tv$, po podzieleniu równania przez $t^3$
+mamy $v^3+tv-1=0$.
 Wstawiając $v=1+b_1t+b_2t^2+b_3t^3$,
 porównujemy kolejno $3b_1+1=0$,
 $3b_2+3b_1^2+b_1=0$,
@@ -500,21 +535,37 @@ Norma różnicy jest ograniczona z góry
 przez
 $\|y_*-w(0)\|+\int_0^t
 (L\|y(s)-w(s)\|+\|r_w(s)\|)\,ds$.
-Nierówność Gronwalla
-\atlasref{RRZ-09::rrz:thm:gronwall-continuous}{RRZ-09}
-daje podane oszacowanie na przedziale
-istnienia wewnątrz otoczenia.
+Dla $d(t)=\|y(t)-w(t)\|$ i
+$g(t)=\|r_w(t)\|$ połóżmy
+$H(t)=d(0)+\int_0^t(Ld(s)+g(s))\,ds$.
+Mamy $d\le H$ i $H'\le LH+g$.
+Całkując nierówność
+$(e^{-Lt}H(t))'\le e^{-Lt}g(t)$
+otrzymujemy
+\[
+ d(t)\le H(t)\le e^{Lt}d(0)
+ +\int_0^t e^{L(t-s)}g(s)\,ds.
+\]
+Jest to użyta tutaj postać nierówności Gronwalla
+(\atlasref{RRZ-09::rrz:thm:gronwall-continuous}{RRZ-09}).
 Prawa strona jest niemalejąca względem $t$
 i w $T$ ma wartość ściśle mniejszą od $r$.
 Zatem rozwiązanie nie może dojść do brzegu
 kuli w żadnym wcześniejszym czasie.
-Gdyby maksymalny przedział kończył się w
-$\tau<T$, trajektoria pozostałaby w zwartym
-podzbiorze otwartego wnętrza w pobliżu $\tau$,
-na którym $f$ jest ograniczona.
-Z $\|y'(t)\|\le M$ wynika istnienie granicy
-$y(\tau)$ przy $t\uparrow\tau$.
-Granica należy do wnętrza odpowiedniej kuli,
+Niech $r'<r$ będzie wartością prawej strony
+oszacowania w $T$. Do końca przedziału
+istnienia trajektoria należy do zwartego zbioru
+$\{(t,u):0\le t\le T,\|u-w(t)\|\le r'\}$
+(w skończenie wymiarowej przestrzeni jest to
+zbiór domknięty i ograniczony). Na nim $f$ ma
+ograniczenie $M$. Jeśli maksymalny przedział
+kończy się w $\tau\le T$, to z równania całkowego
+$\|y(t)-y(s)\|\le M|t-s|$ dla $s,t<\tau$.
+Istnieje zatem granica $y(\tau)$ przy $t\uparrow\tau$;
+równanie całkowe przechodzi do granicy przez
+ciągłość. Dla $\tau=T$ otrzymujemy rozwiązanie
+na całym domkniętym przedziale; w przeciwnym
+przypadku granica należy do wnętrza odpowiedniej kuli,
 więc lokalne twierdzenie przedłuża trajektorię
 poza $\tau$, sprzecznie z maksymalnością.
 Jednoznaczność na całym przedziale wynika
@@ -571,16 +622,35 @@ otoczenia wykresu $y_0$ zawartego
 w jego dziedzinie. Dzięki łącznej ciągłości
 pochodnych do rzędu $N+1$ są one
 ograniczone i jednostajnie ciągłe na tym
-otoczeniu. Taylor w $(y,\varepsilon)$
-stosowany punkt po punkcie ma więc resztę
-jednostajną względem $t$. Wynika stąd
-klasa $C^{N+1}$ odwzorowania złożenia
-$(\varepsilon,u)\mapsto f(\cdot,u(\cdot),\varepsilon)$
-w normie supremum: pochodne są oceniane
-punktowo na przyrostach $h(t)$ i stałym
-przyroście parametru, a ich ciągłość
-w normie operatorowej wynika z tej samej
-jednostajnej ciągłości pochodnych $f$.
+otoczeniu. Niech $G(\varepsilon,u)(t)=f(t,u(t),\varepsilon)$.
+Dla $z=(\varepsilon,u)$ i przyrostu $v=(e,h)$
+o normie $|e|+\|h\|_X$ kładziemy
+$v_t=(h(t),e)$, $z_t=(u(t),\varepsilon)$.
+Dla $0\le j\le N+1$ definiujemy kandydatów
+na pochodne przez
+\[
+ H_j(z)[v_1,\ldots,v_j](t)=
+ D_{(y,\varepsilon)}^j f(t,z_t)
+ [(v_1)_t,\ldots,(v_j)_t].
+\]
+Ich normy wieloliniowe są ograniczone supremum
+norm odpowiednich pochodnych punktowych.
+Dla $j\le N$ wzór podstawowy rachunku całkowego
+daje różnicę
+$H_j(z+v)-H_j(z)-H_{j+1}(z)[v,\cdot]$.
+Jej norma operatorowa jest nie większa niż
+\[
+ \|v\|\sup_{\substack{t\in[0,T]\\0\le\theta\le1}}
+ \|D^{j+1}_{(y,\varepsilon)}f(t,z_t+\theta v_t)
+ -D^{j+1}_{(y,\varepsilon)}f(t,z_t)\|.
+\]
+Supremum dąży do zera przez jednostajną ciągłość
+na zwartym zbiorze argumentów. Stąd $H_j$ ma
+pochodną $H_{j+1}$ w sensie Frécheta, a wszystkie
+$H_j$ są ciągłe w normie operatorowej z tego
+samego oszacowania bez różniczkowania.
+Indukcja od $H_0=G$ dowodzi klasy $C^{N+1}$
+odwzorowania złożenia w normie supremum.
 Człony $u(0)$ i $u'$ są liniowe ograniczone,
 więc $F$ ma wymaganą klasę.
 
@@ -593,9 +663,25 @@ $u'=C(t)u+g(t),u(0)=a$ ma dokładnie
 jedno rozwiązanie klasy $C^1$ na $[0,T]$.
 Istotnie $C$ jest ciągła i ograniczona,
 więc prawa strona jest globalnie Lipschitzowska
-względem $u$; lokalne rozwiązania z RRZ-06
-przedłużamy na cały zwarty przedział,
-bo nierówność Gronwalla daje
+względem $u$; możemy skonstruować globalne rozwiązanie
+bez dodatkowego twierdzenia o przedłużaniu.
+Na przedziale $[0,T]$ iterujemy
+$u^{(0)}(t)=a$ oraz
+\[
+ u^{(m+1)}(t)=a+\int_0^t(C(s)u^{(m)}(s)+g(s))\,ds.
+\]
+Jeżeli $K=\|C\|_\infty$ i
+$M=K\|a\|+\|g\|_\infty$, to indukcja daje
+$\|u^{(m+1)}(t)-u^{(m)}(t)\|\le MK^m t^{m+1}/(m+1)!$.
+Dla $m=0$ wynika to z całki, a krok indukcyjny
+z całkowania oszacowania poprzedniej różnicy
+pomnożonej przez $K$. Szereg tych różnic zbiega
+jednostajnie na $[0,T]$, więc granica spełnia
+równanie całkowe przez ciągłość i ograniczoność $C$.
+Jest klasy $C^1$; jednoznaczność otrzymuje się
+z tego samego oszacowania dla dwóch rozwiązań
+lub nierówności Gronwalla z zerową daną początkową.
+Nierówność Gronwalla daje również
 \[
  \|u\|_\infty\le
  e^{T\|C\|_\infty}(\|a\|+T\|g\|_\infty),

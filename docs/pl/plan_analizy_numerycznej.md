@@ -1,10 +1,20 @@
 # AN — Analiza numeryczna
 
-**Plan 26 rozdziałów zatwierdzony 1 I 2027, 00:52:57 CET.** Po pełnym ANI3, ANI4,
-zatwierdzonych rozszerzeniach ANI i TA-01–26.
-Metody numeryczne równań zwyczajnych, cząstkowych i całkowych
-będą osobnym skryptem, a nie częścią AN.
-Nie przenosimy istniejących kanonicznych dowodów.
+**Plan 26 rozdziałów zatwierdzony 1 I 2027, 00:52:57 CET,
+zaktualizowany na polecenie autora 1 I 2027, 23:40:24 CET.**
+Kolejność: TA, RC, AN, następnie NRC.
+AN obejmuje rzeczywistą migrację materiału numerycznego z innych
+skryptów. Do AN przechodzą ogólne algorytmy i ich analiza błędu;
+do odrębnego NRC przechodzą metody numeryczne rozwiązywania
+równań różniczkowych zwyczajnych, cząstkowych oraz całkowych.
+Ogólne twierdzenia teoretyczne pozostają u kanonicznych właścicieli.
+Przeniesienie materiału dopiero po rejestracji docelowych etykiet,
+z zachowaniem dowodów, przykładów, ilustracji, audytów i odsyłaczy;
+w źródle pozostawić precyzyjny odsyłacz do nowego właściciela.
+Zanim rozpocznie się AN, przygotować mapę fragmentów źródło→cel
+i plan NRC na podstawie aktualnego katalogu: nie przenosić
+całych rozdziałów, w których część teoretyczna nadal należy do
+dotychczasowego skryptu.
 
 ## Mapa istniejących właścicieli
 
