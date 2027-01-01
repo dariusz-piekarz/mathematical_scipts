@@ -4,6 +4,7 @@ import json,re,subprocess,sys,unittest
 ROOT=Path(__file__).resolve().parents[2]
 sys.path.insert(0,str(ROOT/'tools'))
 from check_math_standards import context_scan
+from ani_surname_checks import masking_surnames
 
 class ANI4Completeness(unittest.TestCase):
     def test_chapter_sources_and_global_evidence(self):
@@ -39,6 +40,7 @@ class ANI4Completeness(unittest.TestCase):
                 self.assertFalse(re.search(r'(?<![\\A-Za-z])(?:qquad|quad)\b',source))
                 self.assertFalse(re.search(r'\\begin\{(?:zadanie|exercise|problem|cwiczenie)\}',source))
                 self.assertFalse(context_scan(source,p))
+                self.assertFalse(masking_surnames(source), p)
                 for heading in re.findall(r'\\(?:chapter|section|subsection|subsubsection)\*?\{([^}]+)\}',source):
                     self.assertNotRegex(heading,r'^(?:Frobenius|Hahn|Puiseux|Levi-Civita|Carlitz|Amice|Mahler|Strassmann)$')
 
