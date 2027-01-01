@@ -1,8 +1,7 @@
 # ASY — Analiza asymptotyczna
 
-Proponowany plan 24 rozdziałów, przygotowany 1 I 2027.
-Nie zmienia ustalonej kolejki ANI → TA → AN, dopóki użytkownik
-nie określi miejsca realizacji ASY. Zachowujemy istniejące dowody.
+**Plan 24 rozdziałów zatwierdzony 1 I 2027 o 00:57:04 CET.**
+Po pełnym ANI3, ANI4, rozszerzeniach ANI, TA i AN I. Zachowujemy istniejące dowody.
 
 ## Właściciele i granice zakresu
 
