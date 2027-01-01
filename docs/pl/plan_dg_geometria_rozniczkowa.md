@@ -15,7 +15,7 @@
 | --- | --- | --- |
 | DG-01–03 | Rozmaitości, wiązki, pola i przepływy | Audyty lokalne i izolowany skład zakończone; centralny routing, CI/PDF i aktywacja otwarte |
 | DG-04–05 | Formy, rachunek Cartana, orientacja, Stokes, pomost de Rhama | DG-04–05 przekazane centralnie i zamrożone; izolowane odbiory techniczne zakończone; aktywacja otwarta |
-| DG-06–09 | Metryki, koneksje, geodezyjne, krzywizna | DG-06: audyt naprawczy 1/2 (metryki, modele, długość/energia); następnie objętość, metryka indukowana, Hausdorff, Gauss; DG07–09 oczekują |
+| DG-06–09 | Metryki, koneksje, geodezyjne, krzywizna | DG-06: audyt naprawczy 2/2 zakończony; następnie wspólny E3/DG-01 i S3/R3; DG07–09 oczekują |
 | DG-10–12 | Wariacja, porównania, holonomia, geometria podrozmaitości | Oczekuje; rozdzielić stare DG14/DG16 i rozliczyć granicę TD |
 | DG-13–16 | Wiązki główne, Chern–Weil, Hodge, Spin/Dirac | Oczekuje; ogólnowymiarowy materiał R27–28, nie przejmować części 4D |
 | DG-17–20 | Geometria zespolona/Kählera, potok Ricciego, pseudo-riemannowska, pomosty | Oczekuje; osobne granice z AZ/GAZ, TG3, GSK i ORB |
@@ -165,3 +165,7 @@ Przy podziale DG zastępować słabsze istniejące opracowanie pełniejszą zgod
 ## DG-06 — audyt naprawczy 1/2 (01.01.2027)
 
 [Raport](../../sources/pl/dg_td_split_2026_12_16/dg06_09/DG-06-audyt-naprawczy-01.md). Wstęp i sekcje 1–3: 17 jednostek, 5 proof, 7 przykładów, 5 TikZ, 59 grup napraw; blob `796f2b968d7ebc595edd2aa95defb874454b5e64`. 70/70 etykiet, 14 proof, 13 przykładów i 7/7 TikZ w pełnym kandydacie zachowane. Pozostałe sekcje identyczne; 325 pomocniczych kontroli numerycznych, max różnica 5.33e-15. Nowy odsyłacz do Greena w AM2-40 zweryfikowany; 13/13 zależności zgodnych. Następnie część 2/2 od w. 1318 (objętość, metryka indukowana, Hausdorff, Gauss), następnie wspólne E3/DG-01 i S3/R3. Brak formalnego PASS, odbioru technicznego i aktywacji; DG01–05 i DG4/TD4/TG3 bez zmian.
+
+## DG-06 — audyt naprawczy 2/2 (01.01.2027)
+
+[Raport](../../sources/pl/dg_td_split_2026_12_16/dg06_09/DG-06-audyt-naprawczy-02.md). Sekcje 4–7: 20 jednostek, 9 proof, 6 przykładów, 2 TikZ, 60 grup napraw; blob `c324837bc57d25a32a80757413ee459c6b2d9aff`. Pełny odczyt 7/7 sekcji, 37 jednostek, 14 proof, 13 przykładów, 7 TikZ, 119 grup napraw. 70/70 etykiet i 7/7 TikZ zachowane, część 1 identyczna; 175 dodatkowych kontroli rachunkowych, 17/17 zależności zgodnych. Pełniejszy dowód wiązki normalnej w DG02 zastąpił powtórzenie; GMT10 — wzór z krotnościami, zachowano szerszą wersję DG dla brzegu i odległości ograniczonej. Dalej jeden wspólny E3/DG-01, S3/R3 i techniczny odbiór. Formalne bramki, CI/PDF, resolver i aktywacja otwarte; DG01–05 i DG4/TD4/TG3 bez zmian.
