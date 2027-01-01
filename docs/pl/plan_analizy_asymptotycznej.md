@@ -1,7 +1,10 @@
 # ASY — Analiza asymptotyczna
 
 **Plan 24 rozdziałów zatwierdzony 1 I 2027 o 00:57:04 CET.**
-Po pełnym ANI3, ANI4, rozszerzeniach ANI, TA i AN I. Zachowujemy istniejące dowody.
+**Aktualizacja kolejności 1 I 2027, 20:35 CET:** bezpośrednio po pełnym
+odbiorze i PDF rozszerzonego ANI3. ANI4-57, TA i AN odłożone.
+Wyraźnie rozwijamy związki z ciałami Hardiego; zachowujemy
+istniejące kanoniczne dowody.
 
 ## Właściciele i granice zakresu
 
@@ -15,7 +18,11 @@ PDE-30/31: homogenizacja, faza niestacjonarna, symbole i eikonal.
 RP1-19/21: Berry–Esseen, LLT, Cramér/Sanov.
 DA-20–27: uporządkowane ciała wartościowane, Hardy, Rosenlicht,
 asymptotyczne całkowanie, H-ciała, Newtonowskość i formalne transszeregi.
-ANI rozszerzenia mają osobny plan. ASY nie dubluje ani teorii DA,
+ANI1-45/46: naturalna topologia, uzupełnienia, rachunek asymptotyczny
+w ciałach Hardiego i realizacje analityczne; ANI3-50: operatory
+różniczkowe w uzupełnieniu R(x)((u)), u=e^(-x). GOM-23: ciała
+kiełków definiowalnych i operacje na nich.
+ASY nie dubluje ani teorii DA,
 ani aproksymacji TA, ani numerycznej strony AN. Nie są konieczne
 nowe rozdziały w istniejących tomach; użyć precyzyjnych atlasref.
 
@@ -23,14 +30,26 @@ nowe rozdziały w istniejących tomach; użyć precyzyjnych atlasref.
 
 1. Rozwinięcia Poincarégo z jawnie oszacowaną resztą, skale
    potęgowo-logarytmiczne, jednostajność i wieloparametrowość.
+   Podrozdział: porządek dominacji na kiełkach Hardiego, wartościowanie
+   naturalne, skale o współkońcowych i niewspółkońcowych wartościach;
+   przykład e^(-x) niewidoczny w skali x^(-n), z odsyłaczem ANI1-46.
 2. Działania na rozwinięciach, składanie i odwracanie,
    różniczkowanie z dodatkowymi warunkami Cauchy'ego lub sektorowymi,
    całkowanie i kontrprzykłady nieuprawnionych operacji.
+   Porównanie pochodnych i asymptotyczne całkowanie w ciele Hardiego
+   (DA-22/23, ANI1-46), wskazanie warunków niezerowych wartości
+   i rozróżnienie asymptotycznego rachunku od przedłużenia derywacji.
 3. Realizacja rozwinięć: lemat Borela dla gładkich dżetów,
    twierdzenie Ritta w odpowiednich sektorach, funkcje płaskie
-   i niejednoznaczność reprezentacji.
+   i niejednoznaczność reprezentacji. Zestawić realizacje gładkich
+   dżetów z realizacją w odpowiednich analitycznych ciałach Hardiego
+   (ANI1-45/46, precyzyjnie rozdzielić warunki i nie utożsamiać klas).
 4. Regularna i powolna zmienność Karamaty, reprezentacja,
    UCT, nierówności Pottera, całkowanie, związek z DA-22.
+   Jeśli regularnie zmienny kiełek należy do ciała Hardiego
+   zawierającego R(x), to x f'/f ma granicę równą indeksowi;
+   pełny dowód z porównaniem ilorazów na [x,λx] i jawne
+   kontrprzykłady poza klasą Hardiego.
 
 ## II. Klasyczne metody asymptotyczne (05–12)
 
@@ -38,7 +57,7 @@ nowe rozdziały w istniejących tomach; użyć precyzyjnych atlasref.
    pełne rozwinięcie Stirlinga/log Γ, szereg harmoniczny,
    dokładne reszty z wielomianami Bernoulliego.
 6. Rekurencje i funkcje tworzące: dominująca osobliwość,
-   Darboux, transfer współczynników w Δ-dziedzinie z hipotezami.
+   Darboux, transfer współczynników w obszarze typu Δ z hipotezami.
 7. Lemat Watsona i całki na końcach: ogólne potęgi/logarytmy,
    kontrola ogonów i reszty.
 8. Metoda Laplace'a: wiele maksimów i wymiarów, brzegi
@@ -83,12 +102,20 @@ nowe rozdziały w istniejących tomach; użyć precyzyjnych atlasref.
 
 22. Szeregi rozbieżne, Gevrey, optymalne obcięcie z faktyczną
     granicą reszty, efekty ponad wszystkimi rzędami.
+    Porównanie z niearchimedesowskim porządkiem wzrostu:
+    szeregi formalne a rozwinięcia Poincarégo, płaskie
+    kiełki, współkońcowość; wskazane ANI1-46 i DA-26.
 23. Sumowanie Borela–Laplace'a, sektory i wzrost transformaty,
     sumowanie boczne, Stokes/anty-Stokes z jawną konwencją,
     całka Eulera; nie mylić z lematem Borela.
 24. Podstawy resurgencji na konkretnym przykładzie analitycznej
     kontynuacji transformaty Borela i skoku Stokesa, związki
-    z formalnymi transszeregami i Hardiem; opcjonalny saddlepoint
+    z formalnymi transszeregami i ciałami Hardiego: konkretne
+    skale logarytmiczno-wykładnicze, operacje formalne i realizacje
+    w odpowiednich H-ciałach (DA-24–27, ANI1-45/46). Nie utożsamiać
+    sumowania analitycznego Borela z formalną sumowalnością Hahna
+    ani z pełną topologią wartościowania; jawne kontrprzykłady.
+    Opcjonalny saddlepoint
     probabilistyczny tylko jeśli nie ma go kanonicznie w RP.
     Nie obiecywać resurgencji każdego szeregu Gevreya.
     Pełna teoria Écalle'a/multisummability pozostaje osobnym
@@ -108,7 +135,7 @@ nowe rozdziały w istniejących tomach; użyć precyzyjnych atlasref.
   https://doi.org/10.1007/BFb0073564
 
 DG-01/S3/R3/E3 przy każdym rozdziale. Dla każdej asymptotyki:
-dziedzina, kierunek, zakres parametru, stałe reszty, jednostajność,
+zbiór określenia, kierunek, zakres parametru, stałe reszty, jednostajność,
 hipotezy i dowód; głębokie wyniki zewnętrzne jawnie dokumentować.
 Każda całka z dziedziną, zmienną, miarą/dyferencjałem. Testy
 i regresje nie zastępują dowodów; brak ćwiczeń; pełny odbiór
