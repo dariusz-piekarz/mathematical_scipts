@@ -15,7 +15,7 @@
 | --- | --- | --- |
 | DG-01–03 | Rozmaitości, wiązki, pola i przepływy | Audyty lokalne i izolowany skład zakończone; centralny routing, CI/PDF i aktywacja otwarte |
 | DG-04–05 | Formy, rachunek Cartana, orientacja, Stokes, pomost de Rhama | DG-04–05 przekazane centralnie i zamrożone; izolowane odbiory techniczne zakończone; aktywacja otwarta |
-| DG-06–09 | Metryki, koneksje, geodezyjne, krzywizna | DG-06: wspólny E3/DG-01 część 1/2 (sekcje 1–3); następnie 2/2 i S3/R3; DG07–09 oczekują |
+| DG-06–09 | Metryki, koneksje, geodezyjne, krzywizna | DG-06: wspólny E3/DG-01 2/2 merytorycznie zakończony; następnie S3/R3 z DK-01; DG07–09 oczekują |
 | DG-10–12 | Wariacja, porównania, holonomia, geometria podrozmaitości | Oczekuje; rozdzielić stare DG14/DG16 i rozliczyć granicę TD |
 | DG-13–16 | Wiązki główne, Chern–Weil, Hodge, Spin/Dirac | Oczekuje; ogólnowymiarowy materiał R27–28, nie przejmować części 4D |
 | DG-17–20 | Geometria zespolona/Kählera, potok Ricciego, pseudo-riemannowska, pomosty | Oczekuje; osobne granice z AZ/GAZ, TG3, GSK i ORB |
@@ -173,3 +173,7 @@ Przy podziale DG zastępować słabsze istniejące opracowanie pełniejszą zgod
 ## DG-06 — wspólny E3/DG-01 1/2 (01.01.2027)
 
 [Raport](../../sources/pl/dg_td_split_2026_12_16/dg06_09/DG-06-E3-DG01-01.md). Wstęp i sekcje 1–3: DG-01 17/37 jednostek, 5/14 proof; E3 7/13 przykładów (direct_e3_review), 5/7 TikZ i tekst ciągły. 25 grup doprecyzowań; blob `11232ef00fd8cf7704bcbc8ecb479fbfa313725b`. Zachowano 70/70 etykiet, wszystkie proof, przykłady i 7/7 TikZ, pozostałe sekcje identyczne bajtowo; 13/13 przypiętych zależności zgodnych. Wykorzystano wcześniejsze 325 kontroli rachunkowych. Następnie część 2/2 od w. 1389, S3/R3 z DK-01 i odbiór techniczny. Formalne bramki, CI/PDF, resolver i aktywacja pozostają otwarte. Bez zmian zamrożonych DG01–05, DG4/TD4/TG3.
+
+## DG-06 — wspólny E3/DG-01 2/2 (01.01.2027)
+
+[Raport](../../sources/pl/dg_td_split_2026_12_16/dg06_09/DG-06-E3-DG01-02.md). Sekcje 4–7: DG-01 20 jednostek, 9 proof, E3 6 przykładów (direct_e3_review), 2 TikZ i tekst ciągły, 33 grup doprecyzowań. Razem E3/DG-01: 7/7 sekcji, 37/37 jednostek, 14/14 proof, 13/13 przykładów, 7/7 ilustracji, 58 grup doprecyzowań. Blob `36114f313732393ece725cfd179ca8556807ad3b`. Zachowano wszystkie 70 etykiet, proof, przykłady, 7/7 TikZ bajtowo, dotychczasowe odsyłacze i pierwszą część źródła; 17/17 zależności zgodnych. Pełniejsze AM2-37/39 wykorzystano zamiast powtarzać zakresy; uzupełniono granicę hipotez DG02 przy brzegu. Wykorzystano wcześniejsze 175+325 kontroli numerycznych bez powtórzeń. Następnie jedno S3/R3 z DK-01 i techniczny odbiór, formalne E3/DG-01, CI/PDF, resolver i aktywacja pozostają otwarte. Bez zmian zamrożonych DG01–05, DG4/TD4/TG3.
