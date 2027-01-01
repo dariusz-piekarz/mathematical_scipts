@@ -151,7 +151,7 @@ Nie powtarzamy tych konstrukcji.
 - Aguayo–Nova–Shamseddine, https://doi.org/10.1063/1.4789541,
   https://doi.org/10.1016/j.indag.2014.09.006,
   https://doi.org/10.1134/S2070046617020029.
-- Ding, *On X-normed spaces and operator theory on c0 over a field with
+- Angel Barría Comicheo, *On X-normed spaces and operator theory on c0 over a field with
   a Krull valuation of arbitrary rank* (2018), rozdz.3–4,
   https://mspace.lib.umanitoba.ca/server/api/core/bitstreams/8fd50f3a-69ad-4a57-86cb-17bfe7312367/content
   oraz Shamseddine–Ding, DOI 10.1007/978-3-030-04459-6_26.
