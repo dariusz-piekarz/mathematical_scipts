@@ -54,7 +54,7 @@ Nie powtarzamy tych konstrukcji.
     warunek samoodwzorowania, zbieżność i właściwa klasa jednoznaczności.
     Słabe przedłużenia klasycznych rozwiązań tylko przy regularności
     i analityczności; odsyłacze ANI1-29–32 zamiast dublowania IFT.
-43. **Analityczne równania różniczkowe nad Hahnem.**
+43. **Analityczne równania różniczkowe nad ciałem Hahna.**
     Zmienna funkcji X a parametr t. Formalna rekurencja y'=F(X,y)
     w char.0, klasy silnej/topologicznej zbieżności, ważona algebra
     szeregów (ANI1-35/36), macierz fundamentalna; warunek
@@ -111,7 +111,7 @@ Nie powtarzamy tych konstrukcji.
     braku sprzężenia/dopełnienia, dodatnie operatory, B*-algebry,
     aproksymowalność i topologiczna zwartość. Nie deklarować
     ogólnego twierdzenia spektralnego bez dowodu.
-50. **Konkretne klasy operatorów nad Hahnem, Puiseux i Hardiem.**
+50. **Konkretne klasy operatorów nad ciałami Hahna, Puiseux i Hardiego.**
     Po odbiorze 45–48 ponownie sprawdzić zakres. Model X-normowany c0
     o wartościach w uporządkowanych zbiorach/grupach, ranga 2,
     grupy bez przeliczalnej współkońcowości; diagonale, przesunięcia,

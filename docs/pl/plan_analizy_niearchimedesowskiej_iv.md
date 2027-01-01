@@ -93,7 +93,7 @@ przy zapisie: aeb0249.
     algebraicznie domkniętym K, rodziny kul, zanik typu 4 przy zupełności sferycznej.
 27. Struktura drzewa, drogi, topologia, retrakcja pierścienia, lokalna
     zwartość mimo braku lokalnej zwartości C_p (w odpowiedniej klasie przestrzeni).
-28. Dziedziny analityczne i wymierne, snop strukturalny, przestrzenie
+28. Obszary analityczne i dziedziny wymierne, snop strukturalny, przestrzenie
     dobre (good) i ogólne, ścisłe i nieścisłe.
 29. Sklejanie przestrzeni Berkovicha, produkty i rozszerzenia skalarów.
 30. Morfizmy, włókna, względny brzeg, właściwość, étale i gładkość.
