@@ -92,4 +92,4 @@
 
 Po jednym rozdziale, pełne dowody, DG-01/E3/S3/R3, kontrola terminologii, regresje adekwatne do twierdzeń, bieżące bloby zależności, kontrola PDF. Raport jednocześnie o zakończeniu bieżącego i rozpoczęciu następnego. Po ostatnim rozdziale pełna aktywacja, globalny audyt, produkcyjne CI, Reader, rejestry i PDF.
 
-Stan: ANI2 odebrany produkcyjnie i dostarczony; ANI3-01–48 odebrane lokalnie (48/48). Rozpoczęty globalny odbiór produkcyjny ANI3.
+Stan: ANI2 odebrany produkcyjnie i dostarczony; ANI3-01–48 odebrane lokalnie (48/48). ANI3 odebrany produkcyjnie: 48 rozdziałów i wprowadzenie, 342 strony, 561 dowodów, 118 przykładów, 1448/1448 odsyłaczy i 8/8 CI. Następny ANI4-01.
