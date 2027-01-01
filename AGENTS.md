@@ -127,6 +127,8 @@ Napraw wykryte problemy, rozlicz odpowiednie kontrole E3/DG-01 i S3/R3 wyłączn
 
 Stosuj szczegółowy standard terminologiczny i reguły CI, również w tytułach, podpisach, planach i audytach. Nie wykonuj ślepych zamian naruszających fleksję lub znaczenie.
 
+- Nazwy twierdzeń: **twierdzenie Weierstrassa o dzieleniu** i **twierdzenie przygotowawcze Weierstrassa** (decyzja użytkownika 01.01.2027), z właściwą fleksją, we wszystkich bieżących skryptach i planach. Zachowuj stabilne etykiety, ścieżki i historyczne dowody odbiorów.
+
 - A∪B: „suma zbiorów” lub „suma mnogościowa”, nie „unia”; odróżniaj od sumy algebraicznej U+W.
 - Równość testująca niezależność liniową: „warunek niezależności liniowej wektorów”, „równość z warunku niezależności liniowej” lub „równość świadcząca o zależności”, nie „relacja liniowa”. Termin „relacja” pozostaje poprawny w teorii zbiorów, równoważności i porządkach.
 - Nie używaj samodzielnego rzeczownika „dual”; stosuj „przestrzeń dualna”, „przestrzeń sprzężona” lub „przestrzeń funkcjonałów liniowych”. Przymiotniki dualny/dualna/dualne są dopuszczalne.

@@ -32,7 +32,7 @@
 | ID | Zakres |
 |---|---|
 | AZ3-16 | Pierścienie kiełków funkcji holomorficznych. |
-| AZ3-17 | Twierdzenia Weierstrassa o przygotowaniu i dzieleniu. |
+| AZ3-17 | Twierdzenie przygotowawcze Weierstrassa i twierdzenie Weierstrassa o dzieleniu. |
 | AZ3-18 | Zera funkcji, lokalne krotności, układy równań holomorficznych i izolowane włókna. |
 | AZ3-19 | Funkcje meromorficzne, dzielniki, zbiory nieokreśloności. |
 

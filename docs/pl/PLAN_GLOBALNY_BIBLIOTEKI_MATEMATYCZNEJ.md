@@ -330,7 +330,7 @@ Decyzja użytkownika z 28.11.2026: jeden tom o klasycznych geometriach, prowadzo
 
 
 #### GAZ I — Geometria analityczna zespolona: teoria lokalna (proponowany tom I)
-1. Pierścienie zbieżnych szeregów, zarodki funkcji i zbiorów, twierdzenia Weierstrassa o przygotowaniu i dzieleniu, noetherowskość, analityczne twierdzenie o zerach.
+1. Pierścienie zbieżnych szeregów, zarodki funkcji i zbiorów, twierdzenie przygotowawcze Weierstrassa i twierdzenie Weierstrassa o dzieleniu, noetherowskość, analityczne twierdzenie o zerach.
 2. Przestrzenie analityczne zredukowane i niezredukowane, morfizmy, wymiar, składowe, regularność i osobliwości.
 3. Snopy analityczne, moduły koherentne, twierdzenia Oki o koherencji, lokalna teoria przecięć, krotności, normalizacja.
 4. Rozdmuchania, rozwiązywanie osobliwości, przykłady krzywych i powierzchni, porównanie lokalnych pierścieni z ALG.

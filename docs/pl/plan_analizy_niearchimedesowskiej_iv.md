@@ -15,7 +15,7 @@ przy zapisie: aeb0249.
   ciała reszt, dyskretne i wyższe wartościowania, Puiseux,
   Levi-Civita i Hahn (TCN-30–35); nie powtarzamy tych konstrukcji.
 - ANI1: rachunek ultrametryczny, szeregi i normy Gaussa, zera i
-  krotności, przygotowanie i dzielenie Weierstrassa (ANI1-13–15),
+  krotności, twierdzenie przygotowawcze Weierstrassa i twierdzenie Weierstrassa o dzieleniu (ANI1-13–15),
   lokalna analityczność w charakterystyce 0 i p (ANI1-18–25),
   Puiseux/Levi-Civita/Hahn (ANI1-26–38).
 - ANI2: miara, całkowanie, analiza harmoniczna; nie kopiujemy teorii
@@ -43,7 +43,7 @@ przy zapisie: aeb0249.
    geometrycznych intuicji archimedesowskich; algebry funkcji i punkty.
 2. Algebry Tate'a i ważone algebry Gaussa: ścisłe i nieścisłe promienie,
    własność uniwersalna, normy i dokładne warunki zbieżności.
-3. Dzielenie i przygotowanie Weierstrassa w algebrach Tate'a, zmiana
+3. Twierdzenie Weierstrassa o dzieleniu i twierdzenie przygotowawcze Weierstrassa w algebrach Tate'a, zmiana
    współrzędnych; wielowymiarowe rozszerzenie ANI1-14.
 4. Noetherowskość, domknięcie ideałów, ścisłość homomorfizmów oraz moduły skończone.
 5. Normalizacja Noether, wymiar, analityczne twierdzenie o zerach; ścisłe
