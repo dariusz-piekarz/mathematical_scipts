@@ -14,8 +14,8 @@
 | Partia | Zakres | Stan |
 | --- | --- | --- |
 | DG-01–03 | Rozmaitości, wiązki, pola i przepływy | Audyty lokalne i izolowany skład zakończone; centralny routing, CI/PDF i aktywacja otwarte |
-| DG-04–05 | Formy, rachunek Cartana, orientacja, Stokes, pomost de Rhama | DG-04 przekazany centralnie i zamrożony; DG-05 po lokalnym DK-01, izolowany odbiór techniczny następny; aktywacja otwarta |
-| DG-06–09 | Metryki, koneksje, geodezyjne, krzywizna | Oczekuje; uporządkować stare DG11–14 |
+| DG-04–05 | Formy, rachunek Cartana, orientacja, Stokes, pomost de Rhama | DG-04–05 przekazane centralnie i zamrożone; izolowane odbiory techniczne zakończone; aktywacja otwarta |
+| DG-06–09 | Metryki, koneksje, geodezyjne, krzywizna | Następnie DG-06: złożenie istniejącego DG11 po porównaniu pełniejszych źródeł; DG07–09 oczekują |
 | DG-10–12 | Wariacja, porównania, holonomia, geometria podrozmaitości | Oczekuje; rozdzielić stare DG14/DG16 i rozliczyć granicę TD |
 | DG-13–16 | Wiązki główne, Chern–Weil, Hodge, Spin/Dirac | Oczekuje; ogólnowymiarowy materiał R27–28, nie przejmować części 4D |
 | DG-17–20 | Geometria zespolona/Kählera, potok Ricciego, pseudo-riemannowska, pomosty | Oczekuje; osobne granice z AZ/GAZ, TG3, GSK i ORB |
@@ -153,3 +153,7 @@ Przy podziale DG zastępować słabsze istniejące opracowanie pełniejszą zgod
 ## DG-05 — wspólny lokalny E3/DG-01 (01.01.2027)
 
 [Raport](../../sources/pl/dg_td_split_2026_12_16/dg04_05/DG-05-E3-DG01.md). DG-01 16/16 jednostek, 8/8 dowodów, 4/4 sekcje; E3 5/5 przykładów jawnych i 8/8 dodatkowych jednostek przykładowych/mostów. Zachowano zgodne świadectwo AT09, rozliczono delty, bez ponawiania rachunków. 18 lokalnych zastąpień, blob `68911cb8d3cd59e13373a1f33e3b99c9b66ae70b`, 24/24 etykiety, 3/3 indeksy i TikZ. 41/41 zwykłych, 12/12 kwalifikowanych odsyłaczy, 14 przypiętych źródeł (13 zgodnych, 1 nowy cel AM2-21), skanery 0 naruszeń. Mapa leksykalna 71 segmentów, bez diagnostyk. S3/R3 z DK-01 następny, później techniczny odbiór i przekazanie. Formalne bramki, rzeczywisty resolver, docelowy CI/PDF i aktywacja otwarte. DG01–04 zamrożone.
+
+## DG-05 — izolowany odbiór techniczny i przekazanie centralne (01.01.2027)
+
+[Raport](../../sources/pl/dg_td_split_2026_12_16/dg04_05/DG-05-odbior-techniczny-lokalny.md). Po lokalnym S3/R3 (16/16, 8/8 dowodów, [DK-01](../../sources/pl/dg_td_split_2026_12_16/dg04_05/DG-05-DK01.md)) izolowany odbiór techniczny zakończony. 14/14 zależności, 24/24 etykiety DG05 w aux, 198 unikatowych w kontekście, 42/42 zwykłych i 12/12 kwalifikowanych wystąpień. Dwa przebiegi, kod 0, 150 stron (DG05 135–150), 0 overfull, 0 underfull DG05, cztery znane odsyłacze kontekstu. Wzrokowo 16/16 stron i 3/3 rysunki. Delta układu bez zmian merytorycznych; blob `4feeca669a6b94d654b70f02288a8ba2fed3502b`. DG01–05 zamrożone i przekazane centralnie; cztery aliasy do AM2-40, przychodzące odsyłacze DG01 i AT09, formalne bramki, resolver, docelowy CI/PDF, rejestry i aktywacja pozostają do uzgodnienia centralnego. Następnie DG-06 — złożenie istniejącego DG11: metryki, długość i miara; pełniejsze zgodne wersje z innych skryptów mają pierwszeństwo, z zachowaniem niepokrytej treści, etykiet i routingu.
