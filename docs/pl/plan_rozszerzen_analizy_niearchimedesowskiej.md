@@ -96,8 +96,9 @@ Nie powtarzamy tych konstrukcji.
     |w−a|<r od v(w−a)>v(r), granica równych wartościowań,
     warunki regularności przy ewentualnych słabych szeregach.
     Nie powtarzać wykazanego wzoru dla pojedynczej kuli.
-    Drobne kontrprzykłady w ANI2-38/41 pokazujące rozbieżność
-    topologii porządkowej i wartościowania. Nie wymuszać
+    Porównanie konkretnych kul porządkowych i wartościowania
+    (pełne topologie naturalne są równoważne) oraz długości
+    o wartościach w ciele i rzeczywistych miar w ANI2-38/41. Nie wymuszać
     bezpodstawnej miary Haara dla Hardy/Puiseux/Hahn; całkowanie
     asymptotyczne Hardiego pozostaje DA-22–25.
 
