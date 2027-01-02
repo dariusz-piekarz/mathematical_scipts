@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="pl">
+<meta charset="utf-8">
+<title>Liniowy obraz kuli nie musi być kulą</title>
+<style>body{font:15px system-ui;color:#172033;background:white;margin:14px}label{display:inline-block;margin:0 12px 8px 0}#plot{height:365px}p{line-height:1.45}output{font-weight:600}</style>
+<script src="/api/plotly/bundle.js"></script>
+<body>
+<h3>Liniowy obraz kuli w normie maksimum</h3>
+<label>Liczba pierwsza p <select id="p"><option value="2">2</option><option value="3" selected>3</option><option value="5">5</option></select></label>
+<label>Wykładnik s <input id="s" type="range" min="0" max="2" value="1"> <output id="index">1</output></label>
+<p style="font-size:13px;margin:2px 0"><span style="color:#0d9488">■</span> obraz A(ℤₚ²) &nbsp; <span style="color:#cbd5e1">■</span> pozostałe klasy &nbsp; <span style="color:#64748b">◇</span> świadkowie o tej samej normie</p>
+<div id="plot" role="img" aria-label="Klasy reszt obrazu kuli jednostkowej pod macierzą diagonalną"></div>
+<p id="info" aria-live="polite"></p>
+<p>Pokazano reprezentantów klas reszt modulo p², a nie punkty ciągłej kuli euklidesowej. Macierz A = diag(pˢ, 1) jest odwracalna nad ℚₚ dla każdego s. Jej obraz kuli jednostkowej to pˢℤₚ × ℤₚ. Dla s ≥ 1 zawiera (0, 1), lecz nie (1, 0), mimo że oba wektory mają normę maksimum równą 1. Ponieważ obraz zawiera 0, nie może być żadną kulą w tej normie. Odwracalność A nad ℚₚ nie oznacza odwracalności jej redukcji modulo p².</p>
+<script>
+function draw(){
+ const p=+document.getElementById('p').value,s=+document.getElementById('s').value;
+ const q=p**2,div=p**s,coords=Array.from({length:q},(_,i)=>i);
+ const z=coords.map(()=>coords.map(x=>+(x%div===0)));
+ const trace={x:coords,y:coords,z,type:'heatmap',zmin:0,zmax:1,colorscale:[[0,'#e2e8f0'],[0.499,'#e2e8f0'],[0.5,'#0d9488'],[1,'#0d9488']],showscale:false,xgap:1,ygap:1,hovertemplate:'(%{x}, %{y}), przynależność = %{z}<extra></extra>'};
+ const witness={x:[0,1],y:[1,0],type:'scatter',mode:'markers',marker:{symbol:'diamond-open',size:15,color:'#1e293b',line:{width:3}},hovertext:['(0, 1): należy do obrazu','(1, 0): '+(s===0?'należy do obrazu':'nie należy do obrazu')],hovertemplate:'%{hovertext}<extra></extra>',showlegend:false};
+ const ticks=coords.filter(i=>q<=9||i%p===0);
+ const axis={tickmode:'array',tickvals:ticks,range:[-.5,q-.5],constrain:'domain'};
+ Plotly.react('plot',[trace,witness],{margin:{l:42,r:12,t:12,b:42},xaxis:{...axis,title:'pierwsza współrzędna'},yaxis:{...axis,title:'druga współrzędna',scaleanchor:'x'},font:{family:'system-ui'},showlegend:false},{displayModeBar:false,responsive:true});
+ document.getElementById('index').textContent=String(s);
+ document.getElementById('info').textContent='Obraz modulo '+q+': '+p**(4-s)+' z '+q*q+' klas. '+(s===0?'Obraz jest całą kulą jednostkową.':'Wektory (0, 1) i (1, 0) mają tę samą normę, lecz tylko pierwszy należy do obrazu.');
+}
+document.getElementById('p').onchange=draw;document.getElementById('s').oninput=draw;draw();
+</script>
+</body></html>

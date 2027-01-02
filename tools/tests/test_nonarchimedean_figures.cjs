@@ -70,9 +70,32 @@ before=checks;for(let p of [2,3,5])for(let n=0;n<=6;n++){
  assert(o.elems.info.textContent.includes('1/'+p**(n+1)+'.'));
 }
 results['ani1_c0_truncation.html']=checks-before
+o=load('ani1_anisotropic_ball.html',{p:3,s:1,index:'',info:''})
+before=checks;for(let p of [2,3,5])for(let s of [0,1,2]){
+ o.set('p',p);o.set('s',s);const [_,fig]=o.draw(),q=p*p,div=p**s,z=fig[0].z;
+ assert.equal(z.length,q);let image=new Set(Array.from({length:q},(_,a)=>a*div%q));
+ for(let b=0;b<q;b++)for(let a=0;a<q;a++){assert.equal(z[b][a],+image.has(a));checks++}
+ assert.equal(z.flat().reduce((a,b)=>a+b),p**(4-s));
+ assert.equal(z[1][0],1);assert.equal(z[0][1],+(s===0));
+}
+results['ani1_anisotropic_ball.html']=checks-before
+o=load('ani1_amice_coefficients.html',{h:0,n:32,hvalue:'',info:''})
+before=checks;for(let h of [0,1,2])for(let N of [16,32,64,128]){
+ o.set('h',h);o.set('n',N);const [_,fig]=o.draw();
+ for(let n=0;n<=N;n++){
+  let q=Math.floor(n/2**h),fac=0;for(let k=1;k<=q;k++){let j=k;while(j%2===0){fac++;j/=2}}
+  assert.equal(fig[0].y[n],n===0?0:n-1);
+  assert.equal(fig[1].y[n],(n===0?0:n-1)-fac);checks++;
+ }
+ for(let k=1;k<=N;k*=2)assert.equal(fig[2].y[fig[2].x.indexOf(k)],fig[1].y[k]);
+ if(h===0)assert(fig[2].y.every(v=>v===0));
+}
+results['ani1_amice_coefficients.html']=checks-before
 console.log(JSON.stringify({total:checks,perFile:results,method:'Node VM with mocked DOM/Plotly, exact figure data and input events, not browser render'}))
 const registry=fs.readFileSync(path.resolve(base,'../preview.js'),'utf8');
 for(const [chapter,filename,anchor] of [
+ ['ANI1-10','ani1_anisotropic_ball.html','ani1:ex:anisotropic-inverse'],
+ ['ANI1-12','ani1_amice_coefficients.html','ani1:ex:amice-even-indicator'],
  ['ANI1-07','ani1_derivative_counterexamples.html','ani1:ex:strict-zero-derivative-injective'],
  ['ANI1-05','ani1_c0_truncation.html','ani1:ex:c0-noncompact-support'],
  ['ANI1-03','ani1_pointwise_vs_uniform.html','ani1:ex:pointwise-discontinuous'],
