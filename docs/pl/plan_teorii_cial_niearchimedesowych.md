@@ -65,7 +65,7 @@ Kontrola dokładnych etykiet oraz dalszych źródeł (zwłaszcza TG, KAT, AP-23/
 | 39 | Zasady overspill i underspill, dowody i ograniczenia |
 | 40 | Transfer w bogatszych strukturach, języki wielosortowe i superstruktury |
 | 41 | Zbiory hiperskończone, sumy i iloczyny; arytmetyka bez miary Loeba |
-| 42 | Liczby surrealne Conwaya i porównanie z pozostałymi rozszerzeniami |
+| 42 | Liczby nadrzeczywiste Conwaya i porównanie z pozostałymi rozszerzeniami |
 
 Stan: 0/42 lokalnie odebranych. Przydział TCN-01, niezależny od innych aktywnych tomów. Aktywacja po odbiorze wszystkich rozdziałów, docelowy master i manifest, rejestry, resolver, dedykowany CI/PDF, kontrola wszystkich stron. Brak częściowych PDF w dostawie.
 
