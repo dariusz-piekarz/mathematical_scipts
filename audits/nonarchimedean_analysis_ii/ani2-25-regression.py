@@ -88,4 +88,24 @@ for p,a,b in product((2,3,5),(1,3,5),(2,3,4)):
         weighted=abs_p(moment,p)**b
         check(weighted<=(1+n)**a)
         check(weighted*p**b*2**(a-1)>=(1+n)**(a-1)*p**j)
+# Exact Taylor remainder bound for binomial polynomials and integer/fractional orders.
+for p,n,x,h in product((2,3,5),range(1,9),(0,1,4,9),range(1,4)):
+    coeff=[F(1)]
+    for j in range(n): coeff=mul(coeff,[F(x-j),F(1)])
+    coeff=[z/factorial(n) for z in coeff]
+    for j,c in enumerate(coeff): check(abs_p(c,p)<=(1+n)**j)
+    y=p**h
+    for a,b in [(0,1),(1,2),(1,1),(3,2),(2,1)]:
+        m=a//b
+        rem=sum(c*y**j for j,c in enumerate(coeff) if j>m)
+        check(abs_p(rem,p)**b<=(F(1+n,p**h))**a)
+# Functions polynomial separately on residue classes: finite-difference decay.
+for p,h,m in product((2,3,5),(0,1,2),(0,1,2)):
+    Q=p**h; L=Q*(m+1)
+    coeff=[[rng.randrange(-5,6) for _ in range(m+1)] for _ in range(Q)]
+    # polynomial in the integer coordinate (x-b)/Q gives integral values.
+    values=[sum(c*((x-x%Q)//Q)**j for j,c in enumerate(coeff[x%Q])) for x in range(2*L+10)]
+    for n in range(2*L+1):
+        check(all(abs_p(F(v),p)<=F(p)**(-(n//L)) for v in values))
+        values=[b-a for a,b in zip(values,values[1:])]
 print(f"{checks} exact finite-model checks PASS")

@@ -114,4 +114,14 @@ for q in (2,3,4,5,8,9,16,25):
                 check(F(q)**(c*d)*mass*dualmass==1)
                 # scaling psi by a with v(a)=j changes square of factor by q^(-jd)
                 check(F(q)**((c-j)*d)==F(q)**(c*d)*F(q)**(-j*d))
+# Finite subgroup pairing, including non-free subgroups of (Z/p^k)^2.
+for N in (2,3,4,5,8,9,16):
+    V=list(product(range(N),repeat=2))
+    for _ in range(50):
+        u,v=(rng.choice(V) for _ in range(2))
+        H={((i*u[0]+j*v[0])%N,(i*u[1]+j*v[1])%N) for i in range(N) for j in range(N)}
+        Ann={a for a in V if all(sum(x*y for x,y in zip(a,b))%N==0 for b in (u,v))}
+        check(len(H)*len(Ann)==N*N)
+        Ann2={a for a in V if all(sum(x*y for x,y in zip(a,b))%N==0 for b in Ann)}
+        check(Ann2==H)
 print(f"{checks} exact finite-model checks PASS")

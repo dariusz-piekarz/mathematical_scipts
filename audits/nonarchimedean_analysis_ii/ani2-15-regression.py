@@ -65,4 +65,18 @@ for q in (2,3,4,5,7,9,16,25):
 for z in (F(1,2),F(2,3),F(-1,4),F(5,3)):
     zp=F(1,3)/z
     check(F(1,9)*3*zp**(-2)==3*z*z)
+# Laurent-polynomial numerator at z=1 equals f(0); cancellation
+# iff sum of generator coefficients is zero. Exact divisibility test
+# after shifting to ordinary polynomial.
+for _ in range(500):
+    m=rng.randrange(-8,2); N=rng.randrange(2,12)
+    coeff=[rng.randrange(-5,6) for _ in range(N)]
+    if rng.randrange(2):coeff[-1]=-sum(coeff[:-1])
+    remainder=sum(coeff); running=[]; acc=0
+    for a in coeff[:-1]:
+        acc+=a; running.append(acc)
+    for z in (F(1,2),F(-2,3),F(4,3)):
+        numerator=sum((F(a)*z**(m+j) for j,a in enumerate(coeff)),F(0))
+        quotient=sum((F(a)*z**(m+j) for j,a in enumerate(running)),F(0))
+        check(numerator==(1-z)*quotient+remainder*z**(m+N-1))
 print(f"{checks} exact finite-model checks PASS")

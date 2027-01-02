@@ -83,4 +83,15 @@ for p in (2,3,5,7):
             check((a-b)%p**n==0)
             check(a%p**(n-1)==0)
             check(a//p**(n-1)%p==sum(i**k for i in range(p))%p)
+# Exact uniform norm bounds for Volkenborn error, using doubled exponents.
+for p in (2,3,5):
+    for n in range(5):
+        N=p**n
+        for k in range(1,min(2*N+2,300)):
+            e=F(comb(N-1,k)-(-1)**k,k+1)
+            check(abs_p(e,p)<=(k+1)*min(1,F(k,N)))
+            for R in (2,3,4,5,6):
+                check(abs_p(e,p)**2 * N**min(R-2,2)<=(k+1)**R)
+        k=p**(n+1)-1
+        check(abs_p(F(comb(N-1,k)-(-1)**k,k+1),p)==k+1)
 print(f"{checks} exact finite-model checks PASS")

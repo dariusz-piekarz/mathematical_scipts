@@ -64,4 +64,14 @@ for n in range(1,80):
 for r,s in itertools.combinations(range(-20,21),2):
     check(st(sub(mono(-1,r),mono(-1,s)))==float('-inf'))
     check(st(add(mono(0,r),mono(1)))==r)
+# Finite model of galaxy decomposition and translation to standard parts.
+for _ in range(300):
+    labels=[rng.randrange(-5,6) for i in range(20)]
+    lengths=[Q(rng.randrange(1,10),3) for i in labels]
+    groups={g:sum(x for k,x in zip(labels,lengths) if k==g) for g in set(labels)}
+    check(sum(groups.values())==sum(lengths))
+    for label in groups:
+        a=add(mono(-1,label),mono(0,Q(2,3)))
+        b=add(a,mono(0,groups[label]))
+        check(st(sub(b,a))==groups[label])
 print(f"{count} exact assertions PASS")

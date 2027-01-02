@@ -56,6 +56,15 @@ for p,k,ell,d in [(2,3,17,1),(3,2,19,1),(5,1,11,1),(2,2,17,2),(3,1,7,2)]:
         h={a:rng.randrange(ell) for a in G}
         mass={x:inv*sum(h[a]*phase(dot(a,x)) for a in G)%ell for x in G}
         check(Fourier(mass)==h)
+        indicator={a:rng.randrange(2) for a in G}
+        idem={x:inv*sum(indicator[a]*phase(dot(a,x)) for a in G)%ell for x in G}
+        check(conv(idem,idem)==idem)
+        profile={a:rng.randrange(1,ell) for a in G}
+        inverse_profile={a:pow(profile[a],-1,ell) for a in G}
+        M={x:inv*sum(profile[a]*phase(dot(a,x)) for a in G)%ell for x in G}
+        Minv={x:inv*sum(inverse_profile[a]*phase(dot(a,x)) for a in G)%ell for x in G}
+        check(conv(M,Minv)=={x:int(not any(x)) for x in G})
+
         # Uniform mass is a delta in frequency; point mass gives constant 1.
         check(Fourier({x:inv for x in G})=={a:int(not any(a)) for a in G})
         check(Fourier({x:int(not any(x)) for x in G})=={a:1 for a in G})

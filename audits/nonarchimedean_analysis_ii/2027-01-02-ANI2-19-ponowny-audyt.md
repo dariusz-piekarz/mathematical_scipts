@@ -1,0 +1,3 @@
+# ANI2-19 — ponowny audyt dowodowy i językowy
+
+Blob b1e29807266eb1d019f5d280cefe1a3169cd9125; 13 dowodów, 1 przykładów. Sprawdzono dodatnią reprezentację, normalizację, skalowanie, oszacowania dwustronne, półgrupę i dokładną dziedzinę generatora, wzór Duhamela, transformatę dystrybucyjną jąder Riesza, rozwiązanie fundamentalne i składanie potencjałów. Dodano dokładne kryterium całkowalności potencjału w L^r włącznie z wykładnikiem krytycznym oraz pełny dowód rozbieżności splotu poza zakresem prawa składania i w zerze. 16525 dokładnych i 4418 dodatkowych numerycznych kontroli PASS; kanon i kopia identyczne; osiem stron diagnostycznych sprawdzonych wizualnie bez przepełnień i brakujących znaków.

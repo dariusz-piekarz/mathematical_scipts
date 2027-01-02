@@ -32,6 +32,11 @@ for Q,depth in [(2,5),(3,4),(4,3),(5,3),(9,2)]:
             check(absf(I(f))<=norm*max(map(absf,f)))
             check(I([x+2*y for x,y in zip(f,g)])==I(f)+2*I(g))
             check(absf(I(f))<=max(absf(mass[i])*absf(f[i]) for i in range(N)))
+            j=max(range(N),key=lambda j:absf(mass[j])*absf(f[j]))
+            weighted=max(absf(mass[i])*absf(f[i]) for i in range(N))
+            check(absf(I([f[i]*int(i==j) for i in range(N)]))==weighted)
+            check(absf(I([x*y for x,y in zip(f,g)]))<=weighted*max(map(absf,g)))
+
             for i,z in enumerate(mass):
                 check(I([F(j==i) for j in range(N)])==z)
             i=max(range(N),key=lambda j:absf(mass[j]))

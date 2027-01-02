@@ -1,0 +1,3 @@
+# ANI2-30 — ponowny audyt dowodowy i językowy
+
+Blob e8c623cc35724ad238e4345d8371d09780142db3; 12 dowodów, 2 przykłady. Sprawdzono porządek i wartościowanie, długość, rozcięcia, mocną sumowalność dodatnich rodzin, grupowanie, nierówność dla przeliczalnych pokryć (bez nieuzasadnionej zwartości przedziału), niezależność długości i rozłączanie. Dodano pełny dowód równoważności istnienia supremum sum skończonych z mocną sumowalnością rodzin nieujemnych, oraz odwrotne kryterium grupowania. 35202 dokładne kontrole PASS; kanon i kopia identyczne; pięć stron diagnostycznych sprawdzonych wizualnie bez przepełnień i brakujących znaków.

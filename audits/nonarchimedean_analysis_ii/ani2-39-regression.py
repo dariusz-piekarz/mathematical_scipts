@@ -48,6 +48,10 @@ for p in (2,3,5,7):
         a2=list(a);a2[g]=(a[g]+1)%p
         shift={k:S[(k+1)%p] for k in range(p)}
         check(lift(x,a,g,S)==lift(x,tuple(a2),g,shift))
+        H={j:rng.randrange(-4,5) for j in range(p)}
+        check(lift(x,a,g,S)*lift(x,a,g,H)==lift(x,a,g,{j:S[j]*H[j] for j in range(p)}))
+        check(lift(tuple(v),a,g,S)*lift(tuple(v),tuple(v),h,H)==S[v[g]-a[g] if v[g]>=a[g] else v[g]-a[g]+p]*H[0])
+
 # Exact Haar measure of intervals under affine arithmetic for archimedean residue.
 for _ in range(1000):
     a=Q(rng.randrange(-20,21),5);b=a+Q(rng.randrange(1,20),7)

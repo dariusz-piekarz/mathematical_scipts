@@ -22,6 +22,12 @@ for Q,depth in [(2,7),(3,5),(4,4),(5,3),(9,2)]:
             A.append([avg[x//step] for x in range(N)])
         W=[[b-a for a,b in zip(A[n],A[n+1])] for n in range(depth)]
         check([A[0][i]+sum(w[i] for w in W) for i in range(N)]==f)
+        centered=[x-A[0][i] for i,x in enumerate(f)]
+        check(sum(centered)==0)
+        check([sum(w[i] for w in W) for i in range(N)]==centered)
+        for w in W:
+            check(sum(w)==0)
+
         check(sum(x*x for x in f)==sum(x*x for x in A[0])+sum(x*x for w in W for x in w))
         for n,w in enumerate(W):
             step=Q**(depth-n)

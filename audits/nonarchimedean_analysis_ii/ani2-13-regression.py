@@ -59,6 +59,23 @@ for q in (2,3,4,5,7,9):
                         if T>m:formula-=mass(Q,T)*F(q)**(-alpha*(T-1))
                         closed=constant if T<=m else (1-F(q)**alpha)*ratio**T/(1-ratio)
                         check(formula==closed)
+                        # Exact p-norm tail with selfdual scale factored out.
+                        if k==0:
+                            A=(1-F(q)**alpha)/(1-ratio)
+                            for pp in (1,2,3,4):
+                                gamma=pp*beta-d
+                                if alpha and gamma>0:
+                                    terms=lambda T: abs(A)**pp*ratio**(pp*T)*weight(Q,c-T)
+                                    Cnorm=abs(A)**pp*(1-F(1,Q))*F(Q)**(-c)
+                                    capT=m+7
+                                    partial=sum((terms(T) for T in range(m+1,capT)),F(0))
+                                    exact=Cnorm*F(q)**(-(m+1)*gamma)/(1-F(q)**(-gamma))
+                                    tail=Cnorm*F(q)**(-capT*gamma)/(1-F(q)**(-gamma))
+                                    check(partial+tail==exact)
+                                elif alpha and gamma<=0:
+                                    check(F(q)**(-gamma)>=1 and A!=0)
+                                else:
+                                    check(A==0)
                         # direct finite shell sum + exact tail
                         cap=max(T,m)+6
                         direct=sum((F(q)**(-alpha*n)*shell(Q,c,n,k) for n in range(m,cap)),F(0))

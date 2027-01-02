@@ -90,4 +90,17 @@ for p,k in [(2,7),(3,5),(5,3)]:
         for _ in range(20):
             a=[i for i in range(N) if rng.randrange(2)]
             check(abs_p(F(sum(masses[i] for i in a)),ell)<=1)
+# Atomic approximation: exact sup norm of tail and isolation by sufficiently fine cylinders.
+for p,k in [(2,7),(3,5),(5,3)]:
+    N=p**k
+    pts=[0]+[p**j for j in range(1,k)]
+    weights=[F(p)**j for j in range(len(pts))]
+    for j in range(len(pts)):
+        residual=[weights[i] if i>=j else F(0) for i in range(len(pts))]
+        mx=max(abs_p(a,p) for a in residual)
+        check(mx==F(1,p**j))
+        for _ in range(40):
+            A=[i for i in range(len(pts)) if rng.randrange(2)]
+            check(abs_p(sum(residual[i] for i in A),p)<=mx)
+        check(abs_p(residual[j],p)==mx)
 print(f"{checks} exact finite-model checks PASS")

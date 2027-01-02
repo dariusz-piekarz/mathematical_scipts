@@ -67,4 +67,18 @@ for _ in range(500):
  circles=[(a,r,w) for a,r,w in circles if all(abs(b-a)!=r for b in poles)]
  residues=[Q(rng.randrange(-11,12),rng.randrange(1,9)) for b in poles]
  check(sum(w*sum(c for b,c in zip(poles,residues) if abs(b-a)<r) for a,r,w in circles)==sum(c*sum(w for a,r,w in circles if (b-a)**2<r*r) for b,c in zip(poles,residues)))
+# Cauchy estimate at points separated by reduction (real rational submodel).
+for _ in range(500):
+ r=Q(rng.randrange(1,8),rng.randrange(1,5)); w=r*Q(rng.randrange(-8,9),9)
+ c=[Q(rng.randrange(-7,8),rng.randrange(1,6)) for j in range(9)]
+ M=sum(abs(a)*r**j for j,a in enumerate(c))
+ for m in range(9):
+  der=sum(a*Q(factorial(j),factorial(j-m))*w**(j-m) for j,a in enumerate(c) if j>=m)
+  check(abs(der)<=factorial(m)*M*r/(r-abs(w))**(m+1))
+ # Local analytic expansion of a different pole: clear denominator in truncated ring.
+ d=Q(rng.choice([i for i in range(-9,10) if i]),rng.randrange(1,5))
+ k=rng.randrange(1,6)
+ coeff=[(-1)**j*comb(k+j-1,k-1)*d**(-k-j) for j in range(12)]
+ for j in range(12):
+  check(sum(comb(k,i)*d**(k-i)*coeff[j-i] for i in range(min(k,j)+1))==int(j==0))
 print(f"ANI2-43: {n} exact assertions PASS")

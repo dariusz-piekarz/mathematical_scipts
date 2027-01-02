@@ -1,0 +1,3 @@
+# ANI2-36 — ponowny audyt dowodowy i językowy
+
+Blob 96da437b02e1c19474254e7d77bfd50456c74f82; 13 dowodów, 2 przykłady. Sprawdzono rzeczywistą miarę zewnętrzną, klasy Carathéodory'ego, część standardową, nasycenie włókien, zgodność z miarą pola, skalowanie, objętości wielowymiarowe oraz całkę podwykresową i obwiednie. Dodano pełny dowód globalnej klasyfikacji miary i mierzalności poprzez warstwy archimedesowe: sumę przeliczalną miar części standardowych i nieskończoną miarę przy nieprzeliczalnie wielu niepustych warstwach. 14216 dokładnych kontroli PASS; kanon i kopia identyczne; osiem stron diagnostycznych sprawdzonych wizualnie bez przepełnień i brakujących znaków.

@@ -154,6 +154,14 @@ for q,h in [(2,3),(3,2),(4,2)]:
         up=u
         for _ in range(p-1): up=conv(up,u)
         for x in X: check(up[x]==(fpow(augmentation(u),p,q) if all(a==0 for a in x) else 0))
+        mass=augmentation(u)
+        if mass:
+            power={x:int(all(a==0 for a in x)) for x in X}
+            for _ in range(p-1): power=conv(power,u)
+            scale=fpow(fpow(mass,p,q),q-2,q)
+            invu={x:fmul(scale,power[x],q) for x in X}
+            check(conv(u,invu)=={x:int(all(a==0 for a in x)) for x in X})
+
         # pushforward compatibility of multiplication
         for x in X:
             if x[-1]!=0: continue
@@ -186,4 +194,11 @@ for p,m in [(2,4),(3,3),(5,2)]:
     for a,b in product(X,repeat=2):
         check(sum(matrix(a,c)*inv(c,b) for c in X)%p==int(a==b))
         check(sum(inv(a,c)*matrix(c,b) for c in X)%p==int(a==b))
+# Products of distinct augmentation generators are nonzero.
+for p,m in [(2,4),(3,3),(5,2)]:
+    for k in range(1,m+1):
+        a=tuple(int(j<k) for j in range(m))
+        coeff={tuple(int(bool(j)) for j in bits)+(0,)*(m-k):(-1)**(k-sum(bits))%p for bits in product((0,1),repeat=k)}
+        check(coeff[a]==1)
+        check(sum(coeff.values())%p==0)
 print(f"{checks} exact finite-model checks PASS")

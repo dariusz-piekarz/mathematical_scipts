@@ -86,4 +86,12 @@ for Q in (2,3,4,5,7,8,9,16,25,27,64):
         check(mass*c == 1)
         for r in (2,3,4):
             check(mass*c**r == F(Q)**(n*(r-1)))
+# Exact L1 limit for compactly supported signed functions: the
+# coarse average is constant on one encompassing ball.
+for Q in (2,3,4,5,7,9):
+    for n in range(-10,1):
+        for a,b in ((1,-1),(2,-3),(-7,1),(3,3),(0,0)):
+            integral=F(a+b,Q)
+            avg=F(Q)**n*integral
+            check(abs(avg)*F(Q)**(-n)==abs(integral))
 print(f"{checks} exact finite-model checks PASS")

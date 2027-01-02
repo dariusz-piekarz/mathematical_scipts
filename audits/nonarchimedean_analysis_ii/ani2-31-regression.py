@@ -76,4 +76,13 @@ for a,b in itertools.product(range(-10,11),repeat=2):
     check(v(sub(w,u))==0)
     for k in range(1,N):
         check(mono(k)<sub(w,u))
+# Finite unions of open real intervals of full length leave only finitely many endpoints.
+for m in range(2,15):
+    points=[Q(i,m) for i in range(m+1)]
+    for omitted in range(m):
+        chosen=[(points[i],points[i+1]) for i in range(m) if i!=omitted]
+        total=sum(b-a for a,b in chosen)
+        check(total==1-Q(1,m)<1)
+        mid=(points[omitted]+points[omitted+1])/2
+        check(not any(a<mid<b for a,b in chosen))
 print(f"{count} exact assertions PASS")

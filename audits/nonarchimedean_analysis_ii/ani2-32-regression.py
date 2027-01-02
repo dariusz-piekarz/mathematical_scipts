@@ -44,6 +44,16 @@ for _ in range(1200):
         check(Z<=sub(d(E&A),d(H&A))<=sub(d(E),d(H)))
         check(Z<=sub(d(E-A),d(H-A))<=sub(d(E),d(H)))
         E=H
+    # Finite model of Cauchy subsequence tail unions and stabilized membership.
+    seq=[randset() for _ in range(6)]
+    diff=[seq[j]^seq[j+1] for j in range(len(seq)-1)]
+    tail=[set().union(*diff[j:]) for j in range(len(diff))]+[set()]
+    pieces=[seq[j]-tail[j] for j in range(len(seq))]
+    result=set().union(*pieces)
+    for j in range(len(seq)):
+        check((result^seq[j])<=tail[j])
+        check(d(result^seq[j])<=d(tail[j]))
+        if j: check(pieces[j-1]<=pieces[j])
     Zs={j for j in universe if weights[j]==Z}
     n=randset()&Zs
     check(d(X|n)==d(X)==d(X-n))

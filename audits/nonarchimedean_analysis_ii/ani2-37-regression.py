@@ -66,4 +66,9 @@ for delta in (Q(1,7),Q(1),Q(9,4)):
 for k in range(-8,9):
     for n in range(10):
         check((n+1)*k==n*k+k)  # v(1/(n+1))=0
+# Exact squared chord identity for rational points on the unit circle.
+unit=[(Q(1-j*j,1+j*j),Q(2*j,1+j*j)) for j in range(-10,11)]
+for u,w in itertools.product(unit,repeat=2):
+    check(norm(sub(u,w))==2-2*mul(u,conj(w))[0])
+    check(norm(sub(u,w))<=4)
 print(f"{count} exact assertions PASS")

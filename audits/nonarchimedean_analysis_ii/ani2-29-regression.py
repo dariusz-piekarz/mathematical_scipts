@@ -74,6 +74,13 @@ for p in (2,3,5):
         ext={z:vals[R[z]] for z in ambient}
         check(max(norm(v,p) for v in ext.values())==max(norm(v,p) for v in vals.values()))
         check(all(ext[x]==vals[x] for x in X))
+        # Norm distance to measures carried by X: restrict outside coefficients.
+        ambient_w={z:Fraction(rng.randrange(-7,8),p**rng.randrange(3)) for z in ambient}
+        projected={x:sum(ambient_w[z] for z in ambient if R[z]==x) for x in X}
+        difference={z:ambient_w[z]-projected.get(z,0) for z in ambient}
+        tail=max((norm(ambient_w[z],p) for z in ambient if z not in X),default=0)
+        check(max(norm(v,p) for v in difference.values())==tail)
+
         total=sum(w[x]*vals[x] for x in X)
         check(norm(total,p)<=leaf_norm*max(norm(v,p) for v in vals.values()))
         # support cancellation and convolution on finite compact sets.

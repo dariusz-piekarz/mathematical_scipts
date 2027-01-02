@@ -16,6 +16,11 @@ for Q,depth in [(2,5),(3,4),(4,3),(5,3),(9,2)]:
         for n in range(depth+1):
             width=Q**(depth-n)
             masses=[sum(t[i:i+width],F(0)) for i in range(0,N,width)]
+            phases=[(1 if a>0 else -1 if a<0 else 0) for a in masses]
+            check(sum(a*z for a,z in zip(masses,phases))==sum(map(abs,masses)))
+            # At finer levels normalized ball averaging preserves coarse tests.
+            regular=[a/width for a in masses for _ in range(width)]
+            check(sum(regular)==sum(t))
             if n<depth:
                 kids=width//Q
                 next_masses=[sum(t[i:i+kids],F(0)) for i in range(0,N,kids)]
@@ -23,6 +28,8 @@ for Q,depth in [(2,5),(3,4),(4,3),(5,3),(9,2)]:
             vals=[F(rng.randrange(-9,10),rng.randrange(1,5)) for _ in masses]
             test=[vals[i//width] for i in range(N)]
             check(sum(x*y for x,y in zip(t,test))==sum(x*y for x,y in zip(masses,vals)))
+            check(sum(x*y for x,y in zip(regular,test))==sum(x*y for x,y in zip(t,test)))
+            if n<depth: check(sum(map(abs,masses))<=sum(map(abs,next_masses)))
 # Compactly supported non-measure sequence of differences: on a finite tree
 # distinct disjoint cylinders have masses j, and cancellation at 0.
 for p in (2,3,5):

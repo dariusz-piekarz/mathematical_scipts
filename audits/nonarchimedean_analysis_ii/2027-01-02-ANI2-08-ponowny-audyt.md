@@ -1,0 +1,3 @@
+# ANI2-08 — ponowny audyt dowodowy i językowy
+
+Blob 43f10bcf33860ea05f48fc714c853179708bd99b; 13 dowodów, 4 przykładów. Sprawdzono ciągłość charakterów, przewodniki, oba charaktery kanoniczne, ślad i dyferentę, wieże oraz przypadek nierozdzielczy. Dodano samodzielny argument małego łuku oraz pełny dowód rozszerzenia dowolnego charakteru na skończone rozszerzenie także nierozdzielcze przez rzut na współczynnik bazy całkowitej, z dokładnym przewodnikiem e(c-1)+1 (dowód obrazu wszystkich ideałów przez rzut). 319902 dokładne kontrole PASS; kanon i kopia identyczne; siedem stron diagnostycznych sprawdzonych wizualnie bez przepełnień i brakujących znaków.

@@ -1,0 +1,3 @@
+# ANI2-42 — ponowny audyt dowodowy i językowy
+
+Blob 057dad0db62cd89d795d4debfea69e0f998f6ea1; 10 dowodów, 2 przykłady. Sprawdzono kryteria miar Haara, miar wartościowanych, rozszerzenie całki Morrowa na modulowane podniesienia, odwracalność transformaty Fouriera i profile miar skalowanych. Dodano pełny dowód skalowania, translacji i modulacji transformaty na przestrzeni podniesionych funkcji testowych, uwzględniając odrębnie częstotliwości wysokie i niskie. Zaktualizowano terminologię i zachowano wszystkie odsyłacze zestawienia. 69793 dokładne kontrole PASS; kanon i kopia identyczne; sześć stron diagnostycznych sprawdzonych wizualnie bez przepełnień i brakujących znaków.

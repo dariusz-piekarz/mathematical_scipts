@@ -1,0 +1,3 @@
+# ANI2-40 — ponowny audyt dowodowy i językowy
+
+Blob cf60486b5433815e989672cd61a05fd67e1fb5ed; 8 dowodów, 1 przykładów. Sprawdzono wartościowanie złożone, wszystkie przekroje w definicji klasy Fubiniego, eliminację kolumny nad pierścieniem wartościowania, indukcję dla liniowej zamiany zmiennych i ważone całkowanie na grupie macierzy odwracalnych. Uogólniono kontrprzykład dla twierdzenia Fubiniego na wszystkie przekształcenia z członem t^(-m)x^(p^r), 1 ≤ m < p^r, podając pełny dowód wszystkich przekrojów i obydwu całek. Poprawiono terminologię. 55961 dokładnych kontroli PASS; kanon i kopia identyczne; sześć stron diagnostycznych sprawdzonych wizualnie bez przepełnień i brakujących znaków.

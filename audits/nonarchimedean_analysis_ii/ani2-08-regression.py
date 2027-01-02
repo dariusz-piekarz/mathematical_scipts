@@ -108,4 +108,15 @@ for p in (2,3,5,7,11):
                 check((exponent>=c)==(r>=cL))
             check((cL+delta)//n==c)
             check((cL-1+delta)//n==c-1)
+# Coordinate projection in a basis adapted to ramification indices:
+# exact ideal image and conductor threshold, both signs.
+for e in range(1,16):
+    for n in range(-40,41):
+        proj=-((-n)//e)
+        check(e*(proj-1)<n<=e*proj)
+        for c in range(-10,11):
+            check((proj>=c)==(n>=e*(c-1)+1))
+        for i in range(e):
+            vi=-((i-n)//e)
+            check(e*(vi-1)+i<n<=e*vi+i)
 print(f"{checks} exact finite-model checks PASS")

@@ -72,4 +72,13 @@ for e in (mono(0,3),mono(2,Q(5,3)),mono(4,2)):
         lens=[mono(k+j,e[k]) for j in range(1,n+1)]
         check(sm(lens)<e)
         check(v(lens[-1])==k+n)
+# Positive non-vanishing length families: every finite sum admits
+# a further increment dominating the chosen infinitesimal.
+for k in range(N-1):
+    eta=mono(k+1)
+    for c in (Q(1,100),Q(1),Q(7,3)):
+        for n in range(10):
+            partial=mono(k,c*n)
+            larger=mono(k,c*(n+1))
+            check(add(partial,eta)<larger)
 print(f"{count} exact assertions PASS")

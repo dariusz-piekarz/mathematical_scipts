@@ -40,6 +40,7 @@ for N,M in [(4,9),(9,4),(5,5),(8,8),(9,9)]:
             weighted=[a[i]*h[i] for i in range(N)]
             check(sum(weighted[i]*g[i] for i in A)==sum(a[i]*h[i]*g[i] for i in A))
             check(norm(weighted)<=norm(a)*norm(h))
+            check(norm(weighted)==max(abs_p(x,p)*abs_p(y,p) for x,y in zip(a,h)))
             # Pushforward along arbitrary finite map.
             T=[rng.randrange(M) for i in range(N)]
             image=[sum(a[i] for i in range(N) if T[i]==j) for j in range(M)]
@@ -79,4 +80,12 @@ for p in (2,3,5):
         for ell in (0,2,3,5):
             check((N+1)-N==1 if not ell else ((N+1)-N)%ell==1)
 
+# A vanishing sequence of point masses yields a Cauchy convolution
+# against unit point masses on the opposite escaping sequence.
+for p in (2,3,5,7):
+    for j in range(1,20):
+        s=sum(F(p)**i for i in range(1,j+1))
+        t=F(p,1-p)
+        check(abs_p(t-s,p)==F(1,p**(j+1)))
+        check(abs_p(F(p)**(j+1),p)==F(1,p**(j+1)))
 print(f"{checks} exact finite-model checks PASS")

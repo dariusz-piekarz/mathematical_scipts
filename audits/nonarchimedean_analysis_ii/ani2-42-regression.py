@@ -88,4 +88,17 @@ for delta in range(-5,6):
             for gamma in range(-8,12):
                 check(profile(m,gamma)==profile(k,gamma))
                 check(profile(m,gamma)==(0 if gamma<delta else c if gamma==delta else float('inf')))
+# Covariance under translations, scalar multiplication and modulation.
+for p in (2,3,5,7):
+    for _ in range(600):
+        a,b,d,x=elt(p),elt(p),elt(p),elt(p)
+        n,j=rng.randrange(-4,5),rng.randrange(-4,5)
+        l=rng.randrange(1,p)
+        lam={j:l}
+        inv={-j:pow(l,-1,p)}
+        check(v(mul(lam,b,p))==v(b)+j)
+        check(v(mul(lam,b,p))+n-j==v(b)+n)
+        check(a0(mul(mul(x,inv,p),mul(lam,d,p),p))==a0(mul(x,d,p)))
+        check(a0(mul(x,add(d,a,p),p))==(a0(mul(x,d,p))+a0(mul(x,a,p)))%p)
+        check(a0(mul(add(x,b,p),d,p))==(a0(mul(x,d,p))+a0(mul(b,d,p)))%p)
 print(f'ANI2-42: {count} exact assertions PASS')

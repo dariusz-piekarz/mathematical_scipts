@@ -1,0 +1,4 @@
+# ANI2-16 — ponowny audyt dowodowy i językowy
+
+Blob 9c1f648e5ecd2efa1980b6bbdc357777d8785814; 13 dowodów, 2 przykłady. Sprawdzono zgodność wartości na kulach, nośniki, topologię dualną, transpozycję transformaty Fouriera, translacje i modulacje oraz legalność zamiany funkcjonału z całką w dowodzie splotu. Dodano kryterium reprezentacji przez lokalne miary Radona i skończoną globalną miarę, z dokładnym wzorem na wariację (redukcja do pełnego dowodu AF-12), oraz regularne przybliżenia dystrybucji stabilizujące się na całych zbiorach ograniczonych. 6525 dokładnych kontroli PASS; kanon i kopia identyczne; dziewięć stron diagnostycznych sprawdzonych wizualnie, bez przepełnień i brakujących znaków.
+Końcowa korekta terminologii lub dokładnego właściciela odsyłacza: blob b3a6b124080707db6861f934a814f54f8c4a2d52; dowody i etykiety zachowane. Powtórzono lokalny skład i skan zmienionego źródła.

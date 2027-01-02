@@ -1,0 +1,3 @@
+# ANI2-22 — ponowny audyt dowodowy i językowy
+
+Blob 4448442bc973a62c400c5069e2202136249681b3; 10 dowodów, 1 przykładów. Sprawdzono ograniczenia, mnożenie, obrazy przy odwzorowaniach właściwych, prostokątne rozdrobnienia, normę produktu, twierdzenie Fubiniego, łączność i normę splotu oraz przeszkodę niewłaściwego dodawania. Dodano dokładną punktową wagę zmodyfikowanej miary i pełną konstrukcję splotu, gdy jeden czynnik jest granicą normową miar o zwartym nośniku (bez błędnego założenia, że całka wewnętrzna należy do C_0). 6065 dokładnych kontroli PASS; kanon i kopia identyczne; siedem stron diagnostycznych sprawdzonych wizualnie bez przepełnień i brakujących znaków.

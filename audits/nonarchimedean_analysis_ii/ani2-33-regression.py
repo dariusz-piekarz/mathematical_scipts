@@ -95,4 +95,15 @@ for alpha,beta in itertools.product((1,2,3),repeat=2):
         w=power(u,n)
         check(all(not x or i in S for i,x in enumerate(w)))
         S={i+j for i in S for j in (0,alpha,beta) if i+j<N}
+# Exact finite partition: global extremum from local endpoint/critical values
+# and sign-change crossing between partition nodes.
+for n in range(2,20):
+    nodes=[Q(j,n) for j in range(n+1)]
+    for a,b in itertools.product((Q(-1,2),Q(1,3),Q(2,3)),repeat=2):
+        f=lambda x:a*x+b
+        vals=[f(x) for x in nodes]
+        for j in range(n):
+            check(min(vals)<=f((nodes[j]+nodes[j+1])/2)<=max(vals))
+        if min(vals)<0<max(vals):
+            check(any(x==0 for x in vals) or any(vals[j]*vals[j+1]<0 for j in range(n)))
 print(f"{count} exact assertions PASS")

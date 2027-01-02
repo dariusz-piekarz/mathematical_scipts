@@ -27,6 +27,14 @@ for p,k in [(2,2),(2,3),(2,4),(3,2),(3,3),(5,2),(7,1)]:
             check(fg==conv(g,f,w))
             check(conv(fg,h,w)==conv(f,conv(g,h,w),w))
             check(w*sum(fg)==(w*sum(f))*(w*sum(g)))
+            # Translation covariance and uniform endpoint estimates.
+            shift=rng.randrange(N)
+            tf=[f[(x-shift)%N] for x in range(N)]
+            check(conv(tf,g,w)==[fg[(x-shift)%N] for x in range(N)])
+            diff=[x-y for x,y in zip(tf,f)]
+            cdiff=conv(diff,g,w)
+            check(max(map(abs,cdiff))<=moment(diff,1,w)*max(map(abs,g)))
+            check(max(map(abs,cdiff))**2<=moment(diff,2,w)*moment(g,2,w))
             check(conv([x+y for x,y in zip(f,g)],h,w)==[x+y for x,y in zip(conv(f,h,w),conv(g,h,w))])
             for r in (1,2,3,4):
                 check(moment(fg,r,w)<=moment(f,1,w)**r*moment(g,r,w))

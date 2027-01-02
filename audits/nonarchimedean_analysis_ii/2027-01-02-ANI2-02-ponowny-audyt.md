@@ -1,0 +1,3 @@
+# ANI2-02 — ponowny audyt dowodowy i językowy
+
+Blob 6bb297d4642047ecc40faa2d513eab435c14068c; 13 dowodów, 6 przykładów. Sprawdzono strukturę kul, masę i normalizację, zmianę skali, bezatomowość, jednoznaczność na bazie przeliczalnej, rozkład na maksymalne kule, regularność i rachunek cylindrów w obu charakterystykach. Dodano samodzielny konstrukcyjny dowód realizacji dowolnej masy rzeczywistej przez otwarty podzbiór kuli, z dokładnym oszacowaniem reszty i rozróżnieniem mas zwartych otwartych zbiorów. Poprawiono terminologię i składnię. 168360 dokładnych kontroli PASS; kanon i kopia identyczne; dziewięć stron diagnostycznych sprawdzonych wizualnie, bez przepełnień i brakujących znaków.

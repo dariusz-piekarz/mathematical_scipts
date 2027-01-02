@@ -93,6 +93,16 @@ for q in (2,3,4,5):
             norm_power=sum((abs(projected[n])**r*w(q,n) for n in ns),F(0))
             check(norm_power<=sum((sum((abs(x)**r for x in xs),F(0))*w(q,n)/len(xs)
                                   for n,xs in groups.items()),F(0)))
+        # Exact L^2 orthogonality and Pythagorean identity for arbitrary
+        # shell-constant comparison values.
+        trial={n:F(rng.randrange(-20,21),rng.randrange(1,8)) for n in ns}
+        err=F(0); pyth=F(0)
+        for n,xs in groups.items():
+            step=w(q,n)/len(xs)
+            check(sum(((x-projected[n])*(projected[n]-trial[n])*step for x in xs),F(0))==0)
+            err+=sum(((x-trial[n])**2*step for x in xs),F(0))
+            pyth+=sum(((x-projected[n])**2*step for x in xs),F(0))+w(q,n)*(projected[n]-trial[n])**2
+        check(err==pyth)
         check(max(map(abs,projected.values()))<=max(abs(x) for xs in groups.values() for x in xs))
 
 # Critical power examples (|f|^r): digital weights cancel exactly.

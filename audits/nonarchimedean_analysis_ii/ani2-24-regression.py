@@ -101,4 +101,16 @@ for p,k in [(2,4),(3,3),(5,2)]:
             red=lambda v:[sum(v[x] for x in range(N) if x%M==y) for y in range(M)]
             A,Bb=red(a),red(b)
             check(red(co)==[sum(A[y]*Bb[(x-y)%M] for y in range(M)) for x in range(M)])
+# Exact bounded synthetic division by T-t for |t|_p<1.
+for p in (2,3,5):
+    for _ in range(25):
+        t=F(p*rng.randrange(-4,5))
+        a=[F(rng.randrange(-9,10),p**rng.randrange(4)) for i in range(12)]
+        R=sum(v*t**k for k,v in enumerate(a))
+        b=[sum(t**j*a[k+1+j] for j in range(len(a)-k-1)) for k in range(len(a)-1)]
+        check(R-t*b[0]==a[0])
+        for k in range(1,len(a)-1):
+            check(b[k-1]-t*b[k]==a[k])
+        check(b[-1]==a[-1])
+        check(max([abs_p(R,p)]+[abs_p(x,p) for x in b])<=max(abs_p(x,p) for x in a))
 print(f"{checks} exact finite-model checks PASS")

@@ -56,6 +56,11 @@ for p in (2, 3, 5, 7):
                 if not A & B:
                     check(nus[A | B] == nus[A] + nus[B])
                     check(env[A | B] == max(env[A], env[B]))
+        # Exact uniform difference on nested measurable sets.
+        for B in all_sets:
+            for C in all_sets:
+                if C <= B:
+                    check(max(norm(nus[A & B]-nus[A & C],p) for A in all_sets) == env[B-C])
         # Disjoint successive increments and tails.
         seq = list(N)
         rng.shuffle(seq)

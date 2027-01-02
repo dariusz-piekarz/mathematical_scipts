@@ -68,4 +68,13 @@ for k in range(1,N//2):
 for m,n in itertools.combinations(range(1,40),2):
     # Constant term of integral differences for C_n and complement.
     check(Q(1,m)!=Q(1,n));check(1-Q(1,m)!=1-Q(1,n))
+# Exceptional sets: integral error <= uniform scale on complement plus
+# integral of the dominating function on the exceptional part.
+for _ in range(500):
+    ws=[mono(rng.randrange(0,5),rng.randrange(0,5)) for _ in range(8)]
+    eta=Q(rng.randrange(1,5),7)
+    G=[Q(rng.randrange(1,10),3) for _ in ws]
+    E={i for i in range(len(ws)) if rng.randrange(2)}
+    errs=[G[i] if i in E else min(G[i],eta) for i in range(len(ws))]
+    check(sm(sc(w,e) for w,e in zip(ws,errs))<=add(sc(sm(ws),eta),sm(sc(ws[i],G[i]) for i in E)))
 print(f"{count} exact assertions PASS")

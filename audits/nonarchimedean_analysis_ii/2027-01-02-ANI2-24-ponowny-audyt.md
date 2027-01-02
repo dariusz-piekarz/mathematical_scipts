@@ -1,0 +1,3 @@
+# ANI2-24 — ponowny audyt dowodowy i językowy
+
+Blob e51ca0d0f59882251722bb0c0ae63dba8598d65c; 8 dowodów, 2 przykłady. Sprawdzono izometrię przez udowodnione rozwinięcie Mahlera w ANI1-11, parametryzację charakterów, formalną zgodność splotu, multiplikatywność normy Gaussa bez założenia osiągania supremum, kryterium jednostek i granicę odwrotną algebr grupowych. Dodano pełny dowód dzielenia przez czynnik liniowy na otwartym polidysku, identyfikację jądra podstawienia oraz dokładną normę ilorazową. Poprawiono nazwę transformaty Yvette Amice. 4693 dokładne kontrole PASS; kanon i kopia identyczne; siedem stron diagnostycznych sprawdzonych wizualnie bez przepełnień i brakujących znaków.

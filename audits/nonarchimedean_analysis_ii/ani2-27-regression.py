@@ -71,6 +71,7 @@ for p,h in [(2,2),(3,1),(5,1),(7,1)]:
         P=p**n
         for k in range(1,7):
             generalized=sum(chi(a)*E(k,a,mod) for a in range(mod))
+            if chi(-1)!=(-1)**k: check(generalized==0)
             check(sum(chi(a)*E(k,a,P) for a in range(P))==generalized)
             for c in (3,5,7):
                 if c%p==0:continue
@@ -96,4 +97,11 @@ for p in (2,3,5,7):
                 check(abs_p(u(k)-u(l),p)<=F(1,p**N))
 
 check([mazur(2,a,5) for a in range(5)]==[F(1,2),F(-1,2),F(1,2),F(-1,2),F(1,2)])
+for p in (2,3,5,7):
+    for c in range(2,12):
+        if c%p==0: continue
+        P=1
+        while P<=c*(p+2): P*=p
+        unit_masses=[mazur(c,a,P) for a in range(P) if a%p]
+        check(max(abs_p(v,p) for v in unit_masses)==1)
 print(f"{checks} exact finite-model checks PASS")

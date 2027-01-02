@@ -72,6 +72,17 @@ for p,k in [(2,1),(2,2),(2,3),(2,4),(3,1),(3,2),(3,3),(5,1),(5,2),(7,1)]:
             check(inverse[x]==cyc.scale(f[x],N))
         check(cyc.inner(Ff,Fg)==cyc.scale(cyc.inner(f,g),N))
         check(cyc.inner(Ff,Ff)==cyc.scale(cyc.inner(f,f),N))
+        # Exact frequency restriction equals conditional average, and
+        # Parseval expresses the error by the omitted coefficients.
+        for j in range(k+1):
+            step=p**j; mass=N//step
+            cut=[z if a%mass==0 else cyc.zero for a,z in enumerate(Ff)]
+            inv=[cyc.scale(z,F(1,N)) for z in cyc.transform(cut,sign=1)]
+            av=[cyc.rat(sum((f[z][0] for z in range(x%step,N,step)),F(0))/mass) for x in range(N)]
+            check(inv==av)
+            err=[cyc.add(x,cyc.scale(y,-1)) for x,y in zip(f,inv)]
+            omitted=[cyc.add(x,cyc.scale(y,-1)) for x,y in zip(Ff,cut)]
+            check(cyc.scale(cyc.inner(err,err),N)==cyc.inner(omitted,omitted))
     # Characteristic cosets of subgroups, arbitrary translations.
     for j in range(k+1):
         step=p**j; mass=N//step

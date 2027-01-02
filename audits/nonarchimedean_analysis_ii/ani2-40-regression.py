@@ -73,4 +73,19 @@ for _ in range(1000):
     check(w==(c+a,d+b))
     check((a+1,-9999)>(a,b))
     check((a-1,9999)<(a,b))
+# Generalized non-linear shear: coefficients over F_p, p^r-m>0.
+for p in (2,3,5,7):
+    for r in (1,2,3):
+        q=p**r
+        for m in {1,q-1,max(1,q//2)}:
+            for _ in range(120):
+                x=[rng.randrange(p) for _ in range(4)]
+                xp={i*q-m:pow(a,q,p) for i,a in enumerate(x)}
+                y={-m: rng.randrange(p), 0:rng.randrange(p)}
+                if m>1: y[-1]=rng.randrange(p)
+                neg=set(e for e in xp.keys()|y.keys() if e<0)
+                diff={e:(y.get(e,0)-xp.get(e,0))%p for e in neg|{0}}
+                check(all(diff[e]==0 for e in neg)==(y[-m]==x[0] and all(y.get(e,0)==0 for e in neg if e!=-m)))
+                check(diff[0]==y[0])
+                check(sum(pow(a,q,p)==y[-m] for a in range(p))==1)
 print(f"{count} exact assertions PASS")

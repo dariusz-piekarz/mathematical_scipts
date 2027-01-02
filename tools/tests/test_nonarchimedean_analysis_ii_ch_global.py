@@ -10,13 +10,15 @@ class ANI2Completeness(unittest.TestCase):
     def test_chapter_sources_and_global_evidence(self):
         book=next(b for b in json.loads((ROOT/'catalog/books.json').read_text(encoding='utf-8'))['books'] if b['id']=='nonarchimedean_analysis_ii')
         audit=ROOT/'audits/nonarchimedean_analysis_ii'
-        global_matrix=json.loads((audit/'2027-01-01-ANI2-globalna-macierz.json').read_text(encoding='utf-8'))
-        rows={row['chapter']:row for row in global_matrix['chapters']}
+        global_matrix=json.loads((audit/'2027-01-02-ANI2-globalna-macierz.json').read_text(encoding='utf-8'))
+        rows=global_matrix['chapters']
         self.assertEqual(len(book['chapters']),44)
-        self.assertEqual(set(rows),{f'ANI2-{i:02}' for i in range(1,44)})
-        self.assertEqual(global_matrix['references'],1125)
-        self.assertEqual(global_matrix['proofs'],433)
-        self.assertEqual(global_matrix['examples'],104)
+        self.assertEqual(set(rows),{f'ANI2-{i:02}' for i in range(0,44)})
+        self.assertEqual(global_matrix['totals']['references'],1216)
+        self.assertEqual(global_matrix['totals']['proofs'],485)
+        self.assertEqual(global_matrix['totals']['examples'],104)
+        for key in ('units','proofs','examples','labels','references','internal_references','external_references'):
+            self.assertEqual(sum(r[key] for r in rows.values()),global_matrix['totals'][key])
         for i,p in enumerate(book['chapters']):
             with self.subTest(chapter=i):
                 file=ROOT/p
@@ -24,9 +26,13 @@ class ANI2Completeness(unittest.TestCase):
                 self.assertEqual(Path(p).name[:2],f'{i:02}')
                 self.assertEqual(file.read_bytes(),(ROOT/'drafts/pl/nonarchimedean_analysis_ii'/file.name).read_bytes())
                 blob=subprocess.check_output(['git','hash-object',str(file)],cwd=ROOT,text=True).strip()
+                self.assertEqual(rows[f'ANI2-{i:02}']['blob'],blob)
+                local=json.loads((ROOT/rows[f'ANI2-{i:02}']['local_matrix']).read_text(encoding='utf-8'))
+                self.assertEqual(local['blob'],blob)
+                self.assertEqual(len(local['references']),rows[f'ANI2-{i:02}']['references'])
                 if i==0:
                     self.assertEqual(source.count(r'\chapter*{'),1)
-                    self.assertIn(blob,(audit/'2027-01-01-ANI2-00-audyt.md').read_text(encoding='utf-8'))
+                    self.assertIn(blob,(audit/'2027-01-02-ANI2-00-ponowny-audyt.md').read_text(encoding='utf-8'))
                 else:
                     self.assertEqual(len(re.findall(r'\\chapter(?:\[[^]]*\])?\{',source)),1)
                     self.assertGreater(source.count(r'\begin{proof}'),0)

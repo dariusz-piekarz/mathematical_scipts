@@ -68,4 +68,11 @@ for n in range(1,N-1):
 for a in (Q(1,2),Q(2),Q(3,5)):
     check(a*a-Q(a*a,2)==Q(a*a,2))
     check(Q(a**3,6)==Q(a**3,2*3))
+# Finite staircase inner and outer rectangle covers leave positive
+# standard-part area deficit/excess at every finite mesh.
+for n in range(1,100):
+    inner=sum(Q(j,n*n) for j in range(n))
+    outer=sum(Q(j+1,n*n) for j in range(n))
+    check(inner==Q(n-1,2*n)<Q(1,2)<outer==Q(n+1,2*n))
+    check(outer-inner==Q(1,n))
 print(f"{count} exact assertions PASS")

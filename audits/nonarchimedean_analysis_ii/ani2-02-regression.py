@@ -117,6 +117,17 @@ for q,N in ((2,6),(3,5),(4,5),(5,4)):
         check(count*mass(q,N)==prob)
         check(count == q**(N-len(J))*prod(len(restrictions[j]) for j in J))
 
+# Constructive real-mass expansion: choose disjoint siblings, keep one
+# residual cylinder; exact partial mass and error.
+for q in (2,3,4,5,7,9):
+    for den in range(2,30):
+        for num in range(1,den):
+            target=F(num,den); residual=target; total=F(0)
+            for j in range(1,11):
+                digit=int(q*residual); residual=q*residual-digit
+                check(0<=digit<q and 0<=residual<1)
+                total+=digit*mass(q,j)
+                check(target-total==residual*mass(q,j))
 # Exact examples.
 check(F(1,4)+F(1,8)==F(3,8))
 check(sum((mass(5,n)-mass(5,n+1) for n in (-2,-1,0)),F(0))==F(124,5))

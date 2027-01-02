@@ -151,5 +151,14 @@ for p in (2,3,5,7):
         check(vp(y-x,p)<3*n)
         check(x+p**(2*n-1)==y)
 
+# Coordinate subspace and its residue-level neighborhoods, codimension d-s.
+for q in (2,3,4,5,7,9):
+    for d in range(1,6):
+        for sdim in range(d):
+            for n in range(1,9):
+                # Of q^(nd) residue classes, q^(ns) meet the subspace.
+                count=q**(n*sdim)
+                check(count*power(q,-n*d)==power(q,-n*(d-sdim)))
+                check(power(q,-(n+1)*(d-sdim))<power(q,-n*(d-sdim)))
 check((1-power(3,-2))/(1-power(3,-1))==F(4,3))
 print(f"ANI2-04: {checks} exact checks PASS")

@@ -103,4 +103,18 @@ for _ in range(500):
     for k in (0,1,2):
         a=mono(k,rng.randrange(1,10))
         check(stpos(add(a,r))==stpos(a))
+# Finite interval cuts preserve ordered length, including singleton cuts.
+for _ in range(1500):
+    a,b=sorted((elt(),elt())); c,d=sorted((elt(),elt()))
+    cuts=sorted({a,b}|{x for x in (c,d) if a<x<b})
+    pieces=[sub(y,x) for x,y in zip(cuts,cuts[1:])]
+    check(sm(pieces)==sub(b,a))
+    check(sum(stpos(x) for x in pieces)==stpos(sub(b,a)))
+    # Finite endpoints: standard-part image length is the endpoint difference.
+    a,b=sorted((add(mono(2,Q(rng.randrange(-7,8),3)),mono(3,rng.randrange(-5,6))),
+                add(mono(2,Q(rng.randrange(-7,8),3)),mono(3,rng.randrange(-5,6)))))
+    check(stpos(sub(b,a))==b[2]-a[2])
+    delta=Q(1,100)
+    check(add(a,mul(mono(2),-delta))[2]<a[2])
+    check(add(b,mul(mono(2),delta))[2]>b[2])
 print(f'ANI2-41: {count} exact assertions PASS')

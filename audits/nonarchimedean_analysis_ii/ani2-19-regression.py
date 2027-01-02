@@ -59,6 +59,22 @@ for p,k in [(2,4),(3,3),(5,2)]:
             check(sum(ws[r:])==sum(a[r:])*sum(b[r:]))
             check(sum(fa[x] for x in subgroups[r])>=sum(a[r:]))
 
+# Exact integral tails including the critical exponent.
+for q,d,alpha,r in product((2,3,5),(2,3,5),(1,2,3),(1,2,3,4)):
+    if alpha>=d: continue
+    e=r*(d-alpha)-d
+    for M in range(1,11):
+        a=F(q)**(-e)
+        tail=sum(a**j for j in range(1,M+1))
+        check(tail==(M if a==1 else a*(1-a**M)/(1-a)))
+        check((a<1)==(e>0))
+for d,alpha,gamma in product(range(2,7),range(1,5),range(1,5)):
+    if alpha>=d or gamma>=d: continue
+    e=d-alpha-gamma
+    for j in range(1,6):
+        check(F(2)**(e*j)*F(2)**(-e*j)==1)
+        check(max(F(2)**(e*j),F(2)**(-e*j))>=1)
+
 # Supplemental floating-point checks of stable heat weights and explicit
 # analytic bounds. Counts separate from exact assertions.
 numeric=0

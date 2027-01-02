@@ -89,4 +89,13 @@ for k in range(1,201):
     val=F((-1)**k,k+1)
     w=max(F(1),F(k)/abs(val))
     check(w*abs(val)>=k)
+# Finite weight domination used in joint continuity proof.
+for N in range(1,18):
+    for _ in range(25):
+        a=[[F(rng.randrange(0,40),rng.randrange(1,9)) for j in range(N)] for i in range(N)]
+        w=[max([F(1)]+[a[i][j] for i in range(k+1) for j in range(k+1)]) for k in range(N)]
+        x=[F(rng.randrange(-7,8),rng.randrange(1,8)) for i in range(N)]
+        y=[F(rng.randrange(-7,8),rng.randrange(1,8)) for i in range(N)]
+        check(all(a[i][j]<=w[i]*w[j] for i in range(N) for j in range(N)))
+        check(sum((a[i][j]*abs(x[i])*abs(y[j]) for i in range(N) for j in range(N)),F(0))<=sum((w[i]*abs(x[i]) for i in range(N)),F(0))*sum((w[j]*abs(y[j]) for j in range(N)),F(0)))
 print(f"{checks} exact finite-model checks PASS")

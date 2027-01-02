@@ -1,0 +1,3 @@
+# ANI2-14 — ponowny audyt dowodowy i językowy
+
+Blob 9ce32e4e079abd570a41aa2b23c43a7108864436; 11 dowodów, 2 przykładów. Sprawdzono rozkład charakterów, przewodniki, ortogonalność, moduły i parametry sum Gaussa, sumy Jacobiego z przypadkami brzegowymi, lokalne sumy i całki oraz wszystkie normalizacje. Dodano samodzielny dowód liczności dualnej skończonej grupy abelowej przez jawne przedłużanie charakteru na kolejne podgrupy i dokładną liczbę charakterów jednostek o zadanym przewodniku (także q=2). 2774 dokładne kontrole cyklotomiczne PASS; kanon i kopia identyczne; siedem stron diagnostycznych sprawdzonych wizualnie bez przepełnień i brakujących znaków.

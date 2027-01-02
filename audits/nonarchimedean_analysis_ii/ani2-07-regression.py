@@ -97,4 +97,20 @@ for Q in [2,3,4,5,7,8,9,16,25,27,64]:
                 t=F(Q)**k*(1-F(1,ell))
                 if F(Q)**(k-1)<=t<F(Q)**k:
                     check(t*F(Q)**(-k)==1-F(1,ell))
+# Sharp strong-type construction: exact rational parameters and
+# geometric tails on the block tree.
+for Q in (2,3,4,5,7,9):
+    for k in range(1,9):
+        eps=F(1,Q**k); a=1-eps
+        for r in range(2,7):
+            c=1+eps/r
+            check(1<c and a*c**r<1)
+            C=(1-a)/(1-a*c)
+            check(C==F(r)/(r-1+eps))
+            check(C<F(r,r-1))
+            for j in range(6):
+                mass=eps*a**j
+                tail=eps*(a*c**r)**j/(1-a*c**r)
+                check(tail-mass*c**(j*r)==eps*(a*c**r)**(j+1)/(1-a*c**r))
+                check(sum((eps*a**ell*c**(j+ell) for ell in range(8)),F(0)) + eps*c**j*(a*c)**8/(1-a*c)==C*c**j)
 print(f"{checks} exact finite-model checks PASS")

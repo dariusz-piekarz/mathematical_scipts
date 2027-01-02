@@ -1,0 +1,3 @@
+# ANI2-04 — ponowny audyt dowodowy i językowy
+
+Blob 475e9a141c8c928a017a948767d8863c88771e89; 13 dowodów, 5 przykładów. Sprawdzono borelowską sigma-algebrę produktu, normalizację miary, uzupełnienie, twierdzenia Tonellego i Fubiniego w wersjach ogólnych ME-12, miarę wykresu, rachunek radialny, moduł wyznacznika i dokładną lokalną zamianę zmiennych oraz formułę z wielokrotnością. Dodano pełny dowód zerowej miary obrazu osobliwej macierzy w uzupełnieniu miary, z odróżnieniem mierzalności borelowskiej od uzupełnionej. Wszystkie całki z dziedziną, zmienną i miarą; 62636 kontroli dokładnych PASS, kanon i kopia identyczne; 12 stron diagnostycznych sprawdzonych wizualnie, bez przepełnień i brakujących znaków.

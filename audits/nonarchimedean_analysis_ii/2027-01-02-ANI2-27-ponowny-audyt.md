@@ -1,0 +1,3 @@
+# ANI2-27 — ponowny audyt dowodowy i językowy
+
+Blob 967f704c9db95c58d42018c2afe176916b490baa; 14 dowodów, 1 przykłady. Sprawdzono dystrybucje Bernoulliego, regularizację i konwencję znaków, momenty, kongruencje, skręcenia, kontynuację Mellina z biegunami funkcji gamma, rozkład jednostek, interpolację oraz biegun gałęzi zeta. Dodano samodzielny dowód normy miary Mazura równej jeden także na jednostkach, dokładną identyfikację wyższych regularizacji z ważoną miarą i ich normy oraz znikanie gałęzi o niewłaściwej parzystości. 7438 dokładnych kontroli PASS; kanon i kopia identyczne; dziewięć stron diagnostycznych sprawdzonych wizualnie bez przepełnień i brakujących znaków.

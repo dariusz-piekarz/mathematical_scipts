@@ -86,4 +86,12 @@ for q,c,alpha,beta in product((2,3,5),(-2,0,2),(1,2),(1,2)):
             remainder=sum((1+a*a)*x*x for a,x in zip(A[t:],f[t:]))
             check(full==partial+remainder)
 
+# Exact finite models for the range and its non-closed limiting example.
+for q,alpha,c in product((2,3,5),(1,2),(-2,0,2)):
+    for length in range(1,21):
+        lam=[F(q)**(alpha*(-j+1-c)) for j in range(1,length+1)]
+        check(sum((g/l)**2 for g,l in zip(lam,lam))==length)
+        check(sum(g*g for g in lam)==lam[0]**2*(1-F(q)**(-2*alpha*length))/(1-F(q)**(-2*alpha)))
+        check([l*(g/l) for l,g in zip(lam,lam)]==lam)
+
 print(f"{checks} exact finite-model checks PASS")

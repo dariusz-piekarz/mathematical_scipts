@@ -1,0 +1,3 @@
+# ANI2-17 — ponowny audyt dowodowy i językowy
+
+Blob c9f177bc2a8b734c291fa1caacde660a6502f4be; 10 dowodów, 1 przykładów. Sprawdzono rozkład na skale, ortogonalność, pełność baz charakterowych, normalizację falek Kozyreva i fazę transformaty Fouriera, projekcje oraz normę mnożnika warstwowego. Dodano pełny dowód algebraicznej rozpiętości falek w przestrzeni funkcji testowych o zerowej całce (nie całej przestrzeni testowej) i dokładną charakterystykę dystrybucji o identycznych współczynnikach falkowych modulo regularną dystrybucję funkcji stałej. 8953 dokładne kontrole PASS; kanon i kopia identyczne; sześć stron diagnostycznych sprawdzonych wizualnie bez przepełnień i brakujących znaków.

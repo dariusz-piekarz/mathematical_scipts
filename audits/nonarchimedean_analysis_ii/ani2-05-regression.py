@@ -157,4 +157,18 @@ for q,p in ((2,2),(3,3),(4,2),(5,5),(9,3)):
                 if first is not None:
                     check(out[first]!=0)
 
+# Finite group model of averaging over norm fibers.  Homomorphism
+# Z/N -> Z/N, multiplication by a; normalized kernel Haar.
+for N in range(1,35):
+    for a in range(N):
+        fibers={y:[x for x in range(N) if a*x%N==y] for y in range(N)}
+        kernel=fibers[0]; H=[y for y in fibers if fibers[y]]
+        h=N//len(H)
+        vals=[F((x*x+3*x)%17-8,3+x%5) for x in range(N)]
+        av={y:sum((vals[x] for x in fibers[y]),F(0))/len(kernel) for y in H}
+        for y in H:
+            for z in fibers[y]:
+                check(sum((vals[(z+u)%N] for u in kernel),F(0))/len(kernel)==av[y])
+        check(sum(vals,F(0))/N==h*sum(av.values(),F(0))/N)
+
 print(f"ANI2-05: {checks} exact checks PASS")

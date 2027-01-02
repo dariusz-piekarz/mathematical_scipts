@@ -115,6 +115,9 @@ for p,n in [(2,1),(2,2),(2,3),(2,4),(3,1),(3,2),(3,3),(5,1),(5,2),(7,1)]:
         m,units,chars=cyclic_chars(mod)
     N=lcm(mod,m);R=Ring(N);alpha=N//mod;beta=N//m
     Uprev=[u for u in units if (u-1)%(p**(n-1))==0]
+    check(len(chars)==len(units))
+    primitive_count=sum(any(chi[u]!=0 for u in Uprev) for chi in chars)
+    check(primitive_count==(p-2 if n==1 else (p-1)**2*p**(n-2)))
     for t in units:
         S=R.phases(alpha*(t-1)*u for u in units)
         expected=len(units) if t==1 else (-p**(n-1) if t in Uprev else 0)
