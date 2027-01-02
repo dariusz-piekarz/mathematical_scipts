@@ -1,0 +1,3 @@
+# AMM20 — odbiór techniczny
+
+Dokładne źródło produkcyjne 87d5c02a97bbf927b0413fbc5d03fbcd76f82670, blob 26135ba242e0e038fc18030922f5c226f9c40c60. Metric measure analysis 52047261990, canonical 52047261950, notation 52047262081, router1/3 52047262208, full app 52047262012 SUCCESS. Artefakt AMM-PDF 17951115793, ZIP SHA256 167bf84654b406f5dfaf5df50ddc504e7f106690969d5f4575f95cf627499c02 zgodny z metadanymi. PDF SHA256 37204b5e6382c09a3b6e6efe4688ea6a00d651e502d3690cb657e418ef2d69fd, 89 stron, 238 linków wszystkie poprawne, 87 zakładek; strony fizyczne 86–89 wyrenderowane i obejrzane, log czysty. Bez częściowego PDF na polecenie użytkownika.

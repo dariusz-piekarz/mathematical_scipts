@@ -1,0 +1,19 @@
+# RTPC-01 — domknięcie w skróconym trybie (16.12.2026)
+
+Baza d8122917fbd308e905c1138e3b0965eef991b456; względem poprzedniej podstawy bfcfeb1378cf5aabe3c10f37cc0008afc1bf091e doszły wyłącznie nieaktywne archiwum DG/TD i plan DG, bez zmian rejestrów i źródeł RTPC; aktualny i odebrany blob `16e4c983e4f6ecf1f1ce92730d8e907e961d178e`, `chapters/pl/extended_differentiation_integration/01-pochodne-uogolnione.tex`. Odzyskano raport naprawczy i pierwszy pełny czysty odczyt 13.12, oba zgodne z aktualnym źródłem. Zgodnie ze zmienionym trybem użytkownika: jeden audyt naprawczy, jeden odbiór DG-01/E3 oraz jeden R3/S3; dowody już odebrane uznane, nie odtwarzano sztucznie historycznych stabilizacji. Bez zmian źródła, bez nowych przykładów.
+
+## Celowany odbiór DG-01/E3 po naprawie
+- Dini: granice jednostronne w punktach wnętrza, monotoniczne kresy, równoważność skończonych granic, ciągłość ilorazów względem przyrostu i policzalne kresy wymierne; przedłużenia ±∞ właściwe dla sup/inf, przy małym r zbiór dopuszczalny niepusty.
+- Gęstość i pochodna aproksymatywna: miara i lokalność, suma zbiorów wyjątkowych ma gęstość zero, więc przecięcie dobrych zbiorów ma gęstość jeden; jednoznaczność i liniowość, ograniczoność lokalna i reszta złożenia również przy F(y)=F(x), lokalny warunek niezerowości mianownika.
+- Mierzalność aproksymatywnej: borelowska transformacja arctan, Tonelli dla ograniczeń miar do borelowskich sigma-algebr, średnie pierwszego i drugiego momentu, Czebyszew i przejście od promieni dyadycznych, warunek |c|<π/2 oraz mierzalny zbiór zbieżności. Nie utożsamia się aproksymatywnej z dowolną granicą punktową.
+- E3: |x| — dwa jednostronne ilorazy i skończone różne granice; it:ex:approx-not-ordinary — rozłączne nośniki, lokalna skończoność poza zerem, ciągłość w zerze, dwie różne ścieżki ilorazów, oszacowanie miary wyjątków dla wszystkich małych promieni. Rachunki już potwierdzone w raportach z 13.12, bez przeliczania.
+
+## R3/S3
+9/9 osobno na aktualnym blobie, na podstawie szczegółowej tabeli 2026-12-13-RTPC-01-stabilization-01.md oraz powyższego krytycznego odczytu. Hipotezy, typy, indeksy, pierwszy kontekst Dini, gęstości, Q_r, Q_H i funkcji m_n,v_n poprawne. Brak nowej poprawki. Zależności 3/3 zgodne:
+- chapters/pl/extended_differentiation_integration/07-calka-perrona.tex: 6d6fdbe18898386190b1e72c17001216dc9dd665
+- chapters/pl/measure_theory/04-miara-lebesguea-na-przestrzeni-euklidesowej.tex: 5909ede35bd1d0a5aede12c5c994003fd69d88a2
+- chapters/pl/measure_theory/12-miary-produktowe-twierdzenia-tonellego-i-fubiniego.tex: f19810777ce1c0780a1ccb53636b76199a9ffa0f
+Odsyłacz do RTPC-07 (it:lem:perron-order) ma charakter tematyczny, nie jest przesłanką żadnego dowodu RTPC-01. Historyczne zgłoszenie dotyczące znaku w dowodzie RTPC-07 nadal do naprawy tam.
+
+## Technika
+[49635114186](https://github.com/dariusz-piekarz/mathematical_scipts/actions/runs/49635114186), oba joby zakończone success, kandydat 45a3d265551fcae6d1843aa4e3de07ec82d55ec9, wykonawczy ref e7044af117c6fe001268c79bb9028dd543b5f6af. Artefakt 16924574204, RTPC 400 stron; fizyczne 11–15, 5/5 stron RTPC-01 obejrzanych poglądowo; końcowe logi PASS; SHA256 PDF acf120e2b611419be3bd69a900100e706093295f96e1e5b4a62f977377e65151. 13/13 hashy, labels-before i labels-final zgodne; w oględzinach brak zauważonych problemów składu. Wszystkie rzeczywiste 111 wejść kompilacji zgodne po integracji RTPC-18, źródło RTPC-01 w FLS identyczne. Resolver 16925072079: zakres RTPC, 73/73 kontraktów, 3/3 regresji, self-test PASS, brak blokad; wcześniejsza delta aliasów dotyczy obcych skryptów, nie RTPC. Późniejsze commity od odbioru to rejestry, raporty i nieaktywne archiwum/plan DG. Nie nadawano nowego globalnego S. Formalizacja w czterech rejestrach wyłącznie RTPC-01, bez kompilacji i ponawiania zakończonych odczytów.

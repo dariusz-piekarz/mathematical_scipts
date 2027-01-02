@@ -1,0 +1,17 @@
+# AT-22 — sceptyczny odbiór z lokalną poprawką (2026-12-06)
+
+Źródło: chapters/pl/algebraic_topology/22-kohomologia-z-nosnikami-zwartymi-i-homologia-borel-moore-a.tex. Blob przed: 7a28912839d5524a06cd8e92b031d387facc1ab6; po: 98577173395ca0b5fba95e0446eeabc497496173. Poprzedni raport: 2026-12-06-AT-22-stabilization-02.md. Stabilizacja 2/2 przed sceptycznym odczytem udokumentowana; nie jest to czysty odbiór +1 dla zmienionego zakresu.
+
+## Próby podważenia argumentów
+- Względne porównanie de Rhama: przy nieprzedłużalnym drugim składniku form stosuje się odcięcie 1-chi, nie zakłada surjektywności ograniczenia form; w stopniu 0 i 1 używa zerowych przestrzeni ujemnych. Znak przesunięcia i homotopia całkowania po włóknie zgodne z d^2=0 i standardową orientacją.
+- Granica odwrotna: nie wystarcza surjektywność samych map grup homologii; tutaj rzuty kompleksów stożków są surjektywne stopniowo, stożki i ich jądra dokładne. Indukcja podnoszenia wypełnień działa również dla grup z torsją. W przykładzie kołnierza zachodzi analogiczna dokładność jąder dzięki izomorfizmom homologii. Nie użyto nieprawdziwej ogólnej zamiany granicy odwrotnej z homologią.
+- Przypadki niespójne: zwarty zbiór przecina skończenie wiele otwartych składowych; produkt i suma prosta nie są zamienne. Obrazy lokalne wyznaczają klasę najwyższego stopnia bez założenia spójności ani zwartości.
+- Właściwe zanurzenie prostej: zerowy obraz wynika niezależnie z triangulacji półpłaszczyzny; odsyłacz do późniejszej dualności nie jest używany w jej dowodzie. W dyskretnej przestrzeni uzwarcenie jednopunktowe nie oblicza singularnej homologii lokalnie skończonej; rachunek grup w stopniu 0 rozróżnia ich moce.
+- W dowodzie skręconej dualności sformułowanie „stały kołańcuch” nie określa poprawnie zakresu: kołańcuch jest dowolny, a stały jest system współczynników G. Dotychczasowy skrót odwołujący się do trywializacji nie pokazuje wprost dwóch czynników znaku transportu ani addytywności wypełnień dla G z torsją. Uzupełniono istniejący dowód w kroku 4 (bez nowych twierdzeń): wybór generatora o_sigma, orientacja D(sigma), współczynnik o_sigma tensor a_sigma; znak incydencji i znak transportu mnożą się do 1. Przywołano dokładnie kroki 2 i 5 twierdzenia thm:pl-v4 z AT-11. Wypełnienie dla formalnego współczynnika całkowitego przedłuża się przez mnożenie a_sigma przez liczby całkowite, nie przez niezależne wybory w G. Zagnieżdżenie gwiazd, augmentacja i lokalna skończoność dają addytywną homotopię również na produktach. Nie zmieniono tezy ani konwencji kapowej.
+- Terminologia: afiniczne zanurzenie ściany zgodne z AT-05; włączenie/włożenie w krótkim ciągu dokładnym w innym znaczeniu dozwolone przez CI_STANDARDY_MATEMATYCZNE, więc go nie zmieniono. Objaśniono kościanę przed pierwszym użyciem w sekcji 5. Dwie te korekty nie zmieniają matematycznego znaczenia argumentów.
+
+## Kontrola
+Wszystkie sześć zależności zgodne z raportem stabilizacji 02 (AT-05, AT-08, AT-09, AT-11, AT-23, DG-16). 14 etykiet zachowanych, dwa nowe wystąpienia odsyłacza do istniejącej etykiety thm:pl-v4 w AT-11; razem 45. Zagnieżdżenie środowisk PASS. Listingi bez zmian, nie dodano przykładów ani nowych twierdzeń, nie zmieniono innych rozdziałów. CI, PDF i wykonania listingów nie zaliczono.
+
+## Stan
+Sceptyczny odbiór z poprawką. E2, DG-01 in_progress. Dwa czyste odczyty i osobny sceptyczny odbiór wymagane ponownie wyłącznie w zmienionym merytorycznie kroku 4 dowodu dualności oraz jego bezpośrednim otoczeniu. Pozostałe wcześniejsze odczyty zachowane. Po lokalnym domknięciu bramka techniczna.

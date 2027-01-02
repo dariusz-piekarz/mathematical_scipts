@@ -1,0 +1,3 @@
+# ANI4-37 — ponowny audyt dowodowy i językowy
+
+Blob c1487364da41d53249980d527d9f680dc22302a9; 16 dowodów, 5 przykłady. Zweryfikowano pierścienie i pary Hubera, uzupełnienia, rachunek ograniczonych zbiorów, pierścienie Tate’a, ciągłość wartościowań dowolnej rangi i przykłady rangi dwa. Dodano pełny dowód jednoznacznego przedłużenia ciągłych wartościowań dowolnej rangi do rozdzielonego uzupełnienia przez stabilizację wartości na ciągach Cauchy’ego, zachowanie grupy wartości, konstrukcję drugiego składnika uzupełnionej pary Hubera i równoważność ograniczoności przez jeden na obu podpierścieniach. 163600 dokładnych kontroli PASS; kanon i kopia identyczne; wszystkie 9 stron diagnostycznych sprawdzone wizualnie bez przepełnień i brakujących znaków.

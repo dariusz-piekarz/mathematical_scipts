@@ -1,0 +1,848 @@
+% PRMO-19
+\chapter[Metody Newtona i region zaufania]{Metody Newtona i regionu zaufania}
+\label{prmo:ch:newton-trust-region}
+\providecommand{\atlasref}[2]{#2}
+
+Metody pierwszego rzędu
+korzystają z gradientu.
+Jeżeli możemy obliczyć
+hesjan funkcji celu,
+przybliżamy funkcję
+lokalnym modelem
+kwadratowym.
+Warto rozróżnić
+metodę, która tylko
+rozwiązuje równanie
+\(\nabla f(x)=0\),
+od metody optymalizacji,
+która musi jeszcze
+zapewnić kierunek
+spadku lub odpowiednio
+kontrolować zaufanie
+do modelu.
+
+\section{Krok Newtona jako minimum modelu}
+
+Niech \(f:\mathbb R^n\to\mathbb R\)
+będzie dwukrotnie
+ciągle różniczkowalna.
+Dla punktu \(x\)
+oznaczamy
+\(g=\nabla f(x)\)
+i \(H=\nabla^2f(x)\).
+Model kwadratowy przyrostu
+ma postać
+\[
+ q_x(s)=g^{\mathsf T}s+\tfrac12s^{\mathsf T}Hs.
+\]
+
+\begin{definicja}[Krok i metoda Newtona]
+\label{prmo:def:newton-step}
+Jeżeli \(H\) jest
+odwracalna, to krok
+Newtona \(s_N\)
+jest rozwiązaniem
+\[
+ Hs_N=-g.
+\]
+Jawnie
+\(s_N=-H^{-1}g\),
+choć obliczeniowo
+rozwiązujemy układ
+liniowy, zamiast
+wyznaczać macierz
+odwrotną.
+Pełna metoda Newtona
+ma rekurencję
+\[
+ x_{k+1}=x_k+s_N(x_k)
+\]
+dla tych iteracji,
+w których hesjan
+jest odwracalny.
+\end{definicja}
+
+\begin{stwierdzenie}[Minimalizacja modelu]
+\label{prmo:prop:newton-model-min}
+Jeżeli \(H\succ0\),
+to \(s_N\) jest
+jedynym globalnym
+minimizatorem modelu.
+Jeżeli \(g\ne0\),
+to
+\[
+ g^{\mathsf T}s_N=-g^{\mathsf T}H^{-1}g<0,
+ \qquad q_x(s_N)=-\tfrac12g^{\mathsf T}H^{-1}g<0.
+\]
+\end{stwierdzenie}
+\begin{proof}
+Dla \(s=s_N+d\)
+rozwijamy model.
+Wyrazy liniowe w \(d\)
+redukują się,
+gdyż \(Hs_N=-g\).
+Mamy
+\[
+ q_x(s)=q_x(s_N)+\tfrac12d^{\mathsf T}Hd,
+\]
+co przy dodatniej
+określoności daje
+jedyność minimum.
+Podstawiając
+\(s_N=-H^{-1}g\),
+otrzymujemy obie
+nierówności, ponieważ
+\(H^{-1}\succ0\).
+\end{proof}
+
+Jeżeli hesjan ma
+ujemną wartość własną,
+model kwadratowy
+jest nieograniczony
+od dołu w odpowiadającym
+kierunku.
+Krok Newtona może
+wtedy nie być
+kierunkiem spadku.
+Na przykład dla
+\(f(t)=-t^2\)
+i \(t\ne0\)
+krok Newtona prowadzi
+do zera, które jest
+maksimum funkcji.
+
+\section{Lokalna zbieżność kwadratowa}
+
+\begin{twierdzenie}[Lokalna zbieżność metody Newtona]
+\label{prmo:thm:newton-local-quadratic}
+Niech \(x_*\in\mathbb R^n\)
+spełnia
+\(\nabla f(x_*)=0\)
+oraz
+\(\nabla^2f(x_*)\succeq mI\)
+dla \(m>0\).
+Załóżmy, że hesjan
+jest Lipschitzowski
+w domkniętej kuli
+\(\overline B(x_*,r_0)\),
+ze stałą \(M>0\)
+w normie operatorowej
+indukowanej normą
+euklidesową.
+Istnieje \(r>0\),
+takie że dla
+\(\|x_0-x_*\|_2\leq r\)
+pełna metoda Newtona
+jest dobrze określona,
+zbiega do \(x_*\)
+i spełnia
+\[
+ \|x_{k+1}-x_*\|_2
+ \leq\frac M m\|x_k-x_*\|_2^2.
+\]
+\end{twierdzenie}
+\begin{proof}
+Wybieramy
+\(0<r\leq\min(r_0,m/(2M))\).
+Dla \(x\) z tej kuli
+\[
+ \|H(x)-H(x_*)\|_2\leq M\|x-x_*\|_2\leq m/2,
+\]
+więc z oszacowania
+form kwadratowych
+wynika \(H(x)\succeq(m/2)I\)
+i \(\|H(x)^{-1}\|_2\leq2/m\).
+Oznaczmy \(e=x-x_*\).
+Stosując twierdzenie
+podstawowe rachunku
+całkowego do każdej
+współrzędnej gradientu
+wzdłuż odcinka,
+otrzymujemy
+\[
+ \nabla f(x)=\int_0^1 H(x_*+te)e\,dt.
+\]
+Zatem
+\[
+ \begin{aligned}
+ x+s_N-x_*
+ &=H(x)^{-1}\big(H(x)e-\nabla f(x)\big)\\
+ &=H(x)^{-1}\int_0^1
+       (H(x)-H(x_*+te))e\,dt.
+ \end{aligned}
+\]
+Cały odcinek
+leży w rozważanej kuli.
+Nierówność Lipschitza
+daje
+\[
+ \begin{aligned}
+ \|x+s_N-x_*\|_2
+ &\leq\frac2m\int_0^1 M(1-t)\|e\|_2^2\,dt\\
+ &=\frac M m\|e\|_2^2.
+ \end{aligned}
+\]
+Dla \(\|e\|_2\leq r\)
+prawa strona jest
+nie większa niż
+\(\|e\|_2/2\).
+Iteracje pozostają
+więc w kuli,
+a indukcja
+względem \(k\)
+daje dobrze określony
+ciąg zbieżny do
+\(x_*\) oraz żądane
+oszacowanie kwadratowe.
+\end{proof}
+
+Założenie lokalnej
+dodatniej określoności
+odróżnia ten wynik
+optymalizacyjny
+od ogólnej metody Newtona
+dla układów równań.
+Dla stałego hesjanu
+i ściśle wypukłej
+funkcji kwadratowej
+jedna iteracja daje
+dokładne minimum.
+
+\section{Tłumienie i modyfikacja metody Newtona}
+
+Jeżeli hesjan nie jest
+dodatnio określony,
+możemy zastąpić go
+symetryczną macierzą
+\(B\succ0\),
+na przykład
+\(B=H+\lambda I\),
+gdzie
+\(\lambda>\max(0,-\lambda_{\min}(H))\).
+Kierunek
+\(d=-B^{-1}g\)
+jest wtedy kierunkiem
+spadku dla \(g\ne0\).
+Pełny krok nie musi
+jednak zmniejszać
+wartości celu.
+Wprowadzamy tłumienie
+\(x^+=x+\alpha d\)
+i dobieramy \(\alpha\)
+przez cofanie Armijo,
+zob.
+Definicja~\ref{prmo:def:armijo}.
+
+\begin{twierdzenie}[Globalna gwarancja tłumionej metody]
+\label{prmo:thm:damped-newton-stationarity}
+Niech \(f\)
+będzie ograniczona
+od dołu i niech
+jej gradient będzie
+\(L\)-Lipschitzowski
+dla \(L>0\).
+Załóżmy, że
+symetryczne macierze
+kroku \(B_k\)
+spełniają
+\[
+ mI\preceq B_k\preceq MI
+\]
+dla stałych \(0<m\leq M\).
+Dla kierunków
+\(d_k=-B_k^{-1}\nabla f(x_k)\)
+stosujemy cofanie Armijo
+z parametrami
+\(0<c_1<1\), \(0<\beta<1\),
+\(\alpha_0=1\).
+Jeżeli metoda nie
+zatrzyma się w punkcie
+stacjonarnym,
+to \(\nabla f(x_k)\to0\),
+a dla każdego \(N\geq1\)
+\[
+ \min_{0\leq k<N}\|\nabla f(x_k)\|_2^2
+ \leq\frac{M(f(x_0)-\inf f)}
+              {c_1\underline\alpha N},
+ \qquad
+ \underline\alpha=\min\{1,2\beta(1-c_1)m/L\}.
+\]
+\end{twierdzenie}
+\begin{proof}
+Niech \(g=\nabla f(x_k)\)
+i \(d=-B_k^{-1}g\).
+Wtedy
+\[
+ -g^{\mathsf T}d=d^{\mathsf T}B_kd
+ \geq m\|d\|_2^2,
+ \qquad
+ -g^{\mathsf T}d=g^{\mathsf T}B_k^{-1}g
+ \geq\|g\|_2^2/M.
+\]
+Ze
+Stwierdzenia~\ref{prmo:prop:armijo-backtracking}
+każdy
+\(\alpha\leq2(1-c_1)m/L\)
+spełnia warunek Armijo.
+Odrzucenie poprzedniego
+kroku w procedurze
+cofania oznacza, że był
+większy od tej granicy;
+zatem wybrany krok
+jest co najmniej
+\(\underline\alpha\).
+Z warunku Armijo
+wynika
+\[
+ f(x_{k+1})\leq f(x_k)
+               -\frac{c_1\underline\alpha}{M}\|g\|_2^2.
+\]
+Sumujemy nierówności
+i korzystamy z dolnego
+ograniczenia funkcji,
+tak jak w
+Twierdzeniu~\ref{prmo:thm:gradient-nonconvex-rate}.
+Daje to skończoność
+sumy kwadratów gradientów,
+ich zbieżność do zera
+i oszacowanie minimum.
+\end{proof}
+
+Jeżeli dodatkowo
+funkcja jest \(\mu\)-silnie
+wypukła, nierówność
+\(\|\nabla f(x)\|_2^2\geq2\mu(f(x)-f_*)\)
+z dowodu
+Twierdzenia~\ref{prmo:thm:gradient-strongly-convex-rate}
+daje liniowe tempo
+spadku luki wartości.
+Samo globalne oszacowanie
+nie dowodzi lokalnego
+tempa kwadratowego:
+potrzebne jest
+przywrócenie pełnego
+kroku Newtona w
+otoczeniu minimum.
+
+\begin{stwierdzenie}[Akceptacja pełnego kroku blisko minimum]
+\label{prmo:prop:newton-full-step-local}
+W warunkach
+Twierdzenia~\ref{prmo:thm:newton-local-quadratic}
+niech \(0<c_1<1/2\).
+Dla wszystkich \(x\)
+dostatecznie bliskich \(x_*\)
+pełny krok Newtona
+\(s_N\) spełnia warunek
+Armijo z długością
+kroku równą jeden.
+\end{stwierdzenie}
+\begin{proof}
+Dla \(x\) z dostatecznie
+małego otoczenia
+\(x_*\)
+zarówno \(x\),
+jak i \(x+s_N\)
+należą do kuli
+z twierdzenia.
+Stosujemy dwukrotnie
+twierdzenie podstawowe
+rachunku całkowego
+wzdłuż odcinka
+\(x+ts_N\).
+Dla \(s=s_N\)
+otrzymujemy
+\[
+ f(x+s)=f(x)+g^{\mathsf T}s+
+         \int_0^1(1-t)s^{\mathsf T}H(x+ts)s\,dt.
+\]
+Równość wynika również
+bezpośrednio przez
+całkowanie przez części
+funkcji
+\(h(t)=f(x+ts)\):
+\[
+ \int_0^1(1-t)h''(t)\,dt=h(1)-h(0)-h'(0).
+\]
+Po odjęciu modelu
+reszta jest ograniczona
+modułem przez
+\[
+ \int_0^1 M t(1-t)\|s\|_2^3\,dt
+ =\tfrac M6\|s\|_2^3.
+\]
+Zatem
+\[
+ f(x+s)-f(x)
+ \leq-\tfrac12s^{\mathsf T}H(x)s+\tfrac M6\|s\|_2^3.
+\]
+Ponieważ \(H(x)\succeq(m/2)I\),
+a \(s\to0\) przy
+\(x\to x_*\)
+(z ciągłości gradientu
+i ograniczenia
+odwrotności hesjanu),
+dla \(x\) dostatecznie
+bliskich minimum
+zachodzi
+\[
+ \tfrac M6\|s\|_2^3
+ \leq(1/2-c_1)s^{\mathsf T}H(x)s.
+\]
+Stąd przyrost nie
+przekracza
+\(-c_1s^{\mathsf T}H(x)s=c_1g^{\mathsf T}s\).
+To warunek Armijo.
+\end{proof}
+
+\section{Podproblem regionu zaufania}
+
+Zamiast dobierać
+długość kroku do
+jednego kierunku,
+ograniczamy cały
+model do kuli.
+Niech \(B\)
+będzie dowolną
+symetryczną macierzą,
+\(g\in\mathbb R^n\)
+i \(\Delta>0\).
+
+\begin{definicja}[Podproblem regionu zaufania]
+\label{prmo:def:trust-region}
+Minimalizujemy
+\[
+ q(s)=g^{\mathsf T}s+\tfrac12s^{\mathsf T}Bs
+ \qquad\text{przy }\|s\|_2\leq\Delta.
+\]
+\end{definicja}
+
+Kula jest zwarta
+i model ciągły,
+więc minimum istnieje,
+także dla nieokreślonej
+macierzy \(B\).
+
+\begin{twierdzenie}[Globalna charakterystyka rozwiązania podproblemu]
+\label{prmo:thm:trust-region-kkt}
+Wektor \(s_*\)
+jest globalnym
+minimizatorem wtedy
+i tylko wtedy, gdy
+istnieje \(\lambda\geq0\)
+takie, że
+\[
+ \begin{aligned}
+ (B+\lambda I)s_*&=-g,\\
+ B+\lambda I&\succeq0,\\
+ \|s_*\|_2&\leq\Delta,\qquad
+ \lambda(\Delta^2-\|s_*\|_2^2)=0.
+ \end{aligned}
+\]
+\end{twierdzenie}
+\begin{proof}
+Najpierw załóżmy
+powyższe warunki.
+Dla każdego
+dopuszczalnego \(s\)
+mamy
+\[
+ \begin{aligned}
+ q(s)-q(s_*)
+ &=\tfrac12(s-s_*)^{\mathsf T}
+              (B+\lambda I)(s-s_*)\\
+ &\quad+\tfrac\lambda2(\|s_*\|_2^2-\|s\|_2^2)
+ \geq0.
+ \end{aligned}
+\]
+Ostatni składnik
+jest nieujemny:
+dla \(\lambda=0\)
+znika, a dla
+\(\lambda>0\)
+pierwsza norma
+jest równa \(\Delta\).
+To dowodzi
+dostateczności.
+
+Pokażemy teraz
+istnienie pary
+spełniającej warunki.
+W ortonormalnej
+bazie własnej
+symetrycznej macierzy
+\(B\) oznaczamy
+wartości własne przez
+\(b_i\), a współrzędne
+gradientu przez \(g_i\).
+Niech
+\(\lambda_0=\max(0,-\min_i b_i)\).
+Dla \(\lambda>\lambda_0\)
+macierz \(B+\lambda I\)
+jest dodatnio określona,
+a rozwiązanie
+\(s(\lambda)\)
+ma współrzędne
+\(-g_i/(b_i+\lambda)\).
+Jego norma
+\[
+ r(\lambda)=
+ \left(\sum_{i=1}^n\frac{g_i^2}{(b_i+\lambda)^2}\right)^{1/2}
+\]
+jest ciągła, nierosnąca
+i dąży do zera.
+Jeżeli granica
+przy \(\lambda\downarrow\lambda_0\)
+jest większa niż \(\Delta\)
+(w tym \(+\infty\)),
+istnieje \(\lambda>\lambda_0\)
+z \(r(\lambda)=\Delta\).
+Daje to żądaną parę.
+
+W przeciwnym razie
+granica jest skończona.
+Dla każdego indeksu
+z \(b_i+\lambda_0=0\)
+musi być \(g_i=0\).
+Wektor \(s_0\)
+o współrzędnych
+\[
+ (s_0)_i=
+ \begin{cases}
+ -g_i/(b_i+\lambda_0),& b_i+\lambda_0>0,\\
+ 0,&b_i+\lambda_0=0
+ \end{cases}
+\]
+spełnia równanie
+\((B+\lambda_0 I)s_0=-g\)
+oraz \(\|s_0\|_2\leq\Delta\).
+Jeżeli \(\lambda_0=0\),
+bierzemy \(s_*=s_0\).
+Jeżeli \(\lambda_0>0\),
+jądro \(B+\lambda_0 I\)
+jest niezerowe.
+Ponieważ \(s_0\)
+jest prostopadły
+do tego jądra,
+wybieramy w nim
+wektor \(w\)
+o normie
+\(\sqrt{\Delta^2-\|s_0\|_2^2}\)
+i bierzemy \(s_*=s_0+w\).
+Równanie liniowe
+pozostaje spełnione
+i \(\|s_*\|_2=\Delta\).
+W obu przypadkach
+otrzymaliśmy minimizator.
+
+Jeżeli \(\widehat s\)
+jest dowolnym innym
+globalnym minimizatorem,
+wykorzystujemy
+pierwszą identyczność
+dowodu z \(s=\widehat s\).
+Oba nieujemne
+składniki muszą
+być zerowe.
+Z pierwszego,
+przez rozkład spektralny
+macierzy
+\(B+\lambda I\succeq0\),
+dostajemy
+\((B+\lambda I)(\widehat s-s_*)=0\).
+Z drugiego otrzymujemy
+komplementarność dla
+\(\widehat s\).
+Zatem ten sam
+mnożnik działa
+również dla
+\(\widehat s\).
+\end{proof}
+
+Przypadek,
+w którym
+\(\lambda_0>0\)
+i skończona granica
+\(r(\lambda_0+)\leq\Delta\),
+nazywa się
+przypadkiem trudnym
+(ang. hard case).
+Wymaga użycia
+jądra przesuniętego
+hesjanu, a nie
+zwykłego rozwiązania
+odwracalnego układu
+liniowego.
+
+\begin{przyklad}[Nieokreślony model i trudny przypadek]
+\label{prmo:ex:trust-region-hard-case}
+Dla \(g=(0,1)\),
+\(B=\operatorname{diag}(-1,2)\)
+i \(\Delta=1\)
+mamy \(\lambda_0=1\).
+Wtedy
+\(s_0=(0,-1/3)\)
+i uzupełniamy je
+wektorem z jądra
+\(B+I=\operatorname{diag}(0,3)\).
+Dwa rozwiązania
+wynoszą
+\[
+ s_*=\left(\pm\frac{2\sqrt2}{3},-\frac13\right).
+\]
+Oba mają normę jeden
+i wartość modelu
+\(-2/3\).
+Krok Newtona
+bez ograniczenia
+to \((0,-1/2)\)
+o wartości \(-1/4\);
+jest tylko punktem
+stacjonarnym modelu,
+nie jego minimum.
+\end{przyklad}
+
+\begin{center}
+\begin{minipage}{0.94\linewidth}
+\centering
+\begin{tikzpicture}[x=2cm,y=2cm,>=stealth]
+\draw[gray!85!black,->] (-1.25,0)--(1.3,0) node[right] {\(s_1\)};
+\draw[gray!85!black,->] (0,-1.23)--(0,1.3) node[above] {\(s_2\)};
+\draw[thick,blue!70!black] (0,0) circle (1);
+\draw[dashed,gray] (-1.02,-.3333)--(1.02,-.3333);
+\draw[orange!80!black,thick,domain=-1:.02,samples=100,variable=\t]
+ plot ({sqrt(2*(\t*\t+\t+2/3))},\t);
+\draw[orange!80!black,thick,domain=-1:.02,samples=100,variable=\t]
+ plot ({-sqrt(2*(\t*\t+\t+2/3))},\t);
+\fill[orange!80!black] (.942809,-.333333) circle (1.8pt)
+ node[below right] {\(s_*^+\)};
+\fill[orange!80!black] (-.942809,-.333333) circle (1.8pt)
+ node[below left] {\(s_*^-\)};
+\fill[black] (0,-.5) circle (1.5pt) node[below right] {\(s_N\)};
+\fill[black] (0,-.33333) circle (1.5pt) node[above right] {\(s_0\)};
+\end{tikzpicture}
+
+\small Dwa minimizatory modelu
+na brzegu regionu zaufania (pomarańczowa poziomica) i
+punkt stacjonarny nieograniczonego
+modelu. Przerywana prosta
+wskazuje stałą drugą współrzędną
+rozwiązań trudnego przypadku.
+\end{minipage}
+\end{center}
+
+\section{Krok Cauchy'ego i globalizacja}
+
+Nie zawsze musimy
+dokładnie rozwiązywać
+podproblem.
+Krok Cauchy'ego jest
+jego minimum wzdłuż
+kierunku przeciwnego
+do gradientu.
+
+\begin{stwierdzenie}[Gwarancja kroku Cauchy'ego]
+\label{prmo:prop:cauchy-trust-step}
+Niech \(g\ne0\)
+i \(\|B\|_2\leq K\)
+dla \(K>0\).
+Krok \(s_C=-tg\),
+gdzie
+\[
+ t=
+ \begin{cases}
+ \min\{\Delta/\|g\|_2,\,\|g\|_2^2/(g^{\mathsf T}Bg)\},
+                            &g^{\mathsf T}Bg>0,\\
+ \Delta/\|g\|_2,&g^{\mathsf T}Bg\leq0,
+ \end{cases}
+\]
+spełnia
+\[
+ -q(s_C)\geq\tfrac12\|g\|_2
+                   \min\{\Delta,\|g\|_2/K\}.
+\]
+\end{stwierdzenie}
+\begin{proof}
+Model wzdłuż
+kierunku to
+\(-t\|g\|_2^2+t^2g^{\mathsf T}Bg/2\).
+Minimalizacja tego
+wielomianu na
+przedziale
+\([0,\Delta/\|g\|_2]\)
+daje podany wzór.
+Niech
+\(t_0=\min(\Delta/\|g\|_2,1/K)\).
+Ponieważ \(s_C\)
+minimalizuje model
+wzdłuż tego kierunku,
+\[
+ -q(s_C)\geq-q(-t_0g)
+ \geq t_0\|g\|_2^2
+                    -\tfrac K2t_0^2\|g\|_2^2
+ \geq\tfrac12t_0\|g\|_2^2.
+\]
+Stąd teza.
+\end{proof}
+
+\begin{definicja}[Iloraz poprawy i aktualizacja regionu]
+\label{prmo:def:trust-region-ratio}
+Dla \(g_k\ne0\)
+wyznaczamy
+\(s_k\) z
+\(\|s_k\|_2\leq\Delta_k\)
+i
+\(q_k(s_k)\leq q_k(s_C)\).
+Definiujemy
+\[
+ \rho_k=
+ \frac{f(x_k)-f(x_k+s_k)}{-q_k(s_k)}.
+\]
+Mianownik jest dodatni
+na mocy
+Stwierdzenia~\ref{prmo:prop:cauchy-trust-step}.
+Dla ustalonych
+\(0<\eta<1\),
+\(0<\gamma<1\),
+\(\Gamma>1\)
+i \(\Delta_{\max}>0\)
+stosujemy regułę:
+jeżeli \(\rho_k<\eta\),
+odrzucamy krok,
+\(x_{k+1}=x_k\),
+\(\Delta_{k+1}=\gamma\Delta_k\).
+W przeciwnym razie
+akceptujemy
+\(x_{k+1}=x_k+s_k\)
+i przyjmujemy
+\(\Delta_{k+1}=\min(\Gamma\Delta_k,\Delta_{\max})\).
+\end{definicja}
+
+\begin{twierdzenie}[Podciągowa zbieżność norm gradientów do zera]
+\label{prmo:thm:trust-region-global}
+Niech funkcja
+będzie ciągle
+różniczkowalna
+i ograniczona od dołu,
+jej gradient
+\(L\)-Lipschitzowski,
+a wszystkie
+symetryczne macierze
+modeli spełniają
+\(\|B_k\|_2\leq K\)
+dla stałego \(K>0\).
+Jeżeli
+\(0<\Delta_0\leq\Delta_{\max}\),
+to metoda
+z powyższej definicji
+albo kończy się
+w punkcie stacjonarnym,
+albo
+\[
+ \liminf_{k\to\infty}\|\nabla f(x_k)\|_2=0.
+\]
+\end{twierdzenie}
+\begin{proof}
+Niech \(g_k=\nabla f(x_k)\).
+Z Lipschitzowskości
+gradientu otrzymujemy
+dwustronne oszacowanie
+przyrostu
+\[
+ |f(x_k+s)-f(x_k)-g_k^{\mathsf T}s|
+                         \leq\tfrac L2\|s\|_2^2.
+\]
+Istotnie,
+stosując
+twierdzenie podstawowe
+rachunku całkowego
+wzdłuż odcinka,
+mamy
+\[
+ \left|\int_0^1 (\nabla f(x_k+ts)-g_k)^{\mathsf T}s\,dt\right|
+ \leq\int_0^1 Lt\|s\|_2^2\,dt
+ =\tfrac L2\|s\|_2^2.
+\]
+Wobec tego
+\[
+ |f(x_k+s)-f(x_k)-q_k(s)|
+                        \leq\tfrac{L+K}{2}\|s\|_2^2.
+\]
+Dla kroku spełniającego
+gwarancję Cauchy'ego
+wynika stąd
+\[
+ |1-\rho_k|
+ \leq\frac{(L+K)\Delta_k^2}
+ {\|g_k\|_2\min(\Delta_k,\|g_k\|_2/K)}.
+\]
+
+Przypuśćmy,
+że dla pewnego
+\(\varepsilon>0\)
+od pewnego indeksu \(k_0\)
+mamy \(\|g_k\|_2\geq\varepsilon\).
+Ustalamy
+\[
+ \delta=\min\left(
+  \frac\varepsilon K,\,
+  \frac{(1-\eta)\varepsilon}{L+K}
+ \right)>0.
+\]
+Jeżeli \(\Delta_k\leq\delta\),
+to \(\rho_k\geq\eta\),
+czyli krok nie
+może zostać odrzucony.
+Zatem dla wszystkich
+\(k\geq k_0\)
+\[
+ \Delta_k\geq d_0:=
+ \min(\Delta_{k_0},\gamma\delta)>0.
+\]
+Dowód indukcją
+względem \(k\):
+krok zaakceptowany
+nie zmniejsza promienia,
+zaś odrzucony
+musiał mieć promień
+większy niż \(\delta\).
+Nie może też nastąpić
+nieskończony ciąg
+samych odrzuceń,
+bo wówczas promień
+dążyłby geometrycznie
+do zera.
+Jest więc nieskończenie
+wiele zaakceptowanych
+kroków.
+Każdy z nich
+zmniejsza funkcję
+o co najmniej
+\[
+ \frac\eta2\varepsilon
+                  \min(d_0,\varepsilon/K)>0,
+\]
+z gwarancji
+Cauchy'ego i definicji
+\(\rho_k\).
+Odrzucone kroki
+nie zmieniają
+wartości celu.
+To przeczy temu,
+że funkcja jest
+ograniczona od dołu.
+\end{proof}
+
+Twierdzenie daje
+\(\liminf\) gradientów
+równy zero,
+nie przesądza o
+minimalności globalnej
+ani o zbieżności
+całego ciągu.
+W kolejnym rozdziale
+zbadamy metody,
+które aktualizują
+przybliżenie hesjanu
+na podstawie gradientów
+oraz metody gradientów
+sprzężonych.

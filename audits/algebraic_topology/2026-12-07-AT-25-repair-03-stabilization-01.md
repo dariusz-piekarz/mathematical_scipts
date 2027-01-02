@@ -1,0 +1,22 @@
+# AT-25 — domknięcie audytu naprawczego 11–12 i pierwszy odczyt 1–5 (2026-12-07)
+
+Źródło: chapters/pl/algebraic_topology/25-kategorie-pochodne-struktury-hodge-a-cykle-zanikajace-i-monodr.tex; blob przed 4cf00d9880d7cbe65bbd559cae2e2bbfa3a7dd25, po e4ccf43e9a6c20edcb2769f281942e0fd47bfcb6. Podstawa: df9abc3d39bffedbd4602d7c02e6cfb88fb57122; raporty repair-01 i repair-02. Odczytano AGENTS, DG-01, standardy terminologiczne, CI i E, rejestry i odpowiednie wpisy planu globalnego/inwentaryzacji. Odrębnego lokalnego planu AT nie znaleziono w drzewie. Historyczny monolit 16aec93ec6786de10d559621e77489b2c71d25fa (pełne porównanie archiwalne otwarte). Zgodność blobów KAT-25 b6833370d6c9516933fcb97d2fc9dd79b0f3cfd8, DG-03 206cda331f391b2ae8f46fe23e27796c3f6ac14d, AT-24 50091c60c3a259936128d6bc1036b5f267a73b31, AT-26 a69f1759f95c66d7ef9f01dc556517faf19c0649, AT-27 26e7ed09e420ab3e9f901fb22594142f2e10455a. Nie ponawiano ich audytów.
+
+## Sekcje 11–12
+- 11: sprawdzono przesunięcie obu funktorów o [-1], zgodność ze środkową normalizacją AT-24 i definicją w sekcji 8. Wskazano wynik zewnętrzny Dimca, Sheaves in Topology (2004), §5.2. Doprecyzowano koncentrację: lokalny kiełek na gładkiej przestrzeni wymiaru n+1, izolowany punkt krytyczny, snop stały, nieprzesunięte Rφ, stopień n. Wynika z twierdzenia o bukiecie sfer i lokalnej identyfikacji z kohomologią zredukowaną; n=0 i normalizacja perwersyjna jawne.
+- 12: rozdzielono wyniki dowiedzione, dowody z narzędziami zewnętrznymi i wyniki przyjęte bez dowodu.
+
+## Pierwszy odczyt teorii 1–5
+- 1: PASS. Motywacja i kolejność zgodne z AT-24, współczynniki jawne; bez zmiany.
+- 2: PASS. Sprawdzono stopnie macierzy różniczek stożka, warunek morfizmu kompleksów, dokładność stopniową, znak mapy łączącej według KAT-25, oba kierunki kryterium acykliczności i zakres uwagi o lokalizacji. Bez zmiany.
+- 3: korekta. Ogólna rezolucja K-iniektywna nie mieści się w samym twierdzeniu o funktorach pochodnych dla ograniczonych kompleksów; dodano ogólne porównanie modeli przez cat:thm:k-projective-hom oraz zachowanie homotopii przez oba funktory addytywne i jawne źródło twierdzenia Spaltensteina. Dowód Leraya poprawny: f^{-1} dokładny, f_* zachowuje iniektywne, pierwsza ćwiartka daje skończoną filtrację w danym stopniu. Ponowny czysty odczyt sekcji potrzebny.
+- 4: korekta. Dowód rozkładu filtracji poprawny (rozszczepienie F^p względem F^{p+1} i G_p, sprzężenie), parzystość liczb Bettiego wynika z par typów. Uzupełniono uzasadnienie niezależności rozkładu Hodge'a od metryki i naturalności względem morfizmów holomorficznych: rzut harmoniczny zachowuje typ, cofnięcie zachowuje typ i domkniętość. Rozróżniono twierdzenie Hodge'a dla kompleksu Dolbeaulta od twierdzenia Dolbeaulta. Ponowny czysty odczyt sekcji potrzebny.
+- 5: dowód wymiarowy poprawny (skończona filtracja, niezerowa różniczka zmniejsza sumę wymiarów w stopniu źródłowym); zakres gładki właściwy jako wynik zewnętrzny, przypadek rzutowy jako dowód. Poprawiono termin projektowy → rzutowy; konserwatywnie pozostawiono do czystego odczytu wraz z 3–4.
+
+## Przykłady — czysty odczyt 1/1
+Trzy jawne przykłady sekcji 1–5 identyczne znak w znak. Mnożenie przez m: raport repair-01 potwierdził rachunek; przypadki m=0, ±1 i pozostałe oraz mapa do ilorazu są jawne. K_e na S²: raport repair-01 potwierdził znak i grupy hiperkohomologii; obecny odczyt sprawdził czytelność identyfikacji Hom, użycie naturalnego trójkąta obcięć, różnicę między snopami i hiperkohomologią. P¹ i krzywa eliptyczna: raport repair-01 potwierdził wymiary, typy i harmoniczność; obecny odczyt potwierdza uzasadnienia i zakres. Korekty teorii nie zmieniają tych przesłanek. Nie powtarzano zweryfikowanych rachunków ani listingu.
+
+## Kontrole
+Zachowano wszystkie 17 etykiet w kolejności; wszystkie 9 jawnych przykładów identyczne; sekcje 1–2, 6–10 niezmienione znak w znak. Zmienione wyłącznie sekcje 3, 4, 5, 11, 12. Bilans stosu begin/end PASS. Sprawdzono źródłowo cele odsyłaczy KAT-25 i DG-03 oraz lokalne odsyłacze dodane w sekcji 11 (AT-24 i sekcja 8). Nie uruchomiono pełnego resolvera, CI, PDF, listingu ani odbioru HTML; wcześniejszy lokalny test listingu pozostaje dowodem dla niezmienionego kodu. Pełna bibliografia i porównanie archiwalne otwarte; brak nowych przykładów i rysunków.
+
+Stan: naprawczy 12/12; pierwsza stabilizacja teorii 2/12 (sekcje 1–2), druga 0/12, sceptyczna 0/12; naprawczy przykładów 9/9, czysty 3/9, sceptyczny 0/9. Następnie ponowny czysty odczyt 3–5 oraz pierwsza stabilizacja 6–8, z kontrolą zależności i bez ponawiania obliczeń przykładów.

@@ -1,0 +1,27 @@
+# AZ1-35 — wymierny Walsh, właściciele pomocniczy i stabilizacja 1 sekcji 1–2
+
+15.12.2026. Przydział AZ I, gałąź az1-35-draft-2026-12-15. Źródło niezmienione: drafts/pl/complex_analysis_i/35-aproksymacja-holomorficzna.tex, blob 3e0830ec2f24d8febdab74c996ed7a5ae282b076. Porównanie z ITER6 c39b99fc6ac735c1dd28981322df9f196b27c0f5. Odczyt AGENTS, planu lokalnego, standardów DG-01, DK-01, terminologii, CI, E3, pilotażu, planu globalnego, inwentaryzacji i trzech rejestrów (kluczowe fragmenty). Odczyt przez konektor, bez checkoutu wykonawczego.
+
+## Audyt naprawczy wymiernego Walsha (1 jednostka, 1 dowód)
+- az1:thm:walsh-rational-jordan — R3 PASS: dowolna krzywa Jordana, a ustalone w ograniczonej składowej; brak wymagania gładkości krzywej, dopuszczalny biegun w nieskończoności i biegun co najwyżej zadanego rzędu. Riemann: obszar właściwy i jednospójny, normalizacja w a; Carathéodory: oba obszary Jordana, homeomorfizm domknięć. Na okręgu wielomiany Laurenta tworzą zespoloną podalgebrę z jedynką, rozdzielają punkty i są zamknięte na sprzężenie; wszystkie hipotezy Stone'a–Weierstrassa spełnione. Proste zero biholomorfizmu zapewnia skończoną część główną; po jej odjęciu funkcja ciągła na domknięciu i holomorficzna we wnętrzu. Klasyczny Walsh daje wielomian, dwa błędy < epsilon/2; odwrotna charakterystyka przez odjęcie części głównej funkcji wymiernej. Sprawdzono N=0, brak faktycznego bieguna, dowolny a.
+- S3 PASS: typy f, phi, Phi, g, L, F, Q i H, dziedziny bez a, wartość przedłużenia w a, skończone indeksy i norma supremum jednoznaczne. Bez koniecznej korekty. Ten odczyt zaliczono jako audyt naprawczy, nie jako stabilizację 1 sekcji 5.
+
+## Właściciele pomocniczy
+Oparty na raporcie repair-06 (odczyt 16/16 FA, 26/26 GT) i material-review-01 (skan 1056 plików, run 49494843581 success); w drzewie przypiętej bazy brak odrębnych plików archiwum/sources/drafts o ścieżkach functional_analysis lub general_topology. Nie wykazano wcześniejszego właściciela obu lematów. To nie jest pełna kwerenda semantyczna wszystkich archiwów.
+- az1:lem:runge-component-separation: aktualnie jedyny udokumentowany właściciel lokalnej wersji płaskiej AZ1-35, sekcja 3. Docelowy naturalny właściciel ogólnej wersji: GT (zwartość i składowe, GT-08); wynik ma ogólniejszą wersję dla zwartej przestrzeni metrycznej, a nawet zwartej Hausdorffa. Nie dodano ogólnego twierdzenia ani kopii do GT.
+- az1:lem:walsh-interpolation: aktualnie jedyny udokumentowany właściciel AZ1-35, sekcja 5. Docelowy naturalny właściciel ogólnego wyniku: FA (gęstość podprzestrzeni, ciągłe funkcjonały i skończenie wymiarowe ilorazy); brak wskazanego wcześniejszego równoważnego wyniku. Nie dodano kopii do FA.
+Decyzja robocza: oba dowody zachować w AZ1-35 jako lokalne lematy potrzebne do Rungego/Walsha, bez dublowania. Ewentualna migracja ogólnej teorii wymaga uzgodnienia z właścicielami GT/FA i zachowania etykiet. Przed formalizacją rozliczyć ewentualne nowe trafienia semantyczne; bez twierdzenia o absolutnym braku duplikacji.
+
+## Pierwszy czysty odczyt sekcji 1–2 (5 jednostek, 4 dowody)
+- az1:def:approximation-algebras — R3 PASS, S3 PASS: K niepusty zwarty, C(K,C) z działaniami punktowymi, P0/R0/H0 ograniczenia i przedłużenia, domknięcie w normie supremum, puste wnętrze.
+- az1:lem:approximation-inclusions — R3 PASS, S3 PASS: wspólne otoczenie przez przecięcie; domknięcie na sumę, skalar i iloczyn (ograniczenie norm ciągu); jednostajna granica na K daje lokalnie jednostajną na wnętrzu, również przy pustym wnętrzu.
+- az1:lem:runge-cauchy-kernels — R3 PASS, S3 PASS: cykl istnieje i jest niezerowy, indeks 1 na K, 0 poza U, ślady rozłączne z K; ciągłość na [0,1] x K, jednostajny dobór podziału, suma błędów <= epsilon/2, wszystkie bieguny poza K. Również U=C.
+- az1:thm:runge-prescribed-poles — R3 PASS, S3 PASS: algebra z dozwolonymi biegunami, domknięcie w C(K,C), względna otwartość i domkniętość zbioru jąder; zbieżność geometryczna z d>0, wielomianowa aproksymacja jądra dla |a|>M, jedyna nieograniczona składowa (również M=0); B może być pusty, nieskończoność dopuszczalna; dwa kroki aproksymacji z kontrolą błędu.
+- az1:cor:runge-polynomial — R3 PASS, S3 PASS: B=pusty przy spójnym dopełnieniu, B=C\\K dla dowolnego K; domknięcia i wcześniejsze inkluzje dają równość.
+Tekst ciągły sekcji 1–2: kontekst i notacja jednoznaczne, brak nowego przykładu. Pierwsza stabilizacja 5/5 jednostek, 4/4 dowodów, 2/5 sekcji; bez zmian źródła.
+
+## Zależności i technika
+Zgodność blobów gałęzi szkicu i przypiętego ITER6 5/5: AZ1-07 0d5943891f4f73a96bde6b81d0f84c0c32684ed4 (cykl separujący, globalny Cauchy), AZ1-11 d65646d3192f9a5a5396e7f7d8767c84af357ffe (Weierstrass), AZ1-28 cc4de72fad9ec9defb980e93293668c87c721271, AZ1-29 c4fbe001ea89eec48886ba550432cfc00455de99, AM2-12 4c045857c6b12f5ae86d896cf9a75e273532003b (Stone–Weierstrass; odsyłacz do rozdziału aproksymacji). Odczytano właściwe tezy; nie ponawiano ich dowodów.
+Statyka całego źródła: 25 jednostek, 22 dowodów, 26/26 unikatowych etykiet, 32/32 lokalnych ref/eqref z celem, 27 wystąpień atlasref, zgodny stos środowisk. Bez wykonawczego resolvera (w tym kwalifikatora TOP-11), CI/PDF, testu CLI pilotażu, formalizacji E3/DG-01 i zmian produkcyjnych. Nie otwierano AZ1-01–34.
+
+AZ1-35 — Następnie: pierwsza stabilizacja sekcji 3 (kryterium biegunów, pary Rungego, oddzielenie składowej, wyczerpanie); potem sekcje 4–5. Bez ponawiania sekcji 1–2 w pierwszej rundzie.

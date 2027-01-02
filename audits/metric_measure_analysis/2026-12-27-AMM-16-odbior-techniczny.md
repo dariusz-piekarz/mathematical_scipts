@@ -1,0 +1,3 @@
+# AMM16 — odbiór techniczny
+
+Dokładne źródło produkcyjne d81e2b7b9442ca43a0e23ef8021c938887f1ecae, blob fbc05e48cfc16a7cc9ea72d8856c76e52dcd2e5f. Metric measure analysis 52045450594, canonical 52045450560, notation 52045450963, router1/3 52045450839, full app 52047262012 SUCCESS. Pełny app na późniejszym dokładnym źródle 87d5c02a97bbf927b0413fbc5d03fbcd76f82670, blob rozdziału identyczny. Artefakt AMM-PDF 17950141648, ZIP SHA256 4bf06d7ffc6aa8b87d634a9a5232c89300a462660f830284fe8401ff54581bd7 zgodny z metadanymi. PDF SHA256 2184741b4ce53612611b632b49eb4a933c94024f85d30a52ef6300a8e7bf0c36, 72 stron, 188 linków wszystkie poprawne, 69 zakładek; strony fizyczne 69–72 wyrenderowane i obejrzane, log czysty. Bez częściowego PDF na polecenie użytkownika.

@@ -1,5 +1,6 @@
 \chapter{Stochastyczne równania różniczkowe ze skokami}
 \label{ch:jump-sde}
+\providecommand{\atlasref}[2]{#2}
 
 \section{Motywacja: dlaczego zwykłe SDE nie opisuje nagłych zmian?}
 
@@ -15,19 +16,23 @@ $X_{t-}$.
 
 Są tu dwie naturalne konwencje. Całka względem $N$ dodaje
 rzeczywiste skoki, natomiast całka względem
-$\widetilde N=N-\dd t\,\dd\nu$ odejmuje od nich średni dryf.
+$\widetilde N=N-\mathrm d\lambda_1(t)\,\mathrm d\nu$ odejmuje od nich średni dryf.
 Pozornie kosmetyczny wybór wpływa na współczynnik dryfu, lecz
 nie zmienia skoków procesu.
 
 \begin{definicja}[Równanie skokowe i jego silne rozwiązanie]
 \label{def:jump-sde}
 Niech $T>0$, $E$ będzie przestrzenią polską z miarą
-$\sigma$-skończoną $\nu$, $E=E_0\sqcup E_1$ będzie podziałem
-na zbiory borelowskie, gdzie $\nu(E_1)<\infty$.
+borelowską $\sigma$-skończoną $\nu$, $E=E_0\sqcup E_1$
+będzie podziałem na zbiory borelowskie, gdzie $\nu(E_1)<\infty$.
 Na przestrzeni z filtracją spełniającą warunki zwykłe niech $W$
-będzie $m$-wymiarowym procesem Wienera, a $N$ losową miarą
-Poissona o intensywności $\dd t\,\dd\nu(z)$, przy czym
-$(W,N)$ ma niezależne przyrosty względem wspólnej filtracji.
+będzie $m$-wymiarowym procesem Wienera względem tej filtracji,
+a $N$ losową miarą Poissona o intensywności
+$\lambda_1\otimes\nu$ spełniającą
+Definicję~\ref{def:PRM} względem tej samej filtracji.
+Warunek wspólnej niezależności przyszłych przyrostów
+pary $(W,N)$ od przeszłości będziemy nakładać
+tam, gdzie dowodzimy własności Markowa.
 Niech $x\in\R^d$ oraz
 \[
 \begin{gathered}
@@ -37,10 +42,11 @@ b:[0,T]\times\R^d\to\R^d,\quad
 \Gamma:[0,T]\times\R^d\times E_1\to\R^d
 \end{gathered}
 \]
-będą funkcjami borelowskimi. \emph{Silnym rozwiązaniem} równania
+będą skończenie wartościowymi funkcjami borelowskimi.
+\emph{Rozwiązaniem adaptowanym} równania
 \[
 \begin{split}
-X_t=x&+\int_0^t b(s,X_{s-})\,\dd s
+X_t=x&+\int_0^t b(s,X_{s-})\,\mathrm d\lambda_1(s)
  +\int_0^t\sigma(s,X_{s-})\,\dd W_s\\
 &+\int_{(0,t]\times E_0}\gamma(s,X_{s-},z)\,\widetilde N(\dd s,\dd z)
  +\int_{(0,t]\times E_1}\Gamma(s,X_{s-},z)\,N(\dd s,\dd z)
@@ -48,9 +54,22 @@ X_t=x&+\int_0^t b(s,X_{s-})\,\dd s
 \tag{13.1}\label{eq:jump-sde}
 \]
 nazywamy proces adaptowany càdlàg $X$ o $X_0=x$, dla którego
-wszystkie całki istnieją we wskazanym sensie, a tożsamość zachodzi
-prawie na pewno jednocześnie dla wszystkich $t\in[0,T]$.
+wszystkie całki istnieją we wskazanym sensie lokalnym
+(ze skończoną ścieżkową energią całek martyngałowych);
+identyczność zachodzi prawie na pewno jednocześnie
+dla wszystkich $t\in[0,T]$.
+Rozwiązanie jest \emph{silne}, jeżeli jest adaptowane
+już do zwykle uzupełnionej filtracji generowanej
+przez $W$ i wszystkie zliczenia $N$ do danej chwili
+(ewentualnie także przez losowy stan początkowy
+$\xi$, mierzalny w chwili początkowej).
+Przez jednoznaczność ścieżkową rozumiemy jednoznaczność
+z dokładnością do nierozróżnialności \emph{wszystkich}
+rozwiązań adaptowanych ze wspólnymi szumami i takim
+samym stanem początkowym, nie tylko silnych.
 Przez $\|\sigma\|_{\mathrm{HS}}$ oznaczamy normę Hilberta--Schmidta.
+Całka wektorowa Poissona jest definiowana współrzędnymi,
+a iloczyn macierzy z $\dd W$ przez sumy po współrzędnych Browna.
 \end{definicja}
 
 \begin{uwaga}[Dwie skale skoków]
@@ -74,10 +93,13 @@ Oznaczmy
  \beta(t,x)=b(t,x)+\int_{E_1}\Gamma(t,x,z)\,\dd\nu(z),\qquad
  h(t,x,z)=\gamma(t,x,z)\ind{E_0}(z)+\Gamma(t,x,z)\ind{E_1}(z).
 \]
-Jeśli obie strony mają sens całkowy, równanie
+Jeżeli wzdłuż rozpatrywanego procesu $X$ zachodzi
+$\int_0^T\int_{E_1}\|\Gamma(s,X_{s-},z)\|^2
+\,\mathrm d\nu(z)\,\mathrm d\lambda_1(s)<\infty$ p.n.,
+to równanie
 \eqref{eq:jump-sde} jest równoważne równaniu
 \[
- X_t=x+\int_0^t\beta(s,X_{s-})\,\dd s
+ X_t=x+\int_0^t\beta(s,X_{s-})\,\mathrm d\lambda_1(s)
  +\int_0^t\sigma(s,X_{s-})\,\dd W_s
  +\int_{(0,t]\times E}h(s,X_{s-},z)\,\widetilde N(\dd s,\dd z).
  \tag{13.2}\label{eq:jump-sde-comp}
@@ -90,15 +112,28 @@ Nierówność Cauchy'ego--Schwarza daje
 \le \nu(E_1)^{1/2}
 \left(\int_{E_1}\|\Gamma(t,x,z)\|^2\,\dd\nu(z)\right)^{1/2}.
 \]
-Można więc odjąć skończony kompensator dużych skoków:
+Funkcja $\beta$ jest borelowska, bo całkowanie
+względem miary $\nu$ zachowuje mierzalność
+dla łącznie mierzalnych funkcji i tutaj każda
+całka współrzędnej istnieje bezwzględnie.
+Po całkowaniu w czasie i zastosowaniu Cauchy'ego--Schwarza
+na skończonym horyzoncie otrzymujemy skończoną
+ścieżkową całkę modułu $\Gamma$ względem intensywności.
+Po zatrzymaniu energii możemy zastosować
+zgodność konstrukcji $L^1$ i $L^2$
+z Twierdzenia~\ref{th:prm-extend}, współrzędnymi:
 \[
-\int_{(0,t]\times E_1}\Gamma\,\dd N
-=\int_{(0,t]\times E_1}\Gamma\,\dd\widetilde N
- +\int_0^t\int_{E_1}\Gamma\,\dd\nu\,\dd s.
+\begin{split}
+\int_{(0,t]\times E_1}\Gamma(s,X_{s-},z)\,N(\mathrm ds,\mathrm dz)
+={}&\int_{(0,t]\times E_1}\Gamma(s,X_{s-},z)\,
+                                     \widetilde N(\mathrm ds,\mathrm dz)\\
+ &+\int_0^t\int_{E_1}\Gamma(s,X_{s-},z)
+               \,\mathrm d\nu(z)\,\mathrm d\lambda_1(s).
+\end{split}
 \]
-Tożsamość sprawdzamy najpierw dla procesów prostych,
-a następnie dla ogólnych współczynników przez lokalizację
-i izometrię z rozdziału~\ref{ch:poisson-random-measure}.
+Stop przy energii $n$ zapewnia także $L^1$,
+ponieważ $T\nu(E_1)<\infty$, a dla dostatecznie
+dużego $n$ jest równy $T$ na danej trajektorii.
 Zsumowanie składników dryfu daje \eqref{eq:jump-sde-comp}.
 \end{proof}
 
@@ -138,10 +173,17 @@ oraz
 \right)\le K_0.
 \tag{13.4}\label{eq:jump-at-zero}
 \]
-Wtedy istnieje adaptowane silne rozwiązanie càdlàg $X$
+Wtedy istnieje silne rozwiązanie càdlàg $X$
 równania \eqref{eq:jump-sde}, jedyne z dokładnością
 do nierozróżnialności, i
 $\E\sup_{t\le T}\|X_t\|^2<\infty$.
+Twierdzenie obowiązuje także dla początkowej zmiennej
+$\xi\in L^2(\Omega,\calF_0;\R^d)$.
+Wprost dla równania skompensowanego \eqref{eq:jump-sde-comp}
+wystarczy założyć globalny warunek Lipschitza dla
+$(\beta,\sigma,h)$ w użytej niżej normie i ograniczenie
+współczynników w zerze, nie trzeba wyjściowego
+rozkładu na $E_0,E_1$.
 Dla dwóch rozwiązań napędzanych tą samą parą $(W,N)$
 i z tym samym warunkiem początkowym zachodzi
 $\Prob(X_t=Y_t\ \text{dla wszystkich }t\le T)=1$.
@@ -154,26 +196,44 @@ wynika, z pewną stałą $C_1=C_1(L,\nu(E_1))$,
 \[
 \|\beta(t,x)-\beta(t,y)\|^2
 +\|\sigma(t,x)-\sigma(t,y)\|_{\mathrm{HS}}^2
-+\int_E\|h(t,x,z)-h(t,y,z)\|^2\dd\nu(z)
++\int_E\|h(t,x,z)-h(t,y,z)\|^2\,\mathrm d\nu(z)
 \le C_1\|x-y\|^2.
 \]
 Zastosowanie tych samych nierówności przy $y=0$ daje
 oszacowanie wzrostu
 $\|\beta(t,x)\|^2+\|\sigma(t,x)\|_{\mathrm{HS}}^2+
-\int_E\|h(t,x,z)\|^2\dd\nu(z)
+\int_E\|h(t,x,z)\|^2\,\mathrm d\nu(z)
 \le C_2(1+\|x\|^2)$.
 
-\emph{Krok 2: iteracje.} Ustalmy $X^{(0)}_t=x$ i
+\emph{Krok 2: iteracje.}
+Wykonujemy je w zwykle uzupełnionej filtracji
+naturalnej $(W,N)$ oraz $\xi$ (w przypadku
+deterministycznym $\xi=x$).
+Jest ona podfiltracją pierwotnej, więc warunki
+dla całkowników pozostają spełnione.
+Niech $X^{(0)}_t=\xi$; w iteracjach
+równość całkową zapisujemy z $\xi$ zamiast $x$.
+W oszacowaniach deterministycznego startu
+zastępujemy $\|x\|^2$ przez $\E\|\xi\|^2$
+dla losowego stanu.
 zdefiniujmy rekurencyjnie $X^{(n+1)}$ prawą stroną
 \eqref{eq:jump-sde-comp} z $X^{(n)}_{s-}$ w miejscu $X_{s-}$.
-Indukcja pokazuje, że każda iteracja jest adaptowana i càdlàg,
-a wszystkie całki są kwadratowo całkowalne. Istotnie,
-ze wzrostu liniowego oraz z nierówności maksymalnych
-ciągłych i skokowych martyngałów otrzymujemy
+Indukcja pokazuje, że każda iteracja jest adaptowana
+i càdlàg. Lewostronne granice są przewidywalne,
+zatem składanie z borelowskimi współczynnikami
+daje także łącznie przewidywalne funkcje znacznika.
+Dla $s>0$ mamy
+$\|X_{s-}^{(n)}\|^2\le\sup_{u\le s}\|X_u^{(n)}\|^2$.
+Ze wzrostu liniowego i indukcyjnej skończoności
+momentu maksimum otrzymujemy całkowalność energii
+oraz kwadratu dryfu w mierze produktowej.
+Izometrie wektorowe są sumami izometrii współrzędnych,
+a norma wektora martyngału jest podmartyngałem.
+Z nierówności maksymalnej Dooba otrzymujemy
 \[
 \E\sup_{s\le t}\|X^{(n+1)}_s\|^2
-\le C_3\left(1+\|x\|^2+
- \int_0^t\E\sup_{u\le r}\|X^{(n)}_u\|^2\dd r\right),
+\le C_3\left(1+\E\|\xi\|^2+
+ \int_0^t\E\sup_{u\le r}\|X^{(n)}_u\|^2\,\mathrm d\lambda_1(r)\right),
 \]
 gdzie $C_3$ zależy od $T$ i danych, ale nie od $n$.
 
@@ -182,16 +242,19 @@ $D^{(n)}=X^{(n+1)}-X^{(n)}$ oraz
 $F_n(t)=\E\sup_{s\le t}\|D^{(n)}_s\|^2$.
 Dla $n\ge1$ stosujemy kolejno
 $\|u+v+w\|^2\le3(\|u\|^2+\|v\|^2+\|w\|^2)$,
-$\sup_{s\le t}\|\int_0^s a_r\dd r\|^2
-\le t\int_0^t\|a_r\|^2\dd r$, nierówność Dooba
+$\sup_{s\le t}\|\int_0^s a_r\,\mathrm d\lambda_1(r)\|^2
+\le t\int_0^t\|a_r\|^2\,\mathrm d\lambda_1(r)$, nierówność Dooba
 oraz izometrie całek Wienera i Poissona. Dostajemy
 \[
- F_n(t)\le C_T\int_0^t F_{n-1}(r)\,\dd r,
+ F_n(t)\le C_T\int_0^t F_{n-1}(r)\,\mathrm d\lambda_1(r),
  \qquad C_T=3TC_1+12C_1.
  \tag{13.5}\label{eq:jump-picard-est}
 \]
 Pierwsza różnica spełnia $F_0(t)\le A$ dla $0\le t\le T$,
-z pewną skończoną $A$ wynikającą z \eqref{eq:jump-at-zero}.
+z $A=C_T'C_2T(1+\E\|\xi\|^2)$
+z oszacowania wzrostu i tych samych trzech nierówności.
+Dla deterministycznego startu jest to
+$C_T'C_2T(1+\|x\|^2)$.
 Indukcja całkowa prowadzi do
 \[
  F_n(t)\le A\frac{(C_Tt)^n}{n!}.
@@ -210,41 +273,43 @@ i dzieli oszacowanie przez następny indeks.
 Twierdzenie o zbieżności monotonicznej daje więc
 $\sum_n\sup_{t\le T}\|D^{(n)}_t\|<\infty$ prawie na pewno.
 Iteracje mają jednostajną granicę $X$, której trajektorie
-są càdlàg; proces pozostaje adaptowany.
+są càdlàg; proces pozostaje adaptowany
+w filtracji naturalnej z uzupełnieniem (na jednym
+zbiorze zerowym możemy wybrać trajektorię stałą).
+Jest więc silny.
 Jednocześnie iteracje zbiegają w normie
 $\E\sup_{t\le T}\|\cdot\|^2$ (nierówność Minkowskiego
 i zbieżny szereg pierwiastków $F_n(T)$).
 Warunek Lipschitza i oszacowania maksymalne zapewniają
 zbieżność każdej z trzech całek w \eqref{eq:jump-sde-comp}
 w tej samej normie. Przechodząc do granicy, otrzymujemy
-tożsamość procesów, a Lemat~\ref{lem:rewrite-jump-sde}
+identyczność procesów, a Lemat~\ref{lem:rewrite-jump-sde}
 przywraca pierwotną postać \eqref{eq:jump-sde}.
 
-\emph{Krok 5: jednoznaczność.} Dla dwóch rozwiązań $X,Y$
-ze wspólnym szumem, których normy maksymalne mają skończony
-drugi moment, stosujemy \eqref{eq:jump-picard-est}
-bez zmiany argumentu, zastępując $D^{(n)}$ przez $X-Y$.
-W przypadku dowolnych rozwiązań o lokalnie całkowalnych
-charakterystykach stosujemy najpierw wspólne czasy
-zatrzymania i Lemat~\ref{lem:jump-exit-audit} podany niżej,
-a następnie usuwamy lokalizację. Dla rozwiązań o
-skończonym momencie maksymalnym wynika stąd
-$G(t):=\E\sup_{s\le t}\|X_s-Y_s\|^2
-\le C_T\int_0^tG(r)\dd r$.
-Lemat Gronwalla daje $G=0$. Równość w normie supremum
-daje nierozróżnialność, a nie tylko równość w ustalonej
-chwili.
+\emph{Krok 5: jednoznaczność.}
+Dla dwóch rozwiązań o skończonym drugim momencie maksimum
+$G(t)=\E\sup_{s\le t}\|X_s-Y_s\|^2$ spełnia
+$G(t)\le C_T\int_0^tG(r)\,\mathrm d\lambda_1(r)$
+z tego samego oszacowania różnic.
+Gronwall daje $G=0$ i nierozróżnialność.
+Dla dowolnych rozwiązań adaptowanych z tym samym
+stanem początkowym stosujemy Lemat~\ref{lem:jump-exit-audit}
+do ograniczeń przed wyjściem; dla startu losowego
+stosuje się go na zdarzeniach $\{\|\xi\|<R\}\in\calF_0$,
+wyłączając ich wskaźnik z całek.
+Càdlàg trajektorie są ograniczone na $[0,T]$,
+więc dla dostatecznie dużego promienia nie ma
+wyjścia obu rozwiązań przed końcem horyzontu.
+To daje jednoznaczność ścieżkową, nie tylko
+jednoznaczność w klasie $L^2$.
 \end{proof}
 
-\begin{uwaga}[Co jeżeli duże skoki nie mają drugiego momentu?]
-Metoda Picarda powyżej działa w $L^2$, dlatego wymaga
-\eqref{eq:jump-at-zero} dla $\Gamma$. Jeżeli $\nu(E_1)<\infty$,
-można zamiast tego rozwiązywać równanie między kolejnymi dużymi
-skokami, a w chwili skoku aktualizować stan według
-$X_s=X_{s-}+\Gamma(s,X_{s-},Z_s)$. W tej konstrukcji
-nie potrzeba momentu drugiego znacznika, ale trzeba
-sprawdzić nieeksplozję i jednoznaczność dynamiki między
-skokami. Nie jest to już wniosek z podanej izometrii $L^2$.
+\begin{uwaga}[Duże skoki bez założeń momentowych]
+Przy skończonej intensywności $E_1$ możemy konstruować
+rozwiązanie, rozdzielając dynamikę między dużymi skokami
+i aktualizację stanu w ich chwilach. Dowód wymaga
+rozwiązania z losową chwilą i stanem początkowym.
+Przeprowadzimy go po twierdzeniu o warunku lokalnym.
 \end{uwaga}
 
 \section{Zależność od danych, lokalizacja i nieeksplozja}
@@ -264,7 +329,7 @@ Istnieje stała $C_T$ zależna od współczynników i $T$, taka że
 Odejmując oba równania, otrzymujemy początkowy wyraz
 $x-y$ oraz całki z różnic współczynników. Oszacowania
 z dowodu Twierdzenia~\ref{th:jump-picard} dają
-$G(t)\le4\|x-y\|^2+C\int_0^tG(s)\dd s$.
+$G(t)\le4\|x-y\|^2+C\int_0^tG(s)\,\mathrm d\lambda_1(s)$.
 Lemat Gronwalla dowodzi $G(T)\le4e^{CT}\|x-y\|^2$.
 \end{proof}
 
@@ -273,11 +338,12 @@ Lemat Gronwalla dowodzi $G(T)\le4e^{CT}\|x-y\|^2$.
 Niech współczynniki równania \eqref{eq:jump-sde-comp}
 będą lokalnie Lipschitzowskie w następującym sensie:
 dla każdego $R>0$ istnieje $L_R<\infty$, dla którego
-odpowiednik \eqref{eq:jump-lip} zachodzi przy
-$\|x\|,\|y\|\le R$. Jeżeli dodatkowo
+odpowiednik \eqref{eq:jump-lip} z
+$(\beta,\sigma,h)$ zamiast $(b,\sigma,\gamma,\Gamma)$
+zachodzi przy $\|x\|,\|y\|\le R$. Jeżeli dodatkowo
 \[
  \|\beta(t,x)\|^2+\|\sigma(t,x)\|_{\mathrm{HS}}^2
- +\int_E\|h(t,x,z)\|^2\dd\nu(z)
+ +\int_E\|h(t,x,z)\|^2\,\mathrm d\nu(z)
  \le K(1+\|x\|^2)
  \quad(t\in[0,T],\ x\in\R^d),
  \tag{13.8}\label{eq:jump-growth}
@@ -287,32 +353,64 @@ to istnieje jedyne globalne silne rozwiązanie równania
 $\E\sup_{t\le T}\|X_t\|^2\le C_{K,T}(1+\|x\|^2)$.
 \end{twierdzenie}
 \begin{proof}
-Niech $\pi_R$ będzie rzutem na domkniętą kulę promienia
-$R$. Współczynniki $\beta(t,\pi_Rx)$,
-$\sigma(t,\pi_Rx)$, $h(t,\pi_Rx,z)$ są globalnie
-Lipschitzowskie, ponieważ rzut jest $1$-Lipschitzowski,
-a argumenty pozostają w kuli promienia $R$.
-Twierdzenie~\ref{th:jump-picard} daje rozwiązanie $X^R$.
-Dwa rozwiązania z różnymi promieniami pokrywają się
-(do chwili wyjścia z mniejszej kuli) przez jednoznaczność
-z zatrzymaniem. Przy skoku równość obowiązuje także
-w chwili wyjścia, gdyż współczynniki skokowe oblicza się
-w stanie \emph{przed} skokiem.
-
-Z nierówności maksymalnych i \eqref{eq:jump-growth},
-niezależnie od $R$, otrzymujemy
+Niech $\pi_R$ będzie rzutem metrycznym na domkniętą
+kulę promienia $R$. Jest $1$-Lipschitzowski:
+dla $p=\pi_R(x)$ i $q=\pi_R(y)$ warunki minimalizacji
+dają $\langle x-p,q-p\rangle\le0$ oraz
+$\langle y-q,p-q\rangle\le0$; po dodaniu
+$\|p-q\|^2\le\langle x-y,p-q\rangle$,
+skąd przez Cauchy'ego--Schwarza $\|p-q\|\le\|x-y\|$.
+Współczynniki skompensowane złożone z $\pi_R$
+są globalnie Lipschitzowskie i zachowują
+oszacowanie wzrostu \eqref{eq:jump-growth},
+bo $\|\pi_Rx\|\le\|x\|$. Twierdzenie~\ref{th:jump-picard}
+w wersji skompensowanej daje rozwiązanie $X^R$.
+Z jego oszacowania trzech całek otrzymujemy
 \[
- \E\sup_{t\le T}\|X^R_t\|^2
- \le C(1+\|x\|^2)+C\int_0^T
- \E\sup_{u\le s}\|X^R_u\|^2\dd s
- \le C_{K,T}(1+\|x\|^2).
+ \E\sup_{t\le u}\|X^R_t\|^2
+ \le C(1+\|x\|^2)+C\int_0^u
+ \E\sup_{r\le s}\|X^R_r\|^2\,\mathrm d\lambda_1(s)
 \]
-Dla $\tau_R=\inf\{t\le T:\|X^R_t\|\ge R\}\wedge T$
-nierówność Markowa daje
-$\Prob(\tau_R<T)\le C_{K,T}(1+\|x\|^2)/R^2$.
-Lewa strona dąży do zera, zatem ze zgodności lokalnych
-rozwiązań otrzymujemy jedno rozwiązanie na całym $[0,T]$.
-Wynik o momencie przechodzi do granicy przez lemat Fatou.
+dla $u\le T$, ze stałą niezależną od $R$.
+Gronwall daje $\E\sup_{t\le T}\|X^R_t\|^2
+\le C_{K,T}(1+\|x\|^2)$.
+
+Dla $R_n=2^n>\|x\|$ nierówność Markowa daje
+$\Prob(\sup_{t\le T}\|X^{R_n}_t\|\ge R_n/2)
+\le4 C_{K,T}(1+\|x\|^2)/R_n^2$.
+Z Borela--Cantellego na jednym zdarzeniu pełnej
+miary wszystkie dostatecznie duże $n$ spełniają
+$\sup_{t\le T}\|X^{R_n}_t\|<R_n/2$.
+Dla $m>n$ porównujemy współczynniki obu obciętych
+równań na kuli promienia $R_n$, gdzie są równe
+współczynnikom pierwotnym. Lemat~\ref{lem:jump-exit-audit}
+daje zgodność do pierwszego wyjścia któregoś procesu
+poza tę kulę, włącznie z wartością w chwili wyjścia.
+Jeśli $X^{R_n}$ pozostaje w kuli o promieniu $R_n/2$,
+to $X^{R_m}$ nie może wyjść poza kulę $R_n$:
+gdyby istniała chwila z normą $>R_n$, kres dolny
+takich chwil, włącznie z końcem $T$, miałby wartość
+normy co najmniej $R_n$ przez prawostronną ciągłość.
+W tym punkcie oba procesy są równe, co jest sprzeczne
+z ograniczeniem $X^{R_n}$. Zatem są równe na
+całym $[0,T]$. Powyższe identyczności dla wszystkich
+par $n,m$ obowiązują jednocześnie, przez przeliczalność.
+
+Otrzymujemy zatem prawie na pewno stabilizację
+trajektorii $X^{R_n}$ od pewnego $n$ na całym
+horyzoncie, a nie tylko zbieżność czasów wyjścia
+w prawdopodobieństwie. Granica jest adaptowana
+i càdlàg, silna (wszystkie iteracje są silne);
+po zatrzymaniu na wspólnych kulach współczynniki
+obcięte są dokładnie pierwotne, stąd równanie
+pierwotne przez zgodność całek zatrzymanych.
+Fatou daje oszacowanie drugiego momentu, a
+Lemat~\ref{lem:jump-exit-audit} jednoznaczność
+ścieżkową przez usunięcie ograniczeń.
+Dla losowego $\xi\in L^2$ identyczny dowód działa
+z $\E\|\xi\|^2$ w oszacowaniach; w porównaniach
+wybieramy zdarzenia $\{\|\xi\|<R\}$ i całkujemy
+z ich wskaźnikami.
 \end{proof}
 
 \begin{uwaga}[Dlaczego lokalność nie wystarcza sama w sobie?]
@@ -335,39 +433,55 @@ $(W,N)$, z tym samym stanem początkowym. Załóżmy, że
 współczynniki spełniają warunek Lipschitza na każdej kuli
 w normie $\|\cdot\|^2+\|\cdot\|_{\mathrm{HS}}^2+L^2(\nu)$.
 Dla $R>\|x\|$ oznaczmy
-$\tau_R=\inf\{t\ge0:\|X_t\|\vee\|Y_t\|\ge R\}\wedge T$.
+$\tau_R=\inf\{t\in[0,T]:\|X_t\|\vee\|Y_t\|>R\}\wedge T$.
 Wówczas $X_{t\wedge\tau_R}=Y_{t\wedge\tau_R}$ dla
 wszystkich $t\in[0,T]$ prawie na pewno.
 \end{lemat}
 \begin{proof}
-Ponieważ $X,Y$ są càdlàg, dla $s\le\tau_R$ zachodzi
-$\|X_{s-}\|,\|Y_{s-}\|\le R$, również gdy w chwili
-$s=\tau_R$ następuje skok przekraczający promień $R$.
-Zatrzymujemy różnicę równań w chwili $\tau_R$. W całce
-Poissona po $(0,t\wedge\tau_R]$ uwzględniony jest skok
-w chwili $\tau_R$; jego współczynnik jest jednak obliczany
-w stanie lewostronnym i nadal spełnia lokalne oszacowanie
-Lipschitza. Stosując nierówność Cauchy'ego--Schwarza,
-nierówność maksymalną Dooba i izometrie obu całek,
-otrzymujemy po standardowej lokalizacji całkowalności
+Czas wyjścia z kuli otwartej w sensie
+$\tau_R=\inf\{t\in[0,T]:\|X_t\|\vee\|Y_t\|>R\}\wedge T$
+jest czasem zatrzymania: przy $t<T$ zdarzenie
+$\{\tau_R<t\}$ sprawdzamy w chwilach wymiernych
+przed $t$ przez prawostronną ciągłość, a prawostronność
+filtracji daje także $\{\tau_R\le t\}$.
+Z definicji dla $s\le\tau_R$ mamy
+$\|X_{s-}\|,\|Y_{s-}\|\le R$, w szczególności
+także w chwili ewentualnego skoku wyjściowego.
+Po zatrzymaniu różnica ma dryf, dyfuzję i funkcję
+podcałkową Poissona równe różnicom współczynników
+pomnożonym przez przewidywalny wskaźnik
+$\ind{\{s\le\tau_R\}}$. Z lokalnego warunku
+Lipschitza wynika ograniczenie ich łącznej
+kwadratowej normy przez $4 L_R R^2$,
+a więc skończoność oczekiwanych energii
+\emph{różnic}, bez zakładania momentów samych
+zatrzymanych rozwiązań.
+Równości zatrzymania i liniowość całek
+(RP3-02 oraz Twierdzenie~\ref{th:prm-local})
+identyfikują zatrzymaną różnicę z sumą tych całek.
+Izometrie i Doob dają skończony moment
+jej supremum; w oszacowaniu Lipschitza przed
+stopem $\|X_{s-}-Y_{s-}\|$ jest ograniczona
+przez supremum zatrzymanej różnicy do $s$.
+Zatem
 \[
- G_R(t):=\E\sup_{u\le t}
- \|X_{u\wedge\tau_R}-Y_{u\wedge\tau_R}\|^2
- \le C_{R,T}\int_0^t G_R(s)\,\dd s.
+ G_R(t)=\E\sup_{u\le t}
+       \|X_{u\wedge\tau_R}-Y_{u\wedge\tau_R}\|^2
+ \le C_{R,T}\int_0^tG_R(s)\,\mathrm d\lambda_1(s).
 \]
-Jeżeli zatrzymane całki nie mają z góry skończonego
-momentu, najpierw zatrzymujemy je po przekroczeniu poziomu
-$n$ przez ich kwadratowe charakterystyki, stosujemy to samo
-oszacowanie i dopuszczamy $n\to\infty$; na odcinku do
-$\tau_R$ charakterystyki są skończone prawie na pewno.
-Lemat Gronwalla daje $G_R=0$. W ten sposób nie gubimy
-skoku w chwili wyjścia, co byłoby błędem przy
-naśladowaniu argumentu dla trajektorii ciągłych.
+Gronwall daje $G_R(T)=0$. Ten sam dowód
+działa dla dwóch równań, których współczynniki
+pokrywają się w kuli i są tam Lipschitzowskie,
+oraz dla wspólnego startu na zdarzeniu
+$A\in\calF_0$ z $\|\xi\|<R$: mnożymy różnicę
+i wszystkie funkcje podcałkowe przez $\ind{A}$.
+W ten sposób zachowujemy również równość
+w chwili skoku opuszczającego obszar.
 \end{proof}
 
 \begin{uwaga}[Które założenie daje globalność?]
-Sama lokalna lipschitzowskość zapewnia rozwiązanie do chwili
-eksplozji. Oszacowanie liniowego wzrostu
+Warunek lokalny zapewnia zgodność kolejnych obciętych
+rozwiązań do ich wspólnego wyjścia. Oszacowanie liniowego wzrostu
 \eqref{eq:jump-growth} daje ograniczenie momentu niezależne
 od promienia obcięcia, a zatem $\Prob(\tau_R<T)\to0$.
 Oba etapy są logicznie odrębne: zgodność rozwiązań
@@ -375,21 +489,285 @@ zatrzymanych nie oznacza jeszcze, że czasy wyjścia
 zbiegają do nieskończoności.
 \end{uwaga}
 
-\section{Zadania rozwiązane i przykłady interpretacyjne}
+\begin{twierdzenie}[Maksymalne rozwiązanie lokalne]
+\label{thm:rp3-13-maximal}
+Niech współczynniki skompensowane
+$(\beta,\sigma,h)$ będą lokalnie Lipschitzowskie
+jednostajnie w czasie, jak w
+Twierdzeniu~\ref{th:jump-local-explosion},
+i niech ich łączna norma kwadratowa w zerze
+będzie jednostajnie ograniczona na $[0,T]$.
+Nie zakładamy liniowego wzrostu.
+Dla deterministycznego stanu początkowego
+istnieje jedyne maksymalne silne rozwiązanie
+na horyzoncie $[0,T]$ przed czasem eksplozji
+$\tau_*\in(0,T]\cup\{\infty\}$; jeżeli
+$\tau_*\le T$, to
+$\limsup_{t\uparrow\tau_*}\|X_t\|=\infty$ p.n.
+Jeżeli $\tau_*=\infty$, rozwiązanie istnieje
+na całym $[0,T]$. Równanie przed eksplozją
+oznacza zgodne rozwiązania na kolejnych
+zatrzymanych przedziałach.
+\end{twierdzenie}
+\begin{proof}
+Niech $R_n=2^n$ z $R_n/2>\|x\|$
+i $X^n$ będzie globalnym rozwiązaniem
+równania z projekcją $\pi_{R_n}$.
+Obcięte współczynniki są globalnie Lipschitzowskie,
+mają ograniczoną normę w zerze i dlatego
+stosuje się Twierdzenie~\ref{th:jump-picard}.
+Niech
+$\tau_n=\inf\{t\in[0,T]:\|X^n_t\|>R_n/2\}$,
+z wartością $\infty$, gdy zbiór jest pusty.
+Jest to czas zatrzymania na horyzoncie
+(z możliwością $\infty$); uzasadnienie dla
+otwartego zbioru wyjścia jest takie samo,
+jak w Lemacie~\ref{lem:jump-exit-audit}.
 
-\begin{zadanie}[Skokowy proces Ornsteina--Uhlenbecka ze znacznikami]
+Dla $m>n$ obcięte współczynniki $X^n$ i $X^m$
+są zgodne na kuli promienia $R_n$.
+Zatem procesy są zgodne do pierwszego
+wspólnego wyjścia poza tę kulę, włącznie
+z tym punktem. Nie może ono przypadać
+przed $\tau_n$: w takiej chwili co najmniej
+jedna norma jest nie mniejsza od $R_n$
+(przez prawostronną ciągłość), a procesy
+są równe, więc $X^n$ już przekroczył
+$R_n/2$. W szczególności $X^n=X^m$ aż do
+$\tau_n\wedge T$, włącznie z końcem.
+Jeżeli $\tau_m<\tau_n$, w chwili $\tau_m$
+proces $X^m$ miałby normę co najmniej
+$R_m/2\ge R_n$, a równy mu $X^n$ miałby
+normę co najwyżej $R_n/2$.
+To sprzeczność. Zatem $\tau_n$ są
+niemalejące i $\tau_*:=\lim_n\tau_n$ istnieje.
+
+Na zdarzeniu $t<\tau_*$ definiujemy
+$X_t=X^n_t$ dla dowolnego dostatecznie dużego
+$n$ z $t<\tau_n$. Zgodność procesów
+daje dobrze określoną adaptowaną trajektorię
+càdlàg przed eksplozją; gdy $\tau_*=\infty$,
+równanie i trajektoria obowiązują również
+w $T$, bo wtedy od pewnego $n$ nie ma
+wyjścia na całym horyzoncie (wartości
+$\tau_n$ inne od $\infty$ nie przekraczają $T$).
+Równanie na każdym $(0,\tau_n]$ korzysta
+z rzeczywistego stanu przed skokiem w kuli
+promienia $R_n/2$, gdzie projekcja nic nie
+zmienia. Obejmuje ono także skok wyjścia.
+Czasy są dodatnie przez prawostronną
+ciągłość i wybór promienia większego od $2\|x\|$.
+
+Jeśli $\tau_*\le T$, żaden z dostatecznie
+dużych $\tau_n$ nie może być równy $\tau_*$:
+gdyby $\tau_n=\tau_*$, to $\tau_m=\tau_*$
+dla wszystkich $m>n$, a zgodność wartości
+na wspólnym końcu dawałaby jeden skończony
+wektor o normie co najmniej $R_m/2$ dla
+każdego $m$, co jest niemożliwe.
+Zatem $\tau_n<\tau_*$ i
+$\|X_{\tau_n}\|=\|X^n_{\tau_n}\|\ge R_n/2$.
+To dowodzi granicy górnej w tezie.
+W rezultacie nie istnieje przedłużenie
+càdlàg do chwili $\tau_*$ w przypadku
+skończonej eksplozji, ponieważ nie miałoby
+skończonej lewej granicy. Każde inne
+rozwiązanie zgadza się z powyższym przed
+wyjściami z kul przez jednoznaczność
+lokalną. To uzasadnia maksymalność.
+\end{proof}
+
+\begin{twierdzenie}[Silne rozwiązanie po losowej chwili początkowej]
+\label{thm:rp3-13-random-start}
+Niech $S$ będzie czasem zatrzymania o wartościach
+w $[0,T]\cup\{\infty\}$, a $\xi$ skończonym stanem
+$\calF_S$-mierzalnym (przy $S=\infty$ bierzemy zero).
+Niech $(\beta,\sigma,h)$ spełniają globalny warunek
+Lipschitza i ograniczenie w zerze, jak w
+Twierdzeniu~\ref{th:jump-picard}, albo warunek lokalny
+i liniowy wzrost z Twierdzenia~\ref{th:jump-local-explosion}.
+Istnieje jedyne rozwiązanie adaptowane równania
+\[
+\begin{split}
+ Y_t={}&\xi\ind{\{S\le t\}}
+ +\int_0^t\ind{\{S<s\}}\beta(s,Y_{s-})\,\mathrm d\lambda_1(s)\\
+ &+\int_0^t\ind{\{S<s\}}\sigma(s,Y_{s-})\,\dd W_s\\
+ &+\int_{(0,t]\times E}\ind{\{S<s\}}h(s,Y_{s-},z)
+                                      \,\widetilde N(\dd s,\dd z).
+\end{split}
+\]
+Dla $t<S$ jest ono zerowe, w chwili $S$ przyjmuje
+stan $\xi$, a dynamika zaczyna się na $(S,T]$.
+Jeśli $S,\xi$ pochodzą z naturalnej filtracji
+szumów, rozwiązanie pozostaje w tej filtracji.
+Nie zakładamy żadnego momentu $\xi$.
+\end{twierdzenie}
+\begin{proof}
+Proces $\xi\ind{\{S\le t\}}$ (przed $S$ równy zero)
+jest adaptowany i càdlàg, a $\ind{\{S<s\}}$
+jest lewostronnie ciągły i adaptowany, czyli przewidywalny.
+Dla $\xi\in L^2$ zaczynamy iteracje od
+$Y_t^{(0)}=\xi\ind{\{S\le t\}}$.
+W dowodzie Twierdzenia~\ref{th:jump-picard}
+każda energia różnicy zostaje co najwyżej
+pomniejszona przez wskaźnik i wyraz początkowy
+ma kwadrat normy supremum nie większy od
+$\E\|\xi\|^2$. Wszystkie oszacowania Picarda
+($F_0$, silnia, Minkowski i Doob) pozostają więc ważne.
+Granica jest silna we wskazanej filtracji i
+spełnia równanie, a lokalna jednoznaczność
+jest dowodzona jak w Lemacie~\ref{lem:jump-exit-audit}
+z początkiem zero dla różnicy oraz wskaźnikiem po $S$.
+Przy warunku lokalnym i wzroście stosujemy projekcje
+$\pi_R$, a oszacowanie z Twierdzenia~\ref{th:jump-local-explosion}
+daje stabilizację obciętych procesów na całym horyzoncie:
+dla $R_n=2^n$ prawdopodobieństwa
+$\Prob(\sup_{t\le T}\|Y_t^{R_n}\|\ge R_n/2)$ są sumowalne.
+W rachunku różnic dwóch obciętych równań
+wspólny proces początkowy $\xi\ind{\{S\le t\}}$
+kasuje się. Pozostałe całki mają ten sam
+przewidywalny wskaźnik po $S$; oszacowanie
+w Lemacie~\ref{lem:jump-exit-audit} działa zatem
+bez zmiany, również jeśli w chwili $S$ następuje
+skok stanu początkowego poza kulę.
+Zgodność do wspólnego wyjścia i argument z marginesem
+$R_n/2$ dają stabilność.
+
+Dla ogólnego skończonego $\xi$ bierzemy
+$\xi^n=\xi\ind{\{\|\xi\|\le n\}}$ i odpowiednie
+rozwiązania $Y^n$. Na $A_n=\{\|\xi\|\le n\}\in\calF_S$
+zachodzi zgodność $Y^n=Y^m$ dla $m\ge n$.
+W tym celu w rachunku różnic można używać
+$\ind{A_n}\ind{\{S<s\}}$, który jest przewidywalny
+(jako proces lewostronnie ciągły i adaptowany).
+Wyłączenie wskaźnika $\ind{A_n}$ z całek po $(S,t]$
+uzasadniamy przez dyadyczne przybliżenia $S_j\downarrow S$:
+$A_n\cap\{S_j=u\}\in\calF_u$, więc dla dyskretnych
+chwil i całek prostych wyłączenie wynika z sum.
+Aproksymujemy przez lokalne całki, a przy $j\to\infty$
+błąd energii na $(S,S_j]$ zanika przez
+bezwzględną ciągłość całki czasu, zatem UCP.
+Stosujemy oszacowanie różnicy po tym wskaźniku
+i stopach wyjścia; na $A_n$ stan w chwili $S$
+jest wspólny, więc Gronwall identyfikuje procesy.
+Przed $S$ oba są zerowe.
+
+Na $A_n\setminus A_{n-1}$ wybieramy $Y=Y^n$.
+Przeliczalny rozkład zdarzeń i zgodność rozwiązań
+gwarantują adaptację (przed $S$ proces jest zerowy,
+po $S$ zdarzenia należą do przeszłości), regularność
+i zgodność wszystkich całek po $S$ dzięki tej
+samej własności wyłączania wskaźników.
+Usunięcie lokalizacji daje jednoznaczność.
+Nie zmienialiśmy prawa szumów ani nie zakładaliśmy
+ich niezależności od losowego $\xi$ w chwili $S$.
+\end{proof}
+
+\begin{twierdzenie}[Metoda przeplatania: skończone duże skoki bez momentów]
+\label{thm:rp3-13-interlacing}
+Niech w \eqref{eq:jump-sde} współczynniki
+$b,\sigma,\gamma$ spełniają warunek globalny
+Lipschitza i ograniczenie w zerze albo warunek
+lokalny Lipschitza i liniowego wzrostu
+(jak w \eqref{eq:jump-growth} z $\beta=b$, $h=\gamma$
+na $E_0$). Niech $\nu(E_1)<\infty$.
+Dla dowolnej skończenie wartościowej borelowskiej
+funkcji $\Gamma$ (bez warunku Lipschitza i momentów)
+oraz dowolnego skończonego stanu początkowego
+$\xi$ mierzalnego względem $\calF_0$ istnieje jednoznaczne ścieżkowo
+globalne silne rozwiązanie na $[0,T]$.
+Nie twierdzimy, że jego drugi moment jest skończony.
+\end{twierdzenie}
+\begin{proof}
+Z definicji miary Poissona oraz
+Lematu~\ref{lem:rp3-11-laplace} na $[0,T]$
+jest skończenie wiele atomów $N$ ze znacznikiem
+w $E_1$ i żadne dwa nie mają tej samej chwili.
+Oznaczmy ich uporządkowane chwile $S_1<S_2<\cdots$
+oraz znaczniki $Z_k$, przyjmując $S_k=\infty$,
+jeśli nie ma $k$-tego atomu na $[0,T]$.
+$S_k$ są czasami zatrzymania, bo
+$\{S_k\le t\}=\{N((0,t]\times E_1)\ge k\}$.
+Dla borelowskiego $A\subset E_1$ zdarzenie
+$\{Z_k\in A,S_k\le T\}$ identyfikuje skok zliczenia
+$N((0,t]\times A)$ w chwili $S_k$,
+zatem $Z_k$ na zdarzeniu $S_k\le T$ jest
+$\calF_{S_k}$-mierzalny. Również stan lewostronny
+dowolnego adaptowanego procesu càdlàg
+w tej chwili jest $\calF_{S_k}$-mierzalny.
+
+Zaczynamy od rozwiązania $Y^{(0)}$ równania bez
+$E_1$, w chwili zero ze stanem $\xi$,
+z Twierdzenia~\ref{thm:rp3-13-random-start}.
+Na zdarzeniu $S_1\le T$ przyjmujemy
+$\xi_1=Y^{(0)}_{S_1-}+\Gamma(S_1,Y^{(0)}_{S_1-},Z_1)$
+(w przeciwnym razie bierzemy zero).
+To skończony stan mierzalny w $\calF_{S_1}$.
+Rozwiązujemy od chwili $S_1$ równanie bez $E_1$,
+ze stanem $\xi_1$, otrzymując $Y^{(1)}$.
+Indukcyjnie po $S_k$ przyjmujemy
+$\xi_k=Y^{(k-1)}_{S_k-}+
+\Gamma(S_k,Y^{(k-1)}_{S_k-},Z_k)$
+i rozwiązujemy od tej chwili z $\xi_k$.
+Na każdym kroku stosujemy twierdzenie o losowym
+starcie, które nie wymaga momentów ani
+niezależności tego stanu od przeszłości.
+
+Definiujemy $X_t=Y^{(k)}_t$ dla
+$S_k\le t<S_{k+1}$, gdzie $S_0=0$;
+jeśli ostatni atom występuje w $T$, w tej chwili
+także stosujemy aktualizację.
+Jest to adaptowany proces càdlàg, w naturalnej
+filtracji, przez skończoność liczby odcinków
+na każdej trajektorii i zgodne lewe granice.
+W chwilach $S_k$ nie ma jednoczesnych
+atomów $E_0$, więc aktualizacja jest dokładnie
+dużym skokiem; na $(S_k,S_{k+1})$ obowiązuje
+równanie bez dużych skoków. Własność zatrzymania
+całek oraz skończone zsumowanie odcinków
+dają \eqref{eq:jump-sde}, włącznie z końcem $T$.
+Każdy z odcinków jest nieeksplozywny, a każdy
+nowy stan skończony; skończona ich liczba daje
+globalność i skończoną ścieżkową energię.
+Dla innego rozwiązania ścieżkowa jednoznaczność
+dynamiki bez dużych skoków zapewnia zgodność
+przed pierwszym atomem i lewych granic.
+Wspólna funkcja $\Gamma$ wymusza ten sam nowy stan,
+a losowy start daje zgodność na następnym odcinku.
+Indukcja po skończenie wielu atomach daje
+jednoznaczność na całym horyzoncie.
+\end{proof}
+
+\begin{przyklad}[Duży skok bez pierwszego momentu]
+Niech $x=0$, $\nu(E_1)=\lambda>0$, rozmiar skoku
+niech ma standardowy rozkład Cauchy'ego,
+$b=\sigma=\gamma=0$, a $\Gamma(s,x,z)=z$.
+Rozwiązanie jest sumą skończenie wielu znaczników
+na każdym horyzoncie, więc istnieje silnie i
+jest jednoznaczne ścieżkowo, ale dla dowolnego
+$t>0$ jego pierwszy moment bezwzględny jest nieskończony.
+Istotnie zdarzenie dokładnie jednego atomu ma
+prawdopodobieństwo $e^{-\lambda t}\lambda t>0$,
+a warunkowo względem niego rozkład rozmiaru
+skoku jest Cauchy'ego. Nie jest to więc przypadek
+objęty globalnym twierdzeniem w $L^2$.
+\end{przyklad}
+
+\section{Przykłady rachunkowe i interpretacyjne}
+
+\begin{przyklad}[Proces Ornsteina--Uhlenbecka ze skokami ze znacznikami]
 Niech $a,\lambda>0$, $N$ będzie miarą Poissona na
 $(0,\infty)\times\R$ o intensywności
-$\lambda\,\dd t\,\dd\rho(z)$, gdzie $\rho$ jest
+$\lambda\,\mathrm d\lambda_1(t)\,\mathrm d\rho(z)$, gdzie $\rho$ jest
 rozkładem prawdopodobieństwa o skończonym drugim momencie.
-Rozwiązać
+Rozwiążemy
 \[
- X_t=x-a\int_0^tX_s\,\dd s
+ X_t=x-a\int_0^tX_s\,\mathrm d\lambda_1(s)
  +\int_{(0,t]\times\R}z\,\widetilde N(\dd s,\dd z),
 \]
-a następnie wyznaczyć średnią, wariancję i granicę wariancji.
+a następnie wyznaczymy średnią, wariancję i granicę wariancji.
 
-\emph{Rozwiązanie.} Mnożymy równanie przez deterministyczny
+\emph{Obliczenia.} Mnożymy równanie przez deterministyczny
 czynnik całkujący $e^{at}$. Nie ma dodatkowego członu
 kowariacji, gdyż $e^{at}$ ma skończoną wariację i jest ciągły.
 Stąd
@@ -400,18 +778,74 @@ Stąd
 Z kompensacji wynika $\E X_t=xe^{-at}$, natomiast z
 izometrii Poissona
 \[
- \Var(X_t)=\lambda\E_\rho Z^2\int_0^te^{-2a(t-s)}\dd s
+ \Var(X_t)=\lambda\E_\rho Z^2\int_0^te^{-2a(t-s)}\,\mathrm d\lambda_1(s)
  =\frac{\lambda\E_\rho Z^2}{2a}(1-e^{-2at}).
 \]
-Wariancja zbiega do $\lambda\E_\rho Z^2/(2a)$, ale
-nie oznacza to automatycznie gaussowskości rozkładu
-stacjonarnego.
-\end{zadanie}
+Wariancja zbiega do $\lambda\E_\rho Z^2/(2a)$.
+Wyznaczymy także rozkład stacjonarny.
+Na półprostej całki
+\[
+ U_t=\int_{(0,t]\times\R} e^{-as}z\,
+                                   \widetilde N(\mathrm ds,\mathrm dz)
+\]
+tworzą ciąg Cauchy'ego w $L^2$ przy $t\to\infty$,
+bo kwadrat normy różnicy dla $u>t$ to
+$\lambda\E_\rho Z^2\int_t^u e^{-2as}\,\mathrm d\lambda_1(s)\to0$.
+Definiujemy $U_\infty$ jako granicę.
+Równość praw $X_t-xe^{-at}\overset{\mathrm d}=U_t$
+wynika z niezmienniczości intensywności Poissona przez
+odwrócenie czasu $s\mapsto t-s$ na skończonym
+przedziale (krańce mają intensywność zero).
+Równoważnie stosujemy charakterystyczną wersję
+Lematu~\ref{lem:rp3-11-laplace} i zmieniamy
+zmienną czasu. Dla $t>0$ logarytm funkcji
+charakterystycznej $U_t$ ma postać
+\[
+ \lambda\int_0^t\int_\R
+  (e^{iu e^{-as}z}-1-iu e^{-as}z)\,\mathrm d\rho(z)\,
+                                      \mathrm d\lambda_1(s).
+\]
+Po przejściu $t\to\infty$ otrzymujemy logarytm
+funkcji charakterystycznej $U_\infty$, gdyż
+moduł całki podwójnej jest kontrolowany przez
+$\lambda u^2\E_\rho Z^2\int_0^\infty
+e^{-2as}\,\mathrm d\lambda_1(s)/2<\infty$.
 
-\begin{zadanie}[Intensywność zależna od stanu przez rozrzedzanie]
+Rozkład $\pi=\Law(U_\infty)$ jest niezmienniczy:
+dzielimy całkę nieskończoną na $(0,t]$ i $(t,\infty)$.
+Druga część jest niezależna od pierwszej
+i ma prawo $e^{-at}U_\infty$ przez stacjonarność
+miary N i zbieżność w $L^2$. Zatem
+$U_\infty\overset{\mathrm d}=U_t+e^{-at}U'_\infty$
+z niezależną kopią $U'_\infty$.
+To właśnie prawo procesu w chwili $t$
+ze stanem początkowym o prawie $\pi$, niezależnym
+od szumu. Dla dowolnego początkowego rozkładu $\zeta$
+(i niezależnego stanu początkowego skończonego a.s.)
+funkcja charakterystyczna w chwili $t$ jest
+$\widehat\zeta(e^{-at}u)\widehat{\Law(U_t)}(u)$.
+Pierwszy czynnik dąży do $1$, drugi do
+funkcji charakterystycznej $\pi$.
+Twierdzenie o ciągłości funkcji charakterystycznych
+daje zbieżność rozkładów i jednoznaczność miary
+niezmienniczej. Nie zakładamy drugiego momentu
+początkowego $\zeta$ dla tej jednoznaczności.
+W szczególności sama granica wariancji nie
+oznacza gaussowskości rozkładu stacjonarnego.
+\end{przyklad}
+
+Na ilustracji przyjmujemy $x=1$ oraz rozkład $\rho$ skupiony
+w punktach $-b$ i $b$ z prawdopodobieństwami $1/2$.
+Wtedy $\E_\rho Z=0$ i $\E_\rho Z^2=b^2$.
+Obok trajektorii i średniej teoretycznej pokazujemy wariancję
+oraz jej granicę $\lambda b^2/(2a)$.
+
+\texttt{rp3\_13\_jump\_ou.html}.
+
+\begin{przyklad}[Intensywność zależna od stanu przez rozrzedzanie]
 Niech $\overline N$ będzie miarą Poissona na
 $(0,\infty)\times(0,\Lambda]$ o intensywności
-$\dd t\,\dd u$, gdzie $0<\Lambda<\infty$, a
+$\mathrm d\lambda_1(t)\,\mathrm d\lambda_1(u)$, gdzie $0<\Lambda<\infty$, a
 $\lambda:\N_0\to[0,\Lambda]$ dowolną funkcją.
 Zdefiniujmy proces zliczający wzorem
 \[
@@ -419,16 +853,17 @@ Zdefiniujmy proces zliczający wzorem
   \ind{\{u\le\lambda(X_{s-})\}}\,\overline N(\dd s,\dd u),
  \qquad x\in\N_0.
 \]
-Wyjaśnić jego konstrukcję i obliczyć prawdopodobieństwo
+Wyjaśnimy jego konstrukcję i obliczymy prawdopodobieństwo
 jednego przejścia na krótkim przedziale.
 
-\emph{Rozwiązanie.} Na $[0,T]$ miara $\overline N$ ma
+\emph{Obliczenia.} Na $[0,T]$ miara $\overline N$ ma
 skończenie wiele punktów prawie na pewno. Porządkujemy
 je chronologicznie; w chwili punktu $(s,u)$ wykonujemy skok
 $X_s=X_{s-}+1$, gdy $u\le\lambda(X_{s-})$, a w przeciwnym
 razie nie zmieniamy stanu. W ten sposób otrzymujemy
 jedyny proces skokowy, niekorzystający z informacji przyszłej.
-Na krótkim przedziale $[t,t+h]$, pod warunkiem $X_t=k$,
+Na krótkim przedziale $(t,t+h]$, warunkując względem
+$\calF_t$ na zdarzeniu $X_t=k$,
 prawdopodobieństwo zaakceptowania dokładnie jednego punktu
 wynosi $\lambda(k)h+O(h^2)$, a prawdopodobieństwo co najmniej
 dwóch akceptacji wynosi $O(h^2)$, jednostajnie w $k$.
@@ -438,7 +873,7 @@ dwóch lub więcej ma prawdopodobieństwo $O(h^2)$; przy
 jednym kandydacie znacznik jest jednostajny i daje
 prawdopodobieństwo akceptacji $\lambda(k)/\Lambda$.
 Generator to $Lf(k)=\lambda(k)(f(k+1)-f(k))$.
-\end{zadanie}
+\end{przyklad}
 
 \begin{przyklad}[Dlaczego rozwiązania nie muszą zachowywać porządku?]
 W całce skokowej sam warunek Lipschitza nie oznacza
@@ -457,28 +892,154 @@ $x\mapsto x+\Gamma(t,x,z)$ wywoływanych przez skoki.
 \label{prop:jump-markov}
 Przy hipotezach Twierdzenia~\ref{th:jump-picard}, jeśli
 $b,\sigma,\gamma,\Gamma$ nie zależą jawnie od czasu,
+a para $(W,N)$ ma wspólnie niezależne i stacjonarne
+przyrosty względem filtracji (np. standardowa
+para niezależnych szumów z ich zwykłym uzupełnieniem),
 rodzina rozwiązań $(X^x)_{x\in\R^d}$ wyznacza
 jednorodny proces Markowa o półgrupie
 $P_tf(x)=\E[f(X_t^x)]$ dla każdej ograniczonej funkcji
-borelowskiej $f$. Co więcej, proces ma mocną własność Markowa.
+borelowskiej $f$. Przy tych samych warunkach
+na wszystkich skończonych horyzontach otrzymujemy
+proces na półprostej, który ma mocną własność Markowa.
+Ponadto $P_t$ zachowuje ograniczone funkcje ciągłe.
 \end{stwierdzenie}
 \begin{proof}
-Iteracje Picarda są mierzalnymi funkcjonałami stanu
-początkowego oraz przyrostów pary $(W,N)$; ich granica
-jest mierzalna, a jednoznaczność ścieżkowa zapewnia
-zgodność rozwiązań przesuniętych w czasie. Przy ustalonej
-chwili $s$ przyszłe przyrosty pary $(W,N)$ są niezależne
-od $\calF_s$. Stąd dla ograniczonej $f$
+Najpierw dla ograniczonej ciągłej $f$,
+stabilność \eqref{eq:jump-stability} implikuje
+$P_tf(x_n)\to P_tf(x)$ dla $x_n\to x$:
+rozwiązania w chwili $t$ zbiegają w $L^2$,
+więc w prawdopodobieństwie; ograniczone $f$
+dają zbieżność wartości oczekiwanych.
+Dla ustalonego $t$ klasa ograniczonych borelowskich
+$f$ z borelowskim $P_tf$ zawiera ograniczone ciągłe,
+jest liniowa i zamknięta na ograniczone monotoniczne
+granice. Stąd zawiera wszystkie ograniczone
+borelowskie funkcje. Zatem mamy mierzalne
+jądra przejścia.
+
+Ustalmy deterministyczny $s$ i $s+t\le T$.
+Proces $X_{s+r}$ rozwiązuje to samo równanie
+od czasu $s$ z początkowym stanem $X_s$ i
+szumami $W_{s+r}-W_s$, $N((s,s+r]\times A)$.
+Identyczność przesuniętych całek otrzymujemy
+najpierw dla prostych podcałkowych ze wzoru
+sum na przesuniętym podziale, a następnie
+przez izometrie i lokalizację.
+Cała przyszła para szumów jest niezależna od
+$\calF_s$ i ma to samo prawo co szum od zera.
+Dla deterministycznego nowego stanu $y$
+silne rozwiązanie z Twierdzenia~\ref{th:jump-picard}
+jest mierzalne w zwykle uzupełnionej filtracji
+przesuniętej pary, więc niezależne od $\calF_s$.
+Uzasadnijmy także, że ma prawo rozwiązania $X^y$.
+Tworzymy kanoniczną przestrzeń szumu na
+$C([0,t];\R^m)\times\mathfrak N$,
+gdzie $\mathfrak N$ jest zbiorem miar zliczających
+na $(0,t]\times E$ skończonych na
+$(0,t]\times E_k$ dla ustalonego wyczerpania
+$E_k$ skończonej intensywności.
+Wyposażamy ją w $\sigma$-ciało generowane
+przez ewaluacje trajektorii i zliczenia zbiorów
+borelowskich. Każda z dwóch par szumu określa
+mierzalne odwzorowanie do tej przestrzeni,
+po zmianie na zbiorze zerowym, jeśli potrzeba.
+Ich miary obrazowe są identyczne przez
+założoną wspólną stacjonarność i twierdzenie
+o $\pi$- i $\lambda$-układach dla cylindrów.
+Na przestrzeni kanonicznej, z jej wspólnym prawem
+i zwykle uzupełnioną naturalną filtracją,
+procesy współrzędnych spełniają założenia twierdzenia
+Picarda (własność zwykłego uzupełnienia sprawdzamy
+tak jak dla Poissona, z prawostronnymi przybliżeniami
+chwil i ciągłością Browna).
+Budujemy tam rozwiązanie z deterministycznym $y$.
+Każdy z dwóch mierzalnych obrazów przenosi
+je na swoją przestrzeń. Istotnie, cofnięcie
+elementarnej całki daje tę samą sumę przyrostów
+współrzędnych; cofnięcie granicy aproksymacji
+w $L^2$, wraz z normą supremum, zachowuje
+zbieżność dzięki identyczności miary obrazowej.
+W ten sposób przenosimy po kolei wszystkie trzy
+całki w równaniu. Zbiory dołączone w uzupełnieniu
+cofają się do zbiorów zerowych lub ich dopełnień
+w uzupełnionych przestrzeniach, więc wersje
+i przewidywalność pozostają prawidłowe.
+Otrzymujemy rozwiązanie adaptowane do naturalnej
+filtracji odpowiedniej pary, a jednoznaczność
+ścieżkowa identyfikuje je z jej rozwiązaniem.
+Równość praw wynika z identyczności obrazów
+tego samego kanonicznego procesu.
+Dla każdego ustalonego $y$ wystarcza taki wybór;
+nie zakładamy wspólnej wersji dla
+nieprzeliczalnie wielu stanów.
+
+Dla prostego $\calF_s$-mierzalnego stanu
+$\eta=\sum_j y_j\ind{A_j}$, gdzie $A_j$ są
+rozłączne zdarzenia, sklejamy te rozwiązania
+po $A_j$; liniowość całek i jednoznaczność
+ścieżkowa identyfikują je z rozwiązaniem
+od stanu $\eta$. Niezależność od $\calF_s$
+dla każdego deterministycznego $y_j$ daje
+$\E[f(X_{s+t}^{s,\eta})\mid\calF_s]=P_tf(\eta)$.
+Dla $\eta=X_s$ wybieramy proste skończenie
+wartościowe $\eta_n\to\eta$ w $L^2$.
+Dowód stabilności działa również dla
+losowego stanu $\calF_s$-mierzalnego
+zamiast deterministycznego, z czynnikiem
+$\E\|\eta_n-\eta\|^2$, na przesuniętym horyzoncie.
+Zatem $X_{s+t}^{s,\eta_n}\to X_{s+t}^{s,\eta}$
+w prawdopodobieństwie. Dla ograniczonej ciągłej
+$f$ warunkowanie przechodzi w $L^1$,
+a ciągłość i ograniczoność $P_tf$ dają
+$P_tf(\eta_n)\to P_tf(\eta)$ w $L^1$.
+To daje
 $\E[f(X_{s+t}^x)\mid\calF_s]=P_tf(X_s^x)$.
-Dla ograniczonego czasu zatrzymania $\tau$ zastępujemy
-$s$ przez przybliżenia $\tau_n$ o skończenie wielu
-wartościach, z $\tau_n\downarrow\tau$. Prawostronna
-ciągłość trajektorii, stabilność w stanie początkowym
-i ciągłość stochastyczna w czasie pozwalają przejść
-do granicy dla ograniczonych ciągłych $f$.
-Dla dowolnej ograniczonej borelowskiej $f$ uogólniamy
-wynik przez twierdzenie o klasie monotonicznej.
+Klasa monotoniczna rozszerza równość
+na wszystkie ograniczone borelowskie $f$.
+Wieża daje półgrupę.
+
+Przy założeniach na wszystkich skończonych
+horyzontach sklejamy rozwiązywania przez
+jednoznaczność na wspólnych przedziałach.
+Dla ograniczonego czasu zatrzymania $\tau$
+bierzemy $\tau_n=2^{-n}\lceil2^n\tau\rceil$,
+$\tau_n\downarrow\tau$.
+Dla $A\in\calF_\tau$ mamy $A\in\calF_{\tau_n}$,
+a $A\cap\{\tau_n=r\}\in\calF_r$.
+Udowodniona równość dla czasów deterministycznych,
+po sumowaniu względem wartości $\tau_n$, daje
+$\E[\ind{A} f(X_{\tau_n+t})]
+=\E[\ind{A} P_t f(X_{\tau_n})]$.
+Dla ograniczonej ciągłej $f$ przechodzimy
+do granicy przez prawostronną ciągłość $X$
+oraz ciągłość $P_tf$.
+Klasa monotoniczna daje równość dla borelowskich $f$,
+a iterowanie warunkowania wyznacza dalsze
+rozkłady skończeniewymiarowe.
+Dla $\tau<\infty$ p.n. stosujemy przypadek
+ograniczony do $\tau\wedge K$ i
+$A\cap\{\tau\le K\}\in\calF_{\tau\wedge K}$,
+następnie $K\to\infty$.
+W ten sposób otrzymujemy mocną własność Markowa.
 \end{proof}
+
+\begin{przyklad}[Zachowanie ciągłości nie musi dawać półgrupy na $C_0$]
+Niech $X_t^x=x\ind{\{N_t=0\}}$, gdzie $N$ jest
+procesem Poissona o intensywności $\lambda>0$.
+Jest to rozwiązanie $\dd X_t=-X_{t-}\,\dd N_t$:
+pierwszy skok przenosi każdy stan do zera,
+a dalsze skoki go nie zmieniają.
+Współczynnik $\Gamma(x)=-x$ jest globalnie Lipschitzowski.
+Dla $f\in C_0(\R)$ mamy jednak
+$P_tf(x)=e^{-\lambda t}f(x)+(1-e^{-\lambda t})f(0)$.
+Jeśli $f(0)\ne0$ i $t>0$, granica przy $|x|\to\infty$
+nie jest zerem. Półgrupa zachowuje zatem
+$C_b$ (co wykazano w poprzednim twierdzeniu),
+ale nie musi zachowywać $C_0$.
+Aby mówić o półgrupie Fellera na $C_0$ w sensie tomu II,
+potrzeba osobnego warunku zachowania zanikania
+w nieskończoności.
+\end{przyklad}
 
 \begin{uwaga}[Od jakiej informacji zależy przyszłość?]
 Mocna własność Markowa oznacza, że po czasie zatrzymania

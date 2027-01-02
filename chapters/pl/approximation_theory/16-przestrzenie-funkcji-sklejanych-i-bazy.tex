@@ -1,0 +1,568 @@
+% TA-16
+\chapter{Przestrzenie funkcji sklejanych i ich bazy}
+\chaptermark{Przestrzenie funkcji sklejanych i ich bazy}
+\label{ta:ch:spline-spaces}
+\providecommand{\atlasref}[2]{#2}
+
+Funkcje sklejane pozwalają aproksymować funkcje przez
+wielomiany tylko na małych przedziałach, przy zadanych
+warunkach zgodności na ich końcach. Zbadamy wymiar,
+lokalność, dodatniość i stabilność bazowych funkcji
+sklejanych (B-splajnów). Rekurencja Coxa--de Boora będzie
+tu przedmiotem dowodu matematycznego; jej implementacja
+numeryczna i analiza zaokrągleń należą do analizy numerycznej.
+
+\section{Węzły, krotności i wymiar}
+
+\begin{definicja}[Przestrzeń funkcji sklejanych o zadanej gładkości]
+\label{ta:def:spline-space}
+Niech $a=\xi_0<\xi_1<\cdots<\xi_L<\xi_{L+1}=b$
+i niech $p\ge0$ będzie całkowitym stopniem.
+Każdemu węzłowi wewnętrznemu $\xi_j$ przypisujemy
+całkowitą krotność $1\le m_j\le p+1$.
+Przez $S_p(\xi,m)$ oznaczamy rzeczywistą przestrzeń
+funkcji wielomianowych stopnia co najwyżej $p$ na
+każdym otwartym przedziale $I_j=(\xi_j,\xi_{j+1})$,
+których wielomianowe części mają zgodne jednostronne
+pochodne rzędów $0,\ldots,p-m_j$ w $\xi_j$,
+jeśli $m_j\le p$. Dla $m_j=p+1$ nie wymagamy żadnej
+zgodności. Wartości w węzłach definiujemy przez
+granice prawostronne, a w $b$ przez granicę lewostronną.
+Dzięki temu także w przypadku skoków funkcja jest
+jednoznacznie określona przez jej części wielomianowe.
+\end{definicja}
+
+\begin{twierdzenie}[Wymiar i baza potęg uciętych]
+\label{ta:thm:spline-dimension}
+Przy oznaczeniach \ref{ta:def:spline-space}
+\[
+ \dim S_p(\xi,m)=p+1+\sum_{j=1}^L m_j.
+\]
+Bazę tworzą $1,x,\ldots,x^p$ oraz wszystkie funkcje
+$(x-\xi_j)_+^k$ dla $1\le j\le L$ i
+$p-m_j+1\le k\le p$, gdzie dla $k\ge1$
+$(x-\xi)_+^k=\max(x-\xi,0)^k$, a dla $k=0$
+przyjmujemy funkcję charakterystyczną $[\,\xi,b]$.
+\end{twierdzenie}
+\begin{proof}
+Dla $k\ge1$ funkcja $(x-\xi)_+^k$ ma zgodne pochodne
+do rzędu $k-1$ na obu stronach węzła: po lewej są
+zerowe, po prawej są wielokrotnościami dodatnich potęg
+$x-\xi$. Na prawo od węzła pochodna rzędu $k$ ma
+wartość $k!$, po lewej zero. Zatem wszystkie wymienione
+funkcje należą do $S_p(\xi,m)$; dla $k=0$ dopuszczamy
+skok dokładnie wtedy, gdy $m_j=p+1$.
+Niech $P_j$ będą częściami wielomianowymi
+funkcji sklejanej $s$ na $I_j$.
+Przedłużmy $P_j$ jako zwykłe wielomiany na $\mathbb R$.
+Różnica $P_j-P_{j-1}$ ma w $\xi_j$ zerowe współczynniki
+rozwinięcia Taylora rzędów $0,\ldots,p-m_j$
+(z warunków zgodności, lub warunek pusty dla $m_j=p+1$).
+Zatem
+\[
+ P_j(x)-P_{j-1}(x)
+       =\sum_{k=p-m_j+1}^{p}a_{j,k}(x-\xi_j)^k .
+\]
+Mamy dokładną reprezentację
+\[
+ s(x)=P_0(x)+
+        \sum_{j=1}^L\sum_{k=p-m_j+1}^{p}
+                   a_{j,k}(x-\xi_j)_+^k,
+\]
+gdyż na przedziale $I_i$ suma różnic teleskopuje
+od $P_0$ do $P_i$. Wartości w węzłach są zgodne
+z ustaloną konwencją. Współczynniki są jednoznaczne:
+pierwszy wielomian wyznacza $P_0$ na przedziale,
+a każda kolejna różnica jednoznacznie wyznacza
+$a_{j,k}$ przez rozwinięcie w potęgach $x-\xi_j$.
+Liczymy $p+1$ współczynników pierwszego wielomianu
+oraz $m_j$ dla każdego węzła.
+\end{proof}
+
+\section{Bazowe funkcje sklejane}
+
+\begin{definicja}[Dopasowany ciąg węzłów i rekurencja Coxa--de Boora]
+\label{ta:def:bspline-recursion}
+Niech $n=p+1+\sum_j m_j$.
+Tworzymy niemalejący ciąg węzłów $t_0,\ldots,t_{n+p}$
+przez powtórzenie $a,b$ po $p+1$ razy, a każdego
+$\xi_j$ dokładnie $m_j$ razy. Zatem $t_p=a$ i $t_n=b$.
+Dla $0\le i<n+p$ i $x\in[a,b)$ przyjmujemy
+$B_{i,0}(x)=\chi_{[t_i,t_{i+1})}(x)$,
+co jest funkcją zerową, gdy $t_i=t_{i+1}$.
+Dla $1\le k\le p$, $0\le i<n+p-k$, definiujemy
+\[
+ B_{i,k}(x)=\frac{x-t_i}{t_{i+k}-t_i}B_{i,k-1}(x)
+    +\frac{t_{i+k+1}-x}{t_{i+k+1}-t_{i+1}}B_{i+1,k-1}(x).
+\]
+Składnik o zerowym mianowniku przyjmujemy jako zero.
+W $b$ wartości definiujemy przez granicę lewostronną;
+wszystkie pozostałe wartości są prawostronne w węzłach.
+Funkcje $B_{i,p}$ dla $0\le i<n$ nazywamy bazowymi
+funkcjami sklejanymi (B-splajnami) stopnia $p$.
+\end{definicja}
+
+\begin{lemat}[Nośniki, dodatniość i podział jedności]
+\label{ta:lem:bspline-support-unity}
+Dla każdego $0\le k\le p$ funkcje $B_{i,k}$ są
+wielomianowe stopnia co najwyżej $k$ na kolejnych przedziałach.
+Poza $[t_i,t_{i+k+1}]$ są zerowe, na całym $[a,b]$
+nieujemne, a wewnątrz tego przedziału w punkcie
+niebędącym węzłem są ściśle dodatnie.
+Zachodzi
+\[
+ \sum_{i=0}^{n+p-k-1}B_{i,k}(x)=1 \qquad(a\le x\le b).
+\]
+\end{lemat}
+\begin{proof}
+Indukcja względem $k$ zaczyna się od funkcji
+charakterystycznych rozłącznych półotwartych
+przedziałów. W kroku indukcyjnym pierwszy składnik
+może być niezerowy tylko na $[t_i,t_{i+k}]$,
+drugi tylko na $[t_{i+1},t_{i+k+1}]$.
+Na odpowiednich przedziałach czynniki liniowe
+są nieujemne, a dodanie i mnożenie przez liniowy
+wielomian daje stopień co najwyżej $k$.
+Jeżeli $t_i<x<t_{i+k+1}$ i $x$ nie jest węzłem,
+to $x$ znajduje się we wnętrzu przynajmniej
+jednego z tych dwóch przedziałów: jeżeli
+$x<t_{i+k}$, pierwszy działa, a jeśli $x>t_{i+k}$,
+to $x>t_{i+1}$ i działa drugi.
+Odpowiedni składnik jest ściśle dodatni z założenia
+indukcyjnego i dodatniego czynnika liniowego.
+W węzłach nieujemność zachowują granice.
+
+Dla $k=0$ suma funkcji wynosi $1$.
+Dla $k\ge1$ sumujemy rekurencję i przestawiamy
+indeks w drugim składniku. Wewnętrzny element
+$B_{i,k-1}$ ma łączny współczynnik
+\[
+ \frac{x-t_i}{t_{i+k}-t_i}
+     +\frac{t_{i+k}-x}{t_{i+k}-t_i}=1
+\]
+jeżeli $t_{i+k}>t_i$.
+Gdy mianownik jest zero, nośnik elementu
+jest zdegenerowany, a funkcja identycznie zerowa
+(co wynika z zerowych części wielomianowych
+i konwencji wartości w węzłach).
+Brakujące współczynniki przy najbardziej skrajnych
+funkcjach niższego stopnia nie mają znaczenia:
+dla $k\le p$ ich przedziały nośników mają długość
+zero, bo pierwszych i ostatnich $p+1$ węzłów
+jest równych. Suma stopnia $k$ jest więc równa
+sumie stopnia $k-1$. W $b$ przechodzimy do
+granicy lewostronnej.
+\end{proof}
+
+\section{Gładkość przy powtarzanych węzłach}
+
+\begin{lemat}[Różnice dzielone i mnożenie przez czynnik liniowy]
+\label{ta:lem:spline-divided-difference}
+Niech $v_0\le\cdots\le v_s$, $s\ge1$, są węzłami
+z możliwymi powtórzeniami.
+Przez $[v_0,\ldots,v_s]g$ oznaczamy współczynnik
+przy $t^s$ wielomianu interpolacyjnego Hermite'a
+funkcji $g$ w tych węzłach (w węźle powtarzanym
+$r$ razy wymagamy pochodnych do rzędu $r-1$).
+Dla listy jednego węzła $[v_0]g=g(v_0)$, a gdy wszystkie
+$s+1$ węzłów są równe $v$, mamy $[v,\ldots,v]g=g^{(s)}(v)/s!$
+z definicji interpolantu Hermite'a jako wielomianu Taylora.
+Jeżeli $v_0<v_s$, zachodzą identyczności
+\[
+ \begin{split}
+ [v_0,\ldots,v_s]g
+ &=\frac{[v_1,\ldots,v_s]g-[v_0,\ldots,v_{s-1}]g}
+             {v_s-v_0},\\
+ [v_0,\ldots,v_s]((t-x)g(t))
+ &=[v_1,\ldots,v_s]g+(v_0-x)[v_0,\ldots,v_s]g .
+ \end{split}
+\]
+\end{lemat}
+\begin{proof}
+Istnienie interpolantów z krotnościami wynika z
+\ref{ta:thm:hermite-existence}.
+Niech $P$ będzie interpolantem na całej liście,
+$P_L,P_R$ interpolantami bez ostatniego i bez
+pierwszego węzła. Jeżeli $c=[v_0,\ldots,v_s]g$, to
+\[
+ P(t)=P_L(t)+c\prod_{j=0}^{s-1}(t-v_j)
+     =P_R(t)+c\prod_{j=1}^s(t-v_j).
+\]
+Istotnie różnice mają zadane zera z krotnościami
+i stopień co najwyżej $s$. Porównanie współczynników
+przy $t^{s-1}$ daje
+$[v_1,\ldots,v_s]g-[v_0,\ldots,v_{s-1}]g=c(v_s-v_0)$.
+To daje pierwszą identyczność.
+
+Wielomian $(t-x)P(t)$ spełnia warunki Hermite'a
+dla danych funkcji $(t-x)g(t)$ z reguły Leibniza.
+Odejmujemy od niego
+$c\prod_{j=0}^s(t-v_j)$, co nie zmienia danych
+i zmniejsza stopień do $s$. Korzystając z reprezentacji
+przez $P_R$, otrzymujemy interpolant
+\[
+ (t-x)P_R(t)+(v_0-x)c\prod_{j=1}^s(t-v_j).
+\]
+Współczynnik przy $t^s$ daje drugą identyczność.
+\end{proof}
+
+\begin{twierdzenie}[Reprezentacja przez różnice dzielone i zgodność pochodnych]
+\label{ta:thm:bspline-divided-difference}
+Dla $x$ niebędącego węzłem,
+\[
+ B_{i,k}(x)=(t_{i+k+1}-t_i)
+                [t_i,\ldots,t_{i+k+1}](t-x)_+^k
+ \qquad(0\le k\le p),
+\]
+gdy rozpiętość węzłów ma długość dodatnią; przy zerowej
+długości prawa strona rozumiana jest jako zero.
+W szczególności $B_{i,p}\in S_p(\xi,m)$.
+Na każdym otwartym przedziale między kolejnymi różnymi
+węzłami dla $p\ge1$ zachodzi
+\[
+ B'_{i,p}
+   =\frac{p}{t_{i+p}-t_i}B_{i,p-1}
+       -\frac{p}{t_{i+p+1}-t_{i+1}}B_{i+1,p-1},
+\]
+z konwencją składnika zerowego przy zerowym mianowniku.
+\end{twierdzenie}
+\begin{proof}
+Dla $k=0$ potęgę uciętą rozumiemy jako
+$\chi_{(x,\infty)}(t)$ (punkt $x$ nie jest węzłem).
+Różnica dzielona dwóch różnych węzłów pomnożona
+przez ich różnicę wynosi
+$\chi_{(x,\infty)}(t_{i+1})-\chi_{(x,\infty)}(t_i)$,
+czyli $1$ na $(t_i,t_{i+1})$ i $0$ poza tym odcinkiem.
+Dla $k\ge1$ mamy $(t-x)_+^k=(t-x)(t-x)_+^{k-1}$.
+Funkcja po prawej jest gładka lokalnie w każdym
+węźle, ponieważ $x$ nie jest węzłem.
+Stosujemy obie identyczności
+\ref{ta:lem:spline-divided-difference} do
+$g(t)=(t-x)_+^{k-1}$ i listy $t_i,\ldots,t_{i+k+1}$,
+gdy $t_i<t_{i+k+1}$. Otrzymujemy
+\[
+ \begin{split}
+ &(t_{i+k+1}-t_i)
+    [t_i,\ldots,t_{i+k+1}]((t-x)g(t))\\
+ &\quad=(x-t_i)[t_i,\ldots,t_{i+k}]g
+           +(t_{i+k+1}-x)[t_{i+1},\ldots,t_{i+k+1}]g.
+ \end{split}
+\]
+Jeżeli pierwszy lub drugi podzbiór węzłów
+ma dodatnią średnicę, używamy indukcyjnej reprezentacji
+i dzielimy odpowiednio przez $t_{i+k}-t_i$ lub
+$t_{i+k+1}-t_{i+1}$. Jeśli wszystkie węzły danego
+podzbioru są identyczne, różnica dzielona jest
+$g^{(k)}$ w tym węźle podzielone przez $k!$,
+co jest zerem, gdyż $g$ lokalnie jest wielomianem
+stopnia $\le k-1$.
+Wtedy składnik jest zerowy, zgodnie z konwencją.
+Wynika dokładnie rekurencja z definicji, a indukcja
+dowodzi reprezentacji.
+
+Różnica dzielona w reprezentacji jest liniową funkcją
+wartości i pochodnych funkcji $(t-x)_+^p$ w węzłach,
+rzędu co najwyżej lokalna krotność minus jeden.
+Dla ustalonego węzła $t_\nu$ pochodna względem $t$
+rzędu $j\le p$ przyjmuje dla $x\ne t_\nu$ postać
+$\frac{p!}{(p-j)!}(t_\nu-x)_+^{p-j}$.
+Jeśli lokalna krotność w węźle wewnętrznym wynosi $r$,
+to występują tylko funkcje z wykładnikami
+$\ge p-r+1$. Dla $r\le p$ są one klasy $C^{p-r}$
+w tym węźle, a ponieważ $r\le m_j$, spełniają
+wszystkie wymagania $C^{p-m_j}$. W przypadku $r=p+1$
+dopuszczamy skok. Prawostronna konwencja uzupełnia
+wartości w węzłach, a w $b$ stosujemy granicę lewostronną.
+Gdy nośnik jest zdegenerowany, funkcja jest zerowa
+i warunki także zachodzą.
+
+Dla pochodnej po $x$ na otwartym przedziale między
+węzłami stosujemy liniowość różnic dzielonych oraz
+$\partial_x(t-x)_+^p=-p(t-x)_+^{p-1}$ dla $t$ w otoczeniu
+każdego węzła. Z pierwszej identyczności
+\ref{ta:lem:spline-divided-difference} otrzymujemy
+$p[t_i,\ldots,t_{i+p}]g-p[t_{i+1},\ldots,t_{i+p+1}]g$
+z $g(t)=(t-x)_+^{p-1}$. Przez już dowiedzioną
+reprezentację niższego stopnia daje to wzór.
+W zdegenerowanym przypadku oba odpowiednie składniki
+są zerowe jak wyżej.
+\end{proof}
+
+\begin{figure}[!htbp]
+\centering
+\begin{tikzpicture}[font=\small]
+ \begin{scope}[x=2.1cm,y=2.25cm]
+  \draw[->] (-.06,0)--(2.2,0) node[right] {$x$};
+  \draw[->] (0,-.045)--(0,1.18) node[above] {wartość};
+  \node[below left] at (0,0) {$0$};
+  \foreach \x in {1,2}{\draw (\x,.014)--(\x,-.014) node[below] {$\x$};}
+  \node[left] at (0,1) {$1$};
+  \draw[blue!65!black,very thick] (0,1)--(1,0);
+  \draw[orange!90!black,very thick,dashed] (0,0)--(1,1)--(2,0);
+  \draw[teal!70!black,very thick,densely dotted] (1,0)--(2,1);
+  \node[blue!65!black] at (.21,.68) {$B_0$};
+  \node[orange!90!black] at (1,.83) {$B_1$};
+  \node[teal!70!black] at (1.81,.68) {$B_2$};
+  \node[below] at (1,-.28) {węzeł prosty};
+ \end{scope}
+ \begin{scope}[shift={(7.4cm,0)},x=2.1cm,y=2.25cm]
+  \draw[->] (-.06,0)--(2.2,0) node[right] {$x$};
+  \draw[->] (0,-.045)--(0,1.18) node[above] {wartość};
+  \node[below left] at (0,0) {$0$};
+  \foreach \x in {1,2}{\draw (\x,.014)--(\x,-.014) node[below] {$\x$};}
+  \node[left] at (0,1) {$1$};
+  \draw[blue!65!black,very thick] (0,1)--(1,0);
+  \draw[orange!90!black,very thick,dashed] (0,0)--(1,1);
+  \draw[teal!70!black,very thick,densely dotted] (1,1)--(2,0);
+  \draw[violet!85!black,very thick,dash dot] (1,0)--(2,1);
+  \draw[orange!90!black,fill=white] (1,1) circle (2.1pt);
+  \fill[teal!70!black] (1,1) circle (1.15pt);
+  \fill[orange!90!black] (1,0) circle (1.15pt);
+  \node[blue!65!black] at (.21,.68) {$B_0$};
+  \node[orange!90!black] at (.77,.68) {$B_1$};
+  \node[teal!70!black] at (1.23,.68) {$B_2$};
+  \node[violet!85!black] at (1.81,.68) {$B_3$};
+  \node[below] at (1,-.28) {węzeł podwójny};
+ \end{scope}
+\end{tikzpicture}
+\caption{Bazowe funkcje sklejane stopnia $1$ (w etykietach
+pominięto drugi indeks). Pokazano tylko fragmenty ich
+nośników. Przy węźle podwójnym funkcje $B_{1,1}$ i $B_{2,1}$
+mają skok i przyjmują w $1$ wartości prawostronne
+odpowiednio $0$ i $1$.}
+\label{ta:fig:bspline-simple-double}
+\end{figure}
+
+\section{Baza i lokalna niezależność liniowa}
+
+\begin{twierdzenie}[Bazowe funkcje sklejane tworzą bazę]
+\label{ta:thm:bspline-basis}
+Wektor funkcji $(B_{0,p},\ldots,B_{n-1,p})$
+jest bazą $S_p(\xi,m)$.
+Na każdym niezdegenerowanym odcinku
+$(t_l,t_{l+1})$ dokładnie $p+1$ bazowych funkcji
+jest niezerowych, są to $B_{i,p}$ dla $l-p\le i\le l$,
+a ich ograniczenia tworzą bazę wielomianów stopnia
+co najwyżej $p$ na tym odcinku.
+\end{twierdzenie}
+\begin{proof}
+Dla ustalonego $l$ z $t_l<t_{l+1}$ mamy
+$p\le l\le n-1$, ponieważ skrajne węzły są powtórzone
+$p+1$ razy. Dla dowolnego $0\le k\le p$
+dodatnie na tym odcinku są dokładnie funkcje z
+indeksami $l-k,\ldots,l$: właśnie dla tych indeksów
+mamy $t_i<x<t_{i+k+1}$ na całym otwartym odcinku.
+Pozostałe są zerowe z \ref{ta:lem:bspline-support-unity}.
+
+Wykażemy lokalną niezależność indukcyjnie względem $k$.
+Dla $k=0$ jedyna funkcja jest identycznie równa $1$.
+Jeżeli $k\ge1$ i na odcinku
+$\sum_{i=l-k}^l c_iB_{i,k}=0$, to różniczkując
+(wzór z \ref{ta:thm:bspline-divided-difference}
+działa dla dowolnego niższego stopnia $k$ tym samym
+dowodem) i grupując wyrazy niezerowe otrzymujemy
+\[
+ 0=\sum_{i=l-k+1}^l
+         \frac{k(c_i-c_{i-1})}{t_{i+k}-t_i}
+                             B_{i,k-1}.
+\]
+Wszystkie mianowniki są dodatnie, bo
+$t_i\le t_l<t_{l+1}\le t_{i+k}$ dla tych indeksów.
+Z założenia indukcyjnego niższe funkcje są liniowo
+niezależne, zatem $c_i=c_{i-1}$. Wszystkie współczynniki
+są więc równe pewnemu $c$. Z podziału jedności
+suma lokalna wynosi $c$ na odcinku, zatem $c=0$.
+To dowodzi lokalnej niezależności, a z liczby $k+1$
+funkcji i stopnia $\le k$ wynika lokalna własność bazy.
+
+Dla $k=p$ każda funkcja $B_{i,p}$ jest niezerowa
+na pewnym otwartym odcinku, ponieważ
+$t_i<t_{i+p+1}$: w ciągu dopuszczamy krotność
+co najwyżej $p+1$, więc $p+2$ kolejnych węzłów
+nie może być równych. Jeżeli globalna kombinacja
+liniowa wszystkich $B_{i,p}$ znika, to lokalna
+niezależność daje zerowanie współczynników
+każdej funkcji aktywnej na dowolnym odcinku.
+Każdy indeks jest aktywny na którymś odcinku,
+więc wszystkie współczynniki są zerowe.
+Z \ref{ta:thm:bspline-divided-difference} funkcje należą
+do $S_p(\xi,m)$, a ich liczba $n$ jest dokładnie
+wymiarem z \ref{ta:thm:spline-dimension}.
+Stanowią więc bazę.
+\end{proof}
+
+\section{Jednostajna stabilność bazy w normie supremum}
+
+\begin{lemat}[Identyczność Marsdena]
+\label{ta:lem:bspline-marsden}
+Dla $0\le k\le p$, $x\in[a,b]$ i $y\in\mathbb R$
+zachodzi wielomianowa identyczność w zmiennej $y$
+\[
+ (y-x)^k=\sum_{i=0}^{n+p-k-1}
+            B_{i,k}(x)\prod_{\nu=1}^k(y-t_{i+\nu}).
+\]
+Iloczyn pusty jest równy $1$.
+\end{lemat}
+\begin{proof}
+Dla $k=0$ teza jest podziałem jedności.
+Dla $k\ge1$ po podstawieniu rekurencji
+sumujemy współczynniki przy $B_{i,k-1}(x)$.
+Pomijamy skrajne zerowe funkcje i składniki
+ze zdegenerowanymi nośnikami, tak jak w dowodzie
+\ref{ta:lem:bspline-support-unity}. Dla pozostałych
+wyciągamy wspólny iloczyn
+$\prod_{\nu=1}^{k-1}(y-t_{i+\nu})$.
+Pozostaje czynnik
+\[
+ \frac{(x-t_i)(y-t_{i+k})+
+        (t_{i+k}-x)(y-t_i)}
+      {t_{i+k}-t_i}=y-x
+\]
+z prostego rozwinięcia licznika.
+Suma jest więc $(y-x)$ razy sumą z poziomu $k-1$.
+Indukcja dowodzi wzoru dla $x$ poza węzłami,
+zaś w węzłach stosujemy granice zgodne z definicją.
+\end{proof}
+
+\begin{twierdzenie}[Stabilność współczynników niezależna od długości komórek]
+\label{ta:thm:bspline-uniform-stability}
+Dla każdego $p\ge0$ istnieje $C_p>0$ zależna tylko
+od $p$ taka, że dla każdego dopuszczalnego ciągu
+węzłów i wszystkich współczynników rzeczywistych $c_i$
+\[
+ C_p^{-1}\max_{0\le i<n}|c_i|
+   \le\left\|\sum_{i=0}^{n-1}c_i B_{i,p}\right\|_{[a,b]}
+   \le\max_{0\le i<n}|c_i|.
+\]
+Norma pośrodku to supremum modułu na $[a,b]$,
+również gdy funkcja ma skoki.
+\end{twierdzenie}
+\begin{proof}
+Górne ograniczenie wynika z nieujemności i podziału
+jedności. Dla $p=0$ mamy równość obu norm,
+więc zakładamy $p\ge1$.
+
+Ustalmy $i$ i wybierzmy najdłuższy niezdegenerowany
+odcinek komórki $I_l=(t_l,t_{l+1})$ w nośniku
+$[t_i,t_{i+p+1}]$. Niech $h=t_{l+1}-t_l>0$.
+Mamy $(p+1)h\ge t_{i+p+1}-t_i$, bo nośnik jest sumą
+$p+1$ kolejnych odcinków długości co najwyżej $h$.
+W szczególności $i$ jest aktywny na $I_l$.
+Oznaczmy aktywne indeksy przez
+$J_l=\{l-p,\ldots,l\}$. Na $I_l$ mamy
+\[
+ (y-x)^p=\sum_{j\in J_l} B_{j,p}(x) A_j(y),
+ \qquad A_j(y)=\prod_{\nu=1}^p(y-t_{j+\nu}),
+\]
+z \ref{ta:lem:bspline-marsden}.
+Wielomiany $A_j$ tworzą bazę przestrzeni wielomianów
+w $y$ stopnia $\le p$. Istotnie, dla $p+1$ różnych
+wartości $x\in I_l$ wielomiany $(y-x)^p$ są liniowo
+niezależne: ich współczynniki są, z niezerowymi
+czynnikami dwumianowymi i znakami, kolumnami
+macierzy ewaluacji jednozmiennowych jednomianów
+stopni $0,\ldots,p$ w tych różnych punktach.
+Macierz ta jest nieosobliwa z jednoznaczności
+interpolacji Lagrange'a (wielomian stopnia $\le p$
+o $p+1$ różnych zerach jest zerowy).
+Identyczność Marsdena pokazuje więc, że rozpiętość
+$A_j$ zawiera bazę; liczba $A_j$ wynosi $p+1$.
+
+Przeskalujmy $x=t_l+h u$ oraz $y=t_l+h v$.
+Po podzieleniu identyczności przez $h^p$ mamy
+\[
+ (v-u)^p=\sum_{j\in J_l} B_{j,p}(t_l+h u)
+                   \prod_{\nu=1}^p (v-v_{j,\nu}),
+ \qquad v_{j,\nu}=(t_{j+\nu}-t_l)/h .
+\]
+Niech $e_k(v_{i,1},\ldots,v_{i,p})$ będzie elementarnym
+wielomianem symetrycznym stopnia $k$ (sumą iloczynów
+$k$ różnych zmiennych, $e_0=1$). Definiujemy funkcjonał
+liniowy $\Lambda_i$ na wielomianach zmiennej $u$
+stopnia co najwyżej $p$ przez
+\[
+ \Lambda_i(u^k)=
+     \frac{e_k(v_{i,1},\ldots,v_{i,p})}{\binom pk}
+                   \quad (0\le k\le p).
+\]
+Rozwinięcie dwumianowe daje
+$\Lambda_i((v-u)^p)=\prod_{\nu=1}^p(v-v_{i,\nu})$.
+Na rozważanej komórce funkcje $B_{j,p}(t_l+h u)$
+są wielomianami w $u$. Stosując $\Lambda_i$ do
+identyczności Marsdena dla ich wielomianowych
+przedłużeń, dostajemy
+\[
+ \prod_{\nu=1}^p(v-v_{i,\nu})
+ =\sum_{j\in J_l}\Lambda_i(B_{j,p}(t_l+h\,\cdot))
+                   \prod_{\nu=1}^p(v-v_{j,\nu}).
+\]
+Przeskalowane wielomiany w $v$ są bazą (przeskalowanie
+bazy $A_j$), dlatego współczynniki po prawej są
+równe $\delta_{ij}$. Dla $s=\sum_j c_jB_{j,p}$
+i jego wielomianowej części $P(u)=s(t_l+h u)$
+na $0<u<1$ mamy więc $c_i=\Lambda_i(P)$.
+
+Wszystkie $t_{i+\nu}$ oraz $t_l$ leżą w nośniku
+$[t_i,t_{i+p+1}]$, więc $|v_{i,\nu}|\le p+1$.
+Z definicji elementarnego wielomianu symetrycznego
+$|\Lambda_i(u^k)|\le(p+1)^k$.
+W skończenie wymiarowej przestrzeni wielomianów
+stopnia $\le p$ na $[0,1]$ norma sumy modułów
+współczynników i norma supremum są równoważne.
+W szczególności dla $P(u)=\sum_{k=0}^p a_k u^k$
+mamy $\sum_{k=0}^p|a_k|\le D_p\|P\|_{[0,1]}$,
+gdzie $D_p$ zależy tylko od stopnia.
+Dostajemy
+\[
+ |c_i|\le(p+1)^pD_p\|P\|_{[0,1]}
+         \le(p+1)^pD_p\|s\|_{[a,b]}.
+\]
+Ostatnia nierówność wynika z równości na otwartej
+komórce i ciągłości jej wielomianowego przedłużenia
+na oba końce (nie wymagamy globalnej ciągłości $s$).
+Ponieważ $i$ było dowolne, $C_p=(p+1)^pD_p$ wystarcza.
+\end{proof}
+
+\begin{przyklad}[Funkcje kapeluszowe i węzeł podwójny]
+\label{ta:ex:bspline-hats}
+Niech $p=1$, $a=0$, $b=2$, jedyny węzeł wewnętrzny
+$\xi_1=1$ ma krotność jeden.
+Ciąg węzłów to $0,0,1,2,2$.
+Z rekurencji otrzymujemy trzy funkcje:
+\[
+ \begin{array}{c|cc}
+     &0\le x<1&1\le x\le2\\ \hline
+ B_{0,1}&1-x&0\\
+ B_{1,1}&x&2-x\\
+ B_{2,1}&0&x-1
+ \end{array}
+\]
+Są ciągłe w $1$, sumują się do $1$ i ich współczynniki
+w reprezentacji funkcji sklejanej są dokładnie wartościami
+w $0,1,2$ (macierz ewaluacji jest jednostkowa).
+Przy krotności dwa ciąg to $0,0,1,1,2,2$;
+mamy cztery funkcje, dwie liniowe na każdej z połówek,
+zerowe poza swoją połówką. Nie wymagamy ciągłości w $1$,
+zatem mamy dwa niezależne jednostronne zestawy danych.
+Dokładniej, na $[0,1)$ niezerowe części to
+$B_{0,1}(x)=1-x$, $B_{1,1}(x)=x$, a na $[1,2]$
+$B_{2,1}(x)=2-x$, $B_{3,1}(x)=x-1$.
+Z konwencji prawostronnej wynika w szczególności
+$B_{1,1}(1)=0$, $B_{2,1}(1)=1$.
+Wymiar rośnie z $3$ do $4$ zgodnie z
+\ref{ta:thm:spline-dimension}.
+\end{przyklad}
+
+
+
+
+\section{Zakres rozdziału}
+
+Oszacowanie stabilności jest niezależne od rozmiarów
+komórek dla ustalonego stopnia i wybranej znormalizowanej
+bazy. Nie jest oceną kondycji dowolnej macierzy
+interpolacyjnej ani stabilności numerycznej algorytmu
+obliczania współczynników. Dalej zbadamy teoretyczne
+zagadnienie interpolacji funkcjami sklejanymi i
+zasady wariacyjne; procedury obliczeniowe i ich
+regresje numeryczne pozostają w analizie numerycznej.

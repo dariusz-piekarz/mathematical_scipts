@@ -1,0 +1,723 @@
+\chapter{Grafy metryczne, geodezyjne i \texorpdfstring{$\mathbb R$-drzewa}{R-drzewa}}
+\label{ch:gw-metric-trees}
+
+Realizacjom grafów z rozdziału \ref{ch:tg-topology}
+nadawaliśmy jednostkowe długości krawędzi. W tym
+rozdziale przejdziemy do dowolnych dodatnich długości,
+również w grafach nieskończonych, a następnie do
+przestrzeni metrycznych o drzewiastej strukturze
+nawet bez zadanej dyskretnej struktury komórkowej.
+
+\section{Graf metryczny i odległości we wnętrzach krawędzi}
+\label{sec:gw-metric-graph}
+
+\begin{definicja}[Graf metryczny]
+\label{def:gw-metric-graph}
+Niech $G=(V,E)$ będzie spójnym, lokalnie skończonym
+grafem nieskierowanym o niepustym zbiorze wierzchołków;
+dopuszczamy pętle i krawędzie równoległe.
+Niech $\ell\colon E\to(0,\infty)$ będzie funkcją długości.
+Każdą krawędź realizujemy jako odcinek $[0,\ell(e)]$
+przez utożsamienie końców z odpowiednimi wierzchołkami.
+W przypadku pętli oba końce utożsamiamy z tym samym
+wierzchołkiem. Dla $x,y\in|G|$ określamy
+\[
+d_\ell(x,y)=\inf\{L(\alpha):\alpha
+\text{ jest drogą odcinkową z }x\text{ do }y\},
+\]
+gdzie $L(\alpha)$ to suma długości skończenie wielu
+przebytych pododcinków krawędzi, z uwzględnieniem
+ich krotności. Droga stała ma długość zero.
+Przestrzeń $(|G|,d_\ell)$ nazywamy grafem metrycznym.
+\end{definicja}
+
+\begin{lemat}[Metryka i topologia grafu metrycznego]
+\label{lem:gw-metric-topology}
+Funkcja $d_\ell$ z definicji \ref{def:gw-metric-graph}
+jest metryką zgodną z topologią realizacji CW.
+Dla wierzchołków odległość jest infimum sum długości
+krawędzi prostych ścieżek grafowych łączących te wierzchołki.
+Po podziale krawędzi w dwóch różnych punktach
+ta sama własność obowiązuje dla odległości tych punktów.
+\end{lemat}
+\begin{proof}
+Spójność daje skończoną drogę odcinkową między dowolną
+parą punktów, więc infimum jest skończone.
+Symetria wynika z odwrócenia drogi, a nierówność
+trójkąta z łączenia dróg o długościach dowolnie bliskich
+odpowiednim infimom. Ustalmy różne punkty $x,y$
+i podzielmy skończenie wiele krawędzi w tych punktach,
+jeżeli leżą we wnętrzach. Otrzymujemy ten sam zbiór
+punktów i to samo infimum długości, gdyż przejścia
+można rozciąć w nowych wierzchołkach bez zmiany długości.
+Wszystkie pododcinki mają dodatnie długości.
+Każda droga między nowymi wierzchołkami może być
+zastąpiona spacerem po całych krawędziach bez zwiększania
+długości: powroty wzdłuż tej samej krawędzi do punktu
+wyjścia usuwamy, a przejścia między jej końcami
+zastępujemy przejściem bez zawracania.
+Usuwając fragmenty spaceru między powtórzonymi
+wierzchołkami, otrzymujemy prostą ścieżkę.
+Ta operacja działa również dla pętli i krawędzi
+równoległych, gdy traktujemy je jako odrębne odcinki. Każda prosta ścieżka jest
+drogą odcinkową, więc infima są równe.
+Lokalna skończoność gwarantuje, że zbiór długości
+niepustej rodziny krawędzi incydentnych z $x$ jest
+skończony i ma dodatnie minimum.
+Każda ścieżka z $x$ do $y$ musi przejść co najmniej
+jedną z tych krawędzi, co daje $d_\ell(x,y)>0$.
+
+Dla punktu we wnętrzu krawędzi kula o promieniu
+mniejszym od obu odległości do końców tej krawędzi
+jest zwykłym przedziałem. Dla wierzchołka wybieramy
+promień mniejszy od połowy najmniejszej długości
+incydentnej krawędzi. Wtedy kula jest otwartą gwiazdą,
+z ramionami na wszystkich incydencjach (pętla ma dwa).
+Aby dotrzeć do innego wierzchołka, trzeba przejść
+całą incydentną krawędź; przy takim promieniu
+nie można tego zrobić. W topologii CW gwiazdy z dowolnie
+krótkimi ramionami tworzą bazę otoczeń wierzchołka.
+Ponieważ ramion jest skończenie wiele, każde otoczenie
+zawiera gwiazdę o wspólnym dodatnim promieniu.
+Topologie są zatem zgodne. Dla grafu jednopunktowego
+obie topologie są oczywiste.
+\end{proof}
+
+\begin{stwierdzenie}[Odległości punktów na krawędziach]
+\label{prop:gw-metric-edge-distance}
+Niech $x$ leży na krawędzi $e$ o długości $a>0$
+z końcami $u_0,u_1$, w pozycji $s\in[0,a]$ od $u_0$,
+a $y$ na krawędzi $f$ o długości $b>0$
+z końcami $v_0,v_1$, w pozycji $t\in[0,b]$ od $v_0$.
+Połóżmy $a_0=s$, $a_1=a-s$, $b_0=t$, $b_1=b-t$.
+Jeśli $e\ne f$, to
+\[
+d_\ell(x,y)
+=\min_{i,j\in\{0,1\}}
+\bigl(a_i+d_\ell(u_i,v_j)+b_j\bigr).
+\]
+Jeśli $e=f$ (wspólna parametryzacja), to należy
+dodatkowo uwzględnić $|s-t|$, czyli minimum powyższych
+czterech liczb i $|s-t|$.
+Dla wierzchołka $x$ wystarczy jeden koniec
+$u=x$ o długości dojścia 0; analogicznie dla $y$.
+\end{stwierdzenie}
+\begin{proof}
+Droga od $x$ do $y$ przez wybrane końce $u_i,v_j$
+może mieć długość dowolnie bliską
+$a_i+d_\ell(u_i,v_j)+b_j$, zatem $d_\ell(x,y)$
+nie przekracza żadnej z tych liczb. Jeśli oba punkty
+leżą na tej samej krawędzi, przejście bezpośrednio
+pododcinkiem daje dodatkową granicę $|s-t|$.
+
+Odwrotnie, każda droga odcinkowa albo pozostaje
+we wnętrzu jednej krawędzi, co wymaga $e=f$ i ma
+długość co najmniej $|s-t|$, albo odwiedza co najmniej
+jeden koniec krawędzi. W drugim przypadku rozpatrujemy
+pierwszy napotkany koniec krawędzi początkowej
+i ostatni koniec krawędzi końcowej przed osiągnięciem $y$.
+Koszty początkowego i końcowego fragmentu są nie mniejsze
+od odpowiednich $a_i$, $b_j$; między tymi końcami
+koszt jest co najmniej $d_\ell(u_i,v_j)$.
+Dla punktów będących wierzchołkami dopuszczamy
+fragmenty długości zero. Zatem każda droga ma koszt
+co najmniej podane minimum. Połączenie obu nierówności
+nie wymaga osiągania infimum między wierzchołkami.
+\end{proof}
+
+\begin{przyklad}[Dwie krawędzie równoległe różnych długości]
+Niech dwa wierzchołki $u,v$ łączą krawędzie
+o długościach 1 i 3. Niech $x$ leży na dłuższej krawędzi
+w odległości $1/2$ od $u$, a $y$ na tej samej krawędzi
+w odległości $1/2$ od $v$. Bezpośredni pododcinek
+ma długość 2. Droga przez krótszą krawędź także
+ma długość $1/2+1+1/2=2$; są to dwie najkrótsze
+drogi. Przy pozycjach $1/4$ i $11/4$ bezpośredni
+pododcinek kosztuje $5/2$, a droga przez krótszą
+krawędź $1/4+1+1/4=3/2$, więc ta druga jest krótsza.
+\end{przyklad}
+
+\section{Zupełność, właściwość i istnienie geodezyjnych}
+\label{sec:gw-metric-completeness}
+
+\begin{definicja}[Zupełność i właściwość]
+Przestrzeń metryczna $(X,d)$ jest zupełna, gdy każdy
+ciąg Cauchy'ego ma granicę w $X$; jest właściwa,
+gdy każda kula domknięta o skończonym promieniu
+jest zwarta. Przestrzeń nazywamy geodezyjną,
+gdy dla dowolnych $x,y\in X$ istnieje zanurzenie
+izometryczne $[0,d(x,y)]\to X$ o końcach $x,y$.
+\end{definicja}
+
+\begin{twierdzenie}[Zupełność lokalnie skończonego grafu metrycznego]
+\label{thm:gw-metric-completeness}
+Dla spójnego lokalnie skończonego grafu metrycznego
+z dodatnimi długościami krawędzi następujące
+warunki są równoważne:
+\begin{enumerate}[label=(\roman*)]
+\item $(|G|,d_\ell)$ jest zupełny;
+\item każda nieskończona prosta ścieżka krawędziowa
+ma nieskończoną sumę długości krawędzi;
+\item $(|G|,d_\ell)$ jest właściwy.
+\end{enumerate}
+Ponadto gdy zachodzi którykolwiek z tych warunków,
+graf metryczny jest geodezyjny.
+W szczególności wystarcza jednostajna dodatnia
+dolna granica $\inf_{e\in E}\ell(e)>0$ (dla grafu
+bez krawędzi wszystkie wnioski są oczywiste).
+\end{twierdzenie}
+\begin{proof}
+(i)$\Rightarrow$(ii).
+Przypuśćmy, że prosta nieskończona ścieżka
+$v_0,v_1,\ldots$ ma skończoną sumę długości.
+Dla $i<j$ odległość $d_\ell(v_i,v_j)$
+jest nie większa od sumy długości krawędzi między
+tymi wierzchołkami wzdłuż ścieżki.
+Ogony zbieżnego szeregu dążą do zera, więc
+$(v_i)$ jest ciągiem Cauchy'ego.
+Nie może jednak zbiegać do żadnego punktu grafu:
+w dowolnym wierzchołku istnieje mała gwiazda
+niezawierająca innych wierzchołków, a we wnętrzu
+krawędzi mały przedział nie zawiera wierzchołków.
+Ciąg złożony z parami różnych wierzchołków
+nie może więc zbiegać. Sprzeczność z zupełnością.
+
+(ii)$\Rightarrow$(iii).
+Jeżeli graf nie ma krawędzi, to ze spójności ma dokładnie
+jeden wierzchołek, a teza jest oczywista.
+Ustalmy wierzchołek $r$ i promień $0\leq R<\infty$.
+Zbadamy wierzchołki osiągalne z $r$ po ścieżkach
+prostych o długości co najwyżej $R+1$.
+Rozważmy drzewo skończonych prostych ścieżek
+wychodzących z $r$ i mających długość co najwyżej $R+1$;
+korzeń to ścieżka pusta, a dziecko powstaje przez
+dopisanie jednej krawędzi do ścieżki.
+Drzewo jest lokalnie skończone, bo każda ścieżka
+kończy się w wierzchołku skończonego stopnia.
+Jeśli zawierałoby nieskończenie wiele wierzchołków,
+korzeń miałby dziecko z nieskończenie wieloma
+potomkami (w przeciwnym razie skończenie wiele
+skończonych poddrzew tworzyłoby całe drzewo skończone).
+Powtarzając ten argument, wybralibyśmy nieskończoną
+gałąź. Odpowiadałaby nieskończonej prostej ścieżce
+o każdej sumie początkowej nieprzekraczającej $R+1$,
+a zatem o skończonej całkowitej długości.
+To przeczy (ii). Drzewo ścieżek jest więc skończone.
+
+Dla każdego wierzchołka w kuli $\overline B(r,R)$
+istnieje droga długości co najwyżej $R+1$
+z definicji infimum; po skróceniu otrzymujemy prostą
+ścieżkę z powyższej skończonej rodziny.
+Podobnie punkt we wnętrzu krawędzi w tej kuli
+jest osiągalny drogą odcinkową długości co najwyżej
+$R+1$, która wchodzi na jego krawędź przez pewien
+wierzchołek osiągalny w tym ograniczeniu.
+Wszystkie takie punkty leżą zatem w skończonej
+sumie zamkniętych krawędzi incydentnych
+z osiągalnymi wierzchołkami.
+Każda zamknięta krawędź jest zwartym obrazem
+swojego odcinka parametryzującego (parametryzacja
+jest $1$-lipschitzowska).
+Skończona suma jest zwarta, a domknięta kula
+jest jej domkniętym podzbiorem i zatem jest zwarta.
+Kula o środku w dowolnym punkcie wnętrza krawędzi
+zawiera się w odpowiednio większej kuli o środku
+w wierzchołku; jako domknięty podzbiór zbioru
+zwartego także jest zwarta.
+
+(iii)$\Rightarrow$(i).
+Ciąg Cauchy'ego jest ograniczony, więc zawiera się
+w pewnej kuli domkniętej. Z jej zwartości wynika
+istnienie podciągu zbieżnego. Warunek Cauchy'ego
+daje zbieżność całego ciągu do tej samej granicy.
+
+Wreszcie dla dwóch różnych punktów $x,y$ dzielimy
+krawędzie w tych punktach. Własność (ii) nadal zachodzi,
+gdyż dodaliśmy skończenie wiele wierzchołków i
+nie zmieniliśmy długości krawędzi po zsumowaniu pododcinków.
+Wybierzmy jedną drogę odcinkową z $x$ do $y$ o długości $L$.
+W dowodzie (ii)$\Rightarrow$(iii) wykazaliśmy skończoność
+drzewa prostych ścieżek wychodzących z danego wierzchołka
+o ograniczonej długości. Wobec tego istnieje najkrótsza
+spośród prostych ścieżek z $x$ do $y$ o długości
+co najwyżej $L$. Z lematu \ref{lem:gw-metric-topology}
+jej długość to $d_\ell(x,y)$.
+Parametryzacja długością jest izometryczna, ponieważ
+każde jej podprzejście musi być najkrótsze
+(inaczej można by skrócić całość).
+Dla $x=y$ używamy drogi stałej.
+Jeżeli wszystkie długości krawędzi są ograniczone
+od dołu dodatnią stałą, każda nieskończona ścieżka
+ma nieskończoną długość, co dowodzi ostatniej tezy.
+\end{proof}
+
+\begin{przyklad}[Nieskończona droga o skończonej długości]
+Graf o wierzchołkach $v_0,v_1,\ldots$
+i krawędziach $v_{i-1}v_i$ dla $i\geq1$ o długości
+$2^{-i}$ jest drzewem. Odległość $v_0$ od $v_i$
+wynosi $1-2^{-i}$. Realizacja jest izometryczna
+z przedziałem $[0,1)$, przez współrzędną długości od $v_0$.
+Jest geodezyjna, ale nie jest zupełna.
+Uzupełnienie dodaje brakujący punkt 1.
+\end{przyklad}
+
+\begin{przyklad}[Brak najkrótszej drogi w grafie niezupełnym]
+\label{ex:gw-metric-no-geodesic}
+Rozważmy dwa promienie grafowe $u_0,u_1,\ldots$
+oraz $v_0,v_1,\ldots$ z krawędziami wzdłuż obu
+promieni o długościach $2^{-i}$ pomiędzy poziomami
+$i-1$ i $i$ dla $i\geq1$.
+Dodajmy krawędź poprzeczną $u_iv_i$ o długości
+$3\cdot2^{-i}$ dla każdego $i\geq0$.
+Wtedy $d_\ell(u_0,v_0)=2$, lecz nie istnieje
+najkrótsza droga od $u_0$ do $v_0$.
+
+Istotnie, droga przez szczebel o indeksie $i$ ma koszt
+$2(1-2^{-i})+3\cdot2^{-i}=2+2^{-i}$, dążący do 2.
+Z drugiej strony każda droga odcinkowa między
+$u_0$ i $v_0$ musi po usunięciu powrotów przejść
+co najmniej jeden cały szczebel, powiedzmy na poziomie $i$.
+Funkcja wysokości przypisuje obu wierzchołkom poziomu $j$
+liczbę $1-2^{-j}$. Rozszerzamy ją liniowo po krawędziach;
+na szczeblach jest stała, na krawędziach promieni jej
+bezwzględna różnica jest równa ich długości.
+Koszt przed przejściem szczebla i po nim wynosi więc
+łącznie co najmniej $2(1-2^{-i})$. Razem ze szczeblem
+daje to $2+2^{-i}>2$. W szczególności żadna droga
+odcinkowa nie osiąga infimum.
+
+Nie istnieje także zanurzenie izometryczne
+$\gamma:[0,2]\to|G|$ o tych końcach.
+Jego obraz jest zwarty; w topologii lokalnie skończonego
+grafu każdy punkt ma otoczenie spotykające skończenie
+wiele krawędzi, zatem zwarty obraz spotyka skończenie
+wiele krawędzi. W tym skończonym podgrafie droga
+łączy oba końce i musi zawierać cały pewien szczebel
+(bez niego dwie strony są rozłączne).
+Przed i po przejściu tego szczebla długości krzywej
+są nie mniejsze od różnic wysokości (wysokość jest
+$1$-lipschitzowska względem $d_\ell$ z konstrukcji).
+Ponieważ $\gamma$ jest iniektywna, każdy jej odcinek
+między kolejnymi napotkanymi wierzchołkami biegnie
+po jednej krawędzi bez zawracania. Przejście całego
+szczebla ma długość jego odcinka: dzielimy jego
+wnętrze na dostatecznie krótkie pododcinki,
+na których metryka zgadza się z odcinkową,
+i przechodzimy do granicy przy końcach.
+Zatem długość $\gamma$ przekracza 2, sprzecznie
+z izometrycznością.
+\end{przyklad}
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[x=1.6cm,y=1cm]
+\foreach \i in {0,1,2,3}{
+\node[tgBlueVertex] (u\i) at (\i,1.3) {$u_{\i}$};
+\node[tgVertex] (v\i) at (\i,-1.3) {$v_{\i}$};
+}
+\draw[tgEdge] (u0)--node[above]{$1/2$}(u1)--node[above]{$1/4$}(u2)--node[above]{$1/8$}(u3);
+\draw[tgEdge] (v0)--node[below]{$1/2$}(v1)--node[below]{$1/4$}(v2)--node[below]{$1/8$}(v3);
+\draw[tgAccent] (u0)--node[right]{$3$}(v0);
+\draw[tgAccent] (u1)--node[right]{$3/2$}(v1);
+\draw[tgAccent] (u2)--node[right]{$3/4$}(v2);
+\draw[tgAccent] (u3)--node[right]{$3/8$}(v3);
+\node at (3.75,1.3) {$\cdots$};\node at (3.75,-1.3) {$\cdots$};
+\end{tikzpicture}
+\caption{Drabina z przykładu \ref{ex:gw-metric-no-geodesic}.
+Drogi przez coraz dalsze szczeble mają długości
+$3,\frac52,\frac94,\ldots$ dążące do 2,
+ale żaden szczebel nie daje długości 2. Schemat
+nie jest rysunkiem w skali metrycznej.}
+\label{fig:gw-metric-incomplete-ladder}
+\end{figure}
+
+\section{Drzewa metryczne i warunek czteropunktowy}
+\label{sec:gw-real-tree}
+
+\begin{definicja}[$\mathbb R$-drzewo]
+\label{def:gw-real-tree}
+Niepustą przestrzeń metryczną $(X,d)$ nazywamy
+$\mathbb R$-drzewem, jeżeli dla każdych dwóch różnych
+punktów $x,y\in X$ istnieje dokładnie jeden łuk
+topologiczny o tych końcach, a ten łuk jest
+izometryczny z przedziałem $[0,d(x,y)]$.
+Oznaczamy go przez $[x,y]$; dla $x=y$ przyjmujemy
+$[x,x]=\{x\}$.
+Nie zakładamy w samej definicji zupełności ani
+lokalnej zwartości.
+\end{definicja}
+
+Drzewo kombinatoryczne z dodatnimi długościami krawędzi
+i metryką długości jest $\mathbb R$-drzewem:
+po ewentualnym podziale krawędzi w $x,y$ istnieje
+jedna prosta ścieżka między nimi, a każda inna droga
+musi przejść przez wszystkie jej punkty (usunięcie
+wewnętrznego punktu rozdziela końce). Nie ma innego
+łuku topologicznego, gdyż wyjście poza ścieżkę i powrót
+wymagałyby powtórzenia punktu rozgałęzienia.
+Długość tej ścieżki jest najmniejsza i parametryzacja
+długością jest izometryczna, niezależnie od zupełności.
+
+\begin{definicja}[Warunek czteropunktowy]
+\label{def:gw-four-point}
+Mówimy, że przestrzeń metryczna $(X,d)$ spełnia
+warunek czteropunktowy, jeśli dla dowolnych
+$x,y,z,w\in X$
+\[
+d(x,y)+d(z,w)\leq
+\max\{d(x,z)+d(y,w),d(x,w)+d(y,z)\}.
+\]
+Równoważnie wśród trzech sum po lewej i prawej
+stronie największa występuje co najmniej dwa razy.
+\end{definicja}
+
+\begin{twierdzenie}[Charakteryzacja geodezyjnych $\mathbb R$-drzew]
+\label{thm:gw-real-tree-four-point}
+Dla niepustej przestrzeni geodezyjnej $(X,d)$
+następujące warunki są równoważne:
+\begin{enumerate}[label=(\roman*)]
+\item $X$ jest $\mathbb R$-drzewem;
+\item geodezyjne są jednoznaczne, a dla każdych
+$x,y,z$ istnieje punkt $p$ taki, że trójkąt geodezyjny
+jest trójnogiem: $[x,y]=[x,p]\cup[p,y]$,
+$[x,z]=[x,p]\cup[p,z]$, $[y,z]=[y,p]\cup[p,z]$,
+a trzy ramiona spotykają się tylko w $p$
+(z dopuszczeniem ramienia zerowej długości);
+\item $X$ spełnia warunek czteropunktowy.
+\end{enumerate}
+\end{twierdzenie}
+\begin{proof}
+(i)$\Rightarrow$(ii).
+Z definicji geodezyjne są jednoznaczne.
+Przecięcie $[x,y]\cap[x,z]$ jest wspólnym
+początkowym odcinkiem obu łuków: jeśli pewien punkt
+$q$ należy do obu, jedyny łuk $[x,q]$ leży w obu.
+Oba łuki są zwarte, więc istnieje najdalszy od $x$
+punkt wspólnego odcinka, oznaczany przez $p$.
+Pozostałe ramiona od $p$ do $y$ i do $z$
+nie mają punktów wspólnych poza $p$.
+Ich suma jest łukiem od $y$ do $z$, a zatem jedynym
+takim łukiem $[y,z]$. Wynik daje także przypadki,
+gdy $p$ pokrywa się z jednym z końców.
+
+(ii)$\Rightarrow$(iii).
+Dla dowolnego punktu odniesienia $w\in X$
+i punktów $x,y$ połóżmy
+\[
+(x|y)_w=\tfrac12(d(w,x)+d(w,y)-d(x,y)).
+\]
+Z trójnogowej struktury trójkąta $w,x,y$ wynika, że
+$(x|y)_w$ jest długością wspólnego początkowego
+odcinka geodezyjnych $[w,x]$ i $[w,y]$.
+Jeżeli odcinki od $w$ do $x$ i $z$ mają wspólną
+długość $a$, a od $w$ do $y$ i $z$ wspólną długość $b$,
+to wszystkie trzy dzielą początkowy odcinek
+długości $\min(a,b)$ na $[w,z]$. Stąd
+\[
+(x|y)_w\geq\min\{(x|z)_w,(y|z)_w\}.
+\]
+Po podstawieniu definicji i przekształceniu
+otrzymujemy warunek czteropunktowy.
+
+(iii)$\Rightarrow$(ii).
+Najpierw wykażmy jednoznaczność geodezyjnych.
+Jeżeli $u,v$ są punktami dwóch geodezyjnych
+od $x$ do $y$, na tej samej odległości $t$ od $x$,
+to ich odległości od $y$ wynoszą $d(x,y)-t$.
+Warunek czteropunktowy daje
+\[
+d(u,v)+d(x,y)\leq
+\max\{d(u,x)+d(v,y),d(u,y)+d(v,x)\}=d(x,y).
+\]
+Stąd $u=v$; parametryzowane geodezyjne pokrywają się.
+
+Niech teraz $x,y,z\in X$ i niech
+$a=\tfrac12(d(x,y)+d(x,z)-d(y,z))$.
+Z nierówności trójkąta $0\leq a\leq
+\min\{d(x,y),d(x,z)\}$.
+Wybieramy $p\in[x,y]$ o odległości $a$ od $x$.
+Warunek czteropunktowy zastosowany do $(p,z,x,y)$ daje
+\[
+\begin{aligned}
+d(p,z)+d(x,y)
+&\leq\max\{a+d(z,y),d(x,y)-a+d(z,x)\}\\
+&=d(x,y)+d(x,z)-a .
+\end{aligned}
+\]
+Z drugiej strony $d(p,z)\geq d(x,z)-d(x,p)=d(x,z)-a$,
+więc $d(p,z)=d(x,z)-a$. Również
+$d(y,p)+d(p,z)=d(y,z)$.
+Złożenie geodezyjnych $[x,p]$ i $[p,z]$ jest najkrótszą
+drogą (ich długości sumują się do $d(x,z)$), a zatem
+po parametryzacji długością jest jedyną geodezyjną
+$[x,z]$. Analogicznie $[y,z]=[y,p]\cup[p,z]$.
+Ramiona $[x,p]$, $[y,p]$ spotykają się tylko w $p$,
+bo są częściami jednej izometrycznej geodezyjnej $[x,y]$.
+Analogicznie dla pozostałych par ramion.
+Otrzymujemy trójnóg.
+
+(ii)$\Rightarrow$(i).
+Wystarczy wykazać jednoznaczność łuku topologicznego.
+Dla $p\in X$ określmy relację na $X\setminus\{p\}$:
+$x\sim y$ wtedy i tylko wtedy, gdy $p\notin[x,y]$.
+Jest zwrotna i symetryczna. Jest także przechodnia,
+ponieważ z trójnogowej struktury wynika
+$[x,z]\subseteq[x,y]\cup[y,z]$.
+Każda klasa jest otwarta w $X\setminus\{p\}$:
+jeśli $x$ należy do niej, to dla
+$d(x,y)<d(x,p)$ punkt $p$ nie należy do $[x,y]$,
+więc cała taka kula leży w tej samej klasie.
+Dopełnienie klasy jest sumą innych otwartych klas.
+Jeśli $p$ jest punktem wewnętrznym $[x,y]$, to
+$x$ i $y$ należą do różnych klas.
+Żadna ciągła droga od $x$ do $y$ nie może ominąć $p$,
+bo jej spójny obraz leżałby w $X\setminus\{p\}$
+i przecinał dwie rozdzielone klasy.
+Dowolny łuk topologiczny o końcach $x,y$
+musi więc zawierać cały odcinek $[x,y]$ wraz z końcami.
+Przez homeomorfizm parametryzujący ten łuk
+przeciwobraz $[x,y]$ jest spójnym podzbiorem
+przedziału zawierającym oba jego końce,
+a zatem całym przedziałem. Obraz łuku jest więc
+dokładnie geodezyjną $[x,y]$.
+\end{proof}
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[scale=1.0]
+\node[tgBlueVertex] (p) at (0,0) {$p$};
+\node[tgVertex] (x) at (-2,1.5) {$x$};
+\node[tgVertex] (y) at (2,1.5) {$y$};
+\node[tgVertex] (z) at (0,-2) {$z$};
+\draw[blue,very thick] (x)--node[above left]{$a$}(p);
+\draw[teal,very thick] (y)--node[above right]{$b$}(p);
+\draw[red,very thick] (z)--node[right]{$c$}(p);
+\node[align=left] at (4.8,0) {$d(x,y)=a+b$\\$d(x,z)=a+c$\\$d(y,z)=b+c$};
+\end{tikzpicture}
+\caption{Każdy trójkąt geodezyjny w $\mathbb R$-drzewie
+jest trójnogiem (ramiona mogłyby mieć długość zero).
+Punkt rozgałęzienia jest wspólnym punktem wszystkich
+trzech geodezyjnych.}
+\label{fig:gw-real-tree-tripod}
+\end{figure}
+
+\begin{przyklad}[Okrąg nie spełnia warunku czteropunktowego]
+Na okręgu o obwodzie 4 wybierzmy cztery punkty
+$x,z,y,w$ w tej kolejności, w jednostkowych odstępach.
+Wówczas $d(x,y)+d(z,w)=2+2=4$,
+natomiast $d(x,z)+d(y,w)=2$ i $d(x,w)+d(y,z)=2$.
+Warunek czteropunktowy nie zachodzi, zgodnie
+z niejednoznacznością geodezyjnych łączących przeciwległe punkty.
+\end{przyklad}
+
+\section{Zbiory wypukłe i rzuty na poddrzewo}
+\label{sec:gw-real-tree-projection}
+
+\begin{definicja}[Wypukłość geodezyjna]
+Podzbiór $C$ $\mathbb R$-drzewa $X$ nazywamy
+geodezyjnie wypukłym, gdy dla każdych $x,y\in C$
+zachodzi $[x,y]\subseteq C$.
+\end{definicja}
+
+\begin{twierdzenie}[Rzut metryczny na domknięte poddrzewo]
+\label{thm:gw-real-tree-projection}
+Niech $X$ będzie $\mathbb R$-drzewem,
+a $C\subseteq X$ niepustym domkniętym
+geodezyjnie wypukłym podzbiorem.
+Dla każdego $x\in X$ istnieje dokładnie jeden punkt
+$\pi_C(x)\in C$, dla którego
+\[
+d(x,\pi_C(x))=\inf_{y\in C}d(x,y).
+\]
+Dla każdego $y\in C$ geodezyjna od $x$ do $y$
+przechodzi przez $\pi_C(x)$ i zachodzi
+$d(x,y)=d(x,\pi_C(x))+d(\pi_C(x),y)$.
+Ponadto odwzorowanie $\pi_C\colon X\to C$ jest $1$-lipschitzowskie.
+\end{twierdzenie}
+\begin{proof}
+Wybierzmy $y_0\in C$. Zbiór $[x,y_0] \cap C$ jest
+niepusty i zwarty, bo $[x,y_0]$ jest izometrycznym
+obrazem zwartego przedziału, a $C$ jest domknięty w $X$.
+Wybierzmy jego punkt $p$ o najmniejszej odległości od $x$.
+Jest on jedyny na odcinku $[x,y_0]$, ponieważ odległość
+od $x$ jest na nim współrzędną długości.
+Dla dowolnego $y\in C$ niech $q$ będzie punktem rozgałęzienia
+trójkąta $x,y_0,y$. Wówczas $q\in[x,y_0] \cap [y_0,y]$,
+a z wypukłości $[y_0,y]\subseteq C$ mamy $q\in C$.
+Z wyboru $p$ odległość $d(x,p)$ jest nie większa od
+$d(x,q)$, więc $p\in[x,q]\subseteq[x,y]$.
+To daje $d(x,y)=d(x,p)+d(p,y)$ dla każdego $y\in C$.
+W szczególności $p$ osiąga globalne infimum
+odległości od $C$, a równość $d(x,y)=d(x,p)$
+jest możliwa tylko dla $y=p$. To dowodzi istnienia,
+jednoznaczności i własności przejścia przez rzut.
+
+Dla dowolnych $x,x'\in X$ oznaczmy $p=\pi_C(x)$,
+$p'=\pi_C(x')$. Gdy $p=p'$, nierówność jest natychmiastowa.
+Jeśli są różne, każdy wewnętrzny punkt $q$ odcinka
+$[p,p']$ należy do $C$ i nie może należeć do
+$[x,p]$ (byłby bliższy $x$) ani do $[x',p']$.
+W relacji rozdzielenia z dowodu twierdzenia
+\ref{thm:gw-real-tree-four-point} dla $X\setminus\{q\}$
+punkty $x,p$ należą do tej samej klasy,
+a $x',p'$ do innej klasy. Stąd $q\in[x,x']$.
+Ponieważ $[x,x']$ jest domknięty, cały $[p,p']$
+z końcami jest jego podzbiorem. Zatem
+$d(p,p')\leq d(x,x')$.
+\end{proof}
+
+W tym twierdzeniu nie potrzebowaliśmy zupełności
+całego drzewa ani podzbioru $C$: wystarcza domkniętość
+i wypukłość geodezyjna $C$. Domkniętości nie można
+pominąć, np. dla $X=[0,1]$, $C=(0,1]$ i $x=0$
+infimum odległości wynosi zero i nie jest osiągane.
+
+\section{Działania izometryczne na drzewach}
+\label{sec:gw-real-tree-actions}
+
+\begin{twierdzenie}[Punkt stały działania o ograniczonej orbicie]
+\label{thm:gw-real-tree-fixed}
+Niech grupa $\Gamma$ działa przez izometrie na zupełnym
+$\mathbb R$-drzewie $X$.
+Jeżeli istnieje punkt $x_0$ o ograniczonej orbicie
+$A=\Gamma x_0$, to istnieje punkt $m\in X$
+ustalany przez wszystkie elementy $\Gamma$.
+\end{twierdzenie}
+\begin{proof}
+Dla $x\in X$ połóżmy $R_A(x)=\sup_{a\in A}d(x,a)$.
+Orbita jest niepusta i ograniczona, więc $R_A(x)<\infty$
+dla każdego $x$; z nierówności trójkąta funkcja $R_A$
+jest $1$-lipschitzowska.
+Dla dowolnych $x,y,z\in X$, jeśli $b$ jest środkiem
+odcinka $[x,y]$, rozkład trójnogowy daje identyczność
+\[
+d(b,z)=\max\{d(x,z),d(y,z)\}-\tfrac12 d(x,y).
+\]
+Istotnie, niech $q$ będzie punktem rozgałęzienia,
+$t=d(x,q)$, $L=d(x,y)$, $h=d(q,z)$.
+Wtedy lewa strona wynosi $h+|t-L/2|$, a prawa
+$h+\max\{t,L-t\}-L/2$, co jest tym samym.
+Stąd
+$R_A(b)\leq\max\{R_A(x),R_A(y)\}-d(x,y)/2$.
+
+Niech $r=\inf_{x\in X}R_A(x)\geq0$ i wybierzmy
+ciąg $x_i$ taki, że $R_A(x_i)\to r$.
+Stosując nierówność dla środków, otrzymujemy
+\[
+d(x_i,x_j)\leq2(\max\{R_A(x_i),R_A(x_j)\}-r).
+\]
+Zatem $(x_i)$ jest Cauchy'ego i ma granicę $m$.
+Ciągłość $R_A$ daje $R_A(m)=r$. Jeżeli w dwóch różnych
+punktach $m,m'$ funkcja osiągałaby to minimum,
+nierówność dla środka dawałaby wartość mniejszą
+od $r$, co jest niemożliwe.
+Punkt $m$ jest więc jedynym środkiem najmniejszej
+kuli zawierającej orbitę $A$.
+Dla $g\in\Gamma$ mamy $gA=A$ i $g$ jest izometrią,
+stąd $R_A(gm)=R_A(m)=r$. Jednoznaczność
+minimalizatora daje $gm=m$.
+\end{proof}
+
+\begin{przyklad}[Odbicie i przesunięcie prostej]
+Prosta $\mathbb R$ z metryką standardową jest zupełnym
+$\mathbb R$-drzewem.
+Odbicie $x\mapsto -x$ działa jako automorfizm izometryczny
+rzędu 2, wszystkie jego orbity są ograniczone,
+a wspólnym punktem stałym jest 0.
+Grupa generowana przez przesunięcie $x\mapsto x+1$
+nie ma ograniczonych orbit ani punktu stałego.
+\end{przyklad}
+
+\begin{definicja}[Oś izometrii i długość translacji]
+Dla izometrii $g\colon X\to X$ definiujemy
+$\tau(g)=\inf_{x\in X}d(x,gx)$.
+Geodezyjną izometryczną kopię prostej $L\subseteq X$
+nazywamy osią $g$, jeśli $g(L)=L$ i w parametryzacji
+izometrycznej $L\cong\mathbb R$ ograniczenie $g|_L$
+jest przesunięciem o niezerową stałą.
+\end{definicja}
+
+\begin{twierdzenie}[Automorfizmy drzew jednostkowych bez inwersji]
+\label{thm:gw-tree-axis}
+Niech $T$ będzie spójnym lokalnie skończonym drzewem
+kombinatorycznym z jednostkowymi długościami krawędzi,
+a $g$ jego automorfizmem przenoszącym wierzchołki
+na wierzchołki i działającym liniowo na każdej krawędzi.
+Załóżmy brak inwersji krawędzi: żadna krawędź nie
+jest odwzorowana na siebie przy zamianie końców.
+Wówczas $g$ albo ustala pewien wierzchołek, albo
+ma oś, na której działa przez translację
+o długości całkowitej $\tau(g)>0$.
+W drugim przypadku, dla każdego punktu $x\in|T|$,
+\[
+d(x,gx)=\tau(g)+2d(x,L),
+\]
+gdzie $L$ jest osią $g$.
+\end{twierdzenie}
+\begin{proof}
+Jeżeli nie ma ustalonego wierzchołka, najmniejsza
+wartość $d(v,gv)$ po wierzchołkach jest dodatnią
+liczbą całkowitą $k$, osiąganą w pewnym wierzchołku $v$:
+zbiór wartości jest niepustym podzbiorem dodatnich
+liczb całkowitych. Rozważmy prostą ścieżkę
+$P=[v,gv]$ o długości $k$.
+Jeżeli na połączeniu $P$ i $gP$ wystąpi bezpośredni
+powrót, to obraz $gu$ pierwszego sąsiada $u$
+na $P$ będzie poprzednikiem $gv$ na $P$.
+Dla $k\geq2$ oznacza to $d(u,gu)=k-2$,
+co przeczy minimalności $k$.
+Dla $k=1$ byłoby $u=gv$ oraz $gu=v$,
+czyli inwersja krawędzi, wykluczona przez założenie.
+Zatem nie ma natychmiastowego powrotu.
+
+Stosując potęgi $g$ (również ujemne), widzimy,
+że żadna z par kolejnych odcinków
+$[g^jv,g^{j+1}v]$, $j\in\mathbb Z$,
+nie tworzy natychmiastowego powrotu.
+W drzewie każdy zredukowany spacer
+bez takiego powrotu jest prostą ścieżką:
+w przeciwnym razie fragment między pierwszym
+powtórzonym wierzchołkiem zawierałby cykl
+(albo bezpośredni powrót).
+Dwustronne złożenie tych odcinków jest więc
+izometryczną kopią prostej $L$, na której $g$ działa
+przesunięciem o $k$.
+
+Graf metryczny drzewa jest zupełny z twierdzenia
+\ref{thm:gw-metric-completeness}. Oś $L$ jest domknięta
+(jest izometryczna z zupełną prostą) i geodezyjnie
+wypukła. Dla $x\in|T|$ weźmy rzut $p=\pi_L(x)$
+z twierdzenia \ref{thm:gw-real-tree-projection}.
+Ponieważ $gL=L$ i $g$ jest izometrią,
+$gp=\pi_L(gx)$.
+Mamy $p\ne gp$, a geodezyjne $[x,p]$ i $[gx,gp]$
+nie przecinają osi poza swoimi końcami.
+Nie mogą też przecinać się wzajemnie poza osią:
+w przeciwnym razie powstałby łuk od $p$ do $gp$
+inny niż odcinek osi, co jest niemożliwe w $\mathbb R$-drzewie.
+Ich suma z $[p,gp]$ jest zatem (z pominięciem
+ewentualnego zerowego ramienia) jedynym łukiem
+od $x$ do $gx$.
+Daje to
+$d(x,gx)=d(x,p)+d(p,gp)+d(gp,gx)=2d(x,L)+k$.
+Stąd $\tau(g)=k$ i jest osiągana na osi.
+\end{proof}
+
+\begin{uwaga}[Inwersje i działania pokładowe]
+Dla automorfizmu odwracającego krawędź jej środek jest
+punktem stałym metrycznym, choć żaden koniec nie musi
+być stały. Podział wszystkich krawędzi w środkach
+eliminuje inwersje w działaniu grupy automorfizmów
+(przy zachowaniu metryki długości).
+Przekształcenia pokładowe nakrycia grafowego, z
+parametryzacjami podniesionymi z bazy, są izometriami;
+każda odcinkowa droga i jej obraz mają tę samą
+długość, a odwzorowanie odwrotne daje przeciwną
+nierówność odległości. W przypadku drzewa będącego
+nakryciem uniwersalnym nietrywialne przekształcenie
+pokładowe nie ustala żadnego punktu (jednoznaczność
+podnoszenia dróg z ustalonego punktu).
+Nie może też odwracać krawędzi, bo ustalałoby jej
+środek. Twierdzenie \ref{thm:gw-tree-axis} opisuje
+jego działanie translacyjne.
+\end{uwaga}

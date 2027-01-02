@@ -1,0 +1,4 @@
+# GMET20 — odbiór techniczny
+
+Dokładne źródło produkcyjne 743cfaef7cdb2b724ce0b49a7d6a5099bc9359f6, blob 9353939f50c60644b24cb7cb82ea24b94e9283a9. Metric geometry 52031313496, canonical 52031313595, notation 52031313383, router1/3 52031313570, full app 52032357111 SUCCESS. Pełny app na późniejszym dokładnym źródle 78383b96a3a215be6726b1ef738fbe9bcbe782e0, blob rozdziału identyczny. Artefakt GMET-PDF 17943862958, ZIP SHA256 feddf949161d8963e5aa177a8bc9e6edbc66221f409e7418237ad2ae319a2797 zgodny z metadanymi. PDF SHA256 e44c0122f4da671601ef301ce7114c8b97fdd69b20649def3cc6bcf905d9c484, 123 stron, 380 linków wszystkie poprawne, 100 zakładek; strony fizyczne 119–123 wyrenderowane i obejrzane, log czysty. Bez częściowego PDF na polecenie użytkownika.
+Pierwotna kolejka aplikacji 52031313458 anulowana; nie jest to błąd testu. Późniejsze pełne CI 52032357111 SUCCESS obejmuje identyczny blob rozdziału i niezmieniony dedykowany test (git diff pusty).

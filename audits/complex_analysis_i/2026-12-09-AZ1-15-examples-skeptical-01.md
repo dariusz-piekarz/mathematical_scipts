@@ -1,0 +1,15 @@
+# AZ1-15 — sceptyczny odbiór przykładów 1+1
+
+AGENTS.md i dokumenty proceduralne sprawdzone przy wznowieniu, jak w raporcie stabilization-02 z tego samego dnia. Źródło 3069de24d94968db4b7f016c192c1badbea7f516, identyczne z pierwszym czystym odczytem. Porównanie sześciu bloków przykładów z blobem 5c044019f5c8e6e082d2ce3eae4dd53bbf3cafb0 wykazało identyczność tekstową; wszystkie siedem zewnętrznych zależności zgodne. Wykorzystano dowody rachunków z repair-01; nie ponawiano rachunków od podstaw ani nie przypisano im nowych testów symbolicznych.
+
+## Odbiór sceptyczny
+| Jednostka | R3 | S3 | Kontrola uzasadnień i przypadków wyjątkowych |
+|---|---|---|---|
+| az1:ex:meromorphic-quotient-cancellation, 361–386 | PASS | PASS | F jest przedłużeniem na U, nie wyrażeniem 0/0. Odsyłacz AZ1-14 ustala wartość 1/2 i holomorficzność, a licznik ma dokładnie krotność 2. W drugim ilorazie czynnik F jest niezerowy w 0, więc biegun prosty, nie biegun rzędu 3. |
+| az1:ex:meromorphic-order-arithmetic, 716–747 | PASS | PASS | F,G,H jednoznacznie wyznaczone przez przedłużenie z koła nakłutego. Dla ilorazu F/G mianownik −1+z³ nie może znikać na |z|<1. Rozpisane są sumy, iloczyn i iloraz, wartości w zerze, przypadek różnych rzędów i suma identycznie zerowa. Równe rzędy składników nie wymuszają zachowania rzędu sumy. |
+| az1:ex:meromorphic-derivative-orders, 749–772 | PASS | PASS | Dwie funkcje holomorficzne na U i trzecia z biegunem; pochodne określone na właściwych dziedzinach. Wniosek o rzędzie z niezerowych czynników w 0. Przykład z rzędem 0 nie narusza twierdzenia, które wymaga k≠0; funkcja stała ma pochodną identycznie zerową. |
+| az1:ex:infinity-singularity-types, 995–1022 | PASS | PASS | E_1 jest dziedziną wszystkich trzech funkcji, po inwersji 0<|w|<1. Pierwszy i drugi typ wynikają z podanych reprezentacji; trzeci ma niezerowe współczynniki ujemne z AZ1-13. Dwa ciągi ±n zmierzają do ∞ w sferze, ich obrazy mają różne granice, więc wykluczają istnienie granicy sferycznej. |
+| az1:ex:meromorphic-unbounded-poles, 1024–1050 | PASS | PASS | AZ1-03 podaje pełny zbiór zer cosinusa, pochodną −sin i wzory trygonometryczne (w tym zgodność na osi rzeczywistej). W punktach c_k licznik jest niezerowy, mianownik ma zero proste. Wystarcza ciąg k→+∞, nie trzeba analizować oddzielnie k→−∞. Brak holomorficznej skończonej reprezentacji na zewnętrzu i brak meromorficznego przedłużenia; nie nazwano tego osobliwością istotną w sensie przyjętej definicji. |
+| az1:ex:rational-order-balance, 1331–1361 | PASS | PASS | Rozpisanie ilorazu z wyłączeniem wspólnych zer, następnie przedłużenie meromorficzne na sferę. Różnice krotności i stopni pochodzą z jednego twierdzenia, dodatkowo jawna reprezentacja w zmiennej w. Pozostałe punkty są regularne i niezerowe, suma po skończonym nośniku rzędów. |
+
+Wynik: 6/6 przykładów, lokalny odbiór 1+1 zakończony. Wszystkie pozostają bez zmian. Nie jest to formalne E3, ponieważ brak aktywacji i odbioru technicznego (kompilacja/PDF), wykonawczego resolvera oraz pełnej kontroli archiwów. Bez zmian ITER6 i rejestrów.

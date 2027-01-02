@@ -1,0 +1,46 @@
+name: Shared PDF scope (no PDF)
+on:
+  workflow_call:
+    inputs:
+      workflow:
+        required: true
+        type: string
+    outputs:
+      required:
+        value: ${{ jobs.scope.outputs.required }}
+      books:
+        value: ${{ jobs.scope.outputs.books }}
+      reader_required:
+        value: ${{ jobs.scope.outputs.reader_required }}
+permissions:
+  contents: read
+jobs:
+  scope:
+    # AM I/II already skip validation for this long-lived draft PR. Scoped
+    # push checks still run; review-ready PRs and all other callers are unchanged.
+    if: ${{ !((inputs.workflow == 'mathematical_analysis_i' || inputs.workflow == 'mathematical_analysis_ii') && github.event_name == 'pull_request' && github.event.pull_request.draft && github.event.pull_request.head.repo.full_name == github.repository && github.head_ref == 'biblioteka-matematyczna-iteracja-6') }}
+    runs-on: ubuntu-latest
+    outputs:
+      required: ${{ steps.route.outputs.required }}
+      books: ${{ steps.route.outputs.books }}
+      reader_required: ${{ steps.route.outputs.reader_required }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - id: route
+        env:
+          WORKFLOW: ${{ inputs.workflow }}
+          EVENT_BASE: ${{ github.event.pull_request.base.sha }}
+          BASE_REF: ${{ github.event.pull_request.base.ref }}
+          PR_HEAD: ${{ github.event.pull_request.head.sha }}
+          CI_BEFORE: ${{ github.event.before }}
+        run: python3 tools/ci_pdf_scope.py --workflow "$WORKFLOW" --report pdf-scope.json --route-report route-scope.json --output "$GITHUB_OUTPUT"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: pdf-scope-${{ inputs.workflow }}
+          path: |
+            pdf-scope.json
+            route-scope.json
+          if-no-files-found: warn

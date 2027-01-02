@@ -1,0 +1,998 @@
+% RGA-09 — materiał roboczy, nieaktywny katalogowo.
+\chapter{Funkcje i rozmaitości Nasha}
+\label{rga:ch:nash}
+
+\noindent\textbf{Cel.}
+Funkcja Nasha łączy analityczność rzeczywistą
+z warunkiem algebraicznym. Zbadamy równoważne
+opisy tego pojęcia, działania na funkcjach
+i odwzorowaniach Nasha oraz lokalne i globalne
+modele rozmaitości. Na koniec zastosujemy
+otoczenie tubularne i aproksymację wielomianową
+do aproksymacji odwzorowań o wartościach
+w zwartej rozmaitości Nasha.
+
+\section{Funkcje algebraiczne a funkcje Nasha}
+\label{rga:sec:nash-functions}
+
+\begin{definicja}[Funkcja Nasha]
+\label{rga:def:nash-function}
+Niech $U\subseteq\R^n$, $n\in\N_0$,
+będzie otwartym zbiorem semialgebraicznym.
+Funkcję $f:U\to\R$ nazywamy funkcją Nasha,
+jeżeli jest rzeczywiście analityczna
+i semialgebraiczna, czyli jej wykres
+w $\R^{n+1}$ jest semialgebraiczny.
+Odwzorowanie $f:U\to\R^m$ jest
+odwzorowaniem Nasha, gdy wszystkie jego
+funkcje współrzędnych są funkcjami Nasha.
+\end{definicja}
+
+Warunek semialgebraiczności odwzorowania
+jest równoważny semialgebraiczności wszystkich
+jego składowych: wykres składowej jest rzutem
+wykresu odwzorowania, a pełny wykres
+jest przecięciem przeciwobrazów wykresów
+składowych przez odpowiednie rzuty.
+
+\begin{lemat}[Ciągły wybór algebraicznego pierwiastka]
+\label{rga:lem:continuous-algebraic-semialgebraic}
+Niech $U\subseteq\R^n$ będzie niepustym
+otwartym zbiorem semialgebraicznym i
+$f:U\to\R$ funkcją ciągłą. Załóżmy, że
+istnieje niezerowy wielomian
+$P\in\R[x_1,\ldots,x_n,T]$ taki, że
+$P(x,f(x))=0$ dla wszystkich $x\in U$.
+Wtedy $f$ jest semialgebraiczna.
+\end{lemat}
+\begin{proof}
+Dla $n=0$ wykres jest punktem.
+Niech $n\geq1$. Zapiszmy
+$P(x,T)=\sum_{j=0}^d p_j(x)T^j$
+z niezerowym wielomianem $p_d$.
+Zbiór
+$V=\{x\in U:p_d(x)\ne0\}$
+jest otwarty i semialgebraiczny, a także
+gęsty w $U$: niezerowy wielomian
+nie może znikać na żadnym otwartym zbiorze.
+Gdyby $d=0$, równanie $P(x,f(x))=0$
+przeczyłoby niezerowości $p_0$ na $V$;
+zatem $d\geq1$.
+
+Wykorzystując rozkład na komórki z
+\atlasref{RGA-08::rga:thm:semialgebraic-cylindrical-decomposition}{RGA-08},
+dzielimy $V$ na skończenie wiele komórek
+$C$ zgodnych z profilami rzeczywistych
+pierwiastków $P(x,T)$, jak w dowodzie
+tego twierdzenia. Na każdej komórce
+liczba różnych rzeczywistych pierwiastków
+i suma ich krotności są stałe, a stopień
+wynosi $d$. Z
+\atlasref{RGA-08::rga:lem:semialgebraic-real-roots}{RGA-08}
+otrzymujemy uporządkowane ciągłe
+semialgebraiczne funkcje
+$r_1<\cdots<r_s$ na $C$.
+Ponieważ $P(x,f(x))=0$, mamy $s\geq1$,
+a w każdym punkcie $x\in C$ wartość
+$f(x)$ równa jest pewnemu $r_j(x)$.
+Przy dowolnym $a\in C$ wartości
+$r_j(a)$ są parami różne. Z ciągłości
+wszystkich $r_j$ i $f$ wynika, że
+w pewnym względnym otoczeniu $a$
+indeks wybranej gałęzi nie zmienia się.
+Jako funkcja do skończonego dyskretnego
+zbioru indeksów jest więc lokalnie stały.
+Komórka $C$ jest spójna, zatem na całej
+$C$ funkcja $f$ zgadza się z jednym $r_j$.
+Wykres $f|_V$ jest skończoną sumą takich
+wykresów i jest semialgebraiczny.
+
+Niech $G=\Gamma_{f|_V}$. Zachodzi
+\[
+ \Gamma_f=\overline G\cap(U\times\R).
+\]
+Istotnie, gęstość $V$ w $U$ i ciągłość
+$f$ pokazują, że każdy $(x,f(x))$
+jest granicą punktów z $G$.
+Odwrotnie, jeśli $(x,t)\in\overline G$
+i $x\in U$, to istnieje ciąg $x_l\in V$
+z $x_l\to x$ i $f(x_l)\to t$;
+ciągłość daje $t=f(x)$.
+Domknięcia i przecięcia zachowują
+semialgebraiczność (RGA-08), więc
+$\Gamma_f$ jest semialgebraiczny.
+\end{proof}
+
+\begin{twierdzenie}[Równoważne opisy funkcji Nasha]
+\label{rga:thm:nash-equivalence}
+Niech $U\subseteq\R^n$ będzie niepustym
+otwartym zbiorem semialgebraicznym,
+a $f:U\to\R$ funkcją analityczną.
+Następujące warunki są równoważne:
+\begin{enumerate}
+ \item $f$ jest funkcją Nasha;
+ \item istnieje niezerowy wielomian
+ $P\in\R[x_1,\ldots,x_n,T]$ taki,
+ że $P(x,f(x))=0$ na $U$;
+ \item dla każdego $a\in U$ istnieją
+ otwarte otoczenie $V\subseteq U$ punktu $a$
+ i niezerowy wielomian $P_a(x,T)$
+ takie, że $P_a(x,f(x))=0$ na $V$;
+ \item każdy punkt $U$ ma otwarte
+ semialgebraiczne otoczenie w $U$, na
+ którym ograniczenie $f$ jest funkcją Nasha.
+\end{enumerate}
+\end{twierdzenie}
+\begin{proof}
+Dla $n=0$ wszystkie warunki zachodzą:
+funkcja jest stała $f(0)$,
+a wielomian $T-f(0)$ jest niezerowy.
+Niech $n\geq1$.
+
+Jeśli $f$ jest funkcją Nasha, jej wykres
+jest semialgebraiczny i ma puste wnętrze
+w $\R^{n+1}$: w każdym otoczeniu punktu
+wykresu można zmienić wyłącznie
+ostatnią współrzędną na inną wartość.
+Każdy semialgebraiczny zbiór o pustym
+wnętrzu zawiera się w zbiorze zer pewnego
+niezerowego wielomianu, jak wykazano
+w dowodzie
+\atlasref{RGA-08::rga:thm:semialgebraic-dim-frontier}{RGA-08}.
+Stąd istnieje $P$ z warunku 2.
+Warunek 2 implikuje 1 przez
+Lemat~\ref{rga:lem:continuous-algebraic-semialgebraic}.
+Warunek 2 natychmiast daje 3, a z 1
+wynika 4 przez ograniczenie do odpowiedniej
+małej otwartej kuli (semialgebraicznej).
+Z 4 wynika 3 przez argument o wykresie
+w zastosowaniu lokalnym.
+
+Zostało przejście z 3 do 2.
+Zbiór $U$ ma skończenie wiele składowych
+spójnych przez
+\atlasref{RGA-08::rga:thm:semialgebraic-components}{RGA-08}.
+Są one otwarte w $U$, a zatem również
+w $\R^n$. Niech będą to $U_1,\ldots,U_l$.
+W każdej wybieramy punkt $a_i\in U_i$,
+i odpowiadający mu niezerowy wielomian $P_{a_i}$.
+Funkcja $x\mapsto P_{a_i}(x,f(x))$
+jest analityczna na spójnym $U_i$,
+a warunek 3 mówi, że znika w otoczeniu
+$a_i$. Z twierdzenia o identyczności
+(\atlasref{RGA-01::rga:thm:analytic-map-identity}{RGA-01})
+znika na całym $U_i$.
+Iloczyn $P=\prod_{i=1}^l P_{a_i}$ jest
+niezerowym wielomianem (pierścień
+wielomianów jest dziedziną całkowitości)
+i znika na wykresie $f$ w każdej składowej.
+Daje to warunek 2.
+\end{proof}
+
+Szczególne znaczenie ma założenie o otwartości
+dziedziny: dzięki niemu niezerowy współczynnik
+wielomianu nie znika na całym otwartym
+fragmencie dziedziny. Dla dowolnego zbioru
+semialgebraicznego o mniejszym wymiarze
+warunek istnienia jednego wielomianu
+w zmiennych otaczających może być pusty
+informacyjnie. Na przykład na prostej
+$\{(x,y):y=0\}$ każda funkcja, nawet
+nieciągła, spełnia równanie $P(x,y,T)=y=0$.
+
+\begin{przyklad}[Analityczne pierwiastki i nieanalityczne funkcje]
+\label{rga:ex:nash-basic}
+Funkcja $f(x)=\sqrt{1+x^2}$ dla $x\in\R$
+jest analityczna (dodatni pierwiastek otrzymujemy
+lokalnie przez analityczne twierdzenie
+o funkcji uwikłanej) i spełnia
+$f(x)^2-1-x^2=0$. Jest funkcją Nasha.
+Funkcja $g(x)=\sqrt{x}$ na $(0,\infty)$
+jest również funkcją Nasha, lecz jej
+ciągłe przedłużenie do $0$ nie jest
+analitycznym kiełkiem w $0$.
+Funkcja $h(x)=|x|$ jest semialgebraiczna
+na $\R$, gdyż jej wykres ma równania
+$t\geq0$, $t^2=x^2$, ale nie jest
+analityczna w $0$.
+W szczególności nie wystarcza sam fakt
+spełniania równania wielomianowego
+albo semialgebraiczność.
+\end{przyklad}
+
+\begin{przyklad}[Funkcja wykładnicza nie jest funkcją Nasha]
+\label{rga:ex:exp-not-nash}
+Funkcja $x\mapsto e^x$ nie jest funkcją Nasha
+na żadnym niepustym otwartym przedziale $I$.
+Gdyby była, istniałby niezerowy wielomian
+$P(x,T)=\sum_{j=0}^d p_j(x)T^j$ z
+$p_d\ne0$ taki, że $\sum_{j=0}^d p_j(x)e^{jx}=0$
+na $I$. Lewa strona jest analityczna
+na całej spójnej prostej, zatem przez
+twierdzenie o identyczności znika na $\R$.
+Po podzieleniu przez $e^{dx}$ mamy
+\[
+ p_d(x)=-\sum_{j=0}^{d-1}p_j(x)e^{-(d-j)x}.
+\]
+Prawa strona dąży do zera przy
+$x\to+\infty$, bo wykładniczy zanik
+dominuje każdą potęgę $x$.
+Jeżeli $d=0$, prawa strona jest po prostu
+zerem. Niezerowy wielomian rzeczywisty
+nie może dążyć do zera przy $x\to+\infty$,
+więc w obu przypadkach otrzymujemy
+sprzeczność.
+\end{przyklad}
+
+\section{Rachunek odwzorowań Nasha}
+\label{rga:sec:nash-calculus}
+
+\begin{stwierdzenie}[Operacje analityczne i algebraiczne]
+\label{rga:prop:nash-calculus}
+Funkcje Nasha na otwartym semialgebraicznym
+$U\subseteq\R^n$ tworzą podalgebrę
+pierścienia funkcji analitycznych,
+zawierającą ograniczenia wielomianów.
+Są zamknięte na branie odwrotności
+funkcji nieznikających i pochodnych
+cząstkowych dowolnego rzędu.
+Złożenie odwzorowań Nasha jest
+odwzorowaniem Nasha.
+\end{stwierdzenie}
+\begin{proof}
+Dodawanie, mnożenie, branie odwrotności
+na zbiorze, na którym funkcja nie znika,
+i składanie zachowują analityczność.
+Zachowują semialgebraiczność wykresów,
+jak wykazano w RGA-08, więc pierwsze
+tezy wynikają z definicji.
+
+Niech $f:U\to\R$ będzie funkcją Nasha,
+$1\leq j\leq n$ i $e_j$ standardowym
+wektorem w $\R^n$.
+Wobec analityczności funkcja
+$\partial_jf$ jest analityczna.
+Jej wykres opisuje warunek
+\[
+ \begin{split}
+ x\in U,\quad &
+ \forall\varepsilon>0\ \exists\delta>0\ 
+ \forall h\in\R:\\
+ &\bigl(0<|h|<\delta\ \land\ x+he_j\in U\bigr)
+ \Longrightarrow 
+ |f(x+he_j)-f(x)-ht|<\varepsilon|h|.
+ \end{split}
+\]
+W tej formule $(x,t)\in\R^{n+1}$ są
+zmiennymi wolnymi. Wartości funkcji $f$
+można zastąpić kwantyfikowanymi
+zmiennymi z warunkiem przynależności
+do jej wykresu; nierówności z modułami
+są semialgebraiczne. Formuła jest więc
+semialgebraiczna przez Tarskiego--Seidenberga.
+Ponieważ $U$ jest otwarty, każdy $x\in U$
+ma dostatecznie małe przesunięcia $x+he_j$
+w $U$ i formuła rzeczywiście opisuje
+granicę ilorazu różnicowego.
+Daje to semialgebraiczność $\partial_j f$,
+a indukcja dowodzi tezy dla wyższych
+pochodnych.
+\end{proof}
+
+\begin{twierdzenie}[Twierdzenie o funkcji uwikłanej w kategorii Nasha]
+\label{rga:thm:nash-implicit}
+Niech $W\subseteq\R^{n+m}$ będzie
+otwartym zbiorem semialgebraicznym,
+$n,m\geq1$ i $F:W\to\R^m$ odwzorowaniem Nasha.
+Niech $(a,b)\in W$, $F(a,b)=0$ oraz
+$D_yF(a,b):\R^m\to\R^m$ będzie izomorfizmem.
+Wtedy istnieją otwarte semialgebraiczne
+otoczenia $U$ punktu $a$ i $V$ punktu $b$,
+$U\times V\subseteq W$, oraz odwzorowanie
+Nasha $g:U\to V$ takie, że
+\[
+ \{(x,y)\in U\times V:F(x,y)=0\}=\Gamma_g.
+\]
+\end{twierdzenie}
+\begin{proof}
+Analityczne twierdzenie o funkcji uwikłanej
+(\atlasref{AM2-24::ma2:thm:analytic-implicit}{AM2-24})
+zapewnia lokalny analityczny wykres
+$g_0:U_0\to V_0$ w pewnych otwartych
+otoczeniach. Wybieramy małą otwartą kulę
+$V$ wokół $b$ zawartą w $V_0$,
+a następnie, przez ciągłość $g_0$,
+otwartą kulę $U$ wokół $a$ zawartą
+w $U_0$ taką, że $g_0(U)\subseteq V$.
+W obu przypadkach kule są semialgebraiczne.
+Zbiór zer $F$ w $W$ jest semialgebraiczny
+jako przeciwobraz punktu przez
+odwzorowanie semialgebraiczne.
+Jego przecięcie z $U\times V$ jest
+dokładnie wykresem $g=g_0|_U$,
+zatem $g$ jest analityczne i ma
+semialgebraiczny wykres.
+\end{proof}
+
+\begin{wniosek}[Lokalne odwzorowanie odwrotne Nasha]
+\label{rga:cor:nash-inverse}
+Jeżeli $f:U\to\R^n$ jest odwzorowaniem
+Nasha na otwartym semialgebraicznym
+$U\subseteq\R^n$ i $Df(a)$ jest izomorfizmem
+dla $a\in U$, to istnieją otwarte
+semialgebraiczne otoczenia $U_0$ punktu $a$
+i $V_0$ punktu $f(a)$ takie, że
+$f:U_0\to V_0$ jest dyfeomorfizmem Nasha,
+czyli analitycznym dyfeomorfizmem
+z odwzorowaniem odwrotnym Nasha.
+\end{wniosek}
+\begin{proof}
+Analityczne twierdzenie o funkcji odwrotnej
+(\atlasref{AM2-24::ma2:thm:analytic-inverse}{AM2-24})
+daje lokalny analityczny dyfeomorfizm
+na otwartych otoczeniach. W jego
+dziedzinie wybieramy małą otwartą
+kulę $U_0$ wokół $a$, a zbiór
+$V_0=f(U_0)$ jest otwarty i semialgebraiczny
+jako obraz semialgebraicznego zbioru.
+Odwrotność jest analityczna, a jej
+wykres otrzymujemy przez zamianę bloków
+współrzędnych wykresu ograniczenia $f$,
+więc jest semialgebraiczna.
+\end{proof}
+
+\section{Rozmaitości Nasha i ich wiązki normalne}
+\label{rga:sec:nash-manifolds}
+
+\begin{definicja}[Euklidesowa rozmaitość Nasha]
+\label{rga:def:embedded-nash-manifold}
+Rozmaitością Nasha w $\R^n$ nazywamy
+semialgebraiczną rzeczywiście analityczną
+podrozmaitość bez brzegu $M\subseteq\R^n$
+ustalonego wymiaru $d$. Odwzorowanie
+$f:M\to N$ dwóch takich rozmaitości
+nazywamy odwzorowaniem Nasha, jeżeli jest
+analityczne w sensie rozmaitości i jego
+wykres jest semialgebraiczny w odpowiednim
+iloczynie przestrzeni otaczających.
+\end{definicja}
+
+Nie narzucamy domkniętości $M$ w przestrzeni
+otaczającej. Produkt dwóch rozmaitości Nasha
+jest rozmaitością Nasha, ponieważ
+semialgebraiczność zachowują iloczyny,
+a struktura analityczna rozmaitości
+iloczynowej pochodzi z iloczynów map.
+Jeżeli $M$ jest zbiorem otwartym w $\R^n$,
+otrzymujemy dokładnie poprzednie definicje.
+Złożenia i analityczne odwzorowania
+odwrotne bijekcji zachowują semialgebraiczność
+z RGA-08, więc również własność Nasha.
+
+\begin{stwierdzenie}[Lokalne mapy Nasha]
+\label{rga:prop:nash-local-charts}
+Jeżeli $M\subseteq\R^n$ jest rozmaitością
+Nasha wymiaru $d$, to każdy punkt $p\in M$
+ma względnie otwarte semialgebraiczne
+otoczenie $W$ w $M$, na którym pewien
+rzut na $d$ współrzędnych jest analitycznym
+dyfeomorfizmem na otwarty semialgebraiczny
+zbiór $V\subseteq\R^d$. Obie strony
+dyfeomorfizmu mają semialgebraiczne wykresy.
+Przejścia między takimi mapami są
+dyfeomorfizmami Nasha na otwartych
+semialgebraicznych zbiorach.
+\end{stwierdzenie}
+\begin{proof}
+Dla $d=0$ wybieramy otoczenie punktu
+w $M$ składające się z jednego punktu;
+dla $d=n$ wystarczą zwykłe współrzędne
+na małej otwartej kuli. W obu przypadkach
+mapy i ich odwrotności mają semialgebraiczne
+wykresy (punkt albo ograniczenie identyczności).
+Niech $0<d<n$. Wybieramy $d$ współrzędnych,
+dla których ograniczenie rzutu $\pi$
+do przestrzeni stycznej $T_pM$ jest
+izomorfizmem: macierz dowolnej bazy
+tej przestrzeni ma niezerowy minor
+stopnia $d$. Analityczne twierdzenie
+o funkcji odwrotnej w mapach daje
+otoczenie $p$ w $M$ na którym $\pi$
+jest analitycznym dyfeomorfizmem.
+Można wybrać na nim mniejsze względnie
+otwarte otoczenie $W=M\cap B(p,r)$
+dla małego $r>0$, zawarte w pierwotnym
+otoczeniu. Zbiór $W$ jest semialgebraiczny,
+a jego obraz $V=\pi(W)$ jest otwarty
+z własności lokalnego dyfeomorfizmu
+i semialgebraiczny z twierdzenia o rzutach.
+Wykres $\pi|_W$ jest semialgebraiczny,
+bo rzut jest liniowy i $W$ semialgebraiczny;
+zamiana bloków daje semialgebraiczny
+wykres odwrotności.
+
+Dla dwóch takich map obszar ich przecięcia
+jest semialgebraiczny i względnie otwarty
+w rozmaitości. Jego obrazy przez obie
+mapy są otwartymi semialgebraicznymi
+zbiorami. Przejście jest złożeniem
+ograniczeń dyfeomorfizmów Nasha,
+a odwrotność jest analogicznym złożeniem.
+\end{proof}
+
+\begin{definicja}[Abstrakcyjna rozmaitość Nasha]
+\label{rga:def:abstract-nash-manifold}
+Abstrakcyjną rozmaitością Nasha nazywamy
+rzeczywiście analityczną rozmaitość
+$M$ ze skończonym atlasem map
+$\varphi_i:U_i\to V_i\subseteq\R^d$,
+których obrazy $V_i$ są otwartymi zbiorami
+semialgebraicznymi, obrazy przecięć
+$\varphi_i(U_i\cap U_j)$ są semialgebraiczne,
+a przejścia
+$\varphi_j\circ\varphi_i^{-1}$
+są dyfeomorfizmami Nasha.
+Atlasy uznajemy za równoważne, gdy ich
+połączenie ma te własności.
+\end{definicja}
+
+Jest to relacja równoważności. Zwrotność i
+symetria są bezpośrednie. Dla przechodniości
+niech atlasy $\mathcal U,\mathcal V,\mathcal W$
+mają własność zgodności dla par
+$(\mathcal U,\mathcal V)$ i
+$(\mathcal V,\mathcal W)$.
+Dla map $\varphi$ z $\mathcal U$ i $\psi$
+z $\mathcal W$ dzielimy przecięcie ich
+dziedzin przez skończenie wiele dziedzin
+map $\theta$ atlasu $\mathcal V$ (części
+mogą się pokrywać). Obrazy tych części
+w mapie $\varphi$ są semialgebraiczne:
+w obszarze przejścia do $\theta$ bierzemy
+przeciwobraz semialgebraicznego obszaru
+przejścia od $\theta$ do $\psi$.
+Ich skończona suma jest całym obrazem
+przecięcia. Przejście $\psi\circ\varphi^{-1}$
+na każdej części jest złożeniem
+$\psi\circ\theta^{-1}$ i
+$\theta\circ\varphi^{-1}$, więc jego wykres
+jest skończoną sumą semialgebraicznych
+wykresów. Analityczność jest już własnością
+przejść atlasu analitycznego.
+Tak samo sprawdzamy przejście odwrotne.
+To dowodzi zgodności $\mathcal U$ z $\mathcal W$.
+
+Dla abstrakcyjnych rozmaitości Nasha $M,N$
+odwzorowanie analityczne $f:M\to N$
+nazywamy odwzorowaniem Nasha, jeśli dla
+każdej pary map $\varphi_i:U_i\to V_i$ i
+$\psi_j:W_j\to Z_j$ wybranego skończonego
+atlasu obraz
+$\varphi_i(U_i\cap f^{-1}(W_j))$
+jest semialgebraiczny, a odwzorowanie
+$\psi_j\circ f\circ\varphi_i^{-1}$
+na tym otwartym zbiorze jest odwzorowaniem
+Nasha. Definicja nie zależy od wyboru
+zgodnych atlasów: dzielimy odpowiednie
+obszary przez skończenie wiele dawnych
+map obu rozmaitości, stosujemy
+semialgebraiczne przejścia i składanie
+oraz sumujemy skończenie wiele wykresów,
+jak w powyższym dowodzie zgodności.
+
+Z poprzedniego stwierdzenia każda zwarta
+euklidesowa rozmaitość Nasha ma taki atlas:
+lokalne mapy stanowią pokrycie otwarte,
+z którego zwartość wybiera skończone
+podpokrycie. Nie wywodzimy skończoności
+atlasu dla dowolnej niezwartej rozmaitości
+z samej lokalności map.
+W ogólności również lokalna analityczność
+i lokalna semialgebraiczność podzbioru
+przestrzeni otaczającej nie wystarczają
+do jego globalnej semialgebraiczności.
+Na przykład $\Z\subseteq\R$ jest lokalnie
+analityczną zerowymiarową podrozmaitością,
+lokalnie opisaną równaniami wielomianowymi,
+lecz nie jest semialgebraiczny: ma
+nieskończenie wiele składowych.
+
+\begin{przyklad}[Sfera i stereografia]
+\label{rga:ex:nash-sphere}
+Sfera
+$S^d=\{(x,t)\in\R^d\times\R:
+\|x\|_2^2+t^2=1\}$, $d\geq1$,
+jest zwartą rozmaitością Nasha.
+Równanie jest wielomianowe, a jego
+gradient $(2x,2t)$ nie znika na sferze,
+więc twierdzenie o funkcji uwikłanej
+daje analityczną podrozmaitość.
+Dla bieguna $N=(0,1)$ odwzorowanie
+\[
+ \sigma:S^d\setminus\{N\}\longrightarrow\R^d,
+ \qquad \sigma(x,t)=\frac{x}{1-t}
+\]
+ma odwrotność
+\[
+ \sigma^{-1}(u)=
+ \left(\frac{2u}{1+\|u\|_2^2},
+       \frac{\|u\|_2^2-1}{1+\|u\|_2^2}\right).
+\]
+Mianowniki nie znikają na odpowiednich
+dziedzinach. Podstawienie odwrotności
+do równania sfery daje wartość $1$
+dla sumy kwadratów, a oba złożenia
+są identycznościami z prostego przekształcenia
+ułamków. Są to więc dyfeomorfizmy Nasha.
+Mapa od przeciwległego bieguna dopełnia
+ten atlas do dwóch map.
+\end{przyklad}
+
+\begin{stwierdzenie}[Semialgebraiczność wiązek stycznej i normalnej]
+\label{rga:prop:nash-normal-bundle}
+Niech $M\subseteq\R^n$ będzie rozmaitością Nasha.
+Wiązki
+\[
+ TM=\{(p,v):p\in M,\ v\in T_pM\},
+ \qquad
+ NM=\{(p,v):p\in M,\ v\perp T_pM\}
+\]
+są rozmaitościami Nasha w $\R^{2n}$.
+Wiązka normalna ma wymiar $n$
+i jest analityczną wiązką wektorową
+rzędu $n-d$ nad $M$.
+\end{stwierdzenie}
+\begin{proof}
+W lokalnych współrzędnych wybranych przez
+rzut z poprzedniego stwierdzenia
+(kolejność współrzędnych możemy permutować)
+$M$ jest wykresem analitycznej funkcji
+$h:V\to\R^{n-d}$ na otwartym
+$V\subseteq\R^d$. Punkt $p$ ma współrzędne
+$(x,h(x))$, a jego przestrzeń styczna
+składa się z wektorów $(u,Dh(x)u)$
+dla $u\in\R^d$. Wektory normalne mają
+postać $(-Dh(x)^{\mathsf T}w,w)$
+dla $w\in\R^{n-d}$, ponieważ warunek
+ortogonalności do wszystkich $(u,Dh(x)u)$
+jest dokładnie równaniem na pierwszą
+składową $-Dh(x)^{\mathsf T}w$.
+Wzory te dają lokalne analityczne
+parametryzacje wiązek oraz analityczne
+odwrotności przez rzuty na parametry
+$(x,u)$ lub $(x,w)$. Stąd $TM,NM$
+są analitycznymi podrozmaitościami
+odpowiednio wymiarów $2d$ i $n$.
+Druga parametryzacja daje lokalną
+trywializację wiązki normalnej, liniową
+w zmiennej $w$.
+
+Aby uzyskać globalną semialgebraiczność
+bez zakładania skończonego atlasu,
+użyjemy charakterystyki przestrzeni
+stycznej przez granice siecznych.
+Dla $p\in M$ i $v\in\R^n$ zachodzi
+$v\in T_pM$ wtedy i tylko wtedy, gdy
+\[
+ \forall\varepsilon>0\ \exists q\in M,\ 
+ \exists t\in\R:\quad
+ 0<t<\varepsilon,\qquad
+ \|q-p-tv\|_2^2<\varepsilon^2t^2 .
+\]
+Jeżeli $v\in T_pM$, wybieramy lokalny
+parametr $x$ punktu $p$ i kierunek
+$u$ odpowiadający $v=(u,Dh(x)u)$.
+Krzywa $q(t)=(x+tu,h(x+tu))$ dla
+małych $t>0$ spełnia
+$(q(t)-p)/t\to v$, co daje formułę.
+Odwrotnie, stosując formułę dla
+$\varepsilon=1/l$ dla $l\in\N$, $l\geq1$,
+wybieramy $q_l,t_l$ z
+$t_l\to0$ i $(q_l-p)/t_l\to v$.
+W szczególności $q_l\to p$, więc
+dla dużych $l$ leżą w lokalnym wykresie
+$M$. Jeśli $q_l=(x_l,h(x_l))$,
+to $(x_l-x)/t_l$ zbiega do pierwszych
+$d$ składowych $u$ wektora $v$ i
+z różniczkowalności $h$ wynika
+$(h(x_l)-h(x))/t_l\to Dh(x)u$:
+reszta jest $o(\|x_l-x\|_2)$, a
+$\|(x_l-x)/t_l\|_2$ jest ograniczona.
+Dostajemy $v=(u,Dh(x)u)$, czyli styczność.
+Dotyczy to również $d=0$ i $d=n$,
+z konwencją pustych bloków współrzędnych.
+
+Powyższa formuła jest wielomianowa
+z kwantyfikatorami, bo $M$ jest
+semialgebraiczny; dowodzi semialgebraiczności
+$TM$ przez Tarskiego--Seidenberga.
+Analogicznie dla $NM$ stosujemy formułę
+$p\in M$ oraz
+$\forall u\in\R^n\ ((p,u)\in TM
+\Rightarrow\langle v,u\rangle=0)$.
+Otrzymujemy globalną semialgebraiczność
+$NM$, co kończy dowód.
+\end{proof}
+
+\begin{twierdzenie}[Otoczenie tubularne zwartej rozmaitości Nasha]
+\label{rga:thm:nash-tubular}
+Niech $M\subseteq\R^n$ będzie niepustą
+zwartą rozmaitością Nasha.
+Istnieją $\delta>0$ i otwarte
+semialgebraiczne otoczenie $W$ zbioru
+$M$ w $\R^n$ takie, że odwzorowanie
+\[
+ E:N_\delta M\longrightarrow W,
+ \qquad E(p,v)=p+v,\qquad
+ N_\delta M=\{(p,v)\in NM:\|v\|_2<\delta\},
+\]
+jest dyfeomorfizmem Nasha.
+W szczególności istnieje retrakcja Nasha
+$\rho:W\to M$, $\rho|_M=\operatorname{id}_M$.
+\end{twierdzenie}
+\begin{proof}
+Wiązka $NM$ jest analityczną
+$n$-wymiarową podrozmaitością, a $E$
+jest analityczne. Różniczka $E$
+w punkcie $(p,0)$ jest izomorfizmem:
+w lokalnej trywializacji normalnej
+z poprzedniego dowodu jest sumą wektora
+stycznego i wektora normalnego.
+Rozkład $\R^n=T_pM\oplus(T_pM)^\perp$
+jest prosty i wypełnia $\R^n$.
+Z analitycznego twierdzenia o funkcji
+odwrotnej, $E$ jest lokalnym
+dyfeomorfizmem w otoczeniu każdego
+$(p,0)$. Zwartość $M$ pozwala wybrać
+wspólne $\delta_1>0$, tak że $E$
+jest lokalnym dyfeomorfizmem w każdym
+punkcie $N_{\delta_1}M$: w przeciwnym
+razie istniałby ciąg punktów $(p_l,v_l)$
+z $\|v_l\|_2<1/l$, w których różniczka
+nie jest izomorfizmem. Po przejściu
+do podciągu $p_l\to p\in M$, więc
+$(p_l,v_l)\to(p,0)$, sprzecznie
+z otwartością zbioru punktów, w których
+różniczka jest odwracalna.
+
+Istnieje również $\delta_2>0$, dla
+którego $E$ jest różnowartościowe
+na $N_{\delta_2}M$. Gdyby nie,
+dla każdego $l\geq1$ istniałyby
+różne $(p_l,v_l),(q_l,w_l)$
+o wektorach normalnych długości
+mniejszej niż $1/l$, takie, że
+$p_l+v_l=q_l+w_l$.
+Zatem $\|p_l-q_l\|_2<2/l$.
+Po przejściu do podciągu $p_l\to p\in M$
+obie pary zbiegają do $(p,0)$.
+Jednak $E$ jest różnowartościowe
+na pewnym otoczeniu $(p,0)$, więc
+dla dużych $l$ nie mogą istnieć
+dwie różne pary o tym samym obrazie.
+Sprzeczność.
+
+Bierzemy $\delta=\min(\delta_1,\delta_2)$.
+Lokalny dyfeomorfizm i różnowartościowość
+dają analityczny dyfeomorfizm na
+otwarty obraz $W=E(N_\delta M)$
+zawierający $M=E(M\times\{0\})$.
+Zbiór $N_\delta M$ jest semialgebraiczny,
+a $E$ jako ograniczenie liniowego
+odwzorowania jest semialgebraiczne,
+więc $W$ także jest semialgebraiczny.
+Wykres $E^{-1}$ jest semialgebraiczny
+przez zamianę bloków współrzędnych.
+Zatem $E$ jest dyfeomorfizmem Nasha.
+Definiujemy $\rho$ jako złożenie $E^{-1}$
+z rzutem na współrzędne $p$;
+jest odwzorowaniem Nasha i dla
+$p\in M$ mamy $E^{-1}(p)=(p,0)$
+przez różnowartościowość, zatem
+$\rho(p)=p$.
+\end{proof}
+
+\section{Aproksymacja na zbiorach i rozmaitościach zwartych}
+\label{rga:sec:nash-approximation}
+
+\begin{twierdzenie}[Aproksymacja ciągłych odwzorowań]
+\label{rga:thm:nash-uniform-approximation}
+Niech $M\subseteq\R^n$ i $N\subseteq\R^m$
+będą niepustymi zwartymi rozmaitościami
+Nasha. Dla dowolnego ciągłego
+odwzorowania $f:M\to N$ oraz
+$\varepsilon>0$ istnieje odwzorowanie
+Nasha $g:M\to N$ takie, że
+\[
+ \sup_{p\in M}\|g(p)-f(p)\|_2<\varepsilon.
+\]
+\end{twierdzenie}
+\begin{proof}
+Jeśli $n=0$, dziedzina jest punktem, a
+jeśli $m=0$, cel jest punktem. W obu
+przypadkach $f$ jest odwzorowaniem Nasha
+i wybieramy $g=f$. Załóżmy $n,m\geq1$.
+Niech $W\subseteq\R^m$ i $\rho:W\to N$
+będą otoczeniem i retrakcją z twierdzenia
+o otoczeniu tubularnym zastosowanego do $N$.
+Zwartość $N$ i otwartość $W$ zapewniają
+istnienie $a>0$, dla którego domknięte
+$ a$-otoczenie metryczne
+$K=\{y\in\R^m:\delta_N(y)\leq a\}$
+zawiera się w $W$. Jeżeli $W=\R^m$,
+wystarcza dowolne $a>0$; w przeciwnym
+razie odległość zwartego $N$ od
+domkniętego $\R^m\setminus W$ jest
+dodatnia, więc wybieramy mniejsze $a$.
+Zbiór $K$ jest zwarty (domknięty i
+ograniczony), a $\rho|_K$ jednostajnie
+ciągła. Istnieje $0<\eta<a$ takie,
+że dla $y,z\in K$ z $\|y-z\|_2<\eta$
+mamy $\|\rho(y)-\rho(z)\|_2<\varepsilon/2$.
+Z twierdzenia o aproksymacji wielomianowej
+na zwartych podzbiorach przestrzeni euklidesowej
+(\atlasref{AM2-12::ma2:cor:approx-polynomials-compact}{AM2-12})
+każdą współrzędną $f:M\to\R^m$
+można jednostajnie przybliżyć wielomianem.
+Wybierając błędy współrzędnych mniejsze
+od $\eta/(2\sqrt m)$ dla $m\geq1$,
+otrzymujemy wielomianowe odwzorowanie
+$P:\R^n\to\R^m$ z
+$\sup_{p\in M}\|P(p)-f(p)\|_2<\eta$.
+Dla $p\in M$ mamy $f(p)\in N\subseteq K$
+oraz $P(p)\in K\subseteq W$.
+Definiujemy $g(p)=\rho(P(p))$.
+Złożenie odwzorowań Nasha jest
+odwzorowaniem Nasha, a z
+$\rho(f(p))=f(p)$ i jednostajnej
+ciągłości wynika
+$\|g(p)-f(p)\|_2<\varepsilon/2$
+dla wszystkich $p\in M$. Stąd
+supremum nie przekracza $\varepsilon/2$
+i jest mniejsze od $\varepsilon$.
+\end{proof}
+
+
+\begin{lemat}[Aproksymacja wielomianowa wraz z pochodnymi na kostce]
+\label{rga:lem:nash-polynomial-cr-approximation}
+Niech $n\geq1$, $r\in\N_0$ i
+$F:[0,1]^n\to\R$ będzie ograniczeniem
+funkcji klasy $C^r$ z otoczenia kostki.
+Istnieją wielomiany rzeczywiste $P_l$
+takie, że dla każdego wielowskaźnika
+$\alpha\in\N_0^n$, $|\alpha|\leq r$,
+\[
+ \sup_{x\in[0,1]^n}
+ |\partial^\alpha P_l(x)-\partial^\alpha F(x)|
+ \longrightarrow0.
+\]
+\end{lemat}
+\begin{proof}
+Dla $l>r$, $l\geq1$, stosujemy
+wielowymiarowy wielomian Bernsteina
+\[
+ P_l(x)=
+ \sum_{0\leq k_1,\ldots,k_n\leq l}
+ F(k/l)\prod_{i=1}^n b_{l,k_i}(x_i),
+ \qquad b_{l,k}(t)=\binom lk t^k(1-t)^{l-k},
+\]
+gdzie $k=(k_1,\ldots,k_n)$.
+Dla indeksów spoza $\{0,\ldots,l\}$
+przyjmujemy $b_{l,k}=0$.
+Dla $l\geq1$ mamy
+$b'_{l,k}=l(b_{l-1,k-1}-b_{l-1,k})$
+przez różniczkowanie wielomianu.
+Stąd przez zmianę indeksu i wielokrotne
+różniczkowanie otrzymujemy
+\[
+ \partial^\alpha P_l(x)=
+ c_{l,\alpha}\!
+ \sum_{\substack{0\leq k_i\leq l-\alpha_i\\1\leq i\leq n}}
+ l^{|\alpha|}\Delta_l^\alpha F(k/l)
+ \prod_{i=1}^n b_{l-\alpha_i,k_i}(x_i),
+\]
+gdzie $\Delta_{l,i}F(y)=F(y+e_i/l)-F(y)$,
+$\Delta_l^\alpha=\prod_i\Delta_{l,i}^{\alpha_i}$
+na punktach, dla których wszystkie wartości
+należą do kostki, oraz
+\[
+ c_{l,\alpha}=\prod_{i=1}^n
+ \frac{l(l-1)\cdots(l-\alpha_i+1)}{l^{\alpha_i}}
+ \longrightarrow1.
+\]
+Pusty iloczyn w czynniku dla $\alpha_i=0$
+jest równy $1$. Wzór na pochodne wynika
+indukcyjnie: każde różniczkowanie po $x_i$
+zastępuje współczynnik wartości funkcji
+jego kolejną różnicą skończoną oraz
+obniża stopień wagi w tej współrzędnej
+o jeden.
+
+Na mocy podstawowego twierdzenia
+rachunku całkowego dla każdej różnicy
+(zastosowanego kolejno w kierunkach
+wskazanych przez $\alpha$) dla
+$|\alpha|>0$ mamy
+\[
+ l^{|\alpha|}\Delta_l^\alpha F(k/l)=
+ \int_{[0,1]^{|\alpha|}}
+ \partial^\alpha F\left(
+ \frac{k}{l}+\frac{1}{l}
+ \sum_{i=1}^n\sum_{j=1}^{\alpha_i}
+ u_{ij}e_i\right)\,\mathrm du .
+\]
+Jest to wielowymiarowa całka Riemanna
+w zmiennych $u=(u_{ij})_{1\leq i\leq n,1\leq j\leq\alpha_i}$,
+a $\mathrm du$ oznacza iloczyn
+$\prod_{i=1}^{n}\prod_{j=1}^{\alpha_i}\mathrm du_{ij}$
+różniczek w tych zmiennych. Wszystkie argumenty
+w całce należą do kostki dzięki
+$k_i+\alpha_i\leq l$.
+Dla $\alpha=0$ lewa strona jest
+po prostu $F(k/l)$.
+Ponieważ $\partial^\alpha F$ jest
+jednostajnie ciągła na kostce,
+powyższe wyrażenia różnią się od
+$\partial^\alpha F(k/l)$ jednostajnie
+o wielkość dążącą do zera (maksymalne
+przesunięcie normy argumentu wynosi
+co najwyżej $|\alpha|/l$).
+
+Pozostaje wykazać jednostajną zbieżność
+ważonej sumy wartości $\partial^\alpha F(k/l)$
+do $\partial^\alpha F(x)$.
+Wagi są nieujemne i sumują się do $1$.
+Z własności momentów wag Bernsteina
+(\atlasref{AM1-18::ma2:lem:approx-bernstein-moments}{AM1-18})
+w każdej współrzędnej mamy
+\[
+ \begin{split}
+ \sum_{k_i=0}^{l-\alpha_i}
+ b_{l-\alpha_i,k_i}(x_i)
+ \left(\frac{k_i}{l}-x_i\right)^2
+ &=
+ \frac{(l-\alpha_i)x_i(1-x_i)}{l^2}
+ +\frac{\alpha_i^2 x_i^2}{l^2}\\
+ &\leq\frac1{4l}+\frac{\alpha_i^2}{l^2}.
+ \end{split}
+\]
+Sumując po współrzędnych i wykorzystując
+sumę pozostałych wag równą $1$, dostajemy
+jednostajnie zanikającą sumę ważoną
+$\|k/l-x\|_2^2$. Dla każdego ustalonego
+$\delta>0$ łączna waga tych indeksów,
+dla których $\|k/l-x\|_2\geq\delta$,
+jest ograniczona tą sumą podzieloną
+przez $\delta^2$, więc dąży do zera
+jednostajnie po $x$. Dla pozostałych
+indeksów błąd wartości
+$\partial^\alpha F(k/l)-\partial^\alpha F(x)$
+jest ograniczony modułem ciągłości przy
+$\delta$, a dla dalekich indeksów
+dwukrotnością normy supremum.
+Najpierw wybieramy $\delta$ małe, a
+następnie $l$ dostatecznie duże;
+otrzymujemy żądaną zbieżność.
+Uwzględniając $c_{l,\alpha}\to1$
+i skończoną liczbę wielowskaźników
+$|\alpha|\leq r$, kończymy dowód.
+\end{proof}
+
+\begin{twierdzenie}[Aproksymacja klasy $C^r$ na zwartych rozmaitościach Nasha]
+\label{rga:thm:nash-cr-approximation}
+Niech $M\subseteq\R^n$, $N\subseteq\R^m$
+będą niepustymi zwartymi rozmaitościami
+Nasha i niech $r\in\N_0$.
+Każde odwzorowanie $f:M\to N$
+klasy $C^r$ jest granicą odwzorowań
+Nasha $g_l:M\to N$ w topologii $C^r$.
+Przez tę topologię rozumiemy zbieżność
+wszystkich pochodnych do rzędu $r$
+w mapach źródła, jednostajnie na
+zwartych podzbiorach ich dziedzin,
+dla składowych w $\R^m$.
+\end{twierdzenie}
+\begin{proof}
+Dla $r=0$ teza została już udowodniona,
+podobnie jeśli $n=0$ lub $m=0$ (funkcja
+z punktu albo do punktu sama jest Nasha).
+Załóżmy $r\geq1$ oraz $n,m\geq1$.
+Z twierdzenia o otoczeniu tubularnym dla $M$
+otrzymujemy retrakcję Nasha $\rho_M:W_M\to M$
+na otwartym otoczeniu $M$. Odwzorowanie
+$F=f\circ\rho_M:W_M\to\R^m$ jest klasy $C^r$
+i przedłuża $f$.
+
+Wybieramy małe domknięte otoczenie
+metryczne $K_M$ zwartego $M$,
+zawarte w $W_M$ (jak w poprzednim
+twierdzeniu). Gładka funkcja odcięcia
+z \atlasref{ME-10::lem:smooth-cutoff-10}{ME-10}
+daje $\chi:\R^n\to[0,1]$ o zwartym
+nośniku zawartym w $W_M$, równą $1$
+na $K_M$, a zatem na otoczeniu $M$.
+Iloczyn $\chi F$ przedłużony zerem
+poza $W_M$ jest klasy $C^r$ na całej
+$\R^n$, ponieważ nośnik $\chi$
+jest zwarty wewnątrz $W_M$. Zgadza się
+z $F$ w pewnym otoczeniu $M$.
+
+Wybieramy zamknięty prostopadłościan
+o niepustym wnętrzu zawierającym $M$.
+Lemat~\ref{rga:lem:nash-polynomial-cr-approximation},
+po afinicznej zmianie skali z kostki
+na prostopadłościan, zastosowany do
+każdej składowej przedłużenia,
+daje wielomianowe odwzorowania
+$P_l:\R^n\to\R^m$, zbieżne wraz ze
+wszystkimi pochodnymi rzędu $\leq r$
+jednostajnie na prostopadłościanie
+do tego przedłużenia.
+Ograniczenia $P_l|_M$ zbiegają więc
+do $f$ w topologii $C^r$ określonej
+w tezie: w każdej mapie źródła składamy
+z analityczną parametryzacją $M$,
+której pochodne są ograniczone na
+zwartym podzbiorze dziedziny mapy,
+i stosujemy regułę łańcuchową.
+
+Z twierdzenia o otoczeniu tubularnym dla $N$
+wybieramy retrakcję $\rho_N:W_N\to N$.
+Zwartość $N$
+i jednostajna zbieżność $P_l|_M\to f$
+zapewniają, że dla dostatecznie dużego $l$
+cały $P_l(M)$ znajduje się w ustalonym
+zwartym podzbiorze $K\subseteq W_N$
+zawierającym małe domknięte otoczenie
+metryczne $N$. Możemy więc zdefiniować
+$g_l=\rho_N\circ P_l|_M$.
+Jest to odwzorowanie Nasha.
+Na $K$ wszystkie pochodne $\rho_N$
+do rzędu $r$ są jednostajnie ciągłe
+i ograniczone. W każdej mapie źródła,
+na zwartym podzbiorze jej dziedziny,
+pochodne złożeń do rzędu $r$ są
+skończonymi sumami iloczynów pochodnych
+$\rho_N$ ewaluowanych w $P_l|_M$
+oraz odpowiednich pochodnych
+$P_l|_M$ w mapie. Z uzyskanej
+jednostajnej zbieżności każdy
+taki składnik zbiega jednostajnie
+do odpowiadającego mu składnika dla
+$\rho_N\circ f=f$. Stąd
+$g_l\to f$ w topologii $C^r$.
+Dla skończenie wielu początkowych $l$,
+gdy złożenie może jeszcze nie istnieć,
+można wybrać dowolne stałe odwzorowanie
+do ustalonego punktu $N$.
+\end{proof}
+
+\begin{przyklad}[Dlaczego zakres aproksymacji ma znaczenie]
+\label{rga:ex:nash-approximation-noncompact}
+Funkcja $f(x)=x/\sqrt{1+x^2}$ jest
+funkcją Nasha na $\R$ i ma wartości
+w $(-1,1)$. Na każdym zwartym przedziale
+można ją dowolnie dokładnie przybliżyć
+wielomianami. Nie można jednak przybliżyć
+jej wielomianami jednostajnie na całej
+$\R$ z dowolnie małym błędem.
+Jeśli wielomian $P$ ma dodatni stopień,
+to $|P(x)|$ jest nieograniczony, a
+$|f(x)|<1$, więc $\sup_{x\in\R}|P(x)-f(x)|$
+jest nieskończony. Jeśli $P\equiv c$,
+to granice $f$ przy $-\infty$ i $+\infty$
+wynoszą odpowiednio $-1$ i $1$.
+Stąd
+$\sup_{x\in\R}|P(x)-f(x)|
+\geq\max(|c+1|,|c-1|)\geq1$.
+To nie przeczy aproksymacji na zwartych
+zbiorach ani aproksymacji ogólniejszymi
+funkcjami Nasha.
+\end{przyklad}
+
+Wykazane wyniki dotyczą zwartych rozmaitości
+bez brzegu i każdego skończonego rzędu $C^r$.
+Aproksymacja z błędem zależnym od punktu
+na niezwartej dziedzinie wymaga osobnego
+twierdzenia oraz określenia topologii; nie
+wynika z samej aproksymacji na zwartych zbiorach.

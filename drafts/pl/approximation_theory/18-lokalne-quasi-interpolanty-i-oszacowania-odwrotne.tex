@@ -1,0 +1,479 @@
+% TA-18
+\chapter{Lokalne quasi-interpolanty, szacunki błędów i nierówności odwrotne}
+\chaptermark{Quasi-interpolanty i nierówności odwrotne}
+\label{ta:ch:spline-quasi-interpolation}
+\providecommand{\atlasref}[2]{#2}
+
+Nie każda aproksymacja funkcjami sklejanymi musi
+interpolować dane lub rozwiązywać globalny układ
+równań. Quasi-interpolant jest lokalnym operatorem
+reprodukującym wybraną przestrzeń wielomianową,
+a często całą przestrzeń funkcji sklejanych.
+W tym rozdziale badamy matematyczne własności
+takich operatorów, bez omawiania ich implementacji.
+
+\section{Dodatni quasi-interpolant w węzłach Greville'a}
+
+\begin{definicja}[Quasi-interpolant Greville'a]
+\label{ta:def:greville-quasi}
+Niech $p\ge1$ i $B_{i,p}$ będą bazowymi funkcjami
+sklejanymi z \ref{ta:def:bspline-recursion}.
+Węzły Greville'a i operator dla $f\in C([a,b])$
+definiujemy jako
+\[
+ \gamma_i=\frac1p\sum_{\nu=1}^p t_{i+\nu},\qquad
+ Gf=\sum_{i=0}^{n-1}f(\gamma_i) B_{i,p}.
+\]
+Oznaczmy największą długość niezdegenerowanej komórki
+przez $h=\max_{t_l<t_{l+1}}(t_{l+1}-t_l)$.
+\end{definicja}
+
+\begin{twierdzenie}[Reprodukcja funkcji afinicznych i lokalna aproksymacja]
+\label{ta:thm:greville-quasi}
+Operator $G$ jest dodatni, zachowuje stałe i funkcje
+afiniczne oraz ma normę $1$ (w normie supremum
+na przestrzeni wejściowej i wyjściowej).
+Dla każdego ciągłego $f$ zachodzi
+\[
+ \|f-Gf\|_\infty\le
+           \omega_1(f,(p+1)h)_{\infty,[a,b]}.
+\]
+Dla $f\in C^2([a,b])$ zachodzi
+$\|f-Gf\|_\infty\le \frac12(p+1)^2h^2\|f''\|_\infty$.
+\end{twierdzenie}
+\begin{proof}
+Dodatniość i zachowanie stałych otrzymujemy
+z nieujemności i podziału jedności
+\ref{ta:lem:bspline-support-unity}; stąd norma wynosi $1$.
+Porównując współczynniki przy $y^{p-1}$ w identyczności
+Marsdena \ref{ta:lem:bspline-marsden}, dostajemy
+$px=\sum_i B_{i,p}(x)\sum_{\nu=1}^p t_{i+\nu}
+=p\sum_i \gamma_iB_{i,p}(x)$.
+Tak więc $G$ zachowuje także funkcję $x\mapsto x$.
+Jeżeli $B_{i,p}(x)\ne0$, to $x$ i $\gamma_i$ należą
+do tego samego nośnika $[t_i,t_{i+p+1}]$ długości
+co najwyżej $(p+1)h$.
+Z podziału jedności i definicji modułu wynika
+\[
+ |Gf(x)-f(x)|\le \sum_i B_{i,p}(x)
+                       |f(\gamma_i)-f(x)|
+ \le\omega_1(f,(p+1)h)_{\infty,[a,b]}.
+\]
+Dla funkcji klasy $C^2$ stosujemy rozwinięcie
+Taylora w $x$ do każdej wartości $f(\gamma_i)$:
+reszta po części afinicznej ma moduł nie większy
+od $\frac12\|f''\|_\infty|\gamma_i-x|^2$.
+Część afiniczna jest reprodukowana; sumowanie
+z nieujemnymi wagami daje drugie oszacowanie.
+\end{proof}
+
+\section{Lokalne rzuty na przestrzeń funkcji sklejanych}
+
+W tej części stopień funkcji sklejanych oznaczamy nadal
+przez $p$, a wykładnik całkowalności przez $q$,
+$1\le q\le\infty$.
+Funkcje są rzeczywiste. Dla $q<\infty$ normy i całki odnoszą się do miary
+Lebesgue'a $\lambda_1$, dla $q=\infty$ używamy normy
+istotnego supremum, zgodnej z normą supremum dla
+ciągłych funkcji i funkcji sklejanych o ustalonych
+wartościach jednostronnych.
+
+\begin{lemat}[Lokalny rzut wielomianowy]
+\label{ta:lem:local-polynomial-projection}
+Dla przedziału $J$ długości $\ell>0$ i $1\le q\le\infty$
+istnieje liniowy rzut $\Pi_{p,J}:L^q(J)\to\mathcal P_p$
+realizujący identyczność na wielomianach stopnia $\le p$
+i spełniający
+\[
+ \|\Pi_{p,J}f\|_{\infty,J}
+            \le C_{p,q}\ell^{-1/q}\|f\|_{q,J}
+\]
+(z $1/\infty=0$). Stała nie zależy od długości i położenia $J$.
+\end{lemat}
+\begin{proof}
+Na $[0,1]$ wybieramy rzeczywistą bazę ortonormalną
+$P_0,\ldots,P_p$ wielomianów stopnia $\le p$
+w iloczynie skalarnym $L^2([0,1],\lambda_1)$
+przez ortonormalizację jednomianów.
+Dla $f\in L^q([0,1])$ wzór
+\[
+ \Pi_{p,[0,1]}f(u)=
+    \sum_{j=0}^pP_j(u)
+             \int_0^1f(v)P_j(v)\,\mathrm d\lambda_1(v)
+\]
+ma sens także dla $q=1$, ponieważ $P_j$ są ograniczone.
+Ortogonalność dowodzi reprodukcji wielomianów.
+Z nierówności Höldera dla $q,q'$ (w tym $1,\infty$)
+otrzymujemy normę sup ograniczoną przez
+$\sum_j\|P_j\|_\infty\|P_j\|_{q'}\|f\|_q$.
+Afinicznie przenosimy konstrukcję na $J=[c,c+\ell]$
+przez $x=c+\ell u$. Norma $L^q$ przenosi się
+z czynnikiem $\ell^{-1/q}$, zaś norma sup nie zmienia się.
+\end{proof}
+
+\begin{definicja}[Lokalny rzut za pomocą bazy sklejanej]
+\label{ta:def:local-spline-projector}
+Dla każdego $i$ wybieramy najdłuższą komórkę $J_i$
+w nośniku $[t_i,t_{i+p+1}]$ funkcji $B_{i,p}$.
+Przez $\Lambda_i$ oznaczamy funkcjonał na wielomianach
+na $J_i$, który wydobywa $i$-ty współczynnik bazy
+aktywnej na tej komórce. Istnienie i jednoznaczność
+wynikają z \ref{ta:thm:bspline-basis}.
+Definiujemy
+\[
+ Qf=\sum_{i=0}^{n-1}\Lambda_i(\Pi_{p,J_i}f) B_{i,p}.
+\]
+Na przedziałach otwartych w definicji rzutu identyfikujemy
+funkcje z ich klasami względem miary Lebesgue'a.
+\end{definicja}
+
+\begin{twierdzenie}[Ograniczony rzut lokalny, niezależny od siatki]
+\label{ta:thm:local-spline-projector}
+Dla każdego $p\ge0$, $1\le q\le\infty$ istnieje
+$C_{p,q}$ niezależne od wszystkich węzłów i ich
+długości takie, że
+$\|Qf\|_q\le C_{p,q}\|f\|_q$.
+Operator $Q$ jest projekcją na $S_p(\xi,m)$.
+Na każdej otwartej komórce $I_l=(t_l,t_{l+1})$
+wartości $Qf$ zależą tylko od $f$ na przedziale
+$K_l=[t_{l-p},t_{l+p+1}]$, a dla dowolnego
+wielomianu $P$ stopnia $\le p$
+\[
+ \|f-Qf\|_{q,I_l}\le C_{p,q}\|f-P\|_{q,K_l}.
+\]
+\end{twierdzenie}
+\begin{proof}
+W dowodzie \ref{ta:thm:bspline-uniform-stability}
+udowodniono oszacowanie dokładnie wybranego
+funkcjonału $\Lambda_i$:
+$|\Lambda_i(P)|\le C_p\|P\|_{\infty,J_i}$,
+z najdłuższą komórką w nośniku i stałą niezależną
+od węzłów. Z \ref{ta:lem:local-polynomial-projection}
+otrzymujemy dla $q<\infty$
+\[
+ |\Lambda_i(\Pi_{p,J_i}f)|
+           \le C_{p,q}|J_i|^{-1/q}\|f\|_{q,J_i},
+\]
+a dla $q=\infty$ wariant bez czynnika długości.
+Gdy $f=s\in S_p(\xi,m)$, jej ograniczenie na $J_i$
+jest wielomianem stopnia $\le p$, więc rzut pozostawia
+je bez zmian; $\Lambda_i$ wydobywa dokładnie współczynnik
+globalnej reprezentacji $s$. Stąd $Qs=s$ i $Q$ jest
+projekcją na tę przestrzeń.
+
+Dla $q<\infty$ w każdym punkcie poza węzłami
+co najwyżej $p+1$ funkcji $B_{i,p}$ jest niezerowych
+i $0\le B_{i,p}\le1$. Oznaczając
+$c_i=\Lambda_i(\Pi_{p,J_i}f)$, z nierówności
+Höldera dla skończonej sumy dostajemy
+\[
+ \|Qf\|_q^q\le (p+1)^{q-1}\sum_{i=0}^{n-1}
+                       |c_i|^q\|B_{i,p}\|_q^q .
+\]
+Nośnik $B_{i,p}$ ma długość nie większą od
+$(p+1)|J_i|$. Wstawiając oszacowanie współczynnika,
+dostajemy $\|Qf\|_q^q\le C_{p,q}\sum_i\|f\|_{q,J_i}^q$.
+Każdy punkt poza węzłami leży w najwyżej $p+1$
+nośnikach, zatem także w najwyżej $p+1$ wybranych
+komórkach $J_i$ (każda zawarta w odpowiednim nośniku).
+Sumowanie daje globalne ograniczenie.
+Dla $q=\infty$ stosujemy podział jedności i
+$\max_i|c_i|\le C_p\|f\|_\infty$.
+
+Na komórce $I_l$ aktywne indeksy to $l-p,\ldots,l$.
+Ich nośniki, a więc także wybrane $J_i$,
+leżą w $K_l$. Ponadto $|I_l|\le|J_i|$
+dla każdego z nich, ponieważ $I_l$ jest jedną
+z komórek ich nośnika.
+Z oszacowania współczynnika
+$\|c_i B_{i,p}\|_{q,I_l}\le C_{p,q}\|f\|_{q,J_i}$
+(odpowiedni wariant dla supremum) i z dodania
+$p+1$ składników wynika
+$\|Qf\|_{q,I_l}\le C_{p,q}\|f\|_{q,K_l}$.
+Ponieważ $Q$ reprodukuje wielomiany, stosujemy
+to oszacowanie do $f-P$ i otrzymujemy
+$\|f-Qf\|_{q,I_l}\le
+ \|f-P\|_{q,I_l}+\|Q(f-P)\|_{q,I_l}
+ \le C_{p,q}\|f-P\|_{q,K_l}$.
+\end{proof}
+
+\section{Bezpośrednie oszacowania błędu}
+
+\begin{twierdzenie}[Rząd aproksymacji dla słabych pochodnych]
+\label{ta:thm:local-spline-sobolev}
+Niech $1\le r\le p+1$ będzie całkowite.
+Dla funkcji $f$ mającej przedstawiciela klasy $C^{r-1}([a,b])$
+z absolutnie ciągłą pochodną $f^{(r-1)}$ oraz
+$f^{(r)}\in L^q([a,b],\lambda_1)$ zachodzi
+\[
+ \|f-Qf\|_q\le C_{p,q}h^r\|f^{(r)}\|_q,
+\]
+gdzie $h$ jest największą długością komórki.
+Nie zakładamy jednostajności siatki.
+\end{twierdzenie}
+\begin{proof}
+Niech $K_l=[c,d]$ będzie przedziałem lokalnym
+z \ref{ta:thm:local-spline-projector}, $\ell=d-c$.
+Jego długość jest nie większa od $(2p+1)h$,
+jako suma najwyżej $2p+1$ kolejnych odcinków.
+Niech $P$ będzie wielomianem Taylora stopnia $r-1$
+funkcji $f$ w $c$. Z iterowanego twierdzenia
+Newtona--Leibniza, dla $c\le x\le d$,
+\[
+ f(x)-P(x)=\frac{1}{(r-1)!}
+         \int_c^x (x-y)^{r-1} f^{(r)}(y)\,\mathrm d\lambda_1(y).
+\]
+Przedłużmy $f^{(r)}|_{K_l}$ przez zero na $\mathbb R$.
+Całka po podstawieniu $t=x-y$ jest na $K_l$
+równa splotowi z jądrem
+$t^{r-1}\chi_{[0,\ell]}(t)/(r-1)!$.
+Z nierówności Minkowskiego dla całki po $\mathbb R$
+i niezmienniczości normy względem translacji
+otrzymujemy
+$\|f-P\|_{q,K_l}\le(\ell^r/r!)\|f^{(r)}\|_{q,K_l}$;
+dla $q=\infty$ wynika to bezpośrednio z całki modułu.
+Ponieważ $r-1\le p$, lokalna nierówność dla $Q$
+daje $\|f-Qf\|_{q,I_l}\le C_{p,q}h^r
+\|f^{(r)}\|_{q,K_l}$.
+Dla każdego $x$ poza węzłami liczba przedziałów $K_l$
+zawierających $x$ jest co najwyżej $2p+1$: jeśli
+$x\in(t_j,t_{j+1})$, to $l-p\le j\le l+p$.
+Sumując $q$-te potęgi po komórkach (lub biorąc
+maksimum dla $q=\infty$), otrzymujemy tezę.
+\end{proof}
+
+\begin{twierdzenie}[Twierdzenie bezpośrednie na siatkach regularnych]
+\label{ta:thm:local-spline-jackson}
+Załóżmy, że wszystkie niezdegenerowane komórki mają
+długość co najmniej $\kappa h$ dla ustalonego $0<\kappa\le1$.
+Dla całkowitego $1\le r\le p+1$, $1\le q<\infty$ i $f\in L^q([a,b])$
+oraz dla $q=\infty$, $f\in C([a,b])$ zachodzi
+\[
+ \|f-Qf\|_q\le C_{p,q,\kappa}
+      \omega_r(f,(2p+1)h)_{q,[a,b]}.
+\]
+\end{twierdzenie}
+\begin{proof}
+Dla $q<\infty$ na każdym $K_l=[c,d]$ o długości
+$\ell_l$ stosujemy uśrednioną nierówność Whitneya
+\ref{ta:lem:average-whitney} dla zadanego rzędu $r$,
+niekoniecznie równego $p+1$, oraz lokalne oszacowanie $Q$.
+Wielomian stopnia $r-1$ jest dopuszczalny, gdyż $r-1\le p$. Dostajemy
+\[
+ \|f-Qf\|_{q,I_l}^q
+ \le \frac{C_{p,q}}{\ell_l}
+      \int_0^{\ell_l/r}\int_{c}^{d-rv}
+          |\Delta_v^r f(x)|^q
+             \,\mathrm d\lambda_1(x)\,\mathrm d\lambda_1(v).
+\]
+Mamy $\ell_l\ge |I_l|\ge\kappa h$
+i $\ell_l\le(2p+1)h$. Dla każdego ustalonego $v$
+wewnętrzne przedziały całkowania są zawarte w
+zbiorze dopuszczalnych argumentów globalnej różnicy,
+a ich krotność pokrycia poza węzłami nie przekracza
+$2p+1$ jak w poprzednim dowodzie.
+Sumując i rozszerzając zewnętrzną całkę do
+$0\le v\le(2p+1)h$, dostajemy
+\[
+ \|f-Qf\|_q^q
+ \le \frac{C_{p,q}}{\kappa h}
+      \int_0^{(2p+1)h}
+        \|\Delta_v^r f\|_{q,[a,b]_{rv}}^q
+                        \,\mathrm d\lambda_1(v)
+ \le C_{p,q,\kappa}\omega_r(f,(2p+1)h)^q_{q,[a,b]} .
+\]
+Symbol $[a,b]_{rv}$ oznacza przedział
+$[a,b-rv]$ dla $rv\le b-a$ i zbiór pusty w przeciwnym
+razie, zgodnie z konwencją różnic przednich.
+Dla $q=\infty$ stosujemy zwykłą nierówność Whitneya
+\ref{ta:thm:whitney-interval} na $K_l$.
+Jej lokalny moduł jest nie większy od globalnego
+modułu z parametrem $(2p+1)h$, ponieważ każda
+lokalnie dopuszczalna różnica jest globalnie dopuszczalna.
+Bierzemy maksimum po komórkach i kończymy dowód
+(w tym przypadku nie potrzeba dolnego ograniczenia
+długości komórek).
+\end{proof}
+
+\section{Nierówności odwrotne oraz zagnieżdżone siatki}
+
+\begin{twierdzenie}[Nierówność odwrotna dla funkcji sklejanych]
+\label{ta:thm:spline-inverse-derivative}
+Niech $h_{\min}$ będzie najmniejszą dodatnią długością
+komórki w zadanym podziale, $1\le r\le p$.
+Dla $s\in S_p(\xi,m)$ przez $\mathrm D_{\mathrm{cz}}^r s$
+oznaczamy pochodną rzędu $r$ liczoną osobno
+na każdej otwartej komórce (jej wartości w
+węzłach dla norm $L^q$ są pomijalne).
+Wtedy dla $1\le q\le\infty$
+\[
+ \|\mathrm D_{\mathrm{cz}}^r s\|_q
+            \le C_{p,q,r}h_{\min}^{-r}\|s\|_q .
+\]
+Jeżeli ponadto wszystkie krotności wewnętrzne
+spełniają $m_j\le p-r+1$, to pochodna ta jest
+również słabą pochodną rzędu $r$ na całym przedziale.
+\end{twierdzenie}
+\begin{proof}
+Na komórce $I=(c,c+\ell)$ przeskalujmy $x=c+\ell u$.
+W skończenie wymiarowej przestrzeni wielomianów
+stopnia $\le p$ na $[0,1]$ operator pochodnej
+rzędu $r$ jest ograniczony względem dowolnej
+normy $L^q$. Przeskalowanie daje dla $P=s|_I$
+\[
+ \|P^{(r)}\|_{q,I}\le C_{p,q,r}\ell^{-r}\|P\|_{q,I}.
+\]
+Ponieważ $\ell\ge h_{\min}$, sumujemy $q$-te potęgi
+lub bierzemy supremum po komórkach.
+Jeżeli $m_j\le p-r+1$, to części wielomianowe $s$
+mają zgodne pochodne do rzędu $r-1$.
+Całkując przez części po komórkach w definicji
+słabej pochodnej, wszystkie wyrazy w węzłach
+znoszą się dzięki tej zgodności, a wyrazy na
+zewnętrznych końcach znikają dla funkcji testowych
+o zwartym nośniku we wnętrzu. Powtórzenie $r$ razy
+dowodzi, że jest to pochodna słaba.
+\end{proof}
+
+\begin{lemat}[Skalowanie zwykłego modułu na przedziale]
+\label{ta:lem:spline-modulus-scale}
+Dla całkowitego $r\ge1$, $A\ge1$, $t>0$,
+$1\le q\le\infty$ i $f\in L^q([a,b],\lambda_1)$ zachodzi
+\[
+ \omega_r(f,At)_{q,[a,b]}
+       \le \lceil A\rceil^r\,\omega_r(f,t)_{q,[a,b]}.
+\]
+\end{lemat}
+\begin{proof}
+Dla dowolnego dopuszczalnego dodatniego kroku $v\le At$
+kładziemy $k=\lceil A\rceil$. Mamy $v/k\le t$.
+Oznaczając przesunięcie o $v/k$ przez $T$, identyczność
+$T^k-I=(T-I)(I+T+\cdots+T^{k-1})$
+podnosimy do potęgi $r$. Otrzymujemy $\Delta_v^r f$
+jako sumę $k^r$ przesunięć różnic stopnia $r$ z krokiem
+$v/k$ (licząc krotności). Każde przesunięcie na
+przedziale dopuszczalnym ma argumenty w $[a,b]$:
+największe przesunięcie przed różnicą to
+$r(k-1)v/k$, a sama różnica używa dodatkowo
+$rv/k$, czyli łącznie $rv$.
+Zatem każda norma składnika na zbiorze dopuszczalnym
+dla $v$ jest co najwyżej $\omega_r(f,t)$ przez zmianę
+zmiennej translacyjnej. Sumując normy i biorąc
+supremum względem $v$ otrzymujemy tezę; dla ujemnych kroków
+używamy symetrii różnic z \ref{ta:lem:difference-basic}.
+Dla funkcji ciągłych i zwykłego supremum ten sam argument
+działa punktowo.
+\end{proof}
+
+\begin{twierdzenie}[Dyadyczna nierówność odwrotna dla aproksymacji funkcjami sklejanymi]
+\label{ta:thm:spline-dyadic-inverse}
+Niech $p\ge1$, $1\le r\le p$ całkowite.
+Na $[a,b]$ dzielimy przedział na $2^j$ równych komórek
+długości $h_j=(b-a)2^{-j}$ i oznaczamy przestrzeń
+funkcji sklejanych stopnia $p$ z prostymi węzłami
+wewnętrznymi przez $S_j$.
+Niech $e_j=\operatorname{dist}(f,S_j)_q$ w $L^q$
+dla $1\le q<\infty$ lub w $C([a,b])$ dla $q=\infty$.
+Zachodzi
+\[
+ \begin{split}
+ \omega_r(f,h_m)_{q,[a,b]}
+ &\le C_{p,q,r}\bigg(
+   e_m+2^{-mr}\|f\|_q+
+    \sum_{j=1}^m 2^{-r(m-j)} e_{j-1}\bigg)
+       \qquad(m\ge0).
+ \end{split}
+\]
+\end{twierdzenie}
+\begin{proof}
+Siatki są zagnieżdżone, więc $S_j\subset S_{j+1}$:
+wstawienie nowych prostych węzłów nie zmienia
+wielomianowej części i zgodność we wszystkich starych
+węzłach pozostaje. Funkcje $S_j$ są $C^{p-1}$ i mają
+absolutnie ciągłą pochodną rzędu $p-1$, ponieważ
+na skończenie wielu komórkach jest wielomianowa
+i ma zgodne wartości na końcach. Zatem dla $r\le p$
+obowiązuje iterowana reprezentacja całkowa różnicy
+z \ref{ta:lem:difference-derivative}, także gdy
+pochodna rzędu $r$ istnieje prawie wszędzie:
+dowód iteruje Newtona--Leibniza dla absolutnie ciągłych
+pochodnych. W szczególności
+$\omega_r(s,t)_q\le t^r\|s^{(r)}\|_q$.
+W połączeniu z
+\ref{ta:thm:spline-inverse-derivative} daje to
+\[
+ \omega_r(s,t)_q\le C_{p,q,r}(t/h_j)^r\|s\|_q
+               \qquad(s\in S_j).
+\]
+
+Wybieramy najlepsze przybliżenia $s_j\in S_j$,
+które istnieją ze skończonego wymiaru i zwartości
+ograniczonych kul w $S_j$.
+Mamy $\|s_0\|_q\le\|f\|_q+e_0\le2\|f\|_q$
+i dla $j\ge1$
+$\|s_j-s_{j-1}\|_q\le e_j+e_{j-1}\le2e_{j-1}$.
+Różnica $s_j-s_{j-1}$ należy do $S_j$.
+Rozpisujemy $f=(f-s_m)+s_0+\sum_{j=1}^m(s_j-s_{j-1})$.
+Z subaddytywności modułu i ograniczenia
+$\omega_r(f-s_m,h_m)_q\le2^r e_m$
+(por. \ref{ta:lem:difference-basic}), stosujemy
+poprzednie oszacowanie dla każdego pozostałego składnika,
+korzystając z $h_m/h_j=2^{-(m-j)}$.
+Daje to nierówność.
+\end{proof}
+
+\begin{wniosek}[Charakterystyka potęgowych szybkości aproksymacji]
+\label{ta:cor:spline-approx-rates}
+W warunkach poprzedniego twierdzenia, dla $0<s<r\le p$
+zachodzi równoważność
+\[
+ e_j=O(h_j^s)\quad(j\to\infty)
+ \quad\Longleftrightarrow\quad
+ \omega_r(f,t)_{q,[a,b]}=O(t^s)\quad(t\downarrow0).
+\]
+\end{wniosek}
+\begin{proof}
+Z twierdzenia bezpośredniego
+\ref{ta:thm:local-spline-jackson} dla regularnej siatki
+i stopnia $r-1\le p$ oraz
+\ref{ta:lem:spline-modulus-scale} otrzymujemy
+$e_j\le C_{p,q,r}\omega_r(f,h_j)$, co daje jeden kierunek.
+Dla drugiego zakładamy $e_j\le A h_j^s$ dla wszystkich
+$j$ (zwiększamy stałą dla początkowych indeksów).
+W nierówności odwrotnej $e_m=O(h_m^s)$ i
+$2^{-mr}=O(h_m^s)$, bo $s<r$.
+Ponadto
+\[
+ \sum_{j=1}^m2^{-r(m-j)}e_{j-1}
+  \le A\,2^s h_m^s\sum_{j=1}^m2^{-(r-s)(m-j)}
+  \le A\,\frac{2^s h_m^s}{1-2^{-(r-s)}} .
+\]
+Daje to moduł $O(h_m^s)$ na skali dyadycznej.
+Dla dowolnego dostatecznie małego $t>0$ wybieramy
+$m$ tak, że $h_{m+1}<t\le h_m$, więc z monotoniczności
+$\omega_r(f,t)\le\omega_r(f,h_m)\le C h_m^s\le C2^s t^s$.
+\end{proof}
+
+\begin{przyklad}[Quasi-interpolacja a dokładna reprodukcja]
+\label{ta:ex:greville-projection}
+Dla $p=1$ węzły Greville'a pokrywają się z różnymi
+węzłami prostego podziału, a $G$ jest interpolacją
+odcinkami liniową. Na komórce $[c,c+h]$ dla $f(x)=x^2$
+różnica $Gf-f$ jest równa $(x-c)(c+h-x)$,
+więc maksimum błędu na tej komórce wynosi $h^2/4$.
+Dla każdego stopnia $p\ge2$ operator projekcyjny $Q$
+reprodukuje $x^2$ dokładnie na każdej siatce.
+Dodatniość i reprodukcja funkcji afinicznych przez $G$
+nie wystarczają do wniosku, że jest rzutem na pełną przestrzeń
+funkcji sklejanych wyższego stopnia. Dla $p=2$ bez węzłów
+wewnętrznych na $[0,1]$ rekurencja daje
+$(1-x)^2,2x(1-x),x^2$ z węzłami Greville'a $0,1/2,1$.
+Zatem dla $f(x)=x^2$ otrzymujemy
+$Gf(x)=x^2+x(1-x)/2\ne f(x)$.
+\end{przyklad}
+
+Wyniki odnoszą się do aproksymacji jednowymiarowej.
+W nierównościach odwrotnych ograniczenie rzędu $r$
+wynika z globalnej gładkości funkcji sklejanych.
+Nie zastępujemy słabej pochodnej pochodną odcinkową
+przy niezachowanych warunkach zgodności.

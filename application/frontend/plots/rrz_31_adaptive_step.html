@@ -1,0 +1,16 @@
+<!doctype html><html lang="pl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><script src="plotly-3.3.1.min.js"></script><style>*{box-sizing:border-box}body{margin:0;padding:12px;background:white;color:#172437;font:15px system-ui}h1{font-size:1.15rem;margin:0 0 6px}p{margin:4px 0 10px;line-height:1.4}label{display:inline-flex;align-items:center;gap:6px;flex-wrap:wrap;margin:5px 12px 5px 0}input{accent-color:#2563eb;max-width:180px}#plot{width:100%;height:420px}#info{font-size:.92rem;padding:8px;background:#eff6ff;border-left:3px solid #2563eb}@media(max-width:480px){body{padding:8px}#plot{height:390px}label{margin-right:4px}input{max-width:135px}}</style></head><body><h1>Adaptacja kroku — estymator błędu</h1><p>Na równaniu y′=y, y(0)=1 porównujemy całkowity krok z dwoma półkrokami i dokładnym stanem. Suwak tolerancji pokazuje akceptowane zakresy.</p><label>Metoda <select id="m"><option value="0" selected>Jawna metoda Eulera</option><option value="1">Klasyczna metoda Rungego–Kutty</option></select><output id="mv"></output></label><label>log₁₀ tolerancji <input id="l" type="range" min="-8" max="-1" step="0.25" value="-3"><output id="lv"></output></label><div id="plot" role="img" aria-label="Adaptacja kroku — estymator błędu"></div><p id="info" aria-live="polite"></p><script>
+const p=document.querySelector('#plot'),info=document.querySelector('#info'),val=id=>+document.getElementById(id).value;
+const colors=['#2563eb','#d97706','#0f766e','#7c3aed','#dc2626'];
+const lin=(a,b,n)=>Array.from({length:n+1},(_,i)=>a+(b-a)*i/n), seq=n=>Array.from({length:n+1},(_,i)=>i);
+const trace=(x,y,name,j=0,dash='solid')=>({x,y,name,mode:'lines',line:{width:3,color:colors[j],dash}});
+function draw(data,layout={}){return Promise.resolve(Plotly.react(p,data,{margin:{l:60,r:20,t:24,b:64},legend:{orientation:'h',y:-.25},font:{family:'system-ui'},...layout},{responsive:true,displaylogo:false})).then(()=>{p.dataset.ready='true'});}
+function setInfo(t){info.textContent=t}
+function updateLabels(){document.querySelectorAll('input,select').forEach(e=>{const out=document.getElementById(e.id+'v');if(out)out.textContent=e.tagName==='SELECT'?e.options[e.selectedIndex].text:e.value})}
+function bind(){document.querySelectorAll('input,select').forEach(e=>e.addEventListener('input',()=>{updateLabels();render()}));updateLabels();render()}
+
+
+function R(m,h){return m===0?1+h:1+h+h*h/2+h**3/6+h**4/24}
+function estimates(m,h){const p=m===0?1:4,full=R(m,h),half=R(m,h/2)**2;return[Math.abs(half-full)/(2**p-1),Math.abs(Math.exp(h)-half)]}
+function render(){const m=val('m'),tol=10**val('l'),h=lin(.025,.8,180),e=h.map(t=>estimates(m,t));draw([trace(h,e.map(a=>a[0]),'Estymator'),trace(h,e.map(a=>a[1]),'Rzeczywisty defekt',1,'dash'),trace([.025,.8],[tol,tol],'Tolerancja',2,'dot')],{xaxis:{title:'Krok h',type:'log'},yaxis:{title:'Błąd',type:'log'}});const ok=h.filter((t,i)=>e[i][0]<=tol);setInfo(ok.length?'Największy badany krok akceptowany: '+ok.at(-1).toFixed(4)+'.':'Żaden badany krok nie spełnia tolerancji; należy zagęścić siatkę.');}
+
+bind();</script></body></html>

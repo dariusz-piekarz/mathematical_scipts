@@ -1,0 +1,328 @@
+% RC-13
+\chapter{Klasyczne wyznaczniki i minory Fredholma}
+\chaptermark{Wyznaczniki i minory Fredholma}
+\label{rc:ch:fredholm-determinants-minors}
+\providecommand{\atlasref}[2]{#2}
+
+Dla ciągłego jądra na zwartym przedziale można
+zbudować całe funkcje parametru bez odwoływania
+się do klasy operatorów śladowych. Klasyczny
+wyznacznik Fredholma i jego pierwszy minor
+powstają z całek skończenie wymiarowych
+wyznaczników. Ich iloraz daje jądro rezolwenty.
+W tym rozdziale wszystkie całki są względem
+miary Lebesgue'a na odpowiednich produktach przedziału.
+
+\section{Szeregi wyznacznikowe i ich zbieżność}
+
+\begin{definicja}[Klasyczny wyznacznik i pierwszy minor Fredholma]
+\label{rc:def:fredholm-classical-determinant}
+Niech $I=[a,b]$, $a<b$, $K\in C(I^2;\mathbb C)$.
+Określamy
+\[
+ D(z)=1+\sum_{n\ge1}\frac{(-z)^n}{n!}
+    \int_{I^n}\det[K(r_i,r_j)]_{i,j=1}^n\,
+                          \mathrm d\lambda_n(r_1,\ldots,r_n)
+\]
+oraz
+\[
+ D_z(t,s)=K(t,s)+\sum_{n\ge1}\frac{(-z)^n}{n!}
+  \int_{I^n}\det
+ \begin{pmatrix}
+ K(t,s)&K(t,r_j)_{j=1}^n\\
+ K(r_i,s)_{i=1}^n&[K(r_i,r_j)]_{i,j=1}^n
+ \end{pmatrix}\,\mathrm d\lambda_n(r_1,\ldots,r_n).
+\]
+Pierwszą funkcję nazywamy klasycznym wyznacznikiem
+Fredholma, drugą pierwszym minorem Fredholma.
+\end{definicja}
+
+\begin{twierdzenie}[Zbieżność szeregów i holomorficzność]
+\label{rc:thm:fredholm-determinant-entire}
+Szereg wyznacznika i szereg pierwszego minora
+są bezwzględnie i jednostajnie zbieżne na każdym
+zbiorze $|z|\le R$ (dla minora także jednostajnie
+w $(t,s)\in I^2$). Funkcja $D$ jest cała, a
+$z\mapsto D_z$ jest całym odwzorowaniem o wartościach
+w $C(I^2)$. Ponadto
+\[
+ D'(z)=-\int_I D_z(t,t)\,\mathrm d\lambda_1(t).
+\]
+\end{twierdzenie}
+\begin{proof}
+Niech $M=\sup_{I^2}|K|$ i $l=b-a$.
+Z nierówności Hadamarda dla wyznacznika macierzy
+$n\times n$ ograniczonej współczynnikowo przez $M$
+wynika granica $n^{n/2}M^n$: każdy wiersz ma normę
+euklidesową co najwyżej $\sqrt n M$.
+Dla kompletności: dla liniowo zależnych wierszy
+wyznacznik znika, a dla niezależnych ortogonalizacja
+Grama--Schmidta przez odejmowanie rzutów nie zmienia
+wyznacznika i nie zwiększa norm kolejnych wierszy.
+Moduł wyznacznika macierzy z ortogonalnymi wierszami
+jest iloczynem ich norm, co wynika z wyznacznika
+iloczynu macierzy i jej macierzy sprzężonej.
+Stąd użyta nierówność.
+Analogicznie granicą wyznacznika w minorze jest
+$(n+1)^{(n+1)/2} M^{n+1}$. Całkowanie daje
+odpowiednie granice z dodatkowym czynnikiem $l^n$.
+Dla $|z|\le R$ majoranty wyrazów szeregów wynoszą
+\[
+ \frac{(RlM)^n n^{n/2}}{n!},\qquad
+ \frac{(Rl)^n (n+1)^{(n+1)/2}M^{n+1}}{n!}.
+\]
+Ze wzoru Stirlinga
+(\atlasref{AM1-35::ma1:thm:stirling-gamma}{AM1-35})
+pierwiastki $n$-te obu majorant dążą do zera
+(przy $M=0$ wszystkie wyrazy są zerowe).
+Kryterium pierwiastkowe daje zbieżność jednostajną
+na dyskach, także w normie $C(I^2)$, gdyż
+każdy wyraz minora jest ciągły jako całka
+ciągłej funkcji na zwartym zbiorze.
+Są to szeregi potęgowe o nieskończonym promieniu
+zbieżności, więc określają funkcje całe.
+Różniczkując szereg $D$ wyraz po wyrazie, dostajemy
+\[
+ D'(z)=-\sum_{n\ge0}\frac{(-z)^n}{n!}
+  \int_{I^{n+1}}\det[K(r_i,r_j)]_{i,j=0}^n\,
+                              \mathrm d\lambda_{n+1}(r_0,\ldots,r_n).
+\]
+Ostatni szereg jest całką z minora na przekątnej
+z $t=s=r_0$: można zamienić szereg z całką przez
+jednostajną zbieżność na $I^2$ i twierdzenie
+Fubiniego dla ciągłych współczynników.
+\end{proof}
+
+\section{Identyczności minora i iloraz wyznacznikowy}
+
+\begin{twierdzenie}[Identyczności pierwszego minora]
+\label{rc:thm:fredholm-minor-identities}
+Dla wszystkich $z\in\mathbb C$ i $t,s\in I$
+zachodzą
+\[
+ \begin{aligned}
+ D_z(t,s)&=D(z)K(t,s)+z\int_I K(t,r)D_z(r,s)\,
+                                      \mathrm d\lambda_1(r),\\
+ D_z(t,s)&=D(z)K(t,s)+z\int_I D_z(t,r)K(r,s)\,
+                                      \mathrm d\lambda_1(r).
+ \end{aligned}
+\]
+\end{twierdzenie}
+\begin{proof}
+Niech $a_n$ oznacza całkę wyznacznika głównego
+rozmiaru $n$ z \ref{rc:def:fredholm-classical-determinant}
+($a_0=1$), a $b_n(t,s)$ całkę wyznacznika minora
+rozmiaru $n+1$ ($b_0(t,s)=K(t,s)$).
+Rozwijamy wyznacznik w $b_n$ względem pierwszego
+wiersza. Pierwsza kolumna daje składnik
+$K(t,s)a_n$. W składniku odpowiadającym
+kolumnie $r_j$, $1\le j\le n$, znak Laplace'a
+wynosi $(-1)^j$. Po usunięciu pierwszego wiersza
+i tej kolumny przenosimy wiersz odpowiadający
+$r_j$ na pierwszą pozycję; znak tej permutacji
+wynosi $(-1)^{j-1}$. Łączny znak wynosi $-1$.
+Pozostały wyznacznik jest minorem z pierwszym
+argumentem $r_j$, drugim $s$ i pozostałymi $n-1$
+zmiennymi całkowania. Zamiana nazwy zmiennej
+$r_j$ na $r$ i całkowanie z użyciem twierdzenia
+Fubiniego dla ciągłych współczynników pokazują,
+że wszystkie $n$ składników mają tę samą
+wartość. Stąd dla $n\ge1$
+\[
+ b_n(t,s)=K(t,s)a_n-n\int_I K(t,r)b_{n-1}(r,s)\,
+                                      \mathrm d\lambda_1(r).
+\]
+Mnożymy przez $(-z)^n/n!$ i sumujemy po $n\ge1$,
+dodając składnik $b_0$. Znak i czynnik $n$
+w ostatniej całce dają po zmianie indeksu
+$-n(-z)^n/n!=z(-z)^{n-1}/(n-1)!$.
+Zbieżność jednostajna z
+\ref{rc:thm:fredholm-determinant-entire}
+pozwala zamienić szereg i całkę. Uzyskujemy
+pierwszą identyczność. Dla drugiej stosujemy tę
+samą identyczność do transponowanego jądra
+$K^{\mathrm T}(t,s)=K(s,t)$ (bez sprzężenia
+zespolonego). Transponowanie macierzy nie zmienia
+wyznacznika, więc wyznacznik główny pozostaje
+$D(z)$, a minor dla transponowanego jądra jest
+$D_z(s,t)$. Zamiana argumentów $s,t$ daje drugą
+identyczność.
+\end{proof}
+
+\begin{twierdzenie}[Zera wyznacznika i iloraz minora]
+\label{rc:thm:fredholm-determinant-zeros}
+Niech $T=T_K$ na $C(I;\mathbb C)$. Operator $I-zT$
+jest odwracalny wtedy i tylko wtedy, gdy $D(z)\ne0$.
+Wtedy jądro rezolwenty jest równe
+$R_z(t,s)=D_z(t,s)/D(z)$ i
+\[
+ (I-zT)^{-1}f(t)=f(t)+\frac{z}{D(z)}
+                      \int_I D_z(t,s)f(s)\,\mathrm d\lambda_1(s).
+\]
+\end{twierdzenie}
+\begin{proof}
+Niech $M_z$ oznacza operator o ciągłym jądrze $D_z$.
+Z obu identyczności minora
+\ref{rc:thm:fredholm-minor-identities} wynika
+$M_z=D(z)T+zTM_z=D(z)T+zM_zT$
+przez twierdzenie Fubiniego na zwartym kwadracie.
+Jeżeli $D(z)\ne0$, to obie kolejności mnożenia
+$I-zT$ przez $I+zM_z/D(z)$ dają $I$. Wobec
+tego $I-zT$ jest odwracalny i otrzymujemy wzór.
+Dla parametru regularnego z pierwszej identyczności
+wynika $M_z=D(z)(I-zT)^{-1}T$. Równość
+operatorów o ciągłych jądrach oznacza równość
+ich jąder punktowo (dowód w
+\ref{rc:prop:fredholm-kernel-equations}).
+Wobec \ref{rc:thm:fredholm-meromorphic-kernel}
+otrzymujemy $D_z=D(z)R_z$. Gdyby $D(z_0)=0$
+dla regularnego $z_0$, to w jego otoczeniu,
+gdzie $R_z$ jest holomorficzne w normie $C(I^2)$,
+z \ref{rc:thm:fredholm-determinant-entire}
+mielibyśmy
+\[
+ D'(z)=-D(z)\int_I R_z(t,t)\,\mathrm d\lambda_1(t).
+\]
+Funkcja po prawej stronie mnożąca $D(z)$
+jest holomorficzna i ograniczona lokalnie.
+Ponieważ $D(0)=1$, zera funkcji $D$ są izolowane,
+a w $z_0$ zero ma skończony rząd $m\ge1$.
+Lewa strona ma w $z_0$ zero rzędu $m-1$,
+prawa strona rzędu co najmniej $m$, sprzeczność.
+Zatem regularny parametr nie jest zerem $D$.
+\end{proof}
+
+\section{Krotność zera i jądro części głównej}
+
+\begin{lemat}[Ślad operatora całkowego skończonego rzędu]
+\label{rc:lem:trace-continuous-finite-rank-kernel}
+Jeżeli $J\in C(I^2)$ i $T_J:C(I)\to C(I)$ ma
+skończony rząd, to
+\[
+ \operatorname{tr} T_J=\int_I J(t,t)\,\mathrm d\lambda_1(t),
+\]
+gdzie ślad oznacza ślad macierzy ograniczenia
+$T_J$ do własnego skończenie wymiarowego obrazu
+(z wartością zero, gdy obraz jest zerowy).
+\end{lemat}
+\begin{proof}
+Niech $F=\operatorname{ran}T_J$ i wybierzmy
+bazę $e_1,\ldots,e_m$ przestrzeni $F$.
+Dla każdego $s\in I$ funkcja $J(\cdot,s)$
+należy do $F$: wybieramy ciąg nieujemnych
+ciągłych funkcji $\rho_n$ o całce $1$, o nośniku
+w $I\cap[s-1/n,s+1/n]$, na przykład
+znormalizowane funkcje trójkątne. Wówczas
+$T_J\rho_n\to J(\cdot,s)$ w normie supremum
+przez jednostajną ciągłość $J$.
+Przestrzeń $F$ jest domknięta jako skończenie
+wymiarowa. Funkcjonały współrzędnych $\ell_j$ na
+$F$ są ciągłe, stąd $b_j(s)=\ell_j(J(\cdot,s))$
+są ciągłe. Otrzymujemy
+$J(t,s)=\sum_{j=1}^m e_j(t)b_j(s)$ i
+$T_Je_i=\sum_j e_j\int_I b_j(s)e_i(s)\,\mathrm d\lambda_1(s)$.
+Ślad macierzy ograniczenia jest więc sumą
+$\sum_j\int_I b_j(s)e_j(s)\,\mathrm d\lambda_1(s)$,
+czyli całką z przekątnej.
+\end{proof}
+
+\begin{twierdzenie}[Algebraiczna krotność zera wyznacznika Fredholma]
+\label{rc:thm:fredholm-determinant-multiplicity}
+Jeżeli $z_0$ jest zerem $D$, to $z_0\ne0$, a jego
+rząd zerowania jest równy krotności algebraicznej
+wartości własnej $\mu=z_0^{-1}$ operatora $T_K$.
+\end{twierdzenie}
+\begin{proof}
+Niezerowość $z_0$ wynika z $D(0)=1$.
+Na mocy \ref{rc:thm:fredholm-determinant-zeros}
+oraz twierdzenia o stabilizacji jąder i rozkładzie
+przestrzeni (\atlasref{OP-11::thm:op11-generalized-eigenspace}{OP-11})
+istnieje rozkład topologiczny $C(I)=N\oplus Y$,
+niezmienniczy względem $T$, gdzie $N$ jest
+uogólnioną przestrzenią własną dla $\mu$,
+$\dim N=m<\infty$, $T|_N=\mu I_N+L$ z
+nilpotentnym $L$, a $I-z_0T|_Y$ jest odwracalny.
+Na $Y$ operator $T(I-zT)^{-1}$ jest holomorficzny
+w otoczeniu $z_0$. Na $N$ ma postać
+\[
+ (\mu I_N+L)
+ \sum_{j=0}^{k-1}\frac{z^jL^j}{(1-z\mu)^{j+1}},
+ \qquad L^k=0.
+\]
+Każda potęga $L^j$ dla $j\ge1$ ma ślad zero,
+co wynika z postaci Jordana operatora nilpotentnego.
+Ślad tej funkcji macierzowej jest więc
+$m\mu/(1-z\mu)=-m/(z-z_0)$.
+Niech $A_{-1}$ będzie współczynnikiem przy
+$(z-z_0)^{-1}$ w rozwinięciu Laurenta
+$T(I-zT)^{-1}$. Jego obraz zawiera się w $N$,
+a na $Y$ jest zerem. Ślad $A_{-1}$ wynosi $-m$:
+można go obliczyć na $N$, bo wybór bazy
+obrazu $A_{-1}$ i jej uzupełnienia do bazy $N$
+daje macierz blokową z zerowym blokiem dolnym.
+Z \ref{rc:thm:fredholm-meromorphic-kernel}
+wynika, że $A_{-1}$ ma ciągłe jądro będące
+współczynnikiem części głównej $R_z$.
+Lemat \ref{rc:lem:trace-continuous-finite-rank-kernel}
+daje, że residuum funkcji
+$\int_I R_z(t,t)\,\mathrm d\lambda_1(t)$
+w $z_0$ wynosi $-m$ (całkowanie na przekątnej
+jest ciągłym funkcjonałem na $C(I^2)$).
+Natomiast dla $z$ regularnych w przebitym
+otoczeniu $z_0$ wzory z
+\ref{rc:thm:fredholm-determinant-entire} i
+\ref{rc:thm:fredholm-determinant-zeros} dają
+\[
+ \frac{D'(z)}{D(z)}=-\int_I R_z(t,t)\,\mathrm d\lambda_1(t).
+\]
+Jeśli $D(z)=(z-z_0)^q h(z)$, $h(z_0)\ne0$,
+to lewa strona ma residuum $q$, ponieważ
+$D'/D=q/(z-z_0)+h'/h$.
+Porównanie residuów daje $q=m$.
+\end{proof}
+
+\section{Przykłady wyznaczników}
+
+\begin{przyklad}[Jądro rzędu jeden i jego klasyczny wyznacznik]
+\label{rc:ex:fredholm-determinant-rank-one}
+Dla $K(t,s)=a(t)b(s)$ z $a,b\in C(I)$
+każda macierz w definicji wyznacznika lub minora
+ma rząd nie większy niż jeden. Wyznaczniki
+rozmiarów co najmniej dwa znikają. Stąd
+\[
+ D(z)=1-z\int_I a(r)b(r)\,\mathrm d\lambda_1(r),
+ \qquad D_z(t,s)=a(t)b(s).
+\]
+Dla $K(t,s)=t s$ na $[0,1]$ otrzymujemy
+$D(z)=1-z/3$, a dla $z\ne3$
+$R_z(t,s)=ts/(1-z/3)$. Jedyny rezonans $z=3$
+jest prosty, zgodnie z jednoelementową
+niezerową częścią widma operatora
+i jego jednowymiarową przestrzenią własną.
+Dla $K(t,s)=t-1/2$ na tym samym przedziale całka
+przekątnej wynosi zero i $D(z)=1$ dla wszystkich
+$z$, mimo że operator nie jest zerem.
+\end{przyklad}
+
+\begin{przyklad}[Dwa niezależne składniki jądra]
+\label{rc:ex:fredholm-determinant-two-kernel}
+Na $I=[0,1]$ połóżmy $\phi_0(t)=1$,
+$\phi_1(t)=\sqrt{12}(t-1/2)$.
+Są to ortonormalne funkcje rzeczywiste w $L^2(I)$:
+całka $\phi_1$ wynosi zero, a
+$\int_0^1 12(t-1/2)^2\,\mathrm d\lambda_1(t)=1$.
+Niech $K(t,s)=c\phi_0(t)\phi_0(s)+d\phi_1(t)\phi_1(s)$.
+Wówczas wyznacznik rozmiaru dwa w całce $a_2$
+jest równy
+$cd(\phi_0(r_1)\phi_1(r_2)-\phi_1(r_1)\phi_0(r_2))^2$.
+Całka po kwadracie wynosi $2cd$ przez
+ortonormalność i twierdzenie Fubiniego.
+Wyznaczniki rozmiarów większych niż dwa znikają,
+a $a_1=c+d$. Otrzymujemy
+$D(z)=1-(c+d)z+cdz^2=(1-zc)(1-zd)$.
+Gdy $c=d\ne0$, zero jest podwójne, chociaż
+odwrotność ma biegun prosty: jest to mnożnik
+$(1-zc)^{-1}$ na dwuwymiarowym obrazie $T$,
+a identyczność na jego jądrze. To ponownie
+odróżnia rząd zera wyznacznika od rzędu bieguna.
+\end{przyklad}

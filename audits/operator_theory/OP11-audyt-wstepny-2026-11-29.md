@@ -1,0 +1,5 @@
+# OP11 — audyt wstępny, 29.11.2026
+
+Migawka 434baa06cae8d3c2ed698046088d41debc6e512c. Źródło AF30 0f92ee77ec7c17e1ede38cec361ce55667a7f8a4: thm:riesz-schauder30, ex:diagonal-spectrum30, ex:volterra-spectrum30. Zamiast powielać dowód alternatywy Fredholma, wykorzystano OP05; zwartość, lemat Riesza i ideał z OP04, ogólną teorię widma z OP09/10. Zachowano wszystkie historyczne etykiety AF30. Dodano stabilizację obrazów, rozkład topologiczny na uogólnioną przestrzeń własną i obraz potęgi, odwracalność ograniczenia, lokalną postać rezolwenty i klasyfikację zera w przykładach. Sprawdzono 8 etykiet, 16 wystąpień odsyłaczy i bilans środowisk; cele w OP04/05/09/10/11. Kandydat nieaktywny, bez kompilacji, CI, PDF i pełnego cross-checku archiwalnego.
+
+OP10: CI książki 46270939150 success dla aktywacji 2df2ecc49fa6f6e5d721316e97043bb672c0e789, terminologia 46270938881 success, artefakt 15314510162 (640488 bajtów archiwum) dostępny. CI Atlasu 46270938789 cancelled; PDF niepobrany i nieobejrzany. Nie zaliczono czystej stabilizacji.

@@ -1,0 +1,3 @@
+# AMM27 — odbiór techniczny
+
+Dokładne źródło produkcyjne 4ca67b6958bcab74665e382c7d83f8d0e5d1fbd6, blob d96a5ff443a834ee2c78be1dd46204f8d52f75c6. Metric measure analysis 52050613268, canonical 52050613321, notation 52050613366, router1/3 52050613424, full app 52050613285 SUCCESS. Artefakt AMM-PDF 17952875148, ZIP SHA256 991a2134e3f80b3a5f442c4abb45ae3ec0b3dea72a6bed10eed05447fae3e329 zgodny z metadanymi. PDF SHA256 e23bbde8fa79047e1d15416cf1d8d5b533e79acc0cc3839f69775b241a6a19d5, 117 stron, 306 linków wszystkie poprawne, 119 zakładek; strony fizyczne 115–117 wyrenderowane i obejrzane, log czysty. Bez częściowego PDF na polecenie użytkownika.

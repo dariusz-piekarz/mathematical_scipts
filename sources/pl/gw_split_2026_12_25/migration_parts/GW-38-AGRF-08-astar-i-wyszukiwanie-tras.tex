@@ -1,0 +1,542 @@
+\section{Algorytm A* i poprawna heurystyka}
+\label{sec:tg-weighted-astar}
+
+Niech $w(a)\geq0$ i niech
+$t$ będzie ustalonym celem.
+Heurystyka $h\colon V\to\mathbb R_{\geq0}$
+z $h(t)=0$ jest \emph{dopuszczalna},
+gdy $h(v)\leq\delta(v,t)$
+dla wszystkich $v$ mogących
+dojść do $t$. Jest \emph{spójna},
+gdy $h(u)\leq w(u,v)+h(v)$
+dla każdego łuku $u\to v$.
+Spójność implikuje dopuszczalność: sumując nierówności
+wzdłuż dowolnej ścieżki od $v$ do $t$, otrzymujemy
+$h(v)\leq w(P)+h(t)=w(P)$, a następnie bierzemy infimum.
+
+Algorytm A* wybiera wierzchołki
+z kolejki według
+$f(v)=g(v)+h(v)$, gdzie
+$g(v)$ jest najlepszym dotąd
+kosztem od $s$ do $v$.
+Przy poprawie $g(v)$
+aktualizujemy też rodzica.
+Dla heurystyki spójnej
+możemy trwale zamknąć
+wierzchołek po pierwszym
+pobraniu z aktualnym kluczem.
+Dokładniej, dla ustalonego źródła $s\in V$:
+\begin{enumerate}
+\item Ustawiamy $g[s]=0$, $g[v]=+\infty$ dla $v\ne s$,
+      $p[v]=\mathrm{NIL}$ dla $v\in V$ oraz $S=\varnothing$.
+      Wstawiamy do kolejki $(h(s),s)$.
+\item Pobieramy parę $(k,u)$ o najmniejszym kluczu.
+      Pomijamy wpis, jeśli $k\ne g[u]+h(u)$ albo $u\in S$.
+      Jeżeli $u=t$, zwracamy $g[t]$. W przeciwnym
+      razie dołączamy $u$ do $S$.
+\item Dla każdego łuku $u\to v$ sprawdzamy ścisłą
+      poprawę $g[u]+w(u,v)<g[v]$. W wersji bez
+      ponownego otwierania pomijamy $v\in S$.
+      Po poprawie ustawiamy $g[v]=g[u]+w(u,v)$,
+      $p[v]=u$, usuwamy $v$ z $S$, jeśli do niego
+      należy, i wstawiamy $(g[v]+h(v),v)$ do kolejki.
+      Wracamy do kroku 2.
+\end{enumerate}
+Jeżeli kolejka jest pusta przed pobraniem $t$,
+zwracamy informację o braku drogi. Wersja z ponownym
+otwieraniem różni się wyłącznie tym, że nie pomijamy
+zamkniętego $v$ przy sprawdzaniu ścisłej poprawy.
+
+\begin{twierdzenie}[Poprawność algorytmu A*]
+\label{thm:tg-weighted-astar}
+Niech $D=(V,A)$ będzie skończonym grafem skierowanym,
+$s,t\in V$, wagi będą nieujemne, a $h$
+będzie nieujemna i spójna,
+przy czym $h(t)=0$.
+Algorytm A* bez ponownego
+otwierania zamkniętych
+wierzchołków zwraca
+$\delta(s,t)$ albo
+stwierdza brak drogi.
+\end{twierdzenie}
+\begin{proof}
+Wprowadźmy zredukowane
+wagi $w_h(u,v)=w(u,v)+h(v)-h(u)$,
+które są nieujemne ze spójności.
+Wzdłuż dowolnego spaceru
+$P$ od $s$ do $v$ zachodzi
+$w_h(P)=w(P)+h(v)-h(s)$.
+Zatem najkrótsze drogi nie
+zmieniają się po redukcji.
+Klucz algorytmu Dijkstry dla wag
+$w_h$ jest równy
+$g(v)+h(v)-h(s)$,
+czyli kluczowi A*
+pomniejszonemu o stałą $h(s)$.
+Również relaksacje są równoważne: jeśli
+$d_h(u)=g(u)+h(u)-h(s)$, to
+$d_h(u)+w_h(u,v)=g(u)+w(u,v)+h(v)-h(s)$.
+Zatem poprawa etykiety $d_h(v)$ zachodzi dokładnie
+wtedy, gdy poprawia się $g(v)$. Początkowe etykiety
+spełniają tę samą zależność. Przy jednakowej regule
+rozstrzygania remisów algorytmy wybierają więc
+wierzchołki w tej samej kolejności. Po ustaleniu $t$
+twierdzenie \ref{thm:tg-weighted-dijkstra} daje
+$d_h(t)=\delta(s,t)-h(s)$, a zatem $g(t)=\delta(s,t)$.
+Jeżeli kolejka opróżni się wcześniej, $t$ jest nieosiągalny,
+ponieważ redukcja nie zmienia zbioru łuków.
+\end{proof}
+
+\begin{uwaga}[Ponowne otwieranie]
+Jeżeli heurystyka jest
+dopuszczalna, ale niespójna,
+poprawa kosztu $g(v)$
+może nadejść po zamknięciu $v$.
+Dla zachowania dokładności
+trzeba wtedy ponownie
+otwierać wierzchołki.
+Nie wolno automatycznie
+stosować wariantu
+bez ponownych otwarć.
+Dla $h\equiv0$ A*
+redukuje się do algorytmu Dijkstry.
+\end{uwaga}
+
+\begin{twierdzenie}[Algorytm A* z ponownym otwieraniem]
+\label{thm:tg-weighted-astar-reopen}
+Niech $D=(V,A)$ będzie skończonym grafem skierowanym
+o nieujemnych wagach, $s,t\in V$, a $h$ heurystyką
+dopuszczalną, niekoniecznie spójną, z $h(t)=0$.
+Jeżeli po każdej ścisłej poprawie kosztu $g(v)$
+wierzchołek $v$ jest ponownie umieszczany w kolejce,
+a wpisy nieaktualne są pomijane, to A* zatrzymany
+po pobraniu celu z aktualnym kluczem znajduje
+koszt $\delta(s,t)$ lub stwierdza brak drogi.
+\end{twierdzenie}
+\begin{proof}
+Każda skończona wartość $g(v)$ jest kosztem spaceru,
+więc nie może być mniejsza od $\delta(s,v)$.
+Załóżmy, że cel $t$ jest osiągalny i że
+algorytm miałby pobrać $t$ z kosztem
+$g(t)>\delta(s,t)$. Wybierzmy najkrótszą ścieżkę
+$P=(s=v_0,\ldots,v_r=t)$. Na tej ścieżce
+istnieje wówczas wierzchołek $v_i$ oczekujący
+na przetworzenie z optymalnym kosztem
+$g(v_i)=\delta(s,v_i)$.
+Rozważmy stan tuż przed pobraniem celu i wybierzmy
+pierwszy indeks $i$, dla którego $v_i$ nie został jeszcze
+przetworzony z optymalną etykietą. Indeks istnieje,
+gdyż etykiety nie rosną, a bieżąca etykieta celu jest
+większa od optymalnej. Jeśli $i=0$, źródło ma od
+inicjalizacji optymalną etykietę zero. Jeśli $i>0$,
+to przy przetwarzaniu $v_{i-1}$ z optymalną etykietą
+relaksacja łuku do $v_i$ zapewniła
+$g(v_i)\leq\delta(s,v_{i-1})+w(v_{i-1},v_i)=\delta(s,v_i)$.
+Ostatnia równość wynika z optymalności prefiksów $P$.
+Niezmiennik relaksacji daje nierówność przeciwną.
+Od chwili uzyskania optymalnej etykiety nie mogła już
+nastąpić jej ścisła poprawa. Odpowiadający jej wpis
+został dodany przy inicjalizacji lub poprawie i nadal
+znajduje się w kolejce, gdyż inaczej $v_i$ zostałby
+przetworzony z optymalną etykietą, wbrew wyborowi $i$.
+Dopuszczalność heurystyki daje
+\[
+f(v_i)=\delta(s,v_i)+h(v_i)
+\leq\delta(s,v_i)+\delta(v_i,t)=\delta(s,t).
+\]
+Natomiast $f(t)=g(t)>\delta(s,t)$.
+Cel nie mógłby zatem zostać pobrany jako minimum
+kolejki, sprzeczność. Każda skuteczna poprawa ma świadectwo w postaci
+ścieżki prostej. Istotnie, indukcyjnie przechowujmy
+w dowodzie ścieżkę świadczącą o każdej wartości $g(u)$,
+której wszystkie prefiksy były wcześniej wartościami
+odpowiednich etykiet. Jeśli przedłużenie do $v$ powtarza
+wierzchołek $v$, jego koszt jest nie mniejszy od kosztu
+wcześniejszego prefiksu do $v$, gdyż wagi są nieujemne.
+Bieżąca etykieta $g(v)$ jest nie większa od tamtej
+wartości, więc ścisła poprawa jest niemożliwa.
+Każda skuteczna relaksacja zachowuje zatem własność
+świadectwa. Skończona liczba ścieżek prostych i ścisłość
+popraw gwarantują zakończenie algorytmu. Gdy kolejka
+jest pusta, każdy osiągalny wierzchołek musiał zostać
+odkryty: w przeciwnym razie pierwszy nieodkryty
+wierzchołek na ścieżce od $s$ zostałby odkryty przy
+przetwarzaniu poprzednika. Jeśli cel nie został pobrany,
+nie jest więc osiągalny.
+\end{proof}
+
+\begin{przyklad}[Dlaczego należy ponownie otwierać wierzchołki]
+\label{ex:tg-astar-reopen}
+Weźmy łuki $s\to a$ o wadze $4$,
+$s\to b$ o wadze $2$, $b\to a$ o wadze $1$,
+$a\to t$ o wadze $10$ i $b\to t$ o wadze $30$.
+Niech $h(s)=0$, $h(a)=0$, $h(b)=10$, $h(t)=0$.
+Heurystyka jest dopuszczalna, ponieważ
+$\delta(b,t)=11$ i $\delta(a,t)=10$,
+ale nie jest spójna: $h(b)>w(b,a)+h(a)$.
+Po rozwinięciu $s$ algorytm pobiera $a$ z kosztem
+$g(a)=4$, gdyż jego klucz wynosi $4$,
+podczas gdy klucz $b$ wynosi $12$.
+Następnie przetwarza $b$ i poprawia koszt
+$a$ do $3$. Wariant, który nie otwiera
+ponownie $a$, zwróci koszt $14$.
+Wariant poprawny jeszcze raz przetwarza $a$
+i zwraca koszt $13$, realizowany przez
+$s\to b\to a\to t$.
+\end{przyklad}
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[>=Stealth,scale=.9]
+\node[tgBlueVertex] (s) at (0,0) {$s$};
+\node[tgVertex] (a) at (3,1.4) {$a$};
+\node[tgVertex] (b) at (3,-1.4) {$b$};
+\node[tgTealVertex] (t) at (6,0) {$t$};
+\draw[->,tgGhost] (s)--node[above left,font=\small] {$4$} (a);
+\draw[->,tgTree] (s)--node[below left,font=\small] {$2$} (b);
+\draw[->,tgTree] (b)--node[left,font=\small] {$1$} (a);
+\draw[->,tgTree] (a)--node[above right,font=\small] {$10$} (t);
+\draw[->,tgGhost] (b)--node[below right,font=\small] {$30$} (t);
+\node[above=4pt of a,font=\small] {$h(a)=0$};
+\node[below=4pt of b,font=\small] {$h(b)=10$};
+\node[left=4pt of s,font=\small] {$h(s)=0$};
+\node[right=4pt of t,font=\small] {$h(t)=0$};
+\end{tikzpicture}
+\caption{Dopuszczalna, niespójna heurystyka z przykładu
+\ref{ex:tg-astar-reopen}. Poprawna ścieżka (wyróżniona)
+wymaga ponownego otwarcia wierzchołka $a$.}
+\label{fig:gw-astar-reopen}
+\end{figure}
+
+\begin{przyklad}[Heurystyka euklidesowa]
+Jeżeli wierzchołki mają
+pozycje $x_v\in\mathbb R^2$
+i $w(u,v)\geq\|x_u-x_v\|_2$,
+to $h(v)=\|x_v-x_t\|_2$
+jest spójna na mocy
+nierówności trójkąta.
+Jeśli wagi mierzą czas jazdy, wystarczy założyć,
+że dla pewnego $M>0$ każdy łuk spełnia
+$w(u,v)\geq\|x_u-x_v\|_2/M$ (na przykład $M$
+jest górnym ograniczeniem prędkości).
+Wtedy $h(v)=\|x_v-x_t\|_2/M$ jest spójna
+na mocy tej samej nierówności trójkąta.
+\end{przyklad}
+
+\section{Dwukierunkowy algorytm Dijkstry}
+\label{sec:tg-weighted-bidir}
+
+Dla zapytania $s\to t$
+uruchamiamy algorytm Dijkstry
+od $s$ po zwykłych
+łukach oraz od $t$
+po łukach odwróconych.
+Niech $d_F(v)$ i $d_B(v)$
+oznaczają znane koszty
+dojścia do $v$ odpowiednio
+z $s$ i wstecz z $t$.
+Gdy obie wartości są
+skończone, koszt
+$d_F(v)+d_B(v)$
+jest górnym ograniczeniem
+odległości od $s$ do $t$.
+Początkowo $d_F(s)=d_B(t)=0$, pozostałe etykiety
+mają wartość $+\infty$. Ustawiamy $\mu=0$ dla $s=t$,
+a w przeciwnym razie $\mu=+\infty$.
+Przy każdej zmianie etykiety w dowolnym kierunku
+aktualizujemy $\mu$ minimum z sumą $d_F(v)+d_B(v)$
+dla zmienionego wierzchołka $v$. Niezmiennik:
+$\mu=\min_{v\in V}(d_F(v)+d_B(v))$,
+gdyż po inicjalizacji etykiety mogą tylko maleć,
+a każda ich poprawa
+aktualizuje odpowiednią sumę. W szczególności przy
+przeglądaniu łuku $u\to v$ w przód lub wstecz uwzględniamy
+kandydata $d_F(u)+w(u,v)+d_B(v)$: relaksacja lub wcześniejsze ustalenie etykiety
+zapewnia, że odpowiednia suma etykiet po tej
+operacji nie jest większa od kosztu kandydata.
+Dotyczy to również przypadku braku ścisłej poprawy,
+gdy nie aktualizujemy wpisu.
+W każdym kroku wykonujemy pełne przetworzenie jednego
+wierzchołka w jednym z kierunków, pomijając nieaktualne
+wpisy oraz wpisy wierzchołków już ustalonych.
+Minimum pustej kolejki oznaczamy przez $+\infty$.
+
+\begin{stwierdzenie}[Kryterium zakończenia]
+\label{prop:tg-weighted-bidir}
+Niech $D=(V,A)$ będzie skończonym grafem skierowanym
+o nieujemnych wagach i $s,t\in V$.
+Dla opisanego algorytmu, gdy po pełnym przetworzeniu
+wierzchołka (lub po inicjalizacji) minima aktualnych
+kluczy w dwóch kolejkach są równe $k_F,k_B$,
+warunek $k_F+k_B\geq\mu$
+pozwala bezpiecznie
+zakończyć wyszukiwanie
+i zwrócić $\mu=\delta(s,t)$ (wartość $+\infty$
+oznacza brak spaceru). Warunek obejmuje również
+opróżnienie którejkolwiek kolejki.
+Samo pierwsze spotkanie
+frontów nie jest wystarczające.
+\end{stwierdzenie}
+\begin{proof}
+Każda skończona wartość $\mu$ jest kosztem rzeczywistego
+spaceru z $s$ do $t$, więc $\delta(s,t)\leq\mu$.
+Jeżeli $t$ jest nieosiągalny z $s$, żadna taka wartość
+nie może powstać i $\mu=+\infty$. Dalej rozważamy
+przypadek skończonej odległości.
+Przypuśćmy, że $\delta(s,t)<\mu$ i wybierzmy
+ścieżkę najkrótszą $P=(v_0=s,\ldots,v_r=t)$.
+Niech $S_F$ i $S_B$ oznaczają zbiory wierzchołków
+ustalonych odpowiednio przez przeszukiwanie od $s$
+i od $t$ po odwróconych łukach.
+Nie wszystkie wierzchołki $P$ mogą leżeć w $S_F$:
+w przeciwnym razie podczas przetwarzania $t$
+otrzymalibyśmy $\mu\leq\delta(s,t)$.
+Analogicznie nie wszystkie leżą w $S_B$.
+
+Niech $i$ będzie najmniejszym indeksem, dla którego
+$v_i\notin S_F$, a $j$ największym indeksem, dla
+którego $v_j\notin S_B$. Jeśli $i\leq j$, to po
+ustaleniu poprzednika $v_i$ (lub od samej inicjalizacji,
+gdy $i=0$) otrzymujemy
+$d_F(v_i)\leq w(v_0,\ldots,v_i)$.
+Podobnie
+$d_B(v_j)\leq w(v_j,\ldots,v_r)$.
+Ponieważ wszystkie wagi są nieujemne,
+\[
+k_F+k_B\leq d_F(v_i)+d_B(v_j)
+\leq w(P)=\delta(s,t)<\mu,
+\]
+co przeczy warunkowi zatrzymania.
+
+Niech więc $i>j$. Jeśli $i=j+1$,
+łuk $v_j\to v_{j+1}$ łączy wierzchołek
+ustalony od $s$ z wierzchołkiem ustalonym
+od $t$. Przy przeglądaniu tego łuku
+przez późniejsze z obu przeszukiwań
+aktualizacja kandydata daje
+$\mu\leq\delta(s,t)$, sprzeczność.
+Jeśli $i\geq j+2$, wierzchołek $v_{j+1}$
+należy do obu zbiorów ustalonych.
+Kandydat przechodzący przez ten wierzchołek
+również ma koszt co najwyżej $w(P)$.
+W każdym przypadku otrzymujemy sprzeczność,
+a więc $\mu=\delta(s,t)$.
+\end{proof}
+
+\section{Hierarchie kontrakcji: szybkie zapytania po przygotowaniu grafu}
+\label{sec:tg-weighted-ch}
+
+Opisujemy dokładną wersję
+dla skończonego grafu
+\emph{nieskierowanego}
+o \emph{dodatnich} wagach.
+Ustalmy bijekcję numerującą wierzchołki
+$\rho\colon V\to\{1,\ldots,n\}$.
+Kontraktujemy kolejne
+wierzchołki od
+najmniejszego numeru.
+Przy usuwaniu $v$,
+dla każdej pary jego
+różnych aktualnych sąsiadów
+$u,z$ o większym
+numerze dodajemy
+\emph{skrót} $uz$
+o wadze $w(u,v)+w(v,z)$,
+jeśli nie ma jeszcze
+krawędzi o wadze
+nie większej.
+Każdy skrót pamięta dwie konkretne krawędzie,
+które zastąpił, wraz z ich wagami w chwili utworzenia.
+Jeżeli później powstaje tańszy skrót między tymi
+samymi końcami, wcześniejszego zapisu nie usuwamy
+z danych służących do rozwijania skrótów.
+Odwołania skrótu prowadzą wyłącznie do krawędzi
+oryginalnych lub wcześniej utworzonych skrótów;
+rekurencyjne rozwijanie kończy się więc i zachowuje wagę.
+
+\begin{lemat}[Zachowanie odległości]
+\label{lem:tg-weighted-ch}
+Po kontrakcji wierzchołków
+o numerach $1,\ldots,k$
+odległości między
+pozostałymi wierzchołkami
+w grafie aktywnym są
+równe odległościom
+w grafie oryginalnym.
+\end{lemat}
+\begin{proof}
+Indukcja względem $k$.
+Dla dwóch różnych pozostałych wierzchołków o skończonej
+odległości wybieramy najkrótszą ścieżkę w grafie aktywnym
+przed kontrakcją. Dodatniość wag pozwala wybrać ją prostą.
+Jeśli zawiera $v$, to $v$ jest wierzchołkiem wewnętrznym
+i występuje dokładnie raz, a jego sąsiedzi $u,z$ są różni.
+Fragment $u-v-z$ zastępujemy skrótem lub istniejącą
+krawędzią o nie większej wadze. Jeśli ścieżka pomija $v$,
+pozostaje dostępna. Odległość po kontrakcji nie wzrasta.
+Odwrotnie, każdą nową krawędź można zastąpić spacerem
+w poprzednim grafie o tej samej wadze. Każdy spacer
+po kontrakcji ma więc odpowiednik przed kontrakcją
+o tej samej wadze. Odległość nie maleje; argument ten
+wyklucza również powstanie połączenia między wcześniej
+nieosiągalnymi wierzchołkami. Dla równych końców obie
+odległości są zerowe.
+\end{proof}
+
+W grafie rozszerzonym
+zachowujemy wszystkie
+oryginalne krawędzie
+i dodane skróty.
+W grafie aktywnym wystarczy przechowywać najtańszą
+krawędź dla każdej pary aktywnych końców: zastąpienie
+droższej krawędzi nie zwiększa kosztu żadnego spaceru.
+W grafie rozszerzonym można analogicznie używać
+najtańszej krawędzi dla każdej pary końców, zachowując
+jej świadectwo rozwinięcia oraz wszystkie rekordy,
+do których ono się odwołuje. Wyszukiwanie
+prowadzimy tylko
+po łukach o
+\emph{rosnącym} numerze,
+czyli w grafie
+$D_\uparrow$.
+Niech $d_\uparrow(u,v)$
+oznacza odległość
+w takim grafie
+skierowanym.
+
+\begin{twierdzenie}[Dokładne zapytanie CH]
+\label{thm:tg-weighted-ch-query}
+Dla dowolnych wierzchołków
+$s,t$ oryginalnego
+grafu zachodzi
+\[
+\delta(s,t)=
+\min_{x\in V}
+\{d_\uparrow(s,x)+d_\uparrow(t,x)\}.
+\]
+Dwa uruchomienia algorytmu Dijkstry po
+łukach rosnących numerach,
+z $s$ oraz z $t$,
+pozwalają obliczyć
+prawą stronę.
+\end{twierdzenie}
+\begin{proof}
+Dla każdego $x$ o skończonych obu odległościach
+wybieramy najkrótsze ścieżki w górę od $s$ i od $t$.
+Odwracamy drugą z nich, co jest dozwolone w grafie
+nieskierowanym, i łączymy obie w $x$.
+Otrzymujemy spacer od $s$ do $t$ w grafie rozszerzonym
+o wadze $d_\uparrow(s,x)+d_\uparrow(t,x)$.
+Rozwinięcie skrótów
+nie zmienia kosztu,
+więc prawa strona
+nie jest mniejsza
+od $\delta(s,t)$.
+
+Jeśli $t$ jest nieosiągalny z $s$, rozwijanie skrótów
+wyklucza istnienie skończonego kandydata, więc obie
+strony są równe $+\infty$. W przeciwnym razie
+weźmy ścieżkę najkrótszą.
+Jeśli jej ciąg numerów
+ma lokalne minimum,
+to podczas kontrakcji
+odpowiedniego wierzchołka
+utworzono skrót między
+jego sąsiadami albo
+pozostawiono krawędź
+nie droższą.
+Zastąpmy ten fragment.
+Wybieramy za każdym razem lokalne minimum o najmniejszym
+numerze. Oryginalne krawędzie istniały od początku,
+a wcześniej użyte skróty powstały przy
+kontrakcjach o mniejszym numerze. W chwili
+kontrakcji rozpatrywanego minimum ich końce
+były aktywne, więc dla każdej z tych par
+końców była dostępna krawędź o wadze co najwyżej
+wagi rozpatrywanej krawędzi (mogła ją wcześniej
+zastąpić jeszcze tańsza krawędź). Istotnie, po usunięciu
+minimum nowe lokalne minima mogą powstać tylko przy jego
+sąsiadach, mających większe numery. Każde zastąpienie usuwa
+jeden wierzchołek ze ścieżki i nie zwiększa kosztu.
+Po skończonej liczbie kroków otrzymujemy ścieżkę bez
+lokalnego minimum numerów. Ponieważ numery są różne,
+następstwo spadku i wzrostu jest niemożliwe; numery
+najpierw rosną, a potem maleją (jedna część może być pusta).
+Obie połowy od końców
+do wierzchołka
+o największym numerze
+są ścieżkami w górę.
+Prawa strona nie
+przekracza więc
+$\delta(s,t)$.
+\end{proof}
+
+\begin{uwaga}[Koszt przygotowania]
+Wariant dodający wszystkie
+skróty jest dokładny, ale
+w najgorszym przypadku
+może stworzyć graf gęsty.
+Praktyczne CH ograniczają
+liczbę skrótów za pomocą
+poszukiwania ścieżek
+omijających kontraktowany
+wierzchołek i dobrze
+dobranej kolejności kontrakcji.
+Zmiana wag może wymagać
+przebudowy struktury.
+Nie jest to zatem
+uniwersalnie najszybsza
+metoda dla pojedynczego
+zapytania; jej siła
+tkwi często w wielu
+zapytaniach na
+tej samej sieci drogowej.
+\end{uwaga}
+
+\section{Porównanie i wybór algorytmu}
+\label{sec:tg-weighted-summary}
+
+\begin{itemize}[leftmargin=2em,itemsep=3pt]
+\item \textbf{BFS}: koszty jednostkowe, graf nieważony.
+\item \textbf{BFS 0--1}: wagi z $\{0,1\}$, kolejka dwukierunkowa.
+\item \textbf{DAG}: dowolne rzeczywiste wagi, jedno źródło,
+      jeden przebieg według porządku topologicznego.
+\item \textbf{Algorytm Dijkstry}: nieujemne wagi, jedno źródło
+      albo pojedyncza para wierzchołków.
+\item \textbf{Algorytm Bellmana--Forda}: dopuszczalne wagi ujemne,
+      wyznaczanie odległości i wykrywanie osiągalnych cykli ujemnych.
+\item \textbf{Algorytm Floyda--Warshalla}: odległości między
+      wszystkimi parami wierzchołków.
+\item \textbf{Algorytm Johnsona}: wszystkie pary, także wagi ujemne,
+      pod warunkiem braku cykli ujemnych.
+\item \textbf{Algorytm A*}: jedno zapytanie do celu, nieujemne
+      wagi i dopuszczalna heurystyka; przy heurystyce
+      niespójnej konieczne jest ponowne otwieranie.
+\item \textbf{Dwukierunkowy algorytm Dijkstry}: jedna para wierzchołków,
+      nieujemne wagi i przeszukiwanie wsteczne.
+\item \textbf{CH}: wiele zapytań na wstępnie przygotowanej
+      sieci o dodatnich wagach; czas przygotowania
+      i zajętość pamięci są częścią kosztu metody.
+\end{itemize}
+
+A* zwykle przetwarza mniej
+wierzchołków, gdy potrafimy
+podać informacyjną,
+dopuszczalną heurystykę.
+CH może oferować
+znacznie krótsze czasy
+zapytań na sieciach
+drogowych po kosztownym
+przygotowaniu indeksu.
+Każde porównanie
+wymaga rzeczywistych
+danych i benchmarku.
+
+\begin{uwaga}[Literatura]
+R. Geisberger, P. Sanders,
+D. Schultes, D. Delling,
+\emph{Contraction Hierarchies:
+Faster and Simpler Hierarchical
+Routing in Road Networks},
+WEA 2008.
+\end{uwaga}

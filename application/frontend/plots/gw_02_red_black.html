@@ -1,0 +1,142 @@
+<!doctype html>
+<html lang="pl">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<script src="plotly-3.3.1.min.js"></script>
+<style>
+body{font:15px system-ui;margin:12px;color:#0f172a}h2{font-size:19px;margin:5px 0}
+#plot{height:400px}button,input,select{padding:7px;margin:3px;max-width:100%}
+.controls,.steps{display:flex;align-items:center;gap:4px;flex-wrap:wrap}
+#step{flex:1;min-width:100px}#status{min-height:44px;background:#f1f5f9;padding:8px;border-radius:6px}
+#invariants{font-size:13px;color:#334155} button:disabled{opacity:.5}
+</style>
+<h2>Drzewa czerwono-czarne: wstawianie i usuwanie</h2>
+<div class="controls"><label>Klucz <input id="key" type="number" step="1" value="20" aria-label="Klucz"></label>
+<button id="insert">Wstaw</button><button id="remove">Usuń</button><button id="search">Szukaj</button>
+<button id="reset">Puste drzewo</button><button id="demo">Przykład</button></div>
+<div class="steps"><button id="prev">Wstecz</button><input id="step" type="range" min="0" max="0" value="0" aria-label="Krok operacji"><button id="next">Dalej</button><button id="play">Animacja</button></div>
+<div id="plot"></div><p id="status" aria-live="polite"></p><p id="invariants"></p>
+<script>
+/* Engine: one shared NIL; its parent is updated only by transplant for the current deletion. */
+class RBTree {
+ constructor(){this.nil={k:null,c:'B'};this.nil.l=this.nil.r=this.nil.p=this.nil;this.root=this.nil;this.frames=[];this.serial=0}
+ node(k){return {k,c:'R',l:this.nil,r:this.nil,p:this.nil,id:++this.serial}}
+ find(k){let v=this.root,path=[];while(v!==this.nil){path.push(v.k);if(v.k===k)return {v,path};v=k<v.k?v.l:v.r}return {v:this.nil,path}}
+ min(v){while(v.l!==this.nil)v=v.l;return v}
+ keys(){let xs=[];let visit=v=>{if(v===this.nil)return;visit(v.l);xs.push(v.k);visit(v.r)};visit(this.root);return xs}
+ valid(){
+  let count=0,errors=[],seen=new Set(),nil=this.nil;
+  if(this.root!==nil && (this.root.c!=='B'||this.root.p!==nil))errors.push('korzeń');
+  const walk=(v,lo,hi,p)=>{
+   if(v===nil)return {b:0,h:-1};
+   if(seen.has(v)){errors.push('cykl');return {b:0,h:0}}seen.add(v);count++;
+   if(v.p!==p||!(lo<v.k&&v.k<hi))errors.push('BST/rodzic');
+   if(v.c==='R'&&(v.l.c==='R'||v.r.c==='R'))errors.push('czerwone sąsiedztwo');
+   let l=walk(v.l,lo,v.k,v),r=walk(v.r,v.k,hi,v);
+   if(l.b!==r.b)errors.push('czarna wysokość');
+   return {b:l.b+(v.c==='B'?1:0),h:1+Math.max(l.h,r.h)};
+  };
+  let s=walk(this.root,-Infinity,Infinity,nil);return {ok:errors.length===0,errors:[...new Set(errors)],count,h:s.h,b:s.b}
+ }
+ snap(msg,focus=[],deficit=null){
+  let nodes=[],edges=[],nil=this.nil;
+  function walk(v,depth){if(v===nil)return;walk(v.l,depth+1);nodes.push({k:v.k,c:v.c,x:nodes.length,y:-depth});if(v.l!==nil)edges.push([v.k,v.l.k]);if(v.r!==nil)edges.push([v.k,v.r.k]);walk(v.r,depth+1)}
+  walk(this.root,0);let deficitText='';
+  if(deficit===nil&&nil.p!==nil)deficitText='NIL przy '+nil.p.k;
+  else if(deficit&&deficit!==nil)deficitText=String(deficit.k);
+  this.frames.push({nodes,edges,msg,focus:[...focus],deficit:deficitText,check:this.valid()})
+ }
+ left(x){let y=x.r;if(y===this.nil)throw Error('rotation left NIL');x.r=y.l;if(y.l!==this.nil)y.l.p=x;y.p=x.p;if(x.p===this.nil)this.root=y;else if(x===x.p.l)x.p.l=y;else x.p.r=y;y.l=x;x.p=y}
+ right(x){let y=x.l;if(y===this.nil)throw Error('rotation right NIL');x.l=y.r;if(y.r!==this.nil)y.r.p=x;y.p=x.p;if(x.p===this.nil)this.root=y;else if(x===x.p.r)x.p.r=y;else x.p.l=y;y.r=x;x.p=y}
+ transplant(u,v){if(u.p===this.nil)this.root=v;else if(u===u.p.l)u.p.l=v;else u.p.r=v;v.p=u.p}
+ insert(k){
+  this.frames=[];this.snap('Stan początkowy');let nil=this.nil,y=nil,x=this.root;
+  while(x!==nil){y=x;if(k===x.k){this.snap('Klucz już istnieje',[k]);return false}x=k<x.k?x.l:x.r}
+  let z=this.node(k);z.p=y;if(y===nil)this.root=z;else if(k<y.k)y.l=z;else y.r=z;
+  this.snap('Wstawiono czerwony liść '+k,[k]);
+  while(z.p.c==='R'){
+   let p=z.p,g=p.p;
+   if(p===g.l){
+    let w=g.r;
+    if(w.c==='R'){p.c=w.c='B';g.c='R';this.snap('Przypadek 1: przekolorowanie rodzica, wuja i dziadka',[p.k,w.k,g.k]);z=g}
+    else{
+     if(z===p.r){z=p;this.left(z);this.snap('Przypadek 2: rotacja w lewo',[z.k,z.p.k]);p=z.p;g=p.p}
+     p.c='B';g.c='R';this.right(g);this.snap('Przypadek 3: rotacja w prawo i kolory',[p.k,g.k]);
+    }
+   }else{
+    let w=g.l;
+    if(w.c==='R'){p.c=w.c='B';g.c='R';this.snap('Przypadek 1 (lustrzany): przekolorowanie',[p.k,w.k,g.k]);z=g}
+    else{
+     if(z===p.l){z=p;this.right(z);this.snap('Przypadek 2 (lustrzany): rotacja w prawo',[z.k,z.p.k]);p=z.p;g=p.p}
+     p.c='B';g.c='R';this.left(g);this.snap('Przypadek 3 (lustrzany): rotacja w lewo i kolory',[p.k,g.k]);
+    }
+   }
+  }
+  this.root.c='B';this.nil.p=this.nil;this.snap('Zakończono wstawianie; korzeń czarny',[k]);return true
+ }
+ remove(k){
+  this.frames=[];this.snap('Stan początkowy');let z=this.find(k).v,nil=this.nil;
+  if(z===nil){this.snap('Brak klucza '+k);return false}
+  let y=z;
+  if(z.l!==nil&&z.r!==nil){y=this.min(z.r);this.snap('Następnik '+y.k+' zastąpi klucz '+z.k,[z.k,y.k]);z.k=y.k}
+  let color=y.c,x=y.l!==nil?y.l:y.r;this.transplant(y,x);
+  this.snap('Usunięto wierzchołek '+k+(color==='B'?' (usunięto czerń)':' (czerwony liść)'),x===nil?[]:[x.k],color==='B'?x:null);
+  if(color==='B'){
+   while(x!==this.root&&x.c==='B'){
+    let p=x.p;
+    if(x===p.l){
+     let w=p.r;
+     if(w.c==='R'){w.c='B';p.c='R';this.left(p);this.snap('Przypadek 1: czerwone rodzeństwo, rotacja w lewo',[p.k,w.k],x);w=p.r}
+     if(w.l.c==='B'&&w.r.c==='B'){if(w===nil)throw Error('NIL sibling');w.c='R';this.snap('Przypadek 2: czarne dzieci rodzeństwa, deficyt w górę',[p.k,w.k],p);x=p}
+     else{
+      if(w.r.c==='B'){w.l.c='B';w.c='R';this.right(w);this.snap('Przypadek 3: bliskie czerwone dziecko, rotacja w prawo',[w.k,w.p.k],x);w=p.r}
+      w.c=p.c;p.c='B';w.r.c='B';this.left(p);this.snap('Przypadek 4: dalsze czerwone dziecko, rotacja w lewo',[p.k,w.k]);x=this.root;
+     }
+    }else{
+     let w=p.l;
+     if(w.c==='R'){w.c='B';p.c='R';this.right(p);this.snap('Przypadek 1 (lustrzany): rotacja w prawo',[p.k,w.k],x);w=p.l}
+     if(w.r.c==='B'&&w.l.c==='B'){if(w===nil)throw Error('NIL sibling');w.c='R';this.snap('Przypadek 2 (lustrzany): deficyt w górę',[p.k,w.k],p);x=p}
+     else{
+      if(w.l.c==='B'){w.r.c='B';w.c='R';this.left(w);this.snap('Przypadek 3 (lustrzany): rotacja w lewo',[w.k,w.p.k],x);w=p.l}
+      w.c=p.c;p.c='B';w.l.c='B';this.right(p);this.snap('Przypadek 4 (lustrzany): rotacja w prawo',[p.k,w.k]);x=this.root;
+     }
+    }
+   }
+   x.c='B';
+  }
+  nil.p=nil;this.snap('Zakończono usuwanie; usunięto deficyt');return true
+ }
+}
+/* UI */
+const el=id=>document.getElementById(id);let tree=new RBTree(),index=0,timer=null;
+function stop(){if(timer!==null)clearInterval(timer);timer=null;el('play').textContent='Animacja'}
+function draw(){
+ let f=tree.frames[index];if(!f)return;
+ let m=new Map(f.nodes.map(n=>[n.k,n])),tr=[];
+ for(let [a,b] of f.edges){let x=m.get(a),y=m.get(b);tr.push({x:[x.x,y.x],y:[x.y,y.y],mode:'lines',line:{color:'#94a3b8',width:2.5},hoverinfo:'skip'})}
+ tr.push({x:f.nodes.map(n=>n.x),y:f.nodes.map(n=>n.y),text:f.nodes.map(n=>String(n.k)),mode:'markers+text',textposition:'middle center',textfont:{color:'#fff',size:13},marker:{size:32,color:f.nodes.map(n=>n.c==='R'?'#d34848':'#1f2937'),line:{color:f.nodes.map(n=>f.focus.includes(n.k)?'#f59e0b':'#e2e8f0'),width:f.nodes.map(n=>f.focus.includes(n.k)?4:1)}}});
+ Plotly.react('plot',tr,{showlegend:false,margin:{l:16,r:16,t:22,b:16},xaxis:{visible:false},yaxis:{visible:false},annotations:f.nodes.length?[]:[{text:'Puste drzewo',xref:'paper',yref:'paper',x:.5,y:.5,showarrow:false}]},{responsive:true,displayModeBar:false});
+ el('step').max=tree.frames.length-1;el('step').value=index;el('prev').disabled=index===0;el('next').disabled=index===tree.frames.length-1;
+ el('status').textContent=(index+1)+'/'+tree.frames.length+' — '+f.msg+(f.deficit?' | Deficyt: '+f.deficit:'');
+ el('invariants').textContent='Wierzchołki: '+f.check.count+' | Wysokość: '+f.check.h+' | Czarna wysokość: '+f.check.b+' | '+(f.check.ok?'Warunki spełnione':'Etap naprawy: '+f.check.errors.join(', '));
+}
+function last(){stop();index=tree.frames.length-1;draw()}
+function reset(demo=false){stop();tree=new RBTree();if(demo)[50,30,70,20,40,60,80,65].forEach(k=>tree.insert(k));tree.frames=[];tree.snap(demo?'Drzewo przykładowe':'Puste drzewo');index=0;draw()}
+function act(op){
+ stop();let inp=el('key'),k=Number(inp.value);
+ if(!inp.value.trim()||!Number.isSafeInteger(k)){tree.frames=[];tree.snap('Podaj liczbę całkowitą');index=0;draw();return}
+ if(op==='insert'&&tree.keys().length>=31&&tree.find(k).v===tree.nil){tree.frames=[];tree.snap('Limit 31 wierzchołków');index=0;draw();return}
+ if(op==='insert')tree.insert(k);
+ else if(op==='remove')tree.remove(k);
+ else {let r=tree.find(k);tree.frames=[];tree.snap('Kolejne odwiedzone wierzchołki: '+(r.path.join(' → ')||'—')+(r.v===tree.nil?' | Nie znaleziono':' | Znaleziono'),r.path)}
+ index=tree.frames.length>1?1:0;draw();
+}
+el('insert').onclick=()=>act('insert');el('remove').onclick=()=>act('remove');el('search').onclick=()=>act('search');
+el('reset').onclick=()=>reset(false);el('demo').onclick=()=>reset(true);
+el('step').oninput=()=>{stop();index=+el('step').value;draw()};
+el('prev').onclick=()=>{stop();index=Math.max(0,index-1);draw()};
+el('next').onclick=()=>{stop();index=Math.min(tree.frames.length-1,index+1);draw()};
+el('play').onclick=()=>{if(timer!==null){stop();return}if(index===tree.frames.length-1)index=0;draw();el('play').textContent='Pauza';timer=setInterval(()=>{if(index===tree.frames.length-1){stop();return}index++;draw()},700)};
+reset(true);
+</script>
+</html>

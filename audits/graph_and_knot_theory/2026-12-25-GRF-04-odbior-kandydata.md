@@ -1,0 +1,11 @@
+# GRF-04 — szlaki i cykle Eulera
+
+Kandydat `grf/04-szlaki-i-cykle-eulera.tex`, blob `158aed38b45fcdfd95a98046653dc5b5e9c3d97d`, dokładnie ten sam co przygotowany fragment GW-03 z odbioru GRF-03. Włączono identyczny blob do podglądu; nieaktywny fragment historyczny zachowany do rozliczenia migracji. Własność matematyczna: GRF-04 dla cykli i szlaków Eulera; GRF-03 dla definicji grafów skierowanych, bilansu przekroju i twierdzenia Robbinsa. Aktywny GW-03 bez zmian.
+
+Zakres: 6 dowodów, 3 przykłady, 2 TikZ, 10 etykiet (9 istniejących i jedna nowa organizacyjna), pełne dowody parzystości, zamkniętego i otwartego szlaku nieskierowanego i skierowanego, orientacji eulerowskiej. Dwa HTML z GW-03 przypisane do GRF-04 przy zachowanych kotwicach: gw_03_euler_hamilton.html (`sec:tg-euler-def`) i gw_03_hierholzer.html (`ex:tg-hierholzer-multigraf`).
+
+Pierwszy odczyt zmienionych połączeń M/DG-01: nośnik krawędziowy i przypadki pustego zbioru wierzchołków/krawędzi pozostają w tej samej kolejności. Skierowana wersja następuje po jawnie wskazanej wcześniejszej definicji orientacji. Wszystkie używane spójności i twierdzenie o równowadze stopni w GRF-03 są wcześniejsze. Nieskierowany dowód jest w całości wcześniejszy niż skierowany, więc powołanie na konstrukcję cyklu Eulera jest poprawne.
+
+Drugi odczyt delty M/DG-01 i R3/S3: zachowane hipotezy o dodatnim stopniu/nośniku oraz krotności łuków, z rozróżnieniem cyklu prostego i tradycyjnego cyklu Eulera. Formalne definicje i dowody identyczne z odebranym GW-03, a obie istniejące kotwice dowodów pozostały na miejscu. E3: wszystkie trzy przykłady zachowane, brak nowych obliczeń. Algorytm Hierholzera jest tutaj argumentem konstruktywnym; oddzielne aspekty implementacyjne i złożoność do AGRF, nie duplikować dowodu.
+
+Odbiór techniczny nieaktywnego kandydata: `test_grf03_split.py` PASS, 103/103 etykiet wspólnego GRF-01–04 bez kolizji, odsyłacze lokalne rozwiązane. Bramki językowe 0 naruszeń. Izolowany PDF 50 stron, SHA-256 `3abe399afc72b7b7eb84ff37da3598e1d825c18d4bc907f6a2d4dde6e5272d7b`, spis i strony 46–50 przejrzane, log czysty. Odbiór merytoryczny migracji i techniczny kandydata PASS; produkcyjny CI/PDF i aktywacja pozostają na etap integracji.

@@ -1,0 +1,3 @@
+# AT-21–31 — błąd kompilacji po CI 49398121340
+
+Na db38bfd4686dcab93e43dd5b9181d1144f590625: resolver PASS (152040173741), globalny audyt 0 błędów / 1 ostrzeżenie, 9/9 testów audytora i 220/220 regresji AT PASS (152040174353). PDF FAIL w pierwszej kompilacji. Odczyt rzeczywistego pass1.log z artefaktu 16811603172: AT-29 w. 1138 Undefined control sequence przy dosłownym na\nprzecięciach. Drugi analogiczny artefakt w. 1202 której\niloczyn. Oba zastąpiono rzeczywistym łamaniem wiersza, zachowując tekst, wzory i etykiety; dodano regresję dla obu kontekstów. Nie ponawiano matematyki, nie zmieniono ALG ani modułów wspólnych; ITER6 bez zmian. Wykonawczy odbiór PDF, rejestry i integracja otwarte. Jedno ostrzeżenie AT-33 poza zakresem.

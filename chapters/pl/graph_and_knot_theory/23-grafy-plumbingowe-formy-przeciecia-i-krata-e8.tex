@@ -1,864 +1,208 @@
-\chapter{Grafy plumbingowe, formy przecięcia i krata \texorpdfstring{$E_8$}{E8}}
-\label{ch:tg-plumbing}
-
-W poprzednich rozdziałach rozpatrywaliśmy dwie konstrukcje: z jednej
-strony grafy, których wierzchołki kodują części rozmaitości, z drugiej
-strony ramowane sploty opisujące dołączanie uchwytów indeksu dwa.
-\emph{Plumbing} łączy te punkty widzenia. Z prostego grafu z wagami
-całkowitymi budujemy gładką czterorozmaitość $P_\Gamma$, a następnie
-odczytujemy z grafu jej formę przecięcia i homologię brzegu.
-To jeden z najbardziej użytecznych sposobów przechodzenia od
-kombinatoryki do topologii czterowymiarowej.
-
-Zaczniemy od drzew o wierzchołkach reprezentujących sfery. W tym
-przypadku konstrukcja jest elementarna i pozwala przeprowadzić
-rachunki bez rozbudowanego aparatu rozmaitości Seiferta. Na końcu
-omówimy ograniczenia metody oraz jej związek z teorią Donaldsona
-i klasyfikacją Freedmana. Wszystkie rozmaitości plumbingowe
-rozważamy jako \emph{zwarte rozmaitości gładkie z brzegiem};
-nie są one automatycznie rozmaitościami zamkniętymi.
-
-\section{Wiązki dyskowe i lokalna operacja plumbing}
-\label{sec:tg-plumbing-definition}
-
-\begin{definicja}[Zorientowana wiązka dysków nad sferą]
-Niech $e\in\mathbb Z$. Przez $E(e)\to S^2$ oznaczamy zorientowaną
-wiązkę $D^2$ o grupie strukturalnej $SO(2)$, której skojarzona
-zorientowana wiązka wektorowa rzędu dwa ma klasę Eulera
-$e\,u\in H^2(S^2;\mathbb Z)$, gdzie $u$ jest generatorem
-wyznaczonym przez orientację sfery. \emph{Sekcją zerową}
-nazywamy obraz odwzorowania $s\colon S^2\to E(e)$ przypisującego
-punktowi bazowemu wektor zerowy jego włókna.
-\end{definicja}
-
-Każdą zorientowaną wiązkę płaszczyzn nad $S^2$ klasyfikuje
-liczba całkowita: stopień funkcji przejścia
-$S^1\to SO(2)\cong S^1$ między dwiema trywializacjami
-na półkulach. Jest to właśnie liczba Eulera $e$.
-Jeżeli przez $S$ oznaczymy obraz sekcji zerowej,
-to jej wiązka normalna w $E(e)$ jest pierwotną wiązką
-płaszczyzn, zatem $S\cdot S=e$. Równość tę należy
-rozumieć jako liczbę przecięcia $S$ z niewielkim,
-generycznym przesunięciem w kierunku normalnym.
-Jej znak zależy od ustalonych orientacji.
-
-\begin{definicja}[Dodatni plumbing dwóch wiązek]
-Niech $E_1\to S^2$ i $E_2\to S^2$ będą zorientowanymi
-wiązkami dyskowymi. W każdej wybieramy dysk $D_i\subset S^2$
-nieprzecinający dysków wybranych dla innych operacji.
-Nad $D_i$ ustalamy trywializację, która daje blok
-$D^2_{\text{baza}}\times D^2_{\text{włókno}}$.
-W lokalnym modelu plumbingowania identyfikujemy wybrane
-bloki obu wiązek (po odpowiednim ograniczeniu ich
-trywializacji), używając odwzorowania
-\[
-(z,w)\longmapsto(w,z), \qquad (z,w)\in D^2\times D^2,
-\]
-z dobranymi orientacjami, tak aby sekcje zerowe przecinały się
-w powstałym bloku dodatnio i poprzecznie w jednym punkcie.
-Po wygładzeniu narożników otrzymujemy \emph{dodatni plumbing}.
-\end{definicja}
-
-\begin{uwaga}[Lokalna geometria i znaki]
-W bloku $D^2\times D^2$ sekcje zerowe dwóch wiązek
-reprezentują odpowiednio dyski $D^2\times\{0\}$ i
-$\{0\}\times D^2$. Mają jeden punkt przecięcia $(0,0)$.
-Zamiana czynników zachowuje orientację czterowymiarową,
-ponieważ permutuje dwa czynniki rzeczywiste wymiaru dwa.
-Orientacje samych sfer i wiązek trzeba dobrać konsekwentnie:
-wówczas znak lokalnego przecięcia wynosi $+1$. Zmiana
-orientacji jednej sfery odwraca znaki wszystkich jej przecięć
-z sąsiednimi sferami, ale nie zmienia jej samoprzecięcia.
-\end{uwaga}
-
-\begin{center}
-\begin{tikzpicture}[scale=.98,line cap=round,>=Stealth]
-  \begin{scope}[shift={(-2.65,0)}]
-    \fill[tgBlue!15] (-1,-.65) rectangle (1,.65);
-    \draw[tgBlue,very thick] (-1,-.65) rectangle (1,.65);
-    \fill[tgCoral!22] (-.27,-.65) rectangle (.27,.65);
-    \draw[tgCoral,line width=2.6pt] (0,-.65)--(0,.65);
-    \draw[tgBlue,line width=2.4pt] (-1,0)--(1,0);
-    \node[text=tgNavy,font=\footnotesize] at (0,-1.05) {$D^2_{\text{baza}}\times D^2_{\text{włókno}}$};
-  \end{scope}
-  \draw[tgTeal,-{Stealth[length=3mm]},line width=1.6pt] (-.75,.05)--(.75,.05);
-  \node[text=tgTeal,font=\footnotesize] at (0,.42) {zamiana ról};
-  \begin{scope}[shift={(2.65,0)}]
-    \fill[tgCoral!15] (-1,-.65) rectangle (1,.65);
-    \draw[tgCoral,very thick] (-1,-.65) rectangle (1,.65);
-    \draw[tgBlue,line width=2.4pt] (0,-.65)--(0,.65);
-    \draw[tgCoral,line width=2.6pt] (-1,0)--(1,0);
-    \fill[tgPurple] (0,0) circle (.09);
-    \node[text=tgNavy,font=\footnotesize] at (0,-1.05) {przecięcie dwóch sekcji};
-  \end{scope}
-  \node[text=tgNavy,font=\scriptsize] at (0,-1.52)
-    {Model lokalny: jeden punkt przecięcia, bez utożsamiania całych sfer.};
-\end{tikzpicture}
-\end{center}
-
-\begin{definicja}[Ważone drzewo plumbingowe]
-Niech $\Gamma=(V,E)$ będzie skończonym, spójnym drzewem
-prostym, a $e\colon V\to\mathbb Z$ funkcją wag.
-Dla $v\in V$ bierzemy wiązkę $E(e_v)\to S^2$.
-Dla każdej krawędzi $uv\in E$ wykonujemy dodatni plumbing
-wiązek przypisanych do $u$ i $v$, używając rozłącznych
-dysków bazowych przy różnych krawędziach. Po wygładzeniu
-narożników otrzymujemy zwartą, zorientowaną, gładką
-czterorozmaitość z brzegiem $P_\Gamma$.
-\end{definicja}
-
-W ogólnym grafie można także stosować wagi ujemne na
-krawędziach i dopuszczać pętle; trzeba wtedy ustalić dodatkowe
-dane orientacyjne i sposób sklejenia. W tej części, jeżeli nie
-zaznaczono inaczej, graf oznacza \emph{ważone drzewo} z dodatnim
-lokalnym znakiem przecinania, tak jak w powyższej definicji.
-
-\section{Forma przecięcia z grafu}
-\label{sec:tg-plumbing-Q}
-
-\begin{twierdzenie}[Forma przecięcia drzewa plumbingowego]
-\label{thm:tg-plumbing-intersection}
-Niech $\Gamma=(V,E)$ będzie skończonym, spójnym, ważonym
-drzewem plumbingowym, a $P_\Gamma$ czterorozmaitością
-z poprzedniej definicji. Wtedy $\pi_1(P_\Gamma)=0$ oraz
-$H_2(P_\Gamma;\mathbb Z)\cong\mathbb Z^{|V|}$.
-W bazie $[S_v]$ wyznaczonej przez obrazy sekcji zerowych
-macierz formy przecięcia wynosi
-\[
-Q_\Gamma=(q_{uv})_{u,v\in V},\qquad
-q_{uv}=\begin{cases}
-e_v,&u=v,\\
-1,&uv\in E,\\
-0,&u\ne v\text{ i }uv\notin E.
-\end{cases}
-\]
-\end{twierdzenie}
-
-\begin{proof}
-Najpierw rozpatrujemy pojedynczy wierzchołek $v$.
-Wiązka $E(e_v)$ retraktuje się na sekcję zerową $S^2$,
-a więc jest po prostu spójna i ma drugą grupę homologii
-izomorficzną z $\mathbb Z$. Dodajmy teraz do zbudowanego
-już plumbingowania nową wiązkę $E(e_w)$ przyłączaną
-przez krawędź drzewa. Wybierając kolejne liście drzewa,
-możemy zapewnić, że nowa część styka się z poprzednią
-w jednym bloku plumbingowym homeomorficznym z $D^4$.
-W szczególności to przecięcie jest ściągalne.
-Twierdzenie van Kampena daje więc nadal trywialną grupę
-fundamentalną, natomiast ciąg Mayera--Vietorisa w stopniu
-drugim ma postać
-\[
-0\longrightarrow H_2(P_{\rm stary};\mathbb Z)\oplus
-H_2(E(e_w);\mathbb Z)\longrightarrow
-H_2(P_{\rm nowy};\mathbb Z)\longrightarrow0.
-\]
-Indukcja względem liczby wierzchołków daje opis grupy
-$H_2$ oraz bazę sekcji zerowych.
-
-Dla $v=u$ liczbę $S_v\cdot S_v$ wyznacza klasa Eulera
-wiązki normalnej, zatem wynosi ona $e_v$. Gdy $uv\in E$,
-sekcje $S_u$ i $S_v$ przecinają się dokładnie w jednym
-bloku plumbingowym i znak ich przecięcia, zgodnie z
-przyjętą orientacją, jest dodatni. Gdy brak krawędzi,
-sekcje można reprezentować rozłącznie. Otrzymujemy
-wskazane elementy macierzy. Symetria macierzy wynika
-z symetrii formy przecięcia w wymiarze cztery.
-\end{proof}
-
-\begin{przyklad}[Dwa wierzchołki]
-Dla drzewa z jednym bokiem i wagami $-2,-3$ dostajemy
-\[
-Q_\Gamma=\begin{pmatrix}-2&1\\1&-3\end{pmatrix},
-\qquad \det Q_\Gamma=5.
-\]
-Dwie sfery bazowe mają samoprzecięcia $-2$ i $-3$ oraz
-przecinają się dodatnio w jednym punkcie. Jak zobaczymy,
-ze względu na niezerowy wyznacznik brzeg tej czterorozmaitości
-jest wymierną sferą homologiczną i ma pierwszą grupę homologii
-rzędu pięć.
-\end{przyklad}
-
-\begin{center}
-\begin{tikzpicture}[scale=1,>=Stealth]
-  \node[tgBlueVertex,minimum size=12mm] (a) at (-1.5,0) {$-2$};
-  \node[tgRedVertex,minimum size=12mm] (b) at (1.5,0) {$-3$};
-  \draw[tgTree] (a)--(b);
-  \node[font=\footnotesize,text=tgNavy] at (0,-.95)
-    {Jedna krawędź: liczba przecięcia $[S_a]\cdot[S_b]=1$.};
-\end{tikzpicture}
-\end{center}
-
-\begin{uwaga}[Konstrukcja przez uchwyty]
-Ten sam $P_\Gamma$ można opisać za pomocą ramowanego splotu
-w $S^3$. Każdemu wierzchołkowi odpowiada niezawiązany okrąg
-z ramowaniem $e_v$, a każdej krawędzi -- dodatnie splecenie
-tych dwóch okręgów równe jeden. Dla drzewa można wybrać
-standardowy splot plumbingowy, w którym pozostałe liczby
-splecenia wynoszą zero. Dołączenie do $B^4$ uchwytów indeksu
-dwa wzdłuż tego splotu daje dyfeomorficzną czterorozmaitość.
-Identyfikacja ta wynika z lokalnego modelu plumbing i
-standardowego rachunku uchwytów; jej szczegółowa konstrukcja
-za pomocą diagramów Kirby'ego została omówiona wcześniej.
-W szczególności macierz splecenia tego splotu jest macierzą
-$Q_\Gamma$.
-\end{uwaga}
-
-\section{Homologia i forma splecenia brzegu}
-\label{sec:tg-plumbing-boundary}
-
-\begin{twierdzenie}[Homologia brzegu plumbingowania]
-\label{thm:tg-plumbing-boundary}
-Niech $\Gamma$ będzie skończonym, spójnym, ważonym drzewem,
-a $Y_\Gamma:=\partial P_\Gamma$ brzegiem odpowiadającej
-mu czterorozmaitości. Wtedy
-\[
-H_1(Y_\Gamma;\mathbb Z)\cong
-\operatorname{coker}(Q_\Gamma:\mathbb Z^{|V|}\to\mathbb Z^{|V|}),
-\qquad
-H_2(Y_\Gamma;\mathbb Z)\cong\ker Q_\Gamma.
-\]
-Jeżeli $\det Q_\Gamma\ne0$, to $Y_\Gamma$ jest wymierną
-sferą homologiczną oraz
-$|H_1(Y_\Gamma;\mathbb Z)|=|\det Q_\Gamma|$.
-Jeżeli $|\det Q_\Gamma|=1$, to $Y_\Gamma$ jest całkowitą
-sferą homologiczną.
-\end{twierdzenie}
-
-\begin{proof}
-Oznaczmy $W=P_\Gamma$, $Y=\partial W$ i $r=|V|$.
-W poprzednim twierdzeniu wykazaliśmy, że $H_1(W;\mathbb Z)=0$
-i $H_2(W;\mathbb Z)\cong\mathbb Z^r$.
-W długim ciągu dokładnym pary $(W,Y)$ występuje fragment
-\[
-H_3(W,Y)\longrightarrow H_2(Y)\longrightarrow H_2(W)
-\xrightarrow{\ j\ }H_2(W,Y)\longrightarrow H_1(Y)
-\longrightarrow H_1(W).
-\]
-Z dualności Poincarégo--Lefschetza i uniwersalnego twierdzenia
-o współczynnikach wynika
-$H_3(W,Y)\cong H^1(W)=0$ oraz
-$H_2(W,Y)\cong H^2(W)\cong\operatorname{Hom}(H_2(W),\mathbb Z)$.
-W wybranych bazach odwzorowanie $j$ zapisuje się jako macierz
-formy przecięcia $Q_\Gamma$: obraz klasy $x$ jest funkcjonałem
-$y\mapsto x\cdot y$. Ciąg dokładny upraszcza się więc do
-\[
-0\longrightarrow H_2(Y)\longrightarrow\mathbb Z^r
-\xrightarrow{Q_\Gamma}\mathbb Z^r
-\longrightarrow H_1(Y)\longrightarrow0,
-\]
-co dowodzi dwóch pierwszych izomorfizmów. Jeśli $Q_\Gamma$
-ma niezerowy wyznacznik, jego jądro nad $\mathbb Z$ jest zerowe,
-a iloraz $\mathbb Z^r/Q_\Gamma\mathbb Z^r$ jest skończony
-o liczbie elementów $|\det Q_\Gamma|$ (np. z postaci normalnej
-Smitha). Dualność Poincarégo na zamkniętej, spójnej,
-zorientowanej trójrozmaitości daje wtedy pozostałe grupy
-homologii takie jak dla sfery nad $\mathbb Q$.
-Przy wyznaczniku $\pm1$ również $H_1(Y)=0$, co daje
-analogiczne stwierdzenie nad $\mathbb Z$.
-\end{proof}
-
-\begin{przyklad}[Macierz i relacje w pierwszej homologii]
-Dla drzewa o wagach $-2,-3$ macierz z poprzedniego
-przykładu daje prezentację
-$H_1(Y;\mathbb Z)=\langle x,y\mid -2x+y=0,\ x-3y=0\rangle$.
-Pierwsza relacja daje $y=2x$, a druga $-5x=0$.
-Zatem $H_1(Y;\mathbb Z)\cong\mathbb Z/5\mathbb Z$.
-Zauważmy, że wyznacznik macierzy wystarcza do obliczenia
-\emph{rzędu} tej grupy, ale nie zawsze do wyznaczenia
-jej struktury: przykładem będzie graf typu $D_4$.
-\end{przyklad}
-
-\begin{stwierdzenie}[Forma splecenia brzegu]
-Niech $\Gamma$ będzie jak wyżej i niech $Q_\Gamma$ będzie
-nieosobliwa nad $\mathbb Q$. Dla $Y=\partial P_\Gamma$
-forma splecenia na skończonej grupie
-$H_1(Y;\mathbb Z)\cong\mathbb Z^r/Q_\Gamma\mathbb Z^r$
-ma, przy konwencji orientacyjnej brzegu jako $\partial P_\Gamma$,
-postać
-\[
-\lambda_Y([x],[y])\equiv-\,x^TQ_\Gamma^{-1}y
-\pmod{\mathbb Z}, \qquad x,y\in\mathbb Z^r.
-\]
-\end{stwierdzenie}
-
-\begin{proof}
-Macierz $Q_\Gamma$ jest całkowita, symetryczna i nieosobliwa.
-Jeżeli zastąpimy $x$ przez $x+Q_\Gamma z$, wyrażenie po prawej
-zmienia się o $-z^Ty\in\mathbb Z$; analogicznie dla $y$.
-Forma jest zatem dobrze określona modulo $\mathbb Z$.
-Jej niezdegenerowanie wynika z tego, że jeśli
-$x^TQ_\Gamma^{-1}y\in\mathbb Z$ dla każdego $y\in\mathbb Z^r$,
-to $Q_\Gamma^{-1}x\in\mathbb Z^r$, a więc
-$[x]=0$ w grupie ilorazowej. Identyfikację tej formy
-z geometryczną liczbą splecenia otrzymujemy następująco.
-Klasę skrętnej krzywej na brzegu reprezentuje cykl, którego
-wielokrotność ogranicza łańcuch dwuwymiarowy.
-Po umieszczeniu takiego łańcucha w $W$ jego klasy
-względne mierzy odwrotność macierzy $j=Q_\Gamma$ z
-dowodu poprzedniego twierdzenia. Liczba przecięcia tego
-łańcucha z drugim cyklem, podzielona przez odpowiednią
-wielokrotność, daje właśnie współczynnik $Q_\Gamma^{-1}$;
-znak minus pochodzi z konwencji orientacji brzegu.
-Jest to szczególny przypadek rachunku formy splecenia
-przez formę przecięcia czterorozmaitości.
-\end{proof}
-
-\begin{uwaga}
-Przy odwróceniu orientacji $Y$ forma splecenia zmienia znak.
-Nie należy więc porównywać formuł $Q^{-1}$ i $-Q^{-1}$
-bez sprawdzenia orientacji i definicji dodatniego meridianu.
-Sama grupa $H_1(Y;\mathbb Z)$ na ogół nie rozróżnia
-różnych trójrozmaitości.
-\end{uwaga}
-
-\section{Łańcuchy ważone, ułamki łańcuchowe i przestrzenie soczewkowe}
-\label{sec:tg-plumbing-chains}
-
-Najłatwiejsze rachunki wykonujemy dla grafów liniowych.
-Złożenie kolejnych bloków można wtedy opisać zarówno
-macierzą trójdiagonalną, jak i ułamkiem łańcuchowym.
-
-\begin{definicja}[Łańcuch plumbingowy]
-Niech $r\ge1$ i niech $a_1,\dots,a_r\in\mathbb Z$.
-Przez $C(a_1,\dots,a_r)$ oznaczamy ważone drzewo o
-wierzchołkach $v_1,\dots,v_r$, krawędziach
-$v_iv_{i+1}$ dla $1\le i<r$ i wagach $e(v_i)=a_i$.
-Jego macierz przecięcia oznaczamy przez $Q(a_1,\dots,a_r)$.
-\end{definicja}
-
-\begin{lemat}[Rekurencja wyznaczników]
-Dla $r\ge2$ wyznaczniki
-$d_r:=\det Q(a_1,\dots,a_r)$ spełniają
-\[
-d_r=a_r d_{r-1}-d_{r-2},\qquad
- d_0=1,\quad d_1=a_1.
-\]
-\end{lemat}
-\begin{proof}
-Ostatni wiersz macierzy $Q(a_1,\dots,a_r)$ ma
-jedynie dwa potencjalnie niezerowe wyrazy: $1$ na pozycji
-$r-1$ oraz $a_r$ na pozycji $r$. Rozwijamy wyznacznik
-Laplace'a wzdłuż ostatniego wiersza. Składnik z $a_r$
-równa się $a_r d_{r-1}$. Minor odpowiadający wyrazowi $1$
-na pozycji $r-1$ ma w ostatniej kolumnie tylko jedną
-jedynkę; po drugim rozwinięciu dostajemy $-d_{r-2}$.
-Dla $r=2$ otrzymujemy bezpośrednio
-$d_2=a_1a_2-1$, co zgadza się z rekurencją.
-\end{proof}
-
-\begin{stwierdzenie}[Ułamek łańcuchowy dla chirurgii]
-Niech $a_1,\dots,a_r\in\mathbb Z$ będą liczbami,
-dla których wszystkie mianowniki w poniższym wyrażeniu
-są niezerowe. Niech $L$ będzie standardowym ramowanym
-splotem będącym łańcuchem niezawiązanych okręgów o
-ramowaniach $a_1,\dots,a_r$. Operacje \emph{slam-dunk}
-(racjonalnej eliminacji kolejnego torusa pełnego)
-prowadzą do wymiernej chirurgii na jednym węźle trywialnym
-o współczynniku
-\[
-[a_1,\dots,a_r]^-:=a_1-\cfrac1{a_2-
-\cfrac1{\ddots-\cfrac1{a_r}}}.
-\]
-W szczególności brzeg odpowiadającego plumbingowania
-jest przestrzenią soczewkową, gdy licznik tego ułamka
-jest niezerowy (z uwzględnieniem orientacji i konwencji
-parametrów przestrzeni soczewkowych).
-\end{stwierdzenie}
-
-\begin{proof}[Rachunek współczynnika]
-Ostatni element łańcucha jest meridianem poprzedniego
-węzła i ma ramowanie $a_r$. Z lokalnego rachunku chirurgii
-Dehna wynika, że po wypełnieniu tego elementu
-współczynnik chirurgii na poprzednim zmienia się z
-$a_{r-1}$ na $a_{r-1}-1/a_r$. Powtarzając operację,
-otrzymujemy wskazany ułamek łańcuchowy. Operacja lokalna
-polega na zmianie bazy meridian--długość na torusie
-brzegowym i jest równoważna sklejaniu dwóch torusów
-pełnych; ma więc również interpretację geometryczną.
-Szczegółowa klasyfikacja przestrzeni soczewkowych
-zależy od konwencji $L(p,q)$ i nie wynika z samej
-pierwszej homologii. Ostatnie wypełnienie jest chirurgią
-na węźle trywialnym, a zatem sklejeniem dwóch torusów
-pełnych, czyli przestrzenią soczewkową.
-\end{proof}
-
-\begin{uwaga}[Orientacja współczynnika]
-Dla łańcucha ujemnych wag $-b_i$, gdzie $b_i\ge2$,
-wartość $[-b_1,\dots,-b_r]^-$ jest ujemna.
-Przy przejściu od tej liczby do oznaczenia $L(p,q)$
-trzeba ustalić znak licznika oraz orientację brzegu;
-różne podręczniki stosują konwencje $L(p,q)$ i
-$L(p,q^{-1})$ lub ich odbicia lustrzane.
-Poniższe obliczenia homologii nie zależą od tych wyborów.
-\end{uwaga}
-
-\begin{twierdzenie}[Łańcuch typu $A_n$]
-\label{thm:tg-plumbing-An}
-Niech $n\ge1$, a $\Gamma=A_n$ będzie łańcuchem
-$n$ wierzchołków o wagach $-2$. Niech $P_{A_n}$
-będzie jego czterorozmaitością plumbingową. Wtedy
-\[
-\det Q_{A_n}=(-1)^n(n+1),\qquad
-H_1(\partial P_{A_n};\mathbb Z)\cong\mathbb Z/(n+1)\mathbb Z.
-\]
-Forma przecięcia $Q_{A_n}$ jest ujemnie określona.
-Jej brzeg jest przestrzenią soczewkową o pierwszej
-grupie homologii rzędu $n+1$.
-\end{twierdzenie}
-\begin{proof}
-Niech $d_n$ będzie wyznacznikiem odpowiedniej macierzy.
-Z lematu o wyznaczniku łańcucha mamy
-$d_n=-2d_{n-1}-d_{n-2}$, gdzie $d_0=1$, $d_1=-2$.
-Podstawienie $d_n=(-1)^n(n+1)$ spełnia rekurencję
-i warunki początkowe, zatem wzór jest prawdziwy dla
-wszystkich $n$.
-
-Aby wyznaczyć grupę, oznaczmy jej generatory odpowiadające
-kolejnym wierzchołkom przez $x_1,\dots,x_n$. Dla $n=1$ grupa jest bezpośrednio
-$\mathbb Z/2\mathbb Z$, więc dalej przyjmijmy $n\ge2$.
-Relacje
-macierzowe mają postać
-$-2x_1+x_2=0$ na początku,
-$x_{i-1}-2x_i+x_{i+1}=0$ dla $1<i<n$ oraz
-$x_{n-1}-2x_n=0$ na końcu.
-Przyjmując formalnie $x_0=x_{n+1}=0$, zapisujemy je
-jednolicie jako $x_{i-1}-2x_i+x_{i+1}=0$.
-Indukcyjnie otrzymujemy $x_i=i x_1$, a ostatnia relacja
-daje $(n+1)x_1=0$. Grupa jest więc cykliczna i ma
-rząd $n+1$ na mocy poprzedniego twierdzenia.
-
-Wszystkie wiodące minory główne macierzy $Q_{A_n}$
-mają wyznaczniki $(-1)^k(k+1)$. Z kryterium Sylvestera
-wynika, że $Q_{A_n}$ jest ujemnie określona.
-Wreszcie współczynnik chirurgii wyrażony przez ułamek
-łańcuchowy wynosi
-$[-2,\dots,-2]^-=-(n+1)/n$ dla $n\ge1$.
-Dlatego brzeg otrzymuje się przez wymierną chirurgię
-na węźle trywialnym, co kończy dowód.
-\end{proof}
-
-\begin{center}
-\begin{tikzpicture}[scale=.95,line cap=round]
-  \foreach \x in {0,1,2,3,4}{
-    \node[tgBlueVertex,minimum size=9mm] (v\x) at ({1.45*\x},0) {$-2$};
-  }
-  \foreach \x in {0,1,2,3}{
-    \pgfmathtruncatemacro{\y}{\x+1}
-    \draw[tgTree] (v\x)--(v\y);
-  }
-  \node[text=tgNavy,font=\small] at (2.9,-.85) {Przykład: $A_5$, wyznacznik $-6$};
-\end{tikzpicture}
-\end{center}
-
-\section{Rozgałęzienia: typ \texorpdfstring{$D_n$}{Dn} i różne grupy brzegowe}
-\label{sec:tg-plumbing-Dn}
-
-\begin{przyklad}[Graf $D_4$: wyznacznik nie wystarcza]
-Rozważmy gwiazdę z czterema wierzchołkami, w której
-wierzchołek centralny łączy się z trzema liśćmi,
-a wszystkie wagi wynoszą $-2$. W kolejności
-(centrum, trzy liście) forma przecięcia ma macierz
-\[
-Q_{D_4}=\begin{pmatrix}
--2&1&1&1\\1&-2&0&0\\1&0&-2&0\\1&0&0&-2
-\end{pmatrix}.
-\]
-Blok odpowiadający trzem liściom jest równy $-2I_3$.
-Jego dopełnienie Schura to
-$-2-(1,1,1)(-\tfrac12I_3)(1,1,1)^T=-\tfrac12$.
-Dlatego $\det Q_{D_4}=(-2)^3(-\tfrac12)=4$.
-
-Rachunek modulo dwa pokazuje jednak, że
-$H_1(\partial P_{D_4};\mathbb Z)$ nie jest grupą
-$\mathbb Z/4\mathbb Z$. Rzeczywiście, macierz
-$Q_{D_4}$ po redukcji modulo dwa ma rząd $2$, więc
-\[
-\dim_{\mathbb F_2}
-(H_1(\partial P_{D_4};\mathbb Z)\otimes\mathbb F_2)=2.
-\]
-Grupa rzędu cztery z dwoma niezależnymi elementami
-modulo dwa musi być izomorficzna z
-$\mathbb Z/2\mathbb Z\oplus\mathbb Z/2\mathbb Z$.
-Pokazuje to, że rząd $|\det Q|$ nie określa całej
-grupy; potrzebna jest np. postać normalna Smitha.
-\end{przyklad}
-
-\begin{center}
-\begin{tikzpicture}[scale=.9]
-  \node[draw=tgPurple,fill=tgPurple!14,circle,
-    minimum size=10mm] (c) at (0,0) {$-2$};
-  \node[tgBlueVertex,minimum size=10mm] (a) at (-1.6,0) {$-2$};
-  \node[tgRedVertex,minimum size=10mm] (b) at (1.6,0) {$-2$};
-  \node[tgTealVertex,minimum size=10mm] (d) at (0,1.35) {$-2$};
-  \draw[tgEdge] (a)--(c)--(b) (c)--(d);
-  \node[font=\footnotesize,text=tgNavy] at (0,-.9)
-    {$D_4$: centralny wierzchołek o stopniu trzy};
-\end{tikzpicture}
-\end{center}
-
-\begin{uwaga}[Cała rodzina $D_n$]
-Dla standardowego grafu Dynkina $D_n$, $n\ge4$, z wagami
-$-2$ i dodatnimi przecięciami na krawędziach, zachodzi
-$|\det Q_{D_n}|=4$. Dokładniejszy rachunek postaci normalnej
-Smitha daje grupę brzegu $\mathbb Z/4\mathbb Z$ dla $n$
-nieparzystego oraz
-$\mathbb Z/2\mathbb Z\oplus\mathbb Z/2\mathbb Z$ dla $n$
-parzystego. Oto szczegóły. Usunięcie centralnego wierzchołka rozdziela
-graf na ramiona długości $n-3,1,1$. Z wyznaczników
-łańcuchów $A_m$ oraz dopełnienia Schura otrzymujemy
-$|\det Q_{D_n}|=4$. Aby rozpoznać strukturę grupy,
-przechodzimy do prezentacji jej generatorów: wzdłuż długiego
-ramienia relacje $-2x_i+x_{i-1}+x_{i+1}=0$ wyrażają
-kolejne $x_i$ przez generator $x$ przy wolnym końcu.
-Jeśli $u,v$ oznaczają dwa krótkie liście, relacje przy
-nich dają $2u=2v=(n-2)x$, zaś relacja centralna daje
-$u+v=(n-1)x$. Eliminacja $v$ prowadzi zatem do
-\[
-H_1(\partial P_{D_n};\mathbb Z)
-\cong \langle x,u\mid 2u=(n-2)x,\ 2x=0\rangle.
-\]
-Dla $n$ parzystego pierwsza relacja sprowadza się do
-$2u=0$, więc otrzymujemy $(\mathbb Z/2)^2$.
-Dla $n$ nieparzystego jest równoważna $2u=x$,
-a wtedy $4u=0$ i otrzymujemy $\mathbb Z/4$.
-Rachunek uzasadnia podaną wcześniej klasyfikację.
-\end{uwaga}
-
-\section{Graf \texorpdfstring{$E_8$}{E8} i jego macierz przecięcia}
-\label{sec:tg-plumbing-E8}
-
-Najważniejszym przykładem jest rozgałęzione drzewo z ośmioma
-wierzchołkami, występujące również jako diagram Dynkina
-układu pierwiastków $E_8$. Wagi wszystkich wierzchołków
-przyjmujemy równe $-2$.
-
-\begin{definicja}[Ujemna forma $E_8$]
-Niech $\Gamma_{E_8}$ będzie drzewem o wierzchołkach
-$v_1,\ldots,v_8$, którego krawędzie to
-$v_iv_{i+1}$ dla $1\le i\le6$ oraz $v_3v_8$.
-Niech $Q_{E_8}$ ma elementy diagonalne równe $-2$,
-pozadiagonalne równe $1$ dla sąsiednich wierzchołków
-i zero w pozostałych miejscach. \emph{Ujemną formą
-$E_8$} nazywamy formę całkowitą o macierzy $Q_{E_8}$.
-Plumbing odpowiadający temu grafowi oznaczamy
-przez $P_{E_8}$.
-\end{definicja}
-
-\begin{center}
-\begin{tikzpicture}[scale=1.0,line cap=round]
-  \foreach \i in {1,...,7}{
-    \node[tgBlueVertex,minimum size=10mm] (v\i) at ({1.15*(\i-1)},0) {$-2$};
-  }
-  \foreach \i in {1,...,6}{
-    \pgfmathtruncatemacro{\j}{\i+1}
-    \draw[tgTree] (v\i)--(v\j);
-  }
-  \node[tgRedVertex,minimum size=10mm] (v8) at (2.30,1.40) {$-2$};
-  \draw[tgAccent] (v3)--(v8);
-  \node[font=\footnotesize,text=tgNavy] at (3.45,-.85)
-    {Drzewo $E_8$: długości ramion $2$, $4$ i $1$.};
-\end{tikzpicture}
-\end{center}
-
-\begin{twierdzenie}[Rachunek macierzy $E_8$]
-\label{thm:tg-E8-unimodular}
-Forma $Q_{E_8}$ jest parzysta, unimodularna i ujemnie
-określona. W szczególności
-\[
-\det Q_{E_8}=1,\qquad \operatorname{sign}(Q_{E_8})=-8,
-\qquad H_1(\partial P_{E_8};\mathbb Z)=0.
-\]
-\end{twierdzenie}
-
-\begin{proof}
-\emph{Krok pierwszy: parzystość.}
-Dla $x=(x_v)_{v\in V}\in\mathbb Z^8$ mamy
-\[
-x^TQ_{E_8}x=-2\sum_vx_v^2+2\sum_{uv\in E}x_ux_v.
-\]
-Liczba ta jest parzysta, ponieważ oba składniki są
-podzielne przez dwa. Jest to definicja parzystości
-całkowitej formy biliniowej symetrycznej.
-
-\emph{Krok drugi: wyznacznik i określoność.}
-Usuńmy z drzewa wierzchołek trójwalentny $v_3$.
-Powstają trzy rozłączne łańcuchy o długościach odpowiednio
-$2$, $4$ i $1$, z macierzami $A_2,A_4,A_1$ z poprzedniej
-sekcji. Każda z tych macierzy jest ujemnie określona.
-Ich wyznaczniki wynoszą odpowiednio $3$, $5$ i $-2$.
-Wszystkie trzy bloki razem mają więc wyznacznik $-30$.
-
-Obliczmy dopełnienie Schura odpowiadające środkowemu
-wierzchołkowi. Dla ujemnego łańcucha $A_m$ z
-wpisami $-2$ na przekątnej i $1$ na sąsiednich
-pozycjach wartość $(A_m^{-1})_{11}$ przy jego końcu
-wynosi $-m/(m+1)$. Aby to wykazać, wystarczy użyć
-wzoru na element macierzy odwrotnej jako iloraz
-minorów: po usunięciu pierwszego wiersza i kolumny
-pozostaje $A_{m-1}$, zatem
-$(A_m^{-1})_{11}=\det A_{m-1}/\det A_m=-m/(m+1)$.
-Wynik pozostaje taki sam, gdy ramie zapisujemy w
-odwrotnej kolejności.
-
-Dopełnienie Schura macierzy z trzema ramionami wynosi
-\[
-S=-2-\left(-\frac23-\frac45-\frac12\right)
-=-2+\frac23+\frac45+\frac12=-\frac1{30}.
-\]
-Stąd ze wzoru wyznacznika blokowego
-$\det Q_{E_8}=(-30)(-1/30)=1$. Ponieważ wszystkie
-bloki ramion są ujemnie określone i ich dopełnienie
-Schura także jest ujemne, kryterium określoności
-dla macierzy blokowych daje ujemną określoność
-całej macierzy $Q_{E_8}$. Ma ona zatem osiem
-ujemnych wartości własnych i żadnej dodatniej,
-więc jej sygnatura jest równa $-8$.
-
-\emph{Krok trzeci: brzeg.}
-Wyznacznik jest równy $1$, więc macierz $Q_{E_8}$
-należy do $GL_8(\mathbb Z)$. Twierdzenie
-\ref{thm:tg-plumbing-boundary} daje
-$H_1(\partial P_{E_8};\mathbb Z)=0$.
-Razem z dualnością Poincarégo w wymiarze trzy
-pokazuje to, że brzeg jest całkowitą sferą homologiczną.
-\end{proof}
-
-\begin{uwaga}[Dlaczego to wyjątkowy przykład]
-Wśród dodatnio określonych parzystych krat unimodularnych
-najmniejsza możliwa dodatnia ranga wynosi osiem; jej
-pierwszym przykładem jest dodatnia krata $E_8$.
-Tutaj otrzymaliśmy jej wersję ujemnie określoną.
-Parzystość oznacza, że wszystkie samoprzecięcia klas
-całkowitych są parzyste, natomiast unimodularność
-wiąże formę z homologiczną trywialnością brzegu.
-Nie jest jednak prawdą, że każda całkowita sfera
-homologiczna jest dyfeomorficzna z $S^3$.
-\end{uwaga}
-
-\begin{stwierdzenie}[Brzeg $E_8$ i sfera homologiczna Poincarégo]
-Brzeg ujemnie określonego plumbingowania $P_{E_8}$
-jest, z dokładnością do konwencji orientacyjnej,
-\emph{sferą homologiczną Poincarégo}
-$\Sigma(2,3,5)$. Jej grupa fundamentalna jest
-nieprzemienna i nietrywialna; w szczególności
-$\partial P_{E_8}$ nie jest homeomorficzny z $S^3$.
-\end{stwierdzenie}
-
-\begin{proof}[Identyfikacja przez rozwarstwienie Seiferta]
-Graf $E_8$ jest gwiazdą z centralną wagą $-2$ i trzema
-ramionami złożonymi odpowiednio z $1$, $2$ i $4$
-wierzchołków o wadze $-2$. Ułamki łańcuchowe tych ramion
-wynoszą $-2/1$, $-3/2$ i $-5/4$, co sprawdza się
-indukcyjnie ze wzoru $[-2,\ldots,-2]^-=-(m+1)/m$.
-Twierdzenie~\ref{thm:tg-star-seifert}, udowodnione w
-następnym rozdziale przez redukcję ramion do wypełnień Dehna,
-identyfikuje brzeg z rozmaitością o znormalizowanych danych
-Seiferta $M(0;-2;(2,1),(3,2),(5,4))$.
-Jej identyfikacja ze sferą Brieskorna $\Sigma(2,3,5)$
-wykorzystuje klasyfikację rozwarstwień Seiferta; ten ostatni,
-nieelementarny krok przyjmujemy z literatury.
-
-Dla niebanalności grupy fundamentalnej nie trzeba
-znać jej pełnej prezentacji. Prezentacja grupy rozmaitości
-Seiferta posiada centralny generator $h$ regularnego
-włókna i generatory $x_1,x_2,x_3$ wyjątkowych włókien.
-Po dodaniu relacji $h=1$ otrzymujemy grupę trójkątną
-\[
-\Delta(2,3,5)=\langle x_1,x_2,x_3\mid
-x_1^2=x_2^3=x_3^5=x_1x_2x_3=1\rangle.
-\]
-Jest ona izomorficzna z grupą obrotów dwudziestościanu,
-czyli z grupą $A_5$ rzędu $60$. Istnieje więc
-surjekcja $\pi_1(\partial P_{E_8})\twoheadrightarrow A_5$.
-Grupa fundamentalna brzegu jest zatem nietrywialna.
-Z drugiej strony, jak wykazaliśmy, jej abelianizacja
-jest zerowa. Otrzymujemy przykład przestrzeni będącej
-sferą homologiczną, ale nie homotopijną.
-\end{proof}
-
-\begin{uwaga}[Pełna grupa fundamentalna]
-W istocie $\pi_1(\Sigma(2,3,5))$ jest binarną grupą
-dwudziestościenną rzędu $120$, czyli pewnym centralnym
-rozszerzeniem $A_5$ przez $\mathbb Z/2\mathbb Z$.
-Pełne obliczenie tej grupy nie jest potrzebne do
-wykazania, że brzeg jest różny od $S^3$.
-\end{uwaga}
-
-\section{Rachunek Kirby'ego, przesuwanie uchwytów i wydmuchiwanie}
-\label{sec:tg-plumbing-kirby}
-
-\begin{stwierdzenie}[Przesunięcie uchwytu a kongruencja macierzy]
-Niech $W$ będzie czterorozmaitością zbudowaną z $B^4$
-przez dołączenie $r$ uchwytów indeksu dwa, o macierzy
-przecięcia $Q$ w bazie klas powierzchni domkniętych.
-Przesunięcie $i$-tego uchwytu po $j$-tym odpowiada
-zastąpieniu $e_i$ przez $e_i\pm e_j$. Macierz formy
-w nowej bazie ma postać $P^TQP$, gdzie
-$P\in GL_r(\mathbb Z)$ realizuje taką zmianę bazy.
-W szczególności wyznacznik oraz sygnatura formy
-pozostają niezmienione.
-\end{stwierdzenie}
-\begin{proof}
-Forma przecięcia jest formą dwuliniową na
-$H_2(W;\mathbb Z)$. Jeśli kolumny macierzy $P$
-reprezentują nowe wektory bazowe w starej bazie,
-to ich wzajemne iloczyny skalarne tworzą macierz
-$P^TQP$. W rozkładzie na uchwyty przesunięcie
-przeprowadza na poziomie klas homologii dokładnie dodawanie lub
-odejmowanie jednej klasy rdzenia od drugiej.
-Macierz $P$ ma wyznacznik $\pm1$, a zatem
-$\det(P^TQP)=(\det P)^2\det Q=\det Q$.
-Z prawa bezwładności Sylvestera wynika niezmienniczość
-liczby dodatnich i ujemnych wartości własnych.
-\end{proof}
-
-\begin{przyklad}[Jawny rachunek przesunięcia]
-Niech $Q=\begin{psmallmatrix}a&\ell\\\ell&b\end{psmallmatrix}$.
-Po zastąpieniu pierwszego wektora $e_1$ przez
-$e_1+e_2$ otrzymujemy
-\[
-Q'=\begin{pmatrix}a+2\ell+b&\ell+b\\\ell+b&b\end{pmatrix},
-\qquad \det Q'=ab-\ell^2=\det Q.
-\]
-Rachunek pokazuje dokładnie, skąd bierze się wyraz
-$2\ell$ w nowym ramowaniu: pochodzi z obu iloczynów
-mieszanych formy symetrycznej.
-\end{przyklad}
-
-\begin{stwierdzenie}[Algebraiczne usunięcie liścia o wadze $-1$]
-Niech $\Gamma$ będzie ważonym drzewem i niech $v$
-będzie liściem o wadze $-1$, połączonym tylko z
-wierzchołkiem $u$ o wadze $b$. Wtedy macierz
-$Q_\Gamma$ jest kongruentna nad $\mathbb Z$
-z sumą ortogonalną $[-1]\oplus Q_{\Gamma'}$, gdzie
-$\Gamma'$ otrzymujemy przez usunięcie liścia $v$
-i zwiększenie wagi $u$ z $b$ do $b+1$.
-W szczególności $\det Q_\Gamma=-\det Q_{\Gamma'}$.
-\end{stwierdzenie}
-\begin{proof}
-Niech $e_v,e_u$ oznaczają odpowiednie wektory bazowe.
-Dane przecięcia to $e_v^2=-1$, $e_v\cdot e_u=1$
-i $e_v\cdot e_w=0$ dla $w\notin\{u,v\}$.
-Wprowadźmy nową bazę: zostawiamy $e_v$, a $e_u$
-zastępujemy przez $f_u=e_u+e_v$. Wtedy
-$e_v\cdot f_u=1-1=0$ oraz
-$f_u^2=b+2-1=b+1$. Dla pozostałych wierzchołków
-$w$ mamy $f_u\cdot e_w=e_u\cdot e_w$, ponieważ
-$e_v\cdot e_w=0$. Otrzymaliśmy więc dokładnie
-wymaganą sumę ortogonalną. Zmiana bazy jest
-unimodularna, a równość wyznaczników wynika ze wzoru
-na wyznacznik sumy blokowej.
-\end{proof}
-
-\begin{uwaga}[Geometria operacji blow-down]
-Jeżeli klasę $e_v$ reprezentuje gładko zanurzona sfera
-o samoprzecięciu $-1$, to jej otoczenie tubularne jest
-ujemną wiązką dyskową $E(-1)$, której brzeg jest
-$S^3$. Można zastąpić to otoczenie przez kulę
-$B^4$; nazywa się to \emph{wydmuchiwaniem w dół}
-(\emph{blow-down}). Dla liścia plumbingowego operacja
-prowadzi do grafu $\Gamma'$ ze zmienioną wagą.
-Przeciwnie, \emph{wydmuchanie} (\emph{blow-up}) dodaje
-lokalną sferę wyjątkową o samoprzecięciu $-1$.
-Nie jest to dowolne skreślanie wiersza macierzy:
-konieczna jest geometryczna obecność odpowiedniej sfery.
-\end{uwaga}
-
-\begin{center}
-\begin{tikzpicture}[scale=.95,>=Stealth]
-  \node[tgRedVertex,minimum size=11mm] (a) at (-2.5,0) {$-1$};
-  \node[tgBlueVertex,minimum size=11mm] (b) at (-.8,0) {$b$};
-  \draw[tgAccent] (a)--(b);
-  \draw[tgTeal,-{Stealth[length=3.3mm]},line width=1.6pt] (.25,0)--(1.40,0);
-  \node[tgTealVertex,minimum size=11mm] (c) at (2.65,0) {$b+1$};
-  \node[text=tgNavy,font=\footnotesize] at (.05,-1.00)
-    {Algebraiczne usunięcie liścia $-1$; w geometrii -- blow-down.};
-\end{tikzpicture}
-\end{center}
+\chapter{Plumbing i geometria czterorozmaitości}
 
 \section{Plumbing \texorpdfstring{$E_8$}{E8}, twierdzenia Freedmana i Donaldsona}
 \label{sec:tg-plumbing-freedman}
 
-\begin{twierdzenie}[Donaldson; diagonalizacja form określonych]
-Niech $X$ będzie gładką, zamkniętą, spójną i po prostu
-spójną zorientowaną czterorozmaitością. Jeśli całkowita
-forma przecięcia $Q_X$ jest dodatnio lub ujemnie określona,
-to jest izomorficzna odpowiednio z formą diagonalną
+\begin{twierdzenie}[Twierdzenie Donaldsona o diagonalizacji form określonych]
+\label{thm:tg-donaldson-definite}
+Niech $X$ będzie gładką, zamkniętą, spójną,
+zorientowaną czterorozmaitością.
+Jeśli forma przecięcia $Q_X$ na grupie
+$H_2(X;\mathbb Z)/\operatorname{Tor}H_2(X;\mathbb Z)$
+jest dodatnio lub ujemnie określona,
+to jest izometryczna nad $\mathbb Z$ odpowiednio
+z formą diagonalną
 $\langle1\rangle^{\oplus b_2(X)}$ albo
 $\langle-1\rangle^{\oplus b_2(X)}$.
 \end{twierdzenie}
 
 Wynik Simona Donaldsona jest głębokim twierdzeniem
-teorii połączeń antysamodualnych. Przyjmujemy go bez dowodu;
-w naszej konstrukcji potrzebujemy jedynie jego konsekwencji:
-\emph{żadna gładka zamknięta po prostu spójna czterorozmaitość
-nie ma określonej formy przecięcia $\pm E_8$}.
-Rzeczywiście, forma $\pm E_8$ jest parzysta, natomiast każda
-niezerowa forma diagonalna $\pm I_8$ ma wektor bazowy
-z nieparzystym samoprzecięciem $\pm1$.
+teorii połączeń antysamodualnych. Przyjmujemy go bez dowodu.
+Pierwotna wersja dla rozmaitości jednospójnych:
+S.~K. Donaldson, \emph{An application of gauge theory
+to four-dimensional topology}, J. Differential Geom.
+18 (1983), 279--315, twierdzenie A.
+Podana wyżej ogólna wersja:
+S.~Friedl, M.~Nagel, P.~Orson, M.~Powell,
+\emph{The foundations of four-manifold theory
+in the topological category}, NYJM Monographs
+6 (2025), twierdzenie 8.11 i uwaga 8.12.
+Przypadek ujemnie określony wynika z dodatniego
+po odwróceniu orientacji, które zmienia znak
+formy przecięcia.
 
-\begin{twierdzenie}[Niedopuszczalność gładkiego wypełnienia kontraktywnego]
+W szczególności żadna gładka zamknięta
+zorientowana czterorozmaitość nie ma formy
+przecięcia $Q_{E_8}$ ani $-Q_{E_8}$.
+Parzystość jest niezmiennikiem całkowitej
+izometrii, a formy te są parzyste, podczas gdy
+$\pm I_8$ ma wektor bazowy o nieparzystym
+samoprzecięciu $\pm1$.
+
+\begin{twierdzenie}[Przeszkoda dla gładkich wypełnień homologicznych]
 \label{thm:tg-E8-no-smooth-fill}
 Niech $Y=\partial P_{E_8}$ będzie zorientowanym brzegiem
-ujemnego plumbingowania $E_8$. Nie istnieje zwarta,
-gładka, kontraktywna czterorozmaitość $C$ taka, że
-$\partial C$ jest orientacyjnie przeciwna do $Y$.
-W szczególności sfera homologiczna Poincarégo nie może
-być brzegiem gładkiej rozmaitości kontraktywnej.
+ujemnego plumbingu $E_8$. Żadna z orientacji $Y$
+nie jest brzegiem zwartej, gładkiej, orientowanej
+czterorozmaitości $C$ o homologii całkowitej kuli,
+tj. $H_0(C;\mathbb Z)\cong\mathbb Z$ i
+$H_i(C;\mathbb Z)=0$ dla $i>0$.
+W szczególności $Y$ nie jest brzegiem gładkiej
+rozmaitości kontraktywnej.
 \end{twierdzenie}
 \begin{proof}
-Przypuśćmy, że taka $C$ istnieje. Sklejmy ją z
-$P_{E_8}$ wzdłuż przeciwstawnie zorientowanych brzegów:
-$X=P_{E_8}\cup_Y C$. Ponieważ obie części są gładkie,
-po użyciu kołnierza i wygładzeniu sklejenia otrzymujemy
-gładką, zamkniętą, orientowaną czterorozmaitość.
-Twierdzenie van Kampena, wykorzystujące
-$\pi_1(P_{E_8})=0$ i $\pi_1(C)=0$, daje
-$\pi_1(X)=0$. Z ciągu Mayera--Vietorisa,
-$H_1(Y)=H_2(Y)=0$ i kontraktywności $C$ wynika
-$H_2(X;\mathbb Z)\cong H_2(P_{E_8};\mathbb Z)$.
+Przypuśćmy najpierw, że istnieje taka $C$ z
+dyfeomorfizmem zachowującym orientację
+$\partial C\cong -Y$. Sklejamy ją z $P_{E_8}$
+przez odpowiadający mu dyfeomorfizm brzegów
+odwracający orientację:
+$X=P_{E_8}\cup_Y C$.
+Gładkie kołnierze brzegów pozwalają wyposażyć
+otoczenie miejsca sklejenia w strukturę
+gładkiego produktu $Y\times(-\varepsilon,\varepsilon)$.
+Otrzymujemy gładką, zamkniętą, spójną,
+orientowaną czterorozmaitość.
+
+Pogrubiamy obie części w tym kołnierzu,
+uzyskując otwarte pokrycie, którego części
+retraktują się deformacyjnie na $P_{E_8}$ i $C$,
+a przecięcie na $Y$.
+Ciąg Mayera--Vietorisa zawiera fragment
+\[
+H_2(Y)\longrightarrow
+H_2(P_{E_8})\oplus H_2(C)
+\longrightarrow H_2(X)\longrightarrow H_1(Y),
+\]
+gdzie wszystkie grupy mają współczynniki
+w $\mathbb Z$. Skrajne grupy są zerowe,
+bo $Y$ jest całkowitą sferą homologiczną.
+Ponieważ także $H_2(C)=0$, zanurzenie
+$P_{E_8}\hookrightarrow X$ indukuje izomorfizm
+drugich grup homologii.
+Nie potrzebujemy założenia $\pi_1(C)=1$.
+Gdy $C$ jest kontraktywna, van Kampen daje
+dodatkowo $\pi_1(X)=1$, ponieważ obie
+części są jednospójne, a przecięcie spójne.
 Ponadto przecięcia klas reprezentowanych przez sfery
 we wnętrzu $P_{E_8}$ nie ulegają zmianie przy sklejeniu.
 Stąd forma przecięcia zamkniętej $X$ jest dokładnie
 $Q_{E_8}$: parzysta, unimodularna i ujemnie określona.
 Przeczy to przytoczonemu twierdzeniu Donaldsona,
 gdyż $Q_{E_8}$ nie jest diagonalizowalna nad $\mathbb Z$.
+Dowiedliśmy nieistnienia gładkiej całkowitej
+kuli homologicznej o brzegu $-Y$.
+Gdyby natomiast istniało takie wypełnienie
+brzegu $Y$, to po odwróceniu orientacji
+czterorozmaitości otrzymalibyśmy gładką
+całkowitą kulę homologiczną o brzegu $-Y$,
+co również prowadziłoby do sprzeczności.
+Zatem przeszkoda dotyczy obu orientacji
+sfery homologicznej Poincarégo.
 \end{proof}
 
-\begin{twierdzenie}[Freedman; topologiczne wypełnianie sfer homologicznych]
+\begin{twierdzenie}[Twierdzenie Freedmana o topologicznym wypełnianiu sfer homologicznych]
+\label{thm:tg-freedman-homology-fill}
 Każda zamknięta, zorientowana całkowita sfera homologiczna
 trójwymiarowa $Y$ jest brzegiem zwartej,
 kontraktywnej \emph{topologicznej} czterorozmaitości $C$.
+Orientację $C$ wybieramy tak, by identyfikacja
+$\partial C\cong Y$ zachowywała orientację.
 Nie zakłada się, że $C$ ma strukturę gładką.
 \end{twierdzenie}
 
-Przyjmujemy to twierdzenie z literatury. Jego dowód
+Przyjmujemy to twierdzenie z literatury:
+M.~H. Freedman, F.~Quinn,
+\emph{Topology of 4-Manifolds}, Princeton, 1990,
+wniosek 9.3C, s.~146. Jego dowód
 korzysta z czterowymiarowej topologicznej teorii chirurgii
 i twierdzenia o zanurzaniu dysków. Właśnie różnica między
 słowami \emph{topologiczna} i \emph{gładka} jest tu istotą
 zagadnienia, a nie jedynie techniczną uwagą.
 
 \begin{wniosek}[Zamknięta topologiczna rozmaitość $E_8$]
-Istnieje zamknięta, spójna, zorientowana, po prostu
-spójna topologiczna czterorozmaitość $X_{E_8}$,
+\label{cor:tg-closed-E8}
+Istnieje zamknięta, spójna, zorientowana, jednospójna
+topologiczna czterorozmaitość $X_{E_8}$,
 której całkowita forma przecięcia jest równa
 ujemnej formie $E_8$. Nie dopuszcza ona struktury gładkiej.
 \end{wniosek}
 \begin{proof}
 Niech $Y=\partial P_{E_8}$. Z udowodnionego rachunku
 homologii wynika, że $Y$ jest całkowitą sferą homologiczną.
-Z twierdzenia Freedmana istnieje kontraktywna topologiczna
-czterorozmaitość $C$ o brzegu $-Y$. Sklejamy
-$X_{E_8}=P_{E_8}\cup_Y C$. Argument z twierdzenia
-\ref{thm:tg-E8-no-smooth-fill}, oparty na van Kampenie
-i Mayerze--Vietorisie, nie używa gładkości przy
-obliczaniu grupy fundamentalnej ani formy przecięcia.
-Stąd $X_{E_8}$ jest po prostu spójna, zamknięta
-i ma formę $Q_{E_8}$. Gdyby dopuszczała strukturę gładką,
-twierdzenie Donaldsona wymuszałoby diagonalizację
-jej ujemnie określonej formy przecięcia. Jest to
-niemożliwe ze względu na parzystość $Q_{E_8}$.
+Z twierdzenia \ref{thm:tg-freedman-homology-fill}
+istnieje kontraktywna topologiczna czterorozmaitość
+$C$ o brzegu $-Y$. Sklejamy
+$X_{E_8}=P_{E_8}\cup_Y C$ przez homeomorfizm
+brzegów odwracający orientację.
+Twierdzenie o kołnierzu dla rozmaitości
+topologicznych zapewnia lokalny model produktu
+także w kategorii topologicznej. Otrzymana
+przestrzeń jest zatem zamkniętą spójną
+orientowaną czterorozmaitością topologiczną.
+
+W otwartym pokryciu po pogrubieniu kołnierzy
+obie części są jednospójne, a ich przecięcie
+spójne. Z twierdzenia van Kampena wynika
+$\pi_1(X_{E_8})=1$. Rachunek Mayera--Vietorisa
+z dowodu twierdzenia \ref{thm:tg-E8-no-smooth-fill}
+daje izomorfizm $H_2(P_{E_8};\mathbb Z)\to
+H_2(X_{E_8};\mathbb Z)$ indukowany zanurzeniem.
+Sekcje zerowe leżą w gładkim wnętrzu
+$P_{E_8}$ i ich lokalne liczby przecięć
+pozostają niezmienione.
+Równoważnie można obliczyć formę przecięcia
+przez dualność Poincarégo i iloczyn kohomologiczny:
+naturalność oraz wycinanie identyfikują
+przecięcia klas o nośnikach w tym wnętrzu
+z ich przecięciami w całej rozmaitości.
+Stąd forma $X_{E_8}$ jest równa $Q_{E_8}$.
+Ponadto $H_1(X_{E_8})=0$ z jednospójności,
+$H_3(X_{E_8})=0$ z dualności i uniwersalnych
+współczynników, a $H_0$ i $H_4$ są izomorficzne
+z $\mathbb Z$. Zatem $b_2=8$ i $\chi(X_{E_8})=10$.
+Gdyby $X_{E_8}$ dopuszczała strukturę gładką,
+twierdzenie \ref{thm:tg-donaldson-definite}
+wymuszałoby całkowitą diagonalizację jej formy
+przecięcia, co jest niemożliwe ze względu
+na parzystość $Q_{E_8}$.
 \end{proof}
+
+\begin{uwaga}[Niezależna przeszkoda Rochlina]
+Twierdzenie Rochlina mówi, że sygnatura
+zamkniętej gładkiej orientowanej rozmaitości
+spin wymiaru cztery jest podzielna przez $16$.
+W tym przykładzie gdyby istniała struktura gładka
+na $X_{E_8}$, byłaby ona spin: $H_1(X_{E_8})=0$
+i $H_2(X_{E_8})$ jest wolna. Uniwersalne
+twierdzenie o współczynnikach identyfikuje
+kohomologię stopnia dwa nad $\mathbb Z$
+i nad $\mathbb F_2$ odpowiednio z
+$\operatorname{Hom}(H_2(X_{E_8}),\mathbb Z)$
+i $\operatorname{Hom}(H_2(X_{E_8}),\mathbb F_2)$,
+gdyż składniki $\operatorname{Ext}$ z $H_1$
+znikają. Przez naturalność redukcja
+współczynników odpowiada redukcji wartości
+tych homomorfizmów. Wolność $H_2$ zapewnia
+jej surjektywność. Każda klasa modulo dwa
+jest więc redukcją klasy całkowitej. Parzystość formy oznacza
+zanikanie kwadratów tych klas modulo dwa.
+Wzór Wu, przy orientowalności, daje
+$\langle w_2\smile a,[X_{E_8}]_2\rangle=0$
+dla każdego $a\in H^2(X_{E_8};\mathbb F_2)$.
+Niezdegenerowanie dualności Poincarégo nad
+$\mathbb F_2$ implikuje $w_2=0$, czyli
+istnienie struktury spin.
+Ponieważ $\operatorname{sign}(Q_{E_8})=-8$
+nie jest podzielna przez $16$, otrzymujemy
+drugą sprzeczność.
+Przyjmujemy twierdzenie Rochlina i wzór Wu
+z literatury: Friedl--Nagel--Orson--Powell,
+cytowana monografia, twierdzenie 8.8
+i uwaga 8.9. Nie należy w ogólności
+wnioskować o istnieniu struktury spin
+z samej parzystości formy na części wolnej
+homologii bez kontroli torsji.
+\end{uwaga}
 
 \begin{uwaga}[Nie należy utożsamiać trzech rozmaitości]
 Występują tu trzy różne obiekty:
@@ -871,63 +215,496 @@ czterorozmaitością z przeciwnie zorientowanym brzegiem;
 czterorozmaitością topologiczną}, która nie może być wygładzona.
 \end{enumerate}
 Sama obecność formy $E_8$ na rozmaitości \emph{z brzegiem}
-nie przeczy twierdzeniu Donaldsona. Sprzeczność powstaje
-dopiero po gładkim zamknięciu rozmaitości, którego
-w tym przykładzie nie da się wykonać.
+nie przeczy twierdzeniu Donaldsona. Sprzeczność powstałaby
+po gładkim domknięciu przez całkowitą kulę homologiczną,
+ponieważ zachowałoby ono formę przecięcia $Q_{E_8}$.
+Nie oznacza to zakazu dowolnego gładkiego domknięcia.
+Na przykład podwojenie
+$P_{E_8}\cup_Y(-P_{E_8})$ jest gładką zamkniętą
+jednospójną czterorozmaitością: stosujemy kołnierze
+i twierdzenie van Kampena jak powyżej.
+Z ciągu Mayera--Vietorisa oraz
+$H_1(Y)=H_2(Y)=0$ wynika, że zanurzenia obu części
+dają izomorfizm drugiej grupy homologii z sumą
+prostą ich drugich grup homologii.
+Klasy z różnych części mają rozłączne reprezentanty
+we wnętrzach, więc forma podwojenia to
+$Q_{E_8}\oplus(-Q_{E_8})$.
+Jest ona nieokreślona, a jej sygnatura wynosi zero;
+twierdzenie Donaldsona o formach określonych
+nie daje tu sprzeczności.
 \end{uwaga}
 
-\section{Odczytywanie topologii z grafu: zestawienie i dalsze kierunki}
-\label{sec:tg-plumbing-conclusions}
+\section{Grafy krzywych i włókien osobliwych}
+\label{sec:gw23-singular-fibers}
 
-\begin{przyklad}[Trzy grafy i trzy różne informacje]
-\begin{enumerate}[label=(\roman*)]
-\item Łańcuch $A_3$ z wagami $-2$ ma macierz
-$Q=\begin{psmallmatrix}-2&1&0\\1&-2&1\\0&1&-2\end{psmallmatrix}$,
-wyznacznik $-4$ i brzeg o grupie $H_1\cong\mathbb Z/4\mathbb Z$.
-\item Gwiazda $D_4$ ma wyznacznik $4$, ale
-$H_1\cong\mathbb Z/2\oplus\mathbb Z/2$.
-\item Graf $E_8$ ma wyznacznik $1$, więc jego brzeg jest
-sferą homologiczną, lecz nie jest sferą $S^3$.
-\end{enumerate}
-Wyznacznik dostarcza pierwszej informacji o brzegu,
-postać Smitha rozróżnia możliwe struktury grupy,
-a grupa fundamentalna i geometryczne dane sklejania
-potrafią rozróżnić także rozmaitości o identycznej homologii.
+Opis plumbingowy jest szczególnie naturalny,
+gdy sfery i ich punkty przecięcia pojawiają
+się już w konkretnej rozmaitości.
+Wprowadzimy teraz niezależnie od konstrukcji
+uchwytowej graf krzywych na powierzchni
+zespolonej. Pozwoli to odróżnić dwa typy
+macierzy: macierz konfiguracji wyjątkowej,
+która w typowych rozdzielczościach osobliwości
+jest ujemnie określona, oraz macierz
+całego włókna osobliwego, która ma
+niezerowe jądro.
+
+\begin{definicja}[Ważony graf konfiguracji krzywych]
+Niech $X$ będzie gładką powierzchnią
+zespoloną, a $C_1,\ldots,C_r\subset X$
+skończoną rodziną różnych, zwartych,
+spójnych, gładkich krzywych zespolonych.
+Zakładamy, że różne krzywe przecinają
+się poprzecznie i w żadnym punkcie nie
+spotykają się trzy z nich.
+Graf dualny konfiguracji ma
+wierzchołek $i$ dla każdej krzywej
+$C_i$ i po jednej krawędzi między
+$i$ a $j$ dla każdego punktu
+$C_i\cap C_j$, $i\ne j$.
+Wierzchołek opisujemy parą
+$(g_i,e_i)$, gdzie $g_i$ jest
+rodzajem $C_i$, a
+$e_i=C_i\cdot C_i$ jest liczbą
+Eulera zorientowanej normalnej wiązki
+rzeczywistej rzędu dwa.
+Jeżeli wszystkie krzywe są sferami,
+wystarcza podać wagi $e_i$.
+\end{definicja}
+
+\begin{stwierdzenie}[Konfiguracja sfer a plumbing]
+\label{prop:gw23-configuration-plumbing}
+Niech powyższa konfiguracja składa się
+z krzywych $C_i\cong\mathbb{CP}^1$,
+a jej graf dualny będzie drzewem prostym.
+Wtedy odpowiednio małe regularne
+otoczenie całej konfiguracji ma
+opis przez dodatni plumbing wiązek
+$E(e_i)\to S^2$ zgodnie z jej grafem.
+Macierz formy przecięcia w nim
+jest równa $Q_\Gamma$ z twierdzenia
+\atlasref{TGRF-16::thm:tg-plumbing-intersection}{TGRF-16, 16.2.1}.
+\end{stwierdzenie}
+
+\begin{proof}
+Każde przecięcie krzywych ma
+otoczenie ze współrzędnymi
+zespolonymi $(z,w)$, w których
+dwie krzywe są osiami $w=0$
+oraz $z=0$. Istotnie, lokalnie
+każda krzywa jest zbiorem zer
+holomorficznej funkcji o niezerowej
+różniczce; ich poprzeczność
+oznacza liniową niezależność
+różniczek dwóch funkcji definiujących,
+więc twierdzenie o odwzorowaniu
+odwrotnym daje żądane współrzędne.
+Punkty przecięcia są izolowane
+i jest ich skończenie wiele,
+bo krzywe są zwarte.
+Wybieramy parami rozłączne
+małe bloki $(z,w)\in D^2\times D^2$
+w tych współrzędnych.
+W orientacji zespolonej lokalny
+znak przecięcia obu osi wynosi $+1$.
+
+Wzdłuż każdej krzywej wybieramy
+otoczenie tubularne, zgodne
+z produktowymi współrzędnymi
+w wybranych blokach.
+Można to uzyskać przez względną
+wersję twierdzenia o otoczeniu
+tubularnym: wybieramy metrykę
+iloczynową w blokach przy punktach
+przecięcia i przedłużamy ją
+gładko na pozostałą część
+otoczenia. Zmniejszając promienie
+poza blokami, unikamy wszelkich
+dalszych przecięć otoczeń.
+Dwa otoczenia spotykają się
+zatem tylko w blokach odpowiadających
+krawędziom grafu. W takim bloku
+współrzędne bazowe jednej krzywej
+są normalnymi dla drugiej,
+a identyfikacja opisów jest
+dokładnie zamianą $(z,w)\mapsto(w,z)$.
+Narożniki wygładzamy jak w definicji
+plumbingu. Normalne wiązki
+zespolonych krzywych są zorientowane
+i mają liczby Eulera $e_i$,
+więc dla $C_i\cong S^2$
+są izomorficzne z odpowiednimi
+wiązkami z definicji $E(e_i)$.
+To daje opis otoczenia.
+Twierdzenie~\atlasref{TGRF-16::thm:tg-plumbing-intersection}{TGRF-16, 16.2.1}
+oblicza następnie jego macierz
+przecięcia w bazie sekcji zerowych.
+\end{proof}
+
+\begin{uwaga}
+W ogólnym grafie, z wielokrotnymi
+krawędziami, cyklami lub krzywymi
+o dodatnim rodzaju, lokalna
+operacja wymiany bazy i włókna
+nadal występuje, ale poprzednie
+twierdzenie o jednospójności
+i bazie homologicznej dla drzew
+sfer nie obowiązuje automatycznie.
+Opis takich otoczeń przez
+grafy plumbingowe oraz związek
+z degenerującymi rodzinami
+krzywych rozwija W.~D. Neumann,
+\emph{A calculus for plumbing applied to the
+topology of complex surface singularities and degenerating
+complex curves}, Trans.~Amer.~Math.~Soc.~268 (1981),
+299--344, w szczególności część
+dotycząca rodzin analitycznych krzywych.
+\end{uwaga}
+
+\begin{definicja}[Graf włókna z krotnościami]
+Niech $\Delta\subset\mathbb C$ będzie
+otwartym dyskiem o środku zero,
+a $f:X\to\Delta$ właściwym
+odwzorowaniem holomorficznym
+z gładkiej powierzchni zespolonej.
+Zakładamy, że włókno
+$f^{-1}(0)$ jest dywizorem
+o spójnym nośniku składającym
+się z gładkich zwartych
+krzywych $C_i$ przecinających się
+normalnie, bez punktów potrójnych.
+Jako dywizor zapisujemy je
+\[
+F_0=\sum_{i=1}^{r}m_i C_i,
+\qquad m_i\in\mathbb N,\quad m_i\ge1,
+\]
+gdzie $m_i$ jest rzędem zanikania
+funkcji $f$ w kierunku poprzecznym
+do $C_i$ w punkcie nieleżącym
+na innej składowej.
+Graf dualny wyposażamy
+dodatkowo w krotność $m_i$
+każdego wierzchołka.
+\end{definicja}
+
+\begin{twierdzenie}[Macierz przecięcia całego włókna]
+\label{thm:gw23-fiber-kernel}
+Niech $F_0=\sum_i m_i C_i$ będzie
+włóknem jak w definicji.
+Oznaczmy przez $Q$ symetryczną
+macierz $Q_{ij}=C_i\cdot C_j$,
+a przez $m=(m_1,\ldots,m_r)^T$
+wektor jego krotności. Wtedy
+\[
+Qm=0.
+\]
+Macierz $Q$ jest ujemnie półokreślona
+nad $\mathbb R$, a jej jądro
+jest jednowymiarowe i rozpięte
+przez $m$.
+\end{twierdzenie}
+
+\begin{proof}
+Dywizor $F_0$ jest dywizorem zer
+globalnej funkcji holomorficznej $f$.
+Skojarzona z nim wiązka liniowa
+$\mathcal O_X(F_0)$ jest zatem
+trywialna: lokalne równania
+dywizora można wszystkie wybrać
+równe tej samej funkcji $f$,
+więc ich ilorazy na przecięciach
+są identycznie równe jeden.
+W szczególności jej ograniczenie
+do każdej zwartej krzywej $C_i$
+ma stopień zero.
+
+Stopień wiązki
+$\mathcal O_X(C_j)|_{C_i}$
+jest równy $C_i\cdot C_j$.
+Dla $i\ne j$ wynika to
+z liczenia zer sekcji pochodzącej
+z lokalnych równań $C_j$;
+w każdym punkcie przecięcia
+zero ma krotność jeden z
+poprzeczności. Dla $i=j$
+ograniczenie $\mathcal O_X(C_i)|_{C_i}$
+jest normalną wiązką zespoloną
+krzywej, a jej pierwsza klasa
+Cherna daje liczbę Eulera,
+czyli samoprzecięcie $C_i\cdot C_i$.
+Ponieważ wiązka związana
+z sumą dywizorów jest iloczynem
+tensorowym odpowiadających
+im wiązek liniowych,
+addytywność stopnia daje
+\[
+0=\deg\bigl(\mathcal O_X(F_0)|_{C_i}\bigr)
+=\sum_{j=1}^r m_j(C_i\cdot C_j)
+\quad(1\le i\le r).
+\]
+Jest to dokładnie $Qm=0$.
+
+Niech $a_{ij}=C_i\cdot C_j\ge0$
+dla $i\ne j$. Z poprzedniej
+równości, ponieważ $m_i>0$,
+dostajemy
+$Q_{ii}=-\sum_{j\ne i} a_{ij}m_j/m_i$.
+Dla $x=(x_1,\ldots,x_r)^T\in\mathbb R^r$
+mamy więc identyczność
+\[
+-x^T Qx=
+\sum_{1\le i<j\le r}
+ a_{ij}m_i m_j
+ \left(\frac{x_i}{m_i}-\frac{x_j}{m_j}\right)^2.
+\]
+Wynika ona przez rozwinięcie
+kwadratów: współczynnik przy
+$x_ix_j$ dla $i<j$ jest
+$-2a_{ij}$, a przy $x_i^2$
+jest sumą $\sum_{j\ne i}a_{ij}m_j/m_i$.
+Wszystkie składniki po prawej
+stronie są nieujemne.
+Suma znika wtedy i tylko wtedy,
+gdy $x_i/m_i=x_j/m_j$ na każdej
+krawędzi grafu dualnego.
+Graf jest spójny dzięki
+spójności nośnika włókna
+(rodzina krzywych jest skończona,
+a każda krzywa jest spójna).
+Stąd wszystkie ilorazy są
+równe tej samej liczbie rzeczywistej.
+Wtedy $x=cm$ i $Qx=0$.
+Odwrotnie każdy wektor
+z jądra daje zerową sumę kwadratów.
+Dowodzi to obu twierdzeń o macierzy.
+\end{proof}
+
+\begin{wniosek}
+Jeżeli włókno jest zredukowane,
+czyli wszystkie $m_i=1$,
+to $C_i\cdot C_i$ jest liczbą
+przeciwną do liczby krawędzi
+przy wierzchołku $i$ (z krotnościami).
+W tym przypadku $Q$ jest
+ujemną macierzą Laplace'a
+grafu dualnego z uwzględnieniem
+wielokrotnych krawędzi.
+Jeżeli graf jest drzewem prostym
+sfer, to dla brzegu jego
+regularnego otoczenia $Y$
+zachodzi $b_1(Y)=b_2(Y)=1$,
+niezależnie od tego,
+czy włókno jest zredukowane.
+\end{wniosek}
+
+\begin{proof}
+Dla $m_i=1$ równanie $Qm=0$
+oznacza, że każdy wiersz $Q$
+sumuje się do zera, a elementy
+pozadiagonalne są liczbami
+krawędzi. Otrzymujemy zatem
+ujemną macierz Laplace'a.
+W przypadku drzewa sfer
+stwierdzenie~\ref{prop:gw23-configuration-plumbing}
+i twierdzenie~\atlasref{TGRF-16::thm:tg-plumbing-boundary}{TGRF-16, 16.3.1}
+dają $H_1(Y)=\operatorname{coker}Q$
+i $H_2(Y)=\ker Q$ nad $\mathbb Z$.
+Ponieważ rząd $Q$ nad $\mathbb Q$
+wynosi $r-1$, obie liczby
+Bettiego są równe jeden.
+Nie wnioskujemy stąd o braku
+torsji w $H_1(Y;\mathbb Z)$.
+\end{proof}
+
+\begin{przyklad}[Wydmuchiwanie gładkiego włókna i jego węzła]
+Zacznijmy od powierzchni
+$X=\mathbb{CP}^1\times\Delta$
+i rzutu $f$ na drugi czynnik.
+Wydmuchujemy jeden punkt
+gładkiego włókna nad zerem.
+W lokalnych współrzędnych
+$(z,t)$ mamy $f(z,t)=t$.
+W jednym z układów
+współrzędnych wydmuchania
+$(z,v)\mapsto(z,zv)$
+nowa funkcja ma postać $f=zv$,
+więc krzywa wyjątkowa $E$
+i ścisły transform pierwotnego
+włókna $C$ przecinają się
+w jednym punkcie, dodatnio
+i poprzecznie. Każda ma
+krotność jeden (w drugiej
+mapie wydmuchania nie ma
+dodatkowej składowej).
+Obie krzywe są sferami.
+Z równania $Q(1,1)^T=0$
+wynika, że każda ma
+samoprzecięcie $-1$.
+Zatem macierz i wektor
+krotności są równe
+\[
+Q_1=\begin{pmatrix}-1&1\\1&-1\end{pmatrix},
+\qquad m^{(1)}=\begin{pmatrix}1\\1\end{pmatrix}.
+\]
+
+Wydmuchajmy następnie punkt przecięcia
+$C$ i $E$. W lokalnym modelu
+$zv$ wykorzystujemy układ
+$(z,u)\mapsto(z,zu)$.
+Nowa funkcja to $z^2u$.
+W tej mapie nowa krzywa wyjątkowa
+ma krotność dwa, a ścisły transform
+jednej z poprzednich krzywych
+ma krotność jeden.
+W drugiej mapie ścisły transform
+drugiej krzywej przecina krzywą
+wyjątkową w innym punkcie,
+odpowiadającym drugiemu kierunkowi
+stycznemu w punkcie wydmuchania.
+Poprzednie krzywe są zatem
+rozłączne, a obie przecinają
+nową krzywą wyjątkową raz.
+Oznaczając je w kolejności
+od jednego końca łańcucha, otrzymujemy
+$m^{(2)}=(1,2,1)^T$.
+Z równania $Qm^{(2)}=0$ i
+liczb przecięcia przy krawędziach
+otrzymujemy przekątną
+$(-2,-1,-2)$, czyli
+\[
+Q_2=\begin{pmatrix}
+-2&1&0\\
+1&-1&1\\
+0&1&-2
+\end{pmatrix},
+\qquad
+Q_2\begin{pmatrix}1\\2\\1\end{pmatrix}=0.
+\]
+Jest to przykład niezredukowanego
+włókna z krotnościami.
+Nie można przypisać samych jedynek:
+wektor $(1,1,1)^T$
+nie należy do jądra $Q_2$.
+W obu przypadkach
+$H_1(Y;\mathbb Z)\cong\mathbb Z$:
+dla $Q_1$ relacja identyfikuje
+oba generatory, a dla $Q_2$
+relacje $-2x+y=0$, $x-y+z=0$,
+$y-2z=0$ dają $y=2x,z=x$
+i nie nakładają dalszych warunków
+na $x$.
 \end{przyklad}
 
-\begin{uwaga}[Zakres stosowalności metody]
-Wielkości $\det Q$, $\operatorname{sign}Q$ i
-$\operatorname{coker}Q$ są dostępne przez elementarne rachunki
-na macierzach. Nie wyznaczają jednak samodzielnie
-typu homeomorfizmu ani dyfeomorfizmu brzegu.
-Różne ważone grafy mogą opisywać tę samą rozmaitość,
-a ich porównanie wymaga operacji Kirby'ego i odpowiednich
-ruchów na grafach. Z kolei przy konstrukcji z pętlami,
-powierzchniami bazowymi o dodatnim rodzaju czy grafami
-o znakowanych krawędziach trzeba zachować dodatkowe
-dane geometryczne: sam wektor wag nie wystarcza.
+\begin{center}
+\begin{tikzpicture}[>=Stealth,scale=.85]
+\node[tgBlueVertex,minimum size=13mm] (a) at (-3.8,1) {$-1$};
+\node[tgBlueVertex,minimum size=13mm] (b) at (-1.8,1) {$-1$};
+\draw[tgTree] (a)--(b);
+\node[font=\scriptsize,text=tgNavy] at (-3.8,-.08) {$m=1$};
+\node[font=\scriptsize,text=tgNavy] at (-1.8,-.08) {$m=1$};
+\draw[->,ktTeal,thick] (-.9,1)--(.3,1);
+\node[font=\scriptsize,above,text=tgNavy] at (-.3,2.02) {wydmuchanie};
+\node[tgBlueVertex,minimum size=13mm] (c) at (1.2,1) {$-2$};
+\node[tgRedVertex,minimum size=13mm] (d) at (3.2,1) {$-1$};
+\node[tgBlueVertex,minimum size=13mm] (e) at (5.2,1) {$-2$};
+\draw[tgTree] (c)--(d)--(e);
+\foreach \x/\m in {1.2/1,3.2/2,5.2/1}
+ \node[font=\scriptsize,text=tgNavy] at (\x,-.08) {$m=\m$};
+\end{tikzpicture}
+\end{center}
+
+\begin{przyklad}[Graf afiniczny a skończony]
+Rozważmy graf o centralnym
+wierzchołku i czterech liściach,
+wszystkich o wadze $-2$.
+W kolejności: środek, liście,
+wektor $m=(2,1,1,1,1)^T$
+spełnia $Qm=0$.
+Identyczność sumy kwadratów
+z dowodu twierdzenia
+\ref{thm:gw23-fiber-kernel}
+jest rachunkiem algebraicznym
+dla każdej symetrycznej macierzy
+z nieujemnymi elementami
+pozadiagonalnymi i dodatnim
+wektorem w jądrze, więc
+$Q$ jest ujemnie półokreślona
+z jądrem wymiaru jeden.
+Otrzymujemy afiniczny graf
+$\widetilde D_4$ (nie skończony
+graf $D_4$ z trzema liśćmi).
+Dla odpowiadającego mu
+plumbingu drzewnego
+pierwsza homologia brzegu
+ma prezentację z generatorem
+$c$ dla środka i $l_i$
+dla liści:
+\[
+2l_i=c\ (1\le i\le4),\qquad
+-2c+l_1+l_2+l_3+l_4=0.
+\]
+Kładziemy $l=l_1$ oraz
+$a_i=l_i-l_1$ dla $i=2,3,4$.
+Wtedy $c=2l$, a relacje
+przyjmują postać
+$2a_i=0$ oraz $a_2+a_3+a_4=0$.
+Możemy wyeliminować $a_4$,
+bez narzucania relacji na $l$.
+Zatem
+\[
+H_1(Y;\mathbb Z)\cong
+\mathbb Z\oplus\mathbb Z/2\oplus\mathbb Z/2,
+\]
+mimo że wszystkie wagi są
+równe $-2$. W przeciwieństwie
+do skończonego grafu $D_4$,
+wyznacznik macierzy jest
+zerowy. Przykład ten jest
+rachunkiem na grafie plumbingowym;
+nie wyprowadzamy z tych relacji
+istnienia konkretnego rozwłóknienia.
+\end{przyklad}
+
+\begin{uwaga}[Włókno a dywizor wyjątkowy]
+Twierdzenie~\ref{thm:gw23-fiber-kernel}
+dotyczy całego dywizora włókna
+z wszystkimi jego składowymi
+i krotnościami. Dla konfiguracji
+wyjątkowej w rozdzielczości
+izolowanej normalnej osobliwości
+powierzchni zespolonej macierz
+przecięcia jest natomiast ujemnie
+określona (klasyczne twierdzenie
+o konfiguracjach wyjątkowych;
+por. W.~D. Neumann, cytowana praca,
+część o rozdzielczościach).
+Nie należy utożsamiać tych
+dwóch sytuacji, nawet jeżeli
+poszczególne sfery mają
+te same liczby samoprzecięcia.
+Jeżeli konfiguracja podgrafu
+właściwego powstaje przez
+usunięcie co najmniej jednego
+wierzchołka z połączonego grafu
+włókna, ograniczenie formy
+do współrzędnych tego podgrafu
+jest ujemnie określone:
+wektor tej podprzestrzeni
+leżący w jądrze $\mathbb Rm$
+musi być zerowy, ponieważ
+$m$ ma wszystkie współrzędne
+dodatnie. To jednak nie
+rozstrzyga, czy dany podgraf
+można geometrycznie skontraktować.
+Lokalny model $zv$ jest
+modelem węzłowego włókna
+w teorii rozwłóknień Lefschetza;
+modele z krotnościami, takie jak
+$z^2u$, nie są tym samym
+typem osobliwości krytycznej.
+Monodromię, cykle zanikające
+i warunki geometryczne
+rozwłóknień będziemy omawiać
+w osobnej części skryptu.
 \end{uwaga}
-
-\begin{uwaga}[Dalsze zastosowania]
-Grafy plumbingowe pojawiają się w rozdzielczościach
-osobliwości powierzchni zespolonych, teorii splotów
-algebraicznych, rozmaitościach Seiferta, rachunku Kirby'ego,
-a także w badaniach niezmienników Floera i nierówności
-dla gładkich wypełnień. Bardziej zaawansowana konstrukcja
-\emph{rational blow-down} zastępuje odpowiednie ujemnie
-określone plumbingowanie przez racjonalną kulę homologiczną;
-wymaga ona dodatkowej wiedzy o gładkich czterorozmaitościach.
-Tutaj ograniczamy się do fundamentów potrzebnych do
-rozumienia form przecięcia i przypadku $E_8$.
-\end{uwaga}
-
-\medskip
-\noindent\textbf{Literatura do rozdziału.}
-R. E. Gompf, A. I. Stipsicz, \emph{4-Manifolds and Kirby Calculus};
-M. H. Freedman, F. Quinn, \emph{Topology of 4-Manifolds};
-W. D. Neumann, \emph{A calculus for plumbing applied to the
-topology of complex surface singularities and degenerating complex
-curves}; R. Kirby, \emph{The topology of $4$-manifolds}.
-
-
-% Iteracja 8: uzupelnienie teorii Seiferta i rachunku Kirby'ego.

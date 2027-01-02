@@ -1,0 +1,1250 @@
+\chapter{Pochodne i różniczki wyższych rzędów}
+\label{ma2:ch:higher-derivatives}
+
+W całym rozdziale $E,F,G$ są rzeczywistymi przestrzeniami
+Banacha, a $U\subseteq E$ jest otwarty. Rozważamy odwzorowania
+$f:U\to F$, chyba że zaznaczono inaczej. Korzystamy z
+rozszerzonej teorii pochodnej i całki (RTPC-18) oraz algebry liniowej (AL 08).
+Pochodna rzędu pierwszego jest operatorem liniowym;
+kolejne pochodne są naturalnie odwzorowaniami wieloliniowymi.
+
+\section{Przestrzenie odwzorowań wieloliniowych}
+
+\begin{definicja}
+\label{ma2:def:multilinear}
+Dla $m\in\N_+$ i przestrzeni unormowanych $E_1,\ldots,E_m,F$
+nad wspólnym ciałem $\mathbb K\in\{\R,\mathbb C\}$ przez $\mathcal L^m(E_1,\ldots,E_m;F)$ oznaczamy przestrzeń
+ciągłych odwzorowań $A:E_1\times\cdots\times E_m\to F$
+$\mathbb K$-liniowych w każdym argumencie z osobna, z normą (supremum po $h_j\in E_j$, $j=1,\ldots,m$, z normami odpowiednich przestrzeni)
+\[
+ \|A\|=\sup_{\|h_1\|\le1,\ldots,\|h_m\|\le1}
+                 \|A(h_1,\ldots,h_m)\|.
+\]
+Dla $E_1=\cdots=E_m=E$ piszemy $\mathcal L^m(E;F)$,
+a dla $m=1$ także $\mathcal L(E,F)$.
+Na iloczynie $E_1\times\cdots\times E_m$ stosujemy normę maksimum $\|(h_1,\ldots,h_m)\|=\max_{1\le j\le m}\|h_j\|_{E_j}$.
+W przypadku $E_1=\cdots=E_m=E$ odwzorowanie takie
+nazywamy symetrycznym, gdy jego wartość nie zmienia się
+przy dowolnej permutacji argumentów, czyli gdy dla każdej permutacji $\sigma\in S_m$ (gdzie $S_m$ jest grupą permutacji zbioru $\{1,\ldots,m\}$) oraz wszystkich $h_1,\ldots,h_m\in E$ zachodzi
+\[
+ A(h_{\sigma(1)},\ldots,h_{\sigma(m)})=A(h_1,\ldots,h_m).
+\]
+Podprzestrzeń symetryczną oznaczamy przez $\mathcal L_s^m(E;F)$.
+\end{definicja}
+
+Jest to definicja z RTPC-18, obowiązująca zarówno
+nad ciałem liczb rzeczywistych, jak i zespolonych
+(\atlasref{RTPC-18::def:multilinear15}{odwzorowania wieloliniowe}); algebraiczne podstawy
+wieloliniowości i symetrii podano w AL 08
+(\atlasref{LA-08::def:lin8-wieloliniowe}{wieloliniowość}).
+
+\begin{stwierdzenie}[Ograniczoność i zupełność]
+\label{ma2:prop:multi-banach}
+Niech $m\in\N_+$, $E_1,\ldots,E_m,F$ będą przestrzeniami unormowanymi nad wspólnym ciałem $\mathbb K\in\{\R,\mathbb C\}$, a $A:E_1\times\cdots\times E_m\to F$ będzie $\mathbb K$-wieloliniowe. Jest ono ciągłe wtedy i tylko wtedy, gdy dla pewnej stałej $C\in[0,\infty)$ i wszystkich $h_j\in E_j$ ($j=1,\ldots,m$)
+\[
+ \|A(h_1,\ldots,h_m)\|\le C\prod_{j=1}^m\|h_j\|.
+\]
+Dla ciągłego $A$ najmniejszą taką stałą jest $\|A\|$. Jeżeli $F$ jest
+przestrzenią Banacha, to $\mathcal L^m(E_1,\ldots,E_m;F)$
+jest przestrzenią Banacha.
+\end{stwierdzenie}
+
+\emph{Dowód:} RTPC-18 (\atlasref{RTPC-18::prop:multi-banach15}{zupełność przestrzeni wieloliniowych}).
+Ciągłość w zerze daje ograniczenie przez skalowanie
+każdego argumentu, a odwrotna implikacja wynika z
+wieloliniowego rozwinięcia przyrostu. Zupełność wynika
+z punktowej konstrukcji granicy ciągu Cauchy'ego w $F$
+i przejścia do granicy w oszacowaniu normy operatorowej.
+Sama równoważność ciągłości i ograniczoności nie wymaga
+zupełności: dowód źródłowy używa jej dopiero przy
+konstrukcji granicy ciągu Cauchy'ego. Minimalność stałej
+wynika przez podstawienie argumentów z kul jednostkowych
+oraz skalowanie niezerowych argumentów; przy argumencie
+zerowym obie strony oszacowania są zerowe.
+Własności normy wynikają z nierówności trójkąta
+i jednorodności normy w $F$, po wzięciu supremum
+na iloczynie kul jednostkowych. Jeśli $\|A\|=0$,
+oszacowanie wieloliniowe z $C=0$ daje $A=0$.
+
+\begin{wniosek}
+\label{ma2:cor:symmetric-banach}
+Niech $m\in\N_+$, $E$ będzie przestrzenią unormowaną, a $F$ przestrzenią Banacha nad tym samym ciałem $\mathbb K\in\{\R,\mathbb C\}$. Wtedy
+$\mathcal L_s^m(E;F)$ jest przestrzenią Banacha.
+\end{wniosek}
+\begin{proof}
+Jeśli $A_n\in\mathcal L_s^m(E;F)$ ($n\in\N_+$), $A\in\mathcal L^m(E;F)$ i $A_n\to A$ w normie wieloliniowej, to dla każdego ustalonego układu $(h_1,\ldots,h_m)\in E^m$
+$A_n(h_1,\ldots,h_m)\to A(h_1,\ldots,h_m)$.
+Przechodząc do granicy w równościach dla każdej permutacji,
+otrzymujemy symetrię $A$. Podprzestrzeń jest więc domknięta
+w przestrzeni Banacha ze stwierdzenia
+\ref{ma2:prop:multi-banach}, a zatem zupełna.
+\end{proof}
+
+\begin{lemat}[Naturalne utożsamienie izometryczne]
+\label{ma2:lem:multi-identification}
+Niech $m\in\N_+$, a $E,F$ będą przestrzeniami unormowanymi nad wspólnym ciałem $\mathbb K\in\{\R,\mathbb C\}$. Odwzorowanie (gdzie $T\in\mathcal L(E,\mathcal L^m(E;F))$ oraz $h_i\in E$ dla $i=0,\ldots,m$)
+\[
+ \mathcal L(E,\mathcal L^m(E;F))\longrightarrow\mathcal L^{m+1}(E;F),
+\]
+dane wzorem
+\[
+ \widetilde T(h_0,h_1,\ldots,h_m)
+       =(Th_0)(h_1,\ldots,h_m)
+\]
+jest izometrycznym izomorfizmem liniowym.
+\end{lemat}
+
+\emph{Dowód:} RTPC-18 (\atlasref{RTPC-18::lem:currying15}{izometria iterowana}).
+Normy są równe, gdyż supremum po wszystkich argumentach
+można obliczyć kolejno po $h_0$ i pozostałych argumentach.
+Odwrotność przyporządkowuje $A\in\mathcal L^{m+1}(E;F)$ operator $E\to\mathcal L^m(E;F)$
+$h_0\mapsto A(h_0,\cdot,\ldots,\cdot)$.
+Jest on liniowy i ograniczony, gdyż norma jego wartości
+w $h_0$ nie przekracza $\|A\|\|h_0\|$. W drugą stronę
+$\widetilde T$ jest wieloliniowe z definicji, a oszacowanie
+$\|\widetilde T(h_0,\ldots,h_m)\|\le\|T\|\prod_{i=0}^m\|h_i\|$
+daje ciągłość. Obie konstrukcje są wzajemnie odwrotne
+przez ewaluację na dowolnym układzie argumentów.
+W szczególności dla ustalonych $h_1,\ldots,h_m$
+ewaluacja $\mathcal L^m(E;F)\to F$, $A\mapsto A(h_1,\ldots,h_m)$, jest liniowa
+i ograniczona przez $\prod_j\|h_j\|$.
+
+\begin{twierdzenie}[Iterowane przestrzenie operatorów]
+\label{ma2:thm:iterated-operator-isometries}
+Niech $k\in\N_+$, a $E_1,\ldots,E_k,F$ będą przestrzeniami
+unormowanymi nad tym samym ciałem $\R$ lub $\mathbb C$.
+Istnieje kanoniczny izometryczny izomorfizm
+\[
+ \mathcal L^k(E_1,\ldots,E_k;F)
+ \cong
+ \mathcal L(E_1,\mathcal L(E_2,\ldots,
+                     \mathcal L(E_k,F)\ldots)).
+\]
+Ogólniej, dla $r\in\N_+$, $r<k$, mamy
+\[
+ \mathcal L^k(E_1,\ldots,E_k;F)\cong
+ \mathcal L^r(E_1,\ldots,E_r;
+      \mathcal L^{k-r}(E_{r+1},\ldots,E_k;F)).
+\]
+Jeżeli $F$ jest przestrzenią Banacha, są to
+izomorfizmy przestrzeni Banacha. Nie wymagamy
+skończonego wymiaru ani zupełności przestrzeni
+argumentów.
+\end{twierdzenie}
+\begin{proof}
+Dla $A\in\mathcal L^k(E_1,\ldots,E_k;F)$
+i $r\in\{1,\ldots,k-1\}$ definiujemy operator
+\[
+ \Phi_r:\mathcal L^k(E_1,\ldots,E_k;F)\to
+ \mathcal L^r(E_1,\ldots,E_r;\mathcal L^{k-r}(E_{r+1},\ldots,E_k;F))
+\]
+przez
+\[
+ (\Phi_r A)(h_1,\ldots,h_r)(h_{r+1},\ldots,h_k)
+       =A(h_1,\ldots,h_k),\qquad h_i\in E_i\ (i=1,\ldots,k).
+\]
+Przy ustalonych pierwszych $r$ argumentach
+odwzorowanie ostatnich $k-r$ argumentów ma normę
+nie większą niż $\|A\|\prod_{i=1}^r\|h_i\|$.
+Z liniowości $A$ w każdym argumencie wynika
+wieloliniowość $\Phi_r A$ o wartościach w przestrzeni
+odwzorowań wieloliniowych. Ponadto
+\[
+ \|\Phi_r A\|
+ =\sup_{\|h_i\|\le1,\ i\le r}
+     \sup_{\|h_i\|\le1,\ i>r}\|A(h_1,\ldots,h_k)\|
+ =\|A\|.
+\]
+Odwrotnie, dla $B\in\mathcal L^r(E_1,\ldots,E_r;\mathcal L^{k-r}(E_{r+1},\ldots,E_k;F))$
+definiujemy
+\[
+ A(h_1,\ldots,h_k)=B(h_1,\ldots,h_r)(h_{r+1},\ldots,h_k).
+\]
+W każdym argumencie jest ono liniowe, a nierówność
+$\|A(h_1,\ldots,h_k)\|\le\|B\|\prod_i\|h_i\|$
+zapewnia ciągłość. Obie konstrukcje są liniowe
+w $A$ i $B$ oraz wzajemnie odwrotne.
+Dla $k=1$ pierwszy izomorfizm jest identycznością.
+Dla $k\ge2$ iterując przypadek $r=1$, uzyskujemy
+pierwszy izomorfizm. Zupełność przy zupełnym $F$ wynika
+ze stwierdzenia \ref{ma2:prop:multi-banach},
+stosowanego także do kolejnych przestrzeni wartości.
+\end{proof}
+
+Utożsamienia są naturalne, ponieważ określa je
+ewaluacja, bez wyboru bazy i iloczynu skalarnego.
+W szczególności nie są utożsamieniami z przestrzenią
+operatorów składanych ze sobą: w każdej kolejnej
+ewaluacji podstawiamy nowy argument.
+
+\section{Iterowane pochodne Frécheta}
+
+\begin{definicja}
+\label{ma2:def:ck}
+Przyjmujemy $\mathcal L^0(E;F)=F$, $D^0f=f$, $D^1f=Df$. Niech $m\in\N_+$, $m\ge2$, $p\in U$. Jeżeli $D^{m-1}f:V\to\mathcal L^{m-1}(E;F)$ istnieje na pewnym otwartym otoczeniu $V\subseteq U$ punktu $p$ i jest różniczkowalne w $p$, definiujemy $D^mf(p)\in\mathcal L^m(E;F)$ dla $h_1,\ldots,h_m\in E$ wzorem
+\[
+ D^mf(p)[h_1,\ldots,h_m]
+ =\bigl(D(D^{m-1}f)(p)h_1\bigr)[h_2,\ldots,h_m],
+\]
+korzystając z lematu \ref{ma2:lem:multi-identification}.
+Dla $m\in\N_+$ zbiór $C^m(U,F)$ składa się z odwzorowań $f:U\to F$, dla których pochodne wszystkich rzędów
+$1,\ldots,m$ istnieją na $U$ i są ciągłe w odpowiednich
+normach operatorowych. $C^0(U,F)$ oznacza funkcje ciągłe,
+a $C^\infty(U,F)=\bigcap_{m\ge1}C^m(U,F)$.
+\end{definicja}
+
+Por. RTPC-18 (\atlasref{RTPC-18::def:ck15}{pochodne wyższych rzędów}). Pierwszy argument
+oznacza kierunek ostatniego różniczkowania.
+Dla $m\in\N_+$ i $p\in U$ różniczką rzędu $m$ w $p$ nazywamy odwzorowanie
+wieloliniowe $D^mf(p)$, oznaczane także przez
+$\mathrm d^mf_p$. Zapis $D^mf(p)[h^m]$ oznacza
+wartość na $m$ jednakowych argumentach $h\in E$, nie potęgę operatora.
+
+\subsection{Typy kolejnych pochodnych jako operatorów}
+
+Dla $k\in\N_0$ wprowadźmy rekurencyjnie przestrzenie
+\[
+ \mathcal B_0(E,F)=F,\qquad
+ \mathcal B_{k+1}(E,F)=\mathcal L(E,\mathcal B_k(E,F)).
+\]
+Jeżeli wszystkie potrzebne pochodne istnieją na $U$,
+to kolejno różniczkujemy odwzorowania
+\[
+ \begin{aligned}
+ f&:U\longrightarrow F,\\
+ Df&:U\longrightarrow\mathcal L(E,F),\\
+ D(Df)&:U\longrightarrow\mathcal L(E,\mathcal L(E,F)),\\
+ D(D(Df))&:U\longrightarrow
+     \mathcal L(E,\mathcal L(E,\mathcal L(E,F))).
+ \end{aligned}
+\]
+Ogólnie iterowana pochodna operatorowa rzędu $k$
+jest odwzorowaniem $U\to\mathcal B_k(E,F)$.
+Twierdzenie \ref{ma2:thm:iterated-operator-isometries}
+daje $\mathcal B_k(E,F)\cong\mathcal L^k(E;F)$.
+W szczególności, jeżeli istnieje $D^3f(p)$ w punkcie $p\in U$, to dla wektorów $h_1,h_2,h_3\in E$
+\[
+ \begin{aligned}
+ D^2f(p)[h_1,h_2]&=(D(Df)(p)h_1)h_2,\\
+ D^3f(p)[h_1,h_2,h_3]&=((D(D(Df))(p)h_1)h_2)h_3.
+ \end{aligned}
+\]
+W tych zapisach $D(Df)(p)$ i $D(D(Df))(p)$
+oznaczają pochodne w przestrzeniach iterowanych
+operatorów, a $D^kf(p)\in\mathcal L^k(E;F)$ oznacza obraz wieloliniowy iterowanej pochodnej rzędu $k\in\N_+$, o ile istnieje.
+Jeżeli $f\in C^k(U,F)$, wszystkie odwzorowania
+pochodnych do rzędu $k$ są ciągłe w odpowiednich
+normach operatorowych. W szczególności druga
+różniczka nie jest kwadratem pierwszej różniczki;
+nawet gdy $E=F$, składanie $Df(p)\circ Df(p)$
+jest operatorem liniowym, nie dwuliniowym.
+
+\begin{przyklad}[Od operatora iterowanego do macierzy Hessego]
+\label{ma2:ex:iterated-operator-hessian}
+Dla $f:\R^2\to\R$, $f(x,y)=x^2y$, i $p=(a,b)\in\R^2$ oraz $h,w=(u,v),z\in\R^2$ mamy
+$Df(p)(u,v)=2ab\,u+a^2v$.
+Różniczkujemy współczynniki tego funkcjonału
+w kierunku $h=(h_1,h_2)$, otrzymując
+\[
+ (D(Df)(p)h)(u,v)
+ =2(bh_1+ah_2)u+2ah_1v.
+\]
+Równość w normie operatorowej wynika z reguł
+różniczkowania współczynników i ciągłości
+izometrycznej identyfikacji $\mathcal L(\R^2,\R)\cong\R^2$ przy normie euklidesowej.
+W postaci dwuliniowej jest to
+\[
+ D^2f(p)[h,w]=h^{\mathsf T}
+ \begin{pmatrix}2b&2a\\2a&0\end{pmatrix}w,
+ \qquad w=(u,v)^{\mathsf T}.
+\]
+Kolejne różniczkowanie współczynników daje
+\[
+ D^3f(p)[h,w,z]=2(h_1w_1z_2+h_1w_2z_1+h_2w_1z_1).
+\]
+Jest to stałe odwzorowanie trójliniowe,
+niezależne od $p$, więc $D^4f=0$.
+\end{przyklad}
+
+\begin{twierdzenie}[Symetria drugiej pochodnej -- twierdzenie Schwarza]
+\label{ma2:thm:schwarz}
+Jeżeli $f\in C^2(U,F)$, to
+$D^2f(p)[h,k]=D^2f(p)[k,h]$ dla $p\in U$ i $h,k\in E$.
+\end{twierdzenie}
+
+\emph{Dowód:} RTPC-18 (\atlasref{RTPC-18::thm:schwarz15}{twierdzenie Schwarza}).
+Dla dostatecznie małych $s,t\in\R$ cały równoległobok
+$p+\alpha sh+\beta tk$, $\alpha,\beta\in[0,1]$, leży w $U$,
+ponieważ jego odległość od $p$ nie przekracza
+$|s|\|h\|+|t|\|k\|$. Z dwukrotnego zastosowania
+twierdzenia \ref{ma2:thm:integral-increment} różnica
+mieszana $\Delta:(-\delta,\delta)^2\to F$ dla dostatecznie małego $\delta>0$
+\[
+ \Delta(s,t)=f(p+sh+tk)-f(p+sh)-f(p+tk)+f(p)
+\]
+podzielona przez $st\ne0$ ma dwie reprezentacje jako iterowane całki Riemanna po $[0,1]^2$ o wartościach w $F$, w podanych kolejnościach:
+\[
+ \int_0^1\int_0^1 D^2f(p+\alpha sh+\beta tk)[k,h]
+       \,\mathrm d\beta\,\mathrm d\alpha
+\]
+oraz
+\[
+ \int_0^1\int_0^1 D^2f(p+\alpha sh+\beta tk)[h,k]
+       \,\mathrm d\alpha\,\mathrm d\beta.
+\]
+Ciągłość $D^2f$ w $p$ w normie operatorowej
+zapewnia jednostajną zbieżność funkcji podcałkowych
+do odpowiednich stałych na kwadracie parametrów.
+Obie granice muszą być równe. Nie zamieniamy
+kolejności całkowania przed udowodnieniem symetrii.
+
+\begin{wniosek}[Symetria wyższych pochodnych]
+\label{ma2:cor:higher-symmetric}
+Jeżeli $m\in\N_+$, $m\ge2$ i $f\in C^m(U,F)$, to
+$D^mf(p)\in\mathcal L_s^m(E;F)$ dla każdego $p\in U$.
+\end{wniosek}
+
+\emph{Dowód:} RTPC-18 (\atlasref{RTPC-18::cor:symmetric-higher15}{symetria wyższych pochodnych}).
+Indukcję rozpoczynamy od $m=2$, czyli twierdzenia
+\ref{ma2:thm:schwarz}. Dla $m\ge3$ stosujemy je
+do $D^{m-2}f:U\to\mathcal L^{m-2}(E;F)$ klasy $C^2$ i otrzymujemy symetrię
+pierwszych dwóch argumentów.
+Różniczkowanie tożsamości symetrii $D^{m-1}f$ po ewaluacji
+na ustalonych argumentach $h_2,\ldots,h_m\in E$ daje symetrię ostatnich $m-1$.
+Te zamiany sąsiednie generują wszystkie permutacje.
+Przestrzeń wartości $\mathcal L^{m-2}(E;F)$ jest zupełna
+na mocy stwierdzenia \ref{ma2:prop:multi-banach}.
+
+\begin{twierdzenie}[Symetria drugiej pochodnej w punkcie]
+\label{ma2:thm:schwarz-point}
+Jeżeli $f:U\to F$ jest różniczkowalne na pewnym otwartym otoczeniu $V\subseteq U$ punktu $p\in U$, a $Df:V\to\mathcal L(E,F)$ jest różniczkowalne w $p$, to
+$D^2f(p)$ jest symetryczne. Nie zakładamy istnienia
+ani ciągłości drugiej pochodnej poza $p$.
+\end{twierdzenie}
+\begin{proof}
+Oznaczmy $A=Df(p)\in\mathcal L(E,F)$ i $B=D^2f(p)\in\mathcal L^2(E;F)$. Dla $w\in E$ oraz $v$ z dostatecznie małej kuli $B_E(0,\delta)\subseteq V-p$ niech $R:B_E(0,\delta)\to\mathcal L(E,F)$ będzie resztą różniczkowania $Df$. Z definicji
+pochodnej w normie operatorowej
+\[
+ Df(p+v)w=Aw+B[v,w]+R(v)w,\qquad
+ \|R(v)\|=o(\|v\|).
+\]
+Ustalmy $h,k\in E$ i niech $t>0$ będzie tak małe,
+aby wszystkie punkty $p+t(sh+rk)$ dla $s,r\in[0,1]$
+należały do otoczenia różniczkowalności.
+Oznaczmy $M=\|h\|+\|k\|$. Jeśli $M=0$, symetria
+wynika z wieloliniowości, więc przyjmijmy $M>0$.
+Dla dowolnego $\varepsilon>0$ i dostatecznie małego
+$t$ zachodzi $\|R(v)\|\le\varepsilon\|v\|$ dla
+$\|v\|\le tM$ (przy $v=0$ mamy $R(0)=0$).
+Niech $q_t:[0,1]\to F$ będzie dane wzorem
+\[
+ q_t(s)=f(p+sth+tk)-f(p+sth)-st^2 B[k,h],
+ \qquad 0\le s\le1.
+\]
+Reguła łańcuchowa daje
+\[
+ q_t'(s)=t\bigl(R(sth+tk)-R(sth)\bigr)h .
+\]
+Istotnie, w różnicy pochodnych wyrazy $Ah$
+się redukują, a z dwuliniowości pozostaje
+$t^2B[k,h]$, który odjęliśmy. W konsekwencji
+\[
+ \|q_t'(s)\|\le 2\varepsilon t^2M\|h\|.
+\]
+Funkcja $q_t$ jest ciągła na $[0,1]$ i
+różniczkowalna wewnątrz, więc twierdzenie
+\ref{ma2:thm:mean-value-inequality} w zastosowaniu
+do funkcji parametru $s$ daje
+\[
+ \left\|\frac{\Delta(t,t)}{t^2}-B[k,h]\right\|
+ \le 2\varepsilon M\|h\|,
+\]
+gdyż $q_t(1)-q_t(0)=\Delta(t,t)-t^2B[k,h]$,
+gdzie $\Delta$ jest wcześniejszą różnicą mieszaną.
+Z dowolności $\varepsilon$ wynika, że
+$\Delta(t,t)/t^2\to B[k,h]$ dla $t\to0^+$.
+Powtarzając rozumowanie po zamianie $h,k$,
+otrzymujemy granicę $B[h,k]$ tego samego ilorazu.
+Jednoznaczność granicy kończy dowód.
+\end{proof}
+
+\begin{wniosek}[Punktowa symetria pochodnych dowolnego rzędu]
+\label{ma2:cor:pointwise-higher-symmetric}
+Niech $m\in\N_+$, $m\ge2$, $p\in U$. Jeżeli istnieje $D^mf(p)$ w sensie
+definicji \ref{ma2:def:ck}, to jest ono symetryczne,
+nawet bez założenia $f\in C^m$.
+\end{wniosek}
+\begin{proof}
+Dla $m=2$ stosujemy twierdzenie
+\ref{ma2:thm:schwarz-point}. Niech $m\ge3$ i załóżmy
+tezę dla rzędu $m-1$. Z definicji $D^{m-1}f$
+istnieje na pewnym otwartym otoczeniu $V\subseteq U$ punktu $p$, więc $D^{m-2}f:V\to\mathcal L^{m-2}(E;F)$ jest
+tam różniczkowalne, a jego pochodna jest
+różniczkowalna w $p$ dzięki istnieniu $D^mf(p)$
+i izometrycznemu utożsamieniu z lematu
+\ref{ma2:lem:multi-identification}. Punktowe twierdzenie
+Schwarza dla $D^{m-2}f$ daje symetrię pierwszych
+dwóch argumentów $D^mf(p)$.
+Z założenia indukcyjnego $D^{m-1}f(z)$ jest
+symetryczne dla każdego $z\in V$.
+Dla ustalonych $h_1,\ldots,h_m\in E$ i dowolnej permutacji $\sigma$ zbioru $\{2,\ldots,m\}$
+różniczkujemy w $p$ w kierunku $h_1$ tożsamość
+\[
+ D^{m-1}f(z)[h_2,\ldots,h_m]
+ =D^{m-1}f(z)[h_{\sigma(2)},\ldots,h_{\sigma(m)}].
+\]
+Ciągłość liniowych ewaluacji zapewnia, że po
+różniczkowaniu otrzymujemy tę samą tożsamość
+dla $D^mf(p)$ z pierwszym argumentem $h_1$.
+Mamy zatem niezmienniczość przy wszystkich
+zamianach sąsiednich argumentów, a te generują
+wszystkie permutacje.
+\end{proof}
+
+Dowody punktowe nie wykorzystują całek ani zupełności,
+więc działają również w przestrzeniach unormowanych.
+Nie wynika stąd jednak ciągłość $D^mf$ w otoczeniu $p$.
+
+\begin{stwierdzenie}[Symetryzacja jako rzut]
+\label{ma2:prop:symmetric-multilinear-projection}
+Dla $k\in\N_+$ operator $\mathcal S:\mathcal L^k(E;F)\to\mathcal L^k(E;F)$, gdzie $A\in\mathcal L^k(E;F)$, $h_i\in E$ i $S_k$ jest grupą permutacji zbioru $\{1,\ldots,k\}$,
+\[
+ (\mathcal S A)(h_1,\ldots,h_k)
+ =\frac1{k!}\sum_{\sigma\in S_k}
+ A(h_{\sigma(1)},\ldots,h_{\sigma(k)})
+\]
+jest ograniczonym rzutem liniowym z $\mathcal L^k(E;F)$
+na $\mathcal L_s^k(E;F)$, o normie co najwyżej $1$.
+Zachodzi
+\[
+ \mathcal L^k(E;F)
+ =\mathcal L_s^k(E;F)\oplus\ker\mathcal S
+\]
+jako topologiczna suma prosta.
+\end{stwierdzenie}
+\begin{proof}
+Każde przestawienie argumentów jest liniową izometrią,
+gdyż zachowuje iloczyn kul jednostkowych.
+Nierówność trójkąta daje $\|\mathcal S A\|\le\|A\|$.
+Permutacja argumentów permutuje składniki sumy,
+więc $\mathcal S A$ jest symetryczne.
+Dla $A$ symetrycznego wszystkie składniki są równe
+$A$, skąd $\mathcal S A=A$ i $\mathcal S^2=\mathcal S$.
+Rozkład $A=\mathcal S A+(A-\mathcal S A)$
+jest jednoznaczny, ponieważ przecięcie obrazu
+i jądra rzutu jest zerowe. Odwzorowania na oba
+składniki są ciągłe, co daje sumę prostą topologiczną.
+\end{proof}
+
+Twierdzenie o symetrii pochodnych nie oznacza,
+że każdy element $\mathcal L(E,\mathcal L(E,F))$
+jest symetryczny po utożsamieniu dwuliniowym.
+Pochodne drugiego rzędu należą do wyróżnionej
+podprzestrzeni. Dla $k\in\N_+$ i $p\in E$ dowolne symetryczne
+$A\in\mathcal L_s^k(E;F)$ można zrealizować jako
+$D^kf(p)$ wielomianu $f:E\to F$,
+$f(x)=A(x-p,\ldots,x-p)/k!$.
+Wynika to z reguł różniczkowania wielomianów
+jednorodnych przedstawionych w
+stwierdzeniu \ref{ma2:prop:homogeneous-polynomial}.
+
+\section{Pochodne wyższych rzędów jako tensory}
+\label{ma2:sec:derivative-tensors}
+
+Niech $k\in\N_+$, $p\in U$ i niech $D^kf(p)$ istnieje w sensie
+definicji \ref{ma2:def:ck}. Z izometrycznych
+utożsamień z lematu \ref{ma2:lem:multi-identification}
+i symetrii punktowej
+(dla $k\ge2$ wniosek \ref{ma2:cor:pointwise-higher-symmetric}, dla $k=1$ symetria jest automatyczna)
+otrzymujemy
+\[
+ D^kf(p)\in\mathcal L_s^k(E;F)
+ \subseteq\mathcal L^k(E;F)
+ \cong\mathcal L(E,\mathcal L^{k-1}(E;F)),
+\]
+gdzie $\mathcal L^0(E;F)=F$. Dla $k=1$
+ostatni izomorfizm to identyczność.
+W szczególności, gdy istnieje $D^2f(p)$, można je rozumieć
+jako ograniczony operator $E\to\mathcal L(E,F)$
+(ściśle: $D(Df)(p)\in\mathcal L(E,\mathcal L(E,F))$) lub ograniczone odwzorowanie dwuliniowe $D^2f(p):E\times E\to F$:
+dla $h,v\in E$ wartość $(D(Df)(p)h)v$ jest równa
+$D^2f(p)[h,v]$. Nie są to dwa różne rodzaje
+pochodnej, lecz równoważne opisy tego samego obiektu.
+
+\begin{twierdzenie}[Kanoniczne utożsamienie tensorowe w skończonym wymiarze]
+\label{ma2:thm:derivative-tensor-finite}
+Niech $k\in\N_+$, a $E,F$ będą przestrzeniami unormowanymi nad wspólnym ciałem $\mathbb K\in\{\R,\mathbb C\}$. Piszemy $E^*=\mathcal L(E,\mathbb K)$ i rozpatrujemy algebraiczne iloczyny tensorowe nad $\mathbb K$; $\operatorname{Hom}$ oznacza przestrzeń wszystkich $\mathbb K$-liniowych odwzorowań. Jeśli $\dim E=n\in\N_0$, to istnieją kanoniczne
+izomorfizmy liniowe
+\[
+ \begin{aligned}
+ \mathcal L^k(E;F)&\cong
+ \operatorname{Hom}(E^{\otimes k},F)\\
+ &\cong F\otimes(E^*)^{\otimes k},\\
+ \mathcal L_s^k(E;F)&\cong
+ F\otimes S^k(E^*).
+ \end{aligned}
+\]
+W ostatnim wierszu $S^k(E^*)$ oznacza symetryczną potęgę tensorową, którą utożsamiamy
+z symetrycznymi tensorami za pomocą
+znormalizowanej symetryzacji (AL 11,
+\atlasref{LA-11::prop:lin11-projekcje-ilorazy}{rzuty i ilorazy tensorowe}).
+Wymiar $F$ nie musi być skończony.
+Są to izomorfizmy algebraiczne; nie twierdzimy
+tutaj, że są izometryczne względem dowolnej
+normy na iloczynie tensorowym.
+\end{twierdzenie}
+\begin{proof}
+Dla $n=0$ wszystkie rozpatrywane przestrzenie są zerowe, ponieważ $k\ge1$. Niech dalej $n\ge1$. Pierwszy izomorfizm jest linearyzacją z AL 10
+(\atlasref{LA-10::cor:lin10-linearyzacja}{linearyzacja tensorowa}):
+$\widehat A(h_1\otimes\cdots\otimes h_k)
+=A(h_1,\ldots,h_k)$.
+Ponieważ przestrzeń argumentów $E$ jest skończenie
+wymiarowa, każde algebraiczne odwzorowanie wieloliniowe
+$E^k\to F$ jest ciągłe, nawet gdy $F$ ma nieskończony
+wymiar: rozwinięcie w bazie daje skończoną sumę
+iloczynów ciągłych funkcjonałów współrzędnych
+pomnożonych przez ustalone wektory z $F$.
+Drugie utożsamienie wynika z odwzorowania (dla $v\in F$, $\ell_1,\ldots,\ell_k\in E^*$ i $h_1,\ldots,h_k\in E$)
+\[
+ v\otimes\ell_1\otimes\cdots\otimes\ell_k
+ \longmapsto
+ [(h_1,\ldots,h_k)\mapsto
+      \ell_1(h_1)\cdots\ell_k(h_k)v].
+\]
+Przyporządkowanie jest wieloliniowe względem $v$ i funkcjonałów
+$\ell_j$, zatem własność uniwersalna iloczynu tensorowego
+daje dobrze określone odwzorowanie liniowe.
+W bazie $(e_i)_{i=1}^n$ przestrzeni $E$ z bazą sprzężoną $(e^i)_{i=1}^n$ przestrzeni $E^*$ odwrotność
+jest zadana wzorem
+\[
+ A\longmapsto
+ \sum_{i_1,\ldots,i_k=1}^n
+ A(e_{i_1},\ldots,e_{i_k})\otimes
+ e^{i_1}\otimes\cdots\otimes e^{i_k}.
+\]
+Rozwinięcie argumentów w bazie dowodzi, że
+obraz tej sumy to $A$. Każdy tensor da się
+zapisać w tej postaci z pewnymi współczynnikami
+wektorowymi, ponieważ rozwijamy każdy funkcjonał
+w bazie $(e^i)$, a następnie korzystamy z wieloliniowości
+iloczynu tensorowego. Jeśli jego obraz jest zerowy,
+ewaluacja na każdej $k$-tce wektorów bazowych
+daje zerowanie odpowiedniego współczynnika.
+Mamy więc iniektywność. Ponieważ odwzorowanie w przód
+zdefiniowano bez wyboru bazy, jego jednoznaczna odwrotność
+również nie zależy od bazy. Symetria $A$ jest
+równoważna niezmienniczości tensora względem
+permutowania $k$ czynników sprzężonych.
+Znormalizowany symetryzator działa identycznie
+na takich tensorach, a jego obraz składa się
+z nich wszystkich. Stosując go do czynników
+sprzężonych, otrzymujemy ostatni izomorfizm.
+\end{proof}
+
+Dla $n,q,k\in\N_+$, otwartego $U\subseteq\R^n$, $f=(f_1,\ldots,f_q):U\to\R^q$ klasy $C^k$, $p\in U$ i $f_a:U\to\R$ ($a=1,\ldots,q$) pochodna rzędu $k$ w $p$ jest zatem elementem
+$\R^q\otimes S^k((\R^n)^*)$, symetrycznym
+w indeksach wejściowych, o współczynnikach
+$\partial_{i_1}\cdots\partial_{i_k}f_a(p)$,
+dla $i_1,\ldots,i_k\in\{1,\ldots,n\}$. Gdy $q=n$ i utożsamiamy
+przestrzeń wartości z przestrzenią argumentów,
+jest to tensor typu $(1,k)$ na $\R^n$.
+Dla funkcji skalarnej jest kowariantnym tensorem
+rzędu $k$, bez indeksu wyjściowego.
+Dla $q\ne n$ indeks wyjściowy odnosi się do innej
+przestrzeni niż indeksy wejściowe. Gdy $q<\infty$, przestrzeń wszystkich
+takich symetrycznych odwzorowań ma wymiar
+\[
+ q\binom{n+k-1}{k}\qquad(n\ge1).
+\]
+Istotnie, współczynnik wektorowy zależy tylko
+od wielowskaźnika liczności indeksów, a układy
+$n$ nieujemnych liczb całkowitych o sumie $k$
+odpowiadają rozmieszczeniom $n-1$ przegród
+wśród $k+n-1$ pozycji. Dla funkcji skalarnej
+$q=1$. W przypadku jednowymiarowym $E=\R$
+ewaluacja na $(1,\ldots,1)$ daje kanoniczną
+izometrię $\mathcal L^k(\R;F)\cong F$,
+gdyż dla $A\in\mathcal L^k(\R;F)$ i $t_1,\ldots,t_k\in\R$ mamy $A(t_1,\ldots,t_k)=t_1\cdots t_k A(1,\ldots,1)$.
+
+\begin{uwaga}[Przestrzenie Banacha nieskończonego wymiaru]
+Utożsamienie z algebraicznym iloczynem
+$F\otimes(E^*)^{\otimes k}$ nie obowiązuje
+w ogólności. Nawet dla $F=\R$, $k=2$
+forma $A:E\times E\to\R$, $A(h,v)=\langle h,v\rangle$, na rzeczywistej nieskończenie wymiarowej przestrzeni Hilberta $E$
+nie jest skończoną sumą iloczynów funkcjonałów:
+w przeciwnym razie odwzorowanie
+$E\to E^*$, $h\mapsto A(h,\cdot)$, miałoby skończony rząd,
+podczas gdy jest iniektywne.
+Jest to rzeczywiście druga pochodna funkcji
+$f:E\to\R$, $f(x)=\|x\|^2/2$, w każdym punkcie $p\in E$, co wynika z rozwinięcia
+$f(x+h)-f(x)=\langle x,h\rangle+\|h\|^2/2$
+i liniowości odwzorowania $x\mapsto\langle x,\cdot\rangle$.
+\end{uwaga}
+
+Dla ogólnych przestrzeni Banacha zachowujemy
+natomiast izometryczną linearyzację przez
+uzupełniony rzutowy iloczyn tensorowy.
+Dla rzeczywistej przestrzeni Banacha $E$ i $k\in\N_+$ na algebraicznym $E^{\otimes k}$ nad $\R$ określamy normę $\pi:E^{\otimes k}\to[0,\infty)$ (infimum po wszystkich $N\in\N_+$ i $h_{r,j}\in E$, $1\le r\le N$, $1\le j\le k$, spełniających wskazane przedstawienie)
+\[
+ \pi(t)=\inf\left\{\sum_{r=1}^N
+       \prod_{j=1}^k\|h_{r,j}\|:
+       t=\sum_{r=1}^N h_{r,1}\otimes\cdots\otimes h_{r,k}
+       \right\}.
+\]
+Nierówność trójkąta wynika z łączenia
+przedstawień, jednorodność ze skalowania
+jednego czynnika (dla niezerowego skalara
+stosujemy też jego odwrotność).
+Dla $t\ne0$ wybieramy skończenie wymiarowe
+podprzestrzenie zawierające czynniki pewnego
+przedstawienia $t$. W bazach tych podprzestrzeni
+co najmniej jeden współczynnik jest niezerowy
+(AL 10). Odpowiadające funkcjonały współrzędnych
+są ciągłe i na mocy twierdzenia Hahna--Banacha
+przedłużają się do $\ell_j\in E^*$.
+Iloczyn tych funkcjonałów daje na $t$
+niezerową wartość, której moduł nie przekracza
+$\pi(t)\prod_j\|\ell_j\|$. Stąd $\pi(t)>0$.
+Dla tensora prostego zachodzi nawet równość
+$\pi(h_1\otimes\cdots\otimes h_k)=\prod_j\|h_j\|$.
+Oszacowanie z góry wynika z jednoelementowego
+przedstawienia. Jeżeli wszystkie $h_j$ są niezerowe,
+twierdzenie Hahna--Banacha daje funkcjonały
+$\ell_j$ o normie $1$ i $\ell_j(h_j)=\|h_j\|$.
+Linearyzacja iloczynu tych funkcjonałów ma moduł
+nie większy od $\pi$ na każdym tensorze, a na
+rozważanym tensorze prostym przyjmuje wartość
+$\prod_j\|h_j\|$. Jeżeli któryś czynnik jest zerowy,
+obie strony są zerowe.
+Oznaczmy uzupełnienie tej przestrzeni unormowanej
+przez $E^{\widehat\otimes_\pi k}$.
+
+\begin{stwierdzenie}
+\label{ma2:prop:projective-linearization}
+Dla rzeczywistych przestrzeni Banacha $E,F$ i $k\in\N_+$ zachodzi
+kanoniczny izometryczny izomorfizm
+\[
+ \mathcal L^k(E;F)\cong
+ \mathcal L(E^{\widehat\otimes_\pi k},F).
+\]
+\end{stwierdzenie}
+\begin{proof}
+Dla $A\in\mathcal L^k(E;F)$ linearyzacja $\widehat A:E^{\otimes k}\to F$ na algebraicznym iloczynie tensorowym spełnia
+$\|\widehat A(t)\|\le\|A\|\pi(t)$:
+stosujemy nierówność trójkąta do każdego
+przedstawienia $t$ i bierzemy infimum.
+Ma więc jednoznaczne ciągłe przedłużenie
+do uzupełnienia $X=E^{\widehat\otimes_\pi k}$ (zawierającego kanonicznie izometrycznie zanurzone $E^{\otimes k}$), ponieważ $F$ jest zupełna
+(granice obrazów ciągów Cauchy'ego definiują
+przedłużenie, a oszacowanie zapewnia
+niezależność od wyboru ciągu).
+Odwrotnie, dla $T\in\mathcal L(X,F)$ definiujemy $A_T:E^k\to F$ przez
+$A_T(h_1,\ldots,h_k)=T(h_1\otimes\cdots\otimes h_k)$.
+Ponieważ $\pi(h_1\otimes\cdots\otimes h_k)
+\le\prod_j\|h_j\|$, mamy $\|A_T\|\le\|T\|$.
+Obie konstrukcje są liniowe i wzajemnie
+odwrotne na tensorach prostych, a przez
+liniowość i gęstość również na uzupełnieniu.
+Dwie nierówności norm dają izometrię.
+\end{proof}
+
+Dla rzeczywistej przestrzeni Banacha $E$ i $k\in\N_+$, oznaczając przez $X^*$ przestrzeń ciągłych funkcjonałów liniowych na $X=E^{\widehat\otimes_\pi k}$, dla form skalarnych w szczególności
+$\mathcal L^k(E;\R)\cong(E^{\widehat\otimes_\pi k})^*$.
+Symetryczne odwzorowania odpowiadają operatorom,
+które nie zmieniają wartości po permutacji
+czynników. Możemy dokładnie opisać ich przestrzeń
+za pomocą poniższego rzutu.
+
+\begin{stwierdzenie}[Linearyzacja symetrycznych odwzorowań]
+\label{ma2:prop:symmetric-projective-linearization}
+Niech $k\in\N_+$, $E,F$ będą rzeczywistymi przestrzeniami Banacha i
+$X=E^{\widehat\otimes_\pi k}$. Na tensorach prostych
+dla $h_1,\ldots,h_k\in E$ definiujemy
+\[
+ P(h_1\otimes\cdots\otimes h_k)
+ =\frac1{k!}\sum_{\sigma\in S_k}
+ h_{\sigma(1)}\otimes\cdots\otimes h_{\sigma(k)}.
+\]
+Operator $P$ przedłuża się do ograniczonego rzutu
+$P:X\to X$, o normie co najwyżej $1$. Przy normie
+odziedziczonej na $Y=P(X)$ i normie ilorazowej
+na $X/\ker P$ istnieją kanoniczne izometryczne
+izomorfizmy
+\[
+ X/\ker P\cong Y,\qquad
+ \mathcal L_s^k(E;F)\cong\mathcal L(Y,F).
+\]
+\end{stwierdzenie}
+\begin{proof}
+Każda permutacja czynników definiuje operator liniowy
+na algebraicznym iloczynie tensorowym na mocy jego
+własności uniwersalnej. Zachowuje normę $\pi$:
+przestawienie czynników w każdym przedstawieniu
+tensora zachowuje sumę iloczynów norm, co daje
+nierówność w jedną stronę, a permutacja odwrotna
+daje przeciwną. Operator przedłuża się więc do
+izometrii na $X$. Ich średnia $P$ ma normę co najwyżej
+$1$. Złożenie z dowolną permutacją nie zmienia tej
+średniej, stąd $P^2=P$. Obraz $Y=\ker(I_X-P)$ jest
+domknięty.
+
+Odwzorowanie $X/\ker P\to Y$, $t+\ker P\mapsto Pt$, jest dobrze
+określonym liniowym izomorfizmem na $Y$.
+Dla $t\in X$ i $z\in\ker P$ zachodzi
+$\|Pt\|\le\|t+z\|$, zatem
+$\|Pt\|\le\|t+\ker P\|$. Z drugiej strony
+$Pt-t\in\ker P$, więc
+$\|t+\ker P\|\le\|Pt\|$. Otrzymujemy izometrię.
+
+Z linearyzacji w stwierdzeniu
+\ref{ma2:prop:projective-linearization}
+odwzorowaniu symetrycznemu $A$ odpowiada
+operator $T\in\mathcal L(X,F)$, dla którego $TP=T$:
+równość zachodzi na tensorach prostych przez
+symetrię, a następnie na całym $X$ przez liniowość
+i ciągłość. Odwrotnie, z $TP=T$ wynika symetria
+$A$, gdyż $P$ nie zmienia się po przestawieniu
+czynników. Ograniczenie $T\mapsto T|_Y$ oraz
+przyporządkowanie $B\mapsto BP$ dla $B\in\mathcal L(Y,F)$ (tu $P:X\to Y$)
+są wzajemnie odwrotne. Ponadto
+$\|T|_Y\|\le\|T\|$ i $\|BP\|\le\|B\|$.
+Zatem zachowują normy, co kończy dowód.
+\end{proof}
+
+W tym utożsamieniu używamy normy odziedziczonej
+z pełnego rzutowego iloczynu tensorowego, a nie
+odrębnej normy definiowanej wyłącznie przez
+przedstawienia za pomocą tensorów $h^{\otimes k}$.
+Nie zakładamy równości tych norm.
+Nie trzeba wybierać bazy ani iloczynu skalarnego.
+
+\section{Reguły rachunkowe i przykłady}
+
+\begin{stwierdzenie}[Druga pochodna złożenia]
+\label{ma2:prop:second-chain}
+Jeżeli $f\in C^2(U,F)$, $g\in C^2(V,G)$, gdzie
+$V\subseteq F$ jest otwarty i $f(U)\subseteq V$, to
+$g\circ f\in C^2(U,G)$ oraz dla $p\in U$, $h,k\in E$ jego druga pochodna $D^2(g\circ f)(p)\in\mathcal L^2(E;G)$ spełnia
+\[
+ \begin{aligned}
+ D^2(g\circ f)(p)[h,k]={}&
+ D^2g(f(p))[Df(p)h,Df(p)k]\\
+ &+Dg(f(p))(D^2f(p)[h,k]).
+ \end{aligned}
+\]
+\end{stwierdzenie}
+
+\begin{proof}
+Dowód jest rozwinięciem argumentu z RTPC-18
+(\atlasref{RTPC-18::prop:second-chain15}{druga pochodna złożenia}).
+Niech $B:\mathcal L(F,G)\times\mathcal L(E,F)
+\to\mathcal L(E,G)$ będzie dany przez $B(S,T)=S\circ T$ dla $S\in\mathcal L(F,G)$, $T\in\mathcal L(E,F)$.
+Jest to ciągłe odwzorowanie dwuliniowe, ponieważ
+$\|S\circ T\|\le\|S\|\|T\|$: dla $\|h\|\le1$
+mamy $\|S(Th)\|\le\|S\|\|Th\|\le\|S\|\|T\|$.
+Z reguły łańcuchowej
+(twierdzenie \ref{ma2:thm:frechet-chain}) otrzymujemy
+\[
+ D(g\circ f)(p)=B(Dg(f(p)),Df(p)).
+\]
+Obie funkcje $Dg\circ f:U\to\mathcal L(F,G)$ oraz $Df:U\to\mathcal L(E,F)$
+są klasy $C^1$; dla pierwszej ponownie stosujemy
+regułę łańcuchową. Jej pochodna w kierunku $h$
+to $D(Dg)(f(p))(Df(p)h)\in\mathcal L(F,G)$.
+Pochodna drugiej funkcji w kierunku $h$ to
+$D(Df)(p)h\in\mathcal L(E,F)$.
+Z twierdzenia \ref{ma2:thm:frechet-bilinear}
+pochodna $D(g\circ f)$ w kierunku $h$ wynosi
+\[
+ \bigl(D(Dg)(f(p))(Df(p)h)\bigr)\circ Df(p)
+       +Dg(f(p))\circ\bigl(D(Df)(p)h\bigr).
+\]
+Ewaluacja tego operatora na $k\in E$
+oraz izometryczne utożsamienie z lematu
+\ref{ma2:lem:multi-identification} dają żądany wzór.
+Ciągłość drugiej pochodnej w normie wieloliniowej
+wynika z ciągłości wszystkich pochodnych w tym
+wzorze: pierwszy składnik ma normę nie większą
+niż $\|D^2g(f(p))\|\|Df(p)\|^2$, drugi nie większą
+niż $\|Dg(f(p))\|\|D^2f(p)\|$; analogiczne
+oszacowania różnic uzyskujemy, zastępując kolejno
+po jednym czynniku jego różnicą przy zmianie $p$.
+Pozostałe czynniki są lokalnie ograniczone
+z ciągłości. Stąd $g\circ f\in C^2(U,G)$.
+\end{proof}
+
+\begin{przyklad}[Druga pochodna funkcji wzdłuż krzywej]
+\label{ma2:ex:second-chain-curve}
+Niech $n\in\N_+$, $I\subseteq\R$ będzie przedziałem otwartym,
+$U\subseteq\R^n$ zbiorem otwartym, $g\in C^2(I,U)$
+(tj. $g\in C^2(I,\R^n)$ i $g(I)\subseteq U$)
+oraz $f\in C^2(U,\R)$. Piszemy $g=(g_1,\ldots,g_n)$, $g_i:I\to\R$; $g',g'':I\to\R^n$. Wtedy dla $t\in I$
+\[
+ \begin{aligned}
+ (f\circ g)''(t)
+ ={}&\sum_{i,j=1}^n
+ \partial_i\partial_j f(g(t))g_i'(t)g_j'(t)\\
+ &+\sum_{i=1}^n\partial_i f(g(t))g_i''(t).
+ \end{aligned}
+\]
+Ze stwierdzenia \ref{ma2:prop:second-chain},
+zastosowanego do złożenia $f\circ g$ i dwóch
+kierunków równych $1\in\R$, otrzymujemy
+\[
+ (f\circ g)''(t)
+ =D^2f(g(t))[g'(t),g'(t)]+Df(g(t))g''(t).
+\]
+Rozwinięcie obu argumentów pierwszego składnika
+w bazie standardowej oraz liniowość drugiego dają
+wskazane sumy. Równoważnie, różniczkując wzór
+z przykładu \ref{ma2:ex:chain-curve}, stosujemy
+regułę iloczynu do każdego składnika, a regułę
+łańcuchową do funkcji $\partial_j f$.
+W notacji macierzowej, z macierzą Hessego $H_f:U\to M_n(\R)$, $H_f(x)=(\partial_i\partial_j f(x))_{i,j=1}^n$ dla $x\in U$ (definicja \ref{ma2:def:hessian}), i gradientem $\nabla f:U\to\R^n$, mamy
+\[
+ (f\circ g)''(t)=
+ g'(t)^{\mathsf T}H_f(g(t))g'(t)
+ +\langle\nabla f(g(t)),g''(t)\rangle.
+\]
+
+Dla $f:\R^2\to\R$, $f(x,y)=x^2y+\sin y$, i $g:\R\to\R^2$, $g(t)=(t^2,t)$,
+mamy $g'(t)=(2t,1)$, $g''(t)=(2,0)$,
+$\nabla f(g(t))=(2t^3,t^4+\cos t)$ oraz
+\[
+ H_f(g(t))=\begin{pmatrix}2t&2t^2\\
+                         2t^2&-\sin t\end{pmatrix}.
+\]
+Pierwszy składnik wzoru wynosi $16t^3-\sin t$,
+a drugi $4t^3$. W konsekwencji
+$(f\circ g)''(t)=20t^3-\sin t$, zgodnie
+z bezpośrednim różniczkowaniem $t^5+\sin t$.
+
+Dla $f:\R^2\to\R$, $f(x,y)=x^2+y^2$, i $g:\R\to\R^2$, $g(t)=(\cos t,\sin t)$,
+mamy $H_f=2I_2$ (macierz identyczności $I_2\in M_2(\R)$), $\nabla f(g(t))=2g(t)$,
+$\|g'(t)\|_2=1$ i $g''(t)=-g(t)$.
+Pierwszy składnik drugiej pochodnej wynosi $2$,
+a drugi $-2$, więc ich suma jest zerowa,
+zgodnie z $f\circ g=1$. Sam składnik z macierzą
+Hessego nie jest zatem na ogół drugą pochodną
+złożenia: trzeba uwzględnić również przyspieszenie
+krzywej. Dla krzywej afinicznej $g:\{t\in\R:p+th\in U\}\to U$, $g(t)=p+th$ ($p,h\in\R^n$),
+ten drugi składnik znika.
+\end{przyklad}
+
+\begin{stwierdzenie}[Wielomian jednorodny]
+\label{ma2:prop:homogeneous-polynomial}
+Niech $m\in\N_+$, $B\in\mathcal L_s^m(E;F)$
+i $P:E\to F$, $P(x)=B(x,\ldots,x)$. Wówczas $P\in C^\infty(E,F)$
+i dla $x\in E$, $j\in\{0,\ldots,m\}$ oraz $h_1,\ldots,h_j\in E$
+\[
+ D^jP(x)[h_1,\ldots,h_j]
+ =\frac{m!}{(m-j)!}B(h_1,\ldots,h_j,x,\ldots,x),
+\]
+gdzie po prawej stronie jest dokładnie $m-j$ powtórzeń $x$, a dla $j=0$ lewa strona oznacza $P(x)$.
+Pochodne rzędów większych niż $m$ są zerowe.
+\end{stwierdzenie}
+\begin{proof}
+Korzystamy z rozwinięcia wieloliniowego z RTPC-18
+(\atlasref{RTPC-18::ex:multi-poly15}{wielomiany jednorodne}), tu w przypadku symetrycznym.
+Dla $j=0$ wzór jest definicją $P$.
+Załóżmy, że wzór zachodzi dla $0\le j<m$.
+Dla $j=0$ resztę szacujemy w normie $F$,
+a dla $j\ge1$ w normie $\mathcal L^j(E;F)$.
+Dla $x,u\in E$ po podstawieniu $x+u$ w $m-j$ ostatnich argumentach
+wyrazy z jednym $u$ dają dokładnie $m-j$ jednakowych
+składników. Pozostałe wyrazy z co najmniej dwoma
+wystąpieniami $u$ mają, dla $\|h_i\|\le1$ i $\|u\|\le1$,
+łączną normę nie większą niż
+\[
+ \frac{m!}{(m-j)!}\|B\|
+ \sum_{\ell=2}^{m-j}\binom{m-j}{\ell}
+             \|x\|^{m-j-\ell}\|u\|^\ell ,
+\]
+z konwencją $a^0=1$. Jest to $O(\|u\|^2)$
+jednostajnie względem $h_i$; dla $m-j=1$ suma jest pusta.
+Część liniowa w $u$ ma normę ograniczoną przez
+$\frac{m!}{(m-j-1)!}\|B\|\|x\|^{m-j-1}\|u\|$.
+Daje to pochodną w normie operatorowej i wzór dla $j+1$.
+Ciągłość każdej pochodnej wynika z tego samego
+rozwinięcia przyrostu: w oszacowaniu różnicy
+$D^jP(x+u)-D^jP(x)$ sumujemy od $\ell=1$ zamiast od $2$,
+a przy ustalonym $x$ i $\|u\|\le1$ otrzymujemy
+$O(\|u\|)$ w normie odpowiedniej przestrzeni wartości.
+Dla $j=m$ otrzymujemy stałe odwzorowanie $m!B$,
+więc dalsze pochodne są zerowe.
+\end{proof}
+
+\begin{przyklad}
+Niech $A$ będzie rzeczywistą algebrą Banacha, niekoniecznie przemienną (zespoloną rozpatrujemy nad $\R$). Wielomian $P:A\to A$, $P(x)=x^3$, dla $x,h,k,l\in A$ ma pochodne
+\[
+ \begin{aligned}
+ DP(x)h&=hx^2+xhx+x^2h,\\
+ D^2P(x)[h,k]&=hkx+hxk+khx+xhk+kxh+xkh,\\
+ D^3P(x)[h,k,l]&=hkl+hlk+khl+klh+lhk+lkh.
+ \end{aligned}
+\]
+Istotnie, $P(x)=B(x,x,x)$, gdzie
+$B\in\mathcal L_s^3(A;A)$ jest symetryzacją trójliniowego iloczynu $A^3\to A$,
+$(a,b,c)\mapsto abc$, tj. średnią sześciu iloczynów
+w różnych kolejnościach. Podmultiplikatywność normy
+daje $\|B(a,b,c)\|\le\|a\|\|b\|\|c\|$.
+Wzory wynikają ze stwierdzenia
+\ref{ma2:prop:homogeneous-polynomial}.
+\end{przyklad}
+
+\begin{stwierdzenie}[Odtwarzanie odwzorowania symetrycznego z przekątnej]
+\label{ma2:prop:polarization}
+Niech $m\in\N_+$, $B\in\mathcal L_s^m(E;F)$ oraz
+$P:E\to F$, $P(x)=B(x,\ldots,x)$. Wówczas
+\[
+ B(h_1,\ldots,h_m)=\frac1{m!}
+ \sum_{J\subseteq\{1,\ldots,m\}}(-1)^{m-|J|}
+ P\left(\sum_{j\in J}h_j\right).
+\]
+Wzór obowiązuje dla wszystkich $h_1,\ldots,h_m\in E$; $|J|$ oznacza liczność zbioru $J$. W składniku odpowiadającym $J=\varnothing$
+suma wektorów wewnątrz argumentu $P$ oznacza wektor zerowy.
+W szczególności $P$ jednoznacznie wyznacza $B$.
+\end{stwierdzenie}
+\begin{proof}
+Jest to wersja wzoru polaryzacyjnego z AL 08
+(\atlasref{LA-08::thm:lin8-polaryzacja}{wzór polaryzacyjny}) dla wartości w $F$.
+Rozwijamy każdy składnik $P$ wieloliniowo.
+Ustalony uporządkowany układ $m$ indeksów
+z $\{1,\ldots,m\}^m$ ma zbiór występujących indeksów $S\subseteq\{1,\ldots,m\}$. Jego
+współczynnik w sumie przed podzieleniem przez $m!$
+jest równy
+\[
+ \sum_{S\subseteq J\subseteq\{1,\ldots,m\}}(-1)^{m-|J|}
+ =(1-1)^{m-|S|}.
+\]
+Dla $|S|<m$ wynosi on zero na mocy wzoru dwumianowego,
+a dla $|S|=m$ wynosi jeden (w sumie jest tylko jeden
+składnik). Pozostają więc dokładnie układy, w których
+każdy indeks występuje raz. Jest ich $m!$, a symetria
+$B$ sprawia, że wszystkie odpowiadają temu samemu
+wektorowi $B(h_1,\ldots,h_m)$. Dzielimy przez $m!$.
+\end{proof}
+
+Dla $m=2$ wzór przyjmuje postać
+\[
+ B(h,k)=\tfrac12(P(h+k)-P(h)-P(k)).
+\]
+Bez symetrii przekątna nie wyznacza odwzorowania:
+forma $B:\R^2\times\R^2\to\R$, dana wzorem
+\[
+ B((x_1,x_2),(y_1,y_2))=x_1y_2-x_2y_1,
+\]
+jest niezerowa, chociaż $B(h,h)=0$ dla każdego $h\in\R^2$.
+Jest to ważne przy odtwarzaniu wyższych pochodnych
+z ich wartości na jednakowych argumentach.
+
+\section{Pochodne mieszane i wielowskaźniki}
+
+Dla $n,m\in\N_+$, otwartego $U\subseteq\R^n$ i $f:U\to F$ zapis
+$\partial_i\partial_j f$ oznacza
+$\partial_i(\partial_j f)$; pochodną po $j$ liczymy
+jako pierwszą, o ile odpowiednie pochodne istnieją. Dla $f\in C^m(U,F)$, $p\in U$ i $i_1,\ldots,i_m\in\{1,\ldots,n\}$ zachodzi
+\[
+ (\partial_{i_1}\cdots\partial_{i_m} f)(p)
+ =D^mf(p)[e_{i_1},\ldots,e_{i_m}],
+\]
+gdzie $e_i$ to standardowe wektory bazowe.
+Istotnie, dla $m=1$ stosujemy twierdzenie
+\ref{ma2:thm:frechet-gateaux}. Następnie różniczkujemy
+tożsamość dla $m-1$ i używamy reguły łańcuchowej
+dla ciągłej liniowej ewaluacji na ustalonych wektorach.
+Twierdzenie \ref{ma2:thm:schwarz} i wniosek
+\ref{ma2:cor:higher-symmetric} pozwalają zmieniać
+kolejność różniczkowania.
+
+\begin{twierdzenie}[Kryterium współrzędnościowe klasy $C^m$]
+\label{ma2:thm:ck-partials}
+Niech $U\subseteq\R^n$ będzie otwarty, $n\in\N_+$,
+$f:U\to F$ i $m\in\N_+$. Wówczas $f\in C^m(U,F)$
+wtedy i tylko wtedy, gdy wszystkie iterowane
+pochodne cząstkowe rzędów od $1$ do $m$ istnieją
+na $U$ i są ciągłe.
+\end{twierdzenie}
+\begin{proof}
+Konieczność wynika z poprzedniego wzoru i ciągłości
+ewaluacji. Dla $m=1$ dostateczność to wniosek
+\ref{ma2:cor:c1-blocks}. Załóżmy tezę dla $m-1$,
+$m\ge2$. Wówczas $f\in C^{m-1}$.
+Odwzorowanie $A\mapsto(A[e_{i_1},\ldots,e_{i_{m-1}}])_{i_1,\ldots,i_{m-1}=1}^n$
+z $\mathcal L^{m-1}(\R^n;F)$ do $F^{n^{m-1}}$
+jest liniowym izomorfizmem topologicznym
+(gdzie iloczyn ma normę maksimum).
+Istotnie, każda współrzędna jest ograniczona przez
+$\|A\|$, a dla dowolnych wektorów $h_j\in\R^n$ ($j=1,\ldots,m-1$) rozwinięcie
+w bazie standardowej daje
+\[
+ \|A(h_1,\ldots,h_{m-1})\|
+ \le n^{m-1}\max_{i_1,\ldots,i_{m-1}}\|A[e_{i_1},\ldots,e_{i_{m-1}}]\|
+             \prod_j\|h_j\|_2.
+\]
+Odwrotnie, dla układu $(v_{i_1,\ldots,i_{m-1}})$
+w $F^{n^{m-1}}$ definiujemy
+\[
+ A(h_1,\ldots,h_{m-1})=
+ \sum_{i_1,\ldots,i_{m-1}=1}^n
+ (h_1)_{i_1}\cdots(h_{m-1})_{i_{m-1}}v_{i_1,\ldots,i_{m-1}}.
+\]
+Jest to odwzorowanie wieloliniowe spełniające powyższe
+oszacowanie; ewaluacja na wektorach bazowych odtwarza
+zadane współczynniki. Rozwinięcie argumentów dowodzi
+również jednoznaczności takiego odwzorowania.
+Współrzędne $D^{m-1}f$ mają ciągłe pochodne
+cząstkowe rzędu pierwszego na mocy założenia
+o pochodnych rzędu $m$. Stosując przypadek $m=1$
+do skończonego iloczynu przestrzeni wartości,
+otrzymujemy klasę $C^1$ odwzorowania współczynników.
+Złożenie z ciągłym liniowym izomorfizmem odwrotnym
+daje $D^{m-1}f\in C^1$, czyli $f\in C^m$.
+\end{proof}
+
+\begin{definicja}[Wielowskaźnik]
+\label{ma2:def:multiindex}
+Dla $n\in\N_+$ wielowskaźnikiem nazywamy $\alpha=(\alpha_1,\ldots,\alpha_n)\in\N_0^n$. Dla $h=(h_1,\ldots,h_n)\in\R^n$ piszemy
+$|\alpha|=\sum_{i=1}^n\alpha_i$, $\alpha!=\prod_{i=1}^n\alpha_i!$,
+$h^\alpha=\prod_{i=1}^n h_i^{\alpha_i}$, z konwencją $h_i^0=1$. Dla $f:U\to F$ na otwartym $U\subseteq\R^n$ zapis
+$\partial^\alpha f=\partial_1^{\alpha_1}\cdots
+\partial_n^{\alpha_n}f$ oznacza iterowane pochodne w ustalonej kolejności (od prawej do lewej), o ile wszystkie wymagane pochodne istnieją na rozpatrywanym otwartym podzbiorze $U$, w szczególności gdy $f\in C^{|\alpha|}(U,F)$. Przy $\alpha_i=0$ odpowiednia operacja jest identycznością; $\partial^0f=f$.
+\end{definicja}
+
+\begin{wniosek}
+\label{ma2:cor:multiindex-diagonal}
+Niech $n,m\in\N_+$, $U\subseteq\R^n$ będzie otwarty, $p\in U$, $f\in C^m(U,F)$ i $h\in\R^n$. Wtedy
+\[
+ D^mf(p)[h^m]
+ =\sum_{|\alpha|=m}\frac{m!}{\alpha!}
+                  h^\alpha\,\partial^\alpha f(p).
+\]
+\end{wniosek}
+\begin{proof}
+W każdym argumencie rozwijamy $h=\sum_{i=1}^n h_ie_i$, gdzie $e_i$ są standardowymi wektorami bazowymi. Sumujemy po $\alpha\in\N_0^n$ z $|\alpha|=m$.
+Wieloliniowość daje sumę po wszystkich uporządkowanych
+$m$-elementowych układach indeksów. Symetria pochodnej
+sprawia, że wyrazy z tymi samymi licznościami
+$\alpha_1,\ldots,\alpha_n$ są jednakowe.
+Liczba takich układów wynosi $m!/\alpha!$:
+spośród $m!$ permutacji rozróżnialnych pozycji
+każdy układ powtarza się $\prod_i\alpha_i!$ razy.
+Stosujemy wzór na pochodne mieszane.
+\end{proof}
+
+\subsection{Bezpośredni dowód Schwarza dla dwóch zmiennych}
+
+Niech $U\subseteq\R^2$ będzie otwarty,
+$f\in C^2(U,\R)$ oraz $p=(a,b)\in U$. Dla dostatecznie małych $h,k\in\R\setminus\{0\}$ rozważmy $\Delta\in\R$:
+\[
+ \Delta=f(a+h,b+k)-f(a+h,b)-f(a,b+k)+f(a,b).
+\]
+Ponieważ $U$ jest otwarty i $p\in U$, dla dostatecznie małych $|h|,|k|$ cały domknięty prostokąt o tych wierzchołkach zawiera się w kuli o środku $p$ zawartej w $U$.
+Twierdzenie Lagrange'a zastosowane do
+$x\mapsto f(x,b+k)-f(x,b)$ daje
+\[
+ \Delta=h\bigl(\partial_1 f(a+\theta h,b+k)
+                  -\partial_1 f(a+\theta h,b)\bigr),
+ \qquad 0<\theta<1.
+\]
+Kolejne zastosowanie do $y\mapsto\partial_1 f(a+\theta h,y)$
+daje $\Delta/(hk)=\partial_2\partial_1 f
+(a+\theta h,b+\eta k)$ dla pewnego $0<\eta<1$.
+W odwrotnej kolejności, zaczynając od przyrostu po $y$,
+otrzymujemy $\Delta/(hk)=\partial_1\partial_2 f
+(a+\theta' h,b+\eta' k)$ z parametrami w $(0,1)$.
+Dowód działa również dla ujemnych $h,k$: stosujemy
+twierdzenie na przedziale o uporządkowanych końcach,
+a znak wynika z różnicy wartości.
+Oba punkty pośrednie dążą do $p$ niezależnie od parametrów.
+Ciągłość obu pochodnych mieszanych w $p$ daje ich równość.
+
+\begin{przyklad}[Istnienie pochodnych mieszanych nie wystarcza]
+\label{ma2:ex:unequal-mixed}
+Niech $f:\R^2\to\R$ będzie dana wzorem
+\[
+ f(x,y)=
+ \begin{cases}
+ xy(x^2-y^2)/(x^2+y^2),&(x,y)\ne(0,0),\\
+ 0,&(x,y)=(0,0).
+ \end{cases}
+\]
+Funkcja jest gładka poza zerem i ciągła w zerze,
+bo $|f(x,y)|\le |xy|\le(x^2+y^2)/2$.
+Na osiach obliczamy z definicji
+$\partial_2 f(x,0)=x$ oraz $\partial_1 f(0,y)=-y$,
+również dla $x=0$ lub $y=0$, ponieważ $f$ znika
+na obu osiach. Dokładniej, dla $x\ne0$ mamy
+$f(x,t)/t=x(x^2-t^2)/(x^2+t^2)\to x$,
+a dla $y\ne0$ analogicznie
+$f(t,y)/t=y(t^2-y^2)/(t^2+y^2)\to-y$.
+Stąd
+$\partial_1\partial_2 f(0,0)=1$,
+a $\partial_2\partial_1 f(0,0)=-1$.
+Co więcej, $f$ jest klasy $C^1$ na całej płaszczyźnie.
+W zerze $Df(0,0)=0_{\mathcal L(\R^2,\R)}$, gdyż $|f(x,y)|\le(x^2+y^2)/2$.
+Poza zerem, oznaczając przez $q:\R^2\setminus\{0\}\to\R$ funkcję $q(x,y)=(x^2-y^2)/(x^2+y^2)$,
+otrzymujemy z reguły ilorazu
+\[
+ \partial_1 f=yq+\frac{4x^2y^3}{(x^2+y^2)^2},
+ \qquad
+ \partial_2 f=xq-\frac{4x^3y^2}{(x^2+y^2)^2}.
+\]
+Ponieważ $|q|\le1$ oraz
+$x^2y^2\le (x^2+y^2)^2/4$, mamy
+$|\partial_1 f|\le2|y|$ i $|\partial_2 f|\le2|x|$.
+Pochodne cząstkowe dążą więc do zera, a kryterium
+\ref{ma2:cor:c1-blocks} daje $f\in C^1$.
+Obie pochodne mieszane istnieją w całej płaszczyźnie,
+lecz druga pochodna Frécheta w zerze nie istnieje:
+gdyby istniała, twierdzenie
+\ref{ma2:thm:schwarz-point} wymuszałoby symetrię.
+Istotnie, z $\partial_jf(z)=Df(z)e_j$ i ciągłości
+liniowej ewaluacji $A\mapsto Ae_j$ wynikałoby
+$\partial_i\partial_jf(0,0)=D^2f(0,0)[e_i,e_j]$.
+Nie potrzebujemy tu ciągłości drugiej pochodnej.
+\end{przyklad}
+
+\paragraph{Rysunek 3D: pochodne mieszane.}
+Rysujemy wykres funkcji z przykładu
+\ref{ma2:ex:unequal-mixed}, w tym wartość zero w początku.
+Wykres ilustruje ciągłość funkcji, ale nie zastępuje
+rachunku pochodnych mieszanych.
+Poniższy kod wymaga bibliotek NumPy i Plotly. Zapisuje samodzielny
+plik HTML, w którym można obracać i powiększać wykres.
+Rysunek \ref{ma2:fig:unequal-mixed-surface} przedstawia wersję statyczną.
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}
+\begin{axis}[width=11cm,height=7.6cm,view={130}{30},axis lines=box,grid=major,major grid style={draw=gray!22},axis line style={gray!65},tick style={gray!65},xmin=-1,xmax=1,ymin=-1,ymax=1,zmin=-.3,zmax=.3,xlabel=$x$,ylabel=$y$,zlabel={$f(x,y)$},colormap name=viridis,point meta min=-.25,point meta max=.25]
+\addplot3[surf,shader=interp,draw=none,z buffer=sort,domain=0:360,domain y=0:1,samples=97,samples y=25] ({y*cos(x)},{y*sin(x)},{y*y*cos(x)*sin(x)*(cos(x)^2-sin(x)^2)});
+\addplot3[only marks,mark=*,mark size=2pt,red!80!black] coordinates {(0,0,0)};
+\end{axis}
+\end{tikzpicture}
+\caption{Wykres funkcji z przykładu \ref{ma2:ex:unequal-mixed} nad domkniętym kołem jednostkowym w $\R^2$. Zastosowano współrzędne biegunowe $(r,\theta)$ z $r\in[0,1]$, $\theta\in[0,2\pi]$; w początku funkcja ma wartość zero.}
+\label{ma2:fig:unequal-mixed-surface}
+\end{figure}
+
+\begin{lstlisting}[language=Python]
+import numpy as np
+import plotly.graph_objects as go
+
+x = np.linspace(-1, 1, 121)
+X, Y = np.meshgrid(x, x)
+d = X**2 + Y**2
+Z = np.zeros_like(X)
+np.divide(X*Y*(X**2-Y**2), d, out=Z, where=d > 0)
+fig = go.Figure(go.Surface(x=X, y=Y, z=Z,
+    colorscale="Viridis", cmid=0))
+fig.update_layout(scene=dict(
+    xaxis_title="x", yaxis_title="y", zaxis_title="f(x,y)"))
+axis_style = dict(showbackground=True,
+    backgroundcolor="#f5f6f7", gridcolor="#d5dbe0",
+    zerolinecolor="#b0b8bf", showspikes=False)
+fig.update_scenes(xaxis=axis_style, yaxis=axis_style,
+                  zaxis=axis_style)
+fig.write_html("am2_15_mixed.html", include_plotlyjs=True)
+fig.show()
+\end{lstlisting}
+
+
+\section{Macierz Hessego i przekroje}
+
+\begin{definicja}
+\label{ma2:def:hessian}
+Niech $n\in\N_+$, $U\subseteq\R^n$ będzie otwarty, $p\in U$, a $f:U\to\R$ ma wszystkie pierwsze pochodne cząstkowe w pewnym otoczeniu $p$ i wszystkie iterowane drugie pochodne cząstkowe w $p$.
+Macierzą Hessego w $p$ nazywamy
+$H_f(p)=(\partial_i\partial_j f(p))_{i,j=1}^n\in M_n(\R)$.
+\end{definicja}
+
+Jeżeli istnieje druga pochodna Frécheta $D^2f(p)$ w sensie
+definicji \ref{ma2:def:ck} (w szczególności gdy $f\in C^2(U,\R)$),
+to jej współczynniki w bazie standardowej są równe
+$\partial_i\partial_j f(p)$: wynika to z różniczkowania
+$\partial_j f(z)=Df(z)e_j$ w kierunku $e_i$ przez ciągłą liniową
+ewaluację. Z punktowego twierdzenia Schwarza
+\ref{ma2:thm:schwarz-point} wynika, że macierz jest wtedy symetryczna.
+Samo istnienie drugich pochodnych cząstkowych nie zapewnia
+symetrii ani istnienia $D^2f(p)$, jak pokazuje przykład
+\ref{ma2:ex:unequal-mixed}. Jeżeli $D^2f(p)$ istnieje,
+rozwijając oba argumenty $h,k\in\R^n$ (wektory kolumnowe) w bazie standardowej, dostajemy
+\[
+ D^2f(p)[h,k]=h^{\mathsf T} H_f(p)k.
+\]
+Dla $h=k$ otrzymujemy formę kwadratową, która będzie
+ważna przy badaniu ekstremów. Dla $f=(f_1,\ldots,f_q):U\to\R^q$, $q\in\N_+$, mamy $q$ takich macierzy, po jednej dla każdej funkcji współrzędnej $f_a:U\to\R$ ($a=1,\ldots,q$), o ile istnieją wymagane pochodne.
+
+\begin{przyklad}
+Dla $f:\R^2\to\R$, $f(x,y)=x^2y+\sin y$, mamy $H_f:\R^2\to M_2(\R)$ i
+\[
+ H_f(x,y)=\begin{pmatrix}2y&2x\\2x&-\sin y\end{pmatrix}.
+\]
+Istotnie, $\partial_1 f=2xy$ i
+$\partial_2 f=x^2+\cos y$; różniczkujemy ponownie.
+Dla $h=(u,v)\in\R^2$ dostajemy
+$D^2f(x,y)[h,h]=2yu^2+4xuv-v^2\sin y$.
+Współczynnik $4x$ przy $uv$ wynika z obu równych
+wyrazów mieszanych, nie z jednej pochodnej cząstkowej.
+\end{przyklad}
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}
+\begin{scope}[xshift=0cm]
+\begin{axis}[width=6.6cm,height=5.8cm,view={130}{30},axis lines=box,grid=major,major grid style={draw=gray!22},axis line style={gray!65},tick style={gray!65},
+ xmin=-1,xmax=1,ymin=-1,ymax=1,zmin=-1.1,zmax=2.1,
+ xtick={-1,0,1},ytick={-1,0,1},
+ tick label style={font=\scriptsize},xlabel=$x$,ylabel=$y$,zlabel=$z$,
+ label style={font=\scriptsize},title={$x^2+y^2$},title style={font=\small},
+ colormap name=viridis,
+ point meta min=-1.1,point meta max=2.1]
+\addplot3[surf,shader=interp,draw=none,z buffer=sort,domain=-1:1,domain y=-1:1,samples=29,samples y=29] {x^2+y^2};
+\end{axis}
+\end{scope}
+\begin{scope}[xshift=7cm]
+\begin{axis}[width=6.6cm,height=5.8cm,view={130}{30},axis lines=box,grid=major,major grid style={draw=gray!22},axis line style={gray!65},tick style={gray!65},
+ xmin=-1,xmax=1,ymin=-1,ymax=1,zmin=-1.1,zmax=2.1,
+ xtick={-1,0,1},ytick={-1,0,1},
+ tick label style={font=\scriptsize},xlabel=$x$,ylabel=$y$,zlabel=$z$,
+ label style={font=\scriptsize},title={$x^2-y^2$},title style={font=\small},
+ colormap name=viridis,
+ point meta min=-1.1,point meta max=2.1]
+\addplot3[surf,shader=interp,draw=none,z buffer=sort,domain=-1:1,domain y=-1:1,samples=29,samples y=29] {x^2-y^2};
+\end{axis}
+\end{scope}
+\end{tikzpicture}
+\caption{Dwie formy kwadratowe $\R^2\to\R$, $(x,y)\mapsto x^2+y^2$ i $(x,y)\mapsto x^2-y^2$, odpowiadające
+macierzom Hessego $2I_2$ ($I_2$ to macierz identyczności) oraz
+$\operatorname{diag}(2,-2)$.
+W zerze obie funkcje mają zerową pierwszą
+pochodną; druga pochodna rozróżnia dodatnią
+określoność i nieokreśloność. Oba wykresy mają tę samą skalę osi.}
+\label{ma2:fig:hessian-surfaces-3d}
+\end{figure}
+
+\begin{stwierdzenie}[Pochodne przekroju prostoliniowego]
+\label{ma2:prop:line-higher}
+Niech $m\in\N_+$, $f\in C^m(U,F)$, $p,h\in E$ i niech
+$I=\{t\in\R:p+th\in U\}$.
+Funkcja $\gamma:I\to F$, $\gamma(t)=f(p+th)$,
+jest klasy $C^m$ i
+\[
+ \gamma^{(j)}(t)=D^jf(p+th)[h^j],\qquad t\in I,\quad j=1,\ldots,m.
+\]
+\end{stwierdzenie}
+\begin{proof}
+Zbiór $I$ jest otwarty jako przeciwobraz $U$
+przez ciągłe odwzorowanie afiniczne $\R\to E$, $t\mapsto p+th$. Zbiór $I$ nie musi być przedziałem i może być pusty.
+Dla $j=1$ teza wynika z reguły łańcuchowej.
+Jeśli wzór zachodzi dla $j<m$, różniczkujemy złożenie
+$t\mapsto D^jf(p+th)$ z ciągłą liniową ewaluacją $\mathcal L^j(E;F)\to F$,
+$A\mapsto A(h,\ldots,h)$, której norma nie przekracza
+$\|h\|^j$. Reguła łańcuchowa i definicja $D^{j+1}f$
+dają wskazany wzór dla $j+1$. Ciągłość wynika z
+ciągłości pochodnych $D^jf$ oraz ewaluacji.
+\end{proof}
+
+W kolejnym rozdziale zastosujemy stwierdzenie \ref{ma2:prop:line-higher}
+do wzoru Taylora z resztą całkową w przestrzeniach Banacha
+i do jego zapisu wielowskaźnikowego w $\R^n$.

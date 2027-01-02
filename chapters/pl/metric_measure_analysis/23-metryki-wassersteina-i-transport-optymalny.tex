@@ -1,0 +1,390 @@
+% AMM-23
+\chapter[Metryki Wassersteina]{Metryki Wassersteina, sprzężenia miar i transport optymalny}
+\label{amm:ch:wasserstein}
+\providecommand{\atlasref}[2]{#2}
+
+W poprzednich rozdziałach miara była ustalona, a
+zmieniały się funkcje. Teraz zmieniać się będą
+same miary prawdopodobieństwa. Niech $(X,d)$ będzie
+niepustą przestrzenią metryczną zupełną i ośrodkową;
+nie potrzebujemy struktury PI.
+
+\section{Sprzężenia i ich sklejanie}
+
+\begin{definicja}[Przestrzeń miar o skończonym momencie]
+\label{amm:def:pp}
+Dla $1\le p<\infty$ definiujemy
+\[
+ \mathcal P_p(X)=
+ \left\{\mu\in\mathcal P(X):
+     \int_X d(x,o)^p\,d\mu(x)<\infty\right\},
+\]
+gdzie $\mathcal P(X)$ oznacza borelowskie miary
+prawdopodobieństwa i $o\in X$ jest dowolnym punktem.
+Dla $\mu,\nu\in\mathcal P(X)$ niech
+\[
+ \Pi(\mu,\nu)=\{\pi\in\mathcal P(X\times X):
+  (\operatorname{pr}_1)_*\pi=\mu,\quad
+  (\operatorname{pr}_2)_*\pi=\nu\}.
+\]
+Elementy tego zbioru są sprzężeniami $\mu$ i $\nu$.
+\end{definicja}
+
+Warunek momentu nie zależy od $o$,
+ponieważ $d(x,o')\le d(x,o)+d(o,o')$.
+Sprzężenie produktowe $\mu\otimes\nu$ zawsze istnieje.
+Jeśli $\mu,\nu\in\mathcal P_p(X)$, to dla każdego
+sprzężenia całka z $d(x,y)^p$ jest skończona,
+gdyż $d(x,y)^p\le 2^{p-1}(d(x,o)^p+d(y,o)^p)$.
+
+\begin{lemat}[Sklejanie sprzężeń]
+\label{amm:lem:coupling-gluing}
+Jeżeli $\pi_{12}\in\Pi(\mu_1,\mu_2)$ i
+$\pi_{23}\in\Pi(\mu_2,\mu_3)$, to istnieje
+$\gamma\in\mathcal P(X^3)$, której rzuty na
+pierwsze dwie i ostatnie dwie współrzędne są
+odpowiednio równe $\pi_{12}$ i $\pi_{23}$.
+\end{lemat}
+\begin{proof}
+Dla $n\ge1$ rozbijamy $X$ na przeliczalny zbiór
+rozłącznych zbiorów borelowskich $A_{n,i}$ o średnicach
+nie większych niż $1/n$: wybieramy pokrycie
+kulami o promieniu $1/(2n)$ ze środkami
+w przeliczalnym zbiorze gęstym i odejmujemy
+wcześniejsze kule.
+Niech $a_i=\mu_2(A_{n,i})$. Dla indeksów z $a_i>0$
+oznaczamy
+\[
+ \alpha_i=a_i^{-1}\pi_{12}|_{X\times A_{n,i}},
+ \qquad
+ \beta_i=a_i^{-1}\pi_{23}|_{A_{n,i}\times X}.
+\]
+Są to prawdopodobieństwa na $X^2$.
+Na $X^4$ ze współrzędnymi $(x,y,y',z)$ kładziemy
+$\Gamma_n=\sum_{i:a_i>0}a_i(\alpha_i\otimes\beta_i)$.
+Jest to prawdopodobieństwo o rzutach na $(x,y)$
+i $(y',z)$ równych dokładnie $\pi_{12}$ i $\pi_{23}$;
+ponadto $d(y,y')\le1/n$ prawie wszędzie.
+Rodzina $(\Gamma_n)$ jest jednostajnie ciasna:
+dla każdego $\varepsilon>0$ wybieramy cztery zbiory
+zwarte o masach większych niż $1-\varepsilon/4$
+dla ich ustalonych miar brzegowych.
+Iloczyn tych zbiorów jest zwarty, a jego dopełnienie
+ma masę mniejszą od $\varepsilon$ dla każdego $n$.
+Z twierdzenia Prochorowa
+(\atlasref{ME-22::thm:prokhorov-22}{ME-22})
+wybieramy podciąg wąsko zbieżny do $\Gamma$.
+Rzuty współrzędnościowe są ciągłe, stąd odpowiednie
+miary brzegowe granicy są niezmienione.
+Dla każdego $\delta>0$ otwarty zbiór $\{d(y,y')>\delta\}$
+ma w granicy miarę zero na mocy twierdzenia Portmanteau
+(\atlasref{ME-22::thm:portmanteau-22}{ME-22}).
+Zatem $y=y'$ prawie wszędzie względem $\Gamma$.
+Rzut tej miary na $(x,y,z)$ jest żądaną $\gamma$.
+\end{proof}
+
+\section{Metryka i istnienie sprzężenia optymalnego}
+
+\begin{definicja}[Odległość Wassersteina]
+\label{amm:def:wasserstein}
+Dla $\mu,\nu\in\mathcal P_p(X)$ określamy
+\[
+ W_p(\mu,\nu)=
+ \left(\inf_{\pi\in\Pi(\mu,\nu)}
+ \int_{X\times X}d(x,y)^p\,d\pi(x,y)\right)^{1/p}.
+\]
+Sprzężenie realizujące infimum nazywamy optymalnym.
+\end{definicja}
+
+\begin{twierdzenie}[Metryczność i realizacja infimum]
+\label{amm:thm:wasserstein-metric}
+Odległość $W_p$ jest metryką na $\mathcal P_p(X)$,
+a każde dwie miary mają sprzężenie optymalne.
+\end{twierdzenie}
+\begin{proof}
+Dla ciągu minimalizującego sprzężeń ustalone miary
+brzegowe dają jednostajną ciasność na $X^2$,
+tak jak w poprzednim lemacie. Twierdzenie Prochorowa
+daje podciąg wąsko zbieżny do prawdopodobieństwa $\pi$.
+Ciągłość rzutów zapewnia zachowanie warunków
+sprzężenia, a Portmanteau dla nieujemnej ciągłej
+funkcji kosztu $d(x,y)^p$ daje dolną półciągłość całki.
+Zatem $\pi$ jest optymalne.
+
+Nieujemność i symetria są bezpośrednie, a
+sprzężenie diagonalne $\mu$ z samą sobą ma koszt zero.
+Jeżeli $W_p(\mu,\nu)=0$, sprzężenie optymalne jest
+skupione na przekątnej, więc rzuty są równe.
+Dla trzech miar sklejamy optymalne sprzężenia
+pierwszej z drugą i drugiej z trzecią do $\gamma$
+z Lematu~\ref{amm:lem:coupling-gluing}.
+Rzut na skrajne współrzędne jest dopuszczalny
+w transporcie pierwszej miary na trzecią.
+Z nierówności trójkąta dla $d$ i Minkowskiego
+na $(X^3,\gamma)$ dostajemy
+\[
+ \begin{split}
+ W_p(\mu_1,\mu_3)
+ &\le\left(\int_{X^3}d(x,z)^p\,d\gamma(x,y,z)\right)^{1/p}\\
+ &\le W_p(\mu_1,\mu_2)+W_p(\mu_2,\mu_3).
+ \end{split}
+\]
+Obie ostatnie normy są normami odległości
+odpowiednich par współrzędnych.
+\end{proof}
+
+\begin{stwierdzenie}[Jednopunktowe sprzężenia]
+\label{amm:prop:wasserstein-dirac}
+Dla $x,y\in X$ mamy $W_p(\delta_x,\delta_y)=d(x,y)$.
+Ponadto
+\[
+ W_p(\mu,\delta_o)^p=\int_Xd(x,o)^p\,d\mu(x).
+\]
+\end{stwierdzenie}
+\begin{proof}
+Jeżeli druga miara jest miarą Diraca, każde
+sprzężenie jest skupione na $X\times\{o\}$.
+Z ustalenia pierwszej miary brzegowej wynika
+jednoznaczność sprzężenia i wskazana równość.
+\end{proof}
+
+\section{Topologia i zupełność}
+
+\begin{twierdzenie}[Charakteryzacja zbieżności Wassersteina]
+\label{amm:thm:wasserstein-convergence}
+Dla $\mu_j,\mu\in\mathcal P_p(X)$ równoważne są:
+\begin{enumerate}
+\item $W_p(\mu_j,\mu)\to0$;
+\item $\mu_j\Rightarrow\mu$ wąsko oraz
+\[
+ \int_Xd(x,o)^p\,d\mu_j(x)\to\int_Xd(x,o)^p\,d\mu(x).
+\]
+\end{enumerate}
+\end{twierdzenie}
+\begin{proof}
+Z warunku 1 i nierówności trójkąta odległości
+do $\delta_o$ wynika zbieżność momentów.
+Dla ograniczonej funkcji lipschitzowskiej $f$
+i sprzężenia optymalnego $\pi_j$ mamy
+\[
+ \left|\int_X f(x)\,d\mu_j(x)-\int_X f(y)\,d\mu(y)\right|
+ \le\operatorname{Lip}(f)W_p(\mu_j,\mu),
+\]
+z Höldera na przestrzeni prawdopodobieństwa.
+Takie funkcje wyznaczają zbieżność wąską:
+dla otwartego $G\ne X$ stosujemy
+$f_m(x)=\min\{1,m\,d(x,X\setminus G)\}$
+oraz twierdzenie Portmanteau. To dowodzi warunku 2.
+
+Odwrotnie, połóżmy $h(x)=d(x,o)^p$.
+Z warunku 2 i zbieżności całek ograniczonej,
+ciągłej funkcji $\min\{h,L\}$ wynika
+\[
+ \lim_{L\to\infty}\sup_j
+ \int_X h(x)\chi_{\{h>2L\}}(x)\,d\mu_j(x)=0.
+\]
+Rzeczywiście $h\chi_{\{h>2L\}}\le2(h-\min(h,L))$,
+a dla ustalonego $L$ całki różnicy zbiegają do
+odpowiedniej całki względem $\mu$; skończenie wiele
+początkowych miar obsługujemy przez dalsze
+zwiększenie $L$. Ten sam zanik zachodzi dla $\mu$.
+Z twierdzenia Prochorowa rodzina $(\mu_j)$ wraz
+z $\mu$ jest jednostajnie ciasna. Wobec tego dla
+każdego $\varepsilon>0$ wybieramy wspólny zbiór
+zwarty $K$ taki, że
+\[
+ \sup_j\int_{X\setminus K}h(x)\,d\mu_j(x)<\varepsilon,
+ \qquad
+ \int_{X\setminus K}h(x)\,d\mu(x)<\varepsilon.
+\]
+Wystarczy rozciąć całkę na $\{h>2L\}$ i $\{h\le2L\}$,
+a w drugim zbiorze wykorzystać jednostajną ciasność.
+
+Dla $\delta>0$ pokrywamy $K$ skończoną liczbą
+kul $B(x_i,r_i)$ o promieniach $r_i<\delta$ i
+$\mu$-zerowych brzegach. Można dobrać promienie
+w przedziałach $(\delta/2,\delta)$: dla ustalonego
+środka co najwyżej przeliczalnie wiele rozłącznych
+sfer ma dodatnią miarę $\mu$; skończone podpokrycie
+wynika ze zwartości.
+Odejmując wcześniej wybrane kule, otrzymujemy
+rozłączne zbiory $A_i$, $1\le i\le m$; ich
+dopełnienie $A_0$ jest zawarte w $X\setminus K$.
+Definiujemy borelowskie odwzorowanie $T$,
+równe $x_i$ na $A_i$ i $o$ na $A_0$.
+Dla $\eta=\mu$ lub $\eta=\mu_j$ sprzężenie
+$(\operatorname{id},T)_*\eta$ daje
+\[
+ W_p(\eta,T_*\eta)^p
+ \le\delta^p+\int_{X\setminus K}h(x)\,d\eta(x)
+ <\delta^p+\varepsilon .
+\]
+Brzegi wszystkich $A_i$ mają miarę $\mu$ zero,
+więc $\mu_j(A_i)\to\mu(A_i)$ przez Portmanteau.
+Miary $T_*\mu_j,T_*\mu$ są skupione na jednym
+skończonym zbiorze. Na skończonym zbiorze
+zbieżność wag daje zbieżność w $W_p$: sprzęgamy
+w każdym punkcie wspólną część obu mas, a pozostałą
+masę o łącznej wielkości
+$\frac12\sum_x|\mu_j^T(\{x\})-\mu^T(\{x\})|$
+przewozimy po koszcie ograniczonym przez średnicę
+zbioru podniesioną do potęgi $p$.
+Zatem, z nierówności trójkąta,
+$\limsup_jW_p(\mu_j,\mu)\le2(\delta^p+\varepsilon)^{1/p}$.
+Przejście najpierw $\varepsilon$, a potem $\delta$ do zera
+kończy dowód.
+\end{proof}
+
+\begin{twierdzenie}[Zupełność i ośrodkowość]
+\label{amm:thm:wasserstein-polish}
+Przestrzeń $(\mathcal P_p(X),W_p)$ jest zupełna
+i ośrodkowa.
+\end{twierdzenie}
+\begin{proof}
+Niech $(\mu_j)$ będzie ciągiem Cauchy'ego.
+Wykażemy jednostajną ciasność bez założenia
+lokalnej zwartości $X$.
+Dla $\varepsilon>0$ wybieramy $\varepsilon_k>0$
+z $\sum_k\varepsilon_k<\varepsilon$, oraz
+$r_k\downarrow0$, $r_k>0$.
+Istnieje $N_k$ takie, że
+$W_p(\mu_j,\mu_{N_k})^p<\varepsilon_k r_k^p/2$
+dla $j\ge N_k$. Wybieramy zbiór zwarty $K_k$
+o masie co najmniej $1-\varepsilon_k/2$
+dla $\mu_{N_k}$ i wszystkich skończenie wielu
+$\mu_j$, $j<N_k$. Ze sprzężenia optymalnego
+i nierówności Markowa wynika
+\[
+ \mu_j(\{x:d(x,K_k)>r_k\})\le\varepsilon_k
+ \qquad(j\ge1).
+\]
+Dla $j<N_k$ wynika to wprost z wyboru $K_k$,
+a dla pozostałych przekroczenie odległości
+$r_k$ oznacza, że druga współrzędna sprzężenia
+nie leżała w $K_k$ albo odległość współrzędnych
+przekroczyła $r_k$.
+Zbiór $K=\bigcap_k\{x:d(x,K_k)\le r_k\}$
+jest domknięty i całkowicie ograniczony:
+dla danej skali pokrywamy zwarty $K_k$ skończenie
+wieloma kulami i wybieramy $k$ z małym $r_k$.
+Zupełność $X$ daje zwartość $K$.
+Każda $\mu_j$ przypisuje mu masę co najmniej $1-\varepsilon$,
+zatem mamy jednostajną ciasność.
+
+Z Prochorowa wybieramy $\mu_{j_l}\Rightarrow\mu$.
+Momenty ciągu są ograniczone z nierówności
+trójkąta względem $\delta_o$, a Portmanteau daje
+$\mu\in\mathcal P_p(X)$. Dla ustalonego $j$,
+sprzężenia optymalne $\mu_j,\mu_{j_l}$ są jednostajnie
+ciasne (obie rodziny miar brzegowych są ciasne)
+i ich granica po podciągu daje sprzężenie $\mu_j,\mu$.
+Dolna półciągłość kosztu, stosowana do podciągu
+realizującego dolną granicę kosztów, daje
+$W_p(\mu_j,\mu)\le\liminf_l W_p(\mu_j,\mu_{j_l})$.
+Własność Cauchy'ego dowodzi zbieżności całego ciągu.
+
+Dla ośrodkowości ustalamy przeliczalny zbiór
+gęsty $D$ w $X$ zawierający $o$. Dla dowolnej
+$\mu\in\mathcal P_p(X)$ możemy powtórzyć konstrukcję
+skończonego odwzorowania $T$ z poprzedniego dowodu,
+tym razem wybierając środki w $D$. Z ciasności
+i całkowalności momentu otrzymujemy dowolnie mały
+koszt $W_p(\mu,T_*\mu)$.
+Wagi na skończonym nośniku przybliżamy nieujemnymi
+liczbami wymiernymi o sumie $1$.
+Z oszacowania kosztu przez niedopasowane masy
+otrzymujemy dowolnie mały błąd w $W_p$.
+Rodzina miar o skończonych nośnikach w $D$
+i wymiernych wagach jest przeliczalna i gęsta.
+\end{proof}
+
+\section{Dualność rzędu jeden}
+
+\begin{twierdzenie}[Dualność Kantorowicza--Rubinsteina]
+\label{amm:thm:wasserstein-kr}
+Dla $\mu,\nu\in\mathcal P_1(X)$ zachodzi
+\[
+ W_1(\mu,\nu)=\sup_{\operatorname{Lip}(f)\le1}
+ \left(\int_X f(x)\,d\mu(x)-\int_X f(y)\,d\nu(y)\right),
+\]
+gdzie supremum biegnie po rzeczywistych funkcjach
+lipschitzowskich na $X$. Można narzucić $f(o)=0$.
+\end{twierdzenie}
+\begin{proof}
+Dla dowolnego sprzężenia $\pi$ różnica całek
+jest równa całce z $f(x)-f(y)$ i nie przekracza
+całki z $d(x,y)$. Funkcje są całkowalne
+dzięki $|f(x)|\le |f(o)|+d(x,o)$.
+Biorąc infimum po $\pi$, otrzymujemy oszacowanie
+supremum przez $W_1$.
+
+Dla $\varepsilon>0$ wybieramy miary $\mu',\nu'$
+o skończonych nośnikach we wspólnym skończonym
+zbiorze $F\subset X$, z
+$W_1(\mu,\mu')<\varepsilon$ i
+$W_1(\nu,\nu')<\varepsilon$ (dowód ośrodkowości).
+Na $F$ dualność skończenie wymiarowa
+(\atlasref{DGR-07::thm:dgr-finite-transport-dual}{DGR-07})
+daje funkcję $1$-lipschitzowską $f_F$ realizującą
+maksimum. Przedłużamy ją do $f$ na $X$
+metodą McShane'a, przez infimum $f_F(y)+d(x,y)$
+po $y\in F$. Funkcja ma tę samą stałą Lipschitza.
+Z pierwszego oszacowania dla par $\mu,\mu'$ i $\nu,\nu'$
+zastosowanego do $f$ i $-f$, różnica całek po
+$\mu,\nu$ jest nie mniejsza niż $W_1(\mu',\nu')-2\varepsilon$.
+Z nierówności trójkąta dolne ograniczenie
+jest co najmniej $W_1(\mu,\nu)-4\varepsilon$.
+Przechodzimy z $\varepsilon$ do zera.
+Dodanie stałej nie zmienia różnicy całek,
+co uzasadnia normalizację w punkcie $o$.
+\end{proof}
+
+Dla wyższych wykładników problem Kantorowicza
+ma inną postać dualną, z dwiema funkcjami
+powiązanymi kosztem $d^p$. Nie zastępujemy jej
+powyższą jedno-funkcyjną formułą; skończony
+model programowania liniowego został już rozważony
+w DGR i PRMO.
+
+\newpage
+\begin{przyklad}[Transport dwóch atomów]
+\label{amm:ex:wasserstein-two-atoms}
+Na $\mathbb R$ niech
+$\mu=(1-a)\delta_0+a\delta_L$ oraz
+$\nu=(1-b)\delta_0+b\delta_L$, gdzie $a,b\in[0,1]$
+i $L>0$. Mamy
+\[
+ W_p(\mu,\nu)=L|a-b|^{1/p}.
+\]
+W każdym sprzężeniu masa opuszczająca jeden
+punkt netto wynosi co najmniej $|a-b|$, a koszt
+przejścia między punktami to $L^p$ na jednostkę
+masy. Sprzęgając wspólne części mas diagonalnie
+i resztę przenosząc w jednym kierunku,
+uzyskujemy dokładnie ten koszt. Dla $p=1$
+funkcja $f(x)=x$ lub $f(x)=-x$ realizuje
+także maksimum w formule dualnej.
+\end{przyklad}
+
+
+\begin{przyklad}[Zbieżność wąska bez zbieżności Wassersteina]
+\label{amm:ex:wasserstein-escape}
+Dla ustalonego $p\ge1$ połóżmy
+$\mu_n=(1-1/n)\delta_0+n^{-1}\delta_{n^{1/p}}$
+na prostej rzeczywistej. Dla każdej ograniczonej
+funkcji ciągłej $f$ mamy
+\[
+ \left|\int_{\mathbb R}f(x)\,d\mu_n(x)-f(0)\right|
+ \le 2n^{-1}\|f\|_\infty,
+\]
+więc $\mu_n\Rightarrow\delta_0$. Tymczasem
+Stwierdzenie~\ref{amm:prop:wasserstein-dirac} daje
+\[
+ W_p(\mu_n,\delta_0)^p=
+ \int_{\mathbb R}|x|^p\,d\mu_n(x)=1.
+\]
+Masa uciekająca do nieskończoności zanika,
+ale jej wkład do momentu pozostaje stały.
+Pokazuje to konieczność warunku dotyczącego momentu
+w Twierdzeniu~\ref{amm:thm:wasserstein-convergence}.
+\end{przyklad}

@@ -1,0 +1,349 @@
+\section{Najniższy wspólny przodek}
+\label{sec:gw-lca}
+
+Drzewo ukorzenione nie musi być drzewem wyszukiwania,
+aby można było wykorzystać jego organizację
+do szybkiego odpowiadania na zapytania.
+Rozpatrzmy skończone drzewo $T$ ukorzenione
+w $r\in V(T)$, z $n\geq1$ wierzchołkami. Niech
+$d(v)$ oznacza liczbę krawędzi jedynej drogi
+od $r$ do $v\in V(T)$, a $p(v)$ rodzica $v$
+(w odniesieniu do korzenia przyjmujemy $p(r)=r$).
+
+\begin{definicja}[Najniższy wspólny przodek]
+\label{def:gw-lca}
+Przodkiem wierzchołka $v$ jest każdy wierzchołek
+na drodze od korzenia do $v$, w tym sam $v$.
+Najniższym wspólnym przodkiem $u$ i $v$,
+oznaczanym przez $\operatorname{lca}(u,v)$,
+nazywamy wspólnego przodka o największej głębokości.
+\end{definicja}
+
+Taki wierzchołek istnieje, ponieważ korzeń jest
+wspólnym przodkiem, a zbiór wspólnych przodków
+jest początkowym fragmentem każdej z dwóch dróg:
+jeżeli droga dołącza do innej drogi od korzenia,
+jej początkowy fragment do punktu dołączenia jest
+jedyny na mocy jedyności drogi w drzewie.
+Głębokość na drodze od korzenia rośnie ściśle,
+więc najniższy wspólny przodek jest jedyny.
+
+\begin{twierdzenie}[Wyszukiwanie przodka przez podwajanie skoku]
+\label{thm:gw-lca-binary-lifting}
+Po przygotowaniu tablicy w czasie i pamięci
+$O(n(1+\log n))$ można obliczać
+$\operatorname{lca}(u,v)$ w czasie $O(1+\log n)$
+dla dowolnych $u,v\in V(T)$.
+\end{twierdzenie}
+\begin{proof}
+Ustalamy $L=\lfloor\log_2 n\rfloor$.
+Jednym przejściem od korzenia, odwiedzając każdego
+wierzchołka dokładnie raz i rozpatrując każdą
+krawędź najwyżej dwa razy, obliczamy $p$ i $d$.
+Koszt wynosi $O(n)$, gdyż drzewo o $n$ wierzchołkach
+ma $n-1$ krawędzi.
+
+Dla $0\leq j\leq L$ definiujemy tablicę
+$A_j:V(T)\to V(T)$ rekurencją
+\[
+A_0(w)=p(w),\qquad
+A_{j+1}(w)=A_j(A_j(w))\quad(0\leq j<L).
+\]
+Przez indukcję $A_j(w)=p^{2^j}(w)$, gdzie wykładnik
+oznacza złożenie $p$ ze sobą (dla dowolnego
+nieujemnego wykładnika). Koszt przygotowania
+tablicy wynosi $O(n(L+1))$.
+
+Aby odpowiedzieć na zapytanie, zakładamy po
+ewentualnej zamianie $d(u)\geq d(v)$.
+Zapisujemy różnicę $d(u)-d(v)$ w systemie dwójkowym.
+Ponieważ jest mniejsza od $n$, używamy wyłącznie
+potęg $2^j$ dla $0\leq j\leq L$.
+Dla każdego niezerowego bitu zastępujemy $u$
+przez $A_j(u)$. W efekcie głębokości obu
+wierzchołków są równe. Ta operacja nie zmienia
+najniższego wspólnego przodka, gdyż każdy
+wspólny przodek przed podniesieniem miał
+głębokość nie większą niż $d(v)$ i wciąż leży
+na obu drogach. Jeśli teraz $u=v$, ten
+wierzchołek jest odpowiedzią.
+
+W przeciwnym razie oznaczmy ich wspólnego
+najniższego przodka przez $w$ i połóżmy
+$D=d(u)-d(w)=d(v)-d(w)\geq1$.
+Dla każdego $j$ od $L$ do $0$, jeżeli
+$A_j(u)\neq A_j(v)$, zastępujemy równocześnie
+$u$ przez $A_j(u)$ i $v$ przez $A_j(v)$.
+Warunek nierówności jest równoważny $2^j<D$:
+przy skoku długości co najmniej $D$ wierzchołki
+trafiają na wspólną część drogi (w razie
+zbyt długiego skoku oba zatrzymują się w korzeniu),
+a przy krótszym skoku pozostają poniżej $w$
+na rozłącznych odcinkach. Zatem za każdym razem
+gdy skaczemy, $D-1$ zmniejsza się o $2^j$,
+nie stając się ujemne, a $w$ się nie zmienia.
+Przejście od największej potęgi do najmniejszej
+jest zachłannym rozkładem liczby początkowej
+$D-1$ na potęgi dwójki, więc w końcu $D=1$.
+Zwracamy $p(u)=p(v)=w$. Oba etapy zapytania
+wykorzystują co najwyżej $L+1$ skoków i porównań
+tablicowych, co daje podany koszt.
+\end{proof}
+
+\begin{wniosek}[Odległość w drzewie]
+\label{cor:gw-lca-distance}
+Dla wszystkich $u,v\in V(T)$ odległość grafowa
+w drzewie wynosi
+\[
+\operatorname{dist}_T(u,v)=
+d(u)+d(v)-2d(\operatorname{lca}(u,v)).
+\]
+\end{wniosek}
+\begin{proof}
+Niech $w=\operatorname{lca}(u,v)$.
+Droga prosta z $u$ do $v$ składa się
+z odcinków od $u$ do $w$ i od $w$ do $v$,
+gdyż nie mają wspólnych wierzchołków poza $w$,
+a droga w drzewie jest jedyna. Ich długości
+to $d(u)-d(w)$ i $d(v)-d(w)$. Dodając je,
+otrzymujemy wzór.
+\end{proof}
+
+\begin{przyklad}[Zapytanie o wspólnego przodka]
+Rozważmy drzewo z korzeniem $1$, dziećmi $2,3$,
+dziećmi $4,5$ wierzchołka $2$ oraz dzieckiem $6$
+wierzchołka $4$. Wtedy $d(6)=3$, $d(5)=2$.
+Podnosimy $6$ o jedną krawędź do $4$.
+Wierzchołki $4$ i $5$ mają wspólnego rodzica $2$,
+więc $\operatorname{lca}(6,5)=2$ i odległość
+wynosi $3+2-2\cdot1=3$.
+\end{przyklad}
+
+\section{Drzewa przedziałowe i agregacja wartości}
+\label{sec:gw-segment-tree}
+
+\subsection{Drzewo przedziałów indeksów}
+
+Niech $(M,\ast,e)$ będzie monoidem:
+$\ast:M\times M\to M$ jest działaniem łącznym
+z obustronnym elementem neutralnym $e\in M$.
+Nie zakładamy przemienności. Dla ciągu
+$a_0,\ldots,a_{n-1}\in M$ ($n\geq1$)
+chcemy szybko obliczać uporządkowane iloczyny
+$a_\ell\ast\cdots\ast a_{r-1}$ dla
+$0\leq\ell\leq r\leq n$ i zmieniać pojedyncze
+wartości ciągu.
+
+\begin{definicja}[Drzewo przedziałowe dla agregacji]
+\label{def:gw-segment-tree}
+Niech $N$ będzie najmniejszą potęgą dwójki
+nie mniejszą od $n$. Rozszerzamy ciąg przez
+$a_i=e$ dla $n\leq i<N$.
+Budujemy pełne drzewo binarne o korzeniu opisanym
+przedziałem indeksów $[0,N)$.
+Wierzchołek o przedziale $[l,r)$ z $r-l>1$
+dzielimy na dzieci o przedziałach
+$[l,m)$, $[m,r)$, gdzie $m=(l+r)/2$.
+Liść $[i,i+1)$ przechowuje $a_i$, a wierzchołek
+wewnętrzny przechowuje wartość dziecka lewego
+pomnożoną (w sensie $\ast$) przez wartość
+dziecka prawego.
+\end{definicja}
+
+Wszystkie końce przedziałów w tej konstrukcji są
+całkowite (każda rozdzielana długość jest parzystą
+potęgą dwójki), a wysokość drzewa wynosi $\log_2 N$.
+Indukcja względem wysokości pokazuje, że wartość wierzchołka
+$[l,r)$ jest dokładnie uporządkowanym iloczynem
+$a_l\ast\cdots\ast a_{r-1}$: przypadek liścia
+wynika z definicji, krok indukcji z łączności działania.
+
+\begin{twierdzenie}[Konstrukcja, aktualizacja i zapytanie przedziałowe]
+\label{thm:gw-segment-tree-cost}
+Przyjmijmy jednostkowy koszt działania monoidu
+i zapisania jednego elementu $M$. Drzewo
+przedziałowe można zbudować w czasie i pamięci $O(n)$.
+Zmiana wartości $a_i$ ($0\leq i<n$) oraz obliczenie
+uporządkowanego iloczynu na $[\ell,r)$
+dla $0\leq\ell\leq r\leq n$ wymagają czasu
+$O(1+\log n)$.
+\end{twierdzenie}
+\begin{proof}
+Ponieważ $N<2n$ dla $n\geq1$, pełne drzewo
+ma $2N-1<4n$ wierzchołków. Budujemy
+wartości od liści do korzenia, wykonując
+jedno działanie w każdym wierzchołku wewnętrznym.
+Zmiana $a_i$ może wpłynąć wyłącznie na przedziały
+zawierające indeks $i$, czyli na liść $i$ i jego
+przodków. Przeliczamy wartości wzdłuż tej drogi,
+od dołu do góry, wykonując co najwyżej
+$\log_2 N$ działań.
+
+Dla zapytania na przedziale $I=[\ell,r)$
+zwiedzamy drzewo począwszy od korzenia.
+Jeżeli przedział aktualnego wierzchołka jest
+rozłączny z $I$, zwracamy $e$.
+Jeżeli jest podzbiorem $I$, zwracamy zapisaną
+wartość. W pozostałym przypadku odwołujemy się
+rekurencyjnie do jego dwojga dzieci, po czym
+łączymy wyniki: wynik lewego dziecka przed prawym.
+W przypadku $\ell=r$ zwracamy od razu $e$.
+Dla niepustego $I$ poprawność wynika indukcyjnie
+z rozkładu przecięcia aktualnego przedziału
+z $I$ na rozłączne, uporządkowane przecięcia
+z dziećmi (zachowujemy kolejność czynników).
+
+Pozostaje oszacować liczbę odwiedzonych wierzchołków.
+Na każdej głębokości przedziały tworzą rozłączny
+podział $[0,N)$; najwyżej dwa z nich przecinają
+$I$, ale nie zawierają się w $I$: są to te,
+które zawierają w swoim wnętrzu jeden z końców
+$\ell,r$. Tylko przy takich przedziałach schodzimy
+do dzieci. Zatem na każdym kolejnym poziomie
+odwiedzamy najwyżej cztery wierzchołki.
+Głębokość wynosi $\log_2 N$, co daje
+$O(1+\log n)$ operacji niezależnie od długości $I$.
+\end{proof}
+
+\begin{przyklad}[Suma i aktualizacja punktowa]
+Dla monoidu $(\mathbb{Z},+,0)$ i ciągu
+$(2,5,-1,4,3)$ przyjmujemy $N=8$.
+Zapytanie o sumę na $[1,5)$ rozkłada się na trzy
+całkowicie zawarte przedziały drzewa:
+$[1,2)$, $[2,4)$, $[4,5)$. Otrzymujemy
+$5+(-1+4)+3=11$. Zmieniamy $a_2=-1$ na $6$;
+przeliczamy liść $[2,3)$ oraz jego przodków
+$[2,4)$, $[0,4)$, $[0,8)$. Nowa suma na
+$[1,5)$ wynosi $5+(6+4)+3=18$.
+\end{przyklad}
+
+\begin{przyklad}[Znaczenie kolejności czynników]
+Niech $M$ będzie monoidem wszystkich słów
+nad alfabetem $\{a,b,c\}$, z konkatenacją
+i słowem pustym jako elementem neutralnym.
+Dla ciągu $(a,b,c)$ zapytanie o $[0,3)$
+daje słowo $abc$, a nie $cab$. W tym przykładzie
+jednostkowy koszt działania monoidu nie musi
+być realistyczny (długości słów rosną), więc
+twierdzenie o czasie należy interpretować jako
+oszacowanie liczby działań, nie kosztu ich
+fizycznego wykonania.
+\end{przyklad}
+
+\subsection{Drzewo do zapytań o przecinające się przedziały}
+
+Inne zadanie przedziałowe polega nie na agregowaniu
+ciągu po indeksach, lecz na dynamicznym przechowywaniu
+skończonej rodziny przedziałów i odnajdowaniu
+przedziału mającego niepuste przecięcie z zadanym.
+Rozpatrzymy przedziały domknięte $[a,b]\subset\mathbb{R}$
+o $a\leq b$ (dopuszczamy przedziały jednopunktowe).
+
+\begin{definicja}[Drzewo przedziałów z zapisanym maksimum]
+\label{def:gw-interval-search-tree}
+Niech $\mathcal{I}$ będzie skończonym zbiorem różnych
+przedziałów domkniętych. Zapisujemy przedział
+$I=[a,b]$ jako klucz $(a,b)\in\mathbb{R}^2$
+z porządkiem leksykograficznym w drzewie AVL.
+Przy każdym wierzchołku $x$ przechowujemy ponadto
+$B(x)$, największy prawy koniec przedziału
+w poddrzewie o korzeniu $x$.
+Dla pustego poddrzewa przyjmujemy $B(\varnothing)=-\infty$.
+\end{definicja}
+
+Jeżeli $x$ przechowuje $[a_x,b_x]$, z definicji
+wynika rekurencja
+\[
+B(x)=\max\{b_x,B(L_x),B(R_x)\},
+\]
+gdzie przez $B$ poddrzewa rozumiemy wartość przy
+jego korzeniu (lub $-\infty$ dla pustego drzewa).
+Można zatem aktualizować tę wartość wraz
+z wysokościami AVL po zmianie wierzchołka lub rotacji.
+
+\begin{twierdzenie}[Wyszukiwanie przecinającego się przedziału]
+\label{thm:gw-interval-overlap}
+W opisanym drzewie z $n$ przedziałami można w czasie
+$O(1+\log(n+1))$ albo znaleźć przedział o niepustym
+przecięciu z zadanym $J=[c,d]$, gdzie $c\leq d$,
+albo stwierdzić, że takiego przedziału nie ma.
+Wstawianie i usuwanie przedziałów zachowują
+logarytmiczny czas.
+\end{twierdzenie}
+\begin{proof}
+Przedziały $[a,b]$ i $[c,d]$ mają niepuste przecięcie
+wtedy i tylko wtedy, gdy $a\leq d$ i $c\leq b$:
+są to równoważne warunki dla
+$\max\{a,c\}\leq\min\{b,d\}$.
+Zaczynamy w korzeniu. W aktualnym wierzchołku $x$
+sprawdzamy przecięcie jego przedziału z $J$.
+Jeżeli jest niepuste, zwracamy ten przedział.
+Jeżeli nie, a $B(L_x)\geq c$, schodzimy w lewo;
+w przeciwnym razie schodzimy w prawo.
+Zakończenie w pustym poddrzewie oznacza brak wyniku.
+
+Wykażemy, że każdy krok do dziecka zachowuje
+istnienie rozwiązania, jeśli rozwiązanie istniało
+w aktualnym poddrzewie. Gdy $B(L_x)<c$,
+wszystkie lewe przedziały kończą się przed $c$,
+więc nie przecinają $J$. Nie znaleziono przecięcia
+przy $x$; ewentualny wynik musi leżeć w prawym
+poddrzewie. Gdy $B(L_x)\geq c$, istnieje w lewym
+poddrzewie przedział $I=[a,b]$ z $b\geq c$
+(wartość maksimum jest osiągana w skończonym
+niepustym zbiorze). Jeżeli $a\leq d$, już taki $I$
+przecina $J$ i lewy wybór zachowuje rozwiązanie.
+Jeżeli $a>d$, to wszystkie przedziały z prawego
+poddrzewa mają lewy koniec nie mniejszy niż $a_x$,
+a $a_x\geq a>d$ na mocy porządku leksykograficznego.
+Żaden prawy przedział nie przecina $J$, więc
+ewentualne rozwiązanie musi znowu być w lewym
+poddrzewie. W obu przypadkach nie pomijamy
+wszystkich możliwych rozwiązań. Indukcja
+wzdłuż ścieżki daje poprawność algorytmu.
+
+Odwiedzamy co najwyżej $h+1$ wierzchołków,
+a wysokość AVL jest logarytmiczna na mocy
+twierdzenia \ref{thm:gw-avl-height}.
+Przy wstawianiu i usuwaniu aktualizujemy wartości $B$
+na ścieżce zmienionej struktury, w tym przy
+wierzchołku, którego klucz zastąpiono następnikiem,
+i przy wszystkich wierzchołkach biorących
+udział w rotacjach. Wartości w pozostałych
+poddrzewach nie ulegają zmianie. Nawet jeśli
+naprawa wysokości kończy się wcześniej, przeliczamy
+$B$ aż do korzenia. Stały koszt dodatkowy przy
+każdym takim wierzchołku nie zmienia oszacowań
+z twierdzeń \ref{thm:gw-avl-insert} i
+\ref{thm:gw-avl-delete}.
+\end{proof}
+
+\begin{przyklad}[Przycinanie poszukiwań]
+Niech korzeniem będzie przedział $[5,7]$, lewe dziecko
+przechowuje $[1,2]$, prawe $[9,15]$.
+W zapytaniu $[8,10]$ korzeń nie daje przecięcia.
+Maksimum lewego poddrzewa wynosi $2<8$, więc całe
+lewe poddrzewo można pominąć. Prawy przedział
+$[9,15]$ przecina $[8,10]$ w $[9,10]$.
+Dla zapytania $[3,4]$ również idziemy w prawo,
+po czym nie ma już odpowiedniego przedziału.
+\end{przyklad}
+
+\section{Podsumowanie zakresu zastosowań}
+
+Drzewa AVL oraz drzewa czerwono-czarne przechowują
+uporządkowane klucze z gwarancją logarytmicznej
+wysokości. B-drzewa i drzewa B+ mają szerokie
+wierzchołki, co ogranicza koszt odczytu bloków;
+spójny łańcuch liści w drzewie B+ dodatkowo
+umożliwia sprawny odczyt danych z zadanego zakresu.
+Wyszukiwanie wspólnego przodka wykorzystuje
+strukturę ustalonego drzewa i zapisane iteraty
+odwzorowania rodzica. Drzewo przedziałowe dla agregacji
+przechowuje wartości działania łącznego na
+przedziałach indeksów, zaś drzewo przedziałów
+z zapisanym maksimum pozwala wyszukiwać przedziały
+przecinające zadany przedział. W każdym przypadku
+dodatkowy niezmiennik struktury musi być utrzymany
+po zmianie danych; samo użycie drzewa nie daje
+gwarancji wymaganej złożoności.

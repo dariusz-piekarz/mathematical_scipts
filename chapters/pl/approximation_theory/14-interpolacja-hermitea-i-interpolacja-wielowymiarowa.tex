@@ -1,0 +1,550 @@
+% TA-14
+\chapter{Interpolacja Hermite'a, Hermite'a--Fejéra i interpolacja wielowymiarowa}
+\chaptermark{Interpolacja Hermite'a i siatki wielowymiarowe}
+\label{ta:ch:hermite-multivariate}
+\providecommand{\atlasref}[2]{#2}
+
+Klasyczna interpolacja wartości w różnych węzłach oraz
+postacie Lagrange'a, Newtona i barycentryczna są udowodnione
+w AM2-12, m.in.
+\atlasref{AM2-12::ma2:thm:approx-lagrange}{twierdzenie o interpolacji Lagrange'a}
+i \atlasref{AM2-12::ma2:thm:approx-newton}{postać Newtona}.
+Tutaj dopuszczamy warunki na pochodne, a następnie
+węzły w więcej niż jednym wymiarze.
+Nie należy mylić wielomianu interpolacyjnego Hermite'a
+z rodziną wielomianów ortogonalnych Hermite'a. W rozdziale
+rozważamy funkcje i dane rzeczywiste; na końcu oszacowania
+iloczynowego wskażemy także wersję zespoloną.
+
+\section{Węzły z krotnościami i reszta interpolacyjna}
+
+\begin{definicja}[Dane interpolacyjne z krotnościami]
+\label{ta:def:hermite-data}
+Niech $I=[a,b]$, $a<b$, $x_1,\ldots,x_l\in I$
+będą parami różne, a $m_1,\ldots,m_l\ge1$ całkowite.
+Połóżmy $M=\sum_{i=1}^l m_i$.
+Dla danych $c_{i,k}\in\mathbb R$ ($1\le i\le l$,
+$0\le k<m_i$) problem interpolacji Hermite'a polega
+na znalezieniu wielomianu $H$ stopnia co najwyżej $M-1$
+takiego, że $H^{(k)}(x_i)=c_{i,k}$.
+Dla funkcji $f$ danymi są wartości $f^{(k)}(x_i)$,
+jeśli te pochodne istnieją; przy końcach przedziału
+używamy pochodnych jednostronnych.
+\end{definicja}
+
+\begin{twierdzenie}[Istnienie, jednoznaczność i jawna konstrukcja]
+\label{ta:thm:hermite-existence}
+Problem z \ref{ta:def:hermite-data} ma dla wszystkich
+danych dokładnie jedno rozwiązanie. Dla $1\le i\le l$
+niech
+\[
+ Q_i(x)=\prod_{j\ne i}(x-x_j)^{m_j},\qquad
+ A_i(x)=\sum_{k=0}^{m_i-1}\frac{c_{i,k}}{k!}(x-x_i)^k .
+\]
+Jeżeli $B_i$ jest wielomianem Taylora stopnia $m_i-1$
+funkcji $A_i/Q_i$ w punkcie $x_i$, to
+$H=\sum_{i=1}^l Q_iB_i$.
+\end{twierdzenie}
+\begin{proof}
+Różnica dwóch rozwiązań ma w każdym $x_i$ zero
+krotności co najmniej $m_i$: odpowiadające współczynniki
+rozwinięcia wielomianu względem $x-x_i$ są zerowe.
+Jest zatem podzielna przez
+$W(x)=\prod_i(x-x_i)^{m_i}$, ponieważ liniowe czynniki
+dla różnych węzłów są względnie pierwsze.
+Stopień $W$ wynosi $M$, więc różnica stopnia $<M$ musi
+być zerowa.
+
+Mamy $Q_i(x_i)\ne0$, stąd funkcja $A_i/Q_i$ jest
+gładka w otoczeniu $x_i$. Z definicji wielomianu Taylora
+różnica $Q_iB_i-A_i$ ma w $x_i$ wszystkie pochodne
+rzędów $0,\ldots,m_i-1$ równe zeru (reguła Leibniza).
+Dla $j\ne i$ wielomian $Q_iB_i$ jest podzielny
+przez $(x-x_j)^{m_j}$, więc nie zmienia danych
+w innych węzłach. Suma daje wszystkie wymagane pochodne.
+Każdy składnik ma stopień nie większy od
+$(M-m_i)+(m_i-1)=M-1$. To dowodzi istnienia.
+\end{proof}
+
+\begin{wniosek}[Postać Newtona z powtarzanymi węzłami]
+\label{ta:cor:hermite-newton}
+Niech $z_0,\ldots,z_{M-1}$ będzie listą węzłów,
+w której $x_i$ występuje $m_i$ razy (grupowanie
+równych węzłów nie jest konieczne).
+Istnieją dokładnie jedne współczynniki $d_0,\ldots,d_{M-1}$
+takie, że
+\[
+ H(x)=\sum_{j=0}^{M-1}d_j
+               \prod_{\nu=0}^{j-1}(x-z_\nu)
+\]
+(iloczyn pusty równy $1$). Współczynniki można wyznaczyć
+kolejno z danych Hermite'a, przy każdym powtórzeniu węzła
+używając kolejnej pochodnej.
+\end{wniosek}
+\begin{proof}
+Wielomiany w sumie są moniczne, o kolejnych stopniach
+$0,\ldots,M-1$, więc tworzą bazę.
+Niech $H_{j-1}$ będzie sumą do indeksu $j-1$,
+a $r$ liczbą wcześniejszych wystąpień $z_j$.
+Kładziemy $W_j(x)=\prod_{\nu<j}(x-z_\nu)=(x-z_j)^r V(x)$
+z $V(z_j)\ne0$. Przy $j=0$ przyjmujemy $H_{-1}=0$.
+Wtedy $W_j^{(r)}(z_j)=r!V(z_j)$,
+a wszystkie pochodne niższe znikają.
+Wielomian $W_j$ znika również z odpowiednimi krotnościami
+w pozostałych wcześniejszych węzłach. Jeżeli $z_j=x_i$,
+wybór
+\[
+ d_j=\frac{c_{i,r}-H_{j-1}^{(r)}(z_j)}
+                  {r! V(z_j)}
+\]
+zapewnia kolejny warunek, zachowując wszystkie poprzednie.
+Indukcja i jednoznaczność Hermite'a dają tezę.
+Dla listy jednego powtarzanego węzła $d_j=c_{i,j}/j!$,
+czyli otrzymujemy zwykły wielomian Taylora. Przy różnych
+węzłach konstrukcja wraca do postaci Newtona
+z AM2-12.
+\end{proof}
+
+\begin{lemat}[Twierdzenie Rolle'a z krotnościami]
+\label{ta:lem:hermite-rolle}
+Niech $M\ge1$ będzie całkowite i $g\in C^{M}(I;\mathbb R)$
+ma zera w różnych punktach
+$y_1<\cdots<y_l$ przedziału o zadanych krotnościach
+co najmniej $r_i\ge1$, w znaczeniu
+$g^{(k)}(y_i)=0$ dla $0\le k<r_i$,
+gdzie $\sum_i r_i=M+1$.
+Istnieje $\xi\in I$ takie, że $g^{(M)}(\xi)=0$.
+\end{lemat}
+\begin{proof}
+Pochodna $g'$ ma w każdym punkcie z $r_i\ge2$ zero
+krotności co najmniej $r_i-1$, zaś między każdymi
+kolejnymi zerami $y_i,y_{i+1}$ ma co najmniej jedno
+zero w otwartym odcinku z twierdzenia Rolle'a.
+Są to punkty różne od poprzednich i od siebie.
+Łączna liczba zer z liczonymi krotnościami jest przynajmniej
+$\sum_i(r_i-1)+(l-1)=M$. Dla $l=1$ wynika to
+z krotności jedynego zera. Powtarzamy argument $M$ razy,
+zmniejszając liczbę zer o co najwyżej jeden na każdej
+iteracji. Gdy osiągamy pochodną rzędu $M$, pozostaje
+co najmniej jedno zero. Pochodne na końcach są
+jednostronne, co nie zmienia użycia twierdzenia Rolle'a
+na odcinku wewnętrznym pomiędzy zerami.
+\end{proof}
+
+\begin{twierdzenie}[Reszta interpolacji Hermite'a]
+\label{ta:thm:hermite-remainder}
+Przy oznaczeniach \ref{ta:def:hermite-data}
+niech $f\in C^M(I;\mathbb R)$, a $H$ interpoluje
+pochodne $f$ według krotności. Dla $x\in I$ różnego od węzłów
+istnieje $\xi$ w najmniejszym domkniętym podprzedziale
+zawierającym węzły i $x$, takie że
+\[
+ f(x)-H(x)=\frac{f^{(M)}(\xi)}{M!}
+                \prod_{i=1}^l (x-x_i)^{m_i}.
+\]
+W szczególności błąd jest ograniczony przez
+$\|f^{(M)}\|_\infty\|W\|_\infty/M!$ również w węzłach.
+\end{twierdzenie}
+\begin{proof}
+Dla ustalonego $x$ poza węzłami niech
+$A=(f(x)-H(x))/W(x)$ z monicznym wielomianem $W$
+stopnia $M$ jak wyżej. Funkcja
+$g(t)=f(t)-H(t)-AW(t)$ ma zera w węzłach
+z zadanymi krotnościami i dodatkowe zero w $x$.
+Z \ref{ta:lem:hermite-rolle} na rozważanym podprzedziale
+istnieje $\xi$ z $g^{(M)}(\xi)=0$.
+Ponieważ $H^{(M)}=0$ i $W^{(M)}=M!$,
+mamy $A=f^{(M)}(\xi)/M!$.
+W węzłach błąd i iloczyn są zerowe, więc oszacowanie
+normy jest ważne na całym $I$.
+\end{proof}
+
+\begin{stwierdzenie}[Stabilność względem danych Hermite'a]
+\label{ta:prop:hermite-stability}
+Przy ustalonych węzłach i krotnościach niech $P_{i,k}$
+będzie interpolantem danych równych $1$ wyłącznie
+w pozycji $(i,k)$ i $0$ w pozostałych.
+Dla dodatnich wag $w_{i,k}$ wyposażamy przestrzeń danych
+w normę $\|c\|_w=\max_{i,k}|c_{i,k}|/w_{i,k}$.
+Norma operatora interpolacji danych do $C(I)$ wynosi
+\[
+ \max_{x\in I}\sum_{i,k} w_{i,k}|P_{i,k}(x)|.
+\]
+\end{stwierdzenie}
+\begin{proof}
+Liniowość i jednoznaczność z
+\ref{ta:thm:hermite-existence} dają
+$H_c=\sum_{i,k}c_{i,k}P_{i,k}$.
+Dla $\|c\|_w\le1$ każdy składnik ma moduł
+co najwyżej $w_{i,k}|P_{i,k}(x)|$, co daje
+oszacowanie normy operatora z góry.
+Jeżeli $x_*$ jest punktem maksimum sumy modułów,
+wybieramy
+$c_{i,k}=w_{i,k}\operatorname{sgn}P_{i,k}(x_*)$
+(z zerem dla zerowych wartości).
+Są to dane o normie co najwyżej $1$ i
+$H_c(x_*)=\sum_{i,k}w_{i,k}|P_{i,k}(x_*)|$,
+co daje oszacowanie z dołu.
+\end{proof}
+
+Norma nie musi być jednostajnie ograniczona
+przy zlewaniu się węzłów. Na $[0,1]$ wybieramy dwa
+podwójne węzły $0,\varepsilon$, $0<\varepsilon<1$,
+z danymi wartości $0,1$ oraz obiema pochodnymi
+równymi $0$. Interpolant
+$3(x/\varepsilon)^2-2(x/\varepsilon)^3$
+spełnia wszystkie cztery warunki, lecz jego wartość
+w $1$ ma moduł dążący do nieskończoności.
+Zatem przy wagach równych jeden norma operatora
+rośnie bez ograniczenia. Jest to własność problemu,
+nie tylko konkretnego sposobu obliczania współczynników.
+
+\section{Interpolacja Hermite'a--Fejéra}
+
+\begin{twierdzenie}[Jawne funkcje interpolacyjne dla podwójnych węzłów]
+\label{ta:thm:hermite-double-nodes}
+Niech $x_1,\ldots,x_n$ będą różnymi węzłami w $I$
+i niech $\ell_i$ oznaczają klasyczne wielomiany
+kardynalne Lagrange'a. Funkcje
+\[
+ h_i(x)=(1-2\ell_i'(x_i)(x-x_i))\ell_i(x)^2,\qquad
+ g_i(x)=(x-x_i)\ell_i(x)^2
+\]
+dają interpolant dowolnych wartości $a_i$ i pochodnych $b_i$:
+$H(x)=\sum_{i=1}^n(a_i h_i(x)+b_i g_i(x))$,
+stopnia co najwyżej $2n-1$.
+Ponadto $\sum_i h_i=1$.
+\end{twierdzenie}
+\begin{proof}
+Dla węzła $x_j$ z $j\ne i$ czynnik $\ell_i^2$ ma
+co najmniej podwójne zero, więc obie funkcje i ich
+pochodne znikają. W $x_i$ używamy $\ell_i(x_i)=1$:
+$h_i(x_i)=1$ i $h_i'(x_i)=-2\ell_i'(x_i)+2\ell_i'(x_i)=0$,
+a $g_i(x_i)=0$, $g_i'(x_i)=1$.
+Wielomiany mają żądane stopnie i spełniają warunki.
+Jednoznaczność z \ref{ta:thm:hermite-existence}
+daje wzór na $H$. Dla wszystkich $a_i=1,b_i=0$
+wielomian stały $1$ spełnia warunki, stąd identyczność
+sumy funkcji $h_i$.
+\end{proof}
+
+\begin{twierdzenie}[Dodatniość i jednostajna zbieżność interpolacji Hermite'a--Fejéra]
+\label{ta:thm:hermite-fejer-chebyshev}
+Niech $x_i=\cos((2i-1)\pi/(2n))$, $1\le i\le n$
+będą zerami wielomianu Czebyszewa $T_n$ i $I=[-1,1]$.
+Interpolant $F_nf=\sum_i f(x_i)h_i$ z zerowymi
+danymi pochodnych ma normę operatorową $1$
+na $C(I)$ i dla wszystkich $f\in C(I)$
+\[
+ \|f-F_nf\|_\infty
+        \le2\omega_1(f,n^{-1/2})_{\infty,I}.
+\]
+\end{twierdzenie}
+\begin{proof}
+Węzły są proste. Wielomian kardynalny przy $x_i$ ma
+postać $\ell_i(x)=T_n(x)/((x-x_i)T_n'(x_i))$.
+Rozwijając $T_n$ wokół $x_i$, dostajemy
+$2\ell_i'(x_i)=T_n''(x_i)/T_n'(x_i)$.
+Z identyczności $T_n(\cos\theta)=\cos(n\theta)$
+po dwukrotnym różniczkowaniu względem $\theta$
+otrzymujemy $(1-x^2)T_n''(x)-xT_n'(x)+n^2T_n(x)=0$
+dla $-1<x<1$ (a przez wielomianowość wszędzie).
+W zerze $T_n$ wynika $2\ell_i'(x_i)=x_i/(1-x_i^2)$
+i w konsekwencji
+\[
+ h_i(x)=\frac{1-xx_i}{1-x_i^2}\ell_i(x)^2\ge0
+ \qquad(x\in I).
+\]
+Z poprzedniego twierdzenia $\sum_i h_i=1$, więc
+operator jest kontrakcją i zachowuje stałe; jego norma
+jest równa $1$.
+
+Z pierwszego różniczkowania identyczności Czebyszewa
+$T_n'(\cos\theta)=n\sin(n\theta)/\sin\theta$.
+W $x_i$ mamy $(T_n'(x_i))^2=n^2/(1-x_i^2)$.
+Zatem dla $x\ne x_i$
+\[
+ (x-x_i)^2h_i(x)
+    =\frac{T_n(x)^2}{n^2}(1-xx_i).
+\]
+Przez ciągłość obowiązuje to również w węzłach.
+Z symetrii węzłów $\sum_{i=1}^n x_i=0$, a więc
+\[
+ \sum_{i=1}^n(x-x_i)^2h_i(x)=T_n(x)^2/n\le1/n.
+\]
+Dla dowolnego $\delta>0$ przez podział odcinka
+jak w \ref{ta:thm:shape-bernstein} mamy
+$|f(x_i)-f(x)|\le(1+|x_i-x|/\delta)\omega_1(f,\delta)_{\infty,I}$.
+Sumujemy z wagami $h_i$ i stosujemy nierówność
+Cauchy'ego--Schwarza do drugiego momentu.
+Otrzymujemy czynnik $1+1/(\delta\sqrt n)$.
+Dla $\delta=n^{-1/2}$ dostajemy tezę, a z ciągłości
+jednostajnej wynika zbieżność $F_nf\to f$.
+\end{proof}
+
+\begin{przyklad}[Interpolacja Hermite'a nie musi zachowywać monotoniczności]
+\label{ta:ex:hermite-overshoot}
+Dla danych $f(0)=0$, $f(1)=1$ oraz $f'(0)=f'(1)=4$
+interpolant Hermite'a stopnia co najwyżej $3$ to
+$H(x)=6x^3-9x^2+4x$. Bezpośrednio spełnia on wszystkie
+cztery warunki, więc wynika to z jednoznaczności.
+Mamy jednak $H'(1/2)=18/4-9+4=-1/2<0$.
+Dane pochodzą nawet od funkcji niemalejącej:
+wybieramy $f'(x)=4(1-2x)^4+(6/5)x(1-x)$; wówczas oba końce
+mają pochodną $4$, funkcja pochodna jest nieujemna, a
+$\int_0^1f'(x)\,\mathrm d\lambda_1(x)=4/5+1/5=1$.
+Definiując $f(x)=\int_0^x f'(y)\,\mathrm d\lambda_1(y)$
+otrzymujemy zadane wartości. Zatem dodatnie dane
+pochodnych w węzłach nie wystarczają do zachowania
+monotoniczności w całym przedziale. Dokładniej,
+$H'(x)=18(x-1/3)(x-2/3)$, więc $H$ jest ściśle
+malejący na $(1/3,2/3)$, z $H(1/3)=5/9$ i $H(2/3)=4/9$.
+\end{przyklad}
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[x=8.5cm,y=4cm,font=\small]
+ \fill[gray!18] (.333333,0) rectangle (.666667,1);
+ \draw[->] (-.035,0)--(1.075,0) node[right] {$x$};
+ \draw[->] (0,-.045)--(0,1.14) node[above] {wartość};
+ \foreach \x/\lab in {.333333/{1/3},.666667/{2/3},1/1}
+  {\draw (\x,.012)--(\x,-.012) node[below] {$\lab$};}
+ \draw (.008,1)--(-.008,1) node[left] {$1$};
+ \node[below left] at (0,0) {$0$};
+ \draw[blue!65!black,very thick,domain=0:1,samples=100]
+  plot (\x,{4*\x-77*\x*\x/5+158*\x*\x*\x/5-32*\x*\x*\x*\x+64*\x*\x*\x*\x*\x/5});
+ \draw[orange!90!black,thick,dashed,domain=0:1,samples=100]
+  plot (\x,{6*\x*\x*\x-9*\x*\x+4*\x});
+ \fill[orange!90!black] (.333333,.555556) circle (1.4pt);
+ \fill[orange!90!black] (.666667,.444444) circle (1.4pt);
+ \begin{scope}[shift={(.08,.94)},x=1cm,y=1cm]
+  \draw[blue!65!black,very thick] (0,0)--(.44,0);
+  \node[right] at (.48,0) {$f$};
+  \draw[orange!90!black,thick,dashed] (0,-.30)--(.44,-.30);
+  \node[right] at (.48,-.30) {$H$};
+ \end{scope}
+\end{tikzpicture}
+\caption{Funkcja niemalejąca $f$ i jej interpolant
+Hermite'a $H$ z tymi samymi wartościami i pochodnymi na
+końcach. Na zaznaczonym przedziale $[1/3,2/3]$ interpolant
+maleje. Zgodność pochodnych w węzłach nie daje
+monotoniczności między węzłami.}
+\label{ta:fig:hermite-monotonicity}
+\end{figure}
+
+
+\section{Interpolacja na siatkach iloczynowych}
+
+\begin{definicja}[Jednoznaczność układu interpolacyjnego]
+\label{ta:def:multivariate-unisolvence}
+Niech $K\subset\mathbb R^d$, $d\ge1$, będzie zwarty,
+a $V\subset C(K;\mathbb R)$ będzie przestrzenią liniową
+wymiaru $N\ge1$. Układ $N$ parami różnych punktów
+$Z=(z_1,\ldots,z_N)\subset K$ nazywamy jednoznacznym
+dla $V$, jeśli dla dowolnych danych $a_i\in\mathbb R$
+istnieje dokładnie jedna funkcja $P\in V$
+taka, że $P(z_i)=a_i$ dla wszystkich $i$.
+Równoważnie operator ewaluacji $V\to\mathbb R^N$ jest
+izomorfizmem liniowym, czyli jego macierz w dowolnej
+bazie $V$ ma niezerowy wyznacznik.
+\end{definicja}
+
+\begin{twierdzenie}[Siatka iloczynowa i stała Lebesgue'a]
+\label{ta:thm:tensor-interpolation}
+Niech $K=I_1\times\cdots\times I_d$, gdzie $I_j$
+są niepustymi przedziałami domkniętymi dodatniej długości.
+Dla każdego $j$ niech $n_j\ge0$ będzie całkowite; wybieramy
+$n_j+1$ różnych węzłów
+$x_{j,k}\in I_j$, $0\le k\le n_j$.
+Niech $V$ będzie przestrzenią wielomianów stopnia
+co najwyżej $n_j$ w zmiennej $x_j$ (warunki niezależne
+dla każdej zmiennej). Siatka iloczynowa węzłów jest
+jednoznaczna dla $V$. Jeżeli $\ell_{j,k}$ są
+jednowymiarowymi wielomianami kardynalnymi, to
+interpolant wielowymiarowy ma postać
+\[
+ Lf(x_1,\ldots,x_d)=
+ \sum_{k_1=0}^{n_1}\cdots\sum_{k_d=0}^{n_d}
+       f(x_{1,k_1},\ldots,x_{d,k_d})
+                      \prod_{j=1}^d\ell_{j,k_j}(x_j).
+\]
+Jego norma jako operatora $C(K)\to C(K)$ wynosi
+\[
+ \prod_{j=1}^d\Lambda_j,\qquad
+ \Lambda_j=\max_{t\in I_j}\sum_{k=0}^{n_j}|\ell_{j,k}(t)|,
+\]
+gdzie $\Lambda_j$ to jednowymiarowe stałe Lebesgue'a.
+\end{twierdzenie}
+\begin{proof}
+Iloczyny funkcji kardynalnych przyjmują na siatce
+wartości $0$ lub $1$ dokładnie w odpowiadającym im
+punkcie. Ich liczba jest równa $\prod_j(n_j+1)$,
+czyli wymiarowi przestrzeni $V$ (jednomiany o niezależnie
+ograniczonych stopniach są jej bazą; niezależność
+wynika z zerowania wielomianu na wnętrzu $K$ i
+jednowymiarowej charakteryzacji kolejno po zmiennych).
+Stąd iloczyny tworzą bazę, co daje istnienie,
+jednoznaczność i wzór.
+
+Dla ustalonego $x$ suma modułów iloczynów wynosi
+$\prod_j\sum_k|\ell_{j,k}(x_j)|$, więc
+$\|L\|\le\prod_j\Lambda_j$.
+Każdy z czynników osiąga maksimum, wybieramy wspólny
+punkt $x^*\in K$ złożony z tych maksymalizatorów.
+Na skończonym zbiorze węzłów przypisujemy wartości
+$\operatorname{sgn}(\prod_j\ell_{j,k_j}(x_j^*))$
+(jeśli iloczyn jest zerem, przypisujemy $0$).
+Te dane przedłużamy do funkcji ciągłej o normie
+co najwyżej jeden: dla punktów siatki $z$
+wybieramy $\varepsilon>0$ mniejsze od połowy najmniejszej
+odległości dwóch różnych węzłów i funkcje
+$\chi_z(x)=\max(0,1-\|x-z\|/\varepsilon)$.
+Jeśli jest tylko jeden węzeł, można wziąć dowolne
+$\varepsilon>0$. Nośniki dodatnich wartości są rozłączne,
+więc suma $\sum_z \operatorname{sgn}_z\chi_z$
+ma normę nie większą od jeden i wymagane wartości.
+Dla tej funkcji $|Lf(x^*)|=\prod_j\Lambda_j$,
+co daje przeciwne oszacowanie.
+\end{proof}
+
+\begin{wniosek}[Oszacowanie błędu iloczynowego]
+\label{ta:cor:tensor-interpolation-error}
+Przy oznaczeniach \ref{ta:thm:tensor-interpolation}
+niech $L_j$ oznacza interpolację tylko w zmiennej $j$
+z pozostałymi zmiennymi ustalonymi. Dla $f\in C(K)$
+\[
+ \|f-Lf\|_{C(K)}
+ \le \sum_{j=1}^d\Big(\prod_{i<j}\Lambda_i\Big)
+                       \|f-L_j f\|_{C(K)}.
+\]
+Jeżeli ponadto $\partial_j^{n_j+1}f$ istnieje i jest
+ciągła na $K$ (na brzegu pochodna jednostronna), to
+\[
+ \|f-L_jf\|_{C(K)}\le
+ \frac{\|\partial_j^{n_j+1}f\|_{C(K)}}{(n_j+1)!}
+       \max_{t\in I_j}\left|\prod_{k=0}^{n_j}(t-x_{j,k})\right|.
+\]
+\end{wniosek}
+\begin{proof}
+Każdy $L_j$ działa na $C(K)$, ma normę co najwyżej
+$\Lambda_j$ z jednowymiarowego oszacowania i zachowuje
+ciągłość we wszystkich zmiennych, bo jego wzór jest
+skończoną sumą. Operatory komutują, a ich iloczyn
+daje dokładnie $L$. Identyczność teleskopowa
+$I-L_1\cdots L_d=\sum_{j=1}^d L_1\cdots L_{j-1}(I-L_j)$
+wynika ze skracania sąsiednich wyrazów.
+Bierzemy normy i używamy ograniczeń operatorowych.
+Dla drugiej tezy stosujemy jednowymiarową resztę
+z \atlasref{AM2-12::ma2:thm:approx-interpolation-remainder}{AM2-12}
+do każdego włókna w zmiennej $j$, gdzie pozostałe
+współrzędne są ustalone. Supremum względem pozostałych współrzędnych daje
+oszacowanie. To samo oszacowanie normy błędu obowiązuje
+dla funkcji zespolonej: w ustalonym punkcie $x\in K$
+wybieramy $\zeta\in\mathbb C$, $|\zeta|=1$, takie, że
+$\zeta(f(x)-L_jf(x))=|f(x)-L_jf(x)|$. Interpolacja ma
+rzeczywiste funkcje kardynalne, więc stosujemy rzeczywiste
+oszacowanie do $\operatorname{Re}(\zeta f)$ i używamy
+$|\partial_j^{n_j+1}\operatorname{Re}(\zeta f)|
+\le|\partial_j^{n_j+1}f|$. Bierzemy supremum względem $x$.
+\end{proof}
+
+\section{Siatki sympleksowe i przeszkoda wielowymiarowa}
+
+\begin{twierdzenie}[Siatka sympleksowa dla ograniczenia stopnia całkowitego]
+\label{ta:thm:simplex-interpolation}
+Niech $d\ge1$, $m\ge1$ będą całkowite,
+$h>0$ i
+\[
+ Z_m=\{h\beta:\beta\in\mathbb N_0^d,\ |\beta|\le m\},
+ \qquad |\beta|=\sum_{j=1}^d\beta_j.
+\]
+W przestrzeni wielomianów w $d$ zmiennych stopnia całkowitego
+co najwyżej $m$ ta siatka jest układem jednoznacznym
+(rozpatrujemy wielomiany na sympleksie
+$K=\{x_j\ge0,\ \sum_jx_j\le mh\}$).
+Baza Newtona ma postać
+\[
+ N_\alpha(x)=\prod_{j=1}^d\binom{x_j/h}{\alpha_j},
+ \qquad |\alpha|\le m,
+\]
+gdzie $\binom{u}{k}=u(u-1)\cdots(u-k+1)/k!$ dla $k\ge1$
+i $\binom{u}{0}=1$.
+\end{twierdzenie}
+\begin{proof}
+Liczba wielowskaźników z sumą $\le m$ wynosi
+$\binom{m+d}{d}$: dodajemy współrzędną
+$m-|\alpha|\ge0$ i liczymy rozmieszczenia $d$ separatorów
+w ciągu $m+d$ miejsc. Jest to także wymiar przestrzeni
+wielomianów stopnia całkowitego co najwyżej $m$,
+bo jednomiany $x^\alpha$ są bazą (sympleks ma niepuste
+wnętrze). Każde $N_\alpha$ ma stopień $|\alpha|$.
+W węźle $h\beta$ mamy
+$N_\alpha(h\beta)=\prod_j\binom{\beta_j}{\alpha_j}$,
+co znika, jeżeli choć jedna $\beta_j<\alpha_j$.
+Zatem dla $|\beta|<|\alpha|$ element macierzy ewaluacji
+jest zerowy; gdy $|\beta|=|\alpha|$,
+niezerowa wartość jest możliwa tylko dla $\beta=\alpha$
+i jest wówczas równa $1$.
+Po uporządkowaniu indeksów według rosnącej sumy
+macierz jest dolnotrójkątna z jedynkami na przekątnej.
+Jej wyznacznik wynosi $1$. To dowodzi zarazem
+niezależności bazy i jednoznaczności siatki.
+\end{proof}
+
+\begin{przyklad}[Trzy punkty nie muszą wyznaczać wielomianu afinicznego]
+\label{ta:ex:multivariate-collinear}
+Przestrzeń wielomianów afinicznych w dwóch zmiennych
+ma wymiar $3$. Punkty $(0,0),(1,0),(2,0)$ są parami
+różne, ale wszystkie te punkty są zerami niezerowego
+wielomianu $P(x,y)=y$. Operator ewaluacji nie jest
+iniektywny, a więc układ nie jest jednoznaczny.
+Natomiast punkty $(0,0),(1,0),(0,1)$ są siatką
+sympleksową z poprzedniego twierdzenia przy $m=h=1$.
+\end{przyklad}
+
+\begin{twierdzenie}[Przeszkoda Mairhubera--Curtisa dla zbiorów o niepustym wnętrzu]
+\label{ta:thm:mairhuber-curtis-interior}
+Niech $K\subset\mathbb R^d$ będzie zwarty o niepustym
+wnętrzu, $d\ge2$. Jeżeli $V\subset C(K;\mathbb R)$
+jest rzeczywistą przestrzenią liniową wymiaru $N\ge2$,
+to istnieje układ $N$ różnych punktów w $K$,
+który nie jest jednoznaczny dla $V$.
+\end{twierdzenie}
+\begin{proof}
+Wybierzmy kulę domkniętą $B(c,R)\subset K$ o promieniu
+$R>0$ (z niepustego wnętrza można wybrać mniejszą
+kulę domkniętą). Niech $e_1,e_2$ będą ortonormalnymi
+wektorami w $\mathbb R^d$. Wybieramy $0<r<R/2$ i
+dwa ruchome punkty
+\[
+ z_1(t)=c+r(\cos t\,e_1+\sin t\,e_2),\qquad
+ z_2(t)=c-r(\cos t\,e_1+\sin t\,e_2),
+ \quad 0\le t\le\pi.
+\]
+Są różne dla każdego $t$, leżą w kuli o promieniu $r$.
+Pozostałe $N-2$ punkty (jeżeli są potrzebne) wybieramy
+jako różne stałe punkty w pierścieniu o odległościach
+od $c$ pomiędzy $2r$ i $R$; istnieje ich dowolnie wiele.
+Wszystkie punkty są więc parami różne dla każdego $t$.
+Dla ustalonej bazy $\varphi_1,\ldots,\varphi_N$ przestrzeni
+$V$ niech $D(t)=\det(\varphi_j(z_i(t)))_{i,j=1}^N$.
+Jest to rzeczywista funkcja ciągła, gdyż wyznacznik
+jest wielomianem w elementach macierzy.
+W chwili $t=\pi$ dwa pierwsze wiersze są zamienione
+względem $t=0$, a pozostałe bez zmian.
+Mamy zatem $D(\pi)=-D(0)$.
+Jeżeli $D(0)=0$, węzły początkowe dają tezę.
+W przeciwnym razie twierdzenie o wartości pośredniej
+daje $t_0\in(0,\pi)$ z $D(t_0)=0$.
+Układ jest wtedy niejednoznaczny z
+\ref{ta:def:multivariate-unisolvence}.
+\end{proof}
+
+Wniosek dotyczy rzeczywistych przestrzeni funkcji na
+zbiorach o niepustym wnętrzu, w szczególności standardowych
+przestrzeni wielomianów rzeczywistych. Nie przypisujemy
+argumentowi ze zmianą znaku mocy dla dowolnych zespolonych
+przestrzeni funkcji. Pełne twierdzenie Mairhubera--Curtisa
+rozpatruje ogólniejsze zbiory zwarte; tutaj dowiedliśmy
+dokładnie wersji potrzebnej do pokazania ograniczenia
+interpolacji na obszarach w wielu wymiarach.

@@ -1,0 +1,9 @@
+# OP06 — pierwsza czysta stabilizacja po rozbudowie przykładów
+
+Źródło 49f0cb3ce8e0ce74b94e2c4b7d01fde3a3a74817, 702 wiersze, rewizja 4490cbf846706d3e08bc9fa7d4440215e89ff1e2. Identyczność źródła na HEAD 34ad2c51f2160858b68eb043b714cedcf461485e potwierdzona. 19 unikalnych etykiet, wszystkie 12 różnych odsyłaczy zwykłych mają dokładnie jednego właściciela w OP03, OP04 lub OP06. Środowiska zbilansowane. Brak odsyłaczy kwalifikowanych.
+
+CI książki 46318905334 PASS, terminologia 46318905322 PASS, migracja AF29 46318905274 PASS; globalne CI 46318905272 anulowane. Artefakt 15333317096 pobrany i wypakowany: PDF 183 strony, OP06 na stronach pliku 40–47 (drukowane 34–41). Wyrenderowano i obejrzano wszystkie osiem stron: nie znaleziono obciętych wzorów, nachodzenia tekstu ani pustych stron. Log nie zawiera Overfull, Missing character, undefined references ani linii rozpoczynających się od !.
+
+Kontrola matematyczna: dla operatora rzędu jeden Tx=<x,h>g przy liniowości pierwszego argumentu sprzężenie T*y=<y,g>h. T*T=||g||²||h||²P_Ch, dodatni pierwiastek to ||g||||h||P_Ch, Parseval daje normę HS, ślad jest <g,h> dzięki bezwzględnej sumowalności; przypadki wektorów zerowych obsłużone. Dla Volterry na L² funkcja podcałkowa jest całkowalna na każdym odcinku z Cauchy'ego–Schwarza, jądro trójkąta ma kwadrat normy 1/2. Ortonormalny układ e_n(t)=exp(2πint) daje <Ve_n,e_n>=1/(2πin); wariacyjna postać normy śladowej wymusza dolne oszacowanie przez rozbieżne sumy harmoniczne. Nie potrzeba kompletności tego układu ani twierdzenia spektralnego. Sprawdzono także faktoryzację przez dwa operatory HS, przemienność bezwzględnie sumowalnych rodzin w dowodzie cykliczności, normową zupełność klasy śladowej przez supremum skończonych sum i reprezentację jądrową. Materiał AF29 zachowany. Brak usterek wymagających zmiany źródła.
+
+Wynik: 1/2 czystych stabilizacji. Drugi audyt i kontrolny odbiór otwarte. Globalnego odbioru aplikacji nie deklarujemy.

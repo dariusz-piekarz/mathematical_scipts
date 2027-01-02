@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="pl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>DG-14: rozwiązania równań Friedmanna</title>
+<style>
+  :root { color-scheme: light; color: #172437; background: white; font: 16px system-ui, sans-serif; }
+  body { max-width: 62rem; margin: auto; padding: .65rem .8rem; }
+  h1 { font-size: 1.18rem; margin: 0 0 .4rem; }
+  p { line-height: 1.35; margin: .4rem 0; }
+  .plots { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 19rem), 1fr)); gap: .6rem; }
+  svg { display: block; width: 100%; }
+  ul { display: flex; flex-wrap: wrap; gap: .25rem 1rem; padding: 0; margin: .45rem 0; list-style: none; font-size: .88rem; }
+  li::before { content: ""; display: inline-block; vertical-align: middle; border-top: 3px var(--style) var(--color); width: 1.45rem; margin-right: .4rem; }
+</style>
+</head>
+<body>
+<h1>FLRW: rozwiązania równań Friedmanna</h1>
+<p>Trzy modele przestrzennie płaskie z czynnikiem skali a(1) = 1. Parametr Hubble’a H jest względnym tempem ekspansji. W modelu wykładniczym H = 1; w modelach pyłu i promieniowania stała kosmologiczna wynosi zero.</p>
+<ul aria-label="Legenda">
+  <li style="--style:solid;--color:#1459b8">Pył</li>
+  <li style="--style:dashed;--color:#08764b">Promieniowanie</li>
+  <li style="--style:dotted;--color:#b42318">Model wykładniczy</li>
+</ul>
+<div class="plots">
+  <svg id="scale" viewBox="0 0 360 236" role="img" aria-label="Czynnik skali a(t)"></svg>
+  <svg id="hubble" viewBox="0 0 360 236" role="img" aria-label="Parametr Hubble’a H(t)"></svg>
+</div>
+<script>
+  const colors = ['#1459b8', '#08764b', '#b42318'];
+  const styles = ['', '8 5', '2 5'];
+  const X = t => 37 + 305 * (t - .1) / 2.9;
+  const Y = z => 199 - 20 * z;
+  const tick = (x, y, label, align = 'middle') =>
+    '<text x="' + x + '" y="' + y + '" fill="#172437" text-anchor="' + align + '">' + label + '</text>';
+  function plot(id, title, models) {
+    const grid = [0, 2, 4, 6, 8].map(z => '<path d="M37 ' + Y(z) + 'H342" stroke="#d7e0eb"/>' +
+      tick(31, Y(z) + 4, z, 'end')).join('');
+    const times = [.1, 1, 2, 3].map(t => tick(X(t), 217, t === .1 ? '0,1' : t)).join('');
+    const curves = models.map((f, index) => {
+      const points = Array.from({ length: 201 }, (_, k) => {
+        const t = .1 + 2.9 * k / 200;
+        return X(t).toFixed(2) + ',' + Y(f(t)).toFixed(2);
+      });
+      return '<polyline points="' + points.join(' ') + '" fill="none" stroke="' + colors[index] +
+        '" stroke-width="2.8" stroke-linecap="round" stroke-dasharray="' + styles[index] + '"/>';
+    }).join('');
+    document.getElementById(id).innerHTML = tick(180, 22, title) + grid +
+      '<path d="M37 39V199H342" stroke="#64748b" fill="none"/>' + curves + times + tick(351, 189, 't');
+  }
+  plot('scale', 'Czynnik skali a(t)', [t => t ** (2 / 3), Math.sqrt, t => Math.exp(t - 1)]);
+  plot('hubble', 'Parametr Hubble’a H(t)', [t => 2 / (3 * t), t => 1 / (2 * t), () => 1]);
+</script>
+</body>
+</html>

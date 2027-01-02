@@ -1,0 +1,3 @@
+# ANI3-12 — ponowny audyt dowodowy i językowy
+
+Blob 6d23c3e0739ceabc4cd2b57fc55bf9959e8587a2; 10 dowodów, 2 przykłady. Sprawdzono rachunek zbiorów polarnych i pseudopolarnych, zupełność dla kul ostrych, ścisłe oddzielanie z lematem Zorna, twierdzenia bipolarne, odrębne grupy wartości i równociągłość. Dodano pełny dowód ścisłego oddzielania dwóch rozłącznych zbiorów wypukłych, gdy jeden jest zwarty i drugi domknięty, w tym pełny dowód domknięcia różnicy. 83535 dokładnych kontroli PASS; kanon i kopia identyczne; po usunięciu powtórzonego podsumowania sześć stron diagnostycznych sprawdzonych wizualnie bez przepełnień i brakujących znaków.

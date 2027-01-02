@@ -1,6 +1,7 @@
 \chapter{Wnioskowanie z procesów zależnych: autokorelacja i modele szeregów czasowych}
 \label{ch:time-series}
-\paragraph{Powiązania i odsyłacze.} Podstawy procesów Markowa i stacjonarności przedstawia tom II (rozdziały~\ref{II-ch:ctmc} i~\ref{II-ch:gauss}); klasyczne modele regresji — rozdział~\ref{ch:linear-regression}.
+\providecommand{\atlasref}[2]{#2}
+\paragraph{Powiązania i odsyłacze.} Podstawy łańcuchów Markowa w czasie dyskretnym przedstawia \atlasref{P1-12::ch:markov}{tom I}, a procesów Markowa i stacjonarności tom II (rozdziały~\atlasref{P2-05::ch:ctmc}{o łańcuchach Markowa} i~\atlasref{P2-06::ch:gauss}{o procesach gaussowskich}); klasyczne modele regresji — rozdział~\ref{ch:linear-regression}.
 
 
 \section{Dlaczego sto dni to nie zawsze sto niezależnych obserwacji?}
@@ -59,7 +60,7 @@ $n^2\Var(\overline X_n)=\sum_{s=1}^n\sum_{t=1}^n
 \Cov(X_s,X_t)$. Dla $s=t$ występuje $n$ składników
 $\gamma(0)$; dla każdego $h\in\{1,\ldots,n-1\}$
 istnieje $n-h$ par o $t-s=h$ i tyle samo o $s-t=h$.
-Daje to pierwszy wzór. Mnożąc go przez $1/n$,
+Daje to pierwszy wzór. Mnożąc go przez $n$,
 otrzymujemy
 $n\Var(\overline X_n)=\sum_{|h|<n}
 (1-|h|/n)\gamma(h)$. Bezwzględna sumowalność
@@ -68,7 +69,7 @@ Nieujemność granicy wynika z nieujemności wariancji.
 \end{proof}
 
 \begin{przyklad}[Jak korelacja zmienia efektywną liczebność?]
-Jeśli $\gamma(h)=\gamma(0)\phi^{|h|}$ dla $|\phi|<1$,
+Niech $(X_t)$ będzie słabo stacjonarny, a $\gamma(0)>0$. Jeśli $\gamma(h)=\gamma(0)\phi^{|h|}$ dla $|\phi|<1$,
 to $\tau^2=\gamma(0)(1+\phi)/(1-\phi)$.
 Dla $\phi=0{,}8$ błąd standardowy średniej w dużej próbie
 jest w przybliżeniu trzykrotnie większy niż przy błędnym
@@ -77,6 +78,59 @@ liczebności efektywnej $n_{\mathrm{eff}}\approx n/9$.
 Jest to \emph{porównanie wariancji}, nie dosłowne
 stwierdzenie, że usunięto obserwacje. Przy ujemnej
 autokorelacji liczebność efektywna może przekroczyć $n$.
+
+Zakładamy $\gamma(0)>0$, aby można było porównywać
+wariancje. Z warunku $|\phi|<1$ wynika
+\[
+ \sum_{h\in\mathbb Z}|\gamma(h)|
+ =\gamma(0)\left(1+2\sum_{h=1}^\infty|\phi|^h\right)
+ =\gamma(0)\frac{1+|\phi|}{1-|\phi|}<\infty.
+\]
+Spełnione są zatem hipotezy
+Twierdzenia~\ref{thm:mean-time-variance}.
+Korzystając ze wzoru na szereg geometryczny, otrzymujemy
+\[
+ \tau^2=\gamma(0)\left(1+2\sum_{h=1}^\infty\phi^h\right)
+ =\gamma(0)\left(1+\frac{2\phi}{1-\phi}\right)
+ =\gamma(0)\frac{1+\phi}{1-\phi}.
+\]
+Dla niezależnych obserwacji o tej samej wariancji
+wariancja średniej wynosi $\gamma(0)/n$.
+Iloraz rzeczywistej wariancji i tej wartości to
+\[
+ R_n=\frac{n\Var(\overline X_n)}{\gamma(0)}
+ =1+2\sum_{h=1}^{n-1}(1-h/n)\phi^h
+ \longrightarrow\frac{1+\phi}{1-\phi}.
+\]
+Stąd iloraz błędów standardowych to $\sqrt{R_n}$.
+Jeśli definiujemy liczebność efektywną przez
+$\gamma(0)/n_{\mathrm{eff}}=\Var(\overline X_n)$,
+to $n_{\mathrm{eff}}=n/R_n$.
+Dla $\phi=0{,}8$ graniczny iloraz wariancji
+wynosi $1{,}8/0{,}2=9$, więc mnożnik błędu
+standardowego wynosi $3$, a $n_{\mathrm{eff}}\approx n/9$.
+Dla $\phi=-0{,}5$ graniczny iloraz wynosi
+$0{,}5/1{,}5=1/3$, a zatem $n_{\mathrm{eff}}\approx3n$.
+Nie zmienia się faktyczna liczba obserwacji, lecz
+wariancja estymatora średniej.
+
+Dla skończonego $n$ można też obliczyć dokładny iloraz.
+Ze skończonej sumy geometrycznej i jej pochodnej mamy
+\[
+ \sum_{h=1}^{n-1}\phi^h=\frac{\phi-\phi^n}{1-\phi},
+ \qquad
+ \sum_{h=1}^{n-1}h\phi^h
+ =\frac{\phi-n\phi^n+(n-1)\phi^{n+1}}{(1-\phi)^2}.
+\]
+Po podstawieniu do $R_n$ i sprowadzeniu do wspólnego
+mianownika dostajemy
+\[
+ R_n=\frac{1+\phi}{1-\phi}
+      -\frac{2\phi(1-\phi^n)}{n(1-\phi)^2}.
+\]
+Dla $n=1$ wzór daje $R_1=1$, zgodnie z wariancją
+jednej obserwacji; dla ustalonego $|\phi|<1$
+drugi składnik dąży do zera.
 \end{przyklad}
 
 \section{Model AR(1): konstrukcja, estymacja i prognoza}
@@ -100,8 +154,8 @@ $\E\varepsilon_t=0$ i
 $\Var(\varepsilon_t)=\sigma^2\in(0,\infty)$.
 Niech $\mu\in\R$ i $|\phi|<1$. Wtedy szereg
 $X_t=\mu+\sum_{j=0}^{\infty}\phi^j\varepsilon_{t-j}$
-jest zbieżny w $L^2$ dla każdego $t$ i definiuje
-słabo stacjonarne rozwiązanie AR(1) z
+jest zbieżny w $L^2$ i prawie na pewno dla każdego $t$
+i definiuje ściśle oraz słabo stacjonarne rozwiązanie AR(1) z
 \[
  \E X_t=\mu,\qquad
  \gamma(h)=\frac{\sigma^2}{1-\phi^2}\phi^{|h|},
@@ -116,10 +170,24 @@ Niezależność i centrowanie dają dla $m>k$
 $\E|\sum_{j=k}^m\phi^j\varepsilon_{t-j}|^2
 =\sigma^2\sum_{j=k}^m\phi^{2j}$.
 Ponieważ $|\phi|<1$, sumy częściowe są ciągiem
-Cauchy'ego w $L^2$. Przesunięcie indeksów pokazuje
+Cauchy'ego w $L^2$. Co więcej, z $\E|\varepsilon_t|\le\sigma$
+i $|\phi|<1$ mamy
+\[
+\E\sum_{j=0}^\infty|\phi|^j|\varepsilon_{t-j}|
+\le\sigma/(1-|\phi|)<\infty.
+\]
+Zatem szereg jest bezwzględnie zbieżny prawie na pewno
+(dla wszystkich całkowitych $t$ jednocześnie po przeliczalnym
+przecięciu zdarzeń pełnej miary). Suma jest mierzalna względem
+$\sigma(\varepsilon_s:s\le t)$. Ścisła stacjonarność wynika
+z niezmienności rozkładów skończeniewymiarowych sum częściowych
+przez przesunięcie czasu i ich zbieżności prawie na pewno.
+Przesunięcie indeksów pokazuje
 $X_t-\mu=\phi(X_{t-1}-\mu)+\varepsilon_t$ w $L^2$.
-Dla $h\ge0$ w iloczynie dwóch szeregów przeżywają
-jedynie składniki ze wspólnym indeksem innowacji:
+Dla $h\ge0$ po rozwinięciu kowariancji sum częściowych
+niezerowe składniki mogą pochodzić tylko ze wspólnego
+indeksu innowacji. Granica kowariancji jest uzasadniona
+przez zbieżność $L^2$ obu sum i nierówność Cauchy'ego--Schwarza:
 $\gamma(h)=\sigma^2\sum_{j\ge0}\phi^{2j+h}
 =\sigma^2\phi^h/(1-\phi^2)$. Pozostałe opóźnienia
 wynikają z symetrii kowariancji.
@@ -144,6 +212,65 @@ jednostronną sumą przeszłych innowacji; nie wyklucza
 to nietypowych rozwiązań z informacją o przyszłości.
 \end{uwaga}
 
+
+\begin{stwierdzenie}[Rozwiązanie nieprzyczynowe i pierwiastek jednostkowy]
+Dla $|\phi|>1$ przy innowacjach z twierdzenia~\ref{thm:ar1-stationary}
+jednoznaczne słabo stacjonarne rozwiązanie równania AR(1)
+w $L^2$ na tej samej przestrzeni istnieje i ma postać
+\[
+ X_t-\mu=-\sum_{j=1}^\infty\phi^{-j}\varepsilon_{t+j}.
+\]
+Nie jest przyczynowe względem przeszłości innowacji.
+Dla $|\phi|=1$ nie istnieje słabo stacjonarne rozwiązanie
+o skończonym drugim momencie.
+\end{stwierdzenie}
+\begin{proof}
+Dla $|\phi|>1$ współczynniki są geometrycznie sumowalne,
+więc szereg jest zbieżny w $L^2$ oraz prawie na pewno z
+tego samego argumentu co wcześniej. Przesunięcie indeksów
+weryfikuje równanie, a rozkłady skończeniewymiarowe są
+niezmiennicze względem czasu dzięki iid innowacjom.
+Dla dowolnego słabo stacjonarnego rozwiązania iterujemy
+równanie w przód:
+$X_t-\mu=\phi^{-m}(X_{t+m}-\mu)-
+\sum_{j=1}^m\phi^{-j}\varepsilon_{t+j}$.
+Pierwszy wyraz dąży do zera w $L^2$, gdyż drugi moment
+procesu jest jednostajnie ograniczony. Dostajemy więc
+jednoznaczną postać rozwiązania. Ma ono dodatnią wariancję
+i jest niezależne od $\sigma(\varepsilon_s:s\le t)$.
+Gdyby było mierzalne względem tej sigma-algebry, byłoby
+niezależne od siebie samego, co wymuszałoby stałość p.n.
+
+Dla $|\phi|=1$ iterujemy wstecz:
+$(X_t-\mu)-\phi^m(X_{t-m}-\mu)
+=\sum_{j=0}^{m-1}\phi^j\varepsilon_{t-j}$.
+Lewa strona ma jednostajnie ograniczoną normę $L^2$
+z nierówności trójkąta i słabej stacjonarności. Kwadrat
+normy prawej strony wynosi jednak $m\sigma^2\to\infty$
+z nieskorelowania innowacji, co jest sprzecznością.
+\end{proof}
+
+\begin{twierdzenie}[Centralne twierdzenie graniczne dla średniej AR(1)]
+Przy założeniach twierdzenia~\ref{thm:ar1-stationary},
+niekoniecznie dla normalnych innowacji, zachodzi
+\[
+ \sqrt n(\bar X_n-\mu)\xrightarrow{d}
+ \Normal\left(0,\frac{\sigma^2}{(1-\phi)^2}\right).
+\]
+\end{twierdzenie}
+\begin{proof}
+Niech $Z_t=X_t-\mu$. Sumując równanie
+$Z_t-\phi Z_{t-1}=\varepsilon_t$ po $t=1,\ldots,n$,
+otrzymujemy $(1-\phi)\sum_{t=1}^nZ_t
+=\sum_{t=1}^n\varepsilon_t+\phi(Z_0-Z_n)$.
+Drugi składnik podzielony przez $\sqrt n$ dąży do zera
+w $L^2$ z jednostajnego ograniczenia normy $Z_t$.
+Dla pierwszego stosujemy centralne twierdzenie graniczne
+dla iid innowacji, a następnie twierdzenie Slutsky'ego.
+Wariancja graniczna zgadza się z sumą autokowariancji
+$\gamma(0)(1+\phi)/(1-\phi)=\sigma^2/(1-\phi)^2$.
+\end{proof}
+
 \begin{twierdzenie}[Prognoza AR(1) przy znanych parametrach]
 \label{thm:ar1-forecast}
 W założeniach twierdzenia~\ref{thm:ar1-stationary}
@@ -166,7 +293,10 @@ $X_{t+h}-\mu=\phi^h(X_t-\mu)+
 Innowacje w ostatniej sumie są niezależne od
 $\mathcal F_t$, zatem ich warunkowa średnia
 wynosi zero, a wariancja to suma wariancji.
-Przy normalności suma jest normalna.
+Przy normalności suma jest normalna. Dokładny warunkowy
+przedział predykcji poziomu $1-\alpha$, gdzie $0<\alpha<1$,
+ma więc środek $\mu+\phi^h(X_t-\mu)$ i połowę szerokości
+$z_{1-\alpha/2}\sigma\sqrt{(1-\phi^{2h})/(1-\phi^2)}$.
 \end{proof}
 
 \begin{stwierdzenie}[Estymacja warunkowa AR(1)]
@@ -201,6 +331,113 @@ minimum wypukłej funkcji kwadratowej; równanie
 normalne daje podany iloraz. Maksymalizacja po
 $v>0$ odbywa się tak samo jak w twierdzeniu
 \ref{thm:aic-gaussian}, z liczebnością $n-1$.
+\end{proof}
+
+
+\begin{lemat}[Centralne twierdzenie graniczne dla procesu o skończonej pamięci]
+\label{lem:rp4-16-finite-memory}
+Niech $W_t=F(\varepsilon_t,\ldots,\varepsilon_{t-m})$,
+$m\ge0$, gdzie innowacje są iid, $\E W_t=0$ i
+$\E W_t^2<\infty$. Oznaczmy
+$v=\sum_{|h|\le m}\Cov(W_0,W_h)\ge0$.
+Wtedy $n^{-1/2}\sum_{t=1}^nW_t\xrightarrow{d}\Normal(0,v)$,
+z granicą stałą zero dla $v=0$.
+\end{lemat}
+\begin{proof}
+Dla $|t-s|>m$ okna innowacji są rozłączne, więc zmienne
+są niezależne. Z twierdzenia~\ref{thm:mean-time-variance}
+$n^{-1}\Var(\sum_{t=1}^n W_t)\to v$; gdy $v=0$ wystarcza
+zbieżność w $L^2$.
+Ustalmy $L>m$. Formujemy kolejne pełne bloki długości
+$L$ oddzielone luką długości $m$. Sumy $L$ zmiennych w
+poszczególnych blokach są iid, ponieważ ich zbiory innowacji
+są rozłączne. Ich wariancja to $v_L=\Var(\sum_{t=1}^L W_t)$.
+Liczba pełnych bloków $k_n$ spełnia $k_n/n\to1/(L+m)$,
+więc centralne twierdzenie graniczne iid (także przypadek
+zerowej wariancji) daje dla sumy pełnych bloków podzielonej
+przez $\sqrt n$ granicę $\Normal(0,v_L/(L+m))$.
+Reszta zawiera co najwyżej $mk_n+L+m$ zmiennych.
+Dla dowolnego zbioru $J$ indeksów, z zależności wyłącznie
+w obrębie odległości $m$ oraz nierówności Cauchy'ego--Schwarza,
+$\Var(\sum_{t\in J}W_t)\le |J|(2m+1)\E W_0^2$.
+Stąd granica górna wariancji znormalizowanej sumy pominiętych
+wyrazów jest nie większa niż
+$(2m+1)\E W_0^2 m/(L+m)$. Dla każdej rzeczywistej liczby $u$
+różnica funkcji charakterystycznych znormalizowanej pełnej
+sumy i sumy bloków jest co do modułu ograniczona przez
+$|u|$ razy normę $L^2$ pominiętej części, ponieważ
+$|e^{iux}-e^{iuy}|\le |u||x-y|$.
+Zatem najpierw przechodząc z $n$ do nieskończoności,
+potem z $L$ do nieskończoności i używając $v_L/L\to v$,
+otrzymujemy punktową zbieżność funkcji charakterystycznych
+do $e^{-vu^2/2}$. Twierdzenie Lévy'ego o ciągłości
+daje tezę.
+\end{proof}
+
+\begin{twierdzenie}[Zgodność i asymptotyczna normalność CLS w AR(1)]
+\label{thm:rp4-16-cls}
+Niech $X_t$ będzie stacjonarnym przyczynowym AR(1)
+ze średnią zero, $|\phi|<1$ i iid innowacjami o średniej zero,
+wariancji $\sigma^2>0$. Wtedy dla estymatora z
+stwierdzenia~\ref{prop:ar1-conditional-mle}
+\[
+ \widehat\phi_{\rm CLS}\xrightarrow{P}\phi,\qquad
+ \sqrt n(\widehat\phi_{\rm CLS}-\phi)
+ \xrightarrow{d}\Normal(0,1-\phi^2).
+\]
+Normalność innowacji nie jest potrzebna do tych granic.
+\end{twierdzenie}
+\begin{proof}
+Zdefiniujmy obcięty proces $X_t^{(m)}=\sum_{j=0}^m\phi^j\varepsilon_{t-j}$.
+Dla ustalonego $m$ ciąg $(X_t^{(m)})^2$ jest całkowalny
+i ma skończoną pamięć: w każdej z $m+1$ klas reszt indeksów
+modulo $m+1$ okna innowacji są rozłączne, więc silne prawo
+wielkich liczb stosuje się oddzielnie. Ich średnia zbiega
+prawie na pewno do $\E(X_t^{(m)})^2$.
+Ponadto z nierówności Cauchy'ego--Schwarza
+\[
+ \E|X_t^2-(X_t^{(m)})^2|
+ \le\|X_t-X_t^{(m)}\|_{L^2}
+       \|X_t+X_t^{(m)}\|_{L^2}\longrightarrow0
+\]
+jednostajnie w $t$. Nierówność Markowa dla średniej modułów
+różnic pozwala najpierw przejść z $n$, następnie z $m$
+do nieskończoności, otrzymując
+$n^{-1}\sum_{t=2}^n X_{t-1}^2\xrightarrow{P}
+\gamma(0)=\sigma^2/(1-\phi^2)>0$.
+
+Dla licznika mamy
+$\widehat\phi_{\rm CLS}-\phi=
+\sum_{t=2}^n X_{t-1}\varepsilon_t/\sum_{t=2}^n X_{t-1}^2$.
+Wyrazy $W_t=X_{t-1}\varepsilon_t$ mają średnią zero,
+są parami nieskorelowane (dla $s<t$ warunkujemy względem
+przeszłości do $t-1$), i wariancję $\gamma(0)\sigma^2$
+z niezależności bieżącej innowacji i przeszłości.
+Zastępujemy $W_t$ przez
+$W_t^{(m)}=X_{t-1}^{(m)}\varepsilon_t$.
+Są to funkcje okien długości $m+2$ iid innowacji, również
+nieskorelowane i z wariancją
+$\sigma^4\sum_{j=0}^m\phi^{2j}$. Lemat
+\ref{lem:rp4-16-finite-memory} daje granicę normalną dla
+ich znormalizowanej sumy.
+Różnice $W_t-W_t^{(m)}$ są także nieskorelowane,
+więc
+\[
+ \E\left|\frac1{\sqrt n}\sum_{t=2}^n(W_t-W_t^{(m)})\right|^2
+ \le\sigma^2\|X_t-X_t^{(m)}\|_{L^2}^2\longrightarrow0
+ \quad(m\to\infty)
+\]
+jednostajnie w $n$. Jak w poprzednim lemacie używamy
+ograniczenia różnicy funkcji charakterystycznych i
+przechodzimy najpierw z $n$, potem z $m$ do nieskończoności.
+Dostajemy granicę $\Normal(0,\gamma(0)\sigma^2)$
+dla $n^{-1/2}\sum_{t=2}^n W_t$.
+Twierdzenie Slutsky'ego wraz ze zbieżnością mianownika
+daje granicę dla $\sqrt n(\widehat\phi_{\rm CLS}-\phi)$
+o wariancji $\sigma^2/\gamma(0)=1-\phi^2$, a więc
+również zgodność. Na zdarzeniu zerowego mianownika
+można ustalić dowolną wartość estymatora, ponieważ jego
+prawdopodobieństwo dąży do zera.
 \end{proof}
 
 \begin{uwaga}[Warianty białego szumu]
@@ -261,7 +498,7 @@ natomiast $\gamma(h)=0$ przy $h>q$.
 Rozwijamy
 $\Cov(X_t,X_{t-h})=\sum_{j,k=0}^q
 \theta_j\theta_k\Cov(\varepsilon_{t-j},\varepsilon_{t-h-k})$.
-Dodatnie składniki otrzymujemy tylko, gdy
+Niezerowe składniki mogą wystąpić tylko, gdy
 $j=h+k$, co daje $\sigma^2\sum_{k=0}^{q-h}
 \theta_{h+k}\theta_k$. Gdy $h>q$, żadne indeksy
 nie mogą być równe. Kowariancja nie zależy od $t$.
@@ -283,32 +520,99 @@ próbie \emph{oszacowane} wartości nie zerują się dokładnie,
 więc nie jest to mechaniczna reguła identyfikacji rzędu.
 \end{uwaga}
 
-\begin{stwierdzenie}[Warunki przyczynowości i odwracalności]
-Jeśli wielomian $\Phi$ modelu ARMA($p,q$) nie ma zer
-w kole domkniętym $\{z\in\mathbb C:|z|\le1\}$,
-to rozwinięcie $\Theta(z)/\Phi(z)=\sum_{j=0}^\infty\psi_jz^j$
-ma współczynniki bezwzględnie sumowalne i definiuje
-przyczynowe rozwiązanie
-$X_t-\mu=\sum_{j\ge0}\psi_j\varepsilon_{t-j}$
-w $L^2$, dla białego szumu o skończonej wariancji.
-Jeśli dodatkowo $\Theta$ nie ma zer w tym kole,
-a wielomiany $\Phi$ i $\Theta$ nie mają wspólnych czynników,
-innowacje można odzyskać przez bezwzględnie sumowalny
-filtr z obserwacji (odwracalność).
-\end{stwierdzenie}
+
+\begin{twierdzenie}[Warunki przyczynowości i odwracalności ARMA]
+\label{thm:rp4-16-arma}
+Niech $\Phi(0)=\Theta(0)=1$, a $(\varepsilon_t)$ będzie
+białym szumem o skończonej dodatniej wariancji.
+Jeżeli $\Phi$ nie ma zer w kole domkniętym $|z|\le1$,
+istnieje jedyne słabo stacjonarne rozwiązanie ARMA
+na tej samej przestrzeni z tym samym szumem, dane przez
+\[
+ X_t-\mu=\sum_{j=0}^\infty\psi_j\varepsilon_{t-j},
+ \qquad \sum_j|\psi_j|<\infty,\quad
+ \sum_j\psi_jz^j=\Theta(z)/\Phi(z).
+\]
+Jeżeli ponadto $\Theta$ nie ma zer w tym kole, innowację
+można odzyskać z bieżących i przeszłych obserwacji za pomocą
+bezwzględnie sumowalnego filtru o funkcji tworzącej
+$\Phi(z)/\Theta(z)$. Jeżeli $\Phi,\Theta$ nie mają wspólnych
+czynników, brak zer $\Phi$ w kole domkniętym jest także
+konieczny do istnienia przyczynowego reprezentującego
+szeregu liniowego zbieżnego w $L^2$; przy przyczynowości
+analogiczny warunek dla $\Theta$ jest konieczny do istnienia
+bezwzględnie sumowalnego filtru odwrotnego.
+\end{twierdzenie}
 \begin{proof}
-Jeśli wielomian nie zeruje się na kole o promieniu
-większym od $1$, odwrotność $1/\Phi(z)$ jest
-holomorficzna na tym kole. Szereg Taylora ma wtedy
-współczynniki malejące co najmniej geometrycznie
-(ze wzoru Cauchy'ego na pochodne), więc jest
-bezwzględnie sumowalny. Iloczyn z wielomianem
-$\Theta$ zachowuje tę własność. Dla białego szumu
-odpowiadający szereg jest Cauchy'ego w $L^2$.
-Mnożenie formalnych szeregów, uzasadnione
-sumowalnością, odtwarza równanie ARMA.
-Dla $\Theta$ stosujemy identyczny argument do
-$\Phi/\Theta$, otrzymując filtr odwrotny.
+Z braku zer $\Phi$ w $|z|\le1$ i skończoności zbioru zer
+wybieramy $R>1$ tak, by $\Theta/\Phi$ była holomorficzna
+na otoczeniu $|z|\le R$. Oszacowanie Cauchy'ego daje
+$|\psi_j|\le M_R R^{-j}$ z $M_R=\max_{|z|=R}|\Theta(z)/\Phi(z)|$.
+Zatem współczynniki są bezwzględnie sumowalne,
+a szereg jest zbieżny w $L^2$ dzięki nieskorelowaniu
+i wspólnej wariancji szumu.
+Kowariancja czasów odległych o $h\ge0$ ma postać
+$\sigma^2\sum_{j\ge0}\psi_j\psi_{j+h}$, przez zbieżność
+$L^2$ i rozwinięcie sum częściowych. Jest niezależna od
+czasu, podobnie średnia. Aby wykazać równanie ARMA,
+stosujemy skończony filtr $\Phi(B)$ do szeregu i grupujemy
+współczynniki; ich splot z wielomianem $\Phi$ jest
+dokładnie wielomianem $\Theta$. Bezwzględna zbieżność w normie
+$L^2$ uzasadnia przegrupowanie.
+Odwrotny filtr $1/\Phi$ również ma bezwzględnie sumowalne
+współczynniki. Dla dowolnego słabo stacjonarnego rozwiązania
+$W_t=X_t-\mu$ stosujemy ten filtr do $\Phi(B)W_t$:
+$\sup_t\|W_t\|_{L^2}<\infty$, więc przestawienie skończonego
+i bezwzględnie sumowalnego szeregu w $L^2$ daje $W_t$.
+Z równania dostajemy przedstawienie z $\Theta/\Phi$ i
+jednoznaczność. Gdy $\Theta$ nie ma zer, ten sam argument
+dla filtru $\Phi/\Theta$ daje odzyskiwanie innowacji.
+
+Jeżeli istnieje dowolny przyczynowy szereg liniowy zbieżny
+w $L^2$, jego współczynniki należą do $\ell^2$, gdyż szum ma
+dodatnią wariancję i jest nieskorelowany. Funkcja
+$\Psi(z)=\sum_j\psi_jz^j$ jest analityczna dla $|z|<1$,
+a równanie ARMA wymusza $\Phi(z)\Psi(z)=\Theta(z)$:
+współczynniki obu liniowych filtrów muszą być jednakowe
+z jednoznaczności reprezentacji $L^2$ przez ortogonalne
+innowacje. Zero $\Phi$ wewnątrz dysku byłoby zatem zerem
+$\Theta$, co wyklucza brak wspólnych czynników.
+Jeżeli $\Phi$ ma zero $\zeta$ na brzegu i $\Theta(\zeta)\ne0$,
+to $|\Psi(r\zeta)|\ge c/(1-r)$ dla $r$ dostatecznie
+bliskich $1$ (biegun rzędu co najmniej jeden), podczas gdy
+Cauchy--Schwarz daje
+$|\Psi(r\zeta)|\le\|\psi\|_{\ell^2}/\sqrt{1-r^2}$.
+To sprzeczność przy $r\uparrow1$.
+Dla bezwzględnie sumowalnego filtru odwrotnego $\Pi$
+analogiczna identyczność $\Pi(z)\Theta(z)=\Phi(z)$
+wynika ze złożenia filtrów (oba są bezwzględnie sumowalne).
+Funkcja $\Pi$ jest ciągła także na brzegu, więc zero
+$\Theta$ w domkniętym dysku byłoby wspólnym zerem $\Phi$.
+\end{proof}
+
+\begin{wniosek}[Ucięcie PACF przy przyczynowym AR($p$)]
+Dla przyczynowego AR($p$) z białym szumem i stabilnym
+wielomianem $\Phi$ zachodzi $\operatorname{PACF}(h)=0$ dla $h>p$.
+\end{wniosek}
+\begin{proof}
+Każdy skończony wektor kolejnych obserwacji ma dodatnio
+określoną kowariancję. Istotnie, dla niezerowej kombinacji
+liniowej wybieramy największy indeks czasu z niezerowym
+współczynnikiem; jego bieżąca innowacja ma współczynnik
+równy temu niezerowemu (bo $\psi_0=1$) i jest ortogonalna
+do wszystkich wcześniejszych innowacji. Wariancja sumy
+jest więc dodatnia.
+Dla $h>p$ wektor $p$ ostatnich zmiennych należy do listy
+pośrednich $X_{t-1},\ldots,X_{t-h+1}$.
+Z równania AR($p$) po odjęciu średnich reszta po projekcji
+$X_t$ na tę przestrzeń wynosi dokładnie $\varepsilon_t$,
+ponieważ innowacja jest ortogonalna do całej liniowej
+przestrzeni przeszłości. Reszta projekcji $X_{t-h}$ na
+ten sam zbiór jest liniową kombinacją wcześniejszych
+zmiennych, więc jest również ortogonalna do $\varepsilon_t$.
+Dodatniość wariancji obu reszt wynika z dodatniej
+określoności kowariancji całego wektora. Ich korelacja
+wynosi zatem zero.
 \end{proof}
 
 \section{Diagnostyka autokorelacji i niepewność estymacji}
@@ -337,6 +641,51 @@ o ile $m>p+q$ i spełnione są dodatkowe warunki
 asymptotyczne modelu i procedury estymacji.
 \end{definicja}
 
+
+\begin{twierdzenie}[Granica statystyki Ljunga--Boxa dla surowego iid szumu]
+Niech $X_t$ będą iid o skończonym drugim momencie i
+$\Var(X_t)=\sigma^2>0$. Dla ustalonej liczby opóźnień $m$
+statystyka obliczona z samych obserwacji (bez dopasowania
+parametrów ARMA) spełnia $Q_m\xrightarrow{d}\chi^2_m$.
+\end{twierdzenie}
+\begin{proof}
+Oznaczmy $\varepsilon_t=X_t-\E X_t$. Dla $1\le h\le m$
+rozważmy produkty $W_{t,h}=\varepsilon_t\varepsilon_{t-h}$.
+Są wycentrowane; kowariancja $W_{t,h}$ i $W_{s,k}$ jest
+zerowa poza przypadkiem $t=s,h=k$: w iloczynie czterech
+innowacji indeks występujący dokładnie raz daje czynnik
+o średniej zero z niezależności. Przy dodatnich opóźnieniach
+odwrócenie par indeksów jest niemożliwe, a w przypadku
+identycznych par wariancja wynosi $\sigma^4$.
+Każdy ustalony liniowy iloczyn wektora $(W_{t,h})_{h=1}^m$
+z wektorem współczynników ma skończoną pamięć $m$ i
+skończony drugi moment. Lemat~\ref{lem:rp4-16-finite-memory}
+daje granicę normalną z wariancją $\sigma^4$ razy
+kwadrat normy wektora współczynników. Z argumentu ciasności
+i jednoznaczności funkcji charakterystycznych, jak w dowodzie twierdzenia~\ref{thm:rp4-16-cls}, otrzymujemy
+$n^{-1/2}\sum_{t=m+1}^n (W_{t,h})_{h=1}^m
+\xrightarrow{d}\Normal_m(0,\sigma^4 I_m)$.
+Pominięcie skończonej liczby początkowych wyrazów zmienia
+granice o $o_P(1)$.
+
+Dla ustalonego $h$, zastąpienie prawdziwej średniej
+przez $\bar X_n$ zmienia oszacowanie autokowariancji
+o
+$-\bar\varepsilon_n n^{-1}\sum_{t=h+1}^n
+(\varepsilon_t+\varepsilon_{t-h})+(1-h/n)\bar\varepsilon_n^2$.
+Oba wyrazy są $O_P(1/n)$, bo średnia iid
+$\bar\varepsilon_n=O_P(n^{-1/2})$, a obcięte sumy różnią się
+od pełnej średniej przez skończoną liczbę wyrazów podzieloną
+przez $n$. Ponadto $\widehat\gamma(0)\xrightarrow{P}\sigma^2$
+z prawa wielkich liczb. Zatem
+$\sqrt n(\widehat\rho(1),\ldots,\widehat\rho(m))
+\xrightarrow{d}\Normal_m(0,I_m)$ z twierdzenia Slutsky'ego.
+Ponieważ $(n+2)/(n-h)\to1$ dla ustalonych $h$, statystyka
+$Q_m$ zbiega do kwadratu normy standardowego wektora
+normalnego, czyli $\chi^2_m$. Wersja dla reszt dopasowanego
+ARMA wymaga odrębnego dowodu korekty stopni swobody.
+\end{proof}
+
 \begin{uwaga}[Jak interpretować test Ljunga--Boxa?]
 Duża wartość p nie dowodzi braku autokorelacji;
 przy małej próbie test ma ograniczoną moc.
@@ -350,8 +699,8 @@ go po wielokrotnym przeszukiwaniu wartości p.
 \begin{stwierdzenie}[Korekta HAC: sens estymatora wariancji długookresowej]
 \label{prop:hac}
 Niech $(X_t)$ będzie słabo stacjonarny o bezwzględnie
-sumowalnej autokowariancji. Wówczas wariancja
-asymptotyczna $\sqrt n(\overline X_n-\mu)$ wynosi
+sumowalnej autokowariancji. Wówczas granica wariancji
+$\sqrt n(\overline X_n-\mu)$ wynosi
 $\tau^2=\sum_{h\in\mathbb Z}\gamma(h)$, w sensie
 granicy wariancji z twierdzenia~\ref{thm:mean-time-variance}.
 Typową estymatą tej wielkości jest jądrowy estymator
@@ -368,6 +717,76 @@ Jego \emph{zgodność} nie wynika z samej stacjonarności:
 wymaga dodatkowych warunków zależności, momentów oraz
 odpowiednio wolnego wzrostu $b$ z liczebnością próby.
 \end{stwierdzenie}
+
+
+\begin{twierdzenie}[Nieujemność i zgodność estymatora Bartletta w modelu gaussowskim]
+\label{thm:rp4-16-hac}
+Dla każdej rzeczywistej próby i $0\le b<n$ estymator
+$\widehat\tau_b^2$ z poprzedniego stwierdzenia jest nieujemny.
+Jeżeli proces jest słabo stacjonarny gaussowski,
+$\sum_h|\gamma(h)|<\infty$, $b=b_n\to\infty$ oraz
+$b_n/\sqrt n\to0$, to $\widehat\tau_{b_n}^2\xrightarrow{P}\tau^2$.
+\end{twierdzenie}
+\begin{proof}
+Niech $z_t=X_t-\bar X_n$ dla $1\le t\le n$, a $z_t=0$
+poza tym zakresem. Rozwijając kwadrat, otrzymujemy
+\[
+ \widehat\tau_b^2=\frac1{n(b+1)}
+ \sum_{t=1}^{n+b}\left(\sum_{j=0}^b z_{t-j}\right)^2\ge0.
+\]
+Każda para o przesunięciu $h$, $|h|\le b$, występuje
+$b+1-|h|$ razy w rozwinięciu; współczynnik po podzieleniu
+przez $b+1$ jest dokładnie wagą Bartletta.
+
+Przy prawdziwej średniej niech $U_t=X_t-\mu$ i
+$\widetilde\gamma(h)=n^{-1}\sum_{t=h+1}^n U_tU_{t-h}$.
+Mamy $\E\widetilde\gamma(h)=(1-h/n)\gamma(h)$.
+Dla wycentrowanego gaussowskiego wektora $(A,B,C,D)$
+czwarty moment wynosi
+$\E ABCD=\E AB\E CD+\E AC\E BD+\E AD\E BC$;
+wynika to przez czterokrotne zróżniczkowanie funkcji
+tworzącej momenty $\exp(t^{\mathsf T}\Sigma t/2)$ w zerze
+(jedynie trzy parowania zmiennych dają składniki stopnia
+czwartego z czterema współrzędnymi). Wobec tego
+\[
+ \Cov(U_tU_{t-h},U_sU_{s-h})
+ =\gamma(t-s)^2+\gamma(t-s+h)\gamma(t-s-h).
+\]
+Sumując moduły po parach $(s,t)$ i grupując według różnicy
+$t-s$, dostajemy
+\[
+ \Var(\widetilde\gamma(h))\le
+ \frac1n\left(\sum_l\gamma(l)^2+
+ \sum_l |\gamma(l+h)\gamma(l-h)|\right)
+ \le\frac{2}{n}\sum_l\gamma(l)^2.
+\]
+Ostatni krok to nierówność Cauchy'ego--Schwarza dla
+szeregów oraz niezmienność sumy po przesunięciu indeksów.
+Suma kwadratów jest skończona z bezwzględnej sumowalności.
+Zatem dla wag Bartletta $w_h\in[0,1]$ błąd losowy
+$\widetilde\gamma(0)+2\sum_{h=1}^bw_h\widetilde\gamma(h)$
+względem swojej średniej ma normę $L^2$ co najwyżej
+$(1+2b)(2\sum_l\gamma(l)^2/n)^{1/2}$, która dąży do zera.
+Średnia tego estymatora jest równa
+$\sum_{|h|\le b}w_{|h|}(1-|h|/n)\gamma(h)$.
+Dla każdego ustalonego $h$ współczynnik dąży do $1$, a
+współczynniki rozszerzone przez zero poza sumą mają moduł
+co najwyżej $1$. Zbieżność zdominowana dla szeregu daje
+granicę $\sum_h\gamma(h)=\tau^2$.
+
+Na koniec $\bar U_n=O_P(n^{-1/2})$ z
+twierdzenia~\ref{thm:mean-time-variance}, a
+$n^{-1}\sum_{t=1}^n|U_t|=O_P(1)$ z nierówności Markowa
+i stacjonarności. Dla wszystkich $0\le h<n$
+\[
+ |\widehat\gamma(h)-\widetilde\gamma(h)|
+ \le2|\bar U_n|\,n^{-1}\sum_{t=1}^n|U_t|+\bar U_n^2
+ =O_P(n^{-1/2}).
+\]
+Oszacowanie jest jednostajne w $h$, więc wpływ oszacowania
+średniej na estymator HAC jest $O_P((b+1)/\sqrt n)=o_P(1)$.
+Po złożeniu trzech kroków otrzymujemy żądaną zgodność.
+\end{proof}
 
 \begin{uwaga}[Wariancja nie jest centralnym twierdzeniem granicznym]
 Z równości $n\Var(\overline X_n)\to\tau^2$
@@ -419,8 +838,7 @@ warunków, ale korzysta z mniejszej ilości danych.
 
 \begin{lstlisting}[language=Python,caption={Kompletny program: symulacja AR(1), estymacja, test reszt i prognozy chronologiczne (Python).}]
 import numpy as np
-from scipy.stats import norm
-from statsmodels.stats.diagnostic import acorr_ljungbox
+from scipy.stats import norm, chi2
 
 rng = np.random.default_rng(2026)
 n = 260
@@ -447,7 +865,15 @@ rmse_zero = np.sqrt(np.mean(test**2))
 print("estimated AR parameter:", phi_hat)
 print("residual standard deviation:", sigma_hat)
 print("RMSE AR, persistence, zero:", rmse_ar, rmse_persist, rmse_zero)
-print(acorr_ljungbox(resid, lags=[5, 10], return_df=True))
+# Approximate portmanteau test for fitted AR(1) residuals.
+r = resid - resid.mean()
+nr = len(r)
+for m in (5, 10):
+    rho = np.array([np.dot(r[h:], r[:-h]) / np.dot(r, r)
+                    for h in range(1, m+1)])
+    Qm = nr*(nr+2)*np.sum(rho**2/(nr-np.arange(1, m+1)))
+    print("Ljung-Box Q, df, approx p:", Qm, m-1,
+          chi2.sf(Qm, m-1))
 
 # Forecast from the last available observation at time n-1,
 # with parameters fixed. Parameter-estimation uncertainty omitted.
@@ -466,7 +892,10 @@ z prognozą stałej średniej, prognozą ostatniej wartości,
 a dla danych sezonowych także z prognozą sezonowo naiwną.
 Dla ziarna generatora użytego w programie otrzymujemy
 $\widehat\phi\approx0{,}731$ i RMSE prognozy AR(1)
-około $1{,}014$. Wynik nie gwarantuje przewagi
+około $1{,}014$. Dla diagnostyki reszt program stosuje
+przybliżony rozkład $\chi^2_{m-1}$, uwzględniając jeden
+estymowany parametr AR, a nie dokładną granicę dla surowego
+białego szumu. Wynik nie gwarantuje przewagi
 na innych zbiorach danych.
 W programie użyto \emph{aktualizacji} przy prognozie
 jednokrokowej: do przewidzenia $X_t$ wolno użyć już
@@ -484,14 +913,14 @@ $0$ to stan prawidłowy, $1$ to stan alarmowy. Załóżmy,
 przejścia
 $P=\begin{pmatrix}1-a&a\\ b&1-b\end{pmatrix}$,
 gdzie $0<a,b<1$. Prawdopodobieństwo alarmu w stanie
-stacjonarnym wynosi $\pi_1=a/(a+b)$, lecz kolejne
-alarmy nie są niezależne, chyba że $a+b=1$.
+stacjonarnym wynosi $\pi_1=a/(a+b)$, lecz przy rozkładzie stacjonarnym kolejne
+stany nie są niezależne, chyba że $a+b=1$.
 Warunkowa wiarygodność obserwowanej ścieżki
-$s_1,\ldots,s_n$ jest proporcjonalna do
+$s_1,\ldots,s_n$ jest równa
 $(1-a)^{N_{00}}a^{N_{01}}b^{N_{10}}(1-b)^{N_{11}}$,
 gdzie $N_{ij}=\#\{t\in\{1,\ldots,n-1\}:s_t=i,s_{t+1}=j\}$.
-W konsekwencji, jeśli odpowiednie mianowniki są dodatnie,
-warunkowe MLE wynoszą
+W konsekwencji, jeśli wszystkie cztery liczby przejść są dodatnie,
+warunkowe MLE w otwartej przestrzeni parametrów wynoszą
 $\widehat a=N_{01}/(N_{00}+N_{01})$ i
 $\widehat b=N_{10}/(N_{10}+N_{11})$.
 Wyprowadzenie wynika z rozdzielenia log-wiarygodności
@@ -500,6 +929,72 @@ liczbę przejść danego typu, trzeba uwzględnić brzeg
 przestrzeni parametrów. Próba zignorowania kolejności
 i dopasowania modelu niezależnych wskaźników Bernoulliego
 prowadziłaby do innego modelu niepewności.
+
+Aby wyznaczyć rozkład stacjonarny, rozwiązujemy
+układ $\pi P=\pi$, $\pi_0+\pi_1=1$. Pierwsze
+równanie skalarne daje $\pi_0 a=\pi_1 b$,
+czyli $(1-\pi_1)a=\pi_1 b$.
+Stąd $\pi_1=a/(a+b)$ i $\pi_0=b/(a+b)$.
+Obie liczby są dodatnie i sumują się do jedności;
+drugie równanie stacjonarności wynika z pierwszego.
+Przy stacjonarnym rozkładzie początkowym
+$\Prob(S_t=1,S_{t+1}=1)=\pi_1(1-b)$.
+Niezależność sąsiednich stanów wymagałaby
+$\pi_1(1-b)=\pi_1^2$, czyli $1-b=a/(a+b)$.
+Po pomnożeniu przez $a+b$ otrzymujemy
+$b(1-a-b)=0$, co przy $b>0$ oznacza $a+b=1$.
+Odwrotnie przy $a+b=1$ oba wiersze $P$ są równe
+$(1-a,a)$, więc warunkowe rozkłady kolejnych stanów
+nie zależą od przeszłości. Przy stacjonarnym początku
+cały ciąg jest wówczas niezależny.
+
+Warunkując względem $S_1=s_1$, własność Markowa
+daje dokładnie iloczyn prawdopodobieństw przejść
+$\prod_{t=1}^{n-1}P_{s_t,s_{t+1}}$.
+Po zgrupowaniu czynników otrzymujemy podaną
+wiarygodność. Dla $a,b\in(0,1)$ logarytm wynosi
+\[
+ \ell(a,b)=N_{00}\log(1-a)+N_{01}\log a+
+           N_{10}\log b+N_{11}\log(1-b).
+\]
+Przy obu dodatnich liczbach przejść z każdego stanu
+równania pierwszych pochodnych mają postać
+\[
+ \frac{\partial\ell}{\partial a}
+ =-\frac{N_{00}}{1-a}+\frac{N_{01}}a=0,\qquad
+ \frac{\partial\ell}{\partial b}
+ =\frac{N_{10}}b-\frac{N_{11}}{1-b}=0.
+\]
+Po pomnożeniu odpowiednio przez $a(1-a)$
+i $b(1-b)$ otrzymujemy
+$N_{01}-(N_{00}+N_{01})a=0$ oraz
+$N_{10}-(N_{10}+N_{11})b=0$.
+Drugie pochodne to
+$-N_{00}/(1-a)^2-N_{01}/a^2$ oraz
+$-N_{10}/b^2-N_{11}/(1-b)^2$.
+Są ściśle ujemne, więc punkty krytyczne
+są jedynymi maksimami w odpowiednich współrzędnych.
+Jeżeli jeden z dwóch liczników danego wiersza
+jest zerowy, a drugi dodatni, log-wiarygodność
+jest ściśle monotoniczna w tym parametrze;
+supremum jest na brzegu ($0$ lub $1$), ale
+w otwartym przedziale $(0,1)$ nie ma maksimum.
+W domkniętym modelu z parametrami w $[0,1]$
+odpowiednie maksimum brzegowe istnieje.
+Jeśli oba liczniki wiersza są zerowe, wiarygodność
+nie zależy od tego parametru.
+Dokładna wiarygodność przy założeniu stacjonarności
+zawierałaby dodatkowo czynnik $\pi_{s_1}$,
+więc powyższy rachunek dotyczy modelu warunkowego.
+
+Dla ścieżki $(0,0,1,1,0,1,0)$ otrzymujemy
+$N_{00}=1$, $N_{01}=2$, $N_{10}=2$, $N_{11}=1$.
+Oba parametry mają maksimum wewnętrzne
+$\widehat a=\widehat b=2/3$.
+Oszacowane stacjonarne prawdopodobieństwo alarmu
+wynosi $1/2$, podczas gdy empiryczna częstość
+alarmów na tej ścieżce wynosi $3/7$.
+To dwie różne wielkości; nie należy ich utożsamiać.
 \end{przyklad}
 
 \begin{stwierdzenie}[Korelacja w dwustanowym łańcuchu]
@@ -521,6 +1016,47 @@ $\Cov(S_t,S_{t+h})=
 =\lambda^h\Var(S_t)$, co kończy dowód.
 \end{proof}
 
+
+\begin{stwierdzenie}[Zgodność estymatorów przejść w łańcuchu dwustanowym]
+Niech $0<a,b<1$, łańcuch $(S_t)$ ma macierz przejścia
+$P$ z poprzedniego przykładu i zaczyna w rozkładzie
+stacjonarnym $\pi$. Wtedy dla każdego $i,j\in\{0,1\}$
+$N_{ij}/(n-1)\xrightarrow{L^2}\pi_iP_{ij}$.
+W konsekwencji warunkowe estymatory $\widehat a$ i
+$\widehat b$ są zgodne według prawdopodobieństwa.
+\end{stwierdzenie}
+\begin{proof}
+Dla $\lambda=1-a-b\in(-1,1)$ z iteracji warunkowej
+średniej jak w stwierdzeniu~\ref{prop:markov-corr}
+wynika $(P^h)_{s,1}=\pi_1+\lambda^h(s-\pi_1)$
+dla $h\ge0$, $s\in\{0,1\}$.
+Dopełnienie daje analogiczne oszacowanie
+$|(P^h)_{s,i}-\pi_i|\le |\lambda|^h$
+dla obu stanów $i$ (przy $h=0$ używamy $\lambda^0=1$).
+Dla ustalonej pary $i,j$ niech
+$A_t=\ind{\{S_t=i,S_{t+1}=j\}}$.
+Z rozkładu stacjonarnego $\E A_t=\pi_iP_{ij}$, a dla $h\ge1$
+z własności Markowa
+\[
+ \E[A_t A_{t+h}]=\pi_iP_{ij}(P^{h-1})_{ji}P_{ij}.
+\]
+Różnica od iloczynu średnich jest co do modułu ograniczona
+przez $\pi_i P_{ij}^2 |\lambda|^{h-1}\le |\lambda|^{h-1}$.
+Zatem dla stacjonarnego procesu wskaźnikowego $(A_t)$
+autokowariancja jest bezwzględnie sumowalna.
+Twierdzenie~\ref{thm:mean-time-variance} zapewnia
+$\Var(N_{ij}/(n-1))=O(1/n)$. Wartość oczekiwana jest
+dokładnie $\pi_iP_{ij}$, więc zachodzi zbieżność w $L^2$.
+Ponieważ oba $\pi_i>0$, mianowniki
+$(N_{i0}+N_{i1})/(n-1)$ dążą do $\pi_i$, więc z ciągłości
+ilorazu w punktach o dodatnim mianowniku
+$\widehat a\xrightarrow{P}P_{01}=a$ i
+$\widehat b\xrightarrow{P}P_{10}=b$.
+Prawdopodobieństwo zerowego mianownika (a także zerowego
+licznika dowolnego z czterech przejść) dąży do zera, bo
+granice wszystkich znormalizowanych liczników są dodatnie.
+\end{proof}
+
 \section{Dobór narzędzia i błędy praktyczne}
 \begin{center}\small
 \begin{tabular}{>{\raggedright\arraybackslash}p{.25\textwidth}>{\raggedright\arraybackslash}p{.32\textwidth}>{\raggedright\arraybackslash}p{.30\textwidth}}
@@ -537,7 +1073,7 @@ Prognoza w czasie & Rolling origin, odłożona końcówka szeregu & Wyłącznie 
 \end{tabular}
 \end{center}
 
-\begin{zadanie}[Dlaczego okna mogą być skorelowane mimo procesu Poissona?]
+\begin{przyklad}[Dlaczego okna mogą być skorelowane mimo procesu Poissona?]
 Niech $(N_t)_{t\ge0}$ będzie jednorodnym procesem
 Poissona o intensywności $\lambda>0$. Definiujemy
 $A=N_2-N_0$ i $B=N_3-N_1$. Czy $A$ i $B$ są niezależne?
@@ -550,9 +1086,27 @@ Stąd $\Cov(A,B)=\lambda>0$.
 Model niezależnych \emph{nachodzących na siebie} okien
 zliczeń byłby błędny, chociaż bazowy proces ma
 niezależne przyrosty na rozłącznych przedziałach.
-\end{zadanie}
 
-\begin{zadanie}[Dobór błędu standardowego]
+Oznaczmy kolejno niezależne przyrosty jednostkowe
+przez $U,V,D$. Każdy ma rozkład $\Pois(\lambda)$,
+średnią i wariancję równą $\lambda$.
+Ponieważ $A=U+V$, $B=V+D$, dwuliniowość kowariancji daje
+\[
+ \Cov(A,B)=\Cov(U,V)+\Cov(U,D)+\Var(V)+\Cov(V,D)
+ =0+0+\lambda+0=\lambda.
+\]
+Wariancje $A$ i $B$ są równe $2\lambda$,
+więc korelacja wynosi $\lambda/(2\lambda)=1/2$.
+Wszystkie drugie momenty istnieją, a niezależność
+implikowałaby zerową kowariancję, co przeczy
+obliczonej wartości.
+Można to sprawdzić także bez kowariancji:
+$\Prob(A=B=0)=\Prob(U=V=D=0)=e^{-3\lambda}$,
+podczas gdy $\Prob(A=0)\Prob(B=0)=e^{-4\lambda}$.
+Ponieważ $\lambda>0$, wartości te są różne.
+\end{przyklad}
+
+\begin{przyklad}[Dobór błędu standardowego]
 Dla $n=200$ kolejnych obserwacji stabilnego procesu
 oszacowano autokorelację jako w przybliżeniu
 $\rho(h)=0{,}6^{|h|}$. Analityk obliczył błąd
@@ -566,7 +1120,30 @@ asymptotyczne są odpowiednie. W analizie danych należy
 oszacować parametr, wariancję długookresową i ocenić
 niepewność tych oszacowań; nie wolno stosować
 tego mnożnika bez sprawdzenia struktury zależności.
-\end{zadanie}
+
+Przy modelowej autokorelacji i $\gamma(0)>0$
+z poprzedniego przykładu mamy
+$R_n=n\Var(\overline X_n)/\gamma(0)$.
+Dla $n=200$ i $\phi=0{,}6$ dokładny wzór daje
+\[
+ R_{200}=4-\frac{2\cdot0{,}6(1-0{,}6^{200})}
+                    {200\cdot0{,}4^2}
+ =4-0{,}0375(1-0{,}6^{200}).
+\]
+Zatem $R_{200}\approx3{,}9625$,
+a mnożnik błędu standardowego $\sqrt{R_{200}}
+\approx1{,}991$. Gdy $s^2$ służy jako oszacowanie
+marginalnej wariancji $\gamma(0)$, otrzymujemy
+modelowy błąd standardowy
+$s\sqrt{R_{200}/200}\approx1{,}991s/\sqrt{200}$.
+Jest to oszacowanie przez podstawienie parametrów,
+nie dokładny znany błąd standardowy danych.
+Efektywna liczebność wynosi w modelu około
+$200/3{,}9625\approx50{,}5$, a w przybliżeniu
+asymptotycznym $200/4=50$. Sam rachunek wariancji
+nie zapewnia normalności ani pokrycia przedziału
+ufności; do tego potrzebne są dodatkowe założenia.
+\end{przyklad}
 
 
 % ================================================================

@@ -1,0 +1,362 @@
+% PRMO-42
+\chapter{Optymalizacja odporna i ograniczenia probabilistyczne}
+\label{prmo:ch:robust-and-chance}
+\chaptermark{Optymalizacja odporna i probabilistyczna}
+\providecommand{\atlasref}[2]{#2}
+
+Optymalizacja odporna wykorzystuje zbiór możliwych
+realizacji niepewności bez konieczności zadawania ich
+rozkładu prawdopodobieństwa. Ograniczenia probabilistyczne
+dopuszczają natomiast naruszenie ograniczenia
+z kontrolowanym prawdopodobieństwem.
+Rozróżniamy oba podejścia oraz przypadek niepewności
+samego rozkładu.
+
+\section{Sformułowania odporne i funkcje wspierające}
+
+Niech \(X\subseteq\mathbb R^n\) będzie zbiorem decyzji,
+\(U\subseteq\mathbb R^r\) niepustym zbiorem niepewności,
+a \(g\colon X\times U\to\mathbb R\) funkcją ograniczenia.
+Warunek odporny ma postać
+\[
+ g(x,u)\leq0\quad\text{dla każdego }u\in U,
+\]
+czyli \(\sup_{u\in U}g(x,u)\leq0\).
+Koszt najgorszego przypadku dla funkcji celu
+\(f\colon X\times U\to\mathbb R\) wynosi
+\(F(x)=\sup_{u\in U}f(x,u)\).
+Jeżeli każde \(x\mapsto f(x,u)\) jest wypukłe na
+wypukłym \(X\), to \(F\) jest wypukła w sensie
+rozszerzonym, gdyż supremum funkcji wypukłych
+zachowuje nierówność wypukłości. To samo dotyczy
+funkcji ograniczenia. Nie wynika stąd jednak,
+że supremum ma małą reprezentację obliczeniową.
+
+Dla zbioru niepewności \(U\) definiujemy funkcję wspierającą
+\(\sigma_U\colon\mathbb R^r\to\mathbb R\cup\{+\infty\}\)
+przez
+\[
+ \sigma_U(z)=\sup_{u\in U}z^Tu.
+\]
+Właściwości funkcji wspierających poznaliśmy w geometrii
+wypukłej; tutaj używamy ich jako narzędzia
+konstruowania odpowiedników odpornych.
+
+\begin{stwierdzenie}[Odporność ograniczenia afinicznego]
+\label{prmo:prop:robust-support}
+Dla \(a_0\in\mathbb R^n\), \(P\in\mathbb R^{n\times r}\),
+\(b\in\mathbb R\) warunek
+\[
+ (a_0+Pu)^Tx\leq b\quad(u\in U)
+\]
+jest równoważny
+\[
+ a_0^Tx+\sigma_U(P^Tx)\leq b.
+\]
+\end{stwierdzenie}
+\begin{proof}
+Dla ustalonego \(x\) supremum lewej strony
+pierwotnej nierówności względem \(u\) jest sumą
+\(a_0^Tx\) i \(\sup_{u\in U}u^TP^Tx\), czyli
+\(a_0^Tx+\sigma_U(P^Tx)\). Porównanie z \(b\)
+dowodzi równoważności, także gdy supremum jest
+nieskończone.
+\end{proof}
+
+Dla elipsoidalnej niepewności
+\(U=\{u:\|u\|_2\leq1\}\) odpowiednik stożkowy
+\(a_0^Tx+\|P^Tx\|_2\leq b\) został udowodniony
+w stwierdzeniu \ref{prmo:prop:ellipsoid-robust-soc}.
+Nie powtarzamy tego dowodu.
+
+\section{Niepewność pudełkowa i wielościenna}
+
+\begin{twierdzenie}[Pudełkowy zbiór niepewności]
+\label{prmo:thm:robust-box}
+Niech \(U=\prod_{i=1}^r[-\rho_i,\rho_i]\),
+\(\rho_i\geq0\). Ograniczenie ze stwierdzenia
+\ref{prmo:prop:robust-support} jest równoważne
+\[
+ a_0^Tx+\sum_{i=1}^r\rho_i|(P^Tx)_i|\leq b.
+\]
+Można je modelować liniowo, wprowadzając
+zmienne \(z_i\) i nierówności
+\[
+ z_i\geq(P^Tx)_i,\qquad z_i\geq-(P^Tx)_i,\qquad
+ a_0^Tx+\sum_i\rho_i z_i\leq b.
+\]
+\end{twierdzenie}
+\begin{proof}
+Dla \(w=P^Tx\) każda składowa spełnia
+\(u_iw_i\leq\rho_i|w_i|\); jednoczesne osiągnięcie
+górnych granic zapewnia wybór \(u_i=\rho_i\)
+dla \(w_i\geq0\) i \(u_i=-\rho_i\) dla \(w_i<0\).
+Stąd wzór na funkcję wspierającą.
+Jeżeli nierówność z wartościami bezwzględnymi
+jest spełniona, wybór \(z_i=|w_i|\) daje
+układ liniowy. Odwrotnie z dwóch pierwszych
+nierówności wynika \(z_i\geq|w_i|\), a
+\(\rho_i\geq0\) daje żądane ograniczenie.
+\end{proof}
+
+\begin{twierdzenie}[Wielościenny zbiór niepewności]
+\label{prmo:thm:robust-polyhedral}
+Niech \(U=\{u\in\mathbb R^r:Du\leq d\}\) będzie
+niepustym ograniczonym wielościanem,
+\(D\in\mathbb R^{k\times r}\), \(d\in\mathbb R^k\).
+Ograniczenie ze stwierdzenia \ref{prmo:prop:robust-support}
+jest równoważne istnieniu \(\lambda\in\mathbb R^k\)
+takiego, że
+\[
+ \lambda\geq0,\qquad D^T\lambda=P^Tx,
+ \qquad a_0^Tx+d^T\lambda\leq b.
+\]
+\end{twierdzenie}
+\begin{proof}
+Dla ustalonego \(x\) funkcja wspierająca jest
+wartością problemu
+\(\max\{(P^Tx)^Tu:Du\leq d\}\).
+Dualność LP dla swobodnych zmiennych \(u\)
+daje problem
+\(\min\{d^T\lambda:D^T\lambda=P^Tx,\lambda\geq0\}\).
+Z niepustości i ograniczoności \(U\) oraz twierdzenia
+\ref{prmo:thm:lp-strong-duality} wynika osiągnięcie
+obu optimów i równość wartości.
+Jeżeli warunek odporny zachodzi, wybieramy
+optymalną \(\lambda\), która spełnia podany układ.
+Odwrotnie, dla każdej \(\lambda\geq0\)
+z \(D^T\lambda=P^Tx\) oraz każdego \(u\in U\)
+mamy \((P^Tx)^Tu=\lambda^TDu\leq\lambda^Td\).
+Ostatnia nierówność zapewnia więc odporność.
+\end{proof}
+
+\begin{przyklad}[Nominalna i odporna pojemność]
+\label{prmo:ex:robust-capacity}
+Maksymalizujmy \(x\geq0\) przy
+\((2+u)x\leq10\) dla każdego \(u\in[-1,1]\).
+Odpowiednik odporny to \(2x+|x|\leq10\), zatem
+\(x\leq10/3\). Model nominalny \(u=0\) dopuszcza
+\(x=5\), ale ten punkt narusza ograniczenie przy \(u=1\).
+Zmniejszenie wartości optimum jest ceną zachowania
+dopuszczalności w całym zadanym zbiorze niepewności.
+\end{przyklad}
+
+\begin{center}
+\begin{minipage}{0.94\linewidth}
+\centering
+\begin{tikzpicture}[x=1.03cm,y=.75cm]
+ \draw[->] (-.05,0)--(6,0) node[right] {$x$};
+ \draw[blue,thick] (0,-.55)--(10/3,-.55);
+ \fill[blue] (10/3,-.55) circle(1.7pt)
+ node[below] {$10/3$};
+ \node[blue] at (1.55,-.9) {odporny};
+ \draw[orange,thick] (0,.55)--(5,.55);
+ \fill[orange] (5,.55) circle(1.7pt) node[above] {$5$};
+ \node[orange] at (2.1,1) {nominalny};
+ \draw[dashed] (10/3,-.55)--(10/3,0);
+ \draw[dashed] (5,0)--(5,.55);
+\end{tikzpicture}
+
+Dopuszczalne przedziały decyzji w obu modelach.
+\end{minipage}
+\end{center}
+
+\section{Zadania min--max i wymiana kolejności}
+
+Dla niepustych zbiorów \(X,U\) i funkcji
+\(f\colon X\times U\to\mathbb R\) wartości
+\[
+ p=\inf_{x\in X}\sup_{u\in U}f(x,u),\qquad
+ d=\sup_{u\in U}\inf_{x\in X}f(x,u)
+\]
+spełniają \(d\leq p\).
+Istotnie, dla ustalonych \(x,u\) zachodzi
+\(\inf_{z\in X}f(z,u)\leq f(x,u)\leq
+\sup_{v\in U}f(x,v)\), zatem biorąc najpierw
+supremum względem \(u\), a potem infimum względem \(x\),
+otrzymujemy nierówność.
+Zamiana kolejności może więc zmieniać wartość problemu.
+
+Jeżeli \(X,U\) są niepustymi zwartymi zbiorami wypukłymi
+w przestrzeniach euklidesowych, \(f\) jest ciągła,
+wypukła względem \(x\) i wklęsła względem \(u\),
+to na mocy
+\atlasref{AWY-19::awy:thm:sion-minimax}{AWY-19: twierdzenia minimaksowego Siona}
+zachodzi równość \(d=p\).
+W modelach odpornych samo zadanie \(\inf_x\sup_u\)
+ma sens bez spełnienia warunków wymiany.
+Konstrukcje odpornego sterowania i przyrostowe
+kryteria stabilności są przedmiotem
+\atlasref{TS-24::ch:ts24-robustness}{TS-24: odporności i małego wzmocnienia};
+nie utożsamiamy ich z powyższym statycznym modelem.
+
+\section{Ograniczenia probabilistyczne}
+
+Niech \((\Omega,\mathcal F,\mathbb P)\) będzie przestrzenią
+probabilistyczną, a \(a\colon\Omega\to\mathbb R^n\)
+wektorem losowym. Dla ustalonego \(x\in\mathbb R^n\)
+i \(0<\varepsilon<1\) rozważmy warunek
+\[
+ \mathbb P(a^Tx\leq b)\geq1-\varepsilon .
+\]
+Dopuszcza on naruszenia o prawdopodobieństwie
+co najwyżej \(\varepsilon\). Nie jest równoważny
+warunkowi odpornemu dla wszystkich realizacji.
+
+\begin{twierdzenie}[Ograniczenie liniowe z rozkładem normalnym]
+\label{prmo:thm:gaussian-chance}
+Niech \(a\) ma wielowymiarowy rozkład normalny
+o średniej \(\mu\in\mathbb R^n\) i macierzy kowariancji
+\(\Sigma\succeq0\); dopuszczamy rozkład zdegenerowany.
+Niech \(\Phi\) oznacza dystrybuantę standardowego
+rozkładu normalnego i
+\(z_{1-\varepsilon}=\Phi^{-1}(1-\varepsilon)\).
+Warunek probabilistyczny jest równoważny
+\[
+ \mu^Tx+z_{1-\varepsilon}\sqrt{x^T\Sigma x}\leq b.
+\]
+Dla \(0<\varepsilon\leq1/2\) otrzymujemy ograniczenie
+wypukłe, reprezentowalne za pomocą stożka drugiego rzędu.
+\end{twierdzenie}
+\begin{proof}
+Z własności wielowymiarowego rozkładu normalnego
+skalar \(a^Tx\) ma rozkład normalny o średniej
+\(\mu^Tx\) i wariancji \(x^T\Sigma x\).
+Jeśli wariancja jest dodatnia, standardyzacja daje
+\[
+ \mathbb P(a^Tx\leq b)
+ =\Phi\left(\frac{b-\mu^Tx}{\sqrt{x^T\Sigma x}}\right).
+\]
+Standardowy rozkład normalny ma ściśle rosnącą
+ciągłą dystrybuantę (zob.
+\atlasref{P1-06::eq:normal}{P1-06: gęstość rozkładu normalnego}),
+więc warunek jest równoważny żądanej nierówności.
+Przy wariancji zero zmienna jest prawie na pewno
+równa średniej, więc warunek probabilistyczny jest
+równoważny \(\mu^Tx\leq b\), czyli temu samemu wzorowi.
+Dla \(\varepsilon\leq1/2\) zachodzi
+\(z_{1-\varepsilon}\geq0\); ponieważ
+\(\Sigma=C^TC\) dla odpowiedniej macierzy \(C\),
+składnik pierwiastkowy jest normą \(\|Cx\|_2\).
+Dla dodatniego kwantyla mamy równoważnie
+\((b-\mu^Tx,z_{1-\varepsilon}Cx)\in\mathcal Q_{n+1}\)
+przy kwadratowej macierzy \(C\); dla kwantyla zero
+pozostaje nierówność liniowa.
+\end{proof}
+
+\begin{stwierdzenie}[Skończone scenariusze i ograniczenie masy naruszeń]
+\label{prmo:prop:chance-finite}
+Niech \(a\) przyjmuje wartości \(a_\sigma\) ze scenariuszy
+\(\sigma\in S\), o prawdopodobieństwach \(p_\sigma>0\)
+sumujących się do 1. Niech \(x\in X\), a dla
+każdego scenariusza \(M_\sigma\geq0\) będzie
+poprawnym ograniczeniem górnym \(a_\sigma^Tx-b\)
+dla \(x\in X\).
+Wtedy warunek probabilistyczny jest równoważny istnieniu
+\(z_\sigma\in\{0,1\}\) takich, że
+\[
+ a_\sigma^Tx\leq b+M_\sigma z_\sigma
+                         \quad(\sigma\in S),\qquad
+ \sum_{\sigma\in S}p_\sigma z_\sigma\leq\varepsilon.
+\]
+\end{stwierdzenie}
+\begin{proof}
+Dla decyzji spełniającej warunek probabilistyczny
+przyjmujemy \(z_\sigma=1\) dokładnie wtedy, gdy
+\(a_\sigma^Tx>b\). W pozostałych scenariuszach
+ograniczenie nie jest naruszone, a w naruszonych
+nierówność zachodzi z definicji \(M_\sigma\).
+Ważona suma indykatorów jest dokładnie prawdopodobieństwem
+naruszenia, więc nie przekracza \(\varepsilon\).
+
+Odwrotnie, przy dopuszczalnych \(z_\sigma\) każdy
+scenariusz naruszony ma \(z_\sigma=1\), zatem
+prawdopodobieństwo naruszenia nie przekracza
+\(\sum_\sigma p_\sigma z_\sigma\leq\varepsilon\).
+\end{proof}
+
+Wartości \(M_\sigma\) muszą być wyznaczane zgodnie
+z zasadami rozdziału \ref{prmo:ch:mixed-integer}.
+Bez poprawnych skończonych granic ta reprezentacja
+nie jest uzasadniona.
+
+\section{Nieznany rozkład i ograniczenia momentowe}
+
+Jeśli znamy jedynie pewne własności rozkładu,
+możemy rozpatrzyć rodzinę rozkładów \(\mathcal P\)
+i wymagać
+\[
+ \inf_{\mathbb Q\in\mathcal P}
+            \mathbb Q(a^Tx\leq b)\geq1-\varepsilon.
+\]
+Jest to ograniczenie probabilistyczne odporne względem
+rozkładu. Analogicznie w funkcji celu można
+minimalizować \(\sup_{\mathbb Q\in\mathcal P}
+\mathbb E_{\mathbb Q}[f(x,a)]\),
+przy odpowiednich warunkach mierzalności i całkowalności.
+Nie przyjmujemy, że rodzina rozkładów jest dana
+z góry przez jeden prawdziwy model probabilistyczny.
+
+\begin{lemat}[Jednostronna nierówność wariancyjna]
+\label{prmo:lem:cantelli-bound}
+Niech \(Z\) będzie rzeczywistą zmienną losową o średniej
+\(m\) i skończonej wariancji \(v\geq0\). Dla \(t>0\)
+zachodzi
+\[
+ \mathbb P(Z-m\geq t)\leq\frac{v}{v+t^2}.
+\]
+\end{lemat}
+\begin{proof}
+Dla dowolnego \(s\geq0\), na zdarzeniu \(Z-m\geq t\)
+mamy \((Z-m+s)^2\geq(t+s)^2\).
+Nierówność Markowa dla nieujemnej zmiennej
+\((Z-m+s)^2\) daje
+\[
+ \mathbb P(Z-m\geq t)
+ \leq\frac{\mathbb E[(Z-m+s)^2]}{(t+s)^2}
+ =\frac{v+s^2}{(t+s)^2}.
+\]
+Wybierając \(s=v/t\), dostajemy żądaną granicę,
+także dla \(v=0\).
+\end{proof}
+
+\begin{stwierdzenie}[Wystarczający momentowy warunek odporny]
+\label{prmo:prop:moment-chance}
+Niech \(\mathcal P\) będzie niepustą rodziną wszystkich
+lub wybranych rozkładów wektora \(a\) o wspólnej średniej
+\(\mu\) i wspólnej macierzy kowariancji \(\Sigma\succeq0\).
+Dla \(0<\varepsilon<1\) warunek
+\[
+ \mu^Tx+\sqrt{\frac{1-\varepsilon}{\varepsilon}},
+               \sqrt{x^T\Sigma x}\leq b
+\]
+jest wystarczający do spełnienia ograniczenia
+probabilistycznego dla każdego \(\mathbb Q\in\mathcal P\).
+\end{stwierdzenie}
+\begin{proof}
+Dla każdego \(\mathbb Q\in\mathcal P\) zmienna
+\(Z=a^Tx\) ma średnią \(m=\mu^Tx\)
+i wariancję \(v=x^T\Sigma x\).
+Jeżeli \(v=0\), to niemal na pewno \(Z=m\),
+a warunek wymusza \(m\leq b\).
+Jeżeli \(v>0\), mamy
+\(t=b-m\geq\sqrt{(1-\varepsilon)v/\varepsilon}>0\).
+Z lematu \ref{prmo:lem:cantelli-bound}
+\[
+ \mathbb Q(Z>b)
+ \leq\mathbb Q(Z-m\geq t)
+ \leq\frac{v}{v+t^2}\leq\varepsilon.
+\]
+Nie wykorzystaliśmy innych cech rozkładu, więc
+wynik obowiązuje jednocześnie dla całej rodziny.
+\end{proof}
+
+Warunek jest stożkowy i na ogół bardziej zachowawczy
+niż równoważny warunek dla dokładnie określonego
+rozkładu normalnego. Nie twierdzimy, że jest konieczny
+dla dowolnej wybranej rodziny \(\mathcal P\).
+Wybór zbioru niepewności lub rodziny rozkładów powinien
+wynikać z wiarygodnych informacji o modelowanym
+zjawisku. Większy zbiór niepewności może poprawić
+ochronę przed przyjętymi scenariuszami,
+ale również nadmiernie ograniczyć rozwiązania.

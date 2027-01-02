@@ -1,0 +1,14 @@
+# AT — konsolidacja, etap 5: triangulacja, indeks lokalny i konstrukcja Thoma
+
+Stan wejścia 0a0adef46a292c6423ee4b0d7a52531fcc446ec4; commit TeX 9fd298525020094519927b319c3ae39f3a6e0bf7.
+
+## Wdrożenie i odczyt
+- C03: końcowy odczyt nazwanych zastosowań liczby Lebesgue'a i lematu o sklejaniu w AT-04/05/06/07/09/10/13/16/20; dokładny właściciel GT-03::thm:topog-sklejanie-domkniete potwierdzony razem z dowodem dla skończonego pokrycia domkniętego. Sklejanie po pokryciu otwartym i słaba topologia CW są odrębnymi mechanizmami. Wdrożenie kolejki C03 zakończone, globalny resolver nadal otwarty.
+- C04: AT-09 wydziela przyjęte twierdzenie o triangulacji jako fakt fact:at-smooth-triangulation, z zachowaniem źródła zewnętrznego w dalszej lekturze. AT-11 i AT-23 mają dokładne odsyłacze. AT-11 otrzymał def:at-vector-zero-index, AT-22 odsyła do tej definicji oraz własnego późniejszego dowodu addytywności stopnia brzegowego (thm:PH-stopien-brzegowy-21); dowód tego twierdzenia nie używa perturbacji z wcześniejszego argumentu, tylko dokładności pary i klasy fundamentalnej z AT-11. Dla n=1 dodano bezpośrednią teleskopową sumę różnic znaków podzieloną przez 2. C04 nadal częściowe: doprecyzowanie normalizacji c_1 (wspólne z C13). DG-17 zawiera formułę Cherna–Weila jako jawnie przyjęty wynik zewnętrzny; nie należy przypisywać mu pełnego dowodu.
+- C05: dokładna etykieta cor:at-euler-obstruction-cw przy dowodzie AT-13; AT-15 odsyła do części topologicznej, która nie wymaga orientacji ani r>=2. Odczytano konstrukcję AT-11 (thm:euler-thom-16), rozszerzenie AT-12 (thm:thom-v5), argument AT-13 i krok AT-15. Konstrukcja klasy Thoma nie wymaga twierdzenia o iloczynie klas dualnych podrozmaitości ani klas Stiefela–Whitneya; obliczenie e_2 linii używa wyłącznie w_1 z monodromii orientacji, a e_2=w_r wynika dopiero z rozszczepienia. AT-15 używa dokładności Hom nad F_2 i zgodności restrykcji. Nie wykryto cyklu w tym łańcuchu. Wdrożenie kolejki C05 zakończone, bez ponownego pełnego DG-01.
+- C06: odczyt KAT-33 i KAT-35 potwierdził obecność lematu o degeneracjach, sprzężenia realizacji i Sing oraz własności kompleksu Kana; nie potwierdził kompletnych dowodów czterech wejść AT-14. Pozostają jawnie przyjęte; nie utożsamiamy wyników dla zbiorów symplicjalnych z normalizacją modułów ani z twierdzeniem o ewaluacji. Dalsza kontrola właścicieli pozostaje otwarta.
+
+## Kontrola techniczna
+GitHub compare: 6 plików, 17 dodanych i 15 usuniętych wierszy. Zachowano wszystkie 166 wcześniejszych etykiet; trzy nowe. Nie zmieniano rejestrów E3/DG-01. Nie potwierdzono kompilacji, PDF, pełnego resolvera ani globalnej unikalności etykiet.
+
+Stan wdrożenia: C01/C02/C03/C05/C07/C08/C14 — 7/15; C04/C06 częściowe; C09–13/C15 otwarte. C04 normalizacja c_1 razem z C13; C06 dalsza kontrola właścicieli. Następnie C09–C13; nie dokonywano scalenia z gałęzią roboczą.

@@ -1,0 +1,3 @@
+# ANI2-43 — ponowny audyt dowodowy i językowy
+
+Blob 9a060094a81348535e56aebc3bd2405508390649; 10 dowodów, 4 przykłady. Sprawdzono mocną zbieżność rozwinięć Cauchy'ego, całkowanie przedłużeń analitycznych, pojedyncze ułamki, kontrprzykład braku regularności, formułę residuów, zasadę argumentu i formalne kombinacje okręgów. Udowodniono oszacowania pochodnych dla oddzielenia przez redukcję (bez ścisłej nierówności wartościowań) oraz bez dodatkowej hipotezy analityczność pozostałych składników w otoczeniu każdego wewnętrznego bieguna. 20747 dokładnych kontroli PASS; kanon i kopia identyczne; sześć stron diagnostycznych sprawdzonych wizualnie bez przepełnień i brakujących znaków.

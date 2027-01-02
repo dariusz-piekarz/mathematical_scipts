@@ -1,0 +1,876 @@
+% PRMO-13
+\chapter[QCQP i programowanie stożkowe drugiego rzędu]{Programowanie kwadratowe z ograniczeniami kwadratowymi i SOCP}
+\label{prmo:ch:qcqp-socp}
+\providecommand{\atlasref}[2]{#2}
+
+Ograniczenia kwadratowe
+mogą opisywać
+elipsoidy, ograniczenia
+energetyczne i normy.
+Jeżeli są wypukłe,
+często można
+przedstawić je
+za pomocą
+stożków drugiego
+rzędu.
+Taka reprezentacja
+pozwala traktować
+wspólnie
+programy kwadratowe
+i normowe w ramach
+dualności stożkowej
+z PRMO-11.
+Przedstawimy
+dokładne przekształcenia
+oraz ich ograniczenia.
+
+\section{Stożek drugiego rzędu i stożek obrócony}
+
+\begin{definicja}[Stożek drugiego rzędu]
+\label{prmo:def:lorentz-cone}
+Dla całkowitego
+\(r\geq1\)
+definiujemy
+\[
+ \mathcal Q_{r+1}=
+ \{(t,z)\in\mathbb R\times\mathbb R^r:
+                                        \|z\|_2\leq t\}.
+\]
+Nazywamy go
+stożkiem drugiego rzędu
+lub stożkiem Lorentza.
+\end{definicja}
+
+Jest to stożek
+domknięty i wypukły,
+ponieważ norma
+euklidesowa jest
+ciągła, dodatnio
+jednorodna i
+wypukła.
+Jego samodualność
+wykazano już w
+\atlasref{GWY-03::gwy:ex:lorentz-dual}{GWY-03: przykładzie stożka Lorentza}.
+W szczególności
+\[
+ \mathcal Q_{r+1}^*=\mathcal Q_{r+1}
+\]
+w standardowym
+iloczynie skalarnym
+przestrzeni
+\(\mathbb R^{r+1}\).
+
+\begin{definicja}[Obrócony stożek drugiego rzędu]
+\label{prmo:def:rotated-lorentz-cone}
+Dla \(r\geq1\)
+definiujemy
+\[
+ \mathcal Q^{\mathrm r}_{r+2}=
+ \{(u,v,z)\in\mathbb R^2\times\mathbb R^r:
+              u\geq0,\ v\geq0,\ 2uv\geq\|z\|_2^2\}.
+\]
+\end{definicja}
+
+\begin{stwierdzenie}[Ortogonalne utożsamienie obu stożków]
+\label{prmo:prop:rotated-cone-isometry}
+Odwzorowanie
+\[
+ T(u,v,z)=
+ \left(\frac{u+v}{\sqrt2},
+       \frac{u-v}{\sqrt2},z\right)
+\]
+jest ortogonalnym
+izomorfizmem
+\(\mathbb R^{r+2}\)
+i odwzorowuje
+\(\mathcal Q^{\mathrm r}_{r+2}\)
+na \(\mathcal Q_{r+2}\).
+W szczególności
+obrócony stożek
+jest domknięty,
+wypukły i samodualny.
+\end{stwierdzenie}
+\begin{proof}
+Na pierwszych
+dwóch współrzędnych
+macierz \(T\)
+to
+\(2^{-1/2}
+\begin{pmatrix}1&1\\1&-1\end{pmatrix}\),
+która jest ortogonalna.
+Pozostałe współrzędne
+nie ulegają zmianie.
+Jeżeli
+\((u,v,z)\in\mathcal Q^{\mathrm r}_{r+2}\),
+to \(u+v\geq0\)
+oraz
+\[
+ \frac{(u+v)^2}{2}
+    -\frac{(u-v)^2}{2}=2uv\geq\|z\|_2^2,
+\]
+skąd
+\[
+ \frac{u+v}{\sqrt2}\geq
+ \sqrt{\frac{(u-v)^2}{2}+\|z\|_2^2}.
+\]
+Zatem
+\(T(u,v,z)\in\mathcal Q_{r+2}\).
+
+Odwrotnie, ta
+nierówność
+implikuje
+\(u+v\geq|u-v|\),
+a więc \(u,v\geq0\).
+Podnosząc do kwadratu,
+otrzymujemy
+\(2uv\geq\|z\|_2^2\).
+Dowodzi to
+równości obrazów.
+Domkniętość
+i wypukłość
+zachowują się
+pod odwracalnym
+odwzorowaniem liniowym.
+Ponadto dla
+ortogonalnego \(T\)
+i dowolnego stożka
+\(K\)
+zachodzi
+\((TK)^*=TK^*\):
+wynika to z
+\(\langle Ty,Tx\rangle=\langle y,x\rangle\).
+Samodualność
+wynika stąd z
+samodualności
+stożka Lorentza.
+\end{proof}
+
+\begin{center}
+\begin{minipage}{0.94\linewidth}
+\centering
+\begin{tikzpicture}[x=1.1cm,y=1.1cm,>=stealth]
+\fill[blue!12] (0,0)--(-1.6,1.6)--(1.6,1.6)--cycle;
+\draw[blue!70!black,thick] (-1.6,1.6)--(0,0)--(1.6,1.6);
+\draw[gray!85!black,->] (-1.8,0)--(1.8,0) node[right] {\(z\)};
+\draw[gray!85!black,->] (0,-.1)--(0,1.85) node[above] {\(t\)};
+\node[blue!70!black] at (0,1.15) {\(t\geq|z|\)};
+\begin{scope}[shift={(4.7,0)}]
+\fill[teal!12] (.25,2)--(2,2)--(2,.25)
+     plot[domain=2:.25,samples=60,variable=\u] ({\u},{.5/\u})--cycle;
+\draw[teal!70!black,thick,domain=.25:2,samples=60,variable=\u]
+     plot ({\u},{.5/\u});
+\draw[gray!85!black,->] (-.15,0)--(2.35,0) node[right] {\(u\)};
+\draw[gray!85!black,->] (0,-.15)--(0,2.25) node[above] {\(v\)};
+\node[teal!70!black] at (1.3,1.62) {\(2uv\geq1\)};
+\end{scope}
+\end{tikzpicture}
+
+\small Po lewej stożek Lorentza w wymiarze dwa,
+po prawej przekrój obróconego stożka dla \(z=1\).
+Obszar powyżej hiperboli w dodatnim ortancie
+jest wypukły.
+\end{minipage}
+\end{center}
+
+Nie zastępujemy
+warunku
+\(2uv\geq\|z\|_2^2\)
+samą nierównością
+iloczynu bez
+warunków
+\(u,v\geq0\).
+Na przykład
+\(u=v=-1\),
+\(z=0\)
+spełnia nierówność
+iloczynu, ale
+nie należy do
+obróconego stożka.
+
+\section{Wypukłe QCQP jako program SOCP}
+
+Załóżmy, że
+funkcje kwadratowe
+\[
+ q_i(x)=\tfrac12x^{\mathsf T}Q_ix
+                      +c_i^{\mathsf T}x+\gamma_i
+ \qquad(0\leq i\leq m)
+\]
+mają symetryczne
+macierze
+\(Q_i\in\mathbb R^{n\times n}\),
+wektory
+\(c_i\in\mathbb R^n\)
+i stałe
+\(\gamma_i\in\mathbb R\).
+Rozważmy problem
+\[
+ \min\{q_0(x):
+      q_i(x)\leq0\ (1\leq i\leq m),\ Ax=b\},
+\]
+gdzie
+\(A\in\mathbb R^{k\times n}\)
+i \(b\in\mathbb R^k\).
+Jeżeli wszystkie
+\(Q_i\succeq0\),
+otrzymujemy
+wypukłe programowanie
+kwadratowe
+z ograniczeniami
+kwadratowymi.
+
+\begin{twierdzenie}[Reprezentacja wypukłej nierówności kwadratowej]
+\label{prmo:thm:quadratic-soc-representation}
+Niech
+\(Q\succeq0\)
+będzie symetryczną
+macierzą
+\(n\times n\).
+Wybierzmy
+macierz
+\(R\in\mathbb R^{n\times n}\)
+tak, aby
+\(Q=R^{\mathsf T}R\).
+Dla \(x\in\mathbb R^n\)
+i \(t\in\mathbb R\)
+nierówność
+\[
+ \tfrac12x^{\mathsf T}Qx+c^{\mathsf T}x+\gamma\leq t
+\]
+jest równoważna
+warunkowi
+\[
+ (t-c^{\mathsf T}x-\gamma,1,Rx)
+                               \in\mathcal Q^{\mathrm r}_{n+2}.
+\]
+\end{twierdzenie}
+\begin{proof}
+Istnienie
+macierzy \(R\)
+wynika z
+\atlasref{LA-14::thm:lin14-real-spectral}{LA-14: rzeczywistego twierdzenia spektralnego},
+ponieważ wartości
+własne \(Q\)
+są nieujemne
+i można wybrać
+ich nieujemne
+pierwiastki
+w diagonalizacji.
+Mamy
+\(x^{\mathsf T}Qx=\|Rx\|_2^2\).
+Nierówność jest więc
+równoważna
+\[
+ 2(t-c^{\mathsf T}x-\gamma)
+                           \geq\|Rx\|_2^2.
+\]
+Prawa strona jest
+nieujemna,
+więc lewa również.
+Z definicji
+obróconego stożka
+otrzymujemy
+podany warunek.
+\end{proof}
+
+\begin{wniosek}[Dokładna postać stożkowa wypukłego QCQP]
+\label{prmo:cor:convex-qcqp-socp}
+Jeżeli wszystkie
+\(Q_i\succeq0\),
+to wypukły QCQP
+jest dokładnie
+równoważny
+problemowi
+\[
+ \begin{aligned}
+ &\min_{x,t} &&t,\\
+ &\text{przy}&&
+ (t-c_0^{\mathsf T}x-\gamma_0,1,R_0x)
+                                      \in\mathcal Q^{\mathrm r}_{n+2},\\
+ &&&(-c_i^{\mathsf T}x-\gamma_i,1,R_ix)
+                                      \in\mathcal Q^{\mathrm r}_{n+2}
+                                         \quad(1\leq i\leq m),\\
+ &&& Ax=b,
+ \end{aligned}
+\]
+gdzie \(Q_i=R_i^{\mathsf T}R_i\).
+\end{wniosek}
+\begin{proof}
+Stosujemy
+Twierdzenie~\ref{prmo:thm:quadratic-soc-representation}
+dla wszystkich
+ograniczeń,
+podstawiając
+\(t=0\)
+dla \(1\leq i\leq m\).
+Dla celu
+wprowadzamy
+zmienną epigrafową
+\(t\);
+dla każdego
+dopuszczalnego
+\(x\) minimum
+względem \(t\)
+jest osiągane
+w \(t=q_0(x)\).
+Zatem z
+Twierdzenia~\ref{prmo:thm:reformulation-preserves}
+otrzymujemy
+dokładną równoważność
+wartości i rozwiązań.
+\end{proof}
+
+W razie potrzeby
+stożki obrócone
+zastępujemy
+stożkami Lorentza
+przez
+Stwierdzenie~\ref{prmo:prop:rotated-cone-isometry}.
+W szczególności
+wszystkie ograniczenia
+są afinicznymi
+przeciwobrazami
+stożków,
+a nie ponownie
+nierównościami
+kwadratowymi
+o nieustalonym
+znaku.
+
+\begin{przyklad}[Elipsoidalne ograniczenie zasobowe]
+\label{prmo:ex:soc-ellipsoid}
+Warunek
+\[
+ x_1^2+4x_2^2\leq9
+\]
+jest równoważny
+\[
+ (3,x_1,2x_2)\in\mathcal Q_3.
+\]
+Jeżeli minimalizujemy
+liniowy koszt
+\(-x_1-x_2\)
+na tym zbiorze,
+to z nierówności
+Cauchy'ego--Schwarza
+\[
+ x_1+x_2
+ =\langle (x_1,2x_2),(1,1/2)\rangle
+ \leq3\sqrt{1+1/4}=\frac{3\sqrt5}{2}.
+\]
+Równość jest
+osiągana dla
+\[
+ (x_1,x_2)=
+       \left(\frac6{\sqrt5},\frac{3}{2\sqrt5}\right).
+\]
+Jest to jedyny
+punkt optymalny,
+ponieważ równość
+w nierówności
+Cauchy'ego--Schwarza
+wymaga dodatniej
+współliniowości
+z \((1,1/2)\)
+i normy równej trzy.
+\end{przyklad}
+
+\section{Forma afiniczna SOCP i dualność}
+
+Przyjmijmy
+\(x\in\mathbb R^n\)
+swobodne,
+macierz
+\(A\in\mathbb R^{m\times n}\)
+i \(b\in\mathbb R^m\),
+koszt \(c\in\mathbb R^n\),
+a dla
+\(1\leq i\leq k\)
+macierze
+\(F_i\in\mathbb R^{r_i\times n}\),
+\(g_i\in\mathbb R^{r_i}\)
+i stożki
+\(K_i\subseteq\mathbb R^{r_i}\)
+typu Lorentza
+lub obróconego
+stożka drugiego rzędu.
+Rozważamy
+\[
+ \min\{c^{\mathsf T}x:Ax=b,\ F_i x+g_i\in K_i
+                                  \ (1\leq i\leq k)\}.
+\]
+Przez
+\(K=K_1\times\cdots\times K_k\)
+oznaczamy stożek iloczynowy.
+Jego stożek
+dualny jest
+równy
+\(K_1^*\times\cdots\times K_k^*\);
+sprawdzamy to
+przez testowanie
+wektorów o jednej
+niezerowej składowej
+w jednym z bloków.
+Dla wyboru
+stożków Lorentza
+i obróconych
+stożków
+mamy \(K_i^*=K_i\).
+
+\begin{stwierdzenie}[Problem dualny do afinicznej postaci SOCP]
+\label{prmo:prop:affine-socp-dual}
+Problem dualny
+ma postać
+\[
+ \begin{aligned}
+ &\max_{y,s_1,\ldots,s_k}
+ &&b^{\mathsf T}y-\sum_{i=1}^k g_i^{\mathsf T}s_i,\\
+ &\text{przy}&&
+ A^{\mathsf T}y+\sum_{i=1}^kF_i^{\mathsf T}s_i=c,
+ \qquad s_i\in K_i^*,
+ \end{aligned}
+\]
+gdzie
+\(y\in\mathbb R^m\)
+oraz \(s_i\in\mathbb R^{r_i}\).
+Dla dopuszczalnej
+pary luka wynosi
+\[
+ c^{\mathsf T}x-
+      \left(b^{\mathsf T}y-\sum_{i=1}^k g_i^{\mathsf T}s_i\right)
+             =\sum_{i=1}^k s_i^{\mathsf T}(F_ix+g_i)\geq0.
+\]
+Jeżeli luka
+jest równa zero,
+para jest
+optymalna.
+\end{stwierdzenie}
+\begin{proof}
+Wprowadzamy zmienne
+\(z_i=F_ix+g_i\in K_i\).
+Zapisujemy
+\(x\in\mathbb R^n\)
+jako zmienną
+w stożku
+całej przestrzeni.
+Przestrzeń produktu
+to
+\(\mathbb R^n\times\prod_i\mathbb R^{r_i}\),
+stożek prymalny
+\(\mathbb R^n\times K\).
+Równania
+zapisujemy jako
+\[
+ Ax=b,\qquad F_ix-z_i=-g_i.
+\]
+Odwzorowanie
+sprzężone dla
+mnożników
+\((y,s_1,\ldots,s_k)\)
+ma składowe
+\[
+ \left(
+ A^{\mathsf T}y+\sum_iF_i^{\mathsf T}s_i,
+                -s_1,\ldots,-s_k\right).
+\]
+Stożek dualny
+przestrzeni
+\(\mathbb R^n\)
+to \(\{0\}\),
+a stożkiem dualnym
+iloczynu jest
+iloczyn stożków dualnych.
+Stosując definicję
+dualnego programu
+stożkowego PRMO-11
+do kosztu
+\((c,0,\ldots,0)\),
+dostajemy dokładnie
+podane ograniczenia
+i funkcję celu.
+Luka to
+iloczyn pary
+wektorów w
+odpowiednich
+stożkach,
+czyli podana
+suma.
+\end{proof}
+
+Jeżeli istnieje
+punkt \(x\)
+z
+\(Ax=b\) i
+\(F_ix+g_i\in\operatorname{int}K_i\)
+dla wszystkich
+\(i\),
+a równości
+są niezależne,
+to możemy zastosować
+warunek Slatera
+z PRMO-11.
+Przy skończonej
+wartości
+otrzymujemy
+silną dualność
+i osiąganie
+supremum dualnego.
+Uzasadnienie
+suriektywności
+odwzorowania
+równościowego
+w powyższej
+reprezentacji
+jest proste:
+najpierw dobieramy
+\(x\) rozwiązujące
+pierwszy blok
+równań z dowolną
+prawą stroną
+(pełny rząd
+wierszowy \(A\)),
+a następnie
+wybieramy
+każde \(z_i\)
+tak, aby uzyskać
+dowolną prawą
+stronę dalszych
+bloków.
+Wnętrza stożków
+Lorentza są
+niepuste, więc
+wnętrze całego
+stożka produktu
+jest produktem
+wnętrz.
+
+\section{Reprezentacje normowe i ograniczenia odporne}
+
+Najprostszym
+warunkiem typu SOCP
+jest
+\[
+ \|Bx+d\|_2\leq a^{\mathsf T}x+\beta,
+\]
+gdzie
+\(B\in\mathbb R^{r\times n}\),
+\(d\in\mathbb R^r\),
+\(a\in\mathbb R^n\)
+i \(\beta\in\mathbb R\).
+Jest on dokładnie
+równoważny
+\[
+ (a^{\mathsf T}x+\beta,Bx+d)
+                      \in\mathcal Q_{r+1}.
+\]
+W szczególności
+prawa strona
+musi być
+nieujemna.
+Samo podniesienie
+do kwadratu
+bez tego warunku
+nie jest
+przekształceniem
+równoważnym.
+
+\begin{stwierdzenie}[Ograniczenie odporne na elipsoidalne zaburzenie]
+\label{prmo:prop:ellipsoid-robust-soc}
+Niech
+\(a_0\in\mathbb R^n\),
+\(P\in\mathbb R^{n\times r}\),
+\(b\in\mathbb R\)
+i \(r\geq1\).
+Warunek
+\[
+ (a_0+Pu)^{\mathsf T}x\leq b
+                   \qquad(\|u\|_2\leq1)
+\]
+jest równoważny
+nierówności
+\[
+ a_0^{\mathsf T}x+\|P^{\mathsf T}x\|_2\leq b,
+\]
+a ta z kolei
+warunkowi
+\[
+ (b-a_0^{\mathsf T}x,P^{\mathsf T}x)
+                         \in\mathcal Q_{r+1}.
+\]
+\end{stwierdzenie}
+\begin{proof}
+Dla ustalonego
+\(x\)
+mamy
+\[
+ \sup_{\|u\|_2\leq1}(a_0+Pu)^{\mathsf T}x
+       =a_0^{\mathsf T}x+
+                        \sup_{\|u\|_2\leq1}
+                                  u^{\mathsf T}P^{\mathsf T}x.
+\]
+Nierówność
+Cauchy'ego--Schwarza
+daje górną
+granicę
+\(\|P^{\mathsf T}x\|_2\).
+Jeżeli
+\(P^{\mathsf T}x\ne0\),
+równość
+otrzymujemy
+dla
+\[
+ u=\frac{P^{\mathsf T}x}{\|P^{\mathsf T}x\|_2}.
+\]
+Jeżeli
+\(P^{\mathsf T}x=0\),
+supremum jest zero.
+Stąd drugi wzór
+i równoważność
+warunku odpornego.
+Ostatnia
+równoważność
+wynika
+z definicji
+stożka Lorentza.
+\end{proof}
+
+Podobnie dla
+zaburzeń
+\(|u_i|\leq1\)
+zamiast
+\(\|u\|_2\leq1\)
+supremum
+wynosi
+\(\|P^{\mathsf T}x\|_1\),
+ponieważ można
+niezależnie
+wybierać znak
+każdej współrzędnej
+\(u_i\).
+Taką nierówność
+przedstawiamy
+za pomocą
+nierówności
+z wartościami
+bezwzględnymi
+i zmiennych
+pomocniczych z
+PRMO-01.
+Otrzymujemy wtedy
+reprezentację
+wielościenną,
+nie trzeba stosować
+stożka Lorentza.
+
+\begin{przyklad}[Najmniejsza kula zawierająca dwa punkty]
+\label{prmo:ex:minimax-distance-socp}
+Niech
+\(a,b\in\mathbb R^n\)
+będą różne.
+Rozważmy
+\[
+ \min_{x\in\mathbb R^n,t\in\mathbb R}
+      \{t:\|x-a\|_2\leq t,\ \|x-b\|_2\leq t\}.
+\]
+Jest to SOCP
+z dwoma
+ograniczeniami
+stożkowymi.
+Dla każdego
+dopuszczalnego
+\((x,t)\)
+zachodzi
+\[
+ \|a-b\|_2\leq\|a-x\|_2+\|x-b\|_2\leq2t.
+\]
+Punkt
+\(x_*=(a+b)/2\)
+i
+\(t_*=\|a-b\|_2/2\)
+są dopuszczalne
+i osiągają
+dolną granicę.
+Jeżeli optymalny
+punkt \(x\)
+daje równość,
+to
+\(\|a-x\|_2=\|x-b\|_2=t_*\)
+oraz zachodzi
+równość w
+nierówności trójkąta.
+W normie
+euklidesowej
+oznacza to,
+że wektory
+\(a-x\) i \(x-b\)
+są nieujemnie
+współliniowe,
+więc \(x\in[a,b]\).
+Równe odległości
+od końców
+wymuszają
+\(x=x_*\).
+\end{przyklad}
+
+W metodzie
+stożkowej można
+na podstawie
+powyższego
+rozumowania
+wytworzyć również
+certyfikat dualny.
+Dla
+\(d=(b-a)/\|b-a\|_2\)
+wybierzmy
+\(s_a=(1/2,-d/2)\)
+oraz
+\(s_b=(1/2,d/2)\).
+Oba wektory
+należą do
+\(\mathcal Q_{n+1}\).
+Jeżeli zmienne
+programu to
+\((x,t)\),
+bloki
+\((t,x-a)\),
+\((t,x-b)\)
+dają z
+Stwierdzenia~\ref{prmo:prop:affine-socp-dual}
+warunek
+\(s_{a,z}+s_{b,z}=0\)
+dla zmiennej \(x\)
+oraz
+\(s_{a,t}+s_{b,t}=1\)
+dla zmiennej \(t\).
+Wartość dualna
+wynosi
+\[
+ -\langle s_a,(0,-a)\rangle
+ -\langle s_b,(0,-b)\rangle
+     =\tfrac12d^{\mathsf T}(b-a)=t_*.
+\]
+Jest to niezależny
+certyfikat
+optymalności
+powyższego rozwiązania.
+
+\section{Granice reprezentacji wypukłej}
+
+Nie każda funkcja
+kwadratowa
+ani nie każdy
+warunek kwadratowy
+jest wypukły.
+Przykładowo
+\[
+ x^2\geq1
+\]
+na prostej
+wyznacza
+\(( -\infty,-1]\cup[1,+\infty)\),
+który nie jest
+wypukły.
+Nie istnieje
+dokładna reprezentacja
+tego zbioru
+jako rzutu
+zbioru opisanego
+wyłącznie przez
+afiniczne
+ograniczenia
+stożkowe względem
+stożków wypukłych.
+
+Istotnie,
+każdy przeciwobraz
+afiniczny stożka
+wypukłego jest
+wypukły,
+przecięcie takich
+zbiorów także,
+a obraz przez
+odwzorowanie
+liniowe lub afiniczne
+zachowuje wypukłość,
+ponieważ obraz kombinacji
+wypukłej punktów jest
+analogiczną kombinacją
+ich obrazów
+(por.
+\atlasref{GWY-10::gwy:cor:affine-image-polyhedron}{GWY-10: twierdzenie o obrazie afinicznym wielościanu}
+dla szczególnego
+przypadku
+wielościennego).
+Rzut na
+współrzędne
+pierwotne
+musiałby więc
+być wypukły.
+Powyższy zbiór
+nie spełnia
+tego warunku.
+
+Nie można też
+bez dodatkowych
+założeń
+zastępować
+kwadratowej równości
+dwoma wypukłymi
+nierównościami.
+Równość
+\(x^2=1\)
+daje nierówności
+\(x^2-1\leq0\)
+oraz
+\(1-x^2\leq0\).
+Druga funkcja
+nie jest wypukła.
+Z kolei warunek
+\(|x|\leq t\)
+nie jest
+równoważny
+\(x^2\leq t^2\)
+bez dodatkowego
+założenia \(t\geq0\).
+Przykład
+\((x,t)=(0,-1)\)
+spełnia
+nierówność
+kwadratową,
+ale nie normową.
+
+Reprezentacja
+stożkowa może
+dać wypukłą
+relaksację
+problemu
+niewypukłego,
+lecz wtedy
+należy wykazać
+zachowanie
+dolnej lub
+górnej granicy
+wartości
+zgodnie z
+konwencją
+minimalizacji
+lub maksymalizacji.
+Nie jest to
+dokładna
+równoważność
+zbiorów
+dopuszczalnych.
+W kolejnym
+rozdziale
+przejdziemy do
+programowania
+półokreślonego,
+które pozwala
+opisać szerszą
+rodzinę
+wypukłych
+ograniczeń
+oraz konstruować
+relaksacje
+problemu
+niewypukłego.

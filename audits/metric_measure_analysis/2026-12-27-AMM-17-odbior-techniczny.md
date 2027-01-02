@@ -1,0 +1,5 @@
+# AMM17 — odbiór techniczny
+
+Dokładne źródło produkcyjne 5c2814a50499504276dbbdc7450fedcdc2bd8bb5, blob 86c6f6538f532ba055b6f301c8b025dc71a0771f. Metric measure analysis 52046095370, canonical 52046095409, notation 52046095614, router1/3 52046095779, full app 52047262012 SUCCESS. Pełny app na późniejszym dokładnym źródle 87d5c02a97bbf927b0413fbc5d03fbcd76f82670, blob rozdziału identyczny. Artefakt AMM-PDF 17950247829, ZIP SHA256 7d14926504028ad53fc0295d4100c5239d4048228f74935611dc85c2d70a6341 zgodny z metadanymi. PDF SHA256 31c4bd0dccfd9415a569d30121c6dfec1cf5941baa2bce176e7db2aa9b044571, 77 stron, 204 linków wszystkie poprawne, 74 zakładek; strony fizyczne 73–77 wyrenderowane i obejrzane, log czysty. Bez częściowego PDF na polecenie użytkownika.
+
+Pierwotne pełne CI 52046095503 było nieudane z powodu timeoutu w teście wykresu AT-05 (job 160927129294; index-and-test i Windows SUCCESS). Późniejsze pełne CI 52047262012 na niezmienionym blobie oraz niezmienionym teście AMM-17 zakończyło się SUCCESS. Oddzielna poprawka synchronizacji testu AT-05 w AMM-22 oczekiwała na własny przebieg; nie zastępuje dowodu odbioru AMM-17.

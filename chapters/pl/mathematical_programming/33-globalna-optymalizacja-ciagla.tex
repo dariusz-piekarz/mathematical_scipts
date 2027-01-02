@@ -1,0 +1,420 @@
+% PRMO-33
+\chapter{Globalna optymalizacja ciągła}
+\label{prmo:ch:continuous-global}
+\providecommand{\atlasref}[2]{#2}
+
+W optymalizacji globalnej poszukujemy nie tylko punktu
+o małej wartości funkcji celu, lecz również dowodu, że
+żaden punkt dopuszczalny nie daje istotnie lepszej wartości.
+Osiągamy to przez ograniczenia wartości optymalnej,
+relaksacje oraz podział zbioru poszukiwań.
+
+\section{Ograniczenia wartości optymalnej}
+
+Niech \(X\subset\mathbb R^n\) będzie niepustym zbiorem,
+\(f\colon X\to\mathbb R\) i \(p_*:=\inf_{x\in X}f(x)\).
+Jeżeli znajdziemy \(x^+\in X\), to \(U=f(x^+)\) jest
+ograniczeniem górnym \(p_*\). Ograniczenie dolne \(L\)
+musi natomiast spełniać \(L\leq p_*\).
+
+\begin{stwierdzenie}[Certyfikat przez lukę globalną]
+\label{prmo:prop:global-gap-certificate}
+Niech \(L\in\mathbb R\), \(x^+\in X\) i \(U=f(x^+)\).
+Jeśli \(L\leq p_*\leq U\) oraz \(U-L\leq\varepsilon\)
+dla \(\varepsilon\geq0\), to
+\(0\leq f(x^+)-p_*\leq\varepsilon\).
+\end{stwierdzenie}
+\begin{proof}
+Nierówność \(p_*\geq L\) daje
+\(f(x^+)-p_*\leq U-L\), a dopuszczalność \(x^+\)
+zapewnia nieujemność różnicy.
+\end{proof}
+
+Jednym ze sposobów uzyskania \(L\) jest relaksacja:
+jeżeli \(X\subset Y\) i \(\phi\colon Y\to\mathbb R\)
+spełnia \(\phi(x)\leq f(x)\) dla \(x\in X\), to
+\[
+ \inf_{y\in Y}\phi(y)\leq\inf_{x\in X}f(x).
+\]
+Nierówność wynika bezpośrednio z definicji kresu dolnego.
+W praktyce potrzebujemy certyfikowanej wartości dolnej
+relaksacji, a nie tylko wartości funkcji w heurystycznie
+wybranym punkcie relaksacji. Większy zbiór może prowadzić
+do luki dodatniej; punkt optymalny relaksacji nie musi
+być dopuszczalny w zadaniu pierwotnym.
+
+\section{Relaksacja McCormicka dla iloczynu dwóch zmiennych}
+
+Załóżmy, że \(a<b\), \(c<d\). Rozważmy wykres
+\[
+ S=\{(x,y,z)\in\mathbb R^3:
+       a\leq x\leq b,\ c\leq y\leq d,\ z=xy\}.
+\]
+Równanie \(z=xy\) jest niewypukłe, ale jego otoczkę wypukłą
+na prostokącie opisują nierówności liniowe.
+
+\begin{twierdzenie}[Otoczka wypukła wykresu iloczynu]
+\label{prmo:thm:mccormick-hull}
+Otoczka wypukła \(\operatorname{conv}S\) składa się dokładnie
+z punktów spełniających ograniczenia prostokąta i cztery
+nierówności
+\[
+ \begin{aligned}
+ z&\geq ay+cx-ac, & z&\geq by+dx-bd,\\
+ z&\leq by+cx-bc, & z&\leq ay+dx-ad.
+ \end{aligned}
+\]
+\end{twierdzenie}
+\begin{proof}
+Wprowadzamy zmienne \(u=(x-a)/(b-a)\),
+\(v=(y-c)/(d-c)\) i
+\[
+ w=\frac{z-ac-c(b-a)u-a(d-c)v}{(b-a)(d-c)}.
+\]
+Jest to odwracalne odwzorowanie afiniczne przestrzeni
+\(\mathbb R^3\), które przekształca wykres \(S\)
+w zbiór \(0\leq u,v\leq1\), \(w=uv\).
+W nowych współrzędnych cztery nierówności przyjmują postać
+\[
+ w\geq0,\qquad w\geq u+v-1,\qquad w\leq u,\qquad w\leq v.
+\]
+Każdy punkt wykresu je spełnia: pierwszy i ostatnie dwa
+wynikają z \(0\leq u,v\leq1\), a drugi z
+\((1-u)(1-v)\geq0\). Zbiór określony liniowymi nierównościami
+jest wypukły, zawiera zatem otoczkę wypukłą wykresu.
+
+Odwrotnie, dla punktu spełniającego nierówności definiujemy
+wagi
+\[
+ \alpha_{11}=w,\quad \alpha_{10}=u-w,\quad
+ \alpha_{01}=v-w,\quad \alpha_{00}=1-u-v+w.
+\]
+Wszystkie są nieujemne, ich suma jest równa jeden,
+a kombinacja wypukła wierzchołków
+\((0,0,0),(1,0,0),(0,1,0),(1,1,1)\) z tymi wagami
+jest równa \((u,v,w)\).
+Wierzchołki należą do wykresu, stąd punkt należy
+do jego otoczki wypukłej. Wracamy do \((x,y,z)\),
+otrzymując podane nierówności.
+\end{proof}
+
+\begin{stwierdzenie}[Szerokość relaksacji]
+\label{prmo:prop:mccormick-width}
+Przy ustalonych \(x,y\) różnica między górnym i dolnym
+ograniczeniem relaksacji McCormicka jest nie większa niż
+\((b-a)(d-c)/2\).
+\end{stwierdzenie}
+\begin{proof}
+W normalizacji z dowodu twierdzenia \ref{prmo:thm:mccormick-hull}
+szerokość wynosi \(\min(u,v)-\max(0,u+v-1)\).
+Niech bez straty ogólności \(u\leq v\).
+Jeśli \(u+v\leq1\), szerokość jest równa \(u\leq1/2\).
+Jeśli \(u+v\geq1\), jest równa \(1-v\leq1/2\).
+Po przeskalowaniu dostajemy tezę; ostrość występuje
+dla \(u=v=1/2\).
+\end{proof}
+
+\begin{przyklad}[Relaksacja a dodatkowe równanie]
+\label{prmo:ex:mccormick-gap}
+Minimalizujmy \(xy\) przy \(x,y\in[0,1]\), \(x=y\)
+oraz \(x+y=1\). Jedynym punktem dopuszczalnym jest
+\(x=y=1/2\), a wartość optymalna wynosi \(1/4\).
+Relaksacja liniowa z \(z\) zamiast \(xy\) pozwala
+przy tym samym \(x,y\) wybrać \(z=0\),
+więc jej optimum wynosi zero. Otoczka wypukła
+wykresu przed narzuceniem równań nie musi być
+otoczką wypukłą wykresu z dodatkowymi ograniczeniami.
+\end{przyklad}
+
+\begin{center}
+\begin{tikzpicture}[x=4cm,y=3cm]
+ \draw[->] (-.05,0)--(1.13,0) node[right] {$u=v$};
+ \draw[->] (0,-.05)--(0,1.10) node[above] {$w$};
+ \fill[blue!12] (0,0)--(.5,0)--(1,1)--cycle;
+ \draw[blue,thick] (0,0)--(1,1);
+ \draw[blue,thick] (0,0)--(.5,0)--(1,1);
+ \draw[black,thick,domain=0:1,samples=60] plot (\x,{\x*\x});
+ \draw[dashed] (.5,0)--(.5,.5);
+ \fill[orange] (.5,.25) circle (1.3pt) node[right] {$w=1/4$};
+ \fill[blue] (.5,0) circle (1.3pt) node[below] {$w=0$};
+\end{tikzpicture}
+
+Przekrój relaksacji dla \(u=v\): paraboliczny wykres
+\(w=u^2\) i jego liniowe ograniczenia pochodzące z relaksacji
+iloczynu na kwadracie.
+\end{center}
+
+\section{Rozgałęzianie przestrzenne i odcinanie obszarów}
+
+Niech \(X\subset B_0\) dla zwartego prostopadłościanu
+\(B_0\subset\mathbb R^n\). Dzielimy \(B_0\) na skończenie
+wiele prostopadłościanów. Dla każdej komórki \(B\)
+utrzymujemy dolne ograniczenie
+\(\ell(B)\leq\inf_{x\in X\cap B} f(x)\); dla
+\(X\cap B=\varnothing\) kres dolny wynosi \(+\infty\).
+Jeżeli \(\ell(B)\geq U\), gdzie \(U\) jest wartością
+znanego punktu dopuszczalnego, komórkę można odrzucić:
+nie zawiera punktu o wartości mniejszej od \(U\).
+Jeżeli dopuszczamy błąd \(\varepsilon>0\), analogicznie
+\(\ell(B)\geq U-\varepsilon\) pozwala odrzucić komórkę
+w celu wykluczenia poprawy większej niż \(\varepsilon\).
+Przy ścisłym certyfikacie trzeba uwzględnić dolne
+ograniczenia także odrzuconych komórek lub ich próg.
+W miarę znalezienia lepszych punktów \(U\) maleje, więc
+już uzasadnione odrzucenia zachowują ważność.
+
+\begin{twierdzenie}[Skończone zakończenie dla funkcji Lipschitzowskiej]
+\label{prmo:thm:lipschitz-branch-bound}
+Niech \(B_0\) będzie niepustym domkniętym i ograniczonym
+prostopadłościanem dodatnich długości krawędzi w
+\(\mathbb R^n\), \(f\colon B_0\to\mathbb R\) zaś
+\(K\)-Lipschitzowska w normie euklidesowej, gdzie \(K>0\).
+Dla komórki \(B\) o środku \(c_B\) i promieniu
+\(r_B=\max_{x\in B}\|x-c_B\|\) przyjmijmy
+\(\ell(B)=f(c_B)-Kr_B\).
+Algorytm utrzymuje skończony podział \(B_0\) na komórki
+(z dopuszczeniem wspólnych brzegów) i wartość \(U\)
+najlepszego ze wszystkich dotąd obliczonych środków.
+Na każdym kroku, jeśli
+\[
+ U-\min_{B\text{ w podziale}}\ell(B)>\varepsilon>0,
+\]
+dzieli komórkę o najmniejszym \(\ell(B)\) w połowie
+jej najdłuższej krawędzi, oblicza wartości funkcji
+w środkach obu dzieci i aktualizuje \(U\).
+Algorytm kończy się po skończonej liczbie podziałów
+i zwraca punkt o błędzie wartości nie większym niż
+\(\varepsilon\).
+\end{twierdzenie}
+\begin{proof}
+Dla \(x\in B\) z nierówności Lipschitza mamy
+\(f(x)\geq f(c_B)-K\|x-c_B\|\geq\ell(B)\).
+W każdej iteracji minimum ograniczeń dolnych
+jest zatem dolnym ograniczeniem \(p_*\), a \(U\)
+jest górnym. Jeżeli algorytm nie kończy się,
+dla wybranej komórki zachodzi
+\[
+ \varepsilon < U-\ell(B)
+          =U-f(c_B)+Kr_B\leq Kr_B.
+\]
+Zatem dzielona komórka zawsze ma promień większy
+od \(\varepsilon/K\).
+
+Niech \(M\) oznacza największą długość krawędzi \(B_0\).
+Po \(n\) kolejnych podziałach najdłuższej krawędzi
+wzdłuż dowolnej gałęzi drzewa wszystkie długości
+są nie większe niż \(M/2\): dopóki istnieje krawędź
+dłuższa od \(M/2\), algorytm dzieli jedną z takich
+krawędzi i jej długość spada do co najwyżej \(M/2\).
+Każda współrzędna wymaga co najwyżej jednego takiego
+podziału. Indukcja względem liczby bloków \(n\) podziałów
+daje po \(nj\) podziałach maksymalną długość
+nie większą niż \(M/2^j\).
+Wobec wzoru na promień prostopadłościanu,
+\(r_B\leq\sqrt n M/2^{j+1}\) dla takiej głębokości.
+Wybieramy \(j\) z \(\sqrt n M/2^{j+1}\leq\varepsilon/K\).
+Żadna komórka o głębokości co najmniej \(nj\)
+nie może zostać podzielona. Drzewo binarne o ograniczonej
+głębokości ma skończenie wiele wierzchołków, więc
+algorytm musi się zakończyć. Wtedy stosujemy stwierdzenie
+\ref{prmo:prop:global-gap-certificate}.
+\end{proof}
+
+Dowód nie zapewnia małej liczby podziałów w wysokim
+wymiarze. Dla dodatkowych ograniczeń nie każdy środek
+jest dopuszczalny; trzeba oddzielnie uzyskiwać
+punkty dopuszczalne i certyfikować ograniczenia dolne
+na \(X\cap B\). Nie zakładamy w takim przypadku automatycznie
+skończonego zakończenia powyższego algorytmu.
+
+\section{Przedziałowe oszacowania funkcji}
+
+Dla przedziałów domkniętych \(I=[a,b]\), \(J=[c,d]\)
+definiujemy
+\[
+ I+J=[a+c,b+d],\qquad
+ I-J=[a-d,b-c],
+\]
+\[
+ IJ=[\min(ac,ad,bc,bd),\max(ac,ad,bc,bd)].
+\]
+Każdy wynik sumy, różnicy lub iloczynu elementów z
+\(I,J\) należy do odpowiedniego przedziału. Dla iloczynu
+wynika to z afiniczności względem każdej zmiennej
+osobno, pozwalającej osiągnąć oba kresy w wierzchołkach
+prostokąta.
+
+\begin{stwierdzenie}[Zawieranie obrazu przez ewaluację przedziałową]
+\label{prmo:prop:interval-inclusion}
+Niech \(f\) będzie funkcją daną skończonym wyrażeniem
+zbudowanym ze stałych rzeczywistych, zmiennych
+\(x_1,\ldots,x_n\) i operacji dodawania, odejmowania
+oraz mnożenia. Podstawmy do wyrażenia przedziały
+\([a_i,b_i]\) zamiast \(x_i\), przedziały jednopunktowe
+zamiast stałych i wykonajmy działania przedziałowe.
+Jeżeli wynikiem jest \([L_f,U_f]\), to dla każdego
+\(x\in\prod_i[a_i,b_i]\) zachodzi
+\(L_f\leq f(x)\leq U_f\).
+\end{stwierdzenie}
+\begin{proof}
+Indukcja względem budowy wyrażenia.
+Dla liścia (stała albo zmienna) zawieranie zachodzi
+z definicji. Jeśli oba podwyrażenia mają poprawne
+przedziały zawierające ich wartości, to własności
+trzech działań przedziałowych dają zawieranie
+dla ich sumy, różnicy i iloczynu. Skończoność
+wyrażenia kończy indukcję.
+\end{proof}
+
+\begin{przyklad}[Zależność wystąpień zmiennej]
+\label{prmo:ex:interval-dependency}
+Dla \(f(x)=x-x\) na \([0,1]\) rzeczywisty zakres jest
+równy \(\{0\}\), lecz ewaluacja przedziałowa daje
+\([0,1]-[0,1]=[-1,1]\).
+Dla kwadratu \(x^2\) na \([-1,1]\) iloczyn przedziałów
+daje \([-1,1]\), podczas gdy zakres wynosi \([0,1]\).
+Przedziały muszą zawierać zakres, ale nie zawsze
+są najwęższymi możliwymi.
+\end{przyklad}
+
+W arytmetyce zmiennoprzecinkowej certyfikat wymaga
+zaokrąglania na zewnątrz lub innego sprawdzonego
+oszacowania błędów. Zaokrąglenie dolnej granicy
+w górę może zniszczyć jej własność certyfikującą.
+
+\section{Certyfikaty wielomianowe: sumy kwadratów i momenty}
+
+Niech \(p,g_i,h_j\in\mathbb R[x_1,\ldots,x_n]\).
+Rozważmy minimalizację \(p\) na zbiorze
+\[
+ X=\{x\in\mathbb R^n:g_i(x)\geq0\ (1\leq i\leq m),
+                  \ h_j(x)=0\ (1\leq j\leq q)\},
+\]
+gdzie \(m,q\geq0\). Zapis nierówności przyjęto tak, aby
+nieujemne mnożniki wielomianowe dawały naturalne
+certyfikaty. Dla równań korzystamy z własności ideału
+generowanego przez \(h_j\)
+(\atlasref{ALG-01::st:V-ideal}{ALG-01: zbiór zerowy ideału}).
+Nie stosujemy bezpośrednio twierdzenia Hilberta o zerach
+nad ciałem liczb rzeczywistych; zob.
+\atlasref{AP-01::aa:prz:real-zero-set-not-radical}{AP-01: przykład rzeczywistego zbioru zerowego}.
+
+\begin{stwierdzenie}[Certyfikat sum kwadratów]
+\label{prmo:prop:sos-certificate}
+Jeśli istnieją \(\gamma\in\mathbb R\), wielomiany
+\(\sigma_0,\ldots,\sigma_m\), z których każdy jest skończoną
+sumą kwadratów wielomianów rzeczywistych, oraz dowolne
+wielomiany \(\tau_1,\ldots,\tau_q\) takie, że
+\[
+ p-\gamma=\sigma_0+\sum_{i=1}^m\sigma_i g_i+
+                        \sum_{j=1}^q\tau_j h_j,
+\]
+to \(\gamma\leq\inf_Xp\).
+\end{stwierdzenie}
+\begin{proof}
+Dla każdego \(x\in X\) pierwszy składnik jest nieujemny,
+każdy iloczyn \(\sigma_i(x)g_i(x)\) jest nieujemny,
+a \(h_j(x)=0\). Zatem \(p(x)\geq\gamma\).
+Bierzemy kres dolny po \(X\).
+\end{proof}
+
+\begin{stwierdzenie}[Macierz Grama sumy kwadratów]
+\label{prmo:prop:sos-gram}
+Niech \(v_d(x)\) będzie kolumną wszystkich jednomianów
+\(x^\alpha\) o stopniu całkowitym \(|\alpha|\leq d\),
+w dowolnej ustalonej kolejności, gdzie \(d\geq0\).
+Wielomian \(\sigma\) jest sumą kwadratów wielomianów
+stopnia nie większego niż \(d\) wtedy i tylko wtedy,
+gdy istnieje symetryczna macierz \(Q\succeq0\) taka, że
+\(\sigma(x)=v_d(x)^TQv_d(x)\).
+\end{stwierdzenie}
+\begin{proof}
+Każdy składnik sumy kwadratów ma postać
+\((a_k^Tv_d)^2\), więc wystarczy \(Q=\sum_k a_ka_k^T\).
+Odwrotnie, dla macierzy dodatnio półokreślonej istnieje
+rozkład \(Q=B^TB\), na przykład z rozkładu spektralnego.
+Zatem \(v_d^TQv_d=\|Bv_d\|^2\), czyli suma kwadratów
+współrzędnych \(Bv_d\), których stopnie nie przekraczają \(d\).
+\end{proof}
+
+Po ustaleniu ograniczeń stopnia składników certyfikatu
+porównanie współczynników jest układem liniowym
+w elementach macierzy Grama i współczynnikach \(\tau_j\).
+Maksymalizacja \(\gamma\) przy dodatniej półokreśloności
+tych macierzy jest zadaniem programowania półokreślonego
+z rozdziału \ref{prmo:ch:semidefinite-programming}.
+
+\begin{stwierdzenie}[Relaksacja momentowa i słaba dualność]
+\label{prmo:prop:moment-lower}
+Załóżmy \(X\ne\varnothing\), a \(D\) będzie liczbą
+całkowitą nieujemną taką, że wszystkie \(p,g_i,h_j\)
+mają stopień nie większy niż \(2D\).
+Dla rodziny liczb rzeczywistych \(y=(y_\alpha)_{|\alpha|\leq2D}\)
+definiujemy funkcjonał liniowy
+\(\mathcal L_y(\sum_\alpha c_\alpha x^\alpha)
+=\sum_\alpha c_\alpha y_\alpha\) na przestrzeni wielomianów
+stopnia do \(2D\).
+Niech zbiór dopuszczalny relaksacji określają warunki
+\[
+ \begin{aligned}
+ y_0&=1,\\
+ \mathcal L_y(a^2)&\geq0 && (\deg a\leq D),\\
+ \mathcal L_y(g_i a^2)&\geq0 &&
+           (\deg g_i+2\deg a\leq2D),\\
+ \mathcal L_y(h_j b)&=0 &&
+           (\deg h_j+\deg b\leq2D).
+ \end{aligned}
+\]
+W warunkach stopnia rozpatrujemy niezerowe \(a,b\);
+dla wielomianów zerowych odpowiednie warunki są
+spełnione automatycznie. Wiersze z \(g_i=0\) lub \(h_j=0\)
+pomijamy. Niech \(\ell_D\) będzie kresem dolnym
+\(\mathcal L_y(p)\) na tej relaksacji.
+Wtedy \(\ell_D\leq\inf_Xp\).
+Każdy certyfikat sum kwadratów z poprzedniego stwierdzenia,
+w którym wszystkie kwadraty i iloczyny mieszczą się
+w podanych ograniczeniach stopnia, daje
+\(\gamma\leq\ell_D\).
+\end{stwierdzenie}
+\begin{proof}
+Dla dowolnego \(x\in X\) przyjmijmy \(y_\alpha=x^\alpha\).
+Funkcjonał jest wówczas ewaluacją w \(x\).
+Spełnia więc wszystkie warunki relaksacji, a wartość
+\(\mathcal L_y(p)=p(x)\). Biorąc kresy dolne, dostajemy
+\(\ell_D\leq\inf_Xp\).
+Jeżeli mamy certyfikat stopniowo dopuszczalny,
+zastosowanie \(\mathcal L_y\) do identyczności wielomianowej
+daje \(\mathcal L_y(p)-\gamma\geq0\):
+każdy kwadrat i każde \(g_i\) razy kwadrat mają wartość
+nieujemną, zaś składniki \(h_j\tau_j\) są zerowane.
+Wynika stąd \(\gamma\leq\ell_D\).
+\end{proof}
+
+Warunek \(\mathcal L_y(a^2)\geq0\) dla wszystkich
+\(\deg a\leq D\) oznacza dodatnią półokreśloność macierzy
+momentowej \((y_{\alpha+\beta})_{|\alpha|,|\beta|\leq D}\).
+Analogicznie dla \(g_i\) dostajemy macierz
+\((\mathcal L_y(g_i x^{\alpha+\beta}))\) z indeksami
+\(|\alpha|,|\beta|\leq\lfloor(2D-\deg g_i)/2\rfloor\).
+Równania z \(h_j\) sprawdza się na bazie jednomianów
+dopuszczalnego stopnia. Relaksacja ma więc postać
+zadania półokreślonego, ale nie każdy jej dopuszczalny
+wektor momentów musi pochodzić od miary na \(X\).
+
+\begin{przyklad}[Dokładna relaksacja stopnia czwartego]
+\label{prmo:ex:sos-exact}
+Dla \(p(x)=(x^2-1)^2\) i \(X=[-2,2]\)
+certyfikat \(p-0=(x^2-1)^2\) ma stopień cztery.
+Przy \(D=2\) otrzymujemy więc \(\ell_2\geq0\).
+Punkt \(x=1\) jest dopuszczalny, ma wartość zero
+i wyznacza dopuszczalny wektor momentów \(y_j=1\),
+\(0\leq j\leq4\). Zatem \(\ell_2=\inf_X p=0\).
+\end{przyklad}
+
+Nie twierdzimy, że każdy nieujemny wielomian jest
+sumą kwadratów ani że dowolny poziom relaksacji momentowej
+jest dokładny. Zbieżność hierarchii wymaga osobnych
+twierdzeń o reprezentacji wielomianów dodatnich
+i dodatkowych hipotez. Globalna metoda rozgałęziania
+może łączyć relaksacje liniowe, przedziałowe i wielomianowe
+pod warunkiem zachowania poprawnych ograniczeń dolnych.

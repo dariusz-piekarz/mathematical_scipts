@@ -1,0 +1,491 @@
+% AP-11 | NIEAKTYWNY SZKIC | AP-owner | 13.12.2026
+% Nie jest elementem mastera ani katalogu aktywnego. Audyty i CI otwarte.
+\chapter{Bazy Gröbnera i twierdzenie Buchbergera}
+\label{ap:ch:groebner}
+\providecommand{\atlasref}[2]{#2}
+
+\section{Porządki jednomianowe}
+W całym rozdziale ustalamy ciało $K$, dodatnią liczbę
+całkowitą $n$ oraz pierścień $A=K[x_1,\ldots,x_n]$ (Definicja~\atlasref{AA-11::aa:def:multi-polynomial}{AA-11: wielomiany wielu zmiennych}).
+Chcemy rozszerzyć dzielenie z resztą na wiele zmiennych.
+W tym celu uporządkujemy jednomiany, czyli iloczyny potęg
+zmiennych o wykładnikach całkowitych nieujemnych i współczynniku $1$.
+
+\begin{definicja}[Jednomiany, podzielność i porządek jednomianowy]
+\label{ap:def:monomial-order}
+Piszemy $\mathbb N_0=\{0,1,2,\ldots\}$, a dla
+$\alpha=(\alpha_1,\ldots,\alpha_n)\in\mathbb N_0^n$
+oznaczamy przez $x^\alpha=\prod_{j=1}^n x_j^{\alpha_j}$
+jednomian o wykładnikach $\alpha$ i współczynniku $1$.
+Zbiór tych jednomianów oznaczamy przez $\mathcal M$.
+Dla $\alpha,\beta\in\mathbb N_0^n$ jednomian $x^\alpha$
+dzieli $x^\beta$ wtedy i tylko wtedy, gdy
+$\alpha_j\le\beta_j$ dla wszystkich $1\le j\le n$; piszemy
+$x^\alpha\mid x^\beta$. Wtedy iloraz
+$x^\beta/x^\alpha=x^{\beta-\alpha}$ należy do $\mathcal M$.
+
+Porządek jednomianowy to ścisły porządek liniowy $\prec$
+na $\mathcal M$, dla którego:
+\begin{enumerate}[label=\textup{(\roman*)}]
+\item każdy niepusty podzbiór $\mathcal M$ ma element najmniejszy;
+\item $1$ jest najmniejszym elementem $\mathcal M$;
+\item dla $u,v,w\in\mathcal M$, jeśli $u\prec v$, to $uw\prec vw$.
+\end{enumerate}
+Dla $u,v\in\mathcal M$ przez $u\preceq v$ rozumiemy $u\prec v$ lub $u=v$.
+\end{definicja}
+
+\begin{lemat}[Porządek leksykograficzny]
+\label{ap:lem:lex-order}
+Relacja $\prec$ na $\mathcal M$ określona następująco
+jest porządkiem jednomianowym: dla różnych
+$\alpha,\beta\in\mathbb N_0^n$ przyjmujemy
+$x^\alpha\prec x^\beta$ wtedy i tylko wtedy, gdy dla
+najmniejszego indeksu $j$ z $\{1,\ldots,n\}$ takiego, że
+$\alpha_j\ne\beta_j$, zachodzi $\alpha_j<\beta_j$.
+Żaden jednomian nie jest w tej relacji sam ze sobą.
+\end{lemat}
+\begin{proof}
+Dwa różne wektory wykładników mają pierwszy indeks różnicy;
+dokładnie jedna z dwóch ścisłych nierówności tam zachodzi.
+Dla przechodniości niech $\alpha,\beta,\gamma\in\mathbb N_0^n$
+spełniają $x^\alpha\prec x^\beta$ oraz $x^\beta\prec x^\gamma$. Oznaczmy odpowiednie pierwsze
+indeksy różnicy przez $i,j$. Przed $\min(i,j)$ wszystkie trzy
+wektory się zgadzają. Jeżeli $i<j$, to
+$\alpha_i<\beta_i=\gamma_i$; jeżeli $j<i$, to
+$\alpha_j=\beta_j<\gamma_j$; jeżeli $i=j$, to
+$\alpha_i<\beta_i<\gamma_i$. Zatem $\alpha$ poprzedza $\gamma$.
+
+W niepustej rodzinie wektorów wybieramy najmniejszą pierwszą
+współrzędną i ograniczamy rodzinę do wektorów o tej
+współrzędnej. Rodzina pozostaje niepusta. Powtarzamy tę
+operację dla drugiej, a następnie kolejnych współrzędnych.
+Po $n$ krokach wszystkie pozostające wektory są równe
+i ich wspólna wartość należy do wyjściowej rodziny.
+Każdy inny wektor odpadł na pierwszej współrzędnej, na
+której ma większą wartość. Wybrany wektor jest więc najmniejszy.
+Wektor zerowy jest najmniejszy w całym $\mathbb N_0^n$.
+Dodanie tego samego wektora $\delta\in\mathbb N_0^n$ do
+$\alpha$ i $\beta$ zachowuje pierwszy indeks różnicy
+oraz nierówność na nim; odpowiada to mnożeniu obu jednomianów
+przez $x^\delta$. Otrzymujemy wszystkie wymagane własności.
+\end{proof}
+
+W pozostałej części rozdziału ustalamy dowolny porządek
+jednomianowy $\prec$ na $\mathcal M$ (niekoniecznie
+leksykograficzny).
+Nie istnieje nieskończony ściśle malejący ciąg jednomianów:
+zbiór jego wyrazów miałby element najmniejszy, a następny
+wyraz ciągu byłby od niego mniejszy.
+
+\begin{definicja}[Jednomian, współczynnik i wyraz wiodący]
+\label{ap:def:leading-data}
+Dla $f\in A\setminus\{0\}$, przedstawionego jako
+$f=\sum_{\alpha\in\mathbb N_0^n}c_\alpha x^\alpha$,
+gdzie $c_\alpha\in K$ i tylko skończenie wiele współczynników
+jest niezerowych, definiujemy
+\[
+ \operatorname{LM}(f)=\max_\prec\{x^\alpha:\alpha\in\mathbb N_0^n,\ c_\alpha\ne0\},
+ \qquad
+ \operatorname{LC}(f)=c_\beta,\quad
+ x^\beta=\operatorname{LM}(f).
+\]
+Maksimum istnieje i jest jednoznaczne, gdyż zbiór jest
+skończony, niepusty i liniowo uporządkowany. Wektor
+$\beta\in\mathbb N_0^n$ jest jednoznacznie wyznaczony
+przez $\operatorname{LM}(f)$.
+Tak określone odwzorowania $\operatorname{LM}$ i
+$\operatorname{LC}$ mają dziedzinę $A\setminus\{0\}$
+i wartości odpowiednio w $\mathcal M$ oraz $K\setminus\{0\}$.
+Wyraz wiodący to
+$\operatorname{LT}(f)=\operatorname{LC}(f)\operatorname{LM}(f)\in A\setminus\{0\}$.
+Nie przypisujemy tych oznaczeń wielomianowi zerowemu.
+\end{definicja}
+
+\begin{lemat}[Wyraz wiodący iloczynu]
+\label{ap:lem:leading-product}
+Dla niezerowych $f,g\in A$ iloczyn $fg$ jest niezerowy oraz
+\[
+ \operatorname{LM}(fg)=\operatorname{LM}(f)\operatorname{LM}(g),
+ \qquad
+ \operatorname{LC}(fg)=\operatorname{LC}(f)\operatorname{LC}(g).
+\]
+\end{lemat}
+\begin{proof}
+Niech $u=\operatorname{LM}(f)$ i $v=\operatorname{LM}(g)$.
+Każda para jednomianów $a,b$ występujących z niezerowymi
+współczynnikami odpowiednio w $f,g$ spełnia $a\preceq u$,
+$b\preceq v$. Zgodność porządku z mnożeniem daje
+$ab\preceq ub\preceq uv$. Jeśli $a\ne u$ lub $b\ne v$,
+co najmniej jedna z tych nierówności jest ścisła.
+Zatem do współczynnika przy $uv$ wnosi wkład tylko para
+$(u,v)$. Jej współczynnik to iloczyn dwóch niezerowych
+elementów ciała, a więc jest niezerowy. Wszystkie pozostałe
+jednomiany iloczynu są mniejsze od $uv$.
+\end{proof}
+
+\section{Ideały jednomianowe i bazy Gröbnera}
+\begin{definicja}[Ideał jednomianowy i ideał wiodący]
+\label{ap:def:initial-ideal}
+Ideał $J\triangleleft A$ jest jednomianowy, jeżeli istnieje
+podzbiór $U\subseteq\mathcal M$ taki, że $J=(U)$.
+Symbol $(U)$ oznacza ideał wszystkich skończonych sum
+$\sum_{i=1}^r h_i u_i$, gdzie $r\in\mathbb N_0$,
+$h_i\in A$ i $u_i\in U$; pusta suma jest zerem.
+Dla dowolnego ideału $I\triangleleft A$ jego ideał wiodący
+(w ustalonym porządku) definiujemy przez
+\[
+ \operatorname{in}_\prec(I)=
+ (\operatorname{LM}(f): f\in I\setminus\{0\}).
+\]
+Jest to ideał jednomianowy; dla $I=(0)$ jest zerowy.
+\end{definicja}
+
+\begin{lemat}[Przynależność do ideału jednomianowego]
+\label{ap:lem:monomial-membership}
+Niech $U\subseteq\mathcal M$ oraz $J=(U)$.
+Wielomian $f\in A$ należy do $J$ wtedy i tylko wtedy,
+gdy każdy jego jednomian o niezerowym współczynniku
+jest podzielny przez pewien element $U$.
+\end{lemat}
+\begin{proof}
+Jeżeli $f=\sum_{i=1}^r h_i u_i$, po rozwinięciu każdego
+$h_i$ wszystkie jednomiany po prawej stronie są
+wielokrotnościami pewnych $u_i$. Zebranie jednakowych
+jednomianów może usunąć niektóre z nich przez dodanie
+współczynników dające zero, ale nie może wprowadzić innego
+jednomianu. Stąd konieczność warunku.
+Odwrotnie, dla każdego niezerowego wyrazu $cm$ wielomianu
+$f$, gdzie $c\in K\setminus\{0\}$ i $m\in\mathcal M$, wybierzmy $u\in U$ dzielący $m$. Wtedy
+$c m=(c(m/u))u\in J$. Suma tych skończenie wielu wyrazów
+należy do $J$. Dla $f=0$ warunek jest pusty i $0\in J$.
+\end{proof}
+
+\begin{definicja}[Baza Gröbnera]
+\label{ap:def:groebner-basis}
+Niech $I\triangleleft A$. Skończony zbiór
+$G\subseteq I\setminus\{0\}$ nazywamy bazą Gröbnera
+ideału $I$ względem $\prec$, jeśli
+\[
+ \operatorname{in}_\prec(I)=(\operatorname{LM}(g):g\in G).
+\]
+Na mocy Lematu~\ref{ap:lem:monomial-membership}
+jest to równoważne warunkowi: dla każdego niezerowego
+$f\in I$ istnieje $g\in G$, dla którego
+$\operatorname{LM}(g)\mid\operatorname{LM}(f)$.
+Dla ideału zerowego dopuszczamy bazę pustą.
+\end{definicja}
+
+\begin{twierdzenie}[Istnienie skończonej bazy Gröbnera]
+\label{ap:thm:groebner-existence}
+Każdy ideał $I\triangleleft A$ ma skończoną bazę Gröbnera.
+\end{twierdzenie}
+\begin{proof}
+Ciało $K$ jest noetherowskie, gdyż ma tylko ideały $(0)$
+i $K$. Z twierdzenia Hilberta
+(Wniosek~\atlasref{AP-03::aa:wn:hilbert-finite-vars}{AP-03: skończona liczba zmiennych})
+wynika noetherowskość $A$.
+Ideał $\operatorname{in}_\prec(I)$ ma więc skończoną rodzinę
+generatorów. Każdy z nich jest z definicji skończoną sumą
+wielokrotności jednomianów wiodących niezerowych elementów $I$.
+Wybierzmy skończony zbiór $G$ tych elementów występujących
+w przedstawieniach wszystkich generatorów.
+Ideał generowany przez ich jednomiany wiodące zawiera
+każdy wybrany generator, a jednocześnie jest zawarty
+w $\operatorname{in}_\prec(I)$. Zatem oba ideały są równe.
+Jeśli $I=(0)$, wybieramy $G=\varnothing$.
+\end{proof}
+
+\section{Dzielenie wielomianów i reszta}
+\begin{twierdzenie}[Dzielenie przez uporządkowaną rodzinę wielomianów]
+\label{ap:thm:multivariate-division}
+Niech $f\in A$ i $g_1,\ldots,g_s\in A\setminus\{0\}$,
+gdzie $s\in\mathbb N_0$. Istnieją $q_1,\ldots,q_s,r\in A$
+takie, że
+\[
+ f=\sum_{i=1}^s q_i g_i+r,
+\]
+żaden jednomian o niezerowym współczynniku w $r$
+nie jest podzielny przez żaden $\operatorname{LM}(g_i)$
+oraz, jeśli $f\ne0$ i $q_i\ne0$, to
+$\operatorname{LM}(q_i g_i)\preceq\operatorname{LM}(f)$.
+Jeśli $f\ne0$ i $r\ne0$, to także
+$\operatorname{LM}(r)\preceq\operatorname{LM}(f)$.
+Poniższa procedura wyznacza jednoznacznie taką krotkę
+$(q_1,\ldots,q_s,r)$ przy ustalonej kolejności dzielników.
+Wielomian $r$ nazywamy resztą z dzielenia $f$ przez
+tę uporządkowaną rodzinę; nie twierdzimy, że każda krotka
+spełniająca powyższe warunki jest identyczna z wynikiem procedury.
+\end{twierdzenie}
+\begin{proof}
+Zmiennymi procedury są $p,q_1,\ldots,q_s,r\in A$.
+Początkowo ustawiamy $p=f$, wszystkie $q_i=0$ oraz $r=0$.
+Dopóki $p\ne0$, wykonujemy jedną z dwóch operacji.
+\begin{enumerate}
+\item Jeżeli istnieje indeks $i\in\{1,\ldots,s\}$ taki, że
+$\operatorname{LM}(g_i)\mid\operatorname{LM}(p)$,
+wybieramy najmniejszy taki indeks i kładziemy
+\[
+ t=\frac{\operatorname{LC}(p)}{\operatorname{LC}(g_i)}
+       \frac{\operatorname{LM}(p)}{\operatorname{LM}(g_i)}.
+\]
+Iloraz współczynników istnieje w ciele, a iloraz jednomianów
+należy do $\mathcal M$. Zastępujemy $p$ przez $p-tg_i$
+i $q_i$ przez $q_i+t$.
+\item Jeżeli taki indeks nie istnieje, przenosimy
+$\operatorname{LT}(p)$ do reszty: zastępujemy $r$ przez
+$r+\operatorname{LT}(p)$, a $p$ przez
+$p-\operatorname{LT}(p)$.
+\end{enumerate}
+W każdej operacji zachowujemy równość
+$f=\sum_{i=1}^s q_i g_i+p+r$.
+W pierwszej operacji wiodący wyraz $tg_i$ jest równy
+$\operatorname{LT}(p)$ na mocy Lematu~\ref{ap:lem:leading-product};
+wszystkie pozostałe jego jednomiany są mniejsze.
+W drugiej usuwamy wyraz wiodący bezpośrednio.
+Zatem nowe $p$ jest zerem albo ma ściśle mniejszy
+jednomian wiodący. Nie może istnieć nieskończony ciąg
+takich kroków, więc dochodzimy do $p=0$.
+Jeżeli $f=0$, nie wykonujemy żadnego kroku. Jeśli $s=0$,
+pierwsza operacja jest niedostępna i ostatecznie $r=f$.
+W każdej iteracji przypadki są rozłączne, a w pierwszym
+wybór najmniejszego indeksu i wzór na $t$ są jednoznaczne;
+stąd jednoznaczność wyniku tej procedury.
+
+Do $r$ trafiają tylko wyrazy o jednomianach niepodzielnych
+przez żaden $\operatorname{LM}(g_i)$; dodawanie nie tworzy
+nowych jednomianów. Każdy niezerowy składnik $tg_i$
+użyty w pierwszej operacji ma jednomian wiodący równy
+ówczesnemu $\operatorname{LM}(p)$, a ten nie przekracza
+$\operatorname{LM}(f)$, gdy $f\ne0$. Sumowanie takich
+składników nie tworzy większych jednomianów, co daje
+wymagane ograniczenie dla $q_i g_i$. Tak samo każdy
+wyraz przeniesiony do reszty ma jednomian nie większy
+od $\operatorname{LM}(f)$. Otrzymujemy wszystkie własności.
+\end{proof}
+
+\begin{twierdzenie}[Przynależność do ideału i jednoznaczność reszty]
+\label{ap:thm:groebner-normal-form}
+Niech $I\triangleleft A$ oraz $G=\{g_1,\ldots,g_s\}$,
+gdzie $s\in\mathbb N_0$, będzie bazą Gröbnera ideału $I$.
+Wówczas $I=(G)$. Dla każdego $f\in A$ reszta z dzielenia
+przez dowolne uporządkowanie $G$ jest zerowa wtedy i tylko
+wtedy, gdy $f\in I$. Reszta nie zależy od uporządkowania.
+\end{twierdzenie}
+\begin{proof}
+Niech $q_1,\ldots,q_s,r$ będą wynikiem dzielenia $f$
+przez rodzinę $g_1,\ldots,g_s$ z
+Twierdzenia~\ref{ap:thm:multivariate-division}.
+Jeśli $f\in I$, to $r=f-\sum_{i=1}^s q_i g_i\in I$. Gdyby $r\ne0$, jego
+jednomian wiodący byłby podzielny przez pewien
+$\operatorname{LM}(g_i)$ na mocy definicji bazy Gröbnera.
+Przeczy to własności reszty. Zatem $r=0$ i $f\in(G)$.
+Ponieważ $G\subseteq I$, mamy $I=(G)$. Odwrotnie,
+zerowa reszta daje $f=\sum_{i=1}^s q_i g_i\in I$.
+
+Jeśli $r,r'$ są dwiema resztami dla tego samego $f$,
+to $r-r'\in I$. Każdy jednomian o niezerowym
+współczynniku w $r-r'$ występuje w co najmniej jednej
+z tych reszt, a więc jest niepodzielny przez wszystkie
+jednomiany wiodące elementów $G$. Gdyby $r-r'\ne0$,
+jego jednomian wiodący naruszałby definicję bazy Gröbnera.
+Stąd $r=r'$.
+\end{proof}
+
+\section{S-wielomiany i kryterium Buchbergera}
+\begin{definicja}[S-wielomian]
+\label{ap:def:s-polynomial}
+Dla $\alpha,\beta\in\mathbb N_0^n$ i jednomianów
+$u=x^\alpha$, $v=x^\beta$
+definiujemy $\operatorname{lcm}(u,v)=x^\gamma$,
+gdzie $\gamma_j=\max(\alpha_j,\beta_j)$ dla $1\le j\le n$.
+Jest to wspólna wielokrotność $u,v$, dzieląca każdą
+ich wspólną wielokrotność (wynika to współrzędnie
+z definicji podzielności).
+Dla niezerowych $g,h\in A$, niech
+$L=\operatorname{lcm}(\operatorname{LM}(g),\operatorname{LM}(h))$.
+Ich S-wielomian to element $S(g,h)\in A$ określony wzorem
+\[
+ S(g,h)=\frac{L/\operatorname{LM}(g)}{\operatorname{LC}(g)}g
+        -\frac{L/\operatorname{LM}(h)}{\operatorname{LC}(h)}h .
+\]
+Oba składniki mają wyraz wiodący $L$ ze współczynnikiem $1$.
+W konsekwencji $S(g,h)=0$ albo
+$\operatorname{LM}(S(g,h))\prec L$.
+\end{definicja}
+
+\begin{twierdzenie}[Kryterium Buchbergera]
+\label{ap:thm:buchberger-criterion}
+Niech $s\in\mathbb N_0$, a $g_1,\ldots,g_s\in A\setminus\{0\}$
+będą uporządkowaną rodziną wielomianów, $I=(g_1,\ldots,g_s)$
+oraz $G=\{g_1,\ldots,g_s\}$. Następujące warunki są równoważne:
+\begin{enumerate}[label=\textup{(\roman*)}]
+\item $G$ jest bazą Gröbnera ideału $I$;
+\item dla wszystkich $1\le i<j\le s$ reszta z dzielenia
+$S(g_i,g_j)$ przez $g_1,\ldots,g_s$ jest zerowa.
+\end{enumerate}
+\end{twierdzenie}
+\begin{proof}
+Jeżeli $G$ jest bazą Gröbnera, to każdy $S(g_i,g_j)\in I$,
+ponieważ jest kombinacją dwóch generatorów.
+Twierdzenie~\ref{ap:thm:groebner-normal-form} daje zerową resztę.
+
+Załóżmy (ii). Dla każdej pary $i<j$ oznaczmy przez
+$L_{ij}$ najmniejszą wspólną wielokrotność jednomianów
+wiodących $g_i,g_j$. Z dzielenia i zerowej reszty
+otrzymujemy przedstawienie
+\[
+ S(g_i,g_j)=\sum_{k=1}^s a_{ijk}g_k,\qquad
+ a_{ijk}\in A,
+\]
+w którym dla każdego $k$ z $a_{ijk}\ne0$ zachodzi
+$\operatorname{LM}(a_{ijk}g_k)\prec L_{ij}$.
+Istotnie, jeśli S-wielomian jest niezerowy, ograniczenie
+wynika z Twierdzenia~\ref{ap:thm:multivariate-division}
+i definicji S-wielomianu; dla zerowego S-wielomianu
+bierzemy wszystkie współczynniki zerowe.
+Odwrócenie kolejności pary zmienia znak S-wielomianu,
+więc dla $1\le j<i\le s$ kładziemy
+$L_{ij}=L_{ji}$ oraz $a_{ijk}=-a_{jik}$ dla $1\le k\le s$;
+otrzymujemy przedstawienie z tym samym ograniczeniem.
+
+Niech $f\in I\setminus\{0\}$. Rozwijając współczynniki
+w dowolnym przedstawieniu $f=\sum_{i=1}^s h_i g_i,\ h_i\in A$ na jednomiany,
+otrzymujemy skończoną sumę
+\[
+ f=\sum_{\ell=1}^N c_\ell m_\ell g_{i_\ell},
+ \qquad c_\ell\in K\setminus\{0\},\quad
+ m_\ell\in\mathcal M,\quad 1\le i_\ell\le s .
+\]
+Ponieważ $f\ne0$, mamy $N\ge1$. Dla każdego takiego
+przedstawienia rozważamy największy spośród jednomianów
+$m_\ell\operatorname{LM}(g_{i_\ell})$.
+Zbiór otrzymanych największych jednomianów jest niepusty
+i ma element najmniejszy względem $\prec$.
+Wybieramy przedstawienie, dla którego ten element,
+oznaczony przez $M$, jest osiągnięty.
+Z własności iloczynu i sumy mamy
+$\operatorname{LM}(f)\preceq M$.
+
+Przypuśćmy, że $\operatorname{LM}(f)\prec M$.
+Po zmianie kolejności składników niech pierwsze $t$ składników
+będzie dokładnie tymi, których jednomian wiodący to $M$.
+Wtedy $1\le t\le N$ i, oznaczając
+$b_\ell=c_\ell\operatorname{LC}(g_{i_\ell})$ dla $1\le\ell\le t$,
+otrzymujemy $\sum_{\ell=1}^t b_\ell=0$:
+jest to współczynnik przy $M$ w $f$.
+Dla każdego $1\le\ell\le t$ definiujemy wielomian
+\[
+ H_\ell=\frac{M/\operatorname{LM}(g_{i_\ell})}
+                   {\operatorname{LC}(g_{i_\ell})}g_{i_\ell}.
+\]
+Iloraz jednomianów istnieje, bo
+$m_\ell\operatorname{LM}(g_{i_\ell})=M$.
+Pierwsze $t$ składników mają sumę
+\[
+ \sum_{\ell=1}^t b_\ell H_\ell
+   =\sum_{\ell=2}^t b_\ell(H_\ell-H_1).
+\]
+Dla $2\le\ell\le t$ i $i_\ell=i_1$ różnica $H_\ell-H_1$ jest zerowa.
+W przeciwnym razie, kładąc
+$L=\operatorname{lcm}(\operatorname{LM}(g_{i_\ell}),
+                       \operatorname{LM}(g_{i_1}))$,
+mamy $L\mid M$ oraz
+$H_\ell-H_1=(M/L)S(g_{i_\ell},g_{i_1})$.
+Wstawiamy otrzymane wcześniej przedstawienie tego
+S-wielomianu. Każdy jego niezerowy składnik $ag_k$, gdzie
+$a=a_{i_\ell i_1 k}$ i $1\le k\le s$,
+ma jednomian wiodący mniejszy od $L$, więc po pomnożeniu
+przez $M/L$ i niezerowy skalar $b_\ell$ ma jednomian
+wiodący mniejszy od $M$. Po rozwinięciu $a$ na jednomiany
+każdy powstały niezerowy składnik ma tę samą ścisłą
+nierówność, ponieważ jego jednomian wiodący nie przekracza
+jednomianu wiodącego odpowiedniego iloczynu $ag_k$
+po pomnożeniu przez $M/L$.
+Pozostałe składniki, o indeksach $\ell>t$, już miały
+jednomiany wiodące mniejsze od $M$. Otrzymaliśmy zatem
+przedstawienie $f$ w wymaganej postaci, w którym wszystkie
+jednomiany wiodące są mniejsze od $M$. Jest ono niepuste,
+bo $f\ne0$. Przeczy to wyborowi najmniejszego $M$.
+
+W konsekwencji $\operatorname{LM}(f)=M$.
+Pewien składnik wybranego przedstawienia osiąga $M$,
+zatem jego generator $g_{i_\ell}$ spełnia
+$\operatorname{LM}(g_{i_\ell})\mid\operatorname{LM}(f)$.
+Ponieważ $f$ było dowolnym niezerowym elementem $I$,
+Definicja~\ref{ap:def:groebner-basis} daje (i).
+Dla $s=0$ ideał jest zerowy, baza pusta, a warunek (ii)
+nie zawiera par; oba warunki są spełnione.
+\end{proof}
+
+\section{Algorytm Buchbergera}
+\begin{twierdzenie}[Skończoność i poprawność algorytmu Buchbergera]
+\label{ap:thm:buchberger-algorithm}
+Niech $I=(f_1,\ldots,f_m)\triangleleft A$,
+gdzie $m\in\mathbb N_0$ i $f_i\in A$ dla $1\le i\le m$.
+Procedura opisana poniżej kończy się po skończenie wielu
+krokach i zwraca bazę Gröbnera ideału $I$.
+Jeśli elementy $K$ mają skończone reprezentacje, na których
+efektywnie wykonujemy dodawanie, odejmowanie, mnożenie,
+dzielenie przez element niezerowy oraz test równości z zerem,
+a także efektywnie porównujemy jednomiany względem $\prec$,
+procedura jest algorytmem obliczeniowym na skończonych
+przedstawieniach wielomianów. Bez tych warunków twierdzenie
+dotyczy abstrakcyjnej skończoności procedury.
+\end{twierdzenie}
+\begin{proof}
+Usuwamy z wejściowej listy wielomiany zerowe.
+Niech $g_1,\ldots,g_s$ będzie aktualną listą, początkowo
+listą po usunięciu zer. Symbol $s$ oznacza jej aktualną
+długość, zwiększaną o jeden po każdym dopisaniu reszty.
+Dla aktualnej listy badamy wszystkie pary $(i,j)$,
+$1\le i<j\le s$, w kolejności rosnącego $i$, a dla
+ustalonego $i$ w kolejności rosnącego $j$.
+Dla każdej obliczamy S-wielomian i jego resztę z dzielenia
+przez aktualną listę (Twierdzenie~\ref{ap:thm:multivariate-division}).
+Jeżeli wszystkie reszty są zerowe, zwracamy zbiór
+elementów aktualnej listy. Gdy napotkamy pierwszą niezerową
+resztę $r$, dopisujemy ją na końcu listy i zaczynamy
+badanie wszystkich par od nowa.
+
+Przez cały czas aktualna lista generuje $I$.
+Na początku wynika to z usunięcia zer. Jeżeli aktualna
+lista generuje $I$, to S-wielomian należy do $I$, a jego
+reszta jest różnicą S-wielomianu i kombinacji elementów
+listy. Zatem reszta także należy do $I$; jej dopisanie
+nie zmienia generowanego ideału.
+
+Przy każdej niezerowej reszcie zmienia się jednak ideał
+jednomianowy generowany przez jednomiany wiodące
+elementów listy. Jeżeli przed dopisaniem reszty jest to
+$J=(\operatorname{LM}(g_1),\ldots,\operatorname{LM}(g_s))$,
+to po dopisaniu otrzymujemy
+$J'=J+(\operatorname{LM}(r))$. Ponieważ żaden jednomian
+reszty nie jest podzielny przez żaden z dotychczasowych
+jednomianów wiodących, Lemat~\ref{ap:lem:monomial-membership}
+daje $\operatorname{LM}(r)\notin J$. Zatem
+$J\subsetneq J'$.
+Nieskończenie wiele dopisań wytworzyłoby ściśle rosnący
+ciąg ideałów pierścienia noetherowskiego $A$,
+co jest niemożliwe na mocy warunku łańcucha
+(Twierdzenie~\atlasref{AP-03::aa:tw:noetherian-acc}{AP-03: warunek łańcucha}).
+Każde badanie jednej pary kończy się dzięki skończoności
+dzielenia, a aktualna lista ma skończenie wiele par.
+Przy założonych warunkach efektywności wszystkie pojedyncze
+operacje na wielomianach są wykonalne na listach niezerowych
+współczynników i wektorów wykładników: mnożenie dodaje
+wektory, dodawanie zbiera współczynniki, test zerowości usuwa
+wyrazy zerowe, a porównanie wyznacza jednomian wiodący.
+Podzielność i najmniejszą wspólną wielokrotność obliczamy
+współrzędnie na wykładnikach.
+Ponieważ dopisań jest skończenie wiele, procedura kończy
+się po skończenie wielu operacjach.
+
+Przy zakończeniu wszystkie reszty S-wielomianów
+dla końcowej listy są zerowe. Kryterium Buchbergera
+(Twierdzenie~\ref{ap:thm:buchberger-criterion}) dowodzi,
+że zwracany zbiór jest bazą Gröbnera generowanego
+przez tę listę ideału, który jest równy $I$.
+Dla wejścia składającego się wyłącznie z zer (w tym
+wejścia pustego) lista jest pusta, nie ma par i wynikiem
+jest pusta baza ideału zerowego.
+\end{proof}

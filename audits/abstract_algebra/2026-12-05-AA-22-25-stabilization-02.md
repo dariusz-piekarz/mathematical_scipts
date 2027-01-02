@@ -1,0 +1,44 @@
+# AA-22–25 — drugi czysty odczyt stabilizacyjny, 2026-12-05
+
+Odrębny ponowny odczyt czterech pełnych źródeł na 09a41a9ab91376f3e48b3019cef78552b994f975. Wszystkie cztery bloby i wszystkie 22 unikatowe bloby zależności zapisane w pierwszej stabilizacji potwierdzono ponownie (odczyt plików i katalogów na tym samym SHA). Uwzględniono aktualne AGENTS.md, DG-01, standard E i terminologię. Nie wykryto koniecznej poprawki matematycznej, nie zmieniono TeX, nie dodano przykładów.
+
+| AA | Blob | Dowody | Przykłady | Uwagi | Etykiety | Odsyłacze | Stabilizacja |
+|---|---|---:|---:|---:|---:|---:|---:|---|
+| 22 | bdc116b28c4518d16167e295ef5fd15c055cdb9d | 3 | 7 | 0 | 9 | 5 | 2/2 |
+| 23 | 89246f6082d4d103f9d43dcc6c9c5c628983b21e | 10 | 7 | 1 | 20 | 14 | 2/2 |
+| 24 | a215d508df87b646b56eb52690c70e25b34d3e31 | 11 | 9 | 1 | 23 | 24 | 2/2 |
+| 25 | 31086ba7943f63da334cfdf746db8b6ef6f23caf | 6 | 3 | 1 | 13 | 13 | 2/2 |
+
+## Drugi odczyt: pokrycie
+- AA-22: ponownie sprawdzono moniczność zmiany trójkątnej (waga największego jednomianu i współczynnik 1 niezależnie od charakterystyki), odwrotne podstawienia, indukcję po liczbie generatorów z przypadkami n=0 i n=1, możliwość zastosowania indukcji do niezerowej podalgebry, iloczyny generatorów modułów. Wniosek o stopniu transcendencji: wyznacznik anihiluje 1 nawet przy niewolnym module, ciało elementów algebraicznych i niezależność parametrów. Wszystkie siedem przykładów: wagi (2M>3 i kontrprzykład X1-X2), F2 (kwadrat nie ma wyrazu mieszanego, stopień 8), parabola (jednoznaczność reszty i iniekcja K[x]), hiperbola (u odwracalne, s=u+u^{-1}, moniczna relacja), K(t) (h=1+tD niejednostkowy i względnie pierwszy z D), nilpotenty i algebra XY=0 (s niezależny przez iloraz, x²=sx). Brak ukrytego założenia nieskończoności K lub bycia dziedziną w samym twierdzeniu; wniosek o Frac wyraźnie ograniczony do dziedzin.
+- AA-23: wszystkie dziesięć dowodów (wymiar zero, odpowiedniość ilorazowa, monotoniczność, nilradykał, lokalizacja, jej wymiar, wysokość, PID, płaszczyzna, iloczyn). Sprawdzono właściwość ideałów, niezerowość lokalizacji, odzwierciedlanie inkluzji i przypadek nieskończonego kresu. Dla płaszczyzny osobno przypadek f lub g stałego w K(U)[V], poprawny kierunek podzielności współczynników z bf=ag, tożsamość Bézouta po usunięciu mianowników, przypadek stałego h lub k i wybór g0 niepodzielnego przez f. W iloczynie rozłączne rodziny ideałów przez e,f. Siedem przykładów: Z i K, osie xy=0 (cały łańcuch w jednym składniku, minimalność), dwa maksymalne ideały o wysokościach 1 i 2, Z/6, K[T]/(T²), nieskończona liczba zmiennych i lokalizacja Z. Rysunek w źródle zgodny z podpisem (rzeczywisty przekrój, nie ogólne punkty K). Uwaga o wymiarze wielomianów: dolne ograniczenie nie używa późniejszej równości, górne odłożone do AA-24.
+- AA-24: jedenaście dowodów: równoważność kryterium monicznego, zamknięcie działań i przechodniość, skończenie generowana algebra, maksymalność, lying over, going up, nieporównywalność, skończoność włókien, niezmienniczość wymiaru, wymiar wielomianów, wymiar algebry. Ponownie sprawdzono szczególnie macierz dołączoną nad B (rachunek można czytać w B^r, podmoduł M jest stabilny względem A[b]), przypadek stopnia 1 w dowodach minimalnych równań, niezerowość B po lokalizacji, ścisłość przy podnoszeniu i kontrakcji, dwa wzory na izomorfizm włókna z lokalizacją (zbilansowanie, reprezentanci, t odwracalne), CRT i ograniczenie r≤m. Przy indukcji wymiaru f jest niestały, zanurzenie pierścienia o n-1 zmiennych wynika z moniczności i długość łańcucha po ilorazie wynosi r-1. Przykłady: równanie T²-6T+1 i parzystość dla 1/2; domknięcie algebraiczne F2 z podciałami o 2^m elementach; rozkład 5 (dwa jądra, rozróżnienie i kontrakcja; górna granica 2 z generatorów 1,i), 3 (brak pierwiastków), 2 (jedyny ideał pierwszy, (1+i)^2=2i); lokalizacja Z[1/2]; oba przykłady ostrza (oddzielne parzyste i nieparzyste potęgi, Frac, domknięcie całkowite K[t], niegłówność przez wykładnik 1); kontrprzykład z Q. Uwaga o skończoności włókien nie miesza całkowitości ze skończonością modułową. Nie stwierdzono zależności kołowej AA-22→AA-24.
+- AA-25: ponownie sprawdzono definicję PGL2, wierność, utożsamienie PSL2, dokładnie dwa punkty stałe dla elementu skończonego rzędu i cykliczność stabilizatora (afiniczna średnia, pierwiastki z jedności); równanie orbit i ograniczenia 2≤r≤3; podgrupa indeksu 2; identyfikację wszystkich pięciu typów, łącznie z D2. Dla S4 jądro działania na Sylow 3 dzieli 6, wykluczenie 3 i centralnej inwolucji; dla A5 sprawdzono 15 inwolucji, centralizator 4, pięć Sylow 2, dziesięć Sylow 3 i sprzeczności dla jądra o rzędzie dzielącym 12. Lemat SU2→SO3: zachowanie normy, spójność, jądro, orientacja obrotu z macierzy diagonalnej, dowód surjekcji przez oś. Przykłady: C_n/D_n, 12 i 24 macierze (znaki, permutacje, wierność), dwudziestościan (ponownie przeliczono iloczyny skalarne i det B=2φ²; dodatkowa kontrola numeryczna 25 iloczynów zgodna z tabelą, nie zastępuje rachunku symbolicznego). Sprawdzono rząd obrotu 5, iniekcję stabilizatora do pięciu sąsiadów i rząd grupy 60. Uwaga o realizowalności sygnatur oraz wniosek o prymitywności i orbitach 4,6,12 poprawne; DA-08 jest kontekstem i definicją, nie dowodem klasyfikacji.
+
+## Kontrola statyczna i zgodność zależności
+30 dowodów, 26 jawnych przykładów, 3 uwagi i argumenty poza proof. 65 etykiet, wszystkie środowiska zbilansowane, 56/56 odsyłaczy o jednoznacznych celach w sprawdzonym zbiorze 11 plików. Powtórzono kontrolę źródeł, nie globalną walidację całej Biblioteki. Zależności zgodne z pierwszym odczytem:
+- `chapters/pl/abstract_algebra/09-pierscienie-idealy-i-homomorfizmy.tex`: `ee2571b14268c5b02146afc91da7cea83eb03fa7`
+- `chapters/pl/abstract_algebra/10-podzielnosc-dziedziny-euklidesowe-i-idealy-glowne.tex`: `5fa370873608b7ff6220eb9c90ebb7d2fa6a21bc`
+- `chapters/pl/abstract_algebra/11-pierscienie-wielomianow-i-kryteria-nierozkladalnosci.tex`: `2f2acd42686a863c26294c0dcdf44ccad76a0954`
+- `chapters/pl/abstract_algebra/16-moduly-homomorfizmy-ciagi-dokladne-i-moduly-rzutowe.tex`: `c5875d5f80df3dfc69a7842c8afc1b8c22c1a794`
+- `chapters/pl/abstract_algebra/19-ciala-ulamkow-i-konstrukcje-liczb.tex`: `6c3168fdb5170625112b35f855137f31011dc7ee`
+- `chapters/pl/abstract_algebra/21-algebraiczna-niezaleznosc-i-bazy-transcendencji.tex`: `6ca214b4608359ce02ebbe42c5fb2e8368852f8c`
+- `chapters/pl/linear_algebra/06-wyznaczniki-macierzy.tex`: `ca2041609035de1bbe8ce390ccc23c0369d726fb`
+- `chapters/pl/galois_theory/01-rozszerzenia-cial-i-ciala-rozkladu-wielomianow.tex`: `7f5a40d32455edb3dd1958b3f1561892d33b8218`
+- `chapters/pl/algebraic_geometry/04-algebra-przemienna-snopy-i-krzywe-algebraiczne.tex`: `f41dfeca18ed712e032b1c87d5374f7d71e3a789`
+- `chapters/pl/abstract_algebra/12-pierwiastniki-idealow-i-lokalizacja-pierscieni.tex`: `3b434de8c555b8ed7c86141e4f25947a94a77f74`
+- `chapters/pl/abstract_algebra/18-iloczyn-tensorowy-modulow-i-jego-wlasnosci.tex`: `f2c0ed703de75c1b74d52eeeffc8bbd5dd3af16f`
+- `chapters/pl/abstract_algebra/22-lemat-normalizacyjny-noether.tex`: `bdc116b28c4518d16167e295ef5fd15c055cdb9d`
+- `chapters/pl/abstract_algebra/23-wymiar-krulla-i-lancuchy-idealow-pierwszych.tex`: `89246f6082d4d103f9d43dcc6c9c5c628983b21e`
+- `chapters/pl/algebraic_geometry/03-punkty-osobliwe-i-geometria-lokalna-krzywych-algebraicznych.tex`: `0c592cd50458d9d4b24101e242012de536a46bf3`
+- `chapters/pl/abstract_algebra/01-grupy-podgrupy-i-grupy-cykliczne.tex`: `e9ff5505eae1f7b39d5f686122f8afc7f0f5ba5e`
+- `chapters/pl/abstract_algebra/02-warstwy-lagrange-euler-i-grupy-ilorazowe.tex`: `2423971275a161e72b43a34fa15c80d47a1af6e7`
+- `chapters/pl/abstract_algebra/03-dzialania-grup-orbity-i-rownanie-klas.tex`: `46d02659ef36db23bcc2cc68f95999673a5ad36a`
+- `chapters/pl/abstract_algebra/04-twierdzenia-cauchyego-i-sylowa.tex`: `570163973a744a4221fd8122b90efccaaaa0ec6c`
+- `chapters/pl/abstract_algebra/06-iloczyny-proste-polproste-i-rozszerzenia-grup.tex`: `0abb4bd203091b06cc089a1bcabc85576d687b4f`
+- `chapters/pl/linear_algebra/13-ortogonalnosc-i-rzuty.tex`: `667e439d8792bb6b55a2c0ceabb278fa7fe83533`
+- `chapters/pl/linear_algebra/14-wartosci-wlasne-diagonalizacja-i-twierdzenie-spektralne.tex`: `55315dd98593584d2a002ac253c0caf29512d136`
+- `chapters/pl/differential_algebra/08-trzeci-przypadek-kovacica-i-skonczone-grupy-galois.tex`: `68b9b66d9722f2d4904373dd6493146f4c2458ce`
+
+## Pozostałe
+Sceptyczny +1 na niezmienionych źródłach, potem odbiór techniczny. Manifest AA wciąż nieaktualny; przed CI uruchomić kanoniczny generator i --check, sprawdzić testy historycznych odsyłaczy po migracji. Odsyłacze do nazwanych wcześniejszych twierdzeń (np. CRT, Sylow) można uzupełnić o istniejące etykiety podczas technicznego uzgadniania odsyłaczy z kontrolą niezmienności znaczenia. Nie wykonano pełnego CI, kompilacji ani wizualnego odbioru PDF. Bez formalnego E3/DG-01 i bez rozszerzenia zakresu. 

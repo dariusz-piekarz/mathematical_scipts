@@ -1,0 +1,961 @@
+% PRMO-14
+\chapter{Programowanie półokreślone (SDP)}
+\label{prmo:ch:semidefinite-programming}
+\providecommand{\atlasref}[2]{#2}
+
+Programowanie półokreślone
+używa stożka
+macierzy dodatnio
+półokreślonych
+do opisu
+wypukłych zbiorów
+dopuszczalnych.
+Pozwala zapisać
+warunki macierzowe
+z teorii sterowania,
+ograniczenia spektralne
+oraz wypukłe
+relaksacje zagadnień
+niewypukłych.
+Korzystamy z
+algebry liniowej
+i teorii dualności
+stożkowej,
+nie powtarzając
+całego rachunku
+blokowego.
+
+\section{Postacie programów półokreślonych}
+
+Niech \(n\geq1\).
+Przez \(\mathbb S^n\)
+oznaczamy rzeczywistą
+przestrzeń macierzy
+symetrycznych
+\(n\times n\).
+Wprowadzamy
+iloczyn skalarny
+\[
+ \langle X,Y\rangle=\operatorname{tr}(XY).
+\]
+Jest to iloczyn
+Frobeniusa ograniczony
+do macierzy
+symetrycznych.
+Stożek
+\[
+ \mathbb S_+^n=\{X\in\mathbb S^n:X\succeq0\}
+\]
+jest domknięty,
+wypukły i samodualny
+w tym iloczynie
+skalarnym.
+Dowód samodualności
+dla macierzy
+rzeczywistych
+przywołano w
+Przykładzie~\ref{prmo:ex:conic-positive-gap}
+i działa on w
+dowolnym skończonym
+wymiarze.
+
+\begin{definicja}[Program półokreślony w postaci śladowej]
+\label{prmo:def:sdp-standard}
+Dla macierzy
+\(C,A_1,\ldots,A_m\in\mathbb S^n\)
+i \(b\in\mathbb R^m\)
+program półokreślony
+w postaci śladowej to
+\[
+ \begin{aligned}
+ &\min_{X\in\mathbb S^n}&&\langle C,X\rangle,\\
+ &\text{przy}&&\langle A_i,X\rangle=b_i
+                                     \quad(1\leq i\leq m),\\
+ &&& X\succeq0.
+ \end{aligned}
+\]
+Dla \(m=0\)
+rodzinę równań
+pomijamy.
+\end{definicja}
+
+Niech
+\(\mathcal A:\mathbb S^n\to\mathbb R^m\)
+będzie odwzorowaniem
+liniowym zdefiniowanym
+przez
+\[
+ \mathcal A(X)=
+ (\langle A_1,X\rangle,\ldots,\langle A_m,X\rangle).
+\]
+Wtedy dla \(y\in\mathbb R^m\)
+mamy
+\[
+ \mathcal A^*(y)=\sum_{i=1}^m y_iA_i.
+\]
+Stosując
+dualność stożkową
+z PRMO-11,
+otrzymujemy
+problem dualny
+\[
+ \max\{b^{\mathsf T}y:
+         C-\sum_{i=1}^m y_iA_i\succeq0,\ y\in\mathbb R^m\}.
+\]
+Macierz
+\(S=C-\mathcal A^*(y)\)
+nazywamy
+luzem dualnym.
+Dla dopuszczalnej
+pary \((X,y)\)
+luka wynosi
+\begin{equation}
+\label{prmo:eq:sdp-gap}
+ \langle C,X\rangle-b^{\mathsf T}y
+      =\operatorname{tr}(SX)\geq0.
+\end{equation}
+
+W wielu zastosowaniach
+zmienną jest
+nie macierz,
+lecz wektor
+współczynników
+\(x\in\mathbb R^d\).
+Typowa postać
+wygląda następująco:
+\[
+ \min\{c^{\mathsf T}x:
+             F_0+\sum_{i=1}^d x_iF_i\succeq0\},
+ \qquad F_0,\ldots,F_d\in\mathbb S^n.
+\]
+Liniowe nierówności
+macierzowe
+są podstawowymi
+obiektami w tej
+postaci.
+Porównaj
+\atlasref{TS-25::def:ts25-lmi}{TS-25: definicję LMI}.
+Można również
+dodawać równości
+afiniczne oraz
+wiele ograniczeń
+macierzowych:
+każde stanowi
+osobny blok stożka.
+
+\begin{stwierdzenie}[Problem dualny do afinicznej LMI]
+\label{prmo:prop:affine-lmi-dual}
+Dla
+\(c\in\mathbb R^d\)
+i swobodnej
+zmiennej
+\(x\in\mathbb R^d\)
+problem dualny do
+powyższego zadania
+ma postać
+\[
+ \max\left\{-\langle F_0,Z\rangle:
+        Z\succeq0,\quad \langle F_i,Z\rangle=c_i
+                                       \ (1\leq i\leq d)\right\}.
+\]
+\end{stwierdzenie}
+\begin{proof}
+Wprowadzamy
+\(M=F_0+\sum_i x_iF_i\in\mathbb S_+^n\).
+Stożkowy warunek
+\(M\succeq0\)
+i równanie
+\(\sum_i x_iF_i-M=-F_0\)
+dają postać
+standardową
+na stożku
+\(\mathbb R^d\times\mathbb S_+^n\).
+Stożek dualny
+to
+\(\{0\}\times\mathbb S_+^n\).
+Sprzężenie
+odwzorowania
+równościowego
+wysyła
+\(Z\in\mathbb S^n\)
+na
+\[
+ ((\langle F_i,Z\rangle)_{i=1}^d,-Z).
+\]
+Koszt prymalny
+ma wektor
+\((c,0)\).
+Warunek dualny
+jest równoważny
+\(c_i=\langle F_i,Z\rangle\)
+i \(Z\succeq0\),
+a cel dualny
+to
+\(-\langle F_0,Z\rangle\).
+\end{proof}
+
+Powyższe warunki
+nie gwarantują
+same przez się
+braku luki
+dla każdego
+zadania SDP.
+Stosujemy
+warunki regularności
+z PRMO-11.
+
+\section{Komplementarność macierzowa}
+
+W przypadku SDP
+komplementarność
+stożkowa
+ma silniejszą
+interpretację
+algebraiczną
+niż sama
+równość jednego
+skalaru.
+
+\begin{twierdzenie}[Komplementarność dla macierzy dodatnio półokreślonych]
+\label{prmo:thm:sdp-complementarity}
+Niech
+\(X,S\in\mathbb S_+^n\).
+Następujące
+warunki są
+równoważne:
+\[
+ \operatorname{tr}(XS)=0,
+ \qquad XS=0,
+ \qquad SX=0,
+ \qquad \operatorname{im}X\subseteq\ker S.
+\]
+\end{twierdzenie}
+\begin{proof}
+Z twierdzenia
+spektralnego
+istnieją
+symetryczne,
+dodatnio
+półokreślone
+pierwiastki
+\(X^{1/2},S^{1/2}\),
+oraz
+\[
+ \operatorname{tr}(XS)
+ =\operatorname{tr}(X^{1/2}SX^{1/2})
+ =\|S^{1/2}X^{1/2}\|_F^2,
+\]
+gdzie
+\(\|M\|_F^2=\operatorname{tr}(M^{\mathsf T}M)\)
+jest kwadratem
+normy Frobeniusa.
+Ostatnia równość
+wynika z
+\((S^{1/2}X^{1/2})^{\mathsf T}
+ S^{1/2}X^{1/2}=X^{1/2}SX^{1/2}\).
+Jeżeli ślad
+jest zerowy,
+to
+\(S^{1/2}X^{1/2}=0\).
+Mnożąc
+z lewej strony
+przez \(S^{1/2}\)
+i z prawej
+przez \(X^{1/2}\),
+otrzymujemy
+\(SX=0\).
+Przez transpozycję
+\(XS=0\).
+Odwrotnie,
+każda z tych
+równości
+implikuje
+\(\operatorname{tr}(XS)=0\).
+Równość \(SX=0\)
+jest równoważna
+temu, że \(S\)
+zeruje każdy
+wektor z obrazu \(X\).
+\end{proof}
+
+W szczególności
+dla optymalnej
+pary SDP
+o luce zero
+sumy rzędów
+spełniają
+\[
+ \operatorname{rk}X+\operatorname{rk}S\leq n.
+\]
+Wynika to z
+inkluzji obrazu
+w jądro oraz
+twierdzenia
+o rzędzie
+i wymiarze jądra.
+Nie zakładamy
+automatycznie
+równości w tym
+oszacowaniu.
+
+Warunek Slatera
+dla standardowego
+SDP ma prostą
+postać:
+istnieje
+\(X_0\succ0\)
+z
+\(\mathcal A(X_0)=b\).
+Jeżeli
+\(A_1,\ldots,A_m\)
+są liniowo
+niezależne,
+\(\mathcal A\)
+jest suriektywne
+i przy skończonej
+wartości
+Twierdzenie~\ref{prmo:thm:conic-primal-slater}
+daje osiągane
+optimum dualne
+i brak luki.
+Symetrycznie
+istnienie
+\(y_0\) z
+\(C-\mathcal A^*(y_0)\succ0\)
+oraz
+dopuszczalność
+prymalna
+dają osiągane
+minimum i brak
+luki na mocy
+Twierdzenia~\ref{prmo:thm:conic-dual-slater}.
+Nie wolno
+zastępować tych
+założeń samą
+dodatnią
+półokreślonością.
+
+Już w PRMO-11
+w
+Przykładzie~\ref{prmo:ex:conic-positive-gap}
+widzieliśmy
+skończone wartości
+prymalną jeden
+i dualną zero,
+oraz zmianę
+problemu dualnego
+po redukcji
+eksponowanej
+ściany.
+W
+Przykładzie~\ref{prmo:ex:conic-weak-infeasibility}
+badaliśmy
+słabo niedopuszczalny
+SDP, w którym
+nie ma ścisłego
+certyfikatu
+Farkasa.
+Oba zjawiska
+odróżniają SDP
+od LP.
+
+\section{Reprezentacje blokowe i spektralne}
+
+Jednym z głównych
+narzędzi modelowania
+SDP jest
+dopełnienie Schura.
+Nie powtarzamy
+dowodów
+kryteriów blokowych
+z algebry liniowej;
+wykorzystujemy
+je do budowania
+konkretnych modeli.
+
+\begin{stwierdzenie}[Epigraf macierzowy i dopełnienie Schura]
+\label{prmo:prop:sdp-schur-epigraph}
+Niech
+\(U\in\mathbb S^p\)
+będzie dodatnio
+określona,
+\(V\in\mathbb R^{p\times q}\),
+\(W\in\mathbb S^q\).
+Wtedy
+\[
+ \begin{pmatrix}U&V\\V^{\mathsf T}&W\end{pmatrix}
+ \succeq0
+ \quad\Longleftrightarrow\quad
+ W-V^{\mathsf T}U^{-1}V\succeq0.
+\]
+W szczególności
+dla \(z\in\mathbb R^p\)
+i \(t\in\mathbb R\)
+mamy
+\[
+ \begin{pmatrix}U&z\\z^{\mathsf T}&t\end{pmatrix}
+ \succeq0
+ \quad\Longleftrightarrow\quad
+ t\geq z^{\mathsf T}U^{-1}z.
+\]
+\end{stwierdzenie}
+\begin{proof}
+Wynika to z
+kongruencji
+macierzowej
+i kryterium
+dopełnienia Schura
+z
+\atlasref{LA-16::thm:lin-positive-block-generalized-schur}{LA-16: kryterium Schura z blokiem osobliwym}
+w szczególnym
+przypadku
+odwracalnego \(U\).
+Wtedy uogólniona
+pseudoodwrotność
+jest zwykłą
+odwrotnością,
+a warunek
+na obraz bloku
+jest automatyczny.
+Dla \(q=1\)
+otrzymujemy drugi
+wzór.
+\end{proof}
+
+Jeżeli \(U\)
+jest zmienną
+macierzową,
+warunek blokowy
+pozostaje LMI
+w \(U,z,t\).
+Nie trzeba
+obliczać
+\(U^{-1}\)
+jawnie.
+Należy jednak
+zapewnić założenie
+\(U\succ0\),
+jeżeli chcemy
+interpretować
+epigraf przez
+zwykłą odwrotność.
+Dla \(U\succeq0\)
+osobliwej poprawne
+kryterium
+z LA-16 wymaga
+dodatkowo warunku
+\(\operatorname{im}V
+ \subseteq\operatorname{im}U\)
+i użycia
+pseudoodwrotności.
+
+\begin{stwierdzenie}[Norma operatorowa jako LMI]
+\label{prmo:prop:sdp-operator-norm}
+Dla
+\(B\in\mathbb R^{p\times q}\)
+i \(t\in\mathbb R\),
+przy \(p,q\geq1\),
+nierówność
+\(\|B\|_{2\to2}\leq t\)
+jest równoważna
+\[
+ \begin{pmatrix}
+ tI_p&B\\ B^{\mathsf T}&tI_q
+ \end{pmatrix}\succeq0.
+\]
+\end{stwierdzenie}
+\begin{proof}
+Jeżeli \(t>0\),
+kryterium Schura
+daje równoważność
+z
+\[
+ tI_q-\frac1t B^{\mathsf T}B\succeq0,
+\]
+czyli
+\(B^{\mathsf T}B\preceq t^2I_q\).
+Z definicji
+normy operatorowej
+w LA-18
+lub rozkładu SVD
+\(B^{\mathsf T}B\preceq t^2I_q\)
+jest równoważne
+\(\|B\|_{2\to2}\leq t\).
+Jeżeli \(t<0\),
+macierz blokowa
+ma ujemne
+elementy diagonalne,
+a nierówność
+normowa również
+nie zachodzi.
+Jeżeli \(t=0\),
+dodatnia
+półokreśloność
+macierzy blokowej
+wymusza \(B=0\):
+każda podmacierz
+główna rozmiaru dwa
+o zerowych elementach
+diagonalnych
+musi mieć zerowy
+element pozadiagonalny.
+Warunek normowy
+także sprowadza
+się do \(B=0\).
+\end{proof}
+
+Dla symetrycznej
+macierzy
+\(M\in\mathbb S^n\)
+na mocy
+twierdzenia
+spektralnego
+mamy również
+\[
+ \lambda_{\max}(M)\leq t
+                 \quad\Longleftrightarrow\quad
+ tI_n-M\succeq0.
+\]
+Minimalizację
+największej wartości
+własnej macierzy
+afinicznie zależnej
+od zmiennych
+można więc
+zapisać jako
+SDP w postaci
+epigrafowej.
+Wypukłość
+funkcji spektralnych
+i funkcjonałów
+śladowych badano
+w
+\atlasref{AWY-27::awy:thm:trace-functional-convex}{AWY-27: twierdzeniu o wypukłości funkcjonału śladu}.
+Tutaj korzystamy
+z reprezentacji
+macierzowych,
+aby przejść
+do programów
+optymalizacyjnych.
+
+\begin{przyklad}[Dokładna minimalizacja największej wartości własnej]
+\label{prmo:ex:sdp-largest-eigenvalue}
+Rozważmy problem
+\[
+ \min\left\{t:
+             \begin{pmatrix}t&-2\\-2&t\end{pmatrix}
+                                                    \succeq0\right\}.
+\]
+Macierz ma wartości
+własne \(t-2\)
+oraz \(t+2\),
+więc minimum
+wynosi dwa.
+Dla postaci afinicznej
+\(F_0=\begin{pmatrix}0&-2\\-2&0\end{pmatrix}\),
+\(F_1=I_2\),
+\(c=1\),
+problem dualny ze
+Stwierdzenia~\ref{prmo:prop:affine-lmi-dual}
+to
+\[
+ \max\{-\langle F_0,Z\rangle:
+                      Z\succeq0,\ \operatorname{tr}Z=1\}.
+\]
+Macierz
+\[
+ Z_* = \frac12\begin{pmatrix}1&1\\1&1\end{pmatrix}
+\]
+jest dopuszczalna,
+a jej wartość
+dualna wynosi
+\(4\cdot(1/2)=2\).
+Dla \(t_*=2\)
+iloczyn
+\(Z_*(F_0+t_*I_2)\)
+jest macierzą zerową,
+co potwierdza
+komplementarność.
+\end{przyklad}
+
+\section{Podniesienie do macierzy rzędu jeden}
+
+Niech
+\(x\in\mathbb R^n\).
+Każdy iloczyn
+kwadratowy
+\(x_ix_j\)
+jest elementem
+macierzy
+\(X=xx^{\mathsf T}\).
+Dla symetrycznej
+macierzy \(Q\)
+mamy
+\[
+ x^{\mathsf T}Qx=\langle Q,X\rangle.
+\]
+Funkcja kwadratowa
+staje się liniowa
+w nowej zmiennej
+macierzowej,
+lecz relacja
+\(X=xx^{\mathsf T}\)
+nie jest wypukła.
+
+\begin{twierdzenie}[Dokładne podniesienie i relaksacja]
+\label{prmo:thm:sdp-rank-one-lifting}
+Rozważmy problem
+\[
+ \inf\{x^{\mathsf T}Q_0x+c_0^{\mathsf T}x+\gamma_0:
+    x^{\mathsf T}Q_ix+c_i^{\mathsf T}x+\gamma_i\leq0
+                       \ (1\leq i\leq m)\},
+\]
+gdzie wszystkie
+macierze
+\(Q_i\in\mathbb S^n\),
+\(c_i\in\mathbb R^n\),
+\(\gamma_i\in\mathbb R\),
+\(m\geq0\).
+Niech
+\[
+ Y=\begin{pmatrix}1&x^{\mathsf T}\\x&X\end{pmatrix},
+ \qquad
+ C_i=\begin{pmatrix}\gamma_i&c_i^{\mathsf T}/2\\
+                                  c_i/2&Q_i\end{pmatrix}.
+\]
+Dokładnie równoważny
+model macierzowy
+to
+\[
+ \inf\{\langle C_0,Y\rangle:
+   \langle C_i,Y\rangle\leq0\ (1\leq i\leq m),
+                  Y_{00}=1,\ Y\succeq0,\ \operatorname{rk}Y=1\},
+\]
+gdzie \(Y\in\mathbb S^{n+1}\)
+i indeksujemy
+pierwszy wiersz
+oraz kolumnę
+indeksem zero.
+Pominięcie warunku
+\(\operatorname{rk}Y=1\)
+daje relaksację
+dolną.
+Jeżeli optymalna
+macierz relaksacji
+ma rząd jeden,
+to jej pierwsza
+kolumna wyznacza
+optymalne rozwiązanie
+pierwotnego problemu.
+\end{twierdzenie}
+\begin{proof}
+Dla pierwotnego
+punktu \(x\)
+kładziemy
+\[
+ Y=\begin{pmatrix}1\\x\end{pmatrix}
+              \begin{pmatrix}1&x^{\mathsf T}\end{pmatrix}.
+\]
+Wtedy macierz
+jest dodatnio
+półokreślona,
+ma rząd jeden,
+\(Y_{00}=1\)
+i
+\[
+ \langle C_i,Y\rangle
+       =\gamma_i+c_i^{\mathsf T}x+x^{\mathsf T}Q_ix.
+\]
+Odwrotnie,
+jeżeli
+\(Y\succeq0\)
+oraz \(\operatorname{rk}Y=1\),
+z twierdzenia
+spektralnego
+istnieje
+\(v\in\mathbb R^{n+1}\)
+z \(Y=vv^{\mathsf T}\).
+Ponieważ
+\(Y_{00}=1\),
+mamy \(v_0=1\)
+lub \(v_0=-1\).
+Zmieniając znak
+całego wektora,
+możemy przyjąć
+\(v_0=1\).
+Wówczas
+\(v=(1,x)\)
+dla pewnego
+\(x\in\mathbb R^n\),
+a z ograniczeń
+śladowych
+wynikają pierwotne
+ograniczenia.
+Wartości funkcji
+celu są równe.
+To daje dokładną
+równoważność
+modeli.
+
+Po usunięciu
+warunku rzędu
+powiększamy
+zbiór dopuszczalny,
+zachowując liniowy
+koszt.
+Zatem wartość
+relaksacji nie
+przekracza wartości
+pierwotnej.
+Jeżeli minimizator
+relaksacji ma
+rząd jeden,
+to odpowiadający
+mu punkt pierwotny
+jest dopuszczalny
+i realizuje
+dolną granicę.
+Wtedy
+Stwierdzenie~\ref{prmo:prop:relaxation-bound}
+zapewnia optimum.
+\end{proof}
+
+Liniowe nierówności
+względem \(Y\)
+można zapisać
+w postaci
+standardowej
+SDP dodając
+nieujemne zmienne
+luzu, reprezentowane
+przez jednowymiarowe
+stożki PSD.
+Kluczowe
+jest to, że
+wszystkie pozostałe
+ograniczenia
+relaksacji
+są wypukłe,
+a nie wypukły
+był jedynie
+warunek rzędu.
+
+\section{Przykład relaksacji: cięcie trójkąta}
+
+\begin{przyklad}[Dokładny odstęp relaksacji SDP]
+\label{prmo:ex:sdp-triangle-gap}
+Rozważmy graf
+będący trójkątem.
+Chcemy podzielić
+jego trzy
+wierzchołki
+na dwie klasy
+tak, aby liczba
+krawędzi pomiędzy
+klasami była
+możliwie największa.
+Oznaczmy klasy
+za pomocą
+znaków
+\(x_i\in\{-1,1\}\),
+\(1\leq i\leq3\).
+Funkcja celu
+to
+\[
+ \frac12\sum_{1\leq i<j\leq3}(1-x_ix_j).
+\]
+W trójkącie
+można przeciąć
+najwyżej
+dwie krawędzie,
+a podział
+jednego wierzchołka
+od dwóch
+pozostałych
+realizuje
+dwie krawędzie.
+
+Podstawiamy
+\(X=xx^{\mathsf T}\).
+Mamy
+\(X\succeq0\),
+\(X_{ii}=1\)
+i \(\operatorname{rk}X=1\).
+Odwrotnie
+każda macierz
+dodatnio półokreślona
+rzędu jeden
+z przekątną
+równą jeden
+ma postać
+\(xx^{\mathsf T}\)
+z \(x_i\in\{-1,1\}\).
+Odrzucając
+warunek rzędu
+otrzymujemy
+relaksację górną
+(bo maksymalizujemy):
+\[
+ \max\left\{
+   \frac32-\frac12\sum_{i<j}X_{ij}:
+                     X\succeq0,\ X_{ii}=1\right\}.
+\]
+Dla \(e=(1,1,1)^{\mathsf T}\)
+dodatnia
+półokreśloność
+daje
+\[
+ 0\leq e^{\mathsf T}Xe=3+2\sum_{i<j}X_{ij}.
+\]
+Zatem
+\[
+ \frac32-\frac12\sum_{i<j}X_{ij}
+                           \leq\frac94.
+\]
+Rozważmy macierz
+\[
+ X_*=\begin{pmatrix}
+ 1&-1/2&-1/2\\
+ -1/2&1&-1/2\\
+ -1/2&-1/2&1
+ \end{pmatrix}
+ =\tfrac32 I_3-\tfrac12ee^{\mathsf T}.
+\]
+W kierunku \(e\)
+jej wartość
+własna wynosi
+zero, a na
+\(e^\perp\)
+wynosi \(3/2\).
+Zatem
+\(X_*\succeq0\),
+ma rząd dwa
+i przekątną
+równą jeden.
+Wszystkie elementy
+pozadiagonalne
+wynoszą \(-1/2\),
+stąd koszt
+relaksacji
+jest równy
+\(9/4\).
+Otrzymujemy
+dokładną lukę
+między optimum
+relaksacji i
+pierwotnym
+optimum
+równą \(1/4\).
+
+Możemy również
+wyznaczyć jawny
+certyfikat dualny.
+W tym celu
+zamiast maksymalizacji
+podanej funkcji
+minimalizujemy
+\(\sum_{i<j}X_{ij}\)
+na tym samym
+zbiorze.
+Niech
+\(C\in\mathbb S^3\)
+ma zerową
+przekątną
+i wszystkie
+elementy pozadiagonalne
+równe \(1/2\).
+Wówczas
+\(\langle C,X\rangle=\sum_{i<j}X_{ij}\).
+Dla równań
+\(X_{ii}=1\)
+wybieramy
+mnożnik
+\(y=(-1/2,-1/2,-1/2)\).
+Luz dualny
+ma postać
+\[
+ S=C-\operatorname{diag}(y)=\tfrac12ee^{\mathsf T}\succeq0.
+\]
+Wartość dualna
+wynosi \(-3/2\)
+i jest równa
+\(\langle C,X_*\rangle\).
+Ponadto
+\(SX_*=0\),
+co bezpośrednio
+potwierdza
+komplementarność
+macierzową.
+\end{przyklad}
+
+\begin{center}
+\begin{minipage}{0.94\linewidth}
+\centering
+\begin{tikzpicture}[x=1.25cm,y=1.25cm]
+\coordinate (a) at (0,1.6);
+\coordinate (b) at (-1,0);
+\coordinate (c) at (1,0);
+\draw[blue!75!black,very thick] (a)--(b) (a)--(c);
+\draw[gray!60,thick,dashed] (b)--(c);
+\fill[orange!80!black] (a) circle (3pt);
+\fill[teal!70!black] (b) circle (3pt);
+\fill[teal!70!black] (c) circle (3pt);
+\node[above] at (a) {\(+1\)};
+\node[below] at (b) {\(-1\)};
+\node[below] at (c) {\(-1\)};
+\node at (0,-.55) {\(2\)};
+\begin{scope}[shift={(4,0.65)}]
+\draw[gray!65] (0,0) circle (1);
+\foreach \ang/\lab in {90/1,210/2,330/3}
+ {\draw[blue!75!black,thick,->] (0,0)--(\ang:1)
+                                     node[pos=1.16] {\(v_{\lab}\)};}
+\node at (0,-1.2) {\(9/4\)};
+\end{scope}
+\end{tikzpicture}
+
+\small Po lewej optymalne cięcie trójkąta.
+Po prawej trzy jednostkowe wektory o kątach
+wzajemnych \(120^\circ\), których macierz
+Grama jest równa \(X_*\).
+Relaksacja pozwala na rozwiązanie rzędu dwa.
+\end{minipage}
+\end{center}
+
+Relaksacje
+półokreślone
+dostarczają
+oszacowań
+wartości nawet
+wtedy, gdy
+nie odtwarzają
+dokładnego
+punktu pierwotnego.
+Różnica między
+wartością relaksacji
+i wartością
+rozwiązania
+dopuszczalnego
+jest certyfikatem
+jakości.
+Warunek rzędu jeden
+jest tu warunkiem
+odzyskania
+pełnego rozwiązania,
+ale nie należy
+go dodawać
+do modelu
+i następnie
+nazywać takiego
+zadania wypukłym SDP.
+
+W kolejnym rozdziale
+rozwiniemy
+metody punktu
+wewnętrznego
+dla ogólnych
+programów
+stożkowych,
+wykorzystując
+bariery i
+geometrię stożków
+odpowiedniego typu.

@@ -1,5 +1,6 @@
 \chapter{Problem martyngałowy i twierdzenie Feynmana--Kaca}
 \label{ch:martingale-fk}
+\providecommand{\atlasref}[2]{#2}
 
 \section{Od generatora do prawa procesu: motywacja}
 
@@ -18,9 +19,11 @@ Lf(x)=\sum_i b_i(x)\partial_i f(x)
  +\frac12\sum_{i,j}a_{ij}(x)\partial_{ij}f(x),
  \qquad f\in C_c^2(\R^d).
 \]
-W równaniu SDE składnik $\int\nabla f(X_s)\sigma(X_s)\,\dd W_s$
-ma średnią warunkową zero. Istotą konstrukcji jest więc fakt, że
-$f(X_t)-f(X_0)-\int_0^tLf(X_s)\,\dd s$ jest martyngałem.
+W równaniu SDE przyrost składnika stochastycznego
+$\int_s^t\nabla f(X_r)\sigma(X_r)\,\dd W_r$
+ma średnią warunkową zero względem informacji w chwili $s$,
+ponieważ $f$ ma zwarty nośnik, a $\sigma$ jest ciągła. Istotą konstrukcji jest więc fakt, że
+$f(X_t)-f(X_0)-\int_0^tLf(X_s)\,\mathrm d\lambda_1(s)$ jest martyngałem.
 
 \begin{definicja}[Problem martyngałowy dla operatora $L$]
 \label{def:mp}
@@ -34,7 +37,7 @@ Mówimy, że prawo probabilistyczne $\mathbf Q$ na $\Omega_C$
 $\Law_{\mathbf Q}(Y_0)=\mu$ i dla każdej $f\in C_c^2(\R^d)$
 proces
 \[
-M_t^f=f(Y_t)-f(Y_0)-\int_0^tLf(Y_s)\,\dd s
+M_t^f=f(Y_t)-f(Y_0)-\int_0^tLf(Y_s)\,\mathrm d\lambda_1(s)
 \]
 jest martyngałem względem $(\calF_t^Y)$ na każdym skończonym
 przedziale czasu. Zakładamy przy tym całkowalność występujących
@@ -42,22 +45,50 @@ wyrażeń. Gdy $b,\sigma$ są lokalnie ograniczone, $Lf$ jest ograniczone
 ze względu na zwarty nośnik $f$, więc całkowalność jest automatyczna.
 \end{definicja}
 
+\begin{lemat}[Uzupełnienie filtracji kanonicznej]
+Dla lokalnie ograniczonych współczynników i każdego rozwiązania
+problemu martyngałowego procesy $M^f$ pozostają martyngałami
+w zwykle uzupełnionej, prawostronnie ciągłej
+filtracji naturalnej $\mathcal F_t^{\mathbf Q,+}$.
+\end{lemat}
+\begin{proof}
+Dla ustalonego $f\in C_c^2$ na każdym skończonym horyzoncie
+$|M_t^f|\le2\norm f_\infty+T\norm{Lf}_\infty$.
+Trajektorie są ciągłe, ponieważ całka ograniczonej
+funkcji czasu jest absolutnie ciągła. Uzupełnienie
+$\sigma$-ciał o zbiory zerowe nie zmienia równości
+warunkowych poza tymi zbiorami.
+Dla $s<t$ i $A\in\mathcal F_s^{\mathbf Q,+}$
+wybieramy $s_n\downarrow s$ z $s_n<t$. Zdarzenie $A$
+należy do każdego uzupełnionego $\calF_{s_n}^Y$,
+więc $\E_{\mathbf Q}[\ind A(M_t^f-M_{s_n}^f)]=0$.
+Ciągłość i ograniczenie na skończonym horyzoncie
+pozwalają przejść do granicy. Dostajemy warunek
+martyngałowy w uściślonej filtracji.
+\end{proof}
+
 \begin{uwaga}[Co jest, a czego nie ma w definicji?]
 W definicji nie występuje proces Wienera. Warunek
 martyngałowy opisuje \emph{warunkowe średnie przyrostów funkcji
 stanu}. Własność ta jest silniejsza od równości
-$\E f(Y_t)-\E f(Y_0)=\int_0^t\E Lf(Y_s)\,\dd s$:
+$\E f(Y_t)-\E f(Y_0)=\int_0^t\E Lf(Y_s)\,\mathrm d\lambda_1(s)$:
 ta ostatnia nie zawiera informacji o przeszłości $\calF_s^Y$.
 Różne prawa mogą spełniać te same słabe równania dla rozkładów
-jednowymiarowych; problem martyngałowy kontroluje całe prawo trajektorii.
+jednowymiarowych; problem martyngałowy nakłada warunki na całe
+prawo trajektorii, ale sam w sobie nie zapewnia jednoznaczności.
 \end{uwaga}
 
 \begin{twierdzenie}[SDE rozwiązuje problem martyngałowy]
 \label{th:sde-to-mp}
-Niech $b,\sigma$ będą globalnie Lipschitzowskie i niech $X$ będzie
-jedynym silnym rozwiązaniem
+Niech $b,\sigma$ będą ciągłymi (wystarcza lokalna
+ograniczoność i borelowskość) współczynnikami, a $X$
+nieeksplozywnym rozwiązaniem adaptowanym
 $\dd X_t=b(X_t)\,\dd t+\sigma(X_t)\,\dd W_t$
-z $\Law(X_0)=\mu$ oraz $\E\norm{X_0}^2<\infty$.
+z $\Law(X_0)=\mu$ względem zwykłej filtracji, jak
+w definicji~\ref{def:sde-strong}.
+W szczególności dotyczy to silnych rozwiązań dla
+globalnie Lipschitzowskich współczynników, także
+bez momentu drugiego rzędu stanu początkowego.
 Wówczas prawo procesu $X$ na $C([0,\infty);\R^d)$ rozwiązuje
 problem martyngałowy $(L,\mu)$.
 \end{twierdzenie}
@@ -65,7 +96,7 @@ problem martyngałowy $(L,\mu)$.
 Dla ustalonego $f\in C_c^2$ wzór Itô daje
 $M_t^f=\int_0^t\nabla f(X_s)\sigma(X_s)\,\dd W_s$.
 Ponieważ $\nabla f$ znika poza zwartym zbiorem, a $\sigma$ jest
-tam ograniczona, integrand jest globalnie ograniczony.
+tam ograniczona, funkcja podcałkowa jest globalnie ograniczona.
 Dlatego całka jest prawdziwym, kwadratowo całkowalnym
 martyngałem względem filtracji napędzającej. Musimy jeszcze
 uzasadnić przejście do mniejszej filtracji naturalnej.
@@ -73,8 +104,11 @@ Dla $s\le t$ i ograniczonej zmiennej $G$, mierzalnej względem
 $\sigma(X_u:u\le s)$, mamy $\E[(M_t^f-M_s^f)G]=0$,
 gdyż $G$ jest $\calF_s$-mierzalna. Jest to definicyjny
 warunek martyngałowy względem filtracji naturalnej.
-Transportując tożsamość przez odwzorowanie
-$\omega\mapsto(X_t(\omega))_{t\ge0}$ otrzymujemy
+Odwzorowanie $\omega\mapsto(X_t(\omega))_{t\ge0}$
+jest mierzalne, ponieważ borelowskie $\sigma$-ciało
+przestrzeni ciągłych trajektorii jest generowane przez
+ewaluacje na przeliczalnym gęstym zbiorze.
+Transportując identyczność przez to odwzorowanie otrzymujemy
 wymagany warunek dla prawa kanonicznego.
 \end{proof}
 
@@ -88,10 +122,10 @@ przykładzie, że problem potrafi także \emph{wyznaczyć proces}.
 \label{lem:mp-cutoff}
 Załóżmy, że $Y$ jest ciągłym procesem o wartościach w $\R^d$,
 którego prawo rozwiązuje problem martyngałowy dla
-$L=\frac12\Delta$ i rozkładu początkowego $\delta_x$.
+$L=\frac12\Delta$ i dowolnego rozkładu początkowego $\mu$.
 Jeżeli $f\in C^2(\R^d)$ ma ograniczone wartości,
 pochodne pierwszego i drugiego rzędu, to
-$f(Y_t)-f(Y_0)-\frac12\int_0^t\Delta f(Y_s)\,\dd s$
+$f(Y_t)-f(Y_0)-\frac12\int_0^t\Delta f(Y_s)\,\mathrm d\lambda_1(s)$
 jest martyngałem na każdym przedziale $[0,T]$.
 \end{lemat}
 \begin{proof}
@@ -99,68 +133,109 @@ Wybierzmy $\chi_R\in C_c^\infty(\R^d)$ równą $1$ na
 kuli promienia $R$ i $0$ poza kulą promienia $2R$.
 Funkcja $f_R=\chi_R f$ jest klasy $C_c^2$.
 Niech $\tau_R=\inf\{t\ge0:\norm{Y_t}\ge R\}$.
-Dla $t\le\tau_R$ zarówno $f_R(Y_t)=f(Y_t)$,
+Na zdarzeniu $\{\norm{Y_0}<R\}$ dla $t\le\tau_R$
+zarówno $f_R(Y_t)=f(Y_t)$,
 jak i $\Delta f_R(Y_t)=\Delta f(Y_t)$.
-Stąd proces zatrzymany w $\tau_R$ jest martyngałem,
-przez opcjonalne zatrzymywanie w ograniczonym czasie
-$T\wedge\tau_R$. Dla każdej ciągłej trajektorii
+Jeśli $\norm{Y_0}\ge R$, to $\tau_R=0$, a oba
+zatrzymane wyrażenia martyngałowe są zerowe.
+Stąd proces $M^f$ zatrzymany w $\tau_R$ jest taki sam
+jak zatrzymany $M^{f_R}$. W uzupełnionej
+filtracji kanonicznej, dzięki poprzedniemu lematowi
+i opcjonalnemu zatrzymywaniu w ograniczonym czasie
+$T\wedge\tau_R$, jest on martyngałem na $[0,T]$. Dla każdej ciągłej trajektorii
 $\sup_{0\le t\le T}\norm{Y_t}<\infty$, więc
 $\tau_R>T$ od pewnego $R$ (zależnego od trajektorii).
 Ponadto na $[0,T]$ zmienne
 $|f(Y_{t\wedge\tau_R})-f(Y_0)
--\frac12\int_0^{t\wedge\tau_R}\Delta f(Y_s)\,\dd s|$
+-\frac12\int_0^{t\wedge\tau_R}\Delta f(Y_s)\,\mathrm d\lambda_1(s)|$
 są ograniczone przez
 $2\norm f_\infty+\frac T2\norm{\Delta f}_\infty$.
 Dla każdego $A\in\calF_s^Y$ przechodzimy więc
-do granicy w tożsamości
+do granicy w identyczności
 $\E[\ind A(M_{t\wedge\tau_R}^f-M_{s\wedge\tau_R}^f)]=0$
 za pomocą zbieżności zdominowanej. Otrzymujemy tezę.
 \end{proof}
 
 \begin{twierdzenie}[Jednoznaczność problemu martyngałowego dla ruchu Browna]
 \label{th:mp-bm}
-Niech $x\in\R^d$ i $L=\frac12\Delta$ na $C_c^2(\R^d)$.
+Niech $\mu$ będzie dowolnym rozkładem początkowym na
+$\R^d$, a $L=\frac12\Delta$ na $C_c^2(\R^d)$.
 Jedynym prawem na $C([0,\infty);\R^d)$ rozwiązującym
-problem martyngałowy $(L,\delta_x)$ jest prawo procesu
-$x+W$, gdzie $W$ jest standardowym $d$-wymiarowym
-ruchem Browna.
+problem martyngałowy $(L,\mu)$ jest prawo procesu
+$Y_0+W$, gdzie $Y_0$ ma rozkład $\mu$, a $W$ jest
+standardowym $d$-wymiarowym ruchem Browna niezależnym
+od $Y_0$. W szczególności dla $\mu=\delta_x$
+jest to prawo $x+W$.
 \end{twierdzenie}
 \begin{proof}
-Istnienie wynika z twierdzenia \ref{th:sde-to-mp},
-przy $b=0$, $\sigma=I_d$. Dla jednoznaczności niech
-$Y$ będzie procesem kanonicznym pod dowolnym innym
-rozwiązaniem $\mathbf Q$. Ustalmy $u\in\R^d$ i
-$f_u(y)=e^{i\langle u,y\rangle}$. W rzeczywistym
-problemie martyngałowym stosujemy osobno części rzeczywistą
-i urojoną. Pochodne $f_u$ są ograniczone, zatem lemat
-\ref{lem:mp-cutoff} daje, że
+Istnienie wynika z twierdzenia~\ref{th:sde-to-mp}:
+na produkcie przestrzeni z miarą $\mu$ i przestrzeni
+Wienera bierzemy niezależne $Y_0,W$, przy $b=0$,
+$\sigma=I_d$. Dla jednoznaczności niech $Y$ będzie
+procesem kanonicznym pod dowolnym innym
+rozwiązaniem $\mathbf Q$.
+Ustalmy $u\in\R^d$, $c=\norm u^2/2$ i
+$f_u(y)=e^{i\langle u,y\rangle}$.
+Stosujemy osobno części rzeczywistą i urojoną.
+Pochodne $f_u$ do drugiego rzędu są ograniczone,
+a $\tfrac12\Delta f_u=-cf_u$, więc
+lemat~\ref{lem:mp-cutoff} pokazuje, że
 \[
-Z_t=f_u(Y_t)+\frac{\norm u^2}{2}\int_0^t f_u(Y_s)\,\dd s
+ Z_t=f_u(Y_t)+c\int_0^t f_u(Y_r)\,\mathrm d\lambda_1(r)
 \]
-jest martyngałem zespolonym. Zróżniczkowanie iloczynu
-$e^{\norm u^2t/2}f_u(Y_t)$ z deterministyczną funkcją
-czasu (całkowanie przez części) pokazuje, że
-$H_t=e^{\norm u^2t/2}f_u(Y_t)$ jest martyngałem.
-Na $[0,T]$ jest on ograniczony przez $e^{\norm u^2T/2}$,
-nie ma więc problemu z lokalizacją.
-Dla $s\le t$ otrzymujemy
+jest zespolonym martyngałem (stałą wartość $f_u(Y_0)$
+można dodać do procesu martyngałowego).
+Nie potrzebujemy jeszcze całek względem ogólnych
+martyngałów do uzasadnienia mnożenia przez wykładnik.
+
+Ustalmy $s\ge0$ i $A\in\calF_s^Y$.
+Funkcja $h_A(t)=\E_{\mathbf Q}[\ind A f_u(Y_t)]$,
+$t\ge s$, jest ciągła z ciągłości trajektorii
+oraz ograniczoności $f_u$. Z warunku martyngałowego
+dla $Z$ i Fubiniego dostajemy dokładnie
 \[
-\E_{\mathbf Q}[e^{i\langle u,Y_t-Y_s\rangle}\mid\calF_s^Y]
-=e^{-\norm u^2(t-s)/2}.
+ h_A(t)=h_A(s)-c\int_s^t h_A(r)\,\mathrm d\lambda_1(r).
 \]
-Lewa strona jest warunkową funkcją charakterystyczną
-przyrostu. Prawo przyrostu jest więc normalne
-$\Normal(0,(t-s)I_d)$ i nie zależy od $\calF_s^Y$.
-Jednoznaczność funkcji charakterystycznych i
-argument z klasą monotoniczną dowodzą niezależności
-przyrostu od całej przeszłości. Ponieważ $Y_0=x$ i
-trajektorie są ciągłe z definicji przestrzeni kanonicznej,
-$Y-x$ jest standardowym ruchem Browna.
-Prawo takiego procesu jest wyznaczone przez rozkłady
-skończeniewymiarowe, co kończy dowód.
+Jest to zwykłe liniowe równanie całkowe o ciągłym
+rozwiązaniu, a więc $h_A$ jest klasy $C^1$ dla $t>s$,
+$h_A'=-ch_A$ i $h_A(t)=e^{-c(t-s)}h_A(s)$.
+Ponieważ zachodzi to dla każdego $A\in\calF_s^Y$,
+otrzymujemy
+$\E_{\mathbf Q}[f_u(Y_t)\mid\calF_s^Y]
+=e^{-c(t-s)}f_u(Y_s)$.
+Mnożąc przez ograniczoną, $\calF_s^Y$-mierzalną zmienną
+$e^{-i\langle u,Y_s\rangle}$, mamy
+\[
+ \E_{\mathbf Q}[e^{i\langle u,Y_t-Y_s\rangle}\mid\calF_s^Y]
+ =e^{-\norm u^2(t-s)/2}.
+\]
+Dla każdego zdarzenia $A\in\calF_s^Y$ miara skończona
+$B\mapsto\mathbf Q(A\cap\{Y_t-Y_s\in B\})$
+ma zatem funkcję charakterystyczną równą
+$\mathbf Q(A)e^{-\norm u^2(t-s)/2}$ dla każdego $u$.
+Jest to funkcja charakterystyczna miary
+$\mathbf Q(A)\Normal(0,(t-s)I_d)$.
+Jednoznaczność funkcji charakterystycznych dla
+miar skończonych (gdy $\mathbf Q(A)>0$ dzielimy
+przez tę masę; gdy jest zerowa, teza jest oczywista)
+dowodzi niezależności przyrostu od $\calF_s^Y$
+i jego gaussowskiego prawa. Nie potrzeba wybierać
+wspólnej wersji warunkowej funkcji charakterystycznej
+dla nieprzeliczalnie wielu $u$.
+
+Proces $Y-Y_0$ zaczyna się w zerze, ma ciągłe
+trajektorie i niezależne normalne przyrosty z właściwą
+kowariancją. Z iterowanego warunkowania jego wektory
+wartości w skończonej liczbie chwil są niezależne
+od $\calF_0^Y$, a z klasy monotonicznej cała trajektoria
+jest niezależna od $Y_0$. Jest to standardowy ruch
+Browna. Borelowskie $\sigma$-ciało przestrzeni
+ciągłych trajektorii generują ewaluacje na
+przeliczalnym zbiorze gęstym, więc prawo jest
+jednoznacznie wyznaczone przez te prawa skończeniewymiarowe.
 \end{proof}
 
-\begin{przyklad}[Dlaczego testujemy wiele funkcji?]
+\begin{przyklad}[Rola wielu funkcji testowych]
 Sam warunek $\E(Y_t-Y_s\mid\calF_s)=0$ nie wystarcza
 do rozpoznania procesu Wienera: spełnia go również
 wiele procesów skokowych i ciągłych martyngałów o innej
@@ -176,11 +251,57 @@ Niech $X^x$ rozwiązuje jednorodne SDE o globalnie
 Lipschitzowskich współczynnikach, jak w
 rozdziale \ref{ch:sde-properties}. Dla ograniczonej
 funkcji borelowskiej $f$ i $t\ge0$ znamy już półgrupę
-$P_tf(x)=\E_xf(X_t)$. Jeżeli cząstka może zostać
-\emph{zabita} z intensywnością zależną od położenia,
-to każdą trajektorię trzeba dodatkowo ważyć przez
-$e^{-\int_0^tV(X_s)\,\dd s}$. Prowadzi to do
+$P_tf(x)=\E_xf(X_t)$. Dla nieujemnego potencjału $V$ interpretowanego
+jako intensywność zabijania trajektorii wartość
+funkcjonału można ważyć przez
+$e^{-\int_0^tV(X_s)\,\mathrm d\lambda_1(s)}$,
+czyli warunkowe prawdopodobieństwo przeżycia
+przy tej trajektorii. Ujemny potencjał dopuszczamy
+jako wagę, bez tej interpretacji probabilistycznej. Prowadzi to do
 nowej rodziny operatorów.
+
+\begin{lemat}[Warunkowe prawo fragmentu trajektorii]
+\label{lem:rp3-07-path-kernel}
+Dla każdego $t\ge0$ niech $Q_t(x,\cdot)$ oznacza
+prawo $X^x|_{[0,t]}$ na $C([0,t];\R^d)$.
+Jest to jądro probabilistyczne. Dla dowolnego
+ograniczonego borelowskiego funkcjonału $F$ na tej
+przestrzeni i $s\ge0$ zachodzi
+\[
+ \E[F((X_{s+r})_{0\le r\le t})\mid\calF_s]
+ =\int_{C([0,t];\R^d)}F(w)\,\dd Q_t(X_s,\cdot)(w).
+\]
+\end{lemat}
+\begin{proof}
+Z twierdzenia~\ref{th:sde-stability} dla $x_n\to x$
+i wspólnego procesu Wienera mamy zbieżność trajektorii
+$X^{x_n}|_{[0,t]}$ do $X^x|_{[0,t]}$ w normie
+supremum według prawdopodobieństwa. Zatem dla każdej
+ograniczonej ciągłej funkcji $F$ na przestrzeni trajektorii
+odwzorowanie $x\mapsto\E F(X^x)$ jest ciągłe.
+Klasa ograniczonych funkcji, dla których jest borelowskie,
+jest liniowa i zamknięta na ograniczone monotoniczne
+granice. Ponieważ ograniczone funkcje ciągłe
+generują borelowskie $\sigma$-ciało przestrzeni metrycznej,
+twierdzenie o klasie monotonicznej daje wszystkie
+ograniczone borelowskie $F$. To dowodzi mierzalności jądra.
+
+Dla funkcjonału cylindrycznego
+$F(w)=\prod_{j=1}^k f_j(w(r_j))$ z ograniczonymi
+borelowskimi $f_j$ i $0\le r_1<\cdots<r_k\le t$
+stosujemy własność Markowa z poprzedniego rozdziału
+kolejno w chwilach $s+r_{k-1},\ldots,s+r_1,s$.
+Dostajemy ten sam wynik, co dla procesu z punktem
+startowym $X_s$: dokładnie prawa strona twierdzenia,
+ponieważ również $Q_t(x,\cdot)$ ma tę własność.
+Wybierając wskaźniki zdarzeń w miejscach $f_j$,
+otrzymujemy identyczność dla cylindrycznego
+$\pi$-układu. Generuje on borelowskie $\sigma$-ciało
+przestrzeni ciągłych trajektorii (wystarczy przeliczalna
+rodzina gęstych chwil). Klasa monotoniczna i
+mierzalność jądra przenoszą identyczność na
+wszystkie ograniczone borelowskie funkcjonały.
+\end{proof}
 
 \begin{definicja}[Półgrupa Feynmana--Kaca]
 \label{def:fk-semigroup}
@@ -188,7 +309,7 @@ Niech $V:\R^d\to\R$ będzie ograniczoną funkcją
 borelowską. Dla ograniczonej borelowskiej $f$ określamy
 \[
 (T_t^Vf)(x)=\E_x\left[
-\exp\left(-\int_0^tV(X_s)\,\dd s\right)f(X_t)\right].
+\exp\left(-\int_0^tV(X_s)\,\mathrm d\lambda_1(s)\right)f(X_t)\right].
 \]
 Całka w wykładniku jest zwykłą całką względem czasu.
 Cały nawias oznacza funkcjonał losowej trajektorii.
@@ -200,44 +321,107 @@ Przy powyższych założeniach $T_0^V=I$,
 $T_{s+t}^V=T_s^VT_t^V$ na ograniczonych
 funkcjach borelowskich oraz
 $\norm{T_t^Vf}_\infty\le e^{t\norm V_\infty}\norm f_\infty$.
-Jeśli $V\ge0$, to $T_t^V$ jest dodatnią kontrakcją:
+Operator $T_t^V$ jest dodatni dla dowolnego $V$.
+Jeśli $V\ge0$, to jest kontrakcją:
 $0\le f\le1$ implikuje $0\le T_t^Vf\le1$.
 \end{twierdzenie}
 \begin{proof}
 Oszacowanie wynika z nierówności
-$|e^{-\int_0^t V(X_s)\,\dd s}|\le e^{t\norm V_\infty}$.
+$|e^{-\int_0^t V(X_s)\,\mathrm d\lambda_1(s)}|\le e^{t\norm V_\infty}$.
 Dla własności półgrupowej rozbijamy
-$\int_0^{s+t}V(X_r)\,\dd r$ na odcinki
-$[0,s]$ i $[s,s+t]$. Warunkowo względem $\calF_s$
-dalszy fragment procesu, po ustaleniu $X_s$, ma
-prawo procesu startującego w $X_s$.
-Stosujemy więc własność Markowa nie tylko do
-jednego punktu końcowego, lecz do ograniczonego
-mierzalnego funkcjonału całego fragmentu przyszłej trajektorii.
-Wyjaśnijmy przejście, które jest istotne przy borelowskim $V$.
-Dla każdej skończonej rodziny chwil $r_1,\ldots,r_k\in[0,t]$
-własność Markowa i iterowanie wartości oczekiwanej warunkowej
-dają stosowną tożsamość dla funkcji
-$F(w)=\varphi(w(r_1),\ldots,w(r_k))$.
-Zbiory takich funkcji cylindrycznych generują borelowskie
-$\sigma$-ciało na $C([0,t];\R^d)$; twierdzenie o klasie
-monotonicznej rozszerza tożsamość na wszystkie ograniczone
-borelowskie funkcjonały $F$. Funkcjonał
-$F(w)=\exp(-\int_0^tV(w(r))\,\dd r)f(w(t))$
-jest borelowski: odwzorowanie $(r,w)\mapsto V(w(r))$
+$\int_0^{s+t}V(X_r)\,\mathrm d\lambda_1(r)$ na odcinki
+$[0,s]$ i $[s,s+t]$. Stosujemy
+lemat~\ref{lem:rp3-07-path-kernel} do funkcjonału
+\[
+ F(w)=\exp\left(-\int_0^t V(w(r))\,\mathrm d\lambda_1(r)\right)
+ f(w(t)).
+\]
+Jest on borelowski: odwzorowanie $(r,w)\mapsto V(w(r))$
 jest wspólnie mierzalne, a całkowanie ograniczonej funkcji
 mierzalnej względem $r$ zachowuje mierzalność względem $w$
-(z twierdzenia Fubiniego). Nie trzeba więc zakładać
-zbieżności sum Riemanna dla potencjału jedynie borelowskiego.
+(najpierw dla wskaźników prostokątów, potem przez klasę
+monotoniczną i rozkład na części dodatnią i ujemną).
+Nie potrzeba zbieżności sum Riemanna dla jedynie
+borelowskiego potencjału. Lemat pokazuje też, że
+$T_t^Vf$ jest borelowska względem $x$.
 Dostajemy
 \[
-\E_x\left[e^{-\int_0^{s+t}V(X_r)\,\dd r}f(X_{s+t})
+\E_x\left[e^{-\int_0^{s+t}V(X_r)\,\mathrm d\lambda_1(r)}f(X_{s+t})
 \mid\calF_s\right]
-=e^{-\int_0^sV(X_r)\,\dd r}(T_t^Vf)(X_s).
+=e^{-\int_0^sV(X_r)\,\mathrm d\lambda_1(r)}(T_t^Vf)(X_s).
 \]
 Po wzięciu wartości oczekiwanych dostajemy
-$T_{s+t}^Vf=T_s^V(T_t^Vf)$. Dodatniość dla $V\ge0$
-jest bezpośrednia.
+$T_{s+t}^Vf=T_s^V(T_t^Vf)$. Dodatniość wynika
+z nieujemności czynnika wykładniczego dla każdego $V$.
+Jeśli $V\ge0$, czynnik jest nie większy od jedynki.
+\end{proof}
+
+\begin{twierdzenie}[Potencjał ograniczony i generator na $C_0$]
+\label{thm:rp3-07-fk-generator}
+Jeżeli $V\in C_b(\R^d)$, to $T_t^V$ odwzorowuje
+$C_0(\R^d)$ w siebie i stanowi tam silnie ciągłą
+półgrupę. Niech $A$ oznacza generator $P_t$ na $C_0$
+z poprzedniego rozdziału, a $A_V$ generator $T_t^V$.
+Wówczas $D(A_V)=D(A)$ i
+\[
+ A_V f=Af-Vf .
+\]
+W szczególności dla $f\in C_c^2$ mamy $A_Vf=Lf-Vf$.
+\end{twierdzenie}
+\begin{proof}
+Dla ciągłego ograniczonego $V$ i $f$, funkcjonał
+trajektorii w definicji $T_t^V$ jest ciągły w normie
+supremum: jeżeli $w_n\to w$ jednostajnie, to ich
+zakresy są zawarte we wspólnym zwartym podzbiorze
+$\R^d$, na którym $V,f$ są jednostajnie ciągłe.
+Zbieżność całek czasu i wartości końcowych daje
+zbieżność funkcjonału, ograniczonego przez
+$e^{t\norm V_\infty}\norm f_\infty$.
+Dowód lematu~\ref{lem:rp3-07-path-kernel} daje zatem
+ciągłość $T_t^Vf$. Dla $f\in C_0$ mamy
+$|T_t^Vf|\le e^{t\norm V_\infty}P_t|f|$,
+a $P_t|f|\in C_0$ z twierdzenia~\ref{thm:rp3-06-feller}.
+Stąd $T_t^Vf\in C_0$. Ponadto
+\[
+ \norm{T_t^Vf-P_tf}_\infty
+ \le\big(e^{t\norm V_\infty}-1\big)\norm f_\infty .
+\]
+Wraz z silną ciągłością $P_t$ dowodzi to silnej
+ciągłości $T_t^V$.
+
+Dla każdej trajektorii absolutna ciągłość funkcji
+$s\mapsto\exp(-\int_0^s V(X_r)\,\mathrm d\lambda_1(r))$
+daje identyczność
+\[
+ e^{-\int_0^t V(X_r)\,\mathrm d\lambda_1(r)}
+ =1-\int_0^t V(X_s)
+       e^{-\int_0^s V(X_r)\,\mathrm d\lambda_1(r)}
+       \,\mathrm d\lambda_1(s).
+\]
+Mnożymy przez $f(X_t)$ i bierzemy oczekiwania.
+Ograniczoność wszystkich czynników pozwala na Fubiniego.
+Warunkujemy $f(X_t)$ względem $\calF_s$ i dostajemy
+\[
+ T_t^V f=P_tf-\int_0^t T_s^V(VP_{t-s}f)\,
+                                     \mathrm d\lambda_1(s).
+\]
+Jest to równość punktowa, a wszystkie funkcje
+pod całką są w $C_0$. Z silnej ciągłości i ograniczenia
+$\norm{T_s^V}\le e^{s\norm V_\infty}$ wynika
+\[
+ \sup_{0\le s\le t}
+ \norm{T_s^V(VP_{t-s}f)-Vf}_\infty
+ \le e^{t\norm V_\infty}\norm V_\infty
+      \sup_{0\le r\le t}\norm{P_rf-f}_\infty
+      +\sup_{0\le s\le t}\norm{T_s^V(Vf)-Vf}_\infty
+ \longrightarrow0 .
+\]
+Dzielimy równość półgrup przez $t>0$: otrzymujemy
+$(T_t^Vf-P_tf)/t\to -Vf$ w normie $C_0$.
+Stąd istnieje granica $(T_t^Vf-f)/t$ dokładnie wtedy,
+gdy istnieje granica $(P_tf-f)/t$, a różnią się
+o $-Vf$. Jest to żądana równość dziedzin i generatorów.
+Wniosek o $C_c^2$ pochodzi z poprzedniego rozdziału.
 \end{proof}
 
 \section{Wzór Feynmana--Kaca dla klasycznych rozwiązań PDE}
@@ -256,10 +440,9 @@ Lipschitzowskie, $V:\R^d\to\R$ oraz
 $q:[0,T]\times\R^d\to\R$ będą ograniczonymi funkcjami
 ciągłymi, a $g:\R^d\to\R$ będzie ograniczona
 i ciągła. Niech $u\in C^{1,2}([0,T)\times\R^d)
-\cap C([0,T]\times\R^d)$ będzie ograniczona,
-a jej pochodne pierwszego i drugiego rzędu względem
-$x$ oraz pierwsza pochodna względem $t$ będą
-ograniczone na $[0,T)\times\R^d$.
+\cap C([0,T]\times\R^d)$ będzie ograniczona.
+Nie wymagamy globalnego ograniczenia pochodnych
+na $[0,T)\times\R^d$.
 Załóżmy, że $u$ spełnia
 \[
 \partial_tu(t,x)+Lu(t,x)-V(x)u(t,x)+q(t,x)=0
@@ -268,10 +451,10 @@ Załóżmy, że $u$ spełnia
 Wówczas dla każdego $t\in[0,T]$ i $x\in\R^d$
 \[
 \begin{split}
-u(t,x)=\E\Big[&e^{-\int_t^T V(X_r^{t,x})\,\dd r}
+u(t,x)=\E\Big[&e^{-\int_t^T V(X_r^{t,x})\,\mathrm d\lambda_1(r)}
                          g(X_T^{t,x})\\
- &+\int_t^T e^{-\int_t^s V(X_r^{t,x})\,\dd r}
-                         q(s,X_s^{t,x})\,\dd s\Big],
+ &+\int_t^T e^{-\int_t^s V(X_r^{t,x})\,\mathrm d\lambda_1(r)}
+                         q(s,X_s^{t,x})\,\mathrm d\lambda_1(s)\Big],
 \end{split}
 \tag{7.1}\label{eq:fk}
 \]
@@ -282,32 +465,40 @@ rozwiązanie równania wstecznego jest jednoznaczne.
 \end{twierdzenie}
 \begin{proof}
 Niech $X_s=X_s^{t,x}$ oraz
-$A_s=\exp(-\int_t^sV(X_r)\,\dd r)$ dla $s\in[t,T]$.
-Jest to ciągły proces o skończonej wariacji, spełniający
-$\dd A_s=-V(X_s)A_s\,\dd s$, $A_t=1$.
+$A_s=\exp(-\int_t^sV(X_r)\,\mathrm d\lambda_1(r))$ dla $s\in[t,T]$.
+Jest to ciągły, absolutnie ciągły trajektoryjnie
+proces o skończonej wariacji z
+$A_s=1-\int_t^s V(X_r)A_r\,\mathrm d\lambda_1(r)$,
+a więc $A_t=1$.
 Dla $s<T$ stosujemy wzór Itô do $u(s,X_s)$
 i regułę iloczynu dla $A_su(s,X_s)$.
 Kowariacja $A$ z ciągłym lokalnym martyngałem wynosi zero,
 więc
 \[
-\dd[A_su(s,X_s)]
+\dd(A_su(s,X_s))
 =A_s(\partial_su+Lu-Vu)(s,X_s)\,\dd s
  +A_s\nabla u(s,X_s)\sigma(X_s)\,\dd W_s.
 \]
 Po podstawieniu PDE dryf wynosi $-A_sq(s,X_s)\,\dd s$.
 Dlatego proces
-$A_su(s,X_s)+\int_t^sA_rq(r,X_r)\,\dd r$
-jest lokalnym martyngałem. W rzeczywistości jest
-prawdziwym martyngałem: wszystkie jego składniki poza
-całką stochastyczną są ograniczone przez
-$e^{T\norm V_\infty}(\norm u_\infty+T\norm q_\infty)$,
-a sama całka ma z równania tę samą całkowalną,
-a nawet ograniczoną na $[t,T)$ różnicę tych składników.
-Po zatrzymaniu i zastosowaniu zbieżności zdominowanej
-usuwamy lokalizację. Biorąc wartości oczekiwane
-w chwili $T-\varepsilon$ i przechodząc $\varepsilon\downarrow0$
+\[
+ A_su(s,X_s)+\int_t^s A_rq(r,X_r)\,\mathrm d\lambda_1(r)
+\]
+jest lokalnym martyngałem na każdym $[t,r]$, $r<T$:
+pochodne $u$ są lokalnie ograniczone na
+$[t,r]\times\R^d$, a ciągła trajektoria $X$ ma
+zwarty zakres, więc energia całki stochastycznej
+jest skończona prawie na pewno.
+Cały skorygowany proces jest ograniczony przez
+$e^{T\norm V_\infty}(\norm u_\infty+T\norm q_\infty)$.
+Stąd jest prawdziwym martyngałem na każdym takim
+$[t,r]$: po zatrzymaniu na czasach lokalizujących
+i wzięciu oczekiwań warunkowych stosujemy zbieżność
+zmajoryzowaną. Biorąc wartości oczekiwane
+w chwili $T-\varepsilon>t$ i przechodząc $\varepsilon\downarrow0$
 przez ciągłość $u$, $X$ i ograniczoność $A,q$, dostajemy
-\eqref{eq:fk}.
+\eqref{eq:fk}. Dla $t=T$ równość jest warunkiem
+końcowym, a całka czasu ma długość zero.
 Jeśli $u_1,u_2$ spełniają te same warunki, to oba
 mają tę samą reprezentację prawostronną, a więc są równe.
 \end{proof}
@@ -320,15 +511,15 @@ Nie trzeba przy tym zakładać, że $V$ jest nieujemna;
 ograniczoność zapewnia całkowalność czynnika wykładniczego.
 \end{uwaga}
 
-\section{Przykłady rachunkowe i rozwiązane zadania}
+\section{Przykłady rachunkowe}
 
-\begin{zadanie}[Równanie ciepła i jądro gaussowskie]
+\begin{przyklad}[Równanie ciepła i jądro gaussowskie]
 Niech $g\in C_b^2(\R)$, przy czym $g''$ jest
-jednostajnie ciągła. Rozwiązać problem
+jednostajnie ciągła. Rozwiążemy problem
 $\partial_tu+\frac12\partial_{xx}u=0$ dla $t<T$
 i $u(T,x)=g(x)$.
 
-\emph{Rozwiązanie.} Weźmy $X_s^{t,x}=x+W_s-W_t$.
+\emph{Obliczenia.} Weźmy $X_s^{t,x}=x+W_s-W_t$.
 Kandydatem jest
 \[
 u(t,x)=\E g(x+W_{T-t})
@@ -339,48 +530,64 @@ u(t,x)=\E g(x+W_{T-t})
 Dla $h>0$ można różniczkować pod całką względem $x$,
 gdyż $g',g''$ są ograniczone: $u_x=\E g'(x+W_h)$,
 $u_{xx}=\E g''(x+W_h)$.
-Z własności półgrupy ciepła oraz jednostajnej ciągłości
-$g''$ wynika
+Zastosowanie wzoru Itô do $g(x+W_h)$
+i wzięcie oczekiwań daje dla każdego $h\ge0$
+\[
+ \E g(x+W_h)=g(x)+\tfrac12\int_0^h
+               \E g''(x+W_r)\,\mathrm d\lambda_1(r),
+\]
+bo całka stochastyczna z ograniczonej $g'$ ma średnią zero.
+Funkcja pod całką czasu jest ciągła z ciągłości
+trajektorii, ciągłości i ograniczoności $g''$.
+Podstawowe twierdzenie rachunku całkowego daje
 $\partial_h\E g(x+W_h)=\frac12\E g''(x+W_h)$.
-Można to też otrzymać z wzoru Itô i zbieżności
-zdominowanej po podzieleniu przez mały przyrost czasu.
+Wspólna ciągłość po $h,x$ wynika podobnie przez
+zbieżność zmajoryzowaną.
 Ponieważ $h=T-t$, mamy $u_t=-\frac12u_{xx}$.
 Jednostajna ciągłość $g$ zapewnia warunek końcowy.
 Zatem $u$ jest klasycznym rozwiązaniem z twierdzenia
 \ref{th:feynman-kac}; otrzymaliśmy zarówno istnienie,
 jak i jednoznaczność w rozważanej klasie.
-\end{zadanie}
+\end{przyklad}
 
-\begin{zadanie}[Stały potencjał: zabijanie trajektorii]
+\noindent Dla warunku końcowego $g(x)=\cos x$ rozwiązanie ma postać
+$u(t,x)=e^{-(T-t)/2}\cos x$. Wykres porównuje je z estymacją
+Monte Carlo wartości $\E\cos(x+W_{T-t})$:
+\par\noindent\texttt{rp3\_07\_feynman\_kac.html}.
+
+
+\begin{przyklad}[Stały potencjał: zabijanie trajektorii]
 Niech $\kappa\ge0$, $V(x)=\kappa$, $q=0$ i $g\equiv1$.
-Wykazać, że rozwiązaniem równania
+Wykażemy, że rozwiązaniem równania
 $\partial_tu+\frac12\Delta u-\kappa u=0$,
 $u(T,x)=1$, jest $u(t,x)=e^{-\kappa(T-t)}$.
 
-\emph{Rozwiązanie.} Dla każdej trajektorii
-$\int_t^TV(X_s)\,\dd s=\kappa(T-t)$.
+\emph{Obliczenia.} Dla każdej trajektorii
+$\int_t^TV(X_s)\,\mathrm d\lambda_1(s)=\kappa(T-t)$.
 Wzór \eqref{eq:fk} daje więc
 $u(t,x)=\E e^{-\kappa(T-t)}=e^{-\kappa(T-t)}$.
 Weryfikacja PDE jest bezpośrednia:
 $u_t=\kappa u$, $\Delta u=0$, stąd
 $u_t-\kappa u=0$. W interpretacji probabilistycznej
-$u$ jest prawdopodobieństwem przeżycia niezależnego
-czasu wykładniczego o intensywności $\kappa$ od $t$ do $T$.
-\end{zadanie}
+dla $\kappa>0$ funkcja $u$ jest prawdopodobieństwem
+przeżycia niezależnego czasu wykładniczego o intensywności
+$\kappa$ od $t$ do $T$. Dla $\kappa=0$ nie ma
+zabijania i $u\equiv1$.
+\end{przyklad}
 
-\begin{zadanie}[Równanie Poissona i średni czas wyjścia]
+\begin{przyklad}[Równanie Poissona i średni czas wyjścia]
 Niech $B_t$ będzie standardowym ruchem Browna w $\R^d$,
 a $\tau_R=\inf\{t\ge0:\norm{x+B_t}\ge R\}$ dla $\norm x<R$.
-Wyznaczyć $\E_x\tau_R$ i wyjaśnić, czemu równanie
+Wyznaczymy $\E_x\tau_R$ i wyjaśnimy, czemu równanie
 $Lu=-1$ z warunkiem $u=0$ na sferze daje tę wielkość.
 
-\emph{Rozwiązanie.} Funkcja
+\emph{Obliczenia.} Funkcja
 $u(x)=(R^2-\norm x^2)/d$ spełnia
 $\frac12\Delta u=-1$ w kuli oraz $u=0$ na jej brzegu.
 Z wzoru Itô dla procesu zatrzymanego wynika
 $u(x+B_{t\wedge\tau_R})=u(x)-(t\wedge\tau_R)+M_t$,
-gdzie $M_t$ jest całką stochastyczną z ograniczonym
-integrandem na zatrzymanym procesie (bo $\nabla u$ jest
+gdzie $M_t$ jest całką stochastyczną z ograniczoną
+funkcją podcałkową na zatrzymanym procesie (bo $\nabla u$ jest
 ograniczony w domkniętej kuli). Stąd
 $\E(t\wedge\tau_R)\le u(x)$,
 ponieważ $u\ge0$ na kuli. Zatem $\E\tau_R<\infty$.
@@ -390,9 +597,11 @@ otrzymujemy $u(x)=\E_x\tau_R$.
 To ten sam mechanizm co we wzorze Feynmana--Kaca:
 obserwowaną wielkość przedstawiamy przez funkcjonał
 procesu i identyfikujemy odpowiedni problem brzegowy.
-\end{zadanie}
+\end{przyklad}
 
 \begin{center}
+\begin{minipage}{0.95\linewidth}
+\centering
 \begin{tikzpicture}[>=Latex,node distance=7mm]
 \node[draw,rounded corners,fill=blue!6,align=center,minimum width=31mm] (sde)
 {równanie SDE\\proces $X$};
@@ -406,6 +615,7 @@ procesu i identyfikujemy odpowiedni problem brzegowy.
 {reprezentacja rozwiązania} (sde.north);
 \end{tikzpicture}
 \par\smallskip\small Związki między procesem, jego generatorem i równaniem wstecznym.
+\end{minipage}
 \end{center}
 
 \begin{uwaga}[Prawidłowy zakres wyniku o rozwiązaniach PDE]
@@ -419,16 +629,11 @@ martyngałowego dla prawa całego procesu.
 \end{uwaga}
 
 \section{Granice uzyskanej teorii}
-Wykazaliśmy, że silne rozwiązanie SDE spełnia problem martyngałowy,
-a dla operatora $\frac12\Delta$ udowodniliśmy także kierunek odwrotny
-na poziomie prawa procesu. W pełnej teorii związek między dobrze
-postawionym problemem martyngałowym a słabymi rozwiązaniami SDE
-wymaga dalszych narzędzi, m.in. konstrukcji całek względem ogólnych
-ciągłych lokalnych martyngałów. Rozwiniemy je po wprowadzeniu
-półmartyngałów. Wzór Feynmana--Kaca został udowodniony jako
-twierdzenie weryfikacyjne dla klasycznych rozwiązań PDE;
-nie przypisujemy mu bez dodatkowych twierdzeń regularności,
-której nie udowodniliśmy.
+SDE prowadzi do problemu martyngałowego; dla operatora
+$\frac12\Delta$ wykazaliśmy także kierunek odwrotny.
+Ogólną równoważność ze słabymi rozwiązaniami rozwiniemy
+po konstrukcji całek względem lokalnych martyngałów.
+Wzór Feynmana--Kaca ma tu charakter weryfikacyjny.
 
 
 % ============================================================================

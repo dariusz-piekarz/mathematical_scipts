@@ -1,0 +1,3 @@
+# Korekta językowa projektu połączeń AM1
+
+05.12.2026. Projekt rozdziału niezmieniony (61b585fe2af4a3753679e4d8f7e4445cf19a7034). Projekt powiązań: poprzedni blob 70ea1b15a08ab2f61ad705fe0400c824753b9e01, nowy 441f8ba4cf89708e339df3a0a53f8eb346383627. Jedyna zmiana: przecinek po „na tych przedziałach” zastąpiono kropką przed „Zbieżność jest zatem bezwzględna”. Oba zdania, wszystkie wzory, przykłady, hipotezy i odsyłacze pozostają identyczne; znaczenie i dowód nie zmieniły się. Korekta językowa. Odczyt, w którym ją wykryto, nie jest rejestrowany jako czysty. Licznik stabilizacji pozostaje 0/2. Bez zmian aktywnych źródeł.

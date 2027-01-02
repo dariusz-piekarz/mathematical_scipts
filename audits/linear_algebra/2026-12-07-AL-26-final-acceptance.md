@@ -1,0 +1,13 @@
+# AL-26 — formalny odbiór E3 i DG-01 (07.12.2026)
+
+## Odbiór matematyczny
+Kanoniczny blob 77860af906f2b48f5d744d6cc52e762af83f8611. Wykorzystano pełne udokumentowane odczyty 2+1 ze szkicu i integracji (2026-12-07-AL-26-integration.md, plan AL, commity 060c85d, 8886386, d7600bb, e8c9c07). Pokrycie 8/8 sekcji, 16/16 dowodów, 9/9 przykładów, 38 etykiet. Ponownie odczytano SHA wszystkich 9 zależności AL-01,04,06,13,14,15 i OP-02,16,25; wszystkie zgodne z clean_audit_evidence. Źródła matematyczne bez zmian. Nie ponawiano zaliczonych audytów.
+
+## CI, regresje, PDF
+CI AL/TS 47802465660, commit e5e1a33ca0218cad318ca2f68de1be326c43ea79, job 146571787407: success wszystkich kroków, log jawnie potwierdza „AL-26: 143 deterministic cases PASS”. Stabilizacja aux/toc, końcowe bramki ostrzeżeń i odsyłaczy obu tomów, manifesty AL/TS, eksport PDF i validate_repository PASS. Bramka notacji 47802465666 i terminologii 47802465648 PASS. Porównanie 0307405963d4cd0243256e84400db8102808b36e -> e5e1a33ca0218cad318ca2f68de1be326c43ea79: brak zmian źródeł AL/TS i ich wejść składu, dodano regresje i odpowiednią bramkę CI. Porównanie do 60cb063620b43614a0a30f393754fa86588f84fb nie wykazało zmian tych wejść. Nowy artefakt samodzielnego rozdziału 16052485598 pobrany, PDF 19 stron (drukowane 267–285), początek i koniec rozdziału potwierdzone ekstrakcją tekstu. Obejrzano obrazy wszystkich 19 stron, nie stwierdzono widocznych przepełnień, urwanych wzorów, kolizji ani braków stron. To ponowna kontrola rozdziału, nie ponowny odbiór całego skryptu.
+
+## Resolver
+Poprzedni pełny raport 47798406927, artefakt 16049524395: LA-26 44 odsyłacze wewnętrzne, 4 atlasref, 0 nierozwiązanych. Ponowna kontrola całego rzeczywistego indeksu w 47802033886, job 146572550416, artefakt 16052076623 (pobrano JSON i odczytano counts oraz unresolved_references): 712 dokumentów, 17603 etykiety, 5 braków, 0 niejednoznacznych. Wszystkie braki poza AL-26: AA-07 (AT-04::thm:van-kampen), LA-24 (AT-04::def:nakrycie), TOP-23 (3 cele CAT-24/25). AL-26 nie występuje w kolejce nierozwiązanych. 353 kolizje między skryptami, żadnej wewnątrz jednego skryptu ani niejednoznacznego rozstrzygnięcia. Bramka aplikacji nadal FAIL (1419 testów, 38 niepowodzeń, 12 pominiętych; także bramka pokrycia rozdziałów/grafu). Nie przyznano globalnego PASS, nie zmieniono resolvera ani cudzych rozdziałów. Lokalny odbiór AL-26 nie zamyka AL-24 ani globalnego audytu.
+
+## Decyzja
+Formalne E3 i DG-01 lokalnie dla AL-26, 26/26 aktywnych rozdziałów AL na podstawie zachowanych wpisów AL-01–25 oraz niniejszego odbioru. Globalna spójność i resolver całej biblioteki otwarte. Kolejny uzgodniony blok: nierówności macierzowe i majoryzacja, od inwentaryzacji właścicieli twierdzeń. Nie zmieniano TeX ani testów w tej iteracji.

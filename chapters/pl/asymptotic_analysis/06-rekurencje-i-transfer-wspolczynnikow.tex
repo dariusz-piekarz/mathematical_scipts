@@ -1,0 +1,500 @@
+% ASY-06
+\chapter[Rekurencje i transfer współczynników]{Rekurencje, funkcje tworzące i transfer asymptotyczny współczynników}
+\chaptermark{Rekurencje i transfer współczynników}
+\label{asy:ch:coefficient-transfer}
+\providecommand{\atlasref}[2]{#2}
+
+Funkcja tworząca przenosi problem dyskretny
+do teorii funkcji holomorficznych. Promień
+zbieżności określa wzrost wykładniczy, lecz na
+jego okręgu mogą znajdować się różne osobliwości.
+Potrzebne są warunki pozwalające odczytać z nich
+potęgi $n$ i współczynniki rozwinięcia. Podstawy
+szeregów potęgowych i wzór Cauchy'ego są już w
+\atlasref{AM1-18::ma1:thm:cauchy-hadamard}{AM1-18}
+oraz \atlasref{AZ1-08::az1:thm:cauchy-integral-disk}{AZ1-08}.
+Tutaj rozwijamy metody asymptotyczne.
+
+\section{Rekurencje liniowe i bieguny}
+\begin{twierdzenie}[Współczynniki wymiernej funkcji tworzącej]
+\label{asy:thm:rational-coeff}
+Niech $F(z)=P(z)/Q(z)$, gdzie $P,Q\in\mathbb C[z]$
+są względnie pierwsze, $Q(0)=1$. Jeżeli
+$\rho_j$ są różnymi zerami $Q$ o krotnościach $m_j$,
+to istnieją liczby $A_{j,k}$ i wielomian $H$ takie, że
+\[
+ F(z)=H(z)+\sum_j\sum_{k=1}^{m_j}
+ A_{j,k}(1-z/\rho_j)^{-k},\qquad A_{j,m_j}\ne0.
+\]
+Dla $n>\deg H$ współczynnik $a_n=[z^n]F$ spełnia
+\[
+ a_n=\sum_j \rho_j^{-n}\sum_{k=1}^{m_j}
+ A_{j,k}\binom{n+k-1}{k-1}.
+\]
+Jeśli istnieje dokładnie jeden biegun $\rho$
+o minimalnym module, rzędu $m$, to
+\[
+ a_n=\rho^{-n}n^{m-1}
+ \left(\frac{A_{\rho,m}}{(m-1)!}+O(n^{-1})\right).
+\]
+\end{twierdzenie}
+\begin{proof}
+Dla każdego zera $\rho_j$ piszemy
+$Q(z)=(1-z/\rho_j)^{m_j}q_j(z)$,
+gdzie $q_j(\rho_j)\ne0$.
+Szereg Taylora funkcji holomorficznej
+$P/q_j$ w zmiennej $1-z/\rho_j$ po
+podzieleniu przez $(1-z/\rho_j)^{m_j}$
+daje część główną, której współczynnik potęgi
+$-m_j$ wynosi $P(\rho_j)/q_j(\rho_j)\ne0$.
+Odejmujemy wszystkie tak otrzymane części główne.
+Składniki odpowiadające pozostałym zerom
+są w otoczeniu $\rho_j$ holomorficzne,
+więc usunięto każdy skończony biegun.
+Otrzymana funkcja wymierna po skróceniu ma
+mianownik stały: inaczej zasadnicze twierdzenie
+algebry dałoby jego zespolone zero, będące
+biegunem. Jest zatem wielomianem $H$.
+Dla $|w|<1$ różniczkujemy szereg geometryczny
+$(1-w)^{-1}=\sum_{l\ge0}w^l$ $k-1$ razy:
+$(k-1)!(1-w)^{-k}=
+ \sum_{l\ge k-1}l(l-1)\cdots(l-k+2)w^{l-k+1}$
+i po podstawieniu $n=l-k+1$ oraz podzieleniu
+przez $(k-1)!$ otrzymujemy dla $|w|<1$
+\[
+ (1-w)^{-k}=\sum_{n\ge0}\binom{n+k-1}{k-1}w^n.
+\]
+Wstawiając $w=z/\rho_j$ i sumując skończenie,
+otrzymujemy wzór dokładny. Współczynnik
+$\binom{n+k-1}{k-1}=\prod_{l=1}^{k-1}(n+l)/(k-1)!$
+(dla $k=1$ pusty iloczyn wynosi $1$)
+jest wielomianem w $n$ stopnia $k-1$
+o współczynniku wiodącym $1/(k-1)!$.
+Zatem składnik bieguna $\rho$ rzędu $m$
+jest sumą wyrazu
+$\rho^{-n}A_{\rho,m} n^{m-1}/(m-1)!$
+i iloczynu $\rho^{-n}$ przez wielomian
+stopnia co najwyżej $m-2$; dla $m=1$
+ten drugi składnik znika.
+Pozostałe bieguny dają składniki po podzieleniu
+przez $\rho^{-n}$ ograniczone przez $Cn^d q^n$,
+gdzie $d$ jest największym stopniem, a
+$q=\max_{\rho_j\ne\rho}|\rho/\rho_j|<1$
+(gdy innych biegunów nie ma, reszta jest zerowa).
+Dla każdego $N$ ciąg $n^{d+N}q^n$ jest ograniczony,
+co wynika z granicy ilorazu kolejnych wyrazów $q<1$.
+To daje zadane oszacowanie, również dla $m=1$.
+\end{proof}
+
+\begin{wniosek}[Rekurencje o stałych współczynnikach]
+\label{asy:cor:recurrence-generating}
+Jeśli dla $n\ge d$ zachodzi
+$a_n=c_1a_{n-1}+\cdots+c_da_{n-d}$,
+to formalnie
+\[
+ \sum_{n\ge0}a_nz^n=
+ \frac{\sum_{k=0}^{d-1}
+ (a_k-\sum_{j=1}^k c_ja_{k-j})z^k}
+ {1-\sum_{j=1}^dc_jz^j}.
+\]
+Po skróceniu stosuje się twierdzenie
+\ref{asy:thm:rational-coeff}; czynniki skrócone
+nie wpływają na asymptotykę.
+\end{wniosek}
+\begin{proof}
+Mnożenie szeregów formalnych definiuje każdy
+współczynnik przez skończoną sumę. W stopniach
+$n\ge d$ współczynniki iloczynu z mianownikiem
+są zerowe na mocy rekurencji, a w stopniach
+niższych są dokładnie wyrazami licznika.
+Mianownik ma wyraz stały 1, jest więc odwracalny
+formalnie i niezerowy w pewnym otoczeniu zera.
+Otrzymany szereg jest zatem również szeregiem
+Taylora funkcji wymiernej w tym otoczeniu.
+\end{proof}
+
+\begin{przyklad}[Interferencja osobliwości]
+\label{asy:ex:multiple-poles}
+Funkcja $F(z)=1/(1-z^2)$ ma dwa bieguny
+o minimalnym module, a
+\[
+ a_n=\tfrac12(1+(-1)^n).
+\]
+Istnienie osobliwości w $z=1$ i lokalne
+$F(z)\sim 1/(2(1-z))$ nie wystarczają do
+wniosku $a_n\sim1/2$. Zera ciągu nie są
+wynikiem małego błędu, lecz dokładnej
+interferencji dwóch składników.
+\end{przyklad}
+
+\section{Metoda Darboux}
+\begin{twierdzenie}[Oszacowanie z gładkości na okręgu]
+\label{asy:thm:darboux}
+Niech $F,G$ będą holomorficzne w $|z|<1$,
+a $R=F-G$ niech przedłuża się ciągle na
+domknięty dysk. Jeśli funkcja
+$r(t)=R(e^{it})$ jest klasy $C^k$ na
+$\mathbb R$ dla całkowitego $k\ge0$, to
+\[
+ [z^n]F=[z^n]G+o(n^{-k}).
+\]
+Dla $n\ge1$ mamy ponadto
+\[
+ |[z^n]R|\le
+ \frac{1}{2\pi n^k}
+ \int_0^{2\pi}|r^{(k)}(t)|\,dt.
+\]
+\end{twierdzenie}
+\begin{proof}
+Dla $0<s<1$ wzór całkowy Cauchy'ego daje
+\[
+ s^n[z^n]R=\frac{1}{2\pi}
+ \int_0^{2\pi}R(se^{it})e^{-int}\,dt.
+\]
+Ciągłość na zwartym dysku daje jednostajną
+zbieżność funkcji podcałkowej do $r(t)e^{-int}$
+dla $s\uparrow1$. Po przejściu do granicy
+całkujemy przez części $k$ razy. Wyrazy
+brzegowe znikają, ponieważ wszystkie
+pochodne $r$ do rzędu $k-1$ są okresowe.
+Otrzymujemy
+\[
+ [z^n]R=\frac{1}{2\pi(in)^k}
+ \int_0^{2\pi}r^{(k)}(t)e^{-int}\,dt.
+\]
+Nierówność wynika z oszacowania modułu całki.
+Potrzebną wersję lematu Riemanna--Lebesgue'a
+dla ciągłej funkcji okresowej $u=r^{(k)}$
+wykażemy bezpośrednio
+(por. wersję ogólną w
+\atlasref{HA-01::thm:dt-series-riemann-lebesgue}{HA-01}).
+Niech $I_n=\int_0^{2\pi}u(t)e^{-int}\,dt$
+i $h_n=\pi/n$. Z okresowości całkowanej
+funkcji i podstawienia $t=v+h_n$ mamy
+\[
+ I_n=\int_0^{2\pi}u(v+h_n)e^{-in(v+h_n)}\,dv
+     =-\int_0^{2\pi}u(v+h_n)e^{-inv}\,dv.
+\]
+Po dodaniu z pierwotnym wyrażeniem
+$|2I_n|\le2\pi\sup_v|u(v)-u(v+h_n)|\to0$.
+Ciągłość jednostajna wynika z ciągłości
+na zwartym przedziale obejmującym dwa okresy.
+To daje $o(n^{-k})$. Wszystkie całki są
+całkami Riemanna.
+\end{proof}
+
+\section{Transfer w obszarze typu \texorpdfstring{$\Delta$}{Delta}}
+\begin{definicja}[Obszar typu $\Delta$]
+\label{asy:def:delta-region}
+Dla $R>1$ i $0<\phi<\pi/2$ definiujemy
+\[
+ \Delta(R,\phi)=
+ \{z\in\mathbb C:|z|<R,\ z\ne1, |\arg(z-1)|>\phi\},
+\]
+gdzie argument przyjmuje wartości w $(-\pi,\pi]$.
+Obszar zawiera dysk jednostkowy i omija
+zamknięty klin skierowany od 1 w prawo.
+Potęgi $(1-z)^\alpha$ w tym obszarze
+określamy przez główną gałąź logarytmu $1-z$.
+\end{definicja}
+
+\begin{twierdzenie}[Transfer oszacowania $O$ i $o$]
+\label{asy:thm:delta-transfer}
+Niech $F$ będzie holomorficzna w
+$\Delta(R,\phi)$ i $\alpha\in\mathbb R$.
+Jeśli $F(z)=O(|1-z|^\alpha)$ dla $z\to1$
+w tym obszarze, to
+\[
+ [z^n]F=O(n^{-\alpha-1}).
+\]
+Jeśli $F(z)=o(|1-z|^\alpha)$ w tym samym
+obszarze, to $[z^n]F=o(n^{-\alpha-1})$.
+\end{twierdzenie}
+\begin{proof}
+Ustalmy $1<r<R$ i $\phi<\theta<\pi/2$.
+Dwie półproste $1+t e^{\pm i\theta}$,
+$t\ge0$, przecinają okrąg $|z|=r$
+dla tej samej dodatniej wartości $T$:
+$1+2T\cos\theta+T^2=r^2$.
+Wybieramy $0<\delta<\min(T,1/2)$ na tyle
+małe, by $|F(z)|\le C|1-z|^\alpha$
+przy $0<|1-z|\le\delta$ i $z\in\Delta(R,\phi)$.
+Dla $n$ z $1/n<\delta$ kontur $\Gamma_n$
+składa się z dwóch odcinków półprostych
+od $t=1/n$ do $T$, łuku okręgu
+$|z-1|=1/n$ po lewej stronie klina oraz
+łuku $|z|=r$ po lewej stronie klina.
+Dokładniej jest to dodatnio zorientowany brzeg
+obszaru
+\[
+ \{z:|z|<r,\ |z-1|>1/n,\ |\arg(z-1)|>\theta\}.
+\]
+Dla $n\ge2$ punkt $0$ jest jego elementem,
+bo $|0-1|=1>1/n$ i $|\arg(-1)|=\pi>\theta$.
+Na obu półprostych $|z|$ rośnie
+ściśle od $1$ do $r$; łuk małego okręgu
+mieści się w $|z|<r$ dla dostatecznie dużego $n$.
+Całe domknięcie obszaru zawiera się w
+$\Delta(R,\phi)$, ponieważ $r<R$, $\theta>\phi$
+i odległość od $1$ jest dodatnia.
+Funkcja $F(z)z^{-n-1}$ jest tu holomorficzna
+poza $0$, a jej residuum w zerze jest
+$[z^n]F$ z lokalnego szeregu Taylora.
+Z twierdzenia o residuach
+(\atlasref{AZ1-16::az1:thm:residue-theorem}{AZ1-16})
+dla $F(z)/z^{n+1}$ mamy
+\[
+ [z^n]F=\frac{1}{2\pi i}
+ \int_{\Gamma_n}\frac{F(z)}{z^{n+1}}\,dz.
+\]
+Na łuku małym $|z|\ge1-1/n$, a dla $n\ge2$
+$(1-1/n)^{-n-1}\le e^3$:
+dla $0<u<1$ mamy
+$-\log(1-u)=\int_0^u(1-v)^{-1}\,dv\le u/(1-u)$,
+więc przy $u=1/n$ logarytm lewej strony
+jest co najwyżej $(n+1)/(n-1)\le3$.
+Długość łuku jest nie większa niż $2\pi/n$,
+więc jego wkład wynosi co do modułu
+co najwyżej $Ce^3 n^{-\alpha-1}$.
+
+Na półprostych
+$|1+t e^{\pm i\theta}|\ge1+t\cos\theta$.
+Funkcja $t\mapsto\log(1+t\cos\theta)/t$
+przedłuża się ciągle i dodatnio na $[0,T]$.
+Niech $c>0$ będzie jej minimum. Wkład
+każdego odcinka dla $1/n\le t\le\delta$
+jest ograniczony przez
+\[
+ C\int_{1/n}^{\delta} t^\alpha e^{-cnt}\,dt
+ \le C n^{-\alpha-1}
+ \int_1^\infty u^\alpha e^{-cu}\,du,
+\]
+gdzie $u=nt$. Ostatnia całka niewłaściwa
+Riemanna jest skończona dla każdego
+$\alpha\in\mathbb R$: dla $\alpha\le0$
+mamy $u^\alpha\le1$ przy $u\ge1$, a dla
+$\alpha>0$ wybieramy liczbę całkowitą $k>\alpha$.
+Z $e^{cu/2}\ge(cu/2)^k/k!$ wynika
+$u^\alpha e^{-cu}\le
+ k!(2/c)^k e^{-cu/2}$ dla $u\ge1$.
+Obie majoranty są całkowalne.
+Na pozostałych odcinkach i na łuku zewnętrznym
+moduł $z$ jest ograniczony od dołu przez
+liczbę większą od 1, a $F$ jest ograniczona
+na tych zwartych krzywych. Ich wkład maleje
+wykładniczo i jest $o(n^{-\alpha-1})$.
+
+W przypadku $o$ dla dowolnego $\varepsilon>0$
+wybieramy $\delta$ tak, by $C=\varepsilon$.
+Stałe $c,e^3$ i całka od 1 do nieskończoności
+nie zależą od $\delta$. Po podzieleniu przez
+$n^{-\alpha-1}$ i przejściu do granicy górnej
+otrzymujemy ograniczenie przez stałą razy
+$\varepsilon$. Dowolność $\varepsilon$ kończy dowód.
+\end{proof}
+
+\begin{twierdzenie}[Model algebraiczny]
+\label{asy:thm:algebraic-model}
+Dla rzeczywistego $\beta\notin\{0,-1,-2,\ldots\}$
+zachodzi
+\[
+ [z^n](1-z)^{-\beta}
+ =\frac{\Gamma(n+\beta)}{\Gamma(\beta)\Gamma(n+1)}
+ =\frac{n^{\beta-1}}{\Gamma(\beta)}
+ \left(1+\frac{\beta(\beta-1)}{2n}
+ +O(n^{-2})\right)
+\]
+dla dostatecznie dużego $n$. Dla
+$\beta\in\{0,-1,-2,\ldots\}$ model jest
+wielomianem, więc współczynniki od pewnego
+miejsca znikają.
+\end{twierdzenie}
+\begin{proof}
+Dla $G(z)=(1-z)^{-\beta}$ mamy
+$(1-z)G'(z)=\beta G(z)$, $G(0)=1$.
+Porównanie współczynników w dysku jednostkowym
+daje $(n+1)a_{n+1}=(n+\beta)a_n$.
+Zatem $a_n=\beta(\beta+1)\cdots(\beta+n-1)/n!$.
+Równanie funkcyjne funkcji Gamma
+(\atlasref{AM1-35::ma1:thm:gamma-properties}{AM1-35})
+daje pierwszy wzór dla $n$ dużych. Dla
+ujemnego niecałkowitego $b$ wybieramy
+całkowite $k$ z $b+k>0$ i kładziemy
+\[
+ \Gamma(b)=\frac{\Gamma(b+k)}
+                    {b(b+1)\cdots(b+k-1)} .
+\]
+Żaden czynnik mianownika nie znika, a
+licznik jest dodatni. Jeśli zwiększymy $k$
+o jeden, licznik i mianownik mnożą się
+przez $b+k$ na mocy równania funkcyjnego,
+więc wartość jest niezależna od $k$.
+Ta definicja zachowuje równanie funkcyjne;
+jego iterowanie daje formułę współczynnika.
+
+Dla ustalonego $b\in\mathbb R$ i $n\to\infty$
+pełne oszacowanie Stirlinga
+\ref{asy:thm:loggamma-stirling-full} oraz rozwinięcie
+$\log(1+b/n)=b/n-b^2/(2n^2)+O(n^{-3})$
+dają następującą formułę: dla
+$|b|/n\le1/2$ wzór Taylora z ograniczoną
+trzecią pochodną logarytmu uzasadnia tę
+resztę. Po pomnożeniu przez $n+b-1/2$
+składniki rzędu $0$ i $n^{-1}$ wynoszą
+$b$ oraz $b(b-1)/(2n)$.
+Część stałą $b$ skraca składnik $-(n+b)$,
+a $1/(12(n+b))=1/(12n)+O(n^{-2})$.
+Reszta rozwinięcia Stirlinga dla $m=1$
+jest $O(n^{-3})$. Zatem
+\[
+ \begin{split}
+ \log\Gamma(n+b)
+ &= (n+b-\tfrac12)\log n-n
+ +\tfrac12\log(2\pi)\\
+ &\quad+\frac{b(b-1)/2+1/12}{n}
+ +O(n^{-2}).
+ \end{split}
+\]
+Odejmujemy tę formułę dla $b=1$ od formuły
+dla $b=\beta$. Po potęgowaniu
+$e^u=1+u+O(u^2)$ przy $u\to0$ otrzymujemy
+wzór ilorazowy. Jeśli $\beta=-m$
+z całkowitym $m\ge0$, to $(1-z)^m$
+jest wielomianem stopnia $m$.
+\end{proof}
+
+\begin{wniosek}[Transfer rozwinięcia algebraicznego]
+\label{asy:cor:algebraic-transfer}
+Niech $F$ będzie holomorficzna w
+$\Delta(R,\phi)$, a przy $z\to1$ niech
+\[
+ F(z)=\sum_{j=1}^s c_j(1-z)^{\alpha_j}
+      +O(|1-z|^A),
+ \qquad \alpha_j<A,
+\]
+dla rzeczywistych $\alpha_j,A$.
+Wówczas dla dostatecznie dużych $n$
+\[
+ [z^n]F=
+ \sum_{\alpha_j\notin\mathbb Z_{\ge0}}
+ c_j\frac{\Gamma(n-\alpha_j)}
+ {\Gamma(-\alpha_j)\Gamma(n+1)}
+ +O(n^{-A-1}).
+\]
+Analogicznie dla reszty $o$, z błędem
+$o(n^{-A-1})$. Dla osobliwości w $\rho\ne0$
+i obszaru $\rho\Delta(R,\phi)$ po podstawieniu
+$z=\rho w$ każdy składnik prawej strony
+mnoży się przez $\rho^{-n}$.
+\end{wniosek}
+\begin{proof}
+Modele są holomorficzne w całym obszarze,
+więc różnica $F$ i skończonej sumy spełnia
+hipotezę twierdzenia \ref{asy:thm:delta-transfer}.
+Twierdzenie \ref{asy:thm:algebraic-model}
+wyznacza ich współczynniki dokładnie.
+Składniki wielomianowe nie wnoszą wkładu dla
+dostatecznie dużego $n$. W ostatnim przypadku
+$[w^n]F(\rho w)=\rho^n[z^n]F(z)$.
+\end{proof}
+
+\begin{przyklad}[Liczby Catalana]
+\label{asy:ex:catalan-transfer}
+Niech $C_0=1$, a dla $n\ge1$
+$C_n=\sum_{k=0}^{n-1}C_kC_{n-1-k}$. Wtedy
+\[
+ C_n=\frac{4^n}{\sqrt{\pi}n^{3/2}}
+ \left(1-\frac9{8n}+O(n^{-2})\right).
+\]
+\end{przyklad}
+\begin{proof}
+Formalna funkcja tworząca $C(z)$ spełnia
+$C=1+zC^2$. Równanie ma dokładnie jeden
+szereg formalny o wyrazie stałym 1, ponieważ
+wyznacza kolejne współczynniki. Gałąź pierwiastka
+z wartością 1 w zerze daje rozwiązanie
+$C(z)=(1-\sqrt{1-4z})/(2z)$, z usuwalną
+osobliwością w zerze. Zatem dla $n\ge0$
+\[
+ C_n=-\frac{4^{n+1}}2[w^{n+1}](1-w)^{1/2}.
+\]
+Twierdzenie \ref{asy:thm:algebraic-model}
+dla $\beta=-1/2$ i indeksu $n+1$ daje
+współczynnik
+$(n+1)^{-3/2}/\Gamma(-1/2)$
+razy $1+3/(8(n+1))+O(n^{-2})$.
+Z równania funkcyjnego funkcji Gamma i wartości $\Gamma(1/2)=\sqrt\pi$
+(\atlasref{AM1-35::ma1:thm:gaussian-integral}{AM1-35})
+mamy $\Gamma(-1/2)=-2\sqrt\pi$.
+Ponieważ $(n+1)^{-3/2}=
+ n^{-3/2}(1-3/(2n)+O(n^{-2}))$,
+iloczyn dwóch nawiasów ma współczynnik
+$-3/2+3/8=-9/8$ przy $n^{-1}$.
+\end{proof}
+
+\begin{stwierdzenie}[Model logarytmiczny i czynnik analityczny]
+\label{asy:prop:log-transfer}
+Niech $g$ będzie holomorficzna w $|z|<R$,
+$R>1$. Dla $F(z)=-g(z)\log(1-z)$ zachodzi
+\[
+ [z^n]F=\frac{g(1)}{n}+O(n^{-2}).
+\]
+\end{stwierdzenie}
+\begin{proof}
+Całkując szereg geometryczny wzdłuż
+odcinka od 0 do $z$, otrzymujemy
+$-\log(1-z)=\sum_{n\ge1}z^n/n$.
+Rozpisujemy $g(z)=g(1)+(1-z)h(z)$,
+gdzie $h$ jest holomorficzna na $|z|<R$,
+również w 1 dzięki usuwalności.
+Dla $r\in(1,R)$ współczynniki
+$h_k=[z^k]h$ spełniają $|h_k|\le Mr^{-k}$
+przez wzór Cauchy'ego; $M$ jest maksimum
+modułu $h$ na $|z|=r$. Współczynniki
+$b_j$ funkcji $-(1-z)\log(1-z)$ to
+$b_0=0$, $b_1=1$ i $b_j=-1/(j(j-1))$
+dla $j\ge2$. W szczególności są ograniczone.
+Dzielimy splot $\sum_{k=0}^n h_k b_{n-k}$
+na $k\le n/2$ i $k>n/2$.
+W pierwszej części dla $n\ge4$ mamy
+$|b_{n-k}|\le C/n^2$ oraz
+$\sum|h_k|\le M/(1-r^{-1})$.
+Druga część jest ograniczona przez
+$\sup|b_j|\sum_{k>n/2}Mr^{-k}=O(r^{-n/2})$.
+Suma geometryczna od $k=\lfloor n/2\rfloor+1$
+jest równa $r^{-\lfloor n/2\rfloor-1}/(1-r^{-1})$,
+a $n^2r^{-n/2}\to0$, bo iloraz kolejnych
+wyrazów dąży do $r^{-1/2}<1$.
+Obie części są więc $O(n^{-2})$.
+Dodajemy wkład $g(1)/n$.
+\end{proof}
+
+\begin{uwaga}[Rozróżnienie metod]
+\label{asy:rem:transfer-limits}
+Metoda Darboux wymaga globalnej regularności
+reszty na okręgu zbieżności, natomiast
+twierdzenie \ref{asy:thm:delta-transfer}
+kontroluje lokalny wzrost reszty przy 1
+i holomorficzne przedłużenie poza okrąg.
+Żadna z tych hipotez nie wynika z samego
+rozwinięcia na osi rzeczywistej.
+Przykład \ref{asy:ex:multiple-poles}
+wyklucza pominięcie innych osobliwości.
+Dla wielu osobliwości często można odjąć
+sumę jawnych modeli i zastosować twierdzenie
+\ref{asy:thm:darboux} do powstałej reszty,
+jeśli ta ma wymaganą regularność na całym
+okręgu. Ogólne metody tauberowskie, które
+dopuszczają inne hipotezy o współczynnikach,
+są przedmiotem rozdziału 14.
+\end{uwaga}
+
+\paragraph{Literatura.}
+P. Flajolet i A. Odlyzko,
+\emph{Singularity Analysis of Generating Functions},
+SIAM J. Discrete Math. 3 (1990), 216--240,
+\href{https://doi.org/10.1137/0403019}{DOI 10.1137/0403019},
+\S2 (transfer wielkiego i małego $O$).
+Powyższe dowody są przeprowadzone bezpośrednio
+dla sformułowanych hipotez; nie odwołujemy się
+do ogólnych twierdzeń o transferze logarytmiczno-potęgowym.

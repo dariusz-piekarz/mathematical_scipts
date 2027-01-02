@@ -1,0 +1,862 @@
+% PRMO-05
+\chapter[Alternatywy i dualność liniowa]{Twierdzenia alternatywy i dualność liniowa}
+\label{prmo:ch:linear-programming-duality}
+\providecommand{\atlasref}[2]{#2}
+
+W programowaniu liniowym
+można dokładnie
+scharakteryzować
+dopuszczalność i
+skończoność wartości
+za pomocą układów
+nierówności liniowych.
+Dzięki temu certyfikat
+może być krótkim
+wektorem liczb,
+którego poprawność
+sprawdzamy niezależnie
+od sposobu
+jego wyznaczenia.
+Punktem wyjścia będzie
+domkniętość skończenie
+generowanego stożka
+z GWY.
+
+\section{Lemat Farkasa}
+
+\begin{twierdzenie}[Lemat Farkasa w postaci równościowej]
+\label{prmo:thm:farkas-equality}
+Niech \(A\in\mathbb R^{m\times n}\)
+oraz \(b\in\mathbb R^m\),
+gdzie
+\(m,n\) są nieujemnymi
+liczbami całkowitymi.
+Dokładnie jeden
+z następujących
+układów ma rozwiązanie:
+\begin{enumerate}
+\item \(Ax=b,\quad x\geq0\),
+      \(x\in\mathbb R^n\);
+\item \(A^{\mathsf T}y\geq0,\quad b^{\mathsf T}y<0\),
+      \(y\in\mathbb R^m\).
+\end{enumerate}
+\end{twierdzenie}
+\begin{proof}
+Gdyby oba układy
+miały rozwiązania,
+to
+\[
+ b^{\mathsf T}y
+ =x^{\mathsf T}A^{\mathsf T}y\geq0,
+\]
+co jest sprzeczne
+z drugim układem.
+
+Niech
+\(a_1,\ldots,a_n\in\mathbb R^m\)
+oznaczają kolumny \(A\)
+i oznaczmy
+\[
+ K=\{Ax:x\in\mathbb R_+^n\}
+   =\operatorname{cone}\{a_1,\ldots,a_n\}.
+\]
+Jest to niepusty
+wypukły stożek,
+domknięty na mocy
+\atlasref{GWY-10::gwy:lem:finitely-generated-cone-closed}{GWY-10: lematu o domkniętości skończenie generowanego stożka}.
+Dla \(n=0\)
+otrzymujemy
+\(K=\{0\}\).
+Jeżeli pierwszy układ
+nie ma rozwiązania,
+to \(b\notin K\).
+Na mocy
+\atlasref{FA-13::thm:projection-convex13}{FA-13: twierdzenia o rzucie metrycznym}
+istnieje jedyny
+rzut metryczny
+\(p\) punktu \(b\)
+na \(K\).
+Charakteryzacja rzutu
+daje
+\[
+ \langle b-p,z-p\rangle\leq0
+                       \qquad(z\in K).
+\]
+Podstawiając
+\(z=0\) i \(z=2p\),
+dostajemy
+\(\langle b-p,p\rangle=0\).
+Zatem
+\[
+ \langle b-p,z\rangle\leq0
+                      \qquad(z\in K).
+\]
+Niech \(y=p-b\).
+Dla każdego \(a_i\)
+mamy
+\(\langle y,a_i\rangle\geq0\),
+czyli \(A^{\mathsf T}y\geq0\).
+Ponadto
+\[
+ b^{\mathsf T}y
+ =\langle p+(b-p),p-b\rangle
+ =-\|b-p\|_2^2<0,
+\]
+bo \(b\notin K\).
+Otrzymujemy rozwiązanie
+drugiego układu.
+\end{proof}
+
+Drugą możliwość
+nazywamy certyfikatem
+niedopuszczalności
+układu pierwszego.
+Dzięki jednorodności
+można zawsze
+znormalizować
+certyfikat do postaci
+\(b^{\mathsf T}y=-1\)
+przez pomnożenie
+\(y\) przez dodatnią
+stałą.
+Ścisła nierówność
+jest konieczna:
+samo \(b^{\mathsf T}y\leq0\)
+dopuszczałoby zawsze
+wektor zerowy.
+
+\begin{przyklad}[Punkt poza stożkiem kolumn]
+\label{prmo:ex:farkas-certificate}
+Niech
+\[
+ A=\begin{pmatrix}1&0\\1&1\end{pmatrix},
+ \qquad
+ b=\begin{pmatrix}2\\1\end{pmatrix}.
+\]
+Układ \(Ax=b\)
+ma rozwiązanie
+\((2,-1)\), ale
+nie ma rozwiązania
+nieujemnego.
+Wektor
+\(y=(-1,1)^{\mathsf T}\)
+spełnia
+\[
+ A^{\mathsf T}y=\begin{pmatrix}0\\1\end{pmatrix}\geq0,
+ \qquad b^{\mathsf T}y=-1.
+\]
+Wynik można
+sprawdzić również
+geometrycznie:
+stożek kolumn to
+\[
+ K=\{(u,v):0\leq u\leq v\},
+\]
+a \(b=(2,1)\)
+leży po przeciwnej
+stronie prostej
+\(v=u\) niż wnętrze
+tego stożka.
+\end{przyklad}
+
+\begin{center}
+\begin{minipage}{0.94\linewidth}
+\centering
+\begin{tikzpicture}[x=1.35cm,y=1.35cm,>=stealth]
+\fill[blue!13] (0,0)--(0,2.7)--(2.7,2.7)--cycle;
+\draw[gray!85!black,->] (-.15,0)--(2.9,0) node[right] {\(u\)};
+\draw[gray!85!black,->] (0,-.15)--(0,2.9) node[above] {\(v\)};
+\draw[blue!70!black,thick] (0,0)--(2.7,2.7);
+\draw[blue!70!black,thick,->] (0,0)--(1,1) node[below right] {\(a_1\)};
+\draw[blue!70!black,thick,->] (0,0)--(0,1) node[left] {\(a_2\)};
+\node[blue!70!black] at (.7,2.2) {\(K\)};
+\fill[orange!80!black] (2,1) circle (2pt) node[right] {\(b\)};
+\fill[black] (1.5,1.5) circle (1.6pt) node[above right] {\(p\)};
+\draw[orange!80!black,thick,->] (2,1)--(1.5,1.5);
+\node[orange!80!black] at (2.43,1.55) {\(p-b\)};
+\end{tikzpicture}
+
+\small Rzut \(p=(3/2,3/2)\) punktu \(b\)
+na stożek kolumn. Wektor \(p-b\)
+wytwarza certyfikat po dodatnim przeskalowaniu.
+\end{minipage}
+\end{center}
+
+\begin{wniosek}[Lemat Farkasa dla nierówności i zmiennych swobodnych]
+\label{prmo:cor:farkas-inequality}
+Niech
+\(M\in\mathbb R^{p\times q}\)
+i \(h\in\mathbb R^p\),
+gdzie \(p,q\geq0\)
+są całkowite.
+Dokładnie jeden
+z układów
+\[
+ Mz\leq h,\quad z\in\mathbb R^q
+\]
+oraz
+\[
+ w\geq0,\quad M^{\mathsf T}w=0,
+ \quad h^{\mathsf T}w<0,\quad w\in\mathbb R^p
+\]
+ma rozwiązanie.
+\end{wniosek}
+\begin{proof}
+Zmienną \(z\) zastępujemy
+przez
+\(z=z^+-z^-\),
+gdzie \(z^+,z^-\geq0\).
+Wprowadzamy luzy
+\(s\in\mathbb R_+^p\).
+Pierwszy układ
+jest równoważny
+\[
+ \begin{pmatrix}M&-M&I_p\end{pmatrix}
+ \begin{pmatrix}z^+\\z^-\\s\end{pmatrix}=h,
+ \qquad
+ \begin{pmatrix}z^+\\z^-\\s\end{pmatrix}\geq0.
+\]
+Stosując
+Twierdzenie~\ref{prmo:thm:farkas-equality},
+otrzymujemy alternatywę:
+istnieje \(w\)
+spełniający
+\[
+ M^{\mathsf T}w\geq0,\quad
+ -M^{\mathsf T}w\geq0,\quad
+ w\geq0,\quad h^{\mathsf T}w<0.
+\]
+Dwie pierwsze
+nierówności są
+równoważne równości
+\(M^{\mathsf T}w=0\).
+\end{proof}
+
+\section{Twierdzenie alternatywy Gordana}
+
+\begin{twierdzenie}[Alternatywa Gordana]
+\label{prmo:thm:gordan-alternative}
+Niech \(A\in\mathbb R^{m\times n}\),
+\(m\geq0\), \(n\geq1\).
+Dokładnie jeden
+z następujących
+układów ma rozwiązanie:
+\begin{enumerate}
+\item \(Ax=0,\ x\geq0,\ x\ne0\),
+      \(x\in\mathbb R^n\);
+\item \(A^{\mathsf T}y>0\),
+      \(y\in\mathbb R^m\).
+\end{enumerate}
+Nierówność ostra
+w drugim układzie
+dotyczy wszystkich
+współrzędnych.
+\end{twierdzenie}
+\begin{proof}
+Jeżeli oba
+układy mają
+rozwiązania,
+to
+\[
+ 0=y^{\mathsf T}Ax=
+       (A^{\mathsf T}y)^{\mathsf T}x>0.
+\]
+Nieujemność i niezerowość
+\(x\) zapewniają
+ostatnią ostrą nierówność,
+co jest sprzecznością.
+
+Brak rozwiązania
+pierwszego układu
+oznacza, że nie istnieje
+\(x\geq0\)
+spełniający
+\(Ax=0\),
+\(\sum_{i=1}^n x_i=1\):
+każde niezerowe
+nieujemne rozwiązanie
+można bowiem
+tak znormalizować.
+Stosujemy
+Twierdzenie~\ref{prmo:thm:farkas-equality}
+do macierzy
+\[
+ \widetilde A=
+    \begin{pmatrix}A\\\mathbf1^{\mathsf T}\end{pmatrix},
+ \qquad \widetilde b=\begin{pmatrix}0_m\\1\end{pmatrix},
+\]
+gdzie
+\(\mathbf1\in\mathbb R^n\)
+jest wektorem jedynek,
+a \(0_m\) wektorem
+zerowym w \(\mathbb R^m\).
+Otrzymujemy
+\((y,\eta)\in\mathbb R^m\times\mathbb R\)
+z
+\[
+ A^{\mathsf T}y+\eta\mathbf1\geq0,
+ \qquad \eta<0.
+\]
+Stąd
+\(A^{\mathsf T}y\geq-\eta\mathbf1>0\),
+co daje drugi układ.
+\end{proof}
+
+Twierdzenie wyraża
+również fakt, że
+zero należy do
+otoczki wypukłej
+kolumn macierzy
+dokładnie wtedy, gdy
+nie da się znaleźć
+funkcjonału liniowego
+ściśle dodatniego
+na wszystkich kolumnach.
+
+\begin{przyklad}[Nieujemna zależność kolumn]
+\label{prmo:ex:gordan-alternative}
+Niech
+\(A=\begin{pmatrix}1&-2\end{pmatrix}\).
+Wtedy
+\(x=(2,1)^{\mathsf T}\)
+jest dodatnim
+rozwiązaniem \(Ax=0\).
+Nie istnieje
+\(y\in\mathbb R\)
+spełniający jednocześnie
+\(y>0\) i \(-2y>0\).
+Jeżeli natomiast
+\(A=\begin{pmatrix}1&2\end{pmatrix}\),
+to \(y=1\)
+jest rozwiązaniem
+drugiego układu,
+a nieujemna
+kombinacja kolumn
+może być zerowa
+tylko wtedy,
+gdy oba współczynniki
+są zerowe.
+\end{przyklad}
+
+\section{Program dualny i słaba dualność}
+
+Rozważmy problem
+prymalny w postaci
+standardowej
+\[
+ \min\{c^{\mathsf T}x:Ax=b,\ x\geq0\},
+\]
+gdzie
+\(A\in\mathbb R^{m\times n}\),
+\(b\in\mathbb R^m\),
+\(c\in\mathbb R^n\).
+Nie potrzebujemy tutaj
+pełnego rzędu
+wierszowego macierzy.
+
+\begin{definicja}[Program dualny do postaci standardowej]
+\label{prmo:def:standard-lp-dual}
+Problemem dualnym
+nazywamy
+\[
+ \max\{b^{\mathsf T}y:A^{\mathsf T}y\leq c,
+                          \,y\in\mathbb R^m\}.
+\]
+Jego zbiór dopuszczalny
+oznaczamy przez \(D\).
+Dla \(y\in D\)
+wektor
+\[
+ s=c-A^{\mathsf T}y\in\mathbb R_+^n
+\]
+nazywamy wektorem
+luzów dualnych.
+\end{definicja}
+
+Aby otrzymać
+tę postać z dualności
+lagranżjanowej,
+wprowadzamy mnożnik
+\(y\in\mathbb R^m\)
+do równania \(b-Ax=0\):
+\[
+ L(x,y)=c^{\mathsf T}x+y^{\mathsf T}(b-Ax)
+      =b^{\mathsf T}y+(c-A^{\mathsf T}y)^{\mathsf T}x,
+                \qquad x\in\mathbb R_+^n.
+\]
+Jeżeli \(c-A^{\mathsf T}y\geq0\),
+infimum względem
+\(x\in\mathbb R_+^n\)
+wynosi \(b^{\mathsf T}y\)
+i jest osiągane
+w \(x=0\).
+W przeciwnym przypadku
+istnieje ujemna
+współrzędna współczynnika
+i infimum wynosi
+\(-\infty\).
+Zatem efektywna
+dziedzina dualna
+z PRMO-02
+jest dokładnie \(D\).
+Wybór \(b-Ax\)
+zamiast \(Ax-b\)
+zmienia znak
+mnożnika równościowego,
+ale nie sam problem.
+
+\begin{stwierdzenie}[Słaba dualność i komplementarność]
+\label{prmo:prop:lp-weak-complementarity}
+Dla dowolnej pary
+dopuszczalnej prymalnie
+i dualnie
+\((x,y)\)
+zachodzi
+\begin{equation}
+\label{prmo:eq:lp-gap}
+ c^{\mathsf T}x-b^{\mathsf T}y
+        =(c-A^{\mathsf T}y)^{\mathsf T}x\geq0.
+\end{equation}
+Luka jest równa zero
+dokładnie wtedy, gdy
+\[
+ x_i(c_i-(A^{\mathsf T}y)_i)=0
+                         \qquad(1\leq i\leq n).
+\]
+Jeżeli warunki
+te są spełnione,
+para jest optymalna.
+\end{stwierdzenie}
+\begin{proof}
+Z równości \(Ax=b\)
+mamy
+\(b^{\mathsf T}y=x^{\mathsf T}A^{\mathsf T}y\).
+Odejmowanie
+daje
+\eqref{prmo:eq:lp-gap}.
+Wszystkie składniki
+sumy po prawej
+są nieujemne.
+Suma zeruje się
+wtedy i tylko wtedy,
+gdy każdy składnik
+jest zerem.
+Słaba dualność
+pokazuje, że jeśli
+wartości pary
+dopuszczalnej są
+równe, stanowią
+jednocześnie dolne
+i górne ograniczenie
+optymalnej wartości.
+\end{proof}
+
+\section{Silna dualność}
+
+\begin{twierdzenie}[Silna dualność programowania liniowego]
+\label{prmo:thm:lp-strong-duality}
+Załóżmy, że
+problem prymalny
+ma niepusty zbiór
+dopuszczalny i jego
+wartość
+\[
+ v=\inf\{c^{\mathsf T}x:Ax=b,\ x\geq0\}
+\]
+jest skończona.
+Wtedy zarówno
+minimum prymalne,
+jak i maksimum dualne
+są osiągane, a ich
+wartości są równe \(v\).
+\end{twierdzenie}
+\begin{proof}
+Istnienie minimizatora
+prymalnego wynika
+z
+Twierdzenia~\ref{prmo:prop:lp-recession-unboundedness}.
+Pozostaje znaleźć
+mnożnik dualny
+o wartości \(v\).
+
+Załóżmy, że układ
+nierówności dla
+\(y\in\mathbb R^m\),
+\[
+ A^{\mathsf T}y\leq c,
+ \qquad -b^{\mathsf T}y\leq -v,
+\]
+jest sprzeczny.
+Ze
+Wniosku~\ref{prmo:cor:farkas-inequality}
+dla macierzy
+o wierszach
+\(A^{\mathsf T}\) i
+\(-b^{\mathsf T}\)
+otrzymujemy
+\(u\in\mathbb R_+^n\),
+\(t\geq0\) takie, że
+\[
+ Au-tb=0,
+ \qquad c^{\mathsf T}u-tv<0.
+\]
+Jeżeli \(t>0\),
+to \(u/t\geq0\)
+i \(A(u/t)=b\).
+Jednocześnie
+\(c^{\mathsf T}(u/t)<v\),
+co przeczy definicji
+infimum.
+Jeżeli \(t=0\),
+to \(Au=0\)
+i \(c^{\mathsf T}u<0\).
+Dla dowolnego
+punktu prymalnie
+dopuszczalnego \(x_0\)
+promień \(x_0+\tau u\),
+\(\tau\geq0\),
+pozostaje dopuszczalny
+i jego wartość celu
+dąży do \(-\infty\).
+Jest to sprzeczne
+ze skończonością \(v\).
+Zatem układ
+nierówności w \(y\)
+jest zgodny.
+
+Niech \(y_*\) będzie
+jego rozwiązaniem.
+Mamy
+\(y_*\in D\)
+i \(b^{\mathsf T}y_*\geq v\).
+Słaba dualność daje
+\(b^{\mathsf T}y_*\leq v\),
+więc
+\(b^{\mathsf T}y_*=v\).
+Żaden punkt dualnie
+dopuszczalny nie
+może mieć większej
+wartości, stąd
+\(y_*\) maksymalizuje
+cel dualny.
+\end{proof}
+
+Dowód nie wymaga
+warunku ścisłej
+dopuszczalności.
+Wynika to z liniowej
+i wielościennej
+struktury problemu,
+w przeciwieństwie
+do ogólnych zagadnień
+wypukłych z PRMO-02,
+dla których silna
+dualność i osiąganie
+mogą zawodzić.
+Porównaj także
+\atlasref{AWY-18::awy:thm:slater-condition}{AWY-18: twierdzenie o warunku Slatera}.
+
+\begin{wniosek}[Stany pary programów]
+\label{prmo:cor:lp-states}
+Jeżeli oba problemy
+(prymalny i dualny)
+są dopuszczalne,
+to oba mają skończone,
+osiągane i równe
+wartości optymalne.
+Jeżeli problem prymalny
+jest dopuszczalny,
+a dualny niedopuszczalny,
+prymalny jest
+nieograniczony od dołu.
+Jeżeli dualny jest
+dopuszczalny,
+a prymalny niedopuszczalny,
+dualny jest
+nieograniczony od góry.
+Może się zdarzyć
+również, że oba
+problemy są
+niedopuszczalne.
+\end{wniosek}
+\begin{proof}
+Dopuszczalna para
+daje skończoną dolną
+granicę problemu
+prymalnego ze słabej
+dualności.
+Silna dualność
+zapewnia obie wartości
+optymalne i ich osiąganie.
+Jeżeli prymalny jest
+dopuszczalny, ale
+dualny niedopuszczalny,
+skończona wartość
+prymalna przeczyłaby
+silnej dualności;
+musi być równa
+\(-\infty\).
+
+Jeżeli dualny jest
+dopuszczalny,
+ale prymalny niedopuszczalny,
+z lematu Farkasa
+istnieje \(w\in\mathbb R^m\)
+taki, że
+\(A^{\mathsf T}w\geq0\)
+oraz \(b^{\mathsf T}w<0\).
+Niech \(y_0\in D\).
+Dla \(t\geq0\)
+wektor
+\(y_0-tw\) spełnia
+\[
+ A^{\mathsf T}(y_0-tw)\leq A^{\mathsf T}y_0\leq c,
+ \qquad b^{\mathsf T}(y_0-tw)\to+\infty
+                        \quad(t\to+\infty).
+\]
+Dualny jest więc
+nieograniczony od góry.
+Dla przykładu
+obu problemów
+niedopuszczalnych
+weźmy
+\(A=(0)\),
+\(b=(1)\),
+\(c=(-1)\).
+Układ \(0x=1\)
+jest sprzeczny,
+a dualne ograniczenie
+\(0y\leq-1\)
+również jest sprzeczne.
+\end{proof}
+
+Z połączenia
+Twierdzenia~\ref{prmo:thm:lp-strong-duality}
+i
+Stwierdzenia~\ref{prmo:prop:lp-weak-complementarity}
+wynika, że dla
+dopuszczalnej pary
+optymalność obu
+jej składników
+jest równoważna
+komplementarności.
+
+\section{Reguły znaków dla postaci mieszanych}
+
+Załóżmy teraz,
+że program prymalny
+ma cel \(c^{\mathsf T}x\)
+i ograniczenia
+\[
+ A_{\geq}x\geq b_{\geq},\qquad
+ A_{\leq}x\leq b_{\leq},\qquad
+ A_=x=b_=,
+\]
+gdzie każdy blok
+macierzy ma \(n\)
+kolumn i odpowiednią
+liczbę wierszy,
+a każda prawa strona
+ma zgodny wymiar.
+Niech
+\(J_+,J_-,J_0\)
+będą parami
+rozłącznymi zbiorami
+indeksów o sumie
+\(\{1,\ldots,n\}\).
+Zakładamy
+\(x_j\geq0\) dla \(j\in J_+\),
+\(x_j\leq0\) dla \(j\in J_-\)
+i brak ograniczenia
+znaku dla \(j\in J_0\).
+
+\begin{stwierdzenie}[Dualne ograniczenia znaków]
+\label{prmo:prop:lp-mixed-signs}
+Dla powyższej
+postaci prymalnej
+dualny problem
+ma cel maksymalizacji
+\[
+ b_{\geq}^{\mathsf T}y_{\geq}
+ +b_{\leq}^{\mathsf T}y_{\leq}
+ +b_=^{\mathsf T}y_=,
+\]
+ze zmiennymi
+\(y_{\geq}\geq0\),
+\(y_{\leq}\leq0\),
+\(y_=\) swobodnym
+(wymiary odpowiadają
+liczbom wierszy
+bloków).
+Oznaczmy
+\[
+ a=A_{\geq}^{\mathsf T}y_{\geq}
+       +A_{\leq}^{\mathsf T}y_{\leq}
+       +A_=^{\mathsf T}y_=.
+\]
+Ograniczenia
+dualne to
+\[
+ \begin{array}{ll}
+ a_j\leq c_j,&j\in J_+,\\
+ a_j\geq c_j,&j\in J_-,\\
+ a_j=c_j,&j\in J_0.
+ \end{array}
+\]
+Jeżeli problem
+prymalny ma
+skończoną wartość
+i jest dopuszczalny,
+to dualny osiąga
+taką samą wartość.
+\end{stwierdzenie}
+\begin{proof}
+Do ograniczeń
+nierównościowych
+wprowadzamy luzy.
+Dla typu \(\geq\)
+zapisujemy
+\(A_{\geq}x-s=b_{\geq}\),
+\(s\geq0\),
+a dla typu \(\leq\)
+\(A_{\leq}x+s'=b_{\leq}\),
+\(s'\geq0\).
+Dualne warunki
+odpowiadające kolumnom
+\(-I\) i \(I\)
+oraz zerowym
+kosztom luzów
+to odpowiednio
+\(-y_{\geq}\leq0\)
+i \(y_{\leq}\leq0\).
+Dla równości
+bez luzu
+nie powstaje
+ograniczenie znaku
+mnożnika.
+Przy zmiennej
+\(x_j\geq0\)
+warunek z
+postaci standardowej
+to \(a_j\leq c_j\).
+Dla \(x_j\leq0\)
+podstawienie
+\(x_j=-u_j\),
+\(u_j\geq0\),
+daje \(-a_j\leq-c_j\).
+Dla zmiennej swobodnej
+\(x_j=u_j-v_j\),
+\(u_j,v_j\geq0\),
+otrzymujemy obie
+nierówności, czyli
+równość.
+Koszt dualny jest
+iloczynem skalarnym
+wektora mnożników
+z prawą stroną
+układu równań.
+Wartość prymalna
+jest zachowana przez
+przejście do postaci
+standardowej.
+Silna dualność w tej
+postaci daje ostatni
+wniosek.
+\end{proof}
+
+W szczególności
+dla minimalizacji
+nierówność prymalna
+typu \(\geq\)
+odpowiada
+nieujemnemu mnożnikowi
+w powyższej konwencji,
+a nie niedodatniemu.
+W konwencji
+lagranżjanowej
+z PRMO-02
+warunek \(a^{\mathsf T}x\geq b\)
+zapisujemy
+jako \(b-a^{\mathsf T}x\leq0\).
+Obie konwencje
+są zatem zgodne.
+
+\begin{przyklad}[Certyfikat dla modelu z dwoma wymaganiami]
+\label{prmo:ex:lp-resource-duality}
+Wróćmy do
+Przykładu~\ref{prmo:ex:resource-allocation}.
+Dany był model
+\[
+ \min\{x_1+x_2:
+ x_1+2x_2\geq4,\ 2x_1+x_2\geq4,\ x_1,x_2\geq0\}.
+\]
+Problem dualny to
+\[
+ \max\{4y_1+4y_2:
+ y_1+2y_2\leq1,\ 2y_1+y_2\leq1,\ y_1,y_2\geq0\}.
+\]
+Punkty
+\(x_*=(4/3,4/3)\)
+oraz \(y_*=(1/3,1/3)\)
+są dopuszczalne.
+Wartość obu celów
+wynosi \(8/3\),
+co jest certyfikatem
+optymalności.
+Wszystkie nierówności
+zasobowe oraz
+dualnej macierzy
+są aktywne;
+stąd komplementarność.
+Zaobserwowany wcześniej
+rachunek dodawania
+ograniczeń jest zatem
+przypadkiem ogólnej
+dualności LP.
+\end{przyklad}
+
+\begin{przyklad}[Dualność przy zmiennej swobodnej]
+\label{prmo:ex:lp-free-variable-duality}
+Rozważmy
+\[
+ \min\{x+2z:x+z=1,\ x\geq0,\ z\in\mathbb R\}.
+\]
+Dualny ma postać
+\[
+ \max\{y:y\leq1,\ y=2,\ y\in\mathbb R\},
+\]
+czyli jest niedopuszczalny.
+Prymalnie
+\((x,z)=(t,1-t)\)
+jest dopuszczalny
+dla wszystkich \(t\geq0\),
+a cel wynosi \(2-t\).
+Potwierdzamy zatem
+nieograniczoność
+od dołu. Zastąpienie
+warunku \(y=2\)
+słabszą nierównością
+byłoby błędem:
+zmienna \(z\)
+jest swobodna,
+a nie nieujemna.
+\end{przyklad}
+
+Wyniki tego rozdziału
+dają trzy rodzaje
+certyfikatów dla
+postaci standardowej:
+mnożnik z lematu Farkasa
+dla niedopuszczalności,
+punkt dopuszczalny
+i kierunek recesji
+o ujemnym koszcie
+dla nieograniczoności
+oraz parę prymalno-dualną
+o luce zero
+dla optimum skończonego.
+W następnym rozdziale
+zaczniemy konstruować
+takie rozwiązania
+za pomocą baz macierzy
+ograniczeń.

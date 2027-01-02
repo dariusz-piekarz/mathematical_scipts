@@ -1,0 +1,58 @@
+name: Convex analysis book
+on:
+  push:
+    branches: [biblioteka-matematyczna-iteracja-6]
+    paths:
+      - 'chapters/pl/convex_analysis/**'
+      - 'books/pl/convex_analysis.tex'
+      - 'catalog/convex_analysis_manifest.json'
+      - 'application/config/preambles/AWY.tex'
+      - 'application/tests/test_convex_analysis_integration.py'
+      - 'tools/tests/test_convex_analysis_ch*.py'
+      - '.github/workflows/convex-analysis-validation.yml'
+  pull_request:
+    branches: [biblioteka-matematyczna-iteracja-6]
+    paths:
+      - 'chapters/pl/convex_analysis/**'
+      - 'books/pl/convex_analysis.tex'
+      - 'catalog/convex_analysis_manifest.json'
+      - 'application/config/preambles/AWY.tex'
+      - 'application/tests/test_convex_analysis_integration.py'
+      - 'tools/tests/test_convex_analysis_ch*.py'
+      - '.github/workflows/convex-analysis-validation.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  awy-pdf:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Validate AWY source manifest and structure
+        run: |
+          python tools/generate_measure_manifests.py --book AWY --check
+          python -m unittest discover -s tools/tests -p 'test_convex_analysis_ch*.py' -v
+          python -m unittest application.tests.test_convex_analysis_integration -v
+      - name: Install TeX packages
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y --no-install-recommends latexmk lmodern texlive-latex-extra texlive-lang-polish texlive-fonts-recommended
+      - name: Compile and check AWY
+        working-directory: books/pl
+        run: |
+          out="$RUNNER_TEMP/awy"
+          mkdir -p "$out"
+          latexmk -pdf -interaction=nonstopmode -halt-on-error "-outdir=$out" convex_analysis.tex
+          expected=$(python -c 'import json; d=json.load(open("../../catalog/books.json")); print(len(next(b for b in d["books"] if b["id"]=="convex_analysis")["chapters"]))')
+          test "$(grep -F -c '\contentsline {chapter}' "$out/convex_analysis.toc")" -eq "$expected"
+          if grep -E 'undefined references|multiply defined|destination with the same identifier|Overfull \[[hv]box|Token not allowed in a PDF string' "$out/convex_analysis.log"; then
+            exit 1
+          fi
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: AWY-PDF
+          path: ${{ runner.temp }}/awy/convex_analysis.*

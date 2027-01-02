@@ -1,0 +1,1158 @@
+% AA-16 | Algebra abstrakcyjna | audyt II
+\setlength{\parskip}{3pt}
+\chapter{Moduły, homomorfizmy i ciągi dokładne}
+\label{aa:ch:modules-introduction}
+
+\providecommand{\atlasref}[2]{#2}
+
+
+\section{Dlaczego po grupach i pierścieniach pojawiają się moduły?}
+Przestrzeń wektorowa nad ciałem $K$ jest grupą abelową,
+na której elementy $K$ działają jak skalary.
+Zastępując ciało pierścieniem z jedynką, otrzymujemy
+pojęcie modułu. Ta zmiana nie jest kosmetyczna: nawet
+najprostsze wyniki teorii przestrzeni wektorowych,
+takie jak istnienie bazy dla każdej przestrzeni, mogą
+przestać obowiązywać. Z drugiej strony jeden język
+obejmie grupy abelowe, przestrzenie wektorowe,
+ideały pierścieni, przedstawienia grup oraz układy
+równań liniowych o współczynnikach z pierścienia.
+
+W tym rozdziale $R$ jest pierścieniem z jedynką,
+niekoniecznie przemiennym. W definicjach lewego
+modułu zapisujemy działanie skalara z lewej strony.
+
+\begin{definicja}[Lewy i prawy moduł nad pierścieniem]
+\label{aa:def:modules-full}
+\emph{Lewym $R$-modułem} nazywamy grupę abelową
+$(M,+,0_M)$ wraz z działaniem $R\times M\to M$,
+$(r,m)\mapsto rm$, takim, że dla wszystkich
+$r,s\in R$ i $m,n\in M$:
+\begin{enumerate}[label=\textup{(M\arabic*)}]
+\item $(r+s)m=rm+sm$;
+\item $r(m+n)=rm+rn$;
+\item $(rs)m=r(sm)$;
+\item $1_Rm=m$.
+\end{enumerate}
+\emph{Prawym $R$-modułem} nazywamy grupę abelową $M$
+z działaniem $M\times R\to M$, $(m,r)\mapsto mr$,
+dla którego, dla dowolnych $m,n\in M$ i $r,s\in R$,
+zachodzą
+$(m+n)r=mr+nr$, $m(r+s)=mr+ms$,
+$(mr)s=m(rs)$ oraz $m1_R=m$.
+Jeśli $R$ jest przemienny, z każdego lewego
+$R$-modułu otrzymujemy prawy, kładąc $mr=rm$:
+warunek $(mr)s=m(rs)$ wynika wtedy z
+$(sr)m=s(rm)$ i przemienności skalarów.
+\end{definicja}
+
+\begin{stwierdzenie}[Pierwsze konsekwencje aksjomatów]
+\label{aa:st:modules-zero-laws}
+Niech $M$ będzie lewym $R$-modułem. Dla każdego
+$r\in R$ i $m\in M$ zachodzą
+$0_Rm=0_M$, $r0_M=0_M$,
+$(-r)m=-(rm)$ oraz $r(-m)=-(rm)$.
+\end{stwierdzenie}
+\begin{proof}
+Z $(0_R+0_R)m=0_Rm+0_Rm$ otrzymujemy
+$0_Rm=0_M$ po odjęciu $0_Rm$ w grupie addytywnej
+$M$. Analogicznie
+$r(0_M+0_M)=r0_M+r0_M$ daje $r0_M=0_M$.
+Ponieważ $0_Rm=(r+(-r))m=rm+(-r)m$, element
+$(-r)m$ jest przeciwny do $rm$. Ostatnia równość
+wynika tak samo z $r(m+(-m))=r0_M=0_M$.
+\end{proof}
+
+\begin{przyklad}[Cztery zasadniczo różne moduły]
+\label{aa:prz:modules-four}
+\begin{enumerate}[label=\textup{\arabic*)}]
+\item Każda grupa abelowa $A$ jest kanonicznie
+$\mathbb Z$-modułem, ponieważ $na$ oznacza
+$n$-krotną sumę elementu $a$ dla $n\ge1$,
+$0a=0_A$, a dla $n<0$ kładziemy $na=-((-n)a)$.
+Aksjomaty modułu wynikają z praw grupy abelowej:
+rozdzielność względem obu argumentów i łączność
+działania sprawdzamy dla nieujemnych liczb przez
+sumowanie, a następnie dla ujemnych przez przejście
+do elementów przeciwnych. Działanie $1$ jest
+identycznością. Homomorfizmy grup abelowych
+zachowują takie skończone sumy i elementy przeciwne,
+więc są dokładnie homomorfizmami tych modułów.
+\item Każda przestrzeń wektorowa nad ciałem $K$
+jest $K$-modułem. Dla $K$ wszystkie moduły mają bazy,
+co udowadnia standardowe twierdzenie o bazie
+przestrzeni wektorowej.
+\item Każdy ideał lewostronny $I\subseteq R$ jest
+lewym $R$-modułem z mnożeniem odziedziczonym z $R$.
+Przykładowo $2\mathbb Z$ jest $\mathbb Z$-modułem
+izomorficznym z $\mathbb Z$, mimo że jako podzbiór
+nie zawiera elementu $1$.
+\item Jeśli $R=\mathbb Z/4\mathbb Z$, to
+$M=2R=\{\bar0,\bar2\}$ jest $R$-modułem.
+Nie jest wolnym $R$-modułem: dla dowolnego
+niezerowego $m\in M$ zachodzi $\bar2m=0$,
+więc żaden niezerowy element $M$ nie może stanowić
+jednoelementowej bazy. Co więcej, każdy niezerowy
+moduł wolny nad $R$ zawiera kopię $R$: jeśli $e$
+należy do jego bazy, odwzorowanie $r\mapsto re$ jest
+różnowartościowe dzięki jednoznaczności współrzędnych.
+Taki moduł ma zatem co najmniej cztery elementy,
+podczas gdy $M$ ma tylko dwa.
+\end{enumerate}
+\end{przyklad}
+
+\begin{definicja}[Podmoduł i homomorfizm modułów]
+\label{aa:def:modules-sub-hom}
+Niech $M,N$ będą lewymi $R$-modułami.
+\emph{Podmoduł} $L\subseteq M$ to podgrupa addytywna
+zamknięta na działanie każdego $r\in R$.
+\emph{Homomorfizm $R$-modułów} to odwzorowanie
+$f:M\to N$ spełniające $f(m+m')=f(m)+f(m')$
+i $f(rm)=rf(m)$ dla wszystkich $m,m'\in M$, $r\in R$.
+Zbiór wszystkich takich homomorfizmów oznaczamy
+$\operatorname{Hom}_R(M,N)$. W szczególności każdy homomorfizm
+jest addytywny, więc $f(0_M)=0_N$ oraz $f(-m)=-f(m)$:
+pierwsza równość wynika z $f(0_M)=f(0_M)+f(0_M)$,
+a druga z $f(m)+f(-m)=f(0_M)$.
+\end{definicja}
+
+\begin{stwierdzenie}[Grupa homomorfizmów modułów]
+\label{aa:st:modules-hom-abelian}
+Dla lewych $R$-modułów $M,N$ zbiór
+$\operatorname{Hom}_R(M,N)$ jest grupą abelową przy
+punktowym dodawaniu $(f+g)(m)=f(m)+g(m)$ dla
+$f,g\in\operatorname{Hom}_R(M,N)$ i $m\in M$.
+Jeśli $R$ jest przemienny, staje się dodatkowo
+$R$-modułem dla $(rf)(m)=r f(m)$, gdzie $r\in R$,
+$f\in\operatorname{Hom}_R(M,N)$ i $m\in M$.
+\end{stwierdzenie}
+\begin{proof}
+Dla homomorfizmów $f,g$ ich suma zachowuje dodawanie,
+ponieważ dla $m,m'\in M$ mamy
+$(f+g)(m+m')=f(m)+f(m')+g(m)+g(m')$
+$=(f+g)(m)+(f+g)(m')$; środkowa zamiana
+składników jest dopuszczalna, gdyż $N$ jest grupą abelową.
+Dla $r\in R$ oraz $m\in M$ mamy
+$(f+g)(rm)=f(rm)+g(rm)=rf(m)+rg(m)
+=r(f(m)+g(m))$, zatem $f+g$ jest $R$-liniowe.
+Odwzorowanie zerowe i odwzorowanie $-f$ są także
+$R$-liniowe. Łączność i przemienność dodawania
+pochodzą z grupy addytywnej $N$.
+Jeśli $R$ jest przemienny, to
+$(af)(rm)=a f(rm)=a(rf(m))=r(af(m))$;
+pozostałe aksjomaty modułu wynikają z aksjomatów $N$.
+Przemienność jest tu istotna: dla nieprzemiennego
+$R$ wzór $(af)(m)=af(m)$ może nie zachowywać
+$R$-liniowości, ponieważ $ar$ nie musi być równe $ra$.
+\end{proof}
+
+\begin{lemat}[Kryterium podmodułu]
+\label{aa:lem:modules-submodule-test}
+Niepusty podzbiór $L\subseteq M$ jest podmodułem
+lewego $R$-modułu $M$ wtedy i tylko wtedy, gdy
+$\ell+\ell'\in L$ i $r\ell\in L$ dla
+wszystkich $\ell,\ell'\in L$ i $r\in R$.
+\end{lemat}
+\begin{proof}
+Konieczność wynika z definicji. Przy założonej
+zamkniętości wybierzmy $\ell\in L$.
+Ponieważ $0_R\ell=0_M$, do $L$ należy zero.
+Dalej $-\ell=(-1_R)\ell$ należy do $L$.
+Zamkniętość na dodawanie i elementy przeciwne
+pokazuje, że $L$ jest podgrupą addytywną;
+zamkniętość na działanie $R$ już założyliśmy.
+\end{proof}
+
+\noindent\emph{Porównanie w Bibliotece matematycznej:} \atlasref{DG-05::thm:modul-izomorfizm}{DG-05: pierwsze twierdzenie o izomorfizmie modułów}.
+
+Dla dowolnego podmodułu $L$ lewego $R$-modułu $M$
+przez $M/L$ rozumiemy moduł ilorazowy: zbiór klas
+addytywnych $m+L$ z działaniami
+\[
+ (m+L)+(m'+L)=(m+m')+L,\qquad
+ r(m+L)=rm+L
+ \quad(m,m'\in M,\ r\in R).
+\]
+Działanie skalarne nie zależy od reprezentanta, bo
+$rL\subseteq L$ dla każdego $r\in R$; dodawanie jest
+dodawaniem grupy ilorazowej. Aksjomaty modułu są
+dziedziczone z $M$.
+
+\begin{twierdzenie}[Jądro, obraz i pierwszy izomorfizm modułów]
+\label{aa:tw:modules-first-isomorphism}
+Dla homomorfizmu lewych $R$-modułów $f:M\to N$
+zbiór $\ker f$ jest podmodułem $M$, a
+$\operatorname{im}f$ podmodułem $N$. Wzór
+$\bar f(m+\ker f)=f(m)$ wyznacza izomorfizm
+$R$-modułów $M/\ker f\cong\operatorname{im}f$.
+\end{twierdzenie}
+\begin{proof}
+Jeżeli $m,m'\in\ker f$ i $r\in R$, to
+$f(m+m')=f(m)+f(m')=0$ oraz $f(rm)=rf(m)=0$.
+Jądro zawiera $0_M$, gdyż $f(0_M)=0_N$.
+Jeśli $n=f(m)$ i $n'=f(m')$ należą do obrazu,
+to $n+n'=f(m+m')$ i $rn=f(rm)$ także do niego należą.
+Obraz jest niepusty, ponieważ zawiera $f(0_M)=0_N$.
+Lemat~\ref{aa:lem:modules-submodule-test} pozwala zatem
+zastosować kryterium podmodułu zarówno do jądra,
+jak i do obrazu.
+
+Dla dowolnego podmodułu $L\subseteq M$ sprawdźmy
+wprowadzone wyżej działanie na $M/L$.
+Jeśli $m'=m+\ell$ z $\ell\in L$, to
+$rm'=rm+r\ell$ oraz $r\ell\in L$, więc działanie
+nie zależy od reprezentanta. Aksjomaty modułu
+przechodzą z $M$ na iloraz, a rzut $M\to M/L$
+jest surjektywnym homomorfizmem z jądrem $L$.
+Stosujemy tę konstrukcję do $L=\ker f$. Ponieważ
+$f(m)=f(m')$ wtedy i tylko wtedy, gdy
+$m-m'\in\ker f$, odwzorowanie $\bar f$
+jest dobrze określone i różnowartościowe.
+Jest na obraz z definicji. Zachowuje dodawanie
+i skalary, ponieważ $f$ je zachowuje.
+\end{proof}
+
+\begin{twierdzenie}[Drugi i trzeci izomorfizm modułów]
+\label{aa:tw:modules-second-third}
+Niech $M$ będzie lewym $R$-modułem.
+\begin{enumerate}[label=\textup{(\roman*)}]
+\item Dla podmodułów $A,B\subseteq M$ zachodzi
+$(A+B)/B\cong A/(A\cap B)$.
+\item Jeśli $A\subseteq B\subseteq M$ są podmodułami,
+to $(M/A)/(B/A)\cong M/B$.
+\end{enumerate}
+\end{twierdzenie}
+\begin{proof}
+W (i) suma $A+B=\{a+b:a\in A,\ b\in B\}$
+jest podmodułem $M$: suma dwóch takich elementów,
+ich elementy przeciwne i wszystkie wielokrotności
+przez $R$ znów należą do $A+B$.
+Rozważmy homomorfizm $A\to(A+B)/B$,
+$a\mapsto a+B$. Jest on na, ponieważ każda klasa
+$a+b+B$ jest równa $a+B$. Jego jądro to dokładnie
+$A\cap B$. Z pierwszego twierdzenia o izomorfizmie
+otrzymujemy $(i)$. W (ii) homomorfizm
+$M/A\to M/B$ dany przez $m+A\mapsto m+B$
+jest dobrze określony, bo $A\subseteq B$, i jest
+surjektywny. Jego jądro składa się dokładnie z
+klas $b+A$, $b\in B$, czyli jest równe $B/A$.
+Pierwsze twierdzenie o izomorfizmie daje (ii).
+\end{proof}
+
+\section{Moduły wolne i prezentacje}
+\begin{definicja}[Moduł wolny]
+\label{aa:def:modules-free}
+Niech $S$ będzie zbiorem. Rodzina $(e_s)_{s\in S}$
+elementów lewego $R$-modułu
+$F$ jest \emph{bazą}, jeśli każdy $x\in F$ ma dokładnie
+jedno przedstawienie $x=\sum_{s\in S}r_se_s$,
+w którym tylko skończenie wiele współczynników
+$r_s\in R$ jest niezerowych. Moduł mający bazę
+nazywamy \emph{wolnym}. Symbol $R^{(S)}$ oznacza
+zbiór funkcji $S\to R$ o skończonym nośniku,
+z dodawaniem i lewym działaniem $R$ określonymi
+współrzędnie. Dla $s\in S$ niech $e_s\in R^{(S)}$ przyjmuje
+wartość $1_R$ w punkcie $s$ i $0_R$ poza nim.
+Wówczas każdy $x\in R^{(S)}$ ma jednoznaczny zapis
+$x=\sum_{s\in S}x(s)e_s$; równość współrzędnych
+w punkcie $s$ dowodzi jednoznaczności. W szczególności
+$(e_s)_{s\in S}$ jest bazą, a dla $S=\varnothing$
+otrzymujemy moduł zerowy.
+\end{definicja}
+
+Interpretację kategorialną tej własności podano w \atlasref{KAT-09::cat:ex:free-module-rep}{KAT-09: moduł wolny jako obiekt reprezentujący}.
+
+\begin{twierdzenie}[Własność uniwersalna modułu wolnego]
+\label{aa:tw:modules-free-universal}
+Niech $S$ będzie zbiorem, a $M$ lewym $R$-modułem.
+Dla każdej funkcji $u:S\to M$ istnieje dokładnie
+jeden homomorfizm $R$-modułów
+$\bar u:R^{(S)}\to M$, który wysyła standardowy
+wektor bazowy $e_s$ na $u(s)$ dla każdego $s\in S$.
+\end{twierdzenie}
+\begin{proof}
+Dla funkcji $x:S\to R$ o skończonym nośniku
+określamy $\bar u(x)=\sum_{s\in S}x(s)u(s)$.
+Suma zawiera tylko skończenie wiele niezerowych
+składników, więc jest dobrze określona.
+Jej addytywność wynika z rozdzielności działania,
+a $\bar u(rx)=r\bar u(x)$ z aksjomatu
+$(rs)m=r(sm)$: istotna jest tu kolejność
+mnożenia skalarów w nieprzemiennym $R$.
+Współrzędne $e_s$ dają $\bar u(e_s)=u(s)$.
+Jeżeli $v$ jest innym takim homomorfizmem,
+to dla $x=\sum_s x(s)e_s$ mamy
+$v(x)=\sum_s x(s)v(e_s)=\bar u(x)$.
+Stąd jednoznaczność.
+\end{proof}
+
+\begin{definicja}[Prezentacja modułu przez generatory i relacje]
+\label{aa:def:modules-presentation}
+\emph{Prezentacją} lewego $R$-modułu $M$ nazywamy
+ciąg homomorfizmów
+$R^{(T)}\xrightarrow{d}R^{(S)}\xrightarrow{p}M\to0$,
+gdzie $S,T$ są zbiorami, $d:R^{(T)}\to R^{(S)}$,
+$p:R^{(S)}\to M$, a $0$ jest modułem zerowym, taki, że $p$ jest surjekcją i $\operatorname{im}d=\ker p$.
+Oznacza to, że elementy $p(e_s)$, gdzie $e_s\in R^{(S)}$
+jest standardowym wektorem dla $s\in S$, generują $M$,
+a elementy $d(e_t)$, gdzie $e_t\in R^{(T)}$ jest standardowym
+wektorem dla $t\in T$, generują podmoduł wszystkich
+relacji między generatorami.
+\end{definicja}
+
+\begin{twierdzenie}[Każdy moduł ma prezentację wolną]
+\label{aa:tw:modules-presentation-exists}
+Dla każdego lewego $R$-modułu $M$ istnieją zbiory
+$S,T$ i prezentacja $R^{(T)}\to R^{(S)}\to M\to0$.
+\end{twierdzenie}
+\begin{proof}
+Weźmy $S=M$ jako zbiór i funkcję identycznościową
+$u:S\to M$. Własność uniwersalna daje homomorfizm
+$p:R^{(S)}\to M$ wysyłający $e_m$ na $m$.
+Jest on surjektywny, bo każdy $m\in M$ jest obrazem
+$e_m$. Niech $K=\ker p$ i weźmy $T=K$ jako zbiór.
+Własność uniwersalna modułu wolnego daje
+$d:R^{(T)}\to R^{(S)}$ określony na standardowych
+wektorach przez $d(e_k)=k$. Wtedy
+$\operatorname{im}d=K$; istotnie, obrazy należą do $K$,
+a każdy $k\in K$ jest obrazem $e_k$.
+Otrzymujemy wymaganą prezentację.
+\end{proof}
+
+\begin{przyklad}[Prezentacje modułów nad liczbami całkowitymi]
+\label{aa:prz:modules-presentations-z}
+Dla $n\ge2$ grupa cykliczna $\mathbb Z/n\mathbb Z$
+ma prezentację
+$\mathbb Z\xrightarrow{\cdot n}\mathbb Z\to\mathbb Z/n\mathbb Z\to0$.
+Generator to klasa liczby $1$, a jedyna relacja
+ma postać $n[1]=0$. Dla
+$\mathbb Z/6\mathbb Z\oplus\mathbb Z/10\mathbb Z$
+możemy użyć dwóch generatorów $u,v$ i relacji
+$6u=0$, $10v=0$: homomorfizm
+$\mathbb Z^2\to\mathbb Z^2$ o macierzy
+$\operatorname{diag}(6,10)$ opisuje wszystkie relacje:
+jej obraz wynosi $6\mathbb Z\oplus10\mathbb Z$,
+czyli jądro epimorfizmu
+$(a,b)\mapsto(a+6\mathbb Z,b+10\mathbb Z)$.
+Gdy przejdziemy do postaci Smitha, znajdziemy
+kanoniczny sposób upraszczania takich prezentacji.
+\end{przyklad}
+
+\begin{przyklad}[Moduł z jednym generatorem nie musi być wolny]
+\label{aa:prz:modules-cyclic-not-free}
+Niech $K$ będzie ciałem, a $R=K[t]/(t^2)$.
+Moduł $M=R/(t)$ jest generowany przez klasę $1$,
+ale $t\ne0$ w $R$ i $t\cdot(1+(t))=0$ w $M$.
+W pierścieniu $R$ klasa $t$ jest niezerowa,
+gdyż $t\notin(t^2)\subseteq K[t]$. Zeruje ona cały
+$M$, ponieważ $t\cdot(r+(t))=tr+(t)=0$
+dla dowolnego $r\in R$ (ideał $(t)$ jest dwustronny).
+Gdyby $M$ był wolnym $R$-modułem z niepustą bazą,
+to żaden niezerowy skalar nie mógłby zerować
+wszystkich elementów: dla elementu bazowego $e_s$
+równość $te_s=0$ przeczyłaby jednoznaczności
+współrzędnych. Zatem moduł nie jest wolny. Pokazuje to, że generator
+i element bazy to różne pojęcia.
+\end{przyklad}
+
+\section{Suma prosta, iloczyn prosty i ciągi dokładne}
+
+\noindent\emph{Powiązania tematyczne w Bibliotece matematycznej:} \atlasref{TOP-03::thm:les-homologia}{TOP-03: długi ciąg dokładny homologii}; \atlasref{KAT-06::cat:ex:module-indexed}{KAT-06: iloczyny i koprodukty modułów}.
+
+\begin{definicja}[Suma prosta i iloczyn prosty modułów]
+\label{aa:def:modules-direct-sum}
+Niech $I$ będzie zbiorem, a $(M_i)_{i\in I}$ rodziną
+lewych $R$-modułów. \emph{Iloczyn prosty}
+$\prod_{i\in I}M_i$ składa się z rodzin $(m_i)_{i\in I}$,
+gdzie $m_i\in M_i$, z działaniami
+$(m_i)+(m'_i)=(m_i+m'_i)$ oraz $r(m_i)=(rm_i)$
+dla $r\in R$. \emph{Suma prosta} $\bigoplus_{i\in I}M_i$
+jest podmodułem rodzin, których nośnik
+$\{i\in I:m_i\ne0_{M_i}\}$ jest skończony.
+Dla $I=\varnothing$ obie konstrukcje dają moduł zerowy.
+Istotnie, nośnik sumy dwóch rodzin jest zawarty
+w sumie mnogościowej ich nośników, a nośnik
+rodziny pomnożonej przez skalar jest zawarty
+w nośniku wyjściowej rodziny. Oba pozostają więc
+skończone. Rodzina zerowa należy do sumy prostej,
+a element przeciwny nie zwiększa nośnika.
+Dla skończonego zbioru indeksów obie konstrukcje
+są równe, ale dla nieskończonego mogą się różnić.
+Na przykład dla $I=\mathbb N$ i $M_i=\mathbb Z$
+rodzina $(1,1,\ldots)$ należy do
+$\prod_{i\in\mathbb N}\mathbb Z$, ale nie do
+$\bigoplus_{i\in\mathbb N}\mathbb Z$, ponieważ
+ma nieskończony nośnik.
+\end{definicja}
+
+\begin{definicja}[Dokładność ciągu modułów]
+\label{aa:def:modules-exact}
+Ciąg $L\xrightarrow{f}M\xrightarrow{g}N$
+homomorfizmów lewych $R$-modułów jest \emph{dokładny
+w $M$}, jeśli $\operatorname{im}f=\ker g$.
+\emph{Krótki ciąg dokładny} ma postać
+\[
+0\longrightarrow A\xrightarrow{i}B
+ \xrightarrow{p}C\longrightarrow0,
+\]
+gdzie $A,B,C$ są lewymi $R$-modułami, skrajne $0$
+oznaczają moduł zerowy, a $i:A\to B$ i $p:B\to C$
+są homomorfizmami; $i$ jest iniekcją, $p$ jest surjekcją oraz
+$\operatorname{im}i=\ker p$.
+\end{definicja}
+
+\begin{twierdzenie}[Kryteria rozszczepienia ciągu dokładnego]
+\label{aa:tw:modules-splitting}
+Dla krótkiego ciągu dokładnego lewych $R$-modułów
+$0\to A\xrightarrow{i}B\xrightarrow{p}C\to0$
+następujące warunki są równoważne:
+\begin{enumerate}[label=\textup{(\roman*)}]
+\item istnieje $R$-liniowe $s:C\to B$ takie, że
+$p\circ s=\operatorname{id}_C$;
+\item istnieje $R$-liniowe $r:B\to A$ takie, że
+$r\circ i=\operatorname{id}_A$;
+\item istnieje izomorfizm $R$-modułów $F:B\to A\oplus C$
+taki, że $F(i(a))=(a,0)$ dla każdego $a\in A$ oraz
+$\operatorname{pr}_C\circ F=p$, gdzie
+$\operatorname{pr}_C:A\oplus C\to C$ jest rzutem
+na drugą współrzędną.
+\end{enumerate}
+\end{twierdzenie}
+\begin{proof}
+Załóżmy (i). Dla $b\in B$ element
+$b-s(p(b))$ należy do $\ker p=\operatorname{im}i$.
+Ponieważ $i$ jest iniekcją, istnieje dokładnie
+jedno $a\in A$ takie, że
+$i(a)=b-s(p(b))$. Wzór
+$\Phi(a,c)=i(a)+s(c)$ określa $R$-liniowe
+odwzorowanie $A\oplus C\to B$. Jest ono na:
+dla $b\in B$ wybieramy wyżej opisane $a$ i
+$c=p(b)$. Jeśli $\Phi(a,c)=0$, po zastosowaniu
+$p$ dostajemy $c=0$, a następnie $i(a)=0$,
+więc $a=0$. Zatem $\Phi$ jest izomorfizmem.
+Jego odwrotność ma postać
+$\Phi^{-1}(b)=(i^{-1}(b-s(p(b))),p(b))$,
+gdzie $i^{-1}$ jest odwrotnością $i:A\to\operatorname{im}i$;
+argument pierwszej współrzędnej należy do
+$\operatorname{im}i$ na mocy dokładności ciągu.
+Ponadto $\Phi(a,0)=i(a)$ i $p\Phi(a,c)=c$.
+Dostaliśmy (iii).
+
+Z (iii) otrzymujemy (ii): jeśli
+$\Psi:B\to A\oplus C$ jest izomorfizmem zgodnym
+z ciągiem, to definiujemy $r=\operatorname{pr}_A\circ\Psi$.
+Wtedy $r(i(a))=\operatorname{pr}_A(a,0)=a$.
+
+Załóżmy teraz (ii). Dla $b\in B$ element
+$b-i(r(b))$ należy do $\ker r$. Dlatego
+każdy $b\in B$ zapisuje się jako
+$b=i(r(b))+(b-i(r(b)))$, przy czym drugi składnik
+leży w $\ker r$. Rozkład jest jednoznaczny:
+$\ker r\cap i(A)=0$, gdyż dla $i(a)\in\ker r$
+mamy $0=r(i(a))=a$. Zatem
+$B=i(A)\oplus\ker r$. Ograniczenie
+$p|_{\ker r}:\ker r\to C$ jest iniektywne,
+ponieważ jego jądro to
+$\ker r\cap\ker p=\ker r\cap\operatorname{im}i=0$.
+Jest też na: dla $c\in C$ wybieramy $b\in B$
+z $p(b)=c$ i mamy
+$p(b-i(r(b)))=c$. Niech
+$s$ będzie odwrotnością tego ograniczenia,
+po której stosujemy zanurzenie $\ker r\hookrightarrow B$.
+Odwrotność jest $R$-liniowa: jeśli $c_1=p(u_1)$,
+$c_2=p(u_2)$ dla $u_1,u_2\in\ker r$, to
+$p(u_1+u_2)=c_1+c_2$ oraz $p(tu_1)=tc_1$
+dla każdego $t\in R$. Jednoznaczność przeciwobrazów
+w $\ker r$ zapewnia zachowanie dodawania i skalarów.
+Wtedy $p\circ s=\operatorname{id}_C$, co daje (i).
+\end{proof}
+
+\begin{przyklad}[Krótki ciąg, który się nie rozszczepia]
+\label{aa:prz:modules-nonsplit-z}
+Rozważmy ciąg $\mathbb Z$-modułów
+\[
+0\longrightarrow\mathbb Z\xrightarrow{\cdot2}\mathbb Z
+ \xrightarrow{\pi}\mathbb Z/2\mathbb Z\longrightarrow0.
+\]
+Tutaj $\pi:\mathbb Z\to\mathbb Z/2\mathbb Z$ jest dane
+wzorem $\pi(n)=n+2\mathbb Z$ dla $n\in\mathbb Z$.
+Ciąg jest dokładny: mnożenie przez $2$ jest iniektywne,
+$\pi$ jest surjekcją, a $\ker\pi=2\mathbb Z$.
+Gdyby istniał przekrój liniowy
+$s:\mathbb Z/2\mathbb Z\to\mathbb Z$, to
+$\pi(s([1]))=[1]$, więc $s([1])$ byłby nieparzysty.
+Jednak $2s([1])=s(2[1])=s([0])=0$,
+co w $\mathbb Z$ wymusza $s([1])=0$.
+Sprzeczność dowodzi, że ciąg się nie rozszczepia.
+W szczególności nie każdy podmoduł jest
+składnikiem sumy prostej.
+\end{przyklad}
+
+\section{Moduły proste, półproste i skończona długość}
+
+W przestrzeniach wektorowych bazę można rozumieć jako rozkład
+na jednowymiarowe składniki. Dla modułów nad dowolnym pierścieniem
+nie każdy podmoduł ma dopełnienie, a rozkład na najprostsze
+składniki może nie istnieć. Nawet wtedy można niekiedy opisać
+moduł przez skończoną filtrację o prostych ilorazach.
+W dalszym ciągu $R$ jest pierścieniem z jedynką, niekoniecznie
+przemiennym; wszystkie moduły są lewymi $R$-modułami
+w sensie Definicji~\ref{aa:def:modules-full}.
+Korzystamy z podmodułów, homomorfizmów i ilorazów
+wprowadzonych wcześniej w tym rozdziale
+(Definicja~\ref{aa:def:modules-sub-hom} i konstrukcja
+ilorazu w dowodzie Twierdzenia~\ref{aa:tw:modules-first-isomorphism}).
+Przez lewy moduł regularny rozumiemy $R$ z dodawaniem
+pierścienia i działaniem skalarów $a\cdot r=ar$.
+Podmoduły tego modułu to dokładnie ideały lewostronne,
+ponieważ oba warunki oznaczają podgrupę addytywną
+zamkniętą na mnożenie z lewej przez dowolny element $R$.
+
+\begin{definicja}[Moduł prosty i moduł półprosty]
+\label{aa:def:simple-semisimple-module}
+Moduł $S$ nazywamy \emph{prostym}, gdy $S\ne0$
+i jego jedynymi podmodułami są $0$ oraz $S$.
+Moduł $M$ nazywamy \emph{półprostym}, gdy istnieje rodzina
+prostych podmodułów $(S_i)_{i\in I}$ modułu $M$, dla której
+odwzorowanie
+\[
+ \bigoplus_{i\in I}S_i\longrightarrow M,\qquad
+ (s_i)_{i\in I}\longmapsto\sum_{i\in I}s_i
+\]
+jest izomorfizmem. Suma prosta ma znaczenie
+Definicji~\ref{aa:def:modules-direct-sum}; suma po prawej
+jest skończona dzięki skończonemu nośnikowi.
+Odwzorowanie jest homomorfizmem: dodawanie rodzin
+i mnożenie ich przez skalar odbywają się współrzędnie,
+a rozdzielność pozwala przenieść te operacje przez
+skończoną sumę. Dla dowolnej rodziny podmodułów
+jej sumą algebraiczną nazywamy zbiór wszystkich
+skończonych sum ich elementów (w tym sumę pustą,
+równą zeru). Jest to podmoduł, ponieważ dodawanie,
+branie elementów przeciwnych i działanie skalarów
+zachowują tę postać.
+Piszemy wówczas $M=\bigoplus_{i\in I}S_i$ i mówimy
+o wewnętrznej sumie prostej. Pustą rodzinę dopuszczamy:
+jej sumą prostą jest moduł zerowy. Moduł zerowy jest więc
+półprosty, lecz nie jest prosty.
+\end{definicja}
+
+\begin{stwierdzenie}[Proste moduły jako ilorazy modułu regularnego]
+\label{aa:prop:simple-module-quotient}
+Lewy $R$-moduł $S$ jest prosty wtedy i tylko wtedy, gdy jest
+izomorficzny z $R/L$ jako lewym $R$-modułem, gdzie $L$
+jest maksymalnym właściwym ideałem lewostronnym $R$.
+Tutaj $R/L$ jest ilorazem lewego modułu regularnego,
+niekoniecznie pierścieniem ilorazowym. Każdy niezerowy element modułu
+prostego jest jego generatorem.
+\end{stwierdzenie}
+\begin{proof}
+Niech $S$ będzie prosty i $s\in S\setminus\{0\}$.
+Odwzorowanie $f:R\to S$, $f(r)=rs$, jest homomorfizmem
+lewych modułów, ponieważ $(r+r')s=rs+r's$
+oraz $(ar)s=a(rs)$ dla $a,r,r'\in R$.
+Jego obraz jest podmodułem zawierającym $f(1_R)=s$,
+więc jest całym $S$. Jądro $L$ jest ideałem lewostronnym,
+właściwym, gdyż $1_R\notin L$.
+Pierwsze twierdzenie o izomorfizmie modułów
+(Twierdzenie~\ref{aa:tw:modules-first-isomorphism})
+daje $R/L\cong S$.
+Jeżeli $L\subseteq J\subseteq R$ jest ideałem lewostronnym,
+to $J/L$ jest obrazem podmodułu $J$ przez rzut
+$R\to R/L$, więc jest podmodułem $R/L$. Prostota
+daje $J/L=0$ lub $J/L=R/L$. W pierwszym przypadku
+każdy element $J$ należy do $L$, czyli $J=L$.
+W drugim dla każdego $r\in R$ istnieje $j\in J$
+z $r-j\in L\subseteq J$, więc $r\in J$ i $J=R$.
+Zatem $L$ jest maksymalny właściwy.
+Odwrotnie, dla takiego $L$ moduł $R/L$ jest niezerowy.
+Dla każdego jego podmodułu $U$ przeciwobraz przez
+odwzorowanie ilorazowe jest ideałem lewostronnym
+zawierającym $L$. Maksymalność $L$ pozostawia tylko
+$L$ i $R$, a ich obrazy to $0$ i $R/L$. Ponieważ rzut jest
+surjektywny, obraz przeciwobrazu $U$ jest równy $U$.
+Zatem $U=0$ lub $U=R/L$, co dowodzi prostoty.
+W pierwszej części wykazaliśmy także, że $Rs=S$,
+czyli każdy niezerowy $s$ generuje $S$.
+\end{proof}
+
+W szczególności typy izomorfizmu modułów prostych
+tworzą zbiór: zbiór maksymalnych właściwych ideałów
+lewostronnych $R$ jest podzbiorem zbioru potęgowego $R$,
+a ilorazy $R/L$ reprezentują wszystkie typy. Zbiór typów definiujemy jako zbiór klas równoważności
+maksymalnych właściwych ideałów lewostronnych względem
+relacji $L\sim L'$ wtedy i tylko wtedy, gdy
+$R/L\cong R/L'$ jako lewe $R$-moduły.
+
+\begin{lemat}[Homomorfizmy między modułami prostymi]
+\label{aa:lem:simple-module-hom}
+Jeżeli $S,T$ są prostymi lewymi $R$-modułami, to każdy
+niezerowy $R$-liniowy homomorfizm $f:S\to T$ jest izomorfizmem. W szczególności każdy
+niezerowy endomorfizm $S$ jest odwracalny.
+\end{lemat}
+\begin{proof}
+Jądro $f$ jest właściwym podmodułem $S$, ponieważ
+$f\ne0$, stąd jest zerowe. Obraz $f$ jest niezerowym
+podmodułem $T$, więc jest równy $T$.
+Zatem $f$ jest bijekcją; dla $t=f(s)$, $t'=f(s')$
+i $r\in R$ mamy $f^{-1}(t+t')=s+s'$ oraz
+$f^{-1}(rt)=rs$, zatem odwrotność jest homomorfizmem.
+\end{proof}
+
+\begin{twierdzenie}[Charakteryzacje półprostoty]
+\label{aa:tw:semisimple-module-equivalences}
+Dla modułu $M$ następujące warunki są równoważne:
+\begin{enumerate}[label=\textup{(\roman*)}]
+\item $M$ jest półprosty.
+\item $M$ jest sumą swoich prostych podmodułów
+(tj. każdy element jest skończoną sumą elementów
+należących do prostych podmodułów).
+\item Każdy podmoduł $N$ modułu $M$ ma dopełnienie:
+istnieje podmoduł $C$ taki, że $M=N\oplus C$.
+\end{enumerate}
+Ponadto każdy podmoduł i każdy iloraz modułu
+półprostego jest półprosty.
+\end{twierdzenie}
+\begin{proof}
+\emph{(i)$\Rightarrow$(ii).} Wynika z definicji
+wewnętrznej sumy prostej i skończonego nośnika.
+
+\emph{(ii)$\Rightarrow$(iii) oraz (i).}
+Niech $N$ będzie dowolnym podmodułem $M$.
+Oznaczmy przez $\mathcal S$ zbiór wszystkich prostych
+podmodułów $M$. Rozważamy rodziny $\mathcal F\subseteq\mathcal S$
+takie, że dla każdej skończonej listy różnych
+$S_1,\ldots,S_k\in\mathcal F$ warunek
+$n+s_1+\cdots+s_k=0$, gdzie $n\in N$ i $s_j\in S_j$,
+pociąga $n=0$ i $s_1=\cdots=s_k=0$.
+Rodzina pusta spełnia warunek. Rodziny porządkujemy
+przez zawieranie. Suma mnogościowa dowolnego łańcucha
+takich rodzin nadal spełnia warunek: dla każdej
+niepustej skończonej listy wybieramy rodzinę zawierającą
+każdy z jej elementów, a spośród tych skończenie wielu
+rodzin wybieramy największą względem zawierania.
+Dla listy pustej warunek sprowadza się do $n=0$,
+gdy $n+0=0$. Suma mnogościowa łańcucha jest więc
+jego kresem górnym w rozważanym zbiorze rodzin;
+dla pustego łańcucha takim kresem jest rodzina pusta.
+Z \atlasref{LST-26::thm:choice-zorn}{lematu Zorna (LST-26)} istnieje rodzina maksymalna
+$\mathcal F$. Niech $C$ będzie sumą algebraiczną
+podmodułów z $\mathcal F$, czyli zbiorem ich
+skończonych sum; zawiera zero i jest zamknięta na
+dodawanie, elementy przeciwne i mnożenie przez $R$.
+Odwzorowanie z zewnętrznej sumy prostej składników
+na $C$ jest surjektywne z definicji $C$. Jeśli
+skończona suma składników jest zerowa, warunek
+rodziny przy $n=0$ wymusza zerowanie każdego
+składnika, więc odwzorowanie jest iniektywne.
+Stąd $C=\bigoplus_{S\in\mathcal F}S$.
+Jeżeli $c\in N\cap C$ i $c=s_1+\cdots+s_k$, to
+$(-c)+s_1+\cdots+s_k=0$ z $-c\in N$; warunek
+rodziny daje $c=0$. Zatem $N\cap C=0$.
+
+Gdyby $N+C\ne M$, warunek (ii) zapewniałby istnienie
+prostego podmodułu $T$ niezawartego w $N+C$.
+Jego przecięcie z $N+C$ jest właściwym podmodułem $T$,
+więc jest zerowe. Jeżeli
+$n+s_1+\cdots+s_k+t=0$ dla $t\in T$ i
+$s_j\in S_j$ z rodziny $\mathcal F$, to
+$t\in T\cap(N+C)=0$; następnie warunek rodziny
+daje znikanie pozostałych składników. Ponieważ każdy składnik z $\mathcal F$ jest
+zawarty w $C$, podmoduł $T$ nie należy do $\mathcal F$.
+Rodzina $\mathcal F\cup\{T\}$ jest zatem ściśle większa
+i spełnia rozważany warunek (dla list bez $T$ z definicji,
+a dla list z $T$ na mocy powyższego rachunku),
+wbrew maksymalności.
+Stąd $M=N+C$ oraz $N\cap C=0$. Odwzorowanie
+$N\oplus C\to M$, $(n,c)\mapsto n+c$ jest
+surjektywne przez pierwszą równość i iniektywne
+przez drugą, zatem jest izomorfizmem.
+To daje (iii); dla $N=0$ otrzymujemy również (i).
+
+\emph{(iii)$\Rightarrow$(ii).}
+Najpierw pokażemy, że każdy podmoduł $U$ modułu $M$
+sam spełnia (iii). Jeżeli $V\subseteq U$ jest
+podmodułem i $M=V\oplus D$, to dla $u\in U$
+rozkład $u=v+d$ daje $d=u-v\in U\cap D$.
+Stąd $U=V\oplus(U\cap D)$, ponieważ przecięcie
+$V\cap D$ jest zerowe.
+
+Każdy niezerowy podmoduł $U$ zawiera podmoduł prosty.
+Wybierzmy $u\in U\setminus\{0\}$.
+Moduł cykliczny $Ru=\{ru:r\in R\}$ jest niezerowy.
+W zbiorze właściwych podmodułów $Ru$, uporządkowanym
+przez zawieranie, niepusty łańcuch ma kres górny
+będący sumą mnogościową jego elementów.
+Jest ona podmodułem, gdyż dowolne dwa jej elementy
+należą do jednego podmodułu łańcucha; pozostaje
+właściwa, gdyż żaden podmoduł łańcucha nie zawiera
+generatora $u$. Pusty łańcuch ma kres górny $0$.
+\atlasref{LST-26::thm:choice-zorn}{Lemat Zorna (LST-26)} daje maksymalny właściwy podmoduł $V$
+modułu $Ru$. Iloraz $Ru/V$ jest niezerowy, ponieważ $V$ jest
+właściwy. Przeciwobraz dowolnego jego podmodułu
+przez rzut $p:Ru\to Ru/V$ jest podmodułem $Ru$
+zawierającym $V$, zatem jest równy $V$ lub $Ru$.
+Surjektywność $p$ oznacza, że dany podmoduł ilorazu
+jest odpowiednio równy $0$ lub $Ru/V$; iloraz jest prosty.
+Z odziedziczonego warunku (iii) mamy $Ru=V\oplus W$.
+Ograniczenie $p|_W$ jest homomorfizmem z jądrem
+$W\cap V=0$. Dla każdego $x=v+w\in Ru$, gdzie
+$v\in V$ i $w\in W$, zachodzi $p(x)=p(w)$,
+więc ograniczenie jest surjektywne.
+Jest zatem izomorfizmem na $Ru/V$, a $W$ jest prosty.
+
+Niech $A$ będzie sumą wszystkich prostych podmodułów
+$M$ (sumą pustą jest $0$). Z (iii) mamy $M=A\oplus B$.
+Gdyby $B\ne0$, poprzedni argument dawałby prosty
+podmoduł $B$, zawarty zarazem w $A$.
+Przeczyłoby to $A\cap B=0$.
+Zatem $B=0$ i $M=A$, co daje (ii).
+
+Jeżeli $M$ jest półprosty, to spełnia (iii).
+Wykazaliśmy już, że każdy podmoduł dziedziczy (iii),
+a z równoważności jest półprosty.
+Dla podmodułu $N$ wybieramy dopełnienie $C$.
+Ograniczenie $C\to M/N$ odwzorowania ilorazowego
+jest surjekcją, gdyż każdy $m=n+c$ ma klasę
+$m+N=c+N$, i ma jądro $C\cap N=0$.
+Zatem $M/N$ jest izomorficzny z półprostym $C$,
+a przeniesienie rozkładu przez izomorfizm daje
+półprostotę ilorazu.
+\end{proof}
+
+Warunek (iii) jest równoważny temu, że każdy krótki
+ciąg dokładny z $M$ w środku rozszczepia się.
+Istotnie, dla dowolnego krótkiego ciągu dokładnego
+$0\to A\xrightarrow{i}M\xrightarrow{q}B\to0$
+warunek (iii) daje dopełnienie $C$ podmodułu
+$i(A)=\ker q$. Ograniczenie $q|_C:C\to B$ jest
+iniektywne, ponieważ $C\cap\ker q=0$, i surjektywne:
+dla $b=q(m)$ rozkład $m=i(a)+c$ daje $b=q(c)$.
+Jego odwrotność złożona z zanurzeniem $C$ w $M$
+jest prawą odwrotnością $q$, więc ciąg rozszczepia się
+na mocy Twierdzenia~\ref{aa:tw:modules-splitting}.
+Odwrotnie, dla dowolnego podmodułu $N$ ciąg
+$0\to N\to M\to M/N\to0$ jest dokładny (pierwsze
+odwzorowanie jest zanurzeniem, a drugie rzutem
+ilorazowym o jądrze $N$). Jeżeli się rozszczepia,
+istnieje prawa odwrotność $s:M/N\to M$ rzutu.
+W dowodzie wskazanego twierdzenia otrzymujemy
+wewnętrzny rozkład $M=N\oplus s(M/N)$.
+
+\begin{definicja}[Długość modułu i szereg kompozycyjny]
+\label{aa:def:module-length-composition}
+Dla modułu $M$ rozważamy skończone łańcuchy
+\[
+ 0=M_0\subsetneq M_1\subsetneq\cdots\subsetneq M_n=M
+\]
+jego podmodułów. Długość takiego łańcucha jest liczbą
+$n$ ścisłych zawierań. Długość modułu $\ell_R(M)$
+jest największą długością takiego łańcucha, jeśli
+długości są ograniczone, a w przeciwnym razie
+$\ell_R(M)=\infty$. Zbiór długości jest niepusty
+(dla $M=0$ zawiera $0$, a dla $M\ne0$ zawiera $1$);
+ograniczony zbiór nieujemnych liczb całkowitych
+ma maksimum. Moduł ma \emph{skończoną długość},
+gdy $\ell_R(M)<\infty$.
+Łańcuch jak wyżej nazywamy \emph{szeregiem
+kompozycyjnym}, gdy każdy iloraz $M_j/M_{j-1}$,
+$1\le j\le n$, jest prosty. Dla $M=0$ szereg
+ma długość zero i nie ma czynników.
+\end{definicja}
+
+\begin{twierdzenie}[Addytywność długości]
+\label{aa:tw:module-length-additivity}
+Niech $0\to A\xrightarrow{i}B\xrightarrow{q}C\to0$
+będzie krótkim ciągiem dokładnym. Moduł $B$ ma
+skończoną długość wtedy i tylko wtedy, gdy $A$ i $C$
+mają skończoną długość. W tym przypadku
+\[
+ \ell_R(B)=\ell_R(A)+\ell_R(C).
+\]
+\end{twierdzenie}
+\begin{proof}
+Izomorfizm modułów przenosi łańcuchy podmodułów
+bijektywnie, z zachowaniem ścisłych zawierań
+(w obu kierunkach stosujemy izomorfizm lub jego odwrotność).
+Możemy więc utożsamić $A$ z $i(A)=\ker q$ w $B$.
+Każdy łańcuch od $0$ do $A$ jest łańcuchem w $B$;
+jeśli $A\ne B$, dołączamy $B$ na końcu.
+Łańcuch w $C$ przenosimy przez przeciwobrazy względem
+$q$ na łańcuch od $A$ do $B$. Przeciwobrazy zachowują
+ścisłość, ponieważ $q$ jest surjektywne.
+Jeśli $A\ne0$, dołączamy $0$ na początku.
+Stąd skończona długość $B$ ogranicza długości $A,C$.
+
+Załóżmy teraz $\ell_R(A)=a$, $\ell_R(C)=c$,
+gdzie $a,c$ są skończone. Dla dowolnego łańcucha
+$0=B_0\subsetneq\cdots\subsetneq B_n=B$ mamy
+niemalejące łańcuchy $B_j\cap A$ w $A$ oraz $q(B_j)$
+w $C$. Jeśli dla pewnego $j$ oba kroki są równościami,
+to dla $v\in B_j$ wybieramy $u\in B_{j-1}$ takie,
+że $q(u)=q(v)$. Wtedy
+$v-u\in B_j\cap A=B_{j-1}\cap A$, zatem $v\in B_{j-1}$.
+Daje to sprzeczność ze ścisłością. Każdy krok
+jest więc ścisły w co najmniej jednym z dwóch
+łańcuchów, a po skreśleniu powtórzeń ich długości
+są nie większe niż odpowiednio $a,c$.
+Otrzymujemy $n\le a+c$.
+Wybieramy łańcuchy maksymalnej długości w $A$ i $C$.
+Łącząc pierwszy z przeciwobrazami drugiego
+i licząc wspólny punkt $A$ tylko raz, dostajemy
+łańcuch długości $a+c$ w $B$. Argument obejmuje
+$a=0$ i $c=0$. Stąd teza.
+\end{proof}
+
+\begin{twierdzenie}[Istnienie szeregu kompozycyjnego]
+\label{aa:tw:module-composition-existence}
+Lewy $R$-moduł $M$ ma skończoną długość wtedy i tylko wtedy,
+gdy ma szereg kompozycyjny. Każdy taki szereg
+ma długość $\ell_R(M)$.
+\end{twierdzenie}
+\begin{proof}
+Dla skończonej długości wybieramy łańcuch maksymalnej
+długości. Jeśli któryś niezerowy iloraz kolejnych
+podmodułów nie jest prosty, ma właściwy niezerowy
+podmoduł. Jego przeciwobraz w większym podmodule
+jest ściśle pomiędzy kolejnymi członami łańcucha,
+co pozwala zwiększyć długość o jeden.
+Zatem wszystkie ilorazy są proste.
+Odwrotnie, moduł prosty ma długość $1$ z definicji,
+a zerowy długość $0$. Dla szeregu kompozycyjnego
+stosujemy kolejno Twierdzenie~\ref{aa:tw:module-length-additivity}
+do krótkich ciągów dokładnych
+$0\to M_{j-1}\to M_j\to M_j/M_{j-1}\to0$.
+Indukcja od $M_0=0$ daje $\ell_R(M_j)=j$,
+a dla $j=n$ otrzymujemy tezę.
+\end{proof}
+
+\begin{twierdzenie}[Jordana--Höldera dla modułów]
+\label{aa:tw:module-jordan-holder}
+Dowolne dwa szeregi kompozycyjne modułu $M$
+skończonej długości mają jednakową długość
+oraz te same typy izomorfizmu czynników prostych
+z zachowaniem krotności.
+\end{twierdzenie}
+\begin{proof}
+Korzystamy z wielozbiorów skończonych i ich sumy
+z Definicji~\ref{aa:def:finite-multiset} w AA-05.
+Zbiór bazowy stanowią typy izomorfizmu modułów
+prostych nad $R$, którego istnienie uzasadniliśmy
+po Stwierdzeniu~\ref{aa:prop:simple-module-quotient}.
+Piszemy $[S]$ dla typu modułu prostego $S$, czyli
+klasy równoważności maksymalnych właściwych ideałów
+lewostronnych $L$ takich, że $R/L\cong S$ jako lewe $R$-moduły.
+Dla szeregu kompozycyjnego $0=M_0\subsetneq\cdots
+\subsetneq M_n=M$ jego wielozbiorem czynników
+nazywamy $\{\!\{[M_1/M_0],\ldots,[M_n/M_{n-1}]\}\!\}$:
+krotność typu jest liczbą indeksów, dla których
+iloraz ma ten typ. Symbol $\uplus$ oznacza sumę
+wielozbiorów, czyli dodawanie funkcji krotności.
+Prowadzimy indukcję po $n=\ell_R(M)$.
+Jeśli $n=0$, to $M=0$ i oba wielozbiory są puste.
+Dla $n>0$ oznaczmy przez $U,V$ przedostatnie
+podmoduły dwóch szeregów.
+Ilorazy $M/U,M/V$ są proste, więc $U,V$ są
+maksymalnymi właściwymi podmodułami $M$:
+każdy podmoduł ściśle pomiędzy $U$ a $M$ dawałby
+właściwy niezerowy podmoduł $M/U$, i tak samo dla $V$.
+Stosując Twierdzenie~\ref{aa:tw:module-length-additivity}
+do ciągów z zanurzeniami $U,V$ w $M$ i odpowiednimi
+rzutami ilorazowymi, otrzymujemy
+$\ell_R(U)=\ell_R(V)=n-1$, ponieważ oba ilorazy
+mają długość $1$.
+Jeśli $U=V$, indukcja dla $U$ daje równe
+wielozbiory wcześniejszych czynników; do obu
+dodajemy ten sam typ $[M/U]$.
+
+Jeśli $U\ne V$, to żaden nie zawiera drugiego,
+więc $U+V=M$ przez maksymalność $U$.
+Niech $W=U\cap V$. Odwzorowanie $U\to M/V$,
+$u\mapsto u+V$, jest surjekcją, gdyż $U+V=M$,
+i ma jądro $W$. Podobnie $V\to M/U$,
+$v\mapsto v+U$, jest surjekcją z jądrem $W$.
+Oba odwzorowania są homomorfizmami jako ograniczenia
+rzutów ilorazowych do podmodułów. Pierwsze twierdzenie
+o izomorfizmie (Twierdzenie~\ref{aa:tw:modules-first-isomorphism})
+daje $U/W\cong M/V$ oraz $V/W\cong M/U$.
+Zatem oba ilorazy są proste. Moduł $W$ ma
+skończoną długość przez Twierdzenie~\ref{aa:tw:module-length-additivity}
+zastosowane do $0\to W\to U\to U/W\to0$.
+Na mocy Twierdzenia~\ref{aa:tw:module-composition-existence}
+wybieramy szereg kompozycyjny $W$ o wielozbiorze
+czynników $F$. Dołączenie $U$ lub $V$ daje
+szeregi kompozycyjne tych modułów, ponieważ oba
+ostatnie ilorazy są niezerowe i proste. W szczególności
+$W$ jest właściwy w $U$ i $V$. Gdy $n=1$, oba
+przedostatnie podmoduły musiałyby być zerowe, więc
+przypadek $U\ne V$ występuje dopiero dla $n\ge2$.
+Dla $n=2$ dopuszczamy $W=0$ i jego pusty szereg.
+Indukcja dla $U,V$ pokazuje, że wielozbiory
+czynników pierwotnych szeregów $M$ wynoszą
+odpowiednio
+\[
+ F\uplus\{\!\{[U/W],[M/U]\}\!\},\qquad
+ F\uplus\{\!\{[V/W],[M/V]\}\!\}.
+\]
+Są równe dzięki obu uzyskanym izomorfizmom:
+dla każdego typu do jego krotności w $F$ dodajemy
+po jednym wystąpieniu za każdy z dwóch nowych
+ilorazów tego typu; typy tych ilorazów w drugim
+wielozbiorze występują w odwrotnej kolejności.
+W każdym typie odpowiadające sobie skończone
+zbiory indeksów mają jednakową liczność;
+łącząc bijekcje dla tych rozłącznych zbiorów,
+otrzymujemy bijekcję całych list czynników,
+która zachowuje ich typy. Długości obu szeregów
+są równe $n$ przez poprzednie twierdzenie.
+\end{proof}
+
+\begin{definicja}[Moduł noetherowski i artinowski]
+\label{aa:def:module-chain-conditions}
+Moduł $M$ jest \emph{noetherowski}, gdy każdy
+rosnący ciąg $(M_n)_{n\in\mathbb Z_{>0}}$ jego podmodułów
+stabilizuje się, tj. istnieje $N\in\mathbb Z_{>0}$ takie,
+że $M_n=M_N$ dla wszystkich całkowitych $n\ge N$.
+Jest \emph{artinowski}, gdy to samo zachodzi
+dla każdego malejącego ciągu podmodułów.
+\end{definicja}
+
+\begin{twierdzenie}[Kryterium skończonej długości]
+\label{aa:tw:module-finite-length-acc-dcc}
+Moduł ma skończoną długość wtedy i tylko wtedy,
+gdy jest noetherowski i artinowski.
+\end{twierdzenie}
+\begin{proof}
+Jeżeli długość jest skończona, każdy ciąg
+rosnący lub malejący ma ograniczoną liczbę
+ścisłych kroków: dowolne skończenie wiele takich
+kroków tworzy po odwróceniu kolejności w przypadku
+malejącym łańcuch, do którego można dołączyć $0,M$.
+Nieskończenie wiele ścisłych kroków przeczyłoby
+ograniczeniu długości. Stąd oba warunki.
+
+Odwrotnie, niech $M$ spełnia oba warunki.
+Każdy jego niezerowy podmoduł $U$ ma maksymalny
+właściwy podmoduł. Gdyby nie miał, zaczynając od
+$0\subsetneq U$ można by kolejno wybierać większe
+właściwe podmoduły: brak maksymalnego elementu
+oznacza, że dla każdego wybranego właściwego
+podmodułu istnieje ściśle większy, nadal właściwy.
+Korzystając z \atlasref{LST-26::def:choice}{aksjomatu wyboru (LST-26)} przy kolejnych
+wyborach, otrzymalibyśmy nieskończony ściśle
+rosnący ciąg podmodułów $M$, sprzeczny z jego
+noetherowskością.
+Zaczynamy od $M$ i dla każdego niezerowego członu
+wybieramy maksymalny właściwy podmoduł.
+Gdyby procedura nie osiągnęła zera po skończenie
+wielu krokach, powstałby nieskończony ściśle
+malejący ciąg podmodułów $M$, sprzecznie
+z artinowskością. Dla $M=0$ procedura kończy się od razu.
+Odwrócenie uzyskanego łańcucha
+daje szereg kompozycyjny: każdy iloraz przez
+maksymalny właściwy podmoduł jest niezerowy,
+a przeciwobraz jego podmodułu pod rzutem
+ilorazowym jest równy mianownikowi lub całemu
+licznikowi przez maksymalność. Surjektywność
+rzutu daje zatem tylko zerowy i cały podmoduł
+ilorazu, czyli jego prostotę.
+Twierdzenie~\ref{aa:tw:module-composition-existence}
+daje skończoną długość.
+\end{proof}
+
+Ustalmy rozkład półprostego modułu $M$ na sumę prostą
+$M=\bigoplus_{i\in I}S_i$ prostych podmodułów $S_i$,
+gdzie $I$ jest zbiorem indeksów. Skończona długość
+$M$ oznacza dokładnie, że $I$ jest skończony. Istotnie, każdy skończony wybór $k$
+różnych składników z rozkładu daje przez kolejne
+sumy proste łańcuch długości $k$; każdy nowy
+składnik jest niezerowy i ma zerowe przecięcie
+z poprzednią sumą. Jeśli wybrana suma jest właściwa
+w $M$, dołączamy na końcu $M$, aby uzyskać łańcuch
+z końcami wymaganymi w definicji długości.
+W przypadku nieskończonej rodziny dla każdej
+nieujemnej liczby całkowitej $k$ istnieje wybór $k$
+różnych składników, więc długości nie są ograniczone.
+Dla skończonej rodziny o $k$ składnikach numerujemy je
+$S_1,\ldots,S_k$ i kładziemy $M_0=0$ oraz
+$M_j=S_1\oplus\cdots\oplus S_j$ dla $1\le j\le k$.
+Mamy $M_k=M$. Homomorfizm $S_j\to M_j/M_{j-1}$,
+$s\mapsto s+M_{j-1}$, jest surjektywny, bo
+$M_j=M_{j-1}+S_j$, i ma jądro $S_j\cap M_{j-1}=0$.
+Zatem kolejne ilorazy są proste, a łańcuch jest
+szeregiem kompozycyjnym. Na mocy
+Twierdzenia~\ref{aa:tw:module-composition-existence}
+długość jest liczbą składników $k$, także dla $k=0$.
+
+\noindent\emph{Powiązania tematyczne w Bibliotece matematycznej:}
+\atlasref{TR-01::aa:tw:maschke}{TR-01: twierdzenie Maschkego}
+oraz \atlasref{TR-02::aa:lem:schur-first}{TR-02: lemat Schura}
+dotyczą reprezentacji grup, a
+\atlasref{ALG-17::ga:sec:local-hilbert-samuel}{ALG-17: długość w teorii Hilberta--Samuela}
+wykorzystuje długość modułów nad pierścieniami lokalnymi.
+W \atlasref{KAT-49::cat:prop:tf-grothendieck-basis}{KAT-49: konstrukcji pierścienia Grothendiecka}
+krotności czynników prostych służą do opisu klas obiektów.
+
+\section{Moduły rzutowe}
+\begin{definicja}[Moduł rzutowy]
+\label{aa:def:modules-projective}
+Niech $R$ będzie pierścieniem z jedynką,
+niekoniecznie przemiennym. Lewy $R$-moduł $P$ jest
+\emph{modułem rzutowym}, jeśli dla dowolnych lewych
+$R$-modułów $E,N$, każdego surjektywnego homomorfizmu
+$R$-modułów $q:E\to N$ i każdego homomorfizmu
+$R$-modułów $f:P\to N$
+istnieje homomorfizm $\widetilde f:P\to E$
+spełniający $q\circ\widetilde f=f$.
+Mówimy, że $\widetilde f$ jest \emph{podniesieniem}
+$f$ względem $q$.
+\end{definicja}
+
+\begin{twierdzenie}[Charakterystyka modułów rzutowych]
+\label{aa:tw:modules-projective-summand}
+Niech $R$ będzie pierścieniem z jedynką,
+niekoniecznie przemiennym, a $P$ lewym $R$-modułem.
+Następujące warunki są równoważne:
+\begin{enumerate}[label=\textup{(\roman*)}]
+\item $P$ jest modułem rzutowym;
+\item każdy krótki ciąg dokładny
+$0\to A\to B\to P\to0$ rozszczepia się;
+\item $P$ jest izomorficzny ze składnikiem sumy prostej
+pewnego wolnego lewego $R$-modułu.
+\end{enumerate}
+\end{twierdzenie}
+\begin{proof}
+Załóżmy (i) i rozważmy krótki ciąg dokładny
+$0\to A\to B\xrightarrow{q}P\to0$.
+Stosując definicję modułu rzutowego, wybierzmy $f=\operatorname{id}_P$.
+Otrzymujemy $s:P\to B$ z $q\circ s=\operatorname{id}_P$.
+Twierdzenie~\ref{aa:tw:modules-splitting} daje rozszczepienie,
+a więc (ii).
+
+Załóżmy (ii). Z Twierdzenia~\ref{aa:tw:modules-presentation-exists}
+istnieje surjekcja $p:F\to P$ z wolnego modułu $F$.
+Krótki ciąg $0\to\ker p\to F\xrightarrow{p}P\to0$
+rozszczepia się, zatem $F\cong\ker p\oplus P$.
+Daje to (iii).
+
+Załóżmy (iii). Najpierw pokażemy, że wolny moduł
+$F=R^{(S)}$ jest modułem rzutowym. Dla surjekcji
+$q:E\to N$ i homomorfizmu $f:F\to N$ wybierzmy
+dla każdego $s\in S$ element $e_s'\in E$ taki, że
+$q(e_s')=f(e_s)$. Przy nieskończonym $S$ korzystamy
+tu z aksjomatu wyboru dla niepustych włókien surjekcji.
+Własność uniwersalna modułu
+wolnego daje $\widetilde f:F\to E$ z
+$\widetilde f(e_s)=e_s'$. Wtedy $q\widetilde f$
+i $f$ są równe na bazie $F$, więc są równe
+na całym $F$.
+
+Niech teraz $F=P\oplus Q$; przypadek modułu
+izomorficznego z $P$ rozpatrujemy po przeniesieniu
+struktury przez izomorfizm. Dla surjekcji $q:E\to N$
+i homomorfizmu $f:P\to N$ rozważmy
+$h:F\to N$, $h(p,q')=f(p)$. Wolność $F$
+pozwala podnieść $h$ do $\widetilde h:F\to E$.
+Ograniczając $\widetilde h$ do $P\oplus\{0\}$
+dostajemy podniesienie $f$. Zatem $P$ jest modułem rzutowym i zachodzi (i).
+\end{proof}
+
+\begin{przyklad}[Własność bycia modułem rzutowym zależy od pierścienia]
+\label{aa:prz:modules-projectivity-example}
+Niech $K$ będzie ciałem. Każdy moduł nad $K$ jest wolny,
+a więc jest modułem rzutowym. Moduł $\mathbb Z/2\mathbb Z$
+nie jest modułem rzutowym nad $\mathbb Z$, ponieważ
+krótki ciąg dokładny z
+Przykładu~\ref{aa:prz:modules-nonsplit-z} nie rozszczepia
+się. Z drugiej strony dla pierścienia
+$R=K\times K$ z działaniami współrzędnymi moduł
+$P=K\times\{0\}$ z działaniem przez mnożenie w $R$ jest
+rzutowy: $R=P\oplus(\{0\}\times K)$ jako
+lewy moduł regularny nad sobą. Nie jest on wolny jako $R$-moduł:
+$P\ne0$, a niezerowy element $(0,1)\in R$ zeruje
+wszystkie elementy $P$. Gdyby $P$ miał niepustą bazę,
+dla jej elementu $e$ mielibyśmy $(0,1)e\ne0$,
+gdyż współczynnik $(0,1)$ jest niezerowy i
+przedstawienie w bazie jest jednoznaczne.
+Otrzymujemy sprzeczność. Jest to konkretny
+przykład modułu rzutowego, który nie jest wolny.
+\end{przyklad}
+
+
+\begin{przyklad}[Rozszczepienie nie wynika z dokładności]
+\label{aa:prz:modules-split-versus-exact}
+Dla każdego pierścienia $R$ z jedynką i lewych $R$-modułów
+$A,C$ ciąg
+\[
+0\longrightarrow A\xrightarrow{i}A\oplus C
+\xrightarrow{p}C\longrightarrow0,
+\qquad i(a)=(a,0),\quad p(a,c)=c,
+\]
+jest dokładny i rozszczepiony: odwzorowanie $s(c)=(0,c)$
+spełnia $p\circ s=\operatorname{id}_C$. W przeciwieństwie
+do tego ciąg z Przykładu~\ref{aa:prz:modules-nonsplit-z}
+jest dokładny, ale nie ma takiego przekroju. Dokładność
+wymaga jedynie równości obrazu i jądra, nie istnienia
+uzupełniającego podmodułu.
+\end{przyklad}
+
+\begin{przyklad}[Dlaczego nie każdy homomorfizm można mnożyć przez skalar z lewej]
+\label{aa:prz:modules-hom-noncommutative}
+Niech $K$ będzie ciałem, $R=M_2(K)$, a $M=N={}_RR$,
+gdzie ${}_RR$ oznacza lewy moduł regularny, czyli $R$
+z działaniem przez mnożenie z lewej.
+Identyczność $f=\operatorname{id}_R$ jest lewym
+$R$-liniowym endomorfizmem. Ustalmy $a=E_{12}$ i
+rozważmy odwzorowanie $h:R\to R$, $h(x)=af(x)=ax$. Gdyby $h$
+było lewym $R$-liniowym homomorfizmem, to dla
+$r=E_{21}$ i $x=1_R$ mielibyśmy $h(rx)=rh(x)$.
+Tymczasem $h(E_{21})=E_{12}E_{21}=E_{11}$,
+natomiast $E_{21}h(1_R)=E_{21}E_{12}=E_{22}$.
+Ponieważ $E_{11}\ne E_{22}$, $h$ nie jest
+$R$-liniowe. Wyjaśnia to, dlaczego w
+Stwierdzeniu~\ref{aa:st:modules-hom-abelian}
+przemienność pierścienia jest założeniem, a nie
+jedynie wygodną konwencją.
+\end{przyklad}
+
+\section{Dlaczego strony modułu mają znaczenie?}
+\begin{stwierdzenie}[Endomorfizmy lewego modułu regularnego]
+\label{aa:st:modules-end-regular}
+Dla pierścienia $R$ z jedynką zachodzi izomorfizm
+pierścieni $\operatorname{End}_R({}_RR)\cong R^{\mathrm{op}}$,
+gdzie ${}_RR$ oznacza lewy $R$-moduł dany przez
+mnożenie w pierścieniu, a w pierścieniu endomorfizmów
+mnożeniem jest składanie odwzorowań.
+\end{stwierdzenie}
+\begin{proof}
+Jeśli $f:R\to R$ jest lewym $R$-liniowym endomorfizmem,
+to dla każdego $r\in R$ mamy
+$f(r)=f(r\cdot1_R)=rf(1_R)$. Zatem $f$
+jest jednoznacznie wyznaczony przez element
+$a=f(1_R)$ i ma postać $f_a(r)=ra$.
+Każdy taki wzór określa lewy $R$-liniowy endomorfizm,
+bo $f_a(sr)=(sr)a=s(ra)=sf_a(r)$.
+Dla $a,b\in R$ mamy
+$(f_a\circ f_b)(r)=f_a(rb)=(rb)a=r(ba)=f_{ba}(r)$.
+Zatem odwzorowanie $a\mapsto f_a$ zachowuje
+mnożenie w pierścieniu przeciwnym $R^{\mathrm{op}}$,
+a także dodawanie i jedynkę. Jest bijekcją,
+więc jest izomorfizmem pierścieni.
+\end{proof}
+
+\begin{uwaga}[Dalszy program teorii modułów]
+\label{aa:uw:modules-future}
+Zdefiniowaliśmy moduły, podmoduły, prezentacje,
+krótkie ciągi dokładne i moduły rzutowe, nie zakładając
+przemienności pierścienia. W dalszym ciągu kursu
+opracujemy klasyfikację modułów nad dziedzinami
+ideałów głównych oraz postać Smitha. Osobno
+rozwiniemy \emph{iloczyn tensorowy modułów}, który
+nie jest ani sumą prostą, ani iloczynem prostym.
+Dla nieprzemiennego pierścienia iloczyn tensorowy
+nad $R$ wymaga co do zasady prawego $R$-modułu
+i lewego $R$-modułu; przyjmiemy wtedy odpowiednią
+własność zbilansowania.
+\end{uwaga}
+
+\setlength{\parskip}{4pt}

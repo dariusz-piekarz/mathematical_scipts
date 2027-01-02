@@ -1,0 +1,3 @@
+# ANI2-41 — ponowny audyt dowodowy i językowy
+
+Blob d470288a94c240b5a0a7cde0d553d316be6ece8b; 12 dowodów, 2 przykłady. Zastąpiono skrócone przeniesienie dowodu miary rzeczywistej Bottazziego pełną konstrukcją miary zewnętrznej, mierzalności przedziałów, związku z częścią standardową oraz mierzalności podniesień. Jedynym użytym twierdzeniem ogólnym jest kanoniczne twierdzenie Carathéodory'ego ME-03. Sprawdzono dowody istnienia miary wartościowanej z sieci Cauchy'ego, unii przeliczalnych, nieprzeliczalnej współkońcowości oraz zgodności obu miar. 44184 dokładnych kontroli PASS; kanon i kopia identyczne; siedem stron diagnostycznych sprawdzonych wizualnie bez przepełnień i brakujących znaków.

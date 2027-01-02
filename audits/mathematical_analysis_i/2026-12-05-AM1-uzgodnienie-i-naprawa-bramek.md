@@ -1,0 +1,10 @@
+# AM1 — uzgodnienie istniejących audytów i naprawa bramek
+
+05.12.2026. Migawka uzgodnienia 3d72083b330d2ce9e7d21e3b80e13e456504547c; podstawa zapisu aea29a9a124756805e5b042c1825514d73aa0740. Wszystkie 37 aktywnych źródeł AM1 zgodne z inwentarzem. 29/37 rozdziałów ma E3 i DG-01 w rejestrach na identycznych aktualnych blobach; aktualny odbiór wydania po renumeracji pozostaje osobny. Osiem zmienionych rozdziałów: 09, 18, 19, 22, 30, 31, 33, 35. Dotychczasowe raporty nowego zakresu zachowano; nie ponawiano odczytu niezmienionych dowodów. AM1-35 wymaga celowanego uzgodnienia wcześniejszych zmian w odwołaniach do twierdzeń o szeregach (raport 2026-12-05-AM1-szeregi-naprawa-CI-i-odwolania.md), a nie powtórzenia audytu Laplace'a i Stirlinga. Nie nadawano formalnych statusów bez odbioru technicznego.
+
+## Blokady i poprawki
+- CI 47511134202, job 145646417275: test aliasów wymagał historycznego aliasu dla nowej etykiety ma1:def:bernoulli-polynomials. Jawnie dodano 6 etykiet Euler–Maclaurin oraz 4 etykiety Laplace/Stirling do rejestru etykiet wprowadzonych po renumeracji. Potwierdzono każdą deklarację dokładnie raz w aktualnych źródłach i brak tych etykiet w źródłach sprzed integracji (bloby 9d928a03a44d7771aef8f074f22ba3b216808c1d, 51dc9a627d5828616b2618dfccd6af1e3aaa28d1). Nie wytwarzano fikcyjnych aliasów. Dodano regresję sprawdzającą obecność nowych etykiet i brak aliasów dla ich historycznych numerów.
+- CI bramki notacyjnej 47513952572, job 145655217622: dokładnie 22 nierozstrzygnięte zgłoszenia, wszystkie w AM1-31, na blobie e354404a7e6fd88b47c7c44144361393a00419d8. Sprawdzono rzeczywisty kontekst każdego wystąpienia: całki nieoznaczone z określoną zmienną całkowania. Dodano 22 indywidualnych rozstrzygnięć z uzasadnieniami. Nie zmieniano skanera ani źródeł TeX.
+- CI aplikacji po interaktywnym wykresie 47513565549 anulowany, nie stanowi PASS.
+
+Oczekuje nowy CI AM1 i bramki notacyjnej, aktualny PDF oraz odbiór przeglądarkowy. Lokalnego checkoutu i renderowania PDF nie wykonano. AM2 bez zmian. Globalny audyt spójności po formalnym odbiorze aktualnego wydania.

@@ -1,0 +1,16 @@
+# AZ1-45 — korekta techniczna po pierwszym CI/PDF (21.12.2026)
+
+Kandydat techniczny `d440687b8ec8e95e14e6c50829ae67a23cdfc17d`, rodzic zapisu `187e0010c15110e692836e4a09850e96be097714`. Trzy niezwiązane commity HA-23 (partie 1 i 2, źródło, plan i rejestry M/E) oraz DG4-15 (audyt naprawczy); wszystkie aktualne bloby 12/12 właścicieli, oba ich pełne wpisy oraz wpis AZ1-45 M/E zgodne z kandydatem. Zachowano pracę HA.
+
+## Odbiór pierwszej wersji
+- CI 50750414384 PASS (job 156606109279; trzy przebiegi, stabilne AUX/TOC; shared-listings PASS); manifest/migracje 50750414234 PASS; routing 50750414769/50750414624/50750414665 PASS, scope 17416516568 wyłącznie complex_analysis_i, brak nieklasyfikowanych ścieżek, reference_required=true.
+- Indeks 50750414181, job 156605815311, artefakt 17415333508: 816 dokumentów, 19963 etykiety, 0 nierozwiązanych, 0 niejednoznacznych i 0 kolizji wewnątrz skryptu; 4375 external_resolved, 163 alias_resolved, 3 included_resolved, 25416 resolved. 4409/4409 odsyłaczy czytelniczych poprawnych. AZ1-45: 19 międzydziałowych i 17 wewnątrzdziałowych krawędzi grafu, 0 nierozwiązanych. Globalny workflow FAIL z powodu 4 znanych wystąpień „karcie” w dwóch archiwalnych plikach Donaldsona; nie nadano globalnego PASS.
+- Artefakt PDF 17416870000, 655 stron fizycznych, AZ1-45 drukowane 591–610 (fizyczne 600–619), AUX pozycje 44–49 zgodne. SHA256 PDF `39e0ce57e811e2ebff2f43bcfbba5bd17d7ce86f8e8acd4760f3bce41701a3d1`; ZIP `a404fb60ca75a55ac7882350ef27f1e268c6bce6f3eb274edc8f04e26826212a`. Pomimo sukcesu wykonania kompilacji, log wskazał dwa overfull hbox (36.48323pt, w. 915; 3.41722pt, w. 1516). Odbioru układu ani formalnego E3/DG-01 jeszcze nie nadajemy.
+- Znane niespójności niezwiązane z AZ I: trzy nieaktualne manifesty AA/AG/AL (50750414183/50750414194/50750414454) oraz HA/DT (`('HA-12', 'ex:dt-riesz-l2', 'HA-13')`, 50750414177); dokładnie te same błędy jak przy AZ1-44, potwierdzone logami poprzednich przebiegów 50665084760/50665084873/50665084821/50665085011. Nie modyfikowano innych skryptów.
+
+## Delta techniczna
+- Aktywny blob `81f566bd2e34cd502b2d4226056d9bfb9c802933` → `d54d87f30457db5167f630e0f0b9bee11414b60a`; szkic `f0ebe50490f944fd1eea6a2eff41479be45e8640` → `bd2a9f4ceee2f2b96ee044b0dc4ad04eb17b66b8`. W definicjach 45.4.1 i 45.5.1 rozbito zbyt szerokie wzory na dwa wiersze środowiskiem gathered; te same symbole, hipotezy, kwantyfikatory, warunki i definicje. Jednorazowy odczyt zmienionych fragmentów potwierdził równoważność; nie ponawiano E3/DG-01 ani DK-01. Aktywny rozdział i szkic nadal identyczne poza komentarzem pierwszego wiersza. Zachowano 28 etykiet, wszystkie 72 odsyłacze (36/36 kwalifikowanych, 36/36 lokalnych).
+- Regresja zakresu 3/3 PASS, manifest AZ1 PASS na izolowanym commicie lokalnym z aktualnym źródłem. Próba lokalnej kompilacji tylko rozdziału niewykonana z powodu braku pdflatex.fmt w zainstalowanym TeX; nie traktować jej jako PASS. Zmienione źródło wymaga jednego ponownego zakresowego CI/PDF i oględzin stron; bez ręcznego uruchamiania innych kompilacji.
+- Uzgodniono manifest, inventory, świadectwa DK-01 i direct E3, bez formalnych awansów. 49/50 aktywnych; stary artefakt jest dowodem historycznym, nie podstawą odbioru poprawionego PDF.
+
+**Następnie:** AZ1-45 — odbiór nowego CI/PDF i resolvera, oględziny 45 oraz formalizacja na poprawionym blobie.

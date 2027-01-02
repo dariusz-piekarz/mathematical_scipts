@@ -1,0 +1,11 @@
+# Odbiór naprawy wykresów AZ I (20.12.2026)
+
+Zakres: podglądy rozdziałów AZ1-03 i AZ1-47–50. Niezmienione TeX, kotwice i rejestr ilustracji. Źródło AZ1-50: blob 364ffe4194837119b079c03ce48aec806c442567. Wejście implementacji przed naprawą: 04d7465afde8b98528381b31e1f471006ae93e51.
+
+- **Lambert \(W_0\):** na osi rzeczywistej bisekcja funkcji \(u e^u\) dla \(u>-1\). Poza osią bisekcja ściśle rosnącej funkcji \(\log r(v)\) z dowodu az1:thm:complex-lambert-main. Zmniejszany przedział to \(0<v<\arg z\) dla górnej półpłaszczyzny; dolna korzysta ze sprzężenia. Sprawdzanie samego równania odwrotności nie rozróżnia gałęzi. Zachowano maskę cięcia i obliczenia \(W_{-1}\).
+- **Gauss \({}_2F_1(a,1;2;z)\):** dla dostępnych \(a=1,\ldots,5\) i \(|z|<1\) całka \(\int_0^1(1-tz)^{-a}\,dt\). Rozwinięcie pod całką daje współczynniki \((a)_n/(n!(n+1))\), więc jest to ten sam szereg. Przy \(a>1\) wzór obliczono bez odejmowania bliskich liczb jako \((b+\cdots+b^{a-1})/(a-1)\) dla \(b=(1-z)^{-1}\). Dla \(a=1\) użyto \(-\operatorname{Log}(1-z)/z\) poza \(|z|\le 1/4\); w mniejszym kole 28 wyrazów zapewnia ogon nie większy niż \((1/4)^{28}/(29(1-1/4))\). W zerze wynik to \(1\), brzeg dysku pozostaje zamaskowany. W \(z=74/75,\ a=5\) wynik około \(8{,}01705\cdot 10^6\), nie \(2{,}34794\cdot 10^6\).
+- **Podpisy AZ I:** tytuł, tryb, ostrzeżenie o aproksymacji i informacja o wyciętej wysokości na oddzielnych liniach. Nie usunięto żadnej kontrolki ani informacji o masce; pełna nazwa parametru pozostaje nad wykresem.
+
+**Dowody odbioru zakresowego:** 22 731 punktów siatki \(W_0\) poza cięciem, wszystkie skończone, największa różnica bezwzględna \(1{,}36\cdot10^{-15}\) względem scipy.special.lambertw; maksymalna reszta odwrotności \(1{,}34\cdot10^{-14}\). Gauss: 88 225 par punkt–parametr na siatce, odchylenie poniżej \(2{,}53\cdot10^{-12}\) po normalizacji przez \(\max(1,|f|)\) względem 192-punktowej kwadratury Gaussa–Legendre'a. Zgodność zakresowa, nie gwarancja błędu poza próbkami. Testy test_az1_figure_views, test_reader_plot_assets, test_reader_plot_quality zaliczone. Bez ponawiania PDF i globalnych audytów matematycznych.
+
+**Chromium:** 31 wykresów AZ I × dwa tryby × trzy szerokości (320, 412, 1024 px), 186/186 startów, tytuły i podtytuły mieszczą się w ramce i w górnym marginesie. Pozostałe skrypty nie są objęte tym pakietem.

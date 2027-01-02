@@ -1,0 +1,1283 @@
+\chapter{Procesy stacjonarne, ergodyczność, mieszanie i widmo}
+\label{ch:stationary-ergodic-processes}
+\providecommand{\atlasref}[2]{#2}
+
+\section{Stacjonarność i przesunięcie trajektorii}
+W rozdziale o podstawach procesów stochastycznych
+rozróżniliśmy stacjonarność ścisłą, stacjonarność
+w drugim rzędzie oraz stacjonarność przyrostów.
+Teraz stacjonarność będzie punktem wyjścia do pytań
+o zależność po dużym przesunięciu czasu, średnie czasowe
+oraz widmo kowariancji. W szczególności nie będziemy
+utożsamiać stacjonarności z ergodycznością.
+
+\begin{definicja}[Przekształcenie zachowujące miarę]
+Niech $(\Omega,\mathcal F,\Prob)$ będzie przestrzenią
+probabilistyczną. Mierzalne odwzorowanie
+$T:\Omega\to\Omega$ zachowuje miarę, jeśli
+$\Prob(T^{-1}A)=\Prob(A)$ dla każdego $A\in\mathcal F$.
+Przyjmujemy $T^0=\mathrm{id}$, a $T^k$ oznacza $k$-tą
+iterację dla $k\in\N$. Dla każdego $f\in L^1(\Prob)$
+zachodzi $\E(f\circ T)=\E f$: najpierw dla
+funkcji charakterystycznych, potem dla prostych
+i przez zbieżność monotoniczną dla nieujemnych,
+a na koniec przez rozkład na części dodatnią i ujemną.
+Dla $1\le p<\infty$ odwzorowanie
+$U:f\mapsto f\circ T$ jest więc izometrią $L^p$.
+Jeśli $T$ jest bijekcją z mierzalną odwrotnością,
+to jego odwrotność również zachowuje miarę.
+\end{definicja}
+
+\begin{twierdzenie}[Kanoniczna reprezentacja stacjonarnej sekwencji]
+\label{thm:rp2-17-canonical-shift}
+Niech $(X_k)_{k\in\Z}$ będzie ściśle stacjonarnym
+procesem z wartościami w standardowej przestrzeni
+borelowskiej $(E,\mathcal E)$, tzn. dla dowolnych
+$k_1,\ldots,k_m,h\in\Z$
+\[
+ \Law(X_{k_1+h},\ldots,X_{k_m+h})
+ =\Law(X_{k_1},\ldots,X_{k_m}).
+\]
+Na $E^{\Z}$ z produktowym $\sigma$-ciałem i prawem
+całej sekwencji $\mu$ przesunięcie $T$ określone przez
+$(Tx)_j=x_{j+1}$ jest odwracalnym przekształceniem
+zachowującym miarę. Proces współrzędnych ma postać
+$Y_k=f\circ T^k$, $f(x)=x_0$, i ma dokładnie prawo
+procesu $X$. Odwrotnie, dla takiego $T$ i mierzalnego $f$
+proces $(f\circ T^k)_{k\in\Z}$ jest ściśle stacjonarny.
+Odpowiednie twierdzenie dla $\N_0$ ma przesunięcie
+niekoniecznie odwracalne.
+\end{twierdzenie}
+\begin{proof}
+Odwzorowanie $\omega\mapsto(X_k(\omega))_{k\in\Z}$
+jest mierzalne względem produktowego $\sigma$-ciała,
+więc jego prawo $\mu$ istnieje. Przesunięcie i odwrotne
+przesunięcie są mierzalne, ponieważ ich współrzędne
+są ewaluacjami. Dla cylindra
+$A=\{x:(x_{k_1},\ldots,x_{k_m})\in B\}$,
+$B\in\mathcal E^{\otimes m}$, mamy
+$T^{-1}A=\{x:(x_{k_1+1},\ldots,x_{k_m+1})\in B\}$,
+więc $\mu(T^{-1}A)=\mu(A)$ przez stacjonarność.
+Cylindry tworzą $\pi$-układ generujący całe
+$\sigma$-ciało; jednoznaczność miar rozszerza równość
+na wszystkie zbiory mierzalne.
+Definicja $f$ daje $f(T^k x)=x_k$.
+
+W drugą stronę, jeśli $T$ zachowuje miarę,
+iteracje $T^h$ zachowują ją dla $h\ge0$, a przy
+odwracalności także dla $h<0$. Rozkład wektora
+$(f\circ T^{k_1},\ldots,f\circ T^{k_m})$
+nie zmienia się po złożeniu z $T^h$,
+co daje stacjonarność. Ta sama argumentacja
+dla indeksów nieujemnych nie wymaga odwrotności.
+\end{proof}
+
+\begin{definicja}[Informacja niezmiennicza i ergodyczność]
+Dla przekształcenia zachowującego miarę określamy
+\[
+ \mathcal I_T=\{A\in\mathcal F:
+          \Prob(T^{-1}A\mathbin{\triangle}A)=0\},
+\]
+gdzie $\triangle$ jest różnicą symetryczną zbiorów.
+Jest to $\sigma$-ciało: zachowuje się przy dopełnieniu,
+a różnica symetryczna przeliczalnych sum zawiera się
+w sumie odpowiednich różnic symetrycznych.
+Zawiera wszystkie zbiory mierzalne o mierze zero.
+Mówimy, że $T$ jest \emph{ergodyczne}, jeżeli
+$\Prob(A)\in\{0,1\}$ dla każdego $A\in\mathcal I_T$.
+Proces ściśle stacjonarny nazywamy ergodycznym,
+jeżeli jego kanoniczne przesunięcie jest ergodyczne.
+\end{definicja}
+
+\begin{lemat}[Niezmiennicze funkcje i informacja]
+\label{lem:rp2-17-invariant-functions}
+Dla rzeczywistej zmiennej losowej $f$ mierzalnej
+i skończonej p.n. następujące warunki są równoważne:
+$f\circ T=f$ p.n. oraz istnienie
+$\mathcal I_T$-mierzalnej wersji $f$.
+Jeżeli $T$ jest ergodyczne, każda taka zmienna
+jest stała p.n.
+\end{lemat}
+\begin{proof}
+Jeśli $f\circ T=f$ p.n., to dla każdej liczby wymiernej
+$q$ zbiór $\{f\le q\}$ jest niezmienniczy
+z dokładnością do zbioru zerowego. Takie półproste
+generują borelowskie $\sigma$-ciało na $\R$,
+więc $f$ (po uzupełnieniu na wyjątkowym zbiorze)
+jest $\mathcal I_T$-mierzalna.
+Odwrotnie, jeżeli $f$ jest $\mathcal I_T$-mierzalna,
+dla każdego wymiernego $q$ zdarzenia
+$\{f\circ T\le q\}$ i $\{f\le q\}$ zgadzają się p.n.
+Przecinamy przeliczalnie wiele zdarzeń pełnej miary;
+na ich przecięciu $f\circ T$ i $f$ mają identyczne
+położenie względem wszystkich wymiernych progów,
+więc są równe. Dla wersji p.n. używamy zachowania
+miary przez $T$.
+Przy ergodyczności każdy próg wymierny ma prawdopodobieństwo
+zero lub jeden. Dystrybuanta takiej skończonej
+zmiennej jest dystrybuantą masy jednostkowej:
+bierzemy kres dolny wymiernych progów z prawdopodobieństwem
+jeden, który jest skończony z powodu granic dystrybuanty.
+Otrzymujemy stałość p.n. Dla zmiennych zespolonych
+stosujemy wynik do obu części.
+\end{proof}
+
+\begin{przyklad}[Stacjonarność bez ergodyczności]
+Niech $Z$ przyjmuje wartości $-1,1$ z równymi
+prawdopodobieństwami i przyjmijmy $X_k=Z$ dla
+każdego $k\in\Z$. Proces jest ściśle stacjonarny,
+lecz zbiór trajektorii stale równych $1$ jest
+niezmienniczy i ma prawdopodobieństwo $1/2$.
+Średnia czasowa $n^{-1}\sum_{k=0}^{n-1} X_k$
+jest równa $Z$, a nie średniej zespołowej
+$\E X_0=0$.
+\end{przyklad}
+
+\section{Twierdzenia ergodyczne}
+
+\begin{twierdzenie}[Twierdzenie ergodyczne von Neumanna w przestrzeni Hilberta]
+\label{thm:rp2-17-mean-ergodic}
+Niech $H$ będzie przestrzenią Hilberta, a $U:H\to H$
+operatorem liniowym o $\|U\|\le1$.
+Niech $H_0=\ker(I-U)$ i $P_0$ będzie rzutem
+ortogonalnym na $H_0$. Wtedy dla każdego $f\in H$
+\[
+ \frac1n\sum_{k=0}^{n-1}U^kf\longrightarrow P_0 f
+ \qquad\text{w normie }H.
+\]
+\end{twierdzenie}
+\begin{proof}
+Mamy $\ker(I-U^*)=\ker(I-U)$.
+Jeśli $U^*f=f$, to
+$\Re\langle Uf,f\rangle=\|f\|^2$ oraz
+$\|Uf\|\le\|f\|$, skąd
+\[
+ \|Uf-f\|^2=\|Uf\|^2+\|f\|^2
+               -2\Re\langle Uf,f\rangle\le0.
+\]
+Zatem $Uf=f$. Druga inkluzja z tego samego
+rachunku dla kontrakcji $U^*$ (która ma normę
+nie większą niż $1$) daje równość.
+Z ortogonalności obrazu i jądra odwzorowania
+sprzężonego wnioskujemy
+$\overline{\operatorname{ran}(I-U)}=H_0^\perp$.
+Stąd
+\[
+ H=H_0\oplus
+       \overline{\operatorname{ran}(I-U)}.
+\]
+Niech $A_n=n^{-1}\sum_{k=0}^{n-1}U^k$.
+Na $H_0$ mamy $A_n f=f$. Dla $f=(I-U)g$
+teleskopowanie daje $A_n f=(g-U^n g)/n$,
+zatem $\|A_n f\|\le2\|g\|/n\to0$.
+Ponieważ $\|A_n\|\le1$, zbieżność do zera
+rozszerza się na domknięcie obrazu:
+dla przybliżenia $f_j=(I-U)g_j\to f$ mamy
+$\limsup_n\|A_n f\|\le\|f-f_j\|\to0$.
+Stosujemy rozkład ortogonalny dla ogólnego $f$
+i otrzymujemy tezę.
+\end{proof}
+
+\begin{wniosek}[Średnie czasowe w $L^2$]
+\label{cor:rp2-17-mean-stationary}
+Dla przekształcenia $T$ zachowującego miarę
+i $f\in L^2(\Prob)$ zachodzi
+\[
+ A_n f=\frac1n\sum_{k=0}^{n-1}f\circ T^k
+     \longrightarrow \E[f\mid\mathcal I_T]
+     \qquad\text{w }L^2.
+\]
+\end{wniosek}
+\begin{proof}
+Na $L^2$ odwzorowanie $U:f\mapsto f\circ T$
+jest izometrią. Lemat~\ref{lem:rp2-17-invariant-functions}
+utożsamia podprzestrzeń stałą względem $U$ z
+$L^2(\mathcal I_T)$.
+Warunkowa wartość oczekiwana jest rzutem ortogonalnym
+na tę domkniętą podprzestrzeń: dla każdej
+$h\in L^2(\mathcal I_T)$
+$\E[(f-\E[f\mid\mathcal I_T])\bar h]=0$,
+najpierw dla ograniczonych $h$ przez warunkowanie,
+a następnie dla ogólnych $h$ przez obcięcie
+i nierówność Cauchy'ego--Schwarza.
+Twierdzenie~\ref{thm:rp2-17-mean-ergodic}
+daje wynik.
+\end{proof}
+
+\begin{lemat}[Maksymalny lemat ergodyczny]
+\label{lem:rp2-17-max-ergodic}
+Niech $T$ zachowuje miarę i niech $f\in L^1$
+będzie rzeczywista. Dla
+$S_k f=\sum_{j=0}^{k-1}f\circ T^j$ i
+$E_N=\{\max_{1\le k\le N}S_kf>0\}$ zachodzi
+\[
+ \int_{E_N}f\,\mathrm d\Prob\ge0.
+\]
+Analogiczna nierówność zachodzi dla $E=\bigcup_N E_N$.
+W szczególności dla $g\in L^1$ i $r>0$
+\[
+ \Prob\left(\sup_{n\ge1}A_n|g|>r\right)
+ \le\frac{\|g\|_1}{r}.
+\]
+\end{lemat}
+\begin{proof}
+Połóżmy $F_0=0$ i
+$F_N=\max(0,S_1 f,\ldots,S_N f)$.
+Wszystkie $F_N$ są nieujemne i całkowalne
+jako skończone maksima, a $F_N\ge F_{N-1}$.
+Z definicji wynika identyczność
+\[
+ F_N=\max(0,f+F_{N-1}\circ T),
+\]
+bo kolejne sumy zaczynają się od $f$,
+a pozostałe wyrazy są sumami przesuniętymi o jeden.
+Na $E_N=\{F_N>0\}$ mamy
+$F_N=f+F_{N-1}\circ T$. Na dopełnieniu
+$F_N=0$. Stąd
+\[
+ f\chi_{E_N}=F_N-\chi_{E_N}(F_{N-1}\circ T)
+            \ge F_N-F_{N-1}\circ T.
+\]
+Całkując i korzystając z zachowania miary,
+otrzymujemy
+$\int_{E_N}f\,\mathrm d\Prob
+\ge\E F_N-\E F_{N-1}\ge0$.
+Zbiory $E_N$ rosną do $E$; z całkowalności $f$
+i zbieżności zmajoryzowanej wynika
+$\int_E f\,\mathrm d\Prob\ge0$.
+Dla $f=|g|-r$ zbiór $E$ jest dokładnie zdarzeniem
+$\{\sup_n A_n|g|>r\}$.
+Zatem $r\Prob(E)\le\int_E|g|\,\mathrm d\Prob\le\|g\|_1$.
+\end{proof}
+
+\begin{twierdzenie}[Indywidualne twierdzenie ergodyczne Birkhoffa]
+\label{thm:rp2-17-birkhoff}
+Niech $T$ zachowuje miarę i niech $f\in L^1(\Prob)$.
+Wtedy
+\[
+ \frac1n\sum_{k=0}^{n-1}f\circ T^k
+ \longrightarrow \E[f\mid\mathcal I_T]
+ \qquad\text{p.n. i w }L^1.
+\]
+W szczególności, gdy $T$ jest ergodyczne,
+granicą jest stała $\E f$.
+Nie wymagamy odwracalności $T$ ani niezależności
+wyrazów $f\circ T^k$.
+\end{twierdzenie}
+\begin{proof}
+Pracujemy najpierw z funkcjami rzeczywistymi.
+\emph{Krok 1: gęsta klasa funkcji.}
+Na $L^2$ stosujemy rozkład z dowodu twierdzenia
+\ref{thm:rp2-17-mean-ergodic}.
+Podprzestrzeń złożona z sum
+$g=h+(I-U)v$, gdzie $h\in L^2$ jest niezmiennicza
+i $v\in L^2$, jest gęsta w $L^2$.
+Jest również gęsta w $L^1$: na przestrzeni
+probabilistycznej $\|f\|_1\le\|f\|_2$,
+a każda funkcja z $L^1$ jest granicą swoich
+ograniczonych obcięć w $L^1$.
+Dla takiego $g$ mamy
+\[
+ A_n g=h+\frac{v-v\circ T^n}{n}
+ \quad\text{p.n.}
+\]
+Równość dla wszystkich $n$ zachodzi na jednym
+zbiorze pełnej miary (w tym $h\circ T^k=h$
+dla wszystkich całkowitych $k$).
+Drugi składnik dąży do zera w $L^1$, bo
+$\|v-v\circ T^n\|_1\le2\|v\|_1$.
+Dąży również do zera p.n. Istotnie, dla
+$\varepsilon>0$ przez zachowanie miary i
+monotoniczność ogona
+\[
+ \sum_{n\ge1}\Prob(|v\circ T^n|>\varepsilon n)
+ =\sum_{n\ge1}\Prob(|v|>\varepsilon n)
+ \le\frac1\varepsilon\int_0^\infty
+                    \Prob(|v|>t)\,\mathrm d\lambda_1(t)
+ =\frac{\E|v|}{\varepsilon}.
+\]
+Pierwszy lemat Borela--Cantellego i przeliczalność
+progów $\varepsilon=1/m$ dają
+$v\circ T^n/n\to0$ p.n.
+
+\emph{Krok 2: rozszerzenie zbieżności p.n. na $L^1$.}
+Dla dowolnego $f\in L^1$ maksymalny lemat
+\ref{lem:rp2-17-max-ergodic} zastosowany do $f$
+pokazuje, że $\sup_n A_n|f|<\infty$ p.n.:
+prawdopodobieństwo przekroczenia $r$ dąży do zera
+przy $r\to\infty$. W szczególności granice dolna
+i górna $A_n f$ są skończone p.n.
+Wybierzmy $g_j$ z gęstej klasy,
+$\|f-g_j\|_1\to0$. Na wspólnym zbiorze pełnej miary
+$A_n g_j$ ma granicę dla każdego $j$.
+Różnica granic górnej i dolnej $A_n f$ spełnia
+\[
+ \limsup_n A_nf-\liminf_n A_nf
+ \le2\sup_{n\ge1}A_n|f-g_j|.
+\]
+Stąd dla każdego $r>0$
+prawdopodobieństwo, że lewa strona przekracza $2r$,
+nie przekracza $\|f-g_j\|_1/r$.
+Przechodzimy z $j\to\infty$, a następnie używamy
+przeliczalnie wielu wymiernych $r>0$.
+Granica dolna i górna są równe p.n.,
+co daje skończoną granicę $F$.
+
+\emph{Krok 3: zbieżność w $L^1$ i identyfikacja.}
+Operatory $A_n$ są kontrakcjami w $L^1$, więc
+\[
+ \|A_n f-A_m f\|_1
+ \le2\|f-g_j\|_1+\|A_n g_j-A_m g_j\|_1.
+\]
+Najpierw wybieramy $j$, potem duże $n,m$.
+Drugi składnik dąży do zera z kroku 1.
+Zupełność $L^1$ daje granicę, która jest
+równa $F$ p.n. przez jednoznaczność granicy
+według prawdopodobieństwa (ponieważ zbieżność
+p.n. też implikuje tę zbieżność).
+Ponieważ
+$A_nf\circ T-A_nf=(f\circ T^n-f)/n$,
+ten sam argument ogonowy z Borela--Cantellego
+dla całkowalnego $f$ pokazuje, że różnica
+dąży do zera p.n. Zachowanie miary przez $T$
+zapewnia także $A_n f\circ T\to F\circ T$ p.n.
+Zatem $F\circ T=F$ p.n., więc $F$ jest
+$\mathcal I_T$-mierzalna na mocy
+lematu~\ref{lem:rp2-17-invariant-functions}.
+
+Dla $A\in\mathcal I_T$ i każdego $k$ mamy
+$\chi_A=\chi_A\circ T^k$ p.n., stąd
+\[
+ \int_A f\circ T^k\,\mathrm d\Prob
+ =\E[(\chi_A f)\circ T^k]
+ =\int_A f\,\mathrm d\Prob.
+\]
+Uśredniamy po $k<n$ i przechodzimy w $L^1$
+do granicy $F$. Dostajemy
+$\int_A F\,\mathrm d\Prob=\int_A f\,\mathrm d\Prob$
+dla każdego $A\in\mathcal I_T$,
+czyli $F=\E[f\mid\mathcal I_T]$.
+Przy ergodyczności $F$ jest stała p.n.,
+a jej średnia wynosi $\E f$.
+Dla funkcji zespolonych stosujemy dowód
+do części rzeczywistej i urojonej.
+\end{proof}
+
+\begin{wniosek}[Średnie czasowe procesu stacjonarnego]
+\label{cor:rp2-17-birkhoff-process}
+Niech $(X_k)_{k\in\Z}$ będzie ściśle stacjonarnym
+procesem rzeczywistym i $\E|X_0|<\infty$.
+Na kanonicznej przestrzeni jego trajektorii
+zachodzi
+\[
+ n^{-1}\sum_{k=0}^{n-1} X_k
+ \longrightarrow \E[X_0\mid\mathcal I_T]
+ \quad\text{p.n. i w }L^1.
+\]
+Jeśli proces jest ergodyczny, to granicą jest
+$\E X_0$ także na dowolnej przestrzeni realizującej
+to samo prawo procesu.
+\end{wniosek}
+\begin{proof}
+Z twierdzenia~\ref{thm:rp2-17-canonical-shift}
+stosujemy twierdzenie Birkhoffa do współrzędnej zerowej.
+W przypadku ergodycznym zdarzenie zbieżności
+średnich do stałej jest borelowskim zdarzeniem
+w przestrzeni trajektorii, więc ma prawdopodobieństwo
+jeden także na każdej realizacji tego samego prawa.
+Zbieżność w $L^1$ zależy również wyłącznie
+od praw średnich i wartości stałej.
+W ogólnym przypadku granicę na innej realizacji
+otrzymuje się przez składanie granicy kanonicznej
+z odwzorowaniem trajektorii; nie utożsamiamy bez
+dodatkowej informacji jej niezmienniczego
+$\sigma$-ciała z całym $\mathcal F$ realizacji.
+\end{proof}
+
+\begin{twierdzenie}[Średnie ciągłoczasowe dla mierzalnego układu dynamicznego]
+\label{thm:rp2-17-continuous-birkhoff}
+Niech $(T_t)_{t\ge0}$ będzie rodziną
+przekształceń zachowujących miarę z
+$T_0=\mathrm{id}$ i $T_{s+t}=T_s\circ T_t$,
+taką że $(t,\omega)\mapsto T_t\omega$ jest
+mierzalne względem
+$\mathcal B([0,\infty))\otimes\mathcal F$.
+Niech $\mathcal I=\{A\in\mathcal F:
+ \Prob(T_t^{-1}A\triangle A)=0\ \text{dla każdego }t\ge0\}$.
+Wtedy dla $f\in L^1(\Prob)$
+\[
+ \frac1R\int_0^R f(T_t\omega)\,\mathrm d\lambda_1(t)
+ \longrightarrow\E[f\mid\mathcal I](\omega)
+ \quad\text{p.n. i w }L^1\quad(R\to\infty).
+\]
+\end{twierdzenie}
+\begin{proof}
+Mierzalność wspólna i twierdzenie Tonellego dają
+dla każdego $R<\infty$
+\[
+ \E\int_0^R|f(T_t\omega)|\,\mathrm d\lambda_1(t)
+ =R\E|f|<\infty.
+\]
+Zatem poza jednym zbiorem
+zerowym całki istnieją dla wszystkich skończonych
+$R$ (wystarczy całkowite $R$).
+Ustalmy
+$g(\omega)=\int_0^1f(T_t\omega)\,\mathrm d\lambda_1(t)$
+i
+$h(\omega)=\int_0^1|f(T_t\omega)|\,\mathrm d\lambda_1(t)$,
+obie funkcje całkowalne. Dla całkowitego $n$
+mamy p.n.
+\[
+ n^{-1}\int_0^n f(T_t\omega)\,\mathrm d\lambda_1(t)
+ =n^{-1}\sum_{k=0}^{n-1} g(T_1^k\omega).
+\]
+Twierdzenie Birkhoffa dla $T_1$ daje granicę
+$F$ p.n. i w $L^1$.
+Gdy $n\le R<n+1$, różnica między średnią
+do $R$ i średnią do $n$ jest ograniczona przez
+\[
+ \frac{h(T_1^n\omega)}n+
+ \frac1{n^2}\int_0^n|f(T_t\omega)|\,\mathrm d\lambda_1(t).
+\]
+Drugi składnik dąży do zera p.n.,
+gdyż twierdzenie Birkhoffa zastosowane do $h$
+daje skończoną granicę jego średnich.
+Pierwszy dąży do zera p.n. przez argument
+ogonowy z Borela--Cantellego jak w kroku 1
+dowodu twierdzenia Birkhoffa. W $L^1$
+oba składniki są ograniczone przez $\E|f|/n$.
+Otrzymujemy więc tę samą granicę $F$
+dla wszystkich rzeczywistych $R\to\infty$.
+
+Dla ustalonego $s\ge0$ porównujemy średnie dla
+$\omega$ i $T_s\omega$. Różnica całek
+po zmianie zmiennej $u=t+s$ jest sumą
+różnic całek po dwóch końcowych odcinkach
+długości $s$; dla $R\ge s$
+jej norma $L^1$, po podzieleniu przez $R$,
+jest nie większa od $2s\|f\|_1/R$.
+Dzięki zbieżności obu średnich w $L^1$
+mamy $F\circ T_s=F$ p.n. dla każdego ustalonego $s$,
+co wystarcza do $\mathcal I$-mierzalności $F$:
+dla każdego wymiernego progu jego zdarzenie
+jest niezmiennicze mod zero względem każdego $s$.
+Nie przecinamy nieprzeliczalnie wielu zbiorów
+pełnej miary. Wreszcie dla $A\in\mathcal I$
+i dowolnego $t$ zachodzi
+$\E[\chi_A f\circ T_t]=\E[\chi_A f]$.
+Twierdzenie Fubiniego daje tę samą równość
+dla średnich ciągłoczasowych; przejście w $L^1$
+identyfikuje $F=\E[f\mid\mathcal I]$.
+\end{proof}
+
+\section{Ergodyczność oraz mieszanie}
+
+\begin{twierdzenie}[Kryterium ergodyczności przez korelacje zdarzeń]
+\label{thm:rp2-17-ergodic-correlation}
+Dla przekształcenia zachowującego miarę równoważne są:
+\begin{enumerate}
+\item $T$ jest ergodyczne;
+\item dla każdego $f\in L^1$ mamy $A_n f\to\E f$
+p.n. i w $L^1$;
+\item dla wszystkich $A,B\in\mathcal F$ zachodzi
+\[
+ \frac1n\sum_{k=0}^{n-1}\Prob(A\cap T^{-k}B)
+ \longrightarrow\Prob(A)\Prob(B).
+\]
+\end{enumerate}
+\end{twierdzenie}
+\begin{proof}
+Implikacja pierwszego warunku w drugi wynika
+z twierdzenia Birkhoffa.
+Drugi zastosowany do $f=\chi_B$, po pomnożeniu
+przez $\chi_A$ i wzięciu średniej, daje trzeci.
+Jeśli trzeci warunek zachodzi i $A\in\mathcal I_T$,
+bierzemy $B=A$. Z zachowania miary i indukcji
+$\Prob(T^{-k}A\triangle A)=0$ dla każdego $k$.
+Każdy składnik sumy jest więc równy $\Prob(A)$.
+Granica trzeciego warunku daje
+$\Prob(A)=\Prob(A)^2$, co oznacza ergodyczność.
+\end{proof}
+
+\begin{definicja}[Mieszanie a słabe mieszanie]
+Przekształcenie zachowujące miarę $T$ jest
+\emph{mieszające}, jeśli dla wszystkich $A,B\in\mathcal F$
+\[
+ \Prob(A\cap T^{-k}B)\longrightarrow\Prob(A)\Prob(B)
+ \qquad(k\to\infty).
+\]
+Nazywamy je \emph{słabo mieszającym}, jeśli
+dla wszystkich takich zdarzeń
+\[
+ \frac1n\sum_{k=0}^{n-1}
+ |\Prob(A\cap T^{-k}B)-\Prob(A)\Prob(B)|\longrightarrow0.
+\]
+O procesie stacjonarnym mówimy w ten sposób poprzez
+jego kanoniczne przesunięcie.
+Mieszanie implikuje słabe mieszanie przez twierdzenie
+o średnich arytmetycznych ciągu zbieżnego,
+a słabe mieszanie implikuje ergodyczność
+przez twierdzenie~\ref{thm:rp2-17-ergodic-correlation}.
+Implikacji odwrotnych na ogół nie ma.
+\end{definicja}
+
+\begin{lemat}[Sprawdzanie mieszania na generatorach]
+\label{lem:rp2-17-mixing-generators}
+Niech $\mathcal A$ będzie algebrą zbiorów
+generującą $\mathcal F$ (lub generującą ją
+z dokładnością do zbiorów zerowych).
+Jeśli warunek mieszania lub słabego mieszania
+zachodzi dla każdej pary $A,B\in\mathcal A$,
+to zachodzi dla wszystkich $A,B\in\mathcal F$.
+\end{lemat}
+\begin{proof}
+Najpierw każdemu $A\in\mathcal F$ i $\varepsilon>0$
+można przypisać $A'\in\mathcal A$ z
+$\Prob(A\triangle A')<\varepsilon$.
+Klasa zbiorów o takiej własności zawiera algebrę
+i jest domknięta na dopełnienia. Dla przeliczalnej
+sumy zbiorów najpierw bierzemy skończoną sumę,
+której różnica od całej sumy ma dowolnie małą
+miarę przez ciągłość miary z dołu. Następnie
+przybliżamy każdy z jej skończenie wielu składników
+z błędem, którego suma jest mała.
+Klasa jest więc $\sigma$-ciałem. Modyfikacje
+na zbiorach zerowych nie przeszkadzają.
+
+Wybieramy $A',B'$ z błędem $<\varepsilon$.
+Z zachowania miary
+\[
+\begin{aligned}
+ |\Prob(A\cap T^{-k}B)-\Prob(A'\cap T^{-k}B')|
+ &\le\Prob(A\triangle A')
+       +\Prob(T^{-k}(B\triangle B'))\le2\varepsilon,\\
+ |\Prob(A)\Prob(B)-\Prob(A')\Prob(B')|
+ &\le2\varepsilon .
+\end{aligned}
+\]
+To oszacowanie jest jednostajne względem $k$.
+Dla mieszania przechodzimy z $k\to\infty$,
+dla słabego mieszania uśredniamy moduły
+i przechodzimy z $n\to\infty$.
+W obu przypadkach pozostaje ograniczenie
+$4\varepsilon$, a dowolność $\varepsilon$ kończy dowód.
+\end{proof}
+
+\begin{przyklad}[Proces niezależny i proces okresowy]
+Dla dwustronnej sekwencji niezależnych, jednakowo
+rozłożonych zmiennych przesunięcie jest mieszające.
+Istotnie zdarzenia zależne od skończonej liczby
+współrzędnych po dostatecznie dużym przesunięciu
+zależą od rozłącznych zbiorów indeksów.
+Niezależność daje dokładną identyczność
+$\Prob(A\cap T^{-k}B)=\Prob(A)\Prob(B)$ dla
+wszystkich dostatecznie dużych $k$.
+Zdarzenia cylindryczne tworzą algebrę generującą,
+więc lemat~\ref{lem:rp2-17-mixing-generators} daje mieszanie,
+a stąd ergodyczność.
+
+Dla kontrprzykładu niech $\Omega=\{0,1\}$ z miarą
+jednostajną, $T$ zamienia oba punkty i
+$X_k(\omega)=(-1)^{\omega+k}$. Proces jest
+ściśle stacjonarny. Jedynymi zbiorami niezmienniczymi
+są zbiór pusty i cała przestrzeń, więc $T$
+jest ergodyczne. Dla $A=B=\{0\}$ mamy
+$\Prob(A\cap T^{-k}B)=1/2$ przy parzystym $k$
+i $0$ przy nieparzystym $k$. Różnica od produktu
+$1/4$ ma moduł zawsze równy $1/4$. Nie zachodzi
+więc nawet słabe mieszanie, choć średnie czasowe
+spełniają twierdzenie ergodyczne.
+\end{przyklad}
+
+\begin{definicja}[Współczynnik silnego mieszania dwóch grup obserwacji]
+Dla $\sigma$-ciał $\mathcal A,\mathcal B\subset\mathcal F$
+definiujemy
+\[
+ \alpha(\mathcal A,\mathcal B)=
+    \sup_{A\in\mathcal A,B\in\mathcal B}
+         |\Prob(A\cap B)-\Prob(A)\Prob(B)|.
+\]
+Dla dwustronnego procesu ściśle stacjonarnego piszemy
+$\mathcal F_{-\infty}^j=\sigma(X_i:i\le j)$,
+$\mathcal F_j^\infty=\sigma(X_i:i\ge j)$ i
+\[
+ \alpha_X(k)=\alpha(\mathcal F_{-\infty}^0,
+                             \mathcal F_k^\infty),\qquad k\ge1.
+\]
+Ze stacjonarności ten sam współczynnik otrzymujemy,
+zastępując $0,k$ przez $j,j+k$.
+Ciąg $\alpha_X(k)$ jest nierosnący.
+Warunek $\alpha_X(k)\to0$ nazywamy silnym
+mieszaniem w sensie $\alpha$.
+Nie należy utożsamiać go z mieszaniem
+kanonicznego przesunięcia: tutaj bierzemy supremum
+po zdarzeniach, które mogą zależeć od $k$.
+\end{definicja}
+
+\begin{twierdzenie}[Silne mieszanie i kowariancje]
+\label{thm:rp2-17-alpha-cov}
+Jeśli $\alpha_X(k)\to0$, to kanoniczne przesunięcie
+procesu jest mieszające, a więc ergodyczne.
+Ponadto dla rzeczywistych ograniczonych zmiennych
+$Y,Z$ mierzalnych odpowiednio względem
+$\mathcal A,\mathcal B$ mamy
+\[
+ |\operatorname{Cov}(Y,Z)|
+ \le4\|Y\|_\infty\|Z\|_\infty\alpha(\mathcal A,\mathcal B).
+\]
+\end{twierdzenie}
+\begin{proof}
+Dla dwóch zdarzeń cylindrycznych $A,B$
+zależnych od skończenie wielu indeksów
+niech $a$ będzie największym indeksem $A$,
+a $b$ najmniejszym indeksem $B$.
+Zdarzenie $T^{-k}B$ zależy od indeksów
+nie mniejszych od $b+k$. Dla $k$ tak dużego,
+że $b+k>a$, mamy z definicji i stacjonarności
+\[
+ |\Prob(A\cap T^{-k}B)-\Prob(A)\Prob(B)|
+ \le\alpha_X(b+k-a)\longrightarrow0.
+\]
+Z lematu~\ref{lem:rp2-17-mixing-generators}
+wynika mieszanie dla wszystkich zdarzeń.
+
+Dla drugiej tezy niech najpierw
+$0\le Y\le M$ i $0\le Z\le N$, gdzie $M,N$
+są skończone. Z identyczności
+$Y=\int_0^M\chi_{\{Y>u\}}\,\mathrm d\lambda_1(u)$
+(i analogicznej dla $Z$), przez Tonellego i Fubiniego
+mamy
+\[
+\begin{aligned}
+ \operatorname{Cov}(Y,Z)
+ &=\int_0^M\int_0^N
+ \bigl(\Prob(Y>u,Z>v)\bigr.\\
+ &\qquad\bigl.-\Prob(Y>u)\Prob(Z>v)\bigr)
+   \,\mathrm d\lambda_1(v)\,\mathrm d\lambda_1(u).
+\end{aligned}
+\]
+Wartość bezwzględna nie przekracza
+$MN\alpha(\mathcal A,\mathcal B)$, bo każde
+zdarzenie progowe należy do odpowiedniego $\sigma$-ciała.
+Dla ogólnych $Y,Z$ rozkładamy każdą zmienną
+na część dodatnią i ujemną; kowariancja jest sumą
+czterech kowariancji z odpowiednimi znakami,
+każda ma to samo ograniczenie dla
+$M=\|Y\|_\infty$, $N=\|Z\|_\infty$.
+Otrzymujemy deklarowany czynnik $4$.
+\end{proof}
+
+\begin{przyklad}[Zależność skończonego zasięgu]
+Niech $(Z_k)_{k\in\Z}$ będzie niezależną sekwencją
+o jednakowym rozkładzie, a
+$X_k=\sum_{j=0}^m a_j Z_{k-j}$ dla stałych
+$a_j\in\R$. Sekwencja jest ściśle stacjonarna.
+Przeszłość $X_i$ dla $i\le0$ zależy wyłącznie
+od $Z_j$ dla $j\le0$, a przyszłość $X_i$ dla $i\ge k$
+od $Z_j$ dla $j\ge k-m$.
+Dla $k>m$ te dwie rodziny są niezależne, więc
+$\alpha_X(k)=0$. Proces jest ergodyczny i mieszający,
+nawet jeśli sąsiednie wartości $X_k$ nie są niezależne.
+Na przykład dla $m=1,a_0=a_1=1$ oraz wycentrowanych
+$Z_k$ o wariancji $1$ mamy
+$\operatorname{Cov}(X_0,X_1)=1$.
+\end{przyklad}
+
+\section{Stacjonarność w drugim rzędzie i reprezentacja spektralna}
+
+\begin{definicja}[Funkcja kowariancji stacjonarnej sekwencji]
+Niech $(X_k)_{k\in\Z}$ będzie sekwencją zespolonych
+zmiennych losowych z $\E|X_k|^2<\infty$,
+o stałej średniej $m=\E X_k$, i niech
+$\E[(X_{j+k}-m)\overline{(X_j-m)}]$
+nie zależy od $j\in\Z$. Piszemy
+$Y_k=X_k-m$ oraz
+$\gamma(k)=\E[Y_k\overline{Y_0}]$.
+Taką sekwencję nazywamy stacjonarną w drugim rzędzie.
+Z definicji
+$\E[Y_i\overline{Y_j}]=\gamma(i-j)$.
+W szczególności $\gamma(0)\ge0$,
+$\gamma(-k)=\overline{\gamma(k)}$ i
+$|\gamma(k)|\le\gamma(0)$ przez Cauchy'ego--Schwarza.
+\end{definicja}
+
+\begin{twierdzenie}[Reprezentacja Herglotza funkcji kowariancji]
+\label{thm:rp2-17-herglotz}
+Niech $\gamma:\Z\to\mathbb C$. Następujące warunki są równoważne:
+\begin{enumerate}
+\item $\gamma$ jest dodatnio określona, tzn.
+dla każdego skończonego układu $k_i\in\Z$ i $a_i\in\mathbb C$
+zachodzi
+$\sum_{i,j}a_i\overline{a_j}\gamma(k_i-k_j)\ge0$;
+\item istnieje skończona nieujemna miara borelowska
+$\mu$ na okręgu jednostkowym
+$\mathbb T=\{z\in\mathbb C:|z|=1\}$ taka, że
+\[
+ \gamma(k)=\int_{\mathbb T}z^k\,\mathrm d\mu(z)
+ \qquad(k\in\Z).
+\]
+\end{enumerate}
+Miara jest jednoznaczna i $\mu(\mathbb T)=\gamma(0)$.
+Dla stacjonarnej w drugim rzędzie sekwencji jest
+to jej miara spektralna kowariancji ze średnią odjętą.
+\end{twierdzenie}
+\begin{proof}
+Jeśli istnieje miara, wyrażenie z pierwszego warunku
+jest całką $\int_{\mathbb T}|\sum_i a_i z^{k_i}|^2
+\,\mathrm d\mu(z)$, a więc jest nieujemne.
+
+Odwrotnie, dodatnia określoność dla wektora
+dwóch współczynników implikuje, że macierz
+$\bigl(\gamma(k_i-k_j)\bigr)_{i,j}$
+jest hermitowska i dodatnio półokreślona:
+rzeczywistość formy kwadratowej dla $e_i+e_j$
+i $e_i+ie_j$ daje sprzężenie symetrycznych
+elementów, a nieujemność formy jest hipotezą.
+W szczególności $\gamma(0)\ge0$.
+Dla $N\ge1$ połóżmy
+\[
+ p_N(\theta)=\frac1{2\pi N}
+       \sum_{j,l=0}^{N-1}\gamma(j-l)e^{-i(j-l)\theta},
+       \qquad -\pi\le\theta<\pi.
+\]
+Jest to funkcja rzeczywista nieujemna:
+w formie dodatnio określonej bierzemy
+$k_j=j$, $a_j=e^{-ij\theta}$.
+Na okręgu definiujemy nieujemną miarę $\mu_N$
+jako obraz miary $p_N(\theta)\,\mathrm d\lambda_1(\theta)$
+przez $\theta\mapsto e^{i\theta}$.
+Z ortogonalności funkcji wykładniczych na
+$[-\pi,\pi]$ jej masa wynosi $\gamma(0)$.
+Jeżeli masa jest zerowa, to $\mu_N=0$ i
+dodatnia określoność daje $\gamma(k)=0$
+dla wszystkich $k$ z wyznacznika podmacierzy
+$2\times2$; przyjmujemy $\mu=0$.
+W przeciwnym razie normalizujemy miary
+przez $\gamma(0)$; wszystkie są ciasne
+na zwartym okręgu. Przez \atlasref{ME-22::thm:prokhorov-22}{twierdzenie Prochorowa}
+wybieramy słabo zbieżny podciąg i mnożąc
+granicę przez $\gamma(0)$ otrzymujemy miarę
+skończoną $\mu$.
+Dla ustalonego $k\in\Z$ ortogonalność
+wykładników daje
+\[
+ \int_{\mathbb T}z^k\,\mathrm d\mu_N(z)=
+ \begin{cases}
+ (1-|k|/N)\gamma(k),& |k|<N,\\
+ 0,&|k|\ge N.
+ \end{cases}
+\]
+Równość wynika z tego, że liczba par $(j,l)$
+z $0\le j,l<N$ oraz $j-l=k$ wynosi $N-|k|$.
+Ponieważ $z\mapsto z^k$ jest ograniczona i ciągła
+na okręgu, przejście do granicy daje żądane
+współczynniki Fouriera.
+
+Jednoznaczność: miary o tych samych współczynnikach
+są zgodne na wszystkich wielomianach trygonometrycznych.
+Są one jednostajnie gęste w $C(\mathbb T)$ na mocy
+\atlasref{HA-03::thm:dt-series-fejer}{twierdzenia Fejéra}
+z analizy harmonicznej. Zgodność całek
+rozszerza się więc na wszystkie funkcje ciągłe,
+a te wyznaczają miary skończone borelowskie
+na zwartej przestrzeni metrycznej.
+Jest to dyskretna wersja dodatnio określonej
+reprezentacji z
+\atlasref{HA-25::thm:dt-haar-bochner}{twierdzenia Bochnera};
+tu otrzymaliśmy ją bezpośrednio przez nieujemne
+wielomiany typu Fejéra.
+Dla kowariancji stacjonarnej sekwencji
+dodatnia określoność wynika z
+$\E|\sum_i a_iY_{k_i}|^2\ge0$,
+więc rezultat stosuje się do niej.
+\end{proof}
+
+\begin{twierdzenie}[Spektralna izometria sekwencji stacjonarnej]
+\label{thm:rp2-17-spectral-isometry}
+Niech $Y_k$ będzie stacjonarną w drugim rzędzie
+sekwencją ze średnią zero, o mierze spektralnej
+$\mu$. Niech
+$H=\overline{\operatorname{span}_{\mathbb C}\{Y_k:k\in\Z\}}^{L^2}$
+z iloczynem skalarnym
+$\langle Y,Z\rangle=\E[Y\overline Z]$
+(liniowym w pierwszym argumencie).
+Istnieje jednoznaczna izometria unitarna
+$V:H\to L^2(\mathbb T,\mu)$ taka, że
+$VY_k(z)=z^k$ dla każdego $k$.
+Odwzorowanie $Y_k\mapsto Y_{k+1}$ przedłuża się
+na operator unitarny $U:H\to H$ i odpowiada
+mnożeniu przez $z$:
+$VUV^{-1}h(z)=zh(z)$ dla $h\in L^2(\mu)$.
+\end{twierdzenie}
+\begin{proof}
+Dla każdej skończonej kombinacji mamy
+\[
+\begin{aligned}
+ \left\|\sum_j a_jY_{k_j}\right\|_2^2
+ &=\sum_{i,j}a_i\overline{a_j}\gamma(k_i-k_j)\\
+ &=\int_{\mathbb T}\left|\sum_j a_j z^{k_j}\right|^2
+                           \,\mathrm d\mu(z).
+\end{aligned}
+\]
+Jeżeli dwie kombinacje przedstawiają tę samą
+zmienną z $L^2$, różnica po prawej ma normę zero.
+Definicja odwzorowania na rozpiętości jest więc
+jednoznaczna także przy relacjach liniowych
+między zmiennymi. Jest liniową izometrią,
+która przedłuża się przez zupełność na jej domknięcie.
+Obraz jest domknięty i zawiera wszystkie wielomiany
+trygonometryczne. Funkcje ciągłe są gęste
+w $L^2(\mu)$: z \atlasref{ME-20::thm:finite-metric-regular-20}{regularności skończonej miary borelowskiej na zwartym okręgu}
+każdy wskaźnik mierzalnego $A$ przybliżamy
+ciągłymi funkcjami $0\le f\le1$ równymi $1$
+na zwartym $K\subset A$ i $0$ poza otwartym
+$G\supset A$, z $\mu(G\setminus K)$ dowolnie małą.
+Taką funkcję konstruujemy za pomocą
+odległości do $K$ i $G^c$ (przypadek pustego
+zbioru rozstrzygamy funkcją stałą).
+Funkcje proste są gęste w $L^2$, co daje tezę.
+Z twierdzenia Fejéra wielomiany trygonometryczne
+są jednostajnie gęste w funkcjach ciągłych,
+a skończona masa $\mu$ przenosi to na normę $L^2$.
+Zatem obraz izometrii jest całym $L^2(\mu)$.
+Mnożenie przez $z$ jest unitarne, bo $|z|=1$
+i odwrotnością jest mnożenie przez $\bar z$.
+Transport przez $V$ daje żądany operator $U$,
+który na generatorach działa zgodnie
+z przesunięciem $Y_k\mapsto Y_{k+1}$.
+Jednoznaczność wynika z gęstości rozpiętości.
+\end{proof}
+
+\begin{uwaga}[Związek z rozkładem Wolda]
+Na całej dwustronnej przestrzeni liniowej
+$H$ przesunięcie jest unitarne. Na podprzestrzeni
+generowanej przez przeszłość lub przyszłość
+może być izometrią niebędącą na.
+Wówczas rozkład na część unitarną i przesunięcie
+jednostronne opisuje
+\atlasref{OP-17::thm:op17-wold}{twierdzenie Wolda}.
+Nie powtarzamy jego dowodu operatorowego;
+reprezentacja spektralna powyżej dotyczy
+pełnej przestrzeni dwustronnej.
+\end{uwaga}
+
+\begin{wniosek}[Atom spektralny zera i średnia czasowa]
+\label{cor:rp2-17-spectral-average}
+Dla scentrowanej, stacjonarnej w drugim rzędzie
+sekwencji $Y$ z miarą spektralną $\mu$ mamy
+\[
+ \lim_{n\to\infty}\E\left|\frac1n
+       \sum_{k=0}^{n-1}Y_k\right|^2=\mu(\{1\}).
+\]
+W szczególności średnie dążą w $L^2$ do zera
+wtedy i tylko wtedy, gdy $\mu(\{1\})=0$.
+Jeśli proces jest również ściśle stacjonarny,
+to na przestrzeni kanonicznej
+$\mu(\{1\})=\|\E[Y_0\mid\mathcal I_T]\|_2^2$.
+\end{wniosek}
+\begin{proof}
+Ze spektralnej izometrii
+\[
+ \E\left|n^{-1}\sum_{k=0}^{n-1}Y_k\right|^2
+ =\int_{\mathbb T}\left|\frac1n
+                   \sum_{k=0}^{n-1}z^k\right|^2\,\mathrm d\mu(z).
+\]
+Funkcja podcałkowa jest ograniczona przez $1$,
+ma wartość $1$ przy $z=1$, a dla $z\ne1$
+dąży do zera, ponieważ
+$\sum_{k=0}^{n-1}z^k=(1-z^n)/(1-z)$.
+Zbieżność zmajoryzowana daje pierwszą tezę.
+Przy ścisłej stacjonarności średnie w kanonicznym
+układzie zachowującym miarę są średnimi ergodycznymi
+współrzędnej $Y_0$, więc wniosek
+\ref{cor:rp2-17-mean-stationary} identyfikuje
+ich granicę w $L^2$. Granica kwadratów norm
+jest kwadratem normy tej granicy.
+\end{proof}
+
+\begin{przyklad}[Biały szum i zależny składnik deterministyczny]
+Jeśli $Y_k$ są wycentrowane, parami nieskorelowane,
+o wspólnej wariancji $v$, to
+$\gamma(k)=v\chi_{\{0\}}(k)$, a z jednoznaczności
+Herglotza miara spektralna jest obrazem
+$v(2\pi)^{-1}\mathrm d\lambda_1(\theta)$ na $[-\pi,\pi)$
+przez $\theta\mapsto e^{i\theta}$.
+Nie ma atomów. Jeśli natomiast
+$Y_k=A$ dla scentrowanej całkowalnej kwadratowo
+zmiennej $A$ o wariancji $v$, wtedy $\gamma(k)=v$
+dla wszystkich $k$ i $\mu=v\delta_1$.
+Średnia czasowa jest wówczas równa $A$, a
+poprzedni wniosek daje kwadrat jej normy $v$.
+Możliwe jest również widmo złożone z obu tych
+rodzajów: dodając niezależny biały szum do $A$
+sumujemy ich miary spektralne, ponieważ
+kowariancje mieszane są zerowe.
+\end{przyklad}
+
+\begin{wniosek}[Sumowalna kowariancja i tempo średnich]
+Jeżeli $\sum_{k\in\Z}|\gamma(k)|<\infty$, to
+\[
+ \E\left|n^{-1}\sum_{k=0}^{n-1}Y_k\right|^2
+ \le \frac1n\sum_{k\in\Z}|\gamma(k)|.
+\]
+Miara spektralna jest wtedy absolutnie ciągła
+względem znormalizowanej miary kąta na okręgu.
+Jej gęstość w parametrze kąta względem
+$\lambda_1$ na $[-\pi,\pi)$ ma postać
+\[
+ p(\theta)=\frac1{2\pi}\sum_{k\in\Z}
+                       \gamma(k)e^{-ik\theta}.
+\]
+W szczególności $p$ jest ciągła i nieujemna.
+\end{wniosek}
+\begin{proof}
+Rozwijając kwadrat średniej, liczymy pary indeksów
+o tej samej różnicy i otrzymujemy
+$n^{-2}\sum_{|k|<n}(n-|k|)\gamma(k)$,
+co jest nieujemne jako drugi moment
+i nie przekracza podanego ograniczenia.
+
+Z bezwzględnej sumowalności szereg dla $p$
+jest jednostajnie zbieżny przez kryterium
+Weierstrassa; jego całki współczynników
+można obliczać wyraz po wyrazie.
+Aby sprawdzić nieujemność $p$, wracamy do
+nieujemnych $p_N$ z dowodu twierdzenia Herglotza.
+Różnica jest ograniczona w normie supremum przez
+\[
+ \frac1{2\pi}\left(
+ \sum_{|k|<N}\frac{|k|}{N}|\gamma(k)|
+ +\sum_{|k|\ge N}|\gamma(k)|\right)\longrightarrow0.
+\]
+Zbieżność pierwszej sumy wynika przez ustalenie
+skończonego obcięcia indeksów, a następnie
+kontrolę ogona bezwzględnie zbieżnego szeregu.
+Zatem $p\ge0$. Przez całkowanie wyraz po wyrazie
+współczynniki obrazu $p(\theta)\,\mathrm d\lambda_1(\theta)$
+na okrąg wynoszą $\gamma(k)$. Jednoznaczność
+twierdzenia Herglotza daje żądaną miarę.
+\end{proof}
+
+\section{Czas ciągły i twierdzenie Bochnera}
+
+\begin{twierdzenie}[Widmo procesu stacjonarnego w drugim rzędzie na prostej]
+\label{thm:rp2-17-continuous-spectrum}
+Niech $(Y_t)_{t\in\R}$ będzie zespolonym
+scentrowanym procesem stacjonarnym w drugim rzędzie
+z $\E|Y_0|^2<\infty$ i ciągłym w średnim kwadracie.
+Niech $\gamma(t)=\E[Y_t\overline{Y_0}]$.
+Istnieje dokładnie jedna skończona nieujemna miara
+borelowska $\nu$ na $\R$ taka, że
+\[
+ \gamma(t)=\int_\R e^{it\xi}\,\mathrm d\nu(\xi),
+ \qquad \nu(\R)=\gamma(0).
+\]
+Jeśli proces jest również wspólnie mierzalny
+w $(t,\omega)$, to
+\[
+ \lim_{R\to\infty}\E\left|
+   \frac1R\int_0^R Y_t\,\mathrm d\lambda_1(t)\right|^2
+ =\nu(\{0\}).
+\]
+\end{twierdzenie}
+\begin{proof}
+Dodatnia określoność $\gamma(t_i-t_j)$ wynika
+z nieujemności $\E|\sum_i a_iY_{t_i}|^2$.
+Ciągłość kowariancji wynika z ciągłości w średnim
+kwadracie i oszacowania
+$|\gamma(t)-\gamma(s)|\le
+(\E|Y_t-Y_s|^2)^{1/2}\gamma(0)^{1/2}$.
+Stosujemy dokładnie
+\atlasref{HA-25::thm:dt-haar-bochner}{twierdzenie Bochnera}
+dla grupy addytywnej $\R$, której charaktery
+można zapisać jako $t\mapsto e^{it\xi}$
+dla $\xi\in\R$ (ewentualny czynnik $2\pi$
+wchłaniamy w parametr $\xi$).
+Otrzymujemy istnienie, jednoznaczność i masę
+miary. Nie powtarzamy ogólnego dowodu
+twierdzenia Bochnera.
+
+Wspólna mierzalność i Tonelli dają
+$\E\int_0^R|Y_t|\,\mathrm d\lambda_1(t)
+\le R\gamma(0)^{1/2}$, więc całka trajektoryjna
+istnieje p.n. dla każdego skończonego $R$
+jednocześnie po przecięciu dla całkowitych $R$.
+Z Fubiniego (majoranta
+$\E|Y_s\overline{Y_t}|\le\gamma(0)$) i wzoru
+spektralnego otrzymujemy
+\[
+\begin{aligned}
+ \E\left|R^{-1}\int_0^R Y_t\,\mathrm d\lambda_1(t)\right|^2
+ &=R^{-2}\int_0^R\int_0^R
+            \gamma(t-s)\,\mathrm d\lambda_1(s)\,\mathrm d\lambda_1(t)\\
+ &=\int_\R\left|R^{-1}\int_0^R e^{it\xi}
+                         \,\mathrm dt\right|^2\,\mathrm d\nu(\xi).
+\end{aligned}
+\]
+W drugiej równości Fubini stosujemy do
+ograniczonej funkcji na iloczynie skończonych miar
+$\lambda_1|_{[0,R]},\lambda_1|_{[0,R]},\nu$;
+wewnętrzna całka wykładnika jest całką Riemanna.
+Dla $\xi\ne0$ jej znormalizowana wartość
+wynosi $(e^{iR\xi}-1)/(iR\xi)\to0$, a dla $\xi=0$
+jest równa $1$. Moduł nie przekracza jedności,
+więc zbieżność zmajoryzowana daje tezę.
+\end{proof}
+
+\section{Widmo, ergodyczność i mieszanie procesów gaussowskich}
+
+\begin{lemat}[Lemat Wienera o atomach miary na okręgu]
+\label{lem:rp2-17-wiener-atoms}
+Niech $\mu$ będzie skończoną nieujemną miarą na
+$\mathbb T$ i $\gamma(k)=\int_{\mathbb T}
+z^k\,\mathrm d\mu(z)$. Wtedy
+\[
+ \lim_{n\to\infty}\frac1n\sum_{k=0}^{n-1}|\gamma(k)|^2
+ =\sum_{z\in\mathbb T}\mu(\{z\})^2.
+\]
+Suma po atomach ma co najwyżej przeliczalnie wiele
+niezerowych składników.
+\end{lemat}
+\begin{proof}
+Fubini daje
+\[
+ \frac1n\sum_{k=0}^{n-1}|\gamma(k)|^2
+ =\int_{\mathbb T}\int_{\mathbb T}
+       \frac1n\sum_{k=0}^{n-1}(z\overline w)^k
+       \,\mathrm d\mu(w)\,\mathrm d\mu(z).
+\]
+Moduł średniej geometrycznej jest nie większy
+od $1$, wartość jest $1$ dla $z=w$,
+a dla $z\ne w$ dąży do zera ze wzoru
+na sumę szeregu geometrycznego.
+Dominacja na skończonej mierze produktowej
+daje granicę $(\mu\otimes\mu)(\{(z,w):z=w\})$.
+Przekroje diagonali to zbiory jednopunktowe,
+więc z Tonellego granica wynosi
+$\int_{\mathbb T}\mu(\{z\})\,\mathrm d\mu(z)$.
+Dla każdego $m\ge1$ tylko skończenie wiele atomów
+ma masę co najmniej $1/m$, zatem atomów jest
+przeliczalnie wiele. Powyższa całka jest więc
+sumą kwadratów ich mas.
+\end{proof}
+
+\begin{twierdzenie}[Kryteria ergodyczności i mieszania sekwencji gaussowskiej]
+\label{thm:rp2-17-gaussian-ergodicity}
+Niech $(Y_k)_{k\in\Z}$ będzie rzeczywistą
+scentrowaną ściśle stacjonarną sekwencją gaussowską
+o kowariancji $\gamma$ i mierze spektralnej $\mu$.
+Wówczas:
+\begin{enumerate}
+\item sekwencja jest mieszająca w sensie
+kanonicznego przesunięcia wtedy i tylko wtedy,
+gdy $\gamma(k)\to0$ przy $k\to\infty$;
+\item ergodyczność, słabe mieszanie i brak atomów
+miary $\mu$ są równoważne.
+\end{enumerate}
+Nie twierdzimy, że zbieżność $\gamma(k)\to0$
+implikuje silne mieszanie w sensie $\alpha$.
+\end{twierdzenie}
+\begin{proof}
+Pracujemy na kanonicznej przestrzeni trajektorii.
+Jeśli $T$ jest mieszające, dla dowolnych ograniczonych
+mierzalnych funkcji rzeczywistych $f,g$ mamy
+$\E[f(g\circ T^k)]\to\E f\E g$.
+Najpierw wynika to z definicji dla wskaźników
+i liniowości dla funkcji prostych, a następnie
+przez jednostajną aproksymację ograniczonych
+funkcji za pomocą prostych.
+Stosujemy ten fakt do obcięć zmiennej $Y_0$,
+np. $f_M(x)=\max(-M,\min(Y_0(x),M))$,
+które zbiegają do $Y_0$ w $L^2$.
+Z Cauchy'ego--Schwarza i zachowania miary
+błąd zastąpienia $Y_0,Y_k$ przez $f_M,f_M\circ T^k$
+w kowariancji jest ograniczony jednostajnie po $k$
+przez
+$\|Y_0-f_M\|_2(\|Y_0\|_2+\|f_M\|_2)$.
+Graniczna wartość $\E f_M\E f_M$ dąży do
+$(\E Y_0)^2=0$. Bierzemy najpierw $k\to\infty$,
+potem $M\to\infty$, uzyskując $\gamma(k)\to0$.
+
+Dla implikacji odwrotnej rozważmy dwa zdarzenia
+cylindryczne, oparte na skończonych listach indeksów
+$I=(i_1,\ldots,i_r)$ i $J=(j_1,\ldots,j_s)$.
+Wektor
+$(Y_{i_1},\ldots,Y_{i_r},Y_{k+j_1},\ldots,Y_{k+j_s})$
+jest centrowanym wektorem normalnym. Dwie diagonalne
+macierze kowariancji są stałe, a elementy bloku
+mieszanego to $\gamma(k+j_v-i_u)$ (w procesie
+rzeczywistym $\gamma$ jest parzysta).
+Jeśli $\gamma(k)\to0$, wszystkie te elementy
+dążą do zera. Funkcje charakterystyczne wektorów
+zbiegają do funkcji charakterystycznej iloczynu praw
+dwóch niezależnych wektorów o pierwotnych kowariancjach.
+Lemat~\ref{lem:rp2-16-vector-cf} daje słabą zbieżność
+wektorów, także przy osobliwych macierzach.
+Dla ograniczonych funkcji ciągłych $f$ na $\R^r$
+i $g$ na $\R^s$ wynika stąd zbieżność
+$\E[f(Y_I)g(Y_{k+J})]\to\E f(Y_I)\E g(Y_J)$.
+
+Rozszerzamy ją na wskaźniki zbiorów borelowskich
+w obu przestrzeniach wektorów. Każde takie
+zdarzenie można przybliżyć w $L^1$
+względem ustalonego prawa marginalnego funkcją
+ciągłą o wartościach w $[0,1]$: przez regularność
+miary wybieramy zwarty podzbiór $K$ i otwarte
+nadzbiory $G$ o małej masie różnicy i stosujemy
+funkcję odległości do $K$ i $G^c$.
+Błąd korelacji po zastąpieniu wskaźników
+nie przekracza sumy obu błędów $L^1$,
+jednostajnie w $k$, bo marginesy są stałe.
+Dostajemy mieszanie dla cylindrów, a
+lemat~\ref{lem:rp2-17-mixing-generators}
+daje mieszanie przesunięcia.
+
+Dla drugiej tezy załóżmy najpierw brak atomów $\mu$.
+Lemat~\ref{lem:rp2-17-wiener-atoms} daje
+$n^{-1}\sum_{k<n}|\gamma(k)|^2\to0$.
+Dla każdej stałej całkowitej $c$ to samo zachodzi
+z $\gamma(k+c)$, bo $|\gamma(k)|\le\gamma(0)$
+i przesunięcie sumy zmienia skończenie wiele składników.
+W powyższych wektorach gaussowskich, dla każdego
+$\delta>0$ średnia liczba indeksów $k<n$,
+dla których choć jeden element mieszanego bloku
+przekracza $\delta$ w module, po podzieleniu
+przez $n$ dąży do zera (nierówność Markowa dla
+sumy kwadratów oraz skończona liczba par indeksów).
+Dla ograniczonych ciągłych $f,g$ korelacja wektorów
+jest dowolnie mała, gdy wszystkie elementy
+bloku mieszanego są dostatecznie małe:
+gdyby nie, istniałby ciąg macierzy z blokiem
+dążącym do zera i korelacjami oddalonymi od zera,
+sprzecznie z udowodnionym argumentem funkcji
+charakterystycznych. Na pozostałych indeksach
+korelacja jest ograniczona przez
+$2\|f\|_\infty\|g\|_\infty$.
+Uśrednienie po indeksach daje zatem zbieżność
+średnich modułów korelacji do zera.
+Przybliżenie wskaźników przez ograniczone
+funkcje ciągłe ze stałymi marginesami
+i lemat o generatorach znowu rozszerzają
+wniosek na wszystkie zdarzenia.
+Przesunięcie jest więc słabo mieszające, a stąd
+ergodyczne.
+
+Pozostaje dowód, że ergodyczność wyklucza atom.
+Jeśli $\mu(\{z_0\})>0$, w spektralnej przestrzeni
+$L^2(\mu)$ funkcja $h=\chi_{\{z_0\}}$
+jest niezerowa i spełnia $zh=z_0h$.
+W izometrii~\ref{thm:rp2-17-spectral-isometry}
+jej przeciwobraz $Z=V^{-1}h$ jest niezerową
+zespoloną zmienną z domkniętej rozpiętości
+$Y_k$ i $Z\circ T=z_0 Z$ w $L^2$.
+Ponieważ $|z_0|=1$, $|Z|\circ T=|Z|$ p.n.
+Zmienne rzeczywista i urojona części $Z$ są
+wspólnie scentrowane normalne: $Z$ jest granicą
+w $L^2$ zespolonych kombinacji skończonych
+gaussowskich $Y_k$, a średnie i kowariancje
+ich dwóch rzeczywistych części zbiegają
+do średnich i kowariancji granicy.
+Przechodząc w funkcjach charakterystycznych,
+otrzymujemy normalny wektor, także przy
+osobliwej macierzy. Ponieważ $\E|Z|^2>0$,
+co najmniej jedna z dwóch składowych ma
+dodatnią wariancję i nieograniczony nośnik.
+Stąd $|Z|$ nie może być niemal na pewno
+stałą skończoną. Jest to jednak funkcja
+niezmiennicza, więc z lematu
+\ref{lem:rp2-17-invariant-functions}
+przesunięcie nie jest ergodyczne.
+To kończy wszystkie implikacje.
+\end{proof}
+
+\begin{przyklad}[Widmowa różnica pomiędzy ergodycznością a mieszaniem]
+Niech $A,B$ będą niezależnymi standardowymi
+zmiennymi normalnymi, $\theta\in(0,\pi)$, i
+$X_k=A\cos(k\theta)+B\sin(k\theta)$.
+Jest to centrowana sekwencja gaussowska,
+$\gamma(k)=\cos(k\theta)$ i stacjonarność ścisła
+wynika ze stacjonarności kowariancji oraz
+jednoznaczności wielowymiarowych praw normalnych.
+Jej miara spektralna to
+$\tfrac12\delta_{e^{i\theta}}+
+ \tfrac12\delta_{e^{-i\theta}}$.
+Z kryterium gaussowskiego proces nie jest ergodyczny,
+chociaż średnia czasowa $X_k$ dąży do zera
+(również w $L^2$, bo nie ma atomu w $1$).
+Niezmienniczą zmienną niebędącą stałą jest
+$A^2+B^2$, którą można odzyskać z $X_0$ i $X_1$:
+$A=X_0$, $B=(X_1-X_0\cos\theta)/\sin\theta$.
+Przesunięcie obraca wektor $(A,B)$ ortogonalnie
+i zachowuje jego kwadrat normy. Widać, że
+zanik średniej czasowej jednej współrzędnej
+nie wystarcza do ergodyczności całego procesu.
+\end{przyklad}
+
+\begin{przyklad}[Słabe mieszanie bez mieszania]
+Niech $\varepsilon_j$ będą niezależnymi zmiennymi
+Bernoulliego o parametrze $1/2$ i
+$R=\sum_{j=1}^\infty2\varepsilon_j/3^j$.
+Miara $\mu=\Law(e^{2\pi i R})$ na $\mathbb T$
+nie ma atomów. Istotnie dwie różne sekwencje cyfr
+$0,2$ z pierwszą różnicą na pozycji $j$
+dają liczby oddalone przynajmniej o
+$2/3^j-\sum_{l>j}2/3^l=3^{-j}$.
+Każdy pojedynczy ciąg cyfr ma prawdopodobieństwo
+zero, bo prawdopodobieństwo zgodności jego
+pierwszych $N$ cyfr wynosi $2^{-N}$. Na okręgu
+jedynie końce $0,1$ kodują ten sam punkt,
+oba o prawdopodobieństwie zero. Ponadto zamiana
+wszystkich cyfr $\varepsilon_j$ na $1-\varepsilon_j$
+zachowuje prawo i zastępuje $R$ przez $1-R$,
+więc $\mu$ jest symetryczna względem sprzężenia.
+
+Jej współczynniki $\gamma(k)=\E e^{2\pi ikR}$
+są rzeczywiste i dodatnio określone.
+Można skonstruować rzeczywisty scentrowany
+proces gaussowski o kowariancjach $\gamma(i-j)$:
+każda skończona macierz jest rzeczywista i
+dodatnio półokreślona, więc wyznacza prawo wektora
+normalnego (liniowy obraz standardowego wektora
+normalnego przez pierwiastek macierzy).
+Prawa te są zgodne przy pomijaniu i permutowaniu
+współrzędnych z jednoznaczności funkcji
+charakterystycznych. Twierdzenie o rozszerzeniu
+dla przeliczalnego zbioru chwil z rozdziału
+\ref{ch:konstrukcja} daje proces na całej $\Z$.
+Jest on ściśle stacjonarny, bo skończone macierze
+kowariancji są niezmiennicze względem wspólnego
+przesunięcia indeksów.
+
+Dla całkowitego $m\ge1$
+\[
+ 3^mR=\sum_{j=1}^m2\varepsilon_j3^{m-j}
+          +\sum_{l=1}^\infty2\varepsilon_{m+l}/3^l.
+\]
+Pierwsza suma jest liczbą całkowitą, a druga ma
+to samo prawo co $R$. Stąd
+$\gamma(3^m)=\gamma(1)$.
+Niezależność cyfr i ich symetria dają
+\[
+ \gamma(1)=\lim_{N\to\infty}
+       \prod_{j=1}^N\frac{1+e^{4\pi i/3^j}}2
+    =e^{i\pi}\prod_{j=1}^\infty\cos(2\pi/3^j).
+\]
+Pierwszy czynnik cosinusowy to $-1/2$,
+pozostałe są dodatnie. Iloczyn ogona ma
+dodatnią granicę, bo
+$\sum_{j\ge2}(1-\cos(2\pi/3^j))<\infty$
+(z $1-\cos u\le u^2/2$) oraz dla dostatecznie
+małych $r\ge0$ zachodzi $\log(1-r)\ge-2r$.
+Zatem $\gamma(1)\ne0$.
+Z braku atomów miary spektralnej i z twierdzenia
+\ref{thm:rp2-17-gaussian-ergodicity}
+proces jest słabo mieszający i ergodyczny.
+Ponieważ $\gamma(3^m)$ nie dąży do zera,
+nie jest mieszający.
+\end{przyklad}
+
+Dalsza teoria stacjonarnych procesów Markowa będzie
+korzystała z tego rozróżnienia: miara niezmiennicza
+daje stacjonarne prawo, ergodyczność determinuje
+średnie czasowe, a mieszanie kontroluje zanikanie
+zależności po dużych odstępach czasu.

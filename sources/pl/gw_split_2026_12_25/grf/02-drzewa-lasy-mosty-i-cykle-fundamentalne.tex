@@ -1,0 +1,1201 @@
+\chapter{Drzewa, lasy, mosty i cykle fundamentalne}
+\label{ch:tg-drzewa}
+
+Drzewa są najprostszymi grafami spójnymi: można przemieszczać się
+między dowolnymi dwoma wierzchołkami, ale nie ma możliwości
+obchodzenia cykli. Dzięki tej sztywnej strukturze udowodnimy
+wiele twierdzeń w kilku równoważnych postaciach. Wybór drzewa rozpinającego pozwoli wyznaczyć bazę
+przestrzeni cykli. Jej interpretacja w języku homologii
+należy do tomu o topologicznej teorii grafów.
+
+\section{Drzewa i ich równoważne charakteryzacje}
+\label{sec:tg-def-drzewo}
+
+\begin{definicja}[Drzewo i las]
+\emph{Drzewem} nazywamy skończony, spójny, acykliczny
+graf prosty. \emph{Lasem} nazywamy skończony graf prosty
+acykliczny, niekoniecznie spójny. W szczególności
+każda składowa spójna lasu jest drzewem.
+Graf zerowy jest lasem, lecz nie jest drzewem,
+ponieważ zgodnie z przyjętą definicją nie jest spójny.
+\end{definicja}
+
+Dopuszczamy drzewo jednowierzchołkowe $K_1$; nie ma
+ono krawędzi. Trzeba pamiętać, że acykliczność
+nie oznacza braku zamkniętych spacerów (można
+wracać tą samą krawędzią).
+
+\begin{twierdzenie}[Jedyność drogi w drzewie]
+Niech $G$ będzie skończonym, niepustym grafem prostym.
+Wtedy $G$ jest drzewem wtedy i tylko wtedy, gdy
+dla dowolnych różnych $u,v\in V(G)$ istnieje
+dokładnie jedna droga prosta z $u$ do $v$.
+\end{twierdzenie}
+
+\begin{proof}
+Załóżmy, że $G$ jest drzewem. Jego spójność zapewnia
+istnienie spaceru między $u$ a $v$, a lemat o usuwaniu
+powtórzeń --- istnienie drogi prostej. Gdyby istniały
+dwie różne drogi proste $P$ i $Q$ z $u$ do $v$,
+wybierzmy pierwszy wierzchołek $x$, w którym
+rozchodzą się one przy przechodzeniu od $u$.
+Idąc dalej po $P$, wybierzmy pierwszy wierzchołek
+$y\ne x$ należący również do $Q$ po $x$;
+taki wierzchołek istnieje, bo $v$ należy do obu
+dróg. Fragmenty $P$ i $Q$ między $x$ i $y$
+są wewnętrznie rozłączne: żaden wewnętrzny
+wierzchołek wybranego fragmentu $P$ nie należy
+do części $Q$ po $x$, z definicji $y$. Nie może
+on też należeć do wspólnego początkowego odcinka,
+ponieważ $P$ jest drogą prostą.
+Oba fragmenty mają różne pierwsze krawędzie.
+Przechodząc jednym z $x$ do $y$, a drugim z $y$
+do $x$, otrzymujemy spacer zamknięty bez powtórzeń
+wierzchołków poza początkiem i końcem. Ma on
+co najmniej trzy krawędzie, gdyż graf jest prosty
+i fragmenty są różne. Jest to cykl, co przeczy
+acykliczności.
+
+W drugą stronę, jeżeli pomiędzy każdymi dwoma
+różnymi wierzchołkami jest dokładnie jedna droga
+prosta, graf jest spójny. Gdyby zawierał cykl,
+pomiędzy dowolnymi dwoma różnymi wierzchołkami
+tego cyklu byłyby dwie drogi proste: dwa łuki
+cyklu prowadzące w przeciwnych kierunkach.
+Otrzymalibyśmy sprzeczność. Zatem graf jest
+spójny i acykliczny, czyli jest drzewem.
+\end{proof}
+
+\begin{center}
+\begin{tikzpicture}[scale=.92]
+  \node[tgTealVertex] (a) at (-2.2,0) {$a$};
+  \node[tgTealVertex] (b) at (-.7,1.15) {$b$};
+  \node[tgTealVertex] (c) at (-.7,-1.15) {$c$};
+  \node[tgTealVertex] (d) at (.8,1.5) {$d$};
+  \node[tgTealVertex] (e) at (.8,.3) {$e$};
+  \node[tgTealVertex] (f) at (.8,-1.35) {$f$};
+  \draw[tgTree] (a)--(b)--(d) (b)--(e) (a)--(c)--(f);
+  \draw[tgAccent] (d)--(b)--(a)--(c)--(f);
+  \node[font=\small,text=tgNavy] at (2.3,.1) {droga $d\to f$};
+\end{tikzpicture}
+
+{\footnotesize W drzewie istnieje tylko jedna droga między
+wierzchołkami $d$ i $f$ (zaznaczona na czerwono).}
+\end{center}
+
+\begin{lemat}[Liście w drzewie]
+Niech $T$ będzie skończonym drzewem mającym
+co najmniej dwa wierzchołki. Wtedy $T$ ma
+co najmniej dwa różne wierzchołki stopnia jeden.
+\end{lemat}
+
+\begin{proof}
+Wybierzmy drogę prostą $P=v_0v_1\ldots v_k$
+o największej możliwej długości. Ponieważ drzewo
+ma co najmniej dwa wierzchołki i jest spójne,
+$k\ge1$. Pokażemy, że $d_T(v_0)=1$.
+Gdyby $v_0$ miał sąsiada $w\ne v_1$, możliwe
+byłyby dwa przypadki. Jeżeli $w$ leżałby na
+$P$, krawędź $v_0w$ wraz z odpowiednim fragmentem
+$P$ tworzyłaby cykl. Jeżeli $w$ nie leżałby
+na $P$, droga $wv_0v_1\ldots v_k$ byłaby
+dłuższa niż $P$. Oba przypadki są niemożliwe.
+Zatem $v_0$ ma tylko jednego sąsiada $v_1$.
+Tak samo $v_k$ ma stopień jeden, a ponieważ
+$k\ge1$, oba końce są różne.
+\end{proof}
+
+\begin{twierdzenie}[Liczba krawędzi drzewa]
+Dla każdego skończonego drzewa $T$ o $n\ge1$
+wierzchołkach zachodzi $|E(T)|=n-1$.
+\end{twierdzenie}
+
+\begin{proof}
+Dowodzimy przez indukcję względem $n$. Dla $n=1$
+drzewo nie ma krawędzi, więc wzór jest prawdziwy.
+Niech $n\ge2$ i załóżmy tezę dla drzew o $n-1$
+wierzchołkach. Z poprzedniego lematu $T$ ma
+liść $v$ i dokładnie jedną krawędź $e$ incydentną
+z $v$. Usuńmy $v$ oraz $e$. Pozostały graf $T-v$
+nie ma cykli, bo jest podgrafem drzewa. Jest
+też spójny: jedyna droga między dwoma dowolnymi
+wierzchołkami różnymi od $v$ nie mogła przechodzić
+przez liść $v$ jako wierzchołek wewnętrzny, bo
+wymagałoby to dwóch różnych krawędzi przy $v$.
+Stąd $T-v$ jest drzewem o $n-1$ wierzchołkach
+i z założenia indukcyjnego ma $n-2$ krawędzie.
+Po dołączeniu $e$ otrzymujemy $n-1$ krawędzi w $T$.
+\end{proof}
+
+\begin{wniosek}[Krawędzie lasu]
+Niech $F$ będzie skończonym lasem o $n$ wierzchołkach
+i $c$ składowych spójnych. Wtedy $|E(F)|=n-c$.
+\end{wniosek}
+
+\begin{proof}
+Niech składowe mają odpowiednio $n_1,\ldots,n_c$
+wierzchołków. Każda jest drzewem, zatem ma
+$n_i-1$ krawędzi. Sumując, dostajemy
+$|E(F)|=\sum_{i=1}^{c}(n_i-1)
+=\sum_{i=1}^{c}n_i-c=n-c$.
+\end{proof}
+
+\begin{twierdzenie}[Charakteryzacja przez liczbę krawędzi]
+Niech $G=(V,E)$ będzie skończonym grafem prostym
+o $n\ge1$ wierzchołkach i $m$ krawędziach.
+Następujące warunki są równoważne:
+\begin{enumerate}[label=(\roman*)]
+\item $G$ jest drzewem;
+\item $G$ jest spójny oraz $m=n-1$;
+\item $G$ jest acykliczny oraz $m=n-1$;
+\item $G$ jest spójny i usunięcie dowolnej
+krawędzi niszczy spójność;
+\item $G$ jest acykliczny i dołączenie dowolnej
+krawędzi łączącej dwa dotąd niesąsiadujące
+wierzchołki tworzy cykl (jeśli takie pary istnieją).
+\end{enumerate}
+\end{twierdzenie}
+
+\begin{proof}
+Wykazaliśmy już (i)$\Rightarrow$(ii) oraz
+(i)$\Rightarrow$(iii). Aby udowodnić
+(ii)$\Rightarrow$(i), wybierzmy spośród wszystkich
+spójnych podgrafów $G$ o pełnym zbiorze
+wierzchołków taki, który ma najmniej krawędzi.
+Nie zawiera cyklu: gdyby zawierał, usunięcie
+jednej krawędzi cyklu nie zniszczyłoby spójności,
+ponieważ można ją zastąpić pozostałym fragmentem
+cyklu. Otrzymujemy drzewo rozpinające $T$.
+Ma ono $n-1$ krawędzi; ponieważ sam $G$ także
+ma $n-1$ krawędzi, musi zachodzić $E(G)=E(T)$.
+Zatem $G=T$ jest drzewem.
+
+Aby wykazać (iii)$\Rightarrow$(i), oznaczmy
+przez $c$ liczbę składowych spójnych $G$.
+Acykliczny $G$ jest lasem, zatem z poprzedniego
+wniosku $m=n-c$. Z założenia $m=n-1$ wynika
+$c=1$, a więc $G$ jest spójny i dlatego jest
+drzewem.
+
+Jeśli (i) zachodzi, to każde dwa wierzchołki
+drzewa łączy jedyna droga prosta. Usunięcie
+dowolnej krawędzi $uv$ niszczy tę drogę, czyli
+wierzchołki $u$ i $v$ przestają być połączone;
+mamy (iv). Odwrotnie, gdyby graf spełniający
+(iv) zawierał cykl, usunięcie dowolnej krawędzi
+tego cyklu zachowałoby spójność, co przeczy (iv).
+Stąd (iv)$\Rightarrow$(i).
+
+Na koniec załóżmy (i). Dla dwóch niesąsiadujących
+wierzchołków $u,v$ istnieje w $G$ jedyna droga
+prosta od $u$ do $v$. Dołączenie krawędzi $uv$
+zamyka tę drogę w cykl, co daje (v).
+Jeżeli natomiast (v) zachodzi, lecz $G$ nie
+jest spójny, weźmy wierzchołki $u,v$ z różnych
+składowych. Nie sąsiadują ze sobą, a dodanie
+krawędzi $uv$ nie może utworzyć cyklu, bo
+przed jej dodaniem nie było drogi między nimi.
+Sprzeczność. Zatem $G$ jest spójny, a jako
+acykliczny jest drzewem.
+\end{proof}
+
+\begin{uwaga}
+W warunku (v) warto osobno sprawdzić przypadek grafu
+pełnego. Jeżeli graf jest pełny i acykliczny,
+może mieć co najwyżej dwa wierzchołki; wówczas
+jest drzewem. Warunek o ,,każdej brakującej krawędzi''
+pozostaje logicznie prawdziwy również wtedy, gdy
+takich krawędzi nie ma.
+\end{uwaga}
+
+\subsection{Kod Prüfera}
+\label{sec:tg-prufer}
+
+Niech \(n\ge2\) będzie liczbą całkowitą. Drzewu o zbiorze wierzchołków
+\(\{1,\ldots,n\}\) przypisujemy ciąg długości
+\(n-2\): w każdym kroku usuwamy liść o najmniejszej
+etykiecie i zapisujemy etykietę jego sąsiada.
+Kończymy, gdy pozostają dwa wierzchołki.
+Ciąg ten nazywamy kodem Prüfera.
+
+\begin{twierdzenie}[Kod Prüfera i wzór Cayleya]
+\label{thm:gw-prufer}
+Kodowanie daje bijekcję między drzewami
+o zbiorze wierzchołków \(\{1,\ldots,n\}\)
+a ciągami długości \(n-2\) o wyrazach z
+\(\{1,\ldots,n\}\). W szczególności liczba
+takich drzew wynosi \(n^{n-2}\).
+Liczba wystąpień etykiety \(v\) w kodzie
+jest równa \(d_T(v)-1\), gdzie \(d_T(v)\)
+oznacza stopień wierzchołka.
+\end{twierdzenie}
+\begin{proof}
+Procedura kodowania jest dobrze określona,
+gdyż niepuste drzewo o co najmniej dwóch
+wierzchołkach ma liście, a usunięcie liścia
+zachowuje drzewo. Na końcu pozostają
+dokładnie dwa połączone wierzchołki.
+Za każdym razem, gdy etykieta \(v\) zostaje
+zapisana, z pozostałego drzewa usunięto
+sąsiada \(v\), a jego stopień zmalał o jeden.
+Gdy \(v\) sam zostaje usunięty lub gdy
+kończymy z dwoma wierzchołkami, ma stopień
+jeden. Zatem zapisów etykiety \(v\) jest
+dokładnie \(d_T(v)-1\).
+Ten sam argument działa w każdym
+pozostałym drzewie i dla pozostałej
+części kodu.
+
+Odwrotnie, dla zadanego ciągu długości
+\(n-2\) rozpoczynamy od wszystkich etykiet
+jako aktywnych. W każdym kroku wybieramy
+najmniejszą aktywną etykietę \(u\), która
+nie występuje w pozostałej części ciągu.
+Niech \(v\) będzie pierwszym elementem pozostałego ciągu.
+Dodajemy krawędź \(uv\), usuwamy \(u\)
+ze zbioru aktywnych etykiet i wykreślamy
+pierwszy wyraz z ciągu.
+Po opróżnieniu ciągu łączymy dwie pozostałe
+aktywne etykiety jedną krawędzią.
+W każdym kroku przy \(k>2\) aktywnych
+etykietach pozostały ciąg ma \(k-2\) wyrazów,
+wszystkich w zbiorze aktywnych etykiet:
+usuwana etykieta nie występuje w tym ciągu.
+Zatem przynajmniej dwie aktywne etykiety
+w nim nie występują. W szczególności
+\(u\ne v\) i krok jest możliwy.
+Procedura kończy się przy dwóch
+aktywnych etykietach.
+
+Otrzymany graf jest drzewem. Wystarczy
+odtworzyć konstrukcję w odwrotnej
+kolejności: zaczynamy od ostatniej
+krawędzi, a każdy wcześniejszy krok
+dołącza nowy liść \(u\) do istniejącego
+wierzchołka \(v\). W każdym kroku
+zachowujemy spójność i acykliczność.
+W pozostałym poddrzewie na dowolnym
+etapie odkodowania stopień aktywnego
+wierzchołka jest równy jeden plus
+liczba jego wystąpień w pozostałym ciągu:
+w konstrukcji odwrotnej zaczyna się
+od stopnia jeden (jako końcowy wierzchołek
+lub nowy liść), po czym każda kolejna
+krawędź zapisana przez wystąpienie jego
+etykiety zwiększa jego stopień o jeden.
+Zatem najmniejsza niewystępująca
+etykieta jest dokładnie najmniejszym
+liściem tego poddrzewa.
+
+Jeśli zakodujemy otrzymane drzewo,
+w każdym kroku usuniemy wskazany
+przez odkodowanie najmniejszy liść
+i zapiszemy tę samą etykietę jego sąsiada.
+Odwrotnie, przy odkodowaniu kodu danego
+drzewa opis stopni pozwala rozpoznać
+liść usunięty w każdym kroku kodowania,
+a pierwszy wyraz podaje jego sąsiada.
+Indukcja względem liczby kroków daje obie
+identyczności złożeń kodowania i odkodowania.
+Dla \(n=2\) ciąg jest pusty i jedynym
+drzewem jest pojedyncza krawędź.
+Liczba ciągów wynosi \(n^{n-2}\),
+co kończy dowód.
+\end{proof}
+
+\section{Drzewa rozpinające}
+\label{sec:tg-rozpinajace}
+
+\begin{definicja}[Drzewo rozpinające]
+Niech $G=(V,E)$ będzie skończonym grafem prostym.
+\emph{Drzewem rozpinającym} $G$ nazywamy
+podgraf $T=(V,E_T)$, gdzie $E_T\subseteq E$
+oraz $T$ jest drzewem. Innymi słowy:
+$T$ ma dokładnie te same wierzchołki co $G$
+i pewien podzbiór jego krawędzi.
+\end{definicja}
+
+\begin{twierdzenie}[Istnienie drzewa rozpinającego]
+Każdy skończony spójny graf prosty ma drzewo
+rozpinające. Graf o $n$ wierzchołkach jest
+spójny wtedy i tylko wtedy, gdy zawiera
+drzewo rozpinające. W szczególności każdy
+spójny graf ma co najmniej $n-1$ krawędzi.
+\end{twierdzenie}
+
+\begin{proof}
+Wśród wszystkich podgrafów $G$ o zbiorze
+wierzchołków $V(G)$ wybieramy spójny podgraf
+$T$ z minimalną liczbą krawędzi. Taki wybór
+jest możliwy, bo sam $G$ jest jednym z
+rozważanych podgrafów, a zbiór krawędzi jest
+skończony. Gdyby $T$ zawierał cykl, można
+by usunąć z niego jedną krawędź cyklu
+bez utraty spójności, sprzecznie z minimalnością.
+Zatem $T$ jest drzewem rozpinającym.
+
+Jeżeli $G$ zawiera drzewo rozpinające, to
+każde dwa wierzchołki łączy droga w $T$, a więc
+również w $G$; jest on spójny. Ostatnia
+nierówność wynika z $|E(T)|=n-1$ i z
+$E(T)\subseteq E(G)$.
+\end{proof}
+
+\begin{przyklad}[Szkielet grafu z cyklami]
+Dla grafu o wierzchołkach $a,b,c,d,e$ i krawędziach
+$ab,bc,cd,de,ea,ac,ce$ jedno z drzew rozpinających
+ma krawędzie $ab,bc,cd,de$; jest to droga
+$a-b-c-d-e$. Pozostałe trzy krawędzie, po
+ponownym dołączeniu, tworzą niezależne
+fundamentalne cykle. Pojęcie ,,niezależności''
+sformalizujemy w sekcji o przestrzeni cykli.
+\end{przyklad}
+
+\begin{center}
+\begin{tikzpicture}[scale=.88]
+ \node[tgBlueVertex] (a) at (-2.1,0) {$a$};
+ \node[tgBlueVertex] (b) at (-.8,1.4) {$b$};
+ \node[tgBlueVertex] (c) at (.9,1.4) {$c$};
+ \node[tgBlueVertex] (d) at (2.1,0) {$d$};
+ \node[tgBlueVertex] (e) at (0,-1.2) {$e$};
+ \draw[tgGhost] (e)--(a) (a)--(c) (c)--(e);
+ \draw[tgTree] (a)--(b)--(c)--(d)--(e);
+ \node[font=\footnotesize,text=tgTeal] at (0,-1.78)
+  {zielone: drzewo rozpinające; szare: krawędzie pozostałe};
+\end{tikzpicture}
+\end{center}
+
+\begin{uwaga}[Konstrukcja algorytmiczna]
+Drzewo rozpinające można otrzymać bez przeglądania
+wszystkich podgrafów. Wybieramy wierzchołek
+początkowy, następnie stopniowo dołączamy
+krawędzie do jeszcze nieodwiedzonych wierzchołków.
+Nigdy nie dołączamy krawędzi między dwoma
+już odwiedzonymi wierzchołkami: taka krawędź
+zamknęłaby cykl. Spójność gwarantuje, że
+proces kończy się dopiero po odwiedzeniu
+wszystkich wierzchołków. Wybór kolejności
+może odpowiadać przeszukiwaniu wszerz (BFS)
+lub w głąb (DFS).
+\end{uwaga}
+
+\subsection{Lasy rozpinające grafów niespójnych}
+\label{sec:tg-lasy-rozpinajace}
+
+\begin{definicja}[Las rozpinający]
+Niech $G=(V,E)$ będzie skończonym grafem prostym.
+\emph{Lasem rozpinającym} grafu $G$ nazywamy podgraf
+$F=(V,E_F)$, gdzie $E_F\subseteq E$, taki że $F$ jest
+lasem, a zbiory wierzchołków jego składowych spójnych
+są dokładnie zbiorami wierzchołków składowych spójnych
+$G$. W szczególności las rozpinający grafu zerowego
+jest grafem zerowym.
+\end{definicja}
+
+\begin{twierdzenie}[Istnienie i charakteryzacja lasu rozpinającego]
+\label{thm:tg-las-rozpinajacy}
+Niech $G=(V,E)$ będzie skończonym grafem prostym
+o $n$ wierzchołkach i $c$ składowych spójnych.
+Wtedy $G$ ma las rozpinający. Dla każdego acyklicznego
+podgrafu $F=(V,E_F)$ następujące warunki są równoważne:
+\begin{enumerate}[label=(\roman*)]
+\item $F$ jest lasem rozpinającym $G$;
+\item $|E_F|=n-c$;
+\item dla każdej krawędzi $e\in E\setminus E_F$
+      graf $(V,E_F\cup\{e\})$ zawiera cykl.
+\end{enumerate}
+\end{twierdzenie}
+
+\begin{proof}
+W każdej składowej spójnej $G_i$ wybieramy drzewo
+rozpinające $T_i$. Suma rozłączna tych drzew jest
+acykliczna i zachowuje zbiory wierzchołków składowych
+grafu $G$, zatem jest jego lasem rozpinającym.
+Dla $c=0$ suma jest grafem zerowym.
+
+Niech teraz $c_F$ oznacza liczbę składowych $F$.
+Każda składowa $F$ zawiera się w pewnej składowej
+$G$, ponieważ spacer w $F$ jest także spacerem w $G$.
+Każda składowa $G$ zawiera co najmniej jedną składową
+$F$, gdyż oba grafy mają ten sam zbiór wierzchołków.
+Stąd $c_F\ge c$, a równość zachodzi dokładnie wtedy,
+gdy podziały na składowe są takie same. Ze wzoru na
+liczbę krawędzi lasu mamy $|E_F|=n-c_F$. Dowodzi to
+równoważności (i) i (ii).
+
+Załóżmy (i) i niech $e=uv\in E\setminus E_F$.
+Końce $u,v$ należą do jednej składowej $G$, a więc
+także do jednej składowej $F$. Jedyna droga w tej
+składowej od $u$ do $v$ wraz z $e$ tworzy cykl.
+Otrzymujemy (iii).
+
+Jeśli (i) nie zachodzi, pewna składowa $G$ zawiera
+wierzchołki z różnych składowych $F$. Weźmy drogę
+w $G$ między takimi wierzchołkami. Na tej drodze
+istnieje krawędź $e$ o końcach w różnych składowych
+$F$. Nie należy ona do $E_F$. Dodanie $e$ nie może
+utworzyć cyklu: taki cykl musiałby zawierać $e$,
+a po jej usunięciu dawałby drogę w $F$ pomiędzy jej
+końcami. Przeczy to (iii). Dowodzi to (iii)$\Rightarrow$(i).
+\end{proof}
+
+\begin{przyklad}[Las rozpinający]
+Niech $G$ składa się z trójkąta o wierzchołkach $a,b,c$,
+krawędzi $de$ i izolowanego wierzchołka $f$.
+Mamy $n=6$, $m=4$ i $c=3$. Las o zbiorze krawędzi
+$\{ab,bc,de\}$ zachowuje wszystkie trzy składowe
+i ma $n-c=3$ krawędzie. Jedyna pominięta krawędź
+$ca$ zamyka trójkąt. Nie istnieje natomiast drzewo
+rozpinające całego $G$, gdyż $G$ nie jest spójny.
+\end{przyklad}
+
+\section{Drzewo ukorzenione i odległości}
+\label{sec:tg-ukorzenione}
+
+\begin{definicja}[Korzeń, rodzic, głębokość]
+\emph{Drzewem ukorzenionym} nazywamy parę
+$(T,r)$, gdzie $T$ jest drzewem, a
+$r\in V(T)$ jest wyróżnionym
+\emph{korzeniem}. Dla $v\in V(T)\setminus\{r\}$ jedyna droga
+prosta od $r$ do $v$ ma przedostatni wierzchołek
+$p(v)$, zwany \emph{rodzicem} $v$. Każdy
+wierzchołek $w\ne r$ o $p(w)=v$ jest \emph{dzieckiem}
+$v$. \emph{Głębokością} $v$ nazywamy
+$h(v)=d_T(r,v)$.
+\end{definicja}
+
+\begin{stwierdzenie}[Poziomy drzewa]
+Niech $(T,r)$ będzie skończonym drzewem
+ukorzenionym. Wtedy dla każdej krawędzi
+$uv\in E(T)$ zachodzi $|h(u)-h(v)|=1$.
+Każdy wierzchołek różny od $r$ ma dokładnie
+jednego rodzica, a wzdłuż kolejnych rodziców
+głębokość maleje o jeden aż do $r$.
+\end{stwierdzenie}
+
+\begin{proof}
+Jeżeli $uv$ jest krawędzią, to
+$|h(u)-h(v)|\le1$ z nierówności trójkąta
+dla odległości grafowej. Gdyby głębokości były równe, droga prosta od $r$
+do $u$ nie zawierałaby $v$: jej każdy początkowy
+fragment jest jedyną drogą prostą między swoimi
+końcami, a zatem realizuje odległość tych końców.
+Gdyby $v$ występował przed $u$, mielibyśmy
+$h(v)<h(u)$. Możemy więc przedłużyć drogę do $u$
+o krawędź $uv$ i otrzymać drogę prostą od $r$ do $v$
+o długości $h(u)+1=h(v)+1$. Jest ona różna od drogi
+realizującej $h(v)$, wbrew jedyności drogi prostej.
+Stąd różnica głębokości wynosi jeden.
+
+Dla $v\ne r$ jedyna droga prosta od $r$ do $v$
+ma dokładnie jeden wierzchołek bezpośrednio
+poprzedzający $v$, a jej początkowy fragment
+realizuje odległość tego wierzchołka od $r$.
+Zatem $h(p(v))=h(v)-1$.
+Gdyby istniał inny sąsiad $w$ o głębokości $h(v)-1$,
+droga od $r$ do $w$ nie mogłaby zawierać $v$,
+ponieważ każdy jej początkowy fragment realizuje
+odległość od korzenia. Po dołączeniu $wv$ otrzymalibyśmy
+drugą drogę prostą od $r$ do $v$, z innym przedostatnim
+wierzchołkiem, wbrew jedyności.
+Kolejne zastosowanie rodzica zmniejsza
+nieujemną liczbę całkowitą $h$ o jeden,
+a więc kończy się dokładnie w korzeniu.
+\end{proof}
+
+\begin{center}
+\begin{tikzpicture}[scale=.91]
+  \node[tgRedVertex] (r) at (0,2.4) {$r$};
+  \node[tgBlueVertex] (a) at (-2,1.15) {$a$};
+  \node[tgBlueVertex] (b) at (1.75,1.15) {$b$};
+  \node[tgTealVertex] (c) at (-3,0) {$c$};
+  \node[tgTealVertex] (d) at (-1,0) {$d$};
+  \node[tgTealVertex] (e) at (1,0) {$e$};
+  \node[tgTealVertex] (f) at (2.55,0) {$f$};
+  \draw[tgTree] (r)--(a) (r)--(b) (a)--(c) (a)--(d)
+    (b)--(e) (b)--(f);
+  \node[text=tgNavy,font=\footnotesize,anchor=west] at (3.25,2.4) {$h=0$};
+  \node[text=tgNavy,font=\footnotesize,anchor=west] at (3.25,1.15) {$h=1$};
+  \node[text=tgNavy,font=\footnotesize,anchor=west] at (3.25,0) {$h=2$};
+\end{tikzpicture}
+
+{\footnotesize Korzeń $r$ i trzy poziomy drzewa.
+Każdy wierzchołek poza $r$ ma jednoznacznego rodzica.}
+\end{center}
+
+\begin{twierdzenie}[Konstrukcja BFS i odległości]
+\label{thm:tg-tree-bfs-distance}
+Niech $G=(V,E)$ będzie skończonym spójnym
+grafem prostym, a $r\in V$. Rozważmy następujący algorytm przeszukiwania wszerz
+(ang. \emph{breadth-first search}, BFS).
+Początkowo jedynie $r$ jest oznaczony jako odkryty,
+ma poziom $h(r)=0$ i znajduje się w kolejce.
+Dopóki kolejka nie jest pusta, usuwamy z jej początku
+wierzchołek $u$ i przeglądamy wszystkich jego sąsiadów.
+Każdego dotąd nieodkrytego sąsiada $v$ natychmiast
+oznaczamy jako odkrytego, nadajemy mu poziom
+$h(v)=h(u)+1$, zapisujemy krawędź $uv$ jako rodzicielską
+i dopisujemy $v$ na końcu kolejki. Kolejność przeglądania
+sąsiadów pojedynczego wierzchołka może być dowolna.
+Wtedy $h(v)=d_G(r,v)$ dla każdego $v\in V$,
+a krawędzie rodzicielskie tworzą drzewo
+rozpinające $G$.
+\end{twierdzenie}
+
+\begin{proof}
+Każdy wierzchołek trafia do kolejki najwyżej raz,
+gdyż oznaczamy go jako odkrytego już przy dopisaniu.
+Graf jest skończony, więc procedura się kończy.
+Najpierw pokażmy, że każdemu wierzchołkowi
+przypisany zostanie poziom. Gdyby po zakończeniu
+procedury pozostał nieodkryty wierzchołek,
+spójność grafu gwarantowałaby krawędź między
+zbiorem odkrytych i nieodkrytych wierzchołków.
+Algorytm musiałby ją rozważyć podczas
+przeglądania wszystkich sąsiadów odkrytego
+wierzchołka, więc jej drugi koniec również
+zostałby odkryty. Sprzeczność.
+
+Pokażemy, że poziomy w kolejce są niemalejące
+i różnią się najwyżej o jeden. Początkowo kolejka
+zawiera tylko $r$, więc ma tę własność. Jeżeli
+pierwszy wierzchołek ma poziom $k$, pozostałe mają
+poziom $k$ lub $k+1$, a nowo dopisywane mają poziom
+$k+1$. Po usunięciu pierwszego i dopisaniu nowych
+wierzchołków własność zostaje zachowana (dla pustej
+kolejki jest spełniona automatycznie).
+Indukcyjnie wynika stąd, że przetwarzane wierzchołki
+mają niemalejące poziomy.
+
+Każdy odkryty wierzchołek $v$ z poziomem $k>0$
+ma rodzica o poziomie $k-1$. Powtarzając tę operację,
+po dokładnie $k$ krokach osiągamy jedyny wierzchołek
+o poziomie zero, czyli $r$. Wierzchołki tej drogi
+są różne, bo mają różne poziomy. Zatem $d_G(r,v)\le h(v)$.
+
+Dla dowolnej krawędzi $uv\in E$ mamy
+$h(v)\le h(u)+1$: gdy przetwarzamy $u$, sąsiad $v$
+albo zostaje odkryty z poziomem $h(u)+1$, albo został
+odkryty wcześniej. W tym drugim przypadku, o ile
+$v\ne r$, jego rodzic był przetwarzany nie później
+niż $u$, a więc miał poziom co najwyżej $h(u)$.
+W obu przypadkach otrzymujemy żądaną nierówność;
+dla $v=r$ zachodzi ona także.
+Stosując ją kolejno do krawędzi dowolnej najkrótszej
+drogi $r=v_0,v_1,\ldots,v_\ell=v$, uzyskujemy
+$h(v_j)\le j$ przez indukcję względem $j$, zaczynając od
+$h(r)=0$. Stąd $h(v)\le\ell=d_G(r,v)$.
+Łącząc obie nierówności, otrzymujemy $h(v)=d_G(r,v)$.
+
+Każdy $v\ne r$ ma dokładnie jedną wybraną
+krawędź rodzicielską. Wzdłuż kolejnych rodziców
+poziom maleje o jeden aż do korzenia, więc podgraf
+rodzicielski jest spójny. Jest też acykliczny:
+gdyby zawierał cykl, wybierzmy na nim wierzchołek
+o największym poziomie. Obaj jego sąsiedzi na cyklu
+mają niższy poziom, gdyż każda krawędź rodzicielska
+łączy poziomy różniące się o jeden. Obaj musieliby
+więc być rodzicami tego wierzchołka, wbrew
+jednoznaczności rodzica. Podgraf jest zatem
+drzewem rozpinającym.
+\end{proof}
+
+\begin{przyklad}[Rozbieżność między drzewem BFS a grafem]
+W kwadracie $a-b-c-d-a$ wybierzmy korzeń $a$.
+Mamy $d_G(a,b)=d_G(a,d)=1$ oraz $d_G(a,c)=2$.
+Jedno z drzew BFS składa się z krawędzi
+$ab,ad,bc$, drugie może zawierać $ab,ad,dc$.
+Oba odtwarzają odległości od $a$, choć
+nie są tym samym podgrafem. Nieużyta krawędź
+zamyka cykl i jest celowo pomijana przez algorytm.
+\end{przyklad}
+
+Własności uporządkowanych drzew z kluczami, w szczególności
+wyszukiwanie, wstawianie, usuwanie i równoważenie, pozostawiamy
+do tomu poświęconego algorytmom i strukturom danych.
+Tutaj pozostajemy przy strukturze grafowej drzewa i jego
+związkach z cyklami.
+
+\section{Mosty i przekroje krawędziowe}
+\label{sec:tg-mosty}
+
+\begin{definicja}[Most]
+Niech $G$ będzie skończonym grafem prostym.
+Krawędź $e\in E(G)$ nazywamy \emph{mostem},
+jeżeli graf $G-e$ ma więcej składowych spójnych
+niż $G$.
+\end{definicja}
+
+Usunięcie jednej krawędzi może zwiększyć liczbę składowych
+co najwyżej o jeden. Istotnie, niech $e=uv$.
+W składowej zawierającej $e$ każdy wierzchołek $w$
+można połączyć z $u$ drogą prostą. Jeżeli droga nie
+zawiera $e$, to łączy $w$ z $u$ również po usunięciu
+$e$. Jeżeli zawiera $e$, jej fragment od $w$ do $v$
+nie zawiera $e$. Zatem po usunięciu $e$ każdy wierzchołek
+tej składowej jest połączony z co najmniej jednym z $u,v$.
+Powstają najwyżej dwie składowe, a inne składowe grafu
+nie ulegają zmianie. W szczególności
+w drzewie każda krawędź jest mostem.
+
+\begin{twierdzenie}[Kryterium mostu]
+Niech $G$ będzie skończonym grafem prostym,
+a $e\in E(G)$. Krawędź $e$ jest mostem wtedy
+i tylko wtedy, gdy nie należy do żadnego cyklu grafu.
+\end{twierdzenie}
+
+\begin{proof}
+Niech $e=uv$ leży na cyklu $C$. Po jej
+usunięciu pozostałe krawędzie cyklu wciąż
+tworzą drogę z $u$ do $v$. Jeżeli spacer
+w $G$ pomiędzy dowolnymi wierzchołkami
+przechodził przez $e$, możemy każde takie
+przejście zastąpić pozostałym fragmentem
+$C$. Otrzymujemy spacer o tych samych
+końcach w $G-e$. Zatem usunięcie $e$
+nie zmienia składowych spójnych, więc $e$
+nie jest mostem.
+
+Załóżmy odwrotnie, że $e=uv$ nie jest
+mostem. Wtedy $u$ i $v$ są połączone
+w $G-e$, ponieważ w przeciwnym razie
+usunięcie $e$ rozdzieliłoby ich wspólną
+składową. Z lematu o redukcji spaceru
+istnieje w $G-e$ droga prosta $P$ z $u$
+do $v$. Ponieważ $e\notin P$, suma $P$
+i krawędzi $e$ jest cyklem zawierającym $e$.
+\end{proof}
+
+\begin{definicja}[Przekrój krawędziowy]
+\label{def:tg-tree-edge-cut}
+Dla skończonego grafu prostego $G=(V,E)$ i zbioru
+$S\subseteq V$ definiujemy \emph{przekrój}
+$\delta_G(S)=\{uv\in E:u\in S,\ v\in V\setminus S\}$.
+Podział $S\sqcup(V\setminus S)$ nazywamy
+\emph{nietrywialnym}, jeśli $\varnothing\ne S\ne V$.
+Odpowiadający mu przekrój może być pusty, gdy graf
+nie jest spójny: wystarczy wybrać $S$ jako sumę
+niektórych, ale nie wszystkich składowych.
+W grafie spójnym każdy nietrywialny podział
+wyznacza niepusty przekrój. Rzeczywiście,
+droga od wierzchołka z $S$ do wierzchołka spoza
+$S$ zawiera krawędź przekroju.
+\end{definicja}
+
+\begin{stwierdzenie}[Most jako przekrój jednoelementowy]
+Niech $G$ będzie spójnym grafem prostym,
+a $e\in E(G)$. Wówczas $e$ jest mostem
+dokładnie wtedy, gdy istnieje niepusty
+właściwy podzbiór $S\subset V(G)$ taki, że
+$\delta_G(S)=\{e\}$.
+\end{stwierdzenie}
+
+\begin{proof}
+Załóżmy, że $e=uv$ jest mostem. W grafie
+$G-e$ wierzchołki $u,v$ należą do różnych
+składowych. Niech $S$ będzie zbiorem
+wierzchołków składowej zawierającej $u$.
+Jest on niepusty i właściwy, a żadna krawędź
+$G-e$ nie prowadzi od $S$ do jego dopełnienia.
+Ponieważ $e$ łączy $u\in S$ z $v\notin S$,
+mamy $\delta_G(S)=\{e\}$.
+
+W drugą stronę, jeśli $\delta_G(S)=\{e\}$,
+to po usunięciu $e$ nie istnieje żadna
+krawędź łącząca $S$ z $V\setminus S$.
+Oba zbiory są niepuste, więc w $G-e$
+brak spaceru z dowolnego wierzchołka jednego
+zbioru do dowolnego wierzchołka drugiego.
+Graf nie jest spójny, a zatem $e$ jest mostem.
+\end{proof}
+
+\begin{center}
+\begin{tikzpicture}[scale=.95]
+  \node[tgBlueVertex] (a) at (-2.7,1.0) {$a$};
+  \node[tgBlueVertex] (b) at (-1.1,1.0) {$b$};
+  \node[tgBlueVertex] (c) at (-1.9,-.45) {$c$};
+  \node[tgRedVertex] (d) at (.7,.35) {$d$};
+  \node[tgRedVertex] (e) at (2.45,1.0) {$e$};
+  \node[tgRedVertex] (f) at (2.45,-.55) {$f$};
+  \draw[tgEdge] (a)--(b)--(c)--(a) (d)--(e)--(f)--(d);
+  \draw[tgAccent] (b)--(d);
+  \node[font=\small,text=tgCoral] at (.65,1.22) {most $bd$};
+  \draw[tgPurple,densely dashed,line width=1pt]
+     (-.18,-1.05)--(-.18,1.75);
+  \node[font=\footnotesize,text=tgPurple] at (-.3,-1.35)
+     {$\delta(S)=\{bd\}$};
+\end{tikzpicture}
+
+{\footnotesize Jedyna krawędź między dwoma fragmentami
+grafu jest mostem; krawędzie należące do trójkątów nim nie są.}
+\end{center}
+
+\begin{przyklad}[Mosty na schemacie układu połączeń]
+Załóżmy, że dwa cykle $C_3$ połączono dokładnie jedną
+krawędzią $e$. Krawędź $e$ jest mostem, ponieważ
+nie leży na żadnym cyklu. Wszystkie sześć krawędzi
+obu trójkątów leży na cyklach i nie jest mostami.
+Po usunięciu $e$ graf rozpada się na dwie składowe.
+\end{przyklad}
+
+\section{Krawędzie spoza drzewa i cykle fundamentalne}
+\label{sec:tg-fundamentalne}
+
+\begin{definicja}[Cykl fundamentalny]
+Niech $G$ będzie skończonym spójnym grafem
+prostym i niech $T$ będzie jego drzewem
+rozpinającym. Dla każdej krawędzi
+$e=uv\in E(G)\setminus E(T)$ jedyna droga
+$P_T(u,v)$ w $T$ wraz z krawędzią $e$
+tworzy cykl $C_e$, zwany \emph{cyklem
+fundamentalnym krawędzi $e$ względem $T$}.
+\end{definicja}
+
+Jeżeli graf ma $n$ wierzchołków i $m$ krawędzi,
+każde drzewo rozpinające ma $n-1$ krawędzi,
+a więc pozostaje dokładnie $m-n+1$ krawędzi
+nie należących do drzewa. Tyle jest cykli
+fundamentalnych, choć wszystkich cykli grafu
+może być znacznie więcej.
+
+\begin{center}
+\begin{tikzpicture}[scale=1]
+  \node[tgBlueVertex] (a) at (-2,0) {$a$};
+  \node[tgBlueVertex] (b) at (-.65,1.1) {$b$};
+  \node[tgBlueVertex] (c) at (.85,1.1) {$c$};
+  \node[tgBlueVertex] (d) at (2.0,0) {$d$};
+  \node[tgBlueVertex] (e) at (0,-1.2) {$e$};
+  \draw[tgTree] (a)--(b)--(c)--(d)--(e);
+  \draw[tgGhost] (a)--(e) (a)--(c);
+  \draw[tgAccent] (c)--node[midway,left=3pt,text=tgCoral,font=\footnotesize] {$ce$}(e);
+  \node[text=tgNavy,font=\footnotesize] at (0,-1.8)
+    {dodanie $ce$ tworzy cykl $c-d-e-c$};
+\end{tikzpicture}
+\end{center}
+
+\begin{definicja}[Przestrzeń krawędzi nad $\mathbb F_2$]
+Dla skończonego grafu $G=(V,E)$ oznaczmy
+przez $\mathbb F_2^E$ przestrzeń wszystkich
+funkcji $x:E\to\mathbb F_2=\{0,1\}$, ze
+zwykłym dodawaniem modulo $2$.
+Zbiór krawędzi $F\subseteq E$ utożsamiamy
+z funkcją charakterystyczną $\chi_F$.
+Dla dwóch zbiorów krawędzi $F,H\subseteq E$ zachodzi
+$\chi_F+\chi_H=\chi_{F\triangle H}$,
+gdzie \emph{różnica symetryczna} to
+$F\triangle H=(F\setminus H)\cup(H\setminus F)$.
+Istotnie, przy krawędzi należącej do obu zbiorów
+otrzymujemy $1+1=0$ w $\mathbb F_2$, przy krawędzi
+należącej dokładnie do jednego zbioru otrzymujemy $1$,
+a przy pozostałych krawędziach otrzymujemy $0$.
+\end{definicja}
+
+\begin{definicja}[Przestrzeń cykli]
+Niech $G=(V,E)$ będzie skończonym grafem prostym.
+\emph{Przestrzenią cykli} $\mathcal C(G)$ grafu
+$G$ nazywamy podprzestrzeń $\mathbb F_2^E$
+rozpiętą przez wektory $\chi_C$,
+gdzie $C$ przebiega wszystkie cykle proste grafu,
+a $\chi_C$ oznacza skrótowo funkcję charakterystyczną
+zbioru krawędzi $E(C)$, nie zbioru wierzchołków cyklu.
+Jeśli graf nie ma cykli, przyjmujemy
+$\mathcal C(G)=\{0\}$.
+\end{definicja}
+
+\begin{lemat}[Rozkład zbioru krawędzi o parzystych stopniach]
+Niech $G=(V,E)$ będzie skończonym grafem prostym,
+a $F\subseteq E$ takim zbiorem krawędzi,
+że w podgrafie $(V,F)$ każdy wierzchołek ma
+parzysty stopień. Wtedy $F$ jest rozłączną
+sumą zbiorów krawędzi cykli prostych
+(w szczególności $\chi_F\in\mathcal C(G)$).
+\end{lemat}
+
+\begin{proof}
+Dowodzimy przez indukcję względem $|F|$. Gdy $F=\varnothing$,
+teza jest oczywista. W przeciwnym razie
+weźmy składową grafu $(V,F)$ zawierającą
+co najmniej jedną krawędź. Każdy jej
+nieizolowany wierzchołek ma stopień co najmniej
+dwa, bo stopnie są parzyste. W skończonym
+grafie o tej własności istnieje cykl:
+rozpocznijmy spacer w dowolnym wierzchołku tej
+składowej, wybierając najpierw dowolną incydentną
+krawędź, a w każdym następnym kroku przechodząc
+krawędzią inną niż ta, którą właśnie weszliśmy.
+Nie możemy zakończyć ruchu w wierzchołku
+stopnia co najmniej dwa; ponieważ graf jest
+skończony, pewien wierzchołek zostanie
+powtórzony. Niech $v_j$ będzie pierwszym wierzchołkiem spaceru,
+który pojawia się po raz drugi, i niech $v_j=v_i$,
+gdzie $i<j$. Wierzchołki $v_i,\ldots,v_{j-1}$ są
+parami różne. Brak pętli i zakaz natychmiastowego
+powrotu wykluczają odpowiednio $j-i=1$ oraz $j-i=2$.
+Fragment $v_i,\ldots,v_j$ jest zatem cyklem prostym $C$.
+
+Usuńmy wszystkie krawędzie $C$ z $F$.
+Każdy wierzchołek na cyklu traci dokładnie
+dwie krawędzie, a inne nie tracą żadnej.
+Wobec tego w pozostałym podgrafie nadal
+wszystkie stopnie są parzyste. Zbiór
+krawędzi zmniejszył się, więc z założenia
+indukcyjnego jest rozłączną sumą cykli.
+Dołączając $C$, otrzymujemy rozkład całego $F$.
+\end{proof}
+
+\begin{wniosek}[Charakteryzacja przestrzeni cykli]
+\label{cor:tg-przestrzen-cykli-parzystosc}
+Niech $G=(V,E)$ będzie skończonym grafem prostym.
+Dla $F\subseteq E$ zachodzi $\chi_F\in\mathcal C(G)$
+wtedy i tylko wtedy, gdy każdy wierzchołek podgrafu
+$(V,F)$ ma parzysty stopień.
+\end{wniosek}
+
+\begin{proof}
+Dla każdego $v\in V$ rozważmy funkcjonał liniowy
+$\ell_v:\mathbb F_2^E\to\mathbb F_2$ dany wzorem
+$\ell_v(x)=\sum_{e\in E:\,v\in e}x(e)$.
+Dla każdego cyklu prostego $C$ mamy
+$\ell_v(\chi_C)=0$, ponieważ liczba krawędzi
+cyklu incydentnych z $v$ wynosi zero lub dwa.
+Z liniowości $\ell_v$ wynika, że znika on również
+na każdej kombinacji liniowej wektorów cykli,
+czyli na całej $\mathcal C(G)$.
+Ponieważ $\ell_v(\chi_F)$ jest resztą z dzielenia
+$d_{(V,F)}(v)$ przez dwa, otrzymujemy konieczność.
+Wystarczalność jest treścią poprzedniego lematu:
+rozkład $F$ na rozłączne krawędziowo cykle daje
+$\chi_F$ jako sumę ich wektorów charakterystycznych.
+\end{proof}
+
+\begin{twierdzenie}[Cykle fundamentalne tworzą bazę]
+\label{thm:tg-baza-cykli-fundamentalnych}
+Niech $G=(V,E)$ będzie skończonym spójnym
+grafem prostym, $|V|=n$, $|E|=m$,
+a $T$ jego drzewem rozpinającym. Rodzina
+$\{\chi_{C_e}:e\in E\setminus E(T)\}$
+jest bazą przestrzeni cykli $\mathcal C(G)$
+nad $\mathbb F_2$. W szczególności
+\[
+\dim_{\mathbb F_2}\mathcal C(G)=m-n+1.
+\]
+\end{twierdzenie}
+
+\begin{proof}
+Najpierw pokażmy liniową niezależność.
+Każdy cykl fundamentalny $C_e$ zawiera
+jedną krawędź spoza drzewa, mianowicie
+samą $e$; wszystkie inne jego krawędzie
+należą do $T$. Dlatego w sumie
+$\sum_{e\in E\setminus E(T)}a_e\chi_{C_e}$
+współrzędna przy krawędzi $f\notin E(T)$
+jest dokładnie równa $a_f$. Jeśli cała
+suma jest zerowa, każdy $a_f$ musi być
+zerem. Rodzina jest więc liniowo niezależna.
+
+Aby wykazać rozpinanie, weźmy dowolny
+cykl prosty $C$ i rozważmy zbiór
+\[
+F=E(C)\triangle\bigtriangleup_{e\in E(C)\setminus E(T)} E(C_e).
+\]
+Każda krawędź spoza drzewa należąca do $C$
+pojawia się dokładnie dwa razy i znika w
+różnicy symetrycznej; krawędzie spoza
+drzewa nie należące do $C$ nie pojawiają się
+wcale. Zatem $F\subseteq E(T)$.
+Wektor $\chi_F$ jest sumą wektorów cykli,
+więc należy do $\mathcal C(G)$. Na mocy
+wniosku~\ref{cor:tg-przestrzen-cykli-parzystosc}
+każdy wierzchołek podgrafu $(V,F)$ ma parzysty stopień.
+Ale las zawierający co najmniej jedną krawędź
+nie może mieć wszystkich stopni parzystych:
+składowa zawierająca tę krawędź ma liść stopnia jeden.
+Stąd $F=\varnothing$ i
+$\chi_C=\sum_{e\in E(C)\setminus E(T)}\chi_{C_e}$.
+W ten sposób każdy cykl leży w rozpiętości
+cykli fundamentalnych, więc jest to baza.
+
+Liczba jej elementów wynosi
+$|E\setminus E(T)|=m-(n-1)=m-n+1$.
+\end{proof}
+
+\begin{przyklad}[Dwa cykle i ich różnica symetryczna]
+Rozważmy kwadrat $a-b-c-d-a$ z przekątną $ac$.
+Jako drzewo rozpinające weźmy krawędzie
+$ab,bc,cd$. Krawędź $da$ tworzy fundamentalny
+cykl $a-b-c-d-a$, a krawędź $ac$ tworzy
+cykl $a-b-c-a$. Ich różnica symetryczna to
+trójkąt $a-c-d-a$, gdyż krawędzie $ab$ i $bc$
+występują w obu i znikają modulo $2$.
+Mamy $n=4$, $m=5$, więc $\dim\mathcal C(G)=2$.
+Wszystkie trzy cykle są zależne: suma ich
+wektorów charakterystycznych wynosi zero.
+\end{przyklad}
+
+\begin{przyklad}[Suma cykli nie musi być cyklem]
+Rozważmy dwa trójkąty $C_1=a-b-c-a$ i $C_2=a-d-e-a$
+mające tylko wspólny wierzchołek $a$.
+Ponieważ nie mają wspólnej krawędzi, ich różnica
+symetryczna zawiera wszystkie sześć krawędzi.
+W podgrafie wyznaczonym przez te krawędzie
+wierzchołek $a$ ma stopień cztery, a każdy inny
+wierzchołek ma stopień dwa. Zbiór krawędzi nie
+jest zatem pojedynczym cyklem prostym, mimo że
+odpowiada elementowi $\mathcal C(G)$.
+Rozkłada się na dwa rozłączne krawędziowo cykle.
+\end{przyklad}
+
+\section{Przekroje fundamentalne i parzystość przecięć}
+\label{sec:tg-przekroje-fundamentalne}
+
+\begin{definicja}[Przekrój fundamentalny]
+Niech $G$ będzie skończonym spójnym grafem
+prostym, a $T$ jego drzewem rozpinającym.
+Dla krawędzi $f\in E(T)$ graf $T-f$
+ma dokładnie dwie składowe o zbiorach
+wierzchołków $S_f$ i $V\setminus S_f$.
+Zbiór $D_f=\delta_G(S_f)$ nazywamy
+\emph{przekrojem fundamentalnym $f$
+względem $T$}.
+\end{definicja}
+
+\begin{stwierdzenie}[Parzysta liczba przecięć cyklu i przekroju]
+Niech $G=(V,E)$ będzie skończonym grafem prostym,
+$C$ jego cyklem prostym, a $S\subseteq V$.
+Wtedy
+\[
+|E(C)\cap\delta_G(S)|\equiv0\pmod2.
+\]
+\end{stwierdzenie}
+
+\begin{proof}
+Przemieszczając się wzdłuż cyklu $C$, za
+każdym razem, gdy przechodzimy krawędzią
+z przekroju $\delta_G(S)$, zmieniamy
+stronę podziału $S\sqcup(V\setminus S)$.
+Przejście krawędzią spoza przekroju pozostawia
+nas po tej samej stronie. Ponieważ spacer
+jest zamknięty, po pełnym obiegu wracamy
+do tej samej strony, od której zaczęliśmy.
+Liczba zmian strony musi być więc parzysta.
+Jest nią dokładnie liczba krawędzi
+$E(C)\cap\delta_G(S)$.
+\end{proof}
+
+\begin{stwierdzenie}[Dualność fundamentalna]
+Niech $G$ będzie skończonym spójnym grafem prostym,
+$T$ jego drzewem rozpinającym, $e\in E(G)\setminus E(T)$,
+a $f\in E(T)$. Wtedy
+\[
+e\in D_f\quad\Longleftrightarrow\quad f\in E(C_e).
+\]
+Ponadto $D_f\cap E(T)=\{f\}$.
+\end{stwierdzenie}
+
+\begin{proof}
+Usunięcie $f$ rozcina drzewo $T$ na
+dwie składowe o zbiorach wierzchołków
+$S_f$ i $V\setminus S_f$. Jedyna droga
+drzewowa pomiędzy końcami $e$ przechodzi
+przez $f$ dokładnie wtedy, gdy końce
+$e$ leżą po przeciwnych stronach podziału.
+Pierwszy warunek oznacza $f\in E(C_e)$,
+a drugi dokładnie $e\in D_f$.
+Krawędź $f$ ma końce w różnych składowych $T-f$.
+Każda inna krawędź drzewa należy nadal do $T-f$,
+więc oba jej końce leżą w tej samej składowej.
+Jedyną krawędzią drzewa przecinającą podział jest $f$.
+Wobec tego $D_f\cap E(T)=\{f\}$.
+\end{proof}
+
+\begin{przyklad}[Cykl i przekrój fundamentalny]
+Niech $G$ będzie kwadratem $a-b-c-d-a$ z przekątną $ac$,
+a $T$ jego drzewem rozpinającym o krawędziach $ab,bc,cd$.
+Dla $e=ad$ cykl $C_e$ jest całym kwadratem.
+Dla $f=bc$ usunięcie $f$ z $T$ daje składowe
+$\{a,b\}$ i $\{c,d\}$, więc $D_f=\{bc,ad,ac\}$.
+W szczególności $e\in D_f$, $f\in E(C_e)$ oraz
+$E(C_e)\cap D_f=\{bc,ad\}$. Przecięcie ma dwa elementy.
+\end{przyklad}
+
+\begin{center}
+\begin{minipage}{\linewidth}
+\centering
+\begin{tikzpicture}[scale=.87]
+  \begin{scope}[shift={(-2.45,0)}]
+    \node[tgBlueVertex] (a) at (-.9,.85) {$a$};
+    \node[tgBlueVertex] (b) at (.9,.85) {$b$};
+    \node[tgBlueVertex] (c) at (.9,-.85) {$c$};
+    \node[tgBlueVertex] (d) at (-.9,-.85) {$d$};
+    \draw[tgGhost] (a)--(c);
+    \draw[tgTree] (a)--(b)--(c)--(d);
+    \draw[tgAccent] (d)--(a);
+    \node[font=\small,text=tgNavy] at (0,-1.5) {cykl $C_e$};
+  \end{scope}
+  \begin{scope}[shift={(2.45,0)}]
+    \node[tgBlueVertex] (a) at (-.9,.85) {$a$};
+    \node[tgBlueVertex] (b) at (.9,.85) {$b$};
+    \node[tgRedVertex] (c) at (.9,-.85) {$c$};
+    \node[tgRedVertex] (d) at (-.9,-.85) {$d$};
+    \draw[tgGhost] (a)--(b) (c)--(d);
+    \draw[tgAccent] (a)--(d) (b)--(c) (a)--(c);
+    \draw[tgPurple,densely dashed,line width=.8pt] (-1.4,0)--(1.4,0);
+    \node[font=\small,text=tgNavy] at (0,-1.5) {przekrój $D_f$};
+  \end{scope}
+\end{tikzpicture}
+
+{\footnotesize Po lewej dołączenie krawędzi $e=ad$ do drzewa
+tworzy cykl; po prawej przekrój wyznaczony przez usunięcie
+$f=bc$ z drzewa. Wspólne krawędzie cyklu i przekroju to $ad$ i $bc$.}
+\end{minipage}
+\end{center}
+
+\begin{uwaga}[Dlaczego wynik jest przygotowaniem do homologii]
+W dalszej części wprowadzimy operator brzegowy
+$\partial_1:\mathbb F_2^E\to\mathbb F_2^V$.
+Warunek ,,każdy wierzchołek ma stopień
+parzysty'' będzie równoważny $\partial_1x=0$.
+Twierdzenie~\ref{thm:tg-baza-cykli-fundamentalnych} o bazie cykli fundamentalnych
+przyjmie więc postać obliczenia
+$\dim\ker\partial_1=m-n+1$ dla grafu spójnego.
+Po przejściu do realizacji $|G|$ otrzymamy
+$H_1(|G|;\mathbb F_2)\cong\mathbb F_2^{m-n+1}$.
+W szczególności $|T|$ dla drzewa $T$
+nie ma nietrywialnej pierwszej homologii.
+\end{uwaga}
+
+\section{Liczba cyklomatyczna i geometryczna intuicja}
+\label{sec:tg-cyklomatyczna}
+
+\begin{definicja}[Liczba cyklomatyczna]
+Niech $G$ będzie skończonym grafem prostym
+o $n$ wierzchołkach, $m$ krawędziach
+i $c$ składowych spójnych. Liczbę
+$\beta(G)=m-n+c$ nazywamy
+\emph{liczbą cyklomatyczną} grafu.
+\end{definicja}
+
+\begin{twierdzenie}
+Dla każdego skończonego grafu prostego $G$ o $n$
+wierzchołkach, $m$ krawędziach i $c$ składowych spójnych
+zachodzi $\dim_{\mathbb F_2}\mathcal C(G)=m-n+c$.
+W szczególności $\beta(G)\ge0$ i
+$\beta(G)=0$ wtedy i tylko wtedy, gdy
+$G$ jest lasem.
+\end{twierdzenie}
+
+\begin{proof}
+Jeśli $G$ jest grafem zerowym, to $n=m=c=0$,
+a $\mathcal C(G)=\{0\}$, więc teza zachodzi.
+Niech teraz składowe spójne $G_1,\ldots,G_c$
+mają odpowiednio $n_i$ wierzchołków i $m_i$ krawędzi.
+Utożsamiamy $\mathbb F_2^{E(G_i)}$ z podprzestrzenią
+$\mathbb F_2^E$ przez przedłużenie funkcji zerem
+na krawędziach pozostałych składowych.
+Każdy cykl leży w jednej składowej, więc
+$\mathcal C(G)$ jest sumą przestrzeni $\mathcal C(G_i)$.
+Suma jest prosta: jeżeli suma wektorów pochodzących
+z różnych składowych jest zerowa, to po ograniczeniu
+jej do $E(G_i)$ otrzymujemy zerowy wektor z $i$-tej
+składowej. Zatem wszystkie składniki sumy są zerowe. Z twierdzenia
+o bazie cykli fundamentalnych otrzymujemy
+$\dim\mathcal C(G_i)=m_i-n_i+1$.
+Sumując po $i$, dostajemy
+$\dim\mathcal C(G)=\sum_i(m_i-n_i+1)=m-n+c$.
+Wymiar przestrzeni jest nieujemny.
+Jest równy zero dokładnie wtedy, gdy
+żadna składowa nie zawiera cyklu, czyli
+gdy cały graf jest lasem.
+\end{proof}
+
+\begin{wniosek}[Współrzędne względem lasu rozpinającego]
+\label{cor:tg-wspolrzedne-cykli-las}
+Niech $G=(V,E)$ będzie skończonym grafem prostym,
+a $F=(V,E_F)$ jego lasem rozpinającym.
+Dla każdej krawędzi $e\in E\setminus E_F$ niech $C_e$
+oznacza cykl fundamentalny względem drzewa rozpinającego
+tej składowej, do której należy $e$.
+Wówczas odwzorowanie liniowe
+$\rho:\mathcal C(G)\to\mathbb F_2^{E\setminus E_F}$
+określone przez $\rho(x)=x|_{E\setminus E_F}$
+jest izomorfizmem. Jego odwzorowanie odwrotne jest dane
+wzorem
+\[
+\rho^{-1}(a)=\sum_{e\in E\setminus E_F}a(e)\chi_{C_e}.
+\]
+\end{wniosek}
+
+\begin{proof}
+Każdy $C_e$ zawiera dokładnie jedną krawędź spoza lasu,
+mianowicie $e$. Ograniczając wektor $\chi_{C_e}$
+do $E\setminus E_F$, otrzymujemy więc wektor
+charakterystyczny zbioru jednoelementowego $\{e\}$.
+Wektory te tworzą bazę przestrzeni
+$\mathbb F_2^{E\setminus E_F}$, stąd $\rho$ jest surjekcją
+i podana suma daje przeciwobraz dowolnego $a$.
+
+Jeśli $\rho(x)=0$, nośnik $x$ jest podzbiorem $E_F$.
+Jako element $\mathcal C(G)$ wektor $x$ odpowiada
+podgrafowi o parzystych stopniach, na mocy
+wniosku~\ref{cor:tg-przestrzen-cykli-parzystosc}.
+Ten podgraf jest lasem, ponieważ zawiera wyłącznie
+krawędzie $F$. Gdyby zawierał krawędź, miałby liść,
+sprzecznie z parzystością stopni. Zatem $x=0$.
+Odwzorowanie $\rho$ jest iniekcją, co kończy dowód.
+Argument obejmuje także graf zerowy i przypadek $G=F$,
+gdy obie przestrzenie są zerowe.
+\end{proof}
+
+\begin{przyklad}[Co mierzy liczba $\beta$?]
+Dla drzewa na dziesięciu wierzchołkach mamy
+$m=9$, $c=1$, stąd $\beta=0$.
+Jeśli dołączymy do niego trzy nowe krawędzie
+między dotąd niesąsiadującymi wierzchołkami,
+to $n$ i $c$ pozostają bez zmian, a $m$
+wzrasta o trzy. Dostajemy $\beta=3$:
+nie oznacza to, że graf ma dokładnie trzy
+cykle, tylko że przestrzeń cykli ma
+wymiar trzy. Rzeczywistych cykli może
+być znacznie więcej, ponieważ sumy
+fundamentalnych cykli mogą tworzyć
+nowe cykle.
+\end{przyklad}
+
+\begin{stwierdzenie}[Zmiana liczby cyklomatycznej]
+Niech $G$ będzie skończonym grafem prostym,
+a $e\in E(G)$. Wtedy:
+\begin{enumerate}[label=(\roman*)]
+\item jeżeli $e$ jest mostem, to $\beta(G-e)=\beta(G)$;
+\item jeżeli $e$ nie jest mostem, to
+$\beta(G-e)=\beta(G)-1$.
+\end{enumerate}
+\end{stwierdzenie}
+
+\begin{proof}
+Usunięcie krawędzi zmniejsza $m$ o jeden
+i nie zmienia $n$. Jeśli $e$ jest mostem,
+liczba składowych zwiększa się dokładnie
+o jeden: $\beta(G-e)=(m-1)-n+(c+1)=m-n+c$.
+Jeśli $e$ nie jest mostem, liczba
+składowych pozostaje równa $c$, więc
+$\beta(G-e)=(m-1)-n+c=\beta(G)-1$.
+\end{proof}
+
+\section*{Podsumowanie części podstawowej}
+\addcontentsline{toc}{section}{Podsumowanie części podstawowej}
+
+W dwóch pierwszych rozdziałach merytorycznych wprowadziliśmy grafy bez
+odwoływania się do topologii algebraicznej. Znamy już ich
+podstawowe modele, stopnie wierzchołków i macierze, wiemy,
+jak budować drogi oraz rozpoznawać spójność i dwudzielność.
+Rozumiemy również, dlaczego drzewa są minimalnymi grafami
+spójnymi, a ich krawędzie stanowią szkielet dowolnego
+spójnego grafu. Najważniejszy wynik przygotowujący dalszą
+część ma postać $\dim\mathcal C(G)=m-n+c$. Jego
+interpretacja jako obliczenia homologii nad $\mathbb F_2$
+prowadzi do topologicznej teorii grafów.
+
+W następnym rozdziale wprowadzimy grafy skierowane i turnieje.
+Dalej rozbudujemy teorię spójności, cykle Eulera i skojarzenia,
+a następnie powrócimy do macierzy incydencji, przestrzeni cykli
+i operatora Laplace'a.

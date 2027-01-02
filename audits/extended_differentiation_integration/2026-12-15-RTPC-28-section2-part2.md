@@ -1,0 +1,12 @@
+# RTPC-28 — audyt naprawczy sekcji 2, partia 2 (15.12.2026)
+
+Przydział RTPC-DK01-28-2026-12-15; kontynuacja raportu 2026-12-15-RTPC-28-section2-part1.md, bez ponawiania poprzednich partii. Blob wejściowy 32d36aff191755436c46b4900dc7ceec431f1ed8, końcowy 911c05a087dcaa435b22f3f494dffddcaabd7200, commit 049252a1356e6827f9a846cf740a35aaee4c3670.
+
+- rtpc:lem:FTC-Lipschitz-Banach: R3 — doprecyzowano konstrukcję mierzalnego zbioru zbieżności ciągu funkcji prostych za pomocą warunku Cauchy'ego i zupełności; iloczyny przez funkcję charakterystyczną tego zbioru dają punktową aproksymację silnie mierzalnego przedstawiciela g. Oszacowanie przez stałą Lipschitza, całkowalność Bochnera na skończonym przedziale, skalarne Newtona–Leibniza (osobno części rzeczywista i urojona), przemienność z funkcjonałami i rozdzielanie punktów dają tożsamość bez założenia RNP. S3 — jawne ciało skalarów, typy ilorazów i funkcji prostych, przedstawiciel g, stała L, dziedzina i przeciwdziedzina skalaryzacji; końce przedziałów są zerowe. Zmieniono tytuł lematu na precyzyjniejszy, etykieta zachowana.
+- rtpc:lem:nonatomic-divisibility: R3 — poprawność konstrukcji przez lemat Zorna: porządek na klasach modulo zbiory zerowe jest dobrze określony i ma ograniczenia górne łańcuchów; przy mierze równej supremum wykorzystuje się skończoność miary i porównywalność klas. Maksymalność wymusza dokładnie zadaną miarę, inaczej można dołączyć dowolnie mały podzbiór dodatniej miary. Uzupełniono argument skończonego podziału, ograniczenie liczby odcięć i przypadki pustego oraz zerowego zbioru. S3 — dodatnia skończona miara, mierzalność podzbiorów, kwantyfikacja i typy.
+
+Dwa lematy, dwa dowody, zero przykładów. Statyczna kontrola: etykiety zachowane, zbilansowane środowiska; zmiany wyłącznie w partii. Potwierdzono wszystkie trzy cele odsyłaczy w RTPC-03 (8e17a40b15e2d5a461a8f089388c51553dfbc8e2) i RTPC-22 (0fd7a8e40ecd2149f495e405b1580a33b9b29aff). Bez uruchamiania pełnego resolvera i CI/PDF.
+
+Stan: audyt naprawczy 13/36 jednostek, 11/27 dowodów, 1/5 przykładów. R3/S3 — naprawy, nie czysty odczyt stabilizacyjny; 0/2. DG-01 in_progress, E0, bez awansu rejestrów i formalizacji.
+
+**RTPC-28 — Następnie:** audyt naprawczy sekcji 2, partia 3 — charakteryzacja RNP przez krzywe Lipschitza, dowód podstawowy (w szczególności implikacja (3) => (1) dla dowolnej skończonej miary). Alternatywny dowód przez część bezatomową w osobnej partii. Bez ponawiania wcześniejszych partii.

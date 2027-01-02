@@ -1,0 +1,523 @@
+% TA-26
+\chapter{Aproksymacja nieliniowa, n-wyrazowa i metody zachłanne}
+\chaptermark{Aproksymacja nieliniowa i n-wyrazowa}
+\label{ta:ch:nonlinear-approximation}
+\providecommand{\atlasref}[2]{#2}
+
+W aproksymacji liniowej wybieraliśmy jedną przestrzeń
+o ograniczonym wymiarze dla całej klasy funkcji.
+Aproksymacja nieliniowa pozwala dopasować wybór
+składników do konkretnej funkcji. Otrzymujemy
+w ten sposób inne kryteria regularności i czasami
+znacznie lepsze błędy. Badamy matematyczne własności
+wyboru składników, nie jego implementację numeryczną.
+
+\section{Słowniki i najlepsze przybliżenia n-wyrazowe}
+
+\begin{definicja}[Słownik i błąd n-wyrazowy]
+\label{ta:def:n-term-dictionary}
+Niech $H$ będzie rzeczywistą lub zespoloną przestrzenią
+Hilberta, $\mathbb K$ jej ciałem skalarów, a
+$\mathcal D\subset H$ zbiorem wektorów normy jeden,
+których otoczka liniowa jest gęsta.
+Dla $n\ge1$ całkowitego definiujemy
+\[
+ \Sigma_n(\mathcal D)=\left\{
+       \sum_{j=1}^m c_j g_j:
+       0\le m\le n,\ c_j\in\mathbb K,\ g_j\in\mathcal D\right\},
+ \qquad
+ \sigma_n(f;\mathcal D)=\inf_{g\in\Sigma_n(\mathcal D)}
+                             \|f-g\|_H .
+\]
+Dla $n=0$ przyjmujemy $\Sigma_0=\{0\}$.
+Zbiór $\Sigma_n$ nie musi być podprzestrzenią liniową:
+wybrane podprzestrzenie wymiaru $\le n$ zależą
+od aproksymowanego elementu.
+\end{definicja}
+
+\begin{twierdzenie}[Dokładna najlepsza aproksymacja w bazie ortonormalnej]
+\label{ta:thm:n-term-orthonormal}
+Niech $(e_j)_{j\ge1}$ będzie przeliczalną bazą
+ortonormalną przestrzeni Hilberta $H$,
+$f=\sum_{j\ge1}c_j e_j$ i $(c_j^*)_{j\ge1}$
+nierosnącym przestawieniem liczb $|c_j|$
+(z zerami po wyczerpaniu niezerowych współczynników).
+Dla słownika $\mathcal D=\{e_j\}$ zachodzi
+\[
+ \sigma_n(f;\mathcal D)^2=\sum_{j>n}(c_j^*)^2.
+\]
+Błąd realizuje suma $n$ składników o największych
+modułach współczynników (remisy dowolnie).
+\end{twierdzenie}
+\begin{proof}
+Dla ustalonego skończonego zbioru indeksów $\Lambda$
+najlepszym przybliżeniem $f$ przez kombinację
+$e_j$, $j\in\Lambda$, jest rzut ortogonalny
+$P_\Lambda f=\sum_{j\in\Lambda}c_j e_j$.
+Różnica $f-P_\Lambda f$ jest ortogonalna do tej
+podprzestrzeni, więc dla dowolnej kombinacji $g$
+na tych indeksach
+$\|f-g\|^2=\|f-P_\Lambda f\|^2+\|P_\Lambda f-g\|^2$.
+Z identyczności Parsevala
+\[
+ \|f-P_\Lambda f\|^2=
+                     \sum_{j\notin\Lambda}|c_j|^2.
+\]
+Minimalizacja ogona odpowiada maksymalizacji sumy
+$\sum_{j\in\Lambda}|c_j|^2$ przy $|\Lambda|\le n$.
+Współczynniki należą do $\ell^2$, więc dla każdego
+dodatniego progu tylko skończenie wiele ma moduł
+przekraczający ten próg. O ile ciąg niezerowych
+współczynników nie jest pusty, jego supremum modułów
+jest osiągane (dla dodatniego supremum bierzemy
+próg równy jego połowie). Usuwając kolejno
+maksymalny składnik otrzymujemy uporządkowanie
+wszystkich niezerowych współczynników: każdy pominięty
+współczynnik o module $a>0$ musiałby mieć przed sobą
+nieskończenie wiele współczynników o module $\ge a$,
+co przeczy sumowalności kwadratów.
+Suma $n$ największych modułów kwadratowych
+jest nie mniejsza od sumy dowolnych $n$ z nich.
+Zatem odpowiadający rzut osiąga najniższy błąd
+i ma wartość z tezy.
+\end{proof}
+
+\begin{twierdzenie}[Wybór największych współczynników w bazie Riesza]
+\label{ta:thm:n-term-riesz-basis}
+Niech $(e_j)$ będzie bazą Riesza przestrzeni Hilberta
+$H$, tzn. każdy $f$ ma jednoznaczne rozwinięcie
+$f=\sum_j c_j e_j$ z $c\in\ell^2$, a dla wszystkich
+skończonych ciągów $a$ zachodzi
+\[
+ A\sum_j|a_j|^2\le
+       \left\|\sum_j a_j e_j\right\|^2\le B\sum_j|a_j|^2
+       \qquad(0<A\le B<\infty).
+\]
+Zakładamy normalizację $\|e_j\|=1$.
+Dla $G_nf=\sum_{j\in\Lambda_n}c_j e_j$ z indeksami
+$n$ największych modułów współczynników
+\[
+ \sqrt A\left(\sum_{j>n}(c_j^*)^2\right)^{1/2}
+ \le\sigma_n(f;\mathcal D)
+ \le\|f-G_nf\|
+ \le\sqrt B\left(\sum_{j>n}(c_j^*)^2\right)^{1/2}.
+\]
+\end{twierdzenie}
+\begin{proof}
+Nierówności dla skończonych ciągów przechodzą do
+wszystkich ciągów $\ell^2$ przez granice
+sum częściowych (prawa nierówność zapewnia,
+że są one ciągami Cauchy'ego).
+Dla dowolnego przybliżenia $g=\sum_j d_j e_j$
+z co najwyżej $n$ niezerowymi $d_j$ mamy
+$\|f-g\|^2\ge A\sum_j|c_j-d_j|^2
+\ge A\sum_{j:d_j=0}|c_j|^2$.
+Ogon ten jest nie mniejszy od sumy po wyłączeniu
+$n$ największych współczynników, jak wykazano
+w poprzednim twierdzeniu.
+Stąd dolna granica po wzięciu kresu dolnego.
+Dla $G_n f$ różnica ma dokładnie współczynniki
+z ogona, więc górna nierówność Riesza daje
+ostatnie ograniczenie. W szczególności błąd
+wyboru największych współczynników jest co najwyżej
+$\sqrt{B/A}$ razy najlepszy błąd n-wyrazowy.
+\end{proof}
+
+\section{Słabe przestrzenie ciągów i klasy aproksymacyjne}
+
+\begin{definicja}[Słaba przestrzeń ciągów]
+\label{ta:def:weak-sequence-space}
+Dla $0<p<2$ i ciągu $c$ zbieżnego do zera definiujemy
+$\|c\|_{p,\infty}=\sup_{j\ge1}j^{1/p}c_j^*$.
+Zbiór ciągów, dla których ta wielkość jest skończona,
+oznaczamy $\ell^{p,\infty}$ (słaba przestrzeń $\ell^p$).
+Podana wielkość jest quasi-normą:
+nie zakładamy nierówności trójkąta ze stałą $1$. Dla $a,b$ z tej przestrzeni
+$ (a+b)^*_{2k-1}\le a_k^*+b_k^*$: poza co najwyżej
+$2(k-1)$ indeksami mamy jednocześnie
+$|a_j|\le a_k^*$ i $|b_j|\le b_k^*$.
+Jednorodność i dodatnia określoność są bezpośrednie.
+Dla każdego $m\ge1$ zastosowanie tej nierówności
+z $k=\lfloor(m+1)/2\rfloor$ daje
+$\|a+b\|_{p,\infty}\le 2^{1/p}(\|a\|_{p,\infty}+\|b\|_{p,\infty})$.
+\end{definicja}
+
+\begin{twierdzenie}[Charakterystyka szybkości aproksymacji n-wyrazowej]
+\label{ta:thm:n-term-weak-lp}
+Niech $0<p<2$ i $s=1/p-1/2>0$. Dla bazy ortonormalnej
+z \ref{ta:thm:n-term-orthonormal} zachodzi równoważność
+\[
+ \|f\|_2+\sup_{n\ge1} n^s\sigma_n(f;\mathcal D)
+                   \asymp \|(c_j)\|_{p,\infty}.
+\]
+Symbol $\|f\|_2$ oznacza tu normę hilbertowską.
+Analogiczna równoważność zachodzi dla znormalizowanej
+bazy Riesza z dodatkowymi stałymi zależnymi od $A,B$.
+\end{twierdzenie}
+\begin{proof}
+Niech $M=\|c\|_{p,\infty}<\infty$.
+Mamy $(c_j^*)^2\le M^2 j^{-2/p}$.
+Ponieważ $2/p>1$, z porównania szeregu z całką
+\[
+ \sum_{j>n}(c_j^*)^2
+       \le M^2\int_n^\infty t^{-2/p}\,\mathrm d\lambda_1(t)
+       =\frac{M^2}{2/p-1}n^{1-2/p}.
+\]
+Z twierdzenia o najlepszej aproksymacji wynika
+$\sup_n n^s\sigma_n(f;\mathcal D)\le C_p M$,
+a także $\|f\|^2=\sum_j|c_j|^2\le
+ M^2\sum_{j\ge1} j^{-2/p}\le C_p' M^2$.
+
+Odwrotnie, niech
+$B=\|f\|_2+\sup_{n\ge1} n^s\sigma_n(f;\mathcal D)$
+będzie skończone. Z monotoniczności przestawienia
+dla każdego $n\ge1$
+\[
+ n(c_{2n}^*)^2
+    \le \sum_{j=n+1}^{2n}(c_j^*)^2
+    \le \sigma_n(f;\mathcal D)^2
+    \le B^2n^{-2s}.
+\]
+Zatem $c_{2n}^*\le B n^{-s-1/2}=B n^{-1/p}$.
+Dla nieparzystych indeksów $j=2n+1$ stosujemy
+$c_{2n+1}^*\le c_{2n}^*$, zaś $c_1^*\le\|f\|_2$.
+Otrzymujemy $\sup_j j^{1/p}c_j^*\le C_p B$.
+Dla bazy Riesza oba oszacowania wynikają analogicznie
+z dwustronnego porównania w
+\ref{ta:thm:n-term-riesz-basis}, w tym
+$\|f\|\asymp\|c\|_{\ell^2}$.
+\end{proof}
+
+\begin{przyklad}[Aproksymacja liniowa i nieliniowa tej samej kuli]
+\label{ta:ex:n-term-l1-vs-width}
+W przestrzeni $\ell^2(\mathbb N)$ niech
+$K=\{c:\sum_{j\ge1}|c_j|\le1\}$, a $\mathcal D$
+będzie układem wektorów współrzędnościowych.
+Dla $n\ge1$ możemy nawet wyznaczyć dokładne supremum.
+Niech $a=c_{n+1}^*$. Z warunku $\sum_{j\ge1}c_j^*\le1$
+wynika $na\le1$ i $\sum_{j>n}c_j^*\le1-na$. Wówczas
+\[
+ \sigma_n(c;\mathcal D)^2=\sum_{j>n}(c_j^*)^2
+ \le a\sum_{j>n}c_j^*\le a(1-na)
+ =\frac1{4n}-n\left(a-\frac1{2n}\right)^2\le\frac1{4n}.
+\]
+Równość jest osiągana:
+wektor z $2n$ pierwszymi współczynnikami równymi
+$1/(2n)$ i resztą zerową należy do $K$,
+a z dokładnego wzoru
+$\sigma_n^2=n(1/(2n))^2=1/(4n)$.
+Zatem $\sup_{c\in K}\sigma_n(c;\mathcal D)=1/(2\sqrt n)$.
+
+Natomiast $d_n(K;\ell^2)=1$ dla każdego skończonego $n$.
+Istotnie, $K$ zawiera wszystkie wektory współrzędnościowe
+$e_j$. Dla podprzestrzeni $L$ wymiaru $m\le n$ z bazą
+ortonormalną $u_1,\ldots,u_m$ mamy
+$\|P_L e_j\|^2=\sum_{i=1}^m|\langle e_j,u_i\rangle|^2\to0$
+gdy $j\to\infty$, bo współczynniki każdego $u_i$
+należą do $\ell^2$.
+Zatem $\operatorname{dist}(e_j,L)=
+(1-\|P_L e_j\|^2)^{1/2}\to1$,
+co daje dolną granicę dla szerokości.
+Górna wynika z $K\subset B_{\ell^2}$ i wyboru
+$L=\{0\}$. Nieliniowy wybór $n$ składników daje
+tu znacznie lepszy wynik niż jedna przestrzeń wymiaru $n$.
+\end{przyklad}
+
+\section{Zachłanny wybór kierunków w przestrzeni Hilberta}
+
+\begin{definicja}[Słaby ortogonalny proces zachłanny]
+\label{ta:def:orthogonal-greedy-process}
+Niech $\mathcal D$ będzie słownikiem w $H$ i
+$0<\theta<1$ ustaloną stałą.
+Zaczynamy od $V_0=\{0\}$, $f_0=0$ i $r_0=f$.
+Jeżeli $r_j\ne0$, wybieramy $g_{j+1}\in\mathcal D$
+tak, aby
+\[
+ |\langle r_j,g_{j+1}\rangle|
+       \ge\theta\sup_{g\in\mathcal D}|\langle r_j,g\rangle|.
+\]
+Niech $V_{j+1}$ będzie przestrzenią rozpiętą przez
+$V_j$ i $g_{j+1}$, $f_{j+1}=P_{V_{j+1}} f$ rzutem
+ortogonalnym, a $r_{j+1}=f-f_{j+1}$.
+Jeżeli reszta jest zerowa, dalsze kroki pozostają stałe.
+\end{definicja}
+
+\begin{twierdzenie}[Zbieżność zachłanna na domkniętej otoczce absolutnie wypukłej]
+\label{ta:thm:orthogonal-greedy-atomic}
+Niech $M>0$ i
+\[
+ \mathcal A_M=
+ \overline{\left\{\sum_{i=1}^l a_i g_i:
+                       g_i\in\mathcal D,\ \sum_i|a_i|\le M\right\}}^H .
+\]
+Dla $f\in\mathcal A_M$ zachłanny proces z
+\ref{ta:def:orthogonal-greedy-process} spełnia
+\[
+ \|f-f_j\|\le\frac{M}{\sqrt{1+j\theta^2}} .
+\]
+W szczególności $f_j\in\Sigma_j(\mathcal D)$ i
+$\sigma_j(f;\mathcal D)\le M/\sqrt{1+j\theta^2}$.
+\end{twierdzenie}
+\begin{proof}
+Jeżeli $r_j\ne0$, to supremum korelacji jest dodatnie
+z gęstości otoczki liniowej słownika. Wybór z czynnikiem
+$\theta<1$ jest więc możliwy na mocy definicji supremum,
+nie trzeba zakładać, że maksimum jest osiągane.
+Z ortogonalności $r_j\perp V_j$ mamy
+$\langle r_j,f\rangle=\|r_j\|^2$ (dla iloczynu skalarnego
+liniowego w pierwszym argumencie równość zachodzi
+także nad $\mathbb C$). Dla $a=\sum_i a_i g_i$ z
+$\sum_i|a_i|\le M$ nierówność trójkąta daje
+$|\langle r_j,a\rangle|\le
+ M\sup_{g\in\mathcal D}|\langle r_j,g\rangle|$.
+Z ciągłości funkcjonału przechodzimy do domknięcia
+i podstawiamy $a=f$. Wynika
+$|\langle r_j,g_{j+1}\rangle|\ge
+\theta\|r_j\|^2/M$.
+
+W przestrzeni $V_{j+1}$ znajduje się wektor otrzymany
+przez dodanie do $f_j$ rzutu reszty na prostą
+rozpiętą przez jednostkowy $g_{j+1}$.
+Ponieważ $f_{j+1}$ jest najlepszym przybliżeniem w $V_{j+1}$,
+z identyczności Pitagorasa dla rzutu reszty na prostą
+\[
+ \|r_{j+1}\|^2
+      \le\|r_j\|^2-|\langle r_j,g_{j+1}\rangle|^2
+      \le\|r_j\|^2-\frac{\theta^2}{M^2}\|r_j\|^4 .
+\]
+Ponadto $\|f\|\le M$ z domkniętej otoczki,
+więc dla $u_j=\|r_j\|^2/M^2$ mamy $0\le u_j\le1$.
+Jeżeli $u_{j+1}>0$, to $u_j>0$
+i $\theta^2u_j<1$. Z nierówności
+$u_{j+1}\le u_j(1-\theta^2u_j)$ wynika
+\[
+ \frac1{u_{j+1}}\ge\frac1{u_j(1-\theta^2u_j)}
+                    \ge\frac1{u_j}+\theta^2,
+\]
+bo $1/(1-v)\ge1+v$ dla $0\le v<1$.
+Indukcja daje $u_j\le1/(1+j\theta^2)$
+(w przypadku wystąpienia zera nierówność od tej
+chwili jest trywialna).
+Wymiar przestrzeni wybranej po $j$ krokach
+nie przekracza $j$ i każdy jej element jest
+kombinacją co najwyżej $j$ wybranych atomów.
+Otrzymujemy obie tezy.
+\end{proof}
+
+\begin{przyklad}[Słownik w przestrzeni z jądrem reprodukującym]
+\label{ta:ex:n-term-rkhs}
+Niech $\mathcal H\ne\{0\}$ będzie przestrzenią Hilberta
+z jądrem reprodukującym $K$ na zbiorze $X$.
+Dla punktów z $K(x,x)>0$ bierzemy
+$g_x=K(\cdot,x)/\sqrt{K(x,x)}$.
+Z własności jądra
+\atlasref{OP-25::prop:op25-kernel-properties}{OP-25}
+są to wektory normy jeden z gęstą otoczką liniową
+(wektory odpowiadające $K(x,x)=0$ są zerowe).
+W zachłannym wyborze kierunku korelacja reszty
+wynosi dokładnie
+$|\langle r_j,g_x\rangle|
+=|r_j(x)|/\sqrt{K(x,x)}$.
+Jeżeli $f$ należy do domkniętej otoczki absolutnie
+wypukłej tych jednostkowych wektorów w skali $M$,
+to \ref{ta:thm:orthogonal-greedy-atomic}
+daje błąd w normie przestrzeni Hilberta
+nie większy od $M/\sqrt{1+j\theta^2}$.
+Nie zakładamy automatycznie tego warunku dla każdego
+elementu $\mathcal H$.
+\end{przyklad}
+
+\begin{przyklad}[Słownik nieortogonalny i brak dokładnej optymalności wyboru]
+\label{ta:ex:greedy-not-best}
+W $\mathbb R^3$ niech słownik zawiera
+$e_1,e_2,g=(e_1+e_2+e_3)/\sqrt3$.
+Te trzy wektory tworzą gęstą otoczkę liniową (całą
+trójwymiarową przestrzeń). Dla $f=e_1+e_2$
+największa korelacja początkowej reszty jest z $g$,
+bo $\langle f,g\rangle=2/\sqrt3>1
+=|\langle f,e_1\rangle|=|\langle f,e_2\rangle|$.
+Zatem wersja zachłanna wybierająca największą korelację
+wybierze $g$ jako pierwszy wektor.
+Po drugim kroku może wybrać $e_1$ lub $e_2$;
+sama ponowna korelacja z $g$ jest zerowa z rzutowania.
+Ani $\operatorname{span}(g,e_1)$, ani
+$\operatorname{span}(g,e_2)$ nie zawiera $f$:
+współczynnik $g$ musiałby być zerowy, żeby wyeliminować
+współrzędną $e_3$, lecz wtedy brakuje drugiego wektora
+współrzędnościowego. Zatem zachłanny błąd po dwóch
+krokach jest dodatni, mimo że $\sigma_2(f)=0$.
+Twierdzenie o zbieżności zachłannej nie jest
+twierdzeniem o dokładnej najlepszości przy każdym $n$.
+\end{przyklad}
+
+\section{Wieloskalowy model falkowy}
+
+\begin{definicja}[Znormalizowane funkcje Haara]
+\label{ta:def:n-term-haar}
+W $L^2([0,1],\lambda_1)$ odnajdujemy bazę Haara
+z \atlasref{FA-17::ex:haar-basis27}{AF-17}.
+Dla półotwartego przedziału dyadycznego
+$I_{j,k}=[k2^{-j},(k+1)2^{-j})$,
+$j\ge0$, $0\le k<2^j$, niech $I^-_{j,k}$ i
+$I^+_{j,k}$ będą jego lewą i prawą połową.
+Znormalizowane funkcje to
+\[
+ \psi_{j,k}=2^{j/2}(\chi_{I^-_{j,k}}-\chi_{I^+_{j,k}}),
+ \qquad \psi_* =1 .
+\]
+Wraz z $\psi_*$ tworzą bazę ortonormalną:
+każda ma normę jeden i zerową średnią dla indeksów $(j,k)$,
+a gdy nośniki dwóch funkcji nie są rozłączne,
+jeden przedział jest zawarty w połowie drugiego,
+więc iloczyn skalarny znika z zerowej średniej
+funkcji o drobniejszej skali. Zupełność wynika z dowodu własności bazy Schaudera
+w cytowanym przykładzie AF-17 dla $p=2$: dodatnie
+przeskalowanie wektorów nie zmienia ich otoczki liniowej.
+\end{definicja}
+
+\begin{twierdzenie}[Aproksymacja n-wyrazowa funkcji Höldera w bazie Haara]
+\label{ta:thm:n-term-haar-holder}
+Niech $0<\alpha\le1$ i $f\in C^{0,\alpha}([0,1])$
+z półnormą Höldera
+$[f]_\alpha=\sup_{x\ne y}|f(x)-f(y)|/|x-y|^\alpha$.
+Dla współczynników w znormalizowanej bazie Haara
+zachodzi
+\[
+ |\langle f,\psi_{j,k}\rangle|
+            \le [f]_\alpha\,2^{-j(\alpha+1/2)}.
+\]
+W konsekwencji dla $p=(\alpha+1/2)^{-1}$ i ciągu
+współczynników tej bazy (wraz ze stałą)
+$c\in\ell^{p,\infty}$ i
+$\sigma_n(f;\mathcal D_{\mathrm H})\le
+ C_\alpha(\|f\|_2+[f]_\alpha)n^{-\alpha}$.
+\end{twierdzenie}
+\begin{proof}
+Niech $c=k2^{-j}$ i $h=2^{-j}$.
+Z definicji funkcji i podstawienia w drugiej połowie
+\[
+ \langle f,\psi_{j,k}\rangle=
+       2^{j/2}\int_c^{c+h/2}
+                (f(x)-f(x+h/2))\,\mathrm d\lambda_1(x).
+\]
+Z warunku Höldera moduł nie przekracza
+$2^{j/2}(h/2)[f]_\alpha(h/2)^\alpha
+\le[f]_\alpha 2^{-j(\alpha+1/2)}$.
+Na poziomie $j$ jest $2^j$ funkcji.
+Niech $\beta=\alpha+1/2$, $B=[f]_\alpha$.
+Jeżeli $B=0$, wszystkie te współczynniki znikają,
+a więc $\|c\|_{p,\infty}=|c_*|\le\|f\|_2$.
+W przeciwnym razie dla $0<u\le B$ wybieramy
+całkowite $J\ge0$ z $2^{J}\le(B/u)^{1/\beta}<2^{J+1}$.
+Dla $j>J$ wszystkie współczynniki mają moduł $<u$.
+Liczba współczynników o module $\ge u$ jest zatem
+nie większa od $1+\sum_{j=0}^J2^j=2^{J+1}$,
+gdzie dodatkowa jedynka uwzględnia średnią.
+Współczynnik stały ma moduł $\le\|f\|_2$.
+Powyższe oszacowanie liczby współczynników daje
+$c_m^*\le C_\alpha(B+\|f\|_2)m^{-\beta}$:
+jeśli $c_m^*>0$, podstawiamy $u=c_m^*$,
+dla $u>B$ co najwyżej jeden element może być tak duży,
+a dla $u\le B$ nierówność $m\le2(B/u)^{1/\beta}$
+daje wzór. W szczególności $p=1/\beta<2$,
+a z \ref{ta:thm:n-term-weak-lp} mamy
+$s=1/p-1/2=\alpha$. 
+\end{proof}
+
+\begin{figure}[!htbp]
+\centering
+\begin{tikzpicture}[x=11cm,y=1.5cm,font=\small]
+ \begin{scope}
+  \fill[orange!25] (.25,1)--({1/3},1)--({1/3},{2/3})--(.25,{2/3})--cycle;
+  \fill[orange!25] ({1/3},0)--(.375,0)--(.375,{2/3})--({1/3},{2/3})--cycle;
+  \draw[gray!65] (0,-.08)--(1,-.08);
+  \foreach \x in {0,.125,.25,.375,.5,.625,.75,.875,1}
+   {\draw[gray!55] (\x,-.12)--(\x,.07);}
+  \draw[blue!70!black,very thick] (0,1)--(.25,1)--(.25,{2/3})--(.375,{2/3})--(.375,0)--(1,0);
+  \draw[black,dashed] (0,1)--({1/3},1)--({1/3},0)--(1,0);
+  \node[right] at (0,1.55) {Regularny podział: osiem komórek};
+  \node[above right,inner sep=1pt] at ({1/3},1) {$1/3$};
+  \node[below] at (0,-.12) {$0$};
+  \node[below] at (1,-.12) {$1$};
+ \end{scope}
+ \begin{scope}[yshift=-3.5cm]
+  \fill[orange!25] (.25,1)--({1/3},1)--({1/3},{2/3})--(.25,{2/3})--cycle;
+  \fill[orange!25] ({1/3},0)--(.375,0)--(.375,{2/3})--({1/3},{2/3})--cycle;
+  \draw[gray!65] (0,-.08)--(1,-.08);
+  \foreach \x in {0,.25,.375,.5,1}
+   {\draw[gray!75,thick] (\x,-.12)--(\x,.07);}
+  \draw[blue!70!black,very thick] (0,1)--(.25,1)--(.25,{2/3})--(.375,{2/3})--(.375,0)--(1,0);
+  \draw[black,dashed] (0,1)--({1/3},1)--({1/3},0)--(1,0);
+  \node[right] at (0,1.55) {Adaptacyjny podział: cztery komórki};
+  \node[above right,inner sep=1pt] at ({1/3},1) {$1/3$};
+  \node[below] at (0,-.12) {$0$};
+  \node[below] at (1,-.12) {$1$};
+ \end{scope}
+\end{tikzpicture}
+\caption{Aproksymacja skoku w $1/3$ (linia przerywana).
+Rzut na osiem regularnych komórek oraz wybór stałej i
+trzech niezerowych współczynników falkowych dają dokładnie
+tę samą funkcję (linia niebieska). Na komórce
+$[1/4,3/8)$ średnia ma wartość $2/3$, a poza nią
+przybliżenie jest dokładne. Kwadrat błędu w obu
+przypadkach wynosi $1/36$.}
+\label{ta:fig:haar-jump-adaptive}
+\end{figure}
+
+\begin{przyklad}[Dokładna aproksymacja wieloskalowa skoku]
+\label{ta:ex:n-term-haar-jump}
+Niech $f=\chi_{[0,1/3)}$ na $[0,1]$.
+Na każdym poziomie $j$ tylko jeden przedział $I_{j,k}$
+zawiera punkt $1/3$ we wnętrzu; na pozostałych
+$f$ jest prawie wszędzie stała i współczynnik falkowy
+jest zerowy. W przedziale przecinającym skok
+ułamek długości od jego lewego końca do $1/3$
+równa się $1/3$ lub $2/3$, ponieważ części ułamkowe
+$2^j/3$ mają naprzemiennie te wartości.
+W przypadku pierwszej połowy współczynnik
+$\langle f,\psi_{j,k}\rangle$ wynosi $2^{j/2} h/3$;
+w drugim przypadku też $2^{j/2}(h-h\cdot2/3)$,
+gdzie $h=2^{-j}$. Zatem na każdym poziomie
+jedyny niezerowy współczynnik ma moduł
+$\frac13\,2^{-j/2}$.
+Współczynnik funkcji stałej $\psi_*$ wynosi $1/3$.
+Z twierdzenia \ref{ta:thm:n-term-orthonormal}
+dla $n\ge1$ otrzymujemy dokładnie
+\[
+ \sigma_n(f;\mathcal D_{\mathrm H})^2=
+      \frac19\sum_{j=n-1}^\infty 2^{-j}
+      =\frac{2^{2-n}}9.
+\]
+Dla $n=1$ można wybrać stałą lub pierwszy
+współczynnik, które mają ten sam moduł; dla większego $n$
+wybieramy stałą oraz pierwsze $n-1$ poziomów.
+Jest to tempo wykładnicze względem liczby aktywnych
+składników.
+
+Natomiast rzut na ustaloną przestrzeń wszystkich
+funkcji stałych na dyadycznych komórkach długości
+$h=2^{-m}$ (wymiar $2^m$) ma błąd tylko na komórce
+przecinającej skok. Jeżeli udział długości po lewej
+stronie skoku wynosi $\tau\in\{1/3,2/3\}$,
+rzut na tej komórce ma wartość $\tau$,
+a kwadrat błędu jest $h[\tau(1-\tau)^2+(1-\tau)\tau^2]
+=h\tau(1-\tau)=2h/9$.
+Norma błędu wynosi zatem
+$\sqrt2\,2^{-m/2}/3$, czyli ma rząd odwrotności
+pierwiastka z wymiaru $2^m$.
+Dla tego przykładu baza wieloskalowa pozwala
+adaptacyjnie wybierać tylko komórki z osobliwością.
+Na rysunku~\ref{ta:fig:haar-jump-adaptive} dla $m=3$
+wystarcza stała oraz trzy niezerowe funkcje Haara.
+Kolejno przecinamy komórki $[0,1)$, $[0,1/2)$
+i $[1/4,1/2)$; powstają cztery komórki
+$[0,1/4)$, $[1/4,3/8)$, $[3/8,1/2)$, $[1/2,1)$.
+\end{przyklad}
+
+
+
+
+Pełne charakterystyki n-wyrazowe nieokresowych
+przestrzeni Besowa z \atlasref{HA-24::def:ha-besov}{HA-24}
+wymagają odpowiednich baz falkowych i warunków momentów.
+Powyższe dowody nie zakładają ich dla ogólnych słowników.

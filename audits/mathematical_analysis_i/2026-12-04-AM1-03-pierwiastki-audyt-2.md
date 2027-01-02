@@ -1,0 +1,24 @@
+# AM1-03 — drugi czysty audyt konstrukcji pierwiastków (04.12.2026)
+
+Zakres: siedem jednostek roboczego fragmentu, dowody oraz identyfikacja przekroju sqrt(2). Dokument i zależności zgodne z pierwszym audytem.
+- audits/mathematical_analysis_i/2026-12-04-AM1-03-pierwiastki-roboczy.md: 118e1d6288ca01427c4d81d83621e92684ab8712
+- audits/mathematical_analysis_i/2026-12-04-AM1-03-pierwiastki-audyt-1.md: ed95b64c0dfa6e62b42b45a364301c2259483fa5
+- chapters/pl/mathematical_analysis_i/03-ciala-uporzadkowane-i-zupelnosc.tex: 20dd1e184652006ff72411fa7d95bca49e55397b
+- chapters/pl/mathematical_analysis_i/01-konstrukcja-systemow-liczbowych.tex: 75488e7e0ab4f72fe260628ad1c234bcd0c36f78
+- chapters/pl/mathematical_analysis_i/02-konstrukcja-liczb-rzeczywistych.tex: 9af44491b9065eed4ae3ff6aef11358419137612
+
+## Ponowny odczyt
+- ma1:lem:power-bound: różnica potęg jest sumą teleskopową także dla n=1 i x=0. Każdy z n składników mieści się między zerem a M^(n-1), gdy 0<=x<=y<=M. Mnożenie przez nieujemną różnicę nie odwraca oszacowania. Dla x<y pierwszy składnik jest dodatni, również dla n=1, więc przyrost jest dodatni.
+- ma1:thm:positive-root: dla a=0 jedyne nieujemne rozwiązanie to zero. Przy a>0 sprawdzono ograniczenie M=1+a, dodatni świadek u=min(1,a)/2 oraz 0<s<=M z zupełności. Wybór h w pierwszym przypadku gwarantuje 0<=s<s+h<=M+1; w drugim 0<s-h<s<=M+1. Oba zastosowania lematu mają tę samą dodatnią stałą C. W pierwszym przypadku s+h należy do E, w drugim s-h jest jego ograniczeniem górnym, co przeczy definicji kresu. Żaden krok nie wymaga ciągłości ani potęg wymiernych. Jednoznaczność z przyrostu potęgi.
+- ma1:thm:root-equation: a=0 i n>=1 wyklucza niezerowy pierwiastek przez brak dzielników zera. Dla a>0 mamy s>0; przy parzystym n dokładnie dwa różne rozwiązania, przy nieparzystym tylko s. Dla a<0 parzysty n nie daje rozwiązania, nieparzysty daje dokładnie -s dla s^n=-a. Zmiana znaku i parzystość wynikają z AM1-01; nie przeniesiono definicji pierwiastka parzystego na ujemne liczby.
+- ma1:def:real-nth-root: określona dziedzina D_n i wybór jedynego rozwiązania w niej są zgodne z klasyfikacją. Wartości dla stopnia 1, argumentów 0 i 1 oraz nieparzystość funkcji dla nieparzystego n są poprawne. Nie mylimy pojedynczej wartości pierwiastka parzystego z dwuelementowym zbiorem rozwiązań równania.
+- ma1:thm:root-order: bijektywność i ścisły wzrost na D_n obejmują pary nieujemne, pary ujemne przy nieparzystym n i przejście przez zero. Odwrotność zachowuje ścisły porządek. Wzór na pierwiastek z x^n jest poprawny także przy x<0 i x=0; dla n parzystego konieczna jest wartość bezwzględna.
+- ma1:thm:root-laws: produkty i ilorazy pozostają w D_n, a ich n-te potęgi mają żądane wartości. Przy ilorazie niezerowy mianownik b gwarantuje niezerowy pierwiastek. Dla k=0 dopuszczono a=0 zgodnie z konwencją potęg naturalnych; dla k<0 wykluczono zero. Prawa iterowania potęg z AM1-01 obowiązują w R i dają wynik przez jednoznaczność. Dziedzina złożenia pierwiastków: przy a>=0 dowolne stopnie, przy a<0 oba nieparzyste. Sprawdzono dowód równoważności z nieparzystością iloczynu i przynależność złożenia do D_mn. Nie użyto prawa pierwiastkowania poza jego dziedziną.
+- ma1:cor:root-degree-order: dla a>1 pierwiastki są większe od 1, dla 0<a<1 leżą między 0 i 1. Porównanie v^m z v^n odwraca się dokładnie przy przejściu z podstawy większej od 1 do podstawy z (0,1). Rosnący pierwiastek stopnia m zachowuje nierówność i odzyskuje v z v^m. Porównanie z a wynika ze stopnia 1, z równością przy m=1. Dla a=0,1 wszystkie stopnie dają tę samą wartość. Nie sformułowano bezpodstawnego wniosku dla ujemnych argumentów.
+- Zachowany komentarz: przekrój A z AM1-02 odpowiada dokładnie liczbom wymiernym mniejszym od sqrt(2); dla q>=0 wynika to z porządku kwadratów, dla q<0 z dodatniości pierwiastka. Zachowano sens odsyłaczy oraz wcześniejszych etykiet.
+- DG-01: odczytano wszystkie jednostki, dowody, komentarze i przypadki brzegowe. Nie znaleziono koniecznej korekty ani bezwzględnej potrzeby dodatkowego przykładu. Nie przyznano odbioru całego rozdziału.
+
+## Pomocnicza kontrola rachunkowa
+Dokładna arytmetyka wymierna na parach BigInt: 23 różne podstawy z liczników -4..4 i mianowników 1..4, w tym 12 nieujemnych, stopnie 1..6 i wykładniki całkowite -4..4 w dopuszczalnych przypadkach. Sprawdzono znak, ścisły porządek potęg na D_n, potęgi iloczynu i ilorazu, iterowanie, złożenie na dokładnych potęgach, porządek względem stopnia oraz tożsamość teleskopową i jej oszacowanie. 9138 asercji, 0 niepowodzeń. Test dotyczy skończonych danych wymiernych i algebraicznych tożsamości, nie dowodzi istnienia dowolnych pierwiastków rzeczywistych ani nie zastępuje CI.
+
+Wynik: drugi czysty audyt 2/3 (stabilizacja 2/2). Bez zmiany treści i bez integracji. Kolejny etap: osobny krytyczny audyt potwierdzający oraz kontrola etykiet całego tomu przed integracją. CI, PDF i E3 całego AM1-03 pozostają otwarte. Audyt asystenta, nie niezależna recenzja człowieka.

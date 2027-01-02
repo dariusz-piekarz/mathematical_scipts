@@ -1,6 +1,24 @@
 \chapter{Całka Wienera dla deterministycznych funkcji}
 \label{ch:wiener-integral}
-\paragraph{Odsyłacze międzytomowe.} Własności procesu Wienera przypomina tom II, rozdział~\ref{II-ch:wiener}, a całkowanie Monte Carlo i redukcję wariancji omawia tom IV, rozdział~\ref{IV-ch:monte-carlo}.
+\providecommand{\atlasref}[2]{#2}
+\paragraph{Odsyłacze międzytomowe.}
+Własności procesu Wienera przypomina tom II, rozdział o procesie
+Wienera\IfFileExists{probability_volume_ii.aux}{ (rozdział~\ref{II-ch:wiener})}{},
+a całkowanie Monte Carlo i redukcję wariancji omawia tom IV,
+rozdział o metodach Monte Carlo\IfFileExists{probability_volume_iv.aux}{ (rozdział~\ref{IV-ch:monte-carlo})}{}.
+
+W całym rozdziale $T>0$, $(\Omega,\calF,\Prob)$ jest przestrzenią
+probabilistyczną z filtracją $(\calF_t)_{t\ge0}$ spełniającą
+warunki zwykłe, a $W=(W_t)_{t\ge0}$ jest rzeczywistym standardowym
+procesem Wienera względem tej filtracji. W szczególności $W_0=0$,
+$W$ jest adaptowany, ma ciągłe trajektorie i dla $0\le s<t$
+przyrost $W_t-W_s$ jest niezależny od $\calF_s$.
+Przez $L^2([0,T])$ rozumiemy rzeczywistą przestrzeń klas funkcji
+kwadratowo całkowalnych względem miary Lebesgue'a $\lambda_1$
+ograniczonej do $[0,T]$, a przez $L^2(\Omega)$ przestrzeń
+względem $\Prob$. Wszystkie całki względem $W$ są konstruowane
+poniżej jako granice w $L^2(\Omega)$, nie jako całki Lebesgue'a
+względem miary trajektorii.
 
 \section{Dlaczego nie zaczynamy od Riemanna--Stieltjesa?}
 Dla gładkiej funkcji $g$ klasyczne wyrażenie
@@ -19,7 +37,7 @@ Co ciekawe, \emph{losowość} pozwoli ten brak regularności pokonać.
 
 \begin{przyklad}[Dlaczego punkt próbkowania ma znaczenie]
 Weźmy podział $\pi=\{0=t_0<\cdots<t_n=T\}$ i oznaczmy
-$\Delta_kW=W_{t_{k+1}}-W_{t_k}$. Z tożsamości
+$\Delta_kW=W_{t_{k+1}}-W_{t_k}$. Z identyczności
 $W_{t_{k+1}}^2-W_{t_k}^2=2W_{t_k}\Delta_kW+(\Delta_kW)^2$
 wynika dokładnie
 \[
@@ -42,6 +60,8 @@ stosujemy wartości funkcji podcałkowej dostępne \emph{przed} przyrostem.
 \end{przyklad}
 
 \begin{center}
+\begin{minipage}{0.95\linewidth}
+\centering
 \begin{tikzpicture}[>=Latex,x=1.05cm,y=0.9cm]
 \draw[->] (0,0)--(8.3,0) node[right] {$t$};
 \draw[->] (0,-1.45)--(0,2.35) node[above] {$w(t)$};
@@ -56,6 +76,7 @@ stosujemy wartości funkcji podcałkowej dostępne \emph{przed} przyrostem.
 \node[align=left,scale=.85] at (4.1,2.05) {Przyrost jest znany dopiero\\po osiągnięciu prawego końca};
 \end{tikzpicture}
 \par\smallskip\small Schemat przyrostów: reguła lewego końca nie korzysta z przyszłych wartości procesu.
+\end{minipage}
 \end{center}
 
 \section{Funkcje schodkowe i pierwszy wzór całkowy}
@@ -100,11 +121,11 @@ wspólnego podziału i dodanie współczynników.
 Dla dowolnych $f,g\in\calS_T$ zachodzą
 \[
 \E I_W(f)=0,\qquad
-\E[I_W(f)I_W(g)]=\int_0^T f(t)g(t)\,\dd t.
+\E[I_W(f)I_W(g)]=\int_0^T f(t)g(t)\,\mathrm d\lambda_1(t).
 \tag{1.2}\label{eq:wienscalar}
 \]
 Ponadto $I_W(f)$ ma rozkład normalny
-$\Normal(0,\int_0^Tf(t)^2\,\dd t)$,
+$\Normal(0,\int_0^Tf(t)^2\,\mathrm d\lambda_1(t))$,
 przy czym wariancja zero oznacza rozkład skupiony w zerze.
 \end{twierdzenie}
 \begin{proof}
@@ -120,7 +141,7 @@ $\E(\Delta_kW)^2=t_{k+1}-t_k$. Zatem
 \E[I_W(f)I_W(g)]
 =\sum_{j,k}a_jb_k\E[\Delta_jW\Delta_kW]
 =\sum_k a_kb_k(t_{k+1}-t_k)
-=\int_0^Tfg\,\dd t.
+=\int_0^Tf(t)g(t)\,\mathrm d\lambda_1(t).
 \]
 Na koniec przyrosty $\Delta_kW$ są niezależnymi zmiennymi
 normalnymi, a ich kombinacja liniowa jest normalna.
@@ -133,23 +154,46 @@ $a_k$ i $b_k$ przed wartość oczekiwaną, ponieważ były liczbami.
 Dla losowych współczynników nie jest to dopuszczalne.
 W rozdziale drugim użyjemy w zamian warunkowania względem
 $\calF_{t_k}$ oraz niezależności przyszłego przyrostu od tej
-$\sigma$-algebry. Właśnie to prowadzi do przewidywalności.
+$\sigma$-ciała. Właśnie to prowadzi do przewidywalności.
 \end{uwaga}
 
-\section{Domknięcie przestrzeni: definicja dla funkcji kwadratowalnych}
+\section{Domknięcie przestrzeni: definicja dla funkcji kwadratowo całkowalnych}
 \begin{lemat}[Gęstość funkcji schodkowych]
 Przestrzeń $\calS_T$ jest gęsta w $L^2([0,T])$.
 \end{lemat}
 \begin{proof}
-Wskaźniki przedziałów półotwartych generują $\calB([0,T])$.
-Ich skończone kombinacje liniowe są gęste w $L^2$:
-po pierwsze, wskaźniki zbiorów borelowskich można
-aproksymować w $L^2$ wskaźnikami skończonych sum przedziałów
-(z regularności miary Lebesgue'a); po drugie,
-każdą funkcję z $L^2$ przybliża się funkcjami prostymi,
-najpierw przez obcięcie, a potem przez kwantyzację jej wartości.
-Po wspólnym rozdrobnieniu przedziałów wszystkie aproksymacje
-należą do $\calS_T$.
+Niech $E\subset[0,T]$ będzie zbiorem mierzalnym
+względem miary Lebesgue'a, a $\varepsilon>0$.
+Z regularności miary Lebesgue'a wybieramy zwarty $K\subset E$
+i otwarty względnie $U\supset E$ takie, że
+$\lambda_1(U\setminus K)<\varepsilon^2$.
+Każdy punkt $K$ ma względnie otwarty przedział zawarty w $U$;
+ze zwartości wystarczy skończona ich rodzina. Ich sumę $V$
+można zamienić na skończoną sumę przedziałów półotwartych
+$V'$ z dokładnością do skończonego zbioru końców.
+Mamy $K\subset V\subset U$, a zatem
+\[
+ \norm{\ind E-\ind{V'}}_2^2
+ =\lambda_1(E\mathbin{\triangle}V')<\varepsilon^2.
+\]
+Po rozdrobnieniu przedziałów $\ind{V'}$ należy do $\calS_T$
+jako klasa w $L^2$.
+
+Dla dowolnego $f\in L^2$ obcięcie
+$f^{(m)}=\max(-m,\min(m,f))$ spełnia
+$\norm{f-f^{(m)}}_2\to0$ przez zbieżność zmajoryzowaną
+kwadratów różnic przez $|f|^2$. Dzieląc $[-m,m]$
+na przedziały długości nie większej od $1/m$ i zastępując
+wartości $f^{(m)}$ lewymi końcami, otrzymujemy funkcję prostą
+$g_m$ z $\norm{g_m-f^{(m)}}_2\le\sqrt T/m$.
+Dla ustalonej funkcji prostej
+$g_m=\sum_{j=1}^{r_m}c_j\ind{E_j}$ przybliżamy każdy wskaźnik
+powyższą konstrukcją z błędem normy mniejszym od
+$1/(m(1+\sum_j|c_j|))$.
+Nierówność trójkąta daje schodkową kombinację z błędem
+mniejszym od $1/m$ w normie $L^2$.
+Wspólne rozdrobnienie przedziałów jest skończone.
+Zatem otrzymany ciąg z $\calS_T$ zbiega do $f$.
 \end{proof}
 
 \begin{twierdzenie}[Całka Wienera w $L^2$]\label{th:wiener-extension}
@@ -182,18 +226,28 @@ podprzestrzeni $\calS_T$, to przez ciągłość zgadzałoby się
 wszędzie.
 \end{proof}
 
+Od tej chwili zapisujemy
+\[
+ \int_0^T f(t)\,\dd W_t:=I_W(f),\qquad
+ \int_a^b f(t)\,\dd W_t:=I_W(f\ind{(a,b]})
+ \quad (0\le a\le b\le T).
+\]
+Druga definicja obejmuje również funkcję z $L^2([a,b])$,
+przedłużoną przez zero poza $(a,b]$.
+Wartości w pojedynczych punktach nie wpływają na wynik.
+
 \begin{twierdzenie}[Gaussowskość i kowariancja całki]\label{th:wiener-gaussian}
 Dla dowolnych $f_1,\ldots,f_m\in L^2([0,T])$ wektor
 $(I_W(f_1),\ldots,I_W(f_m))$ jest centrowanym wektorem gaussowskim
 z macierzą kowariancji
-$\big(\int_0^T f_i(t)f_j(t)\,\dd t\big)_{i,j=1}^m$.
+$\big(\int_0^T f_i(t)f_j(t)\,\mathrm d\lambda_1(t)\big)_{i,j=1}^m$.
 W szczególności
 \[
 \E e^{iuI_W(f)}=\exp\left(-\frac{u^2}{2}\norm{f}_2^2\right),
 \quad u\in\R.
 \tag{1.4}
 \]
-Jeżeli $\int_0^Tfg\,\dd t=0$, to $I_W(f)$ i $I_W(g)$
+Jeżeli $\int_0^Tf(t)g(t)\,\mathrm d\lambda_1(t)=0$, to $I_W(f)$ i $I_W(g)$
 są niezależne.
 \end{twierdzenie}
 \begin{proof}
@@ -205,7 +259,7 @@ charakterystycznych daje $I_W(h)\sim\Normal(0,\norm{h}_2^2)$.
 Każda kombinacja liniowa wektora całek jest więc normalna,
 co stanowi definicję wspólnej gaussowskości. Wzór na kowariancję
 wynika z polaryzacji izometrii:
-$\E I_W(f)I_W(g)=\int_0^Tfg\,\dd t$.
+$\E I_W(f)I_W(g)=\int_0^Tf(t)g(t)\,\mathrm d\lambda_1(t)$.
 Dla wektora gaussowskiego nieskorelowanie dwóch współrzędnych
 implikuje niezależność, co daje ostatnie stwierdzenie.
 \end{proof}
@@ -216,6 +270,12 @@ do zbioru miary Lebesgue'a zero, to $I_W(f)$ i $I_W(g)$
 są niezależne. Dla $0\le a<b\le T$ mamy
 $I_W(\ind{(a,b]})=W_b-W_a$.
 \end{wniosek}
+\begin{proof}
+Iloczyn $fg$ znika prawie wszędzie, więc kowariancja
+$I_W(f)$ i $I_W(g)$ jest zerowa. Twierdzenie
+\ref{th:wiener-gaussian} daje niezależność. Druga
+równość wynika bezpośrednio z definicji całki dla funkcji schodkowej.
+\end{proof}
 
 \begin{przyklad}[Od funkcji stałej do funkcji wykładniczej]
 Dla $f\equiv1$ mamy $I_W(f)=W_T\sim\Normal(0,T)$.
@@ -223,48 +283,55 @@ Dla $f=\ind{(a,b]}$ otrzymujemy przyrost Wienera.
 Dla $f(t)=e^{-\lambda t}$, $\lambda>0$, wynik jest
 zmienną normalną o średniej zero i wariancji
 \[
-\int_0^Te^{-2\lambda t}\,\dd t
+\int_0^Te^{-2\lambda t}\,\mathrm d\lambda_1(t)
 =\frac{1-e^{-2\lambda T}}{2\lambda}.
 \]
 Łatwo w ten sposób znaleźć rozkład całki mimo braku
 klasycznego całkowania wzdłuż trajektorii.
 \end{przyklad}
 
-\begin{zadanie}[Rozkład całki i niezależność]
-Obliczyć prawo losowej zmiennej
-$X=\int_0^T(2t-T)\,\dd W_t$ oraz ustalić,
-czy jest ona niezależna od $W_T$.
+\begin{przyklad}[Rozkład całki i niezależność]
+Rozważmy losową zmienną
+$X=\int_0^T(2t-T)\,\dd W_t$ i wyznaczmy jej prawo oraz zależność od $W_T$.
 
-\emph{Rozwiązanie.}
+\emph{Obliczenia.}
 Z twierdzenia \ref{th:wiener-gaussian} zmienna $X$ ma rozkład
 normalny $\Normal(0,\sigma^2)$, gdzie
-$\sigma^2=\int_0^T(2t-T)^2\,\dd t=T^3/3$.
+$\sigma^2=\int_0^T(2t-T)^2\,\mathrm d\lambda_1(t)=T^3/3$.
 Ponadto
-$\Cov(X,W_T)=\int_0^T(2t-T)\cdot1\,\dd t=0$.
+$\Cov(X,W_T)=\int_0^T(2t-T)\cdot1\,\mathrm d\lambda_1(t)=0$.
 Para $(X,W_T)$ jest wspólnie gaussowska, zatem jej
 współrzędne są niezależne. Samo zerowanie się kowariancji
 bez wspólnej gaussowskości nie wystarczyłoby do tego wniosku.
-\end{zadanie}
+\end{przyklad}
 
 
-\begin{zadanie}[Osobliwość funkcji podcałkowej]
-Ustalić, dla jakich $\alpha\in\R$ istnieje całka Wienera
-$X_\alpha=\int_0^Tt^{-\alpha}\,\dd W_t$, a dla jakich
-nie może powstać jako granica całek obciętych
+\begin{przyklad}[Osobliwość funkcji podcałkowej]
+Dla $\alpha\in\R$ rozważmy wyrażenie
+$X_\alpha=\int_0^Tt^{-\alpha}\,\dd W_t$.
+Zbadamy, kiedy istnieje ono jako całka Wienera,
+oraz czy całki obcięte
 $\int_\varepsilon^Tt^{-\alpha}\,\dd W_t$
-w prawdopodobieństwie, gdy $\varepsilon\downarrow0$.
+mają granicę w prawdopodobieństwie, gdy $\varepsilon\downarrow0$.
 
-\emph{Rozwiązanie.} Funkcja $t^{-\alpha}$ należy do
+\emph{Obliczenia.} Funkcja $t^{-\alpha}$ należy do
 $L^2([0,T])$ wtedy i tylko wtedy, gdy
-$\int_0^Tt^{-2\alpha}\,\dd t<\infty$, czyli
+$\int_0^Tt^{-2\alpha}\,\mathrm d\lambda_1(t)<\infty$, czyli
 $2\alpha<1$. Dla $\alpha<1/2$ całka istnieje,
 a jej rozkład jest normalny ze średnią zero i wariancją
 $T^{1-2\alpha}/(1-2\alpha)$.
+Izometria daje
+\[
+ \E\left|X_\alpha-\int_\varepsilon^T t^{-\alpha}\,\dd W_t\right|^2
+ =\int_0^\varepsilon t^{-2\alpha}\,\mathrm d\lambda_1(t)
+ =\frac{\varepsilon^{1-2\alpha}}{1-2\alpha}\longrightarrow0.
+\]
+W tym przypadku zbieżność zachodzi zatem nawet w $L^2$.
 
-Jeżeli $\alpha\ge1/2$, to dla każdego $\varepsilon>0$
+Jeżeli $\alpha\ge1/2$, to dla każdego $0<\varepsilon<T$
 zmienna $X_\varepsilon:=\int_\varepsilon^T t^{-\alpha}\,\dd W_t$
 jest normalna z wariancją
-$v_\varepsilon=\int_\varepsilon^Tt^{-2\alpha}\,\dd t$,
+$v_\varepsilon=\int_\varepsilon^Tt^{-2\alpha}\,\mathrm d\lambda_1(t)$,
 która dąży do nieskończoności. Ponieważ
 $X_\varepsilon/\sqrt{v_\varepsilon}\sim\Normal(0,1)$,
 dla każdego ustalonego $R>0$ zachodzi
@@ -275,9 +342,9 @@ a więc nie może zbiegać w prawdopodobieństwie do
 skończonej zmiennej losowej. W ten sposób warunek
 $f\in L^2$ otrzymuje także konkretne znaczenie:
 zapobiega nieograniczonemu wzrostowi wariancji.
-\end{zadanie}
+\end{przyklad}
 
-\begin{przyklad}[Ziarno wykładnicze i początek procesu Ornsteina--Uhlenbecka]
+\begin{przyklad}[Jądro wykładnicze i początek procesu Ornsteina--Uhlenbecka]
 Dla $\lambda>0$ i $t\in[0,T]$ rozważmy
 $X_t:=\int_0^te^{-\lambda(t-s)}\,\dd W_s$.
 Dla każdej ustalonej chwili $t$ funkcja
@@ -285,13 +352,13 @@ $s\mapsto e^{-\lambda(t-s)}\ind{(0,t]}(s)$
 jest deterministyczna i należy do $L^2([0,T])$.
 Stąd $X_t$ jest centrowaną zmienną normalną, a
 \[
-\Var(X_t)=\int_0^te^{-2\lambda(t-s)}\,\dd s
+\Var(X_t)=\int_0^te^{-2\lambda(t-s)}\,\mathrm d\lambda_1(s)
 =\frac{1-e^{-2\lambda t}}{2\lambda}.
 \]
 Dla $0\le s\le t$ izometria spolaryzowana daje
 \[
 \Cov(X_s,X_t)
-=\int_0^s e^{-\lambda(s-u)}e^{-\lambda(t-u)}\,\dd u
+=\int_0^s e^{-\lambda(s-u)}e^{-\lambda(t-u)}\,\mathrm d\lambda_1(u)
 =e^{-\lambda(t-s)}\frac{1-e^{-2\lambda s}}{2\lambda}.
 \]
 Otrzymaliśmy bez rozwiązywania równania stochastycznego
@@ -313,30 +380,50 @@ $(\calF_t)$ i ma ciągłą modyfikację. Dla $0\le s\le t\le T$
 zachodzą
 \[
 \E[M_t^f\mid\calF_s]=M_s^f,\qquad
-\E[M_s^fM_t^f]=\int_0^sf(u)^2\,\dd u.
+\E[M_s^fM_t^f]=\int_0^sf(u)^2\,\mathrm d\lambda_1(u).
 \tag{1.5}
 \]
 Przyrost $M_t^f-M_s^f$ jest niezależny od $\calF_s$
-i ma rozkład $\Normal(0,\int_s^tf(u)^2\,\dd u)$.
+i ma rozkład $\Normal(0,\int_s^tf(u)^2\,\mathrm d\lambda_1(u))$.
 \end{twierdzenie}
 \begin{proof}
 Najpierw załóżmy, że $f$ jest schodkowa. Przyrost
 $M_t^f-M_s^f$ jest deterministyczną kombinacją przyrostów
-procesu Wienera na $(s,t]$. Jest więc niezależny od $\calF_s$
-i ma średnią zero. Zatem własność martyngałowa zachodzi.
+procesu Wienera na $(s,t]$ (rozdrobnienie zawiera $s,t$).
+Wektor tych kolejnych przyrostów jest niezależny od
+$\calF_s$: dla iloczynu ograniczonych funkcji kolejnych
+przyrostów warunkujemy względem początku ostatniego
+przyrostu, wyłączamy jego średnią i powtarzamy aż do $s$.
+Równość na prostokątach, rozszerzona twierdzeniem
+o klasie monotonicznej, daje niezależność wektora.
+Zmienna $M_t^f$ jest $\calF_t$-mierzalna, a przyrost
+$M_t^f-M_s^f$ jest niezależny od $\calF_s$ i ma średnią zero.
+Zatem własność martyngałowa zachodzi.
 Dla ogólnego $f$ wybierzmy $f_n\in\calS_T$ z
 $\norm{f_n-f}_2\to0$. Z izometrii wynika
 $M_t^{f_n}\to M_t^f$ w $L^2$ dla każdego $t$.
+Podciąg zbiegający prawie na pewno daje $\calF_t$-mierzalną
+wersję granicy, przy czym zupełność filtracji umożliwia
+dowolną zmianę na zbiorze zerowym.
 Warunkowa wartość oczekiwana jest kontrakcją w $L^1$,
 więc przechodząc do granicy otrzymujemy
 $\E[M_t^f\mid\calF_s]=M_s^f$. Jednocześnie rozkład
 i niezależność przyrostu od $\calF_s$ wynikają z granicy
 w $L^2$ oraz faktu, że zmienne niezależne od danej
-$\sigma$-algebry zachowują tę własność przy zbieżności
-według prawdopodobieństwa (wystarczy sprawdzić równość
-oczekiwań $\E[g(Y_n)\ind A]=\E g(Y_n)\Prob(A)$ dla
-$A\in\calF_s$, a następnie przejść do granicy dla
-granicznie ograniczonych ciągłych $g$). Wzór na kowariancję
+$\sigma$-ciała zachowują tę własność przy zbieżności
+według prawdopodobieństwa. Istotnie, dla
+$Y_n=M_t^{f_n}-M_s^{f_n}$, $Y=M_t^f-M_s^f$
+i $A\in\calF_s$ zachodzi
+$\E[g(Y_n)\ind A]=\E g(Y_n)\Prob(A)$ dla każdej
+ograniczonej ciągłej $g:\R\to\R$.
+Z ciągłości $g(Y_n)\to g(Y)$ według prawdopodobieństwa,
+a wspólne ograniczenie daje zbieżność w $L^1$.
+Przechodzimy więc do granicy w tej identyczności.
+Otrzymana równość dla wszystkich takich $g$ rozszerza się
+na wskaźniki zbiorów borelowskich, przez przybliżanie
+wskaźników zbiorów domkniętych ograniczonymi funkcjami
+ciągłymi i twierdzenie o klasie monotonicznej.
+To dokładnie niezależność $Y$ od $\calF_s$. Wzór na kowariancję
 wynika z \eqref{eq:wienscalar} po domknięciu.
 
 Ciągłość trajektorii wymaga osobnego argumentu. Dla
@@ -352,18 +439,72 @@ Nierówność Cauchy'ego--Schwarza i twierdzenie o monotonicznej
 zbieżności pokazują, że suma supremów różnic jest skończona
 prawie na pewno. Wobec tego podciąg zbiega jednostajnie
 prawie na pewno do procesu o ciągłych trajektoriach.
-Dla każdego ustalonego $t$ granica zgadza się z $M_t^f$
-w $L^2$, a więc jest jego modyfikacją.
+Dla każdego ustalonego $t$ granica prawie na pewno
+zgadza się z granicą w $L^2$, czyli z $M_t^f$, przez
+jednoznaczność granicy w prawdopodobieństwie.
+Jednolity zbiór zerowy należy do $\calF_0$; przyjmując
+na nim trajektorię zerową, otrzymujemy adaptowaną ciągłą
+modyfikację. Jest ona jedyna z dokładnością do
+nierozróżnialności przez zgodność na przeliczalnym
+zbiorze gęstym i ciągłość. Z nierówności Fatou i tej
+samej nierówności Dooba dla podciągu otrzymujemy ponadto
+\[
+ \E\sup_{0\le t\le T}|M^{f_n}_t-M^f_t|^2
+ \le4\norm{f_n-f}_2^2 .
+\]
+Zatem cały ciąg zbiega nie tylko w ustalonych chwilach,
+ale też w normie maksymalnej $L^2$.
 \end{proof}
 
-\begin{uwaga}[Zmiana czasu]
-Funkcja $A_f(t):=\int_0^tf(u)^2\,\dd u$ jest ciągła
-i niemalejąca. Rozkłady skończeniewymiarowe procesu $M^f$
-są takie same jak procesu $B_{A_f(t)}$, gdzie $B$
-jest standardowym ruchem Browna na odpowiednio rozszerzonej
-przestrzeni czasu. Jest to równość \emph{praw procesów},
-a nie stwierdzenie $M_t^f=B_{A_f(t)}$ dla ustalonego
-wcześniej, niezależnego ruchu Browna.
+\begin{twierdzenie}[Deterministyczna zmiana czasu i nawias]
+\label{thm:rp3-01-time-change}
+Dla ciągłej wersji $M^f$ oznaczmy
+$A_f(t)=\int_0^t f(u)^2\,\mathrm d\lambda_1(u)$.
+Prawo $M^f$ na $C_0([0,T])$ jest prawem
+$(B_{A_f(t)})_{0\le t\le T}$, gdzie $B$ jest standardowym
+ruchem Browna zdefiniowanym co najmniej do czasu $A_f(T)$.
+Ponadto jego wariacja kwadratowa i przewidywalny nawias wynoszą
+\[
+ [M^f]_t=\langle M^f\rangle_t=A_f(t).
+\]
+\end{twierdzenie}
+\begin{proof}
+Całka funkcji nieujemnej z $L^1$ definiuje absolutnie ciągłe
+niemalejące $A_f$ z $A_f(0)=0$.
+Proces $M^f$ jest gaussowski: dla dowolnych $t_1,\ldots,t_m$
+wektor jego wartości jest wektorem całek Wienera
+z funkcji $f\ind{(0,t_i]}$. Z poprzedniego twierdzenia
+ma średnią zero i macierz kowariancji z elementem
+$A_f(\min(t_i,t_j))$. Wektor wartości $B_{A_f(t_i)}$
+jest również gaussowski, o tej samej średniej
+i tej samej macierzy kowariancji, ponieważ $A_f$ jest
+niemalejące. Równość praw skończeniewymiarowych
+daje równość praw na $C_0([0,T])$, ponieważ jego borelowskie
+$\sigma$-ciało jest generowane przez ewaluacje na
+przeliczalnym zbiorze gęstym (przestrzeń $C_0$ jest domkniętą
+podprzestrzenią przestrzeni wszystkich ciągłych trajektorii; \atlasref{P2-15::thm:rp2-15-c-polish}{twierdzenie o przestrzeni ciągłych trajektorii z tomu II}). Obejmuje to także przypadek $A_f(T)=0$,
+w którym obydwa procesy są identycznie zerowe.
+
+Względem danej filtracji przyrost
+$M^f_t-M^f_s$ jest niezależny od $\calF_s$,
+o średniej zero i wariancji $A_f(t)-A_f(s)$.
+Rozwijając kwadrat i warunkując, dostajemy
+\[
+ \E[(M^f_t)^2\mid\calF_s]=(M^f_s)^2+A_f(t)-A_f(s).
+\]
+Zatem $(M^f)^2-A_f$ jest martyngałem. Proces $A_f$
+jest ciągły, przewidywalny, niemalejący i zeruje się w $0$.
+Jednoznaczność nawiasu ciągłego lokalnego martyngału
+(\atlasref{P2-13::thm:general-bracket}{twierdzenie o wariacji kwadratowej})
+daje $[M^f]=A_f$; zgodność z przewidywalnym nawiasem
+wynika także z rozkładu Dooba--Meyera z tomu II.
+Jest to równość z dokładnością do nierozróżnialności.
+\end{proof}
+
+\begin{uwaga}
+Równość praw po zmianie czasu nie oznacza identyczności
+$M_t^f=B_{A_f(t)}$ dla wcześniej ustalonego niezależnego
+ruchu Browna $B$.
 \end{uwaga}
 
 \section{Całkowanie przez części i granica sum}
@@ -372,7 +513,7 @@ Jeżeli $f:[0,T]\to\R$ jest funkcją absolutnie ciągłą
 i $f'\in L^2([0,T])$, to
 \[
 \int_0^T f(t)\,\dd W_t
-=f(T)W_T-\int_0^T f'(t)W_t\,\dd t
+=f(T)W_T-\int_0^T f'(t)W_t\,\mathrm d\lambda_1(t)
 \quad\text{prawie na pewno}.
 \tag{1.6}\label{eq:ibp-det}
 \]
@@ -385,32 +526,36 @@ suma Wienera spełnia dyskretne całkowanie przez części:
 \sum_{k=0}^{n-1}f(t_k)\Delta_kW
 =f(T)W_T-\sum_{k=0}^{n-1}W_{t_{k+1}}(f(t_{k+1})-f(t_k))
 \]
-jest dokładną tożsamością teleskopową, ponieważ $W_0=0$.
+jest dokładną identycznością teleskopową, ponieważ $W_0=0$.
 Wystarczy zatem zbadać granice obu stron. Funkcje $f_n(t)=f(t_k)$ dla
 $t\in(t_k,t_{k+1}]$ zbiegają jednostajnie do $f$,
 a więc w $L^2([0,T])$. Lewa strona zbiega zatem do
 $I_W(f)$ w $L^2(\Omega)$.
 Ponieważ $f$ jest absolutnie ciągła,
-$\Delta_k f=\int_{t_k}^{t_{k+1}}f'(u)\,\dd u$,
+$\Delta_k f=\int_{t_k}^{t_{k+1}}f'(u)\,\mathrm d\lambda_1(u)$,
 a więc druga suma jest równa
-$\int_0^T W_{r_n(u)}f'(u)\,\dd u$,
+$\int_0^T W_{r_n(u)}f'(u)\,\mathrm d\lambda_1(u)$,
 gdzie $r_n(u)$ jest prawym końcem przedziału zawierającego $u$.
 Ciągłość trajektorii $W$ zapewnia jednostajną zbieżność
 $W_{r_n(u)}\to W_u$ prawie na pewno. Ponieważ
-$\int_0^T|f'(u)|\,\dd u<\infty$, suma zbiega niemal
-na pewno do $\int_0^TW_uf'(u)\,\dd u$.
+$\int_0^T|f'(u)|\,\mathrm d\lambda_1(u)<\infty$, suma zbiega niemal
+na pewno do $\int_0^TW_uf'(u)\,\mathrm d\lambda_1(u)$.
 Granice w prawdopodobieństwie są jednoznaczne, co daje tezę.
 \end{proof}
 
 \begin{przyklad}[Ważona całka z procesu Wienera]
 Dla $f(t)=t$ otrzymujemy
-$\int_0^Tt\,\dd W_t=T W_T-\int_0^TW_t\,\dd t$.
+$\int_0^Tt\,\dd W_t=T W_T-\int_0^TW_t\,\mathrm d\lambda_1(t)$.
 Losowa zmienna po lewej ma rozkład
-$\Normal(0,\int_0^Tt^2\,\dd t)=\Normal(0,T^3/3)$.
-Nie mylimy jej ze zwykłą całką $\int_0^TW_t\,\dd t$.
-Co ciekawe, obie zmienne mają ten sam rozkład normalny
-$\Normal(0,T^3/3)$, a nawet tę samą kowariancję
-$T^2/2$ z $W_T$. Nie są jednak równe:
+$\Normal(0,\int_0^Tt^2\,\mathrm d\lambda_1(t))=\Normal(0,T^3/3)$.
+Nie mylimy jej ze zwykłą całką $\int_0^TW_t\,\mathrm d\lambda_1(t)$.
+Ponowne zastosowanie \eqref{eq:ibp-det}
+do $f(t)=T-t$ daje
+$\int_0^T W_t\,\mathrm d\lambda_1(t)=I_W(T-\cdot)$.
+Dlatego obie zmienne mają rozkład $\Normal(0,T^3/3)$,
+a ich kowariancje z $W_T=I_W(1)$ są równe
+$\int_0^Tt\,\mathrm d\lambda_1(t)=T^2/2$ oraz
+$\int_0^T(T-t)\,\mathrm d\lambda_1(t)=T^2/2$. Nie są jednak równe:
 na mocy \eqref{eq:ibp-det} ich różnica to
 $\int_0^T(2t-T)\,\dd W_t$, mająca wariancję
 $T^3/3>0$. To przykład pokazujący, że jednakowy
@@ -450,19 +595,19 @@ w czasie euklidesowym. Formalna całka Feynmana o oscylacyjnym
 czynniku $\exp(iS/\hbar)$ wymaga innej konstrukcji.
 \end{uwaga}
 
-\begin{zadanie}[Całka funkcyjna dla pola pod trajektorią]\label{zad:area-char}
-Obliczyć dla $u\in\R$ całkę
+\begin{przyklad}[Całka funkcyjna dla pola pod trajektorią]\label{zad:area-char}
+Dla $u\in\R$ obliczymy całkę
 \[
 \int_{C_0([0,T])}
-\exp\left(iu\int_0^T w(s)\,\dd s\right)\,\dd\mu_W(w).
+\exp\left(iu\int_0^T w(s)\,\mathrm d\lambda_1(s)\right)\,\dd\mu_W(w).
 \]
-\emph{Rozwiązanie.}
-Kładziemy $A_T=\int_0^TW_s\,\dd s$.
+\emph{Obliczenia.}
+Kładziemy $A_T=\int_0^TW_s\,\mathrm d\lambda_1(s)$.
 Z \eqref{eq:ibp-det} zastosowanego do $f(s)=T-s$
 wynika $A_T=I_W(T-\cdot)$, ponieważ $(T-s)'=-1$
 i $f(T)=0$. Jest to zmienna normalna o średniej zero
 i wariancji
-$\int_0^T(T-s)^2\,\dd s=T^3/3$.
+$\int_0^T(T-s)^2\,\mathrm d\lambda_1(s)=T^3/3$.
 Zatem jej funkcja charakterystyczna wynosi
 \[
 \E e^{iuA_T}=\exp\left(-\frac{u^2T^3}{6}\right).
@@ -470,13 +615,16 @@ Zatem jej funkcja charakterystyczna wynosi
 Otrzymaliśmy całkę po nieskończeniewymiarowej przestrzeni
 trajektorii, sprowadzając ją do funkcji charakterystycznej
 jednej normalnej zmiennej losowej.
-\end{zadanie}
+\end{przyklad}
 
 \begin{przyklad}[Całka cylindryczna]
-Niech $0<t_1<\cdots<t_m\le T$ i
-$F(w)=\varphi(w(t_1),\ldots,w(t_m))$ dla ograniczonej
-funkcji borelowskiej $\varphi:\R^m\to\R$.
-Wówczas $\int F\,\dd\mu_W$ jest zwykłą
+Niech $0<t_1<\cdots<t_m\le T$, a
+$\varphi:\R^m\to\R$ będzie ograniczoną funkcją borelowską.
+Definiujemy funkcjonał cylindryczny
+\[
+ F(w)=\varphi(w(t_1),\ldots,w(t_m)).
+\]
+Wówczas $\int_{C_0([0,T])} F(w)\,\dd\mu_W(w)$ jest zwykłą
 $m$-wymiarową całką względem wspólnego rozkładu
 $(W_{t_1},\ldots,W_{t_m})$. Jest to rozkład gaussowski
 z macierzą kowariancji $K_{ij}=\min(t_i,t_j)$.
@@ -492,6 +640,53 @@ każdego $\omega$ odwzorowanie
 $f\mapsto I_W(f)(\omega)$ jest ograniczonym funkcjonałem
 liniowym na $L^2([0,T])$. Takie stwierdzenie byłoby fałszywe.
 
+\begin{twierdzenie}[Rozwinięcie całki w bazie ortonormalnej]
+\label{thm:rp3-01-isonormal-series}
+Niech $(e_n)_{n\ge1}$ będzie bazą ortonormalną
+rzeczywistej przestrzeni $L^2([0,T])$,
+a $Z_n=I_W(e_n)$. Wtedy $(Z_n)$ jest ciągiem
+niezależnych zmiennych o rozkładzie $\Normal(0,1)$.
+Dla każdego $f\in L^2([0,T])$ zachodzi
+\[
+ I_W(f)=\sum_{n=1}^{\infty}
+ \langle f,e_n\rangle_{L^2([0,T])} Z_n
+\]
+w $L^2(\Omega)$ oraz prawie na pewno
+(dla każdego ustalonego $f$ osobno).
+Błąd kwadratowy sumy częściowej jest równy
+$\sum_{n>N}|\langle f,e_n\rangle|^2$.
+\end{twierdzenie}
+\begin{proof}
+Dla dowolnej skończonej listy $Z_1,\ldots,Z_N$
+twierdzenie~\ref{th:wiener-gaussian} daje
+wspólnie gaussowski wektor o macierzy kowariancji
+jednostkowej. Jego funkcja charakterystyczna jest
+iloczynem funkcji charakterystycznych standardowych
+rozkładów normalnych, więc współrzędne są niezależne.
+Skoro to zachodzi dla każdego $N$, cały ciąg jest niezależny.
+
+Jeżeli $c_n=\langle f,e_n\rangle_{L^2([0,T])}$,
+to z identyczności Parsevala
+$f_N=\sum_{n=1}^N c_ne_n\to f$ w $L^2([0,T])$
+oraz $\norm{f-f_N}_2^2=\sum_{n>N}c_n^2$.
+Liniowość i izometria dają
+\[
+ \E\left|I_W(f)-\sum_{n=1}^N c_n Z_n\right|^2
+ =\norm{f-f_N}_2^2.
+\]
+Kwadraty współczynników są sumowalne, dlatego sumy
+częściowe są martyngałem w filtracji generowanej
+przez $Z_1,\ldots,Z_N$, ograniczonym w $L^2$.
+\atlasref{P1-15::ch:nadmartyngaly}{Twierdzenie o martyngałach ograniczonych w $L^2$ z tomu I} daje zbieżność prawie na pewno oraz w $L^2$
+do pewnej zmiennej. Jednoznaczność granicy w $L^2$
+identyfikuje ją z $I_W(f)$.
+\end{proof}
+
+Powyższe rozwinięcie nie pozwala zastąpić kwantyfikatora
+„dla każdego ustalonego $f$ prawie na pewno”
+kwantyfikatorem „prawie na pewno dla wszystkich $f$”
+z dodatkowym wymaganiem ograniczoności funkcjonału.
+
 \begin{twierdzenie}[Brak jednoczesnej ścieżkowej ciągłości]
 Nie istnieje zbiór $\Omega_0\subset\Omega$ o
 $\Prob(\Omega_0)=1$ i rodzina ograniczonych liniowych
@@ -503,14 +698,14 @@ $L_\omega(f)=I_W(f)(\omega)$ zachodzi niemal na pewno
 \begin{proof}
 Niech $(e_n)_{n\ge1}$ będzie układem ortonormalnym zupełnym
 w $L^2([0,T])$; taka baza istnieje, ponieważ jest to
-separowalna przestrzeń Hilberta. Z twierdzenia
+ośrodkowa przestrzeń Hilberta. Z twierdzenia
 \ref{th:wiener-gaussian} wynika, że
 $Z_n:=I_W(e_n)$ są niezależnymi zmiennymi o rozkładzie
 $\Normal(0,1)$. Ponieważ baza jest przeliczalna, możemy
 wybrać wspólny zbiór pełnego prawdopodobieństwa, na którym
 $L_\omega(e_n)=Z_n(\omega)$ dla wszystkich $n$.
 Jeżeli $L_\omega$ jest ograniczonym funkcjonałem liniowym,
-na mocy twierdzenia Riesza istnieje $h_\omega\in L^2([0,T])$
+na mocy twierdzenia Riesza o reprezentacji funkcjonałów istnieje $h_\omega\in L^2([0,T])$
 taka, że $L_\omega(f)=\langle f,h_\omega\rangle$.
 Nierówność Bessela daje wtedy
 $\sum_{n\ge1}Z_n(\omega)^2\le\norm{h_\omega}_2^2<\infty$.
@@ -525,13 +720,53 @@ prawie na pewno, sprzeczność.
 Zapis heurystyczny $\dd W_t=\xi(t)\,\dd t$ sugeruje,
 że całkujemy $f$ względem \emph{białego szumu} $\xi$.
 Powyższe twierdzenie wyjaśnia, dlaczego $\xi$ nie może
-być zwykłą losową funkcją z $L^2([0,T])$. Można jednak
-zdefiniować biały szum jako losowy obiekt uogólniony,
-który działa na funkcjach testowych; ścisłą teorię
-dystrybucji losowych rozwiniemy w dalszej części tomu.
+być zwykłą losową funkcją z $L^2([0,T])$.
 \end{uwaga}
 
-\section{Podsumowanie konstrukcji i zadania}
+\begin{twierdzenie}[Biały szum jako pochodna dystrybucyjna procesu Wienera]
+\label{thm:rp3-01-white-noise}
+Dla każdej ciągłej trajektorii $W(\omega)$ określamy
+dystrybucję $\xi_\omega$ na $(0,T)$ przez
+\[
+ \langle\xi_\omega,\varphi\rangle
+ =-\int_0^T W_t(\omega)\varphi'(t)\,\mathrm d\lambda_1(t),
+ \qquad \varphi\in C_c^\infty((0,T)).
+\]
+Dla każdego ustalonego $\varphi$ wartość ta jest zmienną losową
+i $\langle\xi,\varphi\rangle=I_W(\varphi)$ prawie na pewno.
+Każda skończona rodzina takich wartości jest wspólnie gaussowska,
+ze średnimi zero i kowariancją
+\[
+ \E[\langle\xi,\varphi\rangle\langle\xi,\psi\rangle]
+ =\int_0^T\varphi(t)\psi(t)\,\mathrm d\lambda_1(t).
+\]
+\end{twierdzenie}
+\begin{proof}
+Na wspólnym zbiorze pełnej miary trajektorie są ciągłe;
+na jego dopełnieniu przyjmujemy zerowy funkcjonał.
+Dla ustalonego zwartego $K\subset(0,T)$ oraz funkcji
+testowej $\varphi$ o nośniku w $K$ mamy
+\[
+ |\langle\xi_\omega,\varphi\rangle|
+ \le \norm{W(\omega)}_\infty\lambda_1(K)
+        \sup_{t\in K}|\varphi'(t)|.
+\]
+Jest to oszacowanie przez półnormę rzędu jeden
+w przestrzeni funkcji testowych o ustalonym nośniku.
+Liniowość i te oszacowania dla każdego $K$ dają dystrybucję
+w sensie topologii funkcji testowych (\atlasref{DT-03::thm:distribution-estimate19}{kryterium ciągłości dystrybucji}).
+Mierzalność każdej wartości wynika z granic sum Riemanna
+dla ciągłego iloczynu. Ponieważ $\varphi$ znika w otoczeniu
+obu końców, deterministyczne całkowanie przez części
+\eqref{eq:ibp-det} daje $I_W(\varphi)$.
+Dla dowolnej skończonej listy tworzymy wspólny zbiór
+pełnej miary i stosujemy twierdzenie
+\ref{th:wiener-gaussian}. Otrzymujemy wspólną normalność
+i wzór na kowariancję. Ta realizacja dystrybucyjna nie
+przeczy brakowi ciągłego funkcjonału na $L^2$.
+\end{proof}
+
+\section{Podsumowanie konstrukcji}
 Konstrukcja całki Wienera opiera się na trzech zasadach:
 niezależnych normalnych przyrostach, izometrii w $L^2$
 i zupełności tej przestrzeni. Umożliwia ona całkowanie
@@ -540,17 +775,16 @@ dla losowej funkcji podcałkowej zależnej od wartości
 procesu w chwili $t$. Tę trudność rozwiążemy przez
 warunkowanie względem informacji dostępnej do czasu $t$.
 
-\begin{zadanie}[Niezależne całki z niepokrywających się przedziałów]
-Dla $0<a<b<c<T$ wyznaczyć rozkład wektora
+\begin{przyklad}[Niezależne całki z niepokrywających się przedziałów]
+Dla $0<a<b<c<T$ rozważmy rozkład wektora
 $(X,Y)$, gdzie $X=\int_a^b t\,\dd W_t$,
-$Y=\int_b^c (t-b)\,\dd W_t$. Czy jego współrzędne
-są niezależne?
+$Y=\int_b^c (t-b)\,\dd W_t$. Wykażemy niezależność współrzędnych.
 
-\emph{Rozwiązanie.} Jest to wektor centrowany gaussowski.
+\emph{Obliczenia.} Jest to wektor centrowany gaussowski.
 Wariancje wynoszą $\Var(X)=(b^3-a^3)/3$ oraz
 $\Var(Y)=(c-b)^3/3$, a kowariancja jest równa zero,
 gdyż iloczyn funkcji podcałkowych znika niemal wszędzie.
 Stąd $X$ i $Y$ są niezależne. Wspólny punkt $b$ nie
 wpływa na wynik, ponieważ ma zerową miarę Lebesgue'a.
-\end{zadanie}
+\end{przyklad}
 

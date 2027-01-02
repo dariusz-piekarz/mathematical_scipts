@@ -1,0 +1,911 @@
+\chapter{Jądra probabilistyczne, regularne rozkłady warunkowe i dezintegracja}
+\label{ch:probability-kernels}
+
+\section{Od warunkowania pojedynczej funkcji do rodziny miar}
+
+Warunkowa wartość oczekiwana z rozdziału~\ref{ch:condexp}
+jest określona z dokładnością do zbioru prawdopodobieństwa zero.
+Dla każdego zdarzenia $A$ możemy więc osobno określić
+$\Prob(A\mid\mathcal G)$. Nie wynika jeszcze, że po ustaleniu
+obserwacji wszystkie te liczby jednocześnie tworzą miarę:
+zbiory wyjątkowe mogą zależeć od $A$, a rodzina wszystkich
+zdarzeń na ogół nie jest przeliczalna. Jądro probabilistyczne
+pozwala zapisać ten dodatkowy warunek. Rozwiniemy konstrukcję
+miar, regularne rozkłady warunkowe, dezintegrację bez dzielenia
+przez prawdopodobieństwo pojedynczej obserwacji i odrębną
+konstrukcję praw trajektorii z zadanych jąder.
+
+\begin{definicja}[Jądro probabilistyczne]
+\label{def:rp1-16-kernel}
+Niech $(S,\mathcal S)$ i $(T,\mathcal T)$ będą niepustymi
+przestrzeniami mierzalnymi. \emph{Jądrem probabilistycznym}
+z $S$ do $T$ nazywamy funkcję
+$K:S\times\mathcal T\to[0,1]$ taką, że:
+\begin{enumerate}
+\item dla każdego $s\in S$ funkcja $B\mapsto K(s,B)$
+jest miarą probabilistyczną na $(T,\mathcal T)$;
+\item dla każdego $B\in\mathcal T$ funkcja $s\mapsto K(s,B)$
+jest $(\mathcal S,\mathcal B([0,1]))$-mierzalna.
+\end{enumerate}
+Piszemy $K(s,\dd t)$ jako oznaczenie całkowania względem
+miary $K(s,\cdot)$, a nie różniczki funkcji $K$.
+\end{definicja}
+
+\begin{przyklad}[Trzy modele jąder]
+Mierzalne odwzorowanie $f:S\to T$ wyznacza jądro
+$K(s,B)=\chi_B(f(s))=\delta_{f(s)}(B)$: każdy wiersz
+jest miarą Diraca, a mierzalność wynika z mierzalności $f$.
+Stała miara probabilistyczna $\nu$ na $T$ daje jądro
+$K(s,B)=\nu(B)$. Jeżeli natomiast $S,T$ są przeliczalne
+z pełnymi $\sigma$-ciałami, tablica liczb $p_{st}\geq0$
+o sumach $\sum_{t\in T}p_{st}=1$ wyznacza
+$K(s,B)=\sum_{t\in B}p_{st}$. Przeliczalna addytywność
+wynika z zamiany nieujemnych sum, a mierzalność względem
+$2^S$ jest spełniona dla każdej funkcji na $S$.
+Macierz przejścia z rozdziału~\ref{ch:markov} jest ostatnim
+z tych przypadków, gdy $S=T$.
+\end{przyklad}
+
+\begin{lemat}[Całkowanie względem jądra zależnego od parametru]
+\label{lem:rp1-16-kernel-integral}
+Niech $K$ będzie jądrem z $S$ do $T$.
+Dla nieujemnej $(\mathcal S\otimes\mathcal T)$-mierzalnej
+$h:S\times T\to[0,\infty]$ funkcja
+\[
+ (Kh)(s)=\int_T h(s,t)\,K(s,\dd t)
+\]
+jest $\mathcal S$-mierzalna. Wynik obowiązuje również dla
+ograniczonej rzeczywistej mierzalnej $h$. Dla ogólnej
+rzeczywistej mierzalnej $h$, funkcja
+$s\mapsto \int_T|h(s,t)|\,K(s,\dd t)$ jest mierzalna,
+a na zbiorze, na którym jest skończona, całka $Kh$ jest
+mierzalna (można ją zdefiniować jako zero poza tym zbiorem).
+\end{lemat}
+\begin{proof}
+Dla prostokąta $D=A\times B$, gdzie $A\in\mathcal S$ i
+$B\in\mathcal T$, przekrój $D_s=\{t\in T:(s,t)\in D\}$
+jest równy $B$ dla $s\in A$ i $\varnothing$ poza $A$.
+Zatem $K(s,D_s)=\chi_A(s)K(s,B)$ jest mierzalne.
+Przekroje każdego zbioru z $\mathcal S\otimes\mathcal T$
+należą do $\mathcal T$: rodzina zbiorów o tej własności
+jest $\sigma$-ciałem zawierającym prostokąty.
+
+Niech $\mathscr D$ oznacza rodzinę zbiorów produktowo
+mierzalnych $D$, dla których funkcja $s\mapsto K(s,D_s)$
+jest mierzalna. Cały produkt należy do $\mathscr D$.
+Dla dopełnienia $D^c$ ta funkcja jest równa
+$1-K(s,D_s)$, a dla rozłącznej przeliczalnej sumy
+jest sumą odpowiednich nieujemnych funkcji. Zatem
+$\mathscr D$ jest $\lambda$-układem, a prostokąty tworzą
+$\pi$-układ generujący produktowe $\sigma$-ciało.
+Twierdzenie o $\pi$- i $\lambda$-układach
+(rozdział~\ref{ch:probability}) daje
+$\mathscr D=\mathcal S\otimes\mathcal T$.
+To rozstrzyga przypadek funkcji charakterystycznych.
+Nieujemną funkcję prostą zapisujemy jako skończoną
+nieujemną kombinację takich funkcji. Dla dowolnej
+nieujemnej $h$ wybieramy ciąg prostych funkcji
+$h_n\uparrow h$, a twierdzenie o zbieżności monotonicznej
+dla każdej miary $K(s,\cdot)$ daje $Kh_n(s)\uparrow Kh(s)$.
+Granica funkcji mierzalnych jest mierzalna.
+Dla rzeczywistej $h$ stosujemy wynik do $h^+$ i $h^-$
+oraz $|h|$. Na zbiorze skończoności całki modułu obie
+całki części są skończone i ich różnica jest mierzalna.
+Dla funkcji ograniczonej ten zbiór jest równy całemu $S$.
+\end{proof}
+
+\section{Miara złożona z miary początkowej i jądra}
+
+\begin{twierdzenie}[Konstrukcja miary z jądra]
+\label{thm:rp1-16-kernel-product}
+Niech $\mu$ będzie miarą probabilistyczną na $(S,\mathcal S)$,
+a $K$ jądrem probabilistycznym z $S$ do $T$.
+Istnieje dokładnie jedna miara probabilistyczna, oznaczana
+$\mu\otimes K$, na $(S\times T,\mathcal S\otimes\mathcal T)$,
+dla której
+\[
+ (\mu\otimes K)(A\times B)=\int_A K(s,B)\,\dd\mu(s)
+ \quad(A\in\mathcal S,\ B\in\mathcal T).
+\]
+Dla nieujemnej mierzalnej funkcji $h:S\times T\to[0,\infty]$,
+a także dla rzeczywistej $h\in L^1(\mu\otimes K)$, zachodzi
+\[
+ \int_{S\times T}h(s,t)\,\dd(\mu\otimes K)(s,t)
+ =\int_S\left(\int_T h(s,t)\,K(s,\dd t)\right)\dd\mu(s).
+\]
+W przypadku całkowalnej $h$ wewnętrzna całka modułu jest
+skończona dla $\mu$-prawie wszystkich $s$.
+\end{twierdzenie}
+\begin{proof}
+Dla dowolnego produktowo mierzalnego $D$ określamy
+$m(D)=\int_S K(s,D_s)\,\dd\mu(s)$. Wewnętrzna funkcja
+jest mierzalna z lematu~\ref{lem:rp1-16-kernel-integral}
+dla $h=\chi_D$, a jej wartości należą do $[0,1]$.
+Mamy $m(\varnothing)=0$ oraz $m(S\times T)=1$.
+Jeżeli $D_j$ są parami rozłączne, ich przekroje przy ustalonym $s$
+też są rozłączne. Przeliczalna addytywność $K(s,\cdot)$
+oraz twierdzenie o zbieżności monotonicznej dla całki po $S$
+dają
+\[
+ m\left(\bigcup_{j\geq1}D_j\right)
+ =\int_S\sum_{j\geq1}K(s,(D_j)_s)\,\dd\mu(s)
+ =\sum_{j\geq1}m(D_j).
+\]
+Zatem $m$ jest miarą probabilistyczną; dla prostokąta
+otrzymujemy żądany wzór. Jednoznaczność wynika z twierdzenia
+o $\pi$- i $\lambda$-układach, ponieważ dwie miary mają tę
+samą masę $1$ i zgadzają się na generujących prostokątach.
+Wzór na całki jest prawdziwy dla funkcji charakterystycznych
+z definicji, dla funkcji prostych z liniowości, a dla
+nieujemnych mierzalnych przez monotoniczną aproksymację po
+obu stronach. Dla $h\in L^1$ stosujemy formułę najpierw do
+$|h|$: skończona całka z nieujemnej funkcji wewnętrznej
+implikuje jej skończoność $\mu$-p.w. Stosujemy następnie
+formułę do części dodatniej i ujemnej i odejmujemy
+obie skończone równości.
+\end{proof}
+
+\begin{stwierdzenie}[Składanie jąder]
+Niech $K$ będzie jądrem z $(S,\mathcal S)$ do $(T,\mathcal T)$,
+a $L$ jądrem z $T$ do niepustej przestrzeni mierzalnej
+$(U,\mathcal U)$. Wtedy
+\[
+ (KL)(s,C)=\int_T L(t,C)\,K(s,\dd t)
+ \quad(s\in S,\ C\in\mathcal U)
+\]
+jest jądrem z $S$ do $U$. Dla miary probabilistycznej $\mu$
+na $S$ definiujemy miarę $\mu K$ na $T$ przez
+$(\mu K)(B)=\int_S K(s,B)\,\dd\mu(s)$.
+Mamy $(\mu K)L=\mu(KL)$; składanie jąder jest łączne,
+gdy wszystkie dziedziny i przeciwdziedziny są zgodne.
+\end{stwierdzenie}
+\begin{proof}
+Mierzalność $s\mapsto(KL)(s,C)$ wynika z lematu
+\ref{lem:rp1-16-kernel-integral}, ponieważ
+$(s,t)\mapsto L(t,C)$ jest produktowo mierzalna.
+Dla ustalonego $s$ addytywność względem $C$
+wynika z addytywności każdej miary $L(t,\cdot)$
+oraz twierdzenia o zbieżności monotonicznej; masy
+pustego zbioru i $U$ wynoszą odpowiednio zero i jeden.
+Miara $\mu K$ jest rozkładem drugiej współrzędnej
+względem $\mu\otimes K$. Dla nieujemnej mierzalnej
+$f:T\to[0,\infty]$ twierdzenie
+\ref{thm:rp1-16-kernel-product}, zastosowane do
+$h(s,t)=f(t)$, daje
+\[
+ \int_T f(t)\,\dd(\mu K)(t)
+ =\int_S\left(\int_T f(t)\,K(s,\dd t)\right)\dd\mu(s).
+\]
+Podstawiamy $f(t)=L(t,C)$ i otrzymujemy
+$(\mu K)L(C)=\mu(KL)(C)$. Dla trzeciego jądra $R$
+z $U$ do kolejnej przestrzeni mierzalnej $(V,\mathcal V)$
+stosujemy tę samą równość dla miary $K(s,\cdot)$,
+jądra $L$ i funkcji $u\mapsto R(u,D)$, $D\in\mathcal V$.
+Otrzymujemy $((KL)R)(s,D)=(K(LR))(s,D)$ dla każdego $s,D$.
+\end{proof}
+
+\section{Standardowe przestrzenie borelowskie}
+
+Istnienie regularnych rozkładów warunkowych wymaga
+kontroli przestrzeni wartości zmiennej warunkowanej.
+Standardowa przestrzeń borelowska została zdefiniowana
+w \atlasref{ME-05::def:standard-borel}{ME-05}: jest
+izomorficzna jako przestrzeń mierzalna z borelowską
+$\sigma$-algebrą przestrzeni polskiej (ośrodkowej i
+metryzowalnej metryką zupełną). Izomorfizm mierzalny
+oznacza bijekcję, która podobnie jak jej odwrotność
+jest mierzalna.
+
+\begin{lemat}[Kodowanie standardowej przestrzeni w prostej]
+\label{lem:rp1-16-standard-real}
+Każda niepusta standardowa przestrzeń borelowska
+$(T,\mathcal T)$ jest izomorficzna mierzalnie
+z pewnym niepustym borelowskim zbiorem $B\subseteq\R$
+z borelowskim $\sigma$-ciałem śladowym.
+Ponadto $\mathcal T$ ma przeliczalny $\pi$-układ generujący,
+oddzielający punkty.
+\end{lemat}
+\begin{proof}
+Niech $b:T\to P$ będzie izomorfizmem z przestrzenią polską.
+Jeżeli $P$ jest przeliczalna, jej wszystkie podzbiory są
+borelowskie, ponieważ jednoelementowe zbiory są domknięte.
+Enumeracja bez powtórzeń pozwala wybrać bijekcję na
+podzbiór $\N\subseteq\R$; ona i jej odwrotność są mierzalne.
+Jeżeli $P$ jest nieprzeliczalna, stosujemy
+\atlasref{GT-20::thm:topog20-standard-borel-isomorphism}
+{twierdzenie o izomorfizmie borelowskim przestrzeni polskich}:
+$P$ i $\R$ są borelowskimi podzbiorami samych siebie,
+są polskie i nieprzeliczalne. Otrzymujemy izomorfizm
+borelowski $P\to\R$. Składając go z $b$, dostajemy
+wymagany izomorfizm $j:T\to B$.
+Rodzina $\{B\cap(-\infty,q]:q\in\mathbb Q\}$ wraz
+z $B$ i $\varnothing$ jest przeliczalnym $\pi$-układem
+generującym śladowe $\sigma$-ciało i oddzielającym
+punkty, na mocy gęstości $\mathbb Q$ w $\R$.
+Jej przeciwobrazy przez $j$ mają odpowiednie własności w $T$.
+\end{proof}
+
+\section{Istnienie regularnego rozkładu warunkowego}
+
+\begin{definicja}[Regularny rozkład warunkowy]
+\label{def:rp1-16-rcd}
+Niech $(\Omega,\mathcal F,\Prob)$ będzie przestrzenią
+probabilistyczną, $Y:\Omega\to S$ i $X:\Omega\to T$
+zmiennymi losowymi o wartościach w niepustych przestrzeniach
+mierzalnych $(S,\mathcal S)$ i $(T,\mathcal T)$.
+Piszemy $\mu=\Law(Y)$. \emph{Regularnym rozkładem
+warunkowym $X$ względem $Y$} nazywamy jądro $K$ z $S$ do $T$,
+dla którego przy wszystkich $A\in\mathcal S,B\in\mathcal T$
+zachodzi
+\[
+ \Prob(Y\in A,X\in B)=\int_A K(s,B)\,\dd\mu(s).
+\]
+W szczególności $K(Y,B)$ jest wersją
+$\E[\chi_{\{X\in B\}}\mid\sigma(Y)]$, gdyż zdarzenia
+$\{Y\in A\}$, $A\in\mathcal S$, tworzą całe $\sigma(Y)$.
+\end{definicja}
+
+\begin{twierdzenie}[Istnienie i jednoznaczność regularnego rozkładu warunkowego]
+\label{thm:rp1-16-rcd}
+Przy założeniach poprzedniej definicji, jeśli $(T,\mathcal T)$
+jest standardowa borelowska, istnieje regularny rozkład
+warunkowy $X$ względem $Y$. Dla dwóch takich jąder $K,L$
+istnieje jeden zbiór $N\in\mathcal S$ o $\mu(N)=0$
+taki, że dla każdego $s\notin N$ zachodzi równość miar
+$K(s,\cdot)=L(s,\cdot)$. Nie wymagamy standardowej
+borelowskości przestrzeni obserwacji $S$ ani zupełności
+wyjściowej przestrzeni probabilistycznej.
+\end{twierdzenie}
+\begin{proof}
+Najpierw zakładamy $T=\R$ z borelowskim $\sigma$-ciałem.
+Dla $q\in\mathbb Q$ definiujemy na $\mathcal S$ skończoną
+miarę $\nu_q(A)=\Prob(Y\in A,X\leq q)$.
+Mamy $0\leq\nu_q\leq\mu$. Twierdzenie Radona--Nikodyma
+(\atlasref{ME-18::thm:RN-sigfin-18}{ME-18}, obie miary są
+skończone i $\nu_q\ll\mu$) daje mierzalną funkcję
+$F_q$ nieujemną, z $\nu_q(A)=\int_A F_q(s)\,\dd\mu(s)$.
+Można przyjąć jej wartości w $[0,1]$ wszędzie: nierówność
+$\nu_q\leq\mu$ implikuje $F_q\leq1$ p.w., ponieważ
+dla każdego $j\geq1$ zbiór $\{F_q\geq1+1/j\}$ musi
+mieć miarę zero. Przyjmujemy $F_q=0$ na mierzalnym
+zbiorze przekroczenia.
+
+Jeśli $q<r$, to $\nu_q\leq\nu_r$, stąd
+$F_q\leq F_r$ $\mu$-p.w. tym samym argumentem na
+zbiorach $\{F_q-F_r\geq1/j\}$. Ponieważ par wymiernych
+jest przeliczalnie wiele, istnieje jeden mierzalny
+zbiór pełnej miary, na którym zachodzą wszystkie te
+nierówności. Na nim ciąg $F_n$ dla $n$ całkowitych
+dodatnich dąży do pewnej granicy z $[0,1]$, zaś $F_{-n}$
+do innej takiej granicy. Ponieważ
+$\int_S F_n(s)\,\dd\mu(s)=\Prob(X\leq n)\to1$
+oraz $\int_S F_{-n}(s)\,\dd\mu(s)=\Prob(X\leq -n)\to0$,
+z twierdzenia o zbieżności zdominowanej wynika, że
+te granice są odpowiednio jeden i zero p.w.
+Dla każdego wymiernego $q$ rozważmy malejący ciąg
+$q+1/j\downarrow q$. Na wspólnym zbiorze monotoniczności
+granica $F_{q+1/j}$ jest nie mniejsza od $F_q$.
+Jej całka wynosi $\Prob(X\leq q)$ na mocy ciągłości miary
+z góry i zbieżności zdominowanej, a tyle samo wynosi
+całka $F_q$. Nieujemna różnica o całce zero jest
+zerowa p.w. Przecinając przeliczalną rodzinę tych
+zdarzeń oraz zbiorów z poprzednich rachunków,
+otrzymujemy $H\in\mathcal S$ o $\mu(H)=1$,
+na którym wszystkie zależności zachodzą jednocześnie.
+Na $S\setminus H$ zastępujemy wszystkie $F_q$ przez
+$\chi_{\{q\geq0\}}$, czyli wartości dystrybuanty $\delta_0$.
+Po modyfikacji $F_q$ są nadal mierzalne i reprezentują
+$\nu_q$; wszystkie własności obowiązują teraz dla
+każdego $s\in S$.
+
+Dla $u\in(0,1)$ określamy
+\[
+ Q(s,u)=\inf\{q\in\mathbb Q:F_q(s)\geq u\}.
+\]
+Z granic przy $\pm\infty$ zbiór jest niepusty i ograniczony
+z dołu, więc $Q(s,u)$ jest skończony. Dla $x\in\R$
+\[
+ \{(s,u):Q(s,u)<x\}
+ =\bigcup_{q<x,\ q\in\mathbb Q}
+    \{(s,u):u\leq F_q(s)\}.
+\]
+Równość wynika z definicji kresu dolnego.
+Każdy zbiór po prawej jest produktowo mierzalny
+jako przeciwobraz domkniętej półprostej przez różnicę
+dwóch rzeczywistych mierzalnych funkcji. Przeciwobrazy
+otwartych półprostych są więc mierzalne, co dowodzi
+mierzalności $Q:S\times(0,1)\to\R$.
+
+Ustalmy $s$ i $q\in\mathbb Q$. Jeżeli $u\leq F_q(s)$,
+to $Q(s,u)\leq q$. Jeżeli $Q(s,u)\leq q$,
+to dla każdego $j\geq1$ istnieje $r<q+1/j$ w zbiorze
+definiującym $Q$; z monotoniczności
+$u\leq F_{q+1/j}(s)$. Przechodząc do granicy, dostajemy
+$u\leq F_q(s)$. A więc
+\[
+ \lambda_1(\{u\in(0,1):Q(s,u)\leq q\})=F_q(s).
+\]
+Definiujemy $K(s,B)=\int_{(0,1)}\chi_B(Q(s,u))\,\dd\lambda_1(u)$
+dla $B\in\mathcal B(\R)$. Jest to w każdym punkcie $s$
+rozkład obrazowy miary jednostajnej, a mierzalność
+w $s$ wynika z lematu~\ref{lem:rp1-16-kernel-integral}
+dla stałego jądra miary jednostajnej.
+Dla $B=(-\infty,q]$ zachodzi $K(s,B)=F_q(s)$,
+więc dla każdego $A$ spełniona jest identyczność
+z definicji regularnego rozkładu.
+Ustalamy $A\in\mathcal S$: funkcje zbioru $B$ po
+obu stronach tej identyczności są skończonymi miarami
+o tej samej masie $\mu(A)$; prawa jest miarą z
+twierdzenia~\ref{thm:rp1-16-kernel-product}.
+Zgodność na wymiernych półprostych oraz twierdzenie
+o $\pi$- i $\lambda$-układach rozszerzają równość na
+wszystkie zbiory borelowskie. To kończy dowód istnienia
+w przypadku rzeczywistym.
+
+Dla ogólnego standardowego $T$ wybierzmy izomorfizm
+$j:T\to B_0\subseteq\R$ z lematu~\ref{lem:rp1-16-standard-real}.
+Zastosujmy przypadek rzeczywisty do $j(X)$, otrzymując
+jądro $K_0$ do $\R$. Ponieważ $j(X)\in B_0$ wszędzie,
+\[
+ 1=\int_S K_0(s,B_0)\,\dd\mu(s).
+\]
+Funkcja pod całką przyjmuje wartości w $[0,1]$,
+więc $H_0=\{s:K_0(s,B_0)=1\}$ jest mierzalny i ma
+miarę jeden. Ustalmy $t_0\in T$ i określmy dla
+$D\in\mathcal T$
+\[
+ K(s,D)=
+ \begin{cases}
+ K_0(s,j(D)),&s\in H_0,\\
+ \delta_{t_0}(D),&s\notin H_0 .
+ \end{cases}
+\]
+Z mierzalności odwrotności $j$ wynika, że $j(D)$ jest
+borelowski w $B_0$, a z borelowskości $B_0$ jest
+borelowski w $\R$. Mierzalność w $s$ wynika więc
+z mierzalności obu części definicji. Dla $s\in H_0$
+ograniczenie $K_0(s,\cdot)$ do $B_0$ ma masę jeden;
+jego obraz przez $j^{-1}$ jest miarą probabilistyczną
+na $T$. Poza $H_0$ mamy miarę Diraca. W identyczności
+całkowej możemy zastąpić $K(s,D)$ przez $K_0(s,j(D))$,
+gdyż różnią się co najwyżej na zbiorze $\mu$-zerowym;
+otrzymujemy zatem prawidłowe prawdopodobieństwo
+$(Y\in A,X\in D)$.
+
+Dla jednoznaczności wybierzmy przeliczalny generujący
+$\pi$-układ $\mathcal C$ z lematu~\ref{lem:rp1-16-standard-real}.
+Dla każdego $D\in\mathcal C$ funkcje $K(\cdot,D)$
+i $L(\cdot,D)$ są pochodnymi Radona--Nikodyma tej samej
+miary na $S$, więc są równe $\mu$-p.w. Łącząc przeliczalnie
+wiele mierzalnych zbiorów wyjątkowych, otrzymujemy
+jeden zbiór zerowy $N$. Dla każdego $s\notin N$ obie
+miary probabilistyczne na $T$ są zgodne na $\mathcal C$,
+więc twierdzenie o $\pi$- i $\lambda$-układach daje
+równość na całym $\mathcal T$.
+\end{proof}
+
+\begin{wniosek}[Warunkowanie względem pod-$\sigma$-ciała]
+Jeżeli $X:\Omega\to T$ ma wartości w niepustej standardowej
+przestrzeni borelowskiej, a $\mathcal G\subseteq\mathcal F$
+jest $\sigma$-ciałem, istnieje jądro $K:\Omega\times\mathcal T
+\to[0,1]$ z $(\Omega,\mathcal G)$ do $T$ takie, że
+dla każdego $D\in\mathcal T$ funkcja $K(\cdot,D)$ jest
+wersją $\E[\chi_{\{X\in D\}}\mid\mathcal G]$.
+\end{wniosek}
+\begin{proof}
+Stosujemy twierdzenie~\ref{thm:rp1-16-rcd} do odwzorowania
+obserwacji $Y=\operatorname{id}_\Omega:(\Omega,\mathcal F)
+\to(\Omega,\mathcal G)$. Jest ono mierzalne przez
+inkluzję $\mathcal G\subseteq\mathcal F$, a jego rozkład
+to ograniczenie $\Prob$ do $\mathcal G$.
+Z definicji regularnego rozkładu dostajemy żądaną wersję.
+\end{proof}
+
+\begin{przyklad}[Jądra od zmiennej ciągłej do zmiennej dyskretnej]
+Niech $Y$ ma dowolny rozkład $\mu$ na $[0,1]$, a $U$
+niezależny od $Y$ rozkład jednostajny na $(0,1)$.
+Połóżmy $X=\chi_{\{U\leq Y\}}$, o wartościach w
+$T=\{0,1\}$ z pełnym $\sigma$-ciałem. Wtedy
+$K(y,\{1\})=y$ i $K(y,\{0\})=1-y$, z addytywnym
+rozszerzeniem na pozostałe podzbiory, są wersją
+regularnego rozkładu. Dla każdego borelowskiego
+$A\subseteq[0,1]$ twierdzenie Fubiniego dla niezależnych
+zmiennych (\atlasref{ME-12::thm:fubini-12}{ME-12}) daje
+\[
+ \Prob(Y\in A,X=1)
+ =\int_A\left(\int_{(0,1)}\chi_{\{u\leq y\}}\,
+       \dd\lambda_1(u)\right)\dd\mu(y)
+ =\int_A y\,\dd\mu(y).
+\]
+Dla $X=0$ odejmujemy od $\mu(A)$, a dla pozostałych
+podzbiorów $T$ korzystamy z addytywności. Wzór działa
+również dla obserwacji $y=0,1$; wartości jądra
+na poszczególnych punktach o masie zero nie muszą
+być wyznaczone przez samo prawo pary $(Y,X)$.
+\end{przyklad}
+
+\section{Dezintegracja i warunkowanie dowolnej funkcji}
+
+\begin{twierdzenie}[Dezintegracja prawa łącznego]
+\label{thm:rp1-16-disintegration}
+Niech $K$ będzie regularnym rozkładem warunkowym $X$
+względem $Y$ i $\mu=\Law(Y)$, zgodnie z definicją
+\ref{def:rp1-16-rcd}. Wówczas $\Law(Y,X)=\mu\otimes K$.
+Dla nieujemnej produktowo mierzalnej
+$h:S\times T\to[0,\infty]$ zachodzi
+\[
+ \E[h(Y,X)]=\int_S\left(\int_T h(s,t)\,K(s,\dd t)\right)
+              \dd\mu(s).
+\]
+Jeżeli $h$ jest rzeczywista i $\E|h(Y,X)|<\infty$, to
+funkcja $s\mapsto \int_T|h(s,t)|\,K(s,\dd t)$ jest
+skończona $\mu$-p.w. i
+\[
+ \E[h(Y,X)\mid\sigma(Y)]
+ =\left.\int_T h(s,t)\,K(s,\dd t)\right|_{s=Y}
+ \quad\text{p.n.}
+\]
+W prawej stronie używamy mierzalnej wersji z wartością zero
+na zbiorze nieskończonej całki modułu.
+\end{twierdzenie}
+\begin{proof}
+Obie miary probabilistyczne $\Law(Y,X)$ i $\mu\otimes K$
+zgadzają się na prostokątach z definicji regularnego rozkładu,
+więc są równe na produktowym $\sigma$-ciele.
+Pierwsza formuła wynika z twierdzenia
+\ref{thm:rp1-16-kernel-product}. Dla $|h|$ otrzymujemy
+skończoność wewnętrznej całki $\mu$-p.w.
+Mierzalność w $s$ daje lemat
+\ref{lem:rp1-16-kernel-integral}, a całkowalność
+po podstawieniu $s=Y$ wynika z oszacowania jej modułu
+przez całkę $|h|$.
+Dla $A\in\mathcal S$ stosujemy formułę z funkcją
+$(s,t)\mapsto\chi_A(s)h(s,t)$ (jest całkowalna
+względem $\Law(Y,X)$). Dostajemy
+\[
+ \E[\chi_{\{Y\in A\}}h(Y,X)]
+ =\int_A\left(\int_T h(s,t)\,K(s,\dd t)\right)\dd\mu(s)
+ =\E\left[\chi_{\{Y\in A\}}
+            \left.\int_T h(s,t)\,K(s,\dd t)\right|_{s=Y}\right].
+\]
+Takie zdarzenia tworzą $\sigma(Y)$, a prawa zmienna
+jest względem niego mierzalna. To daje warunkową
+wartość oczekiwaną z jej definicji.
+\end{proof}
+
+\begin{wniosek}[Dezintegracja na włóknach odwzorowania]
+Niech $(T,\mathcal T)$ i $(S,\mathcal S)$ będą niepustymi
+standardowymi przestrzeniami borelowskimi, $\nu$ miarą
+probabilistyczną na $T$, a $f:T\to S$ mierzalnym
+odwzorowaniem. Istnieje jądro $K$ z $S$ do $T$,
+takie że dla $\mu=f_*\nu$ zachodzi
+\[
+ \nu(D)=\int_S K(s,D)\,\dd\mu(s)\quad(D\in\mathcal T),
+ \qquad K(s,f^{-1}(\{s\}))=1\quad\text{dla }\mu\text{-p.w. }s.
+\]
+Jądro o tych dwóch własnościach jest jednoznaczne poza
+jednym mierzalnym zbiorem $\mu$-zerowym.
+\end{wniosek}
+\begin{proof}
+Na przestrzeni $(T,\mathcal T,\nu)$ przyjmujemy
+$X(t)=t$, $Y(t)=f(t)$. Twierdzenie~\ref{thm:rp1-16-rcd}
+daje regularny rozkład $K$; wybór $A=S$ w definicji
+daje pierwszą równość. Niech $\mathcal C$ będzie
+przeliczalną oddzielającą punkty rodziną zbiorów w $S$
+z lematu~\ref{lem:rp1-16-standard-real}. Dla każdego
+$A\in\mathcal C$ mamy
+$\chi_{\{X\in f^{-1}(A)\}}=\chi_A(Y)$, zatem
+warunkowanie względem $Y$ daje
+$K(s,f^{-1}(A))=\chi_A(s)$ $\mu$-p.w.
+Wybieramy jeden mierzalny zbiór pełnej miary, na którym
+wszystkie te równości zachodzą. Przy ustalonym takim
+$s$, dla każdego $A\in\mathcal C$ z $s\in A$,
+zbiór $f^{-1}(A)$ ma miarę $K(s,\cdot)$ równą jeden;
+gdy $s\notin A$, miarę jeden ma $T\setminus f^{-1}(A)$.
+Przeliczalne przecięcie tych zbiorów ma miarę jeden
+i jest dokładnie włóknem $f^{-1}(\{s\})$, ponieważ
+$\mathcal C$ oddziela punkty. Włókno jest mierzalne. Ponadto zbiór par $(s,t)$
+ spełniających $f(t)=s$ jest produktowo mierzalny: dla każdego
+ $A\in\mathcal C$ wymagamy jednocześnie $s\in A$ i $f(t)\in A$
+ lub $s\notin A$ i $f(t)\notin A$, a następnie przecinamy te
+ warunki po przeliczalnej rodzinie $A$. Z lematu
+~\ref{lem:rp1-16-kernel-integral} wynika zatem mierzalność
+$s\mapsto K(s,f^{-1}(\{s\}))$.
+Dla innego jądra o podanych własnościach, poza jego
+własnym zbiorem wyjątkowym, $K'(s,D\cap f^{-1}(A))
+=\chi_A(s)K'(s,D)$ dla każdego $A\in\mathcal S$,
+$D\in\mathcal T$. Całkując i stosując pierwszą własność
+do $D\cap f^{-1}(A)$, otrzymujemy
+$\int_A K'(s,D)\,\dd\mu(s)=\nu(D\cap f^{-1}(A))$.
+Jest to definicja regularnego rozkładu warunkowego
+identyczności względem $f$. Jednoznaczność wynika więc
+z twierdzenia~\ref{thm:rp1-16-rcd}.
+\end{proof}
+
+\begin{przyklad}[Dezintegracja w trójkącie]
+Na $T=\{(x,y)\in\R^2:0<y<x<1\}$ z borelowskim
+$\sigma$-ciałem śladowym weźmy miarę
+$\nu(D)=2\lambda_2(D)$ dla borelowskich $D\subseteq T$,
+a obserwację $Y(x,y)=y$. Trójkąt jest borelowskim
+podzbiorem przestrzeni polskiej, a więc standardową
+przestrzenią borelowską
+(\atlasref{GT-20::rem:topog20-standard-borel}{GT-20}).
+Z twierdzenia Fubiniego dla $A\subseteq(0,1)$
+borelowskiego (stosujemy je do nieujemnej funkcji
+charakterystycznej trójkąta i zbioru obserwacji) dostajemy
+\[
+ \mu(A)=2\int_A\left(\int_y^1 1\,\dd x\right)\dd\lambda_1(y)
+ =\int_A 2(1-y)\,\dd\lambda_1(y).
+\]
+Przy $A=(0,1)$ całka po prawej wynosi $1$, co potwierdza
+normalizację $\nu$. Regularne jądro na $T$ definiujemy przez
+$K(y,D)=(1-y)^{-1}\int_{(y,1)}\chi_D(x,y)\,\dd\lambda_1(x)$.
+Każdy wiersz jest rozkładem obrazowym miary jednostajnej
+na $(y,1)$ przez $x\mapsto(x,y)$, a
+mierzalność w $y$ wynika z lematu o całkowaniu względem
+stałego jądra $\lambda_1|_{(0,1)}$, z funkcją
+$\chi_D(x,y)\chi_{\{x>y\}}$.
+Dla $A\subseteq(0,1)$ borelowskiego
+\[
+ \int_A K(y,D)\,\dd\mu(y)
+ =2\int_A\int_{(y,1)}\chi_D(x,y)\,\dd\lambda_1(x)
+                           \dd\lambda_1(y)
+ =\nu(D\cap\{(x,y):y\in A\}).
+\]
+Każda miara $K(y,\cdot)$ jest skupiona na włóknie
+odpowiadającym $y$. Warunkowa średnia pierwszej
+współrzędnej wynosi
+$(1-y)^{-1}\int_y^1 x\,\dd x=(1+y)/2$,
+w zgodzie z obliczeniem z rozdziału~\ref{ch:condexp}.
+\end{przyklad}
+
+\section{Losowanie z jądra i warunkowe kopie}
+
+\begin{twierdzenie}[Realizacja jądra przy pomocy jednostajnej zmiennej]
+\label{thm:rp1-16-randomization}
+Niech $K$ będzie jądrem probabilistycznym z dowolnej niepustej
+przestrzeni mierzalnej $S$ do niepustej standardowej
+przestrzeni borelowskiej $T$. Istnieje mierzalne
+$F:S\times(0,1)\to T$ takie, że
+\[
+ K(s,D)=\int_{(0,1)}\chi_D(F(s,u))\,\dd\lambda_1(u)
+ \quad(s\in S,D\in\mathcal T).
+\]
+\end{twierdzenie}
+\begin{proof}
+Wybierzmy izomorfizm mierzalny $j:T\to B\subseteq\R$
+jak w lemacie~\ref{lem:rp1-16-standard-real}.
+Dla $q\in\mathbb Q$ połóżmy
+$F_q(s)=K(s,j^{-1}(B\cap(-\infty,q]))$.
+Są to mierzalne funkcje o wartościach w $[0,1]$.
+Dla każdego $s$ odpowiadają wartościom dystrybuanty
+miary obrazowej $j_*K(s,\cdot)$, więc są niemalejące
+w $q$, mają granice zero oraz jeden przy $\pm\infty$
+i spełniają $F_q=\lim_{m\to\infty}F_{q+1/m}$.
+W dowodzie twierdzenia~\ref{thm:rp1-16-rcd}
+wykazaliśmy, że dla takich funkcji
+$Q(s,u)=\inf\{q\in\mathbb Q:F_q(s)\geq u\}$
+jest skończoną, produktowo mierzalną funkcją,
+a miara obrazowa $u\mapsto Q(s,u)$ dla każdego $s$
+ma dystrybuantę w wymiernych punktach równą $F_q(s)$.
+Jednoznaczność miar na wymiernych półprostych daje
+dokładnie $j_*K(s,\cdot)$ jako ten rozkład.
+W szczególności dla każdego $s$ zbiór
+$\{u:Q(s,u)\notin B\}$ ma miarę Lebesgue'a zero.
+Wybierając $t_0\in T$, definiujemy
+$F(s,u)=j^{-1}(Q(s,u))$ na produktowo mierzalnym
+zbiorze $Q^{-1}(B)$, a poza nim $F(s,u)=t_0$.
+Mierzalność wynika z mierzalności $Q$, $j^{-1}$
+i obu części podziału. Dla każdego $s$ zmiana dotyczy
+tylko zbioru miary zero w zmiennej $u$, więc rozkład
+$F(s,\cdot)$ jest obrazem miary $j_*K(s,\cdot)$ przez
+$j^{-1}$, czyli dokładnie $K(s,\cdot)$.
+\end{proof}
+
+\begin{wniosek}[Warunkowo niezależne kopie]
+Niech $X,Y,K$ będą jak w twierdzeniu
+\ref{thm:rp1-16-rcd}. Na rozszerzeniu przestrzeni
+$(\Omega\times(0,1)^2,\mathcal F\otimes
+\mathcal B((0,1)^2),\widetilde\Prob)$, gdzie
+$\widetilde\Prob=\Prob\otimes(\lambda_2|_{\mathcal B((0,1)^2)})$,
+można zdefiniować zmienne $X_1,X_2$ takie, że dla
+wszystkich $D_1,D_2\in\mathcal T$ mamy
+\[
+ \widetilde\Prob(X_1\in D_1,X_2\in D_2\mid\sigma(Y))
+ =K(Y,D_1)K(Y,D_2)\quad\text{p.n.}
+\]
+Każda z par $(Y,X_i)$ ma ten sam rozkład co $(Y,X)$.
+\end{wniosek}
+\begin{proof}
+Na przestrzeni rozszerzonej oznaczamy przez $Y$ zmienną
+$Y(\omega)$ niezależną od dodatkowych współrzędnych.
+Niech $F$ będzie funkcją z twierdzenia
+\ref{thm:rp1-16-randomization}; przyjmujemy
+$X_1(\omega,u,v)=F(Y(\omega),u)$,
+$X_2(\omega,u,v)=F(Y(\omega),v)$.
+Obie są mierzalne jako złożenia mierzalnych odwzorowań.
+Dla $A\in\mathcal S$ z twierdzenia Fubiniego dla
+ograniczonych nieujemnych funkcji oraz iloczynu miar
+otrzymujemy
+\[
+ \begin{aligned}
+ &\widetilde\Prob(Y\in A,X_1\in D_1,X_2\in D_2)\\
+ &=\int_{\{\omega:Y(\omega)\in A\}}
+    \left(\int_{(0,1)}\chi_{D_1}(F(Y(\omega),u))\,
+                  \dd\lambda_1(u)\right)
+    \left(\int_{(0,1)}\chi_{D_2}(F(Y(\omega),v))\,
+                  \dd\lambda_1(v)\right)\dd\Prob(\omega)\\
+ &=\int_A K(s,D_1)K(s,D_2)\,\dd\mu(s).
+ \end{aligned}
+\]
+Prawa strona jest całką mierzalnego iloczynu względem
+$\mu=\Law(Y)$; stąd podany wzór warunkowy z definicji.
+Przyjmując $D_2=T$ albo $D_1=T$ otrzymujemy zgodność
+praw par na prostokątach, więc równość praw przez twierdzenie
+o $\pi$- i $\lambda$-układach.
+\end{proof}
+
+\begin{przyklad}[Warunkowa niezależność bez niezależności bezwarunkowej]
+Wróćmy do jądra Bernoulliego o parametrze $y$, teraz
+z $Y\sim\Unif(0,1)$, oraz weźmy warunkowo niezależne kopie
+$X_1,X_2$ z poprzedniego wniosku. Dla każdej z nich
+$\widetilde\Prob(X_i=1)=\int_0^1 y\,\dd y=1/2$.
+Jednak warunkowa niezależność daje
+\[
+ \widetilde\Prob(X_1=1,X_2=1)
+ =\int_0^1 y^2\,\dd y=\tfrac13\ne\tfrac14
+ =\widetilde\Prob(X_1=1)\widetilde\Prob(X_2=1).
+\]
+Obie obliczone całki są klasycznymi całkami Riemanna
+funkcji wielomianowych; miara rozkładu $Y$ jest
+miarą Lebesgue'a na $(0,1)$.
+Wspólny losowy parametr wprowadza zależność po usunięciu
+warunkowania.
+\end{przyklad}
+
+\section{Twierdzenie Ionescu--Tulcei i nieskończone trajektorie}
+
+\begin{twierdzenie}[Twierdzenie Ionescu--Tulcei]
+\label{thm:rp1-16-ionescu-tulcea}
+Niech $(S_n,\mathcal S_n)_{n\geq0}$ będzie ciągiem
+niepustych przestrzeni mierzalnych. Oznaczmy
+$E_n=\prod_{j=0}^n S_j$ i
+$\mathcal E_n=\bigotimes_{j=0}^n\mathcal S_j$.
+Niech $\mu_0$ będzie miarą probabilistyczną na $S_0$,
+a dla każdego $n\geq1$ niech $K_n$ będzie jądrem
+z $(E_{n-1},\mathcal E_{n-1})$ do $(S_n,\mathcal S_n)$.
+Niech rekurencyjnie $\mu_n=\mu_{n-1}\otimes K_n$ na $E_n$.
+Istnieje dokładnie jedna miara probabilistyczna $P$
+na $(E,\mathcal E)=(\prod_{n\geq0} S_n,
+\bigotimes_{n\geq0}\mathcal S_n)$ o rozkładach początkowych
+$\mu_n$ dla wszystkich $n$. Nie trzeba zakładać polskości
+ani standardowej borelowskości przestrzeni $S_n$.
+\end{twierdzenie}
+\begin{proof}
+Z twierdzenia~\ref{thm:rp1-16-kernel-product}
+każda miara $\mu_n$ istnieje i jest probabilistyczna.
+Niech $\pi_n:E\to E_n$ oznacza projekcję na pierwsze
+$n+1$ współrzędnych. Z wzoru na iloczyn z jądrem, dla
+$D\in\mathcal E_{n-1}$ mamy
+$\mu_n(D\times S_n)=\int_D K_n(x^{n-1},S_n)\,
+\dd\mu_{n-1}(x^{n-1})=\mu_{n-1}(D)$, gdzie
+$x^{n-1}=(x_0,\ldots,x_{n-1})$. Stąd przez indukcję
+wszystkie miary skończenie wymiarowe są zgodne przy
+rzutowaniu na krótszy początek.
+
+Rodzina $\mathscr A=\{\pi_n^{-1}(D):n\geq0,
+D\in\mathcal E_n\}$ jest algebrą, bo skończenie wiele
+cylindrów można opisać na wspólnym najdłuższym prefiksie.
+Definiujemy $P_0(\pi_n^{-1}(D))=\mu_n(D)$.
+To jest dobrze określona funkcja: jeśli dwa cylindry
+są równe, ich opisy na wspólnym prefiksie są równe
+z surjektywności projekcji (wszystkie $S_n$ są niepuste),
+a zgodność miar skończenie wymiarowych zapewnia tę samą
+wartość. Jest skończenie addytywna przez wspólny prefiks
+i addytywność $\mu_n$, oraz $P_0(E)=1$.
+
+Aby zastosować twierdzenie o rozszerzaniu miar, trzeba
+dowieść ciągłości $P_0$ z góry przy zbiorze pustym.
+Nie jest ona automatycznym następstwem skończonej
+addytywności. Załóżmy przeciwnie, że istnieją malejące
+$A_j\in\mathscr A$, $\bigcap_{j\geq1}A_j=\varnothing$,
+ale $P_0(A_j)\geq\varepsilon>0$ dla wszystkich $j$.
+Możemy przekształcić listę na malejący ciąg cylindrów
+$C_n=\pi_n^{-1}(B_n)$, $B_n\in\mathcal E_n$, dla
+$n\geq0$, z tym samym przecięciem i z
+$P_0(C_n)\geq\varepsilon$. Istotnie, wybieramy ściśle
+rosnące indeksy $n_j$ nie mniejsze niż długości
+(prefiksowe indeksy) opisów $A_j$. Dla $n<n_1$
+przyjmujemy $C_n=E$, a dla $n_j\leq n<n_{j+1}$
+przyjmujemy $C_n=A_j$, rozszerzając opis przez wolne
+dodatkowe współrzędne aż do $n$.
+Mamy $B_{n+1}\subseteq B_n\times S_{n+1}$, bo
+projekcja $\pi_{n+1}$ jest surjektywna.
+
+Dla $m\geq n$ zdefiniujmy mierzalne funkcje
+$h_{n,m}:E_n\to[0,1]$. Zaczynamy od
+$h_{m,m}=\chi_{B_m}$ i dla $n<m$ określamy wstecz
+\[
+ h_{n,m}(x^n)=\int_{S_{n+1}}
+ h_{n+1,m}(x^n,x_{n+1})\,K_{n+1}(x^n,\dd x_{n+1}),
+ \qquad x^n=(x_0,\ldots,x_n).
+\]
+Każdy krok zachowuje mierzalność przez lemat
+\ref{lem:rp1-16-kernel-integral} i zakres $[0,1]$,
+bo całkujemy względem miary probabilistycznej.
+Z $B_{m+1}\subseteq B_m\times S_{m+1}$ wynika
+$h_{m,m+1}\leq h_{m,m}$. Całkując kolejno wstecz,
+dostajemy $h_{n,m+1}\leq h_{n,m}$ dla każdego $n\leq m$.
+Możemy więc zdefiniować $g_n(x^n)=\lim_{m\to\infty}h_{n,m}(x^n)$,
+mierzalną funkcję o wartościach w $[0,1]$.
+Mamy $g_n\leq\chi_{B_n}$, a przez zbieżność zdominowaną
+przy ustalonej historii $x^n$,
+\[
+ g_n(x^n)=\int_{S_{n+1}}g_{n+1}(x^n,x_{n+1})\,
+                        K_{n+1}(x^n,\dd x_{n+1}).
+\]
+Wielokrotne użycie formuły całkowej z twierdzenia
+\ref{thm:rp1-16-kernel-product} w konstrukcji $\mu_m$
+daje
+\[
+ \int_{S_0}h_{0,m}(x_0)\,\dd\mu_0(x_0)=\mu_m(B_m).
+\]
+Prawa strona jest nie mniejsza niż $\varepsilon$.
+Zbieżność zdominowana względem $\mu_0$ daje więc
+\[
+ \int_{S_0}g_0(x_0)\,\dd\mu_0(x_0)\geq\varepsilon.
+\]
+Wybieramy $x_0$ z $g_0(x_0)>0$.
+Jeśli wybraliśmy $x^n$ z $g_n(x^n)>0$, to powyższa
+formuła całkowa zapewnia istnienie $x_{n+1}$
+z $g_{n+1}(x^n,x_{n+1})>0$; gdyby wszystkie wartości
+były zerowe, całka byłaby zerowa. Wybieramy taką
+współrzędną. Rekurencja daje $x\in E$ z
+$g_n(\pi_n(x))>0$ dla każdego $n$, a więc
+$\pi_n(x)\in B_n$ dla każdego $n$, ponieważ
+$g_n\leq\chi_{B_n}$. Zatem $x\in\bigcap_n C_n$,
+sprzeczność. Udowodniliśmy ciągłość z góry.
+
+Jeżeli rozłączne $D_j\in\mathscr A$ mają sumę
+$D\in\mathscr A$, to $D\setminus\bigcup_{j=1}^m D_j$
+jest malejącym ciągiem elementów $\mathscr A$ o
+pustym przecięciu. Skończona addytywność i udowodniona
+ciągłość dają $P_0(D)=\sum_{j\geq1}P_0(D_j)$.
+Zatem $P_0$ jest skończoną premiarą na algebrze.
+Stosujemy \atlasref{ME-03::thm:extension-caratheodory}
+{twierdzenie Carathéodory'ego o rozszerzaniu miar}:
+premiara skończona rozszerza się do miary na
+$\sigma(\mathscr A)=\mathcal E$. Masa całkowita
+pozostaje równa jeden, a wymagane rozkłady prefiksów
+wynikają z definicji $P_0$. Każde dwa takie rozszerzenia
+zgadzają się na generującej algebrze $\mathscr A$
+i mają tę samą skończoną masę, więc są równe
+przez twierdzenie o $\pi$- i $\lambda$-układach.
+\end{proof}
+
+\begin{wniosek}[Warunkowe przejścia w skonstruowanym procesie]
+Dla miary $P$ z twierdzenia~\ref{thm:rp1-16-ionescu-tulcea}
+oznaczmy przez $X_n$ $n$-tą współrzędną w $E$.
+Dla każdego $n\geq1$ i $D\in\mathcal S_n$ zachodzi
+\[
+ P(X_n\in D\mid\sigma(X_0,\ldots,X_{n-1}))
+ =K_n((X_0,\ldots,X_{n-1}),D)\quad\text{$P$-p.n.}
+\]
+\end{wniosek}
+\begin{proof}
+Zdarzenie z $\sigma(X_0,\ldots,X_{n-1})$ ma postać
+$\{(X_0,\ldots,X_{n-1})\in A\}$ z $A\in\mathcal E_{n-1}$.
+Z definicji $P$ oraz z twierdzenia o iloczynie z jądrem
+mamy
+\[
+ P((X_0,\ldots,X_{n-1})\in A,X_n\in D)
+ =\int_A K_n(x^{n-1},D)\,\dd\mu_{n-1}(x^{n-1}).
+\]
+Prawa strona jest wartością oczekiwaną zmiennej
+\[
+ \chi_{\{(X_0,\ldots,X_{n-1})\in A\}}
+ K_n((X_0,\ldots,X_{n-1}),D),
+\]
+bo $(X_0,\ldots,X_{n-1})$ ma rozkład $\mu_{n-1}$.
+Funkcja z jądra jest mierzalna względem wskazanego
+$\sigma$-ciała, ograniczona przez jeden i spełnia
+definiującą identyczność całkową.
+\end{proof}
+
+\begin{przyklad}[Konstrukcja łańcucha na ogólnej przestrzeni stanów]
+Niech $(S,\mathcal S)$ będzie niepustą przestrzenią
+mierzalną, $K$ jądrem z $S$ do $S$ i $\mu$ początkowym
+rozkładem. W twierdzeniu Ionescu--Tulcei wybieramy
+$S_n=S$ i $K_n((x_0,\ldots,x_{n-1}),D)=K(x_{n-1},D)$.
+Każdy $K_n$ jest jądrem: funkcja $x^{n-1}\mapsto x_{n-1}$
+jest mierzalna, a wiersz jest miarą $K(x_{n-1},\cdot)$.
+Otrzymany proces spełnia dokładnie
+$P(X_n\in D\mid\sigma(X_0,\ldots,X_{n-1}))=K(X_{n-1},D)$
+p.n. dla każdego $D\in\mathcal S$. W przypadku przeliczalnym
+jest to konstrukcja z rozdziału~\ref{ch:markov}, teraz
+bez wymagania przeliczalności stanów. Dla stałych jąder
+$K_n(x^{n-1},D)=\nu_n(D)$ z ustalonymi miarami $\nu_n$,
+rekurencja daje niezależne współrzędne, bo masa każdego
+prostokąta skończenie wymiarowego jest iloczynem
+($\mu_0$ dla pierwszej współrzędnej i $\nu_n$ dla następnych),
+co można wykazać przez kolejne zastosowania formuły
+na prostokąty.
+\end{przyklad}
+
+\section{Granice założeń i przykład braku regularnego rozkładu}
+
+\begin{przyklad}[Uzupełnione $\sigma$-ciało może uniemożliwić regularny rozkład]
+Niech $\Omega=[0,1]$, $\mathcal F=\mathcal L_1|_{[0,1]}$
+będzie $\sigma$-ciałem Lebesgue'a, a $\Prob$ ograniczeniem
+$\lambda_1$ do tej przestrzeni. Przyjmijmy $Y(\omega)=\omega$
+z wartościami w $(S,\mathcal S)=([0,1],\mathcal B([0,1]))$ oraz
+$X(\omega)=\omega$ z wartościami w $(T,\mathcal T)=([0,1],\mathcal F)$.
+Obie funkcje są mierzalne, a $\mu=\Law(Y)$ jest borelowską
+miarą jednostajną. Wykażemy, że nie istnieje regularny
+rozkład warunkowy $X$ względem $Y$.
+
+Załóżmy, że $K$ jest takim jądrem. Dla każdego wymiernego
+$q$ zbiór $D_q=[0,1]\cap(-\infty,q]$ jest borelowski.
+Ponieważ $X,Y$ są tą samą funkcją punktową,
+$K(s,D_q)=\chi_{D_q}(s)$ $\mu$-p.w. przez jednoznaczność
+pochodnej Radona--Nikodyma. Wybieramy jeden borelowski
+zbiór $N$ miary zero, poza którym te równości zachodzą
+dla wszystkich wymiernych $q$. Dla każdego $s\notin N$
+ograniczenie miary $K(s,\cdot)$ do borelowskiego $\sigma$-ciała
+jest równe $\delta_s$ przez jednoznaczność na półprostych.
+W szczególności $K(s,\{s\})=1$. Dla każdego
+$D\in\mathcal F$ wynika stąd $K(s,D)=\chi_D(s)$:
+jeśli $s\in D$, stosujemy monotoniczność, a jeśli
+$s\notin D$, stosujemy $K(s,[0,1]\setminus\{s\})=0$.
+Mierzalność w $s$ wymusza więc, by każdy
+$D\in\mathcal F$ zawarty w $[0,1]\setminus N$ był
+borelowski, bo
+$D=\{s:K(s,D)>1/2\}\setminus N$.
+
+Skonstruujemy nieborelowski zbiór Lebesgue'a zawarty
+w $[0,1]\setminus N$. Niech $C$ będzie zbiorem Cantora
+przeskalowanym do $[0,1/2]$, a $\eta$ obrazem miary Cantora
+przez odwzorowanie $x\mapsto x/2$; jest bezatomową
+miarą probabilistyczną skupioną na $C$ (por. rozkład z rozdziału
+\ref{ch:random-variables}). Mamy $\lambda_1(C)=0$.
+Dla ustalonego $x\in C$ zbiór
+$\{t\in[0,1/2]:t+x\in N\}$ ma miarę Lebesgue'a zero
+przez niezmienniczość względem przesunięć.
+Z twierdzenia Tonellego
+(\atlasref{ME-12::thm:tonelli-12}{ME-12}, funkcja
+$\chi_N(t+x)$ jest nieujemna i borelowska, miary są
+skończone) wynika
+\[
+ \int_{[0,1/2]}\eta(\{x\in C:t+x\in N\})\,\dd\lambda_1(t)
+ =\int_C\left(\int_{[0,1/2]}\chi_N(t+x)\,
+             \dd\lambda_1(t)\right)\dd\eta(x)=0.
+\]
+Wybieramy $t\in[0,1/2]$ z zerową wartością wewnętrznej
+miary po lewej. Zbiór $B=(t+C)\setminus N$ jest
+borelowski, zawarty w $[0,1]\setminus N$, o mierze
+Lebesgue'a zero. Jest nieprzeliczalny, bo jego
+przeciwobraz przez przesunięcie ma miarę $\eta$
+równą jeden, a każdy przeliczalny zbiór ma miarę zero
+względem bezatomowej $\eta$. Z
+\atlasref{GT-20::thm:topog20-standard-borel-isomorphism}
+{twierdzenia o izomorfizmie borelowskim}
+zbiór $B$ ma moc continuum. Zbiór jego wszystkich
+podzbiorów ma więc moc ściśle większą od continuum
+(z twierdzenia Cantora), podczas gdy zbiorów
+borelowskich w $\R$ jest najwyżej continuum,
+ponieważ każde $\sigma$-ciało generowane przeliczalnie
+ma tę górną granicę liczności
+(por. dowód w \atlasref{ME-05::ex:completion-not-standard}
+{ME-05}). Istnieje więc $D\subseteq B$, który nie jest
+borelowski. Ponieważ $B$ jest zbiorem borelowskim
+miary Lebesgue'a zero, wszystkie jego podzbiory
+należą do zupełnego $\sigma$-ciała Lebesgue'a.
+Zatem $D\in\mathcal F$, lecz $D$ nie jest borelowski,
+wbrew wnioskowi z istnienia $K$.
+
+Zwykłe warunkowe wartości oczekiwane nadal istnieją
+dla każdego pojedynczego zdarzenia na tej przestrzeni.
+Przeszkodą jest wymaganie jednego mierzalnego jądra
+określającego miary dla wszystkich zdarzeń naraz,
+nie zaś brak twierdzenia Radona--Nikodyma.
+\end{przyklad}

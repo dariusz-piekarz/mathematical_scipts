@@ -1,0 +1,11 @@
+# RTPC-27 — DK-01 sekcja 7 partia 3 (14.12.2026)
+
+Przydział RTPC-DK01-27-2026-12-14; poprzedni raport 28f6ff5f928295ab7b8f23a7485b04cd302c9d89, ITER6 e6f61a76f91b10f10a1919437e8fbd127287bc37. Odczyt AGENTS 763afaeca98643e8f8aed77158cfb218cd010b2c, wskazanych standardów, planu i rejestrów. Źródło wejściowe 5c847bdff9076696d6fe087eb0119fe8c1e161c8, wynik 71705add2560c9538e0300b07e1b6b598d69c740. 12 celowanych zastąpień fragmentów, tylko twierdzenie i dowód thm:birkhoff-multipliers15b.
+
+R3 PASS naprawczy: jawne hipotezy skończonej dodatniej zupełnej miary, Banacha, ciała, iloczynu i przedstawiciela L-infty; przypadki M=0 i miary zerowej; modyfikacja na zerze bez błędnego użycia nieudowodnionej całkowalności. Wybór podziału z małą średnicą, mierzalne wspólne rozdrobnienie, dowolne znaczniki, zastosowanie środka ciężkości z pustym wyjątkiem i zerowe komórki. Zachowano pierwotny argument przez skończone kombinacje wypukłe i jednolite oszacowanie różnicy sum. Wyraźnie poprzedzono przejście do granicy dowodem bezwarunkowej zbieżności ważonych szeregów, rozliczono mierzalność funkcji schodkowej, oszacowanie błędu i oba wnioski na dowolnym E. S3 PASS naprawczy: typy, indeksy, kwantyfikatory, normy, oznaczenia q_f, P_A, J, C i sieci sum jawne. Brak nowych jednostek lub przykładów. Zachowano historyczne argumenty i wyniki.
+
+Zależności: RTPC-23 39db9c77e4311609e37f6a24a9940400621965af, AM2-03 89a54f157f46d4e72229799a66d4b5c027c5745b, lokalne twierdzenia w RTPC-27. 12/12 różnych celów odsyłaczy rozpoznano źródłowo (łącznie z lokalnym równaniem), 60/60 etykiet zachowanych w tej samej kolejności, stos środowisk zbilansowany; poza twierdzeniem i dowodem źródło identyczne. Nie jest to wykonawczy resolver ani CI. Bez nowych formalnych statusów E3/DG-01; wcześniejszy CI 49295615033 dotyczy poprzedniego blobu.
+
+Audyt naprawczy 39/60 jednostek (31/49 teorii), 24/39 dowodów, 8/11 przykładów; sekcja 7: 7/15 jednostek, 3/8 dowodów. Stabilizacja 2+1 i 1+1 pozostaje otwarta. Bez ponawiania poprzednich partii.
+
+**RTPC-27 — Następnie:** sekcja 7, partia 4 — miara wektorowa generowana przez całkę Birkhoffa, półwariacja, ciągłość i uwaga o nieskończonej wariacji; bez ponawiania rachunków historycznego przykładu.

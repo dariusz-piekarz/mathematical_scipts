@@ -1,0 +1,554 @@
+\chapter{Metody zachłanne i programowanie dynamiczne}
+\label{ch:agrf-greedy-dp}
+
+Wykorzystujemy teorię \atlasref{GW-47::def:gw-matroid}{matroidów}
+i \atlasref{GW-53::def:gw-tree-decomposition}{dekompozycji drzewowych}
+z pierwszego tomu. W pierwszej części stosujemy aksjomaty
+matroidu (I1)--(I3), definicję bazy podzbioru
+i rangę $r_M(A)=\max\{|I|: I\subseteq A, I\in\mathcal I\}$
+dla $A\subseteq E$. W drugiej części stanem
+algorytmu będzie informacja o zbiorze wierzchołków
+zawartym w worku dekompozycji.
+
+\section{Twierdzenie o algorytmie zachłannym}
+\label{sec:gw-matroid-greedy}
+
+\begin{twierdzenie}[Optymalność algorytmu zachłannego dla baz]
+\label{thm:gw-matroid-greedy}
+Niech $M=(E,\mathcal I)$ będzie matroidem i
+$w\colon E\to\mathbb R$ funkcją wag.
+Porządkujemy $E=\{e_1,\ldots,e_n\}$ tak, aby
+$w(e_1)\geq\cdots\geq w(e_n)$, oraz wybieramy
+kolejno $e_i$, jeśli dołączenie go do dotychczasowego zbioru
+nie niszczy niezależności.
+Otrzymany zbiór jest bazą największej sumy wag
+$\sum_{e\in B}w(e)$ wśród wszystkich baz $B$ matroidu.
+W przypadku najmniejszej sumy wag wystarczy odwrócić
+porządek (lub zastąpić $w$ przez $-w$).
+\end{twierdzenie}
+\begin{proof}
+Niech $P_i=\{e_1,\ldots,e_i\}$, $P_0=\varnothing$,
+a $G_i$ niech będzie zbiorem wybranym po $i$ krokach.
+Dla każdego $i$ zbiór $G_i$ jest bazą $P_i$.
+Jest niezależny z konstrukcji. Jeżeli $e_j\in P_i\setminus G_i$,
+to został pominięty, ponieważ $G_{j-1}\cup\{e_j\}$
+był zależny. Ponieważ $G_{j-1}\subseteq G_i$,
+także $G_i\cup\{e_j\}$ jest zależny, na mocy
+aksjomatu (I2). To daje maksymalność w $P_i$.
+W szczególności $G_n$ jest bazą $E$.
+Dla dowolnej innej bazy $B$ i każdego $i$ zachodzi
+\[
+|B\cap P_i|\leq r_M(P_i)=|G_i|=|G_n\cap P_i|.
+\]
+Dla $n=0$ jedyna baza jest pusta. Dla $n\geq1$
+oznaczmy $w_i=w(e_i)$. Dla dowolnego $S\subseteq E$
+sumowanie teleskopowe daje
+\[
+\sum_{e\in S}w(e)=w_n|S|+
+\sum_{i=1}^{n-1}(w_i-w_{i+1})|S\cap P_i|.
+\]
+Istotnie element $e_j\in S$ ma po prawej stronie
+współczynnik $w_n+\sum_{i=j}^{n-1}(w_i-w_{i+1})=w_j$.
+Bazy $B$ i $G_n$ mają tę samą liczność;
+współczynniki $w_i-w_{i+1}$ są nieujemne.
+Z nierówności dla każdego prefiksu wynika
+$\sum_{e\in B}w(e)\leq\sum_{e\in G_n}w(e)$.
+Nie wymaga to nieujemności samych wag.
+Minimalizację sprowadza się do maksymalizacji wag $-w$.
+\end{proof}
+
+\begin{wniosek}[Algorytm Kruskala jako algorytm matroidowy]
+Algorytm Kruskala z rozdziału \ref{ch:tg-mst} jest
+algorytmem zachłannym, minimalizującym wagę bazy matroidu grafowego.
+\end{wniosek}
+\begin{proof}
+Z twierdzenia \atlasref{GW-47::thm:gw-matroid-graphic}{o matroidzie grafowym} bazy są
+lasami rozpinającymi, a dołączenie krawędzi zachowuje
+niezależność wtedy i tylko wtedy, gdy nie tworzy cyklu.
+Rosnący porządek wag i ta reguła odpowiadają dokładnie
+algorytmowi Kruskala. Twierdzenie
+\ref{thm:gw-matroid-greedy} daje minimalność.
+\end{proof}
+
+\begin{twierdzenie}[Charakteryzacja przez algorytm zachłanny]
+\label{thm:gw-matroid-greedy-converse}
+Niech $E$ będzie skończony, a $\mathcal I\subseteq 2^E$
+niepustą rodziną dziedziczną (spełniającą (I2)).
+Następujące warunki są równoważne:
+\begin{enumerate}[label=(\roman*)]
+\item $(E,\mathcal I)$ jest matroidem;
+\item dla każdej nieujemnej funkcji wag
+$w\colon E\to\mathbb R_{\geq0}$ algorytm zachłanny
+w porządku nierosnących wag daje zbiór o największej
+sumie wag wśród wszystkich $I\in\mathcal I$.
+\end{enumerate}
+W (ii) można rozstrzygać remisy w dowolnym ustalonym porządku.
+\end{twierdzenie}
+\begin{proof}
+Jeżeli zachodzi (i), każdy zbiór niezależny rozszerza się
+do bazy. Nieujemność wag sprawia, że rozszerzenie
+nie zmniejsza sumy wag, więc wystarczy maksymalizować
+wśród baz i zastosować twierdzenie
+\ref{thm:gw-matroid-greedy}.
+
+Odwrotnie, rodzina niepusta i dziedziczna zawiera
+$\varnothing$. Jeśli nie jest matroidem, istnieją
+$I,J\in\mathcal I$ z $|I|<|J|$ takie, że dla każdego
+$e\in J\setminus I$ zbiór $I\cup\{e\}$ nie należy do
+$\mathcal I$. Zauważmy, że $|I|\geq1$, gdyż każdy
+jednoelementowy podzbiór niepustego $J$ jest niezależny.
+Wybierzmy $0<\varepsilon<1/|I|$ i określmy
+\[
+w(e)=\begin{cases}
+1+\varepsilon,&e\in I,\\
+1,&e\in J\setminus I,\\
+0,&e\notin I\cup J.
+\end{cases}
+\]
+Algorytm najpierw wybiera wszystkie elementy $I$,
+ponieważ każda część $I$ jest niezależna.
+Następnie nie może wybrać żadnego elementu $J\setminus I$.
+Dalsze decyzje dotyczą jedynie elementów wagi zero.
+Otrzymany wynik ma koszt $(1+\varepsilon)|I|<|I|+1\leq|J|$,
+podczas gdy niezależny zbiór $J$ ma koszt co najmniej $|J|$.
+To przeczy (ii), niezależnie od sposobu rozstrzygania remisów.
+\end{proof}
+
+\begin{przyklad}[Zachłanny wybór w matroidzie partycyjnym]
+Niech $E_1=\{a,b,c\}$, $E_2=\{d,e\}$ i niech
+$k_1=k_2=1$. Wagi $a,b,c,d,e$ wynoszą odpowiednio
+$8,7,5,4,3$. Kolejny wybór daje $a$, pomija $b,c$,
+wybiera $d$ i pomija $e$. Baza $\{a,d\}$ ma wagę $12$.
+Zgodnie z ograniczeniami każda baza ma dokładnie
+jeden element z każdej części, więc nie może mieć większego kosztu.
+\end{przyklad}
+
+\begin{przyklad}[Skojarzenia nie tworzą matroidu]
+\label{ex:gw-matroid-matching-fail}
+Niech $G$ będzie drogą na czterech wierzchołkach, o
+krawędziach $ab,bc,cd$. Rodzina skojarzeń jest dziedziczna,
+ale dla $I=\{bc\}$, $J=\{ab,cd\}$ nie można
+dodać do $I$ żadnej krawędzi z $J$.
+Wagi $w(bc)=3/2$, $w(ab)=w(cd)=1$
+sprawiają, że algorytm zachłanny wybiera tylko $bc$,
+o wadze $3/2$, zamiast $\{ab,cd\}$ o wadze $2$.
+Dlatego problemy skojarzeń z rozdziału \atlasref{GW-46::ch:gw-advanced-matchings}{o skojarzeniach ogólnych}
+wymagają innych metod niż sam algorytm zachłanny.
+\end{przyklad}
+
+\begin{uwaga}
+Dla dowolnych rzeczywistych wag rozróżniamy maksimum
+wśród wszystkich niezależnych zbiorów i maksimum wśród
+baz. W pierwszym problemie nie należy przyjmować ujemnej
+wagi, jeśli można jej uniknąć: usunięcie elementu
+o ujemnej wadze zachowuje niezależność i zwiększa sumę.
+Można zatem ograniczyć matroid do zbioru elementów
+o nieujemnych wagach i dopiero tam zastosować algorytm.
+Dla baz natomiast trzeba zachować wymaganą liczność.
+\end{uwaga}
+
+\section{Programowanie dynamiczne na dekompozycji}
+\label{sec:gw-tw-dp}
+
+Zakładamy w tej sekcji, że dana jest dekompozycja
+drzewowa $(T,(X_t))$ grafu $G=(V,E)$
+i ustalony korzeń drzewa $T$.
+Dla wierzchołka $t$ drzewa $T$ niech $\mathcal D(t)$
+będzie zbiorem jego dzieci, a $T_t$ poddrzewem
+wierzchołka $t$ i jego potomków. Oznaczamy
+$U_t=\bigcup_{j\in V(T_t)}X_j$. Dla $v\in V$ piszemy
+$T_v=\{t\in V(T):v\in X_t\}$; jego spójność
+wynika z definicji dekompozycji drzewowej.
+Zdefiniujmy $G_t=G[U_t]$.
+
+\begin{lemat}[Sklejanie podproblemów]
+\label{lem:gw-tw-dp-boundary}
+Niech $s$ będzie dzieckiem $t$.
+Wówczas $U_s\cap X_t=X_s\cap X_t$.
+Dla różnych dzieci $s,s'$ węzła $t$
+zbiór $U_s\cap U_{s'}$ jest zawarty w $X_t$.
+Jeśli $v\in U_s\setminus X_t$,
+to wszyscy jego sąsiedzi w grafie $G$
+należą do $U_s$.
+W szczególności wnętrza $U_s\setminus X_t$
+dla różnych dzieci są parami rozłączne
+i nie ma krawędzi pomiędzy nimi.
+\end{lemat}
+\begin{proof}
+Jeżeli $v\in U_s\cap X_t$, to istnieje worek
+w poddrzewie $s$, który zawiera $v$.
+Ścieżka od tego worka do $t$ przechodzi
+przez $s$, więc ze spójności $T_v$
+mamy $v\in X_s$. Odwrotna inkluzja
+wynika z $X_s\subseteq U_s$.
+
+Jeżeli $v$ należy do $U_s\cap U_{s'}$,
+to ścieżka między dwoma workami
+zawierającymi $v$, położonymi w tych
+dwóch poddrzewach, przechodzi przez $t$.
+Zatem $v\in X_t$.
+Jeżeli natomiast $v\in U_s\setminus X_t$,
+to ze spójności $T_v$ wszystkie worki
+zawierające $v$ znajdują się w poddrzewie $s$:
+dojście do dowolnego węzła spoza tego poddrzewa
+wymagałoby przejścia przez $t$, którego worek
+nie zawiera $v$. Każda krawędź $vu$ jest
+pokryta workiem zawierającym $v$ i $u$,
+a ten worek znajduje się w poddrzewie $s$.
+Wobec tego $u\in U_s$.
+W szczególności sąsiad $u$ nie może należeć
+do wnętrza innego poddrzewa dziecka,
+ponieważ te wnętrza są rozłączne.
+\end{proof}
+
+\subsection{Największy zbiór niezależny}
+
+Niech $S\subseteq X_t$.
+Przez $F_t(S)$ oznaczamy największą moc
+zbioru niezależnego $I\subseteq U_t$
+w $G_t$, dla którego $I\cap X_t=S$.
+Jeżeli takich zbiorów nie ma, przyjmujemy
+$F_t(S)=-\infty$.
+Ponieważ zawsze można wybrać $I=S$,
+stan jest dopuszczalny dokładnie wtedy,
+gdy $S$ jest niezależny w $G[X_t]$.
+
+\begin{twierdzenie}[Rekurencja dla zbiorów niezależnych]
+\label{thm:gw-tw-dp-independent}
+Dla niezależnego $S\subseteq X_t$ zachodzi
+\[
+F_t(S)=|S|+
+\sum_{s\in\mathcal D(t)}
+\max_{\substack{R\subseteq X_s:\,
+R\cap X_t=S\cap X_s}}
+\bigl(F_s(R)-|S\cap X_s|\bigr).
+\]
+Jeżeli $t$ jest liściem, suma jest pusta,
+więc $F_t(S)=|S|$.
+Dla korzenia $r$ moc największego zbioru
+niezależnego grafu $G$ wynosi
+$\max_{S\subseteq X_r}F_r(S)$.
+\end{twierdzenie}
+\begin{proof}
+Niech $I\subseteq U_t$ będzie niezależny
+i $I\cap X_t=S$. Dla każdego dziecka $s$
+określamy $I_s=I\cap U_s$ i $R_s=I\cap X_s$.
+Wtedy
+$R_s\cap X_t=S\cap X_s$,
+a z definicji $|I_s|\leq F_s(R_s)$.
+Z lematu \ref{lem:gw-tw-dp-boundary}
+$U_s\cap X_t=X_s\cap X_t$,
+więc $I_s\cap S=S\cap X_s$.
+Ponadto wnętrza dzieci poza $X_t$
+są parami rozłączne, a ich suma wraz
+z $X_t$ daje $U_t$. Licząc elementy $I$,
+otrzymujemy
+\[
+|I|=|S|+
+\sum_{s\in\mathcal D(t)}
+\bigl(|I_s|-|S\cap X_s|\bigr).
+\]
+Stosując oszacowania przez $F_s(R_s)$,
+a następnie maksima lokalne,
+otrzymujemy górną granicę z tezy.
+
+Odwrotnie, dla każdego dziecka $s$
+wybieramy stan $R_s$ osiągający podane maksimum
+i odpowiadający mu zbiór niezależny $I_s$
+o mocy $F_s(R_s)$.
+Maksimum istnieje ze skończoności.
+Istnieje co najmniej jeden stan dopuszczalny
+($R_s=S\cap X_s$, z wyborem $I_s=R_s$),
+zatem nie musimy wybierać wartości $-\infty$.
+Niech
+$I=S\cup\bigcup_{s\in\mathcal D(t)}I_s$.
+Na mocy warunków zgodności oraz
+$U_s\cap X_t=X_s\cap X_t$
+mamy $I\cap X_t=S$.
+Każdy z $I_s$ jest niezależny we własnym
+podgrafie, a $S$ jest niezależny w $G[X_t]$.
+Nie ma konfliktów pomiędzy różnymi wnętrzami
+dzieci, ani między wnętrzem dziecka a elementem
+$S$ nienależącym do $U_s$, na mocy
+lematu \ref{lem:gw-tw-dp-boundary}.
+Elementy $S$ należące do $U_s$ zostały
+już uwzględnione w $I_s$ przez zgodność.
+Zatem $I$ jest niezależny i osiąga
+dokładnie prawą stronę rekurencji.
+Dla korzenia $U_r=V$, więc ostatnia teza
+wynika z rozbicia wszystkich niezależnych
+zbiorów według ich przecięcia z $X_r$.
+\end{proof}
+
+Jeżeli $G$ ma dekompozycję szerokości $k$,
+każdy worek ma co najwyżej $k+1$ elementów,
+a liczba jego stanów wynosi co najwyżej $2^{k+1}$.
+Dla każdej krawędzi drzewa i każdej pary
+stanów worków sprawdzamy zgodność na ich
+przecięciu, co daje co najwyżej $4^{k+1}$
+par. Obliczając tablice od liści do korzenia
+i zapisując wybrane stany dzieci, otrzymujemy
+algorytm o liczbie operacji ograniczonej przez
+$O(|V(T)|4^{k+1}\operatorname{poly}(n))$,
+gdzie $n=|V|$, przy naturalnej reprezentacji
+worków i grafu.
+Możemy również odtworzyć sam zbiór niezależny,
+a nie tylko jego moc, przechodząc od wybranego
+maksymalnego stanu korzenia ku liściom.
+
+\subsection{Liczba poprawnych kolorowań}
+
+Ustalmy liczbę kolorów $q\geq1$.
+Dla funkcji $c\colon X_t\to\{1,\ldots,q\}$
+niech $P_t(c)$ oznacza liczbę poprawnych
+kolorowań grafu $G_t$ przedłużających $c$.
+Jeżeli $c$ nie jest poprawne na $G[X_t]$,
+przyjmujemy $P_t(c)=0$.
+
+\begin{twierdzenie}[Rekurencja dla kolorowań]
+\label{thm:gw-tw-dp-color}
+Jeśli $c$ jest poprawnym kolorowaniem
+$G[X_t]$, wówczas
+\[
+P_t(c)=
+\prod_{s\in\mathcal D(t)}
+\left(
+\sum_{\substack{d\colon X_s\to\{1,\ldots,q\}:\\
+d|_{X_s\cap X_t}=c|_{X_s\cap X_t}}}
+P_s(d)
+\right).
+\]
+Dla liścia iloczyn pusty wynosi jeden.
+Liczbę poprawnych $q$-kolorowań $G$
+otrzymujemy przez sumowanie $P_r(c)$
+po wszystkich funkcjach
+$c\colon X_r\to\{1,\ldots,q\}$.
+\end{twierdzenie}
+\begin{proof}
+Dla ustalonego $c$ rozpatrujemy poprawne
+kolorowanie $G_t$ i jego ograniczenia na
+podgrafy $G_s$ dla dzieci $s$.
+Ograniczenia zgadzają się z $c$
+na $U_s\cap X_t=X_s\cap X_t$.
+Każde ograniczenie ma dokładnie jeden
+stan $d$ na $X_s$, więc liczba
+możliwych ograniczeń do $G_s$
+wynosi sumę z tezy.
+
+Odwrotnie, wybierzmy niezależnie dla każdego $s$
+poprawne kolorowanie $G_s$ zgadzające się
+z $c$ na $X_s\cap X_t$.
+Definiujemy kolorowanie $U_t$ przez $c$
+na $X_t$ i wybrane kolorowania na wnętrzach
+dzieci. Z lematu \ref{lem:gw-tw-dp-boundary}
+jest ono jednoznaczne, gdyż wnętrza są rozłączne,
+a na wspólnych częściach wszystkie kolory
+są zgodne z $c$.
+Każda krawędź $G_t$ ma oba końce w $X_t$
+lub w pewnym $U_s$: jeśli jeden koniec
+leży poza $X_t$, lemat zapewnia, że wszystkie
+jego sąsiedzi są w tym samym $U_s$.
+Wobec tego sklejone kolorowanie jest poprawne.
+Otrzymaliśmy bijekcję między przedłużeniami
+$c$ a krotkami wyborów dla dzieci.
+Liczba krotek jest odpowiednim iloczynem.
+Dla korzenia ograniczenie na $X_r$ rozbija
+wszystkie kolorowania na rozłączne klasy,
+co daje ostatni wzór.
+\end{proof}
+
+Przy szerokości $k$ liczba stanów worka
+wynosi najwyżej $q^{k+1}$. Sprawdzając każdą
+parę stanów sąsiednich worków, otrzymujemy
+oszacowanie $O(|V(T)|q^{2(k+1)}\operatorname{poly}(n))$
+na liczbę operacji arytmetycznych i porównań.
+Liczby poprawnych kolorowań nie przekraczają
+$q^n$, więc ich długość bitowa jest ograniczona
+przez $O(n\log(q+1))$; przy podawaniu złożoności
+bitowej należy dodatkowo uwzględnić koszt
+arytmetyki całkowitoliczbowej.
+Jeśli interesuje nas jedynie istnienie kolorowania,
+zamiast dokładnych liczb można przechowywać
+wartości logiczne i stosować odpowiednio
+alternatywę i koniunkcję.
+
+\begin{przyklad}[Dwa worki cyklu $C_4$]
+\label{ex:gw-tw-dp-square}
+Niech $C_4$ ma wierzchołki kolejno $a,b,c,d$.
+Bierzemy worek korzenia $X_r=\{a,b,c\}$
+i worek jego dziecka $X_s=\{a,c,d\}$.
+Przecięcie worków wynosi $\{a,c\}$.
+Dla niezależnego stanu korzenia $S=\{b\}$
+wybieramy w dziecku stan $R=\{d\}$,
+który jest zgodny, stąd $F_r(\{b\})=2$.
+Dla $S=\{a,c\}$ zgodny stan dziecka
+to $R=\{a,c\}$ i ponownie $F_r(S)=2$,
+bo dwa wspólne wierzchołki trzeba odliczyć.
+Pozostałe niezależne stany to
+$\varnothing,\{a\},\{c\}$ i ich wartości
+wynoszą odpowiednio $1,1,1$.
+Maksimum to 2.
+
+Dla kolorowania przy $q\geq2$ rozróżniamy
+przypadek, gdy wierzchołki $a,c$ mają
+ten sam kolor (jest $q$ możliwości),
+wówczas $b,d$ mają niezależnie po $q-1$
+możliwości, oraz przypadek różnych kolorów
+$a,c$ (jest $q(q-1)$ możliwości),
+wówczas $b,d$ mają niezależnie po $q-2$
+możliwości. Z rekurencji otrzymujemy łącznie
+\[
+q(q-1)^2+q(q-1)(q-2)^2
+=q(q-1)(q^2-3q+3).
+\]
+Dla $q=2$ otrzymujemy dwa kolorowania.
+\end{przyklad}
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[x=1.65cm,y=1cm]
+\begin{scope}[shift={(-2.2,0)}]
+\node[tgBlueVertex] (a) at (-.7,.85) {$a$};
+\node[tgRedVertex] (b) at (.7,.85) {$b$};
+\node[tgBlueVertex] (c) at (.7,-.85) {$c$};
+\node[tgTealVertex] (d) at (-.7,-.85) {$d$};
+\draw[tgEdge] (a)--(b)--(c)--(d)--cycle;
+\draw[dashed,blue] (a)--(c);
+\end{scope}
+\node[draw,rounded corners,fill=blue!7,minimum height=0.9cm] (r) at (1.3,1) {$X_r=\{a,b,c\}$};
+\node[draw,rounded corners,fill=teal!7,minimum height=0.9cm] (s) at (1.3,-1) {$X_s=\{a,c,d\}$};
+\draw[tgEdge] (r)--node[right]{$\{a,c\}$}(s);
+\end{tikzpicture}
+\caption{Dekompozycja cyklu $C_4$ na dwa worki
+i wspólny separator $\{a,c\}$. Krawędź przerywana
+oznacza dodaną krawędź uzupełnienia cięciwowego,
+a nie krawędź wyjściowego grafu.}
+\label{fig:gw-tw-square}
+\end{figure}
+
+\begin{uwaga}[Zakres algorytmów]
+Rekurencje zakładają zadaną dekompozycję i nie
+dają automatycznie algorytmu jej optymalnego
+znajdowania. Przy ograniczonej szerokości lokalne
+tablice mają rozmiar niezależny od liczby
+wierzchołków grafu.
+\end{uwaga}
+
+\subsection{Grupowanie stanów według separatora}
+\label{sec:agrf-dp-separator-index}
+W podanych rekurencjach koszt sprawdzania
+wszystkich par stanów worków można zmniejszyć
+przez wcześniejsze pogrupowanie stanów dziecka
+według ograniczenia do wspólnego separatora.
+
+\begin{stwierdzenie}[Usprawnienie tablic na separatorach]
+\label{prop:agrf-dp-grouped}
+Niech dany będzie graf prosty o $n$ wierzchołkach
+oraz dekompozycja drzewowa $(T,(X_t))$ o
+szerokości co najwyżej całkowitego $k\geq0$.
+Przy tablicowej reprezentacji stanów można
+obliczyć największą moc zbioru niezależnego
+w czasie $O(|V(T)|2^{k+1}\operatorname{poly}(n+1))$
+zamiast sprawdzania wszystkich par stanów.
+Dla ustalonej liczby kolorów $q\geq1$
+można obliczyć liczbę kolorowań w czasie
+$O(|V(T)|q^{k+1}\operatorname{poly}(n+1))$
+operacji arytmetycznych oraz porównań.
+\end{stwierdzenie}
+\begin{proof}
+Ustalamy kanoniczną numerację wierzchołków
+każdego worka i każdego przecięcia worków.
+Niech $s$ będzie dzieckiem $t$ i niech
+$I_{st}=X_s\cap X_t$.
+Dla każdego podzbioru $A\subseteq I_{st}$
+definiujemy pole tablicy
+\[
+ A_{st}(A)
+ =\max_{\substack{R'\subseteq X_s:\,
+                   R'\cap I_{st}=A}}
+ \bigl(F_s(R')-|R'\cap I_{st}|\bigr).
+\]
+Praktycznie inicjalizujemy wszystkie pola
+wartością $-\infty$, przechodzimy raz po
+wszystkich stanach $R'$ i aktualizujemy
+jedno właściwe pole maksimum. Niedopuszczalne
+stany nie zmieniają maksimum. Dla dowolnego
+stanu $S\subseteq X_t$ rekurencja
+z twierdzenia \ref{thm:gw-tw-dp-independent}
+ma teraz postać
+\[
+ F_t(S)=|S|+\sum_{s\in\mathcal D(t)}
+                 A_{st}(S\cap I_{st})
+\]
+dla niezależnego $S$. Wobec tego dla każdej
+krawędzi drzewa wystarczy jedno przejście
+przez stany dziecka i jedno przejście przez
+stany rodzica, z odczytem tablicy na
+separatorze. Indeks można obliczyć
+przez maskę bitową po ustalonej numeracji
+przecięcia, w czasie wielomianowym względem
+$n+1$. Jest co najwyżej $2^{k+1}$ stanów
+każdego worka i każdego separatora.
+
+Dla kolorowań według twierdzenia
+\ref{thm:gw-tw-dp-color} grupujemy
+analogicznie wszystkie stany
+$d\colon X_s\to\{1,\ldots,q\}$, ale
+zamiast maksimum zapisujemy sumę
+\[
+ B_{st}(a)=\sum_{\substack{d\colon X_s\to\{1,\ldots,q\}:\\
+                         d|_{I_{st}}=a}}P_s(d),
+ \qquad a\colon I_{st}\to\{1,\ldots,q\}.
+\]
+Tablica dla rodzica korzysta wtedy z iloczynu
+wartości $B_{st}(c|_{I_{st}})$ po jego
+dzieciach. Stan separatora indeksujemy
+ciągiem kolorów według ustalonej kolejności
+jego elementów. Dla ustalonego $q$
+obliczenie indeksu i sprawdzenie
+poprawności kolorowania zajmują czas
+wielomianowy względem $n+1$. Każdy worek
+ma co najwyżej $q^{k+1}$ stanów.
+
+Liczba krawędzi drzewa $T$ wynosi
+$|V(T)|-1$. Każdy stan pojedynczego
+worka wymaga także stałej liczby
+lokalnych działań niezależnych od liczby
+dzieci, poza opisanymi przeglądami
+związanymi z krawędziami drzewa.
+Sumując koszty, otrzymujemy obie granice.
+\end{proof}
+
+W powyższym dowodzie $q$ jest parametrem
+ustalonym w zadaniu. Gdy $q$ jest częścią
+wejścia, należy uwzględnić koszt kodowania
+indeksów oraz arytmetykę całkowitą:
+wyniki nie przekraczają $q^n$, więc
+mają co najwyżej $1+\lceil n\log_2 q\rceil$
+bitów. Dla $q=1$ pozostaje stała długość.
+Dodatkowo grupowanie nie rozwiązuje
+problemu znalezienia dobrej dekompozycji;
+korzysta z dekompozycji przekazanej na wejściu.
+
+\section{Porównanie metod}
+\label{sec:agrf-greedy-dp-summary}
+
+W metodzie zachłannej podejmujemy jedną decyzję,
+która nie jest później cofana. Jej poprawność
+może wynikać z aksjomatu powiększania matroidu,
+jak w doborze bazy, albo z odrębnego argumentu
+o bezpiecznej krawędzi, jak w algorytmie
+Kruskala. Kontrprzykład skojarzeń pokazuje,
+że sama dziedziczność rodziny nie wystarcza.
+Programowanie dynamiczne natomiast zachowuje
+w tablicy wszystkie istotne informacje
+na granicy podproblemu, a nie tylko jedno
+lokalnie najlepsze rozwiązanie.
+W przypadku dekompozycji drzewowych
+tą informacją jest stan na worku i separatorze.
+Inny przykład takiej metody, w którym stan
+zawiera pozostałą pojemność, stanowi
+\atlasref{PRMO-40::prmo:thm:knapsack-dp}{zadanie plecakowe}
+z programowania matematycznego. W następnym
+rozdziale zajmiemy się ograniczeniami
+złożoności obliczeniowej tych metod.

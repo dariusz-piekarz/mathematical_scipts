@@ -1,0 +1,1117 @@
+% PRMO-12
+\chapter{Programowanie kwadratowe}
+\label{prmo:ch:quadratic-programming}
+\providecommand{\atlasref}[2]{#2}
+
+Programowanie kwadratowe
+stanowi naturalne
+rozszerzenie
+programowania
+liniowego:
+ograniczenia pozostają
+afiniczne,
+a funkcja celu
+jest kwadratowa.
+W przypadku
+wypukłym
+otrzymujemy
+szczególnie
+praktyczny model,
+który można
+rozwiązywać
+za pomocą
+układów liniowych
+i metod aktywnego
+zbioru ograniczeń.
+W przypadku
+niewypukłym
+konieczne jest
+rozróżnienie
+stacjonarności,
+minimalności lokalnej
+i globalnej.
+
+\section{Minimum funkcji kwadratowej bez ograniczeń}
+
+Niech
+\(Q\in\mathbb R^{n\times n}\)
+będzie symetryczna,
+\(c\in\mathbb R^n\)
+i \(\gamma\in\mathbb R\).
+Rozważmy
+\[
+ f(x)=\tfrac12x^{\mathsf T}Qx+c^{\mathsf T}x+\gamma
+                           \qquad(x\in\mathbb R^n).
+\]
+Mamy
+\(\nabla f(x)=Qx+c\)
+i \(D^2f(x)=Q\).
+Własności
+macierzy dodatnio
+określonych
+i półokreślonych
+omówiono w LA-16.
+Funkcja jest
+wypukła na
+\(\mathbb R^n\)
+dokładnie wtedy, gdy
+\(Q\succeq0\).
+
+\begin{twierdzenie}[Istnienie minimum bez ograniczeń]
+\label{prmo:thm:unconstrained-qp}
+Dla powyższej
+funkcji zachodzą
+następujące
+możliwości:
+\begin{enumerate}
+\item Jeżeli \(Q\)
+      nie jest dodatnio
+      półokreślona,
+      infimum wynosi
+      \(-\infty\).
+\item Jeżeli \(Q\succeq0\),
+      ale \(c\notin\operatorname{im}Q\),
+      infimum również
+      wynosi \(-\infty\).
+\item Jeżeli \(Q\succeq0\)
+      oraz \(c\in\operatorname{im}Q\),
+      minimizatorami
+      są dokładnie
+      rozwiązania
+      równania
+      \(Qx=-c\).
+      Zbiór minimizatorów
+      ma postać
+      \(x_*+\ker Q\).
+      Jeżeli \(Q\succ0\),
+      minimum jest
+      jednoznaczne.
+\end{enumerate}
+\end{twierdzenie}
+\begin{proof}
+Jeżeli \(Q\)
+nie jest dodatnio
+półokreślona,
+istnieje
+\(d\in\mathbb R^n\)
+z
+\(d^{\mathsf T}Qd<0\).
+Dla \(t\to+\infty\)
+funkcja
+\[
+ f(td)=\tfrac12t^2d^{\mathsf T}Qd+
+                           tc^{\mathsf T}d+\gamma
+\]
+dąży do \(-\infty\).
+
+Jeżeli \(Q\succeq0\),
+to z symetrii
+\(\operatorname{im}Q=(\ker Q)^\perp\).
+Jeżeli \(c\)
+nie należy do obrazu,
+istnieje \(d\in\ker Q\)
+z \(c^{\mathsf T}d\ne0\).
+Zmieniając jego
+znak, możemy przyjąć
+\(c^{\mathsf T}d<0\).
+Wtedy \(f(td)\)
+jest afiniczna
+względem \(t\)
+z ujemnym
+współczynnikiem,
+więc infimum
+wynosi \(-\infty\).
+
+W trzecim przypadku
+istnieje \(x_*\)
+spełniający
+\(Qx_*=-c\).
+Dla dowolnego
+\(x\in\mathbb R^n\)
+rozwinięcie
+formy kwadratowej
+daje
+\begin{equation}
+\label{prmo:eq:qp-complete-square}
+ f(x)-f(x_*)=
+             \tfrac12(x-x_*)^{\mathsf T}Q(x-x_*).
+\end{equation}
+Prawa strona jest
+nieujemna,
+a przy macierzy
+dodatnio
+półokreślonej
+zeruje się
+dokładnie wtedy,
+gdy \(x-x_*\in\ker Q\)
+(z rzeczywistego
+twierdzenia spektralnego
+w
+\atlasref{LA-14::thm:lin14-real-spectral}{LA-14: kryterium spektralnym}).
+Stąd rozwiązania
+są dokładnie
+punktami
+\(x_*+\ker Q\).
+Dla \(Q\succ0\)
+jądro jest zerowe.
+\end{proof}
+
+Jeżeli \(Q\succeq0\)
+i \(c\in\operatorname{im}Q\),
+możemy użyć
+pseudoodwrotności
+\(Q^\dagger\)
+(por.
+\atlasref{LA-15::thm:lin15-pseudoinverse}{LA-15: twierdzenie o pseudoodwrotności})
+i wybrać
+\(x_*=-Q^\dagger c\).
+Wtedy
+\[
+ f(x_*)=\gamma-\tfrac12c^{\mathsf T}Q^\dagger c.
+\]
+Wynika to z
+\(Qx_*=-c\)
+i podstawienia
+do funkcji celu.
+Nie należy stosować
+tego wzoru
+w przypadku
+\(c\notin\operatorname{im}Q\),
+gdyż nie istnieje
+minimum.
+
+\section{Równości liniowe i eliminacja zmiennych}
+
+Niech
+\(A\in\mathbb R^{m\times n}\),
+\(b\in\mathbb R^m\)
+oraz
+\(P=\{x:Ax=b\}\ne\varnothing\).
+Wybieramy
+\(x_0\in P\)
+i macierz
+\(Z\in\mathbb R^{n\times r}\),
+której kolumny
+tworzą bazę
+\(\ker A\),
+gdzie
+\(r=\dim\ker A\).
+Każdy punkt \(P\)
+ma jednoznaczną
+postać
+\(x=x_0+Zz\),
+\(z\in\mathbb R^r\).
+Jeżeli \(r=0\),
+zbiór dopuszczalny
+składa się tylko
+z \(x_0\).
+
+Podstawiając
+do funkcji celu
+otrzymujemy
+\[
+ \begin{aligned}
+ f(x_0+Zz)
+   &=f(x_0)+q^{\mathsf T}z+
+                            \tfrac12 z^{\mathsf T}Hz,\\
+ H&=Z^{\mathsf T}QZ,\qquad
+ q=Z^{\mathsf T}(Qx_0+c).
+ \end{aligned}
+\]
+Macierz \(H\)
+nazywamy
+zredukowanym
+hesjanem
+na przestrzeni
+kierunków
+dopuszczalnych.
+
+\begin{wniosek}[Klasyfikacja QP z równościami]
+\label{prmo:cor:equality-qp-reduced}
+Jeżeli \(r>0\),
+problem
+\(\inf_{Ax=b}f(x)\)
+jest ograniczony
+od dołu
+dokładnie wtedy, gdy
+\[
+ H\succeq0,\qquad
+ q\in\operatorname{im}H.
+\]
+Wówczas minimum
+jest osiągane,
+a minimizatorami
+są punkty
+\(x=x_0+Zz\)
+gdzie
+\(Hz=-q\).
+Minimum jest
+jednoznaczne
+wtedy i tylko wtedy,
+gdy \(H\succ0\).
+\end{wniosek}
+\begin{proof}
+Parametryzacja
+\(z\mapsto x_0+Zz\)
+jest bijekcją
+na zbiór
+dopuszczalny,
+zatem wystarczy
+zastosować
+Twierdzenie~\ref{prmo:thm:unconstrained-qp}
+do funkcji
+kwadratowej
+w zmiennej \(z\).
+Jeżeli \(H\succeq0\)
+jest osobliwa
+i problem ma
+minimizator,
+niezerowy wektor
+z \(\ker H\)
+daje inny
+minimizator
+w zmiennej \(z\)
+oraz, z injektywności
+\(Z\), inny punkt
+pierwotny.
+\end{proof}
+
+Wniosek pokazuje,
+że nawet
+macierz \(Q\)
+niebędąca dodatnio
+półokreśloną
+na całej przestrzeni
+może określać
+wypukły problem
+na ustalonej
+podprzestrzeni
+afinicznej.
+Istotne jest
+jej ograniczenie
+do \(\ker A\).
+
+\begin{twierdzenie}[Układ KKT dla równości]
+\label{prmo:thm:equality-qp-kkt}
+Załóżmy, że
+\(A\) ma pełny
+rząd wierszowy.
+Układ stacjonarności
+z równościami
+można zapisać jako
+\[
+ \begin{pmatrix}Q&A^{\mathsf T}\\A&0\end{pmatrix}
+ \begin{pmatrix}x\\\nu\end{pmatrix}
+      =\begin{pmatrix}-c\\b\end{pmatrix}.
+\]
+Jeżeli \(Q\)
+jest dodatnio
+określona na
+\(\ker A\),
+tzn.
+\(d^{\mathsf T}Qd>0\)
+dla każdego
+niezerowego \(d\in\ker A\),
+macierz tego układu
+jest odwracalna
+i rozwiązanie
+\(x\) jest jedynym
+globalnym minimizatorem.
+\end{twierdzenie}
+\begin{proof}
+Pełny rząd
+wierszowy daje
+suriektywność
+\(A:\mathbb R^n\to\mathbb R^m\),
+więc
+\(Ax=b\)
+jest zgodne.
+Jeżeli \((d,w)\)
+należy do jądra
+macierzy blokowej,
+to
+\[
+ Qd+A^{\mathsf T}w=0,
+ \qquad Ad=0.
+\]
+Mnożąc pierwsze
+równanie
+z lewej strony
+przez \(d^{\mathsf T}\),
+dostajemy
+\(d^{\mathsf T}Qd=0\).
+Założenie
+wymusza \(d=0\).
+Wtedy
+\(A^{\mathsf T}w=0\),
+a pełny rząd
+wierszowy daje
+\(w=0\).
+Macierz blokowa
+jest kwadratowa
+i ma trywialne
+jądro, więc jest
+odwracalna.
+Dla rozwiązania
+\((x_*,\nu_*)\)
+i dowolnego
+\(y\) z \(Ay=b\)
+oznaczmy \(d=y-x_*\).
+Mamy \(Ad=0\),
+a rozwinięcie celu
+daje
+\[
+ \begin{aligned}
+ f(y)-f(x_*)&=(Qx_*+c)^{\mathsf T}d
+                     +\tfrac12 d^{\mathsf T}Qd\\
+            &=-\nu_*^{\mathsf T}Ad+
+                             \tfrac12 d^{\mathsf T}Qd\\
+            &=\tfrac12 d^{\mathsf T}Qd.
+ \end{aligned}
+\]
+Różnica jest
+dodatnia dla
+\(d\ne0\),
+więc optimum
+jest jednoznaczne.
+\end{proof}
+
+Jeżeli \(Q\succeq0\),
+warunek dodatniej
+określoności
+na \(\ker A\)
+jest także konieczny
+dla odwracalności
+macierzy blokowej.
+Istotnie, gdy
+nie zachodzi,
+istnieje niezerowy
+\(d\in\ker A\)
+z \(d^{\mathsf T}Qd=0\),
+a dodatnia
+półokreśloność
+daje \(Qd=0\).
+Wtedy \((d,0)\)
+należy do jądra
+macierzy blokowej.
+Bez założenia
+\(Q\succeq0\)
+odwracalność nie
+wymusza dodatniej
+określoności na
+\(\ker A\):
+może oznaczać
+jedynie istnienie
+izolowanego
+punktu stacjonarnego.
+
+\begin{przyklad}[Wypukłość na podprzestrzeni afinicznej]
+\label{prmo:ex:qp-indefinite-restricted}
+Niech
+\[
+ f(x,y)=-x^2+2y^2,
+ \qquad x-y=1.
+\]
+Macierz \(Q\)
+funkcji celu
+ma wartości własne
+\(-2,4\).
+Na zbiorze
+dopuszczalnym
+podstawiamy
+\(x=1+y\),
+więc
+\[
+ f(1+y,y)=y^2-2y-1=(y-1)^2-2.
+\]
+Istnieje zatem
+jedyne rozwiązanie
+globalne
+\((x,y)=(2,1)\)
+o wartości \(-2\),
+mimo że funkcja
+na \(\mathbb R^2\)
+jest nieograniczona
+od dołu.
+Kierunki dopuszczalne
+mają postać \((t,t)\);
+mamy
+\((t,t)Q(t,t)^{\mathsf T}=2t^2>0\)
+dla \(t\ne0\).
+\end{przyklad}
+
+\section{Nierówności afiniczne i komplementarność}
+
+Przyjmijmy teraz
+\(P=\{x:Ax=b,\ Gx\leq h\}\),
+gdzie
+\(G\in\mathbb R^{p\times n}\),
+\(h\in\mathbb R^p\)
+i \(p\geq0\).
+Dla punktu
+\(x\in P\)
+oznaczmy przez
+\[
+ I(x)=\{i\in\{1,\ldots,p\}:g_i^{\mathsf T}x=h_i\}
+\]
+zbiór aktywnych
+nierówności,
+gdzie \(g_i^{\mathsf T}\)
+jest \(i\)-tym
+wierszem \(G\).
+
+\begin{twierdzenie}[Warunki KKT dla wypukłego QP]
+\label{prmo:thm:convex-qp-kkt}
+Załóżmy
+\(Q\succeq0\).
+Punkt \(x_*\in P\)
+jest minimizatorem
+globalnym
+dokładnie wtedy,
+gdy istnieją
+\(\nu\in\mathbb R^m\)
+oraz
+\(\lambda\in\mathbb R_+^p\)
+spełniające
+\[
+ \begin{aligned}
+ Qx_*+c+A^{\mathsf T}\nu+G^{\mathsf T}\lambda&=0,\\
+ \lambda_i(g_i^{\mathsf T}x_*-h_i)&=0
+                                      \qquad(1\leq i\leq p).
+ \end{aligned}
+\]
+\end{twierdzenie}
+\begin{proof}
+Z warunku
+wariacyjnego
+ze
+Stwierdzenia~\ref{prmo:prop:variational-optimality}
+minimalność na
+wypukłym \(P\)
+jest równoważna
+\[
+ -(Qx_*+c)\in N_P(x_*).
+\]
+Każdą równość
+zastępujemy dwiema
+nierównościami
+o przeciwnych znakach,
+a różnicę ich
+nieujemnych mnożników
+zapisujemy jako składową
+\(\nu\).
+Z
+\atlasref{AWY-10::awy:thm:polyhedral-normal}{AWY-10: twierdzenia o stożkach przy ograniczeniach liniowych}
+otrzymujemy
+dokładną reprezentację
+stożka normalnego:
+\[
+ N_P(x_*)=
+ \left\{A^{\mathsf T}\nu+
+      \sum_{i\in I(x_*)}\lambda_i g_i:
+      \nu\in\mathbb R^m,\ \lambda_i\geq0\right\}.
+\]
+Jeżeli nie ma
+żadnych ograniczeń,
+stożek normalny
+jest bezpośrednio
+równy \(\{0\}\).
+Wstawiając
+zerowe mnożniki
+dla nieaktywnych
+nierówności,
+otrzymujemy
+warunki w tezie.
+Odwrotnie,
+warunek
+komplementarności
+zapewnia, że
+nieaktywnym
+nierównościom
+odpowiadają
+zerowe mnożniki,
+więc stacjonarność
+oznacza przynależność
+ujemnego gradientu
+do \(N_P(x_*)\),
+co daje optimum.
+\end{proof}
+
+W przeciwieństwie
+do ogólnych
+nieliniowych
+ograniczeń,
+w tym twierdzeniu
+nie trzeba
+zakładać warunku
+Slatera dla
+wszystkich
+nierówności.
+Wynika to
+z dokładnego
+opisu stożka
+normalnego
+wielościanu.
+
+Warunki te
+pozostają dostateczne
+także dla
+niektórych
+niewypukłych
+problemów.
+Jeżeli istnieje
+para mnożników
+spełniająca
+warunki KKT,
+a ponadto
+\[
+ (y-x_*)^{\mathsf T}Q(y-x_*)\geq0
+                            \qquad(y\in P),
+\]
+wtedy \(x_*\)
+jest optymalny
+globalnie:
+dla \(d=y-x_*\)
+mamy
+\[
+ f(y)-f(x_*)=-\lambda^{\mathsf T}Gd
+                    +\tfrac12d^{\mathsf T}Qd\geq0,
+\]
+ponieważ
+\(Ad=0\),
+aktywne
+nierówności dają
+\(g_i^{\mathsf T}d\leq0\),
+a dla nieaktywnych
+mnożniki są zerowe.
+Nierówność
+formy kwadratowej
+na wszystkich
+dopuszczalnych
+różnicach
+jest dodatkowym
+warunkiem globalnym,
+który nie wynika
+z samej stacjonarności.
+
+\section{Metoda aktywnego zbioru ograniczeń}
+
+Opiszemy podstawowy
+wariant metody
+dla dodatnio
+określonej
+macierzy
+\(Q\succ0\)
+i pełnego rzędu
+wierszowego
+\(A\).
+Zakładamy
+znajomość
+punktu
+\(x\in P\).
+Wybieramy
+zbiór roboczy
+\(W\subseteq I(x)\)
+tak, by wiersze
+\(A\) i \(G_W\)
+były łącznie
+liniowo niezależne.
+Zbiór \(W\)
+nie musi być
+pełnym zbiorem
+aktywnych
+nierówności.
+
+\begin{definicja}[Podproblem aktywnego zbioru]
+\label{prmo:def:active-set-subproblem}
+Kierunek próbny
+\(d\in\mathbb R^n\)
+wyznaczamy z
+problemu
+\[
+ \min\left\{
+ \nabla f(x)^{\mathsf T}d+
+                    \tfrac12d^{\mathsf T}Qd:
+       Ad=0,\ G_Wd=0\right\}.
+\]
+\end{definicja}
+
+Macierz \(Q\)
+jest dodatnio
+określona
+na całej przestrzeni.
+Zatem podproblem
+ma dokładnie
+jedno optimum
+z
+Twierdzenia~\ref{prmo:thm:equality-qp-kkt}.
+Jego mnożniki
+\(\nu,\lambda_W\)
+są jednoznaczne
+ze względu na
+niezależność
+wierszy układu
+roboczego i
+spełniają
+\[
+ Qd+\nabla f(x)
+         +A^{\mathsf T}\nu+
+                       G_W^{\mathsf T}\lambda_W=0.
+\]
+
+\begin{stwierdzenie}[Krok dopuszczalny i spadek celu]
+\label{prmo:prop:active-set-step}
+Jeżeli \(d\ne0\),
+to
+\(\nabla f(x)^{\mathsf T}d=-d^{\mathsf T}Qd<0\).
+Rozważmy
+\[
+ \alpha_*=
+ \min\left(\{1\}\cup
+          \left\{\frac{h_i-g_i^{\mathsf T}x}{g_i^{\mathsf T}d}:
+                  i\notin W,\ g_i^{\mathsf T}d>0\right\}\right).
+\]
+Wówczas
+\(0\leq\alpha_*\leq1\)
+oraz
+\(x+\alpha d\in P\)
+dla \(0\leq\alpha\leq\alpha_*\).
+Jeżeli \(\alpha_*>0\),
+cel ściśle
+maleje przy
+kroku \(\alpha_*d\).
+Jeżeli \(\alpha_*<1\),
+można dodać
+do \(W\) jeden
+z indeksów
+blokujących krok,
+zachowując
+niezależność
+wierszy.
+\end{stwierdzenie}
+\begin{proof}
+Mnożymy równanie
+stacjonarności
+podproblemu
+przez \(d^{\mathsf T}\).
+Równości
+\(Ad=0,G_Wd=0\)
+zerują składniki
+mnożnikowe,
+więc
+\[
+ \nabla f(x)^{\mathsf T}d=-d^{\mathsf T}Qd.
+\]
+Dla \(d\ne0\)
+prawa strona
+jest ujemna.
+Równości
+prymalne
+i nierówności
+z \(W\)
+pozostają spełnione
+na całej prostej
+\(x+\alpha d\).
+Dla pozostałych
+nierówności
+z \(g_i^{\mathsf T}d\leq0\)
+nie powstaje
+ograniczenie
+kroku \(\alpha\geq0\).
+Dla
+\(g_i^{\mathsf T}d>0\)
+warunek
+jest równoważny
+\[
+ \alpha\leq
+       \frac{h_i-g_i^{\mathsf T}x}{g_i^{\mathsf T}d}.
+\]
+Stąd wynika
+formuła
+i dopuszczalność.
+Rozwinięcie
+kwadratowe
+daje
+\[
+ f(x+\alpha d)-f(x)
+                =(-\alpha+\alpha^2/2)d^{\mathsf T}Qd,
+\]
+które jest ujemne
+dla \(0<\alpha\leq1\).
+Jeżeli \(\alpha_*<1\),
+pewien indeks
+\(i\notin W\)
+realizuje
+minimum ilorazowe
+i spełnia
+\(g_i^{\mathsf T}d>0\).
+Wiersz \(g_i^{\mathsf T}\)
+nie może należeć
+do przestrzeni
+rozpiętej przez
+wiersze \(A,G_W\),
+ponieważ
+wszystkie wiersze
+z tej przestrzeni
+zerują się na
+\(d\).
+Dodanie tego
+wiersza zachowuje
+niezależność.
+Nierówność
+o indeksie \(i\)
+jest aktywna
+w nowym punkcie,
+zatem można
+rozszerzyć
+zbiór roboczy.
+\end{proof}
+
+Jeżeli kierunek
+z podproblemu
+wynosi zero
+i wszystkie
+mnożniki \(\lambda_W\)
+są nieujemne,
+to po dopisaniu
+zer dla
+nierówności
+spoza \(W\)
+otrzymujemy
+warunki KKT
+dla całego
+problemu.
+Osiągnęliśmy
+optimum globalne.
+Jeżeli natomiast
+istnieje ujemny
+mnożnik
+\(\lambda_i<0\)
+dla \(i\in W\),
+możemy usunąć
+odpowiadającą
+nierówność
+ze zbioru
+roboczego.
+Ponowne rozwiązanie
+podproblemu
+dopuszcza zmianę
+w tym kierunku.
+
+Sama ujemność
+mnożnika roboczego
+nie dowodzi,
+że punkt jest
+nieoptymalny,
+jeżeli istnieją
+inne aktywne
+nierówności
+spoza \(W\).
+Ich mnożniki
+również mogą
+być istotne.
+W szczególności
+zero długości
+kroku może
+prowadzić do
+zmiany zbioru
+roboczego
+bez zmiany
+punktu,
+podobnie jak
+przy degeneracji
+w simpleksie.
+Powyższy opis
+daje poprawne
+certyfikaty
+optymalności
+oraz dopuszczalne
+kroki o
+niepogarszającym
+się koszcie;
+nie dowodzi
+skończoności
+dla dowolnych
+reguł wyboru
+w przypadku
+degeneracji.
+
+\begin{przyklad}[Metoda aktywnego zbioru dla dwóch zmiennych]
+\label{prmo:ex:active-set-qp}
+Rozważmy
+\[
+ \min\left\{\tfrac12[(x_1-2)^2+(x_2-1)^2]:
+             x_1+x_2\leq2,\quad x_1,x_2\geq0\right\}.
+\]
+Startujemy od
+\(x=(0,0)\)
+i pustego
+zbioru roboczego.
+Nie ma równości.
+Ponieważ \(Q=I_2\),
+kierunek próbny
+to
+\(d=-\nabla f(x)=(2,1)\).
+Ograniczenie
+zasobowe daje
+\(\alpha_*=2/3\),
+a oba ograniczenia
+nieujemności
+nie blokują
+dodatniego kroku.
+Nowy punkt to
+\[
+ x'=(4/3,2/3).
+\]
+Dodajemy do
+zbioru roboczego
+nierówność
+\(x_1+x_2\leq2\).
+Gradient
+w nowym punkcie
+wynosi
+\((-2/3,-1/3)\).
+Podproblem
+dla kierunku
+\(d_1+d_2=0\)
+ma rozwiązanie
+\(d=(1/6,-1/6)\),
+co sprawdzamy
+przez podstawienie
+\(d=(t,-t)\)
+i minimalizację
+\(t^2-t/3\).
+Pełny krok
+jest dopuszczalny:
+\[
+ x''=(3/2,1/2).
+\]
+Gradient to
+\((-1/2,-1/2)\).
+Kierunek
+w podproblemie
+roboczym
+wynosi teraz
+zero,
+a mnożnik
+nierówności
+zasobowej
+wynosi \(1/2\),
+więc jest
+nieujemny.
+Dopisując
+zerowe mnożniki
+nieujemności,
+otrzymujemy
+warunki KKT.
+Punkt
+\((3/2,1/2)\)
+jest jedynym
+minimizatorem
+i ma wartość
+\(1/4\).
+\end{przyklad}
+
+\begin{center}
+\begin{minipage}{0.94\linewidth}
+\centering
+\begin{tikzpicture}[x=1.65cm,y=1.65cm,>=stealth]
+\fill[blue!13] (0,0)--(2,0)--(0,2)--cycle;
+\draw[gray!85!black,->] (-.15,0)--(2.8,0) node[right] {\(x_1\)};
+\draw[gray!85!black,->] (0,-.15)--(0,2.4) node[above] {\(x_2\)};
+\draw[blue!75!black,thick] (0,2)--(2,0);
+\draw[orange!80!black,very thick,->] (0,0)--(1.33333,.66667);
+\draw[orange!80!black,very thick,->] (1.33333,.66667)--(1.5,.5);
+\fill[orange!80!black] (1.33333,.66667) circle (1.4pt)
+                 node[above left] {\(x'\)};
+\fill[orange!80!black] (1.5,.5) circle (1.6pt)
+                 node[below right] {\(x''\)};
+\fill[teal!70!black] (2,1) circle (1.4pt) node[right] {\((2,1)\)};
+\draw[teal!70!black,dashed,->] (1.5,.5)--(2,1);
+\node[blue!70!black] at (.55,.7) {\(P\)};
+\end{tikzpicture}
+
+\small Pierwszy krok dochodzi do brzegu wielościanu,
+drugi minimalizuje cel na aktywnej prostej.
+Punkt \((2,1)\) jest minimizatorem bez ograniczeń.
+\end{minipage}
+\end{center}
+
+\section{Uwagi o niewypukłych programach kwadratowych}
+
+Dla funkcji
+niewypukłej
+stacjonarność
+z nieujemnymi
+mnożnikami
+nie wystarcza
+do globalnego
+ani nawet
+lokalnego optimum.
+Warto rozważyć
+problem
+\[
+ \min\{-x^2:-1\leq x\leq1\}.
+\]
+Punkt \(x=0\)
+spełnia warunki
+stacjonarności,
+ale jest
+maksimum,
+a minimami
+globalnymi są
+punkty \(-1\)
+i \(1\).
+
+Przy lokalnym
+minimum funkcji
+kwadratowej
+na wielościanie
+konieczne jest,
+aby
+\[
+ d^{\mathsf T}Qd\geq0
+\]
+dla wszystkich
+kierunków \(d\)
+spełniających
+\[
+ Ad=0,\quad
+ g_i^{\mathsf T}d\leq0\ (i\in I(x_*)),\quad
+ \nabla f(x_*)^{\mathsf T}d=0.
+\]
+Istotnie, dla
+takiego kierunku
+punkt \(x_*+td\)
+jest dopuszczalny
+dla wszystkich
+dostatecznie małych
+\(t\geq0\):
+warunki aktywne
+pozostają spełnione,
+a w skończonej
+rodzinie warunków
+nieaktywnych
+istnieje dodatni
+margines na
+dostatecznie mały
+krok.
+Rozwinięcie celu
+daje
+\[
+ f(x_*+td)-f(x_*)=
+                \tfrac12t^2d^{\mathsf T}Qd.
+\]
+Minimalność
+lokalna wymusza
+nieujemność
+prawej strony.
+W tym przypadku
+można również
+podać mocniejszy
+warunek wystarczający
+dla minimum lokalnego.
+
+\begin{twierdzenie}[Warunek drugiego rzędu dla ścisłego minimum lokalnego]
+\label{prmo:thm:qp-critical-cone}
+Niech \(x_*\in P\)
+spełnia warunki KKT,
+bez założenia
+\(Q\succeq0\).
+Zdefiniujmy stożek
+krytyczny
+\[
+ C_* = \{d:Ad=0,\ g_i^{\mathsf T}d\leq0\ (i\in I(x_*)),
+                  \ \nabla f(x_*)^{\mathsf T}d=0\}.
+\]
+Jeżeli
+\(d^{\mathsf T}Qd>0\)
+dla każdego
+\(d\in C_*\setminus\{0\}\),
+to \(x_*\) jest
+ścisłym minimizatorem
+lokalnym względem
+\(P\).
+\end{twierdzenie}
+\begin{proof}
+Ze stacjonarności
+oraz komplementarności
+wynika
+\(\nabla f(x_*)^{\mathsf T}d\geq0\)
+dla każdego
+\(d\) spełniającego
+warunki
+\(Ad=0\) i
+\(g_i^{\mathsf T}d\leq0\)
+dla indeksów aktywnych.
+Przypuśćmy, że
+minimum nie jest
+ścisłe lokalnie.
+Istnieje wtedy
+ciąg
+\(x_k\in P\setminus\{x_*\}\)
+taki, że
+\(x_k\to x_*\)
+i \(f(x_k)\leq f(x_*)\).
+Niech
+\(t_k=\|x_k-x_*\|_2>0\)
+oraz
+\(d_k=(x_k-x_*)/t_k\).
+Wektory \(d_k\)
+spełniają
+warunki liniowe
+w definicji
+stożka krytycznego
+poza, na razie,
+warunkiem zerowania
+pochodnej celu.
+Z pierwszego
+wniosku mamy
+\(\nabla f(x_*)^{\mathsf T}d_k\geq0\).
+Rozwijając funkcję
+celu i dzieląc
+przez \(t_k\),
+otrzymujemy
+\[
+ 0\leq\nabla f(x_*)^{\mathsf T}d_k
+    \leq-\tfrac12t_kd_k^{\mathsf T}Qd_k.
+\]
+W szczególności
+\(d_k^{\mathsf T}Qd_k\leq0\).
+Wybieramy zbieżny
+podciąg
+\(d_k\to d\)
+(zapisujemy
+nim ponownie
+ten sam indeks),
+korzystając ze
+zwartości sfery
+jednostkowej.
+Wtedy
+\(\|d\|_2=1\),
+warunki liniowe
+przechodzą do granicy,
+\(\nabla f(x_*)^{\mathsf T}d=0\)
+z powyższej
+nierówności
+i \(t_k\to0\),
+a
+\(d^{\mathsf T}Qd\leq0\).
+Mamy więc
+niezerowy
+\(d\in C_*\)
+sprzeczny
+z założeniem.
+\end{proof}
+
+Warunek drugiego rzędu
+nie jest certyfikatem
+globalności;
+niewypukłe
+zagadnienia
+ze szczególną
+strukturą
+form kwadratowych
+będą powracać
+w dalszej części
+skryptu.

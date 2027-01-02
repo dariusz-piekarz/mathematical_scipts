@@ -1,0 +1,904 @@
+\chapter{Statystyki U i V, dekompozycja Hoeffdinga i procesy empiryczne}
+\label{ch:rp4-33-u-v-empirical}
+\providecommand{\atlasref}[2]{#2}
+\paragraph{Powiązania i odsyłacze.}
+Nierówności koncentracji dystrybuanty empirycznej dowiedziono
+w \atlasref{P1-20::thm:rp1-20-dkw}{RP I, rozdział 20},
+a funkcjonalne twierdzenie graniczne dla procesu empirycznego
+w \atlasref{P2-16::thm:rp2-16-general-empirical}{RP II, rozdział 16}.
+W rozdziale~\ref{ch:nonparametric} przedstawiono statystykę
+Manna--Whitneya i kwantyle; w rozdziale~\ref{ch:resampling}
+bootstrap średniej. Tutaj budujemy rachunek jąder dowolnego
+ustalonego rzędu, rozkłady zdegenerowane i bootstrap kwantyli
+oraz statystyk U.
+
+\section{Jądra symetryczne i estymatory U oraz V}
+
+\begin{definicja}[Statystyki U i V]
+Niech $X_1,X_2,\ldots$ będą niezależnymi zmiennymi losowymi
+o wspólnym rozkładzie $P$ na przestrzeni mierzalnej
+$(\mathsf X,\mathcal X)$.
+Niech $m\ge1$ i $h:\mathsf X^m\to\R$ będzie
+mierzalnym jądrem symetrycznym, czyli
+niezmienniczym względem permutacji argumentów.
+Jeśli $h\in L^1(P^{\otimes m})$, definiujemy
+$\theta=\int_{\mathsf X^m}h(x_1,\ldots,x_m)\,
+\dd P^{\otimes m}(x_1,\ldots,x_m)$.
+Dla $n\ge m$ określamy
+\[
+ U_n(h)=\binom nm^{-1}
+  \sum_{1\le i_1<\cdots<i_m\le n}h(X_{i_1},\ldots,X_{i_m}),
+ \qquad
+ V_n(h)=\frac1{n^m}\sum_{i_1,\ldots,i_m=1}^n
+                  h(X_{i_1},\ldots,X_{i_m}).
+\]
+W statystyce U bierzemy różne indeksy, natomiast
+w V dopuszczamy ich powtarzanie.
+Jądro jest tutaj ustaloną mierzalną funkcją określoną
+także na przekątnych, a nie tylko klasą równoważności
+w $L^1(P^{\otimes m})$: wybór wartości na przekątnych
+może zmienić statystykę V.
+\end{definicja}
+
+\begin{stwierdzenie}[Nieobciążoność i porównanie U oraz V]
+Dla jądra całkowalnego $\E U_n(h)=\theta$.
+Jeżeli $|h|\le M$ wszędzie, to
+\[
+ |V_n(h)-U_n(h)|\le
+ 2M\left(1-\frac{n(n-1)\cdots(n-m+1)}{n^m}\right)
+ \le \frac{M m(m-1)}n.
+\]
+\end{stwierdzenie}
+\begin{proof}
+Każdy składnik sumy U ma wartość oczekiwaną
+$\theta$ przez niezależność różnych obserwacji.
+Rozdzielamy sumę V na uporządkowane ciągi
+różnych indeksów i ciągi zawierające powtórzenie.
+Symetria jądra daje $m!$ identycznych składników
+dla każdego $m$-elementowego podzbioru. Suma
+części bez powtórzeń, po normalizacji, jest więc
+$w_nU_n$, gdzie $w_n=n(n-1)\cdots(n-m+1)/n^m$.
+Pozostała część jest nie większa co do modułu
+niż $(1-w_n)M$. Ponieważ $|U_n|\le M$,
+różnica nie przekracza $2(1-w_n)M$.
+Wielkość $1-w_n$ to prawdopodobieństwo co najmniej
+jednej kolizji przy jednostajnym i niezależnym losowaniu
+$m$ indeksów z $\{1,\ldots,n\}$. Suma prawdopodobieństw
+kolizji dla każdej z $\binom m2$ par daje
+$1-w_n\le\binom m2/n$.
+\end{proof}
+
+\begin{przyklad}[Przekątne mają znaczenie]
+Niech $X_i\sim\operatorname{Unif}(0,1)$, $m=2$,
+a $h(x,y)=0$ dla $x\ne y$ i $h(x,x)=x^{-2}$.
+Jądro jest symetryczne, całkowalne względem $P^2$
+i równe zeru $P^2$-prawie wszędzie.
+Prawie na pewno wszystkie obserwacje są różne, więc
+$U_n=0$. Jednak
+$V_n=n^{-2}\sum_i X_i^{-2}\ge(nX_{(1)})^{-2}$,
+gdzie $X_{(1)}=\min_iX_i$.
+Ponieważ $\Prob(nX_{(1)}<1)=1-(1-1/n)^n\to1-e^{-1}$,
+prawdopodobieństwo $V_n>1$ nie dąży do zera.
+Samo $h\in L^1(P^m)$ nie daje zatem oszacowania
+różnicy U i V ani zgodności V.
+\end{przyklad}
+
+\section{Dekompozycja Hoeffdinga i ortogonalność składników}
+
+\begin{definicja}[Projekcje jądra]
+\label{def:rp4-33-hoeffding}
+Załóżmy $h\in L^2(P^{\otimes m})$.
+Dla $0\le r\le m$ definiujemy marginalizacje
+$g_0=\theta$, $g_m=h$ i dla $0<r<m$
+\[
+ g_r(x_1,\ldots,x_r)=
+ \int_{\mathsf X^{m-r}}h(x_1,\ldots,x_m)
+ \,\dd P^{\otimes(m-r)}(x_{r+1},\ldots,x_m).
+\]
+Na zbiorach miary zero wybieramy dowolne mierzalne
+wersje, zachowując symetrię.
+Dla $r\ge1$ niech
+\[
+ h_r(x_1,\ldots,x_r)
+ =\sum_{J\subseteq\{1,\ldots,r\}}
+             (-1)^{r-|J|}g_{|J|}(x_J),
+ \qquad h_0=\theta,
+\]
+gdzie $x_J$ oznacza uporządkowaną według indeksów
+podrodzinę argumentów. Jądro rzędu $r$ nazywamy
+\emph{kanonicznym}, jeśli całkując po dowolnym
+jednym argumencie względem $P$ otrzymujemy zero
+$P^{\otimes(r-1)}$-prawie wszędzie.
+\end{definicja}
+
+\begin{lemat}[Odwrócenie sumy podzbiorów i kanoniczność]
+Dla każdej $r\ge1$ projekcja $h_r$ jest symetryczna,
+należy do $L^2(P^r)$ i jest kanoniczna. Zachodzi
+\[
+ g_r(x_1,\ldots,x_r)=
+ \sum_{J\subseteq\{1,\ldots,r\}}h_{|J|}(x_J)
+ \quad P^{\otimes r}\text{-prawie wszędzie}.
+\]
+\end{lemat}
+\begin{proof}
+Marginalizacje są symetryczne; z nierówności
+Jensena dla uśredniania ostatnich $m-r$ argumentów
+otrzymujemy $\|g_r\|_{L^2(P^r)}\le\|h\|_{L^2(P^m)}$.
+Skończone sumy z definicji zachowują całkowalność
+kwadratową i symetrię.
+Aby udowodnić odwrócenie, rozwijamy prawą stronę
+i ustalamy jeden podzbiór $I\subseteq\{1,\ldots,r\}$.
+Współczynnik $g_{|I|}(x_I)$ wynosi
+$\sum_{J\supseteq I}(-1)^{|J|-|I|}
+=(1-1)^{r-|I|}$, czyli zero, chyba że $I$
+jest całym zbiorem, kiedy wynosi jeden.
+To daje identyczność.
+Całkując definicję $h_r$ po $x_r$ względem $P$,
+parujemy człon z $J$ niezawierającym $r$ z członem
+$J\cup\{r\}$. Pierwszy nie zależy od $x_r$.
+Dla drugiego całkowanie marginalizacji
+$g_{|J|+1}$ po ostatnim argumencie daje $g_{|J|}$
+na mocy Fubiniego i symetrii jądra.
+Współczynniki mają przeciwne znaki, więc suma
+jest zerowa prawie wszędzie. Symetria przenosi
+wniosek na każdą współrzędną.
+\end{proof}
+
+\begin{twierdzenie}[Dokładna dekompozycja i wariancja Hoeffdinga]
+\label{thm:rp4-33-hoeffding}
+Dla $n\ge m$ zachodzi prawie na pewno
+\[
+ U_n(h)-\theta=\sum_{r=1}^m\binom mr U_{n,r}(h_r),
+ \qquad
+ U_{n,r}(h_r)=\binom nr^{-1}
+       \sum_{|J|=r}h_r(X_J).
+\]
+Ponadto składniki tej sumy są ortogonalne w $L^2$,
+a
+\[
+ \Var(U_n(h))=\sum_{r=1}^m
+   \frac{\binom mr^2}{\binom nr}\|h_r\|_{L^2(P^r)}^2.
+\]
+\end{twierdzenie}
+\begin{proof}
+Dla każdego $m$-elementowego zbioru indeksów
+stosujemy poprzedni lemat z $r=m$. Jest skończenie
+wiele takich zbiorów, a rozkład obserwacji dla
+różnych indeksów to $P^m$, więc identyczności
+zachodzą jednocześnie prawie na pewno.
+Każdy ustalony $r$-elementowy podzbiór $J$ występuje
+w $\binom{n-r}{m-r}$ zbiorach $m$-elementowych.
+Po podzieleniu przez $\binom nm$ jego współczynnik
+to $\binom mr/\binom nr$. Składnik pusty to $\theta$.
+Dla niepustych podzbiorów $J,K$ różnych rozmiarów
+lub różnych zbiorów indeksów wybierzmy indeks
+należący do dokładnie jednego z nich (możemy zamienić
+$J$ i $K$). Warunkowo względem wszystkich pozostałych
+obserwacji, czynnik z daną współrzędną ma zerową
+średnią przez kanoniczność i niezależność, a drugi
+czynnik jest ustalony. Iloczyn jest całkowalny
+przez Cauchy'ego--Schwarza.
+Zatem $\E[h_{|J|}(X_J)h_{|K|}(X_K)]=0$.
+W szczególności wszystkie niepuste składniki mają
+średnią zero, a jedyne wkłady do wariancji sumy
+pochodzą od równych podzbiorów.
+Dla $|J|=r$ mamy $\E h_r(X_J)^2=\|h_r\|_2^2$,
+więc $\Var(U_{n,r}(h_r))=\|h_r\|_2^2/\binom nr$.
+Ortogonalność między rzędami daje podany wzór.
+\end{proof}
+
+\begin{wniosek}[Pierwsza projekcja i centralne twierdzenie graniczne]
+Przy ustalonym $m$ i $h\in L^2(P^m)$ mamy
+$U_n(h)\to\theta$ w $L^2$ oraz
+\[
+ \sqrt n(U_n(h)-\theta)
+ =\frac m{\sqrt n}\sum_{i=1}^n h_1(X_i)+o_\Prob(1)
+ \Rightarrow\Normal(0,m^2\|h_1\|_{L^2(P)}^2).
+\]
+Wariancja zero oznacza rozkład zdegenerowany.
+Przy ograniczonym jądrze ta sama granica zachodzi
+dla $V_n(h)$.
+\end{wniosek}
+\begin{proof}
+Dokładna wariancja jest $O(1/n)$, ponieważ przy stałym
+$r$ współczynnik $1/\binom nr$ jest rzędu $n^{-r}$.
+Nieobciążoność daje zbieżność w $L^2$.
+Po pomnożeniu przez $\sqrt n$ składniki rzędów
+$r\ge2$ mają łączną wariancję $O(1/n)$ i znikają
+w prawdopodobieństwie.
+Pierwsza projekcja ma postać $h_1(x)=g_1(x)-\theta$
+i jest niezależnie obserwowana dla różnych $i$;
+jest scentrowana i kwadratowalna. Zwykłe CTG
+dla jej sumy i twierdzenie Slutsky'ego dają granicę.
+Jeśli $|h|\le M$, porównanie U i V daje
+$\sqrt n|V_n-U_n|=O(n^{-1/2})\to0$.
+\end{proof}
+
+\begin{przyklad}[Wariancja próby jako statystyka U]
+Dla $m=2$, $h(x,y)=(x-y)^2/2$ i rzeczywistej próby
+o średniej $\mu$, wariancji $\sigma^2$ i skończonym
+czwartym momencie mamy $\theta=\sigma^2$,
+$g_1(x)=((x-\mu)^2+\sigma^2)/2$,
+$h_1(x)=((x-\mu)^2-\sigma^2)/2$.
+Ponadto z rozwinięcia kwadratów
+$\sum_{i<j}(X_i-X_j)^2=n\sum_i(X_i-\bar X)^2$,
+więc statystyką U jest dokładnie nieobciążona
+wariancja próby $S_n^2=(n-1)^{-1}\sum_i(X_i-\bar X)^2$.
+Wynika stąd
+\[
+ \sqrt n(S_n^2-\sigma^2)
+ \Rightarrow\Normal(0,\E(X-\mu)^4-\sigma^4).
+\]
+W modelu normalnym wynik daje wariancję graniczną
+$2\sigma^4$, zgodnie z dokładnym rozkładem
+chi-kwadrat z rozdziału~\ref{ch:statystyki}.
+\end{przyklad}
+
+\begin{przyklad}[Dokładna wariancja estymatora potęgi proporcji]
+Niech $X_i\sim\operatorname{Bern}(p)$, $p\in(0,1)$,
+$h(x_1,\ldots,x_m)=x_1\cdots x_m$, $K=\sum_iX_i$.
+Wtedy $U_n=\binom Km/\binom nm$ (zero dla $K<m$),
+$\theta=p^m$. Z niezależności
+$g_r(x_1,\ldots,x_r)=p^{m-r}\prod_{i=1}^r x_i$.
+Rozwijając iloczyn $\prod_{i=1}^r(x_i-p)$
+po podzbiorach otrzymujemy dokładnie
+$h_r(x_1,\ldots,x_r)=p^{m-r}\prod_{i=1}^r(x_i-p)$,
+ponieważ współczynnik składnika z $J$ po pomnożeniu
+przez $p^{m-r}$ to $(-1)^{r-|J|}p^{m-|J|}$.
+Zatem $\|h_r\|_2^2=p^{2m-2r}[p(1-p)]^r$.
+Twierdzenie o dekompozycji daje dokładną wariancję
+\[
+ \Var(U_n)=\sum_{r=1}^m
+ \frac{\binom mr^2}{\binom nr}p^{2m-2r}[p(1-p)]^r,
+\]
+a wariancja graniczna dla $\sqrt n(U_n-p^m)$
+wynosi $m^2p^{2m-1}(1-p)$. W modelu Bernoulliego
+$U_n$ jest nieobciążony także dla małych $n$.
+\end{przyklad}
+
+\section{Jądra zdegenerowane i granica rzędu drugiego}
+
+\begin{twierdzenie}[Granica kanonicznej statystyki U rzędu dwa]
+\label{thm:rp4-33-degenerate}
+Niech $\mathsf X$ będzie standardową przestrzenią
+borelowską, $h\in L^2(P^2)$ rzeczywistym symetrycznym
+jądrem kanonicznym rzędu dwa. Wtedy istnieją
+rzeczywiste liczby $\lambda_j$ z $\sum_j\lambda_j^2<\infty$
+i ortonormalne funkcje $e_j\in L^2(P)$ o średniej zero
+takie, że
+\[
+ h(x,y)=\sum_j\lambda_j e_j(x)e_j(y)\quad\text{w }L^2(P^2).
+\]
+Dla niezależnych $Z_j\sim\Normal(0,1)$ zachodzi
+\[
+ n U_n(h)\Rightarrow \sum_j\lambda_j(Z_j^2-1),
+\]
+gdzie szereg po prawej zbiega w $L^2$.
+\end{twierdzenie}
+\begin{proof}
+Rozważmy operator całkowy $T$ na $L^2(P)$,
+$Tf(x)=\int_{\mathsf X}h(x,y)f(y)\,\dd P(y)$.
+Cauchy--Schwarz i Fubini dają
+$\|Tf\|_2\le\|h\|_{L^2(P^2)}\|f\|_2$,
+a symetria daje samosprzężoność.
+Przestrzeń $L^2(P)$ jest ośrodkowa, gdyż
+$\mathcal X$ ma przeliczalny generator i miara jest
+skończona: liniowe kombinacje wskaźników zbiorów
+z przeliczalnej generującej algebry są gęste
+przez standardową aproksymację prostą
+(różnice zbiorów mierzymy przez $P$; klasa zbiorów
+aproksymowalnych jest monotoniczna i zawiera algebrę).
+Dla ortonormalnej bazy $(u_i)$ wzór Parsevala
+zastosowany dla $P$-prawie każdego $x$ do $h(x,\cdot)$
+i twierdzenie Tonelliego dają
+\[
+ \sum_i\|Tu_i\|_2^2
+ =\int_{\mathsf X}\sum_i|Tu_i(x)|^2\,\dd P(x)
+ =\int_{\mathsf X^2}|h(x,y)|^2\,\dd(P\otimes P)(x,y).
+\]
+Oznacza to własność Hilberta--Schmidta, w szczególności
+zwartość (aproksymacja przez skończenie rangowe
+operatory $T P_N$ na pierwszych $N$ wektorach,
+z błędem normy operatorowej nie większym od
+$(\sum_{i>N}\|Tu_i\|_2^2)^{1/2}$).
+Z twierdzenia spektralnego dla zwartego operatora
+samosprzężonego
+(\atlasref{OP-14::thm:op14-compact-normal}{OP, rozdział 14})
+otrzymujemy ortonormalny układ własny dla niezerowych
+wartości własnych. Można pracować nad przestrzenią
+zespoloną i następnie wybrać rzeczywiste bazy:
+operator komutuje ze sprzężeniem, wartości własne
+są rzeczywiste, a każda przestrzeń własna jest
+zespoleniem swojej rzeczywistej części.
+Kanoniczność oznacza $T1=0$; gdy $\lambda_j\ne0$,
+$\langle e_j,1\rangle=0$ przez samosprzężoność.
+W bazie własnej uzupełnionej bazą jądra operatora
+formuła Hilberta--Schmidta daje
+$\sum_j\lambda_j^2=\|h\|_2^2$.
+
+Dla ortonormalnych $e_j$ funkcje $e_j(x)e_j(y)$
+są ortonormalne w $L^2(P^2)$, więc szereg zbiega
+w tej przestrzeni do pewnego jądra $\tilde h$.
+Jego operator jest granicą operatorów skończonych sum,
+z oszacowania normy operatorowej przez normę jądra.
+Z twierdzenia spektralnego ta granica jest $T$;
+różnica $h-\tilde h$ ma operator zerowy, a powyższa
+identyczność Hilberta--Schmidta wymusza
+$\|h-\tilde h\|_2=0$. To dowodzi reprezentacji.
+
+Dla skończonej sumy $h^{(J)}=\sum_{j=1}^J\lambda_j e_j\otimes e_j$
+bezpośredni rachunek daje
+\[
+ n U_n(h^{(J)})=\frac n{n-1}\sum_{j=1}^J\lambda_j
+ \left[\left(\frac1{\sqrt n}\sum_i e_j(X_i)\right)^2
+            -\frac1n\sum_i e_j(X_i)^2\right].
+\]
+Wektor $e_j(X)$ dla $1\le j\le J$ jest scentrowany,
+ma macierz kowariancji $I_J$. Wielowymiarowe CTG
+daje granicę normalną o niezależnych standardowych
+składowych, a prawo wielkich liczb daje
+$n^{-1}\sum_i e_j(X_i)^2\to1$.
+Z ciągłości sumy kwadratów i Slutsky'ego
+otrzymujemy granicę $\sum_{j\le J}\lambda_j(Z_j^2-1)$.
+Ponieważ zmienne $Z_j^2-1$ są niezależne, o średniej
+zero i wariancji $2$, sumy częściowe szeregu granicznego tworzą ciąg Cauchy'ego
+w $L^2$, a więc szereg zbiega w tej przestrzeni.
+Z dokładnej wariancji kanonicznego jądra dla $r=2$
+mamy
+\[
+ \E|nU_n(h-h^{(J)})|^2
+ =\frac{n^2}{\binom n2}\|h-h^{(J)}\|_2^2
+ \le4\sum_{j>J}\lambda_j^2\quad(n\ge2).
+\]
+Wobec tego błąd obcięcia jest jednostajnie mały
+w $L^2$. Dla każdej ograniczonej funkcji Lipschitzowskiej
+na $\R$ różnice średnich przy obcięciu obu szeregów
+są ograniczone stałą Lipschitza razy pierwiastek
+z odpowiedniego drugiego momentu błędu.
+Najpierw dla ustalonego $J$ przechodzimy z $n\to\infty$,
+następnie $J\to\infty$. Otrzymujemy zbieżność
+średnich wszystkich ograniczonych funkcji Lipschitzowskich,
+a więc zbieżność według rozkładu.
+\end{proof}
+
+\begin{przyklad}[Iloczyn dwóch scentrowanych obserwacji]
+Jeśli $\E X=0$, $\Var X=1$, to $h(x,y)=xy$ jest
+kanoniczne, ma jedną niezerową wartość własną $1$.
+Z rachunku powyżej
+$nU_n=\frac n{n-1}((\sqrt n\bar X)^2-n^{-1}\sum_iX_i^2)
+\Rightarrow Z^2-1$. Granica nie jest rozkładem normalnym.
+Dla $V_n=\bar X^2$ zachodzi $nV_n\Rightarrow Z^2$:
+na skali $n$ różnica między U i V nie znika.
+\end{przyklad}
+
+\begin{wniosek}[Pierwsza niezerowa projekcja rzędu dwa]
+Jeżeli $m\ge2$, $h_1=0$ $P$-prawie wszędzie,
+a $h_2$ jest drugą projekcją jądra $h\in L^2(P^m)$
+na standardowej przestrzeni borelowskiej, to przy
+oznaczeniach spektralnych dla $h_2$
+\[
+ n(U_n(h)-\theta)\Rightarrow
+ \binom m2\sum_j\lambda_j(Z_j^2-1).
+\]
+\end{wniosek}
+\begin{proof}
+Dekompozycja Hoeffdinga nie zawiera składnika rzędu
+pierwszego. Po pomnożeniu przez $n$ suma składników
+rzędów $r\ge3$ ma wariancję
+$\sum_{r=3}^m n^2\binom mr^2\|h_r\|_2^2/\binom nr
+=O(n^{-1})$. Zatem jest $o_\Prob(1)$.
+Twierdzenie~\ref{thm:rp4-33-degenerate} stosujemy
+do kanonicznego jądra $h_2$, a Slutsky daje tezę.
+\end{proof}
+
+\section{Silne prawo wielkich liczb dla statystyk U}
+
+\begin{twierdzenie}[Silna zgodność dla jądra całkowalnego]
+Dla symetrycznego jądra $h\in L^1(P^m)$ i ustalonego
+$m$ mamy $U_n(h)\to\theta$ prawie na pewno
+oraz w $L^1(P^{\otimes\mathbb N})$ (równoważnie
+w $L^1$ dla pierwotnego ciągu obserwacji).
+\end{twierdzenie}
+\begin{proof}
+Wszystkie statystyki możemy badać na kanonicznej
+przestrzeni iloczynowej $\mathsf X^{\mathbb N}$
+z miarą $P^{\otimes\mathbb N}$ i odwzorowaniami
+współrzędnych: ciąg statystyk na tej przestrzeni
+ma ten sam rozkład łączny co oryginalny ciąg.
+Niech $\mathcal G_n$ będzie sigma-ciałem zdarzeń
+niezmienniczych względem wszystkich permutacji
+pierwszych $n$ współrzędnych (pozostałe pozostają
+nieruszone). Jest to sigma-ciało, bo własność
+niezmienniczości zachowuje dopełnienia i sumy
+przeliczalne. Ciąg $\mathcal G_n$ jest malejący.
+Niech $Y=h(X_1,\ldots,X_m)$, $n\ge m$.
+Uśrednienie $Y$ po wszystkich $n!$ permutacjach
+pierwszych $n$ współrzędnych jest dokładnie $U_n(h)$:
+każdy układ $m$ różnych indeksów pojawia się
+w tej średniej jednakowo często, a symetria jądra
+pozwala użyć nieuporządkowanych podzbiorów.
+Uśrednienie jest $\mathcal G_n$-mierzalne.
+Dla $B\in\mathcal G_n$ i każdej takiej permutacji
+$\pi$, niezmienniczość miary iloczynowej i $B$ daje
+$\E[\chi_B(Y\circ\pi)]=\E[\chi_BY]$.
+Po uśrednieniu otrzymujemy więc
+$U_n=\E[Y\mid\mathcal G_n]$.
+Twierdzenie Lévy'ego o malejącej informacji
+(\atlasref{P1-15::thm:rp1-15-reverse-martingale}{RP I, rozdział 15})
+daje granicę prawie na pewno oraz w $L^1$ równą
+$\E[Y\mid\bigcap_n\mathcal G_n]$.
+Każde zdarzenie z przecięcia jest niezmiennicze
+względem wszystkich skończonych permutacji.
+Prawo zero-jedynkowe Hewitta--Savage'a
+(\atlasref{P1-18::thm:rp1-18-hewitt-savage}{RP I, rozdział 18})
+mówi, że takie zdarzenia mają prawdopodobieństwo
+zero lub jeden. Każda rzeczywista zmienna mierzalna
+względem tego sigma-ciała jest prawie na pewno
+stała (jej zdarzenia progowe dla wymiernych poziomów
+mają prawdopodobieństwa zero lub jeden).
+Granica warunkowa jest więc stałą, która przez
+wartość oczekiwaną musi wynosić $\E Y=\theta$.
+Wynik przenosimy na pierwotny ciąg przez równość praw.
+\end{proof}
+
+\section{Bootstrap statystyk U i niepowodzenie przy degeneracji}
+
+Niech $P_n=n^{-1}\sum_i\delta_{X_i}$ będzie
+miarą empiryczną, a $X_1^*,\ldots,X_n^*$ warunkowo
+niezależną próbą z $P_n$ (rozdział~\ref{ch:resampling}).
+Piszemy $U_n^*=U_n(h;X_1^*,\ldots,X_n^*)$.
+Słabą zbieżność warunkową w prawdopodobieństwie
+rozumiemy przez zbieżność całek dowolnej ograniczonej
+funkcji Lipschitzowskiej rozkładu warunkowego
+do całki względem wskazanej granicy.
+
+\begin{twierdzenie}[Zgodność bootstrapu ograniczonego, niezdegenerowanego jądra]
+\label{thm:rp4-33-bootstrap-u}
+Niech $|h|\le M$ wszędzie, $m$ będzie ustalone,
+a $m^2\|h_1\|_{L^2(P)}^2>0$. Wtedy warunkowo
+w prawdopodobieństwie
+\[
+ \mathcal L^*(\sqrt n(U_n^*-U_n))
+ \Rightarrow\Normal(0,m^2\|h_1\|_{L^2(P)}^2).
+\]
+\end{twierdzenie}
+\begin{proof}
+Warunkowo względem danych mamy tę samą
+dekompozycję Hoeffdinga dla rozkładu $P_n$,
+z parametrem
+\[
+ \theta_n=\int_{\mathsf X^m}h(x_1,\ldots,x_m)
+      \,\dd P_n^{\otimes m}(x_1,\ldots,x_m)=V_n.
+\]
+Dla $m>1$ oznaczmy
+\[
+ g_{1n}(x)=\int_{\mathsf X^{m-1}}h(x,x_2,\ldots,x_m)
+ \,\dd P_n^{\otimes(m-1)}(x_2,\ldots,x_m);
+\]
+dla $m=1$ przyjmujemy $g_{1n}=h$.
+Pierwsza projekcja to $h_{1n}=g_{1n}-\theta_n$.
+Każda projekcja dowolnego rzędu $r$ względem
+$P_n$ jest ograniczona przez $2^r M$ z definicji.
+Dokładna formuła wariancji z twierdzenia
+\ref{thm:rp4-33-hoeffding} daje więc, jednostajnie w danych,
+\[
+ \E^*\left|\sqrt n(U_n^*-\theta_n)
+   -\frac m{\sqrt n}\sum_i h_{1n}(X_i^*)\right|^2
+   =O(1/n).
+\]
+Pokażemy, że wariancja $\int_{\mathsf X} h_{1n}(x)^2\,\dd P_n(x)$
+zbiega w prawdopodobieństwie do $\int_{\mathsf X} h_1(x)^2\,\dd P(x)$.
+
+Dla ustalonego $i$ porównajmy
+$g_{1n}(X_i)$ z uśrednieniem $\widetilde g_i(X_i)$
+po wszystkich uporządkowanych ciągach $m-1$ różnych
+indeksów spoza $\{i\}$. Gdy $m>1$, udział w pełnej
+sumie $(m-1)$-tupli, które zawierają indeks $i$
+lub mają kolizję indeksów, nie przekracza
+$(m-1)/n+\binom{m-1}{2}/n$ przez sumę
+prawdopodobieństw złych zdarzeń.
+Tak jak w porównaniu U i V otrzymujemy
+$|g_{1n}(X_i)-\widetilde g_i(X_i)|=O(1/n)$
+z deterministyczną stałą zależną od $m,M$.
+Warunkowo względem $X_i$ pozostałe obserwacje
+są niezależne z rozkładem $P$, więc
+$\E[\widetilde g_i(X_i)\mid X_i]=g_1(X_i)$.
+Jest to statystyka U stopnia $m-1$ z ograniczonym
+jądrem warunkowym $h(X_i,\cdot)$.
+Z formuły wariancji Hoeffdinga (albo zliczenia par
+podzbiorów, które mają wspólny indeks),
+jej wariancja warunkowa jest $O(1/n)$
+z jednolitą w $X_i$ stałą, gdyż wszystkie
+projekcje są ograniczone przez $2^{m-1}M$.
+W rezultacie
+$\E|g_{1n}(X_i)-g_1(X_i)|^2=O(1/n)$.
+Dla $m=1$ ta różnica jest identycznie zerowa.
+Po uśrednieniu po $i$ i zastosowaniu nierówności
+Markowa otrzymujemy
+$\int_{\mathsf X}|g_{1n}(x)-g_1(x)|^2\,\dd P_n(x)=o_\Prob(1)$.
+Dodatkowo $V_n-U_n=O(1/n)$ zaś $U_n\to\theta$
+w $L^2$ z poprzednich wyników; stąd
+$\theta_n\to\theta$ w prawdopodobieństwie.
+Nierówność trójkąta w $L^2(P_n)$ daje
+$\|h_{1n}-h_1\|_{L^2(P_n)}=o_\Prob(1)$.
+Z prawa wielkich liczb
+$\int_{\mathsf X} h_1(x)^2\,\dd P_n(x)
+\to\|h_1\|_{L^2(P)}^2$ prawie na pewno,
+zatem normy i wariancje pierwszych projekcji
+zbiegają do prawdziwych.
+
+Warunkowo względem danych składniki $h_{1n}(X_i^*)$
+są niezależne i scentrowane, ograniczone przez $2M$,
+z warunkową wariancją zbieżną w prawdopodobieństwie
+do dodatniej stałej. Z warunku Lindeberga
+(\atlasref{P1-11::ch:advancedlimits}{RP I, rozdział 11})
+otrzymujemy warunkową granicę normalną:
+dla dowolnego podciągu wybieramy dalszy podciąg,
+na którym warunkowe wariancje zbiegają prawie na pewno.
+Na takiej ścieżce losowania mamy zwykły deterministyczny
+schemat trójkątny; warunek Lindeberga wynika z
+maksymalnego modułu składnika po podzieleniu
+przez $\sqrt n$, nie większego od $2M/\sqrt n$.
+Dla każdej ograniczonej Lipschitzowskiej funkcji
+całki rozkładu warunkowego na tym podciągu
+zbiegają prawie na pewno do całki normalnej.
+Kryterium podciągów daje zbieżność w prawdopodobieństwie.
+Wyższe projekcje znikają w warunkowym $L^2$
+z pierwszego oszacowania.
+Na koniec $\sqrt n(\theta_n-U_n)=
+\sqrt n(V_n-U_n)=O(n^{-1/2})\to0$.
+Zatem można centrować wokół $U_n$.
+\end{proof}
+
+\begin{wniosek}[Empiryczna wariancja pierwszej projekcji]
+Dla dowolnego ograniczonego symetrycznego jądra
+estymator
+\[
+ m^2\int_{\mathsf X} h_{1n}(x)^2\,\dd P_n(x)
+\]
+zbiega w prawdopodobieństwie do $m^2\|h_1\|_2^2$.
+Jeżeli ta granica jest dodatnia, studentyzacja
+$\sqrt n(U_n-\theta)$ przez pierwiastek z tego
+estymatora daje standardowy rozkład normalny.
+Przy zerowym estymatorze mianownika przyjmujemy
+dowolną wartość statystyki.
+Wynik bootstrapowy obowiązuje także dla V.
+\end{wniosek}
+\begin{proof}
+Dowód zgodności wariancji pierwszej projekcji
+w poprzednim twierdzeniu nie wykorzystuje
+niezerowości granicy; daje pierwszą tezę.
+Dla dodatniej granicy możemy podzielić
+reprezentację CLT statystyki U przez zbieżny
+pierwiastek i zastosować twierdzenie Slutsky'ego.
+Zarówno dla oryginalnej próby, jak i dla
+próby bootstrapowej zachodzi deterministyczne
+$|V_n-U_n|\le Mm(m-1)/n$, więc na skali $\sqrt n$
+zastąpienie obu statystyk U przez V daje
+błąd zanikający jednostajnie w danych i symulacjach.
+\end{proof}
+
+\begin{przyklad}[Bootstrap na skali degeneracji może zawieść]
+Niech $X_i$ będą niezależnymi symetrycznymi znakami
+$\pm1$, a $h(x,y)=xy$. Dla statystyki V,
+$V_n=\bar X^2$ oraz $n V_n\Rightarrow Z^2$.
+Niech $a_n=\sqrt n\bar X$, a
+$Z_n^*=\sqrt n(\bar X^*-\bar X)$.
+Wtedy
+\[
+ n(V_n^*-V_n)=(Z_n^*)^2+2a_n Z_n^*.
+\]
+Warunkowy CLT dla bootstrapu średniej
+(twierdzenie~\ref{thm:bootstrap-clt}) daje
+$\mathcal L^*(Z_n^*)\Rightarrow\Normal(0,1)$
+w prawdopodobieństwie. Na zdarzeniu $a_n\ge1$
+nierówność $-1{,}5<Z_n^*<-0{,}5$ implikuje
+$n(V_n^*-V_n)\le-3/4$, ponieważ
+$z(z+2a_n)\le z(z+2)$ dla ujemnego $z$ i $a_n\ge1$,
+a maksimum $z(z+2)$ na $[-1{,}5,-0{,}5]$ wynosi
+$-3/4$. Prawdopodobieństwo warunkowe tego przedziału
+zbiega w prawdopodobieństwie do
+$\Phi(-0{,}5)-\Phi(-1{,}5)>0$ (końce są punktami
+ciągłości rozkładu normalnego).
+Jednocześnie $\Prob(a_n\ge1)\to1-\Phi(1)>0$.
+Zatem z prawdopodobieństwem niezanikającym
+warunkowa masa bootstrapu na $(-\infty,-3/4]$
+jest większa od ustalonej dodatniej liczby.
+Właściwa granica $Z^2$ nie ma żadnej masy ujemnej.
+Na przykład ograniczona funkcja Lipschitzowska
+$f(x)=\min(1,\max(0,-x))$ ma całkę zero w granicy
+prawdziwej, ale dodatnią warunkową całkę na powyższym
+zdarzeniu. To dowodzi, że zwykły centrowany bootstrap
+na skali $n$ jest tu niezgodny.
+\end{przyklad}
+
+\section{Proces empiryczny i jednostajne rozwinięcie kwantyli}
+
+Niech $F$ będzie dystrybuantą ciągłą i niech
+$Q(p)=\inf\{x\in\R:F(x)\ge p\}$, $0<p<1$.
+Dla $n$ obserwacji oznaczamy przez $F_n$ ich dystrybuantę
+empiryczną, a przez $Q_n$ jej kwantyl uogólniony.
+Rozważamy zamknięty przedział poziomów $J=[a,b]$
+z $0<a<b<1$. Zakładamy, że istnieją
+$0<a'<a<b<b'<1$ takie, że $F$ ma ciągłą,
+ściśle dodatnią gęstość $f$ na otwartym otoczeniu
+$[Q(a'),Q(b')]$. W tym otoczeniu $F$ jest ściśle
+rosnąca, $F(Q(p))=p$ dla $p\in J'=[a',b']$,
+a $Q$ jest różniczkowalna z $Q'(p)=1/f(Q(p))$.
+Nie zakładamy dodatniości gęstości w odległych ogonach.
+
+\begin{lemat}[Ciasność normy i asymptotyczna równociągłość]
+\label{lem:rp4-33-emp-equicontinuity}
+Dla próby jednostajnej na $(0,1)$, jej dystrybuanty
+empirycznej $G_n$ i procesu
+$\alpha_n(t)=\sqrt n(G_n(t)-t)$, $t\in[0,1]$,
+zachodzi $\|\alpha_n\|_\infty=O_\Prob(1)$ oraz
+dla każdego $\varepsilon>0$
+\[
+ \lim_{\delta\downarrow0}\limsup_{n\to\infty}
+ \Prob(\omega(\alpha_n,\delta)>\varepsilon)=0,
+ \quad
+ \omega(z,\delta)=\sup_{|s-t|\le\delta}|z(s)-z(t)|.
+\]
+\end{lemat}
+\begin{proof}
+Twierdzenie Donskera dla procesu empirycznego
+(\atlasref{P2-16::thm:rp2-16-empirical-donsker}{RP II, rozdział 16})
+daje słabą zbieżność w przestrzeni $D([0,1])$
+z topologią $J_1$ do ciągłego mostu Browna $\beta$.
+To samo twierdzenie zawiera reprezentację Skorochoda,
+w której $\|\alpha_n'-\beta'\|_\infty\to0$
+prawie na pewno. Norma supremum mostu
+jest skończona, co daje ciasność norm $\alpha_n'$;
+wobec identyczności praw poszczególnych procesów
+daje także ciasność oryginalnych norm.
+W reprezentacji zachodzi
+$\omega(\alpha_n',\delta)
+\le2\|\alpha_n'-\beta'\|_\infty+\omega(\beta',\delta)$.
+Pierwszy składnik zanika prawie na pewno, a drugi
+dąży do zera prawie na pewno przy $\delta\downarrow0$
+z jednostajnej ciągłości trajektorii na przedziale
+zwartym. Daje to podany wniosek po przejściu
+granicami po kolei i przeniesieniu przez równość praw.
+Odpowiednie suprema są mierzalne, ponieważ dla
+prawostronnie ciągłych trajektorii można je obliczyć
+przez przeliczalny zbiór punktów wymiernych oraz
+końce przedziału (dla modułu można również użyć
+granic modułów przy nieco większym $\delta$).
+\end{proof}
+
+\begin{twierdzenie}[Jednostajne rozwinięcie Bahadura dla kwantyli]
+\label{thm:rp4-33-bahadur}
+Przy powyższych założeniach możemy na przestrzeni
+z próbą jednostajną $U_i$ przyjąć $X_i=Q(U_i)$.
+Wtedy
+\[
+ \sup_{p\in J}\left|
+ \sqrt n(Q_n(p)-Q(p))+\frac{\alpha_n(p)}{f(Q(p))}
+ \right|\longrightarrow0
+ \quad\text{w prawdopodobieństwie}.
+\]
+Jeżeli $\widetilde Q_n$ oznacza liniową interpolację
+wartości $Q_n$ w węzłach $i/n$ należących do $J$
+oraz na obu końcach $J$, to
+\[
+ \sqrt n(\widetilde Q_n-Q)
+ \Rightarrow \left(-\frac{\beta(p)}{f(Q(p))}\right)_{p\in J}
+ \quad \text{w }C(J).
+\]
+\end{twierdzenie}
+\begin{proof}
+Uogólniona odwrotność daje $Q(U_i)\sim F$ i
+$\chi_{\{Q(U_i)\le x\}}=\chi_{\{U_i\le F(x)\}}$
+dla każdego $x\in\R$, zgodnie z transformacją kwantylową
+(\atlasref{P2-16::lem:rp2-16-quantile-transform}{RP II, rozdział 16}).
+Stąd $F_n(x)=G_n(F(x))$ jednocześnie dla wszystkich $x$.
+Ciągłość $F$ oznacza brak atomów, więc prawie na
+pewno brak remisów oraz
+$0\le F_n(Q_n(p))-p<1/n$ dla każdego $p\in(0,1)$.
+Nierówność Dvoretzky'ego--Kiefera--Wolfowitza
+(\atlasref{P1-20::thm:rp1-20-dkw}{RP I, rozdział 20})
+daje $\|F_n-F\|_\infty=O_\Prob(n^{-1/2})$, ponieważ
+$\Prob(\sqrt n\|F_n-F\|_\infty>M)\le2e^{-2M^2}$.
+W konsekwencji
+\[
+ \sup_{p\in J}|F(Q_n(p))-p|
+ \le\|F_n-F\|_\infty+1/n=O_\Prob(n^{-1/2}).
+\]
+Na zdarzeniu o prawdopodobieństwie dążącym do jeden
+wszystkie $F(Q_n(p))$ są ściśle między $a'$ i $b'$,
+zatem monotoniczność $F$ wymusza
+$Q_n(p)\in[Q(a'),Q(b')]$.
+Na tym zwartym przedziale $f\ge c>0$ przez ciągłość.
+Twierdzenie o wartości średniej daje
+$\sup_{p\in J}|Q_n(p)-Q(p)|=O_\Prob(n^{-1/2})$.
+Dzięki jednostajnej ciągłości $f$ na tym przedziale,
+rozszerzając go nieznacznie, mamy jednostajnie po $p$
+\[
+ \sqrt n(F(Q_n(p))-p)
+ =f(Q(p))\sqrt n(Q_n(p)-Q(p))+o_\Prob(1).
+\]
+Istotnie, reszta jest ograniczona przez
+$\sqrt n\|Q_n-Q\|_\infty\omega(f,\|Q_n-Q\|_\infty)$,
+co zanika w prawdopodobieństwie.
+Ponieważ $F_n(Q_n(p))-p=O(1/n)$ jednostajnie,
+\[
+ 0=\sqrt n(F(Q_n(p))-p)+\alpha_n(F(Q_n(p)))+o_\Prob(1)
+\]
+jednostajnie. Z lematu~\ref{lem:rp4-33-emp-equicontinuity}
+oraz $\sup_p|F(Q_n(p))-p|\to0$ w prawdopodobieństwie
+wynika, że $\alpha_n(F(Q_n(p)))$ można zastąpić
+$\alpha_n(p)$ z jednostajnym błędem $o_\Prob(1)$.
+Istotnie, na zdarzeniu małej odległości argumentów
+błąd jest ograniczony przez $\omega(\alpha_n,\delta)$;
+najpierw przechodzimy z $n\to\infty$, później
+$\delta\downarrow0$. Dzieląc przez $f(Q(p))\ge c$,
+otrzymujemy pierwszą tezę.
+
+Kwantyl empiryczny w zmiennej $p$ jest funkcją
+skokową (w przyjętej konwencji lewostronnie ciągłą).
+Aby uzyskać wynik w przestrzeni funkcji ciągłych,
+stosujemy interpolację na deterministycznej siatce.
+Dla $|p-p'|\le1/n$ powyższa reprezentacja daje
+jednostajnie $\sqrt n|Q_n(p)-Q_n(p')|=o_\Prob(1)$:
+część z $Q$ jest ograniczona przez $c^{-1}/\sqrt n$,
+część z $\alpha_n/f(Q)$ zanika dzięki
+równociągłości, ciasności normy $\alpha_n$ i jednostajnej
+ciągłości $1/f(Q)$, a dwie reszty są $o_\Prob(1)$.
+To daje $\sqrt n\|\widetilde Q_n-Q_n\|_\infty=o_\Prob(1)$.
+Niech $I_n$ będzie interpolatorem na tej siatce,
+stosowanym do ograniczonych funkcji. Norma operatorowa
+$\|I_n\|\le1$, a dla funkcji ciągłej $z$ mamy
+$\|I_nz-z\|_\infty\le\omega(z,1/n)$.
+W reprezentacji Skorochoda z lematu, ilorazy
+$-\alpha_n'/f(Q)$ zbiegają jednostajnie prawie na pewno
+do $-\beta'/f(Q)$, więc ich interpolacje także
+zbiegają jednostajnie do tego samego ciągłego procesu.
+Są to mierzalne zmienne w $C(J)$, gdyż interpolacja
+zależy od skończonej liczby współrzędnych.
+Otrzymujemy zbieżność według rozkładu interpolowanych
+ilorazów. Z interpolacji pierwszej reprezentacji
+i $\sqrt n\|I_nQ-Q\|_\infty\le c^{-1}/\sqrt n$
+wynika, że $\sqrt n(\widetilde Q_n-Q)$ różni się
+od interpolowanego ilorazu jedynie o $o_\Prob(1)$.
+Własność stabilności słabej granicy w $C(J)$
+daje tezę. Równość praw konstrukcji kwantylowej
+przenosi wynik na pierwotną próbę.
+\end{proof}
+
+\begin{wniosek}[Skończenie wiele kwantyli i ich wspólny rozkład]
+Dla ustalonych $p_1,\ldots,p_s\in J$ wektor
+$\sqrt n(Q_n(p_i)-Q(p_i))_{i=1}^s$ zbiega rozkładem
+do scentrowanego wektora normalnego o kowariancji
+\[
+ K_{ij}=\frac{\min(p_i,p_j)-p_ip_j}
+             {f(Q(p_i))f(Q(p_j))}.
+\]
+\end{wniosek}
+\begin{proof}
+Z twierdzenia~\ref{thm:rp4-33-bahadur}
+interpolowany proces ma granicę ciągłą w $C(J)$
+i różnicę od procesu empirycznych kwantyli
+$\sqrt n\|\widetilde Q_n-Q_n\|_\infty=o_\Prob(1)$.
+Wartości w skończonej liczbie ustalonych punktów
+są ciągłymi funkcjami procesu w normie supremum.
+Zatem mamy deklarowaną zbieżność do wektora
+$(-\beta(p_i)/f(Q(p_i)))_i$.
+Kowariancję otrzymujemy ze wzoru dla mostu Browna.
+\end{proof}
+
+\begin{przyklad}[Asymptotyczna wariancja rozstępu międzykwartylowego]
+Niech próbka pochodzi z rozkładu jednostajnego
+na $(0,1)$. Na przedziale zawierającym poziomy
+$1/4,3/4$ gęstość jest równa jeden, a kwantyle
+populacyjne to $1/4,3/4$. Z poprzedniego wniosku
+graniczna macierz kowariancji przeskalowanych
+kwartyli ma przekątne $3/16$ i elementy
+pozadiagonalne $1/16$, gdyż
+$\min(1/4,3/4)-(1/4)(3/4)=1/16$.
+Dla rozstępu międzykwartylowego
+$I_n=Q_n(3/4)-Q_n(1/4)$ wynika więc
+$\sqrt n(I_n-1/2)\Rightarrow\Normal(0,1/4)$,
+ponieważ $3/16+3/16-2/16=1/4$.
+Wariancja nie jest sumą wariancji dwóch niezależnych
+kwartyli: oba powstają z tej samej próby.
+\end{przyklad}
+
+\section{Zgodność zwykłego bootstrapu kwantyli w regularnym modelu}
+
+\begin{twierdzenie}[Warunkowa granica procesu kwantyli bootstrapowych]
+\label{thm:rp4-33-quantile-bootstrap}
+Przy założeniach twierdzenia~\ref{thm:rp4-33-bahadur}
+niech $Q_n^*$ będzie kwantylem empirycznym z
+warunkowo niezależnej próby bootstrapowej z $F_n$.
+Niech $\widetilde Q_n^*,\widetilde Q_n$ oznaczają
+interpolacje na tej samej deterministycznej siatce w $J$.
+Wtedy warunkowo w prawdopodobieństwie w $C(J)$
+\[
+ \mathcal L^*(\sqrt n(\widetilde Q_n^*-\widetilde Q_n))
+ \Rightarrow \left(-\frac{\beta(p)}{f(Q(p))}\right)_{p\in J}.
+\]
+\end{twierdzenie}
+\begin{proof}
+Wprowadźmy niezależną od oryginalnej próby rodzinę
+$V_1,\ldots,V_n$ jednostajną na $(0,1)$.
+Warunkowo względem danych bierzemy
+$X_i^*=Q_n(V_i)$; ma to empiryczny rozkład $F_n$,
+więc jest realizacją bootstrapu.
+Niech $R_n$ będzie empiryczną funkcją kwantylową
+próby $V_i$. Ponieważ $Q_n$ jest niemalejąca,
+$Q_n^*(p)=Q_n(R_n(p))$ dokładnie: $\lceil np\rceil$-ta
+statystyka porządkowa monotonicznego obrazu próby
+jest obrazem tej statystyki. Remisy w bootstrapie
+nie naruszają tej identyczności.
+Zastosujmy jednostajne rozwinięcie Bahadura także
+do próby jednostajnej (gęstość równa jeden w otoczeniu
+$J$). Daje to $\|R_n-\mathrm{id}\|_{\infty,J}
+=O_\Prob(n^{-1/2})$, a po interpolacji
+proces $\sqrt n(R_n-\mathrm{id})$ ma granicę $-\beta$.
+
+Z wcześniejszego rozwinięcia dla $Q_n$ korzystamy na
+nieco większym zwartym przedziale $J_0$ między $J$
+a $J'$ (założenia pozostają tam spełnione).
+Z prawdopodobieństwem dążącym do jeden $R_n(J)\subset J_0$.
+Definiujemy $L_n(p)=-\alpha_n(p)/f(Q(p))$ na $J_0$.
+Wtedy jednostajnie dla $p\in J$
+\[
+ \begin{aligned}
+ \sqrt n(Q_n^*(p)-Q_n(p))
+ &=\sqrt n(Q(R_n(p))-Q(p))\\
+ &\quad+L_n(R_n(p))-L_n(p)+o_\Prob(1)\\
+ &=\frac{\sqrt n(R_n(p)-p)}{f(Q(p))}+o_\Prob(1).
+ \end{aligned}
+\]
+Pierwsze równanie wynika z rozwinięcia $Q_n$ w obu
+argumentach. W drugim równaniu używamy jednostajnej
+ciągłości $Q'=1/f(Q)$ i ograniczenia
+$\sqrt n\|R_n-\mathrm{id}\|_\infty$ w prawdopodobieństwie
+dla części deterministycznej.
+Dla części $L_n$ stosujemy asymptotyczną równociągłość
+i ciasność procesu z lematu
+\ref{lem:rp4-33-emp-equicontinuity}: dzielenie przez
+ciągłą dodatnią funkcję zachowuje te własności.
+Wszystkie oszacowania są w łącznym
+prawdopodobieństwie danych i niezależnej próby jednostajnej.
+
+Zapiszmy różnicę stron ostatniej reprezentacji jako
+proces $\Delta_n$. Stąd
+$\Prob(\|\Delta_n\|_\infty>\varepsilon)\to0$,
+a przez warunkowanie i nierówność Markowa dla
+każdego $\delta>0$
+\[
+ \Prob(\Prob^*(\|\Delta_n\|_\infty>\varepsilon)>\delta)
+ \le\delta^{-1}\Prob(\|\Delta_n\|_\infty>\varepsilon)\to0.
+\]
+Po interpolacji błąd nie rośnie, ponieważ operator
+interpolacji ma normę co najwyżej jeden.
+Interpolowany proces
+$\sqrt n(R_n-\mathrm{id})/f(Q)$ zależy wyłącznie
+od niezależnej próby jednostajnej i ma wskazany
+rozkład graniczny w $C(J)$ (argument z interpolacją
+z twierdzenia~\ref{thm:rp4-33-bahadur}, z użyciem
+ciągłości mnożnika). Jego rozkład warunkowy
+jest zatem deterministyczny i zbiega słabo.
+Dla ograniczonego funkcjonału Lipschitzowskiego
+na $C(J)$ różnicę warunkowych wartości oczekiwanych
+ograniczamy przez stałą Lipschitza razy $\varepsilon$
+plus dwukrotność supremum modułu funkcjonału
+razy $\Prob^*(\|\Delta_n\|_\infty>\varepsilon)$.
+To daje zbieżność w prawdopodobieństwie po
+$\varepsilon\downarrow0$. W ten sposób otrzymujemy
+żądaną warunkową zbieżność słabą dla interpolacji.
+\end{proof}
+
+\begin{uwaga}[Granice zastosowania]
+Regularność jest istotna: wymóg lokalnej dodatniej
+gęstości gwarantuje liniowe rozwinięcie odwrotności.
+Jeśli dystrybuanta ma skok w szukanym kwantylu,
+ma odcinek stałości na jego poziomie albo gęstość
+w kwantylu jest zerowa, powyższy dowód nie działa.
+Podobnie twierdzenie~\ref{thm:rp4-33-bootstrap-u}
+dotyczy ograniczonych jąder z niezerową pierwszą
+projekcją; granica na skali $n$ dla jądra kanonicznego
+ma inną postać i wymaga odrębnej metody kalibracji.
+\end{uwaga}

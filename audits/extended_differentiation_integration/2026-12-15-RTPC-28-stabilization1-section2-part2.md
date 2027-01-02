@@ -1,0 +1,12 @@
+# RTPC-28 — pierwsza stabilizacja sekcji 2, partia 2 (15.12.2026)
+
+Przydział RTPC-DK01-28-2026-12-15. Kontynuacja 2026-12-15-RTPC-28-stabilization1-section2-part1.md. Blob wejściowy i końcowy 2bd8d2aec084298b8f70eee1e576cf68cda751b0 (bez zmian źródła). Zakres: rtpc:lem:nonatomic-divisibility i thm:rnp-lipschitz15b wraz z podstawowym dowodem; alternatywny dowód pozostaje do następnej partii.
+
+- rtpc:lem:nonatomic-divisibility — PASS. Sprawdzono uzyskiwanie dowolnie małych zbiorów dodatniej miary, dobrze określony porządek klas modulo zbiory zerowe, ograniczenia górne łańcuchów (w tym przypadek osiągnięcia supremum), zastosowanie lematu Zorna, maksymalność oraz skończony podział z kontrolą miar. Przypadki miary zero, t=0, t=mu(A) i pustego zbioru są objęte.
+- thm:rnp-lipschitz15b, dowód podstawowy — PASS. Zweryfikowano implikacje proste i przejście (3)⇒(1) dla dowolnej skończonej miary: redukcję do uzupełnienia, dominację wariacją, funkcje proste na podziałach, oszacowanie b(R)≤2b(P), przypadek zerowego infimum oraz zmianę miary z reprezentantem mierzalnym względem pierwotnej sigma-algebry. W przypadku dodatniego infimum sprawdzono konstrukcję przedziałów z etykietami, zachowanie długości i średnich, wymuszone zmniejszanie średnicy komórek przez dwukrotne kopiowanie, zachowanie odległości L1, jednostajną granicę krzywych Lipschitza, przeskalowanie do [0,1], usunięcie przeliczalnego zbioru końców i zbieżność ilorazów siecznych w punktach różniczkowalności. Dominacja przez 2 daje sprzeczność. Nie użyto bezatomowości w dowodzie podstawowym.
+
+Cztery cele odsyłaczy ref potwierdzono: trzy lokalne (thm:ac-curve-representation15b, def:ac-curve15b, prop:rnp-completion15b) i jeden w RTPC-22 (rtpc:thm:bochner-arbitrary-measure, blob 0fd7a8e40ecd2149f495e405b1580a33b9b29aff). Dodatkowo rozliczono bezwzględną ciągłość wariacji z RTPC-27 (rtpc:lem:vector-variation-ac, blob 9e3e3c4ddb940d4f6d9f3fd16984dd8030a05e77). Brak zmian, bez pełnego resolvera i CI/PDF.
+
+Stan: audyt naprawczy 36/36 jednostek, 27/27 dowodów, 5/5 przykładów. Pierwsza stabilizacja 14/36 jednostek (w tym twierdzenie o RNP z odebranym dowodem podstawowym), 12/27 dowodów, 1/5 przykładów. Partia 2 PASS bez zmian. Globalna stabilizacja 0/2, DG-01 in_progress, E0.
+
+**RTPC-28 — Następnie:** pierwsza stabilizacja sekcji 2, partia 3 — alternatywny dowód implikacji (3)⇒(1) przez część bezatomową. Jeden dowód, bez ponawiania twierdzenia i dowodu podstawowego.

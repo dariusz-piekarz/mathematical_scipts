@@ -1,0 +1,331 @@
+% RC-10
+\chapter{Nieliniowe równania Volterry, przedłużanie i porównanie rozwiązań}
+\chaptermark{Nieliniowe równania Volterry}
+\label{rc:ch:nonlinear-volterra}
+\providecommand{\atlasref}[2]{#2}
+
+Równanie nieliniowe nie ma na ogół liniowej
+rezolwenty, ale przyczynowość nadal pozwala
+iterować operator i przedłużać rozwiązanie z użyciem
+jego wcześniejszych wartości. Pokażemy warunki
+istnienia lokalnego i globalnego, stabilność
+wspólnych rozwiązań oraz możliwość eksplozji
+przy nieliniowym wzroście.
+
+\section{Iteracje dla globalnego warunku Lipschitza}
+
+\begin{twierdzenie}[Globalne rozwiązanie nieliniowego równania Volterry]
+\label{rc:thm:nonlinear-volterra-global-lipschitz}
+Niech $E$ będzie przestrzenią Banacha (rzeczywistą
+lub zespoloną), $I=[a,b]$, $a<b$, $\Delta=\{(t,s):a\le s\le t\le b\}$,
+$f\in C(I;E)$ i $H:\Delta\times E\to E$ ciągłą funkcją.
+Załóżmy istnienie $L\ge0$ takiego, że
+\[
+ \|H(t,s,y)-H(t,s,z)\|\le L\|y-z\|
+ \quad ((t,s)\in\Delta,\ y,z\in E).
+\]
+Wtedy równanie
+$u(t)=f(t)+\int_a^t H(t,s,u(s))\,\mathrm d\lambda_1(s)$,
+gdzie całka jest całką Bochnera, ma jedyne rozwiązanie
+w $C(I;E)$. Iteracje
+\[
+ u_0=f,\qquad u_{n+1}(t)=
+ f(t)+\int_a^t H(t,s,u_n(s))\,\mathrm d\lambda_1(s)
+\]
+zbiegają jednostajnie do rozwiązania. Dla $n\ge0$
+i $C=\sup_{(t,s)\in\Delta}\|H(t,s,f(s))\|$ zachodzi
+\[
+ \|u_{n+1}(t)-u_n(t)\|
+       \le C L^n\frac{(t-a)^{n+1}}{(n+1)!}
+\]
+(z $L^0=1$, także gdy $L=0$).
+\end{twierdzenie}
+\begin{proof}
+Dla ciągłej $u$ funkcja $(t,s)\mapsto H(t,s,u(s))$
+jest ciągła na zwartym trójkącie, a zatem ograniczona
+i jednostajnie ciągła. Mamy dobrze określony
+operator $\Phi:C(I;E)\to C(I;E)$ z prawą stroną
+równania; ciągłość całki względem $t$ wynika z
+podstawienia $s=a+v(t-a)$. Wartość $C$ jest
+skończona z ciągłości na zwartym zbiorze.
+Dla $n=0$ mamy bezpośrednio
+$\|u_1(t)-u_0(t)\|\le C(t-a)$.
+Indukcyjnie,
+\[
+ \begin{aligned}
+ \|u_{n+2}(t)-u_{n+1}(t)\|
+ &\le L\int_a^t\|u_{n+1}(s)-u_n(s)\|\,\mathrm d\lambda_1(s)\\
+ &\le CL^{n+1}\frac{(t-a)^{n+2}}{(n+2)!}.
+ \end{aligned}
+\]
+Szereg granic norm różnic jest zbieżny,
+więc $(u_n)$ jest ciągiem Cauchy'ego w zupełnej
+przestrzeni $C(I;E)$. Granica $u$ spełnia
+$\Phi(u)=u$, ponieważ
+$\|\Phi(v)-\Phi(w)\|_\infty\le L(b-a)\|v-w\|_\infty$.
+Dla dwóch rozwiązań $u,v$ mamy
+$d(t)=\|u(t)-v(t)\|\le L\int_a^t d(s)\,\mathrm d\lambda_1(s)$.
+Iterując nierówność od granicy $d\le\|d\|_\infty$,
+dostajemy $d(t)\le\|d\|_\infty L^n(t-a)^n/n!$.
+Prawa strona dąży do zera, co daje jednoznaczność
+bez globalnego warunku małości $L(b-a)$.
+\end{proof}
+
+\begin{stwierdzenie}[Stabilność względem danych dla wspólnego obszaru wartości]
+\label{rc:prop:nonlinear-volterra-stability}
+Niech $u,v$ będą ciągłymi rozwiązaniami równań
+z danymi $(f,H)$ i $(g,J)$ na $I$. Załóżmy, że
+wartości $u,v$ należą do zbioru $Q\subset E$,
+na którym $H$ spełnia jednostajny warunek Lipschitza
+w zmiennej wektorowej ze stałą $L$ i że
+$\|H(t,s,z)-J(t,s,z)\|\le\varepsilon$ dla
+$(t,s)\in\Delta$, $z\in Q$. Wtedy
+\[
+ \|u(t)-v(t)\|\le
+ \bigl(\|f-g\|_\infty+\varepsilon(t-a)\bigr)e^{L(t-a)}.
+\]
+\end{stwierdzenie}
+\begin{proof}
+Po odjęciu równań i dodaniu oraz odjęciu
+$H(t,s,v(s))$ w całce dostajemy
+$d(t)\le q(t)+L\int_a^t d(s)\,\mathrm d\lambda_1(s)$,
+gdzie $d(t)=\|u(t)-v(t)\|$ i
+$q(t)=\|f-g\|_\infty+\varepsilon(t-a)$.
+Niech $J_1h(t)=\int_a^t h(s)\,\mathrm d\lambda_1(s)$.
+Iterując nierówność przez dodatniość $J_1$,
+otrzymujemy
+$d\le\sum_{k=0}^{n-1}L^kJ_1^kq+L^nJ_1^nd$.
+Ponieważ $q$ jest niemalejąca,
+$J_1^kq(t)\le q(t)(t-a)^k/k!$ dla $k\ge0$,
+co wynika z indukcji lub
+\ref{rc:thm:volterra-iterated-bounds} dla stałego jądra.
+Reszta jest ograniczona przez
+$\|d\|_\infty L^n(t-a)^n/n!$ i dąży do zera.
+Sumowanie szeregu wykładniczego daje tezę.
+\end{proof}
+
+\section{Lokalne istnienie i przedłużanie rozwiązania}
+
+\begin{twierdzenie}[Lokalne rozwiązanie przy lokalnym warunku Lipschitza]
+\label{rc:thm:nonlinear-volterra-local}
+Niech $E=\mathbb K^d$ z normą, $f\in C(I;E)$,
+$H\in C(\Delta\times E;E)$ i niech dla każdego
+$R>0$ istnieje $L_R<\infty$ takie, że
+\[
+ \|H(t,s,y)-H(t,s,z)\|\le L_R\|y-z\|
+ \quad (\|y\|,\|z\|\le R,\ (t,s)\in\Delta).
+\]
+Wtedy istnieje $c\in(a,b]$ takie, że równanie
+Volterry ma jedyne ciągłe rozwiązanie na $[a,c]$.
+Jeżeli dwa rozwiązania istnieją na przedziałach
+$[a,c_1]$ i $[a,c_2]$, to pokrywają się na ich
+części wspólnej.
+\end{twierdzenie}
+\begin{proof}
+Ustalmy $x=f(a)$ i $r>0$. Na zwartym zbiorze
+$\Delta\times\{z:\|z-x\|\le r\}$ funkcja $H$
+jest ograniczona; niech $M$ będzie granicą jej normy.
+Niech $L=L_{\|x\|+r}$.
+Wybieramy $h\in(0,b-a]$ tak, by
+$\sup_{t\in[a,a+h]}\|f(t)-x\|\le r/2$,
+$Mh\le r/2$ i $Lh<1$.
+Jeśli $M=0$ lub $L=0$, odpowiedni warunek jest
+automatyczny. Rozpatrzmy domkniętą kulę funkcji
+$\mathcal B=\{u\in C([a,a+h];E):\|u-x\|_\infty\le r\}$.
+Dla $u\in\mathcal B$ prawa strona równania ma
+odległość od $x$ nie większą niż $r/2+Mh\le r$.
+Dla $u,v\in\mathcal B$ różnica prawych stron
+ma normę nie większą niż $Lh\|u-v\|_\infty$.
+Zatem operator $\Phi$ jest kontrakcją zupełnej kuli.
+Dla dowolnego $w_0\in\mathcal B$ i $w_{n+1}=\Phi(w_n)$
+mamy $\|w_{n+1}-w_n\|_\infty\le (Lh)^n\|w_1-w_0\|_\infty$.
+Szereg geometryczny daje zbieżność w domkniętej
+kuli, a ciągłość $\Phi$ zapewnia, że granica jest
+punktem stałym. Dwa punkty stałe mają odległość
+nie większą niż $Lh$ razy ich odległość, więc są równe. Dla dowolnych dwóch rozwiązań
+na wspólnym przedziale ich ciągłe wartości
+są ograniczone wspólnym $R$, więc
+\ref{rc:prop:nonlinear-volterra-stability}
+z $\varepsilon=0$, $f=g$ na tym przedziale
+daje ich identyczność. Otrzymujemy jedyność także
+poza wybraną kulą funkcji.
+\end{proof}
+
+\begin{twierdzenie}[Przedłużanie i alternatywa eksplozji]
+\label{rc:thm:nonlinear-volterra-continuation}
+Przy założeniach \ref{rc:thm:nonlinear-volterra-local}
+istnieje jedyne rozwiązanie maksymalne o prawym
+końcu $b_*$, $a<b_*\le b$.
+Jeżeli $b_*<b$, to
+$\limsup_{t\uparrow b_*}\|u(t)\|=\infty$.
+Jeżeli rozwiązanie jest ograniczone na $[a,b_*)$,
+ma ciągłe przedłużenie do $b_*$ i można je
+przedłużyć poza $b_*$, o ile $b_*<b$.
+\end{twierdzenie}
+\begin{proof}
+Bierzemy supremum prawych końców przedziałów,
+na których istnieje rozwiązanie. Jednoznaczność
+na wspólnych częściach z
+\ref{rc:thm:nonlinear-volterra-local} pozwala
+skleić rozwiązania w jedno rozwiązanie na $[a,b_*)$.
+Jeśli koniec jest osiągnięty, dołączamy jego wartość.
+Niech $\|u\|\le R$ na $[a,b_*)$.
+Ciągłość $H$ na zwartym zbiorze
+$\Delta\times\{z:\|z\|\le R\}$ zapewnia
+ograniczenie $M$ i jednostajny moduł ciągłości,
+w szczególności funkcję $\omega(\rho)$ dążącą
+do zera z $\rho\downarrow0$, taką że
+$\|H(t',s,z)-H(t,s,z)\|\le\omega(|t'-t|)$
+dla $s\le t\le t'$ i $\|z\|\le R$.
+Odejmując równania przy $a\le t<t'<b_*$,
+otrzymujemy
+\[
+ \|u(t')-u(t)\|
+ \le \|f(t')-f(t)\|+(t-a)\omega(t'-t)+M(t'-t).
+\]
+Stąd $u$ jest jednostajnie ciągłe i ma granicę
+w $b_*$. Ustalamy $u(b_*)$ jako tę granicę.
+Z tej samej oceny całek, teraz przy $t'=b_*$,
+wynika równanie także w punkcie $b_*$. Dla $t\ge b_*$
+wprowadzamy ciągłą funkcję
+\[
+ g(t)=f(t)+\int_a^{b_*}H(t,s,u(s))\,\mathrm d\lambda_1(s),
+\]
+przy czym $g(b_*)=u(b_*)$. Ciągłość wynika z
+jednostajnej ciągłości całkowanej funkcji na
+zwartym zbiorze odpowiednich argumentów.
+Na nowym przedziale rozważamy równanie
+$v(t)=g(t)+\int_{b_*}^t H(t,s,v(s))\,\mathrm d\lambda_1(s)$.
+Jeżeli $b_*<b$, twierdzenie o lokalnym istnieniu
+zastosowane od $b_*$ daje ciągłe $v$ na
+$[b_*,b_*+h]$. Ponieważ $v(b_*)=g(b_*)=u(b_*)$,
+sklejona funkcja jest ciągła i spełnia pierwotne
+równanie przez rozdzielenie całki w $b_*$.
+Przeczy to maksymalności, jeśli $b_*<b$.
+Wobec ciągłości rozwiązania na każdym wcześniejszym
+przedziale zwartym, brak globalnego ograniczenia
+oznacza nieskończoną granicę górną normy przy $b_*$.
+\end{proof}
+
+\begin{wniosek}[Globalne rozwiązanie przy co najwyżej liniowym wzroście]
+\label{rc:cor:nonlinear-volterra-linear-growth}
+Przy założeniach \ref{rc:thm:nonlinear-volterra-local}
+jeżeli $\|H(t,s,z)\|\le A+B\|z\|$ dla
+$A,B\ge0$, wszystkich $(t,s)\in\Delta$ i $z\in E$,
+to rozwiązanie istnieje na całym $I$, a
+$\|u(t)\|\le(\|f\|_\infty+A(t-a))e^{B(t-a)}$.
+\end{wniosek}
+\begin{proof}
+Równanie daje
+$\|u(t)\|\le q(t)+B\int_a^t\|u(s)\|\,\mathrm d\lambda_1(s)$,
+gdzie $q(t)=\|f\|_\infty+A(t-a)$ jest niemalejąca.
+Na każdym krótszym zwartym przedziale istnienia
+argument iteracyjny z
+\ref{rc:prop:nonlinear-volterra-stability}
+daje podane oszacowanie, niezależne od końca
+przedziału. Zatem rozwiązanie maksymalne pozostaje
+ograniczone do swojego prawego końca.
+\ref{rc:thm:nonlinear-volterra-continuation}
+zapewnia istnienie na całym $[a,b]$, także
+w punkcie $b$.
+\end{proof}
+
+\section{Porównanie w przypadku skalarnym}
+
+\begin{twierdzenie}[Porównanie rozwiązań rzeczywistych]
+\label{rc:thm:nonlinear-volterra-comparison}
+Niech $E=\mathbb R$, niech $H$ spełnia lokalny
+warunek Lipschitza z
+\ref{rc:thm:nonlinear-volterra-local} i niech
+$z\mapsto H(t,s,z)$ będzie niemalejąca dla
+każdego $(t,s)\in\Delta$. Jeżeli ciągłe
+funkcje $u,v$ na $[a,c]$ spełniają
+\[
+ u(t)\le f(t)+\int_a^t H(t,s,u(s))\,\mathrm d\lambda_1(s),
+ \qquad
+ v(t)\ge g(t)+\int_a^t H(t,s,v(s))\,\mathrm d\lambda_1(s),
+\]
+gdzie $f\le g$, to $u\le v$ na $[a,c]$.
+\end{twierdzenie}
+\begin{proof}
+Obie funkcje mają ograniczone wartości, zatem
+na wspólnym ograniczonym przedziale wartości
+mamy stałą Lipschitza $L$. Jeżeli $u(s)\le v(s)$,
+monotoniczność daje
+$H(t,s,u(s))-H(t,s,v(s))\le0$.
+W przeciwnym przypadku różnica jest nie większa
+niż $L(u(s)-v(s))$. Wobec $f\le g$ i odjęcia
+nierówności otrzymujemy więc
+\[
+ (u(t)-v(t))_+\le
+ L\int_a^t (u(s)-v(s))_+\,\mathrm d\lambda_1(s),
+ \qquad r_+=\max(r,0).
+\]
+Funkcja po lewej jest nieujemna, ciągła
+i ograniczona. Iteracja silniowa z dowodu
+\ref{rc:thm:nonlinear-volterra-global-lipschitz}
+daje jej identyczne zerowanie. Stąd $u\le v$.
+\end{proof}
+
+\begin{przyklad}[Brak monotoniczności a utrata porównania]
+\label{rc:ex:nonlinear-volterra-comparison-fails}
+Nawet globalny warunek Lipschitza nie wystarcza
+do porównania bez monotoniczności. Niech
+$H(t,s,z)=-z$ na $[0,1]$ i weźmy $f=0$,
+$g(t)=t(1-t)\ge f(t)$. Rozwiązanie z danymi $f$
+jest zerowe. Z formuły rezolwenty dla stałego
+jądra (\ref{rc:ex:constant-volterra-resolvent})
+rozwiązanie z danymi $g$ wynosi
+\[
+ v(t)=g(t)-\int_0^t e^{-(t-s)}g(s)\,\mathrm d\lambda_1(s).
+\]
+W punkcie $t=1$ mamy $g(1)=0$, natomiast
+całka jest ściśle dodatnia, więc $v(1)<0=u(1)$.
+Porównanie prawych stron nie przechodzi na
+porównanie rozwiązań.
+\end{przyklad}
+
+\begin{przyklad}[Eksplozja przy kwadratowym wzroście]
+\label{rc:ex:nonlinear-volterra-blowup}
+Rozważmy na $[0,2]$ równanie
+$u(t)=1+\int_0^t u(s)^2\,\mathrm d\lambda_1(s)$.
+Każde ciągłe rozwiązanie jest różniczkowalne
+i spełnia $u'=u^2$, $u(0)=1$. W szczególności
+$u\ge1$, więc $1/u$ jest różniczkowalne i
+$(1/u)'=-1$. Stąd $u(t)=1/(1-t)$ na
+$[0,1)$, gdzie funkcja rzeczywiście spełnia
+równanie przez podstawienie do całki.
+Rozwiązanie nie może być przedłużone w sposób ciągły
+do chwili $1$, ponieważ $u(t)\to+\infty$.
+Jądro $H(t,s,z)=z^2$ jest lokalnie Lipschitzowskie,
+ale nie spełnia globalnego warunku liniowego wzrostu.
+\end{przyklad}
+
+\begin{przyklad}[Wielokrotność rozwiązań bez warunku Lipschitza]
+\label{rc:ex:nonlinear-volterra-nonuniqueness}
+Dla $I=[0,1]$ rozważmy
+$u(t)=\int_0^t \sqrt{|u(s)|}\,\mathrm d\lambda_1(s)$.
+Dla każdego $c\in[0,1]$ funkcja
+$u_c(t)=0$ dla $t\le c$ oraz
+$u_c(t)=(t-c)^2/4$ dla $t>c$
+spełnia równanie. Gdy $t\le c$, obie strony
+są zerowe; gdy $t>c$,
+\[
+ \int_0^t \sqrt{|u_c(s)|}\,\mathrm d\lambda_1(s)
+ =\int_c^t (s-c)/2\,\mathrm d\lambda_1(s)=(t-c)^2/4.
+\]
+Dla różnych $c<1$ otrzymujemy różne rozwiązania,
+a $c=1$ daje rozwiązanie zerowe.
+Funkcja $H(t,s,z)=\sqrt{|z|}$ jest ciągła, lecz
+iloraz $|H(t,s,z)-H(t,s,0)|/|z|=|z|^{-1/2}$
+jest nieograniczony przy zerze. Nie można zatem
+zastąpić lokalnego warunku Lipschitza samą ciągłością
+w twierdzeniu o jednoznaczności.
+\end{przyklad}
+
+\paragraph{Powiązania.}
+Równania nieliniowe o zmiennym jądrze nie redukują się
+do zwykłych równań różniczkowych przez proste
+różniczkowanie, chyba że struktura jądra na to pozwala.
+W następnym rozdziale wrócimy do liniowych równań
+Fredholma i ich warunków zgodności.

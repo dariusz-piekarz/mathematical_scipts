@@ -1,0 +1,30 @@
+name: Graph and knot theory - GW01 foundations and graph products
+on:
+  push:
+    branches: [biblioteka-matematyczna-iteracja-6]
+    paths:
+      - 'chapters/pl/graph_and_knot_theory/01-podstawy-teorii-grafow.tex'
+      - 'application/frontend/plots/gw_01_graph_products.html'
+      - 'tools/tests/test_graph_and_knot_gw01_*'
+      - '.github/workflows/graph-and-knot-gw01.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  models:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: python3 tools/tests/test_graph_and_knot_gw01_products.py
+      - run: python3 -c "import runpy; print(runpy.run_path('tools/tests/test_graph_and_knot_foundations.py')['test_chapter01_regressions']())"
+      - run: node tools/tests/test_graph_and_knot_gw01_figure.js
+  browser:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install playwright
+      - run: python -m playwright install --with-deps chromium
+      - run: python tools/tests/test_graph_and_knot_gw01_browser.py

@@ -1,0 +1,217 @@
+\chapter{Od triangulacji do topologii i geometrii rozmaitości}
+\label{ch:tg-most-geometria}
+
+Ten rozdział scala trzy perspektywy:
+triangulację jako komórkowy model przestrzeni,
+graf dualny jako zapis sąsiedztwa komórek oraz
+operatory łańcuchowe jako algebraiczne narzędzia
+wykrywania cykli. Nie zastępujemy nimi pełnej
+geometrii różniczkowej, lecz budujemy formalne
+przejście do następnych części książki.
+
+\section{Laplasjan komórkowy i dyskretna teoria Hodge'a}
+\label{sec:tg-cellular-hodge}
+
+\begin{uwaga}[Dane dualne nie wyznaczają topologii]
+Sam graf dualny triangulacji nie wyznacza na ogół typu
+homeomorficznego rozmaitości. Aby odtworzyć kompleks
+w wymiarze co najmniej dwa, potrzebujemy informacji,
+które ściany są utożsamiane, jak działają odwzorowania
+sklejające oraz jakie są ogniwa niżej wymiarowych sympleksów.
+W ogólnych kompleksach, zwłaszcza wyższego wymiaru,
+warunki lokalne, takie jak sferyczność ogniw w triangulacji
+kombinatorycznej rozmaitości PL, nie wynikają
+z samej listy par przylegających komórek. Szczególny
+przypadek pełnego parowania boków trójkątów
+opisany powyżej nie wymaga dodatkowego testu ogniw.
+\end{uwaga}
+
+\begin{definicja}[Kołańcuchy i różniczka komórkowa]
+Niech $K$ będzie skończonym kompleksem
+symplicjalnym wymiaru $d$ i wybierzmy orientację
+każdego sympleksu niezależnie od pozostałych.
+Niech $C^p(K;\mathbb R):=
+\operatorname{Hom}(C_p(K;\mathbb R),\mathbb R)$.
+Korzystamy ze zwykłego, nieuzupełnionego kompleksu
+łańcuchowego: poza stopniami $0,\ldots,d$
+przestrzenie łańcuchów i kołańcuchów są zerowe.
+Operatory brzegowe $\partial_p$ wyznaczają
+\emph{różniczki kobrzegowe}
+$d_p:C^p\to C^{p+1}$ przez $d_p\varphi=\varphi\circ\partial_{p+1}$.
+Z równości $\partial_{p+1}\partial_{p+2}=0$
+wynika $d_{p+1}d_p=0$, ponieważ dla $\varphi\in C^p$
+mamy $(d_{p+1}d_p\varphi)(c)=
+\varphi(\partial_{p+1}\partial_{p+2}c)=0$.
+Macierz $d_p$ jest transpozycją macierzy
+$\partial_{p+1}$ w bazach dualnych do wybranych
+baz łańcuchów: jej współczynnik w wierszu $j$
+i kolumnie $i$ jest wartością $i$-tego funkcjonału
+bazowego na brzegu $j$-tego sympleksu.
+Symbol $T$ będzie oznaczał transpozycję macierzy,
+a nie sprzężenie względem dowolnego iloczynu
+skalarnego. Przy ustalonych dodatnio określonych iloczynach skalarnych
+w przestrzeniach $C^p$ przez $d_p^*$ oznaczamy
+operator sprzężony, czyli
+$\langle d_pu,v\rangle_{p+1}=\langle u,d_p^*v\rangle_p$.
+Jeżeli $D_p$ jest macierzą $d_p$, a $G_p$ oraz
+$G_{p+1}$ są macierzami Grama tych iloczynów,
+to z równości $u^TD_p^TG_{p+1}v
+=u^TG_p[d_p^*]v$ dla wszystkich $u,v$
+wynika
+\[
+ [d_p^*]=G_p^{-1}D_p^TG_{p+1}.
+\]
+W szczególności zwykła transpozycja daje macierz
+sprzężenia w bazach ortonormalnych. \emph{Laplasjanem Hodge'a}
+na $p$-kołańcuchach nazywamy
+\[
+\Delta_p:=d_{p-1}d_{p-1}^*+d_p^*d_p,
+\]
+przyjmując brakujące składniki na końcach
+kompleksu za zero.
+\end{definicja}
+
+\begin{stwierdzenie}[Dodatniość i harmoniczność]
+Dla każdego $p$ laplasjan $\Delta_p$ jest
+samosprzężony i nieujemny oraz
+\[
+\ker\Delta_p=\ker d_p\cap\ker d_{p-1}^*.
+\]
+\end{stwierdzenie}
+
+\begin{proof}
+Dla dowolnego $\omega\in C^p$ mamy
+\[
+\langle\Delta_p\omega,\omega\rangle
+=\|d_p\omega\|^2+\|d_{p-1}^*\omega\|^2.
+\]
+Każdy składnik jest nieujemny, więc operator jest
+nieujemny; jest samosprzężony jako suma operatorów
+postaci $AA^*$ oraz $B^*B$. Jeżeli $\Delta_p\omega=0$,
+oba kwadraty norm muszą znikać, zatem
+$d_p\omega=0$ i $d_{p-1}^*\omega=0$.
+Odwrotnie oba równania implikują
+$\Delta_p\omega=0$. Elementy $\ker\Delta_p$
+nazywamy kołańcuchami harmonicznymi.
+\end{proof}
+
+\begin{twierdzenie}[Skończeniewymiarowe twierdzenie Hodge'a]
+\label{thm:tg-finite-hodge}
+Niech $K$ będzie skończonym kompleksem symplicjalnym,
+a w każdej przestrzeni $C^p(K;\mathbb R)$ ustalmy
+dodatnio określony iloczyn skalarny. Wtedy zachodzi ortogonalny rozkład
+\[
+C^p=\operatorname{im}d_{p-1}
+\ \oplus^{\perp}\ \ker\Delta_p
+\ \oplus^{\perp}\ \operatorname{im}d_p^*,
+\]
+a naturalne odwzorowanie
+$\ker\Delta_p\to H^p(K;\mathbb R)
+:=\ker d_p/\operatorname{im}d_{p-1}$,
+$\omega\mapsto[\omega]$, jest izomorfizmem.
+\end{twierdzenie}
+
+\begin{proof}
+Z identyczności $d_pd_{p-1}=0$ dostajemy
+$\langle d_{p-1}u,d_p^*v\rangle
+=\langle d_pd_{p-1}u,v\rangle=0$.
+Zatem $U:=\operatorname{im}d_{p-1}$ oraz
+$W:=\operatorname{im}d_p^*$ są ortogonalne.
+Dla $\omega\in C^p$ warunek $\omega\perp U$
+jest równoważny
+$\langle d_{p-1}^*\omega,u\rangle=0$
+dla każdego $u\in C^{p-1}$, czyli
+$d_{p-1}^*\omega=0$. Analogicznie
+$\omega\perp W$ wtedy i tylko wtedy, gdy
+$d_p\omega=0$. Stąd wspólne dopełnienie to
+$U^\perp\cap W^\perp=\ker\Delta_p$.
+Ponieważ $U$ i $W$ są ortogonalne,
+$U+W=U\oplus^\perp W$ jest podprzestrzenią
+domkniętą (skończony wymiar).
+Rozkład względem tej podprzestrzeni i jej
+dopełnienia daje żądaną sumę ortogonalną.
+
+Odwzorowanie do kohomologii jest dobrze określone
+i liniowe: $\ker\Delta_p\subseteq\ker d_p$, a
+$\operatorname{im}d_{p-1}\subseteq\ker d_p$.
+Jeżeli $\omega\in\ker\Delta_p$ reprezentuje zerową
+klasę kohomologii, to $\omega=d_{p-1}u\in U$,
+a równocześnie $\omega\in U^\perp$, zatem $\omega=0$.
+To daje iniektywność. Dla surjektywności wybierzmy
+zamknięty kołańcuch $\eta\in\ker d_p$. Rozłóżmy go
+jako $\eta=d_{p-1}u+h+d_p^*v$.
+Po zastosowaniu $d_p$ dostajemy $d_pd_p^*v=0$,
+a zatem $\|d_p^*v\|^2
+=\langle d_pd_p^*v,v\rangle=0$.
+Stąd $\eta-d_{p-1}u=h\in\ker\Delta_p$,
+co oznacza, że klasa $[\eta]$ ma reprezentanta
+harmonicznego. Iniektywność zapewnia jego
+jednoznaczność. Ponadto każdy reprezentant tej
+klasy ma postać $h+d_{p-1}w$, więc z ortogonalności
+otrzymujemy
+$\|h+d_{p-1}w\|^2=\|h\|^2+\|d_{p-1}w\|^2$.
+Reprezentant harmoniczny jest zatem jedynym
+reprezentantem o najmniejszej normie, dla
+ustalonego iloczynu skalarnego.
+\end{proof}
+
+\begin{uwaga}[Wymiar przestrzeni harmonicznej a szkielet]
+Dla $G=K^{(1)}$ o $n$ wierzchołkach, $m$ krawędziach
+i $c$ składowych otrzymujemy
+\[
+\dim\ker\Delta_1=m-n+c-\operatorname{rank}\partial_2^K.
+\]
+Istotnie, z twierdzenia \ref{thm:tg-finite-hodge}
+wymiar ten wynosi $\dim\ker d_1-\dim\operatorname{im}d_0$.
+Ponieważ macierze $d_p$ są transpozycjami macierzy
+$\partial_{p+1}$, dostajemy
+$m-\operatorname{rank}\partial_2^K-(n-c)$.
+Jest to dokładnie liczba Bettiego ze stwierdzenia
+\ref{prop:tg-skeleton-homology}. W przypadku grafu
+$\partial_2=0$, a przy standardowych iloczynach
+skalarnych odzyskujemy twierdzenie
+\ref{thm:tg-hodge-harmonic}. Wybór innych dodatnio
+określonych iloczynów skalarnych może zmienić samą
+podprzestrzeń harmoniczną, lecz nie jej wymiar.
+\end{uwaga}
+
+\begin{przyklad}[Trójkąt, jego wypełnienie i wymiar harmoniki]
+Traktujmy graf cykliczny $C_3$ jako jednowymiarowy
+kompleks symplicjalny, z orientacją krawędzi zgodną
+z obiegiem cyklu. Przy standardowych iloczynach skalarnych
+mamy $d_0=B^T$, $d_1=0$ i $\Delta_1=B^TB$,
+zgodnie z rozdziałem \ref{ch:tg-laplacian}.
+Dla kolejności krawędzi $a\to b$, $b\to c$,
+$c\to a$ macierz incydencji i laplasjan wynoszą
+\[
+ B=\begin{pmatrix}-1&0&1\\1&-1&0\\0&1&-1\end{pmatrix},
+ \qquad B^TB=\begin{pmatrix}2&-1&-1\\-1&2&-1\\-1&-1&2\end{pmatrix}.
+\]
+Ponieważ $B^TBx=0$ wtedy i tylko wtedy, gdy
+$Bx=0$ (mnożymy z lewej przez $x^T$),
+jądro jest rozpięte przez $(1,1,1)^T$.
+Z twierdzenia \ref{thm:tg-finite-hodge} wynika
+$\dim H^1(C_3;\mathbb R)=1$.
+
+Po wypełnieniu cyklu jednym sympleksem dwuwymiarowym
+$d_1:C^1\to C^2$ przypisuje kołańcuchowi sumę jego
+trzech wartości na zorientowanym brzegu trójkąta.
+Jest to niezerowe odwzorowanie na jednowymiarową
+przestrzeń $C^2$, więc $\dim\ker d_1=2$.
+Z twierdzenia \ref{thm:tg-rank} mamy także
+$\dim\operatorname{im}d_0=2$.
+Ponieważ $d_1d_0=0$, te podprzestrzenie są równe.
+Stąd $H^1(\Delta^2;\mathbb R)=0$.
+Orientujemy dwusympleks tak, aby jego brzeg
+miał wybraną wcześniej orientację cykliczną.
+Przy tej orientacji i standardowych
+iloczynach skalarnych $d_1=(1,1,1)$, zatem
+\[
+ \Delta_1=B^TB+d_1^Td_1=3I_3.
+\]
+Rzeczywiście $\ker\Delta_1=0$ dla wypełnionego
+trójkąta, zgodnie z twierdzeniem Hodge'a.
+Rozróżnienie następuje na poziomie $d_1$,
+nie na poziomie samego grafu wierzchołków i krawędzi.
+\end{przyklad}
+

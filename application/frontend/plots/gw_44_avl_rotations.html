@@ -1,0 +1,41 @@
+<!doctype html><html lang="pl"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Naprawy AVL</title><script src="plotly-3.3.1.min.js"></script>
+<style>body{font:15px system-ui;margin:12px;color:#17233b}h2{font-size:20px;margin:6px 0}.controls{display:flex;flex-wrap:wrap;gap:8px;align-items:center}select,button{font:inherit;padding:5px;max-width:100%}#plot{width:100%;height:380px}#status{background:#eef4fb;padding:8px;border-radius:6px}@media(max-width:480px){body{margin:8px}#plot{height:320px}}</style>
+<h2>Naprawa równowagi drzewa AVL</h2><p>Wybierz przypadek lokalny po wstawieniu lub usunięciu. Obserwuj wysokości i współczynniki równowagi, także po pierwszej z dwóch rotacji.</p>
+<div class="controls"><label>Przypadek: <select id="case"><option value="LL">b(x)=2, b(y)=1</option><option value="L0">b(x)=2, b(y)=0</option><option value="LR">b(x)=2, b(y)=−1</option><option value="RR">b(x)=−2, b(y)=−1</option><option value="R0">b(x)=−2, b(y)=0</option><option value="RL">b(x)=−2, b(y)=1</option></select></label><button id="prev">Wstecz</button><button id="next">Dalej</button><button id="reset">Początek</button></div>
+<div id="plot" role="img" aria-label="Lokalne drzewo AVL ze współczynnikami równowagi"></div><p id="status" aria-live="polite"></p>
+<script>
+'use strict';
+const node=(k,l=null,r=null)=>({k,l,r}),copy=x=>x?node(x.k,copy(x.l),copy(x.r)):null;
+const height=x=>x?1+Math.max(height(x.l),height(x.r)):-1;
+const balance=x=>height(x.l)-height(x.r);
+function turnLeft(x){const y=x.r;x.r=y.l;y.l=x;return y;}
+function turnRight(x){const y=x.l;x.l=y.r;y.r=x;return y;}
+const reflect=x=>x?node(60-x.k,reflect(x.r),reflect(x.l)):null;
+function avlFrames(mode){
+ const mirror=mode[0]==='R',code=mirror?({RR:'LL',R0:'L0',RL:'LR'}[mode]):mode;
+ let x=code==='LL'?node(40,node(20,node(10))):code==='L0'?node(40,node(20,node(10),node(30))):node(40,node(20,null,node(30)));
+ if(mirror)x=reflect(x);
+ const frames=[{tree:copy(x),desc:'Przed naprawą'}];
+ if(code==='LR'){if(mirror)x.r=turnRight(x.r);else x.l=turnLeft(x.l);frames.push({tree:copy(x),desc:mirror?'Prawa rotacja przy dziecku':'Lewa rotacja przy dziecku'});}
+ x=mirror?turnLeft(x):turnRight(x);
+ frames.push({tree:copy(x),desc:mirror?'Lewa rotacja przy korzeniu fragmentu':'Prawa rotacja przy korzeniu fragmentu'});
+ return frames;
+}
+globalThis.avlFrames=avlFrames;globalThis.avlHeight=height;globalThis.avlBalance=balance;
+const el=id=>document.getElementById(id);let frame=0,frames=[];
+function render(){
+ const {tree,desc}=frames[frame];const verts=[],edges=[];
+ function visit(z,d){if(!z)return;visit(z.l,d+1);verts.push({k:z.k,d,h:height(z),b:balance(z)});visit(z.r,d+1);if(z.l)edges.push([z.k,z.l.k]);if(z.r)edges.push([z.k,z.r.k]);}
+ visit(tree,0);const pos=new Map(verts.map((z,i)=>[z.k,{x:i,y:-z.d}]));const ex=[],ey=[];
+ for(const [u,v] of edges){ex.push(pos.get(u).x,pos.get(v).x,null);ey.push(pos.get(u).y,pos.get(v).y,null);}
+ const marker={size:36,color:verts.map(z=>Math.abs(z.b)>1?'#dc2626':'#2563eb'),line:{color:'#17233b',width:1}};
+ Plotly.react('plot',[{x:ex,y:ey,mode:'lines',line:{color:'#7a8799',width:2},hoverinfo:'skip'},{x:verts.map(z=>pos.get(z.k).x),y:verts.map(z=>-z.d),mode:'markers+text',marker,text:verts.map(z=>String(z.k)),textposition:'middle center',textfont:{color:'#fff',size:13},customdata:verts.map(z=>[z.h,z.b]),hovertemplate:'Klucz %{text}<br>h=%{customdata[0]}, b=%{customdata[1]}<extra></extra>'},{x:verts.map(z=>pos.get(z.k).x),y:verts.map(z=>-z.d-.27),mode:'text',text:verts.map(z=>'h='+z.h+', b='+z.b),hoverinfo:'skip',textfont:{size:12,color:'#17233b'}}],{margin:{l:12,r:12,t:10,b:10},showlegend:false,xaxis:{range:[-.5,verts.length-.5],visible:false,fixedrange:true},yaxis:{range:[-Math.max(3,height(tree)+.7),.6],visible:false,fixedrange:true},hovermode:'closest',paper_bgcolor:'#fff',plot_bgcolor:'#fff'},{responsive:true,displayModeBar:false});
+ const maxBalance=Math.max(...verts.map(z=>Math.abs(z.b)));
+ el('status').textContent='Krok '+(frame+1)+'/'+frames.length+' · '+desc+' · wysokość '+height(tree)+' · '+(maxBalance<=1?'warunek AVL spełniony':'warunek AVL naruszony');
+ el('prev').disabled=frame===0;el('next').disabled=frame===frames.length-1;
+}
+function restart(){frames=avlFrames(el('case').value);frame=0;render();}
+el('case').addEventListener('change',restart);el('reset').addEventListener('click',restart);
+el('prev').addEventListener('click',()=>{if(frame>0){frame--;render();}});el('next').addEventListener('click',()=>{if(frame<frames.length-1){frame++;render();}});restart();
+</script></html>

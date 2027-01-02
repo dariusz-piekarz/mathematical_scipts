@@ -1,0 +1,3 @@
+# ANI2-26 — ponowny audyt dowodowy i językowy
+
+Blob 34e2edfe19443a5397e1401a164397085de8ebab; 12 dowodów, 1 przykłady. Sprawdzono lemat o sumach dwumianowych, istnienie całki rzędu jeden, zgodność na funkcjach lokalnie stałych, translacje i rozkład klas reszt, liczby Bernoulliego oraz pełny dowód twierdzenia von Staudta i Clausena. Dodano pełny dowód dokładnej normy błędu sum Volkenborna na C_M^1 (brak zbieżności operatorowej), ostre dwustronne oszacowania na C_M^r dla r>1 i jawne przykłady dolnego oszacowania. Poprawiono nazwę transformaty Yvette Amice. 8118 dokładnych kontroli PASS; kanon i kopia identyczne; siedem stron diagnostycznych sprawdzonych wizualnie bez przepełnień i brakujących znaków.

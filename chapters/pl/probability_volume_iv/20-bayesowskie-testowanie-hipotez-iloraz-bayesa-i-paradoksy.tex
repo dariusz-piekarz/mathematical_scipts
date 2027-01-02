@@ -1,5 +1,6 @@
 \chapter{Bayesowskie testowanie hipotez, iloraz Bayesa i paradoksy}
 \label{ch:bayes-model-testing}
+\providecommand{\atlasref}[2]{#2}
 \paragraph{Powiązania i odsyłacze.} Porównaj definicję klasycznej wartości p w rozdziale~\ref{ch:testing} i decyzje bayesowskie w rozdziale~\ref{ch:bayes-estimation-prediction}.
 
 
@@ -22,8 +23,9 @@ prawdopodobieństwami. W modelu $j\in\{0,1\}$
 niech $\Theta_j$ będzie przestrzenią parametrów,
 $\pi_j$ \emph{właściwym} priorem i
 $p_j(x\mid\theta_j)$ gęstością lub funkcją masy
-względem tej samej, ustalonej miary $\nu$ na przestrzeni
-danych. Definiujemy \emph{zintegrowaną wiarygodność}
+wspólnie mierzalną względem parametru i obserwacji,
+względem tej samej, ustalonej miary $\sigma$-skończonej
+$\nu$ na przestrzeni danych. Definiujemy \emph{zintegrowaną wiarygodność}
 $m_j(x)=\int_{\Theta_j}p_j(x\mid\theta_j)\,\dd\pi_j(\theta_j)$.
 Jeżeli $0<m_j(x)<\infty$ dla obu $j$, to
 $BF_{10}(x)=m_1(x)/m_0(x)$ nazywamy \emph{ilorazem
@@ -31,17 +33,19 @@ Bayesa} na korzyść modelu $\mathcal M_1$. Analogicznie
 $BF_{01}=1/BF_{10}$.
 \end{definicja}
 
-\begin{twierdzenie}[Posterior odds = prior odds razy Bayes factor]
+\begin{twierdzenie}[Iloraz szans posteriorowych i iloraz Bayesa]
 \label{thm:bayes-odds}
 W założeniach definicji~\ref{def:bayes-factor}, dla danych
-$x$ z $0<w_0m_0(x)+w_1m_1(x)<\infty$ mamy
+$x$ z $0<m_j(x)<\infty$ dla obu $j$ mamy
 \[
 \frac{\Prob(\mathcal M_1\mid X=x)}
      {\Prob(\mathcal M_0\mid X=x)}
 =BF_{10}(x)\,\frac{w_1}{w_0}.
 \]
 W szczególności $\Prob(\mathcal M_1\mid x)
-=w_1m_1(x)/(w_0m_0(x)+w_1m_1(x))$.
+=w_1m_1(x)/(w_0m_0(x)+w_1m_1(x))$. Ostatni wzór ma sens
+także gdy jedna z gęstości jest zerowa, o ile mianownik jest
+dodatni i skończony.
 \end{twierdzenie}
 \begin{proof}
 Zmienna indeksująca model ma rozkład dyskretny
@@ -50,7 +54,67 @@ to $m_j(x)$ po scałkowaniu parametru $\theta_j$.
 Wzór Bayesa dla tej dwupunktowej przestrzeni
 parametrów daje $\Prob(J=j\mid x)=w_jm_j(x)/
 (w_0m_0(x)+w_1m_1(x))$. Podzielenie odpowiednich
-tożsamości kończy dowód.
+identyczności kończy dowód.
+\end{proof}
+
+
+\begin{stwierdzenie}[Niezmienniczość ilorazu Bayesa względem wystarczającej redukcji]
+Załóżmy, że dla obu modeli i wszystkich ich parametrów
+gęstość rozkłada się w postaci
+$p_j(x\mid\theta_j)=h(x)g_j(T(x),\theta_j)$
+z tą samą dodatnią skończoną funkcją $h(x)$ na wspólnym
+nośniku i mierzalnymi nieujemnymi czynnikami.
+Wtedy
+\[
+ BF_{10}(x)=
+ \frac{\int_{\Theta_1}g_1(T(x),\theta_1)\,\dd\pi_1(\theta_1)}
+ {\int_{\Theta_0}g_0(T(x),\theta_0)\,\dd\pi_0(\theta_0)}
+\]
+na zbiorze obu dodatnich skończonych wiarygodności zintegrowanych.
+W szczególności zależy od danych wyłącznie przez $T(x)$.
+\end{stwierdzenie}
+\begin{proof}
+Dla ustalonego $x$ podane $h(x)$ nie zależy od żadnego
+parametru ani od indeksu modelu. Po scałkowaniu każdego
+prioru otrzymujemy $m_j(x)=h(x)\int_{\Theta_j}g_j(T(x),\theta_j)\,\dd\pi_j(\theta_j)$. W ilorazie czynnik $h(x)>0$
+skraca się. Wspólność tego czynnika jest istotna:
+czynniki zależne wyłącznie od danych, lecz różne między
+modelami, nie mogą być po prostu pominięte.
+\end{proof}
+
+\begin{twierdzenie}[Uśrednianie modeli po obserwacji]
+Niech model $J$ ma skończoną przestrzeń wartości
+$\{1,\ldots,K\}$, wcześniejsze wagi $w_j>0$, $\sum_jw_j=1$,
+zintegrowane gęstości $m_j(x)$ oraz $0<\sum_jw_jm_j(x)<\infty$
+i posteriorowe wagi
+$w_j(x)=w_jm_j(x)/\sum_l w_lm_l(x)$.
+Jeśli przyszła zmienna $Y$ ma w modelu $j$ predykcyjny
+rozkład $Q_j(x,\cdot)$ po zaobserwowaniu $x$, to
+\[
+ P(Y\in A\mid X=x)=\sum_j w_j(x)Q_j(x,A).
+\]
+Jeżeli $Y$ jest rzeczywista i ma skończony drugi moment,
+niech $\mu_j(x)$, $v_j(x)$ oznaczają średnią i wariancję
+predykcji w modelu $j$ dla dodatnich wag. Wtedy
+\[
+ \begin{aligned}
+ \mu(x)&=\sum_j w_j(x)\mu_j(x),\\
+ \Var(Y\mid X=x)&=\sum_jw_j(x)v_j(x)
+ +\sum_jw_j(x)(\mu_j(x)-\mu(x))^2.
+ \end{aligned}
+\]
+Składniki o zerowych wagach pomijamy.
+\end{twierdzenie}
+\begin{proof}
+Warunkując wskaźnik $\ind{Y\in A}$ względem $J,X$,
+a potem względem $X$, otrzymujemy pierwszą równość
+z reguły wieży i skończoności przestrzeni $J$.
+Analogicznie dla $Y$ otrzymujemy średnią mieszanki,
+a prawo całkowitej wariancji warunkowej daje
+$\E[\Var(Y\mid X,J)\mid X]+\Var(\E[Y\mid X,J]\mid X)$,
+czyli podane dwie sumy. Druga uwzględnia niepewność
+dotyczącą wyboru modelu, nawet jeżeli poszczególne
+posteriorowe rozkłady predykcyjne są dobrze skoncentrowane.
 \end{proof}
 
 \begin{uwaga}[Znaczenie doboru priorów]
@@ -195,6 +259,35 @@ jest standardowo normalny dla każdego $n$, więc
 wartość p zależy wyłącznie od $|z|$.
 \end{proof}
 
+
+\begin{wniosek}[Zachowanie ilorazu Bayesa przy ustalonym parametrze]
+W modelu z twierdzenia~\ref{thm:jeffreys-lindley} ze stałymi
+$\sigma,\tau>0$, przy prawdziwej średniej $\mu=0$ zachodzi
+$BF_{01}(X_1,\ldots,X_n)\xrightarrow{P}\infty$.
+Przy prawdziwej ustalonej $\mu\ne0$ zachodzi
+$BF_{01}(X_1,\ldots,X_n)\to0$ prawie na pewno.
+\end{wniosek}
+\begin{proof}
+Przy $\mu=0$ statystyka $Z_n=\sqrt n\bar X_n/\sigma$
+ma dla każdego $n$ standardowy rozkład normalny, więc
+$Z_n^2=O_P(1)$. Z formuły na iloraz Bayesa
+\[
+ \log BF_{01}=\tfrac12\log(1+r_n)
+ -\frac{r_n}{1+r_n}\frac{Z_n^2}{2},\qquad
+ r_n=n\tau^2/\sigma^2\to\infty.
+\]
+Pierwszy wyraz rośnie bez ograniczenia, a drugi
+jest $O_P(1)$, stąd zbieżność według prawdopodobieństwa
+do nieskończoności.
+Przy ustalonej $\mu\ne0$ mocne prawo wielkich liczb daje
+$\bar X_n\to\mu$ prawie na pewno. Po podzieleniu
+poprzedniego wzoru przez $n$ pierwszy składnik dąży do zera,
+drugi do $-\mu^2/(2\sigma^2)<0$ prawie na pewno.
+Logarytm ilorazu Bayesa dąży zatem do minus nieskończoności,
+co daje drugą tezę. Nie jest to scenariusz sztucznego utrzymania
+ustalonej wartości $z$ z poprzedniego twierdzenia.
+\end{proof}
+
 \begin{przyklad}[Istotność 5\% i coraz większa przewaga modelu zerowego]
 Przyjmijmy $\sigma=\tau=1$ i zaobserwowane $z=2$.
 Dwustronna klasyczna wartość p to
@@ -244,8 +337,11 @@ W twierdzeniu~\ref{thm:jeffreys-lindley} także przy
 ustalonym $n$ i zaobserwowanym $z$ zachodzi
 $BF_{01}\to\infty$ dla $\tau\to\infty$.
 Zwiększenie rozproszenia prioru alternatywy obniża jej
-zintegrowaną wiarygodność w konkretnym punkcie danych,
-choć nie zmienia wartości maksymalnej wiarygodności.
+zintegrowaną wiarygodność w konkretnym punkcie danych dla dostatecznie
+dużego rozproszenia, choć nie zmienia wartości maksymalnej
+wiarygodności. Istotnie, pochodna $\log BF_{01}$ względem
+$r$ jest równa $(1+r-z^2)/(2(1+r)^2)$, więc iloraz rośnie
+gdy $r>z^2-1$, ale przy mniejszych $r$ może maleć.
 To ważny argument przeciw bezrefleksyjnemu określaniu
 bardzo szerokiego prioru jako „neutralnego” w porównywaniu
 modeli. Granica $\tau\to\infty$ nie uprawnia do zastąpienia
@@ -289,21 +385,145 @@ każdego $\alpha\in(0,1)$ zachodzi
 Dla ustalonego $\theta$ wyrażenie
 $L_n(\theta)=\prod_{i=1}^n f_\theta(X_i)/f_0(X_i)$
 ma przy $\mathcal M_0$ wartość oczekiwaną jeden, ponieważ
-$\int_{\mathsf S} f_\theta\,\dd\nu=1$.
+$\int_{\mathsf S}f_\theta(x)\,\dd\nu(x)=1$. Iloraz definiujemy
+dowolnie jako zero na $\{f_0=0\}$, zbiorze miary zero
+zarówno dla $P_0$, jak i $\nu$; wszystkie gęstości możemy
+przyjąć skończone p.n. w odpowiednich całkach. Z niezależności
+iloczyn ma średnią $1$ dla każdego $n$.
 Z niezależności nowej obserwacji wynika
 $\E_0[L_{n+1}(\theta)\mid\mathcal F_n]=L_n(\theta)$.
-Tonelli i warunkowa wersja tego twierdzenia pozwalają
-zamienić całkę po $\pi$ z warunkową wartością oczekiwaną.
+Z Tonellego $B_n$ jest mierzalny i $\E_0 B_n=1$,
+więc jest skończony p.n. Dla dowolnego $A\in\mathcal F_n$
+\[
+\E_0[\ind A B_{n+1}]
+=\int_{\Theta_1}\E_0[\ind A L_{n+1}(\theta)]\,\dd\pi(\theta)
+=\int_{\Theta_1}\E_0[\ind A L_n(\theta)]\,\dd\pi(\theta)
+=\E_0[\ind A B_n].
+\]
 Otrzymujemy $\E_0[B_{n+1}\mid\mathcal F_n]=B_n$,
 co wraz z $\E_0B_n=1$ daje pierwszą tezę.
 Dla $a>0$ i $N\in\N$ zatrzymajmy proces w
 $\tau=\inf\{n\ge0:B_n\ge a\}\wedge N$.
-Twierdzenie o zatrzymywaniu dla ograniczonego czasu daje
-$1=\E_0 B_\tau\ge a\Prob_0(\max_{0\le k\le N}B_k\ge a)$.
-Po podstawieniu $a=1/\alpha$ i przejściu $N\to\infty$
-przez ciągłość prawdopodobieństwa dla rosnących zdarzeń
-otrzymujemy tezę.
+Z twierdzenia o warunkowaniu po zatrzymaniu
+(\atlasref{P1-13::thm:rp1-13-stopped-condexp}{tom I})
+zastosowanego do $B_N$ i $\tau\le N$, mamy
+$B_\tau=\E_0[B_N\mid\mathcal F_\tau]$ p.n.
+Stąd $1=\E_0 B_\tau\ge a\Prob_0(\max_{0\le k\le N}B_k\ge a)$.
+Z przejścia $N\to\infty$ przez ciągłość
+prawdopodobieństwa dla rosnących zdarzeń otrzymujemy
+$P_0(\exists n:B_n\ge a)\le1/a$. Aby objąć również
+przypadek supremum nieosiągniętego, wybieramy ciąg
+$a_j\uparrow1/\alpha$ z $a_j<1/\alpha$. Zdarzenie
+$\{\sup_n B_n\ge1/\alpha\}$ jest zawarte w każdym
+$\{\exists n:B_n\ge a_j\}$. Stąd jego prawdopodobieństwo
+nie przekracza $\inf_j1/a_j=\alpha$.
 \end{proof}
+
+
+\begin{twierdzenie}[Proces ilorazów Radona--Nikodýma przy ogólnych modelach]
+Niech $P,Q$ będą dwoma prawami na $(\Omega,\mathcal F)$
+i $(\mathcal F_n)_{n\ge0}$ filtracją z trywialnym początkiem.
+Jeśli $Q|_{\mathcal F_n}\ll P|_{\mathcal F_n}$ dla
+każdego $n$, to wersje
+$B_n=\dd(Q|_{\mathcal F_n})/\dd(P|_{\mathcal F_n})$
+tworzą nieujemny martyngał przy $P$, z $B_0=1$
+i $\E_P B_n=1$. Zachodzi
+$P(\sup_nB_n\ge a)\le1/a$ dla każdego $a>0$.
+\end{twierdzenie}
+\begin{proof}
+Z pochodnej Radona--Nikodýma wynika mierzalność,
+nieujemność i $\int_\Omega B_n\,\dd P=Q(\Omega)=1$.
+Dla $A\in\mathcal F_n\subseteq\mathcal F_{n+1}$
+obie całki $\int_A B_n\,\dd P$ i $\int_A B_{n+1}\,\dd P$
+są równe $Q(A)$. To dokładnie warunek martyngałowy.
+Nierówność maksymalną otrzymujemy tak samo jak w
+dowodzie twierdzenia~\ref{thm:bayes-factor-martingale},
+z ograniczonym czasem zatrzymania oraz progami $a_j<a$.
+Nie wymaga to iid danych; potrzebna jest zgodność praw
+na wszystkich kolejnych sigma-algebrach.
+\end{proof}
+
+\begin{stwierdzenie}[Przewidywalna strategia ilorazów predykcyjnych]
+Niech $(\mathsf S,\mathcal S,\nu)$ będzie przestrzenią z miarą
+$\sigma$-skończoną, a $\mathcal F_n=\sigma(X_1,\ldots,X_n)$.
+Niech pod prawem $P_0$ warunkowa gęstość nowej obserwacji
+$X_n$ przy danych $X_1,\ldots,X_{n-1}$ jest dodatnią
+p.n. względem $\nu$ funkcją $f_{0,n}(x\mid X_{1:n-1})$.
+W każdej chwili niech $g_n(x\mid X_{1:n-1})$ będzie
+dowolną wspólnie mierzalną, znormalizowaną gęstością
+przewidywalną, wybraną wyłącznie na podstawie przeszłości.
+Wówczas proces
+\[
+ L_n=\prod_{i=1}^n
+ \frac{g_i(X_i\mid X_{1:i-1})}{f_{0,i}(X_i\mid X_{1:i-1})},
+ \qquad L_0=1,
+\]
+jest nieujemnym martyngałem przy $P_0$ i
+$P_0(\sup_n L_n\ge1/\alpha)\le\alpha$.
+\end{stwierdzenie}
+\begin{proof}
+Dla prawie każdej przeszłości, całkując nową obserwację
+względem jej warunkowego prawa, dostajemy
+\[
+ \E_0\left[\left.
+ \frac{g_n(X_n\mid X_{1:n-1})}{f_{0,n}(X_n\mid X_{1:n-1})}
+ \right|\mathcal F_{n-1}\right]
+ =\int_{\mathsf S}g_n(x\mid X_{1:n-1})\,\dd\nu(x)=1.
+\]
+Mnożenie przez $L_{n-1}$ daje warunek martyngałowy;
+iteracja wartości oczekiwanych zapewnia całkowalność
+$L_n$ i średnią jeden. Nierówność maksymalna wynika
+z poprzedniego dowodu. Można przewidywalnie zmieniać
+gęstość pojedynczego przyszłego kroku. Nie oznacza to
+możliwości retrospektywnego przeliczenia całej starej
+wiarygodności po wyborze prioru z tych samych danych.
+\end{proof}
+
+\begin{stwierdzenie}[Kontrola względem złożonej hipotezy zerowej]
+Niech $\{P_\theta:\theta\in\Theta_0\}$ będzie rodziną
+praw zerowych na kolejnych obserwacjach, a $Q$ ustalonym
+prawem alternatywnym. Niech gęstości danych do chwili $n$
+względem wspólnej miary będą $p_{\theta,n}$ i $q_n$.
+Przyjmijmy, że $Q|_{\mathcal F_n}\ll P_\theta|_{\mathcal F_n}$
+dla każdego $\theta,n$ i że
+$S_n(x)=\sup_{\theta\in\Theta_0}p_{\theta,n}(x)$
+jest mierzalne. Definiujemy $E_0=1$ i dla $n\ge1$
+$E_n=q_n(X_{1:n})/S_n(X_{1:n})$ na zbiorze
+$0<S_n<\infty$, a poza nim $E_n=0$.
+Wtedy
+$\sup_{\theta\in\Theta_0}P_\theta(\sup_n E_n\ge1/\alpha)\le\alpha$.
+\end{stwierdzenie}
+\begin{proof}
+Dla ustalonego $\theta$ iloraz $L_n^\theta=q_n/p_{\theta,n}$
+jest wersją procesu pochodnych Radona--Nikodýma
+z poprzedniego twierdzenia (definiujemy dowolnie na
+zbiorach $P_\theta$-miary zero).
+Ponieważ $S_n\ge p_{\theta,n}$, punktowo na wspólnym
+zdarzeniu pełnej miary $P_\theta$ dla wszystkich
+przeliczalnie wielu chwil mamy $E_n\le L_n^\theta$,
+także dla konwencji $E_n=0$.
+Zatem zdarzenie przekroczenia $1/\alpha$ przez $E_n$
+jest zawarte w odpowiednim zdarzeniu dla martyngału
+$L_n^\theta$, którego prawdopodobieństwo nie przekracza
+$\alpha$. Bierzemy supremum po $\theta$.
+Nie twierdzimy, że $E_n$ samo jest martyngałem.
+W mianowniku występuje supremum wiarygodności zerowej,
+a nie jej całka po dowolnym priorze.
+\end{proof}
+
+\begin{przyklad}[Złożony null: brak jednostajnej gwarancji dla zwykłego BF]
+Niech pod $H_0$ parametr Bernoulliego należy do zbioru
+$\{1/10,9/10\}$, z priorem o równych wagach. Pod alternatywą
+przyjmijmy $p=1$. Dla jednej obserwacji $X=1$ null
+ma zintegrowaną masę $1/2$, zatem $BF_{10}=2$.
+Dla $X=0$ iloraz jest zero. Przy priorowym prawie zerowym
+test odrzucający dla $BF_{10}\ge2$ ma poziom $1/2$,
+ale dla ustalonego dopuszczalnego parametru $p=9/10$
+prawdopodobieństwo odrzucenia wynosi $9/10>1/2$.
+Iloraz jest martyngałem dla mieszanego prawa zerowego,
+nie musi nim być dla każdego parametru należącego do
+złożonej hipotezy.
+\end{przyklad}
 
 \begin{uwaga}[Dokładna granica zastosowania]
 Próg $BF_{10}\ge1/\alpha$ zapewnia w powyższym
@@ -312,9 +532,10 @@ fałszywego przekroczenia poziomu $\alpha$, nawet przy
 kolejnym sprawdzaniu danych. Nie jest to twierdzenie
 o dowolnej złożonej hipotezie zerowej, priorycznych
 prawdopodobieństwach modeli ani o poziomie klasycznego
-testu opartego na zwykłej wartości p. Także zmiana prioru
+testu opartego na zwykłej wartości p. Także retrospektywna zmiana prioru
 alternatywy w reakcji na bieżące dane narusza przyjętą
-konstrukcję martyngału. Do zastosowań konieczne są
+konstrukcję martyngału; odróżniamy ją od przewidywalnego
+wyboru gęstości kolejnej obserwacji. Do zastosowań konieczne są
 wstępnie ustalone modele i reguły raportowania.
 \end{uwaga}
 
@@ -322,11 +543,11 @@ wstępnie ustalone modele i reguły raportowania.
 \label{ex:adapt-bf-fails}
 Niech pod hipotezą zerową $X\sim\operatorname{Bernoulli}(1/2)$.
 Rozpatrzmy dwie dopuszczalne alternatywy punktowe:
-$P_0(X=0)=1$ oraz $P_1(X=1)=1$. Jeśli \emph{przed}
+$Q_0(X=0)=1$ oraz $Q_1(X=1)=1$. Jeśli \emph{przed}
 obserwacją ustalimy jedną z nich, iloraz wiarygodności
-$L(X)=P_j(\{X\})/(1/2)$ ma średnią jeden pod hipotezą
+$L(X)=Q_j(\{X\})/(1/2)$ ma średnią jeden pod hipotezą
 zerową. Jeśli jednak \emph{po} zobaczeniu $X$ wybierzemy
-alternatywę $P_X$, to otrzymamy $L(X)=2$ przy każdym wyniku,
+alternatywę $Q_X$, to otrzymamy $L(X)=2$ przy każdym wyniku,
 a zatem $\E_0 L(X)=2$, nie zaś jeden.
 Przy progu $1/\alpha=2$ (czyli $\alpha=1/2$) fałszywe
 przekroczenie występuje z prawdopodobieństwem jeden.
@@ -376,7 +597,7 @@ for size in [100, 1000, 10000]:
           "P(H0|data)=", round(bf01/(1+bf01), 5))
 \end{lstlisting}
 
-\begin{zadanie}[Kiedy alarm jest optymalny?]
+\begin{przyklad}[Kiedy alarm jest optymalny?]
 Dwa modele mają priorowe prawdopodobieństwa $w_0=0{,}8$
 i $w_1=0{,}2$. Otrzymano $BF_{10}=4$.
 Fałszywe odrzucenie modelu $\mathcal M_0$ kosztuje $6$,
@@ -389,7 +610,7 @@ Ryzyko działania $a_1$ wynosi $6\cdot1/2=3$,
 a działania $a_0$ wynosi $10\cdot1/2=5$.
 Optymalny jest wybór $a_1$. Równoważnie sprawdzamy
 $BF_{10}>(6/10)(0{,}8/0{,}2)=2{,}4$.
-\end{zadanie}
+\end{przyklad}
 
 % ================================================================
 % ROZDZIAL 21 -- MODELE HIERARCHICZNE

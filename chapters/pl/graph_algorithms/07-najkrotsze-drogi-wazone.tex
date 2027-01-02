@@ -1,0 +1,1019 @@
+\chapter{Najkrótsze drogi ważone}
+\label{ch:tg-shortest-paths}
+
+W rozdziale \ref{ch:tg-bfs-dfs} algorytm BFS wyznacza
+najkrótsze drogi ze względu na liczbę krawędzi.
+Teraz kosztem drogi będzie suma jej wag.
+Poznamy algorytmy Dijkstry, Bellmana--Forda,
+Floyda--Warshalla i Johnsona, BFS 0--1 oraz
+wyznaczanie dróg w DAG. W następnym rozdziale
+rozwiniemy metody wyszukiwania pojedynczych tras.
+
+\section{Grafy ważone, odległość i relaksacja}
+\label{sec:tg-weighted-data}
+
+Niech $D=(V,A)$ będzie skończonym grafem skierowanym
+bez pętli i łuków równoległych, $n=|V|$, $m=|A|$ i niech
+$w\colon A\to\mathbb R$ będzie funkcją wag.
+Wagę spaceru $P=(v_0,\ldots,v_k)$, gdzie $k\geq0$,
+definiujemy jako
+$w(P)=\sum_{i=0}^{k-1}w(v_i,v_{i+1})$; dla $k=0$
+jest to suma pusta, równa zero.
+Graf nieskierowany modelujemy dwoma przeciwnymi
+łukami tej samej wagi.
+
+\begin{definicja}[Odległość ważona]
+\label{def:tg-weighted-distance}
+Dla $s,t\in V$ niech $\delta(s,t)$ oznacza infimum
+wag skierowanych spacerów z $s$ do $t$.
+Gdy nie ma takiego spaceru, przyjmujemy $+\infty$.
+Jeśli istnieje cykl o ujemnej wadze osiągalny z $s$,
+z którego można dojść do $t$, infimum wynosi $-\infty$:
+spacer do cyklu, $k$ jego obiegów i dalszy spacer do $t$
+mają łączną wagę $a+kb$ dla pewnych $a\in\mathbb R$,
+$b<0$ i każdego całkowitego $k\geq0$.
+\end{definicja}
+
+\begin{lemat}[Realizacja odległości]
+\label{lem:tg-weighted-realization}
+Jeżeli $t$ jest osiągalny z $s$ i nie istnieje
+ujemny cykl leżący na spacerze z $s$ do $t$,
+to $\delta(s,t)$ jest kosztem pewnej
+ścieżki bez powtórzeń wierzchołków.
+\end{lemat}
+\begin{proof}
+Jeżeli spacer ma powtórzony wierzchołek, wybieramy
+najkrótszy niepusty fragment między dwoma wystąpieniami
+tego samego wierzchołka. Jego wnętrze nie zawiera
+powtórzeń, więc fragment jest cyklem skierowanym.
+Jest osiągalny z $s$ i można z niego dojść do $t$,
+a zatem ma wagę nieujemną. Usuwamy go bez
+zwiększania kosztu. Po skończonej liczbie
+usunięć otrzymamy ścieżkę prostą (dla $s=t$ może być pusta).
+Ponieważ graf ma skończenie wiele ścieżek prostych,
+istnieje najmniejsza ich waga. Jest ona nie większa od wagi
+dowolnego spaceru i sama jest wagą pewnego spaceru,
+więc równa się infimum $\delta(s,t)$.
+\end{proof}
+
+\begin{definicja}[Relaksacja łuku]
+\label{def:tg-weighted-relax}
+Mając wartości tymczasowe $d[v]$,
+dla łuku $u\to v$ wykonujemy
+$d[v]\gets\min\{d[v],d[u]+w(u,v)\}$;
+gdy następuje ścisła poprawa, ustawiamy
+rodzica $p[v]=u$.
+Początkowo $d[s]=0$, a dla $v\ne s$
+przyjmujemy $d[v]=+\infty$. Dla każdej rzeczywistej
+wagi $c$ stosujemy konwencję $+\infty+c=+\infty$;
+w tej fazie etykiety są rzeczywiste albo równe $+\infty$,
+a nie przyjmują jeszcze wartości $-\infty$.
+\end{definicja}
+
+\begin{lemat}[Niezmiennik relaksacji]
+\label{lem:tg-weighted-walk}
+Każda skończona wartość $d[v]$
+otrzymana z powyższej inicjalizacji
+przez relaksacje jest kosztem
+rzeczywistego spaceru z $s$ do $v$.
+\end{lemat}
+\begin{proof}
+Indukcja względem liczby relaksacji.
+Wartość $d[s]=0$ odpowiada spacerowi
+pustemu. Każda nowa skończona wartość
+powstaje przez przedłużenie istniejącego
+spaceru do $u$ o łuk $u\to v$.
+\end{proof}
+
+\section{Algorytm Dijkstry}
+\label{sec:tg-weighted-dijkstra}
+
+Zakładamy $w(a)\geq0$ dla każdego $a\in A$.
+Utrzymujemy kolejkę priorytetową z kluczem $d[v]$.
+Pobieramy wierzchołek o najmniejszym kluczu,
+ustalamy jego odległość na stałe i relaksujemy
+wszystkie wychodzące łuki. W implementacji
+z powielanymi wpisami w kopcu pomijamy
+wpisy nieaktualne i wierzchołki już ustalone.
+Wersję z powielanymi wpisami można zapisać następująco:
+\begin{enumerate}
+\item Ustawiamy $d[s]=0$, $d[v]=+\infty$ dla $v\ne s$,
+      $p[v]=\mathrm{NIL}$ dla $v\in V$ oraz $S=\varnothing$.
+      Kolejka zawiera początkowo tylko parę $(0,s)$.
+\item Dopóki kolejka nie jest pusta, pobieramy parę
+      $(k,u)$ o najmniejszym kluczu $k$. Pomijamy
+      ją, jeżeli $u\in S$ albo $k\ne d[u]$.
+      W przeciwnym razie dołączamy $u$ do $S$.
+\item Dla każdego łuku $u\to v$ z $v\notin S$,
+      jeżeli $d[u]+w(u,v)<d[v]$, ustawiamy
+      $d[v]=d[u]+w(u,v)$, $p[v]=u$ i wstawiamy
+      $(d[v],v)$ do kolejki. Powtarzamy krok 2.
+\end{enumerate}
+Jeśli interesuje nas jedynie odległość do $t\in V$,
+możemy zakończyć już po dołączeniu $t$ do $S$,
+nie zaś przy pierwszym odkryciu $t$.
+
+\begin{twierdzenie}[Poprawność algorytmu Dijkstry]
+\label{thm:tg-weighted-dijkstra}
+Dla skończonego grafu skierowanego
+o nieujemnych wagach i źródła $s\in V$ po ustaleniu
+wierzchołka $v$ zachodzi
+$d[v]=\delta(s,v)$. Po zakończeniu
+wszystkie odległości są prawidłowe,
+a wierzchołki nieosiągalne mają
+wartość $+\infty$.
+\end{twierdzenie}
+\begin{proof}
+Przez cały algorytm każdy nieustalony wierzchołek
+o skończonej etykiecie $d[v]$ ma aktualny wpis
+$(d[v],v)$ w kolejce. Wpis ten powstaje podczas
+inicjalizacji lub przy ostatniej poprawie etykiety;
+jeśli byłby już pobrany jako aktualny, wierzchołek
+zostałby ustalony. Pomijanie nieaktualnych wpisów
+nie narusza tej własności. Zatem po odrzuceniu
+takich wpisów wybieramy najmniejszą skończoną
+etykietę wśród nieustalonych wierzchołków.
+Indukcja względem liczby ustalonych wierzchołków.
+Początkowo jedynie $s$ ma skończoną etykietę,
+więc jest ustalany jako pierwszy. Nieujemność wag
+i spacer pusty dają $d[s]=0=\delta(s,s)$.
+Gdyby kolejny ustalany wierzchołek $v$
+miał $d[v]>\delta(s,v)$, wybierzmy
+najkrótszą ścieżkę z $s$ do $v$
+i jej pierwszy nieustalony wierzchołek $y$.
+Jego poprzednik $x$ jest już ustalony.
+Każdy prefiks wybranej najkrótszej ścieżki jest
+najkrótszym spacerem do swego końca: tańszy spacer
+można byłoby połączyć z pozostałym fragmentem ścieżki,
+uzyskując tańszy spacer do $v$.
+Po relaksacji łuku $x\to y$ otrzymujemy zatem
+$d[y]\leq\delta(s,x)+w(x,y)=\delta(s,y)$.
+Lemat \ref{lem:tg-weighted-walk} daje
+równość. Nieujemne wagi dalszej części
+ścieżki prowadzą do
+$d[y]\leq\delta(s,v)<d[v]$,
+sprzecznie z wyborem najmniejszego
+klucza. Nieosiągalny wierzchołek
+nie może być odkryty przez relaksację;
+gdy kolejka zostaje pusta, każdy
+odkryty wierzchołek został ustalony z niezmiennika
+kolejki. Gdyby osiągalny wierzchołek pozostał
+nieodkryty, pierwszy nieodkryty wierzchołek na
+ścieżce z $s$ miałby przetworzonego poprzednika,
+którego relaksacja by go odkryła.
+\end{proof}
+
+\begin{uwaga}[Odtwarzanie ścieżek i wagi zerowe]
+\label{rem:tg-dijkstra-parents}
+Jeżeli wszystkie wagi są równe jeden, odległości
+obliczone przez algorytm Dijkstry są odległościami BFS
+(twierdzenie \ref{thm:tg-bfs-correct} i uwaga
+\ref{rem:tg-bfs-directed}); BFS nie potrzebuje
+wtedy kolejki priorytetowej.
+Dla ogólnych nieujemnych wag rodzica zmieniamy
+wyłącznie przy ścisłej poprawie etykiety, zgodnie
+z definicją \ref{def:tg-weighted-relax}.
+W algorytmie Dijkstry etykieta ustalonego wierzchołka jest
+już optymalna, więc nie może ulec ścisłej poprawie.
+Każdy rodzic został ustalony wcześniej niż jego
+dziecko; relaksacje wykonujemy bowiem tylko z
+ustalonych wierzchołków. Podążając za rodzicami,
+ściśle zmniejszamy kolejność ustalania i dochodzimy
+do $s$, jedynego odkrytego wierzchołka bez rodzica.
+Dla końcowych etykiet na każdej krawędzi rodzica
+zachodzi $d[v]=d[p[v]]+w(p[v],v)$, ponieważ etykieta
+rodzica była już ostateczna w chwili relaksacji.
+Sumowanie tych równości daje ścieżkę o wadze $d[v]$.
+Sam spadek wartości $d$ nie byłby poprawnym
+argumentem przy krawędziach o wadze zero.
+\end{uwaga}
+
+\begin{stwierdzenie}[Koszt algorytmu Dijkstry]
+\label{prop:tg-weighted-dijkstra-cost}
+Dla list sąsiedztwa i kopca binarnego
+z powielanymi wpisami otrzymujemy
+$O(n+(n+m)\log(n+m+1))$ czasu
+i $O(n+m)$ pamięci pomocniczej.
+Jeśli kopiec obsługuje zmniejszanie klucza
+z jednym wpisem na wierzchołek,
+czas jest $O((n+m)\log(n+1))$,
+a pamięć pomocnicza $O(n)$.
+\end{stwierdzenie}
+\begin{proof}
+Każdy wierzchołek ustalamy co najwyżej raz,
+a każdy łuk relaksujemy co najwyżej raz.
+W pierwszym wariancie może powstać $O(n+m)$
+wpisów kopca, a w drugim najwyżej $n$.
+Złożoność operacji kopca jest
+logarytmiczna względem jego rozmiaru.
+\end{proof}
+
+\begin{przyklad}[Koszt a liczba krawędzi]
+\label{ex:tg-weighted-sample}
+Łuki $s\to a$, $s\to b$, $a\to b$,
+$a\to t$, $b\to t$ mają odpowiednio
+wagi $2,5,1,7,2$.
+Najtańsza droga $s\to a\to b\to t$
+ma koszt $5$. Krótsza pod względem
+liczby łuków droga $s\to b\to t$
+ma większy koszt $7$.
+\end{przyklad}
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[>=Stealth,scale=.9]
+\node[tgBlueVertex] (s) at (0,0) {$s$};
+\node[tgVertex] (a) at (2,1.4) {$a$};
+\node[tgVertex] (b) at (4,0) {$b$};
+\node[tgTealVertex] (t) at (6,0) {$t$};
+\draw[tgTree,->] (s)--node[above left,font=\small] {$2$} (a);
+\draw[tgTree,->] (a)--node[above right,font=\small] {$1$} (b);
+\draw[tgTree,->] (b)--node[above,font=\small] {$2$} (t);
+\draw[tgGhost,->] (s)--node[below,font=\small] {$5$} (b);
+\draw[tgGhost,->] (a) to[bend left=30] node[above,font=\small] {$7$} (t);
+\end{tikzpicture}
+\caption{Najtańsza droga ważona ma koszt $5$,
+chociaż istnieje droga o mniejszej liczbie łuków.}
+\label{fig:tg-weighted-sample}
+\end{figure}
+
+\subsection{Implementacja algorytmu Dijkstry}
+\label{sec:agrf-dijkstra-code}
+Przy numeracji wierzchołków $0,\ldots,n-1$
+listę sąsiedztwa reprezentujemy przez
+tablicę \texttt{adj}, gdzie wpis \texttt{(v,w)}
+na liście \texttt{adj[u]} oznacza łuk
+$u\to v$ o nieujemnej wadze $w$.
+Kolejka priorytetowa z kopcem binarnym
+z rozdziału \ref{ch:agrf-heap-and-tree-queries}
+może przechowywać pary (koszt, identyfikator).
+Poniższy kod korzysta z wariantu z powielanymi
+wpisami. Symbol \texttt{None} w tablicy
+odległości oznacza $+\infty$, a w tablicy
+rodziców brak rodzica. Zakładamy poprawną
+numerację końców łuków, $s\in\{0,\ldots,n-1\}$
+i nieujemne wagi, na których porównania
+i dodawanie są dokładne. Można na przykład
+używać liczb całkowitych; przy arytmetyce
+zmiennoprzecinkowej porównania wymagają
+odrębnej kontroli błędów zaokrągleń.
+
+\noindent\begin{minipage}{\linewidth}
+\begin{lstlisting}[style=python]
+from heapq import heappush, heappop
+
+def dijkstra(adj, s):
+    n = len(adj)
+    dist = [None] * n
+    parent = [None] * n
+    settled = [False] * n
+    dist[s] = 0
+    queue = [(0, s)]
+    while queue:
+        key, u = heappop(queue)
+        if settled[u] or key != dist[u]:
+            continue
+        settled[u] = True
+        for v, w in adj[u]:
+            if settled[v]:
+                continue
+            candidate = key + w
+            if dist[v] is None or candidate < dist[v]:
+                dist[v] = candidate
+                parent[v] = u
+                heappush(queue, (candidate, v))
+    return dist, parent
+\end{lstlisting}
+\end{minipage}
+
+Kod realizuje twierdzenie \ref{thm:tg-weighted-dijkstra}:
+nieaktualne wpisy pomijamy, a relaksacja następuje
+przy ścisłej poprawie. Odtworzenie ścieżki przez
+rodziców jest poprawne również przy wagach zerowych,
+dzięki kolejności ustalania wierzchołków.
+
+W kopcu indeksowanym (twierdzenie \ref{thm:agrf-heap-ops})
+przy pierwszym odkryciu wstawiamy element, przy dalszej
+poprawie zmniejszamy priorytet. Po usunięciu minimum
+oznaczamy pozycję jako nieobecną i wierzchołek jako
+ustalony. Liczba wpisów nie przekracza $n$.
+
+\section{Szczególne klasy wag i grafy acykliczne}
+\label{sec:gw-special-shortest-paths}
+
+\subsection{BFS 0--1}
+\label{sec:gw-zero-one-bfs}
+
+Jeżeli wszystkie wagi są równe $1$, wystarcza
+zwykła kolejka FIFO. Jeżeli dopuszczamy również
+wagi $0$, kolejka FIFO mogłaby przetworzyć
+wierzchołek o większym koszcie wcześniej
+niż pewien jego tańszy konkurent.
+Wagi $0$ i $1$ umożliwiają jednak użycie
+kolejki dwukierunkowej: można dopisywać
+pary na jej początek albo na koniec.
+
+\begin{twierdzenie}[Algorytm BFS 0--1]
+\label{thm:gw-zero-one-bfs}
+Niech $D=(V,A)$ będzie skończonym grafem
+skierowanym o wagach $w:A\to\{0,1\}$,
+a $s\in V$ ustalonym źródłem.
+Wszystkie odległości od $s$ można wyznaczyć
+w czasie $O(n+m)$ i pamięci pomocniczej
+$O(n+m)$ przy listach sąsiedztwa,
+zastępując kopiec algorytmu Dijkstry
+kolejką dwukierunkową.
+\end{twierdzenie}
+\begin{proof}
+Inicjalizujemy etykiety, rodziców i zbiór
+ustalonych wierzchołków jak w algorytmie
+Dijkstry, z parą $(0,s)$ w kolejce.
+Zawsze pobieramy pierwszy wpis $(k,u)$.
+Jeżeli $u$ jest już ustalony lub $k\ne d[u]$,
+pomijamy wpis. W przeciwnym razie ustalamy
+$u$ i dla każdego jego wychodzącego łuku
+$u\to v$ do jeszcze nieustalonego wierzchołka
+wykonujemy relaksację. Po ścisłej poprawie
+$d[v]$ dopisujemy $(d[v],v)$ na początek
+kolejki, jeśli $w(u,v)=0$, a na koniec,
+jeśli $w(u,v)=1$.
+
+Wykażemy, że w kolejce wszystkie zapisane
+klucze (w tym nieaktualne) są niemalejące,
+a jeśli kolejka nie jest pusta, największy
+klucz różni się od najmniejszego o co
+najwyżej jeden. Początkowo jest jedna
+para o kluczu zero. Przy pobraniu pierwszej
+pary o kluczu $k$ pozostają wyłącznie
+klucze $k$ lub $k+1$ w porządku
+niemalejącym. Przy wpisie nieaktualnym
+nic nie dopisujemy. Przy wpisie aktualnym
+każda nowa etykieta powstała w wyniku
+relaksacji wynosi $k$ dla wagi zero
+lub $k+1$ dla wagi jeden. Dopisanie
+odpowiednio na początek lub koniec
+zachowuje nierówność i porządek.
+Indukcyjnie niezmiennik jest prawdziwy.
+
+Jak w algorytmie Dijkstry, każdy
+nieustalony wierzchołek o skończonej
+etykiecie ma aktualny wpis. Kolejka
+dwukierunkowa po pominięciu starych
+wpisów zwraca więc wierzchołek
+o najmniejszej skończonej etykiecie
+wśród nieustalonych. Spełniamy dokładnie
+warunki dowodu twierdzenia
+\ref{thm:tg-weighted-dijkstra},
+a wagi są nieujemne. Zatem wszystkie
+ustalone etykiety są optymalne, a po
+zakończeniu otrzymujemy wszystkie
+odległości.
+
+Każdy wierzchołek ustalamy co najwyżej
+raz, więc każdy łuk przeglądamy
+co najwyżej raz. Każda udana relaksacja
+tworzy jeden wpis; ich liczba wraz
+z początkowym nie przekracza $m+1$.
+Każdy wpis pobieramy co najwyżej raz,
+a dopisywanie do obu końców i pobranie
+z początku kolejki dwukierunkowej
+mają koszt $O(1)$. Dodając inicjalizację
+$n$ etykiet, otrzymujemy $O(n+m)$.
+Tablice wymagają $O(n)$ pamięci,
+kolejka w najgorszym przypadku
+$O(m+1)$, stąd podany koszt pamięci.
+\end{proof}
+
+\begin{przyklad}[Krawędź o zerowym koszcie]
+Niech łuki $s\to a$, $s\to b$, $b\to a$,
+$a\to t$, $b\to t$ mają kolejno wagi
+$1,0,0,1,1$. Po przetworzeniu $s$
+etykiety $a,b$ wynoszą $1,0$; wpis
+$b$ trafia na początek kolejki mimo
+późniejszego odkrycia. Po przetworzeniu
+$b$ poprawiamy odległość $a$ do $0$,
+dopisując nowy wpis $a$ na początek;
+odkrywamy także $t$ z kosztem $1$.
+Nieaktualny wpis $a$ z kluczem $1$
+pomijamy. Ostatecznie
+$\delta(s,a)=\delta(s,b)=0$,
+$\delta(s,t)=1$.
+Zwykła liczba łuków nie rozróżniałaby
+drogich i bezkosztowych przejść.
+\end{przyklad}
+
+\subsection{Najkrótsze drogi w ważonym DAG}
+\label{sec:gw-dag-weighted}
+
+Jeżeli graf skierowany jest acykliczny,
+każdy spacer skierowany ma różne
+wierzchołki, gdyż powtórzenie tworzyłoby
+niepusty zamknięty spacer, a więc cykl
+skierowany. Zatem nie istnieją cykle
+ujemne nawet przy dowolnych rzeczywistych
+wagach. Wykorzystamy porządek topologiczny
+z rozdziałów \atlasref{GRF-03::ch:gw-directed-structures}{o grafach skierowanych}
+oraz \ref{ch:tg-bfs-dfs}.
+
+\begin{twierdzenie}[Najkrótsze drogi w acyklicznym grafie skierowanym]
+\label{thm:gw-dag-weighted}
+Niech $D=(V,A)$ będzie skończonym DAG o
+wagach $w:A\to\mathbb R$ i $s\in V$.
+Wybieramy porządek topologiczny
+$(v_1,\ldots,v_n)$ i inicjalizujemy
+$d[s]=0$, $d[v]=+\infty$ dla $v\ne s$.
+Następnie w podanej kolejności dla
+każdego $v_i$ relaksujemy wszystkie
+łuki wychodzące z $v_i$. Po jednym
+przebiegu otrzymujemy
+$d[v]=\delta(s,v)$ dla wszystkich $v\in V$,
+również przy ujemnych wagach.
+Czas wraz z obliczeniem porządku
+topologicznego wynosi $O(n+m)$,
+a dodatkowa pamięć $O(n)$.
+\end{twierdzenie}
+\begin{proof}
+Prowadzimy indukcję względem kolejności w porządku
+topologicznym. Wszystkie łuki do $v_i$
+pochodzą od wcześniejszych wierzchołków,
+a późniejsze relaksacje nie mogą
+dotyczyć etykiety $v_i$. Jeżeli
+$v_i$ nie jest osiągalny z $s$,
+pozostaje z etykietą $+\infty$
+na mocy lematu o niezmienniku
+relaksacji \ref{lem:tg-weighted-walk}.
+Jeśli $v_i=s$, nie istnieje niepusty
+spacer z $s$ do siebie, ponieważ graf
+jest acykliczny. Zatem etykieta źródła
+zachowuje prawidłową wartość zero.
+
+W pozostałym przypadku $v_i$ jest
+osiągalny, $v_i\ne s$. Z lematu
+\ref{lem:tg-weighted-realization}
+istnieje najkrótsza droga prosta z $s$
+do $v_i$. Jej ostatni łuk $u\to v_i$
+wychodzi z wcześniejszego wierzchołka.
+Przed przetworzeniem $u$ z założenia
+indukcyjnego $d[u]=\delta(s,u)$,
+a każda najkrótsza droga ma
+najkrótsze prefiksy (inaczej
+można byłoby przedłużyć tańszy
+spacer do $u$ i otrzymać tańszą
+drogę do $v_i$).
+Relaksacja zapewnia zatem
+$d[v_i]\leq\delta(s,u)+w(u,v_i)
+=\delta(s,v_i)$. Niezmiennik
+relaksacji daje nierówność przeciwną,
+a późniejsze relaksacje nie mogą
+zmienić tej etykiety. To kończy
+indukcję, niezależnie od położenia
+$s$ na liście.
+
+Porządek topologiczny otrzymujemy
+algorytmem z twierdzenia
+\ref{thm:gw-kahn} w czasie $O(n+m)$
+i przy $O(n)$ pamięci pomocniczej
+dla istniejących list sąsiedztwa.
+Inicjalizacja kosztuje $O(n)$,
+przetwarzamy każdy wierzchołek
+raz i każdy łuk raz. Tablice
+etykiet, rodziców i kolejność
+zajmują $O(n)$.
+\end{proof}
+
+\begin{przyklad}[Ujemna waga bez ujemnego cyklu]
+Niech graf ma wierzchołki $s,a,b,t,z$
+i łuki $s\to a$, $s\to b$, $a\to b$,
+$a\to t$, $b\to t$ o wagach
+odpowiednio $3,1,-4,4,2$. Wierzchołek
+$z$ jest izolowany.
+Porządek topologiczny może być
+$(z,s,a,b,t)$.
+Po przetworzeniu $s$ mamy
+$d[a]=3$, $d[b]=1$, następnie
+przy przetwarzaniu $a$ otrzymujemy
+$d[b]=-1$, $d[t]=7$, a przy
+przetwarzaniu $b$ dostajemy
+$d[t]=1$. Zatem
+$\delta(s,t)=1$, zrealizowana
+przez $s\to a\to b\to t$, zaś
+$\delta(s,z)=+\infty$. Nie musimy
+wykonywać wielu przebiegów, gdyż
+porządek topologiczny gwarantuje,
+że każda poprawa dociera przed
+przetworzeniem wierzchołka.
+\end{przyklad}
+
+\section{Algorytm Bellmana--Forda i cykle o ujemnej wadze}
+\label{sec:tg-weighted-bellman}
+
+Dopuszczamy wagi ujemne. Po inicjalizacji
+relaksujemy wszystkie łuki $n-1$ razy,
+a następnie wykonujemy dodatkową kontrolę.
+
+\begin{twierdzenie}[Algorytm Bellmana--Forda]
+\label{thm:tg-weighted-bellman}
+Niech $D=(V,A)$ będzie skończonym grafem skierowanym
+o rzeczywistych wagach, $s\in V$ i $n=|V|$, $m=|A|$.
+Jeżeli graf nie ma cyklu ujemnego
+osiągalnego z $s$, to po $n-1$
+pełnych przebiegach relaksacji
+otrzymujemy $d[v]=\delta(s,v)$.
+Jeśli dodatkowy przebieg pozwala
+zmniejszyć oszacowanie na
+osiągalnym łuku, to istnieje
+ujemny cykl osiągalny z $s$,
+i odwrotnie. Czas wynosi
+$O(nm+n)$, pamięć pomocnicza $O(n)$.
+\end{twierdzenie}
+\begin{proof}
+Po $k$ przebiegach dla każdej ścieżki
+o co najwyżej $k$ łukach jej koszt
+jest nie mniejszy od bieżącej etykiety
+na końcu ścieżki. Dla $k=0$ wynika to z inicjalizacji.
+Jeśli ścieżka ma dokładnie $k$ łuków i kończy się
+łukiem $u\to v$, to na początku $k$-tego przebiegu
+etykieta $d[u]$ nie przekracza wagi jej prefiksu
+na mocy założenia indukcyjnego. Etykiety nigdy
+nie rosną, więc podczas relaksacji ostatniego łuku
+$d[v]$ staje się nie większe od wagi całej ścieżki.
+Ścieżki krótsze niż $k$ są już uwzględnione
+na mocy założenia indukcyjnego.
+Przy braku ujemnych cykli wystarczy
+uwzględnić ścieżki proste z co
+najwyżej $n-1$ łukami.
+Z lematu \ref{lem:tg-weighted-walk}
+wynika wtedy równość.
+
+Jeżeli istnieje osiągalny cykl ujemny,
+po $n-1$ przebiegach jego wierzchołki
+mają skończone oszacowania.
+Gdyby żaden łuk tego cyklu nie
+umożliwiał poprawy, zsumowanie
+nierówności $d[v]\leq d[u]+w(u,v)$
+wzdłuż cyklu dałoby
+$0\leq w(C)<0$, sprzeczność.
+W przypadku braku cyklu ujemnego
+wszystkie wartości są już optymalne,
+więc relaksacja nie może ich poprawić.
+\end{proof}
+
+\begin{uwaga}[Odległości równe minus nieskończoności]
+Jeżeli istnieje osiągalny cykl ujemny,
+$-\infty$ otrzymują dokładnie
+te wierzchołki, do których można
+dojść z osiągalnego cyklu ujemnego.
+Nie oznacza to, że każda odległość
+od $s$ jest równa $-\infty$.
+\end{uwaga}
+
+\begin{twierdzenie}[Rozpoznawanie wszystkich odległości $-\infty$]
+\label{thm:tg-weighted-bellman-negative-reach}
+Niech $D=(V,A)$ będzie skończonym grafem
+skierowanym o rzeczywistych wagach,
+a $s\in V$. Wykonajmy $n-1$
+pełnych przebiegów relaksacji
+algorytmu Bellmana--Forda
+i oznaczmy otrzymane wartości przez $d$.
+Niech $Z$ będzie zbiorem wszystkich
+wierzchołków $v$, dla których istnieje
+łuk $u\to v$ taki, że
+$d[u]<+\infty$ oraz
+$d[u]+w(u,v)<d[v]$.
+Niech $R(Z)$ oznacza wszystkie
+wierzchołki osiągalne z pewnego
+wierzchołka $Z$ (łącznie z $Z$).
+Wówczas dla każdego $v\in V$
+zachodzi
+\[
+\delta(s,v)=-\infty
+\quad\Longleftrightarrow\quad
+v\in R(Z).
+\]
+Po oznaczeniu $R(Z)$ pozostałe
+osiągalne wierzchołki mają
+skończone, prawidłowe wartości
+$d[v]=\delta(s,v)$, a
+nieosiągalne mają $d[v]=+\infty$.
+Całość obliczamy w czasie
+$O(nm+n+m)$ i przy pamięci
+pomocniczej $O(n+m)$.
+\end{twierdzenie}
+
+\begin{proof}
+Zauważmy najpierw, że po $n-1$
+przebiegach wartość $d[v]$ nie
+przekracza kosztu żadnej
+ścieżki prostej z $s$ do $v$:
+każda taka ścieżka ma co najwyżej
+$n-1$ łuków, a indukcja użyta
+w dowodzie Twierdzenia
+\ref{thm:tg-weighted-bellman}
+nie wymaga braku cykli ujemnych.
+Jednocześnie każda skończona
+wartość $d[v]$ reprezentuje koszt
+rzeczywistego spaceru.
+
+Jeżeli $v\in Z$, to pewien
+spacer z $s$ do $u$, przedłużony
+łukiem $u\to v$, ma koszt
+ściśle mniejszy od $d[v]$,
+a zatem również mniejszy od
+kosztu każdej ścieżki prostej
+z $s$ do $v$. W tym spacerze
+musi występować cykl o ujemnym
+koszcie: gdyby wszystkie
+usuwane zamknięte fragmenty
+miały koszty nieujemne,
+ich usunięcie dałoby ścieżkę
+prostą o koszcie nie większym,
+sprzeczność. Cykl ten jest
+osiągalny z $s$, a z niego
+można dojść do $v$.
+To samo dotyczy każdego
+wierzchołka osiągalnego z $v$.
+Otrzymujemy
+$R(Z)\subseteq\{v:\delta(s,v)=-\infty\}$.
+
+W drugą stronę niech $C$ będzie
+cyklem ujemnym osiągalnym z $s$.
+Po $n-1$ przebiegach wszystkie
+jego wierzchołki mają skończone
+wartości. Przypuśćmy, że żaden
+łuk $u\to v$ należący do $C$
+nie spełnia
+$d[u]+w(u,v)<d[v]$.
+Dodanie nierówności
+$d[v]\leq d[u]+w(u,v)$
+po całym cyklu dałoby
+$0\leq w(C)<0$, sprzeczność.
+Zatem pewien wierzchołek
+cyklu należy do $Z$.
+Z tego wierzchołka można
+dojść do wszystkich innych
+wierzchołków cyklu, a następnie
+do każdego wierzchołka, którego
+odległość wynosi $-\infty$.
+To dowodzi inkluzji odwrotnej.
+
+Jeżeli $v$ nie należy do
+$R(Z)$ i jest osiągalny,
+nie istnieje ujemny cykl
+leżący na spacerze z $s$
+do $v$. Lemat
+\ref{lem:tg-weighted-realization}
+zapewnia więc najkrótszą
+ścieżkę prostą, której koszt
+jest już osiągnięty po
+$n-1$ przebiegach.
+Równość $d[v]=\delta(s,v)$
+wynika z niezmiennika
+relaksacji. Wierzchołki
+nieosiągalne pozostają z
+wartością $+\infty$.
+Zbiór $Z$ wyznaczamy jednym
+przeglądem łuków, a jego
+osiągalne domknięcie przez
+BFS lub DFS. Daje to
+zapowiedzianą złożoność.
+\end{proof}
+
+\begin{przyklad}[Ujemny cykl nie psuje każdej odległości]
+\label{ex:tg-weighted-negative-propagation}
+Niech łuki i ich wagi będą następujące:
+$s\to a$ (waga $1$), $a\to b$ (waga $-3$),
+$b\to a$ (waga $1$), $b\to c$ (waga $2$)
+oraz $s\to t$ (waga $5$).
+Cykl $a\to b\to a$ ma wagę $-2$.
+Wobec tego
+$\delta(s,a)=\delta(s,b)=\delta(s,c)=-\infty$,
+natomiast $\delta(s,t)=5$
+i $\delta(s,s)=0$.
+Algorytm oznaczający tylko wierzchołki
+\emph{samego} ujemnego cyklu przeoczyłby
+$c$; przeszukanie z $Z$ wyznacza
+również wszystkie dalsze wierzchołki.
+\end{przyklad}
+
+\begin{przyklad}[Dlaczego nie dopuszczamy ujemnych wag w algorytmie Dijkstry]
+\label{ex:gw-dijkstra-negative}
+Niech łuki $s\to a$, $s\to b$, $b\to a$ i $a\to t$
+mają odpowiednio wagi $2,5,-4,2$. Graf jest acykliczny,
+ale waga jednego łuku jest ujemna.
+Po ustaleniu $s$ algorytm Dijkstry ustala $a$ z
+etykietą $2$ i odkrywa $t$ z etykietą $4$.
+Następnie ustala $t$ przed $b$, a późniejsza
+relaksacja $b\to a$ nie zmieni etykiety już ustalonego $a$.
+Algorytm zwraca więc $4$, choć ścieżka
+$s\to b\to a\to t$ ma koszt $5-4+2=3=\delta(s,t)$.
+Algorytm Bellmana--Forda, który dopuszcza wielokrotne
+relaksacje, wyznacza prawidłowe odległości.
+\end{przyklad}
+
+\section{Algorytm Floyda--Warshalla: wszystkie pary}
+\label{sec:tg-weighted-floyd}
+
+Przy numeracji wierzchołków $1,\ldots,n$
+ustawiamy $d^{(0)}_{ii}=0$ i
+$d^{(0)}_{ij}=w(i,j)$ dla istniejących łuków,
+a w pozostałych miejscach $+\infty$.
+Dla $k=1,\ldots,n$ wykonujemy
+\[
+d^{(k)}_{ij}=
+\min\{d^{(k-1)}_{ij},
+d^{(k-1)}_{ik}+d^{(k-1)}_{kj}\}.
+\]
+
+\begin{twierdzenie}[Algorytm Floyda--Warshalla]
+\label{thm:tg-weighted-floyd}
+Jeżeli nie ma cykli ujemnych,
+to $d^{(n)}_{ij}=\delta(i,j)$.
+Graf ma cykl ujemny wtedy i tylko
+wtedy, gdy wynikowa macierz ma
+ujemny element przekątnej.
+Koszt wynosi $O(n^3)$ czasu
+i $O(n^2)$ pamięci.
+\end{twierdzenie}
+\begin{proof}
+Indukcja względem $k$: wartość $d^{(k)}_{ij}$
+jest minimalnym kosztem spaceru
+z $i$ do $j$ z wewnętrznymi
+wierzchołkami w $\{1,\ldots,k\}$,
+przy braku ujemnych cykli.
+Dla $k=0$ dopuszczalne są spacery długości
+zero lub jeden; daje to macierz początkową.
+Przy braku cykli ujemnych każdy dopuszczalny
+spacer można skrócić do drogi prostej bez
+zwiększenia kosztu (dla równych końców
+wystarcza spacer pusty), zachowując warunek
+na wewnętrzne wierzchołki. Optymalna droga
+albo nie ma $k$ wśród wewnętrznych
+wierzchołków, albo ma go dokładnie raz.
+W drugim przypadku rozcinamy ją w $k$ na dwa
+fragmenty, których wewnętrzne wierzchołki
+mają numery co najwyżej $k-1$. Z założenia
+indukcyjnego jej koszt nie jest mniejszy
+od odpowiedniego składnika minimum.
+Odwrotnie, każdy skończony składnik minimum
+jest kosztem dopuszczalnego spaceru:
+w drugim przypadku składamy spacery
+o odpowiednich końcach, dodając co najwyżej
+jeden nowy dozwolony wierzchołek wewnętrzny $k$.
+Jeżeli żaden składnik nie jest skończony,
+nie istnieje dopuszczalny spacer. Stąd
+rekurencja daje dokładnie żądane minimum.
+Niezależnie od obecności ujemnych cykli każda
+skończona etykieta jest wagą pewnego spaceru.
+Wynika to przez indukcję z inicjalizacji i z faktu,
+że drugi składnik minimum jest wagą złożenia dwóch
+spacerów. Ujemny element przekątnej odpowiada zatem
+ujemnemu spacerowi zamkniętemu. Rozkładając go
+przez kolejne usuwanie cykli prostych, otrzymujemy
+co najmniej jeden cykl ujemny, gdyż suma ich wag
+jest ujemna.
+
+Odwrotnie, dla dowolnego prostego skierowanego
+cyklu lub ścieżki prostej od $i$ do $j$, której
+wewnętrzne wierzchołki mają numery co najwyżej $k$,
+etykieta $d^{(k)}_{ij}$ nie przekracza jej wagi.
+Dowód indukcyjny nie wymaga nieujemności cykli:
+dla $k=0$ mamy pojedynczy łuk lub spacer pusty.
+Jeśli wierzchołek $k$ nie jest wewnętrzny, korzystamy
+z pierwszego składnika minimum. W przeciwnym razie
+występuje wewnątrz dokładnie raz; rozcinamy w nim
+ścieżkę lub cykl na dwie ścieżki proste i stosujemy
+założenie indukcyjne do obu. Dla ujemnego cyklu
+zaczynającego się w $i$ otrzymujemy w szczególności
+$d^{(n)}_{ii}\leq w(C)<0$.
+
+Do obliczenia jednej warstwy potrzebujemy wyłącznie
+warstwy poprzedniej: dwie macierze zajmują $O(n^2)$
+pamięci, a każda z $n$ warstw wymaga $O(n^2)$ operacji.
+\end{proof}
+
+\begin{stwierdzenie}[Odległości $-\infty$ dla wszystkich par]
+\label{prop:gw-floyd-negative-pairs}
+Niech $D=(V,A)$ będzie skończonym
+grafem skierowanym o rzeczywistych wagach
+i niech $d^{(n)}$ będzie macierzą
+otrzymaną poprzez warstwowe relaksacje
+algorytmu Floyda--Warshalla (nie musimy
+zakładać braku cykli ujemnych).
+Wówczas dla $i,j\in V$ zachodzi
+\[
+\delta(i,j)=-\infty
+\quad\Longleftrightarrow\quad
+\exists k\in V:\ %
+d^{(n)}_{ik}<+\infty,\ %
+d^{(n)}_{kk}<0,\ %
+d^{(n)}_{kj}<+\infty.
+\]
+Jeżeli warunek nie zachodzi, to
+$\delta(i,j)=d^{(n)}_{ij}$,
+z uwzględnieniem $+\infty$.
+Macierz wszystkich rozszerzonych
+odległości można w ten sposób wyznaczyć
+w czasie $O(n^3)$ i pamięci $O(n^2)$
+dla $n\geq1$.
+\end{stwierdzenie}
+\begin{proof}
+Na mocy dowodu twierdzenia
+\ref{thm:tg-weighted-floyd} każda
+skończona etykieta reprezentuje
+rzeczywisty spacer, także gdy istnieją
+ujemne cykle. Jeśli zachodzą trzy
+nierówności w tezie, istnieje spacer
+z $i$ do $k$, ujemny zamknięty spacer
+od $k$ do $k$ i spacer od $k$ do $j$.
+Powtarzając ujemny zamknięty spacer
+dowolną liczbę razy, uzyskujemy
+koszty dowolnie małe. Zatem
+$\delta(i,j)=-\infty$.
+
+Odwrotnie, jeśli $\delta(i,j)=-\infty$,
+to $j$ jest osiągalny z $i$, a lemat
+\ref{lem:tg-weighted-realization}
+wymusza istnienie ujemnego cyklu
+prostego osiągalnego z $i$, z którego
+można dojść do $j$. Niech $k$ będzie
+dowolnym wierzchołkiem tego cyklu.
+Istnieją ścieżki proste od $i$
+do $k$ i od $k$ do $j$.
+Dowód twierdzenia
+\ref{thm:tg-weighted-floyd}
+daje, niezależnie od znaków wag,
+skończone etykiety dla tych par,
+a dla ujemnego cyklu
+$d^{(n)}_{kk}\leq w(C)<0$.
+Zachodzą zatem podane nierówności.
+
+Jeżeli nie istnieje taki $k$, a $j$
+jest osiągalny z $i$, to nie ma
+cyklu ujemnego na spacerze z $i$
+do $j$. Istnieje najkrótsza droga
+prosta, której waga nie jest mniejsza
+od $d^{(n)}_{ij}$ na mocy
+dowodu twierdzenia Floyda--Warshalla.
+Skończona etykieta jest wagą spaceru,
+więc nie może być mniejsza niż
+$\delta(i,j)$; otrzymujemy równość.
+Jeśli $j$ nie jest osiągalny z $i$,
+nie może powstać żadna skończona
+etykieta tej pary.
+
+Po obliczeniu macierzy $d^{(n)}$
+przeglądamy wszystkie trójki $i,k,j$
+i oznaczamy pary spełniające
+podany warunek jako $-\infty$.
+Używamy niezmienionej macierzy
+warstwowych etykiet do sprawdzenia
+warunków (nie podstawiamy w niej
+po drodze znacznika $-\infty$).
+Koszt i pamięć pozostają odpowiednio
+$O(n^3)$ i $O(n^2)$.
+\end{proof}
+
+\begin{przyklad}[Macierz z odległościami rozszerzonymi]
+Jeżeli łuki $s\to a$, $a\to b$, $b\to a$,
+$b\to t$ mają wagi odpowiednio $1,-3,1,2$,
+a $z$ jest izolowanym wierzchołkiem,
+to $a,b$ leżą na cyklu o wadze $-2$.
+W końcowej macierzy warstwowej
+$d^{(n)}_{aa}<0$, a skończone są m.in.
+$d^{(n)}_{sa}$ i $d^{(n)}_{at}$.
+Zatem $\delta(s,t)=-\infty$.
+Nie wynika stąd, że $\delta(t,s)=-\infty$:
+z $t$ nie wychodzi żaden łuk i
+$\delta(t,s)=+\infty$.
+Ponadto $\delta(t,t)=\delta(z,z)=0$.
+\end{przyklad}
+
+\section{Potencjały i algorytm Johnsona dla wszystkich par}
+\label{sec:tg-weighted-johnson}
+
+\begin{twierdzenie}[Ważenie potencjałowe i algorytm Johnsona]
+\label{thm:tg-weighted-johnson}
+Niech $D=(V,A)$ będzie skończonym
+grafem skierowanym bez pętli,
+$|V|=n$, $|A|=m$, o rzeczywistych
+wagach $w:A\to\mathbb R$.
+Załóżmy, że $D$ nie zawiera
+skierowanego cyklu o ujemnej wadze.
+Dodajmy nowy wierzchołek $q$ i
+łuki $q\to v$ o wadze zero
+dla wszystkich $v\in V$,
+bez dodawania łuków do $q$.
+Oznaczmy przez
+$p(v):=\delta(q,v)$ odległości
+obliczone algorytmem Bellmana--Forda
+w rozszerzonym grafie.
+Wówczas:
+\begin{enumerate}[label=(\roman*)]
+\item każda liczba $p(v)$ jest skończona
+i dla każdego łuku $u\to v$ zachodzi
+$p(v)\le p(u)+w(u,v)$;
+\item nowe wagi
+$w_p(u,v):=w(u,v)+p(u)-p(v)$
+są nieujemne;
+\item dla dowolnych $s,t\in V$
+zachodzi równość
+\[
+\delta_w(s,t)
+=\delta_{w_p}(s,t)-p(s)+p(t),
+\]
+z zachowaniem wartości $+\infty$
+dla par niepołączonych drogą.
+\end{enumerate}
+Dlatego jednorazowy przebieg algorytmu Bellmana--Forda
+i po jednym uruchomieniu algorytmu Dijkstry
+dla każdego $s\in V$
+wyznaczają wszystkie odległości.
+Przy listach sąsiedztwa i kopcu
+z operacją zmniejszania klucza
+otrzymujemy czas
+$O(n(n+m)\log(n+1))$ dla $n\ge2$;
+pamięć pomocnicza to $O(n+m)$
+poza macierzą $n^2$ wyników.
+Jeżeli występuje cykl ujemny,
+wstępny przebieg algorytmu Bellmana--Forda wykrywa
+go i nie stosujemy algorytmu
+Johnsona w tej postaci.
+\end{twierdzenie}
+
+\begin{proof}
+Nowy wierzchołek $q$ jest
+źródłem łuku o koszcie zero
+do każdego $v$, a zatem
+wszystkie wierzchołki są
+osiągalne z $q$.
+Ponieważ do $q$ nie prowadzą
+łuki, nowy graf nie ma
+cyklu ujemnego. Z
+Twierdzenia~\ref{thm:tg-weighted-bellman}
+wynika, że wszystkie $p(v)$
+są skończone i poprawne.
+Przedłużenie najkrótszego
+spaceru z $q$ do $u$
+o łuk $u\to v$ pokazuje,
+że $p(v)\le p(u)+w(u,v)$,
+co dowodzi (i) i nieujemności
+wag w (ii).
+
+Dla dowolnego spaceru
+$P=(s=v_0,v_1,\ldots,v_k=t)$
+sumowanie wag potencjałowych daje
+\[
+\begin{aligned}
+w_p(P)
+&=\sum_{i=0}^{k-1}
+\bigl(w(v_i,v_{i+1})
++p(v_i)-p(v_{i+1})\bigr)\\
+&=w(P)+p(s)-p(t).
+\end{aligned}
+\]
+Dla ustalonych końców
+zmiana kosztu jest stała,
+a zatem wszystkie porównania
+spacerów, w tym ich minimów,
+pozostają takie same.
+Nie zmienia się także
+osiągalność pary wierzchołków.
+W ten sposób otrzymujemy (iii).
+
+W rozszerzonym grafie jest
+$n+1$ wierzchołków i $m+n$
+łuków, więc wstępny przebieg
+algorytmu Bellmana--Forda wykonuje
+$O(n(n+m))$ operacji.
+Kolejne $n$ przebiegów
+algorytmu Dijkstry dla nieujemnych wag
+$w_p$ zajmuje
+$O(n(n+m)\log(n+1))$ czasu.
+Potrzebujemy list sąsiedztwa,
+potencjałów i jednej
+kolejki priorytetowej algorytmu Dijkstry, czyli
+$O(n+m)$ pamięci roboczej;
+zapis wszystkich wyników
+zajmuje dodatkowo $O(n^2)$.
+\end{proof}
+
+\begin{przyklad}[Rzeczywista ujemna krawędź i nieujemne wagi po redukcji]
+\label{ex:tg-weighted-johnson}
+Rozważmy łuki $s\to a$ o wadze $-2$,
+$s\to b$ o wadze $5$,
+$a\to b$ o wadze $1$
+oraz $b\to a$ o wadze $4$.
+Jedyny skierowany cykl ma wagę $5>0$.
+Po dodaniu nowego źródła $q$
+z łukami zerowymi dostajemy
+$p(s)=0$, $p(a)=-2$, $p(b)=-1$.
+Wagi po redukcji dla
+czterech wymienionych łuków
+wynoszą kolejno $0,6,0,5$,
+więc są nieujemne.
+Algorytm Dijkstry oblicza
+$\delta_{w_p}(s,b)=0$, a
+powrót do poprzednich wag daje
+$\delta_w(s,b)=0-p(s)+p(b)=-1$,
+zgodnie z drogą $s\to a\to b$.
+\end{przyklad}

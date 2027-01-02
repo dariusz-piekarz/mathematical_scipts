@@ -1,0 +1,1217 @@
+% GMT-11 — WZÓR KOOBSZARU
+\chapter{Wzór koobszaru i całkowanie po włóknach}
+\label{ch:gmt11-coarea}
+\providecommand{\atlasref}[2]{#2}
+W tym rozdziale $\lambda_j$ oznacza miarę Lebesgue'a w $\mathbb R^j$,
+a $\mathcal H^j$ miarę Hausdorffa z kalibracją
+$\mathcal H^j|_{\mathbb R^j}=\lambda_j$ dla $j\ge1$
+(wniosek o kalibracji w rozdziale~\ref{ch:hausdorff-26}).
+Miara $\mathcal H^0$ jest miarą liczącą. We wszystkich
+całkach stosujemy konwencję $0\cdot(+\infty)=0$.
+Przy sumach po włóknach stosujemy konwencję z rozdziału~\ref{ch:area-coarea-28}.
+
+\section{Jakobian normalny i całkowanie po włóknach}
+
+\noindent\emph{Powiązanie tematyczne w Bibliotece matematycznej:} \atlasref{DG-01::wn:submersja-lokalnie}{DG-01: lokalna postać submersji}.
+
+\begin{definicja}[Jakobian normalny]
+\label{def:normal-jacobian-28}
+Niech $n\ge m\ge1$. Dla dowolnego odwzorowania
+liniowego $A:\mathbb R^n\to\mathbb R^m$ definiujemy
+\[
+ \operatorname{Jac}_m(A)=\sqrt{\det(AA^{\mathsf T})}.
+\]
+Dla otwartego $U\subseteq\mathbb R^n$ i odwzorowania
+$F:U\to\mathbb R^m$ różniczkowalnego
+w punkcie $x$ przyjmujemy
+$\operatorname{Jac}_mF(x)=\operatorname{Jac}_m(DF(x))$.
+Definicja obejmuje zatem odwzorowania $C^1$ i punkty
+różniczkowalności odwzorowań Lipschitzowskich.
+Dzięki twierdzeniu~\ref{thm:rademacher-28} odwzorowanie lokalnie
+Lipschitzowskie jest różniczkowalne prawie wszędzie; poza zbiorem
+różniczkowalności przyjmujemy jakobian normalny równy zero.
+Tak określony jakobian jest borelowski na mocy wniosku~\ref{cor:gmt08-borel-derivative}
+i ciągłości funkcji macierzy $A\mapsto\sqrt{\det(AA^{\mathsf T})}$.
+Ponieważ $w^{\mathsf T}AA^{\mathsf T}w=|A^{\mathsf T}w|^2$,
+macierz $AA^{\mathsf T}$ jest nieujemnie określona,
+a jej jądro jest równe $\ker A^{\mathsf T}$.
+Jej wyznacznik jest dodatni dokładnie wtedy, gdy
+$A$ ma rząd $m$. Stąd $\operatorname{Jac}_mF(x)=0$
+dla rzędu mniejszego niż $m$, a dla pełnego rzędu
+jest dodatni. Dla $m=1$ macierz $DF(x)$ jest
+wierszem pochodnych cząstkowych, więc
+$DF(x)DF(x)^{\mathsf T}=|\nabla F(x)|^2$.
+Dla $n=m$ wyznacznik $AA^{\mathsf T}$ wynosi
+$(\det A)^2$, zatem $\operatorname{Jac}_n(A)=|\det A|$.
+\end{definicja}
+
+\begin{lemat}[Identyczność liniowo-algebraiczna koobszaru]
+\label{lem:linear-coarea-28}
+Niech $n\ge m\ge1$, $A:\mathbb R^n\to\mathbb R^m$
+będzie surjektywnym odwzorowaniem liniowym, a
+$G:\mathbb R^m\times\mathbb R^{n-m}\to\mathbb R^n$
+odwracalnym odwzorowaniem liniowym, dla którego
+$AG(y,z)=y$. Wówczas
+\[
+ \sqrt{\det(AA^{\mathsf T})}\,|\det DG|
+ =\sqrt{\det((D_zG)^{\mathsf T}D_zG)}.
+\]
+\end{lemat}
+\begin{proof}
+Wybieramy ortonormalne rozkłady
+$\mathbb R^n=(\ker A)^\perp\oplus\ker A$
+i zapisujemy macierze względem tych baz.
+Ograniczenie $A_0=A|_{(\ker A)^\perp}$
+jest iniekcją, ponieważ jego jądro jest przecięciem
+$\ker A$ z $(\ker A)^\perp$, czyli $\{0\}$.
+Obie przestrzenie mają wymiar $m$, więc $A_0$
+jest izomorfizmem. W tych bazach $A=(A_0\ \ 0)$.
+Z warunku $AG(y,z)=y$ wynika, że pierwszy
+wiersz blokowy macierzy $G$ to $(A_0^{-1}\ \ 0)$.
+Macierz $G$ ma zatem postać
+$\begin{psmallmatrix} A_0^{-1}&0\\B&C\end{psmallmatrix}$,
+gdzie $C$ jest odwracalną macierzą kwadratową
+rozmiaru $n-m$. Stąd
+$|\det DG|=|\det A_0|^{-1}|\det C|$.
+Ponieważ $AA^{\mathsf T}=A_0A_0^{\mathsf T}$,
+lewy pierwiastek jest równy $|\det A_0|$.
+Kolumny $D_zG$ leżą w $\ker A$, a ich macierz
+w wybranej ortonormalnej bazie jest $C$,
+więc prawy pierwiastek wynosi $|\det C|$.
+Dla $n=m$ przyjmujemy wyznacznik pustej
+macierzy równy $1$ i dowód pozostaje poprawny.
+\end{proof}
+
+\begin{twierdzenie}[Wzór koobszaru dla submersji]
+\label{thm:coarea-submersion-28}
+Niech $n\ge m\ge1$, $U\subseteq\mathbb R^n$
+będzie otwarty, a $F:U\to\mathbb R^m$
+submersją klasy $C^1$, tj.
+$\operatorname{rank}DF(x)=m$ dla każdego $x\in U$.
+Dla każdej borelowskiej funkcji $g:U\to[0,+\infty]$
+funkcja całki wewnętrznej w poniższym wzorze jest
+borelowska i zachodzi
+\begin{equation}\label{eq:coarea-smooth-28}
+ \int_U g(x)\operatorname{Jac}_mF(x)\,\mathrm d\lambda_n(x)
+ =\int_{\mathbb R^m}\left(
+ \int_{F^{-1}(\{y\})}g(x)\,\mathrm d\mathcal H^{n-m}(x)
+ \right)\mathrm d\lambda_m(y).
+\end{equation}
+Wewnętrzna całka dotyczy miary Hausdorffa
+na włóknie, które, o ile nie jest puste, jest
+$(n-m)$-wymiarową podrozmaitością klasy $C^1$ (a dla
+$n=m$ jest zliczaniem punktów). Jeżeli jedna ze stron
+jest skończona dla $|g|$, równość zachodzi także
+dla rzeczywistych i zespolonych funkcji całkowalnych.
+\end{twierdzenie}
+\begin{proof}
+Gdy $n=m$, różniczka $DF(x)$ jest odwracalna
+w każdym punkcie $U$. Twierdzenie o odwzorowaniu
+odwrotnym daje pokrycie $U$ otwartymi zbiorami,
+na których $F$ jest dyfeomorfizmem klasy $C^1$
+na otwarty obraz. Wybieramy przeliczalne podpokrycie
+$(U_j)$ i rozłączny borelowski podział
+$B_j=U_j\setminus\bigcup_{i<j}U_i$.
+Ponieważ $\operatorname{Jac}_nF=|\det DF|$,
+zamiana zmiennych na $U_j$ daje
+\[
+ \int_{B_j}g(x)|\det DF(x)|\,\mathrm d\lambda_n(x)
+ =\int_{F(B_j)}g((F|_{U_j})^{-1}(y))
+ \,\mathrm d\lambda_n(y).
+\]
+Zbiory $F(B_j)$ są borelowskie, ponieważ
+$F|_{U_j}$ jest homeomorfizmem na otwarty obraz.
+Funkcje po prawej, przedłużone przez zero poza
+$F(B_j)$, są borelowskie. Ich suma jest dla każdego
+$y$ sumą $g$ po $F^{-1}(\{y\})$, gdyż z każdego
+$B_j$ pochodzi co najwyżej jeden punkt włókna.
+Ponieważ $\mathcal H^0$ jest miarą liczącą,
+zbieżność monotoniczna sum częściowych daje wzór
+oraz borelowskość całki po włóknie.
+W dalszym dowodzie przyjmujemy $n>m$.
+
+\emph{Krok 1: lokalne współrzędne włóknowe.}
+Ustalmy $x_0\in U$. Ponieważ $DF(x_0)$ ma rząd $m$,
+po permutacji współrzędnych źródła możemy zapisać
+$x=(a,z)\in\mathbb R^m\times\mathbb R^{n-m}$
+tak, aby minor $D_aF(x_0)$ był odwracalny.
+Odwzorowanie $x\mapsto(F(x),z)$ jest klasy $C^1$,
+a jego różniczka w $x_0$ ma postać
+$\begin{psmallmatrix}D_aF&D_zF\\0&I_{n-m}\end{psmallmatrix}$.
+Jej wyznacznik jest niezerowy. Twierdzenie o odwzorowaniu
+odwrotnym daje otwarte otoczenie $V$ punktu $x_0$
+i dyfeomorfizm odwrotny $G:W\to V$ klasy $C^1$,
+gdzie $W\subseteq\mathbb R^m\times\mathbb R^{n-m}$
+jest otwarty. Z definicji tej odwrotności
+$F(G(y,z))=y$ dla $(y,z)\in W$.
+Najpierw rozważamy funkcję $g$ znikającą poza $V$.
+
+\emph{Krok 2: zamiana zmiennych i Fubini.}
+Przez klasyczną zamianę zmiennych dostajemy
+\[
+ \int_V g(x)\operatorname{Jac}_mF(x)\,\mathrm d\lambda_n(x)
+ =\int_W g(G(y,z))\operatorname{Jac}_mF(G(y,z))
+ |\det DG(y,z)|\,\mathrm d\lambda_n(y,z).
+\]
+Ponieważ $DF(G)D_{(y,z)}G=(I_m\ \ 0)$,
+Lemat~\ref{lem:linear-coarea-28} zastosowany
+punktowo do różniczek daje
+$\operatorname{Jac}_mF(G)|\det DG|=
+J_{n-m}(z\mapsto G(y,z))$.
+Przedłużamy nieujemną borelowską funkcję
+$(y,z)\mapsto g(G(y,z))J_{n-m}(z\mapsto G(y,z))$
+przez zero poza $W$. Ponieważ obie euklidesowe miary
+borelowskie są $\sigma$-skończone, twierdzenie Tonellego
+zapewnia borelowskość całki po $z$ i daje
+\[
+ \int_{\mathbb R^m}\left(\int_{W_y}
+ g(G(y,z))J_{n-m}(z\mapsto G(y,z))
+ \,\mathrm d\lambda_{n-m}(z)\right)\mathrm d\lambda_m(y),
+\]
+gdzie $W_y=\{z:(y,z)\in W\}$.
+Dla ustalonego $y$ zbiór $W_y$ jest otwarty, a
+$z\mapsto G(y,z)$ jest osadzeniem klasy $C^1$
+o obrazie $V\cap F^{-1}(\{y\})$. Jest iniekcją
+jako ograniczenie dyfeomorfizmu $G$, a jego
+różniczka ma rząd $n-m$ jako ograniczenie
+odwracalnego $DG$ do ostatnich $n-m$ współrzędnych.
+Twierdzenie~\ref{thm:immersion-area-28} zastosowane
+na $W_y$ do funkcji $z\mapsto g(G(y,z))$ daje
+\[
+ \int_{W_y}g(G(y,z))J_{n-m}(z\mapsto G(y,z))
+ \,\mathrm d\lambda_{n-m}(z)
+ =\int_{V\cap F^{-1}(\{y\})}g(x)\,\mathrm d\mathcal H^{n-m}(x).
+\]
+Każda krotność na obrazie wynosi $1$; jeśli $W_y$
+jest pusty, obie strony są zerowe. Ponieważ $g$
+znika poza $V$, otrzymujemy lokalnie prawą stronę
+\eqref{eq:coarea-smooth-28}.
+
+\emph{Krok 3: sklejenie.}
+Wybieramy przeliczalne pokrycie $U$ otoczeniami
+$V_j$ jak w kroku 1 i rozłączny podział borelowski
+$B_1=V_1$, $B_j=V_j\setminus\bigcup_{i<j}V_i$.
+Zastępujemy $g$ przez $g\chi_{B_j}$ i stosujemy
+lokalną równość. Dla każdego $y$ zbiory
+$B_j\cap F^{-1}(\{y\})$ tworzą rozłączny
+borelowski podział włókna, więc całka po włóknie
+jest sumą lokalnych całek. Każda z nich jest
+borelowską funkcją $y$ na mocy kroku 2;
+ich suma również jest borelowska. Zbieżność
+monotoniczna po obu stronach daje wzór globalny.
+
+Jeżeli całka dla $|g|$ jest skończona, wzór dla
+$|g|$ pokazuje, że całka po włóknie z $|g|$
+jest skończona dla prawie wszystkich $y$. Na zbiorze wyjątkowym
+przyjmujemy całkę wewnętrzną jako zero.
+Dla rzeczywistej funkcji $g$ stosujemy wzór
+do $g^+$ i $g^-$ i odejmujemy skończone całki.
+Dla zespolonej $g$ stosujemy ten argument
+do części rzeczywistej i urojonej; ich moduły
+są ograniczone przez $|g|$.
+\end{proof}
+
+\begin{wniosek}[Różniczkowanie poziomic]
+\label{cor:coarea-level-28}
+Dla $U\subseteq\mathbb R^n$ otwartego i
+funkcji $F\in C^1(U;\mathbb R)$
+bez punktów krytycznych oraz dowolnej
+nieujemnej funkcji borelowskiej $g$ zachodzi
+\[
+ \int_U g(x)|\nabla F(x)|\,\mathrm d\lambda_n(x)
+ =\int_{\mathbb R}\left(\int_{F^{-1}(\{t\})}
+ g(x)\,\mathrm d\mathcal H^{n-1}(x)\right)
+ \,\mathrm d\lambda_1(t).
+\]
+\end{wniosek}
+
+\section{Zastosowanie: rozkład miary obrazowej}
+\begin{twierdzenie}[Gęstość obrazu przez submersję]
+\label{thm:pushforward-coarea-28}
+Niech $n\ge m\ge1$, $U\subseteq\mathbb R^n$
+będzie otwarty, $F:U\to\mathbb R^m$ submersją
+klasy $C^1$, a $w:U\to[0,+\infty]$ funkcją
+borelowską.
+Niech $\nu=w\lambda_n$ i $\eta=F_*\nu$.
+Wówczas $\eta\ll\lambda_m$, a jej gęstość jest
+równa
+\[
+ q(y)=\int_{F^{-1}(\{y\})}
+ \frac{w(x)}{\operatorname{Jac}_mF(x)}
+ \,\mathrm d\mathcal H^{n-m}(x)
+\]
+dla $\lambda_m$-prawie wszystkich $y$,
+z możliwością przyjmowania wartości $+\infty$.
+\end{twierdzenie}
+\begin{proof}
+Dla borelowskiego $A\subseteq\mathbb R^m$
+stosujemy wzór koobszaru do funkcji
+\[
+ g(x)=\frac{\chi_{F^{-1}(A)}(x)w(x)}
+ {\operatorname{Jac}_mF(x)}.
+\]
+Mianownik jest dodatni na całym $U$, więc
+jest to funkcja borelowska nieujemna.
+Wynik ma postać
+$\eta(A)=\int_A q(y)\,\mathrm d\lambda_m(y)$.
+To dowodzi bezwzględnej ciągłości i istnienia
+nieujemnej borelowskiej gęstości $q$, również gdy
+$\eta$ nie jest $\sigma$-skończona. Jeżeli $\eta$
+jest $\sigma$-skończona, $q$ jest jej pochodną
+Radona--Nikodyma względem $\lambda_m$ w sensie
+\atlasref{ME-18::thm:RN-sigfin-18}{twierdzenia Radona--Nikodyma dla miar $\sigma$-skończonych}.
+\end{proof}
+
+\begin{przyklad}[Poziomice promienia w pierścieniu]
+Niech $U=\{x\in\mathbb R^2:a<|x|<b\}$,
+gdzie $0<a<b$, i $F(x)=|x|^2$.
+Wtedy $|\nabla F(x)|=2|x|$. Coarea daje
+\[
+ \int_U 2|x|\,\mathrm d\lambda_2(x)
+ =\int_{a^2}^{b^2}\mathcal H^1(F^{-1}(\{t\}))
+ \,\mathrm d\lambda_1(t)
+ =\int_{a^2}^{b^2}2\pi\sqrt t\,\mathrm d\lambda_1(t)
+ =\frac{4\pi}{3}(b^3-a^3).
+\]
+Wzór przekształca całkę z jakobianu po pierścieniu w całkę
+z długości jego poziomic po parametrze $t=|x|^2$.
+\end{przyklad}
+
+\section{Włókna zbiorów zerowych i krytycznych}
+\begin{lemat}[Zbiory zerowe i ich włókna]
+\label{lem:null-fibres-lipschitz-28}
+Niech $n\ge m\ge1$, $F:\mathbb R^n\to\mathbb R^m$
+będzie lokalnie Lipschitzowska, a
+$Z\subseteq\mathbb R^n$ zbiorem o zerowej zewnętrznej
+mierze Lebesgue'a. Wówczas
+\[
+ \mathcal H^{n-m}(Z\cap F^{-1}(\{y\}))=0
+ \quad\text{dla }\lambda_m\text{-prawie wszystkich }y.
+\]
+\end{lemat}
+\begin{proof}
+Przez przeliczalne pokrycie dziedziny otwartymi
+kostkami o domknięciach zawartych w większych otoczeniach,
+na których $F$ jest Lipschitzowska, wystarczy rozpatrzyć
+część $Z$ zawartą w jednej takiej kostce: dla każdej
+części otrzymamy zbiór wyjątkowy o zewnętrznej mierze
+zero, a ich przeliczalna suma nadal będzie zerowa.
+Poza nią podaddytywność $\mathcal H^{n-m}$ da tezę
+dla całego $Z$. Wybieramy dodatnią
+stałą Lipschitza $L>0$ na większym otoczeniu (również
+gdy $F$ jest na nim stałe).
+Piszemy $d=n-m$. Ustalmy $\delta,\varepsilon>0$.
+Z warunku $\lambda_n^*(Z)=0$ i kalibracji
+$\mathcal H^n=\lambda_n$ (na zbiorach mierzalnych,
+w szczególności zerowych) wynika $\mathcal H^n(Z)=0$.
+Stąd dla dowolnej dodatniej skali $\tau$ istnieje
+przeliczalne pokrycie $Z$ niepustymi zbiorami
+$D_i$ o średnicach co najwyżej $\tau$ i sumie
+$n$-tych potęg średnic dowolnie małej. Odrzucamy
+zbiory nieprzecinające $Z$ i wybieramy $x_i\in D_i\cap Z$.
+Jeśli $a_i=\operatorname{diam}D_i>0$, domknięta
+kostka o środku $x_i$ i boku $2a_i$ pokrywa $D_i$,
+a jej średnica wynosi $2\sqrt n\,a_i$.
+Jeśli $a_i=0$, zbiór jest singletonem; pokrywamy
+go kostką o dodatnim boku, wybranym tak małym,
+aby jej średnica była mniejsza niż $2\sqrt n\,\tau$
+i jej koszt nie przekraczał $\varepsilon 2^{-i-1}$.
+Wybierając pierwotną sumę $n$-tych potęg średnic
+mniejszą niż $\varepsilon/(2(2\sqrt n)^n)$,
+otrzymujemy kostki $Q_i$ z
+$\sum_i(\operatorname{diam}Q_i)^n<\varepsilon$.
+Możemy wybrać $\tau$ tak małe, aby średnice były
+mniejsze niż $\delta$ oraz niż odległość domknięcia
+rozpatrywanej kostki od dopełnienia większego otoczenia,
+na którym działa $L$ (jeżeli dopełnienie jest puste,
+wystarczy pierwszy warunek). Wszystkie $Q_i$ leżą więc
+w tym otoczeniu.
+Niech $z_i$ będzie środkiem $Q_i$ i niech
+$V_i=B(F(z_i),L\operatorname{diam}Q_i)$.
+Jeśli $x\in Z\cap Q_i$ i $F(x)=y$, to
+$|y-F(z_i)|\le L|x-z_i|\le L\operatorname{diam}Q_i/2
+<L\operatorname{diam}Q_i$, a więc $y\in V_i$.
+Dla ustalonego $y$ kostki o indeksach spełniających
+$y\in V_i$ pokrywają całe włókno $Z\cap F^{-1}(\{y\})$.
+Ich średnice są mniejsze niż $\delta$, dlatego
+z definicji kosztu pokrycia otrzymujemy punktowo
+\[
+ \mathcal H^d_\delta(Z\cap F^{-1}(\{y\}))
+ \le C_{n,m}\sum_i(\operatorname{diam}Q_i)^d\chi_{V_i}(y).
+\]
+Dla $d=0$ koszt niepustego zbioru w pokryciu
+wynosi $1$, zgodnie z prawą stroną dla $C_{n,m}\ge1$.
+Dla $d>0$ wystarcza $C_{n,m}\ge c_d$.
+Prawa strona jest borelowska. Z twierdzenia
+o zbieżności monotonicznej, ze wzoru
+$\lambda_m(V_i)=\lambda_m(B(0,1))L^m
+(\operatorname{diam}Q_i)^m$ i z $d+m=n$ otrzymujemy
+\[
+ \int_{\mathbb R^m}C_{n,m}\sum_i
+ (\operatorname{diam}Q_i)^d\chi_{V_i}(y)
+ \,\mathrm d\lambda_m(y)
+ \le C_{n,m}L^m\varepsilon.
+\]
+Zatem dla dowolnego $t>0$ zbiór, na którym
+$\mathcal H^d_\delta$ rozpatrywanego włókna
+przekracza $t$, ma zewnętrzną miarę nie większą
+niż $C_{n,m}L^m\varepsilon/t$. Ponieważ
+$\varepsilon$ jest dowolne, miara ta jest zerowa.
+Stosujemy to do $\delta=1/j$ i $t=1/l$ dla
+$j,l\ge1$. Przeliczalna suma otrzymanych zbiorów
+wyjątkowych ma zewnętrzną miarę zero. Poza nią
+dla każdego $j$ zawartość $\mathcal H^d_{1/j}$
+rozpatrywanego włókna nie przekracza $1/l$ dla
+każdego $l$, więc jest zerowa. Przechodząc
+$j\to\infty$, otrzymujemy $\mathcal H^d=0$
+na prawie wszystkich włóknach.
+\end{proof}
+
+\begin{lemat}[Włókna zwartego zbioru krytycznego]
+\label{lem:critical-coarea-null-28}
+Niech $n\ge m\ge1$, $V\subseteq\mathbb R^n$
+będzie otwarty, $G\in C^1(V;\mathbb R^m)$,
+a $K\subseteq V$ zwarty. Jeżeli
+$\operatorname{rank}DG(x)<m$ dla wszystkich $x\in K$,
+to
+\[
+ \mathcal H^{n-m}(K\cap G^{-1}(\{y\}))=0
+ \quad\text{dla }\lambda_m\text{-prawie wszystkich }y.
+\]
+\end{lemat}
+\begin{proof}
+Piszemy $d=n-m$. Dla ustalonej skali $\delta$ nie
+zakładamy mierzalności funkcji
+$y\mapsto\mathcal H^d_\delta(K\cap G^{-1}(\{y\}))$.
+W definicji z Rozdziału~\ref{ch:hausdorff-26} dopuszcza
+się dowolne zbiory o średnicy \emph{co najwyżej}
+$\delta$; zastąpienie ich otwartymi zbiorami o średnicy
+ściśle mniejszej niż $\delta$ może zmienić infimum.
+Wystarczy oszacowanie zewnętrznej miary zbiorów
+parametrów, jak w Lemacie~\ref{lem:null-fibres-lipschitz-28}.
+
+Jeśli $K=\varnothing$, wszystkie włókna są puste.
+Niech $K\ne\varnothing$ i $0<\eta\le1$.
+Pokryjmy $K$ domkniętymi kostkami siatki
+o boku $r$, dla których wybieramy $x_Q\in K\cap Q$.
+Wybieramy zwarte otoczenie $K$ zawarte w $V$,
+zawierające wszystkie punkty odległe od $K$
+o co najwyżej pewną dodatnią liczbę.
+Dla dostatecznie małego $r$ odcinki $[x_Q,x]$
+dla $x\in K\cap Q$ leżą w tym otoczeniu,
+a jednostajna ciągłość $DG$ zapewnia na nich
+$\|DG(z)-DG(x_Q)\|\le\eta$.
+Całkując różniczkę wzdłuż odcinka, dostajemy
+\[
+ |G(x)-G(x_Q)-DG(x_Q)(x-x_Q)|\le C_n\eta r
+ \quad(x\in K\cap Q).
+\]
+Ponieważ rząd $DG(x_Q)$ jest mniejsza niż $m$,
+zbiór $G(K\cap Q)$ zawiera się w
+$C_n\eta r$-otoczeniu afinicznej podprzestrzeni
+wymiaru $j=\operatorname{rank}DG(x_Q)\le m-1$,
+w obrębie kuli o promieniu $C_n(M+1)r$, gdzie
+$M$ ogranicza normę $DG$ na wybranym zwartym otoczeniu.
+Po przesunięciu o $G(x_Q)$ i ortogonalnej zmianie
+współrzędnych obraz jest zawarty w produkcie
+$j$-wymiarowej kuli o promieniu $C_n(M+1)r$
+i $(m-j)$-wymiarowej kuli o promieniu $C_n\eta r$.
+Przy $j=0$ pierwszy czynnik jest jednopunktową
+przestrzenią o zerowym wymiarze i mierze liczącej $1$.
+Objętość produktu nie przekracza
+$C_{n,m,M}r^j(\eta r)^{m-j}$, a
+$\eta^{m-j}\le\eta$ dla $0<\eta\le1$.
+Ponieważ $K\cap Q$ jest zwarty i $G$ ciągłe,
+jego obraz jest zwarty, a zatem borelowski. Otrzymujemy
+\[
+ \lambda_m(G(K\cap Q))\le C_{n,m,M}\eta r^m.
+\]
+Dla każdego $y$ zbiór $K\cap G^{-1}(\{y\})$
+można pokryć fragmentami leżącymi w tych
+kostkach $Q$, dla których $y\in G(K\cap Q)$.
+Każdy fragment ma średnicę nie większą niż
+$\sqrt n\,r$, więc dla $\delta_r=2\sqrt n\,r$
+\[
+ \mathcal H^d_{\delta_r}(K\cap G^{-1}(\{y\}))
+ \le C_{n,m}\sum_Q r^d\chi_{G(K\cap Q)}(y).
+\]
+W sumie występuje najwyżej $C_K r^{-n}$ kostek
+dla $0<r\le1$, ponieważ $K$ leży w ustalonej
+ograniczonej kostce. Oznaczmy prawą stronę
+nierówności przez $b_r(y)$. Jest to nieujemna
+funkcja borelowska. Z oszacowania objętości
+obrazów i z równości $d+m=n$ wynika
+\[
+ \int_{\mathbb R^m}b_r(y)\,\mathrm d\lambda_m(y)
+ \le C_{n,m,M,K}r^{-n}r^d\eta r^m
+ =C_{n,m,M,K}\eta.
+\]
+Ustalmy teraz skalę $\delta>0$ i próg $t>0$.
+Dla każdego $0<\eta\le1$ możemy dobrać $r$
+tak małe, że powyższe oszacowania obowiązują
+oraz $\delta_r\le\delta$.
+Z monotoniczności zawartości względem skali mamy
+$\mathcal H^d_\delta(K\cap G^{-1}(\{y\}))
+\le\mathcal H^d_{\delta_r}(K\cap G^{-1}(\{y\}))
+\le b_r(y)$.
+W konsekwencji
+\[
+ \lambda_m^*\{y:\mathcal H^d_\delta
+ (K\cap G^{-1}(\{y\}))>t\}
+ \le\lambda_m(\{b_r>t\})
+ \le C_{n,m,M,K}\eta/t.
+\]
+Stała po prawej nie zależy od $\eta,r,\delta,t$.
+Przechodząc $\eta\downarrow0$, otrzymujemy
+zewnętrzną miarę zero dla ustalonych $\delta,t$.
+Bierzemy przeliczalną sumę tych zbiorów dla
+$\delta=1/j$ oraz $t=1/l$, $j,l\ge1$.
+Poza nią wszystkie zawartości
+$\mathcal H^d_{1/j}(K\cap G^{-1}(\{y\}))$ są zerowe.
+Ich granica dla $j\to\infty$ jest z definicji
+miarą $\mathcal H^d$ włókna i również wynosi zero.
+To daje tezę bez całkowania funkcji o nieustalonej
+mierzalności.
+\end{proof}
+
+
+
+\section{Wzór koobszaru dla odwzorowań Lipschitzowskich}
+\begin{twierdzenie}[Wzór koobszaru dla odwzorowań Lipschitzowskich]
+\label{thm:gmt11-coarea-lipschitz}
+Jeżeli $n\ge m\ge1$ i
+$F:\mathbb R^n\to\mathbb R^m$ jest lokalnie
+Lipschitzowski, to dla każdej funkcji
+$g:\mathbb R^n\to[0,+\infty]$ mierzalnej
+w sensie Lebesgue'a jej ograniczenie do włókna
+jest $\mathcal H^{n-m}$-mierzalne dla
+$\lambda_m$-prawie wszystkich $y$ i zachodzi
+\[
+ \int_{\mathbb R^n}g(x)\operatorname{Jac}_mF(x)
+ \,\mathrm d\lambda_n(x)
+ =\int_{\mathbb R^m}\left(
+ \int_{F^{-1}(\{y\})}g(x)
+ \,\mathrm d\mathcal H^{n-m}(x)\right)
+ \,\mathrm d\lambda_m(y).
+\]
+Wewnętrzna całka określa funkcję mierzalną względem
+miary Lebesgue'a po przypisaniu dowolnej wartości
+nieujemnej na ewentualnym zbiorze wyjątkowym miary zero.
+W przypadku $n=m$ wewnętrzna całka po włóknie
+jest sumą względem miary liczącej.
+\end{twierdzenie}
+\begin{proof}
+\emph{Krok 1: części pełnego rzędu.}
+Przyjmijmy na razie, że $g$ jest borelowska.
+Dla odwzorowania $F:\mathbb R^n\to\mathbb R^m$
+stosujemy Lemat~\ref{lem:lusin-whitney-28},
+otrzymując zwarte zbiory $K_j\subseteq\mathbb R^n$
+i odwzorowania $F_j\in C^1(\mathbb R^n;\mathbb R^m)$
+takie, że $F_j=F$ i $DF_j=DF$ na $K_j$, a
+$\lambda_n(\mathbb R^n\setminus\bigcup_jK_j)=0$.
+Kładziemy $A_j=K_j\setminus\bigcup_{i<j}K_i$,
+więc są to parami rozłączne zbiory borelowskie.
+Niech
+$V_j=\{x:\operatorname{rank}DF_j(x)=m\}$.
+Jest to zbiór otwarty, a $F_j|_{V_j}$ jest
+submersją. Twierdzenie~\ref{thm:coarea-submersion-28}
+stosujemy do $F_j|_{V_j}$ i nieujemnej borelowskiej
+funkcji $(g\chi_{A_j})|_{V_j}$. Po lewej stronie
+na $A_j\cap V_j$ jakobiany $F_j$ i $F$ są równe,
+gdyż $DF_j=DF$ na $K_j$. Po prawej stronie
+funkcja znika poza $A_j$, a na tym zbiorze
+$F_j=F$, więc
+$A_j\cap V_j\cap F_j^{-1}(\{y\})
+=A_j\cap V_j\cap F^{-1}(\{y\})$.
+Wzór dla submersji daje zatem
+\begin{align*}
+ &\int_{A_j\cap V_j}g(x)\operatorname{Jac}_mF(x)
+ \,\mathrm d\lambda_n(x)\\
+ &\quad=\int_{\mathbb R^m}\left(
+ \int_{A_j\cap V_j\cap F^{-1}(\{y\})}
+ g(x)\,\mathrm d\mathcal H^{n-m}(x)\right)
+ \,\mathrm d\lambda_m(y).
+\end{align*}
+
+\emph{Krok 2: części krytyczne i zbiór wyjątkowy.}
+Zbiór
+$C_j=K_j\cap\{x:\operatorname{rank}DF_j(x)<m\}$
+jest zwarty, ponieważ warunek rzędu mniejszego niż $m$
+jest domknięty (wszystkie minory rzędu $m$ znikają).
+Na $C_j\subseteq K_j$ mamy $DF_j=DF$, więc
+$\operatorname{Jac}_mF=0$. Lemat~\ref{lem:critical-coarea-null-28}
+stosujemy do odwzorowania $F_j$ i zbioru $C_j$:
+wszystkie punkty $C_j$ są krytyczne dla $F_j$.
+Ponieważ $F_j=F$ na $C_j$, otrzymujemy
+$\mathcal H^{n-m}(C_j\cap F^{-1}(\{y\}))=0$
+dla prawie wszystkich $y$. Na pozostałym zbiorze
+$Z=\mathbb R^n\setminus\bigcup_jK_j$ jakobian
+również nie wnosi nic do całki, bo
+$\lambda_n(Z)=0$. Z kolei
+Lemat~\ref{lem:null-fibres-lipschitz-28} dowodzi,
+że $Z$ jest $\mathcal H^{n-m}$-zerowy na
+prawie wszystkich włóknach. Bierzemy przeliczalną sumę zbiorów wyjątkowych
+dla wszystkich $C_j$ i dla $Z$. Poza nią brakujące
+części włókna mają zerową $\mathcal H^{n-m}$-miarę.
+Dla borelowskiego $g$ ograniczenia do włókien są
+mierzalne, ponieważ $F$ jest ciągłe, włókna domknięte,
+a miara Hausdorffa mierzy zbiory borelowskie.
+Dla każdego $y$ spoza zbioru wyjątkowego
+całka po włóknie jest sumą całek po rozłącznych
+$A_j\cap V_j\cap F^{-1}(\{y\})$.
+Każda funkcja tej lokalnej całki jest mierzalna
+względem $\lambda_m$ na mocy dowodu wzoru
+dla submersji (Tonelli i rozłączny podział).
+Suma jest mierzalna, a rzeczywista całka po włóknie
+różni się od niej co najwyżej na zbiorze zerowym;
+stosujemy zupełność miary Lebesgue'a.
+Po obu stronach sumujemy równości z kroku 1
+przez twierdzenie o zbieżności monotonicznej.
+Pominięte części dają całki zerowe, co dowodzi wzoru.
+
+W przypadku funkcji $g$ jedynie mierzalnej
+w sensie Lebesgue'a zastępujemy ją wersją
+borelowską poza zbiorem zerowym. Niech $D$ będzie zbiorem zerowym, poza którym
+$g$ i jego borelowski reprezentant $g_0$ są równe.
+Lemat~\ref{lem:null-fibres-lipschitz-28} daje
+$\mathcal H^{n-m}(D\cap F^{-1}(\{y\}))=0$
+dla prawie wszystkich $y$. Zupełność miary Hausdorffa
+zapewnia dla tych $y$ mierzalność ograniczenia $g$
+do włókna i równość jego całki z całką $g_0$.
+Na pozostałych włóknach całce możemy przypisać
+dowolną nieujemną wartość; zupełność miary Lebesgue'a
+zapewnia mierzalność tak otrzymanej funkcji i równość
+jej całki z całką odpowiadającą $g_0$.
+Nie trzeba w żadnym kroku zakładać, że odwzorowanie
+$F$ jest globalnie różnowartościowe lub że ma
+stały rząd.
+\end{proof}
+\begin{wniosek}[Wzór koobszaru na dziedzinie otwartej i dla funkcji całkowalnych]
+\label{cor:gmt11-local-coarea}
+Niech $n\ge m\ge1$, $U\subseteq\mathbb R^n$ będzie otwarty,
+a $F:U\to\mathbb R^m$ lokalnie Lipschitzowskie. Dla każdej nieujemnej
+funkcji $g:U\to[0,+\infty]$ mierzalnej w sensie Lebesgue'a
+ograniczenie $g$ do włókna jest mierzalne względem zupełnej
+miary $\mathcal H^{n-m}$ dla $\lambda_m$-prawie wszystkich $y$.
+Po nadaniu funkcji całek po włóknach wartości zero na ewentualnym
+zbiorze wyjątkowym otrzymujemy funkcję mierzalną w sensie Lebesgue'a oraz
+\[
+ \int_U g(x)\operatorname{Jac}_mF(x)\,\mathrm d\lambda_n(x)
+ =\int_{\mathbb R^m}\left(\int_{F^{-1}(\{y\})}g(x)
+ \,\mathrm d\mathcal H^{n-m}(x)\right)\mathrm d\lambda_m(y).
+\]
+Jeżeli $g:U\to\mathbb C$ jest mierzalna i
+\[
+ \int_U |g(x)|\operatorname{Jac}_mF(x)\,\mathrm d\lambda_n(x)<+\infty,
+\]
+to również zachodzi ta identyczność: całka z $|g|$ po włóknie jest skończona
+prawie wszędzie, a funkcja całek zespolonych po włóknach, po przypisaniu zera
+na zbiorze wyjątkowym, jest całkowalna względem $\lambda_m$.
+\end{wniosek}
+\begin{proof}
+Pokrywamy $U$ przeliczalnie wieloma otwartymi kulami $V_i\subseteq U$,
+na których $F$ jest Lipschitzowskie, i tworzymy rozłączny borelowski
+podział $B_i=V_i\setminus\bigcup_{j<i}V_j$. Ograniczenia $F|_{V_i}$
+przedłużamy na $\mathbb R^n$ na mocy twierdzenia~\ref{thm:gmt08-kirszbraun}.
+Przedłużenie $F_i$ i $F$ mają równe różniczki w punktach
+różniczkowalności w $V_i$. Na całym $\mathbb R^n$ definiujemy
+wagę $g_i$ równą $g$ na $B_i$ i zero poza $B_i$; jest ona mierzalna
+w sensie Lebesgue'a. Stosujemy twierdzenie~\ref{thm:gmt11-coarea-lipschitz}
+do $F_i$ i $g_i$. Każdy zbiór $B_i\cap F^{-1}(\{y\})$ jest borelowski,
+ponieważ $B_i$ jest borelowski i $F$ jest ciągłe w $U$.
+Dla prawie każdego $y$ ograniczenie $g_i$ do włókna $F_i$ jest mierzalne
+względem miary Hausdorffa; zatem na $B_i\cap F^{-1}(\{y\})$
+również ograniczenie $g$ jest mierzalne. Po odrzuceniu przeliczalnej
+sumy zbiorów wyjątkowych ograniczenia na wszystkich rozłącznych
+częściach są mierzalne, więc ograniczenie $g$ do całego włókna też jest
+mierzalne. Całkę po włóknie otrzymujemy przez sumowanie całek po
+rozłącznych częściach. Zbieżność monotoniczna po obu stronach daje
+żądany wzór, a zupełność miary Lebesgue'a uzasadnia przypisanie zera
+na zbiorze wyjątkowym.
+
+Dla funkcji zespolonej najpierw stosujemy część nieujemną do $|g|$.
+Skończoność lewej strony pociąga skończoność całki po włóknach z $|g|$
+dla prawie wszystkich $y$. Każdą z części dodatnich i ujemnych części
+rzeczywistej oraz urojonej $g$ możemy zastosować jako wagę nieujemną.
+Ich całki są skończone, bo są ograniczone przez całki z $|g|$.
+Odejmując odpowiednie całki i dodając składnik urojony, otrzymujemy
+wzór zespolony; moduł funkcji całek wewnętrznych jest ograniczony
+przez całkowalną funkcję całek po włóknach z $|g|$.
+\end{proof}
+
+\begin{wniosek}[Oszacowanie przekrojów i całkowanie po płaszczyznach]
+\label{cor:gmt11-slicing-bound}
+Niech $n\ge m\ge1$, $U\subseteq\mathbb R^n$ będzie otwarty,
+$F:U\to\mathbb R^m$ odwzorowaniem Lipschitzowskim ze stałą $L>0$,
+a $E\subseteq U$ zbiorem mierzalnym w sensie Lebesgue'a. Wówczas
+\[
+ \int_{\mathbb R^m}\mathcal H^{n-m}(E\cap F^{-1}(\{y\}))
+ \,\mathrm d\lambda_m(y)\le L^m\lambda_n(E),
+\]
+gdzie funkcji podcałkowej można przypisać zero na zbiorze wyjątkowym
+miary zero. Jeżeli $F=\pi_P|_U$ jest ograniczeniem ortogonalnego rzutu
+na $m$-wymiarową podprzestrzeń liniową $P\subseteq\mathbb R^n$,
+utożsamioną izometrycznie z $\mathbb R^m$, to zachodzi równość
+\[
+ \lambda_n(E)=\int_P \mathcal H^{n-m}(E\cap(y+P^\perp))\,
+                  \mathrm d\mathcal H^m(y).
+\]
+\end{wniosek}
+\begin{proof}
+W punktach różniczkowalności $\|DF(x)\|_{\mathrm{op}}\le L$.
+Istotnie, wynika to z oszacowania różnic ilorazami Lipschitza
+wzdłuż wektorów jednostkowych. Zatem wszystkie wartości własne
+$DF(x)DF(x)^{\mathsf T}$ są pomiędzy zerem a $L^2$, co daje
+$\operatorname{Jac}_mF(x)\le L^m$ również tam, gdzie przyjęliśmy
+wartość zero. Podstawiamy $g=\chi_E$ we wniosku~\ref{cor:gmt11-local-coarea};
+ograniczenie funkcji charakterystycznej do włókna jest prawie wszędzie
+mierzalne, a jego całka jest miarą przekroju. Otrzymujemy oszacowanie.
+Dla rzutu ortogonalnego w bazach dostosowanych do $P$ i $P^\perp$
+macierz różniczki ma postać $(I_m\ \ 0)$, więc jakobian normalny
+jest równy $1$. Ponadto włókno rzutu w całej przestrzeni ma postać
+$y+P^\perp$, a miara Lebesgue'a w izometrycznych współrzędnych $P$
+pokrywa się z $\mathcal H^m|_P$ z wniosku~\ref{it:cor:hausdorff-affine-integration}.
+To daje równość dla rzutu; jest to miarowo-geometryczna postać
+twierdzenia Tonellego dla ortogonalnego rozkładu przestrzeni.
+\end{proof}
+
+\begin{twierdzenie}[Miara obrazowa części regularnej odwzorowania Lipschitzowskiego]
+\label{thm:gmt11-pushforward-regular}
+Niech $n\ge m\ge1$, $U\subseteq\mathbb R^n$ będzie otwarty,
+$F:U\to\mathbb R^m$ lokalnie Lipschitzowskie i niech
+$w:U\to[0,+\infty]$ będzie borelowska. Kładziemy
+\[
+ R=\{x\in U:\operatorname{Jac}_mF(x)>0\},\qquad C=U\setminus R,
+ \qquad \nu=w\lambda_n|_U.
+\]
+Wówczas $R$ i $C$ są borelowskie, a miara obrazowa
+$F_*(\nu|_R)$ ma względem $\lambda_m$ gęstość równą prawie wszędzie
+\[
+ q(y)=\int_{R\cap F^{-1}(\{y\})}
+       \frac{w(x)}{\operatorname{Jac}_mF(x)}\,
+       \mathrm d\mathcal H^{n-m}(x).
+\]
+Mamy zatem $F_*\nu=q\lambda_m+F_*(\nu|_C)$, bez założenia
+$\sigma$-skończoności obu składników. Gdy $n=m$, drugi składnik
+jest osobliwy względem $\lambda_m$; jeżeli ponadto $\nu(U)<+\infty$,
+jest to rozkład Lebesgue'a miary obrazowej.
+\end{twierdzenie}
+\begin{proof}
+Jakobian normalny przedłużony przez zero jest funkcją borelowską,
+więc $R$ i $C$ są borelowskie. Na $R$ mianownik jest dodatni,
+a funkcja $w/\operatorname{Jac}_mF$ jest borelowska. Nadajemy jej
+wartość zero na $C$. Dla każdego borelowskiego $B\subseteq\mathbb R^m$
+stosujemy wniosek~\ref{cor:gmt11-local-coarea} do tej funkcji
+pomnożonej przez $\chi_{F^{-1}(B)}$. Otrzymujemy
+\[
+ \int_{R\cap F^{-1}(B)}w(x)\,\mathrm d\lambda_n(x)
+ =\int_B q(y)\,\mathrm d\lambda_m(y).
+\]
+Tak zdefiniowana funkcja $q$ jest mierzalna w sensie Lebesgue'a po
+przypisaniu zera na zbiorze wyjątkowym. Możemy przyjąć jej nieujemny
+borelowski reprezentant, gdyż zmiana na zbiorze zerowym nie wpływa
+na całki. Równość miar obrazowych wynika z rozkładu $U=R\sqcup C$.
+Jeżeli $n=m$, to $\operatorname{Jac}_mF=J_nF$. Wzór na pole powierzchni
+zlokalizowany do $U$, z wagą $1$ na $C$, daje
+\[
+ 0=\int_C J_nF(x)\,\mathrm d\lambda_n(x)
+  =\int_{\mathbb R^n}N(F,C,y)\,\mathrm d\lambda_n(y).
+\]
+Ponieważ $N(F,C,y)\ge1$ dla każdego $y\in F(C)$, zbiór $F(C)$
+leży w borelowskim zbiorze $B_0$ miary Lebesgue'a zero.
+Stąd $F_*(\nu|_C)(\mathbb R^n\setminus B_0)=0$, co dowodzi osobliwości.
+Dla skończonej $\nu$ jednoznaczność rozkładu Lebesgue'a
+wynika z \atlasref{ME-18::cor:RN-lebesgue-sum-18}{twierdzenia o rozkładzie miary na część z gęstością i osobliwą}.
+\end{proof}
+
+\begin{uwaga}
+Jeżeli $n>m$, z samego wzoru koobszaru otrzymujemy
+$\mathcal H^{n-m}(C\cap F^{-1}(\{y\}))=0$ dla prawie wszystkich $y$.
+Nie jest to stwierdzenie, że te włókna są puste, wobec czego
+nie wolno z tego wnioskować o zerowej $\lambda_m$-mierze całego $F(C)$
+ani o osobliwości drugiego składnika rozkładu obrazu bez dodatkowych
+założeń.
+\end{uwaga}
+
+\begin{przyklad}[Gęstość miary obrazowej dla rzutowania nieliniowego]
+Niech $h>0$, $U=(-1,2)\times(0,h)$, $F(t,z)=t^2$ i $w\equiv1$.
+Jakobian normalny $\operatorname{Jac}_1F(t,z)=2|t|$.
+Zbiór krytyczny $\{0\}\times(0,h)$ ma miarę $\lambda_2$ zero,
+więc nie przyczynia się do miary obrazowej. Dla $0<y<1$
+włókno składa się z dwóch odcinków długości $h$, na każdym
+$\operatorname{Jac}_1F=2\sqrt y$. Dla $1<y<4$ zostaje tylko
+jeden odcinek, a poza $[0,4)$ włókno jest puste.
+Z twierdzenia~\ref{thm:gmt11-pushforward-regular} dostajemy prawie wszędzie
+\[
+ q(y)=\begin{cases}
+ h/\sqrt y,&0<y<1,\\
+ h/(2\sqrt y),&1<y<4,\\
+ 0,&\text{w pozostałych punktach}.
+ \end{cases}
+\]
+Całkowita masa miary obrazowej wynosi
+\[
+ \int_{\mathbb R}q(y)\,\mathrm d\lambda_1(y)
+ =h\int_0^1 y^{-1/2}\,\mathrm dy+\frac h2\int_1^4 y^{-1/2}\,\mathrm dy
+ =3h=\lambda_2(U).
+\]
+Gęstość jest nieograniczona w pobliżu zera, ale całkowalna.
+\end{przyklad}
+
+\begin{przyklad}[Część osobliwa obrazu przez odwzorowanie z odcinkiem stałości]
+Niech $U=(-1,1)$, $F(t)=\max(t,0)$ i $w\equiv1$.
+Poza punktem $0$ jakobian jest równy $1$ dla $t>0$ i $0$ dla $t<0$.
+Miara obrazowa jest sumą $\lambda_1|_{(0,1)}+\delta_0$, gdzie
+$\delta_0$ jest miarą Diraca o masie $1$ w zerze, pochodzącą
+z odcinka $(-1,0)$. Istotnie, pierwszy składnik wynika z
+identyczności $F$ na $(0,1)$, drugi z faktu, że całe $(-1,0)$
+o mierze $1$ zostaje odwzorowane na $0$; punkt $0$ ma miarę zero.
+Oba składniki rozróżnia pełny rząd różniczki, dokładnie jak
+w twierdzeniu~\ref{thm:gmt11-pushforward-regular}.
+\end{przyklad}
+
+\section{Postać na rozmaitościach}
+W przypadku gładkich podrozmaitości geometryczną konstrukcję
+metryki na włóknach opisuje \atlasref{DG-11::def:metryka-indukowana}{DG-11: metryka indukowana}.
+Poniżej dopuszczamy włókna klasy $C^1$.
+
+\begin{twierdzenie}[Wzór koobszaru na rozmaitościach riemannowskich]
+\label{thm:coarea-manifolds-28}
+Niech $(M^n,g)$ i $(N^m,h)$ będą gładkimi rozmaitościami
+riemannowskimi bez brzegu, Hausdorffa, spełniającymi drugi
+aksjomat przeliczalności, wymiarów $n\ge m\ge1$.
+Niech $F:M\to N$ będzie submersją klasy $C^1$, tj.
+$\mathrm dF_p:T_pM\to T_{F(p)}N$ jest surjekcją dla każdego
+$p\in M$. Przez $\mathrm dF_p^*$ oznaczamy odwzorowanie sprzężone
+do różniczki względem iloczynów skalarnych $g_p,h_{F(p)}$.
+Jakobian normalny definiujemy jako
+$\operatorname{Jac}_{g,h}F(p)=
+\sqrt{\det(\mathrm dF_p\mathrm dF_p^*)}$,
+gdzie wyznacznik liczymy na $T_{F(p)}N$.
+Dla każdej funkcji borelowskiej $\varphi:M\to[0,+\infty]$
+funkcja wewnętrznej całki w poniższym wzorze jest
+borelowska i zachodzi
+\begin{equation}\label{eq:coarea-manifolds-28}
+ \int_M\varphi(p)\operatorname{Jac}_{g,h}F(p)
+ \,\mathrm d\mu_g(p)
+ =\int_N\left(\int_{F^{-1}(\{q\})}\varphi(p)
+ \,\mathrm d\mu_{g|_{F^{-1}(\{q\})}}(p)\right)
+ \,\mathrm d\mu_h(q).
+\end{equation}
+Na niepustym włóknie, będącym osadzoną podrozmaitością
+klasy $C^1$, miarę indukowaną definiujemy za pomocą
+ciągłej dodatnio określonej macierzy metryki w lokalnych
+parametryzacjach klasy $C^1$. Dla $n=m$ jest to miara
+licząca, a całka po pustym włóknie wynosi zero.
+\end{twierdzenie}
+\begin{proof}
+\emph{Krok 1: współrzędne dostosowane do submersji.}
+Ustalmy $p_0\in M$ i mapy $u$ wokół $p_0$ oraz $v$ wokół
+$F(p_0)$. Ograniczamy dziedzinę $u$, aby jej obraz przez $F$
+mieścił się w dziedzinie $v$. Odwzorowanie
+$T=v\circ F\circ u^{-1}$ jest klasy $C^1$, a jego różniczka
+w $u(p_0)$ ma rząd $m$. Po permutacji współrzędnych
+źródła piszemy $a=(a',a'')\in\mathbb R^m\times\mathbb R^{n-m}$
+tak, aby minor $D_{a'}T$ był odwracalny w $u(p_0)$.
+Różniczka odwzorowania $a\mapsto(T(a),a'')$
+ma wtedy postać blokowo trójkątną z odwracalnymi
+blokami diagonalnymi. Z twierdzenia o odwzorowaniu
+odwrotnym otrzymujemy jego lokalną odwrotność
+$\Psi:W\to u(V)$ klasy $C^1$, gdzie $W$ jest otwarty
+w $\mathbb R^m\times\mathbb R^{n-m}$, a $V$ jest
+otwartym otoczeniem $p_0$ w $M$.
+Kładziemy $P=u^{-1}\circ\Psi:W\to V$.
+Dla $(y,z)\in W$ mamy $v(F(P(y,z)))=y$.
+W szczególności dla $q$ z dziedziny mapy $v$,
+przy $y=v(q)$ i $W_y=\{z:(y,z)\in W\}$,
+odwzorowanie $z\mapsto P(y,z)$ parametryzuje
+$V\cap F^{-1}(\{q\})$. Gdy $W_y$ jest puste,
+ten fragment włókna jest pusty.
+
+\emph{Krok 2: identyczność macierzy metryk.}
+W punkcie $(y,z)\in W$ niech $B$ oznacza macierz
+metryki $g$ w parametryzacji $P$, czyli
+$B=D\Psi^{\mathsf T}G_u(\Psi)D\Psi$, z notacją
+macierzy $G_u$ z \eqref{eq:g-density-27}.
+Niech $H=H_v(y)$ będzie macierzą metryki $h$
+w mapie $v$. Piszemy
+$B=\begin{psmallmatrix}B_{11}&B_{12}\\B_{21}&C\end{psmallmatrix}$,
+gdzie $C$ jest blokiem rozmiaru $d\times d$, $d=n-m$.
+Dla $d>0$ jest on dodatnio określony i jest właśnie
+macierzą metryki indukowanej w parametryzacji włókna.
+W tych współrzędnych różniczka $F$ ma macierz
+$L=(I_m\ \ 0)$. Macierz odwzorowania sprzężonego wynosi
+$B^{-1}L^{\mathsf T}H$: dla dowolnych wektorów
+$a\in\mathbb R^n,b\in\mathbb R^m$ zachodzi
+$(La)^{\mathsf T}Hb=a^{\mathsf T}B(B^{-1}L^{\mathsf T}Hb)$.
+Zatem kwadrat jakobianu normalnego wynosi
+$\det(LB^{-1}L^{\mathsf T})\det H$.
+
+Dla $d>0$ kładziemy $S=B_{11}-B_{12}C^{-1}B_{21}$.
+Mnożąc blokowo, otrzymujemy
+\[
+ \begin{pmatrix}I_m&-B_{12}C^{-1}\\0&I_d\end{pmatrix}
+ B
+ \begin{pmatrix}I_m&0\\-C^{-1}B_{21}&I_d\end{pmatrix}
+ =\begin{pmatrix}S&0\\0&C\end{pmatrix}.
+\]
+Macierze mnożące mają wyznacznik $1$, skąd
+$\det B=\det S\det C$. Dodatnia określoność $B$
+i powyższa kongruencja dają dodatnią określoność $S$.
+Jeśli $R$ oznacza prawą macierz mnożącą,
+to lewa macierz mnożąca jest równa $R^{\mathsf T}$.
+Zatem $R^{\mathsf T}BR=\operatorname{diag}(S,C)$
+i po odwróceniu oraz pomnożeniu przez $R$ i
+$R^{\mathsf T}$ dostajemy
+\[
+ B^{-1}=R\operatorname{diag}(S^{-1},C^{-1})R^{\mathsf T}.
+\]
+Pierwszy wiersz blokowy $R$ jest równy $(I_m\ \ 0)$,
+więc lewy górny blok $B^{-1}$ jest równy $S^{-1}$. Ponieważ $L$ wybiera
+ten blok, mamy $\det(LB^{-1}L^{\mathsf T})=
+1/\det S=\det C/\det B$.
+Dla $d=0$ mamy $L=I_m$, a przy konwencji $\det C=1$
+ta ostatnia równość również obowiązuje. Stąd w obu przypadkach
+\[
+ \operatorname{Jac}_{g,h}F(P(y,z))\sqrt{\det B}
+ =\sqrt{\det H}\sqrt{\det C}.
+\]
+Wszystkie macierze metryk są ciągłe i dodatnio określone;
+w szczególności jakobian normalny jest dodatni i ciągły.
+
+\emph{Krok 3: całkowanie lokalne.}
+Niech $\varphi$ znika poza $V$. Współrzędnościowy wzór
+na $\mu_g$ i zamiana zmiennych przez dyfeomorfizm
+$\Psi$ klasy $C^1$ dają gęstość
+$\sqrt{\det G_u(\Psi)}|\det D\Psi|=\sqrt{\det B}$
+w parametryzacji $P$. Analogicznie wzór na miarę
+indukowaną we włóknie daje gęstość $\sqrt{\det C}$.
+Ta definicja jest niezależna od parametryzacji:
+przy zmianie parametrów przez dyfeomorfizm klasy $C^1$
+macierz metryki zmienia się z $C$ na $D^{\mathsf T}CD$,
+gdzie $D$ jest macierzą różniczki zmiany parametrów
+(z $C$ obliczanym w odpowiednim punkcie).
+Pierwiastek z wyznacznika mnoży się przez $|\det D|$,
+a euklidesowa zamiana zmiennych usuwa tę zmianę.
+Dla $d=0$ nie występuje zmiana gęstości: każdy punkt
+ma miarę $1$.
+
+Dla $d>0$ definiujemy na $W$ nieujemną funkcję borelowską
+\[
+ b(y,z)=\varphi(P(y,z))\sqrt{\det C(y,z)}.
+\]
+Przedłużamy $b$ przez zero na całe $\mathbb R^m\times
+\mathbb R^d$. Korzystając z identyczności z kroku 2
+i \atlasref{ME-12::thm:tonelli-12}{twierdzenia Tonellego} dla $b$ (z czynnikiem
+$\sqrt{\det H_v(y)}$ w całce po $y$), otrzymujemy
+\begin{align*}
+ &\int_V\varphi(p)\operatorname{Jac}_{g,h}F(p)\,\mathrm d\mu_g(p)\\
+ &\quad=\int_W\varphi(P(y,z))\sqrt{\det H_v(y)}
+      \sqrt{\det C(y,z)}\,\mathrm d\lambda_n(y,z)\\
+ &\quad=\int_{v(\operatorname{dom} v)}
+       \sqrt{\det H_v(y)}
+       \left(\int_{W_y}\varphi(P(y,z))
+              \sqrt{\det C(y,z)}\,\mathrm d\lambda_d(z)\right)
+       \mathrm d\lambda_m(y).
+\end{align*}
+Wewnętrzna całka jest borelowską funkcją $y$, gdyż
+jest równa $\int_{\mathbb R^d}b(y,z)\,\mathrm d\lambda_d(z)$,
+a $b$ jest borelowska i nieujemna oraz $\lambda_d$
+jest $\sigma$-skończoną miarą borelowską.
+Miara Lebesgue'a na zbiorach borelowskich produktu
+jest produktem odpowiednich borelowskich miar
+Lebesgue'a, więc nie przechodzimy w tym zastosowaniu
+Tonellego do uzupełnienia $\sigma$-algebry produktu.
+Dzięki temu mierzalność parametryczna jest
+borelowska, a nie tylko w sensie Lebesgue'a.
+Współrzędnościowy wzór na $\mu_h$ i definicja miary
+indukowanej identyfikują ostatnią całkę z prawą stroną
+\eqref{eq:coarea-manifolds-28} dla funkcji znikającej
+poza $V$. Gdy $d=0$, $P$ jest lokalną odwrotnością
+$F$ zapisaną w mapie $v$, a każdy fragment włókna w $V$
+jest pusty albo jednopunktowy. Ta sama identyczność
+wyznaczników i zamiana zmiennych dają równość,
+w której całka wewnętrzna jest wartością funkcji
+w jedynym punkcie fragmentu albo zerem.
+
+\emph{Krok 4: przejście do całego $M$.}
+Z otoczeń $V$ skonstruowanych w kroku 1 wybieramy
+przeliczalne podpokrycie $(V_j)_{j\ge1}$, korzystając
+z drugiego aksjomatu przeliczalności. Zbiory
+$B_j=V_j\setminus\bigcup_{i<j}V_i$ są borelowskie,
+parami rozłączne i pokrywają $M$.
+Stosujemy lokalny wzór do $\varphi\chi_{B_j}$.
+Dla każdego $q\in N$ zbiory $B_j\cap F^{-1}(\{q\})$
+tworzą rozłączny borelowski podział włókna, więc
+całka po włóknie jest sumą lokalnych całek.
+Każda funkcja lokalnej całki jest borelowska
+(równa zero poza odpowiednią dziedziną mapy celu),
+a ich suma również jest borelowska.
+Twierdzenie o zbieżności monotonicznej pozwala
+zsumować lokalne równości po obu stronach.
+Otrzymujemy \eqref{eq:coarea-manifolds-28}.
+Nie wykorzystaliśmy orientowalności.
+\end{proof}
+
+
+\begin{wniosek}[Miara indukowana na włóknie klasy $C^1$]
+\label{cor:gmt11-fibre-induced-hausdorff}
+W założeniach twierdzenia~\ref{thm:coarea-manifolds-28}, dla każdego
+$q\in N$ miara indukowana na włóknie $S=F^{-1}(\{q\})$ klasy $C^1$
+jest równa na jego zbiorach borelowskich mierze
+$\mathcal H^{n-m}_{d_g|_{S\times S}}$ (sumowanej po składowych $M$).
+\end{wniosek}
+\begin{proof}
+Włókno puste nie wymaga dowodu. Dla $d=n-m=0$ włókno jest dyskretne,
+a obie miary są miarami liczącymi. Niech $d>0$ i $p\in S$.
+Lokalne współrzędne z dowodu twierdzenia~\ref{thm:coarea-manifolds-28}
+dają mapę $C^1$ otoczenia $p$ w $M$, w której $S$ jest częścią
+podprzestrzeni $\mathbb R^d$ (po przesunięciu i ewentualnej permutacji).
+Macierz metryki ambientowej w nowej mapie jest ciągła i dodatnio
+określona. Liniową zmianą współrzędnych zachowującą tę podprzestrzeń
+normalizujemy ją do identyczności w $p$, jak w dowodzie
+wniosku~\ref{cor:riemann-hausdorff-28}.
+Dla ustalonego $0<\varepsilon<1$ ten sam argument porównania
+długości krzywych z lematu~\ref{lem:gmt07-local-metric-comparison}
+daje w dostatecznie małym otoczeniu $O$ oszacowania
+$(1-\varepsilon)|x-x'|\le d_g(p_x,p_{x'})\le(1+\varepsilon)|x-x'|$,
+gdzie $p_x,p_{x'}\in O\cap S$ mają współrzędne $x,x'\in\mathbb R^d$.
+Argument wymaga jedynie ciągłości macierzy metryki, reguły łańcuchowej
+oraz krzywych odcinkami klasy $C^1$; nie wymaga gładkości nowej mapy.
+Stąd dla borelowskiego $A\subseteq O\cap S$, o obrazie współrzędnościowym
+$A'$ w $\mathbb R^d$, mamy
+\[
+ (1-\varepsilon)^d\lambda_d(A')\le
+ \mathcal H^d_{d_g}(A)\le(1+\varepsilon)^d\lambda_d(A').
+\]
+Gęstość objętości indukowanej w mapie włókna, będąca
+pierwiastkiem z wyznacznika ograniczenia macierzy metryki do
+podprzestrzeni $\mathbb R^d$, należy do
+$[(1-\varepsilon)^d,(1+\varepsilon)^d]$.
+Zatem tak samo szacujemy $\mu_{g|_S}(A)$.
+Porównujemy obie miary na $A$ z czynnikami
+$((1-\varepsilon)/(1+\varepsilon))^d$ i odwrotnym.
+Dla każdego $\varepsilon$ wybieramy przeliczalne pokrycie
+włókna takimi otoczeniami i rozłączny borelowski podział.
+Sumowanie nierówności i przejście $\varepsilon\downarrow0$
+kończą dowód dla dowolnego zbioru borelowskiego we włóknie;
+jeżeli jedna z miar jest nieskończona, druga też jest nieskończona
+już dla ustalonego $\varepsilon<1$.
+\end{proof}
+
+\begin{twierdzenie}[Wzór koobszaru dla odwzorowań Lipschitzowskich rozmaitości]
+\label{thm:gmt11-manifold-lipschitz}
+Niech $(M^n,g)$ i $(N^m,h)$ będą gładkimi rozmaitościami
+riemannowskimi bez brzegu, Hausdorffa i spełniającymi drugi
+aksjomat przeliczalności, $n\ge m\ge1$. Niech $F:M\to N$ będzie ciągłym odwzorowaniem,
+lokalnie Lipschitzowskim względem odległości riemannowskich
+na składowych spójności. Różniczka $\mathrm dF_p$ istnieje
+$\mu_g$-prawie wszędzie; w takich punktach definiujemy
+$\operatorname{Jac}_{g,h}F(p)=\sqrt{\det(\mathrm dF_p\mathrm dF_p^*)}$,
+a w pozostałych punktach wartość zero.
+Niech $u:M\to[0,+\infty]$ będzie mierzalna względem zupełnej
+miary objętościowej $\mu_g$. Dla $\mu_h$-prawie każdego $q\in N$
+ograniczenie $u$ do włókna jest mierzalne względem zupełnej miary
+$\mathcal H^{n-m}_{d_g}$, skonstruowanej z metryki ambientowej
+na składowych $M$. Funkcja całek po włóknach, po przyjęciu wartości zero
+na zbiorze wyjątkowym, jest mierzalna względem zupełnej miary $\mu_h$ i
+\[
+ \int_M u(p)\operatorname{Jac}_{g,h}F(p)\,\mathrm d\mu_g(p)
+ =\int_N\left(\int_{F^{-1}(\{q\})}u(p)\,
+       \mathrm d\mathcal H^{n-m}_{d_g}(p)\right)\mathrm d\mu_h(q).
+\]
+Dla $n=m$ miara po włóknach jest miarą liczącą.
+\end{twierdzenie}
+\begin{proof}
+W dowolnych mapach źródła i celu zapis współrzędnościowy $F$
+jest lokalnie Lipschitzowski, ponieważ w dostatecznie małych
+mapach odległości riemannowskie są bi-Lipschitzowsko równoważne
+euklidesowym (lemat~\ref{lem:gmt07-local-metric-comparison}).
+Stosujemy twierdzenie Rademachera i przeliczalne pokrycie mapami.
+Zbiory zerowe miary objętościowej odpowiadają w każdej mapie
+zbiorom zerowej miary Lebesgue'a, ponieważ gęstość objętościowa
+jest ciągła i ściśle dodatnia. Reguła łańcuchowa dla zmian map
+zapewnia niezależność różniczki od współrzędnych. Jej borelowski
+reprezentant w mapach wynika z wniosku~\ref{cor:gmt08-borel-derivative};
+stąd $\operatorname{Jac}_{g,h}F$ jest borelowski.
+
+Ustalmy $0<\varepsilon<1$ i oznaczmy $d=n-m$.
+Wybieramy przeliczalne pokrycie źródła otwartymi zbiorami $V_i$
+w mapach $x_i$, takimi że $F(V_i)$ mieści się w otwartym zbiorze
+$W_i$ mapy $y_i$ celu. Na $V_i$ i $W_i$ obowiązują oszacowania
+lematu~\ref{lem:gmt07-local-metric-comparison} z tym samym
+$\varepsilon$. Takie pokrycie istnieje, ponieważ $F$ jest ciągłe,
+a dziedzina spełnia drugi aksjomat przeliczalności.
+Niech $B_i=V_i\setminus\bigcup_{j<i}V_j$, $T_i=y_i\circ F\circ x_i^{-1}$
+na $x_i(V_i)$ oraz $u_i$ będzie równa $u\circ x_i^{-1}$ na $x_i(B_i)$
+i zero na reszcie $x_i(V_i)$. Jest to funkcja mierzalna w sensie Lebesgue'a.
+Przez $A$ oznaczamy macierz $DT_i$, a przez $G,H$ macierze metryk
+w mapach źródła i celu, obliczane w odpowiadających sobie punktach.
+
+\emph{Porównanie jakobianów i objętości.}
+Dla $A$ istniejącej różniczki mamy
+\[
+ (\operatorname{Jac}_{g,h}F)^2=\det H\,\det(AG^{-1}A^{\mathsf T}).
+\]
+Z porównania form kwadratowych w mapach wynika
+$(1+\varepsilon)^{-2}I\le G^{-1}\le(1-\varepsilon)^{-2}I$
+oraz $(1-\varepsilon)^{2m}\le\det H\le(1+\varepsilon)^{2m}$.
+Jeżeli $A$ ma pełny rząd, stosujemy te nierówności do $AG^{-1}A^{\mathsf T}$
+i porównujemy wyznaczniki po sprzężeniu z $(AA^{\mathsf T})^{-1/2}$;
+jeśli $A$ ma mniejszy rząd, oba jakobiany są zerowe.
+Dostajemy
+\[
+ \left(\frac{1-\varepsilon}{1+\varepsilon}\right)^m
+ \operatorname{Jac}_mT_i\le\operatorname{Jac}_{g,h}F\le
+ \left(\frac{1+\varepsilon}{1-\varepsilon}\right)^m
+ \operatorname{Jac}_mT_i.
+\]
+W punktach nieróżniczkowalności obie strony umownie wynoszą zero.
+Gęstość miary objętościowej $\mu_g$ w $x_i$ mieści się między
+$(1-\varepsilon)^n$ i $(1+\varepsilon)^n$.
+Jeżeli
+\[
+ D_i(\varepsilon)=\int_{x_i(V_i)}u_i(a)\operatorname{Jac}_mT_i(a)
+ \,\mathrm d\lambda_n(a),
+\]
+to przy $\alpha=(1-\varepsilon)^n((1-\varepsilon)/(1+\varepsilon))^m$
+i $\beta=(1+\varepsilon)^n((1+\varepsilon)/(1-\varepsilon))^m$
+otrzymujemy
+\[
+ \alpha D_i(\varepsilon)\le\int_{B_i}u(p)\operatorname{Jac}_{g,h}F(p)
+ \,\mathrm d\mu_g(p)\le\beta D_i(\varepsilon).
+\]
+
+\emph{Porównanie włókien i mierzalność.}
+Wniosek~\ref{cor:gmt11-local-coarea} daje mierzalną funkcję $b_i$ na $W_i$,
+z równaniem prawie wszędzie
+\[
+ b_i(q)=\int_{T_i^{-1}(\{y_i(q)\})}u_i(a)\,
+                      \mathrm d\mathcal H^d(a).
+\]
+Poza $W_i$ definiujemy $b_i(q)=0$. Zbiory wyjątkowe w mapach celu
+mają miarę $\mu_h$ zero. Na każdym odpowiednim włóknie mapy źródła i ich odwrotności
+są homeomorfizmami na obrazy, a zbiory o mierze zero
+przenoszą w obu kierunkach na zbiory zerowe dzięki oszacowaniom
+Lipschitza.
+W przypadku $u_i$ mierzalnego w sensie Lebesgue'a wybieramy
+jego borelowski reprezentant na dziedzinie mapy, a różnicę zawieramy
+w zbiorze o zerowej mierze Lebesgue'a. Lemat~\ref{lem:null-fibres-lipschitz-28}
+(z lokalizacją do otwartej dziedziny przez twierdzenie Kirszbrauna)
+gwarantuje znikanie miary tego zbioru na prawie wszystkich włóknach.
+W ten sposób do mierzalności ograniczeń wystarczają zbiory borelowskie
+i podzbiory zbiorów zerowych; nie potrzebujemy twierdzenia o wszystkich
+zbiorach mierzalnych Carathéodory'ego w potencjalnie nieskończonej mierze.
+
+Poza przeliczalną sumą zbiorów wyjątkowych ograniczenie $u$
+do każdego $B_i\cap F^{-1}(\{q\})$ jest więc mierzalne,
+a z twierdzenia~\ref{thm:hausdorff-lipschitz-26} i liniowości całki
+na funkcjach prostych (następnie zbieżności monotonicznej) mamy
+\[
+ (1-\varepsilon)^d b_i(q)
+ \le\int_{B_i\cap F^{-1}(\{q\})}u(p)\,\mathrm d\mathcal H^d_{d_g}(p)
+ \le(1+\varepsilon)^d b_i(q).
+\]
+Dla $d=0$ jest to równość, ponieważ bijekcja zachowuje liczbę punktów.
+Rozłączny borelowski podział włókna na części zapewnia jego
+mierzalność dla $u$ oraz sumowalność nieujemnych całek.
+Poza zbiorem wyjątkowym niech $b(q)$ oznacza rzeczywistą całkę
+po całym włóknie; otrzymujemy
+\[
+ (1-\varepsilon)^d\sum_i b_i(q)\le b(q)\le(1+\varepsilon)^d\sum_i b_i(q).
+\]
+Powtarzamy konstrukcję dla $\varepsilon=1/(j+1)$, $j\ge1$,
+i odrzucamy przeliczalną sumę wszystkich zbiorów wyjątkowych.
+Na pozostałym zbiorze funkcja $b$ jest granicą mierzalnych sum
+$\sum_i b_i$ (gdy $b=+\infty$, każda suma jest nieskończona).
+Po przypisaniu zera na wspomnianym zbiorze zerowym jest mierzalna
+względem zupełnej miary $\mu_h$.
+
+\emph{Przejście do granicy.}
+Gęstość miary objętościowej $\mu_h$ w $y_i$ mieści się pomiędzy
+$(1-\varepsilon)^m$ i $(1+\varepsilon)^m$. Z euklidesowego wzoru
+koobszaru dla $T_i$ i wagi $u_i$ mamy
+\[
+ (1-\varepsilon)^m D_i(\varepsilon)
+ \le\int_N b_i(q)\,\mathrm d\mu_h(q)
+ \le(1+\varepsilon)^m D_i(\varepsilon).
+\]
+Po zsumowaniu, dzięki rozłączności części źródłowych,
+przy $D(\varepsilon)=\sum_iD_i(\varepsilon)$ otrzymujemy
+\begin{align*}
+ \alpha D(\varepsilon)&\le\int_M u(p)\operatorname{Jac}_{g,h}F(p)
+                      \,\mathrm d\mu_g(p)\le\beta D(\varepsilon),\\
+ (1-\varepsilon)^nD(\varepsilon)&\le\int_N b(q)\,\mathrm d\mu_h(q)
+                              \le(1+\varepsilon)^nD(\varepsilon).
+\end{align*}
+Gdy jedna z dwóch środkowych całek jest nieskończona, druga też
+jest nieskończona, bo wszystkie stałe są dodatnie i skończone.
+W przeciwnym razie obie całki są skończone i porównujemy je
+za pomocą tych samych $D(\varepsilon)$; dla $\varepsilon\downarrow0$
+wszystkie współczynniki porównania dążą do $1$.
+Otrzymujemy żądaną równość.
+\end{proof}
+
+\begin{twierdzenie}[Wzory area i coarea dla odwzorowań Lipschitzowskich]
+\label{thm:lipschitz-area-coarea-28}
+Niech $1\le k\le N$, $E\subseteq\mathbb R^k$ będzie
+mierzalny w sensie Lebesgue'a, a $F:\mathbb R^k\to\mathbb R^N$
+będzie lokalnie Lipschitzowski.
+Wówczas różniczka $DF(x)$ istnieje dla prawie
+wszystkich $x$ (twierdzenie Rademachera)
+i dla każdej funkcji $f:E\to[0,+\infty]$
+mierzalnej w sensie Lebesgue'a zachodzi
+\[
+ \int_E f(x)J_kF(x)\,\mathrm d\lambda_k(x)
+ =\int_{\mathbb R^N}\left(\sum_{x\in E\cap F^{-1}(\{y\})}
+ f(x)\right)\mathrm d\mathcal H^k(y).
+\]
+Funkcja pod całką po $\mathbb R^N$ jest mierzalna
+względem zupełnej miary Hausdorffa.
+Ponadto jeżeli $n\ge m\ge1$ i
+$F:\mathbb R^n\to\mathbb R^m$ jest lokalnie
+Lipschitzowski, to dla każdej funkcji
+$g:\mathbb R^n\to[0,+\infty]$ mierzalnej
+w sensie Lebesgue'a jej ograniczenie do włókna
+jest $\mathcal H^{n-m}$-mierzalne dla
+$\lambda_m$-prawie wszystkich $y$ i zachodzi
+\[
+ \int_{\mathbb R^n}g(x)\operatorname{Jac}_mF(x)
+ \,\mathrm d\lambda_n(x)
+ =\int_{\mathbb R^m}\left(
+ \int_{F^{-1}(\{y\})}g(x)
+ \,\mathrm d\mathcal H^{n-m}(x)\right)
+ \,\mathrm d\lambda_m(y).
+\]
+Wewnętrzna całka określa funkcję mierzalną względem
+miary Lebesgue'a po przypisaniu dowolnej wartości
+nieujemnej na ewentualnym zbiorze wyjątkowym miary zero.
+W przypadku $n=m$ wewnętrzna całka po włóknie
+jest sumą względem miary liczącej.
+\end{twierdzenie}
+\begin{proof}
+Pierwsza formuła jest treścią twierdzenia~\ref{thm:gmt10-area-lipschitz},
+a druga twierdzenia~\ref{thm:gmt11-coarea-lipschitz}.
+\end{proof}
+
+
+\section{Jakobian koobszaru odczytywany z dżetu}
+Dla lokalnie Lipschitzowskiego $F:V\to\mathbb R^m$,
+$V\subseteq\mathbb R^n$ otwarte i $n\ge m\ge1$, oraz nieujemnej
+funkcji $g:V\to[0,+\infty]$ mierzalnej w sensie Lebesgue'a
+wzór~\ref{thm:gmt11-coarea-lipschitz} ma postać
+\[
+ \int_V g(x)\operatorname{Jac}_mF(x)\,\mathrm d\lambda_n(x)
+ =\int_{\mathbb R^m}\left(\int_{F^{-1}(\{y\})}g(x)
+ \,\mathrm d\mathcal H^{n-m}(x)\right)\mathrm d\lambda_m(y).
+\]
+Wersja na dziedzinie otwartej wynika z wniosku~\ref{cor:gmt11-local-coarea}.
+Jakobian normalny w punkcie różniczkowalności odczytujemy z liniowej
+części $1$-dżetu (w tym sensie z rozdziału~\ref{ch:dzety}):
+$\operatorname{Jac}_mF(x)=\sqrt{\det(DF(x)DF(x)^{\mathsf T})}$.
+Jego wartość umownie ustalamy jako zero na pozostałym zbiorze zerowym.
+Forma wzoru wymaga jednak niezależnych twierdzeń o mierzalności włókien.
+
+W następnym rozdziale zastosujemy wzory pola i koobszaru do zbiorów
+prostowalnych i zbiorów o skończonym obwodzie. Obiekty te nie muszą
+być gładkimi podrozmaitościami.

@@ -1,0 +1,3 @@
+# ANI2-10 — ponowny audyt dowodowy i językowy
+
+Blob b5de92ce556e1dded28a3b346a487732936c7de1; 12 dowodów, 2 przykładów. Sprawdzono skończenie wymiarowe etapy, topologię ścisłej granicy induktywnej, ograniczoność, zbieżność ciągów i pełną zupełność względem sieci Cauchy'ego, ciągłość funkcjonałów, aproksymację, rzuty oraz operacje. Dodano samodzielny dowód charakterystyki zwartości i niemożności metryzacji, a także łącznej ciągłości iloczynu i ciągłości sprzężenia w topologii funkcji testowych. 175864 dokładnych kontroli PASS; kanon i kopia identyczne; osiem stron diagnostycznych sprawdzonych wizualnie bez przepełnień i brakujących znaków.

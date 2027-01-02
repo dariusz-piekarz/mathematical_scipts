@@ -1,0 +1,2 @@
+# GMET-26 — terminologia map
+Blob 7b731cd9d6a72b9ebac27237cae2a048cc7e4345. Produkcyjny GMET 52103918763 PASS na poprzednim źródle; canonical i chart gate odnotowały cztery wystąpienia słowa „karcie”, bez nierozwiązanych odsyłaczy. Zastąpiono przez „w lokalnych współrzędnych” i „w obszarze mapy”; matematyka bez zmian. Lokalna kontrola dwóch plików 26/27 PASS (0 naruszeń). Nadal otwarty dowód stabilności Perelmana. Produkcja zmienionego bloba oczekuje.

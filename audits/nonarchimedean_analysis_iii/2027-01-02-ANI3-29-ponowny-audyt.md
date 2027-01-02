@@ -1,0 +1,3 @@
+# ANI3-29 — ponowny audyt dowodowy i językowy
+
+Blob 18259a1446fc88b96b3b9b3544c2001c51c643c8; 18 dowodów, 1 przykłady. Sprawdzono konstrukcję, niezależność podprzestrzeni, minory, oszacowania ogona, całkowitość i zbieżność Gaussa, cykliczność, multiplikatywność, lokalną redukcję, identyczności Newtona i przykład geometryczny. Dopisano pełny dowód oszacowania wszystkich współczynników wyznacznika normą dowolnej potęgi operatora; wniosek o identycznie jednostkowym wyznaczniku dla operatora quasi-nilpotentnego działa w każdej charakterystyce. 18481 dokładnych kontroli PASS; kanon i kopia identyczne; wszystkie dziewięć stron diagnostycznych sprawdzonych wizualnie bez przepełnień i brakujących znaków.

@@ -1,0 +1,7 @@
+# GRTOP-13–14 — próbny odbiór techniczny i PDF do obejrzenia
+
+Wejście `19095dc7ceed583fa45fb2a6d4938eaf9e81d1df`; rozdział 13 `050711bd1351130241157a743dc6bfcf47fdffc2`, po zmianie wyłącznie składowej `86616896f91e99527ddd60929ac0bd17305be5b1`. Rozdział 14 `3a7cf90e3ef9dedf5ef6eb653edbc10f9cf3a10f` bez zmian. W kopii mastera `fc49015ea0fe3252725c39bff571d6e839818549` dołączono szkice 09–14 przed dawnym indeksem Haara. Master kanoniczny, manifesty, tom 01–12 i ITER6 bez zmian.
+
+PDF 99 stron fizycznych; SHA-256 `5cba849b6e97b25a8ff107e07f1a18060ca2a772ec9a04fc528ebf1e65e3d941`. Ostatnie dwa przebiegi lokalne po składowym przesunięciu sekcji p-adycznej i poprawieniu jej nazwy w zakładce PDF. Nie zmieniono treści, etykiet ani dowodów; rachunków E3 nie ponawiano. Końcowy log: brak błędów, nierozwiązanych lokalnych odsyłaczy i przepełnień; dwa ostrzeżenia underfull w istniejącej tabeli indeksu Haara. Ogląd wszystkich stron dodatku przy 120 dpi: rozdział 13 fizycznie 93–95, rozdział 14 fizycznie 96–98, indeks 99. Bez ucięć; oba przykłady p-adyczne są na stronie 95. Nie uruchomiono produkcyjnego CI.
+
+Produkcyjny parser Reader, w lokalnej kopii zakresowej: 4/4 odsyłacze w GRTOP-13 oraz 9/9 w GRTOP-14, również po korekcie zakładki i składu. 204 odrębne etykiety, bez duplikatów w 15 włączonych plikach. Wysłano użytkownikowi próbny PDF 01–14 jako załącznik w rozmowie. Nie oznacza to aktywacji dodatku w Readerze na ITER6.

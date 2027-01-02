@@ -1,0 +1,3 @@
+# ANI3-25 — ponowny audyt dowodowy i językowy
+
+Blob 01f161a255b38546acc39c0b3b0e784818f64a49; 17 dowodów, 2 przykłady. Sprawdzono normę rzutową i jej izometryczność na podprzestrzeniach, własność uniwersalną, łączność i ilorazy, półnormę iniektywną, ważone modele tensorowe, funkcje ciągłe, przestrzenie sprzężone i topologie lokalnie wypukłe. Dodano pełny dowód wzoru na dokładne jądro półnormy iniektywnej oraz izometrii ilorazu z tensorem normowanych ilorazów przez wspólne jądra funkcjonałów, także przy zerowych czynnikach. Ujednolicono terminologię iniektywny. 216249 dokładnych kontroli PASS; kanon i kopia identyczne; wszystkie jedenaście stron diagnostycznych sprawdzonych wizualnie bez przepełnień i brakujących znaków.

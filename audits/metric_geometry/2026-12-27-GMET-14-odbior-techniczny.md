@@ -1,0 +1,3 @@
+# GMET14 — odbiór techniczny
+
+Dokładne źródło produkcyjne d5b40733efaeaa6c3d479f73fd152c2459920dd0, blob a5bc7651eb8d872775450a76263f0f58ff7ca3f6. Metric geometry 52026957799, canonical 52026957838, notation 52026957845, router1/3 52026958066, full app 52026957736 SUCCESS. Artefakt GMET-PDF 17943140290, ZIP SHA256 2286df7215c7bc45d66a3bdae1975bb6f6b88c1e369c0746bbb96b20307e40fa zgodny z metadanymi. PDF SHA256 78c41450ad3dada411c62a534031661e281b583fbbf281decfc349f4b5fe6c94, 90 stron, 268 linków wszystkie poprawne, 72 zakładek; strony fizyczne 86–90 wyrenderowane i obejrzane, log czysty. Bez częściowego PDF na polecenie użytkownika.

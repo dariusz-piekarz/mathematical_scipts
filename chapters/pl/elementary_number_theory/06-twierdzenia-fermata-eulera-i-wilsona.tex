@@ -1,0 +1,473 @@
+% TL-06 — Elementarna teoria liczb
+\chapter{Twierdzenia Fermata, Eulera i Wilsona}
+\label{tl:ch:fermat-euler-wilson}
+\providecommand{\atlasref}[2]{#2}
+
+W rozdziale~\ref{tl:ch:congruences} poznaliśmy
+jednostki pierścienia klas reszt, a w rozdziale~\ref{tl:ch:crt}
+ich rozkład na składowe względnie pierwszych modułów.
+Tutaj udowodnimy podstawowe twierdzenia o potęgach
+i iloczynach reszt. W algebrze abstrakcyjnej istnieją
+dowody \atlasref{AA-02::aa:tw:euler}{twierdzenia Eulera} i
+\atlasref{AA-02::aa:tw:fermat}{małego twierdzenia Fermata}
+przez twierdzenie Lagrange'a o grupach skończonych.
+Pokażemy niezależne, bezpośrednio arytmetyczne
+dowody przez permutację reszt i zastosowania
+do obliczeń, a następnie rozwiniemy twierdzenie
+Wilsona oraz jego uogólnienie na moduły złożone.
+
+\section{Funkcja Eulera i zredukowane układy reszt}
+
+\begin{definicja}[Funkcja Eulera]
+\label{tl:def:phi}
+Dla $m\in\mathbb N$ funkcja Eulera wynosi
+\[
+ \varphi(m)=\#\{a\in\{1,\ldots,m\}:
+                                \operatorname{NWD}(a,m)=1\}.
+\]
+W szczególności $\varphi(1)=1$.
+Zredukowanym układem reszt modulo $m\ge2$
+nazywamy dowolny zbiór całkowitych przedstawicieli
+wszystkich jednostek pierścienia $\mathbb Z/m\mathbb Z$,
+z dokładnie jednym przedstawicielem każdej jednostki.
+\end{definicja}
+Dla $m\ge2$ w definicji można równoważnie liczyć
+liczby $a$ z przedziału $1\le a<m$, ponieważ $m$
+nie jest względnie pierwsza sama z sobą.
+Z twierdzenia~\ref{tl:thm:units} liczność grupy
+$(\mathbb Z/m\mathbb Z)^\times$ wynosi $\varphi(m)$.
+
+\begin{twierdzenie}[Wzór na funkcję Eulera]
+\label{tl:thm:phi-formula}
+Dla pierwszej $p$ i $e\ge1$ mamy
+$\varphi(p^e)=p^e-p^{e-1}$.
+Dla $m,n\ge1$ względnie pierwszych
+$\varphi(mn)=\varphi(m)\varphi(n)$.
+Jeśli $m=\prod_{i=1}^r p_i^{e_i}$ jest
+rozkładem dodatniej liczby całkowitej, to
+\[
+ \varphi(m)=\prod_{i=1}^r p_i^{e_i-1}(p_i-1)
+            =m\prod_{p\mid m}\left(1-\frac1p\right).
+\]
+Przy $m=1$ oba iloczyny są puste i równe $1$.
+\end{twierdzenie}
+\begin{proof}
+Dla modułu $p^e$, liczba $a$ nie jest z nim
+względnie pierwsza dokładnie wtedy, gdy $p\mid a$:
+wynika to z jednoznaczności rozkładu na czynniki pierwsze.
+Wśród liczb od $1$ do $p^e$ jest dokładnie
+$p^{e-1}$ wielokrotności $p$,
+więc pozostałych liczb jest $p^e-p^{e-1}$.
+Dla $m,n\ge2$ i względnej pierwszości
+wniosek~\ref{tl:cor:crt-roots} daje bijekcję
+między jednostkami modulo $mn$ a parami jednostek
+modulo $m,n$. Licząc elementy uzyskujemy
+$\varphi(mn)=\varphi(m)\varphi(n)$.
+Przy którymś argumencie równym 1 własność jest
+natychmiastowa z $\varphi(1)=1$.
+Ponieważ potęgi różnych pierwszych są parami
+względnie pierwsze, indukcyjne stosowanie powyższego
+wzoru i podstawienie wartości dla potęgi pierwszej
+daje obie formy iloczynu.
+\end{proof}
+Zobacz również
+\atlasref{AA-02::aa:tw:phi-wzor}{wzór na funkcję Eulera w języku grup}.
+Dokładniejsze własności sum i funkcji multiplikatywnych
+rozwiniemy w rozdziale 14.
+
+\begin{lemat}[Permutacja zredukowanego układu reszt]
+\label{tl:lem:unit-permutation}
+Jeżeli $\operatorname{NWD}(a,m)=1$, $m\ge2$,
+a $r_1,\ldots,r_{\varphi(m)}$ tworzą zredukowany układ
+reszt modulo $m$, to także
+$ar_1,\ldots,ar_{\varphi(m)}$ tworzą taki układ.
+\end{lemat}
+\begin{proof}
+Iloczyn dwóch jednostek pierścienia jest jednostką
+(odwrotność iloczynu to iloczyn odwrotności).
+Każda z klas $[ar_i]_m$ jest więc jednostką.
+Jeśli $ar_i\equiv ar_j\pmod m$,
+skracamy $a$ z twierdzenia~\ref{tl:thm:cong-cancel},
+otrzymując $r_i\equiv r_j\pmod m$.
+Ponieważ pierwotny układ reprezentuje różne klasy,
+mamy $i=j$. Otrzymaliśmy $\varphi(m)$ różnych jednostek,
+czyli wszystkie jednostki, każdą dokładnie raz.
+\end{proof}
+
+\section{Twierdzenia Eulera i Fermata}
+
+\begin{twierdzenie}[Twierdzenie Eulera]
+\label{tl:thm:euler}
+Jeśli $m\in\mathbb N$, $a\in\mathbb Z$ i
+$\operatorname{NWD}(a,m)=1$, to
+\[
+ a^{\varphi(m)}\equiv1\pmod m.
+\]
+\end{twierdzenie}
+\begin{proof}
+Dla $m=1$ kongruencja zachodzi dla wszystkich liczb.
+Niech więc $m\ge2$. Wybieramy zredukowany układ reszt
+$r_1,\ldots,r_{\varphi(m)}$.
+Z poprzedniego lematu mnożenie przez $a$ permutuje
+reprezentowane klasy. W pierścieniu klas reszt
+iloczyn nowych klas jest równy iloczynowi starych,
+gdyż mnożenie jest przemienne. Zatem
+\[
+ a^{\varphi(m)}\prod_{i=1}^{\varphi(m)}r_i
+      \equiv\prod_{i=1}^{\varphi(m)}r_i\pmod m.
+\]
+Klasa iloczynu $\prod_i r_i$ jest jednostką, ponieważ
+każda klasa składnika jest odwracalna. Możemy ją
+skrócić, mnożąc kongruencję przez jej modularną
+odwrotność. Stąd $a^{\varphi(m)}\equiv1\pmod m$.
+\end{proof}
+
+\begin{wniosek}[Małe twierdzenie Fermata]
+\label{tl:cor:fermat}
+Dla każdej liczby pierwszej $p$ oraz $a\in\mathbb Z$
+zachodzi $a^p\equiv a\pmod p$. Jeśli $p\nmid a$,
+to $a^{p-1}\equiv1\pmod p$.
+\end{wniosek}
+\begin{proof}
+Dla pierwszej $p$ mamy $\varphi(p)=p-1$.
+Jeżeli $p\nmid a$, NWD liczb $a,p$ jest równy $1$;
+twierdzenie Eulera daje
+$a^{p-1}\equiv1\pmod p$, a mnożenie przez $a$ daje
+$a^p\equiv a\pmod p$.
+Jeśli $p\mid a$, to zarówno $a^p$, jak i $a$
+są podzielne przez $p$, więc kongruencja również zachodzi.
+\end{proof}
+Odwrócenie twierdzenia Fermata jest na ogół fałszywe:
+potencjalnie złożona liczba może spełniać kongruencję
+dla wybranej podstawy. Do tej kwestii wrócimy
+przy liczbach pseudopierwszych.
+
+\begin{przyklad}[Potęgowanie z wykorzystaniem funkcji Eulera]
+Chcemy obliczyć $7^{1001}\pmod{40}$.
+Z rozkładu $40=2^3\cdot5$ dostajemy
+$\varphi(40)=40(1-1/2)(1-1/5)=16$.
+Ponieważ $\operatorname{NWD}(7,40)=1$,
+$7^{16}\equiv1\pmod{40}$.
+Mamy $1001\equiv9\pmod{16}$,
+więc $7^{1001}\equiv7^9\pmod{40}$.
+Jednak $7^2=49\equiv9$, $7^4\equiv81\equiv1$
+i stąd $7^9\equiv7$. Szukana reszta to 7.
+\end{przyklad}
+
+\begin{stwierdzenie}[Alternatywny dowód małego twierdzenia Fermata]
+Dla pierwszej $p$ i dowolnych całkowitych $a,b$
+zachodzi
+$(a+b)^p\equiv a^p+b^p\pmod p$.
+Z tej kongruencji można również wyprowadzić
+$a^p\equiv a\pmod p$ bez użycia funkcji Eulera.
+\end{stwierdzenie}
+\begin{proof}
+Dla $1\le k\le p-1$ mamy
+$k\binom pk=p\binom{p-1}{k-1}$.
+Pierwsza $p$ nie dzieli $k$, więc z własności
+iloczynu dla pierwszych
+$p\mid\binom pk$.
+Rozwijając dwumian $(a+b)^p$ otrzymujemy kongruencję,
+ponieważ wszystkie składniki mieszane są podzielne
+przez $p$.
+Dla $a=0$ zachodzi $a^p\equiv a$. Jeśli ta relacja
+zachodzi dla pewnego $a\ge0$, to z kongruencji
+$(a+1)^p\equiv a^p+1\equiv a+1\pmod p$.
+Indukcja dowodzi jej dla $a\in\mathbb N_0$.
+Każdy całkowity $a$ ma nieujemnego przedstawiciela
+modulo $p$, a potęgowanie zachowuje kongruencję,
+więc relacja obejmuje także ujemne $a$.
+\end{proof}
+
+\section{Redukcja wykładników i granice tej metody}
+
+\begin{stwierdzenie}[Redukcja wykładnika dla jednostek]
+\label{tl:prop:exponent-reduction}
+Przy $\operatorname{NWD}(a,m)=1$, $m\ge2$,
+dla całkowitych $u,v\ge0$ spełniających
+$u\equiv v\pmod{\varphi(m)}$ zachodzi
+$a^u\equiv a^v\pmod m$.
+\end{stwierdzenie}
+\begin{proof}
+Bez straty ogólności $u\ge v$.
+Z kongruencji wykładników wynika $u-v=k\varphi(m)$
+dla $k\in\mathbb N_0$. Twierdzenie Eulera daje
+$a^{k\varphi(m)}\equiv1^k\equiv1\pmod m$.
+Mnożąc przez $a^v$, otrzymujemy tezę.
+W przypadku $v>u$ zamieniamy role i korzystamy
+z symetrii kongruencji.
+\end{proof}
+Nie wolno stosować tej reguły bez sprawdzenia
+względnej pierwszości. Na przykład
+$4\equiv0\pmod{\varphi(8)}$, bo $\varphi(8)=4$,
+ale $2^4\equiv0\pmod8$, natomiast
+$2^0\equiv1\pmod8$.
+
+\begin{twierdzenie}[Potęgi przy module będącym potęgą pierwszej]
+\label{tl:thm:prime-power-exponents}
+Niech $p$ będzie pierwsza, $e\ge1$, $a\in\mathbb Z$,
+$n\in\mathbb N$. Wówczas:
+\begin{enumerate}
+\item dla $a=0$ mamy $a^n\equiv0\pmod{p^e}$;
+\item jeśli $a\ne0$ i $r=v_p(a)>0$, to przy $rn\ge e$
+zachodzi $a^n\equiv0\pmod{p^e}$;
+\item jeśli $a\ne0$ i $rn<e$, piszemy $a=p^r u$
+z $p\nmid u$. Wówczas
+$a^n\equiv p^{rn}u^s\pmod{p^e}$, gdzie
+$s$ jest resztą z dzielenia $n$ przez $\varphi(p^{e-rn})$.
+\end{enumerate}
+Punkt trzeci obejmuje $r=0$.
+\end{twierdzenie}
+\begin{proof}
+Pierwszy przypadek jest natychmiastowy z $n\ge1$.
+Dla niezerowego $a$ z własności wartościowania
+mamy $v_p(a^n)=rn$; gdy $rn\ge e$, liczba jest
+podzielna przez $p^e$, co daje drugi punkt.
+Gdy $rn<e$, liczba $u=a/p^r$ jest względnie
+pierwsza z $p^{e-rn}$. Poprzednie stwierdzenie daje
+$u^n\equiv u^s\pmod{p^{e-rn}}$, czyli różnica
+jest podzielna przez $p^{e-rn}$. Mnożąc przez $p^{rn}$
+otrzymujemy różnicę podzielną przez $p^e$.
+Ponieważ $a^n=p^{rn}u^n$, otrzymujemy wskazany wzór.
+\end{proof}
+Dla złożonego modułu $m$ można obliczać potęgę
+oddzielnie względem każdej potęgi pierwszej
+w rozkładzie $m$, a następnie odtwarzać wynik
+chińskim twierdzeniem o resztach.
+
+\begin{przyklad}[Podstawa nieodwracalna modulo całego modułu]
+Obliczmy $6^{101}\pmod{100}$.
+Rozkład $100=4\cdot25$ ma względnie pierwsze składowe.
+Modulo $4$ mamy $v_2(6)=1$, zatem
+$6^{101}\equiv0\pmod4$.
+Modulo $25$ liczba $6$ jest jednostką, a
+$\varphi(25)=20$. Wobec tego
+$6^{101}\equiv6^1\equiv6\pmod{25}$.
+Zapisując $x=6+25t$ i żądając $4\mid x$,
+otrzymujemy $2+t\equiv0\pmod4$, zatem $t\equiv2\pmod4$.
+Szukana reszta modulo $100$ to $56$.
+Bezpośrednia redukcja wykładnika przez $\varphi(100)$
+bez sprawdzenia podstawy nie byłaby uprawniona.
+\end{przyklad}
+
+\section{Twierdzenie Wilsona}
+
+\begin{twierdzenie}[Twierdzenie Wilsona]
+\label{tl:thm:wilson}
+Dla $n\ge2$ liczba $n$ jest pierwsza wtedy i tylko wtedy,
+gdy
+\[
+ (n-1)!\equiv-1\pmod n.
+\]
+\end{twierdzenie}
+\begin{proof}
+Jeżeli $n=p$ jest pierwsza, każda klasa niezerowa
+modulo $p$ ma jedyną odwrotność.
+Rozważamy iloczyn wszystkich takich klas
+$[1][2]\cdots[p-1]$. Jeżeli klasa nie jest
+równa własnej odwrotności, tworzy z odwrotnością
+parę odrębnych klas, o iloczynie równym $[1]$.
+Odwracanie jest inwolucją, więc te pary są rozłączne.
+Pozostają dokładnie klasy spełniające $x^2\equiv1\pmod p$.
+Z $p\mid(x-1)(x+1)$ i pierwszości $p$
+wynika $x\equiv1$ lub $x\equiv-1\pmod p$.
+Dla $p>2$ te klasy są różne, więc iloczyn wszystkich
+klas jest równy $1\cdot(-1)=-1$ modulo $p$.
+Dla $p=2$ jedyna niezerowa klasa to $[1]_2=[-1]_2$,
+a $1!\equiv-1\pmod2$.
+Otrzymujemy jedną implikację.
+
+Jeśli $n\ge2$ jest złożona, ma dodatni dzielnik
+$d$ spełniający $1<d<n$. Występuje on jako czynnik
+w iloczynie $(n-1)!$, więc $d\mid(n-1)!$.
+Gdyby $(n-1)!\equiv-1\pmod n$, to
+$n\mid((n-1)!+1)$, a przez $d\mid n$
+mielibyśmy też $d\mid((n-1)!+1)$.
+Wraz z podzielnością silni daje to $d\mid1$,
+sprzeczność. Zatem kongruencja wymusza pierwszość
+liczby $n$.
+\end{proof}
+W odróżnieniu od małego twierdzenia Fermata,
+twierdzenie Wilsona jest dokładnym kryterium
+pierwszości (obie implikacje).
+Nie oznacza to efektywnego testu przez bezpośrednie
+obliczanie silni: wymaga on zwykle około $n$
+mnożeń modularnych, co jest duże względem
+binarnej długości liczby $n$.
+
+\begin{wniosek}[Silnia dla liczb złożonych]
+Jeśli $n>4$ jest złożona, to $n\mid(n-1)!$.
+Dla $n=4$ mamy $3!\equiv2\pmod4$.
+\end{wniosek}
+\begin{proof}
+Złożoną liczbę zapisujemy jako $n=ab$,
+$2\le a\le b<n$. Jeżeli $a<b$, to oba
+czynniki występują w $(n-1)!$ na różnych pozycjach,
+więc ich iloczyn $n$ dzieli silnię.
+Jeżeli $a=b$, to $n=a^2>4$, więc $a\ge3$.
+Liczby $a$ i $2a$ są różne i nie przekraczają
+$n-1$, ponieważ $2a<a^2$ dla $a>2$.
+Ich iloczyn $2a^2$ jest wielokrotnością $n$,
+zatem także w tym przypadku $n$ dzieli silnię.
+Dla $n=4$ bezpośrednio $3!=6\equiv2\pmod4$.
+\end{proof}
+
+\begin{wniosek}[Krótsze iloczyny reszt modulo liczby pierwszej]
+Niech $p$ będzie pierwsza, $0\le k\le p-1$.
+Wtedy
+\[
+ (p-1-k)!\equiv (-1)^{k+1}(k!)^{-1}\pmod p.
+\]
+\end{wniosek}
+\begin{proof}
+Zapisujemy
+$(p-1)!=(p-1-k)!\prod_{i=1}^k(p-i)$.
+Każdy czynnik $p-i\equiv-i\pmod p$,
+więc iloczyn jest przystający do $(-1)^kk!$.
+Twierdzenie Wilsona daje
+$(p-1-k)!\cdot(-1)^kk!\equiv-1\pmod p$.
+Żaden z czynników $1,\ldots,k$ nie jest podzielny
+przez $p$, więc $k!$ jest jednostką modulo $p$
+(także dla $k=0$). Mnożymy przez
+$(-1)^k(k!)^{-1}$, otrzymując podaną kongruencję.
+\end{proof}
+
+\section{Uogólnienie Wilsona na iloczyn jednostek}
+
+W dowodzie twierdzenia Wilsona ważne było
+parowanie jednostek z ich odwrotnościami. W pierścieniu
+klas reszt o module złożonym także można je parować,
+ale liczba jednostek równych własnej odwrotności
+może być większa niż dwie.
+
+\begin{lemat}[Rozwiązania $x^2\equiv1$ modulo potęgi dwójki]
+\label{tl:lem:roots-2power}
+Dla modułu $2$ istnieje jedna klasa rozwiązująca
+kongruencję $x^2\equiv1$, a dla modułu $4$
+dwie klasy: $1,3$.
+Dla $e\ge3$ istnieją dokładnie cztery klasy modulo $2^e$:
+\[
+ 1,\quad-1,\quad1+2^{e-1},\quad-1+2^{e-1}.
+\]
+\end{lemat}
+\begin{proof}
+Dla modułu $2$ kongruencję spełnia dokładnie
+klasa liczb nieparzystych.
+Modulo $4$ każda liczba nieparzysta ma kwadrat
+równej klasy $1$, gdyż
+$(2k+1)^2=4k(k+1)+1$.
+Klasy parzyste mają kwadrat podzielny przez $4$.
+Stąd pierwszy i drugi przypadek.
+
+Niech $e\ge3$. Rozwiązanie musi być nieparzyste,
+bo redukcja modulo $2$ wymusza to założenie.
+Wtedy zarówno $x-1$, jak i $x+1$ są parzyste;
+ich różnica wynosi $2$, zatem nie mogą obie
+być podzielne przez $4$. Dokładnie jedna z nich jest
+podzielna przez $4$, ponieważ nieparzyste $x$ ma
+resztę $1$ lub $3$ modulo $4$.
+Wartościowanie $v_2$ drugiej wynosi dokładnie $1$.
+Z własności multiplikatywnej wartościowania
+\[
+ 2^e\mid(x-1)(x+1)
+ \quad\Longleftrightarrow\quad
+ 2^{e-1}\mid x-1\ \text{lub}\ 2^{e-1}\mid x+1 .
+\]
+Argument obejmuje $x=1$ i $x=-1$ z konwencją
+$v_2(0)=\infty$.
+Otrzymujemy zatem dwie klasy modulo $2^{e-1}$,
+każda rozszczepia się na dokładnie dwie klasy
+modulo $2^e$. Ponieważ $2^{e-1}\ge4$, klasy
+$1$ i $-1$ modulo $2^{e-1}$ są różne,
+więc cztery wyszczególnione klasy są różne.
+Odwrotny warunek podzielności zapewnia, że wszystkie
+są rozwiązaniami.
+\end{proof}
+
+\begin{twierdzenie}[Iloczyn zredukowanego układu reszt]
+\label{tl:thm:gauss-wilson}
+Niech $m\ge2$ i
+\[
+ W(m)=\prod_{\substack{1\le a<m\\\operatorname{NWD}(a,m)=1}}a.
+\]
+Niech $\mathcal M=\{2,4\}\cup\{p^e,2p^e:
+p\text{ nieparzysta pierwsza},\ e\ge1\}$.
+Wtedy
+\[
+ W(m)\equiv
+ \begin{cases}
+ -1\pmod m,&m\in\mathcal M,\\
+ 1\pmod m,&m\notin\mathcal M.
+ \end{cases}
+\]
+Dla $m=2$ obie reszty $1,-1$ są identyczne.
+\end{twierdzenie}
+\begin{proof}
+Wszystkie jednostki, które nie są równe własnej
+odwrotności, grupujemy w rozłączne pary o iloczynie
+równym jedności, tak jak w dowodzie Wilsona.
+Pozostaje iloczyn elementów zbioru
+$H=\{u\in(\mathbb Z/m\mathbb Z)^\times:u^2=1\}$.
+Każdy pierwiastek równania $x^2=1$ jest jednostką
+(bo jest własną odwrotnością), więc $H$ obejmuje
+wszystkie takie pierwiastki, bez dodatkowego warunku.
+Przy przemiennym mnożeniu $H$ jest podgrupą:
+iloczyn dwóch elementów również ma kwadrat 1,
+a odwrotność każdego elementu jest nim samym.
+
+Jeśli $H$ ma jeden element, to jest nim $1$.
+Jeśli ma dwa elementy, dla $m>2$ obok $1$ musi
+występować $-1$ (różny od jedności), więc iloczyn
+wynosi $-1$.
+Jeśli $|H|\ge4$ i jest podzielna przez $4$,
+wybierzmy $t\in H$ z $t\ne1$. Mnożenie przez $t$
+jest bezpunktową inwolucją zbioru $H$:
+$t^2=1$, a $tu=u$ implikowałoby $t=1$
+po pomnożeniu przez $u^{-1}$.
+Dzielimy $H$ na $|H|/2$ par $\{u,tu\}$.
+Iloczyn elementów każdej pary to $tu^2=t$.
+Iloczyn wszystkich wynosi $t^{|H|/2}=1$,
+ponieważ $|H|/2$ jest parzyste.
+
+Pozostaje obliczyć $|H|$. Rozkładamy
+$m=2^e\prod_{i=1}^{r}p_i^{\alpha_i}$
+na potęgę dwójki (z $e\ge0$) i potęgi różnych
+nieparzystych pierwszych.
+Dla każdego nieparzystego $p_i$ i wykładnika
+$\alpha_i$, kongruencja $x^2\equiv1\pmod{p_i^{\alpha_i}}$
+ma dokładnie dwie klasy $1,-1$:
+podzielność $p_i^{\alpha_i}\mid(x-1)(x+1)$
+oraz fakt $\operatorname{NWD}(x-1,x+1)\mid2$
+sprawiają, że najwyżej jeden z czynników jest
+podzielny przez $p_i$. Stąd cały wymagany wykładnik
+musi występować w tym czynniku.
+Dla $x=1$ lub $x=-1$ argument jest bezpośredni.
+Lemat~\ref{tl:lem:roots-2power} daje liczby
+$1,2,4$ dla $e=1,2,\ge3$ odpowiednio.
+Jeśli $e=0$, składowa dwójkowa nie występuje,
+więc w iloczynie liczności przyjmujemy czynnik $1$.
+Z CRT (wniosek~\ref{tl:cor:crt-roots}) liczba $|H|$
+wynosi więc $h(e)2^r$, gdzie
+$h(0)=h(1)=1$, $h(2)=2$, $h(e)=4$ dla $e\ge3$.
+
+Dla $m\ge2$ jedyny przypadek $|H|=1$ to $m=2$.
+Wówczas $W(m)=1\equiv-1\pmod2$.
+Przypadek $|H|=2$ zachodzi dokładnie gdy
+$e\in\{0,1\}$ i $r=1$, czyli dla $m=p^\alpha$
+lub $2p^\alpha$ z $p$ nieparzystą, albo
+$e=2,r=0$, czyli dla $m=4$.
+Wszystkie pozostałe przypadki dają $|H|$ będące
+potęgą dwójki co najmniej $4$, więc iloczyn
+wynosi $1$. To dowodzi klasyfikacji.
+\end{proof}
+
+\begin{przyklad}[Iloczyn jednostek dla modułów 12 i 18]
+Modulo $12$ jednostki to $1,5,7,11$;
+wszystkie cztery są własnymi odwrotnościami.
+Ich iloczyn $385\equiv1\pmod{12}$.
+Modulo $18=2\cdot3^2$ jednostki to
+$1,5,7,11,13,17$. Pary $5,11$ i $7,13$ mają
+iloczyny $55\equiv1$ i $91\equiv1\pmod{18}$.
+Pozostają $1,17\equiv-1$, zatem cały iloczyn
+jest przystający do $-1$ modulo $18$.
+\end{przyklad}

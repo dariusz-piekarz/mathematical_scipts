@@ -1,0 +1,15 @@
+# AT-00–12 — rozliczenie wybranych zależności zewnętrznych (15.12.2026)
+
+Przypięte wejście e80a32dc3eaf1cb78f4cb785724464f14fa01027. Odczyt wszystkich 13 aktywnych źródeł AT-00–12, planu, czterech rejestrów i raportów lokalnych. Przed zapisem porównanie do ITER6: 8 commitów, wyłącznie RTPC-28 i jego raporty; żaden z odczytanych celów niezmieniony. Bez ponawiania matematyki, E3/DG-01, kompilacji lub resolvera.
+
+## Jawne cele
+- KAT-03 e0042d9d2febf248d7891f9baa1c531ee3cd56bf: def:funktor, def:hom-funktory. AT-03 w.222, AT-04 w.24, AT-08 w.19 — jawnie oznaczone powiązania tematyczne. Odczyt aktualnych definicji (kowariancja, identyczności, składanie; funktory Hom przy lokalnej małości) zgodny z tematyką. Nie traktować jako nowy audyt dowodów ani pełny historyczny pin.
+- AA-18 5bf65800d31da64c174159418d994a9b58e75e5d: aa:tw:tensor-universal, aa:tw:tensor-right-exact. AT-02 w.465 oraz AT-08 w.1194 to powiązania tematyczne. Odczyt tez: prawy i lewy moduł, zbilansowanie i własność uniwersalna; prawostronna dokładność nad pierścieniem przemiennym. Nie przypisujemy tensorowaniu ogólnej dokładności lewostronnej.
+- DG-02 022574d4c9f8e5d5a2f8aa8f3a4bc0212d1f76b3: thm:przeplyw; identyczny blob z odczytem AT-09 sekcja 2 partia 3 i AT-11 sekcja 12 (raporty 10 i 11 XII), zastosowania aktualnie AT-09 w.466 i AT-11 w.5146. DG-03 206cda331f391b2ae8f46fe23e27796c3f6ac14d: def:algebra-zewnetrzna, identyczny blob z raportem AT-09 sekcje 1–2 partia 1, użycie w.9. DG-04 0610a87079855dc2ee98070e5cc27778c5e28ded: thm:spin-nakrycie, prz:spin3, prop:w2-znaki, identyczny blob z raportami AT-11 sekcje 9–10; zastosowania w.3512–3513 i 4015. Zachowane poprzednie odczyty i hipotezy.
+- TOP-08: fizyczny właściciel trzech celów AT-08 b804bb787655339604ffc691a851e3fb10d7ae54: thm:at-kunneth-cohom-field, thm:ez-v4, thm:kunneth-v4. Zgodność blobu z raportami AT-11 sekcja 12 oraz AT-12 sekcja 6 partia 1. Aktualne użycia AT-11 w.5075, AT-12 w.1076 i 1103. Odczyt sformułowań: skończenie wymiarowa homologia co najmniej jednego czynnika w każdym stopniu, naturalność AW/sh, całkowity ciąg Künnetha i Tor. Poprzedni resolver 49400451999 zachowany; nie wykonano nowego resolvera ani odrębnego sprawdzenia konfiguracji aliasu.
+
+## Odbiór techniczny AT-10
+PR #67, head 2176e5a20bd315eaf99fe58a095b4bd49165edbd; 49502297546, 49502297444, 49502297502 success. Poprzedni PDF 16812924156 dotyczy blobu a435e431c326dbfb45909d91c86e474ca650fc72, nie nowego 004cafe54acbb1e3545535f8cd9b843ed12ea79a. Otwarty wspólny odbiór techniczny na kandydacie centralnym. Nie scalać na podstawie samej terminologii.
+
+## Decyzja
+Rozliczono wyżej wymienione jawne zastosowania i piny DG/AT-08, tematyczne cele KAT/AA. Nie jest to dowód pełnego grafu niejawnego ani kompletnej zgodności wszystkich historycznych dependency_blobs. Rejestry pozostawiono bez zmian; nie nadano nowego PASS. Następnie uzgodnienie pozostałych historycznych zależności i atomowa formalizacja zakresów z kompletem dowodów; odbiór PDF AT-10 na aktualnym kandydacie. Zachować równoległe zmiany RTPC.

@@ -1,0 +1,19 @@
+<!doctype html><html lang="pl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><script src="plotly-3.3.1.min.js"></script><style>*{box-sizing:border-box}body{margin:0;padding:12px;background:white;color:#172437;font:15px system-ui}h1{font-size:1.15rem;margin:0 0 6px}p{margin:4px 0 10px;line-height:1.4}label{display:inline-flex;align-items:center;gap:6px;flex-wrap:wrap;margin:5px 12px 5px 0}input{accent-color:#2563eb;max-width:180px}#plot{width:100%;height:420px}#info{font-size:.92rem;padding:8px;background:#eff6ff;border-left:3px solid #2563eb}@media(max-width:480px){body{padding:8px}#plot{height:390px}label{margin-right:4px}input{max-width:135px}}</style></head><body><h1>Ułamkowy laplasjan funkcji Gaussa</h1><p>Dla f(x)=e^(−x²), (-Δ)ˢf ma mnożnik Fouriera |ξ|^(2s), przy unitarnej normalizacji transformaty. Zmieniaj s i obserwuj działanie nielokalne.</p><label>Parametr s <input id="s" type="range" min="0.1" max="1" step="0.05" value="0.5"><output id="sv"></output></label><div id="plot" role="img" aria-label="Ułamkowy laplasjan funkcji Gaussa"></div><p id="info" aria-live="polite"></p><script>
+const p=document.querySelector('#plot'),info=document.querySelector('#info'),val=id=>+document.getElementById(id).value;
+const colors=['#2563eb','#d97706','#0f766e','#7c3aed'];
+const lin=(a,b,n)=>Array.from({length:n+1},(_,i)=>a+(b-a)*i/n);
+const seq=n=>Array.from({length:n+1},(_,i)=>i);
+const trace=(x,y,name,j=0,dash='solid')=>({x,y,name,mode:'lines',line:{width:3,color:colors[j],dash}});
+function draw(data,layout={}){return Promise.resolve(Plotly.react(p,data,{margin:{l:60,r:20,t:24,b:64},legend:{orientation:'h',y:-.25},font:{family:'system-ui'},...layout},{responsive:true,displaylogo:false})).then(()=>{p.dataset.ready='true'});}
+function setInfo(t){info.textContent=t}
+function updateLabels(){document.querySelectorAll('input,select').forEach(e=>{const out=document.getElementById(e.id+'v');if(out)out.textContent=e.tagName==='SELECT'?e.options[e.selectedIndex].text:e.value})}
+function logGamma(z){const q=z-1,c=[676.5203681218851,-1259.1392167224028,771.3234287776531,-176.6150291621406,12.507343278686905,-.13857109526572012,9.984369578019572e-6,1.5056327351493116e-7];let x=.9999999999998099;for(let i=0;i<c.length;i++)x+=c[i]/(q+i+1);let t=q+7.5;return .9189385332046727+(q+.5)*Math.log(t)-t+Math.log(x)}
+const gamma=z=>Math.exp(logGamma(z));
+function ml(a,z){if(z===0)return 1;if(a===1)return Math.exp(-z);if(a===2)return Math.cos(Math.sqrt(z));let sum=1,comp=0;for(let k=1;k<240;k++){const v=Math.exp(k*Math.log(z)-logGamma(a*k+1)),term=k%2?-v:v;let y=term-comp,u=sum+y;comp=(u-sum)-y;sum=u;if(k>z**(1/a)+12&&v<1e-14)break;}return sum}
+function bind(){document.querySelectorAll('input,select').forEach(e=>e.addEventListener('input',()=>{updateLabels();render()}));updateLabels();render()}
+
+
+function gaussLap(s,x){const b=Math.sqrt(14),n=400,h=b/n;let sum=0;for(let j=0;j<=n;j++){let v=j*h,xi=v*v,term=2*v**(4*s+1)*Math.exp(-xi*xi/4)*Math.cos(x*xi);sum+=(j===0||j===n?1:j%2?4:2)*term;}return sum*h/(3*Math.sqrt(Math.PI))}
+function render(){const s=val('s'),x=lin(-4,4,200),u=x.map(t=>gaussLap(s,t)),f=x.map(t=>Math.exp(-t*t)),xi=lin(-3,3,160);const narrow=p.clientWidth<560;p.style.height=narrow?'540px':'420px';const layout=narrow?{height:540,grid:{rows:2,columns:1,pattern:'independent'},xaxis:{title:'x'},yaxis:{title:'Funkcja',domain:[.58,1]},xaxis2:{title:'ξ'},yaxis2:{title:'Symbol',domain:[0,.33],anchor:'x2'}}:{grid:{rows:1,columns:2,pattern:'independent'},xaxis:{title:'x',domain:[0,.48]},yaxis:{title:'Funkcja'},xaxis2:{title:'ξ',domain:[.61,1]},yaxis2:{title:'Symbol',anchor:'x2'}};draw([trace(x,f,'f(x)',2,'dash'),trace(x,u,'(-Δ)ˢ f'),{...trace(xi,xi.map(v=>Math.abs(v)**(2*s)),'|ξ|^(2s)',1),xaxis:'x2',yaxis:'y2'}],layout);setInfo('Wartość operatora w x=0: '+gaussLap(s,0).toFixed(5)+'. Dla s=1/2 jest to 2/√π ≈ 1,12838; dla s=1 jest to 2.');}
+
+bind();</script></body></html>

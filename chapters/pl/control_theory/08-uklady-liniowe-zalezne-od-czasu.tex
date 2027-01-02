@@ -1,0 +1,724 @@
+\chapter{Układy liniowe zależne od czasu}
+\label{ch:ts08-time-varying}
+\index{układ liniowy!zależny od czasu}
+\index{macierz przejścia stanu}
+\index{gramian!skończonego horyzontu}
+\index{stabilność!jednostajna wykładnicza}
+
+\noindent\textbf{Cel rozdziału.}
+W Rozdziałach~\ref{ch:lin25-control}--\ref{ch:lin28-transfer}
+macierze układu były stałe. Jeśli zależą od czasu,
+potęgę lub wykładnik jednej macierzy zastępuje macierz
+przejścia stanu. Użyjemy jej do opisu odpowiedzi na wymuszenie,
+osiągalnych stanów końcowych, minimalnej energii sterowania
+na skończonym horyzoncie i odtwarzania stanu początkowego.
+Na końcu rozróżnimy stabilność jednostajną od stabilności
+rozpatrywanej w jednej ustalonej chwili początkowej.
+
+Niech \(n,m,p\) będą dodatnimi liczbami całkowitymi,
+a \(\mathbb K\in\{\mathbb R,\mathbb C\}\).
+Macierze \(A,B,C,D\) mają rozmiary odpowiednio
+\(n\times n,n\times m,p\times n,p\times m\).
+Przez \(X^*\) rozumiemy sprzężenie hermitowskie
+(nad \(\mathbb R\) transpozycję), a przez \(\|\cdot\|_2\)
+normę euklidesową i zgodną z nią normę operatorową.
+Porządek \(P\ge0\) oznacza hermitowską nieujemną określoność.
+W czasie ciągłym całki na skończonych przedziałach są
+całkami Riemanna liczonymi współrzędnymi, a na półosi
+całkami niewłaściwymi Riemanna, o ile nie wskazano inaczej.
+Sterowania są przedziałami ciągłe w sensie
+Definicji~\ref{def:lin25-cont-system}.
+
+\section{Macierz przejścia i odpowiedź na wymuszenie}
+\label{sec:ts08-transition}
+
+\begin{definicja}[Zależny od czasu układ ciągły]
+\label{def:ts08-cont}
+Niech \(I\subseteq\mathbb R\) będzie niepustym otwartym
+przedziałem, a \(A,B,C,D\) ciągłymi funkcjami na \(I\)
+o podanych rozmiarach. Rozważamy układ
+\[
+ x'(t)=A(t)x(t)+B(t)u(t),\qquad
+ y(t)=C(t)x(t)+D(t)u(t).
+\]
+Dla \(s,t\in I\) macierz przejścia
+\(\Phi(t,s)\in\operatorname{GL}_n(\mathbb K)\)
+jest określona przez zagadnienie
+\[
+ \partial_t\Phi(t,s)=A(t)\Phi(t,s),\qquad \Phi(s,s)=I_n.
+\]
+\end{definicja}
+
+Istnienie i jednoznaczność rozwiązania jednorodnego
+na całym \(I\), odwracalność \(\Phi\) oraz jej podstawowe
+własności zostały udowodnione w
+\atlasref{RRZ-13::rrz:thm:variable-linear-global}{twierdzeniu
+o istnieniu i jednoznaczności układu liniowego na całym przedziale}
+oraz
+\atlasref{RRZ-13::rrz:prop:transition-derivatives}{stwierdzeniu
+o własnościach macierzy przejścia} (RRZ-13).
+Założenia tych wyników są spełnione, ponieważ \(A\) jest ciągła
+na otwartym przedziale. W szczególności dla \(r,s,t\in I\)
+mamy
+\[
+ \begin{aligned}
+ \Phi(t,r)\Phi(r,s)&=\Phi(t,s),&
+ \Phi(t,s)^{-1}&=\Phi(s,t),\\
+ \partial_s\Phi(t,s)&=-\Phi(t,s)A(s).
+ \end{aligned}
+\]
+Jeśli \(A(t)\) i \(A(r)\) komutują dla wszystkich
+\(r,t\in I\), to
+\[
+ \Phi(t,s)=\exp\left(\int_s^t A(r)\,\mathrm dr\right);
+\]
+jest to wynik
+\atlasref{RRZ-13::rrz:thm:commuting-coefficients}{o wykładniczej
+całki współczynników komutujących}.
+Nie zakładamy tej identyczności dla dowolnych macierzy
+zależnych od czasu.
+
+\begin{stwierdzenie}[Wzór na odpowiedź układu ciągłego]
+\label{prop:ts08-variation}
+Niech \([s,T]\subset I\), \(s<T\),
+\(x(s)=x_s\in\mathbb K^n\) i niech
+\(u\colon[s,T]\to\mathbb K^m\) będzie przedziałami ciągła.
+Jedyne rozwiązanie na \([s,T]\) jest dane wzorem
+\[
+ x(t)=\Phi(t,s)x_s+
+       \int_s^t \Phi(t,r)B(r)u(r)\,\mathrm dr
+       \qquad(s\le t\le T).
+\]
+Wyjście otrzymujemy przez podstawienie do równania
+\(y(t)=C(t)x(t)+D(t)u(t)\).
+\end{stwierdzenie}
+\begin{proof}
+Dla ciągłego wymuszenia \(B(t)u(t)\) jest to zastosowanie
+\atlasref{RRZ-14::rrz:thm:inhomogeneous-variation}{twierdzenia
+o wariacji stałych dla układów niejednorodnych} (RRZ-14).
+Na każdym z przedziałów ciągłości \(u\), gdy \(x\) jest
+rozwiązaniem, po zróżniczkowaniu \(\Phi(s,t)x(t)\) mamy
+\[
+ \frac{\mathrm d}{\mathrm dt}(\Phi(s,t)x(t))
+ =\Phi(s,t)B(t)u(t).
+\]
+Całkując kawałkami od \(s\) do \(t\) i korzystając
+z ciągłości stanu, otrzymujemy przedstawienie z tezy.
+Odwrotnie, prawa strona tego wzoru jest ciągła,
+na przedziałach ciągłości wejścia spełnia równanie
+przez regułę Leibniza i przyjmuje wartość \(x_s\) w \(s\).
+Każde rozwiązanie ma tę samą postać.
+\end{proof}
+
+\begin{definicja}[Zależny od czasu układ dyskretny]
+\label{def:ts08-disc}
+Dla całkowitych \(k\ge0\) niech będą zadane macierze
+\(A_k,B_k,C_k,D_k\) odpowiednich rozmiarów.
+Rozważamy
+\[
+ x_{k+1}=A_kx_k+B_ku_k,\qquad y_k=C_kx_k+D_ku_k.
+\]
+Dla całkowitych \(k\ge j\ge0\) definiujemy
+\[
+ \Phi(k,j)=
+ \begin{cases}
+ I_n,&k=j,\\
+ A_{k-1}A_{k-2}\cdots A_j,&k>j.
+ \end{cases}
+\]
+Macierze \(A_k\) nie muszą być odwracalne; nie definiujemy
+w ogólności \(\Phi(j,k)\) dla \(j<k\).
+\end{definicja}
+
+\begin{stwierdzenie}[Odpowiedź dyskretna i składanie przejść]
+\label{prop:ts08-disc-variation}
+Dla \(k\ge l\ge j\) zachodzi
+\(\Phi(k,l)\Phi(l,j)=\Phi(k,j)\).
+Przy danym \(x_j\in\mathbb K^n\) i ciągu sterowań
+rozwiązanie ma postać
+\[
+ x_k=\Phi(k,j)x_j+
+        \sum_{r=j}^{k-1}\Phi(k,r+1)B_ru_r
+        \qquad(k\ge j).
+\]
+\end{stwierdzenie}
+\begin{proof}
+Pierwsza równość wynika z połączenia uporządkowanych
+iloczynów, z uwzględnieniem iloczynów pustych.
+Druga dla \(k=j\) daje stan początkowy. Jeżeli zachodzi
+dla \(k\), to z \(A_k\Phi(k,r)=\Phi(k+1,r)\) otrzymujemy
+\[
+ \begin{aligned}
+ x_{k+1}&=\Phi(k+1,j)x_j+
+       \sum_{r=j}^{k-1}\Phi(k+1,r+1)B_ru_r+B_ku_k\\
+ &=\Phi(k+1,j)x_j+
+       \sum_{r=j}^{k}\Phi(k+1,r+1)B_ru_r,
+ \end{aligned}
+\]
+ponieważ \(\Phi(k+1,k+1)=I_n\). To kończy indukcję.
+\end{proof}
+
+\begin{przyklad}[Kolejność przejść w czasie dyskretnym]
+\label{prz:ts08-order}
+Niech
+\[
+ A_0=\begin{pmatrix}0&1\\0&0\end{pmatrix},
+ \qquad A_1=\begin{pmatrix}0&0\\1&0\end{pmatrix}.
+\]
+Wtedy \(\Phi(2,0)=A_1A_0=\operatorname{diag}(0,1)\),
+natomiast \(A_0A_1=\operatorname{diag}(1,0)\).
+Dla stanu początkowego \(e_2=(0,1)^\mathsf T\) i bez
+wymuszenia dostajemy \(x_1=e_1\), \(x_2=e_2\);
+odwrócenie kolejności dałoby wektor zerowy.
+Macierz \(\Phi(2,0)\) jest osobliwa, więc przejścia nie
+można odwrócić. W układzie ciągłym odwracalność przejścia
+wynika natomiast z jednoznaczności ewolucji również wstecz.
+\end{przyklad}
+
+\section{Osiągalność i gramiany sterowalności}
+\label{sec:ts08-reach}
+
+\begin{definicja}[Gramian stanu końcowego]
+\label{def:ts08-reach-gramian}
+Na ciągłym horyzoncie \([s,T]\subset I\), \(s<T\),
+definiujemy liniowe odwzorowanie osiągalności
+\[
+ L_{s,T}u=\int_s^T\Phi(T,r)B(r)u(r)\,\mathrm dr
+\]
+z przestrzeni przedziałami ciągłych wejść do \(\mathbb K^n\)
+oraz
+\[
+ W_{\mathrm c}(s,T)=
+ \int_s^T\Phi(T,r)B(r)B(r)^*\Phi(T,r)^*\,\mathrm dr.
+\]
+W czasie dyskretnym, dla całkowitych \(N>j\ge0\),
+definiujemy odpowiednio
+\[
+ \begin{aligned}
+ L_{j,N}(u_j,\ldots,u_{N-1})
+ &=\sum_{r=j}^{N-1}\Phi(N,r+1)B_ru_r,\\
+ W_{\mathrm c}(j,N)
+ &=\sum_{r=j}^{N-1}\Phi(N,r+1)B_rB_r^*\Phi(N,r+1)^*.
+ \end{aligned}
+\]
+W obu przypadkach gramian jest macierzą hermitowską
+stopnia \(n\). Osiągalność wszystkich stanów na danym
+horyzoncie oznacza surjektywność odwzorowania \(L\).
+\end{definicja}
+
+\begin{twierdzenie}[Kryterium osiągalności i stany osiągalne]
+\label{thm:ts08-reach-gramian}
+W obydwu rodzajach czasu zachodzi
+\[
+ W_{\mathrm c}\ge0,\qquad
+ \operatorname{im}L=\operatorname{im}W_{\mathrm c}.
+\]
+W szczególności osiągalność wszystkich stanów na danym
+horyzoncie jest równoważna \(W_{\mathrm c}>0\).
+Z dowolnego stanu początkowego \(x_s\) (lub \(x_j\))
+osiągalne są dokładnie stany w przestrzeni afinicznej
+\(\Phi(T,s)x_s+\operatorname{im}W_{\mathrm c}\)
+(odpowiednio \(\Phi(N,j)x_j+\operatorname{im}W_{\mathrm c}\)).
+\end{twierdzenie}
+\begin{proof}
+W czasie ciągłym dla \(v\in\mathbb K^n\)
+\[
+ v^*W_{\mathrm c}v=
+ \int_s^T\|B(r)^*\Phi(T,r)^*v\|_2^2\,\mathrm dr\ge0.
+\]
+Hermitowskość wynika z definicji, a ciągłość funkcji
+podcałkowej daje równoważność
+\[
+ v\in\ker W_{\mathrm c}\quad\Longleftrightarrow\quad
+ B(r)^*\Phi(T,r)^*v=0\quad\text{dla każdego }r\in[s,T].
+\]
+Taki wektor jest prostopadły do \(L_{s,T}u\)
+dla każdego wejścia przez definicję \(L_{s,T}\).
+Odwrotnie, jeśli \(v\perp\operatorname{im}L_{s,T}\),
+wybierzmy dopuszczalne ciągłe wejście
+\(u(r)=B(r)^*\Phi(T,r)^*v\).
+Wówczas \(L_{s,T}u=W_{\mathrm c}v\), a
+\(v^*W_{\mathrm c}v=0\), więc \(v\in\ker W_{\mathrm c}\).
+W skończenie wymiarowej przestrzeni
+\((\operatorname{im}L)^{\perp\perp}=\operatorname{im}L\)
+(niezależnie od wymiaru dziedziny \(L\)).
+Dla hermitowskiej macierzy \(W_{\mathrm c}\) mamy
+\((\ker W_{\mathrm c})^\perp=\operatorname{im}W_{\mathrm c}\).
+To dowodzi równości obrazów.
+
+W czasie dyskretnym ten sam rachunek ma postać sumy
+\[
+ v^*W_{\mathrm c}v
+ =\sum_{r=j}^{N-1}\|B_r^*\Phi(N,r+1)^*v\|_2^2.
+\]
+Równoważność jąder i prostopadłości sprawdzamy
+przez wybór \(u_r=B_r^*\Phi(N,r+1)^*v\).
+Pozostała część argumentu przebiega identycznie.
+Opis stanów dla dowolnego stanu początkowego wynika ze
+Stwierdzeń~\ref{prop:ts08-variation} i~\ref{prop:ts08-disc-variation}.
+\end{proof}
+
+\begin{twierdzenie}[Minimalna energia także przy osobliwym gramianie]
+\label{thm:ts08-min-energy}
+Niech \(d\in\operatorname{im}W_{\mathrm c}\) będzie różnicą
+żądanego stanu końcowego i stanu końcowego bez wymuszenia.
+Na podprzestrzeni \(E=\operatorname{im}W_{\mathrm c}\) niech
+\(W_E\colon E\to E\) będzie ograniczeniem gramianu.
+Jest ono odwracalne (także dla \(E=\{0\}\)).
+Połóżmy \(v=W_E^{-1}d\). Wśród sterowań spełniających
+\(Lu=d\) minimalna energia wynosi
+\[
+ d^*W_E^{-1}d;
+\]
+optymalne sterowanie ciągłe i dyskretne to odpowiednio
+\[
+ \begin{aligned}
+ u_*(r)&=B(r)^*\Phi(T,r)^*v &&(s\le r\le T),\\
+ u_{*,r}&=B_r^*\Phi(N,r+1)^*v &&(j\le r<N).
+ \end{aligned}
+\]
+Przez energię sterowania rozumiemy odpowiednio
+\(\int_s^T\|u(r)\|_2^2\,\mathrm dr\) i
+\(\sum_{r=j}^{N-1}\|u_r\|_2^2\).
+Minimum jest jednoznaczne w czasie dyskretnym, a w czasie
+ciągłym z dokładnością do równości prawie wszędzie.
+Jeśli \(d\notin E\), przejście nie jest możliwe.
+\end{twierdzenie}
+\begin{proof}
+Ponieważ \(W_{\mathrm c}\ge0\), z rozkładu ortogonalnego
+\(\mathbb K^n=\ker W_{\mathrm c}\oplus E\) wynika
+odwracalność ograniczenia do \(E\).
+Dla \(E=\{0\}\) przyjmujemy jedyne odwzorowanie
+przestrzeni zerowej na siebie jako bijekcję.
+Ze wzorów na \(L,W_{\mathrm c}\) bezpośrednio otrzymujemy
+\(Lu_*=W_{\mathrm c}v=d\).
+Każde inne sterowanie spełniające ten sam warunek
+ma postać \(u_*+h\), gdzie \(Lh=0\).
+W czasie ciągłym
+\[
+ \int_s^T u_*(r)^*h(r)\,\mathrm dr
+ =v^*\int_s^T\Phi(T,r)B(r)h(r)\,\mathrm dr
+ =v^*Lh=0.
+\]
+Wobec tego energia \(u_*+h\) jest sumą energii \(u_*\)
+i energii \(h\); pierwsza wynosi
+\(v^*W_{\mathrm c}v=d^*W_E^{-1}d\).
+Druga jest nieujemna i znika dokładnie wtedy, gdy \(h=0\)
+prawie wszędzie. W czasie dyskretnym zastępujemy całki
+skończonymi sumami i uzyskujemy ten sam wynik oraz
+punktową jedyność, ponieważ każdy składnik energii
+\(h\) jest nieujemny.
+Nieosiągalność poza \(E\) wynika z
+Twierdzenia~\ref{thm:ts08-reach-gramian}.
+\end{proof}
+
+\section{Obserwowalność i rekonstrukcja stanu}
+\label{sec:ts08-observe}
+
+\begin{definicja}[Gramian obserwowalności]
+\label{def:ts08-obs-gramian}
+Dla tych samych horyzontów definiujemy
+\[
+ \begin{aligned}
+ W_{\mathrm o}(s,T)
+ &=\int_s^T\Phi(r,s)^*C(r)^*C(r)\Phi(r,s)\,\mathrm dr,\\
+ W_{\mathrm o}(j,N)
+ &=\sum_{r=j}^{N-1}\Phi(r,j)^*C_r^*C_r\Phi(r,j).
+ \end{aligned}
+\]
+W modelu dyskretnym używamy obserwacji w chwilach
+\(j,j+1,\ldots,N-1\), bez obserwacji w chwili \(N\).
+Obserwowalność na horyzoncie oznacza jednoznaczną
+możliwość odzyskania stanu początkowego ze wszystkich
+tych obserwacji, przy znanym wejściu.
+\end{definicja}
+
+\begin{twierdzenie}[Energia obserwacji i odtwarzanie]
+\label{thm:ts08-observe}
+Oba gramiany są hermitowskie i nieujemnie określone.
+Stan można jednoznacznie odtworzyć dokładnie wtedy,
+gdy odpowiedni \(W_{\mathrm o}>0\).
+Jeśli wejścia są znane, niech \(\widetilde y\) oznacza
+wyjście pomniejszone o człon bezpośredni i odpowiedź
+od zerowego stanu początkowego. W przypadku dodatnio
+określonego gramianu mamy
+\[
+ \begin{aligned}
+ x_s&=W_{\mathrm o}(s,T)^{-1}
+       \int_s^T\Phi(r,s)^*C(r)^*\widetilde y(r)\,\mathrm dr,\\
+ x_j&=W_{\mathrm o}(j,N)^{-1}
+       \sum_{r=j}^{N-1}\Phi(r,j)^*C_r^*\widetilde y_r.
+ \end{aligned}
+\]
+Jeśli gramian jest osobliwy, obserwacje wyznaczają stan
+z dokładnością do dodania elementu \(\ker W_{\mathrm o}\).
+\end{twierdzenie}
+\begin{proof}
+Wyjaśnijmy najpierw znaczenie skorygowanych obserwacji.
+Ze Stwierdzenia~\ref{prop:ts08-variation} wynika
+\[
+ \widetilde y(r)
+ =y(r)-D(r)u(r)-
+ C(r)\int_s^r\Phi(r,\xi)B(\xi)u(\xi)\,\mathrm d\xi
+ =C(r)\Phi(r,s)x_s.
+\]
+Dyskretny wzór analogicznie, z
+\(\widetilde y_r=y_r-D_ru_r-
+ C_r\sum_{\xi=j}^{r-1}\Phi(r,\xi+1)B_\xi u_\xi\),
+daje \(\widetilde y_r=C_r\Phi(r,j)x_j\).
+W obu przypadkach te same skorygowane obserwacje dwóch
+stanów oznaczają, że ich różnica \(v\) wytwarza wyjście
+identycznie zerowe.
+W czasie ciągłym
+\[
+ v^*W_{\mathrm o}v
+ =\int_s^T\|C(r)\Phi(r,s)v\|_2^2\,\mathrm dr,
+\]
+a w czasie dyskretnym analogicznie
+\(v^*W_{\mathrm o}v=\sum_{r=j}^{N-1}
+\|C_r\Phi(r,j)v\|_2^2\).
+Macierze są hermitowskie i nieujemnie określone,
+a zerowy energia obserwacji jest równoważna zerowaniu
+wszystkich skorygowanych wyjść; w czasie ciągłym
+używamy ciągłości \(C(r)\Phi(r,s)v\).
+Zatem jądro gramianu jest dokładnie podprzestrzenią
+nierozróżnialnych różnic stanów.
+Wzory rekonstrukcji otrzymujemy przez pomnożenie
+skorygowanej obserwacji przez
+\(\Phi(r,s)^*C(r)^*\) (odpowiednio
+\(\Phi(r,j)^*C_r^*\)), scałkowanie lub zsumowanie
+i odwrócenie gramianu.
+\end{proof}
+
+\section{Równania różniczkowe i rekurencje gramianów}
+\label{sec:ts08-gramian-eq}
+
+\begin{stwierdzenie}[Równania gramianów zależnych od czasu]
+\label{prop:ts08-gramian-eqs}
+Dla ciągłych współczynników i \(s<T\) zachodzą
+\[
+ \begin{aligned}
+ \partial_T W_{\mathrm c}(s,T)&=
+ A(T)W_{\mathrm c}(s,T)+W_{\mathrm c}(s,T)A(T)^*
+ +B(T)B(T)^*,\\
+ -\partial_s W_{\mathrm o}(s,T)&=
+ A(s)^*W_{\mathrm o}(s,T)+W_{\mathrm o}(s,T)A(s)
+ +C(s)^*C(s),
+ \end{aligned}
+\]
+z warunkami \(W_{\mathrm c}(s,s)=W_{\mathrm o}(T,T)=0\).
+W czasie dyskretnym
+\[
+ \begin{aligned}
+ W_{\mathrm c}(j,N+1)&=A_N W_{\mathrm c}(j,N)A_N^*
+                        +B_NB_N^*,\\
+ W_{\mathrm o}(j,N)&=C_j^*C_j+
+                       A_j^*W_{\mathrm o}(j+1,N)A_j,
+ \end{aligned}
+\]
+gdzie puste sumy dają \(W_{\mathrm c}(j,j)=W_{\mathrm o}(N,N)=0\).
+\end{stwierdzenie}
+\begin{proof}
+Przyjmijmy ustalone \(s\) i zmienne \(T\).
+Ciągłość \(A,B\) oraz różniczkowalność macierzy
+przejścia pozwalają zastosować regułę Leibniza.
+Składnik pochodzący z górnej granicy całki to
+\(B(T)B(T)^*\), gdyż \(\Phi(T,T)=I_n\).
+Pochodna integrandu to
+\[
+ A(T)\Phi(T,r)B(r)B(r)^*\Phi(T,r)^*
+ +\Phi(T,r)B(r)B(r)^*\Phi(T,r)^*A(T)^*.
+\]
+Wyłączając macierz \(A(T)\) i jej sprzężenie przed
+odpowiednie całki, uzyskujemy pierwsze równanie.
+Dla gramianu obserwowalności różniczkujemy względem
+dolnej granicy \(s\), korzystając z
+\(\partial_s\Phi(r,s)=-\Phi(r,s)A(s)\).
+Składnik brzegowy jest równy \(-C(s)^*C(s)\),
+pozostałe dwa dają \(-A(s)^*W_{\mathrm o}\)
+i \(-W_{\mathrm o}A(s)\).
+W czasie dyskretnym rozdzielamy odpowiednie sumy:
+w pierwszej ostatni wyraz \(r=N\), a dla pozostałych
+wyrazów używamy \(\Phi(N+1,r+1)=A_N\Phi(N,r+1)\).
+W drugiej oddzielamy pierwszy wyraz \(r=j\), a
+dla pozostałych używamy \(\Phi(r,j)=\Phi(r,j+1)A_j\).
+Daje to oba równania z tezy.
+\end{proof}
+
+\section{Przykłady: rząd chwilowy a własność na horyzoncie}
+\label{sec:ts08-frozen}
+
+\begin{przyklad}[Zmienna orientacja wejścia i pomiaru]
+\label{prz:ts08-growing-rank}
+Rozważmy ciągły układ rzeczywisty z \(A(t)=0_{2\times2}\),
+\(B(t)=(1,t)^\mathsf T\), \(C(t)=(1,t)\), \(D(t)=0\).
+Macierz przejścia to \(I_2\).
+Na horyzoncie \([0,T]\), \(T>0\), oba gramiany są równe:
+\[
+ W_{\mathrm c}(0,T)=W_{\mathrm o}(0,T)=
+ \begin{pmatrix}T&T^2/2\\T^2/2&T^3/3\end{pmatrix}.
+\]
+Wiodący minor wynosi \(T>0\), wyznacznik to
+\(T^4/12>0\); macierze są dodatnio określone.
+Mimo to dla każdej ustalonej chwili \(t\) macierze
+sterowalności \([B(t),A(t)B(t)]\) i obserwowalności
+\([C(t)^\mathsf T,(C(t)A(t))^\mathsf T]^\mathsf T\)
+mają rząd jeden. Warunki dla układu o zamrożonych
+współczynnikach nie są więc konieczne do
+osiągalności i obserwowalności na całym horyzoncie.
+Rachunek gramianu wynika bezpośrednio z całki
+\(\int_0^T(1,r)^\mathsf T(1,r)\,\mathrm dr\).
+\end{przyklad}
+
+\begin{przyklad}[Pełne rzędy chwilowe bez osiągalności i obserwowalności]
+\label{prz:ts08-rotating-hidden}
+Niech
+\[
+ J=\begin{pmatrix}0&-1\\1&0\end{pmatrix},\qquad
+ R(t)=\begin{pmatrix}\cos t&-\sin t\\\sin t&\cos t\end{pmatrix}.
+\]
+Przyjmijmy \(A(t)=J\), \(B(t)=R(t)e_1\),
+\(C(t)=e_1^\mathsf TR(-t)\), \(D(t)=0\),
+gdzie \(e_1=(1,0)^\mathsf T\).
+Mamy \(R'(t)=JR(t)\), \(R(0)=I_2\), a zatem
+\(\Phi(t,s)=R(t-s)\).
+Ponieważ \(J\) obraca niezerowy wektor o kąt prosty,
+\(B(t)\) i \(JB(t)\) są liniowo niezależne;
+także wiersze \(C(t)\), \(C(t)J\) są liniowo niezależne.
+Dla każdego zamrożonego czasu obie macierze kryterium
+Kalmana mają więc pełny rząd.
+
+Jednak na horyzoncie \([s,T]\) mamy dla \(r\in[s,T]\)
+\[
+ \Phi(T,r)B(r)=R(T)e_1,\qquad
+ C(r)\Phi(r,s)=e_1^\mathsf TR(-s).
+\]
+Pierwsze wyrażenie nie zależy od \(r\), podobnie drugie.
+Otrzymujemy zatem
+\[
+ \begin{aligned}
+ W_{\mathrm c}(s,T)&=(T-s)R(T)e_1e_1^\mathsf TR(T)^\mathsf T,\\
+ W_{\mathrm o}(s,T)&=(T-s)R(s)e_1e_1^\mathsf TR(s)^\mathsf T.
+ \end{aligned}
+\]
+Obie macierze mają rząd jeden. Zatem nie wystarcza
+pełny rząd kryterium Kalmana w każdej zamrożonej chwili.
+Możemy jednak obliczyć minimalną energię osiągalnego
+przejścia od zera do \(d=\gamma R(T)e_1\), gdzie
+\(\gamma\in\mathbb R\). Ograniczenie gramianu do jego
+jednowymiarowego obrazu jest mnożeniem przez \(T-s\).
+Z Twierdzenia~\ref{thm:ts08-min-energy} mamy
+\[
+ v=\frac{\gamma}{T-s}R(T)e_1,
+ \qquad u_*(r)=\frac{\gamma}{T-s}
+       \quad(s\le r\le T),
+ \qquad E_{\min}=\frac{\gamma^2}{T-s}.
+\]
+Inne kierunki stanu końcowego poza tą prostą są nieosiągalne.
+Przykład ilustruje, że istotne jest łączne działanie
+ewolucji stanu i zmiennej orientacji wejścia lub pomiaru.
+\end{przyklad}
+
+\section{Jednostajna stabilność wykładnicza}
+\label{sec:ts08-stability}
+
+\begin{definicja}[Jednostajny zanik]
+\label{def:ts08-ues}
+Niech współczynniki ciągłego układu jednorodnego
+będą określone na półosi \([0,\infty)\), z macierzą przejścia
+\(\Phi\) (ciągłość na półosi rozumiemy jednostronnie w zerze).
+Nazywamy układ \emph{jednostajnie wykładniczo stabilnym},
+jeśli istnieją \(M\ge1\), \(\alpha>0\) takie, że
+\[
+ \|\Phi(t,s)\|_2\le M e^{-\alpha(t-s)}
+ \qquad(0\le s\le t).
+\]
+W czasie dyskretnym wymaga się istnienia \(M\ge1\),
+\(r\in(0,1)\) takich, że
+\[
+ \|\Phi(k,j)\|_2\le Mr^{k-j}
+ \qquad(k\ge j\ge0).
+\]
+Stałe nie zależą od chwili początkowej: jest to istota
+jednostajności.
+\end{definicja}
+
+\begin{twierdzenie}[Jednostajne kryterium Lapunowa]
+\label{thm:ts08-lyap}
+Dla ciągłego układu \(x'=A(t)x\), gdzie \(A\) jest ciągła
+na \([0,\infty)\), załóżmy istnienie hermitowskiej
+funkcji macierzowej \(P\) klasy \(C^1\) i stałych
+\(0<c\le C_0\), \(\eta>0\) takich, że
+\[
+ cI_n\le P(t)\le C_0I_n,\qquad
+ P'(t)+A(t)^*P(t)+P(t)A(t)\le-\eta I_n
+ \qquad(t\ge0).
+\]
+Wówczas zachodzi jednostajna stabilność wykładnicza
+z oszacowaniem
+\[
+ \|\Phi(t,s)\|_2\le\sqrt{C_0/c}\,
+             e^{-\eta(t-s)/(2C_0)}.
+\]
+W czasie dyskretnym wystarcza istnienie hermitowskiego
+ciągu \(P_k\) i stałych \(0<c\le C_0\), \(\eta>0\)
+takich, że dla wszystkich \(k\ge0\)
+\[
+ cI_n\le P_k\le C_0I_n,\qquad
+ A_k^*P_{k+1}A_k-P_k\le-\eta I_n.
+\]
+\end{twierdzenie}
+\begin{proof}
+Dla dowolnego rozwiązania jednorodnego i
+\(V(t)=x(t)^*P(t)x(t)\) mamy
+\[
+ c\|x(t)\|_2^2\le V(t)\le C_0\|x(t)\|_2^2,
+ \qquad V'(t)\le-\eta\|x(t)\|_2^2
+                  \le-\frac\eta{C_0}V(t).
+\]
+Funkcja \(t\mapsto e^{\eta t/C_0}V(t)\) jest więc
+nierosnąca. Zatem dla \(t\ge s\)
+\[
+ \|x(t)\|_2^2\le\frac{C_0}{c}
+ e^{-\eta(t-s)/C_0}\|x(s)\|_2^2.
+\]
+Ponieważ \(x(s)\) jest dowolne, spierwiastkowanie
+i definicja normy operatorowej dają tezę.
+
+W czasie dyskretnym dla \(V_k=x_k^*P_kx_k\)
+mamy \(V_{k+1}-V_k\le-\eta\|x_k\|_2^2\).
+Możemy zastąpić \(\eta\) przez
+\(\eta_0=\min(\eta,C_0/2)>0\), stąd
+\[
+ V_{k+1}\le(1-\eta_0/C_0)V_k.
+\]
+Iteracja i obie nierówności dla \(P_k\) dają
+\[
+ \|\Phi(k,j)\|_2\le\sqrt{C_0/c}\,
+       (1-\eta_0/C_0)^{(k-j)/2}.
+\]
+Jest to wymagana jednostajna ocena wykładnicza.
+\end{proof}
+
+\begin{twierdzenie}[Konstrukcja jednostajnej funkcji Lapunowa]
+\label{thm:ts08-lyap-converse}
+Załóżmy, że układ ciągły jest jednostajnie wykładniczo
+stabilny, a ciągła macierz \(A(t)\) jest jednostajnie
+ograniczona na \([0,\infty)\). Wówczas funkcja
+\[
+ P(s)=\int_s^\infty\Phi(t,s)^*\Phi(t,s)\,\mathrm dt
+ \qquad(s\ge0)
+\]
+jest klasy \(C^1\) (z pochodną prawostronną w zerze)
+i spełnia
+\[
+ cI_n\le P(s)\le C_0I_n,\qquad
+ P'(s)+A(s)^*P(s)+P(s)A(s)=-I_n
+\]
+dla pewnych wspólnych \(0<c\le C_0\).
+Dla dyskretnego układu jednostajnie wykładniczo
+stabilnego analogiczny ciąg
+\[
+ P_j=\sum_{k=j}^\infty\Phi(k,j)^*\Phi(k,j)
+\]
+spełnia \(I_n\le P_j\le C_0I_n\) i
+\(P_j-A_j^*P_{j+1}A_j=I_n\).
+\end{twierdzenie}
+\begin{proof}
+W czasie ciągłym, z definicji jednostajnej stabilności,
+\(\|\Phi(t,s)\|_2\le Me^{-\alpha(t-s)}\).
+Całka jest bezwzględnie zbieżna,
+a \(P(s)\le (M^2/(2\alpha))I_n\).
+Niech \(L=\sup_{t\ge0}\|A(t)\|_2<\infty\).
+Oszacowanie szeregu Peana--Bakera z
+\atlasref{RRZ-13::rrz:thm:peano-baker}{twierdzenia
+o szeregu Peana--Bakera} daje także dla przejścia wstecz
+\(\|\Phi(s,t)\|_2\le e^{L(t-s)}\) przy \(t\ge s\).
+Ponieważ \(v=\Phi(s,t)\Phi(t,s)v\),
+\[
+ \|\Phi(t,s)v\|_2\ge e^{-L(t-s)}\|v\|_2.
+\]
+Całkując ten kwadrat tylko po \([s,s+1]\), uzyskujemy
+\[
+ v^*P(s)v\ge c\|v\|_2^2,\qquad
+ c=\int_0^1e^{-2Lr}\,\mathrm dr>0
+\]
+(także gdy \(L=0\)).
+W zerze potrzebne własności przejścia wynikają z
+ciągłości jednostronnej, na przykład przez ciągłe
+przedłużenie \(A\) stałą macierzą \(A(0)\) na czasy ujemne.
+
+Aby uzasadnić różniczkowalność bez dowolnej zamiany pochodnej
+i całki niewłaściwej, dla \(h\) z \(s+h\ge0\) korzystamy
+z własności składania przejść:
+\[
+ P(s)=\int_s^{s+h}\Phi(t,s)^*\Phi(t,s)\,\mathrm dt
+       +\Phi(s+h,s)^*P(s+h)\Phi(s+h,s).
+\]
+Dla \(h<0\) całkę rozumiemy z odwróconą orientacją;
+równość wynika wtedy z rozcięcia całki od \(s+h\) do
+nieskończoności w punkcie \(s\). Odwracalność przejścia
+pozwala zapisać
+\[
+ \begin{aligned}
+ P(s+h)=\Phi(s,s+h)^*
+ \left(P(s)-\int_s^{s+h}\Phi(t,s)^*\Phi(t,s)\,\mathrm dt\right)
+ \Phi(s,s+h).
+ \end{aligned}
+\]
+Gdy \(h\to0\), całka w nawiasie wynosi \(hI_n+o(h)\)
+z ciągłości integrandu, a
+\(\Phi(s,s+h)=I_n-hA(s)+o(h)\)
+z równania dla pochodnej względem drugiej zmiennej.
+Wszystkie symbole \(o(h)\) odnoszą się do normy operatorowej.
+Po wymnożeniu
+\[
+ P(s+h)=P(s)-h\bigl(I_n+A(s)^*P(s)+P(s)A(s)\bigr)+o(h).
+\]
+Otrzymujemy tę samą pochodną z obu stron (w zerze z prawej).
+Wzór na pochodną, ciągłość \(A\) i różniczkowalność \(P\)
+dają klasę \(C^1\) i równanie z tezy.
+
+W czasie dyskretnym ograniczenie przez szereg
+geometryczny daje
+\(P_j\le (M^2/(1-r^2))I_n\), a pierwszy składnik
+\(\Phi(j,j)^*\Phi(j,j)=I_n\) zapewnia oszacowanie dolne.
+Oddzielając go od szeregu i stosując
+\(\Phi(k,j)=\Phi(k,j+1)A_j\) dla \(k\ge j+1\),
+otrzymujemy \(P_j=I_n+A_j^*P_{j+1}A_j\).
+\end{proof}
+
+\begin{przyklad}[Dodatni zanik nie musi być jednostajny]
+\label{prz:ts08-not-uniform}
+Skalarny układ \(x'(t)=-x(t)/(1+t)\) ma na półosi
+macierz przejścia
+\[
+ \Phi(t,s)=\frac{1+s}{1+t}\qquad(t\ge s\ge0).
+\]
+Różniczkowanie względem \(t\) i podstawienie \(t=s\) sprawdzają równanie i warunek początkowy. Dla każdego ustalonego \(s\) rozwiązanie dąży do zera
+przy \(t\to\infty\), ale nie zachodzi jednostajna
+stabilność wykładnicza: dla \(s=0\) nierówność
+\(1/(1+t)\le Me^{-\alpha t}\) jest niemożliwa,
+ponieważ \(e^{\alpha t}/(1+t)\to\infty\).
+Nawet jednostajny zanik względem samej różnicy czasu
+nie zachodzi: dla \(t=2s+1\) mamy \(\Phi(t,s)=1/2\),
+podczas gdy \(t-s=s+1\to\infty\).
+Przykład pokazuje, dlaczego stałe w kryterium
+Lapunowa muszą być jednostajne względem czasu.
+\end{przyklad}
+
+\section{Podsumowanie}
+\label{sec:ts08-summary}
+
+Macierz przejścia przedstawia ewolucję jednorodną
+i umożliwia obliczenie odpowiedzi na wejście.
+Skończone gramiany charakteryzują osiągalność i obserwowalność
+na konkretnym horyzoncie; nawet dla osobliwego gramianu
+można wyznaczyć minimalną energię każdego osiągalnego przejścia.
+Warunki rzędu dla współczynników zamrożonych w chwili
+nie zastępują tych kryteriów. Jednostajna stabilność
+wykładnicza wymaga wspólnych stałych dla wszystkich
+chwil początkowych; jej wystarczające kryterium podaliśmy
+za pomocą zależnej od czasu formy kwadratowej.
+W następnym rozdziale przejdziemy do projektowania sprzężeń
+od stanu i obserwatorów.

@@ -1,0 +1,3 @@
+# AT-10/24 — uzgodnienie po scaleniu 15.12.2026
+
+PR #72 scalony: 8a97e53da72e8559f0092919c4953abf129b94db; PR #67 również zamknięty ze statusem merged. Kandydat 9381fc3598e7a70a9dc43f408c97036a971ca0f1. Końcowe bramki notacji 49571217605, gradacji 49571217623 i zwartości ciągowej 49571217643 PASS. Delta do zatwierdzonego kandydata obejmuje wyłącznie równoległe raporty RTPC i rejestr wejść niekompilacyjnych. CI/PDF 49569288735, resolver 49568402593 oraz PDF 16895022767 zachowują ważność w zakresie AT. Bez ponawiania matematyki, kompilacji i resolvera. Zmieniono wyłącznie status integracji w trzech rejestrach źródłowych AT-10/24; czwarty rejestr CI/PDF pozostaje aktualny bez zmiany. Globalne S, niejawny graf, archiwa i ręczna kontrola aplikacji odrębnie.

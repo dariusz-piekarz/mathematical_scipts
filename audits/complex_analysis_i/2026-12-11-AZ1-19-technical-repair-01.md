@@ -1,0 +1,3 @@
+# AZ1-19 — naprawa testu technicznego
+
+CI 48888421823 na b0522c636ecd8b86721e9b1ea8db18a8db38aa09: wszystkie 22 poprzednie zestawy testów PASS, listings PASS, terminologia 48888421869 PASS. Nowy test AZ1-19 FAIL/ERROR: adaptacja wzorca zastąpiła ścieżkę poprzednika AZ1-28 przez nieistniejące 19-twierdzenie-riemanna-o-odwzorowaniu.tex. Poprawiono ścieżkę poprzednika na 28- oraz sprawdzanie nieobecności szkicu na 19-. Test c233fa84afb78a1d3755f0310a26c28bc31cd396 → 7ff4af8e74a36008cfbc816aecfd1b962820bc67, obie kopie identyczne. Nie zmieniono żadnej asercji liczbowej, warunków resolvera, workflow, źródła matematycznego ani wcześniejszych testów. Kompilacja w nieudanym przebiegu pominięta; następny przebieg wymagany. Odbiór 2+1 na niezmienionym blobie zachowany.

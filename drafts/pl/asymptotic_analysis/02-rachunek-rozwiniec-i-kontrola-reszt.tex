@@ -1,0 +1,570 @@
+% ASY-02
+\chapter[Rachunek rozwinięć i kontrola reszt]{Działania na rozwinięciach, składanie, odwracanie i różniczkowanie}
+\chaptermark{Rachunek rozwinięć i kontrola reszt}
+\label{asy:ch:asymptotic-calculus}
+\providecommand{\atlasref}[2]{#2}
+
+W rozdziale \ref{asy:ch:poincare-scales}
+rozróżniliśmy warunki reszty w ustalonym i następnym
+rzędzie. Tutaj obliczamy konkretne stałe błędu
+dla rozwinięć potęgowych, sprawdzamy warunki
+składania i odwracania funkcji, a następnie
+przenosimy reszty przez różniczkowanie i całkowanie.
+Ogólny rachunek symboli Landaua należy do
+\atlasref{AM1-27::ma1:thm:landau-algebra}{AM1-27}.
+Analiza kiełków należących do ciał Hardiego oraz formalny rachunek
+różniczkowy są rozwinięte w ANI1-46 i DA-22;
+odnosimy ich wyniki do konkretnych oszacowań.
+
+\section{Skończenie obcięty rachunek algebraiczny}
+
+\begin{definicja}[Dane rozwinięcia z jawną resztą]
+\label{asy:def:jet-remainder-data}
+Dla ustalonego $N\in\mathbb N_0$,
+$0<\delta\le1$ i parametru $\lambda\in\Lambda$
+rozważamy
+\[
+ f(x,\lambda)=A(x,\lambda)+r_f(x,\lambda),\qquad
+ A(x,\lambda)=\sum_{k=0}^N a_k(\lambda)x^k,
+ \qquad |r_f|\le C_f|x|^{N+1}
+\]
+dla $0<|x|\le\delta$, z ograniczonymi
+współczynnikami i stałymi niezależnymi od
+parametru. Przyjmujemy
+$L_A=\sum_{k=0}^N\sup_\Lambda|a_k|$.
+Przez $[P]_{\le N}$ oznaczamy wielomian
+otrzymany przez usunięcie monomów stopnia
+większego od $N$. Można ograniczyć zbiór
+zmiennej $x$ do dodatniego półprzedziału,
+o ile każde używane podstawienie leży
+w rzeczywistym zbiorze określenia funkcji.
+\end{definicja}
+
+\begin{twierdzenie}[Iloczyn z dokładną kontrolą ucięcia]
+\label{asy:thm:truncated-product-bound}
+Niech $f=A+r_f$ oraz $g=B+r_g$
+spełniają \ref{asy:def:jet-remainder-data}
+z tym samym $N,\delta,\Lambda$.
+Wówczas
+\[
+ fg=[AB]_{\le N}+R,\qquad
+ |R|\le
+ (L_A C_g+L_B C_f+C_f C_g+L_A L_B)|x|^{N+1}.
+\]
+Współczynnik przy $x^k$, $0\le k\le N$,
+wynosi $\sum_{i=0}^k a_i b_{k-i}$.
+\end{twierdzenie}
+\begin{proof}
+Dla $|x|\le1$ zachodzą $|A|\le L_A$,
+$|B|\le L_B$. Mamy dokładne rozbicie
+\[
+ fg-[AB]_{\le N}=A r_g+B r_f+r_f r_g+
+                     (AB-[AB]_{\le N}).
+\]
+Dla pierwszych trzech składników mamy
+\[
+ \begin{split}
+ |A r_g|&\le L_A C_g|x|^{N+1},\\
+ |B r_f|&\le L_B C_f|x|^{N+1},\\
+ |r_f r_g|&\le C_f C_g|x|^{2N+2}\le C_f C_g|x|^{N+1}.
+ \end{split}
+\]
+Suma modułów współczynników iloczynu $AB$
+nie przekracza $L_A L_B$. Monomy ogona
+mają stopień co najmniej $N+1$, więc
+czwarty składnik jest ograniczony przez
+$L_A L_B|x|^{N+1}$. Dodając oszacowania,
+otrzymujemy tezę. Wzór na współczynniki
+jest skończonym splotem współczynników.
+\end{proof}
+
+\begin{twierdzenie}[Odwrotność multiplikatywna z jawną resztą]
+\label{asy:thm:reciprocal-bound}
+Niech $f=A+r_f$ spełnia
+\ref{asy:def:jet-remainder-data}
+oraz $|a_0(\lambda)|\ge m>0$ dla wszystkich
+$\lambda$. Określamy
+\[
+ b_0=a_0^{-1},\qquad
+ b_k=-a_0^{-1}\sum_{i=1}^k a_i b_{k-i}
+ \quad(1\le k\le N).
+\]
+Niech $B=\sum_{k=0}^N b_k x^k$ i
+$L_B=\sum_{k=0}^N\sup_\Lambda|b_k|$.
+Dla $0<|x|\le\delta_1$, gdzie
+\[
+ \delta_1=\min\!\left(\delta,
+            \frac{m}{2(1+L_A+C_f)}\right),
+\]
+zachodzi $|f|\ge m/2$ i
+\[
+ f^{-1}=B+R,\qquad
+ |R|\le \frac{2L_B(L_A+C_f)}{m}|x|^{N+1}.
+\]
+\end{twierdzenie}
+\begin{proof}
+Z rekurencji i $|a_0|\ge m$ wynika przez
+indukcję, że każdy $b_k$ jest ograniczony,
+więc $L_B<\infty$.
+Dla $|x|\le1$ mamy
+$|f-a_0|\le(L_A+C_f)|x|$,
+co na zadanym podzbiorze nie przekracza $m/2$.
+Zatem $|f|\ge m/2$.
+Rekurencja daje $[AB]_{\le N}=1$.
+Jak w \ref{asy:thm:truncated-product-bound}
+otrzymujemy $|AB-1|\le L_A L_B|x|^{N+1}$.
+Ponadto $|r_fB|\le C_f L_B|x|^{N+1}$.
+Dzieląc $1-fB$ przez $f$, dostajemy
+dokładnie podane oszacowanie reszty.
+Nie zakładamy zbieżności nieskończonego
+formalnego szeregu odwrotności.
+\end{proof}
+
+\section{Składanie i odwracanie funkcji}
+
+\begin{twierdzenie}[Składanie rozwinięć potęgowych]
+\label{asy:thm:composition-bound}
+Niech $F(y,\lambda)=A(y,\lambda)+R_F(y,\lambda)$
+spełnia \ref{asy:def:jet-remainder-data}
+dla $0<|y|\le\delta$, a w zerze
+niech $F(0,\lambda)=a_0(\lambda)$.
+Niech $G(x,\lambda)=B(x,\lambda)+R_G(x,\lambda)$
+spełnia tę samą definicję dla $0<|x|\le\delta'\le1$,
+z $b_0(\lambda)=0$.
+Wprowadźmy $M=1+L_B+C_G$.
+Dla $0<|x|\le\min(\delta',\delta/M,1/M)$
+składanie jest dobrze określone (przy założeniu
+zgodności zbiorów określenia) i
+\[
+ F(G)= [A(B)]_{\le N}+R ,
+\]
+gdzie
+\[
+ |R|\le \bigl(C_F M^{N+1}+N L_A C_G
+            +\sum_{j=0}^N A_j L_B^j\bigr)|x|^{N+1},
+ \qquad A_j=\sup_{\lambda\in\Lambda}|a_j(\lambda)|.
+\]
+\end{twierdzenie}
+\begin{proof}
+Ponieważ $b_0=0$ i $|x|\le1$,
+$|B(x)|\le L_B|x|$ i $|G(x)|\le M|x|$.
+Oba argumenty mają więc moduł
+nie większy od $1$ i $|G|\le\delta$.
+Zawartość w zbiorze określenia $F$ jest
+automatyczna dla pełnego przedziału
+$[-\delta,\delta]$, lecz stanowi osobną
+hipotezę np. na półprzedziale.
+Mamy
+\[
+ F(G)-[A(B)]_{\le N}=R_F(G)+A(G)-A(B)
+                          +A(B)-[A(B)]_{\le N}.
+\]
+Pierwszy wyraz jest ograniczony przez
+$C_F M^{N+1}|x|^{N+1}$; dla $G=0$
+jest zerem z warunku w zerze.
+Dla $|u|,|v|\le1$ i $j\ge1$
+identyczność
+$u^j-v^j=(u-v)\sum_{k=0}^{j-1}u^kv^{j-1-k}$
+daje $|u^j-v^j|\le j|u-v|$.
+Stąd $|A(G)-A(B)|\le N L_A|G-B|$.
+Wreszcie suma modułów współczynników
+wielomianu $B^j$ nie przekracza $L_B^j$,
+dla $j=0$ wynosi $1$.
+Ogólnie dla $A(B)$ suma ta nie przekracza
+$\sum_{j=0}^N A_j L_B^j$.
+Monomy odrzuconego ogona mają stopień
+co najmniej $N+1$, co daje trzeci
+składnik oszacowania.
+\end{proof}
+
+\begin{twierdzenie}[Odwracanie funkcji z oszacowaniem residuum]
+\label{asy:thm:inverse-function-remainder}
+Niech $F:[-\delta,\delta]\times\Lambda\to\mathbb R$
+będzie dla każdego parametru klasy $C^1$,
+$F(0,\lambda)=0$ i
+$\partial_xF(x,\lambda)\ge m>0$.
+Załóżmy, że $F=A+R_F$ ma dane rozwinięcia
+z \ref{asy:def:jet-remainder-data}, z $N\ge1$
+i $a_0=0$.
+Istnieją jednoznaczne ograniczone współczynniki
+$c_1,\ldots,c_N$ takie, że
+$A(C(y))=y\pmod{y^{N+1}}$,
+gdzie $C(y)=\sum_{k=1}^N c_k y^k$.
+Jeżeli $G$ jest odwrotnością $F$ w zmiennej $x$,
+to dla wszystkich dostatecznie małych $|y|$,
+jednostajnie w parametrze,
+\[
+ |G(y,\lambda)-C(y,\lambda)|\le
+ \frac{K_N}{m}|y|^{N+1},
+\]
+gdzie można przyjąć
+$K_N=C_F L_C^{N+1}+
+           \sum_{j=1}^N A_j L_C^j$,
+$L_C=\sum_{k=1}^N\sup_\Lambda|c_k|$.
+\end{twierdzenie}
+\begin{proof}
+Pochodna w zerze jest równa $a_1$
+przez rozwinięcie z $N\ge1$ i $F(0)=0$;
+zatem $a_1\ge m$.
+Porównując współczynniki w $A(C(y))$,
+najpierw otrzymujemy $a_1c_1=1$.
+Dla $k\ge2$ współczynnik przy $y^k$
+ma postać $a_1c_k$ plus wielomian
+we wcześniejszych $c_1,\ldots,c_{k-1}$
+i $a_2,\ldots,a_k$: w iloczynie co najmniej
+dwóch dodatnich potęg $y$ współczynnik $c_k$
+nie może wystąpić przy stopniu $k$.
+Zerując ten współczynnik, uzyskujemy
+jednoznaczną rekurencję. Ograniczoność
+wynika przez indukcję z $a_1\ge m$.
+Ponieważ pochodna $F$ jest co najmniej $m$,
+$F(\delta)\ge m\delta$ i $F(-\delta)\le-m\delta$.
+Dla $u<v$ z twierdzenia o wartości średniej
+wynika $F(v)-F(u)\ge m(v-u)>0$,
+czyli $F$ jest ściśle rosnąca. Ciągłość i
+twierdzenie o wartości pośredniej zapewniają,
+że obraz całego przedziału zawiera
+$[-m\delta,m\delta]$. Każdej liczbie z tego
+przedziału odpowiada dokładnie jeden argument,
+co daje odwrotność.
+Dla $|y|\le\min(1,m\delta,\delta/(1+L_C))$
+mamy $C(y)\in[-\delta,\delta]$.
+Formalna identyczność modulo $y^{N+1}$
+i oszacowanie sumy współczynników
+wielomianu $A(C)$ dają
+\[
+ |F(C(y))-y|\le C_F L_C^{N+1}|y|^{N+1}
+                  +\sum_{j=1}^N A_j L_C^j |y|^{N+1}.
+\]
+Tak samo dla $C(y)=0$ przez $F(0)=0$.
+Dla dowolnych $u,v\in[-\delta,\delta]$
+twierdzenie o wartości średniej daje
+$|F(u)-F(v)|\ge m|u-v|$.
+Stosując je do $C(y)$ i $G(y)$,
+którego obrazem jest $y$, dostajemy tezę.
+Formalna rekurencja sama nie gwarantuje
+istnienia rzeczywistej odwrotności:
+użyliśmy jawnego dolnego ograniczenia pochodnej.
+\end{proof}
+
+\begin{przyklad}[Trzeci rząd odwrotności bez rozwiązania równania]
+\label{asy:ex:inverse-truncation-cubic}
+Dla $F(x)=x+x^2$, $|x|\le1/4$,
+mamy $F'(x)\ge1/2$.
+Porównanie współczynników do rzędu trzeciego
+daje $C(y)=y-y^2+2y^3$.
+Bez korzystania ze wzoru kwadratowego
+otrzymujemy $G(y)=y-y^2+2y^3+O(y^4)$
+przy $y\to0$. Rachunek wprost daje
+$F(C(y))-y=5y^4-4y^5+4y^6$,
+a dla $|y|\le1/16$ liczba $C(y)$ leży
+w $[-1/4,1/4]$. Zatem
+$|G(y)-C(y)|\le
+2(5+4/16+4/16^2)|y|^4<11|y|^4$.
+\end{przyklad}
+
+\section{Różniczkowanie na sektorach i na rzeczywistej półprostej}
+
+\begin{twierdzenie}[Oszacowanie Cauchy'ego reszty na mniejszym sektorze]
+\label{asy:thm:sector-derivative-bound}
+Niech $0<\theta'<\theta<\pi$, $\delta>0$ i
+$S=\{z:0<|z|<\delta,\ |\arg z|<\theta\}$.
+Jeśli $R:S\to\mathbb C$ jest holomorficzna i
+$|R(z)|\le C|z|^q$ dla ustalonego $q\in\mathbb R$,
+to dla $|\arg z|\le\theta'$,
+$0<|z|<\delta/(1+\eta)$ i każdego $k\in\mathbb N_0$
+zachodzi
+\[
+ |R^{(k)}(z)|\le
+ \frac{k!C}{\eta^k}
+ \max\{(1-\eta)^q,(1+\eta)^q\}|z|^{q-k},
+\]
+gdzie $0<\eta<\min(1/2,(\theta-\theta')/4)$.
+W szczególności pełne rozwinięcie potęgowe
+z resztą w następnym rzędzie można różniczkować
+skończenie wiele razy na każdym takim mniejszym sektorze.
+\end{twierdzenie}
+\begin{proof}
+Dla $|w-z|\le\eta|z|$ mamy
+$1-\eta\le|w/z|\le1+\eta$ i
+$\operatorname{Re}(w/z)\ge1-\eta>0$.
+Stąd
+$|\arg(w/z)|\le\arctan(\eta/(1-\eta))\le2\eta$
+(z $\eta<1/2$), a więc cały domknięty dysk
+mieści się w $S$. Ponadto
+$|R(w)|\le C\max\{(1-\eta)^q,(1+\eta)^q\}|z|^q$.
+Stosujemy wzór Cauchy'ego dla pochodnych
+(\atlasref{AZ1-08::az1:thm:cauchy-higher-derivatives}{AZ1-08})
+na okręgu $\gamma=\{w:|w-z|=\eta|z|\}$.
+Z wzoru całkowego
+\[
+ R^{(k)}(z)=\frac{k!}{2\pi i}
+             \int_\gamma \frac{R(w)}{(w-z)^{k+1}}\,dw
+\]
+i długości okręgu $2\pi\eta|z|$ wynika
+podana nierówność.
+Dla reszty $R=F-\sum_{j=0}^N a_jz^j$
+z $q=N+1$ oszacowanie daje pochodną reszty
+$O(z^{N+1-k})$ na mniejszym sektorze.
+W przypadku pełnego rozwinięcia wybieramy
+$N$ dowolnie duże względem $k$; pochodne
+skończonych wielomianów dają odpowiednie
+ucięcia formalnie zróżniczkowanego szeregu.
+Nie wnioskujemy z samego oszacowania na jednej
+półprostej, że funkcja ma potrzebne oszacowanie
+w jej zespolonym otoczeniu.
+\end{proof}
+
+\begin{przyklad}[Różniczkowanie reszty bez kontroli pochodnych]
+\label{asy:ex:real-derivative-obstruction}
+Przy $x\to0^+$ niech
+$r(x)=x^3\sin(x^{-2})$.
+Mamy $r(x)=O(x^3)$, lecz
+$r'(x)=3x^2\sin(x^{-2})-2\cos(x^{-2})$.
+Dla $x_n=(2\pi n)^{-1/2}$ dostajemy
+$r'(x_n)=-2$, zatem $r'$ nie jest
+$O(x^2)$ ani nawet $o(1)$.
+W szczególności
+$f(x)=x+x^2+r(x)$ ma
+rozwinięcie do rzędu dwa z resztą $O(x^3)$,
+ale pochodna nie ma postulowanego rozwinięcia
+$1+2x+O(x^2)$.
+Po zmianie zmiennej $x=t^{-1}$ oscylująca
+reszta ma nieskończenie wiele zer
+na każdej dostatecznie dalekiej półprostej,
+więc nie może być niezerowym elementem
+ciała Hardiego z definicji
+\atlasref{DA-21::da:def:hardy-field}{DA-21}.
+\end{przyklad}
+
+\begin{twierdzenie}[Oszacowania pochodnej w ciele Hardiego]
+\label{asy:thm:hardy-order-derivative-bound}
+Niech $H$ będzie ciałem Hardiego zawierającym
+$\mathbb R$, $g\in H^\times$ oraz $v(g)\ne0$.
+Jeżeli $h/g\to a\in\mathbb R$
+przy $t\to+\infty$, to
+$h'/g'\to a$. W szczególności $h=O(g)$
+implikuje $h'=O(g')$; dla dostatecznie dużego $t$
+można przyjąć stałą $|a|+1$ dla modułu ilorazu.
+Jeśli $f$ ma rozwinięcie w skali $t^{-n}$
+w tym ciele i $N\ge1$, to z
+$R_N=O(t^{-N-1})$ wynika
+$R_N'=O(t^{-N-2})$.
+\end{twierdzenie}
+\begin{proof}
+Połóżmy $r=h-ag$. Mamy $r/g\to0$.
+Ponieważ $v(g)\ne0$, granica $g$ jest zerem
+albo $|g|\to\infty$ (kryterium z dowodu
+\ref{asy:thm:hardy-leading-coeff-quotient}).
+W szczególności $g'$ nie jest kiełkiem zerowym,
+więc $g'$ ma od pewnego miejsca stały niezerowy znak.
+Iloraz $r'/g'$ należy do $H$, a z dowodu
+wspomnianego twierdzenia posiada granicę rozszerzoną.
+Jeżeli ta granica nie jest zerem, istnieje
+$\varepsilon>0$ i znak $\sigma\in\{-1,1\}$
+takie, że $\sigma r'(t)/g'(t)\ge\varepsilon$
+dla $t\ge T$. Twierdzenie Cauchy'ego o wartości
+średniej zastosowane do $\sigma r,g$ na
+$[t,b]\subset[T,\infty)$ daje
+\[
+ \sigma\frac{r(b)-r(t)}{g(b)-g(t)}\ge\varepsilon .
+\]
+Gdy $g\to0$, wówczas $r=o(g)\to0$,
+więc dla ustalonego $t\ge T$ przejście
+z $b\to\infty$ daje $\sigma r(t)/g(t)\ge\varepsilon$.
+To przeczy granicy zero. Gdy $|g|\to\infty$,
+stosujemy tę samą nierówność dla ustalonego $t=T$.
+Jej lewa strona dąży do zera: po podzieleniu
+licznika i mianownika przez $g(b)$ otrzymujemy
+w liczniku $\sigma(r(b)/g(b)-r(T)/g(b))\to0$,
+a w mianowniku $1-g(T)/g(b)\to1$.
+Zatem także wtedy powstaje sprzeczność.
+Jedyna możliwa granica rozszerzona ilorazu
+$r'/g'$ to zero. Stąd $h'/g'\to a$.
+(Por. równoważny lemat
+\atlasref{ANI1-46::ani1:lem:hardy-derivative-small-remainder}{ANI1-46}.)
+Jeśli $h/g$ jest tylko ostatecznie ograniczone,
+to jako element ciała Hardiego ma skończoną granicę
+$a$, co wynika z argumentu monotoniczności w
+\ref{asy:thm:hardy-leading-coeff-quotient}
+(por. \atlasref{DA-21::da:thm:hardy-order-limits}{DA-21}).
+Dla dostatecznie dużego $t$
+$|h'/g'-a|\le1$, co daje oszacowanie z podaną stałą.
+Przy $g=t^{-N-1}$ i $h=R_N$ mamy
+$g'=-(N+1)t^{-N-2}$. Zastosowanie pierwszej
+tezy do tej pary daje ostatni wniosek.
+Nie użyliśmy żadnego wniosku dla stałego
+$g$ ani dla całego dowolnego zbioru funkcji:
+przynależność $h,g$ do tego samego ciała
+Hardiego jest kluczowa.
+\end{proof}
+
+\section{Całkowanie z oszacowaniem reszty}
+
+\begin{twierdzenie}[Całkowanie reszt potęgowych]
+\label{asy:thm:integrated-power-remainder}
+Niech $R$ będzie funkcją ciągłą na $[T,\infty)$
+i $|R(t)|\le C t^{-q}$ dla $t\ge T>0$.
+Jeżeli $q>1$, to całka niewłaściwa istnieje
+i dla każdego $x\ge T$
+\[
+ \left|\int_x^\infty R(t)\,dt\right|
+ \le \frac{C}{q-1}x^{1-q}.
+\]
+Jeżeli $q=1$, to
+$|\int_T^x R(t)\,dt|\le C\log(x/T)$,
+a gdy $q<1$, to
+$|\int_T^x R(t)\,dt|\le
+ C(x^{1-q}-T^{1-q})/(1-q)$.
+Dla funkcji ciągłej $R:(0,\delta]\to\mathbb C$
+z $|R(t)|\le Ct^p$, $p>-1$, zachodzi
+\[
+ \left|\int_0^x R(t)\,dt\right|
+ \le \frac{C}{p+1}x^{p+1}\qquad(0<x\le\delta).
+\]
+\end{twierdzenie}
+\begin{proof}
+Na każdym skończonym przedziale zachodzi
+nierówność trójkąta dla całki Riemanna
+i oszacowanie przez całkę z funkcji majorującej.
+Dla ogona $q>1$ całka z majoranty
+$t^{-q}$ ma wartość $x^{1-q}/(q-1)$,
+a dla $b>a\ge x$ mamy
+$\left|\int_a^b R(t)\,dt\right|
+ \le C\int_a^b t^{-q}\,dt
+ \le Ca^{1-q}/(q-1)\to0$ przy $a\to\infty$.
+To kryterium Cauchy'ego daje zbieżność
+całki niewłaściwej, a ten sam argument dla $|R|$
+daje zbieżność bezwzględną.
+Przechodząc w nierówności dla $\int_x^b R(t)\,dt$
+do granicy $b\to\infty$, otrzymujemy wskazany kres.
+Dla $q=1$ i $q<1$ obliczamy
+$\int_T^x t^{-q}\,dt$ na skończonym
+przedziale. Analogicznie
+$\int_0^x t^p\,dt=x^{p+1}/(p+1)$
+dla $p>-1$. Dla $0<a<b\le x$ mamy
+$\int_a^b |R(t)|\,dt\le Cb^{p+1}/(p+1)$,
+które zanika z $b\to0^+$. Całka z $R$
+jest więc bezwzględnie zbieżna przy zerze,
+a przejście z dolnym końcem do zera daje tezę.
+Wartości progowe $q=1$ i $p=-1$
+nie zapewniają zbieżności odpowiednich
+całek niewłaściwych: majoranty same
+mają rozbieżne całki.
+\end{proof}
+
+\begin{twierdzenie}[Ogon potęgowo-logarytmiczny z pełną resztą]
+\label{asy:thm:powerlog-tail}
+Niech $p>1$, $q\in\mathbb R$,
+$L=\log x$ i $x>1$. Dla każdego $N\ge0$
+\[
+ \begin{split}
+ \int_x^\infty t^{-p}(\log t)^q\,dt
+ &=\frac{x^{1-p}}{p-1}
+    \sum_{j=0}^N
+    \frac{(q)_{\underline j}}{(p-1)^j}L^{q-j}
+     +R_N(x),\\
+ |R_N(x)|&\le
+ \frac{2|(q)_{\underline{N+1}}|}{(p-1)^{N+2}}
+       x^{1-p}L^{q-N-1}
+ \end{split}
+\]
+dla $L\ge\max(1,2(q-N-1)_+/(p-1))$,
+gdzie $(q)_{\underline j}=q(q-1)\cdots(q-j+1)$,
+a $(q)_{\underline0}=1$.
+Jeżeli $p$ jest oddalone od $1$ i $q$ należy
+do ustalonego przedziału ograniczonego,
+próg i stałą względną reszty można wybrać
+jednostajnie w tych parametrach
+dla każdego ustalonego $N$.
+\end{twierdzenie}
+\begin{proof}
+Oznaczmy $I_r(x)=\int_x^\infty t^{-p}(\log t)^r\,dt$
+dla $r\in\mathbb R$. Po podstawieniu $t=xe^u$
+otrzymujemy
+\[
+ I_r(x)=x^{1-p}L^r
+       \int_0^\infty e^{-(p-1)u}(1+u/L)^r\,du .
+\]
+Dla $r\le0$ czynnik $(1+u/L)^r$ nie przekracza $1$.
+Dla $r>0$ używamy $\log(1+s)\le s$
+dla $s\ge0$; gdy $L\ge 2r/(p-1)$, mamy
+$(1+u/L)^r\le e^{ru/L}\le e^{(p-1)u/2}$.
+W obu przypadkach otrzymujemy zbieżność i
+oszacowanie $I_r(x)\le 2x^{1-p}L^r/(p-1)$
+dla wskazanego progu.
+Zbieżność dla każdego $x>1$ wynika przez
+dołączenie skończonego przedziału do
+odpowiednio dalekiego ogona.
+Rozpatrując całkowanie przez części na
+$[x,b]$ i przechodząc z $b\to\infty$,
+otrzymujemy dokładnie
+\[
+ I_r(x)=\frac{x^{1-p}L^r}{p-1}
+                 +\frac{r}{p-1} I_{r-1}(x).
+\]
+Człon brzegowy przy $b\to\infty$ znika
+na mocy dominacji potęgi nad logarytmem
+z \ref{asy:thm:power-log-dominance}.
+Iterując tę identyczność $N+1$ razy,
+dostajemy wskazaną sumę oraz dokładną resztę
+$(q)_{\underline{N+1}}I_{q-N-1}(x)/(p-1)^{N+1}$.
+Poprzednie oszacowanie ogona dla $r=q-N-1$
+daje wynik. Jeżeli $p-1\ge\varepsilon>0$
+oraz $|q|\le Q$, możemy użyć wspólnego
+progu $L\ge\max(1,2Q/\varepsilon)$.
+Ponieważ $|(q)_{\underline{N+1}}|
+\le\prod_{j=0}^N(Q+j)$, wspólne oszacowanie
+względne reszty to
+\[
+ |R_N(x)|\le
+ \frac{2\prod_{j=0}^{N}(Q+j)}{\varepsilon^{N+2}}
+ x^{1-p} L^{q-N-1}.
+\]
+Pokazuje to dokładnie, że stała i próg nie zależą
+od indywidualnie wybranych $p,q$.
+\end{proof}
+
+\begin{uwaga}[Związek z asymptotycznym całkowaniem w ciałach Hardiego]
+\label{asy:rem:hardy-integration-bridge}
+Jeżeli rozpatrywany kiełek funkcji podcałkowej
+należy do ciała Hardiego, to dokładne oszacowanie
+ogona z poprzedniego twierdzenia pozostaje
+prawdziwe jako oszacowanie rzeczywistych funkcji.
+Nie wynika stąd jednak istnienie jego
+pierwotnej w tym samym ciele.
+Właśnie rozróżnienie między asymptotyczną
+pierwotną a rzeczywistą pierwotną w danym ciele
+jest przedmiotem
+\atlasref{DA-22::da:ch:hardy-asymptotic-integration}{DA-22}.
+Na przykład w ciele $\mathbb R(t)$ kiełek
+$1/t$ ma rzeczywistą pierwotną $\log t$,
+ale nie wymierną. Gdyby $P(t)/Q(t)$
+była jej wymierną pierwotną, rozkład na część
+wielomianową i właściwą funkcję wymierną
+dawałby przy nieskończoności zbieżne rozwinięcie
+w całkowitych potęgach $t^{-1}$, z co najwyżej
+skończoną częścią dodatnich potęg $t$.
+Istotnie, dla części właściwej taki szereg
+uzyskano w przykładzie
+\ref{asy:ex:hardy-power-kernel-comparison};
+można go różniczkować na mniejszym dysku
+w zmiennej $t^{-1}$, jak wynika z
+\ref{asy:thm:sector-derivative-bound}.
+Pochodna składnika $c t^{-k}$ wynosi
+$-kc t^{-k-1}$. Wyraz $t^{-1}$ mógłby pochodzić
+jedynie z $k=0$, a wtedy współczynnik jest zerowy.
+Z jednoznaczności szeregu funkcja $1/t$ nie jest
+taką pochodną. Por. także
+\atlasref{DA-22::da:ex:hardy-rational-integration-gap}{DA-22}.
+W ciele Hardiego zawierającym $t$, $\log t$
+i odpowiednie funkcje potęgowe człony
+rozwinięcia ogona potęgowo-logarytmicznego
+mogą należeć do ciała, podczas gdy sama
+całka wymaga osobnego sprawdzenia.
+Związek z wartościowaniem dla każdej reszty
+w tym ciele uzyskujemy z opisu
+warstw w \ref{asy:thm:hardy-leading-coeff-quotient};
+nie utożsamiamy poprawnej asymptotyki ogona
+z domknięciem ciała na operację całkowania.
+\end{uwaga}

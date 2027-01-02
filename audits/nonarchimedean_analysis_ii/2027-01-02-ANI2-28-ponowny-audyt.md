@@ -1,0 +1,3 @@
+# ANI2-28 — ponowny audyt dowodowy i językowy
+
+Blob 6bf195ae6f13a375165347817fa1e3bd43a5672b; 11 dowodów, 2 przykłady. Sprawdzono współrzędne całkowite, transport izometryczny, zmianę bazy, cylindry, momenty Carlitza i zgodność splotu oraz granicę odwrotną skończonych algebr grupowych. Dodano pełne kryterium jednostek, wzór na odwrotność i klasyfikację idempotentów w dodatniej charakterystyce oraz dowód, że ideał masy zerowej składa się z nilpotentów, lecz nie jest ideałem nilpotentnym (niezerowe iloczyny dowolnej długości). Poprawiono nazwę Yvette Amice. 21049 dokładnych kontroli PASS; kanon i kopia identyczne; siedem stron diagnostycznych sprawdzonych wizualnie bez przepełnień i brakujących znaków.

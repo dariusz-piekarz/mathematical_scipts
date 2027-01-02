@@ -1,0 +1,3 @@
+# ANI3-16 — ponowny audyt dowodowy i językowy
+
+Blob 12a549326cbe361614ff52b8a2d5ea103fce9957; 9 dowodów, 4 przykłady. Sprawdzono rzuty, rozkłady ortogonalne, prawe odwzorowania odwrotne, podnoszenie baz, kontrprzykłady i izometrie. Dodano pełny dowód równości norm komplementarnych rzutów i odpowiadającego rozszczepienia przy właściwej niezerowej podprzestrzeni. Wzmocniono wcześniejsze oszacowanie dla dyskretnej grupy wartości do nierówności z dokładnym progiem rho^(-1), przez dyskretyzację normy całej przestrzeni. Poprawiono maskujące określenie Banachem i zwięźle ułożono skład. 55171 dokładnych kontroli PASS; kanon i kopia identyczne; pięć stron diagnostycznych sprawdzonych wizualnie bez przepełnień i brakujących znaków.

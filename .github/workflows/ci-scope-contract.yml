@@ -1,0 +1,209 @@
+name: CI scope contract (no PDF)
+on:
+  push:
+    branches:
+      - ci-global-scope-contract-2026-12-15
+      - biblioteka-matematyczna-iteracja-6
+    paths:
+      - 'tools/ci_scope_router.py'
+      - 'tools/test_scoped_merge_evidence.py'
+      - 'tools/test_ci_routing.py'
+      - 'tools/ci_listing_preview.py'
+      - 'tools/ci_alg_legacy_scope.py'
+      - 'tools/ci_atlas_scope.py'
+      - '.github/workflows/mathematical-library-app.yml'
+      - '.github/workflows/algebraic-geometry-global-audit.yml'
+      - '.github/workflows/global-code-listings.yml'
+      - 'tools/tests/fixtures/code_listings_preview.tex'
+      - 'latex/pl/code-listings.tex'
+      - 'tools/ci_pdf_scope.py'
+      - 'tools/test_ci_pdf_scope.py'
+      - 'tools/ci_pdf_receipt.py'
+      - 'tools/test_ci_pdf_receipt.py'
+      - 'tools/ci_op_shared_pdf.py'
+      - 'tools/test_ci_op_shared_pdf.py'
+      - '.github/workflows/ci-op-shared-pdf.yml'
+      - '.github/workflows/ci-me-gmt-shared-pdf.yml'
+      - 'tools/ci_me_gmt_shared_pdf.py'
+      - 'tools/test_ci_me_gmt_shared_pdf.py'
+      - '.github/workflows/ci-at-dg-shared-pdf.yml'
+      - 'tools/ci_at_dg_shared_pdf.py'
+      - 'tools/test_ci_at_dg_shared_pdf.py'
+      - 'application/tests/test_at_dg_pairwise_03_06_09_10.py'
+      - 'application/tests/test_at_dg_pairwise_21_17.py'
+      - 'application/tests/test_at_dg_pairwise_17_19.py'
+      - 'application/tests/test_at_dg_pairwise_11_17.py'
+      - 'application/config/KANDYDACI_SCALEN_AT_DG_ETAP_02.json'
+      - '.github/workflows/ci-pdf-scope.yml'
+      - 'tools/audit_ci_scope_inventory.py'
+      - 'catalog/ci_noncompile_inputs.json'
+      - '.github/workflows/rtpc-fsg-validation.yml'
+      - '.github/workflows/control-theory-validation.yml'
+      - '.github/workflows/linear-control-manifests.yml'
+      - '.github/workflows/ci-scope-contract.yml'
+  pull_request:
+    branches:
+      - biblioteka-matematyczna-iteracja-6
+    paths:
+      - 'tools/ci_scope_router.py'
+      - 'tools/test_scoped_merge_evidence.py'
+      - 'tools/test_ci_routing.py'
+      - 'tools/ci_listing_preview.py'
+      - 'tools/ci_alg_legacy_scope.py'
+      - 'tools/ci_atlas_scope.py'
+      - '.github/workflows/mathematical-library-app.yml'
+      - '.github/workflows/algebraic-geometry-global-audit.yml'
+      - '.github/workflows/global-code-listings.yml'
+      - 'tools/tests/fixtures/code_listings_preview.tex'
+      - 'latex/pl/code-listings.tex'
+      - 'tools/ci_pdf_scope.py'
+      - 'tools/test_ci_pdf_scope.py'
+      - 'tools/ci_pdf_receipt.py'
+      - 'tools/test_ci_pdf_receipt.py'
+      - 'tools/ci_op_shared_pdf.py'
+      - 'tools/test_ci_op_shared_pdf.py'
+      - '.github/workflows/ci-op-shared-pdf.yml'
+      - '.github/workflows/ci-me-gmt-shared-pdf.yml'
+      - 'tools/ci_me_gmt_shared_pdf.py'
+      - 'tools/test_ci_me_gmt_shared_pdf.py'
+      - '.github/workflows/ci-at-dg-shared-pdf.yml'
+      - 'tools/ci_at_dg_shared_pdf.py'
+      - 'tools/test_ci_at_dg_shared_pdf.py'
+      - 'application/tests/test_at_dg_pairwise_03_06_09_10.py'
+      - 'application/tests/test_at_dg_pairwise_21_17.py'
+      - 'application/tests/test_at_dg_pairwise_17_19.py'
+      - 'application/tests/test_at_dg_pairwise_11_17.py'
+      - 'application/config/KANDYDACI_SCALEN_AT_DG_ETAP_02.json'
+      - '.github/workflows/ci-pdf-scope.yml'
+      - 'tools/audit_ci_scope_inventory.py'
+      - 'catalog/ci_noncompile_inputs.json'
+      - '.github/workflows/rtpc-fsg-validation.yml'
+      - '.github/workflows/control-theory-validation.yml'
+      - '.github/workflows/linear-control-manifests.yml'
+      - '.github/workflows/ci-scope-contract.yml'
+permissions:
+  contents: read
+jobs:
+  contract:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.13'
+      - run: python tools/test_scoped_merge_evidence.py -v
+      - run: python tools/test_ci_routing.py -v
+      - run: python tools/test_ci_pdf_scope.py -v
+      - run: python tools/test_ci_pdf_receipt.py -v
+      - run: python tools/test_ci_op_shared_pdf.py -v
+      - run: python tools/test_ci_me_gmt_shared_pdf.py -v
+      - run: python tools/test_ci_at_dg_shared_pdf.py -v
+      - run: python tools/check_math_standards.py --self-test
+  at-dg-updated-regressions:
+    # Only the four explicitly changed source-preservation tests, no TeX.
+    # On a production push the existing paired workflow remains responsible.
+    if: github.event_name == 'pull_request' || (github.event_name == 'push' && github.ref == 'refs/heads/ci-global-scope-contract-2026-12-15')
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - name: Run only changed comparative regressions
+        env:
+          CI_BEFORE: ${{ github.event.before }}
+          PR_HEAD: ${{ github.event.pull_request.head.sha }}
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
+          if [ "$GITHUB_EVENT_NAME" = pull_request ]; then
+            test "$(git rev-parse HEAD^2)" = "$PR_HEAD"
+            BASE=$(git rev-parse HEAD^1)
+          else
+            BASE="$CI_BEFORE"
+            git merge-base --is-ancestor "$BASE" "$GITHUB_SHA"
+          fi
+          for n in 03_06_09_10 21_17 17_19 11_17; do
+            p="application/tests/test_at_dg_pairwise_$n.py"
+            extra="$p"
+            if [ "$n" = 03_06_09_10 ]; then extra=application/config/KANDYDACI_SCALEN_AT_DG_ETAP_02.json; fi
+            if ! git diff --quiet "$BASE" "$GITHUB_SHA" -- "$p" "$extra"; then
+              python3 -m unittest discover -s application/tests -p "test_at_dg_pairwise_$n.py" -v
+            else
+              echo "$n: NOT_REQUIRED"
+            fi
+          done
+  historical-routing:
+    # Read-only historical reproduction on the infrastructure branch.
+    # No resolver indices, LaTeX or AP acceptance.
+    if: github.event_name == 'push' && github.ref == 'refs/heads/ci-global-scope-contract-2026-12-15'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.13'
+      - name: Inventory all workflow triggers and reproduce two pinned routing deltas
+        shell: bash
+        run: |
+          set -euo pipefail
+          for pair in b870a646ac4f0a0c0cf3336b2a9ed62929f25352:c1cb14850a7f09198000b946d7355fe4df20ac03 8f784864d1ddb236bab7c168df871d3a812da8f9:281d7c22ef4576c35e08161e577def3f24010727; do
+            base=${pair%:*}; cand=${pair#*:}
+            git fetch --no-tags origin "$base" "$cand"
+            git worktree add --detach "$RUNNER_TEMP/base-$base" "$base"
+            git worktree add --detach "$RUNNER_TEMP/cand-$cand" "$cand"
+            rc=0
+            python tools/ci_scope_router.py --base-root "$RUNNER_TEMP/base-$base" --candidate-root "$RUNNER_TEMP/cand-$cand" --base-sha "$base" --candidate-sha "$cand" --route-only --historical-registry catalog/ci_noncompile_inputs.json --report "route-$cand.json" || rc=$?
+            test "$rc" = 0
+            python -c 'import json,sys; r=json.load(open(sys.argv[1])); print({k:r[k] for k in ("scope_resolved","unclassified_paths","compile_books","rtpc_required","independent_tests","reviewed_noncompile_paths")}); assert r["scope_resolved"] and not r["rtpc_required"]; assert set(r["compile_books"]) == {"commutative_algebra","algebraic_geometry","algebraic_geometry_volume_ii","algebraic_geometry_volume_iii"}; assert set(r["independent_tests"]) == {"test_ap_migration","test_algebraic_geometry_graph"}' "route-$cand.json"
+            python tools/audit_ci_scope_inventory.py --base "$base" --candidate "$cand" --report "inventory-$cand.json"
+            for workflow in complex-analysis-i-ch01 algebraic-geometry-final-acceptance measure-theory-global partial-differential-equations-global aa-tg-validation differential-algebra-validation algebraic-topology-global-audit global-geometry-topology-audit category-theory-ch00 paired-at-dg-cohomology-homology-audit paired-at-dg-duality-characteristic-audit paired-at-dg-euler-index-boundary-audit paired-at-dg-higher-homotopy-hurewicz-audit paired-at-dg-homotopy-homology-audit paired-at-dg-morse-homology-audit paired-at-dg-pontryagin-thom-cobordism-audit mathematical_analysis_i mathematical_analysis_ii functional-analysis-book operator-theory-book harmonic-analysis-book functional-analysis-ch29 functional-analysis-ch30 functional-analysis-ch31 functional-analysis-ch32 functional-analysis-ch33 measure-theory-ch15-lii-gate measure-theory-ch24 measure-theory-ch25 measure-theory-ch26 measure-theory-ch27 measure-theory-ch28 measure-theory-ch29 measure-theory-ch30 distribution-theory-ch10-audit distribution-theory-ch11-audit distribution-theory-ch12-audit distribution-theory-ch13-audit distribution-theory-ch14-audit distribution-theory-ch15-audit distribution-theory-ch16-audit distribution-theory-ch17-audit distribution-theory-ch18-audit distribution-theory-ch19-audit distribution-theory-ch20-audit distribution-theory-ch21-audit distribution-theory-ch22-draft distribution-theory-ch23-draft distribution-theory-ch24-draft distribution-theory-ch25-draft algebraic-topology-staging-check graph-and-knot-algorithms graph-and-knot-global-audit general-topology-chapter linear-algebra-chapter logic-and-set-theory-chapter nonclassical-logic-book probability-xr-hyper; do
+              python tools/ci_pdf_scope.py --workflow "$workflow" --base-root "$RUNNER_TEMP/base-$base" --candidate-root "$RUNNER_TEMP/cand-$cand" --route-report "route-$cand.json" --report "pdf-$workflow-$cand.json"
+              python -c 'import json,sys; r=json.load(open(sys.argv[1])); expected={"algebraic-geometry-final-acceptance":["algebraic_geometry","algebraic_geometry_volume_ii","algebraic_geometry_volume_iii"],"aa-tg-validation":"category_theory linear_algebra abstract_algebra commutative_algebra galois_theory differential_algebra representation_theory lie_algebras".split(),"differential-algebra-validation":"category_theory abstract_algebra commutative_algebra galois_theory differential_algebra representation_theory".split(),"global-geometry-topology-audit":["algebraic_geometry"]}.get(r["workflow"],[]); assert r["books"]==expected,(r["workflow"],r["books"])' "pdf-$workflow-$cand.json"
+            done
+          done
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: historical-routing-and-workflow-inventory
+          path: |
+            route-*.json
+            inventory-*.json
+            pdf-*.json
+  op-transport-fixture:
+    if: github.event_name == 'push' && github.ref == 'refs/heads/ci-global-scope-contract-2026-12-15'
+    runs-on: ubuntu-latest
+    outputs:
+      artifact_id: ${{ steps.upload.outputs.artifact-id }}
+    steps:
+      - uses: actions/checkout@v4
+      - name: Create synthetic transport fixture (not PDF evidence)
+        run: |
+          mkdir -p "$RUNNER_TEMP/fixture"
+          printf '%%PDF-fixture-not-a-real-document\n' > "$RUNNER_TEMP/fixture/operator_theory.pdf"
+          for ext in aux log fls; do
+            printf 'transport fixture only\n' > "$RUNNER_TEMP/fixture/operator_theory.$ext"
+          done
+          python3 tools/ci_op_shared_pdf.py pack --kind transport_fixture --source "$RUNNER_TEMP/fixture" --directory "$RUNNER_TEMP/op-bundle"
+      - uses: actions/upload-artifact@v4
+        id: upload
+        with:
+          name: op-transport-fixture-${{ github.run_id }}-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/op-bundle/
+          if-no-files-found: error
+  op-transport-consumers:
+    needs: op-transport-fixture
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        consumer: [29, 30, 31, 32, 33]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with:
+          artifact-ids: ${{ needs.op-transport-fixture.outputs.artifact_id }}
+          merge-multiple: true
+          path: ${{ runner.temp }}/op-bundle
+      - run: python3 tools/ci_op_shared_pdf.py verify --kind transport_fixture --directory "$RUNNER_TEMP/op-bundle"

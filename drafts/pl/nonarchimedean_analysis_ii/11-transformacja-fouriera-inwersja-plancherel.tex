@@ -1,0 +1,681 @@
+% ANI2-11
+\chapter{Transformacja Fouriera, inwersja i twierdzenie Plancherela}
+\chaptermark{Transformacja Fouriera}
+\label{ani2:ch:local-fourier}
+\providecommand{\atlasref}[2]{#2}
+
+Niech $K$ będzie niearchimedesowskim ciałem lokalnym,
+$\mathcal O$ jego pierścieniem wartościowania,
+$\pi$ parametrem lokalnym i $q=|\mathcal O/\pi\mathcal O|$.
+Niech $d\ge1$ będzie liczbą naturalną i $Q=q^d$. Zachowujemy normę
+$\|x\|=\max_i |x_i|_K$ na $K^d$ i kule
+$D_n(a)=a+\pi^n\mathcal O^d$ dla $n\in\mathbb Z$.
+Ustalamy nietrywialny charakter addytywny
+$\psi:K\to\mathbb T$ o wykładniku przewodnika
+$c=c(\psi)$ z konwencją ANI2-08.
+Dla $a,x\in K^d$ oznaczamy $a\cdot x=\sum_{i=1}^da_ix_i$.
+Miara addytywna w całym rozdziale to samodualna
+normalizacja $\nu=\nu_{\psi,d}=q^{cd/2}\mu_d$,
+gdzie $\mu_d(\mathcal O^d)=1$, z twierdzenia
+\ref{ani2:thm:selfdual-measure}. W szczególności
+$\nu(D_n(0))\nu(D_{c-n}(0))=1$.
+Przestrzeń $\mathcal S=\mathcal S(K^d)$ oznacza
+funkcje testowe Bruhata--Schwartza
+z definicji~\ref{ani2:def:bruhat-schwartz-space}.
+Ogólna dualność Pontriagina pozostaje w GRTOP-10,
+a analiza Fouriera na przestrzeni euklidesowej
+w DT-09. Tutaj wyprowadzimy inwersję i izometrię
+z dokładnego rachunku na kulach oraz gęstości
+funkcji testowych, bez odtwarzania dowodu
+euklidesowego z jądrami Gaussa.
+
+\section{Definicja i transformacja funkcji testowych}
+
+\begin{definicja}[Transformacja Fouriera względem charakteru i miary samodualnej]
+\label{ani2:def:local-fourier-transform}
+Dla $f\in L^1(K^d,\nu)$ definiujemy
+\[
+ \widehat f(a)=\mathcal F_\psi f(a)=
+             \int_{K^d}f(x)\overline{\psi(a\cdot x)}\,
+                                      \mathrm d\nu(x),
+ \qquad a\in K^d.
+\]
+Transformacja z przeciwnym znakiem w wykładniku
+charakteru to
+\[
+ \mathcal F_\psi^+f(a)=
+             \int_{K^d}f(x)\psi(a\cdot x)\,
+                                      \mathrm d\nu(x).
+\]
+Obie całki są bezwzględnie zbieżne dla każdego
+$a$, ponieważ charakter ma moduł $1$.
+\end{definicja}
+
+\begin{stwierdzenie}[Elementarne własności transformacji na $L^1$]
+\label{ani2:prop:local-fourier-l1-basic}
+Odwzorowanie $f\mapsto\widehat f$ jest liniowe,
+nie zależy od reprezentanta klasy $f$ i
+\[
+ |\widehat f(a)|\le\|f\|_{L^1(\nu)}
+       \quad(a\in K^d),\qquad
+ \mathcal F_\psi^+f(a)=\widehat f(-a).
+\]
+Funkcja $\widehat f:K^d\to\mathbb C$ jest
+jednostajnie ciągła, gdzie dziedzinę
+wyposażamy w normę supremum na $K^d$.
+\end{stwierdzenie}
+\begin{proof}
+Liniowość i niezależność reprezentanta wynikają
+z liniowości oraz niezmienniczości całki
+przy zmianie na zbiorze miary zero.
+Z nierówności
+$|\overline{\psi(a\cdot x)}|=1$ dostajemy
+\[
+ |\widehat f(a)|
+ \le\int_{K^d}|f(x)|\,\mathrm d\nu(x).
+\]
+Ponieważ $\psi(-z)=\overline{\psi(z)}$,
+definicje dają $\mathcal F_\psi^+f(a)=\widehat f(-a)$.
+Dla $a,h\in K^d$ addytywność charakteru daje
+\begin{align*}
+ |\widehat f(a+h)-\widehat f(a)|
+ &\le\int_{K^d}|f(x)|
+      |\overline{\psi(h\cdot x)}-1|\,\mathrm d\nu(x).
+\end{align*}
+Prawa strona jest niezależna od $a$.
+Dla każdego $x$ przy $h\to0$ mamy
+$h\cdot x\to0$ i
+$|\overline{\psi(h\cdot x)}-1|\to0$
+z ciągłości charakteru. Całkowana funkcja
+jest ograniczona przez $2|f(x)|$,
+które jest całkowalne.
+Twierdzenie o zbieżności zdominowanej
+(\atlasref{ME-08::thm:dct}{ME-08}), zastosowane
+do dowolnego ciągu $h\to0$, pokazuje, że
+prawa strona dąży do zera. Ponieważ $K^d$
+jest metryzowalne, dostajemy tę granicę
+dla $h\to0$, jednostajnie po $a$.
+\end{proof}
+
+\begin{lemat}[Transformacja funkcji charakterystycznej przesuniętej kuli]
+\label{ani2:lem:fourier-translated-ball}
+Dla $n\in\mathbb Z$, $b,a\in K^d$ zachodzi
+\[
+ \mathcal F_\psi\chi_{D_n(b)}(a)
+ =\nu(D_n(0))\overline{\psi(a\cdot b)}
+                         \chi_{D_{c-n}(0)}(a).
+\]
+W szczególności obraz funkcji charakterystycznej
+kuli należy do $\mathcal S$.
+\end{lemat}
+\begin{proof}
+Przez niezmienniczość miary Haara względem
+translacji $x=b+y$ mamy
+\begin{align*}
+ \int_{D_n(b)}\overline{\psi(a\cdot x)}\,\mathrm d\nu(x)
+ &=\int_{D_n(0)}\overline{\psi(a\cdot(b+y))}\,
+                                      \mathrm d\nu(y)\\
+ &=\overline{\psi(a\cdot b)}
+     \int_{D_n(0)}\overline{\psi(a\cdot y)}\,\mathrm d\nu(y).
+\end{align*}
+Z lematu~\ref{ani2:lem:character-integral-subgroup}
+z parametrem $-a$ oraz wzoru
+$D_n(0)^{\perp_\psi}=D_{c-n}(0)$
+(twierdzenie~\ref{ani2:thm:product-local-duality})
+druga całka wynosi $\nu(D_n(0))$ dla
+$a\in D_{c-n}(0)$ i zero poza tą kulą.
+Znak minus nie zmienia anihilatora, gdyż jest
+on podgrupą addytywną.
+Otrzymujemy żądany wzór.
+Czynnik $a\mapsto\overline{\psi(a\cdot b)}$
+jest ciągłym charakterem, lokalnie stałym:
+jeżeli $u\in D_N(0)$ z $N$ dostatecznie dużym,
+to $b\cdot u\in\pi^c\mathcal O$, a więc
+$\psi(b\cdot u)=1$. Iloczyn z funkcją
+charakterystyczną zwartej otwartej kuli
+jest lokalnie stały i ma zwarty nośnik.
+\end{proof}
+
+\begin{twierdzenie}[Transformacja skończenie wymiarowych etapów]
+\label{ani2:thm:fourier-stage-map}
+Dla $R,N\in\mathbb Z$, $N\ge-R$, z etapami
+$E_{R,N}$ określonymi w
+definicji~\ref{ani2:def:test-stages}, mamy
+\[
+ \mathcal F_\psi(E_{R,N})\subseteq E_{N-c,R+c}.
+\]
+W szczególności transformacja $\mathcal F_\psi$
+odwzorowuje $\mathcal S$ w $\mathcal S$.
+Po zmianie znaku transformacji te same
+wnioski zachodzą dla $\mathcal F_\psi^+$.
+\end{twierdzenie}
+\begin{proof}
+Niech $f\in E_{R,N}$. Z
+twierdzenia~\ref{ani2:thm:test-stage-dimension}
+funkcja $f$ jest skończoną kombinacją funkcji
+charakterystycznych kul $D_N(b)$
+zawartych w $D_{-R}(0)$.
+Z lematu~\ref{ani2:lem:fourier-translated-ball}
+każda transformata takiej funkcji jest
+zerowa poza $D_{c-N}(0)$.
+Niech $h\in D_{c+R}(0)$. Ponieważ
+$N+R\ge0$, mamy $c+R\ge c-N$,
+a więc $h\in D_{c-N}(0)$.
+Przesunięcie argumentu o $h$ zachowuje
+funkcję charakterystyczną tej podgrupy.
+Ponadto $b\in D_{-R}(0)$ daje
+$\|b\|\le q^R$ i
+$\|h\|\le q^{-c-R}$. Z nierówności
+ultrametrycznej wynika
+$|h\cdot b|_K\le\|h\|\|b\|\le q^{-c}$.
+Stąd $\psi(h\cdot b)=1$.
+Czynnik charakteru w transformacie nie zmienia
+się po przesunięciu argumentu o $h$.
+Wynika stąd, że transformata każdego składnika,
+a więc również $\widehat f$, ma nośnik
+w $D_{c-N}(0)=D_{-(N-c)}(0)$
+i jest niezmiennicza względem przesunięć
+o $D_{R+c}(0)$. Właśnie to są warunki
+przynależności do $E_{N-c,R+c}$.
+Nowe indeksy są dopuszczalne, gdyż
+$(N-c)+(R+c)=N+R\ge0$.
+Dla $\mathcal F_\psi^+$ korzystamy z
+$\mathcal F_\psi^+f(a)=\widehat f(-a)$,
+a odbicie argumentu zachowuje każdy etap.
+\end{proof}
+
+\section{Inwersja na przestrzeni funkcji testowych}
+
+\begin{twierdzenie}[Wzór inwersji Fouriera na funkcjach testowych]
+\label{ani2:thm:fourier-test-inversion}
+Dla każdego $f\in\mathcal S$ oraz $x\in K^d$
+zachodzi
+\[
+ f(x)=\int_{K^d}\widehat f(a)\psi(a\cdot x)
+                                      \,\mathrm d\nu(a).
+\]
+W szczególności $\mathcal F_\psi^2 f(x)=f(-x)$,
+a $\mathcal F_\psi$ i $\mathcal F_\psi^+$
+są wzajemnie odwrotnymi automorfizmami liniowymi
+przestrzeni $\mathcal S$.
+Transformacja oraz jej odwrotność są ciągłe w
+topologii funkcji testowych, a ponadto
+\[
+ \mathcal F_\psi(E_{R,N})=E_{N-c,R+c}.
+\]
+\end{twierdzenie}
+\begin{proof}
+Najpierw niech $f=\chi_{D_n(b)}$.
+Z lematu~\ref{ani2:lem:fourier-translated-ball}
+i addytywności charakteru mamy
+\begin{align*}
+ \mathcal F_\psi^+\widehat f(x)
+ &=\nu(D_n(0))\int_{D_{c-n}(0)}
+           \overline{\psi(a\cdot b)}\psi(a\cdot x)
+                                        \,\mathrm d\nu(a)\\
+ &=\nu(D_n(0))\int_{D_{c-n}(0)}
+                 \psi(a\cdot(x-b))\,\mathrm d\nu(a)\\
+ &=\nu(D_n(0))\nu(D_{c-n}(0))\chi_{D_n(0)}(x-b)\\
+ &=\chi_{D_n(b)}(x).
+\end{align*}
+Trzecia równość wynika z lematu
+\ref{ani2:lem:character-integral-subgroup}
+i dwukrotnego anihilatora, a ostatnia
+z samodualnej normalizacji.
+Wszystkie całki są bezwzględnie zbieżne,
+ponieważ $\widehat f\in\mathcal S$.
+Każdy element $\mathcal S$ jest skończoną
+kombinacją funkcji charakterystycznych kul
+(stwierdzenie~\ref{ani2:prop:test-global-period}).
+Liniowość daje wzór inwersji dla każdego
+takiego elementu.
+
+Niech $J$ oznacza odbicie argumentu,
+$(Jf)(x)=f(-x)$. Mamy
+$\mathcal F_\psi^+=J\mathcal F_\psi$.
+Otrzymane $\mathcal F_\psi^+\mathcal F_\psi=I$
+daje $J\mathcal F_\psi^2=I$, czyli
+$\mathcal F_\psi^2=J$, ponieważ $J^2=I$.
+Stąd $\mathcal F_\psi^4=I$.
+Oznacza to, że $\mathcal F_\psi$
+jest bijekcją na $\mathcal S$ i
+$\mathcal F_\psi^{-1}=\mathcal F_\psi^3
+=J\mathcal F_\psi=\mathcal F_\psi^+$.
+Wniosek~\ref{ani2:cor:test-linear-functionals}
+daje ciągłość obu odwzorowań liniowych
+na $\mathcal S$.
+
+Inkluzja etapów została wykazana w
+twierdzeniu~\ref{ani2:thm:fourier-stage-map}.
+Dla $g\in E_{N-c,R+c}$ jego transformata
+z przeciwnym znakiem należy do etapu
+$E_{(R+c)-c,(N-c)+c}=E_{R,N}$,
+stosując to twierdzenie do nowych indeksów.
+Ponieważ $\mathcal F_\psi\mathcal F_\psi^+g=g$,
+każdy element docelowego etapu należy do obrazu.
+Daje to równość.
+\end{proof}
+
+\begin{przyklad}[Odbicie przesuniętej kuli przy niezerowym przewodniku]
+\label{ani2:ex:fourier-nonzero-conductor}
+Niech $K=\mathbb Q_3$, $d=1$, a
+$\psi(x)=\psi_3(x/3)$, gdzie $\psi_3$
+jest kanonicznym charakterem z ANI2-08.
+Mamy $c=0-v_3(1/3)=1$ oraz
+$\nu=3^{1/2}\mu_1$, $\mu_1(\mathbb Z_3)=1$.
+Niech $f=\chi_{1+3\mathbb Z_3}$.
+Ponieważ $\nu(3\mathbb Z_3)=3^{-1/2}$
+i anihilator $3\mathbb Z_3$ jest równy
+$\mathbb Z_3$, lemat~\ref{ani2:lem:fourier-translated-ball}
+daje
+\[
+ \widehat f(a)=3^{-1/2}\psi(-a)\chi_{\mathbb Z_3}(a).
+\]
+Dla $a=0,1,2$ odpowiednie wartości fazy
+$\psi(-a)$ są równe
+\[
+ 1,\quad \exp(4\pi i/3),\quad \exp(2\pi i/3).
+\]
+Drugą transformację obliczamy bezpośrednio:
+\begin{align*}
+ \mathcal F_\psi^2 f(x)
+ &=3^{-1/2}\int_{\mathbb Z_3}
+                  \psi(-a)\psi(-ax)\,\mathrm d\nu(a)\\
+ &=3^{-1/2}\int_{\mathbb Z_3}
+                  \psi(-a(1+x))\,\mathrm d\nu(a)\\
+ &=3^{-1/2}\nu(\mathbb Z_3)
+                   \chi_{3\mathbb Z_3}(1+x)\\
+ &=\chi_{-1+3\mathbb Z_3}(x).
+\end{align*}
+W trzeciej równości anihilator
+$\mathbb Z_3$ ma indeks $c-0=1$, a w
+czwartej $\nu(\mathbb Z_3)=3^{1/2}$.
+Dla $x=0,1,2$ wynik wynosi zatem
+odpowiednio $0,0,1$, co jest odbiciem
+$f$, a nie samym $f$.
+Przykład sprawdza jednocześnie znak
+charakteru i normalizację przy $c\ne0$.
+\end{przyklad}
+
+\section{Twierdzenie Plancherela}
+
+\begin{twierdzenie}[Identyczność Parsevala na przestrzeni funkcji testowych]
+\label{ani2:thm:fourier-test-parseval}
+Dla $f,g\in\mathcal S$ zachodzi
+\[
+ \int_{K^d}\widehat f(a)\overline{\widehat g(a)}\,
+                                      \mathrm d\nu(a)
+ =\int_{K^d}f(x)\overline{g(x)}\,\mathrm d\nu(x).
+\]
+W szczególności
+$\|\widehat f\|_{L^2(\nu)}=\|f\|_{L^2(\nu)}$.
+\end{twierdzenie}
+\begin{proof}
+Funkcje $f,g,\widehat f,\widehat g$ są
+lokalnie stałe o zwartym nośniku, więc
+należą do $L^1$ i $L^2$ względem $\nu$.
+Z definicji transformacji $f$ otrzymujemy
+\[
+ \widehat f(a)\overline{\widehat g(a)}
+ =\int_{K^d}f(x)\overline{\widehat g(a)}
+               \overline{\psi(a\cdot x)}\,\mathrm d\nu(x).
+\]
+Całka modułu funkcji podcałkowej
+na iloczynie $K^d\times K^d$ wynosi
+\[
+ \int_{K^d}\int_{K^d}|f(x)|\,
+      |\widehat g(a)|\,\mathrm d\nu(x)\,\mathrm d\nu(a)
+ =\|f\|_{L^1(\nu)}\|\widehat g\|_{L^1(\nu)}<\infty.
+\]
+Miary Haara są sigma-skończone, a funkcje
+są mierzalne, zatem spełnione są hipotezy
+twierdzenia Fubiniego
+(\atlasref{ME-12::thm:fubini-12}{ME-12}).
+Zamieniając kolejność całkowania i biorąc
+sprzężenie wzoru inwersji dla $g$
+(twierdzenie~\ref{ani2:thm:fourier-test-inversion}),
+otrzymujemy
+\begin{align*}
+ &\int_{K^d}\widehat f(a)\overline{\widehat g(a)}
+                                         \,\mathrm d\nu(a)\\
+ &\qquad=\int_{K^d} f(x)\left(
+          \int_{K^d}\overline{\widehat g(a)}
+                     \overline{\psi(a\cdot x)}\,\mathrm d\nu(a)
+                    \right)\mathrm d\nu(x)\\
+ &\qquad=\int_{K^d}f(x)\overline{g(x)}\,\mathrm d\nu(x).
+\end{align*}
+Dla $g=f$ dostajemy równość kwadratów norm
+i, przez nieujemność norm, tezę.
+\end{proof}
+
+\begin{twierdzenie}[Twierdzenie Plancherela]
+\label{ani2:thm:local-plancherel}
+Transformacja $\mathcal F_\psi:\mathcal S\to\mathcal S$
+przedłuża się jednoznacznie do unitarnego operatora
+$\mathcal F_{\psi,2}:L^2(K^d,\nu)\to L^2(K^d,\nu)$.
+Zachodzą
+\[
+ \|\mathcal F_{\psi,2}f\|_{L^2(\nu)}
+ =\|f\|_{L^2(\nu)},\qquad
+ \mathcal F_{\psi,2}^2 f=Jf,\qquad
+ \mathcal F_{\psi,2}^{-1}=J\mathcal F_{\psi,2}.
+\]
+Dla wszystkich $f,g\in L^2(K^d,\nu)$
+operator zachowuje iloczyn skalarny
+$\langle f,g\rangle=\int_{K^d}f(x)\overline{g(x)}\,
+\mathrm d\nu(x)$.
+\end{twierdzenie}
+\begin{proof}
+Przestrzeń $\mathcal S$ jest gęsta w
+$L^2(K^d,\mu_d)$ na mocy
+twierdzenia~\ref{ani2:thm:test-density}.
+Ponieważ $\nu=q^{cd/2}\mu_d$,
+normy $L^2$ różnią się przez stały
+dodatni czynnik $q^{cd/4}$, a więc
+gęstość zachodzi również w $L^2(K^d,\nu)$.
+Każdą funkcję testową utożsamiamy z jej klasą
+prawie wszędzie; jeśli dwie funkcje testowe
+różnią się w punkcie, lokalna stałość daje
+otwartą kulę dodatniej miary, na której
+się różnią, więc ich klasy są różne.
+
+Niech $f\in L^2(K^d,\nu)$.
+Wybieramy ciąg $(f_n)_{n\ge1}$ w $\mathcal S$
+z $\|f_n-f\|_2\to0$. Jest on ciągiem Cauchy'ego
+w normie $L^2$. Z identyczności Parsevala
+\ref{ani2:thm:fourier-test-parseval}
+dla $f_n-f_m$ wynika
+$\|\widehat f_n-\widehat f_m\|_2=\|f_n-f_m\|_2$,
+więc także $(\widehat f_n)$ jest ciągiem Cauchy'ego.
+Zupełność $L^2$ (twierdzenie Riesza--Fischera,
+\atlasref{ME-14::thm:riesz-fischer-14}{ME-14})
+daje granicę $F\in L^2$.
+Jeżeli $(g_n)$ jest drugim ciągiem
+aproksymującym $f$, to
+\[
+ \|\widehat f_n-\widehat g_n\|_2
+ =\|f_n-g_n\|_2\le\|f_n-f\|_2+\|g_n-f\|_2\to0,
+\]
+więc obie granice są identyczne.
+Definiujemy $\mathcal F_{\psi,2}f=F$.
+Liniowość wynika z liniowości transformacji
+na ciągach aproksymujących: dla
+$f,g\in L^2$ i $\alpha,\beta\in\mathbb C$
+wybieramy $f_n,g_n\in\mathcal S$ zbieżne odpowiednio
+do $f,g$ w normie $L^2$. Wtedy ciąg $\alpha f_n+\beta g_n$ przybliża
+$\alpha f+\beta g$, a obrazy są sumami
+$\alpha\widehat f_n+\beta\widehat g_n$.
+Z ciągłości normy w $L^2$ wynika
+\[
+ \|\mathcal F_{\psi,2}f\|_2
+ =\lim_n\|\widehat f_n\|_2=\lim_n\|f_n\|_2=\|f\|_2.
+\]
+Każde inne ciągłe przedłużenie musi zgadzać się
+z tym na ciągach aproksymujących, więc jest
+to jedyne ciągłe przedłużenie.
+
+Ponieważ $\mathcal F_\psi(\mathcal S)=\mathcal S$,
+obraz $\mathcal F_{\psi,2}$ zawiera zbiór
+gęsty w $L^2$. Jest również domknięty:
+jeżeli $\mathcal F_{\psi,2}h_n\to h$ w $L^2$,
+to izometria daje, że $(h_n)$ jest ciągiem
+Cauchy'ego, zatem $h_n\to h_0$ w $L^2$,
+a z ciągłości $\mathcal F_{\psi,2}h_0=h$.
+Stąd operator jest surjektywny.
+
+Odbicie $Jf(x)=f(-x)$ jest izometrią,
+ponieważ $-I_d$ ma moduł wyznacznika $1$
+i zachowuje miarę Haara
+(twierdzenie~\ref{ani2:thm:linear-determinant-module}).
+Dla aproksymacji $f_n\to f$ mamy
+$\mathcal F_{\psi,2}^2 f_n=Jf_n$
+z twierdzenia~\ref{ani2:thm:fourier-test-inversion}.
+Przechodząc do granicy obu ciągłych
+odwzorowań, otrzymujemy
+$\mathcal F_{\psi,2}^2 f=Jf$.
+Ponieważ $J^2=I$, dostajemy
+$\mathcal F_{\psi,2}^4=I$ i stąd
+$\mathcal F_{\psi,2}^{-1}=J\mathcal F_{\psi,2}$.
+Dla iloczynu skalarnego wybieramy aproksymacje
+$f_n\to f$ i $g_n\to g$ w $L^2$.
+Nierówność Cauchy'ego--Schwarza, czyli
+szczególny przypadek
+\atlasref{ME-14::thm:holder-14}{ME-14},
+daje dokładne oszacowanie
+\[
+ |\langle f_n,g_n\rangle-\langle f,g\rangle|
+ \le \|f_n-f\|_2\|g_n\|_2+\|f\|_2\|g_n-g\|_2
+ \longrightarrow0,
+\]
+ponieważ zbieżność $g_n\to g$ zapewnia ograniczoność
+norm $\|g_n\|_2$. To samo oszacowanie stosujemy do
+pary transformat, zbieżnych w normie $L^2$. Przechodząc do granicy
+w identyczności Parsevala dla $f_n,g_n$,
+otrzymujemy jej rozszerzenie na $L^2$.
+Surjektywna izometria liniowa zachowująca
+iloczyn skalarny jest operatorem unitarnym.
+\end{proof}
+
+\begin{wniosek}[Zgodność transformacji całkowej i transformacji na $L^2$]
+\label{ani2:cor:fourier-l1-l2-agreement}
+Jeżeli $f\in L^1(K^d,\nu)\cap L^2(K^d,\nu)$,
+to funkcja $\widehat f$ określona przez całkę
+jest równa $\mathcal F_{\psi,2}f$ prawie wszędzie.
+W szczególności należy do $L^2$ i spełnia
+identyczność Plancherela.
+\end{wniosek}
+\begin{proof}
+Użyjemy rzutów $P_j$ z
+twierdzenia~\ref{ani2:thm:test-approx-projections}.
+Ponieważ $\nu$ jest stałą dodatnią wielokrotnością
+$\mu_d$, zbiory zerowe i klasy przestrzeni
+$L^1,L^2$ są takie same, a zbieżność normowa
+nie zależy od tej wielokrotności.
+Wobec tego $f_j=P_j f\in\mathcal S$
+spełnia jednocześnie
+$\|f_j-f\|_{L^1(\nu)}\to0$ i
+$\|f_j-f\|_{L^2(\nu)}\to0$.
+Ze stwierdzenia~\ref{ani2:prop:local-fourier-l1-basic}
+mamy
+$\sup_a|\widehat f_j(a)-\widehat f(a)|
+\le\|f_j-f\|_{L^1(\nu)}\to0$.
+Jednocześnie z izometrii $L^2$ wynika
+$\|\widehat f_j-\mathcal F_{\psi,2}f\|_{L^2(\nu)}\to0$.
+
+Ustalmy dowolną zwartą kulę $D$ w $K^d$.
+Jej miara jest skończona, więc
+\[
+ \|\chi_D(\widehat f_j-\widehat f)\|_{L^2(\nu)}
+ \le \nu(D)^{1/2}\sup_a|\widehat f_j(a)-\widehat f(a)|
+ \longrightarrow0.
+\]
+Norma $\|\chi_D(\widehat f_j-\mathcal F_{\psi,2}f)\|_2$
+również dąży do zera przez globalną zbieżność
+w $L^2$. Z jednoznaczności granicy w tej
+przestrzeni wynika
+$\widehat f=\mathcal F_{\psi,2}f$ prawie
+wszędzie na $D$. Stosując ten argument do
+przeliczalnego wyczerpania $K^d$ przez
+$D_{-j}(0)$, otrzymujemy równość prawie
+wszędzie na całym $K^d$.
+\end{proof}
+
+\section{Inwersja dla funkcji całkowalnych}
+
+\begin{lemat}[Obcięte całki odwrotne jako dokładne średnie po kulach]
+\label{ani2:lem:fourier-truncated-inversion}
+Dla $f\in L^1(K^d,\nu)$, $n\in\mathbb Z$
+i $x\in K^d$ zachodzi
+\[
+ \int_{D_{c-n}(0)}\widehat f(a)\psi(a\cdot x)
+                                       \,\mathrm d\nu(a)
+ =\frac{1}{\nu(D_n(0))}
+                      \int_{D_n(x)} f(y)\,\mathrm d\nu(y)
+ =A_n f(x).
+\]
+Nie zakładamy $\widehat f\in L^1(K^d,\nu)$.
+Średnia $A_n$ jest z rozdziału~\ref{ani2:ch:ball-averages};
+jej wartość nie zależy od stałej dodatniej
+normalizacji miary Haara.
+\end{lemat}
+\begin{proof}
+Całka po $D_{c-n}(0)$ istnieje bezwzględnie,
+ponieważ $\widehat f$ jest ograniczona, a kula
+ma skończoną miarę. Po podstawieniu definicji
+$\widehat f$ całka modułu na produkcie
+$K^d\times D_{c-n}(0)$ jest nie większa niż
+$\|f\|_{L^1(\nu)}\nu(D_{c-n}(0))<\infty$.
+Dla funkcji mierzalnych w uzupełnieniu miary
+można wybrać borelowski reprezentant
+(argument z dowodu lematu~\ref{ani2:lem:multivariate-ball-density});
+zmiana na zbiorze miary zero nie wpływa
+na żadną z całek. Twierdzenie Fubiniego
+(\atlasref{ME-12::thm:fubini-12}{ME-12}) daje
+\begin{align*}
+ &\int_{D_{c-n}(0)}\widehat f(a)\psi(a\cdot x)
+                                      \,\mathrm d\nu(a)\\
+ &=\int_{K^d} f(y)
+       \left(\int_{D_{c-n}(0)}
+              \psi(a\cdot(x-y))\,\mathrm d\nu(a)\right)
+                                      \mathrm d\nu(y)\\
+ &=\nu(D_{c-n}(0))\int_{K^d}f(y)
+                    \chi_{D_n(0)}(x-y)\,\mathrm d\nu(y)\\
+ &=\nu(D_{c-n}(0))\int_{D_n(x)}f(y)\,\mathrm d\nu(y).
+\end{align*}
+Druga równość wynika z lematu
+\ref{ani2:lem:character-integral-subgroup}
+oraz dokładnego wzoru anihilatora.
+W trzeciej $x-y\in D_n(0)$ wtedy i tylko wtedy,
+gdy $y\in D_n(x)$, ponieważ $D_n(0)$
+jest podgrupą addytywną.
+Z samodualności
+$\nu(D_{c-n}(0))\nu(D_n(0))=1$.
+To daje pierwszą tezę. Druga wynika z definicji
+$A_n$ i skrócenia czynnika $q^{cd/2}$
+w liczniku i mianowniku.
+\end{proof}
+
+\begin{wniosek}[Obcięta inwersja w $L^2$ i odwrotne kryterium Plancherela]
+\label{ani2:cor:fourier-l2-truncation-converse}
+Dla $f\in L^2(K^d,\nu)$, $F=\mathcal F_{\psi,2}f$ i każdego $n\in\mathbb Z$
+zachodzi punktowo (dla kanonicznych średnich)
+\[
+ A_nf(x)=\int_{D_{c-n}(0)}F(a)\psi(a\cdot x)\,\mathrm d\nu(a).
+\]
+Ponadto
+\[
+ \|f-A_nf\|_{L^2(\nu)}^2
+ =\int_{K^d\setminus D_{c-n}(0)}|F(a)|^2\,\mathrm d\nu(a).
+\]
+Jeżeli $f\in L^1(K^d,\nu)$ i jego transformata całkowa
+$\widehat f$ należy do $L^2(K^d,\nu)$, to $f\in L^2(K^d,\nu)$.
+\end{wniosek}
+\begin{proof}
+Dla $f\in L^2$ wybieramy $f_j\in\mathcal S$ z $f_j\to f$ w $L^2$.
+Z lematu \ref{ani2:lem:fourier-truncated-inversion} równość zachodzi
+dla $f_j$. Z nierówności Cauchy'ego--Schwarza dla ustalonego $n$ mamy
+\[
+ \sup_x|A_n(f_j-f)(x)|\le\nu(D_n(0))^{-1/2}\|f_j-f\|_{L^2(\nu)}.
+\]
+Z twierdzenia Plancherela $\widehat f_j\to F$ w $L^2$. Całka różnicy
+po $D_{c-n}(0)$ jest ograniczona jednostajnie po $x$ przez
+$\nu(D_{c-n}(0))^{1/2}\|\widehat f_j-F\|_{L^2(\nu)}$, znów przez
+nierówność Cauchy'ego--Schwarza. Oba oszacowania dążą do zera,
+więc przejście do granicy daje pierwszą równość.
+Funkcja $F\chi_{D_{c-n}(0)}$ należy do $L^1\cap L^2$,
+ponieważ kula ma skończoną miarę. Ta równość i zgodność transformacji
+całkowej z transformacją na $L^2$ (wniosek
+\ref{ani2:cor:fourier-l1-l2-agreement}, z przeciwnym znakiem)
+pokazują, że $A_nf=\mathcal F_{\psi,2}^{-1}(F\chi_{D_{c-n}(0)})$.
+Izometria daje dokładny wzór na kwadrat normy różnicy.
+
+Niech teraz $f\in L^1$ i $\widehat f\in L^2$. Lemat
+\ref{ani2:lem:fourier-truncated-inversion} ponownie daje
+$A_nf=\mathcal F_{\psi,2}^{-1}(\widehat f\chi_{D_{c-n}(0)})$,
+ponieważ funkcja obcięta należy do $L^1\cap L^2$.
+W szczególności $\|A_nf\|_{L^2(\nu)}\le\|\widehat f\|_{L^2(\nu)}$.
+Z twierdzenia \ref{ani2:thm:average-ae} średnie zbiegają do $f$
+prawie wszędzie; lemat Fatou
+(\atlasref{ME-08::thm:fatou}{ME-08}) daje
+\[
+ \int_{K^d}|f(x)|^2\,\mathrm d\nu(x)
+ \le\liminf_{n\to+\infty}\int_{K^d}|A_nf(x)|^2\,\mathrm d\nu(x)
+ \le\|\widehat f\|_{L^2(\nu)}^2<\infty.
+\]
+Zatem $f\in L^2$ i z poprzedniego wniosku otrzymujemy zgodność
+obu transformacji oraz równość norm.
+\end{proof}
+
+\begin{twierdzenie}[Inwersja i jednoznaczność na $L^1$]
+\label{ani2:thm:local-fourier-l1-inversion}
+Niech $f\in L^1(K^d,\nu)$.
+Jeśli $\widehat f\in L^1(K^d,\nu)$, to
+\[
+ g(x)=\int_{K^d}\widehat f(a)\psi(a\cdot x)
+                                      \,\mathrm d\nu(a)
+\]
+jest ograniczoną jednostajnie ciągłą funkcją
+równą $f$ prawie wszędzie.
+Dla ciągłego reprezentanta $f$ równość
+zachodzi w każdym punkcie.
+Transformacja całkowa jest iniektywna na
+$L^1(K^d,\nu)$: jeśli $\widehat f=0$ prawie
+wszędzie, to $f=0$ prawie wszędzie.
+\end{twierdzenie}
+\begin{proof}
+Z założenia $\widehat f\in L^1$ funkcja $g$
+jest transformatą z przeciwnym znakiem
+funkcji całkowalnej, zatem stwierdzenie
+\ref{ani2:prop:local-fourier-l1-basic}
+daje jej ograniczoność i jednostajną ciągłość.
+Gdy $n\to+\infty$, kule $D_{c-n}(0)$
+rosną i wyczerpują całe $K^d$.
+Funkcja podcałkowa w definicji $g$ ma
+moduł $|\widehat f(a)|$ niezależnie od $x$.
+Oszacowanie ogona niezależne od $x$ ma postać
+\[
+ \sup_{x\in K^d}\left|g(x)-
+      \int_{D_{c-n}(0)}\widehat f(a)\psi(a\cdot x)\,
+                                      \mathrm d\nu(a)\right|
+ \le \int_{K^d\setminus D_{c-n}(0)}|\widehat f(a)|\,
+                                      \mathrm d\nu(a)
+ \longrightarrow0.
+\]
+Ostatnia granica wynika z twierdzenia o zbieżności
+zdominowanej (\atlasref{ME-08::thm:dct}{ME-08}).
+W szczególności dla każdego $x$ mamy
+\[
+ \lim_{n\to+\infty}
+     \int_{D_{c-n}(0)}\widehat f(a)\psi(a\cdot x)
+                                      \,\mathrm d\nu(a)
+ =g(x).
+\]
+Z lematu~\ref{ani2:lem:fourier-truncated-inversion}
+lewa strona jest granicą $A_n f(x)$.
+Twierdzenie o zbieżności średnich prawie wszędzie
+\ref{ani2:thm:average-ae}, zastosowane do
+lokalnie całkowalnej funkcji $f$, daje
+$A_n f(x)\to f(x)$ prawie wszędzie.
+Miary $\mu_d$ i $\nu$ mają te same zbiory zerowe.
+Otrzymujemy $g=f$ prawie wszędzie.
+Jeśli $f$ ma ciągły reprezentant, różnica
+tego reprezentanta i $g$ jest ciągła.
+Gdyby nie znikała w pewnym punkcie, to jej
+moduł byłby dodatni na pewnej niepustej
+otwartej kuli o dodatniej mierze Haara,
+co przeczyłoby równości prawie wszędzie.
+Stąd równość punktowa dla ciągłego reprezentanta.
+
+Gdy $\widehat f=0$ prawie wszędzie, każda
+obcięta całka w lemacie
+\ref{ani2:lem:fourier-truncated-inversion}
+jest zerowa, więc $A_nf(x)=0$ dla wszystkich
+$n$ i $x$. Z twierdzenia o zbieżności średnich
+otrzymujemy $f=0$ prawie wszędzie.
+Liniowość transformacji daje iniektywność.
+\end{proof}
+
+W następnym rozdziale zbadamy dokładniej
+własności transformacji w przestrzeniach $L^r$
+i jej współdziałanie ze splotem; w szczególności
+udowodnimy zanikanie transformaty w nieskończoności.

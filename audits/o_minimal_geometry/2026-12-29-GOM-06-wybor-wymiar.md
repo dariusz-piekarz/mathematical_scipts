@@ -1,0 +1,9 @@
+# GOM-06 — wybór definiowalny i wymiar
+
+Kandydat 7d53669ff2c3611a07301bca1209101e093ece54. Zależności: GOM01–05 na HEAD 92b9bb302e890a3c312f172eb89ce94c4262d5c1. Źródła: van den Dries, Tame Topology and O-Minimal Structures, Cambridge 1998, rozdz.4 §1; Speissegger, Definable closure https://math.mcmaster.ca/~speisseg/blog/?p=362, Dimension https://math.mcmaster.ca/~speisseg/blog/?p=576 (styczeń 2015).
+
+M/DG-01: 11/11 własnych dowodów, wybór niepustej rodziny w grupie (z parametrem e), wybór zależny wyłącznie od włókna i funkcje Skolema po nazwaniu dodatniego elementu. Nie błędnie w czystym gęstym porządku, ani bezparametrowo w czystej grupie Q. Wymiar w dowolnym porządku: dcl=acl, skończony charakter, wymiana z rozkładu monotoniczności o końcach w dcl(A), pełny dowód rangi przez wymianę elementów skończonych list i addytywność; niezależny punkt w rozszerzeniu elementarnym z diagramu i zwartości, o-minimalność rozszerzenia z GOM03/05. Jawne rozróżnienie rang w modelu macierzystym i rozszerzeniu, wer. parametrów konstrukcyjnych dla komórek i rzutów. Wymiar jako maksimum ciężarów komórek, niezależność od rozkładu i permutacji, iloczyn, unia, obraz i bijekcja, skończoność, wnętrze, pełny wzór dla włókien o zmiennym wymiarze oraz surjekcji o stałym wymiarze włókien. 
+
+E3: 2 przykłady, brak bezparametrowego wyboru, skok wymiaru włókna; 5/5 diagnostyk. S3/R3: 17 etykiet, 23/23 odsyłaczy lokalnych, 0 naruszeń kontekstowego skanera. Skan poleceń wykrył i naprawiono brak ukośnika przy qquad. Izolowany diagnostyczny skład GOM01–06, 41 stron, 0 overfull, 0 nierozwiązanych odsyłaczy, 0 brakujących znaków. Nie jest to odbiór produkcyjny całego tomu.
+
+Rewalidacja na etapie GOM-07: blob 6451646b5a34ece2b81012bbe869a8827c002505. Zmieniono wyłącznie termin „mapa mnożenia” na „odwzorowanie mnożenia”, bez zmiany matematyki. 5/5 diagnostyk ponownie, skład GOM01–07 bez błędów.

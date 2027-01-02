@@ -1,12 +1,13 @@
 \chapter{Dostateczność, zupełność i optymalna estymacja nieobciążona}
 \label{ch:sufficiency}
+\providecommand{\atlasref}[2]{#2}
 \paragraph{Powiązania i odsyłacze.} Punktem wyjścia są statystyki i estymatory z rozdziałów~\ref{ch:statystyki} i~\ref{ch:estimators}; ograniczenia efektywności opisuje rozdział~\ref{ch:fisher-information}.
 
 
 \section{Czy wolno zastąpić całą próbę jedną liczbą?}
 Dla $n$ niezależnych prób Bernoulliego zapisujemy wektor
 $X=(X_1,\ldots,X_n)$, ale estymujemy parametr jedynie przez
-liczbę sukcesów $S=\sum_i X_i$. Dlaczego wolno wyrzucić
+liczbę sukcesów $S=\sum_{i=1}^n X_i$. Dlaczego wolno wyrzucić
 informację o kolejności wyników? W tym konkretnym modelu,
 \emph{warunkowo na $S=k$}, każda sekwencja zawierająca $k$
 sukcesów ma to samo prawdopodobieństwo $\binom nk^{-1}$,
@@ -38,11 +39,11 @@ warunkowy: to zawsze jest prawdą w przestrzeniach standardowych
 borelowskich. Dostateczność jest własnością \emph{rodziny rozkładów},
 a nie jednej obserwacji.
 
-\begin{zadanie}[Dlaczego liczba sukcesów wystarcza?]\label{zad:suff-bernoulli}
+\begin{przyklad}[Dlaczego liczba sukcesów wystarcza?]\label{zad:suff-bernoulli}
 Niech $X_1,\ldots,X_n\iid\operatorname{Bernoulli}(p)$,
-$p\in[0,1]$, $S=\sum_iX_i$. Oblicz prawo pełnej sekwencji
+$p\in[0,1]$, $S=\sum_{i=1}^nX_i$. Obliczymy prawo pełnej sekwencji
 warunkowo na $S=k$.
-\par\emph{Rozwiązanie.} Dla $0<p<1$ i sekwencji
+\par\emph{Obliczenia.} Dla $0<p<1$ i sekwencji
 $x\in\{0,1\}^n$ o sumie $k$ wzór Bayesa daje
 \[
 P_p(X=x\mid S=k)=\frac{p^k(1-p)^{n-k}}
@@ -56,7 +57,7 @@ od $p$, zatem $S$ jest dostateczna. Wniosek praktyczny:
 w modelu \emph{iid Bernoulliego} do wnioskowania o $p$ można
 zachować tylko $S$ i $n$; jeśli prawdopodobieństwo sukcesu zmienia
 się z czasem, redukcja może zgubić informację o trendzie.
-\end{zadanie}
+\end{przyklad}
 
 
 \begin{center}
@@ -80,8 +81,12 @@ mierzalności, przypomnimy jeden lemat. W całym podrozdziale
 zakładamy standardowe przestrzenie borelowskie i zdominowaną
 rodzinę $P_\theta\ll\mu$, gdzie $\mu$ jest $\sigma$-skończona.
 Jądra warunkowe względem $T$ istnieją w tych przestrzeniach,
-co przyjmujemy jako standardowy wynik o regularnych rozkładach
-warunkowych.
+na mocy udowodnionego w tomie I twierdzenia
+o regularnych rozkładach warunkowych
+(\atlasref{P1-16::thm:rp1-16-rcd}{tom I}). W rzeczywistości
+standardowej borelowskości potrzebujemy dla
+przestrzeni, na której definiujemy warunkową
+miarę probabilistyczną.
 
 \begin{lemat}[Przeliczalna mieszanina dominująca]\label{lem:halmos-savage}
 Dla dowolnej rodziny miar probabilistycznych $\{P_\theta\}_{\theta\in\Theta}$
@@ -91,23 +96,31 @@ $a_j$ o sumie $1$ takie, że prawdopodobieństwo
 $P_*:=\sum_{j\ge1}a_jP_{\theta_j}$ dominuje każde $P_\theta$.
 \end{lemat}
 \begin{proof}
-Wybierzmy miarę skończoną $\nu$ równoważną $\mu$: jeśli
-$\mathsf X=\bigcup_{j\ge1}A_j$ i $0<\mu(A_j)<\infty$
-(po usunięciu zbiorów zerowych i rozłączeniu), możemy położyć
-$\nu(B)=\sum_j2^{-j}\mu(B\cap A_j)/(1+\mu(A_j))$,
-a następnie znormalizować. Dla każdego $\theta$ niech
+Wybierzmy miarę skończoną $\nu$ równoważną $\mu$: z rozłącznego pokrycia $\mathsf X=\bigcup_{j\ge1}A_j$
+z $0\le\mu(A_j)<\infty$ (otrzymanego przez rozłączenie
+pokrycia ze $\sigma$-skończoności) możemy położyć
+$\nu(B)=\sum_{j\ge1}2^{-j}\mu(B\cap A_j)/(1+\mu(A_j))$,
+a następnie znormalizować (miara nie jest zerowa,
+gdyż dominuje jakąś miarę probabilistyczną).
+Dla każdego $B$ jej wartość jest zero dokładnie wtedy,
+gdy wszystkie $\mu(B\cap A_j)=0$,
+czyli gdy $\mu(B)=0$. Dla każdego $\theta$ niech
 $B_\theta=\{\dd P_\theta/\dd\mu>0\}$.
 Niech $c$ będzie supremum $\nu$-miar skończonych sum
 $\bigcup_{i=1}^m B_{\theta_i}$. Dla każdego $k$ wybieramy
 skończoną rodzinę, której suma $D_k$ spełnia
 $\nu(D_k)>c-1/k$. Po zebraniu wszystkich wybranych parametrów
-w jeden ciąg otrzymujemy $D=\bigcup_kD_k$ z $\nu(D)=c$
-(z jednej strony $D$ jest rosnącą granicą skończonych sum,
-każda o mierze nie większej niż $c$). Dla każdego $\theta$,
+w jeden ciąg (powtarzając parametry w razie
+skończonego zbioru) otrzymujemy
+$D=\bigcup_{k\ge1}D_k$.
+Rosnące sumy $\bigcup_{k\le m}D_k$ mają miarę
+nie większą niż $c$, a $\nu(D)\ge\nu(D_k)>c-1/k$
+dla wszystkich $k$. Z ciągłości miary
+$\nu(D)=c$. Dla każdego $\theta$,
 gdyby $\nu(B_\theta\setminus D)>0$, odpowiednio duża skończona
 część $D$ powiększona o $B_\theta$ miałaby miarę większą niż $c$,
 sprzeczność. Stąd $\nu(B_\theta\setminus D)=0$.
-Niech $P_*=\sum_j a_jP_{\theta_j}$, np. $a_j=2^{-j}$.
+Niech $P_*=\sum_{j\ge1}a_jP_{\theta_j}$, np. $a_j=2^{-j}$.
 Jego gęstość jest dodatnia na $D$ z dokładnością do zbioru
 $\mu$-zerowego. Jeżeli $P_*(A)=0$, to
 $\mu(A\cap D)=0$, a zatem dla każdego $\theta$
@@ -116,14 +129,13 @@ $P_\theta(A)=P_\theta(A\cap D)=0$. To oznacza $P_\theta\ll P_*$.
 
 \begin{twierdzenie}[Kryterium faktoryzacyjne Fishera--Neymana]
 \label{thm:factorization}
-Niech $\{P_\theta:\theta\in\Theta\}$ będzie rodziną miar na
+Niech $(P_\theta)_{\theta\in\Theta}$ będzie rodziną miar na
 standardowej przestrzeni borelowskiej $(\mathsf X,\calA)$,
 zdominowaną przez miarę $\sigma$-skończoną $\mu$.
-Niech $p_\theta=\dd P_\theta/\dd\mu$ będą wybranymi wersjami
+Niech $p_\theta=\dd P_\theta/\dd\mu$ będą wybranymi skończonymi nieujemnymi wersjami
 gęstości. Statystyka $T:\mathsf X\to\mathsf T$ o wartościach
 w przestrzeni standardowej borelowskiej jest dostateczna wtedy
-i tylko wtedy, gdy istnieją mierzalne funkcje $h\ge0$ na
-$\mathsf X$ i $g_\theta\ge0$ na $\mathsf T$ takie, że
+i tylko wtedy, gdy istnieją skończone mierzalne funkcje $h\ge0$ na $\mathsf X$ i $g_\theta\ge0$ na $\mathsf T$ takie, że
 \[
 p_\theta(x)=g_\theta(T(x))h(x)
 \quad\mu\text{-prawie wszędzie dla każdego }\theta.
@@ -132,12 +144,17 @@ Zbiór, na którym równość zawodzi, może zależeć od $\theta$.
 \end{twierdzenie}
 \begin{proof}
 Niech $P_*$ będzie mieszaniną z lematu~\ref{lem:halmos-savage},
-a $p_*$ jej gęstością względem $\mu$. Dla każdego $\theta$
+a $p_*$ jej skończoną wersją gęstości względem $\mu$ (wyzerowaną tam, gdzie pierwotna wersja jest nieskończona). Dla każdego $\theta$
 mamy $P_\theta\ll P_*$ i pochodną
 $r_\theta=\dd P_\theta/\dd P_*$. Załóżmy najpierw,
 że $r_\theta(x)=g_\theta(T(x))$ $P_*$-prawie wszędzie.
-Niech $K(t,A)$ będzie wspólną wersją regularnego prawa warunkowego
-$X$ względem $T$ pod $P_*$. Dla każdego $A\in\calA$
+Niech $K(t,A)$ będzie regularnym prawem
+warunkowym $X$ względem $T$ pod $P_*$
+(\atlasref{P1-16::thm:rp1-16-rcd}{tom I}).
+Na razie jego niezależność od $\theta$
+wynika jedynie z wyboru jednej miary $P_*$;
+wykażemy, że jest to wspólne jądro
+również pod każdym $P_\theta$. Dla każdego $A\in\calA$
 i mierzalnego $B\subset\mathsf T$, korzystając z zależności
 $r_\theta=g_\theta(T)$, otrzymujemy
 \[
@@ -152,9 +169,22 @@ więc $T$ jest dostateczna.
 Odwrotnie, jeśli $T$ jest dostateczna z jądrem $K$, dla każdej
 ograniczonej funkcji mierzalnej $f$ mamy
 $\E_\theta f(X)=\E_\theta\int_{\mathsf X}f(x)K(T,\dd x)$.
-Ta sama równość zachodzi pod mieszaniną $P_*$ (sumujemy ją
-z wagami $a_j$); oznacza to, że
-$\int_{\mathsf X}f(x)K(T,\dd x)=\E_*[f(X)\mid T]$ $P_*$-p.n.
+Aby uzyskać własność warunkową pod mieszaniną,
+dla dowolnego mierzalnego $B\subseteq\mathsf T$
+mnożymy równość warunkową przez $\ind{\{T\in B\}}$
+i całkujemy:
+\[
+ \E_*[f(X)\ind{\{T\in B\}}]
+ =\sum_{j\ge1}a_j\E_{\theta_j}[f(X)\ind{\{T\in B\}}]
+ =\E_*\left[\ind{\{T\in B\}}\int_{\mathsf X}f(x)K(T,\mathrm dx)\right].
+\]
+Ostatni krok wynika z odpowiedniej równości
+dla każdego $P_{\theta_j}$; ograniczoność $f$
+uzasadnia sumowanie.
+To jest definicja wersji warunkowej wartości
+oczekiwanej pod $P_*$, zatem
+$\int_{\mathsf X}f(x)K(T,\mathrm dx)=\E_*[f(X)\mid T]$
+$P_*$-prawie na pewno.
 Ponieważ $P_\theta\ll P_*$, dla każdego ograniczonego $f$
 \[
 \E_*[f(X)r_\theta(X)]
@@ -165,38 +195,62 @@ Ponieważ $P_\theta\ll P_*$, dla każdego ograniczonego $f$
 Z własności warunkowej wartości oczekiwanej ostatnie wyrażenie
 równa się $\E_*[f(X)\E_*(r_\theta(X)\mid T)]$.
 Dowolność ograniczonego $f$ implikuje
-$r_\theta=\E_*(r_\theta\mid T)$ $P_*$-p.n., więc z lematu
-Dooba--Dynkina $r_\theta=g_\theta(T)$ $P_*$-p.n.
+$r_\theta=\E_*(r_\theta\mid T)$ $P_*$-p.n.
+Możemy wziąć
+$g_\theta(t)=\int_{\mathsf X}r_\theta(x)K(t,\mathrm dx)$
+w punktach, gdzie ta całka jest skończona,
+a poza nimi wartość zero.
+Funkcja jest mierzalna z własności jądra
+(\atlasref{P1-16::lem:rp1-16-kernel-integral}{tom I});
+skończoność zachodzi dla $P_*\circ T^{-1}$-prawie
+każdego $t$, ponieważ $\E_*r_\theta=1$.
+Zatem $r_\theta=g_\theta(T)$ $P_*$-p.n.
 Równoważność z podanym rozkładem gęstości wynika następująco.
 Z zależności $p_\theta=r_\theta p_*$ dostajemy faktoryzację
-z $h=p_*$. Jeżeli zaś
-$p_\theta=g_\theta(T)h$, to mieszanka ma gęstość
-$p_*=(\sum_j a_jg_{\theta_j}(T))h$.
-Na zbiorze $p_*>0$ iloraz $p_\theta/p_*$ zależy tylko od $T$,
-więc jest $\sigma(T)$-mierzalny. Na zbiorze zerowym $P_*$
-wersję ilorazu definiujemy dowolnie. Oba kierunki są dowiedzione.
+z $h=p_*$. Na zbiorze $\{p_*>0\}$ równość
+$P_*$-prawie wszędzie jest równością $\mu$-prawie
+wszędzie, zaś na $\{p_*=0\}$ mamy $p_\theta=0$
+$\mu$-prawie wszędzie z $P_\theta\ll P_*$.
+Jeżeli zaś $p_\theta=g_\theta(T)h$, wybieramy
+jeden wspólny zbiór pełnej miary $\mu$ dla
+przeliczalnej rodziny składników mieszaniny.
+Na nim $p_*=G(T)h$, gdzie
+$G(t)=\sum_{j\ge1}a_jg_{\theta_j}(t)$
+(przy $h=0$ wszystkie składniki są zerowe).
+Na zbiorze $\{p_*>0\}$ z dokładnością
+do $P_*$-zbioru zerowego mamy
+$h>0$ i $0<G(T)<\infty$, bo $p_*$ jest
+skończone $\mu$-prawie wszędzie.
+Definiujemy $\widetilde g_\theta(t)=
+g_\theta(t)/G(t)$ gdy $0<G(t)<\infty$,
+a w pozostałych punktach 0.
+Wtedy $r_\theta=\widetilde g_\theta(T)$
+$P_*$-prawie wszędzie. Zatem z pierwszej
+części dowodu wynika dostateczność. Oba kierunki są dowiedzione.
 \end{proof}
 
 \begin{przyklad}[Trzy modele i trzy różne statystyki dostateczne]
 \begin{enumerate}
 \item W próbie Bernoulliego statystyką dostateczną jest
-$S=\sum_iX_i$, ponieważ dla obserwacji $x$ mamy
+$S=\sum_{i=1}^nX_i$, ponieważ dla obserwacji $x$ mamy
 \[
 p_p(x)=p^{S(x)}(1-p)^{n-S(x)}.
 \]
 \item Poisson: dla $X_i\iid\Pois(\lambda)$,
-$p_\lambda(x)=\exp(-n\lambda)\lambda^{\sum_i x_i}
-\prod_i(x_i!)^{-1}$; wystarczy $S=\sum_iX_i$.
+$p_\lambda(x)=\exp(-n\lambda)\lambda^{\sum_{i=1}^n x_i}
+\prod_{i=1}^n(x_i!)^{-1}$; wystarczy $S=\sum_{i=1}^nX_i$.
 \item Normalny: dla próby $\Normal(\mu,\sigma^2)$ z \emph{dwoma}
 nieznanymi parametrami gęstość zależy od danych przez
-$S_1=\sum_iX_i$ i $S_2=\sum_iX_i^2$.
+$S_1=\sum_{i=1}^nX_i$ i $S_2=\sum_{i=1}^nX_i^2$.
 Kiedy $\sigma^2$ jest znane, wystarcza samo $\bar X$.
 \end{enumerate}
 \end{przyklad}
 
 \section{Minimalna dostateczność: kiedy nie zachowaliśmy za dużo?}
 Dostateczną statystykę można zawsze sztucznie rozszerzyć:
-wektor $(S,X_1)$ jest dostateczny, jeżeli $S$ jest dostateczny.
+w modelu zdominowanym wektor $(S,X_1)$ jest dostateczny,
+jeżeli $S$ jest dostateczny, bo funkcję $g_\theta(S)$
+z faktoryzacji traktujemy jako funkcję pary $(S,X_1)$.
 Chcielibyśmy zachować \emph{jak najmniej} informacji niezbędnej
 do opisu parametru. W modelach z dodatnimi gęstościami na wspólnym
 nośniku prowadzi do tego proste kryterium ilorazów wiarygodności.
@@ -208,9 +262,168 @@ funkcja $\varphi$ taka, że $T=\varphi(S)$ $P_\theta$-prawie na pewno
 dla każdego $\theta$.
 \end{definicja}
 
+\begin{twierdzenie}[Minimalna dostateczność w modelu zdominowanym]
+\label{thm:rp4-06-minimal-general}
+Niech przestrzeń obserwacji będzie standardowa
+borelowska i niech rodzina praw $P_\theta$
+będzie zdominowana przez miarę $\sigma$-skończoną.
+Istnieje minimalnie dostateczna statystyka
+o wartościach w $[0,\infty)^{\mathbb N}$.
+Można ją skonstruować z przeliczalnej
+rodziny pochodnych Radona--Nikodyma względem
+prawdopodobieństwa dominującego $P_*$
+z Lematu~\ref{lem:halmos-savage}.
+\end{twierdzenie}
+\begin{proof}
+Na standardowej przestrzeni borelowskiej
+istnieje przeliczalna algebra zbiorów
+generująca $\calA$ (tworzymy algebrę
+z przeliczalnego generatora). Wykażemy
+ośrodkowość $L^1(P_*)$.
+Klasa zbiorów, które można przybliżać
+zbiorami z tej algebry w mierze
+różnicy symetrycznej, zawiera algebrę,
+jest zamknięta na dopełnienia i
+skończone sumy (używamy nierówności
+dla sum błędów). Jest też zamknięta
+na przeliczalne sumy: z ciągłości
+skończonej miary z dołu przybliżamy
+przeliczalną sumę skończoną sumą,
+a następnie tę z dokładnością
+do zadanego błędu przez algebrę.
+Zatem jest pełnym $\sigma$-ciałem $\calA$.
+W konsekwencji funkcje proste o wymiernych
+wartościach na zbiorach algebry,
+tworzące zbiór przeliczalny,
+są gęste w $L^1(P_*)$ przez aproksymację
+mierzalnych funkcji całkowalnych
+prostymi oraz przybliżanie miar zbiorów.
+Przestrzeń $L^1(P_*)$ jest więc ośrodkowa.
+
+Rodzina elementów
+$r_\theta=\mathrm dP_\theta/\mathrm dP_*$
+jest podzbiorem przestrzeni
+metrycznej ośrodkowej i jako taka
+jest ośrodkowa: z przeliczalnej
+bazy otoczeń wybieramy po jednym
+punkcie rodziny z każdego
+niepustego przecięcia.
+Istnieje zatem ciąg $r_{\theta_j}$
+gęsty w rodzinie względem normy $L^1(P_*)$.
+Wybieramy nieujemne skończone wersje
+tych pochodnych i definiujemy
+\[
+ T_{\min}(x)=(r_{\theta_j}(x))_{j\ge1}.
+\]
+To odwzorowanie jest mierzalne
+względem produktowego borelowskiego
+$\sigma$-ciała. Jeżeli rodzina
+jest skończona, powtarzamy wybrane
+elementy w ciągu.
+
+Dla dowolnego $\theta$ istnieje ciąg
+indeksów $j_l$ z
+$\norm{r_{\theta_{j_l}}-r_\theta}_{L^1(P_*)}<2^{-2l}$.
+Nierówność Markowa i lemat Borela--Cantellego
+dają zbieżność $r_{\theta_{j_l}}\to r_\theta$
+$P_*$-prawie na pewno: prawdopodobieństwo
+błędu większego niż $2^{-l}$ jest
+nie większe niż $2^{-l}$.
+Na przestrzeni wartości $T_{\min}$
+definiujemy $g_\theta(t)$ jako granicę
+$t_{j_l}$, gdzie ta granica istnieje
+i jest skończona, a poza tym zbiorze 0.
+Zbiór zbieżności skończonej i funkcja
+granicy są borelowskie, więc
+$r_\theta=g_\theta(T_{\min})$ $P_*$-p.n.
+Kryterium z dowodu Twierdzenia~\ref{thm:factorization}
+daje dostateczność $T_{\min}$.
+
+Niech $S$ będzie dowolną dostateczną
+statystyką. Z tegoż kryterium
+dla każdego $j$ mamy
+$r_{\theta_j}=v_j(S)$ $P_*$-p.n.
+dla pewnej mierzalnej skończonej
+funkcji $v_j$.
+Przeliczalność pozwala wziąć wspólny
+zbiór pełnej miary. Wtedy
+$T_{\min}=(v_j(S))_{j\ge1}$ $P_*$-p.n.,
+a ponieważ $P_*$ dominuje wszystkie
+$P_\theta$, ta sama równość zachodzi
+$P_\theta$-p.n. dla każdego $\theta$.
+Funkcja produktowa $t\mapsto(v_j(t))_j$
+jest mierzalna. Jest to dokładnie
+minimalna dostateczność.
+\end{proof}
+
+\begin{przyklad}[Minimalna dostateczność w modelu normalnym i jednostajnym]
+\label{ex:rp4-06-minimal-continuous}
+Dla próby normalnej z nieznanymi
+$(\mu,\sigma^2)$ parę
+$T=(S_1,S_2)$, $S_1=\sum_{i=1}^nX_i$,
+$S_2=\sum_{i=1}^nX_i^2$, można wybrać jako
+statystykę minimalnie dostateczną.
+Dla próby jednostajnej z $(0,\theta)$,
+$\theta>0$, statystyką minimalnie
+dostateczną jest maksimum $M$.
+\end{przyklad}
+\begin{proof}
+W modelu normalnym dostateczność
+$(S_1,S_2)$ wynika z jawnej gęstości.
+Wszystkie prawa są równoważne miarze
+$P_{0,1}$ na $\R^n$, więc można ją wziąć
+jako miarę odniesienia $P_*$ w dowodzie
+kryterium faktoryzacyjnego.
+Jeśli $S$ jest dowolną dostateczną
+statystyką, to ilorazy gęstości
+względem $P_{0,1}$ są funkcjami $S$.
+Dla parametru $(1,1)$ (średnia, wariancja)
+mamy
+$\log(p_{1,1}/p_{0,1})=S_1-n/2$,
+a dla $(0,2)$
+$\log(p_{0,2}/p_{0,1})=-(n/2)\log2+S_2/4$.
+Każdy z tych dwóch ilorazów jest dodatni
+i skończony. Możemy więc odzyskać
+$S_1,S_2$ jako jawne mierzalne funkcje
+dwóch ilorazów, a więc jako
+funkcję $S$ na wspólnym zbiorze
+pełnej miary $P_{0,1}$.
+Równoważność praw dowodzi minimalności.
+
+W modelu jednostajnym dominuje
+mieszanina $P_*=\sum_{j\ge1}2^{-j}P_j$,
+gdzie $P_j$ jest prawem próby z
+$(0,j)$, ponieważ jej gęstość jest
+dodatnia na całym $(0,\infty)^n$.
+Dostateczność $M$ wynika z faktoryzacji
+$p_\theta(x)=\theta^{-n}\ind{\{M(x)\le\theta\}}
+ \ind{\{x\in(0,\infty)^n\}}$.
+Dla każdego wymiernego $q>0$ wybieramy
+wersję ilorazu $r_q=p_q/p_*$ na
+$\{p_*>0\}$. Wtedy $r_q>0$
+dokładnie wtedy, gdy $M\le q$
+na wspólnym zbiorze pełnej miary
+dla wszystkich wymiernych $q>0$.
+Każda statystyka dostateczna $S$
+wyznacza te przeliczalne ilorazy jako
+mierzalne funkcje $v_q(S)$ z kryterium,
+zatem
+\[
+ M=\inf\{q\in\mathbb Q:q>0,\ v_q(S)>0\}
+ \quad P_*\text{-prawie na pewno}.
+\]
+Infimum po przeliczalnej rodzinie
+jest mierzalną funkcją $S$; tam,
+gdzie jest nieskończone lub zerowe,
+można wybrać dowolną wartość zastępczą.
+Z dominacji $P_*$ otrzymujemy
+minimalność $M$ względem wszystkich
+$P_\theta$.
+\end{proof}
+
 \begin{stwierdzenie}[Kryterium ilorazowe w modelu dyskretnym]
 \label{prop:minimal-discrete}
-Niech $\mathsf X$ będzie przeliczalna i niech wszystkie funkcje
+Niech $\mathsf X$ będzie niepustym przeliczalnym zbiorem z $\sigma$-ciałem wszystkich podzbiorów i niech wszystkie funkcje
 masy $p_\theta(x)$ będą \emph{ściśle dodatnie} dla $x\in\mathsf X$.
 Załóżmy, że istnieje statystyka $T$ spełniająca
 \[
@@ -225,7 +438,11 @@ $p_\theta(x)/p_\theta(y)=p_{\theta_0}(x)/p_{\theta_0}(y)$.
 W każdej klasie wartości $t$ wybierzmy reprezentanta $x_t$
 (co jest możliwe dla przeliczalnej przestrzeni). Definiując
 $g_\theta(t)=p_\theta(x_t)/p_{\theta_0}(x_t)$ oraz
-$h(x)=p_{\theta_0}(x)$ dostajemy
+$h(x)=p_{\theta_0}(x)$
+(na przeliczalnym zbiorze wartości $T$,
+a poza nim wybieramy $g_\theta=0$,
+co daje mierzalną funkcję w standardowej
+przestrzeni borelowskiej) dostajemy
 $p_\theta(x)=g_\theta(T(x))h(x)$, zatem $T$ jest dostateczna
 z twierdzenia~\ref{thm:factorization}.
 Niech teraz $S$ będzie dowolną inną dostateczną statystyką.
@@ -245,16 +462,16 @@ a poza nim dowolnie. Otrzymujemy $T=\varphi(S)$.
 Niech $p\in(0,1)$, $x,y\in\{0,1\}^n$. Wówczas
 \[
 \frac{p_p(x)}{p_p(y)}
-=\left(\frac p{1-p}\right)^{\sum_i x_i-\sum_i y_i}.
+=\left(\frac p{1-p}\right)^{\sum_{i=1}^n x_i-\sum_{i=1}^n y_i}.
 \]
 Iloraz jest niezależny od $p$ dokładnie wtedy, gdy
-$\sum_i x_i=\sum_i y_i$. Zatem liczba sukcesów $S$ jest
+$\sum_{i=1}^n x_i=\sum_{i=1}^n y_i$. Zatem liczba sukcesów $S$ jest
 minimalnie dostateczna. Oznacza to minimalność w sensie
 relacji mierzalności, \emph{nie} najmniejszej liczby bitów w pliku
 ani automatycznie minimalnego błędu estymacji.
 \end{przyklad}
 
-\section{Rao--Blackwell: wykorzystanie informacji bez dodawania danych}
+\section{Twierdzenie Rao--Blackwella: wykorzystanie informacji bez dodawania danych}
 Wyobraźmy sobie, że estymujemy $p$ na podstawie pierwszego wyniku
 $X_1$, choć mamy do dyspozycji całą próbę. Statystyka dostateczna
 $S$ pozwala zastąpić ten niestabilny estymator jego \emph{średnią
@@ -264,20 +481,19 @@ nie niesie informacji o parametrze.
 
 \begin{twierdzenie}[Twierdzenie Rao--Blackwella]\label{thm:rao-blackwell}
 Niech $T$ będzie dostateczną statystyką dla rodziny
-$\{P_\theta:\theta\in\Theta\}$ na standardowych przestrzeniach
+$(P_\theta)_{\theta\in\Theta}$ na standardowych przestrzeniach
 borelowskich, a $U(X)$ rzeczywistym estymatorem takim, że
 $\E_\theta|U|<\infty$ dla każdego $\theta$. Istnieje statystyka
 $U^*=u(T)$, \emph{niezależna od wyboru parametru}, taka że
 $U^*=\E_\theta[U\mid T]$ $P_\theta$-p.n. dla każdego $\theta$.
 Jeśli $\E_\theta U=g(\theta)$, to także
 $\E_\theta U^*=g(\theta)$.
-Dla każdej wypukłej funkcji straty $a\mapsto L(\theta,a)$,
-przy której obie wartości oczekiwane są określone,
+Dla każdej skończonej nieujemnej wypukłej funkcji straty $a\mapsto L(\theta,a)$ na $\R$ zachodzi
 \[
 \E_\theta L(\theta,U^*)\le\E_\theta L(\theta,U).
 \]
 Dla straty kwadratowej, jeśli $U\in L^2(P_\theta)$, zachodzi
-ściślejsza tożsamość
+ściślejsza identyczność
 \[
 \E_\theta(U-g(\theta))^2
 =\E_\theta(U^*-g(\theta))^2
@@ -295,7 +511,10 @@ $u(T)=\E_\theta(U\mid T)$ prawie na pewno pod każdym $P_\theta$.
 Z własności wieży $\E_\theta U^*=\E_\theta U$.
 Warunkowa nierówność Jensena daje
 $L(\theta,\E_\theta(U\mid T))\le
-\E_\theta(L(\theta,U)\mid T)$;
+\E_\theta(L(\theta,U)\mid T)$
+(wartość po prawej może być nieskończona;
+stosujemy nierówność Jensena względem
+warunkowego rozkładu $U$);
 po scałkowaniu otrzymujemy nierówność ryzyk.
 Dla straty kwadratowej piszemy
 $U-g(\theta)=(U-U^*)+(U^*-g(\theta))$.
@@ -305,11 +524,11 @@ $\sigma(T)$-mierzalny oraz całkowalny w $L^2$.
 Rozwinięcie kwadratu daje tezę.
 \end{proof}
 
-\begin{zadanie}[Od pierwszej obserwacji do udziału sukcesów]
+\begin{przyklad}[Od pierwszej obserwacji do udziału sukcesów]
 Dla $X_i\iid\operatorname{Bernoulli}(p)$ zacznij od
 $U=X_1$, który estymuje $p$ nieobciążenie.
-Wyznacz $\E(U\mid S)$, gdzie $S=\sum_iX_i$, i porównaj wariancje.
-\par\emph{Rozwiązanie.} Warunkowo na $S=k$ każda pozycja
+Wyznaczymy $\E(U\mid S)$, gdzie $S=\sum_{i=1}^nX_i$, i porównamy wariancje.
+\par\emph{Obliczenia.} Warunkowo na $S=k$ każda pozycja
 ma prawdopodobieństwo sukcesu $k/n$ z symetrii sekwencji,
 więc $\E(X_1\mid S)=S/n=\bar X$.
 Zatem $\Var_p(U)=p(1-p)$,
@@ -317,7 +536,7 @@ a $\Var_p(U^*)=p(1-p)/n$.
 Zysk jest szczególnie duży, gdy $n$ rośnie: nie dodaliśmy
 żadnej nowej obserwacji, wykorzystaliśmy tylko \emph{informację
 już obecną w całej próbie}.
-\end{zadanie}
+\end{przyklad}
 
 \section{Zupełność: dlaczego nie ma dwóch różnych UMVU?}
 Dostateczność mówi, że $T$ zachowuje informację o parametrze.
@@ -334,9 +553,24 @@ $\E_\theta a(T)=0$ dla wszystkich $\theta$ wynika
 $a(T)=0$ $P_\theta$-prawie na pewno dla wszystkich $\theta$.
 \end{definicja}
 
+\begin{przyklad}[Dostateczność nie implikuje zupełności]
+W modelu Bernoulliego dla $n\ge2$ i $p\in(0,1)$
+pełna próba $X$ jest dostateczna: warunkowo
+względem siebie ma jądro Diraca.
+Jednak funkcja $a(X)=X_1-X_2$ jest
+całkowalna i ma średnią zero dla każdego
+$p$, ponieważ $\E_p X_1=\E_p X_2=p$.
+Nie jest identycznie zerowa prawie na pewno,
+gdyż $P_p(X_1\ne X_2)=2p(1-p)>0$.
+Zatem pełna próba nie jest zupełna.
+Poniższe twierdzenie pokaże, że
+statystyka $S$ redukuje tę próbę do
+rodziny dostatecznej i zupełnej.
+\end{przyklad}
+
 \begin{twierdzenie}[Zupełność liczby sukcesów Bernoulliego]
 \label{thm:complete-binomial}
-Niech $S=\sum_{i=1}^nX_i$, gdzie
+Niech $n\ge1$, $S=\sum_{i=1}^nX_i$, gdzie
 $X_i\iid\operatorname{Bernoulli}(p)$, $p\in(0,1)$.
 Wtedy rodzina rozkładów $S$ jest zupełna.
 \end{twierdzenie}
@@ -358,8 +592,8 @@ wniosku niż wymagana równość prawie na pewno.
 
 \begin{twierdzenie}[Zupełność sumy zmiennych Poissona]
 \label{thm:complete-poisson}
-Niech $X_i\iid\Pois(\lambda)$, $\lambda\in(0,\infty)$,
-a $S=\sum_iX_i\sim\Pois(n\lambda)$. Wtedy rodzina praw
+Niech $n\ge1$, $X_1,\ldots,X_n\iid\Pois(\lambda)$, $\lambda\in(0,\infty)$,
+a $S=\sum_{i=1}^nX_i\sim\Pois(n\lambda)$. Wtedy rodzina praw
 $S$ jest zupełna.
 \end{twierdzenie}
 \begin{proof}
@@ -380,48 +614,113 @@ To daje $a(k)=0$ dla każdego $k$.
 \end{proof}
 
 
-\begin{twierdzenie}[Zupełność pełnej jednoparametrowej rodziny wykładniczej]
+\begin{twierdzenie}[Zupełność pełnej rodziny wykładniczej]
 \label{thm:complete-exponential-family}
-Niech $Q_\eta$, $\eta\in J$, będzie rodziną rozkładów rzeczywistej
-statystyki $T$ o postaci
-$\dd Q_\eta(t)=e^{\eta t-A(\eta)}\,\dd\rho(t)$,
+Niech $d\ge1$, $Q_\eta$ będzie rodziną rozkładów
+statystyki $T\in\R^d$ o postaci
+\[
+ Q_\eta(\mathrm dt)=e^{\langle\eta,t\rangle-A(\eta)}\,\rho(\mathrm dt),
+ \qquad \eta\in J,
+\]
 gdzie $\rho$ jest nieujemną miarą $\sigma$-skończoną,
-$J\subset\R$ niepustym \emph{otwartym przedziałem}, a
-$0<\int_{\R}e^{\eta t}\,\dd\rho(t)<\infty$ dla każdego $\eta\in J$.
-Wtedy rodzina $\{Q_\eta:\eta\in J\}$ jest zupełna.
+$J\subset\R^d$ zawiera niepusty zbiór otwarty
+oraz $0<\int_{\R^d}e^{\langle\eta,t\rangle}\,\rho(\mathrm dt)<\infty$
+dla każdego $\eta\in J$, a $A(\eta)$ jest
+logarytmem tej całki.
+Wtedy rodzina $(Q_\eta)_{\eta\in J}$ jest zupełna.
+W szczególności obejmuje to pełną jednoparametrową
+naturalną rodzinę wykładniczą z niepustym
+otwartym przedziałem parametrów.
 \end{twierdzenie}
 \begin{proof}
-Niech $a$ będzie mierzalna, $\E_\eta|a(T)|<\infty$
-i $\E_\eta a(T)=0$ dla wszystkich $\eta\in J$.
-Ustalmy $\eta_0\in J$ i wybierzmy $d>0$ z
-$[\eta_0-2d,\eta_0+2d]\subset J$.
-Zdefiniujmy skończoną miarę ze znakiem
-$\nu(\dd t)=a(t)Q_{\eta_0}(\dd t)$. Dla $|u|\le d$
-całka $\int_{\R}e^{u t}|\nu|(\dd t)$ jest skończona:
-na $t\ge0$ ograniczamy ją przez stałą razy całkę
-$|a(t)|e^{dt}$ względem $Q_{\eta_0}$,
-a na $t<0$ analogicznie przez $e^{-dt}$;
-obie są skończone dzięki całkowalności $a$ przy
-$\eta_0+d$ i $\eta_0-d$. Funkcja
-$F(z)=\int_{\R}e^{zt}\,\nu(\dd t)$ jest więc holomorficzna
-w pasku $|\operatorname{Re}z|<d$; różniczkowanie pod całką
-uzasadniają analogiczne oszacowania na mniejszych paskach.
-Dla rzeczywistego $u\in(-d,d)$ mamy
+Niech $a:\R^d\to\R$ będzie mierzalna,
+$\E_\eta|a(T)|<\infty$ i $\E_\eta a(T)=0$
+dla wszystkich $\eta\in J$.
+Wybieramy $\eta_0$ w otwartym podzbiorze $J$
+oraz $\delta>0$ tak, by
+$\eta_0+[-2\delta,2\delta]^d\subset J$.
+Definiujemy skończoną miarę ze znakiem
+$\nu(\mathrm dt)=a(t)Q_{\eta_0}(\mathrm dt)$.
+Dla każdego $w\in\{-1,1\}^d$
 \[
-F(u)=e^{A(\eta_0+u)-A(\eta_0)}\E_{\eta_0+u}a(T)=0.
+ \int_{\R^d} e^{2\delta\langle w,t\rangle}|a(t)|\,
+      Q_{\eta_0}(\mathrm dt)
+ =e^{A(\eta_0+2\delta w)-A(\eta_0)}
+                \E_{\eta_0+2\delta w}|a(T)|<\infty .
 \]
-Z twierdzenia o identyczności funkcji holomorficznych
-$F(z)=0$ na całym pasku. W szczególności
-$F(iv)=\int_{\R}e^{ivt}\,\nu(\dd t)=0$ dla każdego $v\in\R$.
-Z jednoznaczności transformaty Fouriera skończonej miary
-ze znakiem wynika $\nu=0$, czyli $a=0$ $Q_{\eta_0}$-p.n.
-Gęstości $Q_\eta$ względem $\rho$ są dodatnie na tym samym
-nośniku, więc wszystkie $Q_\eta$ są równoważne. Zatem
-$a=0$ $Q_\eta$-p.n. dla każdego $\eta\in J$.
+Ponieważ
+$e^{2\delta\sum_{j=1}^d |t_j|}\le
+\sum_{w\in\{-1,1\}^d}e^{2\delta\langle w,t\rangle}$,
+mamy całkowalność
+$e^{2\delta\sum_{j=1}^d|t_j|}$
+względem $|\nu|$.
+Zatem funkcja
+\[
+ F(z)=\int_{\R^d}
+          \exp\left(\sum_{j=1}^d z_jt_j\right)\,\nu(\mathrm dt)
+ \qquad (|\operatorname{Re}z_j|<\delta,\ 1\le j\le d)
+\]
+istnieje i jest holomorficzna oddzielnie
+w każdej współrzędnej zespolonej.
+Istotnie przy ustalonych pozostałych
+współrzędnych różniczkowanie pod całką
+względem $z_j$ daje dodatkowy czynnik $t_j$.
+Na każdym domkniętym podprzedziale
+części rzeczywistej wewnątrz paska
+iloczyn $|t_j|e^{\delta\sum_{i=1}^d|t_i|}$
+jest ograniczony przez stałą razy
+$e^{2\delta\sum_{i=1}^d|t_i|}$.
+Również ilorazy różnicowe wykładnika
+mają taką majorantę dla dostatecznie
+małych zespolonych przyrostów
+(z całkowej formuły różnicy wykładników).
+Zbieżność zdominowana dowodzi zatem
+istnienia pochodnej zespolonej
+w każdym punkcie paska.
+
+Dla $u\in(-\delta,\delta)^d\subset\R^d$
+mamy
+$F(u)=e^{A(\eta_0+u)-A(\eta_0)}\E_{\eta_0+u}a(T)=0$.
+Ustalamy najpierw rzeczywiste $u_2,\ldots,u_d$
+w tym sześcianie. Jednozmienne twierdzenie
+o identyczności funkcji holomorficznych
+(\atlasref{AZ1-09::az1:thm:identity-principle}{analiza zespolona})
+daje $F(z_1,u_2,\ldots,u_d)=0$ dla wszystkich
+$z_1$ w pasku. Ustalamy teraz takie $z_1$
+oraz rzeczywiste $u_3,\ldots,u_d$,
+a to samo twierdzenie stosujemy do $z_2$.
+Po kolejnych $d$ krokach otrzymujemy
+$F(z)=0$ na całym iloczynie pasków.
+Nie musimy przyjmować twierdzenia
+o identyczności dla kilku zmiennych
+bez sprawdzenia jego hipotez.
+
+Dla wszystkich $v\in\R^d$ mamy zatem
+\[
+ F(iv)=\int_{\R^d}e^{i\langle v,t\rangle}\,\nu(\mathrm dt)=0.
+\]
+Rozkładamy $\nu=\nu^+-\nu^-$ na skończone
+dodatnie miary Radona.
+Ich transformaty Fouriera są identyczne,
+więc z jednoznaczności w twierdzeniu
+Bochnera
+(\atlasref{HA-25::thm:dt-haar-bochner}{analiza harmoniczna})
+dla grupy $\R^d$ otrzymujemy $\nu^+=\nu^-$,
+czyli $\nu=0$.
+Ponieważ $\nu$ ma gęstość $a$ względem
+$Q_{\eta_0}$, wnioskujemy $a=0$
+$Q_{\eta_0}$-prawie na pewno.
+Każde $Q_\eta$ jest równoważne $\rho$,
+gdyż jego gęstość jest wszędzie
+ściśle dodatnia i skończona.
+Dlatego $a=0$ $Q_\eta$-prawie na pewno
+dla wszystkich $\eta\in J$, również gdy
+$J$ ma więcej niż jedną składową spójną.
 \end{proof}
+
 \begin{przyklad}[Zupełność średniej w modelu normalnym]
 Gdy $X_i\iid\Normal(\mu,\sigma^2)$ przy znanym $\sigma^2>0$
-i $\mu\in\R$, rozkład $T=\sum_iX_i$ jest rodziną wykładniczą
+i $\mu\in\R$, rozkład $T=\sum_{i=1}^nX_i$ jest rodziną wykładniczą
 z parametrem naturalnym $\eta=\mu/\sigma^2$ przebiegającym
 całą prostą. Z poprzedniego twierdzenia wynika zupełność
 statystyki $T$, a z faktoryzacji jej dostateczność.
@@ -430,23 +729,55 @@ mieszać tego przypadku z sytuacją, w której również
 $\sigma^2$ jest parametrem nieznanym.
 \end{przyklad}
 
-\begin{twierdzenie}[Lehmann--Scheffé: jednoznaczność UMVU]
+\begin{przyklad}[Zupełność pary statystyk normalnych]
+W modelu normalnym z nieznaną średnią
+$\mu\in\R$ i wariancją $v>0$ statystyka
+$(S_1,S_2)=(\sum_{i=1}^nX_i,\sum_{i=1}^nX_i^2)$
+jest dostateczna i zupełna.
+Istotnie naturalne parametry to
+$\eta_1=\mu/v$, $\eta_2=-1/(2v)$.
+Ich zbiór wartości
+$\R\times(-\infty,0)$ jest otwarty w $\R^2$.
+Prawa statystyki mają postać
+wykładniczą względem miary
+obrazu $\lambda_n$ przez $(S_1,S_2)$:
+gęstość próby względem $\lambda_n$
+jest równa
+\[
+ (2\pi v)^{-n/2}
+ \exp\left(-\frac{n\mu^2}{2v}
+                 +\eta_1 S_1+\eta_2 S_2\right).
+\]
+Miarę obrazu można traktować jako
+$\sigma$-skończoną: przeciwobraz
+$\{(s_1,s_2):0\le s_2\le R\}$
+jest zawarty w kuli o promieniu
+$\sqrt R$ i ma skończoną miarę Lebesgue'a.
+Z kryterium faktoryzacyjnego i
+Twierdzenia~\ref{thm:complete-exponential-family}
+wynika teza. W szczególności dla $n\ge2$
+średnia i wariancja nieobciążona
+są UMVU dla $\mu$ i $v$ odpowiednio,
+na mocy twierdzenia Lehmanna--Scheffégo
+udowodnionego poniżej.
+\end{przyklad}
+
+\begin{twierdzenie}[Twierdzenie Lehmanna--Scheffégo: jednoznaczność UMVU]
 \label{thm:lehmann-scheffe}
 Niech $T$ będzie statystyką dostateczną i zupełną dla
-$\{P_\theta:\theta\in\Theta\}$, a $g:\Theta\to\R$ estymandem.
+$(P_\theta)_{\theta\in\Theta}$, a $g:\Theta\to\R$ estymandem.
 Załóżmy, że istnieje estymator $U(X)$ o skończonym drugim
 momencie pod każdym $P_\theta$ i taki, że
 $\E_\theta U=g(\theta)$ dla każdego $\theta$.
 Wtedy $U^*=\E_\theta(U\mid T)$, wybrany jako wspólna
 wersja z twierdzenia Rao--Blackwella, jest \emph{jednostajnie
-najlepszym nieobciążonym estymatorem} (UMVU): dla każdego
-nieobciążonego estymatora $V\in L^2(P_\theta)$
+najlepszym nieobciążonym estymatorem} (UMVU): dla każdego nieobciążonego estymatora $V$, który należy do $L^2(P_\theta)$ dla wszystkich $\theta$
 $\Var_\theta(U^*)\le\Var_\theta(V)$ dla wszystkich $\theta$.
 Ponadto jest jedyny z dokładnością do równości
 $P_\theta$-prawie na pewno dla każdego $\theta$.
 \end{twierdzenie}
 \begin{proof}
-Rao--Blackwell daje $U^*=u(T)$ nieobciążony i o skończonym
+Twierdzenie Rao--Blackwella daje $U^*=u(T)$ nieobciążony i o skończonym
 momencie kwadratowym. Dla dowolnego innego nieobciążonego
 $V$ jego uśrednienie $V^*=v(T)$ jest nieobciążone i
 $\Var_\theta V^*\le\Var_\theta V$. Ponieważ
@@ -455,19 +786,19 @@ jest całkowalna, zupełność implikuje
 $u(T)=v(T)$ $P_\theta$-p.n. dla każdego $\theta$.
 Stąd $\Var_\theta U^*=\Var_\theta V^*\le\Var_\theta V$.
 Jeśli $V$ też jest UMVU, to w szczególności
-$\Var_\theta(V)=\Var_\theta(U^*)$ i równość w tożsamości
+$\Var_\theta(V)=\Var_\theta(U^*)$ i równość w identyczności
 Pitagorasa Rao--Blackwella wymusza
 $V=V^*=U^*$ $P_\theta$-p.n.
 \end{proof}
 
 \section{Przykłady UMVU: praktyczne obliczenia}
-\begin{zadanie}[Prawdopodobieństwo dwóch sukcesów]
+\begin{przyklad}[Prawdopodobieństwo dwóch sukcesów]
 \label{zad:umvu-p2}
 Niech $X_1,\ldots,X_n\iid\operatorname{Bernoulli}(p)$,
 $n\ge2$. Chcemy oszacować $p^2$ nieobciążenie.
-\par\emph{Rozwiązanie.} Estymator $U=X_1X_2$ jest nieobciążony,
+\par\emph{Obliczenia.} Estymator $U=X_1X_2$ jest nieobciążony,
 gdyż $\E U=\E X_1\E X_2=p^2$.
-Niech $S=\sum_iX_i$. Warunkowo na $S=k$ prawdopodobieństwo,
+Niech $S=\sum_{i=1}^nX_i$. Warunkowo na $S=k$ prawdopodobieństwo,
 że pierwsze dwie pozycje są sukcesami, wynosi
 $k(k-1)/(n(n-1))$: wybieramy dwa z $k$ sukcesów i
 porównujemy z wyborem dwóch spośród $n$ pozycji. Wobec tego
@@ -483,15 +814,15 @@ wstawienie MLE $\widehat p=1/2$ do $p^2$ daje $1/4$.
 To nie sprzeczność: $\widehat p^{\,2}$ jest obciążony jako
 estymator $p^2$, ponieważ
 $\E\bar X^2=p^2+p(1-p)/n$.
-\end{zadanie}
+\end{przyklad}
 
-\begin{zadanie}[Prognoza braku zgłoszeń w przyszłym okresie]
+\begin{przyklad}[Prognoza braku zgłoszeń w przyszłym okresie]
 \label{zad:umvu-pois-zero}
 W $n$ niezależnych okresach obserwujemy liczby zgłoszeń
-$X_i\sim\Pois(\lambda)$, $\lambda>0$. Oszacuj nieobciążenie
+$X_i\sim\Pois(\lambda)$, $\lambda>0$. Oszacujemy nieobciążenie
 prawdopodobieństwo braku zgłoszeń w \emph{następnym} takim
 okresie, równe $e^{-\lambda}$.
-\par\emph{Rozwiązanie.} Statystyka $S=\sum_iX_i\sim\Pois(n\lambda)$
+\par\emph{Obliczenia.} Statystyka $S=\sum_{i=1}^nX_i\sim\Pois(n\lambda)$
 jest dostateczna i zupełna. Funkcja tworząca rozkładu Poissona
 daje $\E_\lambda a^S=\exp(n\lambda(a-1))$ dla $a\ge0$.
 Dla $a=1-1/n$ (przy $n\ge1$) otrzymujemy
@@ -507,7 +838,7 @@ $\lambda=S/n$ daje $e^{-3/5}\approx0{,}549$.
 Oba są sensowne dla innych kryteriów; UMVU nie gwarantuje
 najmniejszego błędu średniokwadratowego wśród \emph{wszystkich}
 estymatorów, tylko wśród nieobciążonych.
-\end{zadanie}
+\end{przyklad}
 
 \section{Statystyki poboczne i twierdzenie Basu}
 \begin{definicja}[Statystyka poboczna]
@@ -517,7 +848,7 @@ jeśli jej rozkład nie zależy od nieznanego parametru $\theta$.
 
 \begin{twierdzenie}[Twierdzenie Basu]\label{thm:basu}
 Niech $T$ będzie dostateczna i zupełna dla rodziny
-$\{P_\theta:\theta\in\Theta\}$ na przestrzeni standardowej
+$(P_\theta)_{\theta\in\Theta}$ na przestrzeni standardowej
 borelowskiej, a $A$ statystyką poboczną o wartościach w przestrzeni
 standardowej borelowskiej. Wtedy $T$ i $A$ są niezależne
 pod każdym $P_\theta$.
@@ -534,15 +865,23 @@ Funkcja $q_B-c_B$ jest ograniczona, więc zupełność wymusza
 $q_B(T)=c_B$ $P_\theta$-p.n. dla wszystkich $\theta$.
 Oznacza to, że
 $P_\theta(A\in B\mid T)=P_\theta(A\in B)$;
-ponieważ zachodzi dla dowolnego $B$, z definicji jest to
-niezależność $T$ i $A$.
+ponieważ zachodzi dla dowolnego $B$, dla każdego
+mierzalnego $C$ w przestrzeni wartości $T$
+mnożymy przez $\ind{\{T\in C\}}$ i całkujemy:
+$P_\theta(A\in B,T\in C)=P_\theta(A\in B)P_\theta(T\in C)$.
+To jest niezależność $T$ i $A$.
+Zauważmy, że w tym dowodzie wystarcza tzw.
+ograniczona zupełność, czyli warunek z
+Definicji~\ref{def:completeness} wyłącznie
+dla ograniczonych mierzalnych funkcji $a$,
+ponieważ $q_B-c_B$ jest ograniczona.
 \end{proof}
 
 \begin{przyklad}[Niezależność średniej i wariancji normalnej]
 Dla $X_i\iid\Normal(\mu,\sigma^2)$ z \emph{znanym} $\sigma^2>0$
 i nieznaną $\mu\in\R$, statystyka $T=\bar X$ jest
 w tym pełnym modelu normalnym dostateczna i zupełna.
-Statystyka $S^2=(n-1)^{-1}\sum_i(X_i-\bar X)^2$
+Statystyka $S^2=(n-1)^{-1}\sum_{i=1}^n(X_i-\bar X)^2$
 ma rozkład niezależny od $\mu$; jest zatem poboczna dla
 \emph{tego konkretnego modelu}. Twierdzenie Basu daje
 niezależność $\bar X$ i $S^2$; w rozdziale 2 udowodniliśmy
@@ -562,13 +901,17 @@ na mocy twierdzenia Basu $A$ i $M$ są niezależne.
 \end{twierdzenie}
 \begin{proof}
 Dla dodatnich obserwacji gęstość próby jest
-$\theta^{-n}\ind{\{M\le\theta\}}$, więc faktoryzacja dowodzi
+$\theta^{-n}\ind{\{M\le\theta\}}$, a na pozostałym
+zbiorze danych jest zero (dla wybranej wersji
+gęstości), zatem czynnik zależny wyłącznie od
+danych to $\ind{\{x\in(0,\infty)^n\}}$.
+Faktoryzacja dowodzi
 dostateczności $M$. Jego gęstość wynosi
 $f_{M,\theta}(t)=n t^{n-1}\theta^{-n}\ind{\{0<t<\theta\}}$.
 Niech $a$ spełnia $\E_\theta|a(M)|<\infty$ i
 $\E_\theta a(M)=0$ dla każdego $\theta>0$.
 Po pomnożeniu przez $\theta^n/n$ otrzymujemy
-$G(\theta)=\int_0^\theta a(t)t^{n-1}\,\dd t=0$.
+$G(\theta)=\int_0^\theta a(t)t^{n-1}\,\mathrm d\lambda_1(t)=0$.
 Funkcja $G$ jest lokalnie absolutnie ciągła na $(0,\infty)$,
 gdyż $a(t)t^{n-1}$ jest lokalnie całkowalna; z twierdzenia
 o różniczkowaniu całki mamy
@@ -576,8 +919,8 @@ $G'(\theta)=a(\theta)\theta^{n-1}=0$ dla niemal każdego
 $\theta>0$. Zatem $a(M)=0$ $P_\theta$-p.n. dla każdego
 $\theta$ i rodzina jest zupełna.
 Ponadto przy zapisie $X_i=\theta U_i$, gdzie $U_i\iid U(0,1)$,
-$A=U_{(1)}/U_{(n)}$ ma rozkład niezależny od $\theta$;
-jest poboczna. Basu daje niezależność $A$ i $M$.
+$A=U_{(1)}/U_{(n)}$ (gdy mianownik jest zero, definiujemy $A=0$, co nie zmienia prawa) ma rozkład niezależny od $\theta$;
+jest poboczna. twierdzenie Basu daje niezależność $A$ i $M$.
 \end{proof}
 \begin{uwaga}[Zaskakująca niezależność dwóch statystyk]
 Maksimum i iloraz minimum do maksimum powstają z tych samych

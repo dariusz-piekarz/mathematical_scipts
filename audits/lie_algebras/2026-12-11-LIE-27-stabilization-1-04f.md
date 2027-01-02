@@ -1,0 +1,13 @@
+# LIE-27 — pierwsza stabilizacja, grupa 4/5, partia 6 (11.12.2026)
+
+LIE-owner; migawka 4ecfcd672cb3f68d7d82ed2227dd0093df39b938; źródło drafts/pl/lie_algebras/27-kategoria-o-i-rezolucje-bgg.tex, blob 529363acdb346e009dc490e226074c33fd4d2047 bez zmian. Odrębny odczyt 4675–4874 (200 wierszy, 2 dowody, trzy jednostki). AGENTS i plan lokalny odczytane, bloby standardów i rejestrów sprawdzone względem poprzedniej partii.
+
+| Jednostka | R3 | S3 | Kontrola |
+|---|---|---|---|
+| 4675–4779, rozszczepienie w ustalonej długości Weyla | PASS | PASS | Indukcja po filtracji z przypadkiem pustym; oba podniesienia z projektywności w ograniczonej kategorii; surjektywność g przez największy właściwy podmoduł. Wzajemność, całkowitość wag, regularność lambda+rho i kierunek silnego powiązania v_i <=_B w. Pierwszy niezerowy obraz daje Hom do X; przy v_i różnym od w obraz w jądrze, projekcje na składniki i sprzeczność długości. Dla v_i=w niezerowy endomorfizm daje sekcję. Krotność jeden z dokładności przestrzeni najwyższej wagi; jeżeli q psi=0, dalsze ilorazy mają wagi ściśle większe niż mu, więc g zanika indukcyjnie, sprzeczność. |
+| 4781–4853, dokładna rezolucja | PASS | PASS | Ograniczenie wag E_k, K_k i B_k; właściwe krotności filtracji, rozszczepienie, transport dokładności i normalizacja augmentacji. Kryterium Hom i kierunek Bruhata dla składowych. Przy zerowym ograniczeniu różniczki dokładność wymusza surjekcję po projekcji z sumy wyższego stopnia, niemożliwą przez największy właściwy podmoduł; przypadek końcowy k=N z zerowym C_{N+1}. |
+| 4855–4873, zakres wniosku i przejście do kombinatoryki | PASS | PASS | Rozdzielenie dokładności, niezerowości ograniczenia i niezerowości wszystkich składowych oraz normalizacji znaków. Nie użyto projektywności w całej O. |
+
+Brak nowych defektów i koniecznych zmian. 9/9 różnych jawnych celów ref lokalnych, zgodne z aktualnymi sformułowaniami. Dodatkowo sprawdzono największy właściwy podmoduł i prosty iloraz Verma w chapters/pl/lie_algebras/12-moduly-verma-i-klasyfikacja-reprezentacji.tex, blob 9bc75d67cb910f72920df49aa20a638275be8075 zgodny z repair-04d-05-partial i poprzednią partią; nie powtarzano dowodu właściciela. Kontrola statyczna JS: 56 unikatowych etykiet, 50 dowodów całości, 2 dowody partii, 5565 wierszy, stos środowisk i bilans klamer partii PASS.
+
+Pierwsza stabilizacja 3/5 grup zamknięte, grupa 4: 16/23 dowodów, całość 42/50. Pełne rundy 0/2. Bez aktywacji, nowych przykładów i zmian formalnych rejestrów. Pełny resolver, archiwa, CLI, P2, CI/PDF otwarte. Następnie pierwsza stabilizacja grupy 4, partia 7: przedziały w porządku Bruhata, relacja pokrycia, cienkość i dalsza kombinatoryka przedziałów.

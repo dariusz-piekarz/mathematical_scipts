@@ -1,0 +1,703 @@
+\chapter{Przepływy o minimalnym koszcie i zadanie przydziału}
+\label{ch:gw-mincost-flow}
+
+W rozdziale \ref{ch:tg-flow-algorithms} rozstrzygaliśmy
+wykonalność przepływu o zadanym bilansie oraz maksymalizację
+jego wartości. Teraz rozróżniamy przepływy o tym samym
+bilansie przez koszt przesyłania jednostki na każdym łuku.
+Kluczowe są nie tylko najkrótsze ścieżki, lecz także
+ujemne cykle resztowe.
+
+\section{Koszt i kryterium cykli resztowych}
+\label{sec:gw-mincost-model}
+
+\begin{definicja}[Zadanie minimalnego kosztu]
+\label{def:gw-mincost}
+Niech $D=(V,A)$ będzie skończonym grafem skierowanym bez pętli
+(z osobnymi identyfikatorami także dla łuków równoległych).
+Niech $\ell,u\colon A\to\mathbb R_{\geq0}$,
+$\ell(a)\leq u(a)$, oraz $b\colon V\to\mathbb R$,
+$\sum_{v\in V}b(v)=0$,
+będą danymi z definicji \ref{def:gw-flow-lower-bounds}.
+Dla funkcji kosztów jednostkowych $k\colon A\to\mathbb R$
+definiujemy
+\[
+K(f)=\sum_{a\in A}k(a)f(a)
+\]
+dla $f\colon A\to\mathbb R$.
+Zadanie polega na zminimalizowaniu $K(f)$ wśród wszystkich
+przepływów dopuszczalnych względem $(\ell,u,b)$.
+\end{definicja}
+
+Koszty jednostkowe mogą być ujemne. Zakładamy skończone
+górne ograniczenia; jeżeli zbiór przepływów dopuszczalnych jest
+niepusty, minimum istnieje: jest to zbiór domknięty w zwartym
+prostopadłościanie $\prod_{a\in A}[\ell(a),u(a)]$,
+a $K$ jest funkcją ciągłą. Wykonalność można rozstrzygnąć
+przez redukcję z twierdzenia \ref{thm:gw-flow-lower-reduction}.
+
+\begin{definicja}[Koszty w sieci resztowej]
+\label{def:gw-mincost-residual}
+Dla ustalonego przepływu dopuszczalnego $f$ rozważmy
+przejścia resztowe z \ref{prop:gw-flow-lower-residual}.
+Dla każdego oryginalnego łuku $a=(v,w)$ oznaczamy
+przepustowości i koszty resztowe przez
+\[
+\begin{aligned}
+c_f(a^+)&=u(a)-f(a), & k_f(a^+)&=k(a),\\
+c_f(a^-)&=f(a)-\ell(a), & k_f(a^-)&=-k(a).
+\end{aligned}
+\]
+Kosztowa sieć resztowa ma zbiór łuków $A_f$ zawierający
+tylko rekordy o dodatniej przepustowości. Dla skierowanej ścieżki lub cyklu $P$
+jego koszt jednostkowy wynosi $k_f(P)=\sum_{e\in P}k_f(e)$.
+Wąskie gardło to minimum $c_f(e)$ po rekordach $e$
+użytych przez $P$ (dla niepustej ścieżki lub cyklu).
+\end{definicja}
+
+\begin{lemat}[Rozkład nieujemnej cyrkulacji]
+\label{lem:gw-mincost-cycle-decomp}
+Każdą nieujemną cyrkulację $g$ na skończonym grafie skierowanym
+bez pętli można zapisać jako skończoną sumę
+$g=\sum_{j=1}^h\alpha_j\chi_{C_j}$, gdzie $\alpha_j>0$
+i $C_j$ są skierowanymi cyklami prostymi.
+Dla $g=0$ dopuszczamy sumę pustą.
+Jeżeli $g$ ma całkowite wartości, współczynniki można
+wybrać całkowite.
+\end{lemat}
+\begin{proof}
+Dla $g\ne0$ wybieramy łuk o dodatnim przepływie.
+W każdym jego kolejnym końcu dodatni wpływ wymusza
+dodatni wypływ przez zachowanie bilansu cyrkulacji.
+Kontynuując spacer po dodatnich łukach aż do pierwszego
+powtórzenia wierzchołka, otrzymujemy cykl prosty $C$.
+Niech $\alpha=\min_{e\in C}g(e)>0$.
+Odjęcie $\alpha\chi_C$ nie narusza nieujemności ani bilansu,
+a co najmniej jeden dodatni łuk redukuje do zera.
+Liczba dodatnich łuków ściśle maleje, więc po skończenie
+wielu krokach otrzymujemy funkcję zerową.
+Sumując odjęte cyrkulacje, dostajemy przedstawienie.
+Gdy $g$ jest całkowitoliczbowa, każde kolejne minimum jest całkowite.
+\end{proof}
+
+\begin{twierdzenie}[Kryterium optymalności przez cykle resztowe]
+\label{thm:gw-mincost-cycle}
+Niech $f$ będzie przepływem dopuszczalnym.
+Jest on rozwiązaniem zadania minimalnego kosztu
+wtedy i tylko wtedy, gdy jego kosztowa sieć resztowa
+nie zawiera skierowanego cyklu o ujemnym koszcie.
+\end{twierdzenie}
+\begin{proof}
+Jeżeli istnieje cykl prosty $C$ o koszcie $k_f(C)<0$,
+niech $\varepsilon=\min_{e\in C}c_f(e)>0$.
+Cyrkulacja resztowa $g=\varepsilon\chi_C$
+spełnia ograniczenia pojemności. Na podstawie
+stwierdzenia \ref{prop:gw-flow-lower-residual}
+przepływ $f'(a)=f(a)+g(a^+)-g(a^-)$ jest dopuszczalny.
+Zmiana kosztu wynosi
+\[
+K(f')-K(f)
+=\sum_{a\in A}k(a)(g(a^+)-g(a^-))
+=\sum_{e\in A_f}k_f(e)g(e)=\varepsilon k_f(C)<0,
+\]
+gdzie sumujemy po dodatnich przejściach resztowych
+(i przyjmujemy zerowy przepływ na pozostałych).
+Zatem $f$ nie jest optymalny. Jeśli w sieci resztowej
+istnieje jedynie zamknięty spacer o ujemnym koszcie,
+jego rozkład na cykle proste zawiera przynajmniej
+jeden cykl o ujemnym koszcie.
+
+Odwrotnie, dla dowolnego przepływu dopuszczalnego $\widetilde f$
+o tym samym bilansie różnica $\widetilde f-f$ jest reprezentowana
+przez nieujemną cyrkulację resztową $g$ zgodnie ze
+stwierdzeniem \ref{prop:gw-flow-lower-residual}.
+Z lematu \ref{lem:gw-mincost-cycle-decomp}
+$g=\sum_{j=1}^h\alpha_j\chi_{C_j}$.
+Jeżeli nie ma ujemnych cykli, to
+\[
+K(\widetilde f)-K(f)=\sum_{e\in A_f}k_f(e)g(e)
+=\sum_{j=1}^h\alpha_j k_f(C_j)\geq0.
+\]
+Stąd $f$ minimalizuje koszt.
+\end{proof}
+
+\begin{przyklad}[Lepszy przepływ o tym samym bilansie]
+\label{ex:gw-mincost-negative-cycle}
+Niech sieć ma wierzchołki $s,a,b,t$ i łuki
+$s\to a$, $a\to t$, $s\to b$, $b\to t$,
+wszystkie o dolnej granicy 0 i górnej 1.
+Koszty pierwszej drogi wynoszą odpowiednio $3,2$,
+a drugiej $1,1$. Żądamy jednej jednostki z $s$ do $t$.
+Przepływ na pierwszej drodze kosztuje $5$.
+Cykl resztowy $s\to b\to t\to a\to s$
+ma koszt $1+1-2-3=-3$ i wąskie gardło $1$.
+Powiększenie wzdłuż cyklu przenosi jednostkę
+na drugą drogę, dając koszt $2$. Każdy przepływ
+jednostkowy rozdziela jednostkę między obie drogi,
+więc jego koszt nie może być mniejszy od $2$.
+\end{przyklad}
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[>=Stealth,scale=.95]
+\node[tgBlueVertex] (s) at (-2.8,0) {$s$};
+\node[tgVertex] (a) at (0,1.3) {$a$};
+\node[tgVertex] (b) at (0,-1.3) {$b$};
+\node[tgBlueVertex] (t) at (2.8,0) {$t$};
+\draw[->,red,very thick] (a)--node[above left]{$-3$}(s);
+\draw[->,red,very thick] (t)--node[above right]{$-2$}(a);
+\draw[->,blue,very thick] (s)--node[below left]{$1$}(b);
+\draw[->,blue,very thick] (b)--node[below right]{$1$}(t);
+\end{tikzpicture}
+\caption{Ujemny cykl resztowy w przykładzie
+\ref{ex:gw-mincost-negative-cycle}. Przejścia wstecz
+(czerwone) cofają droższy przesył, a przejścia w przód
+(niebieskie) realizują tańszy. Wartość przepływu pozostaje 1.}
+\label{fig:gw-mincost-negative-cycle}
+\end{figure}
+
+\section{Potencjały i koszt zredukowany}
+\label{sec:gw-mincost-potentials}
+
+\begin{definicja}[Potencjał wierzchołków]
+\label{def:gw-mincost-potential}
+Dla funkcji $p\colon V\to\mathbb R$ definiujemy koszt
+zredukowany przejścia resztowego $e=(v,w)$ przez
+\[
+k_f^p(e)=k_f(e)+p(v)-p(w).
+\]
+\end{definicja}
+
+\begin{twierdzenie}[Certyfikat potencjałowy]
+\label{thm:gw-mincost-potential}
+Przepływ dopuszczalny $f$ jest optymalny wtedy i tylko wtedy,
+gdy istnieje potencjał $p\colon V\to\mathbb R$ taki, że
+$k_f^p(e)\geq0$ dla każdego dodatniego przejścia resztowego.
+Warunek ten jest równoważny następującym nierównościom
+dla każdego oryginalnego łuku $a=(v,w)$:
+\[
+\begin{aligned}
+f(a)<u(a)&\ \Longrightarrow\ k(a)+p(v)-p(w)\geq0,\\
+f(a)>\ell(a)&\ \Longrightarrow\ k(a)+p(v)-p(w)\leq0.
+\end{aligned}
+\]
+W szczególności na łukach z $\ell(a)<f(a)<u(a)$
+koszt zredukowany wynosi zero.
+\end{twierdzenie}
+\begin{proof}
+Na każdym cyklu suma różnic potencjałów jest równa zeru.
+Jeżeli wszystkie koszty zredukowane są nieujemne,
+żaden cykl nie może mieć ujemnego kosztu
+i twierdzenie \ref{thm:gw-mincost-cycle} daje optymalność.
+Odwrotnie, jeśli $f$ jest optymalny,
+w sieci resztowej nie istnieje ujemny cykl.
+Dodajemy nowy wierzchołek $r$ i łuki od $r$ do każdego
+wierzchołka $v\in V$ o koszcie zero.
+Nie powstają nowe cykle, a każdy $v$ jest osiągalny.
+Każdy spacer od $r$ do $v$ po usunięciu cykli
+o nieujemnym koszcie daje prostą ścieżkę o koszcie
+nie większym. Minimalny koszt drogi $p(v)$ jest więc
+skończony i osiągany (skończenie wiele prostych ścieżek).
+Dla każdego przejścia $e=(v,w)$ dołączenie go
+do najkrótszej drogi do $v$ daje nierówność
+$p(w)\leq p(v)+k_f(e)$. Stąd $k_f^p(e)\geq0$.
+Dla $V=\varnothing$ przyjmujemy pusty potencjał.
+Nierówności dla oryginalnych łuków to warunki
+nieujemności na przejściach odpowiednio w przód i wstecz;
+jeśli oba mają dodatnią przepustowość, zachodzą obie.
+\end{proof}
+
+Potencjał można obliczyć algorytmem Bellmana--Forda,
+opisanym w rozdziale \ref{ch:tg-shortest-paths}.
+Dodane źródło sprawia, że również cykle w pozostałych
+składowych sieci są osiągalne. Ujemne koszty oryginalne
+nie wykluczają zatem stosowania algorytmu Dijkstry
+do poprawnie skonstruowanej sieci o nieujemnych
+kosztach zredukowanych.
+
+\begin{przyklad}[Sprawdzenie potencjału]
+Dla optymalnego rozwiązania w przykładzie
+\ref{ex:gw-mincost-negative-cycle} przyjmijmy
+$p(s)=0$, $p(b)=1$, $p(t)=2$, $p(a)=3$.
+Dodatnie przejścia resztowe to $s\to a$ o koszcie 3,
+$a\to t$ o koszcie 2, $t\to b$ o koszcie $-1$
+i $b\to s$ o koszcie $-1$. Ich koszty zredukowane
+wynoszą odpowiednio $0,3,0,0$.
+Daje to niezależny certyfikat optymalności.
+\end{przyklad}
+
+\section{Algorytm usuwania ujemnych cykli}
+\label{sec:gw-mincost-cancel}
+
+\begin{twierdzenie}[Algorytm poprawy przez cykle]
+\label{thm:gw-mincost-cancel}
+Załóżmy, że granice $\ell,u$ i bilanse $b$ są całkowite
+i istnieje przepływ dopuszczalny.
+Rozpocznijmy od całkowitego przepływu dopuszczalnego,
+który można znaleźć za pomocą twierdzenia
+\ref{thm:gw-flow-lower-reduction}.
+Dopóki sieć resztowa zawiera ujemny cykl prosty,
+powiększajmy wzdłuż niego cyrkulację o wąskie gardło.
+Dla dowolnych rzeczywistych kosztów $k(a)$
+algorytm kończy się i zwraca całkowity przepływ
+o minimalnym koszcie.
+\end{twierdzenie}
+\begin{proof}
+Każdy krok zachowuje dopuszczalność, na mocy
+stwierdzenia \ref{prop:gw-flow-lower-residual}.
+Przez indukcję wszystkie przepływy są całkowite:
+pojemności resztowe i minimum dodatniej pojemności
+na cyklu są całkowite. Każdy krok ściśle zmniejsza koszt,
+zgodnie z dowodem twierdzenia \ref{thm:gw-mincost-cycle}.
+Zatem żaden przepływ nie może wystąpić ponownie.
+Ponieważ każdy $f(a)$ należy do skończonego zbioru
+$\{\ell(a),\ldots,u(a)\}$, możliwych całkowitych
+przepływów jest skończenie wiele.
+Procedura kończy się więc bez ujemnego cyklu,
+a kryterium z twierdzenia \ref{thm:gw-mincost-cycle}
+daje minimalność wśród wszystkich dopuszczalnych
+przepływów rzeczywistych, nie tylko całkowitych.
+\end{proof}
+
+Jeżeli także koszty są całkowite, każdy krok obniża
+koszt o co najmniej 1. Dla dowolnych dopuszczalnych $f,h$
+\[
+|K(f)-K(h)|\leq\sum_{a\in A}|k(a)|(u(a)-\ell(a)).
+\]
+Otrzymujemy zatem ograniczenie liczby popraw przez prawą
+stronę tej nierówności, zależne od wartości danych liczbowych.
+Nie wynika stąd silnie wielomianowy czas działania.
+Dla granic rzeczywistych argument ze skończonej liczby
+całkowitych przepływów nie obowiązuje.
+
+\section{Metoda kolejnych najkrótszych ścieżek}
+\label{sec:gw-mincost-ssp}
+
+Rozważmy problem, w którym chcemy przesłać z $s$ do $t$
+zadaną liczbę $q$ jednostek, a pozostałe bilanse są zerowe.
+Rozpoczynamy od optymalnej cyrkulacji, czyli rozwiązania
+dla bilansu zerowego. Dla granic dolnych równych zero
+i nieujemnych kosztów wystarczy przepływ zerowy.
+W bardziej ogólnej sytuacji całkowite granice i istnienie
+cyrkulacji pozwalają zacząć od wyniku algorytmu
+\ref{thm:gw-mincost-cancel}.
+
+\begin{twierdzenie}[Zachowanie optymalności przy najkrótszej ścieżce]
+\label{thm:gw-mincost-ssp-step}
+Niech $s,t$ będą różnymi wierzchołkami sieci,
+$f$ optymalnym przepływem o bilansach
+$b(s)=q_0$, $b(t)=-q_0$, $b(v)=0$ poza $s,t$,
+a $p$ potencjałem spełniającym warunek
+\ref{thm:gw-mincost-potential}.
+Załóżmy, że $t$ jest osiągalny z $s$ w sieci resztowej.
+Niech $P$ będzie prostą ścieżką z $s$ do $t$
+o najmniejszej sumie kosztów zredukowanych.
+Dla $0<\varepsilon\leq\min_{e\in P}c_f(e)$
+powiększenie $f$ wzdłuż $P$ o $\varepsilon$
+daje przepływ optymalny dla nowych bilansów
+$b'(s)=q_0+\varepsilon$, $b'(t)=-q_0-\varepsilon$,
+$b'(v)=0$ dla $v\notin\{s,t\}$.
+\end{twierdzenie}
+\begin{proof}
+Powiększenie zachowuje granice dolne i górne
+z definicji pojemności resztowej i prostoty $P$,
+a zmiany bilansów na końcach ścieżki oraz bilanse zerowe
+wewnątrz wynikają tak jak w lemacie \ref{lem:tg-flow-augment}.
+Oznaczmy nowy przepływ przez $f'$.
+
+Niech $d(v)$ będzie odległością od $s$ do $v$
+w sieci resztowej o nieujemnych kosztach
+$k_f^p$, z wartością $+\infty$ dla nieosiągalnych.
+Niech $D_0=d(t)<+\infty$ i
+$h(v)=\min\{d(v),D_0\}$.
+Definiujemy nowy potencjał $p'(v)=p(v)+h(v)$.
+Dla każdego starego dodatniego przejścia $e=(v,w)$
+mamy
+\[
+h(w)\leq h(v)+k_f^p(e).
+\]
+Istotnie, jeśli $d(v)\geq D_0$, to $h(v)=D_0$
+i $h(w)\leq D_0\leq h(v)+k_f^p(e)$.
+Jeśli $d(v)<D_0$, to $d(w)\leq d(v)+k_f^p(e)$,
+a więc nierówność zachodzi również w tym przypadku.
+W konsekwencji dla wszystkich starych dodatnich przejść
+koszt względem $p'$ jest nieujemny.
+
+Na najkrótszej ścieżce $P$ każdy jej początkowy odcinek
+jest najkrótszy do swojego końca, ponieważ tańsza droga
+do tego końca po dołączeniu pozostałej części $P$
+i usunięciu cykli o nieujemnym koszcie dałaby
+tańszą drogę do $t$. Koszty zredukowane są nieujemne,
+więc odległości na $P$ nie przekraczają $D_0$.
+Zatem dla użytego przejścia $e=(v,w)$ mamy
+$h(w)=d(w)=d(v)+k_f^p(e)=h(v)+k_f^p(e)$.
+Jego koszt względem $p'$ wynosi zero.
+Podczas powiększenia jedynymi nowymi dodatnimi przejściami
+mogą być przejścia sprzężone odwrotne do użytych
+na $P$. Ich koszt względem $p'$ jest przeciwieństwem
+zera, czyli również wynosi zero.
+Pozostałe dodatnie przejścia już wcześniej miały
+nieujemny koszt względem $p'$.
+Dostaliśmy potencjał spełniający warunek
+\ref{thm:gw-mincost-potential} dla $f'$,
+a więc $f'$ jest optymalny przy nowych bilansach.
+\end{proof}
+
+Wniosek o optymalności nie zależy od sposobu rozstrzygania
+remisów najkrótszych ścieżek. Kluczowe jest obcięcie
+odległości przez $D_0$: zapobiega ono przypisywaniu
+nieskończonej wartości potencjału w nieosiągalnych
+wierzchołkach.
+
+\begin{twierdzenie}[Algorytm kolejnych najkrótszych ścieżek]
+\label{thm:gw-mincost-ssp}
+Załóżmy całkowite ograniczenia, istnienie cyrkulacji,
+całkowity zadany przepływ $q\geq0$ oraz skończone
+rzeczywiste koszty jednostkowe. Niech $f_0$ będzie
+optymalną całkowitą cyrkulacją i $p_0$ jej potencjałem
+z twierdzenia \ref{thm:gw-mincost-potential}.
+Od $f_0,p_0$ powtarzamy, gdy aktualna wartość $q_0<q$:
+\begin{enumerate}
+\item Wyznaczamy najkrótszą ścieżkę z $s$ do $t$
+dla kosztów zredukowanych; jeżeli nie istnieje,
+zgłaszamy brak wykonalności żądanej wartości.
+\item Powiększamy wzdłuż tej ścieżki o
+$\varepsilon=\min\{q-q_0,\min_{e\in P}c_f(e)\}$
+i aktualizujemy potencjał jak w dowodzie
+\ref{thm:gw-mincost-ssp-step}.
+\end{enumerate}
+Jeżeli istnieje przepływ o wartości $q$, algorytm
+kończy się po najwyżej $q$ powiększeniach i zwraca
+całkowity przepływ o minimalnym koszcie dla tej wartości.
+Jeżeli taki przepływ nie istnieje, procedura to wykrywa.
+\end{twierdzenie}
+\begin{proof}
+Po każdym kroku zachowana jest optymalność i istnienie
+potencjału z nieujemnymi kosztami zredukowanymi,
+na mocy twierdzenia \ref{thm:gw-mincost-ssp-step}.
+Liczba $\varepsilon$ jest dodatnią liczbą całkowitą,
+więc wartość rośnie co najmniej o 1, nie przekraczając $q$.
+Pozostaje dowieść, że brak resztowej ścieżki wyklucza
+wykonalność większej wartości.
+Przypuśćmy, że istnieje dopuszczalny $h$
+o wartości $q>q_0$. Dla każdego łuku tworzymy
+nieujemny przepływ resztowy przez dodatnią i ujemną część
+$h(a)-f(a)$, dokładnie jak w dowodzie
+\ref{prop:gw-flow-lower-residual}; nadal nie przekracza
+on pojemności resztowych. Jego bilans jest
+różnicą bilansów $h$ i $f$, a więc jest dodatni
+w $s$ i ujemny w $t$, o wartości $q-q_0$.
+Wtedy w nośniku tego przepływu musi istnieć ścieżka
+od $s$ do $t$: w przeciwnym razie sumowanie bilansu
+po zbiorze wierzchołków osiągalnych z $s$
+dałoby wartość nie większą od zera, sprzecznie
+z dodatnim bilansem $s$. Ścieżka taka jest dodatnią
+ścieżką resztową. Zatem nie można przedwcześnie zakończyć
+na przypadku braku ścieżki, jeśli wartość $q$ jest wykonalna.
+Po uzyskaniu $q$ optymalność i całkowitość są już wykazane.
+\end{proof}
+
+Po znalezieniu początkowego przepływu i potencjału
+każda iteracja może stosować algorytm Dijkstry z kopcem
+dwumianowym lub binarnym. Wariant z kopcem binarnym
+i możliwością powtórzonych wpisów ma czas
+$O(n+m\log(m+1))$ na iterację: co najwyżej $2m$ przejść,
+a aktualizacje potencjałów i drogi wymagają dodatkowo
+$O(n+m)$ pracy. Łącznie jest to
+$O((q+1)(n+m\log(m+1)))$ operacji po inicjalizacji
+(pseudowielomianowe w zależności od $q$).
+Koszt i sposób znalezienia początkowej optymalnej
+cyrkulacji należy doliczyć, o ile nie jest ona oczywista.
+
+\begin{przyklad}[Dwie jednostki dwoma drogami]
+Weźmy dwie drogi $s\to a\to t$ i $s\to b\to t$,
+każdy łuk o przepustowości 1 oraz kosztach odpowiednio
+$1,2$ i $2,3$ (zerowe ograniczenia dolne).
+Przepływ zerowy jest optymalny dla bilansu zerowego,
+a zerowy potencjał dopuszczalny.
+Pierwsza najkrótsza ścieżka kosztuje $3$
+i przekazuje jednostkę. Druga droga kosztuje $5$
+i przekazuje drugą jednostkę.
+Przepływ wartości 2 ma koszt $8$. Ponieważ oba łuki
+wychodzące z $s$ muszą być nasycone, wynik jest wymuszony.
+\end{przyklad}
+
+\section{Ważone skojarzenia dwudzielne}
+\label{sec:gw-mincost-matching}
+
+\begin{twierdzenie}[Redukcja ważonego skojarzenia do przepływu]
+\label{thm:gw-mincost-matching}
+Niech $G=(X\sqcup Y,E)$ będzie skończonym prostym grafem
+dwudzielnym, $k\colon E\to\mathbb R$ funkcją kosztów,
+a $r\in\mathbb Z_{\geq0}$ żądaną licznością skojarzenia.
+Tworzymy sieć z dodatkowymi wierzchołkami $s,t$,
+z łukami $s\to x$ dla $x\in X$, $x\to y$ dla
+$\{x,y\}\in E$ oraz $y\to t$ dla $y\in Y$.
+Wszystkie granice dolne są równe 0, górne 1.
+Koszty łuków z $s$ i do $t$ są zerowe,
+a koszt $x\to y$ wynosi $k(\{x,y\})$.
+Wtedy istnieje skojarzenie liczności $r$ dokładnie wtedy,
+gdy istnieje przepływ wartości $r$. Minimalny koszt
+całkowitego przepływu wartości $r$ jest równy
+minimalnemu kosztowi skojarzenia o tej liczności,
+a minimum wśród przepływów rzeczywistych można osiągnąć
+przepływem całkowitym.
+\end{twierdzenie}
+\begin{proof}
+Skojarzenie $F$ liczności $r$ definiuje całkowity przepływ:
+dla każdej $\{x,y\}\in F$ przesyłamy jednostkę
+po drodze $s\to x\to y\to t$.
+Rozłączność końców zapewnia zgodność przepustowości pośrednich,
+a koszt jest sumą $k$ po $F$.
+Odwrotnie, dla całkowitego przepływu wartości $r$
+łuki $x\to y$ o przepływie 1 definiują skojarzenie:
+w każdym $x$ wpływ z $s$ wynosi co najwyżej 1, a łączny
+wypływ jest mu równy; analogicznie dla $y$ i wypływu do $t$.
+Zatem żadna para wybranych krawędzi nie ma wspólnego
+końca. Liczność wynosi $r$, a koszt jest zachowany.
+
+Jeżeli istnieje przepływ rzeczywisty wartości $r$,
+twierdzenie \ref{thm:gw-flow-lower-reduction} daje
+całkowity przepływ o tym samym bilansie, gdyż dane
+ograniczeń i bilansów są całkowite.
+Twierdzenie \ref{thm:gw-mincost-cancel} pozwala go
+zoptymalizować, otrzymując całkowity przepływ optymalny
+wśród wszystkich dopuszczalnych. Z powyższej odpowiedniości
+wynikają równoważność wykonalności i równość minimów.
+\end{proof}
+
+Dla maksymalizacji sumy wag wystarczy wziąć koszty
+jako przeciwne do wag. Jeżeli liczba krawędzi skojarzenia
+nie jest określona, można rozpatrzyć wszystkie
+$r\in\{0,\ldots,\min(|X|,|Y|)\}$, pomijając
+niewykonalne liczności, i wybrać najlepszy wynik.
+Sieć początkowa jest acykliczna, więc przepływ zerowy
+jest optymalną cyrkulacją nawet dla ujemnych kosztów:
+każda niezerowa cyrkulacja zawierałaby cykl.
+Pozwala to stosować metodę kolejnych najkrótszych ścieżek
+od zera (potencjał początkowy wyznaczamy z najkrótszych dróg).
+Zwykłe i zaawansowane skojarzenia omówiono w rozdziałach
+\ref{ch:tg-skojarzenia} i \ref{ch:gw-advanced-matchings}.
+
+\begin{przyklad}[Ważone skojarzenia różnej liczności]
+Niech $X=\{x_1,x_2\}$, $Y=\{y_1,y_2\}$ i
+wagi $x_1y_1,x_1y_2,x_2y_1,x_2y_2$ wynoszą
+odpowiednio $8,3,3,-4$. Najlepsze skojarzenie
+jednoelementowe ma wagę $8$.
+Dwa skojarzenia doskonałe mają wagi $8-4=4$
+oraz $3+3=6$. Maksymalna waga bez ustalonej liczności
+jest zatem $8$, nie $6$, mimo istnienia skojarzeń doskonałych.
+\end{przyklad}
+
+\section{Zadanie przydziału i algorytm węgierski}
+\label{sec:gw-mincost-hungarian}
+
+\begin{definicja}[Zadanie przydziału]
+\label{def:gw-assignment}
+Dla macierzy kosztów $C=(c_{ij})\in\mathbb R^{n\times n}$
+($n\geq1$) zadanie przydziału polega na znalezieniu
+permutacji $\pi\colon\{1,\ldots,n\}\to\{1,\ldots,n\}$
+minimalizującej
+$\sum_{i=1}^n c_{i,\pi(i)}$.
+W modelu grafowym jest to minimalny koszt skojarzenia
+doskonałego w pełnym grafie dwudzielnym o $n$ wierzchołkach
+po każdej stronie.
+\end{definicja}
+
+\begin{lemat}[Certyfikat przydziału przez etykiety dualne]
+\label{lem:gw-assignment-dual}
+Niech $u_1,\ldots,u_n,v_1,\ldots,v_n\in\mathbb R$
+spełniają $u_i+v_j\leq c_{ij}$ dla wszystkich $i,j$.
+Wtedy dla każdej permutacji $\pi$ zachodzi
+\[
+\sum_{i=1}^n c_{i,\pi(i)}\geq
+\sum_{i=1}^n u_i+\sum_{j=1}^n v_j.
+\]
+Jeżeli ponadto na każdej krawędzi pewnego przydziału
+zachodzi równość $u_i+v_{\pi(i)}=c_{i,\pi(i)}$,
+to ten przydział jest optymalny.
+\end{lemat}
+\begin{proof}
+Sumujemy nierówności dla par $(i,\pi(i))$.
+Każdy indeks kolumny występuje dokładnie raz,
+więc otrzymujemy podaną dolną granicę.
+Równość na wszystkich wybranych parach oznacza
+osiągnięcie wspólnej dolnej granicy dla wszystkich permutacji.
+\end{proof}
+
+Krawędź $(i,j)$ nazywamy \emph{równościową}, gdy $u_i+v_j=c_{ij}$.
+Graf krawędzi równościowych zależy od etykiet $u_i,v_j$.
+
+\begin{twierdzenie}[Algorytm węgierski]
+\label{thm:gw-assignment-hungarian}
+Dla dowolnej rzeczywistej macierzy kosztów pełnego zadania
+przydziału następująca procedura wyznacza skojarzenie
+doskonałe złożone z krawędzi równościowych przy etykietach
+spełniających lemat \ref{lem:gw-assignment-dual}.
+\begin{enumerate}
+\item Inicjalizujemy $u_i=\min_{1\leq j\leq n}c_{ij}$,
+$v_j=0$ oraz puste skojarzenie.
+\item Dla nieskojarzonego wiersza prowadzimy
+przeszukiwanie naprzemienne po krawędziach równościowych:
+od wierszy do kolumn przez krawędzie nienależące do skojarzenia,
+od skojarzonych kolumn do ich partnerów.
+Jeśli osiągamy wolną kolumnę, powiększamy skojarzenie
+wzdłuż znalezionej ścieżki.
+\item W przeciwnym razie niech $S$ będzie zbiorem
+osiągniętych wierszy, a $T$ zbiorem osiągniętych kolumn.
+Definiujemy
+\[
+\delta=\min_{i\in S,\ j\notin T}(c_{ij}-u_i-v_j).
+\]
+Zwiększamy $u_i$ o $\delta$ dla $i\in S$ i
+zmniejszamy $v_j$ o $\delta$ dla $j\in T$.
+Kontynuujemy przeszukiwanie w grafie nowych krawędzi równościowych
+przy tym samym skojarzeniu.
+\item Gdy wszystkie wiersze są skojarzone, kończymy.
+\end{enumerate}
+\end{twierdzenie}
+\begin{proof}
+Początkowe etykiety spełniają wymagane nierówności.
+Utrzymujemy niezmienniki: etykiety są dopuszczalne
+i wszystkie krawędzie skojarzenia są równościowe.
+Jeżeli osiągnięto wolną kolumnę, odwrócenie
+skojarzonych i nieskojarzonych krawędzi na prostej
+ścieżce powiększającej zwiększa liczność skojarzenia o 1
+i używa tylko krawędzi równościowych.
+
+W przeciwnym razie wszystkie kolumny z $T$ są skojarzone,
+a ich partnerzy należą do $S$. Ponadto każdy osiągnięty
+wiersz poza korzeniem jest partnerem pewnej osiągniętej
+kolumny. Stąd $|S|=|T|+1$, a w szczególności
+$T\ne\{1,\ldots,n\}$. Żadna krawędź z $S$ do
+kolumny spoza $T$ nie jest równościowa. Gdyby była,
+to nie mogłaby należeć do skojarzenia (partner każdego
+skojarzonego wiersza z $S$ leży w $T$), więc
+przeszukiwanie osiągnęłoby tę kolumnę.
+Ponieważ macierz jest pełna i skończona, minimum
+definiujące $\delta$ jest osiągane i ściśle dodatnie.
+
+Podczas aktualizacji suma etykiet zmienia się o $\delta$
+dla par $i\in S,j\notin T$, o $-\delta$
+dla $i\notin S,j\in T$, a dla pozostałych się nie zmienia.
+Z definicji $\delta$ wszystkie nierówności pozostają prawdziwe.
+Jeśli skojarzony wiersz należy do $S$, jego partner
+należy do $T$, i odwrotnie. Zatem na każdej krawędzi
+skojarzenia suma etykiet się nie zmienia i krawędź pozostaje
+równościowa. Także wszystkie krawędzie drzewa naprzemiennego
+między $S$ i $T$ pozostają równościowe. Przynajmniej jedna
+nowa krawędź z $S$ do kolumny spoza $T$ staje się równościowa.
+Możemy więc osiągnąć co najmniej jedną dodatkową kolumnę,
+nie tracąc żadnej poprzednio osiągniętej.
+Jeśli jest wolna, powiększamy skojarzenie; jeśli nie,
+dopisujemy jej partnera do zbioru osiągniętych wierszy.
+
+Dla jednego korzenia co najwyżej $n$ aktualizacji etykiet
+wystarcza do osiągnięcia wolnej kolumny (skojarzenie
+ma mniej niż $n$ krawędzi), gdyż po każdej liczba osiągniętych
+kolumn rośnie. Wykonujemy najwyżej $n$ powiększeń.
+Ostatecznie istnieje skojarzenie doskonałe złożone z krawędzi
+równościowych, a lemat \ref{lem:gw-assignment-dual} dowodzi
+jego optymalności.
+\end{proof}
+
+\begin{stwierdzenie}[Złożoność algorytmu węgierskiego]
+\label{prop:gw-assignment-cost}
+Przy macierzy pełnej można zrealizować powyższy
+algorytm w czasie $O(n^3)$ operacji arytmetycznych
+i porównań, przy $O(n^2)$ pamięci łącznie z macierzą kosztów.
+\end{stwierdzenie}
+\begin{proof}
+Na potrzeby jednego korzenia przechowujemy dla każdej
+nieosiągniętej kolumny $j$ luz
+$s_j=\min_{i\in S}(c_{ij}-u_i-v_j)$ oraz indeks
+wiersza osiągającego to minimum.
+Przy dopisaniu wiersza do $S$ aktualizujemy wszystkie
+pozostałe minima przez co najwyżej $n$ porównań.
+Minimum po nieosiągniętych kolumnach daje $\delta$;
+może być równe zero, gdy już istnieje krawędź równościowa
+do nowej kolumny. Jeśli minimum jest dodatnie,
+aktualizacja etykiet zmniejsza wszystkie te luzy
+o tę samą liczbę $\delta$, bo etykiety wszystkich
+osiągniętych wierszy rosną, a etykiety nieosiągniętych
+kolumn nie zmieniają się. W czasie $O(n)$ można
+zaktualizować etykiety, minima i dodać jedną
+kolumnę o zerowym luzie. Wskazany wiersz
+umożliwia zapis poprzednika w drzewie naprzemiennym.
+Osiągnięcie skojarzonej kolumny powoduje dopisanie jej partnera,
+a wolna kolumna pozwala odtworzyć ścieżkę.
+W pojedynczym przeszukiwaniu każda kolumna i każdy
+wiersz są osiągane co najwyżej raz. Każdy taki krok
+kosztuje $O(n)$, więc jedno powiększenie wymaga $O(n^2)$
+operacji, także z odtworzeniem ścieżki długości $O(n)$.
+Łącznie $n$ powiększeń kosztuje $O(n^3)$.
+Macierz ma $n^2$ wpisów, a etykiety, luzy, partnerzy
+i poprzedniki zajmują $O(n)$ dodatkowej pamięci.
+\end{proof}
+
+\begin{przyklad}[Przydział wymagający aktualizacji etykiet]
+\label{ex:gw-assignment-hungarian}
+Niech
+\[
+C=\begin{pmatrix}1&3\\2&5\end{pmatrix}.
+\]
+Inicjalizacja daje $u=(1,2)$, $v=(0,0)$:
+obie krawędzie równościowe prowadzą do pierwszej kolumny.
+Skojarzmy pierwszy wiersz z pierwszą kolumną.
+Od wolnego drugiego wiersza osiągamy $T=\{1\}$
+i $S=\{1,2\}$. Najmniejszy luz w drugiej kolumnie
+wynosi $\delta=2$. Aktualizacja daje $u=(3,4)$,
+$v=(-2,0)$; trzy krawędzie są równościowe (poza parą $(2,2)$).
+Ścieżka naprzemienna od wiersza 2 przez kolumnę 1
+i wiersz 1 do kolumny 2 pozwala zmienić skojarzenie.
+Wybieramy pary $(1,2)$ i $(2,1)$.
+Koszt przydziału jest równy $3+2=5$, a certyfikat
+potencjałowy $3+4-2+0=5$. Drugi możliwy przydział
+ma koszt $1+5=6$.
+\end{przyklad}
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[>=Stealth,scale=.95]
+\begin{scope}
+\node[tgVertex] (i1) at (0,1.4) {$1$};
+\node[tgVertex] (i2) at (0,0) {$2$};
+\node[tgTealVertex] (j1) at (2.5,1.4) {$1$};
+\node[tgTealVertex] (j2) at (2.5,0) {$2$};
+\draw[blue,very thick] (i1)--(j1);
+\draw[->,red,thick] (i2)--(j1);
+\draw[gray,dashed] (i1)--(j2);
+\draw[gray,dashed] (i2)--(j2);
+\node[above] at (0,1.8) {Wiersze};
+\node[above] at (2.5,1.8) {Kolumny};
+\node at (1.25,-.6) {Przed aktualizacją};
+\end{scope}
+\begin{scope}[xshift=6cm]
+\node[tgVertex] (i1) at (0,1.4) {$1$};
+\node[tgVertex] (i2) at (0,0) {$2$};
+\node[tgTealVertex] (j1) at (2.5,1.4) {$1$};
+\node[tgTealVertex] (j2) at (2.5,0) {$2$};
+\draw[->,blue,very thick] (j1)--(i1);
+\draw[->,red,thick] (i2)--(j1);
+\draw[->,red,thick] (i1)--(j2);
+\draw[gray,dashed] (i2)--(j2);
+\node[above] at (0,1.8) {Wiersze};
+\node[above] at (2.5,1.8) {Kolumny};
+\node at (1.25,-.6) {Po aktualizacji};
+\end{scope}
+\end{tikzpicture}
+\caption{Krok algorytmu węgierskiego w przykładzie
+\ref{ex:gw-assignment-hungarian}. Niebieska krawędź
+należy do bieżącego skojarzenia, czerwone są
+równościowymi krawędziami poza skojarzeniem,
+przerywane nie są równościowe. Po aktualizacji etykiet
+o $\delta=2$ powstaje ścieżka powiększająca
+wiersz 2--kolumna 1--wiersz 1--kolumna 2.}
+\label{fig:gw-assignment-augment}
+\end{figure}
+
+W przeciwieństwie do ogólnego zadania przepływu o kosztach
+algorytm węgierski wykorzystuje pełną strukturę macierzy
+przydziału. Dowód dolnego ograniczenia i osiągnięcia
+równości nie wymaga ogólnego twierdzenia o dualności
+programowania liniowego.

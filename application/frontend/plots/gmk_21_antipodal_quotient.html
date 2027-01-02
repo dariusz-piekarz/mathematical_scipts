@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="pl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Płaszczyzna eliptyczna: iloraz antypodalny</title>
+<style>
+*{box-sizing:border-box}body{margin:0 auto;padding:12px;max-width:1100px;color:#172437;background:white;font:16px system-ui,sans-serif}h1{font-size:1.25rem;margin:0 0 .45rem}p{line-height:1.4;margin:.4rem 0}.controls{display:flex;flex-wrap:wrap;align-items:center;gap:8px 14px;padding:8px 0}.controls label{flex:1;min-width:220px}input[type=range]{width:100%;accent-color:#1459b8}button{font:inherit;padding:5px 9px;border:1px solid #9aacc0;border-radius:6px;background:#f6fafc;color:#172437;cursor:pointer}.panels{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}section{border:1px solid #cbd5e1;border-radius:8px;min-width:0;padding:6px}h2{font-size:1rem;text-align:center;margin:5px}#sphere{height:320px}svg{display:block;width:100%;max-height:320px}#info{font-weight:600;font-variant-numeric:tabular-nums}small{display:block;line-height:1.35} @media(max-width:620px){.panels{grid-template-columns:1fr}#sphere{height:260px}}
+</style></head><body>
+<h1>Jedna klasa, dwa antypody</h1>
+<p>Obiekt w płaszczyźnie eliptycznej to para punktów <em>P, −P</em>. Przesuń punkt po wielkim okręgu: w domkniętej półsferze zmienia on reprezentanta przy przejściu przez równik.</p>
+<div class="controls"><label>Położenie P na wielkim okręgu: <output id="thetaVal">48°</output><input id="theta" type="range" min="0" max="360" step="1" value="48"></label><button data-angle="90">Pierwszy brzeg</button><button data-angle="270">Drugi brzeg</button><button data-angle="48">Reset</button></div>
+<p id="info" aria-live="polite"></p>
+<div class="panels"><section><h2>Sfera jednostkowa — obracaj myszą</h2><div id="sphere" aria-label="Sfera z punktami antypodalnymi"></div></section><section><h2>Rzut ortogonalny górnej półsfery</h2><svg id="disk" viewBox="0 0 350 330" role="img" aria-label="Dysk z utożsamionym brzegiem"></svg><small>Na obwodzie przeciwległe punkty są jednym punktem eliptycznym. Odległość nie jest euklidesową długością cięciwy dysku.</small></section></div>
+<script src="plotly-3.3.1.min.js"></script><script>
+"use strict";
+const pi=Math.PI, beta=pi/7, $=id=>document.getElementById(id);
+const seq=(a,b,n)=>Array.from({length:n},(_,i)=>a+(b-a)*i/(n-1));
+const point=t=>[Math.sin(t)*Math.cos(beta),Math.sin(t)*Math.sin(beta),Math.cos(t)];
+const scale=(v,s)=>v.map(x=>s*x);
+const fmt=x=>x.toFixed(3).replace(".",",");
+const circle=seq(0,2*pi,181).map(point), eq=seq(0,2*pi,181).map(t=>[Math.cos(t),Math.sin(t),0]);
+const mesh=(lo,hi,color,opacity)=>{
+ const ps=seq(lo,hi,32).map(t=>seq(0,2*pi,65).map(a=>[Math.sin(t)*Math.cos(a),Math.sin(t)*Math.sin(a),Math.cos(t)]));
+ return {type:"surface",x:ps.map(r=>r.map(v=>v[0])),y:ps.map(r=>r.map(v=>v[1])),z:ps.map(r=>r.map(v=>v[2])),colorscale:[[0,color],[1,color]],showscale:false,opacity,hoverinfo:"skip"};
+};
+const upper=mesh(0,pi/2,"#93c5fd",.42),lower=mesh(pi/2,pi,"#ddd6fe",.19);
+const trace=(ps,extra)=>({type:"scatter3d",x:ps.map(v=>v[0]),y:ps.map(v=>v[1]),z:ps.map(v=>v[2]),showlegend:false,...extra});
+const line=(ps,color,dash="solid",width=4)=>trace(ps,{mode:"lines",line:{color,dash,width},hoverinfo:"skip"});
+function state(t){const p=point(t*pi/180),q=scale(p,-1),edge=Math.abs(p[2])<1e-10,rep=p[2]>=0?p:q;return {p,q,rep,edge,d:Math.acos(Math.max(0,Math.min(1,Math.abs(p[2]))))};}
+function draw(){
+ const t=+$("theta").value,{p,q,rep,edge,d}=state(t);
+ $("thetaVal").textContent=t+"°";
+ $("info").textContent="d([N],[P]) = "+fmt(d)+" rad. "+(edge?"Na brzegu obie pozycje reprezentują tę samą klasę.":rep===p?"Reprezentant w górnej półsferze: P.":"Reprezentant w górnej półsferze: −P.");
+ const axes={range:[-1.08,1.08],showticklabels:false,showgrid:false,zeroline:false};
+ const data=[upper,lower,line(eq,"#64748b","dot",3),line(circle,"#1459b8","solid",4),line([p,q],"#94a3b8","dash",3),trace([p,q],{mode:"markers+text",text:["P","−P"],textposition:"top center",marker:{size:6,color:["#1459b8","#a21caf"]},hoverinfo:"text"}),trace([[0,0,1]],{mode:"markers+text",text:["N"],textposition:"top center",marker:{size:4,color:"#08764b"},hoverinfo:"text"})];
+ Plotly.react("sphere",data,{margin:{l:0,r:0,b:0,t:0},paper_bgcolor:"#fff",height:$("sphere").clientHeight,showlegend:false,uirevision:"gmk-rp2",scene:{aspectmode:"cube",xaxis:{...axes,title:{text:"x₁"}},yaxis:{...axes,title:{text:"x₂"}},zaxis:{...axes,title:{text:"x₀"}},camera:{eye:{x:1.0,y:1.1,z:.9}}}},{responsive:true,displaylogo:false});
+ const X=x=>175+125*x,Y=y=>155-125*y, colors=["#1459b8","#a21caf"];
+ const pt=(v,txt,col)=>{const xx=X(v[0]),yy=Y(v[1]);const tx=xx>235?xx-8:xx+8;return '<circle cx="'+xx+'" cy="'+yy+'" r="7" fill="'+col+'" stroke="white" stroke-width="2"/><text x="'+tx+'" y="'+(yy-10)+'" text-anchor="'+(xx>235?"end":"start")+'" fill="'+col+'" font-weight="600">'+txt+'</text>';};
+ const a=[Math.cos(beta),Math.sin(beta),0],b=scale(a,-1),s=rep===p?"[P]":"[−P]",pole=d<1e-8;
+ $("disk").innerHTML='<circle cx="175" cy="155" r="125" fill="#eff6ff" stroke="#64748b" stroke-width="2"/><line x1="'+X(a[0])+'" y1="'+Y(a[1])+'" x2="'+X(b[0])+'" y2="'+Y(b[1])+'" stroke="#1459b8" stroke-width="2" stroke-dasharray="6 4"/><circle cx="'+X(a[0])+'" cy="'+Y(a[1])+'" r="5" fill="#c2410c"/><circle cx="'+X(b[0])+'" cy="'+Y(b[1])+'" r="5" fill="#c2410c"/><text x="175" y="306" text-anchor="middle" fill="#c2410c">Pomarańczowa para: ten sam punkt</text><circle cx="175" cy="155" r="4" fill="#08764b"/><text x="182" y="149" fill="#08764b">'+(pole?"[N]=[P]":"[N]")+'</text>'+ (pole?"":edge?pt(p,"[P]",colors[0])+pt(q,"[−P]",colors[1]):pt(rep,s,rep===p?colors[0]:colors[1]));
+}
+$("theta").addEventListener("input",draw);document.querySelectorAll("button[data-angle]").forEach(b=>b.onclick=()=>{$("theta").value=b.dataset.angle;draw()});draw();
+</script></body></html>

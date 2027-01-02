@@ -1,0 +1,58 @@
+name: Model geometries book
+on:
+  push:
+    branches: [biblioteka-matematyczna-iteracja-6]
+    paths:
+      - 'chapters/pl/model_geometries/**'
+      - 'books/pl/model_geometries.tex'
+      - 'catalog/model_geometries_manifest.json'
+      - 'application/config/preambles/GMK.tex'
+      - 'application/tests/test_model_geometries_integration.py'
+      - '.github/workflows/model-geometries-validation.yml'
+  pull_request:
+    branches: [biblioteka-matematyczna-iteracja-6]
+    paths:
+      - 'chapters/pl/model_geometries/**'
+      - 'books/pl/model_geometries.tex'
+      - 'catalog/model_geometries_manifest.json'
+      - 'application/config/preambles/GMK.tex'
+      - 'application/tests/test_model_geometries_integration.py'
+      - '.github/workflows/model-geometries-validation.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  gmk-pdf:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+      - name: Verify GMK Reader integration
+        working-directory: application
+        run: |
+          python -m pip install -r requirements.txt
+          python -m unittest -v tests.test_model_geometries_integration
+      - name: Validate GMK source manifest
+        run: python3 tools/generate_measure_manifests.py --book GMK --check
+      - name: Install TeX packages
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y --no-install-recommends latexmk lmodern texlive-latex-extra texlive-lang-polish texlive-fonts-recommended
+      - name: Compile and check GMK
+        working-directory: books/pl
+        run: |
+          out="$RUNNER_TEMP/gmk"
+          mkdir -p "$out"
+          latexmk -pdf -interaction=nonstopmode -halt-on-error "-outdir=$out" model_geometries.tex
+          test "$(grep -F -c '\contentsline {chapter}' "$out/model_geometries.toc")" -eq 63
+          test "$(grep -F -c '\contentsline {chapter}{\numberline' "$out/model_geometries.toc")" -eq 62
+          if grep -E 'undefined references|multiply defined|destination with the same identifier|Overfull \\[hv]box' "$out/model_geometries.log"; then
+            exit 1
+          fi
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: GMK-PDF
+          path: ${{ runner.temp }}/gmk/model_geometries.*

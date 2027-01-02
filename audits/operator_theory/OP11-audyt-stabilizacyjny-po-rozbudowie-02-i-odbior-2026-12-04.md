@@ -1,0 +1,13 @@
+# OP11 — druga stabilizacja i odbiór rozdziału, 04.12.2026
+
+Blob ff793d0b3d53ea8c56258a70e54d5f4fd59e875b identyczny z pierwszą stabilizacją f5989d1 oraz rewizją źródłową 9677cc09c16fe6554bc2ec640a061d9d5042246f. Ponowny odczyt przed zapisem raportu potwierdza brak zmian.
+
+Druga kontrola matematyczna: sprawdzono alternatywę Fredholma dla lambda!=0, niezależność wektorów własnych i separację obrazów przez lemat Riesza, izolację niezerowych punktów widma. Dla A=lambda I-K potęgi po przeskalowaniu są postaci I minus zwarty, z indeksem zero; argument separacji wymusza stabilizację jąder, równość skończonych kowymiarów stabilizację obrazów. Rozkład N+R jest bezpośredni, a jego rzuty ograniczone z twierdzenia o odwzorowaniu otwartym. Sprawdzono znaki w skończonej części rezolwenty, holomorficzność części na R, przypadek R=0 i dokładny rząd bieguna z minimalności m0. Wniosek o widmie istotnym wynika z OP10. Przykład diagonalny: zbieżność obcięć, jądra potęg, gęsty niewłaściwy obraz. Przykład K=2P+Q: obustronna odwrotność z Q²=0 i PQ=QP=Q, A²=4(I-P), krotności 1 i 2, stabilizacja w kroku 2 i biegun drugiego rzędu. Volterra: poprawny wzór na potęgi przez Fubiniego, norma 1/n!, zbieżność szeregu rezolwenty i niegęsty obraz. Brak nowych usterek matematycznych.
+
+Kontrola 9 etykiet, 22 wystąpień ref i trzech aliasów AF30 z raportu rozbudowy zachowuje ważność na identycznym blobie. Materiał AF30 dotyczący OP11 zachowany. Zależność od CA pozostaje otwarta w planie 30f67f9.
+
+CI na rewizji źródłowej: książka OP 47299625742 success, migracja AF30 47299625707 success, terminologia 47299625772 success. Globalna bramka standardów 47299625746 failure: dwa zgłoszenia embedding-context w HA18 (109 i 1463), nie OP11. Globalny CI aplikacji 47299625737 cancelled; AM1/AM2 skipped. Nie deklaruje się globalnego odbioru Atlasu.
+
+Pobrano artefakt 15822303616 zawierający operator_theory.pdf i log. PDF 187 stron. Wyrenderowano pdftoppm i obejrzano wszystkie pięć stron OP11 (PDF 71–75, numeracja drukowana 65–69). Nie zaobserwowano obciętych wzorów, kolizji ani nierozwiązanych numerów odsyłaczy; nowy przykład 11.7 znajduje się na stronie drukowanej 68. Ostatnia strona częściowo zapełniona. Log nie zawiera dopasowań Overfull, Undefined control sequence, undefined references, multiply-defined labels, Missing character ani linii rozpoczynających się od !. Nie uruchomiono lokalnej kompilacji.
+
+Status: 2/2 czystych stabilizacji matematycznych, odbiór rozdziałowy OP11 (matematyka, migracja w zakresie OP11, CI książki, PDF) zakończony. Globalne bramki Atlasu i zależności CA/SCV pozostają otwarte. OP01–11 odebrane na poziomie rozdziałowym według dotychczasowych raportów. Następny OP12. Nie jest to recenzja zewnętrzna.

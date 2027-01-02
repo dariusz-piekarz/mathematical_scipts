@@ -1,0 +1,16 @@
+# DA-16 — wstawienie przykładów i pierwsza czysta stabilizacja
+
+2026-12-09. Użytkownik zaakceptował oba przykłady przez polecenie kontynuacji po przedstawieniu propozycji. Wstawiono wyłącznie P1 (koniec sekcji 4) i P2 (koniec sekcji 5), zgodnie z [raportem propozycji](2026-12-09-DA-16-example-proposals-and-preflight.md). Commit wstawienia e142ab8b61fe424532158a1e652c01d7ba4cdbf9; po pięciu doprecyzowaniach typów, oznaczeń i zakresów commit 1a2ec189c6cd6631c883cde107f57755b0e57557. Pierwsza próba tego drugiego zapisu otrzymała 409 w związku z równoległym LIE-23; sprawdzono niezmienione DA i ponowiono bez nadpisywania równoległych prac.
+
+Aktualny blob `af819f406dc414af484c5403d0df44657dd95dc1`. Odczyt po zapisie obejmuje oba pełne nowe bloki. Porównanie z odebranym blobem `802f57a78ffbad94f51fadbb774472b01feaa982`: po usunięciu dokładnie dwóch dodanych środowisk z ich separatorami tekst jest identyczny bajtowo. Nie otwierano 17 odebranych grup teorii. Wszystkie 13 historycznych etykiet zachowane, 2 nowe, łącznie 15 unikatowych; zagnieżdżenie środowisk poprawne.
+
+## Odczyt czysty po poprawkach
+
+| Jednostka | R3 | S3 | Wynik |
+|---|---|---|---|
+| da:ex:ppv-dense-constant-group | PASS | PASS | Ustalenie F, C, t, x, K i derywacji; istnienie t przez rozszerzenie z jedną derywacją, komutowanie D_0,D_1, stałe K^{D_0}=F z argumentu podzielności, p=0 uwzględnione. Warunki PPV spełnione. Iloraz D_1u/u ma pochodną D_0 równą 1, korekta przez niezerowe c zachowuje równanie główne i daje D_1v=xv. E=K(v) przez domknięcie na derywacje. Gdyby v algebraiczne, wzór na normę wymusza niezerową stałą dt jako logarytmiczną pochodną funkcji wymiernej; różnica stopni wyklucza to również przy stałych p lub q. Automorfizmy skalujące dzięki przestępności i odwrotnemu podstawieniu. D_0 komutuje dla każdego b∈F^×, D_1 dokładnie dla δb=0. Gęstość Zariskiego przez nieskończoność C^×, właściwość przez t, domkniętość Kolchina przez δb=0. |
+| da:ex:ppv-nonintegrable-scalar | PASS | PASS | Jawny powrót do danych P1; pełna całkowalność D_0y=ty z A_1=x i sprawdzeniem wszystkich par. Dla t/x warunek skalarny wymusza D_0b=1/x. Zamiast planowanego szeregu Laurenta elementarny dowód przez b=x^k p/q, p(0)q(0)≠0; b=0, k≥0 i k<0 wyczerpują przypadki. Dla k≥0 mianownik q² niezerowy w 0; dla k<0 licznik kpq+x(p'q-pq') niezerowy w 0, po przemnożeniu x^{-k}q² zerowy. Znak i wykładnik sprawdzone. Sprzężenie w GL_1 jest trywialne, więc obraz PPV nie zawiera się w C^×. Nie twierdzimy, że wyznaczono pełną grupę drugiego układu. |
+
+Rachunki zweryfikowano ręcznie raz w tej fazie, dalszy sceptyczny odbiór bez powtarzania ich bez powodu. Pięć zależności zgodnych z raportem sceptycznym teorii (DA-01/02/05/12/14); nowy odsyłacz do normy i śladu sprawdzony w DA-01: skończone rozszerzenie algebraiczne, char 0, jedyne przedłużenie, v≠0, ślad elementu z K wynosi d razy element. Lokalizacja w DA-02 jest dla dziedziny i zbioru niezerowych elementów. Pozostałe odsyłacze wewnętrzne do ustabilizowanej teorii i P1.
+
+Pierwsza czysta stabilizacja przykładów 2/2. R3/S3 nowego materiału 2/2, z zachowanym pokryciem teorii 17/17 daje 19/19 w lokalnym odczycie. Sceptyczny odbiór przykładów pozostaje otwarty. Pełny grep archiwów nadal nieukończony, brak checkoutu. Bez formalnego DK-01/E3/DG-01, aktywacji, wspólnych rejestrów i CI/PDF. DA-owner zachowany; routing globalny odrębny.

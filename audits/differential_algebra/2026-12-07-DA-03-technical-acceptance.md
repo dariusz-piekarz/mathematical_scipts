@@ -1,0 +1,7 @@
+# DA-03 — lokalny odbiór techniczny i formalny
+
+2026-12-07. Aktualny blob 88f0a55b7e85425a9d0e78c9cf2d92c31683ad3f; zależność DA-01 88b323410312d10d60d9fd39bf99ce2b6f4002b7. Oba zgodne z odbiorem merytorycznym i aktualną gałęzią. Raporty DA-03 repair, stabilization-01-examples, stabilization-02, skeptical-acceptance: procedura 2+1 zmienionych uzasadnień i 1+1 przykładów zakończona, historyczne 5 dowodów i niezmienione rachunki zachowane.
+
+CI 47922954597 PASS, rewizja 628e70e60ec0e1a6a1c2ccfca2cd7eb37ea9854c (potwierdzona w validated-revision.txt). Manifesty PASS, 3730/3730 testów regresji PASS, kompilacja do stabilizacji plików pomocniczych PASS. Artefakt 16106547181: books/pl/differential_algebra.pdf, 65 stron. Fizyczne strony 18–23 (drukowane 14–19), cały DA-03, wyrenderowano i obejrzano. Brak widocznych obcięć, nakładania się treści, nieczytelnych odsyłaczy; zero słów poza granicami stron według kontroli współrzędnych PDF. Ostatnia strona rzadka, poprawna. Końcowy log DA bez ostrzeżeń LaTeX, overfull/underfull i nierozwiązanych odsyłaczy.
+
+Lokalny E3 i DG-01 spełnione: 6 przykładów (4 poprawione uzasadnienia, 2 zachowane), 5 niezmienionych dowodów, 6 sekcji, 2 uwagi, 21 etykiet, 23 wystąpienia odsyłaczy do 15 celów. Nie ponawiano zakończonych audytów. Globalny odbiór spójności, terminologii i aplikacji pozostaje odrębny. Następnie DA-04, kryteria hiperwykładnicze i całki nieelementarne.

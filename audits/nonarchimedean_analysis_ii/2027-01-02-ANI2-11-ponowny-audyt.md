@@ -1,0 +1,3 @@
+# ANI2-11 — ponowny audyt dowodowy i językowy
+
+Blob d9e49eb65932e4073015ee0510a3521af86cda44; 10 dowodów, 1 przykładów. Sprawdzono znaki i czynniki samodualne, etapową transformację, inwersję, identyczność Parsevala, operator unitarny Plancherela, zgodność z całkową transformacją, obciętą inwersję oraz iniektywność w L^1. Dodano pełny dowód obciętej inwersji dla L^2 oraz dokładnej równości błędu normowego z masą kwadratu transformaty poza kulą, a także odwrotnego kryterium Plancherela (L^1 i transformata w L^2 implikują L^2). 81939 dokładnych kontroli w ciałach cyklotomicznych PASS; kanon i kopia identyczne; siedem stron diagnostycznych sprawdzonych wizualnie bez przepełnień i brakujących znaków.

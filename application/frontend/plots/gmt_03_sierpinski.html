@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="pl">
+<head><meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" /></head>
+<body>
+    <div>                        <script type="text/javascript">window.PlotlyConfig = {MathJaxConfig: 'local'};</script>
+        <script src="plotly-3.3.1.min.js"></script>
+                <div id="d1fb81b9-62df-4ec9-b3e6-5d4bc158de8e" class="plotly-graph-div" style="height:650px; width:100%;"></div>            <script src="gmt_03_sierpinski_data.js"></script>
+<script>
+(async () => {
+  const packed = Uint8Array.from(atob(window.atlasFractalPlot), c => c.charCodeAt(0));
+  delete window.atlasFractalPlot;
+  const decoded = new Blob([packed]).stream().pipeThrough(new DecompressionStream('gzip'));
+  const [id, data, layout, config] = await new Response(decoded).json();
+
+  Object.assign(layout.title, {text: "Trójkąt Sierpińskiego<br><sup>Skończone etapy konstrukcji</sup>", y: .95, yref: "container", yanchor: "top"});
+  // Wrap only the displayed labels; the archived payload stays byte-identical.
+  function wrap(annotations) {
+    for (const a of annotations || []) {
+      const fields=a.text.split(" | ");
+      if(fields.length===4) {
+        const [stage,count,measure,dimension]=fields;
+        a.text=stage+" · liczba trójkątów: "+count.split(" ")[0]+"<br>"+
+          measure[0].toUpperCase()+measure.slice(1)+"<br>"+
+          dimension.replace("wymiar zbioru granicznego","Wymiar granicy");
+      }
+    }
+  }
+  wrap(layout.annotations);
+  for (const menu of layout.updatemenus || [])
+    for (const button of menu.buttons || []) wrap(button.args[1]?.annotations);
+  await Plotly.newPlot(id, data, layout, config);
+  
+})().catch(error => {
+  console.error(error);
+  document.getElementById('d1fb81b9-62df-4ec9-b3e6-5d4bc158de8e').textContent = 'Nie udało się wczytać wykresu.';
+});
+</script>        </div>
+</body>
+</html>

@@ -1,0 +1,3 @@
+# ANI3-32 — ponowny audyt dowodowy i językowy
+
+Blob cbd71ded9e56ff21e69bf70664d0c87722502f7b; 14 dowodów, 1 przykłady. Sprawdzono rozkład Riesza, krotność zera i bieguna, projekcje, odcięcia, zmianę ciała, wielokąty Newtona i zstępowanie składników wielomianowych. Dodano pełny dowód wzoru na promień spektralny jako granicę pierwiastków norm potęg po rozszerzeniu do zupełnego algebraicznie domkniętego ciała, z twierdzenia przygotowawczego Weierstrassa i całkowitej rezolwenty. Dowiedziono odwrotności kryterium D_T=1 dla quasi-nilpotentności. Usunięto wymuszone dzielenie strony. 2290 dokładnych kontroli PASS; kanon i kopia identyczne; wszystkie dziewięć stron diagnostycznych sprawdzonych wizualnie bez przepełnień i brakujących znaków.

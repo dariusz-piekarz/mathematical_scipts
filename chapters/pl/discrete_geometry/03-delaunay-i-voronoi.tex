@@ -1,0 +1,889 @@
+\chapter{Triangulacje Delaunaya i komórki Voronoia}
+\label{ch:dgr-delaunay-voronoi}
+
+W poprzednich rozdziałach rozważaliśmy już zadane
+triangulacje metryczne. Teraz skonstruujemy triangulacje
+na podstawie skończonego zbioru punktów w przestrzeni
+euklidesowej i porównamy je z rozkładami na obszary
+najbliższych punktów. Przypominamy najpierw przypadek
+płaski, następnie przechodzimy do wyższych wymiarów
+i do danych z wagami.
+
+\section{Triangulacje Delaunaya w płaszczyźnie}
+\label{sec:gw-planar-delaunay}
+
+W tej sekcji niech $P\subset\mathbb R^2$ będzie
+skończonym zbiorem co najmniej trzech punktów,
+z których żadne trzy nie są współliniowe i żadne
+cztery nie leżą na jednym okręgu. Przez triangulację
+$P$ rozumiemy prostoliniową triangulację jego
+otoczki wypukłej, której zbiorem wierzchołków jest
+dokładnie $P$. Taka triangulacja istnieje: zaczynamy
+od triangulacji wypukłego wielokąta brzegowego
+przez przekątne wychodzące z jednego wierzchołka,
+a następnie każdy pozostały punkt wstawiamy
+we wnętrzu zawierającego go trójkąta i łączymy
+z trzema jego wierzchołkami. Punkt nie może leżeć
+na istniejącej krawędzi z powodu założenia
+o niewspółliniowości.
+
+\begin{definicja}[Warunek pustego koła]
+\label{def:gw-delaunay}
+Triangulacją Delaunaya zbioru $P$ nazywamy
+triangulację, w której otwarte koło ograniczone
+okręgiem opisanym na dowolnym trójkącie nie
+zawiera żadnego punktu $P$. W naszych założeniach
+na brzegu tego koła leżą dokładnie trzy wierzchołki
+trójkąta.
+\end{definicja}
+
+\begin{stwierdzenie}[Lokalne kryterium Delaunaya]
+\label{prop:gw-delaunay-local}
+Niech $p,q$ będą trzecimi wierzchołkami dwóch
+trójkątów stykających się wzdłuż krawędzi $uv$
+i leżących po jej przeciwnych stronach.
+Niech $\alpha=\angle upv$ oraz $\beta=\angle uqv$.
+Punkt $q$ nie leży we wnętrzu koła opisanego
+na $uvp$ wtedy i tylko wtedy, gdy
+\[
+\alpha+\beta\leq\pi.
+\]
+Równoważnym warunkiem jest
+$\cot\alpha+\cot\beta\geq0$. Te same warunki
+oznaczają, że $p$ nie należy do wnętrza koła
+opisanego na $uvq$.
+\end{stwierdzenie}
+\begin{proof}
+Po izometrii płaszczyzny przyjmijmy
+$u=(0,0)$, $v=(l,0)$, $p=(a,b)$ i $q=(c,-d)$,
+gdzie $l,b,d>0$.
+Ze wzoru na iloczyn skalarny i wartość bezwzględną
+wyznacznika wektorów otrzymujemy
+\[
+\cot\alpha=\frac{a^2-la+b^2}{lb},
+\qquad
+\cot\beta=\frac{c^2-lc+d^2}{ld}.
+\]
+Środek okręgu opisanego na $uvp$ ma współrzędne
+$(l/2,y)$, ponieważ jest równoodległy od $u,v$.
+Porównanie kwadratów odległości od $u,p$ daje
+$2by=a^2-la+b^2$, czyli $y=l\cot\alpha/2$.
+Jeżeli $R^2=l^2/4+y^2$ jest kwadratem promienia,
+to
+\[
+\left\|q-(l/2,y)\right\|^2-R^2
+=c^2-lc+d^2+2dy
+=ld(\cot\alpha+\cot\beta).
+\]
+Jest to liczba nieujemna dokładnie wtedy, gdy $q$
+nie należy do wnętrza koła. Ponieważ
+$0<\alpha,\beta<\pi$, mamy
+\[
+\cot\alpha+\cot\beta
+=\frac{\sin(\alpha+\beta)}{\sin\alpha\sin\beta}
+\]
+i znak licznika jest nieujemny dokładnie dla
+$\alpha+\beta\leq\pi$ (suma jest w $(0,2\pi)$).
+Analogiczny rachunek po zamianie dwóch trójkątów
+daje warunek dla punktu $p$.
+\end{proof}
+
+\begin{twierdzenie}[Kryterium globalne, istnienie i jednoznaczność]
+\label{thm:gw-delaunay-existence}
+Triangulacja zbioru $P$ jest triangulacją Delaunaya
+wtedy i tylko wtedy, gdy warunek
+\[
+\alpha_e+\beta_e\leq\pi
+\]
+zachodzi dla każdej krawędzi wewnętrznej $e$
+($\alpha_e,\beta_e$ to kąty przeciwległe do $e$).
+Dla $P$ w powyższym położeniu ogólnym triangulacja
+Delaunaya istnieje i jest jedyna. Można ją otrzymać
+przez skończenie wiele zamian przekątnych w dowolnej
+triangulacji $P$.
+\end{twierdzenie}
+\begin{proof}
+Konieczność wynika z definicji \ref{def:gw-delaunay}
+i stwierdzenia \ref{prop:gw-delaunay-local}.
+Dla dowodu dostateczności przypiszmy każdemu
+$x\in P$ wysokość $h(x)=\|x\|^2$. Niech
+$h_T\colon\operatorname{conv}P\to\mathbb R$
+będzie ciągłą funkcją, która w wierzchołkach
+przyjmuje te wysokości i jest afiniczna
+na każdym trójkącie triangulacji $T$.
+
+Jeżeli trójkąt $\sigma$ ma okrąg opisany o środku
+$o_\sigma$ i promieniu $R_\sigma$, to afiniczna
+funkcja
+\[
+b_\sigma(x)=2\langle o_\sigma,x\rangle+
+  R_\sigma^2-\|o_\sigma\|^2
+\]
+zgadza się z $h$ na trzech wierzchołkach $\sigma$,
+bo dla dowolnego $x\in\mathbb R^2$
+\[
+\|x\|^2-b_\sigma(x)
+ =\|x-o_\sigma\|^2-R_\sigma^2.
+\]
+A zatem $h_T$ jest równa $b_\sigma$ na $\sigma$.
+Jeżeli $\tau$ jest trójkątem po drugiej stronie
+krawędzi $e$ i ma trzeciego wierzchołka $q$,
+to warunek lokalny oznacza
+$h_T(q)-b_\sigma(q)\geq0$.
+Obie funkcje afiniczne dla $\sigma,\tau$ zgadzają się
+na prostej zawierającej $e$, więc po przejściu
+z wnętrza $\sigma$ do wnętrza $\tau$
+wzdłuż prostej przecinającej $e$ poprzecznie
+nachylenie jednowymiarowej funkcji $h_T$
+nie maleje. Wynika to z tego, że różnica
+$b_\tau-b_\sigma$ jest zerowa na prostej zawierającej $e$
+i nieujemna po stronie $\tau$.
+
+Dla odcinka leżącego w otoczce wypukłej,
+unikającego wierzchołków i przecinającego krawędzie
+poprzecznie, ograniczenie $h_T$ jest ciągłą
+funkcją odcinkowo afiniczną o niemalejących
+nachyleniach, więc jest wypukłe: dla dowolnych trzech
+punktów w rosnącej kolejności nachylenie siecznej
+między pierwszymi dwoma nie przekracza nachylenia
+siecznej między dwoma ostatnimi, bo każda jest średnią
+ważoną nachyleń odpowiednich odcinków.
+Dowolny odcinek w otoczce wypukłej można
+aproksymować odcinkami o końcach w jej wnętrzu,
+które mają tę własność: wystarczy dowolnie małe
+przesunięcie końców poza skończony zbiór warunków
+przechodzenia przez wierzchołki i równoległości
+do krawędzi. Przechodząc do granicy w nierówności
+wypukłości, korzystamy z ciągłości $h_T$.
+Wynika stąd wypukłość $h_T$.
+
+Dla $x$ we wnętrzu trójkąta $\sigma$ i dowolnego
+$y\in\operatorname{conv}P$ punkt
+$(1-t)x+ty$ leży w $\sigma$ dla dostatecznie małego
+$t>0$. Nierówność wypukłości w tym punkcie daje
+\[
+b_\sigma((1-t)x+ty)
+\leq(1-t)b_\sigma(x)+t h_T(y),
+\]
+więc z afiniczności i $t>0$ otrzymujemy
+$b_\sigma(y)\leq h_T(y)$.
+Dla $y\in P$ oznacza to
+$\|y-o_\sigma\|^2\geq R_\sigma^2$, więc każde
+koło opisane jest puste w swoim wnętrzu.
+
+W celu wykazania istnienia zaczynamy od dowolnej
+triangulacji. Jeżeli pewna krawędź wewnętrzna nie
+spełnia warunku lokalnego, suma kątów przy
+przeciwległych wierzchołkach jest większa niż $\pi$.
+Suma dwóch trójkątów jest wtedy wypukłym
+czworokątem: jego dwa kąty przy końcach wspólnej
+krawędzi mają łącznie mniej niż $\pi$, więc każdy
+z nich jest mniejszy niż $\pi$, a dwa pozostałe
+kąty są kątami niezdegenerowanych trójkątów.
+Można zatem zamienić przekątne; alternatywna
+przekątna przecina wnętrze poprzedniej i nie
+należała do triangulacji.
+
+Oznaczmy przecięcie przekątnych przez $z$.
+Jeżeli stara przekątna łączy $u,v$, a nowa $p,q$,
+to $h_T(z)=b_{uvp}(z)$, zaś $h(q)<b_{uvp}(q)$
+zgodnie z naruszeniem kryterium pustego koła.
+Ponieważ $h(p)=b_{uvp}(p)$, liniowa interpolacja
+wysokości na odcinku $pq$ daje dla nowej
+triangulacji $T'$ nierówność $h_{T'}(z)<h_T(z)$.
+Na brzegu czworokąta funkcje pozostają równe.
+Obie są afiniczne na każdym z czterech
+trójkątów utworzonych przez obie przekątne, więc
+$h_{T'}\leq h_T$ wszędzie i nierówność jest ostra
+w punkcie $z$. Poza czworokątem nic się nie zmienia.
+W kolejnych zamianach funkcje nie rosną i w każdej
+zamianie gdzieś maleją ściśle, a zatem
+żadna triangulacja nie może się powtórzyć.
+Skończenie wiele możliwych zbiorów przekątnych
+daje skończone zakończenie procesu, z triangulacją
+spełniającą kryterium lokalne.
+
+Na koniec niech
+$Q=\operatorname{conv}\{(x,\|x\|^2):x\in P\}
+\subset\mathbb R^3$.
+Dla triangulacji spełniającej warunek lokalny
+wykres funkcji wypukłej $h_T$ jest najniższym
+punktem $Q$ nad każdym $y\in\operatorname{conv}P$.
+Rzeczywiście, $(y,h_T(y))\in Q$ na mocy
+interpolacji barycentrycznej w trójkącie,
+a dowolna kombinacja wypukła podniesionych
+punktów o rzucie $y$ ma wysokość co najmniej
+$h_T(y)$ przez wypukłość. Trójkąty Delaunaya
+są więc rzutami dolnych ścian $Q$.
+Gdy $|P|=3$, triangulacja ma jeden trójkąt
+i jednoznaczność jest bezpośrednia.
+W przeciwnym razie cztery podniesione punkty nie
+mogą leżeć w tej samej niepionowej płaszczyźnie:
+jej równanie ma postać $h(x)=2\langle o,x\rangle+c$,
+czyli punkty $x$ leżałyby na jednym okręgu.
+Żadna dwuwymiarowa płaszczyzna pionowa nie może
+zawierać trzech podniesionych punktów z powodu
+niewspółliniowości ich rzutów. Zatem wszystkie
+dolne ściany $Q$ są trójkątami, a ich rzuty
+jednoznacznie wyznaczają triangulację.
+\end{proof}
+
+\begin{uwaga}[Położenie nieogólne]
+Gdy cztery punkty leżą na jednym pustym okręgu,
+ich wypukły czworokąt może mieć obie przekątne
+spełniające warunek lokalny z równością.
+Wtedy ścisły spadek wysokości nie zachodzi przy
+takiej zamianie; warunek pustego koła nie zapewnia
+jednoznaczności. Dlatego w dowodzie jednoznaczności
+i w algorytmie ze ścisłym spadkiem należy oddzielić
+przypadek współokręgowości.
+\end{uwaga}
+
+\begin{przyklad}[Krawędź niespełniająca warunku Delaunaya]
+Weźmy $u=(0,0)$, $v=(2,0)$, $p=(1,1/2)$,
+$q=(1,-1/2)$. Dla krawędzi $uv$ kotangensy
+kątów przeciwległych wynoszą
+$\cot\alpha=\cot\beta=-3/4$, a ich suma $-3/2$.
+Przekątna $uv$ nie spełnia więc warunku.
+Po zamianie przekątnej na $pq$ kąty przy $u,v$
+mają dodatnie kotangensy równe $3/4$.
+Nowa przekątna spełnia kryterium lokalne.
+\end{przyklad}
+
+\begin{samepage}
+\begin{center}
+\begin{minipage}{.96\linewidth}\centering
+\begin{tikzpicture}[scale=1.05,line cap=round,line join=round,>=Stealth]
+\begin{scope}[shift={(-2.8,0)}]
+  \coordinate (u) at (-1.35,0);\coordinate (v) at (1.35,0);
+  \coordinate (p) at (0,.675);\coordinate (q) at (0,-.675);
+  \fill[tgCoral!16] (u)--(p)--(v)--cycle;
+  \fill[tgBlue!13] (u)--(q)--(v)--cycle;
+  \draw[tgEdge] (u)--(p)--(v)--(q)--cycle;
+  \draw[tgAccent] (u)--(v);
+  \foreach \x/\pos in {u/left,v/right,p/above,q/below}
+    {\node[tgBlueVertex] at (\x) {}; \node[font=\scriptsize,\pos=7pt] at (\x) {$\x$};}
+  \node[text=tgNavy,font=\small] at (0,-1.35) {$\cot\alpha+\cot\beta<0$};
+\end{scope}
+\draw[tgTeal,-{Stealth[length=3mm]},line width=1.5pt] (-.45,0)--(.45,0);
+\begin{scope}[shift={(2.8,0)}]
+  \coordinate (u) at (-1.35,0);\coordinate (v) at (1.35,0);
+  \coordinate (p) at (0,.675);\coordinate (q) at (0,-.675);
+  \fill[tgBlue!13] (u)--(p)--(q)--cycle;
+  \fill[tgTeal!15] (v)--(p)--(q)--cycle;
+  \draw[tgEdge] (u)--(p)--(v)--(q)--cycle;
+  \draw[tgAccent] (p)--(q);
+  \foreach \x/\pos in {u/left,v/right,p/above,q/below}
+    {\node[tgBlueVertex] at (\x) {}; \node[font=\scriptsize,\pos=7pt] at (\x) {$\x$};}
+  \node[text=tgNavy,font=\small] at (0,-1.35) {nowa przekątna $pq$};
+\end{scope}
+\end{tikzpicture}\par\smallskip
+{\footnotesize Zamiana przekątnej w czworokącie z przykładu:
+przeciwległe kąty względem $uv$ mają sumę większą niż $\pi$.}
+\end{minipage}
+\end{center}
+\end{samepage}
+
+\section{Komórki Voronoia i geometria dualna}
+\label{sec:gw-voronoi-dual}
+
+\begin{definicja}[Diagram Voronoia]
+\label{def:gw-voronoi}
+Dla skończonego niepustego zbioru punktów $P\subset\mathbb R^2$
+i $p\in P$ domkniętą komórką Voronoia nazywamy
+\[
+\mathcal V_p=\{x\in\mathbb R^2:
+  \|x-p\|\leq\|x-q\|\ \text{dla każdego }q\in P\}.
+\]
+Diagram Voronoia jest rozkładem płaszczyzny na
+te wielokąty (mogą być nieograniczone) i ich
+wspólne ściany.
+\end{definicja}
+
+\begin{stwierdzenie}[Komórki jako przecięcia półpłaszczyzn]
+Każda $\mathcal V_p$ jest domkniętym wypukłym
+wielościanem i zawiera $p$ w swoim wnętrzu.
+Komórki pokrywają płaszczyznę i mają parami
+rozłączne wnętrza. Dla $p\ne q$ ich przecięcie
+leży na symetralnej $pq$.
+\end{stwierdzenie}
+\begin{proof}
+Po podniesieniu nierówności odległości do
+kwadratu i skróceniu $\|x\|^2$ dostajemy
+\[
+\mathcal V_p=
+\bigcap_{q\in P\setminus\{p\}}
+\{x\in\mathbb R^2:2\langle x,q-p\rangle
+  \leq\|q\|^2-\|p\|^2\}.
+\]
+Są to domknięte półpłaszczyzny, a $p$ spełnia
+każdą nierówność ostro, więc należy do wnętrza
+ich skończonego przecięcia. Jeżeli $P=\{p\}$,
+przecięcie jest całą płaszczyzną.
+Dla każdego $x$ istnieje punkt najbliższy w skończonym
+niepustym zbiorze $P$, więc komórki pokrywają
+płaszczyznę. Jeżeli $x\in\mathcal V_p\cap\mathcal V_q$,
+to $\|x-p\|=\|x-q\|$; dla $p\ne q$ ten zbiór
+równości jest prostą, która nie ma wnętrza
+w płaszczyźnie. Stąd rozłączność wnętrz.
+\end{proof}
+
+\begin{twierdzenie}[Dualność Voronoia--Delaunaya]
+\label{thm:gw-voronoi-delaunay}
+Przy założeniach położenia ogólnego z poprzedniej
+sekcji zachodzą następujące odpowiedniości:
+\begin{enumerate}[label=(\roman*)]
+\item Trójkątom triangulacji Delaunaya odpowiadają
+wierzchołki diagramu Voronoia, będące środkami
+ich okręgów opisanych.
+\item Dwa punkty $p,q\in P$ tworzą krawędź
+triangulacji Delaunaya dokładnie wtedy, gdy ich
+komórki Voronoia mają wspólną jednowymiarową ścianę.
+\item Dla krawędzi wewnętrznej $e=pq$ odpowiadająca
+jej ściana diagramu Voronoia jest odcinkiem łączącym
+środki okręgów opisanych na dwóch sąsiednich trójkątach.
+Jeżeli $\ell(e)=\|p-q\|$ i $\alpha_e,\beta_e$ to
+kąty przeciwległe do $e$, to długość tego odcinka
+wynosi
+\[
+\ell^*(e)=\frac{\ell(e)}{2}
+   (\cot\alpha_e+\cot\beta_e).
+\]
+\end{enumerate}
+\end{twierdzenie}
+\begin{proof}
+Niech $p,q,r$ będą wierzchołkami trójkąta Delaunaya.
+Jego środek okręgu opisanego $o$ jest równoodległy
+od tych trzech punktów, a od wszystkich innych
+punktów $P$ odległość jest większa. Nierówności
+definicji \ref{def:gw-voronoi} oznaczają więc, że
+$o\in\mathcal V_p\cap\mathcal V_q\cap\mathcal V_r$.
+Dwie symetralne, na przykład $pq$ i $pr$, nie są
+równoległe dzięki niewspółliniowości, zatem
+przecięcie jest pojedynczym punktem i stanowi
+wierzchołek komórek diagramu. Odwrotnie, w wierzchołku
+komórki $\mathcal V_p$ co najmniej dwie liniowo
+niezależne nierówności półpłaszczyznowe są aktywne;
+w przeciwnym razie można w małym otoczeniu przesuwać
+się wzdłuż wspólnej prostej aktywnych ograniczeń
+w obu kierunkach, co wyklucza bycie wierzchołkiem.
+Wierzchołek diagramu jest zatem równoodległy
+od co najmniej trzech najbliższych punktów $p,q,r$,
+a z warunku niewspółokręgowości dokładnie od trzech.
+Ich okrąg nie zawiera innych punktów we wnętrzu,
+więc jego płaszczyzna podparcia w konstrukcji podniesienia
+z twierdzenia \ref{thm:gw-delaunay-existence}
+wyznacza dolną trójkątną ścianę, czyli trójkąt
+triangulacji Delaunaya. Dla $|P|=3$ jest to jedyny
+trójkąt bez potrzeby odwoływania się do konstrukcji
+dolnych ścian.
+
+Jeżeli $pq$ jest krawędzią triangulacji Delaunaya,
+wybierzmy dowolny trójkąt ją zawierający i jego
+środek okręgu opisanego $o$. Na symetralnej $pq$
+w małym otoczeniu $o$ tylko jeden dodatkowy punkt,
+trzeci wierzchołek tego trójkąta, może wiązać
+nierówność odległości; wszystkie pozostałe
+nierówności są ostre w $o$ i w pewnym otoczeniu.
+Ponieważ symetralne wyznaczone przez trzy punkty
+nie są równoległe, po jednej stronie $o$ na
+symetralnej $pq$ obie komórki mają wspólny
+niezdegenerowany odcinek. Przecięcie dwóch komórek leży na symetralnej,
+która jest prostą podparcia obu komórek. Otrzymane
+przecięcie zawiera niezdegenerowany odcinek, zatem
+jest wspólną jednowymiarową ścianą.
+
+Odwrotnie, jeżeli komórki $\mathcal V_p,\mathcal V_q$
+mają wspólną jednowymiarową ścianę, wybierzmy
+punkt $x$ jej względnego wnętrza, który nie leży
+na żadnej dodatkowej symetralnej $pr$,
+$r\in P\setminus\{p,q\}$. Jest to możliwe,
+ponieważ każda z tych prostych przecina
+symetralną $pq$ w co najwyżej jednym punkcie.
+Koło o środku $x$ i promieniu $\|x-p\|$ ma
+dokładnie dwa punkty $P$ na brzegu i nikogo
+we wnętrzu. Odpowiadająca mu płaszczyzna
+podparcia podniesionej otoczki ma dokładnie
+podniesione $p,q$ jako punkty spośród podniesionych
+punktów $P$. Niech $b$ będzie funkcją afiniczną opisującą tę
+płaszczyznę. Wypukła interpolacja $h_T$ jest co najmniej
+równa $b$, ponieważ nierówność ta zachodzi w wierzchołkach
+i obie funkcje są afiniczne na każdym trójkącie.
+Na odcinku $pq$ jest równa $b$:
+wynika to z wypukłości $h_T$ i równości na końcach
+odcinka. Jeżeli punkt wnętrza $pq$ leży w pewnym
+sympleksie triangulacji, to we wszystkich wierzchołkach
+jego nośnika musi zachodzić równość $h=b$
+(z interpolacji barycentrycznej z dodatnimi współczynnikami
+na nośniku). Jedynymi takimi punktami w $P$ są $p,q$.
+Żaden inny wierzchołek nie leży we wnętrzu $pq$;
+wobec tego nośnik danego punktu jest krawędzią $pq$.
+W ten sposób otrzymujemy krawędź triangulacji Delaunaya.
+
+Dla krawędzi wewnętrznej $pq$ dwa wierzchołki
+diagramu odpowiadające sąsiadującym trójkątom
+leżą na tej samej symetralnej i należą do
+obu komórek. Ich odcinek też należy do obu
+komórek przez wypukłość. Nie można przedłużyć
+go poza którykolwiek z końców: na symetralnej
+jeden z dwóch dodatkowych wierzchołków
+trójkątów staje się wtedy bliższy niż $p,q$.
+Istotnie, nierówność odległości dla tego
+wierzchołka jest liniowa i niestała na symetralnej,
+z równością w danym końcu i ostrą nierównością
+w drugim. Końce są różne, gdyż cztery punkty
+nie są współokręgowe.
+
+We współrzędnych z dowodu stwierdzenia
+\ref{prop:gw-delaunay-local}, gdzie $pq$ jest
+odcinkiem od $(0,0)$ do $(l,0)$,
+środki dwóch okręgów opisanych mają współrzędne
+$(l/2,l\cot\alpha_e/2)$ oraz
+$(l/2,-l\cot\beta_e/2)$.
+Różnica drugich współrzędnych jest dodatnia
+z lokalnego kryterium Delaunaya i wykluczenia
+przypadku współokręgowości. Daje to podany wzór
+na długość odcinka dualnego.
+\end{proof}
+
+\begin{samepage}
+\begin{center}
+\begin{minipage}{.96\linewidth}\centering
+\begin{tikzpicture}[scale=1.05,line cap=round,line join=round]
+\coordinate (p) at (-1.2,0);\coordinate (q) at (1.2,0);
+\coordinate (r) at (0,1.8);\coordinate (s) at (0,-1.8);
+\coordinate (o1) at (0,.5);\coordinate (o2) at (0,-.5);
+\fill[tgBlue!10] (p)--(r)--(q)--cycle;
+\fill[tgTeal!12] (p)--(s)--(q)--cycle;
+\draw[tgEdge] (p)--(r)--(q)--(s)--cycle;
+\draw[tgEdge,very thick] (p)--(q);
+\draw[tgBlue,dashed] (o1) circle (1.3);
+\draw[tgBlue,dashed] (o2) circle (1.3);
+\draw[tgAccent,line width=2pt] (o1)--(o2);
+\foreach \x/\pos in {p/left,q/right,r/above,s/below}
+ {\node[tgBlueVertex] at (\x) {}; \node[font=\scriptsize,\pos=7pt] at (\x) {$\x$};}
+\node[tgRedVertex] at (o1) {};
+\node[tgRedVertex] at (o2) {};
+\node[font=\scriptsize,anchor=west] at (.35,.65) {$o_+$};
+\node[font=\scriptsize,anchor=west] at (.35,-.65) {$o_-$};
+\node[font=\small,text=tgNavy,anchor=west] at (1.55,.5) {okręgi opisane};
+\node[font=\small,text=tgNavy,anchor=west] at (1.55,-.2) {odcinek dualny $o_+o_-$};
+\end{tikzpicture}\par\smallskip
+{\footnotesize Wspólna krawędź dwóch trójkątów Delaunaya
+i odpowiadający jej odcinek Voronoia. Środki $o_+,o_-$
+leżą na symetralnej $pq$. Odcinek dualny zaznaczono czerwienią.}
+\end{minipage}
+\end{center}
+\end{samepage}
+
+\begin{uwaga}[Dwie różne konstrukcje dualne]
+Graf dualny z rozdziału \atlasref{TGRF-08::ch:tg-triangulacje}{o triangulacjach i grafach dualnych}
+łączy barycentra trójkątów przez środki ich boków.
+W triangulacji Delaunaya odcinek dualny jest
+natomiast odcinkiem symetralnej wyznaczonym przez
+środki okręgów opisanych. Środek okręgu opisanego
+nie musi leżeć w swoim trójkącie,
+a odcinek Voronoia nie musi przecinać odpowiadającej
+krawędzi pierwotnej. Są to więc różne konstrukcje
+geometryczne, nawet jeśli ich abstrakcyjne relacje
+incydencji są powiązane. Dla krawędzi brzegowej
+triangulacji płaskiej wspólna ściana Voronoia
+jest półprostą, nie odcinkiem skończonej długości:
+wszystkie pozostałe punkty leżą po tej samej stronie
+prostej brzegowej, więc na symetralnej ograniczenia
+Voronoia wyznaczają półproste skierowane na zewnątrz
+otoczki wypukłej; ich skończone przecięcie jest półprostą.
+\end{uwaga}
+
+\begin{uwaga}[Wewnętrzne triangulacje Delaunaya]
+Na ogólnej powierzchni z metryką trójkątów
+stosuje się analogiczny warunek
+$\alpha_e+\beta_e\leq\pi$ przy krawędziach
+wewnętrznych, rozkładając sąsiednie trójkąty
+lokalnie w płaszczyźnie. Warunek zależy wyłącznie
+od metryki wewnętrznej, nawet jeśli powierzchnia
+jest zrealizowana w przestrzeni trójwymiarowej.
+Nie należy jednak przenosić automatycznie
+dowodu opartego na otoczce wypukłej podniesionych
+punktów płaszczyzny na dowolną powierzchnię.
+Teoria istnienia wewnętrznych rozkładów Delaunaya
+na powierzchniach odcinkowo płaskich wymaga
+osobnego argumentu; mogą występować rozkłady
+komórkowe, które nie są abstrakcyjnymi kompleksami
+symplicjalnymi. Zob. A.~I.~Bobenko, B.~A.~Springborn,
+\emph{A discrete Laplace--Beltrami operator for
+simplicial surfaces}, Discrete \& Computational
+Geometry 38 (2007), 740--756.
+W rozdziale o laplasjanie kotangensowym wystarczy lokalny warunek kątowy,
+bez przyjmowania globalnego twierdzenia o istnieniu.
+\end{uwaga}
+
+\section{Rozkład Delaunaya w dowolnym wymiarze}
+\label{sec:dgr-delaunay-higher}
+
+Niech $n\ge1$ i niech $P\subset\mathbb R^n$ będzie
+skończonym zbiorem różnych punktów, którego
+otoczka afiniczna jest całą $\mathbb R^n$.
+Podniesienie paraboliczne i jego otoczkę wypukłą
+definiujemy przez
+\[
+ \widehat p=(p,\|p\|^2),\qquad
+ Q=\operatorname{conv}\{\widehat p:p\in P\}
+   \subset\mathbb R^{n+1}.
+\]
+Dolną ścianą $Q$ nazywamy niepustą ścianę
+określoną przez hiperpłaszczyznę podparcia
+$z=b(x)$, gdzie $b\colon\mathbb R^n\to\mathbb R$
+jest funkcją afiniczną i $z\ge b(x)$ dla
+każdego $(x,z)\in Q$. Dopuszczamy całą
+otoczkę $Q$ w przypadku, gdy leży ona
+na jednej takiej hiperpłaszczyźnie. Zbiory
+rzutów dolnych ścian na pierwszy czynnik
+oraz ich ściany nazywamy komórkami rozkładu
+Delaunaya.
+
+\begin{twierdzenie}[Dolna otoczka i puste kule]
+\label{thm:dgr-delaunay-lifting}
+Komórki rozkładu Delaunaya tworzą skończony
+kompleks wypukłych wielościanów pokrywający
+$\operatorname{conv}P$, ze zbiorem
+wierzchołków dokładnie $P$.
+Wierzchołki każdej dolnej ściany odpowiadają
+punktom $P$ leżącym na jednej sferze (dopuszczamy promień zero),
+której otwarta kula nie zawiera punktów $P$.
+Odwrotnie, zbiór punktów $P$ na brzegu
+dowolnej takiej niepustej sfery, przy pustym
+wnętrzu jej kuli, jest zbiorem wierzchołków
+pewnej komórki rozkładu.
+\end{twierdzenie}
+\begin{proof}
+Dla $x\in\operatorname{conv}P$ określamy
+dolną wysokość
+\[
+ h(x)=\min\left\{
+  \sum_{p\in P}\lambda_p\|p\|^2:
+  \lambda_p\ge0,\ \sum_{p\in P}\lambda_p=1,\
+  \sum_{p\in P}\lambda_pp=x
+ \right\}.
+\]
+Minimum istnieje w niepustym domkniętym
+podzbiorze zwartego sympleksu współczynników.
+Graf $h$ jest zbiorem punktów $Q$ o najmniejszej
+wysokości nad ustalonym $x$. Z wypukłości $Q$
+wynika wypukłość $h$.
+
+Jeśli $Q$ ma wymiar $n$, rzut na $\mathbb R^n$
+jest na jego otoczce afinicznej bijekcją
+afiniczną (ma pełnowymiarowy obraz).
+$Q$ jest zatem grafem jednej funkcji afinicznej
+na $\operatorname{conv}P$ i całe $Q$ jest
+dolną ścianą. Jeśli ma wymiar $n+1$,
+zapisujemy $Q$ jako skończone przecięcie
+domkniętych półprzestrzeni wyznaczających
+jego ściany wymiaru $n$.
+Dla każdego punktu $x$ w otoczce wypukłej
+przynajmniej jedna aktywna nierówność
+w punkcie $(x,h(x))$ ma postać $z\ge b(x)$.
+Istotnie, gdyby żadna z nierówności
+z dolnym ograniczeniem wysokości nie była
+aktywna, można by obniżyć $z$ o dostatecznie
+małą dodatnią liczbę bez naruszenia
+żadnej nierówności (górne ograniczenia
+wysokości i ograniczenia pionowe pozostają
+spełnione). Byłoby to sprzeczne z minimalnością.
+W szczególności dolne ściany wymiaru $n$
+pokrywają graf $h$, także nad brzegiem
+otoczki punktów.
+Każda dolna ściana jest zawarta w niektórej z nich:
+jej przecięcia z tymi skończenie wieloma ścianami
+są jej ścianami, a ich suma ją pokrywa. Gdyby
+wszystkie przecięcia były ścianami właściwymi,
+nie pokrywałyby względnego wnętrza.
+
+Na każdej dolnej ścianie rzut na pierwszy
+czynnik jest bijekcją afiniczną na jej obraz,
+gdyż ściana leży w grafie funkcji afinicznej.
+Ponadto na całym dolnym grafie rzut
+jest iniektywny, zatem przecięcie obrazów
+dwóch dolnych ścian jest obrazem
+ich przecięcia. Przecięcie jest wspólną
+ścianą obu wielościanów albo jest puste.
+Po dodaniu ścian otrzymujemy więc
+kompleks wypukłych wielościanów.
+
+Dla każdego $p\in P$ afiniczna funkcja
+\[
+ b_p(x)=2\langle p,x\rangle-\|p\|^2
+\]
+spełnia $\|q\|^2-b_p(q)=\|q-p\|^2$
+dla każdego $q\in P$.
+Jedyną równość otrzymujemy dla $q=p$.
+Stąd $\widehat p$ jest wierzchołkiem $Q$
+i samo tworzy dolną ścianę. Ponieważ
+żadna ściana $Q$ nie ma wierzchołków
+poza zbiorem podniesionych punktów,
+zbiorem wierzchołków rozkładu jest dokładnie $P$.
+
+Każda funkcja afiniczna $b$ ma postać
+$b(x)=2\langle c,x\rangle+\beta$.
+Warunek podparcia od dołu jest równoważny
+nierównościom
+\[
+ \|p-c\|^2\ge R^2,\qquad
+ R^2=\beta+\|c\|^2,\quad p\in P.
+\]
+Równość dla przynajmniej jednego podniesionego
+punktu daje $R^2\ge0$. Punkty z równością
+leżą na sferze o środku $c$ i promieniu $R$,
+a pozostałe są na zewnątrz domkniętej kuli.
+Przypadek $R=0$ odpowiada komórce
+jednopunktowej. Odwrotnie, sfera z pustym
+wnętrzem kuli i z punktami $P$ na brzegu
+definiuje taką hiperpłaszczyznę podparcia.
+Jej ściana jest otoczką wypukłą tych
+podniesionych punktów, zatem jej rzut
+jest otoczką punktów na sferze.
+Wszystkie są jej wierzchołkami:
+każdy jest wyróżniony przez ścisłe
+podparcie $b_p$ sprzed chwili.
+\end{proof}
+
+\begin{wniosek}[Triangulacja w położeniu ogólnym]
+\label{cor:dgr-delaunay-general-position}
+Zakładamy ponadto, że każde $n+1$ punktów $P$
+jest afinicznie niezależne, a żadne $n+2$
+nie leżą na tej samej sferze.
+Wtedy rozkład z twierdzenia
+\ref{thm:dgr-delaunay-lifting} jest
+triangulacją $\operatorname{conv}P$.
+Jest to jedyna triangulacja o zbiorze
+wierzchołków $P$, której każdy maksymalny
+$n$-sympleks ma pustą otwartą kulę opisaną.
+\end{wniosek}
+\begin{proof}
+Każda maksymalna komórka rozkładu ma wymiar
+$n$, ponieważ dolne ściany wymiaru $n$
+pokrywają graf dolnej wysokości.
+Ma więc co najmniej $n+1$ wierzchołków.
+Pusta kula opisana na tej komórce
+i założenie o sferach dają co najwyżej
+$n+1$ wierzchołków, więc komórka jest
+niezdegenerowanym sympleksem.
+Wszystkie pozostałe komórki są jego ścianami
+lub ścianami innych maksymalnych sympleksów.
+Jeśli inna triangulacja ma pustą kulę opisaną
+na każdym maksymalnym sympleksie,
+to każda taka kula ma dokładnie jego
+$n+1$ wierzchołków na sferze.
+Twierdzenie \ref{thm:dgr-delaunay-lifting}
+pokazuje, że ten sympleks jest maksymalną
+komórką rozkładu.
+Ponieważ oba kompleksy pokrywają tę samą
+otoczkę i wnętrza maksymalnych komórek są
+rozłączne, wszystkie maksymalne komórki
+muszą wystąpić w danej triangulacji.
+\end{proof}
+
+\begin{przyklad}[Brak jednoznaczności przy współsferyczności]
+Cztery wierzchołki kwadratu jednostkowego
+leżą na jednym okręgu. Oba wybory przekątnej
+dają triangulacje spełniające warunek pustego
+\emph{otwartego} koła. Dolny rozkład
+jest natomiast całym kwadratem jako jedną
+maksymalną komórką. Analogiczne zjawisko w
+trzech wymiarach daje sześć wierzchołków
+regularnego ośmiościanu na jednej sferze:
+maksymalna komórka jest ośmiościanem,
+nie czworościanem. Rozdzielamy więc
+jednoznaczność rozkładu komórkowego od
+jednoznaczności jego symplicjalnego podziału.
+\end{przyklad}
+
+\section{Wielowymiarowy diagram Voronoia i odpowiadające ściany}
+\label{sec:dgr-voronoi-higher}
+
+Dla $p\in P$ definiujemy, jak w przypadku płaskim,
+\[
+ \mathcal V_p=\{x\in\mathbb R^n:
+   \|x-p\|\le\|x-q\|\ \text{dla wszystkich }q\in P\}.
+\]
+Rozwinięcie kwadratów odległości daje
+\[
+ \mathcal V_p=
+ \bigcap_{q\in P\setminus\{p\}}
+ \{x\in\mathbb R^n:2\langle x,q-p\rangle
+                   \le\|q\|^2-\|p\|^2\}.
+\]
+Są to domknięte wypukłe wielościany,
+każdy zawiera $p$ w swoim wnętrzu;
+pokrywają przestrzeń i mają rozłączne wnętrza
+z tego samego powodu co w hiperpłaszczyźnie.
+
+\begin{twierdzenie}[Dualność ścian w położeniu ogólnym]
+\label{thm:dgr-voronoi-dual-higher}
+Przy założeniach wniosku
+\ref{cor:dgr-delaunay-general-position}
+niech $S\subset P$ będzie zbiorem
+$k+1$ różnych punktów, gdzie $0\le k\le n$.
+Wówczas $S$ jest zbiorem wierzchołków
+$k$-sympleksu triangulacji Delaunaya
+wtedy i tylko wtedy, gdy
+\[
+ \mathcal V_S=\bigcap_{p\in S}\mathcal V_p
+\]
+jest niepusta. W takim przypadku
+$\dim \mathcal V_S=n-k$
+i $\mathcal V_S$ jest wspólną ścianą
+wszystkich komórek $\mathcal V_p$ dla $p\in S$.
+\end{twierdzenie}
+\begin{proof}
+Jeżeli $c\in\mathcal V_S$, to zbiór
+$A$ wszystkich punktów $P$ najbliższych $c$
+zawiera $S$. Jest zbiorem punktów na
+pewnej sferze z pustą otwartą kulą,
+więc jego otoczka jest komórką Delaunaya
+przez twierdzenie \ref{thm:dgr-delaunay-lifting}.
+Przy założeniach położenia ogólnego
+komórka ta jest sympleksem; każda jego
+niepusta podrodzina wierzchołków
+wyznacza ścianę, więc $S$ wyznacza
+$k$-sympleks.
+
+Odwrotnie, jeśli $S$ jest ścianą pewnego
+maksymalnego $n$-sympleksu o zbiorze
+wierzchołków $T$, to środek $c_0$ kuli opisanej
+na $T$ należy do $\mathcal V_S$,
+gdyż wszystkie pozostałe punkty są
+od niego bardziej odległe. Pokażemy,
+że istnieje także punkt, dla którego
+zbiór najbliższych punktów to dokładnie $S$.
+Z afinicznej niezależności $T$
+możemy zadać funkcję afiniczną
+na $\mathbb R^n$ o wartości $0$ na $S$
+i $-1$ na $T\setminus S$.
+Niech $u$ będzie wektorem jej części liniowej,
+zatem różnice $\langle u,p-q\rangle$
+odpowiadają różnicom zadanych wartości.
+Dla $c=c_0+\varepsilon u$ różnice kwadratów
+odległości dwóch wierzchołków $p,q\in T$
+zmieniają się o $-2\varepsilon
+\langle u,p-q\rangle$. Przy każdym
+dostatecznie małym $\varepsilon>0$
+punkty $S$ pozostają równo odległe,
+a punkty $T\setminus S$ stają się dalsze.
+Punkty $P\setminus T$ również pozostają
+dalsze przez ciągłość i skończoność $P$.
+Jeśli $S=T$, bierzemy po prostu $c=c_0$.
+
+Ustalmy $p_0\in S$. Zbiór $\mathcal V_S$
+leży w przestrzeni afinicznej
+zadanej przez $k$ równań
+\[
+ 2\langle x,p-p_0\rangle=\|p\|^2-\|p_0\|^2,
+ \qquad p\in S\setminus\{p_0\}.
+\]
+Są one liniowo niezależne, bo $S$
+jest afinicznie niezależny, więc przestrzeń
+rozwiązań ma wymiar $n-k$.
+W skonstruowanym punkcie $c$ nierówności
+dla $P\setminus S$ są ostre, zatem
+małe względne otoczenie $c$ w tej przestrzeni
+afinicznej zawiera się w $\mathcal V_S$.
+Stąd $\dim\mathcal V_S=n-k$.
+Każdy z warunków równości określa
+ścianę komórki $\mathcal V_{p_0}$
+jako miejsce osiągnięcia wartości granicznej
+jednej z nierówności półprzestrzeni.
+Ich niepuste wspólne przecięcie jest ścianą;
+ta sama argumentacja działa dla dowolnego
+punktu bazowego z $S$. Dla $k=0$ przyjmujemy
+całą komórkę jako jej ścianę.
+\end{proof}
+
+\begin{uwaga}
+Dla $k=n$ ściana dualna ma wymiar zero,
+jest zatem jednym punktem — środkiem kuli
+opisanej. Gdy $k=n-1$ wewnętrzna ściana
+triangulacji ma odpowiadającą jej
+jednowymiarową ścianę Voronoia.
+Ogólny związek wymiarów nie daje podstaw
+do utożsamienia komórek dualnych
+Voronoia z komórkami dualnymi
+w podziale barycentrycznym.
+\end{uwaga}
+
+\section{Komórki potęgowe i rozkłady z wagami}
+\label{sec:dgr-power-diagrams}
+
+\begin{definicja}[Potęga punktu i komórki potęgowe]
+Dla każdego $p\in P$ ustalamy wagę $w_p\in\mathbb R$.
+Funkcją potęgi punktu względem miejsca $p$
+nazywamy
+\[
+ \pi_p(x)=\|x-p\|^2-w_p,\qquad x\in\mathbb R^n.
+\]
+Komórka potęgowa miejsca $p$ ma postać
+\[
+ W_p=\{x\in\mathbb R^n:\pi_p(x)\le\pi_q(x)
+                         \ \text{dla wszystkich }q\in P\}.
+\]
+Nie zakładamy, że każda komórka jest niepusta
+ani że jej wnętrze jest niepuste.
+\end{definicja}
+
+\begin{stwierdzenie}[Ważone podniesienie i komórki potęgowe]
+\label{prop:dgr-weighted-lifting}
+Komórki $W_p$ są domkniętymi wypukłymi wielościanami
+(możliwe są komórki puste), które pokrywają $\mathbb R^n$.
+Dla każdego $c\in\mathbb R^n$ zbiór miejsc o najmniejszej
+wartości $\pi_p(c)$ jest dokładnie zbiorem podniesionych
+punktów wyznaczających dolną ścianę
+otoczki wypukłej punktów
+$(p,\|p\|^2-w_p)$ na hiperpłaszczyźnie o nachyleniu $2c$.
+\end{stwierdzenie}
+\begin{proof}
+Rozwinięcie kwadratów daje
+\[
+ W_p=\bigcap_{q\in P\setminus\{p\}}
+ \{x:2\langle x,q-p\rangle
+       \le\|q\|^2-w_q-\|p\|^2+w_p\}.
+\]
+Przecięcia skończonej liczby domkniętych
+półprzestrzeni są domknięte i wypukłe.
+Dla każdego $x$ skończenie wiele wartości
+$\pi_p(x)$ ma minimum, więc komórki pokrywają
+przestrzeń. Ustalmy $c$ i oznaczmy
+$m=\min_{p\in P}\pi_p(c)$.
+Wówczas dla wszystkich $p\in P$
+mamy
+\[
+ \|p\|^2-w_p\ge
+    2\langle c,p\rangle +m-\|c\|^2.
+\]
+Równość zachodzi wtedy i tylko wtedy,
+gdy $\pi_p(c)=m$.
+Hiperpłaszczyzna podparcia od dołu z funkcją
+afiniczną po prawej stronie wyznacza więc
+ścianę złożoną z otoczki wypukłej
+dokładnie tych podniesionych punktów,
+które minimalizują funkcję potęgi w $c$.
+Nie muszą one wszystkie być wierzchołkami
+tej ściany w przypadku zdegenerowanym.
+\end{proof}
+
+\begin{przyklad}[Miejsce o pustej komórce]
+Niech $P=\{-1,0,1\}\subset\mathbb R$,
+$w_{-1}=w_1=0$ i $w_0=-2$.
+Wtedy
+$\pi_0(x)=x^2+2$, natomiast
+$\min(\pi_{-1}(x),\pi_1(x))=x^2+1-2|x|$,
+co jest ściśle mniejsze od $\pi_0(x)$.
+Zatem $W_0=\varnothing$.
+W podniesieniu z wagami punkt $(0,2)$
+leży ściśle powyżej odcinka łączącego
+$(-1,1)$ z $(1,1)$. Rozkład ważony
+nad odcinkiem $[-1,1]$ nie musi zatem
+używać wszystkich danych miejsc jako wierzchołków,
+inaczej niż w twierdzeniu
+\ref{thm:dgr-delaunay-lifting}.
+\end{przyklad}

@@ -1,0 +1,4 @@
+# ANI2-32 — ponowny audyt dowodowy i językowy
+
+Blob 17b646956f1d3ea39a92bc8466a4fa7d919ac321; 13 dowodów, 4 przykłady. Sprawdzono istnienie infimum, rozcięcia, przejście od S-miary, pierścień zbiorów, sumy warunkowe i granice oraz kontrprzykłady. Dodano samodzielny dowód zupełności względem zbiorów zerowych, afinicznej niezmienniczości mierzalności oraz zupełności ultrametrycznej przestrzeni zbiorów modulo zbiory zerowe (przy normie wartościowania miary różnicy symetrycznej), bez założenia sigma-algebry. 109965 dokładnych kontroli PASS; kanon i kopia identyczne; po usunięciu powtórzeń sześć stron diagnostycznych sprawdzonych wizualnie bez przepełnień i brakujących znaków.
+Końcowa korekta terminologii lub dokładnego właściciela odsyłacza: blob 1bcdffd287e889cd489ca139047c30f28206565e; dowody i etykiety zachowane. Powtórzono lokalny skład i skan zmienionego źródła.

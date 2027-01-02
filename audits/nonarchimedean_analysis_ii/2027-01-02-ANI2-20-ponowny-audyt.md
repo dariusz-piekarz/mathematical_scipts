@@ -1,0 +1,3 @@
+# ANI2-20 — ponowny audyt dowodowy i językowy
+
+Blob a7b7a58ea71bb2f38a8a7532e4d3a74dd389e77f; 8 dowodów, 3 przykłady. Sprawdzono pierścień zbiorów, zgodność mas, granicę odwrotną w dowolnej charakterystyce, normy, sklejanie i przykłady braku rozszerzenia. Dodano pełny dowód równoważności przeliczalnie addytywnego rozszerzenia borelowskiego na zwartej przestrzeni, aproksymacji w normie przez skończone miary atomowe oraz reprezentacji przez sumowalną rodzinę mas punktowych dla zupełnego ciała wartości; jednoznaczność i równość norm. 57867 dokładnych kontroli PASS; kanon i kopia identyczne; siedem stron diagnostycznych sprawdzonych wizualnie bez przepełnień i brakujących znaków.

@@ -1,0 +1,172 @@
+<!doctype html>
+<html lang="pl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>DG-13: cztery modele geometrii hiperbolicznej</title>
+<style>
+  :root { color-scheme: light; color: #172437; background: white; font: 16px system-ui, sans-serif; }
+  * { box-sizing: border-box; }
+  body { max-width: 75rem; height: 100dvh; margin: auto; padding: .65rem .75rem; display: flex; flex-direction: column; }
+  h1 { font-size: 1.17rem; margin: 0 0 .4rem; }
+  p { line-height: 1.3; margin: .35rem 0; }
+  .controls { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: .2rem .65rem; }
+  .controls label { font-size: .85rem; display: flex; flex-direction: column; }
+  input { width: 100%; margin: 0; accent-color: #1459b8; }
+  select { font: inherit; max-width: 100%; }
+  #model-picker { display: none; margin: .45rem 0 .15rem; align-items: center; gap: .4rem; }
+  #info { font-weight: 600; font-variant-numeric: tabular-nums; }
+  #note { font-size: .84rem; }
+  #plot { width: 100%; min-width: 0; overflow: hidden; flex: 1 0 0; min-height: 410px; }
+  @media (max-width: 679px) {
+    .controls { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .angular-control { grid-column: 1 / -1; }
+    #model-picker { display: flex; }
+    #plot { min-height: 220px; }
+  }
+</style>
+</head>
+<body>
+<h1>Cztery modele geometrii hiperbolicznej</h1>
+<p>Ustaw odległości P i Q od środka dysku w skali euklidesowej oraz kąt między promieniami. Każdy model pokazuje tę samą geodezyjną.</p>
+<div class="controls">
+  <label>Promień P <input id="r" type="range" min="0" max="0.85" step="0.01" value="0.35"></label>
+  <label>Promień Q <input id="s" type="range" min="0" max="0.85" step="0.01" value="0.65"></label>
+  <label class="angular-control"><span>Kąt między promieniami <output id="angle-value" for="angle">110°</output></span>
+    <input id="angle" type="range" min="0" max="180" step="1" value="110"></label>
+</div>
+<label id="model-picker" for="model">Model
+  <select id="model">
+    <option value="0">Dysk Poincarégo</option>
+    <option value="1">Dysk Beltramiego–Kleina</option>
+    <option value="2">Półpłaszczyzna</option>
+    <option value="3">Hiperboloida</option>
+  </select>
+</label>
+<p id="info"></p>
+<p id="note">Przerywany odcinek w dysku Poincarégo to odcinek euklidesowy.</p>
+<div id="plot" aria-label="Modele geometrii hiperbolicznej"></div>
+<script src="plotly-3.3.1.min.js"></script>
+<script>
+  const byId = id => document.getElementById(id);
+  const pi = Math.PI, sin = Math.sin, cos = Math.cos;
+  const seq = (a,b,n) => Array.from({length:n}, (_,i) => a+(b-a)*i/(n-1));
+  const value = id => byId(id).valueAsNumber;
+  const blue = '#1459b8', red = '#b42318', green = '#08764b';
+  const narrow = matchMedia('(max-width: 679px)');
+  const model = byId('model'), plot = byId('plot');
+  const names = Array.from(model.options, option => option.textContent);
+  const fmt = new Intl.NumberFormat('pl-PL', { maximumFractionDigits: 4 });
+
+  const stereo = ([x,y,z]) => [x/(z+1), y/(z+1)];
+  const klein = ([x,y,z]) => [x/z, y/z];
+  const upper = h => {
+    const [x,y] = stereo(h), d = x*x+(1-y)**2;
+    return [2*x/d, (1-x*x-y*y)/d];
+  };
+  const polar = (r,a) => [r*cos(a), r*sin(a)];
+  function diskPoints(r,s,degrees) {
+    // Fix the common rotation. At the two endpoints, use the diameter exactly.
+    return [[r,0], degrees===0?[s,0]:degrees===180?[-s,0]:polar(s,degrees*pi/180)];
+  }
+  const lift = ([x,y]) => {
+    const z = x*x+y*y, d = 1-z;
+    return [2*x/d, 2*y/d, (1+z)/d];
+  };
+  function geodesic(u,v) {
+    const denominator = Math.sqrt((1-u[0]**2-u[1]**2)*(1-v[0]**2-v[1]**2));
+    const distance = 2*Math.asinh(Math.hypot(u[0]-v[0],u[1]-v[1])/denominator);
+    const p = lift(u), q = lift(v), divisor = Math.sinh(distance);
+    const path = seq(0,1,120).map(t => distance === 0 ? p :
+      p.map((c,i) => (Math.sinh((1-t)*distance)*c+Math.sinh(t*distance)*q[i])/divisor));
+    return {p,q,path,distance};
+  }
+  const scatter = (points, options) => ({
+    type:'scatter', x:points.map(p=>p[0]), y:points.map(p=>p[1]), showlegend:false, ...options
+  });
+  const scatter3 = (points, options) => ({
+    type:'scatter3d', x:points.map(p=>p[0]), y:points.map(p=>p[1]), z:points.map(p=>p[2]),
+    showlegend:false, ...options
+  });
+  const circle = seq(0,2*pi,181).map(a => polar(1,a));
+  function planar(i, path, p, q) {
+    const project = [stereo,klein,upper][i], ends = [project(p),project(q)];
+    const traces = i < 2 ? [scatter(circle, { mode:'lines', line:{color:'#64748b'},
+      fill:'toself', fillcolor:'#f0f6fb', hoverinfo:'skip' })] : [];
+    if(i===0) traces.push(scatter(ends,{mode:'lines',name:'Odcinek euklidesowy',
+      line:{color:red,dash:'dot',width:2},hoverinfo:'skip'}));
+    traces.push(scatter(path.map(project),{mode:'lines',name:'Geodezyjna',line:{color:blue,width:4}}));
+    const same = ends[0][0] === ends[1][0] && ends[0][1] === ends[1][1];
+    traces.push(scatter(same?[ends[0]]:ends,{mode:'markers+text',text:same?['P = Q']:['P','Q'],
+      textposition:'top center',marker:{color:same?[green]:[green,red],size:9}}));
+    return traces;
+  }
+  function spatial(path,p,q,max) {
+    const mesh = seq(0,max,45).map(r => seq(0,2*pi,69).map(a => [r*cos(a),r*sin(a),Math.hypot(1,r)]));
+    const [x,y,z] = [0,1,2].map(i => mesh.map(row => row.map(pt => pt[i])));
+    return [{type:'surface',x,y,z,colorscale:[[0,'#b9d8ec'],[1,'#b9d8ec']],
+      showscale:false,opacity:.65,hoverinfo:'skip'},
+      scatter3(path,{mode:'lines',name:'Geodezyjna',line:{color:blue,width:7}}),
+      scatter3([p,q],{mode:'markers',name:'P, Q',marker:{size:6,color:[green,red]}})];
+  }
+
+  function draw() {
+    const i = Number(model.value), mobile = narrow.matches;
+    const r=value('r'), s=value('s'), degrees=value('angle'), centered=r===0||s===0;
+    const [u,v]=diskPoints(r,s,centered?0:degrees);
+    const {p,q,path,distance} = geodesic(u,v);
+    byId('angle').disabled = centered;
+    byId('angle-value').textContent = centered ? '(punkt w środku)' : degrees+'°';
+    byId('info').textContent = 'Odległość hiperboliczna: '+fmt.format(distance)+'.';
+    byId('note').hidden = mobile && i !== 0;
+    const max = Math.max(2,...path.map(h=>Math.hypot(h[0],h[1])))*1.12;
+    const m = Math.max(1,...path.map(upper).map(([x,y])=>Math.max(Math.abs(x),y)))*1.15;
+    const scene = {aspectmode:'data', xaxis:{range:[-max,max]},yaxis:{range:[-max,max]},
+      zaxis:{range:[0,Math.hypot(1,max)]}};
+    const layout = {paper_bgcolor:'#fff',plot_bgcolor:'#fff', font:{color:'#172437',size:mobile?12:14},
+      width:plot.clientWidth,height:Math.max(mobile?220:410,plot.clientHeight), margin:mobile?{l:36,r:16,t:8,b:30}:{l:44,r:28,t:29,b:34},
+      showlegend:false, uirevision:mobile?'model-'+i:'comparison',
+      meta:{model:mobile?names[i]:'all',distance}};
+    const axisOptions = j => ({
+      x:{range:j===2?[-m,m]:[-1.12,1.12], constrain:'domain', zeroline:false},
+      y:{range:j===2?[0,m]:[-1.12,1.12], constrain:'domain', zeroline:false}
+    });
+    let data;
+    if(mobile) {
+      if(i===3) {
+        data = spatial(path,p,q,max);
+        layout.scene = scene;
+      } else {
+        const {x,y} = axisOptions(i);
+        layout.xaxis = {...x,scaleanchor:'y'};
+        layout.yaxis = y;
+        data = planar(i,path,p,q);
+      }
+    } else {
+      data = [];
+      const domains = [[[0,.46],[.55,.98]],[[.55,1],[.55,.98]],[[0,.46],[0,.43]]];
+      for(let j=0;j<3;j++) {
+        const suffix = j?String(j+1):'', {x,y} = axisOptions(j);
+        layout['xaxis'+suffix] = {...x,domain:domains[j][0],anchor:'y'+suffix,scaleanchor:'y'+suffix};
+        layout['yaxis'+suffix] = {...y,domain:domains[j][1],anchor:'x'+suffix};
+        data.push(...planar(j,path,p,q).map(t=>({...t,xaxis:'x'+suffix,yaxis:'y'+suffix})));
+      }
+      data.push(...spatial(path,p,q,max));
+      layout.scene = {...scene,domain:{x:[.55,1],y:[0,.43]}};
+      layout.annotations = [[.23,1.07],[.78,1.07],[.23,.52],[.78,.52]].map(([x,y],j) => ({
+        xref:'paper',yref:'paper',xanchor:'center',x,y,text:names[j],showarrow:false
+      }));
+    }
+    Plotly.react(plot,data,layout,{responsive:true,displaylogo:false});
+  }
+  for(const slider of document.querySelectorAll('input')) slider.addEventListener('input',draw);
+  model.addEventListener('change',draw);
+  let pending;
+  window.addEventListener('resize',()=>{
+    cancelAnimationFrame(pending);
+    pending = requestAnimationFrame(draw);
+  });
+  draw();
+</script>
+</body>
+</html>

@@ -1,0 +1,3 @@
+# ANI4-56 — ponowny audyt dowodowy i językowy
+
+Blob 66e70b7f6c6337417ba9f55d09d1806a4f5887f1; 12 dowodów, 6 przykłady. Uzupełniono pełną klasyfikację punktów, obszarów wymiernych, porządku specjalizacji i kiełków całkowitych widma adycznego zupełnego ciała o współkońcowym parametrze, oraz dowód przedłużenia derywacji na uzupełnienie rangi dwa ciała Hardiego z dokładnym opisem ciała stałych. Zweryfikowano rozróżnienia dotyczące metryzowalności, f-adyczności, henselowskości, grup wyższej rangi i wartościowania trywialnego. 138822 kontroli dokładnych PASS; kanon i kopia identyczne; wszystkie 12 stron diagnostycznych sprawdzone wizualnie bez przepełnień i brakujących znaków.

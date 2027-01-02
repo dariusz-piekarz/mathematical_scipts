@@ -1,0 +1,3 @@
+# GMET25 — odbiór techniczny
+
+Dokładne źródło produkcyjne 4fdcfa50c4b6a38c5377650b6beae10157e7c0a8, blob 2f624456cecdfac3c95179cd416f121fb64b9b86. Metric geometry 52034510142, canonical 52034510355, notation 52034510053, router1/3 52034510538, full app 52034510242 SUCCESS. Artefakt GMET-PDF 17945796339, ZIP SHA256 34f9654a558142d5f2141de9ae73e5bb00e7e800f69552a91f815659a1de3133 zgodny z metadanymi. PDF SHA256 93f1c318b98ce65344e7bf7ca1ed49c81122c31cad22a940fa174a94c0c1d779, 150 stron, 475 linków wszystkie poprawne, 127 zakładek; strony fizyczne 145–150 wyrenderowane i obejrzane, log czysty. Bez częściowego PDF na polecenie użytkownika.

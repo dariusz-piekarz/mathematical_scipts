@@ -1,0 +1,7 @@
+# AMM-28 — korekta założenia o mierze odniesienia
+
+Baza `a907d53b5f93166d38509d3827c14253cb73a629`; blob `732580a1c8f71f9109704b12ebeb2c17eae82040` → `f73a148c1e4f4ad3a04df8c5282d0a722d4520a4`. Wąska korekta argumentu EVI: zachowanie miary odniesienia bez zakładania jej skończonego drugiego momentu. Ponowny odczyt fragmentu i zależności AMM-29; produkcja oczekuje.
+
+Nie należy pisać `P_t m` jako działania na P₂ bez założenia o drugim momencie m. Zachowanie miary odniesienia uzasadniono bez tego założenia: dla testów nieujemnych o zwartym nośniku stosujemy samosprzężoność jądra i monotoniczną aproksymację jedynki, a następnie regularność miary. Zakres poprzednich twierdzeń EVI i oszacowań ciepła pozostaje niezmienny. Ponownie odczytano zależne argumenty AMM-29 (tożsamość nachylenia informacji Fishera, odtwarzanie energii i Mosco); nie używają nieuprawnionego momentu miary odniesienia. Blob AMM-29 jest niezmieniony: `b2674bb389053e2eac7a00482f6130358f4651c2`.
+
+Przykład okręgu niezmieniony. 158/158 testów AMM, 32/32 Reader, terminologia i mapa 2/2 bez naruszeń; audyt notacji 0 błędów i 0 kandydatów w zmienionych AMM-28/30. Produkcja oczekuje. Kontekst lokalny 294 stron, 800 linków, 175 zakładek; SHA-256 b39d2bedef9780a862cfd48f397772afd84499eb1578cdf556aed08fe683915c. Strony fizyczne 146–167 i 186–281 obejrzane w arkuszach kontaktowych; log bez przepełnień i nierozwiązanych odsyłaczy. Produkcja oczekuje.

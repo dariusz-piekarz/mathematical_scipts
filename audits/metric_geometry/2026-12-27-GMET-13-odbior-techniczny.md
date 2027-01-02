@@ -1,0 +1,5 @@
+# GMET13 — odbiór techniczny
+
+Dokładne źródło produkcyjne 44fae67f2be816b038cc11f4bdf484345bdd3fcd, blob 5393699a8c701476ba5a51f1d718f9bce33a57ea. Metric geometry 52026470644, canonical 52026470738, notation 52026470654, router1/3 52026470850, full app 52026957736 SUCCESS. Pełny app na późniejszym dokładnym źródle d5b40733efaeaa6c3d479f73fd152c2459920dd0, blob rozdziału identyczny. Artefakt GMET-PDF 17942956353, ZIP SHA256 b4496f8187e0e67618723cd432018958808979b4e749ff930ed6e9b52cc1e852 zgodny z metadanymi. PDF SHA256 31b6359116024edc3d37124741370cd9ac32bcb71e11f84d30b1b7e5b717a0a9, 85 stron, 243 linków wszystkie poprawne, 67 zakładek; strony fizyczne 80–85 wyrenderowane i obejrzane, log czysty. Bez częściowego PDF na polecenie użytkownika.
+
+Własny pełny test aplikacji 52026470761 został anulowany w kolejce. Zamiast przedstawiać go jako sukces, użyto pełnego testu późniejszego źródła GMET-14 52026957736 (SUCCESS), które zawiera bajtowo identyczny rozdział GMET-13 oraz zachowany test Reader. Dedykowany skład, notation, canonical i router są z dokładnego pierwotnego źródła GMET-13.

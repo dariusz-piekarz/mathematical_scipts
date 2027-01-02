@@ -1,0 +1,7 @@
+# RC — pełny odbiór lokalny po drugim audycie
+
+32 rozdziały + wprowadzenie. 171 dowodów, 66 przykładów, 265 jednostek twierdzeń/definicji/przykładów/uwag, 349 odsyłaczy rozstrzygniętych do ich właścicieli, 859117 kontroli dokładnych w 32 regresjach PASS. Dwa odrębne przejścia matematyczne, drugi przegląd RC01—30 opisany w czterech raportach sceptycznych; RC31–32 zawierają oba przejścia w raportach rozdziałowych. Zmienione źródła i zależności przypięte do rzeczywistych blobów po rebase na 88aa2320, z zachowaniem równoległych ilustracji TCN.
+
+Pięć ilustracji matematycznych: typ Fredholma/Volterry, filtry regularyzacji i mnożniki odzyskania, potencjały warstwowe na sferze, profile ciepła w półprzestrzeni, potencjały bez odbicia o różnych stałych normalizacyjnych. Wszystkie przejrzane wizualnie, poprawiono położenie rysunków RC25 i RC27. Poprawiono także dwa niepoprzedzone ukośnikiem polecenia qquad (RC17, RC26); test regresyjny wykrył oba i ponowiono skany. Pełny lokalny skład Tectonic z fontspec 139 stron, 33 wpisy rozdziałów w spisie, log bez overfull, nierozwiązanych odsyłaczy, brakujących znaków; to skład diagnostyczny, nie artefakt produkcyjny. Konwencje źródłowe DG-01/S3/R3/E3 PASS przez drugi przegląd.
+
+Struktura i integracja 6/6 PASS, routing 23/23, manifest RC zgodny, check synchronizacji listingów 150/150. Publikacja produkcyjna i archiwizacja PDF dopiero po osobnej walidacji CI.

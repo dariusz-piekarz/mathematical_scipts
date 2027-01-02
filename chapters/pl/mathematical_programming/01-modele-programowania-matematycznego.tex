@@ -1,0 +1,913 @@
+% PRMO-01
+\chapter{Modele programowania matematycznego}
+\label{prmo:ch:mathematical-programming-models}
+\providecommand{\atlasref}[2]{#2}
+
+Programowanie matematyczne
+jest teorią formułowania
+i rozwiązywania problemów
+optymalizacji.
+Dążymy do wyboru
+dopuszczalnej decyzji
+o najlepszej wartości
+funkcji celu.
+W tym skrypcie będziemy
+równolegle badać
+matematyczne własności
+problemu, certyfikaty jego
+rozwiązania oraz konstrukcję
+i zbieżność algorytmów.
+Teoria funkcji wypukłych
+została rozwinięta w AWY,
+a teoria zbiorów wypukłych
+w GWY. Korzystamy z tych
+wyników, z analizy funkcjonalnej,
+algebry liniowej i teorii sterowania,
+bez powtarzania pełnych dowodów.
+Na przykład metody rzutowe
+będą wykorzystywały
+\atlasref{FA-13::thm:projection-convex13}{FA-13: twierdzenie o rzucie metrycznym}.
+
+\section{Postać ogólna zagadnienia}
+
+\begin{definicja}[Zagadnienie programowania matematycznego]
+\label{prmo:def:mathematical-program}
+Niech \(n\geq1\) oraz
+\(m,k\geq0\) będą całkowite.
+Niech \(D\subseteq\mathbb R^n\)
+i niech
+\(f_0,f_1,\ldots,f_m:D\to\mathbb R\)
+oraz
+\(h_1,\ldots,h_k:D\to\mathbb R\)
+będą funkcjami.
+Zagadnienie minimalizacji
+ma postać
+\begin{equation}
+\label{prmo:eq:generic-program}
+ \begin{aligned}
+ &\min_{x\in D}\quad f_0(x),\\
+ &f_i(x)\leq0 &&(i=1,\ldots,m),\\
+ &h_j(x)=0 &&(j=1,\ldots,k).
+ \end{aligned}
+\end{equation}
+Wektor \(x\) nazywamy
+wektorem zmiennych
+decyzyjnych,
+a \(f_0\) funkcją celu.
+Zbiór punktów dopuszczalnych
+to
+\[
+ C=\{x\in D:f_i(x)\leq0\ (1\leq i\leq m),
+                  \,h_j(x)=0\ (1\leq j\leq k)\}.
+\]
+\end{definicja}
+
+Dziedzina \(D\)
+może obejmować
+ograniczenia znaków,
+przedziały lub wymagania
+całkowitoliczbowe.
+Gdy \(m=0\) lub \(k=0\),
+odpowiednie warunki
+pomijamy.
+Zapis \(f_i\leq0\)
+jest umową: warunek
+\(g_i(x)\geq b_i\)
+można równoważnie
+zapisać jako
+\(b_i-g_i(x)\leq0\).
+Stałe współczynniki
+i prawe strony
+są danymi problemu,
+nie zmiennymi decyzyjnymi,
+chyba że model stanowi
+inaczej.
+Dla wielu indeksów
+funkcję celu oraz warunki
+można rozdzielić na
+bloki odpowiadające
+różnym typom decyzji.
+
+W AWY naturalna była
+reprezentacja problemu
+za pomocą rozszerzonej
+funkcji
+\[
+ F(x)=\begin{cases}
+ f_0(x),&x\in C,\\
+ +\infty,&x\notin C.
+ \end{cases}
+\]
+Jest ona dokładnie
+przedłużeniem funkcji przez
+wartość nieskończoną
+jak w
+\atlasref{AWY-01::awy:cor:convex-extension-constraint}{AWY-01: wniosku o ograniczeniu przez przedłużenie}.
+W PRMO będziemy zwykle
+zachowywać ograniczenia
+jawnie, ponieważ
+postać ograniczeń
+decyduje o doborze
+algorytmu i certyfikatu.
+
+\begin{definicja}[Wartość optymalna i stany problemu]
+\label{prmo:def:optimal-value-status}
+Dla zagadnienia
+\eqref{prmo:eq:generic-program}
+definiujemy
+\[
+ v=\inf_{x\in C} f_0(x)
+                     \in[-\infty,+\infty].
+\]
+Jeżeli \(C=\varnothing\),
+problem nazywamy
+niedopuszczalnym
+i przyjmujemy \(v=+\infty\).
+Jeżeli \(C\ne\varnothing\)
+oraz \(v=-\infty\),
+problem jest
+nieograniczony od dołu.
+Jeżeli \(v\in\mathbb R\),
+mówimy o skończonej
+wartości optymalnej.
+Punkt \(x_*\in C\)
+jest rozwiązaniem optymalnym,
+jeżeli \(f_0(x_*)=v\).
+\end{definicja}
+
+Ponieważ \(f_0\) jest
+skończona na \(D\),
+przy \(C\ne\varnothing\)
+wartość \(v\) nie może
+wynosić \(+\infty\).
+Należy rozróżniać
+ograniczoność zbioru
+dopuszczalnego
+od ograniczoności wartości
+funkcji celu.
+Nieograniczony zbiór
+może mieć skończone
+optymalne rozwiązanie.
+Także skończoność
+infimum nie zapewnia
+jego osiągania.
+
+\begin{przyklad}[Trzy stany i problem nieosiągania]
+\label{prmo:ex:model-statuses}
+Na prostej rozważmy
+cztery problemy.
+\begin{enumerate}
+\item \(\min x\) przy
+      \(x\geq1\) oraz \(x\leq0\).
+      Zbiór dopuszczalny
+      jest pusty, a
+      wartość \(+\infty\).
+\item \(\min -x\) przy
+      \(x\geq0\).
+      Problem jest
+      nieograniczony od dołu,
+      ponieważ \(-x\to-\infty\)
+      dla \(x\to+\infty\).
+\item \(\min x^2\) przy \(x\geq1\).
+      Zbiór dopuszczalny
+      jest nieograniczony,
+      lecz istnieje jedyne
+      rozwiązanie \(x_*=1\)
+      o wartości jeden.
+\item \(\min x\) przy \(x>0\).
+      Zbiór dopuszczalny
+      nie jest domknięty;
+      infimum wynosi zero,
+      ale nie jest osiągane.
+      Również przy domkniętym
+      zbiorze \(C=\mathbb R\)
+      funkcja celu \(e^x\)
+      ma infimum zero
+      bez minimizatora.
+\end{enumerate}
+\end{przyklad}
+
+Skończoność wartości
+i osiąganie minimum
+będą rozpatrywane osobno.
+Ogólne wyniki o koercywności,
+domkniętych podpoziomach
+i istnieniu minimów
+zawiera
+\atlasref{AWY-15::awy:thm:coercive-minimum}{AWY-15: twierdzenie o minimum przy ograniczonym podpoziomie}
+oraz AWY-16.
+Dla programowania liniowego
+uzyskamy następnie
+precyzyjniejsze wyniki
+wynikające ze struktury
+wielościennej.
+
+\begin{definicja}[Minimum lokalne i globalne]
+\label{prmo:def:local-global-optimum}
+Punkt \(x_*\in C\)
+jest minimizatorem lokalnym
+względem \(C\), jeżeli
+istnieje \(r>0\) takie, że
+\[
+ f_0(x_*)\leq f_0(x)
+                   \qquad(x\in C\cap B(x_*,r)).
+\]
+Jeżeli nierówność
+jest ostra dla
+\(x\ne x_*\)
+w tym zbiorze,
+minimum lokalne
+jest ścisłe.
+Jeżeli nierówność
+zachodzi dla każdego
+\(x\in C\),
+punkt jest minimizatorem
+globalnym; jest on
+ścisły globalnie, jeśli
+nierówność jest ostra
+dla każdego \(x\in C\setminus\{x_*\}\).
+\end{definicja}
+
+\begin{stwierdzenie}[Globalność minimum problemu wypukłego]
+\label{prmo:prop:convex-local-global}
+Niech \(C\) będzie
+wypukłym zbiorem
+dopuszczalnym,
+a \(f_0:C\to\mathbb R\)
+funkcją wypukłą.
+Każdy minimizator lokalny
+jest minimizatorem globalnym.
+Zbiór minimizatorów
+globalnych jest wypukły.
+Jeżeli \(f_0\) jest
+ściśle wypukła,
+minimizator globalny,
+o ile istnieje, jest
+jedyny.
+\end{stwierdzenie}
+\begin{proof}
+Załóżmy, że \(x_*\) jest
+minimizatorem lokalnym,
+a istnieje \(y\in C\)
+takie, że \(f_0(y)<f_0(x_*)\).
+Dla dostatecznie małego
+\(t>0\) punkt
+\(x_t=(1-t)x_*+ty\)
+leży w otoczeniu,
+na którym zachodzi
+minimalność lokalna.
+Jednak \(x_t\in C\)
+z wypukłości zbioru,
+a z wypukłości celu
+\[
+ f_0(x_t)\leq(1-t)f_0(x_*)+tf_0(y)<f_0(x_*),
+\]
+sprzeczność.
+Jeżeli \(x,y\)
+minimalizują \(f_0\),
+to na odcinku \([x,y]\)
+wypukłość daje wartości
+nie większe niż minimum,
+więc są mu równe.
+Przy ścisłej wypukłości
+dwa różne minimizatory
+dawałyby w punkcie
+środkowym wartość mniejszą
+od minimum, co jest
+niemożliwe.
+\end{proof}
+
+\section{Klasy programów matematycznych}
+
+Poniższa klasyfikacja
+jest związana z postacią
+funkcji celu, ograniczeń
+oraz rodzajem zmiennych.
+Podana klasa opisuje
+dany model, nie zawsze
+sam problem:
+równoważne sformułowanie
+może należeć
+do innej klasy.
+
+\begin{definicja}[Programowanie liniowe i kwadratowe]
+\label{prmo:def:lp-qp-qcqp}
+Program liniowy (LP)
+ma afiniczną funkcję celu
+i afiniczne ograniczenia.
+Typową jego postacią
+jest
+\[
+ \min\{c^{\mathsf T}x:Ax\leq b,\ Ex=d,\ x\geq0\},
+\]
+gdzie
+\(c\in\mathbb R^n\),
+\(A\in\mathbb R^{m\times n}\),
+\(E\in\mathbb R^{k\times n}\),
+\(b\in\mathbb R^m\),
+\(d\in\mathbb R^k\).
+Nierówności wektorowe
+rozumiemy współrzędnie.
+
+Program kwadratowy (QP)
+ma funkcję celu
+\[
+ f_0(x)=\tfrac12x^{\mathsf T}Qx+c^{\mathsf T}x+\gamma,
+\]
+gdzie \(Q\in\mathbb R^{n\times n}\)
+jest symetryczna,
+\(c\in\mathbb R^n\)
+i \(\gamma\in\mathbb R\),
+oraz afiniczne ograniczenia.
+W programie kwadratowym
+z ograniczeniami kwadratowymi
+(QCQP) dopuszczamy również
+kwadratowe funkcje
+ograniczeń.
+\end{definicja}
+
+W programie LP
+zbiór dopuszczalny
+jest wielościanem
+(por.
+\atlasref{GWY-10::gwy:def:polyhedron-polytope}{GWY-10: definicję wielościanu i politopu}).
+Gdy \(Q\succeq0\),
+cel QP jest wypukły,
+a gdy \(Q\succ0\),
+jest silnie wypukły.
+W QCQP wystarczy,
+aby wszystkie funkcje
+nierównościowe były wypukłe
+oraz ograniczenia równościowe
+afiniczne, by uzyskać
+program wypukły.
+Równość kwadratowej
+funkcji wypukłej z zerem
+nie daje w ogólności
+wypukłego zbioru dopuszczalnego.
+Przykładem jest
+\(x^2-1=0\) na prostej.
+Nie każdy QP i nie każdy
+QCQP jest więc wypukły.
+Szczegółową analizę
+tych klas rozpoczniemy
+w PRMO-12 i PRMO-13.
+
+\begin{definicja}[Programowanie stożkowe]
+\label{prmo:def:socp-sdp}
+Program stożkowy
+z liniowym celem i warunkami
+afinicznymi ma
+dodatkowo ograniczenia
+przynależności
+afinicznych wyrażeń
+do domkniętych
+stożków wypukłych.
+
+W programowaniu
+stożkowym drugiego rzędu
+(SOCP) podstawowy
+stożek ma postać
+\[
+ \mathcal Q_{r+1}=
+ \{(s,z)\in\mathbb R\times\mathbb R^r:\|z\|_2\leq s\}.
+\]
+Ograniczenia tego typu
+możemy zapisać jako
+\[
+ \|A_i x+b_i\|_2\leq c_i^{\mathsf T}x+d_i,
+\]
+gdzie
+\(A_i\in\mathbb R^{r_i\times n}\),
+\(b_i\in\mathbb R^{r_i}\),
+\(c_i\in\mathbb R^n\)
+i \(d_i\in\mathbb R\).
+
+W programowaniu
+półokreślonym (SDP)
+stosujemy stożek
+macierzy symetrycznych
+dodatnio półokreślonych.
+Ograniczenie macierzowe
+ma na przykład postać
+\[
+ F_0+\sum_{i=1}^n x_iF_i\succeq0,
+\]
+gdzie
+\(F_0,\ldots,F_n\in\mathbb R^{r\times r}\)
+są symetryczne.
+\end{definicja}
+
+Porządek Löwnera i
+dopełnienie Schura
+opisano w
+\atlasref{LA-16::def:lin-positive-block-order}{LA-16: definicji porządku macierzy}
+oraz
+\atlasref{LA-16::thm:lin-positive-block-definite}{LA-16: kryterium dodatniej określoności}.
+Wypukłość operatorową i śladu
+rozwija
+\atlasref{AWY-27::awy:thm:trace-functional-convex}{AWY-27: twierdzenie o wypukłości śladu}.
+Przykłady nierówności
+macierzowych ze sterowania
+znajdują się w
+\atlasref{TS-25::def:ts25-lmi}{TS-25: definicji liniowej nierówności macierzowej}.
+W PRMO-11--16
+skupimy się na modelach
+stożkowych, ich dualności,
+certyfikatach i metodach
+obliczeniowych.
+Nie będziemy tu
+ponownie rozwijać
+teorii sterowania.
+
+\begin{definicja}[Programowanie nieliniowe i całkowitoliczbowe]
+\label{prmo:def:nlp-milp}
+Program nieliniowy (NLP)
+dopuszcza nieliniowe
+funkcje celu lub ograniczeń.
+Program całkowitoliczbowy
+(IP) wymaga
+\(x\in\mathbb Z^n\).
+Gdy całkowitoliczbowości
+wymagamy wyłącznie
+dla współrzędnych
+z ustalonego zbioru indeksów
+\(J\subseteq\{1,\ldots,n\}\),
+czyli
+\[
+ x_j\in\mathbb Z
+                          \qquad(j\in J),
+\]
+otrzymujemy program
+mieszany całkowitoliczbowy.
+\end{definicja}
+
+Zależnie od funkcji
+celu i ograniczeń
+wyróżniamy między innymi:
+\begin{itemize}
+\item MILP (program liniowy
+      mieszany całkowitoliczbowy):
+      wszystkie funkcje
+      są afiniczne;
+\item MIQP (program kwadratowy
+      mieszany całkowitoliczbowy):
+      cel jest kwadratowy,
+      ograniczenia afiniczne;
+\item MINLP (program nieliniowy
+      mieszany całkowitoliczbowy):
+      co najmniej jedna
+      funkcja jest nieliniowa.
+\end{itemize}
+
+Zmienne binarne
+\(x_i\in\{0,1\}\)
+są przypadkiem zmiennych
+całkowitoliczbowych
+z ograniczeniem \(0\leq x_i\leq1\).
+Umożliwiają opis wyboru
+lub alternatywy w modelu.
+W przeciwieństwie
+do zagadnienia
+ciągłego wypukłego
+zbiór punktów
+całkowitoliczbowych
+nie jest na ogół wypukły.
+Metody jego rozwiązywania
+będą badane w PRMO-35--40.
+
+\section{Równoważne sformułowania}
+
+\begin{definicja}[Zgodność modelu rozszerzonego]
+\label{prmo:def:exact-reformulation}
+Niech \(C\subseteq\mathbb R^n\)
+będzie zbiorem
+dopuszczalnym i
+\(f:C\to\mathbb R\)
+funkcją celu.
+Rozszerzony model
+ma postać
+\[
+ \min_{(x,z)\in\widetilde C}G(x,z),
+ \qquad
+ \widetilde C\subseteq\mathbb R^n\times\mathbb R^r,
+\]
+gdzie \(G:\widetilde C\to\mathbb R\).
+Nazywamy go dokładnym
+względem pierwotnego
+modelu, jeżeli
+\[
+ C=\{x:\exists z\ (x,z)\in\widetilde C\}
+\]
+oraz dla każdego \(x\in C\)
+zachodzi
+\[
+ f(x)=\min_{z:(x,z)\in\widetilde C}G(x,z).
+\]
+W szczególności wymagamy
+osiągania minimum
+w zmiennej pomocniczej.
+\end{definicja}
+
+\begin{twierdzenie}[Wartości i rozwiązania modelu dokładnego]
+\label{prmo:thm:reformulation-preserves}
+Dokładny model rozszerzony
+ma tę samą wartość
+optymalną co model
+pierwotny.
+Jeżeli istnieje
+minimizator rozszerzonego
+modelu, jego pierwsza
+współrzędna jest
+minimizatorem modelu
+pierwotnego.
+Każdy minimizator
+modelu pierwotnego
+można uzupełnić
+do minimizatora
+rozszerzonego modelu.
+\end{twierdzenie}
+\begin{proof}
+Dla każdego
+\((x,z)\in\widetilde C\)
+mamy \(x\in C\)
+i \(G(x,z)\geq f(x)\),
+a więc
+\[
+ \inf_{(x,z)\in\widetilde C}G(x,z)
+                      \geq\inf_{x\in C}f(x).
+\]
+Dla każdego \(x\in C\)
+istnieje \(z_x\)
+z \(G(x,z_x)=f(x)\),
+więc nierówność odwrotna
+także zachodzi.
+W przypadku pustego \(C\)
+oba zbiory dopuszczalne
+są puste i obie wartości
+wynoszą \(+\infty\).
+
+Jeżeli para \((x_*,z_*)\)
+minimalizuje \(G\)
+i wartość minimum
+wynosi \(v\),
+to
+\(v\leq f(x_*)\leq G(x_*,z_*)=v\).
+Zatem \(x_*\)
+minimalizuje \(f\).
+Jeżeli natomiast \(x_*\)
+minimalizuje \(f\),
+wybieramy \(z_*\) osiągający
+minimum we włóknie.
+Wtedy \(G(x_*,z_*)=f(x_*)=v\),
+więc para jest optymalna
+dla modelu rozszerzonego.
+\end{proof}
+
+Jeżeli zamiast minimum
+we włóknie zakładamy
+tylko równość infimum,
+to nadal prawdziwa
+jest równość wartości
+optymalnych.
+Nie musi jednak
+istnieć para optymalna
+odpowiadająca minimizatorowi
+pierwotnego problemu.
+Dla \(C=\{0\}\),
+\(f(0)=0\),
+\(\widetilde C=\{(0,z):z>0\}\)
+i \(G(0,z)=z\)
+obie wartości wynoszą
+zero, lecz model
+rozszerzony nie ma
+minimizatora.
+Jest to powód,
+dla którego wartość
+i osiąganie traktujemy
+oddzielnie.
+
+\begin{wniosek}[Sformułowanie epigrafowe]
+\label{prmo:cor:epigraph-reformulation}
+Dla dowolnej
+skończonej funkcji \(f:C\to\mathbb R\)
+problemy
+\[
+ \min_{x\in C}f(x)
+ \qquad\text{oraz}\qquad
+ \min_{x\in C,\ s\in\mathbb R}\{s:f(x)\leq s\}
+\]
+są dokładnie równoważne
+w sensie
+Definicji~\ref{prmo:def:exact-reformulation}.
+Jeżeli \(C\) i \(f\)
+są wypukłe, zbiór
+dopuszczalny modelu
+epigrafowego jest wypukły.
+\end{wniosek}
+\begin{proof}
+Dla ustalonego \(x\in C\)
+minimum względem \(s\geq f(x)\)
+wynosi \(f(x)\) i jest
+osiągane w \(s=f(x)\).
+Twierdzenie~\ref{prmo:thm:reformulation-preserves}
+zapewnia równoważność.
+Wypukłość wynika
+z charakteryzacji
+epigrafów
+(\atlasref{AWY-02::awy:thm:epigraph-convex}{AWY-02: twierdzenie o wypukłości epigrafu}).
+\end{proof}
+
+Sformułowanie epigrafowe
+jest przydatne, kiedy
+algorytm przyjmuje
+liniowy cel
+i pewną klasę
+ograniczeń.
+Cel staje się liniowy
+w dodatkowej zmiennej,
+a całą strukturę
+nieliniowości przenosimy
+do nierówności.
+Nie oznacza to,
+że model zostaje liniowy:
+nierówność \(f(x)\leq s\)
+może być nieliniowa.
+
+\begin{przyklad}[Maksimum, wartości bezwzględne i zmienne luzu]
+\label{prmo:ex:epigraph-models}
+Jeżeli \(g_i:C\to\mathbb R\)
+dla \(1\leq i\leq m\),
+\(m\geq1\), to
+\[
+ \min_{x\in C}\max_i g_i(x)
+ \quad\Longleftrightarrow\quad
+ \min\{s:x\in C,\ g_i(x)\leq s\ (1\leq i\leq m)\}.
+\]
+Dla ustalonego \(x\)
+minimum \(s\) wynosi
+\(\max_i g_i(x)\),
+więc jest to dokładny
+model rozszerzony.
+Podobnie dla
+\(a_i\in\mathbb R^n\), \(b_i\in\mathbb R\):
+\[
+ \min_{x\in C}\sum_{i=1}^m|a_i^{\mathsf T}x-b_i|
+\]
+możemy zastąpić problemem
+\[
+ \min\left\{\sum_{i=1}^m s_i:
+ x\in C,\ -s_i\leq a_i^{\mathsf T}x-b_i\leq s_i
+                         \ (1\leq i\leq m)\right\}.
+\]
+Każde \(s_i\)
+jest nie mniejsze niż
+odpowiednia wartość
+bezwzględna,
+a wybór równości wszystkich
+zmiennych pomocniczych daje
+minimum we włóknie.
+Jeżeli \(C\) jest
+wielościanem,
+otrzymujemy LP.
+Nierówność afiniczną
+\(a^{\mathsf T}x\leq b\)
+można także zastąpić
+równością ze zmienną luzu
+\(a^{\mathsf T}x+s=b\),
+\(s\geq0\).
+Dla ustalonego dopuszczalnego
+\(x\) taka zmienna
+jest jednoznaczna:
+\(s=b-a^{\mathsf T}x\).
+\end{przyklad}
+
+Zmienną rzeczywistą
+bez ograniczenia znaku
+można zapisać jako
+\(x_i=x_i^+-x_i^-\),
+gdzie
+\(x_i^+,x_i^-\geq0\).
+Taka reprezentacja
+nie jest jednoznaczna
+(możemy dodawać
+tę samą nieujemną liczbę
+do obu składników),
+lecz zachowuje wartość
+funkcji celu i warunki
+przy podstawieniu
+we wszystkich wyrażeniach.
+Będzie ona użyteczna
+przy sprowadzaniu LP
+do postaci standardowej.
+
+\section{Relaksacje i certyfikowanie wartości}
+
+\begin{definicja}[Relaksacja dolna]
+\label{prmo:def:relaxation}
+Niech \(f:C\to\mathbb R\)
+będzie funkcją celu
+problemu minimalizacji.
+Relaksacją dolną
+jest problem
+\(\min_{x\in C_R} f_R(x)\),
+gdzie \(C\subseteq C_R\)
+i \(f_R:C_R\to\mathbb R\)
+spełnia
+\[
+ f_R(x)\leq f(x)
+                         \qquad(x\in C).
+\]
+\end{definicja}
+
+\begin{stwierdzenie}[Ograniczenia i certyfikat dokładności relaksacji]
+\label{prmo:prop:relaxation-bound}
+Dla relaksacji dolnej
+mamy
+\[
+ v_R=\inf_{x\in C_R}f_R(x)
+                  \leq v=\inf_{x\in C}f(x).
+\]
+Jeżeli znamy punkt
+dopuszczalny \(\widehat x\in C\),
+to \(v\leq f(\widehat x)\),
+a przy skończonych
+\(v_R\) i \(f(\widehat x)\)
+\[
+ 0\leq f(\widehat x)-v
+       \leq f(\widehat x)-v_R.
+\]
+W szczególności jeżeli
+minimizator \(x_R\)
+relaksacji należy do \(C\)
+i \(f_R(x_R)=f(x_R)\),
+to \(x_R\) jest optymalny
+dla pierwotnego problemu.
+\end{stwierdzenie}
+\begin{proof}
+Dla każdego \(x\in C\)
+mamy
+\(v_R\leq f_R(x)\leq f(x)\),
+więc \(v_R\leq v\)
+przez definicję infimum.
+Jeżeli \(C=\varnothing\),
+nierówność jest automatyczna.
+Dla dopuszczalnego
+\(\widehat x\)
+warunek \(v\leq f(\widehat x)\)
+wynika z definicji
+infimum. Po odjęciu
+skończonych wartości
+uzyskujemy oszacowanie.
+W szczególnym przypadku
+\[
+ v_R\leq v\leq f(x_R)=f_R(x_R)=v_R.
+\]
+Zatem wszystkie wartości
+są równe, a \(x_R\)
+jest minimizatorem \(f\).
+\end{proof}
+
+Relaksację stosujemy
+w szczególności, aby
+uzyskać dolne oszacowanie
+wartości trudniejszego
+problemu.
+Rozwiązanie relaksacji
+nie jest jednak
+automatycznie
+rozwiązaniem pierwotnym.
+Jeżeli dolne oszacowanie
+i wartość
+punktu dopuszczalnego
+różnią się co najwyżej
+o \(\varepsilon>0\),
+otrzymujemy certyfikat
+\(\varepsilon\)-optymalności,
+bez konieczności znania
+dokładnej wartości \(v\).
+
+\begin{przyklad}[Luka całkowitoliczbowa]
+\label{prmo:ex:integrality-gap-basic}
+Rozważmy problem binarny
+\[
+ \min\{x:2x\geq1,\ x\in\{0,1\}\}.
+\]
+Jedynym punktem
+dopuszczalnym jest
+\(x=1\), a wartość
+wynosi jeden.
+Relaksacja liniowa
+\[
+ \min\{x:2x\geq1,\ 0\leq x\leq1\}
+\]
+ma rozwiązanie
+\(x_R=1/2\) o wartości
+\(1/2\).
+Otrzymujemy dolną
+granicę, lecz
+punkt nie jest
+dopuszczalny dla problemu
+binarnego.
+Różnica wartości
+obu problemów wynosi
+\(1/2\).
+Takie luki będą
+szczególnie istotne
+w algorytmach całkowitoliczbowych
+w PRMO-35--38.
+\end{przyklad}
+
+\section{Przykład modelowania: alokacja zasobów}
+
+\begin{przyklad}[Najmniejszy koszt spełniający dwa wymagania]
+\label{prmo:ex:resource-allocation}
+Niech \(x,y\) oznaczają
+nieujemne ilości dwóch
+zasobów o koszcie
+jednostkowym równym
+jeden.
+Wymagania dwóch odbiorców
+prowadzą do modelu
+\[
+ \begin{aligned}
+ &\min && x+y,\\
+ &\text{przy}&& x+2y\geq4,\\
+ &&&2x+y\geq4,\\
+ &&&x\geq0,\quad y\geq0.
+ \end{aligned}
+\]
+Jest to LP.
+Dodając dwie pierwsze
+nierówności, otrzymujemy
+\[
+ 3(x+y)\geq8,
+ \qquad x+y\geq8/3.
+\]
+Punkt \((4/3,4/3)\)
+spełnia wszystkie
+warunki i ma wartość
+\(8/3\), więc dolna
+granica jest osiągnięta
+i punkt jest optymalny.
+Oprócz rozwiązania
+otrzymaliśmy prosty
+certyfikat optymalności:
+nieujemna kombinacja
+ograniczeń dowodzi
+dolnej granicy funkcji celu.
+Jeśli punkt dopuszczalny
+ma wartość \(8/3\),
+to obie pierwsze
+nierówności muszą być
+równościami (ich nieujemne
+nadmiary mają sumę zero).
+Układ
+\(x+2y=4\), \(2x+y=4\)
+ma jedyne rozwiązanie
+\((x,y)=(4/3,4/3)\).
+Optimum jest więc
+jednoznaczne, choć
+zbiór dopuszczalny
+jest nieograniczony.
+\end{przyklad}
+
+\begin{center}
+\begin{minipage}{0.94\linewidth}
+\centering
+\begin{tikzpicture}[x=1cm,y=1cm,>=stealth]
+\fill[blue!13] (0,4)--(0,4.7)--(4.7,4.7)--(4.7,0)--(4,0)--(1.33333,1.33333)--cycle;
+\draw[gray!85!black,->] (-.15,0)--(5,0) node[right] {\(x\)};
+\draw[gray!85!black,->] (0,-.15)--(0,5) node[above] {\(y\)};
+\draw[blue!75!black,thick] (0,2)--(4,0);
+\draw[teal!70!black,thick] (0,4)--(2,0);
+\draw[orange!80!black,dashed,very thick] (0,2.66667)--(2.66667,0);
+\draw[blue!40!black,thick,->] (3.3,3.8)--(4.4,4.4);
+\node[blue!50!black] at (3.0,3.2) {\(C\)};
+\node[blue!75!black] at (3.45,1.22) {\(x+2y=4\)};
+\node[teal!70!black] at (1.45,3.55) {\(2x+y=4\)};
+\fill[orange!80!black] (1.33333,1.33333) circle (1.8pt)
+           node[above right] {\(x_*=(4/3,4/3)\)};
+\node[orange!80!black] at (2.55,-.37) {\(x+y=8/3\)};
+\end{tikzpicture}
+
+\small Niebieski obszar
+pokazuje fragment nieograniczonego
+zbioru dopuszczalnego.
+Przerywana prosta jest
+poziomicą funkcji celu
+o wartości optymalnej.
+\end{minipage}
+\end{center}
+
+W analizie problemu
+rozróżniliśmy kolejno:
+zmienne i zbiór dopuszczalny,
+dolne oszacowanie celu,
+punkt osiągający tę granicę
+oraz jednoznaczność.
+W następnym rozdziale
+uogólnimy ten sposób
+postępowania przez
+warunki optymalności
+i certyfikaty dualne.

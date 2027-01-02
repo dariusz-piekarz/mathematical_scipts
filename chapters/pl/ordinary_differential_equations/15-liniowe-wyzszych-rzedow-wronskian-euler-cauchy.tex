@@ -1,0 +1,798 @@
+\chapter{Liniowe równania wyższych rzędów}
+\label{rrz:ch:higher-linear}
+
+Równanie liniowe rzędu $n$ można traktować jako
+układ liniowy pierwszego rzędu, lecz jego skalarna
+postać pozwala stosować dodatkowe narzędzia:
+wrońskian, redukcję rzędu, wielomian charakterystyczny
+i metodę współczynników nieoznaczonych.
+Szczególnym przykładem równań o zmiennych współczynnikach
+będą równania Eulera--Cauchy'ego; po odpowiedniej
+zmianie zmiennej sprowadzają się do równań
+o stałych współczynnikach.
+
+\section{Postać normalna i układ towarzyszący}
+
+Niech $n\in\N$, $n\ge1$, $\mathbb K\in\{\R,\C\}$,
+$I\subset\R$ będzie niepustym otwartym przedziałem.
+Niech $a_0,\ldots,a_{n-1},f:I\to\mathbb K$
+będą funkcjami ciągłymi. Rozważamy równanie
+\begin{equation}
+ y^{(n)}(t)+\sum_{j=0}^{n-1}a_j(t)y^{(j)}(t)=f(t),
+ \qquad t\in I,
+ \label{rrz:eq:higher-normal}
+\end{equation}
+gdzie $y^{(0)}=y$. Rozwiązanie klasyczne
+to funkcja $y:I\to\mathbb K$ klasy $C^n$,
+dla której podana równość zachodzi w każdym punkcie.
+Jeżeli współczynnik przy najwyższej pochodnej
+nie jest równy $1$, ale jest ciągły i nigdzie
+nie znika na $I$, po podzieleniu równania przez
+ten współczynnik otrzymujemy postać
+\eqref{rrz:eq:higher-normal}. Gdy współczynnik
+zeruje się w pewnym punkcie, tego przekształcenia
+nie wolno wykonywać w tym punkcie.
+
+\begin{twierdzenie}[Zagadnienie początkowe wyższego rzędu]
+\label{rrz:thm:higher-existence}
+Dla dowolnej chwili $s\in I$ i liczb
+$v_0,\ldots,v_{n-1}\in\mathbb K$
+istnieje jedyne rozwiązanie równania
+\eqref{rrz:eq:higher-normal} na $I$
+z warunkami $y^{(j)}(s)=v_j$, $0\le j\le n-1$.
+\end{twierdzenie}
+\begin{proof}
+Dla $n=1$ jest to twierdzenie
+\ref{rrz:thm:inhomogeneous-variation} w przypadku
+jednowymiarowym. Załóżmy $n\ge2$.
+Zgodnie z redukcją rzędu z rozdziału
+\ref{rrz:ch:foundations} wprowadzamy
+$x(t)=(y(t),y'(t),\ldots,y^{(n-1)}(t))^T$.
+Wtedy
+\[
+ x'=A(t)x+b(t),\qquad
+ A(t)=\begin{pmatrix}
+ 0&1&0&\cdots&0\\
+ 0&0&1&\cdots&0\\
+ \vdots&\vdots&\vdots&\ddots&\vdots\\
+ 0&0&0&\cdots&1\\
+ -a_0(t)&-a_1(t)&-a_2(t)&\cdots&-a_{n-1}(t)
+ \end{pmatrix},
+ \quad b(t)=\begin{pmatrix}0\\\vdots\\0\\f(t)\end{pmatrix}.
+\]
+Dla $n=2$ macierz $A$ ma postać
+$\begin{pmatrix}0&1\\-a_0(t)&-a_1(t)\end{pmatrix}$.
+Ogólnie jej wyrazy w wierszach $i<n$ wynoszą $1$
+w kolumnie $i+1$ i $0$ w pozostałych kolumnach.
+Macierz i wymuszenie są ciągłe na $I$, ponieważ
+ich wyrazy są współczynnikami równania
+lub stałymi.
+Z twierdzenia \ref{rrz:thm:inhomogeneous-variation}
+istnieje jedyne $x:I\to\mathbb K^n$ klasy $C^1$
+przez daną $x(s)=(v_0,\ldots,v_{n-1})^T$.
+Dla $j=1,\ldots,n-1$ z równania
+$x_j'=x_{j+1}$ indukcyjnie wynika, że
+$x_j=x_1^{(j-1)}$. Ponieważ $x_n$ jest klasy $C^1$,
+funkcja $y=x_1$ jest klasy $C^n$.
+Ostatnia współrzędna układu daje dokładnie
+\eqref{rrz:eq:higher-normal}. Dane początkowe
+wynikają z identyczności współrzędnych.
+Odwrotnie każde rozwiązanie skalarne daje
+rozwiązanie układu przez tę samą daną, więc
+jednoznaczność układu zapewnia jednoznaczność
+rozwiązania skalarnego.
+\end{proof}
+
+Dla równania jednorodnego ($f=0$) oznaczmy
+przez $\mathcal S$ przestrzeń wektorową rozwiązań
+na $I$ nad $\mathbb K$. Odwzorowanie
+\[
+ E_s:\mathcal S\to\mathbb K^n,qquad
+ E_s(y)=(y(s),y'(s),\ldots,y^{(n-1)}(s))^T
+\]
+jest liniowe i, na mocy twierdzenia, bijektywne.
+Zatem $\dim_{\mathbb K}\mathcal S=n$.
+Dla równania niejednorodnego odejmowanie
+dwóch rozwiązań daje równanie jednorodne,
+a dodanie rozwiązania jednorodnego do
+szczególnego daje znowu rozwiązanie niejednorodne.
+Zbiór rozwiązań niejednorodnych jest więc
+przestrzenią afiniczną z przestrzenią przesunięć
+$\mathcal S$.
+
+\section{Wrońskian i kryterium bazy rozwiązań}
+
+\begin{definicja}[Wrońskian]
+\label{rrz:def:wronskian}
+Dla funkcji $y_1,\ldots,y_n:I\to\mathbb K$
+klasy $C^{n-1}$ określamy wrońskian
+$W:I\to\mathbb K$ wzorem
+\[
+ W(t)=W(y_1,\ldots,y_n)(t)=
+ \det\begin{pmatrix}
+ y_1(t)&\cdots&y_n(t)\\
+ y_1'(t)&\cdots&y_n'(t)\\
+ \vdots&\ddots&\vdots\\
+ y_1^{(n-1)}(t)&\cdots&y_n^{(n-1)}(t)
+ \end{pmatrix}.
+\]
+Dla $n=1$ wrońskian jest równy $W(t)=y_1(t)$.
+\end{definicja}
+
+\begin{twierdzenie}[Wzór Abela dla wrońskianu]
+\label{rrz:thm:wronskian-abel}
+Jeżeli $y_1,\ldots,y_n$ są rozwiązaniami
+równania jednorodnego
+\eqref{rrz:eq:higher-normal} z $f=0$, to
+dla $s,t\in I$
+\[
+ W(t)=W(s)\exp\left(-\int_s^t a_{n-1}(r)\,\mathrm dr\right).
+\]
+Następujące warunki są równoważne:
+\begin{enumerate}
+ \item funkcje $y_1,\ldots,y_n$ są liniowo niezależne;
+ \item $W(s)\ne0$ dla pewnego $s\in I$;
+ \item $W(t)\ne0$ dla każdego $t\in I$.
+\end{enumerate}
+\end{twierdzenie}
+\begin{proof}
+Macierz w definicji wrońskianu otrzymujemy przez
+wzięcie jako kolumn wektorów stanów
+$E_t(y_j)$ dla $1\le j\le n$.
+Stwierdzenie \ref{rrz:prop:fundamental-characterization}
+pokazuje, że macierz rozwiązań jest fundamentalna
+wtedy i tylko wtedy, gdy jest odwracalna
+w jednej, równoważnie każdej, chwili.
+W tym przypadku ślad macierzy współczynników
+towarzyszącego układu wynosi $-a_{n-1}(t)$,
+więc twierdzenie \ref{rrz:thm:abel-liouville}
+daje wzór na wyznacznik.
+Jeżeli natomiast nie jest fundamentalna, każda
+z jej wartości jest osobliwa, więc $W(t)=0$
+dla wszystkich $t\in I$, i wzór również zachodzi.
+Ponieważ $E_s$ jest izomorfizmem, liniowa
+niezależność funkcji jest równoważna liniowej
+niezależności ich wektorów stanów w chwili $s$,
+co daje wymienione warunki.
+\end{proof}
+
+Warunek niezerowania wrońskianu w jednym punkcie
+wystarcza dla dowolnych funkcji klasy $C^{n-1}$,
+by stwierdzić ich liniową niezależność.
+Gdyby dla pewnych $c_1,\ldots,c_n\in\mathbb K$
+zachodziło $\sum_{j=1}^n c_jy_j(t)=0$ dla każdego
+$t\in I$, to po kolejnych różniczkowaniach do
+rzędu $n-1$ mielibyśmy
+$\sum_{j=1}^n c_jy_j^{(k)}(s)=0$
+dla $0\le k\le n-1$. Przy $W(s)\ne0$
+dostajemy $c_1=\cdots=c_n=0$.
+Przeciwne wynikanie bez założenia wspólnego
+równania nie jest prawdziwe.
+
+\begin{przyklad}[Liniowa niezależność bez niezerowego wrońskianu]
+Niech $n=2$, $I=(-1,1)$, $y_1(t)=t^3$,
+$y_2(t)=|t|^3$.
+Obie funkcje są klasy $C^2$, a dla $t>0$
+mamy $y_2=y_1$, dla $t<0$ mamy $y_2=-y_1$.
+W obu półprzedziałach $W(y_1,y_2)=0$,
+a w zerze wszystkie wartości i pierwsze pochodne
+wynoszą zero, więc wrońskian jest identycznie zerowy.
+Mimo tego, jeśli $c_1y_1+c_2y_2=0$ na $I$,
+to dla dodatnich $t$ dostajemy $c_1+c_2=0$,
+a dla ujemnych $c_1-c_2=0$; stąd $c_1=c_2=0$.
+Funkcje są liniowo niezależne. Nie są jednak
+rozwiązaniami jednego regularnego równania
+liniowego drugiego rzędu na $I$: obie mają tę samą
+zerową daną $y(0)=y'(0)=0$, a nie są identyczne,
+co przeczyłoby jednoznaczności.
+\end{przyklad}
+\section{Redukcja rzędu dla równania drugiego rzędu}
+
+W rozdziale \ref{rrz:ch:foundations} sprowadzaliśmy
+równanie skalarne do układu pierwszego rzędu.
+Teraz wykorzystamy znane rozwiązanie jednorodne,
+aby obliczyć drugie niezależne rozwiązanie
+równania drugiego rzędu.
+
+\begin{twierdzenie}[Redukcja rzędu z jednym znanym rozwiązaniem]
+\label{rrz:thm:reduction-known-solution}
+Niech $I\subset\R$ będzie niepustym otwartym
+przedziałem, $p,q:I\to\mathbb K$ ciągłe i
+$y_1:I\to\mathbb K$ klasy $C^2$ będzie
+rozwiązaniem równania $y''+py'+qy=0$,
+które nigdzie nie znika na $I$.
+Ustalmy $s\in I$. Funkcja
+\begin{equation}
+ y_2(t)=y_1(t)\int_s^t
+ \frac{\exp(-\int_s^r p(u)\,\mathrm du)}{y_1(r)^2}\,\mathrm dr
+ \label{rrz:eq:reduction-known}
+\end{equation}
+jest rozwiązaniem jednorodnym liniowo niezależnym
+od $y_1$. Wszystkie rozwiązania mają postać
+$c_1y_1+c_2y_2$ dla $c_1,c_2\in\mathbb K$.
+\end{twierdzenie}
+\begin{proof}
+Szukamy $y=y_1v$, gdzie $v:I\to\mathbb K$ jest klasy $C^2$.
+Mamy $y'=y_1'v+y_1v'$ oraz
+$y''=y_1''v+2y_1'v'+y_1v''$.
+Po podstawieniu do równania wyrazy zawierające
+$v$ znikają, ponieważ $y_1$ spełnia równanie.
+Pozostaje
+$y_1v''+(2y_1'+py_1)v'=0$.
+Możemy podzielić przez $y_1$, gdyż nigdzie
+nie znika. Po oznaczeniu $w=v'$ otrzymujemy
+\[
+ w'+(2y_1'/y_1+p)w=0.
+\]
+Wybieramy $w(t)=\exp(-\int_s^t p(u)\,\mathrm du)/y_1(t)^2$.
+Funkcja jest klasy $C^1$, a różniczkowanie
+iloczynu oraz odwrotności skalarnej daje
+$w'=-pw-2(y_1'/y_1)w$.
+Ten rachunek obowiązuje także nad $\C$
+bez wyboru gałęzi logarytmu $y_1$.
+Całka $v(t)=\int_s^t w(r)\,\mathrm dr$
+jest klasy $C^2$. W szczególności
+$y_2=y_1v$ spełnia równanie jednorodne.
+Wrońskian wynosi
+\[
+ W(y_1,y_2)=y_1(y_1'v+y_1v')-y_1'y_1v
+ =y_1^2v'=\exp\left(-\int_s^t p(u)\,\mathrm du\right),
+\]
+więc jest niezerowy dla każdego $t\in I$.
+Z twierdzenia \ref{rrz:thm:wronskian-abel}
+funkcje są liniowo niezależne. Przestrzeń
+rozwiązań jest dwuwymiarowa, więc tworzą bazę.
+\end{proof}
+
+Jeśli znane rozwiązanie ma zera, stosujemy wzór
+na składowych spójnych otwartego zbioru
+$\{t\in I:y_1(t)\ne0\}$.
+Nie oznacza to, że samo równanie ma osobliwość w tych
+zerach: dzielenie przez $y_1$ jest ograniczeniem metody.
+
+\begin{przyklad}[Redukcja rzędu na półosi]
+Rozważmy $y''-2y/x^2=0$ dla $x>0$.
+Funkcja $y_1(x)=x^2$ spełnia równanie, bo
+$y_1''=2$ i $2y_1/x^2=2$. Jest niezerowa na półosi
+dodatniej. Przyjmując $s=1$ w twierdzeniu
+\ref{rrz:thm:reduction-known-solution}, dostajemy
+\[
+ y_2(x)=x^2\int_1^x r^{-4}\,\mathrm dr
+       =\frac{x^2-x^{-1}}3.
+\]
+Wrońskian tej pary jest równy $1$ z dowodu
+twierdzenia \ref{rrz:thm:reduction-known-solution},
+ponieważ $p=0$.
+Zastępując $y_2$ liniową kombinacją
+$y_1-3y_2=x^{-1}$, otrzymujemy równoważną bazę
+$x^2,x^{-1}$. Możemy sprawdzić wprost:
+$(x^{-1})''=2x^{-3}=2x^{-1}/x^2$.
+Pełne rozwiązanie na $(0,\infty)$ to
+$c_1x^2+c_2x^{-1}$.
+\end{przyklad}
+\begin{przyklad}[Zero znanego rozwiązania nie jest osobliwością równania]
+Dla $y''+y=0$ rozwiązanie $y_1(t)=\cos t$
+nie znika na $(-\pi/2,\pi/2)$. Przy $s=0$
+ze wzoru \eqref{rrz:eq:reduction-known} otrzymujemy
+na tym przedziale
+\[
+ y_2(t)=\cos t\int_0^t \frac{\mathrm dr}{\cos^2r}
+ =\cos t\tan t=\sin t.
+\]
+Całka nie może przechodzić przez punkt $\pi/2$,
+w którym funkcja podcałkowa jest nieokreślona.
+Tymczasem $\sin t$ spełnia równanie na całej $\R$
+i przedłuża rozwiązanie z badanego przedziału.
+Osobliwość metody nie jest osobliwością samego
+regularnego równania.
+\end{przyklad}
+
+\section{Równania jednorodne o stałych współczynnikach}
+
+Niech $p(z)=\sum_{j=0}^n a_jz^j$ będzie wielomianem
+z $a_n=1$, $a_j\in\mathbb K$, i niech
+$D=\mathrm d/\mathrm dt$ oznacza różniczkowanie.
+Równanie liniowe jednorodne o stałych współczynnikach
+zapisujemy $p(D)y=0$, gdzie $p(D)y=\sum_{j=0}^n
+a_j y^{(j)}$. Wielomian $p$ nazywamy wielomianem
+charakterystycznym tego równania.
+
+\begin{twierdzenie}[Baza rozwiązań z wielomianu charakterystycznego]
+\label{rrz:thm:higher-characteristic}
+Niech $\mathbb K=\C$ i
+$p(z)=\prod_{i=1}^{\ell}(z-\lambda_i)^{m_i}$,
+gdzie $\ell\in\N$, $\ell\ge1$,
+$\lambda_i\in\C$ są parami różne,
+$m_i\in\N$, $m_i\ge1$ i $\sum_{i=1}^{\ell}m_i=n$.
+Wtedy funkcje
+\[
+ t\longmapsto t^j e^{\lambda_i t},
+ \qquad 1\le i\le\ell,\quad 0\le j<m_i,
+\]
+stanowią bazę przestrzeni rozwiązań
+$p(D)y=0$ na dowolnym niepustym otwartym
+przedziale $I\subset\R$.
+\end{twierdzenie}
+\begin{proof}
+Dla gładkiej funkcji $v:I\to\C$ mamy
+$(D-\lambda)(e^{\lambda t}v(t))=e^{\lambda t}v'(t)$
+dla każdej $\lambda\in\C$. Indukcja daje
+$(D-\lambda)^k(e^{\lambda t}v(t))
+=e^{\lambda t}v^{(k)}(t)$ dla $k\in\mathbb N_0$.
+Stąd $(D-\lambda_i)^{m_i}(t^j e^{\lambda_i t})=0$
+dla $j<m_i$. Ponieważ operatory wielomianowe
+w $D$ komutują na funkcjach gładkich,
+każda z podanych funkcji spełnia $p(D)y=0$.
+
+Pozostaje dowód niezależności. Załóżmy, że
+$\sum_{i=1}^{\ell}e^{\lambda_i t}P_i(t)=0$
+dla $t\in I$, gdzie $P_i$ jest wielomianem
+stopnia mniejszego niż $m_i$ lub zerowym.
+Ustalmy $i_0\in\{1,\ldots,\ell\}$ i zastosujmy operator
+$Q(D)$, gdzie
+$Q(z)=\prod_{i\ne i_0}(z-\lambda_i)^{m_i}$.
+Jeżeli $\ell=1$, pusty iloczyn $Q$ oznacza $1$.
+Wszystkie składniki poza $i=i_0$ znikają.
+Z zależności
+$D(e^{\lambda t}v)=e^{\lambda t}(D+\lambda)v$
+otrzymujemy przez indukcję
+$Q(D)(e^{\lambda_{i_0}t}P_{i_0})=
+e^{\lambda_{i_0}t}Q(D+\lambda_{i_0})P_{i_0}$.
+Zatem $Q(D+\lambda_{i_0})P_{i_0}=0$ na $I$.
+Jeżeli $P_{i_0}\ne0$ ma stopień $d$ i współczynnik
+wiodący $c\ne0$, to składnik stopnia $d$
+w $Q(D+\lambda_{i_0})P_{i_0}$ ma współczynnik
+$Q(\lambda_{i_0})c\ne0$, gdyż wszystkie składniki
+zawierające pochodne obniżają stopień wielomianu.
+Otrzymalibyśmy niezerowy wielomian zerujący się
+na otwartym przedziale, sprzeczność.
+Stąd wszystkie $P_i$ są zerowe.
+Mamy $n$ funkcji niezależnych w przestrzeni
+wymiaru $n$ na mocy
+twierdzenia \ref{rrz:thm:higher-existence},
+więc tworzą bazę.
+\end{proof}
+
+Dla $p$ o współczynnikach rzeczywistych pierwiastki
+nierzeczywiste występują w parach sprzężonych
+z tą samą krotnością. Dla pary
+$\alpha\pm i\beta$, gdzie $\beta>0$,
+o krotności $m$ zastępujemy pary funkcji
+$t^je^{(\alpha+i\beta)t}$,
+$t^je^{(\alpha-i\beta)t}$ ich częścią rzeczywistą
+i urojoną, czyli funkcjami
+$t^je^{\alpha t}\cos(\beta t)$,
+$t^je^{\alpha t}\sin(\beta t)$ dla $0\le j<m$.
+Jest to odwracalna zmiana bazy nad $\C$,
+a otrzymane $n$ funkcji są rzeczywiste i liniowo
+niezależne nad $\R$. Ponieważ rzeczywista przestrzeń
+rozwiązań jest $n$-wymiarowa, jest to jej baza.
+Funkcji odpowiadających pierwiastkom rzeczywistym
+nie trzeba zmieniać.
+
+Jest to skalarne ujęcie rozkładu z rozdziału
+\ref{rrz:ch:constant-linear}. Macierz $A$ układu
+towarzyszącego jest transpozycją macierzy
+stowarzyszonej $C(p)$ z
+\atlasref{LA-22::def:lin19-companion}{definicji macierzy stowarzyszonej wielomianu}:
+w $C(p)$ jedynki stoją pod przekątną, a ostatnia
+kolumna zawiera $-a_0,\ldots,-a_{n-1}$;
+transpozycja daje właśnie macierz $A$.
+Ze \atlasref{LA-22::prop:lin19-companion-module}{stwierdzenia
+o macierzy stowarzyszonej} wiemy, że
+$\det(zI_n-C(p))=p(z)$, a wyznacznik nie zmienia się
+przy transpozycji
+(\atlasref{LA-06::prop:lin6-transpozycja}{własność wyznacznika}).
+Zatem $\det(zI_n-A)=p(z)$.
+
+Jeżeli $\lambda$ jest pierwiastkiem $p$, pierwsze
+$n-1$ równań układu $(A-\lambda I_n)v=0$
+dają $v_{j+1}=\lambda v_j$ dla $j<n$.
+Ostatnie jest automatycznie spełnione, gdyż po
+podstawieniu jego lewa strona wynosi $-p(\lambda)v_1=0$.
+Zatem przestrzeń własna jest jednowymiarowa
+(wektor własny jest wielokrotnością
+$(1,\lambda,\ldots,\lambda^{n-1})^T$).
+Z postaci Jordana omawianej w rozdziale
+\ref{rrz:ch:constant-linear} wynika, że każdej
+wartości własnej odpowiada dokładnie jeden blok,
+o rozmiarze równym jej krotności algebraicznej.
+Współczynniki wielomianowe przy wykładniczych
+odpowiadają tym blokom.
+
+\begin{przyklad}[Pierwiastki rzeczywiste i zespolone]
+Dla równania $y^{(4)}-2y^{(3)}+2y''-2y'+y=0$
+mamy $p(z)=z^4-2z^3+2z^2-2z+1=(z-1)^2(z^2+1)$.
+Liczba $1$ jest pierwiastkiem podwójnym,
+a $i$ i $-i$ są jednokrotne.
+Wszystkie rozwiązania rzeczywiste mają postać
+\[
+ y(t)=(c_0+c_1t)e^t+c_2\cos t+c_3\sin t,
+ \qquad c_0,c_1,c_2,c_3\in\R.
+\]
+Dla danych $y(0)=1$, $y'(0)=0$, $y''(0)=0$,
+$y^{(3)}(0)=0$ otrzymujemy układ
+$c_0+c_2=1$, $c_0+c_1+c_3=0$,
+$c_0+2c_1-c_2=0$, $c_0+3c_1-c_3=0$.
+Sumując drugie i czwarte równanie mamy
+$2c_0+4c_1=0$, czyli $c_0=-2c_1$.
+Z trzeciego wynika $c_2=0$, więc $c_0=1$,
+$c_1=-1/2$, a $c_3=-1/2$. Zatem
+$y(t)=(1-t/2)e^t-\sin(t)/2$.
+\end{przyklad}
+\section{Równania niejednorodne i dobór postaci rozwiązania}
+
+Ogólny problem niejednorodny rozwiązuje
+wzór wariacji stałych dla układu
+towarzyszącego. Dla równania drugiego rzędu
+można go zapisać tylko za pomocą dwóch
+rozwiązań jednorodnych i wrońskianu.
+
+\begin{stwierdzenie}[Wariacja stałych w drugim rzędzie]
+\label{rrz:prop:second-order-variation-of-constants}
+Niech $I\subset\R$ będzie niepustym otwartym
+przedziałem, $\mathbb K\in\{\R,\C\}$, $p,q,f:I\to\mathbb K$
+będą ciągłe i $y_1,y_2\in C^2(I;\mathbb K)$ bazą rozwiązań równania
+$y''+py'+qy=0$ na $I$. Niech $W:I\to\mathbb K$ będzie dane wzorem
+$W=y_1y_2'-y_1'y_2$, a $s\in I$.
+Wtedy rozwiązanie równania
+$y''+py'+qy=f$ z danymi $y(s)=y'(s)=0$
+jest dane wzorem
+\[
+ y_p(t)=\int_s^t
+ \frac{y_2(t)y_1(r)-y_1(t)y_2(r)}{W(r)}f(r)\,\mathrm dr,
+ \qquad t\in I.
+\]
+\end{stwierdzenie}
+\begin{proof}
+Macierz fundamentalna układu towarzyszącego to
+$X(t)=\begin{pmatrix}y_1(t)&y_2(t)\\
+y_1'(t)&y_2'(t)\end{pmatrix}$.
+Wrońskian nie znika na $I$. Mamy
+\[
+ X(r)^{-1}\begin{pmatrix}0\\f(r)\end{pmatrix}
+ =\frac{f(r)}{W(r)}
+       \begin{pmatrix}-y_2(r)\\y_1(r)\end{pmatrix}.
+\]
+Wynika to z jawnego wzoru na odwrotność
+macierzy rozmiaru dwa. Z twierdzenia
+\ref{rrz:thm:inhomogeneous-variation} wektor
+stanu dla danych zerowych jest równy
+$X(t)\int_s^t X(r)^{-1}(0,f(r))^T\,\mathrm dr$.
+Odczytując pierwszą współrzędną, otrzymujemy
+żądaną całkę. Wzór działa dla $t<s$ dzięki
+orientacji granic całkowania.
+\end{proof}
+
+\begin{przyklad}[Wymuszenie w równaniu ze zmiennymi współczynnikami]
+Rozpatrzmy $y''-2y/t^2=t^2$ na $(0,\infty)$
+i dane zerowe w $s=1$. Z poprzedniej sekcji baza
+jednorodna to $y_1(t)=t^2$, $y_2(t)=t^{-1}$.
+Wrońskian wynosi
+$W(t)=t^2(-t^{-2})-2t\cdot t^{-1}=-3$.
+Stosujemy stwierdzenie \ref{rrz:prop:second-order-variation-of-constants}:
+\[
+ \begin{aligned}
+ y_p(t)&=\frac13\int_1^t (t^2r-t^{-1}r^4)\,\mathrm dr\\
+ &=\frac{t^4}{10}-\frac{t^2}{6}+\frac{1}{15t}.
+ \end{aligned}
+\]
+Rachunek nie wymaga $t\ge1$, ponieważ całka
+z odwróconymi granicami jest zorientowana.
+W $t=1$ wartości $y_p$ i $y_p'$ wynoszą zero.
+Dwa ostatnie składniki spełniają równanie
+jednorodne, a dla pierwszego
+$(t^4/10)''-(2/t^2)(t^4/10)=t^2$.
+To potwierdza równanie i obie dane.
+\end{przyklad}
+
+Dla stałych współczynników i wymuszenia
+wykładniczo-wielomianowego istnieje metoda
+wyznaczająca rozwiązanie szczególne bez
+całkowania jawnego wzoru macierzy fundamentalnej.
+Jest to metoda współczynników nieoznaczonych.
+
+\begin{twierdzenie}[Wymuszenie wykładniczo-wielomianowe]
+\label{rrz:thm:undetermined-coefficients}
+Niech $p\in\C[z]$ będzie wielomianem monicznym
+stopnia $n\ge1$, $\lambda\in\C$ i $P\in\C[t]$
+wielomianem zerowym lub stopnia nie większego niż $d$,
+$d\in\mathbb N_0$. Oznaczmy przez $m$ krotność
+pierwiastka $\lambda$ w $p$, przy czym $m=0$,
+jeśli $p(\lambda)\ne0$.
+Istnieje dokładnie jeden wielomian $Q\in\C[t]$
+zerowy lub stopnia nie większego niż $d$, dla którego
+funkcja $y_p(t)=e^{\lambda t}t^m Q(t)$
+spełnia $p(D)y_p=e^{\lambda t}P(t)$ na $\R$.
+\end{twierdzenie}
+\begin{proof}
+Z reguły iloczynu i indukcji po stopniu wielomianu
+$p$ wynika identyczność
+\[
+ p(D)(e^{\lambda t}v(t))=e^{\lambda t}p(D+\lambda)v(t)
+\]
+dla każdej gładkiej funkcji $v$.
+Rozłóżmy $p(\lambda+z)=z^m r(z)$, gdzie
+$r\in\C[z]$, $r(0)\ne0$.
+Wobec komutowania operatorów pochodnych
+należy rozwiązać $r(D)D^m(t^mQ)=P$.
+W przestrzeni $\mathcal P_d$ wielomianów stopnia
+nie większego niż $d$ wraz z wielomianem zerowym
+operator $r(D):\mathcal P_d\to\mathcal P_d$
+jest bijektywny: jeśli $R$ ma stopień $k\le d$
+i współczynnik wiodący $c\ne0$, to współczynnik
+przy $t^k$ w $r(D)R$ to $r(0)c\ne0$.
+Zatem operator jest różnowartościowy, a ponieważ
+$\dim_{\C}\mathcal P_d=d+1$, jest także suriektywny.
+Istnieje dokładnie jeden $R\in\mathcal P_d$ z
+$r(D)R=P$.
+Operator $D^m$ odwzorowuje $t^m\mathcal P_d$
+bijektywnie na $\mathcal P_d$, bo
+$D^m(t^{m+j})=(m+j)!t^j/j!$ dla $0\le j\le d$.
+Współczynniki $(m+j)!/j!$ nie są zerowe.
+Istnieje zatem dokładnie jeden $Q\in\mathcal P_d$
+z $D^m(t^mQ)=R$. Otrzymujemy tezę.
+\end{proof}
+
+Dla współczynników rzeczywistych stosujemy
+twierdzenie także do wymuszenia
+\[
+ e^{\alpha t}(P_1(t)\cos(\beta t)+P_2(t)\sin(\beta t)),
+\]
+gdzie $P_1,P_2$ są wielomianami rzeczywistymi,
+$\alpha,\beta\in\R$.
+Jest ono częścią rzeczywistą funkcji
+$e^{(\alpha+i\beta)t}(P_1(t)-iP_2(t))$.
+Rozwiązawszy zagadnienie z tym zespolonym
+wymuszeniem, bierzemy część rzeczywistą
+rozwiązania szczególnego. Jeżeli wymuszenie
+jest sumą takich funkcji, sumujemy rozwiązania
+szczególne na mocy liniowości równania.
+
+\begin{przyklad}[Rezonans przy podwójnym pierwiastku]
+Równanie $y''-2y'+y=te^t$ ma operator
+$(D-1)^2$. Ponieważ $1$ jest pierwiastkiem
+podwójnym, szukamy rozwiązania
+$y_p(t)=t^2e^t(At+B)$, gdzie $A,B\in\R$.
+Kładąc $v=t^2(At+B)$, mamy
+$(D-1)^2(e^tv)=e^tv''=e^t(6At+2B)$.
+Wymuszenie wymaga $A=1/6$ i $B=0$.
+Zatem $y_p(t)=t^3e^t/6$ i pełne rozwiązanie to
+\[
+ y(t)=e^t(c_0+c_1t+t^3/6),\qquad c_0,c_1\in\R.
+\]
+\end{przyklad}
+
+\begin{przyklad}[Rezonans przy pierwiastku zespolonym]
+Rozważmy na $\R$ równanie $y''+y=t\cos t$. Wielomian
+$p(z)=z^2+1$ ma pierwiastek $i$ o krotności
+jeden. Dla zespolonego wymuszenia $te^{it}$
+piszemy $y_p^{\C}=e^{it}(At^2+Bt)$,
+gdzie $A,B\in\C$. Wówczas
+\[
+ (D^2+1)(e^{it}v)=e^{it}(v''+2iv')
+ =e^{it}\big(4iAt+2A+2iB\big).
+\]
+Porównanie współczynników z $te^{it}$ daje
+$4iA=1$ i $2A+2iB=0$, czyli $A=-i/4$,
+$B=1/4$. Część rzeczywista rozwiązania
+$e^{it}(-it^2/4+t/4)$ wynosi
+$y_p(t)=t^2\sin t/4+t\cos t/4$.
+Weryfikacja: $(D^2+1)(t^2\sin t)=2\sin t+4t\cos t$
+oraz $(D^2+1)(t\cos t)=-2\sin t$.
+Po zsumowaniu z czynnikiem $1/4$ otrzymujemy
+$t\cos t$.
+Pełne rozwiązanie rzeczywiste powstaje
+przez dodanie $c_1\cos t+c_2\sin t$, $c_1,c_2\in\R$.
+\end{przyklad}
+\section{Równania Eulera--Cauchy'ego}
+\label{rrz:sec:euler-cauchy}
+
+Niech $n\in\N$, $n\ge1$, $\mathbb K\in\{\R,\C\}$,
+$a_0,\ldots,a_{n-1}\in\mathbb K$ będą stałymi, $a_n=1$, a $f:J\to\mathbb K$
+będzie ciągła na niepustym otwartym przedziale $J$ zawartym
+w $(0,\infty)$ lub $(-\infty,0)$.
+Równanie Eulera--Cauchy'ego w postaci
+\begin{equation}
+ \sum_{k=0}^n a_k x^k y^{(k)}(x)=f(x),\qquad x\in J,
+ \label{rrz:eq:euler-cauchy}
+\end{equation}
+jest równaniem liniowym o zmiennych współczynnikach.
+Najwyższy współczynnik $x^n$ jest niezerowy
+na $J$. Wprowadźmy $\varepsilon=1$ dla dodatniej
+półosi i $\varepsilon=-1$ dla ujemnej półosi,
+$t=\log|x|$, czyli $x=\varepsilon e^t$.
+Przedział $L=\{\log|x|:x\in J\}$ jest otwartym
+przedziałem, a odwzorowanie $t\mapsto\varepsilon e^t$
+jest dyfeomorfizmem z $L$ na $J$. Połóżmy
+$u:L\to\mathbb K$, $u(t)=y(\varepsilon e^t)$ dla $t\in L$ i
+oznaczmy $D_t=\mathrm d/\mathrm dt$.
+
+\begin{stwierdzenie}[Redukcja do równania o stałych współczynnikach]
+\label{rrz:prop:euler-cauchy-reduction}
+Dla $y\in C^n(J;\mathbb K)$, $x\in J$ i $0\le k\le n$
+mamy
+\[
+ x^k y^{(k)}(x)=
+ (D_t(D_t-1)\cdots(D_t-k+1)u)(t),\qquad
+ t=\log|x|,
+\]
+gdzie dla $k=0$ iloczyn pusty jest operatorem
+identyczności. Równanie \eqref{rrz:eq:euler-cauchy}
+jest zatem równoważne równaniu
+\[
+ p(D_t)u(t)=f(\varepsilon e^t),\qquad
+ p(z)=\sum_{k=0}^n a_k\prod_{j=0}^{k-1}(z-j).
+\]
+\end{stwierdzenie}
+\begin{proof}
+Dla $k=0$ wynika to z definicji $u$.
+Niech $F_k:J\to\mathbb K$, $F_k(x)=x^k y^{(k)}(x)$.
+Dla $k<n$ pochodna funkcji
+$t\mapsto F_k(\varepsilon e^t)$ jest równa
+$x F_k'(x)$ ze względu na $\mathrm dx/\mathrm dt=x$,
+także dla $x<0$. Z reguły iloczynu
+\[
+ x F_k'(x)=k x^k y^{(k)}(x)+x^{k+1}y^{(k+1)}(x)
+ =kF_k(x)+F_{k+1}(x).
+\]
+Zatem $F_{k+1}(\varepsilon e^t)
+=(D_t-k)F_k(\varepsilon e^t)$.
+Indukcja i komutowanie wielomianów w $D_t$
+dają wzór dla każdego $k$. Podstawienie do
+\eqref{rrz:eq:euler-cauchy} daje równanie
+o stałych współczynnikach. Odwrotna zmiana
+zmiennej $y(x)=u(\log|x|)$ dla $u\in C^n(L;\mathbb K)$
+jest klasy $C^n$ na $J$,
+więc przekształcenie jest równoważne.
+\end{proof}
+
+Wielomian $p$ jest moniczny stopnia $n$, gdyż
+tylko składnik z $k=n$ ma stopień $n$.
+Dla równania jednorodnego stosujemy metodę
+wielomianu charakterystycznego do $p(D_t)u=0$.
+Jeżeli $\lambda\in\C$ jest pierwiastkiem $p$
+o krotności $m$, odpowiadają mu funkcje
+\[
+ |x|^\lambda(\log|x|)^j,qquad
+ 0\le j<m,
+ \quad |x|^\lambda:=\exp(\lambda\log|x|).
+\]
+Dla rzeczywistych współczynników i pary sprzężonej
+$\lambda=\alpha+i\beta$, $\bar\lambda=\alpha-i\beta$,
+$\beta>0$, para rzeczywistych rozwiązań dla każdego
+$j$ to
+\[
+ |x|^\alpha(\log|x|)^j\cos(\beta\log|x|),
+ \qquad
+ |x|^\alpha(\log|x|)^j\sin(\beta\log|x|).
+\]
+Każda baza rozwiązań przenosi się przez odwrotną
+zmianę zmiennej z $L$ na $J$; niezależność liniowa
+jest zachowana przez złożenie z bijekcją.
+W przypadku rozwiązania na całym $\R\setminus\{0\}$
+stałe na dodatniej i ujemnej półosi są niezależne, ponieważ $0$ jest punktem osobliwym
+równania, a półosie nie są połączone w zbiorze
+regularnym $\R\setminus\{0\}$.
+
+\begin{przyklad}[Podwójny pierwiastek i rezonans]
+\label{rrz:ex:euler-cauchy-resonance}
+Rozważmy na dowolnej z dwóch półosi
+$x^2y''-3xy'+4y=x^2$.
+Wielomian charakterystyczny równania przekształconego
+to $p(z)=z(z-1)-3z+4=(z-2)^2$.
+Dla $t=\log|x|$ mamy $x^2=e^{2t}$,
+więc $(D_t-2)^2u=e^{2t}$.
+Pisząc $u=e^{2t}v$, dostajemy
+$(D_t-2)(e^{2t}v)=e^{2t}v'$ i
+$(D_t-2)^2(e^{2t}v)=e^{2t}v''$.
+Zatem $v''=1$, skąd $v(t)=c_0+c_1t+t^2/2$.
+W zmiennej $x$ mamy pełne rozwiązanie
+\[
+ y(x)=x^2\left(c_0+c_1\log|x|+
+                    \frac12(\log|x|)^2\right),
+ \qquad x\ne0
+\]
+na każdej półosi oddzielnie, gdzie $c_0,c_1\in\mathbb K$.
+Aby sprawdzić
+rozwiązanie szczególne, niech $\ell(x)=\log|x|$, więc $\ell'(x)=1/x$
+dla $x\ne0$. Dla $y_p=x^2\ell^2/2$
+dostajemy $y_p'=x(\ell^2+\ell)$ oraz
+$y_p''=\ell^2+3\ell+1$. Lewa strona jest równa
+$x^2[(\ell^2+3\ell+1)-3(\ell^2+\ell)+2\ell^2]=x^2$.
+\end{przyklad}
+
+\begin{przyklad}[Para zespolonych pierwiastków]
+\label{rrz:ex:euler-cauchy-oscillation}
+Dla $x^2y''+xy'+y=0$ wielomian to
+$z(z-1)+z+1=z^2+1$.
+Rozwiązaniami na każdej półosi są więc
+$y=c_0\cos(\log|x|)+c_1\sin(\log|x|)$,
+$c_0,c_1\in\mathbb K$.
+Dla $y=\cos(\log|x|)$ pochodna wynosi
+$-\sin(\log|x|)/x$, a druga pochodna
+$(\sin(\log|x|)-\cos(\log|x|))/x^2$,
+co daje zero po podstawieniu.
+Weryfikacja drugiej funkcji jest analogiczna:
+$y'=\cos(\log|x|)/x$,
+$y''=-(\sin(\log|x|)+\cos(\log|x|))/x^2$.
+W szczególności niezerowe rozwiązania oscylacyjne
+nie mają skończonej granicy przy $x\to0$.
+Dla współczynników rzeczywistych niezerową kombinację
+można bowiem zapisać jako $R\cos(\log|x|-\varphi)$
+z $R>0$, $\varphi\in\R$; dla $k\in\N$,
+$t_k=\varphi-2k\pi$ i
+$s_k=\varphi-(2k+1)\pi$ obie sekwencje
+$\varepsilon e^{t_k}$, $\varepsilon e^{s_k}$ dążą do $0$,
+a wartości funkcji wynoszą odpowiednio $R$ i $-R$.
+Dla zespolonych współczynników $c_0,c_1$
+niezerowa jest co najmniej jedna z części
+rzeczywistej i urojonej rozwiązania; zastosowanie
+powyższego argumentu do tej części wyklucza
+istnienie skończonej granicy.
+Nie można zatem w ogólności oczekiwać przedłużenia
+przez osobliwy punkt $0$.
+\end{przyklad}
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[>=Stealth,font=\small]
+
+
+\begin{scope}[x=42cm,y=1cm]
+\draw[->] (-.002,0)--(.135,0) node[right] {$x$};
+\draw[->] (0,-1.15)--(0,1.28) node[above] {$y$};
+\draw[dotted] (0,1)--(.12,1);\draw[dotted] (0,-1)--(.12,-1);
+\foreach \a/\b in {.05/{0{,}05},.10/{0{,}10}}{\draw (\a,.05)--(\a,-.05) node[below] {$\b$};}
+\draw[blue!75!black,thick] plot coordinates {(0.00000614,0.843854) (0.00000625,0.834889) (0.00000635,0.825698) (0.00000646,0.816282) (0.00000656,0.806643) (0.00000667,0.796786) (0.00000678,0.786711) (0.00000690,0.776423) (0.00000701,0.765923) (0.00000713,0.755215) (0.00000725,0.744302) (0.00000737,0.733186) (0.00000749,0.721870) (0.00000761,0.710358) (0.00000774,0.698653) (0.00000787,0.686758) (0.00000800,0.674676) (0.00000813,0.662411) (0.00000827,0.649965) (0.00000841,0.637343) (0.00000855,0.624547) (0.00000869,0.611581) (0.00000883,0.598449) (0.00000898,0.585154) (0.00000913,0.571700) (0.00000928,0.558090) (0.00000943,0.544329) (0.00000959,0.530420) (0.00000975,0.516366) (0.00000991,0.502171) (0.00001008,0.487841) (0.00001025,0.473377) (0.00001042,0.458785) (0.00001059,0.444067) (0.00001076,0.429229) (0.00001094,0.414275) (0.00001113,0.399207) (0.00001131,0.384031) (0.00001150,0.368751) (0.00001169,0.353370) (0.00001188,0.337893) (0.00001208,0.322324) (0.00001228,0.306667) (0.00001249,0.290927) (0.00001270,0.275108) (0.00001291,0.259214) (0.00001312,0.243250) (0.00001334,0.227219) (0.00001356,0.211127) (0.00001379,0.194977) (0.00001402,0.178774) (0.00001425,0.162522) (0.00001449,0.146226) (0.00001473,0.129891) (0.00001497,0.113520) (0.00001522,0.097118) (0.00001547,0.080690) (0.00001573,0.064240) (0.00001599,0.047772) (0.00001626,0.031291) (0.00001653,0.014802) (0.00001680,-0.001691) (0.00001708,-0.018184) (0.00001737,-0.034672) (0.00001766,-0.051150) (0.00001795,-0.067614) (0.00001825,-0.084060) (0.00001855,-0.100483) (0.00001886,-0.116879) (0.00001917,-0.133243) (0.00001949,-0.149571) (0.00001982,-0.165858) (0.00002015,-0.182100) (0.00002048,-0.198293) (0.00002082,-0.214431) (0.00002117,-0.230511) (0.00002152,-0.246529) (0.00002188,-0.262479) (0.00002224,-0.278358) (0.00002261,-0.294161) (0.00002299,-0.309885) (0.00002337,-0.325524) (0.00002376,-0.341074) (0.00002415,-0.356532) (0.00002456,-0.371892) (0.00002497,-0.387152) (0.00002538,-0.402306) (0.00002580,-0.417350) (0.00002623,-0.432282) (0.00002667,-0.447095) (0.00002711,-0.461787) (0.00002756,-0.476353) (0.00002802,-0.490790) (0.00002849,-0.505093) (0.00002896,-0.519259) (0.00002944,-0.533284) (0.00002993,-0.547163) (0.00003043,-0.560894) (0.00003094,-0.574472) (0.00003145,-0.587893) (0.00003197,-0.601155) (0.00003250,-0.614254) (0.00003304,-0.627185) (0.00003359,-0.639945) (0.00003415,-0.652532) (0.00003472,-0.664941) (0.00003530,-0.677169) (0.00003589,-0.689213) (0.00003648,-0.701069) (0.00003709,-0.712735) (0.00003771,-0.724207) (0.00003833,-0.735481) (0.00003897,-0.746556) (0.00003962,-0.757428) (0.00004028,-0.768093) (0.00004095,-0.778550) (0.00004163,-0.788795) (0.00004232,-0.798825) (0.00004302,-0.808638) (0.00004374,-0.818231) (0.00004447,-0.827601) (0.00004521,-0.836746) (0.00004596,-0.845664) (0.00004672,-0.854351) (0.00004750,-0.862806) (0.00004829,-0.871027) (0.00004909,-0.879010) (0.00004991,-0.886755) (0.00005074,-0.894258) (0.00005158,-0.901518) (0.00005244,-0.908532) (0.00005331,-0.915300) (0.00005420,-0.921818) (0.00005510,-0.928086) (0.00005602,-0.934101) (0.00005695,-0.939862) (0.00005790,-0.945367) (0.00005886,-0.950616) (0.00005984,-0.955605) (0.00006083,-0.960335) (0.00006184,-0.964803) (0.00006287,-0.969009) (0.00006392,-0.972952) (0.00006498,-0.976629) (0.00006606,-0.980041) (0.00006716,-0.983187) (0.00006828,-0.986065) (0.00006941,-0.988674) (0.00007057,-0.991015) (0.00007174,-0.993086) (0.00007293,-0.994887) (0.00007415,-0.996418) (0.00007538,-0.997677) (0.00007663,-0.998665) (0.00007791,-0.999381) (0.00007920,-0.999825) (0.00008052,-0.999998) (0.00008186,-0.999898) (0.00008322,-0.999526) (0.00008461,-0.998883) (0.00008601,-0.997967) (0.00008744,-0.996780) (0.00008890,-0.995322) (0.00009038,-0.993594) (0.00009188,-0.991595) (0.00009341,-0.989326) (0.00009496,-0.986788) (0.00009654,-0.983981) (0.00009815,-0.980907) (0.00009978,-0.977567) (0.00010144,-0.973960) (0.00010312,-0.970088) (0.00010484,-0.965952) (0.00010658,-0.961554) (0.00010836,-0.956894) (0.00011016,-0.951973) (0.00011199,-0.946794) (0.00011385,-0.941357) (0.00011575,-0.935664) (0.00011767,-0.929717) (0.00011963,-0.923516) (0.00012162,-0.917065) (0.00012364,-0.910364) (0.00012570,-0.903415) (0.00012779,-0.896220) (0.00012991,-0.888782) (0.00013207,-0.881102) (0.00013427,-0.873182) (0.00013650,-0.865025) (0.00013877,-0.856632) (0.00014108,-0.848006) (0.00014342,-0.839150) (0.00014581,-0.830065) (0.00014823,-0.820755) (0.00015070,-0.811221) (0.00015321,-0.801467) (0.00015575,-0.791494) (0.00015834,-0.781306) (0.00016098,-0.770906) (0.00016365,-0.760296) (0.00016638,-0.749479) (0.00016914,-0.738458) (0.00017196,-0.727237) (0.00017482,-0.715817) (0.00017772,-0.704203) (0.00018068,-0.692397) (0.00018368,-0.680403) (0.00018674,-0.668224) (0.00018984,-0.655863) (0.00019300,-0.643324) (0.00019621,-0.630609) (0.00019947,-0.617723) (0.00020279,-0.604669) (0.00020616,-0.591451) (0.00020959,-0.578071) (0.00021308,-0.564535) (0.00021662,-0.550844) (0.00022022,-0.537004) (0.00022389,-0.523018) (0.00022761,-0.508890) (0.00023140,-0.494623) (0.00023524,-0.480221) (0.00023916,-0.465689) (0.00024313,-0.451030) (0.00024718,-0.436249) (0.00025129,-0.421349) (0.00025547,-0.406334) (0.00025971,-0.391209) (0.00026403,-0.375977) (0.00026843,-0.360643) (0.00027289,-0.345211) (0.00027743,-0.329685) (0.00028204,-0.314069) (0.00028673,-0.298368) (0.00029150,-0.282586) (0.00029635,-0.266727) (0.00030128,-0.250795) (0.00030629,-0.234795) (0.00031138,-0.218731) (0.00031656,-0.202608) (0.00032182,-0.186429) (0.00032718,-0.170200) (0.00033262,-0.153924) (0.00033815,-0.137607) (0.00034377,-0.121252) (0.00034949,-0.104865) (0.00035530,-0.088448) (0.00036121,-0.072008) (0.00036722,-0.055548) (0.00037332,-0.039073) (0.00037953,-0.022587) (0.00038584,-0.006095) (0.00039226,0.010398) (0.00039878,0.026889) (0.00040542,0.043372) (0.00041216,0.059844) (0.00041901,0.076299) (0.00042598,0.092733) (0.00043307,0.109143) (0.00044027,0.125522) (0.00044759,0.141868) (0.00045503,0.158175) (0.00046260,0.174438) (0.00047029,0.190655) (0.00047812,0.206819) (0.00048607,0.222928) (0.00049415,0.238975) (0.00050237,0.254958) (0.00051072,0.270871) (0.00051922,0.286711) (0.00052785,0.302472) (0.00053663,0.318151) (0.00054555,0.333744) (0.00055463,0.349246) (0.00056385,0.364653) (0.00057323,0.379961) (0.00058276,0.395165) (0.00059245,0.410262) (0.00060230,0.425247) (0.00061232,0.440117) (0.00062250,0.454867) (0.00063286,0.469493) (0.00064338,0.483991) (0.00065408,0.498358) (0.00066496,0.512589) (0.00067602,0.526681) (0.00068726,0.540629) (0.00069869,0.554430) (0.00071031,0.568081) (0.00072212,0.581577) (0.00073413,0.594915) (0.00074634,0.608091) (0.00075875,0.621101) (0.00077137,0.633943) (0.00078420,0.646612) (0.00079724,0.659105) (0.00081050,0.671419) (0.00082398,0.683550) (0.00083768,0.695496) (0.00085161,0.707252) (0.00086578,0.718815) (0.00088017,0.730183) (0.00089481,0.741353) (0.00090969,0.752321) (0.00092482,0.763084) (0.00094020,0.773640) (0.00095584,0.783985) (0.00097173,0.794117) (0.00098789,0.804032) (0.00100432,0.813730) (0.00102103,0.823205) (0.00103801,0.832457) (0.00105527,0.841483) (0.00107282,0.850279) (0.00109066,0.858844) (0.00110880,0.867176) (0.00112724,0.875271) (0.00114598,0.883129) (0.00116504,0.890746) (0.00118442,0.898121) (0.00120411,0.905251) (0.00122414,0.912136) (0.00124450,0.918772) (0.00126519,0.925158) (0.00128624,0.931293) (0.00130763,0.937174) (0.00132937,0.942800) (0.00135148,0.948170) (0.00137396,0.953282) (0.00139681,0.958135) (0.00142004,0.962727) (0.00144365,0.967057) (0.00146766,0.971123) (0.00149207,0.974926) (0.00151688,0.978464) (0.00154211,0.981735) (0.00156775,0.984739) (0.00159383,0.987476) (0.00162033,0.989944) (0.00164728,0.992142) (0.00167467,0.994071) (0.00170253,0.995729) (0.00173084,0.997116) (0.00175962,0.998232) (0.00178889,0.999077) (0.00181864,0.999649) (0.00184888,0.999950) (0.00187963,0.999979) (0.00191089,0.999736) (0.00194267,0.999220) (0.00197498,0.998433) (0.00200782,0.997374) (0.00204121,0.996044) (0.00207516,0.994443) (0.00210967,0.992572) (0.00214475,0.990430) (0.00218042,0.988019) (0.00221668,0.985340) (0.00225355,0.982392) (0.00229103,0.979177) (0.00232913,0.975696) (0.00236786,0.971949) (0.00240724,0.967937) (0.00244727,0.963663) (0.00248797,0.959126) (0.00252935,0.954329) (0.00257141,0.949271) (0.00261418,0.943956) (0.00265765,0.938384) (0.00270185,0.932556) (0.00274678,0.926475) (0.00279246,0.920142) (0.00283890,0.913558) (0.00288612,0.906726) (0.00293411,0.899647) (0.00298291,0.892324) (0.00303252,0.884758) (0.00308295,0.876951) (0.00313422,0.868905) (0.00318634,0.860623) (0.00323933,0.852107) (0.00329321,0.843359) (0.00334797,0.834382) (0.00340365,0.825178) (0.00346026,0.815749) (0.00351780,0.806099) (0.00357630,0.796229) (0.00363578,0.786143) (0.00369625,0.775842) (0.00375772,0.765331) (0.00382021,0.754611) (0.00388374,0.743686) (0.00394833,0.732559) (0.00401399,0.721233) (0.00408075,0.709710) (0.00414861,0.697994) (0.00421760,0.686089) (0.00428774,0.673996) (0.00435905,0.661721) (0.00443155,0.649265) (0.00450524,0.636633) (0.00458017,0.623828) (0.00465634,0.610852) (0.00473378,0.597711) (0.00481250,0.584407) (0.00489254,0.570944) (0.00497390,0.557326) (0.00505662,0.543556) (0.00514071,0.529639) (0.00522621,0.515577) (0.00531312,0.501375) (0.00540148,0.487036) (0.00549131,0.472566) (0.00558263,0.457966) (0.00567547,0.443242) (0.00576986,0.428397) (0.00586582,0.413436) (0.00596337,0.398363) (0.00606254,0.383181) (0.00616336,0.367894) (0.00626586,0.352508) (0.00637007,0.337026) (0.00647601,0.321452) (0.00658370,0.305791) (0.00669319,0.290046) (0.00680451,0.274223) (0.00691767,0.258325) (0.00703271,0.242356) (0.00714967,0.226322) (0.00726857,0.210226) (0.00738945,0.194073) (0.00751234,0.177868) (0.00763728,0.161613) (0.00776429,0.145315) (0.00789341,0.128978) (0.00802468,0.112605) (0.00815814,0.096201) (0.00829381,0.079772) (0.00843174,0.063321) (0.00857197,0.046852) (0.00871452,0.030371) (0.00885945,0.013881) (0.00900678,-0.002612) (0.00915657,-0.019104) (0.00930885,-0.035592) (0.00946366,-0.052069) (0.00962105,-0.068533) (0.00978105,-0.084978) (0.00994371,-0.101400) (0.01010908,-0.117794) (0.01027720,-0.134156) (0.01044812,-0.150482) (0.01062187,-0.166766) (0.01079852,-0.183006) (0.01097810,-0.199195) (0.01116068,-0.215330) (0.01134628,-0.231407) (0.01153498,-0.247421) (0.01172681,-0.263368) (0.01192183,-0.279242) (0.01212010,-0.295041) (0.01232166,-0.310760) (0.01252658,-0.326394) (0.01273490,-0.341939) (0.01294669,-0.357392) (0.01316200,-0.372747) (0.01338089,-0.388000) (0.01360342,-0.403149) (0.01382965,-0.418187) (0.01405964,-0.433112) (0.01429346,-0.447919) (0.01453117,-0.462604) (0.01477283,-0.477163) (0.01501851,-0.491592) (0.01526827,-0.505888) (0.01552219,-0.520046) (0.01578034,-0.534062) (0.01604277,-0.547934) (0.01630957,-0.561656) (0.01658081,-0.575225) (0.01685655,-0.588638) (0.01713688,-0.601891) (0.01742188,-0.614980) (0.01771161,-0.627902) (0.01800617,-0.640653) (0.01830562,-0.653229) (0.01861005,-0.665628) (0.01891954,-0.677846) (0.01923418,-0.689880) (0.01955406,-0.701726) (0.01987925,-0.713380) (0.02020985,-0.724841) (0.02054595,-0.736105) (0.02088764,-0.747168) (0.02123501,-0.758029) (0.02158816,-0.768683) (0.02194719,-0.779127) (0.02231218,-0.789360) (0.02268324,-0.799378) (0.02306047,-0.809179) (0.02344398,-0.818760) (0.02383387,-0.828118) (0.02423023,-0.837250) (0.02463319,-0.846155) (0.02504286,-0.854830) (0.02545933,-0.863272) (0.02588273,-0.871479) (0.02631318,-0.879449) (0.02675078,-0.887180) (0.02719565,-0.894670) (0.02764793,-0.901916) (0.02810773,-0.908917) (0.02857518,-0.915670) (0.02905040,-0.922175) (0.02953352,-0.928428) (0.03002467,-0.934429) (0.03052400,-0.940176) (0.03103163,-0.945667) (0.03154770,-0.950901) (0.03207235,-0.955876) (0.03260573,-0.960591) (0.03314798,-0.965045) (0.03369925,-0.969236) (0.03425968,-0.973164) (0.03482944,-0.976827) (0.03540867,-0.980224) (0.03599753,-0.983355) (0.03659619,-0.986217) (0.03720480,-0.988812) (0.03782354,-0.991138) (0.03845256,-0.993194) (0.03909204,-0.994980) (0.03974216,-0.996495) (0.04040310,-0.997739) (0.04107502,-0.998712) (0.04175812,-0.999413) (0.04245258,-0.999842) (0.04315858,-0.999999) (0.04387633,-0.999884) (0.04460602,-0.999497) (0.04534784,-0.998839) (0.04610199,-0.997908) (0.04686869,-0.996706) (0.04764814,-0.995233) (0.04844055,-0.993489) (0.04924614,-0.991475) (0.05006513,-0.989191) (0.05089774,-0.986638) (0.05174419,-0.983817) (0.05260472,-0.980728) (0.05347956,-0.977372) (0.05436896,-0.973751) (0.05527314,-0.969864) (0.05619236,-0.965714) (0.05712686,-0.961301) (0.05807691,-0.956626) (0.05904276,-0.951691) (0.06002467,-0.946497) (0.06102291,-0.941046) (0.06203775,-0.935339) (0.06306947,-0.929377) (0.06411834,-0.923163) (0.06518466,-0.916697) (0.06626872,-0.909982) (0.06737080,-0.903020) (0.06849121,-0.895811) (0.06963025,-0.888360) (0.07078823,-0.880666) (0.07196548,-0.872733) (0.07316230,-0.864562) (0.07437902,-0.856157) (0.07561598,-0.847518) (0.07687351,-0.838649) (0.07815196,-0.829551) (0.07945166,-0.820228) (0.08077298,-0.810682) (0.08211628,-0.800916) (0.08348191,-0.790931) (0.08487026,-0.780731) (0.08628169,-0.770319) (0.08771660,-0.759698) (0.08917537,-0.748869) (0.09065840,-0.737837) (0.09216609,-0.726604) (0.09369886,-0.715174) (0.09525711,-0.703549) (0.09684129,-0.691733) (0.09845181,-0.679728) (0.10008911,-0.667539) (0.10175364,-0.655168) (0.10344585,-0.642618) (0.10516621,-0.629894) (0.10691517,-0.616999) (0.10869322,-0.603935) (0.11050084,-0.590708) (0.11233853,-0.577320) (0.11420677,-0.563774) (0.11610609,-0.550076) (0.11803699,-0.536227) (0.12000000,-0.522233)};
+\end{scope}
+\begin{scope}[shift={(13cm,0)},x=.47cm,y=1cm]
+\draw[->] (-12.3,0)--(-1.85,0) node[right] {$t$};
+\draw[->] (-12,-1.15)--(-12,1.28) node[above] {$y$};
+\draw[dotted] (-12,1)--(-2.12,1);\draw[dotted] (-12,-1)--(-2.12,-1);
+\foreach \i in {-12,-10,-8,-6,-4}{\draw (\i,.05)--(\i,-.05) node[below] {\i};}
+\draw[blue!75!black,thick] plot coordinates {(-12.00000000,0.843854) (-11.98020093,0.833066) (-11.96040186,0.821951) (-11.94060279,0.810514) (-11.92080372,0.798759) (-11.90100464,0.786691) (-11.88120557,0.774315) (-11.86140650,0.761635) (-11.84160743,0.748656) (-11.82180836,0.735385) (-11.80200929,0.721825) (-11.78221022,0.707981) (-11.76241115,0.693861) (-11.74261208,0.679468) (-11.72281301,0.664809) (-11.70301393,0.649890) (-11.68321486,0.634716) (-11.66341579,0.619293) (-11.64361672,0.603627) (-11.62381765,0.587724) (-11.60401858,0.571592) (-11.58421951,0.555235) (-11.56442044,0.538660) (-11.54462137,0.521875) (-11.52482229,0.504884) (-11.50502322,0.487696) (-11.48522415,0.470317) (-11.46542508,0.452753) (-11.44562601,0.435012) (-11.42582694,0.417100) (-11.40602787,0.399025) (-11.38622880,0.380794) (-11.36642973,0.362413) (-11.34663065,0.343890) (-11.32683158,0.325232) (-11.30703251,0.306447) (-11.28723344,0.287542) (-11.26743437,0.268524) (-11.24763530,0.249400) (-11.22783623,0.230179) (-11.20803716,0.210868) (-11.18823809,0.191474) (-11.16843902,0.172005) (-11.14863994,0.152469) (-11.12884087,0.132872) (-11.10904180,0.113224) (-11.08924273,0.093532) (-11.06944366,0.073802) (-11.04964459,0.054044) (-11.02984552,0.034265) (-11.01004645,0.014472) (-10.99024738,-0.005327) (-10.97044830,-0.025123) (-10.95064923,-0.044910) (-10.93085016,-0.064679) (-10.91105109,-0.084423) (-10.89125202,-0.104133) (-10.87145295,-0.123803) (-10.85165388,-0.143424) (-10.83185481,-0.162989) (-10.81205574,-0.182490) (-10.79225666,-0.201920) (-10.77245759,-0.221270) (-10.75265852,-0.240534) (-10.73285945,-0.259703) (-10.71306038,-0.278771) (-10.69326131,-0.297729) (-10.67346224,-0.316571) (-10.65366317,-0.335288) (-10.63386410,-0.353874) (-10.61406503,-0.372322) (-10.59426595,-0.390623) (-10.57446688,-0.408771) (-10.55466781,-0.426759) (-10.53486874,-0.444580) (-10.51506967,-0.462227) (-10.49527060,-0.479692) (-10.47547153,-0.496969) (-10.45567246,-0.514052) (-10.43587339,-0.530933) (-10.41607431,-0.547606) (-10.39627524,-0.564064) (-10.37647617,-0.580301) (-10.35667710,-0.596311) (-10.33687803,-0.612086) (-10.31707896,-0.627622) (-10.29727989,-0.642912) (-10.27748082,-0.657950) (-10.25768175,-0.672730) (-10.23788267,-0.687246) (-10.21808360,-0.701493) (-10.19828453,-0.715465) (-10.17848546,-0.729157) (-10.15868639,-0.742562) (-10.13888732,-0.755677) (-10.11908825,-0.768495) (-10.09928918,-0.781012) (-10.07949011,-0.793223) (-10.05969104,-0.805123) (-10.03989196,-0.816708) (-10.02009289,-0.827972) (-10.00029382,-0.838912) (-9.98049475,-0.849523) (-9.96069568,-0.859800) (-9.94089661,-0.869741) (-9.92109754,-0.879341) (-9.90129847,-0.888596) (-9.88149940,-0.897503) (-9.86170032,-0.906058) (-9.84190125,-0.914258) (-9.82210218,-0.922100) (-9.80230311,-0.929580) (-9.78250404,-0.936695) (-9.76270497,-0.943444) (-9.74290590,-0.949823) (-9.72310683,-0.955829) (-9.70330776,-0.961461) (-9.68350868,-0.966716) (-9.66370961,-0.971591) (-9.64391054,-0.976086) (-9.62411147,-0.980199) (-9.60431240,-0.983927) (-9.58451333,-0.987269) (-9.56471426,-0.990225) (-9.54491519,-0.992792) (-9.52511612,-0.994970) (-9.50531705,-0.996758) (-9.48551797,-0.998156) (-9.46571890,-0.999162) (-9.44591983,-0.999777) (-9.42612076,-0.999999) (-9.40632169,-0.999830) (-9.38652262,-0.999268) (-9.36672355,-0.998315) (-9.34692448,-0.996971) (-9.32712541,-0.995236) (-9.30732633,-0.993110) (-9.28752726,-0.990596) (-9.26772819,-0.987693) (-9.24792912,-0.984403) (-9.22813005,-0.980727) (-9.20833098,-0.976667) (-9.18853191,-0.972223) (-9.16873284,-0.967399) (-9.14893377,-0.962196) (-9.12913469,-0.956615) (-9.10933562,-0.950659) (-9.08953655,-0.944331) (-9.06973748,-0.937632) (-9.04993841,-0.930566) (-9.03013934,-0.923136) (-9.01034027,-0.915343) (-8.99054120,-0.907191) (-8.97074213,-0.898684) (-8.95094306,-0.889825) (-8.93114398,-0.880617) (-8.91134491,-0.871063) (-8.89154584,-0.861169) (-8.87174677,-0.850936) (-8.85194770,-0.840370) (-8.83214863,-0.829475) (-8.81234956,-0.818254) (-8.79255049,-0.806713) (-8.77275142,-0.794856) (-8.75295234,-0.782687) (-8.73315327,-0.770211) (-8.71335420,-0.757433) (-8.69355513,-0.744358) (-8.67375606,-0.730992) (-8.65395699,-0.717339) (-8.63415792,-0.703405) (-8.61435885,-0.689195) (-8.59455978,-0.674715) (-8.57476070,-0.659970) (-8.55496163,-0.644967) (-8.53516256,-0.629711) (-8.51536349,-0.614208) (-8.49556442,-0.598464) (-8.47576535,-0.582486) (-8.45596628,-0.566279) (-8.43616721,-0.549851) (-8.41636814,-0.533207) (-8.39656907,-0.516354) (-8.37676999,-0.499298) (-8.35697092,-0.482047) (-8.33717185,-0.464607) (-8.31737278,-0.446984) (-8.29757371,-0.429187) (-8.27777464,-0.411221) (-8.25797557,-0.393094) (-8.23817650,-0.374813) (-8.21837743,-0.356385) (-8.19857835,-0.337817) (-8.17877928,-0.319117) (-8.15898021,-0.300292) (-8.13918114,-0.281349) (-8.11938207,-0.262296) (-8.09958300,-0.243140) (-8.07978393,-0.223888) (-8.05998486,-0.204549) (-8.04018579,-0.185130) (-8.02038671,-0.165638) (-8.00058764,-0.146081) (-7.98078857,-0.126467) (-7.96098950,-0.106804) (-7.94119043,-0.087098) (-7.92139136,-0.067359) (-7.90159229,-0.047593) (-7.88179322,-0.027808) (-7.86199415,-0.008012) (-7.84219508,0.011786) (-7.82239600,0.031580) (-7.80259693,0.051362) (-7.78279786,0.071124) (-7.76299879,0.090857) (-7.74319972,0.110555) (-7.72340065,0.130210) (-7.70360158,0.149814) (-7.68380251,0.169359) (-7.66400344,0.188837) (-7.64420436,0.208242) (-7.62440529,0.227565) (-7.60460622,0.246799) (-7.58480715,0.265936) (-7.56500808,0.284968) (-7.54520901,0.303890) (-7.52540994,0.322691) (-7.50561087,0.341367) (-7.48581180,0.359909) (-7.46601273,0.378309) (-7.44621365,0.396561) (-7.42641458,0.414658) (-7.40661551,0.432592) (-7.38681644,0.450357) (-7.36701737,0.467945) (-7.34721830,0.485350) (-7.32741923,0.502564) (-7.30762016,0.519582) (-7.28782109,0.536396) (-7.26802201,0.552999) (-7.24822294,0.569386) (-7.22842387,0.585550) (-7.20862480,0.601484) (-7.18882573,0.617182) (-7.16902666,0.632638) (-7.14922759,0.647846) (-7.12942852,0.662801) (-7.10962945,0.677495) (-7.08983037,0.691924) (-7.07003130,0.706082) (-7.05023223,0.719963) (-7.03043316,0.733562) (-7.01063409,0.746873) (-6.99083502,0.759892) (-6.97103595,0.772612) (-6.95123688,0.785030) (-6.93143781,0.797140) (-6.91163874,0.808938) (-6.89183966,0.820418) (-6.87204059,0.831577) (-6.85224152,0.842410) (-6.83244245,0.852913) (-6.81264338,0.863081) (-6.79284431,0.872911) (-6.77304524,0.882399) (-6.75324617,0.891541) (-6.73344710,0.900333) (-6.71364802,0.908773) (-6.69384895,0.916856) (-6.67404988,0.924580) (-6.65425081,0.931942) (-6.63445174,0.938938) (-6.61465267,0.945566) (-6.59485360,0.951823) (-6.57505453,0.957708) (-6.55525546,0.963217) (-6.53545638,0.968348) (-6.51565731,0.973100) (-6.49585824,0.977470) (-6.47605917,0.981457) (-6.45626010,0.985060) (-6.43646103,0.988276) (-6.41666196,0.991105) (-6.39686289,0.993546) (-6.37706382,0.995597) (-6.35726475,0.997257) (-6.33746567,0.998527) (-6.31766660,0.999406) (-6.29786753,0.999892) (-6.27806846,0.999987) (-6.25826939,0.999690) (-6.23847032,0.999000) (-6.21867125,0.997920) (-6.19887218,0.996448) (-6.17907311,0.994585) (-6.15927403,0.992333) (-6.13947496,0.989691) (-6.11967589,0.986662) (-6.09987682,0.983246) (-6.08007775,0.979444) (-6.06027868,0.975259) (-6.04047961,0.970691) (-6.02068054,0.965743) (-6.00088147,0.960416) (-5.98108239,0.954713) (-5.96128332,0.948635) (-5.94148425,0.942186) (-5.92168518,0.935367) (-5.90188611,0.928182) (-5.88208704,0.920633) (-5.86228797,0.912723) (-5.84248890,0.904455) (-5.82268983,0.895832) (-5.80289076,0.886859) (-5.78309168,0.877538) (-5.76329261,0.867872) (-5.74349354,0.857867) (-5.72369447,0.847525) (-5.70389540,0.836852) (-5.68409633,0.825850) (-5.66429726,0.814524) (-5.64449819,0.802879) (-5.62469912,0.790919) (-5.60490004,0.778650) (-5.58510097,0.766075) (-5.56530190,0.753200) (-5.54550283,0.740029) (-5.52570376,0.726569) (-5.50590469,0.712823) (-5.48610562,0.698799) (-5.46630655,0.684500) (-5.44650748,0.669933) (-5.42670840,0.655103) (-5.40690933,0.640017) (-5.38711026,0.624680) (-5.36731119,0.609098) (-5.34751212,0.593277) (-5.32771305,0.577223) (-5.30791398,0.560943) (-5.28811491,0.544444) (-5.26831584,0.527731) (-5.24851677,0.510811) (-5.22871769,0.493691) (-5.20891862,0.476377) (-5.18911955,0.458877) (-5.16932048,0.441196) (-5.14952141,0.423343) (-5.12972234,0.405324) (-5.10992327,0.387146) (-5.09012420,0.368816) (-5.07032513,0.350342) (-5.05052605,0.331730) (-5.03072698,0.312989) (-5.01092791,0.294124) (-4.99112884,0.275144) (-4.97132977,0.256057) (-4.95153070,0.236869) (-4.93173163,0.217588) (-4.91193256,0.198222) (-4.89213349,0.178778) (-4.87233441,0.159264) (-4.85253534,0.139688) (-4.83273627,0.120057) (-4.81293720,0.100379) (-4.79313813,0.080661) (-4.77333906,0.060912) (-4.75353999,0.041139) (-4.73374092,0.021350) (-4.71394185,0.001553) (-4.69414278,-0.018245) (-4.67434370,-0.038036) (-4.65454463,-0.057812) (-4.63474556,-0.077565) (-4.61494649,-0.097288) (-4.59514742,-0.116973) (-4.57534835,-0.136612) (-4.55554928,-0.156197) (-4.53575021,-0.175722) (-4.51595114,-0.195177) (-4.49615206,-0.214556) (-4.47635299,-0.233850) (-4.45655392,-0.253053) (-4.43675485,-0.272157) (-4.41695578,-0.291154) (-4.39715671,-0.310037) (-4.37735764,-0.328799) (-4.35755857,-0.347431) (-4.33775950,-0.365928) (-4.31796042,-0.384281) (-4.29816135,-0.402483) (-4.27836228,-0.420528) (-4.25856321,-0.438407) (-4.23876414,-0.456115) (-4.21896507,-0.473644) (-4.19916600,-0.490988) (-4.17936693,-0.508138) (-4.15956786,-0.525090) (-4.13976879,-0.541836) (-4.11996971,-0.558370) (-4.10017064,-0.574684) (-4.08037157,-0.590774) (-4.06057250,-0.606631) (-4.04077343,-0.622251) (-4.02097436,-0.637628) (-4.00117529,-0.652754) (-3.98137622,-0.667624) (-3.96157715,-0.682233) (-3.94177807,-0.696574) (-3.92197900,-0.710642) (-3.90217993,-0.724431) (-3.88238086,-0.737937) (-3.86258179,-0.751153) (-3.84278272,-0.764075) (-3.82298365,-0.776697) (-3.80318458,-0.789015) (-3.78338551,-0.801024) (-3.76358643,-0.812718) (-3.74378736,-0.824094) (-3.72398829,-0.835147) (-3.70418922,-0.845873) (-3.68439015,-0.856267) (-3.66459108,-0.866325) (-3.64479201,-0.876044) (-3.62499294,-0.885420) (-3.60519387,-0.894448) (-3.58539480,-0.903126) (-3.56559572,-0.911449) (-3.54579665,-0.919416) (-3.52599758,-0.927022) (-3.50619851,-0.934264) (-3.48639944,-0.941141) (-3.46660037,-0.947648) (-3.44680130,-0.953784) (-3.42700223,-0.959546) (-3.40720316,-0.964932) (-3.38740408,-0.969940) (-3.36760501,-0.974568) (-3.34780594,-0.978813) (-3.32800687,-0.982675) (-3.30820780,-0.986152) (-3.28840873,-0.989242) (-3.26860966,-0.991944) (-3.24881059,-0.994258) (-3.22901152,-0.996181) (-3.20921245,-0.997715) (-3.18941337,-0.998857) (-3.16961430,-0.999607) (-3.14981523,-0.999966) (-3.13001616,-0.999933) (-3.11021709,-0.999508) (-3.09041802,-0.998691) (-3.07061895,-0.997482) (-3.05081988,-0.995883) (-3.03102081,-0.993893) (-3.01122173,-0.991514) (-2.99142266,-0.988746) (-2.97162359,-0.985590) (-2.95182452,-0.982048) (-2.93202545,-0.978121) (-2.91222638,-0.973811) (-2.89242731,-0.969119) (-2.87262824,-0.964047) (-2.85282917,-0.958597) (-2.83303009,-0.952771) (-2.81323102,-0.946572) (-2.79343195,-0.940002) (-2.77363288,-0.933063) (-2.75383381,-0.925759) (-2.73403474,-0.918092) (-2.71423567,-0.910064) (-2.69443660,-0.901680) (-2.67463753,-0.892943) (-2.65483846,-0.883856) (-2.63503938,-0.874422) (-2.61524031,-0.864645) (-2.59544124,-0.854530) (-2.57564217,-0.844079) (-2.55584310,-0.833298) (-2.53604403,-0.822190) (-2.51624496,-0.810760) (-2.49644589,-0.799012) (-2.47664682,-0.786950) (-2.45684774,-0.774580) (-2.43704867,-0.761907) (-2.41724960,-0.748935) (-2.39745053,-0.735669) (-2.37765146,-0.722115) (-2.35785239,-0.708278) (-2.33805332,-0.694163) (-2.31825425,-0.679777) (-2.29845518,-0.665123) (-2.27865610,-0.650209) (-2.25885703,-0.635040) (-2.23905796,-0.619622) (-2.21925889,-0.603962) (-2.19945982,-0.588064) (-2.17966075,-0.571936) (-2.15986168,-0.555584) (-2.14006261,-0.539014) (-2.12026354,-0.522233)};
+\end{scope}
+\end{tikzpicture}
+\caption{Po lewej $y=\cos(\log x)$, $0<x\le1$ (powiększenie zakresu od $x=e^{-12}$ do $x=0{,}12$); oscylacje zagęszczają się przy punkcie osobliwym. Po prawej podstawienie $t=\log x$ daje zwykłą funkcję $\cos t$.}
+\label{rrz:fig:logarithmic-oscillations}
+\end{figure}
+\FloatBarrier
+
+
+\begin{przyklad}[Sklejanie rozwiązań przez punkt osobliwy]
+Rozważmy $x^2y''-3xy'+3y=0$ na $\R$.
+Wielomian równania po przekształceniu to
+$z(z-1)-3z+3=(z-1)(z-3)$.
+Na każdej półosi wszystkie rozwiązania są więc
+postaci $y(x)=a_\pm x+b_\pm x^3$, ze stałymi
+$a_\pm,b_\pm\in\mathbb K$.
+Ustalmy $a\in\mathbb K$, weźmy $a_+=a_-=a$,
+niech $b_+,b_-$ będą dowolne, i przyjmijmy $y(0)=0$.
+Iloraz różnicowy $y(x)/x=a+b_\pm x^2$
+dąży do $a$ przy $x\to0$, a dla $x\ne0$ mamy
+$y'(x)=a+3b_\pm x^2$, $y''(x)=6b_\pm x$.
+Stąd $y'$ jest ciągła w zerze, a dla $h\ne0$
+iloraz $(y'(h)-y'(0))/h=3b_\pm h$ dąży do $0$.
+Druga pochodna w zerze istnieje i jest równa $0$,
+a $y''$ jest ciągła. Funkcja jest więc klasy $C^2$ na $\R$.
+Równanie w zerze redukuje się do $3y(0)=0$,
+które również zachodzi. Widzimy, że możliwe jest
+w tym przykładzie przedłużenie przez zero,
+lecz dane $y(0)=0$, $y'(0)=a$ nie wyznaczają
+jednego rozwiązania: parametry $b_+,b_-$
+pozostają dowolne.
+\end{przyklad}
+
+\paragraph{Podsumowanie.}
+Redukcja do układu towarzyszącego daje globalne
+istnienie rozwiązań regularnych liniowych równań
+wyższych rzędów. Wrońskian sprawdza niezależność
+rozwiązań jednorodnych, a redukcja rzędu i metoda
+współczynników nieoznaczonych pozwalają
+konstruować rozwiązania w szczególnych przypadkach.
+Równania Eulera--Cauchy'ego na każdej półosi
+sprowadzamy do stałych współczynników;
+w zerze mogą występować istotne osobliwości.
+W następnym rozdziale omówimy rozwiązania
+szeregowe i punkty osobliwe regularne.

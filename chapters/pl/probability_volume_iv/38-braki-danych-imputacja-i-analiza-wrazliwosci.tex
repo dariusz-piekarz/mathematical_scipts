@@ -1,0 +1,781 @@
+\chapter{Braki danych: mechanizmy, identyfikacja, imputacja i analiza wrażliwości}
+\label{ch:rp4-38-missing-data}
+\providecommand{\atlasref}[2]{#2}
+\paragraph{Powiązania i odsyłacze.}
+Podstawowe mechanizmy brakowania wprowadziliśmy
+w rozdziale~\ref{ch:eksperyment}. W rozdziale
+\ref{ch:causal-ab} udowodniono identyfikację przez
+standaryzację, ważenie i podwójną odporność.
+Tutaj rozszerzamy te konstrukcje na brak obserwacji,
+a także omawiamy wiarygodność danych niepełnych,
+imputację i brak identyfikacji przy MNAR.
+
+\section{Maski obserwacji i mechanizm brakowania}
+
+\begin{definicja}[Dane pełne i obserwowane]
+Niech $W=(W_1,\ldots,W_p)$ oznacza wektor danych pełnych
+o wartościach w iloczynie przestrzeni standardowych
+borelowskich. Niech $R=(R_1,\ldots,R_p)\in\{0,1\}^p$
+będzie maską obserwacji: $R_j=1$ wtedy i tylko wtedy,
+gdy $W_j$ jest obserwowana. Dla ustalonej maski $r$
+piszemy $w=(w_{obs(r)},w_{mis(r)})$, z zachowaniem
+kolejności współrzędnych. Obserwacja to
+para $(R,W_{obs(R)})$, nie wektor z zastąpionymi
+zerem wartościami brakującymi.
+Niech $g(r\mid w)=\Prob(R=r\mid W=w)$
+będzie regularną wersją prawdopodobieństwa
+warunkowego. Rozróżniamy:
+\begin{itemize}
+\item MCAR -- $g(r\mid w)=g(r)$ prawie wszędzie,
+czyli maska jest niezależna od pełnych danych;
+\item MAR -- dla każdej maski $r$ istnieje funkcja
+$g_r(w_{obs(r)})$, taka że
+$g(r\mid w)=g_r(w_{obs(r)})$ prawie wszędzie;
+\item MNAR -- powyższy warunek MAR nie zachodzi:
+nawet po uwzględnieniu współrzędnych obserwowanych
+prawdopodobieństwo danej maski może zależeć od
+wartości nieobserwowanych.
+\end{itemize}
+Warunki formułujemy dla wszystkich dopuszczalnych
+masek; MAR jest własnością mechanizmu dla określonej
+rodziny zmiennych i schematu obserwacji.
+\end{definicja}
+
+\begin{twierdzenie}[Wiarygodność obserwowanych danych i ignorowalność]
+\label{thm:rp4-38-ignorability}
+Załóżmy, że rozkład pełnego wektora ma gęstość
+$f_\theta(w)$ względem miary iloczynowej
+$\mu=\bigotimes_{j=1}^p\mu_j$ (czynniki sigma-skończone).
+Piszemy $\mu_{mis(r)}=\bigotimes_{j:r_j=0}\mu_j$
+oraz analogicznie $\mu_{obs(r)}$; pusty iloczyn
+oznacza jednopunktową przestrzeń z miarą jednostkową.
+Mechanizm brakowania zależy od parametru $\psi$
+i ma prawdopodobieństwa $g_\psi(r\mid w)$.
+Gęstość obserwacji $(r,w_{obs(r)})$ względem miary
+zliczającej na maskach i odpowiednich miar
+iloczynowych po obserwowanych współrzędnych wynosi
+\[
+ L_{\theta,\psi}(r,w_{obs(r)})
+ =\int_{\mathsf X_{mis(r)}}
+     f_\theta(w_{obs(r)},z)g_\psi(r\mid w_{obs(r)},z)
+                    \,\dd\mu_{mis(r)}(z).
+\]
+Jeżeli mechanizm jest MAR dla wszystkich modeli pełnych danych z rozważanej rodziny, to
+\[
+ L_{\theta,\psi}(r,w_{obs(r)})
+ =g_{\psi,r}(w_{obs(r)})\,f_{\theta,obs(r)}(w_{obs(r)}).
+\]
+Przy rozdzielonej przestrzeni parametrów
+$\Theta\times\Psi$ wnioskowanie metodą największej
+wiarygodności o $\theta$ można prowadzić na podstawie
+samego czynnika marginalnego. Jeżeli ponadto priory
+dla $\theta$ i $\psi$ są niezależne, posterior
+marginalny $\theta$ także zależy od danych przez
+ten czynnik (o ile posterior jest dobrze określony).
+\end{twierdzenie}
+\begin{proof}
+Dla ustalonej maski i borelowskiego zbioru $B$
+w przestrzeni obserwowanych współrzędnych
+prawdopodobieństwo zdarzenia
+$R=r,\ W_{obs(r)}\in B$ wynosi z warunkowania
+\[
+ \int_{B\times\mathsf X_{mis(r)}}
+ f_\theta(w)g_\psi(r\mid w)\,\dd\mu(w).
+\]
+Tonelli (nieujemne funkcje) pozwala najpierw
+scałkować po brakujących współrzędnych.
+Otrzymujemy gęstość podaną w twierdzeniu.
+Przy MAR czynnik mechanizmu jest stały względem
+zmiennej całkowania i wychodzi przed całkę;
+pozostała całka jest gęstością marginalną.
+Dla niezależnych jednostek wiarygodność jest
+iloczynem takich czynników, czyli
+$L_{obs}(\theta)L_R(\psi)$.
+Na prostokątnej przestrzeni parametrów
+maksymalizacja po $\theta$ nie zależy od $\psi$
+(o ile czynnik $L_R$ ma dodatnie supremum).
+Przy rozdzielonej mierze a priori posterior
+ma nieznormalizowaną gęstość iloczynu
+$L_{obs}(\theta)\pi_\Theta(\theta)
+L_R(\psi)\pi_\Psi(\psi)$ względem
+odpowiednich miar. Całkując po $\psi$ otrzymujemy
+stały mnożnik, który znika w normalizacji
+posterioru marginalnego $\theta$.
+Jeśli parametry mają wspólne ograniczenia lub
+prior nie rozdziela się, ten argument nie działa.
+\end{proof}
+Ignorowalność wiarygodności nie oznacza, że
+brakujące wartości można pominąć bez zmiany
+marginalnego modelu obserwacji. Całkujemy je
+zgodnie z modelem pełnych danych. Usunięcie
+niepełnych wierszy jest inną procedurą.
+
+\section{Jeden brakujący wynik: przypadki kompletne i identyfikacja}
+
+Niech $X$ będzie zawsze obserwowaną kowariantą,
+$Y$ wynikiem z $\E|Y|<\infty$, a
+$R\in\{0,1\}$ zmienną zero-jedynkową jego obserwacji.
+Dane to $O=(X,R,RY)$, gdzie trzecia współrzędna
+jest używana tylko wtedy, gdy $R=1$
+(i w rachunkach iloczyny z $R=0$ są zerowe).
+Oznaczmy $\pi(x)=\Prob(R=1\mid X=x)$, $m(x)=\E[Y\mid X=x]$.
+Celem jest pełna populacyjna średnia $\theta=\E Y$.
+
+\begin{twierdzenie}[Analiza kompletnych przypadków przy MCAR i MAR]
+Jeżeli $\pi=\Prob(R=1)>0$ i zachodzi MCAR,
+to średnia z kompletnych przypadków ma wartość
+oczekiwaną $\theta$ warunkowo względem każdej
+niezerowej liczby kompletnych przypadków,
+dla niezależnych identycznie rozłożonych jednostek.
+Przy MAR oraz $\E R>0$ (niekoniecznie MCAR)
+\[
+ \E[Y\mid R=1]-\theta
+ =\frac{\Cov(\pi(X),m(X))}{\E\pi(X)}.
+\]
+\end{twierdzenie}
+\begin{proof}
+Przy MCAR wektory wszystkich wskaźników są
+niezależne od wszystkich pełnych wyników, ponieważ
+jednostki są niezależne i w każdej z nich
+$R_i$ jest niezależny od $Y_i$.
+Warunkowo względem danej maski z $k>0$
+kompletnymi przypadkami, ich wyniki są niezależne
+o tym samym rozkładzie co $Y$. Średnia ma
+zatem średnią $\theta$, a jeśli
+$\Var(Y)=\sigma^2<\infty$, wariancję $\sigma^2/k$.
+Uśredniając względem masek o ustalonej liczności
+otrzymujemy twierdzenie warunkowe.
+Dla MAR $R$ i $Y$ są warunkowo niezależne
+względem $X$, więc
+$\E(RY\mid X)=\pi(X)m(X)$.
+Własność wieży daje
+$\E(Y\mid R=1)=\E[\pi(X)m(X)]/\E\pi(X)$.
+Natomiast $\theta=\E m(X)$. Odjęcie tych wartości
+daje podany iloraz kowariancji (zdefiniowanej
+tu przez całkowalność iloczynu, bo $\pi$ jest
+ograniczona).
+\end{proof}
+
+\begin{przyklad}[MAR i obciążenie średniej kompletnych przypadków]
+Niech $X\in\{0,1\}$ będzie symetryczną zmienną
+Bernoulliego, $Y=X$, a
+$\Prob(R=1\mid X=0)=1/4$,
+$\Prob(R=1\mid X=1)=3/4$.
+Wtedy MAR zachodzi, pełna średnia wynosi $1/2$,
+a wśród kompletnych przypadków
+$\E(Y\mid R=1)=(1/2)(3/4)/(1/2)=3/4$.
+Zatem analiza bez korekty jest obciążona
+mimo braku zależności maski od $Y$ po
+uwzględnieniu $X$.
+\end{przyklad}
+
+\begin{wniosek}[CTG średniej kompletnych przypadków przy MCAR]
+Przy niezależnych identycznie rozłożonych jednostkach,
+MCAR, $\pi>0$ i skończonej wariancji $\sigma^2$,
+niech $\widehat\theta_{CC}=\sum_iR_iY_i/\sum_iR_i$
+na zdarzeniu dodatniego mianownika. Wtedy
+\[
+ \sqrt n(\widehat\theta_{CC}-\theta)
+ \Rightarrow\Normal(0,\sigma^2/\pi).
+\]
+\end{wniosek}
+\begin{proof}
+Prawdopodobieństwo braku kompletnych obserwacji
+wynosi $(1-\pi)^n\to0$.
+Po odjęciu $\theta$ w ilorazie
+\[
+ \sqrt n(\widehat\theta_{CC}-\theta)
+ =\frac{n^{-1/2}\sum_i R_i(Y_i-\theta)}
+        {n^{-1}\sum_i R_i}.
+\]
+Licznik ma przez MCAR scentrowane iid składniki
+o wariancji $\E R_i(Y_i-\theta)^2=\pi\sigma^2$,
+więc CTG daje granicę $\Normal(0,\pi\sigma^2)$.
+Mianownik zbiega prawie na pewno do $\pi>0$,
+a Slutsky daje wskazaną wariancję.
+\end{proof}
+
+\section{Ważenie i uzupełnianie modelową średnią}
+
+\begin{twierdzenie}[Identyfikacja średniej przy MAR]
+\label{thm:rp4-38-id}
+Jeżeli $R$ i $Y$ są warunkowo niezależne względem
+$X$, $\pi(X)>0$ prawie na pewno i $\E|Y|<\infty$,
+to $m(X)=\E[Y\mid X,R=1]$ prawie na pewno i
+\[
+ \theta=\E m(X)=\E\frac{RY}{\pi(X)}.
+\]
+Wielkość ważona jest całkowalna, ale nie musi
+mieć skończonej wariancji.
+\end{twierdzenie}
+\begin{proof}
+Warunkowa niezależność daje
+$\E(RY\mid X)=\pi(X)m(X)$, a przez dodatniość
+można podzielić przez $\pi(X)$, co identyfikuje
+średnią z danych kompletnych warunkowo względem $X$.
+Najpierw dla zmiennej nieujemnej
+$R|Y|/\pi(X)$ (przez obcięcie odwrotności i
+zbieżność monotoniczną) dostajemy
+$\E[R|Y|/\pi(X)\mid X]=\E(|Y|\mid X)$,
+więc jej średnia jest skończona.
+Następnie warunkujemy ważoną zmienną ze znakiem
+i stosujemy własność wieży. Nie wynika stąd
+skończoność drugiego momentu, który wymaga
+całkowalności $\E(Y^2\mid X)/\pi(X)$.
+\end{proof}
+
+\begin{twierdzenie}[Ważenie Horvitza--Thompsona i normalizowane ważenie Hájeka]
+\label{thm:rp4-38-ipw}
+Dla iid obserwacji przy MAR, znanym prawdopodobieństwie
+$\pi(X)>0$ i
+$\E[Y^2/\pi(X)]<\infty$ mamy
+\[
+ \widehat\theta_{HT}=\frac1n\sum_i \frac{R_iY_i}{\pi(X_i)}
+\]
+nieobciążony dla $\theta$ oraz
+$\sqrt n(\widehat\theta_{HT}-\theta)
+\Rightarrow\Normal(0,V_{HT})$, gdzie
+$V_{HT}=\E[Y^2/\pi(X)]-\theta^2$.
+Jeśli dodatkowo $\E[1/\pi(X)]<\infty$, to dla
+\[
+ \widehat\theta_H=\frac{\sum_i R_iY_i/\pi(X_i)}
+                            {\sum_i R_i/\pi(X_i)}
+\]
+zachodzi
+\[
+ \sqrt n(\widehat\theta_H-\theta)
+ =\frac1{\sqrt n}\sum_i\frac{R_i(Y_i-\theta)}{\pi(X_i)}
+       +o_\Prob(1)\Rightarrow\Normal(0,V_H),
+ \quad V_H=\E[(Y-\theta)^2/\pi(X)].
+\]
+\end{twierdzenie}
+\begin{proof}
+Identyfikacja daje średnią składnika HT równą
+$\theta$. Z warunkowej niezależności
+$\E[R Y^2/\pi(X)^2\mid X]=\E(Y^2\mid X)/\pi(X)$.
+Stąd drugi moment i wariancja; niezależność
+jednostek pozwala zastosować CTG.
+Ponadto $\E R/\pi(X)=1$ z warunkowania,
+więc średnia mianownika estymatora Hájeka dąży
+prawie na pewno do jedności. Prawdopodobieństwo
+zerowego mianownika zanika.
+Po odjęciu $\theta$ mamy dokładny iloraz
+sumy scentrowanych ważonych wyników i tego
+mianownika. Składniki licznika mają średnią zero
+i skończoną wariancję pod podanymi warunkami
+z nierówności $(Y-\theta)^2\le2Y^2+2\theta^2$.
+Ich drugi moment z warunkowania to $V_H$.
+CTG, ciasność licznika i zbieżność mianownika
+dają reprezentację i granicę.
+\end{proof}
+
+\begin{stwierdzenie}[Imputacja średnią modelową]
+Przy MAR, znanej prawdziwej funkcji $m$ i
+skończonym drugim momencie $Y$, definiujemy
+$Y^{imp}=RY+(1-R)m(X)$.
+Wtedy $\E Y^{imp}=\theta$ oraz
+\[
+ \Var(Y^{imp})=\Var(m(X))+\E[\pi(X)\sigma^2(X)],
+ \qquad \sigma^2(X)=\Var(Y\mid X).
+\]
+W szczególności typowa imputacja deterministyczna
+nie zachowuje wariancji pełnych wyników
+$\Var(Y)=\Var(m(X))+\E\sigma^2(X)$.
+\end{stwierdzenie}
+\begin{proof}
+Wielkość uzupełniona to
+$m(X)+R(Y-m(X))$. Warunkowo względem $X$,
+drugi składnik ma średnią zero przez MAR
+i definicję regresji; jego drugi moment to
+$\pi(X)\sigma^2(X)$ z niezależności warunkowej.
+Stąd średnia, a wzór wariancji wynika z
+całkowitej wariancji.
+\end{proof}
+Gdy $m$ trzeba oszacować, analiza uzupełnionych
+wartości tak, jakby rzeczywiście je zaobserwowano,
+nie uwzględnia niepewności estymowanej funkcji.
+
+\begin{przyklad}[Jednokrotne uzupełnienie średnią z kompletnych danych]
+Niech w próbie $n$ jednostek $k\ge2$ wyników
+będzie znanych. Wstawiamy średnią $\bar Y_{obs}$
+w każdy z $n-k$ braków. Średnia pełnego
+sztucznego zbioru pozostaje $\bar Y_{obs}$,
+ale suma odchyleń kwadratowych jest taka sama
+jak w $k$ rzeczywiście obserwowanych wynikach.
+Wariancja z mianownikiem $n-1$ wynosi zatem
+$(k-1)/(n-1)$ razy wariancja kompletnych wyników
+z mianownikiem $k-1$. Skrócenie przedziału
+nie wynika z pozyskania nowej informacji.
+\end{przyklad}
+
+\section{Podwójna odporność i oszacowanie niepewności}
+
+\begin{twierdzenie}[Podwójnie odporny wynik dla niepełnych danych]
+\label{thm:rp4-38-dr}
+Przy założeniach MAR i dodatniości, dla ustalonych
+mierzalnych funkcji pomocniczych $\widetilde\pi>0$,
+$\widetilde m$, o ile wszystkie składniki są
+całkowalne, definiujemy
+\[
+ \phi(O;\widetilde\pi,\widetilde m)=
+  \widetilde m(X)+\frac R{\widetilde\pi(X)}
+                               (Y-\widetilde m(X)).
+\]
+Zachodzi dokładna identyczność
+\[
+ \E\phi-\theta=
+ \E\left[\frac{\widetilde\pi(X)-\pi(X)}
+                  {\widetilde\pi(X)}
+                  (\widetilde m(X)-m(X))\right].
+\]
+W szczególności $\E\phi=\theta$ przy poprawnym
+$\widetilde\pi=\pi$ albo poprawnym
+$\widetilde m=m$ prawie na pewno.
+\end{twierdzenie}
+\begin{proof}
+Z MAR, warunkowa średnia wyniku to
+$\widetilde m+\pi(m-\widetilde m)/\widetilde\pi$,
+z wszystkimi funkcjami obliczonymi w $X$.
+Odejmując $m$ otrzymujemy
+$(1-\pi/\widetilde\pi)(\widetilde m-m)$,
+a po uśrednieniu identyczność.
+\end{proof}
+
+\begin{twierdzenie}[Asymptotyka estymatora z podziałem próby]
+\label{thm:rp4-38-aipw}
+Załóżmy MAR, $|Y|\le M$ i $\pi(X)\ge\eta>0$
+prawie na pewno. Podzielmy indeksy na ustaloną
+liczbę $K\ge2$ podprób $I_k$ o proporcjach
+oddalonych od zera. Funkcje $\widehat\pi_k,\widehat m_k$
+oszacujmy z obserwacji spoza $I_k$, z obcięciem
+do $[\eta,1]$ oraz $[-M,M]$.
+Załóżmy dla każdego $k$, w normach $L^2(P_X)$,
+\[
+ \|\widehat\pi_k-\pi\|_2=o_\Prob(1),\qquad
+ \|\widehat m_k-m\|_2=o_\Prob(1),\qquad
+ \|\widehat\pi_k-\pi\|_2\|\widehat m_k-m\|_2
+       =o_\Prob(n^{-1/2}).
+\]
+Wówczas dla
+$\widehat\theta=n^{-1}\sum_k\sum_{i\in I_k}
+\phi(O_i;\widehat\pi_k,\widehat m_k)$
+mamy reprezentację
+\[
+ \sqrt n(\widehat\theta-\theta)
+ =\frac1{\sqrt n}\sum_i
+     \left(m(X_i)-\theta+\frac{R_i}{\pi(X_i)}
+                                  (Y_i-m(X_i))\right)+o_\Prob(1)
+ \Rightarrow\Normal(0,V_*),
+\]
+gdzie
+$V_*=\Var(m(X))+\E[\sigma^2(X)/\pi(X)]$.
+Empiryczna wariancja ocen $\phi(O_i;\widehat\pi_k,\widehat m_k)$
+jest zgodna dla $V_*$.
+\end{twierdzenie}
+\begin{proof}
+Oznaczmy $\phi_0(O)=\phi(O;\pi,m)$ i
+$D_k(O)=\phi(O;\widehat\pi_k,\widehat m_k)-\phi_0(O)$.
+Warunkowo względem danych spoza $I_k$ obserwacje
+w tej podpróbie są iid. Dla średniej po nowej
+obserwacji, oznaczanej przez $P D_k$, z poprzedniego
+twierdzenia i Cauchy'ego--Schwarza mamy
+\[
+ |P D_k|\le\eta^{-1}\|\widehat\pi_k-\pi\|_2
+                         \|\widehat m_k-m\|_2
+       =o_\Prob(n^{-1/2}).
+\]
+Porównując składniki ważone, dostajemy
+\[
+ |D_k(O)|\le
+ (1+\eta^{-1})|\widehat m_k(X)-m(X)|
+  +2M\eta^{-2}|\widehat\pi_k(X)-\pi(X)|.
+\]
+Z założonych zbieżności wynika $P D_k^2=o_\Prob(1)$.
+Warunkowa wariancja scentrowanej sumy
+$|I_k|^{-1/2}\sum_{i\in I_k}(D_k(O_i)-P D_k)$
+jest nie większa od $P D_k^2$.
+Warunkowy Czebyszew, obcięcie ograniczenia do
+jedności i uśrednienie dają, że suma ta jest
+$o_\Prob(1)$, dokładnie jak w argumentacji
+cross-fittingu w twierdzeniu~\ref{thm:rp4-31-crossfit}.
+Wobec ustalonej liczby podprób, po przeważeniu
+przez $\sqrt{|I_k|/n}$, suma scentrowana po
+wszystkich podpróbach zanika; suma średnich to
+$\sqrt n\sum_k(|I_k|/n) P D_k=o_\Prob(1)$.
+Otrzymujemy pierwszą reprezentację.
+
+Prawdziwy wynik $\phi_0$ ma średnią $\theta$
+przez twierdzenie~\ref{thm:rp4-38-id}.
+Warunkowo względem $X$ jego część resztowa
+$R(Y-m)/\pi$ ma średnią zero i wariancję
+$\sigma^2(X)/\pi(X)$. Wobec tego wariancja
+wyniku wynosi $V_*$ i z ograniczoności jest
+skończona. Klasyczne CTG daje granicę.
+Dla estymatora wariancji warunkowy Markow daje
+$|I_k|^{-1}\sum_{i\in I_k}D_k(O_i)^2=o_\Prob(1)$,
+gdyż jego warunkowa średnia to $P D_k^2$.
+Sumując po ustalonej liczbie podprób dostajemy
+$\sum_i D_{k(i)}(O_i)^2/n=o_\Prob(1)$.
+Przez Cauchy'ego--Schwarza i ograniczoność ocen,
+empiryczne pierwsze i drugie momenty różnią się
+od momentów opartych na prawdziwym $\phi_0$
+o $o_\Prob(1)$. Silne prawo wielkich liczb dla
+$\phi_0$ i jego kwadratu daje zgodność wariancji.
+\end{proof}
+Przy dodatnim $V_*$ można stosować studentyzację;
+w przypadku zerowej wariancji granica jest zdegenerowana.
+
+\begin{stwierdzenie}[Porównanie wariancji ważenia i korekty wynikowej]
+Przy skończonych odpowiednich momentach i znanych
+prawdziwych funkcjach $\pi,m$,
+\[
+ V_{HT}-V_*=
+ \E\left[\frac{1-\pi(X)}{\pi(X)}m(X)^2\right],\qquad
+ V_H-V_*=
+ \E\left[\frac{1-\pi(X)}{\pi(X)}(m(X)-\theta)^2\right].
+\]
+Obie różnice są nieujemne.
+\end{stwierdzenie}
+\begin{proof}
+Warunkowo względem $X$, $\E(Y^2\mid X)=
+\sigma^2(X)+m(X)^2$. Zatem
+$V_{HT}=\E(\sigma^2/\pi)+\E(m^2/\pi)-\theta^2$.
+Odjęcie $V_*=\E(\sigma^2/\pi)+\E m^2-\theta^2$
+daje pierwszy wynik. Dla Hájeka korzystamy z
+$\E((Y-\theta)^2\mid X)=\sigma^2+(m-\theta)^2$
+i stosujemy analogiczne odjęcie.
+Ponieważ $0<\pi\le1$, obie granice są nieujemne.
+Nie porównujemy tu bezwarunkowo dowolnych
+estymatorów z błędnie dopasowanymi modelami
+ani małopróbkowych ryzyk.
+\end{proof}
+
+\begin{stwierdzenie}[Dolna granica lokalnej wariancji funkcji wpływu przy MAR]
+Przy ograniczonym wyniku i prawdopodobieństwie
+obserwacji $\pi(X)\ge\eta>0$, niech
+$\xi_*(O)=m(X)-\theta+R(Y-m(X))/\pi(X)$.
+Rozważamy klasę scentrowanych, kwadratowalnych
+funkcji wpływu $\xi$ dla estymatorów regularnych
+w tym modelu, spełniających identyczność ścieżkową:
+dla każdego różniczkowalnego jednowymiarowego
+podmodelu MAR o funkcji wyniku $s(O)$, pochodna
+parametru $\theta$ w punkcie wyjściowym wynosi
+$\E[\xi(O)s(O)]$.
+Wtedy
+$\E\xi^2\ge\E\xi_*^2=V_*$.
+\end{stwierdzenie}
+\begin{proof}
+Niech $s_X(x)=m(x)-\theta$ i
+$s_Y(y,x)=(y-m(x))/\pi(x)$.
+Obie funkcje są ograniczone, a
+$\E s_X(X)=0$, $\E[s_Y(Y,X)\mid X]=0$.
+Dla rzeczywistego $t$ dostatecznie małego w module
+rozważamy podmodel zmieniający rozkład $X$
+przez czynnik $1+t s_X(x)$, oraz rozkład
+warunkowy $Y$ przy $X=x$ przez
+$1+t s_Y(y,x)$, pozostawiając mechanizm
+$R\mid X$ niezmieniony. Czynniki są nieujemne
+i znormalizowane przez zerowe średnie; podmodel
+nadal spełnia MAR. Jego obserwowana gęstość
+względem rozkładu wyjściowego mnoży się przez
+$(1+t s_X(X))(1+tR s_Y(Y,X))$,
+gdyż dla $R=0$ warunkowa gęstość $Y$ jest
+scałkowana do jeden. Funkcja wyniku w $t=0$
+wynosi więc $s_X+Rs_Y=\xi_*$.
+Pochodna pełnej średniej w tym podmodelu to
+\[
+ \begin{aligned}
+ \left.\frac{\mathrm d}{\mathrm dt}\theta(t)\right|_{t=0}
+ &=\E[Y(s_X(X)+s_Y(Y,X))]\\
+ &=\Var(m(X))+\E[\sigma^2(X)/\pi(X)]
+   =V_*.
+ \end{aligned}
+\]
+Różniczkowanie pod całką jest dozwolone przez
+ograniczoność, a obliczenie drugiej równości
+wynika z warunkowania względem $X$.
+Dla funkcji wpływu spełniającej warunek ścieżkowy
+mamy zatem $\E[\xi\xi_*]=V_*=\E\xi_*^2$.
+Jeżeli $V_*>0$, Cauchy--Schwarz daje
+$V_*^2\le\E\xi^2\cdot V_*$ i po podzieleniu
+dostajemy tezę; dla $V_*=0$ jest ona trywialna.
+\end{proof}
+To ograniczenie dotyczy klasy spełniającej warunek
+ścieżkowy, a nie dowolnego możliwego estymatora
+bez regularności. Estymator z poprzedniego
+twierdzenia osiąga wariancję $V_*$ przy jego
+warunkach asymptotycznych; regularność względem
+lokalnych zmian modelu wymaga analogicznych
+warunków obowiązujących w tych podmodelach.
+
+\section{Algorytm EM}
+
+\begin{definicja}[Rozkład danych pełnych i krok EM]
+Niech $O$ oznacza zaobserwowaną część danych,
+a $W$ brakującą część. W modelu o wspólnej
+miarze dominującej $\mu_O\otimes\mu_W$
+niech $f_\theta(o,w)$ będzie gęstością pełnych danych
+i $L(\theta;o)=\int_{\mathsf W}f_\theta(o,w)\,\dd\mu_W(w)$
+wiarygodnością obserwowanych danych, gdzie $O$ i $W$
+przyjmują wartości odpowiednio w $\mathsf O$ i $\mathsf W$.
+Przy $L(\theta_t;o)>0$ niech
+$q_t(w)=f_{\theta_t}(o,w)/L(\theta_t;o)$.
+W algorytmie EM definiujemy
+\[
+ Q(\theta\mid\theta_t)=\int_{\mathsf W}
+             \log f_\theta(o,w)q_t(w)\,\dd\mu_W(w)
+\]
+(krok E), następnie wybieramy $\theta_{t+1}$,
+dla którego $Q(\theta_{t+1}\mid\theta_t)
+\ge Q(\theta_t\mid\theta_t)$ (krok M).
+Dla wielu obserwacji można użyć ich łącznej
+gęstości pełnych danych w tym samym zapisie.
+\end{definicja}
+
+\begin{twierdzenie}[Monotoniczność EM]
+Jeśli obie wartości $Q$ w kroku M są skończone,
+a oczekiwane logarytmy są dobrze określone,
+to $L(\theta_{t+1};o)\ge L(\theta_t;o)$.
+Monotoniczność nie oznacza zbieżności do globalnego
+maksimum parametrów.
+\end{twierdzenie}
+\begin{proof}
+Oznaczmy $f_t(w)=f_{\theta_t}(o,w)$,
+$L_t=\int_{\mathsf W} f_t(w)\,\dd\mu_W(w)>0$
+i $q_t=f_t/L_t$. Dla kandydata $\theta$ z
+całkowalnym $\log(f_\theta/f_t)$ względem $q_t$
+mamy
+\[
+ \frac{L(\theta;o)}{L_t}\ge
+ \int_{\{w:f_t(w)>0\}}
+       \frac{f_\theta(o,w)}{f_t(w)}q_t(w)\,\dd\mu_W(w),
+\]
+bo prawą stroną jest część całki po nośniku
+$q_t$ podzielona przez $L_t$.
+Wklęsłość logarytmu i nierówność Jensena dają
+\[
+ \log L(\theta;o)-\log L_t
+ \ge\int_{\mathsf W}\log\left(\frac{f_\theta(o,w)}{f_t(w)}\right)
+                 q_t(w)\,\dd\mu_W(w)
+ =Q(\theta\mid\theta_t)-Q(\theta_t\mid\theta_t).
+\]
+Na $q_t$-zbiorach miary zero iloraz można
+zdefiniować arbitralnie; skończoność założonych
+całek wyklucza problem logarytmu zera
+na zbiorze dodatniej miary $q_t$. Przy kroku M
+prawa strona jest nieujemna, co daje monotoniczność.
+Nie uzyskaliśmy jednak żadnego warunku gwarantującego
+jednoznaczność stacjonarnego punktu ani globalną
+wklęsłość wiarygodności.
+\end{proof}
+
+\begin{przyklad}[EM dla brakujących normalnych wyników]
+Niech $Y_i\sim\Normal(\theta,\sigma^2)$ iid ze
+znaną wariancją i niech mechanizm MCAR będzie
+ignorowalny. Mamy $k>0$ kompletnych wyników
+oraz $m=n-k$ braków. Pod aktualnym parametrem
+$\theta_t$, rozkład warunkowy brakujących
+wyników to niezależne $\Normal(\theta_t,\sigma^2)$.
+Krok E polega na obliczeniu
+$\E_{\theta_t}(Y_i-\theta)^2=\sigma^2+(	heta_t-\theta)^2$
+dla każdego braku.
+Krok M minimalizuje sumę zaobserwowanych kwadratów
+odchyleń i tę oczekiwaną sumę, więc
+$\theta_{t+1}=(\sum_{i:R_i=1}Y_i+m\theta_t)/n$.
+Odejmując $\bar Y_{obs}$, dostajemy
+$\theta_{t+1}-\bar Y_{obs}=(m/n)
+(\theta_t-\bar Y_{obs})$.
+Dla $m<n$ zbieżność jest geometryczna do
+$\bar Y_{obs}$, czyli estymatora największej
+wiarygodności z obserwowanych wyników.
+Jeśli $k=0$, wszystkie kroki pozostają przy
+parametrze początkowym: wiarygodność obserwacji
+nie zawiera informacji o $\theta$.
+\end{przyklad}
+
+\section{Wielokrotna imputacja i niepewność}
+
+\begin{stwierdzenie}[Rozkład całkowitej wariancji przy imputacji bayesowskiej]
+\label{prop:rp4-38-mi}
+Niech $O$ będą obserwowanymi danymi, $W$ częścią
+brakującą, a $Q$ interesującą wielkością losową
+w dobrze określonym modelu bayesowskim.
+Przy skończonym warunkowym drugim momencie
+oznaczmy
+$Q_c(W)=\E(Q\mid O,W)$ oraz
+$U_c(W)=\Var(Q\mid O,W)$.
+Wtedy
+\[
+ \E(Q\mid O)=\E[Q_c(W)\mid O],\qquad
+ \Var(Q\mid O)=\E[U_c(W)\mid O]+\Var(Q_c(W)\mid O).
+\]
+Dla $M\ge2$ niezależnych imputacji
+$W^{(1)},\ldots,W^{(M)}$ z posteriorowego
+rozkładu predykcyjnego $(W\mid O)$,
+niech $Q_j=Q_c(W^{(j)})$, $U_j=U_c(W^{(j)})$.
+Oznaczmy
+\[
+ \bar Q=M^{-1}\sum_j Q_j,\qquad
+ \bar U=M^{-1}\sum_j U_j,\qquad
+ B=\frac1{M-1}\sum_j(Q_j-\bar Q)^2.
+\]
+Wtedy $\bar U+B$ jest nieobciążonym warunkowo względem
+$O$ estymatorem posteriorowej wariancji $Q$,
+a $B/M$ jest nieobciążonym estymatorem warunkowej
+wariancji Monte Carlo estymatora $\bar Q$.
+\end{stwierdzenie}
+\begin{proof}
+Pierwsza formuła to własność wieży.
+Rozpisując $Q-\E(Q\mid O)$ jako
+$(Q-Q_c(W))+(Q_c(W)-\E(Q\mid O))$, otrzymujemy
+zero dla warunkowej średniej członu mieszanego,
+ponieważ pierwszy składnik ma średnią zero
+warunkowo względem $O,W$. Średnie kwadratów
+dają prawo całkowitej wariancji.
+Warunkowo względem $O$ wartości $Q_j,U_j$
+są niezależnie generowane z odpowiadających
+rozkładów. Stąd
+$\E(\bar U\mid O)=\E(U_c\mid O)$ i
+$\E(B\mid O)=\Var(Q_c\mid O)$ z nieobciążoności
+wariancji z próby iid. Ponadto
+$\Var(\bar Q\mid O)=\Var(Q_c\mid O)/M$.
+Wstawiając do rachunku dostajemy tezę.
+\end{proof}
+Wielkość $\bar U+(1+1/M)B$ zawiera dodatkowy
+składnik $B/M$ związany z niepewnością numeryczną
+połączenia skończonej liczby imputacji.
+Jest to forma reguły łączenia Rubina; powyższe
+wyprowadzenie rozdziela dokładną dekompozycję
+posteriorową i błąd Monte Carlo.
+Używanie tej reguły jako częstościowej wariancji
+estymatora i kalibracja małopróbkowa rozkładem
+Studenta wymagają dodatkowych warunków zgodności
+modelu imputacji z modelem analizy i regularności
+estymatorów. Nie twierdzimy, że sama formuła
+zapewnia dokładne częstościowe pokrycie dla
+dowolnej imputacji.
+
+\begin{przyklad}[Wspólna niepewność imputowanych normalnych wyników]
+W modelu normalnym o znanej wariancji $\sigma^2$,
+przy $k$ obserwowanych i $m$ brakujących wynikach,
+niech posterior parametru średniej, oparty na
+obserwacjach, ma wariancję $v$.
+Generujemy wspólną średnią $\theta^*$ z posterioru,
+a następnie $m$ niezależnych
+$\Normal(\theta^*,\sigma^2)$ warunkowo względem
+niej. Dla średniej uzupełnionej próby o rozmiarze
+$n=k+m$ jej wariancja warunkowa względem obserwacji
+jest
+$ m\sigma^2/n^2+(m/n)^2 v$.
+Istotnie, warunkowo względem $\theta^*$ wariancja
+sumy brakujących wyników to $m\sigma^2$,
+a średnia uzupełnionej próby przesuwa się o
+$(m/n)\theta^*$. Prawo całkowitej wariancji
+daje podane dwa składniki.
+Generowanie wszystkich braków z jednej
+wtyczkowej średniej usuwa drugi składnik,
+podając zbyt małą niepewność predykcyjną.
+\end{przyklad}
+
+\section{Braki monotoniczne i analiza wrażliwości}
+
+\begin{twierdzenie}[Ważenie przy monotonicznym ubytku obserwacji]
+Niech $Y_1,\ldots,Y_K$ będą pełnymi wynikami
+jednostki, a $R_j\in\{0,1\}$ maską kolejnych
+obserwacji, z $R_0=1$, $R_j\le R_{j-1}$.
+Niech $H_{j-1}$ zawiera zawsze obserwowane cechy
+i pełną historię wyników do chwili $j-1$ (która
+jest dostępna, jeżeli $R_{j-1}=1$).
+Załóżmy, że warunkowo względem pełnych danych
+$W$ i wcześniejszej obecności w próbie
+\[
+ \Prob(R_j=1\mid R_{j-1}=1,W)
+       =\pi_j(H_{j-1})>0
+\]
+prawie na pewno. Wtedy dla dowolnej całkowalnej
+funkcji $a(W)$ obserwowalnej w pełnych przypadkach
+\[
+ \E\left[\frac{R_K a(W)}
+         {\prod_{j=1}^K\pi_j(H_{j-1})}\right]=\E a(W).
+\]
+\end{twierdzenie}
+\begin{proof}
+Z monotoniczności maski zdarzenie $R_K=1$
+jest równoważne sukcesywnemu pozostaniu w próbie
+we wszystkich terminach. Reguła łańcuchowa
+prawdopodobieństw warunkowych daje
+$\Prob(R_K=1\mid W)=\prod_j\pi_j(H_{j-1})$:
+indukcyjnie mnożymy prawdopodobieństwo pozostania
+do poprzedniego terminu przez warunkowe
+prawdopodobieństwo pozostania w kolejnym.
+Iloczyn jest dodatni z założenia.
+Dla nieujemnego $a$ warunkowanie względem $W$
+daje średnią ważoną równą $a(W)$; dla ogólnej
+funkcji całkowalnej stosujemy argument do obu
+części dodatniej i ujemnej.
+Wartość wagi musi być obliczana tylko dla
+$R_K=1$, gdy cała wymagana historia jest znana.
+\end{proof}
+
+\begin{twierdzenie}[Częściowa identyfikacja przy MNAR]
+Niech $Y\in[\ell,u]$ prawie na pewno,
+$-\infty<\ell<u<\infty$, i $0<\pi=\Prob(R=1)<1$.
+Z samego rozkładu obserwowanych danych bez
+założeń o mechanizmie brakowania wynika ostry
+przedział identyfikacyjny średniej pełnej populacji
+\[
+ \theta\in[\pi\mu_{obs}+(1-\pi)\ell,\,
+            \pi\mu_{obs}+(1-\pi)u],
+ \qquad \mu_{obs}=\E[Y\mid R=1].
+\]
+Każda wartość w tym przedziale jest zgodna z tym
+samym rozkładem obserwacji.
+\end{twierdzenie}
+\begin{proof}
+Własność całkowitej wartości oczekiwanej daje
+$\theta=\pi\mu_{obs}+(1-\pi)\E[Y\mid R=0]$.
+Warunkowa średnia brakujących wyników może należeć
+do całego przedziału $[\ell,u]$, stąd ograniczenie.
+Dla dowolnego $c\in[\ell,u]$ możemy określić
+rozkład pełny następująco: zachowujemy wspólny
+obserwowany rozkład $(R,Y)$ na zdarzeniu $R=1$,
+a na zdarzeniu $R=0$ przyjmujemy $Y=c$.
+Rozkład obserwacji $(R,RY)$ nie zmienia się,
+a brakująca średnia jest dokładnie $c$.
+Stąd każdy punkt podanego zakresu jest osiągalny.
+W przypadku danych z zawsze obserwowanym $X$
+możemy zachować także jego rozkład dla obu masek,
+wybierając brakujący wynik stały w tym samym
+przedziale przy każdym $X$.
+\end{proof}
+
+\begin{stwierdzenie}[Analiza wrażliwości na przesunięcie średniej braków]
+Przy zawsze obserwowanym $X$, $0<\pi(X)<1$
+prawie na pewno, załóżmy
+$\E[Y\mid X,R=0]=m_{obs}(X)+\Delta(X)$,
+gdzie $m_{obs}(x)=\E[Y\mid X=x,R=1]$,
+a $\Delta$ jest zadaną funkcją wrażliwości
+o odpowiedniej całkowalności. Wtedy
+\[
+ \theta=\E m_{obs}(X)+
+           \E[(1-\pi(X))\Delta(X)].
+\]
+W szczególności stałe przesunięcie $\Delta(X)=d$
+zmienia średnią względem modelu MAR o
+$d\Prob(R=0)$.
+\end{stwierdzenie}
+\begin{proof}
+Warunkując względem $X$, rozkładamy wartość
+oczekiwaną $Y$ na dwa zdarzenia maski:
+\[
+ \E(Y\mid X)=\pi(X)m_{obs}(X)
+ +(1-\pi(X))(m_{obs}(X)+\Delta(X)).
+\]
+Po uproszczeniu i uśrednieniu dostajemy wzór.
+Dla stałego $d$ wyłączamy go przed wartość
+oczekiwaną i stosujemy
+$\E(1-\pi(X))=\Prob(R=0)$.
+Funkcja $\Delta$ nie jest identyfikowana z samych
+obserwowanych danych; jest zakresem założenia
+w analizie wrażliwości.
+\end{proof}

@@ -1,0 +1,209 @@
+\chapter{Funkcje pierwotne}
+\label{ma1:ch:primitives}
+
+Dotychczas wyznaczaliśmy pochodną danej funkcji. Teraz odwracamy to zadanie: dla zadanej funkcji $f$ szukamy funkcji $F$, której pochodną jest $f$. Rozróżnimy samo istnienie takiej funkcji, jej niejednoznaczność oraz możliwość zapisania jej za pomocą znanych funkcji elementarnych.
+
+\section{Definicja i jednoznaczność z dokładnością do stałej}
+\begin{definicja}
+\label{ma1:def:primitive}
+Niech $U\subseteq\R$ będzie niepustym zbiorem otwartym, a $f:U\to\R$ funkcją. Funkcję $F:U\to\R$ różniczkowalną na $U$ nazywamy funkcją pierwotną funkcji $f$ na $U$, jeśli
+\[
+ F'(x)=f(x)\qquad(x\in U).
+\]
+\end{definicja}
+W pierwszej kolejności będziemy rozpatrywać otwarte przedziały. W osobnym kontekście dla $a,b\in\R$, $a<b$, oraz $f:[a,b]\to\R$ można rozważać funkcję pierwotną $F:[a,b]\to\R$ ciągłą na $[a,b]$, różniczkowalną na $(a,b)$ i spełniającą $F'(x)=f(x)$ dla wszystkich $x\in(a,b)$. Wzmocniona konwencja wymaga dodatkowo istnienia pochodnych jednostronnych $F'_+(a),F'_-(b)\in\R$ oraz równości $F'_+(a)=f(a)$ i $F'_-(b)=f(b)$. Nie utożsamiamy tych dwóch konwencji. W powyższej definicji i w następnych twierdzeniach dotyczących dziedzin otwartych nie używamy pochodnych na ich brzegu.
+
+\begin{twierdzenie}
+\label{ma1:thm:primitive-uniqueness}
+Niech $I\subseteq\R$ będzie niepustym otwartym przedziałem, $f:I\to\R$ i niech $F:I\to\R$ będzie funkcją pierwotną $f$ na $I$. Wszystkie funkcje pierwotne $f$ na $I$ mają postać
+\[
+ F+C,\qquad C\in\R,
+\]
+gdzie $F+C:I\to\R$ oznacza funkcję $x\mapsto F(x)+C$.
+\end{twierdzenie}
+\begin{proof}
+Jeżeli $G:I\to\R$ jest drugą funkcją pierwotną $f$ na $I$, to z liniowości pochodnej (twierdzenie \ref{ma1:thm:derivative-algebra}) mamy $(G-F)'=G'-F'=0$ na $I$. Dla dowolnych $u,v\in I$, $u<v$, odcinek $[u,v]$ zawiera się w $I$. Ograniczenie funkcji $G-F$ do $[u,v]$ jest ciągłe na tym odcinku i różniczkowalne w jego wnętrzu. Z twierdzenia Lagrange'a \ref{ma1:thm:lagrange} istnieje $c\in(u,v)$ takie, że
+\[
+ (G-F)(v)-(G-F)(u)=(v-u)(G-F)'(c)=0.
+\]
+Wobec dowolności $u,v$ funkcja $G-F$ jest stała na $I$, czyli istnieje $C\in\R$ takie, że $G(x)=F(x)+C$ dla każdego $x\in I$. Odwrotnie, dla każdego $C\in\R$ mamy $(F+C)'=F'+0=f$ na $I$, więc każda funkcja tej postaci jest pierwotna.
+\end{proof}
+Jest to także bezpośrednie zastosowanie wniosku \ref{ma1:cor:equal-derivatives}.
+
+\begin{wniosek}[Warunek początkowy]
+\label{ma1:cor:primitive-normalization}
+Niech $I\subseteq\R$ będzie niepustym otwartym przedziałem, a $f:I\to\R$ funkcją mającą funkcję pierwotną na $I$. Dla dowolnych $x_0\in I$ oraz $y_0\in\R$ istnieje dokładnie jedna funkcja pierwotna $G:I\to\R$ funkcji $f$ na $I$ spełniająca $G(x_0)=y_0$.
+\end{wniosek}
+\begin{proof}
+Wybieramy funkcję pierwotną $F:I\to\R$ funkcji $f$ na $I$. Definiujemy $G:I\to\R$ wzorem $G(x)=F(x)-F(x_0)+y_0$ dla $x\in I$. Jest to funkcja pierwotna na mocy twierdzenia \ref{ma1:thm:primitive-uniqueness}, a podstawienie $x=x_0$ daje $G(x_0)=y_0$. Jeśli $G_1,G_2:I\to\R$ są funkcjami pierwotnymi spełniającymi ten warunek, to $G_1-G_2$ jest stała na $I$ z tego samego twierdzenia; jej wartość w $x_0$ wynosi zero, więc $G_1=G_2$ na całym $I$.
+\end{proof}
+
+\begin{center}
+\begin{tikzpicture}[x=1.4cm,y=.85cm,>=Stealth]
+ \draw[->] (-1.8,0)--(2.4,0) node[right] {$x$};
+ \draw[->] (0,-1.5)--(0,5.5) node[above] {$y$};
+ \draw[blue!65!black,thick,domain=-1.6:1.6,samples=90] plot (\x,{\x*\x});
+ \draw[green!45!black,thick,domain=-1.6:1.6,samples=90] plot (\x,{\x*\x+2});
+ \draw[orange!85!black,thick,domain=-1.6:1.6,samples=90] plot (\x,{\x*\x-1});
+ \draw[gray,dashed] (1,-1.3)--(1,4.6);
+ \fill[blue!65!black] (1,1) circle (1.7pt);
+ \fill[green!45!black] (1,3) circle (1.7pt);
+ \fill[orange!85!black] (1,0) circle (1.7pt);
+ \draw[blue!65!black] (.65,.3)--(1.35,1.7);
+ \draw[green!45!black] (.65,2.3)--(1.35,3.7);
+ \draw[orange!85!black] (.65,-.7)--(1.35,.7);
+ \node[right,blue!65!black] at (1.6,2.56) {$F(x)=x^2$};
+ \node[right,green!45!black] at (1.6,4.56) {$F(x)+2$};
+ \node[right,orange!85!black] at (1.6,1.56) {$F(x)-1$};
+ \node[below right] at (1,-1.2) {$x_0=1$};
+\end{tikzpicture}
+
+\small Rysunek: trzy funkcje pierwotne funkcji $f(x)=2x$. W tym samym punkcie $x_0=1$ mają styczne o identycznym nachyleniu, lecz różne wartości. Warunek początkowy wybiera dokładnie jeden wykres z rodziny przesunięć pionowych.
+\end{center}
+
+\section{Dziedzina funkcji pierwotnej}
+\begin{stwierdzenie}
+\label{ma1:prop:primitive-components}
+Niech $U\subseteq\R$ będzie niepustym zbiorem otwartym, $f:U\to\R$ i niech $F:U\to\R$ będzie funkcją pierwotną $f$ na $U$. Dla każdej funkcji pierwotnej $G:U\to\R$ funkcji $f$ na $U$ różnica $G-F$ jest stała na każdym maksymalnym otwartym przedziale $J\subseteq U$. Stałe na różnych takich przedziałach można wybierać niezależnie.
+\end{stwierdzenie}
+\begin{proof}
+Dla $x\in U$ oznaczmy przez $J_x\subseteq U$ sumę mnogościową wszystkich otwartych przedziałów zawartych w $U$ i zawierających $x$. Rodzina tych przedziałów jest niepusta z otwartości $U$. Zbiór $J_x$ jest otwarty i jest przedziałem: jeśli $u,v\in J_x$, $u<v$, to istnieją przedziały zawarte w $U$, zawierające odpowiednio $u,x$ oraz $v,x$. Dla każdego $t\in[u,v]$, jeśli $t\le x$, to $u\le t\le x$, a jeśli $t\ge x$, to $x\le t\le v$. W pierwszym przypadku $t$ należy do przedziału zawierającego $u,x$, a w drugim do przedziału zawierającego $x,v$. Zatem $[u,v]\subseteq J_x$. Otrzymany przedział jest maksymalny z konstrukcji. Dwa różne maksymalne przedziały nie mogą się przecinać: gdyby miały punkt wspólny, ich suma mnogościowa byłaby otwartym przedziałem zawartym w $U$, a maksymalność obu wymuszałaby ich równość. Każdy punkt $x\in U$ należy więc do dokładnie jednego z nich, mianowicie do $J_x$.
+
+Dla dowolnej funkcji pierwotnej $G:U\to\R$ funkcji $f$ na każdym takim przedziale $J$ stosujemy twierdzenie \ref{ma1:thm:primitive-uniqueness} do ograniczeń $F,G$ i $f$, otrzymując stałą różnicę. Odwrotnie, niech $\mathcal J$ będzie rodziną wszystkich maksymalnych otwartych przedziałów zawartych w $U$. Dla każdego $J\in\mathcal J$ wybieramy niezależnie $C_J\in\R$ i definiujemy $G:U\to\R$ przez $G(x)=F(x)+C_{J_x}$ dla $x\in U$. Wzór jest jednoznaczny, ponieważ przedziały rodziny $\mathcal J$ pokrywają $U$ i są parami rozłączne. Każdy $x\in U$ ma otwarte otoczenie zawarte w $J_x$. Na tym otoczeniu $G$ różni się od $F$ o jedną stałą, więc $G'(x)=F'(x)=f(x)$. Zatem $G$ jest funkcją pierwotną na $U$.
+\end{proof}
+
+\begin{przyklad}
+\label{ma1:ex:primitive-log-domain}
+Niech $U=\R\setminus\{0\}$, $f,F:U\to\R$, $f(x)=1/x$ i $F(x)=\log|x|$ dla $x\in U$. Argument logarytmu jest dodatni. Na $(0,\infty)$ pochodna $F$ to $1/x$ z twierdzenia \ref{ma1:thm:exp-log-derivatives}. Na $(-\infty,0)$ mamy $F(x)=\log(-x)$ i z reguły łańcuchowej \ref{ma1:thm:chain-rule} otrzymujemy $F'(x)=(-1)/(-x)=1/x$. Zatem $F$ jest funkcją pierwotną $f$ na $U$. Maksymalne otwarte przedziały w $U$ to $(-\infty,0)$ i $(0,\infty)$. Na mocy stwierdzenia \ref{ma1:prop:primitive-components} wszystkie funkcje pierwotne $G:U\to\R$ mają postać
+\[
+ G(x)=
+ \begin{cases}
+ \log(-x)+C_-,&x<0,\\
+ \log x+C_+,&x>0,
+ \end{cases}
+ \qquad C_-,C_+\in\R.
+\]
+Nie wymagamy, aby $C_-=C_+$. Na przykład wybór $C_-=0$, $C_+=1$ daje $G(-1)=0$ i $G(1)=1$. Gdyby $G(x)=\log|x|+C$ dla wszystkich $x\in U$ i jednej stałej $C\in\R$, podstawienie $x=-1$ dawałoby $C=0$, a podstawienie $x=1$ dawałoby $C=1$, sprzeczność. Warunek początkowy w jednej składowej ustala tylko jej stałą.
+\end{przyklad}
+
+\section{Całka nieoznaczona i liniowość}
+\begin{definicja}
+\label{ma1:def:indefinite-integral}
+Niech $I\subseteq\R$ będzie niepustym otwartym przedziałem, a $f:I\to\R$ funkcją mającą funkcję pierwotną $F:I\to\R$ na $I$. Zapis
+\[
+ \int f(x)\,\dd x=F(x)+C,\qquad C\in\R,
+\]
+oznacza rodzinę $\{F+C:C\in\R\}$ wszystkich funkcji pierwotnych $f$ na $I$ (podzbiór zbioru funkcji $I\to\R$); wzór po prawej stronie określa wartości funkcji należących do tej rodziny dla $x\in I$. Nazywamy tę rodzinę całką nieoznaczoną funkcji $f$ na $I$.
+\end{definicja}
+Przy założeniach powyższej definicji symbol $\dd x$ wskazuje zmienną całkowania. Wiąże się z różniczką z definicji \ref{ma1:def:differential}: dla $x\in I$ różniczki $\dd F_x,\dd x_x:\R\to\R$ są odwzorowaniami liniowymi, przy czym $\dd x_x(h)=h$ dla $h\in\R$ (różniczka ograniczenia funkcji tożsamościowej $\operatorname{id}:\R\to\R$ do $I$). Ponieważ $F'=f$ na $I$, mamy $\dd F_x=f(x)\dd x_x$, czyli $\dd F_x(h)=f(x)h$ dla każdego $h\in\R$. Zapis całki nieoznaczonej nie oznacza jeszcze liczby, pola powierzchni ani granicy sum. W następnym rozdziale zdefiniujemy całkę oznaczoną Riemanna i wykażemy jej związek z funkcjami pierwotnymi.
+
+\begin{twierdzenie}
+\label{ma1:thm:primitive-linearity}
+Niech $I\subseteq\R$ będzie niepustym otwartym przedziałem, a $f,g,F,G:I\to\R$ funkcjami, przy czym $F'=f$ i $G'=g$ na $I$. Dla dowolnych $\alpha,\beta\in\R$ wszystkie funkcje pierwotne $\alpha f+\beta g:I\to\R$ na $I$ mają postać
+\[
+ \alpha F+\beta G+C,\qquad C\in\R.
+\]
+\end{twierdzenie}
+\begin{proof}
+Z liniowości pochodnej (twierdzenie \ref{ma1:thm:derivative-algebra}) mamy $(\alpha F+\beta G)'=\alpha f+\beta g$ na $I$. Funkcja $\alpha F+\beta G:I\to\R$ jest więc jedną funkcją pierwotną, a twierdzenie \ref{ma1:thm:primitive-uniqueness} opisuje wszystkie pozostałe.
+\end{proof}
+Przy założeniach twierdzenia rozpatrzmy rodziny funkcji $A,B$ będące podzbiorami rzeczywistej przestrzeni wektorowej wszystkich funkcji $I\to\R$ z działaniami punktowymi. Ich sumą algebraiczną (sumą Minkowskiego) jest $A+B=\{u+v:u\in A,\ v\in B\}$, a dla $\alpha\in\R$ przyjmujemy $\alpha A=\{\alpha u:u\in A\}$. Nie jest to suma mnogościowa. W obliczeniach często zapisujemy liniowość symbolicznie jako $\int(\alpha f+\beta g)\,\dd x=\alpha\int f\,\dd x+\beta\int g\,\dd x$. Jeśli rozumiemy prawą stronę jako sumę algebraiczną rodzin pomnożonych przez skalary, to jej elementy mają postać $\alpha F+\beta G+\alpha C_1+\beta C_2$, gdzie $C_1,C_2\in\R$. Każda taka funkcja jest pierwotna $\alpha f+\beta g$ na $I$. Dla dowolnego $C\in\R$, gdy $\alpha\ne0$, wybieramy $C_1=C/\alpha$, $C_2=0$, a gdy $\alpha=0$ i $\beta\ne0$, wybieramy $C_1=0$, $C_2=C/\beta$. W ten sposób otrzymujemy wszystkie funkcje pierwotne z twierdzenia. Równość rodzin zachodzi zatem, jeśli co najmniej jeden współczynnik jest niezerowy. Jeżeli $\alpha=\beta=0$, całka lewej strony oznacza wszystkie funkcje stałe na $I$, a dosłowne mnożenie dwóch rodzin przez zero i ich dodawanie daje jedynie rodzinę złożoną z funkcji zerowej. Wersja twierdzenia \ref{ma1:thm:primitive-linearity} jest wolna od tej niejednoznaczności.
+
+\section{Podstawowe funkcje pierwotne}
+\begin{stwierdzenie}
+\label{ma1:prop:primitive-table}
+W każdym wierszu poniższej tabeli $U\subseteq\R$ oznacza zbiór otwarty podany w kolumnie dziedziny, a wzory dla $x\in U$ określają funkcje $f,F:U\to\R$, przy czym $F$ jest jedną funkcją pierwotną $f$. Parametry $r\in\R\setminus\{-1\}$ oraz $a\in(0,\infty)\setminus\{1\}$ są ustalone w odpowiednich wierszach. Aby otrzymać wszystkie funkcje pierwotne na dowolnym niepustym otwartym przedziale zawartym w $U$, należy dodać do ograniczenia $F$ dowolną stałą $C\in\R$. Na całym niespójnym $U$ stałe wybieramy niezależnie na maksymalnych otwartych przedziałach, zgodnie ze stwierdzeniem \ref{ma1:prop:primitive-components}.
+\[
+\begin{array}{c|c|l}
+ f(x)&F(x)&\text{Dziedzina wzoru}\\ \hline
+ 1 & x & \R\\
+ x^r,\ r\in\R\setminus\{-1\} & x^{r+1}/(r+1)& x>0\\
+ 1/x & \log|x| & x\ne0\\
+ e^x & e^x & \R\\
+ a^x,\ a>0,\ a\ne1 & a^x/\log a & \R\\
+ \cos x & \sin x & \R\\
+ \sin x & -\cos x & \R\\
+ 1/\cos^2 x & \tan x & \cos x\ne0\\
+ 1/\sin^2 x & -\cot x & \sin x\ne0\\
+ 1/(1+x^2) & \arctan x & \R\\
+ 1/\sqrt{1-x^2} & \arcsin x & |x|<1
+\end{array}
+\]
+Dla $r\in\Z$, $r\ge0$, wzór potęgowy zachodzi na całej $\R$, a dla $r\in\Z$, $r<-1$, na $\R\setminus\{0\}$. W przypadku $r=0$ funkcję $x^0$ rozumiemy jako wielomian stały $1$.
+\end{stwierdzenie}
+\begin{proof}
+Dla ustalonego $r\in\R\setminus\{-1\}$ i $x\in(0,\infty)$ stosujemy wzór na pochodną potęgi rzeczywistej z twierdzenia \ref{ma1:thm:exp-log-derivatives}:
+\[
+ \left(\frac{x^{r+1}}{r+1}\right)'
+ =\frac{(r+1)x^r}{r+1}=x^r.
+\]
+Dla całkowitych wykładników na wskazanych większych dziedzinach stosujemy wzór \ref{ma1:cor:integer-power-derivative}. Wiersz $1/x$ uzasadniliśmy w przykładzie \ref{ma1:ex:primitive-log-domain}. Z twierdzenia \ref{ma1:thm:exp-log-derivatives} mamy $(a^x)'=(\log a)a^x$ dla $a\in(0,\infty)$ i $x\in\R$; $\log a\ne0$ dla $a\ne1$. Pozostałe wiersze są bezpośrednio wzorami z twierdzeń \ref{ma1:thm:exp-log-derivatives}, \ref{ma1:thm:trig-derivatives} i \ref{ma1:thm:inverse-trig-derivatives}, odczytanymi jako równości $F'=f$. Jeżeli dziedzina wzoru jest rozłączną sumą przedziałów, opis wszystkich funkcji pierwotnych daje stwierdzenie \ref{ma1:prop:primitive-components}.
+\end{proof}
+
+Dodatkowe wzory wynikające z twierdzenia \ref{ma1:thm:hyperbolic-derivatives} podajemy w tej samej konwencji: w każdym wierszu $f,F:U\to\R$, gdzie $U$ jest wskazanym zbiorem otwartym, i $F'(x)=f(x)$ dla każdego $x\in U$. Dla dziedzin niespójnych (w szczególności $U=(-\infty,-1)\cup(1,\infty)$ w ostatnim wierszu) wszystkie funkcje pierwotne otrzymujemy przez niezależne stałe na maksymalnych otwartych przedziałach w $U$:
+\[
+\begin{array}{c|c|l}
+ f(x)&F(x)&\text{Dziedzina wzoru}\\ \hline
+ \cosh x & \sinh x & \R\\
+ \sinh x & \cosh x & \R\\
+ 1/\cosh^2x & \tanh x & \R\\
+ 1/\sinh^2x & -\coth x & x\ne0\\
+ 1/\sqrt{1+x^2} & \operatorname{arsinh}x & \R\\
+ 1/\sqrt{x^2-1} & \operatorname{arcosh}x & x>1\\
+ 1/(1-x^2) & \operatorname{artanh}x & |x|<1\\
+ 1/(1-x^2) & \operatorname{arcoth}x & |x|>1
+\end{array}
+\]
+Na przedziale $U=(-\infty,-1)$ funkcja $F:U\to\R$ dana przez $F(x)=-\operatorname{arcosh}(-x)$ jest funkcją pierwotną $f:U\to\R$, $f(x)=1/\sqrt{x^2-1}$: dla $x\in U$ mamy $-x>1$ i reguła łańcuchowa \ref{ma1:thm:chain-rule} daje pochodną $-(-1)/\sqrt{(-x)^2-1}=1/\sqrt{x^2-1}$.
+
+\begin{przyklad}
+\label{ma1:ex:primitive-polynomial}
+Niech $f:\R\to\R$, $f(x)=3x^2-4x+5$. Szukamy funkcji pierwotnej $G:\R\to\R$ spełniającej warunek początkowy $G(1)=2$ (czyli $x_0=1$, $y_0=2$). Z tabeli i liniowości otrzymujemy jedną funkcję pierwotną $F:\R\to\R$, $F(x)=x^3-2x^2+5x$. Ponieważ $F(1)=4$, warunek początkowy daje $G(x)=F(x)-4+2=x^3-2x^2+5x-2$ dla $x\in\R$. Różniczkowanie potwierdza $G'=f$ na $\R$, a podstawienie $x=1$ daje $G(1)=2$. Jednoznaczność na $\R$ wynika z wniosku \ref{ma1:cor:primitive-normalization}.
+\end{przyklad}
+
+\begin{przyklad}
+\label{ma1:ex:primitive-affine-argument}
+Niech $a,b\in\R$, $a\ne0$, $I\subseteq\R$ będzie niepustym otwartym przedziałem, a $F,f:I\to\R$ niech spełniają $F'=f$ na $I$. Definiujemy $T:\R\to\R$, $T(x)=ax+b$, oraz $J=T^{-1}(I)=\{x\in\R:ax+b\in I\}$. Odwzorowanie $T$ jest ciągłe i surjektywne, więc przeciwobraz otwartego niepustego $I$ jest otwarty i niepusty. Dla dowolnych dwóch punktów $J$ obraz każdego punktu między nimi leży między ich obrazami, również gdy $a<0$, zatem $J$ jest przedziałem. Funkcja $H:J\to\R$ dana przez $H(x)=F(ax+b)/a$ jest funkcją pierwotną funkcji $f\circ(T|_J):J\to\R$, $x\mapsto f(ax+b)$. Istotnie, dla każdego $x\in J$
+\[
+ H'(x)=\frac1a F'(ax+b)a=f(ax+b)
+\]
+z reguły łańcuchowej \ref{ma1:thm:chain-rule}. W szczególności dla $a=3$, $b=-1$, $I=\R$ i $F(x)=\sin x$, $f(x)=\cos x$, na mocy twierdzenia \ref{ma1:thm:primitive-uniqueness} na $\R$ mamy dla $x\in\R$
+\[
+ \int \cos(3x-1)\,\dd x=\frac{\sin(3x-1)}3+C,\qquad C\in\R.
+\]
+Nie trzeba osobno zgadywać współczynnika $1/3$: wynika on z konieczności skompensowania pochodnej argumentu. Ogólną metodę podstawienia i całkowanie przez części omówimy w rozdziale poświęconym metodom całkowania.
+\end{przyklad}
+
+\section{Istnienie funkcji pierwotnej}
+\begin{stwierdzenie}
+\label{ma1:prop:primitive-necessary}
+Niech $I\subseteq\R$ będzie niepustym otwartym przedziałem, a $f:I\to\R$ funkcją mającą funkcję pierwotną na $I$. Wówczas $f$ ma własność wartości pośredniej na $I$. Ponadto, jeśli dla $a\in I$ istnieje jednostronna granica $f$ w $a$ względem $I$ w rozszerzonej prostej rzeczywistej, to jest skończona i równa $f(a)$.
+\end{stwierdzenie}
+\begin{proof}
+Wybieramy funkcję pierwotną $F:I\to\R$ funkcji $f$ na $I$. Jest ona różniczkowalna na otwartym przedziale $I$ i spełnia $F'=f$ na $I$. Pierwsza teza wynika więc z twierdzenia Darboux \ref{ma1:thm:derivative-darboux} zastosowanego do $F$. Drugą tezę otrzymujemy z wniosku \ref{ma1:cor:derivative-no-jumps}, stosowanego do $F$ w punkcie wewnętrznym $a\in I$.
+\end{proof}
+\begin{przyklad}
+\label{ma1:ex:primitive-nonexistence}
+Funkcja $f:\R\to\R$ dana przez $f(x)=0$ dla $x<0$ oraz $f(x)=1$ dla $x\ge0$ nie ma funkcji pierwotnej na $\R$. Gdyby istniała różniczkowalna funkcja $F:\R\to\R$ spełniająca $F'=f$ na $\R$, to z $F'(-1)=0$ i $F'(1)=1$ na mocy twierdzenia \ref{ma1:thm:derivative-darboux} wynikałoby istnienie $c\in(-1,1)$ z $F'(c)=1/2$, wbrew temu, że $f$ przyjmuje jedynie wartości $0,1$. Na każdej z dwóch otwartych półosi ograniczenie $f$ ma jednak funkcje pierwotne: na $(-\infty,0)$ postaci $x\mapsto C$, a na $(0,\infty)$ postaci $x\mapsto x+C$, gdzie $C\in\R$.
+\end{przyklad}
+
+\begin{przyklad}
+\label{ma1:ex:primitive-discontinuous}
+Ciągłość nie jest warunkiem koniecznym istnienia funkcji pierwotnej. W przykładzie \ref{ma1:ex:discontinuous-derivative} wykazaliśmy, że funkcja $F:\R\to\R$ dana dla $x\in\R$ wzorem
+\[
+ F(x)=
+ \begin{cases}x^2\sin(1/x),&x\ne0,\\0,&x=0\end{cases}
+\]
+jest różniczkowalna na $\R$, a jej pochodna $f=F':\R\to\R$, dana dla $x\in\R$ wzorem
+\[
+ f(x)=
+ \begin{cases}2x\sin(1/x)-\cos(1/x),&x\ne0,\\0,&x=0\end{cases}
+\]
+nie jest ciągła w zerze. Mimo to $F$ jest funkcją pierwotną $f$ na całej $\R$.
+\end{przyklad}
+
+W kolejnym rozdziale udowodnimy podstawowe twierdzenie rachunku całkowego: dla niepustego otwartego przedziału $I\subseteq\R$, funkcji ciągłej $f:I\to\R$ oraz ustalonego $x_0\in I$ funkcja $F:I\to\R$ dana dla $x\in I$ wzorem
+\[
+ F(x)=\int_{x_0}^{x} f(t)\,\dd t
+\]
+jest pierwotna $f$ i spełnia $F(x_0)=0$. W zapowiadanym wzorze $t$ jest zmienną całkowania po odcinku o końcach $x_0,x$ zawartym w $I$, a całka Riemanna jest zorientowana: dla $x<x_0$ przyjmujemy przeciwny znak całki od $x$ do $x_0$, a dla $x=x_0$ wartość zero. Jest to zapowiedź wyniku, nie zastosowanie niezdefiniowanej jeszcze całki oznaczonej. Dopiero po skonstruowaniu całki Riemanna uzyskamy dowód istnienia funkcji pierwotnej dla każdej funkcji ciągłej na takim przedziale. Twierdzenie o istnieniu gwarantuje funkcję pierwotną, lecz nie podaje algorytmu wyrażania jej za pomocą skończonej liczby działań i znanych funkcji elementarnych. Zagadnienie takiej reprezentacji wymaga osobnej teorii.

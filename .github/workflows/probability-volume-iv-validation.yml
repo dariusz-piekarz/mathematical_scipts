@@ -1,0 +1,57 @@
+name: Probability volume IV book
+on:
+  push:
+    branches: [biblioteka-matematyczna-iteracja-6]
+    paths:
+      - 'chapters/pl/probability_volume_iv/**'
+      - 'books/pl/probability_volume_iv.tex'
+      - 'catalog/probability_volume_iv_manifest.json'
+      - 'tools/tests/test_probability_volume_iv_global.py'
+      - 'audits/probability_volume_iv/rp4-*.py'
+      - '.github/workflows/probability-volume-iv-validation.yml'
+  pull_request:
+    branches: [biblioteka-matematyczna-iteracja-6]
+    paths:
+      - 'chapters/pl/probability_volume_iv/**'
+      - 'books/pl/probability_volume_iv.tex'
+      - 'catalog/probability_volume_iv_manifest.json'
+      - 'tools/tests/test_probability_volume_iv_global.py'
+      - 'audits/probability_volume_iv/rp4-*.py'
+      - '.github/workflows/probability-volume-iv-validation.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  rp4-pdf:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Validate P4 source manifest and structure
+        run: |
+          python tools/generate_measure_manifests.py --book P4 --check
+          PYTHONPATH=. python tools/tests/test_probability_volume_iv_global.py
+          python -m pip install numpy scipy
+          for test in audits/probability_volume_iv/rp4-3[3-9]-*.py audits/probability_volume_iv/rp4-40-*.py; do python "$test"; done
+      - name: Install TeX packages
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y --no-install-recommends latexmk lmodern texlive-latex-extra texlive-lang-polish texlive-fonts-recommended
+      - name: Compile and check P4
+        working-directory: books/pl
+        run: |
+          out="$RUNNER_TEMP/rp4"
+          mkdir -p "$out"
+          latexmk -pdf -interaction=nonstopmode -halt-on-error "-outdir=$out" probability_volume_iv.tex
+          expected=$(python -c 'import json; d=json.load(open("../../catalog/books.json")); print(len(next(b for b in d["books"] if b["id"]=="probability_volume_iv")["chapters"]))')
+          test "$(grep -F -c '\contentsline {chapter}' "$out/probability_volume_iv.toc")" -eq "$expected"
+          if grep -aE 'undefined references|multiply defined|destination with the same identifier|Overfull \\[hv]box|Missing character|Token not allowed in a PDF string' "$out/probability_volume_iv.log"; then
+            exit 1
+          fi
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: P4-PDF
+          path: ${{ runner.temp }}/rp4/probability_volume_iv.*

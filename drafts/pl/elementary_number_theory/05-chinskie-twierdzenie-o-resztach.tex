@@ -1,0 +1,501 @@
+% TL-05 — Elementarna teoria liczb
+\chapter{Chińskie twierdzenie o resztach}
+\label{tl:ch:crt}
+\providecommand{\atlasref}[2]{#2}
+
+W rozdziale~\ref{tl:ch:congruences} badaliśmy
+kongruencje względem pojedynczego modułu;
+teraz szukamy jednej liczby całkowitej, której reszty
+względem wielu modułów są zadane jednocześnie.
+Ogólną wersję dla ideałów względnie pierwszych
+przedstawia \atlasref{AA-09::aa:tw:crt-ring}{chińskie
+twierdzenie o resztach dla pierścieni}.
+Tutaj wyprowadzamy arytmetyczne formuły obliczeniowe,
+uwzględniamy także moduły niewzględnie pierwsze,
+a następnie omawiamy rozkład rachunków modularnych
+na niezależne składowe.
+
+\section{Dwie kongruencje z dowolnymi modułami}
+
+\begin{twierdzenie}[Kryterium zgodności dwóch reszt]
+\label{tl:thm:crt-two-general}
+Niech $m,n\in\mathbb N$, $a,b\in\mathbb Z$,
+$d=\operatorname{NWD}(m,n)$ i $L=\operatorname{NWW}(m,n)$.
+Układ
+\[
+ x\equiv a\pmod m,\qquad x\equiv b\pmod n
+\]
+ma rozwiązanie całkowite wtedy i tylko wtedy, gdy
+$a\equiv b\pmod d$.
+Jeżeli istnieje choć jedno rozwiązanie $x_0$,
+to wszystkie rozwiązania są przystające do $x_0$
+modulo $L$, czyli tworzą dokładnie $x_0+L\mathbb Z$.
+Ponadto można jawnie znaleźć $x_0$.
+\end{twierdzenie}
+\begin{proof}
+Jeżeli $x$ jest rozwiązaniem, to $m\mid(x-a)$
+oraz $n\mid(x-b)$. Ponieważ $d$ dzieli oba moduły,
+dzieli również $(x-a)-(x-b)=b-a$.
+To jest konieczny warunek zgodności.
+
+Odwrotnie, załóżmy $d\mid b-a$.
+Pierwsza kongruencja oznacza dokładnie
+$x=a+mt$ dla $t\in\mathbb Z$. Po wstawieniu
+do drugiej otrzymujemy
+\[
+ mt\equiv b-a\pmod n.
+\]
+Z twierdzenia~\ref{tl:thm:linear-congruence}
+kongruencja ta ma rozwiązanie dokładnie wtedy,
+gdy $d=\operatorname{NWD}(m,n)$ dzieli prawą stronę,
+co zakładamy. Dzielimy oba współczynniki i moduł
+przez $d$:
+\[
+ m't\equiv c\pmod{n'},
+ \qquad m'=m/d,\quad n'=n/d,\quad c=(b-a)/d.
+\]
+Liczby $m',n'$ są względnie pierwsze.
+Dla $n'>1$ odwrotność $m'$ modulo $n'$ istnieje,
+więc wybór $t_0\equiv(m')^{-1}c\pmod{n'}$
+daje rozwiązanie $x_0=a+mt_0$.
+Jeśli $n'=1$, dowolne $t$ spełnia ostatnią kongruencję
+i możemy przyjąć $t_0=0$.
+
+Teraz dla dwóch rozwiązań $x,x_0$ różnica
+$x-x_0$ jest podzielna przez $m$ i $n$.
+Stąd dzieli ją $L$ przez charakterystykę
+NWW. Odwrotnie dodanie do $x_0$ dowolnej
+wielokrotności $L$ nie zmienia żadnej kongruencji,
+ponieważ oba moduły dzielą $L$.
+Wobec tego zbiorem wszystkich rozwiązań jest
+dokładnie $x_0+L\mathbb Z$.
+\end{proof}
+Nie potrzebujemy, aby moduły były względnie pierwsze.
+W takim jednak przypadku $d=1$, warunek zgodności
+jest automatyczny, a $L=mn$.
+Jeżeli jeden moduł dzieli drugi, warunek zgodności
+oznacza, że reszta względem mniejszego modułu musi
+wynikać z tej względem większego.
+
+\begin{przyklad}[Zgodny układ z niewzględnie pierwszymi modułami]
+\label{tl:ex:crt-two}
+Rozważmy
+$x\equiv1\pmod4$, $x\equiv5\pmod6$.
+Mamy $d=2$, a $5-1=4$ jest podzielne przez $2$.
+Piszemy $x=1+4t$, skąd $4t\equiv4\pmod6$,
+czyli $2t\equiv2\pmod3$. Otrzymujemy
+$t\equiv1\pmod3$, a więc $x=5+12k$
+dla $k\in\mathbb Z$.
+Liczba $5$ spełnia oba warunki, a moduł $12$
+to $\operatorname{NWW}(4,6)$, nie ich iloczyn $24$.
+\end{przyklad}
+
+\begin{przyklad}[Sprzeczność reszt]
+Układ $x\equiv1\pmod4$, $x\equiv2\pmod6$
+nie ma rozwiązania, ponieważ nie ma zgodności modulo
+$\operatorname{NWD}(4,6)=2$.
+Pierwsza kongruencja wymusza nieparzystość $x$,
+druga parzystość. Nie jest to błąd metody obliczeń,
+lecz arytmetyczna sprzeczność warunków.
+\end{przyklad}
+
+\section{Wiele modułów: zgodność parami}
+
+\begin{lemat}[NWD z NWW skończonej rodziny]
+\label{tl:lem:gcd-lcm-distribution}
+Dla dodatnich liczb całkowitych
+$m_1,\ldots,m_s,n$ zachodzi
+\[
+ \operatorname{NWD}(\operatorname{NWW}(m_1,\ldots,m_s),n)
+ =\operatorname{NWW}(\operatorname{NWD}(m_1,n),\ldots,
+                     \operatorname{NWD}(m_s,n)).
+\]
+\end{lemat}
+\begin{proof}
+Dla dwóch modułów jest to prawo rozdzielności
+NWD względem NWW z wniosku~\ref{tl:cor:gcd-lattice}.
+Dla jednej liczby równość jest natychmiastowa.
+Zakładając równość dla $s-1$ modułów,
+zapisujemy $\operatorname{NWW}(m_1,\ldots,m_s)$ jako
+NWW liczby $\operatorname{NWW}(m_1,\ldots,m_{s-1})$
+i liczby $m_s$. Stosujemy przypadek dwóch modułów,
+a następnie hipotezę indukcyjną do pierwszego
+NWD. Łączność NWW z wniosku~\ref{tl:cor:gcd-many}
+daje wynik.
+\end{proof}
+
+\begin{twierdzenie}[Chińskie twierdzenie o resztach: dowolne moduły]
+\label{tl:thm:crt-general}
+Niech $m_1,\ldots,m_s\in\mathbb N$,
+$a_1,\ldots,a_s\in\mathbb Z$, $s\ge1$.
+Układ
+\[
+ x\equiv a_i\pmod{m_i}\qquad (i=1,\ldots,s)
+\]
+ma rozwiązanie całkowite wtedy i tylko wtedy,
+gdy dla każdej pary $i,j$ zachodzi
+\[
+ a_i\equiv a_j\pmod{\operatorname{NWD}(m_i,m_j)}.
+\]
+Wówczas wszystkie rozwiązania tworzą klasę modulo
+\[L=\operatorname{NWW}(m_1,\ldots,m_s).\]
+Można je wyznaczyć przez kolejne łączenie dwóch
+kongruencji z twierdzenia~\ref{tl:thm:crt-two-general}.
+\end{twierdzenie}
+\begin{proof}
+Konieczność wynika z twierdzenia o dwóch modułach,
+zastosowanego do każdego podukładu pary kongruencji.
+
+Wystarczalność dowodzimy przez indukcję względem $s$.
+Dla $s=1$ rozwiązania tworzą klasę $a_1+m_1\mathbb Z$.
+Załóżmy zgodność parami dla $s>1$.
+Z hipotezy indukcyjnej pierwsze $s-1$ kongruencji
+mają wspólne rozwiązanie $r$, a wszystkie ich
+rozwiązania tworzą dokładnie klasę
+$r+\ell\mathbb Z$, gdzie
+$\ell=\operatorname{NWW}(m_1,\ldots,m_{s-1})$.
+Aby dołączyć ostatnią kongruencję, potrzebujemy
+zgodności reszt $r,a_s$ modulo $\operatorname{NWD}(\ell,m_s)$.
+Dla każdego $i<s$ połóżmy $d_i=\operatorname{NWD}(m_i,m_s)$.
+Mamy $d_i\mid(r-a_i)$, gdyż $r$ spełnia $i$-tą
+kongruencję, oraz $d_i\mid(a_i-a_s)$ z założenia.
+Stąd $d_i\mid(r-a_s)$ dla wszystkich $i<s$.
+Zatem
+$\operatorname{NWW}(d_1,\ldots,d_{s-1})\mid(r-a_s)$.
+Na mocy lematu~\ref{tl:lem:gcd-lcm-distribution}
+ta najmniejsza wspólna wielokrotność jest właśnie
+$\operatorname{NWD}(\ell,m_s)$.
+Twierdzenie o dwóch modułach zapewnia zatem
+rozwiązanie nowego układu
+$x\equiv r\pmod\ell$, $x\equiv a_s\pmod{m_s}$
+i jednoznaczność modulo $\operatorname{NWW}(\ell,m_s)$,
+czyli modulo $L$. Indukcja jest zakończona.
+\end{proof}
+Warunek zgodności wszystkich par jest zatem nie tylko
+konieczny, ale i wystarczający. Nie wystarczy sprawdzenie
+wyłącznie par kolejnych z listy: na przykład dla
+modułów $2,3,4$ reszty $1,0,0$ spełniają warunki
+dla par $(2,3)$ i $(3,4)$, ale nie dla $(2,4)$.
+
+\begin{przyklad}[Trzy niewzględnie pierwsze moduły]
+Do układu z przykładu~\ref{tl:ex:crt-two} dołączmy warunek
+$x\equiv8\pmod9$. Pierwsze dwa dają $x=5+12t$.
+Trzecia kongruencja staje się $12t\equiv3\pmod9$.
+Dzieląc przez $3$, otrzymujemy $4t\equiv1\pmod3$,
+czyli $t\equiv1\pmod3$. Stąd
+$x=17+36k$, $k\in\mathbb Z$.
+Sprawdzamy: $17\equiv1\pmod4$,
+$17\equiv5\pmod6$, $17\equiv8\pmod9$.
+NWW wszystkich modułów wynosi $36$.
+\end{przyklad}
+
+\section{Moduły parami względnie pierwsze i wzór jawny}
+
+\begin{twierdzenie}[Klasyczna postać i jawna rekonstrukcja]
+\label{tl:thm:crt-coprime}
+Niech $s\ge1$ i $m_1,\ldots,m_s\ge2$ będą parami względnie pierwsze.
+Połóżmy $M=\prod_{i=1}^s m_i$, $M_i=M/m_i$.
+Dla każdego $i$ wybierzmy $u_i\in\mathbb Z$
+spełniające $M_i u_i\equiv1\pmod{m_i}$.
+Wtedy układ $x\equiv a_i\pmod{m_i}$ dla dowolnych
+całkowitych reszt $a_i$ ma rozwiązanie
+\[
+ x_0=\sum_{i=1}^s a_i M_i u_i,
+\]
+a wszystkie rozwiązania to $x_0+M\mathbb Z$.
+\end{twierdzenie}
+\begin{proof}
+Dla każdego $i$, jeśli pewna liczba pierwsza $p$
+dzieliłaby zarówno $M_i$, jak i $m_i$,
+to z własności iloczynu dzieliłaby któryś $m_j$
+dla $j\ne i$. To przeczyłoby względnej pierwszości
+$m_i,m_j$. Dlatego $\operatorname{NWD}(M_i,m_i)=1$,
+więc $u_i$ istnieje z twierdzenia~\ref{tl:thm:units}.
+Dla ustalonego $j$, jeśli $i\ne j$, to $m_j\mid M_i$,
+więc $a_iM_i u_i\equiv0\pmod {m_j}$.
+Składnik $i=j$ ma klasę $a_j$ z definicji $u_j$.
+Stąd suma $x_0$ spełnia każdą kongruencję.
+Jednoznaczność modulo $L=\operatorname{NWW}(m_1,\ldots,m_s)$
+wynika z twierdzenia~\ref{tl:thm:crt-general}.
+Ponieważ $m_i$ są parami względnie pierwsze,
+każda liczba pierwsza występuje w rozkładzie
+co najwyżej jednego $m_i$. Maksimum wykładników
+potrzebne do NWW jest zatem ich sumą dla
+każdej liczby pierwszej, a z
+twierdzenia~\ref{tl:thm:vp-gcd} wynika $L=M$.
+Daje to wskazany moduł.
+\end{proof}
+Liczba $M_i u_i$ wybiera jedną współrzędną
+układu kongruencji: jest równa jedności modulo
+$m_i$ i zeru modulo wszystkich innych modułów.
+Resztę jawnego rozwiązania można zredukować do
+$\{0,\ldots,M-1\}$ za pomocą dzielenia z resztą.
+
+\begin{przyklad}[Jawny wzór dla trzech modułów]
+Niech $m_1=5$, $m_2=7$, $m_3=9$ oraz reszty
+$a_1=2$, $a_2=4$, $a_3=2$. Wtedy $M=315$.
+Mamy $M_1=63$, $M_2=45$, $M_3=35$.
+Odwrotności:
+$63\equiv3\pmod5$, $u_1=2$;
+$45\equiv3\pmod7$, $u_2=5$;
+$35\equiv8\pmod9$, $u_3=8$.
+Zatem
+$x_0=2\cdot126+4\cdot225+2\cdot280=1712$.
+Redukując przez $315$, otrzymujemy $137$.
+Istotnie $137\equiv2\pmod5$,
+$137\equiv4\pmod7$, $137\equiv2\pmod9$.
+\end{przyklad}
+
+\section{Izomorfizm ilorazów i idempotenty}
+
+\begin{twierdzenie}[Postać pierścieniowa CRT]
+\label{tl:thm:crt-ring}
+Dla modułów parami względnie pierwszych $m_i\ge2$
+i $M=\prod_i m_i$ odwzorowanie
+\[
+ \Phi:\mathbb Z/M\mathbb Z\longrightarrow
+       \prod_{i=1}^s\mathbb Z/m_i\mathbb Z,
+ \qquad [x]_M\longmapsto([x]_{m_1},\ldots,[x]_{m_s})
+\]
+jest izomorfizmem pierścieni z jedynką.
+Jeśli $\varepsilon_i=[M_i u_i]_M$ z poprzedniego
+twierdzenia, to
+\[
+ \varepsilon_i^2=\varepsilon_i,\qquad
+ \varepsilon_i\varepsilon_j=0\quad(i\ne j),
+ \qquad\sum_{i=1}^s\varepsilon_i=1.
+\]
+\end{twierdzenie}
+\begin{proof}
+Jeśli $x\equiv y\pmod M$, to $m_i\mid x-y$
+dla każdego $i$, więc $\Phi$ jest dobrze określone.
+Zgodność redukcji z dodawaniem i mnożeniem implikuje
+własność homomorfizmu; jedynka przechodzi w krotkę jedynek.
+Jeśli $\Phi([x]_M)=\Phi([y]_M)$, to każdy moduł $m_i$
+dzieli $x-y$. Ponieważ NWW tych modułów to $M$,
+również $M\mid x-y$, zatem klasy są równe.
+Surjektywność wynika z jawnej konstrukcji
+twierdzenia~\ref{tl:thm:crt-coprime} dla dowolnej
+krotki klas. Homomorfizm jest więc bijekcją.
+
+Z własności $M_i u_i$ mamy
+$\Phi(\varepsilon_i)$ równą krotce, której każda
+współrzędna jest zerem poza $i$-tą będącą jedynką.
+W pierścieniu iloczynowym taka krotka jest
+idempotentna, iloczyn dwóch różnych takich krotek
+jest zerem, a suma wszystkich jest jedynką.
+Ponieważ $\Phi$ jest iniektywnym homomorfizmem,
+te same równości zachodzą w $\mathbb Z/M\mathbb Z$.
+\end{proof}
+
+\begin{wniosek}[Jednostki i równania wielomianowe]
+\label{tl:cor:crt-roots}
+W warunkach poprzedniego twierdzenia
+klasa $[x]_M$ jest jednostką dokładnie wtedy,
+gdy każda jej składowa $[x]_{m_i}$ jest jednostką.
+Jeżeli wielomian $P\in\mathbb Z[X]$ ma dokładnie
+$r_i$ pierwiastków w $\mathbb Z/m_i\mathbb Z$,
+to ma dokładnie $\prod_i r_i$ pierwiastków
+w $\mathbb Z/M\mathbb Z$.
+\end{wniosek}
+\begin{proof}
+Dla jednostki $u$ jej odwrotność $v$ spełnia $uv=1$;
+po zastosowaniu $\Phi$ każda składowa obrazu $v$
+jest odwrotnością odpowiedniej składowej obrazu $u$.
+W drugą stronę, jeśli wszystkie składowe obrazu $u$
+są jednostkami, ich odwrotności tworzą krotkę będącą
+obrazem pewnej $v$ (surjektywność).
+Zatem $\Phi(uv)=\Phi(1)$, a iniektywność daje $uv=1$.
+Dla wielomianu mamy $\Phi(P([x]_M))=
+(P([x]_{m_i}))_{i=1}^s$, ponieważ $\Phi$ zachowuje
+całkowite stałe, dodawanie i mnożenie.
+Stąd $P([x]_M)=0$ wtedy i tylko wtedy,
+gdy wszystkie składowe są pierwiastkami.
+Z bijekcji $\Phi$ zbiór rozwiązujących klas jest
+w bijekcji z iloczynem skończonych zbiorów pierwiastków
+modulo $m_i$, którego liczność wynosi iloczyn ich liczności.
+\end{proof}
+
+\begin{twierdzenie}[Liczba idempotentów modulo $m$]
+\label{tl:thm:idempotents}
+Niech $m\ge2$ i $m=\prod_{i=1}^r p_i^{e_i}$
+będzie rozkładem na potęgi różnych liczb pierwszych.
+Równanie $x^2\equiv x\pmod m$ ma dokładnie
+$2^r$ rozwiązań w klasach modulo $m$.
+Każde rozwiązanie jest określone przez niezależny
+wybór reszty $0$ lub $1$ modulo każdej potęgi $p_i^{e_i}$.
+\end{twierdzenie}
+\begin{proof}
+Najpierw rozważmy moduł $p^e$, $e\ge1$.
+Równanie jest równoważne $p^e\mid x(x-1)$.
+Liczby $x$ i $x-1$ są względnie pierwsze,
+ponieważ każdy ich wspólny dzielnik dzieli różnicę $1$.
+Stąd co najmniej jedna z nich nie jest podzielna przez $p$.
+Jeżeli obie są niezerowe, z addytywności wartościowania
+otrzymujemy $v_p(x)+v_p(x-1)\ge e$, a jeden ze składników
+jest zerem. Drugi musi więc być co najmniej $e$;
+stąd $x\equiv0$ lub $x\equiv1\pmod{p^e}$.
+Dla $x=0$ lub $x=1$ wniosek jest oczywisty; te dwie klasy
+rzeczywiście są rozwiązaniami i są różne, gdyż $p^e\ge2$.
+Potęgi różnych pierwszych są parami względnie pierwsze,
+więc wniosek~\ref{tl:cor:crt-roots} dla wielomianu
+$P(X)=X^2-X$ daje liczbę rozwiązań
+$2\cdot\ldots\cdot2=2^r$ i niezależność wyboru składowych.
+\end{proof}
+Na przykład modulo $12=3\cdot4$ idempotenty to klasy
+$0,1,4,9$: dwie klasy trywialne i dwie z
+\atlasref{AA-09::aa:prz:crt12}{rozbicia na moduły 3 i 4}.
+
+\section{Obliczenia iteracyjne i cyfry w mieszanej podstawie}
+
+\begin{twierdzenie}[Mieszana reprezentacja klas reszt]
+\label{tl:thm:mixed-radix}
+Niech $s\ge1$ i $m_1,\ldots,m_s\ge2$ będą parami względnie
+pierwsze, $M_0=1$, $M_j=\prod_{i=1}^j m_i$.
+Dla dowolnych reszt $a_i$ istnieje dokładnie jedna
+krotka cyfr $t_j\in\{0,\ldots,m_j-1\}$ taka,
+że liczba
+\[
+ x=\sum_{j=1}^s t_j M_{j-1}
+\]
+spełnia $x\equiv a_i\pmod{m_i}$ dla wszystkich $i$.
+Po jej wyznaczeniu $0\le x<M_s$.
+Cyfry można otrzymać kolejno, zaczynając od $x_0=0$,
+za pomocą rekurencji
+\[
+ \begin{aligned}
+ t_j&\equiv(a_j-x_{j-1})(M_{j-1})^{-1}\pmod{m_j},
+       \quad 0\le t_j<m_j,\\
+ x_j&=x_{j-1}+M_{j-1}t_j.
+ \end{aligned}
+\]
+\end{twierdzenie}
+\begin{proof}
+Względna pierwszość $M_{j-1},m_j$ wynika z tego,
+że żadna pierwsza dzieląca $m_j$ nie dzieli
+pozostałych modułów. Dla $j=1$ mamy $M_0=1$.
+Zatem $(M_{j-1})^{-1}$ modulo $m_j$ istnieje.
+Załóżmy indukcyjnie, że $x_{j-1}$ spełnia
+pierwsze $j-1$ kongruencji i $0\le x_{j-1}<M_{j-1}$.
+Z definicji $t_j$ mamy
+$x_j\equiv x_{j-1}+M_{j-1}(a_j-x_{j-1})
+ (M_{j-1})^{-1}\equiv a_j\pmod{m_j}$.
+Wcześniejsze moduły dzielą $M_{j-1}$, więc
+dodanie $M_{j-1}t_j$ nie zmienia poprzednich reszt.
+Ponadto
+\[
+ 0\le x_j\le (M_{j-1}-1)+(m_j-1)M_{j-1}=M_j-1.
+\]
+Początkowy $x_0=0$ spełnia pusty układ i mieści się
+w $[0,M_0-1]$. Indukcyjnie $x=x_s$ spełnia wszystkie
+kongruencje i jest w żądanym przedziale.
+
+Gdyby inna krotka cyfr dawała rozwiązanie $y$,
+to także $0\le y<M_s$. Z jednoznaczności klasy
+modulo $M_s$ wynika $x=y$.
+Każda liczba z tego przedziału ma najwyżej jedną
+mieszaną reprezentację: redukcja modulo $m_1$
+wyznacza pierwszą cyfrę $t_1$, a następnie
+po odjęciu $t_1$ dzielimy przez $m_1$.
+Powtarzając dla $m_2,\ldots,m_s$ wyznaczamy
+jednoznacznie każdą kolejną cyfrę.
+Stąd jednoznaczność krotki.
+\end{proof}
+Wzór jest użyteczny wtedy, gdy chcemy wprowadzać
+kolejne moduły jeden po drugim i zachowywać
+dotychczasową rekonstrukcję jako prefiks.
+Nie wymaga liczenia sumy dużych składników
+$M_i u_i$ w jawnej formule CRT.
+
+\begin{przyklad}[Ta sama rekonstrukcja iteracyjnie]
+Dla reszt $2,4,2$ z modułami $5,7,9$ mamy $t_1=2$.
+Przy $M_1=5$ obliczamy
+$t_2\equiv(4-2)5^{-1}\equiv2\cdot3\equiv6\pmod7$,
+więc $x_2=2+5\cdot6=32$.
+Przy $M_2=35$ dostajemy
+$t_3\equiv(2-32)35^{-1}\equiv(-30)\cdot8
+\equiv3\pmod9$.
+Zatem $x=32+35\cdot3=137$,
+dokładnie tak jak w jawnej formule.
+\end{przyklad}
+
+\section{Rekonstrukcja liczb o ograniczonym module}
+
+\begin{stwierdzenie}[Kiedy klasy określają dokładną liczbę całkowitą]
+Niech $m_1,\ldots,m_s$ będą parami względnie pierwsze
+i $M=\prod_i m_i$. Jeżeli wiadomo, że $|z|<M/2$,
+to reszty $z$ modulo wszystkich $m_i$ wyznaczają
+$z$ jednoznacznie.
+Jeśli $r\in\{0,\ldots,M-1\}$ jest odtworzoną
+nieujemną resztą, to $z=r$ dla $r<M/2$,
+a $z=r-M$ dla $r>M/2$.
+W przypadku $r=M/2$ nie istnieje takie $z$.
+\end{stwierdzenie}
+\begin{proof}
+Dwie liczby dające te same reszty różnią się
+o wielokrotność $M$ z twierdzenia~\ref{tl:thm:crt-coprime}.
+Jeśli obie mają moduł mniejszy od $M/2$, ich różnica
+ma moduł mniejszy od $M$, więc musi być zerowa.
+Gdy $r<M/2$, sam $r$ spełnia warunek modułu.
+Gdy $r>M/2$, liczba $r-M$ ma moduł $M-r<M/2$
+i te same reszty. W przypadku dokładnej połowy
+każdy przedstawiciel $r+kM$ ma moduł co najmniej $M/2$,
+więc założenie o $z$ nie może zachodzić.
+\end{proof}
+Dzięki temu, jeżeli $A,B$ to całkowite liczby i wiadomo,
+że $|AB|<M/2$, możemy najpierw obliczyć iloczyny
+reszt $A,B$ osobno modulo każdy mały moduł,
+a potem zrekonstruować dokładny iloczyn $AB$.
+Poprawność wynika z zachowania mnożenia przez
+odwzorowania redukcyjne oraz z jednoznaczności
+w podanym przedziale. Samo odtworzenie klasy
+modulo $M$ bez ograniczenia modułu iloczynu
+nie wyznacza jednak liczby całkowitej.
+
+\section{Układy kongruencji liniowych}
+
+\begin{twierdzenie}[Redukcja układu $a_i x\equiv b_i$]
+Niech $m_i\in\mathbb N$, $a_i,b_i\in\mathbb Z$
+dla $i=1,\ldots,s$. Połóżmy
+$d_i=\operatorname{NWD}(a_i,m_i)$ i $n_i=m_i/d_i$.
+Układ
+\[
+ a_i x\equiv b_i\pmod{m_i}\qquad (i=1,\ldots,s)
+\]
+ma rozwiązanie dokładnie wtedy, gdy $d_i\mid b_i$
+dla każdego $i$, a reszty $r_i$ określone przez
+\[
+ r_i\equiv (a_i/d_i)^{-1}(b_i/d_i)\pmod{n_i}
+ \qquad(n_i>1)
+\]
+spełniają zgodność parami
+$r_i\equiv r_j\pmod{\operatorname{NWD}(n_i,n_j)}$.
+Dla $n_i=1$ możemy przyjąć $r_i=0$:
+taka kongruencja nie ogranicza rozwiązania.
+Jeśli warunki zachodzą, wszystkie rozwiązania
+tworzą klasę modulo $\operatorname{NWW}(n_1,\ldots,n_s)$.
+\end{twierdzenie}
+\begin{proof}
+Z twierdzenia~\ref{tl:thm:linear-congruence}
+każde równanie oddzielnie ma rozwiązanie wtedy i tylko
+wtedy, gdy $d_i\mid b_i$. Po spełnieniu tego warunku
+jest równoważne pojedynczej kongruencji
+$x\equiv r_i\pmod{n_i}$, ponieważ odwrotność
+$(a_i/d_i)^{-1}$ istnieje modulo $n_i>1$.
+Dla $n_i=1$ warunek jest automatyczny.
+Otrzymujemy układ o zadanych resztach i stosujemy
+twierdzenie~\ref{tl:thm:crt-general}, które daje
+dokładnie podany warunek zgodności i moduł klasy.
+\end{proof}
+
+\begin{przyklad}[Redukcja dwóch warunków liniowych]
+Rozważmy $6x\equiv12\pmod{18}$ oraz
+$4x\equiv8\pmod{20}$.
+Pierwszy warunek, po podzieleniu przez $6$,
+daje $x\equiv2\pmod3$, a drugi po podzieleniu
+przez $4$ daje $x\equiv2\pmod5$.
+Zgodnie z CRT rozwiązaniem jest $x\equiv2\pmod{15}$.
+Zauważmy, że moduł wszystkich rozwiązań to $15$,
+a nie $\operatorname{NWW}(18,20)=180$:
+należało najpierw prawidłowo uprościć kongruencje liniowe.
+\end{przyklad}

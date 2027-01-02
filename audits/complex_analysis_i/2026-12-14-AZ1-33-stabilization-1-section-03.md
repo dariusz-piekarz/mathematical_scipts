@@ -1,0 +1,16 @@
+# AZ1-33 — pierwsza stabilizacja sekcji 3 (14.12.2026)
+
+Zakres: sekcja 3 wraz z tekstem ciągłym, cztery jednostki formalne i trzy dowody. Źródło drafts/pl/complex_analysis_i/33-holomorficzne-rownania-rozniczkowe.tex, blob 8d514a070e4a61465d24e600a228d005ce9a0bf4, punkt wznowienia 96ff233030053ea4599e69e7cf8f6659d4c4e16f. Sekcja identyczna z odpowiednim fragmentem blobu 0915002fb22156df4162cf691fcd7ab78685c12e po audycie naprawczym. AGENTS 763afaeca98643e8f8aed77158cfb218cd010b2c, DK-01 8efe8e6c92bec3ce23a40b6ed805ed5e6589402e. Odrębny pierwszy czysty odczyt.
+
+| Jednostka | R3 | S3 | Stabilizacja I | Kontrola |
+|---|---|---|---|---|
+| az1:def:holomorphic-linear-system | PASS | PASS | PASS | Obszar G, dodatnie n, typy A,f,y,Y, otwarte V, kolumny, równanie punktowe, układ jednorodny odpowiadający dowolnemu f, odwracalność punktowa macierzy fundamentalnej. Zgodność z pojęciem DA na obszarze. |
+| az1:thm:local-fundamental-matrix | PASS | PASS | PASS | Holomorficzność F(z,w)=A(z)w z lokalnych szeregów, dane e_j, skończone minimum promieni, zestawienie kolumn, niezerowy wyznacznik po zmniejszeniu promienia. Dowolny v, lokalna jednoznaczność i identyczność współrzędnych na spójnym kole, normalizacja i jednoznaczność kolumn. |
+| az1:prop:fundamental-matrix-change | PASS | PASS | PASS | V obszar, ciało M(V) charakterystyki zero, derywacja zespolona (liniowość i Leibniz na zbiorze skończonych wartości, jednoznaczne przedłużenia), trywialne rozszerzenie L=K, A ograniczone do V, Y odwracalna nad K; wszystkie hipotezy Abela spełnione. Równość holomorficzna punktowo. Holomorficzność odwrotnej macierzy, reguła iloczynu, pochodna Y^{-1}Z równa zero, spójność V, stała odwracalna C i jednoznaczność. |
+| az1:thm:ode-variation-constants | PASS | PASS | PASS | Jawne a,r,v oraz Y dla odpowiadającego układu jednorodnego. Holomorficzność g=Y^{-1}f, odcinek w kole, ciągłość podcałkowej i holomorficzność względem z; pochodna całki przez całkę z parametrem i pochodną t*g(a+t(z-a)), H(a)=0. Równanie i dane początkowe, różnica rozwiązań i stałość Y^{-1}w na spójnym kole. |
+
+Tekst ciągły: typy macierzy, norma wierszowa i oszacowanie działania na wektor, holomorficzność współczynników i pochodna macierzowa. Bez nowych defektów i zmian źródła. Zależności: DA-05 e640b1cef04d507838f25f5bc575cd2e753b734a (definicja i Abel), AZ1-09 a4d65eb2a4b36b2d7c34be313b291b8da818c559 (identyczność), AZ1-15 3069de24d94968db4b7f016c192c1badbea7f516 (ciało meromorficzne i pochodna), AZ1-11 d65646d3192f9a5a5396e7f7d8767c84af357ffe (całka z parametrem). 6/6 kwalifikowanych wystąpień do 6 celów w 4 źródłach sprawdzono na poziomie kontraktów. Statyka całego szkicu: 25/25 etykiet unikatowych, 45/45 lokalnych ref/eqref, zgodne środowiska. Odczyt API bez checkoutu wykonawczego, nie produkcyjny resolver ani CI/PDF.
+
+Stan: audyt naprawczy 18/18 jednostek i 14/14 dowodów; stabilizacja I 8/18 jednostek i 6/14 dowodów, 3/5 sekcji. Stabilizacja II i sceptyczna 0%. Formalny DK-01, właściciele/archiwa, resolver, CI/PDF, aktywacja pozostają otwarte. Bez zmian źródła, ITER6 i PR #61.
+
+AZ1-33 — Następnie: pierwsza stabilizacja sekcji 4 (pięć jednostek i cztery dowody), potem sekcja 5. Bez ponawiania sekcji 1–3 w pierwszym odczycie.

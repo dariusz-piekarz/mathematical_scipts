@@ -1,0 +1,9 @@
+# Centralny kandydat LIE — uzgodnienie ITER6 (12.12.2026)
+
+Przypięta baza 70914b8e474cbd01426a432754308f95d02699b0; poprzedni kandydat 1353d1fe42e381245922b8b5fb1d909b79532194; wspólny przodek cbc098e60405dd88b1c5cb19740672f973e67a3a. Pełne drzewa Git, bez obcięcia: 8137, 8147, 8173. Konflikty wyłącznie w czterech rejestrach, rozłączne na poziomie książek AT i LIE. Zachowano wszystkie wpisy innych książek z ITER6, całe wpisy LIE z kandydata, aktualny blob katalogu E i usunięcie dziesięciu wpisów szkiców LIE po aktywacji. Inne zmiany ITER6, w tym Lean, zachowane.
+
+LIE-01: jawny łańcuch b7c0d58 -> 00d7ba9 -> 67d7221 z istniejących raportów 2026-12-09-LIE-01-r3-s3-revalidation.md oraz 2026-12-12-LIE-global-consistency-03.md. LIE-08: rozłączny zakres przykładów {1,3} z raportami targeted-stabilization-01/-02 oraz {2} z raportami -02/-03 (8 XII); odczytano wszystkie trzy raporty i zachowano oryginalne cztery wpisy clean_audit_evidence. Nie tworzono nowych odczytów, dowodów ani fikcyjnych identyfikatorów. Selektor na rzeczywistych blobach wynikowego drzewa i rekordach LIE: 27/27 closed, 0 material, 0 technical (lokalne wykonanie funkcji planQueue w pamięci, nie CI). Testy selektora 16/16 lokalnie; wykonanie pełnego odbioru CI pozostaje otwarte.
+
+AT-35: ddb03634fe49487b50338fd5c293283cde053e4f -> c94d9d81688920c0568b2a5acc488a4bf531c6a1. Wiersz 2305: „Całkowicie gradowaną zredukowaną homologię” -> „Zredukowaną homologię z gradacją całkowitoliczbową”. W kontekście n ∈ Z zachowano wzory, etykiety, odsyłacze, dowody i przykłady; odwrócenie dokładnie jednej zamiany daje poprzedni tekst. Zachowano historyczne E3 i DG-01; aktualny CI/PDF oznaczono jako oczekujący, zachowując historię i historyczny blob migawki inwentaryzacji.
+
+RTPC/FSG 49005156775, job 150730963547 PASS; globalna notacja AT-18 49006475004 PASS. Końcowy resolver, ścisła bramka kolizji, CI/PDF zmienionych wejść i odbiór produkcyjny pozostają otwarte. Nie osłabiono żadnej bramki.

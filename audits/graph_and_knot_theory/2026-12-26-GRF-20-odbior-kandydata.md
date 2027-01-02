@@ -1,0 +1,9 @@
+# GRF-20 — ekspandery, nierówności Cheegera i spacery losowe
+
+Bazowy GW-43 `ba6143beae294ece37ca96fe97863032db431645`; GRF-20 `4ed8d9d310956b623c98dcf1f7e5d001d6f59b8c`. Zachowano wszystkie 16 dowodów, 5 przykładów, 2 TikZ, 5 definicji, 9 twierdzeń, 2 stwierdzenia, 3 lematy, 2 wnioski, 42 etykiety, rejestrację gw_43_random_walk.html przy `sec:tg-expander-irregular`. Stare GW aktywne. Pełny zakres zachowany: ekspansja krawędziowa/wierzchołkowa, laplasjan znormalizowany, nierówności Cheegera dla regularnych i ważonych grafów, mieszanie krawędzi, leniwe spacery, przypadek dwudzielny i twierdzenie Perrona–Frobeniusa w przypadku symetrycznym, partycjonowanie spektralne, średnica i kryteria ekspansji.
+
+Audyt delty: pierwsza kontrola M/DG-01 potwierdziła poprawność zależności lokalnych od wcześniej wprowadzonego laplasjanu GRF-19, przekrojów GRF-05 i grafów losowych GRF-18. Drugie odczytanie M/DG-01/R3/S3: pozostały jedynie korekta tytułu i czterech zapisów całkowych zgodnie z globalnym standardem miary Lebesgue'a na prostej `lambda_1`, nie `lambda_R`. Odróżniono miarę w znaku różniczkowym od wartości własnej; wszystkie cztery całki mają jawne granice 0–∞, zmienną t i dλ₁(t). Dwa dowody zawierające te całki są poza tym identyczne; warstwy, nierówności współpowierzchniowe, sumowanie po wierzchołkach/krawędziach bez zmian. E3: wszystkie 5 przykładów identyczne.
+
+Test `grf/test_grf20_preservation.py`: wszystkie bloki identyczne po normalizacji zapisu miary, 42 etykiety, 4 całki, kotwica HTML zachowana; 466 jednoznacznych etykiet GRF-01–20, wszystkie lokalne odsyłacze rozwiązane; kontrole językowe 0 naruszeń.
+
+Izolowany PDF 190 stron, SHA-256 `2f32908d3ffc604c0d991044aee12090eeb7ba9ef2d5617be81bf000da46174e`; spis i strony 177–190 przejrzane, log czysty. Odbiór merytoryczny migracji i techniczny kandydata PASS. PDF kontrolny 20 rozdziałów nie zastępuje produkcyjnego odbioru po pełnej integracji.

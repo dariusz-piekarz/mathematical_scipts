@@ -1,0 +1,26 @@
+# DA-07 — druga stabilizacja teorii i sceptyczny odbiór przykładów
+
+2026-12-08. Źródło 6f566dc4cdb5943e4199c7575a29ed6a5ef679ed; bezpośrednie zależności DA-05 2260abeb4b78e216e70a178743204965bd02cc3a, DA-06 dc0bf0a7709c8dd3ef5ade9c6ebe4a743f9e3e0a. Bloby niezmienione względem pierwszej stabilizacji. Zachowano historyczne odbiory pięciu niezmienionych dowodów i jednego niezmienionego przykładu.
+
+## Druga stabilizacja teorii
+1. Efektywność: redukcja ułamka przed faktoryzacją wyklucza pozorne bieguny wynikające ze wspólnych czynników; dla q=0 przyjmujemy mianownik 1. Rozszerzenia algebraiczne i test całkowitości z DA-06 umożliwiają konkretne obliczenia n, także gdy współczynniki są niecałkowite. Nie opieramy rozstrzygalności na samym teście równości.
+2. Nieskończoność: przy dodatnim stopniu q nieparzystość wyklucza rozwiązanie, przy zaniku q wyraz x^-1 musi zniknąć; oba warunki wynikają z niezmienionego lematu. Przy q=0 i S pustym omega=0, rho=beta=0, n=0 lub 1; procedura obejmuje r=0 oraz r=1/(x+b). Przy niezerowej stałej granicy mianownik 2omega jest niezerowy. Nie ma konieczności ponawiania historycznych rozwinięć.
+3. Siatka: eliminacja Gaussa nad F daje P_0 oraz bazę kierunkową, która pozostaje bazą po rozszerzeniu skalarów do C. Dla każdej gałęzi zachowane są unormowanie i stopień n, także n=0. Jeżeli żadna funkcja L_a nie jest zerowa identycznie, iloczyn H jest niezerowy, stopień w każdej zmiennej nie przekracza s. Gdyby H znikał na całej siatce, po ustaleniu pierwszych k-1 współrzędnych wielomian ostatniej zmiennej miałby s+1 różnych zer; wszystkie jego współczynniki znikałyby na siatce wymiaru k-1, a indukcja dałaby H=0. Sprzeczność. Charakterystyka 0 zapewnia różność punktów 0,...,s. Dla S pustego H=1, dla k=0 pozostaje sprawdzenie P_0. Każdy punkt siatki można sprawdzić w F; przeszukanie ma jawne skończone ograniczenie. Zera poza S są proste przez regularność u i q. Rozwiązanie z zerem na S jest odrzucone w danej gałęzi, nie globalnie.
+4. Lokalna realizacja: poza skończonym zbiorem biegunów r i q istnieje zwykły punkt; holomorficzna pierwotna i jej eksponenta istnieją na małym dysku. z'/z=r, a z''/z=q. Ciało C(x,z) w zarodkach meromorficznych ma dokładnie stałe C, bo zawiera C i jest podciałem ciała o stałych C. Definicja DA-05 dopuszcza krok algebraiczny albo wykładniczy, nie trzeba wykazywać przestępności z. Jedyna całka jest nieoznaczona.
+5. PV: dla w_i=z_i'-rz_i mamy w_i'=qz_i-r'z_i-rz_i'=-rw_i. Jeśli jeden w_i jest zerowy, odpowiednie z_i jest niezerowe; jeśli oba niezerowe, w_1/w_2 jest stałą C i z_1-(w_1/w_2)z_2 jest niezerowe przez niezależność. Ponieważ sigma komutuje z derywacją i ustala r, sigma(z)/z należy do C^×. W bazie zaczynającej się od z macierze działania są górnotrójkątne. Hipotezy DA-05 zachowane.
+6. Kompletność i zakres: każda wymierna funkcja r rozwiązująca równanie ma kombinację R, omega, n z listy i unormowany P bez zer na S. Odrzucenie gałęzi tylko przy pustej liście, niezgodnym układzie lub braku dopuszczalnych P jest poprawne. Każdy dopuszczalny P daje r przez tożsamość liniową. Opis parametryczny wszystkich rozwiązań dopuszcza nieskończoność i nie jest pełnym algorytmem liouvillowskości.
+
+## Sceptyczny odbiór przykładów
+- Biegun czwartego rzędu: u=-x^-2+t/x daje przy x^-3 współczynnik 2-2t; t=2. Nie przypisujemy kandydatowi lokalnemu globalnej poprawności.
+- Biegun prosty: u=-x+1/(x-1) daje u'+u²=x²-3-2/(x-1), a granica q-u'-u² w nieskończoności wynosi 6; n=-3. Wybór dodatni zachowany, funkcja z ma logarytmiczną pochodną r poza 1.
+- Dwa residua: dla rho=-1 stopnie 0,3. Moniczny P=x³+a x²+b x+c daje P''-2P'/x=-2a-2b/x. Dla c≠0 P(0)≠0, wszystkie zera P są proste (P'=3x²); r=-1/x+3x²/(x³+c) spełnia Riccatiego dla dowolnego parametru. Przy c=0 otrzymujemy 2/x i inną gałąź; różne parametry dają różne funkcje. 
+- Biegun ruchomy: przy P=x+b równanie daje -4-2b+4(b+2)/(x-1), więc b=-2, P(1)=-1. Dodatkowe zero w 2 leży poza S, jest proste.
+- Biegun czwartego rzędu i nieskończoność: n=0,1 dla rho=0. Przy n=1 reszta równania wynosi 2x^-2 niezależnie od b; przy rho=2 stopnie -2,-1 są niedopuszczalne. Zachowany pozytywny kandydat n=0.
+- Przykład negatywny: niezmieniony tekst i cel DA-06; zachowano historyczny odbiór.
+
+Wykonano niezależnie 12 asercji SymPy dla uzupełnień: współczynnik przy x^-3, tożsamość i stopień dla ujemnej gałęzi prostej, równanie dla P, rodzina Riccatiego, specjalizacja c=0, stopnie 0 i 3, różność funkcji, równanie dla P=x+b przy biegunie ruchomym, reszta dla n=1 oraz dwa równania stopni przy biegunie czwartego rzędu. 12/12 PASS. Nie powtarzano historycznych rachunków.
+
+Druga stabilizacja 6/6 PASS; sceptyczny odbiór 5/5 uzupełnień PASS; przykłady 1+1 zakończone. TeX niezmieniony. Manifest dla DA-07: SHA256 ac08d36b0e48975e4d4fc574f5b554a2dada80c453d9a05bcabfb53bced4469e, 24359 bajtów. Wcześniejsza kontrola 23 etykiet, 31 odsyłaczy i 20 celów zachowana na tym samym blobie.
+
+## Technika
+Zachowany CI 47942433169 PASS, 3730/3730 testów, PDF 68 stron (artefakt 16114771694). Globalna regresja 47942433534 FAIL (14 poza DA-07); bramka notacji 47942433305 FAIL, jedno zgłoszenie DA-07 w linii 486 dotyczące całki nieoznaczonej. Nie uruchomiono ponownie CI dla niezmienionego TeX-u. Odbiór wizualny PDF, formalna kwalifikacja zgłoszenia i zapis E3/DG-01 pozostają otwarte. Następnie sceptyczny odbiór teorii i techniczny.

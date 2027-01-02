@@ -1,0 +1,957 @@
+% ANI1-11
+\chapter{Rozwinięcia Mahlera funkcji ciągłych}
+\chaptermark{Rozwinięcia Mahlera}
+\label{ani1:ch:mahler-expansion}
+\providecommand{\atlasref}[2]{#2}
+
+W rozdziale~\ref{ani1:ch:continuous-local-fields}
+aproksymowaliśmy funkcje ciągłe na $\mathbb Z_p$
+funkcjami zależnymi od skończonej liczby cyfr.
+W tym rozdziale skonstruujemy rozwinięcie
+w konkretnej bazie wielomianowej.
+Twierdzenie o rozwinięciu Mahlera daje
+nie tylko aproksymację, ale również jednoznaczne
+współczynniki, dokładne oszacowanie błędu
+i izometryczny opis całej przestrzeni
+funkcji ciągłych.
+
+Niech $p$ będzie liczbą pierwszą, a $E$
+zupełną niearchimedesowską przestrzenią unormowaną
+nad $\mathbb Q_p$ z normą zgodną z
+$|\cdot|_p$ (w szczególności
+$\|av\|=|a|_p\|v\|$ dla $a\in\mathbb Q_p$,
+$v\in E$). Przypadek skalarny to $E=\mathbb Q_p$; dopuszczamy również
+przestrzenie o dowolnym wymiarze.
+Oznaczmy $\mathbb N_0=\{0,1,\ldots\}$.
+Zbiór $\mathbb N_0$ jest gęsty w $\mathbb Z_p$:
+dla $x\in\mathbb Z_p$ obcięcie jego rozwinięcia
+p-adycznego do pierwszych $m$ cyfr jest
+nieujemną liczbą całkowitą $k_m$ o
+$|x-k_m|_p\le p^{-m}$ na mocy
+\atlasref{TCN-06::tcn:thm:zp-digits}{TCN-06}.
+Pierścień $\mathbb Z_p$ jest zwarty
+i domknięty w $\mathbb Q_p$ na mocy
+\atlasref{TCN-05::tcn:cor:zp-topological}{TCN-05}.
+Każda funkcja ciągła $f:\mathbb Z_p\to E$
+jest więc ograniczona. Przez
+$C(\mathbb Z_p,E)$ oznaczamy przestrzeń takich
+funkcji z normą
+$\|f\|_\infty=\sup_{x\in\mathbb Z_p}\|f(x)\|$;
+jest ona zupełna z
+\ref{ani1:cor:bounded-continuous-banach}.
+
+\section{Wielomiany dwumianowe i różnice skończone}
+
+\begin{definicja}[Wielomiany dwumianowe]
+\label{ani1:def:binomial-polynomials}
+Dla $n\in\mathbb N_0$ definiujemy wielomian
+$B_n\in\mathbb Q_p[T]$ w zmiennej formalnej
+$T$ wzorem
+\[
+ B_0(T)=1,\qquad
+ B_n(T)=\frac{T(T-1)\cdots(T-n+1)}{n!}
+       \quad(n\ge1).
+\]
+Jego wartość w $x\in\mathbb Q_p$ oznaczamy
+również przez $\binom{x}{n}=B_n(x)$.
+Mianownik $n!$ jest niezerowy w ciele
+charakterystyki zero.
+\end{definicja}
+
+\begin{lemat}[Normy wielomianów i identyczność Pascala]
+\label{ani1:lem:binomial-polynomials}
+Dla $n,k\in\mathbb N_0$ liczba $B_n(k)$
+jest zwykłym całkowitym współczynnikiem
+dwumianowym $\binom{k}{n}$, z konwencją
+$\binom{k}{n}=0$ dla $n>k$.
+Dla wszystkich $x\in\mathbb Z_p$
+mamy $B_n(x)\in\mathbb Z_p$ i
+\[
+ \sup_{x\in\mathbb Z_p}|B_n(x)|_p=1.
+\]
+Dla $n\ge1$ zachodzi identyczność wielomianowa
+$B_n(T+1)-B_n(T)=B_{n-1}(T)$;
+dla $n=0$ różnica jest identycznie zerowa.
+\end{lemat}
+\begin{proof}
+Dla $n>k$ w iloczynie definiującym
+$B_n(k)$ występuje czynnik $k-k=0$.
+Dla $n\le k$ rachunek daje
+$B_n(k)=k!/(n!(k-n)!)$: jest to
+liczba $n$-elementowych podzbiorów
+zbioru $k$-elementowego: licznik po skróceniu
+$k!/(k-n)!$ zlicza uporządkowane wybory
+$n$ różnych elementów, a każdy
+$n$-elementowy podzbiór ma $n!$
+różnych uporządkowań.
+Dla $n=0$ jest to jedyny wybór pusty.
+Zatem dla każdego $k\in\mathbb N_0$
+mamy $B_n(k)\in\mathbb Z_p$.
+
+Dla dowolnego $x\in\mathbb Z_p$ wybieramy
+$k_m\in\mathbb N_0$ dążące do $x$ zgodnie
+z ustaleniem na początku rozdziału.
+Wielomian $B_n$ jest ciągły
+(nawet ściśle różniczkowalny przez
+\ref{ani1:thm:multivariable-polynomial}).
+Stąd $B_n(k_m)\to B_n(x)$.
+Z domkniętości $\mathbb Z_p$ dostajemy
+$B_n(x)\in\mathbb Z_p$, czyli
+$|B_n(x)|_p\le1$. Dla $x=n$ mamy
+$B_n(n)=1$, zatem norma supremum jest
+dokładnie równa $1$.
+
+Dla $n\ge1$ wyłączamy wspólny iloczyn
+$T(T-1)\cdots(T-n+2)$, przyjmując
+iloczyn pusty dla $n=1$. Otrzymujemy
+\begin{align*}
+ B_n(T+1)-B_n(T)
+ &=\frac{[(T+1)-(T-n+1)]
+          \prod_{j=0}^{n-2}(T-j)}{n!}\\
+ &=\frac{\prod_{j=0}^{n-2}(T-j)}{(n-1)!}
+  =B_{n-1}(T).
+\end{align*}
+Dla stałej $B_0=1$ różnica jest równa zero.
+\end{proof}
+
+\begin{definicja}[Operator przesunięcia i współczynniki różnicowe]
+\label{ani1:def:mahler-differences}
+Dla $f\in C(\mathbb Z_p,E)$ definiujemy
+operatory liniowe $S,\Delta:C(\mathbb Z_p,E)
+\to C(\mathbb Z_p,E)$ przez
+\[
+ (Sf)(x)=f(x+1),\qquad \Delta f=Sf-f.
+\]
+Przez $S^n,\Delta^n$ oznaczamy $n$-krotne
+złożenia odpowiedniego operatora,
+z $S^0=\Delta^0=I$, gdzie
+$I$ oznacza identyczność przestrzeni.
+Dla $n\in\mathbb N_0$ określamy
+$n$-ty współczynnik różnicowy funkcji $f$
+jako element $E$
+\[
+ a_n(f)=(\Delta^n f)(0).
+\]
+\end{definicja}
+
+Przesunięcie $x\mapsto x+1$ jest
+homeomorfizmem $\mathbb Z_p$,
+z odwrotnością $x\mapsto x-1$,
+więc $Sf$ i $\Delta f$ są ciągłe.
+Ponadto $\|Sf\|_\infty=\|f\|_\infty$
+oraz z silnej nierówności trójkąta
+$\|\Delta f\|_\infty\le\|f\|_\infty$.
+Indukcja względem $n$ daje
+$\|\Delta^n f\|_\infty\le\|f\|_\infty$.
+
+\begin{twierdzenie}[Wzory na różnice i odwrócenie skończone]
+\label{ani1:thm:mahler-finite-inversion}
+Dla $f\in C(\mathbb Z_p,E)$ oraz
+$n,k\in\mathbb N_0$ zachodzą wzory
+\[
+ a_n(f)=\sum_{j=0}^{n}
+             (-1)^{n-j}\binom nj f(j),
+ \qquad
+ f(k)=\sum_{n=0}^{k} B_n(k)a_n(f).
+\]
+W szczególności $a_n$ są liniowymi
+funkcjami o wartościach w $E$ i
+$\|a_n(f)\|\le\|f\|_\infty$ dla
+każdego $n$.
+\end{twierdzenie}
+\begin{proof}
+Z $SI=IS$ wynika dwumianowy wzór
+dla różnicy operatorów
+\[
+ (S-I)^n=\sum_{j=0}^n
+                   (-1)^{n-j}\binom nj S^j.
+\]
+Dla $n=0$ obie strony są $I$.
+Jeżeli równość zachodzi dla $n$,
+mnożenie przez $S-I$ daje dla potęgi
+$S^j$, $1\le j\le n$, współczynnik
+$(-1)^{n+1-j}(\binom n{j-1}+\binom nj)
+=(-1)^{n+1-j}\binom{n+1}{j}$.
+Na krańcach $j=0,n+1$ pozostaje
+odpowiednio $(-1)^{n+1}$ oraz $1$.
+To daje indukcję. Ponieważ
+$(S^j f)(0)=f(j)$ (indukcja z definicji
+przesunięcia), obliczenie wartości
+$\Delta^n f$ w zerze daje pierwszy wzór.
+Liniowość wynika z liniowości
+operatorów i obliczania wartości,
+a oszacowanie z $\|a_n(f)\|\le
+\|\Delta^n f\|_\infty\le\|f\|_\infty$.
+
+Z drugiej strony $S=I+\Delta$
+i $\Delta$ komutuje z $I$.
+Ten sam argument mnożenia i dodawania
+współczynników, tym razem bez znaków,
+daje $(I+\Delta)^k=\sum_{n=0}^k
+\binom{k}{n}\Delta^n$.
+Stosując oba człony do $f$ i obliczając
+w zerze, dostajemy $f(k)$ po lewej
+i żądaną sumę po prawej. Zgodność
+$\binom{k}{n}=B_n(k)$ wynika z
+\ref{ani1:lem:binomial-polynomials}.
+\end{proof}
+
+\begin{przyklad}[Trzy pierwsze niezerowe współczynniki sześcianu]
+\label{ani1:ex:mahler-cubic}
+Dla $f:\mathbb Z_p\to\mathbb Q_p$,
+$f(x)=x^3$, z pierwszego wzoru
+\ref{ani1:thm:mahler-finite-inversion}
+otrzymujemy
+\begin{align*}
+ a_0(f)&=0,\qquad a_1(f)=1,\\
+ a_2(f)&=8-2=6,\\
+ a_3(f)&=27-3\cdot8+3=6.
+\end{align*}
+Dla wielomianu $P$ stopnia $d\ge1$
+różnica $P(T+1)-P(T)$ ma stopień
+co najwyżej $d-1$, ponieważ
+wiodące wyrazy stopnia $d$ się znoszą.
+Dla wielomianu stałego różnica znika.
+Indukcyjnie $\Delta^4 f=0$, a więc
+$a_n(f)=0$ dla $n\ge4$.
+Wzór skończony daje dla każdego
+$k\in\mathbb N_0$
+$k^3=B_1(k)+6 B_2(k)+6 B_3(k)$,
+bo dla $n>k$ również $B_n(k)=0$.
+Z ciągłości obu stron i gęstości
+$\mathbb N_0$ otrzymujemy na $\mathbb Z_p$
+\[
+ x^3=B_1(x)+6 B_2(x)+6 B_3(x).
+\]
+Można to też sprawdzić przez podstawienie
+$B_1(x)=x$, $6B_2(x)=3x(x-1)$
+oraz $6B_3(x)=x(x-1)(x-2)$:
+suma jest równa $x+3x^2-3x+x^3-3x^2+2x=x^3$.
+\end{przyklad}
+
+\section{Zanik współczynników i twierdzenie o rozwinięciu}
+
+Skończone odwrócenie nie wystarcza do
+rozwoju funkcji na całym $\mathbb Z_p$.
+Kluczowe będzie wykazanie, że dla funkcji
+ciągłej współczynniki różnicowe zanikają.
+Użyjemy aproksymacji funkcjami stałymi
+na klasach reszt, jednak nie będziemy
+potrzebować żadnego twierdzenia o
+aproksymacji wielomianowej.
+
+\begin{lemat}[Zanik różnic funkcji okresowych]
+\label{ani1:lem:mahler-periodic-decay}
+Niech $m\in\mathbb N_0$,
+$g\in C(\mathbb Z_p,E)$ i
+$g(x+p^m)=g(x)$ dla wszystkich $x\in\mathbb Z_p$.
+Dla każdego $n\in\mathbb N_0$
+\[
+ \|\Delta^n g\|_\infty
+ \le p^{-\lfloor n/p^m\rfloor}\|g\|_\infty,
+\]
+gdzie $\lfloor r\rfloor$ oznacza największą
+liczbę całkowitą nieprzekraczającą $r\in\mathbb R$.
+\end{lemat}
+\begin{proof}
+Ustalmy $m$ i oznaczmy $M=p^m$.
+Niech $\mathcal P_m$ będzie podprzestrzenią
+przestrzeni $C(\mathbb Z_p,E)$ złożoną
+z funkcji niezmiennych przy przesunięciu
+o $M$. Jest ona niezmiennicza względem
+$S$: dla $f\in\mathcal P_m$
+\[
+ (Sf)(x+M)=f(x+M+1)=f(x+1)=(Sf)(x).
+\]
+Stąd jest niezmiennicza także względem
+$\Delta=S-I$ i ich potęg.
+Na $\mathcal P_m$ zachodzi $S^M=I$.
+
+W pierścieniu wielomianów $\mathbb Z[T]$
+mamy
+\[
+ (T-1)^M=T^M-1+pR_m(T)
+\]
+dla pewnego $R_m\in\mathbb Z[T]$.
+Istotnie w pierścieniu $\mathbb F_p[T]$
+dla każdego $1\le j\le p-1$
+$\binom pj=0$ modulo $p$:
+w całkowitym iloczynie
+$p(p-1)\cdots(p-j+1)/j!$
+mianownik nie jest podzielny przez $p$,
+a licznik jest. Zatem w tym pierścieniu
+$(A+B)^p=A^p+B^p$ dla dowolnych
+wielomianów $A,B$.
+Indukcja względem $m$ daje
+$(T-1)^{p^m}=T^{p^m}-1$
+w $\mathbb F_p[T]$:
+dla $m=0$ jest to identyczność,
+a potęgując poprzednią równość do $p$-tej
+potęgi otrzymujemy kolejny przypadek,
+ponieważ $(-1)^p=-1$ w $\mathbb F_p$,
+także dla $p=2$.
+Każdy współczynnik różnicy obu wielomianów
+w $\mathbb Z[T]$ jest więc wielokrotnością $p$,
+co definiuje całkowity $R_m$ (dla $m=0$
+jest to wielomian zerowy).
+
+Podstawienie operatora $S$ jest poprawne,
+bo potęgi $S$ komutują, a skalar działa
+punktowo na $E$. Dla $f\in\mathcal P_m$
+otrzymujemy
+\[
+ \Delta^M f=(S^M-I)f+pR_m(S)f=pR_m(S)f.
+\]
+Jeżeli $R_m(T)=\sum_{j=0}^{s}r_jT^j$,
+to wszystkie $r_j\in\mathbb Z$
+mają $|r_j|_p\le1$ i $S^j$ zachowuje
+normę supremum. Zatem
+$\|R_m(S)f\|_\infty\le\|f\|_\infty$
+(zero również spełnia tę nierówność).
+W konsekwencji
+$\|\Delta^M f\|_\infty\le p^{-1}\|f\|_\infty$.
+Ponieważ $\Delta$ zachowuje $\mathcal P_m$,
+dla $g\in\mathcal P_m$ i $k\ge0$
+indukcyjnie
+$\|\Delta^{kM}g\|_\infty\le p^{-k}\|g\|_\infty$.
+Piszemy $n=kM+r$ z całkowitymi
+$k\ge0$, $0\le r<M$.
+Operator $\Delta^r$ nie zwiększa normy,
+więc
+\[
+ \|\Delta^n g\|_\infty
+ =\|\Delta^r\Delta^{kM}g\|_\infty
+ \le p^{-k}\|g\|_\infty,
+\]
+gdzie $k=\lfloor n/M\rfloor$.
+\end{proof}
+
+\begin{twierdzenie}[Zanik współczynników funkcji ciągłej]
+\label{ani1:thm:mahler-coefficient-decay}
+Dla każdej $f\in C(\mathbb Z_p,E)$
+zachodzi $a_n(f)\to0$ w $E$,
+a nawet $\|\Delta^n f\|_\infty\to0$.
+\end{twierdzenie}
+\begin{proof}
+Ustalmy $\varepsilon>0$.
+Z \ref{ani1:thm:finite-level-projection}
+istnieje całkowite $m\ge0$
+oraz $g\in L_m(E)$ (funkcja
+stała na klasach modulo $p^m\mathbb Z_p$)
+takie, że $\|f-g\|_\infty<\varepsilon$.
+Ponieważ $p^m\in p^m\mathbb Z_p$,
+mamy $g(x+p^m)=g(x)$ dla każdego $x$,
+czyli spełniony jest warunek
+\ref{ani1:lem:mahler-periodic-decay}.
+Z liniowości $\Delta^n$,
+jej oszacowania normy i lematu
+dostajemy
+\begin{align*}
+ \|\Delta^n f\|_\infty
+ &\le\max\{\|\Delta^n(f-g)\|_\infty,
+               \|\Delta^n g\|_\infty\}\\
+ &\le\max\{\|f-g\|_\infty,
+                 p^{-\lfloor n/p^m\rfloor}\|g\|_\infty\}.
+\end{align*}
+Pierwszy wyraz jest mniejszy od
+$\varepsilon$, drugi dąży do zera
+przy ustalonym $m$.
+Dla dostatecznie dużego $n$ prawa strona
+jest zatem mniejsza od $\varepsilon$.
+Dowolność $\varepsilon$ daje
+$\|\Delta^n f\|_\infty\to0$, a
+$\|a_n(f)\|=\|(\Delta^n f)(0)\|
+\le\|\Delta^n f\|_\infty$ implikuje
+też zanik współczynników.
+\end{proof}
+
+\begin{twierdzenie}[Twierdzenie Mahlera o rozwinięciu]
+\label{ani1:thm:mahler-expansion}
+Każda funkcja $f\in C(\mathbb Z_p,E)$
+ma dokładnie jedno rozwinięcie
+\[
+ f(x)=\sum_{n=0}^{\infty} B_n(x)a_n
+ \qquad(x\in\mathbb Z_p)
+\]
+o współczynnikach $a_n\in E$
+spełniających $a_n\to0$.
+Szereg jest jednostajnie zbieżny,
+współczynniki są dane wzorem
+$a_n=a_n(f)=(\Delta^n f)(0)$,
+a odwrotnie każdy ciąg $(a_n)_{n\ge0}$
+dążący do zera określa w ten sposób
+funkcję ciągłą. Ponadto
+\[
+ \|f\|_\infty=\sup_{n\ge0}\|a_n(f)\|.
+\]
+\end{twierdzenie}
+\begin{proof}
+Dla danej $f$ wybieramy
+$a_n=a_n(f)$ zgodnie z definicją,
+a \ref{ani1:thm:mahler-coefficient-decay}
+daje $a_n\to0$.
+Na mocy \ref{ani1:lem:binomial-polynomials}
+\[
+ \sup_{x\in\mathbb Z_p}\|B_n(x)a_n\|
+ =\|a_n\|,
+\]
+bo $B_n$ ma normę supremum $1$
+osiąganą w $n\in\mathbb Z_p$.
+Stosujemy \ref{ani1:cor:continuous-series}
+do wyrazów od $n=1$ (stały wyraz
+$n=0$ dodajemy osobno).
+Każdy wyraz jest ciągły i ograniczony,
+a $E$ zupełne, zatem otrzymujemy
+jednostajnie zbieżny szereg
+o sumie $F\in C(\mathbb Z_p,E)$.
+Dla każdego $k\in\mathbb N_0$
+wyrazy z $n>k$ znikają, więc
+$F(k)=\sum_{n=0}^k B_n(k)a_n(f)=f(k)$
+na mocy \ref{ani1:thm:mahler-finite-inversion}.
+Dla dowolnego $x\in\mathbb Z_p$
+wybieramy $k_m\in\mathbb N_0$ dążące do $x$.
+Ciągłość $F,f$ daje $F(x)=f(x)$.
+
+Odwrotnie, dla dowolnego ciągu
+$(b_n)_{n\ge0}$ w $E$ z $b_n\to0$
+to samo oszacowanie normy wyrazów
+i zupełność dają sumę ciągłą
+$G=\sum_{n\ge0} B_n b_n$.
+Dla $k\in\mathbb N_0$ zachodzi
+$G(k)=\sum_{n=0}^k B_n(k)b_n$.
+Ze wzoru skończonego dla $G$
+mamy także $G(k)=\sum_{n=0}^k B_n(k)a_n(G)$.
+Dla $k=0$ stąd $b_0=a_0(G)$,
+bo $B_0(0)=1$.
+Jeżeli $b_n=a_n(G)$ dla $n<k$,
+odejmujemy obie skończone sumy dla $k$.
+Wyrazy o indeksie poniżej $k$ się znoszą,
+a $B_k(k)=1$, więc $b_k=a_k(G)$.
+Indukcja dowodzi jednoznaczności
+i wzoru dla współczynników każdej
+tak otrzymanej funkcji.
+
+Wreszcie oszacowanie z
+\ref{ani1:thm:mahler-finite-inversion}
+daje $\sup_n\|a_n(f)\|\le\|f\|_\infty$.
+Dla sumy częściowej $S_N(x)=
+\sum_{n=0}^N B_n(x)a_n(f)$
+silna nierówność trójkąta i
+$|B_n(x)|_p\le1$ dają
+\[
+ \|S_N(x)\|
+ \le\max_{0\le n\le N}\|a_n(f)\|
+ \le\sup_{n\ge0}\|a_n(f)\|.
+\]
+Prawa strona jest skończona.
+Przechodząc do granicy $N\to\infty$
+dla każdego $x$ (norma jest ciągła),
+a potem biorąc supremum po $x$,
+dostajemy przeciwną nierówność
+i żądaną równość norm.
+\end{proof}
+
+\section{Izometria i dokładne błędy aproksymacji}
+
+\begin{definicja}[Przestrzeń ciągów zanikających]
+\label{ani1:def:mahler-c0}
+Przez $c_0(\mathbb N_0,E)$ oznaczamy
+przestrzeń wszystkich ciągów $(a_n)_{n\ge0}$
+w $E$ takich, że $a_n\to0$, z normą
+$\|(a_n)\|_\infty=\sup_{n\ge0}\|a_n\|$.
+Każdy taki ciąg jest ograniczony:
+od pewnego indeksu ma normę co najwyżej
+$1$, zaś początkowych wyrazów jest skończenie wiele.
+Zanik zachowuje się przy dodawaniu i mnożeniu
+przez skalar dzięki aksjomatom normy.
+Norma supremum spełnia jednorodność,
+silną nierówność trójkąta i warunek
+wyzerowania wyłącznie ciągu zerowego,
+stosując te własności współrzędnie.
+Jest to szczególny przypadek
+$C_0$ z \ref{ani1:def:vanishing-at-infinity}
+na dyskretnej przestrzeni $\mathbb N_0$:
+jej zwarte podzbiory są skończone
+(pokrycie jednoelementowymi zbiorami
+otwartymi ma skończone podpokrycie
+dokładnie dla zbiorów skończonych).
+\end{definicja}
+
+\begin{wniosek}[Izometryczny opis przestrzeni funkcji ciągłych]
+\label{ani1:cor:mahler-isometry}
+Odwzorowanie przyporządkowujące
+funkcji jej współczynniki,
+\[
+ \mathcal M:C(\mathbb Z_p,E)\to c_0(\mathbb N_0,E),
+ \qquad \mathcal M f=(a_n(f))_{n\ge0},
+\]
+jest liniowym izometrycznym izomorfizmem.
+Jego odwrotność przyporządkowuje ciągowi
+$(a_n)_{n\ge0}$ sumę szeregu
+$\sum_{n\ge0}B_n a_n$.
+W szczególności $c_0(\mathbb N_0,E)$
+jest zupełna.
+\end{wniosek}
+\begin{proof}
+Z liniowości każdego $a_n$
+wynika liniowość $\mathcal M$.
+Wartości należą do $c_0$
+przez \ref{ani1:thm:mahler-coefficient-decay}.
+Z \ref{ani1:thm:mahler-expansion}
+każda funkcja jest odtwarzana
+z ciągu współczynników i każdy
+ciąg zanikający występuje;
+normy są równe.
+To daje izometryczny izomorfizm
+z podanym wzorem odwrotnym.
+Jeśli ciąg elementów przestrzeni $c_0$
+jest ciągiem Cauchy'ego, ich przeciwobrazy
+przez $\mathcal M$ tworzą ciąg Cauchy'ego
+w zupełnej przestrzeni $C(\mathbb Z_p,E)$.
+Jego granica po zastosowaniu izometrii
+daje granicę wyjściowego ciągu
+w $c_0$.
+\end{proof}
+
+\begin{wniosek}[Dokładna norma wyższych różnic]
+\label{ani1:cor:mahler-shift}
+Dla $f\in C(\mathbb Z_p,E)$ i
+$k,n\in\mathbb N_0$ mamy
+$a_n(\Delta^k f)=a_{n+k}(f)$.
+W szczególności
+\[
+ \|\Delta^k f\|_\infty
+       =\sup_{n\ge k}\|a_n(f)\|.
+\]
+\end{wniosek}
+\begin{proof}
+Z definicji
+$a_n(\Delta^k f)=(\Delta^n\Delta^k f)(0)
+=(\Delta^{n+k}f)(0)=a_{n+k}(f)$.
+Ciągłość $\Delta^k f$ i
+\ref{ani1:thm:mahler-expansion}
+dają
+$\|\Delta^k f\|_\infty
+=\sup_{n\ge0}\|a_{n+k}(f)\|$,
+co jest równoważne żądanemu wzorowi.
+\end{proof}
+
+\begin{twierdzenie}[Najlepsza aproksymacja skończonym rozwinięciem]
+\label{ani1:thm:mahler-best-polynomial}
+Dla $N\in\mathbb N_0$ oznaczmy przez
+$\mathcal V_N(E)$ zbiór funkcji
+$P:\mathbb Z_p\to E$ postaci
+$P(x)=\sum_{j=0}^N x^j v_j$ z $v_j\in E$.
+Dla $f\in C(\mathbb Z_p,E)$ niech
+$S_N f(x)=\sum_{n=0}^N B_n(x)a_n(f)$.
+Wtedy
+\[
+ \|f-S_N f\|_\infty
+   =\min_{P\in\mathcal V_N(E)}\|f-P\|_\infty
+   =\sup_{n>N}\|a_n(f)\|.
+\]
+\end{twierdzenie}
+\begin{proof}
+Każdy $B_n$ ma stopień $n$ i współczynnik
+wiodący $1/n!\ne0$.
+Dla $P(x)=\sum_{j=0}^N x^j v_j$
+odejmujemy $B_N(x)(N!v_N)$,
+co usuwa wyraz stopnia $N$.
+Powtarzając dla $N-1,\ldots,0$
+otrzymujemy $P=\sum_{n=0}^N B_n b_n$
+z $b_n\in E$. Dla $N=0$ jest
+to po prostu funkcja stała.
+Odwrotnie skończona suma tego rodzaju
+należy do $\mathcal V_N(E)$,
+bo $B_n$ jest skalarnym wielomianem
+stopnia $n\le N$.
+Z twierdzenia \ref{ani1:thm:mahler-expansion}
+współczynniki każdej takiej funkcji $P$
+są równe $b_n$ dla $n\le N$ i zero
+dla $n>N$ (skończony ciąg uzupełniony
+zerami dąży do zera).
+Z liniowości współczynników
+$a_n(f-P)=a_n(f)$ dla $n>N$, a równość
+norm z \ref{ani1:thm:mahler-expansion}
+daje
+$\|f-P\|_\infty\ge\sup_{n>N}\|a_n(f)\|$.
+Dla $P=S_N f$ współczynniki różnicy
+są zerowe dla $n\le N$ i równe
+$a_n(f)$ dla $n>N$.
+Ponownie przez tę samą równość norm
+uzyskujemy dokładnie dolne ograniczenie,
+więc minimum jest osiągane.
+\end{proof}
+
+\begin{przyklad}[Funkcja charakterystyczna parzystych liczb 2-adycznych]
+\label{ani1:ex:mahler-even-indicator}
+Niech $p=2$, $E=\mathbb Q_2$,
+a $f=\chi_{2\mathbb Z_2}:\mathbb Z_2\to\mathbb Q_2$
+będzie funkcją charakterystyczną,
+równą $1$ na $2\mathbb Z_2$ i $0$ poza nim.
+Obie klasy reszt modulo $2$ są
+otwarto-domknięte, więc $f$ jest ciągła.
+Dla każdego $k\in\mathbb N_0$
+$f(k)=(1+(-1)^k)/2$.
+Mamy $a_0(f)=f(0)=1$.
+Dla $n\ge1$ ze wzoru
+\ref{ani1:thm:mahler-finite-inversion}
+dostajemy
+\begin{align*}
+ a_n(f)
+ &=\frac12\sum_{j=0}^n (-1)^{n-j}\binom nj
+   +\frac12\sum_{j=0}^n (-1)^{n-j}\binom nj(-1)^j\\
+ &=\frac12(1-1)^n
+   +\frac12(-1)^n\sum_{j=0}^n\binom nj\\
+ &=\frac{(-2)^n}{2}.
+\end{align*}
+Zatem $|a_n(f)|_2=2^{1-n}$ dla $n\ge1$.
+Twierdzenie \ref{ani1:thm:mahler-expansion}
+daje jednostajnie zbieżne rozwinięcie
+\[
+ \chi_{2\mathbb Z_2}(x)
+ =1+\sum_{n=1}^\infty \frac{(-2)^n}{2}B_n(x).
+\]
+Dla każdego $N\ge0$
+najlepszy błąd aproksymacji wielomianem
+stopnia co najwyżej $N$ wynosi z
+\ref{ani1:thm:mahler-best-polynomial}
+$\sup_{n>N}2^{1-n}=2^{-N}$,
+osiągnięty przez obcięcie tego szeregu.
+W szczególności dla $N=0$ błąd wynosi $1$,
+co zgadza się z dwiema wartościami
+funkcji różniącymi się o jednostkę.
+Równość błędu mimo nieskończonego szeregu
+jest konsekwencją normy izometrycznej
+współczynników.
+\end{przyklad}
+
+\section{Dwumianowe przedłużenie potęg całkowitych}
+
+\begin{przyklad}[Ciągłe przedłużenie potęg jednostki głównej]
+\label{ani1:ex:mahler-binomial-powers}
+Niech $t\in\mathbb Q_p$ spełnia
+$|t|_p<1$, czyli $t\in p\mathbb Z_p$.
+Element $1+t$ jest jednostką główną,
+tj. elementem grupy $1+p\mathbb Z_p$
+jednostek o redukcji $1$ modulo $p$
+(\atlasref{TCN-05::tcn:thm:qp-units}{TCN-05}).
+Jest to podgrupa multiplikatywna
+jako jądro homomorfizmu redukcji
+$\mathbb Z_p^\times\to\mathbb F_p^\times$
+z \atlasref{TCN-05::tcn:thm:zp-residue-rings}{TCN-05}.
+Definiujemy funkcję
+$G_t:\mathbb Z_p\to\mathbb Q_p$ wzorem
+\[
+ G_t(x)=\sum_{n=0}^\infty B_n(x)t^n,
+\]
+przyjmując $t^0=1$ także dla $t=0$.
+Ponieważ $|t^n|_p\to0$, z
+\ref{ani1:thm:mahler-expansion}
+szereg zbiega jednostajnie i jego
+suma jest ciągła. Dla $k\in\mathbb N_0$
+$B_n(k)=0$ gdy $n>k$, więc zwykły
+dwumian daje $G_t(k)=(1+t)^k$.
+Dla $x,y\in\mathbb Z_p$ wybieramy
+$k_j,l_j\in\mathbb N_0$ dążące
+odpowiednio do $x,y$. Mamy
+$k_j+l_j\to x+y$ z ciągłości dodawania
+oraz
+$G_t(k_j+l_j)=G_t(k_j)G_t(l_j)$
+z praw potęg całkowitych.
+Z ciągłości $G_t$ i mnożenia w $\mathbb Q_p$
+przechodząc do granicy otrzymujemy
+\[
+ G_t(x+y)=G_t(x)G_t(y).
+\]
+Ponadto $G_t(0)=1$, więc
+$G_t(x)G_t(-x)=1$ i każda wartość
+jest niezerowa.
+Dokładne oszacowanie
+$|G_t(x)-1|_p\le |t|_p$ dla $x\in\mathbb Z_p$
+wynika z silnej nierówności trójkąta
+dla sum częściowych (każdy wyraz
+$n\ge1$ ma normę $\le |t|_p^n\le |t|_p$)
+i przejścia do granicy. Jest ono ostre, ponieważ
+$G_t(1)=1+t$; zatem
+$\sup_{x\in\mathbb Z_p}|G_t(x)-1|_p=|t|_p$
+(także dla $t=0$).
+Stąd $G_t$ jest ciągłym homomorfizmem
+z $(\mathbb Z_p,+)$ do multiplikatywnej
+grupy $1+p\mathbb Z_p$.
+Jest jedynym ciągłym przedłużeniem
+potęg $(1+t)^k$ z $\mathbb N_0$,
+ponieważ $\mathbb N_0$ jest gęsty
+w $\mathbb Z_p$.
+Konstrukcja działa bez korzystania z funkcji
+wykładniczej i logarytmicznej; ich dziedziny
+zbieżności ustalono osobno
+w \atlasref{TCN-09::tcn:thm:padic-exp-log-domains}{TCN-09}.
+\end{przyklad}
+
+\section{Rozwinięcie na iloczynie pierścieni liczb całkowitych}
+
+\begin{twierdzenie}[Wielowymiarowe twierdzenie o rozwinięciu Mahlera]
+\label{ani1:thm:mahler-multivariate}
+Niech $d\ge1$ będzie liczbą całkowitą,
+$f\in C(\mathbb Z_p^d,E)$, gdzie
+$\mathbb Z_p^d$ ma normę maksimum,
+a przestrzeń funkcji ciągłych
+$C(\mathbb Z_p^d,E)$ normę supremum
+$\|f\|_\infty=\sup_{x\in\mathbb Z_p^d}\|f(x)\|$.
+Dla wielowskaźnika
+$\alpha=(\alpha_1,\ldots,\alpha_d)\in\mathbb N_0^d$
+piszemy $|\alpha|=\sum_{i=1}^d\alpha_i$,
+\[
+ B_\alpha(x)=\prod_{i=1}^d B_{\alpha_i}(x_i)
+ \qquad(x=(x_1,\ldots,x_d)\in\mathbb Z_p^d).
+\]
+Niech $S_i f(x)=f(x+e_i)$ oraz
+$\Delta_i=S_i-I$, gdzie $e_i\in\mathbb Z_p^d$
+jest $i$-tym wektorem jednostkowym.
+Definiujemy
+$a_\alpha(f)=(\Delta_1^{\alpha_1}\cdots
+\Delta_d^{\alpha_d} f)(0)$.
+Wtedy $a_\alpha(f)\to0$ dla $|\alpha|\to\infty$
+(w znaczeniu: dla każdego $\varepsilon>0$
+tylko skończenie wiele $\alpha$
+ma $\|a_\alpha(f)\|\ge\varepsilon$) i
+\[
+ f(x)=\sum_{\alpha\in\mathbb N_0^d}
+                  B_\alpha(x)a_\alpha(f),
+ \qquad
+ \|f\|_\infty=\sup_\alpha\|a_\alpha(f)\|.
+\]
+Suma jest jednostajnie zbieżna,
+rozumiana przez sumy częściowe
+po $|\alpha|\le N$.
+Każda rodzina współczynników w $E$
+zanikająca w podanym sensie
+daje taką funkcję ciągłą,
+a współczynniki są jednoznaczne.
+\end{twierdzenie}
+\begin{proof}
+Skończony iloczyn $\mathbb Z_p^d$
+jest zwarty jako iloczyn zwartych
+przestrzeni metrycznych, a norma maksimum
+indukuje topologię produktową.
+Funkcja $f$ jest zatem ograniczona
+i jednostajnie ciągła. Każde
+przesunięcie o $e_i$ jest
+homeomorfizmem dziedziny,
+stąd $S_i$ zachowuje normę supremum
+i $\|\Delta_i f\|_\infty\le\|f\|_\infty$.
+Przesunięcia komutują:
+$(S_iS_j f)(x)=f(x+e_i+e_j)
+=(S_jS_i f)(x)$, więc operatorom
+$\Delta_i$ także wolno zamieniać
+kolejność w złożeniu.
+W szczególności
+$\|a_\alpha(f)\|\le\|f\|_\infty$.
+
+Dla $\varepsilon>0$ wybieramy
+$m\ge0$ tak, by $\|f(x)-f(y)\|<\varepsilon/2$
+gdy $x-y\in(p^m\mathbb Z_p)^d$;
+jest to możliwe z jednostajnej ciągłości,
+bo wtedy $\|x-y\|\le p^{-m}$.
+Na każdej klasie modulo $(p^m\mathbb Z_p)^d$
+definiujemy $g$ jako stałą równą wartości $f$
+w reprezentancie z
+$\{0,\ldots,p^m-1\}^d$, którego istnienie
+i jednoznaczność wynikają współrzędnie z
+\atlasref{TCN-05::tcn:thm:zp-residue-rings}{TCN-05}.
+Klasy są otwarto-domknięte, więc
+$g$ jest ciągła i
+$\|f-g\|_\infty\le\varepsilon/2$.
+Ponadto $g$ jest niezmienna względem
+każdego przesunięcia o $p^m e_i$.
+Podprzestrzeń takich funkcji jest
+niezmiennicza względem wszystkich
+$S_i$ i $\Delta_i$, bo przesunięcia
+komutują. Na niej $S_i^{p^m}=I$.
+W dowodzie \ref{ani1:lem:mahler-periodic-decay}
+użyto jedynie tej identyczności,
+liniowości i oszacowania normy operatora
+przesunięcia. Konkretnie podstawiając
+$S_i$ do wielomianowej równości
+$(T-1)^{p^m}=T^{p^m}-1+pR_m(T)$
+otrzymujemy dla funkcji $h$ z tej podprzestrzeni
+$\|\Delta_i^{p^m} h\|_\infty\le p^{-1}\|h\|_\infty$.
+Dzieląc $\alpha_i$ przez $p^m$ z resztą,
+iterujemy to oszacowanie dla pełnych
+bloków i używamy $\|\Delta_i h\|_\infty
+\le\|h\|_\infty$ dla reszty.
+Stosując kolejno te oszacowania dla
+wszystkich współrzędnych dostajemy
+\[
+ \|\Delta_1^{\alpha_1}\cdots\Delta_d^{\alpha_d}
+                     g\|_\infty
+ \le p^{-\sum_{i=1}^d\lfloor\alpha_i/p^m\rfloor}
+                   \|g\|_\infty.
+\]
+Ponieważ suma w wykładniku jest
+co najmniej $|\alpha|/p^m-d$,
+prawa strona dąży do zera
+dla $|\alpha|\to\infty$, przy ustalonym $m$.
+Na $f-g$ wszystkie operatory
+$\Delta_i$ nie zwiększają normy.
+Stąd
+\[
+ \|a_\alpha(f)\|\le
+ \max\{\|f-g\|_\infty,
+ p^{-\sum_i\lfloor\alpha_i/p^m\rfloor}\|g\|_\infty\}.
+\]
+Dla dostatecznie dużego $|\alpha|$
+drugi wyraz jest mniejszy od $\varepsilon$.
+Ponieważ pierwszy nie przekracza
+$\varepsilon/2$, otrzymujemy zanik
+współczynników. Zbiór wielowskaźników
+o $|\alpha|\le N$ jest skończony,
+więc zanik według $|\alpha|$ jest
+równoważny warunkowi skończonej liczby
+współczynników o normie co najmniej
+dowolnej ustalonej tolerancji.
+
+Na całej dziedzinie
+$|B_\alpha(x)|_p\le1$ z oszacowania
+każdego czynnika w
+\ref{ani1:lem:binomial-polynomials},
+zaś $B_\alpha(\alpha)=1$.
+Każdy składnik ma więc normę
+supremum równą $\|a_\alpha(f)\|$.
+Grupujemy składniki po poziomach
+$|\alpha|=n$, na każdym jest ich
+skończenie wiele. Norma supremum
+sumy danego poziomu jest co najwyżej
+maksimum norm współczynników tego poziomu,
+które dąży do zera, gdy $n\to\infty$.
+Z \ref{ani1:cor:continuous-series}
+suma po poziomach jest jednostajnie
+zbieżna i ciągła (poziom zero to
+pojedynczy składnik stały).
+
+Pozostaje dowieść, że suma to $f$.
+Dla $k=(k_1,\ldots,k_d)\in\mathbb N_0^d$
+piszemy $\alpha\le k$,
+jeżeli $\alpha_i\le k_i$ dla wszystkich $i$.
+Wykorzystując $S_i=I+\Delta_i$,
+dwumianowy wzór jak w
+\ref{ani1:thm:mahler-finite-inversion}
+oraz komutację operatorów, mamy
+\[
+ \prod_{i=1}^d S_i^{k_i}
+ =\sum_{\alpha\le k}
+       \left(\prod_{i=1}^d \binom{k_i}{\alpha_i}\right)
+              \prod_{i=1}^d\Delta_i^{\alpha_i}.
+\]
+Stosując do $f$ i obliczając w zerze,
+otrzymujemy skończoną sumę
+$f(k)=\sum_{\alpha\le k}B_\alpha(k)a_\alpha(f)$.
+Dla $\alpha\not\le k$ przynajmniej
+jeden czynnik $B_{\alpha_i}(k_i)$ jest
+zerowy, więc rozwinięcie zgadza się
+z $f$ na całej $\mathbb N_0^d$.
+Gęstość tego zbioru wynika z wyboru
+obcięć cyfr w każdej z $d$ współrzędnych;
+ciągłość obu funkcji daje równość
+na całej $\mathbb Z_p^d$.
+
+Dla dowolnej zanikającej rodziny $(b_\alpha)$
+argument z sumami po poziomach
+daje funkcję ciągłą $G$ o sumach
+$G(k)=\sum_{\alpha\le k}B_\alpha(k)b_\alpha$.
+Porównujemy ze wzorem skończonym
+dla $G$. Dla $k=0$ dostajemy
+$b_0=a_0(G)$.
+Indukcja względem $|k|$:
+w sumie $\alpha\le k$ każdy
+$\alpha\ne k$ ma $|\alpha|<|k|$,
+więc jego współczynniki są równe
+z założenia indukcyjnego.
+Ponieważ $B_k(k)=1$, odejmowanie
+obu sum daje $b_k=a_k(G)$.
+Otrzymujemy jednoznaczność dla
+wszystkich wielowskaźników.
+
+Wreszcie oszacowanie
+$\|a_\alpha(f)\|\le\|f\|_\infty$
+dało jedną nierówność norm.
+Dla skończonych sum po $|\alpha|\le N$
+norma wartości jest co najwyżej
+$\sup_\alpha\|a_\alpha(f)\|$ z
+silnej nierówności trójkąta.
+Przechodząc do granicy i biorąc
+supremum po $x$, uzyskujemy odwrotne
+oszacowanie i równość.
+\end{proof}
+
+\begin{wniosek}[Najlepsza aproksymacja wielomianem wielu zmiennych]
+\label{ani1:cor:mahler-multivariate-best}
+Niech $N\ge0$ i niech $\mathcal V_N^{(d)}(E)$ oznacza
+przestrzeń wielomianowych funkcji $\mathbb Z_p^d\to E$
+stopnia całkowitego co najwyżej $N$, tj. skończonych sum
+$x^\beta v_\beta$ z $|\beta|\le N$, gdzie $v_\beta\in E$.
+Dla $f\in C(\mathbb Z_p^d,E)$ zachodzi
+\[
+ \min_{P\in\mathcal V_N^{(d)}(E)}\|f-P\|_\infty
+ =\left\|f-\sum_{|\alpha|\le N} B_\alpha a_\alpha(f)
+       \right\|_\infty
+ =\sup_{|\alpha|>N}\|a_\alpha(f)\|.
+\]
+\end{wniosek}
+\begin{proof}
+Dla pojedynczej zmiennej wielomiany $B_0,\ldots,B_k$
+rozpinają przestrzeń wielomianów stopnia co najwyżej $k$,
+jak wykazano w dowodzie
+\ref{ani1:thm:mahler-best-polynomial}.
+W szczególności potęga $T_i^{\beta_i}$ jest liniową
+kombinacją $B_j(T_i)$ z $0\le j\le\beta_i$.
+Mnożąc te skończone rozwinięcia dla $1\le i\le d$,
+otrzymujemy przedstawienie $x^\beta$ jako kombinacji
+$B_\alpha(x)$ z $\alpha_i\le\beta_i$ dla wszystkich $i$,
+a więc $|\alpha|\le|\beta|$. Z drugiej strony każdy
+$B_\alpha$ ma stopień całkowity $|\alpha|$.
+Zatem $\mathcal V_N^{(d)}(E)$ składa się dokładnie
+z sum $\sum_{|\alpha|\le N}B_\alpha b_\alpha$.
+Jednoznaczność wielowymiarowego rozwinięcia Mahlera
+daje zerowe współczynniki każdego takiego wielomianu
+dla $|\alpha|>N$. Z liniowości współczynników
+oraz izometrii z \ref{ani1:thm:mahler-multivariate}
+mamy dla każdego $P\in\mathcal V_N^{(d)}(E)$
+\[
+ \|f-P\|_\infty
+ \ge\sup_{|\alpha|>N}\|a_\alpha(f)\|.
+\]
+Dla wskazanego obcięcia rozwinięcia wszystkie
+współczynniki różnicy o $|\alpha|\le N$ są zerowe,
+a pozostałe są współczynnikami $f$.
+Ta sama izometria daje równość i osiągnięcie minimum.
+\end{proof}
+
+\begin{przyklad}[Współczynniki iloczynu funkcji jednej zmiennej]
+\label{ani1:ex:mahler-tensor-example}
+Niech $E=\mathbb Q_p$, $d=2$
+oraz $f(x,y)=xy^2$ na $\mathbb Z_p^2$.
+Ponieważ $x=B_1(x)$ oraz
+$y^2=B_1(y)+2B_2(y)$
+(z definicji wielomianów dwumianowych),
+otrzymujemy
+\[
+ f(x,y)=B_{(1,1)}(x,y)+2B_{(1,2)}(x,y).
+\]
+Wszystkie pozostałe współczynniki z
+\ref{ani1:thm:mahler-multivariate}
+są zerowe przez jednoznaczność.
+Norma supremum jest równa
+$\max\{1,|2|_p\}=1$.
+Zgadza się to z oszacowaniem
+$|xy^2|_p\le1$ dla $x,y\in\mathbb Z_p$
+i wartością $f(1,1)=1$.
+\end{przyklad}
+
+Rozwinięcie Mahlera rozstrzyga ciągłość
+i jednostajną aproksymację przy warunku
+zaniku współczynników. W następnym rozdziale
+przejdziemy do silniejszych warunków
+na ich zanik, związanych z regularnością
+lokalnie analityczną.

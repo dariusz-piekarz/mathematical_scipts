@@ -1,0 +1,202 @@
+\chapter{Twierdzenia Kleene'ego i parametryzacja programów}\label{ch:mmt-kleene-recursion}
+
+\section{Indeksy, programy i funkcje}
+W rozdziale~\ref{ch:mmt-computation-reductions} ustaliliśmy numerację jednoargumentowych programów rejestrowych. Indeks $e$ jest kodem programu, a $\varphi_e$ jest funkcją częściową, którą program oblicza. Różne indeksy mogą opisywać tę samą funkcję: na przykład dodanie niedostępnej instrukcji do programu zmienia jego kod, lecz nie zmienia obliczenia. Równość funkcji częściowych oznacza równość dziedzin i wartości na tej dziedzinie. Piszemy $u\simeq v$, jeżeli oba wyrażenia mają tę samą wartość albo oba są nieokreślone. W szczególności nie jest to stwierdzenie, że potrafimy rozstrzygnąć, czy obliczenia się zakończą.
+
+Aby nie zmieniać numeracji, argumenty wieloargumentowe kodujemy za pomocą bijekcji parującej Cantora z Definicji~\ref{def:mmt-many-one}. Oznaczmy ją tutaj przez $\pi(a,b)$, odróżniając ją od kodowania ciągów przez liczby pierwsze w Definicji~\ref{res:6:1}. Dla $k\ge1$ przyjmujemy
+\[
+ \pi_1(x)=x,\qquad
+ \pi_{k+1}(x_1,\ldots,x_{k+1})
+ =\pi(x_1,\pi_k(x_2,\ldots,x_{k+1})).
+\]
+Funkcja $\pi$ i jej rzutowania odwrotne są p.r.: wzór na $\pi$ korzysta z dodawania, mnożenia i dzielenia przez $2$ z całkowitym wynikiem, a odwrotności z ograniczonego wyszukiwania $s\le n$ największej liczby spełniającej $s(s+1)/2\le n$ (por. Lemat~\ref{res:5:8} i dowód bijektywności w Definicji~\ref{def:mmt-many-one}). Dla $k=1$ kodowanie jest identycznością. Jeśli $\pi_k:\N^k\to\N$ jest bijekcją p.r. z odwrotnościami współrzędnych $\rho_{k,i}:\N\to\N$ (dla $1\leqslant i\leqslant k$), to dla $\pi_{k+1}$ odczytujemy z $n$ parę $(a,b)$ przez odwrotności Cantora, a następnie krotkę $(\rho_{k,1}(b),\ldots,\rho_{k,k}(b))$. Ta procedura jest odwrotna do kodowania, gdyż obie użyte bijekcje są odwracalne. Każda współrzędna jest złożeniem funkcji p.r., więc indukcja względem $k$ daje żądane własności. Dla arności zero, jeśli jest potrzebna, oddzielnie używamy kodu $0$ jedynej pustej krotki; w twierdzeniach o parametryzacji ustalamy arności dodatnie. Definiujemy
+\[
+ \varphi_e^{(k)}(\vec x)=\varphi_e(\pi_k(\vec x)).
+\]
+Każda $k$-argumentowa funkcja częściowo rekurencyjna $g:\N^k\rightharpoonup\N$ występuje w tej numeracji: definiujemy jednoargumentową funkcję częściową $h(n)\simeq g(\rho_{k,1}(n),\ldots,\rho_{k,k}(n))$. Jest częściowo rekurencyjna jako ścisłe złożenie funkcji częściowo rekurencyjnej i totalnych funkcji p.r. Z Lematu~\ref{res:6:3} istnieje program rejestrowy obliczający $h$; wybieramy jego kod $e$. Dla każdej krotki $\vec x$ mamy $\rho_{k,i}(\pi_k(\vec x))=x_i$, więc $\varphi_e^{(k)}(\vec x)\simeq g(\vec x)$, także w przypadku rozbieżności. Z drugiej strony każda $\varphi_e^{(k)}$ jest częściowo rekurencyjna jako ścisłe złożenie $\varphi_e$ i totalnej funkcji p.r. $\pi_k$.
+
+\section{Postać normalna Kleene'ego}
+\begin{twierdzenie}[Postać normalna Kleene'ego]\label{thm:mmt-kleene-normal-form}
+Istnieją relacja pierwotnie rekurencyjna $T\subseteq\N^3$ (piszemy $T(e,x,t)$ zamiast $(e,x,t)\in T$) oraz całkowita funkcja pierwotnie rekurencyjna $V:\N\to\N$ takie, że dla wszystkich $e,x\in\N$
+\[
+ \varphi_e(x)\simeq V(\mu t\,\chi_{\{u:\neg T(e,x,u)\}}(t)).
+\]
+Tutaj $\chi_{\{u:\neg T(e,x,u)\}}(t)=0$ wtedy i tylko wtedy, gdy $T(e,x,t)$ zachodzi. Równoważnie,
+\[
+ \varphi_e(x)\downarrow \iff \exists t\,T(e,x,t),
+ \qquad
+ T(e,x,t)\Longrightarrow \varphi_e(x)\downarrow=V(t).
+\]
+\end{twierdzenie}
+\begin{proof}
+Niech $T(e,x,t)$ oznacza, że $e$ jest poprawnym kodem programu, a $t$ kodem skończonego śladu jego zakończonego obliczenia na wejściu $x$. Ślad zawiera konfigurację początkową, każdą kolejną konfigurację i konfigurację końcową z instrukcją $\operatorname{Halt}$. Wymagamy także poprawności wszystkich kodów. Na mocy dowodu Lematu~\ref{res:6:3} mamy totalne p.r. testy poprawności kodu programu, kodu konfiguracji i zgodności z funkcją przejścia. Niech $\ell(t)$ będzie długością listy zakodowanej przez $t$, a $(t)_i$ jej $i$-tą konfiguracją, licząc od $1$; dla błędnych kodów odczyty mają wartości zastępcze. Definiujemy $\chi_T(e,x,t)$ jako iloczyn następujących testów o wartościach $0$ lub $1$:
+\begin{itemize}
+\item poprawność programu, poprawność kodu listy i warunek $\ell(t)\geqslant1$;
+\item zgodność $(t)_1$ z początkową konfiguracją programu $e$ na jednoelementowej krotce $(x)$, której kod to $\langle x\rangle$ w notacji Lematu~\ref{res:6:3};
+\item dla każdego $1\leqslant i\leqslant\ell(t)$ poprawność konfiguracji $(t)_i$ i dla każdego $1\leqslant i<\ell(t)$ zgodność $(t)_{i+1}=F(e,(t)_i)$ z funkcją przejścia $F$ z dowodu Lematu~\ref{res:6:3};
+\item końcowy numer instrukcji w $(t)_{\ell(t)}$ oznacza Halt.
+\end{itemize}
+Każde z powyższych sprawdzeń jest totalnym testem p.r. (dane błędne zwracają $0$); iloczyn rodziny testów indeksowanych przez $i$ jest ograniczonym iloczynem p.r. Przy śladzie długości $1$ test przejść pośrednich jest pustym iloczynem $1$, co poprawnie obejmuje zatrzymanie w instrukcji początkowej. Przy niepoprawnym kodzie programu lub pustym śladzie pierwszy czynnik wynosi $0$, więc nie ma zaakceptowanego śladu. Stąd $T$ jest p.r. na całej $\N^3$.
+
+Funkcja $V$ nie otrzymuje kodu programu ani wejścia. Odczytuje ostatni element niepustej zakodowanej listy konfiguracji: jeżeli ma on postać $\langle j,b_0,\ldots,b_{d-1}\rangle$ dla pewnego $d\geqslant1$, funkcja $V$ zwraca drugi element tej krotki, czyli $b_0$ (zawartość rejestru $r_0$). Nie musi znać $d$ z kodu programu; wystarczy sprawdzić, czy odczytana krotka ma co najmniej dwa elementy. Jeżeli któryś z tych odczytów nie jest możliwy (niepoprawny kod listy, lista pusta lub brak rejestru), zwraca $0$. Sprawdza więc jedynie poprawność składni potrzebnych danych, a nie poprawność przejść danego programu. Wszystkie odczyty oraz warunki są p.r. na mocy kodowania ciągów i ograniczonych operacji z Lematu~\ref{res:6:3}; w szczególności $V$ jest totalna, niezależnie od tego, czy $T(e,x,t)$ zachodzi. Jeżeli $T(e,x,t)$ zachodzi, indukcja względem pozycji $i$ śladu pokazuje, że $(t)_i$ jest dokładnie konfiguracją obliczenia po $i-1$ krokach (z umownym unieruchomieniem po zatrzymaniu). Dla $i=1$ wynika to z testu konfiguracji początkowej. W kroku test przejścia i jednoznaczność instrukcji wymuszają tę samą następną konfigurację co w obliczeniu. Ponieważ ostatnia instrukcja śladu jest Halt, program rzeczywiście się zatrzymuje, a jego wynik to $V(t)$. Powtórzenie końcowej konfiguracji nie zmienia $r_0$, dlatego dowolne dwa zaakceptowane ślady dla tego samego $e,x$ dają ten sam wynik.
+
+Odwrotnie, jeśli program $e$ zatrzymuje się na $x$ po $r$ krokach, to lista $r+1$ kolejnych konfiguracji od początkowej do końcowej jest skończona, ma kod $t$ według Definicji~\ref{res:6:1}, a wszystkie testy $T(e,x,t)$ są spełnione. Dla zatrzymującego się obliczenia zbiór kodów śladów jest więc niepusty. Test $1-\chi_T(e,x,t)$ jest totalny, toteż minimalizacja kolejno od $t=0$ kończy się na najmniejszym kodzie śladu i odczyt $V$ daje właściwy wynik. Dla rozbieżnego obliczenia żaden kod śladu nie spełnia $T$ (w przeciwnym razie pierwsza implikacja wymuszałaby zatrzymanie), więc każda wartość testu wynosi $1$ i minimalizacja pozostaje nieokreślona. Ścisłe złożenie z $V$ zachowuje tę nieokreśloność. To dowodzi obu implikacji i wzoru, niezależnie od relacji między wielkością liczbową kodu a rzeczywistym czasem obliczenia.
+\end{proof}
+\begin{wniosek}[Uniwersalna funkcja częściowo rekurencyjna]\label{cor:mmt-kleene-universal}
+Funkcja $U(e,x)\simeq\varphi_e(x)$ jest częściowo rekurencyjna. Jej dziedzina, kodowana bijekcją $\pi$, jest rekurencyjnie przeliczalna.
+\end{wniosek}
+\begin{proof}
+Niech $h(e,x)=\mu t\,[1-\chi_T(e,x,t)=0]$. Ponieważ funkcja wewnątrz minimalizacji jest p.r., $h$ jest częściowo rekurencyjna. Ścisłe złożenie $V\circ h$ jest częściowo rekurencyjne i przez Twierdzenie~\ref{thm:mmt-kleene-normal-form} ma dokładnie wartości i dziedzinę $U$. Dla kodowanej dziedziny zdefiniujmy częściową funkcję jednoargumentową $J(n)\simeq U(\rho_{2,1}(n),\rho_{2,2}(n))$; rzutowania są całkowite p.r., więc $J$ jest częściowo rekurencyjna. Z bijektywności $\pi$ wynika $\operatorname{dom} J=\{\pi(e,x):U(e,x)\downarrow\}$. To jest zbiór rekurencyjnie przeliczalny na mocy Definicji~\ref{res:5:5}.
+\end{proof}
+\begin{uwaga}
+Zmienna $t$ jest kodem całego śladu, niekoniecznie czasem wykonania. Z postaci normalnej otrzymujemy również opis wykresu funkcji:
+\[
+ \varphi_e(x)\downarrow=y
+ \iff \exists t\,\bigl(T(e,x,t)\land V(t)=y\bigr).
+\]
+Implikacja w prawo korzysta z istnienia śladu zakończonego obliczenia, a implikacja odwrotna z determinizmu i poprawności śladu. Relacja pod kwantyfikatorem jest p.r. W dalszej teorii hierarchii arytmetycznej ważna będzie właśnie ta postać egzystencjalna. Istnienie świadectwa zatrzymania nie implikuje istnienia obliczalnego ograniczenia na najmniejsze świadectwo. Gdyby istniała całkowita funkcja obliczalna $b(e,x)$ ograniczająca z góry najmniejszy kod śladu dla każdej zatrzymującej się pary $(e,x)$, obliczenie $b(e,x)$ i sprawdzenie $T(e,x,t)$ dla wszystkich $t\leq b(e,x)$ rozstrzygałoby problem $H$ z Definicji~\ref{def:mmt-halting-sets}, sprzecznie z Twierdzeniem~\ref{thm:mmt-halting-complete}.
+\end{uwaga}
+
+\section{Twierdzenie o parametryzacji}
+\begin{twierdzenie}[Twierdzenie s-m-n Kleene'ego]\label{thm:mmt-smn}
+Dla ustalonych $m,n\ge1$ istnieje funkcja pierwotnie rekurencyjna
+\[
+ s^m_n:\N^{m+1}\longrightarrow\N
+\]
+taka, że dla wszystkich $e\in\N$, $\vec a\in\N^m$ oraz $\vec x\in\N^n$ zachodzi
+\[
+ \varphi_{s^m_n(e,\vec a)}^{(n)}(\vec x)
+ \simeq\varphi_e^{(m+n)}(\vec a,\vec x).
+\]
+Innymi słowy, $s^m_n$ wbudowuje pierwsze $m$ argumentów programu w jego kod, pozostawiając $n$ argumentów jako wejście.
+\end{twierdzenie}
+\begin{proof}
+Ustalamy $m,n$. Z kodu $e$ oraz liczb $a_1,\ldots,a_m$ budujemy kod jednoargumentowego programu, który na wejściu $z$ wykonuje następujące czynności:
+\begin{enumerate}
+\item zachowuje $z$ w rejestrze pomocniczym i wpisuje stałe $e,a_1,\ldots,a_m$ do osobnych rejestrów;
+\item dekoduje $z$ jako $\pi_n(\vec x)$ i oblicza $w=\pi_{m+n}(\vec a,\vec x)$;
+\item uruchamia ustalony program dla uniwersalnej funkcji $U(e,w)$ z Wniosku~\ref{cor:mmt-kleene-universal}, a jego wynik zwraca jako wynik całego programu.
+\end{enumerate}
+Kroki pierwsze i drugie są całkowite. Krok trzeci kończy się z wartością dokładnie wtedy, gdy program $e$ kończy się na $w$; zatem otrzymujemy wymaganą równość częściową, także dla niepoprawnych kodów $e$.
+
+Uzasadnijmy pierwotną rekurencyjność kompilatora, a nie tylko obliczalność jego wyniku. Kody instrukcji i skończonych list zapisujemy zgodnie z Definicjami~\ref{res:6:1} i~\ref{res:6:2}; odczyt i budowanie takich list jest p.r. (dowód Lematu~\ref{res:6:3}). Dla ustalonych $m,n$ program dekodujący i program dla $U$ są stałymi blokami instrukcji, z ustaloną liczbą rejestrów. Rejestry dla zmiennych i dla danych roboczych można raz na zawsze rozdzielić. Stałą $a$ wpisujemy do początkowo zerowego rejestru przez listę $a$ instrukcji $\operatorname{Inc}$; dla $a=0$ lista jest pusta. Podajmy jawny sposób kodowania tego fragmentu. Jeżeli zerowy rejestr ma numer $i$, a pierwsza instrukcja bloku powinna otrzymać adres $b$, to instrukcje bloku są $\operatorname{Inc}(i,b+h+1)$ dla $0\leqslant h<a$; ostatnia skacze na adres $b+a$ następnego fragmentu. Zgodnie z kodem instrukcji z dowodu Lematu~\ref{res:6:3} tworzymy funkcję p.r. zwracającą kod $\langle0,i,b+h+1\rangle$. Kod listy definiujemy przez rekursję prostą względem jej długości:
+\[
+ C(i,b,0)=1,\qquad
+ C(i,b,h+1)=C(i,b,h)\,p_{h+1}^{\langle0,i,b+h+1\rangle+1}.
+\]
+W kroku używamy wyłącznie funkcji p.r. (kodowanie trójki, $p_{h+1}$, potęgowanie i mnożenie), dlatego $C(i,b,a)$ jest p.r. i indukcyjnie koduje dokładnie tę listę. Po wykonaniu $h\leqslant a$ instrukcji blok ma w rejestrze wartość $h$, więc po $a$ instrukcjach wpisuje dokładnie stałą $a$. Tak samo wprowadzamy $e$ i wszystkie $a_j$. Długości bloków są więc p.r., a adres początku kolejnego jest sumą długości dotychczasowych bloków; bloki o długości zero pomijamy, kierując skok do pierwszej instrukcji następnego niepustego bloku (końcowy Halt gwarantuje istnienie takiej instrukcji). Aby przejść bezwarunkowo do instrukcji $j$, rezerwujemy osobny rejestr $r_b$, początkowo zerowy i nigdy niezwiększany, oraz używamy $\operatorname{Dec}(b,j,j)$. Wywołania bloków mają ustalone interfejsy: argumenty przenosimy lub kopiujemy do ich rejestrów wejściowych, pozostałe rejestry danego bloku pozostają zerowe, a wynik kopiujemy z przenumerowanego rejestru wyjściowego. Kopiowanie i zerowanie realizujemy przez ustalone pętle z dowodu Lematu~\ref{res:6:3}. Dla bloku niekońcowego każdą instrukcję $\operatorname{Halt}$ zastępujemy bezwarunkowym skokiem do bloku obsługującego wynik; ostatni blok, po przekazaniu wyniku do fizycznego $r_0$, kończy się właściwą instrukcją $\operatorname{Halt}$. Przenumerowanie rejestrów i odczyt instrukcji są operacjami p.r. Dla bloku o ustalonej liczbie rejestrów wybieramy stałe przesunięcie numeracji odpowiadające rozłącznemu zakresowi; adresy lokalne instrukcji tłumaczymy przez dodanie adresu początku bloku. Przy Inc zmieniamy numer rejestru i jeden adres, przy Dec numer rejestru i oba adresy, przy Halt w bloku pośrednim tworzymy instrukcję skoku do adresu następnego fragmentu, a w ostatnim pozostawiamy Halt. Rodzaj instrukcji rozpoznajemy z pierwszego pola jej kodu; skończenie wiele przypadków definiuje p.r. funkcję przekodowania na kodach. Długości bloków są p.r., a liczba typów bloków stała, więc przesunięcia adresów i największy wykorzystany numer rejestru są p.r. Złączenie bloków uzyskujemy przez rekursję prostą względem długości listy, z przekodowaniem adresów. Przykładowo, dołączenie kodu $c$ jako $(\ell+1)$-szego elementu listy o kodzie $u$ i długości $\ell$ daje kod $u p_{\ell+1}^{c+1}$ (Definicja~\ref{res:6:1}), a wszystkie działania w tym wzorze są p.r. na mocy Lematu~\ref{res:5:8}. Wszystkie te działania wykonuje się na kodach, bez uruchamiania symulowanego programu. Są złożeniami funkcji p.r., więc wynikowy kod $s^m_n(e,\vec a)$ jest funkcją p.r.
+\end{proof}
+\begin{przyklad}[Specjalizacja programu dodawania]
+Niech $e$ będzie indeksem funkcji $\varphi_e^{(2)}(a,x)=a+x$. Dla każdego $a$ indeks $s^1_1(e,a)$ opisuje program dodający ustaloną liczbę $a$. Na przykład dla $a=7$ i $x=4$ twierdzenie daje $\varphi_{s^1_1(e,7)}(4)=11$. Nie oznacza to, że $s^1_1(e,7)$ jest liczbą $11$ ani że potrafimy rozpoznać wszystkie programy dodające $7$: jest kodem jednego z nich.
+\end{przyklad}
+\begin{przyklad}[Specjalizacja programu częściowego]\label{ex:mmt-smn-halting}
+Niech $h$ będzie indeksem funkcji dwuargumentowej, która symuluje $\varphi_e(e)$ na pierwszym argumencie $e$ i zwraca drugi argument $x$ dopiero po zatrzymaniu symulacji. Istnienie $h$ wynika z Wniosku~\ref{cor:mmt-kleene-universal} i Lematu~\ref{res:6:3}. Dla $g(e)=s^1_1(h,e)$ mamy
+\[
+ \varphi_{g(e)}(x)\simeq
+ \begin{cases}
+ x,& e\in K,\\
+ \text{nieokreślona},&e\notin K.
+ \end{cases}
+\]
+Funkcja $g$ jest p.r. niezależnie od nierozstrzygalności $K$: wyznacza program, a nie wynik jego obliczenia. W ten sposób formalizujemy konstrukcje kodów użyte przy twierdzeniu Rice'a (Twierdzenie~\ref{thm:mmt-rice}).
+\end{przyklad}
+
+\section{Twierdzenie Kleene'ego o rekursji}
+\begin{twierdzenie}[Twierdzenie Kleene'ego o rekursji]\label{thm:mmt-kleene-recursion}
+Jeżeli $f:\N\to\N$ jest całkowitą funkcją rekurencyjną, to istnieje indeks $e$ spełniający
+\[
+ \varphi_e=\varphi_{f(e)}.
+\]
+Równość dotyczy funkcji częściowych, nie kodów.
+\end{twierdzenie}
+\begin{proof}
+Oznaczmy $s(e,a)=s^1_1(e,a)$. Funkcja częściowa
+\[
+ G(z,x)\simeq U(f(s(z,z)),x)
+\]
+jest częściowo rekurencyjna: $s$ i $f$ są całkowite, a $U$ jest częściowo rekurencyjna (Wniosek~\ref{cor:mmt-kleene-universal}). Wybieramy indeks $d$ taki, że $\varphi_d^{(2)}(z,x)\simeq G(z,x)$; istnienie indeksu wynika z przyjętej numeracji funkcji wieloargumentowych. Kładziemy $e=s(d,d)$. Ponieważ $s$ jest całkowita, ten kod jest określony niezależnie od tego, jakie są wartości lub dziedzina $G$. Program o indeksie $e$ jest konkretną specjalizacją programu $d$ z pierwszym argumentem równym jego własnemu indeksowi $d$; nie wykonujemy nieograniczonego wyszukiwania punktu stałego. Dla każdego $x$ otrzymujemy
+\[
+ \begin{aligned}
+ \varphi_e(x)&\simeq\varphi_d^{(2)}(d,x)\\
+ &\simeq U(f(s(d,d)),x)\\
+ &\simeq\varphi_{f(e)}(x).
+ \end{aligned}
+\]
+Pierwsza równość to Twierdzenie~\ref{thm:mmt-smn}, druga to definicja $G$, trzecia to definicja $e$ i uniwersalności. Aby zobaczyć zgodność dziedzin, ustalmy $x$. Jeśli $U(f(e),x)$ się zatrzymuje, to z definicji $G$ przy $z=d$ i totalności $s,f$ wynika określoność $G(d,x)$ z tym samym wynikiem; parametryzacja daje określoność $\varphi_e(x)$. Jeśli natomiast $U(f(e),x)$ jest nieokreślona, ścisłe złożenie daje nieokreśloność $G(d,x)$, a parametryzacja $\varphi_e(x)$. Odwrotnie warunek określoności $\varphi_e(x)$ wymusza określoność $G(d,x)$ i ostatniego wywołania $U(f(e),x)$. To daje równe dziedziny i równe wartości na nich.
+\end{proof}
+\begin{uwaga}[Dwa pojęcia punktu stałego]
+Nie twierdzimy, że $f(e)=e$. Na przykład $f(e)=e+1$ nie ma punktu stałego w $\N$, ale twierdzenie zapewnia indeks $e$ taki, że programy o indeksach $e$ i $e+1$ obliczają tę samą funkcję. Nie jest to również zwykła rekursja prosta z Definicji~\ref{res:5:1}. Termin ,,rekursja'' odnosi się tutaj do samoodniesienia na poziomie indeksów programów. Kombinator punktu stałego z Twierdzenia~\ref{thm:mmt-lambda-fixed-point} stanowi analogiczny mechanizm na poziomie konwersji termów, nie identyczne twierdzenie.
+\end{uwaga}
+
+\begin{twierdzenie}[Postać z funkcją częściową]\label{thm:mmt-kleene-self-reference}
+Dla każdej częściowo rekurencyjnej funkcji $G:\N^2\rightharpoonup\N$ istnieje indeks $e\in\N$ taki, że
+\[
+ \varphi_e(x)\simeq G(e,x)\qquad(x\in\N).
+\]
+\end{twierdzenie}
+\begin{proof}
+Wybierzmy indeks $d$ funkcji $G$ w numeracji dwuargumentowej, czyli $\varphi_d^{(2)}(z,x)\simeq G(z,x)$ dla wszystkich $z,x$. Funkcja $f(e)=s^1_1(d,e)$ jest całkowita, nawet p.r., jako wzięcie stałego pierwszego argumentu funkcji p.r. z Twierdzenia~\ref{thm:mmt-smn}, choć $G$ może być nieokreślona dla pewnych argumentów. Spełnia więc założenia Twierdzenia~\ref{thm:mmt-kleene-recursion}; istnieje jeden indeks $e$ z $\varphi_e=\varphi_{f(e)}$. Dla każdego $x$ parametryzacja daje
+\[
+ \varphi_e(x)\simeq\varphi_{f(e)}(x)
+ \simeq\varphi_{s^1_1(d,e)}(x)
+ \simeq\varphi_d^{(2)}(e,x)\simeq G(e,x).
+\]
+Środkowy zapis oznacza równość wartości częściowych po podstawieniu definicji $f(e)$; nie wymaga określoności wartości. Zatem zarówno dziedziny obu stron, jak i ich wartości na dziedzinie są identyczne; kod $e$ nie zależy od $x$.
+\end{proof}
+
+\begin{twierdzenie}[Twierdzenie o rekursji z parametrami]\label{thm:mmt-kleene-parametric}
+Jeżeli $G:\N^3\rightharpoonup\N$ jest częściowo rekurencyjna, to istnieje całkowita funkcja pierwotnie rekurencyjna $q:\N\to\N$ taka, że
+\[
+ \varphi_{q(a)}(x)\simeq G(a,q(a),x)
+ \qquad(a,x\in\N).
+\]
+\end{twierdzenie}
+\begin{proof}
+Niech $S(d,z,a)=s^2_1(d,z,a)$. Funkcja
+\[
+ L(z,a,x)\simeq G(a,S(z,z,a),x)
+\]
+jest częściowo rekurencyjna, ponieważ $S$ jest całkowita i p.r. Wybierzmy indeks $d$ funkcji $L$ w numeracji trójargumentowej. Definiujemy $q(a)=S(d,d,a)$; jest to funkcja p.r., bo $d$ jest ustaloną stałą. Stosując twierdzenie s-m-n, dostajemy
+\[
+ \varphi_{q(a)}(x)\simeq L(d,a,x)
+ \simeq G(a,S(d,d,a),x)\simeq G(a,q(a),x),
+\]
+Pierwsza równoważność wykorzystuje dokładnie dwa ustalone argumenty w $s^2_1$, tj. $\varphi_d^{(3)}(d,a,x)\simeq L(d,a,x)$. Druga jest definicją $L$, trzecia definicją $q(a)$. Jeżeli $G(a,S(d,d,a),x)$ jest określona, ścisłe złożenie daje tę samą wartość $L(d,a,x)$ i specjalizowanego programu; gdy jest nieokreślona, oba pozostają nieokreślone. Ponieważ $S$ jest totalna, $q(a)$ jest określone nawet dla takiego $a$, dla którego $G(a,q(a),x)$ nie jest określone dla żadnego $x$. Wybór pojedynczego kodu $d$ zależy od $G$, lecz nie od $a$ i nie od $x$.
+\end{proof}
+
+\begin{wniosek}[Jednostajna konstrukcja punktów stałych]\label{cor:mmt-kleene-uniform}
+Istnieje funkcja p.r. $q:\N\to\N$ taka, że jeśli $\varphi_a$ jest całkowita, to
+\[
+ \varphi_{q(a)}=\varphi_{\varphi_a(q(a))}.
+\]
+\end{wniosek}
+\begin{proof}
+W Twierdzeniu~\ref{thm:mmt-kleene-parametric} wybieramy
+$G(a,e,x)\simeq U(U(a,e),x)$. Jest to funkcja częściowo rekurencyjna jako złożenie uniwersalnej funkcji $U$ (Wniosek~\ref{cor:mmt-kleene-universal}). Otrzymujemy jedną funkcję p.r. $q$, niezależną od wybranego indeksu $a$. Jeżeli $\varphi_a$ jest całkowita, to $U(a,q(a))$ istnieje i jest równa $\varphi_a(q(a))$, a więc dla każdego $x$ mamy
+\[
+ \varphi_{q(a)}(x)\simeq U(\varphi_a(q(a)),x)
+ \simeq \varphi_{\varphi_a(q(a))}(x).
+\]
+Nie trzeba rozstrzygać całkowitości $\varphi_a$, aby obliczyć $q(a)$. Jeżeli $\varphi_a(q(a))$ nie istnieje, pierwsze wywołanie $U(a,q(a))$ w $G(a,q(a),x)$ nigdy nie dostarcza indeksu, niezależnie od $x$. Ścisłe złożenie jest zatem nieokreślone na każdym $x$ i przez równość z twierdzenia o rekursji $\varphi_{q(a)}$ ma pustą dziedzinę.
+\end{proof}
+
+\section{Zastosowania i ograniczenia}
+\begin{przyklad}[Program zwracający własny indeks]\label{ex:mmt-kleene-own-index}
+W Twierdzeniu~\ref{thm:mmt-kleene-self-reference} podstawiamy $G(e,x)=e$. Jest to całkowita funkcja p.r. (rzutowanie), dlatego istnieje indeks $e$ taki, że $\varphi_e(x)=e$ dla wszystkich $x$. Nie trzeba uzyskiwać dostępu do pliku źródłowego podczas wykonania programu: dowód twierdzenia pokazuje, jak samoodniesienie wynika z konstrukcji kodu i parametryzacji. Nie wynika stąd, że każdy program zna swój indeks lub że indeks jest jednoznaczny.
+\end{przyklad}
+\begin{przyklad}[Rodzina samoodnoszących się programów]
+Dla $G(a,e,x)=\pi(a,e)$ Twierdzenie~\ref{thm:mmt-kleene-parametric} daje funkcję p.r. $q$ z $\varphi_{q(a)}(x)=\pi(a,q(a))$ dla wszystkich $a,x$. Rzutowania odwrotne bijekcji $\pi$ odzyskują z wyniku parametr $a$ i indeks $q(a)$. Jeśli $q(a)=q(b)$, to po uruchomieniu tego samego programu na $0$ otrzymujemy $\pi(a,q(a))=\pi(b,q(b))$, skąd $a=b$. W tym przykładzie $q$ jest zatem różnowartościowa; ogólne twierdzenie nie wymaga różnowartościowości.
+\end{przyklad}
+\begin{wniosek}[Brak obliczalnego przekształcenia bez semantycznego punktu stałego]\label{cor:mmt-kleene-no-fixed-point-free}
+Nie istnieje całkowita funkcja obliczalna $f:\N\to\N$, która dla każdego $e$ spełnia $\varphi_{f(e)}\ne\varphi_e$.
+\end{wniosek}
+\begin{proof}
+Załóżmy istnienie totalnej funkcji obliczalnej $f$ o wskazanej własności. Z Twierdzenia~\ref{thm:mmt-kleene-recursion} istnieje $e_0\in\N$ spełniające $\varphi_{e_0}=\varphi_{f(e_0)}$ jako funkcje częściowe. Podstawiając $e=e_0$ do założonej własności $f$, otrzymujemy $\varphi_{f(e_0)}\ne\varphi_{e_0}$, co jest sprzecznością. Otrzymujemy zatem nieistnienie $f$ z tezy.
+\end{proof}
+\begin{przyklad}[Dlaczego nie można odwracać wyniku wszystkich programów]
+Gdyby istniało całkowite obliczalne przekształcenie kodów $f$ takie, że $\varphi_{f(e)}$ jest funkcją całkowitą, a przy każdym określonym $\varphi_e(x)$ zachodzi $\varphi_{f(e)}(x)\ne\varphi_e(x)$, twierdzenie o rekursji dałoby $e$ z $\varphi_e=\varphi_{f(e)}$. Funkcja $\varphi_e$ byłaby wtedy całkowita, a jednocześnie różniłaby się od siebie na każdym argumencie. Taki kompilator nie istnieje. Nie wyklucza to kompilatora dla funkcji częściowej, który po zatrzymaniu $\varphi_e(x)$ zwraca $\varphi_e(x)+1$ i jest nieokreślony w pozostałych przypadkach: jego semantyczny punkt stały musi mieć pustą dziedzinę. Istotnie, gdyby $\varphi_e(x)\downarrow=y$ dla jakiegoś $x$ i $\varphi_e=\varphi_{f(e)}$, to $y=y+1$, co jest niemożliwe. Odwrotnie program nigdzie nieokreślony ma tę samą pustą dziedzinę po takim przekształceniu.
+\end{przyklad}
+
+\begin{uwaga}[Związek z arytmetyzacją]
+Postać normalna daje relację p.r. opisującą skończony ślad. W dalszej części przełożymy takie relacje na formuły arytmetyki, korzystając z reprezentowalności w rozdziale~\ref{ch:representability-diagonal}, a następnie porównamy złożoność definicji zbiorów według liczby zmian kwantyfikatorów. Samoodniesienie indeksów z tego rozdziału nie zastępuje lematu diagonalnego dla zdań arytmetycznych; są to dwa różne twierdzenia, których analogia polega na efektywnym podstawianiu kodów.
+\end{uwaga}

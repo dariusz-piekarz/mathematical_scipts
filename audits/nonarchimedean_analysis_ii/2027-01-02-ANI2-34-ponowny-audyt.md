@@ -1,0 +1,4 @@
+# ANI2-34 — ponowny audyt dowodowy i językowy
+
+Blob 429e4cc3c77008b0a94c57c5a2df7c56c579daac; 13 dowodów, 4 przykłady. Sprawdzono moduł, całki na partycjach, składanie funkcji, iloczyny, zbiory zerowe, kryterium zerowej całki, zbieżność jednostajną, podstawowe twierdzenie i kontrprzykłady zbieżności punktowej. Dodano pełny dowód jednostajnej bezwzględnej ciągłości całki oraz poprawne twierdzenie o zbieżności zdominowanej z kontrolą mocno znikających mierzalnych zbiorów wyjątkowych, bez zakładania mierzalności dowolnych poziomic. 27464 dokładne kontrole PASS; kanon i kopia identyczne; po usunięciu powtórzeń sześć stron diagnostycznych sprawdzonych wizualnie bez przepełnień i brakujących znaków.
+Końcowa korekta terminologii lub dokładnego właściciela odsyłacza: blob 0c36fff2926e6a3fc9ad83569ad0ed1e8c0536c2; dowody i etykiety zachowane. Powtórzono lokalny skład i skan zmienionego źródła.

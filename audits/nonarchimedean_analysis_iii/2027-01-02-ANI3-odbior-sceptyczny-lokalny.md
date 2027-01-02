@@ -1,0 +1,7 @@
+# ANI3 – drugi sceptyczny odbiór lokalny tomu (02.01.2027)
+
+- 50/50 rozdziałów i wstęp, dwa przebiegi merytoryczne, raporty i macierze przypięte do faktycznych blobów, kanon=kopie. Zachowano wszystkie etykiety, brak duplikatów. 643 dowody, 127 przykładów, 880 jednostek formalnych, 931 etykiet. 1618/1618 odsyłaczy (1452 lokalne, 166 kwalifikowanych, 63 zewnętrznych właścicieli, 108 ścieżek zależności).
+- DG-01/S3/R3/E3: kontekstowa kontrola terminologii, pełnych nazw, bilanse środowisk, odsyłacze i spójność zakresu. Jawne wyniki zewnętrzne Berkovicha 7.1.2 i 7.3.4 oraz Schneidera–Teitelbauma, §5 tw.5.1; pełne dowody szczególnych przypadków i lokalnych konsekwencji, bez utożsamiania testów z dowodami. Raporty sceptyczne 00–50.
+- 50/50 regresji Python rzeczywiście uruchomionych przy odpowiednich rozdziałach, 4 043 473 dokładne asercje PASS (w tym dodatkowe przypadki charakterystyki dodatniej w ANI3-29); zgodność liczników i blobów z 50 raportami. Test globalny 2/2 i integracyjny 3/3 PASS; manifest ANI3 zregenerowany i kontrola PASS.
+- Dwie zatwierdzone ilustracje ANI3 (zupełność sferyczna i ortogonalność) poprawione responsywnie, 6 relacji geometrycznych i 343 kontrole danych/zdarzeń PASS. Rozszerzenie osobnej bramki rzeczywistej przeglądarkowej (19 ilustracji, 2 rozmiary), renderowanie i oględziny obrazów pozostają do CI.
+- Produkcyjny PDF, odpowiednie bramki CI i weryfikacja dokumentu w Library oraz cztery rejestry: następny etap. Nie deklarujemy odbioru produkcyjnego przed faktyczną kontrolą.

@@ -1,0 +1,969 @@
+\chapter{Analiza przeżycia: cenzurowanie, estymatory Kaplana--Meiera i Nelsona--Aalena oraz model Coxa}
+\label{ch:rp4-37-survival}
+\providecommand{\atlasref}[2]{#2}
+\paragraph{Powiązania i odsyłacze.}
+Rozdział~\ref{ch:glm} obejmuje modele dla zliczeń,
+które nie zastępują automatycznie analizy czasu do
+zdarzenia. W RP II
+(\atlasref{P2-20::thm:rp2-20-compensator}{rozdział 20})
+przedstawiono kompensatory procesów zliczających,
+a w RP III
+(\atlasref{P3-18::thm:rp3-18-bracket}{rozdział 18})
+rachunek wariacji półmartyngałów.
+Wykorzystamy te wyniki do dowodów asymptotyki
+estymatorów przeżycia i modelu proporcjonalnych
+intensywności.
+
+\section{Czas do zdarzenia i prawostronne cenzurowanie}
+
+\begin{definicja}[Przeżycie i intensywność zdarzenia]
+Niech $T\ge0$ będzie czasem do zdarzenia.
+Funkcja przeżycia to $S(t)=\Prob(T>t)$, $t\ge0$.
+Jeżeli rozkład $T$ jest bezwzględnie ciągły
+o gęstości $f$ i $S(t)>0$, definiujemy intensywność
+zdarzenia $\lambda(t)=f(t)/S(t)$ (hazard)
+oraz skumulowaną intensywność
+$\Lambda(t)=\int_0^t\lambda(u)\,\dd\lambda_1(u)$
+na przedziałach, gdzie ta całka jest skończona.
+\end{definicja}
+
+\begin{stwierdzenie}[Związek przeżycia z intensywnością]
+Jeśli $T$ ma rozkład bezwzględnie ciągły i
+$S(t)>0$ dla $0\le t\le\tau$, to
+$S(t)=\exp(-\Lambda(t))$ dla $0\le t\le\tau$.
+W punkcie ciągłości gęstości
+$\lambda(t)=\lim_{h\downarrow0}h^{-1}
+\Prob(t<T\le t+h\mid T>t)$.
+\end{stwierdzenie}
+\begin{proof}
+Bezwzględna ciągłość dystrybuanty daje $S'=-f$
+prawie wszędzie. Na zwartym przedziale $[0,\tau]$
+funkcja $S$ jest nie mniejsza niż $S(\tau)>0$,
+a zatem $\log S$ jest bezwzględnie ciągła,
+z pochodną $-f/S=-\lambda$ prawie wszędzie.
+Ponieważ $S(0)=1$ (brak atomu w zerze), całkowanie
+pochodnej od zera do $t$ daje wzór.
+Dla $h>0$ prawdopodobieństwo warunkowe w definicji
+granicy to
+$S(t)^{-1}\int_t^{t+h}f(u)\,\dd\lambda_1(u)$.
+Dzieląc przez $h$ i używając ciągłości $f$ w $t$,
+otrzymujemy $f(t)/S(t)$.
+\end{proof}
+
+\begin{definicja}[Prawostronne cenzurowanie]
+Dla czasu cenzurowania $C\ge0$ obserwujemy
+$X=\min(T,C)$ i $\delta=\chi_{\{T\le C\}}$.
+Wartość $\delta=1$ oznacza zaobserwowane zdarzenie,
+a $\delta=0$ jedynie nierówność $T>C$.
+Model niezależnego cenzurowania zakłada
+niezależność $T$ i $C$, ewentualnie warunkowo
+względem ustalonych kowariant. Dla niezależnych
+jednostek obserwujemy pary $(X_i,\delta_i)$.
+Brak zdarzenia do czasu cenzurowania nie jest
+obserwacją jego późniejszej chwili.
+\end{definicja}
+
+\begin{stwierdzenie}[Wiarygodność przy niezależnym cenzurowaniu]
+Niech $T,C$ mają ciągłe gęstości $f_T,f_C$ i
+funkcje przeżycia $S_T,S_C$, oraz niech będą
+niezależne. Gęstość pary $(X,\delta)$ względem
+iloczynu miary Lebesgue'a i miary zliczającej
+na $\{0,1\}$ wynosi
+\[
+ f_{X,\delta}(x,1)=f_T(x)S_C(x),\qquad
+ f_{X,\delta}(x,0)=f_C(x)S_T(x).
+\]
+Jeżeli parametry czasu zdarzenia i czasu cenzurowania
+są rozdzielone, część wiarygodności próby istotna dla
+modelu $T$ jest proporcjonalna do
+$\prod_i f_T(X_i)^{\delta_i}S_T(X_i)^{1-\delta_i}$,
+czyli przy dodatnim $S_T(X_i)$ do
+$\prod_i \lambda(X_i)^{\delta_i}S_T(X_i)$.
+\end{stwierdzenie}
+\begin{proof}
+Dla zbioru borelowskiego $B\subseteq[0,\infty)$,
+przez niezależność i Fubiniego
+\[
+ \Prob(X\in B,\delta=1)=
+ \int_B f_T(t)\Prob(C\ge t)\,\dd\lambda_1(t)
+ =\int_B f_T(t)S_C(t)\,\dd\lambda_1(t).
+\]
+Analogicznie dla $\delta=0$ całka ma całkowaną
+funkcję $f_C(t)S_T(t)$. Brak atomów daje zerowe
+prawdopodobieństwo remisu.
+Dla niezależnej próby mnożymy odpowiednie gęstości.
+Czynniki zależne wyłącznie od modelu $C$ można
+odłączyć w maksymalizacji po parametrach modelu $T$.
+Z identyczności $f_T=\lambda S_T$ otrzymujemy
+ostatni zapis.
+\end{proof}
+
+\begin{przyklad}[Model wykładniczy przy cenzurowaniu]
+Dla $S_T(t)=e^{-\lambda t}$, $\lambda>0$,
+część logarytmu wiarygodności zależna od $\lambda$
+to $d\log\lambda-\lambda\sum_iX_i$, gdzie
+$d=\sum_i\delta_i$ jest liczbą zdarzeń.
+Jeśli $d>0$ i $\sum_iX_i>0$, pochodna
+$d/\lambda-\sum_iX_i$ zmienia znak z dodatniego
+na ujemny przy
+$\widehat\lambda=d/\sum_iX_i$, dając jedyne maksimum.
+Dla $d=0$ i dodatniego całkowitego czasu
+obserwacji supremum na $\lambda>0$ jest osiągane
+w granicy $\lambda\downarrow0$, nie wewnątrz
+przestrzeni parametru.
+\end{przyklad}
+
+\begin{przyklad}[Brak identyfikacji przy informacyjnym cenzurowaniu]
+Rozważmy dwa dyskretne modele. W obu z prawdopodobieństwem
+$1/2$ mamy $(T,C)=(3,4)$, a z prawdopodobieństwem
+$1/2$ w modelu pierwszym $(T,C)=(1{,}5,1)$,
+w drugim $(T,C)=(4,1)$.
+W obu przypadkach rozkład obserwacji jest ten sam:
+$(X,\delta)=(3,1)$ lub $(1,0)$ z prawdopodobieństwami
+$1/2$. Tymczasem $\Prob(T>2)$ wynosi w pierwszym
+modelu $1/2$, a w drugim $1$. Zależny mechanizm
+cenzurowania uniemożliwia zatem identyfikację
+przeżycia z samego rozkładu obserwowanych danych,
+nawet w punkcie wcześniejszym niż ostatnia
+obserwowana chwila zdarzenia.
+\end{przyklad}
+
+\section{Estymatory Kaplana--Meiera i Nelsona--Aalena}
+
+\begin{definicja}[Zbiory ryzyka i estymatory]
+Niech $t_1<\cdots<t_J$ będą różnymi zaobserwowanymi
+chwilami zdarzeń, $d_j=\#\{i:X_i=t_j,\delta_i=1\}$
+i $r_j=\#\{i:X_i\ge t_j\}$ wielkością zbioru ryzyka
+tuż przed chwilą $t_j$.
+Przy remisach zdarzeń i cenzurowań przyjmujemy,
+że zdarzenia zachodzą przed cenzurowaniem w tej samej
+chwili. Definiujemy estymator Kaplana--Meiera
+oraz estymator Nelsona--Aalena
+\[
+ \widehat S(t)=\prod_{t_j\le t}
+       \left(1-\frac{d_j}{r_j}\right),\qquad
+ \widehat\Lambda(t)=\sum_{t_j\le t}\frac{d_j}{r_j}.
+\]
+Pusty iloczyn wynosi jeden, a pusta suma zero.
+Interpretacja skumulowanej intensywności i przeżycia
+po wyczerpaniu zbioru ryzyka wymaga dodatkowego modelu.
+\end{definicja}
+
+\begin{twierdzenie}[Iloczynowy estymator przeżycia jako maksimum wiarygodności]
+W modelu dyskretnych warunkowych prawdopodobieństw
+zdarzenia $q_j\in[0,1]$ w obserwowanych chwilach
+$t_j$, przy niezależnym prawostronnym cenzurowaniu,
+część wiarygodności zależna od hazardów jest
+\[
+ L(q_1,\ldots,q_J)=
+ \prod_{j=1}^J q_j^{d_j}(1-q_j)^{r_j-d_j}.
+\]
+Jej maksimum osiąga się przy $\widehat q_j=d_j/r_j$,
+stąd odpowiadający estymator przeżycia to
+estymator Kaplana--Meiera. Model nie wyznacza
+przeżycia w nieobserwowanym ogonie.
+\end{twierdzenie}
+\begin{proof}
+W chwili $t_j$ wśród $r_j$ jednostek zagrożonych
+$d_j$ przechodzi zdarzenie, a $r_j-d_j$ przeżywa tę
+chwilę. W modelu, w którym hazardy są punktowymi
+prawdopodobieństwami zdarzenia warunkowo względem
+dotarcia do tej chwili, czynniki przeżycia
+i zdarzenia to odpowiednio $1-q_j$ i $q_j$.
+Cenzurowanie w chwili $t_j$ zgodnie z konwencją
+następuje po rozpatrzeniu zdarzeń i wnosi
+czynnik przeżycia tej chwili.
+Niezależne cenzurowanie daje oddzielne czynniki
+wiarygodności cenzorów; warunkowo względem
+dotychczasowego przebiegu, niezależność jednostek
+daje iloczyn wskazanych czynników.
+Logarytm wyrazu $j$ jest
+$d_j\log q+(r_j-d_j)\log(1-q)$. Jeśli
+$0<d_j<r_j$, jest ściśle wklęsły, a pochodna
+$d_j/q-(r_j-d_j)/(1-q)$ zeruje się tylko w
+$q=d_j/r_j$. Jeśli $d_j=r_j$, maksimum to
+$q=1$; dla ewentualnych chwil bez zdarzeń
+$d_j=0$ maksimum jest w $q=0$.
+Maksymalizując po poszczególnych $q_j$ niezależnie,
+otrzymujemy podane iloczynowe przeżycie.
+Żadna jednostka nie wnosi czynnika wiarygodności
+dla hazardów po wyczerpaniu zbioru ryzyka, więc
+brak informacji o dalszych zmianach przeżycia.
+\end{proof}
+
+\begin{przyklad}[Ręczny rachunek zbiorów ryzyka]
+Rozważmy czasy obserwacji $1,2,3,4,5$ oraz
+$\delta=(1,0,1,1,0)$. Zdarzenia zachodzą w
+chwilach $1,3,4$, ze zbiorami ryzyka odpowiednio
+$5,3,2$. Kolejne wartości Kaplana--Meiera to
+$4/5$, $(4/5)(2/3)=8/15$ i $(8/15)(1/2)=4/15$.
+Nelson--Aalen przyjmuje odpowiednio
+$1/5$, $1/5+1/3=8/15$ i
+$1/5+1/3+1/2=31/30$. Cenzurowania zmniejszają
+zbiór ryzyka, lecz nie powodują skoku przeżycia.
+\end{przyklad}
+
+\begin{stwierdzenie}[Porównanie obu estymatorów]
+Jeśli $d_j/r_j<1$ dla wszystkich $t_j\le t$, to
+\[
+ 0\le -\log\widehat S(t)-\widehat\Lambda(t)
+ \le\frac12\sum_{t_j\le t}
+          \frac{(d_j/r_j)^2}{1-d_j/r_j}.
+\]
+W szczególności bez remisów i przy $r_j\ge cn$
+dla wszystkich tych chwil, z ustalonym $c>0$,
+różnica jest $O(1/n)$.
+\end{stwierdzenie}
+\begin{proof}
+Dla $0\le x<1$ zachodzi
+$-\log(1-x)-x=\sum_{k=2}^\infty x^k/k$
+na mocy szeregu logarytmu, skąd
+$0\le-\log(1-x)-x\le x^2/(2(1-x))$.
+Sumujemy oszacowanie po chwilach zdarzeń.
+Bez remisów $d_j=1$, a liczba zdarzeń nie przekracza
+$n$, więc dla dostatecznie dużego $n$ każdy wyraz
+jest $O(n^{-2})$ z niezależną od chwili stałą.
+\end{proof}
+
+\section{Procesy zliczające i kompensator}
+
+Przyjmijmy teraz niezależne, bezwzględnie ciągłe
+czasy $T_i,C_i$ (z tym samym rozkładem w obrębie
+modelu), o dodatnim przeżyciu obserwacji
+$H(t)=\Prob(X_i\ge t)$ dla $0\le t\le\tau$.
+Niech
+\[
+ N_i(t)=\chi_{\{X_i\le t,\delta_i=1\}},\qquad
+ Y_i(t)=\chi_{\{X_i\ge t\}},\qquad
+ N(t)=\sum_iN_i(t),\quad Y(t)=\sum_iY_i(t).
+\]
+Znacznik $Y_i(t)$ jest lewostronnie ciągłym,
+przewidywalną zmienną zero-jedynkową obecności w zbiorze ryzyka
+tuż przed $t$. Filtracja zawiera historie zdarzeń
+i cenzurowań do danej chwili, nie przyszłe wyniki.
+
+\begin{twierdzenie}[Kompensator zdarzeń w modelu niezależnego cenzurowania]
+\label{thm:rp4-37-compensator}
+Jeśli intensywność $\lambda$ jest całkowalna
+po $[0,\tau]$, to
+\[
+ M_i(t)=N_i(t)-A_i(t),\qquad
+ A_i(t)=\int_0^t Y_i(u)\lambda(u)\,\dd\lambda_1(u)
+\]
+jest kwadratowalnym martyngałem w stosunku do
+filtracji obserwowanych historii.
+Przewidywalna wariacja kwadratowa to
+$\langle M_i\rangle=A_i$.
+Dla różnych jednostek przewidywalna kowariacja
+$\langle M_i,M_j\rangle$ jest zerowa.
+\end{twierdzenie}
+\begin{proof}
+Dla $0\le s<t\le\tau$ na zdarzeniu, że jednostka
+opuściła zbiór ryzyka przed $s$, oba przyrosty
+$N_i(t)-N_i(s)$ i $A_i(t)-A_i(s)$ są zerowe.
+Na zdarzeniu $X_i>s$ jej dotychczasowa historia
+daje jedynie informację $T_i>s,C_i>s$.
+Z niezależności czasów i jednostek, rozkład
+pozostałych czasów tej jednostki jest rozkładem
+warunkowym przy tych dwóch nierównościach,
+niezależnym od historii innych jednostek.
+Prawie na pewno nie ma zdarzenia ani cenzorowania
+dokładnie w ustalonej chwili $s$.
+Warunkowe prawdopodobieństwo zdarzenia w $(s,t]$
+przed cenzurowaniem wynosi
+\[
+ \frac1{S_T(s)S_C(s)}
+ \int_s^t f_T(u)S_C(u)\,\dd\lambda_1(u).
+\]
+Natomiast warunkowa średnia $Y_i(u)$ dla $u>s$
+jest $S_T(u)S_C(u)/(S_T(s)S_C(s))$.
+Stosując warunkowego Tonellego do nieujemnej
+funkcji $Y_i(u)\lambda(u)$ i
+$f_T(u)=\lambda(u)S_T(u)$, widzimy, że średni
+przyrost $A_i$ jest równy średniemu przyrostowi $N_i$.
+Zatem $M_i$ jest martyngałem, a ponieważ
+$|M_i(t)|\le1+\Lambda(\tau)$, jest kwadratowalny.
+
+Proces $A_i$ jest ciągły o skończonej wariacji,
+a $N_i$ ma co najwyżej jeden skok wielkości jeden.
+Stąd wariacja kwadratowa $[M_i]=N_i$:
+ciągła część skończonej wariacji nie wnosi
+wariacji kwadratowej, a wkład skoku to jego kwadrat
+(por. \atlasref{P3-18::thm:rp3-18-bracket}{RP III, rozdział 18}).
+Ponieważ $N_i-A_i=M_i$ jest martyngałem i
+$A_i$ jest przewidywalny oraz rosnący, to
+$A_i$ jest przewidywalnym kompensatorem $[M_i]$,
+czyli $\langle M_i\rangle=A_i$
+(\atlasref{P2-20::thm:rp2-20-predictable-bracket}{RP II, rozdział 20}).
+Dla $i\ne j$ niezależność i ciągłość czasów
+wykluczają wspólny skok prawie na pewno, więc
+$[M_i,M_j]=0$; jego kompensator także jest zerowy.
+\end{proof}
+Z izometrii dla całek względem kwadratowalnych
+martyngałów i zerowej kowariacji wynika, że dla
+ograniczonych przewidywalnych $b_i$,
+\[
+ \E\left[\left(\sum_i\int_0^t b_i(u)\,\dd M_i(u)\right)^2\right]
+ =\sum_i\E\int_0^t b_i(u)^2Y_i(u)\lambda(u)\,\dd\lambda_1(u).
+\]
+Dla przewidywalnych funkcji schodkowych rachunek
+polega na ortogonalności przyrostów i charakterystyce
+$M^2-\langle M\rangle$ jako martyngału;
+przejście do całek ograniczonych wynika z izometrii
+i aproksymacji w $L^2$ względem miary
+$\E\langle M_i\rangle$.
+W naszym modelu trajektorie $M_i$ mają skończoną
+wariację, więc całka ma także interpretację jako
+całka Stieltjesa: suma po skokach $N_i$ minus
+zwykła całka względem $A_i$.
+
+\section{Asymptotyka Nelsona--Aalena i Kaplana--Meiera}
+
+\begin{twierdzenie}[Jednostajna zgodność i punktowa normalność]
+\label{thm:rp4-37-na-clt}
+Przy założeniach poprzedniej sekcji, niezależnych
+identycznie rozłożonych jednostkach, ustalonym $\tau$
+oraz $H(\tau)>0$ zachodzi
+\[
+ \sup_{0\le t\le\tau}|\widehat\Lambda(t)-\Lambda(t)|
+ \to0\quad\text{w prawdopodobieństwie}.
+\]
+Dla każdego ustalonego $t\le\tau$,
+\[
+ \sqrt n(\widehat\Lambda(t)-\Lambda(t))
+ =\frac1{\sqrt n}\sum_{i=1}^n
+       \int_0^t \frac1{H(u)}\,\dd M_i(u)+o_\Prob(1)
+ \Rightarrow\Normal(0,v(t)),
+ \quad v(t)=\int_0^t\frac{\lambda(u)}{H(u)}\,\dd\lambda_1(u).
+\]
+\end{twierdzenie}
+\begin{proof}
+Niech $H_n(u)=Y(u)/n$. Z ciągłości rozkładu $X$
+i braku remisów równomierność zbieżności
+$H_n\to H$ wynika z DKW dla dystrybuanty empirycznej
+(\atlasref{P1-20::thm:rp1-20-dkw}{RP I, rozdział 20});
+użycie lewej zamiast prawej granicy empirycznej
+zmienia wartość o co najwyżej $1/n$.
+Niech $c=H(\tau)/2>0$. Na zdarzeniu o
+prawdopodobieństwie dążącym do jeden mamy
+$H_n(u)\ge c$ dla wszystkich $u\le\tau$.
+Oznaczmy $M=\sum_iM_i$ oraz wprowadzmy
+przewidywalny, zawsze ograniczony proces
+$B_n(u)=1/(H_n(u)\vee c)$.
+Na tym zdarzeniu estymator Nelsona--Aalena
+$\widehat\Lambda(t)=\int_0^tY(u)^{-1}\,\dd N(u)$
+jest dobrze określony (w sumie liczymy tylko skoki),
+zaś $\int_0^t Y(u)^{-1}Y(u)\lambda(u)\,\dd\lambda_1(u)
+=\Lambda(t)$. Dostajemy jednocześnie po wszystkich $t$
+\[
+ \widehat\Lambda(t)-\Lambda(t)=
+ \frac1n\int_0^t B_n(u)\,\dd M(u).
+\]
+Wielkość po prawej jest martyngałem. Z izometrii
+i ortogonalności $M_i$ jego końcowy drugi moment
+nie przekracza
+$n^{-2}c^{-2}\E\int_0^\tau Y(u)\lambda(u)\,\dd\lambda_1(u)
+\le c^{-2}\Lambda(\tau)/n$.
+Stosując nierówność maksymalną Dooba dla
+kwadratu martyngału (lub jego ciągłego w czasie
+prawostronnego reprezentanta), otrzymujemy
+zanikanie supremum w prawdopodobieństwie,
+co razem z wysokoprawdopodobnym zdarzeniem
+dowodzi pierwszej tezy.
+
+Ponieważ $H_n\to H$ jednostajnie w prawdopodobieństwie,
+$\sup_{u\le\tau}|B_n(u)-1/H(u)|\to0$
+w prawdopodobieństwie. Wielkość ta jest ograniczona
+stałą $2/c$, więc jej kwadrat ma średnią dążącą
+do zera (ograniczenie i zbieżność w prawdopodobieństwie).
+Różnica całek przy $B_n$ i $1/H$ po pomnożeniu
+przez $1/\sqrt n$ ma dzięki izometrii wariancję
+\[
+ \frac1n\E\int_0^t
+ (B_n(u)-1/H(u))^2 Y(u)\lambda(u)\,\dd\lambda_1(u)
+ \le\Lambda(t)\E\sup_{u\le\tau}|B_n(u)-1/H(u)|^2\to0.
+\]
+Stąd reprezentacja z sumą $n$ niezależnych
+jednostkowych całek. Są one scentrowane,
+jednakowo rozłożone i kwadratowalne, o wariancji
+\[
+ \E\int_0^t H(u)^{-2}Y_i(u)\lambda(u)\,\dd\lambda_1(u)
+ =\int_0^t H(u)^{-1}\lambda(u)\,\dd\lambda_1(u)=v(t).
+\]
+Zwykłe CTG i Slutsky dają granicę.
+\end{proof}
+
+\begin{wniosek}[Kaplan--Meier i wariancja Greenwooda]
+Przy tych samych założeniach, dla ustalonego $t\le\tau$
+\[
+ \sqrt n(\widehat S(t)-S(t))
+ \Rightarrow\Normal(0,S(t)^2v(t)).
+\]
+Zgodny w prawdopodobieństwie estymator $v(t)$ to
+$n\sum_{t_j\le t}d_j/r_j^2$, a dla
+$S(t)^2v(t)$ także
+\[
+ n\widehat S(t)^2\sum_{t_j\le t}
+       \frac{d_j}{r_j(r_j-d_j)}.
+\]
+W ostatnim wzorze, zwanym wzorem Greenwooda,
+przyjmujemy dowolną stałą gdy mianownik znika;
+na ustalonym przedziale z dodatnim $H(\tau)$
+prawdopodobieństwo tego zdarzenia zanika.
+\end{wniosek}
+\begin{proof}
+Przy ciągłych czasach prawie na pewno nie ma
+remisów, więc $d_j=1$. Na zdarzeniu
+$\inf_{u\le\tau}H_n(u)\ge c$ poprzednie porównanie
+Kaplana--Meiera i Nelsona--Aalena daje
+$-\log\widehat S(t)=\widehat\Lambda(t)+O(1/n)$
+jednostajnie po $t\le\tau$, z ustaloną stałą.
+Z twierdzenia~\ref{thm:rp4-37-na-clt} i metody
+delty dla $x\mapsto e^{-x}$ dostajemy rozkład
+graniczny i zgodność $\widehat S(t)$.
+Dla wariancji zauważmy, że na tym samym zdarzeniu
+\[
+ n\sum_{t_j\le t}\frac{d_j}{r_j^2}
+ =\frac1n\sum_i\int_0^t H_n(u)^{-2}\,\dd N_i(u).
+\]
+Zastąpienie $H_n^{-2}$ przez $H^{-2}$ zmienia prawą
+stronę o wielkość ograniczoną przez
+$\sup|H_n^{-2}-H^{-2}|\,N(t)/n=o_\Prob(1)$,
+gdyż $N(t)/n\le1$.
+Średnia niezależnych ograniczonych wartości
+$\int_0^t H(u)^{-2}\,\dd N_i(u)$ zbiega przez
+prawo wielkich liczb do wartości oczekiwanej,
+która z kompensatora jest
+$\E\int_0^t H(u)^{-2}Y_i(u)\lambda(u)\,
+\dd\lambda_1(u)=v(t)$.
+Stąd zgodność pierwszej formuły.
+Porównanie drugiej z pierwszą: zamiana
+$r_j^2$ na $r_j(r_j-1)$ mnoży składnik przez
+$r_j/(r_j-1)=1+O(1/n)$ jednostajnie na
+wskazanym zdarzeniu. Po uwzględnieniu
+$\widehat S(t)^2\to S(t)^2$ daje to tezę.
+\end{proof}
+\begin{wniosek}[Przybliżony przedział log--log dla przeżycia]
+Przy ustalonym $t$, $0<S(t)<1$ i $v(t)>0$,
+niech
+$\widehat a=\log(-\log\widehat S(t))$,
+$\widehat s_a=
+\sqrt{\sum_{t_j\le t}d_j/[r_j(r_j-d_j)]}
+/|\log\widehat S(t)|$.
+Przybliżony przedział ufności poziomu $1-\alpha$ to
+\[
+ \left[
+ \exp(-\exp(\widehat a+z_{1-\alpha/2}\widehat s_a)),\,
+ \exp(-\exp(\widehat a-z_{1-\alpha/2}\widehat s_a))
+ \right].
+\]
+\end{wniosek}
+\begin{proof}
+Dla funkcji $g(s)=\log(-\log s)$, $0<s<1$,
+pochodna wynosi $g'(s)=1/(s\log s)$.
+Metoda delty i powyższy wniosek dają
+$\sqrt n(g(\widehat S)-g(S))\Rightarrow
+\Normal(0,v(t)/[\log S(t)]^2)$.
+Zgodność estymatora wariancji Greenwooda i
+$\widehat S\to S$ uzasadnia $\widehat s_a$
+jako błąd standardowy. Studentyzacja daje
+przedział na skali $g$, a funkcja
+$g^{-1}(z)=\exp(-e^z)$ jest malejąca; stąd
+zamieniamy kolejność końców. Na zdarzeniach,
+gdzie $\widehat S(t)=0$ lub $1$ albo zanika
+mianownik, przyjmujemy zastępczo $[0,1]$;
+przy założeniach wniosku ich prawdopodobieństwo
+dąży do zera.
+\end{proof}
+
+\section{Test log-rank dla dwóch grup}
+
+\begin{definicja}[Statystyka log-rank]
+Niech obie grupy mają niezależne jednostki,
+a $Y_a,N_a$ oznaczają zbiorcze procesy ryzyka
+i zdarzeń dla $a=0,1$; $Y=Y_0+Y_1$, $N=N_0+N_1$.
+Przy hipotezie wspólnej intensywności zdarzeń
+i niezależnym cenzurowaniu (rozkłady cenzurowania
+mogą różnić się między grupami) definiujemy
+\[
+ U(t)=\int_0^t\left(\dd N_1(u)-
+                       \frac{Y_1(u)}{Y(u)}\,\dd N(u)\right).
+\]
+Na $Y=0$ ułamek określamy jako zero. W braku remisów
+estymator wariancji to
+$\widehat V(t)=\int_0^tY_1(u)Y_0(u)Y(u)^{-2}\,\dd N(u)$
+z tą samą konwencją.
+\end{definicja}
+
+\begin{stwierdzenie}[Centrowanie i wariancja warunkowa zdarzenia]
+Przy hipotezie wspólnego hazardu i braku remisów
+prawdopodobieństwo, że zdarzenie przy ustalonym
+zbiorze ryzyka należy do grupy 1, jest w sensie
+przewidywalnego warunkowego rozkładu znacznika skoku równe
+$Y_1/Y$. Wkład do $U$ ma zatem zerową średnią
+warunkową i wariancję $Y_1Y_0/Y^2$.
+\end{stwierdzenie}
+\begin{proof}
+Każda zagrożona jednostka ma intensywność
+zdarzeń $\lambda(u)$ w chwili $u$ i chwilowy
+łączny hazard zdarzeń to $Y(u)\lambda(u)$.
+Dla grupy 1 łączna intensywność wynosi
+$Y_1(u)\lambda(u)$.
+Ścisły sens warunkowego rozkładu znacznika skoku
+wyraża identyczność dla dowolnego ograniczonego
+przewidywalnego procesu $B(u)$:
+\[
+ \E\int_0^t B(u)\,\dd N_1(u)
+  =\E\int_0^t B(u)\frac{Y_1(u)}{Y(u)}\,\dd N(u).
+\]
+Istotnie, po zastąpieniu obu procesów zliczających
+ich kompensatorami obie strony są równe
+$\E\int_0^tB(u)Y_1(u)\lambda(u)\,\dd\lambda_1(u)$;
+gdy $Y=0$, obie intensywności są zerowe.
+Ponieważ nie ma wspólnych skoków, znacznik grupy
+dla skoku $N$ jest binarny i powyższa identyczność
+określa jego przewidywalne warunkowe
+prawdopodobieństwo $p=Y_1/Y$ (względem miary
+zdarzeń). Zatem wkład $B_1-p$ ma w tym sensie
+zerową średnią i wariancję $p(1-p)$.
+Równoważnie zapis martyngałowy wynika bezpośrednio
+z kompensatorów obu grup:
+$\dd U=(1-Y_1/Y)\dd M_1-(Y_1/Y)\dd M_0$,
+ponieważ człony kompensatorów się skracają.
+\end{proof}
+Dla jednoczesnych zdarzeń w modelu dyskretnym ze
+wspólnym warunkowym prawdopodobieństwem zdarzenia,
+warunkowo względem $d$ zdarzeń i zbioru ryzyka
+o licznościach $r_1,r_0$, liczba zdarzeń w grupie $1$
+ma rozkład hipergeometryczny. Jej średnia to $d r_1/r$,
+a wariancja
+$d(r_1/r)(r_0/r)(r-d)/(r-1)$ dla $r=r_0+r_1>1$,
+zob. rachunek próby bez zwracania w
+rozdziale~\ref{ch:causal-ab}. Dla $r=1$ wariancja
+jest zerowa. Ten wzór stosuje się do odpowiedniej
+korekty remisów. Nie oznacza on, że suma
+warunkowych przyrostów o zmiennych zbiorach ryzyka
+jest skończonopróbkowo standardowo normalna.
+
+\begin{twierdzenie}[Asymptotyczny rozkład log-rank]
+\label{thm:rp4-37-logrank}
+Niech $n=n_0+n_1$, $n_a/n\to\pi_a\in(0,1)$.
+Przy hipotezie zerowej wspólnej ciągłej intensywności
+$\lambda$ i niezależnym ciągłym cenzurowaniu w każdej
+grupie, niech
+$H_a(u)=\Prob(X_{ai}\ge u)$ i $y_a(u)=\pi_a H_a(u)$.
+Załóżmy $H_a(\tau)>0$ dla obu grup i
+$\Lambda(\tau)<\infty$. Wtedy
+\[
+ \frac{U(\tau)}{\sqrt n}
+ \Rightarrow\Normal(0,v_L),\qquad
+ v_L=\int_0^\tau\frac{y_1(u)y_0(u)}{y_1(u)+y_0(u)}
+                         \lambda(u)\,\dd\lambda_1(u),
+ \quad\frac{\widehat V(\tau)}n\to v_L
+\]
+w prawdopodobieństwie dla drugiej granicy.
+Jeżeli $v_L>0$, studentyzowana statystyka
+$U(\tau)/\sqrt{\widehat V(\tau)}$ zbiega do
+standardowego normalnego, a jej kwadrat do $\chi^2_1$.
+\end{twierdzenie}
+\begin{proof}
+Oznaczmy $p_n=Y_1/Y$ (z konwencją przy zerze)
+i $p=y_1/(y_1+y_0)$. Jednostajne prawa wielkich
+liczb dla dystrybuant w obu grupach dają
+$\sup_{u\le\tau}|Y_a(u)/n-y_a(u)|\to0$.
+Ponieważ oba $y_a$ są dodatnio ograniczone
+od zera na przedziale, dostajemy jednostajnie
+$p_n-p\to0$ w prawdopodobieństwie. Wszystkie
+wagi $p_n,p$ należą do $[0,1]$.
+Kompensatory dają dokładnie
+\[
+ U(\tau)=\int_0^\tau(1-p_n)\,\dd M_1
+                 -\int_0^\tau p_n\,\dd M_0 .
+\]
+Po podzieleniu przez $\sqrt n$ zastąpienie
+$p_n$ przez $p$ powoduje błąd o drugim momencie
+nie większym niż
+$\Lambda(\tau)\E\sup_{u\le\tau}|p_n(u)-p(u)|^2$
+z izometrii i ortogonalności martyngałów.
+Ograniczoność i zbieżność w prawdopodobieństwie
+dają zanikanie tej średniej.
+Pozostała suma to niezależne scentrowane całki
+osób, z jednakowym rozkładem w obrębie grup.
+Wariancja pojedynczego składnika w grupie $1$
+to $\int_0^\tau(1-p(u))^2H_1(u)\lambda(u)\,
+\dd\lambda_1(u)$, a w grupie $0$ odpowiednio
+$\int_0^\tau p(u)^2H_0(u)\lambda(u)\,\dd\lambda_1(u)$.
+CTG w każdej grupie i granice proporcji dają
+graniczną wariancję sumy podzielonej przez $\sqrt n$:
+\[
+ \int_0^\tau\big((1-p)^2y_1+p^2y_0\big)\lambda(u)\,
+ \dd\lambda_1(u)=v_L,
+\]
+ponieważ $(1-p)^2y_1+p^2y_0=y_1y_0/(y_1+y_0)$.
+Składniki zerowej indywidualnej wariancji można
+traktować jako identycznie zerowe.
+Slutsky usuwa błąd zastąpienia wag.
+Dla estymatora wariancji
+$\widehat V/n=n^{-1}\int_0^\tau p_n(1-p_n)\,\dd N$,
+zastąpienie $p_n$ przez $p$ powoduje błąd
+$o_\Prob(1)$ z jednostajnej zbieżności i $N(\tau)/n\le1$.
+Pozostała całka jest średnią niezależnych
+ograniczonych wkładów zdarzeń o stałych
+deterministycznych wagach. PWLL w obu grupach
+i twierdzenie o kompensatorze dają granicę
+$\int_0^\tau p(u)(1-p(u))(y_0(u)+y_1(u))\lambda(u)
+\,\dd\lambda_1(u)=v_L$.
+Jeżeli $v_L>0$, Slutsky i ciągłość kwadratu
+dają końcowy wynik.
+\end{proof}
+
+\begin{przyklad}[Ręczny rachunek log-rank]
+Niech początkowo obie grupy mają po trzy jednostki.
+W kolejnych chwilach obserwujemy zdarzenie w grupie $1$,
+cenzurowanie w grupie $0$, zdarzenie w grupie $0$
+i zdarzenie w grupie $1$. Zbiory ryzyka $(Y_0,Y_1)$
+w chwilach trzech zdarzeń to $(3,3),(2,2),(1,2)$.
+Zatem
+\[
+ U=(1-1/2)+(0-1/2)+(1-2/3)=1/3,
+ \qquad \widehat V=1/4+1/4+2/9=13/18.
+\]
+Statystyka kwadratowa wynosi $U^2/\widehat V=2/13$.
+Dla tak małej próby przybliżony rozkład chi-kwadrat
+nie musi być dokładny; przykład ilustruje rachunek,
+a nie jego kalibrację małopróbkową.
+\end{przyklad}
+
+\section{Model proporcjonalnych intensywności Coxa}
+
+\begin{definicja}[Model Coxa i częściowa wiarygodność]
+Niech $Z_i\in\R^p$ będzie wektorem cech znanych
+na początku obserwacji jednostki.
+W modelu proporcjonalnych intensywności
+\[
+ \lambda(t\mid Z_i)=\lambda_0(t)e^{\beta^\top Z_i},
+\]
+gdzie $\lambda_0$ jest nieznaną bazową intensywnością,
+a $\beta\in\R^p$ parametrem. Zakładamy niezależne
+cenzurowanie warunkowo względem $Z_i$ i brak
+remisów chwil zdarzeń.
+Niech $i(j)$ oznacza indeks osoby, u której
+zdarzenie zaszło w chwili $t_j$. Częściowa
+wiarygodność Coxa ma postać
+\[
+ L_C(\beta)=\prod_{t_j\le\tau}
+ \frac{e^{\beta^\top Z_{i(j)}}}
+      {\sum_{l=1}^nY_l(t_j)e^{\beta^\top Z_l}}.
+\]
+\end{definicja}
+Czynniki tego iloczynu wynikają z warunkowej
+intensywności znacznika zdarzenia w danym zbiorze
+ryzyka: wspólny czynnik $\lambda_0(t)$ skraca
+się w ilorazie intensywności osoby i wszystkich
+zagrożonych. Ścisłe uzasadnienie jest takie samo
+jak dla testu log-rank: dla ograniczonego
+przewidywalnego procesu $B$ całki
+$\E\int_0^\tau B(u)\,\dd N_i(u)$ oraz
+$\E\int_0^\tau B(u)
+\frac{Y_i(u)e^{\beta^\top Z_i}}{\sum_lY_l(u)e^{\beta^\top Z_l}}
+\,\dd N(u)$ są równe, bo przez kompensatory
+obie sprowadzają się do całki z
+$B(u)Y_i(u)e^{\beta^\top Z_i}\lambda_0(u)$
+względem $\lambda_1$ i wartości oczekiwanej. Jest to częściowa wiarygodność,
+nie pełna gęstość wspólna wszystkich czasów i
+cenzurowań przy warunkowaniu względem całej przyszłej
+historii zbiorów ryzyka.
+
+\begin{stwierdzenie}[Funkcja wyniku i wklęsłość]
+Dla $k=0,1,2$ zdefiniujmy
+\[
+ S_n^{(k)}(\beta,u)=\frac1n\sum_i
+ Y_i(u)e^{\beta^\top Z_i}Z_i^{\otimes k},
+\]
+gdzie $Z^{\otimes0}=1$, $Z^{\otimes1}=Z$,
+$Z^{\otimes2}=ZZ^\top$.
+Niech $\bar Z_n=S_n^{(1)}/S_n^{(0)}$ oraz
+$V_n=S_n^{(2)}/S_n^{(0)}-\bar Z_n\bar Z_n^\top$
+w chwilach dodatniego $S_n^{(0)}$; poza nimi
+ustalamy wartość zero.
+Dla $\ell_n=\log L_C$ zachodzi
+\[
+ \begin{aligned}
+ \nabla\ell_n(\beta)
+ &=\sum_i\int_0^\tau (Z_i-\bar Z_n(\beta,u))\,\dd N_i(u),\\
+ -D^2\ell_n(\beta)&=\int_0^\tau V_n(\beta,u)\,\dd N(u).
+ \end{aligned}
+\]
+Funkcja $\ell_n$ jest wklęsła.
+\end{stwierdzenie}
+\begin{proof}
+Każdy logarytm czynnika częściowej wiarygodności
+ma postać
+\[
+ \beta^\top Z_{i(j)}-
+ \log\left(\sum_lY_l(t_j)e^{\beta^\top Z_l}\right).
+\]
+W zbiorze ryzyka w chwili zdarzenia mianownik jest
+dodatni. Różniczkowanie skończonych sum daje
+średnią ważoną $\bar Z_n$ jako gradient logarytmu,
+a $V_n$ jako Hessian. Macierz $V_n$ to kowariancja
+rozkładu dyskretnego na zagrożonych cechach
+$Z_i$ o wagach proporcjonalnych do
+$e^{\beta^\top Z_i}$. Jej forma kwadratowa
+dla wektora $a$ jest ważoną wariancją $a^\top Z_i$,
+nieujemną. Suma macierzy $V_n$ po chwilach
+zdarzeń jest dodatnio półokreślona, co daje
+wklęsłość logarytmu.
+\end{proof}
+Dla dwóch grup zakodowanych binarną cechą
+$Z=A$, funkcja wyniku przy $\beta=0$ wynosi
+dokładnie statystykę log-rank, a ujemny Hessian
+w tym punkcie jest jej estymowaną wariancją
+przy braku remisów.
+
+\begin{twierdzenie}[Zgodność i normalność asymptotyczna estymatora Coxa]
+\label{thm:rp4-37-cox}
+Niech jednostki będą iid, $\|Z_i\|_2\le M$ prawie
+na pewno, a model Coxa z parametrem $\beta_0$
+i $\Lambda_0(\tau)<\infty$ będzie poprawny.
+Załóżmy warunkową niezależność czasu zdarzenia
+i cenzurowania względem $Z$, ciągły rozkład
+obserwowanego czasu i $\Prob(X\ge\tau)>0$.
+Niech $\Theta\subset\R^p$ będzie zwartą wypukłą
+przestrzenią parametrów, z $\beta_0$ w jej wnętrzu.
+Dla $k=0,1,2$ oznaczmy
+\[
+ s^{(k)}(\beta,u)=\E[Y_i(u)e^{\beta^\top Z_i}
+                          Z_i^{\otimes k}],
+ \qquad \bar z=s^{(1)}/s^{(0)},\quad
+ v=s^{(2)}/s^{(0)}-\bar z\bar z^\top.
+\]
+Załóżmy dodatnią określoność macierzy
+\[
+ I_0=\int_0^\tau v(\beta_0,u)
+          s^{(0)}(\beta_0,u)\lambda_0(u)\,\dd\lambda_1(u).
+\]
+Jeżeli $\widehat\beta_n$ jest mierzalnym
+maksymalizatorem częściowej wiarygodności po
+$\Theta$, to
+\[
+ \widehat\beta_n\to\beta_0\quad\text{w prawdopodobieństwie},
+ \qquad
+ \sqrt n(\widehat\beta_n-\beta_0)
+ \Rightarrow\Normal_p(0,I_0^{-1}).
+\]
+Ponadto $-n^{-1}D^2\ell_n(\widehat\beta_n)\to I_0$.
+\end{twierdzenie}
+\begin{proof}
+Najpierw wykażemy jednostajną zbieżność
+$S_n^{(k)}(\beta,u)\to s^{(k)}(\beta,u)$
+po $(\beta,u)\in\Theta\times[0,\tau]$.
+Wszystkie składniki $e^{\beta^\top Z}Z^{\otimes k}$
+są jednostajnie ograniczone i Lipschitzowskie
+w $\beta$: wynika to z ograniczoności $Z$
+i zwartości $\Theta$ (różniczkujemy wykładnik
+na odcinku między parametrami).
+Zmiana $Y_i(u)$ między dwiema chwilami różniącymi
+się o przedział $[u,v]$ jest co do modułu
+nie większa od $\chi_{\{u\le X_i\le v\}}$.
+Ciągły rozkład $X$ na przedziale zwartym
+pozwala wybrać skończoną siatkę czasu, tak aby
+prawdopodobieństwo każdego przedziału siatki
+było dowolnie małe (jednostajna ciągłość dystrybuanty).
+Bierzemy także skończoną sieć parametrów.
+W punktach iloczynowej siatki silne prawo
+wielkich liczb daje zbieżność wszystkich
+współrzędnych $S_n^{(k)}$.
+Między punktami siatki parametru błąd jest
+ograniczony przez stałą razy promień sieci, a
+między punktami czasu przez stałą razy empiryczną
+częstość w odpowiednim przedziale, która z
+silnego prawa zbiega do jego prawdopodobieństwa.
+Takie same ograniczenia dotyczą wartości
+oczekiwanych. Wybierając przeliczalny ciąg
+dokładności siatek dążących do zera, otrzymujemy
+jednostajną zbieżność prawie na pewno.
+
+Ponieważ $\Theta$ jest zwarta i $Z$ ograniczone,
+$e^{\beta^\top Z}$ ma jednolite dodatnie dolne
+ograniczenie. Z $\Prob(X\ge\tau)>0$ wynika więc
+$\inf_{\beta,u}s^{(0)}(\beta,u)>0$.
+Po zbieżności jednostajnej mamy zgodność
+$\bar Z_n\to\bar z$, $V_n\to v$ jednostajnie,
+a także logarytmów $S_n^{(0)}\to s^{(0)}$.
+Dla dowolnego parametru:
+\[
+ \frac{\ell_n(\beta)-\ell_n(\beta_0)}n
+ =\frac1n\sum_i\int_0^\tau
+ \left((\beta-\beta_0)^\top Z_i
+ -\log\frac{S_n^{(0)}(\beta,u)}
+              {S_n^{(0)}(\beta_0,u)}\right)\,\dd N_i(u).
+\]
+Czynniki $n$ wewnątrz logarytmów skracają się.
+Zastępując $S_n^{(0)}$ przez $s^{(0)}$ popełniamy
+jednostajny błąd zanikający, gdyż $N(\tau)/n\le1$.
+Pozostała suma jest średnią niezależnych ograniczonych
+funkcji danych dla każdego ustalonego $\beta$.
+Funkcje te są jednostajnie Lipschitzowskie w $\beta$,
+ponieważ $s^{(0)}$ jest oddalone od zera i
+Lipschitzowskie, a $Z$ jest ograniczone.
+Przez argument skończonej sieci i PWLL
+zbieżność jest jednostajna.
+Kompensator pod prawdziwym parametrem ma postać
+\[
+ A_i(t)=\int_0^tY_i(u)e^{\beta_0^\top Z_i}
+                        \lambda_0(u)\,\dd\lambda_1(u),
+\]
+co wynika z dowodu twierdzenia~\ref{thm:rp4-37-compensator}
+warunkowo względem $Z_i$. Zatem granica powyższej
+różnicy logarytmów jest funkcją
+\[
+ \begin{aligned}
+ Q(\beta)=\int_0^\tau\Big[&
+ (\beta-\beta_0)^\top s^{(1)}(\beta_0,u)\\
+ &-s^{(0)}(\beta_0,u)
+       \log\frac{s^{(0)}(\beta,u)}{s^{(0)}(\beta_0,u)}
+                  \Big]\lambda_0(u)\,\dd\lambda_1(u).
+ \end{aligned}
+\]
+Ograniczoność $Z$, mianowników oddalonych od zera
+i całkowalność $\lambda_0$ pozwalają różniczkować
+pod znakiem średniej i całki przez zbieżność
+zdominowaną. Gradient $Q$ w $\beta_0$ znika, a
+$D^2 Q(\beta)=-\int_0^\tau
+s^{(0)}(\beta_0,u)v(\beta,u)\lambda_0(u)\,
+\dd\lambda_1(u)$. Jest to macierz ujemnie
+półokreślona, a w punkcie $\beta_0$ wynosi $-I_0$,
+ujemnie określoną. Ciągłość Hessianu daje ścisłe
+lokalne maksimum w $\beta_0$.
+Wklęsłość na wypukłej $\Theta$ daje jednoznaczne
+globalne maksimum: gdyby inny punkt miał tę
+samą lub większą wartość, odcinek do niego
+przeczyłby ścisłemu lokalnemu maksimum.
+Jednostajna zbieżność kryterium na zwartej
+przestrzeni i separacja jednoznacznego maksimum
+(jak w dowodzie zgodności GMM)
+dają zgodność $\widehat\beta_n$.
+
+Teraz niech $M_i=N_i-A_i$.
+Funkcja wyniku w prawdziwym punkcie spełnia
+\[
+ \nabla\ell_n(\beta_0)=
+ \sum_i\int_0^\tau(Z_i-\bar Z_n(\beta_0,u))\,\dd M_i(u),
+\]
+ponieważ po zsumowaniu kompensatorów
+$\sum_i(Z_i-\bar Z_n)Y_i e^{\beta_0^\top Z_i}=0$.
+Zastąpienie $\bar Z_n$ przez deterministyczne
+$\bar z$ po podzieleniu sumy przez $\sqrt n$
+powoduje błąd znikający w $L^2$:
+izometria daje oszacowanie drugiego momentu
+przez
+$C\Lambda_0(\tau)\E\sup_u\|\bar Z_n(\beta_0,u)
+-\bar z(\beta_0,u)\|^2$, które dąży do zera
+z jednostajnej zbieżności i ograniczoności
+obu wektorów (są średnimi ważonymi elementów
+o normie co najwyżej $M$).
+Pozostają niezależne identycznie rozłożone
+scentrowane wektorowe całki jednostkowe.
+Ich macierz kowariancji z izometrii i
+warunkowania jest
+\[
+ \int_0^\tau\E\left[
+    (Z_i-\bar z)(Z_i-\bar z)^\top
+          Y_i(u)e^{\beta_0^\top Z_i}\right]
+                  \lambda_0(u)\,\dd\lambda_1(u)=I_0,
+\]
+ponieważ wyrażenie pod średnią, po rozwinięciu,
+daje $s^{(2)}-s^{(1)}(s^{(1)})^\top/s^{(0)}
+=s^{(0)}v$ w $\beta_0$.
+Wielowymiarowe CTG daje
+$n^{-1/2}\nabla\ell_n(\beta_0)\Rightarrow\Normal_p(0,I_0)$.
+
+Analogicznie do jednostajnej zbieżności kryterium,
+$-n^{-1}D^2\ell_n(\beta)=n^{-1}\int_0^\tau V_n(\beta,u)\,\dd N(u)$
+zbiega jednostajnie w $\beta$ do
+$\int_0^\tau v(\beta,u)s^{(0)}(\beta_0,u)
+\lambda_0(u)\,\dd\lambda_1(u)$:
+najpierw jednostajnie zastępujemy $V_n$ przez $v$,
+a potem stosujemy PWLL dla ograniczonych
+funkcji z Lipschitzowską zależnością od $\beta$
+na zwartym zbiorze i skończoną sieć.
+Zgodność $\widehat\beta_n$ sprawia, że z
+prawdopodobieństwem dążącym do jeden jest
+wewnątrz $\Theta$ i spełnia równanie wyniku.
+Rozwijając gradient wzdłuż odcinka od $\beta_0$
+do $\widehat\beta_n$, otrzymujemy
+\[
+ \sqrt n(\widehat\beta_n-\beta_0)=
+ \left[-\frac1n\int_0^1D^2\ell_n(\beta_0+
+      u(\widehat\beta_n-\beta_0))\,\dd\lambda_1(u)\right]^{-1}
+          \frac1{\sqrt n}\nabla\ell_n(\beta_0).
+\]
+Macierz w nawiasie zbiega do $I_0$ przez
+jednostajną zbieżność Hessianu i zgodność,
+i jest odwracalna z prawdopodobieństwem
+dążącym do jeden. Slutsky daje tezę,
+a z tej samej jednostajnej zbieżności wynika
+zgodność oszacowania informacji w maksimum.
+\end{proof}
+
+\begin{wniosek}[Estymator Breslowa intensywności bazowej]
+Przy tych samych założeniach estymator
+\[
+ \widehat\Lambda_0(t)=\int_0^t
+              \frac{\dd N(u)}{n S_n^{(0)}(\widehat\beta_n,u)}
+ =\sum_{t_j\le t}\frac{d_j}{\sum_iY_i(t_j)
+                                      e^{\widehat\beta_n^\top Z_i}}
+\]
+zbiega jednostajnie po $t\in[0,\tau]$ w
+prawdopodobieństwie do $\Lambda_0(t)$.
+Dla ustalonego $z$ przewidywana funkcja
+przeżycia $\exp(-\widehat\Lambda_0(t)
+ e^{\widehat\beta_n^\top z})$ jest zgodna jednostajnie.
+\end{wniosek}
+\begin{proof}
+Z jednostajnej zbieżności momentów, zgodności
+estymatora i dodatniego ograniczenia dolnego
+wynika
+$\sup_{u\le\tau}|1/S_n^{(0)}(\widehat\beta_n,u)
+-1/s^{(0)}(\beta_0,u)|\to0$ w prawdopodobieństwie.
+Zastąpienie mianownika jego granicą zmienia
+całkę jednostajnie co najwyżej o to supremum
+razy $N(\tau)/n\le1$.
+Niech $s_0(u)=s^{(0)}(\beta_0,u)$.
+Po tym zastąpieniu z kompensatorów mamy
+\[
+ \frac1n\int_0^t\frac{\dd N(u)}{s_0(u)}
+ =\frac1n\sum_i\int_0^t\frac{\dd M_i(u)}{s_0(u)}
+  +\int_0^t\frac{S_n^{(0)}(\beta_0,u)}{s_0(u)}
+                         \lambda_0(u)\,\dd\lambda_1(u).
+\]
+Pierwszy składnik jest martyngałem o końcowym
+drugim momencie $O(1/n)$ przez izometrię,
+ograniczenia ryzyka, $e^{\beta_0^\top Z}$ i $1/s_0$.
+Nierówność maksymalna Dooba daje zanik
+supremum w prawdopodobieństwie.
+Drugi składnik zbiega jednostajnie do $\Lambda_0(t)$
+przez jednostajną zbieżność ilorazu do jedności
+i skończoność $\Lambda_0(\tau)$.
+Wreszcie przy ustalonym $z$ mamy
+$e^{\widehat\beta_n^\top z}\to e^{\beta_0^\top z}$,
+więc jednostajna zbieżność przewidywanego przeżycia
+wynika z ciągłości funkcji wykładniczej na
+ograniczonych przedziałach argumentów.
+\end{proof}
+
+\begin{uwaga}[Zakres interpretacji]
+W modelu Coxa iloraz intensywności zdarzeń dla
+wektorów cech $z,z'$ jest stały w czasie,
+$e^{\beta^\top(z-z')}$, podczas gdy iloraz
+prawdopodobieństw przeżycia na ogół zależy od czasu.
+Przy remisach chwil zdarzeń stosuje się odrębne
+przybliżenia (np. Breslowa lub Efrona) lub model
+dyskretnych zbiorów ryzyka. Wyprowadzony dokładny
+rachunek znaczników i dowody asymptotyczne
+dotyczą podanych założeń ciągłości, proporcjonalności
+intensywności i niezależnego cenzurowania.
+Nie rozwiązują problemu informacyjnego cenzurowania
+ani naruszenia założenia proporcjonalności.
+\end{uwaga}

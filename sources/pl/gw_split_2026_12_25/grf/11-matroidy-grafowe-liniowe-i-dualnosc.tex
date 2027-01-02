@@ -1,0 +1,537 @@
+\chapter{Matroidy grafowe, liniowe i dualność matroidów}
+\label{ch:gw-matroids}
+
+Minimalne drzewa rozpinające, rozpatrywane w \atlasref{GW-39::ch:tg-mst}{rozdziale o algorytmach drzew rozpinających},
+są szczególnym przypadkiem optymalizacji nad rodzinami zbiorów
+niezależnych. Pojęcie matroidu wyodrębnia własność wymiany,
+która pozwala przejść od niezależności liniowej i lasów grafu
+do wspólnego twierdzenia o algorytmie zachłannym.
+
+\section{Niezależność, bazy i wymiana}
+\label{sec:gw-matroid-independence}
+
+\begin{definicja}[Matroid skończony]
+\label{def:gw-matroid}
+Matroidem skończonym nazywamy parę $M=(E,\mathcal I)$,
+gdzie $E$ jest skończonym zbiorem, zaś $\mathcal I\subseteq 2^E$
+jest rodziną zbiorów, zwaną rodziną zbiorów niezależnych,
+spełniającą następujące aksjomaty:
+\begin{enumerate}[label=(I\arabic*)]
+\item $\varnothing\in\mathcal I$.
+\item Jeżeli $I\in\mathcal I$ i $J\subseteq I$, to $J\in\mathcal I$.
+\item Jeżeli $I,J\in\mathcal I$ oraz $|I|<|J|$, to istnieje
+$e\in J\setminus I$ takie, że $I\cup\{e\}\in\mathcal I$.
+\end{enumerate}
+Baza matroidu to zbiór niezależny maksymalny względem
+inkluzji w $E$. Dla $A\subseteq E$ bazą $A$ nazywamy
+zbiór niezależny zawarty w $A$, maksymalny względem
+inkluzji w $A$.
+\end{definicja}
+
+Aksjomat (I3) nazywa się aksjomatem powiększania.
+Maksymalność względem inkluzji nie oznacza z definicji
+największej liczności: dopiero aksjomat powiększania
+gwarantuje zbieżność tych pojęć.
+
+\begin{stwierdzenie}[Bazy podzbiorów]
+\label{prop:gw-matroid-extension}
+Dla $A\subseteq E$ każdy niezależny podzbiór $I\subseteq A$
+można rozszerzyć do bazy $A$, a wszystkie bazy $A$
+mają tę samą liczność.
+\end{stwierdzenie}
+\begin{proof}
+Dopisujmy kolejne elementy $A$ tak długo, jak długo
+otrzymany zbiór jest niezależny. Skończoność $A$ zapewnia
+zakończenie. Gdyby dwie bazy $B_1,B_2$ zbioru $A$ miały
+$|B_1|<|B_2|$, aksjomat (I3) dawałby element
+$e\in B_2\setminus B_1$ taki, że $B_1\cup\{e\}$
+jest niezależny i zawarty w $A$, co przeczy maksymalności $B_1$.
+\end{proof}
+
+\begin{twierdzenie}[Aksjomat wymiany baz]
+\label{thm:gw-matroid-bases}
+Niech $E$ będzie skończonym zbiorem.
+Rodzina $\mathcal B\subseteq 2^E$ jest rodziną baz pewnego
+matroidu wtedy i tylko wtedy, gdy jest niepusta,
+wszystkie jej elementy mają tę samą liczność oraz dla
+każdych $B_1,B_2\in\mathcal B$ i $x\in B_1\setminus B_2$
+istnieje $y\in B_2\setminus B_1$ takie, że
+$(B_1\setminus\{x\})\cup\{y\}\in\mathcal B$.
+\end{twierdzenie}
+\begin{proof}
+Dla matroidu niepustość i wspólna liczność wynikają
+ze stwierdzenia \ref{prop:gw-matroid-extension}.
+Zastosujmy (I3) do $B_1\setminus\{x\}$ i $B_2$.
+Otrzymujemy niezależny zbiór po zamianie, o liczności bazy,
+więc sam będący bazą.
+
+Odwrotnie, załóżmy wymienione warunki i zdefiniujmy
+$\mathcal I$ jako rodzinę wszystkich podzbiorów elementów
+$\mathcal B$. Warunki (I1) i (I2) są natychmiastowe.
+Niech $I,J\in\mathcal I$ oraz $|I|<|J|$.
+Przypuśćmy, że dla żadnego $e\in J\setminus I$ zbiór
+$I\cup\{e\}$ nie należy do $\mathcal I$.
+Wybierzmy $B_2\in\mathcal B$ zawierającą $J$,
+a wśród baz zawierających $I$ wybierzmy $B_1$ maksymalizującą
+liczność $B_1\cap B_2$. Nasze przypuszczenie implikuje
+$B_1\cap J=I\cap J$, ponieważ każdy element
+$B_1\cap(J\setminus I)$ można byłoby dopisać do $I$.
+Stąd
+\[
+|B_1\setminus B_2|=|B_2\setminus B_1|
+\geq |J\setminus B_1|=|J|-|I\cap J|
+>|I|-|I\cap J|\geq |I\setminus B_2|.
+\]
+Istnieje zatem $x\in (B_1\setminus B_2)\setminus I$.
+Wymiana baz daje $y\in B_2\setminus B_1$
+oraz bazę $(B_1\setminus\{x\})\cup\{y\}$.
+Baza ta nadal zawiera $I$ i ma o jeden element więcej wspólny
+z $B_2$ niż $B_1$. To przeczy wyborowi $B_1$.
+Zachodzi (I3). Maksymalne elementy $\mathcal I$
+są dokładnie elementami $\mathcal B$, ponieważ każdy
+$I\in\mathcal I$ zawiera się w elemencie $\mathcal B$,
+a wszystkie elementy $\mathcal B$ mają tę samą liczność.
+\end{proof}
+
+\begin{przyklad}[Matroid jednostajny]
+Dla $n=|E|$ i liczby całkowitej $0\leq k\leq n$ niech
+$\mathcal I=\{I\subseteq E:|I|\leq k\}$.
+Warunki (I1), (I2) są oczywiste; w (I3) można wybrać
+dowolny element $J\setminus I$, bo $|I|+1\leq |J|\leq k$.
+Powstaje matroid jednostajny $U_{k,n}$, którego bazami są
+wszystkie $k$-elementowe podzbiory $E$.
+\end{przyklad}
+
+\begin{przyklad}[Matroid partycyjny]
+Niech $E=E_1\sqcup\cdots\sqcup E_s$ będzie podziałem
+skończonego zbioru i niech $0\leq k_i\leq |E_i|$
+będą liczbami całkowitymi. Ustalmy
+\[
+\mathcal I=\{I\subseteq E: |I\cap E_i|\leq k_i
+\text{ dla każdego }1\leq i\leq s\}.
+\]
+Dla $|I|<|J|$ istnieje $i$ z $|I\cap E_i|<|J\cap E_i|$,
+więc element $e\in(J\setminus I)\cap E_i$ można dopisać do $I$.
+Pozostałe aksjomaty wynikają z nierówności liczności.
+Bazami są zbiory z dokładnie $k_i$ elementami w każdej części.
+\end{przyklad}
+
+\section{Rząd, domknięcie i obwody}
+\label{sec:gw-matroid-rank}
+
+\begin{definicja}[Rząd i obwód]
+\label{def:gw-matroid-rank}
+Dla matroidu $M=(E,\mathcal I)$ definiujemy funkcję rzędu
+$r_M\colon 2^E\to\mathbb Z_{\geq 0}$ wzorem
+\[
+r_M(A)=\max\{|I|:I\subseteq A,\ I\in\mathcal I\}.
+\]
+Obwodem matroidu nazywamy minimalny względem inkluzji
+zbiór zależny, czyli zbiór spoza $\mathcal I$.
+\end{definicja}
+
+\begin{twierdzenie}[Własności funkcji rzędu]
+\label{thm:gw-matroid-rank}
+Dla dowolnych $A,B\subseteq E$ zachodzą:
+\[
+0\leq r_M(A)\leq |A|,\qquad
+A\subseteq B\Longrightarrow r_M(A)\leq r_M(B),
+\]
+\[
+r_M(A\cup B)+r_M(A\cap B)\leq r_M(A)+r_M(B).
+\]
+Ponadto $A\in\mathcal I$ wtedy i tylko wtedy, gdy $r_M(A)=|A|$.
+\end{twierdzenie}
+\begin{proof}
+Pierwsze nierówności i ostatnia równoważność wynikają
+wprost z definicji, a monotoniczność stąd, że
+każdy niezależny podzbiór $A$ jest podzbiorem $B$, jeśli $A\subseteq B$.
+
+Aby dowieść nierówności submodularności,
+wybierzmy bazę $I$ zbioru $A\cap B$, rozszerzmy ją do
+bazy $J$ zbioru $A$, następnie $J$ rozszerzmy do
+bazy $K$ zbioru $A\cup B$.
+Istnienie rozszerzeń zapewnia stwierdzenie
+\ref{prop:gw-matroid-extension}.
+Ponieważ $J$ jest maksymalny w $A$, żaden element $K\setminus J$
+nie należy do $A$; każdy należy więc do $B\setminus A$.
+Zbiór $I\cup(K\setminus J)$ jest niezależnym podzbiorem $B$,
+ponieważ zawiera się w $K$. Mamy
+\[
+r_M(B)\geq |I|+|K\setminus J|
+=r_M(A\cap B)+r_M(A\cup B)-r_M(A).
+\]
+To jest żądana nierówność.
+\end{proof}
+
+\begin{twierdzenie}[Charakteryzacja matroidów przez funkcję rzędu]
+\label{thm:gw-matroid-rank-converse}
+Niech $E$ będzie skończonym zbiorem, a
+$r\colon 2^E\to\mathbb Z_{\geq0}$ funkcją spełniającą
+$0\leq r(A)\leq|A|$, monotoniczność i submodularność
+z twierdzenia \ref{thm:gw-matroid-rank}.
+Wtedy istnieje dokładnie jeden matroid na $E$ o funkcji rzędu $r$.
+\end{twierdzenie}
+\begin{proof}
+Ustalmy $\mathcal I=\{A\subseteq E:r(A)=|A|\}$.
+Z ograniczeń wynika $r(\varnothing)=0$.
+Dla $e\notin A$ submodularność dla $A$ i $\{e\}$ daje
+$r(A\cup\{e\})\leq r(A)+1$. Zatem dla $B\subseteq A$
+mamy $r(A)\leq r(B)+|A\setminus B|$ przez kolejne
+dopisywanie elementów. Jeżeli $A\in\mathcal I$,
+to $|A|\leq r(B)+|A\setminus B|$, stąd
+$r(B)\geq |B|$, a więc $B\in\mathcal I$.
+
+Niech $I,J\in\mathcal I$, $|I|<|J|$.
+Gdyby dla każdego $e\in J\setminus I$ zachodziło
+$I\cup\{e\}\notin\mathcal I$, to
+$r(I\cup\{e\})=r(I)$ (całkowitość i monotoniczność).
+Jeżeli $I\subseteq A$ i $e\notin A$,
+submodularność dla $A$ i $I\cup\{e\}$
+daje $r(A\cup\{e\})\leq r(A)$.
+Dopisując w ten sposób elementy $J\setminus I$,
+uzyskujemy $r(I\cup J)=r(I)=|I|<|J|=r(J)$,
+co przeczy monotoniczności. Zachodzi (I3).
+
+Pozostaje dowieść, że funkcja rzędu otrzymanego matroidu
+jest równa $r$ na każdym $A\subseteq E$.
+Wybierzmy bazę $B$ zbioru $A$ w nowym matroidzie.
+Dla każdego $e\in A\setminus B$ mamy
+$r(B\cup\{e\})=r(B)$ z maksymalności $B$ i całkowitości.
+Jak wyżej, z submodularności przy kolejnych dopisaniach
+wynika $r(A)=r(B)=|B|$. To jest rząd $A$.
+Jednoznaczność wynika z warunku $r(A)=|A|$ charakteryzującego
+zbiory niezależne.
+\end{proof}
+
+\begin{stwierdzenie}[Domknięcie matroidowe]
+\label{prop:gw-matroid-closure}
+Dla $A\subseteq E$ określmy
+\[
+\operatorname{cl}_M(A)
+=\{e\in E:r_M(A\cup\{e\})=r_M(A)\}.
+\]
+Wtedy $A\subseteq\operatorname{cl}_M(A)$,
+$A\subseteq B$ implikuje
+$\operatorname{cl}_M(A)\subseteq\operatorname{cl}_M(B)$
+oraz $\operatorname{cl}_M(\operatorname{cl}_M(A))
+=\operatorname{cl}_M(A)$.
+\end{stwierdzenie}
+\begin{proof}
+Pierwsza inkluzja jest bezpośrednia.
+Dla $A\subseteq B$ i $e\in\operatorname{cl}_M(A)$
+możemy założyć $e\notin B$; submodularność dla
+$A\cup\{e\}$ oraz $B$ daje
+$r_M(B\cup\{e\})+r_M(A)\leq r_M(A\cup\{e\})+r_M(B)
+=r_M(A)+r_M(B)$.
+Monotoniczność rzędu wymusza równość.
+Dopisując skończenie wiele elementów $\operatorname{cl}_M(A)$
+i używając udowodnionej monotoniczności domknięcia,
+otrzymujemy $r_M(\operatorname{cl}_M(A))=r_M(A)$.
+Jeśli $e\in\operatorname{cl}_M(\operatorname{cl}_M(A))$,
+to $A\cup\{e\}\subseteq\operatorname{cl}_M(A)\cup\{e\}$,
+skąd $r_M(A)\leq r_M(A\cup\{e\})\leq r_M(A)$.
+Stąd $e\in\operatorname{cl}_M(A)$, a odwrotna inkluzja
+wynika z pierwszej własności.
+\end{proof}
+
+\begin{twierdzenie}[Eliminacja obwodów i obwód fundamentalny]
+\label{thm:gw-matroid-circuits}
+Jeżeli $C_1,C_2$ są różnymi obwodami i $e\in C_1\cap C_2$,
+to $(C_1\cup C_2)\setminus\{e\}$ zawiera obwód.
+Jeżeli $B$ jest bazą i $x\in E\setminus B$, to $B\cup\{x\}$
+zawiera dokładnie jeden obwód $C_B(x)$; obwód ten zawiera $x$.
+Dla $y\in B$ zbiór $(B\setminus\{y\})\cup\{x\}$
+jest bazą wtedy i tylko wtedy, gdy $y\in C_B(x)$.
+\end{twierdzenie}
+\begin{proof}
+Każdy zbiór zależny zawiera obwód, ponieważ można usuwać
+elementy, zachowując zależność, aż do uzyskania zbioru minimalnego.
+Dla obwodu $C$ zachodzi $r_M(C)=|C|-1$, gdyż każdy
+właściwy podzbiór jest niezależny.
+Zbiór $C_1\cap C_2$ jest właściwym podzbiorem obu obwodów,
+a więc niezależny. Z submodularności
+\[
+r_M(C_1\cup C_2)\leq |C_1|-1+|C_2|-1-|C_1\cap C_2|
+=|C_1\cup C_2|-2.
+\]
+Po usunięciu $e$ liczność wynosi $|C_1\cup C_2|-1$,
+zatem otrzymany zbiór jest zależny i zawiera obwód.
+
+Maksymalność bazy $B$ oznacza zależność $B\cup\{x\}$,
+stąd istnieje w nim obwód. Musi zawierać $x$, gdyż $B$
+jest niezależny. Dwa różne takie obwody przez eliminację
+$x$ dawałyby obwód zawarty w $B$, co jest niemożliwe.
+Jeżeli $y$ nie należy do jedynego obwodu,
+po usunięciu $y$ obwód wciąż pozostaje, więc wynik
+nie jest bazą. Jeżeli $y$ należy do obwodu, po usunięciu
+$y$ nie może pozostać żaden obwód (każdy byłby obwodem
+w $B\cup\{x\}$). Wynik jest niezależny i ma liczność bazy,
+zatem jest bazą.
+\end{proof}
+
+\section{Matroidy grafowe i liniowe}
+\label{sec:gw-matroid-graphic}
+
+\begin{twierdzenie}[Matroid grafowy]
+\label{thm:gw-matroid-graphic}
+Niech $G=(V,E)$ będzie skończonym grafem prostym
+nieskierowanym. Rodzina
+$\mathcal I_G=\{F\subseteq E:(V,F)\text{ jest lasem}\}$
+określa matroid $M(G)=(E,\mathcal I_G)$.
+Dla $A\subseteq E$ jego rząd wynosi
+\[
+r_{M(G)}(A)=|V|-c(V,A),
+\]
+gdzie $c(V,A)$ jest liczbą składowych grafu $(V,A)$,
+łącznie z izolowanymi wierzchołkami. Bazy są lasami
+rozpinającymi wszystkie składowe $G$, obwody zaś
+zbiorami krawędzi cykli prostych.
+\end{twierdzenie}
+\begin{proof}
+Aksjomaty (I1) i (I2) wynikają z definicji lasu.
+Jeżeli $F,H$ są lasami z $|F|<|H|$, to pewna krawędź
+$H$ łączy dwie różne składowe $(V,F)$.
+Istotnie, gdyby każda krawędź $H$ leżała wewnątrz
+jednej składowej $(V,F)$, to dla zbiorów wierzchołków
+$V_1,\ldots,V_c$ tych składowych las $H$
+miałby w $V_i$ co najwyżej $|V_i|-1$ krawędzi.
+Stąd $|H|\leq\sum_{i=1}^{c}(|V_i|-1)=|F|$,
+sprzeczność. Dołączenie krawędzi między dwiema
+składowymi nie tworzy cyklu, co daje (I3).
+W każdym $(V,A)$ las rozpinający jego składowe
+ma dokładnie $|V|-c(V,A)$ krawędzi; żaden las nie może
+mieć więcej. Otrzymujemy wzór na rząd, a dla $A=E$
+również opis baz. Zbiór zależny zawiera cykl prosty;
+minimalność wymusza, że składa się dokładnie z jego
+krawędzi. Usunięcie dowolnej krawędzi cyklu daje las,
+więc każdy taki cykl jest obwodem.
+\end{proof}
+
+\begin{przyklad}[Trójkąt z krawędzią wiszącą]
+Niech $G$ ma wierzchołki $a,b,c,d$ i krawędzie
+$ab,bc,ac,cd$. Rząd matroidu wynosi $4-1=3$.
+Jedynym obwodem jest $\{ab,bc,ac\}$; bazy mają
+kształt $\{cd\}\cup F$, gdzie $F$ jest dowolną parą
+krawędzi trójkąta. Dla bazy $B=\{ab,bc,cd\}$
+obwód fundamentalny $C_B(ac)=\{ab,bc,ac\}$.
+Wymiana $cd$ na $ac$ nie daje bazy.
+\end{przyklad}
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[scale=1.1]
+\node[tgVertex] (a) at (0,0) {$a$};
+\node[tgVertex] (b) at (1.3,1.3) {$b$};
+\node[tgVertex] (c) at (2.6,0) {$c$};
+\node[tgVertex] (d) at (4.4,0) {$d$};
+\draw[blue,very thick] (a)--(b)--(c)--(d);
+\draw[red,thick,dashed] (a)--(c);
+\end{tikzpicture}
+\caption{Matroid grafowy: niebieskie krawędzie tworzą bazę.
+Czerwona krawędź poza bazą wyznacza obwód fundamentalny
+w trójkącie; krawędź $cd$ nie należy do tego obwodu.}
+\label{fig:gw-matroid-fundamental}
+\end{figure}
+
+\begin{twierdzenie}[Matroid reprezentowalny liniowo]
+\label{thm:gw-matroid-linear}
+Niech $K$ będzie ciałem, $W$ przestrzenią liniową nad $K$,
+a $(v_e)_{e\in E}$ skończoną rodziną wektorów w $W$
+indeksowaną skończonym zbiorem $E$. Zbiory indeksów
+liniowo niezależnych podrodzin określają matroid na $E$.
+Rząd $A\subseteq E$ jest wymiarem
+$\operatorname{span}_K\{v_e:e\in A\}$.
+\end{twierdzenie}
+\begin{proof}
+Pusta rodzina i podrodziny liniowo niezależnych rodzin
+są liniowo niezależne. Jeżeli $I,J$ indeksują rodziny
+niezależne i $|I|<|J|$, to gdyby każdy $v_e$ dla $e\in J$
+należał do rozpiętości rodziny indeksowanej przez $I$,
+mielibyśmy $|J|\leq|I|$, przez porównanie wymiarów.
+Zatem dla pewnego $e\in J\setminus I$ wektor $v_e$
+leży poza tą rozpiętością i rodzina indeksowana przez
+$I\cup\{e\}$ jest liniowo niezależna. Maksymalna rodzina
+niezależna spośród $\{v_e:e\in A\}$ rozpina tę rodzinę,
+gdyż każdy wektor spoza rozpiętości można byłoby dopisać.
+Jest zatem bazą jej rozpiętości, co daje wzór na rząd.
+\end{proof}
+
+\begin{wniosek}[Reprezentacja matroidu grafowego]
+\label{cor:gw-matroid-incidence}
+Matroid $M(G)$ jest reprezentowalny nad dowolnym ciałem
+$K$ przez kolumny macierzy incydencji z ustaloną orientacją
+każdej krawędzi: kolumną krawędzi zorientowanej od $u$
+do $v$ jest $\mathbf e_v-\mathbf e_u\in K^V$.
+\end{wniosek}
+\begin{proof}
+Jeśli zbiór krawędzi zawiera cykl, obchodzimy cykl w ustalonym
+kierunku. Suma odpowiadających mu kolumn ze współczynnikami
+$+1$ lub $-1$ (zgodnie z orientacją) jest zerowa, bo przy
+każdym wierzchołku cyklu składowe sumy znoszą się.
+Współczynniki są niezerowe również w charakterystyce $2$,
+stąd zależność liniowa.
+Odwrotnie, niech $F$ będzie lasem. Jeżeli istnieje
+relacja liniowa kolumn odpowiadających krawędziom $F$,
+to w dowolnej niejednowierzchołkowej składowej wybieramy
+liść. Współrzędna odpowiadająca liściowi zawiera tylko
+jeden współczynnik z relacji, z mnożnikiem $1$ lub $-1$,
+więc współczynnik ten jest zerowy. Usuwając tę krawędź
+z lasu i powtarzając, po skończenie wielu krokach
+otrzymujemy, że wszystkie współczynniki są zerowe.
+\end{proof}
+
+\begin{przyklad}[Trzy kolumny nad ciałem]
+W $K^2$ weźmy rodzinę $v_1=(1,0)$, $v_2=(0,1)$, $v_3=(1,1)$.
+Każda para jest liniowo niezależna, a trzy wektory nie są.
+Matroid jest zatem $U_{2,3}$, niezależnie od charakterystyki $K$.
+\end{przyklad}
+
+Powiązanie reprezentacji macierzowych z przestrzenią cykli
+i przekrojów rozwinęliśmy w rozdziale \ref{ch:tg-algebra}.
+
+\section{Dualność i operacje na matroidach}
+\label{sec:gw-matroid-duality}
+
+\begin{twierdzenie}[Matroid dualny]
+\label{thm:gw-matroid-dual}
+Niech $M$ będzie matroidem na $E$, a $\mathcal B$
+jego rodziną baz. Rodzina
+$\mathcal B^*=\{E\setminus B:B\in\mathcal B\}$
+jest rodziną baz matroidu $M^*$ na $E$.
+Ponadto $(M^*)^*=M$, a dla $A\subseteq E$
+\[
+r_{M^*}(A)=|A|-r_M(E)+r_M(E\setminus A).
+\]
+\end{twierdzenie}
+\begin{proof}
+Rodzina $\mathcal B^*$ jest niepusta i jej elementy mają
+wspólną liczność $|E|-r_M(E)$.
+Niech $B_1^*=E\setminus B_1$, $B_2^*=E\setminus B_2$
+i $x\in B_1^*\setminus B_2^*=B_2\setminus B_1$.
+Obwód fundamentalny $C_{B_1}(x)$ nie może zawierać się
+w niezależnym zbiorze $B_2$, a $x\in B_2$, więc istnieje
+$y\in C_{B_1}(x)\cap(B_1\setminus B_2)$.
+Z twierdzenia \ref{thm:gw-matroid-circuits}
+$(B_1\setminus\{y\})\cup\{x\}$ jest bazą $M$.
+Jej dopełnieniem jest $(B_1^*\setminus\{x\})\cup\{y\}$,
+a $y\in B_2^*\setminus B_1^*$.
+Twierdzenie \ref{thm:gw-matroid-bases} daje istnienie matroidu dualnego.
+Dualizacja dwukrotna przywraca rodzinę baz, a zatem matroid.
+
+Każdy niezależny podzbiór $A$ matroidu $M^*$ rozszerza się
+do pewnej bazy $E\setminus B$. Stąd
+\[
+r_{M^*}(A)=\max_{B\in\mathcal B}|A\setminus B|
+=|A|-r_M(E)+\max_{B\in\mathcal B}|B\cap(E\setminus A)|.
+\]
+Ostatnie maksimum wynosi $r_M(E\setminus A)$:
+każde przecięcie jest niezależne w $E\setminus A$, zaś
+bazę $E\setminus A$ można rozszerzyć do bazy $E$.
+\end{proof}
+
+\begin{wniosek}[Matroid kografowy i minimalne przekroje]
+\label{cor:gw-matroid-cographic}
+Obwody dualnego matroidu $M(G)^*$ są dokładnie
+minimalnymi względem inkluzji zbiorami krawędzi,
+których usunięcie zwiększa liczbę składowych grafu $G$.
+\end{wniosek}
+\begin{proof}
+Zbiór $D\subseteq E$ jest niezależny w $M(G)^*$
+wtedy i tylko wtedy, gdy zawiera się w dopełnieniu
+pewnej bazy $M(G)$, czyli istnieje las rozpinający
+wszystkie składowe $G$ i zawarty w $E\setminus D$.
+Jest to równoważne warunkowi
+$c(V,E\setminus D)=c(V,E)$: usunięcie krawędzi
+nie może połączyć dawnych składowych, a każda składowa,
+która pozostała spójna, ma drzewo rozpinające.
+Zależność oznacza zatem ścisłe zwiększenie liczby składowych.
+Minimalne zbiory zależne to dokładnie zbiory opisane w tezie.
+\end{proof}
+
+\begin{stwierdzenie}[Pętle i elementy obligatoryjne]
+\label{prop:gw-matroid-loops}
+Element $e\in E$ nazywamy pętlą matroidu, jeśli
+$\{e\}\notin\mathcal I$, a elementem obligatoryjnym
+(ang. \emph{coloop}), jeśli należy do każdej bazy.
+Element $e$ jest pętlą $M$ wtedy i tylko wtedy,
+gdy jest obligatoryjny w $M^*$.
+Ponadto $e$ jest obligatoryjny w $M$ wtedy i tylko wtedy,
+gdy $r_M(E\setminus\{e\})=r_M(E)-1$.
+W matroidzie grafu prostego nie występują pętle,
+a elementy obligatoryjne to mosty grafu.
+\end{stwierdzenie}
+\begin{proof}
+Element jest pętlą wtedy i tylko wtedy, gdy żadna baza go
+nie zawiera: niezależny zbiór jednoelementowy można rozszerzyć
+do bazy. Przejście do dopełnień baz daje pierwszą równoważność.
+Jeżeli pewna baza nie zawiera $e$, to rząd
+$E\setminus\{e\}$ jest równy $r_M(E)$.
+Jeżeli każda baza zawiera $e$, usunięcie go z bazy daje
+niezależny zbiór o liczności $r_M(E)-1$, a pełna liczność
+$r_M(E)$ nie jest możliwa w $E\setminus\{e\}$.
+W grafie prostym każda pojedyncza krawędź jest lasem,
+a wzór na rząd z twierdzenia \ref{thm:gw-matroid-graphic}
+daje warunek spadku rzędu dokładnie wtedy, gdy usunięcie
+krawędzi zwiększa liczbę składowych, czyli gdy jest mostem.
+\end{proof}
+
+\begin{przyklad}[Dualność na trójkącie]
+Dla grafu będącego trójkątem $M(G)=U_{2,3}$,
+a $M(G)^*=U_{1,3}$: dopełnienia dwuelementowych baz
+są jednoelementowe. Obwody dualne są wszystkimi parami
+krawędzi. Usunięcie jednej krawędzi pozostawia graf spójny,
+usunięcie dowolnych dwóch rozspaja go.
+\end{przyklad}
+
+\begin{twierdzenie}[Usunięcie i kontrakcja]
+\label{thm:gw-matroid-minors}
+Niech $M=(E,\mathcal I)$ będzie matroidem i $D\subseteq E$.
+Matroid usunięcia $M\setminus D$ na $E\setminus D$
+ma rodzinę niezależnych $\{I\in\mathcal I:I\subseteq E\setminus D\}$,
+a rząd $r_{M\setminus D}(A)=r_M(A)$.
+Matroid kontrakcji $M/D$ na $E\setminus D$
+ma rząd
+\[
+r_{M/D}(A)=r_M(A\cup D)-r_M(D),\qquad A\subseteq E\setminus D.
+\]
+\end{twierdzenie}
+\begin{proof}
+Dla usunięcia wszystkie aksjomaty są dziedziczone przez
+ograniczenie do $E\setminus D$, podobnie definicja rzędu.
+Dla kontrakcji wybierzmy bazę $B_D$ zbioru $D$
+i określmy niezależność $I\subseteq E\setminus D$
+przez warunek $B_D\cup I\in\mathcal I$.
+Pusty zbiór jest niezależny, a dziedziczność wynika z (I2).
+Jeżeli $|I|<|J|$, zastosowanie (I3) do $B_D\cup I$
+i $B_D\cup J$ daje element $e\in J\setminus I$,
+który można dopisać do $I$.
+Aby obliczyć rząd $A$ w tej konstrukcji, rozszerzmy
+$B_D$ do bazy $K$ zbioru $A\cup D$.
+Żaden element $K\setminus B_D$ nie należy do $D$,
+bo $B_D$ jest maksymalny w $D$. Zatem
+$K\setminus B_D\subseteq A$ jest niezależny w kontrakcji
+i ma liczność $r_M(A\cup D)-r_M(D)$.
+Żaden niezależny $I\subseteq A$ w kontrakcji nie ma
+większej liczności, ponieważ $B_D\cup I$ jest niezależny
+w $A\cup D$. Uzyskany wzór na rząd nie zależy od wyboru $B_D$.
+Ponieważ niezależność charakteryzuje równość rzędu z licznością,
+nie zależy od tego wyboru również rodzina zbiorów niezależnych.
+\end{proof}
+
+\begin{przyklad}[Kontrakcja w matroidzie jednostajnym]
+Niech $M=U_{2,4}$, a $D=\{d\}$. Ponieważ
+$r_M(A\cup D)=\min\{2,|A|+1\}$ dla $A\subseteq E\setminus D$,
+mamy $r_{M/D}(A)=\min\{1,|A|\}$.
+Stąd $M/D=U_{1,3}$, natomiast usunięcie $d$
+daje $M\setminus D=U_{2,3}$.
+\end{przyklad}
+
+Wielomian Tutte'a, opisany dla grafów w
+\atlasref{GW-12::ch:tg-tutte}{rozdziale o wielomianach grafowych},
+można interpretować przez funkcję rzędu matroidu. Usunięcie i kontrakcja stanowią
+naturalne operacje tej teorii.
+
+Twierdzenia o optymalności algorytmu zachłannego dla baz matroidu
+oraz o jego związku z własnością wymiany omówimy w tomie
+o algorytmach i strukturach danych.

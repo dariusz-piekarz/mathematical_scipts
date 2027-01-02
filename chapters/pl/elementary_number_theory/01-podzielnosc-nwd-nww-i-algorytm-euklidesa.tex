@@ -1,0 +1,593 @@
+% TL-01 — Elementarna teoria liczb
+\chapter{Podzielność, NWD, NWW i algorytm Euklidesa}
+\label{tl:ch:divisibility}
+\providecommand{\atlasref}[2]{#2}
+
+Teoria liczb całkowitych opiera się na operacjach,
+które można wykonać dokładnie w skończonej liczbie kroków,
+oraz na własnościach strukturalnych niezależnych od sposobu
+obliczania. W tym rozdziale rozwijamy obie strony arytmetyki.
+Ogólne pojęcia podzielności, dziedzin euklidesowych i ideałów
+pochodzą z \atlasref{AA-10::aa:ch:podzielnosc}{algebry abstrakcyjnej}.
+Tutaj ograniczamy się do liczb całkowitych, ustalamy
+jednoznaczne konwencje znaków i przypadków zerowych,
+wyprowadzamy algorytmy i badamy ich złożoność.
+Nie będziemy potrzebowali rozkładu na czynniki pierwsze.
+
+\section{Podzielność w zbiorze liczb całkowitych}
+
+Przyjmujemy $\mathbb N=\{1,2,3,\ldots\}$ i
+$\mathbb N_0=\mathbb N\cup\{0\}$.
+Korzystamy z zasady dobrego uporządkowania:
+każdy niepusty podzbiór $\mathbb N_0$ ma element najmniejszy.
+
+\begin{definicja}[Dzielnik i wielokrotność]
+\label{tl:def:divides}
+Dla $a,b\in\mathbb Z$ piszemy $a\mid b$, gdy
+istnieje $c\in\mathbb Z$ taki, że $b=ac$.
+Wówczas $a$ jest dzielnikiem $b$, a $b$ jest wielokrotnością $a$.
+Zapis $a\nmid b$ oznacza zaprzeczenie.
+\end{definicja}
+Dopuszczamy dzielenie w sensie tej relacji przez zero:
+$0\mid b$ zachodzi dokładnie dla $b=0$.
+Nie jest to definicja ilorazu $b/0$.
+Każda liczba całkowita dzieli zero, w szczególności $0\mid0$.
+
+\begin{stwierdzenie}[Rachunek podzielności]
+\label{tl:prop:divides-rules}
+Dla całkowitych $a,b,c,u,v$ zachodzą następujące własności:
+\begin{enumerate}
+\item $a\mid a$ oraz $a\mid b$, $b\mid c$ implikują $a\mid c$;
+\item $a\mid b$ i $a\mid c$ implikują $a\mid ub+vc$;
+\item $a\mid b$ implikuje $ac\mid bc$;
+\item jeśli $c\ne0$, to $ac\mid bc$ implikuje $a\mid b$;
+\item jeśli $a\mid b$ oraz $b\ne0$, to $a\ne0$
+i $|a|\le |b|$;
+\item $a\mid b$ i $b\mid a$ zachodzą wtedy i tylko wtedy,
+gdy $|a|=|b|$.
+\end{enumerate}
+\end{stwierdzenie}
+\begin{proof}
+Pierwsza relacja wynika z $a=a\cdot1$.
+Jeżeli $b=as$ i $c=bt$, to $c=a(st)$.
+Jeżeli $b=as$ i $c=at$, to $ub+vc=a(us+vt)$.
+Z $b=as$ wynika $bc=(ac)s$; odwrotnie,
+jeżeli $bc=acs$ i $c\ne0$, skracamy $c$ w dziedzinie
+całkowitości $\mathbb Z$ i otrzymujemy $b=as$.
+
+Gdy $b=as\ne0$, oba czynniki są niezerowe,
+więc $|b|=|a||s|\ge |a|$.
+Jeżeli $a\mid b$ i $b\mid a$, to gdy jeden z nich jest zerem,
+drugi również musi być zerem. W przeciwnym przypadku
+stosujemy piątą własność w obu kierunkach,
+otrzymując równość modułów. Jeżeli $|a|=|b|$,
+to $b=a$ lub $b=-a$ i obie relacje podzielności zachodzą,
+również gdy są zerowe.
+\end{proof}
+Na $\mathbb N_0$ podzielność jest porządkiem częściowym.
+Jedynka jest jego elementem najmniejszym, a zero największym.
+Nie pokrywa się on z porządkiem liczbowym:
+na przykład $2<3$, ale żadna z dwóch liczb nie dzieli drugiej.
+
+\begin{twierdzenie}[Dzielenie z resztą w $\mathbb Z$]
+\label{tl:thm:division}
+Dla dowolnych $a,b\in\mathbb Z$ z $b\ne0$
+istnieją jedyne $q,r\in\mathbb Z$, takie że
+\[
+ a=bq+r,\qquad 0\le r<|b|.
+\]
+\end{twierdzenie}
+\begin{proof}
+Najpierw zakładamy $b>0$. Zbiór
+$S=\{a-bk:k\in\mathbb Z,\ a-bk\ge0\}$
+jest niepusty: dla $k=-|a|-1$ mamy
+$a-bk=a+b(|a|+1)\ge1$.
+Z zasady dobrego uporządkowania wybieramy najmniejszy
+$r\in S$. Z definicji istnieje $q\in\mathbb Z$
+taki, że $r=a-bq$. Gdyby $r\ge b$,
+to $r-b=a-b(q+1)\ge0$ byłby elementem $S$
+mniejszym od $r$. Stąd $r<b$.
+Jeżeli $a=bq+r=bq'+r'$ przy $0\le r,r'<b$,
+to $b(q-q')=r'-r$. Prawa strona ma moduł mniejszy od $b$,
+więc jedyną jej możliwą wartością podzielną przez $b$
+jest zero. Zatem $r=r'$ i $q=q'$.
+Dla $b<0$ stosujemy wynik do dodatniego $|b|$:
+z $a=|b|q_0+r$ otrzymujemy $q=-q_0$,
+a jednoznaczność wynika z tej dla dzielnika $|b|$.
+\end{proof}
+
+\begin{przyklad}[Ujemna dzielna lub dzielnik]
+Dla $a=-23$, $b=7$ otrzymujemy
+$-23=7\cdot(-4)+5$, a dla $b=-7$ mamy
+$-23=(-7)\cdot4+5$. Reszta jest w obu przypadkach
+równa $5$, nie $-2$; warunek $0\le r<7$
+odróżnia dzielenie euklidesowe od zaokrąglania ilorazu do zera.
+\end{przyklad}
+
+\section{Największy wspólny dzielnik}
+
+\begin{definicja}[NWD]
+\label{tl:def:gcd}
+Największym wspólnym dzielnikiem liczb $a,b\in\mathbb Z$
+nazywamy liczbę $d\in\mathbb N_0$, która dzieli $a,b$
+i jest podzielna przez każdy wspólny dzielnik $a,b$.
+Oznaczamy ją przez $\operatorname{NWD}(a,b)$.
+Gdy $\operatorname{NWD}(a,b)=1$, liczby nazywamy
+względnie pierwszymi.
+\end{definicja}
+Definicja odnosi się do porządku podzielności, nie tylko
+do największej wartości liczbowej. Istnienie
+oraz równoważność tych opisów dla pary niezerowej rozstrzyga
+następne twierdzenie.
+
+\begin{twierdzenie}[Istnienie NWD i identyczność Bézouta]
+\label{tl:thm:bezout}
+Dla dowolnych $a,b\in\mathbb Z$ istnieje jeden NWD.
+Jeżeli nie są jednocześnie zerowe, to
+\[
+ \operatorname{NWD}(a,b)
+ =\min\{ax+by>0:x,y\in\mathbb Z\}.
+\]
+Ponadto dla każdej pary istnieją $x_0,y_0\in\mathbb Z$
+takie, że
+$a x_0+b y_0=\operatorname{NWD}(a,b)$.
+Zbiór wszystkich kombinacji całkowitoliczbowych to
+\[
+ a\mathbb Z+b\mathbb Z
+ =\operatorname{NWD}(a,b)\mathbb Z.
+\]
+\end{twierdzenie}
+\begin{proof}
+Jeżeli $a=b=0$, wszystkie kombinacje są zerowe,
+a jedynym NWD jest zero: $0$ jest wspólnym dzielnikiem
+i musi dzielić dowolny NWD. Wtedy wybieramy $x_0=y_0=0$.
+W przeciwnym przypadku przynajmniej jedna z liczb $|a|,|b|$
+jest dodatnią kombinacją. Zasada dobrego uporządkowania
+daje najmniejszą dodatnią kombinację $d=ax_0+by_0$.
+
+Z twierdzenia~\ref{tl:thm:division} dzielimy $a$ przez $d$:
+$a=qd+r$ z $0\le r<d$. Reszta
+$r=a-q(ax_0+by_0)=a(1-qx_0)+b(-qy_0)$
+także jest kombinacją. Jeśli $r>0$, przeczy minimalności $d$.
+Zatem $r=0$ i $d\mid a$. Analogicznie dzieląc $b$ przez $d$,
+otrzymujemy $d\mid b$. Każdy wspólny dzielnik $e$ dzieli
+$d=ax_0+by_0$ z rachunku podzielności.
+Stąd $d$ spełnia definicję NWD. Jeżeli $d'$ również ją spełnia,
+to $d\mid d'$ i $d'\mid d$; z nieujemności oraz
+stwierdzenia~\ref{tl:prop:divides-rules} mamy $d=d'$.
+
+Każda kombinacja $ax+by$ jest podzielna przez $d$,
+a każda jego wielokrotność $kd=a(kx_0)+b(ky_0)$
+jest kombinacją. To daje równość obu zbiorów.
+\end{proof}
+Ogólny związek tej równości z ideałem głównym
+rozwija \atlasref{AA-10::aa:tw:pid-bezout}{twierdzenie o identyczności Bézouta
+w dziedzinie ideałów głównych}.
+Dowód powyżej nie wymaga żadnej wiedzy o ideałach.
+
+\begin{wniosek}[Podstawowe konsekwencje]
+\label{tl:cor:gcd-properties}
+Dla $a,b,k\in\mathbb Z$:
+\[
+ \begin{aligned}
+ \operatorname{NWD}(a,b)&=\operatorname{NWD}(|a|,|b|)
+                       =\operatorname{NWD}(b,a),\\
+ \operatorname{NWD}(a,0)&=|a|,\\
+ \operatorname{NWD}(ka,kb)&=|k|\operatorname{NWD}(a,b),\\
+ \operatorname{NWD}(a+kb,b)&=\operatorname{NWD}(a,b).
+ \end{aligned}
+\]
+Jeżeli para nie jest zerowa, jej NWD jest zarazem
+największym dodatnim wspólnym dzielnikiem w zwykłym porządku.
+\end{wniosek}
+\begin{proof}
+Zmiana kolejności lub znaku argumentów zachowuje zbiór
+wspólnych dzielników, a zbiór dzielników pary $(a,0)$
+jest zbiorem dzielników $a$. Stąd pierwsze dwie identyczności.
+Z twierdzenia Bézouta
+$(ka)\mathbb Z+(kb)\mathbb Z=k(a\mathbb Z+b\mathbb Z)
+=k d\mathbb Z=|k|d\mathbb Z$, gdzie $d=\operatorname{NWD}(a,b)$.
+Porównując nieujemne generatory otrzymujemy trzecie
+równanie, również dla $k=0$.
+Z relacji $a=(a+kb)-kb$ wynika, że wspólny dzielnik
+$a+kb,b$ dzieli $a,b$, a odwrotna implikacja jest równie
+bezpośrednia. Stąd ostatnie równanie.
+Każdy dodatni wspólny dzielnik dzieli dodatni $d$
+i jest nie większy od niego. Sam $d$ jest wspólnym dzielnikiem,
+co uzasadnia opis przez maksimum.
+\end{proof}
+
+\begin{lemat}[Lemat Euklidesa dla liczb względnie pierwszych]
+\label{tl:lem:euclid}
+Jeżeli $\operatorname{NWD}(a,b)=1$ oraz $a\mid bc$,
+to $a\mid c$.
+\end{lemat}
+\begin{proof}
+Z twierdzenia~\ref{tl:thm:bezout} istnieją całkowite $x,y$
+z $ax+by=1$. Mnożymy przez $c$:
+$c=acx+bcy$. Pierwszy składnik jest podzielny przez
+$a$, a drugi jest podzielny przez $a$ z założenia $a\mid bc$.
+Suma więc także. Argument obejmuje przypadek $a=0$,
+który przy względnej pierwszości wymusza $b=\pm1$;
+wtedy $bc=0$ i $c=0$.
+\end{proof}
+
+\begin{wniosek}[Usuwanie wspólnego czynnika]
+Jeżeli $a,b$ nie są jednocześnie zerowe,
+$d=\operatorname{NWD}(a,b)$ oraz $a=d a_1$, $b=d b_1$,
+to $\operatorname{NWD}(a_1,b_1)=1$.
+Jeśli dodatkowo $a\mid bc$, to $a_1\mid c$.
+\end{wniosek}
+\begin{proof}
+Mamy $d>0$, a z identyczności skalowania
+$d=d\operatorname{NWD}(a_1,b_1)$. Dzieląc przez $d$
+otrzymujemy względną pierwszość.
+Z $a\mid bc$ wynika $d a_1\mid d b_1 c$, więc po skróceniu $d$
+mamy $a_1\mid b_1c$. Lemat Euklidesa kończy dowód.
+\end{proof}
+
+\section{Najmniejsza wspólna wielokrotność}
+
+\begin{definicja}[NWW]
+\label{tl:def:lcm}
+Najmniejszą wspólną wielokrotnością $a,b\in\mathbb Z$
+nazywamy liczbę $m\in\mathbb N_0$, która jest podzielna
+przez obie liczby oraz dzieli każdą ich wspólną wielokrotność.
+Oznaczamy ją przez $\operatorname{NWW}(a,b)$.
+\end{definicja}
+\begin{twierdzenie}[Wzór łączący NWD z NWW]
+\label{tl:thm:lcm}
+Jeżeli $a,b$ nie są jednocześnie zerowe, to
+\[
+ \operatorname{NWW}(a,b)=\frac{|ab|}{\operatorname{NWD}(a,b)}.
+\]
+W każdym przypadku NWW istnieje jednoznacznie oraz
+\[
+ \operatorname{NWW}(a,0)=0,\qquad
+ \operatorname{NWD}(a,b)\operatorname{NWW}(a,b)=|ab|.
+\]
+\end{twierdzenie}
+\begin{proof}
+Jeśli któraś liczba jest zerowa, jedyna wspólna wielokrotność
+to zero; NWW wynosi zero, także dla $(0,0)$.
+Dla $a,b\ne0$ możemy przyjąć je za dodatnie,
+gdyż zmiana znaku zachowuje podzielność.
+Połóżmy $d=\operatorname{NWD}(a,b)$, $a=d a_1$, $b=d b_1$.
+Poprzedni wniosek daje $\operatorname{NWD}(a_1,b_1)=1$.
+Liczba $m=d a_1 b_1$ jest dodatnią wspólną wielokrotnością:
+$m=ab_1=ba_1$.
+Jeżeli $c$ jest dowolną wspólną wielokrotnością, to
+$c=d a_1u=d b_1v$ dla całkowitych $u,v$.
+Skracając $d>0$ mamy $a_1u=b_1v$, zatem
+$b_1\mid a_1u$. Lemat~\ref{tl:lem:euclid} daje $b_1\mid u$,
+więc $u=b_1w$ i $c=d a_1b_1w=mw$. To dowodzi,
+że każdą wspólną wielokrotność dzieli $m$.
+Jednoznaczność wynika z wzajemnej podzielności dwóch
+ewentualnych NWW, które są nieujemne.
+Po podstawieniu $m=ab/d$ otrzymujemy wzory.
+\end{proof}
+W szczególności dla $a,b\ne0$ NWW jest najmniejszą
+\emph{dodatnią} wspólną wielokrotnością w sensie zwykłego
+porządku, a dla pary zawierającej zero najmniejsza
+wspólna wielokrotność w sensie podzielności to zero.
+
+\begin{wniosek}[Własności NWD i NWW wielu liczb]
+\label{tl:cor:gcd-many}
+Dla $n\ge1$ i $a_1,\ldots,a_n\in\mathbb Z$ istnieją
+jednoznaczne nieujemne NWD i NWW całej rodziny.
+Można je obliczyć kolejno:
+\[
+ d_1=|a_1|,\quad d_j=\operatorname{NWD}(d_{j-1},a_j),
+ \qquad j=2,\ldots,n,
+\]
+i analogicznie $m_1=|a_1|$, $m_j=\operatorname{NWW}(m_{j-1},a_j)$.
+Wynik nie zależy od kolejności argumentów i grupowania,
+a $d_n=\sum_{j=1}^n x_ja_j$ dla pewnych całkowitych $x_j$.
+\end{wniosek}
+\begin{proof}
+Indukcyjnie $e$ dzieli $d_{j-1}$ dokładnie wtedy,
+gdy dzieli wszystkie $a_1,\ldots,a_{j-1}$.
+Z definicji NWD pary, $e\mid d_j$ wtedy i tylko wtedy,
+gdy dodatkowo dzieli $a_j$. Tak więc końcowy $d_n$ jest
+wspólnym dzielnikiem wszystkich $a_j$, podzielnym
+przez każdego ich wspólnego dzielnika. Jednoznaczność
+wynika ze wzajemnej podzielności i nieujemności.
+Analogicznie $m_{j-1}\mid c$ jest równoważne
+$a_i\mid c$ dla $i<j$, a $m_j\mid c$
+jest równoważne dołożeniu warunku $a_j\mid c$.
+Otrzymujemy wspólną wielokrotność dzielącą każdą inną
+i jednoznaczność. Te charakterystyki nie zależą
+od kolejności ani grupowania.
+Dla $n=1$ znak $a_1$ daje wymaganą kombinację;
+przy kolejnym kroku podstawiamy wyrażenie dla $d_{j-1}$
+do identyczności Bézouta $d_j=u d_{j-1}+v a_j$.
+\end{proof}
+
+\begin{przyklad}[NWD całej rodziny a względna pierwszość parami]
+Liczby $6,10,15$ mają NWD równy $1$:
+$\operatorname{NWD}(6,10)=2$ i $\operatorname{NWD}(2,15)=1$.
+W rzeczywistości $6+10-15=1$.
+Nie są jednak względnie pierwsze parami:
+ich trzy parami obliczone NWD wynoszą $2,3,5$.
+Ich NWW to $30$, ponieważ
+$\operatorname{NWW}(6,10)=30$ i $\operatorname{NWW}(30,15)=30$.
+\end{przyklad}
+
+\section{Algorytm Euklidesa i wersja rozszerzona}
+
+Ogólny dowód algorytmu podano w
+\atlasref{AA-10::aa:tw:euclidean-algorithm}{twierdzeniu dla dziedziny euklidesowej}.
+Zajmiemy się jego całkowitoliczbową postacią z resztami
+nieujemnymi, wyprowadzimy niezmienniki obliczeń
+i ilościowe ograniczenia liczby kroków.
+
+\begin{twierdzenie}[Algorytm Euklidesa]
+\label{tl:thm:euclid-algo}
+Dla $A,B\in\mathbb N_0$ z $B>0$ połóżmy
+$r_{-1}=A$, $r_0=B$. Kolejne dzielenia zapisujemy jako
+\[
+ r_{j-1}=q_jr_j+r_{j+1},\quad 0\le r_{j+1}<r_j
+ \qquad (j=0,\ldots,k).
+\]
+Istnieje ostatni indeks $k\ge0$, taki że
+$r_k>0$ i $r_{k+1}=0$. Wtedy
+$r_k=\operatorname{NWD}(A,B)$.
+Dla $B=0$ wynik jest równy $A$ bez wykonywania dzielenia.
+\end{twierdzenie}
+\begin{proof}
+Każde dzielenie jest możliwe jednoznacznie tak długo,
+jak $r_j>0$, przez twierdzenie~\ref{tl:thm:division}.
+Dodatnie reszty od $r_0$ tworzą ściśle malejący ciąg
+liczb naturalnych. Nie może on być nieskończony, więc
+po skończonej liczbie kroków reszta jest zerowa.
+Przekształcenie $(r_{j-1},r_j)\mapsto(r_j,r_{j+1})$
+zachowuje wspólne dzielniki: $r_{j+1}=r_{j-1}-q_jr_j$
+i $r_{j-1}=q_jr_j+r_{j+1}$.
+NWD kolejnych par jest więc stały.
+Ostatnia para $(r_k,0)$ ma NWD równy $r_k>0$.
+Przy $B=0$ stosujemy bezpośrednio wzór
+$\operatorname{NWD}(A,0)=A$.
+\end{proof}
+
+\begin{twierdzenie}[Rozszerzony algorytm i niezmiennik macierzowy]
+\label{tl:thm:extended-euclid}
+W powyższym algorytmie wyznaczamy współczynniki
+\[
+ s_{-1}=1,\quad t_{-1}=0,\qquad
+ s_0=0,\quad t_0=1
+\]
+i dla $j\ge0$:
+\[
+ s_{j+1}=s_{j-1}-q_js_j,\qquad
+ t_{j+1}=t_{j-1}-q_jt_j.
+\]
+Wtedy dla wszystkich istniejących reszt
+$r_j=s_jA+t_jB$, a dla $j=0,\ldots,k+1$ zachodzi
+\[
+ \det\begin{pmatrix}s_{j-1}&t_{j-1}\\s_j&t_j\end{pmatrix}
+ =(-1)^j.
+\]
+W szczególności $s_kA+t_kB=\operatorname{NWD}(A,B)$.
+Dla dowolnych $a,b\in\mathbb Z$
+wynik uzyskujemy, stosując algorytm do $A=|a|$, $B=|b|$
+i mnożąc współczynniki przez odpowiednie znaki.
+\end{twierdzenie}
+\begin{proof}
+Własność $r_j=s_jA+t_jB$ dla $j=-1,0$ wynika z definicji.
+Jeżeli zachodzi dla $j-1$ oraz $j$, to
+\[
+ r_{j+1}=r_{j-1}-q_jr_j
+ =(s_{j-1}-q_js_j)A+(t_{j-1}-q_jt_j)B.
+\]
+Indukcja dowodzi jej dla wszystkich reszt.
+Macierz współczynników zmienia się zgodnie z równaniem
+\[
+ \begin{pmatrix}s_j&t_j\\s_{j+1}&t_{j+1}\end{pmatrix}
+ =\begin{pmatrix}0&1\\1&-q_j\end{pmatrix}
+  \begin{pmatrix}s_{j-1}&t_{j-1}\\s_j&t_j\end{pmatrix}.
+\]
+Pierwsza macierz po prawej ma wyznacznik $-1$.
+Macierz początkowa jest jednostkowa, więc po $j$ krokach
+wyznacznik wynosi $(-1)^j$. W szczególności
+wszystkie macierze kroków są całkowitoliczbowo odwracalne.
+Ostatnia niezerowa reszta, czyli NWD, jest zatem wskazaną kombinacją.
+Dla znaku definiujemy $\operatorname{sgn}_0(a)=1$ dla $a\ge0$
+i $-1$ dla $a<0$, tak że $|a|=\operatorname{sgn}_0(a)a$.
+Analogicznie dla $b$. Zatem
+$s_k|a|+t_k|b|=(s_k\operatorname{sgn}_0(a))a+
+(t_k\operatorname{sgn}_0(b))b$.
+Jeżeli $B=0$, wystarcza początkowy wiersz $(1,0)$;
+obejmuje to przypadek obu argumentów zerowych.
+\end{proof}
+
+\begin{przyklad}[Rzeczywisty przebieg obliczeń]
+Dla $A=414$ i $B=662$ początkowy iloraz jest zerem,
+co po prostu zamienia argumenty. Otrzymujemy
+\[
+\begin{array}{c|r|r|r|r}
+j&q_j&r_j&s_j&t_j\\\hline
+-1&-&414&1&0\\
+0&0&662&0&1\\
+1&1&414&1&0\\
+2&1&248&-1&1\\
+3&1&166&2&-1\\
+4&2&82&-3&2\\
+5&41&2&8&-5\\
+6&-&0&-331&207
+\end{array}
+\]
+Każdy wiersz spełnia $r_j=s_j\cdot414+t_j\cdot662$.
+Ostatnia niezerowa reszta to $2=8\cdot414-5\cdot662$.
+Dla pary $(-414,662)$ otrzymujemy $2=(-8)(-414)-5\cdot662$.
+NWW obu liczb to $414\cdot662/2=137034$.
+\end{przyklad}
+
+\section{Ile dzieleń potrzebuje algorytm?}
+
+Niech $F_0=0$, $F_1=1$ i $F_{n+2}=F_{n+1}+F_n$
+dla $n\ge0$ będzie ciągiem Fibonacciego.
+
+\begin{twierdzenie}[Oszacowanie Lamégo]
+\label{tl:thm:lame}
+Jeżeli $A\ge B\ge1$, a algorytm Euklidesa wykonuje
+$N\ge1$ dzieleń (wliczając ostatnie dzielenie z resztą zero),
+to
+\[
+ B\ge F_{N+1},\qquad
+ N\le 1+\frac{\log B}{\log\varphi},
+ \qquad \varphi=\frac{1+\sqrt5}{2}.
+\]
+Dla kolejnych liczb Fibonacciego $A=F_{N+2}$,
+$B=F_{N+1}$ algorytm wykonuje dokładnie $N$ dzieleń.
+\end{twierdzenie}
+\begin{proof}
+Przyjmujemy oznaczenia reszt z wcześniejszego twierdzenia,
+więc $N=k+1$. Jeżeli $N=1$, mamy $B\ge1=F_2$.
+Jeśli $N\ge2$, ostatnia dodatnia reszta spełnia
+$r_{N-1}\ge1$. Równość
+$r_{N-2}=q_{N-1}r_{N-1}$ i ścisła nierówność
+$r_{N-2}>r_{N-1}$ implikują $q_{N-1}\ge2$,
+a więc $r_{N-2}\ge2=F_3$.
+Dla wcześniejszych kroków odwracamy równania dzielenia:
+$r_{j-1}=q_jr_j+r_{j+1}\ge r_j+r_{j+1}$
+przy $1\le j<N-1$, ponieważ $r_{j-1}>r_j$.
+Indukcja wsteczna daje $r_{N-1-i}\ge F_{i+2}$
+dla $0\le i\le N-1$. W szczególności $B=r_0\ge F_{N+1}$.
+Dla $n\ge2$ mamy $F_n\ge\varphi^{n-2}$:
+dla $n=2$ jest to równość, a dla $n=3$ wynika
+z $2\ge\varphi$. Jeśli nierówność zachodzi dla dwóch
+kolejnych indeksów $n,n+1$, to
+$F_{n+2}\ge\varphi^{n-1}+\varphi^{n-2}
+=\varphi^{n}$ z $\varphi^2=\varphi+1$.
+Zatem $B\ge\varphi^{N-1}$, co daje oszacowanie $N$.
+
+Dla pary $(F_{N+2},F_{N+1})$, przy $N\ge2$,
+każde dzielenie kolejnych liczb Fibonacciego
+aż do pary $(F_3,F_2)=(2,1)$ ma iloraz jeden i resztę
+równą następnej mniejszej liczbie Fibonacciego:
+$F_{j+1}=F_j+F_{j-1}$ z $0<F_{j-1}<F_j$ dla $j\ge3$.
+Ostatnie dzielenie $2=2\cdot1$ ma resztę zero.
+Liczba takich dzieleń to $N$. Dla $N=1$ para $(2,1)$
+również daje dokładnie jedno dzielenie.
+\end{proof}
+W szczególności liczba dzieleń jest $O(\log B)$.
+Jeżeli $B$ ma $L$ cyfr w zapisie dziesiętnym,
+$B<10^L$ i $\varphi^5=5\varphi+3>10$ (bo $\varphi>3/2$),
+więc $\log 10/\log\varphi<5$ i
+$N<1+5L$, a z całkowitości $N\le5L$.
+W tym stwierdzeniu liczymy operacje dzielenia,
+nie operacje bitowe. Koszt jednego dzielenia zależy
+od długości argumentów; ograniczenie liczby dzieleń
+nie jest automatycznie ograniczeniem całkowitego czasu
+w jednostkach operacji na pojedynczych bitach.
+
+\section{Binarny algorytm NWD}
+
+\begin{lemat}[Parzystość i NWD]
+Dla $a,b\in\mathbb N$ zachodzi
+\[
+ \begin{aligned}
+ \operatorname{NWD}(2a,2b)&=2\operatorname{NWD}(a,b),\\
+ \operatorname{NWD}(2a,b)&=\operatorname{NWD}(a,b)\quad
+                                      \text{gdy $b$ jest nieparzysta},\\
+ \operatorname{NWD}(a,b)&=\operatorname{NWD}(|a-b|,b)
+                                      \quad \text{gdy $a\ge b$}.
+ \end{aligned}
+\]
+\end{lemat}
+\begin{proof}
+Pierwszy wzór to skalowanie NWD.
+Jeśli $b$ jest nieparzysta, każdy dodatni wspólny dzielnik
+$d$ pary $(2a,b)$ jest nieparzysty. Dzielenie z resztą przez
+$2$ pokazuje, że jedyne dodatnie dzielniki $2$ to $1,2$,
+więc $\operatorname{NWD}(d,2)=1$. Z $d\mid2a$ i lematu
+Euklidesa wnioskujemy $d\mid a$.
+Odwrotnie każdy wspólny dzielnik $a,b$ dzieli $2a,b$.
+Stąd równość. Trzeci wzór jest przypadkiem
+$\operatorname{NWD}(a+kb,b)=\operatorname{NWD}(a,b)$.
+\end{proof}
+
+\begin{twierdzenie}[Binarny algorytm Euklidesa]
+Dla nieujemnych argumentów $A,B$ następująca procedura
+wyznacza NWD. Jeżeli jeden argument jest zerem, zwracamy
+drugi. W przeciwnym razie ustawiamy $h=1$, $a=A$, $b=B$
+i powtarzamy kroki:
+\begin{enumerate}
+\item jeśli $a=b$, zwracamy $ha$;
+\item jeśli obie liczby są parzyste, zastępujemy
+$(a,b,h)$ przez $(a/2,b/2,2h)$;
+\item jeśli dokładnie jedna z $a,b$ jest parzysta,
+dzielimy ją przez $2$, nie zmieniając pozostałych liczb;
+\item jeśli obie są nieparzyste i różne, zastępujemy
+większą z nich przez połowę różnicy większej i mniejszej.
+\end{enumerate}
+Liczba niekończących kroków nie przekracza
+$\lfloor\log_2(AB)\rfloor$ dla $AB>0$.
+\end{twierdzenie}
+\begin{proof}
+Niezmiennik $h\operatorname{NWD}(a,b)
+=\operatorname{NWD}(A,B)$ jest prawdziwy początkowo.
+Przy dwóch liczbach parzystych zachowuje go pierwszy
+wzór poprzedniego lematu; przy jednej nieparzystej i jednej
+parzystej drugi wzór. Przy obu nieparzystych, bez straty
+ogólności niech $a>b$. Wówczas $a-b>0$ jest parzyste,
+a $b$ nieparzyste, więc
+$\operatorname{NWD}(a,b)=\operatorname{NWD}(a-b,b)
+=\operatorname{NWD}((a-b)/2,b)$.
+Niezmiennik jest zachowany w każdym przypadku.
+Wszystkie dalsze argumenty pozostają dodatnie.
+Po każdym kroku niekończącym ich iloczyn jest nie większy
+od połowy poprzedniego iloczynu:
+przy dwóch dzieleniach przez $2$ zmniejsza się czterokrotnie,
+przy jednym dwukrotnie, a przy różnicy mniejszy niż w połowie.
+Po $t$ takich krokach mamy $1\le ab\le AB/2^t$.
+Stąd $t\le\log_2(AB)$, więc procedura musi osiągnąć
+równe argumenty. Wtedy $\operatorname{NWD}(a,a)=a$,
+a niezmiennik daje poprawność zwracanej liczby.
+\end{proof}
+
+\section{NWD wyrażeń potęgowych}
+
+\begin{twierdzenie}[NWD różnic potęg]
+\label{tl:thm:power-gcd}
+Dla całkowitego $a\ge2$ i $m,n\in\mathbb N_0$
+zachodzi
+\[
+ \operatorname{NWD}(a^m-1,a^n-1)
+   =a^{\operatorname{NWD}(m,n)}-1.
+\]
+\end{twierdzenie}
+\begin{proof}
+Jeżeli któryś z wykładników jest zerowy, to
+$\operatorname{NWD}(a^m-1,0)=a^m-1$,
+co jest pożądaną równością; przy obu zerach obie
+strony są zerem. Dla $m\ge n>0$ piszemy
+$m=qn+r$, gdzie $0\le r<n$.
+Mamy dokładnie
+\[
+ a^m-1=(a^{qn}-1)a^r+(a^r-1).
+\]
+Ponieważ
+$a^{qn}-1=(a^n-1)(1+a^n+\cdots+a^{(q-1)n})$
+dla $q\ge1$, różnica między $a^m-1$ i $a^r-1$
+jest podzielna przez $a^n-1$.
+Z równoważności wspólnych dzielników
+\[
+ \operatorname{NWD}(a^m-1,a^n-1)
+  =\operatorname{NWD}(a^n-1,a^r-1).
+\]
+Stosujemy algorytm Euklidesa do pary wykładników.
+Po skończonej liczbie kroków otrzymujemy
+$(d,0)$, gdzie $d=\operatorname{NWD}(m,n)$.
+Poprzednia identyczność przenosi NWD różnic potęg
+na tę parę i daje $a^d-1$. Przypadek $m<n$ obsługuje
+symetria NWD i zamiana wykładników.
+\end{proof}
+
+\begin{przyklad}[Duże liczby bez obliczania potęg]
+Aby obliczyć $\operatorname{NWD}(2^{84}-1,2^{30}-1)$,
+wystarcza znaleźć
+$\operatorname{NWD}(84,30)=\operatorname{NWD}(30,24)
+=\operatorname{NWD}(24,6)=6$.
+Otrzymujemy $2^6-1=63$ bez rozwijania obu wielkich liczb.
+\end{przyklad}

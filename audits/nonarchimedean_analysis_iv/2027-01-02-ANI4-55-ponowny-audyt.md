@@ -1,0 +1,3 @@
+# ANI4-55 — ponowny audyt dowodowy i językowy
+
+Blob 942aa4c9d33feccc3168c2a93f345ae234d7b6e7; 11 dowodów, 3 przykłady. Wyprowadzono pełny opis włókien po kompleksyfikacji i identyfikację dysku rzeczywistego z ilorazem przez sprzężenie; udowodniono domknięcie punktów rzeczywistych jako locus punktów nieruchomych sprzężenia, osobno dla wszystkich czterech typów, oraz kryterium ciała reszt po rzucie na bazę rzeczywistą. Sprawdzono dotychczasowe dowody o porządku, zbieżności, normach i kompleksyfikacji; ujednolicono terminologię ciała Leviego-Civity, pełne nazwy i obszary. 84643 kontroli dokładnych PASS; kanon i kopia identyczne; wszystkie 7 stron diagnostycznych sprawdzone wizualnie bez przepełnień i brakujących znaków.

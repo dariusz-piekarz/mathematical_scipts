@@ -1,0 +1,3 @@
+# AMM09 — odbiór techniczny
+
+Dokładne źródło produkcyjne 585602fef4a83ef2c6aab3c8bd10eb090086e671, blob 83ba75ba4646784e9d6db0396e1975fcc7bfbf63. Metric measure analysis 52041012193, canonical 52041012139, notation 52041012084, router1/3 52041012900, full app 52041012282 SUCCESS. Artefakt AMM-PDF 17948616620, ZIP SHA256 e46034aab303eb6bc71a9479834fcb3f50d9214129c525bb8f75f5a9d142ada6 zgodny z metadanymi. PDF SHA256 41d46b93533a5b62cd0e2c36f6dc6f3cc9f77d6b71e3d2d83e36fd7fbb9bfea2, 43 stron, 85 linków wszystkie poprawne, 39 zakładek; strony fizyczne 40–43 wyrenderowane i obejrzane, log czysty. Bez częściowego PDF na polecenie użytkownika.

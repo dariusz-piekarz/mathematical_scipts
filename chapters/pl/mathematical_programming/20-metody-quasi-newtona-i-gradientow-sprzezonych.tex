@@ -1,0 +1,1013 @@
+% PRMO-20
+\chapter[Metody quasi-Newtona i gradienty sprzężone]{Metody quasi-Newtona i gradientów sprzężonych}
+\label{prmo:ch:quasi-newton-cg}
+\providecommand{\atlasref}[2]{#2}
+
+Obliczenie i rozkład
+hesjanu mogą być
+kosztowne dla problemów
+wielowymiarowych.
+Metody quasi-Newtona
+budują przybliżony
+model lokalny
+z kolejnych punktów
+i gradientów.
+Metoda gradientów
+sprzężonych wykorzystuje
+natomiast kierunki
+ortogonalne względem
+iloczynu skalarnego
+zadanego przez macierz
+dodatnio określoną.
+
+\section{Warunek sieczny i aktualizacja BFGS}
+
+Niech \(f:\mathbb R^n\to\mathbb R\)
+będzie różniczkowalna.
+Jeśli wykonaliśmy
+niezerowy krok
+\(s=x^+-x\),
+definiujemy
+\[
+ y=\nabla f(x^+)-\nabla f(x).
+\]
+Gdy \(f\) jest klasy
+\(C^2\), to
+\[
+ y=\int_0^1\nabla^2 f(x+ts)s\,dt,
+\]
+przez twierdzenie
+podstawowe rachunku
+całkowego zastosowane
+do współrzędnych
+gradientu.
+Zatem dla nowego
+przybliżenia hesjanu
+\(B^+\) naturalny
+jest warunek sieczny
+\(B^+s=y\).
+
+\begin{lemat}[Krzywizna wynikająca z warunków Wolfe'a]
+\label{prmo:lem:quasi-newton-curvature}
+Jeżeli \(x^+=x+\alpha d\),
+\(\alpha>0\),
+\(g^{\mathsf T}d<0\)
+dla \(g=\nabla f(x)\),
+a krok spełnia
+słabe warunki Wolfe'a
+z parametrem \(c_2<1\),
+to \(s^{\mathsf T}y>0\).
+\end{lemat}
+\begin{proof}
+Z drugiej nierówności
+w Definicji~\ref{prmo:def:wolfe-conditions}
+mamy
+\[
+ s^{\mathsf T}y
+ =\alpha d^{\mathsf T}(\nabla f(x^+)-g)
+ \geq\alpha(c_2-1)d^{\mathsf T}g>0.
+\]
+\end{proof}
+
+\begin{definicja}[Aktualizacja Broydena--Fletchera--Goldfarba--Shanno]
+\label{prmo:def:bfgs}
+Niech \(B\succ0\)
+będzie symetryczną
+macierzą, a \(s,y\)
+niech spełniają
+\(s^{\mathsf T}y>0\).
+Aktualizacja BFGS
+ma postać
+\[
+ B^+=B-
+       \frac{Bss^{\mathsf T}B}{s^{\mathsf T}Bs}
+       +\frac{yy^{\mathsf T}}{s^{\mathsf T}y}.
+\]
+\end{definicja}
+
+\begin{twierdzenie}[Warunek sieczny i dodatnia określoność]
+\label{prmo:thm:bfgs-positive}
+W warunkach definicji
+macierz \(B^+\)
+jest symetryczna,
+dodatnio określona
+i spełnia
+\(B^+s=y\).
+Różnica \(B^+-B\)
+ma rząd co najwyżej dwa.
+\end{twierdzenie}
+\begin{proof}
+Symetria wynika
+wprost ze wzoru,
+a po pomnożeniu
+przez \(s\)
+pierwsze dwa
+składniki redukują
+się i zostaje \(y\).
+Różnica jest sumą
+dwóch macierzy
+rzędu jeden.
+Dla dowolnego
+\(v\ne0\)
+otrzymujemy
+\[
+ v^{\mathsf T}B^+v
+ =v^{\mathsf T}Bv-
+    \frac{(v^{\mathsf T}Bs)^2}{s^{\mathsf T}Bs}
+       +\frac{(v^{\mathsf T}y)^2}{s^{\mathsf T}y}.
+\]
+Pierwsze dwa składniki
+mają nieujemną sumę
+na mocy nierówności
+Cauchy'ego--Schwarza
+dla iloczynu skalarnego
+\(\langle u,v\rangle_B=u^{\mathsf T}Bv\).
+Równość zachodzi
+tylko wtedy,
+gdy \(v=cs\)
+dla pewnego
+\(c\ne0\).
+W tym przypadku
+\(v^{\mathsf T}y=c s^{\mathsf T}y\ne0\),
+więc ostatni składnik
+jest ściśle dodatni.
+Także w przypadku
+nierówności ścisłej
+pierwszych dwóch
+składników całość
+jest dodatnia.
+\end{proof}
+
+W algorytmie
+quasi-Newtona
+obieramy
+\(d_k=-B_k^{-1}\nabla f(x_k)\).
+Jeżeli stosujemy
+warunki Wolfe'a
+i początkowa macierz
+jest dodatnio określona,
+to przy każdej
+niestacjonarnej iteracji
+Lemat~\ref{prmo:lem:quasi-newton-curvature}
+i Twierdzenie~\ref{prmo:thm:bfgs-positive}
+gwarantują
+dodatnią określoność
+kolejnej macierzy.
+Nie oznacza to
+jeszcze jednolitych
+granic wartości
+własnych wszystkich
+aktualizacji.
+
+\section{Aktualizacje odwrotne i ograniczona pamięć}
+
+W wielu implementacjach
+przechowujemy
+przybliżenie odwrotności
+hesjanu
+\(H=B^{-1}\).
+Niech
+\(\rho=(s^{\mathsf T}y)^{-1}\)
+oraz
+\(V=I-\rho s y^{\mathsf T}\).
+
+\begin{twierdzenie}[Odwrotna postać wzoru BFGS]
+\label{prmo:thm:bfgs-inverse}
+W warunkach
+Twierdzenia~\ref{prmo:thm:bfgs-positive}
+mamy
+\[
+ H^+=(B^+)^{-1}
+       =VHV^{\mathsf T}+\rho ss^{\mathsf T}.
+\]
+W szczególności
+\(H^+y=s\).
+\end{twierdzenie}
+\begin{proof}
+Z \(B^+s=y\)
+wynika
+\[
+ B^+V=B^+-\rho yy^{\mathsf T}
+              =B-\frac{Bss^{\mathsf T}B}{s^{\mathsf T}Bs}.
+\]
+Mnożymy z prawej
+przez \(H\):
+\[
+ B^+VH=I-\frac{Bs s^{\mathsf T}}{s^{\mathsf T}Bs}.
+\]
+Dalej
+\[
+ \begin{aligned}
+ B^+VHV^{\mathsf T}
+ &=\left(I-\frac{Bs s^{\mathsf T}}{s^{\mathsf T}Bs}\right)
+                (I-\rho y s^{\mathsf T})\\
+ &=I-\rho y s^{\mathsf T},
+ \end{aligned}
+\]
+gdyż \(\rho s^{\mathsf T}y=1\)
+i dwa składniki
+zawierające \(Bs\)
+redukują się.
+Dodanie
+\(\rho B^+ss^{\mathsf T}=\rho y s^{\mathsf T}\)
+daje identyczność.
+Ostatnia teza
+wynika z
+\(B^+s=y\)
+i odwracalności.
+\end{proof}
+
+Dla dużego \(n\)
+przechowywanie
+pełnej macierzy
+ma koszt \(O(n^2)\).
+Metoda L-BFGS
+zachowuje tylko
+ostatnie \(m\) par
+\((s_i,y_i)\)
+i buduje działanie
+odwrotnego wzoru
+poczynając od
+macierzy skalarnej
+\(H_0=\gamma I\)
+z \(\gamma>0\).
+Indeksy par w następującej
+procedurze biegną
+od najstarszej do
+najnowszej,
+\(i=1,\ldots,m\).
+
+\begin{stwierdzenie}[Rekurencja dwupętlowa L-BFGS]
+\label{prmo:prop:lbfgs-two-loop}
+Niech \(g,s_i,y_i\in\mathbb R^n\),
+\(s_i^{\mathsf T}y_i>0\)
+dla \(1\leq i\leq m\)
+i \(H_0=\gamma I\)
+dla \(\gamma>0\).
+Niech
+\(H_i=V_iH_{i-1}V_i^{\mathsf T}
+          +\rho_i s_i s_i^{\mathsf T}\),
+gdzie
+\(\rho_i=(s_i^{\mathsf T}y_i)^{-1}\),
+\(V_i=I-\rho_i s_i y_i^{\mathsf T}\).
+Działanie
+\(z=H_m g\)
+otrzymujemy
+w następujący sposób:
+\begin{enumerate}
+\item \(q\leftarrow g\).
+Dla \(i=m,\ldots,1\):
+\(a_i=\rho_i s_i^{\mathsf T}q\),
+\(q\leftarrow q-a_i y_i\).
+\item \(z\leftarrow\gamma q\).
+Dla \(i=1,\ldots,m\):
+\(b_i=\rho_i y_i^{\mathsf T}z\),
+\(z\leftarrow z+s_i(a_i-b_i)\).
+\end{enumerate}
+Koszt to \(O(mn)\)
+operacji i pamięci,
+jeżeli działanie
+\(H_0\) jest
+skalarne.
+\end{stwierdzenie}
+\begin{proof}
+Pierwsza pętla
+kolejno stosuje
+\(V_i^{\mathsf T}\)
+do bieżącego wektora.
+Niech \(q_i\)
+będzie wektorem
+przed krokiem \(i\),
+a zatem
+\(q_m=g\)
+i \(q_{i-1}=V_i^{\mathsf T}q_i\).
+Zapamiętany
+skalar to
+\(a_i=\rho_i s_i^{\mathsf T}q_i\).
+Na początku
+drugiej pętli
+\(z=H_0q_0\).
+Jeżeli przed krokiem
+\(i\) mamy
+\(z=H_{i-1}q_{i-1}\),
+to
+\[
+ H_iq_i=V_i z+\rho_i s_i s_i^{\mathsf T}q_i
+                   =z+s_i(a_i-b_i).
+\]
+Indukcja względem \(i\)
+daje wynik.
+Każdy krok obu pętli
+wykorzystuje stałą
+liczbę działań
+na wektorach
+n-wymiarowych.
+Przechowywanie
+m par i m skalarów
+daje podany koszt.
+\end{proof}
+
+\section{Dalsze aktualizacje quasi-Newtona}
+
+Alternatywna
+aktualizacja odwrotności
+Davidona--Fletchera--Powella
+(DFP) jest
+dana wzorem
+\[
+ H^+=H-\frac{Hyy^{\mathsf T}H}{y^{\mathsf T}Hy}
+           +\frac{ss^{\mathsf T}}{s^{\mathsf T}y}.
+\]
+Przy \(H\succ0\)
+i \(s^{\mathsf T}y>0\)
+spełnia \(H^+y=s\)
+i zachowuje dodatnią
+określoność.
+Sprawdzenie polega
+na zastosowaniu
+Twierdzenia~\ref{prmo:thm:bfgs-positive}
+do macierzy \(H\)
+z zamienionymi rolami
+\(s\) i \(y\).
+
+Inny wybór to
+symetryczna aktualizacja
+rzędu jeden (SR1).
+Niech \(u=y-Bs\).
+Jeżeli \(u^{\mathsf T}s\ne0\),
+wzór
+\[
+ B^+=B+\frac{uu^{\mathsf T}}{u^{\mathsf T}s}
+\]
+zapewnia
+\(B^+s=Bs+u=y\).
+Nie musi jednak
+zachowywać dodatniej
+określoności.
+Na przykład dla
+\(B=I_2\),
+\(s=(1,0)\),
+\(y=(1,1)\)
+mianownik jest
+zerowy mimo
+\(s^{\mathsf T}y=1\).
+Dla
+\(y=(1/2,1)\)
+mianownik jest
+ujemny, a aktualizacja
+macierzy \(I_2\)
+ma ujemną wartość
+własną
+\(1+\|y-s\|_2^2/((y-s)^{\mathsf T}s)=-3/2\).
+Stąd stosuje się
+między innymi
+pomijanie aktualizacji
+o zbyt małym
+mianowniku i ochronę
+za pomocą regionu
+zaufania z PRMO-19.
+
+\begin{twierdzenie}[Warunkowa zbieżność nadliniowa]
+\label{prmo:thm:quasi-newton-superlinear}
+Niech \(f\) będzie
+klasy \(C^2\)
+w otoczeniu
+\(x_*\),
+\(\nabla f(x_*)=0\),
+\(A_*=\nabla^2 f(x_*)\succ0\).
+Załóżmy, że
+ciąg iteracji
+\(x_{k+1}=x_k+s_k\),
+\(B_ks_k=-\nabla f(x_k)\)
+zbiega do
+\(x_*\), nie trafia
+w \(x_*\) po skończonej
+liczbie kroków,
+\(s_k\ne0\)
+i
+\(\sup_k\|B_k^{-1}\|_2<\infty\).
+Jeżeli
+\[
+ \frac{\|(B_k-A_*)s_k\|_2}{\|s_k\|_2}\to0,
+\]
+to
+\[
+ \frac{\|x_{k+1}-x_*\|_2}{\|x_k-x_*\|_2}\to0.
+\]
+\end{twierdzenie}
+\begin{proof}
+Niech \(e_k=x_k-x_*\).
+Z różniczkowalności
+gradientu w \(x_*\)
+mamy
+\(\nabla f(x_k)=A_*e_k+r_k\),
+gdzie
+\(\|r_k\|_2=o(\|e_k\|_2)\).
+Jednolita granica
+norm odwrotności
+daje
+\(\|s_k\|_2=O(\|e_k\|_2)\).
+Ponadto
+\[
+ A_*e_{k+1}
+ =A_*e_k+A_*s_k
+ =(A_*-B_k)s_k-r_k.
+\]
+Z założenia
+o przybliżeniu
+działania hesjanu
+pierwszy składnik
+po prawej to
+\(o(\|s_k\|_2)
+ =o(\|e_k\|_2)\);
+drugi też ma
+tę własność.
+Mnożąc przez
+ustaloną odwracalną
+macierz \(A_*^{-1}\),
+otrzymujemy tezę.
+\end{proof}
+
+Jest to wystarczający
+warunek kierunkowej
+dokładności macierzy,
+nie samodzielny
+dowód, że każda
+wersja BFGS lub
+L-BFGS go spełnia.
+W szczególności
+dodatnia określoność
+aktualizacji nie
+wystarcza do
+zbieżności nadliniowej.
+
+\section{Metoda gradientów sprzężonych}
+
+Przejdźmy do
+zadania kwadratowego
+\[
+ f(x)=\tfrac12x^{\mathsf T}Ax-b^{\mathsf T}x,
+ \qquad A=A^{\mathsf T}\succ0.
+\]
+Jego jedyny
+minimizator to
+\(x_*=A^{-1}b\).
+Zamiast wykonywać
+pełny rozkład
+macierzy, konstruujemy
+kierunki iteracyjnie.
+Oznaczmy
+\(\|v\|_A=\sqrt{v^{\mathsf T}Av}\).
+
+\begin{definicja}[Liniowa metoda gradientów sprzężonych]
+\label{prmo:def:conjugate-gradient}
+Niech \(x_0\in\mathbb R^n\)
+i \(r_0=b-Ax_0\).
+Jeżeli \(r_0=0\),
+zatrzymujemy metodę.
+W przeciwnym razie
+\(p_0=r_0\).
+Dla kolejnych
+\(k\geq0\)
+obliczamy
+\[
+ \begin{aligned}
+ \alpha_k&=\frac{r_k^{\mathsf T}r_k}{p_k^{\mathsf T}Ap_k},\\
+ x_{k+1}&=x_k+\alpha_k p_k,\\
+ r_{k+1}&=r_k-\alpha_k Ap_k.
+ \end{aligned}
+\]
+Jeżeli \(r_{k+1}=0\),
+zatrzymujemy metodę,
+w przeciwnym razie
+\[
+ \beta_k=\frac{r_{k+1}^{\mathsf T}r_{k+1}}{r_k^{\mathsf T}r_k},
+ \qquad p_{k+1}=r_{k+1}+\beta_kp_k.
+\]
+\end{definicja}
+
+\begin{twierdzenie}[Sprzężoność, minimalizacja i skończoność]
+\label{prmo:thm:cg-krylov}
+Dopóki metoda
+nie zatrzyma się,
+zachodzą następujące
+własności:
+\begin{enumerate}
+\item wszystkie obliczone
+kierunki \(p_i\)
+są niezerowe
+i parami A-ortogonalne:
+\(p_i^{\mathsf T}Ap_j=0\)
+dla \(i\ne j\);
+\item \(r_k=b-Ax_k\)
+jest prostopadły
+do \(p_0,\ldots,p_{k-1}\);
+\item punkt \(x_k\)
+minimalizuje funkcję
+\(f\) na
+\[
+ x_0+\mathcal K_k(A,r_0),\qquad
+ \mathcal K_k(A,r_0)=
+ \operatorname{span}(r_0,Ar_0,\ldots,A^{k-1}r_0),
+ \quad\mathcal K_0=\{0\};
+\]
+\item w arytmetyce dokładnej
+metoda kończy się
+po co najwyżej
+\(n\) krokach.
+\end{enumerate}
+\end{twierdzenie}
+\begin{proof}
+Dla \(k=0\)
+\(p_0=r_0\ne0\).
+Załóżmy indukcyjnie,
+że wszystkie
+dotychczasowe
+kierunki są
+A-ortogonalne,
+a \(r_k\)
+jest ortogonalny
+do wcześniejszych.
+Z definicji
+\(p_k=r_k+\beta_{k-1}p_{k-1}\)
+(dla \(k=0\) bez
+drugiego składnika)
+wynika
+\(r_k^{\mathsf T}p_k=\|r_k\|_2^2>0\).
+W szczególności
+\(p_k\ne0\)
+i mianownik
+\(p_k^{\mathsf T}Ap_k>0\).
+Rekurencja
+x i r daje
+\(r_{k+1}=b-Ax_{k+1}\).
+Dla \(i<k\)
+\[
+ p_i^{\mathsf T}r_{k+1}
+ =p_i^{\mathsf T}r_k-\alpha_k p_i^{\mathsf T}Ap_k=0,
+\]
+a dla \(i=k\)
+\[
+ p_k^{\mathsf T}r_{k+1}
+ =\|r_k\|_2^2-\alpha_k p_k^{\mathsf T}Ap_k=0.
+\]
+Każdy wcześniejszy
+\(r_i\) należy do
+rozpiętości
+\(p_0,\ldots,p_i\).
+Stąd \(r_{k+1}\)
+jest prostopadły
+również do
+\(r_0,\ldots,r_k\).
+
+Jeżeli \(r_{k+1}\ne0\),
+to dla \(i<k\)
+korzystamy z
+\(Ap_i=(r_i-r_{i+1})/\alpha_i\)
+i otrzymujemy
+\[
+ p_{k+1}^{\mathsf T}Ap_i
+ =r_{k+1}^{\mathsf T}(r_i-r_{i+1})/\alpha_i
+        +\beta_k p_k^{\mathsf T}Ap_i=0.
+\]
+Dla \(i=k\)
+\[
+ \begin{aligned}
+ p_{k+1}^{\mathsf T}Ap_k
+ &=-\|r_{k+1}\|_2^2/\alpha_k
+                       +\beta_k p_k^{\mathsf T}Ap_k=0,
+ \end{aligned}
+\]
+na mocy definicji
+\(\alpha_k\) i \(\beta_k\).
+Ponadto
+\(p_{k+1}^{\mathsf T}r_{k+1}=\|r_{k+1}\|_2^2>0\).
+Dowodzi to pierwszych
+dwóch własności
+przez indukcję
+względem \(k\).
+
+Z rekurencji
+wynika przez indukcję
+\(r_i,p_i\in\mathcal K_{i+1}\).
+Niezerowe
+A-ortogonalne
+kierunki są
+liniowo niezależne.
+Skoro
+\(\mathcal K_k\)
+jest rozpięta
+przez k wektorów,
+a zawiera k
+niezależnych
+\(p_0,\ldots,p_{k-1}\),
+mamy
+\[
+ \mathcal K_k=\operatorname{span}(p_0,\ldots,p_{k-1}).
+\]
+Punkt \(x_k\)
+należy do \(x_0+\mathcal K_k\).
+Gradient
+\(\nabla f(x_k)=-r_k\)
+jest prostopadły
+do \(\mathcal K_k\).
+Dla każdego
+\(h\in\mathcal K_k\)
+mamy więc
+\[
+ f(x_k+h)-f(x_k)
+ =-r_k^{\mathsf T}h+\tfrac12h^{\mathsf T}Ah
+ =\tfrac12h^{\mathsf T}Ah\geq0.
+\]
+Daje to trzecią
+własność.
+Po n krokach
+wcześniejsze kierunki
+rozpinają \(\mathbb R^n\)
+(jeśli metoda nie
+zatrzymała się wcześniej).
+Ortogonalność residuum
+względem nich
+wymusza \(r_n=0\),
+więc \(x_n=x_*\).
+\end{proof}
+
+\section{Tempo zbieżności i uwarunkowanie}
+
+\begin{twierdzenie}[Oszacowanie błędu gradientów sprzężonych]
+\label{prmo:thm:cg-chebyshev}
+Niech
+\(0<m\leq M\)
+i \(mI\preceq A\preceq MI\),
+\(\kappa=M/m\).
+Dla \(k\geq1\)
+w arytmetyce dokładnej
+zachodzi
+\[
+ \|x_k-x_*\|_A
+ \leq 2\left(\frac{\sqrt\kappa-1}{\sqrt\kappa+1}\right)^k
+                        \|x_0-x_*\|_A.
+\]
+Po zakończeniu
+metody przyjmujemy,
+że kolejne iteracje
+są równe \(x_*\).
+\end{twierdzenie}
+\begin{proof}
+Oznaczmy \(e_0=x_0-x_*\).
+Ponieważ
+\(r_0=-Ae_0\),
+wektory z
+\(x_0+\mathcal K_k\)
+mają błędy
+\(P(A)e_0\)
+dla wielomianów
+\(P\) stopnia
+co najwyżej k
+z \(P(0)=1\).
+Z drugiej strony
+każdy taki wielomian
+daje element tej
+podprzestrzeni afinicznej,
+ponieważ
+\(P(t)-1\)
+jest podzielny
+przez \(t\).
+Z identyczności
+\[
+ f(x)-f(x_*)=\tfrac12\|x-x_*\|_A^2
+\]
+i minimalizacji
+w Twierdzeniu~\ref{prmo:thm:cg-krylov}
+otrzymujemy
+\[
+ \|x_k-x_*\|_A
+ \leq\|P(A)e_0\|_A.
+\]
+Na mocy
+\atlasref{LA-14::thm:lin14-real-spectral}{LA-14: rzeczywistego twierdzenia spektralnego}
+możemy obliczać
+normę w ortonormalnej
+bazie własnej \(A\).
+Wtedy
+\[
+ \|P(A)e_0\|_A
+ \leq\max_{t\in[m,M]}|P(t)|\,\|e_0\|_A.
+\]
+Jeżeli \(M=m\),
+to \(A=mI\)
+i metoda kończy się
+po co najwyżej
+jednym kroku.
+Niech dalej \(M>m\).
+Wprowadzamy
+wielomiany Czebyszewa
+\(T_0(t)=1\), \(T_1(t)=t\),
+\(T_{j+1}(t)=2tT_j(t)-T_{j-1}(t)\).
+Z wzoru na cosinus
+sumy i różnicy
+wynika indukcyjnie
+\(T_j(\cos\phi)=\cos(j\phi)\),
+czyli
+\(|T_j(t)|\leq1\)
+dla \(t\in[-1,1]\).
+Dla \(a>1\)
+rekurencja ma
+jawne rozwiązanie
+\[
+ T_k(a)=\tfrac12\left(
+ (a+\sqrt{a^2-1})^k+
+ (a-\sqrt{a^2-1})^k\right);
+\]
+sprawdzamy je przez
+podstawienie
+obu pierwiastków
+równania
+\(z^2-2az+1=0\)
+i wartości początkowe.
+Wybieramy
+\[
+ P(t)=\frac{T_k((M+m-2t)/(M-m))}
+                {T_k((M+m)/(M-m))}.
+\]
+Jest to wielomian
+stopnia co najwyżej k,
+\(P(0)=1\),
+a argument licznika
+należy do \([-1,1]\)
+dla \(t\in[m,M]\).
+Dla
+\(a=(M+m)/(M-m)\)
+mamy
+\[
+ a+\sqrt{a^2-1}
+      =\frac{\sqrt\kappa+1}{\sqrt\kappa-1}.
+\]
+Stąd
+\[
+ \max_{t\in[m,M]}|P(t)|
+ \leq\frac1{T_k(a)}
+ \leq2\left(\frac{\sqrt\kappa-1}{\sqrt\kappa+1}\right)^k.
+\]
+Podstawienie
+do oszacowania
+normy kończy dowód.
+\end{proof}
+
+Prekondycjonowanie
+polega na wyborze
+symetrycznej macierzy
+\(C\succ0\)
+i rozwiązaniu
+równoważnego układu
+\[
+ (C^{-1/2}AC^{-1/2})u=C^{-1/2}b,
+ \qquad x=C^{-1/2}u.
+\]
+Dodatnio określony
+pierwiastek macierzy
+istnieje i jest
+jedyny na mocy
+\atlasref{LA-15::prop:lin15-positive-root}{LA-15: stwierdzenia o dodatnim pierwiastku};
+dla \(C\succ0\) jest
+odwracalny.
+Jeżeli nowy układ
+ma lepsze uwarunkowanie,
+poprawia się podana
+gwarancja.
+
+Nie wymagamy jawnego
+obliczania pierwiastka
+macierzy w implementacji.
+W oryginalnym układzie
+rozwiązujemy
+\(Cz_k=r_k\),
+przyjmujemy \(p_0=z_0\)
+i stosujemy
+\[
+ \begin{aligned}
+ \alpha_k&=\frac{r_k^{\mathsf T}z_k}{p_k^{\mathsf T}Ap_k},\\
+ x_{k+1}&=x_k+\alpha_kp_k,\\
+ r_{k+1}&=r_k-\alpha_kAp_k,\\
+ Cz_{k+1}&=r_{k+1},\\
+ \beta_k&=\frac{r_{k+1}^{\mathsf T}z_{k+1}}{r_k^{\mathsf T}z_k},
+ \qquad p_{k+1}=z_{k+1}+\beta_kp_k.
+ \end{aligned}
+\]
+Jeżeli residuum
+się zeruje,
+zatrzymujemy metodę.
+Istotnie, residua
+w układzie
+przekształconym to
+\(C^{-1/2}r_k\),
+a jego kierunki
+to \(C^{1/2}p_k\).
+Kwadrat normy
+przekształconego residuum
+wynosi \(r_k^{\mathsf T}C^{-1}r_k\),
+natomiast iloczyn
+kwadratowy kierunku
+z przekształconą macierzą
+wynosi \(p_k^{\mathsf T}Ap_k\).
+Podstawiając te
+identyczności
+w Definicji~\ref{prmo:def:conjugate-gradient}
+otrzymujemy przedstawioną
+rekurencję bez
+pierwiastków macierzy.
+W arytmetyce
+zmiennoprzecinkowej
+A-ortogonalność
+może być tracona,
+więc twierdzenie
+o skończoności
+po n krokach
+nie jest dokładną
+gwarancją numeryczną.
+
+\begin{przyklad}[Dwa kroki dla nierównomiernej krzywizny]
+\label{prmo:ex:cg-two-steps}
+Dla
+\(A=\operatorname{diag}(1,4)\),
+\(b=0\),
+\(x_0=(1,1/4)\)
+mamy \(r_0=p_0=(-1,-1)\).
+W pierwszym kroku
+\(\alpha_0=2/5\),
+\(x_1=(3/5,-3/20)\),
+\(r_1=(-3/5,3/5)\).
+Następnie
+\(\beta_0=9/25\),
+\(p_1=(-24/25,6/25)\)
+i \(\alpha_1=5/8\).
+Otrzymujemy
+\(x_2=0\), czyli
+dokładne minimum.
+Ponadto
+\(p_0^{\mathsf T}Ap_1=0\).
+W przeciwieństwie
+do metody gradientowej
+z dokładnym
+przeszukiwaniem
+(Przykład~\ref{prmo:ex:gradient-quadratic-zigzag})
+nie wracamy
+do zygzakowatego
+ciągu kolejnych poziomic.
+\end{przyklad}
+
+\begin{center}
+\begin{minipage}{0.94\linewidth}
+\centering
+\begin{tikzpicture}[x=3cm,y=3cm,>=stealth]
+\draw[gray!85!black,->] (-.15,0)--(1.33,0) node[right] {\(x\)};
+\draw[gray!85!black,->] (0,-.55)--(0,.64) node[above] {\(y\)};
+\begin{scope}
+\clip (-.1,-.54) rectangle (1.3,.64);
+\draw[blue!50,domain=0:360,samples=120,variable=\t]
+ plot ({sqrt(1.25)*cos(\t)},{sqrt(1.25)/2*sin(\t)});
+\draw[blue!50,domain=0:360,samples=120,variable=\t]
+ plot ({.6*sqrt(1.25)*cos(\t)},{.3*sqrt(1.25)*sin(\t)});
+\end{scope}
+\draw[gray,dashed,->] (.6,-.15)--(.36,.09)--(.216,-.054)--(.1296,.0324);
+\draw[orange!80!black,very thick,->] (1,.25)--(.6,-.15);
+\draw[orange!80!black,very thick,->] (.6,-.15)--(0,0);
+\foreach \a/\b in {1/.25,.6/-.15,0/0}
+ {\fill[orange!80!black] (\a,\b) circle (1.5pt);}
+\node[orange!80!black,above right] at (1,.25) {\(x_0\)};
+\node[orange!80!black,below right] at (.6,-.15) {\(x_1\)};
+\node[orange!80!black,below left] at (0,0) {\(x_2\)};
+\end{tikzpicture}
+
+\small Dwa kroki gradientów
+sprzężonych (pomarańczowe);
+po pierwszym kroku zwykła
+metoda gradientowa (szary
+przerywany przebieg)
+zmierza do zera przez kolejne
+zmiany kierunku.
+\end{minipage}
+\end{center}
+
+\section{Nieliniowa metoda gradientów sprzężonych}
+
+Dla ogólnej
+różniczkowalnej
+funkcji
+piszemy
+\(g_k=\nabla f(x_k)\),
+\(d_0=-g_0\).
+Krok
+\(x_{k+1}=x_k+\alpha_k d_k\)
+i aktualizacja
+\[
+ d_{k+1}=-g_{k+1}+\beta_kd_k
+\]
+przenoszą schemat
+sprzężonych kierunków
+na problem nieliniowy.
+Dwa często spotykane
+współczynniki to
+\[
+ \beta_k^{\rm FR}=\frac{\|g_{k+1}\|_2^2}{\|g_k\|_2^2},
+ \quad
+ \beta_k^{\rm PR+}=\max\left(0,
+  \frac{g_{k+1}^{\mathsf T}(g_{k+1}-g_k)}{\|g_k\|_2^2}\right).
+\]
+Są to odpowiednio
+wariant Fletchera--Reevesa
+i zmodyfikowany
+wariant Polaka--Ribière'a.
+Jeżeli gradient
+jest zerowy,
+metodę zatrzymujemy.
+
+\begin{stwierdzenie}[Kierunek spadku w wariancie Fletchera--Reevesa]
+\label{prmo:prop:fr-descent}
+Załóżmy, że
+w każdej
+niestacjonarnej iteracji
+stosujemy
+\(\beta_k^{\rm FR}\)
+i silne warunki
+Wolfe'a z
+\(0<c_1<c_2<1/2\).
+Wówczas dla każdego
+\(k\) z \(g_k\ne0\)
+mamy
+\[
+ -\frac1{1-c_2}
+ \leq\frac{g_k^{\mathsf T}d_k}{\|g_k\|_2^2}
+ \leq-\frac{1-2c_2}{1-c_2}<0.
+\]
+\end{stwierdzenie}
+\begin{proof}
+Dla \(k=0\)
+środkowy iloraz
+wynosi \(-1\),
+czyli spełnia
+oszacowania.
+Oznaczmy ten
+iloraz przez \(a_k\).
+Z rekurencji
+Fletchera--Reevesa
+wynika
+\[
+ a_{k+1}=-1+\frac{g_{k+1}^{\mathsf T}d_k}{\|g_k\|_2^2}.
+\]
+Z silnego warunku
+krzywizny Wolfe'a
+\[
+ |a_{k+1}+1|
+ \leq c_2|a_k|
+ \leq\frac{c_2}{1-c_2},
+\]
+gdzie drugie
+oszacowanie pochodzi
+z założenia
+indukcyjnego.
+Stąd dolna
+i górna granica
+dla \(a_{k+1}\).
+Górna jest
+ściśle ujemna
+z \(c_2<1/2\).
+Indukcja względem
+\(k\) kończy dowód.
+\end{proof}
+
+Dla funkcji
+nieliniowych
+pełna A-ortogonalność
+i skończoność
+po n krokach
+nie zachodzą ogólnie.
+Własności wynikające
+z liniowej rekurencji
+są więc oddzielone
+od warunkowych
+gwarancji wariantów
+nieliniowych.
+Restart do
+\(d_k=-g_k\)
+jest jedną ze
+stosowanych ochron,
+gdy wybrany kierunek
+nie zapewnia spadku.
+Wariant PR+
+wymaga odrębnej
+analizy zbieżności,
+nie wynika ona
+z poprzedniego
+stwierdzenia.
+
+W kolejnym rozdziale
+zastosujemy metody
+lokalnych modeli
+kwadratowych do
+problemu najmniejszych
+kwadratów oraz
+regularyzacji.
+Dalej przejdziemy
+do metod z ograniczeniami
+i metod niegładkich.

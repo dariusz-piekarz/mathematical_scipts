@@ -23,7 +23,7 @@ a $\Pi(x,\cdot)$ jego posteriorem. Niech
 $L:\Theta_0\times\mathsf A\to[0,\infty]$ będzie mierzalną
 funkcją straty. Dla obserwacji $x$ i działania $a$ definiujemy
 \emph{ryzyko posteriorowe}
-$\rho_x(a)=\int_{\Theta_0}L(\theta,a)\,\dd\Pi(x,\theta)$.
+$\rho_x(a)=\int_{\Theta_0}L(\theta,a)\,\Pi(x,\dd\theta)$.
 Mierzalną regułę $\delta:\mathsf X\to\mathsf A$ nazywamy
 \emph{regułą Bayesa}, jeśli $\rho_x(\delta(x))=\inf_{a\in\mathsf A}\rho_x(a)$
 dla $M$-prawie każdego $x$, gdzie $M$ jest rozkładem
@@ -39,20 +39,20 @@ $\delta_*$ będzie mierzalną regułą Bayesa. Wtedy dla każdej
 mierzalnej reguły $\delta:\mathsf X\to\mathsf A$ zachodzi
 \[
 \int_{\Theta_0}\int_{\mathsf X}
- L(\theta,\delta_*(x))\,\dd K(\theta,x)\,\dd\pi(\theta)
+ L(\theta,\delta_*(x))\,K(\theta,\dd x)\,\dd\pi(\theta)
 \le
 \int_{\Theta_0}\int_{\mathsf X}
- L(\theta,\delta(x))\,\dd K(\theta,x)\,\dd\pi(\theta).
+ L(\theta,\delta(x))\,K(\theta,\dd x)\,\dd\pi(\theta).
 \]
 Dla obu stron dopuszczamy wartość $+\infty$.
 \end{twierdzenie}
 \begin{proof}
 Nieujemność i mierzalność straty pozwalają zastosować Tonellego.
-Z własności warunkowania, najpierw dla funkcji prostych, a potem
-przez monotoniczną zbieżność,
+Z wniosku~\ref{cor:rp4-17-kernel-expectation} dla wspólnie
+mierzalnej funkcji $h(\theta,x)=L(\theta,\delta(x))$:
 \[
 \int_{\Theta_0}\int_{\mathsf X}L(\theta,\delta(x))
-\,\dd K(\theta,x)\,\dd\pi(\theta)
+\,K(\theta,\dd x)\,\dd\pi(\theta)
 =\int_{\mathsf X}\rho_x(\delta(x))\,\dd M(x).
 \]
 Przy każdym $x$ poza zbiorem $M$-miary zero reguła $\delta_*$
@@ -61,6 +61,56 @@ daje tezę. To minimalizacja ryzyka \emph{uśrednionego względem
 prioru}; nie wynika z niej dominacja ryzyka częstotliwościowego
 przy każdym ustalonym $\theta$. Wynik dotyczy wyłącznie
 porównywanych reguł, ustalonego modelu i przyjętej funkcji straty.
+\end{proof}
+
+
+\begin{twierdzenie}[Mierzalne reguły Bayesa dla skończonych działań]
+Niech $\mathsf A=\{a_1,\ldots,a_m\}$ będzie niepustą
+skończoną przestrzenią działań z dyskretną sigma-algebrą.
+Wtedy w założeniach definicji~\ref{def:bayes-rule-ch19}
+istnieje mierzalna reguła Bayesa: wybieramy najmniejszy
+indeks minimalizujący $\rho_x(a_j)$, również gdy wszystkie
+ryzyka są nieskończone.
+\end{twierdzenie}
+\begin{proof}
+Dla ustalonego $j$ funkcja $x\mapsto\rho_x(a_j)$ jest
+mierzalna jako całka nieujemnej funkcji względem jądra.
+Minimum skończonej rodziny takich funkcji jest mierzalne
+w rozszerzonej prostej. Zbiór, na którym pierwsze minimum
+osiąga indeks $j$, jest przecięciem
+$\{\rho_x(a_j)=\min_i\rho_x(a_i)\}$ oraz
+$\{\rho_x(a_i)>\rho_x(a_j)\}$ dla $i<j$.
+Jest mierzalny; zatem reguła przyjmująca wartość $a_j$
+na tym zbiorze jest mierzalna i osiąga minimum.
+\end{proof}
+
+\begin{wniosek}[Reguły aproksymujące Bayesa dla przeliczalnych działań]
+Niech $\mathsf A=\{a_1,a_2,\ldots\}$ będzie przeliczalna,
+niepusta, z dyskretną sigma-algebrą. Dla dowolnego
+$\varepsilon>0$ istnieje mierzalna reguła $\delta_\varepsilon$
+spełniająca
+$\rho_x(\delta_\varepsilon(x))\le\inf_a\rho_x(a)+\varepsilon$.
+Jeżeli istnieje reguła o skończonym ryzyku Bayesa, to
+\[
+ \inf_{\delta\ \mathrm{mierzalna}}\int_{\mathsf X}
+ \rho_x(\delta(x))\,\dd M(x)
+ =\int_{\mathsf X}\inf_a\rho_x(a)\,\dd M(x).
+\]
+\end{wniosek}
+\begin{proof}
+Infimum $r(x)=\inf_j\rho_x(a_j)$ jest mierzalne jako
+przeliczalne infimum funkcji mierzalnych.
+Dla $r(x)<\infty$ z definicji infimum istnieje $j$ z
+$\rho_x(a_j)<r(x)+\varepsilon$; wybieramy pierwszy taki,
+a dla $r(x)=\infty$ przyjmujemy $a_1$. Mierzalność wynika
+z przecięcia przeliczalnie (w istocie skończenie)
+wielu nierówności i przypadku $r(x)=\infty$.
+Każda reguła ma ryzyko nie mniejsze od całki $r$, a
+wskazana reguła ma je nie większe od tej całki plus
+$\varepsilon$, ponieważ $M$ jest miarą probabilistyczną.
+Istnienie reguły o skończonym ryzyku zapewnia skończoność
+całki $r$; przejście z $\varepsilon$ do zera daje tezę.
+Nie wynika stąd istnienie dokładnego minimizatora.
 \end{proof}
 
 \section{Funkcja straty wyznacza estymator}
@@ -94,9 +144,13 @@ $|\theta|+|a|$, więc jej wartość oczekiwana jest skończona.
 Dla $a$ niebędącego atomem rozkładu pochodna po $a$ jest
 równa $F_x(a)-\tau$: przy $\theta<a$ pochodna wynosi
 $1-\tau$, a przy $\theta>a$ jest równa $-\tau$.
-Ogólnie jednostronne pochodne funkcji ryzyka to
-$F_x(a-)-\tau$ oraz $F_x(a)-\tau$, co wynika
-z ilorazów różnicowych i zbieżności zdominowanej.
+Dla $\theta=a$ lewa pochodna wynosi $-\tau$, prawa $1-\tau$.
+Ilorazy różnicowe są ograniczone co do modułu przez $1$
+dla każdego $\theta$, gdyż funkcja straty jest Lipschitzowska
+względem działania ze stałą $\max(\tau,1-\tau)$.
+Zbieżność zdominowana daje więc dla lewej pochodnej ryzyka
+$(1-\tau)P(\theta<a)-\tau P(\theta\ge a)=F_x(a-)-\tau$,
+a dla prawej $(1-\tau)P(\theta\le a)-\tau P(\theta>a)=F_x(a)-\tau$.
 Wypukła funkcja osiąga minimum w punkcie $a$ dokładnie
 wtedy, gdy lewa pochodna jest nie większa od zera,
 a prawa nie mniejsza od zera. To daje tezę.
@@ -107,12 +161,41 @@ Niech predykcyjna liczba awarii $Y$ ma rozkład, dla którego
 kwantyl rzędu $0{,}9$ wynosi $q_{0{,}9}$. Jeśli koszt
 brakującej części jest dziewięciokrotnie większy niż koszt
 zbędnej części, strata liniowa ma $\tau=0{,}9$.
-Optymalna liczba części jest \emph{całkowitoliczbowym}
-kwantylem predykcyjnym rzędu $0{,}9$, a nie średnią
-posterioru intensywności. W praktyce należy również sprawdzić
+Jeśli rozkład $Y$ ma skończoną średnią i jest skupiony na
+nieujemnych liczbach całkowitych, kwantyl uogólniony
+$\min\{k\ge0:P(Y\le k)\ge0{,}9\}$ jest liczbą całkowitą
+i spełnia warunek minimum po wszystkich działaniach rzeczywistych.
+Jest więc także optymalny w klasie całkowitoliczbowej,
+a nie średnia posterioru intensywności. W praktyce należy również sprawdzić
 koszty magazynowania, ograniczenia pojemności i możliwość
 dokupienia części w trakcie tygodnia.
 \end{przyklad}
+
+
+\begin{stwierdzenie}[Predykcja średnią i redukcja ryzyka kwadratowego]
+Niech przyszła rzeczywista obserwacja $Y$ ma skończony
+drugi moment i niech $\mathcal D$ będzie sigma-algebrą
+dostępnych danych. Wśród $\mathcal D$-mierzalnych
+predyktorów $A\in L^2$ jedynym minimalizatorem
+$\E(Y-A)^2$ z dokładnością do zbiorów prawdopodobieństwa
+zero jest $m=\E(Y\mid\mathcal D)$. Ponadto
+\[
+ \E(Y-A)^2=\E\Var(Y\mid\mathcal D)+\E(m-A)^2.
+\]
+\end{stwierdzenie}
+\begin{proof}
+Rozwijamy $(Y-A)^2=(Y-m)^2+(m-A)^2+2(Y-m)(m-A)$.
+Wyraz mieszany ma wartość oczekiwaną zero, gdyż
+$m-A$ jest $\mathcal D$-mierzalna i
+$\E(Y-m\mid\mathcal D)=0$. Wszystkie iloczyny są
+całkowalne z nierówności Cauchy'ego--Schwarza. Pierwszy
+składnik po uśrednieniu wynosi $\E\Var(Y\mid\mathcal D)$,
+a drugi nieujemny jest równy zero tylko wtedy, gdy $A=m$
+prawie na pewno. To daje również warunkową optymalność, ponieważ po
+warunkowaniu względem $\mathcal D$ pierwsza reszta ma
+wartość oczekiwaną $\Var(Y\mid\mathcal D)$, druga jest
+$\mathcal D$-mierzalna, a składnik mieszany znika p.n.
+\end{proof}
 
 \section{Rozkład parametru a rozkład przyszłych obserwacji}
 Niech $\lambda$ oznacza intensywność awarii na godzinę,
@@ -195,7 +278,9 @@ $S(Q,Y)=-\log q_Y$. Wówczas
 =\sum_{j:p_j>0}p_j\log\frac{p_j}{q_j}
 = D_{\mathrm{KL}}(P\Vert Q)\ge0,
 \]
-a równość zachodzi dokładnie, gdy $Q=P$.
+a równość zachodzi dokładnie, gdy $Q=P$. Jeżeli dla któregoś
+$j$ mamy $p_j>0=q_j$, strata oczekiwana jest $+\infty$
+i prognoza nie jest optymalna (przy konwencji $-\log0=+\infty$).
 \end{twierdzenie}
 \begin{proof}
 Pierwsza równość to bezpośrednie odjęcie skończonych sum.
@@ -206,6 +291,61 @@ $\sum_{p_j>0}p_j\log(q_j/p_j)
 Jeśli zachodzi równość, to każdy składnik wymusza
 $q_j=p_j$ dla $p_j>0$; normalizacja wymusza też
 $q_j=0$ poza nośnikiem $P$.
+\end{proof}
+
+
+\begin{twierdzenie}[Wielokategorialna strata Briera]
+Niech $Y\in\{1,\ldots,k\}$ ma rozkład $p=(p_1,\ldots,p_k)$.
+Dla prognozy probabilistycznej $q=(q_1,\ldots,q_k)$
+niech $S(q,Y)=\sum_j(q_j-\ind{\{Y=j\}})^2$. Wtedy
+\[
+ \E_p S(q,Y)=\sum_j(q_j-p_j)^2+1-\sum_jp_j^2.
+\]
+Jedynym minimizatorem ryzyka na simpleksie prawdopodobieństw
+jest prawdziwy wektor $p$.
+\end{twierdzenie}
+\begin{proof}
+Dla każdego $j$ wskaźnik jest zmienną Bernoulliego o średniej
+$p_j$; z twierdzenia~\ref{thm:brier} otrzymujemy
+$(q_j-p_j)^2+p_j(1-p_j)$. Sumowanie daje wzór, a
+pierwsza suma jest zerowa wtedy i tylko wtedy, gdy $q=p$.
+Nie potrzeba niezależności wskaźników różnych kategorii.
+\end{proof}
+
+\begin{twierdzenie}[Całkowa ocena rozkładu predykcyjnego]
+Niech $Y$ ma dystrybuantę $F$ na $\R$ i skończony pierwszy
+moment. Dla prognozowanej dystrybuanty $G$ o skończonym
+pierwszym momencie zdefiniujmy stratę CRPS
+(continuous ranked probability score)
+\[
+ S(G,Y)=\int_\R (G(t)-\ind{\{Y\le t\}})^2\,\dd\lambda_1(t).
+\]
+Wtedy
+\[
+ \E_F S(G,Y)=
+ \int_\R(G(t)-F(t))^2\,\dd\lambda_1(t)
+ +\int_\R F(t)(1-F(t))\,\dd\lambda_1(t).
+\]
+Jedynym rozkładem minimalizującym oczekiwaną stratę jest $F$.
+\end{twierdzenie}
+\begin{proof}
+Dla każdego $t$ wskaźnik $\ind{\{Y\le t\}}$ ma rozkład
+Bernoulliego z parametrem $F(t)$. Twierdzenie~\ref{thm:brier}
+oraz Tonelli dla nieujemnej całki dają wzór bez wstępnego
+założenia o skończoności.
+Aby ją wykazać, niech $Y'$ ma dystrybuantę $G$.
+Dla $t<0$ mamy $|G(t)-F(t)|^2\le F(t)+G(t)$ oraz
+$F(t)(1-F(t))\le F(t)$. Dla $t\ge0$ analogicznie
+$|G(t)-F(t)|^2\le(1-F(t))+(1-G(t))$ i
+$F(t)(1-F(t))\le1-F(t)$. Całki tych ogonów są skończone
+z $\E|Y|+\E|Y'|<\infty$ (wzór ogonowy dla pierwszego
+momentu z twierdzenia Tonellego).
+Minimalizacja wymaga, by pierwsza całka była zerowa,
+czyli $F(t)=G(t)$ dla $\lambda_1$-prawie każdego $t$.
+Dystrybuanty są prawostronnie ciągłe, stąd równość
+w każdym $t$: jeśli różnią się w jednym punkcie,
+to z prawostronnej ciągłości różnią się o dodatnią
+wartość na pewnym przedziale na prawo od niego.
 \end{proof}
 
 \begin{uwaga}[Walidacja predykcji]
@@ -266,6 +406,68 @@ To konkretny powód, aby nie interpretować automatycznie PPC
 jako standardowej wartości p z gwarancją poziomu testu.
 \end{przyklad}
 
+
+\begin{twierdzenie}[Ograniczenie kalibracji posteriorowej wartości p]
+\label{thm:rp4-19-ppp-bound}
+Niech właściwy model wspólny obejmuje $(\Theta,X,X^{\rm rep})$,
+gdzie przy ustalonym $\Theta=\theta$ dane $X,X^{\rm rep}$
+są niezależne o tym samym prawie. Niech realna mierzalna
+statystyka rozbieżności $T(X,\Theta)$ ma warunkowo ciągły
+rozkład dla $\pi$-prawie każdego $\theta$.
+Zdefiniujmy
+$U=P(T(X^{\rm rep},\Theta)\ge T(X,\Theta)\mid X,\Theta)$
+oraz $q(X)=\E(U\mid X)$. Wtedy w rozkładzie predykcyjnym
+przed obserwacją $\E q(X)=1/2$ i dla $0<\alpha<1$
+\[
+ P(q(X)\le\alpha)\le\min(1,2\alpha).
+\]
+Nie można ogólnie zastąpić prawej strony przez $\alpha$.
+\end{twierdzenie}
+\begin{proof}
+Dla ustalonego $\theta$ wartość $U$ ma rozkład jednostajny
+na $(0,1)$ z ciągłości dystrybuanty statystyki i
+twierdzenia o transformacji wartości p
+(zob. rozdział~\ref{ch:testing}). Uśrednienie po właściwym
+priorze nie zmienia tego rozkładu, więc $\E U=1/2$,
+a reguła wieży daje $\E q=1/2$.
+Niech $A=\{q(X)\le\alpha\}$, $a=P(A)$.
+Mamy $\E(U\ind A)=\E(q(X)\ind A)\le\alpha a$.
+Z drugiej strony, z twierdzenia Tonellego dla całki ogonowej
+\[
+ \E(U\ind A)=\int_0^1P(A\cap\{U>t\})\,\dd\lambda_1(t)
+ \ge\int_0^a(a-t)\,\dd\lambda_1(t)=a^2/2,
+\]
+ponieważ $P(A\cap\{U>t\})\ge a-P(U\le t)=a-t$.
+Jeżeli $a>0$, dzielimy $a^2/2\le\alpha a$ przez $a$.
+Dla $a=0$ teza jest oczywista.
+\end{proof}
+
+\begin{przyklad}[Posteriorowa wartość p może być antykonserwatywna]
+Niech $\Theta$ i $X$ będą niezależne jednostajne na $(0,1)$,
+a $X^{\rm rep}$ warunkowo względem $\Theta$ niech będzie
+niezależną kopią $X$. Wprowadźmy mierzalną funkcję
+\[
+ T(x,\theta)=\tfrac12\lfloor2x\rfloor+
+ \tfrac12\{2x-\lfloor2x\rfloor+\theta\},
+\]
+gdzie $\{u\}=u-\lfloor u\rfloor$ to część ułamkowa.
+Dla ustalonego $\theta$ i przy $X<1/2$ pierwszy składnik
+jest zero, a część ułamkowa jest jednostajna na $(0,1)$:
+jest to przesunięcie modulo $1$ jednostajnej zmiennej.
+Przy $X\ge1/2$ analogicznie pierwszy składnik wynosi $1/2$.
+W obu przypadkach rozkład jednostajny na odpowiedniej
+połowie i wagi $1/2$ dają łącznie standardowy rozkład
+jednostajny $T(X,\theta)$. Zatem $U=1-T(X,\Theta)$.
+Posterior $\Theta$ przy $X=x$ pozostaje jednostajny,
+zatem część ułamkowa ma średnią $1/2$ także po
+warunkowaniu względem $X=x$. Wobec tego
+$q(x)=3/4$ dla $x<1/2$ i $q(x)=1/4$ dla $x\ge1/2$.
+Stąd $P(q\le1/4)=1/2>1/4$ i ograniczenie $2\alpha$
+z poprzedniego twierdzenia jest tutaj osiągnięte.
+Przykład dotyczy rozbieżności zależnej od parametru,
+często używanej w sprawdzeniach posteriorowo-predykcyjnych.
+\end{przyklad}
+
 \begin{stwierdzenie}[Rozkład predykcyjny beta--dwumianowy przed obserwacją]
 \label{prop:prior-predictive-betabinomial}
 Niech $p\sim\operatorname{Beta}(a,b)$, $a,b>0$,
@@ -306,7 +508,7 @@ Ile awarii będzie w kolejnej partii? & Rozkład posterior predictive, jego ogon
 Jak dobrać zapas? & Kwantyl predykcyjny przy asymetrycznej stracie & Rzeczywiste koszty braków i nadmiaru.\\
 Który model lepiej prognozuje? & Brier lub log-loss na danych testowych & Przeciek danych i zależność czasowa.\\
 Czy model jest wiarygodny? & PPC, diagnostyka reszt, walidacja predykcyjna & PPC nie jest automatycznie testem poziomu $\alpha$.\\
-Czy mamy gwarancję pokrycia dla każdego parametru? & Klasyczny przedział ufności, np. Wilsona & Rodzaj gwarancji i założenia losowania.\\
+Czy mamy gwarancję pokrycia dla każdego parametru? & Dokładny przedział ufności, np. Cloppera--Pearsona & Rodzaj gwarancji i założenia losowania.\\
 \bottomrule
 \end{tabular}
 \end{center}
@@ -321,7 +523,7 @@ post_a, post_b = a + defects, b + n - defects
 print("Posterior mean:", post_a / (post_a + post_b))
 print("95% credible interval:", beta.ppf([0.025, 0.975], post_a, post_b))
 
-# Defects in the next ten independent devices.
+# Defects in ten future devices, independent given p.
 future_n = 10
 print("P(no defects):", betabinom.pmf(0, future_n, post_a, post_b))
 print("P(at least two defects):", betabinom.sf(1, future_n, post_a, post_b))
@@ -338,7 +540,7 @@ threshold = false_alarm / (false_alarm + missed_event)
 print("Alarm threshold:", threshold, "Warn:", prob_3plus > threshold)
 \end{lstlisting}
 
-\begin{zadanie}[Rezerwa dla nierównej straty]
+\begin{przyklad}[Rezerwa dla nierównej straty]
 W posteriorze $p\mid x\sim\operatorname{Beta}(8,94)$ chcemy
 podać jedną liczbę reprezentującą $p$. Za jednostkową wartość
 niedoszacowania płacimy dziewięć razy więcej niż za przeszacowanie.
@@ -348,7 +550,7 @@ liniowej o $\tau=9/(9+1)=0{,}9$. Twierdzenie
 \ref{thm:bayes-quantile-loss} daje $F_{\operatorname{Beta}(8,94)}^{-1}(0{,}9)$.
 Średnia $8/102$ minimalizowałaby inną, kwadratową stratę,
 więc nie jest tu rozwiązaniem zadania decyzyjnego.
-\end{zadanie}
+\end{przyklad}
 
 % ================================================================
 % ROZDZIAL 20 -- BAYESOWSKIE TESTOWANIE HIPOTEZ

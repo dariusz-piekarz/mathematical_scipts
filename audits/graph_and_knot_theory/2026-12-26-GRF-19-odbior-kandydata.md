@@ -1,0 +1,11 @@
+# GRF-19 — laplasjan, twierdzenie Kirchhoffa i sieci elektryczne
+
+Bazowy GW-08 `001ffcf1c760433982f3d9fcafea0e748184e081`; GRF-19 `bfd9716b468ceccfdb7f0a4a8fd7bafe88bc5014`. Zachowano wszystkie 23 dowody, 11 przykładów, 4 TikZ, 9 definicji, 14 twierdzeń, 3 stwierdzenia, 6 wniosków, 34 etykiety. Trzy rejestracje HTML przy niezmienionych kotwicach: gw_08_cycle_spectrum.html (`sec:tg-spectrum-tree`), gw_08_kirchhoff.html (`thm:tg-kirchhoff`), gw_08_hodge.html (`thm:tg-hodge-harmonic`). Stary GW-08 aktywny.
+
+Pełny zakres zachowany: laplasjan i energia, harmoniczność, zasada maksimum i zagadnienie Dirichleta, operatory Hodge'a na grafie, macierzowo-drzewowe twierdzenie Kirchhoffa i wersja spektralna, lasy ukorzenione, efektywna rezystancja, zasada Thomsona i monotoniczność Rayleigha, luka spektralna, dyfuzja i półgrupa, operator Greena, laplasjan znormalizowany względem miary wierzchołkowej. W DGR-05 powołać istniejącą ogólną teorię grafowego operatora, nie kopiować dowodów, a rozwijać operatory na kompleksach i metryczne struktury.
+
+Pierwszy odczyt delty M/DG-01: trzy odsyłacze (dwa do GW-43, jeden do GW-51) zamieniono na kwalifikowane cele. Rozróżnienie kombinatorycznego laplasjanu i znormalizowanego w przypadku d-regularnym zachowuje skalowanie wartości własnych; po integracji odsyłacze prowadzą do GRF-20. Ostatnie odesłanie o krzywiźnie grafu prowadzi do przyszłego DGR-07. Drugi odczyt delty M/DG-01/R3/S3: wszystkie hipotezy i kroki rozumowań identyczne; w tytule odzwierciedlono zakres widma, drzew i rezystancji. E3: wszystkie jedenaście przykładów zachowane. Sprawdzono siedem zapisów całkowych w części operatora Greena i rezystancji: granice 0–∞, zmienna t i dt, całka niewłaściwa Riemanna (macierzowa/po elementach) wprowadzona jawnie, zbieżność wykazana normą operatorową. Brak zmian matematycznych.
+
+Test `grf/test_grf19_preservation.py`: wszystkie bloki identyczne, 34/34 etykiety, trzy kotwice interaktywne i siedem całek, kwalifikowane cele istniejące, 424 jednoznaczne etykiety GRF-01–19, lokalne odsyłacze rozwiązane. Kontrole terminologiczne 0 naruszeń.
+
+Izolowany PDF 176 stron, SHA-256 `b9be0b716beeaf317970e2d987cf3d48e3fee3feeed63ab09d422eae31e8d03c`; spis i strony 161–176 przejrzane, log czysty. Odbiór merytoryczny migracji i techniczny kandydata PASS. Pełny odbiór produkcyjny po integracji.

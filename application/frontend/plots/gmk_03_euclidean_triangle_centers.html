@@ -1,0 +1,111 @@
+<!doctype html>
+<html lang="pl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Trójkąt euklidesowy — charakterystyczne proste i punkty</title>
+<style>
+*{box-sizing:border-box}body{margin:0 auto;padding:10px;max-width:1000px;color:#172437;background:white;font:16px system-ui}h1{font-size:1.22rem;margin:0 0 .4rem}p{line-height:1.4;margin:.4rem 0}button,select{font:inherit;margin:3px;padding:5px;border:1px solid #8195ac;border-radius:6px;background:#f8fafc;color:#172437}fieldset{border:1px solid #d9e3eb;border-radius:8px;margin:.45rem 0;padding:.4rem .7rem}#options{display:flex;flex-wrap:wrap;gap:.45rem 1rem}#options label{display:flex;align-items:center;gap:.3rem;white-space:nowrap}input[type=checkbox]{accent-color:#2563eb}.swatch{width:24px;border-top:3px solid var(--color);display:inline-block}#plot{width:100%;height:auto;max-height:490px;background:#f8fafc;border:1px solid #d9e3eb;border-radius:6px;touch-action:none;display:block;margin:auto}#plot text{font:13px system-ui;paint-order:stroke;stroke:#f8fafc;stroke-width:3px;stroke-linejoin:round;pointer-events:none}#plot .vertex{cursor:grab}#plot .vertex:active{cursor:grabbing}#info{font-weight:600}small{display:block;color:#475569}button:focus-visible,select:focus-visible,input:focus-visible{outline:2px solid #2563eb;outline-offset:2px}@media(max-width:620px){body{font-size:14px}#options{gap:.3rem .6rem}#plot text{font-size:19px}}
+</style></head>
+<body><h1>Trójkąt euklidesowy — charakterystyczne proste i punkty</h1>
+<p>Przeciągaj wierzchołki A, B i C lub wybierz typ trójkąta. Włączaj niezależnie poszczególne rodzaje prostych i ich punkty wspólne.</p>
+<label>Typ trójkąta <select id="preset"><option value="acute">Ostrokątny różnoboczny</option><option value="right">Prostokątny</option><option value="obtuse">Rozwartokątny</option><option value="isosceles">Równoramienny</option><option value="equilateral">Równoboczny</option><option value="custom" disabled>Własny</option></select></label>
+<button id="fit">Dopasuj widok do punktów</button><button id="reset">Przywróć widok</button>
+<fieldset id="options"><legend>Widoczne konstrukcje</legend></fieldset>
+<svg id="plot" viewBox="0 0 720 490" role="img" aria-label="Interaktywny trójkąt euklidesowy z charakterystycznymi prostymi i środkami">
+<defs><clipPath id="clip"><rect x="2" y="2" width="716" height="486" rx="4"/></clipPath></defs><g id="drawing" clip-path="url(#clip)"></g>
+</svg>
+<p id="info" aria-live="polite"></p><small id="status"></small>
+<small>Kolorowa linia ciągła przedstawia odpowiedni odcinek lub widoczną część symetralnej, a linia przerywana przedłużenie prostej. Szare przerywane odcinki wskazują przedłużenia boków do spodków wysokości. Symediana jest prostą, a punkt S na boku wyznacza jej kierunek.</small>
+<script id="math">
+"use strict";
+const add=(a,b)=>a.map((x,i)=>x+b[i]),sub=(a,b)=>a.map((x,i)=>x-b[i]),mul=(a,k)=>a.map(x=>x*k);
+const dot=(a,b)=>a[0]*b[0]+a[1]*b[1],cross=(a,b)=>a[0]*b[1]-a[1]*b[0],norm=a=>Math.hypot(...a),perp=a=>[-a[1],a[0]];
+const mix=(a,b,t)=>add(a,mul(sub(b,a),t)),ang=(v,w)=>Math.atan2(Math.abs(cross(v,w)),dot(v,w))*180/Math.PI;
+function triangleData(v){
+ const lengths=v.map((_,i)=>norm(sub(v[(i+2)%3],v[(i+1)%3]))),[a,b,c]=lengths,[A,B,C]=v;
+ const u=sub(B,A),w=sub(C,A),D=2*cross(u,w);
+ const G=mul(add(add(A,B),C),1/3);
+ const O=add(A,[(dot(u,u)*w[1]-dot(w,w)*u[1])/D,(u[0]*dot(w,w)-w[0]*dot(u,u))/D]);
+ const H=sub(mul(G,3),mul(O,2));
+ const bary=weights=>mul(v.reduce((s,p,i)=>add(s,mul(p,weights[i])),[0,0]),1/weights.reduce((s,x)=>s+x,0));
+ const I=bary(lengths),L=bary(lengths.map(x=>x*x));
+ const feet=v.map((p,i)=>{
+   const j=(i+1)%3,k=(i+2)%3,q=v[j],r=v[k],e=sub(r,q),t=dot(sub(p,q),e)/dot(e,e);
+   const ratio=lengths[k]/lengths[j];
+   return {M:mix(q,r,.5),D:mix(q,r,ratio/(1+ratio)),S:mix(q,r,ratio*ratio/(1+ratio*ratio)),T:mix(q,r,t),t};
+ });
+ const angles=v.map((p,i)=>ang(sub(v[(i+1)%3],p),sub(v[(i+2)%3],p)));
+ return {G,O,H,I,L,feet,angles,lengths};
+}
+</script>
+<script>
+const kinds=[
+ {id:'median',name:'Środkowe · G',color:'#2563eb',foot:'M',center:'G',label:'środek ciężkości'},
+ {id:'bisector',name:'Dwusieczne · I',color:'#07855d',foot:'D',center:'I',label:'środek okręgu wpisanego'},
+ {id:'perpbisector',name:'Symetralne · O',color:'#cf661e',foot:'M',center:'O',label:'środek okręgu opisanego'},
+ {id:'altitude',name:'Wysokości · H',color:'#b82c54',foot:'T',center:'H',label:'ortocentrum'},
+ {id:'symmedian',name:"Symediany · L",color:'#9039b5',foot:'S',center:'L',label:"punkt Lemoine'a"}
+];
+const presets={acute:[[-2.2,-1.15],[2,-.8],[.25,1.9]],right:[[-2,-1.2],[2,-1.2],[-2,1.7]],obtuse:[[-2,-1],[2,-1],[-1.2,.25]],isosceles:[[-1.8,-1.3],[1.8,-1.3],[0,2]],equilateral:[[-1.8,-1.1],[1.8,-1.1],[0,-1.1+Math.sqrt(3)*1.8]]};
+const clone=v=>v.map(p=>p.slice()),svg=document.getElementById('plot'),group=document.getElementById('drawing'),options=document.getElementById('options');
+let vertices=clone(presets.acute), view={x:0,y:.25,scale:85},drag=-1;
+for(const k of kinds){const label=document.createElement('label');label.innerHTML='<input type="checkbox" id="'+k.id+'" '+(k.id==='median'?'checked':'')+'><span class="swatch" style="--color:'+k.color+'"></span>'+k.name;options.append(label);label.querySelector('input').onchange=render;}
+const enabled=()=>kinds.filter(k=>document.getElementById(k.id).checked);
+function screen(p){return [360+(p[0]-view.x)*view.scale,245-(p[1]-view.y)*view.scale]}
+function world(p){return [view.x+(p[0]-360)/view.scale,view.y-(p[1]-245)/view.scale]}
+function elem(tag,attrs){const node=document.createElementNS('http://www.w3.org/2000/svg',tag);for(const [k,v] of Object.entries(attrs))node.setAttribute(k,v);group.append(node);return node}
+function line(a,b,color,width=2,dash=''){
+ const [x1,y1]=screen(a),[x2,y2]=screen(b);elem('line',{x1,y1,x2,y2,stroke:color,'stroke-width':width,'stroke-dasharray':dash,'stroke-linecap':'round','pointer-events':'none'});
+}
+function support(p,d,color,dashed=true){let dir=mul(d,1/norm(d)),span=15*(Math.hypot(720,490)/view.scale+norm(sub(p,[view.x,view.y])));line(sub(p,mul(dir,span)),add(p,mul(dir,span)),color,dashed?1.5:2,dashed?'6 6':'');}
+function mark(p,color,r=4,fill='white'){ const [cx,cy]=screen(p);return elem('circle',{cx,cy,r,stroke:color,fill,'stroke-width':2,'pointer-events':'none'}) }
+function text(p,s,color,dx=7,dy=-8){const [x,y]=screen(p),el=elem('text',{x:x+dx,y:y+dy,fill:color});el.textContent=s}
+const visible=p=>{const [x,y]=screen(p);return x>10&&x<710&&y>10&&y<480};
+function render(){
+ group.replaceChildren();
+ const d=triangleData(vertices),ks=enabled();
+ const corners=vertices.map(screen);
+ elem('polygon',{points:corners.map(p=>p.join(',')).join(' '),fill:'#d7e9f8',opacity:'.6',stroke:'#324960','stroke-width':2.5});
+ for(const k of ks){
+  for(let i=0;i<3;i++){
+   const p=vertices[i],q=vertices[(i+1)%3],r=vertices[(i+2)%3],f=d.feet[i],z=f[k.foot];
+   if(k.id==='perpbisector'){support(z,perp(sub(r,q)),k.color,false);}
+   else{
+    // At a right angle the altitude segment may collapse; its supporting line is still defined.
+    const direction=k.id==='altitude'?perp(sub(r,q)):sub(z,p);
+    if(k.id==='altitude'||k.id==='symmedian')support(p,direction,k.color);
+    else if(k.id==='bisector'){let t=mul(direction,18*(Math.hypot(720,490)/view.scale+norm(sub(p,[view.x,view.y])))/norm(direction));line(z,add(p,t),k.color,1.5,'6 6')}
+    line(p,z,k.color,2.5);
+    if(k.id==='altitude'&&f.t<0)line(q,z,'#718096',1.8,'5 5');
+    if(k.id==='altitude'&&f.t>1)line(r,z,'#718096',1.8,'5 5');
+   }
+   mark(z,k.color,3);
+  }
+ }
+ // Coincident centers have a combined label.
+ const clusters=[];
+ for(const k of ks){
+  const pt=d[k.center];const match=clusters.find(e=>norm(sub(e.p,pt))<1e-8);
+  if(match){match.names.push(k.center);match.desc.push(k.label)}
+  else clusters.push({p:pt,names:[k.center],desc:[k.label],color:k.color});
+ }
+ const labelPositions=[];for(const cl of clusters){const m=mark(cl.p,cl.color,5,cl.color);m.setAttribute('aria-label',cl.desc.join(', '));const el=document.createElementNS('http://www.w3.org/2000/svg','title');el.textContent=cl.desc.join(', ');m.append(el);const [sx,sy]=screen(cl.p);let dy=-12;while(labelPositions.some(([x,y])=>Math.abs(x-sx)<50&&Math.abs(y-(sy+dy))<16))dy-=17;labelPositions.push([sx,sy+dy]);text(cl.p,cl.names.join(' = '),cl.color,9,dy);}
+ vertices.forEach((p,i)=>{const [cx,cy]=screen(p),node=elem('circle',{cx,cy,r:8,stroke:'#fff','stroke-width':2,fill:'#172437',class:'vertex','data-index':i});node.setAttribute('aria-label','Przeciągnij wierzchołek '+'ABC'[i]);text(p,'ABC'[i],'#172437',-15,20)});
+ const max=Math.max(...d.angles),type=Math.abs(max-90)<.05?'prostokątny':max>90?'rozwartokątny':'ostrokątny';
+ document.getElementById('info').textContent='Trójkąt '+type+' · α = '+d.angles[0].toFixed(1)+'° · β = '+d.angles[1].toFixed(1)+'° · γ = '+d.angles[2].toFixed(1)+'°';
+ const outside=ks.filter(k=>!visible(d[k.center])).map(k=>k.center);
+ const extend=d.feet.map((f,i)=>f.t<-.00001||f.t>1.00001?'ABC'[i]:null).filter(Boolean);
+ document.getElementById('status').textContent=(extend.length&&ks.some(k=>k.id==='altitude')?'Spodki wysokości z '+extend.join(', ')+' leżą na przedłużeniach boków. ':'')+(outside.length?'Poza widokiem: '+outside.join(', ')+'. Użyj przycisku „Dopasuj widok do punktów”.':'');
+}
+function fit(){
+ let d=triangleData(vertices),ps=[...vertices,...enabled().map(k=>d[k.center])];if(enabled().some(k=>k.id==='altitude'))ps.push(...d.feet.map(f=>f.T));
+ let minx=Math.min(...ps.map(p=>p[0])),maxx=Math.max(...ps.map(p=>p[0])),miny=Math.min(...ps.map(p=>p[1])),maxy=Math.max(...ps.map(p=>p[1]));
+ view={x:(minx+maxx)/2,y:(miny+maxy)/2,scale:Math.min(95,620/Math.max(.1,maxx-minx),400/Math.max(.1,maxy-miny))};render();
+}
+function reset(){view={x:0,y:.25,scale:85};render()}
+document.getElementById('fit').onclick=fit;document.getElementById('reset').onclick=reset;
+document.getElementById('preset').onchange=e=>{if(presets[e.target.value]){vertices=clone(presets[e.target.value]);reset()}};
+function mouse(e){let p=svg.createSVGPoint();p.x=e.clientX;p.y=e.clientY;let q=p.matrixTransform(svg.getScreenCTM().inverse());return world([Math.max(20,Math.min(700,q.x)),Math.max(20,Math.min(470,q.y))])}
+svg.onpointerdown=e=>{let i=e.target.getAttribute('data-index');if(i!==null&&e.button===0){drag=+i;svg.setPointerCapture(e.pointerId);e.preventDefault()}};
+svg.onpointermove=e=>{if(drag<0)return;let p=mouse(e),v=clone(vertices);v[drag]=p;let lengths=v.map((a,i)=>norm(sub(a,v[(i+1)%3])));if(Math.min(...lengths)*view.scale<24||Math.abs(cross(sub(v[1],v[0]),sub(v[2],v[0])))/Math.max(...lengths)*view.scale<15)return;vertices=v;document.getElementById('preset').value='custom';render()};
+svg.onpointerup=svg.onpointercancel=()=>{drag=-1};
+render();
+</script></body></html>

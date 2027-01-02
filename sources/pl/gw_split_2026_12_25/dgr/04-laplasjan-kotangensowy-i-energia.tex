@@ -1,0 +1,926 @@
+\chapter{Laplasjan kotangensowy, energia i krzywizna średnia}
+\label{ch:dgr-cotangent-metric}
+
+Energia funkcji odcinkowo afinicznych na metrycznej
+triangulacji prowadzi do macierzy sztywności.
+Porównamy ją z grafowym laplasjanem, rozróżnimy
+dodatniość energii od dodatniości wag, a także
+macierz masy wynikającą z dokładnego całkowania
+od pola przypisanego wierzchołkowi. Rozdział
+kończy pierwsza wariacja pola wielościennej
+powierzchni w przestrzeni euklidesowej.
+
+\section{Laplasjan kotangensowy i energia Dirichleta}
+\label{sec:gw-cotangent-laplacian}
+
+Wróćmy do skończonej metrycznej triangulacji
+powierzchni $K$ i oznaczeń $V,E,F$ z rozdziału \ref{ch:gw-discrete-surface-geometry}.
+W szczególności nie zakładamy, że triangulacja jest
+triangulacją Delaunaya.
+
+\begin{definicja}[Wagi kotangensowe i operator]
+\label{def:gw-cotangent-weights}
+Dla krawędzi $e=uv\in E$ definiujemy wagę
+\[
+w_{uv}=\frac12\sum_{\substack{\sigma\in F\\e\subset\sigma}}
+       \cot\gamma_{\sigma,e},
+\]
+gdzie $\gamma_{\sigma,e}$ oznacza kąt trójkąta
+$\sigma$ przeciwległy do boku $e$.
+Dla krawędzi wewnętrznej są dwa takie kąty,
+dla krawędzi brzegu jeden. Wagi są symetryczne
+($w_{uv}=w_{vu}$), lecz nie muszą być dodatnie.
+Dla funkcji $f\colon V\to\mathbb R$ określamy
+\[
+(Lf)(v)=\sum_{u:\,uv\in E}w_{uv}(f(v)-f(u)),
+\qquad
+(\Delta_h f)(v)=\frac{(Lf)(v)}{A_v}.
+\]
+Macierz operatora $L$ w bazie funkcji wskaźnikowych
+wierzchołków nazywamy macierzą sztywności
+laplasjanu kotangensowego i oznaczamy także przez $L$.
+Operator $\Delta_h$ jest jego znormalizowaną
+wersją barycentryczną.
+Przyjmujemy zatem znak operatora dodatniego
+półokreślonego, zgodny z konwencją laplasjanu
+grafowego w rozdziale \atlasref{GW-08::ch:tg-laplacian}{o laplasjanie grafowym}.
+\end{definicja}
+
+Dla wewnętrznej krawędzi w triangulacji Delaunaya
+w płaszczyźnie twierdzenie
+\ref{thm:gw-voronoi-delaunay} daje geometryczną
+interpretację $w_{uv}=\ell^*(uv)/\ell(uv)$.
+W ogólnej metrycznej triangulacji wewnętrzny
+warunek kątowy z nierównością $\alpha+\beta\leq\pi$
+implikuje nieujemność wagi na danej krawędzi.
+Waga krawędzi brzegu może być ujemna, jeśli
+przeciwległy kąt jest rozwarty.
+
+Każda funkcja $f\colon V\to\mathbb R$
+ma jednoznaczne ciągłe przedłużenie odcinkowo
+afiniczne $\widetilde f\colon|K|\to\mathbb R$.
+Rzeczywiście, definiujemy je za pomocą współrzędnych
+barycentrycznych na każdym trójkącie, a na wspólnej
+krawędzi oba wzory są tym samym liniowym
+przedłużeniem dwóch wartości końcowych.
+Niech $\lambda_{2,\sigma}$ oznacza dwuwymiarową
+miarę Lebesgue'a w euklidesowej płaszczyźnie
+realizacji $\sigma$, przeniesioną na ten trójkąt.
+Gradient $\nabla_\sigma\widetilde f$ liczymy
+w tej płaszczyźnie.
+
+\begin{twierdzenie}[Wzór kotangensowy dla energii Dirichleta]
+\label{thm:gw-cotan-energy}
+Dla funkcji $f,g\colon V\to\mathbb R$ zachodzi
+\[
+\begin{aligned}
+\sum_{\sigma\in F}\int_\sigma
+\langle \nabla_\sigma\widetilde f(x),
+        \nabla_\sigma\widetilde g(x)\rangle\,
+                  d\lambda_{2,\sigma}(x)
+&=\sum_{uv\in E} w_{uv}(f(u)-f(v))(g(u)-g(v))\\
+&=\sum_{v\in V}f(v)(Lg)(v).
+\end{aligned}
+\]
+W sumie po $E$ każdą nieskierowaną krawędź
+uwzględniamy dokładnie raz. W szczególności
+energia Dirichleta
+\[
+\mathcal E(f)=\frac12\sum_{\sigma\in F}\int_\sigma
+       \|\nabla_\sigma\widetilde f(x)\|^2
+       d\lambda_{2,\sigma}(x)
+       =\frac12\sum_{uv\in E}w_{uv}(f(u)-f(v))^2
+\]
+jest nieujemna, nawet jeśli niektóre wagi są ujemne.
+\end{twierdzenie}
+\begin{proof}
+Dla pojedynczego trójkąta $\sigma$ o wierzchołkach
+$i,j,k$ zapiszmy $\varphi_i,\varphi_j,\varphi_k$
+na oznaczenie jego trzech funkcji barycentrycznych.
+Są to funkcje afiniczne przyjmujące wartość $1$
+w odpowiadającym im wierzchołku i $0$ przy
+pozostałych dwóch, a ich suma wynosi $1$.
+Gradient $\nabla\varphi_i$ jest prostopadły
+do boku przeciwległego do $i$ i skierowany do $i$,
+jego długość jest odwrotnością wysokości z $i$,
+czyli $\ell(jk)/(2A_\sigma)$.
+Analogicznie dla $j$ mamy długość
+$\ell(ik)/(2A_\sigma)$. Kąt pomiędzy tymi
+wektorami wynosi $\pi-\gamma_k$, gdzie
+$\gamma_k$ jest kątem przy wierzchołku $k$.
+Korzystając z wzoru
+$2A_\sigma=\ell(jk)\ell(ik)\sin\gamma_k$,
+otrzymujemy dla $i\ne j$
+\[
+\begin{aligned}
+\int_\sigma\langle\nabla\varphi_i(x),
+                 \nabla\varphi_j(x)\rangle\,
+                 d\lambda_{2,\sigma}(x)
+&=-\frac{\ell(jk)\ell(ik)\cos\gamma_k}{4A_\sigma}\\
+&=-\tfrac12\cot\gamma_k.
+\end{aligned}
+\]
+Macierz $S^\sigma$ tych iloczynów skalarnych
+zintegrowanych po trójkącie ma sumy wierszy zero,
+ponieważ $\nabla(\varphi_i+\varphi_j+\varphi_k)=0$.
+Jest też symetryczna. Oznacza to, że jej elementy
+diagonalne są przeciwieństwami sum pozostałych
+elementów odpowiednich wierszy.
+
+Mamy $\widetilde f|_\sigma=\sum_{i\in\sigma}f(i)\varphi_i$
+i analogicznie dla $g$. Po rozwinięciu iloczynu
+gradientów i wykorzystaniu struktury macierzy
+$S^\sigma$ otrzymujemy
+\[
+\int_\sigma\langle\nabla_\sigma\widetilde f(x),
+        \nabla_\sigma\widetilde g(x)\rangle
+        d\lambda_{2,\sigma}(x)
+=\sum_{\substack{\{i,j\}\subset\sigma\\i\ne j}}
+\tfrac12\cot\gamma_{\sigma,ij}
+    (f(i)-f(j))(g(i)-g(j)),
+\]
+gdzie sumujemy po nieuporządkowanych parach.
+Sumując po trójkątach, zbieramy wyrazy dla każdej
+krawędzi, co zgodnie z definicją
+\ref{def:gw-cotangent-weights} daje pierwszą równość.
+Drugą równość dostajemy, grupując w sumie
+$\sum_v f(v)(Lg)(v)$ dwa składniki odpowiadające
+każdej krawędzi nieskierowanej. Dla $g=f$
+lewa strona jest sumą całek z kwadratów norm
+gradientów, co daje nieujemność energii.
+\end{proof}
+
+\begin{wniosek}[Samoadiungowanie i jądro]
+\label{cor:gw-cotan-kernel}
+Operator $L$ jest samoadiungowany i dodatni
+półokreślony względem zwykłego iloczynu skalarnego
+na $\mathbb R^V$. Operator $\Delta_h$ jest
+samoadiungowany i dodatni półokreślony względem
+ważonego iloczynu skalarnego
+\[
+\langle f,g\rangle_A=\sum_{v\in V}A_v f(v)g(v).
+\]
+Jądra obu operatorów składają się dokładnie
+z funkcji stałych.
+\end{wniosek}
+\begin{proof}
+Symetria prawej strony twierdzenia
+\ref{thm:gw-cotan-energy} względem $f,g$
+oraz nieujemność dla $f=g$ dają obie
+własności $L$. Ponadto
+$\langle f,\Delta_hg\rangle_A=\sum_v f(v)(Lg)(v)$
+i $A_v>0$, więc to samo zachodzi dla $\Delta_h$
+w ważonym iloczynie skalarnym.
+Jeżeli $Lf=0$, energia jest zerowa. Każdy gradient
+$\nabla_\sigma\widetilde f$ jest stały na trójkącie,
+a jego pole $A_\sigma$ jest dodatnie, więc z
+nieujemności całek i zerowej sumy wynika, że
+wszystkie gradienty są zerowe. Tym samym funkcja
+$f$ ma jednakowe wartości na wszystkich trzech
+wierzchołkach każdego trójkąta. Czystość i spójność
+szkieletu jednowymiarowego dają stałość na $V$.
+Odwrotnie, funkcja stała należy do jądra na mocy
+definicji $L$. Jądro $\Delta_h$ jest takie samo,
+ponieważ wszystkie $A_v$ są dodatnie.
+\end{proof}
+
+Dla macierzy pól $M=\operatorname{diag}(A_v)$ mamy
+$\Delta_h=M^{-1}L$; zagadnienie spektralne
+$\Delta_h f=\lambda f$ jest więc równoważne
+symetrycznemu uogólnionemu zagadnieniu $Lf=\lambda Mf$.
+Zastąpienie pól stopniami wierzchołków zmienia konwencję
+normalizacji, a przejście do gładkiego operatora
+Laplace'a--Beltramiego wymaga osobnego twierdzenia
+o zbieżności dla odpowiednich triangulacji.
+
+\begin{przyklad}[Trójkąt rozwartokątny i ujemna waga]
+Dla trójkąta o wierzchołkach $u=(0,0)$,
+$v=(2,0)$, $p=(1,1/2)$ mamy
+$w_{uv}=-3/8$, a $w_{up}=w_{vp}=1$.
+Jeżeli $f(u)=0$, $f(v)=2$, $f(p)=1$, to jej
+afiniczne przedłużenie jest funkcją
+$(x,y)\mapsto x$. Pole trójkąta jest równe $1/2$,
+a gradient ma normę $1$; stąd energia wynosi
+$1/4$. Ze wzoru kotangensowego otrzymujemy niezależnie
+\[
+\mathcal E(f)
+=\tfrac12\left(-\tfrac38\cdot4+1+1\right)=\tfrac14.
+\]
+Ujemna waga pojedynczej krawędzi nie przeczy
+dodatniej półokreśloności całego operatora.
+\end{przyklad}
+
+\section{Związek laplasjanu komórkowego z metrycznym}
+\label{sec:gw-cellular-metric-laplacian}
+
+Niech $K$ będzie skończoną, spójną euklidesową
+triangulacją metryczną powierzchni
+z rozdziałów \ref{ch:dgr-metric-complexes} i
+\ref{ch:gw-discrete-surface-geometry}.
+W szczególności niech $A_v>0$ oznacza pole
+barycentryczne wierzchołka $v$, a $w_e$ wagę
+kotangensową nieskierowanej krawędzi $e$
+z definicji \ref{def:gw-cotangent-weights}.
+Przestrzeń $C^0$ jest przestrzenią funkcji
+rzeczywistych na wierzchołkach, a $C^1$ przestrzenią
+funkcji rzeczywistych na zorientowanych krawędziach
+zmieniających znak po odwróceniu orientacji.
+Wybierając jedną orientację każdej krawędzi,
+otrzymujemy współrzędne tych kołańcuchów.
+Odwzorowanie $d_0\colon C^0\to C^1$
+jest różnicą wartości na końcach zorientowanej
+krawędzi, a jego macierz oznaczamy przez $D_0$.
+Ogólniejsze kompleksy kołańcuchów będą przedmiotem
+następnego rozdziału, natomiast przez $d_0^*$
+rozumiemy tutaj odwzorowanie sprzężone
+względem ustalonych dodatnio określonych
+iloczynów skalarnych na tych przestrzeniach.
+Dla funkcji $f\in C^0$ współrzędna
+$(D_0f)_e=f(v)-f(u)$, jeśli $e$ jest
+zorientowana od $u$ do $v$.
+
+\begin{stwierdzenie}[Macierz sztywności i laplasjan Hodge'a]
+\label{prop:gw-cellular-cotan}
+Niech $M=\operatorname{diag}(A_v)$, a
+$W=\operatorname{diag}(w_e)$.
+Macierz sztywności $L$ laplasjanu
+kotangensowego i jego znormalizowana wersja
+$\Delta_h$ spełniają
+\[
+L=D_0^TWD_0,\qquad
+\Delta_h=M^{-1}D_0^TWD_0.
+\]
+Jeżeli wszystkie $w_e>0$, to $\Delta_h$
+jest operatorem Hodge'a $\Delta_0=d_0^*d_0$
+dla iloczynów skalarnych na $C^0,C^1$
+o macierzach Grama odpowiednio $M,W$.
+Nawet jeśli niektóre $w_e\le0$, operator
+$\Delta_h$ jest samoadiungowany i
+dodatni półokreślony względem $M$,
+a jego jądro jest przestrzenią funkcji stałych.
+\end{stwierdzenie}
+\begin{proof}
+Dla dowolnych $f,g\in C^0$ mamy
+\[
+f^TD_0^TWD_0g
+=\sum_{e=uv\in E}w_e(f(v)-f(u))(g(v)-g(u)).
+\]
+Z biliniowego wzoru energii w twierdzeniu
+\ref{thm:gw-cotan-energy} prawa strona
+jest równa $f^TLg$. Równość dla wszystkich
+$f,g$ daje identyczność macierzy, a definicja
+$\Delta_h$ jej znormalizowaną wersję.
+Wybór orientacji krawędzi nie wpływa na
+wynik: odwrócenie orientacji zmienia znak
+obu odpowiednich czynników w każdym składniku.
+
+Jeżeli $w_e>0$, macierz $W$ jest dodatnio
+określoną macierzą Grama na $C^1$.
+Z ogólnego wzoru na sprzężenie otrzymujemy
+$[d_0^*]=M^{-1}D_0^TW$, więc
+$[d_0^*d_0]=\Delta_h$.
+W stopniu zero w nieuzupełnionym kompleksie
+nie ma składnika $d_{-1}d_{-1}^*$.
+Dla dowolnych znaków wag pozostaje w mocy
+wniosek \ref{cor:gw-cotan-kernel}: opiera się
+na energii odcinkowo afinicznego przedłużenia
+funkcji, nie zaś na dodatniości wszystkich wag.
+Daje to pozostałe własności.
+\end{proof}
+
+\begin{uwaga}[Waga zerowa lub ujemna]
+Jeżeli $W$ ma zerowy element diagonalny,
+to forma $z\mapsto z^TWz$ jest zdegenerowana
+w odpowiednim kierunku; jeżeli ma element
+ujemny, forma przyjmuje również wartości
+ujemne. W obu przypadkach nie jest dodatnio
+określonym iloczynem skalarnym na $C^1$.
+Zatem nie wolno wówczas stosować twierdzenia
+\atlasref{GW-16::thm:tg-finite-hodge}{o skończenie wymiarowym rozkładzie Hodge'a} do wszystkich
+stopni z tą macierzą jako macierzą Grama,
+choć operator w stopniu zero nadal ma
+własności podane w stwierdzeniu
+\ref{prop:gw-cellular-cotan}.
+Warunek wewnętrzny Delaunaya daje
+nieujemne wagi na krawędziach wewnętrznych,
+nie gwarantuje jednak ich ścisłej dodatniości,
+ani dodatniości przy brzegu.
+\end{uwaga}
+
+\begin{stwierdzenie}[Dodatniość na kołańcuchach dokładnych]
+\label{prop:gw-cellular-exact-cotan}
+Dla dowolnej rozważanej triangulacji forma
+biliniowa
+\[
+Q(z,z')=z^TWz',\qquad z,z'\in \operatorname{im}d_0
+\]
+jest dodatnio określona na przestrzeni
+dokładnych $1$-kołańcuchów, nawet jeżeli
+$W$ nie jest dodatnio określona na całym
+$C^1$. Istnieje dodatnio określony
+iloczyn skalarny na całym $C^1$, którego
+ograniczenie do $\operatorname{im}d_0$
+jest równe $Q$. Przy takim wyborze
+i wybranej macierzy $M$ na $C^0$ operator
+$d_0^*d_0$ nadal daje $\Delta_h$.
+\end{stwierdzenie}
+\begin{proof}
+Niech $z=D_0f\ne0$. Z twierdzenia
+\ref{thm:gw-cotan-energy} i wniosku
+\ref{cor:gw-cotan-kernel} mamy
+\[
+Q(z,z)=f^TLf=2\mathcal E(f)>0,
+\]
+ponieważ $D_0f\ne0$ implikuje, że $f$
+nie jest stała, a energia znika dokładnie
+dla funkcji stałych. Symetria i biliniowość
+wynikają z symetrii $W$.
+Wybieramy dowolne liniowe dopełnienie $U$
+podprzestrzeni $\operatorname{im}d_0$ w $C^1$
+i dowolny dodatnio określony iloczyn
+skalarny na $U$. Na sumie prostej
+$C^1=\operatorname{im}d_0\oplus U$
+bierzemy sumę ortogonalną tego iloczynu i $Q$.
+Jest ona dodatnio określona i przedłuża $Q$.
+Jeżeli $G_1$ jest jej macierzą Grama,
+to dla wszystkich $f,g\in C^0$
+mamy
+\[
+f^TD_0^TG_1D_0g
+=Q(D_0f,D_0g)=f^TD_0^TWD_0g.
+\]
+Stąd $D_0^TG_1D_0=L$, a wzór na sprzężenie
+względem $M,G_1$ daje
+$[d_0^*d_0]=M^{-1}L=\Delta_h$.
+\end{proof}
+
+\begin{uwaga}[Niejednoznaczność geometrii wyższych stopni]
+Powyższe przedłużenie iloczynu skalarnego
+z $\operatorname{im}d_0$ na $C^1$
+nie jest kanoniczne i nie wyznacza
+naturalnego operatora Hodge'a na
+$1$- i $2$-kołańcuchach. Różne przedłużenia
+mogą dawać różne sprzężenia oraz
+różne reprezentanty harmoniczne, mimo
+że wymiar przestrzeni harmonicznej
+jest ustalony przez kohomologię.
+Potrzebne są dodatkowe dane geometryczne
+i zgodne definicje miar w różnych stopniach;
+dyskretne formy różniczkowe i metryczne
+operatory Hodge'a będą przedmiotem dalszej teorii dyskretnego rachunku form
+(\atlasref{GW-55::ch:gw-discrete-exterior-calculus}{dyskretny rachunek form różniczkowych}).
+\end{uwaga}
+
+
+\section{Dokładna i diagonalna macierz masy}
+\label{sec:dgr-mass-matrices}
+
+Niech $\varphi_v\colon |K|\to\mathbb R$ oznacza
+odcinkowo afiniczną funkcję równą jeden
+w wierzchołku $v$ i zero we wszystkich pozostałych
+wierzchołkach. Funkcje te tworzą bazę
+przestrzeni ciągłych odcinkowo afinicznych
+funkcji na triangulacji $K$ i mają sumę równą jeden.
+
+\begin{definicja}[Macierz masy]
+\label{def:dgr-mass-matrices}
+Dokładną macierz masy $M_{\mathrm c}\in
+M_{|V|}(\mathbb R)$ określamy przez
+\[
+ (M_{\mathrm c})_{uv}
+    =\sum_{\sigma\in F}\int_\sigma
+       \varphi_u(x)\varphi_v(x)\,d\lambda_{2,\sigma}(x),
+       \qquad u,v\in V.
+\]
+Macierz diagonalną (skupioną macierz masy)
+określamy przez
+$M_{\mathrm l}=\operatorname{diag}(A_v)$,
+gdzie $A_v$ jest polem barycentrycznym
+z definicji \ref{def:gw-surface-curv}.
+Macierz $M_{\mathrm l}$ jest więc tą samą
+macierzą $M$, której użyto w definicji
+$\Delta_h=M^{-1}L$.
+\end{definicja}
+
+\begin{twierdzenie}[Lokalna macierz masy i jej porównanie]
+\label{thm:dgr-mass-comparison}
+Na pojedynczym trójkącie $\sigma$ o polu $A_\sigma$
+lokalna dokładna macierz masy w bazie jego
+trzech funkcji barycentrycznych jest równa
+\[
+ M_{\mathrm c}^\sigma
+ =\frac{A_\sigma}{12}
+ \begin{pmatrix}2&1&1\\1&2&1\\1&1&2\end{pmatrix},
+ \qquad
+ M_{\mathrm l}^\sigma=\frac{A_\sigma}{3}I_3.
+\]
+W szczególności obie globalne macierze są
+dodatnio określone i spełniają nierówności
+form kwadratowych
+\[
+ M_{\mathrm c}\le M_{\mathrm l}\le4M_{\mathrm c}.
+\]
+Ponadto $M_{\mathrm l}$ powstaje przez przeniesienie
+sum wierszy $M_{\mathrm c}$ na przekątną.
+\end{twierdzenie}
+\begin{proof}
+Na trójkącie wzorcowym
+$T=\{(s,t)\in\mathbb R^2:s,t\ge0,\ s+t\le1\}$
+funkcje barycentryczne to $1-s-t,s,t$.
+Afiniczne odwzorowanie na $\sigma$ ma
+bezwzględny wyznacznik jakobianu $2A_\sigma$.
+Dla przykładowej funkcji barycentrycznej
+$\varphi_i=s$ w tych współrzędnych otrzymujemy
+\[
+ \int_\sigma\varphi_i(x)^2\,d\lambda_{2,\sigma}(x)
+ =2A_\sigma\int_0^1\left(\int_0^{1-s}s^2\,dt\right)ds
+ =2A_\sigma\left(\frac13-\frac14\right)
+ =\frac{A_\sigma}{6}.
+\]
+Dla dwóch różnych funkcji $\varphi_i=s$ i $\varphi_j=t$
+analogicznie
+\[
+ \int_\sigma\varphi_i(x)\varphi_j(x)\,
+               d\lambda_{2,\sigma}(x)
+ =2A_\sigma\int_0^1\left(\int_0^{1-s}st\,dt\right)ds
+ =\frac{A_\sigma}{12}.
+\]
+W obu wzorach całki po trójkącie wyrażono jako
+iterowane całki Riemanna po współrzędnych $s,t$.
+Permutacje wierzchołków trójkąta wzorcowego
+zachowują miarę Lebesgue’a (mają bezwzględny
+wyznacznik części liniowej równy jeden),
+więc te same wartości występują dla wszystkich
+wyrazów diagonalnych i wszystkich wyrazów
+pozadiagonalnych. Otrzymujemy podaną macierz.
+Jej suma w każdym wierszu wynosi $A_\sigma/3$.
+
+Macierz złożona z jedynek ma wartość własną $3$
+na wektorze $(1,1,1)^\top$ i wartość własną zero
+na jego ortogonalnym dopełnieniu.
+Zatem $M_{\mathrm c}^\sigma$ ma wartość własną
+$A_\sigma/3$ na stałych i $A_\sigma/12$
+na ich dopełnieniu ortogonalnym, a
+$M_{\mathrm l}^\sigma=A_\sigma I_3/3$.
+Stąd
+$M_{\mathrm c}^\sigma\le M_{\mathrm l}^\sigma
+ \le4M_{\mathrm c}^\sigma$.
+Sumowanie tych nierówności dla ograniczeń
+wektora wartości na wierzchołki kolejnych
+trójkątów daje nierówności globalne.
+Każdy wierzchołek należy do jakiegoś trójkąta
+o dodatnim polu, więc dla niezerowej funkcji
+przynajmniej jedna lokalna forma kwadratowa
+jest dodatnia. Obie macierze globalne
+są zatem dodatnio określone.
+Sumując lokalne sumy wierszy otrzymujemy
+dokładnie pola barycentryczne, co dowodzi
+ostatniego stwierdzenia.
+\end{proof}
+
+\begin{wniosek}[Porównanie widm dwóch normalizacji]
+\label{cor:dgr-mass-spectral}
+Niech $N=|V|$, a
+$0=\lambda_1^{\mathrm c}\le\cdots\le\lambda_N^{\mathrm c}$
+oraz
+$0=\lambda_1^{\mathrm l}\le\cdots\le\lambda_N^{\mathrm l}$
+oznaczają wartości własne uogólnionych
+zagadnień $Lf=\lambda M_{\mathrm c}f$
+i $Lf=\lambda M_{\mathrm l}f$
+z krotnościami. Wówczas dla każdego $1\le j\le N$
+\[
+ \lambda_j^{\mathrm l}\le\lambda_j^{\mathrm c}
+ \le4\lambda_j^{\mathrm l}.
+\]
+Obie wartości własne zero są proste.
+\end{wniosek}
+\begin{proof}
+Dla dodatnio określonej macierzy masy $B$
+zagadnienie $Lf=\lambda Bf$ jest równoważne
+symetrycznemu zagadnieniu własnemu macierzy
+$B^{-1/2}LB^{-1/2}$ po podstawieniu
+$g=B^{1/2}f$.
+Dzięki symetrii i dodatniej półokreśloności
+$L$ wszystkie wartości własne są nieujemne.
+Iloraz Rayleigha
+$R_B(f)=f^\top Lf/(f^\top Bf)$ dla $f\ne0$
+spełnia zasadę minimum-maksimum
+\[
+ \lambda_j(B)=
+  \min_{\substack{U\subset\mathbb R^V\\\dim U=j}}
+  \max_{\substack{f\in U\\f\ne0}} R_B(f).
+\]
+Istotnie, w ortonormalnej bazie wektorów własnych
+macierzy $B^{-1/2}LB^{-1/2}$ iloraz jest
+średnią ważoną wartości własnych z wagami
+równymi kwadratom współrzędnych.
+Podprzestrzeń rozpięta przez pierwszych $j$
+wektorów daje maksimum $\lambda_j(B)$,
+a każda $j$-wymiarowa podprzestrzeń przecina
+nietrywialnie rozpiętość wektorów własnych
+o indeksach od $j$ do $N$, więc jej maksimum
+jest co najmniej $\lambda_j(B)$.
+Przy podstawieniu $g=B^{1/2}f$ wymiar
+podprzestrzeni pozostaje niezmieniony.
+Z twierdzenia \ref{thm:dgr-mass-comparison}
+mamy
+$R_{M_{\mathrm l}}(f)\le R_{M_{\mathrm c}}(f)
+ \le4R_{M_{\mathrm l}}(f)$,
+więc zasada minimum-maksimum daje żądane
+oszacowania. Prostość zera wynika ze spójności
+kompleksu i opisu jądra $L$ we wniosku
+\ref{cor:gw-cotan-kernel}.
+\end{proof}
+
+\begin{uwaga}
+Dokładne całkowanie iloczynu funkcji odcinkowo
+afinicznych prowadzi do $M_{\mathrm c}$,
+natomiast macierz diagonalna pozwala
+odwracać masę przez dzielenie przez $A_v$
+w każdym wierzchołku. Nie są to identyczne
+normalizacje. Porównanie widm dotyczy jednej
+triangulacji i nie jest jeszcze twierdzeniem
+o zbieżności wartości własnych przy jej zagęszczaniu.
+\end{uwaga}
+
+\section{Problem Dirichleta i zasada maksimum}
+\label{sec:gw-cotan-dirichlet}
+
+\begin{twierdzenie}[Wariacyjny problem Dirichleta]
+\label{thm:gw-cotan-dirichlet}
+Niech brzeg triangulacji będzie niepusty oraz
+niech $b\colon V_\partial\to\mathbb R$ będzie
+zadanym warunkiem brzegowym. Istnieje dokładnie jedna funkcja
+$f\colon V\to\mathbb R$ taka, że
+\[
+ f|_{V_\partial}=b,\qquad
+ (Lf)(v)=0\quad\text{dla każdego }v\in V_\circ.
+\]
+Jest ona dokładnie jedynym minimum energii
+$\mathcal E$ po zbiorze wszystkich funkcji
+na $V$ o wartościach brzegowych $b$.
+\end{twierdzenie}
+\begin{proof}
+Niech $f_0$ będzie dowolnym przedłużeniem $b$
+na $V$, na przykład zerowym w $V_\circ$,
+i oznaczmy przez $W$ przestrzeń liniową funkcji
+znikających na $V_\partial$. Warunek brzegowy
+wyznacza przestrzeń afiniczną $f_0+W$.
+Dla $g\in W$ mamy
+$\langle g,Lg\rangle\geq0$, a równość zachodzi
+tylko dla funkcji stałej dzięki wnioskowi
+\ref{cor:gw-cotan-kernel}. Niepustość brzegu
+oznacza, że jedyną taką funkcją w $W$ jest zero.
+Ograniczenie formy kwadratowej $L$ do $W$
+jest więc dodatnio określone.
+Jeżeli $W=\{0\}$, mamy dokładnie jedną funkcję
+dopuszczalną i równania wewnętrzne są puste.
+W przeciwnym razie w bazie funkcji wskaźnikowych
+wierzchołków wewnętrznych macierz ograniczonej
+formy jest dodatnio określona i odwracalna.
+Istnieje zatem dokładnie jedno $g_0\in W$,
+dla którego
+\[
+\langle h,Lg_0\rangle=-\langle h,Lf_0\rangle
+\quad\text{dla każdego }h\in W.
+\]
+Niech $f=f_0+g_0$. Wybierając kolejno
+$h$ równe wskaźnikom pojedynczych wierzchołków
+wewnętrznych, widzimy, że ostatnie równanie
+jest równoważne równaniom $Lf=0$ na $V_\circ$.
+Dla każdego $h\in W$ mamy ponadto
+\[
+\mathcal E(f+h)=\mathcal E(f)+\langle h,Lf\rangle+
+                 \mathcal E(h)
+                =\mathcal E(f)+\mathcal E(h).
+\]
+Energia $\mathcal E(h)$ jest dodatnia dla
+$h\ne0$ w $W$, więc $f$ jest jedynym minimum.
+\end{proof}
+
+\begin{twierdzenie}[Dyskretna zasada maksimum]
+\label{thm:gw-cotan-maximum}
+Niech $V_\partial\ne\varnothing$ oraz niech
+$w_{uv}\geq0$ dla każdej krawędzi mającej
+co najmniej jeden koniec w $V_\circ$.
+Jeżeli $Lf=0$ w $V_\circ$, to
+\[
+\min_{v\in V_\partial}f(v)
+\leq f(u)\leq
+\max_{v\in V_\partial}f(v)\quad(u\in V).
+\]
+\end{twierdzenie}
+\begin{proof}
+Załóżmy, że maksimum $M=\max_{u\in V}f(u)$
+jest większe od maksimum wartości brzegowych.
+Zbiór $S=\{u\in V:f(u)=M\}$ jest wtedy niepusty
+i zawarty w $V_\circ$. Dla każdego $v\in S$
+mamy
+\[
+0=\sum_{u:\,uv\in E}w_{uv}(M-f(u)).
+\]
+Wszystkie składniki są nieujemne, więc
+$w_{uv}>0$ implikuje $f(u)=M$.
+W konsekwencji każda krawędź między $S$
+i jego dopełnieniem ma wagę zero.
+Jeżeli $\mathbf 1_S$ jest funkcją wskaźnikową $S$,
+to ze wzoru energii
+\[
+2\mathcal E(\mathbf 1_S)
+=\sum_{uv\in E}w_{uv}(\mathbf 1_S(u)-\mathbf 1_S(v))^2
+=0.
+\]
+Jest to sprzeczne z faktem, że energia znika
+tylko dla stałych funkcji, ponieważ $S$ jest
+niepusty i nie zawiera żadnego wierzchołka
+brzegu. Otrzymujemy górną nierówność.
+Dolna wynika przez zastosowanie tego samego
+argumentu do $-f$.
+\end{proof}
+
+Jeżeli wszystkie wagi w krawędziach incydentnych
+z danym wierzchołkiem wewnętrznym są nieujemne,
+to równanie $Lf(v)=0$ oznacza, że $f(v)$ jest
+średnią ważoną wartości sąsiadów: mianownik
+$\sum_u w_{uv}$ jest dodatni, ponieważ w przeciwnym
+razie energia funkcji wskaźnikowej $\{v\}$
+byłaby zerowa, choć funkcja nie jest stała.
+Warunek Delaunaya na wszystkich krawędziach
+wewnętrznych zapewnia hipotezę twierdzenia
+\ref{thm:gw-cotan-maximum}, bo każda krawędź
+mająca wewnętrzny koniec jest wewnętrzna.
+Nie wymagamy nieujemnych wag na krawędziach brzegu.
+
+\begin{stwierdzenie}[Dokładność dla funkcji afinicznych]
+\label{prop:gw-cotan-linear}
+Niech $K$ będzie prostoliniową triangulacją
+obszaru wielokątnego w płaszczyźnie, której
+metryka trójkątów pochodzi z tej realizacji.
+Jeżeli $f$ jest ograniczeniem dowolnej funkcji
+afinicznej $x\mapsto\langle a,x\rangle+c$,
+$a\in\mathbb R^2$, $c\in\mathbb R$, do zbioru
+wierzchołków, to
+$(Lf)(v)=0$ w każdym wierzchołku wewnętrznym.
+Nie wymaga to warunku Delaunaya.
+\end{stwierdzenie}
+\begin{proof}
+Niech $\varphi_v$ będzie odcinkowo afiniczną
+funkcją na powierzchni równą $1$ w $v$ i $0$
+w pozostałych wierzchołkach. Uporządkujmy
+sąsiadów wewnętrznego wierzchołka $v$ cyklicznie
+przeciwnie do ruchu wskazówek zegara,
+$u_1,\ldots,u_k$, i przyjmijmy $u_{k+1}=u_1$.
+Na trójkącie $\sigma_i=vu_i u_{i+1}$
+gradient $\nabla_{\sigma_i}\varphi_v$ jest
+prostopadły do boku $u_iu_{i+1}$, skierowany
+ku $v$ i ma normę $\ell(u_iu_{i+1})/(2A_{\sigma_i})$.
+Jeżeli $J\colon\mathbb R^2\to\mathbb R^2$
+oznacza obrót o kąt $\pi/2$ przeciwnie do ruchu
+wskazówek zegara, to
+\[
+A_{\sigma_i}\nabla_{\sigma_i}\varphi_v
+=\tfrac12 J(u_{i+1}-u_i).
+\]
+Suma tych wektorów wynosi zero dzięki teleskopowaniu.
+Poza gwiazdą $v$ funkcja $\varphi_v$ jest zerowa.
+Korzystamy teraz z
+twierdzenia \ref{thm:gw-cotan-energy}, przy czym
+$\nabla_\sigma\widetilde f=a$ na każdym trójkącie.
+Otrzymujemy
+\[
+\begin{aligned}
+(Lf)(v)
+&=\sum_{\sigma\in F}\int_\sigma
+       \langle\nabla_\sigma\varphi_v(x),a\rangle
+                       d\lambda_{2,\sigma}(x)\\
+&=\left\langle\sum_{i=1}^{k}A_{\sigma_i}
+                        \nabla_{\sigma_i}\varphi_v,a\right\rangle=0.
+\end{aligned}
+\]
+\end{proof}
+
+\begin{przyklad}[Harmoniczność w środku kwadratu]
+Rozważmy kwadrat o wierzchołkach $(1,0),(0,1)$,
+$(-1,0),(0,-1)$ z dodanym wierzchołkiem $v=(0,0)$
+i czterema trójkątami łączącymi go z bokami kwadratu.
+Wagi na wszystkich czterech krawędziach od $v$
+są równe $1$, ponieważ każdy z dwóch kątów
+przeciwległych wynosi $\pi/4$. Warunek
+$Lf(v)=0$ przyjmuje postać
+$4f(v)=\sum_{u:\,uv\in E}f(u)$.
+Dla brzegowych wartości $1,2,3,4$ otrzymujemy
+$f(v)=5/2$. Zauważmy też, że brzegowa krawędź
+kwadratu ma wagę zero (przeciwległy kąt przy
+$v$ wynosi $\pi/2$); nie przeszkadza to
+jednoznaczności rozwiązania.
+\end{przyklad}
+
+\begin{przyklad}[Naruszenie zasady maksimum mimo dodatniości energii]
+\label{ex:dgr-cotan-maximum-fails}
+Rozważmy wypukły pięciokąt o kolejnych
+wierzchołkach
+\[
+ p_0=(3,0),\quad p_1=(1,1),\quad
+ p_2=(-1,1),\quad p_3=(-1,-1),\quad p_4=(1,-1).
+\]
+Punkt $o=(0,0)$ leży we wnętrzu; łączymy go
+ze wszystkimi wierzchołkami. W ten sposób
+otrzymujemy triangulację z jednym wierzchołkiem
+wewnętrznym. Przy krawędzi $op_0$ oba kąty
+przeciwległe (przy $p_1,p_4$) mają kotangens
+$-1/3$: dla $p_1$ iloczyn skalarny wektorów
+$(-1,-1)$ i $(2,-1)$ wynosi $-1$,
+a wartość bezwzględna wyznacznika $3$;
+dla $p_4$ działa odbicie względem osi odciętych.
+Stosując ten sam wzór do pozostałych
+krawędzi, otrzymujemy kolejno wagi
+\[
+ (w_{op_0},w_{op_1},w_{op_2},w_{op_3},w_{op_4})
+ =\left(-\tfrac13,\tfrac32,1,1,\tfrac32\right),
+ \qquad \sum_{i=0}^4 w_{op_i}=\tfrac{14}{3}.
+\]
+Zadajemy $b(p_0)=1$ i $b(p_i)=0$
+dla $1\le i\le4$. Jedyne rozwiązanie
+wariacyjnego problemu Dirichleta spełnia
+\[
+ f(o)=\frac{\sum_{i=0}^4w_{op_i}b(p_i)}
+            {\sum_{i=0}^4 w_{op_i}}
+      =-\frac1{14}.
+\]
+Minimum brzegowe wynosi zero, lecz
+wartość w $o$ jest ujemna. Nie przeczy to
+twierdzeniu \ref{thm:gw-cotan-dirichlet},
+które wykorzystuje dodatniość energii,
+a nie nieujemność poszczególnych wag.
+\end{przyklad}
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[scale=1.5]
+\coordinate (o) at (0,0);
+\coordinate (p0) at (3,0);
+\coordinate (p1) at (1,1);
+\coordinate (p2) at (-1,1);
+\coordinate (p3) at (-1,-1);
+\coordinate (p4) at (1,-1);
+\fill[blue!6] (p0)--(p1)--(p2)--(p3)--(p4)--cycle;
+\draw[thick] (p0)--(p1)--(p2)--(p3)--(p4)--cycle;
+\foreach \p in {p1,p2,p3,p4}{\draw[blue!65!black] (o)--(\p);}
+\draw[red!80!black,very thick] (o)--(p0) node[midway,above]{$w=-1/3$};
+\fill (o) circle(1.7pt) node[below right]{$-1/14$};
+\fill (p0) circle(1.7pt) node[right]{$1$};
+\foreach \p/\pos in {p1/above,p2/above,p3/below,p4/below}
+ {\fill (\p) circle(1.7pt) node[\pos]{$0$};}
+\end{tikzpicture}
+\caption{Ujemna waga kotangensowa (czerwona krawędź)
+dopuszcza wartość harmoniczną mniejszą od wszystkich
+wartości brzegowych.}
+\label{fig:dgr-cotan-maximum-fails}
+\end{figure}
+
+\section{Krzywizna średnia i pierwsza wariacja pola}
+\label{sec:gw-discrete-mean-curvature}
+
+Do tej pory wszystkie konstrukcje były wewnętrzne.
+Aby opisać dyskretny odpowiednik wektora krzywizny
+średniej, potrzebujemy położenia wierzchołków
+w przestrzeni euklidesowej.
+
+Niech $X\colon V\to\mathbb R^3$ będzie
+odwzorowaniem, którego przedłużenie odcinkowo
+afiniczne realizuje triangulację jako wielościenną powierzchnię
+w $\mathbb R^3$, z niezdegenerowanymi trójkątami.
+Metrykę bierzemy z tych trójkątów. Wzory
+pierwszej wariacji poniżej wymagają jedynie
+niezdegenerowania każdego trójkąta;
+globalne zanurzenie nie jest konieczne
+do różniczkowania sumy pól.
+Niech
+$A(X)=\sum_{\sigma\in F}A_\sigma(X)$
+będzie całkowitym polem, traktowanym jako funkcja
+położeń wierzchołków na otwartym zbiorze
+$(\mathbb R^3)^V$, na którym wszystkie trójkąty
+są niezdegenerowane.
+
+\begin{twierdzenie}[Gradient pola i wagi kotangensowe]
+\label{thm:gw-cotan-area-gradient}
+Dla każdego $v\in V$ zachodzi
+\[
+\nabla_{X(v)}A(X)=
+\sum_{u:\,uv\in E}w_{uv}(X(v)-X(u))
+=(LX)(v),
+\]
+gdzie $L$ działa na trzy współrzędne $X$
+oddzielnie, a wagi obliczamy dla bieżącego $X$.
+Dla dowolnej zmiany położeń $Y\colon V\to\mathbb R^3$
+pierwsza wariacja pola wynosi
+\[
+\left.\frac{d}{dt}A(X+tY)\right|_{t=0}
+=\sum_{v\in V}\langle (LX)(v),Y(v)\rangle.
+\]
+\end{twierdzenie}
+\begin{proof}
+W pojedynczym trójkącie o wierzchołkach
+$i,j,k$ połóżmy $U=X(j)-X(i)$, $W=X(k)-X(i)$.
+Jego pole $A_\sigma$ spełnia
+\[
+4A_\sigma^2=\|U\|^2\|W\|^2-\langle U,W\rangle^2.
+\]
+Zmieniamy $X(i)$ w kierunku $Z\in\mathbb R^3$,
+więc $dU=-Z$, $dW=-Z$. Różniczkując ostatnią
+równość, otrzymujemy
+\[
+\begin{aligned}
+8A_\sigma\,dA_\sigma[Z]
+&=-2\|W\|^2\langle U,Z\rangle
+ -2\|U\|^2\langle W,Z\rangle
+ +2\langle U,W\rangle\langle U+W,Z\rangle.
+\end{aligned}
+\]
+Ponieważ $A_\sigma>0$, daje to
+\[
+\nabla_{X(i)} A_\sigma
+=\frac{(\|W\|^2-\langle U,W\rangle)(-U)
+      +(\|U\|^2-\langle U,W\rangle)(-W)}
+     {4A_\sigma}.
+\]
+Kąt $\gamma_k$ przy $k$ ma kotangens
+$(\|W\|^2-\langle U,W\rangle)/(2A_\sigma)$,
+ponieważ odpowiednie wektory to $-W$ i $U-W$,
+a norma ich iloczynu wektorowego wynosi
+$2A_\sigma$. Analogicznie kotangens kąta
+$\gamma_j$ przy $j$ wynosi
+$(\|U\|^2-\langle U,W\rangle)/(2A_\sigma)$.
+W rezultacie
+\[
+\nabla_{X(i)} A_\sigma
+=\tfrac12\cot\gamma_k(X(i)-X(j))
+ +\tfrac12\cot\gamma_j(X(i)-X(k)).
+\]
+Sumując po trójkątach zawierających $v$,
+zbieramy współczynniki przy każdej krawędzi
+zgodnie z definicją \ref{def:gw-cotangent-weights}.
+Pozostałe trójkąty nie zależą od $X(v)$.
+Daje to wzór gradientu, a wzór pierwszej wariacji
+wynika przez zastosowanie różniczki funkcji $A$
+do wektora zmian $Y$.
+\end{proof}
+
+\begin{definicja}[Dyskretny wektor krzywizny średniej]
+Dla wierzchołka wewnętrznego $v$ definiujemy
+\[
+\mathbf H_v=\frac1{2A_v}(LX)(v)
+=\frac12(\Delta_h X)(v).
+\]
+Jest to wektor krzywizny średniej w konwencji
+dodatniego operatora $\Delta_h$.
+W przypadku powierzchni z brzegiem definiujemy go
+we wierzchołkach wewnętrznych; przy wierzchołkach
+brzegowych gradient pola obejmuje również
+wariację brzegu.
+\end{definicja}
+
+\begin{wniosek}[Warunek stacjonarności pola]
+Dla zmian położeń wierzchołków z ustalonym brzegiem
+pole jest stacjonarne dokładnie wtedy, gdy
+$\mathbf H_v=0$ w każdym wierzchołku wewnętrznym.
+\end{wniosek}
+\begin{proof}
+W twierdzeniu \ref{thm:gw-cotan-area-gradient}
+przyjmujemy $Y|_{V_\partial}=0$ i wybieramy
+dowolnie wektory $Y(v)$ w pojedynczych
+wierzchołkach wewnętrznych. Pierwsza wariacja
+znika dla wszystkich takich zmian dokładnie
+wtedy, gdy $(LX)(v)=0$ dla wszystkich
+$v\in V_\circ$. Ponieważ $A_v>0$, warunek
+jest równoważny wskazanemu.
+\end{proof}
+
+\begin{uwaga}[Krzywizna Gaussa a krzywizna średnia]
+Defekt kątowy zależy tylko od metryki trójkątów.
+Wektor $\mathbf H_v$ zależy również od ich
+wzajemnego położenia w przestrzeni, poprzez
+wektory $X(v)-X(u)$. Wartości $\mathbf H_v$
+nie muszą wskazywać wspólnego kierunku normalnego
+wierzchołka, ponieważ wielościenna powierzchnia
+nie ma w ogólności jednoznacznej płaszczyzny
+stycznej w tym punkcie. Jest to definicja
+wariacyjna, a nie twierdzenie o punktowej
+zbieżności do gładkiej krzywizny średniej.
+Przy jednolitym przeskalowaniu położeń przez
+$X\mapsto sX$, $s>0$, wagi nie zmieniają się,
+$A_v$ mnożymy przez $s^2$, a $LX$ przez $s$,
+więc $\mathbf H_v$ skaluje się przez $s^{-1}$.
+\end{uwaga}
+
+\begin{przyklad}[Płaska triangulacja]
+Jeżeli triangulacja obszaru wielokątnego leży
+w jednej płaszczyźnie i nie ma zagięć,
+to wszystkie trzy funkcje współrzędnych $X$
+są afiniczne w tej płaszczyźnie.
+Ze stwierdzenia \ref{prop:gw-cotan-linear}
+wynika $LX=0$ we wszystkich wierzchołkach wewnętrznych,
+więc $\mathbf H_v=0$. Suma kątów wokół każdego
+takiego wierzchołka wynosi $2\pi$, a więc również
+dyskretna krzywizna Gaussa jest tam zerowa.
+\end{przyklad}

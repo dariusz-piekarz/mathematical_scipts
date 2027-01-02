@@ -1,0 +1,3 @@
+# ANI2-38 — ponowny audyt dowodowy i językowy
+
+Blob 590aca27b7124e1c77095eb81d4d9582dd8572b5; 10 dowodów, 2 przykłady. Sprawdzono indeksy kul, las inkluzji i relacje mas, normę miary, przeszkodę dodatniej niezmienniczości, dowód lokalnej zwartości z regularnej miary, długość przedziałów oraz rozbieżność Puiseux. Dodano pełną klasyfikację niezależnych parametrów mas w grupie wartości wyższej rangi poprzez klasy modulo podgrupę generowaną przez najmniejszy dodatni element; odróżniono brak najmniejszego elementu, charakterystykę reszt, warunki ograniczoności i dokładną normę. 44661 dokładnych kontroli PASS; kanon i kopia identyczne; po usunięciu powtórzeń pięć stron diagnostycznych sprawdzonych wizualnie bez przepełnień i brakujących znaków.

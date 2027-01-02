@@ -1,0 +1,394 @@
+% PRMO-43
+\chapter{Optymalizacja stochastyczna wielkoskalowa}
+\label{prmo:ch:stochastic-large-scale}
+\providecommand{\atlasref}[2]{#2}
+
+W dużych zadaniach koszt obliczenia pełnej pochodnej
+może być znacznie większy od kosztu pojedynczej
+ewaluacji składnika funkcji celu. Metody stochastyczne
+wykorzystują losowe przybliżenia gradientu, a ich
+analiza wymaga kontroli zarówno spadku wartości,
+jak i wariancji przybliżenia.
+
+\section{Stochastyczny gradient i warunkowe oszacowania}
+
+Niech \(f\colon\mathbb R^n\to\mathbb R\) będzie funkcją
+klasy \(C^1\). Typowym przykładem jest skończona suma
+\[
+ f(x)=\frac1m\sum_{i=1}^m f_i(x),\qquad m\geq1.
+\]
+Losując jednostajnie indeks \(I\in\{1,\ldots,m\}\),
+otrzymujemy przybliżenie \(G(x)=\nabla f_I(x)\).
+Jeżeli wszystkie składniki są różniczkowalne,
+to \(\mathbb E[G(x)]=\nabla f(x)\) dla ustalonego \(x\).
+
+W ogólnym zapisie na przestrzeni probabilistycznej
+\((\Omega,\mathcal F,\mathbb P)\) mamy filtrację
+\((\mathcal F_k)_{k\geq0}\). Iterat \(x_k\)
+jest \(\mathcal F_k\)-mierzalny, a stochastyczny gradient
+\(G_k\) jest \(\mathcal F_{k+1}\)-mierzalny.
+Zakładamy warunkową nieobciążoność i ograniczoną wariancję:
+\[
+ \mathbb E[G_k\mid\mathcal F_k]=\nabla f(x_k),\qquad
+ \mathbb E[\|G_k-\nabla f(x_k)\|^2\mid\mathcal F_k]\leq\sigma^2.
+\]
+Wartość oczekiwaną warunkową wektora rozumiemy
+współrzędnie. Jej własności omówiono w
+\atlasref{P1-10::ch:condexp}{P1-10: warunkowa wartość oczekiwana}.
+Iterację stochastycznej metody gradientowej (SGD) definiujemy
+dla deterministycznych dodatnich kroków \(\alpha_k\) przez
+\[
+ x_{k+1}=x_k-\alpha_k G_k.
+\]
+
+Jeśli \(\nabla f\) jest \(L\)-Lipschitzowski, \(L>0\),
+to \(\|\nabla f(x)\|\leq\|\nabla f(0)\|+L\|x\|\).
+Dla deterministycznego \(x_0\) i skończonych kroków
+założenia o estymatorze gradientu zapewniają przez indukcję względem
+\(k\) skończoność drugich momentów \(x_k,G_k\):
+\[
+ \mathbb E\|G_k\|^2
+ \leq\mathbb E\|\nabla f(x_k)\|^2+\sigma^2<\infty
+\]
+oraz
+\(
+ \mathbb E\|x_{k+1}\|^2
+ \leq2\mathbb E\|x_k\|^2+
+       2\alpha_k^2\mathbb E\|G_k\|^2<\infty.
+\)
+Pierwsza nierówność wynika z rozwinięcia kwadratu
+i znikania warunkowego wyrazu mieszanego.
+Ponadto z lematu o oszacowaniu przyrostu dla \(f\) i \(-f\)
+mamy
+\(
+ |f(x)|\leq|f(0)|+\|\nabla f(0)\|\|x\|+
+ L\|x\|^2/2,
+\)
+więc \(f(x_k)\) są całkowalne.
+Wszystkie dalsze warunkowe wartości oczekiwane
+są więc dobrze określone.
+
+\section{Tempo spadku dla funkcji niewypukłych}
+
+\begin{twierdzenie}[Oszacowanie stacjonarności SGD]
+\label{prmo:thm:sgd-nonconvex}
+Niech \(f\) będzie ograniczona z dołu przez \(f_*>-\infty\),
+a jej gradient \(L\)-Lipschitzowski.
+Przyjmijmy przedstawione wyżej założenia o estymatorze gradientu
+i deterministyczny punkt początkowy.
+Dla kroków \(0<\alpha_k\leq1/L\) i \(N\geq1\)
+zachodzi
+\[
+ \sum_{k=0}^{N-1}\alpha_k\mathbb E\|\nabla f(x_k)\|^2
+ \leq2(f(x_0)-f_*)+L\sigma^2\sum_{k=0}^{N-1}\alpha_k^2.
+\]
+Przy stałym kroku \(\alpha\) otrzymujemy
+\[
+ \frac1N\sum_{k=0}^{N-1}\mathbb E\|\nabla f(x_k)\|^2
+ \leq\frac{2(f(x_0)-f_*)}{N\alpha}+L\sigma^2\alpha.
+\]
+\end{twierdzenie}
+\begin{proof}
+Lemat o oszacowaniu przyrostu dla funkcji o gradiencie
+Lipschitzowskim (stwierdzenie \ref{prmo:prop:gradient-descent-step}
+oraz
+\atlasref{AWY-06::awy:thm:descent-lemma}{AWY-06: oszacowanie przyrostu kwadratowego})
+daje
+\[
+ f(x_{k+1})\leq f(x_k)-\alpha_k\nabla f(x_k)^TG_k
+                            +\frac L2\alpha_k^2\|G_k\|^2.
+\]
+Bierzemy warunkową wartość oczekiwaną względem
+\(\mathcal F_k\). Z założeń o estymatorze gradientu mamy
+\[
+ \begin{aligned}
+ \mathbb E[\nabla f(x_k)^TG_k\mid\mathcal F_k]
+ &=\|\nabla f(x_k)\|^2,\\
+ \mathbb E[\|G_k\|^2\mid\mathcal F_k]
+ &\leq\|\nabla f(x_k)\|^2+\sigma^2.
+ \end{aligned}
+\]
+Zatem
+\[
+ \mathbb E[f(x_{k+1})\mid\mathcal F_k]
+ \leq f(x_k)-\alpha_k(1-L\alpha_k/2)\|\nabla f(x_k)\|^2
+                       +\tfrac L2\alpha_k^2\sigma^2.
+\]
+Korzystamy z \(1-L\alpha_k/2\geq1/2\), bierzemy
+wartości oczekiwane i sumujemy względem \(k=0,\ldots,N-1\).
+Po skróceniu kolejnych wartości funkcji i użyciu
+\(\mathbb E f(x_N)\geq f_*\) otrzymujemy pierwszą
+nierówność. Dla stałego kroku dzielimy przez \(N\alpha\).
+\end{proof}
+
+Przy skończonym horyzoncie \(N\) wybór
+\(\alpha=\min(1/L,N^{-1/2})\) daje
+oszacowanie średniego kwadratu normy gradientu rzędu
+\(O(N^{-1/2})\), przy ustalonych stałych modelu.
+W ten sam sposób można interpretować wybrany
+niezależnie od iteracji losowy indeks jednostajny
+\(K\in\{0,\ldots,N-1\}\): lewa strona jest
+\(\mathbb E\|\nabla f(x_K)\|^2\).
+Nie jest to gwarancja dotycząca najgorszej iteracji
+ani ostatniego punktu.
+
+\begin{wniosek}[Malejące kroki]
+\label{prmo:cor:sgd-decreasing}
+Przy założeniach twierdzenia \ref{prmo:thm:sgd-nonconvex}
+i
+\[
+ \sum_{k=0}^\infty\alpha_k=+\infty,\qquad
+ \sum_{k=0}^\infty\alpha_k^2<\infty
+\]
+zachodzi
+\(\liminf_{k\to\infty}\mathbb E\|\nabla f(x_k)\|^2=0\).
+\end{wniosek}
+\begin{proof}
+Z twierdzenia zbieżna jest suma
+\(\sum_k\alpha_k\mathbb E\|\nabla f(x_k)\|^2\).
+Gdyby granica dolna oczekiwanych kwadratów norm
+gradientów była dodatnia, od pewnego indeksu
+wszystkie te normy w wartości oczekiwanej byłyby
+ograniczone z dołu przez tę samą dodatnią stałą.
+Rozbieżność \(\sum_k\alpha_k\) przeczyłaby zbieżności
+pierwszej sumy.
+\end{proof}
+
+Na przykład \(\alpha_k=\alpha_0/(k+1)^\gamma\)
+dla \(1/2<\gamma\leq1\), \(0<\alpha_0\leq1/L\),
+spełnia oba warunki szeregowe.
+Powyższy dowód nie daje jeszcze stacjonarności
+ostatniego iteratu ani zbieżności prawie na pewno.
+
+\section{Silna wypukłość i poziom błędu stochastycznego}
+
+\begin{twierdzenie}[Błąd średniokwadratowy przy stałym kroku]
+\label{prmo:thm:sgd-strong-convex}
+Załóżmy dodatkowo, że \(f\) jest \(\mu\)-silnie
+wypukła na \(\mathbb R^n\) dla \(0<\mu\leq L\).
+Niech \(x_*\) będzie jej jedynym minimizatorem.
+Dla \(0<\alpha\leq\mu/L^2\) zachodzi
+\[
+ \mathbb E\|x_k-x_*\|^2
+ \leq(1-\mu\alpha)^k\|x_0-x_*\|^2+
+       \frac{\alpha\sigma^2}{\mu}
+                   \bigl(1-(1-\mu\alpha)^k\bigr).
+\]
+\end{twierdzenie}
+\begin{proof}
+Silna wypukłość zapewnia koercywność i jedyność
+minimizatora; dla nieograniczonej dziedziny
+\(\nabla f(x_*)=0\).
+Z różniczkowego kryterium silnej wypukłości
+(\atlasref{AWY-06::awy:thm:strong-convex-first-order}{AWY-06: kryterium silnej wypukłości})
+otrzymujemy
+\[
+ \nabla f(x_k)^T(x_k-x_*)\geq\mu\|x_k-x_*\|^2.
+\]
+Lipschitzowski gradient daje zarazem
+\(\|\nabla f(x_k)\|\leq L\|x_k-x_*\|\).
+Rozwijając kwadrat błędu iteracji i biorąc warunkową
+wartość oczekiwaną, mamy
+\[
+ \begin{aligned}
+ \mathbb E[\|x_{k+1}-x_*\|^2\mid\mathcal F_k]
+ &\leq\|x_k-x_*\|^2
+   -2\alpha\nabla f(x_k)^T(x_k-x_*)\\
+ &\qquad+\alpha^2(\|\nabla f(x_k)\|^2+\sigma^2)\\
+ &\leq(1-2\mu\alpha+L^2\alpha^2)\|x_k-x_*\|^2
+      +\alpha^2\sigma^2\\
+ &\leq(1-\mu\alpha)\|x_k-x_*\|^2+\alpha^2\sigma^2.
+ \end{aligned}
+\]
+Ponieważ \(0<\mu\alpha\leq1\), po wzięciu oczekiwania
+i iteracji nierówności dostajemy
+\[
+ \mathbb E\|x_k-x_*\|^2\leq
+ (1-\mu\alpha)^k\|x_0-x_*\|^2+
+ \alpha^2\sigma^2\sum_{j=0}^{k-1}(1-\mu\alpha)^j.
+\]
+Skończona suma geometryczna daje tezę (dla \(k=0\)
+jest pusta).
+\end{proof}
+
+Stały krok przy niezerowej wariancji daje górne
+ograniczenie granicznego poziomu błędu
+\(\alpha\sigma^2/\mu\), niekoniecznie dokładną
+wartość tej granicy. Malejące kroki lub redukcja
+wariancji mogą umożliwić dalszy spadek błędu.
+Dla \(\sigma=0\) odzyskujemy zbieżność geometryczną
+w podanym oszacowaniu.
+
+\begin{przyklad}[Dokładna rekurencja z szumem]
+\label{prmo:ex:sgd-noise-floor}
+Niech \(f(x)=x^2/2\), \(G_k=x_k+\xi_k\),
+gdzie \(\xi_k\) są niezależnymi zmiennymi losowymi
+o średniej zero i wariancji \(\sigma^2\),
+niezależnymi od przeszłości.
+Dla \(0<\alpha<2\) iteracja ma postać
+\(x_{k+1}=(1-\alpha)x_k-\alpha\xi_k\).
+Niezależność i zerowa średnia dają dokładnie
+\[
+ \mathbb E x_k^2=(1-\alpha)^{2k}x_0^2+
+ \frac{\alpha\sigma^2}{2-\alpha}
+          \bigl(1-(1-\alpha)^{2k}\bigr).
+\]
+Rzeczywiście \(\mathbb E x_{k+1}^2
+=(1-\alpha)^2\mathbb E x_k^2+\alpha^2\sigma^2\);
+sumujemy rekurencję geometryczną.
+Dla \(\sigma^2=1\) i \(\alpha=1/2\) poziom graniczny
+wynosi \(1/3\), a dla \(\alpha=1/10\) wynosi \(1/19\).
+Mniejszy krok ogranicza błąd graniczny, ale
+zwiększa współczynnik kontrakcji.
+\end{przyklad}
+
+\begin{center}
+\begin{minipage}{0.94\linewidth}
+\centering
+\begin{tikzpicture}[x=.22cm,y=.95cm]
+ \draw[->] (-.4,0)--(24,0) node[right] {$k$};
+ \draw[->] (0,-.04)--(0,4.4) node[above] {$\mathbb E x_k^2$};
+ \draw[blue,thick,domain=0:22,samples=60]
+ plot (\x,{4*pow(.25,\x)+(1-pow(.25,\x))/3});
+ \draw[orange,thick,domain=0:22,samples=60]
+ plot (\x,{4*pow(.81,\x)+(1-pow(.81,\x))/19});
+ \draw[dashed,blue] (0,1/3)--(22,1/3);
+ \draw[dashed,orange] (0,1/19)--(22,1/19);
+ \node[blue,above right] at (5,.34) {$\alpha=1/2$};
+ \node[orange,above right] at (4,1.8) {$\alpha=1/10$};
+ \node[below] at (10,0) {$10$};
+ \node[below] at (20,0) {$20$};
+\end{tikzpicture}
+
+Dokładna wartość średniokwadratowa dla dwóch stałych
+kroków, \(x_0=2\), \(\sigma^2=1\).
+\end{minipage}
+\end{center}
+
+\section{Minipartie i redukcja wariancji}
+
+Warunkowa niezależność wielu losowych gradientów dla
+tej samej iteracji pozwala zmniejszyć wariancję
+przez ich uśrednianie.
+
+\begin{stwierdzenie}[Wariancja minipartii]
+\label{prmo:prop:minibatch-variance}
+Niech przy danym \(\mathcal F_k\) wektory
+\(G_{k,1},\ldots,G_{k,b}\), \(b\geq1\), będą warunkowo
+niezależne, z tą samą warunkową średnią \(g_k\)
+i warunkowymi drugimi momentami błędów
+nie większymi niż \(\sigma^2\).
+Wtedy średnia \(\overline G_k=b^{-1}\sum_{i=1}^bG_{k,i}\)
+ma warunkową średnią \(g_k\) oraz
+\[
+ \mathbb E[\|\overline G_k-g_k\|^2\mid\mathcal F_k]
+ \leq\frac{\sigma^2}{b}.
+\]
+\end{stwierdzenie}
+\begin{proof}
+Niech \(e_i=G_{k,i}-g_k\).
+Każdy \(e_i\) ma warunkową średnią zerową.
+Dla \(i\ne j\) warunkowa niezależność daje
+\(\mathbb E[e_i^Te_j\mid\mathcal F_k]=0\)
+przez rozpisanie po współrzędnych.
+Zatem warunkowa wartość kwadratu normy średniej
+wynosi \(b^{-2}\sum_i\mathbb E[\|e_i\|^2\mid\mathcal F_k]\),
+co daje nierówność. Nieobciążoność średniej wynika
+z liniowości warunkowej wartości oczekiwanej.
+\end{proof}
+
+W skończonej sumie można także użyć zapamiętanego
+punktu odniesienia \(\widetilde x\) i dokładnego
+gradientu \(\nabla f(\widetilde x)\).
+
+\begin{stwierdzenie}[Estymator SVRG]
+\label{prmo:prop:svrg-variance}
+Niech \(f=m^{-1}\sum_{i=1}^m f_i\), gdzie każdy
+\(f_i\) ma \(L\)-Lipschitzowski gradient.
+Dla ustalonych \(x,\widetilde x\) i jednostajnego indeksu
+\(I\in\{1,\ldots,m\}\) zdefiniujmy
+\[
+ V=\nabla f_I(x)-\nabla f_I(\widetilde x)
+                        +\nabla f(\widetilde x).
+\]
+Wtedy \(\mathbb EV=\nabla f(x)\) i
+\[
+ \mathbb E\|V-\nabla f(x)\|^2\leq L^2\|x-\widetilde x\|^2.
+\]
+\end{stwierdzenie}
+\begin{proof}
+Liniowość wartości oczekiwanej daje pierwszą tezę.
+Niech \(D_I=\nabla f_I(x)-\nabla f_I(\widetilde x)\).
+Mamy \(V-\nabla f(x)=D_I-\mathbb E D_I\), skąd
+\[
+ \mathbb E\|V-\nabla f(x)\|^2
+ =\mathbb E\|D_I\|^2-\|\mathbb E D_I\|^2
+ \leq\mathbb E\|D_I\|^2
+ \leq L^2\|x-\widetilde x\|^2.
+\]
+\end{proof}
+
+W metodzie SVRG punkt odniesienia aktualizuje się
+okresowo, obliczając tam pełny gradient, a między
+aktualizacjami używa się taniego estymatora.
+Powyższe oszacowanie wyjaśnia mechanizm redukcji
+wariancji, ale samo nie jest twierdzeniem o zbieżności
+dla dowolnego harmonogramu aktualizacji punktu
+odniesienia i dowolnych kroków.
+
+\section{Losowe współrzędne i adaptacyjny dobór kroków}
+
+Jeżeli dostępna jest pojedyncza pochodna cząstkowa,
+można losować jednostajnie współrzędną
+\(I\in\{1,\ldots,n\}\) i przyjmować
+\(G=n\partial_I f(x)e_I\).
+Wówczas \(\mathbb E G=\nabla f(x)\) oraz
+\[
+ \mathbb E\|G-\nabla f(x)\|^2
+ =\mathbb E\|G\|^2-\|\nabla f(x)\|^2
+ =(n-1)\|\nabla f(x)\|^2.
+\]
+Ostatnia równość wynika z
+\(\mathbb E\|G\|^2=n\sum_i|\partial_i f(x)|^2\).
+Jest to względna kontrola wariancji zależna od gradientu,
+nie stała granica przyjęta w twierdzeniu
+\ref{prmo:thm:sgd-nonconvex}. Alternatywną analizę losowych
+metod blokowych zawiera lemat
+\ref{prmo:lem:random-block-decrease}.
+
+W metodach adaptacyjnych można skalować krok
+oddzielnie dla poszczególnych współrzędnych.
+Przykładowo dla stochastycznych gradientów \(G_k\)
+reguła AdaGrad wykorzystuje
+\[
+ h_{k,i}=\delta+\sum_{j=0}^k G_{j,i}^2,
+ \qquad
+ x_{k+1,i}=x_{k,i}-\frac{\eta}{\sqrt{h_{k,i}}}G_{k,i},
+\]
+gdzie \(\eta,\delta>0\).
+Inna rodzina metod wykorzystuje średnie ruchome
+gradientów i ich kwadratów. Na przykład w metodzie Adam
+\[
+ \begin{aligned}
+ m_k&=\beta_1m_{k-1}+(1-\beta_1)G_k,\\
+ v_k&=\beta_2v_{k-1}+(1-\beta_2)(G_k\odot G_k),
+ \end{aligned}
+\]
+gdzie \(0\leq\beta_1,\beta_2<1\), \(m_{-1}=v_{-1}=0\)
+i \(\odot\) oznacza iloczyn współrzędny.
+Stosuje się skorygowane wektory
+\(\widehat m_k=m_k/(1-\beta_1^{k+1})\) i
+\(\widehat v_k=v_k/(1-\beta_2^{k+1})\) oraz aktualizacje
+\[
+ x_{k+1,i}=x_{k,i}-
+  \frac{\eta_k\widehat m_{k,i}}
+       {\sqrt{\widehat v_{k,i}}+\epsilon_0},
+ \qquad \eta_k,\epsilon_0>0.
+\]
+Ponieważ efektywne kroki tych metod zależą od losowych
+gradientów, dowody przeprowadzone dla SGD
+z deterministycznymi krokami nie dają automatycznie
+gwarancji ich zbieżności. Wybór metody adaptacyjnej,
+partii prób i harmonogramu kroków powinien być oceniany
+w świetle założeń matematycznych, kosztu obliczeń
+i empirycznie mierzonego błędu.

@@ -1,0 +1,597 @@
+% Rozdział 21 — szkic roboczy; nie włączono do skryptu.
+\chapter{Twierdzenie Ado}
+\label{lie:ch:ado}
+
+W rozdziale tym będziemy dowodzić, że każda skończenie wymiarowa algebra Liego nad ciałem charakterystyki zero ma wierną reprezentację (Definicja~\ref{aa:def:lie-representation}) w pewnej skończenie wymiarowej przestrzeni wektorowej nad tym samym ciałem. Twierdzenie Poincarégo--Birkhoffa--Witta daje zanurzenie algebry Liego w jej uniwersalną algebrę obwiednią (Wniosek~\ref{lie:cor:pbw-embedding}), ale nie zapewnia skończonego wymiaru algebry obwiedniej. Potrzebujemy zatem konstrukcji skończenie wymiarowych przestrzeni, na których działanie nadal rozróżnia odpowiednie elementy algebry Liego.
+
+\section{Wierne reprezentacje i redukcja do centrum}
+
+W całym rozdziale $K$ oznacza dowolne ciało charakterystyki zero; wszystkie algebry Liego, przestrzenie wektorowe, odwzorowania liniowe i algebry łączne rozważamy nad $K$, o ile nie wskazano inaczej. Dla przestrzeni wektorowej $V$ piszemy $\operatorname{End}_K(V)$ na oznaczenie algebry łącznej endomorfizmów $K$-liniowych przestrzeni $V$, z mnożeniem przez składanie. Przez $\mathfrak{gl}(V)$ rozumiemy algebrę Liego na tej samej przestrzeni wektorowej z nawiasem $[A,B]=AB-BA$ dla $A,B\in\operatorname{End}_K(V)$.
+
+Niech $\mathfrak g$ będzie algebrą Liego nad $K$, a $V$ przestrzenią wektorową nad $K$. Przypomnijmy, że reprezentacją $\mathfrak g$ w $V$ jest homomorfizm algebr Liego $\rho:\mathfrak g\to\mathfrak{gl}(V)$, a reprezentacja jest wierna, gdy $\ker\rho=\{0\}$, czyli gdy $\rho$ jest injektywna (Definicja~\ref{aa:def:lie-representation}). Przypomnijmy również centrum
+\[
+ Z(\mathfrak g)=\{z\in\mathfrak g:[z,x]=0
+   \text{ dla każdego }x\in\mathfrak g\}
+\]
+i reprezentację dołączoną $\operatorname{ad}:\mathfrak g\to\mathfrak{gl}(\mathfrak g)$, gdzie $\operatorname{ad}_x(y)=[x,y]$ dla $x,y\in\mathfrak g$ (Definicja~\ref{aa:def:adjoint-lie}). Na mocy Stwierdzenia~\ref{aa:prop:adjoint-lie} jądro tej reprezentacji jest równe $Z(\mathfrak g)$. W szczególności dla skończenie wymiarowej algebry o zerowym centrum sama reprezentacja dołączona jest już skończenie wymiarowa i wierna.
+
+\begin{lemat}[Redukcja do centrum]
+\label{lie:lem:ado-center}
+Niech $\mathfrak g$ będzie skończenie wymiarową algebrą Liego nad $K$, a $V$ skończenie wymiarową przestrzenią wektorową nad $K$. Jeżeli reprezentacja $\rho:\mathfrak g\to\mathfrak{gl}(V)$ spełnia
+\[
+ \ker\rho\cap Z(\mathfrak g)=\{0\},
+\]
+to istnieje wierna reprezentacja $\sigma:\mathfrak g\to\mathfrak{gl}(\mathfrak g\oplus V)$, zadana przez
+\[
+ \sigma(x)(y,v)=([x,y],\rho(x)v)
+ \qquad(x,y\in\mathfrak g,\ v\in V).
+\]
+Przestrzeń $\mathfrak g\oplus V$ ma wymiar $\dim_K\mathfrak g+\dim_K V$.
+\end{lemat}
+\begin{proof}
+Dla ustalonego $x\in\mathfrak g$ oba składniki wzoru definiują odwzorowania liniowe w odpowiednich argumentach, więc $\sigma(x)$ jest endomorfizmem liniowym sumy prostej. Liniowość przyporządkowania $x\mapsto\sigma(x)$ wynika z dwuliniowości nawiasu i liniowości $\rho$. Dla $x,t,y\in\mathfrak g$ i $v\in V$ obliczamy
+\[
+\begin{aligned}
+ [\sigma(x),\sigma(t)](y,v)
+ &=\bigl([x,[t,y]]-[t,[x,y]],
+         \rho(x)\rho(t)v-\rho(t)\rho(x)v\bigr)\\
+ &=\bigl([[x,t],y],\rho([x,t])v\bigr)\\
+ &=\sigma([x,t])(y,v).
+\end{aligned}
+\]
+W drugiej równości użyliśmy tożsamości Jacobiego oraz tego, że $\rho$ jest reprezentacją. Ponieważ równość zachodzi dla każdego $(y,v)\in\mathfrak g\oplus V$, odwzorowanie $\sigma$ zachowuje nawias.
+
+Jeżeli $x\in\ker\sigma$, podstawiając $(y,0)$ dla dowolnego $y\in\mathfrak g$, otrzymujemy $[x,y]=0$, czyli $x\in Z(\mathfrak g)$. Podstawienie $(0,v)$ dla dowolnego $v\in V$ daje $\rho(x)v=0$, a więc $x\in\ker\rho$. Na mocy założenia $x=0$. Stąd $\ker\sigma=\{0\}$.
+
+Suma prosta dwóch skończenie wymiarowych przestrzeni ma bazę otrzymaną przez połączenie ich baz umieszczonych w odpowiednich składnikach, co daje podany wzór na wymiar. Gdy $\mathfrak g=\{0\}$, istnieje ponadto wierna reprezentacja w przestrzeni $K$: jedyne odwzorowanie $\{0\}\to\mathfrak{gl}(K)$ ma zerowe jądro.
+\end{proof}
+
+Dla dowolnej skończenie wymiarowej algebry Liego $\mathfrak g$ nad $K$ wystarczy zatem skonstruować reprezentację całej algebry $\mathfrak g$ w skończenie wymiarowej przestrzeni wektorowej taką, że ograniczenie reprezentacji do centrum jest injektywne. Nie wystarczy natomiast sama reprezentacja centrum bez określenia działania pozostałych elementów $\mathfrak g$.
+
+\section{Skończenie wymiarowa reprezentacja algebry nilpotentnej}
+
+Niech $\mathfrak n$ będzie skończenie wymiarową nilpotentną algebrą Liego nad $K$. Korzystamy z dolnego szeregu centralnego z Definicji~\ref{aa:def:lie-series}:
+\[
+ \gamma_1=\mathfrak n,\qquad
+ \gamma_{i+1}=[\mathfrak n,\gamma_i]\quad(i\geq1),
+\]
+gdzie indeksy są całkowite, a nawias dwóch podprzestrzeni oznacza rozpiętość liniową wszystkich nawiasów ich elementów. Jeżeli $\mathfrak n\ne\{0\}$, oznaczamy przez $c$ jej klasę nilpotentności, czyli dodatnią liczbę całkowitą spełniającą $\gamma_c\ne\{0\}$ i $\gamma_{c+1}=\{0\}$. Dla $\mathfrak n=\{0\}$ przyjmujemy $c=0$. Na mocy Lematu~\ref{aa:lem:lie-series} szereg jest malejący i dla wszystkich całkowitych $i,j\geq1$ mamy
+\[
+ [\gamma_i,\gamma_j]\subseteq\gamma_{i+j}.
+\]
+W szczególności $\gamma_i=\{0\}$ dla każdego $i>c$.
+
+\begin{lemat}[Baza dostosowana do dolnego szeregu centralnego]
+\label{lie:lem:ado-weight-basis}
+Niech $\mathfrak n\ne\{0\}$ i niech $d=\dim_K\mathfrak n$. Istnieje baza $(e_1,\ldots,e_d)$ przestrzeni $\mathfrak n$ oraz dodatnie liczby całkowite $w_1,\ldots,w_d$ należące do $\{1,\ldots,c\}$ takie, że dla każdego całkowitego $i\geq1$ mamy
+\[
+ \gamma_i=\operatorname{span}_K\{e_j:1\leq j\leq d,\ w_j\geq i\}.
+\]
+Dla każdego $j\in\{1,\ldots,d\}$ liczba $w_j$ jest największym całkowitym $i\geq1$, dla którego $e_j\in\gamma_i$. Jeżeli
+$[e_j,e_k]=\sum_{l=1}^d b_{jk}^l e_l$ dla $j,k\in\{1,\ldots,d\}$ i współczynników $b_{jk}^l\in K$, to
+\[
+ b_{jk}^l\ne0\quad\Longrightarrow\quad w_l\geq w_j+w_k.
+\]
+\end{lemat}
+\begin{proof}
+Dla każdego $i\in\{1,\ldots,c\}$ wybieramy podprzestrzeń $E_i\subseteq\gamma_i$ taką, że $\gamma_i=E_i\oplus\gamma_{i+1}$. Jest to możliwe, ponieważ bazę podprzestrzeni $\gamma_{i+1}$ można przedłużyć do bazy skończenie wymiarowej przestrzeni $\gamma_i$, a dodatkowe wektory rozpinają dopełnienie $E_i$. Podstawiając kolejne rozkłady i korzystając z $\gamma_{c+1}=\{0\}$, otrzymujemy
+\[
+ \gamma_i=\bigoplus_{s=i}^c E_s\qquad(1\leq i\leq c).
+\]
+Dla każdego $s\in\{1,\ldots,c\}$ wybieramy bazę $E_s$ (pustą, jeżeli $E_s=\{0\}$). Połączenie tych baz jest bazą $\gamma_1=\mathfrak n$: wektory rozpinają sumę, a niezależność wynika z jej prostoty i niezależności w każdym składniku. Numerujemy wektory dowolnie jako $e_1,\ldots,e_d$ i przypisujemy wektorowi należącemu do wybranej bazy $E_s$ wagę $s$. Otrzymujemy pierwszy wzór dla $i\leq c$; dla $i>c$ obie strony są zerowe, przy konwencji, że rozpiętość pustej rodziny jest zerowa. Wektor bazowy z $E_s$ należy do $\gamma_s$, ale nie należy do $\gamma_{s+1}$, ponieważ jest niezerowy i $E_s\cap\gamma_{s+1}=\{0\}$. Malejący charakter szeregu daje żądaną maksymalność wagi.
+
+Dla ustalonych $j,k$ mamy $e_j\in\gamma_{w_j}$ i $e_k\in\gamma_{w_k}$. Lemat~\ref{aa:lem:lie-series} daje
+\[
+ [e_j,e_k]\in\gamma_{w_j+w_k}
+ =\operatorname{span}_K\{e_l:1\leq l\leq d,\ w_l\geq w_j+w_k\}.
+\]
+Jednoznaczność współrzędnych w bazie $(e_1,\ldots,e_d)$ wymusza zerowanie każdego współczynnika $b_{jk}^l$ z $w_l<w_j+w_k$. Gdy $w_j+w_k>c$, prawa strona jest przestrzenią zerową, więc wszystkie współczynniki są zerowe.
+\end{proof}
+
+Od tego miejsca aż do Stwierdzenia~\ref{lie:prop:ado-weight-quotient} włącznie zakładamy $\mathfrak n\ne\{0\}$, oznaczamy $d=\dim_K\mathfrak n$ oraz ustalamy bazę $(e_1,\ldots,e_d)$ i wagi $w_1,\ldots,w_d$ z Lematu~\ref{lie:lem:ado-weight-basis}. Niech $U=U(\mathfrak n)$ będzie uniwersalną algebrą obwiednią z Definicji~\ref{lie:def:enveloping}. Dzięki Wnioskowi~\ref{lie:cor:pbw-embedding} utożsamiamy $\mathfrak n$ z jej obrazem w $U$ przez kanoniczne zanurzenie. W szczególności dla $x,y\in\mathfrak n$ zachodzi w $U$ równość $xy-yx=[x,y]$. Przez $1_U$ oznaczamy jedynkę algebry $U$, przez $\mathbb N_0$ zbiór nieujemnych liczb całkowitych. Twierdzenie~\ref{lie:thm:pbw}, zastosowane do bazy uporządkowanej według indeksów $1,\ldots,d$, mówi, że rodzina
+\[
+ e^\alpha=e_1^{\alpha_1}\cdots e_d^{\alpha_d},
+ \qquad \alpha=(\alpha_1,\ldots,\alpha_d)\in\mathbb N_0^d,
+\]
+jest bazą $U$ jako przestrzeni wektorowej. Potęga o wykładniku zero oznacza $1_U$; w szczególności $e^0=1_U$ dla zerowej $d$-tki wykładników.
+
+\begin{definicja}[Waga słowa i podprzestrzenie wysokich wag]
+\label{lie:def:ado-weight}
+Dla dowolnego skończonego słowa $e_{j_1}\cdots e_{j_m}$ w ustalonej bazie, gdzie $m\in\mathbb N_0$ i $j_1,\ldots,j_m\in\{1,\ldots,d\}$, definiujemy wagę słowa jako $\sum_{s=1}^m w_{j_s}$. Waga pustego słowa wynosi zero. W szczególności dla uporządkowanego jednomianu z bazy PBW
+\[
+ \operatorname{wt}(e^\alpha)=\sum_{j=1}^d \alpha_j w_j.
+\]
+Waga dowolnego słowa dotyczy jego zapisu jako iloczynu liter, nie jest tu definiowana jako funkcja na dowolnych elementach algebry $U$. Dla każdego $N\in\mathbb N_0$ określamy podprzestrzeń
+\[
+ J_N=\operatorname{span}_K\{e^\alpha:\alpha\in\mathbb N_0^d,\
+                                  \operatorname{wt}(e^\alpha)\geq N\}
+ \subseteq U.
+\]
+W szczególności $J_0=U$.
+\end{definicja}
+
+\begin{lemat}[Mnożenie jednomianów z kontrolą wagi]
+\label{lie:lem:ado-weight-multiplication}
+Dla dowolnego słowa w literach $e_1,\ldots,e_d$ jego rozwinięcie w bazie PBW zawiera z niezerowymi współczynnikami tylko jednomiany o wadze nie mniejszej od wagi tego słowa. Dla podprzestrzeni $P,Q$ algebry łącznej $U$ oznaczamy przez $PQ$ rozpiętość liniową iloczynów $uv$ dla $u\in P$, $v\in Q$. W szczególności dla wszystkich $p,q\in\mathbb N_0$ zachodzi
+\[
+ J_p J_q\subseteq J_{p+q}.
+\]
+\end{lemat}
+\begin{proof}
+Jeżeli w słowie występuje sąsiednia para $e_j e_k$ z $j>k$, możemy w $U$ zastąpić ją przez
+\[
+ e_k e_j+[e_j,e_k]= e_k e_j+\sum_{l=1}^d b_{jk}^l e_l.
+\]
+W pierwszym składniku suma wag jest niezmieniona. W każdym składniku z $b_{jk}^l\ne0$ zastępujemy wagę $w_j+w_k$ wagą $w_l\geq w_j+w_k$, na mocy Lematu~\ref{lie:lem:ado-weight-basis}. Litery poza zastępowanym fragmentem pozostają bez zmian, więc waga całego słowa w żadnym niezerowym składniku nie maleje.
+
+Uzasadnimy przejście od pojedynczego zastąpienia do rozwinięcia w bazie PBW. Dla słowa o długości $m$ definiujemy liczbę inwersji jako liczbę par pozycji $1\leq a<b\leq m$, dla których indeks litery na pozycji $a$ jest większy niż indeks litery na pozycji $b$. Stosujemy indukcję względem pary (długość, liczba inwersji) uporządkowanej leksykograficznie, jak w Kroku 1 dowodu Twierdzenia~\ref{lie:thm:pbw}. Para nieujemnych liczb całkowitych ma dobrze ufundowany porządek leksykograficzny: w każdym niepustym zbiorze takich par istnieje najmniejsza pierwsza współrzędna, a wśród odpowiadających jej par najmniejsza druga współrzędna.
+
+Jeżeli słowo jest uporządkowane, jest jednomianem bazowym o zadanej wadze i teza zachodzi (także dla słowa pustego). W przeciwnym razie istnieje odwrócona para sąsiednia (gdyby wszystkie sąsiednie pary miały niemalejące indeksy, całe słowo byłoby uporządkowane). Jej zamiana na parę w kolejności rosnącej zmniejsza liczbę inwersji o jeden, nie zmieniając długości: inwersja tej pary znika, a łączna liczba inwersji obu zamienianych liter z każdą inną literą nie zmienia się. Składniki pochodzące z nawiasu mają długość o jeden mniejszą. Każdy nowy składnik jest więc mniejszy w porządku indukcyjnym i ma wagę co najmniej równą wadze słowa wyjściowego. Hipoteza indukcyjna pozwala rozwinąć każdy z nich w kombinację uporządkowanych jednomianów o wagach co najmniej tak dużych. Zastąpienie jest równością w $U$, a baza PBW zapewnia jednoznaczność rozwinięcia. To kończy indukcję.
+
+Dla jednomianów bazowych $u=e^\alpha\in J_p$ oraz $v=e^\beta\in J_q$ ich iloczyn jest słowem o wadze $\operatorname{wt}(u)+\operatorname{wt}(v)\geq p+q$. Pierwsza część dowodu pokazuje, że $uv\in J_{p+q}$. Każdy element $J_p$ i $J_q$ jest skończoną kombinacją odpowiednich jednomianów bazowych; dwuliniowość mnożenia oraz definicja iloczynu podprzestrzeni dają $J_pJ_q\subseteq J_{p+q}$.
+\end{proof}
+
+\begin{stwierdzenie}[Skończenie wymiarowy iloraz algebry obwiedniej]
+\label{lie:prop:ado-weight-quotient}
+Dla każdej liczby całkowitej $N>c$ podprzestrzeń $J_N$ jest właściwym dwustronnym ideałem $U$ i spełnia
+\[
+ J_N\cap\mathfrak n=\{0\}.
+\]
+Iloraz $A_N=U/J_N$ jest skończenie wymiarową algebrą łączną z niezerową jedynką. Jeżeli $q_N:U\to A_N$ jest kanonicznym homomorfizmem ilorazowym, to bazę $A_N$ tworzą elementy
+\[
+ q_N(e^\alpha),\qquad
+ \alpha\in\mathbb N_0^d,\quad\sum_{j=1}^d\alpha_j w_j<N.
+\]
+\end{stwierdzenie}
+\begin{proof}
+Z Lematu~\ref{lie:lem:ado-weight-multiplication}, dla par $(0,N)$ i $(N,0)$, oraz z $J_0=U$ otrzymujemy
+\[
+ UJ_N\subseteq J_N,\qquad J_NU\subseteq J_N.
+\]
+Podprzestrzeń $J_N$ jest zatem dwustronnym ideałem. Jedynka $1_U$ jest jednomianem bazowym o wadze zero, a $N>c\geq1$. Niezależność bazy PBW pokazuje, że $1_U\notin J_N$, więc ideał jest właściwy. Iloraz jest algebrą łączną z niezerową jedynką $q_N(1_U)$; mnożenie klas jest dobrze określone dzięki dwustronności ideału.
+
+Każdy wektor $e_j$ jest jednomianem PBW o wadze $w_j\leq c<N$. Zatem $\mathfrak n$ jest zawarta w rozpiętości jednomianów bazowych o wagach mniejszych niż $N$. Ta rozpiętość ma zerowe przecięcie z $J_N$, ponieważ obie podprzestrzenie są rozpięte przez rozłączne podrodziny tej samej bazy. Otrzymujemy $J_N\cap\mathfrak n=\{0\}$.
+
+Każdy element $U$ jest kombinacją jednomianów PBW. W ilorazie znikają jednomiany o wadze co najmniej $N$, więc klasy pozostałych rozpinają $A_N$. Jeżeli kombinacja liniowa tych klas jest zerowa, to odpowiadająca jej kombinacja jednomianów należy do $J_N$; niezależność bazy PBW wymusza zerowanie wszystkich współczynników. Klasy są więc bazą. Dla każdego dopuszczalnego $\alpha$ i każdego $j\in\{1,\ldots,d\}$ mamy
+\[
+ 0\leq\alpha_j\leq \alpha_j w_j
+ \leq\sum_{l=1}^d\alpha_l w_l\leq N-1,
+\]
+gdyż $w_j\geq1$, a suma jest całkowita. Liczba dopuszczalnych $d$-tek jest zatem co najwyżej $N^d$, w szczególności skończona.
+\end{proof}
+
+\begin{twierdzenie}[Wierna reprezentacja algebry nilpotentnej]
+\label{lie:thm:ado-nilpotent}
+Niech $\mathfrak n$ będzie skończenie wymiarową nilpotentną algebrą Liego nad $K$, a $c$ jej klasą nilpotentności (równą zero dla algebry zerowej). Dla każdej liczby całkowitej $N>c$ istnieje niezerowa skończenie wymiarowa przestrzeń wektorowa $V$ nad $K$ i wierna reprezentacja $\rho:\mathfrak n\to\mathfrak{gl}(V)$ taka, że
+\[
+ \rho(x_1)\cdots\rho(x_N)=0\quad
+ \text{dla wszystkich }x_1,\ldots,x_N\in\mathfrak n,
+\]
+gdzie po prawej stronie znajduje się operator zerowy na $V$.
+\end{twierdzenie}
+\begin{proof}
+Gdy $\mathfrak n=\{0\}$, wybieramy $V=K$ i jedyne odwzorowanie $\rho:\{0\}\to\mathfrak{gl}(K)$. Jest ono reprezentacją, ma zerowe jądro i dla $N\geq1$ każdy wskazany iloczyn jest zerowy.
+
+Załóżmy, że $\mathfrak n\ne\{0\}$. Ustalamy bazę i wagi z Lematu~\ref{lie:lem:ado-weight-basis}, a w $U=U(\mathfrak n)$ podprzestrzenie $J_s$ dla $s\in\mathbb N_0$ z Definicji~\ref{lie:def:ado-weight}. Utożsamiamy $\mathfrak n$ z obrazem kanonicznego zanurzenia w $U$ jak wyżej. Stosujemy Stwierdzenie~\ref{lie:prop:ado-weight-quotient} dla danego $N>c$, otrzymując iloraz $A_N=U/J_N$ i homomorfizm ilorazowy $q_N:U\to A_N$. Przyjmujemy $V=A_N$ jako przestrzeń wektorową i oznaczamy przez $1_{A_N}=q_N(1_U)$ jedynkę algebry $A_N$. Dla każdego $x\in\mathfrak n$ określamy operator $\rho(x):V\to V$ wzorem
+\[
+ \rho(x)(v)=q_N(x)v\qquad(v\in A_N).
+\]
+Jest to mnożenie lewostronne w algebrze $A_N$. Wzór daje endomorfizm liniowy, ponieważ mnożenie w $A_N$ jest dwuliniowe. Liniowość $\rho$ wynika z liniowości $q_N$ oraz dwuliniowości mnożenia w pierwszym argumencie. Dla $x,y\in\mathfrak n$ i $v\in A_N$, korzystając z łączności mnożenia, obliczamy
+\[
+\begin{aligned}
+ [\rho(x),\rho(y)](v)
+ &=q_N(x)(q_N(y)v)-q_N(y)(q_N(x)v)\\
+ &=\bigl(q_N(x)q_N(y)-q_N(y)q_N(x)\bigr)v\\
+ &=q_N(xy-yx)v\\
+ &=q_N([x,y])v=\rho([x,y])(v).
+\end{aligned}
+\]
+W trzeciej równości używamy własności homomorfizmu $q_N$, a w czwartej relacji algebry obwiedniej. Stąd $\rho$ jest reprezentacją.
+
+Jeżeli $\rho(x)=0$, to w szczególności
+\[
+ 0=\rho(x)(1_{A_N})=q_N(x)1_{A_N}=q_N(x).
+\]
+Wobec tego $x\in\mathfrak n\cap\ker q_N=\mathfrak n\cap J_N=\{0\}$, co daje wierność. Zauważmy, że przestrzeń $V$ jest niezerowa, gdyż $1_{A_N}\ne0$.
+
+Każdy wektor $x\in\mathfrak n$ należy do $J_1$, ponieważ jest kombinacją jednomianów $e_j$ o dodatnich wagach. Dla dowolnych $x_1,\ldots,x_N\in\mathfrak n$ indukcja po $s\in\{1,\ldots,N\}$ daje $x_1\cdots x_s\in J_s$: przypadek $s=1$ wynika z powyższej obserwacji, a krok indukcyjny z $J_sJ_1\subseteq J_{s+1}$ (Lemat~\ref{lie:lem:ado-weight-multiplication}). W szczególności $q_N(x_1\cdots x_N)=0$. Dla każdego $v\in V$ przez łączność mnożenia i zachowanie mnożenia przez $q_N$ otrzymujemy
+\[
+ \rho(x_1)\cdots\rho(x_N)(v)
+ =q_N(x_1)\cdots q_N(x_N)v
+ =q_N(x_1\cdots x_N)v=0.
+\]
+To kończy dowód.
+\end{proof}
+
+Istotą konstrukcji z Twierdzenia~\ref{lie:thm:ado-nilpotent} jest to, że dla ustalonego $N>c$ zerują się wszystkie iloczyny $N$ operatorów pochodzących z $\mathfrak n$, nie tylko $N$-ta potęga pojedynczego operatora. W dalszej części rozdziału będziemy zachowywać tę własność dla ustalonego ideału nilpotentnego przy konstruowaniu reprezentacji większej algebry Liego.
+
+\section{Konstrukcja reprezentacji większej algebry na podstawie reprezentacji ideału}
+
+W tej sekcji zmieniamy kontekst lokalny: niech $\mathfrak a$ będzie skończenie wymiarową algebrą Liego nad $K$, a $\mathfrak n\subseteq\mathfrak a$ jej dowolnym ideałem Liego (Definicja~\ref{aa:def:lie-ideal}). Nie zakładamy nilpotentności ani $\mathfrak a$, ani $\mathfrak n$. Będziemy korzystać z $U=U(\mathfrak a)$, uniwersalnej algebry obwiedniej z Definicji~\ref{lie:def:enveloping}, utożsamiając $\mathfrak a$ z jej obrazem przez kanoniczne zanurzenie (Wniosek~\ref{lie:cor:pbw-embedding}). W szczególności $xy-yx=[x,y]$ w $U$ dla $x,y\in\mathfrak a$. Przez $1_U$ oznaczamy jedynkę $U$. Dla podprzestrzeni $P,Q$ algebry $U$ oznaczamy przez $PQ$ rozpiętość liniową wszystkich iloczynów $pq$, gdzie $p\in P$ i $q\in Q$. Dla dodatniej liczby całkowitej $s$ piszemy $P^s$ na oznaczenie rozpiętości iloczynów $s$ elementów $P$, a $P^0=K1_U$. Łączność mnożenia i jego dwuliniowość pozwalają grupować takie iloczyny podprzestrzeni bez zmiany wyniku.
+
+\begin{lemat}[Ideał generowany przez ideał Liego]
+\label{lie:lem:ado-generated-ideal}
+W powyższym kontekście podprzestrzeń $H=\mathfrak n U$ jest dwustronnym ideałem $U$ generowanym przez $\mathfrak n$. Ponadto dla każdej dodatniej liczby całkowitej $s$ zachodzi
+\[
+ H^s=\mathfrak n^s U.
+\]
+\end{lemat}
+\begin{proof}
+Najpierw pokażemy, że $U\mathfrak n\subseteq\mathfrak n U$. Dla $a\in\mathfrak a$ i $x\in\mathfrak n$ mamy
+\[
+ ax=xa+[a,x]\in\mathfrak n U,
+\]
+gdyż $[a,x]\in\mathfrak n$ na mocy ideałowości $\mathfrak n$ w $\mathfrak a$, a $\mathfrak n\subseteq\mathfrak n U$ dzięki jedynce $U$. Indukujemy po długości słowa $u=a_1\cdots a_m$ z literami $a_i\in\mathfrak a$, gdzie $m\in\mathbb N_0$ i dla $m=0$ przyjmujemy $u=1_U$. Dla $m=0$ mamy $ux=x\in\mathfrak n U$ dla każdego $x\in\mathfrak n$. Jeżeli $m\geq1$, zapisujemy $u=u'a_m$, gdzie $u'=a_1\cdots a_{m-1}$. Korzystając z relacji komutatorowej, otrzymujemy
+\[
+ ux=(u'x)a_m+u'[a_m,x].
+\]
+Z założenia indukcyjnego zarówno $u'x$, jak i $u'[a_m,x]$ należą do $\mathfrak n U$. Podprzestrzeń $\mathfrak n U$ jest zamknięta na mnożenie z prawej strony przez elementy $U$, ponieważ $(zv)w=z(vw)$ dla $z\in\mathfrak n$ i $v,w\in U$. Oba składniki należą więc do $\mathfrak n U$. Słowa rozpinają $U$ na mocy Twierdzenia~\ref{lie:thm:pbw}; z liniowości otrzymujemy $U\mathfrak n\subseteq\mathfrak n U$.
+
+Teraz $HU\subseteq H$ wynika z powyższej własności, a ponadto
+\[
+ UH=U\mathfrak n U\subseteq\mathfrak n UU=\mathfrak n U=H.
+\]
+Użyliśmy $UU=U$, co wynika z łączności mnożenia i istnienia jedynki. Stąd $H$ jest dwustronnym ideałem. Zawiera $\mathfrak n$, a każdy dwustronny ideał zawierający $\mathfrak n$ zawiera również $\mathfrak n U$. Zatem $H$ jest najmniejszym takim ideałem.
+
+Dla $s=1$ równość $H^s=\mathfrak n^s U$ wynika z definicji. Jeżeli zachodzi dla $s\geq1$, to
+\[
+ H^{s+1}=H^sH=\mathfrak n^s U\mathfrak n U
+ \subseteq\mathfrak n^{s+1}UU=\mathfrak n^{s+1}U.
+\]
+Odwrotna inkluzja wynika z $\mathfrak n^{s+1}U=\mathfrak n^s H$ oraz $\mathfrak n\subseteq H$, skąd $\mathfrak n^s H\subseteq H^s H=H^{s+1}$. Indukcja daje tezę dla wszystkich $s\geq1$.
+\end{proof}
+
+Potrzebujemy również działania derywacji na algebrze obwiedniej. Derywacja algebry Liego spełnia regułę Leibniza względem nawiasu (Definicja~\ref{aa:def:lie-derivation}). Dla algebry łącznej $B$ nad $K$ przez derywację $B$ rozumiemy w poniższym zastosowaniu $K$-liniowe odwzorowanie $D:B\to B$ spełniające $D(uv)=D(u)v+uD(v)$ dla wszystkich $u,v\in B$.
+
+\begin{lemat}[Derywacja na algebrze obwiedniej]
+\label{lie:lem:ado-extend-derivation}
+Każda derywacja $d:\mathfrak a\to\mathfrak a$ algebry Liego $\mathfrak a$ przedłuża się jednoznacznie do derywacji $D:U\to U$ algebry łącznej, czyli $D(x)=d(x)$ dla wszystkich $x\in\mathfrak a$. Jeżeli $d(\mathfrak a)\subseteq\mathfrak n$, to $D(U)\subseteq H$, gdzie $H=\mathfrak n U$ jest ideałem z Lematu~\ref{lie:lem:ado-generated-ideal}.
+\end{lemat}
+\begin{proof}
+Korzystamy z konstrukcji $U=T(\mathfrak a)/R$ z Definicji~\ref{lie:def:enveloping}, gdzie $T(\mathfrak a)=\bigoplus_{m\geq0}\mathfrak a^{\otimes m}$, $\mathfrak a^{\otimes0}=K$, a $R$ jest dwustronnym ideałem generowanym przez elementy
+\[
+ r(x,y)=x\otimes y-y\otimes x-[x,y]\qquad(x,y\in\mathfrak a).
+\]
+Indeks $m$ w sumie prostej przebiega $\mathbb N_0$, iloczyny tensorowe są nad $K$, a ostatni składnik generatora należy do składowej stopnia pierwszego. Definiujemy $K$-liniowe odwzorowanie $\widehat d:T(\mathfrak a)\to T(\mathfrak a)$ jako zerowe na składowej stopnia zero i dla całkowitych $m\geq1$ oraz $x_1,\ldots,x_m\in\mathfrak a$ przez wzór
+\[
+ \widehat d(x_1\otimes\cdots\otimes x_m)
+ =\sum_{i=1}^m x_1\otimes\cdots\otimes x_{i-1}
+       \otimes d(x_i)\otimes x_{i+1}\otimes\cdots\otimes x_m.
+\]
+Prawa strona jest wieloliniowym odwzorowaniem $\mathfrak a^m\to\mathfrak a^{\otimes m}$, ponieważ $d$ jest liniowe, a każdy składnik zawiera każdy argument dokładnie raz w iloczynie tensorowym. Na mocy własności uniwersalnej wielokrotnego iloczynu tensorowego (Twierdzenie~\ref{thm:lin10-wielokrotny}, zastosowane do $m$ kopii $\mathfrak a$ i przestrzeni docelowej $\mathfrak a^{\otimes m}$) wyznacza ona jednoznacznie odwzorowanie liniowe $\mathfrak a^{\otimes m}\to\mathfrak a^{\otimes m}$. Ponieważ elementy sumy prostej mają skończenie wiele niezerowych składowych, otrzymujemy odwzorowanie liniowe na całym $T(\mathfrak a)$. W iloczynie dwóch tensorów prostych suma po wszystkich pozycjach rozdziela się na sumę po pozycjach w pierwszym tensorze i sumę po pozycjach w drugim tensorze. Daje to regułę Leibniza dla takich tensorów. Jeżeli jeden z czynników jest skalarem, reguła wynika z $K$-liniowości i zerowania skalarów; przez dwuliniowość reguła zachodzi dla dowolnych elementów $T(\mathfrak a)$.
+
+Dla $x,y\in\mathfrak a$ warunek derywacji Liego daje
+\[
+\begin{aligned}
+ \widehat d(r(x,y))
+ &=d(x)\otimes y+x\otimes d(y)
+   -d(y)\otimes x-y\otimes d(x)-d([x,y])\\
+ &=r(d(x),y)+r(x,d(y))\in R.
+\end{aligned}
+\]
+Każdy element $R$ jest skończoną sumą elementów postaci $u r(x,y)v$ z $u,v\in T(\mathfrak a)$ i $x,y\in\mathfrak a$. Reguła Leibniza daje
+\[
+ \widehat d(ur(x,y)v)
+ =\widehat d(u)r(x,y)v+u\widehat d(r(x,y))v+ur(x,y)\widehat d(v).
+\]
+Każdy składnik należy do $R$, ponieważ $R$ jest dwustronnym ideałem, a $\widehat d(r(x,y))\in R$. Zatem $\widehat d(R)\subseteq R$. Jeżeli $q:T(\mathfrak a)\to U$ jest rzutem ilorazowym, wzór $D(q(t))=q(\widehat d(t))$ dla $t\in T(\mathfrak a)$ jest dobrze określony: różnica dwóch reprezentantów tej samej klasy należy do $R$, a $\widehat d$ zachowuje $R$. Liniowość, reguła Leibniza i przedłużanie $d$ wynikają z odpowiednich własności $\widehat d$ i $q$.
+
+Dowolna derywacja algebry łącznej z jedynką zeruje jedynkę, gdyż $D(1_U)=D(1_U)1_U+1_UD(1_U)=2D(1_U)$, a więc $D(1_U)=0$. Z reguły Leibniza wartości $D$ na słowach w elementach $\mathfrak a$ są jednoznacznie wyznaczone przez wartości na $\mathfrak a$: dla $m\geq1$ i $x_1,\ldots,x_m\in\mathfrak a$ zachodzi
+\[
+ D(x_1\cdots x_m)=\sum_{i=1}^m
+   x_1\cdots x_{i-1}\,d(x_i)\,x_{i+1}\cdots x_m,
+\]
+co wynika przez indukcję po $m$ z reguły Leibniza; pusty fragment iloczynu oznacza $1_U$. Ponieważ słowa wraz z jedynką rozpinają $U$ przez PBW, otrzymujemy jednoznaczność derywacji. Jeśli $d(\mathfrak a)\subseteq\mathfrak n$, każdy składnik prawej strony należy do dwustronnego ideału $H$ zawierającego $\mathfrak n$. Liniowość i $D(1_U)=0$ dają $D(U)\subseteq H$.
+\end{proof}
+
+Poniższy lemat konstruuje nową reprezentację na innej przestrzeni wektorowej. Nie stwierdza, że dana reprezentacja ideału przedłuża się na tej samej przestrzeni. Przy zastosowaniu do twierdzenia Ado będzie nam zależało na zachowaniu wierności jedynie na ustalonym ideale $\mathfrak n$ oraz wspólnego wykładnika zerowania iloczynów operatorów z tego ideału.
+
+\begin{lemat}[Przejście od reprezentacji ideału do reprezentacji większej algebry]
+\label{lie:lem:ado-extension}
+Niech $\mathfrak g$ będzie skończenie wymiarową algebrą Liego nad $K$, $\mathfrak a$ jej ideałem, a $\mathfrak h$ jej podalgebrą Liego. Załóżmy, że $\mathfrak g=\mathfrak a\oplus\mathfrak h$ jako przestrzenie wektorowe. Niech $\mathfrak n$ będzie ideałem Liego algebry $\mathfrak a$ spełniającym $[\mathfrak h,\mathfrak a]\subseteq\mathfrak n$, gdzie nawias podprzestrzeni oznacza rozpiętość liniową nawiasów ich elementów.
+
+Załóżmy, że dla pewnej dodatniej liczby całkowitej $k$, niezerowej skończenie wymiarowej przestrzeni wektorowej $V$ nad $K$ i reprezentacji $\rho:\mathfrak a\to\mathfrak{gl}(V)$ zachodzą warunki
+\[
+ \ker\rho\cap\mathfrak n=\{0\},\qquad
+ \rho(z_1)\cdots\rho(z_k)=0
+ \quad\text{dla wszystkich }z_1,\ldots,z_k\in\mathfrak n.
+\]
+Wówczas istnieje niezerowa skończenie wymiarowa przestrzeń wektorowa $W$ nad $K$ i reprezentacja $\sigma:\mathfrak g\to\mathfrak{gl}(W)$ spełniająca
+\[
+ \ker\sigma\cap\mathfrak n=\{0\},\qquad
+ \sigma(z_1)\cdots\sigma(z_k)=0
+ \quad\text{dla wszystkich }z_1,\ldots,z_k\in\mathfrak n.
+\]
+Po prawej stronie równości operatorowych w założeniu i tezie występują odpowiednio operatory zerowe na $V$ i $W$.
+\end{lemat}
+\begin{proof}
+\emph{Krok 1. Konstrukcja ideału o zerowym przecięciu z $\mathfrak n$.}
+Stosujemy przyjęte w tej sekcji oznaczenia $U=U(\mathfrak a)$ i $H=\mathfrak n U$. Własność uniwersalna algebry obwiedniej (Twierdzenie~\ref{lie:thm:enveloping-universal}), zastosowana do reprezentacji $\rho$ i algebry łącznej $\operatorname{End}_K(V)$ z jedynką $\operatorname{id}_V$, daje homomorfizm algebr łącznych z jedynką
+\[
+ \pi:U\longrightarrow\operatorname{End}_K(V),
+ \qquad \pi(x)=\rho(x)\quad(x\in\mathfrak a).
+\]
+Niech $I=\ker\pi+H$. Jest to dwustronny ideał: jądro homomorfizmu jest dwustronnym ideałem, $H$ jest takim ideałem z Lematu~\ref{lie:lem:ado-generated-ideal}, a suma dwóch ideałów zachowuje tę własność.
+
+Z tego samego lematu mamy $H^k=\mathfrak n^k U$. Dla $z_1,\ldots,z_k\in\mathfrak n$ i $u\in U$ zachodzi
+\[
+ \pi(z_1\cdots z_k u)
+ =\rho(z_1)\cdots\rho(z_k)\pi(u)=0.
+\]
+Elementy tego rodzaju rozpinają $\mathfrak n^k U$, więc $\pi(H^k)=\{0\}$. Ponadto $\pi(I)=\pi(H)$, ponieważ $\pi(\ker\pi)=\{0\}$. Dla podprzestrzeni algebry $\operatorname{End}_K(V)$ ich iloczyny i potęgi oznaczają rozpiętości liniowe odpowiednich iloczynów operatorów, tak jak w $U$. Zachowanie mnożenia i liniowość dają
+\[
+ \pi(I^k)=\pi(I)^k=\pi(H)^k=\pi(H^k)=\{0\}.
+\] Równość obrazu iloczynu z iloczynem obrazów wynika w jedną stronę z zachowania mnożenia, a w drugą z możliwości wybrania przeciwobrazów wszystkich czynników należących do odpowiednich obrazów.
+
+Przyjmujemy $J=I^k$. Jest to dwustronny ideał: mnożenie iloczynu $k$ elementów $I$ przez dowolny element $U$ z lewej lub prawej strony można dołączyć odpowiednio do pierwszego lub ostatniego czynnika, który pozostaje w $I$. Wiemy, że $J\subseteq\ker\pi$; w szczególności
+\[
+ J\cap\mathfrak n
+ \subseteq\ker\pi\cap\mathfrak n
+ =\ker\rho\cap\mathfrak n=\{0\}.
+\]
+Ponieważ $\pi(1_U)=\operatorname{id}_V\ne0$ dla niezerowej $V$, również $1_U\notin J$. Iloraz $W=U/J$ jest zatem niezerową algebrą łączną z jedynką, którą będziemy traktować także jako przestrzeń wektorową. Oznaczamy przez $q_J:U\to W$ rzut ilorazowy i przez $1_W=q_J(1_U)$ jedynkę $W$.
+
+\emph{Krok 2. Skończony wymiar ilorazu.}
+Jeżeli $\mathfrak a=\{0\}$, to $U=K$ przez PBW; ponieważ $J$ jest właściwy, musi być zerowy i $W=K$, co kończy sprawdzenie skończonego wymiaru w tym przypadku. Do końca Kroku 2 zakładamy teraz, że $d_0=\dim_K\mathfrak a>0$, i wybieramy bazę $(a_1,\ldots,a_{d_0})$ przestrzeni $\mathfrak a$ uporządkowaną według indeksów. Dla $i\in\{1,\ldots,d_0\}$ niech $T_i=\rho(a_i)\in\operatorname{End}_K(V)$. Przestrzeń endomorfizmów $V$ ma skończony wymiar, więc ciąg $\operatorname{id}_V,T_i,T_i^2,\ldots$ jest liniowo zależny (istnieje skończona podrodzina liniowo zależna). Wartość wielomianu z pierścienia $K[t]$ (gdzie $t$ jest zmienną formalną) przy operatorze lub elemencie algebry łącznej z jedynką oznacza podstawienie kolejnych potęg tego elementu, z wyrazem stałym pomnożonym przez jedynkę. Wybieramy skończoną równość świadczącą o zależności liniowej tych potęg, z co najmniej jednym niezerowym współczynnikiem. Po podzieleniu przez współczynnik przy najwyższej potędze otrzymujemy wielomian moniczny $p_i(t)\in K[t]$ taki, że $p_i(T_i)=0$. Stopień $p_i$ jest dodatni, ponieważ $\operatorname{id}_V\ne0$ i niezerowy wielomian stały nie zeruje się przy podstawieniu operatora.
+
+Z zachowania mnożenia, jedynki i liniowości przez $\pi$ otrzymujemy
+\[
+ \pi(p_i(a_i))=p_i(T_i)=0,\qquad
+ p_i(a_i)\in\ker\pi\subseteq I.
+\]
+Stąd $p_i(a_i)^k\in J$. Niech $f_i(t)=p_i(t)^k$, $m_i=\deg f_i=k\deg p_i\geq1$ i zapiszmy
+\[
+ f_i(t)=t^{m_i}+\sum_{j=0}^{m_i-1}c_{ij}t^j,\qquad c_{ij}\in K.
+\]
+Wielomian $f_i$ jest moniczny; podstawienie $t=a_i$ zachowuje mnożenie wielomianów, ponieważ wszystkie potęgi tego samego elementu mnożą się zgodnie z dodawaniem wykładników. Z $f_i(a_i)\in J$ wynika w $W$
+\[
+ q_J(a_i)^{m_i}=-\sum_{j=0}^{m_i-1}c_{ij}q_J(a_i)^j.
+\]
+
+Twierdzenie~\ref{lie:thm:pbw} mówi, że klasy uporządkowanych jednomianów
+$q_J(a_1^{\alpha_1}\cdots a_{d_0}^{\alpha_{d_0}})$,
+gdzie $\alpha=(\alpha_1,\ldots,\alpha_{d_0})\in\mathbb N_0^{d_0}$, rozpinają $W$. Dla jednomianu z $\alpha_i\geq m_i$ możemy w ilorazie zastąpić czynnik $q_J(a_i)^{\alpha_i}$ przez
+\[
+ -\sum_{j=0}^{m_i-1}c_{ij}q_J(a_i)^{\alpha_i-m_i+j}.
+\]
+Czynniki z indeksami mniejszymi i większymi od $i$ pozostawiamy odpowiednio po lewej i prawej stronie, więc w tym rachunku nie zmieniamy kolejności czynników w nieprzemiennej algebrze $W$. Każdy nowy jednomian ma nieujemne wykładniki i mniejszą sumę wykładników niż wyjściowy. Przez indukcję po tej sumie każda klasa jest kombinacją klas jednomianów spełniających $0\leq\alpha_i<m_i$ dla wszystkich $i$. Jest ich $\prod_{i=1}^{d_0}m_i$, zatem $W$ jest skończenie wymiarowa.
+
+\emph{Krok 3. Działanie $\mathfrak h$ przez derywacje ilorazu.}
+Od tego kroku ponownie dopuszczamy także $\mathfrak a=\{0\}$. Dla $y\in\mathfrak h$ definiujemy $d_y:\mathfrak a\to\mathfrak a$ wzorem $d_y(x)=[y,x]$ dla $x\in\mathfrak a$. Wartości należą do $\mathfrak a$ dzięki ideałowości $\mathfrak a$; dokładniej należą do $\mathfrak n$ na mocy założenia $[\mathfrak h,\mathfrak a]\subseteq\mathfrak n$. Tożsamość Jacobiego daje dla $x,z\in\mathfrak a$
+\[
+ [y,[x,z]]=[[y,x],z]+[x,[y,z]],
+\]
+a liniowość $d_y$ wynika z dwuliniowości nawiasu. Zatem $d_y$ jest derywacją Liego. Lemat~\ref{lie:lem:ado-extend-derivation} zapewnia jednoznaczne przedłużenie $D_y:U\to U$ do derywacji algebry łącznej i inkluzję $D_y(U)\subseteq H\subseteq I$. W szczególności $D_y(I)\subseteq I$. Dla $u_1,\ldots,u_k\in I$ reguła Leibniza, zastosowana $k-1$ razy (dla $k=1$ bez kolejnych zastosowań), daje
+\[
+ D_y(u_1\cdots u_k)=\sum_{i=1}^k
+     u_1\cdots u_{i-1}D_y(u_i)u_{i+1}\cdots u_k\in I^k=J.
+\]
+Zatem $D_y(J)\subseteq J$. Możemy określić derywację $\overline D_y:W\to W$ wzorem $\overline D_y(q_J(u))=q_J(D_y(u))$ dla $u\in U$. Dobre określenie wynika z zachowania $J$, a liniowość i reguła Leibniza z odpowiednich własności $D_y$ oraz homomorfizmu $q_J$. Nie trzeba zakładać, że $D_y$ zachowuje samo $\ker\pi$.
+
+Przyporządkowanie $y\mapsto D_y$ jest $K$-liniowe: dla $y,t\in\mathfrak h$ i $b,c\in K$ derywacje $D_{by+ct}$ oraz $bD_y+cD_t$ mają to samo ograniczenie do $\mathfrak a$, zatem są równe przez jednoznaczność z Lematu~\ref{lie:lem:ado-extend-derivation}. Dla dwóch derywacji $D,E$ algebry łącznej $U$ i $u,v\in U$ zachodzi
+\[
+\begin{aligned}
+ DE(uv)&=DE(u)v+E(u)D(v)+D(u)E(v)+uDE(v),\\
+ ED(uv)&=ED(u)v+D(u)E(v)+E(u)D(v)+uED(v).
+\end{aligned}
+\]
+Odejmując, widzimy, że komutator $[D,E]=DE-ED$ jest derywacją $U$. Ponadto dla $y,t\in\mathfrak h$ i $x\in\mathfrak a$ mamy
+\[
+ [D_y,D_t](x)=[y,[t,x]]-[t,[y,x]]
+ =[[y,t],x]=D_{[y,t]}(x),
+\]
+gdzie używamy tożsamości Jacobiego oraz $[y,t]\in\mathfrak h$. Obie derywacje mają to samo ograniczenie do $\mathfrak a$, więc są równe. Przejście do klas w $W$ daje liniowość $y\mapsto\overline D_y$ oraz
+\[
+ [\overline D_y,\overline D_t]=\overline D_{[y,t]}.
+\]
+Istotnie, przyłożenie obu stron do $q_J(u)$ daje odpowiednie klasy po zastosowaniu operatorów na $U$, a $q_J$ jest surjektywne.
+
+\emph{Krok 4. Reprezentacja całej algebry i jej własności.}
+Dla $x\in\mathfrak a$ niech $L_x:W\to W$ oznacza liniowy operator mnożenia lewostronnego przez $q_J(x)$, czyli $L_x(w)=q_J(x)w$ dla $w\in W$. Ponieważ $\mathfrak g=\mathfrak a\oplus\mathfrak h$ jako przestrzenie wektorowe, każdy element $\mathfrak g$ ma jednoznaczny zapis $x+y$ z $x\in\mathfrak a$, $y\in\mathfrak h$. Definiujemy
+\[
+ \sigma:\mathfrak g\to\mathfrak{gl}(W),\qquad
+ \sigma(x+y)=L_x+\overline D_y.
+\]
+Dobre określenie wynika z jednoznaczności rozkładu. Przyporządkowanie $x\mapsto L_x$ jest liniowe dzięki liniowości $q_J$ i dwuliniowości mnożenia w $W$. Liniowość $\sigma$ wynika stąd, z liniowości $y\mapsto\overline D_y$ oraz liniowości rzutów na składniki sumy prostej. Sprawdzimy zgodność z nawiasem. Dla $x,z\in\mathfrak a$ i $w\in W$ mamy
+\[
+ [L_x,L_z](w)
+ =(q_J(x)q_J(z)-q_J(z)q_J(x))w
+ =q_J([x,z])w=L_{[x,z]}(w),
+\]
+dzięki łączności mnożenia i relacji komutatorowej w $U$. Dla $y\in\mathfrak h$, $x\in\mathfrak a$ i $w\in W$, z reguły Leibniza otrzymujemy
+\[
+\begin{aligned}
+ [\overline D_y,L_x](w)
+ &=\overline D_y(q_J(x)w)-q_J(x)\overline D_y(w)\\
+ &=\overline D_y(q_J(x))w
+ =q_J([y,x])w=L_{[y,x]}(w).
+\end{aligned}
+\]
+Razem z tożsamością z Kroku 3 daje to dla $x,z\in\mathfrak a$ i $y,t\in\mathfrak h$
+\[
+\begin{aligned}
+ [\sigma(x+y),\sigma(z+t)]
+ &=L_{[x,z]}+L_{[x,t]}+L_{[y,z]}+\overline D_{[y,t]}\\
+ &=\sigma([x+y,z+t]).
+\end{aligned}
+\]
+W pierwszej równości dla składnika $[L_x,\overline D_t]$ wykorzystujemy antysymetrię komutatora, a w drugiej korzystamy z tego, że trzy pierwsze nawiasy należą do ideału $\mathfrak a$, ostatni zaś do podalgebry $\mathfrak h$. Otrzymujemy reprezentację.
+
+Jeżeli $z\in\mathfrak n$ i $\sigma(z)=0$, to $\sigma(z)=L_z$ i
+\[
+ 0=L_z(1_W)=q_J(z).
+\]
+Zatem $z\in J\cap\mathfrak n=\{0\}$ przez Krok 1. Wreszcie dla $z_1,\ldots,z_k\in\mathfrak n$ mamy $z_i\in H\subseteq I$ dla każdego $i$, więc $z_1\cdots z_k\in I^k=J$. Dla każdego $w\in W$ otrzymujemy
+\[
+ \sigma(z_1)\cdots\sigma(z_k)(w)
+ =q_J(z_1\cdots z_k)w=0.
+\]
+Zachowaliśmy oba warunki z tezy, a $W$ jest niezerowa i skończenie wymiarowa na mocy Kroków 1 i 2. To kończy dowód.
+\end{proof}
+
+W oznaczeniach dowodu Lematu~\ref{lie:lem:ado-extension} kluczowe są dwa różne wymagania: $I$ zawiera obraz $\mathfrak n$ i jest zachowany przez derywacje pochodzące z $\mathfrak h$, natomiast $I^k$ przecina $\mathfrak n$ trywialnie dzięki $I^k\subseteq\ker\pi$. Zastąpienie $I^k$ samym $I$ w definicji ilorazu spowodowałoby wyzerowanie działania całej $\mathfrak n$; nie moglibyśmy wtedy zachować wierności na niezerowym ideale $\mathfrak n$.
+
+\section{Redukcja do ustalonego ideału nilpotentnego}
+
+Niech $\mathfrak g$ będzie skończenie wymiarową algebrą Liego nad $K$, gdzie nadal $K$ jest dowolnym ciałem charakterystyki zero. Oznaczamy przez $\mathfrak r=\operatorname{rad}\mathfrak g$ jej radykał rozwiązalny, czyli największy ideał rozwiązalny $\mathfrak g$ (Twierdzenie~\ref{aa:tw:lie-radical}). Przez $[\mathfrak g,\mathfrak r]$ rozumiemy rozpiętość liniową wszystkich nawiasów $[x,y]$ dla $x\in\mathfrak g$ i $y\in\mathfrak r$.
+
+\begin{lemat}[Ideał nilpotentny zawierający centrum]
+\label{lie:lem:ado-nilpotent-ideal}
+Podprzestrzeń
+\[
+ \mathfrak n=[\mathfrak g,\mathfrak r]+Z(\mathfrak g)
+\]
+jest nilpotentnym ideałem Liego algebry $\mathfrak g$ i spełnia
+\[
+ Z(\mathfrak g)\subseteq\mathfrak n\subseteq\mathfrak r,
+ \qquad [\mathfrak g,\mathfrak r]\subseteq\mathfrak n.
+\]
+W szczególności algebra ilorazowa $\mathfrak r/\mathfrak n$ jest abelowa.
+\end{lemat}
+\begin{proof}
+Niech $\mathfrak b=[\mathfrak g,\mathfrak r]$. Na mocy Lematu~\ref{lie:lem:levi-nilpotent-operators}, którego założenia są spełnione dzięki skończonemu wymiarowi $\mathfrak g$ i charakterystyce zero ciała $K$, podprzestrzeń $\mathfrak b$ jest nilpotentnym ideałem $\mathfrak g$ zawartym w $\mathfrak r$.
+
+Centrum $Z(\mathfrak g)$ jest podprzestrzenią $\mathfrak g$, ponieważ warunki $[z,x]=0$ dla wszystkich $x\in\mathfrak g$ są liniowe względem $z$. Jest ideałem: dla $z\in Z(\mathfrak g)$ oraz $x\in\mathfrak g$ mamy $[x,z]=0\in Z(\mathfrak g)$. Jest również abelową algebrą Liego, ponieważ każdy jej element komutuje ze wszystkimi elementami $\mathfrak g$. W szczególności jest rozwiązalne (jego wyraz szeregu pochodnego o indeksie $1$ jest zerowy, por. Definicja~\ref{aa:def:lie-series}). Z maksymalności radykału otrzymujemy $Z(\mathfrak g)\subseteq\mathfrak r$. Suma dwóch ideałów $\mathfrak b$ i $Z(\mathfrak g)$ jest ideałem: dla $x\in\mathfrak g$, $b\in\mathfrak b$ i $z\in Z(\mathfrak g)$ mamy $[x,b+z]=[x,b]\in\mathfrak b\subseteq\mathfrak n$. Oba składniki sumy są zawarte w $\mathfrak r$. Wynikają stąd wszystkie podane inkluzje.
+
+Sprawdzimy nilpotentność $\mathfrak n$. Dla każdej algebry Liego $\mathfrak l$ oznaczamy tutaj jej dolny szereg centralny przez $\gamma_j(\mathfrak l)$, gdzie $j\geq1$ jest liczbą całkowitą (Definicja~\ref{aa:def:lie-series}). Dzięki centralności drugiego składnika sumy mamy
+\[
+ \gamma_2(\mathfrak n)
+ =[\mathfrak b+Z(\mathfrak g),\mathfrak b+Z(\mathfrak g)]
+ =[\mathfrak b,\mathfrak b]=\gamma_2(\mathfrak b).
+\]
+Jeżeli dla pewnego $j\geq2$ zachodzi $\gamma_j(\mathfrak n)=\gamma_j(\mathfrak b)$, to
+\[
+ \gamma_{j+1}(\mathfrak n)
+ =[\mathfrak b+Z(\mathfrak g),\gamma_j(\mathfrak b)]
+ =[\mathfrak b,\gamma_j(\mathfrak b)]
+ =\gamma_{j+1}(\mathfrak b),
+\]
+gdyż $Z(\mathfrak g)$ komutuje także z podprzestrzenią $\gamma_j(\mathfrak b)\subseteq\mathfrak g$. Indukcja daje równość dla wszystkich $j\geq2$. Ponieważ $\mathfrak b$ jest nilpotentna, istnieje $j\geq2$ takie, że $\gamma_j(\mathfrak b)=\{0\}$, zatem również $\gamma_j(\mathfrak n)=\{0\}$. Otrzymujemy nilpotentność $\mathfrak n$, także wtedy, gdy $\mathfrak b=\{0\}$.
+
+Ponieważ $\mathfrak n$ jest ideałem $\mathfrak g$ zawartym w $\mathfrak r$, jest ideałem $\mathfrak r$. Dla $x,y\in\mathfrak r$ zachodzi
+\[
+ [x,y]\in[\mathfrak r,\mathfrak r]
+ \subseteq[\mathfrak g,\mathfrak r]\subseteq\mathfrak n.
+\]
+Stąd w algebrze ilorazowej $\mathfrak r/\mathfrak n$, z nawiasem określonym w Twierdzeniu~\ref{aa:tw:lie-quotient}, mamy
+$[x+\mathfrak n,y+\mathfrak n]=[x,y]+\mathfrak n=\mathfrak n$, czyli nawias dwóch dowolnych klas jest zerowy. To dowodzi abelowości ilorazu.
+\end{proof}
+
+Ustalmy odtąd $\mathfrak n$ z Lematu~\ref{lie:lem:ado-nilpotent-ideal}. Istotne będzie to, że wszystkie konstruowane reprezentacje większych algebr zachowają wierność na tym samym ideale $\mathfrak n$.
+
+\begin{stwierdzenie}[Reprezentacja radykału wierna na ustalonym ideale]
+\label{lie:prop:ado-radical-representation}
+Niech $c$ będzie klasą nilpotentności $\mathfrak n$, z konwencją $c=0$ dla $\mathfrak n=\{0\}$, i niech $k$ będzie dowolną liczbą całkowitą większą od $c$. Istnieje niezerowa skończenie wymiarowa przestrzeń wektorowa $V_{\mathfrak r}$ nad $K$ oraz reprezentacja $\rho_{\mathfrak r}:\mathfrak r\to\mathfrak{gl}(V_{\mathfrak r})$ takie, że
+\[
+ \ker\rho_{\mathfrak r}\cap\mathfrak n=\{0\},
+ \qquad
+ \rho_{\mathfrak r}(z_1)\cdots\rho_{\mathfrak r}(z_k)=0
+ \quad\text{dla wszystkich }z_1,\ldots,z_k\in\mathfrak n.
+\]
+Prawa strona równości operatorowej jest operatorem zerowym na $V_{\mathfrak r}$.
+\end{stwierdzenie}
+\begin{proof}
+Z Twierdzenia~\ref{lie:thm:ado-nilpotent}, zastosowanego do skończenie wymiarowej nilpotentnej algebry $\mathfrak n$ i liczby całkowitej $N=k>c$, otrzymujemy niezerową skończenie wymiarową przestrzeń $V_0$ oraz wierną reprezentację $\rho_0:\mathfrak n\to\mathfrak{gl}(V_0)$, dla której wszystkie iloczyny $k$ operatorów pochodzących z $\mathfrak n$ są zerowe.
+
+Niech $m=\dim_K(\mathfrak r/\mathfrak n)$, a $p:\mathfrak r\to\mathfrak r/\mathfrak n$ niech oznacza rzut ilorazowy. Wybieramy bazę $(\overline t_1,\ldots,\overline t_m)$ przestrzeni $\mathfrak r/\mathfrak n$ (pustą dla $m=0$). Dla każdego $i\in\{1,\ldots,m\}$ wybieramy $t_i\in\mathfrak r$ takie, że $p(t_i)=\overline t_i$; jest to możliwe dzięki surjektywności $p$. Dla $j\in\{0,\ldots,m\}$ definiujemy podprzestrzeń
+\[
+ \mathfrak a_j=p^{-1}\bigl(
+       \operatorname{span}_K\{\overline t_i:1\leq i\leq j\}\bigr)
+ \subseteq\mathfrak r.
+\]
+Dla $j=0$ rozpiętość pustej rodziny jest zerowa. W szczególności $\mathfrak a_0=\mathfrak n$ oraz $\mathfrak a_m=\mathfrak r$.
+
+Z definicji przeciwobrazów przez $p$ mamy $\mathfrak a_j\subseteq\mathfrak a_{j+1}$ dla każdego całkowitego $0\leq j<m$. Każda podprzestrzeń $\mathfrak a_j$ jest ideałem Liego algebry $\mathfrak r$: dla $x\in\mathfrak r$ i $u\in\mathfrak a_j$ mamy
+$[x,u]\in[\mathfrak r,\mathfrak r]\subseteq\mathfrak n\subseteq\mathfrak a_j$ na mocy Lematu~\ref{lie:lem:ado-nilpotent-ideal}. W szczególności dla $0\leq j<m$ jest ideałem podalgebry $\mathfrak a_{j+1}$. Także $\mathfrak n$ jest ideałem każdej $\mathfrak a_j$, ponieważ jest ideałem $\mathfrak g$.
+
+Dla każdego $j\in\{0,\ldots,m-1\}$ mamy
+\[
+ \mathfrak a_{j+1}=\mathfrak a_j\oplus Kt_{j+1}
+ \quad\text{jako przestrzenie wektorowe}.
+\]
+Istotnie, dla $u\in\mathfrak a_{j+1}$ klasa $p(u)$ należy do rozpiętości pierwszych $j+1$ wektorów bazowych. Istnieje więc $\lambda\in K$ taka, że $p(u)-\lambda\overline t_{j+1}$ należy do rozpiętości pierwszych $j$ wektorów bazowych, czyli $u-\lambda t_{j+1}\in\mathfrak a_j$. Z kolei jeżeli $\lambda t_{j+1}\in\mathfrak a_j$, to $\lambda\overline t_{j+1}$ należy do rozpiętości pierwszych $j$ wektorów, a niezależność bazy wymusza $\lambda=0$. Suma jest zatem prosta. Prosta $Kt_{j+1}$ jest podalgebrą Liego, ponieważ dla $\lambda,\mu\in K$ alternowanie nawiasu daje $[\lambda t_{j+1},\mu t_{j+1}]=\lambda\mu[t_{j+1},t_{j+1}]=0$. Ponadto
+\[
+ [Kt_{j+1},\mathfrak a_j]\subseteq[\mathfrak r,\mathfrak r]
+ \subseteq\mathfrak n.
+\]
+
+Konstruujemy indukcyjnie niezerowe skończenie wymiarowe przestrzenie $V_j$ nad $K$ i reprezentacje $\rho_j:\mathfrak a_j\to\mathfrak{gl}(V_j)$, dla $0\leq j\leq m$, zachowujące warunki
+\[
+ \ker\rho_j\cap\mathfrak n=\{0\},
+ \qquad
+ \rho_j(z_1)\cdots\rho_j(z_k)=0
+ \quad\text{dla wszystkich }z_1,\ldots,z_k\in\mathfrak n.
+\]
+Przypadek $j=0$ został już skonstruowany. Załóżmy, że $0\leq j<m$ i dysponujemy taką reprezentacją $\rho_j$. Stosujemy Lemat~\ref{lie:lem:ado-extension} do algebry $\mathfrak a_{j+1}$, jej ideału $\mathfrak a_j$, podalgebry $Kt_{j+1}$ i ustalonego ideału $\mathfrak n$ w $\mathfrak a_j$. Wykazany wyżej rozkład jest sumą prostą przestrzeni wektorowych, a nawias podalgebry dopełniającej z ideałem $\mathfrak a_j$ jest zawarty w $\mathfrak n$. Wszystkie algebry są skończenie wymiarowe jako podprzestrzenie $\mathfrak g$; pozostałe założenia lematu zapewniają własności $\rho_j$ i $V_j$. Otrzymujemy więc reprezentację $\rho_{j+1}$ na niezerowej skończenie wymiarowej przestrzeni $V_{j+1}$ z tymi samymi dwoma warunkami i z tą samą liczbą $k$. Indukcja jest zakończona.
+
+Przyjmujemy $V_{\mathfrak r}=V_m$ i $\rho_{\mathfrak r}=\rho_m$, ponieważ $\mathfrak a_m=\mathfrak r$. Jeśli $m=0$, nie wykonujemy żadnego kroku indukcyjnego i używamy reprezentacji $\rho_0$ na $V_0$. W szczególności konstrukcja obejmuje także przypadek $\mathfrak r=\{0\}$, kiedy $\mathfrak n=\{0\}$ i można rozpocząć od $V_0=K$.
+\end{proof}
+
+Zauważmy, że nie wybieraliśmy podalgebry Liego dopełniającej $\mathfrak n$ w całym radykale $\mathfrak r$. Podnosiliśmy jedynie kolejne wektory bazy abelowego ilorazu i na każdym etapie korzystaliśmy z jednowymiarowej podalgebry dopełniającej. W każdym kroku indukcji z dowodu Stwierdzenia~\ref{lie:prop:ado-radical-representation} (dla $0\leq j<m$) nowa reprezentacja $\rho_{j+1}$ może działać na innej przestrzeni niż $\rho_j$; indukcja zachowuje wymagane własności na $\mathfrak n$, niekoniecznie poprzednią reprezentację jako odwzorowanie operatorowe.
+
+\section{Twierdzenie Ado}
+
+\begin{twierdzenie}[Ado]
+\label{lie:thm:ado}
+Niech $K$ będzie ciałem charakterystyki zero, a $\mathfrak g$ skończenie wymiarową algebrą Liego nad $K$. Istnieje niezerowa skończenie wymiarowa przestrzeń wektorowa $V$ nad $K$ oraz wierna reprezentacja
+\[
+ \rho:\mathfrak g\longrightarrow\mathfrak{gl}(V).
+\]
+\end{twierdzenie}
+\begin{proof}
+Niech $\mathfrak r=\operatorname{rad}\mathfrak g$ będzie radykałem rozwiązalnym, istniejącym na mocy Twierdzenia~\ref{aa:tw:lie-radical}, i niech
+\[
+ \mathfrak n=[\mathfrak g,\mathfrak r]+Z(\mathfrak g).
+\]
+Z Lematu~\ref{lie:lem:ado-nilpotent-ideal} wiemy, że $\mathfrak n$ jest skończenie wymiarowym nilpotentnym ideałem $\mathfrak g$, który zawiera centrum i jest zawarty w radykale. Wybieramy dodatnią liczbę całkowitą $k$ większą od klasy nilpotentności $\mathfrak n$ (klasa jest równa zero dla $\mathfrak n=\{0\}$). Stwierdzenie~\ref{lie:prop:ado-radical-representation} daje reprezentację $\rho_{\mathfrak r}:\mathfrak r\to\mathfrak{gl}(V_{\mathfrak r})$ na niezerowej skończenie wymiarowej przestrzeni wektorowej $V_{\mathfrak r}$, która jest wierna na $\mathfrak n$ i zeruje wszystkie iloczyny $k$ operatorów pochodzących z $\mathfrak n$.
+
+Na mocy Twierdzenia~\ref{lie:thm:levi-decomposition}, którego założenia o ciele i skończonym wymiarze są spełnione, istnieje podalgebra Leviego $\mathfrak s$ algebry $\mathfrak g$ taka, że
+\[
+ \mathfrak g=\mathfrak r\oplus\mathfrak s
+ \quad\text{jako przestrzenie wektorowe nad }K.
+\]
+Ponieważ $\mathfrak s\subseteq\mathfrak g$, z definicji $\mathfrak n$ mamy
+\[
+ [\mathfrak s,\mathfrak r]\subseteq[\mathfrak g,\mathfrak r]
+ \subseteq\mathfrak n.
+\]
+Możemy więc zastosować Lemat~\ref{lie:lem:ado-extension} z $\mathfrak a=\mathfrak r$, $\mathfrak h=\mathfrak s$ oraz z ustalonym ideałem $\mathfrak n$ i reprezentacją $\rho_{\mathfrak r}$. Rzeczywiście $\mathfrak r$ jest ideałem $\mathfrak g$, $\mathfrak n$ jest ideałem $\mathfrak r$, rozkład z twierdzenia Leviego jest sumą prostą przestrzeni, a warunek o nawiasach mieszanych został właśnie sprawdzony. Warunki dotyczące reprezentacji zapewnia Stwierdzenie~\ref{lie:prop:ado-radical-representation}. Otrzymujemy niezerową skończenie wymiarową przestrzeń $W$ nad $K$ i reprezentację $\sigma:\mathfrak g\to\mathfrak{gl}(W)$ taką, że $\ker\sigma\cap\mathfrak n=\{0\}$. Lemat zachowuje również wspólny wykładnik $k$, choć do ostatniego kroku potrzebujemy już tylko wierności na $\mathfrak n$.
+
+Z inkluzji $Z(\mathfrak g)\subseteq\mathfrak n$ wynika
+\[
+ \ker\sigma\cap Z(\mathfrak g)\subseteq
+ \ker\sigma\cap\mathfrak n=\{0\}.
+\]
+Stosując Lemat~\ref{lie:lem:ado-center} do $\sigma$, otrzymujemy wierną reprezentację $\rho:\mathfrak g\to\mathfrak{gl}(V)$, gdzie $V=\mathfrak g\oplus W$ jako przestrzeń wektorowa, daną wzorem
+\[
+ \rho(x)(y,w)=([x,y],\sigma(x)w)
+ \qquad(x,y\in\mathfrak g,\ w\in W).
+\]
+Przestrzeń $V$ jest skończenie wymiarowa i niezerowa, ponieważ $W$ ma te własności. Konstrukcja obejmuje $\mathfrak g=\{0\}$, dla której wystarcza też bezpośrednio jedyna reprezentacja w przestrzeni $K$; jej jądro jest zerowe. Nie zakładaliśmy algebraicznego domknięcia ciała $K$: wszystkie zastosowane wyniki obowiązują nad ciałem charakterystyki zero. To kończy dowód.
+\end{proof}
+
+Dla dodatniej liczby całkowitej $N$ oznaczamy przez $M_N(K)$ algebrę łączną macierzy kwadratowych rozmiaru $N$ o współczynnikach w $K$, a przez $\mathfrak{gl}_N(K)$ algebrę Liego na tej samej przestrzeni wektorowej z nawiasem $[A,B]=AB-BA$ dla $A,B\in M_N(K)$.
+
+\begin{wniosek}[Realizacja macierzowa]
+\label{lie:cor:ado-matrix}
+Każda skończenie wymiarowa algebra Liego $\mathfrak g$ nad ciałem $K$ charakterystyki zero jest izomorficzna z pewną podalgebrą Liego $\mathfrak{gl}_N(K)$ dla pewnej dodatniej liczby całkowitej $N$.
+\end{wniosek}
+\begin{proof}
+Wybieramy wierną reprezentację $\rho:\mathfrak g\to\mathfrak{gl}(V)$ z Twierdzenia~\ref{lie:thm:ado}. Niech $N=\dim_K V$; liczba $N$ jest dodatnia, ponieważ $V$ jest niezerowa. Wybieramy uporządkowaną bazę $\mathcal B=(v_1,\ldots,v_N)$ przestrzeni $V$. Dla $T\in\operatorname{End}_K(V)$ niech $[T]_{\mathcal B}=(t_{ij})_{1\leq i,j\leq N}\in M_N(K)$ będzie macierzą $T$ względem tej bazy, czyli $T(v_j)=\sum_{i=1}^N t_{ij}v_i$ dla każdego $j\in\{1,\ldots,N\}$. Przyporządkowanie $T\mapsto[T]_{\mathcal B}$ jest liniowe dzięki liniowości współrzędnych. Jest też bijektywne: dowolna macierz z $M_N(K)$ określa dokładnie jeden operator liniowy przez zadanie jego wartości na wektorach bazy.
+
+Dla $S,T\in\operatorname{End}_K(V)$, pisząc $[S]_{\mathcal B}=(s_{ij})$ i $[T]_{\mathcal B}=(t_{ij})$, mamy
+\[
+ ST(v_j)=S\left(\sum_{l=1}^N t_{lj}v_l\right)
+ =\sum_{i=1}^N\left(\sum_{l=1}^N s_{il}t_{lj}\right)v_i
+ \qquad(1\leq j\leq N).
+\]
+Stąd $[ST]_{\mathcal B}=[S]_{\mathcal B}[T]_{\mathcal B}$, a po odjęciu analogicznej tożsamości z zamienioną kolejnością operatorów otrzymujemy
+\[
+ [ST-TS]_{\mathcal B}
+ =[S]_{\mathcal B}[T]_{\mathcal B}
+  -[T]_{\mathcal B}[S]_{\mathcal B}.
+\]
+Wobec tego odwzorowanie $\Phi:\mathfrak g\to\mathfrak{gl}_N(K)$ określone przez $\Phi(x)=[\rho(x)]_{\mathcal B}$ dla $x\in\mathfrak g$ jest homomorfizmem algebr Liego. Jeśli $\Phi(x)$ jest macierzą zerową, to $\rho(x)=0$, a wierność $\rho$ daje $x=0$. Zatem $\Phi$ jest injektywne. Jego obraz $\Phi(\mathfrak g)$ jest podprzestrzenią zamkniętą na nawias macierzowy, ponieważ $\Phi$ jest liniowe i zachowuje nawias. Odwzorowanie $\Phi$ z przeciwdziedziną ograniczoną do $\Phi(\mathfrak g)$ jest więc izomorfizmem algebr Liego.
+\end{proof}
+
+Twierdzenie Ado daje skończenie wymiarową realizację macierzową każdej skończenie wymiarowej algebry Liego nad ciałem charakterystyki zero. Nie twierdzi, że sama reprezentacja dołączona jest zawsze wierna, ani że otrzymany rozmiar macierzy jest najmniejszy z możliwych. W dowodzie skończony wymiar zapewniały kolejno ważone jednomiany PBW i ilorazy algebr obwiednich; rozkład Leviego pozwolił przejść od radykału do całej algebry, a reprezentacja dołączona usunęła pozostałe jądro.

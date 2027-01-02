@@ -1,0 +1,3 @@
+# AMM08 — odbiór techniczny
+
+Dokładne źródło produkcyjne 75e4212fc189f904f41d410cea238b4ccb1585b2, blob 0cb6b86d476b2f870cc865063b2c8a0281b773c5. Metric measure analysis 52040540526, canonical 52040540468, notation 52040540411, router1/3 52040540733, full app 52041012282 SUCCESS. Pełny app na późniejszym dokładnym źródle 585602fef4a83ef2c6aab3c8bd10eb090086e671, blob rozdziału identyczny. Artefakt AMM-PDF 17948227583, ZIP SHA256 dd1aa2f89082f7ee8f4de89fc6aeebb49a2420ea661ed36c455f9d60cbe9acac zgodny z metadanymi. PDF SHA256 fcac753a9335308be252c29f63d5328e8fbea5260bf69afa8e97243a577ee561, 39 stron, 75 linków wszystkie poprawne, 35 zakładek; strony fizyczne 35–39 wyrenderowane i obejrzane, log czysty. Bez częściowego PDF na polecenie użytkownika.

@@ -1,0 +1,136 @@
+\section{Twierdzenie o algorytmie zachłannym}
+\label{sec:gw-matroid-greedy}
+
+\begin{twierdzenie}[Optymalność algorytmu zachłannego dla baz]
+\label{thm:gw-matroid-greedy}
+Niech $M=(E,\mathcal I)$ będzie matroidem i
+$w\colon E\to\mathbb R$ funkcją wag.
+Porządkujemy $E=\{e_1,\ldots,e_n\}$ tak, aby
+$w(e_1)\geq\cdots\geq w(e_n)$, oraz wybieramy
+kolejno $e_i$, jeśli dołączenie go do dotychczasowego zbioru
+nie niszczy niezależności.
+Otrzymany zbiór jest bazą największej sumy wag
+$\sum_{e\in B}w(e)$ wśród wszystkich baz $B$ matroidu.
+W przypadku najmniejszej sumy wag wystarczy odwrócić
+porządek (lub zastąpić $w$ przez $-w$).
+\end{twierdzenie}
+\begin{proof}
+Niech $P_i=\{e_1,\ldots,e_i\}$, $P_0=\varnothing$,
+a $G_i$ niech będzie zbiorem wybranym po $i$ krokach.
+Dla każdego $i$ zbiór $G_i$ jest bazą $P_i$.
+Jest niezależny z konstrukcji. Jeżeli $e_j\in P_i\setminus G_i$,
+to został pominięty, ponieważ $G_{j-1}\cup\{e_j\}$
+był zależny. Ponieważ $G_{j-1}\subseteq G_i$,
+także $G_i\cup\{e_j\}$ jest zależny, na mocy
+aksjomatu (I2). To daje maksymalność w $P_i$.
+W szczególności $G_n$ jest bazą $E$.
+Dla dowolnej innej bazy $B$ i każdego $i$ zachodzi
+\[
+|B\cap P_i|\leq r_M(P_i)=|G_i|=|G_n\cap P_i|.
+\]
+Dla $n=0$ jedyna baza jest pusta. Dla $n\geq1$
+oznaczmy $w_i=w(e_i)$. Dla dowolnego $S\subseteq E$
+sumowanie teleskopowe daje
+\[
+\sum_{e\in S}w(e)=w_n|S|+
+\sum_{i=1}^{n-1}(w_i-w_{i+1})|S\cap P_i|.
+\]
+Istotnie element $e_j\in S$ ma po prawej stronie
+współczynnik $w_n+\sum_{i=j}^{n-1}(w_i-w_{i+1})=w_j$.
+Bazy $B$ i $G_n$ mają tę samą liczność;
+współczynniki $w_i-w_{i+1}$ są nieujemne.
+Z nierówności dla każdego prefiksu wynika
+$\sum_{e\in B}w(e)\leq\sum_{e\in G_n}w(e)$.
+Nie wymaga to nieujemności samych wag.
+Minimalizację sprowadza się do maksymalizacji wag $-w$.
+\end{proof}
+
+\begin{wniosek}[Algorytm Kruskala jako algorytm matroidowy]
+Algorytm Kruskala z rozdziału \ref{ch:tg-mst} jest
+algorytmem zachłannym, minimalizującym wagę bazy matroidu grafowego.
+\end{wniosek}
+\begin{proof}
+Z twierdzenia \ref{thm:gw-matroid-graphic} bazy są
+lasami rozpinającymi, a dołączenie krawędzi zachowuje
+niezależność wtedy i tylko wtedy, gdy nie tworzy cyklu.
+Rosnący porządek wag i ta reguła odpowiadają dokładnie
+algorytmowi Kruskala. Twierdzenie
+\ref{thm:gw-matroid-greedy} daje minimalność.
+\end{proof}
+
+\begin{twierdzenie}[Charakteryzacja przez algorytm zachłanny]
+\label{thm:gw-matroid-greedy-converse}
+Niech $E$ będzie skończony, a $\mathcal I\subseteq 2^E$
+niepustą rodziną dziedziczną (spełniającą (I2)).
+Następujące warunki są równoważne:
+\begin{enumerate}[label=(\roman*)]
+\item $(E,\mathcal I)$ jest matroidem;
+\item dla każdej nieujemnej funkcji wag
+$w\colon E\to\mathbb R_{\geq0}$ algorytm zachłanny
+w porządku nierosnących wag daje zbiór o największej
+sumie wag wśród wszystkich $I\in\mathcal I$.
+\end{enumerate}
+W (ii) można rozstrzygać remisy w dowolnym ustalonym porządku.
+\end{twierdzenie}
+\begin{proof}
+Jeżeli zachodzi (i), każdy zbiór niezależny rozszerza się
+do bazy. Nieujemność wag sprawia, że rozszerzenie
+nie zmniejsza sumy wag, więc wystarczy maksymalizować
+wśród baz i zastosować twierdzenie
+\ref{thm:gw-matroid-greedy}.
+
+Odwrotnie, rodzina niepusta i dziedziczna zawiera
+$\varnothing$. Jeśli nie jest matroidem, istnieją
+$I,J\in\mathcal I$ z $|I|<|J|$ takie, że dla każdego
+$e\in J\setminus I$ zbiór $I\cup\{e\}$ nie należy do
+$\mathcal I$. Zauważmy, że $|I|\geq1$, gdyż każdy
+jednoelementowy podzbiór niepustego $J$ jest niezależny.
+Wybierzmy $0<\varepsilon<1/|I|$ i określmy
+\[
+w(e)=\begin{cases}
+1+\varepsilon,&e\in I,\\
+1,&e\in J\setminus I,\\
+0,&e\notin I\cup J.
+\end{cases}
+\]
+Algorytm najpierw wybiera wszystkie elementy $I$,
+ponieważ każda część $I$ jest niezależna.
+Następnie nie może wybrać żadnego elementu $J\setminus I$.
+Dalsze decyzje dotyczą jedynie elementów wagi zero.
+Otrzymany wynik ma koszt $(1+\varepsilon)|I|<|I|+1\leq|J|$,
+podczas gdy niezależny zbiór $J$ ma koszt co najmniej $|J|$.
+To przeczy (ii), niezależnie od sposobu rozstrzygania remisów.
+\end{proof}
+
+\begin{przyklad}[Zachłanny wybór w matroidzie partycyjnym]
+Niech $E_1=\{a,b,c\}$, $E_2=\{d,e\}$ i niech
+$k_1=k_2=1$. Wagi $a,b,c,d,e$ wynoszą odpowiednio
+$8,7,5,4,3$. Kolejny wybór daje $a$, pomija $b,c$,
+wybiera $d$ i pomija $e$. Baza $\{a,d\}$ ma wagę $12$.
+Zgodnie z ograniczeniami każda baza ma dokładnie
+jeden element z każdej części, więc nie może mieć większego kosztu.
+\end{przyklad}
+
+\begin{przyklad}[Skojarzenia nie tworzą matroidu]
+\label{ex:gw-matroid-matching-fail}
+Niech $G$ będzie drogą na czterech wierzchołkach, o
+krawędziach $ab,bc,cd$. Rodzina skojarzeń jest dziedziczna,
+ale dla $I=\{bc\}$, $J=\{ab,cd\}$ nie można
+dodać do $I$ żadnej krawędzi z $J$.
+Wagi $w(bc)=3/2$, $w(ab)=w(cd)=1$
+sprawiają, że algorytm zachłanny wybiera tylko $bc$,
+o wadze $3/2$, zamiast $\{ab,cd\}$ o wadze $2$.
+Dlatego problemy skojarzeń z rozdziału \ref{ch:gw-advanced-matchings}
+wymagają innych metod niż sam algorytm zachłanny.
+\end{przyklad}
+
+\begin{uwaga}
+Dla dowolnych rzeczywistych wag rozróżniamy maksimum
+wśród wszystkich niezależnych zbiorów i maksimum wśród
+baz. W pierwszym problemie nie należy przyjmować ujemnej
+wagi, jeśli można jej uniknąć: usunięcie elementu
+o ujemnej wadze zachowuje niezależność i zwiększa sumę.
+Można zatem ograniczyć matroid do zbioru elementów
+o nieujemnych wagach i dopiero tam zastosować algorytm.
+Dla baz natomiast trzeba zachować wymaganą liczność.
+\end{uwaga}

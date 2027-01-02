@@ -1,0 +1,3 @@
+# ANI3-05 — ponowny audyt dowodowy i językowy
+
+Blob aaf2d4d41fd069acbb1bd1ea30cc243dc2b175b9; 10 dowodów, 3 przykłady. Jawnie dodano niezbędne założenie o nietrywialnej wartości bezwzględnej i kontrprzykład dla trywialnej wartości bezwzględnej, nawet przy zupełnych przestrzeniach. Sprawdzono dokładne stałe na kuli jednostkowej, normę operatorową w modelu ważonym, zupełność, algebrę endomorfizmów, perturbacje i błąd iteracji. Udowodniono dokładną normę reszty szeregu Neumanna równą normie odpowiedniej potęgi, nawet w nieprzemiennej algebrze i bez multiplikatywności normy. 30418 dokładnych kontroli PASS; kanon i kopia identyczne; pięć stron diagnostycznych sprawdzonych wizualnie bez przepełnień i brakujących znaków.

@@ -1,0 +1,3 @@
+# ANI2-37 — ponowny audyt dowodowy i językowy
+
+Blob 79779f7c2813fc47557c398d3620afd4ec089c84; 13 dowodów, 2 przykłady. Sprawdzono moduły, zespoloną całkę, warunki parametryzacji, oszacowanie przez długość, funkcję pierwotną w klasie analitycznej, okręgi, szeregi Laurenta i hipotezę silniejszą dla wzoru Cauchy'ego. Dodano pełny dowód, że dla parametryzowanego okręgu zbiór skończonych sum cięciw nie ma supremum w ciele Leviego-Civity, mimo istnienia długości z całki prędkości (2 pi r). Poprawiono nazwę ciała i opis oszacowania. 38433 dokładne kontrole PASS; kanon i kopia identyczne; siedem stron diagnostycznych sprawdzonych wizualnie bez przepełnień i brakujących znaków.

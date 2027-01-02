@@ -1,0 +1,13 @@
+# RTPC-28 — trzeci przebieg stabilizacji, sekcja 3, partia 1 (15.12.2026)
+
+Kontynuacja 2026-12-15-RTPC-28-stabilization3-section2-part5.md. Blob wejściowy i końcowy b3118b954d674197140c7889836bdbc89700bc57. Zakres: wprowadzenie do sekcji 3, thm:weak-primitive-derivative15b i ex:weak-primitive-no-common-null15b. Dwie jednostki, jeden dowód i jeden przykład.
+
+- Pochodne skalarne — PASS: poprawne typy krzywych Dunforda w X'', Pettisa w X i Gelfanda w Y', kanoniczne zanurzenie J_X oraz odpowiednie parowania. Dla każdego ustalonego testu całkowalna skalaryzacja daje skalarną funkcję pierwotną bezwzględnie ciągłą i pochodną prawie wszędzie; przypadek zespolony przez obie części. Końce przedziałów mają miarę zero. Równość F=J_X∘P poprawna, a zbiory wyjątkowe mogą zależeć od testów.
+- Ciągłość Pettisa w normie — PASS: miara wektorowa z całki Pettisa, różnica przyrostów jako różnica wartości na różnicy symetrycznej, oszacowanie przez półwariację po supremum po kuli jednostkowej dualu. Bezwzględna ciągłość półwariacji i miara różnicy symetrycznej |u-t| dają ciągłość także na końcach. Nie zakłada się skończonej wariacji ani bezwzględnej ciągłości krzywej w normie.
+- Kontrprzykład — PASS: f(t)=e_t w ell²([0,1];K) jest całkowalna w sensie Pettisa, każda ustalona skalaryzacja zerowa poza przeliczalnym zbiorem, całka po dowolnym zbiorze mierzalnym zerowa. Krzywa P identycznie zerowa i ma pochodną normową oraz słabą zero. Dla każdego ustalonego punktu wewnętrznego test współrzędnej x'_t daje wartość 1 na f(t), więc nie istnieje żaden punkt jednoczesnej zgodności wszystkich wzorów skalarnych. Przeniesienie na Dunforda i Gelfanda przez J_X, Y=X', zachowuje poprawność typów, całkowalność i brak wspólnego zbioru pełnej miary.
+
+Potwierdzono osiem jawnych celów odsyłaczy i treść używanych wyników: RTPC-17 def:weak-curve-derivative14 (cf2ca95e6d4e7575c1790cf2e3ad6514a60ad5b1); RTPC-24 def:dunford15b (46d373f8d6d110f224173456cf8a666173ca177d); RTPC-25 def:pettis15b i ex:pettis-not-bochner15b (88cbd3ebd86ad248036ba46e53c5c93a6ec53868); RTPC-26 def:gelfand15b (e1ffa1d80de8b2ad35a55ed10821a7b672377bc7); RTPC-03 rtpc:thm:ac-lebesgue (8e17a40b15e2d5a461a8f089388c51553dfbc8e2); RTPC-27 thm:pettis-vector-measure15b i thm:pettis-semivariation15b (9e3e3c4ddb940d4f6d9f3fd16984dd8030a05e77). Bez zmian źródła, pełnego resolvera i CI/PDF.
+
+Stan: trzeci przebieg 22/36 jednostek, 16/27 dowodów, 5/5 przykładów. Dotychczas bez korekt. Czyste stabilizacje globalne 1/2, DG-01 in_progress, E0.
+
+**RTPC-28 — Następnie:** trzeci przebieg, sekcja 3, partia 2 — wspólny zbiór wyjątkowy przy ośrodkowości oraz pochodne słabe i słabe z gwiazdką przy całkowalnej majorancie normy. Jedno stwierdzenie i jeden dowód. Bez ponawiania sekcji 1–2 ani partii 1.

@@ -1,0 +1,395 @@
+% PRMO-44
+\chapter{Optymalizacja wielokryterialna i laboratorium modeli}
+\chaptermark{Optymalizacja wielokryterialna}
+\label{prmo:ch:multiobjective-laboratory}
+\providecommand{\atlasref}[2]{#2}
+
+W wielu zadaniach nie ma jednej funkcji celu, która
+bezspornie opisuje wszystkie preferencje. Rozwiązania
+wielokryterialne porównuje się przez relację dominacji
+i opis kompromisów. W końcowej części skryptu
+zestawiamy także klasy modeli i rodzaje certyfikatów,
+które pozwalają oceniać wynik obliczeń.
+
+\section{Dominacja i optymalność Pareta}
+
+Niech \(X\subseteq\mathbb R^n\) będzie niepustym zbiorem
+dopuszczalnym, a \(f=(f_1,\ldots,f_m)\colon X\to\mathbb R^m\),
+gdzie \(m\geq2\). Wszystkie kryteria traktujemy jako
+kryteria minimalizacji. Dla kryterium maksymalizacji
+można zmienić znak jego funkcji.
+
+\begin{definicja}[Dominacja i efektywność]
+\label{prmo:def:pareto}
+Mówimy, że \(y\in X\) dominuje \(x\in X\), jeśli
+\(f_i(y)\leq f_i(x)\) dla wszystkich \(i\),
+a dla co najmniej jednego \(i\) zachodzi nierówność
+ostra.
+Punkt \(x_*\in X\) jest efektywny w sensie Pareta,
+jeśli nie istnieje dopuszczalny punkt, który go dominuje.
+Jest słabo efektywny, jeśli nie istnieje \(y\in X\)
+z \(f_i(y)<f_i(x_*)\) dla każdego \(i\).
+Zbiór wartości \(f(x)\) dla efektywnych punktów \(x\)
+nazywamy frontem Pareta.
+\end{definicja}
+
+Każdy punkt efektywny jest słabo efektywny, ale odwrotna
+implikacja nie zachodzi. Na przykład dla zbioru wartości
+\(\{(0,0),(0,1)\}\) punkt o wartości \((0,1)\)
+jest słabo efektywny, lecz jest zdominowany przez
+punkt o wartości \((0,0)\).
+Wielokryterialna optymalność nie oznacza istnienia
+jednego rozwiązania minimalizującego każde kryterium
+niezależnie.
+
+\section{Skalaryzacja ważona i ograniczenia jej skuteczności}
+
+Dla wektora wag \(w\in\mathbb R^m\) o nieujemnych
+składowych, \(w\ne0\), rozważamy zadanie
+\[
+ \min_{x\in X}\sum_{i=1}^m w_i f_i(x).
+\]
+Pomnożenie wszystkich wag przez tę samą dodatnią
+stałą nie zmienia zbioru rozwiązań.
+
+\begin{twierdzenie}[Skalaryzacja a efektywność]
+\label{prmo:thm:weighted-pareto}
+Każde rozwiązanie optymalne skalaryzacji z wagami
+\(w_i\geq0\), \(w\ne0\), jest słabo efektywne.
+Jeżeli wszystkie wagi są ściśle dodatnie,
+to rozwiązanie jest efektywne w sensie Pareta.
+Jeżeli \(X\) jest zwarte, a funkcje \(f_i\) ciągłe,
+istnieje co najmniej jeden punkt efektywny.
+\end{twierdzenie}
+\begin{proof}
+Jeżeli wszystkie kryteria w \(y\in X\) są ściśle
+lepsze niż w minimizatorze \(x_*\),
+to z nieujemności wag i dodatniości co najmniej
+jednej wagi wynika
+\(\sum_iw_i f_i(y)<\sum_i w_i f_i(x_*)\),
+co przeczy optymalności. Dla wszystkich wag
+dodatnich wystarczy poprawa co najmniej jednego
+kryterium i brak pogorszenia pozostałych.
+W przypadku zwartego \(X\) i ciągłych \(f_i\)
+ustalamy dowolne dodatnie wagi. Skalaryzacja jest
+ciągła i osiąga minimum na \(X\), więc istnieje
+punkt efektywny.
+\end{proof}
+
+Czy w ten sposób można znaleźć każdy punkt efektywny?
+Odpowiedź zależy od wypukłości zbioru osiągalnych
+wartości i od tego, czy dopuszczamy zerowe wagi.
+
+\begin{twierdzenie}[Wspieranie punktów słabo efektywnych]
+\label{prmo:thm:pareto-supported}
+Załóżmy, że \(X\) jest wypukły, a każda funkcja \(f_i\)
+wypukła. Dla dowolnego słabo efektywnego punktu \(x_*\)
+istnieje \(w\geq0\), \(w\ne0\), takie że \(x_*\)
+minimalizuje \(w^Tf(x)\) na \(X\).
+\end{twierdzenie}
+\begin{proof}
+Rozważmy górny zbiór wartości
+\[
+ C=f(X)+[0,\infty)^m .
+\]
+Jest on wypukły: dla \(c_j=f(x_j)+r_j\),
+\(r_j\geq0\), \(j=1,2\), oraz \(0\leq t\leq1\),
+wypukłość składowych daje
+\[
+ tc_1+(1-t)c_2
+ \geq f(tx_1+(1-t)x_2)
+\]
+współrzędnie. Zatem kombinacja należy do \(C\).
+Niech \(D=f(x_*)-(0,\infty)^m\).
+Zbiór \(D\) jest otwarty i wypukły, a z definicji
+słabej efektywności \(C\cap D=\varnothing\).
+Z twierdzenia o separacji przy otwartym zbiorze
+(\atlasref{GWY-04::gwy:cor:separation-open}{GWY-04: separacja przy otwartym zbiorze})
+istnieją \(w\ne0\), \(a\in\mathbb R\) takie, że
+\[
+ w^Td<a\leq w^Tc\qquad(d\in D,\ c\in C).
+\]
+Jeżeli pewne \(w_i<0\), możemy brać
+\(c=f(x_*)+te_i\in C\) przy \(t\to+\infty\).
+Wtedy \(w^Tc\to-\infty\), sprzecznie z prawą
+nierównością. Zatem \(w\geq0\).
+Punkt \(f(x_*)\) należy do \(C\), zaś ciąg
+\(f(x_*)-k^{-1}\mathbf1\in D\) zbiega do
+\(f(x_*)\), gdzie \(\mathbf1\) to wektor jedynek.
+Ciągłość funkcjonału liniowego daje
+\(w^Tf(x_*)\leq a\leq w^Tf(x_*)\).
+Wobec tego dla każdego \(x\in X\) mamy
+\(w^Tf(x)\geq a=w^Tf(x_*)\), co kończy dowód.
+\end{proof}
+
+Twierdzenie nie zapewnia ściśle dodatnich wag dla
+każdego punktu efektywnego; ważne jest rozróżnienie
+efektywności i słabej efektywności.
+
+\begin{przyklad}[Efektywny punkt niewspierany]
+\label{prmo:ex:unsupported-pareto}
+Niech zbiór osiągalnych wartości dwóch kryteriów
+będzie równy
+\[
+ \{A=(0,2),\quad B=(1,3/2),\quad C=(2,0)\}.
+\]
+Wszystkie trzy punkty są efektywne, ponieważ
+żaden nie poprawia obydwu współrzędnych bez pogorszenia
+co najmniej jednej. Jeśli \(B\) minimalizowałby
+skalaryzację z wagami \(w_1,w_2\geq0\), to porównanie
+z \(A\) wymuszałoby \(w_1\leq w_2/2\), a porównanie
+z \(C\) wymuszałoby \(w_1\geq3w_2/2\).
+Zatem obie wagi musiałyby być zerowe.
+Punkt \(B\) nie jest optimum żadnej niezerowej
+nieujemnie ważonej sumy.
+\end{przyklad}
+
+\begin{center}
+\begin{minipage}{0.94\linewidth}
+\centering
+\begin{tikzpicture}[x=2cm,y=1.65cm]
+ \draw[->] (-.05,0)--(2.40,0) node[right] {$f_1$};
+ \draw[->] (0,-.05)--(0,2.4) node[above] {$f_2$};
+ \draw[blue,dashed,thick] (0,2)--(2,0);
+ \fill[blue] (0,2) circle(1.7pt) node[left] {$A$};
+ \fill[orange] (1,1.5) circle(2pt) node[above right] {$B$};
+ \fill[blue] (2,0) circle(1.7pt) node[below] {$C$};
+ \draw[gray,dotted] (1,1)--(1,1.5);
+ \node[below] at (1,0) {$1$};
+ \node[left] at (0,1) {$1$};
+\end{tikzpicture}
+
+Punkt \(B\) jest efektywny w zbiorze dyskretnym,
+ale leży powyżej odcinka \(AC\) i nie jest wspierany
+przez nieujemną skalaryzację liniową.
+\end{minipage}
+\end{center}
+
+\section{Metoda ograniczeń i wybór leksykograficzny}
+
+Dla ustalonych progów \(\varepsilon_2,\ldots,\varepsilon_m\)
+minimalizujemy \(f_1\) przy
+\(x\in X\) oraz \(f_i(x)\leq\varepsilon_i\)
+dla \(2\leq i\leq m\). W odróżnieniu od skalaryzacji
+ważonej metoda ograniczeń może odzyskiwać także
+punkty niewspierane w problemie niewypukłym.
+
+\begin{stwierdzenie}[Metoda ograniczeń i eliminacja remisów]
+\label{prmo:prop:epsilon-pareto}
+Jeżeli \(x_*\) jest efektywny, to minimalizuje \(f_1\)
+przy ograniczeniach \(f_i(x)\leq f_i(x_*)\)
+dla \(i=2,\ldots,m\).
+Ponadto jeżeli w problemie ograniczonym istnieje minimum
+\(p_1\) funkcji \(f_1\) oraz istnieje minimizator sumy
+\(\sum_{i=2}^m w_i f_i(x)\), \(w_i>0\), na zbiorze
+dopuszczalnych punktów z \(f_1(x)=p_1\),
+to każdy taki minimizator jest efektywny w
+pierwotnym problemie wielokryterialnym.
+\end{stwierdzenie}
+\begin{proof}
+Gdyby dla progów \(f_i(x_*)\) istniał punkt
+z mniejszą wartością \(f_1\), to dominowałby
+\(x_*\), sprzecznie z efektywnością.
+W drugiej części niech \(x_*\) będzie minimizatorem
+pomocniczej sumy. Jeśli dopuszczalny pierwotnie
+punkt \(y\) dominowałby \(x_*\), spełniałby także
+wszystkie wcześniej wybrane progi. Gdyby
+\(f_1(y)<p_1\), przeczyłoby to definicji \(p_1\).
+Pozostaje \(f_1(y)=p_1\), wtedy przynajmniej jedno
+z pozostałych kryteriów jest ściśle lepsze i żadne
+nie gorsze, więc suma z dodatnimi wagami jest
+ściśle mniejsza. To sprzeczność z wyborem \(x_*\).
+\end{proof}
+
+Dla przykładu \ref{prmo:ex:unsupported-pareto}
+próg \(f_2\leq3/2\) pozostawia punkty \(B\) i \(C\).
+Minimalizacja \(f_1\) wybiera \(B\), którego nie można
+uzyskać nieujemną ważoną sumą.
+
+\section{Laboratorium modeli deterministycznych}
+
+Poniższe przykłady są celowo niewielkie: pozwalają
+porównać nie tylko wyniki algorytmów, ale również
+matematyczne certyfikaty. Dla każdego modelu można
+odtworzyć wszystkie rachunki bez specjalistycznego solvera.
+
+\begin{przyklad}[Liniowa alokacja zasobów]
+\label{prmo:ex:lab-lp}
+Maksymalizujmy \(3x+2y\) przy
+\[
+ x+y\leq4,\qquad x\leq2,\qquad y\leq3,\qquad x,y\geq0.
+\]
+Punkt \((2,2)\) jest dopuszczalny i daje wartość 10.
+Dla każdego punktu dopuszczalnego
+\(3x+2y=2(x+y)+x\leq2\cdot4+2=10\).
+Otrzymujemy jednocześnie rozwiązanie i certyfikat
+górnego ograniczenia (kombinacja dwóch nierówności
+z nieujemnymi mnożnikami). Ten rachunek odpowiada
+słabej dualności liniowej z rozdziału
+\ref{prmo:ch:linear-programming-duality}.
+\end{przyklad}
+
+\begin{przyklad}[Regresja z regularyzacją]
+\label{prmo:ex:lab-regularization}
+Rozważmy jednowymiarowy model
+\[
+ \min_{u\in\mathbb R}
+      \left(\tfrac12(u-3)^2+\lambda|u|\right),
+      \qquad \lambda>0.
+\]
+Jest to problem proksymalny normy \(\ell^1\).
+Ze stwierdzenia \ref{prmo:prop:soft-thresholding}
+jedyny minimizator to \(u_*=\max(3-\lambda,0)\).
+Dla \(\lambda=1\) mamy \(u_*=2\) i koszt
+\(1/2+2=5/2\); dla \(\lambda=4\) mamy \(u_*=0\)
+i koszt \(9/2\). Regularyzacja zmienia wartość funkcji
+celu i rozwiązanie; nie jest jedynie zmianą algorytmu.
+Do certyfikacji można użyć warunku podróżniczkowego
+\(0\in u-3+\lambda\partial|u|\).
+\end{przyklad}
+
+\begin{przyklad}[Planowanie produkcji z kosztem stałym]
+\label{prmo:ex:lab-production}
+Niech \(z\in\{0,1\}\) oznacza uruchomienie produkcji,
+a \(q\geq0\) oznacza ilość produktu.
+Maksymalizujemy \(4q-5z\) przy \(q\leq3z\) oraz
+\(q\leq2\). Jeżeli \(z=0\), mamy \(q=0\)
+i wartość zero; jeżeli \(z=1\), wybór \(q=2\)
+daje wartość 3 i jest optymalny w tej gałęzi.
+Relaksacja \(z\in[0,1]\) pozwala jednak na
+\((q,z)=(2,2/3)\) z wartością \(14/3>3\).
+Ponieważ przy binarnym \(z\) z warunków wynika
+\(q\leq2z\), można zastąpić \(q\leq3z\) ostrzejszym
+warunkiem \(q\leq2z\) bez zmiany zadania pierwotnego.
+W nowej relaksacji dla dowolnego dopuszczalnego
+\((q,z)\) mamy
+\(4q-5z\leq8z-5z=3z\leq3\), a wartość 3 jest osiągalna.
+To przykład poprawy siły sformułowania MILP
+przez ciaśniejszą granicę.
+\end{przyklad}
+
+\section{Dwa kryteria w abstrakcyjnym modelu portfela}
+
+Jako przykład matematyczny rozważmy dwie zmienne wagowe
+\(w_1,w_2\geq0\), \(w_1+w_2=1\), wektor zadanych
+średnich \(\mu=(1,2)^T\) i macierz kowariancji
+\(\Sigma=\operatorname{diag}(1,4)\).
+Kryteria to minimalizacja wariancji \(w^T\Sigma w\)
+i maksymalizacja średniej \(\mu^Tw\). Jest to
+abstrakcyjny model dwuparametrowy z umownymi danymi,
+nie rekomendacja finansowa.
+
+\begin{przyklad}[Front ryzyko--średnia]
+\label{prmo:ex:lab-two-criteria}
+Piszemy \(w_2=t\in[0,1]\), \(w_1=1-t\). Średnia
+i wariancja wynoszą
+\[
+ M(t)=1+t,\qquad V(t)=(1-t)^2+4t^2=1-2t+5t^2.
+\]
+Minimalizator wariancji to \(t=1/5\), gdyż
+\(V'(t)=10t-2\), \(V''(t)=10>0\).
+Dla \(t<1/5\) decyzja \(1/5\) ma większą średnią
+i mniejszą wariancję, więc dominuje tę decyzję.
+Na przedziale \([1/5,1]\) zarówno średnia, jak i
+wariancja rosną ściśle, więc żadne dwa różne punkty
+tego przedziału nie dominują się wzajemnie.
+Również żaden punkt \(t<1/5\) nie może dominować
+punktu z \([1/5,1]\), bo ma mniejszą średnią.
+Zatem zbiór decyzji efektywnych to dokładnie
+\([1/5,1]\).
+Dla wymaganej średniej co najmniej \(3/2\)
+musimy mieć \(t\geq1/2\), a wariancja rośnie
+na tym przedziale. Minimum ma \(t=1/2\) i
+\(V(1/2)=5/4\).
+\end{przyklad}
+
+\begin{center}
+\begin{minipage}{0.94\linewidth}
+\centering
+\begin{tikzpicture}[x=3.0cm,y=1.0cm]
+ \draw[->] (.90,0)--(2.12,0) node[right] {$M$};
+ \draw[->] (1,-.05)--(1,4.35) node[above] {$V$};
+ \draw[gray,thick,domain=0:.2,samples=20]
+ plot ({1+\x},{1-2*\x+5*\x*\x});
+ \draw[blue,thick,domain=.2:1,samples=60]
+ plot ({1+\x},{1-2*\x+5*\x*\x});
+ \fill[blue] (1.2,.8) circle(1.6pt) node[below right] {$(6/5,4/5)$};
+ \fill[orange] (1.5,1.25) circle(1.6pt) node[above left] {$(3/2,5/4)$};
+ \node[blue,right] at (1.7,2.4) {front};
+\end{tikzpicture}
+
+Front efektywny (niebieski) i część zdominowana (szara)
+w abstrakcyjnym modelu ryzyko--średnia.
+\end{minipage}
+\end{center}
+
+\section{Skalowanie, odtwarzalność i rodzaje certyfikatów}
+
+Skalowanie zmiennych nie powinno być mylone z modyfikacją
+modelu. Przykładowo dla odwracalnej dodatniej diagonalnej
+macierzy \(D\) podstawienie \(x=Dz\) przekształca
+liniowy koszt \(c^Tx\) w \((D^Tc)^Tz\)
+i ograniczenia \(Ax\leq b\) w \(ADz\leq b\).
+W zadaniu ciągłym jest to dokładna równoważność
+przez bijekcję. W zadaniu całkowitoliczbowym trzeba
+przenieść także warunek \((Dz)_j\in\mathbb Z\);
+zastąpienie go przez \(z_j\in\mathbb Z\) może
+zmienić zbiór rozwiązań.
+
+W laboratorium numerycznym warto ustalić na początku
+dane, tolerancje i kryterium zakończenia, a następnie
+odnotować rzeczywiście użyte miary błędu. Dobór miary
+zależy od klasy modelu:
+\begin{itemize}
+\item dla LP: residuum równań i nierówności, dopuszczalność
+dualna, luka prymalno-dualna;
+\item dla wypukłych QP i problemów stożkowych:
+residua warunków optymalności, komplementarność
+i luka, jeśli odpowiednie hipotezy dualności są spełnione;
+\item dla nieliniowych problemów niewypukłych:
+residua KKT, ewentualnie warunek drugiego rzędu,
+ale bez utożsamiania ich z globalnym certyfikatem;
+\item dla MILP/MINLP: dopuszczalne rozwiązanie
+całkowitoliczbowe, granica relaksacji lub drzewa
+oraz jawna luka globalna;
+\item dla metod stochastycznych: norma gradientu
+lub błąd wartości w wartości oczekiwanej,
+wariancja, rozmiar próby i liczba ewaluacji,
+z odróżnieniem wyniku pojedynczej realizacji
+od gwarancji probabilistycznej.
+\end{itemize}
+Miary obliczeniowe należy interpretować w jednostkach
+pierwotnego modelu. Jeżeli dane lub wyniki są zaokrąglone,
+małe residuum nie stanowi automatycznie dowodu
+dokładnej dopuszczalności.
+
+\begin{stwierdzenie}[Przeniesienie błędu wartości przy skalowaniu]
+\label{prmo:prop:scaling-certificate}
+Niech \(T\colon Z\to X\) będzie bijekcją
+zbiorów dopuszczalnych, a funkcja przekształcona
+\(g\colon Z\to\mathbb R\) będzie dana przez
+\(g(z)=a f(Tz)+b\), gdzie \(a>0\), \(b\in\mathbb R\).
+Jeżeli mamy skończone ograniczenia
+\(L_g\leq\inf_Z g\leq g(z^+)\leq U_g\)
+dla \(z^+\in Z\), to
+\[
+ L_f=\frac{L_g-b}{a},\qquad U_f=\frac{U_g-b}{a}
+\]
+są odpowiednio dolnym i górnym ograniczeniem
+\(\inf_X f\), a decyzja \(Tz^+\) ma błąd wartości
+nie większy niż \((U_g-L_g)/a\).
+\end{stwierdzenie}
+\begin{proof}
+Dzięki bijekcji \(\inf_Z g=a\inf_X f+b\),
+bo \(a>0\). Przekształcamy nierówności założenia,
+dzieląc przez dodatnie \(a\). Następnie korzystamy
+z \(f(Tz^+)\leq U_f\) i \(\inf_X f\geq L_f\).
+\end{proof}
+
+Tak określony sposób oceny pozwala porównać metody
+bez mylenia celu, modelu i algorytmu.
+Najważniejszą różnicą między omawianymi klasami
+zadań jest nie sama szybkość iteracji, lecz rodzaj
+informacji, jaką otrzymujemy na zakończenie:
+punkt dopuszczalny, punkt stacjonarny, certyfikowane
+optimum globalne lub oszacowanie luki.

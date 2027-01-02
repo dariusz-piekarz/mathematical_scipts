@@ -1,0 +1,114 @@
+\section{Kolorowanie ścian i graf dwudzielny w planie}
+\label{sec:tg-planarne-color}
+
+\begin{twierdzenie}[Kryterium dwukolorowalności ścian]
+\label{thm:tg-face-two-color}
+Niech $G$ będzie skończonym grafem o niepustym zbiorze
+wierzchołków, zanurzonym w $S^2$, z dopuszczalnymi pętlami
+i krawędziami równoległymi (nie zakładamy spójności).
+Ściany można pokolorować dwoma kolorami tak, aby
+po obu stronach każdej krawędzi występowały różne
+kolory, wtedy i tylko wtedy, gdy każdy wierzchołek
+ma parzysty stopień. Pętlę liczymy w stopniu dwukrotnie.
+\end{twierdzenie}
+
+\begin{proof}
+Jeżeli takie kolorowanie istnieje, rozważmy mały okrąg
+w dysku otaczającym dowolny nieizolowany wierzchołek $v$.
+Przechodzimy kolejno przez sektory między incydencjami,
+zmieniając kolor dokładnie raz przy każdej incydencji.
+Po pełnym obiegu wracamy do wyjściowego sektora, więc
+liczba zmian, równa $d_G(v)$, musi być parzysta.
+Wierzchołki izolowane mają stopień zero.
+
+Odwrotnie, załóżmy parzystość wszystkich stopni.
+Zbiór krawędzi grafu można rozłożyć na rozłączne
+krawędziowo cykle proste (wliczając pętle i cykle
+z dwóch krawędzi równoległych). Istotnie, w każdej
+niepustej składowej krawędziowej istnieje zamknięty
+szlak Eulera. Wybieramy pierwszy wierzchołek szlaku, który powtarza
+jeden z wcześniej odwiedzonych wierzchołków; fragment
+od jego wcześniejszego wystąpienia do tego powtórzenia
+jest cyklem prostym. Usuwamy jego krawędzie,
+co zmniejsza stopnie należących do niego wierzchołków
+o dwa. Powtarzamy aż do wyczerpania krawędzi.
+Jeżeli graf nie ma krawędzi, rodzina cykli jest pusta.
+
+Niech $\Gamma_1,\ldots,\Gamma_k$ będą obrazami
+otrzymanych cykli. Każdy jest krzywą Jordana.
+Wybierzmy dla każdego $i$ jedną ze składowych $U_i$
+dopełnienia $S^2\setminus\Gamma_i$. Dla punktu
+$x$ poza grafem określamy kolor
+\[
+\kappa(x)=\sum_{i=1}^k\chi_{U_i}(x)\pmod 2.
+\]
+Na każdej ścianie wszystkie funkcje $\chi_{U_i}$
+są stałe: ściana jest spójna i nie przecina żadnej
+krzywej $\Gamma_i$. Dlatego kolor zależy wyłącznie
+od ściany. Wybierzmy punkt we wnętrzu krawędzi $e$.
+Dokładnie jedna krzywa $\Gamma_i$ zawiera tę krawędź.
+W dostatecznie małym otoczeniu punktu pozostałe krzywe
+są nieobecne, a dwa lokalne boki $\Gamma_i$ należą
+do różnych składowych jej dopełnienia, na mocy
+twierdzenia Jordana--Schoenfliesa. Przejście przez $e$
+zmienia więc dokładnie jeden składnik sumy, czyli kolor.
+Otrzymujemy wymagane kolorowanie.
+\end{proof}
+
+\begin{wniosek}
+Skończony graf nieskierowany zanurzony w sferze, którego
+wszystkie wierzchołki mają parzyste stopnie,
+nie zawiera mostów.
+\end{wniosek}
+\begin{proof}
+Na mocy twierdzenia \ref{thm:tg-face-two-color}
+obie strony każdej krawędzi mają różne kolory,
+a więc należą do różnych ścian. Z wniosku
+\ref{cor:tg-bridge-face} żadna krawędź nie jest mostem.
+\end{proof}
+
+
+
+\begin{uwaga}
+Warunek parzystych stopni wierzchołków nie jest równoważny
+dwudzielności grafu: cykl trójkątny ma wszystkie stopnie
+parzyste, lecz nie jest dwudzielny. Stwierdzenie dotyczy
+kolorowania \emph{ścian}, a nie wierzchołków.
+\end{uwaga}
+
+\begin{przyklad}[Dwukolorowanie ścian bez dwudzielności grafu]
+Niech $G$ powstaje z dwóch trójkątów przez
+utożsamienie dokładnie jednego ich wierzchołka $v$.
+Wówczas $d_G(v)=4$, a pozostałe cztery wierzchołki
+mają stopień $2$. Graf jest więc eulerowski,
+ale nie jest dwudzielny, gdyż zawiera trójkąty.
+Jego standardowe zanurzenie na sferze ma trzy ściany:
+dwie trójkątne oraz zewnętrzną.
+Obu ścianom trójkątnym możemy przypisać kolor $A$,
+a ścianie zewnętrznej kolor $B$.
+Każda krawędź oddziela wówczas ściany różnych kolorów,
+co ilustruje poprzednie stwierdzenie.
+\end{przyklad}
+
+\begin{center}
+\begin{tikzpicture}[scale=.96,line cap=round,line join=round]
+  \coordinate (o) at (0,0);
+  \coordinate (a) at (-1.65,.95);
+  \coordinate (b) at (-1.65,-.95);
+  \coordinate (c) at (1.65,.95);
+  \coordinate (d) at (1.65,-.95);
+  \fill[tgTeal!20] (o)--(a)--(b)--cycle;
+  \fill[tgTeal!20] (o)--(c)--(d)--cycle;
+  \draw[tgEdge] (o)--(a)--(b)--cycle
+                 (o)--(c)--(d)--cycle;
+  \foreach \pt/\n in {o/v,a/a,b/b,c/c,d/d}
+    \node[tgBlueVertex] at (\pt) {$\n$};
+  \node[text=tgNavy,font=\footnotesize] at (-1.07,0) {$A$};
+  \node[text=tgNavy,font=\footnotesize] at (1.07,0) {$A$};
+  \node[text=tgNavy,font=\footnotesize] at (0,1.42)
+    {ściana zewnętrzna: $B$};
+\end{tikzpicture}
+
+{\footnotesize Dwa trójkąty mają wspólny wierzchołek $v$.
+Ściany trójkątne mają kolor $A$, a zewnętrzna kolor $B$.}
+\end{center}

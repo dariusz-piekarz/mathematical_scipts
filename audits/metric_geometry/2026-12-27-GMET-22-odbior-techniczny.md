@@ -1,0 +1,4 @@
+# GMET22 — odbiór techniczny
+
+Dokładne źródło produkcyjne 9b1777aa11ef38588b0faa57b16013f75b42c892, blob efcb17736437870002ede8535189ba379b46d33b. Metric geometry 52032827810, canonical 52032827991, notation 52032827902, router1/3 52032828029, full app 52034025351 SUCCESS. Pełny app na późniejszym dokładnym źródle 97f020bd81be02a771eb11b4ad27b8cb6692d023, blob rozdziału identyczny. Artefakt GMET-PDF 17945461225, ZIP SHA256 ee8defdf87fbbb29f13d97bd65408118bd694130cc63910d2cce5aba896edbaa zgodny z metadanymi. PDF SHA256 e9ed200ac89bff1f63c928a04f7c5ab7dcfed0853ebb97dce516be12c889c4af, 133 stron, 421 linków wszystkie poprawne, 111 zakładek; strony fizyczne 129–133 wyrenderowane i obejrzane, log czysty. Bez częściowego PDF na polecenie użytkownika.
+Pierwotna kolejka aplikacji 52032827841 anulowana; nie jest to błąd testu. Późniejsze pełne CI 52034025351 SUCCESS obejmuje identyczny blob rozdziału i niezmieniony dedykowany test (git diff pusty).

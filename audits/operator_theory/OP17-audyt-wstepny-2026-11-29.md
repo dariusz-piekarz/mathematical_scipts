@@ -1,0 +1,3 @@
+# OP17 — audyt wstępny, 29.11.2026
+
+Migawka 086fd162a3f2a3b1aa57129410f014c9468ff0ae. Nowy rozdział zgodny z planem: podprzestrzenie redukujące i wędrujące, skończony rozkład ortogonalny, rozkład Wolda z dowodem istnienia i jednoznaczności (bez założenia ośrodkowości), model przesunięcia, kryteria czystości, silne granice rzutów i maksymalność części unitarnej, przykład mieszany. Wykorzystano OP16 08053da00ade9b5031801a924035e6d008f5b915. Wyszukanie Wolda na gałęzi domyślnej nie zwróciło trafień; w drzewie gałęzi roboczej brak nazw Wold/dylat, ale nie jest to pełne przeszukanie treści archiwalnych. Sprawdzono 8 etykiet, 8 wystąpień odsyłaczy i bilans środowisk. Kandydat nieaktywny, bez kompilacji, CI, PDF i pełnej kontroli archiwalnej.

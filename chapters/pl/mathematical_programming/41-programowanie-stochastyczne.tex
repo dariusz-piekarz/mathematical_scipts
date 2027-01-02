@@ -1,0 +1,417 @@
+% PRMO-41
+\chapter{Programowanie stochastyczne}
+\label{prmo:ch:stochastic-programming}
+\providecommand{\atlasref}[2]{#2}
+
+Programowanie stochastyczne uwzględnia niepewność
+modelowaną probabilistycznie i rozróżnia decyzje
+podejmowane przed ujawnieniem informacji od decyzji
+podejmowanych po jej ujawnieniu. W pierwszej kolejności
+opisujemy modele skończenie scenariuszowe, następnie
+wybrane miary ryzyka oraz przybliżanie wartości
+oczekiwanych przez średnie z prób.
+
+\section{Model jedno- i dwuetapowy}
+
+Niech \((\Omega,\mathcal F,\mathbb P)\) będzie przestrzenią
+probabilistyczną, \(X\subseteq\mathbb R^n\) zbiorem
+dopuszczalnych decyzji i \(F\colon X\times\Omega\to\mathbb R\)
+funkcją taką, że dla każdego \(x\in X\) odwzorowanie
+\(\omega\mapsto F(x,\omega)\) jest całkowalne.
+Podstawowe zadanie jednoetapowe ma postać
+\[
+ \inf_{x\in X}\mathbb E[F(x,\cdot)]
+ =\inf_{x\in X}\int_\Omega F(x,\omega)\,d\mathbb P(\omega).
+\]
+Decyzja \(x\) jest wspólna dla wszystkich realizacji:
+nie zależy od przyszłej informacji.
+
+Dla skończonego zbioru scenariuszy
+\(S=\{1,\ldots,s\}\), \(s\geq1\), niech
+\(p_\sigma>0\), \(\sum_{\sigma\in S}p_\sigma=1\).
+W modelu dwuetapowym wprowadzamy koszt pierwszego etapu
+\(c^Tx\), zmienne recourse (decyzje dostosowawcze)
+\(y_\sigma\in\mathbb R^{m_\sigma}\) i podproblemy
+\[
+ Q_\sigma(x)=\inf\{q_\sigma^Ty:
+                        W_\sigma y=h_\sigma-T_\sigma x,\ y\geq0\}.
+\]
+Macierze \(W_\sigma\in\mathbb R^{r_\sigma\times m_\sigma}\),
+\(T_\sigma\in\mathbb R^{r_\sigma\times n}\) oraz wektory
+\(h_\sigma\in\mathbb R^{r_\sigma}\),
+\(q_\sigma\in\mathbb R^{m_\sigma}\)
+zależą od scenariusza; \(c\in\mathbb R^n\).
+Dla niedopuszczalnego podproblemu przyjmujemy
+\(Q_\sigma(x)=+\infty\).
+Zakładamy, że każdy dopuszczalny podproblem jest
+ograniczony z dołu. Decyzję pierwszego etapu wybieramy
+przed poznaniem scenariusza, drugiego etapu po nim.
+
+\begin{twierdzenie}[Deterministyczny odpowiednik scenariuszowy]
+\label{prmo:thm:stochastic-deterministic-equivalent}
+Problem dwuetapowy
+\[
+ \inf_{x\in X}\left(c^Tx+
+                  \sum_{\sigma\in S}p_\sigma Q_\sigma(x)\right)
+\]
+jest równoważny (pod względem wartości i optymalnych
+decyzji pierwszego etapu) problemowi
+\[
+ \begin{aligned}
+ \inf_{x,(y_\sigma)}\quad&
+ c^Tx+\sum_{\sigma\in S}p_\sigma q_\sigma^Ty_\sigma,\\
+ \text{przy}\quad&x\in X,\qquad
+ W_\sigma y_\sigma=h_\sigma-T_\sigma x,\quad
+ y_\sigma\geq0\quad(\sigma\in S).
+ \end{aligned}
+\]
+\end{twierdzenie}
+\begin{proof}
+Dla ustalonego \(x\) z niedopuszczalnym podproblemem
+w pewnym scenariuszu oba modele nie dopuszczają
+tej decyzji. Jeżeli wszystkie podproblemy są dopuszczalne
+i ograniczone z dołu, każdy z nich osiąga minimum
+w swoim wielościanie na mocy twierdzenia o dualności LP
+\ref{prmo:thm:lp-strong-duality}.
+Każda dopuszczalna rodzina \((y_\sigma)\) ma koszt
+co najmniej \(\sum_\sigma p_\sigma Q_\sigma(x)\),
+a wybierając minimizator oddzielnie w każdym
+scenariuszu, osiągamy tę wartość.
+Zatem dla każdego dopuszczalnego \(x\) oba modele mają
+ten sam najlepszy koszt drugiego etapu, co daje
+równość kresów dolnych względem \(x\) i równoważność
+optymalnych decyzji pierwszego etapu.
+\end{proof}
+
+Wielkość problemu deterministycznego rośnie wraz
+z liczbą scenariuszy. W modelu z osobnymi kopiami
+\(x_\sigma\) trzeba narzucić równania
+\(x_\sigma=x_\tau\) dla wszystkich scenariuszy
+\(\sigma,\tau\); są to warunki nieantycypacyjności
+pierwszego etapu. W modelu wieloetapowym analogiczne
+równania łączą decyzje scenariuszy mających tę samą
+historię do chwili wyboru decyzji.
+
+\section{Wartość informacji i rozwiązanie z danych średnich}
+
+Niech dla scenariusza \(\sigma\)
+funkcja całkowitego kosztu będzie równa
+\(F_\sigma(x)=c^Tx+Q_\sigma(x)\).
+Jeżeli decyzję \(x\) można by podejmować po poznaniu
+scenariusza, koszt oczekiwany idealnej informacji
+wyniósłby
+\[
+ p_{\mathrm{PI}}=\sum_{\sigma\in S}p_\sigma
+                         \inf_{x\in X}F_\sigma(x).
+\]
+Dla uproszczenia zakładamy w tym porównaniu skończoność
+wszystkich tych kresów i wartości
+\(p_{\mathrm{SP}}=\inf_{x\in X}\sum_\sigma p_\sigma F_\sigma(x)\),
+a także istnienie decyzji dopuszczalnej we wszystkich
+scenariuszach.
+
+\begin{stwierdzenie}[Wartość doskonałej informacji]
+\label{prmo:prop:evpi}
+Przy powyższych założeniach
+\[
+ p_{\mathrm{PI}}\leq p_{\mathrm{SP}}.
+\]
+Jeśli \(x^{\mathrm{EV}}\) jest rozwiązaniem modelu
+z danymi średnimi i jest dopuszczalne we wszystkich
+scenariuszach, to
+\[
+ p_{\mathrm{SP}}\leq
+ p_{\mathrm{EEV}}:=\sum_{\sigma\in S}
+                p_\sigma F_\sigma(x^{\mathrm{EV}}).
+\]
+Różnice \(p_{\mathrm{SP}}-p_{\mathrm{PI}}\)
+i \(p_{\mathrm{EEV}}-p_{\mathrm{SP}}\) są nieujemne.
+\end{stwierdzenie}
+\begin{proof}
+Dla każdej wspólnej decyzji \(x\) zachodzi
+\(F_\sigma(x)\geq\inf_{z\in X}F_\sigma(z)\).
+Mnożymy nierówność przez \(p_\sigma\) i sumujemy,
+po czym bierzemy kres dolny względem \(x\).
+Druga nierówność wynika z definicji kresu dolnego
+i dopuszczalności \(x^{\mathrm{EV}}\).
+\end{proof}
+
+Pierwszą różnicę nazywamy oczekiwaną wartością
+doskonałej informacji (EVPI), drugą wartością
+rozwiązania stochastycznego (VSS).
+Model z danymi średnimi może w pewnych sytuacjach
+dać decyzję, dla której nie wszystkie podproblemy
+są dopuszczalne; wtedy skończona wartość \(p_{\mathrm{EEV}}\)
+nie jest zapewniona.
+
+\begin{przyklad}[Zapasy z losowym popytem]
+\label{prmo:ex:stochastic-newsvendor}
+Niech zakup \(x\geq0\) kosztuje \(3x\), a brakująca
+jednostka produktu kosztuje 4. Popyt \(D\) jest
+równy 1 lub 3, każda wartość z prawdopodobieństwem
+\(1/2\). Koszt oczekiwany decyzji to
+\[
+ H(x)=3x+2(1-x)_++2(3-x)_+,
+ \qquad t_+:=\max(t,0).
+\]
+Dla \(0\leq x\leq1\) mamy \(H(x)=8-x\), dla
+\(1\leq x\leq3\) mamy \(H(x)=6+x\), a dla
+\(x\geq3\) mamy \(H(x)=3x\).
+Stąd globalna decyzja stochastyczna to \(x=1\),
+\(p_{\mathrm{SP}}=7\).
+Przy znajomości popytu w chwili zakupu optymalnie
+kupilibyśmy \(x=D\), co daje
+\(p_{\mathrm{PI}}=3\mathbb E[D]=6\).
+Model z danymi średnimi używa popytu 2 i ma
+rozwiązanie \(x^{\mathrm{EV}}=2\).
+Ocena tej decyzji w obu rzeczywistych scenariuszach
+daje \(p_{\mathrm{EEV}}=H(2)=8\).
+EVPI i VSS wynoszą zatem po jednej jednostce kosztu.
+\end{przyklad}
+
+\begin{center}
+\begin{minipage}{0.94\linewidth}
+\centering
+\begin{tikzpicture}[x=1.35cm,y=.46cm]
+ \draw[->] (-.05,0)--(3.75,0) node[right] {$x$};
+ \draw[->] (0,-.05)--(0,11.3) node[above] {$H(x)$};
+ \draw[blue,thick] (0,8)--(1,7)--(3,9)--(3.6,10.8);
+ \fill[blue] (1,7) circle(1.7pt) node[below right] {$(1,7)$};
+ \fill[orange] (2,8) circle(1.7pt) node[above left] {$(2,8)$};
+ \draw[dashed] (1,0)--(1,7) (2,0)--(2,8);
+ \node[below] at (1,0) {$1$};
+ \node[below] at (2,0) {$2$};
+ \node[below] at (3,0) {$3$};
+\end{tikzpicture}
+
+Oczekiwany koszt zakupu: minimum stochastyczne
+i koszt decyzji wyznaczonej na podstawie średniego popytu.
+\end{minipage}
+\end{center}
+
+\section{Ryzyko górnego ogona i CVaR}
+
+Wartość oczekiwana może nie odzwierciedlać dużych strat
+w rzadkich scenariuszach. Niech \(Z\) będzie stratą
+o skończonym rozkładzie: wartości \(z_\sigma\in\mathbb R\)
+mają prawdopodobieństwa \(p_\sigma>0\).
+Dla \(0<\alpha<1\) określamy
+\[
+ \operatorname{CVaR}_\alpha(Z)
+ =\min_{\eta\in\mathbb R}
+  \left(\eta+\frac{1}{1-\alpha}
+               \sum_{\sigma\in S}p_\sigma(z_\sigma-\eta)_+\right).
+\]
+Parametr \(\eta\) jest progiem dla górnego ogona strat.
+
+\begin{stwierdzenie}[Charakterystyka kwantylowa progu]
+\label{prmo:prop:cvar-quantile}
+Minimum w definicji jest osiągane. Liczba \(\eta_*\)
+jest minimizatorem wtedy i tylko wtedy, gdy
+\[
+ \mathbb P(Z<\eta_*)\leq\alpha\leq\mathbb P(Z\leq\eta_*).
+\]
+\end{stwierdzenie}
+\begin{proof}
+Funkcja minimalizowana jest ciągła, wypukła i odcinkami
+afiniczna. Dla \(\eta\geq\max_\sigma z_\sigma\) wynosi
+\(\eta\), więc dąży do nieskończoności.
+Dla \(\eta\leq\min_\sigma z_\sigma\) wynosi
+\[
+ \frac{\mathbb E[Z]-\alpha\eta}{1-\alpha},
+\]
+co również dąży do nieskończoności przy \(\eta\to-\infty\).
+Stąd minimum istnieje.
+Lewostronna pochodna w \(\eta\) jest równa
+\(1-\mathbb P(Z\geq\eta)/(1-\alpha)\),
+a prawostronna
+\(1-\mathbb P(Z>\eta)/(1-\alpha)\).
+Dla funkcji wypukłej punkt jest minimizatorem
+wtedy i tylko wtedy, gdy pochodna lewostronna
+jest nie większa od zera,
+a prawostronna jest \(\geq0\). Po przekształceniu
+tych dwóch warunków dostajemy tezę.
+\end{proof}
+
+\begin{stwierdzenie}[Formuła epigrafowa CVaR]
+\label{prmo:prop:cvar-epigraph}
+Dla ustalonych wartości strat \(z_\sigma\)
+wartość \(\operatorname{CVaR}_\alpha(Z)\) jest optimum LP
+\[
+ \begin{aligned}
+ \min_{\eta,u}\quad&\eta+\frac{1}{1-\alpha}
+                                  \sum_\sigma p_\sigma u_\sigma,\\
+ \text{przy}\quad&u_\sigma\geq z_\sigma-\eta,
+                  \qquad u_\sigma\geq0 .
+ \end{aligned}
+\]
+Jeżeli \(z_\sigma=z_\sigma(x)\) są wypukłe jako funkcje
+decyzji na wypukłej dziedzinie \(X\), to funkcja
+\(x\mapsto\operatorname{CVaR}_\alpha(z_\sigma(x))\)
+jest wypukła.
+\end{stwierdzenie}
+\begin{proof}
+Dla ustalonego \(\eta\) minimalizujemy każde
+\(u_\sigma\) przez wybór \((z_\sigma-\eta)_+\),
+gdyż jego współczynnik w funkcji celu jest dodatni.
+Otrzymujemy zatem dokładnie definicję.
+Przy wypukłych \(z_\sigma(x)\) funkcja
+\((x,\eta)\mapsto\eta+(1-\alpha)^{-1}
+\sum_\sigma p_\sigma(z_\sigma(x)-\eta)_+\)
+jest wspólnie wypukła, gdyż dodatnia część jest
+maksimum dwóch funkcji wypukłych.
+Niech \(\eta_1,\eta_2\) będą progami optymalnymi
+dla decyzji \(x_1,x_2\). W punkcie
+\(x=tx_1+(1-t)x_2\), \(0\leq t\leq1\), możemy wybrać
+próg \(t\eta_1+(1-t)\eta_2\).
+Wartość minimum nie jest większa od wartości tego
+wyboru, a wspólna wypukłość ogranicza ją z góry przez
+\(t\operatorname{CVaR}_\alpha(z_\sigma(x_1))+
+(1-t)\operatorname{CVaR}_\alpha(z_\sigma(x_2))\).
+\end{proof}
+
+\begin{przyklad}[Ryzyko w modelu zapasów]
+\label{prmo:ex:cvar-inventory}
+W przykładzie \ref{prmo:ex:stochastic-newsvendor} decyzja
+\(x=1\) daje straty 3 i 11 z równymi prawdopodobieństwami.
+Dla \(\alpha=1/2\) każdy próg \(\eta\in[3,11]\)
+spełnia warunek kwantylowy, a wartość CVaR wynosi 11.
+Przy \(x=3\) obie straty wynoszą 9, więc CVaR wynosi 9.
+Zatem decyzja \(x=3\) ma większy koszt oczekiwany (9
+zamiast 7), lecz mniejszy CVaR. Sam wybór kryterium
+może zmienić preferowaną decyzję.
+\end{przyklad}
+
+\section{Przybliżanie średniej z prób}
+
+Niech \(X\) będzie niepustym zwartym podzbiorem
+\(\mathbb R^n\), \(F(x,\omega)\) zaś funkcją kosztu.
+Niech \(\omega_1,\omega_2,\ldots\) będą niezależnymi,
+jednakowo rozłożonymi realizacjami losowego wejścia.
+W przybliżeniu średnią z prób (SAA) minimalizujemy
+\[
+ H_N(x)=\frac1N\sum_{k=1}^N F(x,\omega_k)
+\]
+zamiast \(H(x)=\mathbb E[F(x,\cdot)]\).
+
+\begin{twierdzenie}[Jednostajna zbieżność SAA]
+\label{prmo:thm:saa-uniform}
+Załóżmy, że dla każdego \(x\in X\) funkcja
+\(F(x,\cdot)\) jest mierzalna i całkowalna,
+a istnieje mierzalna nieujemna zmienna losowa \(L\)
+z \(\mathbb E L<\infty\) taka, że prawie na pewno
+jednocześnie dla wszystkich \(x,y\in X\)
+\[
+ |F(x,\omega)-F(y,\omega)|\leq L(\omega)\|x-y\|.
+\]
+Wtedy prawie na pewno
+\[
+ \sup_{x\in X}|H_N(x)-H(x)|\longrightarrow0.
+\]
+Wartości minimalne zbiegają do minimum \(H\),
+a każdy punkt skupienia minimizatorów \(H_N\)
+jest minimizatorem \(H\).
+\end{twierdzenie}
+\begin{proof}
+Usuwamy zbiór miary zero, na którym którakolwiek
+z realizacji \(\omega_k\) narusza wspólną nierówność
+Lipschitza. Jest to możliwe, ponieważ realizacji jest
+przeliczalnie wiele i każda ma ten sam rozkład wejścia.
+Dla \(j\geq1\) wybieramy skończoną \(1/j\)-sieć
+w \(X\); jej istnienie wynika ze zwartości.
+Suma wszystkich tych sieci jest przeliczalna.
+Z mocnego prawa wielkich liczb Kołmogorowa
+(\atlasref{P1-08::ch:lln}{P1-08: prawa wielkich liczb})
+wynika prawie na pewno
+\(H_N(z)\to H(z)\) dla każdego ustalonego punktu sieci
+oraz \(\overline L_N=N^{-1}\sum_{k=1}^N L(\omega_k)
+\to\mathbb EL\).
+Możemy wybrać jedno zdarzenie o prawdopodobieństwie
+jeden, na którym wszystkie przeliczalnie liczne
+zbieżności zachodzą jednocześnie.
+
+Funkcja \(H_N\) jest Lipschitzowska ze stałą
+\(\overline L_N\), a \(H\) ze stałą \(\mathbb EL\)
+przez nierówność modułu wartości oczekiwanej.
+Dla ustalonego \(j\) i dowolnego \(x\in X\) wybieramy
+punkt \(z\) z \(1/j\)-sieci o \(\|x-z\|\leq1/j\).
+Stąd
+\[
+ |H_N(x)-H(x)|\leq
+  |H_N(z)-H(z)|+\frac{\overline L_N+\mathbb EL}{j}.
+\]
+Bierzemy supremum względem \(x\in X\) i następnie
+granicę górną względem \(N\).
+Pierwszy składnik, zastąpiony maksimum po skończonej
+sieci, dąży do zera. Otrzymujemy ograniczenie
+\(2\mathbb EL/j\), a przechodząc z \(j\) do nieskończoności
+dowodzimy jednostajnej zbieżności.
+
+Każda funkcja \(H_N\) i \(H\) jest ciągła na zwartym
+\(X\), więc minimum istnieje. Niech
+\(\varepsilon_N=\sup_{x\in X}|H_N(x)-H(x)|\).
+Nierówności \(H-\varepsilon_N\leq H_N
+\leq H+\varepsilon_N\) dają
+\[
+ |\min_X H_N-\min_X H|\leq\varepsilon_N\to0.
+\]
+Dla minimizatora \(x_N\) mamy
+\(H(x_N)\leq\min_X H+2\varepsilon_N\).
+Jeżeli \(x_{N_j}\to x_*\in X\), ciągłość \(H\)
+implikuje \(H(x_*)=\min_X H\).
+\end{proof}
+
+Nie wynika stąd automatycznie rozkład graniczny
+błędu rozwiązania ani oszacowanie wysokiego
+prawdopodobieństwa dla ustalonego \(N\).
+Do takich wyników potrzebne są dodatkowe założenia
+probabilistyczne oraz regularność problemu optymalizacji.
+
+\section{Dekompozycja scenariuszowa (metoda L-shaped)}
+
+Dla liniowego modelu dwuetapowego z pierwszej sekcji
+dualny zbiór dopuszczalny dla scenariusza \(\sigma\)
+jest równy
+\[
+ D_\sigma=\{\pi\in\mathbb R^{r_\sigma}:
+                          W_\sigma^T\pi\leq q_\sigma\}.
+\]
+Zmienne \(\pi\) są swobodne co do znaku, gdyż ograniczenia
+podproblemu są równaniami.
+Dla każdego \(\pi_\sigma\in D_\sigma\) słaba dualność
+daje
+\[
+ Q_\sigma(x)\geq \pi_\sigma^T(h_\sigma-T_\sigma x)
+\]
+dla decyzji \(x\) o dopuszczalnym podproblemie.
+Zatem przy zmiennej epigrafowej \(\theta_\sigma\)
+dodajemy cięcie optymalności
+\(\theta_\sigma\geq\pi_\sigma^T(h_\sigma-T_\sigma x)\).
+Jeżeli obliczymy optymalny mnożnik dla dopuszczalnego
+podproblemu w \(\bar x\), to przy skończonej wartości
+cięcie jest dokładne w \(\bar x\) na mocy silnej
+dualności LP. Przy braku dopuszczalności lemat Farkasa
+z twierdzenia \ref{prmo:thm:farkas-equality}
+daje wektor \(w\) z
+\(W_\sigma^Tw\geq0\) i
+\(w^T(h_\sigma-T_\sigma\bar x)<0\).
+Każda decyzja o dopuszczalnym podproblemie spełnia
+\(w^T(h_\sigma-T_\sigma x)\geq0\), ponieważ
+\(W_\sigma y=h_\sigma-T_\sigma x\) i \(y\geq0\).
+Dodajemy zatem tę nierówność jako cięcie dopuszczalności.
+
+Zadanie główne minimalizuje
+\(c^Tx+\sum_\sigma p_\sigma\theta_\sigma\)
+przy \(x\in X\) i wszystkich dotychczasowych cięciach.
+Jest to wieloscenariuszowa odmiana dekompozycji Bendersa
+z rozdziału \ref{prmo:ch:decomposition}.
+Można także użyć pojedynczej zmiennej \(\theta\) dla
+oczekiwanej wartości recourse i sumować cięcia
+optymalności z wagami \(p_\sigma\).
+Oddzielne cięcia pozwalają zachować informację
+o poszczególnych scenariuszach; ich liczba może być
+większa. Skończoność dokładnej metody dla skończonego
+zbioru decyzji wynika analogicznie z twierdzenia
+\ref{prmo:thm:benders-finite}, pod warunkiem
+znanych skończonych dolnych granic i dokładnego
+rozwiązywania wszystkich podproblemów.

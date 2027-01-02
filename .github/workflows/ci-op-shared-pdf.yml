@@ -1,0 +1,101 @@
+name: OP shared PDF - same-run pilot
+# Exact grouped request; ordinary source pushes still use the original routes.
+on:
+  push:
+    branches:
+      - biblioteka-matematyczna-iteracja-6
+    paths:
+      - '.github/ci-requests/ci-op-shared-pdf.json'
+  workflow_dispatch:
+    inputs:
+      scope:
+        description: 'ALL or a comma-separated selection (AF29,AF30,AF31,AF32,AF33)'
+        default: 'ALL'
+        type: string
+  workflow_call:
+    inputs:
+      scope:
+        default: 'ALL'
+        type: string
+permissions:
+  contents: read
+jobs:
+  request:
+    runs-on: ubuntu-latest
+    outputs:
+      chapters: ${{ steps.scope.outputs.chapters }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - name: Validate exact grouped request and selected AF audits
+        id: scope
+        env:
+          CI_BEFORE: ${{ github.event.before }}
+          REQUEST_SCOPE: ${{ inputs.scope }}
+        run: python3 tools/ci_op_shared_pdf.py request --output "$GITHUB_OUTPUT"
+  producer:
+    needs: request
+    runs-on: ubuntu-latest
+    outputs:
+      artifact_id: ${{ steps.upload.outputs.artifact-id }}
+    steps:
+      - uses: actions/checkout@v4
+      - name: Require exact candidate
+        run: test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
+      - name: Compile actual OP master once
+        uses: xu-cheng/latex-action@v3
+        with:
+          root_file: operator_theory.tex
+          working_directory: books/pl
+          args: -pdf -interaction=nonstopmode -halt-on-error -file-line-error -recorder
+      - name: Verify original OP diagnostics and prepare bundle
+        run: |
+          test -s books/pl/operator_theory.pdf
+          if grep -Ei 'Undefined control sequence|undefined references|multiply defined labels|Overfull \\hbox|Missing character' books/pl/operator_theory.log; then exit 1; fi
+          python3 tools/ci_op_shared_pdf.py pack --kind op --source books/pl --directory "$RUNNER_TEMP/op-bundle"
+      - uses: actions/upload-artifact@v4
+        id: upload
+        with:
+          name: op-shared-${{ github.run_id }}-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/op-bundle/
+          if-no-files-found: error
+  independent-audits:
+    needs: [request, producer]
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        chapter: ${{ fromJSON(needs.request.outputs.chapters) }}
+    steps:
+      - uses: actions/checkout@v4
+      - name: Historical regression
+        env:
+          CHAPTER: ${{ matrix.chapter }}
+        run: python3 tools/tests/test_functional_analysis_ch"$CHAPTER".py
+      - name: AF29 migration
+        if: matrix.chapter == 29
+        run: python3 application/tests/test_operator_theory_migration.py
+      - name: AF30 migration
+        if: matrix.chapter == 30
+        run: python3 application/tests/test_operator_theory_af30_migration.py
+      - name: AF31 migration
+        if: matrix.chapter == 31
+        run: python3 application/tests/test_operator_theory_af31_migration.py
+      - name: AF31 parser regression
+        if: matrix.chapter == 31
+        working-directory: application
+        run: python3 -m unittest tests.test_latex_parser.ParserTests.test_operator_theory_thirteenth_chapter_references -v
+      - name: AF32 and AF33 migration
+        if: matrix.chapter == 32 || matrix.chapter == 33
+        run: python3 application/tests/test_operator_theory_af32_af33_migration.py
+      - uses: actions/download-artifact@v4
+        with:
+          artifact-ids: ${{ needs.producer.outputs.artifact_id }}
+          merge-multiple: true
+          path: ${{ runner.temp }}/op-bundle
+      - name: Verify exact shared PDF and independent diagnostics
+        run: |
+          python3 tools/ci_op_shared_pdf.py verify --kind op --directory "$RUNNER_TEMP/op-bundle"
+          test -s "$RUNNER_TEMP/op-bundle/operator_theory.pdf"
+          if grep -Ei 'Undefined control sequence|undefined references|multiply defined labels|Overfull \\hbox|Missing character' "$RUNNER_TEMP/op-bundle/operator_theory.log"; then exit 1; fi

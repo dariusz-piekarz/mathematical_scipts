@@ -1,0 +1,3 @@
+# ANI3-09 — ponowny audyt dowodowy i językowy
+
+Blob a1f8701438630a4646e188cc237e6944e807c259; 10 dowodów, 1 przykładów. Sprawdzono dokładny warunek rozszerzenia jednowymiarowego, łańcuch kul, lemat Zorna, zachowanie normy, ciągłość rozszerzenia, oddzielanie i normowanie z uwzględnieniem grupy wartości. Dodano pełny dowód formuły odległości od dowolnej podprzestrzeni liniowej jako supremum ilorazów wartości i norm funkcjonałów zerowych na niej, z osiąganiem supremum przy dodatniej odległości nawet bez najlepszej aproksymacji. 44778 dokładnych kontroli PASS; kanon i kopia identyczne; pięć stron diagnostycznych sprawdzonych wizualnie bez przepełnień i brakujących znaków.

@@ -1,0 +1,393 @@
+% AMM-17
+\chapter[Pojemności i quasi-ciągłość]{Pojemności metryczne, zbiory pomijalne i quasi-ciągłość}
+\label{amm:ch:capacity}
+\providecommand{\atlasref}[2]{#2}
+
+Miara nie rozstrzyga, czy zmiana wartości funkcji w danym
+punkcie zachowuje własność Sobolewa. Pojemność związana
+z normą Newtona--Sobolewa pozwala odróżnić zbiory,
+które można pominąć również przy zadawaniu wartości
+punktowych lub warunków brzegowych.
+
+\section{Pojemność Sobolewa}
+
+\begin{definicja}[Pojemność $p$]
+\label{amm:def:capacity}
+Niech $1\le p<\infty$. W dopuszczalnej przestrzeni
+metryczno-miarowej definiujemy dla dowolnego $E\subset X$
+\[
+ C_p(E)=\inf\left\{\|u\|_{N^{1,p}}^p:
+ u\in\widetilde N^{1,p}(X),\ u(x)\ge1\quad
+ \text{dla każdego }x\in E\right\}.
+\]
+Infimum zbioru pustego przyjmujemy równe $+\infty$.
+Własność zachodzącą poza zbiorem pojemności zero
+nazywamy własnością zachodzącą quasi-wszędzie
+(w odniesieniu do $C_p$).
+\end{definicja}
+
+Warunek w definicji jest punktowy, a nie prawie wszędzie.
+Pojemność posługuje się przedstawicielami borelowskimi,
+nie samą klasą w ilorazie.
+Można ograniczyć infimum do funkcji o wartościach w $[0,1]$:
+obcięcie do tego przedziału nie zwiększa normy Newtonowskiej
+(Twierdzenie~\ref{amm:thm:gradient-truncation}).
+
+\begin{twierdzenie}[Własności pojemności]
+\label{amm:thm:capacity-properties}
+Pojemność $C_p$ jest monotoniczna,
+$C_p(\varnothing)=0$ i jest przeliczalnie podaddytywna:
+\[
+ C_p\left(\bigcup_{j=1}^\infty E_j\right)
+ \le\sum_{j=1}^\infty C_p(E_j).
+\]
+Ponadto $\mu^*(E)\le C_p(E)$, gdzie $\mu^*$
+jest miarą zewnętrzną wyznaczoną przez $\mu$.
+\end{twierdzenie}
+\begin{proof}
+Monotoniczność wynika z zawierania się klas funkcji
+dopuszczalnych. Funkcja zerowa jest dopuszczalna dla
+zbioru pustego. Jeżeli $u\ge1$ na $E$,
+to $E\subset\{u\ge1\}$, skąd
+$\mu^*(E)\le\int_X|u(x)|^p\,d\mu(x)$.
+Biorąc infimum, otrzymujemy oszacowanie miary zewnętrznej.
+
+Pozostaje przypadek sumy skończonych pojemności
+o skończonej sumie. Dla $\varepsilon>0$ wybieramy
+funkcje dopuszczalne $u_j$ o wartościach w $[0,1]$
+takie, że
+$\|u_j\|_{N^{1,p}}^p\le C_p(E_j)+\varepsilon2^{-j}$.
+Niech $g_j$ będzie ich minimalnym $p$-słabym gradientem
+górnym, wybranym borelowsko, oraz połóżmy
+\[
+ u=\sup_j u_j,\qquad g=\left(\sum_jg_j^p\right)^{1/p}.
+\]
+Funkcja $u$ jest skończona i borelowska, a
+\[
+ \int_X u(x)^p\,d\mu(x)+\int_Xg(x)^p\,d\mu(x)
+ \le\sum_j\|u_j\|_{N^{1,p}}^p.
+\]
+Po odrzuceniu przeliczalnej sumy rodzin krzywych o module
+$p$ równym zero nierówność gradientu zachodzi
+dla każdej $u_j$ na pozostałych krzywych.
+Dla końców $x,y$ jednej z nich mamy
+\[
+ |u(x)-u(y)|\le\sup_j|u_j(x)-u_j(y)|
+ \le\int_\gamma g\,ds.
+\]
+Wobec tego $g$ jest $p$-słabym gradientem górnym $u$,
+a $u=1$ na sumie zbiorów $E_j$.
+Biorąc infimum po funkcjach dopuszczalnych dla sumy, przechodzimy do granicy
+$\varepsilon\downarrow0$.
+\end{proof}
+
+\begin{stwierdzenie}[Nierówność pojemnościowa dla poziomic]
+\label{amm:prop:capacity-level}
+Jeśli $u\in\widetilde N^{1,p}(X)$ i $t>0$, to
+\[
+ C_p(\{x:|u(x)|\ge t\})\le t^{-p}\|u\|_{N^{1,p}}^p.
+\]
+W szczególności dwaj przedstawiciele tej samej
+klasy Newtona--Sobolewa są równe quasi-wszędzie.
+\end{stwierdzenie}
+\begin{proof}
+Funkcja $\min\{1,|u|/t\}$ jest dopuszczalna
+i z reguł rachunku gradientów ma normę
+nie większą niż $\|u\|_{N^{1,p}}/t$.
+Jeżeli $u$ i $v$ są przedstawicielami tej samej klasy,
+to $\|u-v\|_{N^{1,p}}=0$.
+Zbiór, na którym się różnią, jest sumą
+$\bigcup_{j\ge1}\{|u-v|\ge1/j\}$.
+Każdy z tych zbiorów ma pojemność zero.
+Podaddytywność kończy dowód.
+\end{proof}
+
+\section{Zbiory o pojemności zero i rodziny krzywych}
+
+\begin{twierdzenie}[Pomijalność wzdłuż krzywych]
+\label{amm:thm:capacity-null-curves}
+Dla borelowskiego $E\subset X$ następujące
+warunki są równoważne:
+\begin{enumerate}
+\item $C_p(E)=0$;
+\item $\mu(E)=0$ oraz rodzina $\Gamma_E$ wszystkich
+niestałych krzywych prostowalnych spotykających $E$
+ma $p$-moduł równy zero.
+\end{enumerate}
+Implikacja z pojemności zero do pomijalności rodziny
+krzywych zachodzi także dla dowolnego, niekoniecznie
+borelowskiego zbioru $E$.
+\end{twierdzenie}
+\begin{proof}
+Jeżeli $C_p(E)=0$, to $\mu^*(E)=0$.
+Wybieramy $u_j\in\widetilde N^{1,p}(X)$,
+$0\le u_j\le1$, $u_j=1$ na $E$ i
+$\|u_j\|_{N^{1,p}}\le2^{-j}$.
+Niech $g_j$ będzie ich minimalnym gradientem.
+Z Minkowskiego i zbieżności monotonicznej
+\[
+ \rho=\sum_{j\ge1}(u_j+g_j)\in L^p(X,\mu).
+\]
+Rodzina krzywych, po których całka z $\rho$
+jest nieskończona, ma moduł zero, ponieważ
+$\rho/k$ jest funkcją dopuszczalną dla tej rodziny
+dla każdego $k\ge1$.
+Odrzucamy także rodziny wyjątkowe krzywych
+dla każdej nierówności gradientu na podkrzywych
+(Twierdzenie~\ref{amm:thm:weak-upper-ac}).
+Dla pozostałej krzywej o parametryzacji długością łuku
+$\widehat\gamma:[0,\ell]\to X$, $\ell>0$,
+całka z $\rho$ jest skończona.
+Istnieje więc $t\in[0,\ell]$ takie, że
+$\sum_j u_j(\widehat\gamma(t))<\infty$.
+Dla każdego $s\in[0,\ell]$ zachodzi
+\[
+ |u_j(\widehat\gamma(s))-u_j(\widehat\gamma(t))|
+ \le\int_\gamma g_j\,ds.
+\]
+Suma tych całek jest skończona, więc ich wyrazy
+dążą do zera. W szczególności
+$u_j(\widehat\gamma(s))\to0$ dla każdego $s$.
+Krzywa nie może spotkać $E$, gdyż na $E$ wszystkie
+$u_j$ przyjmują wartość $1$. To dowodzi pomijalności
+$\Gamma_E$.
+
+Odwrotnie, dla borelowskiego zbioru z warunku 2
+funkcja $\chi_E$ jest borelowska i zerowa prawie
+wszędzie. Po odrzuceniu rodziny $\Gamma_E$
+jest identycznie zerowa na każdej niestałej krzywej;
+na stałych przyrost też jest zerowy.
+Funkcja $0$ jest więc jej $p$-słabym gradientem
+górnym. Mamy $\chi_E\in\widetilde N^{1,p}(X)$
+i normę Newtonowską zero. Ponieważ $\chi_E=1$
+punktowo na $E$, otrzymujemy $C_p(E)=0$.
+\end{proof}
+
+\begin{wniosek}[Zmiana na zbiorze pomijalnym]
+\label{amm:cor:capacity-null-modification}
+Jeżeli $u\in\widetilde N^{1,p}(X)$, a skończona funkcja
+borelowska $v$ zgadza się z $u$ poza zbiorem
+pojemności zero, to $v$ należy do tej samej klasy
+$N^{1,p}(X)$.
+\end{wniosek}
+\begin{proof}
+Z Twierdzenia~\ref{amm:thm:capacity-properties}
+mamy równość prawie wszędzie, więc całkowalność
+pozostaje bez zmian. Z
+Twierdzenia~\ref{amm:thm:capacity-null-curves}
+wynika, że po pominięciu rodziny krzywych o module
+zero ich obrazy nie spotykają zbioru różnic.
+Każdy słaby gradient górny $u$ jest wtedy także
+słabym gradientem górnym $v$.
+Twierdzenie~\ref{amm:thm:newtonian-norm}
+daje równość klas.
+\end{proof}
+
+\section{Zbieżność pojemnościowa i quasi-ciągłość}
+
+\begin{twierdzenie}[Podciąg zbieżny quasi-wszędzie]
+\label{amm:thm:capacity-subsequence}
+Jeśli $u_j\to u$ w $N^{1,p}(X)$, to dla dowolnych
+borelowskich przedstawicieli tych klas istnieje
+podciąg zbieżny do przedstawiciela $u$ quasi-wszędzie.
+Dokładniej, dla każdego $t>0$
+\[
+ C_p(\{|u_j-u|\ge t\})\longrightarrow0.
+\]
+\end{twierdzenie}
+\begin{proof}
+Pierwsza nierówność pojemnościowa z
+Stwierdzenia~\ref{amm:prop:capacity-level}
+daje drugą tezę. Wybieramy podciąg $(u_{j_k})$
+tak, aby $\|u_{j_k}-u\|_{N^{1,p}}\le2^{-2k}$.
+Niech $A_k=\{|u_{j_k}-u|\ge2^{-k}\}$.
+Wówczas $C_p(A_k)\le2^{-kp}$.
+Zbiór punktów należących do nieskończenie wielu $A_k$
+ma pojemność nie większą niż
+$\sum_{k\ge m}2^{-kp}$ dla każdego $m$.
+Przechodząc do granicy, dostajemy pojemność zero.
+Poza tym zbiorem różnice dążą punktowo do zera.
+\end{proof}
+
+\begin{definicja}[Quasi-ciągłość]
+\label{amm:def:quasicontinuity}
+Funkcję skończoną $u:X\to\mathbb R$ nazywamy
+$p$-quasi-ciągłą, jeżeli dla każdego $\varepsilon>0$
+istnieje otwarty zbiór $O\subset X$ o
+$C_p(O)<\varepsilon$, taki że $u|_{X\setminus O}$
+jest ciągła w topologii podprzestrzeni.
+\end{definicja}
+
+\begin{twierdzenie}[Quasi-ciągły przedstawiciel]
+\label{amm:thm:quasicontinuity}
+W przestrzeni $p$-PI każda klasa $N^{1,p}(X)$ ma
+skończonego borelowskiego $p$-quasi-ciągłego
+przedstawiciela, jednoznacznego quasi-wszędzie.
+\end{twierdzenie}
+\begin{proof}
+Twierdzenie~\ref{amm:thm:representative-small-open}
+daje przedstawiciela $\widetilde u$ i otwarte zbiory $O_m$,
+na których $b_m=1$, gdzie
+$\|b_m\|_{N^{1,p}}\le2^{1-m}$,
+a $\widetilde u|_{X\setminus O_m}$ jest ciągła.
+Z definicji pojemności
+$C_p(O_m)\le\|b_m\|_{N^{1,p}}^p\le2^{p(1-m)}$.
+Dla zadanego $\varepsilon>0$ wybieramy dostatecznie
+duże $m$. Jednoznaczność quasi-wszędzie wynika
+ze Stwierdzenia~\ref{amm:prop:capacity-level}.
+\end{proof}
+
+Nie utożsamiamy w tym dowodzie quasi-ciągłości
+z ciągłością poza zbiorem dowolnie małej miary.
+Nie korzystamy z twierdzenia o zewnętrznej regularności
+pojemności, które wymaga odrębnego uzasadnienia;
+do istnienia potrzebnego tutaj przedstawiciela
+wystarcza jawna konstrukcja otwartych zbiorów $O_m$.
+
+\begin{stwierdzenie}[Domknięta przestrzeń warunku zerowego]
+\label{amm:prop:capacity-zero-boundary}
+Dla dowolnego zbioru otwartego $\Omega\subset X$
+przestrzeń
+\[
+ N^{1,p}_0(\Omega)=\{u\in N^{1,p}(X):u=0
+ \text{ quasi-wszędzie na }X\setminus\Omega\}
+\]
+jest dobrze określoną domkniętą podprzestrzenią
+liniową $N^{1,p}(X)$.
+\end{stwierdzenie}
+\begin{proof}
+Niezależność warunku od przedstawiciela wynika
+ze Stwierdzenia~\ref{amm:prop:capacity-level}.
+Liniowość wynika z podaddytywności pojemności
+na sumie zbiorów wyjątkowych.
+Jeśli $u_j$ należy do tej przestrzeni i zbiega
+do $u$ w normie Newtonowskiej, to
+Twierdzenie~\ref{amm:thm:capacity-subsequence}
+daje podciąg zbieżny quasi-wszędzie do $u$.
+Po zsumowaniu zbiorów wyjątkowych dla podciągu
+z tym dla zbieżności otrzymujemy jeden zbiór
+pojemności zero, poza którym na dopełnieniu
+$\Omega$ granica jest zerowa. Zatem $u$ należy
+do przestrzeni warunku zerowego.
+\end{proof}
+
+\section{Przykłady pojemności punktu}
+
+\begin{przyklad}[Punkt w przestrzeni euklidesowej, $p<n$]
+\label{amm:ex:capacity-point-subcritical}
+Dla $1\le p<n$ w $\mathbb R^n$ z miarą Lebesgue'a
+weźmy
+$u_r(x)=\max\{0,1-|x|/r\}$, $r>0$.
+Funkcja jest dopuszczalna dla $\{0\}$, a
+$r^{-1}\chi_{\overline B(0,r)}$ jest jej gradientem
+górnym przez oszacowanie miejscowej stałej
+Lipschitza (Lemat~\ref{amm:lem:slope-upper-gradient}).
+Jeśli $\omega_n=\lambda_n(B(0,1))$, to
+\[
+ C_p(\{0\})\le\int_{B(0,r)}|u_r(x)|^p\,d\lambda_n(x)
+       +r^{-p}\lambda_n(\overline B(0,r))
+ \le\omega_n(r^n+r^{n-p}).
+\]
+Przy $r\downarrow0$ dostajemy $C_p(\{0\})=0$.
+\end{przyklad}
+
+\begin{przyklad}[Punkt w przypadku krytycznym $p=n>1$]
+\label{amm:ex:capacity-point-critical}
+Dla $0<r<1$ definiujemy funkcję radialną
+$w_r(x)=1$ przy $|x|\le r$,
+$w_r(x)=\log(1/|x|)/\log(1/r)$ przy $r<|x|<1$,
+oraz $w_r(x)=0$ przy $|x|\ge1$.
+Funkcja jest lipschitzowska i dopuszczalna dla punktu.
+Gradient górny można wybrać jako
+$g_r(x)=1/(|x|\log(1/r))$ dla $r\le|x|\le1$,
+a zero poza tym pierścieniem, uwzględniając nachylenie
+jednostronne na obu sferach. Jeśli $\omega_n=\lambda_n(B(0,1))$, to we współrzędnych biegunowych
+\[
+ \int_{\mathbb R^n}g_r(x)^n\,d\lambda_n(x)
+ =\frac{n\omega_n}{\log(1/r)^n}
+   \int_{[r,1]}t^{-1}\,d\lambda_1(t)
+ =n\omega_n\log(1/r)^{1-n}.
+\]
+Wyrażenie dąży do zera dla $n>1$. Również norma
+$w_r$ w $L^n(\mathbb R^n)$ dąży do zera z twierdzenia
+o zbieżności zdominowanej, gdyż $0\le w_r\le\chi_{\overline B(0,1)}$
+i $w_r\to0$ poza zerem. Stąd $C_n(\{0\})=0$.
+\end{przyklad}
+
+\begin{przyklad}[Punkt w przedziale]
+\label{amm:ex:capacity-point-interval}
+Niech $X=[0,1]$ z miarą Lebesgue'a,
+$p\ge1$. Dla każdej dopuszczalnej funkcji
+$u\in\widetilde N^{1,p}(X)$ dla $\{0\}$
+i jej gradientu $g\in L^p$,
+żadna pojedyncza prostoliniowa krzywa od $0$ do $t>0$
+nie należy do rodziny wyjątkowej o module zero.
+Istotnie dla jej parametryzacji długością łuku
+każda funkcja dopuszczalna $\rho$ spełnia
+\[
+ 1\le\int_{[0,t]}\rho(s)\,d\lambda_1(s)
+ \le t^{1-1/p}\|\rho\|_{L^p([0,t],\lambda_1)},
+\]
+więc moduł tej jednoelementowej rodziny jest
+co najmniej $t^{1-p}>0$.
+Z nierówności gradientu więc dla każdego $t>0$
+\[
+ 1\le |u(t)|+\int_{[0,t]}g(s)\,d\lambda_1(s)
+ \le |u(t)|+\|g\|_{L^p([0,1],\lambda_1)}.
+\]
+Całkując po $t\in[0,1]$ względem miary Lebesgue'a,
+a następnie stosując nierówność Höldera,
+otrzymujemy $1\le\|u\|_{L^p}+\|g\|_{L^p}$.
+Zatem $\|u\|_{L^p}^p+\|g\|_{L^p}^p\ge2^{1-p}$,
+co po wzięciu infimum daje
+$C_p(\{0\})\ge2^{1-p}>0$.
+Punkt ma miarę zero, ale nie jest pomijalny
+w sensie pojemności.
+\end{przyklad}
+
+\newpage
+\begin{przyklad}[Punkt w przestrzeni euklidesowej, $p>n$]
+\label{amm:ex:capacity-point-supercritical}
+Niech $n\ge2$ i $p>n$. Wykażemy, że
+$C_p(\{0\})>0$ w $\mathbb R^n$.
+Dla $u$ dopuszczalnej i jej $p$-słabego gradientu
+$g\in L^p$ niech $\Gamma_0$ będzie wyjątkową rodziną
+krzywych o module zero.
+Istnieje nieujemna borelowska $\rho\in L^p$
+o nieskończonej całce na każdej krzywej z $\Gamma_0$:
+wystarczy zsumować funkcje dopuszczalne
+dla tej rodziny o normach $L^p$ nie większych od $2^{-j}$.
+Niech $S^{n-1}$ będzie sferą z miarą powierzchniową
+$\sigma=\mathcal H^{n-1}|_{S^{n-1}}$.
+Dla $\sigma$-prawie każdej $\theta\in S^{n-1}$
+z całkowania biegunowego i nierówności Höldera mamy
+\[
+ \int_{[0,1]}\rho(s\theta)\,d\lambda_1(s)
+ \le\left(\int_{[0,1]}\rho(s\theta)^ps^{n-1}\,d\lambda_1(s)\right)^{1/p}
+     \left(\int_{(0,1]}s^{-(n-1)/(p-1)}\,d\lambda_1(s)\right)^{1-1/p}<\infty.
+\]
+Druga całka jest skończona dzięki $p>n$.
+Dla tych kierunków żadna krzywa promieniowa
+od zera do $t\theta$, $0<t\le1$, nie należy do
+$\Gamma_0$. Ponieważ $u(0)\ge1$, otrzymujemy
+\[
+ 1\le |u(t\theta)|+K_{n,p}
+ \left(\int_{[0,1]}g(s\theta)^ps^{n-1}\,d\lambda_1(s)\right)^{1/p}
+ \qquad(1/2<t<1),
+\]
+gdzie $K_{n,p}$ jest skończonym drugim czynnikiem
+z poprzedniego wzoru (stosujemy Höldera do $g$).
+Całkujemy tę nierówność po pierścieniu
+$A=\{x:1/2<|x|<1\}$ względem unormowanej miary
+$\lambda_n|_A/\lambda_n(A)$. Dla pierwszego
+składnika stosujemy Höldera na $A$, dla drugiego
+Höldera względem unormowanej miary na sferze
+i wzór biegunowy. W rezultacie
+\[
+ 1\le C(n,p)\bigl(\|u\|_{L^p(\mathbb R^n,\lambda_n)}
+                 +\|g\|_{L^p(\mathbb R^n,\lambda_n)}\bigr).
+\]
+Po podniesieniu do potęgi $p$ i wzięciu infimum
+dostajemy dodatnie dolne ograniczenie
+$C_p(\{0\})\ge2^{1-p}C(n,p)^{-p}$.
+\end{przyklad}

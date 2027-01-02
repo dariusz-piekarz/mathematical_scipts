@@ -13,8 +13,8 @@ wyborem rodziny jako \emph{prawdziwego} modelu danych:
 wygoda obliczeniowa nie zastępuje diagnostyki ani analizy wrażliwości.
 
 \begin{definicja}[Rodzina sprzężona]
-Dla jądra wiarygodności $p(x\mid\theta)$ na
-$\Theta_0$ rodzinę \emph{właściwych} priorów
+Dla zdominowanego jądra danych o gęstości $p(x\mid\theta)$
+z parametrem $\theta\in\Theta_0$ rodzinę \emph{właściwych} priorów
 $\{\pi_\eta:\eta\in H\}$ nazywamy sprzężoną, jeśli dla
 każdego dopuszczalnego $\eta$ i każdego $x$ o dodatniej,
 skończonej gęstości predykcyjnej rozkład a posteriori jest
@@ -22,6 +22,40 @@ równy $\pi_{T(\eta,x)}$ dla pewnego odwzorowania aktualizacji
 $T$. Sprzężoność określa parę (model wiarygodności, prior),
 a nie własność samej rodziny priorów.
 \end{definicja}
+
+
+\begin{twierdzenie}[Sprzężona aktualizacja w naturalnej rodzinie wykładniczej]
+Niech $p(x\mid\eta)=h(x)\exp(\eta^{\mathsf T}T(x)-A(\eta))$
+będzie gęstością względem miary $\nu$ na $\mathsf X$,
+przy $\eta\in H\subset\R^d$ i mierzalnych funkcjach $T,h$.
+Dla $s\in\R^d$ i $r\in\R$ określmy
+\[
+ Z(s,r)=\int_H\exp(\eta^{\mathsf T}s-rA(\eta))\,\dd\lambda_d(\eta).
+\]
+Jeżeli $0<Z(s,r)<\infty$, prior o gęstości
+$Z(s,r)^{-1}\exp(\eta^{\mathsf T}s-rA(\eta))$ jest właściwy.
+Dla warunkowo niezależnej próby $x_1,\ldots,x_n$ o tym samym
+modelu i $h(x_i)>0$, przy dodatniej skończonej gęstości
+predykcyjnej, posterior jest tym samym typem prioru z
+parametrami $s'=s+\sum_iT(x_i)$ i $r'=r+n$.
+Zintegrowana gęstość danych to
+$\prod_i h(x_i)\,Z(s',r')/Z(s,r)$.
+\end{twierdzenie}
+\begin{proof}
+Iloczyn prioru i wiarygodności próby ma postać
+\[
+ \frac{\prod_i h(x_i)}{Z(s,r)}
+ \exp\left(\eta^{\mathsf T}\left(s+\sum_i T(x_i)\right)
+ -(r+n)A(\eta)\right).
+\]
+Całkując ten nieujemny iloczyn po $H$ względem $\lambda_d$,
+otrzymujemy podaną gęstość zintegrowaną. Z jej dodatniości
+i skończoności oraz właściwego prioru wynika
+$0<Z(s',r')<\infty$. Dzielenie przez gęstość zintegrowaną,
+zgodnie ze wzorem Bayesa, daje nową gęstość tej samej
+rodziny. Sam zapis wykładniczy jeszcze nie zapewnia
+właściwości prioru: warunek na $Z$ jest istotnym założeniem.
+\end{proof}
 
 \section{Beta--Bernoulli i beta--dwumianowy: szacowanie odsetka}
 \begin{definicja}[Rozkład beta]
@@ -32,13 +66,13 @@ ma gęstość
  \qquad B(a,b)=\int_0^1u^{a-1}(1-u)^{b-1}\,\dd\lambda_1(u)
  =\frac{\Gamma(a)\Gamma(b)}{\Gamma(a+b)}.
 \]
-Funkcja $\Gamma(t)=\int_0^\infty u^{t-1}e^{-u}\,\dd\lambda_1(u)$
-dla $t>0$ jest funkcją gamma. Tożsamość beta--gamma wynika
+Funkcja gamma Eulera $\Gamma(t)=\int_0^\infty u^{t-1}e^{-u}\,\dd\lambda_1(u)$
+dla $t>0$ jest funkcją gamma. Identyczność beta--gamma wynika
 ze zmiany zmiennych w podwójnej całce gamma; wykorzystamy
 ją do obliczania momentów.
 \end{definicja}
 
-\begin{lemat}[Tożsamość beta--gamma]
+\begin{lemat}[Identyczność beta--gamma]
 Dla wszystkich $a,b>0$ zachodzi
 $B(a,b)=\Gamma(a)\Gamma(b)/\Gamma(a+b)$.
 \end{lemat}
@@ -68,8 +102,8 @@ Wtedy
 \[
  \Var(p\mid S=s)=\frac{(a+s)(b+n-s)}{(a+b+n)^2(a+b+n+1)}.
 \]
-Jeżeli po próbie otrzymamy $m\ge1$ nowych, warunkowo niezależnych
-obserwacji Bernoulliego o tym samym parametrze i
+Jeżeli po próbie otrzymamy $m\ge1$ nowych obserwacji Bernoulliego
+o tym samym parametrze, niezależnych warunkowo od siebie i od próby przy znanym $p$ i
 $T$ oznacza liczbę sukcesów, to dla $j=0,\ldots,m$
 \[
  \Prob(T=j\mid S=s)
@@ -86,7 +120,7 @@ $p^{a+s-1}(1-p)^{b+n-s-1}$, więc normalizacja przez
 $B(a+s,b+n-s)$ daje rozkład wskazany w tezie.
 Dla $r>0$, $t>0$, $k\in\{1,2\}$, z definicji beta
 $\E[U^k]=B(r+k,t)/B(r,t)$, gdzie
-$U\sim\operatorname{Beta}(r,t)$. Tożsamość
+$U\sim\operatorname{Beta}(r,t)$. Identyczność
 $\Gamma(z+1)=z\Gamma(z)$ daje
 $\E U=r/(r+t)$ oraz $\Var(U)=rt/[(r+t)^2(r+t+1)]$.
 Po wstawieniu $r=a+s$, $t=b+n-s$ otrzymujemy wzory
@@ -94,6 +128,39 @@ momentowe. Dla nowych obserwacji
 $\Prob(T=j\mid p)=\binom mjp^j(1-p)^{m-j}$.
 Całkując to prawdopodobieństwo względem wyprowadzonego
 posterioru, otrzymujemy ostatni wzór.
+\end{proof}
+
+
+\begin{wniosek}[Momenty predykcji i zależność przyszłych obserwacji]
+W oznaczeniach twierdzenia~\ref{thm:beta-binomial}
+niech $r=a+s$, $t=b+n-s$, $c=r+t$.
+Dla liczby przyszłych sukcesów $T$ w $m$ próbach zachodzi
+\[
+ \E[T\mid S=s]=m r/c,\qquad
+ \Var(T\mid S=s)=\frac{mrt(c+m)}{c^2(c+1)}.
+\]
+Dwie różne przyszłe zmienne Bernoulliego mają warunkowo
+względem danych kowariancję $rt/[c^2(c+1)]$ i korelację
+$1/(c+1)$.
+\end{wniosek}
+\begin{proof}
+Przy ustalonym $p$ mamy $\E[T\mid p,S]=mp$ oraz
+$\Var(T\mid p,S)=mp(1-p)$. Z momentów beta
+$\E[p\mid S]=r/c$, $\Var(p\mid S)=rt/[c^2(c+1)]$,
+a $\E[p(1-p)\mid S]=rt/[c(c+1)]$.
+Z prawa całkowitej wartości oczekiwanej i wariancji
+\[
+ \Var(T\mid S)=m\frac{rt}{c(c+1)}
+ +m^2\frac{rt}{c^2(c+1)}.
+\]
+Dla dwóch pojedynczych przyszłych obserwacji $U,V$
+mamy $\E[UV\mid p,S]=p^2$ z niezależności warunkowej,
+więc $\Cov(U,V\mid S)=\Var(p\mid S)$.
+Każdy z ich rozkładów marginalnych przy $S=s$ jest Bernoulliego
+z parametrem $r/c$, czyli ma wariancję $rt/c^2>0$.
+Po podzieleniu otrzymujemy korelację. Nie należy traktować
+przyszłych obserwacji jako niezależnych po uśrednieniu
+niepewności co do ich wspólnego parametru.
 \end{proof}
 
 \begin{stwierdzenie}[Średnia posterioru jako kompromis MLE i prioru]
@@ -127,7 +194,10 @@ rozdziału~\ref{ch:confidence-intervals}.
 
 \begin{uwaga}[MAP i przypadki na brzegu]
 Dla posterioru $\operatorname{Beta}(r,t)$, $r,t>1$,
-moda leży w $(r-1)/(r+t-2)$. Jeśli $r\le1$ lub $t\le1$,
+pochodna log-gęstości to
+$(r-1)/p-(t-1)/(1-p)$. Zeruje się wyłącznie w
+$(r-1)/(r+t-2)$, a druga pochodna jest ściśle ujemna.
+Jest to więc jedyna dominanta. Jeśli $r\le1$ lub $t\le1$,
 maksimum gęstości może wypadać na brzegu lub nie być osiągane
 na otwartym $(0,1)$. Gdy $r=t=1$, gęstość jest stała:
 każdy punkt $(0,1)$ jest jej dominantą. Przy $r<1$ lub
@@ -145,7 +215,13 @@ rozkład na $(0,\infty)$ o gęstości
 $g_{a,b}(\lambda)=b^a\lambda^{a-1}e^{-b\lambda}/\Gamma(a)$.
 Pierwszy parametr to \emph{kształt} (shape), drugi to
 \emph{intensywność zaniku} (rate), a nie skala.
-Średnia wynosi $a/b$, a wariancja $a/b^2$.
+Podstawiając $u=b\lambda$ do całki gęstości, dostajemy
+$\int_0^\infty g_{a,b}(\lambda)\,\dd\lambda_1(\lambda)=1$.
+Dla $k=1,2$ z tej samej zmiany zmiennych mamy
+$\E\lambda^k=b^{-k}\Gamma(a+k)/\Gamma(a)$.
+Z identyczności $\Gamma(a+1)=a\Gamma(a)$ wynikają
+średnia $a/b$ oraz drugi moment $a(a+1)/b^2$,
+a różnica od kwadratu średniej to wariancja $a/b^2$.
 Jeżeli $\lambda$ jest liczbą awarii na godzinę, wtedy
 $b$ ma jednostkę godzin, tak aby iloczyn $b\lambda$
 był bezwymiarowy.
@@ -180,8 +256,8 @@ $\lambda^Se^{-E\lambda}$. Mnożenie przez prior
 $\lambda^{a-1}e^{-b\lambda}$ daje jądro gamma
 $\lambda^{a+S-1}e^{-(b+E)\lambda}$, które jest
 normalizowalne, gdy $a+S,b+E>0$.
-Piszmy $r=a+S$, $v=b+E$. Warunkowe prawdopodobieństwo
-$Y_*=k$ ma postać
+Piszmy $r=a+S$, $v=b+E$. Predykcyjne prawdopodobieństwo
+$Y_*=k$ po uśrednieniu względem posterioru ma postać
 \[
  \frac{e_*^kv^r}{k!\Gamma(r)}
  \int_0^\infty\lambda^{k+r-1}
@@ -189,7 +265,7 @@ $Y_*=k$ ma postać
 \]
 Z definicji funkcji gamma całka wynosi
 $\Gamma(r+k)/(v+e_*)^{r+k}$, co daje wzór.
-Wreszcie korzystamy z tożsamości
+Wreszcie korzystamy z identyczności
 $\E[Y_*\mid\lambda,Y]=e_*\lambda$ i
 $\Var(Y_*\mid\lambda,Y)=e_*\lambda$;
 wzór na wariancję całkowitą z rozdziału~\ref{ch:bayes-foundations}
@@ -213,6 +289,32 @@ w czasie wymagają sprawdzenia; przy sezonowości lub awariach
 w klastrach rozważamy model bardziej złożony.
 \end{przyklad}
 
+
+\begin{wniosek}[Wiarygodność zintegrowana dla próby Poissona]
+W modelu gamma--Poisson dla konkretnych zliczeń $y_i$,
+$S=\sum_i y_i$ oraz $E=\sum_i e_i$, ich marginalna masa
+prawdopodobieństwa wynosi
+\[
+ M(y_1,\ldots,y_n)=
+ \left(\prod_i\frac{e_i^{y_i}}{y_i!}\right)
+ \frac{b^a\Gamma(a+S)}{\Gamma(a)(b+E)^{a+S}}.
+\]
+\end{wniosek}
+\begin{proof}
+Warunkowa masa próby jest równa
+$(\prod_i e_i^{y_i}/y_i!)\lambda^S e^{-E\lambda}$ z
+niezależności. Po pomnożeniu przez gęstość prioru i całkowaniu
+po $(0,\infty)$ względem $\lambda_1$ zostaje całka
+\[
+ \int_0^\infty \lambda^{a+S-1}e^{-(b+E)\lambda}\,\dd\lambda_1(\lambda)
+ =\frac{\Gamma(a+S)}{(b+E)^{a+S}}.
+\]
+Mnożenie przez wyłączone stałe daje wzór.
+W odróżnieniu od samego posterioru nie wolno w tej
+wiarygodności porzucać stałych zależnych od danych
+lub modelu.
+\end{proof}
+
 \section{Gamma--wykładniczy: czas oczekiwania}
 \begin{twierdzenie}[Posterior intensywności rozkładu wykładniczego]
 Niech $\lambda\sim\operatorname{Gamma}(a,b)$, $a,b>0$,
@@ -220,7 +322,7 @@ a przy znanym $\lambda$ obserwacje $T_1,\ldots,T_n$
 będą niezależne o gęstości
 $f(t\mid\lambda)=\lambda e^{-\lambda t}\ind{t\ge0}$
 względem miary Lebesgue'a, $n\ge1$.
-Dla $s=\sum_{i=1}^n t_i$ posterior ma rozkład
+Dla obserwowanych $t_i\ge0$ i $s=\sum_{i=1}^n t_i$ posterior ma rozkład
 $\operatorname{Gamma}(a+n,b+s)$.
 Jeżeli przyszły czas $T_*$ jest warunkowo niezależny od danych,
 ma warunkową gęstość wykładniczą o tej samej intensywności,
@@ -234,9 +336,15 @@ to dla $u\ge0$
 Iloczyn gęstości obserwacji daje $\lambda^n e^{-s\lambda}$,
 więc posterior jest gamma przez mnożenie przez jego prior.
 Po warunkowaniu na $\lambda$ prawdopodobieństwo przetrwania
-to $e^{-u\lambda}$. Całkując je względem posterioru
-$\operatorname{Gamma}(a+n,b+s)$ i wykorzystując wzór na
-funkcję gamma, otrzymujemy wskazaną potęgę.
+to $e^{-u\lambda}$. Piszemy $r=a+n$, $v=b+s$; dokładny rachunek predykcyjny to
+\[
+\Prob(T_*>u\mid t_1,\ldots,t_n)
+=\frac{v^r}{\Gamma(r)}\int_0^\infty \lambda^{r-1}
+ e^{-(v+u)\lambda}\,\dd\lambda_1(\lambda)
+=\left(\frac v{v+u}\right)^r.
+\]
+Rozkład przyszłego czasu nie jest na ogół wykładniczy.
+Jego gęstość jest ujemną pochodną funkcji przeżycia: $rv^r/(v+u)^{r+1}$ dla $u>0$.
 \end{proof}
 
 \begin{uwaga}[Cenzorowanie a kompletne czasy]
@@ -249,6 +357,34 @@ ma postać $\lambda^d e^{-\lambda E}$. Posterior
 $\operatorname{Gamma}(a+d,b+E)$ pozostaje sprzężony,
 ale tylko przy prawidłowym opisaniu mechanizmu cenzorowania.
 \end{uwaga}
+
+
+\begin{stwierdzenie}[Sprzężoność przy prawostronnym cenzorowaniu]
+Niech $T_i\mid\lambda\iid\operatorname{Exp}(\lambda)$ i
+niech $c_i>0$ będą ustalone, znane czasy zakończenia obserwacji.
+Obserwujemy $W_i=\min(T_i,c_i)$ oraz
+$\delta_i=\ind{\{T_i\le c_i\}}$. Niech
+$d=\sum_i\delta_i$ i $E=\sum_i W_i$.
+Dla prioru $\operatorname{Gamma}(a,b)$ posterior ma rozkład
+$\operatorname{Gamma}(a+d,b+E)$.
+\end{stwierdzenie}
+\begin{proof}
+Jeżeli $\delta_i=1$, to $W_i=T_i\le c_i$, a gęstość
+względem miary Lebesgue'a na $(0,c_i)$ wynosi
+$\lambda e^{-\lambda w}$. Jeżeli $\delta_i=0$, czas
+zaobserwowany jest dokładnie równy $c_i$, z masą
+$P_\lambda(T_i>c_i)=e^{-\lambda c_i}$.
+Zatem dla danych $(w_i,\delta_i)$, względem miary
+Lebesgue'a na gałęzi zaobserwowanego zdarzenia i atomu
+na gałęzi cenzorowania, czynnik wiarygodności ma postać
+$\lambda^{\delta_i}e^{-\lambda w_i}$.
+Niezależność czasów daje iloczyn $\lambda^d e^{-\lambda E}$,
+który po pomnożeniu przez prior daje normalizowalne jądro
+gamma o parametrach $a+d,b+E$. Jeżeli czasy cenzorowania
+są losowe, lecz warunkowo niezależne od $T_i$ i nie zależą
+rozkładem od $\lambda$, ten sam rachunek działa po
+warunkowaniu względem znanych wartości wszystkich $c_i$.
+\end{proof}
 
 \section{Normalny model średniej ze znaną wariancją}
 \begin{twierdzenie}[Normalny prior dla normalnej średniej]
@@ -274,8 +410,12 @@ Po rozpisaniu kwadratów współczynnik przy $\mu^2$
 wynosi $v_0^{-1}+n\sigma^{-2}=v_n^{-1}$,
 a współczynnik przy $-2\mu$ jest
 $m_0/v_0+n\overline x/\sigma^2=v_n^{-1}m_n$.
-Uzupełnienie kwadratu daje jądro rozkładu
-$\mathcal N(m_n,v_n)$; normalizacja jest skończona.
+Uzupełnienie kwadratu daje czynnik
+$\exp(- (\mu-m_n)^2/(2v_n))$ razy dodatnią stałą
+niezależną od $\mu$. Jego całka po $\R$ względem
+$\lambda_1$ wynosi $\sqrt{2\pi v_n}$ przez podstawienie
+$u=(\mu-m_n)/\sqrt{v_n}$. Normalizacja daje rozkład
+$\mathcal N(m_n,v_n)$.
 \end{proof}
 
 \begin{przyklad}[Pomiar z kalibracją a nowe obserwacje]
@@ -300,7 +440,9 @@ Parametr $\beta$ jest parametrem \emph{skali w wykładniku},
 a nie intensywnością gamma na $v$. Jeżeli
 $V\sim\operatorname{InvGamma}(\alpha,\beta)$,
 to $V^{-1}\sim\operatorname{Gamma}(\alpha,\beta)$
-w parametryzacji shape--rate.
+w parametryzacji shape--rate: przy $u=1/v$,
+$|\dd v/\dd u|=1/u^2$, więc gęstość zmiennej odwrotnej
+wynosi $\beta^\alpha u^{\alpha-1}e^{-\beta u}/\Gamma(\alpha)$.
 \end{definicja}
 
 \begin{twierdzenie}[Sprzężony model normalny z nieznanymi parametrami]
@@ -334,7 +476,7 @@ $v^{-\alpha_0-3/2}\exp\{-\beta_0/v-
 \kappa_0(\mu-m_0)^2/(2v)\}$.
 Wiarygodność jest proporcjonalna do
 $v^{-n/2}\exp\{-\sum_i(x_i-\mu)^2/(2v)\}$.
-Korzystamy z dwóch tożsamości:
+Korzystamy z dwóch identyczności:
 $\sum_i(x_i-\mu)^2=S+n(\mu-\overline x)^2$ oraz
 \[
  \kappa_0(\mu-m_0)^2+n(\mu-\overline x)^2
@@ -367,7 +509,8 @@ w wyniku splotu normalnego dostajemy
 $X_*\mid v,x\sim\mathcal N(m_n,v(1+\kappa_n^{-1}))$.
 Zatem przy niezależnych $Z\sim\mathcal N(0,1)$
 i $G\sim\operatorname{Gamma}(\alpha_n,\beta_n)$
-można przedstawić $X_*-m_n=\sqrt{(1+\kappa_n^{-1})/G}\,Z$.
+rozkładowo $X_*-m_n\stackrel{d}=\sqrt{(1+\kappa_n^{-1})/G}\,Z$ przy ustalonych danych $x$;
+warunkowo na $G$ prawa obu stron są takie same.
 Ponieważ $2\beta_n G\sim\chi^2_{2\alpha_n}$
 (z własności transformacji rozkładu gamma), stosunek
 $Z/\sqrt{2\beta_nG/(2\alpha_n)}$ ma standardowy rozkład
@@ -375,10 +518,63 @@ $t_{2\alpha_n}$. Po przeliczeniu współczynnika otrzymujemy
 $s_n^2=\beta_n(\kappa_n+1)/(\alpha_n\kappa_n)$.
 \end{proof}
 
+
+\begin{wniosek}[Marginalny posterior średniej i zintegrowana wiarygodność]
+\label{cor:rp4-18-nig-evidence}
+W modelu normalnym--odwrotnym gamma z
+twierdzenia~\ref{thm:normal-invgamma} posterior marginalny
+$\mu\mid x$ to rozkład t-Studenta ze środkiem $m_n$,
+$2\alpha_n$ stopniami swobody i kwadratem parametru skali
+$\beta_n/(\alpha_n\kappa_n)$.
+Marginalna gęstość danych wynosi
+\[
+ m(x)=(2\pi)^{-n/2}\sqrt{\frac{\kappa_0}{\kappa_n}}
+ \frac{\beta_0^{\alpha_0}\Gamma(\alpha_n)}
+ {\beta_n^{\alpha_n}\Gamma(\alpha_0)}.
+\]
+\end{wniosek}
+\begin{proof}
+Dla ustalonego $v$ posterior warunkowy średniej jest normalny
+o średniej $m_n$ i wariancji $v/\kappa_n$. Zastępując
+czynnik $1+1/\kappa_n$ przez $1/\kappa_n$ w rachunku
+z wniosku~\ref{cor:student-predictive}, otrzymujemy
+marginalny rozkład t i podaną skalę.
+
+Aby otrzymać gęstość danych, zachowujemy wszystkie stałe
+z iloczynu wiarygodności i wspólnej gęstości prioru.
+Po uzupełnieniu kwadratu jak w
+twierdzeniu~\ref{thm:normal-invgamma} iloczyn ma postać
+\[
+ (2\pi)^{-n/2}\frac{\sqrt{\kappa_0}\beta_0^{\alpha_0}}
+ {\sqrt{2\pi}\Gamma(\alpha_0)}
+ v^{-\alpha_n-3/2}
+ \exp\left(-\frac{\beta_n}{v}-\frac{\kappa_n(\mu-m_n)^2}{2v}\right).
+\]
+Całka po $\mu\in\R$ względem $\lambda_1$ czynnika
+$\exp(-\kappa_n(\mu-m_n)^2/(2v))$ wynosi
+$\sqrt{2\pi v/\kappa_n}$. Zatem po tej całce zostaje
+stała $(2\pi)^{-n/2}\sqrt{\kappa_0/\kappa_n}
+\beta_0^{\alpha_0}/\Gamma(\alpha_0)$ pomnożona przez
+$\int_0^\infty v^{-\alpha_n-1}e^{-\beta_n/v}\,\dd\lambda_1(v)$.
+Podstawiając $u=\beta_n/v$ dostajemy
+$\beta_n^{-\alpha_n}\Gamma(\alpha_n)$.
+Twierdzenie Tonellego uzasadnia kolejność całkowania,
+gdyż iloczyn jest nieujemny. Wstawiając stałe otrzymujemy
+wzór na gęstość zintegrowaną.
+\end{proof}
+
 \begin{uwaga}[Uwaga na istnienie momentów]
 Dla posterioru $\operatorname{InvGamma}(\alpha_n,\beta_n)$
 wartość oczekiwana wariancji $v$ istnieje dopiero przy
-$\alpha_n>1$ i wynosi $\beta_n/(\alpha_n-1)$.
+$\alpha_n>1$ i wynosi $\beta_n/(\alpha_n-1)$. Istotnie,
+po odwróceniu zmiennej gamma $G=1/v$ mamy
+$\E(v\mid x)=\E G^{-1}$. Całka
+$\int_0^\infty u^{\alpha_n-2}e^{-\beta_n u}\,\dd\lambda_1(u)$
+jest skończona dokładnie wtedy, gdy $\alpha_n>1$
+(zachowanie przy $u=0$), a podstawienie $t=\beta_n u$
+i identyczność gamma dają wskazany moment.
+Gdy ten moment jest skończony, z całkowitej wariancji
+$\Var(X_*\mid x)=(1+1/\kappa_n)\beta_n/(\alpha_n-1)$.
 Wariancja rozkładu predykcyjnego t-Studenta jest skończona
 dopiero przy $2\alpha_n>2$. Nie należy podawać nieistniejących
 momentów w modelach z bardzo słabą informacją.
@@ -414,7 +610,14 @@ $\prod_{j=1}^Kt_j^{a_j-1}e^{-t_j}$ po $(0,\infty)^K$
 względem $\lambda_K$. Wprowadzamy
 $r=\sum_{j=1}^Kt_j$ i $p_j=t_j/r$ dla $j<K$;
 wtedy $t_K=r(1-\sum_{j<K}p_j)$.
-Jakobian tej zamiany zmiennych ma wartość $r^{K-1}$.
+Macierz pochodnych odwzorowania $(r,p_1,\ldots,p_{K-1})\mapsto(t_1,\ldots,t_K)$
+ma pierwszą kolumnę $(p_1,\ldots,p_K)^{\mathsf T}$
+i pozostałe kolumny $r(u_j-u_K)$ dla standardowych wektorów
+bazy $u_j$. Wyłączamy $r$ z każdej z $K-1$ kolumn, a
+do ostatniego wiersza dodajemy wszystkie wcześniejsze.
+Ostatni wiersz ma wtedy postać $(1,0,\ldots,0)$,
+a pozostała podmacierz to $I_{K-1}$. Wartość bezwzględna
+wyznacznika wynosi więc $r^{K-1}$.
 Po zastosowaniu Tonellego całka rozdziela się na
 $\int_0^\infty r^{a_\bullet-1}e^{-r}\,\dd\lambda_1(r)
 =\Gamma(a_\bullet)$ i całkę z tezy. Dzielenie
@@ -441,6 +644,78 @@ jest gęstością posterioru. Średnią współrzędnej
 $p_j$ obliczamy przez iloraz stałych normalizujących
 $\Gamma(a_j+N_j+1)/\Gamma(a_j+N_j)$ oraz
 $\Gamma(a_\bullet+n)/\Gamma(a_\bullet+n+1)$.
+\end{proof}
+
+
+\begin{twierdzenie}[Momenty i reprezentacja gamma rozkładu Dirichleta]
+Niech $p\sim\operatorname{Dirichlet}(a_1,\ldots,a_K)$,
+$a_\bullet=\sum_j a_j$. Dla nieujemnych liczb całkowitych
+$k_j$ mamy
+\[
+ \E\prod_j p_j^{k_j}
+ =\frac{\Gamma(a_\bullet)}{\Gamma(a_\bullet+\sum_j k_j)}
+ \prod_j\frac{\Gamma(a_j+k_j)}{\Gamma(a_j)}.
+\]
+W szczególności $\E p_j=a_j/a_\bullet$,
+$\Var(p_j)=a_j(a_\bullet-a_j)/[a_\bullet^2(a_\bullet+1)]$,
+$\Cov(p_i,p_j)=-a_ia_j/[a_\bullet^2(a_\bullet+1)]$ dla $i\ne j$.
+Jeżeli $G_j\sim\operatorname{Gamma}(a_j,1)$ są niezależne
+i $R=\sum_jG_j$, to wektor $(G_j/R)_j$ ma ten rozkład
+Dirichleta i jest niezależny od $R\sim\operatorname{Gamma}(a_\bullet,1)$.
+\end{twierdzenie}
+\begin{proof}
+Mnożenie gęstości Dirichleta przez podany jednomian
+zwiększa wykładniki o $k_j$. Całka jest ilorazem stałych
+normalizacji z lematu o całce Dirichleta, co daje wzór.
+Dla $k_j=1$ i wszystkich pozostałych zerowych otrzymujemy
+średnią. Dla $k_j=2$ otrzymujemy
+$\E p_j^2=a_j(a_j+1)/(a_\bullet(a_\bullet+1))$,
+a dla $k_i=k_j=1$ otrzymujemy
+$\E p_ip_j=a_ia_j/(a_\bullet(a_\bullet+1))$.
+Odejmując iloczyny średnich, otrzymujemy wariancję i kowariancję.
+Dla reprezentacji gamma wspólna gęstość niezależnych $G_j$
+względem $\lambda_K$ na $(0,\infty)^K$ to
+$\prod_j g_j^{a_j-1} e^{-g_j}/\prod_j\Gamma(a_j)$.
+Używamy tej samej zamiany $g_j=rp_j$ co w dowodzie
+stałej Dirichleta, z jakobianem $r^{K-1}$. Gęstość pary
+$(R,(G_j/R)_{j<K})$ rozkłada się dokładnie na iloczyn
+\[
+ \frac{r^{a_\bullet-1}e^{-r}}{\Gamma(a_\bullet)}
+ \quad\text{i}\quad
+ \frac{\Gamma(a_\bullet)}{\prod_j\Gamma(a_j)}
+ \prod_jp_j^{a_j-1}.
+\]
+Oba czynniki są unormowane, zatem są gęstościami
+niezależnych zmiennych o rozkładach wskazanych w tezie.
+\end{proof}
+
+\begin{wniosek}[Predykcja Dirichleta--wielomianowa]
+Przy oznaczeniach posterioru $r_j=a_j+N_j$, $r_\bullet=\sum_j r_j$,
+niech $(T_1,\ldots,T_K)$ oznacza zliczenia kategorii w $m\ge1$
+nowych obserwacjach, przy znanym $p$ niezależnych od siebie i od wcześniejszej próby. Dla
+$k_j\ge0$, $\sum_j k_j=m$,
+\[
+ \Prob(T_1=k_1,\ldots,T_K=k_K\mid N_1,\ldots,N_K)
+ =\frac{m!}{\prod_j k_j!}
+ \frac{\Gamma(r_\bullet)}{\Gamma(r_\bullet+m)}
+ \prod_j\frac{\Gamma(r_j+k_j)}{\Gamma(r_j)}.
+\]
+W szczególności $\E[T_i\mid N]=mr_i/r_\bullet$, zaś dla
+różnych $i,j$ kowariancja wynosi
+$-m(r_\bullet+m)r_i r_j/[r_\bullet^2(r_\bullet+1)]$.
+\end{wniosek}
+\begin{proof}
+Warunkowa masa zliczeń przy znanym $p$ jest równa
+$(m!/\prod_j k_j!)\prod_jp_j^{k_j}$.
+Uśrednienie względem posterioru i twierdzenie o momentach
+Dirichleta daje wzór na masę. Średnia wynika z
+$\E[T_i\mid p,N]=mp_i$. Dla $i\ne j$ kowariancja
+warunkowa zliczeń wielomianowych to $-mp_ip_j$
+(każda obserwacja trafia tylko do jednej kategorii).
+Prawo całkowitej kowariancji daje
+$-m\E[p_ip_j\mid N]+m^2\Cov(p_i,p_j\mid N)$.
+Po podstawieniu momentów z poprzedniego twierdzenia
+otrzymujemy wskazaną wartość.
 \end{proof}
 
 \section{Obliczenia numeryczne i porównanie z metodami klasycznymi}
@@ -521,7 +796,7 @@ Nieustalony mechanizm zależności & Model czasowy lub hierarchiczny & Sama sprz
 \end{tabular}
 \end{center}
 
-\begin{zadanie}[Brak awarii nie oznacza zerowej intensywności]
+\begin{przyklad}[Brak awarii nie oznacza zerowej intensywności]
 Podczas 50 godzin działania nie zanotowano awarii. Przy priorze
 $\lambda\sim\operatorname{Gamma}(1,50)$ i modelu Poissona
 z intensywnością $\lambda$ na godzinę wyznacz posterior oraz
@@ -532,9 +807,9 @@ Prawdopodobieństwo $Y_*=0$ dla $e_*=50$ wynosi
 $(100/(100+50))^1=2/3$.
 Estymator MLE intensywności wynosi $0$, ale nie wynika z tego
 zerowa predykcyjna szansa przyszłej awarii.
-\end{zadanie}
+\end{przyklad}
 
-\begin{zadanie}[Dane i wrażliwość na założenia]
+\begin{przyklad}[Dane i wrażliwość na założenia]
 Dla danych $S=7$, $n=100$ rozważ priory
 $\operatorname{Beta}(1,1)$ i $\operatorname{Beta}(20,80)$.
 Porównaj średnie posteriorów i zinterpretuj różnicę.
@@ -544,7 +819,7 @@ Duża różnica przy stałych danych wynika z innej ilości i treści
 informacji zakodowanej w priorach. W praktyce należy opisać
 pochodzenie prioru i pokazać analizę wrażliwości; nie wystarczy
 wybrać prioru, który daje oczekiwany wynik.
-\end{zadanie}
+\end{przyklad}
 
 
 % ================================================================

@@ -1,0 +1,3 @@
+# ANI3-14 — ponowny audyt dowodowy i językowy
+
+Blob ce4162b72a4544e99edc20f2a5c1e2ce800cdf36; 9 dowodów, 2 przykłady. Sprawdzono dokładne i przybliżone układy ortogonalne, skończenie wymiarową ortogonalizację, konstrukcję typu przeliczalnego, niezależność współrzędnych i ważony model domkniętego rozpięcia. Udowodniono stabilność układu względem perturbacji mniejszej od stałej ortogonalności, z zachowaniem dokładnych norm wszystkich kombinacji i surjektywną izometrią w przypadku gęstego układu w przestrzeni Banacha. Usunięto maskujące określenie Banachem oraz poprawiono iniektywność. 83207 dokładnych kontroli PASS; kanon i kopia identyczne; sześć stron diagnostycznych sprawdzonych wizualnie bez przepełnień i brakujących znaków.

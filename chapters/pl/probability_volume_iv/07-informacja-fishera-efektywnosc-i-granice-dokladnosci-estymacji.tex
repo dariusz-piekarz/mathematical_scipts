@@ -13,14 +13,15 @@ wrażliwość rozkładu obserwacji na zmianę parametru; nie jest miarą
 informacji zawartej w pojedynczym, już zaobserwowanym wyniku.
 
 \begin{definicja}[Score i informacja Fishera]\label{def:fisher-score}
-Niech $\Theta\subset\R$ będzie przedziałem otwartym, a
+Niech $(\mathsf X,\mathcal A)$ będzie przestrzenią mierzalną,
+$\Theta\subset\R$ przedziałem otwartym, a
 $\{P_\theta:\theta\in\Theta\}$ rodziną rozkładów zdominowaną
 przez miarę $\sigma$-skończoną $\mu$. Załóżmy, że istnieje wspólny zbiór $S\in\mathcal A$
-taki, że $p_\theta(x)>0$ dla $x\in S$, $p_\theta(x)=0$
+taki, że $0<p_\theta(x)<\infty$ dla $x\in S$, $p_\theta(x)=0$
 poza $S$ dla wszystkich $\theta$, oraz dla $\mu$-prawie
 każdego $x\in S$ funkcja $\theta\mapsto p_\theta(x)$
 jest różniczkowalna. Załóżmy ponadto, że
-$s_\theta(x):=\partial_\theta\log p_\theta(x)$ należy do
+$s_\theta(x):=\partial_\theta\log p_\theta(x)$ (przedłużona przez zero poza $S$ i na wyjątkowym zbiorze miary zero) należy do
 $L^2(P_\theta)$. Funkcję $s_\theta$ nazywamy \emph{score}, a
 $I(\theta):=\E_\theta[s_\theta(X)^2]$ \emph{informacją Fishera
 w jednej obserwacji}. Informację w próbie zapisujemy $I_n(\theta)$.
@@ -33,10 +34,11 @@ $j_\theta(X)=-\partial_\theta^2\log p_\theta(X)$ z jej
 wartością oczekiwaną: dla ustalonej obserwacji wartości mogą być
 bardzo różne.
 
-\begin{twierdzenie}[Tożsamość score i addytywność informacji]
+\begin{twierdzenie}[Identyczność score i addytywność informacji]
 \label{thm:score-information}
-Niech $p_\theta(x)$ będzie rodziną gęstości względem wspólnej
-miary $\mu$ na przedziale parametrów $\Theta$. Załóżmy, że
+Niech spełnione będą założenia definicji~\ref{def:fisher-score},
+w szczególności niech nośnik $S$ będzie wspólny dla wszystkich parametrów.
+Przyjmijmy, że iloraz $(\partial_\theta p_\theta)^2/p_\theta$ jest równy zero poza $S$. Załóżmy, że
 $\partial_\theta p_\theta$ istnieje $\mu$-p.n. oraz że
 $\partial_\theta\int_{\mathsf X} p_\theta(x)\,\dd\mu(x)
 =\int_{\mathsf X}\partial_\theta p_\theta(x)\,\dd\mu(x)$; ponadto
@@ -67,7 +69,7 @@ Ostatnia równość wykorzystuje dopuszczoną zamianę drugiej
 pochodnej z całką i nie jest poprawna bez niej.
 \end{proof}
 
-\begin{zadanie}[Bernoulli: dlaczego skrajne prawdopodobieństwa są szczególne?]
+\begin{przyklad}[Bernoulli: dlaczego skrajne prawdopodobieństwa są szczególne?]
 Niech $X\sim\operatorname{Bernoulli}(p)$, $p\in(0,1)$.
 Oblicz score i informację, a następnie podaj przybliżony
 błąd standardowy $\widehat p$ z $n$ niezależnych prób.
@@ -83,7 +85,7 @@ $\sqrt{\widehat p(1-\widehat p)/n}$.
 Blisko $p=0$ lub $1$ wzór wymaga ostrożności: punkty brzegowe
 nie należą do otwartej przestrzeni parametrów, a dla $\widehat p=0$
 nie można wnioskować, że niepewność parametru faktycznie znika.
-\end{zadanie}
+\end{przyklad}
 
 \begin{przyklad}[Poisson z ekspozycją i normalny pomiar]
 Jeśli niezależne $Y_i\sim\operatorname{Pois}(\lambda t_i)$,
@@ -91,12 +93,57 @@ $t_i>0$, to score jest $S(\lambda)=\sum_iY_i/\lambda-
 \sum_it_i$, a informacja w całej próbie wynosi
 $I(\lambda)=\sum_it_i/\lambda$. To \emph{łączny czas ekspozycji},
 a nie liczba okresów, wyznacza podstawową skalę dokładności
-estymacji intensywności. Jeśli $X_i\sim\Normal(\mu,\sigma^2)$
+estymacji intensywności. Jeśli $X_i\iid\Normal(\mu,\sigma^2)$
 przy znanym $\sigma$, to $s_\mu(X_i)=(X_i-\mu)/\sigma^2$,
 $I_n(\mu)=n/\sigma^2$: większy szum oznacza mniejszą informację.
 \end{przyklad}
 
 \section{Nierówność Craméra--Rao i warunki jej stosowania}
+
+\begin{lemat}[Praktyczne założenia różniczkowania wartości oczekiwanej]
+\label{lem:rp4-07-differentiate}
+Niech $U\subset\R^d$ będzie otwartym otoczeniem $\theta$, a
+$p_\eta$ będą gęstościami na wspólnym nośniku $S$ względem
+$\mu$. Dla $\mu$-prawie każdego $x\in S$ niech $p_\eta(x)$
+będzie różniczkowalna względem $\eta\in U$. Niech
+$T:\mathsf X\to\R^k$ będzie mierzalna, $\E_\theta\|T\|<\infty$.
+Jeżeli istnieje $H\ge0$ mierzalna taka, że
+\[
+ \sup_{\eta\in U}\|\nabla_\eta p_\eta(x)\|\le H(x),
+ \qquad \int_{\mathsf X}(1+\|T(x)\|)H(x)\,\dd\mu(x)<\infty,
+\]
+to $g(\eta)=\E_\eta T$ jest skończona w pewnym otoczeniu $\theta$
+i różniczkowalna w $\theta$, a dla macierzy Jacobiego
+$Dg(\theta)\in\R^{k\times d}$ zachodzi
+\[
+ Dg(\theta)=\int_{\mathsf X}T(x)\nabla_\theta p_\theta(x)^{\mathsf T}
+ \,\dd\mu(x)=\E_\theta[T S_\theta^{\mathsf T}],
+ \qquad \E_\theta S_\theta=0,
+\]
+gdzie $S_\theta=\nabla_\theta\log p_\theta(X)$, określona na $S$,
+a poza $S$ przedłużona przez zero.
+\end{lemat}
+\begin{proof}
+Wybierzmy kulę o środku $\theta$ zawartą w $U$.
+Z twierdzenia o wartości średniej na odcinku dostajemy
+$|p_{\theta+h}(x)-p_\theta(x)|\le\|h\|H(x)$ dla dostatecznie
+małych $h$. W szczególności całka $\|T\|p_{\theta+h}$ jest skończona.
+Dla $h\ne0$ iloraz
+\[
+ r_h(x)=\frac{p_{\theta+h}(x)-p_\theta(x)
+ -\nabla_\theta p_\theta(x)^{\mathsf T}h}{\|h\|}
+\]
+dąży do zera $\mu$-p.n. i ma moduł nie większy niż $2H(x)$.
+Dla dowolnego ciągu $h\to0$ twierdzenie o zbieżności zdominowanej
+stosujemy do $\|T(x)\||r_h(x)|$; całka dąży do zera.
+To jest dokładnie warunek różniczkowalności w sensie Frécheta,
+z pochodną podaną w tezie. Na $S$ zachodzi
+$\nabla p_\theta=p_\theta S_\theta$; poza $S$ obie strony są zerowe.
+Stosując ten sam rachunek do stałej statystyki $T=1$ i funkcji
+$\eta\mapsto\int_{\mathsf X}p_\eta(x)\,\dd\mu(x)=1$, otrzymujemy
+$\E_\theta S_\theta=0$.
+\end{proof}
+
 \begin{twierdzenie}[Nierówność Craméra--Rao dla funkcji parametru]
 \label{thm:cramer-rao}
 Niech $\Theta\subset\R$ będzie przedziałem otwartym,
@@ -109,21 +156,42 @@ $\int_{\mathsf X} T(x)p_\theta(x)\,\dd\mu(x)$ pod całką. Wtedy
 \[
 \Var_\theta(T)\ge\frac{[g'(\theta)]^2}{I_n(\theta)}.
 \]
-Równość dla ustalonego $\theta$ zachodzi (gdy $g'(\theta)\ne0$)
-dokładnie wtedy, gdy $T-g(\theta)$ jest $P_\theta$-p.n.
-proporcjonalna do $S_\theta$.
+Równość dla ustalonego $\theta$ zachodzi dokładnie wtedy, gdy
+$T-g(\theta)=g'(\theta)S_\theta/I_n(\theta)$ $P_\theta$-p.n.
+Obejmuje to także przypadek $g'(\theta)=0$.
 \end{twierdzenie}
 \begin{proof}
-Z dozwolonego różniczkowania i tożsamości
+Z dozwolonego różniczkowania i identyczności
 $\partial_\theta p_\theta=S_\theta p_\theta$ otrzymujemy
 $g'(\theta)=\E_\theta[T S_\theta]$.
 Ponieważ $\E_\theta S_\theta=0$, ta wartość jest kowariancją
 $\Cov_\theta(T,S_\theta)$. Nierówność Cauchy'ego--Schwarza
 daje $|g'(\theta)|^2\le\Var_\theta(T)\Var_\theta(S_\theta)$.
 Ostatnia wariancja równa się $I_n(\theta)$, co po podzieleniu
-przez dodatnią liczbę daje tezę. Warunek równości w
-Cauchym--Schwarzu jest równoważny liniowej zależności
-zmiennych scentrowanych w $L^2(P_\theta)$.
+przez dodatnią liczbę daje tezę. Dokładniej, ponieważ $I_n(\theta)>0$,
+\[
+\E_\theta\left[\left(T-g(\theta)-\frac{g'(\theta)}{I_n(\theta)}S_\theta\right)^2\right]
+=\Var_\theta(T)-\frac{[g'(\theta)]^2}{I_n(\theta)}.
+\]
+Lewa strona znika wtedy i tylko wtedy, gdy zmienna w nawiasie
+znika $P_\theta$-p.n. To dowodzi również warunku równości.
+\end{proof}
+
+
+\begin{wniosek}[Estymator obciążony i błąd średniokwadratowy]
+Jeżeli estymujemy różniczkowalną funkcję $q:\Theta\to\R$ i
+$b(\theta)=\E_\theta T-q(\theta)$, to przy założeniach
+twierdzenia~\ref{thm:cramer-rao}
+\[
+ \E_\theta(T-q(\theta))^2\ge
+ b(\theta)^2+\frac{(q'(\theta)+b'(\theta))^2}{I_n(\theta)}.
+\]
+\end{wniosek}
+\begin{proof}
+Rozkładamy $T-q=(T-g)+b$; wyraz mieszany ma wartość oczekiwaną
+zero. Zatem lewa strona jest sumą $\Var_\theta T+b^2$.
+Podstawiamy $g=q+b$ do nierówności Craméra--Rao.
+Równość jest równoważna warunkowi równości dla $g$, nie dla $q$.
 \end{proof}
 
 \begin{wniosek}[Znak równości w modelu normalnym]
@@ -132,20 +200,63 @@ znanej $\sigma^2>0$, to dla nieobciążonego estymatora
 $\bar X$ średniej $\mu$ mamy
 $\Var_\mu(\bar X)=\sigma^2/n=1/I_n(\mu)$.
 Zatem $\bar X$ osiąga granicę Craméra--Rao przy każdym $\mu$.
+Ten sam warunek równości możemy sprawdzić w modelu Bernoulliego:
+$S_n=n(\bar X-p)/(p(1-p))$, więc
+$S_n/I_n=\bar X-p$. W modelu Poissona z ekspozycją
+$T_0=\sum_{i=1}^n t_i>0$ estymator
+$\widehat\lambda=\sum_{i=1}^n Y_i/T_0$ ma średnią $\lambda$,
+a $S(\lambda)/I(\lambda)=\widehat\lambda-\lambda$.
+Stąd oba estymatory osiągają swoje granice informacyjne
+we wnętrzu przestrzeni parametrów. Możliwość różniczkowania
+wynika dla Bernoulliego ze skończoności przestrzeni próby,
+a dla Poissona z lokalnej dominacji: przy $0<a\le\lambda\le b$
+pochodna masy prawdopodobieństwa dla sumy $k$ zdarzeń ma moduł
+nie większy niż $(k/a+T_0)(bT_0)^k/k!$. Po pomnożeniu
+przez $1+k/T_0$ wciąż otrzymujemy sumowalny szereg (kryterium ilorazowe).
 \end{wniosek}
 
-\begin{uwaga}[Czemu rozkład jednostajny łamie naiwny rachunek?]
+\begin{uwaga}[Rozkład jednostajny i zmienny nośnik]
 Dla próby $X_i\iid U(0,\theta)$ nośnik $(0,\theta)^n$
 zależy od $\theta$. Na wnętrzu nośnika log-wiarygodność ma
 pochodną $-n/\theta$, której wartość oczekiwana jest
 $-n/\theta\ne0$. Zatem krok $\E_\theta S_\theta=0$
 nie zachodzi i poprzednie twierdzenie nie ma zastosowania.
-Co więcej, skorygowany estymator maksimum ma wariancję rzędu
-$n^{-2}$, a nie $n^{-1}$. Nie jest to paradoks, lecz efekt
+Co więcej, dla $M=\max_i X_i$ i $0<m<\theta$ mamy
+$P_\theta(M\le m)=(m/\theta)^n$, więc gęstość wynosi
+$n m^{n-1}/\theta^n$ na $(0,\theta)$. Dla $r=1,2$
+\[
+\E_\theta M^r=\int_0^\theta m^r\frac{n m^{n-1}}{\theta^n}\,\dd m
+=\frac{n}{n+r}\theta^r.
+\]
+Estymator $T=(n+1)M/n$ jest nieobciążony i ma wariancję
+$\theta^2/[n(n+2)]$, mniejszą od naiwnie wyliczonego
+$\theta^2/n$, gdyby bezpodstawnie wstawić $n/\theta^2$
+jako addytywną informację Fishera. Już addytywność zawodzi:
+$\E_\theta S_\theta^2=n^2/\theta^2$, a nie $n/\theta^2$. Nie jest to paradoks, lecz efekt
 informacji pochodzącej z \emph{brzegu nośnika}.
 \end{uwaga}
 
 \section{Wiele parametrów i parametry zakłócające}
+
+\begin{stwierdzenie}[Addytywność macierzy informacji]
+Niech $X_i$ ($1\le i\le n$) będą niezależnymi obserwacjami
+o gęstościach $p_{i,\theta}$ (niekoniecznie jednakowych),
+a $\theta\in\Theta\subset\R^d$. Załóżmy, że ich wektory score
+$s_{i,\theta}$ są kwadratowo całkowalne i mają średnią zero.
+Wektor score próby to $S_\theta=\sum_{i=1}^n s_{i,\theta}(X_i)$,
+a jej macierz informacji wynosi
+$I_n(\theta)=\sum_{i=1}^n I_i(\theta)$.
+\end{stwierdzenie}
+\begin{proof}
+Na wspólnym nośniku logarytm gęstości iloczynowej jest sumą
+logarytmów gęstości składników; gradient jest sumą gradientów.
+Rozwijamy $\E_\theta[S_\theta S_\theta^{\mathsf T}]$.
+Dla $i\ne j$ niezależność daje
+$\E_\theta[s_{i,\theta}(X_i)s_{j,\theta}(X_j)^{\mathsf T}]
+ =(\E_\theta s_{i,\theta})(\E_\theta s_{j,\theta})^{\mathsf T}=0$.
+Wszystkie iloczyny są całkowalne z nierówności Cauchy'ego--Schwarza.
+Składniki diagonalne to dokładnie $I_i$.
+\end{proof}
 \begin{twierdzenie}[Macierzowa nierówność Craméra--Rao]
 \label{thm:cr-matrix}
 Niech $\Theta\subset\R^d$ będzie otwarta, a score całej próby
@@ -169,18 +280,124 @@ dają $\E Z^2=\Var(T)-2a^{\mathsf T}\nabla g+a^{\mathsf T}I_na
 Nieujemność $\E Z^2$ kończy dowód.
 \end{proof}
 
-Jeśli $\theta=(\psi,\eta)$, gdzie $\psi$ jest interesującym
-nas parametrem, a $\eta$ parametrem zakłócającym, należy użyć
-pełnej macierzy informacji. Dla odpowiedniego rozkładu blokowego
-$I=\begin{psmallmatrix}I_{\psi\psi}&I_{\psi\eta}\\
-I_{\eta\psi}&I_{\eta\eta}\end{psmallmatrix}$, gdy dolny blok
-jest odwracalny, pierwszy element $I^{-1}$ to
-$(I_{\psi\psi}-I_{\psi\eta}I_{\eta\eta}^{-1}I_{\eta\psi})^{-1}$.
-Wyrażenie w nawiasie nazywamy informacją efektywną o $\psi$.
-Nie wolno więc automatycznie używać $1/I_{\psi\psi}$,
-jak gdyby $\eta$ było znane.
 
-\begin{zadanie}[Normalny model z nieznaną wariancją]
+\begin{twierdzenie}[Informacja osobliwa i estymacja wektorowa]
+\label{thm:rp4-07-vector-cr}
+Niech $T\in L^2(P_\theta;\R^k)$, $g(\theta)=\E_\theta T$, a
+$S_\theta\in L^2(P_\theta;\R^d)$ spełnia
+$\E_\theta S_\theta=0$ i
+$D:=Dg(\theta)=\E_\theta[(T-g)S_\theta^{\mathsf T}]$.
+Oznaczmy $I=\E_\theta S_\theta S_\theta^{\mathsf T}$.
+Macierz $I$ jest dodatnio półokreślona, niekoniecznie odwracalna.
+Niech $I^+$ oznacza pseudoodwrotność Moore'a--Penrose'a: w bazie
+ortonormalnej wektorów własnych zastępujemy dodatnie wartości
+własne ich odwrotnościami, a zera pozostawiamy bez zmian.
+Wówczas
+\[
+ \Cov_\theta(T)-DI^+D^{\mathsf T}\succeq 0,
+\]
+gdzie $\succeq0$ oznacza dodatnią półokreśloność.
+Równość macierzy zachodzi wtedy i tylko wtedy, gdy
+$T-g=DI^+S_\theta$ $P_\theta$-p.n.
+\end{twierdzenie}
+\begin{proof}
+Dla $u\in\R^d$ mamy $u^{\mathsf T}Iu=\E_\theta(u^{\mathsf T}S_\theta)^2\ge0$.
+Jeżeli $u\in\ker I$, to $u^{\mathsf T}S_\theta=0$ p.n.,
+a w konsekwencji $Du=0$.
+Zatem dla projektora ortogonalnego $P=I^+I=II^+$ na $\operatorname{im} I$
+zachodzi $D=DP$.
+Definiujemy $A=DI^+$ i $R=T-g-AS_\theta$. Jest to wektor
+kwadratowo całkowalny o średniej zero. Mnożąc macierze, otrzymujemy
+\[
+ \E_\theta[RR^{\mathsf T}]
+ =\Cov_\theta(T)-AD^{\mathsf T}-DA^{\mathsf T}+AIA^{\mathsf T}
+ =\Cov_\theta(T)-DI^+D^{\mathsf T}.
+\]
+W ostatnim kroku użyliśmy symetrii $I^+$ i identyczności
+$I^+II^+=I^+$. Dla dowolnego $v\in\R^k$ iloczyn formy
+kwadratowej to $\E_\theta(v^{\mathsf T}R)^2\ge0$.
+Jeżeli macierz jest zerowa, to suma jej elementów diagonalnych
+jest równa $\E_\theta\|R\|^2=0$, a więc $R=0$ p.n.;
+odwrotna implikacja jest natychmiastowa.
+\end{proof}
+
+\begin{przyklad}[Parametr nadmiarowy]
+Dla $X\sim\Normal(a+b,1)$, $a,b\in\R$, wektor score to
+$(X-a-b)(1,1)^{\mathsf T}$, zaś $I$ ma wszystkie cztery elementy
+równe $1$. Jej pseudoodwrotność to $I/4$, ponieważ jedyna
+dodatnia wartość własna to $2$. Dla $T=X$ mamy
+$D=(1,1)$, zatem $DI^+D^{\mathsf T}=1=\Var X$.
+Natomiast nie może istnieć estymator nieobciążony samego $a$
+dla wszystkich $(a,b)$: prawa dla $(a,b)$ i $(a+t,b-t)$
+są identyczne, lecz wartości $a$ różne dla $t\ne0$.
+\end{przyklad}
+
+\begin{twierdzenie}[Dopełnienie Schura i informacja efektywna]
+Niech $\theta=(\psi,\eta)$, z $\psi\in\R^r$, $\eta\in\R^s$, a
+macierz informacji $I$ będzie dodatnio określona. Zakładamy
+kwadratową całkowalność i zerową średnią score oraz założenie
+o różniczkowaniu z twierdzenia~\ref{thm:rp4-07-vector-cr}. Zapiszmy
+\[
+ I=\begin{pmatrix}A&B\\ B^{\mathsf T}&C\end{pmatrix},
+ \qquad J=A-BC^{-1}B^{\mathsf T}.
+\]
+Wtedy $C,J$ są dodatnio określone, górny lewy blok $I^{-1}$
+jest równy $J^{-1}$, a $J$ jest macierzą kowariancji
+$S_\psi-BC^{-1}S_\eta$. Dla regularnego nieobciążonego
+estymatora $\psi$ zachodzi $\Cov_\theta(T)\succeq J^{-1}$.
+\end{twierdzenie}
+\begin{proof}
+Dla niezerowego $v\in\R^s$ mamy
+$v^{\mathsf T}Cv=(0,v)^{\mathsf T}I(0,v)>0$, więc $C$ jest
+odwracalna. Dla $u\ne0$ wektor $w=(u,-C^{-1}B^{\mathsf T}u)$
+jest niezerowy i $w^{\mathsf T}Iw=u^{\mathsf T}Ju>0$.
+Aby wyznaczyć górny blok odwrotności, rozwiązujemy równanie
+$I(x,y)^{\mathsf T}=(z,0)^{\mathsf T}$. Drugi blok daje
+$y=-C^{-1}B^{\mathsf T}x$, pierwszy daje $Jx=z$,
+więc $x=J^{-1}z$. Ponadto
+\[
+ \Cov_\theta(S_\psi-BC^{-1}S_\eta)
+ =A-BC^{-1}B^{\mathsf T}-BC^{-1}B^{\mathsf T}
+ +BC^{-1}CC^{-1}B^{\mathsf T}=J.
+\]
+Kowariancja tego wektora z $S_\eta$ jest zerowa.
+Dla $g(\theta)=\psi$ mamy $Dg=(\mathrm{Id}_r,0)$, wobec czego
+twierdzenie~\ref{thm:rp4-07-vector-cr} daje żądaną nierówność.
+\end{proof}
+
+\begin{przyklad}[Parametr zakłócający w dwóch pomiarach]
+Niech niezależne $X\sim\Normal(\psi+\eta,1)$,
+$Y\sim\Normal(\eta,1)$. Score to
+$(X-\psi-\eta, X-\psi-\eta+Y-\eta)^{\mathsf T}$.
+Z niezależności $A=1$, $B=1$, $C=2$, stąd $J=1/2$.
+Estymator $X-Y$ ma średnią $\psi$ i wariancję $2=J^{-1}$.
+Gdy $\eta$ jest znane, estymator $X-\eta$ ma wariancję $1$.
+Koszt estymacji dodatkowego parametru jest więc tutaj dokładnie
+dwukrotny.
+\end{przyklad}
+
+\begin{stwierdzenie}[Zmiana parametryzacji]
+Niech $\varphi=f(\theta)$ będzie różniczkowalną bijekcją
+między otwartymi podzbiorami $\R^d$ z różniczkowalnym
+odwzorowaniem odwrotnym $h$. W parametryzacji $\varphi$
+macierz informacji wynosi
+\[
+ I_\varphi(\varphi)=Dh(\varphi)^{\mathsf T}I_\theta(h(\varphi))Dh(\varphi).
+\]
+Jeżeli $I_\theta$ jest dodatnio określona, dolna granica
+Craméra--Rao dla tej samej rzeczywistej funkcji parametru nie zmienia się.
+\end{stwierdzenie}
+\begin{proof}
+Reguła łańcuchowa dla logarytmu gęstości daje
+$S_\varphi=Dh^{\mathsf T}S_\theta$; bierzemy wartość oczekiwaną
+iloczynu $S_\varphi S_\varphi^{\mathsf T}$.
+Ponieważ $Dh$ jest odwracalna, dla $L=Dh$ odwrotność
+$L^{\mathsf T}I_\theta L$ wynosi $L^{-1}I_\theta^{-1}(L^{\mathsf T})^{-1}$.
+Gradient funkcji $g\circ h$ to $L^{\mathsf T}\nabla g$, zatem
+podstawienie obu wzorów daje $\nabla g^{\mathsf T}I_\theta^{-1}\nabla g$.
+\end{proof}
+
+\begin{przyklad}[Normalny model z nieznaną wariancją]
 Dla próby $X_i\iid\Normal(\mu,v)$, $\mu\in\R$, $v>0$,
 oblicz macierz informacji parametrów $(\mu,v)$.
 \par\emph{Rozwiązanie.} Pojedynczy score ma składowe
@@ -191,17 +408,29 @@ Z momentów centralnych $\E(X-\mu)^2=v$ i
 $\E(X-\mu)^4=3v^2$ otrzymujemy
 $I_1=\diag(1/v,1/(2v^2))$.
 Dla $n$ niezależnych pomiarów $I_n=nI_1$.
+Żeby zastosować nierówność dla statystyk wielomianowych,
+wybieramy otoczenie parametru z $|\mu|\le M$,
+$0<v_-\le v\le v_+<\infty$. Z nierówności
+$(x-\mu)^2\ge x^2/2-\mu^2$ wynika majoranta gęstości
+$C\exp(-x^2/(4v_+))$ z pewną stałą $C$. Pochodne gęstości
+są iloczynami tej gęstości i wielomianów stopnia najwyżej dwa
+o jednostajnie ograniczonych współczynnikach. Dla próby
+analogiczna majoranta jest iloczynem gaussowskich czynników
+razy wielomianem we współrzędnych próbki. Mnożenie przez
+statystykę wielomianową wciąż daje funkcję całkowalną.
+Lemat~\ref{lem:rp4-07-differentiate} uzasadnia zatem
+różniczkowanie dla $\bar X$ i $S^2$.
 Zatem parametr $v$ jest tu informacyjnie ortogonalny do $\mu$:
 nieznana wariancja nie zmienia elementu $(I_n^{-1})_{\mu\mu}$,
 choć istotnie zmienia sposób szacowania błędu standardowego z danych.
-\end{zadanie}
+\end{przyklad}
 
 
 \section{Lokalna geometria modeli: informacja a dywergencja KL}
-Tożsamość informacyjna ma dodatkową interpretację, która jest
+Identyczność informacyjna ma dodatkową interpretację, która jest
 przydatna przy projektowaniu doświadczenia. Dwa bardzo bliskie
 parametry nie dają dwóch zupełnie różnych rozkładów; w modelach
-regularnych ich odległość w sensie dywergencji KL jest
+regularnych ich dywergencja KL jest
 \emph{drugiego rzędu} względem różnicy parametrów. Informacja
 Fishera jest współczynnikiem tego rozwinięcia.
 
@@ -213,7 +442,7 @@ gęstościach na wspólnym nośniku. Ustalmy $\theta\in\Theta$.
 Załóżmy, że funkcja
 $K(h)=\E_\theta[\log p_\theta(X)-\log p_{\theta+h}(X)]$
 jest dwukrotnie różniczkowalna w otoczeniu $h=0$, przy czym
-wolno różniczkować pod wartością oczekiwaną, a tożsamości
+wolno różniczkować pod wartością oczekiwaną, a identyczności
 informacyjne obowiązują dla $\eta$ w tym otoczeniu.
 Wtedy
 $K(h)=\tfrac12 I(\theta)h^2+o(h^2)$, gdy $h\to0$.
@@ -224,13 +453,42 @@ wystarczy policzyć drugą pochodną w zerze.
 Mamy $K''(0)=-\E_\theta\partial_\theta^2\log p_\theta(X)
 =I(\theta)$. Rozwinięcie Taylora z resztą Peana daje tezę.
 Przytoczone założenia są istotne: przy nośniku zależnym od
-parametru nawet wartość $K(h)$ może być nieskończona w jednej
+parametru nawet wartość $K(h)$ może być nieskończona po jednej
 stronie zera.
+\end{proof}
+
+
+\begin{stwierdzenie}[Lokalne rozwinięcie w modelu wieloparametrowym]
+Niech $\theta\in\Theta\subset\R^d$, gdzie $\Theta$ jest otwarta.
+Załóżmy, że $K(h)=D_{\rm KL}(P_\theta\|P_{\theta+h})$
+jest skończona i klasy $C^2$ w otoczeniu zera, że jej gradient
+i hesjan otrzymujemy przez różniczkowanie logarytmu gęstości
+pod wartością oczekiwaną względem $P_\theta$, a także że
+$\E_\theta S_\theta=0$ oraz
+$-\E_\theta\nabla^2_\theta\log p_\theta(X)=I(\theta)$.
+Wtedy
+\[
+ K(h)=\tfrac12 h^{\mathsf T}I(\theta)h+o(\|h\|^2).
+\]
+\end{stwierdzenie}
+\begin{proof}
+Z założeń $K(0)=0$, $DK(0)=0$, $D^2K(0)=I(\theta)$.
+Dla małego $h$ dwukrotnie stosujemy twierdzenie podstawowe
+rachunku całkowego do funkcji $t\mapsto K(th)$:
+\[
+ K(h)=\int_0^1(1-t)h^{\mathsf T}D^2K(th)h\,\dd t.
+\]
+Po odjęciu $h^{\mathsf T}I(\theta)h/2$ moduł różnicy jest
+ograniczony przez
+$\tfrac12\|h\|^2\sup_{0\le t\le1}\|D^2K(th)-I(\theta)\|$.
+Z ciągłości hesjanu supremum to dąży do zera, co kończy dowód.
 \end{proof}
 
 \begin{przyklad}[Dlaczego powtarzanie pomiaru pomaga?]
 Dla $P_\mu=\Normal(\mu,\sigma^2)$ przy znanym $\sigma>0$
-rachunek gaussowski daje dokładnie
+logarytm ilorazu gęstości wynosi
+$[(X-\mu-h)^2-(X-\mu)^2]/(2\sigma^2)$.
+Rozwijając kwadrat i używając $\E_\mu(X-\mu)=0$, otrzymujemy
 $D_{\rm KL}(P_\mu\|P_{\mu+h})=h^2/(2\sigma^2)$.
 Dla $n$ niezależnych pomiarów dywergencja praw wspólnych jest
 $n$ razy większa. Dlatego przy ustalonym stosunku sygnału
@@ -244,20 +502,20 @@ pozostać prawdziwy.
 \section{Efektywność i ryzyko: co rzeczywiście mierzymy?}
 W statystyce mówi się czasem, że estymator jest \emph{efektywny},
 gdy osiąga granicę Craméra--Rao w danym regularnym modelu.
-To jest własność \emph{względem konkretnej funkcji straty i klasy
-estymatorów}, a nie stwierdzenie, że jest to najlepsza procedura
+To jest własność \emph{względem konkretnego modelu, funkcji parametru
+i klasy estymatorów}, a nie stwierdzenie, że jest to najlepsza procedura
 do wszystkich zastosowań. Granica Craméra--Rao dotyczy w podanej
 wersji estymatorów o ustalonej wartości oczekiwanej $g(\theta)$.
 Estymator obciążony może mieć mniejsze MSE; metody odporne mogą
 być lepsze, gdy część pomiarów jest zanieczyszczona.
 
-\begin{zadanie}[Dwa sposoby estymacji wariancji normalnej]
+\begin{przyklad}[Dwa sposoby estymacji wariancji normalnej]
 Dla $X_i\iid\Normal(\mu,\sigma^2)$ o nieznanych $\mu$ i
 $\sigma^2$ porównaj estymator nieobciążony
 $S^2=(n-1)^{-1}\sum_i(X_i-\bar X)^2$ i MLE
 $V_n=n^{-1}\sum_i(X_i-\bar X)^2$ przy stracie kwadratowej.
-\par\emph{Rozwiązanie.} Z rozkładu
-$(n-1)S^2/\sigma^2\sim\chi^2_{n-1}$ wynika
+\par\emph{Rozwiązanie.} Dla $n\ge2$, z rozkładu
+$(n-1)S^2/\sigma^2\sim\chi^2_{n-1}$ (twierdzenie~\ref{thm:normal-sampling}) wynika
 $\E S^2=\sigma^2$ i $\Var S^2=2\sigma^4/(n-1)$.
 Dla $V_n=(n-1)S^2/n$ mamy
 $\E V_n=(n-1)\sigma^2/n$ i
@@ -268,11 +526,16 @@ $\Var V_n=2(n-1)\sigma^4/n^2$. Dlatego
 \qquad
 \MSE_\theta(S^2)=\frac{2}{n-1}\sigma^4.
 \]
-Dla $n\ge2$ pierwszy z tych błędów jest mniejszy.
+Dla $n\ge2$ różnica wynosi
+$\sigma^4(3n-1)/(n^2(n-1))>0$. Granica Craméra--Rao
+dla nieobciążonego $S^2$ wynosi $2\sigma^4/n$, zatem $S^2$
+nie osiąga jej mimo optymalności w klasie estymatorów
+nieobciążonych (twierdzenie Lehmanna--Scheffégo,
+rozdział~\ref{ch:sufficiency}).
 Ten przykład przypomina, że minimalna wariancja w klasie
 estymatorów nieobciążonych nie rozstrzyga optymalności przy
 uwzględnieniu estymatorów obciążonych.
-\end{zadanie}
+\end{przyklad}
 
 \section{Kiedy granica informacyjna daje praktyczną odpowiedź?}
 \begin{center}\small
@@ -282,14 +545,14 @@ uwzględnieniu estymatorów obciążonych.
 \midrule
 Porównanie dwóch nieobciążonych estymatorów & Wariancje, MSE i dolną granicę Craméra--Rao & Osiąganie granicy nie jest gwarantowane\\
 Projektowanie pomiaru & Informację na obserwację lub ekspozycję & Więcej rekordów nie zawsze znaczy więcej informacji przy zależności\\
-Parametr z nuisance & Macierz informacji i dopełnienie Schura & Nie wolno pominąć współparametrów\\
+Parametr zakłócający & Macierz informacji i dopełnienie Schura & Nie wolno pominąć współparametrów\\
 Mała próba i punkt brzegowy & Dokładny rozkład estymatora, przedział dokładny & Asymptotyczna normalność może być złym przybliżeniem\\
 Model o zmiennym nośniku & Bezpośredni rachunek rozkładu statystyki & Nie stosować regularnego Craméra--Rao bez założeń\\
 \bottomrule
 \end{tabular}
 \end{center}
 
-\begin{zadanie}[Jednostki informacji przy obserwacji zdarzeń]
+\begin{przyklad}[Jednostki informacji przy obserwacji zdarzeń]
 Dwie maszyny pracowały odpowiednio $20$ i $80$ godzin;
 zaobserwowano łącznie $7$ awarii. W modelu niezależnych zliczeń
 Poissona o wspólnej intensywności $\lambda$ oblicz MLE i
@@ -304,7 +567,7 @@ $\widehat{\mathrm{se}}=\sqrt{\widehat\lambda/T}
 \approx0{,}0265$ na godzinę. Jest to oszacowanie asymptotyczne:
 przy zaledwie siedmiu zdarzeniach warto porównać je z dokładną
 procedurą opartą na rozkładzie Poissona.
-\end{zadanie}
+\end{przyklad}
 
 % ================================================================
 % ROZDZIAL 8 -- ASYMPTOTYCZNA TEORIA ESTYMACJI

@@ -1,0 +1,766 @@
+% PRMO-23
+\chapter{Metody współrzędnych i blokowe}
+\label{prmo:ch:coordinate-block-methods}
+\providecommand{\atlasref}[2]{#2}
+
+W poprzednich metodach
+krok zazwyczaj
+aktualizował cały
+wektor decyzyjny.
+Dla dużych problemów
+obliczenie wszystkich
+współrzędnych gradientu
+może być zbędne
+na każdej iteracji.
+Jeżeli funkcja celu
+ma odpowiednią
+strukturę, możemy
+optymalizować
+tylko względem
+wybranej współrzędnej
+lub bloku.
+
+\section{Rozkład na bloki i oszacowanie przyrostu}
+
+Niech
+\(\mathbb R^n=
+ E_1\oplus\cdots\oplus E_p\)
+będzie ortogonalnym
+rozkładem na niezerowe
+podprzestrzenie
+współrzędnych,
+a \(n_i=\dim E_i\).
+Oznaczmy przez
+\(U_i:\mathbb R^{n_i}\to\mathbb R^n\)
+standardowe zanurzenie
+i przez
+\(U_i^{\mathsf T}:\mathbb R^n\to\mathbb R^{n_i}\)
+odwzorowanie
+sprzężone.
+Mamy
+\[
+ U_i^{\mathsf T}U_i=I_{n_i},
+ \qquad \sum_{i=1}^{p}U_iU_i^{\mathsf T}=I_n.
+\]
+Dla różniczkowalnej
+funkcji
+\(f:\mathbb R^n\to\mathbb R\)
+gradient blokowy to
+\(g_i(x)=U_i^{\mathsf T}\nabla f(x)\).
+W szczególności
+\[
+ \|\nabla f(x)\|_2^2
+                         =\sum_{i=1}^p\|g_i(x)\|_2^2.
+\]
+
+\begin{definicja}[Blokowa stała Lipschitza]
+\label{prmo:def:block-lipschitz}
+Liczba \(L_i>0\)
+jest blokową stałą
+Lipschitza gradientu,
+jeżeli dla każdego
+\(x\in\mathbb R^n\)
+i \(d\in\mathbb R^{n_i}\)
+\[
+ \|g_i(x+U_i d)-g_i(x)\|_2\leq L_i\|d\|_2.
+\]
+\end{definicja}
+
+Globalny gradient
+\(L\)-Lipschitzowski
+daje każdą taką
+stałą \(L_i=L\),
+ponieważ normy
+zanurzeń i rzutów
+współrzędnościowych
+są równe jeden.
+Blokowe stałe
+mogą być jednak
+znacznie mniejsze.
+
+\begin{lemat}[Przyrost funkcji w bloku]
+\label{prmo:lem:block-descent}
+Jeżeli \(L_i\)
+jest blokową stałą
+Lipschitza,
+to
+\[
+ f(x+U_id)\leq
+ f(x)+\langle g_i(x),d\rangle+
+                                  \tfrac{L_i}{2}\|d\|_2^2.
+\]
+W szczególności
+dla
+\(d=-g_i(x)/L_i\)
+otrzymujemy
+\[
+ f(x+U_i d)\leq f(x)-
+                           \tfrac1{2L_i}\|g_i(x)\|_2^2.
+\]
+\end{lemat}
+\begin{proof}
+Ustalamy \(x\)
+i rozpatrujemy
+funkcję
+\(F_i(z)=f(x+U_i z)\)
+na \(\mathbb R^{n_i}\).
+Jej gradient
+to
+\(\nabla F_i(z)=g_i(x+U_i z)\).
+Dla dowolnych
+\(z,w\)
+stosując definicję
+w punkcie \(x+U_iw\)
+z przyrostem \(z-w\),
+otrzymujemy
+\[
+ \|\nabla F_i(z)-\nabla F_i(w)\|_2
+                             \leq L_i\|z-w\|_2.
+\]
+Lemat o przyroście
+\atlasref{AWY-06::awy:thm:descent-lemma}{AWY-06: oszacowanie przyrostu}
+dla \(F_i\)
+w punkcie zero
+daje pierwszą
+nierówność.
+Podstawiając
+\(d=-g_i/L_i\),
+dostajemy drugą.
+\end{proof}
+
+\section{Dokładne i niedokładne kroki blokowe}
+
+Wybieramy indeks
+\(i_k\in\{1,\ldots,p\}\).
+Aktualizacja ma
+postać
+\[
+ x_{k+1}=x_k+U_{i_k}d_k.
+\]
+Do najprostszych
+należy krok
+\(d_k=-g_{i_k}(x_k)/L_{i_k}\).
+Inna możliwość
+to obliczenie
+dokładnego minimum
+funkcji
+\(d\mapsto f(x_k+U_{i_k}d)\),
+o ile minimum
+istnieje.
+
+\begin{stwierdzenie}[Dokładna minimalizacja bloku]
+\label{prmo:prop:block-exact-decrease}
+Niech
+\(d\mapsto f(x+U_i d)\)
+będzie
+\(\mu_i\)-silnie
+wypukła dla
+\(\mu_i>0\).
+Zakładając
+różniczkowalność,
+jej dokładny
+minimizator \(d_*\)
+istnieje,
+jest jedyny i
+\[
+ g_i(x+U_i d_*)=0,
+ \qquad
+ f(x)-f(x+U_i d_*)\geq
+                      \tfrac{\mu_i}{2}\|d_*\|_2^2.
+\]
+\end{stwierdzenie}
+\begin{proof}
+Silna wypukłość
+w skończonym
+wymiarze
+daje koercywność
+i jednoznaczność
+minimum; stosujemy
+argument z
+Twierdzenia~\ref{prmo:thm:gradient-strongly-convex-rate}
+do funkcji \(F_i\).
+Warunek Fermata
+daje zerowy
+gradient w minimum.
+Nierówność silnej
+wypukłości dla
+pary \((d_*,0)\)
+daje
+\[
+ F_i(0)\geq F_i(d_*)+
+    \langle\nabla F_i(d_*),-d_*\rangle+
+                           \tfrac{\mu_i}{2}\|d_*\|_2^2.
+\]
+Podstawiamy
+\(\nabla F_i(d_*)=0\).
+\end{proof}
+
+Przy braku silnej
+wypukłości
+dokładny minimizator
+bloku może być
+niejednoznaczny.
+Sam warunek
+\(f(x_{k+1})\leq f(x_k)\)
+nie wymusza
+wtedy małego
+przesunięcia
+między punktami
+o tej samej wartości.
+Dlatego w twierdzeniu
+o zbieżności
+jawnie narzucimy
+kontrolę spadku
+i błędu kroku.
+
+\section{Wybór cykliczny}
+
+\begin{twierdzenie}[Stacjonarność dla niedokładnych kroków cyklicznych]
+\label{prmo:thm:cyclic-block-stationarity}
+Niech \(f\) będzie
+klasy \(C^1\),
+a jej podpoziom
+\[
+ S=\{x:f(x)\leq f(x_0)\}
+\]
+niech będzie
+ograniczony.
+Zakładamy wybór
+cykliczny
+\(i_k=1+(k\bmod p)\)
+i kroki
+\(x_{k+1}=x_k+U_{i_k}d_k\).
+Niech istnieją
+stałe \(a>0\)
+oraz \(b\geq0\)
+takie, że
+dla każdego \(k\)
+\[
+ \begin{aligned}
+ f(x_k)-f(x_{k+1})&\geq a\|d_k\|_2^2,\\
+ \|g_{i_k}(x_{k+1})\|_2&\leq b\|d_k\|_2.
+ \end{aligned}
+\]
+Wtedy
+\(\nabla f(x_k)\to0\).
+Jeżeli ponadto
+\(f\) jest wypukła,
+wartości
+\(f(x_k)\)
+dążą do minimum
+funkcji.
+\end{twierdzenie}
+\begin{proof}
+Podpoziom \(S\)
+jest niepusty,
+domknięty i
+ograniczony,
+więc zwarty.
+Nierówność
+spadku daje
+\(x_k\in S\)
+i monotoniczność
+wartości celu.
+Ciągła funkcja
+ma minimum
+na \(S\),
+zatem sumując
+nierówności spadku
+otrzymujemy
+\[
+ a\sum_{k=0}^{N-1}\|d_k\|_2^2
+ \leq f(x_0)-\min_{x\in S}f(x).
+\]
+Stąd \(d_k\to0\).
+Dla każdego
+\(i=1,\ldots,p\)
+i początku cyklu
+\(k=jp\)
+punkt, w którym
+zakończono zmianę
+bloku i,
+to \(x_{k+i}\).
+Druga nierówność
+daje
+\(\|g_i(x_{k+i})\|_2\to0\)
+przy \(j\to\infty\).
+Ponadto
+\[
+ \|x_{k+i}-x_k\|_2
+    \leq\sum_{\ell=0}^{i-1}\|d_{k+\ell}\|_2\to0,
+\]
+gdyż liczba
+bloków jest
+ustalona.
+Ciągła funkcja
+\(g_i\)
+jest jednostajnie
+ciągła na zwartym \(S\).
+Zatem
+\(\|g_i(x_k)\|_2\to0\)
+na początkach
+cykli.
+Suma kwadratów
+norm gradientów
+blokowych daje
+\(\nabla f(x_k)\to0\)
+na tym podciągu.
+Dla wszystkich
+iteracji pomiędzy
+początkami cykli
+odległość do
+odpowiedniego
+początku dąży
+do zera przez
+to samo oszacowanie.
+Jednostajna
+ciągłość gradientu
+daje pierwszą tezę.
+
+Ciąg ma
+punkt skupienia
+\(\bar x\in S\),
+więc
+\(\nabla f(\bar x)=0\).
+Jeżeli \(f\) jest
+wypukła,
+jest to globalny
+minimizator.
+Ciąg wartości
+celu jest
+nierosnący
+i ma podciąg
+dążący do
+\(f(\bar x)\),
+zatem cały ciąg
+wartości dąży
+do minimum.
+\end{proof}
+
+Założenia twierdzenia
+spełnia krok
+\(d_k=-g_i(x_k)/L_i\)
+z Lematu~\ref{prmo:lem:block-descent}.
+Istotnie,
+spadek jest
+co najmniej
+\(L_i\|d_k\|_2^2/2\),
+a z blokowej
+nierówności Lipschitza
+\[
+ \begin{aligned}
+ \|g_i(x_{k+1})\|_2
+ &\leq\|g_i(x_k)\|_2+L_i\|d_k\|_2\\
+ &=2L_i\|d_k\|_2.
+ \end{aligned}
+\]
+Przy skończonej
+liczbie bloków
+możemy więc
+wybrać
+\(a=\min_i L_i/2>0\),
+\(b=2\max_i L_i\).
+Dokładna minimalizacja
+silnie wypukłych bloków
+ze wspólną dodatnią
+dolną granicą
+\(\mu_i\)
+także spełnia
+warunki, przez
+Stwierdzenie~\ref{prmo:prop:block-exact-decrease}
+i \(b=0\).
+
+Te dwie nierówności
+mogą zastępować
+dokładne rozwiązanie
+podproblemu
+w algorytmie
+z wewnętrznymi
+iteracjami.
+Wymagają jednak
+rzeczywistej kontroli
+wpływu niedokładności,
+a nie tylko
+wykonania ustalonej
+liczby prób.
+
+\section{Wybór losowy i tempo w wartości oczekiwanej}
+
+Niech
+\(S_L=\sum_{i=1}^pL_i\).
+Przyjmijmy, że
+w każdej iteracji
+indeks \(I_k\)
+losujemy niezależnie
+od wcześniejszych
+wyborów, zgodnie
+z rozkładem
+\[
+ \mathbb P(I_k=i)=L_i/S_L.
+\]
+Stosujemy krok
+\[
+ x_{k+1}=x_k-
+             \frac1{L_{I_k}}U_{I_k}g_{I_k}(x_k).
+\]
+Niech \(\mathcal F_k\)
+będzie \(\sigma\)-algebrą
+generowaną przez
+\(I_0,\ldots,I_{k-1}\)
+(dla \(k=0\) trywialna);
+wtedy \(x_k\)
+jest \(\mathcal F_k\)-mierzalny.
+
+\begin{lemat}[Oczekiwany spadek w jednym kroku]
+\label{prmo:lem:random-block-decrease}
+Jeżeli \(f\) jest
+ograniczona od dołu,
+to
+\[
+ \mathbb E[f(x_{k+1})\mid\mathcal F_k]
+ \leq f(x_k)-\frac1{2S_L}\|\nabla f(x_k)\|_2^2.
+\]
+\end{lemat}
+\begin{proof}
+Dla ustalonej
+historii
+i wyboru \(i\)
+Lemat~\ref{prmo:lem:block-descent}
+daje spadek
+co najmniej
+\(\|g_i(x_k)\|_2^2/(2L_i)\).
+Warunkowo względem
+\(\mathcal F_k\)
+indeks ma podany
+skończony rozkład.
+Uśredniamy więc
+nierówności:
+\[
+ \begin{aligned}
+ \mathbb E[f(x_{k+1})\mid\mathcal F_k]
+ &\leq f(x_k)-
+   \sum_{i=1}^p\frac{L_i}{S_L}\frac{\|g_i(x_k)\|_2^2}{2L_i}\\
+ &=f(x_k)-\frac{\|\nabla f(x_k)\|_2^2}{2S_L}.
+ \end{aligned}
+\]
+Wartości funkcji
+są ograniczone
+od dołu i od góry
+przez \(f(x_0)\),
+więc całkowalność
+jest zapewniona.
+Dla ustalonego \(k\)
+istnieje ponadto
+skończenie wiele
+historii losowań.
+\end{proof}
+
+\begin{twierdzenie}[Tempo losowej metody dla silnej wypukłości]
+\label{prmo:thm:random-block-strong}
+Niech \(f\) będzie
+\(\mu\)-silnie
+wypukła dla \(\mu>0\)
+i niech
+każda blokowa
+stała Lipschitza
+istnieje.
+Wtedy dla \(k\geq1\)
+\[
+ \mathbb E[f(x_k)-f_*]\leq
+            (1-\mu/S_L)^k(f(x_0)-f_*),
+\]
+gdzie \(f_*\)
+to globalne minimum
+funkcji.
+\end{twierdzenie}
+\begin{proof}
+Z silnej wypukłości
+istnieje jedyne
+minimum,
+a z dowodu
+Twierdzenia~\ref{prmo:thm:gradient-strongly-convex-rate}
+mamy
+\(\|\nabla f(x)\|_2^2\geq2\mu(f(x)-f_*)\).
+W każdym
+niezerowym bloku
+\(L_i\geq\mu\),
+ponieważ ograniczenie
+funkcji do
+afinicznego bloku jest
+\(\mu\)-silnie wypukłe
+i ma
+\(L_i\)-Lipschitzowski
+gradient.
+Porównanie dolnej
+nierówności silnej
+wypukłości i górnego
+oszacowania przyrostu
+dla różnych punktów
+bloku daje
+\(\mu\leq L_i\).
+W szczególności
+\(0<\mu/S_L\leq1\).
+Z poprzedniego
+lematu
+\[
+ \mathbb E[f(x_{k+1})-f_*\mid\mathcal F_k]
+              \leq(1-\mu/S_L)(f(x_k)-f_*).
+\]
+Bierzemy wartość
+oczekiwaną obu stron
+i stosujemy własność
+iterowania wartości
+oczekiwanej warunkowej.
+Indukcja względem
+\(k\) daje tezę.
+\end{proof}
+
+\begin{twierdzenie}[Tempo losowej metody dla wypukłości]
+\label{prmo:thm:random-block-convex}
+Niech \(f\) będzie
+wypukła
+i niech \(x_*\)
+będzie jej globalnym
+minimizatorem.
+Załóżmy istnienie
+takiego \(R>0\),
+że
+\(\|x-x_*\|_2\leq R\)
+dla każdego
+\(x\) z podpoziomu
+\(\{f\leq f(x_0)\}\).
+Wtedy dla \(k\geq1\)
+\[
+ \mathbb E[f(x_k)-f_*]
+                    \leq\frac{2S_L R^2}{k}.
+\]
+\end{twierdzenie}
+\begin{proof}
+Wszystkie iteracje
+należą do podpoziomu
+na mocy
+nierówności spadku
+dla każdego
+realizowanego bloku.
+Z wypukłości
+\[
+ 0\leq f(x)-f_*
+ \leq\langle\nabla f(x),x-x_*\rangle
+ \leq R\|\nabla f(x)\|_2
+\]
+na podpoziomie.
+Oznaczamy
+\(h_k=f(x_k)-f_*\)
+oraz \(a_k=\mathbb E h_k\).
+Lemat o oczekiwanym
+spadku daje
+\[
+ a_{k+1}\leq a_k-
+                    \frac{\mathbb E[h_k^2]}{2S_L R^2}
+ \leq a_k-\frac{a_k^2}{2S_L R^2}.
+\]
+W drugim kroku
+użyliśmy
+nieujemności
+wariancji,
+\(\mathbb E[h_k^2]\geq(\mathbb E h_k)^2\).
+Kwadraty są
+całkowalne
+ze względu na
+\(0\leq h_k\leq h_0\).
+Jeżeli któryś
+\(a_k=0\),
+to monotoniczność
+zapewnia dalszą
+zerowość.
+W przeciwnym przypadku
+\(a_{k+1}\leq a_k\),
+a więc
+\[
+ \frac1{a_{k+1}}-\frac1{a_k}
+ =\frac{a_k-a_{k+1}}{a_{k+1}a_k}
+ \geq\frac1{2S_L R^2}.
+\]
+Sumujemy od \(j=0\)
+do \(k-1\)
+i odwracamy
+strony dodatniej
+nierówności:
+\[
+ a_k\leq
+ \left(\frac1{a_0}+\frac{k}{2S_L R^2}\right)^{-1}
+                  \leq\frac{2S_L R^2}{k}.
+\]
+\end{proof}
+
+Gdy f nie jest
+wypukła,
+ale jest
+ograniczona od dołu,
+sumowanie
+Lematu~\ref{prmo:lem:random-block-decrease}
+po wzięciu oczekiwania
+daje
+\[
+ \min_{0\leq j<k}\mathbb E\|\nabla f(x_j)\|_2^2
+       \leq\frac{2S_L(f(x_0)-\inf f)}{k}.
+\]
+Jest to
+oszacowanie
+w wartości oczekiwanej,
+a nie punktowe
+dla każdej
+realizacji losowań.
+
+\section{Wybór bloku a separowalność}
+
+Wybór cykliczny
+gwarantuje odwiedzenie
+każdego bloku
+raz w cyklu.
+Wybór losowy
+pozwala natomiast
+bezpośrednio
+uśrednić spadek.
+Jeżeli można
+obliczyć wszystkie
+gradienty blokowe,
+wybór zachłanny
+\[
+ i\in\operatorname{argmax}_{1\leq j\leq p}
+                       \frac{\|g_j(x)\|_2^2}{L_j}
+\]
+gwarantuje
+spadek co najmniej
+tak duży jak
+średni spadek
+w metodzie losowej:
+maksimum wielkości
+\(\|g_j\|_2^2/L_j\)
+jest nie mniejsze
+od średniej
+ważonej wagami
+\(L_j/S_L\),
+która wynosi
+\(\|\nabla f(x)\|_2^2/S_L\).
+Kosztem jest
+konieczność oceny
+większej liczby
+bloków.
+
+Jeżeli funkcja
+jest separowalna
+względem bloków,
+\[
+ f(x)=\sum_{i=1}^p f_i(U_i^{\mathsf T}x),
+\]
+to gradient i
+minimum każdego
+składnika
+zależą tylko od
+jednego bloku.
+Przy istnieniu
+minimów
+dokładna minimalizacja
+każdego bloku
+w jednym cyklu
+daje minimum
+całej funkcji.
+Jeżeli istnieją
+składniki sprzęgające
+bloki,
+kolejne aktualizacje
+zmieniają pozostałe
+podproblemy.
+
+\begin{przyklad}[Dokładne kroki współrzędnościowe i iteracja Gaussa--Seidla]
+\label{prmo:ex:block-gauss-seidel}
+Rozważmy funkcję
+\[
+ f(x,y)=2x^2+xy+y^2-x-y
+\]
+o macierzy
+hesjanu
+\(A=\begin{pmatrix}4&1\\1&2\end{pmatrix}\).
+Ponieważ pierwszy
+minor główny to 4,
+a wyznacznik to 7,
+macierz jest
+dodatnio określona.
+Rozwiązanie
+\(A(x,y)^{\mathsf T}=(1,1)^{\mathsf T}\)
+wynosi
+\((x_*,y_*)=(1/7,3/7)\).
+Dokładne kroki
+najpierw względem
+\(x\), a potem \(y\)
+mają postać
+\[
+ x_{j+1}=\frac{1-y_j}{4},
+ \qquad
+ y_{j+1}=\frac{1-x_{j+1}}2
+                      =\frac{3+y_j}{8}.
+\]
+Zatem
+\(y_{j+1}-y_*=(y_j-y_*)/8\)
+i
+\(x_{j+1}-x_*=-(y_j-y_*)/4\).
+W punkcie
+\((x_0,y_0)=(0,0)\)
+pierwszy cykl
+daje \((1/4,3/8)\),
+a drugi
+\((5/32,27/64)\).
+Jest to również
+iteracja Gaussa--Seidla
+dla podanego układu
+równań liniowych:
+w drugim równaniu
+wykorzystujemy
+już nową wartość
+pierwszej współrzędnej.
+\end{przyklad}
+
+\begin{center}
+\begin{minipage}{0.94\linewidth}
+\centering
+\begin{tikzpicture}[x=8cm,y=8cm,>=stealth]
+\draw[gray!85!black,->] (-.06,0)--(.44,0) node[right] {\(x\)};
+\draw[gray!85!black,->] (0,-.04)--(0,.60) node[above] {\(y\)};
+\begin{scope}
+\clip (-.04,-.03) rectangle (.43,.59);
+\foreach \c in {.1,.02,.004}
+ {\draw[blue!50,domain=0:360,samples=120,variable=\t]
+  plot ({1/7+sqrt(\c/2)*cos(\t)-sqrt(8*\c/7)*sin(\t)/4},
+        {3/7+sqrt(8*\c/7)*sin(\t)});}
+\end{scope}
+\draw[orange!80!black,very thick,->] (0,0)--(.25,0);
+\draw[orange!80!black,very thick,->] (.25,0)--(.25,.375);
+\draw[orange!80!black,very thick,->] (.25,.375)--(.15625,.375);
+\draw[orange!80!black,very thick,->] (.15625,.375)--(.15625,.421875);
+\draw[orange!80!black,thick,->] (.15625,.421875)--(.144531,.421875);
+\fill[blue!85!black] (.142857,.428571) circle (1.5pt)
+ node[above left] {\((x_*,y_*)\)};
+\node[orange!80!black,right] at (.25,.375) {\(j=1\)};
+\node[orange!80!black,right] at (.15625,.421875) {\(j=2\)};
+\end{tikzpicture}
+
+\small Kroki współrzędnościowe
+na kolejnych poziomicach
+funkcji kwadratowej. Z każdym
+cyklem błąd drugiej
+współrzędnej maleje o czynnik 8.
+\end{minipage}
+\end{center}
+
+W następnym rozdziale
+przejdziemy do
+metod niegładkich,
+dla których
+gradient funkcji
+celu nie musi
+istnieć, a
+minimalizację lokalną
+opieramy na
+podróżniczkach
+i modelach dolnych.

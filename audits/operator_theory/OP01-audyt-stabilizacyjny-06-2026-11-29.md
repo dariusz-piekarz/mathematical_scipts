@@ -1,0 +1,3 @@
+# OP01 — stabilizacja 06, 29.11.2026
+
+Migawka 4d30c049ebad20eb19d09a54571dc81dbb1c8cdd; źródło b025f0f89bf57041cbe9908e110089525017753c, identyczne z kontrolowanym blobem stabilizacji 05. Ponowna kontrola dowodów: zastosowanie AM2-01, FA13, oszacowania seminorm, różnice topologii i domkniętość komutanta są zgodne z hipotezami. Nie zmieniono OP01. Druga czysta stabilizacja po deduplikacji; wcześniejsze CI i PDF odnoszą się do tego bloba, nie do całej najnowszej gałęzi. Pełny cross-check archiwalny i niezależny audyt kontrolny pozostają otwarte, więc nie deklaruje się ostatecznego odbioru. Przygotowano równolegle nieaktywny kandydat OP02, bez ingerencji w AF32.

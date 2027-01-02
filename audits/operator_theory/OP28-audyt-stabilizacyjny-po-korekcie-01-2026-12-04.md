@@ -1,0 +1,9 @@
+# OP28 — pierwsza pełna stabilizacja, 04.12.2026
+
+Rewizja źródłowa 3c2c787f83097d6b9411347b13644c8f97e86eac, blob 0530ba883a8b6cc573e5a4651044a31912105822 niezmieniony od kontroli matematycznej aa83f4f, potwierdzony po konflikcie równoległego zapisu. Trzy przykłady E3, 16 unikatowych etykiet, 25 odsyłaczy bez braków. Szczegółowy audyt matematyczny obejmował wszystkie dowody zawarte w rozdziale: monotoniczność, redukcję unitarną, oszacowanie Schwarza, przypadek 2×2, gęstość wspólnie diagonalizowalnych układów w rozmiarze trzy, redukcję do dwóch zmiennych, skończoność stałych na polidysku i test skończonych macierzy Picka. Dokładne rachunki przykładu 3×3 sprawdzono niezależnie w SymPy (arytmetyka wymierna). Twierdzenia HRS i Knese'a przytoczono bez dowodu; nie weryfikowano niezależnie pełnych dowodów zewnętrznych. Nie zmieniano źródła.
+
+CI na 3c2c787: OP 47332364590 success, terminologia 47332364442 success, bramka standardów 47332364415 success, aplikacja 47332364499 cancelled, AM1/AM2 skipped.
+
+Pobrano artefakt 15839204712 właściwej rewizji, PDF 196 stron. Końcowy log nie zawiera dopasowań Overfull, Undefined control sequence, There were undefined references, multiply-defined labels, Missing character, LaTeX Warning Reference/Citation undefined ani linii zaczynających się od !. Wyrenderowano pdftoppm 120 dpi wszystkie 12 stron OP28 (PDF 185–196, druk 179–190); obejrzano trzy zestawienia po cztery strony. Brak widocznych kolizji, obciętych wzorów i nierozwiązanych numerów odsyłaczy. Przykład 28.4 na stronie 181, przykład 28.7 na 183, przykład 28.10 na 185–187. Macierze i dokładne rachunki czytelne. Drobny podział akapitu na stronach 189–190 (słowa „również / jest dodatnia”); ostatnia strona częściowo pusta. Nie wykonywano lokalnej kompilacji.
+
+Status: 1/2 pełnych czystych stabilizacji rozdziałowych. Następna druga kontrola i odbiór OP28. Globalna walidacja aplikacji i przekrojowa kontrola CA/SCV pozostają odrębne.

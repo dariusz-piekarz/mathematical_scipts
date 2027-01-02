@@ -1,0 +1,3 @@
+# TCN-01 — rewalidacja lokalna po korekcie składu
+
+Blob poprzedni e95419bd719044a6a729403004588de08ae380ff; nowy e94b6ceb99e1a93fefb65b0b699f6eff27445fde. Produkcyjny PDF 18222725084, str. 16: osierocona końcówka dowodu i podsumowania. Skrócono powtórzenia w przykładzie o różnych liczbach pierwszych, dowodzie dyskretności oraz usunięto powtórzone podsumowanie bez nowych wyników. Zachowano rozróżnienie p,q, uzasadnienie q nie dzieli p, test równoważności, multiplikatywność i silną nierówność, kontrprzykład dla kwadratu archimedesowej wartości, otwartość singletonów dla trywialnej oraz jawny ciąg t^n do zera dla nietrywialnej. S3/R3 i DG-01 zmienionych jednostek PASS po odczycie; E3 pozostałych jednostek pozostaje ważne. Etykiety i cele zachowane.

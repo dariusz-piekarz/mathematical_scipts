@@ -1,0 +1,836 @@
+% PRMO-25
+\chapter[Metody proksymalne i proksymalno-gradientowe]{Metody proksymalne i proksymalno-gradientowe}
+\label{prmo:ch:proximal-methods}
+\providecommand{\atlasref}[2]{#2}
+
+Zamiast zastępować
+funkcję wypukłą
+jedną minorantą
+afiniczną,
+możemy bezpośrednio
+minimalizować ją
+z dodatkowym
+składnikiem
+kwadratowym.
+Otrzymujemy wtedy
+metodę punktu
+proksymalnego.
+Gdy funkcja celu
+jest sumą składnika
+gładkiego i składnika
+o łatwym odwzorowaniu
+proksymalnym, model
+lokalny stosujemy
+tylko do pierwszego
+składnika.
+
+\section{Algorytm punktu proksymalnego}
+
+Niech
+\(h:\mathbb R^n\to\mathbb R\cup\{+\infty\}\)
+będzie właściwą,
+wypukłą
+i półciągłą od dołu
+funkcją.
+Korzystamy z definicji
+\atlasref{AWY-23::awy:def:proximal-map}{AWY-23: odwzorowania proksymalnego}
+oraz
+\atlasref{AWY-23::awy:thm:prox-resolvent}{AWY-23: twierdzenia o proksymalnej reprezentacji rezolwenty}.
+Dla \(\alpha>0\)
+odwzorowanie
+\(\operatorname{prox}_{\alpha h}\)
+jest dobrze określone
+na całej
+\(\mathbb R^n\),
+a jego wartości
+należą do
+\(\operatorname{dom}h\).
+Warunek
+\(y=\operatorname{prox}_{\alpha h}(x)\)
+jest równoważny
+\[
+ (x-y)/\alpha\in\partial h(y).
+\]
+
+\begin{definicja}[Metoda punktu proksymalnego]
+\label{prmo:def:prox-point}
+Dla \(x_0\in\operatorname{dom}h\)
+oraz
+\(\alpha_k>0\)
+definiujemy
+\[
+ x_{k+1}=\operatorname{prox}_{\alpha_k h}(x_k).
+\]
+\end{definicja}
+
+Metoda jest
+niejawna w tym
+sensie, że
+podróżniczka
+w równoważnym
+warunku kroku
+jest obliczana
+w nowym
+punkcie \(x_{k+1}\).
+Dla stałego
+parametru \(\alpha\)
+można ją również
+widzieć jako
+metodę gradientową
+stosowaną do
+obwiedni Moreau:
+z
+\atlasref{AWY-24::awy:thm:moreau-smooth-gradient}{AWY-24: twierdzenia o gradiencie obwiedni Moreau}
+mamy
+\[
+ \operatorname{prox}_{\alpha h}(x)
+ =x-\alpha\nabla e_\alpha h(x).
+\]
+To równoważność
+algorytmów,
+nie zastąpienie
+funkcji \(h\) jej
+obwiednią bez kontroli
+zakresu problemu.
+
+\begin{twierdzenie}[Tempo punktu proksymalnego]
+\label{prmo:thm:prox-point-convergence}
+Jeżeli \(h\) posiada
+globalny minimizator
+\(x_*\)
+i
+\(\sum_{k=0}^\infty\alpha_k=+\infty\),
+to iteracje
+metody punktu
+proksymalnego
+zbiegają do
+pewnego globalnego
+minimizatora.
+Ponadto dla
+\(N\geq1\)
+\[
+ h(x_N)-h(x_*)
+ \leq\frac{\|x_0-x_*\|_2^2}
+                      {2\sum_{k=0}^{N-1}\alpha_k}.
+\]
+\end{twierdzenie}
+\begin{proof}
+Dla
+\(y=x_{k+1}\)
+warunek
+proksymalny daje
+\((x_k-y)/\alpha_k\in\partial h(y)\).
+Z nierówności
+subgradientowej
+dla dowolnego
+\(u\in\operatorname{dom}h\)
+mamy
+\[
+ \begin{aligned}
+ h(y)-h(u)
+ &\leq\frac1{\alpha_k}\langle x_k-y,y-u\rangle\\
+ &=\frac{\|x_k-u\|_2^2-\|y-u\|_2^2-
+                                  \|x_k-y\|_2^2}{2\alpha_k}.
+ \end{aligned}
+\]
+Dla \(u=x_k\)
+otrzymujemy
+nierosnący ciąg
+wartości
+\(h(x_k)\).
+Dla
+\(u=x_*\)
+i po pominięciu
+odejmowanego
+kwadratu normy,
+otrzymujemy
+\[
+ 2\alpha_k(h(x_{k+1})-h(x_*))
+ \leq\|x_k-x_*\|_2^2-\|x_{k+1}-x_*\|_2^2.
+\]
+Sumując od \(k=0\)
+do \(N-1\)
+i korzystając
+z nierosnących
+wartości celu,
+dostajemy tezę
+o tempie.
+
+Nierówność
+gwarantuje też
+nierosnące
+odległości do
+każdego minimizatora.
+Ciąg iteracji
+jest więc ograniczony
+i ma punkt
+skupienia \(\bar x\).
+Z półciągłości
+od dołu
+\[
+ h(\bar x)\leq\liminf_{j\to\infty}h(x_{k_j})=h(x_*),
+\]
+gdzie użyliśmy
+oszacowania
+tempa i rozbieżności
+sumy kroków.
+Zatem \(\bar x\)
+jest minimizatorem.
+Odległości do niego
+są nierosnące
+i mają podciąg
+dążący do zera;
+cały ciąg iteracji
+zbiega do
+\(\bar x\).
+\end{proof}
+
+Dla stałego
+\(\alpha>0\)
+otrzymujemy
+tempo \(O(1/N)\)
+wartości funkcji.
+Koszt jednego kroku
+może być duży,
+jeśli samo zadanie
+proksymalne jest trudne.
+
+\section{Metoda proksymalno-gradientowa}
+
+Niech
+\(f:\mathbb R^n\to\mathbb R\)
+będzie wypukła
+i różniczkowalna
+z gradientem
+\(L\)-Lipschitzowskim,
+\(L>0\),
+a h jak poprzednio.
+Funkcja celu
+ma postać
+\(F=f+h\).
+Zakładamy istnienie
+jej minimizatora
+\(x_*\).
+
+\begin{definicja}[Krok proksymalno-gradientowy]
+\label{prmo:def:proximal-gradient}
+Dla
+\(y\in\mathbb R^n\)
+i \(\alpha>0\)
+definiujemy
+\[
+ T_\alpha(y)=
+      \operatorname{prox}_{\alpha h}
+                          (y-\alpha\nabla f(y)).
+\]
+Metoda proksymalno-gradientowa
+(ang. forward-backward)
+ma postać
+\(x_{k+1}=T_\alpha(x_k)\)
+dla
+\(x_0\in\operatorname{dom}h\).
+\end{definicja}
+
+Jeżeli \(h\) jest
+funkcją wskaźnikową
+domkniętego
+wypukłego zbioru,
+odwzorowanie
+proksymalne jest
+rzutem metrycznym
+(\atlasref{AWY-23::awy:ex:prox-projection}{AWY-23: przykład rzutu jako odwzorowania proksymalnego}),
+więc otrzymujemy
+algorytm
+z PRMO-22.
+
+\begin{stwierdzenie}[Charakteryzacja minimizatora]
+\label{prmo:prop:prox-gradient-fixed}
+Punkt
+\(x\in\operatorname{dom}h\)
+minimalizuje F
+dokładnie wtedy, gdy
+dla dowolnego
+\(\alpha>0\)
+\[
+ T_\alpha(x)=x.
+\]
+Równoważnie
+\(-\nabla f(x)\in\partial h(x)\).
+\end{stwierdzenie}
+\begin{proof}
+Z warunku
+proksymalnego
+\(T_\alpha(x)=x\)
+jest równoważne
+\(-\nabla f(x)\in\partial h(x)\).
+Ponieważ \(f\)
+jest wypukła,
+różniczkowalna
+i ciągła
+na całej przestrzeni,
+\atlasref{AWY-09::awy:thm:subgradient-sum-rule}{AWY-09: reguła sumy podróżniczek}
+daje
+\(\partial F(x)=\nabla f(x)+\partial h(x)\).
+Zatem
+\(0\in\partial F(x)\)
+jest równoważne
+powyższemu
+warunkowi,
+a z definicji
+podróżniczki
+warunek zerowego
+subgradientu
+jest równoważny
+globalnemu minimum.
+\end{proof}
+
+\begin{lemat}[Nierówność trzech punktów dla kroku proksymalnego]
+\label{prmo:lem:prox-gradient-three-point}
+Dla
+\(y\in\mathbb R^n\),
+\(u\in\operatorname{dom}h\)
+i \(x^+=T_\alpha(y)\)
+zachodzi
+\[
+ \begin{aligned}
+ F(x^+)-F(u)
+ &\leq\tfrac1{2\alpha}
+      (\|u-y\|_2^2-\|u-x^+\|_2^2)\\
+ &\quad+\tfrac12(L-1/\alpha)\|x^+-y\|_2^2.
+ \end{aligned}
+\]
+W szczególności
+dla \(\alpha\leq1/L\)
+ostatni składnik
+można pominąć.
+\end{lemat}
+\begin{proof}
+Warunek
+proksymalny
+daje
+\[
+ p=(y-x^+)/\alpha-\nabla f(y)
+                                    \in\partial h(x^+).
+\]
+Wypukłość f
+oraz
+\atlasref{AWY-06::awy:thm:descent-lemma}{AWY-06: oszacowanie przyrostu}
+dają
+\[
+ f(x^+)-f(u)
+ \leq\langle\nabla f(y),x^+-u\rangle
+                              +\tfrac L2\|x^+-y\|_2^2 .
+\]
+Z nierówności
+subgradientowej
+dla \(h\) mamy
+\[
+ h(x^+)-h(u)\leq\langle p,x^+-u\rangle.
+\]
+Dodajemy
+nierówności
+i podstawiamy p.
+Człony z gradientem
+\(f\) redukują się,
+pozostaje
+\[
+ \tfrac1\alpha\langle y-x^+,x^+-u\rangle
+                             +\tfrac L2\|x^+-y\|_2^2.
+\]
+Rozwinięcie
+kwadratów odległości
+daje tezę.
+\end{proof}
+
+\section{Tempo metody proksymalno-gradientowej}
+
+\begin{twierdzenie}[Tempo wypukłe metody ISTA]
+\label{prmo:thm:ista-rate}
+W powyższych
+warunkach,
+dla
+\(0<\alpha\leq1/L\)
+i \(N\geq1\)
+zachodzi
+\[
+ F(x_N)-F(x_*)\leq
+                 \frac{\|x_0-x_*\|_2^2}{2\alpha N}.
+\]
+Ciąg iteracji
+zbiega do
+pewnego globalnego
+minimizatora.
+\end{twierdzenie}
+\begin{proof}
+Dla
+\(y=x_k\)
+i
+\(u=x_k\)
+Lemat~\ref{prmo:lem:prox-gradient-three-point}
+daje
+\[
+ F(x_{k+1})\leq
+ F(x_k)-\left(\frac1\alpha-\frac L2\right)
+                                     \|x_{k+1}-x_k\|_2^2.
+\]
+W szczególności
+wartości celu
+są nierosnące.
+Bierzemy teraz
+\(u=x_*\)
+i pomijamy
+ostatni składnik
+nie większy od
+zera, otrzymując
+\[
+ 2\alpha(F(x_{k+1})-F(x_*))
+  \leq\|x_k-x_*\|_2^2-\|x_{k+1}-x_*\|_2^2.
+\]
+Sumowanie
+i monotoniczność
+dają oszacowanie
+wartości.
+Odległość od każdego
+minimizatora
+jest nierosnąca,
+więc w skończonym
+wymiarze istnieje
+punkt skupienia.
+Ponieważ F jest
+półciągła od dołu,
+każdy punkt
+skupienia
+jest minimizatorem.
+Nierosnąca
+odległość od
+wybranego punktu
+skupienia
+ma podciąg
+dążący do zera.
+Stąd cały
+ciąg zbiega
+do tego punktu.
+\end{proof}
+
+Nazwa ISTA
+(ang. iterative
+shrinkage-thresholding
+algorithm)
+jest szczególnie
+często używana
+w zadaniach
+z niegładką karą
+\(\ell^1\),
+w których
+odwzorowanie
+proksymalne jest
+progowane współrzędnościowo.
+
+\begin{twierdzenie}[Silnie wypukły składnik gładki]
+\label{prmo:thm:prox-gradient-strong}
+Jeżeli ponadto
+\(f\) jest \(\mu\)-silnie
+wypukła dla
+\(0<\mu\leq L\),
+to F ma jedyny
+minimizator
+(przy założonym
+istnieniu).
+Dla \(\alpha=1/L\)
+i \(k\geq1\)
+\[
+ F(x_k)-F(x_*)\leq
+              (1-\mu/L)^k(F(x_0)-F(x_*)).
+\]
+\end{twierdzenie}
+\begin{proof}
+Silna wypukłość \(f\)
+i wypukłość \(h\)
+dają silną wypukłość
+sumy, stąd
+jednoznaczność
+minimum.
+Krok
+\(x^+=T_{1/L}(x)\)
+minimalizuje
+funkcję
+\[
+ Q_x(u)=h(u)+f(x)+
+ \langle\nabla f(x),u-x\rangle+\tfrac L2\|u-x\|_2^2,
+\]
+ponieważ dopełnienie
+kwadratu sprowadza
+to do definicji
+odwzorowania
+proksymalnego.
+Ponadto
+\(F(x^+)\leq Q_x(x^+)\)
+z lematu o przyroście.
+Niech
+\(\theta=\mu/L\)
+i
+\(u=(1-\theta)x+\theta x_*\).
+Wypukłość \(h\)
+daje
+\(h(u)\leq(1-\theta)h(x)+\theta h(x_*)\).
+Z nierówności
+silnej wypukłości \(f\)
+\[
+ \langle\nabla f(x),x_*-x\rangle
+   \leq f(x_*)-f(x)-\tfrac\mu2\|x-x_*\|_2^2.
+\]
+Stąd
+\[
+ \begin{aligned}
+ F(x^+)&\leq Q_x(u)\\
+ &\leq(1-\theta)F(x)+\theta F(x_*)
+        +\tfrac12(L\theta^2-\mu\theta)\|x-x_*\|_2^2.
+ \end{aligned}
+\]
+Ostatni człon
+znika dla
+\(\theta=\mu/L\).
+Indukcja względem
+\(k\)
+kończy dowód.
+\end{proof}
+
+\section{Przyspieszenie FISTA}
+
+Definicję przyspieszenia
+możemy przenieść
+z PRMO-18
+na krok
+proksymalno-gradientowy.
+Punkt ekstrapolacji
+nie musi należeć
+do dziedziny \(h\).
+Jest to dozwolone,
+ponieważ \(f\) jest
+skończona i
+różniczkowalna
+na całej przestrzeni,
+zaś odwzorowanie
+proksymalne jest
+wszędzie określone.
+
+\begin{definicja}[Przyspieszona metoda proksymalno-gradientowa]
+\label{prmo:def:fista}
+Niech
+\(x_0\in\operatorname{dom}h\),
+\(y_0=x_0\),
+\(t_0=1\).
+Dla \(k\geq0\)
+definiujemy
+\[
+ \begin{aligned}
+ x_{k+1}&=T_{1/L}(y_k),\\
+ t_{k+1}&=\tfrac12(1+\sqrt{1+4t_k^2}),\\
+ y_{k+1}&=x_{k+1}+
+         \frac{t_k-1}{t_{k+1}}(x_{k+1}-x_k).
+ \end{aligned}
+\]
+\end{definicja}
+
+Metoda ta
+jest nazywana FISTA
+(ang. fast iterative
+shrinkage-thresholding
+algorithm).
+
+\begin{twierdzenie}[Tempo metody FISTA]
+\label{prmo:thm:fista-rate}
+W warunkach
+rozważanego zadania
+złożonego,
+dla \(k\geq0\)
+\[
+ F(x_{k+1})-F(x_*)\leq
+                   \frac{2L\|x_0-x_*\|_2^2}{(k+2)^2}.
+\]
+\end{twierdzenie}
+\begin{proof}
+Wykorzystujemy
+tę samą konstrukcję
+potencjału jak
+w
+Twierdzeniu~\ref{prmo:thm:nesterov-convex-rate}.
+Niech
+\[
+ z_{-1}=x_0,\qquad
+ z_k=t_kx_{k+1}-(t_k-1)x_k,
+\]
+wtedy
+\(t_ky_k-(t_k-1)x_k=z_{k-1}\).
+W
+Lemacie~\ref{prmo:lem:prox-gradient-three-point}
+z \(\alpha=1/L\)
+wybieramy
+\[
+ u=\left(1-\frac1{t_k}\right)x_k+\frac{x_*}{t_k}.
+\]
+Punkt \(u\)
+należy do dziedziny
+\(h\),
+ponieważ dziedzina
+funkcji wypukłej
+jest wypukła
+i zarówno \(x_k\),
+jak i \(x_*\) leżą w niej.
+Wypukłość \(F\)
+daje
+\[
+ t_k^2(F(u)-F(x_*))
+ \leq(t_k^2-t_k)(F(x_k)-F(x_*)).
+\]
+Korzystając
+z identyczności
+\[
+ t_k(u-y_k)=x_*-z_{k-1},
+ \qquad t_k(u-x_{k+1})=x_*-z_k,
+\]
+mnożymy nierówność
+trzech punktów
+przez \(t_k^2\).
+Otrzymujemy
+\[
+ \begin{aligned}
+ &t_k^2(F(x_{k+1})-F(x_*))
+                          +\tfrac L2\|z_k-x_*\|_2^2\\
+ &\quad\leq
+ (t_k^2-t_k)(F(x_k)-F(x_*))
+                          +\tfrac L2\|z_{k-1}-x_*\|_2^2.
+ \end{aligned}
+\]
+Dla \(k\geq1\)
+mamy
+\(t_k^2-t_k=t_{k-1}^2\),
+a dla
+\(k=0\)
+ten współczynnik
+jest zerem.
+Stąd potencjał
+po lewej
+jest nie większy
+niż
+\(L\|x_0-x_*\|_2^2/2\).
+Ponadto
+\(t_k\geq(k+2)/2\)
+(jak w PRMO-18,
+z \(t_{k+1}\geq t_k+1/2\)).
+Odrzucenie
+nieujemnego drugiego
+składnika
+daje tezę.
+\end{proof}
+
+Nie zakładamy
+monotoniczności
+wartości F przy FISTA
+ani nie wnioskujemy
+o zbieżności
+całego ciągu
+iteracji wyłącznie
+z gwarancji
+wartości celu.
+
+\section{Regularizacja \texorpdfstring{$\ell^1$}{l1} i progowanie miękkie}
+
+Dla
+\(h(x)=\lambda\|x\|_1\)
+z \(\lambda>0\)
+podproblem
+proksymalny
+rozdziela się
+na współrzędne.
+
+\begin{stwierdzenie}[Progowanie miękkie]
+\label{prmo:prop:soft-thresholding}
+Niech \(\alpha,\lambda>0\).
+Dla każdego
+\(v\in\mathbb R^n\)
+\[
+ \big(\operatorname{prox}_{\alpha\lambda\|\cdot\|_1}(v)\big)_i
+ =\operatorname{sgn}(v_i)\max(|v_i|-\alpha\lambda,0).
+\]
+Dla
+\(h(x)=\lambda\|x\|_1+(\nu/2)\|x\|_2^2\),
+\(\nu\geq0\),
+otrzymujemy tę
+samą formułę
+podzieloną przez
+\(1+\alpha\nu\).
+\end{stwierdzenie}
+\begin{proof}
+W jednym wymiarze
+minimalizujemy
+\[
+ \lambda|u|+\tfrac\nu2u^2+
+                         \tfrac1{2\alpha}(u-v)^2.
+\]
+Korzystamy z
+\atlasref{AWY-08::awy:ex:absolute-subdifferential}{AWY-08: podróżniczki wartości bezwzględnej}.
+Dla \(u>0\)
+warunek minimalności
+to
+\(\lambda+\nu u+(u-v)/\alpha=0\),
+więc
+\(u=(v-\alpha\lambda)/(1+\alpha\nu)>0\)
+dokładnie dla
+\(v>\alpha\lambda\).
+Dla \(u<0\)
+otrzymujemy
+\(u=(v+\alpha\lambda)/(1+\alpha\nu)<0\)
+dla \(v<-\alpha\lambda\).
+W punkcie
+\(u=0\)
+warunek minimalności
+ma postać
+\(v/\alpha\in[-\lambda,\lambda]\).
+Zatem przy
+\(|v|\leq\alpha\lambda\)
+minimum jest w zerze.
+Cała funkcja
+jest silnie
+wypukła,
+więc wyznaczyliśmy
+jej jedyny
+minimizator.
+Rozdzielenie
+sumy po
+współrzędnych
+daje oba wzory.
+\end{proof}
+
+\begin{przyklad}[LASSO i iteracyjne progowanie miękkie]
+\label{prmo:ex:ista-lasso}
+Zadanie LASSO
+(ang. least absolute
+shrinkage and selection
+operator) ma postać
+\[
+ \min_x \left(\tfrac12\|Ax-b\|_2^2+\lambda\|x\|_1\right).
+\]
+Dla
+\(A\in\mathbb R^{m\times n}\)
+gradient części
+gładkiej to
+\(A^{\mathsf T}(Ax-b)\)
+i ma stałą
+Lipschitza
+\(L=\|A\|_2^2\)
+gdy \(A\ne0\).
+Jeżeli macierz
+\(A\) jest zerowa,
+możemy obrać
+dowolną dodatnią
+stałą \(L\).
+Dzięki \(\lambda>0\)
+funkcja celu
+jest koercywna
+i ciągła,
+więc minimum
+istnieje,
+nie musi być
+jednak jedyne.
+
+Rozważmy
+\(A=\operatorname{diag}(1,2)\),
+\(b=(3,1/4)\)
+i \(\lambda=1\).
+Wtedy \(L=4\).
+Wybierając
+\(\alpha=1/4\)
+i \(x_0=(0,0)\),
+dostajemy
+dzięki progowaniu
+miękkiemu
+\[
+ x_1=(1/2,0),\quad
+ x_{k+1,1}=1/2+(3/4)x_{k,1},\quad
+ x_{k,2}=0\quad(k\geq0).
+\]
+Istotnie,
+jeżeli druga
+współrzędna
+jest zerowa,
+przed progowaniem
+wynosi \(1/8\),
+co należy
+do przedziału
+\([-1/4,1/4]\).
+Pierwsza składowa
+pozostaje nieujemna,
+a jej argument
+przed progowaniem
+wynosi
+\((3/4)x_{k,1}+3/4\),
+więc odejmujemy
+\(1/4\).
+Indukcja względem
+\(k\)
+daje
+\[
+ x_k=(2(1-(3/4)^k),0)\to(2,0).
+\]
+Punkt
+\((2,0)\)
+spełnia
+warunek optymalności
+ze
+Stwierdzenia~\ref{prmo:prop:prox-gradient-fixed}:
+gradient części
+gładkiej to
+\((-1,-1/2)\),
+a wektor
+\((1,1/2)\)
+jest subgradientem
+normy \(\ell^1\)
+w tym punkcie.
+Macierz \(A\)
+ma pełny rząd
+kolumnowy,
+więc część gładka
+jest silnie wypukła
+i rozwiązanie
+jest jedyne.
+\end{przyklad}
+
+\begin{center}
+\begin{minipage}{0.94\linewidth}
+\centering
+\begin{tikzpicture}[x=1.5cm,y=1.5cm,>=stealth]
+\draw[gray!85!black,->] (-2.3,0)--(2.3,0) node[right] {\(v\)};
+\draw[gray!85!black,->] (0,-1.85)--(0,1.85) node[above] {\(\operatorname{prox}(v)\)};
+\draw[gray,dashed] (-1.75,-1.75)--(1.75,1.75);
+\draw[blue!75!black,very thick] (-2,-1.5)--(-.5,0)--(.5,0)--(2,1.5);
+\draw (-.5,.06)--(-.5,-.06) node[below] {\(-1/2\)};
+\draw (.5,.06)--(.5,-.06) node[below] {\(1/2\)};
+\node[blue!75!black,right] at (1.1,.85) {\scriptsize progowanie};
+\node[gray,left] at (-1.25,-1.45) {\scriptsize identyczność};
+\end{tikzpicture}
+
+\small Progowanie miękkie dla
+\(\alpha\lambda=1/2\).
+Małe współrzędne zostają
+dokładnie wyzerowane,
+a pozostałe zmniejszone
+co do modułu.
+\end{minipage}
+\end{center}
+
+Jeżeli składnik
+niegładki nie ma
+łatwego
+odwzorowania
+proksymalnego,
+lub gdy rozdzielamy
+więcej niż dwa
+składniki problemu,
+warto wykorzystać
+rezolwenty i
+różne formy
+rozszczepienia.
+To będzie
+przedmiotem
+kolejnego rozdziału.

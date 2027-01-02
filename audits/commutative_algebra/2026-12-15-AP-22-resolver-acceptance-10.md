@@ -1,0 +1,7 @@
+# AP-22 — odbiór resolvera 10
+
+Data: 2026-12-15. Rewizja wykonawcza 05ce9694a7b046ea0651a9b624246a5cc76ef517. Przebieg 49502217670, oba zadania SUCCESS. Job resolver 152395270126, artefakt 16860711686. Log: 1175 kwalifikowanych wystąpień w sprawdzonym zakresie AP/ALG, zero nierozwiązanych. Cztery historyczne odwołania (ALG-14, ALG-18, ALG-22, KAT-09) alias_resolved, docelowy właściciel AP-22 i właściwe identyfikatory encji. Wynik dotyczy zakresu AP/ALG; log pełnego indeksu zawiera także kolizje etykiet innych skryptów, m.in. RTPC/AM2. Nie nadawano globalnego PASS bibliotece.
+
+Poprzednie świadectwa: job tests 152395270742, 20/20 testów migracyjnych, dokładny graf 1/1, trzy manifesty PASS. Źródła i konfiguracja niezmienione od rewizji wykonawczej. Odbiór lokalnego resolvera zamknięty.
+
+Centralna integracja: PR #54 nadal open, mergeable=false, mergeable_state=dirty; head 3cc7f2d5df04e26ea39c7f5e7f32678168aa9c7b. Aktualny odczyt ITER6 807dc81348789436f21cb169ade2238162dffca7; porównanie stosu AP-22 z ITER6: diverged, ahead 256, behind 322, merge base 44bea9c214e9d0ac70f2feb80f501c518e4af1d3. Nie scalać ani nie przenosić rejestrów bez centralnej rekonsyliacji; lokalny PASS resolvera nie potwierdza jeszcze bieżącej rewizji centralnej. CI/PDF AP i zmienionych tomów ALG nadal otwarte, formalne E3/DG-01 otwarte. Nie uruchomiono ponownego resolvera ani kompilacji, nie zmieniono ITER6. Następnie uzgodnić centralny kandydat AP z bieżącym ITER6, rozliczyć konflikt PR #54 i wykonać wspólny odbiór techniczny na właściwych wejściach.

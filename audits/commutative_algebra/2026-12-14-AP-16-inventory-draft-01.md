@@ -1,0 +1,11 @@
+# AP-16 — inwentaryzacja i nieaktywny szkic, partia 01
+
+Baza przypięta `3cc7f2d5df04e26ea39c7f5e7f32678168aa9c7b` (PR #54); donor `chapters/pl/algebraic_geometry/17-geometria-lokalna-regularnosc-normalnosc-cohen-macaulay-gorenstein.tex`, blob `c4b9716fd0896836f5bb5c9699d6e0cd0444fd1d`. Zgoda użytkownika na przygotowywanie dalszego materiału w czasie blokady #58. Projekt v2: AP-16, Hilbert–Samuel, wymiar lokalny, wysokość. Wyłącznie szkic na osobnej gałęzi; brak przejęcia ALG-owner.
+
+## Materiał
+Zachowano siedem historycznych dowodów z sekcji ALG-17 o wielomianie Hilberta–Samuela, definicję funkcji i przykład punktu wymiernego przestrzeni afinicznej (przeniesiony za twierdzenie o wymiarze, bez nowych rachunków). Zachowano wszystkie dziewięć historycznych etykiet jednostek; trzy nowe etykiety rozdziału i sekcji. Nie przenoszono przykładu zbiorczego Hilberta–Samuela przypisanego AP-21 ani definicji regularności schematu. Nie wycięto żadnej jednostki z ALG-17.
+
+Zmieniony kontekst: jawne założenia lokalne i typ n, konwencja stopnia zera, odsyłacze AP-01/02/04/09/10/13/14, zamiana „unia” na „suma mnogościowa”, kwantyfikatory w twierdzeniu o wysokości i przykładzie. Wstępny odczyt strukturalny, nie odrębny czysty R3/S3. Wyjaśnienie długości i jej addytywności zachowano z donora; przed odbiorem rozliczyć ewentualnego wcześniejszego właściciela AA-16 (chapters/pl/abstract_algebra/16-moduly-homomorfizmy-ciagi-dokladne-i-moduly-rzutowe.tex, blob a814f9d6e56f33f7d7f580702c134fde3919cf07) i inne źródła. Zależności i dowody historyczne z ALG-17 wymagają rozliczenia na rzeczywistych blobach; aktualny donor jest kandydatem migracyjnym, nie automatycznym E3/DG-01.
+
+## Kontrola statyczna
+404 wierszy, 12 unikatowych etykiet, 7 bloków proof, 1 historyczny przykład, 5/5 lokalnych ref o istniejących etykietach, 14 atlasref do AP (pełna weryfikacja fizycznych celów otwarta). Środowiska zbilansowane. Brak CI/PDF/resolvera i formalnych awansów. Następnie audyt naprawczy R3/S3 sekcji o długości i wielomianie, potem pozostałe jednostki; bez ponawiania historycznych rachunków. Przed aktywacją rozliczyć pełną mapę importerów, archiwa, przydział ALG-owner, aktualny stan PR #54 i obowiązkowe bramki.

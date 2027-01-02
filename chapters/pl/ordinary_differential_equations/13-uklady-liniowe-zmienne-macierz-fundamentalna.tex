@@ -1,0 +1,916 @@
+\chapter{Układy liniowe o zmiennych współczynnikach}
+\label{rrz:ch:variable-linear}
+
+W rozdziale \ref{rrz:ch:constant-linear} wykładnicza
+macierzowa opisywała wszystkie rozwiązania jednorodnego
+układu o stałych współczynnikach. Jeżeli macierz układu
+zależy od czasu, na ogół nie można zastąpić
+$tA$ przez całkę macierzy. Omówimy konstrukcję macierzy
+fundamentalnej, jej wyznacznik i operator przejścia,
+a także szereg Peana--Bakera, który daje rozwiązanie
+bez założenia komutowania macierzy w różnych chwilach.
+
+\section{Istnienie globalne na przedziale współczynników}
+
+Niech $n\in\N$, $n\ge1$, $\mathbb K\in\{\R,\C\}$,
+$I\subset\R$ będzie niepustym otwartym przedziałem i niech
+$A:I\to M_n(\mathbb K)$ będzie ciągłą funkcją macierzową,
+czyli wszystkie jej wyrazy $a_{ij}:I\to\mathbb K$
+są ciągłe dla $1\le i,j\le n$. Przestrzeń $M_n(\mathbb K)$
+zdefiniowaliśmy w poprzednim rozdziale. Używamy normy euklidesowej w $\mathbb K^n$
+oraz indukowanej normy operatorowej macierzy.
+Rozpatrujemy układ jednorodny
+\begin{equation}
+ x'(t)=A(t)x(t),\qquad t\in I.
+ \label{rrz:eq:variable-linear}
+\end{equation}
+Niech $\mathcal S_A$ będzie przestrzenią wektorową
+funkcji $x:I\to\mathbb K^n$ klasy $C^1$ spełniających
+\eqref{rrz:eq:variable-linear}.
+Zawiera funkcję zerową i jest przestrzenią nad $\mathbb K$: dla $x,y\in\mathcal S_A$
+i $\alpha,\beta\in\mathbb K$ pochodna funkcji
+$\alpha x+\beta y$ wynosi $\alpha Ax+\beta Ay=A(\alpha x+\beta y)$.
+
+\begin{twierdzenie}[Istnienie i jednoznaczność na całym przedziale]
+\label{rrz:thm:variable-linear-global}
+Dla każdego $s\in I$ i $v\in\mathbb K^n$
+istnieje jedyne $x\in\mathcal S_A$ takie, że $x(s)=v$.
+Każde rozwiązanie lokalne układu przez tę daną
+jest ograniczeniem tego rozwiązania.
+\end{twierdzenie}
+\begin{proof}
+Pole $f:I\times\mathbb K^n\to\mathbb K^n$,
+$f(t,z)=A(t)z$, jest ciągłe. Na każdym
+zwartym odcinku $K\subset I$ mamy $M_K=\max_{t\in K}\|A(t)\|<\infty$
+i
+$\|f(t,z)-f(t,w)\|\le M_K\|z-w\|$
+dla $t\in K$, $z,w\in\mathbb K^n$.
+W szczególności $\|f(t,z)\|\le M_K\|z\|$
+na każdym $K\times\mathbb K^n$.
+Przestrzeń $E=\mathbb K^n$ jest przestrzenią Banacha.
+Twierdzenie o globalnym istnieniu przy wzroście
+liniowym (\ref{rrz:thm:banach-linear-growth})
+stosujemy z $A_K=0$ i $B_K=M_K$.
+Jego założenia ciągłości, lokalnego warunku Lipschitza
+i wzrostu liniowego właśnie sprawdziliśmy.
+Dostajemy rozwiązanie maksymalne na całym $I$.
+Jednoznaczność rozwiązania maksymalnego i zgodność
+każdego rozwiązania lokalnego z jego ograniczeniem
+wynikają z twierdzenia \ref{rrz:thm:banach-picard},
+stosowanego do tej samej przestrzeni $E=\mathbb K^n$
+i pola $f$, przy sprawdzonych wcześniej założeniach.
+\end{proof}
+
+W szczególności dla każdego $s\in I$ odwzorowanie
+\[
+ \operatorname{ev}_s:\mathcal S_A\longrightarrow\mathbb K^n,
+ \qquad \operatorname{ev}_s(x)=x(s)
+\]
+jest liniowe i bijektywne. Liniowość wynika z ewaluacji sumy i iloczynu
+przez skalar. Suriektywność wynika z istnienia
+rozwiązania przez dowolną daną w $s$, a iniektywność
+z jednoznaczności rozwiązania przez tę samą daną.
+Stąd $\dim_{\mathbb K}\mathcal S_A=n$.
+
+\section{Macierz fundamentalna i operator przejścia}
+
+\begin{definicja}[Macierz fundamentalna]
+\label{rrz:def:fundamental-matrix}
+Macierzą fundamentalną układu
+\eqref{rrz:eq:variable-linear} nazywamy funkcję
+$X:I\to M_n(\mathbb K)$ klasy $C^1$,
+której kolumny $x_1,\ldots,x_n:I\to\mathbb K^n$
+stanowią bazę przestrzeni $\mathcal S_A$.
+W szczególności $X'(t)=A(t)X(t)$ dla $t\in I$.
+\end{definicja}
+Powyższe równanie macierzowe oznacza dokładnie
+układ równań $x_j'=Ax_j$ dla $j=1,\ldots,n$,
+gdyż różniczkowanie i mnożenie macierzy z lewej
+działają na każdą kolumnę oddzielnie.
+
+\begin{stwierdzenie}[Charakterystyka i zmiana macierzy fundamentalnej]
+\label{rrz:prop:fundamental-characterization}
+Niech $X:I\to M_n(\mathbb K)$ będzie klasy $C^1$
+i spełnia $X'=AX$ na $I$.
+Następujące warunki są równoważne:
+\begin{enumerate}
+ \item $X$ jest macierzą fundamentalną;
+ \item $X(s)$ jest odwracalna dla pewnego $s\in I$;
+ \item $X(t)$ jest odwracalna dla każdego $t\in I$.
+\end{enumerate}
+Dla każdego $s\in I$ i $B\in GL_n(\mathbb K)$
+istnieje dokładnie jedna macierz fundamentalna
+z $X(s)=B$. Jeżeli $X$ i $Y$ są macierzami
+fundamentalnymi tego samego układu, to istnieje
+jedyna stała macierz $C\in GL_n(\mathbb K)$
+taka, że $Y(t)=X(t)C$ dla każdego $t\in I$.
+\end{stwierdzenie}
+\begin{proof}
+Kolumny macierzy $X$ należą do $\mathcal S_A$.
+Ponieważ ewaluacja w każdej chwili jest
+izomorfizmem liniowym, kolumny stanowią bazę
+$\mathcal S_A$ wtedy i tylko wtedy, gdy ich
+wartości w tej chwili stanowią bazę $\mathbb K^n$.
+Jest to równoważne odwracalności macierzy
+tych wartości. Dowodzi to wszystkich równoważności.
+
+Ustalmy $s\in I$. Każdej kolumnie $b_j\in\mathbb K^n$, $1\le j\le n$, macierzy
+$B\in GL_n(\mathbb K)$ odpowiada dokładnie jedno
+rozwiązanie $x_j\in\mathcal S_A$ z $x_j(s)=b_j$.
+Macierz z tych kolumn jest klasy $C^1$,
+spełnia $X'=AX$ oraz $X(s)=B$, a ponieważ
+$B$ jest odwracalna, jest fundamentalna.
+Jednoznaczność wynika kolumnowo z twierdzenia
+\ref{rrz:thm:variable-linear-global}.
+
+Jeżeli $X,Y$ są fundamentalne, połóżmy
+$C=X(s)^{-1}Y(s)$. Jest to macierz odwracalna,
+niezależna od zmiennej $t$.
+Macierz $X(t)C$ spełnia równanie macierzowe,
+a w chwili $s$ przyjmuje wartość $Y(s)$.
+Jednoznaczność zagadnienia macierzowego
+daje $Y(t)=X(t)C$ na $I$.
+Z równości w chwili $s$ wynika jednoznaczność $C$.
+\end{proof}
+
+\begin{wniosek}[Postać ogólna rozwiązania]
+\label{rrz:cor:fundamental-solution}
+Jeżeli $X$ jest dowolną macierzą fundamentalną,
+to wszystkie rozwiązania układu na $I$
+mają postać $x(t)=X(t)c$, $c\in\mathbb K^n$.
+Dla danej $(s,v)\in I\times\mathbb K^n$
+współczynnik $c$ wynosi $X(s)^{-1}v$.
+\end{wniosek}
+\begin{proof}
+Kolumny macierzy $X$ są z definicji bazą.
+Współczynniki rozkładu rozwiązania w tej bazie
+są więc stałymi skalarami. Ewaluując rozkład
+w $s$ i mnożąc równość $X(s)c=v$
+przez $X(s)^{-1}$, otrzymujemy wzór.
+\end{proof}
+
+\begin{definicja}[Macierz przejścia]
+\label{rrz:def:transition}
+Dla $t,s\in I$ przez $\Phi(t,s)$ oznaczamy
+wartość w chwili $t$ jedynej macierzy fundamentalnej
+znormalizowanej warunkiem $X(s)=I_n$.
+Otrzymujemy funkcję $\Phi:I\times I\to GL_n(\mathbb K)$.
+\end{definicja}
+Macierz ta reprezentuje w bazie kanonicznej
+odwzorowanie liniowe $\mathbb K^n\to\mathbb K^n$
+przenoszące daną początkową $v\in\mathbb K^n$ z chwili $s$
+na wartość rozwiązania $x(t)=\Phi(t,s)v$ w chwili $t$.
+
+\begin{stwierdzenie}[Własności macierzy przejścia]
+\label{rrz:prop:transition-derivatives}
+Dla każdej macierzy fundamentalnej $X$ oraz $r,s,t\in I$
+zachodzi
+\begin{align*}
+ \Phi(t,s)&=X(t)X(s)^{-1},&
+ \Phi(s,s)&=I_n,\\
+ \Phi(t,s)\Phi(s,r)&=\Phi(t,r),&
+ \Phi(t,s)^{-1}&=\Phi(s,t).
+\end{align*}
+Funkcja $\Phi$ jest klasy $C^1$ w obu zmiennych
+traktowanych jako rzeczywiste i spełnia
+\begin{equation}
+ \partial_t\Phi(t,s)=A(t)\Phi(t,s),\qquad
+ \partial_s\Phi(t,s)=-\Phi(t,s)A(s).
+ \label{rrz:eq:transition-partials}
+\end{equation}
+\end{stwierdzenie}
+\begin{proof}
+Macierz $t\mapsto X(t)X(s)^{-1}$ spełnia
+równanie i przyjmuje wartość $I_n$ w $s$.
+Jednoznaczność daje pierwszy wzór.
+Pozostałe algebraiczne równości wynikają
+przez mnożenie:
+\[
+ X(t)X(s)^{-1}X(s)X(r)^{-1}=X(t)X(r)^{-1}.
+\]
+Macierz odwrotna do $X(s)$ jest klasy $C^1$:
+jej wyrazy są ilorazami wielomianów w wyrazach
+$X(s)$ przez niezerowy wyznacznik $X(s)$,
+zgodnie ze wzorem na macierz dołączoną
+(\atlasref{LA-06::thm:lin6-dolaczona}{własności macierzy dołączonej}).
+Różniczkując $X(s)^{-1}X(s)=I_n$, otrzymujemy
+\[
+ (X^{-1})'(s)X(s)+X(s)^{-1}X'(s)=0.
+\]
+Po pomnożeniu z prawej przez $X(s)^{-1}$ i użyciu
+$X'(s)=A(s)X(s)$ dostajemy
+$(X^{-1})'(s)=-X(s)^{-1}A(s)$.
+Różniczkujemy $\Phi(t,s)=X(t)X(s)^{-1}$
+oddzielnie względem $t$ oraz $s$ i stosujemy
+te wzory. Obie pochodne cząstkowe są ciągłe
+jako iloczyny funkcji ciągłych. Istnienie i ciągłość
+obu pochodnych cząstkowych na otwartym zbiorze
+$I\times I$ daje klasę $C^1$ funkcji $\Phi$.
+\end{proof}
+
+\begin{przyklad}[Układ trójkątny]
+\label{rrz:ex:variable-triangular}
+Na przedziale $I=\R$ rozpatrzmy układ
+\[
+ \begin{pmatrix}x_1'\\x_2'\end{pmatrix}
+ =\begin{pmatrix}1&t\\0&0\end{pmatrix}
+ \begin{pmatrix}x_1\\x_2\end{pmatrix},
+ \qquad x(s)=\begin{pmatrix}v_1\\v_2\end{pmatrix},
+ \quad (s,v_1,v_2)\in\R^3.
+\]
+Z drugiego równania $x_2'=0$ wynika $x_2(t)=v_2$.
+Pierwsze równanie ma postać $x_1'=x_1+tv_2$.
+Po pomnożeniu przez $e^{-t}$ otrzymujemy
+$(e^{-t}x_1(t))'=te^{-t}v_2$.
+Całkowanie od $s$ do $t$ daje
+\[
+ x_1(t)=e^{t-s}v_1+
+          v_2\int_s^t e^{t-r}r\,\mathrm dr .
+\]
+Funkcja $-(r+1)e^{-r}$ ma pochodną $re^{-r}$,
+zatem całka jest równa
+$(s+1)e^{t-s}-(t+1)$. Dostajemy pełną
+macierz przejścia
+\[
+ \Phi(t,s)=\begin{pmatrix}
+ e^{t-s}&(s+1)e^{t-s}-(t+1)\\
+ 0&1
+ \end{pmatrix}.
+\]
+Sprawdzamy, że $\Phi(s,s)=I_2$. Pochodna
+wyrazu w miejscu $(1,2)$ względem $t$
+wynosi $(s+1)e^{t-s}-1$, a pomnożenie
+$A(t)\Phi(t,s)$ daje w tym miejscu
+$(s+1)e^{t-s}-(t+1)+t=(s+1)e^{t-s}-1$.
+W miejscu $(1,1)$ obie strony równania są równe
+$e^{t-s}$, w dolnym wierszu obie mają zera.
+Stąd macierzowa postać równania jest bezpośrednio spełniona.
+\end{przyklad}
+
+\section{Wyznacznik macierzy fundamentalnej}
+
+Wyznacznik pozwala opisać zmianę rzeczywistej objętości
+wskutek działania rzeczywistej macierzy przejścia.
+Pokażemy, że jego równanie różniczkowe
+zależy tylko od śladu macierzy układu,
+gdzie dla $B=(b_{ij})\in M_n(\mathbb K)$
+symbol $\operatorname{tr}B=\sum_{j=1}^n b_{jj}$
+oznacza ślad macierzy $B$.
+
+\begin{lemat}[Pochodna wyznacznika macierzy odwracalnej]
+\label{rrz:lem:det-derivative}
+Jeżeli $X:I\to GL_n(\mathbb K)$ jest klasy $C^1$,
+to
+\[
+ \frac{\mathrm d}{\mathrm dt}\det X(t)
+ =\det X(t)\operatorname{tr}(X(t)^{-1}X'(t)),
+ \qquad t\in I.
+\]
+\end{lemat}
+\begin{proof}
+Najpierw dla macierzy $H=(h_{ij})\in M_n(\mathbb K)$
+o małej normie pokażemy rozwinięcie
+$\det(I_n+H)=1+\operatorname{tr}H+O(\|H\|^2)$
+przy $H\to0$.
+Z wieloliniowości wyznacznika względem kolumn
+(zob. \atlasref{LA-06::thm:lin6-wlasnosci-aksjomatyczne}{własności wyznacznika}
+oraz \atlasref{LA-06::prop:lin6-transpozycja}{własność transpozycji przenoszącą je na kolumny})
+wybieramy z każdej kolumny sumy $I_n+H$ albo
+kolumnę $I_n$, albo kolumnę $H$.
+Wyraz bez kolumn $H$ jest równy $1$.
+Dla wyboru dokładnie jednej kolumny $H$ o indeksie $j$
+wyznacznik jest równy $h_{jj}$: rozwijając tę kolumnę
+w bazie kanonicznej, jedynie składowa $e_j$ daje
+niezerowy wyznacznik, pozostałe dają dwie równe kolumny.
+Suma wyrazów z co najmniej dwiema kolumnami $H$
+jest ograniczona co do modułu przez stałą
+zależną jedynie od $n$ razy $\|H\|^2$ dla $\|H\|\le1$:
+wzór permutacyjny jest skończoną sumą iloczynów
+wyrazów macierzy, a $|h_{ij}|\le\|H\|$.
+Liczba składników jest nie większa niż $2^n n!$,
+a każdy z co najmniej dwoma wyrazami z $H$
+ma moduł nie większy niż $\|H\|^2$ przy $\|H\|\le1$.
+To dowodzi rozwinięcia.
+
+Dla ustalonego $t\in I$ różniczkowalność daje
+\[
+ X(t+h)=X(t)
+   \big(I_n+hX(t)^{-1}X'(t)+o(h)\big),
+\]
+gdzie reszta jest rozumiana w normie macierzy
+dla $h\to0$ z $t+h\in I$. Mnożenie przez
+stałą macierz $X(t)^{-1}$ zachowuje $o(h)$.
+Z multiplikatywności wyznacznika
+(\atlasref{LA-06::thm:lin6-multiplikatywnosc}{twierdzenia o wyznaczniku iloczynu})
+i otrzymanego rozwinięcia wynika
+\[
+ \det X(t+h)=\det X(t)
+ \left(1+h\operatorname{tr}(X(t)^{-1}X'(t))+o(h)\right).
+\]
+Istotnie ślad reszty jest $o(h)$, bo ślad jest
+ciągłym funkcjonałem liniowym ($|\operatorname{tr}H|\le n\|H\|$).
+Ponieważ $\|hX(t)^{-1}X'(t)+o(h)\|=O(|h|)$,
+wyrazy co najmniej kwadratowe dają $O(h^2)$.
+Po odjęciu $\det X(t)$, podzieleniu przez $h$
+i przejściu do granicy otrzymujemy tezę.
+\end{proof}
+
+\begin{twierdzenie}[Wzór Abela--Liouville'a]
+\label{rrz:thm:abel-liouville}
+Jeżeli $X:I\to M_n(\mathbb K)$ jest macierzą
+fundamentalną układu \eqref{rrz:eq:variable-linear},
+to dla $s,t\in I$
+\begin{equation}
+ \det X(t)=\det X(s)\exp\left(
+             \int_s^t\operatorname{tr}A(r)\,\mathrm dr\right).
+ \label{rrz:eq:liouville-determinant}
+\end{equation}
+W szczególności
+$\det\Phi(t,s)=\exp(\int_s^t\operatorname{tr}A(r)\,\mathrm dr)$.
+\end{twierdzenie}
+\begin{proof}
+Macierz $X(t)$ jest odwracalna w każdej chwili
+na mocy stwierdzenia
+\ref{rrz:prop:fundamental-characterization}.
+Zatem dla $W:I\to\mathbb K$, $W(t)=\det X(t)$, stosujemy lemat
+\ref{rrz:lem:det-derivative}, a następnie $X'=AX$:
+\[
+ W'(t)=W(t)\operatorname{tr}(X(t)^{-1}A(t)X(t))
+ =\operatorname{tr}A(t)\,W(t).
+\]
+Dla dowolnych $B,C\in M_n(\mathbb K)$
+mamy $\operatorname{tr}(BC)=\sum_{i,j=1}^n b_{ij}c_{ji}=
+\operatorname{tr}(CB)$, przez zmianę kolejności
+sumowania i przemienność mnożenia skalarów.
+To uzasadnia drugą równość, ponieważ
+$\operatorname{tr}(X^{-1}AX)=\operatorname{tr}(AXX^{-1})$.
+Rozwiązując równanie skalarne czynnikiem całkującym,
+otrzymujemy wzór \eqref{rrz:eq:liouville-determinant}.
+Argument działa dla współczynników zespolonych:
+pochodna $W(t)\exp(-\int_s^t\operatorname{tr}A(r)\,\mathrm dr)$
+jest zerowa, stąd funkcja jest stała na $I$
+(przy wartościach zespolonych wnioskujemy o stałości
+z jej części rzeczywistej i urojonej).
+Dla macierzy przejścia w chwili $s$ mamy
+$\Phi(s,s)=I_n$ i wyznacznik $1$.
+\end{proof}
+
+Dla układu rzeczywistego wyznacznik $\Phi(t,s)$
+jest dodatni, więc macierz przejścia zachowuje
+orientację. Rzeczywista objętość równoległościanu
+rozpiętego przez $n$ wektorów jest mnożona
+przez $|\det\Phi(t,s)|$; w tym przypadku jest
+to po prostu $\det\Phi(t,s)$.
+Dla $\operatorname{tr}A(t)=0$ dla wszystkich $t$
+objętości są zachowane.
+Jeżeli $A$ jest zespolona, powyższy wyznacznik jest
+wyznacznikiem zespolonym, a nie rzeczywistym
+wyznacznikiem odwzorowania w $\R^{2n}$.
+Związek algebraiczny wzoru z teorią równań
+w ciałach różniczkowych omówiono w
+\atlasref{DA-05::aa:st:pv-abel-determinant}{algebraicznym wzorze Abela}.
+Stała macierz $A$ daje w szczególności
+$\det e^{\tau A}=e^{\tau\operatorname{tr} A}$
+dla $\tau\in\R$.
+
+\begin{przyklad}[Wyznacznik nie określa wszystkich rozwiązań]
+\label{rrz:ex:liouville-trace-zero}
+Niech $A(t)=\begin{pmatrix}t&0\\0&-t\end{pmatrix}$
+dla $t\in\R$. Rozwiązując oba równania skalarne
+od chwili $0$, dostajemy
+\[
+ \Phi(t,0)=\begin{pmatrix}e^{t^2/2}&0\\0&e^{-t^2/2}\end{pmatrix}.
+\]
+Istotnie pochodne wyrazów diagonalnych wynoszą
+$t e^{t^2/2}$ i $-t e^{-t^2/2}$,
+a w $0$ macierz jest równa macierzy identyczności.
+Zatem mimo że $\operatorname{tr}A(t)=0$
+i $\det\Phi(t,0)=1$, stan początkowy $(1,0)^T$
+daje wektor o normie $e^{t^2/2}$, a stan $(0,1)^T$
+wektor o normie $e^{-t^2/2}$. Zachowanie objętości
+nie oznacza zachowania długości wektorów ani ograniczoności
+pojedynczych trajektorii.
+\end{przyklad}
+
+\section{Szereg Peana--Bakera}
+
+Macierz przejścia spełnia równanie całkowe
+\begin{equation}
+ \Phi(t,s)=I_n+\int_s^t A(r)\Phi(r,s)\,\mathrm dr,
+ \qquad t,s\in I,
+ \label{rrz:eq:fundamental-integral}
+\end{equation}
+uzyskane przez scałkowanie równania względem $t$
+i uwzględnienie wartości $\Phi(s,s)=I_n$.
+Całki macierzowe funkcji ciągłych rozumiemy
+współrzędnie jako całki Riemanna (równoważnie
+jako całki Riemanna funkcji o wartościach w
+skończenie wymiarowej przestrzeni normowanej).
+Dla $t<s$ całka o odwróconych granicach
+ma przeciwny znak.
+
+\begin{definicja}[Szereg Peana--Bakera]
+\label{rrz:def:peano-baker}
+Ustalmy $s\in I$. Definiujemy funkcje
+$P_k:I\to M_n(\mathbb K)$ dla $k\in\mathbb N_0$
+rekurencyjnie:
+\[
+ P_0(t)=I_n,\qquad
+ P_{k+1}(t)=\int_s^t A(r)P_k(r)\,\mathrm dr.
+\]
+Szeregiem Peana--Bakera nazywamy szereg
+$\sum_{k=0}^\infty P_k(t)$.
+\end{definicja}
+Kolejne wyrazy zachowują kolejność mnożenia
+macierzy:
+\begin{align*}
+ P_1(t)&=\int_s^t A(r_1)\,\mathrm dr_1,\\
+ P_2(t)&=\int_s^t\int_s^{r_1}
+        A(r_1)A(r_2)\,\mathrm dr_2\,\mathrm dr_1,\\
+ P_3(t)&=\int_s^t\int_s^{r_1}\int_s^{r_2}
+        A(r_1)A(r_2)A(r_3)\,\mathrm dr_3\,\mathrm dr_2\,\mathrm dr_1 .
+\end{align*}
+Wynika to z rekurencji i z możliwości wyłączenia
+macierzy stałej względem zmiennej całkowania
+przed całkę z tej samej strony.
+Kolejności iloczynu macierzy nie zmieniamy.
+
+\begin{twierdzenie}[Zbieżność i wzór na macierz przejścia]
+\label{rrz:thm:peano-baker}
+Dla każdego $s\in I$ szereg Peana--Bakera jest
+bezwzględnie i jednostajnie zbieżny na każdym
+zwartym odcinku $K\subset I$. Jego suma jest równa
+macierzy przejścia:
+\[
+ \Phi(t,s)=\sum_{k=0}^\infty P_k(t),\qquad t\in I.
+\]
+Jeżeli odcinek z końcami $s,t$ zawiera się w
+$K_0\subset I$, gdzie $K_0$ jest zwartym odcinkiem,
+i $M=\max_{r\in K_0}\|A(r)\|$, to
+\begin{equation}
+ \|P_k(t)\|\le\frac{(M|t-s|)^k}{k!},
+ \qquad k\in\mathbb N_0.
+ \label{rrz:eq:peano-baker-bound}
+\end{equation}
+Dla $N\in\mathbb N_0$ mamy oszacowanie reszty
+\[
+ \left\|\Phi(t,s)-\sum_{k=0}^N P_k(t)\right\|
+ \le e^{M|t-s|}\frac{(M|t-s|)^{N+1}}{(N+1)!}.
+\]
+\end{twierdzenie}
+\begin{proof}
+Ustalmy zwarty odcinek $K_0$ zawierający $s$.
+Każda funkcja $P_k$ jest ciągła, co wynika
+indukcyjnie z rekurencji i ciągłości funkcji podcałkowej.
+Oszacowanie \eqref{rrz:eq:peano-baker-bound}
+dla $k=0$ zachodzi z $\|I_n\|=1$ i konwencją
+$0^0=1$ w potęgach o wykładniku zero.
+Jeżeli zachodzi dla $k$, to dla $t\ge s$
+w $K_0$ otrzymujemy
+\[
+ \|P_{k+1}(t)\|\le
+ \int_s^t\|A(r)\|\|P_k(r)\|\,\mathrm dr
+ \le\frac{M^{k+1}}{k!}\int_s^t(r-s)^k\,\mathrm dr
+ =\frac{(M(t-s))^{k+1}}{(k+1)!}.
+\]
+Dla $t<s$ odwracamy granice w nierówności
+dotyczącej normy całki:
+\[
+ \|P_{k+1}(t)\|\le
+ \frac{M^{k+1}}{k!}\int_t^s(s-r)^k\,\mathrm dr
+ =\frac{(M(s-t))^{k+1}}{(k+1)!}.
+\]
+Oba oszacowania zamykają indukcję.
+Dowolny zwarty odcinek $K\subset I$ możemy powiększyć
+do zwartego odcinka $K_0\subset I$ zawierającego $s$.
+Dla $R=\max_{t\in K_0}|t-s|$ mamy
+$\|P_k(t)\|\le(MR)^k/k!$ na $K_0$,
+a szereg prawych stron jest zbieżny.
+Z \atlasref{AM1-18::ma1:thm:weierstrass-test}{kryterium Weierstrassa}
+(lub bezpośrednio
+z jednostajnego kryterium Cauchy'ego dla sum
+norm reszt) wynika zbieżność bezwzględna
+i jednostajna szeregu na $K_0$.
+Suma $S:I\to M_n(\mathbb K)$ jest ciągła
+na $I$, ponieważ na każdym zwartym odcinku
+jest jednostajną granicą funkcji ciągłych.
+Mnożąc skończone sumy z lewej przez $A$,
+otrzymujemy na $K_0$ jednostajną zbieżność
+do $AS$, ponieważ $A$ jest tam ograniczona.
+Wobec tego możemy przejść do granicy pod
+całką Riemanna: norma różnicy całek nie przekracza
+$M|t-s|\sup_{r\in K_0}\|S(r)-\sum_{k=0}^N P_k(r)\|$,
+co dąży do zera. Dostajemy
+\[
+ \int_s^t A(r)S(r)\,\mathrm dr
+ =\lim_{N\to\infty}\sum_{k=0}^N
+     \int_s^t A(r)P_k(r)\,\mathrm dr
+ =S(t)-I_n .
+\]
+W szczególności $S$ jest klasy $C^1$,
+spełnia $S'=AS$ i $S(s)=I_n$.
+Jednoznaczność zagadnienia dla kolumn
+daje $S(t)=\Phi(t,s)$.
+
+Niech $z=M|t-s|\ge0$. Z oszacowania wyrazów
+szeregu mamy
+\[
+ \left\|\sum_{k=N+1}^\infty P_k(t)\right\|
+ \le\sum_{j=0}^\infty\frac{z^{N+1+j}}{(N+1+j)!}
+ \le\frac{z^{N+1}}{(N+1)!}\sum_{j=0}^\infty\frac{z^j}{j!},
+\]
+gdzie użyliśmy $(N+1+j)!\ge(N+1)!\,j!$,
+ponieważ iloraz silni jest iloczynem
+$\prod_{i=1}^j(N+1+i)\ge\prod_{i=1}^j i=j!$
+(dla $j=0$ iloczyn pusty jest równy $1$).
+Ostatnia suma to $e^z$. Dowodzi to oszacowania reszty.
+\end{proof}
+
+\begin{przyklad}[Macierze niekomutujące, pierwsze wyrazy szeregu]
+\label{rrz:ex:peano-baker-triangular}
+Wróćmy do układu z przykładu
+\ref{rrz:ex:variable-triangular}, przyjmując $s=0$:
+\[
+ A(t)=\begin{pmatrix}1&t\\0&0\end{pmatrix}.
+\]
+Wtedy dla $t\in\R$
+\[
+ P_1(t)=\begin{pmatrix}t&t^2/2\\0&0\end{pmatrix}.
+\]
+Jeżeli dla $k\ge1$ mamy
+$P_k(t)=\begin{pmatrix}t^k/k!&t^{k+1}/(k+1)!\\0&0\end{pmatrix}$,
+to
+\[
+ A(r)P_k(r)=\begin{pmatrix}
+ r^k/k!&r^{k+1}/(k+1)!\\0&0
+ \end{pmatrix}.
+\]
+Całkując wyrazy od $0$ do $t$, otrzymujemy
+$P_{k+1}(t)=\begin{pmatrix}t^{k+1}/(k+1)!&t^{k+2}/(k+2)!\\0&0\end{pmatrix}$.
+Wzór zachodzi zatem dla każdego $k\ge1$.
+Dodajemy wyrazy szeregu, uwzględniając $P_0=I_2$:
+\[
+ \Phi(t,0)=\begin{pmatrix}
+ 1+\displaystyle\sum_{k=1}^\infty t^k/k!&
+     \displaystyle\sum_{k=1}^\infty t^{k+1}/(k+1)!\\
+ 0&1
+ \end{pmatrix}
+ =\begin{pmatrix}e^t&e^t-1-t\\0&1\end{pmatrix}.
+\]
+Jest to ta sama macierz przejścia co w przykładzie
+\ref{rrz:ex:variable-triangular}.
+Na odcinku $[0,1]$ norma $A(r)$ to $\sqrt{1+r^2}$:
+macierz $A(r)^TA(r)$ ma ślad $1+r^2$ i wyznacznik zero,
+więc największa jej wartość własna to $1+r^2$.
+Stąd $M=\sqrt2$, a dla $t=1$ i $N=8$ oszacowanie
+reszty daje w normie operatorowej błąd nie większy niż
+$e^{\sqrt2}(\sqrt2)^9/9!<0{,}000257$.
+Dla $t\ne r$ macierze nie komutują:
+$A(t)A(r)=A(r)$, natomiast $A(r)A(t)=A(t)$.
+\end{przyklad}
+
+\section{Przypadek współczynników komutujących}
+
+\begin{twierdzenie}[Wykładnicza całki macierzy komutujących]
+\label{rrz:thm:commuting-coefficients}
+Załóżmy dodatkowo, że $A(t)A(r)=A(r)A(t)$
+dla wszystkich $r,t\in I$. Wtedy
+dla $t,s\in I$
+\[
+ \Phi(t,s)=\exp\left(\int_s^t A(r)\,\mathrm dr\right).
+\]
+\end{twierdzenie}
+\begin{proof}
+Dla ustalonego $s\in I$ definiujemy
+$B(t)=\int_s^t A(r)\,\mathrm dr$.
+Funkcja $B:I\to M_n(\mathbb K)$ jest klasy $C^1$,
+$B'(t)=A(t)$ i $B(s)=0$.
+Na mocy założenia komutowania oraz liniowości całki
+$A(t)B(t)=B(t)A(t)$: mnożymy każdą macierz $A(r)$
+przez $A(t)$ i przenosimy stałą macierz $A(t)$
+przed znak całki z odpowiedniej strony.
+Pokażemy, że wyrazy szeregu Peana--Bakera
+spełniają $P_k(t)=B(t)^k/k!$ dla $k\ge0$.
+Dla $k=0$ mamy $P_0=I_n$. Jeżeli wzór zachodzi
+dla $k$, to reguła iloczynu dla $B(t)^{k+1}$ daje
+\[
+ \frac{\mathrm d}{\mathrm dt}B(t)^{k+1}
+ =\sum_{j=0}^k B(t)^j B'(t)B(t)^{k-j}
+ =(k+1)A(t)B(t)^k,
+\]
+ponieważ $B'(t)=A(t)$ komutuje z $B(t)$.
+Funkcja $B(t)^{k+1}/(k+1)!$ ma w chwili $s$
+wartość zero i pochodną $A(t)P_k(t)$.
+Z twierdzenia podstawowego rachunku całkowego
+jest równa $P_{k+1}(t)$, również dla $t<s$.
+Indukcja i twierdzenie \ref{rrz:thm:peano-baker}
+dają $\Phi(t,s)=\sum_{k=0}^\infty B(t)^k/k!
+=e^{B(t)}$.
+\end{proof}
+
+Warunek komutowania parami jest wystarczający,
+nie jest przy tym twierdzeniem o konieczności.
+Dowód pokazuje nawet, że dla ustalonego czasu
+początkowego $s$ wystarcza komutowanie $A(t)$
+z $\int_s^t A(r)\,\mathrm dr$ dla każdego $t\in I$.
+
+\begin{przyklad}[Wspólna macierz stała]
+\label{rrz:ex:commuting-scalar}
+Niech $A(t)=tJ$ na $I=\R$, gdzie
+$J=\begin{pmatrix}0&-1\\1&0\end{pmatrix}$.
+Dla $t,r\in\R$ mamy $A(t)A(r)=t r\,J^2=A(r)A(t)$,
+więc dla $s,t\in\R$
+\[
+ \Phi(t,s)=e^{((t^2-s^2)/2)J}.
+\]
+Ponieważ $J^2=-I_2$, potęgi parzyste i nieparzyste
+dają
+\[
+ \Phi(t,s)=\begin{pmatrix}
+ \cos((t^2-s^2)/2)&-\sin((t^2-s^2)/2)\\
+ \sin((t^2-s^2)/2)&\cos((t^2-s^2)/2)
+ \end{pmatrix}.
+\]
+Jest to obrót o kąt $(t^2-s^2)/2$; długość
+każdego rozwiązania jest w tym przykładzie stała.
+\end{przyklad}
+
+\begin{przyklad}[Dlaczego nie wystarcza wykładnicza całki]
+\label{rrz:ex:noncommuting-exp-fails}
+Dla macierzy $A(t)$ z przykładu
+\ref{rrz:ex:peano-baker-triangular} w chwili $t=2$ mamy
+\[
+ \int_0^2 A(r)\,\mathrm dr
+ =\begin{pmatrix}2&2\\0&0\end{pmatrix}=B.
+\]
+Ponieważ $B^2=2B$, indukcyjnie $B^k=2^{k-1}B$
+dla $k\ge1$. Stąd
+\[
+ e^B=I_2+\frac{e^2-1}{2}B=
+ \begin{pmatrix}e^2&e^2-1\\0&1\end{pmatrix},
+ \quad
+ \Phi(2,0)=\begin{pmatrix}e^2&e^2-3\\0&1\end{pmatrix}.
+\]
+Wyrazy w miejscu $(1,2)$ są różne.
+Tak więc nawet ciągła i gładka zależność macierzy od czasu
+nie gwarantuje wzoru przez wykładniczą całki.
+\end{przyklad}
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[>=Stealth,font=\small]
+
+\begin{scope}[x=3cm,y=.48cm]
+\draw[->] (-.05,0)--(2.2,0) node[right] {$t$};
+\draw[->] (0,-.2)--(0,7.3) node[above] {element $(1,2)$};
+\foreach \i in {1,2}{\draw (\i,.13)--(\i,-.13) node[below] {\i};}
+\foreach \i in {2,4,6}{\draw (.025,\i)--(-.025,\i) node[left] {\i};}
+\draw[blue!75!black,very thick] plot coordinates {(0.000000,0.000000) (0.020202,0.000205) (0.040404,0.000827) (0.060606,0.001874) (0.080808,0.003355) (0.101010,0.005278) (0.121212,0.007652) (0.141414,0.010487) (0.161616,0.013793) (0.181818,0.017578) (0.202020,0.021853) (0.222222,0.026627) (0.242424,0.031910) (0.262626,0.037714) (0.282828,0.044049) (0.303030,0.050925) (0.323232,0.058354) (0.343434,0.066347) (0.363636,0.074915) (0.383838,0.084070) (0.404040,0.093824) (0.424242,0.104190) (0.444444,0.115179) (0.464646,0.126805) (0.484848,0.139080) (0.505051,0.152019) (0.525253,0.165633) (0.545455,0.179938) (0.565657,0.194947) (0.585859,0.210674) (0.606061,0.227135) (0.626263,0.244344) (0.646465,0.262316) (0.666667,0.281067) (0.686869,0.300614) (0.707071,0.320971) (0.727273,0.342156) (0.747475,0.364186) (0.767677,0.387078) (0.787879,0.410849) (0.808081,0.435517) (0.828283,0.461101) (0.848485,0.487620) (0.868687,0.515092) (0.888889,0.543537) (0.909091,0.572974) (0.929293,0.603425) (0.949495,0.634909) (0.969697,0.667448) (0.989899,0.701064) (1.010101,0.735777) (1.030303,0.771612) (1.050505,0.808590) (1.070707,0.846735) (1.090909,0.886070) (1.111111,0.926621) (1.131313,0.968411) (1.151515,1.011467) (1.171717,1.055813) (1.191919,1.101477) (1.212121,1.148484) (1.232323,1.196864) (1.252525,1.246643) (1.272727,1.297850) (1.292929,1.350514) (1.313131,1.404666) (1.333333,1.460335) (1.353535,1.517552) (1.373737,1.576349) (1.393939,1.636758) (1.414141,1.698812) (1.434343,1.762545) (1.454545,1.827991) (1.474747,1.895185) (1.494949,1.964162) (1.515152,2.034959) (1.535354,2.107613) (1.555556,2.182162) (1.575758,2.258645) (1.595960,2.337101) (1.616162,2.417570) (1.636364,2.500094) (1.656566,2.584714) (1.676768,2.671473) (1.696970,2.760415) (1.717172,2.851584) (1.737374,2.945027) (1.757576,3.040788) (1.777778,3.138916) (1.797980,3.239458) (1.818182,3.342465) (1.838384,3.447986) (1.858586,3.556073) (1.878788,3.666778) (1.898990,3.780155) (1.919192,3.896257) (1.939394,4.015141) (1.959596,4.136863) (1.979798,4.261482) (2.000000,4.389056)};
+\draw[orange!80!black,very thick,dashed] plot coordinates {(0.000000,0.000000) (0.020202,0.000206) (0.040404,0.000833) (0.060606,0.001893) (0.080808,0.003401) (0.101010,0.005368) (0.121212,0.007810) (0.141414,0.010741) (0.161616,0.014174) (0.181818,0.018127) (0.202020,0.022613) (0.222222,0.027650) (0.242424,0.033253) (0.262626,0.039439) (0.282828,0.046225) (0.303030,0.053630) (0.323232,0.061671) (0.343434,0.070366) (0.363636,0.079737) (0.383838,0.089801) (0.404040,0.100579) (0.424242,0.112092) (0.444444,0.124361) (0.464646,0.137408) (0.484848,0.151256) (0.505051,0.165927) (0.525253,0.181445) (0.545455,0.197834) (0.565657,0.215120) (0.585859,0.233328) (0.606061,0.252483) (0.626263,0.272614) (0.646465,0.293747) (0.666667,0.315911) (0.686869,0.339135) (0.707071,0.363449) (0.727273,0.388883) (0.747475,0.415469) (0.767677,0.443239) (0.787879,0.472226) (0.808081,0.502464) (0.828283,0.533987) (0.848485,0.566832) (0.868687,0.601035) (0.888889,0.636634) (0.909091,0.673666) (0.929293,0.712172) (0.949495,0.752192) (0.969697,0.793767) (0.989899,0.836941) (1.010101,0.881757) (1.030303,0.928259) (1.050505,0.976494) (1.070707,1.026509) (1.090909,1.078352) (1.111111,1.132073) (1.131313,1.187723) (1.151515,1.245353) (1.171717,1.305018) (1.191919,1.366771) (1.212121,1.430670) (1.232323,1.496772) (1.252525,1.565136) (1.272727,1.635822) (1.292929,1.708893) (1.313131,1.784412) (1.333333,1.862445) (1.353535,1.943059) (1.373737,2.026322) (1.393939,2.112304) (1.414141,2.201078) (1.434343,2.292718) (1.454545,2.387299) (1.474747,2.484899) (1.494949,2.585598) (1.515152,2.689478) (1.535354,2.796621) (1.555556,2.907114) (1.575758,3.021045) (1.595960,3.138503) (1.616162,3.259581) (1.636364,3.384374) (1.656566,3.512979) (1.676768,3.645495) (1.696970,3.782023) (1.717172,3.922669) (1.737374,4.067540) (1.757576,4.216744) (1.777778,4.370394) (1.797980,4.528606) (1.818182,4.691497) (1.838384,4.859189) (1.858586,5.031804) (1.878788,5.209471) (1.898990,5.392319) (1.919192,5.580481) (1.939394,5.774094) (1.959596,5.973298) (1.979798,6.178237) (2.000000,6.389056)};
+\fill[blue!75!black] (2,{exp(2)-3}) circle[radius=2pt];
+\fill[orange!80!black] (2,{exp(2)-1}) circle[radius=2pt];
+\node[blue!75!black,anchor=west] at (.3,6.6) {$\Phi_{12}(t,0)$};
+\node[orange!80!black,anchor=west] at (.3,5.9) {wykładnicza całki};
+\end{scope}
+
+\end{tikzpicture}
+\caption{Dla $A(t)=\left(\begin{smallmatrix}1&t\\0&0\end{smallmatrix}\right)$ rzeczywisty element macierzy przejścia wynosi $e^t-1-t$; element wykładniczej całki wynosi $t(e^t-1)/2$. Różnica przy $t=2$ jest równa $2$.}
+\label{rrz:fig:noncommuting-exponential}
+\end{figure}
+\FloatBarrier
+
+
+\section{Wariant dla całkowalnych współczynników}
+
+Czasami macierz układu modeluje skokowe zmiany
+współczynników. Rozwiązanie klasy $C^1$ nie jest
+wówczas naturalnym pojęciem. Możemy zachować
+postać całkową, korzystając z funkcji bezwzględnie
+ciągłych z rozdziałów \ref{rrz:ch:peano-caratheodory-osgood}
+i \ref{rrz:ch:banach-ode}.
+
+\begin{twierdzenie}[Macierz przejścia dla współczynników całkowalnych]
+\label{rrz:thm:integrable-transition}
+Niech $I\subset\R$ będzie niepustym otwartym
+przedziałem, $A:I\to M_n(\mathbb K)$ funkcją
+mierzalną z lokalnie całkowalną normą
+względem miary Lebesgue'a $\lambda_1$, $n\in\N$, $n\ge1$,
+$\mathbb K\in\{\R,\C\}$. Mierzalność macierzy oznacza
+mierzalność każdego jej wyrazu.
+Dla każdego $s\in I$ i $v\in\mathbb K^n$
+istnieje jedyne lokalnie bezwzględnie ciągłe
+$x:I\to\mathbb K^n$ spełniające $x(s)=v$ i
+$x'(t)=A(t)x(t)$ prawie wszędzie.
+Macierz przejścia $\Phi:I^2\to GL_n(\mathbb K)$
+istnieje, jest lokalnie bezwzględnie ciągła w pierwszej
+zmiennej dla ustalonej drugiej, i jest dana szeregiem
+Peana--Bakera, w którym dla ustalonego $s$ definiujemy
+$P_k:I\to M_n(\mathbb K)$ przez
+\[
+ P_0(t)=I_n,\qquad
+ P_{k+1}(t)=\int_s^t A(r)P_k(r)\,\mathrm d\lambda_1(r).
+\]
+Dla $k\in\mathbb N_0$ i $t\in I$ zachodzi
+\[
+ \|P_k(t)\|\le\frac{Q_s(t)^k}{k!},
+ \qquad
+ Q_s(t)=\int_{\min(s,t)}^{\max(s,t)}
+                  \|A(r)\|\,\mathrm d\lambda_1(r).
+\]
+Dla $N\in\mathbb N_0$ reszta szeregu ma normę
+nie większą niż $e^{Q_s(t)}Q_s(t)^{N+1}/(N+1)!$.
+Zachodzą także $\Phi(t,s)\Phi(s,r)=\Phi(t,r)$ oraz
+$\Phi(t,s)^{-1}=\Phi(s,t)$ dla $r,s,t\in I$.
+Macierz jest odwracalna, a jej wyznacznik
+spełnia wzór
+\[
+ \det\Phi(t,s)=\exp\left(
+         \int_s^t\operatorname{tr}A(r)\,\mathrm d\lambda_1(r)\right).
+\]
+\end{twierdzenie}
+\begin{proof}
+Dla każdego zwartego odcinka $K_0\subset I$
+zawierającego $s$ funkcje $P_k$ są bezwzględnie
+ciągłe na $K_0$: jeśli $P_k$ jest ograniczona na
+$K_0$, funkcja $AP_k$ jest mierzalna o całkowalnej
+normie, więc funkcja pierwotna całki Lebesgue'a jest
+bezwzględnie ciągła (\atlasref{RTPC-03::rtpc:thm:ac-lebesgue}{charakterystyka funkcji bezwzględnie ciągłych}). Indukcję rozpoczyna $P_0=I_n$.
+Jeśli oszacowanie zachodzi dla indeksu $k$,
+to dla $t\ge s$ mamy
+\[
+ \|P_{k+1}(t)\|\le\frac1{k!}
+ \int_s^t \|A(r)\|Q_s(r)^k\,\mathrm d\lambda_1(r)
+ =\frac{Q_s(t)^{k+1}}{(k+1)!}.
+\]
+Ostatnia równość wynika z tego, że $Q_s$ na
+prawo od $s$ jest bezwzględnie ciągła,
+$Q_s(s)=0$, $Q_s'=\|A\|$ prawie wszędzie i
+$(Q_s^{k+1})'=(k+1)Q_s^k\|A\|$ prawie wszędzie.
+Potęga jest bezwzględnie ciągła jako złożenie $Q_s$
+z funkcją potęgową lipschitzowską na jej zwartym zakresie.
+Dla $t<s$ mamy $Q_s'(r)=-\|A(r)\|$ dla
+$r<s$ prawie wszędzie, więc analogicznie
+\[
+ \int_t^s\|A(r)\|Q_s(r)^k\,\mathrm d\lambda_1(r)
+ =\frac{Q_s(t)^{k+1}}{k+1}.
+\]
+W obu przypadkach otrzymujemy krok indukcyjny;
+dla $k=0$ oszacowanie jest oczywiste
+(z konwencją $Q_s(t)^0=1$).
+Ponieważ $Q_s(t)\le\int_{K_0}\|A(r)\|\,\mathrm d\lambda_1(r)$
+na $K_0$, majorantą norm jest ciąg
+$q^k/k!$, gdzie $q$ jest podaną całką po $K_0$.
+Szereg norm jest jednostajnie zbieżny, a więc
+szereg macierzy zbiega bezwzględnie i jednostajnie.
+Oszacowanie reszty wynika z dokładnie tego samego
+oszacowania szeregu skalarnego co w dowodzie
+twierdzenia \ref{rrz:thm:peano-baker}, z $z=Q_s(t)$.
+Suma $S:I\to M_n(\mathbb K)$ jest ciągła. Pod całką można przejść
+do granicy sum częściowych, ponieważ dla każdego $t$
+w $K_0$ norma różnicy całek jest ograniczona
+przez iloczyn jednostajnego błędu sum częściowych
+na $K_0$ i całki normy $A$ po $K_0$.
+Wynika stąd
+\[
+ S(t)=I_n+\int_s^t A(r)S(r)\,\mathrm d\lambda_1(r).
+\]
+Z bezwzględnej ciągłości całki o całkowalnej normie
+mamy lokalną bezwzględną ciągłość $S$ oraz
+$S'=AS$ prawie wszędzie i $S(s)=I_n$.
+Funkcja $x(t)=S(t)v$ spełnia więc wszystkie
+żądane warunki.
+
+Dla dwóch rozwiązań przez tę samą daną
+różnica $z:I\to\mathbb K^n$ spełnia,
+na mocy twierdzenia o całce pochodnej funkcji
+bezwzględnie ciągłej zastosowanego współrzędnie,
+$z(t)=\int_s^t A(r)z(r)\,\mathrm d\lambda_1(r)$.
+Dla $t\ge s$ na zwartym odcinku jej norma jest
+ograniczona przez
+$\int_s^t\|A(r)\|\|z(r)\|\,\mathrm d\lambda_1(r)$.
+Z nierówności Gronwalla dla współczynników
+całkowalnych (twierdzenie
+\ref{rrz:thm:gronwall-measurable}) z zerową stałą
+początkową i bez wymuszenia wynika $z(t)=0$.
+Dla $t<s$ stosujemy odwrócony wariant tego
+twierdzenia z całką norm po $[t,s]$.
+To dowodzi jednoznaczności na $I$.
+Oznaczmy $S(t)=\Phi(t,s)$. Dla każdego $t,s$
+odwzorowanie $v\mapsto\Phi(t,s)v$ jest bijektywne:
+z dowolnej danej w chwili $t$ można rozwiązać
+układ na $I$ i odczytać wartość w $s$,
+a dwie różne dane w $s$ nie mogą dawać
+tej samej wartości w $t$ przez jednoznaczność
+od chwili $t$. Macierz jest więc odwracalna.
+Dla $r,s,t\in I$ oraz $v\in\mathbb K^n$ rozwiązanie
+przez $v$ w $r$ przyjmuje w $s$ wartość $\Phi(s,r)v$.
+Z jednoznaczności od chwili $s$ jego wartość w $t$
+to $\Phi(t,s)\Phi(s,r)v=\Phi(t,r)v$.
+Równość dla dowolnego $v$ daje własność składania,
+a przy $r=t$ otrzymujemy odwrotność, bo $\Phi(t,t)=I_n$.
+
+Na każdym zwartym odcinku macierz $\Phi(\cdot,s)$
+ma bezwzględnie ciągłe wyrazy; jej wyznacznik jako
+skończona suma iloczynów tych wyrazów jest również
+bezwzględnie ciągły. W punktach różniczkowalności
+i spełniania równania macierzowego (prawie wszędzie)
+rachunek z lematu \ref{rrz:lem:det-derivative}
+daje dla $W(t)=\det\Phi(t,s)$
+równość $W'(t)=\operatorname{tr}A(t)W(t)$.
+Istotnie lemat używa tylko różniczkowalności
+macierzy w danym punkcie i jej odwracalności,
+a obie własności zachodzą prawie wszędzie.
+Mamy $W(s)=1$. Ślad jest lokalnie całkowalny, ponieważ
+$|\operatorname{tr}A(r)|\le n\|A(r)\|$.
+Stosujemy czynnik całkujący
+$\exp(-\int_s^t\operatorname{tr}A(r)\,\mathrm d\lambda_1(r))$,
+lokalnie bezwzględnie ciągły (wykładnicza jest
+lipschitzowska na każdej ograniczonej kuli zawierającej
+zakres argumentu na zwartym odcinku). Stosujemy
+regułę iloczynu i łańcuchową prawie wszędzie. Iloczyn ma pochodną
+zero prawie wszędzie, więc jest stały na każdym zwartym
+odcinku, a zatem na $I$. Wartość w $s$ daje podany wzór.
+\end{proof}
+
+\begin{przyklad}[Skok współczynników]
+\label{rrz:ex:step-coefficients}
+Niech $B=\begin{pmatrix}0&1\\0&0\end{pmatrix}$,
+$C=\begin{pmatrix}0&0\\1&0\end{pmatrix}$,
+a $A:\R\to M_2(\R)$ będzie równa $B$ dla $t<1$
+i $C$ dla $t\ge1$. Normy są lokalnie całkowalne.
+Dla $s=0$ i $t\le1$ rozwiązanie
+zależy od $B$ i ma macierz przejścia
+$e^{tB}=I_2+tB$. Dla $t\ge1$ stan w chwili $1$
+jest mnożony przez $e^{(t-1)C}=I_2+(t-1)C$,
+bo $B^2=C^2=0$.
+W rezultacie
+\[
+ \Phi(t,0)=
+ \begin{cases}
+ \begin{pmatrix}1&t\\0&1\end{pmatrix},&t\le1,\\[4pt]
+ \begin{pmatrix}1&1\\t-1&t\end{pmatrix},&t\ge1 .
+ \end{cases}
+\]
+Oba wzory mają tę samą wartość dla $t=1$,
+więc macierz jest ciągła i bezwzględnie ciągła
+na każdym zwartym odcinku w $\R$.
+Jej pochodna spełnia równanie poza punktem $1$,
+a wartość w $0$ to $I_2$. Z jednoznaczności
+w twierdzeniu \ref{rrz:thm:integrable-transition}
+jest to szukana macierz przejścia na $\R$.
+W chwili $2$ otrzymujemy macierz
+$(I_2+C)(I_2+B)=\begin{pmatrix}1&1\\1&2\end{pmatrix}$.
+Kolejność czynników ma znaczenie: w pierwszym
+odcinku działa macierz $B$, a później działa
+macierz $C$, dlatego wykładnicza macierzy $(t-1)C$ mnoży z lewej.
+Wyznacznik macierzy przejścia wynosi $1$ w obu
+przedziałach, zgodnie ze wzorem Abela--Liouville'a
+dla śladu równego zeru prawie wszędzie.
+\end{przyklad}
+
+\begin{przyklad}[Nieograniczone całkowalne współczynniki]
+\label{rrz:ex:singular-integrable-matrix}
+Niech $B=\begin{pmatrix}0&1\\0&0\end{pmatrix}$ oraz
+$A:\R\to M_2(\R)$ dane przez $A(0)=0$ i
+$A(t)=|t|^{-1/2}B$ dla $t\ne0$.
+Mimo nieograniczoności $A$ w otoczeniu zera,
+jego norma jest lokalnie całkowalna, ponieważ
+$\|B\|=1$ i
+$\int_{0}^{T} r^{-1/2}\,\mathrm d\lambda_1(r)=2\sqrt T$
+dla $T>0$. Przyjmujemy wartość $0$ funkcji podcałkowej
+w punkcie $r=0$.
+Dla $s=0$ mamy $Q_0(t)=2\sqrt{|t|}$ oraz
+\[
+ P_1(t)=\int_0^t A(r)\,\mathrm d\lambda_1(r)
+ =2\operatorname{sgn}(t)\sqrt{|t|}\,B,
+\]
+gdzie $\operatorname{sgn}(0)=0$. Ponieważ $B^2=0$,
+iloczyn $A(r)P_1(r)$ jest zerowy, a z rekurencji
+$P_k(t)=0$ dla każdego $k\ge2$.
+Zatem
+\[
+ \Phi(t,0)=I_2+2\operatorname{sgn}(t)\sqrt{|t|}\,B .
+\]
+Funkcja jest lokalnie bezwzględnie ciągła jako
+macierz identyczności plus całka macierzy $A$,
+jej wyznacznik wynosi $1$. Jest różniczkowalna poza
+zerem, a pochodna spełnia równanie prawie wszędzie.
+W zerze nie posiada skończonej pochodnej:
+iloraz różnicowy wyrazu w miejscu $(1,2)$
+z prawej strony wynosi $2/\sqrt t$ dla $t>0$
+i dąży do nieskończoności.
+Zatem przypadek całkowalnych współczynników
+rzeczywiście wykracza poza układy o ciągłych
+współczynnikach.
+\end{przyklad}
+
+\paragraph{Podsumowanie.}
+Układ liniowy o ciągłych współczynnikach ma na całym
+przedziale współczynników przestrzeń rozwiązań wymiaru $n$.
+Macierz fundamentalna opisuje bazę rozwiązań, a macierz
+przejścia odtwarza rozwiązanie dla dowolnej chwili
+początkowej. Wzór Abela--Liouville'a kontroluje wyznacznik,
+zaś szereg Peana--Bakera konstruuje całą macierz przejścia,
+również bez komutowania macierzy współczynników.
+W następnym rozdziale wykorzystamy macierz przejścia
+do rozwiązania układu z wymuszeniem.

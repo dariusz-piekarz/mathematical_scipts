@@ -1,0 +1,3 @@
+# ANI2-07 — ponowny audyt dowodowy i językowy
+
+Blob 4fe112b983dc84f195036ccd804b1244398d27f1; 11 dowodów, 3 przykładów. Sprawdzono rozłączne pokrycia bez powiększenia, rozkład zbiorów nadpoziomowych, stałe słabego i silnego typu, kontrprzykłady brzegowe oraz operator maksymalny miary. Wzmocniono wynik: pełny konstrukcyjny dowód ostrości stałej r/(r-1) silnego typu dla każdego ustalonego ciała lokalnego i wymiaru, wykorzystujący blokowe podziały kul, dokładne udziały mas, szereg geometryczny i granicę rzeczywistą. 650385 dokładnych kontroli PASS; kanon i kopia identyczne; osiem stron diagnostycznych sprawdzonych wizualnie bez przepełnień i brakujących znaków.

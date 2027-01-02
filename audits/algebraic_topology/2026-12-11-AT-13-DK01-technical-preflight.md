@@ -1,0 +1,8 @@
+# AT-13 — odbiór techniczny, kontrola wstępna
+
+Wejście 424b414b88b33b151a3b6b920f66760df2798fa1; blob f8349a1fd613e07bd1de70127b0f3a5f71812477 -> b2a99442b0cd4983e7b2527c0c7802709131576c. Raport zbiorczy DK-01 (937b0646ddb719c9a90a683228eaec1cd19729b0) zachowany. Dla tego commitu produkcyjny resolver 48880903608 PASS (37 rozdziałów, 1771 odsyłaczy wychodzących, 64 przychodzące, 0 błędów, 0 niejednoznacznych zewnętrznych do przeglądu); kontrola strukturalna AT-DG-AG 48880903615 PASS, canonical index 48880903652 PASS. Nie przypisujemy tych przebiegów automatycznie nowemu blobowi.
+
+Bramka math-standards 48880903607 i 48881804068 FAIL: 136 nierozstrzygniętych zgłoszeń globalnie, 301 kandydatów; pięć embedding-context w AT-13 (594, 1651, 1878, 2254, 2989). Zmieniono wyłącznie te konteksty: zanurzenie S4, inkluzje etapów będące zanurzeniami, inkluzja etapu, zanurzenie indukujące równoważność grupoidów (precyzyjnie rozróżniono odwzorowanie przestrzeni od funktora), zanurzenia par włóknowych. Jednorazowa lokalna kontrola: bez zmian hipotez, rachunków, wniosków, etykiet, sekwencji środowisk i liczby wierszy. R3/S3 zachowane, nie powtarzano E3/DG-01. Inne skrypty pozostawiono ich właścicielom. Bramka nie została osłabiona; ponowny wynik wykonawczy pozostaje otwarty.
+
+Najmniejszy dostępny workflow kompilacyjny: algebraic-topology-audit-ch13-14 (wejścia AT-01–14, dwukrotna kompilacja, kontrola odsyłaczy i overfull hbox, artefakt PDF i logi). Brak narzędzia workflow_dispatch w dostępnym konektorze; zlecenie osobnym znacznikiem według CI_ZADANIA_ODBIORU.md. Odbiór PDF, rejestry i archiwa pozostają otwarte. Globalne zgłoszenia innych skryptów nie są lokalnym PASS.
+

@@ -1,0 +1,1532 @@
+\chapter{Zaawansowana teoria skojarzeń}
+\label{ch:gw-advanced-matchings}
+
+W rozdziale \ref{ch:tg-skojarzenia} poznaliśmy
+twierdzenie Berge'a o ścieżkach powiększających,
+twierdzenie Halla oraz twierdzenie Kőniga o
+skojarzeniach w grafach dwudzielnych.
+Teraz rozwiążemy problem istnienia skojarzenia
+doskonałego w dowolnym grafie skończonym, a następnie
+wyprowadzimy dwa algorytmy konstrukcji skojarzeń
+największych: algorytm Hopcrofta--Karpa dla grafów
+dwudzielnych i algorytm Edmondsa z kontrakcją
+nieparzystych cykli naprzemiennych.
+Skojarzenia ważone i problem przydziału uwzględniający
+koszty będą rozpatrywane oddzielnie.
+
+\section{Skojarzenia doskonałe i twierdzenie Tutte'a}
+\label{sec:gw-tutte}
+
+Niech $G=(V,E)$ będzie skończonym grafem prostym
+nieskierowanym. Jak w rozdziale
+\ref{ch:tg-skojarzenia}, przez $\nu(G)$ oznaczamy
+maksymalną liczbę krawędzi skojarzenia.
+Przez $o(H)$ oznaczamy liczbę składowych spójnych
+grafu $H$ mających nieparzystą liczbę wierzchołków;
+przyjmujemy $o(H)=0$ dla grafu zerowego.
+
+\begin{lemat}[Przeszkoda parzystościowa dla skojarzeń]
+\label{lem:gw-tutte-necessity}
+Niech $M$ będzie skojarzeniem w $G$.
+Dla każdego $S\subseteq V$ zachodzi
+\[
+|V|-2|M|\geq o(G-S)-|S|.
+\]
+\end{lemat}
+\begin{proof}
+Niech $C$ będzie składową $G-S$ mającą nieparzystą
+liczbę wierzchołków. Jeżeli żadna krawędź skojarzenia
+$M$ nie łączy $C$ z $S$, to wszystkie skojarzone
+wierzchołki $C$ leżą na krawędziach mających
+oba końce w $C$. Nie ma krawędzi do innej składowej
+$G-S$. Skoro $|C|$ jest nieparzyste, przynajmniej
+jeden wierzchołek $C$ pozostaje wolny.
+Co najwyżej $|S|$ różnych nieparzystych składowych
+może być połączonych ze zbiorem $S$ krawędzią
+skojarzenia: każda taka składowa wymaga
+odrębnego końca w $S$, a końce krawędzi $M$
+są rozłączne. W pozostałych nieparzystych
+składowych jest zatem po przynajmniej jednym
+wolnym wierzchołku, w sumie co najmniej
+$o(G-S)-|S|$. Całkowita liczba wolnych
+wierzchołków $G$ wynosi $|V|-2|M|$.
+\end{proof}
+
+\begin{twierdzenie}[Twierdzenie Tutte'a o skojarzeniu doskonałym]
+\label{thm:gw-tutte-perfect}
+Skończony graf prosty $G=(V,E)$ ma skojarzenie
+doskonałe wtedy i tylko wtedy, gdy
+\[
+o(G-S)\leq |S|\qquad\text{dla każdego }S\subseteq V.
+\]
+\end{twierdzenie}
+\begin{proof}
+Konieczność wynika z lematu
+\ref{lem:gw-tutte-necessity}: dla skojarzenia
+doskonałego $|V|-2|M|=0$.
+
+Załóżmy teraz podany warunek. Dla $S=\varnothing$
+otrzymujemy $o(G)=0$, więc każda składowa $G$
+ma parzystą liczbę wierzchołków, a $n=|V|$
+jest parzyste. Jeśli $n=0$, pusty zbiór
+krawędzi jest skojarzeniem doskonałym.
+Załóżmy dla sprzeczności, że $n>0$
+i $G$ nie ma skojarzenia doskonałego.
+
+Dodawanie krawędzi nie zwiększa liczby
+nieparzystych składowych po usunięciu
+dowolnego ustalonego $S$: nowa krawędź
+albo nie zmienia składowych, albo łączy
+dwie składowe w jedną. Połączenie dwóch
+nieparzystych daje jedną parzystą,
+nieparzystej i parzystej jedną nieparzystą,
+a dwóch parzystych jedną parzystą.
+Warunek z tezy jest więc zachowany przez
+dodawanie krawędzi.
+
+Spośród wszystkich nadgrafów $G$ na tym
+samym zbiorze wierzchołków, które nie mają
+skojarzenia doskonałego, wybierzmy graf $H$
+o największej liczbie krawędzi. Taki graf
+istnieje, gdyż zbiór nadgrafów jest skończony.
+Graf $H$ spełnia warunek z tezy, a dodanie
+dowolnej brakującej krawędzi tworzy w $H$
+skojarzenie doskonałe.
+
+Niech $U$ będzie zbiorem wierzchołków $H$
+sąsiadujących ze wszystkimi pozostałymi
+wierzchołkami. Wykażemy, że każda składowa
+$H-U$ jest grafem pełnym. Gdyby pewna
+składowa nie była pełna, mielibyśmy
+w niej dwa niesąsiadujące wierzchołki.
+Najkrótsza droga pomiędzy nimi ma długość
+co najmniej dwa. Jej pierwsze trzy
+wierzchołki $x,y,z$ spełniają
+$xy,yz\in E(H)$ i $xz\notin E(H)$
+(krawędź skracająca drogę przeczyłaby jej
+minimalnej długości). Ponieważ
+$y\notin U$, istnieje wierzchołek $w\ne y$
+z $yw\notin E(H)$. Jest on różny
+od $x,z$, bo oba są sąsiadami $y$.
+
+Niech $M_1$ będzie skojarzeniem doskonałym
+w $H+xz$, a $M_2$ skojarzeniem doskonałym
+w $H+yw$. Pierwsze musi zawierać $xz$,
+drugie $yw$, bo sam $H$ nie ma
+skojarzenia doskonałego.
+W grafie o krawędziach różnicy symetrycznej
+$M_1\mathbin{\triangle}M_2$ każda
+nieizolowana składowa jest parzystym
+cyklem naprzemiennym (oba skojarzenia
+pokrywają wszystkie wierzchołki, więc
+każdy wierzchołek różnicy ma stopień dwa
+albo zero). Jeśli $xz$ i $yw$ leżą
+w różnych cyklach, odwracamy skojarzenie
+$M_1$ na cyklu zawierającym $xz$,
+zastępując jego krawędzie na tym cyklu
+krawędziami $M_2$. Pozostaje skojarzenie
+doskonałe, ale pozbawione zarówno $xz$
+(usunięto), jak i $yw$ (nie dołączono).
+Byłoby to skojarzenie doskonałe w $H$.
+
+Zatem $xz$ i $yw$ należą do jednego
+cyklu naprzemiennego. Usuwając obie te
+krawędzie, otrzymujemy dwie rozłączne
+drogi proste: każda ma jeden koniec
+w $\{x,z\}$, a drugi w $\{y,w\}$.
+Każda zaczyna się (od strony $x$ lub $z$)
+krawędzią $M_2$ i kończy (przy $y$ lub $w$)
+krawędzią $M_1$, zatem ma parzystą długość.
+Wszystkie jej krawędzie należą do $H$.
+Na drodze o parzystej długości można
+skojarzyć wszystkie wierzchołki poza
+dowolnym z dwóch końców: wystarczy
+wybrać kolejno naprzemienne krawędzie,
+zaczynając od drugiego końca.
+Jeżeli jedna z dróg łączy $x$ z $y$,
+wybieramy na niej skojarzenie pozostawiające
+$y$ wolnym, a na drugiej (z $z$ do $w$)
+skojarzenie pozostawiające $z$ wolnym.
+Dołączamy krawędź $yz\in E(H)$.
+Jeżeli jedna z dróg łączy $z$ z $y$,
+postępujemy analogicznie, pozostawiając
+$y,x$ wolnymi i dołączając $yx\in E(H)$.
+W obu przypadkach skojarzyliśmy wszystkie
+wierzchołki pierwotnego cyklu wyłącznie
+krawędziami $H$. Poza cyklem pozostawiamy
+krawędzie $M_1$, które są już krawędziami $H$
+i nie mają końców na cyklu: każdy wierzchołek
+cyklu był w $M_1$ skojarzony wewnątrz cyklu.
+Dostajemy skojarzenie doskonałe w $H$,
+sprzeczność. Tym samym każda składowa $H-U$
+jest grafem pełnym.
+
+Zastosujmy warunek z tezy do $S=U$.
+Niech $q=o(H-U)$. Mamy $q\leq|U|$.
+W każdej nieparzystej składowej $H-U$
+wybieramy jeden wierzchołek i łączymy
+go krawędzią skojarzenia z innym
+wierzchołkiem $U$ dla każdej składowej.
+Te krawędzie istnieją, ponieważ wierzchołki
+$U$ są uniwersalne. Pozostałe wierzchołki
+każdej składowej $H-U$ mają parzystą
+liczność i można je skojarzyć parami,
+gdyż składowa jest pełna.
+Liczba pozostałych wierzchołków $U$
+wynosi $|U|-q$ i jest parzysta:
+\[
+n=|U|+\sum_{C\in\mathcal C(H-U)}|V(C)|
+\equiv |U|+q\pmod 2,
+\]
+gdzie $\mathcal C(H-U)$ oznacza rodzinę
+składowych spójnych $H-U$.
+Wierzchołki $U$ tworzą graf pełny,
+więc pozostałych $|U|-q$ można także
+skojarzyć parami. W ten sposób
+otrzymaliśmy skojarzenie doskonałe w $H$,
+wbrew jego wyborowi. Sprzeczność
+kończy dowód.
+\end{proof}
+
+\begin{przyklad}[Parzysta liczba wierzchołków nie wystarcza]
+Rozważmy gwiazdę $K_{1,3}$ o czterech
+wierzchołkach. Bez usuwania wierzchołków
+graf ma jedną parzystą składową.
+Jeśli jednak $S$ składa się ze środka
+gwiazdy, to $G-S$ ma trzy jednoelementowe
+nieparzyste składowe i
+$o(G-S)=3>|S|=1$.
+Na mocy twierdzenia Tutte'a nie ma
+skojarzenia doskonałego. Każde
+największe skojarzenie ma jedną krawędź.
+\end{przyklad}
+
+\begin{center}
+\begin{tikzpicture}[font=\small]
+\node[circle,draw,fill=orange!20] (v) at (0,0) {$v$};
+\node[circle,draw] (a) at (-1.6,1) {$a$};
+\node[circle,draw] (b) at (0,-1.3) {$b$};
+\node[circle,draw] (c) at (1.6,1) {$c$};
+\draw[thick] (v)--(a) (v)--(b) (v)--(c);
+\draw[dashed,orange!80!black] (v) circle (.45);
+\draw[->,thick] (2.1,0)--(3.2,0);
+\node[circle,draw] at (4.0,1) {$a$};
+\node[circle,draw] at (4.6,-1.3) {$b$};
+\node[circle,draw] at (5.2,1) {$c$};
+\node[font=\footnotesize] at (4.6,-1.9) {$o(G-v)=3$};
+\end{tikzpicture}
+
+{\footnotesize Trzy nieparzyste składowe po usunięciu
+jednego wierzchołka: przeszkoda z twierdzenia Tutte'a.}
+\end{center}
+
+\begin{twierdzenie}[Wzór Tutte'a--Berge'a]
+\label{thm:gw-tutte-berge}
+Dla skończonego grafu prostego $G=(V,E)$ zachodzi
+\[
+|V|-2\nu(G)=\max_{S\subseteq V}\bigl(o(G-S)-|S|\bigr).
+\]
+\end{twierdzenie}
+\begin{proof}
+Oznaczmy maksimum po prawej przez $d$.
+Istnieje ono, gdyż zbiór $V$ jest skończony.
+Dla $S=\varnothing$ mamy $o(G)\geq0$,
+więc $d\geq0$.
+Lemat \ref{lem:gw-tutte-necessity} daje
+$|V|-2\nu(G)\geq d$.
+
+Każda liczba $o(G-S)-|S|$ ma tę samą
+parzystość co $|V|$, ponieważ suma
+liczb wierzchołków składowych $G-S$
+jest równa $|V|-|S|$, a modulo $2$
+jest to $o(G-S)$. W szczególności
+$|V|+d$ jest parzyste.
+Dodajmy do grafu $G$ zbiór $D$ złożony
+z $d$ nowych wierzchołków, każdy
+połączony ze wszystkimi pozostałymi
+wierzchołkami, w tym z innymi z $D$.
+Otrzymany graf oznaczmy przez $G'$.
+
+Sprawdzimy warunek Tutte'a w $G'$.
+Niech $T\subseteq V\cup D$.
+Jeżeli $D\subseteq T$, to przy
+$S=T\cap V$ mamy
+$G'-T=G-S$ oraz
+\[
+o(G'-T)\leq d+|S|=|T|.
+\]
+Jeżeli $D\not\subseteq T$, w $G'-T$
+pozostaje co najmniej jeden uniwersalny
+wierzchołek z $D$, więc ten graf jest
+niepusty i spójny. Zatem $o(G'-T)\leq1$.
+Jeśli $T\ne\varnothing$, otrzymujemy
+żądaną nierówność.
+Jeśli $T=\varnothing$, graf $G'$ jest
+spójny i ma parzystą liczbę wierzchołków,
+stąd $o(G')=0$. Warunek zachodzi
+we wszystkich przypadkach.
+
+Twierdzenie \ref{thm:gw-tutte-perfect}
+zapewnia skojarzenie doskonałe $M'$
+grafu $G'$ z $(|V|+d)/2$ krawędziami.
+Co najwyżej $d$ krawędzi $M'$ ma
+przynajmniej jeden koniec w $D$,
+bo krawędzie skojarzenia są rozłączne
+w końcach. Po usunięciu ich otrzymujemy
+skojarzenie w $G$ z co najmniej
+$(|V|+d)/2-d=(|V|-d)/2$ krawędziami.
+Stąd $|V|-2\nu(G)\leq d$,
+co wraz z pierwszą nierównością daje wzór.
+\end{proof}
+
+\begin{przyklad}[Dokładna wielkość przeszkody]
+Dla gwiazdy $K_{1,3}$ i zbioru $S$
+złożonego ze środka gwiazdy mamy
+$o(G-S)-|S|=3-1=2$.
+Istnieje skojarzenie z jedną krawędzią,
+więc $|V|-2\nu(G)=4-2=2$.
+Wzór Tutte'a--Berge'a pokazuje, że
+wybrany zbiór $S$ maksymalizuje wyrażenie.
+W przypadku cyklu $C_5$ największe
+skojarzenie ma dwie krawędzie, zatem
+deficyt wynosi jeden. Realizuje go
+$S=\varnothing$, ponieważ cały $C_5$
+jest jedną nieparzystą składową.
+\end{przyklad}
+
+\section{Skojarzenia dwudzielne: algorytm Hopcrofta--Karpa}
+\label{sec:gw-hopcroft-karp}
+
+Niech $G=(A\sqcup B,E)$ będzie skończonym
+grafem dwudzielnym prostym, $n=|A|+|B|$,
+$m=|E|$ oraz niech $M\subseteq E$ będzie
+aktualnym skojarzeniem. Jedno zastosowanie
+ścieżki powiększającej zwiększa $|M|$ o jeden.
+Algorytm Hopcrofta--Karpa w jednej fazie
+powiększa $M$ wzdłuż wielu najkrótszych
+rozłącznych ścieżek powiększających.
+
+\begin{definicja}[Graf naprzemienny skojarzenia dwudzielnego]
+\label{def:gw-hk-alternating}
+Niech $A_0\subseteq A$ i $B_0\subseteq B$
+będą zbiorami wierzchołków wolnych względem $M$.
+Definiujemy skierowany graf $D_M$ przez
+orientowanie każdej krawędzi niebędącej w $M$
+od $A$ do $B$, a każdej krawędzi w $M$
+od $B$ do $A$. Dla każdego $v\in A\sqcup B$
+oznaczamy przez $d_M(v)$ najkrótszą długość
+skierowanej drogi od pewnego wierzchołka
+$A_0$ do $v$, lub $+\infty$, jeśli żadna
+taka droga nie istnieje.
+Jeżeli istnieje droga z $A_0$ do $B_0$,
+niech
+\[
+\ell(M):=\min_{b\in B_0}d_M(b)
+\]
+oznacza jej najmniejszą długość.
+Jeżeli $B_0=\varnothing$ lub wszystkie
+te odległości są nieskończone, przyjmujemy
+$\ell(M)=+\infty$.
+\end{definicja}
+
+\begin{lemat}[Orientacja a ścieżka powiększająca]
+\label{lem:gw-hk-path-equivalence}
+W grafie dwudzielnym $G$ istnieje ścieżka
+powiększająca względem $M$ wtedy i tylko wtedy,
+gdy w $D_M$ istnieje skierowana droga
+od pewnego $a\in A_0$ do pewnego $b\in B_0$.
+Najmniejsza długość ścieżki powiększającej
+jest równa $\ell(M)$, jeśli ścieżka istnieje.
+\end{lemat}
+\begin{proof}
+Ścieżka powiększająca zaczyna i kończy
+się krawędzią nieskojarzoną, ma więc
+nieparzystą długość. W grafie dwudzielnym
+jej końce leżą w różnych częściach.
+Orientujemy przebieg od końca w $A_0$
+do końca w $B_0$. Każda krawędź nieskojarzona
+jest wtedy przebiegana od $A$ do $B$,
+każda skojarzona od $B$ do $A$;
+otrzymujemy skierowaną drogę w $D_M$.
+
+Odwrotnie, droga skierowana z $A_0$ do
+$B_0$ musi zmieniać część przy każdym łuku.
+W $D_M$ łuki od $A$ do $B$ nie należą
+do $M$, a odwrotne należą do $M$.
+Zatem droga jest naprzemienna, pierwsza
+i ostatnia krawędź nie należą do $M$,
+a końce są wolne. Droga prosta jest
+więc ścieżką powiększającą.
+Oba przejścia zachowują długość.
+\end{proof}
+
+\subsection{Warstwy i faza powiększania}
+
+Dla $\ell(M)<+\infty$ rozpatrujemy podgraf
+warstwowy $L_M$ grafu $D_M$. Jego wierzchołkami
+są te $v$, dla których $d_M(v)\leq\ell(M)$,
+a łuk $u\to v$ pozostawiamy wtedy i tylko
+wtedy, gdy oba jego końce należą do tego
+zbioru oraz $d_M(v)=d_M(u)+1$.
+Wierzchołki docelowe to dokładnie wolne
+wierzchołki z $B_0$ w warstwie $\ell(M)$.
+
+\begin{lemat}[Charakteryzacja najkrótszych augmentacji]
+\label{lem:gw-hk-layers}
+Wszystkie najkrótsze ścieżki powiększające
+są dokładnie skierowanymi drogami w $L_M$
+od warstwy $0$ (zbioru $A_0$) do wolnych
+wierzchołków części $B$ w warstwie $\ell(M)$.
+\end{lemat}
+\begin{proof}
+Niech $P=(v_0,\ldots,v_\ell)$ będzie
+najkrótszą ścieżką powiększającą, w orientacji
+z lematu \ref{lem:gw-hk-path-equivalence}.
+Dla każdego $i\in\{0,\ldots,\ell\}$
+zachodzi $d_M(v_i)\leq i$.
+Gdyby dla pewnego $i$ zachodziła nierówność
+ostra, moglibyśmy zastąpić początkowy
+fragment drogi do $v_i$ krótszą drogą
+od $A_0$ do $v_i$. Po złożeniu z końcowym
+fragmentem $P$ otrzymalibyśmy skierowany
+spacer do $B_0$ krótszy niż $\ell$.
+Usuwając powtórzenia wierzchołków,
+dostajemy nie dłuższą drogę skierowaną,
+co przeczyłoby minimalności $\ell$.
+Zatem $d_M(v_i)=i$ dla każdego $i$ i
+wszystkie łuki $P$ należą do $L_M$.
+Odwrotnie, wzdłuż każdej drogi w $L_M$
+od warstwy $0$ do docelowej warstwy
+$\ell(M)$ odległość rośnie dokładnie
+o jeden na każdym łuku. Droga ta ma
+więc długość $\ell(M)$, a ze względu
+na rosnące warstwy nie powtarza wierzchołków.
+Lemat \ref{lem:gw-hk-path-equivalence}
+daje żądany wniosek.
+\end{proof}
+
+\begin{stwierdzenie}[Jedna faza Hopcrofta--Karpa]
+\label{prop:gw-hk-phase}
+Dla $\ell(M)<+\infty$ można w czasie
+$O(n+m)$ znaleźć maksymalną względem
+inkluzji rodzinę $P_1,\ldots,P_k$
+parami wierzchołkowo rozłącznych
+najkrótszych ścieżek powiększających.
+Skojarzenie
+\[
+M'=M\mathbin{\triangle}
+\left(\bigcup_{i=1}^{k}E(P_i)\right)
+\]
+jest poprawne i ma $|M'|=|M|+k$.
+\end{stwierdzenie}
+\begin{proof}
+Tworzymy listy łuków wychodzących $D_M$
+w czasie $O(n+m)$. Wieloźródłowe BFS,
+rozpoczynające się równocześnie od wszystkich
+wierzchołków $A_0$ z odległością $0$,
+oblicza $d_M$: każdy nowo odkryty wierzchołek
+otrzymuje odległość o jeden większą od
+odległości przetwarzanego poprzednika.
+Kolejka FIFO przetwarza odległości niemalejąco.
+Jeżeli istnieje krótsza droga do wierzchołka,
+jej przedostatni wierzchołek miałby mniejszą
+odległość i zostałby przetworzony wcześniej,
+więc wierzchołek odkryto by wcześniej.
+Indukcja względem numeru warstwy uzasadnia poprawność
+oznaczeń. Każdy wierzchołek wchodzi do
+kolejki co najwyżej raz, każdy łuk
+jest sprawdzany co najwyżej raz. Obliczamy
+$\ell(M)$ z odległości wolnych wierzchołków
+$B$ i konstruujemy $L_M$ z list łuków.
+Koszt tych kroków pozostaje $O(n+m)$.
+
+W acyklicznym $L_M$ szukamy dróg
+do docelowych wierzchołków metodą DFS.
+Zaczynamy kolejno w każdym niewykorzystanym
+wierzchołku $A_0$. Dla każdego wierzchołka
+przechowujemy wskaźnik na następny jeszcze
+niesprawdzony łuk wychodzący. Jeśli
+podczas wyszukiwania nie można dojść od
+danego wierzchołka do żadnego dostępnego
+wierzchołka docelowego, oznaczamy go
+jako martwy i nie odwiedzamy go ponownie:
+kolejne operacje tylko usuwają wierzchołki,
+więc nie przywrócą drogi do celu.
+Jeśli znajdziemy drogę do celu, zapisujemy
+ją w rodzinie i usuwamy wszystkie jej
+wierzchołki z dalszych poszukiwań.
+Wierzchołki na zakończonych niepowodzeniem
+gałęziach DFS pozostają martwe, a
+wierzchołki sukcesu zostały usunięte.
+Wskaźniki posuwają się tylko do przodu,
+każdy wybrany łuk prowadzi albo do wierzchołka
+martwego/usuniętego, albo do dalszego
+wywołania. Każdy wierzchołek staje się
+martwy lub usunięty co najwyżej raz;
+brak cykli uniemożliwia powrót na aktywną
+ścieżkę rekurencji. Koszt DFS i usuwania
+wszystkich dróg wynosi więc $O(n+m)$.
+Nie może pozostać droga z niewykorzystanego
+źródła do niewykorzystanego celu,
+bo niepowodzenie DFS oznaczało brak takiej
+drogi w tamtej chwili, a później
+jedynie usuwaliśmy wierzchołki.
+Wynika stąd maksymalność rodziny,
+niekoniecznie największa jej liczność.
+
+Każde $P_i$ jest ścieżką powiększającą
+na mocy lematu \ref{lem:gw-hk-layers}.
+Odwrócenie krawędzi na jednej ścieżce
+zwiększa skojarzenie o jeden, a ponieważ
+wszystkie ścieżki są wierzchołkowo rozłączne,
+odwrócenia można wykonać jednocześnie
+(nie konkurują o żaden wierzchołek).
+Otrzymujemy zadeklarowane skojarzenie
+o liczności $|M|+k$.
+\end{proof}
+
+\begin{lemat}[Wzrost długości najkrótszej augmentacji]
+\label{lem:gw-hk-progress}
+Jeżeli $M'$ powstaje z $M$ w wyniku jednej
+fazy algorytmu Hopcrofta--Karpa, to
+$\ell(M')>\ell(M)$, w tym dopuszczamy
+$\ell(M')=+\infty$.
+\end{lemat}
+\begin{proof}
+Niech $\ell=\ell(M)<+\infty$, a $P_1,\ldots,P_k$
+będą drogami wybranymi w fazie.
+Oznaczmy przez $d(v)=d_M(v)$ odległości przed
+powiększeniem. Każdy łuk $u\to v$ grafu $D_M$
+z $d(u)<+\infty$ spełnia
+$d(v)\leq d(u)+1$, gdyż można dołączyć łuk
+do drogi realizującej $d(u)$, a następnie
+ewentualnie usunąć powtórzenia.
+W grafie $D_{M'}$ zmieniły kierunek
+tylko łuki odpowiadające krawędziom dróg
+$P_i$. Każdy z nich w $D_M$ prowadził
+z warstwy $j$ do $j+1$, więc po zmianie
+prowadzi z warstwy $j+1$ do $j$.
+W szczególności jego końce mają skończone
+odległości i spełniają tę samą nierówność
+$d(v)\leq d(u)+1$.
+W konsekwencji każdy łuk $D_{M'}$ zaczynający
+się w wierzchołku o skończonej odległości
+$d$ kończy się w wierzchołku o skończonej
+odległości $d$ i spełnia powyższą nierówność.
+
+Wolne wierzchołki w $A$ i $B$ po powiększeniu
+tworzą podzbiory odpowiednich wolnych
+wierzchołków przed powiększeniem (znikają
+dokładnie końce wybranych ścieżek).
+Jeżeli istnieje skierowana droga $Q$
+w $D_{M'}$ od nowego wolnego wierzchołka
+lewej części do nowego wolnego wierzchołka
+prawej części, to jej pierwszy wierzchołek
+ma $d=0$, a końcowy ma $d\geq\ell$.
+Indukcyjnie wzdłuż $Q$ odległości są
+skończone i wzrastają w jednym kroku
+o co najwyżej jeden. Długość $Q$
+wynosi więc co najmniej $\ell$.
+Jeżeli byłaby równa $\ell$, każdy
+krok na tej drodze musiałby zwiększać
+$d$ dokładnie o jeden. Żaden odwrócony
+łuk (który zmniejsza $d$ o jeden)
+nie może należeć do $Q$.
+
+Wykażemy, że w przypadku długości $\ell$
+droga $Q$ nie zawiera żadnego wierzchołka
+wybranych wcześniej $P_i$. Każdy lewy
+wierzchołek $a$ na którymś $P_i$
+jest teraz skojarzony przez krawędź,
+która nie należała do $M$ (także dawny
+wolny początek). Jeżeli $a$ występowałby
+na $Q$, nie byłby jej wolnym początkiem,
+a łuk wchodzący do $a$ w $D_{M'}$
+musiałby być jego nowym łukiem skojarzonym
+$B\to A$. Jest on odwrócony i zmniejsza
+$d$, co jest niemożliwe. Analogicznie
+każdy prawy wierzchołek $b$ na którymś
+$P_i$ jest teraz skojarzony nową krawędzią,
+nie jest wolnym końcem $Q$, a jedyne
+wyjście z niego w $D_{M'}$ jest właśnie
+odwróconym łukiem skojarzonym. Nie może
+więc wystąpić na $Q$.
+
+Gdyby długość $Q$ wynosiła $\ell$,
+jej łuki niezmienione przez powiększenie
+i zwiększające odległość o jeden należałyby
+do $L_M$. Końce były wolne także przed
+powiększeniem, zatem $Q$ byłaby
+najkrótszą ścieżką powiększającą dla $M$
+rozłączną wierzchołkowo z wszystkimi
+$P_i$. To przeczy maksymalności rodziny
+w stwierdzeniu \ref{prop:gw-hk-phase}.
+Stąd każda istniejąca ścieżka powiększająca
+dla $M'$ ma długość większą niż $\ell$.
+\end{proof}
+
+\begin{przyklad}[Dwie ścieżki w jednej fazie]
+\label{ex:gw-hk-phase}
+Niech $A=\{a_1,a_2,a_3,a_4\}$,
+$B=\{b_1,b_2,b_3,b_4\}$, a krawędzie
+tworzą dwie rozłączne drogi
+$a_1-b_1-a_2-b_2$ oraz $a_3-b_3-a_4-b_4$.
+Dla $M=\{a_2b_1,a_4b_3\}$ wolne są
+$a_1,a_3,b_2,b_4$.
+Graf $D_M$ ma dwie skierowane drogi
+$a_1\to b_1\to a_2\to b_2$
+oraz $a_3\to b_3\to a_4\to b_4$.
+Obie mają długość trzy i są najkrótsze
+dla tych źródeł i celów. Fazę
+przeprowadzamy wzdłuż obu równocześnie.
+Nowe skojarzenie
+$\{a_1b_1,a_2b_2,a_3b_3,a_4b_4\}$
+jest doskonałe, a liczność wzrosła z dwóch
+do czterech.
+\end{przyklad}
+
+\begin{center}
+\begin{tikzpicture}[font=\small,>=Stealth]
+\foreach \i/\x in {1/0,2/2.5}{
+ \pgfmathtruncatemacro{\j}{2*\i-1}
+ \pgfmathtruncatemacro{\k}{2*\i}
+ \node[circle,draw,fill=orange!12] (a\j) at (\x,0) {$a_{\j}$};
+ \node[circle,draw] (b\j) at (\x,-.85) {$b_{\j}$};
+ \node[circle,draw] (a\k) at (\x,-1.7) {$a_{\k}$};
+ \node[circle,draw,fill=orange!12] (b\k) at (\x,-2.55) {$b_{\k}$};
+ \draw[->,teal!80!black,thick] (a\j)--(b\j) (a\k)--(b\k);
+ \draw[->,blue!70!black,thick] (b\j)--(a\k);
+}
+\foreach \d/\y in {0/0,1/-.85,2/-1.7,3/-2.55}
+  \node[font=\footnotesize] at (4.1,\y) {warstwa $\d$};
+\end{tikzpicture}
+
+{\footnotesize Dwie rozłączne najkrótsze drogi
+powiększające. Niebieskie łuki odpowiadają
+krawędziom aktualnego skojarzenia i zmienią
+kierunek razem z zielonymi w jednej fazie.}
+\end{center}
+
+\begin{przyklad}[Kolejne warstwy augmentacji]
+Rozważmy graf dwudzielny z częściami
+$A=\{a_1,a_2,a_3\}$ i $B=\{b_1,b_2,b_3\}$,
+o krawędziach $a_1b_1,a_2b_1,a_2b_2,a_3b_3$.
+Dla $M=\{a_2b_1\}$ najkrótsza ścieżka
+powiększająca ma długość jeden
+($a_3-b_3$). Po jej odwróceniu skojarzenie
+ma dwie krawędzie, a najkrótszą następną
+ścieżką jest $a_1-b_1-a_2-b_2$
+długości trzy. Po drugiej fazie mamy
+skojarzenie doskonałe. Widać tu wzrost
+długości z $1$ do $3$ oraz brak dalszej
+augmentacji.
+\end{przyklad}
+
+\begin{twierdzenie}[Złożoność algorytmu Hopcrofta--Karpa]
+\label{thm:gw-hk-complexity}
+Algorytm, który zaczyna od skojarzenia
+pustego, powtarza fazy ze stwierdzenia
+\ref{prop:gw-hk-phase} aż do osiągnięcia
+$\ell(M)=+\infty$ i zwraca końcowe $M$,
+znajduje największe skojarzenie w
+skończonym grafie dwudzielnym.
+Dla $n\geq1$ wymaga czasu $O((m+n)\sqrt n)$
+i pamięci $O(m+n)$ przy reprezentacji
+list sąsiedztwa. Dla $n=0$ koszt jest stały.
+\end{twierdzenie}
+\begin{proof}
+Każda faza przy skończonym $\ell(M)$
+znajduje co najmniej jedną drogę
+powiększającą i zwiększa liczność skojarzenia.
+Po skończonej liczbie kroków nie istnieje już
+droga powiększająca. Na mocy lematu
+\ref{lem:gw-hk-path-equivalence} oraz
+twierdzenia Berge'a z rozdziału
+\ref{ch:tg-skojarzenia} skojarzenie jest
+największe.
+
+Pokażemy ograniczenie liczby faz.
+Niech $M^*$ będzie dowolnym największym
+skojarzeniem, a $M$ aktualnym skojarzeniem.
+W różnicy symetrycznej $M\triangle M^*$
+każda nieizolowana składowa jest naprzemienną
+drogą lub cyklem, jak w dowodzie twierdzenia
+Berge'a. Na każdej takiej składowej
+nadwyżka liczby krawędzi $M^*$ nad $M$
+wynosi $0$, $1$ lub $-1$. Suma nadwyżek
+wynosi $|M^*|-|M|$. Występuje więc
+co najmniej $|M^*|-|M|$ rozłącznych
+wierzchołkowo składowych będących
+drogami powiększającymi względem $M$.
+Jeżeli $M$ nie jest największe, każda
+z tych dróg ma przynajmniej $\ell(M)$
+krawędzi i $\ell(M)+1$ wierzchołków.
+Stąd
+\[
+|M^*|-|M|\leq\frac{n}{\ell(M)+1}.
+\]
+
+Na mocy lematu \ref{lem:gw-hk-progress}
+skończone wartości $\ell(M)$ rosną ściśle
+z fazy na fazę i są dodatnimi liczbami
+całkowitymi. Ustalamy $h=\lceil\sqrt n\rceil$.
+Może być co najwyżej $h$ faz, które
+zaczynają się od $\ell(M)\leq h$.
+Jeżeli algorytm kończy się wcześniej,
+otrzymujemy już oszacowanie. W przeciwnym
+razie, przy pierwszej fazie z $\ell(M)>h$,
+liczba pozostałych możliwych powiększeń
+skojarzenia o jedną krawędź wynosi
+$|M^*|-|M|\leq n/(h+1)<\sqrt n$.
+Każda dalsza faza zwiększa skojarzenie
+co najmniej o jeden, więc faz tych
+jest mniej niż $\sqrt n$. Łączna liczba
+faz wynosi $O(\sqrt n)$.
+Każda faza oraz końcowa kontrola odległości
+wymagają czasu $O(n+m)$ i pamięci $O(n+m)$
+według stwierdzenia \ref{prop:gw-hk-phase}.
+Przestrzeń roboczą wykorzystujemy ponownie
+w kolejnych fazach. Otrzymujemy
+żądaną złożoność.
+\end{proof}
+
+\section{Skojarzenia w grafach ogólnych: kwiaty i kontrakcja}
+\label{sec:gw-blossom}
+
+W grafie niedwudzielnym nie można na ogół
+ustalić dwóch części, do których wszystkie
+krawędzie naprzemienne miałyby odpowiednie
+kierunki. Nieparzyste cykle mogą oferować
+dwie naprzemienne drogi o różnych
+parzystościach do tego samego wierzchołka.
+Algorytm Edmondsa zwija specjalne nieparzyste
+cykle do pojedynczych wierzchołków i poszukuje
+ścieżek powiększających w mniejszym grafie,
+a potem rozwija uzyskane ścieżki.
+
+Po kontrakcji mogą powstawać krawędzie
+równoległe. W tej sekcji pracujemy więc
+ze skończonymi multigrafami nieskierowanymi
+bez pętli. Każda krawędź ma swój identyfikator,
+nawet jeśli ma te same końce co inna krawędź.
+Skojarzenie jest zbiorem krawędzi o parami
+rozłącznych końcach, a ścieżka powiększająca
+jest drogą prostą naprzemienną z oboma końcami
+wolnymi, określającą także tożsamość
+kolejnych krawędzi. Twierdzenie Berge'a
+z rozdziału \ref{ch:tg-skojarzenia} pozostaje
+prawdziwe w tym modelu: różnica symetryczna
+dwóch skojarzeń ma stopnie co najwyżej
+dwa, a jej nieizolowane składowe są drogami
+albo naprzemiennymi cyklami (dopuszczamy
+cykl z dwóch krawędzi równoległych).
+Taki dwukrawędziowy cykl zawiera po
+jednej krawędzi obu skojarzeń, więc nie
+zmienia bilansu dowodu. Odwrócenie
+ścieżki powiększającej zachowuje poprawność
+tak samo jak w grafie prostym, ponieważ
+jej wierzchołki nie powtarzają się.
+
+\subsection{Kwiat i jego podstawa}
+\label{sec:gw-blossom-definition}
+
+\begin{definicja}[Nieparzysty cykl naprzemienny z łodygą]
+\label{def:gw-blossom}
+Niech $M$ będzie skojarzeniem w
+multigrafie $G$. Kwiatem (ang. blossom,
+wraz z łodygą) względem $M$ nazywamy
+następującą konfigurację:
+\begin{enumerate}
+\item cykl prosty o długości $2k+1$, gdzie
+$k\geq1$, z wyróżnionym wierzchołkiem $b$,
+zwanym podstawą. Zapis cyklu ma postać
+\[
+b=v_0,\ e_1,\ v_1,\ e_2,\ldots,
+v_{2k},\ e_{2k+1},\ v_0=b,
+\]
+gdzie wierzchołki $v_0,\ldots,v_{2k}$ są
+różne, a krawędzie skojarzenia na cyklu
+to dokładnie $e_2,e_4,\ldots,e_{2k}$.
+\item droga prosta $P$ od wolnego
+wierzchołka $r$ do $b$ o parzystej
+długości $2l$ ($l\geq0$), naprzemienna
+względem $M$, której pierwsza krawędź
+(jeśli $l>0$) nie należy do $M$,
+a ostatnia należy do $M$. Droga $P$
+ma wspólny z cyklem wyłącznie wierzchołek
+$b$. Nazywamy ją łodygą. Jeśli $l=0$,
+to $r=b$ i podstawa jest wolna.
+\end{enumerate}
+Zbiór wierzchołków cyklu oznaczamy przez $C$.
+\end{definicja}
+
+Każdy wierzchołek $C\setminus\{b\}$
+jest skojarzony przez krawędź tego cyklu.
+Podstawa nie jest skojarzona wewnątrz
+$C$ i jeśli $l>0$, jest skojarzona z
+poprzednikiem na łodydze. Dlatego
+jedyną możliwą krawędzią skojarzenia
+między $C$ a $V\setminus C$ jest
+krawędź incydentna z $b$ (istnieje
+dokładnie wtedy, gdy $l>0$).
+Nie zakładamy, że podgraf indukowany
+przez $C$ zawiera tylko krawędzie
+cyklu; dodatkowe krawędzie i ich
+identyfikatory nie zmieniają powyższych
+własności skojarzenia.
+
+\begin{lemat}[Parzyste drogi wewnątrz kwiatu]
+\label{lem:gw-blossom-even-path}
+Dla każdego $x\in C$ istnieje droga
+prosta od podstawy $b$ do $x$ wewnątrz
+cyklu o parzystej długości, zaczynająca
+się krawędzią spoza $M$ i kończąca
+krawędzią z $M$ (jeżeli $x\ne b$).
+Dla $x=b$ bierzemy drogę długości zero.
+\end{lemat}
+\begin{proof}
+Dla $x\ne b$ dwie drogi wzdłuż cyklu
+od $b$ do $x$ mają długości sumujące
+się do $2k+1$, więc dokładnie jedna z
+nich ma parzystą długość.
+Obie zaczynają się krawędzią spoza $M$,
+bo $e_1,e_{2k+1}\notin M$,
+a wszystkie kolejne krawędzie na każdej
+z tych dróg występują naprzemiennie.
+Droga parzystej długości kończy się
+więc krawędzią z $M$.
+Wierzchołki są różne, gdyż pochodzą
+z fragmentu cyklu prostego.
+\end{proof}
+
+\begin{uwaga}[Wewnętrzne skojarzenie kwiatu]
+Nieparzysty cykl $C$ ma własność, że po
+usunięciu dowolnego wierzchołka $x$
+pozostaje droga o $2k$ wierzchołkach,
+na której wybór co drugiej krawędzi
+daje skojarzenie doskonałe.
+Nie oznacza to, że każdy nieparzysty
+cykl w grafie z danym skojarzeniem
+wolno kontraktować: konfiguracja
+naprzemienna, podstawa i istnienie
+łodygi do wolnego wierzchołka są
+niezbędne w dowodzie zachowania
+możliwości augmentacji.
+\end{uwaga}
+
+\subsection{Kontrakcja i rozwijanie ścieżki}
+\label{sec:gw-blossom-contraction}
+
+\begin{definicja}[Kontrakcja kwiatu]
+\label{def:gw-blossom-contract}
+Niech $C$ będzie zbiorem wierzchołków cyklu
+kwiatu względem $M$. Tworzymy nowy
+multigraf $\overline G=G/C$ o zbiorze
+wierzchołków $(V\setminus C)\cup\{\beta\}$,
+gdzie $\beta\notin V$ jest nowym
+wierzchołkiem. Każdą krawędź mającą oba
+końce w $C$ usuwamy. Dla każdej pozostałej
+krawędzi zachowujemy jej identyfikator
+i zamieniamy ewentualny koniec należący
+do $C$ na $\beta$. Zachowujemy wszystkie
+powstałe krawędzie równoległe. Dla każdej
+z nich pamiętamy jej pierwotne końce.
+Skojarzenie $\overline M$ w $\overline G$
+składa się z obrazów wszystkich
+krawędzi $M$ nieleżących w całości w $C$.
+\end{definicja}
+
+Jest to skojarzenie, ponieważ co najwyżej
+jedna krawędź $M$ ma dokładnie jeden
+koniec w $C$, a wszystkie inne z obrazu
+$M$ zachowują swoje końce. Usuwamy z $M$
+dokładnie $k$ krawędzi wewnętrznych
+cyklu (krawędzie $e_2,e_4,\ldots,e_{2k}$,
+żadna dodatkowa krawędź $M$ nie może
+łączyć dwóch skojarzonych już wierzchołków
+$C$). Wobec tego
+$|\overline M|=|M|-k$.
+Wierzchołek $\beta$ jest wolny
+wtedy i tylko wtedy, gdy podstawa $b$
+jest wolna przed kontrakcją.
+
+\begin{lemat}[Rozwijanie ścieżki powiększającej]
+\label{lem:gw-blossom-lift}
+Każda ścieżka powiększająca względem
+$\overline M$ w $\overline G$ daje
+ścieżkę powiększającą względem $M$
+w $G$. Można ją skonstruować za pomocą
+zapisanych tożsamości krawędzi i
+parzystej drogi cyklu z lematu
+\ref{lem:gw-blossom-even-path}.
+\end{lemat}
+\begin{proof}
+Niech $Q$ będzie ścieżką powiększającą
+w $\overline G$. Jeżeli nie przechodzi
+przez $\beta$, wszystkie jej krawędzie
+są oryginalnymi krawędziami poza $C$,
+a końce i przynależność do skojarzenia
+są takie same jak przed kontrakcją.
+Jest zatem już ścieżką powiększającą
+w $G$.
+
+Jeżeli $\beta$ jest końcem $Q$, to
+$\beta$ jest wolny, a zatem podstawa $b$
+też jest wolna w $G$. W razie potrzeby
+odwracamy przebieg $Q$ tak, by zaczynał
+się w $\beta$. Jego pierwsza krawędź
+jest obrazem krawędzi $xy$ spoza $M$,
+gdzie $x\in C$ i $y\notin C$.
+Zastępujemy początek $\beta$ przez
+parzystą drogę od $b$ do $x$
+i dołączamy krawędź $xy$ oraz
+resztę $Q$ poza $C$. Jeśli $x=b$,
+droga wewnętrzna ma długość zero.
+Jeśli $x\ne b$, kończy się krawędzią
+skojarzoną, po której następuje
+nieskojarzona $xy$. Otrzymana droga
+zaczyna się krawędzią nieskojarzoną,
+jest naprzemienna i ma wolne końce.
+Nie powtarza wierzchołków: wewnętrzny
+fragment jest prosty i w całości
+leży w $C$, a pozostałe wierzchołki
+$Q$ leżą poza $C$ i wszystkie są różne.
+
+Jeżeli $\beta$ jest wierzchołkiem
+wewnętrznym $Q$, jedna z dwóch
+przyległych krawędzi drogi należy do
+$\overline M$, druga nie. W razie
+potrzeby odwracamy przebieg $Q$ tak,
+by pierwsza była skojarzona, a druga
+nieskojarzona.
+Skojarzona krawędź odpowiada
+pierwotnej krawędzi $pb\in M$,
+gdzie $p\notin C$: jedyna krawędź
+skojarzona przecinająca granicę
+$C$ ma koniec $b$.
+Nieskojarzona krawędź odpowiada
+pierwotnej krawędzi $xy\notin M$
+z $x\in C$, $y\notin C$.
+Wstawiamy między $pb$ i $xy$ parzystą
+drogę $b\rightsquigarrow x$ wewnątrz
+cyklu. Jeśli nie jest pusta,
+zaczyna się nieskojarzoną krawędzią
+i kończy skojarzoną, więc ciąg
+pozostaje naprzemienny na obu
+połączeniach. Jeżeli jest pusta,
+dwie krawędzie $pb,by$ są naprzemienne
+bez dodatkowego wstawienia.
+Jak poprzednio, wnętrze rozbudowanego
+fragmentu leży w $C$ i poza nim
+pozostała część $Q$ nie powtarza
+wierzchołków. Oba końce są nadal
+wolne w $G$, zatem dostajemy
+ścieżkę powiększającą.
+\end{proof}
+
+\begin{twierdzenie}[Zachowanie augmentacji przez kontrakcję kwiatu]
+\label{thm:gw-blossom-contraction}
+Niech $C$ będzie cyklem kwiatu z łodygą
+względem skojarzenia $M$ w skończonym
+multigrafie nieskierowanym bez pętli.
+Ścieżka powiększająca względem $M$
+istnieje w $G$ wtedy i tylko wtedy,
+gdy istnieje ścieżka powiększająca
+względem $\overline M$ w $\overline G=G/C$.
+\end{twierdzenie}
+\begin{proof}
+Kierunek od skurczonego grafu do
+pierwotnego wynika z lematu
+\ref{lem:gw-blossom-lift}.
+Dla przeciwnego kierunku najpierw
+załóżmy, że podstawa $b$ jest wolna.
+Wówczas żadna krawędź skojarzenia
+nie łączy $C$ z $V\setminus C$.
+Niech $R$ będzie ścieżką powiększającą
+w $G$. Jeżeli nie przecina $C$,
+jest także ścieżką powiększającą
+w skurczonym grafie.
+Jeżeli przecina $C$, co najmniej
+jeden jej koniec leży poza $C$:
+końce są wolne i różne, a jedynym
+wolnym wierzchołkiem $C$ jest $b$.
+Zaczynamy od takiego końca $r$
+i przechodzimy wzdłuż $R$ do
+pierwszego napotkanego wierzchołka $x\in C$.
+Ostatnia krawędź tego fragmentu
+łączy wierzchołek spoza $C$ z $x$,
+więc nie należy do $M$.
+Pozostałe wierzchołki fragmentu
+leżą poza $C$ i są różne.
+Po zastąpieniu $x$ przez $\beta$
+dostajemy naprzemienną prostą
+drogę od wolnego $r$ do wolnego
+$\beta$, zaczynającą i kończącą się
+krawędziami nieskojarzonymi.
+Jest to ścieżka powiększająca
+w skurczonym grafie.
+
+Załóżmy teraz, że podstawa $b$
+jest skojarzona. Łodyga $P$ jest
+wtedy naprzemienną drogą od wolnego
+$r$ do $b$ parzystej dodatniej
+długości. Zastępujemy $M$ przez
+\[
+N=M\mathbin{\triangle}E(P).
+\]
+Jest to skojarzenie o tej samej
+liczności: każda wewnętrzna pozycja
+na łodydze ma jedną krawędź
+skojarzoną przed i po odwróceniu,
+początek $r$ staje się skojarzony,
+a koniec $b$ staje się wolny.
+Równa liczba krawędzi obu typów
+wynika z parzystej długości
+i naprzemienności. Ponieważ łodyga
+nie przecina cyklu poza $b$,
+wewnętrzne krawędzie skojarzenia
+na cyklu pozostają bez zmian.
+Cykl $C$ jest więc kwiatem
+dla $N$ o wolnej podstawie
+i łodydze długości zero.
+
+Z twierdzenia Berge'a (w wersji
+dla multigrafów uzasadnionej na
+początku sekcji) istnienie ścieżki
+powiększającej jest równoważne
+temu, że skojarzenie nie jest
+największe. Ponieważ $|N|=|M|$,
+istnienie takiej ścieżki dla $M$
+jest równoważne istnieniu jej dla $N$.
+Z udowodnionego przypadku wolnej
+podstawy otrzymujemy ścieżkę
+powiększającą dla skurczonego
+skojarzenia $\overline N$.
+Oba skurczone skojarzenia mają
+tę samą liczność:
+$|\overline N|=|N|-k=|M|-k
+=|\overline M|$.
+Ponownie stosując twierdzenie
+Berge'a w jednym i tym samym
+skurczonym grafie $\overline G$,
+wnioskujemy, że istnieje również
+ścieżka powiększająca względem
+$\overline M$. To kończy dowód.
+\end{proof}
+
+\begin{uwaga}
+W kierunku od $G$ do $G/C$ nie
+twierdzimy, że każda dana ścieżka
+powiększająca po bezpośrednim
+zwinięciu staje się ścieżką
+powiększającą w skurczonym grafie:
+może wielokrotnie przecinać cykl
+i dawać powtórzenie $\beta$.
+Twierdzenie o kontrakcji zachowuje
+istnienie augmentacji. Natomiast
+w kierunku od $G/C$ do $G$ lemat
+\ref{lem:gw-blossom-lift} konstrukcyjnie
+rozwija każdą znalezioną ścieżkę.
+\end{uwaga}
+
+\begin{przyklad}[Dlaczego łodyga jest istotna]
+\label{ex:gw-blossom-counterexample}
+Niech graf zawiera trójkąt $b,u,v$ i trzy
+dodatkowe liście: $p$ połączony tylko z $b$,
+$x$ tylko z $u$ i $y$ tylko z $v$.
+Niech $M=\{bp,uv\}$.
+Cykl $b,u,v,b$ ma wymagany układ
+naprzemienny z podstawą $b$, ale nie ma
+łodygi do wolnego wierzchołka: jedyna
+krawędź skojarzona przy $b$ to $pb$,
+a do liścia $p$ nie można dojść od
+innego wierzchołka z pominięciem $b$.
+Istnieje ścieżka powiększająca
+$x-u-v-y$, a jej odwrócenie daje
+skojarzenie doskonałe $\{bp,xu,vy\}$.
+Gdyby jednak dowolnie skurczyć cykl
+$b,u,v,b$ do $\beta$, dostalibyśmy
+gwiazdę o krawędziach
+$\beta p,\beta x,\beta y$
+ze skojarzeniem $\{\beta p\}$.
+To skojarzenie jest największe
+w tej gwieździe, więc nie ma
+ścieżki powiększającej. Kontrakcja
+cyklu naprzemiennego bez łodygi
+nie zachowuje istnienia augmentacji.
+\end{przyklad}
+
+\begin{przyklad}[Kontrakcja trójkąta z łodygą]
+\label{ex:gw-blossom-lift}
+Rozważmy graf o wierzchołkach
+$r,p,b,u,v,t$, krawędziach
+$rp,pb,bu,uv,vb,vt$ i skojarzeniu
+$M=\{pb,uv\}$.
+Cykl $(b,u,v,b)$ jest kwiatem
+o podstawie $b$ i łodydze
+$(r,p,b)$ długości dwa.
+Po kontrakcji $C=\{b,u,v\}$ do
+$\beta$ powstaje droga
+$r-p-\beta-t$, a skojarzenie
+składa się z krawędzi $p\beta$.
+Droga jest powiększająca.
+Jej fragment przechodzący przez
+$\beta$ wchodzi krawędzią
+skojarzoną $pb$ i wychodzi
+krawędzią nieskojarzoną $vt$.
+Wstawiamy parzystą drogę
+$b-u-v$ cyklu i odzyskujemy
+ścieżkę powiększającą
+$r-p-b-u-v-t$. Odwrócenie jej
+krawędzi daje skojarzenie
+doskonałe $\{rp,bu,vt\}$.
+\end{przyklad}
+
+\begin{center}
+\begin{tikzpicture}[font=\small,line cap=round]
+\node[circle,draw,fill=orange!12] (r) at (-2,0) {$r$};
+\node[circle,draw] (p) at (-1,0) {$p$};
+\node[circle,draw,fill=orange!12] (b) at (0,0) {$b$};
+\node[circle,draw] (u) at (1,1) {$u$};
+\node[circle,draw] (v) at (2,0) {$v$};
+\node[circle,draw,fill=orange!12] (t) at (3,0) {$t$};
+\draw[blue!70!black,very thick] (p)--(b) (u)--(v);
+\draw[teal!80!black,thick] (r)--(p) (b)--(u) (v)--(t);
+\draw[gray,dashed] (b)--(v);
+\draw[dashed,orange!80!black] (.99,.25) ellipse (1.35 and 1.15);
+\draw[->,thick] (.5,-1.05)--(.5,-1.7);
+\node[circle,draw,fill=orange!12] (R) at (-1.6,-2.2) {$r$};
+\node[circle,draw] (P) at (-.3,-2.2) {$p$};
+\node[circle,draw,fill=orange!12] (B) at (1.1,-2.2) {$\beta$};
+\node[circle,draw,fill=orange!12] (T) at (2.5,-2.2) {$t$};
+\draw[blue!70!black,very thick] (P)--(B);
+\draw[teal!80!black,thick] (R)--(P) (B)--(T);
+\end{tikzpicture}
+
+{\footnotesize Kontrakcja trójkąta do $\beta$.
+Niebieskie: krawędzie aktualnego skojarzenia;
+zielone: nieskojarzone krawędzie ścieżki powiększającej.
+Rozwinięcie wykorzystuje parzystą drogę $b-u-v$.}
+\end{center}
+
+\section{Algorytm Edmondsa}
+\label{sec:gw-edmonds-blossom-algorithm}
+
+\subsection{Las naprzemienny}
+\label{sec:gw-alternating-forest}
+
+Niech $G=(V,E)$ będzie skończonym
+multigrafem nieskierowanym bez pętli
+i $M$ jego skojarzeniem. Wyszukiwanie
+ścieżki powiększającej rozpoczynamy
+równocześnie od wszystkich wolnych
+wierzchołków. Utrzymujemy las ukorzeniony
+$F$, którego drzewa są parami rozłączne
+w wierzchołkach. Korzeniami są wszystkie
+wolne wierzchołki. Pozostałe oznaczone
+wierzchołki należą do jednego drzewa lasu.
+
+W każdym drzewie wymagamy następujących
+własności:
+\begin{enumerate}
+\item Krawędzie drzewa naprzemiennie
+należą i nie należą do $M$ wzdłuż drogi
+od korzenia, z pierwszą krawędzią
+spoza $M$.
+\item Wierzchołek nieparzystej głębokości
+ma dokładnie jedno dziecko, a krawędź
+do tego dziecka należy do $M$.
+Wierzchołek parzystej głębokości,
+różny od korzenia, jest skojarzony
+z rodzicem.
+\item Każdy skojarzony wierzchołek
+lasu ma swojego partnera w tym samym
+drzewie, za pomocą krawędzi drzewa.
+\end{enumerate}
+Wierzchołki parzystej głębokości
+nazywamy zewnętrznymi (oznaczenie $O$),
+nieparzystej głębokości wewnętrznymi
+(oznaczenie $I$). Nieodkryte wierzchołki
+nie mają żadnego z tych oznaczeń.
+Las początkowy składa się tylko z
+izolowanych korzeni i spełnia wszystkie
+warunki.
+
+\begin{lemat}[Rozszerzanie lasu naprzemiennego]
+\label{lem:gw-blossom-forest-grow}
+Niech $x$ będzie wierzchołkiem
+zewnętrznym w lesie $F$ i niech
+$xy\notin M$ będzie krawędzią $G$,
+przy czym $y$ jest nieodkryty.
+Wtedy $y$ jest skojarzony z
+pewnym nieodkrytym wierzchołkiem $z$.
+Można dołączyć jednocześnie $xy$ i
+$yz\in M$ do drzewa zawierającego
+$x$, nadając $y$ oznaczenie $I$
+i $z$ oznaczenie $O$, zachowując
+wszystkie trzy wymagania lasu.
+\end{lemat}
+\begin{proof}
+Wszystkie wolne wierzchołki od
+początku są korzeniami, więc
+nieodkryty $y$ musi być skojarzony.
+Jego partner $z$ także jest
+nieodkryty: gdyby należał do lasu,
+trzeci warunek wymuszałby
+przynależność $y$ do tego samego
+drzewa. Zatem dołączenie nowych
+wierzchołków $y,z$ i dwóch
+krawędzi od $x$ nie tworzy cyklu.
+Głębokość $x$ jest parzysta,
+krawędź $xy$ nieskojarzona,
+$yz$ skojarzona, więc drogi
+od korzenia pozostają naprzemienne.
+Nowy wewnętrzny wierzchołek $y$
+ma dokładnie jedno skojarzone
+dziecko $z$, które jest nowym
+zewnętrznym wierzchołkiem niebędącym
+korzeniem. Własności pozostałych
+wierzchołków nie zmieniają się.
+\end{proof}
+
+\begin{lemat}[Krawędź między dwoma wierzchołkami zewnętrznymi]
+\label{lem:gw-blossom-outer-edge}
+Niech $x,y$ będą różnymi wierzchołkami
+zewnętrznymi lasu $F$ i niech $xy\notin M$
+będzie krawędzią $G$. Zachodzi dokładnie
+jeden z dwóch przypadków:
+\begin{enumerate}
+\item Jeżeli $x,y$ leżą w różnych
+drzewach lasu, ich drogi do korzeni
+wraz z $xy$ wyznaczają ścieżkę
+powiększającą.
+\item Jeżeli leżą w tym samym drzewie,
+to ich najniższy wspólny przodek $b$
+jest wierzchołkiem zewnętrznym,
+a drogi z $b$ do $x$ i $y$ wraz z
+krawędzią $xy$ tworzą nieparzysty
+cykl kwiatu o podstawie $b$.
+Droga od korzenia do $b$ jest jego łodygą.
+\end{enumerate}
+\end{lemat}
+\begin{proof}
+W pierwszym przypadku obie drogi
+od korzeni do $x,y$ mają parzyste
+długości. Jeżeli są niepuste, rozpoczynają
+się krawędzią nieskojarzoną i kończą
+krawędzią skojarzoną. Ponieważ drzewa
+są wierzchołkowo rozłączne, przechodząc
+od pierwszego korzenia do $x$, potem
+nieskojarzoną krawędzią $xy$ i od $y$
+w odwrotnym kierunku do drugiego korzenia,
+otrzymujemy prostą naprzemienną drogę
+z dwoma różnymi wolnymi końcami.
+Gdy któraś droga ma długość zero,
+jej korzeń jest po prostu odpowiednim
+końcem krawędzi $xy$; naprzemienność
+pozostaje zachowana. Daje to augmentację.
+
+W drugim przypadku, z własności drzewa
+ukorzenionego istnieje jedyny najniższy
+wspólny przodek $b$ wierzchołków $x,y$.
+Jeżeli $b$ jest jednym z $x,y$, jest
+zewnętrzny. W przeciwnym razie obie
+drogi w dół od $b$ rozpoczynają
+się różnymi krawędziami do jego dzieci.
+Wierzchołek wewnętrzny ma dokładnie
+jedno dziecko, więc $b$ nie jest
+wewnętrzny. Zatem także w tym
+przypadku $b$ jest zewnętrzny.
+Drogi w dół od $b$ do $x$ i $y$
+mają zatem parzyste długości
+(różnice parzystych głębokości)
+i nie mają wspólnych wierzchołków
+poza $b$. Ich suma długości jest
+dodatnia, ponieważ $x\ne y$, oraz
+wynosi co najmniej dwa. Dołączając
+krawędź $xy$ nieskojarzoną, dostajemy
+cykl prosty o nieparzystej długości
+co najmniej trzy: przechodzimy
+od $b$ do $x$, następnie krawędzią
+$xy$, a potem od $y$ z powrotem
+do $b$. Krawędź $xy$ nie jest
+krawędzią drzewa, gdyż krawędzie
+drzewa łączą wierzchołki o różnych
+parzystościach głębokości.
+
+Każda z niepustych dróg od $b$
+zaczyna się krawędzią nieskojarzoną
+(od parzystej do nieparzystej głębokości),
+a kończy skojarzoną. Krawędź $xy$
+leży poza $M$. Zatem cykl ma dokładnie
+wymagany układ naprzemienny: przy
+$b$ obie krawędzie są nieskojarzone,
+a każdy inny wierzchołek cyklu
+jest skojarzony z innym wierzchołkiem
+cyklu. Jeśli jedna z dróg od $b$
+jest pusta, jedną z dwóch krawędzi
+przy $b$ jest $xy$ i także nie
+należy do $M$.
+Droga od korzenia do $b$ ma parzystą
+długość, jest naprzemienna i spotyka
+ten cykl wyłącznie w $b$.
+Jej początek jest wolny, a jeśli
+jest niepusta, ostatnia krawędź
+należy do $M$. Spełnia więc wszystkie
+warunki definicji łodygi.
+\end{proof}
+
+\begin{lemat}[Zakończenie przeszukiwania bez augmentacji]
+\label{lem:gw-blossom-no-path}
+Jeżeli las naprzemienny $F$ zawiera
+wszystkie wolne wierzchołki jako korzenie
+i każda krawędź spoza $M$ od wierzchołka zewnętrznego
+ma drugi koniec w wierzchołku wewnętrznym,
+to nie istnieje ścieżka powiększająca
+względem $M$.
+\end{lemat}
+\begin{proof}
+Przypuśćmy, że istnieje ścieżka
+powiększająca $Q$. Zaczyna się
+w wolnym wierzchołku, który jest
+korzeniem, a zatem jest zewnętrzny.
+Pierwsza krawędź jest nieskojarzona,
+więc prowadzi na mocy założenia do
+wierzchołka wewnętrznego.
+Nie może to być koniec ścieżki,
+bo każdy wierzchołek wewnętrzny
+jest skojarzony z jedynym dzieckiem
+na mocy definicji lasu.
+Kolejna krawędź ścieżki należy
+do $M$, zatem prowadzi do tego
+dziecka, które jest zewnętrzne.
+Powtarzając argument, po każdym
+parzystym kroku jesteśmy we
+wierzchołku zewnętrznym, a po
+każdym nieparzystym wewnętrznym.
+Ścieżka powiększająca kończy się
+krawędzią nieskojarzoną i ma
+nieparzystą długość, więc kończy
+się we wierzchołku wewnętrznym.
+Ten nie jest wolny, co przeczy
+definicji ścieżki powiększającej.
+\end{proof}
+
+\subsection{Wyszukanie ścieżki przez kolejne kontrakcje}
+
+\begin{twierdzenie}[Konstruktywne wyszukiwanie augmentacji]
+\label{thm:gw-edmonds-search}
+Istnieje algorytm, który dla każdego
+skończonego multigrafu nieskierowanego
+bez pętli $G$ i skojarzenia $M$
+albo znajduje ścieżkę powiększającą
+względem $M$, albo stwierdza jej brak.
+W wersji z ponownym budowaniem lasu
+po każdej kontrakcji, przy $n=|V|\geq1$,
+$m=|E|$ i reprezentacji list incydencji,
+czas wynosi $O(n(n+m))$.
+\end{twierdzenie}
+\begin{proof}
+Podajemy rekurencyjną procedurę
+$\operatorname{Augment}(G,M)$.
+
+\begin{enumerate}
+\item Tworzymy las początkowy ze
+wszystkich wolnych wierzchołków.
+Jeśli nie ma wolnych wierzchołków,
+zwracamy brak augmentacji. Kładziemy
+wszystkie wierzchołki zewnętrzne
+w kolejce do przeglądu.
+\item Dla kolejnego zewnętrznego
+wierzchołka $x$ przeglądamy
+krawędzie incydentne z $x$
+nienależące do $M$.
+Dla krawędzi $xy$ mamy trzy możliwości.
+\begin{enumerate}
+\item Jeśli $y$ jest nieodkryty, to
+zgodnie z lematem
+\ref{lem:gw-blossom-forest-grow}
+dołączamy $y$ i jego skojarzonego
+partnera $z$ do drzewa $x$,
+po czym dodajemy $z$ do kolejki
+wierzchołków zewnętrznych.
+\item Jeśli $y$ jest wewnętrzny,
+pomijamy tę krawędź i kontynuujemy.
+\item Jeśli $y$ jest zewnętrzny, stosujemy
+lemat \ref{lem:gw-blossom-outer-edge}.
+Gdy $x,y$ leżą w różnych drzewach,
+zwracamy opisaną w tym lemacie
+ścieżkę powiększającą. Gdy leżą
+w tym samym drzewie, otrzymujemy
+kwiat z łodygą. Wykonujemy
+kontrakcję cyklu do $\beta$
+i rekurencyjnie wywołujemy
+$\operatorname{Augment}(\overline G,\overline M)$,
+zaczynając od nowego lasu.
+Jeśli to wywołanie zwróci ścieżkę
+powiększającą, rozwijamy ją
+według lematu \ref{lem:gw-blossom-lift}
+i zwracamy odpowiedź w $G$.
+Jeżeli zwróci brak ścieżki,
+zwracamy brak augmentacji również
+w $G$.
+\end{enumerate}
+\item Jeśli kolejka wierzchołków
+zewnętrznych zostanie wyczerpana
+bez powstania kwiatu i bez
+znalezienia ścieżki, zwracamy
+brak augmentacji.
+\end{enumerate}
+
+Wykażemy poprawność przez indukcję
+względem $n$. Dla $n=0$ i $n=1$
+brak ścieżki powiększającej jest
+bezpośredni, a procedura nie może
+zwrócić nieistniejącej krawędzi.
+Zakładamy poprawność dla mniejszych
+grafów. Kolejne rozszerzenia
+lasu zachowują jego trzy własności
+z lematu \ref{lem:gw-blossom-forest-grow}.
+Jeżeli zwracamy ścieżkę z różnych
+drzew, jest ona powiększająca
+na mocy lematu \ref{lem:gw-blossom-outer-edge}.
+Jeżeli rekurencyjnie kontraktujemy
+kwiat, jego cykl ma $2k+1$
+wierzchołków dla $k\geq1$,
+zaś $\overline G$ ma $n-2k<n$
+wierzchołków i nadal jest
+multigrafem bez pętli. Indukcyjnie
+procedura w tym grafie jest poprawna.
+Twierdzenie \ref{thm:gw-blossom-contraction}
+uzasadnia równoważność istnienia
+augmentacji, zaś lemat
+\ref{lem:gw-blossom-lift} daje
+żądaną ścieżkę po rozwinięciu.
+Jeżeli kolejka się wyczerpuje,
+wtedy każda nieskojarzona krawędź
+od wierzchołka zewnętrznego ma
+drugi koniec wewnętrzny: na tym
+poziomie procedury oznaczenia
+nie zmieniają się, a przypadek
+nieodkrytego lub zewnętrznego końca
+zostałby obsłużony podczas przeglądu.
+Zatem lemat \ref{lem:gw-blossom-no-path}
+dowodzi nieistnienia augmentacji.
+Każdy przypadek kończy się poprawną
+odpowiedzią.
+
+Dla oszacowania kosztu zauważmy,
+że w pojedynczym wywołaniu bez
+rekurencyjnego potomka każdy
+wierzchołek zostaje odkryty co
+najwyżej raz i każda krawędź jest
+przeglądana co najwyżej z obu końców.
+Informacje o korzeniu, rodzicu,
+głębokości i partnerze skojarzenia
+można utrzymywać w tablicach.
+W przypadku krawędzi z dwoma końcami
+zewnętrznymi od razu następuje
+powrót ze znalezioną ścieżką lub
+kontrakcja. Dlatego tylko raz na
+wywołanie wyznaczamy drogi do
+korzeni i najniższego wspólnego
+przodka; wystarczy przejść po tablicach
+rodziców w czasie $O(n)$.
+Kontrakcja ze wskazaniem pierwotnych
+końców krawędzi oraz późniejsze
+rozwinięcie jednej ścieżki kosztują
+każda $O(n+m)$ (jedno przejście
+przez listy i cykl).
+Każde wywołanie ma co najwyżej jedno
+wywołanie rekurencyjne.
+Rozmiar zbioru wierzchołków maleje
+o co najmniej dwa, a liczba krawędzi
+nie rośnie (usuwamy krawędzie
+wewnątrz cyklu, pozostałe pozostają
+pojedynczymi obiektami).
+Mamy zatem co najwyżej $O(n)$
+wywołań o lokalnym koszcie $O(n+m)$.
+Wynika stąd $O(n(n+m))$ dla
+jednego wyszukania augmentacji.
+\end{proof}
+
+\begin{twierdzenie}[Poprawność i złożoność algorytmu Edmondsa]
+\label{thm:gw-edmonds-maximum}
+Rozpoczynając od skojarzenia pustego
+i powtarzając wyszukiwanie z twierdzenia
+\ref{thm:gw-edmonds-search}, za każdym
+razem odwracając znalezioną ścieżkę
+powiększającą, otrzymuje się największe
+skojarzenie w skończonym multigrafie
+nieskierowanym bez pętli.
+Przedstawiona wersja algorytmu ma czas
+$O(n^2(n+m))$ i pamięć roboczą
+$O(n(n+m))$ dla $n\geq1$, a dla pustego
+grafu koszt stały.
+\end{twierdzenie}
+\begin{proof}
+Odwrócenie każdej znalezionej ścieżki
+zachowuje poprawność skojarzenia
+i zwiększa jego moc dokładnie o jeden.
+Nie ma skojarzenia o mocy większej
+niż $\lfloor n/2\rfloor$, więc
+wykonamy co najwyżej tyle augmentacji
+oraz jedno dodatkowe wyszukanie
+bez wyniku. Na mocy poprawności
+procedury, po zakończeniu
+nie istnieje ścieżka powiększająca,
+a twierdzenie Berge'a oznacza, że
+skojarzenie jest największe.
+Łączny czas to iloczyn $O(n)$
+wyszukań i kosztu $O(n(n+m))$
+każdego z nich.
+Jeżeli przechowujemy grafy i informacje
+o odwzorowaniu krawędzi podczas wszystkich
+kontrakcji, na każdym z $O(n)$ poziomów
+potrzeba $O(n+m)$ pamięci; po zwróceniu
+wyniku pamięć można zwolnić przed
+kolejnym powiększeniem.
+Stąd oszacowanie pamięci roboczej.
+\end{proof}
+
+\begin{uwaga}[Zakres podanej złożoności]
+Twierdzenie dotyczy konkretnej,
+prostej wersji rekurencyjnej, w której
+po każdej kontrakcji budujemy las od nowa.
+Nie przypisujemy jej złożoności
+szybszych implementacji algorytmu
+Edmondsa utrzymujących i aktualizujących
+zagnieżdżone kwiaty bez odtwarzania
+całego lasu. W każdym przypadku
+konieczne jest zachowanie identyfikatorów
+oryginalnych krawędzi, inaczej
+rozwinięcie może wybrać niewłaściwy
+wierzchołek wewnętrzny kwiatu.
+\end{uwaga}
+
+\section*{Literatura i dalsze kierunki}
+\addcontentsline{toc}{section}{Literatura i dalsze kierunki}
+
+Twierdzenie o nieparzystych składowych pochodzi z pracy
+W.~T.~Tutte'a, \emph{The Factorization of Linear Graphs},
+Journal of the London Mathematical Society 22 (1947),
+107--111, DOI: \href{https://doi.org/10.1112/jlms/s1-22.2.107}{10.1112/jlms/s1-22.2.107}.
+Algorytm dwudzielny przedstawili J.~E.~Hopcroft i R.~M.~Karp,
+SIAM Journal on Computing 2 (1973), 225--231,
+DOI: \href{https://doi.org/10.1137/0202019}{10.1137/0202019}.
+Pierwotna praca J.~Edmondsa, \emph{Paths, Trees, and Flowers},
+Canadian Journal of Mathematics 17 (1965), 449--467,
+DOI: \href{https://doi.org/10.4153/CJM-1965-045-4}{10.4153/CJM-1965-045-4},
+wprowadza konstrukcję kwiatów i metodę ich kontrakcji.
+Formalny dowód poprawności algorytmu kontrakcji przedstawili
+M.~Abdulaziz i K.~Mehlhorn, Journal of Automated Reasoning
+70, art.~2 (2026),
+DOI: \href{https://doi.org/10.1007/s10817-026-09747-y}{10.1007/s10817-026-09747-y}.
+
+W rozdziale wyprowadziliśmy wszystkie użyte kryteria
+i kroki algorytmiczne w przyjętym modelu, a nie
+przyjmowaliśmy wymienionych prac jako zastępstwa
+dowodów. Następnym problemem jest optymalizacja
+skojarzeń z rzeczywistymi wagami krawędzi,
+w szczególności zadanie minimalnego kosztu
+przydziału w grafie dwudzielnym.

@@ -1,0 +1,5 @@
+# AL-04 — wyodrębnienie dowodu drugiej stabilizacji lokalnej
+
+Niniejszy zapis wydziela **już wykonany** drugi czysty odczyt lokalny z raportu [AL-01–04 — zakończenie merytoryczne](2026-12-06-AL-01-04-mathematical-closure.md), commit be3b61a7079c23ae6f2529a38b19af2f47a128c7. Nie jest nowym odczytem i nie zwiększa liczby audytów. Odczyt ten wykonano przed odrębnym sceptycznym odczytem pełnego AL-04, opisanym w tym samym raporcie.
+
+Blob c075855bcf6add675869b2af83c5b8c16e26f6ca. Sprawdzono thm:lin4-wspolrzedne-macierz (jednoznaczność obu kierunków, także w wymiarze zerowym), thm:lin4-hom-mat (liniowa bijekcja i zachowanie wymiaru), cor:lin4-kryteria-kolumn (jądro i kryterium kolumn), prz:lin4-zmiana-wspolrzednych (oba iloczyny i współrzędne). Bez koniecznych poprawek. Lokalnie 2/2; niezmieniony zakres 2/2 zachowany na podstawie dwóch wcześniejszych odczytów, których zakres określają raporty AL-01-local-stabilization-01-AL-02-skeptical-AL-03-stabilization-02-AL-04-repair.md oraz AL-01-local-stabilization-02-AL-03-skeptical-AL-04-stabilization.md. Odrębny pełny sceptyczny odbiór pozostaje udokumentowany w raporcie zamknięcia merytorycznego.

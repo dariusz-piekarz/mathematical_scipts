@@ -1,0 +1,3 @@
+# ANI2-12 — ponowny audyt dowodowy i językowy
+
+Blob 1c1d035dfb38bb654572530aa1e2c2c40abc1514; 9 dowodów, 1 przykładów. Sprawdzono algebrę splotu, pełne zakresy wykładników nierówności Younga i ostrość, przybliżoną jedynkę, splot i transformację Fouriera, lemat Riemanna–Lebesgue'a, nierówność Hausdorffa–Younga i dokładną normę operatora na L^2. Uzupełniono samodzielny dowód łączności z potrójnej całki bezwzględnej i Fubiniego (bez odwołania do HA), dowód regularności splotu dla sprzężonych wykładników wraz z przypadkiem brzegowym. 7683 dokładne kontrole PASS; kanon i kopia identyczne; siedem stron diagnostycznych sprawdzonych wizualnie bez przepełnień i brakujących znaków.

@@ -1,0 +1,16 @@
+<!doctype html><html lang="pl"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><style>*{box-sizing:border-box}body{margin:0;background:#fff;color:#202a36;font:18px system-ui,sans-serif}main{max-width:1000px;margin:auto;padding:16px}label{display:block;font-weight:600;margin:8px 0}input[type=range]{width:100%;accent-color:#1458a0}select{font:inherit;padding:8px}#readout{padding:10px 0;font-weight:600;min-height:48px}#chart{height:clamp(470px,67vh,680px)}#chart>div{height:100%} @media(max-width:500px){main{padding:8px}#chart{height:530px}}</style><main><label for="n">Liczba składników</label><select id="n"><option >1</option><option >2</option><option >3</option><option selected>4</option><option >5</option><option >6</option><option >7</option><option >8</option><option >9</option><option >10</option></select><div id="readout" aria-live="polite"></div><div id="chart"><div>                        <script type="text/javascript">window.PlotlyConfig = {MathJaxConfig: 'local'};</script>
+        <script src="plotly-3.3.1.min.js"></script>
+                <div id="plot" class="plotly-graph-div" style="height:100%; width:100%;"></div>            <script src="am1_20_takagi_data.js"></script>
+<script>
+(async () => {
+  const packed = Uint8Array.from(atob(window.atlasFractalPlot), c => c.charCodeAt(0));
+  delete window.atlasFractalPlot;
+  const decoded = new Blob([packed]).stream().pipeThrough(new DecompressionStream('gzip'));
+  const [id, data, layout, config] = await new Response(decoded).json();
+  await Plotly.newPlot(id, data, layout, config);
+  const n=document.getElementById('n'),p=document.getElementById('plot'),r=document.getElementById('readout');function update(){let N=+n.value,y=p.data[0].x.map(t=>{let s=0;for(let k=0;k<N;k++){let v=2**k*t;s+=Math.abs(v-Math.round(v))/2**k;}return s;});Plotly.restyle(p,{y:[y],name:[`T${N}`]},[0]);r.textContent=`${N} składników | oszacowanie reszty szeregu: ≤ ${(2**(-N)).toPrecision(4)}`;}n.onchange=update;update();
+})().catch(error => {
+  console.error(error);
+  document.getElementById('plot').textContent = 'Nie udało się wczytać wykresu.';
+});
+</script></html>

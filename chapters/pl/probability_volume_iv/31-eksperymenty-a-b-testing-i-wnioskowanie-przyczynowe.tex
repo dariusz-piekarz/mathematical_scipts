@@ -1,10 +1,11 @@
-\chapter{Eksperymenty, A/B testing i wnioskowanie przyczynowe}
+\chapter{Eksperymenty, testy A/B i wnioskowanie przyczynowe}
 \label{ch:causal-ab}
-\paragraph{Powiązania i odsyłacze.} Podstawy testowania i wielokrotności znajdziesz w rozdziałach~\ref{ch:testing} i~\ref{ch:multiple-testing}; regresję do korekty zmiennych w rozdziale~\ref{ch:linear-regression}.
+\providecommand{\atlasref}[2]{#2}
+\paragraph{Powiązania i odsyłacze.} Podstawy testowania i wielokrotności przedstawiono w rozdziałach~\ref{ch:testing} i~\ref{ch:multiple-testing}; regresję do korekty zmiennych w rozdziale~\ref{ch:linear-regression}.
 
 
 \section{Od związku statystycznego do efektu działania}
-W badaniu obserwacyjnym pacjenci przyjmujący nowy lek mogą różnić się od pozostałych wiekiem, stanem zdrowia i dostępem do opieki. Samo porównanie ich wyników nie musi zatem mierzyć działania leku. Podobny problem występuje w A/B testingu: użytkownicy, którzy sami włączyli nową funkcję, mogą być bardziej aktywni już \emph{przed} jej włączeniem. Wnioskowanie przyczynowe pyta o wynik, jaki wystąpiłby u tej samej jednostki po zastosowaniu różnych, jasno określonych działań.
+W badaniu obserwacyjnym pacjenci przyjmujący nowy lek mogą różnić się od pozostałych wiekiem, stanem zdrowia i dostępem do opieki. Samo porównanie ich wyników nie musi zatem mierzyć działania leku. Podobny problem występuje w testach A/B: użytkownicy, którzy sami aktywowali nową funkcję, mogą być bardziej aktywni już \emph{przed} jej aktywacją. Wnioskowanie przyczynowe pyta o wynik, jaki wystąpiłby u tej samej jednostki po zastosowaniu różnych, jasno określonych działań.
 
 \begin{definicja}[Wyniki potencjalne, spójność i jednostka eksperymentu]\label{def:potential-outcomes}
 Niech $i=1,\ldots,N$ numeruje ustalone jednostki. Dla każdej jednostki definiujemy dwie \emph{ustalone} wartości potencjalne $Y_i(0),Y_i(1)\in\R$: wyniki odpowiednio bez interwencji i z interwencją. Zmienna $A_i\in\{0,1\}$ oznacza przydział, a obserwowany wynik spełnia warunek \emph{spójności}
@@ -42,9 +43,44 @@ gdzie $\E_A,\Var_A$ oznaczają wartość oczekiwaną i wariancję wyłącznie wz
 \begin{proof}
 Dla każdego $i$ prawdopodobieństwo $A_i=1$ wynosi $n_1/N$, więc liniowość wartości oczekiwanej daje $\E_A[n_1^{-1}\sum_i A_iY_i(1)]=\bar Y(1)$ i analogicznie $\E_A[n_0^{-1}\sum_i(1-A_i)Y_i(0)]=\bar Y(0)$.
 
-Dla ustalonego wektora liczb $u=(u_1,\ldots,u_N)$ z wariancją skończonopopulacyjną $S_u^2$, średnia w losowej próbie bez zwracania o liczności $m$ ma wariancję $(m^{-1}-N^{-1})S_u^2$. Ponadto, dla dwóch wektorów $u,v$, kowariancja średniej $u$ w grupie losowo wybranej i średniej $v$ w grupie dopełniającej wynosi $-S_{uv}/N$, gdzie $S_{uv}=(N-1)^{-1}\sum_i(u_i-\bar u)(v_i-\bar v)$. Ostatni wzór wynika z $\Cov_A(A_i,1-A_j)=-(n_1n_0/N^2)$ dla $i=j$ i $n_1n_0/[N^2(N-1)]$ dla $i\ne j$, po rozwinięciu podwójnej sumy. Otrzymujemy
-$\Var_A(\widehat\tau)=(n_1^{-1}-N^{-1})S_1^2+(n_0^{-1}-N^{-1})S_0^2+2S_{10}/N$.
-Ponieważ $S_\tau^2=S_1^2+S_0^2-2S_{10}$, wynika teza.
+Dla $i\ne j$ mamy
+$\E_A(A_iA_j)=n_1(n_1-1)/(N(N-1))$.
+Zatem przy oznaczeniu $c=n_1n_0/N^2$
+$\Var_A(A_i)=c$, a $\Cov_A(A_i,A_j)=-c/(N-1)$.
+Niech $u_i^\circ=u_i-\bar u$, $v_i^\circ=v_i-\bar v$,
+gdzie średnie dotyczą całej skończonej populacji;
+niech $S_{uv}=(N-1)^{-1}\sum_i u_i^\circ v_i^\circ$.
+Dla $u$ udział średniej populacyjnej w średniej z grupy
+nie jest losowy, gdyż $\sum_i A_i=n_1$. Ponieważ
+$\sum_i u_i^\circ=0$,
+$\sum_{i\ne j}u_i^\circ u_j^\circ=-\sum_i(u_i^\circ)^2$.
+Stąd
+\[
+ \begin{aligned}
+ \Var_A\left(\frac1{n_1}\sum_i A_i u_i\right)
+ &=\frac{c}{n_1^2}\left(1+\frac1{N-1}\right)
+       \sum_i(u_i^\circ)^2\\
+ &=\left(\frac1{n_1}-\frac1N\right)S_u^2.
+ \end{aligned}
+\]
+Analogicznie dla grupy $0$. Dla dwóch średnich
+w grupach dopełniających wykorzystujemy
+$\Cov_A(A_i,1-A_j)=-\Cov_A(A_i,A_j)$; ponieważ
+$\sum_{i\ne j}u_i^\circ v_j^\circ=-\sum_i u_i^\circ v_i^\circ$,
+\[
+ \Cov_A\left(\frac1{n_1}\sum_i A_i u_i,
+             \frac1{n_0}\sum_j(1-A_j)v_j\right)
+ =-\frac{c}{n_1n_0}\frac N{N-1}
+       \sum_i u_i^\circ v_i^\circ=-\frac{S_{uv}}N.
+\]
+Podstawiając $u_i=Y_i(1)$ i $v_i=Y_i(0)$:
+\[
+ \Var_A(\widehat\tau)
+ =\left(\frac1{n_1}-\frac1N\right)S_1^2+
+  \left(\frac1{n_0}-\frac1N\right)S_0^2+\frac{2S_{10}}N.
+\]
+Z rozwinięcia kwadratu $S_\tau^2=S_1^2+S_0^2-2S_{10}$.
+To kończy dowód.
 \end{proof}
 
 \begin{wniosek}[Konserwatywna ocena niepewności]\label{cor:neyman-se}
@@ -52,12 +88,152 @@ W planie~\ref{def:complete-randomization} niech $s_a^2$ będzie wariancją z mia
 $\widehat V_N=s_1^2/n_1+s_0^2/n_0$ spełnia $\E_A\widehat V_N=\Var_A(\widehat\tau)+S_\tau^2/N\ge\Var_A(\widehat\tau)$.
 \end{wniosek}
 \begin{proof}
-Każda grupa jest próbą prostą bez zwracania z odpowiedniego skończonego zbioru wyników potencjalnych, więc $\E_As_a^2=S_a^2$. Podstawiamy do twierdzenia~\ref{thm:neyman-variance}.
+Niech $J$ będzie jednostajnym zbiorem $m=n_a$ indeksów.
+Dla liczb $u_i=Y_i(a)$ wariancja w próbie spełnia
+\[
+ s^2=\frac1{m(m-1)}\sum_{i<j,\ i,j\in J}(u_i-u_j)^2.
+\]
+Istotnie, suma różnic po parach wynosi
+$m\sum_{i\in J}(u_i-\bar u_J)^2$ przez rozwinięcie
+kwadratów. Każda para jest w $J$ z prawdopodobieństwem
+$m(m-1)/(N(N-1))$. Liniowość wartości oczekiwanej
+i ta sama identyczność dla całej populacji daje
+$\E_A s^2= [N(N-1)]^{-1}\sum_{i<j}(u_i-u_j)^2
+=S_u^2$. Stosujemy ten rachunek do obu grup
+i podstawiamy wyniki do twierdzenia~\ref{thm:neyman-variance}.
 \end{proof}
 
 \begin{uwaga}[Czego nie obiecuje ten wniosek?]
 Konserwatywność zachodzi dla \emph{wartości oczekiwanej estymatora wariancji}, nie stanowi automatycznej dokładnej gwarancji pokrycia dowolnego przedziału $\widehat\tau\pm z_{1-\alpha/2}\sqrt{\widehat V_N}$ przy małym $N$. Przedziały normalne wymagają odpowiednich warunków asymptotycznych. Ponadto, gdy skutki indywidualne nie są jednakowe, $S_\tau^2$ nie jest identyfikowalne z samej pojedynczej realizacji randomizacji.
 \end{uwaga}
+
+\begin{twierdzenie}[Randomizacja w niezależnych warstwach]
+Niech ustalona populacja będzie podzielona na $H$
+rozłącznych warstw o licznościach $N_h$, $\sum_hN_h=N$.
+W warstwie $h$ wykonujemy niezależną pełną randomizację
+z dodatnimi licznościami $n_{1h},n_{0h}\ge2$ i
+$n_{1h}+n_{0h}=N_h$.
+Oznaczmy przez $\widehat\tau_h$ różnicę średnich i
+przez $\tau_h$ średni efekt w warstwie. Wtedy
+\[
+ \widehat\tau_{str}=\sum_h\frac{N_h}{N}\widehat\tau_h,
+ \quad
+ \Var_A(\widehat\tau_{str})=\sum_h\frac{N_h^2}{N^2}
+ \left(\frac{S_{1h}^2}{n_{1h}}+\frac{S_{0h}^2}{n_{0h}}
+                 -\frac{S_{\tau h}^2}{N_h}\right)
+\]
+oraz $\E_A\widehat\tau_{str}=\tau_N$.
+\end{twierdzenie}
+\begin{proof}
+Z twierdzenia~\ref{thm:neyman-variance} w każdej
+warstwie $\widehat\tau_h$ jest nieobciążona dla $\tau_h$
+i ma wskazaną warstwową wariancję. Średnia
+$\sum_h(N_h/N)\tau_h$ jest średnią wszystkich
+efektów indywidualnych, czyli $\tau_N$.
+Niezależna randomizacja warstw daje niezależność
+estymatorów warstwowych; dlatego wariancja ważonej
+sumy jest sumą wariancji pomnożonych przez kwadraty wag.
+\end{proof}
+
+\begin{stwierdzenie}[Najmniejsza wariancja przy doborze liczności grup]
+W pełnej randomizacji, przy $S_1,S_0>0$ i
+ustalonym $N=n_0+n_1$, minimum wariancji Neymana
+w ciągłej relaksacji $0<n_1<N$ osiąga się przy
+$n_1/N=S_1/(S_1+S_0)$.
+\end{stwierdzenie}
+\begin{proof}
+Wyraz $-S_\tau^2/N$ nie zależy od liczności grup.
+Funkcja $f(x)=S_1^2/x+S_0^2/(N-x)$ dla $0<x<N$
+ma pochodną $-S_1^2/x^2+S_0^2/(N-x)^2$ i dodatnią
+drugą pochodną $2S_1^2/x^3+2S_0^2/(N-x)^3$.
+Jedyny punkt zerowania pochodnej to
+$S_1/x=S_0/(N-x)$, czyli podana proporcja.
+Dla całkowitych liczności z dopuszczalnego przedziału
+wystarcza porównać sąsiadujące liczby całkowite wokół
+minimum (lub najbliższy dopuszczalny brzeg), gdyż
+funkcja maleje przed minimum i rośnie po nim.
+\end{proof}
+Wielkości $S_a$ są zwykle nieznane przed eksperymentem,
+więc zasada doboru proporcji wymaga planistycznych
+oszacowań tych wariancji.
+
+\begin{stwierdzenie}[Estymator Horvitza--Thompsona przy nierównych prawdopodobieństwach]
+Dla ustalonych wyników potencjalnych niech
+$\pi_{ia}=\Prob(A_i=a)>0$ dla $a=0,1$, bez wymagania
+niezależności przydziałów. Wtedy
+\[
+ \widehat\tau_{HT}=\frac1N\sum_{i=1}^N
+ \left(\frac{A_iY_i^{\mathrm{obs}}}{\pi_{i1}}-
+ \frac{(1-A_i)Y_i^{\mathrm{obs}}}{\pi_{i0}}\right)
+\]
+jest nieobciążony dla $\tau_N$.
+Jeżeli $\pi_{ia,jb}=\Prob(A_i=a,A_j=b)$ i
+$c_{ia}=(-1)^{1-a}Y_i(a)$, to dokładna wariancja to
+\[
+ \Var_A(\widehat\tau_{HT})=\frac1{N^2}
+ \sum_{i,j=1}^N\sum_{a,b=0}^1 c_{ia}c_{jb}
+ \frac{\pi_{ia,jb}-\pi_{ia}\pi_{jb}}{\pi_{ia}\pi_{jb}}.
+\]
+Dla niezależnych przydziałów Bernoulliego o
+$\pi_{i1}=e_i$, $\pi_{i0}=1-e_i$, otrzymujemy
+\[
+ \Var_A(\widehat\tau_{HT})
+ =\frac1{N^2}\sum_i e_i(1-e_i)
+    \left(\frac{Y_i(1)}{e_i}+\frac{Y_i(0)}{1-e_i}\right)^2.
+\]
+\end{stwierdzenie}
+\begin{proof}
+Ze spójności $\ind{\{A_i=a\}}Y_i^{\mathrm{obs}}
+=\ind{\{A_i=a\}}Y_i(a)$.
+Wartość oczekiwana każdego ilorazu wskaźnika
+i jego prawdopodobieństwa jest jeden.
+To daje nieobciążoność przez liniowość.
+Rozwijając wariancję sumy, korzystamy z
+$\Cov(\ind{\{A_i=a\}},\ind{\{A_j=b\}})
+=\pi_{ia,jb}-\pi_{ia}\pi_{jb}$; wzór obejmuje
+również $i=j$ (dla $a\ne b$ wspólna inkluzja ma
+prawdopodobieństwo zero). Dla niezależnych przydziałów
+między jednostkami składniki różnych $i$ nie mają
+kowariancji. Składnik jednostki jest równy
+$A_i(Y_i(1)/e_i+Y_i(0)/(1-e_i))-Y_i(0)/(1-e_i)$,
+więc jego wariancja to żądany składnik.
+\end{proof}
+
+\begin{twierdzenie}[Asymptotyka eksperymentu w modelu nadpopulacji]
+Niech pary $(Y_i(0),Y_i(1))$ będą niezależne o
+jednakowym rozkładzie, o skończonych drugich momentach.
+Niezależnie od nich losujemy pełną randomizację
+o licznościach $n_1,n_0$, gdzie $N=n_0+n_1\to\infty$,
+$n_a/N\to\lambda_a\in(0,1)$.
+Niech $\sigma_a^2=\Var(Y_1(a))$ i
+$\sigma_1^2/\lambda_1+\sigma_0^2/\lambda_0>0$.
+Wtedy bezwarunkowo
+\[
+ \sqrt N(\widehat\tau-\mathrm{ATE})
+ \Rightarrow\Normal\left(0,\frac{\sigma_1^2}{\lambda_1}
+ +\frac{\sigma_0^2}{\lambda_0}\right),
+\]
+a $N\widehat V_N\to\sigma_1^2/\lambda_1+
+\sigma_0^2/\lambda_0$ w prawdopodobieństwie.
+\end{twierdzenie}
+\begin{proof}
+Warunkowo względem danego wektora przydziałów, wyniki
+wybranych różnych jednostek są niezależne, w grupie
+$a$ mają ten sam rozkład $Y(a)$. Rozkład obu grup
+po uporządkowaniu ich indeksów jest iloczynem
+$P_1^{\otimes n_1}\otimes P_0^{\otimes n_0}$,
+który nie zależy od przydziału. Tak więc również
+bezwarunkowo grupy są niezależnymi próbami
+z tych rozkładów. Stosujemy CTG dla obu średnich,
+niezależność i Slutsky'ego z granicami proporcji,
+uzyskując pierwszą tezę. Prawo wielkich liczb
+dla pierwszych i drugich momentów daje
+$s_a^2\to\sigma_a^2$ w prawdopodobieństwie i drugą tezę.
+\end{proof}
+Jest to wynik bezwarunkowy dla losowej populacji,
+nie dowód warunkowego CTG w ustalonej populacji
+skończonej z samej randomizacji. W tym drugim
+modelu potrzebne są inne założenia asymptotyczne.
 
 \section{Dokładny test randomizacyjny i dwa różne rodzaje hipotezy zerowej}
 \begin{definicja}[Hipoteza ostra Fishera]\label{def:fisher-sharp}
@@ -76,14 +252,68 @@ Niech $M=|\mathcal W|$ i uszeregujmy możliwe wartości statystyki nierosnąco, 
 \end{proof}
 
 \begin{przyklad}[Mały eksperyment: wszystkie przydziały]
-Dla $N=6$ i $n_1=n_0=3$ jest $\binom63=20$ dopuszczalnych przydziałów. Po zapisaniu wyników możemy dla każdego przydziału obliczyć różnicę średnich. Jeżeli obserwowana wartość bezwzględna jest co najmniej tak duża jak w dwóch spośród dwudziestu przydziałów (wliczając obserwowany), dokładna dwustronna wartość p wynosi $2/20=0{,}1$. Nie należy tutaj wstawiać dowolnego asymptotycznego rozkładu t: rozkład randomizacyjny jest dostępny z samego planu eksperymentu.
+Dla $N=6$ i $n_1=n_0=3$ jest $\binom63=20$ dopuszczalnych przydziałów. Po zapisaniu wyników możemy dla każdego przydziału obliczyć różnicę średnich. Jeżeli dokładnie dwa spośród dwudziestu przydziałów dają wartość bezwzględną nie mniejszą niż obserwowana (wliczając obserwowany), dokładna dwustronna wartość p wynosi $2/20=0{,}1$. Nie należy tutaj wstawiać dowolnego asymptotycznego rozkładu t: rozkład randomizacyjny jest dostępny z samego planu eksperymentu.
 \end{przyklad}
+
+\begin{wniosek}[Odwrócenie testu stałego efektu]
+Dla ustalonego $t\in\R$ i ostrej hipotezy
+$H_t:Y_i(1)=Y_i(0)+t$ dla każdego $i$ określamy
+$y_i^{(t)}=Y_i^{\mathrm{obs}}-A_it$.
+Stosując do tego wektora test z twierdzenia
+\ref{thm:fisher-exact}, otrzymujemy poprawną
+wartość p $p_t$. Zbiór $C=\{t:p_t>\alpha\}$ ma
+pokrycie co najmniej $1-\alpha$ dla wspólnego
+stałego efektu. Nie musi być przedziałem.
+\end{wniosek}
+\begin{proof}
+Pod $H_t$ skorygowany wektor jest dokładnie
+ustalonym wektorem wyników kontrolnych
+$(Y_i(0))_i$, niezależnie od randomizacji.
+Tak więc poprzedni dowód dokładnego poziomu
+stosuje się bez zmiany. Jeżeli prawdziwy wspólny
+efekt wynosi $t_0$, to
+$\Prob_A(t_0\notin C)=\Prob_A(p_{t_0}\le\alpha)\le\alpha$.
+Nie wynika stąd analogiczne pokrycie średniego efektu
+przy różnych efektach indywidualnych.
+\end{proof}
 
 \begin{uwaga}[Ostra hipoteza a brak średniego efektu]
 Dokładność testu~\ref{thm:fisher-exact} dotyczy $H_0^{\mathrm F}$, a nie automatycznie $H_0^{\mathrm N}$. Przy zróżnicowanych efektach indywidualnych średni efekt może być zerowy, chociaż hipoteza ostra jest fałszywa. Trzeba rozdzielać pytanie „czy żadnej jednostce interwencja nie pomogła ani nie zaszkodziła?” od pytania „czy przeciętny efekt wynosi zero?”.
 \end{uwaga}
 
-\section{A/B testing: projekt, moc i pułapki sekwencyjnego oglądania danych}
+\begin{przyklad}[Ostra kalibracja nie kontroluje automatycznie hipotezy słabej]
+Niech $N=6$, $n_1=2$, $n_0=4$ oraz
+\[
+ \begin{aligned}
+ Y(0)&=(-5,3,2,-1,-1,4),\\
+ Y(1)&=(-12,6,-3,-8,-1,20).
+ \end{aligned}
+\]
+Wtedy efekty indywidualne to $(-7,3,-5,-7,0,16)$ i
+ich suma jest zerowa. Dla każdej rzeczywistej pary
+leczonych jednostek $J$ tworzymy wektor obserwowany
+$y^{(J)}$ i kalibrujemy statystykę
+wartości bezwzględnej różnicy średnich tak, jakby
+hipoteza ostra zachodziła. Każdy z $15$ przydziałów
+jest jednakowo prawdopodobny. Dla hipotetycznej
+pary $K$ wartość statystyki to
+$|3\sum_{i\in K}y_i^{(J)}-\sum_i y_i^{(J)}|/4$.
+Liczby par $K$, dla których ta wartość jest
+nie mniejsza niż dla $K=J$, przy kolejności
+$(12,13,14,15,16,23,24,25,26,34,35,36,45,46,56)$
+wynoszą odpowiednio
+\[
+ (10,1,1,2,10,11,14,9,1,3,10,4,4,10,4).
+\]
+Jest to pełna enumeracja według powyższego wzoru.
+Dla nominalnego poziomu $0{,}1$ odrzucamy wtedy
+i tylko wtedy, gdy licznik p jest równy jeden,
+czyli przy trzech z piętnastu rzeczywistych przydziałów.
+Zatem prawdziwy błąd I rodzaju dla hipotezy słabej
+w tej populacji wynosi $3/15=0{,}2>0{,}1$.
+\end{przyklad}
+
+\section{Testy A/B: projekt, moc i pułapki sekwencyjnego oglądania danych}
 \begin{przyklad}[Projekt eksperymentu na odsetku konwersji]
 Niech konwersja będzie zmienną Bernoulliego, $p_0,p_1\in(0,1)$ oznaczają prawdopodobieństwa odpowiednio w grupie kontrolnej i testowej, a $\Delta=p_1-p_0$ jest efektem na skali bezwzględnej. W modelu dwóch niezależnych prób po $m$ osób, z rozkładów Bernoulliego, $\widehat\Delta=\widehat p_1-\widehat p_0$ ma wariancję $p_1(1-p_1)/m+p_0(1-p_0)/m$. Przybliżony przedział poziomu $1-\alpha$ to $\widehat\Delta\pm z_{1-\alpha/2}\sqrt{\widehat p_1(1-\widehat p_1)/m+\widehat p_0(1-\widehat p_0)/m}$. Dla niewielu konwersji należy rozważyć przedział oparty na wynikach dwóch przedziałów Wilsona lub metodę dokładniejszą, zamiast bezkrytycznie używać Walda.
 \end{przyklad}
@@ -96,8 +326,69 @@ Jeżeli planujemy dwie niezależne próby Bernoulliego po $m$ obserwacji, chcemy
 Wzór jest heurystycznym przybliżeniem planistycznym, a nie dokładną gwarancją przy skończonym $m$.
 \end{stwierdzenie}
 \begin{proof}
-W przybliżeniu $\widehat\Delta\sim\Normal(\Delta,v/m)$. Dla testu dwustronnego odrzucenie następuje w przybliżeniu wtedy, gdy $|\widehat\Delta|$ przekroczy próg równy $z_{1-\alpha/2}$ razy zakładany błąd standardowy. Zignorowanie mniejszego ogona w rozkładzie przesuniętym daje równanie $|\Delta|\sqrt{m/v}\approx z_{1-\alpha/2}+z_{1-\beta}$. Po podniesieniu do kwadratu otrzymujemy wzór. Dokładne planowanie powinno uwzględnić wariancję pod hipotezą zerową, rozkład testowy, dyskretność danych i zamierzony schemat analiz.
+W przybliżeniu $\widehat\Delta\sim\Normal(\Delta,v/m)$. Dla testu dwustronnego odrzucenie następuje w przybliżeniu wtedy, gdy $|\widehat\Delta|$ przekroczy próg równy $z_{1-\alpha/2}$ razy zakładany błąd standardowy. Pominięcie mniejszego ogona w rozkładzie przesuniętym daje równanie $|\Delta|\sqrt{m/v}\approx z_{1-\alpha/2}+z_{1-\beta}$. Po podniesieniu do kwadratu otrzymujemy wzór. Dokładne planowanie powinno uwzględnić wariancję pod hipotezą zerową, rozkład testowy, dyskretność danych i zamierzony schemat analiz.
 \end{proof}
+
+W przybliżeniu wykorzystującym próg pod hipotezą
+zerową z wariancją $v_0/m$ i rozkład alternatywy
+z wariancją $v_1/m$ obliczenie z poprzedniego
+dowodu przyjmuje postać
+$|\Delta|\sqrt m\approx z_{1-\alpha/2}\sqrt{v_0}
++z_{1-\beta}\sqrt{v_1}$, czyli
+\[
+ m\approx\frac{(z_{1-\alpha/2}\sqrt{v_0}
+                 +z_{1-\beta}\sqrt{v_1})^2}{\Delta^2}.
+\]
+Dla planowania testu ze wspólną estymowaną proporcją
+przy równych licznościach typowo $v_0=2\bar p(1-\bar p)$,
+$\bar p=(p_0+p_1)/2$, natomiast
+$v_1=p_0(1-p_0)+p_1(1-p_1)$.
+W obu wzorach przybliżonych pomijamy mniejszy ogon;
+nie stanowią one ścisłej gwarancji osiągnięcia mocy.
+
+\begin{stwierdzenie}[Dokładna moc przy warunkowym teście dwóch odsetków]
+Niech $B_0\sim\Bin(m_0,p_0)$ i $B_1\sim\Bin(m_1,p_1)$
+będą niezależne, $m_a\ge1$. Pod hipotezą $p_0=p_1$
+warunkowo względem $B_0+B_1=t$, $B_1$ ma rozkład
+hipergeometryczny
+\[
+ h_t(b)=\frac{\binom{m_1}{b}\binom{m_0}{t-b}}
+                {\binom{m_0+m_1}{t}}
+\]
+na dopuszczalnych licznikach $\max(0,t-m_0)\le b\le\min(t,m_1)$.
+Niech $R_t$ będzie zbiorem odrzuceń warunkowego
+testu dwustronnego, dobranym tak, że
+$\sum_{b\in R_t}h_t(b)\le\alpha$.
+Wtedy test ma bezwarunkowo poziom co najwyżej $\alpha$,
+a jego dokładna moc przy $p_0,p_1$ wynosi
+\[
+ \sum_{a=0}^{m_0}\sum_{b=0}^{m_1}
+ \ind{\{b\in R_{a+b}\}}
+ \binom{m_0}{a}p_0^a(1-p_0)^{m_0-a}
+ \binom{m_1}{b}p_1^b(1-p_1)^{m_1-b}.
+\]
+\end{stwierdzenie}
+\begin{proof}
+Przy wspólnym $p\in(0,1)$ prawdopodobieństwo
+$(B_0,B_1)=(t-b,b)$ wynosi
+$\binom{m_0}{t-b}\binom{m_1}{b}p^t(1-p)^{m_0+m_1-t}$.
+Suma po dopuszczalnych $b$ jest iloczynem
+$\binom{m_0+m_1}{t}$ i wspólnego czynnika
+(identyczność Vandermonde'a z liczenia wyboru $t$
+elementów z dwóch rozłącznych zbiorów).
+Dzieląc otrzymujemy rozkład warunkowy. Uśrednienie
+warunkowego prawdopodobieństwa odrzucenia daje
+poziom nieprzekraczający $\alpha$, a przy $p=0,1$
+warunkowy rozkład jest zdegenerowany i wniosek
+pozostaje ważny. Pod alternatywą sumujemy
+prawdopodobieństwa niezależnych par liczników,
+dla których test odrzuca. To daje formułę mocy.
+\end{proof}
+Dokładne planowanie liczności może więc polegać
+na obliczeniu tej sumy dla różnych liczności i
+wybraniu pierwszej spełniającej cel mocy; nie jest
+to ogólna monotoniczność mocy testu dyskretnego
+dla kolejnych rozmiarów próby.
 
 \begin{center}\small
 \begin{tabular}{>{\raggedright\arraybackslash}p{.28\textwidth}>{\raggedright\arraybackslash}p{.27\textwidth}>{\raggedright\arraybackslash}p{.29\textwidth}}
@@ -107,18 +398,18 @@ W przybliżeniu $\widehat\Delta\sim\Normal(\Delta,v/m)$. Dla testu dwustronnego 
 Kto jest niezależną jednostką? & Losuj osobę albo klaster użytkowników & Interferencja i pseudoreplikacja\\
 Jaki jest główny wynik? & Ustal metrykę i okno pomiaru z góry & Wybór „najlepszej” metryki po teście\\
 Jaka różnica ma znaczenie? & Ustal minimalny istotny efekt praktyczny & Duże $n$ i błahy efekt\\
-Kiedy kończymy zbieranie danych? & Z góry ustal liczność i regułę stopu & Inflacja błędu przy podglądaniu\\
+Kiedy kończymy zbieranie danych? & Z góry ustal liczność i regułę stopu & Inflacja błędu przy wielokrotnym analizowaniu\\
 Czy mamy kilka grup/testów? & Zaplanuj kontrolę FWER lub FDR & Fałszywe odkrycia\\
 Czy obserwacje są zależne? & Rozważ randomizację klastrową, modele mieszane & Zaniżone błędy standardowe\\
 \bottomrule
 \end{tabular}
 \end{center}
 
-\begin{uwaga}[Podglądanie danych i niedotrzymanie planu]
-Klasyczny test o poziomie $\alpha$ zwykle kontroluje błąd przy ustalonym wcześniej terminie analizy. Powtarzane kończenie eksperymentu przy pierwszym $p<\alpha$ podnosi częstość fałszywych alarmów. Jeśli potrzebujemy analiz pośrednich, należy z góry przyjąć plan sekwencyjny (np. granice alfa-spending, e-wartości lub inne procedury z udowodnioną kontrolą błędu). Warto też odróżnić \emph{intention to treat} (porównanie według przydziału) od analizy tylko użytkowników, którzy faktycznie skorzystali z funkcji: takie przejście może zniszczyć randomizację.
+\begin{uwaga}[Wielokrotne oglądanie danych i niedotrzymanie planu]
+Klasyczny test o poziomie $\alpha$ zwykle kontroluje błąd przy ustalonym wcześniej terminie analizy. Powtarzane kończenie eksperymentu przy pierwszym $p<\alpha$ podnosi częstość fałszywych alarmów. Jeśli potrzebujemy analiz pośrednich, należy z góry przyjąć plan sekwencyjny (np. granice alfa-spending, e-wartości lub inne procedury z udowodnioną kontrolą błędu). Należy też odróżnić \emph{intention to treat} (porównanie według przydziału) od analizy tylko użytkowników, którzy faktycznie skorzystali z funkcji: takie przejście może zniszczyć randomizację.
 \end{uwaga}
 
-\section{Badania obserwacyjne: identyfikacja, propensity score i podwójna odporność}
+\section{Badania obserwacyjne: identyfikacja, prawdopodobieństwo przydziału i podwójna odporność}
 \begin{definicja}[Warunki identyfikacji efektu średniego]\label{def:causal-id}
 Niech $(X,A,Y(0),Y(1))$ będzie wektorem losowym, gdzie $X$ jest mierzalną przed interwencją kowariantą o wartościach w przestrzeni $\mathsf X$, $A\in\{0,1\}$, $\E|Y(a)|<\infty$ dla $a=0,1$ oraz $Y=AY(1)+(1-A)Y(0)$. Zakładamy:
 \begin{enumerate}
@@ -126,21 +417,119 @@ Niech $(X,A,Y(0),Y(1))$ będzie wektorem losowym, gdzie $X$ jest mierzalną prze
 \item \emph{Dodatniość} $0<e(X)<1$ niemal na pewno, gdzie $e(x)=\Prob(A=1\mid X=x)$ jest wersją warunkowego prawdopodobieństwa (\emph{propensity score}).
 \item \emph{Spójność} obserwowany wynik odpowiada rzeczywiście otrzymanej, jednoznacznie określonej interwencji, a brak interferencji zapewnia sens wynikom potencjalnym.
 \end{enumerate}
-Zakładamy istnienie regularnych rozkładów warunkowych i odpowiednich wersji warunkowych wartości oczekiwanych.
+Zakładamy istnienie regularnych rozkładów warunkowych
+i odpowiednich wersji warunkowych wartości oczekiwanych
+(na przykład przy standardowych przestrzeniach borelowskich,
+zob. \atlasref{P1-16::thm:rp1-16-rcd}{RP I, rozdział 16}).
 \end{definicja}
 
-\begin{twierdzenie}[Standaryzacja i ważenie odwrotnością prawdopodobieństwa]\label{thm:causal-ipw}
-Przy założeniach definicji~\ref{def:causal-id}, jeżeli dodatkowo $\E[|Y|/e(X)\mid A=1]$ i $\E[|Y|/(1-e(X))\mid A=0]$ są skończone (co zachodzi np. przy ograniczonych wynikach i $e(X)$ oddzielonym od $0,1$), to dla $m_a(x)=\E[Y\mid A=a,X=x]$ zachodzi
+\begin{twierdzenie}[Standaryzacja i ważenie odwrotnością prawdopodobieństwa]
+\label{thm:causal-ipw}
+Przy założeniach definicji~\ref{def:causal-id},
+dla $m_a(x)=\E[Y\mid A=a,X=x]$ zachodzi
 \[
  \mathrm{ATE}=\E[m_1(X)-m_0(X)]
  =\E\!\left[\frac{AY}{e(X)}-\frac{(1-A)Y}{1-e(X)}\right].
 \]
+Oba składniki ważone są całkowalne już przy
+$\E|Y(a)|<\infty$ i dodatniości $0<e(X)<1$
+prawie na pewno; nie potrzeba do samej identyfikacji
+jednostajnego ograniczenia wag.
 \end{twierdzenie}
 \begin{proof}
-Wymienność i spójność dają $m_a(X)=\E[Y(a)\mid X]$ niemal na pewno. Wobec tego $\E[m_1(X)-m_0(X)]=\E[Y(1)-Y(0)]$. Dalej, warunkując względem $X$ i korzystając z $\E[A Y\mid X]=e(X)m_1(X)$ oraz $\E[(1-A)Y\mid X]=(1-e(X))m_0(X)$, otrzymujemy równanie z wagami. Dodatkowe warunki całkowalności uprawniają do użycia własności wieży.
+Wymienność i spójność dają
+\[
+ \E[\ind{\{A=a\}}Y\mid X]
+ =\Prob(A=a\mid X)\E[Y(a)\mid X].
+\]
+Istotnie, po zastąpieniu $Y$ przez $Y(a)$ na zdarzeniu
+$A=a$ stosujemy warunkową niezależność.
+Dodatniość pozwala podzielić przez warunkowe
+prawdopodobieństwo, więc $m_a(X)=\E[Y(a)\mid X]$
+prawie na pewno. To daje standaryzację z własności wieży.
+Dla całkowalności rozważamy najpierw nieujemne
+$\ind{\{A=a\}}|Y|/\Prob(A=a\mid X)$.
+Warunkowanie daje średnią warunkową równą
+$\E[|Y(a)|\mid X]$; dla odwrotności prawdopodobieństwa
+nieograniczonej można stosować kolejno obcięte wagi
+i twierdzenie o zbieżności monotonicznej.
+Wartość oczekiwana jest zatem $\E|Y(a)|<\infty$.
+Teraz warunkowanie względem $X$ dla wyniku ze znakiem
+daje dokładnie
+$\E[AY/e(X)\mid X]=m_1(X)$ oraz
+$\E[(1-A)Y/(1-e(X))\mid X]=m_0(X)$.
+Po uśrednieniu dostajemy tezę.
 \end{proof}
 
-\begin{twierdzenie}[Tożsamość podwójnej odporności]\label{thm:dr-id}
+\begin{przyklad}[Identyfikacja nie gwarantuje skończonej wariancji wag]
+Niech $X\sim\operatorname{Unif}(0,1)$ i warunkowo
+względem $X=x$ niech $A\sim\operatorname{Bern}(x)$,
+a $Y(1)=1$, $Y(0)=0$ prawie na pewno.
+Warunki identyfikacji zachodzą, $e(X)=X$ i
+$\mathrm{ATE}=1$. Waga daje jednak zmienną $A/X$.
+Warunkowo względem $X=x$ ma ona średnią $1$,
+a drugi moment $x/x^2=1/x$. W konsekwencji
+\[
+ \E (A/X)^2=\int_0^1\frac1x\,\dd\lambda_1(x)=+\infty.
+\]
+Nie można więc stosować zwykłego CTG wynikającego
+ze skończonej wariancji wyłącznie na podstawie
+dodatniości prawdopodobieństwa przydziału.
+\end{przyklad}
+
+\begin{wniosek}[Identyfikacja efektu wśród leczonych]
+\label{cor:rp4-31-att}
+Przy tych samych założeniach, dla $\pi=\Prob(A=1)>0$,
+\[
+ \mathrm{ATT}
+ =\E[Y-m_0(X)\mid A=1]
+ =\frac1\pi\E\left[AY-
+          (1-A)\frac{e(X)}{1-e(X)}Y\right].
+\]
+\end{wniosek}
+\begin{proof}
+Wymienność warunkowa daje
+$\E[Y(0)\mid A=1,X]=m_0(X)$, a spójność
+$\E[Y(1)\mid A=1,X]=\E[Y\mid A=1,X]$.
+To dowodzi pierwszej identyczności po warunkowaniu
+względem $A=1$. Dla drugiej używamy
+$\E[(1-A)Y\mid X]=(1-e(X))m_0(X)$,
+więc średnia ważonego składnika kontrolnego wynosi
+$\E[e(X)m_0(X)]=\E[A m_0(X)]$.
+Całkowalność wynika z
+$\E[(1-A)e(X)|Y|/(1-e(X))]
+=\E[e(X)\E(|Y(0)|\mid X)]\le\E|Y(0)|$.
+Po podzieleniu przez $\pi$ otrzymujemy ATT.
+\end{proof}
+
+\begin{twierdzenie}[Własność równoważąca prawdopodobieństwa przydziału]
+Niech $e(X)=\Prob(A=1\mid X)$.
+Wtedy $A$ i $X$ są warunkowo niezależne względem $e(X)$.
+Jeśli dodatkowo wyniki potencjalne są warunkowo
+niezależne od $A$ względem $X$, to
+$(Y(0),Y(1))$ i $A$ są warunkowo niezależne
+także względem $e(X)$.
+\end{twierdzenie}
+\begin{proof}
+Niech $U=e(X)$, a $h$ będzie dowolną ograniczoną
+mierzalną funkcją $X$. Własność wieży daje
+$\E(A\mid U)=\E(e(X)\mid U)=U$ i
+$\E(Ah(X)\mid U)=\E(e(X)h(X)\mid U)
+=U\E(h(X)\mid U)$. Ponieważ $A$ jest binarna,
+spełnienie tego samego iloczynowego wzoru dla $1-A$
+wynika przez odjęcie; to jest kryterium warunkowej
+niezależności dla dowolnych funkcji $A$.
+Niech teraz $g$ będzie ograniczoną mierzalną funkcją
+pary wyników potencjalnych, a
+$m_g(X)=\E[g(Y(0),Y(1))\mid X]$.
+Wymienność względem $X$ daje
+$\E[A g(Y(0),Y(1))\mid X]=e(X)m_g(X)$.
+Po dodatkowym warunkowaniu względem $U$ prawą stroną
+jest $U\E[m_g(X)\mid U]=U\E[g(Y(0),Y(1))\mid U]$.
+Analogicznie dla $1-A$, co daje drugą niezależność.
+\end{proof}
+
+\begin{twierdzenie}[Identyczność podwójnej odporności]\label{thm:dr-id}
 Przy założeniach definicji~\ref{def:causal-id} niech $\widetilde e:\mathsf X\to(0,1)$ i $\widetilde m_0,\widetilde m_1:\mathsf X\to\R$ będą mierzalnymi funkcjami, dla których poniższe składniki są całkowalne. Zdefiniujmy
 \[
  \psi=\widetilde m_1(X)-\widetilde m_0(X)
@@ -158,6 +547,145 @@ Oznaczmy rzeczywiste funkcje przez $e,m_0,m_1$. Po warunkowaniu względem $X$ ma
 \]
 gdzie wszystkie funkcje po prawej obliczono w $X$. Jeśli $\widetilde e=e$, prawa strona upraszcza się do $m_1-m_0$; jeśli obie $\widetilde m_a=m_a$, składniki resztowe znikają. W obu sytuacjach twierdzenie~\ref{thm:causal-ipw} daje wynik po uśrednieniu.
 \end{proof}
+
+\begin{wniosek}[Dokładna reszta populacyjna podwójnej odporności]
+Przy oznaczeniach poprzedniego twierdzenia, gdy
+$\widetilde e\in[\eta,1-\eta]$ prawie na pewno dla
+$\eta>0$ i funkcje pomocnicze mają skończone normy $L^2(P_X)$,
+zachodzi
+\[
+ \E\psi-\mathrm{ATE}
+ =\E\left[(\widetilde e-e)
+ \left(\frac{\widetilde m_1-m_1}{\widetilde e}
+       +\frac{\widetilde m_0-m_0}{1-\widetilde e}\right)\right].
+\]
+W szczególności moduł obciążenia nie przekracza
+\[
+ \eta^{-1}\|\widetilde e-e\|_{L^2(P_X)}
+       \big(\|\widetilde m_1-m_1\|_{L^2(P_X)}
+          +\|\widetilde m_0-m_0\|_{L^2(P_X)}\big).
+\]
+\end{wniosek}
+\begin{proof}
+Od warunkowej średniej $\psi$ z poprzedniego
+dowodu odejmujemy $m_1-m_0$. Współczynnik
+$\widetilde m_1-m_1$ wynosi $1-e/\widetilde e
+=(\widetilde e-e)/\widetilde e$, a współczynnik
+$\widetilde m_0-m_0$ wynosi
+$-1+(1-e)/(1-\widetilde e)
+=(\widetilde e-e)/(1-\widetilde e)$.
+Po uśrednieniu dostajemy identyczność.
+Oba mianowniki są nie mniejsze niż $\eta$,
+a nierówność Cauchy'ego--Schwarza dla miary $P_X$
+daje oszacowanie.
+\end{proof}
+
+\begin{twierdzenie}[Asymptotyczne wnioskowanie za pomocą rozdzielonych podprób (cross-fitting)]
+\label{thm:rp4-31-crossfit}
+Niech $O_i=(X_i,A_i,Y_i)$ dla $i=1,\ldots,n$ będą
+niezależne o wspólnym rozkładzie spełniającym założenia
+identyfikacji. Niech $|Y_i|\le M$ prawie na pewno
+i $\eta\le e(X_i)\le1-\eta$ dla pewnego $\eta>0$.
+Podzielmy indeksy deterministycznie na ustaloną
+liczbę $K\ge2$ rozłącznych podprób $I_k$
+o $|I_k|/n$ oddalonych od zera.
+Dla każdej podpróby oszacujmy $e,m_0,m_1$
+wyłącznie z danych spoza $I_k$, uzyskując
+$\widehat e_k,\widehat m_{0k},\widehat m_{1k}$.
+Obcinamy estymowane prawdopodobieństwa do
+$[\eta,1-\eta]$ i estymowane średnie do $[-M,M]$.
+Niech $\psi_k(O)$ oznacza funkcję wyniku z definicji
+podwójnej odporności przy tych estymatach,
+a $\psi_0(O)$ tę funkcję przy prawdziwych
+$e,m_0,m_1$. Przyjmijmy dla każdego $k$
+\[
+ \begin{aligned}
+ \|\widehat e_k-e\|_2&=o_\Prob(1),&
+ \|\widehat m_{ak}-m_a\|_2&=o_\Prob(1)\quad(a=0,1),\\
+ \|\widehat e_k-e\|_2\sum_a\|\widehat m_{ak}-m_a\|_2
+ &=o_\Prob(n^{-1/2}),
+ \end{aligned}
+\]
+gdzie normy odnoszą się do rozkładu $P_X$ niezależnej
+nowej obserwacji. Wtedy estymator
+$\widehat\tau=n^{-1}\sum_k\sum_{i\in I_k}\psi_k(O_i)$
+spełnia
+\[
+ \sqrt n(\widehat\tau-\mathrm{ATE})
+ =\frac1{\sqrt n}\sum_{i=1}^n
+    (\psi_0(O_i)-\mathrm{ATE})+o_\Prob(1)
+ \Rightarrow\Normal(0,\Var(\psi_0(O_1))).
+\]
+Ponadto empiryczna wariancja ocen $\psi_k(O_i)$
+zbiega w prawdopodobieństwie do wariancji granicznej.
+\end{twierdzenie}
+\begin{proof}
+Dla ustalonej podpróby $I_k$ warunkujemy względem
+danych treningowych spoza niej. Funkcje pomocnicze
+są wówczas ustalone, natomiast obserwacje $O_i$,
+$i\in I_k$, nadal są iid z właściwego rozkładu.
+Niech $D_k=\psi_k-\psi_0$ i oznaczmy przez
+$P D_k$ wartość oczekiwaną wobec niezależnej
+nowej obserwacji przy ustalonych funkcjach.
+Poprzedni wniosek daje $P D_k=o_\Prob(n^{-1/2})$.
+
+Wykażmy $P D_k^2=o_\Prob(1)$.
+Dla składnika traktowanego w $A=1$ różnica
+\[
+ \frac{A(Y-\widehat m_{1k})}{\widehat e_k}
+ -\frac{A(Y-m_1)}{e}
+ =\frac{A(m_1-\widehat m_{1k})}{\widehat e_k}
+   +A(Y-m_1)\frac{e-\widehat e_k}{e\widehat e_k}.
+\]
+Jej moduł jest nie większy niż
+$\eta^{-1}|m_1-\widehat m_{1k}|+
+2M\eta^{-2}|e-\widehat e_k|$.
+Analogicznie dla składnika przy $A=0$, a składniki
+nieważone to różnice średnich. Zatem
+$\|D_k\|_{L^2(P)}$ nie przekracza stałej
+zależnej tylko od $M,\eta$ razy sumę trzech
+założonych błędów $L^2(P_X)$; dąży do zera
+w prawdopodobieństwie.
+Dla $m_k=|I_k|$ warunkowa wariancja
+$m_k^{-1/2}\sum_{i\in I_k}(D_k(O_i)-PD_k)$
+nie przekracza $P D_k^2$. Warunkowa nierówność
+Czebyszewa dla progu $\delta>0$ daje ograniczenie
+$\min(1,P D_k^2/\delta^2)$. Jego wartość oczekiwana
+dąży do zera, bo wielkość pod minimum dąży do zera
+w prawdopodobieństwie i jest ograniczona po obcięciu.
+Zatem scentrowana suma jest $o_\Prob(1)$.
+Rozkładamy
+\[
+ \sqrt n\left(\widehat\tau-
+   \frac1n\sum_i\psi_0(O_i)\right)
+ =\sum_k\sqrt{m_k/n}\frac1{\sqrt{m_k}}
+       \sum_{i\in I_k}(D_k(O_i)-P D_k)
+   +\sqrt n\sum_k(m_k/n)P D_k.
+\]
+Oba składniki są $o_\Prob(1)$ z poprzednich oszacowań
+i skończonego $K$; nie potrzeba niezależności
+pomiędzy funkcjami uczonymi dla różnych podprób.
+Ponieważ $\psi_0$ jest ograniczona i ma średnią
+ATE z twierdzenia~\ref{thm:dr-id}, klasyczne CTG
+i Slutsky dają granicę.
+Aby uzasadnić wariancję, warunkowa nierówność Markowa
+daje dla każdej podpróby
+$m_k^{-1}\sum_{i\in I_k}D_k(O_i)^2=o_\Prob(1)$,
+gdyż jej warunkowa wartość oczekiwana to $P D_k^2$.
+Po zsumowaniu podprób średni kwadrat różnic
+także jest $o_\Prob(1)$.
+Przez nierówność Cauchy'ego--Schwarza oraz ograniczoność
+wszystkich ocen, ich empiryczne pierwsze i drugie momenty
+różnią się od odpowiednich momentów empirycznych
+$\psi_0(O_i)$ przez $o_\Prob(1)$.
+Prawo wielkich liczb dla $\psi_0$ i $\psi_0^2$
+daje zgodność empirycznej wariancji.
+\end{proof}
+Jeżeli wariancja graniczna jest dodatnia, przedział
+normalny z tą wariancją estymowaną zachowuje
+asymptotyczne pokrycie. Przy wariancji zerowej
+graniczny rozkład jest zdegenerowany, a zwykłej
+studentyzacji nie należy stosować.
 
 \begin{uwaga}[Czego podwójna odporność nie gwarantuje?]
 Twierdzenie dotyczy \emph{funkcji populacyjnych}, a nie automatycznej nieobciążoności skończonopróbkowej po podstawieniu funkcji dopasowanych na tych samych danych. Do uzasadnienia asymptotycznego potrzebne są dodatkowe warunki dotyczące estymacji funkcji pomocniczych, np. cross-fitting, ograniczeń wag i zbieżności iloczynów błędów. Żadna metoda nie naprawia niezmierzonego czynnika zakłócającego ani braku dodatniości.
@@ -180,6 +708,84 @@ Dla $A=1$ obserwowana zmiana jest sumą $Y_1(1)-Y_1(0)$ i nieobserwowanej zmiany
 \begin{uwaga}[Trendy równoległe nie są testowalne z dwóch chwil]
 Zaledwie jeden pomiar przed interwencją nie pozwala zweryfikować kontrfaktycznego trendu po interwencji. Wiele pomiarów przed interwencją umożliwia ocenę zgodności trendów historycznych, ale nadal nie dowodzi założenia dotyczącego nieobserwowanej przyszłości. W analizach panelowych należy dodatkowo uwzględniać autokorelację i klastry; proste błędy standardowe dla niezależnych wierszy są zwykle niewłaściwe.
 \end{uwaga}
+
+\begin{wniosek}[Warunkowe trendy równoległe i ważenie grupy kontrolnej]
+W modelu dwóch terminów z kowariantą $X$ niech
+$\pi=\Prob(A=1)>0$ i $e(X)=\Prob(A=1\mid X)<1$
+prawie na pewno. Załóżmy warunkowe trendy równoległe
+na obszarze, gdzie $e(X)>0$:
+\[
+ \E[Y_1(0)-Y_0(0)\mid A=1,X]
+ =\E[Y_1(0)-Y_0(0)\mid A=0,X].
+\]
+Przy całkowalnych wynikach potencjalnych, jeśli
+ważona kontrolna zmiana jest całkowalna (np. przy
+$e(X)$ jednostajnie oddalonym od jedności), to
+\[
+ \mathrm{ATT}=\frac1\pi\E\left[
+ A(Y_1-Y_0)-(1-A)\frac{e(X)}{1-e(X)}(Y_1-Y_0)
+ \right].
+\]
+\end{wniosek}
+\begin{proof}
+Niech $m_0^\Delta(X)=\E[Y_1-Y_0\mid A=0,X]$.
+Brak antycypacji, spójność i warunkowe trendy
+równoległe dają
+$\E[Y_1(1)-Y_1(0)\mid A=1,X]
+=\E[Y_1-Y_0\mid A=1,X]-m_0^\Delta(X)$
+na obszarze dodatniego prawdopodobieństwa leczenia.
+Uśredniamy po rozkładzie $X$ w grupie $A=1$.
+Z własności wieży
+$\E[(1-A)e(X)(Y_1-Y_0)/(1-e(X))\mid X]
+=e(X)m_0^\Delta(X)$, którego średnia
+jest $\E[A m_0^\Delta(X)]$.
+Wstawiając do poprzedniego równania i dzieląc
+przez $\pi$ otrzymujemy tezę.
+\end{proof}
+
+\section{Niedotrzymanie przydziału i zmienne instrumentalne}
+\begin{twierdzenie}[Identyfikacja lokalnego średniego efektu przy użyciu instrumentu]
+\label{thm:rp4-31-late}
+Niech $Z\in\{0,1\}$ oznacza losowy przydział instrumentu,
+$0<\Prob(Z=1)<1$, a $D(z)\in\{0,1\}$ potencjalną
+realizację interwencji przy przydziale $z$.
+Niech $Y(d)$ będzie wynikiem potencjalnym zależnym
+wyłącznie od faktycznej interwencji $d=0,1$.
+Zakładamy:
+\begin{enumerate}
+ \item $Z$ jest niezależny od $(D(0),D(1),Y(0),Y(1))$;
+ \item spójność i wyłączenie bezpośredniego efektu
+ instrumentu: $D=D(Z)$, $Y=Y(D(Z))$;
+ \item monotoniczność $D(1)\ge D(0)$ prawie na pewno;
+ \item $\Prob(D(1)>D(0))>0$, $\E|Y(d)|<\infty$.
+\end{enumerate}
+Wówczas iloraz Walda identyfikuje efekt wśród jednostek,
+których decyzja o interwencji zmienia się pod wpływem
+instrumentu:
+\[
+ \frac{\E[Y\mid Z=1]-\E[Y\mid Z=0]}
+ {\E[D\mid Z=1]-\E[D\mid Z=0]}
+ =\E[Y(1)-Y(0)\mid D(1)>D(0)].
+\]
+\end{twierdzenie}
+\begin{proof}
+Niezależność instrumentu i spójność dają
+$\E[Y\mid Z=z]=\E[Y(D(z))]$ oraz
+$\E[D\mid Z=z]=\E[D(z)]$.
+Ponieważ $D(z)$ jest binarna, dokładnie
+$Y(D(z))=Y(0)+D(z)(Y(1)-Y(0))$.
+Różnica obu średnich wyniku to
+$\E[(D(1)-D(0))(Y(1)-Y(0))]$.
+Z monotoniczności $D(1)-D(0)=\ind{\{D(1)>D(0)\}}$;
+mianownik ilorazu wynosi
+$\E[D(1)-D(0)]=\Prob(D(1)>D(0))>0$.
+Po podzieleniu otrzymujemy wskazaną warunkową
+wartość oczekiwaną.
+\end{proof}
+Efekt ten nie jest automatycznie ATE ani ATT.
+Przydział instrumentu identyfikuje także własny
+efekt według przydziału (ITT), którego nie należy
+mylić z ilorazem Walda.
 
 \section{Laboratorium: od randomizacji do oszacowania efektu}
 \begin{lstlisting}[language=Python,caption={Kompletny program: dokładny test randomizacyjny dla małej próby (Python, itertools, NumPy).}]
@@ -248,10 +854,10 @@ println("ATE in this finite population: ", mean(Y1 .- Y0))
 println("randomized estimate: ", estimate, "; SE: ", se)
 \end{lstlisting}
 
-\begin{zadanie}[Która analiza zachowuje sens randomizacji?]
-W eksperymencie A/B wylosowano wariant funkcji dla $1000$ użytkowników, ale tylko część użytkowników rzeczywiście ją otworzyła. Badacz porównuje tych, którzy otworzyli nową wersję, z wszystkimi użytkownikami kontrolnymi, ponieważ uzyskuje niższą wartość p. Czy estymuje efekt przydziału?\par
+\begin{przyklad}[Która analiza zachowuje sens randomizacji?]
+W eksperymencie A/B wylosowano wariant funkcji dla $1000$ użytkowników, ale tylko część użytkowników rzeczywiście ją otworzyła. Badacz porównuje tych, którzy otworzyli nową wersję, z wszystkimi użytkownikami kontrolnymi, ponieważ uzyskuje niższą wartość p. Sprawdźmy, czy estymuje efekt przydziału.\par
 \emph{Rozwiązanie.} Nie. Otwarcie funkcji jest zdarzeniem \emph{po przydziale} i może zależeć od zachowań, które wpływają na wynik. Selekcja według otwarcia może wprowadzić obciążenie. Pierwotnym, identyfikowalnym dzięki randomizacji celem jest efekt \emph{przydziału} (intention to treat), obliczany po wszystkich jednostkach zgodnie z wylosowanym wariantem. Efekt faktycznego użycia wymaga odrębnych założeń i metod, np. analizy z instrumentem, nie zaś arbitralnego usuwania obserwacji.
-\end{zadanie}
+\end{przyklad}
 
 \paragraph{Dalsza lektura.}
 O rozróżnieniu identyfikacji, estymacji i decyzji w badaniach interwencyjnych oraz obserwacyjnych zob. \href{https://www.hsph.harvard.edu/miguel-hernan/causal-inference-book/}{Hernán i Robins, \emph{Causal Inference: What If}}. Konstrukcje rozdziału opierają się na jawnych założeniach spójności, wymienności i dodatniości, a nie na utożsamieniu korelacji z przyczynowością.

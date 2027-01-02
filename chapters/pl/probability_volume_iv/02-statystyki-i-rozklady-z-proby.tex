@@ -1,18 +1,25 @@
 \chapter{Statystyki i rozkłady z próby}
 \label{ch:statystyki}
-\paragraph{Powiązania i odsyłacze.} Rozkłady klasyczne i momenty omawia tom I, rozdziały~\ref{I-ch:distributions} i~\ref{I-ch:expectation}; zbieżności i granice próbek — rozdziały~\ref{I-ch:convergence}--\ref{I-ch:clt}.
+\providecommand{\atlasref}[2]{#2}
+\paragraph{Powiązania i odsyłacze.}
+Rozkłady klasyczne:
+\atlasref{P1-06::ch:distributions}{tom I, rodziny rozkładów}.
+Momenty: \atlasref{P1-05::ch:expectation}{wartość oczekiwana i momenty}.
+Zbieżności: \atlasref{P1-07::ch:convergence}{zbieżność zmiennych losowych},
+\atlasref{P1-08::ch:lln}{prawa wielkich liczb}
+i \atlasref{P1-09::ch:clt}{centralne twierdzenie graniczne}.
 
 \section{Po co zastępować próbę kilkoma liczbami?}
 Próba $x_1,\ldots,x_n$ może być bardzo długa. Nie zawsze potrzebujemy przechowywać cały wektor, aby udzielić odpowiedzi na ustalone pytanie. Jeśli interesuje nas typowy poziom pomiaru, naturalne są średnia lub mediana; jeśli zmienność, wariancja lub rozstęp międzykwartylowy; jeśli ryzyko przekroczenia progu, odsetek wartości powyżej progu. Ta redukcja jest jednak \emph{zależna od celu}. Średnia nie opisuje wystarczająco rozkładu z dwoma wyraźnymi skupieniami, a mediana nie jest na ogół najlepszym narzędziem do szacowania całkowitej sumy.
 
 \begin{definicja}[Statystyka i jej rozkład]\label{def:statistic}
-Niech $\mathcal E=(\mathsf X,\calA,\{P_\theta:\theta\in\Theta\})$ będzie eksperymentem statystycznym, a $(\mathsf Y,\mathcal C)$ przestrzenią mierzalną. Każde mierzalne odwzorowanie $T:(\mathsf X,\calA)\to(\mathsf Y,\mathcal C)$ nazywamy \emph{statystyką}. Jej \emph{rozkład z próby} przy parametrze $\theta$ to miara $P_\theta\circ T^{-1}$ na $\mathcal C$.
+Niech $\mathcal E=(\mathsf X,\calA,(P_\theta)_{\theta\in\Theta})$ będzie eksperymentem statystycznym, a $(\mathsf Y,\mathcal C)$ przestrzenią mierzalną. Każde mierzalne odwzorowanie $T:(\mathsf X,\calA)\to(\mathsf Y,\mathcal C)$ nazywamy \emph{statystyką}. Jej \emph{rozkład z próby} przy parametrze $\theta$ to miara $P_\theta\circ T^{-1}$ na $\mathcal C$.
 \end{definicja}
 
 W praktyce słowo „statystyka” bywa używane zarówno dla funkcji $T$ obliczanej z \emph{losowej} próby, jak i dla zaobserwowanej wartości $T(x)$. Rozróżnienie jest ważne. Przy tworzeniu przedziałów ufności wykorzystujemy rozkład losowej statystyki, natomiast po zebraniu danych podstawiamy konkretny wynik.
 
 \begin{przyklad}[Średnia kontra liczba przekroczeń]
-Dla $X=(X_1,\ldots,X_n)\in\R^n$ funkcje $\overline X_n=n^{-1}\sum_iX_i$ oraz $N_a=\sum_i\ind{\{X_i>a\}}$ są statystykami. Jeśli chcemy poznać średni poziom $\E X_1$, pierwsza jest naturalnym kandydatem. Jeśli pytamy o prawdopodobieństwo przekroczenia dopuszczalnej temperatury $a$, druga statystyka jest dopasowana do celu, a średnia może ukryć częste przekroczenia progu.
+Dla $X=(X_1,\ldots,X_n)\in\R^n$ funkcje $\overline X_n=n^{-1}\sum_{i=1}^nX_i$ oraz $N_a=\sum_{i=1}^n\ind{\{X_i>a\}}$ są statystykami. Jeśli chcemy poznać średni poziom $\E X_1$, pierwsza jest naturalnym kandydatem. Jeśli pytamy o prawdopodobieństwo przekroczenia dopuszczalnej temperatury $a$, druga statystyka jest dopasowana do celu, a średnia może ukryć częste przekroczenia progu.
 \end{przyklad}
 
 \section{Średnia, wariancja i błąd standardowy}
@@ -22,24 +29,24 @@ Dla $n\ge2$ i próby rzeczywistej $X_1,\ldots,X_n$ definiujemy
 \overline X_n=\frac1n\sum_{i=1}^nX_i,\qquad
 S_n^2=\frac1{n-1}\sum_{i=1}^n(X_i-\overline X_n)^2,\qquad S_n=\sqrt{S_n^2}.
 \]
-Dla $n=1$ średnia jest określona, lecz wzór na $S_n^2$ nie jest zdefiniowany. Wzór z mianownikiem $n$ oznaczymy przez $V_n=n^{-1}\sum_i(X_i-\overline X_n)^2$ i nie będziemy utożsamiać tych dwóch wielkości.
+Dla $n=1$ średnia i $V_1=0$ są określone, lecz wzór na $S_1^2$ nie jest zdefiniowany. Wzór z mianownikiem $n$ oznaczymy przez $V_n=n^{-1}\sum_{i=1}^n(X_i-\overline X_n)^2$ i nie będziemy utożsamiać tych dwóch wielkości.
 \end{definicja}
 
-\begin{lemat}[Tożsamość sumy kwadratów]\label{lem:sum-of-squares}
-Dla dowolnych liczb rzeczywistych $x_1,\ldots,x_n$ i dowolnego $a\in\R$, przy $\bar x=n^{-1}\sum_i x_i$, zachodzi
+\begin{lemat}[Identyczność sumy kwadratów]\label{lem:sum-of-squares}
+Dla $n\ge1$ i dowolnych liczb rzeczywistych $x_1,\ldots,x_n$ i dowolnego $a\in\R$, przy $\bar x=n^{-1}\sum_{i=1}^n x_i$, zachodzi
 \[
 \sum_{i=1}^n(x_i-a)^2
 =\sum_{i=1}^n(x_i-\bar x)^2+n(\bar x-a)^2.
 \]
 \end{lemat}
 \begin{proof}
-Podstawiamy $x_i-a=(x_i-\bar x)+(\bar x-a)$ i rozwijamy kwadraty. Suma wyrazów mieszanych to $2(\bar x-a)\sum_i(x_i-\bar x)=0$ z definicji średniej. Pozostają dwa pozostałe składniki.
+Podstawiamy $x_i-a=(x_i-\bar x)+(\bar x-a)$ i rozwijamy kwadraty. Suma wyrazów mieszanych to $2(\bar x-a)\sum_{i=1}^n(x_i-\bar x)=0$ z definicji średniej. Pozostają dwa składniki.
 \end{proof}
 
-\emph{Intuicja.} Średnia $\bar x$ minimalizuje sumę kwadratów odległości od stałej: w poprzedniej tożsamości składnik $n(\bar x-a)^2$ jest nieujemny i znika tylko przy $a=\bar x$. Stąd związek średniej z metodą najmniejszych kwadratów, którą rozwiniemy w rozdziale o regresji.
+\emph{Intuicja.} Średnia $\bar x$ minimalizuje sumę kwadratów odległości od stałej: w poprzedniej identyczności składnik $n(\bar x-a)^2$ jest nieujemny i znika tylko przy $a=\bar x$. Stąd związek średniej z metodą najmniejszych kwadratów, którą rozwiniemy w rozdziale o regresji.
 
 \begin{twierdzenie}[Nieobciążoność średniej i wariancji]\label{thm:unbiased-variance}
-Niech $n\ge2$, a $X_1,\ldots,X_n$ będą niezależnymi zmiennymi o jednakowym rozkładzie rzeczywistym, z $\mu=\E X_1\in\R$ oraz $\sigma^2=\Var(X_1)<\infty$. Wówczas
+Niech $n\ge2$ będzie liczbą naturalną, a $X_1,\ldots,X_n$ będą niezależnymi zmiennymi o jednakowym rozkładzie rzeczywistym, z $\mu=\E X_1\in\R$ oraz $\sigma^2=\Var(X_1)<\infty$. Wówczas
 \[
 \E\overline X_n=\mu,\qquad
 \Var(\overline X_n)=\frac{\sigma^2}{n},\qquad
@@ -48,7 +55,7 @@ Niech $n\ge2$, a $X_1,\ldots,X_n$ będą niezależnymi zmiennymi o jednakowym ro
 podczas gdy $\E V_n=(n-1)\sigma^2/n$.
 \end{twierdzenie}
 \begin{proof}
-Z liniowości wartości oczekiwanej $\E\overline X_n=n^{-1}\sum_i\E X_i=\mu$. Z niezależności $\Var(\overline X_n)=n^{-2}\sum_i\Var(X_i)=\sigma^2/n$. Stosując lemat~\ref{lem:sum-of-squares} do losowych wartości $x_i=X_i$ i $a=\mu$, dostajemy tożsamość prawie na pewno
+Z liniowości wartości oczekiwanej $\E\overline X_n=n^{-1}\sum_{i=1}^n\E X_i=\mu$. Z niezależności $\Var(\overline X_n)=n^{-2}\sum_{i=1}^n\Var(X_i)=\sigma^2/n$. Stosując lemat~\ref{lem:sum-of-squares} do losowych wartości $x_i=X_i$ i $a=\mu$, dostajemy identyczność prawie na pewno
 \[
 \sum_{i=1}^n(X_i-\overline X_n)^2
 =\sum_{i=1}^n(X_i-\mu)^2-n(\overline X_n-\mu)^2.
@@ -57,12 +64,95 @@ Wszystkie składniki są całkowalne, gdyż istnieje drugi moment. Po wzięciu w
 \end{proof}
 
 \begin{uwaga}[Dlaczego $n-1$?]
-Nie chodzi o umowną poprawkę, która zawsze zwiększa dokładność każdej możliwej procedury. Podczas liczenia odchyleń $X_i-\overline X_n$ oszacowaliśmy średnią z tych samych danych i otrzymaliśmy liniowy warunek $\sum_i(X_i-\overline X_n)=0$. Dla modelu i celu opisanego w twierdzeniu mianownik $n-1$ koryguje oczekiwane zmniejszenie sumy kwadratów. Nie wynika stąd, że $S_n^2$ zawsze ma mniejszy błąd średniokwadratowy niż $V_n$; są to różne kryteria jakości.
+Nie chodzi o umowną poprawkę, która zawsze zwiększa dokładność każdej możliwej procedury. Podczas liczenia odchyleń $X_i-\overline X_n$ oszacowaliśmy średnią z tych samych danych i otrzymaliśmy liniowy warunek $\sum_{i=1}^n(X_i-\overline X_n)=0$. Dla modelu i celu opisanego w twierdzeniu mianownik $n-1$ koryguje oczekiwane zmniejszenie sumy kwadratów. Nie wynika stąd, że $S_n^2$ zawsze ma mniejszy błąd średniokwadratowy niż $V_n$; są to różne kryteria jakości.
 \end{uwaga}
 
 \begin{wniosek}[Ograniczenie precyzji średniej]\label{cor:se}
 Przy założeniach twierdzenia~\ref{thm:unbiased-variance} odchylenie standardowe losowej średniej wynosi $\sigma/\sqrt n$. Wielkość $S_n/\sqrt n$ jest jego naturalnym estymatorem i bywa nazywana \emph{szacowanym błędem standardowym średniej}. Nie należy mylić jej z $S_n$, które mierzy rozproszenie pojedynczych obserwacji.
 \end{wniosek}
+
+\begin{twierdzenie}[Wariancja wariancji z próby]
+\label{thm:rp4-02-variance-variance}
+Przy założeniach Twierdzenia~\ref{thm:unbiased-variance},
+jeśli $\mu_4=\E(X_1-\mu)^4<\infty$, to
+\[
+ \Var(S_n^2)=\frac1n\left(\mu_4-
+                      \frac{n-3}{n-1}\sigma^4\right).
+\]
+Jeśli istnieje trzeci moment bezwzględny
+$\E|X_1-\mu|^3<\infty$ i
+$\mu_3=\E(X_1-\mu)^3$, to
+$\E[(\overline X_n-\mu)(S_n^2-\sigma^2)]=\mu_3/n$.
+Przy skończonym czwartym momencie ostatnia
+równość jest także wzorem na kowariancję
+dwóch kwadratowo całkowalnych statystyk.
+\end{twierdzenie}
+\begin{proof}
+Niech $Y_i=X_i-\mu$, $A=\sum_{i=1}^nY_i^2$,
+$B=\sum_{i=1}^nY_i$.
+Z identyczności sumy kwadratów
+$S_n^2=(A-B^2/n)/(n-1)$.
+Mamy $\E Y_i=0$, $\E Y_i^2=\sigma^2$,
+a w przypadku skończonego czwartego
+momentu:
+\begin{align*}
+ \E A^2&=n\mu_4+n(n-1)\sigma^4,\\
+ \E AB^2&=\E A^2,\\
+ \E B^4&=n\mu_4+3n(n-1)\sigma^4.
+\end{align*}
+Pierwszy wzór wynika z rozwinięcia
+$A^2$ na składniki diagonalne $Y_i^4$
+i pary $Y_i^2Y_j^2$, $i\ne j$,
+których średnia z niezależności
+jest równa $\sigma^4$.
+W drugim wzorze
+$B^2=A+2\sum_{1\le i<j\le n}Y_iY_j$.
+Wszystkie dodatkowe iloczyny
+$Y_k^2Y_iY_j$ mają średnią zero:
+dla $k=i$ lub $k=j$ pozostaje
+inny czynnik o średniej zero,
+a dla wszystkich różnych indeksów
+niezależność daje dwa takie czynniki.
+W rozwinięciu $B^4$ niezerowe średnie
+mają jedynie cztery jednakowe indeksy
+i dwa indeksy występujące po dwa razy.
+Drugich składników jest
+$6\binom n2=3n(n-1)$.
+Zatem
+\[
+ \E(S_n^2)^2=
+ \frac{(1-2/n)(n\mu_4+n(n-1)\sigma^4)
+          +n^{-2}(n\mu_4+3n(n-1)\sigma^4)}
+      {(n-1)^2}.
+\]
+Po odjęciu $(\E S_n^2)^2=\sigma^4$
+i uproszczeniu otrzymujemy pierwszy wzór.
+Dla drugiej tezy (wystarcza trzeci
+moment bezwzględny) rozwinięcia
+$BA$ oraz $B^3$ dają
+$\E BA=\E B^3=n\mu_3$,
+ponieważ wszystkie składniki
+z co najmniej jednym pojedynczym
+indeksem mają średnią zero.
+Wszystkie te iloczyny są całkowalne
+przez Höldera. Wówczas
+\[
+ \E[(\overline X_n-\mu)(S_n^2-\sigma^2)]
+ =\frac{\E BA-n^{-1}\E B^3}{n(n-1)}
+ =\frac{\mu_3}{n}.
+\]
+Przy czwartym momencie skończonym
+$S_n^2\in L^2$ i mamy kowariancję.
+\end{proof}
+
+\begin{uwaga}
+Z nierówności Jensena dla
+funkcji pierwiastkowej
+$\E S_n\le\sqrt{\E S_n^2}=\sigma$.
+Nieobciążoność $S_n^2$ nie oznacza zatem
+nieobciążoności $S_n$ ani oszacowanego
+błędu standardowego $S_n/\sqrt n$.
+\end{uwaga}
 
 \begin{stwierdzenie}[Błąd estymatora: wariancja i obciążenie]\label{prop:biasvar}
 Niech $T$ będzie kwadratowo całkowalną rzeczywistą statystyką w modelu z parametrem rzeczywistym $\theta$. Definiując $\operatorname{Bias}_\theta(T)=\E_\theta T-\theta$ oraz $\MSE_\theta(T)=\E_\theta(T-\theta)^2$, mamy
@@ -78,8 +168,8 @@ Piszemy $T-\theta=(T-\E_\theta T)+(\E_\theta T-\theta)$ i rozwijamy kwadrat. Wyr
 Gdy estymujemy $\sigma^2$ w opisanym modelu i wymagamy nieobciążoności, naturalnym wyborem jest $S_n^2$. Nie jest to jednak automatyczny wybór dla wszystkich innych parametrów i funkcji straty. Gdy celem jest predykcja albo minimalizowanie błędu kwadratowego, porównujemy MSE i nie wykluczamy estymatorów obciążonych. Dopiero dalsza teoria estymacji pozwoli formalnie oceniać tę wymianę wariancji na obciążenie.
 
 \section{Prawa wielkich liczb i centralne twierdzenie graniczne w praktyce}
-\begin{twierdzenie}[Przypomnienie SPWL i CTG dla średniej]\label{thm:clt-review}
-Niech $X_1,X_2,\ldots$ będą niezależne i o jednakowym rozkładzie rzeczywistym, z $\mu=\E X_1$ oraz $0<\sigma^2=\Var(X_1)<\infty$. Wówczas $\overline X_n\to\mu$ według prawdopodobieństwa oraz
+\begin{twierdzenie}[Przypomnienie silnego prawa wielkich liczb i CTG dla średniej]\label{thm:clt-review}
+Niech $X_1,X_2,\ldots$ będą niezależne i o jednakowym rozkładzie rzeczywistym, z $\mu=\E X_1$ oraz $0<\sigma^2=\Var(X_1)<\infty$. Wówczas $\overline X_n\to\mu$ prawie na pewno (a zatem według prawdopodobieństwa) oraz
 \[
 \frac{\sqrt n(\overline X_n-\mu)}{\sigma}\;\xrightarrow{\mathcal D}\;\Normal(0,1).
 \]
@@ -87,8 +177,10 @@ Jeśli $S_n^2$ jest wariancją z próby, to również
 $\sqrt n(\overline X_n-\mu)/S_n\xrightarrow{\mathcal D}\Normal(0,1)$, gdzie iloraz definiujemy arbitralnie na zdarzeniu $S_n=0$.
 \end{twierdzenie}
 \begin{proof}
-Pierwszy wniosek wynika z prawa wielkich liczb, a drugi z klasycznego CTG udowodnionego w tomie I. Aby uzasadnić zastąpienie $\sigma$ przez $S_n$, korzystamy z tożsamości
-$S_n^2=\tfrac n{n-1}\bigl(n^{-1}\sum_iX_i^2-\overline X_n^2\bigr)$. Z prawa wielkich liczb zastosowanego do $X_i$ i $X_i^2$ (oba mają skończone pierwsze momenty) prawa strona zbiega według prawdopodobieństwa do $\E X_1^2-\mu^2=\sigma^2$. Zatem $S_n/\sigma\to1$ według prawdopodobieństwa. Twierdzenie Slutsky'ego daje tezę. Ponieważ $\sigma>0$, prawdopodobieństwo $S_n=0$ dąży do zera, więc ustalona tam konwencja nie wpływa na granicę.
+Pierwszy wniosek wynika z silnego prawa wielkich
+liczb z \atlasref{P1-08::ch:lln}{tomu I}, a drugi
+z klasycznego CTG z \atlasref{P1-09::ch:clt}{tomu I}. Aby uzasadnić zastąpienie $\sigma$ przez $S_n$, korzystamy z identyczności
+$S_n^2=\tfrac n{n-1}\bigl(n^{-1}\sum_{i=1}^nX_i^2-\overline X_n^2\bigr)$. Z prawa wielkich liczb zastosowanego do $X_i$ i $X_i^2$ (oba mają skończone pierwsze momenty) prawa strona zbiega prawie na pewno do $\E X_1^2-\mu^2=\sigma^2$. Zatem $S_n/\sigma\to1$ prawie na pewno, a zatem według prawdopodobieństwa. Twierdzenie Slutsky'ego daje tezę. Ponieważ $\sigma>0$, prawdopodobieństwo $S_n=0$ dąży do zera, więc ustalona tam konwencja nie wpływa na granicę.
 \end{proof}
 
 \begin{uwaga}[CTG nie stwierdza, że dane są normalne]
@@ -97,7 +189,7 @@ Centralne twierdzenie graniczne mówi o \emph{odpowiednio standaryzowanej średn
 
 \section{Wskaźniki i częstości: próba Bernoulliego}
 \begin{twierdzenie}[Rozkład i momenty odsetka sukcesów]\label{thm:prop-bin}
-Jeżeli $X_1,\ldots,X_n$ są niezależne, o jednakowym rozkładzie Bernoulliego z parametrem $p\in[0,1]$, to $S_n^*=\sum_iX_i\sim\Bin(n,p)$ oraz $\widehat p_n=\overline X_n$ spełnia
+Jeżeli $X_1,\ldots,X_n$ są niezależne, o jednakowym rozkładzie Bernoulliego z parametrem $p\in[0,1]$, to $S_n^*=\sum_{i=1}^nX_i\sim\Bin(n,p)$ oraz $\widehat p_n=\overline X_n$ spełnia
 \[
 \E\widehat p_n=p,\qquad \Var(\widehat p_n)=\frac{p(1-p)}n.
 \]
@@ -150,8 +242,8 @@ Z definicji rozkładu $\chi^2$ suma kwadratów $n-1$ niezależnych standardowych
 \label{prop:mse-samplevariance}
 Niech $n\ge2$ i $X_1,\ldots,X_n$ będą niezależne o rozkładzie
 $\Normal(\mu,\sigma^2)$ z $\sigma^2>0$. Niech
-$S_n^2=(n-1)^{-1}\sum_i(X_i-\overline X_n)^2$ i
-$V_n=n^{-1}\sum_i(X_i-\overline X_n)^2$.
+$S_n^2=(n-1)^{-1}\sum_{i=1}^n(X_i-\overline X_n)^2$ i
+$V_n=n^{-1}\sum_{i=1}^n(X_i-\overline X_n)^2$.
 Wówczas dla estymacji $\sigma^2$ przy stracie kwadratowej
 \[
 \MSE(S_n^2)=\frac{2\sigma^4}{n-1},\qquad
@@ -215,7 +307,56 @@ Jeżeli $X_1,X_2,\ldots$ są niezależne i mają wspólną dystrybuantę $F$, to
 \]
 \end{twierdzenie}
 \begin{proof}
-Jest to twierdzenie Glivenki--Cantellego, którego dowód przedstawiono w tomie I. Zwracamy uwagę na jego treść: zbieżność jest \emph{jednostajna po wszystkich progach $x$} i zachodzi bez założenia ciągłości dystrybuanty $F$. W szczególności wynik obejmuje rozkłady dyskretne, ciągłe i mieszane.
+Jest to twierdzenie Glivenki--Cantellego,
+którego pełny dowód przedstawiono w
+\atlasref{P1-11::ch:advancedlimits}{tomie I, dalsze twierdzenia graniczne}. Zwracamy uwagę na jego treść: zbieżność jest \emph{jednostajna po wszystkich progach $x$} i zachodzi bez założenia ciągłości dystrybuanty $F$. W szczególności wynik obejmuje rozkłady dyskretne, ciągłe i mieszane.
+\end{proof}
+
+\begin{wniosek}[Kowariancja dystrybuanty empirycznej i pasmo DKW]
+\label{cor:rp4-02-ecdf-dkw}
+Dla niezależnych obserwacji o wspólnej dystrybuancie $F$
+i dowolnych $x,y\in\R$,
+\[
+ \Cov(\widehat F_n(x),\widehat F_n(y))=
+ \frac{F(\min(x,y))-F(x)F(y)}n .
+\]
+Dla $0<\alpha<1$ i
+$\varepsilon_n=\sqrt{\log(2/\alpha)/(2n)}$
+z prawdopodobieństwem co najmniej $1-\alpha$
+jednocześnie dla wszystkich $x\in\R$ zachodzi
+\[
+ \max(0,\widehat F_n(x)-\varepsilon_n)
+ \le F(x)\le
+ \min(1,\widehat F_n(x)+\varepsilon_n).
+\]
+\end{wniosek}
+\begin{proof}
+Rozwijamy kowariancję sum wskaźników.
+Dla różnych indeksów składniki znikają przez
+niezależność; dla tego samego indeksu,
+iloczyn $\ind{\{X_i\le x\}}\ind{\{X_i\le y\}}$
+jest wskaźnikiem zdarzenia
+$\{X_i\le\min(x,y)\}$. Średnia tego
+iloczynu i iloczyn średnich dają
+$F(\min(x,y))-F(x)F(y)$.
+Dzieląc sumę $n$ składników przez $n^2$
+otrzymujemy kowariancję.
+Nierówność Dvoretzky'ego--Kiefera--Wolfowitza
+udowodniona w
+\atlasref{P1-20::thm:rp1-20-dkw}{tomie I}
+daje
+\[
+ \Prob\left(\sup_{x\in\R}|\widehat F_n(x)-F(x)|>
+                          \varepsilon_n\right)
+ \le 2e^{-2n\varepsilon_n^2}=\alpha.
+\]
+Supremum jest mierzalne, ponieważ
+przez prawostronność obu dystrybuant
+możemy brać je po $x\in\mathbb Q$.
+Na zdarzeniu przeciwnym wszystkie
+nierówności zachodzą jednocześnie.
+Obcięcie do $[0,1]$ nie usuwa
+żadnej dopuszczalnej wartości $F$.
 \end{proof}
 
 \begin{uwaga}[Co to znaczy dla praktyki?]
@@ -241,8 +382,19 @@ Dystrybuanta empiryczna umożliwia oszacowanie \emph{dowolnego} prawdopodobieńs
 
 \section{Statystyki pozycyjne: minimum, maksimum, kwantyle}\label{sec:orderstats}
 \begin{definicja}[Statystyki porządkowe]\label{def:order}
-Dla rzeczywistej próby $(X_1,\ldots,X_n)$ niech $X_{(1)}\le X_{(2)}\le\cdots\le X_{(n)}$ oznaczają wartości tej próby uporządkowane niemalejąco, z uwzględnieniem powtórzeń. Są one \emph{statystykami porządkowymi}. Dla $p\in(0,1)$ \emph{empirycznym kwantylem lewostronnym} nazywamy $\widehat q_p=\inf\{x:\widehat F_n(x)\ge p\}=X_{(\lceil np\rceil)}$. Przy parzystym $n$ przez \emph{medianę obliczeniową} często rozumie się $\bigl(X_{(n/2)}+X_{(n/2+1)}\bigr)/2$; ta konwencja może różnić się od lewostronnego kwantyla $\widehat q_{1/2}$.
+Dla $n\ge1$ i rzeczywistej próby $(X_1,\ldots,X_n)$ niech $X_{(1)}\le X_{(2)}\le\cdots\le X_{(n)}$ oznaczają wartości tej próby uporządkowane niemalejąco, z uwzględnieniem powtórzeń. Są one \emph{statystykami porządkowymi}. Dla $p\in(0,1)$ \emph{empirycznym kwantylem lewostronnym} nazywamy $\widehat q_p=\inf\{x:\widehat F_n(x)\ge p\}=X_{(\lceil np\rceil)}$. Przy parzystym $n$ przez \emph{medianę obliczeniową} często rozumie się $\bigl(X_{(n/2)}+X_{(n/2+1)}\bigr)/2$; ta konwencja może różnić się od lewostronnego kwantyla $\widehat q_{1/2}$.
 \end{definicja}
+
+Wartości uporządkowane są mierzalnymi statystykami:
+$\{X_{(k)}\le x\}=\{\sum_{i=1}^n\ind{\{X_i\le x\}}\ge k\}$
+dla każdego $x\in\R$, a półproste generują
+borelowskie $\sigma$-ciało prostej.
+Dla $p\in(0,1)$ niech $k=\lceil np\rceil$.
+Jeśli $x<X_{(k)}$, to najwyżej $k-1$ obserwacji
+nie przekracza $x$, więc $\widehat F_n(x)<p$.
+Natomiast $\widehat F_n(X_{(k)})\ge k/n\ge p$.
+To dowodzi dokładnej równości
+$\widehat q_p=X_{(k)}$, także przy powtórzeniach.
 
 \begin{twierdzenie}[Rozkład statystyk porządkowych]\label{thm:order-cdf}
 Niech $X_1,\ldots,X_n$ będą niezależne o jednakowej dystrybuancie $F$. Dla dowolnych $k\in\{1,\ldots,n\}$ oraz $x\in\R$ zachodzi
@@ -260,9 +412,73 @@ Zdarzenie $\{X_{(k)}\le x\}$ zachodzi wtedy i tylko wtedy, gdy co najmniej $k$ s
 
 Przy założeniu istnienia gęstości dystrybuanta $F$ jest absolutnie ciągła. Funkcja $G(u)=\sum_{j=k}^n\binom nj u^j(1-u)^{n-j}$ jest wielomianem, więc $G\circ F$ jest absolutnie ciągła na każdym przedziale zwartym i ma prawie wszędzie pochodną $G'(F(x))f(x)$. Różniczkujemy skończoną sumę. Przy kolejnym wyrazie wykorzystujemy $j\binom nj=n\binom{n-1}{j-1}$ oraz $(n-j)\binom nj=n\binom{n-1}j$; wszystkie składniki wewnętrzne skracają się parami, pozostawiając
 $G'(u)=n\binom{n-1}{k-1}u^{k-1}(1-u)^{n-k}$. Otrzymujemy podaną gęstość.
+Ponieważ dystrybuanta $G\circ F$
+ma granice zero i jeden,
+lokalna absolutna ciągłość i
+nieujemność pochodnej dają całkę
+gęstości na całej prostej równą 1
+(przechodzimy z przedziałów $[-R,R]$
+do całej prostej przez monotoniczność).
 \end{proof}
 
-\begin{wniosek}[Jednostajny rozkład statystyk porządkowych]\label{cor:uniform-beta}
+\begin{wniosek}[Wspólna gęstość statystyk porządkowych]
+\label{cor:rp4-02-order-joint}
+Przy założeniu niezależności, wspólnej dystrybuanty $F$
+i gęstości $f$ względem $\lambda_1$, dla
+$1\le k<l\le n$ wspólna gęstość
+$(X_{(k)},X_{(l)})$ względem $\lambda_2$
+na $\{(x,y):x<y\}$ ma postać
+\[
+ \frac{n!}{(k-1)!(l-k-1)!(n-l)!}
+ F(x)^{k-1}(F(y)-F(x))^{l-k-1}
+ (1-F(y))^{n-l} f(x)f(y).
+\]
+Poza zbiorem $x<y$ można przyjąć gęstość równą zero.
+\end{wniosek}
+\begin{proof}
+Wektor całej próby ma gęstość
+$\prod_{i=1}^n f(x_i)$ względem $\lambda_n$.
+Z absolutnej ciągłości prawdopodobieństwo
+remisu $X_i=X_j$ dla $i\ne j$ jest zero:
+skończona suma hiperpłaszczyzn
+$x_i=x_j$ ma miarę Lebesgue'a zero.
+Wobec symetrii iloczynu i $n!$ permutacji
+przestrzeń uporządkowana
+$\{z_1<\ldots<z_n\}$ ma gęstość
+całego uporządkowanego wektora
+$n!\prod_{i=1}^n f(z_i)$.
+Ściślej, funkcję całkuje się na zbiorach
+borelowskich w tej komorze i sumuje
+po ich rozłącznych permutacjach,
+które mają jakobian o module 1.
+Aby uzyskać gęstość pary
+$(z_k,z_l)=(x,y)$, całkujemy po
+pozostałych współrzędnych.
+Pierwsze $k-1$ współrzędnych leżą
+w $(-\infty,x)$, pośrednie $l-k-1$
+w $(x,y)$, ostatnie $n-l$ w $(y,\infty)$;
+w każdej z tych trzech grup są uporządkowane.
+Dla dowolnego przedziału $J$ i $r\ge1$
+całka
+\[
+ \int_{\{(z_1,\ldots,z_r)\in J^r:z_1<\cdots<z_r\}}
+                   \prod_{i=1}^r f(z_i)\,\mathrm d\lambda_r(z)
+ =\frac{\bigl(\int_J f(u)\,\mathrm d\lambda_1(u)\bigr)^r}{r!}
+\]
+wynika z rozkładu $J^r$ na $r!$ rozłącznych
+komór (poza zbiorem remisów) i symetrii.
+Dla $r=0$ czynnik przyjmujemy równy 1,
+co odpowiada pustej grupie.
+Z twierdzenia Tonellego mnożymy
+trzy takie wyrażenia przez $n!f(x)f(y)$.
+Całki $f$ po trzech przedziałach
+to $F(x)$, $F(y)-F(x)$ i $1-F(y)$,
+bo $F$ jest ciągła. Otrzymujemy
+żądaną gęstość, również dla sąsiednich
+statystyk i pary minimum--maksimum.
+\end{proof}
+
+\begin{wniosek}[Statystyki porządkowe próby jednostajnej]\label{cor:uniform-beta}
 Jeśli $U_1,\ldots,U_n$ są niezależne i jednostajne na $(0,1)$, to $U_{(k)}\sim\operatorname{Beta}(k,n+1-k)$ oraz $\E U_{(k)}=k/(n+1)$.
 \end{wniosek}
 \begin{proof}
@@ -293,22 +509,37 @@ Gdy dystrybuanta ma płaski fragment na poziomie $p$, „kwantyl” nie musi by�
 Niech $x_1,\ldots,x_n\in\R$, a $x_{(1)}\le\cdots\le x_{(n)}$ będą wartościami uporządkowanymi. Funkcja $a\mapsto\sum_{i=1}^n\abs{x_i-a}$ przyjmuje minimum dokładnie dla $a\in[x_{(\lceil n/2\rceil)},x_{(\lfloor n/2+1\rfloor)}]$. Dla nieparzystego $n$ zbiór ten jest jednopunktowy; dla parzystego jest przedziałem między dwiema środkowymi obserwacjami.
 \end{stwierdzenie}
 \begin{proof}
-Niech $g(a)=\sum_i\abs{x_i-a}$. Jeśli $a$ nie jest równy żadnej obserwacji, pochodna wynosi $g'(a)=\#\{i:x_i<a\}-\#\{i:x_i>a\}$: składnik $\abs{x_i-a}$ ma pochodną $1$ przy $a>x_i$ i $-1$ przy $a<x_i$. Gdy ponad połowa obserwacji leży po prawej, pochodna jest ujemna i przesunięcie $a$ w prawo zmniejsza $g$; gdy ponad połowa leży po lewej, pochodna jest dodatnia. W punktach $a=x_i$ używamy jednostronnych pochodnych funkcji wypukłej. Minimum występuje tam, gdzie lewa pochodna jest niedodatnia, a prawa nieujemna, czyli dokładnie między środkowymi obserwacjami. Ten argument obejmuje także wartości powtarzające się.
+Niech $g(a)=\sum_{i=1}^n\abs{x_i-a}$. Jeśli $a$ nie jest równy żadnej obserwacji, pochodna wynosi $g'(a)=\#\{i:x_i<a\}-\#\{i:x_i>a\}$: składnik $\abs{x_i-a}$ ma pochodną $1$ przy $a>x_i$ i $-1$ przy $a<x_i$. Gdy ponad połowa obserwacji leży po prawej, pochodna jest ujemna i przesunięcie $a$ w prawo zmniejsza $g$; gdy ponad połowa leży po lewej, pochodna jest dodatnia. W punktach $a=x_i$ używamy jednostronnych pochodnych funkcji wypukłej. Dokładnie,
+$g'_-(a)=\#\{i:x_i<a\}-\#\{i:x_i\ge a\}$
+i
+$g'_+(a)=\#\{i:x_i\le a\}-\#\{i:x_i>a\}$.
+Dla funkcji wypukłej minimum występuje wtedy i tylko wtedy,
+gdy $g'_-(a)\le0\le g'_+(a)$: nachylenia siecznych
+po odpowiednich stronach mają wówczas znaki
+zgodne z minimalnością. Powyższe nierówności
+oznaczają, że co najwyżej połowa obserwacji leży
+ściśle po każdej stronie $a$.
+To jest dokładnie przedział między środkowymi
+obserwacjami, również przy ich powtórzeniach.
 \end{proof}
 
-W ten sposób otrzymujemy podstawowe geometryczne porównanie: \emph{średnia minimalizuje sumę kwadratów}, a \emph{mediana minimalizuje sumę wartości bezwzględnych}. Dlatego pojedyncza ekstremalna obserwacja ma silniejszy wpływ na średnią niż na medianę.
+W ten sposób otrzymujemy podstawowe geometryczne porównanie: \emph{średnia minimalizuje sumę kwadratów}, a \emph{mediana minimalizuje sumę wartości bezwzględnych}. W szczególności gdy $n\ge3$ i zmieniamy tylko jedną
+obserwację do $+\infty$ lub $-\infty$, średnia
+może stać się dowolnie duża co do modułu,
+natomiast wszystkie mediany pozostają między
+minimum i maksimum pozostałych obserwacji.
 
 \begin{definicja}[Wskaźniki odpornego opisu]
-Dla rzeczywistych danych $x_1,\ldots,x_n$ definiujemy \emph{rozstęp międzykwartylowy} $\operatorname{IQR}=\widehat q_{3/4}-\widehat q_{1/4}$ w zadanej wcześniej konwencji kwantyli. \emph{Medianowe odchylenie bezwzględne} to $\operatorname{MAD}=\Med_i\abs{x_i-m}$, gdzie $m$ jest wybraną medianą danych. \emph{Średnią obciętą} nazywamy średnią pozostającą po usunięciu ustalonej liczby obserwacji z obu krańców uporządkowanej próby.
+Dla rzeczywistych danych $x_1,\ldots,x_n$ definiujemy \emph{rozstęp międzykwartylowy} $\operatorname{IQR}=\widehat q_{3/4}-\widehat q_{1/4}$ w zadanej wcześniej konwencji kwantyli. \emph{Medianowe odchylenie bezwzględne} to $\operatorname{MAD}=\Med_i\abs{x_i-m}$, gdzie $m$ jest wybraną medianą danych. \emph{Średnią obciętą} nazywamy średnią pozostającą po usunięciu $r$ obserwacji z każdego krańca uporządkowanej próby, gdzie $r$ jest nieujemną liczbą całkowitą i $2r<n$.
 \end{definicja}
 
-\begin{zadanie}[Średnia, mediana i odporność na skrajną obserwację]\label{zad:outlier}
+\begin{przyklad}[Średnia, mediana i odporność na skrajną obserwację]\label{zad:outlier}
 Wyniki kolejnych dwunastu pomiarów wynoszą
 \[
 8,10,10,11,11,12,12,13,13,14,15,31.
 \]
-Oblicz średnią, wariancję z próby, medianę, rozstęp międzykwartylowy i średnią po usunięciu jednej najmniejszej oraz jednej największej wartości. Zinterpretuj wyniki.
-\par\emph{Rozwiązanie.} Suma obserwacji to $160$, a suma ich kwadratów $2514$. Stąd
+Obliczymy średnią, wariancję z próby, medianę, rozstęp międzykwartylowy i średnią po usunięciu najmniejszej oraz największej wartości, a następnie zinterpretujemy wyniki.
+\par\emph{Obliczenia.} Suma obserwacji to $160$, a suma ich kwadratów $2514$. Stąd
 \[
 \bar x=\frac{160}{12}=13\tfrac13,\qquad
 s^2=\frac1{11}\left(2514-\frac{160^2}{12}\right)=\frac{1142}{33}\approx34{,}606,
@@ -317,32 +548,45 @@ s^2=\frac1{11}\left(2514-\frac{160^2}{12}\right)=\frac{1142}{33}\approx34{,}606,
 Środkowe obserwacje są obie równe $12$, więc mediana wynosi $12$. W konwencji kwantyli lewostronnych $\widehat q_{1/4}=x_{(3)}=10$, $\widehat q_{3/4}=x_{(9)}=13$, zatem $\operatorname{IQR}=3$. Średnia obcięta po usunięciu $8$ i $31$ wynosi $(160-8-31)/10=12{,}1$.
 
 Wartość $31$ podnosi średnią i odchylenie standardowe, podczas gdy mediana oraz środkowy zakres danych są znacznie mniej wrażliwe. Jeśli $31$ jest skutkiem błędu zapisu, należy najpierw zweryfikować pomiar. Jeśli jest rzeczywistą obserwacją, nie wolno jej arbitralnie usunąć: może mieć istotne znaczenie np. dla oceny ryzyka przekroczenia progu. Wybór między średnią i medianą zależy od pytania, nie od automatycznej reguły usuwania wartości odstających.
-\end{zadanie}
+\end{przyklad}
 
 \begin{uwaga}[Różne konwencje kwantyli]
-Programy statystyczne stosują różne sposoby interpolacji kwantyli przy skończonym $n$. W powyższym zadaniu użyliśmy definicji przez odwrotność dystrybuanty empirycznej. Jeśli oprogramowanie zwraca inne kwartyle, należy sprawdzić jego ustawienia, a nie uznawać jednego z wyników za błąd matematyczny.
+Programy statystyczne stosują różne sposoby interpolacji kwantyli przy skończonym $n$. W powyższym przykładzie użyliśmy definicji przez odwrotność dystrybuanty empirycznej. Jeśli oprogramowanie zwraca inne kwartyle, należy sprawdzić jego ustawienia, a nie uznawać jednego z wyników za błąd matematyczny.
 \end{uwaga}
 
 \section{Wielowymiarowa próba: kowariancja i korelacja}\label{sec:sample-covariance}
 \begin{definicja}[Kowariancja z próby]\label{def:samplecov}
-Dla $n\ge2$ i obserwacji wektorowych $X_1,\ldots,X_n\in\R^d$ definiujemy $\overline X=n^{-1}\sum_iX_i$ oraz macierz
+Dla $n\ge2$ i obserwacji wektorowych $X_1,\ldots,X_n\in\R^d$ definiujemy $\overline X=n^{-1}\sum_{i=1}^nX_i$ oraz macierz
 \[
 \widehat\Sigma=\frac1{n-1}\sum_{i=1}^n(X_i-\overline X)(X_i-\overline X)^{\mathsf T}.
 \]
-Jeżeli $d=2$, pozadiagonalny współczynnik jest kowariancją z próby; współczynnik korelacji Pearsona uzyskujemy przez podzielenie jej przez iloczyn dodatnich odchyleń standardowych dwóch współrzędnych. Korelacja nie jest zdefiniowana, gdy odchylenie standardowe którejś współrzędnej wynosi zero.
+Jeżeli $d=2$, pozadiagonalny współczynnik jest kowariancją z próby; współczynnik korelacji Pearsona uzyskujemy przez podzielenie jej przez iloczyn dodatnich odchyleń standardowych dwóch współrzędnych. Korelacja nie jest zdefiniowana, gdy odchylenie
+standardowe którejś współrzędnej wynosi zero.
+W przeciwnym przypadku jej moduł nie przekracza 1:
+jest to znormalizowany iloczyn skalarny dwóch
+wycentrowanych wektorów danych w $\R^n$,
+więc stosujemy nierówność Cauchy'ego--Schwarza.
 \end{definicja}
 
 \begin{twierdzenie}[Nieobciążoność macierzy kowariancji]\label{thm:samplecov-unbiased}
-Niech $X_1,\ldots,X_n$ będą niezależnymi, jednakowo rozłożonymi wektorami w $\R^d$ z $\E\norm{X_1}^2<\infty$, średnią $m=\E X_1$ i macierzą kowariancji $\Sigma=\E[(X_1-m)(X_1-m)^{\mathsf T}]$. Dla $n\ge2$ zachodzi $\E\widehat\Sigma=\Sigma$. Ponadto $\widehat\Sigma$ jest symetryczna i nieujemnie określona dla każdej realizacji próby.
+Niech $X_1,\ldots,X_n$ będą niezależnymi, jednakowo rozłożonymi wektorami w $\R^d$ z $\E\norm{X_1}^2<\infty$, średnią $m=\E X_1$ i macierzą kowariancji $\Sigma=\E[(X_1-m)(X_1-m)^{\mathsf T}]$. Dla $n\ge2$ zachodzi $\E\widehat\Sigma=\Sigma$. Ponadto $\widehat\Sigma$ jest symetryczna i dodatnio półokreślona dla każdej realizacji próby oraz ma rząd najwyżej $\min(d,n-1)$.
 \end{twierdzenie}
 \begin{proof}
-Rozwijamy macierzową tożsamość
+Rozwijamy macierzową identyczność
 \[
-\sum_i(X_i-\overline X)(X_i-\overline X)^{\mathsf T}
-=\sum_i(X_i-m)(X_i-m)^{\mathsf T}
+\sum_{i=1}^n(X_i-\overline X)(X_i-\overline X)^{\mathsf T}
+=\sum_{i=1}^n(X_i-m)(X_i-m)^{\mathsf T}
 -n(\overline X-m)(\overline X-m)^{\mathsf T}.
 \]
-Wyrazy mieszane znikają, gdyż $\sum_i(X_i-\overline X)=0$. Wartość oczekiwana pierwszej sumy wynosi $n\Sigma$, a drugiego składnika $n\cdot\Sigma/n=\Sigma$ dzięki niezależności wektorów i faktowi $\E\overline X=m$. Po podzieleniu przez $n-1$ dostajemy nieobciążoność. Dla dowolnego $v\in\R^d$ mamy $v^{\mathsf T}\widehat\Sigma v=(n-1)^{-1}\sum_i\langle v,X_i-\overline X\rangle^2\ge0$, więc macierz jest nieujemnie określona.
+Wyrazy mieszane znikają, gdyż $\sum_{i=1}^n(X_i-\overline X)=0$. Wartość oczekiwana pierwszej sumy wynosi $n\Sigma$, a drugiego składnika $n\cdot\Sigma/n=\Sigma$ dzięki niezależności wektorów i faktowi $\E\overline X=m$. Po podzieleniu przez $n-1$ dostajemy nieobciążoność. Dla dowolnego $v\in\R^d$ mamy $v^{\mathsf T}\widehat\Sigma v=(n-1)^{-1}\sum_{i=1}^n\langle v,X_i-\overline X\rangle^2\ge0$, więc macierz jest dodatnio półokreślona.
+Jej rząd jest najwyżej $\min(d,n-1)$:
+pisząc $A$ dla macierzy z $n$ wierszami
+$ (X_i-\overline X)^{\mathsf T}$ mamy
+$\widehat\Sigma=A^{\mathsf T}A/(n-1)$,
+a suma wierszy $A$ jest zerowa.
+Gdy $n\le d$, macierz ta jest
+zatem zawsze osobliwa, niezależnie
+od rozkładu próby.
 \end{proof}
 
 \begin{przyklad}[Korelacja zerowa, lecz zależność istotna]
@@ -351,7 +595,7 @@ Niech $X\sim\operatorname{Unif}(-1,1)$ i $Y=X^2$. Wówczas $\Cov(X,Y)=\E X^3-(\E
 
 \section{Co zmienia próba bez zwracania? Poprawka na skończoną populację}\label{sec:fpc}
 \begin{twierdzenie}[Wariancja średniej przy losowaniu bez zwracania]\label{thm:fpc}
-Niech $N\ge2$ i $y_1,\ldots,y_N\in\R$ oznaczają ustalone wartości w populacji skończonej. Wybieramy $n\in\{1,\ldots,N\}$ jednostek jednostajnie spośród wszystkich uporządkowanych prób bez zwracania i zapisujemy ich wartości jako $X_1,\ldots,X_n$. Niech $\mu_N=N^{-1}\sum_i y_i$ oraz $v_N=N^{-1}\sum_i(y_i-\mu_N)^2$. Wówczas
+Niech $N\ge2$ i $y_1,\ldots,y_N\in\R$ oznaczają ustalone wartości w populacji skończonej. Wybieramy $n\in\{1,\ldots,N\}$ jednostek jednostajnie spośród wszystkich uporządkowanych prób bez zwracania i zapisujemy ich wartości jako $X_1,\ldots,X_n$. Niech $\mu_N=N^{-1}\sum_{i=1}^N y_i$ oraz $v_N=N^{-1}\sum_{i=1}^N(y_i-\mu_N)^2$. Wówczas
 \[
 \E\overline X_n=\mu_N,\qquad
 \Var(\overline X_n)=\frac{v_N}{n}\frac{N-n}{N-1}.
@@ -360,8 +604,8 @@ Niech $N\ge2$ i $y_1,\ldots,y_N\in\R$ oznaczają ustalone wartości w populacji 
 \begin{proof}
 Każda pozycja losowania ma rozkład jednostajny na populacji, więc $\E X_i=\mu_N$ oraz $\Var(X_i)=v_N$. Dla $i\ne j$ każda uporządkowana para dwóch różnych jednostek występuje jednakowo często, stąd
 \[
-\E(X_iX_j)=\frac1{N(N-1)}\sum_{a\ne b}y_ay_b
-=\frac{(\sum_a y_a)^2-\sum_a y_a^2}{N(N-1)}.
+\E(X_iX_j)=\frac1{N(N-1)}\sum_{\substack{1\le a,b\le N\\a\ne b}}y_ay_b
+=\frac{(\sum_{a=1}^N y_a)^2-\sum_{a=1}^N y_a^2}{N(N-1)}.
 \]
 Po odjęciu $\mu_N^2$ i uporządkowaniu otrzymujemy $\Cov(X_i,X_j)=-v_N/(N-1)$. Zatem
 \[
@@ -372,32 +616,41 @@ Wartość oczekiwana średniej jest równa $\mu_N$ z liniowości wartości oczek
 \end{proof}
 
 \begin{uwaga}[Porównanie z próbą prostą z populacji nieskończonej]
-Czynnik $(N-n)/(N-1)$ zmniejsza wariancję średniej względem losowania ze zwracaniem. W podręcznikach spotyka się równoważny zapis $\Var(\overline X_n)=(1-n/N)S_N^2/n$, gdzie $S_N^2=(N-1)^{-1}\sum_i(y_i-\mu_N)^2$. Poprawka jest istotna przy dużym udziale próby w populacji; nie należy jej stosować bezrefleksyjnie do danych zależnych z innych powodów, np. do szeregu czasowego.
+Czynnik $(N-n)/(N-1)$ zmniejsza wariancję średniej
+względem losowania ze zwracaniem, chyba że jest
+równy 1 (np. $n=1$) albo sama wariancja jest zerowa.
+Jest to ten sam wynik co we Wniosku
+\ref{cor:rp4-01-ht-variance}, tutaj otrzymany
+bezpośrednio z kowariancji kolejnych losowań. W podręcznikach spotyka się równoważny zapis $\Var(\overline X_n)=(1-n/N)S_N^2/n$, gdzie $S_N^2=(N-1)^{-1}\sum_{i=1}^N(y_i-\mu_N)^2$. Poprawka jest istotna przy dużym udziale próby w populacji; nie należy jej stosować bezrefleksyjnie do danych zależnych z innych powodów, np. do szeregu czasowego.
 \end{uwaga}
 
 \section{Oszacowania koncentracji: ile obserwacji potrzeba?}
 \begin{twierdzenie}[Przypomnienie nierówności Hoeffdinga]\label{thm:hoeffding-demo}
-Niech $X_1,\ldots,X_n$ będą niezależnymi zmiennymi losowymi przyjmującymi wartości w $[0,1]$, niekoniecznie o jednakowych rozkładach. Niech $m_n=n^{-1}\sum_i\E X_i$. Dla każdego $\varepsilon>0$,
+Niech $X_1,\ldots,X_n$ będą niezależnymi zmiennymi losowymi przyjmującymi wartości w $[0,1]$, niekoniecznie o jednakowych rozkładach. Niech $m_n=n^{-1}\sum_{i=1}^n\E X_i$. Dla każdego $\varepsilon>0$,
 \[
 \Prob\!\left(\abs{\overline X_n-m_n}\ge\varepsilon\right)
 \le 2e^{-2n\varepsilon^2}.
 \]
 \end{twierdzenie}
 \begin{proof}
-Jest to szczególny przypadek nierówności Hoeffdinga, udowodnionej w tomie I. Jej zaletą jest brak konieczności znajomości dokładnego rozkładu zmiennych poza niezależnością i ograniczeniem przedziałem $[0,1]$.
+Jest to szczególny przypadek nierówności Hoeffdinga,
+udowodnionej w \atlasref{P1-11::ch:advancedlimits}{tomie I}.
+Podstawiamy długość przedziału 1 dla każdego
+składnika i próg sumy $n\varepsilon$;
+wykładnik staje się $-2(n\varepsilon)^2/n=-2n\varepsilon^2$. Jej zaletą jest brak konieczności znajomości dokładnego rozkładu zmiennych poza niezależnością i ograniczeniem przedziałem $[0,1]$.
 \end{proof}
 
-\begin{zadanie}[Orientacyjna liczebność próby]\label{zad:sample-size}
-Chcemy, aby przy niezależnych pomiarach Bernoulliego prawdopodobieństwo odchylenia $\widehat p_n$ od $p$ o co najmniej $0{,}1$ było co najwyżej $0{,}05$. Jaką liczebność $n$ gwarantuje nierówność Hoeffdinga?
-\par\emph{Rozwiązanie.} Wystarczy zapewnić $2\exp(-2n\cdot0{,}1^2)\le0{,}05$, czyli
+\begin{przyklad}[Orientacyjna liczebność próby]\label{zad:sample-size}
+Chcemy, aby przy niezależnych pomiarach Bernoulliego prawdopodobieństwo odchylenia $\widehat p_n$ od $p$ o co najmniej $0{,}1$ było co najwyżej $0{,}05$. Wyznaczymy liczebność $n$ gwarantowaną przez nierówność Hoeffdinga.
+\par\emph{Obliczenia.} Wystarczy zapewnić $2\exp(-2n\cdot0{,}1^2)\le0{,}05$, czyli
 \[
 n\ge\frac{\log(2/0{,}05)}{2\cdot0{,}1^2}=\frac{\log40}{0{,}02}\approx184{,}44.
 \]
 Zatem $n=185$ jest wystarczające. Jest to konserwatywna gwarancja dla każdego $p\in[0,1]$ przy niezależności, a nie optymalna liczba obserwacji w każdym modelu. W praktyce należy dodatkowo uwzględnić schemat losowania, koszty pomiaru i to, jak precyzyjny wniosek jest potrzebny.
-\end{zadanie}
+\end{przyklad}
 
 \section{Różne cele, różne statystyki: porównanie metod}\label{sec:choose-stats}
-W praktyce nie zaczynamy od pytania „który test jest najlepszy?”, lecz od pytania, \emph{co chcemy oszacować lub porównać}. Na przykład dla danych z zadania~\ref{zad:outlier} odpowiedź zależy od celu: średnia opisuje sumę podzieloną przez liczbę pomiarów, mediana opisuje środek uporządkowanej próby, a odsetek przekroczeń progu $20$ mierzy ryzyko dużego wyniku.
+W praktyce nie zaczynamy od pytania „który test jest najlepszy?”, lecz od pytania, \emph{co chcemy oszacować lub porównać}. Na przykład dla danych z przykładu~\ref{zad:outlier} odpowiedź zależy od celu: średnia opisuje sumę podzieloną przez liczbę pomiarów, mediana opisuje środek uporządkowanej próby, a odsetek przekroczeń progu $20$ mierzy ryzyko dużego wyniku.
 
 \begin{center}\small
 \begin{tabular}{>{\raggedright\arraybackslash}p{0.25\textwidth}>{\raggedright\arraybackslash}p{0.27\textwidth}>{\raggedright\arraybackslash}p{0.36\textwidth}}
@@ -418,17 +671,17 @@ Porównanie grup & Statystyki w każdej grupie osobno & Różne liczebności, he
 Przed późniejszym testem Shapiro--Wilka lub ANOVA warto obejrzeć histogram, wykres Q--Q, wykres reszt i wykresy poszczególnych grup. W modelach ANOVA normalność dotyczy rozkładu błędów przy danych wartościach czynników (w klasycznym modelu normalnym), a nie koniecznie połączonego histogramu wszystkich obserwacji. Wynik testu normalności z wartością $p>0{,}05$ nie dowodzi normalności; wynik $p<0{,}05$ nie oznacza automatycznie, że każda metoda oparta na średnich jest bezużyteczna. O właściwym doborze metody decydują także odporność na naruszenia założeń, wielkość próby i cel badania.
 
 \section{Pełne studium przypadku: produkcja, progi i wybór statystyki}\label{sec:case-study}
-\begin{zadanie}[Dwa pytania o te same dane]\label{zad:full-case}
-Zmierzyliśmy w sekundach czas wykonania zadania przez dwanaście identycznych urządzeń, uzyskując dane z zadania~\ref{zad:outlier}. Dział kontroli jakości chce odpowiedzi na dwa pytania: (i) jaki jest typowy czas wykonania? (ii) jak często czas przekracza $20$ sekund? Jakie statystyki i założenia należy zaproponować?
-\par\emph{Rozwiązanie.} Dla pytania (i) najpierw przedstawiamy zarówno średnią $13{,}33$ s, jak i medianę $12$ s, IQR równy $3$ s oraz wartość odstającą $31$ s. Jeśli priorytetem jest przewidywanie \emph{całkowitego czasu wszystkich operacji}, średnia może być właściwą wielkością docelową mimo wartości skrajnej. Jeśli priorytetem jest \emph{typowa operacja}, mediana jest czytelniejsza. Jednocześnie sprawdzamy, czy $31$ s jest pomyłką, czy rzeczywistym opóźnieniem.
+\begin{przyklad}[Dwa pytania o te same dane]\label{zad:full-case}
+Zmierzyliśmy w sekundach czas wykonania operacji przez dwanaście identycznych urządzeń, uzyskując dane z przykładu~\ref{zad:outlier}. Dział kontroli jakości chce odpowiedzi na dwa pytania: (i) jaki jest typowy czas wykonania? (ii) jak często czas przekracza $20$ sekund? Dobierzemy statystyki i wyjaśnimy ich założenia.
+\par\emph{Obliczenia.} Dla pytania (i) najpierw przedstawiamy zarówno średnią $13{,}33$ s, jak i medianę $12$ s, IQR równy $3$ s oraz wartość odstającą $31$ s. Jeśli priorytetem jest przewidywanie \emph{całkowitego czasu wszystkich operacji}, średnia może być właściwą wielkością docelową mimo wartości skrajnej. Jeśli priorytetem jest \emph{typowa operacja}, mediana jest czytelniejsza. Jednocześnie sprawdzamy, czy $31$ s jest pomyłką, czy rzeczywistym opóźnieniem.
 
-Dla pytania (ii) zliczamy $\sum_i\ind{\{x_i>20\}}=1$, stąd odsetek w próbie wynosi $1/12\approx0{,}0833$. Nie należy uznawać tego za dokładne prawdopodobieństwo przekroczenia progu w populacji; próba jest mała, a jeden przypadek daje ograniczoną informację. Jeśli urządzenia pracowały w różnych warunkach lub nie zostały losowo dobrane, potrzebujemy modelu uwzględniającego te okoliczności. Gdy niezależność i jednakowe warunki są wiarygodne, wskaźnik przekroczenia można modelować Bernoullim i skorzystać później z odpowiednich przedziałów dwumianowych.
+Dla pytania (ii) zliczamy $\sum_{i=1}^n\ind{\{x_i>20\}}=1$, stąd odsetek w próbie wynosi $1/12\approx0{,}0833$. Nie należy uznawać tego za dokładne prawdopodobieństwo przekroczenia progu w populacji; próba jest mała, a jeden przypadek daje ograniczoną informację. Jeśli urządzenia pracowały w różnych warunkach lub nie zostały losowo dobrane, potrzebujemy modelu uwzględniającego te okoliczności. Gdy niezależność i jednakowe warunki są wiarygodne, wskaźnik przekroczenia można modelować Bernoullim i skorzystać później z odpowiednich przedziałów dwumianowych.
 
 \emph{Wniosek praktyczny:} jeden zbiór danych uzasadnia \emph{różne} statystyki zależnie od pytania. Średnia, mediana i odsetek przekroczeń nie są konkurentami o jeden uniwersalny tytuł „najlepszej statystyki”; mierzą różne aspekty rozkładu.
-\end{zadanie}
+\end{przyklad}
 
 \section{Przykład numeryczny w Pythonie i Julii}
-Poniższe skrypty obliczają opis próbki z zadania~\ref{zad:outlier}. Nie przeprowadzają żadnego testu hipotez: najpierw trzeba poprawnie zdefiniować cel i model. Do kwartyli używamy tutaj konwencji odwrotności dystrybuanty empirycznej, nie domyślnej interpolacji oprogramowania.
+Poniższe skrypty obliczają opis próbki z przykładu~\ref{zad:outlier}. Nie przeprowadzają żadnego testu hipotez: najpierw trzeba poprawnie zdefiniować cel i model. Do kwartyli używamy tutaj konwencji odwrotności dystrybuanty empirycznej, nie domyślnej interpolacji oprogramowania.
 
 \Needspace{16\baselineskip}
 \noindent\textbf{Python (NumPy).}\par
@@ -469,17 +722,19 @@ println((mu, med, s2, q25, q75, share_above_20))
 Obliczenia nie sprawdzają założeń modelu ani nie rozstrzygają, czy wartość $31$ jest błędem pomiarowym. Kod nie stanowi również uzasadnienia, że obserwacje są niezależne. Jeśli próba pochodzi z wielu partii lub z jednego szeregu czasowego, należy zmienić model niepewności, zamiast jedynie wybrać inną funkcję z biblioteki statystycznej.
 
 \section{Wskazówki do dalszej lektury: od opisu do wnioskowania}
-Z rozdziału 1 wiemy, jaki model obserwacji jest rozważany, a z rozdziału 2 -- jakie statystyki można obliczyć i jakie mają rozkłady. Kolejnym krokiem będzie \emph{funkcja wiarygodności}, następnie \emph{ocena decyzji przez funkcję straty}, a w dalszych rozdziałach teoria estymatorów, testów i przedziałów. W szczególności porównamy:
-\begin{itemize}
-\item średnią jako estymator $\mu$ i medianę jako estymator typowego położenia, w tym ich odporność i własności asymptotyczne;
-\item estymatory parametryczne i nieparametryczne, MLE, metodę momentów i metody odporne;
-\item dokładne wnioskowanie z rozkładu t-Studenta i przybliżenia asymptotyczne;
-\item ANOVA, ANCOVA, testy Welcha i testy nieparametryczne, podając jawnie warunki ich stosowania;
-\item klasyczne przedziały ufności i bayesowskie przedziały wiarygodności, interpretowane w odpowiednich modelach.
-\end{itemize}
+Po modelu i statystykach przechodzimy do wiarygodności,
+oceny decyzji przez funkcję straty, estymacji, testów
+i przedziałów. Porównamy średnią i medianę (odporność
+i asymptotyka), MLE, metodę momentów oraz estymację
+nieparametryczną i odporną. Odróżnimy dokładne
+wnioskowanie z rozkładu Studenta od przybliżeń
+asymptotycznych; omówimy ANOVA, ANCOVA, testy
+Welcha i metody nieparametryczne wraz z ich warunkami.
+Rozróżnimy przedziały ufności i przedziały wiarygodności.
 
-\paragraph{Lista kontrolna przed obliczeniami.}
-Niezależnie od dziedziny zastosowania należy umieć odpowiedzieć na cztery pytania: \emph{kto jest jednostką obserwacji?}, \emph{co jest parametrem docelowym?}, \emph{jakie losowanie i jaka zależność są założone?}, \emph{czy wybrana statystyka rzeczywiście mierzy tę wielkość?}. Dopiero wtedy konkretny test lub algorytm nabiera właściwego znaczenia.
+Przed obliczeniami ustalamy jednostkę obserwacji,
+parametr docelowy, schemat losowania i zależności
+oraz to, czy statystyka mierzy żądaną wielkość.
 
 % ================================================================
 % ROZDZIAL 3 -- FUNKCJA WIARYGODNOSCI

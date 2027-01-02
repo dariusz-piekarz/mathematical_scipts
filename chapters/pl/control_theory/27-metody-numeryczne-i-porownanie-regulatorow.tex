@@ -1,0 +1,759 @@
+\chapter{Metody numeryczne i porównanie regulatorów}
+\label{ch:ts27-numerics}
+\index{metody numeryczne!sterowanie}
+\index{uwarunkowanie}
+\index{metoda Newtona--Kleinmana}
+\index{macierz Hamiltona}
+\index{residuum}
+
+\noindent\textbf{Cel rozdziału.}
+W dotychczasowych rozdziałach poznaliśmy
+kryteria i konstrukcje regulatorów w arytmetyce
+dokładnej. Teraz rozpatrzymy sposób
+ich obliczania i niezależnej kontroli.
+Małe residuum równania nie zawsze oznacza
+mały błąd jego rozwiązania; podobnie
+niewielki element macierzy nie zawsze
+oznacza mały wpływ na stabilność układu.
+Na końcu porównamy na jednym przykładzie
+regulatory o różnych kryteriach jakości.
+
+\section{Błąd, residuum i uwarunkowanie}
+\label{sec:ts27-residual}
+
+Niech \(X,Y\) będą skończenie wymiarowymi
+przestrzeniami unormowanymi, a
+\(\mathcal L:X\to Y\) odwracalnym
+operatorem liniowym. Rozwiązanie równania
+\(\mathcal L x=b\) oznaczmy przez \(x_*\).
+Dla przybliżenia \(\tilde x\) definiujemy
+residuum \(r=\mathcal L\tilde x-b\).
+Z identyczności
+\[
+ \tilde x-x_*=\mathcal L^{-1}r
+\]
+wynika nierówność
+\(\|\tilde x-x_*\|\le\|\mathcal L^{-1}\|\|r\|\).
+Stąd małe residuum daje mały błąd wtedy,
+gdy norma operatora odwrotnego
+nie jest nadmiernie duża.
+Przy \(b\ne0\) i \(x_*\ne0\) dostajemy
+\[
+ \frac{\|\tilde x-x_*\|}{\|x_*\|}
+ \le \kappa(\mathcal L)\frac{\|r\|}{\|b\|},
+ \qquad
+ \kappa(\mathcal L)=\|\mathcal L\|\|\mathcal L^{-1}\|.
+\]
+Użyliśmy tu \(\|b\|\le\|\mathcal L\|\|x_*\|\).
+Liczba \(\kappa(\mathcal L)\) opisuje
+uwarunkowanie konkretnego równania
+dla przyjętych norm.
+
+Rozważmy ciągłe równanie Lapunowa
+\[
+ A^TP+PA=-Q
+\]
+dla rzeczywistej macierzy Hurwitza \(A\)
+rozmiaru \(n\times n\) i symetrycznej
+macierzy \(Q\). Na mocy
+Twierdzenia~\ref{thm:lin22-lyapunov}
+istnieje jedyne rozwiązanie \(P\).
+W tej sekcji \(\|\cdot\|\) oznacza
+macierzową normę operatorową indukowaną
+przez normę euklidesową.
+
+\begin{twierdzenie}[Oszacowanie błędu na podstawie residuum równania Lapunowa]
+\label{thm:ts27-lyap-residual}
+Jeśli \(\|e^{tA}\|\le M e^{-\alpha t}\)
+dla każdego \(t\ge0\), gdzie \(M,\alpha>0\),
+a
+\(E=A^T\widetilde P+\widetilde P A+Q\),
+to
+\[
+ \|\widetilde P-P\|
+ \le\frac{M^2}{2\alpha}\|E\|.
+\]
+Dla dyskretnego równania
+\(P-A^TPA=Q\) z
+\(\|A^k\|\le M\rho^k\), \(M>0\), \(0<\rho<1\),
+oraz
+\(E=\widetilde P-A^T\widetilde P A-Q\)
+analogiczne oszacowanie ma postać
+\[
+ \|\widetilde P-P\|\le\frac{M^2}{1-\rho^2}\|E\|.
+\]
+\end{twierdzenie}
+\begin{proof}
+Dla ciągłego przypadku
+\(Z=\widetilde P-P\) spełnia
+\(A^TZ+ZA=E\).
+Różniczkując funkcję macierzową
+\(e^{tA^T}Ze^{tA}\), dostajemy pochodną
+\(e^{tA^T}Ee^{tA}\).
+Całkując od \(0\) do \(T\),
+a następnie używając wykładniczego zaniku
+przy \(T\to\infty\), otrzymujemy
+\[
+ Z=-\int_0^\infty e^{tA^T}Ee^{tA}\,\mathrm dt .
+\]
+Całka jest bezwzględnie zbieżna,
+a normę całki można oszacować przez
+\[
+ \|Z\|\le M^2\|E\|\int_0^\infty
+                        e^{-2\alpha t}\,\mathrm dt
+          =\frac{M^2}{2\alpha}\|E\|.
+\]
+Dla przypadku dyskretnego \(Z-A^TZA=E\),
+a po iteracji
+\[
+ Z=\sum_{k=0}^{N-1}(A^T)^kEA^k+(A^T)^NZA^N.
+\]
+Ostatni składnik dąży do zera w normie.
+Zatem \(\|Z\|\le M^2\|E\|\sum_{k=0}^\infty\rho^{2k}\),
+co dowodzi drugiej nierówności.
+\end{proof}
+
+\begin{przyklad}[Małe residuum przy słabym zapasie stabilności]
+\label{prz:ts27-residual}
+Dla \(A=-10^{-6}\), \(Q=2\cdot10^{-6}\)
+dokładnym rozwiązaniem równania
+Lapunowa jest \(P=1\).
+Przy przybliżeniu \(\tilde P=0\) residuum
+ma moduł \(2\cdot10^{-6}\), lecz błąd
+bezwzględny wynosi \(1\).
+Oszacowanie z Twierdzenia~\ref{thm:ts27-lyap-residual}
+dla \(M=1\), \(\alpha=10^{-6}\) jest tu ostre.
+Nie wolno sprawdzać jakości rozwiązania
+wyłącznie przez arbitralną tolerancję
+bezwzględną dla residuum.
+\end{przyklad}
+
+\section{Obliczanie rozwiązań przez rozkład Schura}
+\label{sec:ts27-schur}
+
+Równanie macierzowe nie powinno być
+rozwiązywane przez jawne obliczenie
+macierzy odwrotnej operatora na przestrzeni
+wszystkich macierzy rozmiaru \(n\times n\).
+W zapisie wektoryzacji mogłoby to prowadzić
+do układu z \(n^2\) niewiadomymi
+i dużego kosztu pamięciowego.
+Rozkład Schura pozwala wykorzystać
+strukturę równania.
+
+\begin{stwierdzenie}[Trójkątny algorytm dla równania Sylvestera]
+\label{prop:ts27-sylvester}
+Niech \(A\in\mathbb C^{n\times n}\),
+\(B\in\mathbb C^{m\times m}\),
+\(F\in\mathbb C^{n\times m}\),
+a ich macierzowe widma spełniają
+\(\sigma(A)\cap\sigma(B)=\varnothing\).
+Niech \(A=UTU^*\), \(B=VSV^*\)
+będą rozkładami Schura, gdzie \(T,S\)
+są górnotrójkątne, a \(U,V\) unitarne.
+Równanie \(AX-XB=F\)
+jest równoważne równaniu
+\[
+ TZ-ZS=U^*FV,\qquad X=UZV^*.
+\]
+Elementy \(z_{ij}\) można wyznaczać
+w kolejności \(i=n,n-1,\ldots,1\),
+a dla każdego \(i\) kolejno \(j=1,\ldots,m\).
+\end{stwierdzenie}
+\begin{proof}
+Równoważność wynika przez mnożenie
+równania z lewej przez \(U^*\)
+i z prawej przez \(V\).
+Niech \(H=U^*FV\).
+Równanie dla elementu \((i,j)\) ma postać
+\[
+ (t_{ii}-s_{jj})z_{ij}
+ =h_{ij}-\sum_{k=i+1}^n t_{ik}z_{kj}
+          +\sum_{k=1}^{j-1}z_{ik}s_{kj}.
+\]
+W wybranej kolejności obie sumy
+zawierają wyłącznie już wyznaczone elementy.
+Mianownik jest niezerowy
+na mocy rozłączności widm.
+Zatem każde \(z_{ij}\) jest
+jednoznacznie wyznaczone.
+\end{proof}
+Jest to zasadniczy mechanizm algorytmu
+Bartelsa--Stewarta. W rzeczywistej arytmetyce
+stosuje się rzeczywistą postać Schura
+z blokami \(1\times1\) i \(2\times2\);
+zamiast pojedynczych dzielników rozwiązujemy
+odpowiednie małe układy równań.
+
+Jeżeli \(A=UTU^*\) jest rozkładem Schura
+macierzy Hurwitza, równanie
+\(A^*P+PA=-Q\) redukuje się do
+\(T^*Z+ZT=-U^*QU\), gdzie \(Z=U^*PU\).
+Elementy \(z_{ij}\) można wyznaczać dla
+\(i=1,\ldots,n\), \(j=1,\ldots,n\),
+ponieważ po wyłączeniu wyrazu
+\((\overline{t_{ii}}+t_{jj})z_{ij}\)
+pozostałe składniki mają indeksy \(k<i\)
+w \(z_{kj}\) lub \(k<j\) w \(z_{ik}\).
+Mianownik jest niezerowy z ujemnych
+części rzeczywistych wartości własnych \(A\).
+
+W przypadku dyskretnym po tej samej
+zmianie współrzędnych otrzymujemy
+\(Z-T^*ZT=U^*QU\).
+W równaniu dla elementu \((i,j)\)
+iloczyn \(T^*ZT\) zawiera jedynie
+składniki \(\overline{t_{ki}}z_{k\ell}t_{\ell j}\)
+z \(k\le i,\ell\le j\).
+Jedyny składnik z \(z_{ij}\) ma współczynnik
+\(\overline{t_{ii}}t_{jj}\).
+Pozostałe są wcześniej wyznaczone
+przy tej samej kolejności.
+Dzielnik \(1-\overline{t_{ii}}t_{jj}\)
+jest niezerowy z warunku stabilności Schura.
+Otrzymujemy zatem rozwiązywanie
+równań Lapunowa i Steina bez
+wektoryzacji do rozmiaru \(n^2\).
+
+Rozkład Schura jest wykonywany przy użyciu
+przekształceń unitarnych, które nie zmieniają
+norm euklidesowych. Jednak bliskie zeru
+mianowniki przy rozwiązywaniu równań
+trójkątnych mogą nadal świadczyć
+o złym uwarunkowaniu. Sam wybór
+stabilnego numerycznie algorytmu
+nie usuwa uwarunkowania problemu.
+
+\section{Testy rzędu i wpływ skalowania}
+\label{sec:ts27-rank}
+
+Macierz sterowalności
+\[
+ \mathcal C(A,B)=
+ \begin{pmatrix}B&AB&\cdots&A^{n-1}B\end{pmatrix}
+\]
+ma rząd \(n\) dokładnie wtedy,
+gdy układ jest sterowalny
+(Twierdzenie~\ref{thm:lin25-kalman}).
+Numerycznie kolejne potęgi \(A\) mogą
+mieć jednak bardzo różne normy.
+Test rzędu powinien uwzględniać
+skalowanie, a nie tylko porównanie
+wyznacznika z ustaloną tolerancją.
+
+Dla macierzy \(M\in\mathbb R^{n\times m}\),
+\(m\ge n\), najmniejsza wartość osobliwa
+\(\sigma_n(M)\) jest równa
+\(\min_{\|v\|=1}\|M^Tv\|\).
+Jeżeli macierz przybliżona \(\widetilde M\)
+spełnia \(\|M-\widetilde M\|\le\delta\),
+a \(\sigma_n(\widetilde M)>\delta\),
+to dla każdego jednostkowego \(v\)
+\[
+ \|M^Tv\|\ge\|\widetilde M^Tv\|-\delta
+ \ge \sigma_n(\widetilde M)-\delta>0.
+\]
+Zatem \(M^T\) jest różnowartościowe, a
+\(M\) ma rząd \(n\).
+Wynik numeryczny daje w ten sposób
+certyfikat pełnego rzędu, jeśli znamy
+oszacowanie perturbacji.
+Z wartości \(\sigma_n(\widetilde M)\le\delta\)
+nie wynika natomiast, że dokładny rząd
+jest mniejszy od \(n\).
+
+\begin{przyklad}[Skalowanie stanu a uwarunkowanie sterowalności]
+\label{prz:ts27-scaling}
+Niech
+\[
+ A=\begin{pmatrix}-1&0\\0&-2\end{pmatrix},
+ \qquad B=\begin{pmatrix}1\\1\end{pmatrix}.
+\]
+Macierz sterowalności jest równa
+\(\begin{pmatrix}1&-1\\1&-2\end{pmatrix}\)
+i ma wyznacznik \(-1\).
+Dla zmiany współrzędnych \(x=Tz\),
+\(T=\operatorname{diag}(1,\varepsilon^{-1})\),
+gdzie \(\varepsilon>0\), nowa macierz
+sterowalności jest równa
+\[
+ T^{-1}\mathcal C(A,B)=
+ \begin{pmatrix}1&-1\\\varepsilon&-2\varepsilon\end{pmatrix}.
+\]
+Dla każdego \(\varepsilon>0\) jej rząd
+wynosi \(2\); jednak druga wartość
+osobliwa dąży do zera, gdy
+\(\varepsilon\downarrow0\).
+Istotnie graniczna macierz ma rząd \(1\),
+a z nierówności trójkąta dla normy
+\(\min_{\|v\|=1}\|M^Tv\|\)
+wynika ciągłość najmniejszej wartości
+osobliwej. Sterowalność dokładna jest
+niezmiennicza względem odwracalnej zmiany
+współrzędnych, lecz uwarunkowanie testu
+numerycznego zależy od jednostek i skali.
+\end{przyklad}
+
+\section{Podprzestrzeń Hamiltona i równanie Riccatiego}
+\label{sec:ts27-hamiltonian}
+
+Niech \(A\in\mathbb R^{n\times n}\),
+\(B\in\mathbb R^{n\times m}\),
+\(Q=Q^T\ge0\), \(R=R^T>0\)
+o rozmiarach odpowiednio \(n\times n\)
+oraz \(m\times m\).
+Przyjmijmy
+\(S=BR^{-1}B^T\).
+Ciągłe algebraiczne równanie Riccatiego
+ma postać
+\begin{equation}
+ \mathcal R(P)=A^TP+PA-PSP+Q=0.
+ \label{eq:ts27-care}
+\end{equation}
+W Rozdziałach~\ref{ch:lin24-riccati}
+i \ref{ch:lin26-general-riccati}
+omówiliśmy istnienie i optymalność
+rozwiązania stabilizującego.
+Teraz wykorzystamy równanie do obliczeń
+przez macierz rozmiaru \(2n\times 2n\):
+\[
+ H=\begin{pmatrix}A&-S\\-Q&-A^T\end{pmatrix},
+ \qquad
+ J=\begin{pmatrix}0&I_n\\-I_n&0\end{pmatrix}.
+\]
+Macierz \(H\) spełnia
+\(H^TJ+JH=0\), co wynika z bezpośredniego
+mnożenia blokowego i symetrii \(Q,S\).
+Taką macierz nazywamy macierzą Hamiltona.
+
+\begin{twierdzenie}[Stabilna podprzestrzeń macierzy Hamiltona]
+\label{thm:ts27-hamiltonian}
+Załóżmy istnienie symetrycznego rozwiązania
+stabilizującego \(P\) równania
+\eqref{eq:ts27-care}, czyli takiego,
+że \(A-SP\) jest Hurwitza.
+Wtedy \(H\) nie ma wartości własnych na osi
+urojonej, a jego stabilna podprzestrzeń
+spektralna jest wykresem odwzorowania
+\(x\mapsto Px\):
+\[
+ E^s(H)=\left\{\begin{pmatrix}x\\Px\end{pmatrix}
+                       :x\in\mathbb R^n\right\}.
+\]
+Jeżeli macierz
+\(\binom{U_1}{U_2}\in\mathbb R^{2n\times n}\)
+ma kolumny stanowiące bazę tej podprzestrzeni,
+to \(U_1\) jest odwracalna i
+\(P=U_2U_1^{-1}\).
+\end{twierdzenie}
+\begin{proof}
+Z równania Riccatiego wynika
+\[
+ H\begin{pmatrix}I_n\\P\end{pmatrix}
+  =\begin{pmatrix}I_n\\P\end{pmatrix}(A-SP).
+\]
+Zatem wykres jest \(H\)-niezmienniczy
+i ograniczenie \(H\) do tego wykresu
+jest podobne do macierzy \(A-SP\).
+Dla
+\(T=\begin{pmatrix}I_n&0\\P&I_n\end{pmatrix}\)
+bezpośrednie mnożenie daje
+\[
+ T^{-1}HT=
+ \begin{pmatrix} A-SP&-S\\0&-(A-SP)^T\end{pmatrix}.
+\]
+Blok \(A-SP\) ma wszystkie wartości
+własne o ujemnej części rzeczywistej,
+a blok \(-(A-SP)^T\) wszystkie
+o dodatniej części rzeczywistej.
+W szczególności nie występują wartości
+własne na osi urojonej i wymiar
+stabilnej podprzestrzeni wynosi \(n\).
+Wykres ma wymiar \(n\) i jest stabilny,
+więc jest całą stabilną podprzestrzenią.
+Rzut wykresu na pierwsze \(n\)
+współrzędnych jest izomorfizmem.
+Wobec tego \(U_1\) jest odwracalna, zaś
+\(U_2=PU_1\), co daje żądany wzór.
+\end{proof}
+
+Numerycznie można obliczyć uporządkowaną
+postać Schura macierzy \(H\), w której
+blok odpowiadający wartościom własnym
+o ujemnych częściach rzeczywistych
+znajduje się jako pierwszy.
+Jego wektory Schura wyznaczają macierz
+\(\binom{U_1}{U_2}\) (dla rzeczywistych
+danych można wybrać rzeczywistą bazę).
+Zamiast obliczać jawnie \(U_1^{-1}\),
+rozwiązujemy równanie macierzowe
+\(P U_1=U_2\). Następnie weryfikujemy
+symetrię, residuum równania Riccatiego
+i stabilność \(A-SP\).
+
+Jeżeli nie korzystamy z wcześniejszego
+twierdzenia o istnieniu, możemy sprawdzić
+otrzymaną stabilną podprzestrzeń
+niezależnie. Istotnie załóżmy, że
+\(H U=U L\) dla \(U=\binom{U_1}{U_2}\)
+o rzędzie \(n\), \(L\) Hurwitza
+i \(U_1\) odwracalna.
+Z identyczności \(H^TJ+JH=0\) wynika
+\[
+ L^T(U^TJU)+(U^TJU)L=0.
+\]
+Równanie to ma wyłącznie zerowe rozwiązanie,
+ponieważ \(L\) jest Hurwitza
+(Twierdzenie~\ref{thm:lin22-lyapunov},
+lub różniczkowanie \(e^{tL^T}U^TJUe^{tL}\)
+i przejście \(t\to\infty\)).
+Zatem \(U_1^TU_2=U_2^TU_1\),
+co po przemnożeniu z lewej przez \(U_1^{-T}\)
+i z prawej przez \(U_1^{-1}\) daje
+symetrię \(P=U_2U_1^{-1}\).
+Z bloków \(HU=UL\) i \(U_2=PU_1\)
+wynika
+\[
+ A-SP=U_1 L U_1^{-1},\qquad
+ -Q-A^TP=P(A-SP).
+\]
+Stąd \(A-SP\) jest Hurwitza i
+\eqref{eq:ts27-care} jest spełnione.
+Gdy \(Q\ge0\), z równania
+\[
+ (A-SP)^TP+P(A-SP)=-Q-PSP
+\]
+i całkowej postaci rozwiązania równania
+Lapunowa wynika ponadto \(P\ge0\).
+Jeżeli \(U_1\) jest osobliwa albo
+źle uwarunkowana, wzór na \(P\)
+nie daje bezwarunkowo wiarygodnego rozwiązania.
+Oddzielne dyskretne algorytmy wykorzystują
+odpowiednie pęki macierzowe; nie stosujemy
+do nich bez zmiany powyższej macierzy \(H\).
+
+\section{Metoda Newtona--Kleinmana}
+\label{sec:ts27-newton}
+
+Dla równania \eqref{eq:ts27-care}
+rozpatrujemy iterację
+\begin{equation}
+ A_j=A-SP_j,\qquad
+ A_j^TP_{j+1}+P_{j+1}A_j+Q+P_jSP_j=0.
+ \label{eq:ts27-newton}
+\end{equation}
+W każdym kroku rozwiązujemy
+liniowe równanie Lapunowa,
+a nie bezpośrednio nieliniowe
+równanie w \(P_{j+1}\).
+Wynika to z metody Newtona:
+dla symetrycznego przyrostu \(Z\)
+\[
+ \mathcal R(P_j+Z)
+ =\mathcal R(P_j)+A_j^TZ+ZA_j-ZSZ.
+\]
+Równanie metody Newtona
+\(\mathcal R(P_j)+A_j^TZ+ZA_j=0\)
+z \(Z=P_{j+1}-P_j\) jest właśnie
+\eqref{eq:ts27-newton}.
+Zależność
+\(P_jSP_j=K_j^TRK_j\) dla
+\(K_j=R^{-1}B^TP_j\) pozwala
+odczytać to też jako ocenę
+kosztu bieżącego sprzężenia \(u=-K_jx\).
+
+\begin{twierdzenie}[Zbieżność metody Newtona--Kleinmana dla \(Q>0\)]
+\label{thm:ts27-newton}
+Niech \(Q=Q^T>0,\ R=R^T>0\).
+Jeżeli \(P_0=P_0^T\) jest takie,
+że \(A-SP_0\) jest Hurwitza, to
+wszystkie kroki \eqref{eq:ts27-newton}
+są jednoznacznie określone.
+Macierze \(P_j\) dla \(j\ge1\)
+są dodatnio określone i
+\[
+ P_1\ge P_2\ge P_3\ge\cdots>0 .
+\]
+Ciąg zbiega w normie do dodatnio określonego
+rozwiązania stabilizującego równania Riccatiego.
+\end{twierdzenie}
+\begin{proof}
+Załóżmy, że \(A_j\) jest Hurwitza
+i \(P_j\) symetryczna. Prawa strona
+równania Lapunowa dla \(P_{j+1}\)
+jest przeciwną do
+\(Q+P_jSP_j>0\).
+Z Twierdzenia~\ref{thm:lin22-lyapunov}
+wynika istnienie jedynej symetrycznej
+\(P_{j+1}>0\).
+Z równania dla kroku Newtona wnioskujemy
+\[
+ \mathcal R(P_{j+1})
+       =-(P_{j+1}-P_j)S(P_{j+1}-P_j)\le0 .
+\]
+Zatem
+\[
+ \begin{aligned}
+ A_{j+1}^TP_{j+1}+P_{j+1}A_{j+1}
+  &=\mathcal R(P_{j+1})-Q-P_{j+1}SP_{j+1}\\
+  &\le -Q<0 .
+ \end{aligned}
+\]
+Ponieważ \(P_{j+1}>0\), ponowne użycie
+kryterium Lapunowa daje, że
+\(A_{j+1}\) jest Hurwitza.
+Z indukcji wszystkie kroki są wykonalne.
+
+Dla \(j\ge1\) mamy \(\mathcal R(P_j)\le0\).
+Przyrost \(Z_j=P_{j+1}-P_j\) spełnia
+\[
+ A_j^TZ_j+Z_j A_j=-\mathcal R(P_j)\ge0.
+\]
+Jednoznaczne rozwiązanie tego równania
+ma postać
+\[
+ Z_j=\int_0^\infty
+      e^{t A_j^T}\mathcal R(P_j)e^{t A_j}\,\mathrm dt
+ \le0 .
+\]
+Zatem \(P_{j+1}\le P_j\) dla \(j\ge1\).
+Wszystkie macierze są dodatnio określone,
+więc istnieje skończona granica ciągu
+w sensie form kwadratowych: dla każdego
+\(v\in\mathbb R^n\) liczby \(v^TP_jv\)
+są nierosnące i ograniczone od dołu przez zero.
+W szczególności wartości dla wektorów
+bazowych i sum par wektorów bazowych
+wyznaczają przez polaryzację granice
+wszystkich elementów macierzy.
+Stąd \(P_j\to P_\infty\ge0\)
+w normie w przestrzeni skończenie wymiarowej.
+Ponieważ \(P_{j+1}-P_j\to0\)
+i \(\mathcal R(P_{j+1})
+=-(P_{j+1}-P_j)S(P_{j+1}-P_j)\),
+ciągłość \(\mathcal R\) daje
+\(\mathcal R(P_\infty)=0\).
+
+Gdyby \(0\ne v\in\ker P_\infty\),
+z równania Riccatiego po wymnożeniu
+z lewej przez \(v^T\) i z prawej przez \(v\)
+dostalibyśmy \(v^TQv=0\), co przeczy \(Q>0\).
+Zatem \(P_\infty>0\).
+Wreszcie
+\[
+ (A-SP_\infty)^TP_\infty+
+       P_\infty(A-SP_\infty)
+          =-Q-P_\infty SP_\infty<0,
+\]
+więc \(A-SP_\infty\) jest Hurwitza.
+\end{proof}
+
+Hipoteza \(Q>0\) jest celowo silniejsza
+niż hipotezy ogólnego twierdzenia
+o rozwiązaniu stabilizującym
+w Rozdziale~\ref{ch:lin26-general-riccati}.
+Przy \(Q\ge0\) osobne założenia i dowody
+są konieczne dla zachowania stabilności
+i dodatniości w iteracji.
+Jeśli znane jest stabilizujące sprzężenie
+\(u=-Kx\), nawet niepochodzące od
+macierzy \(P_0\), można najpierw
+rozwiązać równanie
+\[
+ (A-BK)^T P_1+P_1(A-BK)+Q+K^TRK=0.
+\]
+Dla \(Q>0\) mamy \(P_1>0\).
+Dopełnienie kwadratu daje
+\[
+ \mathcal R(P_1)
+ =-(K-R^{-1}B^TP_1)^TR(K-R^{-1}B^TP_1)\le0.
+\]
+Stąd \(A-SP_1\) jest Hurwitza
+na mocy tego samego argumentu co w dowodzie.
+Można zatem rozpocząć właściwą iterację
+od \(P_1\).
+
+\section{Porównanie regulatorów w modelu termicznym}
+\label{sec:ts27-comparison}
+
+\begin{przyklad}[Koszt regulacji oraz reakcja na stałe wymuszenie]
+\label{prz:ts27-thermal}
+Rozważmy matematyczny model odchylenia
+temperatury od zadanego poziomu:
+\[
+ \dot x=-x+u+d .
+\]
+Wszystkie współczynniki i sygnały zapisujemy
+w ustalonych bezwymiarowych jednostkach;
+\(u\) jest sterowaniem, a \(d\) zaburzeniem.
+Dla sprzężenia proporcjonalnego \(u=-kx\),
+\(k\ge0\), przy \(d=0\), \(x(0)=1\) mamy
+\(x(t)=e^{-(1+k)t}\).
+Rozważmy koszt regulacji
+\[
+ J(k)=\int_0^\infty\big(x(t)^2+u(t)^2\big)\,\mathrm dt
+     =\frac{1+k^2}{2(1+k)} .
+\]
+Wynik minimum można otrzymać z równania
+Riccatiego
+\(-2P-P^2+1=0\),
+którego rozwiązanie stabilizujące
+jest równe \(P=\sqrt2-1\).
+Dla \(k=P\) koszt jest minimalny
+na mocy Twierdzenia~\ref{thm:lin26-care-optimal}.
+Można to również sprawdzić bezpośrednio:
+\[
+ J'(k)=\frac{k^2+2k-1}{2(1+k)^2},
+\]
+więc minimum na \([0,\infty)\) jest osiągane
+w \(k=\sqrt2-1\).
+
+Jeżeli zamiast tego rozważymy stałe zaburzenie
+\(d=1\), zaczynając od \(x(0)=0\), otrzymamy
+\[
+ x_k(t)=\frac{1-e^{-(1+k)t}}{1+k},
+ \qquad
+ \lim_{t\to\infty}x_k(t)=\frac1{1+k}.
+\]
+Zwiększenie \(k\) poprawia szybkość zaniku
+swobodnej odpowiedzi i zmniejsza uchyb
+ustalony od stałego zaburzenia,
+ale nie musi zmniejszać kosztu \(J\).
+Dokładne porównanie podano poniżej:
+\[
+\begin{array}{c|c|c|c}
+ k & J(k)\ (d=0,x(0)=1)
+       & \lim_{t\to\infty}x_k(t)\ (d=1,x(0)=0)
+       & 1/(1+k)\ \text{(stała czasowa)}\\ \hline
+ 0&1/2&1&1\\
+ \sqrt2-1&\sqrt2-1&1/\sqrt2&1/\sqrt2\\
+ 2&5/6&1/3&1/3
+\end{array}
+\]
+
+Inny cel ma sprzężenie z całkowaniem uchybu:
+\(\dot\eta=x\), \(u=-x-\eta\).
+Układ zamknięty dla \((x,\eta)\)
+ma macierz
+\(\begin{pmatrix}-2&-1\\1&0\end{pmatrix}\),
+której wielomian charakterystyczny
+jest równy \((s+1)^2\), więc jest
+wewnętrznie stabilny.
+Dla \(d=1\), \(x(0)=\eta(0)=0\)
+mamy rozwiązanie
+\[
+ x(t)=te^{-t},\qquad
+ \eta(t)=1-(1+t)e^{-t},\qquad
+ u(t)=-1+e^{-t}.
+\]
+Weryfikacja polega na podstawieniu
+do obu równań i warunków początkowych.
+Uchyb ustalony wynosi \(0\),
+ale regulator musi w stanie ustalonym
+utrzymywać \(u=-1\).
+Nie porównujemy całek
+nieskończonego kosztu przy tym
+stałym zaburzeniu: stałe niezerowe
+sterowanie ma nieskończoną energię.
+Do oceny takiego scenariusza
+można użyć skończonego horyzontu lub
+odchyleń od nowego stanu równowagi.
+Nie uwzględniliśmy ograniczeń sterowania,
+więc wyniki nie stanowią gwarancji
+przy jego nasyceniu.
+\end{przyklad}
+
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}[x=1.5cm,y=4.0cm,>=Latex,font=\small]
+ \draw[->,gray!80] (0,0)--(6.25,0) node[right] {$t$};
+ \draw[->,gray!80] (0,0)--(0,1.12) node[above] {$x(t)$};
+ \foreach \x in {1,2,3,4,5,6}{\draw (\x,0)--(\x,-.025) node[below] {$\x$};}
+ \draw[dashed,gray!60] (0,1)--(6,1);
+ \draw[dashed,gray!60] (0,{1/sqrt(2)})--(6,{1/sqrt(2)});
+ \draw[dashed,gray!60] (0,{1/3})--(6,{1/3});
+ \draw[gray!85!black,thick,domain=0:6,samples=100,smooth] plot (\x,{1-exp(-\x)});
+ \draw[blue!75!black,thick,domain=0:6,samples=100,smooth] plot (\x,{(1-exp(-sqrt(2)*\x))/sqrt(2)});
+ \draw[teal!85!black,thick,domain=0:6,samples=100,smooth] plot (\x,{(1-exp(-3*\x))/3});
+ \draw[orange!90!black,thick,domain=0:6,samples=100,smooth] plot (\x,{\x*exp(-\x)});
+ \node[gray!85!black,above] at (4.7,.98) {$k=0$};
+ \node[blue!75!black,above] at (4.4,.70) {$k=\sqrt2-1$};
+ \node[teal!85!black,above] at (4.9,.333) {$k=2$};
+ \node[orange!90!black,above] at (3.4,.13) {z całkowaniem};
+\end{tikzpicture}
+\caption{Odpowiedzi na stałe zaburzenie \(d=1\)
+w Przykładzie~\ref{prz:ts27-thermal}.
+Sprzężenie minimalizujące koszt Riccatiego
+dla \(d=0\) nie minimalizuje automatycznie
+uchybu ustalonego przy stałym zaburzeniu.}
+\label{fig:ts27-thermal}
+\end{figure}
+
+\section{Procedura obliczeniowej weryfikacji projektu}
+\label{sec:ts27-procedure}
+
+Niezależnie od wybranej metody
+warto rozdzielać następujące etapy:
+\begin{enumerate}
+ \item \textbf{Model i jednostki.}
+ Ustalamy stan, wejścia, wyjścia,
+ zakłócenia oraz ograniczenia; sprawdzamy
+ wymiary, znaki i skalowanie.
+ \item \textbf{Hipotezy matematyczne.}
+ Na przykład stabilizowalność
+ i wykrywalność przed zastosowaniem
+ odpowiedniego twierdzenia Riccatiego;
+ dobra określoność przed zamknięciem
+ dynamicznej pętli.
+ \item \textbf{Obliczenie.}
+ Rozwiązujemy odpowiednie równania
+ macierzowe lub problemy optymalizacyjne.
+ Wykorzystujemy strukturę zamiast
+ jawnego odwracania dużych macierzy.
+ \item \textbf{Odbiór rozwiązania.}
+ Weryfikujemy residuum, marginesy
+ nierówności macierzowych, symetrię,
+ dodatnią określoność oraz stabilność
+ pełnego zamkniętego układu.
+ \item \textbf{Testy niezależne.}
+ Porównujemy wyniki z rozwiązaniami
+ znanymi w szczególnych przypadkach,
+ sprawdzamy odpowiedź czasową,
+ granice parametrów i wrażliwość
+ na małe perturbacje. Testy numeryczne
+ nie zastępują dowodów.
+\end{enumerate}
+W czasie dyskretnym trzeba dodatkowo
+uwzględniać okres próbkowania,
+opóźnienia i dokładną postać kosztu
+dyskretnego. Zastosowanie wzorów ciągłych
+do modelu dyskretnego bez odpowiedniej
+transformacji może dać inne rozwiązanie.
+W przypadku sterowania z ograniczeniami
+nie wystarczy sprawdzić regulatora
+zaprojektowanego bez ograniczeń;
+należy wrócić między innymi do warunków
+z Rozdziału~\ref{ch:ts20-mpc}.
+
+\section{Zamknięcie skryptu}
+\label{sec:ts27-summary}
+
+Zaczęliśmy od modeli stanu, równań macierzowych
+i kryteriów stabilności układów liniowych.
+Następnie przeszliśmy do sprzężenia zwrotnego,
+sterowania optymalnego, filtracji, nieliniowych
+układów dynamicznych, odporności oraz redukcji
+modelu. Wspólnym mechanizmem wielu metod
+jest kontrola ewolucji stanu za pomocą
+funkcji Lapunowa, funkcji wartości albo
+nierówności rozpraszania energii.
+
+Poszczególne kryteria odpowiadają różnym celom:
+stabilność nie oznacza sama w sobie
+małego uchybu, optymalność zależy od
+funkcji kosztu, odporność od klasy
+niepewności, a skuteczność obliczeń
+od poprawności algorytmu i uwarunkowania.
+Wybór regulatora jest więc wyborem
+precyzyjnie sformułowanego zagadnienia
+matematycznego, a nie samej nazwy metody.

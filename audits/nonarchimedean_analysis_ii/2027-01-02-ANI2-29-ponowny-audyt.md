@@ -1,0 +1,3 @@
+# ANI2-29 — ponowny audyt dowodowy i językowy
+
+Blob 06cb876afdfec7b8401e8d05966bedcfabf0b442; 10 dowodów, 3 przykłady. Sprawdzono brak lokalnej zwartości, rekonstrukcję mas, dualność, kryterium momentów, nieekspansywną retrakcję, minimalny zwarty nośnik, splot oraz kontrprzykład zupełności. Dodano pełny dowód dokładnej odległości od miar o zadanej zwartej koncentracji, osiągania minimum, kryterium normowego domknięcia i konstrukcję jego algebry Banacha. Uwzględniono moduł trywialny, dyskretny i gęstą grupę modułów. 133504 dokładne kontrole PASS; kanon i kopia identyczne; siedem stron diagnostycznych sprawdzonych wizualnie bez przepełnień i brakujących znaków.

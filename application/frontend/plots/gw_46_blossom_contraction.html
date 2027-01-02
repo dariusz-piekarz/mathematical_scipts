@@ -1,0 +1,46 @@
+<!doctype html><html lang="pl"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Kontrakcja i rozwinięcie kwiatu</title><script src="plotly-3.3.1.min.js"></script>
+<style>body{font:15px system-ui;margin:12px;color:#17233b}h2{font-size:20px;margin:6px 0}.controls{display:flex;flex-wrap:wrap;gap:8px;align-items:center}input[type=range]{width:120px}button{font:inherit;padding:5px}#plot{width:100%;height:380px}#status{padding:9px;background:#eef4fb;border-radius:6px;min-height:44px}.legend{font-size:13px}@media(max-width:480px){body{margin:8px}#plot{height:320px}}</style>
+<h2>Kontrakcja i rozwinięcie kwiatu</h2><p>Przykład z podstawą b i łodygą r–p–b. Krawędzie zachowują tożsamość w kontrakcji, a następnie ścieżka powiększająca jest rozwijana przez parzystą drogę b–u–v.</p>
+<div class="controls"><button id="prev">Wstecz</button><input id="step" type="range" min="0" max="4" value="0" aria-label="Etap algorytmu"><button id="next">Dalej</button><button id="reset">Początek</button></div>
+<p class="legend"><span style="color:#2563eb">Niebieska: skojarzona</span> · <span style="color:#0f766e">zielona: nieskojarzona na augmentacji</span> · <span style="color:#c2410c">pomarańczowy wierzchołek: wolny</span></p>
+<div id="plot" role="img" aria-label="Kwiat w kolejnych etapach algorytmu Edmondsa"></div><p id="status" aria-live="polite"></p>
+<script>
+'use strict';
+const original={rp:['r','p'],pb:['p','b'],bu:['b','u'],uv:['u','v'],vb:['v','b'],vt:['v','t']};
+const baseMatch=['pb','uv'];
+const originalPos={r:[-2.5,0],p:[-1.3,0],b:[0,0],u:[1,1.15],v:[2,0],t:[3.2,0]};
+const shrinkPos={r:[-2,0],p:[-.7,0],'β':[.7,0],t:[2,0]};
+function blossomFrames(){
+ const C=new Set(['b','u','v']),contracted={};
+ for(const [id,[a,b]] of Object.entries(original)){
+  if(C.has(a)&&C.has(b))continue;
+  contracted[id]=[C.has(a)?'β':a,C.has(b)?'β':b];
+ }
+ const contractedMatch=baseMatch.filter(e=>e in contracted);
+ const reducedPath=['rp','pb','vt'];const evenPath=['bu','uv'];const expanded=[...reducedPath.slice(0,2),...evenPath,...reducedPath.slice(2)];
+ const finalMatch=[...new Set([...baseMatch.filter(e=>!expanded.includes(e)),...expanded.filter(e=>!baseMatch.includes(e))])];
+ return [
+ {edges:original,pos:originalPos,M:baseMatch,path:[],cycle:['bu','uv','vb'],desc:'Kwiat C={b,u,v}; b jest skojarzony przez p. Łodyga r–p–b.'},
+ {edges:contracted,pos:shrinkPos,M:contractedMatch,path:[],cycle:[],desc:'Kontrakcja: C zastąpiony przez β. Krawędź pb nadal skojarzona.'},
+ {edges:contracted,pos:shrinkPos,M:contractedMatch,path:reducedPath,cycle:[],desc:'Ścieżka powiększająca w skurczonym grafie: r–p–β–t.'},
+ {edges:original,pos:originalPos,M:baseMatch,path:expanded,cycle:['bu','uv','vb'],desc:'Rozwinięcie: r–p–b–u–v–t, parzysta droga b–u–v.'},
+ {edges:original,pos:originalPos,M:finalMatch,path:[],cycle:[],desc:'Po odwróceniu wszystkich krawędzi ścieżki: skojarzenie doskonałe {rp,bu,vt}.'}
+ ];
+}
+globalThis.blossomFrames=blossomFrames;
+const frames=blossomFrames(),el=id=>document.getElementById(id);
+function render(){
+ const step=+el('step').value,{edges,pos,M,path,cycle,desc}=frames[step],verts=Object.keys(pos);
+ const traces=[],matched=new Set(M.flatMap(i=>edges[i]));
+ for(const [id,[u,v]] of Object.entries(edges)){
+  const [x,y]=pos[u],[xx,yy]=pos[v],on=path.includes(id),inM=M.includes(id);
+  traces.push({x:[x,xx],y:[y,yy],mode:'lines',line:{color:inM?'#2563eb':on?'#0f766e':'#8c98a9',width:on?5:inM?3:2,dash:!on&&!inM&&cycle.includes(id)?'dash':'solid'},hoverinfo:'skip'});
+ }
+ traces.push({x:verts.map(v=>pos[v][0]),y:verts.map(v=>pos[v][1]),mode:'markers+text',text:verts,textposition:'middle center',textfont:{size:16,color:'#fff'},marker:{size:35,color:verts.map(v=>matched.has(v)?'#2563eb':'#c2410c'),line:{color:'#17233b',width:1}},hovertemplate:'%{text}<extra></extra>'});
+ Plotly.react('plot',traces,{margin:{l:8,r:8,t:8,b:8},showlegend:false,xaxis:{range:[-3,3.8],visible:false,fixedrange:true},yaxis:{range:[-1,2],visible:false,fixedrange:true},paper_bgcolor:'#fff',plot_bgcolor:'#fff'},{responsive:true,displayModeBar:false});
+ el('status').textContent='Etap '+(step+1)+'/5 · '+desc+' | |M| = '+M.length;
+ el('prev').disabled=step===0;el('next').disabled=step===4;
+}
+el('step').addEventListener('input',render);el('prev').addEventListener('click',()=>{el('step').value=Math.max(0,+el('step').value-1);render();});el('next').addEventListener('click',()=>{el('step').value=Math.min(4,+el('step').value+1);render();});el('reset').addEventListener('click',()=>{el('step').value=0;render();});render();
+</script></html>

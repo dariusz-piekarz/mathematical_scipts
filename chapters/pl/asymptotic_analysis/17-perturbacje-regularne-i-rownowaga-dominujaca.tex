@@ -1,0 +1,733 @@
+% ASY-17
+\chapter[Perturbacje regularne i równowaga dominująca]{Perturbacje regularne, równowaga dominująca i kontrola błędu przez residuum}
+\chaptermark{Perturbacje regularne i równowaga dominująca}
+\label{asy:ch:regular-perturbations}
+\providecommand{\atlasref}[2]{#2}
+
+Formalne porównanie współczynników nie rozstrzyga
+jeszcze istnienia rozwiązania ani dokładności
+przybliżenia. Podstawą analizy perturbacyjnej jest
+oszacowanie odwrotności linearyzacji i kontrola
+residuum, czyli wartości równania w przybliżonym
+rozwiązaniu. Przy osobliwym parametrze trzeba
+najpierw znaleźć odpowiednią skalę.
+
+\section{Stabilna linearyzacja i residuum}
+
+\begin{twierdzenie}[Ilościowe oszacowanie przybliżonego zera]
+\label{asy:thm:residual-inverse}
+Niech $X,Y$ będą przestrzeniami Banacha nad
+$\mathbb R$ lub $\mathbb C$, $B=\{u\in X:
+\|u-v\|\le r\}$ dla $r>0$ i $F:B\to Y$
+będzie ograniczeniem odwzorowania klasy $C^1$
+na otwartym otoczeniu $B$.
+Niech $L:Y\to X$ będzie ograniczonym
+izomorfizmem liniowym i topologicznym.
+Załóżmy, że dla pewnego $0\le q<1$
+\[
+ \sup_{u\in B}\|I_X-LDF(u)\|\le q,\qquad
+ \|LF(v)\|\le(1-q)r.
+\]
+Wtedy istnieje dokładnie jedno $u_*\in B$
+takie, że $F(u_*)=0$, a dla dowolnego $w\in B$
+zachodzi
+\[
+ \|w-u_*\|\le\frac{\|LF(w)\|}{1-q}.
+\]
+Ponadto dla $u,w\in B$,
+\[
+ (1-q)\|u-w\|\le\|L(F(u)-F(w))\|
+ \le(1+q)\|u-w\|.
+\]
+\end{twierdzenie}
+\begin{proof}
+Definiujemy $T(u)=u-LF(u)$.
+Dla $u,w\in B$ odcinek między nimi leży w $B$.
+Z twierdzenia Newtona--Leibniza dla odwzorowań
+klasy $C^1$ o wartościach w przestrzeni Banacha,
+stosowanego do funkcji na tym odcinku, mamy
+\[
+ T(u)-T(w)=\int_0^1
+ (I_X-LDF(w+t(u-w)))(u-w)\,dt .
+\]
+Jest to całka Riemanna z ciągłej funkcji
+o wartościach w przestrzeni Banacha.
+Jej norma nie przekracza $q\|u-w\|$.
+Ponadto $\|T(u)-v\|\le q\|u-v\|+\|LF(v)\|\le r$,
+więc $T$ odwzorowuje $B$ w $B$.
+Iteracja $u_{n+1}=T(u_n)$ od $u_0=v$
+spełnia $\|u_{n+1}-u_n\|\le q^n\|T(v)-v\|$.
+Dla $m>n$ nierówność trójkąta daje
+\[
+ \|u_m-u_n\|\le\sum_{j=n}^{m-1}q^j\|T(v)-v\|
+ \le\frac{q^n}{1-q}\|T(v)-v\|.
+\]
+To jest warunek Cauchy'ego; domknięty zbiór
+$B$ w przestrzeni Banacha jest zupełny.
+Granica należy do $B$ i jest punktem stałym
+przez ciągłość. Dwa punkty stałe muszą
+być równe, bo $q<1$. Z odwracalności $L$
+równanie punktu stałego jest równoważne
+$F(u_*)=0$.
+Dla dowolnego $w\in B$ mamy
+\[
+ \|w-u_*\|\le\|w-T(w)\|+\|T(w)-T(u_*)\|
+ \le\|LF(w)\|+q\|w-u_*\|.
+\]
+Ostatnią parę nierówności otrzymujemy
+z identyczności
+$L(F(u)-F(w))=(u-w)-(T(u)-T(w))$
+i nierówności trójkąta w obie strony.
+\end{proof}
+
+\begin{wniosek}[Regularna rodzina równań]
+\label{asy:cor:regular-existence}
+Niech $F(\varepsilon,u)$ będzie klasy $C^1$
+w otoczeniu $(0,u_0)\in\mathbb R\times X$,
+z wartościami w $Y$, gdzie $X,Y$ są
+rzeczywistymi przestrzeniami Banacha.
+Załóżmy, że $F(0,u_0)=0$ oraz
+$A=D_u F(0,u_0)$ ma ograniczoną odwrotność.
+Wtedy istnieją $r>0$ i $\varepsilon_0>0$
+takie, że dla $|\varepsilon|<\varepsilon_0$
+równanie ma dokładnie jedno rozwiązanie
+$u(\varepsilon)\in\overline B(u_0,r)$.
+Dla dowolnej rodziny przybliżeń
+$w(\varepsilon)\in\overline B(u_0,r)$,
+\[
+ \|w(\varepsilon)-u(\varepsilon)\|
+ \le2\|A^{-1}\|\,\|F(\varepsilon,w(\varepsilon))\|.
+\]
+W szczególności residuum $O(|\varepsilon|^p)$
+daje błąd $O(|\varepsilon|^p)$.
+\end{wniosek}
+\begin{proof}
+Ciągłość pochodnej w $(0,u_0)$ pozwala
+wybrać $r$ i $\varepsilon_0$ tak, aby
+na całym wskazanym zbiorze
+$\|I_X-A^{-1}D_uF(\varepsilon,u)\|\le1/2$.
+Z ciągłości $F(\varepsilon,u_0)$ i $F(0,u_0)=0$
+po ewentualnym zmniejszeniu $\varepsilon_0$
+mamy $\|A^{-1}F(\varepsilon,u_0)\|\le r/2$.
+Stosujemy twierdzenie
+\ref{asy:thm:residual-inverse} z $q=1/2$
+i $v=u_0$. Stała oszacowania nie zależy
+od parametru.
+\end{proof}
+
+\section{Rekurencja formalna i jej uzasadnienie}
+
+\begin{twierdzenie}[Perturbacja regularna do skończonego rzędu]
+\label{asy:thm:regular-perturbation-finite}
+Niech w sytuacji wniosku
+\ref{asy:cor:regular-existence}
+$F$ będzie klasy $C^{N+1}$ dla $N\ge1$.
+Istnieją jednoznacznie określone elementy
+$u_1,\ldots,u_N\in X$ takie, że
+\[
+ u(\varepsilon)=\sum_{k=0}^N\varepsilon^k u_k+
+ O(|\varepsilon|^{N+1}).
+\]
+Jeśli $R_k$ oznacza współczynnik $\varepsilon^k$
+w wielomianie Taylora
+$F(\varepsilon,u_0+\sum_{j=1}^{k-1}\varepsilon^j u_j)$
+obciętym do stopnia $k$, to
+\[
+ u_k=-A^{-1}R_k\qquad(1\le k\le N).
+\]
+\end{twierdzenie}
+\begin{proof}
+Piszemy wielomian Taylora w zmiennych
+$\varepsilon,h=u-u_0$ wokół $(0,u_0)$:
+\[
+ F(\varepsilon,u_0+h)=
+ \sum_{p+q\le N}\frac{\varepsilon^p}{p!q!}
+ D_\varepsilon^pD_u^qF(0,u_0)[h,\ldots,h]
+ +O((|\varepsilon|+\|h\|)^{N+1}).
+\]
+Aby uzasadnić resztę, rozważamy
+$g(t)=F(t\varepsilon,u_0+th)$ dla $0\le t\le1$.
+Dla $v=(\varepsilon,h)$ mamy
+$g^{(j)}(t)=D^jF(t\varepsilon,u_0+th)[v,\ldots,v]$.
+Ciągłość $D^{N+1}F$ w $(0,u_0)$ daje jej
+ograniczenie $M$ na pewnej kuli, nie wymaga
+zwartości tej kuli. Z jednowymiarowego wzoru
+Taylora z całkową resztą w przestrzeni Banacha
+\[
+ R_N=\frac1{N!}\int_0^1(1-t)^N g^{(N+1)}(t)\,dt,
+ \qquad \|R_N\|\le\frac{M}{(N+1)!}
+ (|\varepsilon|+\|h\|)^{N+1}.
+\]
+Rozwinięcie wieloliniowe $D^jF(0,u_0)$ względem
+składowych $(\varepsilon,0)$ i $(0,h)$ daje
+pokazane współczynniki $1/(p!q!)$.
+Zakładamy indukcyjnie, że wyrazy stopni
+$0,\ldots,k-1$ zostały wyzerowane.
+Wstawienie dodatkowego składnika
+$\varepsilon^k u_k$ do $h$ zmienia
+współczynnik stopnia $k$ wyłącznie
+w wyrazie liniowym $D_uF(0,u_0)[h]$.
+W każdym innym wyrazie z tym składnikiem
+pojawia się co najmniej jeszcze jeden
+czynnik $\varepsilon$; stąd stopień co najmniej
+$k+1$. Aby wyzerować współczynnik stopnia
+$k$, konieczne i wystarczające jest
+$Au_k+R_k=0$. Odwracalność $A$ daje jedyną
+możliwość i kończy krok indukcyjny.
+Wielomian $w_N(\varepsilon)=\sum_{k=0}^N
+\varepsilon^k u_k$ pozostaje w kuli
+z wniosku \ref{asy:cor:regular-existence}
+dla małego parametru, ponieważ
+$w_N(\varepsilon)\to u_0$.
+Podstawienie do wzoru Taylora daje residuum
+$O(|\varepsilon|^{N+1})$. Oszacowanie residuum
+daje ten sam rząd błędu dla rozwiązania.
+Gdyby inna rodzina współczynników dawała
+to samo rozwinięcie, najmniejszy indeks
+różnych współczynników prowadziłby po
+podzieleniu różnicy przez odpowiednią potęgę
+do niezerowej granicy i sprzeczności z resztą.
+\end{proof}
+
+\begin{przyklad}[Równanie algebraiczne z regularnym parametrem]
+\label{asy:ex:regular-quadratic}
+Niech $F(\varepsilon,u)=u+\varepsilon u^2-1$.
+W punkcie $(0,1)$ mamy $A=1$.
+Rekurencja z twierdzenia
+\ref{asy:thm:regular-perturbation-finite}
+daje $u_1=-1$, $u_2=2$, $u_3=-5$:
+kolejne współczynniki residuum są
+$u_1+1$, $u_2+2u_1$,
+$u_3+u_1^2+2u_2$.
+Zatem dla rzeczywistego $\varepsilon$ bliskiego zeru
+\[
+ u(\varepsilon)=1-\varepsilon+2\varepsilon^2
+ -5\varepsilon^3+O(|\varepsilon|^4).
+\]
+Można to sprawdzić niezależnie z
+$u(\varepsilon)=2/(1+\sqrt{1+4\varepsilon})$,
+gdzie wybór dodatniego pierwiastka zapewnia
+$u(0)=1$. Drugi pierwiastek dla $\varepsilon\ne0$
+jest nieograniczony przy $\varepsilon\to0$.
+Regularne rozwinięcie opisuje więc jedną
+konkretną gałąź, nie cały zbiór rozwiązań.
+\end{przyklad}
+
+\begin{wniosek}[Gładkość a zbieżność rozwinięcia]
+\label{asy:cor:regular-smooth-analytic}
+Jeśli $F$ w twierdzeniu
+\ref{asy:thm:regular-perturbation-finite}
+jest klasy $C^\infty$, ta sama rekurencja
+daje rozwinięcie asymptotyczne do każdego rzędu.
+Gdy $X,Y$ są skończenie wymiarowe,
+a $F$ analityczne w sensie rzeczywistym, szereg
+rekurencyjny jest zbieżny dla dostatecznie
+małych $|\varepsilon|$ i reprezentuje $u$.
+\end{wniosek}
+\begin{proof}
+W przypadku $C^\infty$ stosujemy twierdzenie
+dla każdego $N$, przy czym elementy $u_k$
+są wyznaczone tymi samymi równaniami, niezależnie
+od wybranego rzędu obcięcia.
+W przypadku analityczności rzeczywistej
+twierdzenie
+\atlasref{AM2-24::ma2:thm:analytic-implicit}{AM2-24}
+zapewnia lokalną analityczną gałąź,
+która z jednoznaczności jest identyczna z $u$.
+Jej zbieżny szereg Taylora rozwiązuje równanie
+po podstawieniu w pierwotny szereg,
+a z jednoznaczności współczynników w
+twierdzeniu \ref{asy:thm:regular-perturbation-finite}
+jest szeregiem rekurencyjnym.
+\end{proof}
+
+\begin{przyklad}[Gładka gałąź bez reprezentacji przez szereg Taylora]
+\label{asy:ex:regular-flat-branch}
+Niech $\phi(\varepsilon)=e^{-1/\varepsilon^2}$
+dla $\varepsilon\ne0$, $\phi(0)=0$
+i $F(\varepsilon,u)=u-\phi(\varepsilon)$.
+Linearyzacja to identyczność. Funkcja $\phi$
+jest klasy $C^\infty$ i każda pochodna w zerze
+wynosi zero: dla niezerowego parametru
+dla $\varepsilon\ne0$ mamy
+$\phi^{(k)}(\varepsilon)=P_k(1/\varepsilon)e^{-1/\varepsilon^2}$,
+gdzie $P_0=1$, a reguła łańcuchowa daje
+$P_{k+1}(x)=-x^2P_k'(x)+2x^3P_k(x)$.
+Są to wielomiany. Dla dowolnego całkowitego
+$M>0$ mamy $e^{x^2}\ge |x|^{2M}/M!$.
+Wybierając $2M$ większe od stopnia $P_k$
+i od dowolnego ustalonego wykładnika,
+otrzymujemy zanik szybciej od każdej potęgi
+$|\varepsilon|$. W szczególności
+$\phi^{(k)}(\varepsilon)/\varepsilon\to0$.
+Indukcyjnie po przedłużeniu każdej pochodnej
+wartością 0 iloraz różnicowy w zerze daje
+następną pochodną o wartości 0, a jej
+ciągłość wynika z tego samego zaniku. Zatem wszystkie współczynniki
+rozwinięcia rozwiązania $u=\phi$ znikają,
+chociaż rozwiązanie nie jest funkcją zerową
+na żadnym otoczeniu zera.
+\end{przyklad}
+
+\section{Równania liniowe i zła kondycja}
+
+\begin{twierdzenie}[Perturbacja operatora liniowego]
+\label{asy:thm:regular-linear-neumann}
+Niech $A,B\in\mathcal L(X,Y)$, gdzie $X,Y$
+są przestrzeniami Banacha, $A$ ma ograniczoną
+odwrotność i $f\in Y$. Jeśli
+$|\varepsilon|\|A^{-1}B\|<1$, to równanie
+$(A+\varepsilon B)u=f$ ma jedno rozwiązanie
+\[
+ u=\sum_{k=0}^N(-\varepsilon)^k(A^{-1}B)^kA^{-1}f+R_N,
+ \qquad
+ \|R_N\|\le
+ \frac{(|\varepsilon|\|A^{-1}B\|)^{N+1}}
+ {1-|\varepsilon|\|A^{-1}B\|}\|A^{-1}f\|.
+\]
+\end{twierdzenie}
+\begin{proof}
+Wyłączamy $A$ po lewej:
+$A+\varepsilon B=A(I_X+\varepsilon A^{-1}B)$.
+Niech $C=-\varepsilon A^{-1}B$ i $q=\|C\|<1$.
+W algebrze Banacha $\mathcal L(X,X)$ szereg
+$S=\sum_{k\ge0}C^k$ jest zbieżny w normie,
+bo $\|C^k\|\le q^k$. Na sumach częściowych
+mamy obustronną identyczność
+\[
+ (I_X-C)\sum_{k=0}^N C^k
+ =\left(\sum_{k=0}^N C^k\right)(I_X-C)=I_X-C^{N+1}.
+\]
+Przechodząc do granicy, dostajemy
+$(I_X-C)^{-1}=S$ (twierdzenie o szeregu Neumanna,
+\atlasref{AM2-07::ma2:thm:neumann}{AM2-07}).
+W konsekwencji $u=SA^{-1}f$, a ogon ma normę
+nie większą niż $\sum_{k>N}q^k\|A^{-1}f\|$,
+czyli dokładnie wskazane oszacowanie.
+Nie zamieniamy kolejności czynników
+$A^{-1}$ i $B$, bo operatory nie muszą
+być przemienne, a ich dziedziny i przeciwdziedziny
+mogą być różne.
+\end{proof}
+
+\begin{przyklad}[Małe residuum przy zanikającej linearyzacji]
+\label{asy:ex:residual-ill-conditioned}
+Dla $F_\varepsilon(u)=\varepsilon(u-1)$ i
+$\varepsilon\ne0$ rozwiązaniem jest $u_*=1$.
+Przybliżenie $w=0$ ma residuum $-\varepsilon$
+zmierzające do zera, ale błąd stale równy $1$.
+Norma odwrotności pochodnej to
+$|\varepsilon|^{-1}$. Podobne zjawisko
+występuje bez parametru przy zerze wielokrotnym:
+dla $F(u)=u^2$, $w=\delta$ mamy residuum
+$\delta^2$, a błąd $|\delta|$, więc nie ma
+stałej $C$ z $|w|\le C|F(w)|$ na żadnym
+otoczeniu zera. W obu przypadkach
+warunek stabilnej odwracalności z twierdzenia
+\ref{asy:thm:residual-inverse} nie zachodzi.
+\end{przyklad}
+
+\section{Równowaga dominująca i skalowanie potęgowe}
+
+\begin{twierdzenie}[Konieczny warunek równowagi dominującej]
+\label{asy:thm:dominant-balance}
+Niech
+\[
+ P(\varepsilon,u)=\sum_{(i,j)\in S}a_{ij}\varepsilon^iu^j,
+\]
+gdzie $S\subset\mathbb N_0^2$ jest niepustym
+zbiorem skończonym i $a_{ij}\ne0$.
+Jeśli dla dodatniego $\varepsilon\downarrow0$
+mamy rozwiązanie $P(\varepsilon,u(\varepsilon))=0$
+oraz $u(\varepsilon)\sim c\varepsilon^p$
+z $c\ne0$ i $p\in\mathbb R$, to
+\[
+ m=\min_{(i,j)\in S}(i+pj),\qquad
+ Q_p(c)=\sum_{i+pj=m}a_{ij}c^j=0.
+\]
+Minimum musi być osiągnięte przez co najmniej
+dwie pary o różnych $j$. W konsekwencji
+każdy taki wykładnik $p$ jest wymierny.
+\end{twierdzenie}
+\begin{proof}
+Dzielimy równanie przez $\varepsilon^m$.
+Dla każdej pary mamy
+$\varepsilon^{i+pj-m}(u(\varepsilon)/\varepsilon^p)^j$.
+Wyraz zmierza do $c^j$, jeśli wykładnik jest zerowy,
+i do zera, jeśli jest dodatni. Po przejściu
+do granicy w skończonej sumie otrzymujemy
+$Q_p(c)=0$. Jeden jedyny wyraz minimalny
+dawałby niezerową granicę $a_{ij}c^j$.
+Dwie różne pary z tą samą wartością minimum
+muszą mieć różne $j$, gdyż w przeciwnym
+razie także $i$ byłyby równe.
+Stąd $p=(i'-i)/(j-j')\in\mathbb Q$.
+\end{proof}
+
+\begin{twierdzenie}[Istnienie gałęzi przy prostym pierwiastku równowagi]
+\label{asy:thm:dominant-balance-simple}
+Niech $p=d/q\in\mathbb Q$ z $q\in\mathbb N_+$
+i $d\in\mathbb Z$, $P$ jak w twierdzeniu
+\ref{asy:thm:dominant-balance}, przy współczynnikach
+rzeczywistych. Jeśli $Q_p(c)=0$, $c\ne0$,
+i $Q_p'(c)\ne0$ dla rzeczywistego $c$, to
+istnieje dokładnie jedna rzeczywista gałąź
+$u(\varepsilon)$ dla małego dodatniego
+$\varepsilon$ z
+$P(\varepsilon,u(\varepsilon))=0$ oraz
+$u(\varepsilon)/\varepsilon^p\to c$.
+Ma postać
+\[
+ u(\varepsilon)=\varepsilon^p
+ \sum_{k\ge0}b_k\varepsilon^{k/q},
+ \qquad b_0=c,
+\]
+z szeregiem zbieżnym dla dostatecznie małych
+dodatnich parametrów.
+\end{twierdzenie}
+\begin{proof}
+Kładziemy $t=\varepsilon^{1/q}$ oraz
+$u=t^d v$. Niech
+$M=\min_{(i,j)\in S}(qi+dj)\in\mathbb Z$.
+Dla $t>0$ dzielimy $P(t^q,t^d v)$ przez
+$t^M$. Otrzymujemy wielomian
+\[
+ G(t,v)=\sum_{(i,j)\in S}a_{ij}t^{qi+dj-M}v^j.
+\]
+Wszystkie wykładniki $t$ są całkowite
+i nieujemne, nawet gdy $d<0$.
+Wielomian ma więc rozszerzenie analityczne
+przez $t=0$, a $G(0,v)=Q_p(v)$.
+Z założenia $G(0,c)=0$ oraz
+$\partial_vG(0,c)=Q_p'(c)\ne0$.
+Z twierdzenia o analitycznej funkcji uwikłanej
+\atlasref{AM2-24::ma2:thm:analytic-implicit}{AM2-24}
+otrzymujemy jedyne analityczne rozwiązanie
+$v(t)$ w otoczeniu $t=0$ i $v(0)=c$.
+Każda gałąź z $v(t)\to c$ leży
+dla dostatecznie małych $t$ w otoczeniu
+jednoznaczności, więc jest nią.
+Rozwinięcie Taylora $v(t)=\sum b_k t^k$
+po powrocie do $\varepsilon$ daje wynik.
+\end{proof}
+
+\begin{przyklad}[Gałąź ze skalą ułamkową]
+\label{asy:ex:dominant-cubic}
+W równaniu $u^3+\varepsilon u-\varepsilon=0$
+dla $u\sim c\varepsilon^p$ wykładniki są
+$3p,1+p,1$. Gdy $p<1/3$, jedynym minimum
+jest $3p$; gdy $p>1/3$, jedynym minimum
+jest $1$. Dla $p=1/3$ równowaga prowadzi
+do $Q_p(c)=c^3-1$, którego jedynym
+rzeczywistym pierwiastkiem jest $1$ i jest on prosty.
+Zatem przy $t=\varepsilon^{1/3}$,
+$u=tv$, po podzieleniu równania przez $t^3$
+mamy $v^3+tv-1=0$.
+Wstawiając $v=1+b_1t+b_2t^2+b_3t^3$,
+porównujemy kolejno $3b_1+1=0$,
+$3b_2+3b_1^2+b_1=0$,
+$3b_3+6b_1b_2+b_1^3+b_2=0$.
+Stąd
+\[
+ u=\varepsilon^{1/3}-\frac13\varepsilon^{2/3}
+ +\frac1{81}\varepsilon^{4/3}
+ +O(\varepsilon^{5/3}).
+\]
+Istnienie i kontrola reszty wynikają z
+twierdzenia \ref{asy:thm:dominant-balance-simple}.
+\end{przyklad}
+
+\begin{przyklad}[Wielokrotny pierwiastek równowagi nie wystarcza]
+\label{asy:ex:dominant-multiple}
+Równania $(u-\varepsilon)^2+\varepsilon^3=0$
+i $(u-\varepsilon)^2-\varepsilon^3=0$
+mają przy skali $p=1$ ten sam wielomian
+dominujący $Q_1(c)=(c-1)^2$. Pierwsze
+dla $\varepsilon>0$ nie ma żadnego
+rozwiązania rzeczywistego, drugie ma dwa:
+$u=\varepsilon\pm\varepsilon^{3/2}$.
+Równowaga dominująca jest warunkiem
+koniecznym, lecz przy wielokrotnym
+pierwiastku nie zapewnia ani istnienia,
+ani jednoznaczności.
+\end{przyklad}
+
+\begin{twierdzenie}[Równowaga dominująca w ciele Hardiego]
+\label{asy:thm:hardy-dominant-balance}
+Niech $H$ będzie ciałem Hardiego zawierającym
+$\mathbb R$ z naturalnym wartościowaniem $v$,
+a $P(U)=\sum_{j=0}^d a_jU^j\in H[U]$
+niezerowym wielomianem.
+Dla niezerowego pierwiastka $u\in H$ oznaczmy
+$\gamma=v(u)$ oraz
+$m=\min_{j:a_j\ne0}(v(a_j)+j\gamma)$.
+Minimum jest osiągnięte co najmniej dwukrotnie.
+Jeśli $\varphi,\psi\in H$ są niezerowe,
+$v(\varphi)=\gamma$ oraz $v(\psi)=m$,
+to $c=\lim_{t\to\infty}u(t)/\varphi(t)$
+jest niezerową liczbą rzeczywistą i
+\[
+ \sum_{j:v(a_j)+j\gamma=m}
+ \left(\lim_{t\to\infty}
+      \frac{a_j(t)\varphi(t)^j}{\psi(t)}\right)c^j=0.
+\]
+\end{twierdzenie}
+\begin{proof}
+Z twierdzenia o współczynniku wiodącym
+\ref{asy:thm:hardy-leading-coeff-quotient}
+iloraz $u/\varphi$ ma skończoną
+niezerową granicę. Dzielimy $P(u)$ przez $\psi$
+i piszemy każdy wyraz jako
+$(a_j\varphi^j/\psi)(u/\varphi)^j$.
+Pierwszy czynnik ma nieujemną wartość,
+czyli granicę skończoną; dla wartości
+dodatniej granica wynosi zero, a dla
+wartości zerowej jest niezerowa.
+Granica skończonej sumy daje podane równanie.
+Gdyby minimum było osiągnięte tylko raz,
+otrzymalibyśmy niezerowy iloczyn równy zeru.
+Warunek dotyczy pierwiastka już należącego
+do $H$; nie implikuje domknięcia algebraicznego
+ciała Hardiego ani istnienia takiego pierwiastka.
+\end{proof}
+
+\section{Perturbacja regularna zagadnienia początkowego}
+
+\begin{twierdzenie}[Błąd trajektorii i residuum różniczkowe]
+\label{asy:thm:ode-residual}
+Niech $T,r>0$, $w\in C^1([0,T],\mathbb R^d)$,
+a $f$ będzie ciągłe w otwartym otoczeniu
+zbioru
+$\{(t,y):0\le t\le T,\|y-w(t)\|\le r\}$.
+Załóżmy, że $f(t,\cdot)$ jest Lipschitzowskie
+na każdej kuli $\overline B(w(t),r)$
+z jedną stałą $L\ge0$. Niech
+$r_w(t)=w'(t)-f(t,w(t))$.
+Jeżeli dla danych początkowych $y_*$ mamy
+\[
+ e^{LT}\|y_*-w(0)\|
+ +\int_0^T e^{L(T-s)}\|r_w(s)\|\,ds<r,
+\]
+to istnieje dokładnie jedna trajektoria
+$y$ zagadnienia $y'=f(t,y)$, $y(0)=y_*$
+na $[0,T]$, pozostająca w podanym zbiorze,
+i dla $0\le t\le T$ zachodzi
+\[
+ \|y(t)-w(t)\|\le
+ e^{Lt}\|y_*-w(0)\|
+ +\int_0^t e^{L(t-s)}\|r_w(s)\|\,ds.
+\]
+\end{twierdzenie}
+\begin{proof}
+Dane początkowe leżą ściśle wewnątrz
+kuli $\overline B(w(0),r)$. Z twierdzenia
+Picarda--Lindelöfa
+\atlasref{RRZ-06::rrz:thm:picard-local}{RRZ-06}
+mamy lokalną trajektorię i jednoznaczność
+dopóki pozostaje ona w otwartym wnętrzu
+rozważanego zbioru. Odejmuje się równania
+całkowe dla $y$ i $w$:
+\[
+ y(t)-w(t)=y_*-w(0)+
+ \int_0^t(f(s,y(s))-f(s,w(s))-r_w(s))\,ds .
+\]
+Norma różnicy jest ograniczona z góry
+przez
+$\|y_*-w(0)\|+\int_0^t
+(L\|y(s)-w(s)\|+\|r_w(s)\|)\,ds$.
+Dla $d(t)=\|y(t)-w(t)\|$ i
+$g(t)=\|r_w(t)\|$ połóżmy
+$H(t)=d(0)+\int_0^t(Ld(s)+g(s))\,ds$.
+Mamy $d\le H$ i $H'\le LH+g$.
+Całkując nierówność
+$(e^{-Lt}H(t))'\le e^{-Lt}g(t)$
+otrzymujemy
+\[
+ d(t)\le H(t)\le e^{Lt}d(0)
+ +\int_0^t e^{L(t-s)}g(s)\,ds.
+\]
+Jest to użyta tutaj postać nierówności Gronwalla
+(\atlasref{RRZ-09::rrz:thm:gronwall-continuous}{RRZ-09}).
+Prawa strona jest niemalejąca względem $t$
+i w $T$ ma wartość ściśle mniejszą od $r$.
+Zatem rozwiązanie nie może dojść do brzegu
+kuli w żadnym wcześniejszym czasie.
+Niech $r'<r$ będzie wartością prawej strony
+oszacowania w $T$. Do końca przedziału
+istnienia trajektoria należy do zwartego zbioru
+$\{(t,u):0\le t\le T,\|u-w(t)\|\le r'\}$
+(w skończenie wymiarowej przestrzeni jest to
+zbiór domknięty i ograniczony). Na nim $f$ ma
+ograniczenie $M$. Jeśli maksymalny przedział
+kończy się w $\tau\le T$, to z równania całkowego
+$\|y(t)-y(s)\|\le M|t-s|$ dla $s,t<\tau$.
+Istnieje zatem granica $y(\tau)$ przy $t\uparrow\tau$;
+równanie całkowe przechodzi do granicy przez
+ciągłość. Dla $\tau=T$ otrzymujemy rozwiązanie
+na całym domkniętym przedziale; w przeciwnym
+przypadku granica należy do wnętrza odpowiedniej kuli,
+więc lokalne twierdzenie przedłuża trajektorię
+poza $\tau$, sprzecznie z maksymalnością.
+Jednoznaczność na całym przedziale wynika
+z lokalnej jednoznaczności lub z tego samego
+oszacowania dla dwóch rozwiązań (residuum zero).
+\end{proof}
+
+\begin{twierdzenie}[Rozwinięcie regularne rozwiązania równania różniczkowego]
+\label{asy:thm:ode-regular-perturbation}
+Niech $N\ge1$, $T>0$ i
+$y_0\in C^1([0,T],\mathbb R^d)$ będzie
+rozwiązaniem $y_0'=f(t,y_0,0)$,
+$y_0(0)=c(0)$. Załóżmy, że funkcja
+$f(t,y,\varepsilon)$ jest ciągła w otoczeniu
+zbioru $(t,y_0(t),0)$ dla $0\le t\le T$,
+a jej pochodne względem $(y,\varepsilon)$
+do rzędu $N+1$ są ciągłe łącznie
+w trzech zmiennych; dane $c(\varepsilon)$
+są klasy $C^{N+1}$ w otoczeniu zera.
+Wtedy dla małych $|\varepsilon|$ istnieje
+rozwiązanie zagadnienia
+$y'=f(t,y,\varepsilon)$,
+$y(0)=c(\varepsilon)$ na $[0,T]$
+bliskie $y_0$, a w normie $C^1$ zachodzi
+\[
+ y_\varepsilon(t)=\sum_{k=0}^N\varepsilon^k y_k(t)
+ +O(|\varepsilon|^{N+1}).
+\]
+Współczynniki wyznaczamy z liniowych
+zagadnień początkowych
+\[
+ y_k'=C(t)y_k+b_k(t),\quad
+ y_k(0)=c^{(k)}(0)/k!,
+ \qquad C(t)=D_y f(t,y_0(t),0),
+\]
+gdzie $b_k$ jest współczynnikiem stopnia $k$
+w rozwinięciu
+$f(t,y_0+\sum_{j=1}^{k-1}\varepsilon^j y_j,\varepsilon)$.
+\end{twierdzenie}
+\begin{proof}
+Rozważmy przestrzenie Banacha
+$X=C^1([0,T],\mathbb R^d)$ z normą
+$\|u\|_X=\|u\|_\infty+\|u'\|_\infty$
+i $Y=\mathbb R^d\times C([0,T],\mathbb R^d)$
+z normą sumy.
+Definiujemy odwzorowanie
+\[
+ F(\varepsilon,u)=
+ (u(0)-c(\varepsilon),\ u'-f(\cdot,u(\cdot),\varepsilon)).
+\]
+Dla $|\varepsilon|$ i $\|u-y_0\|_X$ małych
+wszystkie argumenty $f$ należą do zwartego
+otoczenia wykresu $y_0$ zawartego
+w jego dziedzinie. Dzięki łącznej ciągłości
+pochodnych do rzędu $N+1$ są one
+ograniczone i jednostajnie ciągłe na tym
+otoczeniu. Niech $G(\varepsilon,u)(t)=f(t,u(t),\varepsilon)$.
+Dla $z=(\varepsilon,u)$ i przyrostu $v=(e,h)$
+o normie $|e|+\|h\|_X$ kładziemy
+$v_t=(h(t),e)$, $z_t=(u(t),\varepsilon)$.
+Dla $0\le j\le N+1$ definiujemy kandydatów
+na pochodne przez
+\[
+ H_j(z)[v_1,\ldots,v_j](t)=
+ D_{(y,\varepsilon)}^j f(t,z_t)
+ [(v_1)_t,\ldots,(v_j)_t].
+\]
+Ich normy wieloliniowe są ograniczone supremum
+norm odpowiednich pochodnych punktowych.
+Dla $j\le N$ wzór podstawowy rachunku całkowego
+daje różnicę
+$H_j(z+v)-H_j(z)-H_{j+1}(z)[v,\cdot]$.
+Jej norma operatorowa jest nie większa niż
+\[
+ \|v\|\sup_{\substack{t\in[0,T]\\0\le\theta\le1}}
+ \|D^{j+1}_{(y,\varepsilon)}f(t,z_t+\theta v_t)
+ -D^{j+1}_{(y,\varepsilon)}f(t,z_t)\|.
+\]
+Supremum dąży do zera przez jednostajną ciągłość
+na zwartym zbiorze argumentów. Stąd $H_j$ ma
+pochodną $H_{j+1}$ w sensie Frécheta, a wszystkie
+$H_j$ są ciągłe w normie operatorowej z tego
+samego oszacowania bez różniczkowania.
+Indukcja od $H_0=G$ dowodzi klasy $C^{N+1}$
+odwzorowania złożenia w normie supremum.
+Człony $u(0)$ i $u'$ są liniowe ograniczone,
+więc $F$ ma wymaganą klasę.
+
+W punkcie $(0,y_0)$ mamy $F=0$ i
+\[
+ Au=(u(0),\,u'-C(t)u).
+\]
+Dla dowolnych $(a,g)\in Y$ zagadnienie
+$u'=C(t)u+g(t),u(0)=a$ ma dokładnie
+jedno rozwiązanie klasy $C^1$ na $[0,T]$.
+Istotnie $C$ jest ciągła i ograniczona,
+więc prawa strona jest globalnie Lipschitzowska
+względem $u$; możemy skonstruować globalne rozwiązanie
+bez dodatkowego twierdzenia o przedłużaniu.
+Na przedziale $[0,T]$ iterujemy
+$u^{(0)}(t)=a$ oraz
+\[
+ u^{(m+1)}(t)=a+\int_0^t(C(s)u^{(m)}(s)+g(s))\,ds.
+\]
+Jeżeli $K=\|C\|_\infty$ i
+$M=K\|a\|+\|g\|_\infty$, to indukcja daje
+$\|u^{(m+1)}(t)-u^{(m)}(t)\|\le MK^m t^{m+1}/(m+1)!$.
+Dla $m=0$ wynika to z całki, a krok indukcyjny
+z całkowania oszacowania poprzedniej różnicy
+pomnożonej przez $K$. Szereg tych różnic zbiega
+jednostajnie na $[0,T]$, więc granica spełnia
+równanie całkowe przez ciągłość i ograniczoność $C$.
+Jest klasy $C^1$; jednoznaczność otrzymuje się
+z tego samego oszacowania dla dwóch rozwiązań
+lub nierówności Gronwalla z zerową daną początkową.
+Nierówność Gronwalla daje również
+\[
+ \|u\|_\infty\le
+ e^{T\|C\|_\infty}(\|a\|+T\|g\|_\infty),
+ \qquad
+ \|u'\|_\infty\le\|C\|_\infty\|u\|_\infty+\|g\|_\infty.
+\]
+Oszacowania te dowodzą ograniczoności
+odwrotności $A^{-1}:Y\to X$; liniowość
+wynika z liniowości zagadnienia i jednoznaczności.
+Stosujemy twierdzenie
+\ref{asy:thm:regular-perturbation-finite}
+do $F$. Równanie współczynników
+w pierwszym składniku $F$ daje dane
+początkowe $y_k(0)$, a w drugim
+$y_k'-C(t)y_k=b_k(t)$, co kończy dowód.
+\end{proof}
+
+\begin{przyklad}[Dokładna skala przedziału ważności]
+\label{asy:ex:ode-regular-time-window}
+Zagadnienie $y'=-\varepsilon y$, $y(0)=1$
+ma rozwiązanie $y(t)=e^{-\varepsilon t}$.
+Dla ustalonego $T$ rozwinięcie
+$\sum_{k=0}^N(-\varepsilon t)^k/k!$
+ma resztę $O_T(|\varepsilon|^{N+1})$
+jednostajnie w normie $C^1$ na $[0,T]$:
+dla funkcji jest to zwykły wzór Taylora,
+dla pochodnej stosujemy go do
+$-\varepsilon e^{-\varepsilon t}$ do stopnia
+$N-1$. Jednak dla dodatniego
+$\varepsilon$ i $t=1/\varepsilon$
+składnik $y_0(t)=1$ różni się od dokładnego
+rozwiązania o $1-e^{-1}$, niezależnie
+od parametru. Nawet przy równaniu liniowym
+regularna asymptotyka na ustalonym przedziale
+nie daje tego samego oszacowania na przedziale
+rosnącym jak $\varepsilon^{-1}$.
+To uzasadnia wprowadzenie powolnej zmiennej
+czasu w dalszej części skryptu.
+\end{przyklad}
+
+\paragraph{Miejsce w bibliotece.}
+Wykorzystano twierdzenia AM2-07 i AM2-24 oraz
+RRZ-06 i RRZ-09, nie powtarzając ogólnej teorii
+algebr Banacha, funkcji uwikłanych i zagadnień
+początkowych. Związek z naturalnym wartościowaniem
+ciał Hardiego opiera się na ASY-01 i DA-21.
+Następne rozdziały będą dotyczyć sytuacji,
+w których stałe oszacowań nie są jednostajne
+lub rozwinięcie regularne zmienia rząd równania.

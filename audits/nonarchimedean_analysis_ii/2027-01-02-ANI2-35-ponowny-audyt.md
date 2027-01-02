@@ -1,0 +1,4 @@
+# ANI2-35 — ponowny audyt dowodowy i językowy
+
+Blob 8df893ef1eeb684d391397a4a888d4336d290268; 13 dowodów, 3 przykłady. Sprawdzono skończone i przeliczalne pokrycia pudełek, istnienie miary, własności produktów, rozróżnienie regionów analitycznych od pudełkowych, całki rozdzielone i przeliczalną macierz oraz kontrprzykłady Fubiniego. Dodano pełny dowód przekształcenia miary przez zmianę skali, permutację i translację oraz konkretny dowód, że trójkąt jest niemierzalny w konstrukcji pudełkowej mimo istnienia pola w konstrukcji regionów analitycznych. 4676 dokładnych kontroli PASS; kanon i kopia identyczne; dziewięć stron diagnostycznych sprawdzonych wizualnie bez przepełnień i brakujących znaków.
+Końcowa korekta terminologii lub dokładnego właściciela odsyłacza: blob 9f305b4f161f045ad4d7ff10bd2c8e547d253aaf; dowody i etykiety zachowane. Powtórzono lokalny skład i skan zmienionego źródła.

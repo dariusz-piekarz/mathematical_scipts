@@ -1,0 +1,9 @@
+# AZ1-17 — odbiór techniczny dodatkowego dowodu ZTA
+
+10.12.2026. Commit kompilacji d1ed8e509bcebf253fe329c477df02c1f2231c4f, aktywny blob aa153a8726c57a1bdf4af6525a0ca5960f13293b, test ca01c63c30ad5857691dd6b7758c731cb423bc63. Aktualne źródło zgodne z odbiorem 2+1; 19 wcześniejszych grup zachowano. CI 48503438077 completed/success, bramka terminologiczna 48503438090 completed/success. Zadania 149003223128 i 149003223610 zakończone sukcesem; wszystkie 16 kroków testów rozdziałowych, w tym 2 testy AZ1-17, dokładny checkout, trzy przebiegi pdflatex, stabilność AUX/TOC, kontrola logu i listingów PASS.
+
+Artefakt 16382465413 az1-sixteen-chapters-pdf-and-logs, head_sha zgodny, ZIP 1209420 bajtów, SHA256 4466581f4cbd2a29f9846f16109f471b329fe1e92de8fdb03cc0f29cc12fd949 zgodny z metadanymi. Pobrano i rozpakowano rzeczywisty ZIP. PDF 161 stron A4, 1186235 bajtów, SHA256 a8429acfc9ddd8356746b34f940aa163d7c0f93e49ec408bb5366041e39e37e1. Sumy pass-2.sha i pass-3.sha identyczne i zgodne z plikami AUX f8b5ebd729e1af5f5ffcce8b7b9db104596383ed0e089f76e343124d74ad106e i TOC 95ad2cff3d922267a6efe117d11f64ae4896ab424d236cc75b6d3e1d0245499c. Rozdział drukowany 16 od s. 148, sekcje 16.1–16.4 od s. 149, 151, 153, 155.
+
+Wyrenderowano pdftoppm 120 dpi i obejrzano wszystkie 10 stron AZ1-17 (drukowane 148–157, fizyczne 152–161, pięć arkuszy po dwie strony). Dopisek ZTA s. 154–155, pełny dowód na s. 155. Brak widocznych ucięć, kolizji, błędnych glifów i nieczytelnych wzorów. Końcowa strona po dopisku lepiej wypełniona. Log: jedno znane Overfull hbox 0.97815pt w AZ1-13, bez ostrzeżeń o nierozwiązanych odsyłaczach i wielokrotnych etykietach. Nie oglądano 151 wcześniejszych stron.
+
+Lokalny techniczny PASS dla AZ1-17 na nowym blobie. Formalny globalny odbiór, centralne rejestry, produkcyjny resolver i archiwa pozostają otwarte. Bez zmian TeX AZ1-17 i ITER6.

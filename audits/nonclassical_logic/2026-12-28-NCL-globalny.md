@@ -1,0 +1,9 @@
+# NCL — globalny odbiór źródłowy
+
+Aktywne rozdziały NCL-01–10, dokładne bloby źródłowe, właściciele odsyłaczy i lokalne raporty merytoryczne w towarzyszącej macierzy. Zakres bez powielania LST, MOD, MMT.
+- 459 dowodów (431 przed uzupełnieniami), 111 przykładów, 752 jednostki merytoryczne, 769 etykiet, 742/742 odsyłacze (717 wewnętrznych, 25 zewnętrznych, siedmiu dokładnych właścicieli). Parser bez ostrzeżeń; brak międzyrozdziałowych odsyłaczy w przód.
+- Matematyka i DG-01/E3/S3/R3: ponownie skontrolowano spójność zależności między rozdziałami, odróżnienie semantyk i zakresów pełności, residua, modalność, intuicjonistyczne oraz duże wyniki zewnętrzne. Każdy istniejący dowód przeczytano i zweryfikowano, 28 nowych pełnych dowodów; rozwinięto m.in. reprezentację standardową MTL, twierdzenia o pełności, dualności, eliminację cięcia, dowód Wignera. Dokładne zewnętrzne wkłady są oznaczone w rozdziałach.
+- Globalna korekta trzech pozostałych fraz terminologicznych NCL-01, NCL-03, NCL-04 oraz dwóch historycznych odwołań AF-32 w NCL-10 na AL-14 i OP-14/06: identyczność i indukcja względem budowy. Raporty tych rozdziałów rozszerzono o dokładne bloby zmienionych fragmentów; na pozostałych rozdziałach nie powtarzano lokalnego odbioru.
+- 39/39 kontroli regresji NCL, wszystkie 10 plików bez naruszeń terminologii, 0 nierozwiązanych usterek standardów w 329 kandydatach, audyt zależności: 1283 moduły, 52 książki, 0 błędów.
+- Dotychczasowy workflow PDF NCL przygotowywał cztery całe PDF zależności. Dedykowany workflow zmieniono na kompilację wyłącznie NCL oraz przygotowanie czterech niezbędnych AUX w trybie draft. Legacy wielotomowy workflow nie wymaga produkcji PDF dla zmiany dotyczącej wyłącznie NCL; zachowuje kontrole strukturalne. Rejestracja dziesięciu ścieżek lokalnych regresji ma dokładnego właściciela NCL.
+- Odbiór PDF i CI końcowy jeszcze otwarty. Nie nadajemy statusu końcowego na podstawie samych testów.

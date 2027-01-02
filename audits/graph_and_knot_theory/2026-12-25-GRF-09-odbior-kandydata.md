@@ -1,0 +1,11 @@
+# GRF-09 — macierze incydencji, cykle i przekroje
+
+Bazowy GW-06 `3ef916f75c882f854c6aab699f6cca7cc3e77b28`; kandydat `fc18f29dbd02e75f2ec203007ba2cc1440245aa6`. Zachowano wszystkie 8 dowodów, 4 przykłady, 2 TikZ, 5 definicji, 6 twierdzeń, 1 stwierdzenie, 1 wniosek i 13 etykiet. Zmiany tylko w sposobie wskazania 6 zewnętrznych celów i w sformułowaniu pierwszego zdania definicji homologii grafu (bez zmiany hipotez, podział zdania dla składu). Stary aktywny GW-06 bez zmian.
+
+Pierwszy odczyt delty M/DG-01: algebraiczne przestrzenie cykli/przekrojów odwołują się jednoznacznie do ich konstrukcji z GRF-02. Materiał o macierzy incydencji, rzędzie, grupach homologii, całkowitej unimodularności i całkowitości wierzchołków wielościanów przepływów w całości zachowany, nie duplikowany w PRMO. Wskazane są dokładne cele matroidowe GW-47 (3), konwencja znaku bilansu z GW-40 (1), rozkład Hodge'a z GW-16 oraz harmoniczni przedstawiciele z GW-08 (po 1). Równoważność algebraiczna była w źródle, nie jest nowym wnioskiem. Odsyłacze będą rozliczone po migracji właścicieli GRF-11/19, DGR/TGRF i AGRF-11.
+
+Drugi odczyt delty M/DG-01/R3/S3: sprawdzono treść sześciu celów w dokładnych źródłach GW-47/40/16/08; znak Bx jako wpływ minus wypływ zgodny z macierzą, rozkład Hodge'a dotyczy standardowych iloczynów skalarnych i odpowiednich operatorów. Hipotezy definicji homologii: graf skończony, prosty, nieskierowany oraz współczynniki Z,Q,R nie zostały zmienione przez podział zdania. Wszystkie dowody identyczne; w jednym wniosku zmieniono jedynie zapis odsyłacza. E3: cztery przykłady identyczne. Brak nowych całek.
+
+Test `grf/test_grf09_migration.py`: 100% środowisk zachowane po normalizacji dwóch niesemantycznych zmian, 13 etykiet, sześć kwalifikowanych odsyłaczy sprawdzonych w źródłach, 179 jednoznacznych etykiet całego podglądu, wszystkie lokalne odsyłacze rozwiązane. Kontrole terminologiczne 0 naruszeń. Zachować dwa kwalifikowane odsyłacze przychodzące z PRMO-40 do `thm:tg-incidence-tu` i `cor:tg-integral-flow-vertices`.
+
+Izolowany PDF GRF-01–09: 87 stron, SHA-256 `3cf8e9edfb75f8f88124b7581b4e1d63d560a0cebe587b8c84a9d112216a9e3d`, log czysty po podziale zdania. Spis treści i wszystkie nowe strony 81–87 przejrzane, rysunki bez kolizji. Odbiór merytoryczny migracji i techniczny kandydata PASS, produkcyjna integracja pozostaje.

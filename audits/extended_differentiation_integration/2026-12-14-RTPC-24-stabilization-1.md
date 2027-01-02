@@ -1,0 +1,19 @@
+# RTPC-24 — pierwsza stabilizacja i czysty odczyt przykładu (14.12.2026)
+
+Przydział RTPC-DK01-24-2026-12-14, kontynuacja raportu sekcji 4 (747268f39a2734e7b1b2dc19c1681df31daa66ee). Odczyt AGENTS, standardów, planu globalnego, inwentaryzacji, trzech rejestrów i raportów lokalnych. Wejście 623d323154b92cb44a986221ae0fa769460df58c. Pierwszy odczyt ujawnił jeden defekt zależności w uwadze o dowolnej mierze: FA-12::thm:lp-banach12 ma lokalne założenie skończoności miary. W początkowych sekcjach jest ono spełnione, ale rozszerzenie w uwadze wymaga ogólnego ME-14. Naprawa 5aca49c15cdc51c3a0d6863f887e1a353c05f953, doprecyzowanie i korekta fleksji 4ff04761b6f003315dd0a80abd9ab48c350ae02a, końcowy blob 7201e4ca5cf8dcc6a5eb490ae9d1f1e7dca43a49. Po ostatnim zapisie ponownie odczytano zmienioną uwagę i fragment dowodu mnożników. Nie powtarzano pozostałego zakresu.
+
+| Jednostka | R3 | S3 | Uzasadnienie odczytu |
+|---|---|---|---|
+| def:dunford15b / def:dunford-pettis15b | PASS | PASS | X', X'', J_X, klasy L^p, wszystkie A, skalarna mierzalność, jednoznaczność i zerowa całka; definicja Pettisa wymaga reprezentacji dla wszystkich A. |
+| thm:dunford-closedgraph15b | PASS | PASS | Q_f na całej dziedzinie, wybór podciągu z sumowalnymi błędami, MCT, punktowa granica bez mierzalności normy f, Banachy i wykres domknięty, ograniczenie D_A oraz jednoznaczność. |
+| thm:dunford-integration-operator15b | PASS | PASS | Niezależność od reprezentanta, dwie nierówności normy, właściwa faza sprzężona również nad C, przypadek g=0, T_f chi_A. |
+| rtpc:rem:dunford-arbitrary-measure | PASS po naprawie i czystym odczycie | PASS po naprawie i czystym odczycie | ME-14 daje zupełność i Höldera dla dowolnej miary, rzeczywiste L1 jest domkniętą rzeczywistą podprzestrzenią przez oszacowanie części urojonej; argument MCT nie wymaga sigma-skończoności. |
+| rtpc:prop:dunford-basic | PASS | PASS | Przestrzeń liniowa funkcji, mierzalni reprezentanci, ograniczone sprzężenia, ewaluacje w odpowiednich przestrzeniach, całkowalność i niezależność od zmian na mierzalnym zbiorze zerowym, przy zupełności mierzalność przez przeciwobrazy. Korekta fleksji bez zmiany matematyki, odczyt zmienionego zdania po zapisie. |
+| rtpc:prop:dunford-weakstar-additive | PASS | PASS | Rozłączność, absolutna zbieżność każdej skalaryzacji, całka po sumie zbiorów, ogony poza skończonymi F_i i wspólne F, właściwa topologia sieci; nie wynika addytywność normowa. |
+| rtpc:ex:dunford-not-norm-additive | PASS | PASS | Pełna miara atomowa, wartości f w c0, izometryczne identyfikacje i liniowe parowania, J_X, wyraźny brak zbieżności normowej i reprezentacji. Wykorzystano historyczny rachunek AF-15B z raportu zakresu; nie przeliczano go ponownie. |
+
+Zależności: zgodne z raportem sekcji 1–3 bloby RTPC-22 abae741bd98819c52b65116c024aacadcc3ec179, RTPC-25 4100dca7cabb80c9a728968c61f052751404ee92, FA-06 4979dd42f42c84bc97491a79baff40933fc080a5, FA-11 cb593cb1da27f83de06925d4bd3b02a64386f88d, FA-12 1054d3936c5cb3977bf7075087c242ea97add9e7, ME-08 f3b6b0a687891c507585dabd9738ef8acad83c7b. Nowa zależność ME-14 c7ece146b5628eb7211b52f8d1d39d64ebaeb1e5 — odczyt twierdzeń thm:riesz-fischer-14 i thm:holder-14 (p=1, q=infty), zgodne z dowolną miarą; odczyt nie jest ponownym audytem ME-14.
+
+Kontrola statyczna końcowego tekstu: 9 unikatowych etykiet, 4 dowody, zbilansowane środowiska. Brak pełnego wykonania testów/CI/PDF/resolvera. Wpisy formalne M/E nieawansowane (DG pending, E0).
+
+Pierwsza stabilizacja po odczycie przyrostowym 6/6 jednostek teorii, 4/4 dowodów. Przykład 1/1 czysty odczyt (1+1: sceptyczny pozostaje otwarty). DK-01 w tym odczycie R3/S3 7/7. Druga stabilizacja teorii 0/6 i sceptyczny odbiór 0/7. Następnie druga stabilizacja 6 jednostek teorii i 4 dowodów, bez ponawiania przykładu; później odrębny sceptyczny odbiór całości.

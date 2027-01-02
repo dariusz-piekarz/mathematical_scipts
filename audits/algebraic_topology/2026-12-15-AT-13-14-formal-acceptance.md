@@ -1,0 +1,7 @@
+# AT-13–14 — formalizacja lokalnych odbiorów (15.12.2026)
+
+Wejście f9374e80b650e234e1a8a4521931b51c2c884c38. Podstawa: [rozliczenie końcowe zależności](2026-12-15-AT-13-14-dependency-finalization.md), raporty AT-13-dependency-delta-reconciliation, AT-00-14-dependency-reconciliation oraz AT-13/14-DK01-technical-acceptance. Potwierdzono aktualność 2/2 źródeł i 11/11 zapisanych zależności AT-13 oraz 6/6 rozdziałów docelowych AT-14 (24 jawne cele rozliczone poprzednio).
+
+AT-13: baa937f791cd4c54ee310d1b652bb2758e280c6f, 9/9 sekcji, 10 dowodów, 14 przykładów, lokalny CI 48888956162, PDF 16575981159 (39/39 stron). AT-14: 29dafc67bd825c449fc2b59ee54174ce25254379, 8/8 sekcji, 10 dowodów, 15 przykładów, lokalny CI 48955821806, PDF 16609082135 (32/32 stron), resolver 48955773737. Zachowano globalny CI 49400451999 na zgodnych wejściach. Bez nowych audytów, E3/DG-01, resolvera ani kompilacji.
+
+W trzech rejestrach szczegółowych bieżące reviewed_blob/source_blob i lokalne odbiory były już zapisane. Dodano przypięcia zależności i odsyłacz do formalizacji; w kanonicznym rejestrze powiązano odbiór i zależności PDF. Historyczne pola, M/E linked, CI/PDF pass, E3 i verified zachowano. Nie zmieniano S, R, migawkowego pola blob ani źródeł. Globalna spójność, pełny graf niejawny, archiwa, aplikacja oraz aktualny PDF PR #67 pozostają otwarte. Nie jest to ponowny odbiór matematyczny ani oględziny końcowego PDF całej książki.

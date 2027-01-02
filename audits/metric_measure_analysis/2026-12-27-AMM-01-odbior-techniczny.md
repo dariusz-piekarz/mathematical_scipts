@@ -1,0 +1,3 @@
+# AMM01 — odbiór techniczny
+
+Dokładne źródło produkcyjne a097859aefc7037e926727105034670bdb1a460a, blob c96604e23627755f88787577b5c1d94ed98685a5. Metric geometry 52038083241, canonical 52038083316, notation 52038083174, router1/3 52038083450, full app 52038083269 SUCCESS. Artefakt AMM-PDF 17946877862, ZIP SHA256 682dd1c233d81ba09fb39a3b34d339200c33ab6462b213f49f8e94035151c3e0 zgodny z metadanymi. PDF SHA256 16ee014cb00e8c3142b4ae6cab4478231b2aa32ce1782c3d5f51f7d185eb93d6, 7 stron, 7 linków wszystkie poprawne, 5 zakładek; strony fizyczne 3–7 wyrenderowane i obejrzane, log czysty. Bez częściowego PDF na polecenie użytkownika.

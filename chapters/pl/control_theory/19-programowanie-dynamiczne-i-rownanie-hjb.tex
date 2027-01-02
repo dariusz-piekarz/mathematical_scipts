@@ -1,0 +1,933 @@
+\chapter{Programowanie dynamiczne i równanie Hamiltona--Jacobiego--Bellmana}
+\label{ch:ts19-hjb}
+\index{programowanie dynamiczne}
+\index{zasada optymalności Bellmana}
+\index{funkcja wartości}
+\index{równanie Hamiltona--Jacobiego--Bellmana}
+
+\noindent\textbf{Cel rozdziału.}
+Obok zasady maksimum Pontriagina podstawową metodą
+sterowania optymalnego jest programowanie dynamiczne.
+Zamiast badać jeden ekstremalny przebieg, analizujemy
+funkcję wartości optymalnej od wszystkich możliwych
+stanów oraz chwil początkowych.
+Wyprowadzimy zasadę optymalności Bellmana, rekurencję
+dyskretną, równanie Hamiltona--Jacobiego--Bellmana (HJB)
+i twierdzenie weryfikacyjne. Dla niegładkich funkcji
+wartości rozliczymy sens lepkościowy równania.
+
+\section{Skończone programowanie dynamiczne w czasie dyskretnym}
+\label{sec:ts19-discrete}
+
+Ustalmy \(N\ge1\), \(n,m\ge1\), niepusty zwarty
+zbiór \(U\subset\mathbb R^m\) oraz ciągłe odwzorowania
+\[
+ f_k:\mathbb R^n\times U\to\mathbb R^n,\qquad
+ \ell_k:\mathbb R^n\times U\to\mathbb R,
+ \quad k=0,\ldots,N-1,
+\]
+i ciągłą funkcję końcową \(\phi:\mathbb R^n\to\mathbb R\).
+Sterowanie od chwili \(k\) to ciąg \((u_j)_{j=k}^{N-1}\)
+o wartościach w \(U\). Stan ewoluuje według
+\(x_{j+1}=f_j(x_j,u_j)\), a koszt od \(k\) wynosi
+\[
+ J_{k,x}(u)=\sum_{j=k}^{N-1}\ell_j(x_j,u_j)+\phi(x_N),
+ \qquad x_k=x .
+\]
+
+\begin{definicja}[Dyskretna funkcja wartości]
+\label{def:ts19-discrete-value}
+Dla \(k=0,\ldots,N\) definiujemy
+\[
+ V_k(x)=\inf\{J_{k,x}(u):u_j\in U,\ j=k,\ldots,N-1\}.
+\]
+Dla \(k=N\) nie ma dalszych decyzji i
+\(V_N(x)=\phi(x)\).
+\end{definicja}
+
+\begin{twierdzenie}[Rekurencja Bellmana]
+\label{thm:ts19-discrete}
+Dla \(0\le k<N\) zachodzi
+\begin{equation}
+ V_k(x)=\min_{v\in U}
+             \bigl(\ell_k(x,v)+V_{k+1}(f_k(x,v))\bigr).
+ \label{eq:ts19-discrete}
+\end{equation}
+Każda funkcja \(V_k:\mathbb R^n\to\mathbb R\)
+jest ciągła, minimum istnieje dla każdego stanu
+i w konsekwencji istnieje optymalny ciąg sterowań
+z każdego stanu początkowego.
+\end{twierdzenie}
+\begin{proof}
+Dla ustalonego \(k,x\) koszt jest ciągłą funkcją
+wektora sterowań w zwartym iloczynie \(U^{N-k}\);
+wynika to przez kolejne podstawianie do ciągłych
+odwzorowań \(f_j\).
+Stąd minimum istnieje i jest skończone.
+Dla każdego ciągu sterowań, po wyodrębnieniu
+pierwszego sterowania \(v=u_k\), koszt od chwili
+\(k+1\) jest co najmniej
+\(V_{k+1}(f_k(x,v))\). Otrzymujemy jedną nierówność.
+Odwrotnie, dla każdego \(v\in U\) można połączyć
+je z optymalnym dalszym ciągiem z punktu
+\(f_k(x,v)\), uzyskując ten koszt dokładnie.
+Minimalizując po \(v\), dostajemy rekurencję.
+
+Ciągłość dowodzimy indukcją wsteczną od ciągłej
+funkcji \(V_N\). Załóżmy, że \(V_{k+1}\) jest
+ciągła. Funkcja
+\(F(x,v)=\ell_k(x,v)+V_{k+1}(f_k(x,v))\)
+jest ciągła. Dla każdego ustalonego \(x_*\)
+jest jednostajnie ciągła na iloczynie dowolnej
+zwartej kuli wokół \(x_*\) i zwartego \(U\).
+Z nierówności
+\[
+ |\min_{v\in U}F(x,v)-\min_{v\in U}F(x_*,v)|
+ \le \max_{v\in U}|F(x,v)-F(x_*,v)|
+\]
+wynika ciągłość \(V_k\) w \(x_*\).
+\end{proof}
+
+\begin{wniosek}[Zasada optymalności Bellmana]
+\label{cor:ts19-policy}
+Dopuszczalny ciąg sterowań osiąga wartość \(V_k(x)\)
+dokładnie wtedy, gdy w każdym kroku \(j\ge k\)
+na swojej trajektorii osiąga minimum w równaniu
+\eqref{eq:ts19-discrete}.
+W szczególności dowolny wybór
+\[
+ u_j\in\operatorname*{arg\,min}_{v\in U}
+        (\ell_j(x_j,v)+V_{j+1}(f_j(x_j,v)))
+\]
+w kolejnych chwilach tworzy optymalny ciąg.
+\end{wniosek}
+\begin{proof}
+Dla każdego dopuszczalnego przebiegu nieujemna jest
+różnica
+\(\delta_j=\ell_j(x_j,u_j)+V_{j+1}(x_{j+1})-V_j(x_j)\).
+Sumowanie daje
+\[
+ \sum_{j=k}^{N-1}\delta_j
+ =\sum_{j=k}^{N-1}\ell_j(x_j,u_j)+V_N(x_N)-V_k(x)
+ =J_{k,x}(u)-V_k(x).
+\]
+Koszt jest minimalny wtedy i tylko wtedy, gdy
+skończona suma nieujemnych liczb jest zerowa,
+czyli gdy każda z nich jest zerowa.
+\end{proof}
+
+Dla deterministycznego stanu początkowego ta reguła
+nie wymaga na razie twierdzenia o mierzalnym wyborze:
+w każdym kroku znamy konkretny stan i wybieramy
+jeden z istniejących minimizatorów. Jeżeli potrzebna
+jest jedna mierzalna polityka działająca jednocześnie
+dla wszystkich losowych stanów, warunek mierzalnego
+wyboru należy rozliczyć oddzielnie.
+
+\begin{przyklad}[Ograniczone sterowanie w jednym kroku]
+\label{prz:ts19-discrete}
+Niech \(N=1\), \(x_1=x_0+u_0\), \(U=[-1,1]\),
+\(\ell_0(x,u)=u^2\), \(\phi(x)=x^2\).
+Równanie Bellmana daje
+\[
+ V_0(x)=\min_{|u|\le1}\bigl(u^2+(x+u)^2\bigr).
+\]
+Uzupełnienie do kwadratu
+\(
+ u^2+(x+u)^2=2(u+x/2)^2+x^2/2
+\)
+pokazuje, że
+\[
+ u_*(x)=\max(-1,\min(1,-x/2)).
+\]
+Zatem
+\[
+ V_0(x)=
+ \begin{cases}
+ x^2/2,& |x|\le2,\\
+ 1+(|x|-1)^2,& |x|>2 .
+ \end{cases}
+\]
+Funkcja wartości jest klasy \(C^1\), lecz nie klasy
+\(C^2\) w punktach \(\pm2\): wartości i pierwsze
+pochodne obu wzorów są zgodne na brzegu, natomiast
+drugie pochodne wynoszą odpowiednio 1 i 2.
+Ograniczenia sterowania mogą zatem zmienić regularność
+funkcji wartości nawet przy liniowym równaniu stanu
+i kwadratowym koszcie.
+\end{przyklad}
+
+\section{Nieskończony horyzont zdyskontowany}
+\label{sec:ts19-discount}
+
+Niech \(f,\ell\) nie zależą od numeru kroku,
+\(U\) będzie niepustym zwartym zbiorem sterowań,
+a \(f:\mathbb R^n\times U\to\mathbb R^n\) i
+\(\ell:\mathbb R^n\times U\to\mathbb R\) ciągłe.
+Zakładamy, że \(|\ell(x,u)|\le M\) dla wszystkich
+\((x,u)\) i pewnego \(M\ge0\).
+Dla współczynnika dyskontowania \(0<\beta<1\)
+rozważmy koszt
+\[
+ J_x(u)=\sum_{j=0}^\infty\beta^j\ell(x_j,u_j),
+ \qquad x_{j+1}=f(x_j,u_j),\quad x_0=x .
+\]
+Szereg jest bezwzględnie zbieżny i ograniczony
+modułem przez \(M/(1-\beta)\).
+Funkcją wartości jest \(V(x)=\inf_u J_x(u)\).
+
+\begin{twierdzenie}[Kontrakcja operatora Bellmana]
+\label{thm:ts19-contraction}
+Niech \(C_b(\mathbb R^n)\) oznacza przestrzeń
+ciągłych funkcji ograniczonych z normą supremum.
+Operator
+\[
+ (\mathcal TV)(x)=\min_{u\in U}
+ (\ell(x,u)+\beta V(f(x,u)))
+\]
+jest kontrakcją na \(C_b(\mathbb R^n)\) ze stałą \(\beta\).
+Ma dokładnie jeden punkt stały \(V_*\in C_b(\mathbb R^n)\).
+Punkt ten jest funkcją wartości problemu zdyskontowanego.
+Wybór sterowania minimalizującego powyższe wyrażenie
+z \(V=V_*\) w każdym kroku jest optymalny.
+Dla dowolnej ciągłej ograniczonej funkcji \(V^{(0)}\)
+iteracje \(V^{(j+1)}=\mathcal TV^{(j)}\) spełniają
+\[
+ \|V^{(j)}-V_*\|_\infty
+ \le\frac{\beta^j}{1-\beta}
+       \|\mathcal TV^{(0)}-V^{(0)}\|_\infty .
+\]
+\end{twierdzenie}
+\begin{proof}
+Z argumentu o ciągłości minimum ze
+Twierdzenia~\ref{thm:ts19-discrete} wynika, że
+\(\mathcal TV\) jest ciągła; ograniczoność wynika
+z \(\|\mathcal TV\|_\infty\le M+\beta\|V\|_\infty\).
+Dla \(V,W\in C_b(\mathbb R^n)\) mamy
+\[
+ |(\mathcal TV)(x)-(\mathcal TW)(x)|
+ \le\beta\sup_{u\in U}|V(f(x,u))-W(f(x,u))|
+ \le\beta\|V-W\|_\infty .
+\]
+Bierzemy supremum po \(x\). Przestrzeń \(C_b\)
+jest zupełna, gdyż jednostajna granica ciągłych
+ograniczonych funkcji jest ciągła i ograniczona.
+Twierdzenie Banacha o punkcie stałym daje istnienie,
+jednoznaczność i zbieżność iteracji.
+Oszacowanie z tezy wynika z sumowania nierówności
+\(\|V^{(j+1)}-V^{(j)}\|_\infty
+\le\beta^j\|V^{(1)}-V^{(0)}\|_\infty\).
+
+Równanie stałego punktu daje dla dowolnej decyzji
+\(u_j\)
+\(V_*(x_j)\le\ell(x_j,u_j)+\beta V_*(x_{j+1})\).
+Mnożąc przez \(\beta^j\) i sumując po
+\(j=0,\ldots,N-1\), otrzymujemy
+\[
+ V_*(x_0)\le\sum_{j=0}^{N-1}\beta^j\ell(x_j,u_j)
+             +\beta^N V_*(x_N).
+\]
+Ostatni składnik dąży do zera przez ograniczoność
+\(V_*\); przejście \(N\to\infty\) daje
+\(V_*(x_0)\le J_{x_0}(u)\).
+Jeżeli wybieramy w każdym kroku minimizator
+istniejący przez zwartość \(U\), każda nierówność
+jest równością. Otrzymujemy wtedy
+\(J_{x_0}(u)=V_*(x_0)\), co dowodzi optymalności
+i identyfikacji punktu stałego z funkcją wartości.
+\end{proof}
+
+Warunek \(\beta<1\) jest istotny dla kontrakcji.
+Gdy \(\beta=1\), nawet prosty operator
+\(\mathcal TV=V\) (zerowy koszt i dynamika
+identycznościowa) nie wyróżnia jednego punktu stałego.
+Nie wolno więc bez dodatkowych warunków przenosić
+dowodu do problemów bez dyskontowania lub do
+nieskończonego kosztu całkowitego.
+
+\begin{przyklad}[Dwa stany i polityka stacjonarna]
+\label{prz:ts19-discount}
+Rozważmy analogiczny problem na skończonej przestrzeni
+stanów \(\{0,1\}\) z \(\beta=1/2\).
+W stanie 0 koszt wynosi 0 i układ pozostaje w 0.
+W stanie 1 są dwie decyzje: pozostanie w 1 z kosztem 1
+albo przejście do 0 z kosztem \(c>0\).
+Równanie Bellmana to
+\[
+ V(0)=\tfrac12V(0),\qquad
+ V(1)=\min(1+\tfrac12V(1),c+\tfrac12V(0)).
+\]
+Pierwsze równanie daje \(V(0)=0\).
+Jeżeli \(c\le2\), to \(V(1)=c\) spełnia drugie
+równanie, gdyż \(c\le1+c/2\).
+Jeżeli \(c\ge2\), to spełnia je \(V(1)=2\).
+Zatem \(V(1)=\min(c,2)\).
+Gdy \(c<2\), optymalne jest natychmiastowe
+przejście do 0, gdy \(c>2\), pozostanie w 1.
+Przy \(c=2\) obie decyzje są optymalne.
+Jednoznaczność wartości wynika także z identycznego
+dowodu kontrakcji na \(\mathbb R^2\) z normą maksimum.
+\end{przyklad}
+
+\section{Ciągła zasada optymalności}
+\label{sec:ts19-cont-dpp}
+
+Rozważmy problem z ustalonym czasem końcowym \(T>0\)
+i bez dodatkowych ograniczeń stanu końcowego.
+Niech \(U\subset\mathbb R^m\) będzie niepusty i zwarty,
+\(f:[0,T]\times\mathbb R^n\times U\to\mathbb R^n\)
+i \(\ell:[0,T]\times\mathbb R^n\times U\to\mathbb R\)
+będą ciągłe i globalnie lipschitzowskie względem
+stanu ze wspólnymi stałymi \(L_f,L_\ell\ge0\),
+niezależnymi od czasu i sterowania.
+Niech koszt końcowy \(\phi:\mathbb R^n\to\mathbb R\)
+będzie globalnie lipschitzowski ze stałą \(L_\phi\).
+W odróżnieniu od zasady maksimum Pontriagina z
+Rozdziału~\ref{ch:ts18-pmp} nie wymagamy tu
+różniczkowalności funkcji względem stanu.
+
+Dla \(0\le t\le T\), \(x\in\mathbb R^n\) i mierzalnego
+sterowania \(u:[t,T]\to U\) oznaczmy przez
+\(X^{t,x;u}(s)\), \(s\in[t,T]\), rozwiązanie
+\[
+ \dot X(s)=f(s,X(s),u(s)),\qquad X(t)=x.
+\]
+Rozwiązanie istnieje jednoznacznie, ponieważ stosuje się
+argument kontrakcji na krótkich przedziałach z
+Rozdziału~\ref{ch:ts18-pmp}, niewymagający istnienia
+pochodnej względem stanu, a wyłącznie warunku Lipschitza.
+Jest absolutnie ciągłe, równanie zachodzi niemal wszędzie.
+Definiujemy koszt i funkcję wartości:
+\[
+ \begin{aligned}
+ J(t,x;u)&=\int_{[t,T]}\ell(s,X^{t,x;u}(s),u(s))
+                \,\mathrm d\lambda_1(s)
+             +\phi(X^{t,x;u}(T)),\\
+ V(t,x)&=\inf_{u:[t,T]\to U\ \text{mierzalne}}J(t,x;u).
+ \end{aligned}
+\]
+Dla \(t=T\) mamy \(V(T,x)=\phi(x)\).
+Dopuszczamy koszty o dowolnych znakach.
+
+\begin{lemat}[Oszacowania trajektorii i skończoność wartości]
+\label{lem:ts19-bounds}
+Dla ustalonej kuli stanów początkowych
+\(\{x:\|x\|\le M\}\), \(M\ge0\), wszystkie
+trajektorie rozpoczynające się z tej kuli, w dowolnej
+chwili \(t\in[0,T]\) i przy dowolnym dopuszczalnym
+sterowaniu, pozostają w jednej ograniczonej kuli.
+Koszty są wspólnie ograniczone na tej rodzinie.
+W szczególności \(V(t,x)\) jest skończona.
+\end{lemat}
+\begin{proof}
+Niech \(c=\max_{[0,T]\times U}\|f(s,0,u)\|\),
+co istnieje przez zwartość.
+Z warunku Lipschitza
+\(\|f(s,X,u)\|\le c+L_f\|X\|\).
+Równanie całkowe i nierówność Gronwalla dają
+\[
+ \|X(s)\|\le (M+cT)e^{L_f T},\qquad t\le s\le T.
+\]
+Funkcje \(\ell\) i \(\phi\) są ograniczone na
+odpowiednich zwartych zbiorach zawierających tę
+kulę, więc koszt, będący całką na przedziale
+długości co najwyżej \(T\) i wartością końcową,
+jest wspólnie ograniczony od góry i dołu.
+Niepustość klasy sterowań wynika z możliwości
+wyboru stałego \(v\in U\).
+\end{proof}
+
+\begin{twierdzenie}[Ciągła zasada optymalności Bellmana]
+\label{thm:ts19-cont-dpp}
+Dla \(0\le t\le\tau\le T\) i \(x\in\mathbb R^n\)
+zachodzi
+\begin{equation}
+ V(t,x)=\inf_{u:[t,\tau]\to U\ \text{mierzalne}}
+ \left\{\int_{[t,\tau]}\ell(s,X^{t,x;u}(s),u(s))
+                \,\mathrm d\lambda_1(s)
+           +V(\tau,X^{t,x;u}(\tau))\right\}.
+ \label{eq:ts19-dpp}
+\end{equation}
+Nie potrzeba założenia, że infimum na pełnym
+horyzoncie jest osiągane.
+\end{twierdzenie}
+\begin{proof}
+Weźmy dowolne sterowanie na \([t,T]\).
+Rozdzielamy koszt w chwili \(\tau\). Jego część
+od \(\tau\) jest nie mniejsza niż
+\(V(\tau,X^{t,x;u}(\tau))\).
+Po wzięciu infimum po wszystkich sterowaniach
+otrzymujemy nierówność \(\ge\) w żądanym równaniu.
+
+Odwrotnie ustalmy dowolne sterowanie \(u_1\)
+na \([t,\tau]\) i stan \(z=X^{t,x;u_1}(\tau)\).
+Dla \(\varepsilon>0\) z definicji skończonego
+infimum \(V(\tau,z)\) wybieramy sterowanie
+\(u_2\) na \([\tau,T]\) z kosztem co najwyżej
+\(V(\tau,z)+\varepsilon\).
+Łącząc oba sterowania, otrzymujemy sterowanie
+mierzalne na całym przedziale; wartość w pojedynczej
+chwili połączenia nie wpływa na całkę i rozwiązanie.
+Z jednoznaczności równania wynika, że pierwsza
+część trajektorii pozostaje ta sama, a druga
+startuje z \(z\). Zatem
+\[
+ V(t,x)\le
+ \int_{[t,\tau]}\ell(s,X^{t,x;u_1}(s),u_1(s))
+                  \,\mathrm d\lambda_1(s)
+ +V(\tau,z)+\varepsilon.
+\]
+Gdy \(\varepsilon\downarrow0\), a następnie
+bierzemy infimum po pierwszym sterowaniu, dostajemy
+drugą nierówność.
+\end{proof}
+
+\begin{stwierdzenie}[Regularność funkcji wartości]
+\label{prop:ts19-continuity}
+Przy powyższych założeniach \(V\) jest globalnie
+lipschitzowska względem \(x\), ze stałą niezależną
+od \(t\), oraz lokalnie lipschitzowska względem
+czasu, jednostajnie dla \(x\) w ograniczonych kulach.
+W szczególności \(V\) jest ciągła na
+\([0,T]\times\mathbb R^n\).
+\end{stwierdzenie}
+\begin{proof}
+Dla tego samego sterowania i dwóch stanów początkowych
+\(x,y\) różnica trajektorii spełnia
+nierówność Gronwalla, więc
+\[
+ \|X^{t,x;u}(s)-X^{t,y;u}(s)\|
+ \le e^{L_f(s-t)}\|x-y\|.
+\]
+Stosując stałe Lipschitza do kosztów, dostajemy
+dla każdego \(u\)
+\[
+ |J(t,x;u)-J(t,y;u)|
+ \le (T L_\ell+L_\phi)e^{L_fT}\|x-y\|.
+\]
+Wzięcie infimów po tej samej klasie sterowań
+daje identyczne oszacowanie dla \(V(t,x)-V(t,y)\).
+Oznaczmy wspólną stałą przez \(L_V\).
+
+Dla \(0\le t\le\tau\le T\) i \(x\) z ustalonej
+kuli Lemat~\ref{lem:ts19-bounds} daje wspólną kulę
+zawierającą wszystkie trajektorie.
+Niech \(M_f,M_\ell\) będą ograniczeniami normy
+\(f\) i modułu \(\ell\) na odpowiednim zwartym
+zbiorze. Na krótkim przedziale, dla każdego
+sterowania, mamy
+\(
+ \|X^{t,x;u}(\tau)-x\|\le M_f(\tau-t)
+\).
+Zatem
+\[
+ \left|
+ \int_{[t,\tau]}\ell(s,X^{t,x;u}(s),u(s))\,
+                           \mathrm d\lambda_1(s)
+ +V(\tau,X^{t,x;u}(\tau))-V(\tau,x)
+ \right|
+ \le(M_\ell+L_V M_f)(\tau-t).
+\]
+Wzięcie infimum po \(u\) i zasada optymalności
+Bellmana dają to samo oszacowanie dla
+\(|V(t,x)-V(\tau,x)|\).
+Ciągłość wspólna wynika z tych dwóch oszacowań
+i nierówności trójkąta.
+\end{proof}
+
+\section{Równanie Hamiltona--Jacobiego--Bellmana}
+\label{sec:ts19-hjb}
+
+Dla \(t\in[0,T]\), \(x,p\in\mathbb R^n\)
+zdefiniujmy hamiltonian minimalizacji
+\[
+ m(t,x,p)=\min_{v\in U}
+                   (\ell(t,x,v)+p^Tf(t,x,v)).
+\]
+Minimum istnieje przez zwartość \(U\), a funkcja
+\(m\) jest ciągła jak w dowodzie
+Twierdzenia~\ref{thm:ts19-discrete}.
+Formalne równanie dla funkcji wartości to
+\begin{equation}
+ V_t(t,x)+m(t,x,\nabla_x V(t,x))=0,
+ \qquad V(T,x)=\phi(x).
+ \label{eq:ts19-hjb}
+\end{equation}
+W równaniu HJB \(\nabla_x V\) jest gradientem
+kolumnowym. Aby odróżniać warunki lepkościowe
+przy biegu czasu wstecz od warunków początkowych,
+będziemy używać równoważnej klasycznie postaci
+\[
+ F(t,x,a,p)=-a-m(t,x,p)=0 .
+\]
+
+\begin{definicja}[Rozwiązanie lepkościowe problemu końcowego]
+\label{def:ts19-viscosity}
+Niech \(W\in C([0,T]\times\mathbb R^n)\).
+Nazywamy \(W\) podrozwiązaniem lepkościowym
+w \((0,T)\times\mathbb R^n\), gdy dla każdej
+funkcji testowej \(\psi\) klasy \(C^1\) w otoczeniu
+punktu \((t,x)\) lokalne maksimum \(W-\psi\)
+w tym punkcie implikuje
+\[
+ -\psi_t(t,x)-m(t,x,\nabla_x\psi(t,x))\le0.
+\]
+Nadrozwiązanie definiuje się poprzez lokalne
+minimum \(W-\psi\) i nierówność \(\ge0\).
+Rozwiązanie lepkościowe jest jednocześnie
+podrozwiązaniem i nadrozwiązaniem; warunek końcowy
+rozumiemy jako zwykłą identyczność \(W(T,x)=\phi(x)\).
+\end{definicja}
+
+Definicja odpowiada
+\atlasref{PDE-23::def:pde23-visc}{definicji rozwiązań
+lepkościowych dla równań Hamiltona--Jacobiego}
+(PDE-23) po odwróceniu czasu. Znak w funkcji
+\(F=-a-m\) jest istotny: dla \(s=T-t\) otrzymujemy
+równanie w przód \(W_s-m(T-s,x,\nabla W)=0\).
+W zależności od konwencji znaków stosuje się
+również wersje z maksymalizacją hamiltonianu,
+dlatego nie należy przenosić nierówności testowych
+bez uwzględnienia znaku i kierunku czasu.
+
+\begin{twierdzenie}[Funkcja wartości jest rozwiązaniem lepkościowym HJB]
+\label{thm:ts19-viscosity}
+Przy założeniach ciągłego problemu z
+Sekcji~\ref{sec:ts19-cont-dpp} funkcja wartości
+\(V\) jest rozwiązaniem lepkościowym
+równania \eqref{eq:ts19-hjb}
+w sensie Definicji~\ref{def:ts19-viscosity}.
+Jeśli ponadto \(V\) jest klasy \(C^1\) we wnętrzu
+pasa czasu, jest rozwiązaniem klasycznym tamże.
+\end{twierdzenie}
+\begin{proof}
+Zaczynamy od dwóch obserwacji.
+Po pierwsze, dla małego \(h>0\) i wszystkich
+sterowań na \([t,t+h]\) trajektorie spełniają
+\(\sup_{s\in[t,t+h]}\|X(s)-x\|\le M_fh\)
+jak w dowodzie Stwierdzenia~\ref{prop:ts19-continuity}.
+Po drugie, dla funkcji testowej \(\psi\) klasy
+\(C^1\) w otoczeniu \((t,x)\) i takich małych \(h\)
+reguła łańcuchowa dla trajektorii absolutnie
+ciągłej daje
+\[
+ \begin{aligned}
+ &\psi(t+h,X(t+h))-\psi(t,x)
+ +\int_{[t,t+h]}\ell(s,X(s),u(s))\,\mathrm d\lambda_1(s)\\
+ &\qquad=\int_{[t,t+h]}
+  (\psi_t(s,X(s))+\nabla_x\psi(s,X(s))^Tf(s,X(s),u(s))
+       +\ell(s,X(s),u(s)))\,\mathrm d\lambda_1(s) .
+ \end{aligned}
+\]
+Ciągłość wszystkich funkcji i zwartość \(U\) dają
+jednostajną ciągłość podcałkowej funkcji w
+zmiennych \((s,X(s),u(s))\) na małym zwartym
+otoczeniu \((t,x)\) pomnożonym przez \(U\).
+Wobec wspólnego oszacowania trajektorii, prawa
+strona jest równa
+\[
+ \int_{[t,t+h]}
+ \bigl(\psi_t(t,x)+\nabla_x\psi(t,x)^T f(t,x,u(s))
+                    +\ell(t,x,u(s))\bigr)
+ \,\mathrm d\lambda_1(s)+o(h),
+\]
+gdzie reszta jest jednostajna względem wyboru
+sterowania na krótkim przedziale.
+
+Jeżeli \(V-\psi\) ma w \((t,x)\) lokalne maksimum,
+dodajemy do \(\psi\) stałą, tak by
+\(V(t,x)=\psi(t,x)\), i mamy \(V\le\psi\) w otoczeniu.
+Dla każdego stałego sterowania \(v\in U\)
+zasada optymalności z
+Twierdzenia~\ref{thm:ts19-cont-dpp} daje
+\[
+ \begin{aligned}
+ 0&\le\int_{[t,t+h]}\ell(s,X(s),v)\,\mathrm d\lambda_1(s)
+       +V(t+h,X(t+h))-V(t,x)\\
+  &\le\int_{[t,t+h]}\ell(s,X(s),v)\,\mathrm d\lambda_1(s)
+       +\psi(t+h,X(t+h))-\psi(t,x).
+ \end{aligned}
+\]
+Dzielimy przez \(h\), korzystamy z rozwinięcia i
+przechodzimy do granicy. Dostajemy
+\(\psi_t(t,x)+\nabla_x\psi(t,x)^Tf(t,x,v)+\ell(t,x,v)\ge0\)
+dla każdego \(v\in U\).
+Minimalizacja po \(v\) daje
+\(-\psi_t-m(t,x,\nabla_x\psi)\le0\).
+
+Jeżeli \(V-\psi\) ma lokalne minimum, to
+po normalizacji \(V\ge\psi\) w otoczeniu.
+Wybieramy wg zasady optymalności na \([t,t+h]\)
+sterowanie \(u_h\) takie, że
+\[
+ \int_{[t,t+h]}\ell(s,X_h(s),u_h(s))\,\mathrm d\lambda_1(s)
+ +V(t+h,X_h(t+h))\le V(t,x)+h^2 .
+\]
+Jest to możliwe z definicji infimum.
+Zastępując \(V\) po lewej przez \(\psi\) i
+korzystając z jednostajnego rozwinięcia, otrzymujemy
+\[
+ h\bigl(\psi_t(t,x)+m(t,x,\nabla_x\psi(t,x))\bigr)+o(h)
+ \le h^2 .
+\]
+Istotnie każda chwilowa wartość sterowania daje
+składnik nie mniejszy niż minimum definiujące \(m\).
+Po podzieleniu przez \(h\) i przejściu do granicy
+wynika \(-\psi_t-m\ge0\), czyli warunek
+nadrozwiązania.
+Ciągłość i warunek końcowy ustaliliśmy wcześniej.
+Jeśli sama \(V\) jest klasy \(C^1\), można wziąć
+\(\psi=V\) jako funkcję testową zarówno z góry,
+jak i z dołu. Obie nierówności dają wtedy klasyczną
+równość.
+\end{proof}
+
+\section{Klasyczne twierdzenie weryfikacyjne}
+\label{sec:ts19-verification}
+
+\begin{twierdzenie}[Weryfikacja funkcji wartości]
+\label{thm:ts19-verification}
+Niech \(W\) będzie klasy \(C^1\) na
+\([0,T]\times\mathbb R^n\) (z jednostronnymi
+pochodnymi czasowymi na końcach), spełniającą
+klasyczne równanie HJB i warunek końcowy:
+\[
+ W_t+m(t,x,\nabla_xW)=0,\qquad W(T,x)=\phi(x).
+\]
+Przy założeniach problemu ciągłego zachodzi \(W=V\).
+Jeżeli istnieje dopuszczalne sterowanie \(u_*\)
+o trajektorii \(X_*\) takie, że
+\[
+ u_*(s)\in\operatorname*{arg\,min}_{v\in U}
+ (\ell(s,X_*(s),v)+\nabla_x W(s,X_*(s))^T
+                                f(s,X_*(s),v))
+\]
+niemal wszędzie, to jest ono optymalne.
+Istnienie takiego sterowania nie jest potrzebne
+do identyfikacji \(W=V\).
+\end{twierdzenie}
+\begin{proof}
+Dla dowolnego dopuszczalnego sterowania z \((t,x)\)
+i jego trajektorii \(X\), z równania HJB wynika
+niemal wszędzie
+\[
+ W_t(s,X(s))+\nabla_x W(s,X(s))^T f(s,X(s),u(s))
+                +\ell(s,X(s),u(s))\ge0 .
+\]
+Reguła łańcuchowa i całkowanie dają
+\[
+ \begin{aligned}
+ J(t,x;u)-W(t,x)
+ =\int_{[t,T]}\bigl(&W_t(s,X(s))+
+ \nabla_x W(s,X(s))^T f(s,X(s),u(s))\\
+ &+\ell(s,X(s),u(s))\bigr)\,\mathrm d\lambda_1(s)\ge0 .
+ \end{aligned}
+\]
+Zatem \(W(t,x)\le V(t,x)\). Równość zachodzi dla
+każdego sterowania realizującego punktowo minimum
+niemal wszędzie, co dowodzi twierdzenia o jego
+optymalności.
+
+Dla odwrotnej nierówności nie zakładamy istnienia
+ciągłej ani mierzalnej funkcji sprzężenia zwrotnego
+realizującej minimum. Ustalmy \(\varepsilon>0\).
+Lemat~\ref{lem:ts19-bounds} daje wspólne zwarte
+otoczenie wszystkich osiągalnych trajektorii.
+Funkcja
+\[
+ D(s,z,v)=W_t(s,z)+\nabla_xW(s,z)^Tf(s,z,v)+\ell(s,z,v)
+\]
+jest jednostajnie ciągła na iloczynie zwartego
+przedziału czasu, kuli z lematu i \(U\).
+Wybieramy podział \(t=t_0<t_1<\cdots<t_q=T\)
+o dostatecznie małej średnicy.
+W chwili \(t_j\) wybieramy konkretny minimizator
+\(v_j\in U\) funkcji \(D(t_j,X(t_j),\cdot)\)
+i utrzymujemy to sterowanie na \([t_j,t_{j+1})\).
+Minimum wynosi zero z równania HJB, a trajektoria
+w tym przedziale pozostaje w odległości od
+\(X(t_j)\) nie większej niż
+\(M_f(t_{j+1}-t_j)\), gdzie \(M_f\) jest wspólnym
+ograniczeniem normy prawej strony na kuli.
+Przez jednostajną ciągłość dla wystarczająco małej
+średnicy podziału mamy
+\(0\le D(s,X(s),v_j)\le\varepsilon\)
+dla każdej chwili we wnętrzu tego przedziału.
+Konstrukcja jest skończona i określa mierzalne
+sterowanie przedziałami stałe.
+Stąd wzór na koszt daje
+\(J(t,x;u)\le W(t,x)+\varepsilon(T-t)\).
+Gdy \(\varepsilon\downarrow0\), otrzymujemy
+\(V(t,x)\le W(t,x)\), bez dodatkowego założenia
+o istnieniu dokładnej polityki optymalnej.
+\end{proof}
+
+\begin{przyklad}[Klasyczne HJB z ograniczonym sterowaniem]
+\label{prz:ts19-classical}
+Niech \(\dot x=u\), \(U=[-1,1]\), koszt etapowy
+\(\ell(t,x,u)=u^2/2+b(t)x\), koszt końcowy
+\(\phi(x)=ax\), gdzie \(b:[0,T]\to\mathbb R\) jest
+ciągła, a \(a\in\mathbb R\).
+Szukamy funkcji wartości postaci
+\(W(t,x)=\alpha(t)x+\gamma(t)\).
+Oznaczmy
+\[
+ q(\alpha)=\min_{|u|\le1}(u^2/2+\alpha u)
+ =\begin{cases}-\alpha^2/2,&|\alpha|\le1,\\
+                1/2-|\alpha|,&|\alpha|>1.
+ \end{cases}
+\]
+Minimum osiąga \(u=-\operatorname{sat}_1(\alpha)\),
+gdzie funkcja nasycenia ogranicza argument do
+przedziału \([-1,1]\).
+Równanie HJB dla \(W\) ma postać
+\[
+ (\alpha'(t)+b(t))x+\gamma'(t)+q(\alpha(t))=0,
+ \qquad \alpha(T)=a,\quad\gamma(T)=0.
+\]
+Stąd
+\[
+ \alpha(t)=a+\int_t^T b(s)\,\mathrm ds,\qquad
+ \gamma(t)=\int_t^T q(\alpha(s))\,\mathrm ds .
+\]
+Funkcja \(W\) jest klasy \(C^1\) i spełnia
+równanie i warunek końcowy, więc z
+Twierdzenia~\ref{thm:ts19-verification} jest funkcją
+wartości. Sterowanie \(u_*(t)=-\operatorname{sat}_1(\alpha(t))\)
+jest ciągłe i dopuszczalne, realizuje minimum
+w każdej chwili, więc jest optymalne.
+Dodatkowo \(p(t)=-\alpha(t)\) spełnia
+\(\dot p=b(t)=-\nabla_xH\) dla Hamiltonianu
+maksimum \(H=pu-u^2/2-b(t)x\).
+Warunek końcowy \(p(T)=-a\) zgadza się z
+zasadą maksimum Pontriagina. Zmienna sprzężona
+jest przeciwieństwem gradientu funkcji wartości
+względem stanu.
+\end{przyklad}
+
+\section{Niegładkie funkcje wartości}
+\label{sec:ts19-nonsmooth}
+
+\begin{przyklad}[Dokładna niegładka funkcja wartości]
+\label{prz:ts19-nonsmooth}
+Rozważmy \(\dot x=u\), \(U=[-1,1]\), koszt etapowy
+\(\ell=0\), końcowy \(\phi(x)=|x|\).
+Zbiorem stanów osiągalnych w chwili \(T\)
+z \((t,x)\) jest dokładnie przedział
+\([x-(T-t),x+(T-t)]\):
+każde sterowanie przesuwa stan o co najwyżej
+\(T-t\) w obie strony i każde przesunięcie z tego
+przedziału można uzyskać przez stałe sterowanie.
+Minimalizując moduł na tym przedziale, otrzymujemy
+\[
+ V(t,x)=\max(|x|-(T-t),0).
+\]
+Gdy \(|x|>T-t\), sterowanie stałe o znaku
+przeciwnym do znaku \(x\) jest optymalne.
+Gdy \(|x|\le T-t\) i \(t<T\), można wybrać
+\(u=-x/(T-t)\) i w chwili końcowej osiągnąć zero.
+W obu przypadkach decyzja jest dopuszczalna.
+Funkcja wartości nie jest różniczkowalna względem
+\(x\) przy \(x=\pm(T-t)\) dla \(t<T\).
+
+Hamiltonian minimalizacji to \(m(p)=-|p|\), a
+równanie w sensie Definicji~\ref{def:ts19-viscosity}
+ma postać
+\[
+ -V_t+|V_x|=0.
+\]
+Poza liniami załamania funkcja \(V\) jest gładka
+i spełnia równanie klasycznie.
+Sprawdźmy również punkt załamania
+\(x=T-t\), \(0<t<T\).
+Lokalnie \(V\) jest maksimum 0 i \(x+t-T\).
+Funkcja testowa dotykająca \(V\) z góry nie może
+być klasy \(C^1\): jej pochodna względem \(x\)
+musiałaby być nie większa od 0 z lewej strony
+i nie mniejsza od 1 z prawej strony.
+Zatem warunek podrozwiązania jest w tym punkcie
+spełniony w sposób pusty.
+Jeżeli \(\psi\) dotyka \(V\) z dołu, po porównaniu
+pochodnych jednostronnych mamy
+\(0\le\psi_x\le1\). Wzdłuż prostej \(x=T-t\)
+funkcja \(V\) jest stała 0, więc różnica
+\(V-\psi\) osiąga minimum w rozpatrywanym punkcie
+i pochodna wzdłuż tej prostej znika:
+\(\psi_t-\psi_x=0\).
+Stąd \(-\psi_t+|\psi_x|=0\), co spełnia
+warunek nadrozwiązania.
+Przy \(x=-(T-t)\) postępujemy analogicznie:
+dla dolnej funkcji testowej mamy
+\(-1\le\psi_x\le0\) i
+\(\psi_t+\psi_x=0\), natomiast górna funkcja
+testowa nie istnieje.
+Otrzymujemy jawne rozwiązanie lepkościowe
+niebędące klasycznym. Końcowy warunek
+\(V(T,x)=|x|\) zachodzi przez ciągłość.
+\end{przyklad}
+
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}[x=2.2cm,y=1.5cm,>=Latex,font=\small]
+ \draw[->,gray!80] (-2.25,0)--(2.35,0) node[right] {$x$};
+ \draw[->,gray!80] (0,-.08)--(0,2.25) node[above] {$V(t,x)$};
+ \foreach \x in {-2,-1,1,2}{\node[below] at (\x,0) {$\x$};}
+ \foreach \y in {1,2}{\node[left] at (0,\y) {$\y$};}
+ \draw[orange!85!black,thick,dashed] (-2,2)--(0,0)--(2,2);
+ \draw[teal!80!black,thick] (-2,1.5)--(-.5,0)--(.5,0)--(2,1.5);
+ \draw[blue!75!black,very thick] (-2,1)--(-1,0)--(1,0)--(2,1);
+ \node[orange!85!black,fill=white,inner sep=1pt] at (1.55,1.82) {$t=1$};
+ \node[teal!80!black,fill=white,inner sep=1pt] at (1.7,1.25) {$t=1/2$};
+ \node[blue!75!black,fill=white,inner sep=1pt] at (1.8,.65) {$t=0$};
+\end{tikzpicture}
+\caption{Przekroje funkcji wartości z
+Przykładu~\ref{prz:ts19-nonsmooth} dla \(T=1\).
+Przedział stanów o zerowej wartości zmniejsza się,
+gdy pozostaje mniej czasu na sterowanie.}
+\label{fig:ts19-nonsmooth}
+\end{figure}
+
+Sam dowód własności lepkościowej nie gwarantuje
+jednoznaczności rozwiązania równania HJB w dowolnej
+klasie funkcji. Do jednoznaczności potrzebne jest
+twierdzenie o porównywaniu z właściwymi
+założeniami o hamiltonianie, obszarze i danych na
+brzegu. Poniżej podajemy przypadek, w którym
+można zastosować istniejące twierdzenie z PDE-23.
+
+\begin{stwierdzenie}[Jednoznaczność w przypadku okresowym]
+\label{prop:ts19-unique-periodic}
+Załóżmy dodatkowo, że \(f,\ell\) są autonomiczne,
+a \(f,\ell,\phi\) są \(2\pi\)-okresowe względem
+każdej współrzędnej stanu (dla \(f\) okresowo
+identyfikujemy wektory w standardowych współrzędnych).
+Wówczas funkcja wartości jest jedynym rozwiązaniem
+lepkościowym w klasie funkcji ciągłych i
+\(2\pi\)-okresowych na \([0,T]\times\mathbb R^n\).
+\end{stwierdzenie}
+\begin{proof}
+Przesunięcie początkowego stanu o wektor
+\(2\pi k\), \(k\in\mathbb Z^n\), przesuwa przy
+tym samym sterowaniu całą trajektorię o ten wektor
+z uwagi na okresowość \(f\) i jednoznaczność.
+Koszt pozostaje taki sam, więc \(V\) jest okresowa.
+Identyfikując okresowe funkcje z funkcjami na
+torusie \(\mathbb T^n=\mathbb R^n/(2\pi\mathbb Z)^n\),
+odwracamy czas \(s=T-t\).
+Równanie przyjmuje postać
+\(w_s+\widetilde H(x,\nabla w)=0\), gdzie
+\(\widetilde H(x,p)=-m(x,p)\), a warunek
+początkowy jest równy \(\phi\).
+Hamiltonian jest ciągły. Odległość na torusie definiujemy jako
+\[
+ d_{\mathbb T^n}(x,y)=\min_{k\in\mathbb Z^n}
+ \|\widetilde x-\widetilde y+2\pi k\|,
+\]
+gdzie \(\widetilde x,\widetilde y\) są dowolnymi
+reprezentantami tych punktów. Dla punktów torusa
+o odległości mniejszej niż \(\pi\) wybieramy
+reprezentantów w \(\mathbb R^n\), dla których
+ich odległość euklidesowa jest odległością na torusie.
+Z globalnych warunków Lipschitza \(f,\ell\)
+i nierówności dla minimów dostajemy
+\[
+ |\widetilde H(x,p)-\widetilde H(y,p)|
+ \le (L_\ell+L_f\|p\|)d_{\mathbb T^n}(x,y)
+ \le L(1+\|p\|)d_{\mathbb T^n}(x,y),
+\]
+gdzie \(L=\max(L_\ell,L_f)\).
+Są to dokładnie warunki
+\atlasref{PDE-23::thm:pde23-comparison}{twierdzenia
+o porównywaniu na torusie} (PDE-23).
+Porównujemy dowolne dwa ciągłe rozwiązania
+odwróconego problemu początkowego w obu porządkach.
+Ponieważ mają te same dane początkowe, otrzymujemy
+równość. Odwrócenie czasu zachowuje podane warunki
+lepkościowe, co wynika bezpośrednio z podstawienia
+\(\psi(T-s,x)\) w funkcjach testowych. Istnienie
+wynika z Twierdzenia~\ref{thm:ts19-viscosity}.
+\end{proof}
+
+\section{Związek z zasadą maksimum Pontriagina}
+\label{sec:ts19-pmp}
+
+\begin{twierdzenie}[Zmienna sprzężona z gradientu funkcji wartości]
+\label{thm:ts19-pmp}
+Rozważmy ciągły problem z
+Sekcji~\ref{sec:ts19-cont-dpp}, w którym dodatkowo
+\(f,\ell\) są klasy \(C^1\) względem stanu z ciągłymi
+pochodnymi. Załóżmy, że funkcja wartości jest klasy
+\(C^2\) na \([0,T]\times\mathbb R^n\) oraz że istnieje
+optymalne sterowanie \(u_*\) z trajektorią \(x_*\).
+Niech
+\[
+ p(t)=-\nabla_x V(t,x_*(t)).
+\]
+Wtedy \((x_*,p,u_*)\) spełnia normalną zasadę maksimum
+Pontriagina z Rozdziału~\ref{ch:ts18-pmp},
+z hamiltonianem \(H=p^Tf-\ell\) i
+warunkiem \(p(T)=-\nabla\phi(x_*(T))\).
+\end{twierdzenie}
+\begin{proof}
+Z Twierdzenia~\ref{thm:ts19-viscosity}
+funkcja \(V\) spełnia klasyczne HJB.
+W dowodzie Twierdzenia~\ref{thm:ts19-verification}
+całka nieujemnej funkcji dla optymalnej trajektorii
+jest równa 0. Zatem \(u_*(t)\) minimalizuje
+\(\ell(t,x_*,u)+\nabla_x V(t,x_*)^T f(t,x_*,u)\)
+niemal wszędzie. Po podstawieniu
+\(p=-\nabla_x V\) jest to właśnie warunek
+maksimum Hamiltonianu \(p^Tf-\ell\).
+
+Niech \(t\) będzie ustalonym punktem pełnej miary,
+w którym zachodzą powyższy warunek i równanie stanu,
+oraz ustalmy \(v=u_*(t)\).
+Dla wszystkich \(x\in\mathbb R^n\)
+\[
+ V_t(t,x)+\ell(t,x,v)+\nabla_x V(t,x)^T f(t,x,v)\ge0
+\]
+z równania HJB. W punkcie \(x=x_*(t)\) nierówność
+jest równością, więc gradient względem \(x\)
+jej lewej strony wynosi zero:
+\[
+ \nabla_x V_t+\nabla_x\ell+
+ D_xf^T\nabla_x V+D_x^2V\,f=0
+\]
+w punkcie \((t,x_*(t),v)\).
+Różniczkując \(p(t)\) wzdłuż absolutnie ciągłej
+trajektorii, otrzymujemy niemal wszędzie
+\[
+ \dot p=-\nabla_xV_t-D_x^2V\,f
+        =\nabla_x\ell-D_xf^Tp=-\nabla_xH.
+\]
+Równanie \(\dot x_*=\nabla_pH\) wynika z definicji
+hamiltonianu. Końcowa identyczność \(V(T,x)=\phi(x)\)
+i różniczkowalność względem \(x\) daje
+\(p(T)=-\nabla\phi(x_*(T))\).
+Mnożnik kosztu wynosi 1, czyli przypadek jest normalny.
+\end{proof}
+
+Zasada maksimum Pontriagina dostarcza warunków
+koniecznych dla jednego przebiegu, natomiast
+równanie HJB opisuje funkcję wartości we wszystkich
+punktach przestrzeni stanu i czasu. Gdy funkcja
+wartości nie jest gładka, nie można stosować
+powyższej zależności gradientowej wprost.
+Metody lepkościowe pozwalają nadal formułować
+odpowiednie równanie dla funkcji wartości.
+
+\section{Podsumowanie}
+\label{sec:ts19-summary}
+Programowanie dynamiczne rozbija problem według
+horyzontu lub pierwszego odcinka trajektorii;
+zasada Bellmana nadaje temu rozbiciu ścisłą postać.
+W dyskretnym zdyskontowanym zadaniu operator
+Bellmana jest kontrakcją. W ciągłym problemie
+funkcja wartości spełnia równanie HJB w sensie
+lepkościowym, a klasyczne twierdzenie weryfikacyjne
+pozwala potwierdzić optymalność, jeśli istnieje
+gładkie rozwiązanie. Przy dodatkowej gładkości
+gradient funkcji wartości dostarcza zmiennej
+sprzężonej Pontriagina. Kolejny rozdział zastosuje
+skończone horyzonty optymalizacji do sterowania
+predykcyjnego przy ograniczeniach.

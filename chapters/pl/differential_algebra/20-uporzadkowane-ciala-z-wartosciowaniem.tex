@@ -1,0 +1,759 @@
+\chapter{Uporządkowane ciała z wartościowaniem}
+\chaptermark{Uporządkowane ciała z wartościowaniem}
+\label{da:ch:ordered-valued-fields}
+\providecommand{\atlasref}[2]{#2}
+
+W algebrze różniczkowej z rozdziału~\ref{aa:ch:differential-fields}
+badaliśmy działanie derywacji na elementach ciała i jego rozszerzeń.
+Aby porównać rzędy wzrostu funkcji, potrzebujemy dodatkowego
+porządku, który odróżnia elementy ograniczone od dowolnie dużych,
+oraz wartościowania ujmującego ten porządek w grupie addytywnej.
+Dla funkcji dodatnich na pewnej półprostej iloraz $f/g$ może dążyć
+do zera, do niezerowej stałej lub do nieskończoności; ogólne
+wartościowania pozwolą zapisać ten mechanizm w ciele bez
+odwoływania się do konkretnej realizacji analitycznej.
+
+Podstawy ciał uporządkowanych są w \atlasref{AM1-03::ma1:def:ordered-field}{AM1-03}; szczególny przypadek
+wartościowania dyskretnego i jego pierścieni lokalnych jest w
+\atlasref{AP-15::ap:def:discrete-valuation}{AP-15}.
+Rozwijamy tutaj przypadek dowolnej uporządkowanej grupy wartości,
+nie zakładając dyskretności, rzędu jeden ani zupełności.
+Literatura uzupełniająca: M.~Aschenbrenner, L.~van den Dries,
+J.~van der Hoeven, \emph{Asymptotic Differential Algebra and Model
+Theory of Transseries}, Princeton University Press, 2017,
+rozdziały 2--3, w szczególności \S\,3.5
+(\href{https://press.princeton.edu/books/paperback/9780691175430/asymptotic-differential-algebra-and-model-theory-of-transseries}{wydanie wydawcy}).
+Poniższe wyniki elementarne udowodnimy bez korzystania z głębokich
+twierdzeń tej monografii.
+
+\section{Przestrzeń wartości i pierścień wartościowania}
+\begin{definicja}[Uporządkowana grupa abelowa i wartościowanie]
+\label{da:def:krull-valuation}
+Uporządkowaną grupą abelową nazywamy grupę addytywną
+$(\Gamma,+,0)$ z porządkiem liniowym $\le$ takim, że
+$\alpha\le\beta$ implikuje $\alpha+\gamma\le\beta+\gamma$
+dla wszystkich $\alpha,\beta,\gamma\in\Gamma$.
+Niech $K$ będzie ciałem; $K^\times=K\setminus\{0\}$
+jest jego grupą multiplikatywną. Wartościowaniem Krulla
+z grupą wartości $\Gamma$ nazywamy surjekcję
+$v:K^\times\to\Gamma$ spełniającą
+\[
+ v(ab)=v(a)+v(b),\qquad
+ v(a+b)\ge\min\{v(a),v(b)\}\quad(a+b\ne0)
+\]
+dla $a,b\in K^\times$. Uzupełniamy $\Gamma$ o osobny element
+$\infty$, większy od wszystkich jego elementów, przyjmujemy
+$\gamma+\infty=\infty+\gamma=\infty$ także dla $\gamma=\infty$
+i rozszerzamy $v$ przez $v(0)=\infty$. Otrzymujemy
+$v:K\to\Gamma\cup\{\infty\}$; parami $(K,v)$ będziemy oznaczać
+ciała z wartościowaniem. Dopuszczamy przypadek $\Gamma=\{0\}$,
+zwany wartościowaniem trywialnym.
+\end{definicja}
+
+\begin{lemat}[Podstawowe równości i nierówność ultrametryczna]
+\label{da:lem:valuation-calculus}
+Dla ciała z wartościowaniem $(K,v)$ zachodzą
+$v(1)=v(-1)=0$, $v(-a)=v(a)$ dla $a\in K$,
+$v(a^{-1})=-v(a)$ dla $a\in K^\times$ oraz
+\[
+ v(a+b)=\min\{v(a),v(b)\}\quad\text{jeśli }v(a)\ne v(b).
+\]
+\end{lemat}
+\begin{proof}
+Z $v(1)=v(1\cdot1)=2v(1)$ po odjęciu $v(1)$ otrzymujemy
+$v(1)=0$. Uporządkowana grupa abelowa nie ma nietrywialnych
+elementów torsyjnych: jeżeli $n\gamma=0$ dla całkowitego
+$n>0$ i $\gamma>0$, to $n\gamma>0$ przez indukcję względem $n$;
+dla $\gamma<0$ stosujemy to do $-\gamma$. Z
+$2v(-1)=v((-1)^2)=0$ wynika więc $v(-1)=0$, a z multiplikatywności
+$v(-a)=v(a)$ dla $a\ne0$ i z definicji dla $a=0$.
+Wartościowanie identyczności $aa^{-1}=1$ daje
+$v(a)+v(a^{-1})=0$.
+
+Jeśli jeden ze składników jest zerem, równość dla sumy wynika
+z definicji. W pozostałych przypadkach przez zamianę nazw
+możemy przyjąć $v(a)<v(b)$. Wtedy $a+b$ nie jest zerem,
+bo inaczej $b=-a$ i ich wartości byłyby równe. Z aksjomatu
+sumy mamy $v(a+b)\ge v(a)$. Jeżeli nierówność byłaby ścisła,
+to z $a=(a+b)-b$ otrzymalibyśmy
+$v(a)\ge\min\{v(a+b),v(b)\}>v(a)$, co jest sprzeczne.
+\end{proof}
+
+\begin{definicja}[Pierścień wartościowania, ideał maksymalny i ciało reszt]
+\label{da:def:valuation-residue}
+Dla $(K,v)$ kładziemy
+\[
+ \mathcal O_v=\{a\in K:v(a)\ge0\},\qquad
+ \mathfrak m_v=\{a\in K:v(a)>0\}.
+\]
+Zbiór $\mathcal O_v$ nazywamy pierścieniem wartościowania,
+a ciało ilorazowe $\boldsymbol k_v=\mathcal O_v/\mathfrak m_v$
+--- ciałem reszt. Zapis $\operatorname{res}_v(a)$ oznacza
+klasę $a+\mathfrak m_v$ i jest określony dla $a\in\mathcal O_v$.
+Poprawność tej terminologii wynika z kolejnego twierdzenia.
+\end{definicja}
+
+\begin{twierdzenie}[Charakterystyka pierścieni wartościowania]
+\label{da:thm:valuation-ring-characterization}
+Jeżeli $(K,v)$ jest ciałem z wartościowaniem, to
+$\mathcal O_v$ jest lokalną dziedziną całkowitości o ciele
+ułamków $K$, jej grupa elementów odwracalnych to
+$\mathcal O_v^\times=\{a\in K^\times:v(a)=0\}$,
+a jej jedyny ideał maksymalny to $\mathfrak m_v$.
+Ponadto dla każdego $a\in K^\times$ przynajmniej jeden z
+$a,a^{-1}$ należy do $\mathcal O_v$.
+Odwrotnie, jeśli $A\subseteq K$ jest podpierścieniem z jedynką
+spełniającym ostatni warunek, istnieje wartościowanie $v_A$
+na $K$, dla którego $A=\mathcal O_{v_A}$. Jego grupa wartości
+może być wybrana jako $K^\times/A^\times$, zapisana addytywnie.
+\end{twierdzenie}
+\begin{proof}
+Z Lematu~\ref{da:lem:valuation-calculus} mamy $0,1\in\mathcal O_v$.
+Jeżeli $a,b\in\mathcal O_v$, to $v(a-b)\ge\min(v(a),v(b))\ge0$
+oraz $v(ab)=v(a)+v(b)\ge0$ (z przyjętą konwencją dla zera),
+więc $\mathcal O_v$ jest podpierścieniem $K$.
+Gdy $a\ne0$, jedna z liczb $v(a),-v(a)=v(a^{-1})$ jest nieujemna.
+W drugim przypadku, jeśli $a\notin\mathcal O_v$, zapis
+$a=1/a^{-1}$ przedstawia go jako iloraz elementów tego
+pierścienia. Stąd $\operatorname{Frac}(\mathcal O_v)=K$.
+
+Dla $a\ne0$ należącego do $\mathcal O_v$ warunek
+$a^{-1}\in\mathcal O_v$ jest równoważny $v(a)\le0$, a więc
+$v(a)=0$. Zatem $\mathfrak m_v$ jest dokładnie zbiorem
+nieodwracalnych elementów. Dla $a,b\in\mathfrak m_v$ mamy
+$v(a-b)\ge\min(v(a),v(b))>0$, a dla $c\in\mathcal O_v$
+$v(ca)=v(c)+v(a)>0$. Zbiór $\mathfrak m_v$ jest ideałem
+właściwym, ponieważ nie zawiera $1$. Każdy ideał właściwy
+nie zawiera elementu odwracalnego, a więc zawiera się w
+$\mathfrak m_v$. Dowodzi to, że $\mathfrak m_v$ jest jedynym
+ideałem maksymalnym; odpowiedni iloraz jest ciałem.
+
+Dla odwrotnej implikacji niech $A^\times$ będzie grupą
+jednostek $A$, czyli elementów niezerowych, których odwrotności
+również leżą w $A$. Jest to podgrupa abelowej grupy $K^\times$.
+W grupie ilorazowej $\Gamma_A=K^\times/A^\times$ piszemy
+$[x]+[y]=[xy]$. Ustalamy porządek przez
+\[
+ [x]\ge[y]\quad\Longleftrightarrow\quad x/y\in A.
+\]
+Zmiana reprezentantów mnoży $x/y$ przez jednostkę $A$,
+co nie zmienia przynależności do $A$, ponieważ jednostka
+i jej odwrotność leżą w $A$. Przechodniość wynika z
+$(x/y)(y/z)=x/z$ i domknięcia $A$ na mnożenie.
+Jeśli $x/y,y/x\in A$, to $x/y\in A^\times$, czyli $[x]=[y]$;
+otrzymujemy antysymetrię. Z założenia dla $x/y$ zachodzi
+porównywalność dowolnych dwóch klas. Pomnożenie obu
+reprezentantów przez to samo $z$ nie zmienia ilorazu,
+a więc porządek jest zgodny z dodawaniem w $\Gamma_A$.
+
+Odwzorowanie $v_A(x)=[x]$ jest surjektywne i spełnia
+$v_A(xy)=v_A(x)+v_A(y)$. Jeśli $x+y\ne0$ oraz $v_A(x)\ge v_A(y)$,
+to $x/y\in A$, a z $1\in A$ mamy $(x+y)/y=1+x/y\in A$.
+Zatem $v_A(x+y)\ge v_A(y)=\min(v_A(x),v_A(y))$;
+w przeciwnym przypadku zamieniamy nazwy $x,y$.
+Ponieważ $[1]$ jest elementem zerowym grupy, $v_A(x)\ge0$
+dokładnie wtedy, gdy $x\in A$ dla $x\ne0$, a zero należy do
+obu zbiorów, zatem $\mathcal O_{v_A}=A$.
+\end{proof}
+
+\begin{wniosek}[Jednoznaczność z dokładnością do izomorfizmu]
+\label{da:cor:valuation-equivalence}
+Dwa surjektywne wartościowania $v,w$ na $K$ mają ten sam
+pierścień wartościowania wtedy i tylko wtedy, gdy istnieje
+izomorfizm uporządkowanych grup $\varphi:v(K^\times)\to w(K^\times)$
+z $w=\varphi\circ v$ na $K^\times$.
+\end{wniosek}
+\begin{proof}
+Jeśli $\mathcal O_v=\mathcal O_w$, to mają tę samą grupę jednostek.
+Dla $a,b\in K^\times$ zachodzi $v(a)=v(b)$ wtedy i tylko wtedy,
+gdy $a/b$ jest jednostką, a to z kolei jest równoważne $w(a)=w(b)$.
+Definicja $\varphi(v(a))=w(a)$ jest więc niezależna od reprezentanta,
+iniektywna i surjektywna. Jest homomorfizmem z multiplikatywności
+wartościowań, a ponieważ $v(a)\ge v(b)$ jest równoważne
+$a/b\in\mathcal O_v=\mathcal O_w$, zachowuje porządek w obu kierunkach.
+Odwrotnie izomorfizm porządkowy zachowuje zero i stożek nieujemny,
+więc $v(a)\ge0$ jest równoważne $w(a)\ge0$ dla $a\ne0$;
+oba pierścienie zawierają też zero.
+\end{proof}
+
+\section{Dominacja i część główna}
+\begin{definicja}[Relacje asymptotyczne]
+\label{da:def:asymptotic-dominance}
+Dla $a,b\in K$ w ciele z wartościowaniem ustalamy
+\[
+ a\preccurlyeq b\iff v(a)\ge v(b),\qquad
+ a\prec b\iff v(a)>v(b),\qquad
+ a\asymp b\iff v(a)=v(b).
+\]
+Przez $a\sim b$ rozumiemy $a-b\prec b$ dla $b\ne0$,
+a przy $b=0$ dopuszczamy tylko $a=0$.
+Relacja $\asymp$ oznacza równy rząd, natomiast $\sim$ oznacza
+równość części głównej w tym samym rzędzie. Porządek wartości
+jest przeciwny do porządku wielkości: większa wartość oznacza
+element mniejszy w sensie asymptotycznym.
+\end{definicja}
+
+\begin{lemat}[Rachunek dominacji]
+\label{da:lem:asymptotic-dominance-rules}
+Dla $a\in K$ i $b\in K^\times$ mamy
+\[
+\begin{aligned}
+ a\preccurlyeq b&\iff a/b\in\mathcal O_v,\\
+ a\prec b&\iff a/b\in\mathfrak m_v,\\
+ a\asymp b&\iff a/b\in\mathcal O_v^\times,\\
+ a\sim b&\iff a/b-1\in\mathfrak m_v.
+\end{aligned}
+\]
+Jeżeli $a\prec b$, to $a+b\sim b$. Dla $b\ne0$ i $d\ne0$,
+$ a\sim b$ i $c\sim d$ implikują $ac\sim bd$ oraz
+$a^{-1}\sim b^{-1}$ (w szczególności $a\ne0$).
+\end{lemat}
+\begin{proof}
+Dla niezerowego $a$ z Lematu~\ref{da:lem:valuation-calculus}
+mamy $v(a/b)=v(a)-v(b)$, co daje pierwsze trzy równoważności;
+gdy $a=0$, obie strony pierwszych dwóch są prawdziwe,
+obie strony trzeciej są fałszywe. Czwarta wynika z pierwszych
+dwóch dla $(a-b)/b=a/b-1$, ponieważ $b\ne0$.
+Ponadto $a+b\sim b$ wynika wprost z $(a+b)-b=a\prec b$.
+
+Jeśli $a\sim b$ i $c\sim d$, to $a/b=1+u$, $c/d=1+w$
+dla $u,w\in\mathfrak m_v$. Wtedy $1+u,1+w$ są jednostkami:
+$v(1+u)=0$ oraz $v(1+w)=0$ z nierówności ultrametrycznej
+(Lemat~\ref{da:lem:valuation-calculus}). W szczególności
+$a,c\ne0$. Mamy
+\[
+ \frac{ac}{bd}-1=u+w+uw\in\mathfrak m_v,
+ \qquad \frac{b}{a}-1=-\frac{u}{1+u}\in\mathfrak m_v,
+\]
+ponieważ $\mathfrak m_v$ jest ideałem pierścienia $\mathcal O_v$
+i $(1+u)^{-1}\in\mathcal O_v$. Czwarta równoważność daje
+odpowiednie relacje iloczynu i odwrotności.
+\end{proof}
+
+\begin{wniosek}[Równość części głównej]
+\label{da:cor:asymptotic-equivalence}
+Relacja $\sim$ jest relacją równoważności na $K$.
+Dla $a\sim b$ zachodzi również $a\asymp b$.
+\end{wniosek}
+\begin{proof}
+Dla $a\ne0$ mamy $a/a-1=0\in\mathfrak m_v$, więc $a\sim a$;
+dla zera przyjęto to w definicji. Niezerowy $b$ i $a\sim b$
+dają $a/b=1+u$ z $u\in\mathfrak m_v$; jak w dowodzie
+Lematu~\ref{da:lem:asymptotic-dominance-rules}, iloraz ten
+jest jednostką $\mathcal O_v$, w szczególności $a\ne0$
+i $v(a)=v(b)$. Ponadto
+$b/a-1=-u/(1+u)\in\mathfrak m_v$, co dowodzi symetrii.
+Jeżeli $a\sim b$ oraz $b\sim c$ i wszystkie trzy elementy
+są niezerowe, to $a/b=1+u$, $b/c=1+w$ dla $u,w\in\mathfrak m_v$,
+więc $a/c-1=u+w+uw\in\mathfrak m_v$; otrzymujemy przechodniość.
+W przypadku wystąpienia zera relacja wymusza, że wszystkie
+rozpatrywane elementy są zerowe, więc również wtedy warunki
+symetrii, przechodniości oraz równości wartości są spełnione.
+\end{proof}
+
+\section{Topologia wyznaczona przez wartościowanie}
+\begin{definicja}[Kule wartościowania]
+\label{da:def:valuation-balls}
+Dla ciała z wartościowaniem $(K,v)$, $a\in K$ i $\gamma\in\Gamma$
+definiujemy kulę wartościowania
+$B_\gamma(a)=\{x\in K:v(x-a)>\gamma\}$.
+Topologią wartościowania na $K$ nazywamy topologię, w której
+wszystkie takie kule tworzą bazę zbiorów otwartych.
+\end{definicja}
+\begin{twierdzenie}[Własności topologii wartościowania]
+\label{da:thm:valuation-topology}
+Kule z Definicji~\ref{da:def:valuation-balls} tworzą bazę
+hausdorffowskiej topologii na $K$. Każda kula jest również
+domknięta. Dodawanie i mnożenie $K\times K\to K$ oraz
+odwrotność $K^\times\to K^\times$ są ciągłe w tej topologii,
+z topologią produktową na $K\times K$ i podprzestrzeni na $K^\times$.
+\end{twierdzenie}
+\begin{proof}
+Każda kula zawiera swój środek, ponieważ $v(0)=\infty$.
+Jeżeli $x\in B_\gamma(a)$, to $B_\gamma(x)=B_\gamma(a)$:
+dla $z\in B_\gamma(x)$ z nierówności ultrametrycznej
+$v(z-a)\ge\min(v(z-x),v(x-a))>\gamma$;
+w przeciwnym kierunku rozkład $z-x=(z-a)+(a-x)$ daje identyczne
+oszacowanie. Gdy $x$ leży w przecięciu $B_\alpha(a)$ i $B_\beta(b)$,
+kula $B_{\max(\alpha,\beta)}(x)$ leży w tym przecięciu,
+zatem spełniono oba warunki bazy. Dla $a\ne b$ i $\gamma=v(a-b)$
+kule $B_\gamma(a)$ i $B_\gamma(b)$ nie przecinają się:
+wspólny punkt $z$ prowadziłby do $v(a-b)\ge\min(v(a-z),v(z-b))>
+\gamma$. To dowodzi własności Hausdorffa.
+Jeśli $x\notin B_\gamma(a)$, to $B_\gamma(x)$ jest rozłączna
+z $B_\gamma(a)$, ponieważ wspólny punkt implikowałby równość
+kul o tym samym promieniu. Dopełnienie każdej kuli jest więc
+sumą kul, czyli jest otwarte.
+
+Ustalmy $a,b\in K$ i $\gamma\in\Gamma$. Jeśli
+$x\in B_\gamma(a)$, $y\in B_\gamma(b)$, to
+$(x+y)-(a+b)=(x-a)+(y-b)$ ma wartość większą niż $\gamma$,
+co dowodzi ciągłości dodawania.
+Dla mnożenia wybieramy
+\[
+ \delta=\max\big(\{0,\gamma\}\cup\{\gamma-v(c):c\in\{a,b\},\ c\ne0\}\big)
+ \in\Gamma.
+\]
+Dla $x\in B_\delta(a)$ oraz $y\in B_\delta(b)$ mamy
+$xy-ab=a(y-b)+b(x-a)+(x-a)(y-b)$.
+Każdy z dwóch pierwszych składników ma wartość $>\gamma$,
+o ile jego stały czynnik $a$ lub $b$ jest niezerowy; gdy jest
+zerowy, wartość składnika wynosi $\infty$.
+Trzeci składnik ma wartość większą niż $\delta+\delta\ge\gamma$,
+ponieważ $\delta\ge0$ i $\delta\ge\gamma$ (jeśli jeden czynnik
+jest zerem, wartość jest nieskończona). Z nierówności dla trzech
+składników otrzymujemy $v(xy-ab)>\gamma$.
+
+Dla $a\in K^\times$ wybieramy $\eta=\max(v(a),\gamma+2v(a))$.
+Jeśli $x\in B_\eta(a)$, to $v(x-a)>v(a)$, więc z Lematu~\ref{da:lem:valuation-calculus}
+$x=(x-a)+a\ne0$ i $v(x)=v(a)$. Stąd
+\[
+ v(x^{-1}-a^{-1})=v(a-x)-v(x)-v(a)>\eta-2v(a)\ge\gamma
+\]
+dla $x\ne a$, zaś dla $x=a$ różnica jest zerem. To daje ciągłość
+odwrotności i kończy dowód. W szczególnym przypadku grupy
+trywialnej każda kula $B_0(a)$ jest singletonem, więc topologia
+jest dyskretna; powyższy dowód obejmuje również ten przypadek.
+\end{proof}
+
+\section{Wypukłe pierścienie w ciałach uporządkowanych}
+\begin{definicja}[Ciało uporządkowane z wypukłym wartościowaniem]
+\label{da:def:convex-valuation}
+Ciało uporządkowane jest ciałem $K$ z porządkiem liniowym,
+zgodnym z dodawaniem i z mnożeniem przez elementy dodatnie.
+Dla $a\in K$ piszemy $|a|=\max(a,-a)$.
+Podzbiór $A\subseteq K$ nazywamy wypukłym względem porządku,
+jeśli $a,b\in A$ i $a\le x\le b$ implikują $x\in A$.
+Wartościowanie $v$ na uporządkowanym ciele $K$ nazywamy
+wypukłym, gdy $\mathcal O_v$ jest wypukły.
+\end{definicja}
+
+\begin{twierdzenie}[Wypukły podpierścień jest pierścieniem wartościowania]
+\label{da:thm:convex-subring-valuation}
+Jeśli $K$ jest uporządkowanym ciałem i $A\subseteq K$ jest
+wypukłym podpierścieniem z jedynką, to $A$ jest pierścieniem
+wartościowania. Dla danego wartościowania $v$ wypukłość
+$\mathcal O_v$ jest równoważna warunkowi
+\[
+ 0<|a|\le |b|\quad\Longrightarrow\quad v(a)\ge v(b)
+ \quad(a,b\in K^\times).
+\]
+\end{twierdzenie}
+\begin{proof}
+Jeśli $x\in K^\times$ i $|x|\le1$, mamy $-1\le x\le1$,
+a więc $x\in A$. Jeśli $|x|>1$, to $|x^{-1}|<1$, wobec czego
+$x^{-1}\in A$. Stosujemy Twierdzenie~\ref{da:thm:valuation-ring-characterization}
+i otrzymujemy wartościowanie o pierścieniu $A$.
+
+Jeżeli $\mathcal O_v$ jest wypukły i $0<|a|\le |b|$, to
+$|a/b|\le1$, zatem $a/b\in\mathcal O_v$, a to znaczy
+$v(a)\ge v(b)$. Odwrotnie załóżmy podany warunek.
+Jeżeli $a,b\in\mathcal O_v$ i $a\le x\le b$, to
+$|x|\le \max(|a|,|b|)$. Wybieramy $c\in\{a,b\}$ o największej
+wartości bezwzględnej. Jeśli $x=0$, należy do pierścienia;
+jeśli $x\ne0$, również $c\ne0$ i z warunku mamy $v(x)\ge v(c)\ge0$.
+Stąd $x\in\mathcal O_v$ i pierścień jest wypukły.
+\end{proof}
+
+\begin{twierdzenie}[Porządek w ciele reszt]
+\label{da:thm:ordered-residue-field}
+Jeżeli $v$ jest wypukłym wartościowaniem uporządkowanego
+ciała $K$, to $\mathfrak m_v$ jest wypukłym ideałem w $\mathcal O_v$.
+Ciało $\boldsymbol k_v$ ma porządek liniowy zgodny z działaniami,
+jednoznacznie wyznaczony przez wymaganie, aby $\operatorname{res}_v$
+był odwzorowaniem niemalejącym. Dla $a\in\mathcal O_v$
+zachodzi $\operatorname{res}_v(a)>0$ dokładnie wtedy, gdy
+$a>0$ i $v(a)=0$.
+\end{twierdzenie}
+\begin{proof}
+Z nierówności $|x|\le\max(|a|,|b|)$ dla $a\le x\le b$ i
+warunku z Twierdzenia~\ref{da:thm:convex-subring-valuation} wynika
+wypukłość $\mathfrak m_v$, analogicznie jak dla $\mathcal O_v$,
+z nierównością wartościowania $>0$ zamiast $\ge0$.
+Jeżeli $v(a)=0$ oraz $u\in\mathfrak m_v$, to $v(u/a)>0$.
+Nie może zachodzić $|u/a|\ge1$, bo wtedy warunek wypukłości
+dawałby $v(u/a)\le v(1)=0$. Zatem $|u|<|a|$ i $a+u$
+ma znak $a$. Dlatego znak niezerowej klasy reszt jest
+niezależny od reprezentanta.
+
+Definiujemy dodatnie klasy reszt jako klasy niezerowe z dodatnim
+reprezentantem. Każda niezerowa klasa ma albo znak dodatni,
+albo ujemny, a klasy przeciwne mają przeciwne znaki. Jeśli
+$[a],[b]>0$, to $a,b>0$ i $v(a)=v(b)=0$. Mamy
+$0<a\le a+b$ oraz $v(a+b)\ge0$ z domknięcia pierścienia;
+warunek wypukłości daje $v(a+b)\le v(a)=0$, a więc
+$[a+b]>0$. Ponadto $ab>0$ i $v(ab)=v(a)+v(b)=0$,
+stąd $[ab]>0$. Zdefiniowany stożek dodatni wyznacza porządek
+liniowy przez $[a]<[b]\iff [b-a]>0$, zgodny z działaniami:
+przechodniość wynika z domknięcia stożka na dodawanie,
+a zgodność z mnożeniem przez dodatnie elementy z domknięcia
+na mnożenie. Jeśli $a\le b$, to $b-a\ge0$ i klasa $b-a$
+jest zerem lub dodatnia, więc $\operatorname{res}_v(a)\le\operatorname{res}_v(b)$.
+Każdy porządek czyniący odwzorowanie reszt niemalejącym musi
+nadać dodatni znak niezerowej klasie z dodatnim reprezentantem,
+a jej ujemnemu elementowi znak ujemny. Takie klasy wyczerpują
+wszystkie niezerowe klasy, co daje jednoznaczność.
+\end{proof}
+
+\section{Wartościowanie naturalne i wartościowanie względem podciała}
+\begin{definicja}[Otoczka wypukła podciała]
+\label{da:def:convex-hull-subfield}
+Niech $C\subseteq K$ będzie podciałem uporządkowanego ciała $K$
+z porządkiem odziedziczonym z $K$. Przyjmujemy
+\[
+ \mathcal O_C=\{a\in K:\exists c\in C_{>0}\ (|a|\le c)\},
+ \qquad C_{>0}=\{c\in C:c>0\}.
+\]
+Nazywamy $\mathcal O_C$ otoczką wypukłą $C$ w $K$.
+Wartościowanie odpowiadające temu pierścieniowi oznaczamy
+przez $v_C:K\to\Gamma_C\cup\{\infty\}$, zgodnie z konstrukcją
+z Twierdzenia~\ref{da:thm:valuation-ring-characterization}.
+Dla $C=\mathbb Q$, gdzie liczby wymierne utożsamiamy z ich
+kanonicznym obrazem w $K$, otrzymujemy wartościowanie naturalne
+$v_{\mathrm{nat}}$.
+\end{definicja}
+
+\begin{twierdzenie}[Wartościowanie względem podciała]
+\label{da:thm:relative-convex-valuation}
+Niech $C\subseteq K$ będzie jak wyżej. Wówczas $\mathcal O_C$
+jest najmniejszym wypukłym podpierścieniem $K$ zawierającym $C$,
+a więc pierścieniem wartościowania. Jego ideał maksymalny to
+\[
+ \mathfrak m_C=\{a\in K:\forall c\in C_{>0}\ (|a|<c)\}.
+\]
+Wartościowanie $v_C$ jest trywialne na $C$, a złożenie
+$C\to\mathcal O_C\xrightarrow{\operatorname{res}_{v_C}}\boldsymbol k_C$
+jest różnowartościowym homomorfizmem uporządkowanych ciał.
+Dla $a,b\ne0$ zachodzą równoważności
+\[
+\begin{aligned}
+ v_C(a)\ge v_C(b)&\iff \exists c\in C_{>0}\ (|a|\le c|b|),\\
+ v_C(a)>v_C(b)&\iff \forall c\in C_{>0}\ (|a|<c|b|),\\
+ v_C(a)=v_C(b)&\iff \exists c,d\in C_{>0}\ (c|b|\le |a|\le d|b|).
+\end{aligned}
+\]
+\end{twierdzenie}
+\begin{proof}
+$0,1\in\mathcal O_C$, a każdy element $c\in C$ należy do tego
+zbioru, ponieważ $|c|+1\in C_{>0}$ ogranicza jego moduł.
+Dla $|a|\le c$, $|b|\le d$ z $c,d\in C_{>0}$ mamy
+$|a-b|\le c+d$ oraz $|ab|\le cd$. Oba ograniczenia należą
+do $C_{>0}$, zatem otrzymujemy podpierścień. Jeżeli $a,b\in\mathcal O_C$
+i $a\le x\le b$, to $|x|\le\max(|a|,|b|)$ jest ograniczony
+przez $\max(c,d)\in C_{>0}$, więc pierścień jest wypukły.
+Każdy wypukły podpierścień zawierający $C$ zawiera wszystkie
+przedziały $[-c,c]$ dla $c\in C_{>0}$ i tym samym $\mathcal O_C$.
+Twierdzenie~\ref{da:thm:convex-subring-valuation} daje wartościowanie.
+
+Niezerowy $a\in\mathcal O_C$ jest nieodwracalny w tym pierścieniu
+dokładnie wtedy, gdy $a^{-1}\notin\mathcal O_C$, czyli
+$\forall d\in C_{>0}\ (|a^{-1}|>d)$.
+Ponieważ $|a^{-1}|=1/|a|$, a odwrotności dodatnich elementów
+$C$ przebiegają cały zbiór $C_{>0}$, ostatni warunek jest
+równoważny $\forall c\in C_{>0}\ (|a|<c)$.
+Zero również spełnia ten warunek; odwrotnie każdy element go
+spełniający należy do $\mathcal O_C$ (weźmy $c=1$).
+To daje opis $\mathfrak m_C$.
+Każdy $c\in C\setminus\{0\}$ ma odwrotność w $C$, zatem jest
+jednostką i $v_C(c)=0$. Z tego wynika, że ograniczenie
+odwzorowania reszt do $C$ ma trywialne jądro; jako homomorfizm
+ciał jest różnowartościowe. Zachowuje porządek, ponieważ z
+Twierdzenia~\ref{da:thm:ordered-residue-field} dodatni niezerowy
+element $C$ ma dodatnią klasę reszt.
+
+Pierwsza równoważność wynika z warunku $a/b\in\mathcal O_C$,
+druga z $a/b\in\mathfrak m_C$. Dla równości wartościowania
+$a/b$ i $b/a$ muszą należeć do $\mathcal O_C$, co oznacza
+$|a|\le d|b|$ i $|b|\le e|a|$ dla pewnych $d,e\in C_{>0}$.
+Drugi warunek można zapisać jako $e^{-1}|b|\le|a|$.
+Odwrotnie, podane ograniczenia gwarantują przynależność obu
+ilorazów do pierścienia, a więc równość wartościowań.
+\end{proof}
+
+\begin{wniosek}[Wartościowanie naturalne i własność Archimedesa]
+\label{da:cor:natural-valuation}
+Dla ciała uporządkowanego $K$ zachodzi
+\[
+\begin{aligned}
+ \mathcal O_{\mathrm{nat}}&=\{a\in K:\exists n\in\mathbb N_{>0}\ (|a|\le n)\},\\
+ \mathfrak m_{\mathrm{nat}}&=\{a\in K:\forall n\in\mathbb N_{>0}\ (|a|<1/n)\}.
+\end{aligned}
+\]
+Wartościowanie naturalne jest trywialne dokładnie wtedy, gdy
+$K$ jest archimedesowe. Ciało reszt wartościowania naturalnego
+jest archimedesowe i jeżeli $K$ zawiera uporządkowaną kopię
+$\mathbb R$, to każda klasa reszt ma dokładnie jednego
+reprezentanta w tej kopii $\mathbb R$.
+\end{wniosek}
+\begin{proof}
+Dodatnie liczby całkowite są współfinalne w dodatnich liczbach
+wymiernych, a liczby $1/n$ współinicjalne: dla $q=a/b>0$,
+$a,b$ dodatnie całkowite, mamy $q\le a$ i $1/b\le q$.
+Podstawiamy $C=\mathbb Q$ w Twierdzeniu~\ref{da:thm:relative-convex-valuation}.
+Trywialność wartościowania oznacza, że każdy element niezerowy
+ma wartość zero; to jest równoważne $\mathcal O_{\mathrm{nat}}=K$,
+ponieważ jeśli cały $K$ jest pierścieniem wartościowania,
+to każdy niezerowy element jest odwracalny w nim. Warunek
+$\mathcal O_{\mathrm{nat}}=K$ jest dokładnie własnością Archimedesa
+w jego wersji dla ograniczania elementów liczbami naturalnymi.
+
+Jeżeli $\bar a$ jest dowolną klasą reszt, wybieramy jej
+reprezentanta $a\in\mathcal O_{\mathrm{nat}}$ i dodatnią liczbę
+naturalną $n$ z $|a|\le n$. Odwzorowanie reszt zachowuje
+nierówności, a obrazy liczb naturalnych są ich kanonicznymi
+obrazami w ciele reszt (ograniczenie do $\mathbb Q$ jest różnowartościowe).
+Otrzymujemy $-\bar n\le\bar a\le\bar n$, co daje archimedesowość
+ciała reszt.
+
+Jeśli $K$ zawiera $\mathbb R$, to $\mathcal O_{\mathbb R}=\mathcal O_{\mathrm{nat}}$:
+element ograniczony przez $c\in\mathbb R_{>0}$ jest ograniczony
+przez większą od $c$ liczbę naturalną, a każdy ograniczony przez
+liczbę naturalną jest ograniczony przez element $\mathbb R$.
+Ustalmy $a\in\mathcal O_{\mathrm{nat}}$.
+Zbiór $S=\{r\in\mathbb R:r\le a\}$ jest niepusty i ograniczony
+z góry w $\mathbb R$ (wystarczą całkowite ograniczenia $a$).
+Zupełność porządkowa $\mathbb R$ daje $r_0=\sup S$.
+Dla każdego $n\in\mathbb N_{>0}$ zachodzi $a<r_0+1/n$,
+bo inaczej $r_0+1/n\in S$, sprzecznie z górnym ograniczeniem.
+Z własności supremum istnieje $s\in S$ z $s>r_0-1/n$;
+ponieważ $s\le a$, mamy $a>r_0-1/n$. Zatem $|a-r_0|<1/n$
+dla każdego $n$ i różnica należy do $\mathfrak m_{\mathrm{nat}}$.
+Odwrotnie, jeśli $r_1\in\mathbb R$ ma tę samą klasę reszt,
+to $r_0-r_1$ jest nieskończenie mały; własność Archimedesa
+$\mathbb R$ oznacza, że jedyną taką liczbą rzeczywistą jest zero.
+Tak otrzymujemy jednoznacznego reprezentanta, czyli część
+standardową elementu ograniczonego, bez zakładania żadnego
+konkretnego modelu liczb hiperrzeczywistych.
+\end{proof}
+
+\section{Zgrubianie wartościowań i podgrupy wypukłe}
+\begin{definicja}[Zgrubienie i wypukła podgrupa wartości]
+\label{da:def:coarsening}
+Wartościowanie $w$ na $K$ nazywamy zgrubieniem wartościowania
+$v$, gdy $\mathcal O_v\subseteq\mathcal O_w$. W uporządkowanej
+grupie abelowej $\Gamma$ podgrupa $\Delta\le\Gamma$ jest wypukła,
+gdy z $\delta_1\le\gamma\le\delta_2$ dla $\delta_1,\delta_2\in\Delta$
+wynika $\gamma\in\Delta$.
+\end{definicja}
+
+\begin{twierdzenie}[Wszystkie zgrubienia wartościowania]
+\label{da:thm:coarsenings}
+Niech $v$ ma grupę wartości $\Gamma$. Każdej wypukłej podgrupie
+$\Delta\le\Gamma$ odpowiada wartościowanie $w_\Delta$ z grupą
+wartości $\Gamma/\Delta$, dane przez $w_\Delta(a)=v(a)+\Delta$
+dla $a\ne0$ i $w_\Delta(0)=\infty$. Jest to zgrubienie $v$.
+Każde zgrubienie $v$ jest równoważne jednemu z takich wartościowań,
+a podgrupa $\Delta$ jest przez nie wyznaczona jednoznacznie.
+Jeżeli $v$ jest wypukłe względem porządku ciała $K$, to każde
+jego zgrubienie również jest wypukłe.
+\end{twierdzenie}
+\begin{proof}
+Rozpatrzmy najpierw porządek ilorazu $\Gamma/\Delta$.
+Jeśli $\gamma\notin\Delta$, to albo $\gamma>\delta$ dla każdego
+$\delta\in\Delta$, albo $\gamma<\delta$ dla każdego $\delta\in\Delta$.
+Rzeczywiście jeśli istnieją $\delta_1,\delta_2\in\Delta$ z
+$\delta_1<\gamma<\delta_2$, wypukłość wymusza $\gamma\in\Delta$.
+Jeśli natomiast $\gamma\notin\Delta$ i nie leży pomiędzy żadną
+taką parą, musi zachodzić jedna z dwóch wymienionych alternatyw.
+Na ilorazie przyjmujemy
+\[
+ \gamma+\Delta>0+\Delta\quad\iff\quad
+ \gamma>\delta\text{ dla każdego }\delta\in\Delta.
+\]
+Warunek nie zależy od reprezentanta, ponieważ dodanie elementu
+$\Delta$ przesuwa wszystkie elementy $\Delta$ na siebie.
+Jeśli $\alpha,\beta$ leżą ściśle powyżej $\Delta$, to $\beta>0$
+i $\alpha+\beta>\alpha>\delta$ dla każdego $\delta\in\Delta$.
+Stożek dodatni jest więc domknięty na dodawanie. Dla każdej
+niezerowej klasy dokładnie jedna z niej i jej przeciwnej jest
+dodatnia, z wcześniejszej alternatywy. Definicja różnicy klas
+wyznacza porządek liniowy zgodny z dodawaniem.
+Odwzorowanie ilorazowe $\rho:\Gamma\to\Gamma/\Delta$ jest
+niemalejącym homomorfizmem: dla $\gamma\ge0$ albo
+$\gamma\in\Delta$ i $\rho(\gamma)=0$, albo $\gamma$ leży powyżej
+całej $\Delta$ i $\rho(\gamma)>0$.
+
+Złożenie $\rho\circ v$ jest surjektywne dla elementów niezerowych.
+Własność iloczynu wynika z homomorfizmu $\rho$, zaś nierówność
+sumy z $\rho(\min(\alpha,\beta))=\min(\rho(\alpha),\rho(\beta))$,
+co zachodzi dla niemalejącego odwzorowania na porządku liniowym.
+Jeżeli $a\in\mathcal O_v$, to $v(a)\ge0$ i $w_\Delta(a)\ge0$;
+zero również należy do obu pierścieni. Stąd $w_\Delta$ jest
+zgrubieniem.
+
+Niech teraz $w$ będzie dowolnym zgrubieniem $v$, o grupie
+wartości $\Lambda$. Wówczas $\mathcal O_v^\times\subseteq\mathcal O_w^\times$,
+bo dla jednostki $a$ zarówno $a$, jak i $a^{-1}$ należą do
+$\mathcal O_v\subseteq\mathcal O_w$. Jeżeli $v(a)=v(b)$,
+to $a/b$ jest jednostką $\mathcal O_v$, a więc jednostką
+$\mathcal O_w$ i $w(a)=w(b)$. Zatem $\theta(v(a))=w(a)$
+definiuje surjektywny homomorfizm $\theta:\Gamma\to\Lambda$.
+Jest on niemalejący: jeśli $v(a)\ge v(b)$, to $a/b\in\mathcal O_v$
+a zatem $a/b\in\mathcal O_w$, co oznacza $w(a)\ge w(b)$.
+Jądro $\Delta=\ker\theta$ jest wypukłe: z $\delta_1\le\gamma\le\delta_2$
+dla $\delta_1,\delta_2\in\Delta$ wynika
+$0=\theta(\delta_1)\le\theta(\gamma)\le\theta(\delta_2)=0$.
+Izomorfizm algebraiczny $\Gamma/\Delta\to\Lambda$ indukowany
+przez $\theta$ zachowuje porządek: dla klasy dodatniej
+$\gamma>\Delta$ mamy $\gamma>0$, więc $\theta(\gamma)\ge0$;
+wartość nie może być zerowa, bo $\gamma\notin\Delta$.
+Ujemne klasy mają odpowiednio ujemne obrazy, stąd odwrotność
+izomorfizmu również zachowuje porządek. Otrzymujemy równoważność
+$w$ i $w_\Delta$ zgodnie z Wnioskiem~\ref{da:cor:valuation-equivalence}.
+Jądro jest wyznaczone przez $w$ (dokładnie wartości $v(a)$
+dla $a\in\mathcal O_w^\times$), więc jednoznaczność jest wykazana.
+
+Jeśli $v$ jest wypukłe, a $0<|a|\le|b|$, to $v(a)\ge v(b)$
+i z monotoniczności $\theta$ mamy $w(a)\ge w(b)$.
+Z Twierdzenia~\ref{da:thm:convex-subring-valuation} wynika
+wypukłość $w$.
+\end{proof}
+
+\section{Model funkcji wymiernych przy nieskończoności}
+\begin{przyklad}[Naturalne wartościowanie na $\mathbb R(x)$]
+\label{da:ex:rational-infinity-valuation}
+Niech $K=\mathbb R(x)$ będzie ciałem funkcji wymiernych jednej
+zmiennej formalnej. Dla niezerowego $f=P/Q$, gdzie $P,Q\in\mathbb R[x]$
+są niezerowymi wielomianami, piszemy $\deg P$ na oznaczenie stopnia
+wielomianu oraz $\operatorname{lc}(P)$ na oznaczenie jego niezerowego
+współczynnika wiodącego. Określamy
+\[
+ f>0\iff \operatorname{lc}(P)/\operatorname{lc}(Q)>0,
+ \qquad v(f)=\deg Q-\deg P.
+\]
+Sprawdzimy, że daje to uporządkowane ciało z wypukłym wartościowaniem
+naturalnym o grupie wartości $\mathbb Z$ i ciele reszt $\mathbb R$.
+
+Jeżeli $P/Q=P'/Q'$, to $PQ'=P'Q$; porównanie stopni daje
+$\deg P+\deg Q'=\deg P'+\deg Q$, zaś porównanie współczynników
+wiodących daje $\operatorname{lc}(P)\operatorname{lc}(Q')=
+\operatorname{lc}(P')\operatorname{lc}(Q)$. Zatem zarówno wartość,
+jak i znak nie zależą od reprezentanta. Znak jest również znakiem
+funkcji $t\mapsto P(t)/Q(t)$ dla dostatecznie dużego dodatniego
+$t\in\mathbb R$: po podzieleniu licznika i mianownika przez ich
+najwyższe potęgi $t$ otrzymujemy iloraz funkcji dążących do
+odpowiednich niezerowych współczynników wiodących. Mianownik
+jest wtedy niezerowy. Jeżeli $f,g$ są dodatnie, wybieramy jedną
+półprostą, na której obie są dodatnie, wtedy również $f+g$ i $fg$
+są dodatnie. Dla niezerowego $f$ dokładnie jeden z $f,-f$ ma znak
+dodatni. To wyznacza porządek ciała zgodny z dodawaniem i mnożeniem.
+W szczególności $x>r$ dla każdego $r\in\mathbb R$, gdyż $x-r$
+ma stopień $1$ i dodatni współczynnik wiodący.
+
+Z równości stopnia iloczynu wynika $v(fg)=v(f)+v(g)$.
+Dla $f=P/Q$, $g=U/V$ i $f+g\ne0$ mamy
+\[
+\begin{aligned}
+ v(f+g)&=\deg Q+\deg V-\deg(PV+UQ)\\
+ &\ge\deg Q+\deg V-\max\{\deg P+\deg V,\deg U+\deg Q\}\\
+ &=\min\{v(f),v(g)\}.
+\end{aligned}
+\]
+Odwzorowanie jest surjektywne, ponieważ $v(x^{-n})=n$
+dla każdego $n\in\mathbb Z$. Jeśli $v(f)>0$, to stopień licznika
+jest mniejszy niż stopień mianownika i $f(t)\to0$ przy $t\to+\infty$,
+więc $f$ jest mniejszy co do modułu niż każda dodatnia stała.
+Jeśli $v(f)=0$, granicą jest niezerowy iloraz współczynników
+wiodących, a więc $f$ jest ograniczony co do modułu przez liczbę
+naturalną. Jeśli $v(f)<0$, to $|f(t)|$ dąży do nieskończoności
+jako dodatnia stała pomnożona przez potęgę $t$ o dodatnim
+wykładniku; dla każdego $n\in\mathbb N_{>0}$ mamy $|f|>n$ w
+ustalonym porządku ciała. Zatem $\mathcal O_v=\mathcal O_{\mathrm{nat}}$;
+w szczególności jest wypukły i $v$ jest równoważne wartościowaniu
+naturalnemu. Z Wniosku~\ref{da:cor:natural-valuation} każda klasa
+reszt ma dokładnie jednego reprezentanta w $\mathbb R$; dla $v(f)=0$
+jest nim iloraz współczynników wiodących, dla $v(f)>0$ jest nim zero.
+Dla przykładu $f=(2x+1)/(x-1)$ mamy $v(f)=0$, a
+$f-2=3/(x-1)$ ma wartość $1>0$. Stąd $\operatorname{res}_v(f)=2$
+i $f\sim2$. Z kolei $v(x)=-1$, $v(x^{-1})=1$, więc $x^{-1}\prec1\prec x$.
+\end{przyklad}
+
+\begin{przyklad}[Wartościowanie rzędu dwa i jego zgrubienie]
+\label{da:ex:lexicographic-valuation}
+Niech $F=\mathbb R(x)$ będzie uporządkowanym ciałem z
+Przykładu~\ref{da:ex:rational-infinity-valuation}, z wartościowaniem
+$v_x$. Rozważmy $K=F(y)$, gdzie $y$ jest przestępny nad $F$.
+Dla niezerowego $f=P(y)/Q(y)$ nad $F$ oznaczmy
+\[
+ n(f)=\deg_y Q-\deg_y P,\qquad
+ \ell(f)=\operatorname{lc}_y(P)/\operatorname{lc}_y(Q)\in F^\times.
+\]
+Jak w poprzednim przykładzie oba obiekty nie zależą od
+reprezentacji: z $PQ'=P'Q$ wynikają równości stopni i iloczynów
+współczynników wiodących, teraz w pierścieniu $F[y]$.
+Określamy znak $f$ jako znak $\ell(f)$ w $F$, a
+\[
+ v(f)=(n(f),v_x(\ell(f)))\in\mathbb Z\times\mathbb Z,
+\]
+gdzie grupę $\mathbb Z\times\mathbb Z$ porządkujemy
+leksykograficznie: $(a,b)<(c,d)$, gdy $a<c$ lub $a=c$ i $b<d$.
+Jest to porządek liniowy zgodny z dodawaniem, ponieważ w obu
+przypadkach dodanie ustalonej pary zachowuje porównanie
+pierwszych, a w razie ich równości drugich współrzędnych.
+
+Dla $f,g\ne0$ zachodzą $n(fg)=n(f)+n(g)$ oraz
+$\ell(fg)=\ell(f)\ell(g)$ z reguł stopnia i współczynnika wiodącego.
+Jeżeli $n(f)<n(g)$, to po sprowadzeniu do wspólnego mianownika
+wielomian odpowiadający $f$ ma większy stopień w $y$ niż
+wielomian odpowiadający $g$. Nie ma redukcji jego najwyższego
+wyrazu w sumie, więc $n(f+g)=n(f)$ i $\ell(f+g)=\ell(f)$.
+Dla $n(g)<n(f)$ po zamianie nazw $f,g$ to samo rozumowanie
+daje $n(f+g)=n(g)$ i $\ell(f+g)=\ell(g)$.
+Gdy $n(f)=n(g)$, to jeśli $\ell(f)+\ell(g)\ne0$, mamy
+$n(f+g)=n(f)$ oraz $\ell(f+g)=\ell(f)+\ell(g)$. Jeśli zaś
+suma współczynników wiodących jest zerem, to albo $f+g=0$,
+albo stopień licznika sumy maleje i $n(f+g)>n(f)$.
+W szczególności suma dodatnich $f,g$ pozostaje dodatnia:
+w przypadku różnych $n$ jej współczynnik wiodący to jeden
+z dodatnich współczynników, a w przypadku równych $n$ ich
+suma jest dodatnia. Iloczyn pozostaje dodatni z wzoru na
+$\ell(fg)$. Ponieważ $\ell(-f)=-\ell(f)$, dokładnie jeden
+z $f,-f$ jest dodatni. Otrzymujemy zatem porządek ciała.
+
+Z równości dla $n(fg),\ell(fg)$ wynika $v(fg)=v(f)+v(g)$.
+Dla $n(f)\ne n(g)$ wykazane równości dają $v(f+g)=\min(v(f),v(g))$.
+Dla równych $n$ i niezerowego $\ell(f)+\ell(g)$ stosujemy
+nierówność ultrametryczną dla $v_x$ do drugiej współrzędnej.
+Gdy $\ell(f)+\ell(g)=0$, w przypadku niezerowej sumy pierwsza
+współrzędna wartości sumy jest ściśle większa od wspólnej
+pierwszej współrzędnej obu składników; dla sumy zerowej wartość
+wynosi $\infty$. Otrzymujemy aksjomat wartościowania w każdym
+przypadku. Surjektywność wynika z $v(y^{-i}x^{-j})=(i,j)$
+dla dowolnych $i,j\in\mathbb Z$.
+
+Wykażemy, że jest to wartościowanie naturalne względem ustalonego
+porządku ciała $K$. Jeśli $n(f)>0$, to dla dowolnego dodatniego
+$r\in\mathbb R$ funkcja $r-|f|$ ma $n=0$, a współczynnik wiodący
+$r>0$, więc $|f|<r$. Jeśli $n(f)<0$, wówczas $|f|-r$ ma ten sam
+współczynnik wiodący co $|f|$, dodatni, czyli $|f|>r$.
+Gdy $n(f)=0$, to $n(f-\ell(f))>0$ dla niezerowej różnicy,
+bo odejmujemy stałą w $y$ o tym samym współczynniku wiodącym;
+jeśli różnica jest zerem, również jest ograniczona przez każdą
+dodatnią stałą. Wobec tego $|f-\ell(f)|<1$, czyli $f$ jest
+ograniczony przez liczbę naturalną dokładnie wtedy, gdy
+$\ell(f)$ jest ograniczony przez liczbę naturalną: w obydwu
+kierunkach stosujemy nierówność trójkąta z błędem $<1$.
+Poprzedni przykład daje równoważność tego ostatniego warunku
+z $v_x(\ell(f))\ge0$. Łącząc trzy przypadki, otrzymujemy
+$\mathcal O_v=\mathcal O_{\mathrm{nat}}$.
+
+Podgrupa $\Delta=\{0\}\times\mathbb Z$ jest wypukła,
+ponieważ jeśli $(0,a)\le(i,j)\le(0,b)$, to $i=0$.
+Iloraz grupy przez $\Delta$ jest izomorficzny jako grupa
+uporządkowana z $\mathbb Z$ przez odczyt pierwszej współrzędnej.
+Twierdzenie~\ref{da:thm:coarsenings} daje więc zgrubienie
+$w(f)=n(f)$; jest ono trywialne na $F$, choć $v$ nie jest
+trywialne na $F$ (na przykład $v(x)=(0,-1)$). Wartościowanie
+$w$ jest istotnie wartościowaniem względem $F$: jeśli $n(f)>0$,
+porównanie ze stałą $c\in F_{>0}$ daje $|f|<c$, jeśli $n(f)<0$,
+daje $|f|>c$, zaś dla $n(f)=0$ mamy $|f-\ell(f)|<1$ w porządku
+$K$, więc $|f|\le |\ell(f)|+1\in F_{>0}$. Zatem $\mathcal O_w=\mathcal O_F$.
+Ten przykład pokazuje, dlaczego zastępowanie wszystkich grup
+wartości przez $\mathbb Z$ lub $\mathbb R$ pomija ważną informację
+o dwóch kolejnych rzędach dominacji.
+\end{przyklad}
+
+W następnym rozdziale zastąpimy abstrakcyjne funkcje wymierne
+kiełkami rzeczywistych funkcji określonych dla dużych argumentów.
+Ciała Hardiego odziedziczą dokładnie mechanizm wypukłego
+wartościowania i relacji dominacji z bieżącego rozdziału.

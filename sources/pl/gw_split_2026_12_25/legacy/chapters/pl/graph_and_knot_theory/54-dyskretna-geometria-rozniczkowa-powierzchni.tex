@@ -1,0 +1,1240 @@
+\chapter{Dyskretna geometria różniczkowa powierzchni}
+\label{ch:gw-discrete-surface-geometry}
+
+W rozdziale \ref{ch:tg-triangulacje} wprowadziliśmy
+euklidesową metrykę triangulacji, której lokalny model
+przy wierzchołku jest stożkiem. Przejdziemy teraz
+od tego modelu do dyskretnych odpowiedników krzywizny
+Gaussa, twierdzenia Gaussa--Bonneta i operatora
+Laplace'a--Beltramiego. Uwzględnimy rolę triangulacji
+Delaunaya i diagramów Voronoia. Konstrukcje dotyczą
+powierzchni z metryką trójkątów, a nie wyłącznie
+abstrakcyjnego grafu; nie są więc powtórzeniem
+krzywizn grafowych z rozdziału \ref{ch:gw-discrete-curvature}.
+
+\section{Defekt kątowy i dyskretna krzywizna Gaussa}
+\label{sec:gw-surface-angle-defect}
+
+Niech $K$ będzie skończonym, spójnym, czystym
+dwuwymiarowym kompleksem symplicjalnym,
+którego realizacja jest zwartą powierzchnią
+(z brzegiem lub bez brzegu).
+Oznaczmy przez $V,E,F$ odpowiednio zbiory
+wierzchołków, krawędzi i trójkątów.
+Przez $V_\partial,E_\partial$ oznaczymy wierzchołki
+i krawędzie brzegu oraz przez $V_\circ=V\setminus V_\partial$
+wierzchołki wewnętrzne.
+
+Będziemy wymagać, aby ogniwo każdego wierzchołka
+wewnętrznego było cyklem, a ogniwo każdego wierzchołka
+brzegu było ścieżką o co najmniej jednej krawędzi.
+W przypadku powierzchni zamkniętej warunek cyklu
+uzasadniliśmy w twierdzeniu \ref{thm:tg-link-surface}.
+Ten jawny warunek ogniwa dla powierzchni z brzegiem
+zapewnia, że krawędź wewnętrzna należy do dwóch
+trójkątów, krawędź brzegu do jednego, a każdemu
+wierzchołkowi brzegu odpowiadają dokładnie dwie
+krawędzie brzegu (końce ścieżki w ogniwie). Są to
+istotne warunki kombinatoryczne w dalszych rachunkach.
+
+Nadajemy krawędziom dodatnie długości $\ell(e)$
+spełniające ścisłe nierówności trójkąta na każdej
+ścianie. Konstrukcja metryki długości z twierdzenia
+\ref{thm:gw-tri-metric} działa również w tym przypadku:
+dowód nie korzystał z liczby trójkątów przy krawędzi,
+a jedynie z czystości, spójności i skończoności.
+Przy wierzchołku brzegu sektory sklejają się w łańcuch,
+a nie w cykl, tworząc lokalny sektor z dwiema
+krawędziami brzegu; jego kąt całkowity może przekraczać
+$2\pi$.
+
+\begin{definicja}[Defekt kątowy, pole przypisane i krzywizna]
+\label{def:gw-surface-curv}
+Dla $v\in V$ niech
+\[
+\theta_v=\sum_{\substack{\sigma\in F\\v\in\sigma}}
+\angle_\sigma(v)
+\]
+będzie sumą kątów przy $v$ we wszystkich incydentnych
+trójkątach. Defekt kątowy wierzchołka wewnętrznego oraz
+defekt brzegu definiujemy odpowiednio przez
+\[
+\kappa_v=2\pi-\theta_v\quad(v\in V_\circ),
+\qquad
+\kappa_v^\partial=\pi-\theta_v\quad(v\in V_\partial).
+\]
+Przez pole barycentryczne przypisane wierzchołkowi rozumiemy
+\[
+A_v=\frac13\sum_{\substack{\sigma\in F\\v\in\sigma}}
+A_\sigma,
+\]
+gdzie $A_\sigma$ oznacza euklidesowe pole trójkąta $\sigma$,
+czyli jego dwuwymiarową miarę Lebesgue'a w izometrycznej
+realizacji płaskiej. Z czystości i niezdegenerowania
+trójkątów wynika $A_v>0$.
+W wierzchołku wewnętrznym definiujemy barycentryczną
+gęstość dyskretnej krzywizny Gaussa jako
+$K_v=\kappa_v/A_v$.
+\end{definicja}
+
+Defekt jest bezwymiarową krzywizną skupioną.
+Wielkość $K_v$ zależy od wyboru pola przypisanego
+i ma wymiar odwrotności pola. Przy jednolitym
+przeskalowaniu długości przez czynnik $s>0$
+defekty nie zmieniają się, natomiast
+$A_v$ mnożymy przez $s^2$, więc $K_v$ przez $s^{-2}$.
+Nie definiujemy w ten sposób punktowej krzywizny
+gładkiej powierzchni ani nie zakładamy zbieżności
+punktowej przy zagęszczaniu triangulacji.
+
+\begin{samepage}
+\begin{center}
+\begin{minipage}{.96\linewidth}\centering
+\begin{tikzpicture}[scale=.85,line cap=round,line join=round]
+\begin{scope}[shift={(-3,0)}]
+  \foreach \a in {0,60,120}{
+    \fill[tgBlue!17] (0,0)--(\a:1.75) arc (\a:\a+60:1.75)--cycle;
+    \draw[tgEdge] (0,0)--(\a:1.75);
+  }
+  \draw[tgEdge] (0,0)--(180:1.75);
+  \draw[tgEdge] (0:1.75) arc (0:180:1.75);
+  \draw[tgAccent,dashed] (180:1.75) arc (180:360:1.75);
+  \node[tgRedVertex] at (0,0) {};
+  \node[font=\small] at (0,-.8) {$\kappa_v=\pi$};
+  \node[font=\small,text=tgNavy] at (0,-2.05) {$\theta_v=\pi<2\pi$};
+\end{scope}
+\begin{scope}[shift={(3,0)}]
+  \foreach \a in {0,60,120,180,240,300}{
+    \fill[tgTeal!15] (0,0)--(\a:1.75) arc (\a:\a+60:1.75)--cycle;
+    \draw[tgEdge] (0,0)--(\a:1.75);
+  }
+  \draw[tgEdge] (0,0) circle (1.75);
+  \node[tgRedVertex] at (0,0) {};
+  \node[font=\small,text=tgNavy] at (0,-2.05) {$\theta_v=2\pi,\ \kappa_v=0$};
+\end{scope}
+\end{tikzpicture}\par\smallskip
+{\footnotesize Rozcięty model lokalny. Po lewej trzy sektory
+o kącie $\pi/3$ (promienie skrajne należy skleić);
+przerywany łuk oznacza brakujący kąt. Po prawej sześć
+takich sektorów wypełnia pełny kąt. Okrągłe łuki służą
+wyłącznie do przedstawienia kątów.}
+\end{minipage}
+\end{center}
+\end{samepage}
+
+\begin{twierdzenie}[Dyskretne twierdzenie Gaussa--Bonneta]
+\label{thm:gw-discrete-gauss-bonnet}
+Dla metrycznej triangulacji z powyższymi warunkami
+ogniw zachodzi
+\[
+\sum_{v\in V_\circ}\kappa_v+
+\sum_{v\in V_\partial}\kappa_v^\partial
+=2\pi\chi(|K|).
+\]
+W szczególności dla powierzchni zamkniętej
+$\sum_{v\in V}\kappa_v=2\pi\chi(|K|)$.
+\end{twierdzenie}
+\begin{proof}
+Niech $n_\circ=|V_\circ|$, $n_\partial=|V_\partial|$,
+$m=|E|$, $m_\partial=|E_\partial|$ oraz $f=|F|$.
+Każdy trójkąt ma sumę kątów równą $\pi$, a więc
+\[
+\sum_{v\in V_\circ}\kappa_v+
+\sum_{v\in V_\partial}\kappa_v^\partial
+=2\pi n_\circ+\pi n_\partial-\pi f.
+\]
+Każda krawędź wewnętrzna jest bokiem dwóch trójkątów,
+a każda krawędź brzegu jednego. Licząc pary
+(krawędź, zawierający ją trójkąt), mamy
+$3f=2m-m_\partial$. Graf brzegu jest 2-regularny,
+więc $m_\partial=n_\partial$ przez podwójne zliczenie
+incydencji. Gdy brzeg jest pusty, obie liczby są zerowe
+i ta sama równość zachodzi. Zatem
+\[
+\begin{aligned}
+2\pi\chi(|K|)
+&=2\pi(n_\circ+n_\partial-m+f)\\
+&=2\pi n_\circ+2\pi n_\partial
+  -\pi(3f+n_\partial)+2\pi f\\
+&=2\pi n_\circ+\pi n_\partial-\pi f.
+\end{aligned}
+\]
+Jest to żądana równość. Nie używaliśmy orientacji
+powierzchni ani jej zanurzenia w przestrzeni euklidesowej.
+\end{proof}
+
+\begin{wniosek}[Suma znormalizowanej krzywizny]
+Na powierzchni zamkniętej
+$\sum_{v\in V}A_v K_v=2\pi\chi(|K|)$.
+Ponadto na dowolnej rozważanej powierzchni
+$\sum_{v\in V}A_v=\sum_{\sigma\in F}A_\sigma$.
+\end{wniosek}
+\begin{proof}
+Pierwsza równość wynika z definicji $K_v$ i twierdzenia
+\ref{thm:gw-discrete-gauss-bonnet}. Każdy trójkąt
+występuje w sumie pól przypisanych wierzchołkom trzy
+razy, za każdym razem ze współczynnikiem $1/3$,
+co daje drugą równość.
+\end{proof}
+
+\begin{przyklad}[Czworościan, torus i dysk]
+Na brzegu czworościanu z równobocznymi trójkątami
+o boku $a>0$ mamy $\kappa_v=\pi$ przy każdym
+z czterech wierzchołków. Ponieważ
+$A_\sigma=\sqrt3 a^2/4$, a każdy wierzchołek należy
+do trzech trójkątów, $A_v=\sqrt3 a^2/4$ i
+$K_v=4\pi/(\sqrt3 a^2)$. Suma defektów wynosi
+$4\pi=2\pi\chi(S^2)$.
+Na płaskim torusie otrzymanym przez iloraz siatki
+trójkątów równobocznych względem dwóch niezależnych
+translacji, których okresy wzdłuż obu generatorów siatki
+są liczbami całkowitymi co najmniej trzy, każde ogniwo
+ma sześć krawędzi. Wszystkie defekty są zerowe, zgodnie
+z $\chi(T^2)=0$.
+Dla jednego niezdegenerowanego trójkąta traktowanego
+jako dysk wszystkie wierzchołki są brzegowe. Jeżeli jego
+kąty wynoszą $\alpha,\beta,\gamma$, to suma defektów brzegu
+jest $3\pi-(\alpha+\beta+\gamma)=2\pi$, zgodnie z $\chi(D^2)=1$.
+\end{przyklad}
+
+\begin{uwaga}[Defekty a podział trójkątów]
+Podział trójkąta przez dodanie wierzchołka w jego
+wnętrzu i trzech odcinków łączących go z narożnikami
+nie zmienia metryki powierzchni. Nowy wierzchołek
+ma kąt całkowity $2\pi$, więc defekt zero.
+Podział wewnętrznej krawędzi na dwa odcinki zachowuje
+sumy kątów w starych wierzchołkach; w nowym wierzchołku
+dwa półpłaszczyznowe otoczenia dają razem $2\pi$.
+Analogicznie dla krawędzi brzegu otrzymujemy kąt $\pi$
+i zerowy defekt brzegu. Istotne jest przy tym, aby nowe
+długości były długościami odcinków w dawnych
+trójkątach, a nie dowolnie nadanymi wartościami.
+\end{uwaga}
+
+\section{Triangulacje Delaunaya w płaszczyźnie}
+\label{sec:gw-planar-delaunay}
+
+W tej sekcji niech $P\subset\mathbb R^2$ będzie
+skończonym zbiorem co najmniej trzech punktów,
+z których żadne trzy nie są współliniowe i żadne
+cztery nie leżą na jednym okręgu. Przez triangulację
+$P$ rozumiemy prostoliniową triangulację jego
+otoczki wypukłej, której zbiorem wierzchołków jest
+dokładnie $P$. Taka triangulacja istnieje: zaczynamy
+od triangulacji wypukłego wielokąta brzegowego
+przez przekątne wychodzące z jednego wierzchołka,
+a następnie każdy pozostały punkt wstawiamy
+we wnętrzu zawierającego go trójkąta i łączymy
+z trzema jego wierzchołkami. Punkt nie może leżeć
+na istniejącej krawędzi z powodu założenia
+o niewspółliniowości.
+
+\begin{definicja}[Warunek pustego koła]
+\label{def:gw-delaunay}
+Triangulacją Delaunaya zbioru $P$ nazywamy
+triangulację, w której otwarte koło ograniczone
+okręgiem opisanym na dowolnym trójkącie nie
+zawiera żadnego punktu $P$. W naszych założeniach
+na brzegu tego koła leżą dokładnie trzy wierzchołki
+trójkąta.
+\end{definicja}
+
+\begin{stwierdzenie}[Lokalne kryterium Delaunaya]
+\label{prop:gw-delaunay-local}
+Niech $p,q$ będą trzecimi wierzchołkami dwóch
+trójkątów stykających się wzdłuż krawędzi $uv$
+i leżących po jej przeciwnych stronach.
+Niech $\alpha=\angle upv$ oraz $\beta=\angle uqv$.
+Punkt $q$ nie leży we wnętrzu koła opisanego
+na $uvp$ wtedy i tylko wtedy, gdy
+\[
+\alpha+\beta\leq\pi.
+\]
+Równoważnym warunkiem jest
+$\cot\alpha+\cot\beta\geq0$. Te same warunki
+oznaczają, że $p$ nie należy do wnętrza koła
+opisanego na $uvq$.
+\end{stwierdzenie}
+\begin{proof}
+Po izometrii płaszczyzny przyjmijmy
+$u=(0,0)$, $v=(l,0)$, $p=(a,b)$ i $q=(c,-d)$,
+gdzie $l,b,d>0$.
+Ze wzoru na iloczyn skalarny i wartość bezwzględną
+wyznacznika wektorów otrzymujemy
+\[
+\cot\alpha=\frac{a^2-la+b^2}{lb},
+\qquad
+\cot\beta=\frac{c^2-lc+d^2}{ld}.
+\]
+Środek okręgu opisanego na $uvp$ ma współrzędne
+$(l/2,y)$, ponieważ jest równoodległy od $u,v$.
+Porównanie kwadratów odległości od $u,p$ daje
+$2by=a^2-la+b^2$, czyli $y=l\cot\alpha/2$.
+Jeżeli $R^2=l^2/4+y^2$ jest kwadratem promienia,
+to
+\[
+\left\|q-(l/2,y)\right\|^2-R^2
+=c^2-lc+d^2+2dy
+=ld(\cot\alpha+\cot\beta).
+\]
+Jest to liczba nieujemna dokładnie wtedy, gdy $q$
+nie należy do wnętrza koła. Ponieważ
+$0<\alpha,\beta<\pi$, mamy
+\[
+\cot\alpha+\cot\beta
+=\frac{\sin(\alpha+\beta)}{\sin\alpha\sin\beta}
+\]
+i znak licznika jest nieujemny dokładnie dla
+$\alpha+\beta\leq\pi$ (suma jest w $(0,2\pi)$).
+Analogiczny rachunek po zamianie dwóch trójkątów
+daje warunek dla punktu $p$.
+\end{proof}
+
+\begin{twierdzenie}[Kryterium globalne, istnienie i jednoznaczność]
+\label{thm:gw-delaunay-existence}
+Triangulacja zbioru $P$ jest triangulacją Delaunaya
+wtedy i tylko wtedy, gdy warunek
+\[
+\alpha_e+\beta_e\leq\pi
+\]
+zachodzi dla każdej krawędzi wewnętrznej $e$
+($\alpha_e,\beta_e$ to kąty przeciwległe do $e$).
+Dla $P$ w powyższym położeniu ogólnym triangulacja
+Delaunaya istnieje i jest jedyna. Można ją otrzymać
+przez skończenie wiele zamian przekątnych w dowolnej
+triangulacji $P$.
+\end{twierdzenie}
+\begin{proof}
+Konieczność wynika z definicji \ref{def:gw-delaunay}
+i stwierdzenia \ref{prop:gw-delaunay-local}.
+Dla dowodu dostateczności przypiszmy każdemu
+$x\in P$ wysokość $h(x)=\|x\|^2$. Niech
+$h_T\colon\operatorname{conv}P\to\mathbb R$
+będzie ciągłą funkcją, która w wierzchołkach
+przyjmuje te wysokości i jest afiniczna
+na każdym trójkącie triangulacji $T$.
+
+Jeżeli trójkąt $\sigma$ ma okrąg opisany o środku
+$o_\sigma$ i promieniu $R_\sigma$, to afiniczna
+funkcja
+\[
+b_\sigma(x)=2\langle o_\sigma,x\rangle+
+  R_\sigma^2-\|o_\sigma\|^2
+\]
+zgadza się z $h$ na trzech wierzchołkach $\sigma$,
+bo dla dowolnego $x\in\mathbb R^2$
+\[
+\|x\|^2-b_\sigma(x)
+ =\|x-o_\sigma\|^2-R_\sigma^2.
+\]
+A zatem $h_T$ jest równa $b_\sigma$ na $\sigma$.
+Jeżeli $\tau$ jest trójkątem po drugiej stronie
+krawędzi $e$ i ma trzeciego wierzchołka $q$,
+to warunek lokalny oznacza
+$h_T(q)-b_\sigma(q)\geq0$.
+Obie funkcje afiniczne dla $\sigma,\tau$ zgadzają się
+na prostej zawierającej $e$, więc po przejściu
+z wnętrza $\sigma$ do wnętrza $\tau$
+wzdłuż prostej przecinającej $e$ poprzecznie
+nachylenie jednowymiarowej funkcji $h_T$
+nie maleje. Wynika to z tego, że różnica
+$b_\tau-b_\sigma$ jest zerowa na prostej zawierającej $e$
+i nieujemna po stronie $\tau$.
+
+Dla odcinka leżącego w otoczce wypukłej,
+unikającego wierzchołków i przecinającego krawędzie
+poprzecznie, ograniczenie $h_T$ jest ciągłą
+funkcją odcinkowo afiniczną o niemalejących
+nachyleniach, więc jest wypukłe: dla dowolnych trzech
+punktów w rosnącej kolejności nachylenie siecznej
+między pierwszymi dwoma nie przekracza nachylenia
+siecznej między dwoma ostatnimi, bo każda jest średnią
+ważoną nachyleń odpowiednich odcinków.
+Dowolny odcinek w otoczce wypukłej można
+aproksymować odcinkami o końcach w jej wnętrzu,
+które mają tę własność: wystarczy dowolnie małe
+przesunięcie końców poza skończony zbiór warunków
+przechodzenia przez wierzchołki i równoległości
+do krawędzi. Przechodząc do granicy w nierówności
+wypukłości, korzystamy z ciągłości $h_T$.
+Wynika stąd wypukłość $h_T$.
+
+Dla $x$ we wnętrzu trójkąta $\sigma$ i dowolnego
+$y\in\operatorname{conv}P$ punkt
+$(1-t)x+ty$ leży w $\sigma$ dla dostatecznie małego
+$t>0$. Nierówność wypukłości w tym punkcie daje
+\[
+b_\sigma((1-t)x+ty)
+\leq(1-t)b_\sigma(x)+t h_T(y),
+\]
+więc z afiniczności i $t>0$ otrzymujemy
+$b_\sigma(y)\leq h_T(y)$.
+Dla $y\in P$ oznacza to
+$\|y-o_\sigma\|^2\geq R_\sigma^2$, więc każde
+koło opisane jest puste w swoim wnętrzu.
+
+W celu wykazania istnienia zaczynamy od dowolnej
+triangulacji. Jeżeli pewna krawędź wewnętrzna nie
+spełnia warunku lokalnego, suma kątów przy
+przeciwległych wierzchołkach jest większa niż $\pi$.
+Suma dwóch trójkątów jest wtedy wypukłym
+czworokątem: jego dwa kąty przy końcach wspólnej
+krawędzi mają łącznie mniej niż $\pi$, więc każdy
+z nich jest mniejszy niż $\pi$, a dwa pozostałe
+kąty są kątami niezdegenerowanych trójkątów.
+Można zatem zamienić przekątne; alternatywna
+przekątna przecina wnętrze poprzedniej i nie
+należała do triangulacji.
+
+Oznaczmy przecięcie przekątnych przez $z$.
+Jeżeli stara przekątna łączy $u,v$, a nowa $p,q$,
+to $h_T(z)=b_{uvp}(z)$, zaś $h(q)<b_{uvp}(q)$
+zgodnie z naruszeniem kryterium pustego koła.
+Ponieważ $h(p)=b_{uvp}(p)$, liniowa interpolacja
+wysokości na odcinku $pq$ daje dla nowej
+triangulacji $T'$ nierówność $h_{T'}(z)<h_T(z)$.
+Na brzegu czworokąta funkcje pozostają równe.
+Obie są afiniczne na każdym z czterech
+trójkątów utworzonych przez obie przekątne, więc
+$h_{T'}\leq h_T$ wszędzie i nierówność jest ostra
+w punkcie $z$. Poza czworokątem nic się nie zmienia.
+W kolejnych zamianach funkcje nie rosną i w każdej
+zamianie gdzieś maleją ściśle, a zatem
+żadna triangulacja nie może się powtórzyć.
+Skończenie wiele możliwych zbiorów przekątnych
+daje skończone zakończenie procesu, z triangulacją
+spełniającą kryterium lokalne.
+
+Na koniec niech
+$Q=\operatorname{conv}\{(x,\|x\|^2):x\in P\}
+\subset\mathbb R^3$.
+Dla triangulacji spełniającej warunek lokalny
+wykres funkcji wypukłej $h_T$ jest najniższym
+punktem $Q$ nad każdym $y\in\operatorname{conv}P$.
+Rzeczywiście, $(y,h_T(y))\in Q$ na mocy
+interpolacji barycentrycznej w trójkącie,
+a dowolna kombinacja wypukła podniesionych
+punktów o rzucie $y$ ma wysokość co najmniej
+$h_T(y)$ przez wypukłość. Trójkąty Delaunaya
+są więc rzutami dolnych ścian $Q$.
+Gdy $|P|=3$, triangulacja ma jeden trójkąt
+i jednoznaczność jest bezpośrednia.
+W przeciwnym razie cztery podniesione punkty nie
+mogą leżeć w tej samej niepionowej płaszczyźnie:
+jej równanie ma postać $h(x)=2\langle o,x\rangle+c$,
+czyli punkty $x$ leżałyby na jednym okręgu.
+Żadna dwuwymiarowa płaszczyzna pionowa nie może
+zawierać trzech podniesionych punktów z powodu
+niewspółliniowości ich rzutów. Zatem wszystkie
+dolne ściany $Q$ są trójkątami, a ich rzuty
+jednoznacznie wyznaczają triangulację.
+\end{proof}
+
+\begin{uwaga}[Położenie nieogólne]
+Gdy cztery punkty leżą na jednym pustym okręgu,
+ich wypukły czworokąt może mieć obie przekątne
+spełniające warunek lokalny z równością.
+Wtedy ścisły spadek wysokości nie zachodzi przy
+takiej zamianie; warunek pustego koła nie zapewnia
+jednoznaczności. Dlatego w dowodzie jednoznaczności
+i w algorytmie ze ścisłym spadkiem należy oddzielić
+przypadek współokręgowości.
+\end{uwaga}
+
+\begin{przyklad}[Krawędź niespełniająca warunku Delaunaya]
+Weźmy $u=(0,0)$, $v=(2,0)$, $p=(1,1/2)$,
+$q=(1,-1/2)$. Dla krawędzi $uv$ kotangensy
+kątów przeciwległych wynoszą
+$\cot\alpha=\cot\beta=-3/4$, a ich suma $-3/2$.
+Przekątna $uv$ nie spełnia więc warunku.
+Po zamianie przekątnej na $pq$ kąty przy $u,v$
+mają dodatnie kotangensy równe $3/4$.
+Nowa przekątna spełnia kryterium lokalne.
+\end{przyklad}
+
+\begin{samepage}
+\begin{center}
+\begin{minipage}{.96\linewidth}\centering
+\begin{tikzpicture}[scale=1.05,line cap=round,line join=round,>=Stealth]
+\begin{scope}[shift={(-2.8,0)}]
+  \coordinate (u) at (-1.35,0);\coordinate (v) at (1.35,0);
+  \coordinate (p) at (0,.675);\coordinate (q) at (0,-.675);
+  \fill[tgCoral!16] (u)--(p)--(v)--cycle;
+  \fill[tgBlue!13] (u)--(q)--(v)--cycle;
+  \draw[tgEdge] (u)--(p)--(v)--(q)--cycle;
+  \draw[tgAccent] (u)--(v);
+  \foreach \x/\pos in {u/left,v/right,p/above,q/below}
+    {\node[tgBlueVertex] at (\x) {}; \node[font=\scriptsize,\pos=7pt] at (\x) {$\x$};}
+  \node[text=tgNavy,font=\small] at (0,-1.35) {$\cot\alpha+\cot\beta<0$};
+\end{scope}
+\draw[tgTeal,-{Stealth[length=3mm]},line width=1.5pt] (-.45,0)--(.45,0);
+\begin{scope}[shift={(2.8,0)}]
+  \coordinate (u) at (-1.35,0);\coordinate (v) at (1.35,0);
+  \coordinate (p) at (0,.675);\coordinate (q) at (0,-.675);
+  \fill[tgBlue!13] (u)--(p)--(q)--cycle;
+  \fill[tgTeal!15] (v)--(p)--(q)--cycle;
+  \draw[tgEdge] (u)--(p)--(v)--(q)--cycle;
+  \draw[tgAccent] (p)--(q);
+  \foreach \x/\pos in {u/left,v/right,p/above,q/below}
+    {\node[tgBlueVertex] at (\x) {}; \node[font=\scriptsize,\pos=7pt] at (\x) {$\x$};}
+  \node[text=tgNavy,font=\small] at (0,-1.35) {nowa przekątna $pq$};
+\end{scope}
+\end{tikzpicture}\par\smallskip
+{\footnotesize Zamiana przekątnej w czworokącie z przykładu:
+przeciwległe kąty względem $uv$ mają sumę większą niż $\pi$.}
+\end{minipage}
+\end{center}
+\end{samepage}
+
+\section{Komórki Voronoia i geometria dualna}
+\label{sec:gw-voronoi-dual}
+
+\begin{definicja}[Diagram Voronoia]
+\label{def:gw-voronoi}
+Dla skończonego niepustego zbioru punktów $P\subset\mathbb R^2$
+i $p\in P$ domkniętą komórką Voronoia nazywamy
+\[
+\mathcal V_p=\{x\in\mathbb R^2:
+  \|x-p\|\leq\|x-q\|\ \text{dla każdego }q\in P\}.
+\]
+Diagram Voronoia jest rozkładem płaszczyzny na
+te wielokąty (mogą być nieograniczone) i ich
+wspólne ściany.
+\end{definicja}
+
+\begin{stwierdzenie}[Komórki jako przecięcia półpłaszczyzn]
+Każda $\mathcal V_p$ jest domkniętym wypukłym
+wielościanem i zawiera $p$ w swoim wnętrzu.
+Komórki pokrywają płaszczyznę i mają parami
+rozłączne wnętrza. Dla $p\ne q$ ich przecięcie
+leży na symetralnej $pq$.
+\end{stwierdzenie}
+\begin{proof}
+Po podniesieniu nierówności odległości do
+kwadratu i skróceniu $\|x\|^2$ dostajemy
+\[
+\mathcal V_p=
+\bigcap_{q\in P\setminus\{p\}}
+\{x\in\mathbb R^2:2\langle x,q-p\rangle
+  \leq\|q\|^2-\|p\|^2\}.
+\]
+Są to domknięte półpłaszczyzny, a $p$ spełnia
+każdą nierówność ostro, więc należy do wnętrza
+ich skończonego przecięcia. Jeżeli $P=\{p\}$,
+przecięcie jest całą płaszczyzną.
+Dla każdego $x$ istnieje punkt najbliższy w skończonym
+niepustym zbiorze $P$, więc komórki pokrywają
+płaszczyznę. Jeżeli $x\in\mathcal V_p\cap\mathcal V_q$,
+to $\|x-p\|=\|x-q\|$; dla $p\ne q$ ten zbiór
+równości jest prostą, która nie ma wnętrza
+w płaszczyźnie. Stąd rozłączność wnętrz.
+\end{proof}
+
+\begin{twierdzenie}[Dualność Voronoia--Delaunaya]
+\label{thm:gw-voronoi-delaunay}
+Przy założeniach położenia ogólnego z poprzedniej
+sekcji zachodzą następujące odpowiedniości:
+\begin{enumerate}[label=(\roman*)]
+\item Trójkątom triangulacji Delaunaya odpowiadają
+wierzchołki diagramu Voronoia, będące środkami
+ich okręgów opisanych.
+\item Dwa punkty $p,q\in P$ tworzą krawędź
+triangulacji Delaunaya dokładnie wtedy, gdy ich
+komórki Voronoia mają wspólną jednowymiarową ścianę.
+\item Dla krawędzi wewnętrznej $e=pq$ odpowiadająca
+jej ściana diagramu Voronoia jest odcinkiem łączącym
+środki okręgów opisanych na dwóch sąsiednich trójkątach.
+Jeżeli $\ell(e)=\|p-q\|$ i $\alpha_e,\beta_e$ to
+kąty przeciwległe do $e$, to długość tego odcinka
+wynosi
+\[
+\ell^*(e)=\frac{\ell(e)}{2}
+   (\cot\alpha_e+\cot\beta_e).
+\]
+\end{enumerate}
+\end{twierdzenie}
+\begin{proof}
+Niech $p,q,r$ będą wierzchołkami trójkąta Delaunaya.
+Jego środek okręgu opisanego $o$ jest równoodległy
+od tych trzech punktów, a od wszystkich innych
+punktów $P$ odległość jest większa. Nierówności
+definicji \ref{def:gw-voronoi} oznaczają więc, że
+$o\in\mathcal V_p\cap\mathcal V_q\cap\mathcal V_r$.
+Dwie symetralne, na przykład $pq$ i $pr$, nie są
+równoległe dzięki niewspółliniowości, zatem
+przecięcie jest pojedynczym punktem i stanowi
+wierzchołek komórek diagramu. Odwrotnie, w wierzchołku
+komórki $\mathcal V_p$ co najmniej dwie liniowo
+niezależne nierówności półpłaszczyznowe są aktywne;
+w przeciwnym razie można w małym otoczeniu przesuwać
+się wzdłuż wspólnej prostej aktywnych ograniczeń
+w obu kierunkach, co wyklucza bycie wierzchołkiem.
+Wierzchołek diagramu jest zatem równoodległy
+od co najmniej trzech najbliższych punktów $p,q,r$,
+a z warunku niewspółokręgowości dokładnie od trzech.
+Ich okrąg nie zawiera innych punktów we wnętrzu,
+więc jego płaszczyzna podparcia w konstrukcji podniesienia
+z twierdzenia \ref{thm:gw-delaunay-existence}
+wyznacza dolną trójkątną ścianę, czyli trójkąt
+triangulacji Delaunaya. Dla $|P|=3$ jest to jedyny
+trójkąt bez potrzeby odwoływania się do konstrukcji
+dolnych ścian.
+
+Jeżeli $pq$ jest krawędzią triangulacji Delaunaya,
+wybierzmy dowolny trójkąt ją zawierający i jego
+środek okręgu opisanego $o$. Na symetralnej $pq$
+w małym otoczeniu $o$ tylko jeden dodatkowy punkt,
+trzeci wierzchołek tego trójkąta, może wiązać
+nierówność odległości; wszystkie pozostałe
+nierówności są ostre w $o$ i w pewnym otoczeniu.
+Ponieważ symetralne wyznaczone przez trzy punkty
+nie są równoległe, po jednej stronie $o$ na
+symetralnej $pq$ obie komórki mają wspólny
+niezdegenerowany odcinek. Przecięcie dwóch komórek leży na symetralnej,
+która jest prostą podparcia obu komórek. Otrzymane
+przecięcie zawiera niezdegenerowany odcinek, zatem
+jest wspólną jednowymiarową ścianą.
+
+Odwrotnie, jeżeli komórki $\mathcal V_p,\mathcal V_q$
+mają wspólną jednowymiarową ścianę, wybierzmy
+punkt $x$ jej względnego wnętrza, który nie leży
+na żadnej dodatkowej symetralnej $pr$,
+$r\in P\setminus\{p,q\}$. Jest to możliwe,
+ponieważ każda z tych prostych przecina
+symetralną $pq$ w co najwyżej jednym punkcie.
+Koło o środku $x$ i promieniu $\|x-p\|$ ma
+dokładnie dwa punkty $P$ na brzegu i nikogo
+we wnętrzu. Odpowiadająca mu płaszczyzna
+podparcia podniesionej otoczki ma dokładnie
+podniesione $p,q$ jako punkty spośród podniesionych
+punktów $P$. Niech $b$ będzie funkcją afiniczną opisującą tę
+płaszczyznę. Wypukła interpolacja $h_T$ jest co najmniej
+równa $b$, ponieważ nierówność ta zachodzi w wierzchołkach
+i obie funkcje są afiniczne na każdym trójkącie.
+Na odcinku $pq$ jest równa $b$:
+wynika to z wypukłości $h_T$ i równości na końcach
+odcinka. Jeżeli punkt wnętrza $pq$ leży w pewnym
+sympleksie triangulacji, to we wszystkich wierzchołkach
+jego nośnika musi zachodzić równość $h=b$
+(z interpolacji barycentrycznej z dodatnimi współczynnikami
+na nośniku). Jedynymi takimi punktami w $P$ są $p,q$.
+Żaden inny wierzchołek nie leży we wnętrzu $pq$;
+wobec tego nośnik danego punktu jest krawędzią $pq$.
+W ten sposób otrzymujemy krawędź triangulacji Delaunaya.
+
+Dla krawędzi wewnętrznej $pq$ dwa wierzchołki
+diagramu odpowiadające sąsiadującym trójkątom
+leżą na tej samej symetralnej i należą do
+obu komórek. Ich odcinek też należy do obu
+komórek przez wypukłość. Nie można przedłużyć
+go poza którykolwiek z końców: na symetralnej
+jeden z dwóch dodatkowych wierzchołków
+trójkątów staje się wtedy bliższy niż $p,q$.
+Istotnie, nierówność odległości dla tego
+wierzchołka jest liniowa i niestała na symetralnej,
+z równością w danym końcu i ostrą nierównością
+w drugim. Końce są różne, gdyż cztery punkty
+nie są współokręgowe.
+
+We współrzędnych z dowodu stwierdzenia
+\ref{prop:gw-delaunay-local}, gdzie $pq$ jest
+odcinkiem od $(0,0)$ do $(l,0)$,
+środki dwóch okręgów opisanych mają współrzędne
+$(l/2,l\cot\alpha_e/2)$ oraz
+$(l/2,-l\cot\beta_e/2)$.
+Różnica drugich współrzędnych jest dodatnia
+z lokalnego kryterium Delaunaya i wykluczenia
+przypadku współokręgowości. Daje to podany wzór
+na długość odcinka dualnego.
+\end{proof}
+
+\begin{samepage}
+\begin{center}
+\begin{minipage}{.96\linewidth}\centering
+\begin{tikzpicture}[scale=1.05,line cap=round,line join=round]
+\coordinate (p) at (-1.2,0);\coordinate (q) at (1.2,0);
+\coordinate (r) at (0,1.8);\coordinate (s) at (0,-1.8);
+\coordinate (o1) at (0,.5);\coordinate (o2) at (0,-.5);
+\fill[tgBlue!10] (p)--(r)--(q)--cycle;
+\fill[tgTeal!12] (p)--(s)--(q)--cycle;
+\draw[tgEdge] (p)--(r)--(q)--(s)--cycle;
+\draw[tgEdge,very thick] (p)--(q);
+\draw[tgBlue,dashed] (o1) circle (1.3);
+\draw[tgBlue,dashed] (o2) circle (1.3);
+\draw[tgAccent,line width=2pt] (o1)--(o2);
+\foreach \x/\pos in {p/left,q/right,r/above,s/below}
+ {\node[tgBlueVertex] at (\x) {}; \node[font=\scriptsize,\pos=7pt] at (\x) {$\x$};}
+\node[tgRedVertex] at (o1) {};
+\node[tgRedVertex] at (o2) {};
+\node[font=\scriptsize,anchor=west] at (.35,.65) {$o_+$};
+\node[font=\scriptsize,anchor=west] at (.35,-.65) {$o_-$};
+\node[font=\small,text=tgNavy,anchor=west] at (1.55,.5) {okręgi opisane};
+\node[font=\small,text=tgNavy,anchor=west] at (1.55,-.2) {odcinek dualny $o_+o_-$};
+\end{tikzpicture}\par\smallskip
+{\footnotesize Wspólna krawędź dwóch trójkątów Delaunaya
+i odpowiadający jej odcinek Voronoia. Środki $o_+,o_-$
+leżą na symetralnej $pq$. Odcinek dualny zaznaczono czerwienią.}
+\end{minipage}
+\end{center}
+\end{samepage}
+
+\begin{uwaga}[Dwie różne konstrukcje dualne]
+Graf dualny z rozdziału \ref{ch:tg-triangulacje}
+łączy barycentra trójkątów przez środki ich boków.
+W triangulacji Delaunaya odcinek dualny jest
+natomiast odcinkiem symetralnej wyznaczonym przez
+środki okręgów opisanych. Środek okręgu opisanego
+nie musi leżeć w swoim trójkącie,
+a odcinek Voronoia nie musi przecinać odpowiadającej
+krawędzi pierwotnej. Są to więc różne konstrukcje
+geometryczne, nawet jeśli ich abstrakcyjne relacje
+incydencji są powiązane. Dla krawędzi brzegowej
+triangulacji płaskiej wspólna ściana Voronoia
+jest półprostą, nie odcinkiem skończonej długości:
+wszystkie pozostałe punkty leżą po tej samej stronie
+prostej brzegowej, więc na symetralnej ograniczenia
+Voronoia wyznaczają półproste skierowane na zewnątrz
+otoczki wypukłej; ich skończone przecięcie jest półprostą.
+\end{uwaga}
+
+\begin{uwaga}[Wewnętrzne triangulacje Delaunaya]
+Na ogólnej powierzchni z metryką trójkątów
+stosuje się analogiczny warunek
+$\alpha_e+\beta_e\leq\pi$ przy krawędziach
+wewnętrznych, rozkładając sąsiednie trójkąty
+lokalnie w płaszczyźnie. Warunek zależy wyłącznie
+od metryki wewnętrznej, nawet jeśli powierzchnia
+jest zrealizowana w przestrzeni trójwymiarowej.
+Nie należy jednak przenosić automatycznie
+dowodu opartego na otoczce wypukłej podniesionych
+punktów płaszczyzny na dowolną powierzchnię.
+Teoria istnienia wewnętrznych rozkładów Delaunaya
+na powierzchniach odcinkowo płaskich wymaga
+osobnego argumentu; mogą występować rozkłady
+komórkowe, które nie są abstrakcyjnymi kompleksami
+symplicjalnymi. Zob. A.~I.~Bobenko, B.~A.~Springborn,
+\emph{A discrete Laplace--Beltrami operator for
+simplicial surfaces}, Discrete \& Computational
+Geometry 38 (2007), 740--756.
+Poniżej wystarczy lokalny warunek kątowy,
+bez przyjmowania globalnego twierdzenia o istnieniu.
+\end{uwaga}
+
+\section{Laplasjan kotangensowy i energia Dirichleta}
+\label{sec:gw-cotangent-laplacian}
+
+Wróćmy do skończonej metrycznej triangulacji
+powierzchni $K$ i oznaczeń $V,E,F$ z pierwszej sekcji.
+W szczególności nie zakładamy, że triangulacja jest
+triangulacją Delaunaya.
+
+\begin{definicja}[Wagi kotangensowe i operator]
+\label{def:gw-cotangent-weights}
+Dla krawędzi $e=uv\in E$ definiujemy wagę
+\[
+w_{uv}=\frac12\sum_{\substack{\sigma\in F\\e\subset\sigma}}
+       \cot\gamma_{\sigma,e},
+\]
+gdzie $\gamma_{\sigma,e}$ oznacza kąt trójkąta
+$\sigma$ przeciwległy do boku $e$.
+Dla krawędzi wewnętrznej są dwa takie kąty,
+dla krawędzi brzegu jeden. Wagi są symetryczne
+($w_{uv}=w_{vu}$), lecz nie muszą być dodatnie.
+Dla funkcji $f\colon V\to\mathbb R$ określamy
+\[
+(Lf)(v)=\sum_{u:\,uv\in E}w_{uv}(f(v)-f(u)),
+\qquad
+(\Delta_h f)(v)=\frac{(Lf)(v)}{A_v}.
+\]
+Operator $L$ nazywamy macierzą sztywności
+laplasjanu kotangensowego, zaś $\Delta_h$
+jego znormalizowaną wersją barycentryczną.
+Przyjmujemy zatem znak operatora dodatniego
+półokreślonego, zgodny z konwencją laplasjanu
+grafowego w rozdziale \ref{ch:tg-laplacian}.
+\end{definicja}
+
+Dla wewnętrznej krawędzi w triangulacji Delaunaya
+w płaszczyźnie twierdzenie
+\ref{thm:gw-voronoi-delaunay} daje geometryczną
+interpretację $w_{uv}=\ell^*(uv)/\ell(uv)$.
+W ogólnej metrycznej triangulacji wewnętrzny
+warunek kątowy z nierównością $\alpha+\beta\leq\pi$
+implikuje nieujemność wagi na danej krawędzi.
+Waga krawędzi brzegu może być ujemna, jeśli
+przeciwległy kąt jest rozwarty.
+
+Każda funkcja $f\colon V\to\mathbb R$
+ma jednoznaczne ciągłe przedłużenie odcinkowo
+afiniczne $\widetilde f\colon|K|\to\mathbb R$.
+Rzeczywiście, definiujemy je za pomocą współrzędnych
+barycentrycznych na każdym trójkącie, a na wspólnej
+krawędzi oba wzory są tym samym liniowym
+przedłużeniem dwóch wartości końcowych.
+Niech $\lambda_{2,\sigma}$ oznacza dwuwymiarową
+miarę Lebesgue'a w euklidesowej płaszczyźnie
+realizacji $\sigma$, przeniesioną na ten trójkąt.
+Gradient $\nabla_\sigma\widetilde f$ liczymy
+w tej płaszczyźnie.
+
+\begin{twierdzenie}[Wzór kotangensowy dla energii Dirichleta]
+\label{thm:gw-cotan-energy}
+Dla funkcji $f,g\colon V\to\mathbb R$ zachodzi
+\[
+\begin{aligned}
+\sum_{\sigma\in F}\int_\sigma
+\langle \nabla_\sigma\widetilde f(x),
+        \nabla_\sigma\widetilde g(x)\rangle\,
+                  d\lambda_{2,\sigma}(x)
+&=\sum_{uv\in E} w_{uv}(f(u)-f(v))(g(u)-g(v))\\
+&=\sum_{v\in V}f(v)(Lg)(v).
+\end{aligned}
+\]
+W sumie po $E$ każdą nieskierowaną krawędź
+uwzględniamy dokładnie raz. W szczególności
+energia Dirichleta
+\[
+\mathcal E(f)=\frac12\sum_{\sigma\in F}\int_\sigma
+       \|\nabla_\sigma\widetilde f(x)\|^2
+       d\lambda_{2,\sigma}(x)
+       =\frac12\sum_{uv\in E}w_{uv}(f(u)-f(v))^2
+\]
+jest nieujemna, nawet jeśli niektóre wagi są ujemne.
+\end{twierdzenie}
+\begin{proof}
+Dla pojedynczego trójkąta $\sigma$ o wierzchołkach
+$i,j,k$ zapiszmy $\varphi_i,\varphi_j,\varphi_k$
+na oznaczenie jego trzech funkcji barycentrycznych.
+Są to funkcje afiniczne przyjmujące wartość $1$
+w odpowiadającym im wierzchołku i $0$ przy
+pozostałych dwóch, a ich suma wynosi $1$.
+Gradient $\nabla\varphi_i$ jest prostopadły
+do boku przeciwległego do $i$ i skierowany do $i$,
+jego długość jest odwrotnością wysokości z $i$,
+czyli $\ell(jk)/(2A_\sigma)$.
+Analogicznie dla $j$ mamy długość
+$\ell(ik)/(2A_\sigma)$. Kąt pomiędzy tymi
+wektorami wynosi $\pi-\gamma_k$, gdzie
+$\gamma_k$ jest kątem przy wierzchołku $k$.
+Korzystając z wzoru
+$2A_\sigma=\ell(jk)\ell(ik)\sin\gamma_k$,
+otrzymujemy dla $i\ne j$
+\[
+\begin{aligned}
+\int_\sigma\langle\nabla\varphi_i(x),
+                 \nabla\varphi_j(x)\rangle\,
+                 d\lambda_{2,\sigma}(x)
+&=-\frac{\ell(jk)\ell(ik)\cos\gamma_k}{4A_\sigma}\\
+&=-\tfrac12\cot\gamma_k.
+\end{aligned}
+\]
+Macierz $S^\sigma$ tych iloczynów skalarnych
+zintegrowanych po trójkącie ma sumy wierszy zero,
+ponieważ $\nabla(\varphi_i+\varphi_j+\varphi_k)=0$.
+Jest też symetryczna. Oznacza to, że jej elementy
+diagonalne są przeciwieństwami sum pozostałych
+elementów odpowiednich wierszy.
+
+Mamy $\widetilde f|_\sigma=\sum_{i\in\sigma}f(i)\varphi_i$
+i analogicznie dla $g$. Po rozwinięciu iloczynu
+gradientów i wykorzystaniu struktury macierzy
+$S^\sigma$ otrzymujemy
+\[
+\int_\sigma\langle\nabla_\sigma\widetilde f(x),
+        \nabla_\sigma\widetilde g(x)\rangle
+        d\lambda_{2,\sigma}(x)
+=\sum_{\substack{\{i,j\}\subset\sigma\\i\ne j}}
+\tfrac12\cot\gamma_{\sigma,ij}
+    (f(i)-f(j))(g(i)-g(j)),
+\]
+gdzie sumujemy po nieuporządkowanych parach.
+Sumując po trójkątach, zbieramy wyrazy dla każdej
+krawędzi, co zgodnie z definicją
+\ref{def:gw-cotangent-weights} daje pierwszą równość.
+Drugą równość dostajemy, grupując w sumie
+$\sum_v f(v)(Lg)(v)$ dwa składniki odpowiadające
+każdej krawędzi nieskierowanej. Dla $g=f$
+lewa strona jest sumą całek z kwadratów norm
+gradientów, co daje nieujemność energii.
+\end{proof}
+
+\begin{wniosek}[Samoadiungowanie i jądro]
+\label{cor:gw-cotan-kernel}
+Operator $L$ jest samoadiungowany i dodatni
+półokreślony względem zwykłego iloczynu skalarnego
+na $\mathbb R^V$. Operator $\Delta_h$ jest
+samoadiungowany i dodatni półokreślony względem
+ważonego iloczynu skalarnego
+\[
+\langle f,g\rangle_A=\sum_{v\in V}A_v f(v)g(v).
+\]
+Jądra obu operatorów składają się dokładnie
+z funkcji stałych.
+\end{wniosek}
+\begin{proof}
+Symetria prawej strony twierdzenia
+\ref{thm:gw-cotan-energy} względem $f,g$
+oraz nieujemność dla $f=g$ dają obie
+własności $L$. Ponadto
+$\langle f,\Delta_hg\rangle_A=\sum_v f(v)(Lg)(v)$
+i $A_v>0$, więc to samo zachodzi dla $\Delta_h$
+w ważonym iloczynie skalarnym.
+Jeżeli $Lf=0$, energia jest zerowa. Każdy gradient
+$\nabla_\sigma\widetilde f$ jest stały na trójkącie,
+a jego pole $A_\sigma$ jest dodatnie, więc z
+nieujemności całek i zerowej sumy wynika, że
+wszystkie gradienty są zerowe. Tym samym funkcja
+$f$ ma jednakowe wartości na wszystkich trzech
+wierzchołkach każdego trójkąta. Czystość i spójność
+szkieletu jednowymiarowego dają stałość na $V$.
+Odwrotnie, funkcja stała należy do jądra na mocy
+definicji $L$. Jądro $\Delta_h$ jest takie samo,
+ponieważ wszystkie $A_v$ są dodatnie.
+\end{proof}
+
+Dla macierzy pól $M=\operatorname{diag}(A_v)$ mamy
+$\Delta_h=M^{-1}L$; zagadnienie spektralne
+$\Delta_h f=\lambda f$ jest więc równoważne
+symetrycznemu uogólnionemu zagadnieniu $Lf=\lambda Mf$.
+Zastąpienie pól stopniami wierzchołków zmienia konwencję
+normalizacji, a przejście do gładkiego operatora
+Laplace'a--Beltramiego wymaga osobnego twierdzenia
+o zbieżności dla odpowiednich triangulacji.
+
+\begin{przyklad}[Trójkąt rozwartokątny i ujemna waga]
+Dla trójkąta o wierzchołkach $u=(0,0)$,
+$v=(2,0)$, $p=(1,1/2)$ mamy
+$w_{uv}=-3/8$, a $w_{up}=w_{vp}=1$.
+Jeżeli $f(u)=0$, $f(v)=2$, $f(p)=1$, to jej
+afiniczne przedłużenie jest funkcją
+$(x,y)\mapsto x$. Pole trójkąta jest równe $1/2$,
+a gradient ma normę $1$; stąd energia wynosi
+$1/4$. Ze wzoru kotangensowego otrzymujemy niezależnie
+\[
+\mathcal E(f)
+=\tfrac12\left(-\tfrac38\cdot4+1+1\right)=\tfrac14.
+\]
+Ujemna waga pojedynczej krawędzi nie przeczy
+dodatniej półokreśloności całego operatora.
+\end{przyklad}
+
+\section{Problem Dirichleta i zasada maksimum}
+\label{sec:gw-cotan-dirichlet}
+
+\begin{twierdzenie}[Wariacyjny problem Dirichleta]
+\label{thm:gw-cotan-dirichlet}
+Niech brzeg triangulacji będzie niepusty oraz
+niech $b\colon V_\partial\to\mathbb R$ będzie
+zadanym warunkiem brzegowym. Istnieje dokładnie jedna funkcja
+$f\colon V\to\mathbb R$ taka, że
+\[
+ f|_{V_\partial}=b,\qquad
+ (Lf)(v)=0\quad\text{dla każdego }v\in V_\circ.
+\]
+Jest ona dokładnie jedynym minimum energii
+$\mathcal E$ po zbiorze wszystkich funkcji
+na $V$ o wartościach brzegowych $b$.
+\end{twierdzenie}
+\begin{proof}
+Niech $f_0$ będzie dowolnym przedłużeniem $b$
+na $V$, na przykład zerowym w $V_\circ$,
+i oznaczmy przez $W$ przestrzeń liniową funkcji
+znikających na $V_\partial$. Warunek brzegowy
+wyznacza przestrzeń afiniczną $f_0+W$.
+Dla $g\in W$ mamy
+$\langle g,Lg\rangle\geq0$, a równość zachodzi
+tylko dla funkcji stałej dzięki wnioskowi
+\ref{cor:gw-cotan-kernel}. Niepustość brzegu
+oznacza, że jedyną taką funkcją w $W$ jest zero.
+Ograniczenie formy kwadratowej $L$ do $W$
+jest więc dodatnio określone.
+Jeżeli $W=\{0\}$, mamy dokładnie jedną funkcję
+dopuszczalną i równania wewnętrzne są puste.
+W przeciwnym razie w bazie funkcji wskaźnikowych
+wierzchołków wewnętrznych macierz ograniczonej
+formy jest dodatnio określona i odwracalna.
+Istnieje zatem dokładnie jedno $g_0\in W$,
+dla którego
+\[
+\langle h,Lg_0\rangle=-\langle h,Lf_0\rangle
+\quad\text{dla każdego }h\in W.
+\]
+Niech $f=f_0+g_0$. Wybierając kolejno
+$h$ równe wskaźnikom pojedynczych wierzchołków
+wewnętrznych, widzimy, że ostatnie równanie
+jest równoważne równaniom $Lf=0$ na $V_\circ$.
+Dla każdego $h\in W$ mamy ponadto
+\[
+\mathcal E(f+h)=\mathcal E(f)+\langle h,Lf\rangle+
+                 \mathcal E(h)
+                =\mathcal E(f)+\mathcal E(h).
+\]
+Energia $\mathcal E(h)$ jest dodatnia dla
+$h\ne0$ w $W$, więc $f$ jest jedynym minimum.
+\end{proof}
+
+\begin{twierdzenie}[Dyskretna zasada maksimum]
+\label{thm:gw-cotan-maximum}
+Niech $V_\partial\ne\varnothing$ oraz niech
+$w_{uv}\geq0$ dla każdej krawędzi mającej
+co najmniej jeden koniec w $V_\circ$.
+Jeżeli $Lf=0$ w $V_\circ$, to
+\[
+\min_{v\in V_\partial}f(v)
+\leq f(u)\leq
+\max_{v\in V_\partial}f(v)\quad(u\in V).
+\]
+\end{twierdzenie}
+\begin{proof}
+Załóżmy, że maksimum $M=\max_{u\in V}f(u)$
+jest większe od maksimum wartości brzegowych.
+Zbiór $S=\{u\in V:f(u)=M\}$ jest wtedy niepusty
+i zawarty w $V_\circ$. Dla każdego $v\in S$
+mamy
+\[
+0=\sum_{u:\,uv\in E}w_{uv}(M-f(u)).
+\]
+Wszystkie składniki są nieujemne, więc
+$w_{uv}>0$ implikuje $f(u)=M$.
+W konsekwencji każda krawędź między $S$
+i jego dopełnieniem ma wagę zero.
+Jeżeli $\mathbf 1_S$ jest funkcją wskaźnikową $S$,
+to ze wzoru energii
+\[
+2\mathcal E(\mathbf 1_S)
+=\sum_{uv\in E}w_{uv}(\mathbf 1_S(u)-\mathbf 1_S(v))^2
+=0.
+\]
+Jest to sprzeczne z faktem, że energia znika
+tylko dla stałych funkcji, ponieważ $S$ jest
+niepusty i nie zawiera żadnego wierzchołka
+brzegu. Otrzymujemy górną nierówność.
+Dolna wynika przez zastosowanie tego samego
+argumentu do $-f$.
+\end{proof}
+
+Jeżeli wszystkie wagi w krawędziach incydentnych
+z danym wierzchołkiem wewnętrznym są nieujemne,
+to równanie $Lf(v)=0$ oznacza, że $f(v)$ jest
+średnią ważoną wartości sąsiadów: mianownik
+$\sum_u w_{uv}$ jest dodatni, ponieważ w przeciwnym
+razie energia funkcji wskaźnikowej $\{v\}$
+byłaby zerowa, choć funkcja nie jest stała.
+Warunek Delaunaya na wszystkich krawędziach
+wewnętrznych zapewnia hipotezę twierdzenia
+\ref{thm:gw-cotan-maximum}, bo każda krawędź
+mająca wewnętrzny koniec jest wewnętrzna.
+Nie wymagamy nieujemnych wag na krawędziach brzegu.
+
+\begin{stwierdzenie}[Dokładność dla funkcji afinicznych]
+\label{prop:gw-cotan-linear}
+Niech $K$ będzie prostoliniową triangulacją
+obszaru wielokątnego w płaszczyźnie, której
+metryka trójkątów pochodzi z tej realizacji.
+Jeżeli $f$ jest ograniczeniem dowolnej funkcji
+afinicznej $x\mapsto\langle a,x\rangle+c$,
+$a\in\mathbb R^2$, $c\in\mathbb R$, do zbioru
+wierzchołków, to
+$(Lf)(v)=0$ w każdym wierzchołku wewnętrznym.
+Nie wymaga to warunku Delaunaya.
+\end{stwierdzenie}
+\begin{proof}
+Niech $\varphi_v$ będzie odcinkowo afiniczną
+funkcją na powierzchni równą $1$ w $v$ i $0$
+w pozostałych wierzchołkach. Uporządkujmy
+sąsiadów wewnętrznego wierzchołka $v$ cyklicznie
+przeciwnie do ruchu wskazówek zegara,
+$u_1,\ldots,u_k$, i przyjmijmy $u_{k+1}=u_1$.
+Na trójkącie $\sigma_i=vu_i u_{i+1}$
+gradient $\nabla_{\sigma_i}\varphi_v$ jest
+prostopadły do boku $u_iu_{i+1}$, skierowany
+ku $v$ i ma normę $\ell(u_iu_{i+1})/(2A_{\sigma_i})$.
+Jeżeli $J\colon\mathbb R^2\to\mathbb R^2$
+oznacza obrót o kąt $\pi/2$ przeciwnie do ruchu
+wskazówek zegara, to
+\[
+A_{\sigma_i}\nabla_{\sigma_i}\varphi_v
+=\tfrac12 J(u_{i+1}-u_i).
+\]
+Suma tych wektorów wynosi zero dzięki teleskopowaniu.
+Poza gwiazdą $v$ funkcja $\varphi_v$ jest zerowa.
+Korzystamy teraz z
+twierdzenia \ref{thm:gw-cotan-energy}, przy czym
+$\nabla_\sigma\widetilde f=a$ na każdym trójkącie.
+Otrzymujemy
+\[
+\begin{aligned}
+(Lf)(v)
+&=\sum_{\sigma\in F}\int_\sigma
+       \langle\nabla_\sigma\varphi_v(x),a\rangle
+                       d\lambda_{2,\sigma}(x)\\
+&=\left\langle\sum_{i=1}^{k}A_{\sigma_i}
+                        \nabla_{\sigma_i}\varphi_v,a\right\rangle=0.
+\end{aligned}
+\]
+\end{proof}
+
+\begin{przyklad}[Harmoniczność w środku kwadratu]
+Rozważmy kwadrat o wierzchołkach $(1,0),(0,1)$,
+$(-1,0),(0,-1)$ z dodanym wierzchołkiem $v=(0,0)$
+i czterema trójkątami łączącymi go z bokami kwadratu.
+Wagi na wszystkich czterech krawędziach od $v$
+są równe $1$, ponieważ każdy z dwóch kątów
+przeciwległych wynosi $\pi/4$. Warunek
+$Lf(v)=0$ przyjmuje postać
+$4f(v)=\sum_{u:\,uv\in E}f(u)$.
+Dla brzegowych wartości $1,2,3,4$ otrzymujemy
+$f(v)=5/2$. Zauważmy też, że brzegowa krawędź
+kwadratu ma wagę zero (przeciwległy kąt przy
+$v$ wynosi $\pi/2$); nie przeszkadza to
+jednoznaczności rozwiązania.
+\end{przyklad}
+
+\section{Krzywizna średnia i pierwsza wariacja pola}
+\label{sec:gw-discrete-mean-curvature}
+
+Do tej pory wszystkie konstrukcje były wewnętrzne.
+Aby opisać dyskretny odpowiednik wektora krzywizny
+średniej, potrzebujemy położenia wierzchołków
+w przestrzeni euklidesowej.
+
+Niech $X\colon V\to\mathbb R^3$ będzie
+odwzorowaniem, którego przedłużenie odcinkowo
+afiniczne realizuje triangulację jako wielościenną powierzchnię
+w $\mathbb R^3$, z niezdegenerowanymi trójkątami.
+Metrykę bierzemy z tych trójkątów. Wzory
+pierwszej wariacji poniżej wymagają jedynie
+niezdegenerowania każdego trójkąta;
+globalne zanurzenie nie jest konieczne
+do różniczkowania sumy pól.
+Niech
+$A(X)=\sum_{\sigma\in F}A_\sigma(X)$
+będzie całkowitym polem, traktowanym jako funkcja
+położeń wierzchołków na otwartym zbiorze
+$(\mathbb R^3)^V$, na którym wszystkie trójkąty
+są niezdegenerowane.
+
+\begin{twierdzenie}[Gradient pola i wagi kotangensowe]
+\label{thm:gw-cotan-area-gradient}
+Dla każdego $v\in V$ zachodzi
+\[
+\nabla_{X(v)}A(X)=
+\sum_{u:\,uv\in E}w_{uv}(X(v)-X(u))
+=(LX)(v),
+\]
+gdzie $L$ działa na trzy współrzędne $X$
+oddzielnie, a wagi obliczamy dla bieżącego $X$.
+Dla dowolnej zmiany położeń $Y\colon V\to\mathbb R^3$
+pierwsza wariacja pola wynosi
+\[
+\left.\frac{d}{dt}A(X+tY)\right|_{t=0}
+=\sum_{v\in V}\langle (LX)(v),Y(v)\rangle.
+\]
+\end{twierdzenie}
+\begin{proof}
+W pojedynczym trójkącie o wierzchołkach
+$i,j,k$ połóżmy $U=X(j)-X(i)$, $W=X(k)-X(i)$.
+Jego pole $A_\sigma$ spełnia
+\[
+4A_\sigma^2=\|U\|^2\|W\|^2-\langle U,W\rangle^2.
+\]
+Zmieniamy $X(i)$ w kierunku $Z\in\mathbb R^3$,
+więc $dU=-Z$, $dW=-Z$. Różniczkując ostatnią
+równość, otrzymujemy
+\[
+\begin{aligned}
+8A_\sigma\,dA_\sigma[Z]
+&=-2\|W\|^2\langle U,Z\rangle
+ -2\|U\|^2\langle W,Z\rangle
+ +2\langle U,W\rangle\langle U+W,Z\rangle.
+\end{aligned}
+\]
+Ponieważ $A_\sigma>0$, daje to
+\[
+\nabla_{X(i)} A_\sigma
+=\frac{(\|W\|^2-\langle U,W\rangle)(-U)
+      +(\|U\|^2-\langle U,W\rangle)(-W)}
+     {4A_\sigma}.
+\]
+Kąt $\gamma_k$ przy $k$ ma kotangens
+$(\|W\|^2-\langle U,W\rangle)/(2A_\sigma)$,
+ponieważ odpowiednie wektory to $-W$ i $U-W$,
+a norma ich iloczynu wektorowego wynosi
+$2A_\sigma$. Analogicznie kotangens kąta
+$\gamma_j$ przy $j$ wynosi
+$(\|U\|^2-\langle U,W\rangle)/(2A_\sigma)$.
+W rezultacie
+\[
+\nabla_{X(i)} A_\sigma
+=\tfrac12\cot\gamma_k(X(i)-X(j))
+ +\tfrac12\cot\gamma_j(X(i)-X(k)).
+\]
+Sumując po trójkątach zawierających $v$,
+zbieramy współczynniki przy każdej krawędzi
+zgodnie z definicją \ref{def:gw-cotangent-weights}.
+Pozostałe trójkąty nie zależą od $X(v)$.
+Daje to wzór gradientu, a wzór pierwszej wariacji
+wynika przez zastosowanie różniczki funkcji $A$
+do wektora zmian $Y$.
+\end{proof}
+
+\begin{definicja}[Dyskretny wektor krzywizny średniej]
+Dla wierzchołka wewnętrznego $v$ definiujemy
+\[
+\mathbf H_v=\frac1{2A_v}(LX)(v)
+=\frac12(\Delta_h X)(v).
+\]
+Jest to wektor krzywizny średniej w konwencji
+dodatniego operatora $\Delta_h$.
+W przypadku powierzchni z brzegiem definiujemy go
+we wierzchołkach wewnętrznych; przy wierzchołkach
+brzegowych gradient pola obejmuje również
+wariację brzegu.
+\end{definicja}
+
+\begin{wniosek}[Warunek stacjonarności pola]
+Dla zmian położeń wierzchołków z ustalonym brzegiem
+pole jest stacjonarne dokładnie wtedy, gdy
+$\mathbf H_v=0$ w każdym wierzchołku wewnętrznym.
+\end{wniosek}
+\begin{proof}
+W twierdzeniu \ref{thm:gw-cotan-area-gradient}
+przyjmujemy $Y|_{V_\partial}=0$ i wybieramy
+dowolnie wektory $Y(v)$ w pojedynczych
+wierzchołkach wewnętrznych. Pierwsza wariacja
+znika dla wszystkich takich zmian dokładnie
+wtedy, gdy $(LX)(v)=0$ dla wszystkich
+$v\in V_\circ$. Ponieważ $A_v>0$, warunek
+jest równoważny wskazanemu.
+\end{proof}
+
+\begin{uwaga}[Krzywizna Gaussa a krzywizna średnia]
+Defekt kątowy zależy tylko od metryki trójkątów.
+Wektor $\mathbf H_v$ zależy również od ich
+wzajemnego położenia w przestrzeni, poprzez
+wektory $X(v)-X(u)$. Wartości $\mathbf H_v$
+nie muszą wskazywać wspólnego kierunku normalnego
+wierzchołka, ponieważ wielościenna powierzchnia
+nie ma w ogólności jednoznacznej płaszczyzny
+stycznej w tym punkcie. Jest to definicja
+wariacyjna, a nie twierdzenie o punktowej
+zbieżności do gładkiej krzywizny średniej.
+Przy jednolitym przeskalowaniu położeń przez
+$X\mapsto sX$, $s>0$, wagi nie zmieniają się,
+$A_v$ mnożymy przez $s^2$, a $LX$ przez $s$,
+więc $\mathbf H_v$ skaluje się przez $s^{-1}$.
+\end{uwaga}
+
+\begin{przyklad}[Płaska triangulacja]
+Jeżeli triangulacja obszaru wielokątnego leży
+w jednej płaszczyźnie i nie ma zagięć,
+to wszystkie trzy funkcje współrzędnych $X$
+są afiniczne w tej płaszczyźnie.
+Ze stwierdzenia \ref{prop:gw-cotan-linear}
+wynika $LX=0$ we wszystkich wierzchołkach wewnętrznych,
+więc $\mathbf H_v=0$. Suma kątów wokół każdego
+takiego wierzchołka wynosi $2\pi$, a więc również
+dyskretna krzywizna Gaussa jest tam zerowa.
+\end{przyklad}
+
+

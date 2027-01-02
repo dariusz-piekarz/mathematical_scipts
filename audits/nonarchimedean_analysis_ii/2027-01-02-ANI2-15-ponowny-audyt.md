@@ -1,0 +1,3 @@
+# ANI2-15 — ponowny audyt dowodowy i językowy
+
+Blob c97427c6f9d165641437262c27f152c6f9d018b5; 10 dowodów, 2 przykłady. Sprawdzono rozkład warstwowy, przedłużenie meromorficzne, projekcję na składnik charakteru jednostek, generatory, równanie funkcyjne w obu przypadkach przewodnika, wzajemność i normalizacje. Dodano pełne dowody dokładnego opisu biegunów i residuów oraz równości obrazu znormalizowanej całki z pierścieniem wielomianów Laurenta. 33094 dokładne kontrole skończonych modeli PASS; kopia identyczna z kanonem; osiem stron diagnostycznych sprawdzonych wizualnie, bez przepełnień i brakujących znaków.

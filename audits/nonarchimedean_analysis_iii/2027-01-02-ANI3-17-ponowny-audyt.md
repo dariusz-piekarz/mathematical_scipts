@@ -1,0 +1,3 @@
+# ANI3-17 — ponowny audyt dowodowy i językowy
+
+Blob 6cec2136d1e082d44ac03c47598cbce971fee6b4. Sprawdzono dokładne opisy przestrzeni sprzężonych, przypadek niesferycznej zupełności, warunek kardynalny dla ultrafiltrów, opis przez miary skończenie addytywne oraz refleksywność. Dodano pełny dowód izometrycznej identyfikacji przestrzeni sprzężonej ważonej przestrzeni ograniczonych rodzin wektorowych nad ciałem niesferycznie zupełnym. Argument wykorzystuje normalizację współrzędnych na rozłącznych blokach oraz udowodnione w ANI3-10 twierdzenie o sferycznej zupełności ilorazu. 267840 dokładnych kontroli PASS; kanon i kopia identyczne; osiem stron diagnostycznych sprawdzonych wizualnie bez przepełnień i brakujących znaków.

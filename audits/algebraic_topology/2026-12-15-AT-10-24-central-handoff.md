@@ -1,0 +1,5 @@
+# AT-10/24 — wspólny kandydat do odbioru technicznego
+
+Baza ITER6 41f82827590b11753a48ec777fd2fa5991dbd140. AT-10: PR #67, 2176e5a20bd315eaf99fe58a095b4bd49165edbd, a435e431c326dbfb45909d91c86e474ca650fc72 → 004cafe54acbb1e3545535f8cd9b843ed12ea79a; porównanie pełnego tekstu wykazało dokładnie dwie zamiany \mathrm{\v{C}ech} na \text{\v{C}ech}. AT-24: 4aa9de4b128dbd0fcfd51796a0ad455adf0d19b4, 6a35302fc167b7342d3546f751cb4a540ea063f1 → 7171b9d645c377281f9122f04503babb9cdfc111; przyjęto istniejący raport merytoryczny, nie powtórzono matematyki. Cztery rejestry: przeniesiono wyłącznie wiersze AT-24 i oznaczono oczekujący odbiór AT-10; wszystkie pozostałe wiersze i metadane bazy zachowane. Plan: dopisano wyłącznie końcowe raporty, zachowując aktualne ITER6. Nie aktualizowano statusów innych skryptów.
+
+Jeden wspólny odbiór CI/PDF AT oraz resolvera. Wymaga rozliczenia zmienionych pinów zależności dla dwóch źródeł; 287 wcześniej odebranych relacji nie jest automatycznie ponawianych. Nie przypisano starego PDF/CI do nowych blobów. Globalne S, końcowe rozliczenie grafu niejawnego i przeglądarka nadal otwarte. PR #67 nie scalać osobno przy wspólnym kandydacie.

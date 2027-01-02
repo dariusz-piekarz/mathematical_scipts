@@ -1,0 +1,19 @@
+name: Graph and knot theory - GW14 Reeb graphs and height metrics
+on:
+  push:
+    branches: [biblioteka-matematyczna-iteracja-6]
+    paths:
+      - 'chapters/pl/graph_and_knot_theory/14-grafy-reeba-i-funkcje-morse-a-na-powierzchniach.tex'
+      - 'tools/tests/test_graph_and_knot_gw14.py'
+      - '.github/workflows/graph-and-knot-gw14.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  models:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: python3 tools/tests/test_graph_and_knot_gw14.py
+      - run: python3 -c 'import sys; sys.path.insert(0,"tools/tests"); from test_graph_and_knot_triangulation_reeb_forman import test_reeb_degree_arithmetic; print(test_reeb_degree_arithmetic())'
+      - run: python3 tools/tests/test_graph_and_knot_global.py --strict

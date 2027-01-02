@@ -1,0 +1,19 @@
+name: Graph and knot theory - GW07 topology and geodesics
+on:
+  push:
+    branches: [biblioteka-matematyczna-iteracja-6]
+    paths:
+      - 'chapters/pl/graph_and_knot_theory/07-graf-jako-przestrzen-topologiczna.tex'
+      - 'tools/tests/test_graph_and_knot_gw07.py'
+      - '.github/workflows/graph-and-knot-gw07.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  models:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: python3 tools/tests/test_graph_and_knot_gw07.py
+      - run: python3 -c 'import sys; sys.path.insert(0,"tools/tests"); import test_graph_and_knot_topology_laplacian_planarity as m; [f() for f in (m.audit_covers,m.audit_permutation_covers,m.audit_universal_cover_prefixes,m.audit_radial_contraction,m.audit_length_metric,m.audit_cover_tree_normalization)]'
+      - run: python3 tools/tests/test_graph_and_knot_global.py --strict

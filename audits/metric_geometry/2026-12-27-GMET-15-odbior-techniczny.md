@@ -1,0 +1,5 @@
+# GMET15 — odbiór techniczny
+
+Dokładne źródło produkcyjne ec229f12c2691ef879ab12d3dd98320192be2de3, blob 48696ef30935bb0310a87f200dd8ce2f928ef2cb. Metric geometry 52027561233, canonical 52027561270, notation 52027561257, router1/3 52027561446, full app 52028208884 SUCCESS. Pełny app na późniejszym dokładnym źródle 252c12326838720be72797d001af72d2a6338ca0, blob rozdziału identyczny. Artefakt GMET-PDF 17942178431, ZIP SHA256 039d8585ad7b929175e12f8a1f4d5850eed705f4aadcab6c43b908a13420cf97 zgodny z metadanymi. PDF SHA256 12011dcdcde60df8b2cb3af284e2df99bf095ce3ceb7be3a4c985837cb377b56, 96 stron, 293 linków wszystkie poprawne, 76 zakładek; strony fizyczne 91–96 wyrenderowane i obejrzane, log czysty. Bez częściowego PDF na polecenie użytkownika.
+
+Własny pełny test aplikacji 52027561248 został anulowany w kolejce. W jego miejsce użyto pełnego testu późniejszego źródła GMET-16 52028208884 (SUCCESS) z bajtowo identycznym rozdziałem GMET-15 i zachowanym testem Reader. Pozostałe bramki i PDF są z dokładnego pierwotnego źródła GMET-15.

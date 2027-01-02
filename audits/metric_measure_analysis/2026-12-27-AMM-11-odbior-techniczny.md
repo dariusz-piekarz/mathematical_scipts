@@ -1,0 +1,3 @@
+# AMM11 — odbiór techniczny
+
+Dokładne źródło produkcyjne 459a6cd6183a22a6070890d92472b1f5b7b5975c, blob 8f63db043534dbe75a6abcfef834220c560b5325. Metric measure analysis 52042460488, canonical 52042460655, notation 52042460499, router1/3 52042460810, full app 52042460642 SUCCESS. Artefakt AMM-PDF 17948199795, ZIP SHA256 3dd99b091d9b5b8c805f817dd96f3533b6c53619c9c22be2ea2bd38f128d8161 zgodny z metadanymi. PDF SHA256 26732cbd42f257ddf3fd68ce0f2806987ecd0939c7a82591a2ab1b1243f1a797, 51 stron, 117 linków wszystkie poprawne, 49 zakładek; strony fizyczne 48–51 wyrenderowane i obejrzane, log czysty. Bez częściowego PDF na polecenie użytkownika.

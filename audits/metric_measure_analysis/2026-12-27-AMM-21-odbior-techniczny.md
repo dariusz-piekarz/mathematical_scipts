@@ -1,0 +1,3 @@
+# AMM21 — odbiór techniczny
+
+Dokładne źródło produkcyjne e63216e4069d5ffdd2b8b7ceb883fb10aa31a383, blob 018411a3f4fa5c7a2d9d55af9791cdfe8b07eea3. Metric measure analysis 52047538207, canonical 52047538209, notation 52047538201, router1/3 52047538339, full app 52048230704 SUCCESS. Pełny app na późniejszym dokładnym źródle 4770f3e80ac2799aeed25f2ae1ce6a2eac94cea7, blob rozdziału identyczny. Artefakt AMM-PDF 17950848662, ZIP SHA256 b23533dc591d993fb08838867555d7ed4fe82c3b972e167be5f5f6ffa37a2c86 zgodny z metadanymi. PDF SHA256 a3271e74ac83884c2ff3610ed9ca4f00595e423c67e042f278cd1c97688b5c60, 92 stron, 246 linków wszystkie poprawne, 91 zakładek; strony fizyczne 90–92 wyrenderowane i obejrzane, log czysty. Bez częściowego PDF na polecenie użytkownika.

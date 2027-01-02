@@ -1,0 +1,3 @@
+# ANI2-18 — ponowny audyt dowodowy i językowy
+
+Blob 469bcbf1f19ca08102c78bfff786c41f623aa1cf; 11 dowodów, 1 przykładów. Sprawdzono operator maksymalny i jego sprzężenie, rezolwentę, dziedziny złożeń, normalizację całki osobliwej, formę energii i podprzestrzeń zerowej całki. Dodano pełne kryterium jądra i obrazu przesuniętego mnożnika, dowód braku spektrum rezydualnego i dokładne kryterium obrazu operatora potęgowego z konkretnym kontrprzykładem jego domkniętości oraz opisem odwrotności. 29189 dokładnych kontroli PASS; kanon i kopia identyczne; strony sprawdzone wizualnie, usunięto zbędny akapit na ósmej stronie, ponowny skład siedmiu stron bez przepełnień i brakujących znaków.

@@ -1,0 +1,4 @@
+# ANI4-05 — ponowny audyt dowodowy i językowy
+
+Blob 033951b4e5dfd433ff525926916baf155a449a17; 11 dowodów, 3 przykładów. Zweryfikowano ścisłą normalizację Noether, wymiar, skończoność ciał reszt, opis punktów i ideałów, analityczne twierdzenie o zerach, ciągłość homomorfizmów oraz kontrprzykład nieścisły. Dodano pełny dowód kontrakcji wartości bezwzględnej ciała reszt względem normy ilorazowej i identyfikacji wartości z promieniem spektralnym, wraz z konkretnym przykładem normy ilorazowej niebędącej multiplikatywną. 27000 dokładnych kontroli PASS; kanon i kopia identyczne; wszystkie 6 stron diagnostycznych sprawdzonych wizualnie bez przepełnień i brakujących znaków.
+Końcowa korekta terminologii lub dokładnego właściciela odsyłacza: blob 613efec31af9607c01d927358a5bda9ff1aad9ef; dowody i etykiety zachowane. Powtórzono lokalny skład i skan zmienionego źródła.

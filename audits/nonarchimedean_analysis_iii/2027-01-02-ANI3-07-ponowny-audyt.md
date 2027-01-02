@@ -1,0 +1,3 @@
+# ANI3-07 — ponowny audyt dowodowy i językowy
+
+Blob 2af49b02538157c10ee97f5c49737fdc997461eb; 10 dowodów, 3 przykłady. Sprawdzono użycie własności Baire'a, usuwanie domknięcia przez zbieżne poprawki, twierdzenia o odwzorowaniu otwartym i odwrotnym, domkniętym wykresie, ilościowym podnoszeniu, domkniętym obrazie oraz kontrprzykłady. Dodano pełny dowód zupełności ilorazu przestrzeni Frécheta przez domkniętą podprzestrzeń i rozszerzenie kryterium ścisłości na dowolne przestrzenie Frécheta. 98388 dokładnych kontroli PASS; kanon i kopia identyczne; pięć stron diagnostycznych sprawdzonych wizualnie bez przepełnień i brakujących znaków.

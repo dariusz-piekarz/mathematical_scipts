@@ -1,0 +1,65 @@
+name: Metamathematics standalone book
+on:
+  push:
+    branches: [biblioteka-matematyczna-iteracja-6]
+    paths:
+      - 'chapters/pl/metamathematics/**'
+      - 'books/pl/metamathematics.tex'
+      - 'tools/tests/test_logic_and_set_theory_ch16.py'
+      - 'tools/tests/test_logic_and_set_theory_ch17.py'
+      - 'tools/tests/test_logic_and_set_theory_ch18.py'
+      - 'tools/tests/test_logic_and_set_theory_ch19.py'
+      - 'tools/tests/test_logic_and_set_theory_ch20.py'
+      - 'tools/tests/test_logic_and_set_theory_ch21.py'
+      - 'tools/tests/test_logic_and_set_theory_ch22.py'
+      - 'tools/tests/test_metamathematics*.py'
+      - '.github/workflows/metamathematics-book.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  mmt-pdf:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Validate MMT source and mathematical regression controls
+        run: |
+          for n in 16 17 18 19 20 21 22; do
+            python -m unittest discover -s tools/tests -p "test_logic_and_set_theory_ch$n.py" -v
+          done
+          python -m unittest discover -s tools/tests -p 'test_metamathematics*.py' -v
+          python tools/check_terminology.py --paths chapters/pl/metamathematics/*.tex
+      - name: Install TeX packages
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y --no-install-recommends latexmk lmodern texlive-latex-extra texlive-lang-polish texlive-fonts-recommended texlive-science
+      - name: Compile only MMT and indispensable cross-book AUX
+        working-directory: books/pl
+        run: |
+          out="$RUNNER_TEMP/mmt"
+          mkdir -p "$out"
+          export TEXINPUTS="$out:"
+          # The two declared externaldocument inputs require label anchors.
+          # Draft mode generates AUX without producing unrelated PDFs.
+          for dependency in model_theory logic_and_set_theory; do
+            pdflatex -draftmode -interaction=nonstopmode -halt-on-error -file-line-error "-output-directory=$out" "$dependency.tex"
+            test -s "$out/$dependency.aux"
+            test ! -f "$out/$dependency.pdf"
+          done
+          latexmk -pdf -interaction=nonstopmode -halt-on-error -file-line-error "-outdir=$out" metamathematics.tex
+          test -s "$out/metamathematics.pdf"
+          test -s "$out/metamathematics.log"
+          expected=$(python -c 'import json; d=json.load(open("../../catalog/books.json")); print(len(next(b for b in d["books"] if b["id"]=="metamathematics")["chapters"]))')
+          test "$(grep -F -c '\contentsline {chapter}' "$out/metamathematics.toc")" -eq "$expected"
+          if grep -aE 'undefined references|multiply defined|destination with the same identifier|Overfull \\[hv]box|Missing character|Token not allowed in a PDF string|LaTeX Warning: Reference .* undefined' "$out/metamathematics.log"; then
+            exit 1
+          fi
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: MMT-PDF
+          path: |
+            ${{ runner.temp }}/mmt/metamathematics.*

@@ -1,0 +1,1011 @@
+\chapter{Zasada dużych odchyleń, twierdzenia Craméra i Sanova}
+\label{ch:large-deviations}
+
+Prawa wielkich liczb kontrolują stabilizację średniej, a centralne
+twierdzenia graniczne i prawo iterowanego logarytmu opisują fluktuacje.
+Dla odchyleń średniej niezależnych jednakowo rozłożonych zmiennych
+o ustaloną wielkość pojawia się skala wykładnicza $e^{-nI(x)}$.
+Chcemy określić granicę logarytmu prawdopodobieństwa podzielonego przez $n$.
+Twierdzenie Sanova przenosi to pytanie ze średniej na całą miarę empiryczną.
+
+\section{Sformułowanie zasady dużych odchyleń}
+
+\begin{definicja}[Funkcja tempa i zasada dużych odchyleń]
+\label{def:rp1-21-ldp}
+Niech $E$ będzie niepustą przestrzenią metryczną
+z jej borelowskim $\sigma$-ciałem, a $(P_n)_{n\geq1}$
+ciągiem miar probabilistycznych na $E$.
+\emph{Funkcją tempa} nazywamy półciągłą z dołu
+funkcję $I:E\to[0,\infty]$. Jest ona \emph{dobra},
+jeżeli zbiory poziomicowe
+$\{x\in E:I(x)\leq a\}$ są zwarte dla każdego
+skończonego $a\geq0$.
+Mówimy, że $(P_n)$ spełnia \emph{zasadę dużych odchyleń}
+z prędkością $n$ i funkcją tempa $I$, gdy dla każdego
+otwartego $G\subseteq E$ i dla każdego domkniętego
+$C\subseteq E$ zachodzą
+\[
+ \liminf_{n\to\infty}\frac1n\log P_n(G)
+ \geq-\inf_{x\in G}I(x),\qquad
+ \limsup_{n\to\infty}\frac1n\log P_n(C)
+ \leq-\inf_{x\in C}I(x).
+\]
+Przyjmujemy $\log0=-\infty$ i $\inf\varnothing=\infty$.
+Mówimy również o zasadzie dużych odchyleń zmiennych
+$Z_n$ o wartościach w $E$, gdy tę własność mają ich
+rozkłady $P_n=\Law(Z_n)$.
+Jeśli górna nierówność jest założona tylko dla zbiorów
+zwartych (przy zachowanej dolnej nierówności dla
+otwartych), używamy nazwy \emph{słaba zasada dużych odchyleń}.
+\end{definicja}
+
+\begin{stwierdzenie}[Zbiory ciągłości dla funkcji tempa]
+Jeśli $(P_n)$ spełnia zasadę dużych odchyleń z funkcją
+tempa $I$, to dla każdego borelowskiego $A\subseteq E$
+\[
+ -\inf_{A^\circ} I
+ \leq \liminf_n\frac1n\log P_n(A)
+ \leq \limsup_n\frac1n\log P_n(A)
+ \leq -\inf_{\overline A}I.
+\]
+W szczególności gdy $\inf_{A^\circ}I=\inf_{\overline A}I$,
+granica $n^{-1}\log P_n(A)$ istnieje w rozszerzonej prostej
+i jest równa minus temu wspólnemu kresowi dolnemu.
+\end{stwierdzenie}
+\begin{proof}
+Z $A^\circ\subseteq A\subseteq\overline A$ mamy
+$P_n(A^\circ)\leq P_n(A)\leq P_n(\overline A)$.
+Logarytm rozszerzony jest niemalejący na $[0,1]$.
+Stosujemy dolną nierówność zasady dużych odchyleń
+do $A^\circ$ i górną do $\overline A$. Gdy skrajne
+ograniczenia są równe, granice dolna i górna są
+równe tej samej wartości, także jeśli jest to
+$-\infty$.
+\end{proof}
+
+\begin{definicja}[Wykładnicza ciasność]
+Ciąg $(P_n)$ jest \emph{wykładniczo ciasny}
+(z prędkością $n$), jeśli dla każdego $a>0$
+istnieje zwarty $K_a\subseteq E$ taki, że
+\[
+ \limsup_n n^{-1}\log P_n(E\setminus K_a)\leq-a.
+\]
+\end{definicja}
+
+\begin{lemat}[Uzupełnienie słabej zasady przez wykładniczą ciasność]
+\label{lem:rp1-21-exponential-tight}
+Jeśli $(P_n)$ spełnia słabą zasadę dużych odchyleń
+z funkcją tempa $I$ oraz jest wykładniczo ciasny,
+to spełnia pełną zasadę dużych odchyleń.
+\end{lemat}
+\begin{proof}
+Niech $C$ będzie domknięty. Dla dowolnego $a>0$
+zbiór $C\cap K_a$ jest zwarty, a
+\[
+ P_n(C)\leq P_n(C\cap K_a)+P_n(E\setminus K_a).
+\]
+Dla nieujemnych liczb $u,v$ mamy
+$u+v\leq2\max(u,v)$. Po zlogarytmowaniu i podzieleniu
+przez $n$ (z zachowaniem konwencji dla zera), a następnie
+przejściu do granicy górnej, otrzymujemy
+\[
+ \limsup_n n^{-1}\log P_n(C)
+ \leq\max\{-\inf_{C\cap K_a}I,-a\}
+ \leq\max\{-\inf_C I,-a\}.
+\]
+Ponieważ $a>0$ jest dowolne, przejście z $a\to\infty$
+daje pełne górne oszacowanie, również przy $\inf_C I=\infty$.
+Dolne oszacowanie dla otwartych zbiorów jest takie samo
+w obu zasadach.
+\end{proof}
+
+\section{Logarytm funkcji tworzącej momenty i przechylenie}
+
+\begin{definicja}[Logarytm funkcji tworzącej momenty]
+Niech $X$ będzie rzeczywistą zmienną losową o rozkładzie
+$\mu$. Dla $t\in\R$ definiujemy
+\[
+ \Lambda(t)=\log\E e^{tX}\in(-\infty,\infty],\qquad
+ I(x)=\sup_{t\in\R}(tx-\Lambda(t)).
+\]
+Jeśli $\E e^{tX}=\infty$, przyjmujemy $\Lambda(t)=\infty$
+i $tx-\Lambda(t)=-\infty$. Funkcja $I$ jest
+transformatą Legendre'a--Fenchela funkcji $\Lambda$.
+\end{definicja}
+
+\begin{lemat}[Podstawowe własności funkcji tempa Craméra]
+\label{lem:rp1-21-cramer-rate}
+Załóżmy, że $\Lambda$ jest skończona na pewnym
+otwartym przedziale zawierającym zero. Wówczas $X$
+jest całkowalna, $\Lambda(0)=0$, a $I$ jest dobrą,
+wypukłą funkcją tempa na $\R$ i $I(\E X)=0$.
+\end{lemat}
+\begin{proof}
+Istnieje $c>0$ takie, że $\Lambda(c),\Lambda(-c)<\infty$.
+Nierówności $e^{c|x|}\leq e^{cx}+e^{-cx}$ i
+$c|x|\leq e^{c|x|}$ pokazują całkowalność $X$.
+Wartość $\Lambda(0)$ wynosi zero. Sama funkcja
+$\Lambda$ jest wypukła: dla $\theta\in(0,1)$ i parametrów
+$t,u$ o skończonych momentach wykładniczych nierówność
+Höldera o wykładnikach $1/\theta$ i $1/(1-\theta)$ daje
+$\E e^{(\theta t+(1-\theta)u)X}\leq
+(\E e^{tX})^\theta(\E e^{uX})^{1-\theta}$; bierzemy
+logarytmy. Gdy któraś wartość po prawej jest nieskończona,
+nierówność wypukłości jest trywialna. Półciągłość z dołu
+$\Lambda$ wynika z lematu Fatou dla zbieżnych parametrów
+i monotoniczności oraz ciągłości rozszerzonego logarytmu
+na $(0,\infty]$.
+Dla $t$ o skończonej $\Lambda(t)$ funkcja
+$x\mapsto tx-\Lambda(t)$ jest afiniczna i ciągła.
+Ich supremum jest wypukły i półciągły z dołu;
+czynniki z nieskończoną $\Lambda$ można pominąć.
+Wprost z $t=0$ mamy $I(x)\geq0$.
+Z nierówności Jensena dla wszystkich $t$
+o skończonej $\Lambda(t)$ wynika
+$\Lambda(t)\geq t\E X$, więc $I(\E X)\leq0$.
+Zatem $I(\E X)=0$. Wybierając $t=c$ dla $x\geq0$
+i $t=-c$ dla $x<0$, otrzymujemy
+$I(x)\geq c|x|-max(\Lambda(c),\Lambda(-c))$.
+Zbiory poziomicowe są więc zamknięte i ograniczone,
+a tym samym zwarte w $\R$.
+\end{proof}
+
+\begin{lemat}[Przechylenie wykładnicze ograniczonego rozkładu]
+\label{lem:rp1-21-tilting}
+Niech $\mu$ będzie rozkładem probabilistycznym
+na $\R$ skupionym na ograniczonym przedziale.
+Wtedy dla każdego $t\in\R$ funkcja $\Lambda(t)=
+\log\int_\R e^{ty}\,\dd\mu(y)$ jest skończona.
+Definiujemy miarę
+$\mu_t(D)=\int_D e^{ty-\Lambda(t)}\,\dd\mu(y)$
+dla $D\in\mathcal B(\R)$. Jest ona probabilistyczna
+i równoważna z $\mu$, a
+\[
+ \Lambda'(t)=\int_\R y\,\dd\mu_t(y),
+ \qquad \Lambda''(t)=
+ \int_\R (y-\Lambda'(t))^2\,\dd\mu_t(y).
+\]
+Jeżeli $\mu$ nie jest miarą Diraca, to
+$\Lambda''(t)>0$ dla każdego $t$.
+\end{lemat}
+\begin{proof}
+Dzięki ograniczoności nośnika, powiedzmy $|y|\leq R$
+$\mu$-p.w., całka $M(t)=\int_\R e^{ty}\,\dd\mu(y)$
+jest skończona i ściśle dodatnia dla każdego $t$.
+Gęstość $e^{ty-\Lambda(t)}>0$ całkuje się do jedności,
+więc $\mu_t$ jest probabilistyczna i równoważna z $\mu$.
+Dla $|s-t|\leq1$ mamy
+$|y|^j e^{sy}\leq R^j e^{(|t|+1)R}$ $\mu$-p.w.
+dla $j=1,2$. Twierdzenie o różniczkowaniu pod znakiem
+całki (hipotezy dominacji zapewnione przez te stałe)
+daje
+$M'(t)=\int_\R ye^{ty}\,\dd\mu(y)$ oraz
+$M''(t)=\int_\R y^2e^{ty}\,\dd\mu(y)$.
+Stąd $\Lambda'=M'/M$ i
+$\Lambda''=M''/M-(M'/M)^2$, co po podstawieniu
+gęstości $\mu_t$ daje oba wzory.
+Jeżeli ta ostatnia wariancja jest zerowa, to
+$y=\Lambda'(t)$ $\mu_t$-p.w., a przez równoważność
+miar także $\mu$-p.w. To oznacza rozkład Diraca,
+więc przy założeniu jego braku wariancja jest dodatnia.
+\end{proof}
+
+\section{Twierdzenie Craméra}
+
+\begin{twierdzenie}[Twierdzenie Craméra dla średnich niezależnych obserwacji]
+\label{thm:rp1-21-cramer}
+Niech $(X_k)_{k\geq1}$ będzie ciągiem niezależnych
+jednakowo rozłożonych rzeczywistych zmiennych losowych.
+Załóżmy, że $\E e^{tX_1}$ jest skończona dla $t$ z pewnego
+otwartego otoczenia zera. Wówczas średnie
+$\overline X_n=n^{-1}\sum_{k=1}^nX_k$ spełniają
+pełną zasadę dużych odchyleń z prędkością $n$
+i dobrą funkcją tempa
+\[
+ I(x)=\sup_{t\in\R}\left(tx-\log\E e^{tX_1}\right).
+\]
+\end{twierdzenie}
+\begin{proof}
+Niech $\mu=\Law(X_1)$, $\Lambda(t)=\log\E e^{tX_1}$
+oraz $P_n=\Law(\overline X_n)$. Funkcja $I$ jest
+dobrą funkcją tempa z lematu~\ref{lem:rp1-21-cramer-rate}.
+Niech $a$ i $b$ będą odpowiednio istotnym kresem
+dolnym i górnym $X_1$ (w $[-\infty,\infty]$), czyli
+$a=\sup\{u\in\R:\Prob(X_1\geq u)=1\}$ oraz
+$b=\inf\{u\in\R:\Prob(X_1\leq u)=1\}$,
+z konwencjami $\sup\varnothing=-\infty$ i
+$\inf\varnothing=\infty$. Gdy $a$ jest skończone,
+wybieramy ciąg dolnych ograniczeń p.n. zbieżny do $a$;
+przeliczalne przecięcie daje $X_1\geq a$ p.n. Podobnie
+$X_1\leq b$ p.n. przy skończonym $b$.
+Jeśli $a=b$, zmienna $X_1$ jest p.n. równa pewnej
+skończonej stałej $a$. Wtedy $\Lambda(t)=ta$, więc
+$I(a)=0$ i $I(x)=\infty$ dla $x\ne a$.
+Wszystkie $P_n$ są miarą Diraca w $a$, co wprost
+spełnia obie nierówności dla zbiorów otwartych
+i domkniętych. Dalej zakładamy $a<b$.
+
+\emph{Górna nierówność.} Dla każdego $t$ o skończonej
+$\Lambda(t)$ nieujemna zmienna
+$\exp(n(t\overline X_n-\Lambda(t)))$ ma średnią $1$,
+ponieważ niezależność daje
+$\E e^{t\sum_{k=1}^nX_k}=e^{n\Lambda(t)}$.
+Nierówność Markowa implikuje
+\[
+ \Prob(t\overline X_n-\Lambda(t)>r)\leq e^{-nr}
+ \qquad(r\in\R).
+\]
+Niech $K\subseteq\R$ będzie zwarty i $r<\inf_K I$.
+Dla każdego $x\in K$ istnieje $t_x$ o skończonej
+$\Lambda(t_x)$ z $t_x x-\Lambda(t_x)>r$, na mocy
+definicji supremum. Zbiory
+$U_x=\{z:t_x z-\Lambda(t_x)>r\}$ są otwarte
+i pokrywają $K$. Wybieramy skończone podpokrycie
+$U_{x_1},\ldots,U_{x_m}$. Stąd
+$P_n(K)\leq m e^{-nr}$, a więc
+$\limsup_n n^{-1}\log P_n(K)\leq-r$.
+Przechodzimy z $r\uparrow\inf_K I$ (gdy kres
+dolny jest nieskończony, bierzemy $r\to\infty$).
+Dla $K=\varnothing$ nierówność jest natychmiastowa.
+
+Ciąg $(P_n)$ jest wykładniczo ciasny.
+Wybieramy $c>0$ z $\Lambda(\pm c)<\infty$.
+Dla $R>0$ z nierówności Markowa dla $c$ i $-c$
+otrzymujemy
+\[
+ P_n(\R\setminus[-R,R])
+ \leq e^{-n(cR-\Lambda(c))}
+      +e^{-n(cR-\Lambda(-c))}.
+\]
+Dla dowolnego $a_0>0$ możemy wybrać $R$ tak duże,
+aby oba wykładniki były nie większe niż $-na_0$.
+Lemat~\ref{lem:rp1-21-exponential-tight} (jego dowód
+górnego oszacowania nie używa dolnej nierówności)
+rozszerza uzyskane ograniczenie dla zwartych
+zbiorów na dowolny zbiór domknięty.
+
+\emph{Dolna nierówność dla rozkładu ograniczonego.}
+Załóżmy chwilowo, że $\mu$ jest skupiony na
+ograniczonym przedziale, i ustalmy $x\in(a,b)$.
+Istnieją $l<x<r$ takie, że
+$\mu((-\infty,l])>0$ oraz $\mu([r,\infty))>0$,
+na mocy definicji istotnych kresów. Dla $t\geq0$
+mamy
+$\Lambda(t)\geq tr+\log\mu([r,\infty))$,
+więc $tx-\Lambda(t)\to-\infty$ przy $t\to\infty$.
+Dla $t\leq0$ mamy
+$\Lambda(t)\geq tl+\log\mu((-\infty,l])$,
+więc $tx-\Lambda(t)\to-\infty$ przy $t\to-\infty$.
+Z ciągłości i tych granic funkcja $t\mapsto tx-\Lambda(t)$
+osiąga maksimum w punkcie $t_x\in\R$.
+Z lematu~\ref{lem:rp1-21-tilting} jest różniczkowalna,
+więc $\Lambda'(t_x)=x$, a miara $\mu_{t_x}$
+z tego lematu ma średnią $x$ i skończoną wariancję.
+Mamy $I(x)=t_xx-\Lambda(t_x)$.
+Względem produktowej miary $\mu_{t_x}^{\otimes n}$
+średnia współrzędnych zbiega według prawdopodobieństwa
+do $x$ (słabe prawo wielkich liczb,
+rozdział~\ref{ch:lln}). Dla dowolnego $\delta>0$
+zdarzenie
+$A_{n,\delta}=\{(y_1,\ldots,y_n):
+|n^{-1}\sum_{k=1}^n y_k-x|<\delta\}$
+ma więc miarę $\mu_{t_x}^{\otimes n}$
+dążącą do $1$.
+Z definicji przechylenia i niezależności
+\[
+ \mu^{\otimes n}(A_{n,\delta})
+ =\int_{A_{n,\delta}}
+       \exp\left(-t_x\sum_{k=1}^n y_k+n\Lambda(t_x)\right)
+       \,\dd\mu_{t_x}^{\otimes n}(y_1,\ldots,y_n).
+\]
+Istotnie, pochodna $\mu$ względem $\mu_{t_x}$
+wynosi $e^{-t_xy+\Lambda(t_x)}$; iloczyn tych gęstości
+daje pochodną miary produktowej (sprawdzamy na
+prostokątach przez Fubiniego, następnie przez
+jednoznaczność miar). Na zdarzeniu $A_{n,\delta}$
+wykładnik jest co najmniej $-nI(x)-n|t_x|\delta$.
+Stąd
+$\mu^{\otimes n}(A_{n,\delta})\geq
+e^{-n(I(x)+|t_x|\delta)}\mu_{t_x}^{\otimes n}(A_{n,\delta})$.
+Dla otwartego $G$ zawierającego $x$ wybieramy
+$\delta>0$ z $(x-\delta,x+\delta)\subseteq G$.
+Po zlogarytmowaniu, podzieleniu przez $n$
+i przejściu do granicy dolnej dostajemy
+$\liminf_n n^{-1}\log P_n(G)\geq-I(x)-|t_x|\delta$.
+Ponieważ możemy zmniejszać $\delta$ dowolnie,
+otrzymujemy $-I(x)$ dla każdego $x\in G\cap(a,b)$.
+
+\emph{Rozkład niekoniecznie ograniczony.}
+Ustalmy $x\in(a,b)$ i niech $G$ będzie otwarty
+i zawiera $x$. Wybierzmy ograniczone borelowskie
+zbiory $A_-,A_+$ o dodatnich masach $p_-,p_+$,
+takie że wszystkie wartości $y\in A_-$ spełniają
+$y\leq l<x$, a $y\in A_+$ spełniają $y\geq r>x$.
+Można je wybrać przez przecięcie półprostych
+z dostatecznie dużym ograniczonym przedziałem i
+ciągłość miary od dołu. Dla $R$ dostatecznie dużego
+oba zbiory są zawarte w $[-R,R]$. Niech
+$p_R=\mu([-R,R])>0$ oraz
+$\mu_R(D)=\mu(D\cap[-R,R])/p_R$.
+W tej ograniczonej mierze punkt $x$ znajduje się
+ściśle między istotnymi kresami, bo oba wybrane
+zbiory mają nadal dodatnią masę.
+Zdefiniujmy nieunormowane logarytmy
+\[
+ \Lambda_R^0(t)=\log\int_{[-R,R]}e^{ty}\,\dd\mu(y),
+ \qquad I_R^0(x)=\sup_t(tx-\Lambda_R^0(t)).
+\]
+Funkcja tempa dla rozkładu $\mu_R$ wynosi
+$I_R(x)=I_R^0(x)+\log p_R$, ponieważ
+$\Lambda_R(t)=\Lambda_R^0(t)-\log p_R$.
+Z niezależności i normalizacji produktu na
+$[-R,R]^n$ mamy (najpierw dla prostokątów, potem na
+całym produktowym $\sigma$-ciele z twierdzenia o
+jednoznaczności miar):
+$P_n(G)\geq p_R^n\,\mu_R^{\otimes n}
+(\{n^{-1}\sum y_k\in G\})$.
+Z wykazanego wyniku dla rozkładu ograniczonego
+otrzymujemy
+\[
+ \liminf_n n^{-1}\log P_n(G)
+ \geq\log p_R-I_R(x)=-I_R^0(x).
+\]
+
+Pokażemy $I_R^0(x)\downarrow I(x)$ dla $R\to\infty$.
+Z monotonicznej zbieżności dla całki z $e^{ty}$
+mamy $\Lambda_R^0(t)\uparrow\Lambda(t)$ dla każdego $t$,
+więc $I_R^0(x)$ jest nierosnący i nie mniejszy niż $I(x)$.
+Istotne jest uzasadnienie granicy przy supremum po $t$.
+Dla każdego dostatecznie dużego $R$ i $t\geq0$
+mamy $t x-\Lambda_R^0(t)\leq-t(r-x)-\log p_+$.
+Dla $t\leq0$ analogicznie
+$t x-\Lambda_R^0(t)\leq t(x-l)-\log p_-$.
+Oba ograniczenia dążą do $-\infty$ we właściwych
+kierunkach, jednostajnie względem $R$. Natomiast
+wartość w $t=0$ jest równa $-\log p_R\geq0$.
+Możemy więc znaleźć $L<\infty$, niezależne od $R$,
+tak że maksimum każdej z funkcji
+$t\mapsto tx-\Lambda_R^0(t)$ jest osiągane na
+$[-L,L]$ (funkcje są ciągłe).
+W szczególności ich suprema są skończone.
+Niech $R_j\to\infty$ rosnąco; wybieramy punkty
+maksimalne $t_j\in[-L,L]$. Po wyborze podciągu
+możemy przyjąć $t_j\to t_*$ w $[-L,L]$.
+Kres graniczny $\lim_R I_R^0(x)$ istnieje przez
+monotoniczność (i jest skończony, bo $I_R^0(x)\geq0$).
+Dla każdego ustalonego dostatecznie dużego $R_0$
+i wszystkich $j$ z $R_j\geq R_0$ zachodzi
+\[
+ I_{R_j}^0(x)=t_jx-\Lambda_{R_j}^0(t_j)
+ \leq t_jx-\Lambda_{R_0}^0(t_j).
+\]
+Przechodzimy do granicy wzdłuż wybranego podciągu
+przez ciągłość $\Lambda_{R_0}^0$, a następnie
+z $R_0\to\infty$. Dostajemy
+$\lim_R I_R^0(x)\leq t_*x-\Lambda(t_*)\leq I(x)$.
+Gdyby $\Lambda(t_*)=\infty$, prawa strona pierwszej
+nierówności byłaby $-\infty$ wbrew nieujemności
+granicy; zatem taki przypadek nie zachodzi.
+Wraz z odwrotną nierównością daje to żądaną
+zbieżność supremów. W szczególności $I(x)$
+jest skończone dla $x\in(a,b)$.
+Wracając do oszacowania dla $P_n(G)$ i biorąc
+$R\to\infty$, otrzymujemy dolną granicę $-I(x)$.
+
+\emph{Domknięcie dolnej nierówności na brzegu nośnika.}
+Jeżeli $x>b$ i $b$ jest skończone, to dla $t>0$
+$\Lambda(t)\leq tb$, więc $I(x)=\infty$ po przejściu
+z $t\to\infty$. Analogicznie $I(x)=\infty$ dla
+$x<a$. Brzegi nieskończone nie są punktami $\R$.
+Pozostaje ewentualny skończony brzeg $x=a$ albo $b$
+należący do $G$. Jeśli $I(x)=\infty$, nie daje on
+ostrzejszego ograniczenia. Jeśli $I(x)<\infty$,
+niech $m=\E X_1$. Mamy $a<m<b$: gdyby $m=a$
+dla skończonego $a$, nieujemna zmienna $X_1-a$
+miałaby średnią zero, więc rozkład byłby Diraca;
+dla $m=b$ argument jest analogiczny, a ścisła
+nierówność przy nieskończonym brzegu jest oczywista
+ze skończoności $m$. Dla $0<\eta<1$ punkt
+$x_\eta=(1-\eta)x+\eta m$ leży w $(a,b)$ i
+dla dostatecznie małego $\eta$ należy do $G$,
+ponieważ $x_\eta\to x$ i $G$ jest otwarty.
+Z wypukłości $I$ i $I(m)=0$ dostajemy
+$I(x_\eta)\leq(1-\eta)I(x)$. Wykazane już
+ograniczenie dolne dla $x_\eta$ daje zatem
+$\liminf_n n^{-1}\log P_n(G)\geq-I(x_\eta)
+\geq-(1-\eta)I(x)$. Przechodząc z $\eta\downarrow0$,
+otrzymujemy $-I(x)$ także na brzegu.
+Otrzymaliśmy tę dolną nierówność dla wszystkich
+$x\in G$ o skończonym $I(x)$, więc bierzemy
+supremum wartości $-I(x)$ w $G$; jeśli żadnego
+takiego punktu nie ma, dolne ograniczenie $-\infty$
+jest trywialne. Wraz z górnym oszacowaniem
+kończy to dowód.
+\end{proof}
+
+\begin{przyklad}[Trzy funkcje tempa Craméra]
+Dla $X\sim\Normal(\mu,\sigma^2)$, $\sigma^2>0$,
+mamy $\Lambda(t)=\mu t+\sigma^2 t^2/2$ z funkcji
+tworzącej momenty rozkładu normalnego
+(rozdział~\ref{ch:distributions}). Maksimum
+$t(x-\mu)-\sigma^2t^2/2$ jest w
+$t=(x-\mu)/\sigma^2$, dając
+$I(x)=(x-\mu)^2/(2\sigma^2)$ dla $x\in\R$.
+
+Dla $X\sim\operatorname{Bernoulli}(p)$, $0<p<1$,
+mamy $\Lambda(t)=\log(1-p+p e^t)$.
+Dla $x\in(0,1)$ pochodna wyrażenia
+$tx-\Lambda(t)$ zeruje się przy
+$e^t=x(1-p)/(p(1-x))$, a druga pochodna
+$-p(1-p)e^t/(1-p+p e^t)^2$ jest ujemna.
+Stąd
+\[
+ I(x)=x\log(x/p)+(1-x)\log((1-x)/(1-p)),
+ \qquad 0\leq x\leq1,
+\]
+z konwencją $0\log0=0$.
+Dla $x=0$ funkcja $-\Lambda(t)$ ma supremum
+$-\log(1-p)$ przy $t\to-\infty$.
+Dla $x=1$ funkcja $t-\Lambda(t)=
+-\log(p+(1-p)e^{-t})$ ma supremum $-\log p$
+przy $t\to\infty$. Poza $[0,1]$ funkcja tempa
+jest nieskończona, jak w dowodzie Craméra.
+
+Dla $X$ z rozkładem wykładniczym o parametrze
+$\lambda>0$ mamy $\Lambda(t)=-\log(1-t/\lambda)$
+dla $t<\lambda$ i $\Lambda(t)=\infty$ dla $t\geq\lambda$:
+wynika to z całki
+$\int_0^\infty\lambda e^{-(\lambda-t)y}\,\dd y$
+z dodatnią lub niedodatnią wartością $\lambda-t$.
+Dla $x>0$ pochodna $tx+\log(1-t/\lambda)$ wynosi
+$x-1/(\lambda-t)$, a druga pochodna jest ujemna.
+Maksimum osiągane jest przy $t=\lambda-1/x$.
+Zatem $I(x)=\lambda x-1-\log(\lambda x)$ dla $x>0$.
+Dla $x=0$ funkcja $\log(1-t/\lambda)$ dąży do
+$\infty$ przy $t\to-\infty$, a dla $x<0$ także
+$tx\to\infty$. Stąd $I(x)=\infty$ dla $x\leq0$.
+\end{przyklad}
+
+\begin{wniosek}[Dokładna stopa prawego ogona średniej]
+Przy założeniach twierdzenia Craméra, dla
+$\E X_1<a<\operatorname{ess\,sup}X_1$, zachodzi
+\[
+ \lim_{n\to\infty} n^{-1}\log\Prob(\overline X_n\geq a)
+ =-I(a).
+\]
+\end{wniosek}
+\begin{proof}
+Funkcja $I$ jest wypukła, nieujemna i zeruje się
+w $m=\E X_1$. Dla $a\leq x$ zapisujemy
+$a=(1-\theta)m+\theta x$, gdzie
+$\theta=(a-m)/(x-m)\in(0,1]$. Z wypukłości
+$I(a)\leq\theta I(x)\leq I(x)$, przy czym
+gdy $I(x)=\infty$, nierówność jest trywialna.
+Zatem $\inf_{x\geq a}I(x)=I(a)$.
+Punkt $a$ znajduje się we wnętrzu przedziału
+istotnego nośnika, gdzie dowód twierdzenia
+Craméra daje skończoność $I$. Skończona funkcja
+wypukła jest ciągła we wnętrzu dziedziny
+(por. \atlasref{AM1-26::ma1:thm:convex-local-lipschitz}
+{twierdzenie o lokalnej lipschitzowskości funkcji wypukłych}).
+Można więc wybrać $x>a$ z $x\downarrow a$ we
+wnętrzu nośnika i $I(x)\to I(a)$. Wynika stąd
+$\inf_{x>a}I(x)=I(a)$. Stosujemy górną nierówność
+dla domkniętej półprostej $[a,\infty)$ i dolną
+dla $(a,\infty)$ zawartej w zdarzeniu po lewej.
+\end{proof}
+
+\section{Zasada kontrakcji}
+
+\begin{twierdzenie}[Zasada kontrakcji dla dobrej funkcji tempa]
+\label{thm:rp1-21-contraction}
+Niech $Z_n$ będą zmiennymi losowymi o wartościach w
+przestrzeni metrycznej $E$, których rozkłady spełniają
+zasadę dużych odchyleń z prędkością $n$ i dobrą
+funkcją tempa $I$. Niech $F:E\to B$ będzie ciągłym
+odwzorowaniem w przestrzeń metryczną $B$.
+Wtedy $F(Z_n)$ spełniają zasadę dużych odchyleń
+z prędkością $n$ i dobrą funkcją tempa
+\[
+ J(b)=\inf\{I(x):x\in E,\ F(x)=b\}
+ \qquad(b\in B),
+\]
+z konwencją $\inf\varnothing=\infty$.
+\end{twierdzenie}
+\begin{proof}
+Dla skończonego $a\geq0$ mamy
+$\{b:J(b)\leq a\}=F(\{x:I(x)\leq a\})$.
+Inkluzja z prawej do lewej jest natychmiastowa.
+Jeżeli $J(b)\leq a$, to jest skończone. Z definicji
+infimum wybieramy $x_k$ z $F(x_k)=b$ i
+$I(x_k)\leq a+1/k$. Punkty leżą w zwartym
+zbiorze $\{I\leq a+1\}$, więc istnieje podciąg
+zbieżny do $x$. Z ciągłości $F(x)=b$,
+a z półciągłości z dołu $I(x)\leq a$.
+To daje inkluzję odwrotną. Zatem zbiory poziomicowe
+$J$ są zwartymi obrazami zbiorów zwartych.
+W przestrzeni metrycznej są domknięte, co daje
+również półciągłość z dołu $J$.
+
+Jeśli $G\subseteq B$ jest otwarty, jego przeciwobraz
+$F^{-1}(G)$ jest otwarty w $E$ i
+\[
+ \liminf_n n^{-1}\log\Prob(F(Z_n)\in G)
+ \geq-\inf_{x\in F^{-1}(G)}I(x)
+ =-\inf_{b\in G}J(b).
+\]
+Ostatnia równość wynika z rozpisania przeciwobrazu
+jako sumy włókien $F^{-1}(\{b\})$ dla $b\in G$.
+Dla domkniętego $C\subseteq B$ przeciwobraz jest
+domknięty i analogicznie otrzymujemy nierówność
+górną z tym samym kresem. To dowodzi tezy.
+\end{proof}
+
+\section{Entropia względna i empiryczne miary}
+
+Niech $E$ będzie przestrzenią polską z ustaloną zgodną
+metryką zupełną $d$ i borelowskim $\sigma$-ciałem.
+Zbiór miar probabilistycznych $\mathcal P(E)$ wyposażamy
+w topologię zbieżności wąskiej (słabej zbieżności praw),
+tj. najsłabszą topologię
+czyniącą ciągłymi funkcje
+$\rho\mapsto\int_E f(x)\,\dd\rho(x)$ dla wszystkich
+$f\in C_b(E,\R)$ (ograniczone funkcje ciągłe).
+Zadana topologia jest metryzowalna na $\mathcal P(E)$
+(\atlasref{ME-22::thm:prokhorov-22}{ME-22, twierdzenie
+Prochorowa i metryka słabej zbieżności}).
+Entropię względną dwóch miar probabilistycznych
+definiujemy zgodnie z ME-19
+(por. \atlasref{ME-19::thm:gibbs-19}{twierdzenie o jej nieujemności}):
+\[
+ D(\rho\Vert\mu)=
+ \begin{cases}
+ \displaystyle\int_E r(x)\log r(x)\,\dd\mu(x),
+         &\rho\ll\mu,\quad r=\dfrac{\dd\rho}{\dd\mu},\\
+ +\infty,&\rho\not\ll\mu.
+ \end{cases}
+\]
+Konwencja $0\log0=0$ zapewnia poprawne określenie
+całkowanej funkcji; jej część ujemna jest
+całkowalna, ponieważ $z\log z\geq-1/e$ dla $z\geq0$,
+a $\mu(E)=1$.
+
+\begin{lemat}[Wariacyjna charakterystyka entropii względnej]
+\label{lem:rp1-21-entropy-variational}
+Dla dowolnych $\rho,\mu\in\mathcal P(E)$ zachodzi
+\[
+ D(\rho\Vert\mu)=
+ \sup_{f\in C_b(E,\R)}
+ \left\{\int_E f(x)\,\dd\rho(x)
+       -\log\int_E e^{f(x)}\,\dd\mu(x)\right\}.
+\]
+\end{lemat}
+\begin{proof}
+Najpierw pokażemy równość dla supremum po wszystkich
+ograniczonych rzeczywistych funkcjach borelowskich $f$.
+Dla takiego $f$ liczba
+$Z_f=\int_E e^{f(x)}\,\dd\mu(x)$ jest skończona
+i ściśle dodatnia. Definiujemy miarę probabilistyczną
+$\mu_f$ przez gęstość $e^f/Z_f$ względem $\mu$.
+Miary $\mu_f$ i $\mu$ są równoważne.
+Jeżeli $D(\rho\Vert\mu)<\infty$, to $\rho\ll\mu$,
+$r=\dd\rho/\dd\mu$ i
+$\dd\rho/\dd\mu_f=r Z_f e^{-f}$.
+Z definicji entropii i całkowalności
+$\log r$ względem $\rho$ otrzymujemy
+\[
+ D(\rho\Vert\mu_f)
+ =D(\rho\Vert\mu)+\log Z_f-\int_E f(x)\,\dd\rho(x).
+\]
+Nieujemność lewej strony (ME-19, dokładny odsyłacz
+powyżej) daje oszacowanie wyrażenia wariacyjnego
+przez $D(\rho\Vert\mu)$. Jeżeli ta ostatnia liczba
+jest nieskończona, oszacowanie jest automatyczne.
+
+Jeśli $\rho\not\ll\mu$, to istnieje borelowski zbiór
+$A$ z $\mu(A)=0$, $\rho(A)>0$. Dla
+$f_m=m\chi_A$ ($m\geq1$) mamy
+$\int_E f_m(x)\,\dd\rho(x)=m\rho(A)$ i
+$Z_{f_m}=1$, więc supremum jest nieskończone.
+Jeśli $\rho\ll\mu$, wybieramy nieujemną skończoną
+$\mu$-p.w. wersję $r$ i modyfikujemy ją jako zero
+na ewentualnym mierzalnym zbiorze nieskończonych wartości.
+Niech
+$f_m(x)=\max(-m,\min(m,\log r(x)))$,
+z konwencją $\log0=-\infty$. Wszystkie $f_m$
+są ograniczone i borelowskie.
+Na zbiorze $\{r>0\}$ mają punktową granicę $\log r$,
+a $\rho(\{r=0\})=0$. Ich dodatnie części rosną
+do dodatniej części logarytmu, natomiast
+$\int_E(\log r(x))^-\,\dd\rho(x)
+=\int_{\{0<r<1\}}(-r(x)\log r(x))\,\dd\mu(x)
+\leq1/e$.
+Zatem przez zbieżność monotoniczną obu części i
+skończoność części ujemnej
+$\int_E f_m(x)\,\dd\rho(x)\to D(\rho\Vert\mu)$,
+również gdy granica wynosi $\infty$.
+Ponadto $e^{f_m(x)}\to r(x)$ $\mu$-p.w.,
+a $e^{f_m(x)}\leq1+r(x)$.
+Z twierdzenia o zbieżności zdominowanej
+$Z_{f_m}\to\int_E r(x)\,\dd\mu(x)=1$, zatem
+$\log Z_{f_m}\to0$. To dowodzi równości dla
+wszystkich ograniczonych funkcji borelowskich.
+
+Teraz aproksymujemy każdą taką funkcję przez
+funkcje ciągłe. Niech $\tau=\rho+\mu$, skończona
+miara borelowska na przestrzeni metrycznej $E$.
+Dla dowolnego borelowskiego $A$ i $\delta>0$
+regularność skończonych miar borelowskich
+(\atlasref{ME-20::thm:finite-metric-regular-20}{ME-20})
+daje domknięty $K\subseteq A$ i otwarty $O\supseteq A$
+z $\tau(O\setminus K)<\delta$. Jeśli $K=\varnothing$,
+bierzemy $g=0$ i $\tau(A)<\delta$; jeśli $O=E$,
+możemy wziąć $g=1$, bo $\tau(E\setminus A)<\delta$.
+W pozostałym przypadku określamy
+\[
+ g(x)=\frac{d(x,E\setminus O)}
+             {d(x,E\setminus O)+d(x,K)} .
+\]
+Funkcje odległości od niepustych zbiorów domkniętych
+są ciągłe i mianownik nie znika, bo
+$K$ oraz $E\setminus O$ są rozłączne.
+Mamy $0\leq g\leq1$, $g=1$ na $K$ i $g=0$
+poza $O$. Zatem
+$\int_E|g(x)-\chi_A(x)|\,\dd\tau(x)\leq\tau(O\setminus K)<\delta$.
+Funkcję borelowską $f$ o $|f|\leq M$ można
+jednostajnie aproksymować skończonymi funkcjami
+prostymi (przedziały wartości dzielimy na
+skończoną siatkę). Aproksymując ich indykatory
+powyższymi funkcjami ciągłymi i sumując,
+otrzymujemy funkcje ciągłe zbieżne do $f$ w $L^1(\tau)$.
+Po obcięciu do $[-M,M]$, które jest ciągłym
+odwzorowaniem nie zwiększającym odległości od $f$,
+otrzymujemy $f_k\in C_b(E,\R)$, $|f_k|\leq M$,
+$\int_E |f_k(x)-f(x)|\,\dd\tau(x)\to0$.
+Stąd $\int_E f_k(x)\,\dd\rho(x)\to\int_E f(x)\,\dd\rho(x)$.
+Na $[-M,M]$ funkcja wykładnicza jest $e^M$-Lipschitza
+z twierdzenia o wartości średniej, więc
+$\int_E e^{f_k(x)}\,\dd\mu(x)\to Z_f$.
+Ponieważ $Z_f\geq e^{-M}>0$, logarytmy także zbiegają.
+Wyrażenie wariacyjne dla dowolnej ograniczonej
+funkcji borelowskiej można zatem dowolnie dokładnie
+aproksymować wyrażeniem dla ograniczonej funkcji ciągłej.
+To daje żądaną równość supremów.
+\end{proof}
+
+\begin{wniosek}[Entropia jako dobra funkcja tempa]
+Dla ustalonej $\mu\in\mathcal P(E)$ funkcja
+$\rho\mapsto D(\rho\Vert\mu)$ jest dobrą funkcją
+tempa na $\mathcal P(E)$ ze słabą topologią.
+\end{wniosek}
+\begin{proof}
+Nieujemność wynika z ME-19. Z charakterystyki
+wariacyjnej jest to supremum funkcji ciągłych
+$\rho\mapsto\int_E f(x)\,\dd\rho(x)-\log Z_f$,
+a więc funkcja półciągła z dołu. Dla $a\geq0$
+niech $\mathcal K_a=\{\rho:D(\rho\Vert\mu)\leq a\}$.
+Pokażemy ciasność rodziny $\mathcal K_a$.
+Dla $\delta\in(0,1)$ z ciasności miary $\mu$
+na przestrzeni polskiej
+(\atlasref{ME-20::thm:polish-tight-20}{ME-20})
+wybieramy zwarty $K\subseteq E$ z $\mu(E\setminus K)\leq\delta$.
+Ze sprawdzonej wersji charakterystyki wariacyjnej
+dla ograniczonych funkcji borelowskich możemy
+użyć $f=t\chi_{E\setminus K}$, gdzie $t=\log(1/\delta)>0$.
+Wtedy
+$\int_E e^{f(x)}\,\dd\mu(x)=
+\mu(K)+e^t\mu(E\setminus K)\leq 2$.
+Dla $\rho\in\mathcal K_a$ dostajemy
+\[
+ t\rho(E\setminus K)-\log2\leq D(\rho\Vert\mu)\leq a,
+ \qquad
+ \rho(E\setminus K)\leq\frac{a+\log2}{\log(1/\delta)}.
+\]
+Prawa strona jest dowolnie mała przy małym $\delta$,
+jednostajnie w całej rodzinie. Zatem $\mathcal K_a$
+jest ciasna, a z półciągłości z dołu entropii jest
+słabo domknięta. Twierdzenie Prochorowa
+(\atlasref{ME-22::thm:prokhorov-22}{ME-22})
+na przestrzeni polskiej daje jej zwartość.
+\end{proof}
+
+\section{Twierdzenie Sanova}
+
+\begin{definicja}[Miara empiryczna]
+Dla $n\geq1$ i zmiennych $X_1,\ldots,X_n$ o wartościach w $E$
+definiujemy
+$L_n=n^{-1}\sum_{k=1}^n\delta_{X_k}\in\mathcal P(E)$.
+Jako odwzorowanie $E^n\to\mathcal P(E)$ w słabej
+topologii jest ono ciągłe: dla każdego $f\in C_b(E,\R)$
+jego złożenie z ewaluacją
+$\rho\mapsto\int_Ef(x)\,\dd\rho(x)$ jest ciągłą
+funkcją $n^{-1}\sum_k f(x_k)$.
+W szczególności miara empiryczna jest zmienną losową
+o wartościach w $\mathcal P(E)$ wyposażonej w
+borelowskie $\sigma$-ciało słabej topologii.
+\end{definicja}
+
+\begin{twierdzenie}[Twierdzenie Sanova]
+\label{thm:rp1-21-sanov}
+Niech $(X_k)_{k\geq1}$ będą niezależnymi jednakowo
+rozłożonymi zmiennymi o wartościach w przestrzeni
+polskiej $E$, o wspólnym rozkładzie borelowskim $\mu$.
+Miary empiryczne $L_n$ spełniają na $\mathcal P(E)$
+ze słabą topologią zasadę dużych odchyleń
+z prędkością $n$ i dobrą funkcją tempa
+$D(\rho\Vert\mu)$.
+\end{twierdzenie}
+\begin{proof}
+Dobroć funkcji tempa została wykazana w poprzednim
+wniosku. Niech $P_n=\Law(L_n)$.
+
+\emph{Górna nierówność na zbiorach zwartych.}
+Dla $f\in C_b(E,\R)$ niech
+$D_f(\rho)=\int_Ef(x)\,\dd\rho(x)
+               -\log\int_Ee^{f(x)}\,\dd\mu(x)$.
+Z niezależności
+\[
+ \E\exp(n D_f(L_n))
+ =\frac{\E e^{\sum_{k=1}^n f(X_k)}}
+        {\left(\int_Ee^{f(x)}\,\dd\mu(x)\right)^n}=1.
+\]
+Nierówność Markowa daje
+$\Prob(D_f(L_n)>a)\leq e^{-na}$ dla każdego
+$a\in\R$.
+Niech $K\subseteq\mathcal P(E)$ będzie zwarty
+i $a<\inf_{\rho\in K} D(\rho\Vert\mu)$.
+Dla każdej $\rho\in K$ z charakterystyki
+wariacyjnej istnieje $f_\rho\in C_b(E,\R)$
+z $D_{f_\rho}(\rho)>a$.
+Zbiory $\{\xi:D_{f_\rho}(\xi)>a\}$ są słabo otwarte,
+ponieważ $D_{f_\rho}$ jest ciągła. Pokrywają $K$,
+więc istnieje skończone podpokrycie o liczbie
+elementów $m$. Otrzymujemy
+$P_n(K)\leq m e^{-na}$ i
+$\limsup_n n^{-1}\log P_n(K)\leq-a$.
+Dowolność $a<\inf_KD$ daje żądane ograniczenie
+dla zwartych zbiorów, również przy nieskończonym
+kresie dolnym i zbiorze pustym.
+
+\emph{Wykładnicza ciasność miar empirycznych.}
+Ustalmy $A>0$. Dla każdego $j\geq1$ wybieramy
+zwarty $K_j\subseteq E$ taki, że
+$\mu(E\setminus K_j)\leq e^{-t_j}$,
+gdzie $t_j=j(A+j+\log2)>0$.
+Jest to możliwe z ciasności $\mu$.
+Niech
+\[
+ \mathcal K=\{\rho\in\mathcal P(E):
+                   \rho(E\setminus K_j)\leq1/j
+                   \text{ dla każdego }j\geq1\}.
+\]
+Każdy zbiór $E\setminus K_j$ jest otwarty
+i z \atlasref{ME-22::thm:portmanteau-22}
+{twierdzenia Portmanteau}
+funkcja $\rho\mapsto\rho(E\setminus K_j)$ jest
+półciągła z dołu dla słabej zbieżności; z metryzowalności
+topologii wynika półciągłość z dołu topologiczna.
+Zatem $\mathcal K$ jest domknięta.
+Jest też ciasna, bo dla każdego $\varepsilon>0$
+wystarczy wybrać $j$ z $1/j<\varepsilon$,
+a wtedy wspólny zwarty $K_j$ pozostawia poza sobą
+masę co najwyżej $1/j$ dla wszystkich $\rho\in\mathcal K$.
+Twierdzenie Prochorowa daje zwartość $\mathcal K$.
+
+Dla ustalonego $j$ niech $p_j=\mu(E\setminus K_j)$.
+Wartość $nL_n(E\setminus K_j)$ jest sumą $n$ niezależnych
+indykatorów, każdy o średniej $p_j$. Nierówność Markowa
+z parametrem $t_j$ daje
+\[
+ \begin{aligned}
+ P_n(\{\rho:\rho(E\setminus K_j)>1/j\})
+ &\leq e^{-nt_j/j}(1-p_j+p_j e^{t_j})^n\\
+ &\leq e^{-nt_j/j}2^n=e^{-n(A+j)},
+ \end{aligned}
+\]
+gdyż $p_j\leq e^{-t_j}$.
+Sumujemy po $j\geq1$, uzyskując
+$P_n(\mathcal P(E)\setminus\mathcal K)
+\leq e^{-nA}e^{-n}/(1-e^{-n})$.
+W konsekwencji
+$\limsup_n n^{-1}\log P_n(\mathcal P(E)\setminus\mathcal K)
+\leq-A$. To dowodzi wykładniczej ciasności.
+Z lematu~\ref{lem:rp1-21-exponential-tight}
+otrzymujemy górną nierówność dla dowolnego
+domkniętego zbioru.
+
+\emph{Dolna nierówność.}
+Niech $G\subseteq\mathcal P(E)$ będzie słabo otwarty
+oraz $\rho\in G$ z $D(\rho\Vert\mu)<\infty$.
+Wówczas $\rho\ll\mu$ z pochodną $r=\dd\rho/\dd\mu$.
+Przyjmujemy mierzalną nieujemną skończoną wersję $r$,
+modyfikując ją na mierzalnym zbiorze $\mu$-zerowym,
+jeśli trzeba. Dla $Y_1,\ldots,Y_n$ niezależnych
+o prawie $\rho$ mamy $r(Y_i)>0$ p.n. i
+$\log r(Y_i)\in L^1$ (definiujemy logarytm jako zero
+na zbiorze $r(Y_i)=0$, który ma $\rho$-miarę zero): część ujemna ma średnią
+nie większą niż $1/e$ (jak w dowodzie
+lematu~\ref{lem:rp1-21-entropy-variational}), a
+skończoność $D$ zapewnia całkowalność części dodatniej.
+Zatem dla dowolnego $\delta>0$ słabe prawo wielkich
+liczb daje
+\[
+ \rho^{\otimes n}\left(
+ \frac1n\sum_{k=1}^n\log r(Y_k)\leq D(\rho\Vert\mu)+\delta
+                       \right)\longrightarrow1 ,
+\]
+gdzie zdarzenie rozumiemy na zbiorze, na którym
+wszystkie $r(Y_k)$ są ściśle dodatnie.
+
+Ze słabej otwartości $G$ istnieją
+$f_1,\ldots,f_m\in C_b(E,\R)$ oraz $\eta>0$,
+takie że
+\[
+ \left\{\xi:\left|\int_E f_j(x)\,\dd\xi(x)
+                     -\int_E f_j(x)\,\dd\rho(x)\right|<\eta
+                \text{ dla }1\leq j\leq m\right\}\subseteq G.
+\]
+Taka rodzina tworzy bazę otoczeń przez definicję
+słabej topologii; różne dodatnie promienie można
+zastąpić ich minimum. Gdy $Y_k$ mają prawo $\rho$,
+każda średnia $n^{-1}\sum_{k=1}^n f_j(Y_k)$
+zbiega według prawdopodobieństwa do
+$\int_E f_j(x)\,\dd\rho(x)$ z WPWL dla zmiennych
+ograniczonych. Z sumowania prawdopodobieństw
+dla skończenie wielu $j$ wynika więc
+$\rho^{\otimes n}(\{L_n\in G\})\to1$,
+gdzie $L_n$ jest teraz miarą empiryczną współrzędnych
+produktowych, nie zmieniając jej reguły definicji.
+
+Niech $A_n\subseteq E^n$ będzie przecięciem tego
+ostatniego zdarzenia i zdarzenia
+$\{r(Y_k)>0\text{ dla wszystkich }k,
+\sum_k\log r(Y_k)\leq n(D(\rho\Vert\mu)+\delta)\}$,
+z $Y_k$ oznaczającymi współrzędne na produkcie.
+Mamy $\rho^{\otimes n}(A_n)\to1$.
+Pochodna $\rho^{\otimes n}$ względem $\mu^{\otimes n}$
+wynosi $\prod_{k=1}^n r(y_k)$:
+wynika to przez całkowanie na prostokątach i
+jednoznaczność miar probabilistycznych.
+Na $A_n$ pochodna jest ograniczona z góry przez
+$\exp(n(D(\rho\Vert\mu)+\delta))$, więc
+\[
+ \begin{aligned}
+ \rho^{\otimes n}(A_n)
+ &=\int_{A_n}\prod_{k=1}^n r(y_k)\,
+                      \dd\mu^{\otimes n}(y_1,\ldots,y_n)\\
+ &\leq e^{n(D(\rho\Vert\mu)+\delta)}\mu^{\otimes n}(A_n)
+ \leq e^{n(D(\rho\Vert\mu)+\delta)}P_n(G).
+ \end{aligned}
+\]
+Wynika stąd
+$\liminf_n n^{-1}\log P_n(G)\geq-D(\rho\Vert\mu)-\delta$,
+bo $\rho^{\otimes n}(A_n)\to1$.
+Przechodzimy z $\delta\downarrow0$ oraz bierzemy
+supremum po wszystkich takich $\rho\in G$.
+Jeśli w $G$ nie ma żadnej miary o skończonej
+entropii, żądana dolna nierówność jest trywialna.
+Otrzymujemy pełną zasadę dużych odchyleń.
+\end{proof}
+
+\section{Metoda typów na skończonej przestrzeni}
+
+\begin{stwierdzenie}[Dokładne oszacowanie prawdopodobieństwa typu]
+\label{prop:rp1-21-types}
+Niech $E=\{1,\ldots,d\}$ z całkowitym $d\geq1$ i pełnym
+$\sigma$-ciałem, $p=(p_1,\ldots,p_d)$ rozkładem
+na $E$, a $X_1,\ldots,X_n$ niezależną próbą ($n\geq1$) o tym
+rozkładzie. Miara empiryczna jest wektorem
+$L_n=(n_1/n,\ldots,n_d/n)$, gdzie $n_j$ zlicza
+obserwacje równe $j$. Dla dowolnego
+$q=(k_1/n,\ldots,k_d/n)$, $k_i\in\N_0$,
+$\sum_i k_i=n$, zachodzi
+\[
+ (n+1)^{-d}e^{-nD(q\Vert p)}
+ \leq\Prob(L_n=q)\leq e^{-nD(q\Vert p)},
+\]
+gdzie $D(q\Vert p)=\sum_{i:q_i>0}q_i\log(q_i/p_i)$,
+a $D(q\Vert p)=\infty$, jeśli $q_i>0=p_i$ dla
+pewnego $i$ (i $e^{-\infty}=0$).
+\end{stwierdzenie}
+\begin{proof}
+Jeśli $q_i>0=p_i$, zdarzenie typu $q$ jest niemożliwe
+p.n. i obie nierówności są równościami z zerem.
+Zakładamy, że $p_i>0$ wszędzie tam, gdzie $q_i>0$.
+Z formuły wielomianowej,
+\[
+ \Prob_p(L_n=q)=\frac{n!}{\prod_i k_i!}
+                          \prod_{i=1}^d p_i^{k_i},
+\]
+gdzie czynniki z $k_i=0$ przyjmujemy równe jeden.
+Analogicznie dla próby o rozkładzie $q$.
+Iloraz obu prawdopodobieństw jest dodatni i równy
+$\prod_{i:k_i>0}(p_i/q_i)^{k_i}=e^{-nD(q\Vert p)}$.
+Wystarczy zatem udowodnić
+$(n+1)^{-d}\leq\Prob_q(L_n=q)\leq1$.
+Prawa nierówność wynika z aksjomatu prawdopodobieństwa.
+Dla lewej wykażemy, że typ $q$ jest jednym z
+najbardziej prawdopodobnych typów przy prawie $q$.
+Niech $(l_1,\ldots,l_d)$ będzie dowolnym wektorem
+nieujemnych liczebności o sumie $n$. Jeśli
+$l_i>0=k_i$, to typ $l/n$ ma prawdopodobieństwo
+zero przy rozkładzie $q$. W pozostałych przypadkach,
+po skróceniu czynników $n^{-n}$,
+\[
+ \frac{\Prob_q(L_n=l/n)}{\Prob_q(L_n=q)}
+ =\prod_{i:k_i>0} k_i^{l_i-k_i}\frac{k_i!}{l_i!}.
+\]
+Dla $l_i>k_i$ odpowiedni czynnik jest iloczynem
+$\prod_{j=k_i+1}^{l_i} k_i/j\leq1$.
+Dla $l_i<k_i$ jest iloczynem
+$\prod_{j=l_i+1}^{k_i} j/k_i\leq1$.
+Dla równości indeksów wynosi jeden. Zatem wszystkie
+typy mają prawdopodobieństwo nie większe niż typ $q$.
+Możliwych wektorów liczebności jest co najwyżej
+$(n+1)^d$ (każda współrzędna należy do $\{0,\ldots,n\}$).
+Ponieważ suma ich prawdopodobieństw wynosi jeden,
+mamy $1\leq(n+1)^d\Prob_q(L_n=q)$.
+Łącząc z ilorazem, otrzymujemy tezę.
+\end{proof}
+
+\begin{przyklad}[Sanov dla częstości Bernoulliego]
+Dla rozkładu $p=(p,1-p)$ z $0<p<1$ typ wyznacza
+częstość sukcesów $q=k/n$. Poprzednie stwierdzenie daje
+\[
+ (n+1)^{-2} e^{-nd(q\mid p)}
+ \leq \Prob\left(\frac1n\sum_{i=1}^n X_i=q\right)
+ \leq e^{-nd(q\mid p)},
+\]
+gdzie $X_i\in\{0,1\}$ mają parametr $p$ oraz
+$d(q\mid p)=q\log(q/p)+(1-q)\log((1-q)/(1-p))$.
+Dla ciągu częstości kratowych $q_n=k_n/n\to q\in[0,1]$
+funkcja $d(q\mid p)$ jest ciągła w $q$ również na
+brzegu dzięki $0\log0=0$. Po zlogarytmowaniu oszacowań
+i podzieleniu przez $n$ otrzymujemy
+\[
+ \lim_n n^{-1}\log\Prob\left(n^{-1}\sum_iX_i=q_n\right)
+            =-d(q\mid p),
+\]
+ponieważ $2\log(n+1)/n\to0$. Jest to konkretna
+lokalna asymptotyka wykładnicza na skończonej
+przestrzeni stanów, zgodna z obliczoną wcześniej
+funkcją tempa Craméra.
+\end{przyklad}
+
+\begin{wniosek}[Od miar empirycznych do średnich funkcji ograniczonych]
+W założeniach twierdzenia Sanova niech
+$f:E\to\R$ będzie ograniczoną funkcją ciągłą.
+Wtedy średnie $n^{-1}\sum_{k=1}^n f(X_k)$ spełniają
+zasadę dużych odchyleń z dobrą funkcją tempa
+\[
+ J(a)=\inf\left\{D(\rho\Vert\mu):
+       \rho\in\mathcal P(E),\ \int_E f(x)\,\dd\rho(x)=a\right\},
+ \qquad a\in\R.
+\]
+\end{wniosek}
+\begin{proof}
+Odwzorowanie $F:\mathcal P(E)\to\R$,
+$F(\rho)=\int_E f(x)\,\dd\rho(x)$, jest ciągłe
+z definicji słabej topologii. Ponadto
+$F(L_n)=n^{-1}\sum_{k=1}^n f(X_k)$ punktowo.
+Stosujemy zasadę kontrakcji
+z twierdzenia~\ref{thm:rp1-21-contraction}
+do zasady dużych odchyleń Sanova.
+\end{proof}
+
+\begin{uwaga}[Co różni oba twierdzenia]
+Dla nieograniczonej funkcji $f$, nawet $f(x)=x$
+na $\R$, odwzorowanie $\rho\mapsto\int_\R x\,\dd\rho(x)$
+nie musi być ciągłe w słabej topologii (lub może
+nie być skończone). Na przykład dla
+$\rho_n=(1-1/n)\delta_0+(1/n)\delta_{n^2}$ mamy
+$\rho_n\to\delta_0$ słabo, bo całki dowolnej
+ograniczonej ciągłej funkcji różnią się od $f(0)$
+co do modułu o co najwyżej $2\|f\|_\infty/n$,
+natomiast $\int_\R x\,\dd\rho_n(x)=n$.
+Nie można zatem bez dodatkowej argumentacji
+wyprowadzić ogólnego twierdzenia Craméra przez
+samo zastosowanie zasady kontrakcji do Sanova.
+W twierdzeniu Craméra właściwe warunki
+wykładniczych momentów zapewniają odrębny pełny dowód.
+\end{uwaga}

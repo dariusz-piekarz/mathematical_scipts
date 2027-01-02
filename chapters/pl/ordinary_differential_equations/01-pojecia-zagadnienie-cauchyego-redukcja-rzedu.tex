@@ -1,0 +1,817 @@
+\chapter{Pojęcia podstawowe, zagadnienie Cauchy'ego i redukcja rzędu}
+\label{rrz:ch:foundations}
+
+Równanie różniczkowe zwyczajne opisuje zależność między
+nieznaną funkcją jednej zmiennej rzeczywistej i jej pochodnymi.
+Zamiast podać cały przebieg funkcji, narzucamy warunek na
+sposób jej zmiany. Z takiego warunku, wraz z danymi
+początkowymi albo brzegowymi, próbujemy odtworzyć funkcję.
+
+W tym skrypcie będziemy oddzielać trzy pytania:
+czy rozwiązanie istnieje, czy jest jednoznaczne i jakie
+ma własności. Jawny wzór jest tylko jednym ze sposobów
+odpowiedzi. Często istotniejsze są przedział istnienia,
+stabilność, zachowanie w nieskończoności i dokładność
+przybliżenia numerycznego. Ujęcie to łączy klasyczne
+metody rozwiązywania równań z analizą jakościową
+układów dynamicznych.
+
+Przyjmujemy $\mathbb N=\{1,2,\ldots\}$,
+$\mathbb N_0=\{0,1,2,\ldots\}$. Miara Lebesgue'a
+na $\R$ to $\lambda_1$, a na $\R^m$ to $\lambda_m$.
+W klasycznej teorii stosujemy całki Riemanna (składowo
+w przypadku funkcji wektorowych), z zapisem $\mathrm dt$
+dla zmiennej $t$. Gdy końce całkowania są osobliwe
+lub nieskończone, używamy właściwie określonych całek
+niewłaściwych Riemanna. Jeżeli potrzebna jest całka
+Lebesgue’a, wskazujemy ją jawnie przez miarę, np.
+$\mathrm d\lambda_1(t)$. W żadnym z tych zapisów nie
+pomijamy granic, zmiennej ani różniczki.
+Na $\R^n$ i $\C^n$ domyślnie używamy normy euklidesowej
+$\|\cdot\|$, a na macierzach i odwzorowaniach liniowych
+odpowiadającej normy operatorowej, chyba że podano inną
+normę. Dla skalara jest to moduł. W zespolonej przestrzeni
+wyposażonej w iloczyn skalarny jest on liniowy w drugim
+argumencie. Zapis $C^k(D;E)$ oznacza funkcje $k$ razy
+w sposób ciągły różniczkowalne na dziedzinie $D$ o
+wartościach w $E$ (na przedziale domkniętym pochodne
+na końcach rozumiemy jednostronnie). Zapis $AC([a,b];E)$
+oznacza funkcje bezwzględnie ciągłe na $[a,b]$ o wartościach w $E$.
+
+\section{Równanie różniczkowe i jego dziedzina}
+\begin{definicja}[Równanie jawne pierwszego rzędu]
+\label{rrz:def:explicit-first}
+Niech $m\in\mathbb N$, $U\subset\R\times\R^m$
+będzie zbiorem otwartym i $f:U\to\R^m$ odwzorowaniem
+ciągłym. Równaniem różniczkowym zwyczajnym pierwszego
+rzędu w postaci jawnej nazywamy zależność
+\[
+  x'(t)=f(t,x(t)).
+\]
+Klasycznym rozwiązaniem na niepustym otwartym
+przedziale $I\subset\R$ nazywamy funkcję
+$x\in C^1(I;\R^m)$ taką, że dla każdego $t\in I$
+$(t,x(t))\in U$ oraz $x'(t)=f(t,x(t))$.
+\end{definicja}
+
+Przy $m=1$ mówimy o równaniu skalarnym,
+a przy $m>1$ o układzie $m$ równań skalarnych:
+jeżeli $x=(x_1,\ldots,x_m)$ i $f=(f_1,\ldots,f_m)$,
+to zależność ma postać
+\[
+ x_i'(t)=f_i(t,x_1(t),\ldots,x_m(t)),
+ \qquad i=1,\ldots,m.
+\]
+Zmienne $x_i$ mogą być wzajemnie sprzężone;
+w szczególności nie zawsze wystarcza rozwiązać
+każde równanie oddzielnie. Dziedzina $U$ jest
+częścią danych równania: nawet jeśli wzór na
+$f$ można przedłużyć poza $U$, dla pierwotnego
+zagadnienia żądamy $(t,x(t))\in U$.
+
+Jeśli rozwiązanie nazywamy rozwiązaniem na
+przedziale domkniętym jednostronnie lub obustronnie,
+rozumiemy funkcję klasy $C^1$ we wnętrzu przedziału,
+ciągłą również w końcach należących do przedziału,
+z ciągłym przedłużeniem pochodnej do tych końców,
+zgodnym z odpowiednimi pochodnymi jednostronnymi.
+Równanie i warunek dziedziny obowiązują wtedy
+także w należących do przedziału końcach. Analogicznie $C^k$ na takim przedziale oznacza klasę $C^k$ we wnętrzu wraz z ciągłymi jednostronnymi przedłużeniami wszystkich pochodnych do rzędu $k$.
+
+\begin{przyklad}[Znaczenie dziedziny równania]
+\label{rrz:ex:domain}
+Dla $U=\R\times(0,\infty)$ i $f(t,y)=1/y$
+równanie skalarne ma postać $y'=1/y$.
+Funkcja $y(t)=\sqrt{1+2t}$ na $(-1/2,\infty)$
+jest rozwiązaniem: jej wartości są dodatnie,
+a $y'(t)=(1+2t)^{-1/2}=1/y(t)$.
+Funkcja $-\sqrt{1+2t}$ nie jest rozwiązaniem
+tego zagadnienia, mimo że formalnie spełnia
+równanie z tym samym wzorem na prawą stronę,
+bo jej wykres nie jest zawarty w $U$. W chwili
+$t=-1/2$ pierwsza funkcja dąży do zera,
+czyli do brzegu dziedziny.
+Nie można jej przedłużyć jako ciągłego
+rozwiązania z wartościami w $(0,\infty)$
+na otwarty przedział zawierający $-1/2$.
+\end{przyklad}
+
+\begin{definicja}[Równanie wyższego rzędu]
+\label{rrz:def:higher-order}
+Niech $k,m\in\mathbb N$, $U_k\subset\R\times(\R^m)^k$
+będzie otwarty i $F:U_k\to\R^m$ ciągły.
+Równaniem jawnym rzędu $k$ nazywamy
+\[
+ y^{(k)}(t)=F(t,y(t),y'(t),\ldots,y^{(k-1)}(t)).
+\]
+Rozwiązanie to funkcja $y\in C^k(I;\R^m)$
+na niepustym otwartym przedziale $I\subset\R$,
+której dane $(t,y(t),\ldots,y^{(k-1)}(t))$ dla
+każdego $t\in I$ należą do $U_k$ i dla której
+zachodzi wypisana równość.
+\end{definicja}
+
+Rząd jest najwyższym rzędem pochodnej
+rzeczywiście występującej w równaniu.
+Nie należy go mylić z wymiarem przestrzeni
+wartości $y$. Na przykład równanie
+$y''+y=0$ dla funkcji rzeczywistej jest
+równaniem skalarnym drugiego rzędu,
+a $x_1'=x_2$, $x_2'=-x_1$ jest układem
+dwóch równań pierwszego rzędu.
+
+Dla $k,m\in\mathbb N$ ogólnie równanie może być podane w postaci
+niejawnej $G(t,y,y',\ldots,y^{(k)})=0$, gdzie
+$G:W\to\R^q$ jest określone na otwartym
+$W\subset\R\times(\R^m)^{k+1}$, $q\in\mathbb N$.
+Rozwiązanie klasy $C^k$ na przedziale $I$ musi mieć wszystkie
+argumenty $G$ w $W$ i zerować $G$ w każdym
+punkcie rozpatrywanego przedziału.
+Jeżeli $q\ne m$, pochodna względem ostatniej zmiennej, o ile istnieje, jest odwzorowaniem liniowym między przestrzeniami różnych wymiarów, więc nie możemy bezpośrednio zastosować twierdzenia o funkcji uwikłanej w poniższej postaci.
+Równanie niejawne może określać kilka różnych
+gałęzi ostatniej pochodnej albo wcale jej
+nie określać w sposób jednoznaczny.
+
+\begin{stwierdzenie}[Lokalna postać jawna]
+\label{rrz:prop:implicit-explicit}
+Niech $q=m$, $G\in C^1(W;\R^m)$ i niech
+$(t_0,z_0,\ldots,z_k)\in W$ spełnia
+$G(t_0,z_0,\ldots,z_k)=0$.
+Jeżeli pochodna cząstkowa $D_{z_k}G$ w tym
+punkcie jest odwracalnym odwzorowaniem
+liniowym $\R^m\to\R^m$, to w odpowiednio
+małym otoczeniu tego punktu równanie
+$G(t,w_0,\ldots,w_k)=0$ jest równoważne
+$w_k=F(t,w_0,\ldots,w_{k-1})$ dla pewnego
+odwzorowania $F$ klasy $C^1$.
+\end{stwierdzenie}
+\begin{proof}
+Dzielimy argumenty na $a=(t,w_0,\ldots,w_{k-1})$
+oraz $b=w_k$. Piszemy
+\[
+ a_0=(t_0,z_0,\ldots,z_{k-1}),\qquad b_0=z_k.
+\]
+Punkt $(a_0,b_0)$ leży w otwartym zbiorze $W$,
+$G(a_0,b_0)=0$, a $D_bG(a_0,b_0)$ jest odwracalne.
+Jego odwrotność jest ciągła, ponieważ przestrzeń
+jest skończonego wymiaru. Stosujemy
+\atlasref{RTPC-18::thm:implicit15}{twierdzenie o funkcji uwikłanej}:
+istnieją otwarte otoczenia
+$V\subset\R\times(\R^m)^k$ punktu $a_0$
+i $Z\subset\R^m$ punktu $b_0$, o $V\times Z\subset W$,
+i funkcja $F:V\to Z$ klasy $C^1$ taka, że
+dla $(a,b)\in V\times Z$ zachodzi
+$G(a,b)=0$ wtedy i tylko wtedy, gdy $b=F(a)$.
+Po podstawieniu danych pochodnych funkcji $y$
+otrzymujemy wskazaną równoważność.
+Nie orzekamy nic o rozwiązaniach, których
+pochodne nie mieszczą się w tych otoczeniach.
+\end{proof}
+
+\begin{przyklad}[Dwie gałęzie i punkt osobliwy]
+\label{rrz:ex:implicit-branches}
+Równanie niejawne $(y')^2=y$ odpowiada
+$G(t,y,p)=p^2-y$ na $\R^3$.
+Dla $y>0$ mamy dwie możliwości
+$p=\sqrt y$ oraz $p=-\sqrt y$.
+Pochodna względem $p$ wynosi $2p$, więc
+przy każdej z nich z osobna działa
+\ref{rrz:prop:implicit-explicit}.
+W punkcie $(t,y,p)=(0,0,0)$ pochodna $D_pG$
+zanika; warunek twierdzenia nie jest spełniony.
+Rzeczywiście funkcje $y_0(t)=0$ oraz
+\[
+ y_1(t)=
+ \begin{cases}
+ 0,&t\le0,\\
+ t^2/4,&t>0
+ \end{cases}
+\]
+są różnymi rozwiązaniami klasy $C^1(\R)$
+z tą samą wartością $y(0)=0$ i
+pochodną $y'(0)=0$.
+Dla $t>0$ mamy $(y_1'(t))^2=(t/2)^2=t^2/4=y_1(t)$,
+dla $t<0$ obie strony są zerowe, w zerze
+pochodna istnieje i jest równa zero
+z obu stron. W szczególności formalne
+wybiórcze użycie jednego pierwiastka
+może pominąć część rozwiązań.
+\end{przyklad}
+
+\section{Równania liniowe, nieliniowe i autonomiczne}
+\begin{definicja}[Liniowe równanie różniczkowe]
+\label{rrz:def:linear}
+Niech $I\subset\R$ będzie niepustym otwartym
+przedziałem, $k,m\in\mathbb N$, a funkcje
+$A_j:I\to M_m(\R)$ dla $j=0,\ldots,k$ oraz
+$g:I\to\R^m$ niech będą ciągłe, gdzie $M_m(\R)$ oznacza przestrzeń rzeczywistych macierzy $m\times m$.
+Równanie
+\[
+ \sum_{j=0}^kA_j(t)y^{(j)}(t)=g(t),
+ \qquad t\in I,
+\]
+gdzie $y^{(0)}=y$, nazywamy liniowym rzędu co najwyżej $k$; dokładnie rzędu $k$, gdy $A_k$ nie jest identycznie zerowa na $I$. Jeśli wszystkie współczynniki przy pochodnych znikają identycznie, pozostaje równanie algebraiczne.
+Jest jednorodne, gdy $g=0$ na $I$.
+Jeżeli $A_k(t)$ jest odwracalna dla każdego
+$t\in I$, to równanie ma postać jawną rzędu $k$.
+\end{definicja}
+Przy odwracalnym $A_k(t)$ wykonujemy
+mnożenie przez $A_k(t)^{-1}$ i otrzymujemy
+\[
+ y^{(k)}=A_k(t)^{-1}
+        \left(g(t)-\sum_{j=0}^{k-1}A_j(t)y^{(j)}\right).
+\]
+Ciągłość odwrotności macierzy na zbiorze
+macierzy odwracalnych wynika ze wzoru
+macierzy dołączonej dzielonej przez wyznacznik.
+Jeżeli macierz $A_k(t)$ jest osobliwa w pewnym punkcie,
+to ten krok nie jest dozwolony.
+
+\begin{stwierdzenie}[Zasada superpozycji]
+\label{rrz:prop:superposition}
+Dla równania liniowego na $I$ zbiór rozwiązań
+jednorodnych $\mathcal S_0\subset C^k(I;\R^m)$
+jest przestrzenią liniową. Jeżeli istnieje
+rozwiązanie $y_p$ równania niejednorodnego,
+to zbiór jego wszystkich rozwiązań jest
+zbiorem afinicznym $y_p+\mathcal S_0$.
+\end{stwierdzenie}
+\begin{proof}
+Odwzorowanie
+$L:C^k(I;\R^m)\to C(I;\R^m)$,
+$Ly=\sum_{j=0}^k A_j y^{(j)}$,
+jest liniowe, bo różniczkowanie i mnożenie
+przez ustalone w każdym punkcie macierze
+są liniowe. Mamy $\mathcal S_0=\ker L$,
+więc jest podprzestrzenią.
+Dla dowolnego $y$ z $Ly=g=Ly_p$ zachodzi
+$L(y-y_p)=0$, więc $y\in y_p+\mathcal S_0$.
+Odwrotnie, dla $z\in\mathcal S_0$
+mamy $L(y_p+z)=g+0=g$. To dowodzi
+równości obu zbiorów.
+\end{proof}
+
+\begin{przyklad}
+Równanie $y'+t y=\sin t$ jest liniowe
+niejednorodne, z ciągłymi współczynnikami.
+Równanie $y'=y^2+t$ jest nieliniowe:
+dla ustalonego $t$ funkcja $y\mapsto y^2+t$
+nie jest afiniczna w zmiennej $y$.
+W szczególności dla równania $y'=y^2$
+funkcja $y(t)=(1-t)^{-1}$ na $(-\infty,1)$
+jest rozwiązaniem, ale $2y$ nim nie jest,
+bo $(2y)'=2y^2$, natomiast $(2y)^2=4y^2$.
+Zasada superpozycji nie przenosi się więc
+na równanie nieliniowe.
+\end{przyklad}
+
+\begin{definicja}[Równanie autonomiczne]
+\label{rrz:def:autonomous}
+Jeżeli prawa strona nie zależy bezpośrednio
+od czasu, czyli dziedziną jest $U=\R\times V$ dla otwartego $V\subset\R^m$ i mamy ciągłe $f:V\to\R^m$ oraz równanie
+$x'=f(x)$, mówimy o równaniu autonomicznym.
+Punkt $a\in V$ jest punktem równowagi,
+jeżeli $f(a)=0$.
+\end{definicja}
+Wtedy równowagi odpowiadają rozwiązaniom
+stałym $x(t)=a$. Równanie autonomiczne
+jest niezmiennicze względem przesunięć czasu:
+jeżeli $x:I\to V$ jest rozwiązaniem i
+$c\in\R$, to $x_c:I-c\to V$, $x_c(t)=x(t+c)$,
+gdzie $I-c=\{t\in\R:t+c\in I\}$,
+spełnia $x_c'(t)=x'(t+c)=f(x(t+c))=f(x_c(t))$.
+Dla ogólnego równania $x'=f(t,x)$
+taka własność nie musi zachodzić, ponieważ
+po przesunięciu czasu otrzymujemy
+$f(t+c,x_c(t))$, niekoniecznie $f(t,x_c(t))$.
+
+\begin{stwierdzenie}[Autonomiczne rozszerzenie]
+\label{rrz:prop:autonomous-extension}
+Każde równanie jawne pierwszego rzędu
+$x'=f(t,x)$ na $U\subset\R\times\R^m$
+można równoważnie traktować jako autonomiczny
+układ na $U\subset\R^{m+1}$,
+\[
+  \dot\theta=1,\qquad \dot z=f(\theta,z).
+\]
+Dokładnie: dla rozwiązania $x:I\to\R^m$ mamy
+$w(s)=(s,x(s))$ jako rozwiązanie rozszerzonego
+układu na $I$. Odwrotnie, jeśli $(\theta(s),z(s))$
+rozwiązuje układ na otwartym przedziale $J$,
+to $\theta(s)=s+c$ dla pewnego $c\in\R$, a funkcja
+$x:J+c\to\R^m$ dana przez $x(t)=z(t-c)$
+rozwiązuje pierwotne równanie.
+\end{stwierdzenie}
+\begin{proof}
+Pierwsza część wynika z różniczkowania obu
+składowych $(s,x(s))$.
+W drugiej, skoro $\theta'=1$, funkcja
+$\theta(s)-s$ ma zerową pochodną na spójnym
+przedziale $J$, a więc jest stała z twierdzenia
+o wartości średniej. Dla $t\in J+c$ mamy
+$(t,x(t))=(\theta(t-c),z(t-c))\in U$,
+oraz
+$x'(t)=z'(t-c)=f(\theta(t-c),z(t-c))=f(t,x(t))$.
+\end{proof}
+Dla układów autonomicznych pole $f$ możemy
+interpretować jako pole wektorowe w przestrzeni
+stanu. Ogólna teoria pól i przepływów na
+rozmaitościach jest rozwijana w geometrii
+różniczkowej, por.
+\atlasref{DG-02::sec:krzywe}{krzywe całkowe i równania na rozmaitościach}.
+Tutaj koncentrujemy się na równaniach w przestrzeni
+euklidesowej i ich własnościach analitycznych.
+
+
+\begin{przyklad}[Autonomizacja równania nieautonomicznego]
+Dla $y'=2t$ rozwiązaniem jest $y(t)=t^2+C$,
+$C\in\R$, gdyż różnica $y(t)-t^2$ ma pochodną
+zero. Przesunięta funkcja $y_c(t)=(t+c)^2+C$
+dla $c\ne0$ nie jest już rozwiązaniem,
+ponieważ $y_c'(t)=2(t+c)\ne2t$.
+Autonomiczny układ rozszerzony to
+$\theta'=1$, $z'=2\theta$. Z pierwszego równania
+$\theta(s)=s+c$, a drugie daje
+$z'(s)=2(s+c)$, stąd $z(s)=(s+c)^2+C$.
+Powrót do zmiennej $t=\theta(s)=s+c$ prowadzi
+do $y(t)=z(t-c)=t^2+C$.
+Przesunięcie w parametrze $s$ zmienia obie
+składowe układu, a nie tylko funkcję stanu.
+\end{przyklad}
+
+\section{Zagadnienie Cauchy'ego, rozwiązania lokalne i maksymalne}
+\begin{definicja}[Zagadnienie początkowe]
+\label{rrz:def:cauchy}
+Niech $f:U\to\R^m$ jak w
+\ref{rrz:def:explicit-first}
+i niech $(t_0,x_0)\in U$.
+Zagadnieniem Cauchy'ego nazywamy
+\[
+ x'=f(t,x),\qquad x(t_0)=x_0.
+\]
+Rozwiązaniem zagadnienia jest rozwiązanie
+równania na przedziale $I$ zawierającym
+$t_0$, spełniające podaną wartość początkową.
+Dla równania skalarnego lub wektorowego rzędu $k$ z definicji \ref{rrz:def:higher-order}
+dane początkowe mają postać
+$y^{(j)}(t_0)=a_j\in\R^m$ dla $j=0,\ldots,k-1$,
+przy czym $(t_0,a_0,\ldots,a_{k-1})\in U_k$.
+\end{definicja}
+Nie należy zakładać, że dowolny zestaw danych
+dla równania niejawnego jest dopuszczalny.
+Warunek $(t_0,a_0,\ldots,a_{k-1},p)\in W$ oraz $G(t_0,a_0,\ldots,a_{k-1},p)=0$ dla
+jakiegoś $p\in\R^m$ jest wówczas konieczny
+już w chwili początkowej.
+
+Lokalne istnienie wokół $t_0$ oznacza istnienie
+rozwiązania na pewnym otwartym przedziale
+$(t_0-\varepsilon,t_0+\varepsilon)$, $\varepsilon>0$.
+Dla rozwiązań na otwartych przedziałach lokalna jednoznaczność oznacza, że dowolne
+dwa rozwiązania z tymi danymi są identyczne
+na pewnym wspólnym otoczeniu $t_0$.
+Silniejsza własność, używana w dalszej części,
+to jednoznaczność na całej części wspólnej
+przedziałów istnienia.
+Przy warunkach lokalnej jednoznaczności
+w każdym punkcie dziedziny ta druga własność
+wynika przez argument otwartości i domkniętości.
+
+\begin{lemat}[Przecięcie dwóch rozwiązań]
+\label{rrz:lem:uniqueness-gluing}
+Załóżmy, że dla każdego $(s,a)\in U$ zachodzi
+lokalna jednoznaczność zagadnienia Cauchy'ego.
+Jeśli $x:I\to\R^m$, $y:J\to\R^m$ są rozwiązaniami na otwartych przedziałach $I,J$
+i $x(t_0)=y(t_0)$ dla pewnego $t_0\in I\cap J$,
+to $x=y$ na $I\cap J$.
+\end{lemat}
+\begin{proof}
+Przecięcie $K=I\cap J$ jest niepustym
+przedziałem, więc jest spójne. Niech
+$S=\{t\in K:x(t)=y(t)\}$. Z ciągłości
+$x-y$ zbiór $S$ jest domknięty w $K$ i
+zawiera $t_0$. Jeżeli $t\in S$, obie funkcje
+rozwiązują to samo lokalne zagadnienie
+z danymi $(t,x(t))\in U$. Z lokalnej
+jednoznaczności zgadzają się na otoczeniu
+$t$ w $K$, zatem $S$ jest także otwarty.
+Ze spójności $K$ mamy $S=K$.
+\end{proof}
+
+\begin{definicja}[Przedłużenie i rozwiązanie maksymalne]
+\label{rrz:def:maximal}
+Rozwiązanie $\widetilde x:J\to\R^m$ jest
+przedłużeniem rozwiązania $x:I\to\R^m$,
+jeśli $I\subset J$ i $\widetilde x|_I=x$.
+Rozwiązanie z otwartym przedziałem istnienia
+$I$ nazywamy maksymalnym, gdy nie istnieje
+przedłużenie na ściśle większy otwarty
+przedział. Rozwiązanie globalne w czasie
+to rozwiązanie określone na $\R$; rozwiązanie
+globalne wprzód względem $t_0$ oznacza rozwiązanie
+określone na $[t_0,\infty)$ z opisanym wyżej
+warunkiem jednostronnym na początku.
+\end{definicja}
+
+\begin{stwierdzenie}[Od lokalnej jednoznaczności do maksymalności]
+\label{rrz:prop:maximal-from-local}
+Załóżmy, że dla danych $(t_0,x_0)\in U$
+istnieje lokalne rozwiązanie i w każdym punkcie
+$U$ zachodzi lokalna jednoznaczność.
+Wtedy istnieje dokładnie jedno rozwiązanie
+maksymalne tego zagadnienia z otwartym
+przedziałem istnienia; każde rozwiązanie na otwartym przedziale jest jego ograniczeniem.
+\end{stwierdzenie}
+\begin{proof}
+Niech $\mathcal I$ będzie rodziną przedziałów
+otwartych zawierających $t_0$, na których istnieje
+rozwiązanie danych początkowych.
+Rodzina jest niepusta z założenia.
+Każdy z jej przedziałów zawiera $t_0$, zatem
+ich suma $I_* =\bigcup_{I\in\mathcal I}I$
+jest otwartym przedziałem: jeśli $s<t$ należą do $I_*$, należą do dwóch członów rodziny, których suma jest przedziałem (oba zawierają $t_0$), a więc zawiera $[s,t]$. Dla $t\in I_*$
+wybieramy pewien $I\in\mathcal I$ zawierający $t$
+i kładziemy $x_*(t)=x_I(t)$, gdzie $x_I$
+jest rozwiązaniem danych na $I$.
+Lemat \ref{rrz:lem:uniqueness-gluing}
+pokazuje, że dowolne dwa takie wybory dają
+tę samą wartość w $t$, więc definicja jest
+jednoznaczna. Na każdym $I\in\mathcal I$
+funkcja $x_*$ pokrywa się z $x_I$, więc
+jest $C^1$ i spełnia równanie w otoczeniu
+każdego punktu $I_*$. Spełnia również dane
+początkowe. Z definicji sumy przedziałów
+żadne rozwiązanie tego zagadnienia nie może
+być określone na przedziale zawierającym
+$t_0$ i większym od $I_*$. Jeżeli inne
+rozwiązanie maksymalne byłoby określone na
+przedziale $J$, to $J\subset I_*$ i z lematu
+miałoby $x_*$ jako przedłużenie. Maksymalność
+wymusza $J=I_*$, a funkcje są identyczne.
+\end{proof}
+Założenia powyższego stwierdzenia nie są
+automatyczne dla każdej ciągłej prawej strony.
+Kryteria ich spełnienia zostaną udowodnione
+w części ogólnej teorii istnienia.
+
+\begin{przyklad}[Rozwiązanie lokalne, które nie jest globalne]
+\label{rrz:ex:finite-time-blowup}
+Dla zagadnienia $y'=y^2$, $y(0)=1$
+funkcja $y(t)=1/(1-t)$ na $(-\infty,1)$
+spełnia równanie i dane początkowe.
+Sprawdźmy również jednoznaczność i maksymalność
+w tym konkretnym przykładzie bez używania
+ogólnego twierdzenia istnienia.
+Niech $z$ będzie dowolnym rozwiązaniem na
+otwartym przedziale $J$ zawierającym zero.
+Na składowej spójnej zbioru
+$\{t\in J:z(t)\ne0\}$ zawierającej zero
+mamy $(1/z)'=-z'/z^2=-1$,
+więc $1/z(t)=1-t$ i $z(t)=1/(1-t)$.
+Składowa ta nie może mieć końca wewnątrz
+$J$ przy $t\ne1$: z ciągłości $z$ jej granica
+w tym punkcie byłaby niezerową liczbą
+$1/(1-t)$ i punkt należałby do tej składowej.
+Nie może też mieć końca $1$ wewnątrz $J$,
+bo $z$ byłaby ciągła w $1$, a od lewej
+dążyłaby do $+\infty$. Zatem składowa
+zawierająca zero jest całym $J$,
+$J\subset(-\infty,1)$ i każde rozwiązanie
+jest ograniczeniem podanej funkcji.
+Jej maksymalny przedział kończy się
+w chwili $1$ pomimo tego, że prawa strona
+$f(t,y)=y^2$ jest gładka na całej $\R^2$.
+\end{przyklad}
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[x=1.15cm,y=.73cm,>=Stealth]
+\draw[->] (-2.25,0)--(2.4,0) node[right]{$t$};
+\draw[->] (0,-2.5)--(0,3.8) node[above]{$y$};
+\foreach \x in {-2,-1.5,-1,-.5,0,.5,1,1.5,2}{
+ \foreach \y in {-2,-1,0,1,2,3}{
+  \pgfmathsetmacro{\dx}{.19/sqrt(1+4*\x*\x)}
+  \pgfmathsetmacro{\dy}{2*\x*\dx}
+  \draw[gray!65] ({\x-\dx},{\y-\dy})--({\x+\dx},{\y+\dy});
+ }}
+\begin{scope}
+\clip (-2.15,-2.35) rectangle (2.15,3.35);
+\draw[blue!75!black,thick,domain=-2.1:2.1,samples=60] plot (\x,{\x*\x-1.6});
+\draw[orange!80!black,thick,domain=-2.1:2.1,samples=60] plot (\x,{\x*\x-.1});
+\draw[green!45!black,thick,domain=-2.1:2.1,samples=60] plot (\x,{\x*\x+1.4});
+\end{scope}
+\fill[orange!80!black] (0,-.1) circle (2pt);
+\node[anchor=west,orange!80!black] at (.13,-.31) {$y(0)=-0{,}1$};
+\end{tikzpicture}
+\caption{Pole kierunków równania $y'=2t$: w każdym punkcie $(t,y)$ nachylenie jest równe $2t$. Trzy rozwiązania $y=t^2+C$ są styczne do tych kierunków; warunek początkowy wybiera środkową parabolę.}
+\label{rrz:fig:direction-field}
+\end{figure}
+
+Dla równania skalarnego $y'=f(t,y)$
+wektor $(1,f(t,y))$ w płaszczyźnie $(t,y)$
+jest styczny do wykresu rozwiązania w każdym
+jego punkcie, ponieważ pochodna parametryzacji
+$t\mapsto(t,y(t))$ to $(1,y'(t))$.
+Zwykły rysunek pola kierunków przedstawia
+krótkie odcinki równoległe do tych wektorów.
+Na rysunku \ref{rrz:fig:direction-field}
+funkcja $f(t,y)=2t$ nie zależy od $y$.
+Zwykłe całkowanie daje $y=t^2+C$, ponieważ
+$(y-t^2)'=0$ na przedziale. Wybór $y(0)=a$
+ustala $C=a$.
+
+\section{Postać całkowa równania}
+\begin{twierdzenie}[Równoważność postaci różniczkowej i całkowej]
+\label{rrz:thm:integral-equivalence}
+Niech $f:U\to\R^m$ będzie ciągłe na otwartym $U\subset\R\times\R^m$,
+$I\subset\R$ otwartym przedziałem,
+$t_0\in I$, $(t_0,x_0)\in U$, oraz niech
+$x:I\to\R^m$ będzie ciągła z wykresem
+w $U$.
+Wtedy następujące warunki są równoważne:
+\begin{enumerate}
+\item $x$ jest klasycznym rozwiązaniem
+$x'=f(t,x)$, $x(t_0)=x_0$ na $I$;
+\item dla każdego $t\in I$ zachodzi
+\[
+ x(t)=x_0+\int_{t_0}^t f(r,x(r))\,\mathrm dr.
+\]
+\end{enumerate}
+Dla $t<t_0$ zapis całki oznacza
+$-\int_t^{t_0}f(r,x(r))\,\mathrm dr$,
+a dla $t=t_0$ wartość zero.
+\end{twierdzenie}
+\begin{proof}
+Jeżeli $x$ jest rozwiązaniem, każda składowa
+jest klasy $C^1$ i $x_i'(r)=f_i(r,x(r))$.
+Stosując \atlasref{AM1-30::ma1:thm:riemann-fundamental}{twierdzenie Newtona--Leibniza} do
+każdej składowej na domkniętym przedziale
+o końcach $t,t_0$ (zawartym w $I$),
+otrzymujemy wskazaną równość, także dla
+$t<t_0$ z konwencją orientacji.
+Całka Riemanna istnieje przez ciągłość. Gdy zastosujemy
+całkę Lebesgue’a, otrzymamy tę samą wartość
+(\atlasref{ME-08::thm:riemann-to-lebesgue}{zgodność całek}).
+Do całkowania nie trzeba żadnego założenia
+o ograniczoności $f$ na całej $U$:
+funkcja $r\mapsto f(r,x(r))$ jest ciągła
+na każdym takim zwartym przedziale.
+
+Odwrotnie, podstawienie $t=t_0$ daje
+$x(t_0)=x_0$. Funkcja podcałkowa jest
+ciągła na $I$ jako złożenie ciągłych
+odwzorowań $r\mapsto(r,x(r))$ i $f$.
+Twierdzenie o pochodnej całki z ciągłej
+funkcji (stosowane składowo) pokazuje,
+że prawa strona jest klasy $C^1$ na $I$
+i jej pochodna w $t$ jest równa
+$f(t,x(t))$. Równość obu stron daje
+$x\in C^1$ i równanie różniczkowe.
+\end{proof}
+
+Postać całkowa stanowi punkt wyjścia dla
+iteracji Picarda. Dla ustalonego $t_0,x_0$
+operator
+\[
+ (\mathcal P v)(t)=x_0+\int_{t_0}^t
+                  f(r,v(r))\,\mathrm dr
+\]
+jest określony dla ciągłych funkcji $v$
+z wykresem w dziedzinie $U$ na danym
+przedziale zawierającym $t_0$.
+Z poprzedniego twierdzenia rozwiązanie
+jest dokładnie jego punktem stałym w zbiorze dopuszczalnych funkcji.
+Dokładniej, przy ustalonym otwartym przedziale
+$I$ zawierającym $t_0$ mamy $\mathcal P:D\to C^1(I;\R^m)$, gdzie
+\[
+ D=\{v\in C(I;\R^m): (t,v(t))\in U\quad\forall t\in I\}.
+\]
+Operator ten nie musi jednak przenosić
+wszystkich dopuszczalnych funkcji na dopuszczalne funkcje
+(na przykład całka może dać wartości
+poza dziedziną $U$). W dowodzie twierdzenia Picarda--Lindelöfa
+dobierzemy specjalny zamknięty zbiór
+funkcji i odpowiednio krótki przedział,
+na którym ta przeszkoda znika.
+
+\begin{uwaga}[Rozwiązania bezwzględnie ciągłe]
+Jeżeli $f$ nie jest ciągłe względem $t$,
+ale dla funkcji $x$ o wykresie w $U$
+funkcja $r\mapsto f(r,x(r))$ jest lokalnie
+całkowalna (w sensie Lebesgue'a), to postać
+całkowa nadal ma sens, tym razem z całką Lebesgue’a:
+\[x(t)=x_0+\int_{t_0}^t f(r,x(r))\,\mathrm d\lambda_1(r).\]
+Dla $t<t_0$ stosujemy tę samą konwencję orientacji. Dla $x$ lokalnie
+bezwzględnie ciągłej jest równoważna
+$x'=f(t,x(t))$ prawie wszędzie oraz
+$x(t_0)=x_0$: wynika to z \atlasref{RTPC-03::rtpc:thm:ac-lebesgue}{charakterystyki funkcji bezwzględnie ciągłych przez całki ich pochodnych}, stosowanej do każdej składowej na zwartych podprzedziałach $I$. W dalszej części
+rozważymy warunki Carathéodory'ego dające
+istnienie takich rozwiązań. Nie utożsamiamy
+równania zachodzącego prawie wszędzie
+z klasycznym równaniem punktowym przy
+nieciągłej prawej stronie.
+\end{uwaga}
+
+\begin{przyklad}[Pierwsze iteracje bez twierdzenia o zbieżności]
+Dla $y'=y$, $y(0)=1$, weźmy
+$v_0(t)=1$ na $\R$ i definiujmy
+$v_{n+1}(t)=1+\int_0^t v_n(r)\,\mathrm dr$,
+$n\in\mathbb N_0$, z konwencją orientacji jak
+w \ref{rrz:thm:integral-equivalence}.
+Obliczamy
+\[
+ v_1(t)=1+t,\quad
+ v_2(t)=1+t+\tfrac12t^2,\quad
+ v_3(t)=1+t+\tfrac12t^2+\tfrac16t^3.
+\]
+Indukcyjnie $v_n(t)=\sum_{j=0}^n t^j/j!$:
+podstawienie wielomianu do całki i obliczenie każdego wyrazu, $\int_0^t r^j/j!\,\mathrm dr=t^{j+1}/(j+1)!$ (z konwencją orientacji), daje następną sumę.
+Na dowolnym $[-T,T]$, $T>0$, szereg
+jest jednostajnie zbieżny z \atlasref{AM1-18::ma1:thm:weierstrass-test}{kryterium Weierstrassa} (majorantą jest szereg
+$\sum_{j\ge0}T^j/j!=e^T$).
+Stąd $v_n\to e^t$ jednostajnie, a
+\[
+ \left|\int_0^t(v_n(r)-e^r)\,\mathrm dr\right|
+ \le T\sup_{r\in[-T,T]}|v_n(r)-e^r|\longrightarrow0.
+\]
+Przechodząc do granicy w rekurencji
+otrzymujemy postać całkową dla $e^t$,
+zatem jest to rozwiązanie.
+W tym prostym przypadku zbieżność
+udowodniliśmy bez abstrakcyjnego twierdzenia
+o punkcie stałym; dla ogólnej $f$
+taki rachunek jawny nie jest dostępny.
+\end{przyklad}
+
+\section{Redukcja równania wyższego rzędu do układu}
+\begin{twierdzenie}[Redukcja rzędu]
+\label{rrz:thm:order-reduction}
+Niech $m\in\mathbb N$, $F:U_k\to\R^m$ będzie ciągłe,
+$U_k\subset\R\times(\R^m)^k$ otwarte,
+$k\ge2$. Równanie
+$y^{(k)}=F(t,y,\ldots,y^{(k-1)})$ na $U_k$
+jest równoważne układowi pierwszego rzędu
+dla $X=(x_0,\ldots,x_{k-1})\in(\R^m)^k$:
+\[
+ \begin{cases}
+ x_j'=x_{j+1},&j=0,\ldots,k-2,\\
+ x_{k-1}'=F(t,x_0,\ldots,x_{k-1}).
+ \end{cases}
+\]
+Równoważność oznacza bijekcję między klasycznymi
+rozwiązaniami na tym samym otwartym przedziale $I$:
+$y\mapsto(y,y',\ldots,y^{(k-1)})$, z odwrotnością
+$X\mapsto x_0$. Dane Cauchy'ego $y^{(j)}(t_0)=a_j$
+przechodzą na $X(t_0)=(a_0,\ldots,a_{k-1})$.
+\end{twierdzenie}
+\begin{proof}
+Jeżeli $y\in C^k(I;\R^m)$ spełnia równanie,
+to dla $x_j=y^{(j)}$, $j=0,\ldots,k-1$,
+każda składowa $x_j$ należy do $C^1(I;\R^m)$.
+Dla $j<k-1$ mamy $x_j'=y^{(j+1)}=x_{j+1}$,
+a ostatnie równanie jest dane przez hipotezę.
+Warunek dziedziny $U_k$ dla $y$
+jest dokładnie warunkiem dla $(t,X(t))$.
+Otrzymujemy zatem klasyczne rozwiązanie
+układu pierwszego rzędu.
+
+Odwrotnie niech $X\in C^1(I;(\R^m)^k)$
+spełnia układ i $(t,X(t))\in U_k$ dla każdego $t\in I$.
+Początkowo $x_0\in C^1$ i $x_0'=x_1\in C^1$,
+więc $x_0\in C^2$. Następnie $x_0''=x_1'=x_2$
+jeżeli $k\ge3$. Indukcyjnie, dla $0\le j\le k-1$
+uzyskujemy $x_0^{(j)}=x_j$ i ponieważ $x_j\in C^1$, także $x_0\in C^{j+1}$. Podstawą dla $j=0$ jest identyczność $x_0=x_0$ i $x_0\in C^1$. Jeżeli $j<k-1$, to po zróżniczkowaniu $x_0^{(j)}=x_j$ mamy $x_0^{(j+1)}=x_j'=x_{j+1}$, co daje krok indukcji.
+Dla $j=k-1$ otrzymujemy $x_0\in C^k$ i
+$x_0^{(k)}=x_{k-1}'=F(t,x_0,\ldots,x_{k-1})$.
+Podstawiając równości $x_j=x_0^{(j)}$
+dostajemy pierwotne równanie.
+Obie konstrukcje są wzajemnie odwrotne,
+a równości w chwili $t_0$ pokazują
+zgodność warunków początkowych. Ponieważ konstrukcje są lokalne i komutują z ograniczaniem do podprzedziałów, odpowiadają sobie także wszystkie przedłużenia; w szczególności zachowana jest maksymalność przedziału rozwiązania.
+\end{proof}
+
+
+\begin{przyklad}[Nieliniowe równanie trzeciego rzędu]
+Rozważmy $y'''=t y''+(y')^2-y$ na całej
+dziedzinie $U_3=\R\times\R^3$, z danymi
+$y(0)=1$, $y'(0)=0$, $y''(0)=-2$.
+Kładąc $x_0=y$, $x_1=y'$, $x_2=y''$,
+dostajemy
+\[
+ X'=
+ \begin{pmatrix}
+  x_1\\ x_2\\ tx_2+x_1^2-x_0
+ \end{pmatrix},
+ \qquad X(0)=(1,0,-2).
+\]
+Na przykład ewentualne rozwiązanie spełnia
+$X'(0)=(0,-2,-1)$, gdyż trzecia składowa
+prawej strony w $(0,1,0,-2)$ to
+$0\cdot(-2)+0^2-1=-1$. Stąd
+$y'''(0)=-1$. Redukcja nie jest
+linearyzacją: składnik $x_1^2$ pozostaje
+nieliniowy, a do dowodu lokalnego istnienia
+potrzebna jest jeszcze teoria z części II.
+\end{przyklad}
+
+\begin{przyklad}[Oscylator harmoniczny]
+\label{rrz:ex:harmonic}
+Równanie $y''+\omega^2 y=0$, $\omega>0$,
+z danymi $y(0)=a$, $y'(0)=b$, $a,b\in\R$, przeprowadzamy
+w układ $x_0'=x_1$, $x_1'=-\omega^2x_0$.
+Układ ma dziedzinę $U=\R\times\R^2$. Globalne rozwiązanie na $\R$ to
+\[
+ y(t)=a\cos(\omega t)+\frac b\omega\sin(\omega t).
+\]
+Ma ono zadane dane: $y(0)=a$,
+$y'(t)=-a\omega\sin(\omega t)+b\cos(\omega t)$,
+stąd $y'(0)=b$, a ponowne różniczkowanie
+daje $y''=-\omega^2y$.
+Aby wykazać jednoznaczność bez korzystania
+z ogólnego twierdzenia, odejmujemy
+dwa rozwiązania z tymi samymi danymi na ich wspólnym przedziale zawierającym zero.
+Ich różnica $w$ spełnia
+$w''+\omega^2w=0$, $w(0)=w'(0)=0$.
+Funkcja $E(t)=(w'(t)^2+\omega^2 w(t)^2)/2$
+jest klasy $C^1$,
+\[
+ E'(t)=w'(t)(w''(t)+\omega^2w(t))=0,
+ \qquad E(0)=0 .
+\]
+Z twierdzenia o wartości średniej $E$ jest stała, zatem $E=0$ i oba kwadraty są zerowe,
+więc $w=0$. Dla ogólnych danych ten sam
+rachunek pokazuje zachowanie energii
+$(x_1^2+\omega^2 x_0^2)/2$ wzdłuż trajektorii:
+dla niezerowych danych trajektoria leży
+na elipsie w płaszczyźnie stanu $(x_0,x_1)$ i wyczerpuje ją, ponieważ po przeskalowaniu drugiej współrzędnej przez $1/\omega$ jawne wzory dają obrót wektora $(a,b/\omega)$ o kąt $-\omega t$, a $t$ przebiega $\R$.
+W szczególnym przypadku $\omega=1$ elipsy
+są okręgami (rysunek \ref{rrz:fig:oscillator-phase}).
+\end{przyklad}
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[scale=1.05,>=Stealth]
+\draw[->] (-2.05,0)--(2.15,0) node[right]{$x_0$};
+\draw[->] (0,-2.05)--(0,2.15) node[above]{$x_1$};
+\foreach \r in {.7,1.25,1.8}{
+ \draw[blue!65!black,thick] (0,0) circle (\r);
+ \draw[blue!65!black,thick,->] (35:\r) arc (35:10:\r);
+ \draw[blue!65!black,thick,->] (215:\r) arc (215:190:\r);
+}
+\fill[black] (0,0) circle (1.6pt);
+\fill[orange!80!black] (1.25,0) circle (2.2pt);
+\draw[orange!80!black,thick,->] (1.25,0)--(1.25,-.6);
+\node[anchor=west,orange!80!black] at (1.28,-.35) {$f(x)$};
+\end{tikzpicture}
+\caption{Przestrzeń stanu oscylatora $x_0'=x_1$, $x_1'=-x_0$. Trajektorie niezerowe są okręgami, a kierunek ruchu jest zgodny z polem wektorowym (zgodnie z ruchem wskazówek zegara).}
+\label{rrz:fig:oscillator-phase}
+\end{figure}
+
+\section{Dane brzegowe a dane początkowe}
+Zagadnienie Cauchy'ego dla równania $k$-tego
+rzędu narzuca wartości $y,y',\ldots,y^{(k-1)}$
+w jednym punkcie. W zagadnieniu brzegowym
+dopuszczamy warunki w różnych punktach.
+Nawet dla gładkiego liniowego równania
+nie należy oczekiwać, że dowolne dane brzegowe
+zawsze określają dokładnie jedno rozwiązanie.
+
+\begin{przyklad}[Trzy możliwości dla zagadnienia brzegowego]
+\label{rrz:ex:bvp-options}
+Rozpatrzmy równanie $y''+y=0$ na $[0,L]$,
+$L>0$, dla $y\in C^2([0,L];\R)$ z jednostronnymi pochodnymi na końcach, z warunkami $y(0)=a$, $y(L)=b$, $a,b\in\R$.
+Z przykładu \ref{rrz:ex:harmonic} z $\omega=1$
+wszystkie rozwiązania o pierwszej wartości $a$
+są postaci $y(t)=a\cos t+c\sin t$ z $c\in\R$:
+w istocie $c=y'(0)$, a jednoznaczność danych
+Cauchy'ego została tam wykazana. Na domkniętym przedziale ten sam dowód energetyczny działa: $E'=0$ na $(0,L)$ i $E(0)=0$ przez ciągłość, więc $E=0$ na $[0,L]$.
+Drugi warunek sprowadza się do równania
+\[
+ c\sin L=b-a\cos L .
+\]
+Jeżeli $\sin L\ne0$, istnieje dokładnie jedno
+rozwiązanie z $c=(b-a\cos L)/\sin L$.
+Jeżeli $\sin L=0$ i $b=a\cos L$, każde $c\in\R$
+jest dopuszczalne; odpowiadające mu rozwiązania
+są różne, bo mają różne pochodne w zerze.
+Jeżeli $\sin L=0$ i $b\ne a\cos L$, równanie
+dla $c$ jest sprzeczne, więc nie ma rozwiązania.
+
+Dla $a=0$, $L=\pi$ i $b=0$ dostajemy rodzinę
+$y(t)=c\sin t$, $c\in\R$, natomiast dla $b=1$
+przy tym samym $a,L$ nie ma żadnego rozwiązania.
+Dla $L=\pi/2$, $a=0$, $b=1$ jedynym rozwiązaniem
+jest $y(t)=\sin t$. Sama liczba warunków równa
+rzędowi równania nie wystarcza do zapewnienia
+odwracalności zagadnienia brzegowego.
+\end{przyklad}
+
+Na tym etapie mamy język opisu rozwiązań,
+zależność między równaniami wyższych rzędów
+i układami pierwszego rzędu oraz równoważną
+postać całkową. Najbliższe rozdziały będą
+poświęcone metodom jawnym w równaniach
+skalarnych; potem przejdziemy do ogólnej
+teorii istnienia. To rozróżnienie jest ważne,
+ponieważ umiejętność obliczenia jednego
+rozwiązania nie dowodzi ani jednoznaczności,
+ani globalnego istnienia.

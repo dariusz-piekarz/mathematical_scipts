@@ -1,0 +1,4 @@
+# ANI2-23 — ponowny audyt dowodowy i językowy
+
+Blob 2e0ce9bfa8ea7005cd78a111c4f0986b9a39c192; 10 dowodów, 2 przykłady. Sprawdzono klasyfikację miar niezmienniczych w różnych charakterystykach, brak rozszerzenia borelowskiego, zgodne pierwiastki jedności, anihilatory, inwersję, izometrię i pełną rekonstrukcję miary ze współczynników. Dodano pełny dowód przedłużenia splotu do C_0 i izometrycznego izomorfizmu algebr bez jedności oraz klasyfikację idempotentów, dokładne kryterium odwracalności miar splotowych i normę odwrotności. 3654 dokładne kontrole PASS; kanon i kopia identyczne; siedem stron diagnostycznych sprawdzonych wizualnie bez przepełnień i brakujących znaków.
+Końcowa korekta terminologii lub dokładnego właściciela odsyłacza: blob 145f8a27f8d1e7e61e151910fa50b8324f88e518; dowody i etykiety zachowane. Powtórzono lokalny skład i skan zmienionego źródła.

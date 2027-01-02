@@ -1,0 +1,3 @@
+# ANI4-02 — ponowny audyt dowodowy i językowy
+
+Blob 81a182728803ecb566b56243516779ad2256e45a; 12 dowodów, 2 przykładów. Zweryfikowano ważone normy, własność uniwersalną, zmianę skali, ograniczenia i realizację promieni, inwariancję normy multiplikatywnej. Dodano pełny dowód dokładnych liczb aproksymacyjnych ograniczenia do mniejszego polidysku w dowolnych dodatnich rzeczywistych promieniach z ostrym zmniejszeniem każdej współrzędnej, w tym asymptotykę przez liczenie krat w sympleksie i dokładną krotność dla równych ilorazów. Poprawiono terminologię homomorfizmów kontraktywnych i współczynników macierzy. 16788 dokładnych kontroli PASS; kanon i kopia identyczne; wszystkie 7 stron diagnostycznych sprawdzonych wizualnie bez przepełnień i brakujących znaków.

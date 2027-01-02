@@ -1,0 +1,811 @@
+% AF-20 — nowe opracowanie, numeracja docelowa.
+\setcounter{section}{19}
+\section{Kraty Banacha i struktura porządkowa}
+\label{sec:af20-banach-lattices}
+\providecommand{\atlasref}[2]{#2}
+
+W konstrukcji całki Daniella--Stone'a korzystaliśmy z krat
+funkcji rzeczywistych (\atlasref{RTPC-13::it:def:daniell-lattice}
+{RTPC-13: krata i krata liniowa}). Tutaj rozwijamy teorię
+abstrakcyjnej przestrzeni liniowej z uporządkowaniem kratowym
+i zgodną z nim normą. Na początku pracujemy nad ciałem $\R$.
+Zespolenie omówimy osobno, ponieważ na ogólnej zespolonej
+przestrzeni liniowej nie definiujemy porządku zgodnego z
+mnożeniem przez wszystkie skalary zespolone.
+
+\subsection{Krata liniowa i norma kratowa}
+
+\begin{definicja}[Krata liniowa, stożek dodatni i moduł]
+\label{def:af20-vector-lattice}
+Rzeczywistą przestrzeń liniową $E$ częściowo uporządkowaną
+relacją $\le$ zgodną z dodawaniem oraz mnożeniem przez
+skalary nieujemne nazywamy \emph{kratą liniową} (kratą wektorową, przestrzenią
+Riesza), gdy każda para elementów ma supremum $x\vee y$
+i infimum $x\wedge y$ w $E$. Niech
+$E_+=\{x\in E:0\le x\}$.
+Dla $x\in E$ definiujemy
+$x^+=x\vee0$, $x^-=(-x)\vee0$, $|x|=x\vee(-x)$.
+Porządek można odzyskać ze stożka $E_+$ przez
+$x\le y\iff y-x\in E_+$.
+\end{definicja}
+
+\begin{lemat}[Rachunek kratowy]
+\label{lem:af20-lattice-algebra}
+W kracie liniowej dla dowolnych $x,y,z\in E$ zachodzi
+\[
+\begin{aligned}
+ (x\vee y)+z&=(x+z)\vee(y+z),&
+ (x\wedge y)+z&=(x+z)\wedge(y+z),\\
+ -(x\vee y)&=(-x)\wedge(-y),&
+ x&=x^+-x^-,\\
+ |x|&=x^++x^-,&
+ x^+\wedge x^-&=0,\\
+ x\vee y&=\tfrac12(x+y+|x-y|),&
+ x\wedge y&=\tfrac12(x+y-|x-y|).
+\end{aligned}
+\]
+Ponadto $|x+y|\le |x|+|y|$ oraz
+$\bigl||x|-|y|\bigr|\le|x-y|$.
+\end{lemat}
+\begin{proof}
+Przesunięcie o $z$ i mnożenie przez dodatni skalar są
+izomorfizmami porządku; dlatego zachowują kresy.
+Mnożenie przez $-1$ odwraca porządek i zamienia supremum
+z infimum. Przesuwając $x\vee0$ o $-x$, otrzymujemy
+$x^+-x=0\vee(-x)=x^-$. Z
+$|x|+x=(2x)\vee0=2x^+$ wynika
+$|x|=2x^+-x=x^++x^-$.
+Ponieważ $(x^+\wedge x^-)-x^-=x\wedge0=-x^-$,
+mamy $x^+\wedge x^-=0$. Stosując wzór
+$x\vee0=(x+|x|)/2$ do $x-y$ i przesuwając o $y$,
+otrzymujemy wzór na $x\vee y$, a drugi przez zmianę znaku.
+Z $-|x|\le x\le|x|$ i $-|y|\le y\le|y|$
+wynika $-(|x|+|y|)\le x+y\le|x|+|y|$, czyli
+$|x+y|\le|x|+|y|$. Z tego oszacowania zastosowanego
+do $x=(x-y)+y$ i do $y=(y-x)+x$ otrzymujemy
+$-|x-y|\le |x|-|y|\le |x-y|$, skąd ostatnia nierówność.
+\end{proof}
+
+\begin{lemat}[Własność rozkładu Riesza]
+\label{lem:af20-riesz-decomposition}
+Jeśli w kracie liniowej $0\le z\le x+y$, gdzie $x,y\ge0$,
+to istnieją $z_1,z_2\ge0$ takie, że
+$z=z_1+z_2$, $z_1\le x$, $z_2\le y$.
+Jeżeli $x,y,z\ge0$ i $x\wedge z=y\wedge z=0$, to
+$(x+y)\wedge z=0$.
+\end{lemat}
+\begin{proof}
+Kładziemy $z_1=z\wedge x$. Jest on nieujemny i
+$z_1\le x,z$. Z Lematu~\ref{lem:af20-lattice-algebra}
+mamy $z_2=z-z_1=(z-x)^+\le y$, bo $z-x\le y$ i $y\ge0$.
+Pierwsza teza zachodzi. Dla $w=(x+y)\wedge z$ stosujemy
+pierwszą tezę: $w=w_1+w_2$ z $0\le w_1\le x$ i
+$0\le w_2\le y$. Jednocześnie każdy $w_i\le w\le z$,
+więc $w_1\le x\wedge z=0$ i $w_2\le y\wedge z=0$.
+Wynika $w=0$.
+\end{proof}
+
+\begin{definicja}[Rzeczywista krata Banacha]
+\label{def:af20-banach-lattice}
+Rzeczywistą kratę liniową $E$ będącą przestrzenią Banacha
+nazywamy \emph{kratą Banacha}, gdy jej norma jest kratowa, tj.
+$|x|\le|y|$ implikuje $\|x\|\le\|y\|$ dla $x,y\in E$.
+W szczególności $\||x|\|=\|x\|$.
+\end{definicja}
+
+\begin{stwierdzenie}[Ciągłość modułu i domkniętość stożka]
+\label{prop:af20-lattice-norm}
+W kracie Banacha zachodzą oszacowania
+$\||x|-|y|\|\le\|x-y\|$, $\|x^+-y^+\|\le\|x-y\|$
+oraz $\|x^--y^-\|\le\|x-y\|$.
+Operacje $\vee,\wedge$ są ciągłe w normie, a stożek $E_+$
+jest normowo domknięty. Jeśli $0\le x\le y$, to
+$\|x\|\le\|y\|$.
+\end{stwierdzenie}
+\begin{proof}
+Pierwszą nierówność dostajemy z oszacowania modułu
+w Lemacie~\ref{lem:af20-lattice-algebra} i normy kratowej.
+Z $x^+=(x+|x|)/2$ wynika
+$\|x^+-y^+\|\le(\|x-y\|+\||x|-|y|\|)/2\le\|x-y\|$.
+Dla części ujemnych podstawiamy $-x,-y$.
+Wzory na supremum i infimum z lematu dają ich ciągłość.
+Stożek dodatni to przeciwobraz zera przez ciągłe
+odwzorowanie $x\mapsto x^-$ (równoważność
+$x^-=0$ i $x\ge0$ wynika z definicji supremum).
+Jest więc domknięty. Ostatnie oszacowanie jest szczególnym
+przypadkiem normy kratowej.
+\end{proof}
+
+\begin{przyklad}[Krata funkcji i klasyczne przestrzenie ciągowe]
+\label{ex:af20-classical-lattices}
+Przestrzenie $C(K;\R)$ dla zwartej przestrzeni Hausdorffa
+$K$ z normą supremum, $c_0$, $\ell^p$ ($1\le p\le\infty$)
+z porządkiem współrzędnym oraz $L^p(\mu;\R)$ dla
+$1\le p\le\infty$ z porządkiem prawie wszędzie są kratami
+Banacha. Operacje kratowe realizuje punktowe maksimum
+i minimum, dla klas mierzalnych z pominięciem zbiorów
+miary zero. W każdym przypadku $|x|\le|y|$ zapewnia
+odpowiednie oszacowanie normy (supremum, suma lub całka).
+Zupełność tych przestrzeni wykazano w AF-12 i ME-14.
+Na $L^p$ operacje są dobrze określone na klasach, bo zmiana
+reprezentantów na zbiorach miary zero nie zmienia maksimum
+ani minimum poza ich sumą. Podprzestrzeń $c_0$ jest zamknięta
+na te operacje, ponieważ maksimum i minimum dwóch ciągów
+zbieżnych do zera również zbiegają do zera.
+\end{przyklad}
+
+\subsection{Ideały porządkowe, pasma i rzuty}
+
+\begin{definicja}[Ideał porządkowy i rozłączność]
+\label{def:af20-ideal-disjoint}
+Ideałem porządkowym w kracie liniowej $E$ nazywamy
+podprzestrzeń liniową $I\subseteq E$, która jest
+\emph{solidna}: jeśli $y\in I$ oraz $|x|\le |y|$, to $x\in I$.
+Elementy $x,y\in E$ nazywamy rozłącznymi i piszemy $x\perp y$,
+gdy $|x|\wedge|y|=0$. Dla $A\subseteq E$ oznaczamy
+$A^\perp=\{x\in E:x\perp a\text{ dla wszystkich }a\in A\}$.
+Rozłączność nie jest tu ortogonalnością względem iloczynu skalarnego.
+\end{definicja}
+
+\begin{stwierdzenie}[Własności ideałów]
+\label{prop:af20-ideal-closed}
+Każdy ideał porządkowy jest podkratą liniową, a jego
+domknięcie normowe w kracie Banacha jest również ideałem.
+Dla $A\subseteq E$ zbiór $A^\perp$ jest normowo domkniętym
+ideałem porządkowym w kracie Banacha.
+\end{stwierdzenie}
+\begin{proof}
+Dla $y\in I$ także $|y|\in I$; wzory na $x\vee y$
+i $x\wedge y$ dowodzą zamkniętości $I$ na operacje kratowe.
+Niech $y\in\overline I$, $|x|\le|y|$, i wybierzmy
+$y_n\in I$ z $y_n\to y$. Zbiór $I$ zawiera
+$x^+\wedge |y_n|$ oraz $x^-\wedge |y_n|$ przez solidność.
+Ciągłość modułu i infimum daje ich zbieżność odpowiednio
+do $x^+$ i $x^-$, ponieważ $x^+,x^-\le|y|$.
+Zatem $x\in\overline I$.
+
+Jeżeli $x\perp a$ i $y\perp a$, to
+$(|x|+|y|)\wedge|a|=0$ z Lematu~\ref{lem:af20-riesz-decomposition}.
+Nierówność $|x+y|\le|x|+|y|$ daje $(x+y)\perp a$.
+Mnożenie przez skalar zachowuje rozłączność: jeśli
+$\lambda>0$ i $u\wedge v=0$ dla $u,v\ge0$, to dla
+$\lambda\le1$ mamy $(\lambda u)\wedge v\le u\wedge v=0$,
+a dla $\lambda>1$ korzystamy z
+$(\lambda u)\wedge v=\lambda(u\wedge(v/\lambda))=0$.
+W przypadku skalara ujemnego stosujemy $|\lambda|$,
+a dla zera własność jest oczywista. Zatem $A^\perp$ jest liniowy.
+Solidność wynika z monotoniczności infimum.
+Każdy warunek $|x|\wedge|a|=0$ wyznacza zbiór domknięty
+dzięki Stwierdzeniu~\ref{prop:af20-lattice-norm};
+przecięcie takich zbiorów jest domknięte.
+\end{proof}
+
+\begin{definicja}[Pasmo i zupełność w sensie Dedekinda]
+\label{def:af20-band}
+Ideał porządkowy $B$ nazywamy \emph{pasmem} (ang. \emph{band}),
+gdy dla każdej rosnącej sieci $(x_\alpha)\subseteq B\cap E_+$
+mającej supremum $x$ w $E$ zachodzi $x\in B$.
+Kratę liniową nazywamy zupełną w sensie Dedekinda,
+jeżeli każdy niepusty zbiór ograniczony z góry ma w niej
+supremum (równoważnie każdy niepusty zbiór ograniczony
+z dołu ma infimum).
+\end{definicja}
+
+\begin{lemat}[Domkniętość porządkowa dopełnienia rozłącznego]
+\label{lem:af20-disjoint-band}
+Dla każdego $A\subseteq E$ zbiór $A^\perp$ jest pasmem.
+Każde pasmo kraty Banacha jest normowo domknięte.
+\end{lemat}
+\begin{proof}
+Niech $0\le x_\alpha\uparrow x$ i $a\in A$;
+jeżeli $x_\alpha\wedge|a|=0$, to dla każdego $\alpha$
+z monotoniczności i zgodności z przesunięciem
+operacji infimum mamy
+\[
+ 0\le x\wedge|a|-(x_\alpha\wedge|a|)
+ \le x-x_\alpha.
+\]
+Rzeczywiście $x=x_\alpha+(x-x_\alpha)$ i
+$|a|\le |a|+(x-x_\alpha)$; biorąc infimum, otrzymujemy
+górne oszacowanie. Ponieważ $\inf_\alpha(x-x_\alpha)=0$,
+wynika $x\wedge|a|=0$. Z
+Stwierdzenia~\ref{prop:af20-ideal-closed} dostajemy
+że $A^\perp$ jest pasmem (część o idealności nie korzystała z normy).
+
+Niech $B$ będzie pasmem kraty Banacha i $x_n\in B$,
+$x_n\to x$ w normie. Połóżmy $v_n=|x_n|\wedge|x|\in B$
+i $w_n=v_1\vee\cdots\vee v_n\in B$. Mamy
+$0\le v_n\le w_n\le|x|$ i $v_n\to |x|$ w normie.
+Z monotoniczności normy
+$\||x|-w_n\|\le\||x|-v_n\|\to0$.
+Jeżeli $z$ ogranicza $(w_n)$ z góry, to z domkniętości
+$E_+$ wynika $z-|x|\ge0$. Zatem $w_n\uparrow |x|$ w
+porządku, więc $|x|\in B$ i z solidności $x\in B$.
+\end{proof}
+
+\begin{twierdzenie}[Rozkład na pasmo i jego dopełnienie rozłączne]
+\label{thm:af20-band-projection}
+Niech $E$ będzie kratą Banacha zupełną w sensie Dedekinda
+i $B$ jej pasmem. Wówczas zachodzi rozkład
+$E=B\oplus B^\perp$ na domknięte podprzestrzenie.
+Rzut $P_B:E\to B\subseteq E$ wzdłuż $B^\perp$ spełnia
+$0\le P_Bx\le x$ dla $x\in E_+$, a jego norma nie przekracza $1$.
+Dla $x\in E_+$ mamy wzór
+\[
+ P_Bx=\sup\{b\in B:0\le b\le x\}.
+\]
+Ponadto $P_B|x|=|P_Bx|$ dla każdego $x\in E$.
+\end{twierdzenie}
+\begin{proof}
+Dla $x\ge0$ niech $b$ będzie supremum zbioru w podanym
+wzorze. Zbiór jest niepusty (zawiera zero), ograniczony
+z góry i skierowany, bo zawiera supremum dowolnej pary
+swoich elementów. Traktując go jako rosnącą sieć,
+z własności pasma otrzymujemy $b\in B$ oraz $0\le b\le x$.
+Niech $r=x-b\ge0$. Jeśli $c\in B\cap E_+$, to
+$r\wedge c\in B$, a $0\le b+(r\wedge c)\le x$.
+Z maksymalności $b$ wynika $r\wedge c=0$. Dla dowolnego
+$c\in B$ zachodzi $|c|\in B$, wobec czego $r\in B^\perp$.
+Każdy $x\ge0$ rozkłada się więc na sumę dwóch nieujemnych
+składników w odpowiednich ideałach. Dla dowolnego $x$ stosujemy
+to do $x^+$ i $x^-$ i odejmujemy rozkłady.
+Przecięcie $B\cap B^\perp$ to $\{0\}$: jego element $u$
+spełnia $|u|\wedge|u|=0$. Zatem rozkład jest jednoznaczny.
+Obie składowe są liniowe z jednoznaczności rozkładu,
+co definiuje liniowy rzut $P_B$. Dla $x\ge0$ mamy
+$0\le P_Bx\le x$. Stosując dodatniość $P_B$ do
+$-|x|\le x\le |x|$, otrzymujemy $|P_Bx|\le P_B|x|\le|x|$,
+stąd $\|P_Bx\|\le\|x\|$.
+Domkniętość obu podprzestrzeni wynika z
+Lematu~\ref{lem:af20-disjoint-band}.
+
+Na koniec niech $u=P_Bx^+$ i $v=P_Bx^-$. Są nieujemne
+i spełniają $u\le x^+$, $v\le x^-$, zatem $u\wedge v=0$.
+Z wzoru na infimum mamy $|u-v|=u+v$.
+Stąd $|P_Bx|=|u-v|=u+v=P_B|x|$.
+\end{proof}
+
+\begin{wniosek}[Podwójne dopełnienie rozłączne]
+\label{cor:af20-double-disjoint}
+Dla pasma $B$ w kracie Banacha zupełnej w sensie Dedekinda
+$B^{\perp\perp}=B$.
+\end{wniosek}
+\begin{proof}
+Pierwsza inkluzja $B\subseteq B^{\perp\perp}$ wynika z symetrii
+rozłączności. Odwrotnie $x\in B^{\perp\perp}$ rozkładamy
+$x=b+r$ według Twierdzenia~\ref{thm:af20-band-projection}.
+Ponieważ $r\in B^\perp$ i $|r|\wedge|x|=0$, a
+$|r|\le|x|$ (stosujemy oszacowanie dla rzutu $I-P_B$
+dodatniego i mniejszego od identyczności), dostajemy $r=0$.
+\end{proof}
+
+\begin{przyklad}[Pasma związane ze zbiorem mierzalnym]
+\label{ex:af20-band-lp}
+Niech $(\Omega,\mathcal A,\mu)$ będzie przestrzenią z miarą,
+$A\in\mathcal A$ i $E=L^p(\mu;\R)$, $1\le p\le\infty$.
+Podprzestrzeń $B$ funkcji znikających prawie wszędzie poza $A$
+jest ideałem. Zbiór funkcji znikających prawie wszędzie na $A$
+jest jego dopełnieniem rozłącznym: jeśli $f$ nie znika na $A$,
+to $g=f\chi_A\in B$ oraz $|f|\wedge|g|=|g|\ne0$.
+Odwrotnie rozłączność nośników daje zerowe infimum modułów.
+Rzut $P_Bf=f\chi_A$ jest dodatni, ograniczony i
+$0\le P_B f\le f$ dla $f\ge0$. Zbiór $B$ jest pasmem:
+jest dopełnieniem rozłącznym ideału funkcji znikających na $A$,
+co wynika z tego samego argumentu. Można to ustalić bez
+zakładania zupełności całej kraty w sensie Dedekinda.
+\end{przyklad}
+
+\begin{przyklad}[Zupełność w sensie Dedekinda w przestrzeniach ciągowych]
+\label{ex:af20-dedekind-sequences}
+Kraty $c_0$ oraz $\ell^p$ dla $1\le p\le\infty$ są
+zupełne w sensie Dedekinda. Jeśli rodzina $F$ jest niepusta,
+ograniczona z góry przez $b$ i $a\in F$, to definiujemy
+$z_j=\sup_{x\in F}x_j$. Zachodzi $a_j\le z_j\le b_j$,
+więc $|z_j|\le |a_j|+|b_j|$, co zapewnia przynależność
+$z$ do odpowiedniej przestrzeni (w $c_0$ prawa strona dąży
+do zera). Definicja współrzędnych gwarantuje najmniejszość
+ograniczenia górnego.
+\end{przyklad}
+
+\begin{stwierdzenie}[Zupełność w sensie Dedekinda w $L^p$]
+\label{prop:af20-dedekind-lp}
+Niech $(\Omega,\mathcal A,\mu)$ będzie przestrzenią z miarą
+$\sigma$-skończoną. Dla
+$1\le p\le\infty$ krata $L^p(\mu;\R)$ jest zupełna
+w sensie Dedekinda.
+\end{stwierdzenie}
+\begin{proof}
+Niech niepusta rodzina $F\subseteq L^p$ ma ograniczenie
+górne $b$, a $a\in F$. Rozpatrzmy rodzinę $G$ wszystkich
+skończonych supremów funkcji $(x-a)^+$ dla $x\in F$,
+włącznie z zerem. Jest skierowana w górę i zawarta w
+$[0,b-a]$, a najmniejsze ograniczenie górne $F$ otrzymamy
+przez dodanie $a$ do supremum $G$.
+
+Jeżeli $p<\infty$, oznaczmy $M=\sup_{g\in G}\int_\Omega
+g(t)^p\,\mathrm d\mu(t)<\infty$.
+Wybieramy rosnący ciąg $(g_n)\subseteq G$ z całkami dążącymi
+do $M$, w każdym kroku biorąc supremum skończonych wyborów.
+Z wybieranych reprezentantów otrzymujemy granicę
+$h\in[0,b-a]$, a zbieżność zmajoryzowana daje całkę $h^p$
+równą $M$. Dla każdego ustalonego $g\in G$ mamy
+$g\vee g_n\in G$. Przechodząc do granicy w całkach ich
+$p$-tych potęg, otrzymujemy
+$\int_\Omega(g(t)\vee h(t))^p\,\mathrm d\mu(t)\le M$.
+Ale $g\vee h\ge h$ i całka $h^p$ równa się $M$, więc
+$g\vee h=h$ prawie wszędzie. Stąd $h$ ogranicza $G$ z góry.
+Jeśli $v$ jest dowolnym innym ograniczeniem górnym, to
+$g_n\le v$ prawie wszędzie dla wszystkich $n$; z
+przeliczalności i granicy punktowej $h\le v$ prawie wszędzie.
+Otrzymujemy supremum $G$.
+
+Dla $p=\infty$ wybieramy skończoną miarę $\nu$
+równoważną $\mu$: jeśli $A_j$ są rozłącznymi mierzalnymi
+zbiorami skończonej miary z $\Omega=\bigsqcup_{j\ge1}A_j$,
+to definiujemy
+$\nu(C)=\sum_{j\ge1}2^{-j}\mu(C\cap A_j)/(1+\mu(A_j))$.
+Jest to miara skończona i ma te same zbiory miary zero
+co $\mu$. Powtarzamy powyższy argument z całką pierwszej
+potęgi względem $\nu$; funkcje w $G$ są ograniczone
+przez $b-a\in L^\infty$, więc są całkowalne względem $\nu$.
+Granica należy nadal do $[0,b-a]$, a zatem do $L^\infty(\mu)$,
+a porządek prawie wszędzie nie zależy od wyboru $\nu$.
+\end{proof}
+
+\begin{przyklad}[Krata niezupełna w sensie Dedekinda]
+\label{ex:af20-c-not-dedekind}
+$C([0,1];\R)$ nie jest zupełna w sensie Dedekinda.
+Funkcje $f_n(t)=\min\{1,n(t-1/2)^+\}$ są rosnące,
+ograniczone z góry przez $1$. Każde ograniczenie górne
+$g\in C([0,1])$ spełnia $g(t)\ge1$ dla $t>1/2$, więc
+$g(1/2)\ge1$. Dla każdego $s<1/2$ można jednak wybrać
+ciągłe ograniczenie górne z wartością zero na $[0,s]$
+(ciągły wzrost do $1$ w przedziale $[s,1/2]$, następnie $1$).
+Ewentualne supremum musiałoby zatem znikać na $[0,1/2)$,
+a w $1/2$ mieć wartość co najmniej $1$, sprzecznie
+z ciągłością.
+\end{przyklad}
+
+\subsection{Jednostka porządkowa i norma w ideałach głównych}
+
+\begin{definicja}[Ideał główny i jednostka porządkowa]
+\label{def:af20-order-unit}
+Dla $u\in E_+$ oznaczamy przez
+$E_u=\{x\in E: |x|\le t u\text{ dla pewnego }t\ge0\}$
+ideał główny generowany przez $u$. Element $u$ nazywamy
+jednostką porządkową $E$, gdy $E_u=E$.
+\end{definicja}
+
+\begin{twierdzenie}[Norma jednostki porządkowej]
+\label{thm:af20-order-unit-norm}
+Jeżeli $E$ jest kratą Banacha, $u\in E_+\setminus\{0\}$,
+to
+\[
+ \|x\|_u=\inf\{t\ge0: |x|\le t u\},\qquad x\in E_u,
+\]
+definiuje normę kratową, w której $E_u$ jest zupełna.
+Ponadto $\|x\|\le\|u\|\|x\|_u$. Gdy $u$ jest jednostką
+porządkową $E$, normy $\|\cdot\|$ oraz $\|\cdot\|_u$
+są równoważne.
+\end{twierdzenie}
+\begin{proof}
+Z $|x+y|\le|x|+|y|$ i $|a x|=|a||x|$ wynika, że
+$E_u$ jest podprzestrzenią liniową; solidność jest
+natychmiastowa. Jednorodność i nierówność trójkąta
+dla $\|\cdot\|_u$ uzyskujemy z tych samych oszacowań,
+biorąc infima dopuszczalnych stałych.
+Z normy kratowej $\|x\|\le t\|u\|$ dla każdej dopuszczalnej
+$t$, więc $\|x\|\le\|u\|\|x\|_u$; dodatnia określoność wynika
+z dodatniej określoności normy wyjściowej.
+Domkniętość stożka $E_+$ pozwala przejść do granicy w
+$|x|\le t_nu$ dla $t_n\downarrow\|x\|_u$, zatem infimum
+jest osiągane i $|x|\le\|x\|_u u$. Monotoniczność
+normy względem modułu wynika z definicji.
+
+Niech $(x_n)$ będzie ciągiem Cauchy'ego w normie $\|\cdot\|_u$.
+Jest ciągiem Cauchy'ego w $E$ ze stosownego oszacowania,
+więc $x_n\to x$ w normie $E$. Dla każdego $\varepsilon>0$
+od pewnego miejsca $|x_n-x_m|\le\varepsilon u$.
+Z ciągłości modułu i domkniętości stożka, po przejściu
+z $m\to\infty$ otrzymujemy $|x_n-x|\le\varepsilon u$.
+To daje $x\in E_u$ (wybieramy jedno takie $n$), a także
+$\|x_n-x\|_u\to0$. Norma jest więc zupełna.
+Gdy $E_u=E$, identyczność z $(E,\|\cdot\|_u)$ do
+$(E,\|\cdot\|)$ jest ciągłą bijekcją przestrzeni Banacha,
+a twierdzenie o odwzorowaniu otwartym
+(Twierdzenie~\ref{thm:open-mapping11}) zapewnia ciągłość
+jej odwrotności.
+\end{proof}
+
+\begin{wniosek}[Jednostki porządkowe i wnętrze stożka]
+\label{cor:af20-interior-cone}
+W niezerowej kracie Banacha element $u\ge0$ jest jednostką
+porządkową wtedy i tylko wtedy, gdy $u\in\operatorname{int}E_+$.
+\end{wniosek}
+\begin{proof}
+Jeżeli $u\in\operatorname{int}E_+$, to $u\pm x\ge0$
+dla wszystkich $x$ z pewnej kuli otwartej wokół zera.
+Zatem $|x|\le u$ na tej kuli. Mnożenie przez dodatnie
+skalary pokazuje, że $E_u=E$.
+Odwrotnie, dla jednostki porządkowej $u\ne0$ z
+Twierdzenia~\ref{thm:af20-order-unit-norm} mamy
+$\|x\|_u\le C\|x\|$. Dla $\|x\|<1/C$ zachodzi
+$|x|\le u$; stąd $u+x\ge0$. Otoczenie $u$ leży w stożku.
+\end{proof}
+
+\begin{przyklad}[Jednostka w $C(K)$ i jej brak w $c_0$]
+\label{ex:af20-units}
+W niezerowej przestrzeni $C(K;\R)$ dla zwartej
+przestrzeni Hausdorffa $K$ funkcja stała $1$ jest
+jednostką porządkową, ponieważ $|f|\le\|f\|_\infty 1$.
+Dodatnia funkcja należy do wnętrza stożka dokładnie wtedy,
+gdy jej minimum na $K$ jest dodatnie: dodatnie minimum
+daje dominację każdej funkcji przez odpowiednią wielokrotność,
+a zero w pewnym punkcie pozwala po odjęciu dowolnie małej
+dodatniej stałej opuścić stożek.
+W $c_0$ nie ma jednostki porządkowej. Dla dowolnego
+$u\in(c_0)_+$ wybieramy rosnące indeksy $n_k$ tak, by
+$u_{n_k}<1/k^2$, i definiujemy $x_{n_k}=1/k$, pozostałe
+współrzędne równe zeru. Wtedy $x\in c_0$, ale dla
+każdego $t>0$ wybierając $k>t$ otrzymujemy
+$x_{n_k}>t u_{n_k}$. Stąd $x\notin(c_0)_u$.
+\end{przyklad}
+
+\subsection{Ciągłość porządkowa normy}
+
+\begin{definicja}[Ciągłość porządkowa]
+\label{def:af20-order-continuous}
+W kracie liniowej zapis $x_\alpha\downarrow0$ oznacza
+malejącą sieć elementów nieujemnych, której infimum w $E$
+jest zerem. Norma kraty Banacha jest \emph{ciągła porządkowo},
+gdy $x_\alpha\downarrow0$ implikuje
+$\|x_\alpha\|\to0$. Jeżeli warunek ten wymagany jest tylko
+dla ciągów, mówimy o ciągowej ciągłości porządkowej normy.
+Nie utożsamiamy obu pojęć bez dodatkowego uzasadnienia.
+\end{definicja}
+
+\begin{wniosek}[Domknięte ideały w przypadku ciągłości porządkowej]
+\label{cor:af20-closed-ideal-band}
+Jeżeli norma kraty Banacha jest ciągła porządkowo, to
+każdy normowo domknięty ideał jest pasmem.
+\end{wniosek}
+\begin{proof}
+Jeśli $0\le x_\alpha\uparrow x$, $x_\alpha\in I$, to
+$x-x_\alpha\downarrow0$. Z ciągłości porządkowej normy
+$x_\alpha\to x$ w normie; domkniętość daje $x\in I$.
+\end{proof}
+
+\begin{stwierdzenie}[Ciągłość porządkowa w $c_0$ i $L^p$]
+\label{prop:af20-order-continuity-lp}
+Niech $(\Omega,\mathcal A,\mu)$ będzie przestrzenią z miarą.
+Normy w $c_0$ oraz w $L^p(\mu;\R)$ dla $1\le p<\infty$
+są ciągłe porządkowo. W szczególności taką własność mają
+przestrzenie $\ell^p$ dla $1\le p<\infty$.
+\end{stwierdzenie}
+\begin{proof}
+Niech $x_\alpha\downarrow0$ w $c_0$. Ustalamy indeks
+$\alpha_0$. Dla każdej współrzędnej $j$ mamy
+$\inf_\alpha (x_\alpha)_j=0$, ponieważ gdyby ta wartość
+była dodatnia, odpowiednia dodatnia wielokrotność $e_j$
+byłaby niezerowym ograniczeniem dolnym w $c_0$.
+Dla $\varepsilon>0$ wybieramy $N$ tak, by
+$(x_{\alpha_0})_j<\varepsilon/2$ dla $j>N$.
+Z kierunkowości sieci oraz zbieżności pierwszych $N$
+współrzędnych do zera dobieramy indeks $\beta\ge\alpha_0$
+tak, aby dla wszystkich $\alpha\ge\beta$ współrzędne
+o indeksach od $1$ do $N$ były mniejsze niż $\varepsilon/2$.
+Dla pozostałych współrzędnych mamy górne ograniczenie
+przez $x_{\alpha_0}$. Stąd $\|x_\alpha\|_\infty\le\varepsilon/2$.
+
+W $L^p$ załóżmy $x_\alpha\downarrow0$ w porządku klas.
+Ustalmy $\alpha_0$ i liczbę
+$m=\inf_{\alpha\ge\alpha_0}\|x_\alpha\|_p^p\ge0$.
+Wybieramy rosnący ciąg indeksów $(\alpha_n)$ z
+$\alpha_1\ge\alpha_0$, dla którego
+$\|x_{\alpha_n}\|_p^p\to m$. Możemy to zrobić wybierając
+w każdym kroku indeks z wartością mniejszą niż $m+1/n$,
+a następnie wspólne ograniczenie górne indeksów.
+Dla przeliczalnego ciągu $x_{\alpha_n}$ wybieramy
+nieujemne reprezentanty malejące prawie wszędzie; poza
+sumą przeliczalnej rodziny zbiorów miary zero nierówności
+zachodzą jednocześnie. Niech $f$ będzie ich granicą.
+Mamy $0\le f\le x_{\alpha_1}$, więc $f\in L^p$ i
+z twierdzenia o zbieżności zmajoryzowanej
+$\int_\Omega f(t)^p\,\mathrm d\mu(t)=m$.
+Dla dowolnego indeksu $\alpha$ oraz każdego $n$
+istnieje indeks $\beta_n\ge\alpha,\alpha_n$.
+Wówczas $0\le x_{\beta_n}\le x_\alpha\wedge x_{\alpha_n}$
+i $\beta_n\ge\alpha_0$, więc
+\[
+ m\le\int_\Omega (x_\alpha(t)\wedge x_{\alpha_n}(t))^p
+                         \,\mathrm d\mu(t).
+\]
+Przy ustalonym $\alpha$ twierdzenie o zbieżności
+zmajoryzowanej, z funkcją majoryzującą $x_{\alpha_1}^p$,
+daje $m\le\int_\Omega(x_\alpha(t)\wedge f(t))^p\,
+\mathrm d\mu(t)\le\int_\Omega f(t)^p\,\mathrm d\mu(t)=m$.
+Stąd $x_\alpha\wedge f=f$ prawie wszędzie,
+czyli $f\le x_\alpha$ w porządku klas
+dla każdego $\alpha$. Nie musimy tu wybierać jednego
+wspólnego zbioru punktów dla całej, być może nieprzeliczalnej,
+sieci. Z założenia $\inf_\alpha x_\alpha=0$, zatem $f=0$
+w $L^p$ i $m=0$. Nierosnąca sieć norm ma infimum zero,
+więc dąży do zera. Przypadek $\ell^p$ otrzymujemy dla miary
+liczącej.
+\end{proof}
+
+\begin{przyklad}[Brak ciągłości porządkowej normy supremum]
+\label{ex:af20-not-order-continuous}
+W $\ell^\infty$ ciąg $x_n=\chi_{\{j:j\ge n\}}$ maleje do zera
+we wszystkich współrzędnych, więc $x_n\downarrow0$ w porządku,
+lecz $\|x_n\|_\infty=1$. W $C([0,1];\R)$ weźmy
+$f_n(t)=\max\{1-nt,0\}$. Jest to ciąg malejący,
+$\|f_n\|_\infty=1$. Jego infimum w kracie $C([0,1])$
+jest zerem, chociaż granica punktowa w $0$ jest równa $1$:
+dowolne ciągłe ograniczenie dolne $g$ spełnia $g(t)\le0$
+dla $t>0$, więc przez ciągłość także $g(0)\le0$.
+Zero jest ograniczeniem dolnym, zatem $f_n\downarrow0$
+w porządku wewnętrznym kraty. Obie normy nie są nawet
+ciągowo ciągłe porządkowo.
+\end{przyklad}
+
+\begin{definicja}[Krata typu AL i krata typu AM]
+\label{def:af20-al-am}
+Rzeczywista krata Banacha jest typu AL, jeżeli dla
+$x,y\ge0$ zachodzi $\|x+y\|=\|x\|+\|y\|$. Jest typu AM,
+jeżeli dla $x,y\ge0$ zachodzi
+$\|x\vee y\|=\max\{\|x\|,\|y\|\}$.
+\end{definicja}
+\begin{przyklad}[Klasyczne kraty AL i AM]
+\label{ex:af20-al-am}
+$L^1(\mu;\R)$ jest kratą typu AL, ponieważ dla nieujemnych
+funkcji całka sumy jest sumą całek. $C(K;\R)$, $c_0$
+oraz $L^\infty(\mu;\R)$ są kratami typu AM, ponieważ
+supremum (w przypadku klas: supremum istotne) maksimum
+dwóch funkcji nieujemnych równa się maksimum ich supremów.
+Ideał główny $E_u$ kraty Banacha z normą $\|\cdot\|_u$
+jest kratą typu AM z jednostką porządkową $u$: dla
+$x,y\ge0$ warunek $x\vee y\le t u$ jest równoważny
+jednoczesnym warunkom $x\le t u$ i $y\le t u$,
+więc infimum dopuszczalnych stałych jest maksimum
+odpowiednich infimów.
+\end{przyklad}
+
+\subsection{Krata przestrzeni sprzężonej}
+
+\begin{definicja}[Funkcjonał dodatni i porządek w przestrzeni sprzężonej]
+\label{def:af20-positive-dual}
+Jeśli $E$ jest rzeczywistą kratą Banacha, to
+$f\in E'$ nazywamy dodatnim, gdy $f(x)\ge0$ dla każdego
+$x\in E_+$. Dla $f,g\in E'$ kładziemy $f\le g$, kiedy
+$g-f$ jest dodatni. Relacja jest porządkiem częściowym:
+antysymetria wynika z przedstawienia każdego $x\in E$
+jako różnicy dwóch elementów nieujemnych, a zgodność
+z dodawaniem i mnożeniem przez nieujemne skalary jest
+bezpośrednia.
+\end{definicja}
+
+\begin{lemat}[Rozszerzenie addytywnego odwzorowania ze stożka]
+\label{lem:af20-positive-extension}
+Niech $E$ będzie kratą liniową, $F$ rzeczywistą przestrzenią
+liniową i $h:E_+\to F$ addytywnym, dodatnio jednorodnym
+odwzorowaniem (włącznie ze skalarem zero). Istnieje
+dokładnie jedno liniowe przedłużenie $H:E\to F$; jest ono
+dane wzorem $H(x)=h(x^+)-h(x^-)$.
+Jeśli $F$ także jest uporządkowana i $h(E_+)\subseteq F_+$,
+to przedłużenie jest dodatnie.
+\end{lemat}
+\begin{proof}
+Dla dowolnych $a,b,c,d\ge0$ z $a-b=c-d$ wynika
+$a+d=b+c$, a więc z addytywności
+$h(a)-h(b)=h(c)-h(d)$. Wartość $h(a)-h(b)$ zależy
+zatem tylko od różnicy $a-b$ i możemy wybrać rozkład
+$x=x^+-x^-$. Addytywność przedłużenia wynika z dodania
+dwóch takich rozkładów, jednorodność względem nieujemnych
+skalarów z jednorodności $h$, a względem ujemnych
+z zamiany składników różnicy. Jednoznaczność i dodatniość
+wynikają z faktu, że stożek generuje całą przestrzeń.
+\end{proof}
+
+\begin{twierdzenie}[Wzór Riesza--Kantorowicza dla funkcjonałów]
+\label{thm:af20-dual-lattice}
+Niech $E$ będzie rzeczywistą kratą Banacha. Przestrzeń
+sprzężona $E'$ z porządkiem dodatnich funkcjonałów
+jest kratą Banacha zupełną w sensie Dedekinda.
+Dla $f\in E'$ część dodatnia oraz moduł spełniają
+dla $x\in E_+$ wzory
+\[
+ f^+(x)=\sup_{0\le y\le x} f(y),\qquad
+ |f|(x)=\sup_{|y|\le x}|f(y)| .
+\]
+Ponadto dla $f,g\in E'$ zachodzi
+$(f\vee g)(x)=\sup_{0\le y\le x}(f(y)+g(x-y))$
+dla $x\ge0$.
+\end{twierdzenie}
+\begin{proof}
+Dla $x\ge0$ zdefiniujmy
+$h(x)=\sup_{0\le y\le x}f(y)$. Supremum to jest skończone,
+gdyż $0\le h(x)\le\|f\|\|x\|$.
+Z dodatniego przeskalowania przedziału $[0,x]$
+wynika dodatnia jednorodność. Dla $x,z\ge0$ każda suma
+$y+w$ z $0\le y\le x$, $0\le w\le z$ leży w $[0,x+z]$;
+biorąc supremum, mamy $h(x+z)\ge h(x)+h(z)$.
+Odwrotnie każdy element tego przedziału jest sumą
+takich $y,w$ na mocy własności rozkładu Riesza.
+Dostajemy nierówność przeciwną i addytywność.
+Lemat~\ref{lem:af20-positive-extension} daje dodatni
+liniowy funkcjonał $H$ na $E$. Dla $x\in E$ z dodatniości
+$H$ mamy $|H(x)|\le H(|x|)\le\|f\|\|x\|$;
+więc $H\in E'$. Dla $x\ge0$ mamy $H(x)\ge f(x)$
+i $H(x)\ge0$. Jeżeli $g\ge f,0$, to dla $0\le y\le x$
+mamy $g(x)\ge g(y)\ge f(y)$, stąd $g(x)\ge H(x)$.
+Oznacza to $H=f\vee0=f^+$. Przesuwając porządek o $g$,
+otrzymujemy $f\vee g=g+(f-g)^+$, a wzór na infimum
+wynika przez zmianę znaku. To daje strukturę kraty liniowej
+i podany wzór na supremum.
+
+Dla $x\ge0$ zachodzi
+$\sup_{|y|\le x}f(y)=\sup_{0\le z\le x}f(2z-x)
+=2f^+(x)-f(x)=|f|(x)$, ponieważ przedziały $[-x,x]$
+i $[0,x]$ są w bijekcji $y=2z-x$.
+Przedział $[-x,x]$ jest symetryczny, więc supremum
+wartości $f$ równa się supremum ich modułów.
+Zatem dla $x\ge0$ mamy $|f|(x)\le\|f\|\|x\|$.
+Z kolei $|f(x)|\le |f|(|x|)$ dla dowolnego $x$,
+stąd $\|f\|\le\||f|\|$. Dodatni funkcjonał $h$ spełnia
+$|h(x)|\le h(|x|)$, więc jego normę można obliczać
+na nieujemnych argumentach z kuli jednostkowej.
+Otrzymujemy $\||f|\|=\|f\|$ i monotoniczność normy:
+$|f|\le|g|$ implikuje $\|f\|\le\|g\|$.
+Zupełność normy sprzężonej (Stwierdzenie~\ref{prop:operator-norm12}) daje kratę Banacha.
+
+Niech teraz $A\subseteq E'$ będzie niepustym zbiorem
+ograniczonym z góry przez $b\in E'$ i ustalmy $a_0\in A$.
+Rozpatrujemy skierowaną rosnącą rodzinę $(a_D)$ supremów
+skończonych podzbiorów $D\subseteq A$ zawierających $a_0$,
+skierowaną przez inkluzję. Dla $x\ge0$ kładziemy
+$h(x)=\sup_D a_D(x)$. Wartość jest skończona, ponieważ
+$a_0(x)\le h(x)\le b(x)$. Funkcja jest addytywna na stożku:
+nierówność $h(x+y)\le h(x)+h(y)$ jest natychmiastowa,
+a do nierówności odwrotnej dla dowolnej dokładności
+dobieramy dwa skończone zbiory $D_1,D_2$, przybliżające
+odpowiednio $h(x),h(y)$, i korzystamy z $a_{D_1\cup D_2}$
+większego od obu. Dodatnia jednorodność wynika z formuły.
+Na mocy Lematu~\ref{lem:af20-positive-extension}
+rozszerzamy $h$ do liniowego funkcjonału $H$. Na stożku
+$|H(x)|\le\max\{\|a_0\|,\|b\|\}\|x\|$,
+więc rozkład $x=x^+-x^-$ daje ograniczoność $H$ na $E$.
+Dla każdego $a\in A$ i $x\ge0$ mamy $H(x)\ge a(x)$.
+Każdy funkcjonał ograniczający $A$ z góry ogranicza
+też każdy $a_D$, a zatem $H$. To dowodzi, że $H=\sup A$
+w $E'$.
+\end{proof}
+
+\begin{przyklad}[Porządek w przestrzeniach sprzężonych funkcji]
+\label{ex:af20-dual-classical}
+W reprezentacji $(c_0)'=\ell^1$ funkcjonał odpowiadający
+$a=(a_n)$ jest dodatni dokładnie wtedy, gdy $a_n\ge0$
+dla każdego $n$: konieczność otrzymujemy przez podstawienie
+$e_n$, dostateczność przez sumowanie nieujemnych wyrazów.
+Analogicznie dla $(\ell^1)'=\ell^\infty$.
+Dla miary skończonej reprezentacja $(L^1)'=L^\infty$
+z rozdziału~12 utożsamia stożek dodatni z klasami
+funkcji nieujemnych prawie wszędzie. Istotnie, jeśli
+$g<0$ na zbiorze dodatniej miary, to dla pewnego $n\ge1$
+zbiór $A=\{g\le-1/n\}$ ma dodatnią miarę, a
+funkcjonał reprezentowany przez $g$ ma ujemną wartość
+na $\chi_A$. Odwrotnie $g\ge0$ zapewnia nieujemną całkę
+po pomnożeniu przez dowolną nieujemną funkcję z $L^1$.
+Dla $C(K;\R)$ twierdzenie Riesza--Markowa--Kakutaniego
+z rozdziału~12 i ME-21 identyfikuje dodatnie funkcjonały
+z dodatnimi miarami regularnymi, a porządek sprzężony
+jest porządkiem miar.
+\end{przyklad}
+
+\subsection{Zespolenie rzeczywistej kraty Banacha}
+
+\begin{twierdzenie}[Moduł w zespoleniu kraty]
+\label{thm:af20-complexification}
+Niech $E$ będzie rzeczywistą kratą Banacha. Na zespoleniu
+$E_\C=E+iE$ można określić moduł
+\[
+ |x+iy|=\sup_{0\le\theta\le2\pi}
+                 (x\cos\theta-y\sin\theta)\in E_+ .
+\]
+Podane supremum istnieje w $E$, mimo że nie zakładamy
+zupełności w sensie Dedekinda. Wzór
+$\|z\|_\C=\||z|\|_E$ definiuje normę zespoloną,
+w której $E_\C$ jest przestrzenią Banacha, a która
+ogranicza się do pierwotnej normy na $E$.
+\end{twierdzenie}
+\begin{proof}
+Zespolenie oznacza przestrzeń par $(x,y)$, z zapisem
+$x+iy$ i działaniem $(a+ib)(x+iy)=(ax-by)+i(bx+ay)$.
+Dla $n\ge2$ niech $\Theta_n=\{2\pi k/2^n:0\le k<2^n\}$
+i niech $u_n=\bigvee_{\theta\in\Theta_n}
+(x\cos\theta-y\sin\theta)$.
+Ponieważ siatka zawiera kąty $0,\pi/2,\pi,3\pi/2$,
+mamy $|x|,|y|\le u_n\le |x|+|y|$.
+Siatki są zagnieżdżone, więc $u_n$ rośnie.
+Dla dowolnego kąta $\theta$ istnieje $\varphi\in\Theta_n$
+o odległości kątowej nie większej niż $2\pi 2^{-n}$.
+Z oszacowań różnic sinusa i cosinusa przez odległość
+kątową dostajemy w porządku
+\[
+ x\cos\theta-y\sin\theta
+ \le u_n+2\pi 2^{-n}(|x|+|y|).
+\]
+W szczególności dla $m\ge n$ zachodzi
+$0\le u_m-u_n\le 2\pi 2^{-n}(|x|+|y|)$.
+Stąd $(u_n)$ jest ciągiem Cauchy'ego w normie $E$;
+niech $u=\lim_nu_n$. Domkniętość stożka daje
+$u_n\le u$ oraz, przechodząc do granicy w powyższym
+oszacowaniu dla dowolnego $\theta$,
+$x\cos\theta-y\sin\theta\le u$.
+Każde ograniczenie górne rodziny kątowej ogranicza
+$u_n$ z góry dla wszystkich $n$, a więc również $u$.
+Otrzymujemy dokładnie postulowane supremum, należące do $E_+$.
+
+Z konstrukcji $\max\{\|x\|,\|y\|\}\le\||x+iy|\|
+\le\|x\|+\|y\|$, więc dodatnia określoność jest spełniona.
+Dla $\lambda\in\C\setminus\{0\}$ zapisujemy
+$\lambda=|\lambda|e^{i\varphi}$. Reparametryzacja kąta
+w supremum daje $|\lambda z|=|\lambda|\,|z|$;
+dla $\lambda=0$ równość jest oczywista.
+Dla $z,w\in E_\C$ i każdego $\theta$ mamy
+$\operatorname{Re}(e^{i\theta}(z+w))
+\le|z|+|w|$. Biorąc supremum, otrzymujemy
+$|z+w|\le|z|+|w|$, a stąd nierówność trójkąta normy.
+Dla $y=0$ supremum jest $|x|$, więc zespolona norma
+ogranicza się do wyjściowej normy na $E$.
+Wreszcie równoważność tej normy z maksimum norm
+obu składowych zapewnia zupełność z zupełności $E$.
+\end{proof}
+
+\begin{uwaga}[Dodatniość a zespolenie]
+Dodatni stożek zespolonej kraty to stożek $E_+$ jej
+części rzeczywistej, nie porządek względem wszystkich
+skalarów zespolonych. Dla zespolonych funkcji
+moduł skonstruowany w
+Twierdzeniu~\ref{thm:af20-complexification} jest zwykłym
+modułem punktowym: dla każdej wartości skalarnej
+maksimum części rzeczywistej po obrocie jest jej modułem.
+W przypadku klas mierzalnych używamy przeliczalnych siatek
+kątów z dowodu, więc wszystkie nierówności zachodzą poza
+jednym zbiorem miary zero. Tej struktury użyjemy
+przy badaniu operatorów dodatnich i ich widma.
+\end{uwaga}
+
+\begin{stwierdzenie}[Funkcjonały na zespoleniu]
+\label{prop:af20-complex-dual}
+Zespolona przestrzeń sprzężona $(E_\C)'$ ma naturalną
+identyfikację liniową i topologiczną z zespoleniem
+rzeczywistej przestrzeni sprzężonej $(E')_\C$.
+Dla $f,g\in E'$ odpowiadający im funkcjonał ma wzór
+\[
+ F(x+iy)=f(x)-g(y)+i(g(x)+f(y)).
+\]
+W szczególności funkcjonał rzeczywisty dodatni $f$
+ma ograniczone zespolone przedłużenie $f_\C(x+iy)=f(x)+if(y)$.
+\end{stwierdzenie}
+\begin{proof}
+Dla ciągłego funkcjonału zespolonego $F$ na $E_\C$ funkcje
+$f(x)=\operatorname{Re}F(x)$ i $g(x)=\operatorname{Im}F(x)$
+są rzeczywiście liniowe na $E$ i
+$\|f\|,\|g\|\le\|F\|$, ponieważ zanurzenie $E$ w
+zespolenie jest izometryczne. Z zespolonej liniowości
+wynika podany wzór, który zarazem określa jednoznaczne
+zespolone przedłużenie dla dowolnych $f,g\in E'$.
+Z nierówności
+$|F(x+iy)|\le(\|f\|+\|g\|)(\|x\|+\|y\|)$
+i oszacowania w
+Twierdzeniu~\ref{thm:af20-complexification} mamy
+$\|F\|\le2(\|f\|+\|g\|)$.
+Stwierdzenie o liniowości względem skalarów zespolonych
+wynika z rachunku par $(f,g)$, a oszacowania w obu
+kierunkach dowodzą ciągłości odwzorowania i odwrotności.
+Nie zakładamy w tym argumencie równości norm sprzężenia
+i zespolenia; do dalszej teorii operatorów dodatnich
+wystarcza powyższa identyfikacja i rzeczywista struktura
+porządkowa $E'$ z Twierdzenia~\ref{thm:af20-dual-lattice}.
+\end{proof}

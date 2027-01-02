@@ -1,0 +1,3 @@
+# ANI4-54 — ponowny audyt dowodowy i językowy
+
+Blob 685897b0168bd40191383306b8fdf06207b75613; 12 dowodów, 2 przykłady. Zamiast tylko dwóch podniesień punktu typu czwartego udowodniono pełny opis włókna po rozszerzeniu z uzupełnienia Puiseux do pełnego ciała Hahna jako domkniętego dysku i dokładny opis jego ukończonego ciała reszt jako uzupełnienia natychmiastowego rozszerzenia L(a). Dodano pełny dowód wielowymiarowego nieścisłego okręgu o niezależnych promieniach jako ciała, jego grupy wartości, redukcji, jednopunktowości i zanurzenia w ciele Hahna z wykładnikami rzeczywistymi. Poprawiono terminologię. 126011 kontroli dokładnych PASS; kanon i kopia identyczne; wszystkie 7 stron diagnostycznych sprawdzone wizualnie bez przepełnień i brakujących znaków.

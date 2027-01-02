@@ -1,0 +1,4 @@
+# AMM-10 i AMM-20 — odbiór produkcyjny uzupełnienia i rewalidacji
+
+Dokładny commit `08743bc2990dd9e7efd3287d11c0a6c2b4ea0936`, dla którego bloby 10 i 20 są identyczne z obecnymi źródłami. AMM book 52128782558, canonical 52128782627, notation 52128782687, chart 52128782595, routers 52128782832/52128782804/52128782906 SUCCESS; pełna aplikacja 52128782473 w toku przy rozliczeniu zakresu.
+AMM-PDF artifact 17983812940, 140 stron, SHA-256 995b4435d51f2a1f2f9222f35b510b25b40afe251ffd7e018101119910c1fa4c; 358 linków, 139 zakładek; strony 47–57 i 95–98 obejrzane, log czysty. ZIP SHA-256 `4e8ee6ab0bd2767d647b504dbedcdd59a55defe567868f1e5faa925d32f8be7e` zgodny z metadanymi API, exact head. Dedykowany zakres AMM i resolver PASS. Nie stwierdzamy pełnego odbioru tomu: pozostałe luki dowodowe są jawnie otwarte. Brak częściowego PDF na polecenie użytkownika.

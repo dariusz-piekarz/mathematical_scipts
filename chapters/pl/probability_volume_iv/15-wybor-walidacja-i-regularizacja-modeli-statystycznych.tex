@@ -31,7 +31,9 @@ $\widehat R_n(\widehat f_n)$ nazywamy \emph{błędem treningowym}.
 Dla niezależnej od próby uczącej pary $(X_*,Y_*)\sim P$ błąd
 nowej obserwacji ma warunkową wartość oczekiwaną
 $R_P(\widehat f_n)=\E[\ell(Y_*,\widehat f_n(X_*))\mid\mathcal D_n]$,
-gdzie $\mathcal D_n$ oznacza dane uczące.
+gdzie $\mathcal D_n$ oznacza dane uczące; zakładamy wspólną
+mierzalność odwzorowania $(\mathcal D_n,x)\mapsto\widehat f_n(x)$
+oraz całkowalność straty.
 \end{definicja}
 
 \begin{uwaga}[Co jest losowe?]
@@ -69,13 +71,45 @@ $\sigma^2\operatorname{tr}(I_n)+\sigma^2\operatorname{tr}(H^\top H)
 =(n+p)\sigma^2$, gdyż $H$ jest rzutem rzędu $p$.
 \end{proof}
 
+
+\begin{stwierdzenie}[Optymizm dowolnego liniowego wygładzacza]
+Niech $Y=\mu+\varepsilon$ i $Y^{\rm new}=\mu+\varepsilon^{\rm new}$
+będą niezależne, z zerowymi średnimi błędów i wspólną
+kowariancją $\sigma^2 I_n$. Niech $S\in\R^{n\times n}$
+będzie ustaloną macierzą, a dopasowanie to $SY$.
+Wtedy
+\[
+ \E\|Y^{\rm new}-SY\|^2-\E\|Y-SY\|^2
+ =2\sigma^2\operatorname{tr}S.
+\]
+Nie zakładamy normalności ani $\mu\in\operatorname{im}S$.
+\end{stwierdzenie}
+\begin{proof}
+Dla ustalonej macierzy $A$ mamy
+$\E\|A\varepsilon\|^2=\sigma^2\operatorname{tr}(AA^{\mathsf T})$.
+Rozpisując $Y-SY=(I_n-S)\mu+(I_n-S)\varepsilon$ otrzymujemy
+średni kwadrat
+$\|(I_n-S)\mu\|^2+\sigma^2\operatorname{tr}((I_n-S)(I_n-S)^{\mathsf T})$.
+Dla $Y^{\rm new}-SY$ ten sam składnik deterministyczny
+ma addytywny błąd $\varepsilon^{\rm new}-S\varepsilon$;
+ze średnich zero i niezależności dostajemy
+$\|(I_n-S)\mu\|^2+\sigma^2[n+\operatorname{tr}(SS^{\mathsf T})]$.
+Po odjęciu i rozwinięciu iloczynu macierzy pozostaje
+$\sigma^2\operatorname{tr}(S+S^{\mathsf T})$, czyli teza.
+W szczególności dla rzutu ortogonalnego $H$ jego ślad jest
+rzędem; dla regularizacji ridge efekt złożoności mierzy ślad
+macierzy wygładzania, nie zawsze liczba wszystkich kolumn.
+\end{proof}
+
 \begin{przyklad}[Więcej parametrów nie musi pomagać]
 Dwa modele liniowe o wymiarach $p=2$ i $p=12$ dopasowano do tej samej
 próby $n=50$ przy poprawności obu modeli i tej samej wariancji błędu.
 Różnica oczekiwanego optymizmu, liczona na obserwację, wynosi
-$2(12-2)\sigma^2/50=0{,}4\sigma^2$. To nie mówi, który model
-jest bezwzględnie lepszy: model prostszy może pomijać ważną
-zależność, a model bogatszy zwiększa wariancję predykcji.
+$2(12-2)\sigma^2/50=0{,}4\sigma^2$. Przy poprawności obu modeli oczekiwany błąd nowej obserwacji
+na tym samym planie jest mniejszy dla modelu prostszego.
+Jeśli założenie o poprawności obu nie zachodzi, prostszy
+może pomijać ważną zależność, a porównanie wymaga
+uwzględnienia również błędu systematycznego.
 \end{przyklad}
 
 \section{AIC i BIC: dwie kary za złożoność}
@@ -123,6 +157,59 @@ jedyne maksimum w $v=\mathrm{RSS}/n$, pod warunkiem
 $\mathrm{RSS}>0$. Podstawienie i policzenie parametrów daje tezę.
 \end{proof}
 
+
+\begin{twierdzenie}[Dokładna korekta AIC w modelu normalnym]
+\label{thm:rp4-15-aicc}
+Niech model z twierdzenia~\ref{thm:aic-gaussian} będzie
+poprawny, $n>p+2$, a $Y^{\rm new}$ niezależną próbą o
+prawie $\Normal_n(X\beta,\sigma^2I_n)$ dla tego samego planu.
+Niech $L_{\rm new}=-2\ell(Y^{\rm new};\widehat\beta,\widehat\sigma^2)$
+będzie ujemną podwojoną log-wiarygodnością nowej próbki
+ocenioną w estymatorze z danych uczących.
+Wtedy
+\[
+ \E L_{\rm new}=\E[-2\ell(Y;\widehat\beta,\widehat\sigma^2)]
+ +\frac{2n(p+1)}{n-p-2}.
+\]
+Zatem dla $k=p+1$ kryterium
+$\mathrm{AIC}_c=\mathrm{AIC}+2k(k+1)/(n-k-1)$
+jest nieobciążonym estymatorem tego oczekiwanego błędu
+logarytmicznego w rozważanym modelu.
+\end{twierdzenie}
+\begin{proof}
+Niech $V=\mathrm{RSS}/\sigma^2\sim\chi^2_{\nu}$ z $\nu=n-p>2$.
+Z twierdzenia~\ref{thm:ols-gaussian} $V$ jest niezależna
+od $\widehat\beta$. Mamy $\widehat\sigma^2=\sigma^2 V/n$.
+Warunkowo względem danych uczących
+\[
+ \E[\|Y^{\rm new}-X\widehat\beta\|^2\mid Y]
+ =n\sigma^2+\|X(\widehat\beta-\beta)\|^2.
+\]
+Z niezależności od $V$ i
+$\E\|X(\widehat\beta-\beta)\|^2=p\sigma^2$ wynika
+\[
+ \E\frac{\|Y^{\rm new}-X\widehat\beta\|^2}{\widehat\sigma^2}
+ =n(n+p)\E(V^{-1}).
+\]
+Korzystając z gęstości chi-kwadrat i identyczności
+$\Gamma(z+1)=z\Gamma(z)$, obliczamy
+\[
+ \E V^{-1}
+ =\int_0^\infty
+ \frac{v^{\nu/2-2}e^{-v/2}}{2^{\nu/2}\Gamma(\nu/2)}\,\dd v
+ =\frac{\Gamma(\nu/2-1)}{2\Gamma(\nu/2)}=\frac1{\nu-2}.
+\]
+Całkowalność jest zapewniona przez $\nu>2$. Składnik
+logarytmiczny $n\log(2\pi\widehat\sigma^2)$ jest ten sam
+w nowej i uczącej próbce i ma skończoną wartość oczekiwaną
+(z gęstości chi-kwadrat: całka z $|\log v|$ jest skończona
+w otoczeniu zera i nieskończoności). W treningu drugi składnik
+to $\mathrm{RSS}/\widehat\sigma^2=n$. Różnica oczekiwań jest
+więc $n(n+p)/(n-p-2)-n=2n(p+1)/(n-p-2)$.
+Po zapisaniu $k=p+1$ mamy
+$2nk/(n-k-1)=2k+2k(k+1)/(n-k-1)$.
+\end{proof}
+
 \begin{uwaga}[Dlaczego kryteria różnią się celem?]
 AIC ma uzasadnienie asymptotyczne w szacowaniu pozapróbkowego
 błędu logarytmicznego (straty związanej z dywergencją
@@ -134,36 +221,76 @@ interpretować $\Delta\mathrm{AIC}$ jako p-value ani niższego BIC
 jako dowodu prawdziwości modelu.
 \end{uwaga}
 
+
 \begin{stwierdzenie}[Źródło kary BIC: przybliżenie Laplace'a]
 \label{prop:bic-laplace}
-Niech $\Theta\subset\R^k$ będzie otwarta, a $\pi$
-gęstością a priori dodatnią i ciągłą w otoczeniu
-$\theta_0$. Załóżmy, że log-wiarygodność $\ell_n$
-ma wewnętrzny maksymalizator $\widehat\theta_n$ zbieżny do
-$\theta_0$ według prawdopodobieństwa, że lokalnie
-$-n^{-1}\nabla^2\ell_n(\theta)\to J$ jednostajnie według
-prawdopodobieństwa, gdzie $J$ jest dodatnio określona,
-i że pozostała część całki jest zaniedbywalna względem
-wkładu otoczenia maksimum. Zakładamy również
-odpowiednią dominację umożliwiającą asymptotykę Laplace'a.
+Niech $\Theta\subset\R^k$ będzie otwarta, $\pi$ będzie gęstością
+a priori dodatnią i ciągłą w otoczeniu $\theta_0$, a
+log-wiarygodność $\ell_n$ ma mierzalne wewnętrzne maksimum
+$\widehat\theta_n\xrightarrow{P}\theta_0$. Załóżmy, że na
+pewnej zamkniętej kuli $K\subset\Theta$ o środku $\theta_0$
+i dodatnim promieniu log-wiarygodność jest klasy $C^2$,
+$-n^{-1}D^2\ell_n(\theta)$ zbiega jednostajnie według
+prawdopodobieństwa do ciągłej symetrycznej macierzy $J(\theta)$
+i $J_0=J(\theta_0)$ jest dodatnio określona.
+Wybierzmy mniejszą zamkniętą kulę $K_0$ o tym samym środku,
+na której $\pi$ jest ciągła, a wszystkie $J(\theta)$
+mają wartości własne ograniczone od dołu przez wspólną
+dodatnią liczbę. Załóżmy kontrolę odległej części całki:
+\[
+ n^{k/2}e^{-\ell_n(\widehat\theta_n)}
+ \int_{\Theta\setminus K_0} e^{\ell_n(\theta)}\pi(\theta)
+ \,\dd\lambda_k(\theta)\xrightarrow{P}0.
+\]
 Wtedy dla $m_n=\int_\Theta e^{\ell_n(\theta)}\pi(\theta)
 \,\dd\lambda_k(\theta)$ zachodzi
-$-2\log m_n=-2\ell_n(\widehat\theta_n)+k\log n
-+O_{\mathbb P}(1)$.
+\[
+ n^{k/2}e^{-\ell_n(\widehat\theta_n)}m_n\xrightarrow{P}
+ \pi(\theta_0)(2\pi)^{k/2}(\det J_0)^{-1/2},
+\]
+a w szczególności
+$-2\log m_n=-2\ell_n(\widehat\theta_n)+k\log n+O_P(1)$.
 \end{stwierdzenie}
 \begin{proof}
-W otoczeniu maksimum rozwinięcie Taylora daje
-$\ell_n(\theta)=\ell_n(\widehat\theta_n)-\tfrac n2
-(\theta-\widehat\theta_n)^\top J
-(\theta-\widehat\theta_n)+o(n\|\theta-\widehat\theta_n\|^2)$
-na skali $\|\theta-\widehat\theta_n\|=O(n^{-1/2})$,
-w sensie prawdopodobieństwa.
-Po podstawieniu $u=\sqrt n(\theta-\widehat\theta_n)$
-całka lokalna jest asymptotycznie równa
-$e^{\ell_n(\widehat\theta_n)}\pi(\theta_0)n^{-k/2}
-(2\pi)^{k/2}(\det J)^{-1/2}$.
-Założenie o zaniedbywalności reszty pozwala zastąpić
-całą całkę wkładem lokalnym; logarytmowanie kończy dowód.
+Ciągłość $J$ i dodatnia określoność $J_0$ zapewniają
+istnienie takiej kuli $K_0$. Z prawdopodobieństwem dążącym
+do jedności $\widehat\theta_n$ jest we wnętrzu $K_0$,
+a macierz $-D^2\ell_n(\theta)/n\succeq c I_k$ na $K_0$
+dla pewnego ustalonego $c>0$.
+Dla $u$ takiego, że $\widehat\theta_n+u/\sqrt n\in K_0$,
+wzdłuż odcinka od maksimum, na którym pierwsza pochodna
+znika, wzór całkowy Taylora daje
+\[
+ \ell_n(\widehat\theta_n+u/\sqrt n)-\ell_n(\widehat\theta_n)
+ =\int_0^1(1-t)u^{\mathsf T}
+ \frac{D^2\ell_n(\widehat\theta_n+tu/\sqrt n)}n u\,\dd t.
+\]
+Różnica jest ograniczona z góry przez $-c\|u\|^2/2$.
+Dla każdego ustalonego $M<\infty$ z jednostajnej zbieżności
+hesjanu i ciągłości $J$ w $\theta_0$ wynika jednostajnie na
+$\|u\|\le M$ zbieżność według prawdopodobieństwa do
+$-u^{\mathsf T}J_0u/2$. Zgodność $\widehat\theta_n$ zapewnia,
+że te punkty są w $K_0$ z prawdopodobieństwem dążącym do
+jedności; ciągłość $\pi$ w $\theta_0$ daje tam
+jednostajną zbieżność $\pi(\widehat\theta_n+u/\sqrt n)$ do
+$\pi(\theta_0)$. Po podstawieniu $\theta=\widehat\theta_n+u/\sqrt n$
+mamy zatem zbieżność całek na każdej ustalonej kuli $\|u\|\le M$.
+Ogony na $\|u\|>M$ w przeskalowanym $K_0$ są ograniczone
+z prawdopodobieństwem dążącym do jedności przez
+\[
+ \left(\sup_{\theta\in K_0}\pi(\theta)\right)
+ \int_{\|u\|>M}\exp(-c\|u\|^2/2)\,\dd\lambda_k(u).
+\]
+To ograniczenie dąży do zera przy $M\to\infty$ dzięki
+całkowalności gęstości gaussowskiej. Z tych dwóch oszacowań,
+dla dowolnej tolerancji, najpierw wybierając $M$, a potem
+$n$, wnioskujemy o zbieżności całki lokalnej do
+$\pi(\theta_0)\int_{\R^k}e^{-u^{\mathsf T}J_0u/2}\,\dd\lambda_k(u)$.
+Podstawienie $v=J_0^{1/2}u$ i iloczyn $k$ jednowymiarowych
+całek Gaussa daje $(2\pi)^{k/2}(\det J_0)^{-1/2}$.
+Założenie o całce poza $K_0$ kończy pierwszą część.
+Granica jest dodatnia i skończona, więc stosując logarytm
+i mnożąc przez $-2$, otrzymujemy drugą część.
 \end{proof}
 
 \begin{uwaga}[Uczciwe granice twierdzenia]
@@ -181,7 +308,8 @@ uniwersalną korektą optymizmu.
 \section{Rozdzielenie danych, walidacja krzyżowa i wyciek informacji}
 \begin{definicja}[Walidacja $K$-krotna]
 Niech $(Z_i)_{i=1}^n$, $Z_i=(X_i,Y_i)$, będzie próbą
-niezależną o wspólnym rozkładzie. Dzielimy indeksy
+niezależną o wspólnym rozkładzie. Dzielimy z góry, niezależnie
+od wartości danych, indeksy
 $\{1,\ldots,n\}$ na niepuste, rozłączne zbiory
 $V_1,\ldots,V_K$, $2\le K\le n$, o sumie równej
 całemu zbiorowi. Dla algorytmu uczącego $\mathcal A$
@@ -195,9 +323,10 @@ Wtedy \emph{błąd walidacji krzyżowej} jest równy
 \]
 \end{definicja}
 
-\begin{stwierdzenie}[Bezstronność błędu testowego przy niezależnym teście]
+\begin{stwierdzenie}[Nieobciążoność błędu testowego przy niezależnym teście]
 \label{prop:test-unbiased}
-Niech $(\mathsf X,\mathcal X)$ i $(\mathsf Y,\mathcal Y)$ będą przestrzeniami mierzalnymi, $P$ prawem na $(\mathsf X\times\mathsf Y,\mathcal X\otimes\mathcal Y)$, a $m\ge1$. Niech $\mathcal D_{\rm train}$ oznacza dane uczące, $\widehat f=\mathcal A(\mathcal D_{\rm train})$ będzie mierzalną funkcją predykcyjną $\mathsf X\to\mathsf Y$, a $(X_j^*,Y_j^*)_{j=1}^m$ niezależną próbą testową o wspólnym prawie $P$, niezależną od $\mathcal D_{\rm train}$. Niech strata $\ell:\mathsf Y\times\mathsf Y\to\R$ będzie mierzalna i $\E|\ell(Y_j^*,\widehat f(X_j^*))|<\infty$. Definiujemy losowe ryzyko $R_P(\widehat f)=\int_{\mathsf X\times\mathsf Y}\ell(y,\widehat f(x))\,\dd P(x,y)$. Wówczas estymator
+Niech $(\mathsf X,\mathcal X)$ i $(\mathsf Y,\mathcal Y)$ będą przestrzeniami mierzalnymi, $P$ prawem na $(\mathsf X\times\mathsf Y,\mathcal X\otimes\mathcal Y)$, a $m\ge1$. Niech $\mathcal D_{\rm train}$ oznacza dane uczące, $\widehat f=\mathcal A(\mathcal D_{\rm train})$ będzie funkcją predykcyjną $\mathsf X\to\mathsf Y$,
+przy wspólnej mierzalności względem danych treningowych i argumentu, a $(X_j^*,Y_j^*)_{j=1}^m$ niezależną próbą testową o wspólnym prawie $P$, niezależną od $\mathcal D_{\rm train}$. Niech strata $\ell:\mathsf Y\times\mathsf Y\to\R$ będzie mierzalna i $\E|\ell(Y_j^*,\widehat f(X_j^*))|<\infty$. Definiujemy losowe ryzyko $R_P(\widehat f)=\int_{\mathsf X\times\mathsf Y}\ell(y,\widehat f(x))\,\dd P(x,y)$. Wówczas estymator
 $\widehat R_{\rm test}=m^{-1}\sum_{j=1}^m
 \ell(Y_j^*,\widehat f(X_j^*))$
 spełnia $\E(\widehat R_{\rm test}\mid\mathcal D_{\rm train})
@@ -210,6 +339,74 @@ Liniowość warunkowej wartości oczekiwanej daje
 $\E[\ell(Y_j^*,\widehat f(X_j^*))\mid\mathcal D_{\rm train}]
 =\int_{\mathsf X\times\mathsf Y}\ell(y,\widehat f(x))\,\dd P(x,y)$.
 Uśrednienie po $j$ kończy dowód.
+\end{proof}
+
+
+\begin{wniosek}[Oczekiwany błąd walidacji krzyżowej]
+Dla ustalonego algorytmu uczącego $\mathcal A$ i straty
+całkowalnej niech $r(s)=\E R_P(\mathcal A(Z_1,\ldots,Z_s))$.
+Załóżmy, że sposób porządkowania danych treningowych
+jest ten sam we wszystkich podziałach oraz podział
+$V_1,\ldots,V_K$ jest ustalony niezależnie od obserwacji.
+Wtedy
+\[
+ \E\widehat R_{\rm CV}=\frac1n\sum_{j=1}^K
+ |V_j|r(n-|V_j|).
+\]
+W szczególności dla równych części walidacyjnych jest to $r(n-n/K)$,
+a nie ogólnie $r(n)$.
+\end{wniosek}
+\begin{proof}
+Dla każdego $i\in V_j$ obserwacja $Z_i$ jest niezależna od
+wszystkich obserwacji treningowych poza $V_j$, więc z
+twierdzenia~\ref{prop:test-unbiased} dla jednej obserwacji
+warunkowa wartość oczekiwana straty to ryzyko modelu
+$\widehat f^{(-j)}$. Dane używane w tym modelu mają taki
+sam rozkład jak próba $n-|V_j|$ obserwacji, więc po
+uśrednieniu po danych uczących otrzymujemy $r(n-|V_j|)$.
+Sumując te wartości, dostajemy wzór. Nie używamy
+niezależności strat z różnych części walidacyjnych,
+której w ogólności nie ma.
+\end{proof}
+
+\begin{stwierdzenie}[Optymizm wyboru najlepszego kandydata z testu]
+Niech $\widehat R_1,\ldots,\widehat R_M$ będą całkowalnymi
+oszacowaniami ryzyk $R_1,\ldots,R_M$ takich, że
+$\E\widehat R_j=R_j$ dla każdego $j$. Jeśli wybieramy
+$\widehat j\in\operatorname*{argmin}_j\widehat R_j$
+z mierzalną regułą rozstrzygania remisów, to
+\[
+ \E\widehat R_{\widehat j}\le\min_j R_j\le\E R_{\widehat j}.
+\]
+A zatem nawet indywidualnie nieobciążone błędy testowe
+nie są nieobciążone po wyborze najmniejszego.
+\end{stwierdzenie}
+\begin{proof}
+Punktowo $\widehat R_{\widehat j}\le\widehat R_j$
+dla każdego ustalonego $j$. Po wzięciu oczekiwania
+i minimum po $j$ otrzymujemy pierwszą nierówność.
+Druga wynika punktowo z $R_{\widehat j}\ge\min_j R_j$.
+Nie potrzeba niezależności oszacowań. Jeśli natomiast
+ostateczny model jest oceniany na nowym niezależnym zbiorze
+testowym, twierdzenie~\ref{prop:test-unbiased} zapewnia
+nieobciążoność warunkowo względem całej dokonanej selekcji.
+\end{proof}
+
+\begin{wniosek}[Dokładny błąd pozostawienia jednej obserwacji w MNK]
+Dla ustalonego planu pełnego rzędu, $n>p+1$ i $h_{ii}<1$ dla każdego $i$
+błąd walidacji leave-one-out przy stracie kwadratowej wynosi
+$n^{-1}\sum_i(e_i/(1-h_{ii}))^2$ bez konieczności ponownego
+dopasowywania $n$ modeli.
+\end{wniosek}
+\begin{proof}
+Z twierdzenia~\ref{thm:rp4-13-deletion} po usunięciu $i$-tej
+obserwacji błąd predykcji tej obserwacji to
+$y_i-x_i^{\mathsf T}\widehat\beta_{(-i)}=e_i/(1-h_{ii})$.
+Podnosimy do kwadratu i uśredniamy po $i$.
+Wzór dotyczy ustalonej macierzy planu; jeżeli sposób
+konstrukcji cech zależy od danych treningowych, powinien
+być ponownie oszacowany wewnątrz podziału, a nie mechanicznie
+utrzymany bez zmian.
 \end{proof}
 
 \begin{przyklad}[Wyciek informacji przed walidacją]
@@ -284,8 +481,74 @@ $X^\top X+\lambda I_p$, jest dodatnio określony, więc
 kryterium jest ściśle wypukłe i koercywne.
 Jego pochodna $X^\top(Xb-y)+\lambda b$ zeruje się
 wyłącznie w podanym punkcie. Ostatnie równości
-wynikają z liniowości estymatora i tożsamości
+wynikają z liniowości estymatora i identyczności
 $\widehat\beta_\lambda=A_\lambda X^\top(X\beta+\varepsilon)$.
+\end{proof}
+
+
+\begin{stwierdzenie}[Rozkład obciążenia i wariancji ridge]
+Niech $X$ ma pełny rząd kolumnowy, $X^{\mathsf T}X=V\diag(d_j)V^{\mathsf T}$
+z $V$ ortogonalną i $d_j>0$, a $\gamma=V^{\mathsf T}\beta$.
+Przy założeniach momentowych twierdzenia~\ref{thm:ridge}
+\[
+ \E\|\widehat\beta_\lambda-\beta\|^2=
+ \sum_{j=1}^p\frac{\lambda^2\gamma_j^2+\sigma^2d_j}{(d_j+\lambda)^2}.
+\]
+Jeśli $\sigma^2>0$, dla każdego ustalonego $\beta$
+istnieją dostatecznie małe dodatnie $\lambda$, dla których
+MSE jest mniejsze niż dla MNK.
+\end{stwierdzenie}
+\begin{proof}
+Ponieważ $A_\lambda V=V\diag((d_j+\lambda)^{-1})$,
+w bazie własnej obciążenie ma współrzędne
+$-\lambda\gamma_j/(d_j+\lambda)$ i kowariancja jest
+diagonalna z elementami $\sigma^2d_j/(d_j+\lambda)^2$.
+Błąd średniokwadratowy wektora to suma kwadratu normy
+obciążenia oraz śladu kowariancji (wyraz mieszany po
+wycentrowaniu jest zerowy). To daje wzór.
+Jego prawostronna pochodna w $\lambda=0$ wynosi
+$-2\sigma^2\sum_j d_j^{-2}<0$, ponieważ składnik
+obciążenia ma tam pochodną zero. Z definicji pochodnej
+funkcja jest więc dla dostatecznie małych $\lambda>0$
+mniejsza niż przy $\lambda=0$, gdzie estymatorem jest MNK.
+Wybór tego zakresu zależy od modelu i nie daje wspólnej
+optymalnej kary niezależnej od $\beta$.
+\end{proof}
+
+\begin{twierdzenie}[Warunki optymalności lasso i jednoznaczność dopasowania]
+Dla $\lambda>0$ i dowolnego planu $X$ minimum lasso istnieje.
+Wektor $b$ jest minimum wtedy i tylko wtedy, gdy istnieje
+$s\in\R^p$ takie, że
+\[
+ X^{\mathsf T}(y-Xb)=\lambda s,\qquad
+ s_j=\begin{cases}\operatorname{sgn}(b_j),&b_j\ne0,\\
+ \text{dowolna liczba z }[-1,1],&b_j=0.
+ \end{cases}
+\]
+Może istnieć wiele minimów, ale wszystkie dają ten sam
+wektor dopasowania $Xb$. Przy pełnym rzędzie planu minimum
+jest jednoznaczne.
+\end{twierdzenie}
+\begin{proof}
+Kryterium jest ciągłe i koercywne, bo
+$\lambda\|b\|_1\ge\lambda\|b\|_2\to\infty$; zatem ma minimum.
+Dla minimum pochodne w kierunku każdej współrzędnej
+w miejscu $b_j\ne0$ muszą znikać. Przy $b_j=0$ prawa
+pochodna musi być nieujemna, a lewa niedodatnia, co daje
+$|[X^{\mathsf T}(y-Xb)]_j|\le\lambda$.
+Są to dokładnie warunki podane w tezie.
+Odwrotnie, dla takiego $s$ mamy
+$|b_j+h_j|-|b_j|\ge s_jh_j$: przy $b_j=0$ wynika z
+$|s_j|\le1$, a przy $b_j\ne0$ z definicji znaku.
+Po rozwinięciu kwadratu dostajemy dla dowolnego $h$
+\[
+ Q_{\rm L}(b+h)-Q_{\rm L}(b)
+ \ge-h^{\mathsf T}X^{\mathsf T}(y-Xb)+\tfrac12\|Xh\|^2
+       +\lambda s^{\mathsf T}h=\tfrac12\|Xh\|^2\ge0.
+\]
+To dowodzi wystarczalności, a jeśli $b+h$ także jest minimum,
+wymusza $Xh=0$. Dopasowanie jest więc jednoznaczne.
+Jeśli $X$ ma pełny rząd, to $Xh=0$ implikuje $h=0$.
 \end{proof}
 
 \begin{twierdzenie}[Lasso z ortogonalnymi kolumnami]
@@ -379,7 +642,7 @@ Przy rzeczywistych danych czasowych zwykły \texttt{KFold}
 z mieszaniem byłby niewłaściwy; użyjemy innego podziału
 w rozdziale~\ref{ch:time-series}.
 
-\section{Porównania metod i zadania}
+\section{Porównania metod i przykłady}
 \begin{center}\small
 \begin{tabular}{>{\raggedright\arraybackslash}p{.24\textwidth}>{\raggedright\arraybackslash}p{.32\textwidth}>{\raggedright\arraybackslash}p{.31\textwidth}}
 \toprule
@@ -387,7 +650,7 @@ w rozdziale~\ref{ch:time-series}.
 \midrule
 Dopasowanie porównywalnych modeli o pełnej wiarygodności & AIC & Te same dane i odpowiedź; regularna asymptotyka; ryzyko przetrenowania.\\
 Preferowanie prostszego modelu parametrycznego & BIC & Regularność i interpretacja w kategoriach aproksymacji ewidencji modelu.\\
-Wybór jakości predykcji dla danych iid & Walidacja krzyżowa & Transformacje w ramach foldów; dobór liczby foldów i metryki.\\
+Wybór jakości predykcji dla danych iid & Walidacja krzyżowa & Transformacje w obrębie prób uczących; dobór liczby części walidacyjnych i metryki.\\
 Niezależna ocena końcowego modelu & Odłożony zbiór testowy & Test nie może uczestniczyć w strojeniu.\\
 Wiele skorelowanych zmiennych & Ridge & Obciążenie za mniejszą wariancję; skala cech.\\
 Szukamy rzadkiego zbioru predyktorów & Lasso & Niestabilna selekcja przy współliniowości.\\
@@ -395,7 +658,7 @@ Szukamy rzadkiego zbioru predyktorów & Lasso & Niestabilna selekcja przy wspó�
 \end{tabular}
 \end{center}
 
-\begin{zadanie}[Dlaczego nie można porównać AIC wprost?]
+\begin{przyklad}[Dlaczego nie można porównać AIC wprost?]
 Analityk dopasował regresję logistyczną do $100$ produktów,
 z których $5$ ma braki danych, oraz regresję Poissona do
 $95$ obserwacji dotyczących innego rodzaju odpowiedzi.
@@ -408,9 +671,9 @@ Najpierw trzeba ustalić ten sam cel predykcji, rozkład
 odpowiedzi, obserwacje i stratę. Dla dwóch konkurencyjnych
 modeli tego samego wyniku można zastosować wspólną
 walidację na identycznych podziałach danych.
-\end{zadanie}
+\end{przyklad}
 
-\begin{zadanie}[Ridge a nieobciążoność]
+\begin{przyklad}[Ridge a nieobciążoność]
 Niech $X^\top X=I_p$, a $Y=X\beta+\varepsilon$,
 $\E\varepsilon=0$, $\Cov(\varepsilon)=\sigma^2I_n$.
 Wyznacz obciążenie ridge oraz MSE wektorowy
@@ -425,7 +688,7 @@ $\E\|\widehat\beta_\lambda-\beta\|_2^2
 Zależnie od nieznanego $\beta$ pewne dodatnie
 $\lambda$ mogą poprawiać MSE względem MNK, ale nie
 wynika z tego uniwersalna optymalność jednej kary.
-\end{zadanie}
+\end{przyklad}
 
 % ================================================================
 % ROZDZIAL 16 -- DANE ZALEZNE W CZASIE

@@ -1,0 +1,680 @@
+% ASY-18
+\chapter[Perturbacje osobliwe i warstwy]{Perturbacje osobliwe równań różniczkowych: warstwy brzegowe i wewnętrzne, skalowanie, dopasowanie}
+\chaptermark{Perturbacje osobliwe i warstwy}
+\label{asy:ch:singular-boundary-layers}
+\providecommand{\atlasref}[2]{#2}
+
+Gdy parametr mnoży pochodną najwyższego rzędu,
+równanie graniczne może mieć niższy rząd
+i nie spełniać wszystkich warunków brzegowych.
+Wymusza to osobne rozwinięcia w różnych skalach.
+Po ich skonstruowaniu trzeba sprawdzić błąd
+jednostajny; samo formalne dopasowanie
+nie jest dowodem.
+
+\section{Skalowanie i model stałowspółczynnikowy}
+
+\begin{przyklad}[Utrata jednego warunku brzegowego]
+\label{asy:ex:singular-convection-exact}
+Rozważmy dla $\varepsilon>0$ zagadnienie
+\[
+ -\varepsilon u''+u'=0\quad (0<x<1),
+ \qquad u(0)=0,\quad u(1)=1.
+\]
+Dla $v=u'$ mamy $v'=v/\varepsilon$, więc
+$(e^{-x/\varepsilon}v(x))'=0$ i
+$v(x)=C e^{x/\varepsilon}$. Całkując od 0 do $x$,
+\[
+ u(x)-u(0)=C\int_0^x e^{s/\varepsilon}\,ds
+ =C\varepsilon(e^{x/\varepsilon}-1).
+\]
+Warunki brzegowe dają
+$C\varepsilon=(e^{1/\varepsilon}-1)^{-1}$,
+a po pomnożeniu licznika i mianownika przez
+$e^{-1/\varepsilon}$ otrzymujemy
+\[
+ u_\varepsilon(x)=\frac{e^{-(1-x)/\varepsilon}
+                        -e^{-1/\varepsilon}}
+                       {1-e^{-1/\varepsilon}}.
+\]
+Równanie z $\varepsilon=0$ daje $u'=0$,
+które nie może spełnić jednocześnie obu warunków.
+Dla każdego ustalonego $x<1$ mamy
+$u_\varepsilon(x)\to0$, a $u_\varepsilon(1)=1$.
+Zbieżność nie jest jednostajna, bo granica
+punktowa jest nieciągła w $1$, podczas gdy
+jednostajna granica funkcji ciągłych byłaby ciągła.
+Można to też zobaczyć w punktach $x=1-\varepsilon$,
+gdzie $u_\varepsilon(x)\to e^{-1}>0$, a granica
+punktowa ma wartość zero.
+Dla zmiennej wewnętrznej $t=(1-x)/\varepsilon$
+mamy $u_\varepsilon(1-\varepsilon t)\to e^{-t}$
+jednostajnie dla $t$ w ograniczonym przedziale.
+Przybliżenie złożone $U_\varepsilon(x)=e^{-(1-x)/\varepsilon}$
+spełnia nawet oszacowanie
+\[
+ \sup_{0\le x\le1}|u_\varepsilon(x)-U_\varepsilon(x)|
+ \le\frac{e^{-1/\varepsilon}}{1-e^{-1/\varepsilon}},
+\]
+gdyż różnica wynosi
+$-e^{-1/\varepsilon}(1-e^{-(1-x)/\varepsilon})/
+(1-e^{-1/\varepsilon})$, której moduł jest
+ograniczony przez prawą stronę.
+\end{przyklad}
+
+\begin{stwierdzenie}[Równowaga składników różniczkowych]
+\label{asy:prop:layer-scale-balance}
+Jeśli dla dodatniego małego parametru
+rozważamy postać $u(x)=W((x-x_0)/\delta)$,
+to po podstawieniu do równania
+$-\varepsilon^m u''+b(x)u'+c(x)u=f(x)$
+czynniki przed pochodnymi $W'',W'$ wynoszą
+odpowiednio $-\varepsilon^m/\delta^2$ oraz
+$b(x_0+\delta t)/\delta$.
+W szczególności:
+\begin{enumerate}
+\item dla $m=1$ i $b(x_0)\ne0$ porównanie
+obu pochodnych daje skalę $\delta=\varepsilon$;
+\item dla $b\equiv0$, $m=2$, $c(x_0)\ne0$,
+porównanie pochodnej drugiego rzędu
+z członem zerowego rzędu daje $\delta=\varepsilon$;
+\item dla $m=1$, $b(x_0)=0$ i
+$b'(x_0)\ne0$ porównanie pochodnych
+przy $t$ ograniczonym i oddalonym od zera
+daje $\delta=\sqrt\varepsilon$.
+\end{enumerate}
+Równowaga jest wskazówką do wyboru skali
+przy niezerowych składnikach, nie twierdzeniem
+o istnieniu warstwy.
+\end{stwierdzenie}
+\begin{proof}
+Dla ustalonego parametru $\delta$ reguła łańcuchowa
+daje $u'=\delta^{-1}W'$, $u''=\delta^{-2}W''$.
+W pierwszym przypadku skala porównywalności
+to $\varepsilon/\delta^2\asymp1/\delta$;
+w drugim $\varepsilon^2/\delta^2\asymp1$.
+W trzecim $b(x_0+\delta t)=b'(x_0)\delta t+
+o(\delta)$ dla ograniczonego $t$, więc
+człon pierwszego rzędu jest skali $1$.
+Porównanie z $\varepsilon/\delta^2$
+daje ostatni wynik. Obliczenie nie zakłada,
+że rzeczywiste rozwiązanie zachowuje
+niezerowe profile $W'$ i $W''$,
+stąd zastrzeżenie w tezie.
+\end{proof}
+
+\section{Zasada maksimum i oszacowanie zlokalizowanego residuum}
+
+\begin{lemat}[Porównanie dla operatora z konwekcją]
+\label{asy:lem:singular-max-principle}
+Niech $b,c\in C([0,1],\mathbb R)$,
+$b\ge b_0>0$, $c\ge0$, oraz dla $\varepsilon>0$
+\[
+ L_\varepsilon w=-\varepsilon w''+bw'+cw.
+\]
+Jeśli $w\in C^2([0,1],\mathbb R)$,
+$L_\varepsilon w\ge0$ oraz $w(0),w(1)\ge0$,
+to $w\ge0$ na $[0,1]$.
+W konsekwencji dla ciągłego $f$ i rzeczywistych
+danych brzegowych zagadnienie
+$L_\varepsilon u=f$ ma dokładnie jedno
+rozwiązanie klasy $C^2([0,1])$.
+\end{lemat}
+\begin{proof}
+Dla $\eta>0$ rozważmy
+$w_\eta=w+\eta(1+x)$. Zachodzi
+$L_\varepsilon w_\eta\ge\eta b_0>0$
+i wartości brzegowe są dodatnie.
+Jeśli $w_\eta$ przyjmuje ujemne minimum
+w punkcie wewnętrznym, to
+$w_\eta'=0$, $w_\eta''\ge0$ i
+$cw_\eta\le0$, a zatem
+$L_\varepsilon w_\eta\le0$, sprzeczność.
+Przechodzimy z $\eta$ do zera.
+
+Dla istnienia rozwiązania ustalamy wartość
+$u(0)=\alpha$ oraz dowolny początkowy
+parametr pochodnej $u'(0)=s$. Liniowy układ pierwszego
+rzędu dla $(u,u')$ ma jedno rozwiązanie
+na $[0,1]$ z
+\atlasref{RRZ-06::rrz:thm:picard-local}{RRZ-06}
+i przedłużenia jak w dowodzie twierdzenia
+\ref{asy:thm:ode-regular-perturbation}.
+Niech $u_0$ będzie rozwiązaniem z warunkami
+$u_0(0)=\alpha$, $u_0'(0)=0$. Z liniowości
+i jednoznaczności zagadnienia początkowego
+rozwiązanie o początkowej pochodnej $s$ ma
+postać $u_s=u_0+s v$. Wartość w $1$ jest
+zatem afiniczna i współczynnikiem przy $s$
+jest $v(1)$,
+gdzie $L_\varepsilon v=0$, $v(0)=0$,
+$v'(0)=1$. Gdyby $v(1)=0$, zasada
+porównania zastosowana do $v,-v$
+dawałaby $v=0$, sprzecznie z pochodną
+początkową. Dobieramy więc jedyny $s$
+zapewniający $u(1)=\beta$.
+Jednoznaczność wynika również bezpośrednio
+z zasady porównania dla różnicy dwóch
+rozwiązań.
+\end{proof}
+
+\begin{twierdzenie}[Wzmocnione oszacowanie residuum w warstwie]
+\label{asy:thm:singular-layer-residual}
+W sytuacji lematu
+\ref{asy:lem:singular-max-principle}
+niech $u_\varepsilon$ będzie rozwiązaniem
+danego zagadnienia, $U_\varepsilon$ przybliżeniem
+klasy $C^2$, $0<\varepsilon\le1$,
+oraz $t=(1-x)/\varepsilon$.
+Jeżeli istnieją $C>0$, $p\ge0$, $\sigma>0$
+niezależne od $\varepsilon$, dla których
+\[
+ |L_\varepsilon U_\varepsilon-f|
+ \le C(\varepsilon^{p+1}+\varepsilon^p e^{-\sigma t}),
+ \qquad
+ |U_\varepsilon(0)-\alpha|+
+ |U_\varepsilon(1)-\beta|\le C\varepsilon^{p+1},
+\]
+to
+$\|U_\varepsilon-u_\varepsilon\|_\infty
+\le C'\varepsilon^{p+1}$ z jednostajną stałą $C'$.
+\end{twierdzenie}
+\begin{proof}
+Wybieramy $0<\kappa<\min(b_0,\sigma)$
+i $E(x)=e^{-\kappa(1-x)/\varepsilon}$.
+Wtedy
+\[
+ L_\varepsilon E=
+ \left(\frac{\kappa(b(x)-\kappa)}{\varepsilon}+c(x)\right)E
+ \ge\frac{\kappa(b_0-\kappa)}{\varepsilon}E.
+\]
+Ponadto $L_\varepsilon(1+x)\ge b_0$.
+Wybieramy jawnie
+$M\ge C\max\{1,b_0^{-1},[\kappa(b_0-\kappa)]^{-1}\}$.
+Ponieważ $E=e^{-\kappa t}\ge e^{-\sigma t}$
+dla $t\ge0$, funkcja
+$V=M\varepsilon^{p+1}(1+x+E)$
+spełnia
+\[
+ L_\varepsilon V\ge
+ C(\varepsilon^{p+1}+\varepsilon^p e^{-\sigma t}).
+\]
+Jej wartości brzegowe są większe
+od błędów danych brzegowych, gdy
+$M\ge C$. Zasada porównania dla
+$V\pm(U_\varepsilon-u_\varepsilon)$
+daje $|U_\varepsilon-u_\varepsilon|\le V$,
+a $0<E\le1$ pozwala oszacować
+normę supremum przez $3M\varepsilon^{p+1}$.
+Dodatkowa potęga parametru w oszacowaniu
+zlokalizowanego residuum pochodzi od
+$1/\varepsilon$ w działaniu operatora na $E$.
+\end{proof}
+
+\section{Konstrukcja złożona do dowolnego rzędu}
+
+\begin{twierdzenie}[Przybliżenie złożone dla zmiennych współczynników]
+\label{asy:thm:convection-layer-expansion}
+Niech $b,c,f\in C^\infty([0,1],\mathbb R)$,
+$b\ge b_0>0$, $c\ge0$.
+Dla zagadnienia
+$L_\varepsilon u=f$, $u(0)=\alpha$,
+$u(1)=\beta$, z operatorem z lematu
+\ref{asy:lem:singular-max-principle}, istnieją
+funkcje $u_k\in C^\infty([0,1])$
+i wielomiany rzeczywiste $P_k(t)$,
+$k\ge0$, takie że dla każdego $N\ge0$
+\[
+ U_N(x,\varepsilon)=\sum_{k=0}^N\varepsilon^k u_k(x)
+ +e^{-b(1)t}\sum_{k=0}^N\varepsilon^k P_k(t),
+ \qquad t=\frac{1-x}{\varepsilon},
+\]
+spełnia
+$\|u_\varepsilon-U_N(\cdot,\varepsilon)\|_\infty
+=O(\varepsilon^{N+1})$.
+Wyraz główny ma postać
+\[
+ u_0(x)+(\beta-u_0(1))e^{-b(1)(1-x)/\varepsilon},
+ \qquad b u_0'+cu_0=f,\quad u_0(0)=\alpha .
+\]
+\end{twierdzenie}
+\begin{proof}
+Oznaczmy $b_* = b(1)>0$.
+Część zewnętrzną konstruujemy z równań
+\[
+ bu_0'+cu_0=f,\quad u_0(0)=\alpha,
+ \qquad bu_k'+cu_k=u_{k-1}'',\quad u_k(0)=0
+ \quad(k\ge1).
+\]
+Ponieważ $b$ jest dodatnia, są to liniowe
+równania pierwszego rzędu o gładkich
+współczynnikach. Niech $g_0=f$, $g_k=u_{k-1}''$ dla $k\ge1$
+oraz $A_0=\alpha$, $A_k=0$ dla $k\ge1$.
+Dla $B(x)=\int_0^x c(s)/b(s)\,ds$ równanie
+$bu_k'+cu_k=g_k$ jest równoważne
+$(e^{B(x)}u_k(x))'=e^{B(x)}g_k(x)/b(x)$.
+Całkując, dostajemy jedyne rozwiązanie
+\[
+ u_k(x)=e^{-B(x)}
+ \left(A_k+\int_0^x e^{B(s)}\frac{g_k(s)}{b(s)}\,ds\right).
+\]
+Indukcyjnie jest ono gładkie. Zatem
+$L_\varepsilon\sum_{k=0}^N\varepsilon^ku_k-f
+=-\varepsilon^{N+1}u_N''$.
+
+Dla części wewnętrznej piszemy
+$w_k(t)=e^{-b_*t}P_k(t)$.
+Rozwijamy współczynniki przy $x=1$:
+$b_j(t)=(-t)^j b^{(j)}(1)/j!$,
+$c_j(t)=(-t)^j c^{(j)}(1)/j!$.
+Na całym zakresie $0\le t\le1/\varepsilon$
+mamy oszacowania reszt Taylora
+\[
+ b(1-\varepsilon t)=\sum_{j=0}^N\varepsilon^j b_j(t)
+ +O(\varepsilon^{N+1}t^{N+1}),
+\]
+i analogicznie dla $c$, ponieważ
+pochodne są ograniczone na $[0,1]$.
+Niech $D_*w=-w''-b_*w'$.
+Wstawiając $\sum_{k=0}^N\varepsilon^kw_k(t)$
+do operatora $L_\varepsilon$ i grupując potęgi
+$\varepsilon^{k-1}$, otrzymujemy
+\[
+ \begin{split}
+ D_*w_0&=0,\\
+ D_*w_k&=\sum_{j=1}^k b_j w_{k-j}'
+           -\sum_{j=0}^{k-1}c_j w_{k-1-j}
+       \qquad(k\ge1).
+ \end{split}
+\]
+Warunki dobieramy tak, aby
+$w_0(0)=\beta-u_0(1)$ i
+$w_k(0)=-u_k(1)$ dla $k\ge1$.
+Wtedy $U_N(1,\varepsilon)=\beta$ dokładnie.
+
+Pierwsze rozwiązanie malejące to
+$w_0(t)=(\beta-u_0(1))e^{-b_*t}$.
+Przy każdym następnym kroku prawa strona
+jest wielomianem pomnożonym przez $e^{-b_*t}$.
+Dla wielomianu $P$ mamy
+\[
+ D_*(e^{-b_*t}P(t))=e^{-b_*t}(b_*P'(t)-P''(t)).
+\]
+Jeśli prawa strona jest $e^{-b_*t}Q(t)$,
+gdzie $Q$ jest wielomianem, można rozwiązać
+$b_*P'-P''=Q$ przez porównywanie
+współczynników od najwyższej potęgi. Jawnie
+dla $R=P'$ i $d=\deg Q$ (dla $Q=0$ przyjmujemy
+$R=0$) mamy
+\[
+ R(t)=\sum_{j=0}^d b_*^{-j-1}Q^{(j)}(t),
+ \qquad P(t)=P(0)+\int_0^t R(s)\,ds.
+\]
+Rzeczywiście $b_*R-R'=Q$, ponieważ suma
+teleskopuje i $Q^{(d+1)}=0$. Gdyby niezerowy
+wielomian $R$ spełniał $b_*R-R'=0$, jego
+współczynnik wiodący pomnożony przez $b_*$
+nie mógłby się wyzerować. Zatem $R$ jest jedyny,
+a $P(0)$ ustalamy z warunku brzegowego. Rozwiązanie
+jest więc jednoznaczne w klasie wielomianu
+razy $e^{-b_*t}$.
+
+W residuum części wewnętrznej znikają
+wszystkie współczynniki od stopnia $-1$
+do stopnia $N-1$ przez rekurencję.
+Pozostała skończona suma wyrazów ma
+moduł ograniczony przez
+$C\varepsilon^N(1+t)^M e^{-b_*t}$
+dla pewnego całkowitego $M$, jednostajnie
+dla $0<\varepsilon\le1$: każdy wyraz
+z Taylorowskiej reszty $b$ po pomnożeniu
+przez $\varepsilon^{k-1}w_k'$ ma czynnik
+$\varepsilon^{N+k}t^{N+1}$,
+a reszta $c$ ma co najmniej tę samą
+potęgę parametru. Wyrazy skończonych
+rozwinięć niezlikwidowane przez rekurencję
+mają wykładnik $\ge N$. Pochodna każdego
+$w_k$ jest wielomianem razy $e^{-b_*t}$.
+Dla $t\ge1$ z szeregu wykładniczej
+$e^{b_*t/2}\ge(b_*t/2)^M/M!$ wynika
+$(1+t)^M e^{-b_*t/2}\le M!(4/b_*)^M$,
+a na $[0,1]$ czynnik jest ograniczony przez $2^M$.
+Zatem $(1+t)^M e^{-b_*t}\le C_Me^{-b_*t/2}$
+i uzyskujemy residuum całego przybliżenia
+$O(\varepsilon^{N+1})+
+O(\varepsilon^N e^{-b_*t/2})$.
+W punkcie $x=0$ mamy $t=1/\varepsilon$,
+więc pozostała tam część wewnętrzna
+jest wykładniczo mała, w szczególności
+$O(\varepsilon^{N+1})$.
+Stosujemy twierdzenie
+\ref{asy:thm:singular-layer-residual}
+z $p=N$ i $\sigma=b_*/2$.
+\end{proof}
+
+\section{Dopasowanie rozwinięć Van Dyke'a}
+
+\begin{definicja}[Rozwinięcia zewnętrzne, wewnętrzne i złożone]
+\label{asy:def:matched-expansion}
+Rozwinięcie zewnętrzne jest asymptotyką przy
+ustalonej zmiennej $x$ poza warstwą, a wewnętrzne
+asymptotyką przy ustalonej zmiennej przeskalowanej
+$t=(1-x)/\varepsilon$ (w przypadku warstwy przy $1$).
+Dopasowanie wymaga porównania obu rozwinięć
+w zakresach pośrednich, w których $x\to1$,
+ale $t\to+\infty$.
+Reguła dopasowania Van Dyke'a mówi, żeby
+ponownie rozwinąć obcięte rozwinięcie zewnętrzne
+w zmiennej wewnętrznej, a obcięte wewnętrzne
+w zmiennej zewnętrznej, zachowując odpowiednie
+rzędy, i porównać wspólną część.
+Przybliżenie złożone addytywne konstruujemy
+jako sumę przybliżeń zewnętrznego i wewnętrznego
+pomniejszoną o część wspólną.
+Są to zasady konstrukcji; wymagają
+uzasadnienia dla wybranych skal,
+funkcji i rzędów.
+\end{definicja}
+
+\begin{twierdzenie}[Wspólna część w modelu konwekcyjnym]
+\label{asy:thm:matched-composite}
+Dla zagadnienia z twierdzenia
+\ref{asy:thm:convection-layer-expansion}
+niech $W_N=\sum_{k=0}^N\varepsilon^k u_k(x)$,
+$Z_N=\sum_{k=0}^N\varepsilon^k w_k(t)$,
+gdzie $w_k=e^{-b(1)t}P_k$.
+Wspólną częścią przy ponownym rozwijaniu
+przy ustalonej zmiennej wewnętrznej jest
+\[
+ C_N(t,\varepsilon)=\sum_{k+j\le N}
+ \varepsilon^{k+j}\frac{(-t)^j}{j!}u_k^{(j)}(1).
+\]
+Rozwinięcie wewnętrzne jest $V_N=C_N+Z_N$
+z błędem $O(\varepsilon^{N+1})$ dla
+$t$ w ograniczonym przedziale.
+Wynik addytywnego dopasowania
+$W_N+V_N-C_N=U_N$ jest jednostajny
+na całym $[0,1]$ z błędem $O(\varepsilon^{N+1})$.
+Dla $t=\tau\varepsilon^{-\lambda}$ z
+$0<\lambda<1$ i $\tau$ w zwartym podprzedziale
+$(0,\infty)$ zachodzi
+\[
+ |W_N(1-\varepsilon t,\varepsilon)-C_N(t,\varepsilon)|
+ =O(\varepsilon^{(1-\lambda)(N+1)}),\qquad
+ |Z_N(t,\varepsilon)|=o(\varepsilon^M)
+ \quad\text{dla każdego }M>0.
+\]
+\end{twierdzenie}
+\begin{proof}
+Dla każdego $k\le N$ rozwijamy
+$u_k(1-\varepsilon t)$ w punkcie $1$
+do stopnia $N-k$. Reszta jest
+$O((\varepsilon t)^{N-k+1})$ z jednostajną
+stałą na całym przedziale $[0,1]$,
+ponieważ $u_k$ jest gładka.
+Po pomnożeniu przez $\varepsilon^k$
+i zsumowaniu otrzymujemy błąd
+$O(\varepsilon^{N+1}(1+t)^{N+1})$.
+Dla ograniczonego $t$ daje to pierwszą
+asymptotykę. Dla $t=\tau\varepsilon^{-\lambda}$
+ta sama reszta wynosi
+$O(\varepsilon^{(1-\lambda)(N+1)})$.
+Składniki $w_k$ są wielomianami razy
+$e^{-b(1)t}$, a $\tau$ jest ograniczona
+od dołu dodatnią stałą, co daje
+zanik szybszy od każdej potęgi parametru.
+Zatem przy każdym ustalonym $\lambda<1$
+i wymaganym rzędzie dokładności na obszarze
+pośrednim możemy dobrać dostatecznie duże
+$N$. Algebraiczne złożenie usuwa dokładnie
+podwójnie policzone $C_N$.
+Jednostajna kontrola błędu nie wynika
+z samego odejmowania, lecz z twierdzenia
+\ref{asy:thm:convection-layer-expansion}.
+\end{proof}
+
+\begin{przyklad}[Brak jednostajności mimo zerowego dopasowania]
+\label{asy:ex:matching-counterexample}
+Niech
+\[
+ f_\varepsilon(x)=\exp\left(
+ -\frac{(x-\sqrt\varepsilon)^2}{\varepsilon^{3/2}}
+ \right),\qquad 0\le x\le1.
+\]
+Dla ustalonego $x>0$ jest to $o(\varepsilon^M)$
+dla każdego $M>0$, jednostajnie na zwartych
+podprzedziałach $(0,1]$: dla małego parametru
+$|x-\sqrt\varepsilon|\ge x/2$. Jeśli $x\ge a>0$,
+to $f_\varepsilon(x)\le e^{-a^2/(4\varepsilon^{3/2})}$;
+dzieląc przez $\varepsilon^M$ otrzymujemy granicę
+zero z przewagi wykładniczej nad potęgą.
+W zmiennej wewnętrznej $t=x/\varepsilon$
+dla $t$ w ograniczonym przedziale
+$|\varepsilon t-\sqrt\varepsilon|\ge
+\sqrt\varepsilon/2$, więc
+$f_\varepsilon(\varepsilon t)\le e^{-1/(4\sqrt\varepsilon)}$
+i również $f_\varepsilon(\varepsilon t)=o(\varepsilon^M)$
+dla każdego $M>0$ jednostajnie w tym przedziale. Oba rozwinięcia Poincarégo
+w tych skalach są zerowe i formalnie mają
+zerową część wspólną. Jednak w skali pośredniej
+$x=\sqrt\varepsilon$ wartość wynosi $1$,
+zatem przybliżenie zerowe nie jest jednostajne.
+Brakuje opisu dodatkowej warstwy.
+Nie można zatem wnioskować o błędzie
+jednostajnym wyłącznie z formalnej zgodności
+obciętych rozwinięć.
+\end{przyklad}
+
+\section{Dwie warstwy brzegowe w równaniu reakcji i dyfuzji}
+
+\begin{twierdzenie}[Dwie warstwy w skali $\varepsilon$]
+\label{asy:thm:reaction-diffusion-layers}
+Niech $c,f\in C^2([0,1],\mathbb R)$,
+$c\ge c_0>0$. Dla zagadnienia
+\[
+ -\varepsilon^2u''+c(x)u=f(x),\quad
+ u(0)=\alpha,\quad u(1)=\beta
+\]
+istnieje jedyne rozwiązanie klasy $C^2$.
+Niech $v=f/c$, $a=\sqrt{c(0)}$,
+$b=\sqrt{c(1)}$. Wtedy
+\[
+ U(x)=v(x)+(\alpha-v(0))e^{-ax/\varepsilon}
+ +(\beta-v(1))e^{-b(1-x)/\varepsilon}
+\]
+spełnia $\|u_\varepsilon-U\|_\infty=O(\varepsilon)$.
+\end{twierdzenie}
+\begin{proof}
+Dla operatora $M_\varepsilon=-\varepsilon^2
+d^2/dx^2+c(x)$ zasada porównania wynika
+z badania ujemnego minimum: przy takim
+minimum $M_\varepsilon w\le cw<0$,
+sprzecznie z $M_\varepsilon w\ge0$.
+Istnienie wykazujemy metodą doboru
+pochodnej początkowej identycznie jak
+w lemacie \ref{asy:lem:singular-max-principle};
+ten sam argument działa, bo zasada
+porównania daje jednoznaczność
+równania jednorodnego z zerowymi
+warunkami brzegowymi.
+
+Dla części zewnętrznej $M_\varepsilon v-f
+=-\varepsilon^2v''$, a dla wykładników
+przy końcach
+\[
+ M_\varepsilon e^{-ax/\varepsilon}
+ =(c(x)-c(0))e^{-ax/\varepsilon},\qquad
+ M_\varepsilon e^{-b(1-x)/\varepsilon}
+ =(c(x)-c(1))e^{-b(1-x)/\varepsilon}.
+\]
+Różnice współczynników są ograniczone
+odpowiednio przez $\|c'\|_\infty x$ i
+$\|c'\|_\infty(1-x)$. Ponieważ
+$\sup_{t\ge0} t e^{-at}=1/(ae)$,
+oba składniki residuum mają normę
+$O(\varepsilon)$. Istotnie $\sup_{x\in[0,1]}x e^{-ax/\varepsilon}
+\le\varepsilon/(ae)$ i analogicznie dla drugiego
+końca. Błędy brzegowe są dokładnie
+$U(0)-\alpha=(\beta-v(1))e^{-b/\varepsilon}$ oraz
+$U(1)-\beta=(\alpha-v(0))e^{-a/\varepsilon}$;
+oba są wykładniczo małe.
+Dla $e=u_\varepsilon-U$ mamy
+$|M_\varepsilon e|\le C\varepsilon$,
+$|e(0)|,|e(1)|\le C\varepsilon$.
+Stała bariera $V=C'\varepsilon$
+spełnia $M_\varepsilon V\ge c_0 C'\varepsilon$
+i dominuje dane brzegowe.
+Porównanie dla $V\pm e$ daje wynik.
+\end{proof}
+
+\section{Warstwy wewnętrzne}
+
+\begin{twierdzenie}[Warstwa przy skoku prawej strony]
+\label{asy:thm:internal-layer-step}
+Niech $0<\xi<1$, $f(x)=f_-$ dla $x<\xi$
+oraz $f(x)=f_+$ dla $x>\xi$.
+Rozważamy równanie
+$-\varepsilon^2 u''+u=f$ na obu
+podprzedziałach z warunkami ciągłości
+$u,u'$ w $\xi$ i warunkami
+$u(0)=f_-$, $u(1)=f_+$.
+Istnieje jedno rozwiązanie klasy $C^1$,
+klasy $C^2$ po każdej stronie $\xi$.
+Jeśli $D=f_+-f_-$, przybliżenie
+\[
+ U(x)=\begin{cases}
+ f_-+\dfrac D2 e^{(x-\xi)/\varepsilon},& x\le\xi,\\[1ex]
+ f_+-\dfrac D2 e^{-(x-\xi)/\varepsilon},& x\ge\xi,
+ \end{cases}
+\]
+spełnia
+\[
+ \|u_\varepsilon-U\|_\infty\le
+ \frac{|D|}{2}e^{-\min(\xi,1-\xi)/\varepsilon}.
+\]
+\end{twierdzenie}
+\begin{proof}
+Konstrukcja $U$ jest wynikiem złożenia
+dwóch rozwiązań o zanikających
+wykładnikach od punktu $\xi$.
+Bezpośrednie różniczkowanie daje
+$-\varepsilon^2U''+U=f$ po obu stronach.
+W $\xi$ wartości obu części są równe
+$(f_-+f_+)/2$, a pochodne $D/(2\varepsilon)$.
+Zatem $U$ jest klasy $C^1$ i spełnia
+warunki transmisji, lecz ma niewielkie
+błędy brzegowe
+$D e^{-\xi/\varepsilon}/2$ i
+$-D e^{-(1-\xi)/\varepsilon}/2$.
+Rozwiązujemy jednorodne równanie
+$-\varepsilon^2 v''+v=0$ na całym
+przedziale z danymi przeciwnymi tym
+błędom. Istnienie i jednoznaczność
+wynikają z liniowego układu
+dla współczynników $e^{x/\varepsilon}$
+i $e^{-x/\varepsilon}$, którego macierz to
+$\begin{pmatrix}1&1\\e^{1/\varepsilon}&e^{-1/\varepsilon}\end{pmatrix}$.
+Jej wyznacznik ma moduł
+$e^{1/\varepsilon}-e^{-1/\varepsilon}>0$.
+Wtedy $u=U+v$ spełnia wszystkie
+warunki. Stała bariera równa maksimum
+modułów obu danych brzegowych dominuje
+$\pm v$ dzięki zasadzie porównania
+z dowodu twierdzenia
+\ref{asy:thm:reaction-diffusion-layers}.
+Różnica dwóch rozwiązań zagadnienia
+transmisji spełnia jednorodne równanie
+na całym przedziale, gdyż dla różnicy $w$ mamy $w''=w/\varepsilon^2$
+po obu stronach, a $w,w'$ są ciągłe w $\xi$.
+Jednostronne granice $w''$ są równe
+$w(\xi)/\varepsilon^2$; z twierdzenia o wartości
+średniej zastosowanego do ciągłej $w'$ na
+każdym z dwóch jednostronnych przedziałów
+wynika istnienie $w''(\xi)$ o tej samej wartości.
+Zatem $w\in C^2([0,1])$. Z jednoznaczności jednorodnego
+zagadnienia dostajemy jedyność.
+\end{proof}
+
+\begin{twierdzenie}[Nieliniowa warstwa przejściowa]
+\label{asy:thm:internal-layer-tanh}
+Dla $\varepsilon>0$ wszystkie ściśle
+rosnące rozwiązania równania
+\[
+ -\varepsilon^2 u''+u^3-u=0\quad(x\in\mathbb R)
+\]
+z warunkami
+$\lim_{x\to-\infty}u(x)=-1$ oraz
+$\lim_{x\to+\infty}u(x)=1$
+mają postać
+\[
+ u(x)=\tanh\left(\frac{x-\xi}{\sqrt2\varepsilon}\right)
+ \qquad(\xi\in\mathbb R).
+\]
+Położenie warstwy $\xi$ nie jest określone
+przez same warunki w nieskończoności.
+\end{twierdzenie}
+\begin{proof}
+Ze ścisłej monotoniczności mamy $|u|<1$,
+$u'\ge0$ oraz
+$\int_{-\infty}^\infty u'(x)\,dx=2$,
+co wynika z twierdzenia Newtona--Leibniza
+na przedziałach ograniczonych i granic.
+Równanie daje ograniczoność $u''$
+(dla ustalonego $\varepsilon$),
+więc $u'$ jest jednostajnie ciągła.
+Gdyby na przykład na prawym końcu $u'$ nie
+zmierzała do zera, istniałoby $\eta>0$ i ciąg
+$x_n\to+\infty$ z $u'(x_n)\ge2\eta$.
+Z jednostajnej ciągłości istnieje $d>0$ takie,
+że $|u'(x)-u'(x_n)|\le\eta$ dla $|x-x_n|\le d$.
+Wybieramy podciąg o odstępach większych niż $2d$.
+Wtedy całka $u'$ po sumie jego pierwszych $m$
+rozłącznych odcinków wynosi co najmniej $2md\eta$,
+co przeczy całce równej 2. Analogicznie na
+lewym końcu. Mamy więc $u'\to0$
+na obu końcach.
+
+Mnożąc równanie przez $u'$,
+dostajemy stałość energii
+$-\varepsilon^2(u')^2/2+(u^2-1)^2/4$.
+W granicy na nieskończoności ta stała
+wynosi zero. Stąd z $|u|<1$ i $u'\ge0$
+wynika
+$u'=(1-u^2)/(\sqrt2\varepsilon)>0$.
+Rozdzielenie zmiennych i całkowanie
+od jedynego punktu $\xi$ z $u(\xi)=0$ daje
+\[
+ \int_0^{u(x)}\frac{ds}{1-s^2}
+ =\frac{x-\xi}{\sqrt2\varepsilon}.
+\]
+Funkcja po lewej to $\operatorname{artanh}u(x)$,
+zatem otrzymujemy podaną rodzinę.
+Odwrotnie, dla $u(x)=\tanh((x-\xi)/(\sqrt2\varepsilon))$
+mamy $u'=(1-u^2)/(\sqrt2\varepsilon)>0$ i
+$u''=-u(1-u^2)/\varepsilon^2$. Stąd
+$-\varepsilon^2u''+u^3-u=u(1-u^2)+u^3-u=0$.
+Z definicji tangensa hiperbolicznego po obu
+stronach granice wynoszą odpowiednio $-1,1$.
+Parametr przesunięcia odpowiada
+niejednoznaczności, a w linearyzacji
+wokół profilu pojawia się niezerowe
+rozwiązanie równania jednorodnego:
+po zróżniczkowaniu równania względem $x$
+jest nim $u'$.
+\end{proof}
+
+\paragraph{Literatura i zakres uzasadnienia.}
+Reguła dopasowania i składanie addytywne:
+M. Van Dyke, \emph{Perturbation Methods in Fluid Mechanics},
+wydanie poprawione, Parabolic Press (1975),
+rozdział 4, wzory (4.19), (4.20), (4.23).
+Ograniczenia ogólnej reguły:
+L. E. Fraenkel, \emph{On the method of matched
+asymptotic expansions, Part I: A matching principle},
+Math. Proc. Cambridge Philos. Soc. 65 (1969),
+209--231, \url{https://doi.org/10.1017/S0305004100044212}.
+Nie przyjmujemy zewnętrznego ogólnego
+twierdzenia o dopasowaniu: przedstawione
+zagadnienia i oszacowania są udowodnione
+bezpośrednio za pomocą porównania,
+linearyzacji lub całki pierwszej.

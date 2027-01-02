@@ -1,0 +1,19 @@
+# GMK 62 i atlas — odbiór DG-01, E3, R3 i S3
+
+13 sekcji: 7 numerowanych i 6 nienumerowanych w atlasie; każda po dwóch niezależnych odczytach z naprawą i rewalidacją zmienionych fragmentów. Wraz z wcześniejszymi 381 jednostkami (w tym dwoma nienumerowanymi podsumowaniami) daje 394/394. Odczyty merytoryczne, formalne CI/PDF osobno.
+
+- GMK51 §62.1 both PASS dc0fba76ba3c14bd5a679f229a36401cbd2551af; uniqueness, transitivity, completeness, parallel R and exact DG13 refs; curve exact p midpoint. Local tensor types and explicit noncentral symmetry disk counterexample. GMK50 final 1d1fa2f690270332c9927cf4c0bed743ccb68a77 delta valid. User 380/394.
+- GMK51 §62.2 both PASS 470ce1bae30ee5b44a79640af356c39ca4b30e1b; eigenspaces, invariant metric, symmetries and geodesics; exact GLR11, previous delta. Added exact GLR04/05, acceleration notation. User 381/394.
+- GMK51 §62.3 both PASS math 89cb14f03589f9ef7fd2601fa54a2b4458aa0150; all classical ranks, new CP rank and curvature positivity, SPD LC and curvature rank; delta exact SPD diffeomorphism and noncompactness, field extension, rank definition and DG Gauss, n=1. User 382/394.
+- GMK51 §62.4 both PASS math d81701285f28807d0278ab88d2ec6f31d051628a; forms and scaling, homogeneous representatives, geodesics; S3 types and refs clarified. User 383/394.
+- GMK51 §62.5 both PASS math 4103d0dc10e4fa5f30468b94d43f93c9856034a6; stabilizers and parabolic case; corrected reversed order of groups, explicit projective groups and refs; §62.4 delta PASS. User 384/394.
+- GMK51 §62.6 both PASS math 8274dbe9d8bf3e22ee2cfc9e905afaec3600ad60; tensor formula, C-infinity local convergence, distance limits, numeric geometry figure, delta 62.5 PASS. S3 exact domain, distance abbreviation, explicit scaled argument and limit wording. User 385/394.
+- GMK51 §62.7 both PASS 9195f149d7dffbb90ad141a9cede532fdd3edb20; complete table, no gaps in chapter, §62.6 delta PASS; clarified table real quadratic forms/complex zero loci and n,R. User 388/394 (two already reviewed starred summaries §34.6 and §39.10 included; batch reports GMK34–35 and GMK38–39).\n
+- Atlas §63.1 both PASS 1014720dd2cda8d06b0c91d1325f4fd997bfeb80; membership semantics and quantitative ellipse containment, label relocation, sphere/CP domains and explicit nonexclusivity; §62.7 delta PASS. User 389/394.
+- Atlas §63.2 both PASS 5a85711970f296e61bd0030bb079ded3c1c71b2e; inclusion group chain, exact affine block, table + Hilbert, nested ellipse numerical check; added precise Hilbert normalization and projective elliptic group, upper hyperboloid component correction. User 390/394.
+- Atlas §63.3 both PASS d0dcabc8a102d4c3423164a0f07f3d106782fed3; space forms, all Thurston models+metrics, CK/Cartan and quotient, diagrams nesting numerically, delta §1 verified. Clarified smooth quotient, orbifold and invariant tensors, group field and labels. User 391/394.
+- Atlas §63.4 both PASS 53f05be738313b31d2c27eb1107a3ff75df0d831; metric families and diagram, Cartan axioms MC and distinction curvature, delta §2 valid. Exact Finsler, pseudo and sub-Riemannian types, Cartan fields and forms. User 392/394.
+- Atlas §63.5 both PASS b1b24c2ee305a1a65815b0b003bdbe123dd536d5; compatibility omega, exact intersection of Hermitian and almost Kähler, contact and labels/diagram. Explicit omega alternating/nondegenerate and typed data added, previous delta verified. User 393/394.
+- Atlas §63.6 both PASS caf53c5d86b4bd86e82d4624d6f83dfc27e6bb2a; algebraic, analytic, all glossary rows and diagram, final questions and delta §4; clarified real regular locus, CAT(K), Cayley and grammar. User 394/394; all per-section substantive audits complete, global audits and production CI remain.
+
+Oba globalne audyty i delta: global-merytoryczny-review.md, global-notacja-review.md, global-notacja-corrections.tsv, global-audit-final.sha256. Końcowy skład i integracja osobno.

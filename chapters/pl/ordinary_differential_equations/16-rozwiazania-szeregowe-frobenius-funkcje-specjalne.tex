@@ -1,0 +1,750 @@
+\chapter{Rozwiązania szeregowe i punkty osobliwe}
+\label{rrz:ch:series-singular}
+
+Dla liniowych równań drugiego rzędu o współczynnikach
+analitycznych szereg potęgowy pozwala konstruować
+rozwiązania bez znajomości macierzy fundamentalnej
+w jawnej postaci. W pobliżu punktu osobliwego
+zwykły szereg potęgowy może nie wystarczać.
+Metoda Frobeniusa dodaje czynnik potęgowy,
+a czasami składnik logarytmiczny.
+Ogólną teorię holomorficzną wraz z dowodem
+zbieżności rozwinięto w AZ1-33. Tutaj wyprowadzamy
+rekurencje w rzeczywistej zmiennej, wyjaśniamy
+ich wykorzystanie, a z wyników zespolonych
+korzystamy wyłącznie po sprawdzeniu hipotez.
+
+\section{Punkty zwyczajne i rekurencja współczynników}
+
+Niech $a\in\R$, $R>0$, $I=(a-R,a+R)$,
+$\mathbb K\in\{\R,\C\}$.
+Rozważamy równanie
+\begin{equation}
+ y''(x)+p(x)y'(x)+q(x)y(x)=f(x).
+ \label{rrz:eq:series-normal}
+\end{equation}
+Zakładamy, że $p,q,f:I\to\mathbb K$ są dane
+przez szeregi potęgowe
+$p(a+t)=\sum_{k=0}^\infty p_k t^k$,
+$q(a+t)=\sum_{k=0}^\infty q_k t^k$ oraz
+$f(a+t)=\sum_{k=0}^\infty f_k t^k$,
+dla $t\in(-R,R)$, z $p_k,q_k,f_k\in\mathbb K$
+i promieniami zbieżności co najmniej $R$.
+Punkt $a$ nazywamy punktem zwyczajnym równania:
+jego współczynniki po sprowadzeniu do postaci
+normalnej mają w tym punkcie rozwinięcia analityczne.
+
+\begin{twierdzenie}[Szereg rozwiązania w punkcie zwyczajnym]
+\label{rrz:thm:ordinary-point-series}
+Dla dowolnych $c_0,c_1\in\mathbb K$
+rozwiązanie równania \eqref{rrz:eq:series-normal}
+z danymi $y(a)=c_0$, $y'(a)=c_1$ ma na $I$
+postać $y(a+t)=\sum_{k=0}^\infty c_kt^k$, gdzie
+\begin{equation}
+ (k+2)(k+1)c_{k+2}=
+ f_k-\sum_{j=0}^k p_j(k-j+1)c_{k-j+1}
+     -\sum_{j=0}^k q_jc_{k-j},
+ \qquad k\in\mathbb N_0 .
+ \label{rrz:eq:ordinary-point-recurrence}
+\end{equation}
+Szereg ma promień zbieżności co najmniej $R$.
+\end{twierdzenie}
+\begin{proof}
+Szeregi współczynników definiują funkcje
+holomorficzne o wartościach w $\C$ na kole zespolonym
+$D(a,R)=\{z\in\C:|z-a|<R\}$.
+Sprowadzając równanie z tymi przedłużeniami
+do układu pierwszego rzędu, otrzymujemy
+holomorficzną funkcję $A:D(a,R)\to M_2(\C)$,
+$A(z)=\begin{pmatrix}0&1\\-q(z)&-p(z)\end{pmatrix}$
+i holomorficzne wymuszenie $z\mapsto(0,f(z))^T$
+o wartościach w $\C^2$.
+Koło $D(a,R)$ jest jednospójne, dlatego
+\atlasref{AZ1-33::az1:cor:linear-ode-simply-connected}{wniosek
+o holomorficznych układach liniowych}
+zapewnia jedyne rozwiązanie holomorficzne
+na tym kole przez wektor $(c_0,c_1)^T$ w $a$.
+Pierwsze równanie układu mówi, że druga współrzędna
+jest pochodną pierwszej, a drugie równanie daje
+\eqref{rrz:eq:series-normal}. Pierwsza współrzędna ma szereg Taylora
+o promieniu co najmniej $R$.
+Jeśli dane i współczynniki są rzeczywiste, rekurencja
+poniżej daje rzeczywiste współczynniki szeregu,
+więc jego ograniczenie do $I$ jest rozwiązaniem
+rzeczywistym. Dla zespolonych danych analogicznie
+otrzymujemy rozwiązanie zespolone. W obu przypadkach
+jednoznaczność zagadnienia na przedziale rzeczywistym
+z twierdzenia \ref{rrz:thm:higher-existence}
+identyfikuje je z rozwiązaniem na $I$.
+
+Piszemy $t=x-a$ i różniczkujemy szereg wyraz po
+wyrazie na przedziale zbieżności. Współczynnik
+przy $t^k$ w $y''$ wynosi $(k+2)(k+1)c_{k+2}$.
+W iloczynie $py'$ wyraz $p_jt^j$ mnoży wyraz
+$(k-j+1)c_{k-j+1}t^{k-j}$; po zsumowaniu
+po $0\le j\le k$ daje pierwszą sumę w rekurencji.
+Analogicznie współczynnik w $qy$ to
+$\sum_{j=0}^k q_jc_{k-j}$. Porównanie z $f_k$
+prowadzi do \eqref{rrz:eq:ordinary-point-recurrence}.
+Mnożnik $(k+2)(k+1)$ jest dodatni,
+więc rekurencja wyznacza każdy kolejny współczynnik
+z danych $c_0,c_1$. Rozwinięcie otrzymanego
+rozwiązania holomorficznego ma właśnie te
+współczynniki, co uzasadnia również zbieżność.
+\end{proof}
+
+Tym samym nie wystarczy formalnie porównać
+współczynników: zbieżność rozwiązania wynika
+z twierdzenia o analitycznym układzie.
+Promień $R$ opisuje dostępny obszar analityczności
+współczynników, a niekoniecznie dokładny promień
+każdego rozwiązania.
+
+\begin{przyklad}[Rekurencja dla niejednorodnego równania]
+\label{rrz:ex:ordinary-point-inhomogeneous}
+Rozpatrzmy równanie $(1+x)y''+y'=x$
+dla $x\in(-1,1)$ z danymi $y(0)=0$, $y'(0)=1$.
+Po podzieleniu przez $1+x$ współczynniki
+są analityczne w kole $|z|<1$.
+Wygodniej jednak porównać współczynniki
+przed dzieleniem. Dla $y=\sum_{k=0}^\infty c_kx^k$
+mamy $c_0=0$, $c_1=1$.
+Współczynnik przy $x^k$ w $(1+x)y''+y'$
+wynosi $(k+2)(k+1)c_{k+2}+(k+1)^2c_{k+1}$,
+także dla $k=0$ (składnik $xy''$ wtedy znika).
+Stąd
+\[
+ (k+2)(k+1)c_{k+2}+(k+1)^2c_{k+1}=\delta_{k,1},
+\]
+gdzie $\delta_{k,1}=1$ dla $k=1$ i $0$ inaczej.
+Dla $k=0$ otrzymujemy $c_2=-1/2$;
+dla $k=1$ mamy $6c_3-2=1$, więc $c_3=1/2$.
+Dla $k\ge2$ zachodzi
+$c_{k+2}=-(k+1)c_{k+1}/(k+2)$.
+Zatem dla $j\ge3$ mamy
+$c_j=(-1)^{j-3}3/(2j)$: zgadza się dla $j=3$,
+a pomnożenie przez $-j/(j+1)$ daje wyraz dla $j+1$.
+Porównujemy z rozwiązaniem przez całkowanie:
+$((1+x)y')'=x$, więc
+$(1+x)y'=1+x^2/2$ i
+$y'=x/2-1/2+3/(2(1+x))$.
+Stąd, używając $y(0)=0$,\[
+ y(x)=\int_0^x(r/2-1/2+3/(2(1+r)))\,\mathrm dr.
+\]
+Otrzymujemy zatem $y(x)=x^2/4-x/2+(3/2)\log(1+x)$,
+a jego rozwinięcie ma właśnie podane współczynniki.
+W szczególności promień jest tutaj równy $1$,
+ponieważ $|c_j|^{1/j}=(3/(2j))^{1/j}\to1$.
+\end{przyklad}
+
+\section{Klasyfikacja punktów osobliwych}
+
+Rozpatrujemy równanie jednorodne na przekłutym
+otoczeniu zera o promieniu $R>0$:
+\[
+ y''(x)+P(x)y'(x)+Q(x)y(x)=0,
+ \qquad 0<|x|<R,
+\]
+gdzie $P,Q:(-R,R)\setminus\{0\}\to\C$
+są ograniczeniami funkcji holomorficznych
+na $0<|z|<R$. W przypadku rzeczywistym przyjmujemy,
+że na osi rzeczywistej mają wartości rzeczywiste.
+Jeśli obie przedłużają się analitycznie przez zero,
+jest to punkt zwyczajny. Jeżeli nie obie, lecz
+$p(x)=xP(x)$ i $q(x)=x^2Q(x)$ przedłużają się
+analitycznie przez zero, nazywamy zero regularnym
+punktem osobliwym. Jeśli to też nie zachodzi,
+jest to nieregularny punkt osobliwy.
+Jest to rzeczywista wersja definicji
+\atlasref{AZ1-33::az1:def:ode-regular-singular}{regularnego punktu osobliwego}.
+Dla innego punktu $a$ przyjmujemy współrzędną lokalną $x-a$.
+W regularnym punkcie osobliwym równanie po
+pomnożeniu przez $x^2$ ma postać
+\begin{equation}
+ x^2 y''+x p(x)y'+q(x)y=0.
+ \label{rrz:eq:frobenius-standard}
+\end{equation}
+Równania Eulera--Cauchy'ego z poprzedniego
+rozdziału dostarczają przykładów, w których
+$p,q$ są stałe. Jeżeli przynajmniej jedna z tych stałych
+jest niezerowa, zero jest wówczas regularnym punktem osobliwym;
+w przeciwnym razie jest zwyczajny. Jeżeli np. $P(x)=x^{-3}$, $Q(x)=0$,
+to $xP(x)=x^{-2}$ nie przedłuża się analitycznie,
+więc punkt jest nieregularny.
+
+\begin{przyklad}[Sprawdzenie współczynnika przy najwyższej pochodnej]
+Niech $x^2(1-x)y''+x(1+x)y'+y=0$.
+Dla $0<|x|<1$ dzielimy przez $x^2(1-x)$,
+otrzymując $P(x)=(1+x)/(x(1-x))$ i
+$Q(x)=1/(x^2(1-x))$.
+Funkcje $p(x)=(1+x)/(1-x)$ oraz
+$q(x)=1/(1-x)$ są analityczne w zerze, lecz
+$P$ i $Q$ nie są. Zatem zero jest regularnym
+punktem osobliwym. W punkcie $1$ analizujemy
+$w=x-1$; mamy $(x-1)P(x)=-(1+x)/x$,
+$(x-1)^2Q(x)=-(x-1)/x^2$, obie funkcje
+analityczne w $1$, podczas gdy $P,Q$ mają tam
+bieguny. Punkt $1$ jest również regularnym punktem osobliwym.
+\end{przyklad}
+
+\section{Metoda Frobeniusa i wielomian indykcyjny}
+
+Niech $p(x)=\sum_{j=0}^\infty p_jx^j$,
+$q(x)=\sum_{j=0}^\infty q_jx^j$ będą szeregami
+o promieniach zbieżności co najmniej $R$.
+Tutaj $R>0$ oraz $p_j,q_j\in\C$ dla $j\in\mathbb N_0$.
+Na dodatniej półosi poszukujemy rozwiązania
+\eqref{rrz:eq:frobenius-standard} postaci
+$y(x)=x^\rho\phi(x)$, gdzie $\rho\in\C$,
+$x^\rho=\exp(\rho\log x)$, a funkcja $\phi:(-R,R)\to\C$ ma szereg
+$\phi(x)=\sum_{k=0}^\infty c_kx^k$ z $c_0=1$
+i $c_k\in\C$.
+Wielomian $F:\C\to\C$ dany wzorem
+\[
+ F(\rho)=\rho(\rho-1)+p_0\rho+q_0
+\]
+nazywamy wielomianem indykcyjnym tego równania.
+
+\begin{twierdzenie}[Rekurencja metody Frobeniusa]
+\label{rrz:thm:frobenius-real}
+Jeśli $F(\rho)=0$ i
+$F(\rho+k)\ne0$ dla każdego $k\in\N$, $k\ge1$,
+to istnieje rozwiązanie $y=x^\rho\phi(x)$ na $(0,R)$
+z $\phi(0)=1$ i szeregiem $\phi$ zbieżnym dla $|x|<R$.
+Jego współczynniki są jednoznacznie dane przez
+\begin{equation}
+ c_k=-\frac{\sum_{j=1}^k
+     ((\rho+k-j)p_j+q_j)c_{k-j}}{F(\rho+k)},
+ \qquad k\ge1 .
+ \label{rrz:eq:frobenius-recurrence}
+\end{equation}
+\end{twierdzenie}
+\begin{proof}
+Liczymy na dodatniej półosi
+$y'=x^{\rho-1}(\rho\phi+x\phi')$ oraz
+$y''=x^{\rho-2}(\rho(\rho-1)\phi+
+2\rho x\phi'+x^2\phi'')$.
+Po podzieleniu równania przez niezerową funkcję
+$x^\rho$ uzyskujemy
+\[
+ x^2\phi''+x(2\rho+p(x))\phi'
+       +[\rho(\rho-1)+\rho p(x)+q(x)]\phi=0 .
+\]
+Współczynnik przy $x^0$ jest równy $F(\rho)c_0$,
+więc $F(\rho)=0$. Dla $k\ge1$ wyrazy zawierające
+$c_k$ składają się na
+$[(\rho+k)(\rho+k-1)+p_0(\rho+k)+q_0]c_k$.
+Pozostałe to
+$\sum_{j=1}^k((\rho+k-j)p_j+q_j)c_{k-j}$.
+Podzielenie przez $F(\rho+k)$ daje rekurencję.
+Zbieżność i istnienie rozwiązania w zmiennej rzeczywistej
+nie wynikają wyłącznie z formalnych obliczeń:
+\atlasref{AZ1-33::az1:thm:frobenius-series}{zespolone twierdzenie
+o szeregu Frobeniusa} stosuje się do holomorficznych
+przedłużeń $p,q$ na $D(0,R)$. Nasz wielomian
+$F$ jest identyczny z wielomianem indykcyjnym $I(\rho)$
+w tamtym twierdzeniu; warunki na pierwiastek
+i przesunięcia są dokładnie spełnione.
+Rozwiązanie zespolone jest określone na rozciętym
+kole $S_R=D(0,R)\setminus(-\infty,0]$, z główną
+gałęzią logarytmu. Ograniczając je do $(0,R)$
+otrzymujemy twierdzony szereg, z jednoznaczną
+normalizacją $c_0=1$.
+\end{proof}
+
+Na przedziale $(-R,0)$ należy użyć $r=-x\in(0,R)$.
+Funkcja $v:(0,R)\to\C$, $v(r)=y(-r)$, spełnia
+$r^2v''+r p(-r)v'+q(-r)v=0$,
+ponieważ $v'=-y'(-r)$ i $v''=y''(-r)$.
+Jej wielomian indykcyjny jest ten sam, a
+współczynniki $p_j,q_j$ zastępujemy przez
+$(-1)^j p_j,(-1)^j q_j$. Z rekurencji indukcyjnie
+wynika, że współczynnik szeregu dla $v$ to
+$(-1)^kc_k$: w liczniku każdy iloczyn ma czynnik
+$(-1)^j(-1)^{k-j}=(-1)^k$.
+Zatem na ujemnej półosi otrzymujemy
+$y(x)=|x|^\rho\phi(x)$ z tą samą funkcją $\phi$,
+przy czym $|x|^\rho=\exp(\rho\log|x|)$.
+
+Jeżeli pierwiastki $\rho_1,\rho_2$ wielomianu $F$
+różnią się o liczbę niecałkowitą (czyli
+$\rho_1-\rho_2\notin\mathbb Z$), obie
+rekurencje są wykonalne: dla $i\ne j$
+$F(\rho_i+k)=k(k+\rho_i-\rho_j)\ne0$ dla $k\ge1$.
+Jeżeli współczynniki i pierwiastki są rzeczywiste,
+rekurencja ma rzeczywiste współczynniki.
+Dwie funkcje $y_i=x^{\rho_i}\phi_i$, $i=1,2$,
+tworzą bazę nad $\C$ na $(0,R)$: wynika to z
+\atlasref{AZ1-33::az1:cor:frobenius-nonresonant}{wniosku
+o przypadku nierezonansowym} lub bezpośrednio
+z wrońskianu. Istotnie po podstawieniu
+$W(y_1,y_2)=x^{\rho_1+\rho_2-1}
+[(\rho_2-\rho_1)\phi_1\phi_2+
+x(\phi_1\phi_2'-\phi_1'\phi_2)]$.
+Nawias ma granicę $\rho_2-\rho_1\ne0$
+przy $x\downarrow0$, więc wrońskian
+jest niezerowy w pewnym punkcie półosi.
+Wzór Abela o wrońskianie (\ref{rrz:thm:wronskian-abel})
+i jednoznaczność dają bazę
+na całej półosi w rozważanym przedziale. Przez odbicie
+analogicznie otrzymujemy niezależną parę
+$|x|^{\rho_i}\phi_i(x)$, $i=1,2$, na $(-R,0)$.
+
+Jeżeli współczynniki są rzeczywiste, a
+pierwiastki zespolone sprzężone $\rho=\alpha+i\beta$,
+$\bar\rho$, gdzie $\alpha,\beta\in\R$, $\beta\ne0$, rekurencja dla
+drugiego pierwiastka daje sprzężone współczynniki.
+Część rzeczywista i urojona rozwiązania
+$x^\rho\phi(x)$ stanowią bazę rzeczywistych rozwiązań,
+gdyż zmiana z pary sprzężonej na te części
+jest odwracalna nad $\C$. Obie części spełniają
+równanie, gdyż współczynniki są rzeczywiste,
+a przestrzeń rzeczywistych rozwiązań ma wymiar dwa.
+
+\section{Przypadek rezonansowy}
+
+Jeżeli pierwiastki wielomianu $F$ spełniają
+$\rho_1-\rho_2=m\in\mathbb N_0$,
+to rekurencja dla $\rho_1$ jest wykonalna:
+$F(\rho_1+k)=k(k+m)\ne0$ dla $k\ge1$.
+Dla $m>0$ rekurencja dla $\rho_2$ napotyka
+zerowy mianownik przy $k=m$; możliwe jest
+wówczas pojawienie się logarytmu.
+
+\begin{stwierdzenie}[Drugie rozwiązanie przy rezonansie]
+\label{rrz:prop:frobenius-resonance-real}
+Przy powyższych założeniach istnieje $r\in(0,R)$,
+funkcje analityczne $\phi,\psi:(-r,r)\to\C$
+oraz stała $C\in\C$, takie że
+\[
+ y_1(x)=x^{\rho_1}\phi(x),\qquad
+ y_2(x)=x^{\rho_2}\psi(x)+Cy_1(x)\log x
+\]
+stanowią bazę rozwiązań nad $\C$ na $(0,r)$.
+Można przyjąć $\phi(0)=1$; dla $m=0$ mamy
+$C=1,\psi(0)=0$, a przy $m\ge1$ można przyjąć
+$\psi(0)=-1/m$, przy czym $C$ może być równe zero.
+\end{stwierdzenie}
+\begin{proof}
+Stosujemy \atlasref{AZ1-33::az1:thm:frobenius-resonant}{twierdzenie
+o przypadku rezonansowym metody Frobeniusa}
+do holomorficznych przedłużeń współczynników
+$p,q$ na $D(0,R)$. Pierwiastki i różnica
+całkowita są zgodne z założeniami tego twierdzenia.
+Na dodatniej osi rzeczywistej główna gałąź
+logarytmu jest równa $\log x$, a potęga zespolona
+jest równa $x^\rho$ przy naszej konwencji.
+Wykazana w twierdzeniu zespolonym niezależność
+holomorficznych rozwiązań daje także niezależność ich
+ograniczeń do $(0,r)$: gdyby kombinacja znikała
+na odcinku, z zasady identyczności znikałaby
+na całym spójnym rozciętym kole.
+Przestrzeń rozwiązań na $(0,r)$ ma wymiar dwa
+przez redukcję do układu i twierdzenie
+\ref{rrz:thm:higher-existence}, zatem jest to baza.
+\end{proof}
+
+Na ujemnej półosi stosujemy to samo twierdzenie
+do równania dla $v(r)=y(-r)$. W nowej zmiennej
+mamy ponownie różnicę pierwiastków równą $m$,
+a funkcje analityczne odnosimy do $-x$. Po powrocie
+do $x<0$ otrzymujemy bazę postaci
+$|x|^{\rho_1}\phi(x)$ oraz
+$|x|^{\rho_2}\psi_-(x)+C_-|x|^{\rho_1}\phi(x)\log|x|$
+na pewnym $(-r_-,0)$, gdzie $r_-\in(0,R)$ i $\psi_-:(-r_-,r_-)\to\C$
+jest analityczna w zerze i $C_-\in\C$. Normalizacje w zerze są
+takie same po odbiciu.
+
+Warto powiązać logarytm z redukcją rzędu.
+Na dodatniej półosi, po zmniejszeniu $r$ tak,
+by holomorficzne przedłużenie $\phi$ nie miało zer
+na $D(0,r)$ (jest to możliwe, ponieważ $\phi(0)=1$),
+funkcja $y_1=x^{\rho_1}\phi(x)$ nigdzie
+nie znika. Twierdzenie
+\ref{rrz:thm:reduction-known-solution} dla
+współczynnika $P(x)=p(x)/x$ prowadzi do
+funkcji pierwotnej wyrażenia
+$x^{-p_0-2\rho_1}H(x)$, gdzie
+\[
+ B(x)=\sum_{j=1}^\infty p_jx^j/j,
+ \qquad H(x)=e^{-B(x)}/\phi(x)^2 .
+\]
+Ustalmy $s\in(0,r)$. Istotnie $B'=(p-p_0)/x$ i
+$\exp(-\int_s^x P(u)\,\mathrm du)$
+jest równe $s^{p_0}e^{B(s)}x^{-p_0}e^{-B(x)}$
+(z definicji potęg na półosi dodatniej).
+Z sumy pierwiastków
+$\rho_1+\rho_2=1-p_0$ wynika
+$-p_0-2\rho_1=-m-1$.
+W rozwinięciu $H(x)=\sum_{j=0}^\infty h_jx^j$
+występuje więc w funkcji podcałkowej
+wyraz $h_m/x$, któremu odpowiada składnik
+$h_m\log x$ funkcji pierwotnej.
+Pozostałe wyrazy całkujemy potęgowo, otrzymując
+po usunięciu niezerowej stałej normalizacji z redukcji
+rzędu rozwiązanie
+\[
+ y_2(x)=x^{\rho_1}\phi(x)
+ \left(\sum_{\substack{j\ge0\\j\ne m}}
+       \frac{h_jx^{j-m}}{j-m}+h_m\log x\right).
+\]
+Skończenie wiele wyrazów z $j<m$ daje potęgi ujemne;
+dla $j>m$ szereg jest zbieżny dla $|x|<r$
+(z dzielenia przez całkowite $j-m\ge1$ i zbieżności
+szeregu $H$). Po wyłączeniu $x^{\rho_2}$ część
+analityczna ma postać
+$\psi(x)=\phi(x)\sum_{j\ne m}h_jx^j/(j-m)$.
+Dla $m>0$ mamy $\psi(0)=-1/m$, a dla $m=0$
+$\psi(0)=0$, co potwierdza normalizację.
+Po odbiciu $x\mapsto -x$ funkcja $H$ ma współczynniki
+$(-1)^j h_j$, dlatego przy tej konkretnej normalizacji
+można wybrać $\psi_-(x)=\psi(x)$ i $C_-=(-1)^m C$.
+To wyjaśnia, dlaczego logarytm może wystąpić,
+ale nie musi w przypadku $m>0$ (jeżeli $h_m=0$).
+Przy $m=0$ mamy $h_0=H(0)=1$, więc logarytm
+występuje w tak skonstruowanym drugim rozwiązaniu.
+Dokładne uzasadnienie zbieżności tej konstrukcji
+znajduje się w przytoczonym twierdzeniu AZ1-33.
+
+\begin{przyklad}[Rezonans bez logarytmu i z logarytmem]
+Dla równania $x^2y''-2xy'=0$ wielomian
+$F(\rho)=\rho(\rho-3)$ ma różnicę pierwiastków $3$.
+Funkcje $1,x^3$ spełniają równanie, a ich wrońskian
+wynosi $3x^2\ne0$ dla $x>0$, dając bazę bez logarytmu.
+Dla $x^2y''+xy'=0$ mamy natomiast $F(\rho)=\rho^2$.
+Na $(0,\infty)$ pierwsze rozwiązanie to $1$,
+a redukcja rzędu daje drugie:
+$y_2(x)=\int_1^x (1/r)\,\mathrm dr=\log x$.
+Wrońskian wynosi $1/x\ne0$.
+Na ujemnej półosi odpowiednią bazę stanowią
+$1,\log|x|$, co sprawdzamy przez różniczkowanie.
+\end{przyklad}
+
+\begin{przyklad}[Konieczny logarytm przy różnych pierwiastkach]
+\label{rrz:ex:frobenius-necessary-log}
+Rozpatrzmy $x^2y''+x^2y'-xy=0$ dla $x>0$.
+Mamy $p(x)=x$, $q(x)=-x$ i $F(\rho)=\rho(\rho-1)$.
+Większy pierwiastek to $1$, a mniejszy $0$.
+Pierwsze rozwiązanie jest $y_1(x)=x$, co sprawdzamy
+przez podstawienie. Dla $\rho=0$ warunek przy
+$k=1$ w porównaniu współczynników ma postać
+$F(1)c_1+((0)p_1+q_1)c_0=0$, czyli $-c_0=0$.
+Nie istnieje więc rozwiązanie analityczne
+z $c_0=1$ odpowiadające mniejszemu pierwiastkowi.
+Tutaj $m=1$, $B(x)=x$, $\phi(x)=1$, zatem
+$H(x)=e^{-x}$ i $h_1=-1$. Druga funkcja
+z redukcji rzędu to
+\[
+ y_2(x)=x\left[-x^{-1}-\log x+
+     \sum_{j=2}^\infty \frac{(-1)^j x^{j-1}}{j!(j-1)}\right].
+\]
+Szereg jest zbieżny na całej dodatniej półosi
+i różniczkowanie części w nawiasie daje
+$x^{-2}e^{-x}$. Wrońskian $W(y_1,y_2)=
+x^2x^{-2}e^{-x}=e^{-x}\ne0$.
+Z redukcji rzędu otrzymujemy bazę, w której
+$y_2=-1-x\log x+x^2/2-x^3/12+\cdots$.
+Składnika logarytmicznego nie można usunąć przez
+dodanie wielokrotności $x$, a jego niezerowa
+obecność w każdym rozwiązaniu niezależnym od $y_1$
+wynika z tego, że $y_1,y_2$ stanowią bazę.
+\end{przyklad}
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[>=Stealth,font=\small]
+
+\begin{scope}[x=4.8cm,y=2cm]
+\draw[->] (-.03,-1)--(1.12,-1) node[right] {$x$};
+\draw[->] (0,-1.1)--(0,.15) node[above] {$y_2$};
+\node[left] at (0,-1) {$-1$};\draw[dotted] (0,-1)--(1,-1);
+\draw[blue!75!black,very thick] plot coordinates {(0.002000,-0.987569) (0.002049,-0.987316) (0.002098,-0.987058) (0.002149,-0.986795) (0.002201,-0.986528) (0.002255,-0.986254) (0.002310,-0.985976) (0.002366,-0.985692) (0.002423,-0.985403) (0.002482,-0.985108) (0.002542,-0.984807) (0.002604,-0.984500) (0.002667,-0.984188) (0.002732,-0.983869) (0.002798,-0.983545) (0.002866,-0.983214) (0.002936,-0.982877) (0.003007,-0.982533) (0.003080,-0.982182) (0.003155,-0.981825) (0.003232,-0.981461) (0.003310,-0.981090) (0.003391,-0.980712) (0.003473,-0.980327) (0.003557,-0.979935) (0.003644,-0.979535) (0.003732,-0.979127) (0.003823,-0.978712) (0.003916,-0.978289) (0.004011,-0.977857) (0.004108,-0.977418) (0.004208,-0.976970) (0.004310,-0.976514) (0.004415,-0.976050) (0.004522,-0.975576) (0.004632,-0.975094) (0.004744,-0.974603) (0.004860,-0.974102) (0.004978,-0.973592) (0.005098,-0.973073) (0.005222,-0.972544) (0.005349,-0.972006) (0.005479,-0.971457) (0.005612,-0.970898) (0.005748,-0.970329) (0.005888,-0.969749) (0.006031,-0.969159) (0.006177,-0.968557) (0.006327,-0.967945) (0.006481,-0.967322) (0.006638,-0.966687) (0.006800,-0.966041) (0.006965,-0.965382) (0.007134,-0.964712) (0.007307,-0.964030) (0.007485,-0.963335) (0.007666,-0.962628) (0.007853,-0.961908) (0.008043,-0.961176) (0.008239,-0.960430) (0.008439,-0.959670) (0.008644,-0.958898) (0.008854,-0.958111) (0.009069,-0.957310) (0.009289,-0.956495) (0.009514,-0.955666) (0.009745,-0.954822) (0.009982,-0.953963) (0.010224,-0.953089) (0.010473,-0.952200) (0.010727,-0.951295) (0.010988,-0.950375) (0.011254,-0.949438) (0.011528,-0.948485) (0.011808,-0.947516) (0.012094,-0.946530) (0.012388,-0.945527) (0.012689,-0.944507) (0.012997,-0.943469) (0.013313,-0.942413) (0.013636,-0.941340) (0.013967,-0.940248) (0.014306,-0.939138) (0.014654,-0.938009) (0.015010,-0.936861) (0.015374,-0.935694) (0.015748,-0.934507) (0.016130,-0.933301) (0.016522,-0.932074) (0.016923,-0.930827) (0.017334,-0.929560) (0.017755,-0.928271) (0.018186,-0.926962) (0.018628,-0.925631) (0.019080,-0.924279) (0.019543,-0.922904) (0.020018,-0.921507) (0.020504,-0.920088) (0.021002,-0.918646) (0.021512,-0.917182) (0.022035,-0.915693) (0.022570,-0.914181) (0.023118,-0.912646) (0.023679,-0.911086) (0.024254,-0.909502) (0.024843,-0.907893) (0.025446,-0.906259) (0.026064,-0.904600) (0.026697,-0.902915) (0.027346,-0.901205) (0.028010,-0.899469) (0.028690,-0.897706) (0.029387,-0.895917) (0.030100,-0.894101) (0.030831,-0.892258) (0.031580,-0.890387) (0.032347,-0.888489) (0.033133,-0.886563) (0.033937,-0.884609) (0.034761,-0.882627) (0.035606,-0.880616) (0.036470,-0.878577) (0.037356,-0.876508) (0.038263,-0.874410) (0.039192,-0.872282) (0.040144,-0.870125) (0.041119,-0.867938) (0.042118,-0.865721) (0.043140,-0.863473) (0.044188,-0.861195) (0.045261,-0.858886) (0.046360,-0.856547) (0.047486,-0.854176) (0.048639,-0.851774) (0.049821,-0.849341) (0.051030,-0.846876) (0.052270,-0.844380) (0.053539,-0.841852) (0.054839,-0.839293) (0.056171,-0.836701) (0.057535,-0.834077) (0.058932,-0.831421) (0.060363,-0.828734) (0.061829,-0.826014) (0.063331,-0.823261) (0.064869,-0.820477) (0.066444,-0.817660) (0.068058,-0.814812) (0.069711,-0.811931) (0.071403,-0.809018) (0.073137,-0.806073) (0.074914,-0.803096) (0.076733,-0.800087) (0.078596,-0.797047) (0.080505,-0.793975) (0.082460,-0.790872) (0.084463,-0.787738) (0.086514,-0.784573) (0.088615,-0.781377) (0.090767,-0.778151) (0.092971,-0.774895) (0.095229,-0.771609) (0.097541,-0.768293) (0.099910,-0.764949) (0.102336,-0.761577) (0.104822,-0.758176) (0.107367,-0.754747) (0.109975,-0.751292) (0.112645,-0.747810) (0.115381,-0.744302) (0.118183,-0.740769) (0.121053,-0.737211) (0.123993,-0.733630) (0.127004,-0.730025) (0.130088,-0.726398) (0.133247,-0.722749) (0.136483,-0.719080) (0.139798,-0.715391) (0.143193,-0.711683) (0.146670,-0.707957) (0.150232,-0.704215) (0.153880,-0.700457) (0.157617,-0.696685) (0.161445,-0.692900) (0.165366,-0.689103) (0.169381,-0.685295) (0.173495,-0.681478) (0.177708,-0.677653) (0.182024,-0.673823) (0.186444,-0.669987) (0.190972,-0.666149) (0.195610,-0.662309) (0.200360,-0.658470) (0.205226,-0.654633) (0.210209,-0.650800) (0.215314,-0.646974) (0.220543,-0.643156) (0.225899,-0.639348) (0.231385,-0.635553) (0.237004,-0.631772) (0.242760,-0.628009) (0.248655,-0.624265) (0.254694,-0.620543) (0.260879,-0.616846) (0.267214,-0.613176) (0.273704,-0.609537) (0.280350,-0.605930) (0.287159,-0.602359) (0.294132,-0.598827) (0.301275,-0.595337) (0.308592,-0.591892) (0.316086,-0.588495) (0.323762,-0.585150) (0.331624,-0.581861) (0.339678,-0.578630) (0.347927,-0.575462) (0.356376,-0.572360) (0.365031,-0.569328) (0.373895,-0.566370) (0.382975,-0.563490) (0.392276,-0.560692) (0.401802,-0.557981) (0.411560,-0.555360) (0.421554,-0.552835) (0.431792,-0.550410) (0.442278,-0.548089) (0.453018,-0.545877) (0.464020,-0.543780) (0.475288,-0.541801) (0.486831,-0.539947) (0.498653,-0.538222) (0.510763,-0.536631) (0.523167,-0.535181) (0.535872,-0.533875) (0.548885,-0.532721) (0.562215,-0.531724) (0.575868,-0.530889) (0.589853,-0.530223) (0.604178,-0.529730) (0.618850,-0.529419) (0.633879,-0.529294) (0.649272,-0.529362) (0.665040,-0.529629) (0.681190,-0.530102) (0.697733,-0.530787) (0.714677,-0.531691) (0.732033,-0.532821) (0.749810,-0.534184) (0.768019,-0.535786) (0.786670,-0.537634) (0.805774,-0.539736) (0.825342,-0.542099) (0.845386,-0.544730) (0.865916,-0.547637) (0.886944,-0.550826) (0.908484,-0.554306) (0.930546,-0.558083) (0.953144,-0.562166) (0.976291,-0.566562) (1.000000,-0.571280)};
+\end{scope}
+\begin{scope}[shift={(6.8cm,-2cm)},x=4.4cm,y=.42cm]
+\draw[->] (-.03,0)--(1.15,0) node[right] {$x$};
+\draw[->] (0,-.35)--(0,5.8) node[above] {$y_2'$};
+\draw[orange!80!black,very thick] plot coordinates {(0.002000,5.216607) (0.002049,5.192661) (0.002098,5.168716) (0.002149,5.144772) (0.002201,5.120830) (0.002255,5.096889) (0.002310,5.072949) (0.002366,5.049010) (0.002423,5.025073) (0.002482,5.001137) (0.002542,4.977203) (0.002604,4.953270) (0.002667,4.929338) (0.002732,4.905408) (0.002798,4.881480) (0.002866,4.857553) (0.002936,4.833628) (0.003007,4.809705) (0.003080,4.785783) (0.003155,4.761863) (0.003232,4.737945) (0.003310,4.714029) (0.003391,4.690114) (0.003473,4.666202) (0.003557,4.642291) (0.003644,4.618383) (0.003732,4.594477) (0.003823,4.570572) (0.003916,4.546670) (0.004011,4.522771) (0.004108,4.498873) (0.004208,4.474978) (0.004310,4.451086) (0.004415,4.427195) (0.004522,4.403308) (0.004632,4.379423) (0.004744,4.355540) (0.004860,4.331661) (0.004978,4.307784) (0.005098,4.283910) (0.005222,4.260039) (0.005349,4.236170) (0.005479,4.212305) (0.005612,4.188443) (0.005748,4.164585) (0.005888,4.140729) (0.006031,4.116877) (0.006177,4.093029) (0.006327,4.069183) (0.006481,4.045342) (0.006638,4.021504) (0.006800,3.997670) (0.006965,3.973840) (0.007134,3.950014) (0.007307,3.926192) (0.007485,3.902374) (0.007666,3.878561) (0.007853,3.854752) (0.008043,3.830947) (0.008239,3.807147) (0.008439,3.783351) (0.008644,3.759561) (0.008854,3.735775) (0.009069,3.711995) (0.009289,3.688219) (0.009514,3.664449) (0.009745,3.640684) (0.009982,3.616925) (0.010224,3.593172) (0.010473,3.569424) (0.010727,3.545683) (0.010988,3.521947) (0.011254,3.498218) (0.011528,3.474495) (0.011808,3.450779) (0.012094,3.427069) (0.012388,3.403366) (0.012689,3.379671) (0.012997,3.355982) (0.013313,3.332301) (0.013636,3.308628) (0.013967,3.284962) (0.014306,3.261304) (0.014654,3.237654) (0.015010,3.214013) (0.015374,3.190380) (0.015748,3.166756) (0.016130,3.143141) (0.016522,3.119535) (0.016923,3.095938) (0.017334,3.072351) (0.017755,3.048773) (0.018186,3.025206) (0.018628,3.001649) (0.019080,2.978103) (0.019543,2.954567) (0.020018,2.931042) (0.020504,2.907529) (0.021002,2.884027) (0.021512,2.860537) (0.022035,2.837059) (0.022570,2.813594) (0.023118,2.790141) (0.023679,2.766701) (0.024254,2.743275) (0.024843,2.719862) (0.025446,2.696463) (0.026064,2.673079) (0.026697,2.649709) (0.027346,2.626354) (0.028010,2.603014) (0.028690,2.579690) (0.029387,2.556382) (0.030100,2.533091) (0.030831,2.509816) (0.031580,2.486559) (0.032347,2.463319) (0.033133,2.440097) (0.033937,2.416894) (0.034761,2.393709) (0.035606,2.370544) (0.036470,2.347399) (0.037356,2.324274) (0.038263,2.301169) (0.039192,2.278086) (0.040144,2.255025) (0.041119,2.231985) (0.042118,2.208969) (0.043140,2.185976) (0.044188,2.163006) (0.045261,2.140061) (0.046360,2.117141) (0.047486,2.094246) (0.048639,2.071377) (0.049821,2.048535) (0.051030,2.025720) (0.052270,2.002933) (0.053539,1.980175) (0.054839,1.957446) (0.056171,1.934747) (0.057535,1.912078) (0.058932,1.889441) (0.060363,1.866836) (0.061829,1.844263) (0.063331,1.821724) (0.064869,1.799219) (0.066444,1.776749) (0.068058,1.754315) (0.069711,1.731918) (0.071403,1.709558) (0.073137,1.687236) (0.074914,1.664953) (0.076733,1.642711) (0.078596,1.620509) (0.080505,1.598349) (0.082460,1.576232) (0.084463,1.554159) (0.086514,1.532130) (0.088615,1.510147) (0.090767,1.488211) (0.092971,1.466322) (0.095229,1.444482) (0.097541,1.422692) (0.099910,1.400953) (0.102336,1.379266) (0.104822,1.357632) (0.107367,1.336053) (0.109975,1.314529) (0.112645,1.293062) (0.115381,1.271653) (0.118183,1.250303) (0.121053,1.229013) (0.123993,1.207785) (0.127004,1.186620) (0.130088,1.165520) (0.133247,1.144485) (0.136483,1.123518) (0.139798,1.102619) (0.143193,1.081790) (0.146670,1.061033) (0.150232,1.040348) (0.153880,1.019738) (0.157617,0.999204) (0.161445,0.978747) (0.165366,0.958370) (0.169381,0.938073) (0.173495,0.917858) (0.177708,0.897728) (0.182024,0.877683) (0.186444,0.857725) (0.190972,0.837857) (0.195610,0.818079) (0.200360,0.798394) (0.205226,0.778804) (0.210209,0.759310) (0.215314,0.739913) (0.220543,0.720617) (0.225899,0.701423) (0.231385,0.682332) (0.237004,0.663347) (0.242760,0.644470) (0.248655,0.625702) (0.254694,0.607046) (0.260879,0.588504) (0.267214,0.570077) (0.273704,0.551768) (0.280350,0.533579) (0.287159,0.515512) (0.294132,0.497569) (0.301275,0.479752) (0.308592,0.462064) (0.316086,0.444506) (0.323762,0.427080) (0.331624,0.409790) (0.339678,0.392636) (0.347927,0.375622) (0.356376,0.358750) (0.365031,0.342021) (0.373895,0.325437) (0.382975,0.309002) (0.392276,0.292718) (0.401802,0.276585) (0.411560,0.260608) (0.421554,0.244788) (0.431792,0.229127) (0.442278,0.213627) (0.453018,0.198291) (0.464020,0.183121) (0.475288,0.168118) (0.486831,0.153286) (0.498653,0.138626) (0.510763,0.124141) (0.523167,0.109831) (0.535872,0.095701) (0.548885,0.081751) (0.562215,0.067983) (0.575868,0.054400) (0.589853,0.041004) (0.604178,0.027795) (0.618850,0.014777) (0.633879,0.001951) (0.649272,-0.010682) (0.665040,-0.023120) (0.681190,-0.035360) (0.697733,-0.047403) (0.714677,-0.059245) (0.732033,-0.070886) (0.749810,-0.082324) (0.768019,-0.093558) (0.786670,-0.104587) (0.805774,-0.115410) (0.825342,-0.126026) (0.845386,-0.136433) (0.865916,-0.146632) (0.886944,-0.156620) (0.908484,-0.166399) (0.930546,-0.175966) (0.953144,-0.185323) (0.976291,-0.194467) (1.000000,-0.203400)};
+\draw (1,.08)--(1,-.08) node[below] {$1$};
+\end{scope}
+
+\end{tikzpicture}
+\caption{Drugie rozwiązanie $y_2$ z przykładu ma skończoną granicę $-1$ przy $x\downarrow0$, ale jego pochodna nie jest ograniczona z powodu członu $-x\log x$. Wykresy korzystają z szeregu w przykładzie, na przedziale $[0{,}002,1]$.}
+\label{rrz:fig:frobenius-logarithm}
+\end{figure}
+\FloatBarrier
+
+
+\section{Równanie Bessela}
+
+Dla ustalonego $\nu\ge0$ rozważamy na $x>0$
+równanie Bessela
+\[
+ x^2y''+xy'+(x^2-\nu^2)y=0.
+\]
+Zero jest regularnym punktem osobliwym,
+ponieważ $p(x)=1$, $q(x)=x^2-\nu^2$.
+Wielomian indykcyjny wynosi $F(\rho)=\rho^2-\nu^2$,
+a jego pierwiastki to $\nu,-\nu$.
+Wybieramy $\rho=\nu$. W rekurencji
+\eqref{rrz:eq:frobenius-recurrence} jedyny
+niezerowy współczynnik z dodatnim indeksem
+to $q_2=1$. Dla $k=1$ mamy $c_1=0$,
+a dla $k\ge2$
+\[
+ c_k=-\frac{c_{k-2}}{k(2\nu+k)}.
+\]
+Zatem wszystkie współczynniki nieparzyste
+znikają, a dla $j\ge1$
+\[
+ c_{2j}=\frac{(-1)^j}{4^j j!(\nu+1)\cdots(\nu+j)}.
+\]
+Wynika to z indukcji, gdyż dla $k=2j$ mianownik
+jest $4j(\nu+j)$. Przyjmujemy iloczyn pusty równy $1$ dla $j=0$.
+Mnożąc normalizację przez
+$1/(2^\nu\Gamma(\nu+1))$ i wykorzystując
+\atlasref{AM1-35::ma1:thm:gamma-properties}{równanie funkcyjne
+funkcji Gamma}, $\Gamma(u+1)=u\Gamma(u)$ dla $u>0$, otrzymujemy
+funkcję Bessela pierwszego rodzaju:
+\[
+ J_\nu(x)=\sum_{j=0}^\infty
+ \frac{(-1)^j}{j!\Gamma(\nu+j+1)}
+                  (x/2)^{\nu+2j}.
+\]
+Dla $\nu=n\in\mathbb N_0$ jest to dokładnie
+\atlasref{AM1-35::ma1:def:bessel-j}{definicja funkcji Bessela
+pierwszego rodzaju} i
+\atlasref{AM1-35::ma1:thm:bessel-j-ode}{twierdzenie o równaniu Bessela}.
+Wersję dla parametru zespolonego i odpowiedniej
+gałęzi potęgi opisuje
+\atlasref{AZ1-50::az1:thm:complex-bessel-ode}{twierdzenie
+o zespolonych funkcjach Bessela}.
+Wyprowadzenie rekurencji tutaj pokazuje,
+jak szereg funkcji specjalnej wynika z równania.
+
+Dla niecałkowitego $\nu$ funkcja $J_{-\nu}$ jest określona
+przez ograniczenie do $x>0$ zespolonej funkcji z
+\atlasref{AZ1-50::az1:def:complex-bessel}{definicji funkcji Bessela},
+z główną gałęzią potęgi. Drugą funkcję normalizuje się
+przez wzór
+\[
+ Y_\nu(x)=\frac{\cos(\pi\nu)J_\nu(x)-J_{-\nu}(x)}{\sin(\pi\nu)},
+ \qquad x>0.
+\] Z
+\atlasref{AZ1-50::az1:thm:complex-bessel-second}{twierdzenia
+o funkcji Bessela drugiego rodzaju}
+mamy $W(J_\nu,Y_\nu)(x)=2/(\pi x)$
+dla $x>0$ i rzeczywiste funkcje $J_\nu,Y_\nu$
+dają bazę rzeczywistych rozwiązań dla rzeczywistego
+parametru $\nu$. Zatem przy $\nu\notin\mathbb Z$
+także $J_\nu,J_{-\nu}$ są niezależne, nawet gdy
+$2\nu$ jest całkowite (współczynnik $J_{-\nu}$
+w definicji $Y_\nu$ jest niezerowy). W przypadku całkowitego
+parametru funkcja $Y_\nu$ jest określona przez
+granicę z parametrów niecałkowitych; nie wolno
+wstawiać całkowitej wartości bezpośrednio
+do wzoru z mianownikiem $\sin(\pi\nu)$.
+Na ujemnej półosi przez $r=-x$ równanie zachowuje
+postać. Bazę rzeczywistą stanowią wówczas
+$J_\nu(|x|),Y_\nu(|x|)$; nie trzeba wybierać
+gałęzi zespolonej potęgi ujemnego argumentu.
+
+\begin{przyklad}[Rozwiązanie zagadnienia początkowego poza zerem]
+\label{rrz:ex:bessel-initial}
+Niech $n\in\mathbb N_0$, $s>0$ i $a,b\in\R$.
+Zagadnienie $x^2y''+xy'+(x^2-n^2)y=0$,
+$y(s)=a$, $y'(s)=b$, ma rozwiązanie
+$y=C_1J_n+C_2Y_n$ na $(0,\infty)$, $C_1,C_2\in\R$.
+Współczynniki spełniają
+\[
+ \begin{pmatrix}J_n(s)&Y_n(s)\\J_n'(s)&Y_n'(s)\end{pmatrix}
+ \begin{pmatrix}C_1\\C_2\end{pmatrix}
+ =\begin{pmatrix}a\\b\end{pmatrix}.
+\]
+Wyznacznik tej macierzy wynosi $2/(\pi s)$.
+Zatem przez jawne odwrócenie macierzy dostajemy
+\[
+ C_1=\frac{\pi s}{2}(aY_n'(s)-bY_n(s)),\qquad
+ C_2=\frac{\pi s}{2}(bJ_n(s)-aJ_n'(s)).
+\]
+Na przykład dla $a=0$, $b=1$ mamy
+$y(x)=(\pi s/2)(J_n(s)Y_n(x)-Y_n(s)J_n(x))$.
+Bezpośrednie podstawienie daje $y(s)=0$,
+a po zróżniczkowaniu z wrońskianu otrzymujemy
+$y'(s)=1$. Możemy to traktować jako specjalny
+przypadek użycia macierzy fundamentalnej.
+\end{przyklad}
+
+\section{Równanie Legendre'a}
+
+Rozpatrujemy dla $\nu\in\R$ równanie
+\[
+ (1-x^2)y''-2xy'+\nu(\nu+1)y=0
+ \qquad (-1<x<1).
+\]
+Zero jest punktem zwyczajnym, a $1$ i $-1$
+są regularnymi punktami osobliwymi.
+Na przykład dla $a=1$ i $x\ne\pm1$
+współczynniki po podzieleniu przez $1-x^2$
+spełniają
+$(x-1)P(x)=2x/(1+x)$,
+$(x-1)^2Q(x)=-(x-1)\nu(\nu+1)/(1+x)$.
+Są to funkcje analityczne w $1$.
+Podobnie dla $a=-1$ mamy $(x+1)P(x)=-2x/(1-x)$
+i $(x+1)^2Q(x)=(x+1)\nu(\nu+1)/(1-x)$,
+które są analityczne w $-1$.
+W szczególności $P=-2x/(1-x^2)$
+ma bieguny w obu punktach, więc nie są zwyczajne.
+
+Wstawiając $y(x)=\sum_{k=0}^\infty c_kx^k$,
+otrzymujemy przy $x^k$
+$(k+2)(k+1)c_{k+2}
++[\nu(\nu+1)-k(k+1)]c_k=0$,
+a więc
+\[
+ c_{k+2}=\frac{(k-\nu)(k+\nu+1)}{(k+2)(k+1)}c_k,
+ \qquad k\in\mathbb N_0.
+\]
+Kolejne parzyste współczynniki zależą tylko
+od $c_0$, a nieparzyste tylko od $c_1$.
+Jeżeli $\nu=n\in\mathbb N_0$, wybierając
+parzystość $n$ i niezerowy pierwszy współczynnik
+tej parzystości, dostajemy wielomian stopnia $n$:
+dla $k<n$ w tej klasie parzystości
+mnożnik nie jest zerem, a dla $k=n$ znika.
+Wszystkie dalsze współczynniki tej klasy są zero.
+W drugiej klasie parzystości przyjmujemy
+początkowy współczynnik równy zero.
+
+\begin{stwierdzenie}[Wielomiany Legendre'a z warunku wielomianowego]
+\label{rrz:prop:legendre-polynomials}
+Dla $n\in\mathbb N_0$ przestrzeń rozwiązań
+wielomianowych w $\R[x]$ równania Legendre'a
+z parametrem $n$
+jest jednowymiarowa. Jej jedynym elementem
+$P_n$ spełniającym $P_n(1)=1$ (ewaluacja wielomianu
+w punkcie końcowym) jest
+wielomian Legendre'a dany wzorem Rodrigues'a
+\[
+ P_n(x)=\frac1{2^n n!}\frac{\mathrm d^n}{\mathrm dx^n}
+ (x^2-1)^n .
+\]
+\end{stwierdzenie}
+\begin{proof}
+Niech $y$ będzie niezerowym rozwiązaniem
+wielomianowym stopnia $m\ge0$ ze współczynnikiem
+wiodącym $c\ne0$. Współczynnik przy $x^m$
+w równaniu to $[n(n+1)-m(m+1)]c$,
+więc $m=n$. Jeżeli istnieją dwa niezależne
+rozwiązania wielomianowe, odejmując wielokrotność
+jednego od drugiego w celu skasowania wyrazu
+wiodącego otrzymamy niezerowe rozwiązanie
+stopnia mniejszego niż $n$, sprzeczność.
+Istnienie wykazaliśmy już z rekurencji.
+Pokażemy, że podany wzór daje właśnie
+normalizowane rozwiązanie.
+
+Niech $w(x)=(x^2-1)^n$. Mamy
+$(x^2-1)w'=2nxw$. Różniczkujemy tę równość
+$n+1$ razy (dla $n=0$ rachunek nadal
+obowiązuje, bo $w$ jest stała). Z formuły
+Leibniza po lewej otrzymujemy:
+\[
+ (x^2-1)w^{(n+2)}+2(n+1)xw^{(n+1)}
+              +n(n+1)w^{(n)},
+\]
+a po prawej
+$2n xw^{(n+1)}+2n(n+1)w^{(n)}$.
+Współczynnik przy trzecim składniku lewej strony
+to $2\binom{n+1}{2}=n(n+1)$, a wszystkie
+wyższe pochodne czynnika $x^2-1$ znikają.
+Po odjęciu i zmianie znaku otrzymujemy
+$(1-x^2)w^{(n+2)}-2xw^{(n+1)}
++n(n+1)w^{(n)}=0$.
+Zatem $w^{(n)}$ spełnia równanie Legendre'a.
+Z rozkładu $w(x)=(x-1)^n(x+1)^n$
+i formuły Leibniza mamy $w^{(n)}(1)=2^n n!$,
+gdyż wszystkie pozostałe wyrazy zawierają dodatnią
+potęgę $x-1$. Podana normalizacja daje $P_n(1)=1$;
+jednoznaczność wynika z jednowymiarowości.
+Wzór jest zgodny z wielomianami Legendre'a
+zdefiniowanymi w
+\atlasref{AM1-35::ma1:def:orthogonal-polynomials-real}{definicji
+wielomianów ortogonalnych}.
+\end{proof}
+
+\begin{przyklad}[Pierwsze rozwiązanie wielomianowe i drugie rozwiązanie]
+Dla $n=2$ rekurencja z $c_0=1$, $c_1=0$
+daje $c_2=-3$, $c_4=0$. Wielomian $1-3x^2$
+ma wartość $-2$ w $1$, więc
+$P_2(x)=(3x^2-1)/2$.
+Dla $n=0$ równanie ma postać
+$((1-x^2)y')'=0$. Jego baza na $(-1,1)$ to
+$1$ oraz
+\[
+ \int_0^x\frac{\mathrm dr}{1-r^2}
+ =\frac12\log\frac{1+x}{1-x}.
+\]
+Druga funkcja ma pochodną $(1-x^2)^{-1}$,
+więc $(1-x^2)y'=1$, a wrońskian z pierwszą
+funkcją nie znika. W punktach $-1$ i $1$
+druga funkcja ma osobliwości logarytmiczne.
+\end{przyklad}
+
+\section{Równanie Airy'ego}
+
+Równanie Airy'ego $y''=xy$ ma punkt zwyczajny
+w każdym $x\in\R$, a współczynniki przedłużają
+się do funkcji całkowitych. W punkcie $0$
+stosujemy szereg $y(x)=\sum_{k=0}^\infty c_kx^k$.
+Porównanie współczynników prowadzi do
+$c_2=0$ i
+\[
+ c_{k+3}=\frac{c_k}{(k+3)(k+2)},\qquad k\in\mathbb N_0.
+\]
+Zbieżność na całej osi i istnienie dwóch
+funkcji Airy'ego o standardowej normalizacji
+udowodniono w
+\atlasref{AM1-35::ma1:prop:airy-series}{stwierdzeniu
+o szeregu funkcji Airy'ego}; przedłużenie całkowite
+opisuje
+\atlasref{AZ1-50::az1:thm:complex-airy}{twierdzenie
+o zespolonym równaniu Airy'ego}.
+Funkcje o danych $(1,0)$ i $(0,1)$ w zerze oznaczmy
+przez $U,V:\R\to\R$. Rekurencja daje
+\[
+ U(x)=1+\frac{x^3}{6}+\frac{x^6}{180}
+                  +\frac{x^9}{12960}+\cdots,
+ \qquad
+ V(x)=x+\frac{x^4}{12}+\frac{x^7}{504}
+                  +\frac{x^{10}}{45360}+\cdots.
+\]
+Ponieważ $U(0)=1$, $U'(0)=0$, $V(0)=0$,
+$V'(0)=1$, są one bazą rozwiązań na $\R$.
+Wrońskian wynosi stale $1$ na mocy wzoru Abela.
+Przy danych $y(0)=2,y'(0)=-3$ rozwiązanie to
+$2U-3V$; pierwsze niezerowe wyrazy jego szeregu
+wynoszą
+\[
+ 2-3x+\frac{x^3}3-\frac{x^4}4+
+            \frac{x^6}{90}-\frac{x^7}{168}+\cdots.
+\]
+Funkcje $\operatorname{Ai}$ i $\operatorname{Bi}:\R\to\R$
+są liniowo niezależne z przytoczonego stwierdzenia
+AM1-35. Stanowią zatem inną bazę tej samej przestrzeni, wybraną
+przez szczególne wartości początkowe z
+\atlasref{AM1-35::ma1:def:airy-real}{definicji funkcji Airy'ego}.
+Dla dowolnych danych początkowych w punkcie
+$s\in\R$ możemy zatem wykorzystać ich wartości
+oraz pochodne w $s$ do wyznaczenia współczynników
+rozwiązania tak samo jak w przykładzie
+\ref{rrz:ex:bessel-initial}.
+
+\paragraph{Podsumowanie.}
+Punkt zwyczajny umożliwia użycie zwykłego szeregu
+potęgowego, a regularny punkt osobliwy
+prowadzi do metody Frobeniusa. Rekurencje
+są nie tylko obliczeniami formalnymi:
+odpowiednie twierdzenia analityczne zapewniają
+zbieżność. Równania Bessela, Legendre'a i Airy'ego
+ilustrują różne typy rozwiązań, od potęg z szeregiem
+i logarytmów po wielomiany i funkcje całkowite.

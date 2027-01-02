@@ -1,0 +1,454 @@
+% RC-31
+\chapter{Równania brzegowe zależne od czasu i równania z pamięcią}
+\chaptermark{Równania brzegowe z pamięcią}
+\label{rc:ch:time-dependent-boundary-equations}
+\providecommand{\atlasref}[2]{#2}
+
+W zagadnieniach ewolucyjnych warstwy są
+potencjałami czasoprzestrzennymi. Ich jądra
+na brzegu mają słabą osobliwość względem
+różnicy czasu, nawet jeśli w przestrzeni
+obowiązuje gładkość brzegu. Rozwiązywalność
+równania całkowego wynika tutaj z budowy
+operatora Volterry, nie z mnożenia przez
+odwrotność operatora niezależnego od czasu.
+
+\section{Potencjały równania ciepła}
+
+Dla $n\ge2$ i $\tau>0$ oznaczamy
+\[
+ H_\tau(z)=(4\pi\tau)^{-n/2}\exp(-|z|^2/(4\tau)).
+\]
+Niech $\Omega\subset\mathbb R^n$ będzie
+ograniczonym obszarem o brzegu $\Gamma$
+klasy $C^2$, z normalną zewnętrzną $\nu$,
+oraz $T>0$. Dla $\varphi,\psi\in C([0,T]\times\Gamma)$
+definiujemy dla $x\notin\Gamma$, $0<t\le T$,
+\begin{align*}
+ S_H\varphi(t,x)&=\int_0^t\int_\Gamma
+ H_{t-s}(x-y)\varphi(s,y)\,\mathrm d\sigma(y)\,\mathrm d\lambda_1(s),\\
+ D_H\psi(t,x)&=\int_0^t\int_\Gamma
+ \partial_{\nu_y} H_{t-s}(x-y)\psi(s,y)\,
+                         \mathrm d\sigma(y)\,\mathrm d\lambda_1(s).
+\end{align*}
+Zmienna $s$ jest całkowana względem miary
+Lebesgue'a na przedziale, a $\sigma$ jest
+miarą powierzchniową.
+
+\begin{stwierdzenie}[Równanie ciepła i początkowa wartość potencjałów]
+\label{rc:prop:heat-potential-solutions}
+Oba potencjały rozwiązują równanie
+$\partial_t u-\Delta_x u=0$ na
+$(0,T)\times(\mathbb R^n\setminus\Gamma)$.
+Dążą do zera przy $t\downarrow0$ jednostajnie
+na zwartych zbiorach oddalonych od brzegu.
+\end{stwierdzenie}
+\begin{proof}
+Dla każdego $\tau>0$ bezpośrednio
+$\partial_\tau H_\tau=\Delta H_\tau$,
+a $\int_{\mathbb R^n}H_\tau(z)\,\mathrm d\lambda_n(z)=1$
+przez iloczyn całek Gaussa. Na zbiorze
+$|x-y|\ge d>0$ każda ustalona pochodna
+przestrzenna lub czasowa jądra jest
+ograniczona przez $C\tau^{-N}e^{-d^2/(8\tau)}$
+dla pewnych $C,N$, również po pochodnej
+normalnej względem $y$. Takie funkcje
+są całkowalne przy $\tau=0$ i dążą do zera.
+Dlatego można różniczkować względem $t,x$
+pod znakiem całki; składnik z górnej granicy
+czasowej wynosi zero. To daje równanie
+różniczkowe. Dla $t\downarrow0$ całka
+majoranty po przedziale $(0,t)$ dąży
+do zera, jednostajnie na wskazanych zbiorach.
+\end{proof}
+
+\begin{lemat}[Czasowa osobliwość jąder brzegowych]
+\label{rc:lem:heat-boundary-majorants}
+Dla $x\in\Gamma$ i $0<\tau\le T$ istnieje
+stała $C_T$ niezależna od $x,\tau$ taka, że
+\[
+ \int_\Gamma\big(H_\tau(x-y)+
+  |\partial_{\nu_y}H_\tau(x-y)|\big)\,
+             \mathrm d\sigma(y)\le C_T\tau^{-1/2}.
+\]
+\end{lemat}
+\begin{proof}
+Z geometrii brzegu klasy $C^2$
+(\ref{rc:lem:layer-local-geometry}) wynika
+$\sigma(B_r(x)\cap\Gamma)\le C r^{n-1}$
+dla małych $r$, jednostajnie po $x$.
+Przez zwartość brzegu można przyjąć
+oszacowanie dla wszystkich $r>0$,
+powiększając stałą. Dzieląc powierzchnię
+względem odległości od $x$ na kulę o
+promieniu $\sqrt{\tau}$ i pierścienie
+o promieniach $2^j\sqrt{\tau}$, dostajemy
+dla $a\ge0$, $c>0$,
+\[
+ \int_\Gamma |x-y|^a e^{-c|x-y|^2/\tau}\,
+      \mathrm d\sigma(y)\le C_{a,c}\tau^{(n-1+a)/2}.
+\]
+Rzeczywiście wkład kuli jest ograniczony
+przez stałą razy prawą stronę, a stosunek
+wkładu $j$-tego pierścienia do tej samej
+potęgi $\tau$ jest ograniczony przez
+$C2^{(j+1)(n-1+a)}e^{-c4^j}$,
+ciąg sumowalny. Dla $H_\tau$ bierzemy $a=0$.
+Dla pochodnej normalnej dochodzi czynnik
+$|(x-y)\cdot\nu_y|/(2\tau)$, nie większy
+niż $C|x-y|^2/\tau$ przez klasę $C^2$.
+Stosujemy oszacowanie dla $a=2$ i
+mnożymy przez $\tau^{-n/2-1}$.
+Oba wyniki mają rząd $\tau^{-1/2}$.
+\end{proof}
+
+\section{Skoki potencjałów czasoprzestrzennych}
+
+Definiujemy na brzegu operatory $V_H,K_H$,
+stosując te same całki co dla $S_H,D_H$,
+lecz z $x\in\Gamma$. Poprzedni lemat
+zapewnia ich bezwzględną zbieżność.
+
+\begin{twierdzenie}[Ślady warstw równania ciepła]
+\label{rc:thm:heat-layer-traces}
+Dla $t>0$ i ciągłych gęstości mamy
+\[
+ \gamma^\pm S_H\varphi=V_H\varphi,\qquad
+ \gamma^\pm D_H\psi=K_H\psi\pm\tfrac12\psi .
+\]
+Granice są ciągłe w $(t,x)$ dla $t>0$;
+jeśli $\psi(0,x)=0$ na $\Gamma$,
+odpowiednie potencjały są ciągłe aż do
+$t=0$ i mają tam wartość zero.
+\end{twierdzenie}
+\begin{proof}
+Dla $S_H$ oszacowanie z poprzedniego
+lematu dla $a=0$ obowiązuje także
+dla $x$ poza brzegiem w jego otoczeniu,
+bo pole powierzchni w kuli o środku $x$
+jest oszacowane przez pole w kuli
+o dwukrotnym promieniu ze środkiem
+na powierzchni, jeśli kula przecina brzeg.
+Rozbijamy przedział czasu na
+$t-s<\varepsilon$ i $t-s\ge\varepsilon$.
+Pierwsza całka jest jednostajnie
+$O(\sqrt\varepsilon)$ lub
+$O(\sqrt t)$ przy $t\downarrow0$,
+a druga ma ciągłe jądro bez osobliwości.
+Daje to oba ślady, także w czasie zero.
+
+Dla $D_H$ przeprowadzimy rachunek
+lokalny, aby uzasadnić znak i wielkość skoku.
+Dla punktu brzegowego przyjmujemy współrzędne
+z tym punktem w zerze, normalną $e_n$,
+a płat brzegu zapisujemy jako
+$y=(z,h(z))$, $z\in B_\delta^{n-1}(0)$,
+$h(0)=0$, $\nabla h(0)=0$,
+$|h(z)|\le C|z|^2$, $|\nabla h(z)|\le C|z|$.
+Zbliżamy się wzdłuż normalnej,
+$x=(0,a)$ dla małego niezerowego $a$.
+Zorientowany element powierzchni
+wynosi $(-\nabla h(z),1)\,\mathrm d\lambda_{n-1}(z)$.
+Zatem jądro podwójnej warstwy razy
+element powierzchni ma postać
+\[
+ \frac{a-h(z)+z\cdot\nabla h(z)}{2\tau}
+ H_\tau(z,a-h(z))\,\mathrm d\lambda_{n-1}(z).
+\]
+Odejmujemy płaskie jądro
+$aH_\tau(z,a)/(2\tau)$. W różnicy
+część pochodząca z $-h+z\cdot\nabla h$
+ma moduł nie większy niż
+$C|z|^2\tau^{-1-n/2}e^{-c(|z|^2+a^2)/\tau}$.
+W części związanej z różnicą wykładników
+stosujemy twierdzenie o wartości średniej
+i oszacowanie
+$|(a-h)^2-a^2|\le C(|a||z|^2+|z|^4)$.
+Po zmniejszeniu $\delta$ odległości
+$|z|^2+(a-\theta h)^2$ są
+$\ge c(|z|^2+a^2)$ dla $0\le\theta\le1$,
+bowiem $|h|\le \varepsilon|z|$.
+Otrzymujemy majorantę
+\[
+ C|a| (|a||z|^2+|z|^4)
+          \tau^{-2-n/2}e^{-c(|z|^2+a^2)/\tau}.
+\]
+Całkując obie majoranty po $z$ (można
+powiększyć obszar do $\mathbb R^{n-1}$),
+przez skalowanie $z=\sqrt\tau\,w$
+dostajemy odpowiednio
+$C\tau^{-1/2}e^{-ca^2/\tau}$ i
+\[
+ C\big(a^2\tau^{-3/2}+|a|\tau^{-1/2}\big)e^{-ca^2/\tau}
+ \le C'\tau^{-1/2}.
+\]
+Ostatnia nierówność wynika z ograniczoności
+$a$ i funkcji $v e^{-cv}$ dla $v\ge0$.
+Są to całkowalne majoranty w czasie,
+jednostajne po małych $a$. Dla ustalonej
+dodatniej $\tau$ różnica jąder ma granicę
+jądra na brzegu, ponieważ płaski składnik
+zanika przy $a=0$. Twierdzenie o zbieżności
+zdominowanej w czasie, po całkowaniu po
+$z$, daje dla części różnicowej dokładnie
+wkład operatora $K_H$. Poza płatem
+odległość od $x$ jest oddzielona od zera,
+więc odpowiednia zbieżność jest jednostajna.
+
+Pozostaje płaski składnik na płacie.
+Po przedłużeniu stałej gęstości do
+pełnej płaszczyzny jego całka jest
+\[
+ \int_0^t \frac{a}{2\tau}
+ (4\pi\tau)^{-1/2}e^{-a^2/(4\tau)}\,\mathrm d\lambda_1(\tau) .
+\]
+Podstawienie $v=|a|/(2\sqrt\tau)$
+daje granicę $\operatorname{sgn}(a)/2$,
+bo całka wynosi
+\[ \operatorname{sgn}(a)\pi^{-1/2}
+\int_{|a|/(2\sqrt t)}^\infty e^{-v^2}\,\mathrm d\lambda_1(v). \]
+Moduł płaskiego jądra ma masę co najwyżej
+$1/2$, a poza dowolnym otoczeniem
+$(\tau,z)=(0,0)$ jego całka dąży do zera:
+dla $\tau\ge\varepsilon$ wynika to
+z czynnika $a$; dla $|z|\ge\varepsilon$
+i $0<\tau<\varepsilon$ z dodatkowej
+gaussowskiej majoranty
+$e^{-\varepsilon^2/(8\tau)}$ po
+scałkowaniu reszty funkcji Gaussa,
+więc ponownie z czynnika $a$ i
+całkowalności względem $\tau$.
+Jednostajna ciągłość gęstości na płacie
+pozwala zastąpić ją przez $\psi(t,0)$:
+w małym otoczeniu błąd jest ograniczony
+przez połowę modułu ciągłości, a poza nim
+zanika. Otrzymujemy znak dodatni z zewnątrz
+i ujemny od wewnątrz.
+
+Oszacowania powyżej są jednostajne
+dla punktów brzegu, dzięki skończonemu
+pokryciu mapami klasy $C^2$.
+Każdy punkt dostatecznie bliski brzegu
+ma reprezentację $x=x_0+a\nu_{x_0}$:
+najbliższy punkt minimalizuje odległość,
+więc różnica jest normalna; lokalna
+odwracalność mapy normalnej wynika
+z nieosobliwości jej różniczki przy $a=0$.
+Zwartość daje jednolite otoczenie
+i wyklucza drugiego odległego
+najbliższego punktu. Stąd otrzymujemy
+pełne granice, nie tylko granice po
+jednej ustalonej normalnej.
+Dla $t\downarrow0$ część różnicowa
+jest ograniczona przez $C\sqrt t$
+razy normę gęstości, a płaska przez
+połowę supremum gęstości na
+$[0,t]\times\Gamma$. Przy $\psi(0,\cdot)=0$
+obie zanikają, co kończy dowód.
+\end{proof}
+
+\section{Równanie Volterry w przestrzeni funkcji ciągłych}
+
+\begin{twierdzenie}[Rozwiązywalność i stabilność czasowego równania brzegowego]
+\label{rc:thm:heat-dirichlet-volterra}
+Dla $g\in C([0,T]\times\Gamma)$ z $g(0,\cdot)=0$
+istnieje jedyne $\psi\in C([0,T]\times\Gamma)$
+spełniające
+$-\tfrac12\psi+K_H\psi=g$.
+Rozwiązanie zależy w sposób ograniczony
+od danych względem normy supremum.
+Potencjał $D_H\psi$ wewnątrz $\Omega$
+jest jedynym rozwiązaniem równania ciepła
+w klasie $C([0,T]\times\overline\Omega)$,
+klasycznym wewnątrz dla $t>0$, z danymi
+brzegowymi $g$ i początkowymi zero.
+\end{twierdzenie}
+\begin{proof}
+Niech $E=C([0,T]\times\Gamma)$.
+Z \ref{rc:lem:heat-boundary-majorants}
+operator $K_H$ jest ograniczony na $E$.
+Ciągłość jego wartości otrzymujemy
+przez odcięcie $t-s<\varepsilon$,
+którego norma operatorowa jest
+$O(\sqrt\varepsilon)$, oraz jednostajną
+ciągłość jądra i gęstości dla $t-s\ge\varepsilon$.
+Stosujemy normę równoważną
+$\|\psi\|_b=\sup_{t,x}e^{-bt}|\psi(t,x)|$,
+gdzie $b>0$. Mamy
+\[
+ \|2K_H\psi\|_b\le
+ 2 C_T\|\psi\|_b\int_0^T
+          e^{-b\tau}\tau^{-1/2}\,\mathrm d\lambda_1(\tau)
+ \le 2C_T\sqrt{\pi/b}\,\|\psi\|_b.
+\]
+Dla $b>4\pi C_T^2$ liczba po prawej
+jest mniejsza od jeden. Twierdzenie
+Banacha o punkcie stałym dla
+$\psi\mapsto-2g+2K_H\psi$ daje jedyne
+rozwiązanie, a odejmując dwa równania
+otrzymujemy dla $q=2C_T\sqrt{\pi/b}<1$
+\[
+ \|\psi_1-\psi_2\|_\infty\le
+    \frac{2e^{bT}}{1-q}\|g_1-g_2\|_\infty.
+\]
+Podstawiając $t=0$ dostajemy
+$\psi(0,\cdot)=-2g(0,\cdot)=0$.
+Skok i rozwiązanie równania ciepła
+wynikają z \ref{rc:thm:heat-layer-traces}
+oraz \ref{rc:prop:heat-potential-solutions}.
+Dla jednoznaczności różnica rozwiązań
+ma zerowe dane. Dla rzeczywistej części
+różnicy $w$ funkcja $w-\varepsilon t$
+na dowolnym przedziale $[0,t_0]$, $t_0<T$,
+nie może osiągnąć dodatniego maksimum
+w obszarze dla $t>0$: pochodna czasowa
+w maksimum jest nieujemna (również
+od lewej w chwili końcowej), a operator
+Laplace'a jest niedodatni, podczas gdy
+$(\partial_t-\Delta)(w-\varepsilon t)
+=-\varepsilon$. Na brzegu parabolicznym
+funkcja jest niedodatnia. Stąd
+$w\le\varepsilon T$; stosujemy to samo
+do $-w$ i części urojonej oraz
+przechodzimy z $\varepsilon\downarrow0$,
+a następnie z $t_0\uparrow T$ przez ciągłość.
+\end{proof}
+
+\begin{wniosek}[Niejednorodne dane początkowe]
+\label{rc:cor:heat-initial-data}
+Dla $f\in C(\overline\Omega)$ i
+$g\in C([0,T]\times\Gamma)$ z
+$g(0,\cdot)=f|_\Gamma$ problem
+z danymi początkowymi $f$ ma jedno
+rozwiązanie w tej samej klasie.
+Dla dowolnego ciągłego przedłużenia
+$f_e$ na $\mathbb R^n$ o zwartym nośniku
+można wziąć
+\[
+ v(t,x)=\int_{\mathbb R^n}H_t(x-y)f_e(y)\,\mathrm d\lambda_n(y),
+ \qquad t>0 .
+\]
+Następnie $u=v+D_H\psi$, gdzie gęstość
+$\psi$ rozwiązuje równanie z
+\ref{rc:thm:heat-dirichlet-volterra}
+dla danych $g-v|_\Gamma$.
+\end{wniosek}
+\begin{proof}
+Przedłużenie istnieje z \atlasref{GT-05::thm:topog-tietze}{twierdzenia Tietzego o przedłużeniu}
+(osobno dla części rzeczywistej i urojonej) po przedłużeniu na domkniętą
+kulę zawierającą $\overline\Omega$ we wnętrzu
+i pomnożeniu przez ciągłą funkcję równą jeden
+na $\overline\Omega$, o nośniku we wnętrzu kuli.
+Poza kulą przedłużamy iloczyn zerem.
+Różniczkowanie splotu dla $t>0$
+jest usprawiedliwione przez zwarty
+nośnik, a $\partial_t H_t=\Delta H_t$.
+Wartość początkowa jest $f_e$:
+jądro ma całkę jeden, a jego masa
+poza każdą ustaloną kulą dąży
+do zera po podstawieniu $z=\sqrt t\,w$.
+Jednostajna ciągłość $f_e$ daje
+jednostajną zbieżność splotu do $f_e$.
+Dane $g-v|_\Gamma$ są więc ciągłe
+i znikają w czasie zero. Stosujemy
+poprzednie twierdzenie i dodajemy $v$.
+Niezależność od przedłużenia wynika
+z jednoznaczności.
+\end{proof}
+
+\section{Model płaski i pamięć}
+
+\begin{przyklad}[Odpowiedź półprzestrzeni na skok danych]
+\label{rc:ex:heat-halfspace-step}
+W półprzestrzeni $x_n>0$ z danymi
+niezależnymi od zmiennych stycznych
+i równymi jeden dla $t>0$ rozwiązanie
+gaśnie w czasie zero w każdym punkcie
+wewnętrznym, lecz dane są niezgodne
+w narożu czasoprzestrzennym.
+Normalna zewnętrzna półprzestrzeni wynosi $-e_n$,
+a więc dla danych jeden wybieramy gęstość $-2$.
+Z płaskiego rachunku w
+\ref{rc:thm:heat-layer-traces},
+uwzględniając czynnik dwa, dostajemy
+\[
+ u(t,x)=\frac{2}{\sqrt\pi}
+          \int_{x_n/(2\sqrt t)}^\infty e^{-v^2}\,\mathrm d\lambda_1(v) .
+\]
+Istotnie, pochodne jawnego wzoru
+spełniają $\partial_tu=\partial_{x_n}^2u$,
+ślad dla $t>0$ wynosi jeden, a granica
+przy $t\downarrow0$ dla $x_n>0$ jest zero.
+Dla ustalonej odległości $a$ od brzegu
+profil zależy od ilorazu $a/\sqrt t$:
+jest to przykład pamięci rozłożonej
+w czasie, a nie odpowiedzi chwilowej.
+\end{przyklad}
+
+
+\clearpage
+\begin{figure}[!ht]
+\centering
+\begin{tikzpicture}[x=1.6cm,y=3.0cm,font=\small]
+\draw[gray!25] (0,0) grid[xstep=1,ystep=.25] (4,1);
+\draw[->] (0,0) -- (4.4,0) node[right] {$x_n$};
+\draw[->] (0,0) -- (0,1.14) node[above] {$u$};
+\foreach \x in {1,2,3,4}{\draw (\x,0)--++(0,-.015) node[below] {\x};}
+\foreach \y/\lab in {.25/{\frac14},.5/{\frac12},.75/{\frac34},1/1}
+{\draw (0,\y)--++(-.05,0) node[left] {$\lab$};}
+\draw[thick,blue!75!black] plot coordinates {(0.00,1.0000000) (0.05,0.9436280) (0.10,0.8875371) (0.15,0.8320040) (0.20,0.7772974) (0.25,0.7236736) (0.30,0.6713732) (0.35,0.6206179) (0.40,0.5716076) (0.45,0.5245183) (0.50,0.4795001) (0.55,0.4366766) (0.60,0.3961439) (0.65,0.3579707) (0.70,0.3221988) (0.75,0.2888444) (0.80,0.2578990) (0.85,0.2293319) (0.90,0.2030918) (0.95,0.1791092) (1.00,0.1572992) (1.05,0.1375639) (1.10,0.1197949) (1.15,0.1038762) (1.20,0.0896860) (1.25,0.0770999) (1.30,0.0659921) (1.35,0.0562378) (1.40,0.0477149) (1.45,0.0403050) (1.50,0.0338949) (1.55,0.0283773) (1.60,0.0236516) (1.65,0.0196244) (1.70,0.0162095) (1.75,0.0133283) (1.80,0.0109095) (1.85,0.0088890) (1.90,0.0072096) (1.95,0.0058207) (2.00,0.0046777) (2.05,0.0037419) (2.10,0.0029795) (2.15,0.0023614) (2.20,0.0018628) (2.25,0.0014627) (2.30,0.0011432) (2.35,0.0008893) (2.40,0.0006885) (2.45,0.0005306) (2.50,0.0004070) (2.55,0.0003107) (2.60,0.0002360) (2.65,0.0001785) (2.70,0.0001343) (2.75,0.0001006) (2.80,0.0000750) (2.85,0.0000557) (2.90,0.0000411) (2.95,0.0000302) (3.00,0.0000221) (3.05,0.0000161) (3.10,0.0000116) (3.15,0.0000084) (3.20,0.0000060) (3.25,0.0000043) (3.30,0.0000031) (3.35,0.0000022) (3.40,0.0000015) (3.45,0.0000011) (3.50,0.0000007) (3.55,0.0000005) (3.60,0.0000004) (3.65,0.0000002) (3.70,0.0000002) (3.75,0.0000001) (3.80,0.0000001) (3.85,0.0000001) (3.90,0.0000000) (3.95,0.0000000) (4.00,0.0000000)};
+\draw[thick,teal!75!black,dashed] plot coordinates {(0.00,1.0000000) (0.05,0.9717964) (0.10,0.9436280) (0.15,0.9155300) (0.20,0.8875371) (0.25,0.8596838) (0.30,0.8320040) (0.35,0.8045311) (0.40,0.7772974) (0.45,0.7503347) (0.50,0.7236736) (0.55,0.6973437) (0.60,0.6713732) (0.65,0.6457894) (0.70,0.6206179) (0.75,0.5958831) (0.80,0.5716076) (0.85,0.5478128) (0.90,0.5245183) (0.95,0.5017419) (1.00,0.4795001) (1.05,0.4578074) (1.10,0.4366766) (1.15,0.4161190) (1.20,0.3961439) (1.25,0.3767591) (1.30,0.3579707) (1.35,0.3397830) (1.40,0.3221988) (1.45,0.3052194) (1.50,0.2888444) (1.55,0.2730720) (1.60,0.2578990) (1.65,0.2433210) (1.70,0.2293319) (1.75,0.2159249) (1.80,0.2030918) (1.85,0.1908233) (1.90,0.1791092) (1.95,0.1679385) (2.00,0.1572992) (2.05,0.1471788) (2.10,0.1375639) (2.15,0.1284407) (2.20,0.1197949) (2.25,0.1116118) (2.30,0.1038762) (2.35,0.0965728) (2.40,0.0896860) (2.45,0.0832003) (2.50,0.0770999) (2.55,0.0713690) (2.60,0.0659921) (2.65,0.0609535) (2.70,0.0562378) (2.75,0.0518299) (2.80,0.0477149) (2.85,0.0438780) (2.90,0.0403050) (2.95,0.0369818) (3.00,0.0338949) (3.05,0.0310309) (3.10,0.0283773) (3.15,0.0259215) (3.20,0.0236516) (3.25,0.0215563) (3.30,0.0196244) (3.35,0.0178455) (3.40,0.0162095) (3.45,0.0147069) (3.50,0.0133283) (3.55,0.0120653) (3.60,0.0109095) (3.65,0.0098532) (3.70,0.0088890) (3.75,0.0080099) (3.80,0.0072096) (3.85,0.0064817) (3.90,0.0058207) (3.95,0.0052210) (4.00,0.0046777)};
+\draw[thick,red!75!black,dash dot] plot coordinates {(0.00,1.0000000) (0.05,0.9858960) (0.10,0.9717964) (0.15,0.9577056) (0.20,0.9436280) (0.25,0.9295680) (0.30,0.9155300) (0.35,0.9015182) (0.40,0.8875371) (0.45,0.8735909) (0.50,0.8596838) (0.55,0.8458201) (0.60,0.8320040) (0.65,0.8182396) (0.70,0.8045311) (0.75,0.7908823) (0.80,0.7772974) (0.85,0.7637803) (0.90,0.7503347) (0.95,0.7369646) (1.00,0.7236736) (1.05,0.7104654) (1.10,0.6973437) (1.15,0.6843118) (1.20,0.6713732) (1.25,0.6585314) (1.30,0.6457894) (1.35,0.6331506) (1.40,0.6206179) (1.45,0.6081945) (1.50,0.5958831) (1.55,0.5836866) (1.60,0.5716076) (1.65,0.5596489) (1.70,0.5478128) (1.75,0.5361019) (1.80,0.5245183) (1.85,0.5130643) (1.90,0.5017419) (1.95,0.4905533) (2.00,0.4795001) (2.05,0.4685843) (2.10,0.4578074) (2.15,0.4471710) (2.20,0.4366766) (2.25,0.4263255) (2.30,0.4161190) (2.35,0.4060581) (2.40,0.3961439) (2.45,0.3863773) (2.50,0.3767591) (2.55,0.3672900) (2.60,0.3579707) (2.65,0.3488015) (2.70,0.3397830) (2.75,0.3309153) (2.80,0.3221988) (2.85,0.3136335) (2.90,0.3052194) (2.95,0.2969564) (3.00,0.2888444) (3.05,0.2808830) (3.10,0.2730720) (3.15,0.2654108) (3.20,0.2578990) (3.25,0.2505360) (3.30,0.2433210) (3.35,0.2362532) (3.40,0.2293319) (3.45,0.2225562) (3.50,0.2159249) (3.55,0.2094372) (3.60,0.2030918) (3.65,0.1968876) (3.70,0.1908233) (3.75,0.1848976) (3.80,0.1791092) (3.85,0.1734566) (3.90,0.1679385) (3.95,0.1625532) (4.00,0.1572992)};
+
+\draw[thick,blue!75!black] (2.65,.90)--(3.13,.90) node[right,black] {$t=1/4$};
+\draw[thick,teal!75!black,dashed] (2.65,.79)--(3.13,.79) node[right,black] {$t=1$};
+\draw[thick,red!75!black,dash dot] (2.65,.68)--(3.13,.68) node[right,black] {$t=4$};
+\end{tikzpicture}
+\caption{Profil odpowiedzi półprzestrzeni na skok danych
+brzegowych. Większy czas oznacza głębszą penetrację;
+krzywe są przybliżonym wykresem jawnego wzoru
+z przykładu \ref{rc:ex:heat-halfspace-step}.}
+\label{rc:fig:heat-halfspace-profiles}
+\end{figure}
+
+\begin{stwierdzenie}[Oszacowanie odpowiedzi układu z pamięcią]
+\label{rc:prop:operator-memory-stability}
+Niech $E_0$ będzie przestrzenią Banacha,
+a $L:(0,T]\to\mathcal L(E_0)$ ciągłym
+w normie jądrem operatorowym z
+$\|L(\tau)\|\le M\tau^{-\alpha}$,
+$0<\alpha<1$. Dla $f\in C([0,T];E_0)$
+równanie pamięci
+\[
+ u(t)=f(t)+\int_0^t L(t-s)u(s)\,\mathrm d\lambda_1(s)
+\]
+(z całką Bochnera względem $\lambda_1$)
+ma jedno ciągłe rozwiązanie. Dla
+$M\Gamma(1-\alpha)b^{\alpha-1}<1$
+stała zależności od danych w normie
+supremum nie przekracza
+$e^{bT}/(1-M\Gamma(1-\alpha)b^{\alpha-1})$.
+\end{stwierdzenie}
+\begin{proof}
+Obcięcie całki dla $t-s<\varepsilon$
+daje normę co najwyżej
+$M\varepsilon^{1-\alpha}/(1-\alpha)$,
+więc całka jest dobrze określona
+i daje funkcję ciągłą w czasie jako
+jednostajna granica ciągłych całek
+obciętych. Norma ważona $e^{-bt}$
+daje oszacowanie operatora przez
+\[
+ M\int_0^\infty e^{-b\tau}\tau^{-\alpha}\,\mathrm d\lambda_1(\tau)
+     =M b^{\alpha-1}\Gamma(1-\alpha).
+\]
+Z podstawienia $v=b\tau$ wynika
+ostatnia równość z definicji funkcji
+gamma Eulera. Granica dąży do zera
+przy $b\to\infty$. Argument kontrakcji
+z poprzedniego twierdzenia daje
+istnienie i jednoznaczność oraz
+podaną stałą po przejściu od normy
+ważonej do supremum. Nie zakładamy
+komutowania operatorów $L(\tau)$.
+\end{proof}

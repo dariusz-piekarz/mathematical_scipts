@@ -1,0 +1,922 @@
+\chapter{Filtracja Kalmana}
+\label{ch:ts16-kalman}
+\index{filtr Kalmana}
+\index{estymacja stanu}
+\index{innowacja}
+\index{kowariancja błędu}
+
+\noindent\textbf{Cel rozdziału.}
+Obserwator stanu z Rozdziału~\ref{ch:ts09-separation}
+został skonstruowany dla deterministycznego równania stanu.
+Przy losowym szumie pomiaru i zakłóceniach należy określić
+kryterium jakości estymacji, w tym wpływ obu rodzajów
+szumu. Wyprowadzimy filtr Kalmana z własności rzutu
+ortogonalnego i warunkowego rozkładu gaussowskiego,
+udowodnimy rekurencje kowariancji oraz ich związek
+z równaniem Riccatiego.
+
+\section{Model probabilistyczny i kryterium estymacji}
+\label{sec:ts16-model}
+
+Ustalmy przestrzeń probabilistyczną
+\((\Omega,\mathcal F,\mathbb P)\).
+W całym rozdziale wektory losowe są rzeczywiste;
+\(\mathbb E\) oznacza wartość oczekiwaną względem
+\(\mathbb P\), a \(\operatorname{Cov}(X,Y)\) dla
+wektorów całkowalnych z kwadratem oznacza
+\[
+ \operatorname{Cov}(X,Y)=
+ \mathbb E[(X-\mathbb EX)(Y-\mathbb EY)^T].
+\]
+Dla \(X=Y\) piszemy \(\operatorname{Cov}(X)\).
+Warunkowe wartości oczekiwane wektorów i macierzy
+definiujemy współczynnikowo.
+
+Rozważmy dyskretny układ
+\begin{equation}
+ x_{k+1}=Ax_k+Bu_k+w_k,\qquad
+ y_k=Cx_k+v_k,
+ \label{eq:ts16-model}
+\end{equation}
+gdzie \(A\in\mathbb R^{n\times n}\),
+\(B\in\mathbb R^{n\times m}\),
+\(C\in\mathbb R^{p\times n}\).
+Wektory \(x_k,w_k\in\mathbb R^n\),
+\(u_k\in\mathbb R^m\), \(y_k,v_k\in\mathbb R^p\)
+są zmiennymi losowymi. Przyjmujemy \(n,m,p\ge1\).
+Znany bezpośredni człon \(Du\) można odjąć od pomiaru
+przed estymacją, o ile odpowiednia wartość wejścia
+jest znana przed wykonaniem pomiaru.
+
+\begin{definicja}[Dyskretny model liniowo-gaussowski]
+\label{def:ts16-gaussian-model}
+Zakładamy, że wektory
+\[
+ x_0,\ w_0,w_1,\ldots,\ v_0,v_1,\ldots
+\]
+są wspólnie niezależne, o rozkładach gaussowskich
+\[
+ x_0\sim\mathcal N(\overline x_0,P_0^-),\qquad
+ w_k\sim\mathcal N(0,Q),\qquad
+ v_k\sim\mathcal N(0,R),
+\]
+gdzie \(P_0^-,Q\in\mathbb R^{n\times n}\) są symetryczne
+i nieujemnie określone, a
+\(R\in\mathbb R^{p\times p}\) jest symetryczna i dodatnio
+określona. Dopuszczamy zdegenerowane rozkłady gaussowskie
+stanu początkowego i szumu stanu.
+Informację z pomiarów do kroku \(k\) oznaczamy
+\(\mathcal Y_k=\sigma(y_0,\ldots,y_k)\),
+a \(\mathcal Y_{-1}\) jest trywialnym \(\sigma\)-ciałem.
+Sterowanie \(u_k\) jest \(\mathcal Y_k\)-mierzalne
+i całkowalne z kwadratem. W szczególności może być
+deterministyczne albo może zależeć od dotychczasowych
+pomiarów; jego wartość jest znana estymatorowi
+przy predykcji do kroku \(k+1\).
+\end{definicja}
+
+Przez niezależność całej rodziny rozumiemy niezależność
+każdej jej skończonej podrodziny. Szum stanu \(w_k\)
+działa po pomiarze \(y_k\). Równania definiują kolejno
+\(y_k,u_k,x_{k+1}\), bez niejawnej pętli algebraicznej.
+Z założeń i indukcji wszystkie występujące wektory
+stanu i pomiaru należą do \(L^2\).
+
+\begin{definicja}[Predykcja i filtracja]
+\label{def:ts16-estimates}
+Dla \(k\ge0\) oznaczmy
+\[
+ \widehat x_k^-=\mathbb E[x_k\mid\mathcal Y_{k-1}],
+ \qquad
+ \widehat x_k^+=\mathbb E[x_k\mid\mathcal Y_k].
+\]
+Pierwszą nazywamy predykcją przed pomiarem \(y_k\),
+drugą estymatą filtrowaną po tym pomiarze.
+Odpowiednie błędy są równe
+\(e_k^-=x_k-\widehat x_k^-\),
+\(e_k^+=x_k-\widehat x_k^+\).
+Ich macierze kowariancji oznaczamy \(P_k^-\) i \(P_k^+\).
+\end{definicja}
+
+Warunkowa wartość oczekiwana jest rzutem ortogonalnym
+w \(L^2\), co omówiono w
+\atlasref{P1-10::ch:condexp}{rozdziale o warunkowej
+wartości oczekiwanej i rzutach ortogonalnych} (P1-10).
+Dla dowolnego wektora \(X\in L^2\), pod-\(\sigma\)-ciała
+\(\mathcal G\) i estymaty \(Z\in L^2\)
+\(\mathcal G\)-mierzalnej zachodzi
+\[
+ \mathbb E\|X-Z\|^2
+ =\mathbb E\|X-\mathbb E[X\mid\mathcal G]\|^2+
+   \mathbb E\|\mathbb E[X\mid\mathcal G]-Z\|^2 .
+\]
+Stosujemy skalarną identyczność rzutu do każdej
+współrzędnej i sumujemy. W szczególności warunkowa
+wartość oczekiwana jest jedyną (z dokładnością do
+równości prawie na pewno) estymatą o minimalnym
+błędzie średniokwadratowym w klasie wszystkich
+wektorów \(\mathcal G\)-mierzalnych o skończonej
+drugiej chwili.
+
+\section{Korekcja liniowa i rozkład gaussowski}
+\label{sec:ts16-linear-estimation}
+
+\begin{lemat}[Najlepsza liniowa korekcja estymaty]
+\label{lem:ts16-correction}
+Niech \(e\in L^2(\Omega;\mathbb R^n)\) i
+\(v\in L^2(\Omega;\mathbb R^p)\) będą wycentrowane
+i nieskorelowane, o macierzach kowariancji
+\(P\ge0\) oraz \(R>0\). Niech \(\eta=Ce+v\),
+\[
+ S=CPC^T+R,\qquad K=PC^TS^{-1}.
+\]
+Macierz \(S\) jest dodatnio określona.
+Wśród wszystkich \(L\in\mathbb R^{n\times p}\)
+macierz kowariancji błędu \(e-L\eta\)
+jest minimalizowana w porządku Loewnera dokładnie
+dla \(L=K\), a wtedy
+\[
+ P^+=P-PC^TS^{-1}CP
+     =(I_n-KC)P(I_n-KC)^T+KRK^T\ge0 .
+\]
+Ponadto \(e-K\eta\) i \(\eta\) są nieskorelowane.
+\end{lemat}
+\begin{proof}
+Dla niezerowego \(z\in\mathbb R^p\) mamy
+\(z^TSz=(C^Tz)^TP(C^Tz)+z^TRz>0\),
+co uzasadnia istnienie \(S^{-1}\).
+Z założeń o centrowaniu i braku korelacji wynikają
+\(\operatorname{Cov}(\eta)=S\) i
+\(\operatorname{Cov}(e,\eta)=PC^T\).
+Dla dowolnego \(L\) rozwinięcie kowariancji daje
+\[
+ \operatorname{Cov}(e-L\eta)
+ =P-LCP-PC^TL^T+LSL^T.
+\]
+Uzupełniamy do kwadratu, korzystając z
+\(KS=PC^T\):
+\[
+ \operatorname{Cov}(e-L\eta)=
+ P-PC^TS^{-1}CP+(L-K)S(L-K)^T .
+\]
+Ostatni składnik jest nieujemnie określony.
+Jest zerowy dokładnie dla \(L=K\), gdyż
+\(S>0\). Daje to minimalność i jednoznaczność
+również dla kryterium śladu, czyli całkowitego
+błędu średniokwadratowego \(\mathbb E\|e-L\eta\|^2\).
+Dla \(L=K\) mamy
+\(e-K\eta=(I_n-KC)e-Kv\), co przez brak korelacji
+\(e,v\) daje drugą postać kowariancji.
+Na koniec
+\[
+ \operatorname{Cov}(e-K\eta,\eta)=PC^T-KS=0 .
+\]
+\end{proof}
+
+Druga postać kowariancji \(P^+\), jako suma dwóch
+nieujemnych form, nazywana jest postacią Josepha.
+W dokładnej arytmetyce jest identyczna z pierwszą.
+W obliczeniach numerycznych pozwala zapisywać
+kowariancję bez bezpośredniego odejmowania dwóch
+dużych, bliskich macierzy, lecz sama nie gwarantuje
+braku błędów zaokrągleń.
+
+\begin{wniosek}[Korekcja gaussowska]
+\label{cor:ts16-gaussian-update}
+Jeżeli w Lemacie~\ref{lem:ts16-correction} wektory \(e,v\)
+są łącznie gaussowskie, to
+\[
+ \mathbb E[e\mid\sigma(\eta)]=K\eta,
+ \qquad e-K\eta\sim\mathcal N(0,P^+)
+\]
+i reszta \(e-K\eta\) jest niezależna od \(\eta\).
+\end{wniosek}
+\begin{proof}
+Para wektorów \((e-K\eta,\eta)\) jest liniowym
+obrazem wspólnie gaussowskiego wektora \((e,v)\),
+więc jest wspólnie gaussowska. Jej kowariancja
+między blokami znika z poprzedniego lematu.
+Funkcja charakterystyczna wycentrowanego wektora
+gaussowskiego o kowariancji blokowo diagonalnej
+rozpada się na iloczyn funkcji charakterystycznych
+dwóch bloków, co daje niezależność (również gdy
+kowariancja pierwszego bloku jest osobliwa).
+Zatem
+\(\mathbb E[e-K\eta\mid\sigma(\eta)]=0\).
+Pozostały składnik \(K\eta\) jest mierzalny względem
+\(\sigma(\eta)\), więc dostajemy żądaną wartość oczekiwaną
+i podany rozkład reszty.
+\end{proof}
+
+\section{Rekurencje dyskretnego filtru Kalmana}
+\label{sec:ts16-filter}
+
+\begin{twierdzenie}[Dyskretny filtr Kalmana]
+\label{thm:ts16-filter}
+W modelu z Definicji~\ref{def:ts16-gaussian-model}
+predykcja początkowa i jej kowariancja wynoszą
+\(\widehat x_0^-=\overline x_0\) i \(P_0^-\).
+Dla każdego \(k\ge0\) następująca rekurencja wyznacza
+estymaty z Definicji~\ref{def:ts16-estimates}:
+\begin{equation}
+ \begin{aligned}
+ \eta_k&=y_k-C\widehat x_k^-,&
+ S_k&=CP_k^-C^T+R,\\
+ K_k&=P_k^-C^TS_k^{-1},&
+ \widehat x_k^+&=\widehat x_k^-+K_k\eta_k,\\
+ P_k^+&=P_k^--P_k^-C^TS_k^{-1}CP_k^-,&&\\
+ \widehat x_{k+1}^-&=A\widehat x_k^++Bu_k,&
+ P_{k+1}^-&=AP_k^+A^T+Q .
+ \end{aligned}
+ \label{eq:ts16-kalman}
+\end{equation}
+Macierze kowariancji są deterministyczne
+i nieujemnie określone, wszystkie \(S_k\) są dodatnio
+określone. Ponadto \(e_k^-\) jest niezależny od
+\(\mathcal Y_{k-1}\), a \(e_k^+\) jest niezależny od
+\(\mathcal Y_k\); oba są wycentrowanymi wektorami
+gaussowskimi o podanych kowariancjach.
+\end{twierdzenie}
+\begin{proof}
+Dla \(k=0\) trywialna informacja daje
+\(\widehat x_0^-=\overline x_0\); reszta
+\(e_0^-=x_0-\overline x_0\) spełnia wszystkie
+założenia indukcyjne.
+Załóżmy, że dla pewnego \(k\ge0\)
+\(\widehat x_k^-\) jest \(\mathcal Y_{k-1}\)-mierzalna,
+\(e_k^-\) jest gaussowski o średniej 0 i kowariancji
+\(P_k^-\) oraz niezależny od \(\mathcal Y_{k-1}\).
+Wtedy
+\[
+ \eta_k=y_k-C\widehat x_k^-=Ce_k^-+v_k.
+\]
+Wektor \(v_k\) jest niezależny od całej wcześniejszej
+informacji i od \(e_k^-\). Istotnie rekursja
+równań stanu i mierzalność sterowań względem
+wcześniejszych obserwacji pokazują, że
+\(\mathcal Y_{k-1}\) oraz \(x_k\) zależą jedynie od
+\(x_0\), \(w_0,\ldots,w_{k-1}\) i
+\(v_0,\ldots,v_{k-1}\) (dla \(k=0\) odpowiednie
+listy są puste). Te zmienne są niezależne od \(v_k\).
+W połączeniu z założeniem indukcyjnym daje to
+niezależność wspólnego wektora \((e_k^-,v_k)\)
+od \(\mathcal Y_{k-1}\).
+
+Z Lematu~\ref{lem:ts16-correction} i
+Wniosku~\ref{cor:ts16-gaussian-update} dostajemy
+wycentrowaną resztę
+\(d_k=e_k^--K_k\eta_k\) o rozkładzie
+\(\mathcal N(0,P_k^+)\), niezależną od \(\eta_k\).
+Para \((d_k,\eta_k)\) jako funkcja
+\((e_k^-,v_k)\) jest niezależna od \(\mathcal Y_{k-1}\).
+Z obu niezależności wynika, że \(d_k\) jest niezależny
+od \(\sigma(\mathcal Y_{k-1},\eta_k)\): dla zdarzeń
+mierzalnych względem \(d_k\), \(\eta_k\) i
+\(\mathcal Y_{k-1}\) prawdopodobieństwo przecięcia
+trzech czynników się rozkłada, a twierdzenie
+o klasie monotonicznej rozszerza to na generowane
+\(\sigma\)-ciało. Ponieważ
+\(y_k=\eta_k+C\widehat x_k^-\), a \(\widehat x_k^-\)
+jest \(\mathcal Y_{k-1}\)-mierzalna,
+\(\sigma(\mathcal Y_{k-1},\eta_k)=\mathcal Y_k\).
+W konsekwencji rozkład
+\(x_k=\widehat x_k^-+K_k\eta_k+d_k\)
+daje warunkową wartość oczekiwaną
+\(\widehat x_k^+=\widehat x_k^-+K_k\eta_k\)
+i resztę \(e_k^+=d_k\) o wymaganych własnościach.
+
+Kolejny stan spełnia
+\[
+ x_{k+1}=A\widehat x_k^++Bu_k+Ae_k^++w_k.
+\]
+Pierwsze dwa składniki są \(\mathcal Y_k\)-mierzalne.
+Szum \(w_k\) jest niezależny od \((e_k^+,\mathcal Y_k)\)
+na mocy niezależności szumów i opisanej wyżej
+zależności od wcześniejszych zmiennych.
+Dlatego \(Ae_k^++w_k\) jest wycentrowanym wektorem
+gaussowskim niezależnym od \(\mathcal Y_k\), o kowariancji
+\(AP_k^+A^T+Q\).
+Warunkowa wartość oczekiwana daje predykcję,
+a ten ostatni wektor jest jej błędem.
+Wszystkie macierze kowariancji są deterministyczne
+przez rekurencję, a ich nieujemna określoność wynika
+z Lematu~\ref{lem:ts16-correction} i dodania \(Q\ge0\).
+Indukcja jest zakończona.
+\end{proof}
+
+Powyższy dowód nie zakłada, że pomiary i stan przy
+nieliniowym sterowaniu zależnym od dotychczasowych
+obserwacji są łącznie gaussowskie. Kluczowe jest
+gaussowskie i niezależne od informacji zachowanie
+błędów, mimo że same estymaty mogą zależeć od pomiarów
+w sposób nieliniowy.
+
+\begin{wniosek}[Warunkowa kowariancja i innowacje]
+\label{cor:ts16-innovations}
+W modelu liniowo-gaussowskim warunkowe macierze
+kowariancji błędów są równe
+\[
+ \mathbb E[e_k^- (e_k^-)^T\mid\mathcal Y_{k-1}]=P_k^-,
+ \qquad
+ \mathbb E[e_k^+ (e_k^+)^T\mid\mathcal Y_k]=P_k^+ .
+\]
+Wektory innowacji \(\eta_0,\eta_1,\ldots\) są niezależne,
+\(\eta_k\sim\mathcal N(0,S_k)\).
+\end{wniosek}
+\begin{proof}
+Pierwsze dwie identyczności wynikają z niezależności
+błędów od odpowiednich \(\sigma\)-ciał.
+W dowodzie Twierdzenia~\ref{thm:ts16-filter}
+wykazaliśmy, że \(\eta_k=Ce_k^-+v_k\) jest
+wycentrowana, gaussowska, o kowariancji \(S_k\)
+i niezależna od \(\mathcal Y_{k-1}\).
+Wszystkie wcześniejsze innowacje są \(\mathcal Y_{k-1}\)-mierzalne.
+Indukcja względem \(k\) daje niezależność dowolnej
+skończonej podrodziny innowacji.
+\end{proof}
+
+\begin{przyklad}[Filtracja stałej wielkości z zakłóceniem pomiaru]
+\label{prz:ts16-static}
+Niech \(x_{k+1}=x_k\), \(y_k=x_k+v_k\),
+\(x_0\sim\mathcal N(m_0,p_0)\) z \(p_0>0\), a
+\(v_k\sim\mathcal N(0,r)\), \(r>0\), są niezależne
+od siebie i od \(x_0\).
+Wtedy \(Q=0\), \(A=C=1\),
+\(P_k^+=rP_k^-/(r+P_k^-)\), \(P_{k+1}^-=P_k^+\).
+Po odwróceniu dodatnich liczb mamy
+\[
+ (P_k^+)^{-1}=(P_k^-)^{-1}+r^{-1}.
+\]
+Indukcyjnie po \(k+1\) pomiarach
+\[
+ P_k^+=\left(p_0^{-1}+(k+1)r^{-1}\right)^{-1},
+ \qquad
+ \widehat x_k^+=P_k^+
+ \left(p_0^{-1}m_0+r^{-1}\sum_{j=0}^k y_j\right).
+\]
+Drugi wzór wynika indukcyjnie z
+\(\widehat x_k^+=(r\widehat x_k^-+P_k^-y_k)/(r+P_k^-)\).
+Kowariancja maleje do zera, a estymata jest ważoną
+średnią informacji początkowej i kolejnych pomiarów.
+\end{przyklad}
+
+\section{Brak gaussowskości i najlepsza estymacja afiniczna}
+\label{sec:ts16-affine}
+
+Optymalność względem wszystkich estymat nieliniowych
+wymaga wcześniejszego argumentu probabilistycznego.
+Dla szumów niegaussowskich można mimo to udowodnić
+optymalność rekurencji w klasie estymat afinicznych.
+
+\begin{twierdzenie}[Estymator afiniczny o minimalnym błędzie średniokwadratowym]
+\label{thm:ts16-affine}
+Rozważmy model \eqref{eq:ts16-model} z deterministycznym
+ciągiem sterowań. Zamiast gaussowskości załóżmy tylko,
+że rodzina \(x_0,w_k,v_k\) składa się z wektorów
+całkowalnych z kwadratem, parami nieskorelowanych,
+o średnich i kowariancjach z
+Definicji~\ref{def:ts16-gaussian-model}.
+Rozpocznijmy od \(\widehat x_0^-=\mathbb E x_0\).
+Wówczas rekurencja \eqref{eq:ts16-kalman} wyznacza
+w każdym kroku jedyną w \(L^2\) estymatę wektorową
+o minimalnej macierzy drugich momentów błędu
+(i minimalnym błędzie średniokwadratowym) w klasie funkcji afinicznych
+dotychczasowych obserwacji.
+Nie musi ona być warunkową wartością oczekiwaną.
+\end{twierdzenie}
+\begin{proof}
+Po odjęciu średnich rozważamy przestrzeń rozpiętą
+przez wszystkie współrzędne wycentrowanych pomiarów
+do kroku \(k\). Jest to skończenie wymiarowa,
+domknięta podprzestrzeń skalarnego \(L^2\).
+Najlepszy estymator afiniczny każdego składnika
+stanu odpowiada rzutowi jego wycentrowanej zmiennej
+na tę podprzestrzeń i dodaniu średniej.
+
+Udowodnimy indukcyjnie, że błędy rekurencji mają średnią
+zero, a \(e_k^-\) jest nieskorelowany ze wszystkimi
+wcześniejszymi pomiarami. Dla \(k=0\) jest to oczywiste.
+W modelu z deterministycznym wejściem każdy stan,
+pomiar i predykcja zależą afinicznie od odpowiednich
+skończonych rodzin pierwotnych zmiennych losowych.
+Z założenia o wzajemnym braku korelacji \(v_k\) jest
+nieskorelowany z wcześniejszymi obserwacjami i z \(e_k^-\).
+Stąd \(\eta_k=Ce_k^-+v_k\) jest nieskorelowana
+z wcześniejszymi obserwacjami.
+Lemat~\ref{lem:ts16-correction} dowodzi, że reszta
+\(e_k^+=e_k^--K_k\eta_k\) jest nieskorelowana
+z \(\eta_k\), a zatem również ze wszystkimi pomiarami
+do kroku \(k\), bo \(y_k=\eta_k+C\widehat x_k^-\)
+i \(\widehat x_k^-\) jest afiniczna względem
+wcześniejszych pomiarów.
+Predykowany błąd \(Ae_k^++w_k\) jest nieskorelowany
+z pomiarami do kroku \(k\), ponieważ w szczególności
+\(w_k\) nie koreluje z nimi. Daje to indukcję, a
+brak korelacji odpowiednich składników daje
+dokładnie rekurencje kowariancji.
+
+Wreszcie każda inna estymata afiniczna stanu
+różni się od \(\widehat x_k^+\) o wektor \(d\)
+afiniczny względem obserwacji. Błąd \(e_k^+\)
+ma średnią 0, więc \(\mathbb E[e_k^+d^T]=0\).
+Zatem
+\[
+ \mathbb E[(e_k^+-d)(e_k^+-d)^T]
+ =P_k^++\mathbb E[dd^T].
+\]
+Ostatni składnik jest nieujemnie określony
+i znika dokładnie wtedy, gdy \(d=0\) prawie na pewno
+(co wynika z jego śladu).
+To potwierdza minimalność i jednoznaczność
+estymowanej zmiennej losowej; współczynniki
+reprezentacji afinicznej mogą nie być jednoznaczne,
+jeśli obserwacje są liniowo zależne. Sama kowariancja
+błędu nie karze stałego obciążenia; dlatego w klasie
+wszystkich estymat minimalizujemy macierz drugich
+momentów błędu, nie tylko jego kowariancję.
+\end{proof}
+
+\begin{przyklad}[Nieliniowa średnia warunkowa]
+\label{prz:ts16-nongauss}
+Niech \(x\) i \(v\) będą niezależne,
+\(\mathbb P(x=1)=\mathbb P(x=-1)=1/2\) oraz
+\(\mathbb P(v=2)=\mathbb P(v=-2)=1/2\).
+Obserwujemy \(y=x+v\). Wtedy \(P=1,R=4,C=1\),
+a najlepsza estymata afiniczna to \(\widehat x=y/5\)
+z błędem średniokwadratowym \(4/5\).
+Jednak cztery możliwe wartości \(y=3,1,-1,-3\)
+jednoznacznie określają \(x\): przy \(y=3,-1\)
+mamy \(x=1\), a przy \(y=1,-3\) mamy \(x=-1\).
+Estymata warunkowa ma więc zerowy błąd i nie jest
+funkcją afiniczną \(y\). To ilustruje, dlaczego
+gaussowskość była istotna dla ogólnej optymalności
+poprzedniego twierdzenia.
+\end{przyklad}
+
+\section{Stacjonarne równanie Riccatiego i dualność}
+\label{sec:ts16-steady}
+
+Eliminując kowariancję po korekcji z obu równań
+kowariancji filtru, otrzymujemy rekurencję dla
+kowariancji predykcji
+\[
+ P_{k+1}^-=\mathcal T(P_k^-),\qquad
+ \mathcal T(P)=APA^T+Q-APC^T(CPC^T+R)^{-1}CPA^T.
+\]
+Punkty stałe tej funkcji spełniają stacjonarne
+równanie Riccatiego dla filtru. Jest ono dualne
+do równania Riccatiego sterowania.
+
+\begin{twierdzenie}[Istnienie i zbieżność stacjonarnej kowariancji]
+\label{thm:ts16-steady}
+Załóżmy, że macierze \(A,C,Q,R\) są stałe,
+\(Q\ge0\), \(R>0\), para \((C,A)\) jest wykrywalna
+w czasie dyskretnym, a para \((A,Q^{1/2})\) jest
+stabilizowalna w czasie dyskretnym.
+Przez \(Q^{1/2}\) rozumiemy symetryczny nieujemnie
+określony pierwiastek macierzy \(Q\).
+Wówczas:
+\begin{enumerate}
+ \item Istnieje jedyna symetryczna nieujemnie
+ określona macierz \(P_*\) spełniająca
+ \[
+ P_*=AP_*A^T+Q-
+ AP_*C^T(CP_*C^T+R)^{-1}CP_*A^T .
+ \]
+ \item Dla
+ \(G_*=AP_*C^T(CP_*C^T+R)^{-1}\) macierz
+ \(A-G_*C\) jest macierzą Schura.
+ \item Dla każdego \(P_0^-\ge0\) zachodzi
+ \(P_k^-\to P_*\).
+\end{enumerate}
+\end{twierdzenie}
+\begin{proof}
+Stosujemy Twierdzenie~\ref{thm:lin26-dare}
+do dualnego problemu o macierzach
+\(A_d=A^T\), \(B_d=C^T\), \(Q_d=Q\), \(R_d=R\).
+Stabilizowalność \((A^T,C^T)\) jest równoważna
+wykrywalności \((C,A)\), a wykrywalność
+\((Q^{1/2},A^T)\) jest równoważna
+stabilizowalności \((A,Q^{1/2})\), na mocy
+dualistycznych kryteriów spektralnych z
+Rozdziału~\ref{ch:lin25-control}.
+Zatem wszystkie hipotezy twierdzenia o DARE są
+spełnione. Otrzymujemy jedyne nieujemnie określone
+rozwiązanie \(P_*\), w dodatku rzeczywiste (sprzężenie
+zespolone rozwiązania daje inne takie rozwiązanie,
+więc przez jednoznaczność jest identyczne).
+Macierz stabilizująca w problemie dualnym
+wynosi
+\[
+ A^T-C^T(CP_*C^T+R)^{-1}CP_*A^T=(A-G_*C)^T .
+\]
+Widma macierzy transponowanej i pierwotnej są jednakowe,
+co dowodzi drugiej części.
+
+Aby uzyskać zbieżność dla dowolnej kowariancji
+początkowej, dla \(G\in\mathbb R^{n\times p}\)
+i \(P\ge0\) zdefiniujmy
+\[
+ \mathcal F_G(P)=(A-GC)P(A-GC)^T+GRG^T+Q.
+\]
+Rozwinięcie jak w Lemacie~\ref{lem:ts16-correction}
+pokazuje
+\[
+ \mathcal F_G(P)=\mathcal T(P)+(G-G_P)(CPC^T+R)(G-G_P)^T,
+ \quad G_P=APC^T(CPC^T+R)^{-1}.
+\]
+Zatem \(\mathcal T(P)\) jest najmniejszą z macierzy
+\(\mathcal F_G(P)\) względem porządku Loewnera.
+Dla \(P\le\widetilde P\) mamy
+\(\mathcal F_G(P)\le\mathcal F_G(\widetilde P)\)
+dla ustalonego \(G\). Wybierając
+\(G=G_{\widetilde P}\), dostajemy
+\(\mathcal T(P)\le\mathcal T(\widetilde P)\).
+W konsekwencji
+\[
+ \mathcal T^k(0)\le P_k^-\le\mathcal F_{G_*}^k(P_0^-).
+\]
+Górna nierówność wynika indukcyjnie z
+\(\mathcal T(P)\le\mathcal F_{G_*}(P)\) oraz monotoniczności
+tego afinicznego odwzorowania.
+Dolna granica \(\mathcal T^k(0)\to P_*\) wynika z
+Twierdzenia~\ref{thm:lin26-dare} zastosowanego do problemu
+dualnego. Niech \(D_*=A-G_*C\).
+Ponieważ \(\mathcal F_{G_*}(P_*)=P_*\), mamy
+\[
+ \mathcal F_{G_*}^k(P_0^-)=P_*+
+ D_*^k(P_0^--P_*)(D_*^T)^k.
+\]
+Macierz \(D_*\) jest Schura, więc ostatni składnik
+dąży do zera w normie.
+Dla dowolnego wektora oba ograniczenia postaci
+kwadratowych zbiegają do tej samej wartości.
+Z identyczności polaryzacyjnej dla rzeczywistych
+wektorów standardowej bazy i ich sum wnioskujemy,
+że wszystkie współczynniki \(P_k^-\) zbiegają do
+współczynników \(P_*\), czyli zachodzi zbieżność w normie.
+\end{proof}
+
+Jeżeli od początku przyjmiemy \(P_0^-=P_*\),
+macierz wzmocnienia korekcji jest stała,
+\(K_*=P_*C^T(CP_*C^T+R)^{-1}\).
+Jednorodna dynamika błędu predykcji ma macierz
+\(A(I_n-K_*C)=A-G_*C\), a więc jest wykładniczo
+stabilna, chociaż przy ciągłym dopływie szumu błąd
+nie musi dążyć do zera.
+
+\begin{przyklad}[Skalarny proces z szumem stanu]
+\label{prz:ts16-steady-scalar}
+Dla \(x_{k+1}=x_k+w_k\), \(y_k=x_k+v_k\),
+\(Q=R=(1)\), stacjonarna kowariancja predykcji
+spełnia
+\[
+ P=1+P-\frac{P^2}{P+1},
+ \qquad P^2=P+1.
+\]
+Nieujemnym rozwiązaniem jest
+\(P_*=(1+\sqrt5)/2\). Kowariancja po korekcji
+wynosi \(P_*^+=P_*/(P_*+1)=P_*-1\).
+Wzmocnienie \(K_*=P_*/(P_*+1)\) należy do \((0,1)\),
+a macierz błędu predykcji to skalar \(1-K_*\in(0,1)\).
+Założenia Twierdzenia~\ref{thm:ts16-steady} są
+spełnione, ponieważ wszystkie odpowiednie pary są
+w tym przykładzie sterowalne i obserwowalne.
+W odróżnieniu od Przykładu~\ref{prz:ts16-static}
+kowariancja nie maleje do zera: proces otrzymuje
+co krok nowy losowy szum.
+\end{przyklad}
+
+Rysunek~\ref{fig:ts16-covariance} porównuje
+kowariancję po korekcji dla dwóch modeli z tym samym
+\(P_0^-=1\), \(R=1\), lecz różnymi wariancjami szumu
+stanu \(Q\).
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[x=.78cm,y=5cm,>=Latex,font=\small]
+ \draw[->] (-.25,0)--(12.65,0) node[right] {$k$};
+ \draw[->] (0,-.015)--(0,.71) node[above] {$P_k^+$};
+ \foreach \y in {.2,.4,.6}{\draw[gray!25] (0,\y)--(12,\y);\node[left] at (0,\y) {$\y$};}
+ \foreach \k in {0,2,4,6,8,10,12}{\draw (\k,0)--(\k,-.012);\node[below] at (\k,-.012) {$\k$};}
+ \draw[gray,dashed] (0,{(sqrt(5)-1)/2})--(12,{(sqrt(5)-1)/2});
+ \node[above right,gray] at (8,{(sqrt(5)-1)/2}) {$P_*^+$};
+ \draw[blue!75!black,thick] plot coordinates {
+ (0,0.5000000000)(1,0.6000000000)(2,0.6153846154)(3,0.6176470588)(4,0.6179775281)(5,0.6180257511)(6,0.6180327869)(7,0.6180338134)(8,0.6180339632)(9,0.6180339850)(10,0.6180339882)(11,0.6180339887)(12,0.6180339887)};
+ \foreach \k/\y in {0/0.5000000000,1/0.6000000000,2/0.6153846154,3/0.6176470588,4/0.6179775281,5/0.6180257511,6/0.6180327869,7/0.6180338134,8/0.6180339632,9/0.6180339850,10/0.6180339882,11/0.6180339887,12/0.6180339887}
+   {\fill[blue!75!black] (\k,\y) circle[radius=1.35pt];}
+ \draw[orange!85!black,thick,dashed,domain=0:12,samples=60]
+   plot (\x,{1/(\x+2)});
+ \foreach \k in {0,...,12}{\fill[orange!85!black] (\k,{1/(\k+2)}) circle[radius=1.35pt];}
+ \node[blue!75!black] at (8,.55) {$Q=1$};
+ \node[orange!85!black] at (8,.16) {$Q=0$};
+\end{tikzpicture}
+\caption{Kowariancja po korekcji przy \(P_0^-=1\),
+\(A=C=R=1\). Dla niezerowego szumu stanu
+kowariancja pozostaje dodatnia, a dla \(Q=0\) zanika.
+Punkty dyskretne połączono dla ułatwienia odczytu.}
+\label{fig:ts16-covariance}
+\end{figure}
+
+\section{Ciągły filtr Kalmana--Bucy'ego}
+\label{sec:ts16-continuous}
+
+W czasie ciągłym biały szum nie jest zwykłą funkcją
+czasu, dlatego obserwację modelujemy procesem
+o różniczce stochastycznej. Rozważmy układ
+\[
+ \begin{aligned}
+ \mathrm dx_t&=(Ax_t+Bu(t))\,\mathrm dt+G\,\mathrm dW_t,\\
+ \mathrm dY_t&=Cx_t\,\mathrm dt+R^{1/2}\,\mathrm dV_t,
+ \qquad Y_0=0,
+ \end{aligned}
+\]
+gdzie \(G\in\mathbb R^{n\times d}\), \(d\ge1\),
+\(W\) i \(V\) są niezależnymi standardowymi procesami
+Wienera o wymiarach odpowiednio \(d\) i \(p\),
+\(R>0\), a \(Q=GG^T\ge0\).
+Zakładamy, że \(x_0\sim\mathcal N(\overline x_0,P_0)\),
+\(P_0\ge0\), jest niezależny od pary procesów \((W,V)\),
+a \(u:[0,\infty)\to\mathbb R^m\) jest deterministyczną
+ciągłą funkcją sterowania. Przyjmujemy naturalną
+filtrację powiększoną o stan początkowy, uzupełnioną
+względem zbiorów zerowej miary.
+Informację z obserwacji oznaczamy przez
+\(\mathcal Y_t=\sigma(Y_s:0\le s\le t)\)
+(z tym samym uzupełnieniem).
+Macierze \(A,B,C,G,R\) są stałe. Równanie stanu
+jest rozumiane w sensie Itô, a jego liniowe rozwiązanie
+ma postać zmienności stałych z całką Wienera:
+\[
+ x_t=e^{tA}x_0+\int_0^t e^{(t-s)A}Bu(s)\,\mathrm ds+
+              \int_0^t e^{(t-s)A}G\,\mathrm dW_s .
+\]
+Pierwsza całka jest całką Riemanna względem czasu,
+druga całką stochastyczną względem \(W\), z
+deterministycznymi współczynnikami.
+Na każdym skończonym przedziale wszystkie procesy
+są ciągłe w średniej kwadratowej, a wektory w skończenie
+wielu chwilach są wspólnie gaussowskie, z uwagi na
+ciągłość jądra i izometrię oraz gaussowskość całek
+Wienera
+(\atlasref{P3-01::th:wiener-gaussian}{twierdzenie o
+gaussowskości i kowariancji całki Wienera}, P3-01).
+
+\begin{twierdzenie}[Ciągłe równanie kowariancji]
+\label{thm:ts16-cont-cov}
+Dla każdej symetrycznej macierzy \(P_0\ge0\)
+istnieje jedyne globalne rozwiązanie klasy \(C^1\)
+o wartościach w symetrycznych macierzach równania
+\begin{equation}
+ \dot P_t=AP_t+P_tA^T+Q-P_tC^TR^{-1}CP_t,
+ \qquad P_{t=0}=P_0 .
+ \label{eq:ts16-cont-riccati}
+\end{equation}
+Dla każdego \(t\ge0\) macierz \(P_t\) jest
+nieujemnie określona.
+\end{twierdzenie}
+\begin{proof}
+Prawa strona jest wielomianowym odwzorowaniem
+przestrzeni symetrycznych macierzy w tę samą
+przestrzeń, zatem jest lokalnie lipschitzowska.
+Twierdzenie Picarda--Lindelöfa zapewnia jedyne
+lokalne rozwiązanie na pewnym przedziale
+\([0,\tau)\).
+Na dowolnym jego zwartym podprzedziale zdefiniujmy
+\(K_t=P_tC^TR^{-1}\), \(H_t=A-K_tC\) oraz rozważmy
+liniowy proces
+\[
+ \mathrm de_t=H_te_t\,\mathrm dt+
+              G\,\mathrm dW_t-K_tR^{1/2}\,\mathrm dV_t,
+ \quad e_0=x_0-\overline x_0 .
+\]
+Niech \(\Phi(t,s)\) będzie macierzą fundamentalną
+dla ciągłej macierzy współczynników \(H_t\),
+unormowaną przez \(\Phi(s,s)=I_n\)
+(por. Rozdział~\ref{ch:ts08-time-varying}).
+Wzór zmienności stałych daje
+\[
+ e_t=\Phi(t,0)e_0+
+   \int_0^t\Phi(t,s)G\,\mathrm dW_s
+   -\int_0^t\Phi(t,s)K_s R^{1/2}\,\mathrm dV_s .
+\]
+Wszystkie podcałkowe funkcje są deterministyczne
+i ciągłe. Przez niezależność i izometrię Wienera
+macierz \(\Sigma_t=\mathbb E[e_t e_t^T]\) jest równa
+\[
+ \Sigma_t=\Phi(t,0)P_0\Phi(t,0)^T+
+ \int_0^t\Phi(t,s)(Q+K_sRK_s^T)\Phi(t,s)^T\,\mathrm ds.
+\]
+Różniczkując względem \(t\) (funkcje są ciągłe,
+zaś \(\partial_t\Phi(t,s)=H_t\Phi(t,s)\)), dostajemy
+\(\dot\Sigma_t=H_t\Sigma_t+\Sigma_tH_t^T+Q+K_tRK_t^T\).
+Macierz \(P_t\) spełnia to samo liniowe równanie,
+gdyż podstawienie \(H_t=A-P_tC^TR^{-1}C\)
+i \(K_t=P_tC^TR^{-1}\) daje dokładnie
+\eqref{eq:ts16-cont-riccati}.
+Obie macierze mają tę samą wartość początkową.
+Jednoznaczność rozwiązania liniowego równania
+macierzowego daje \(P_t=\Sigma_t\ge0\).
+
+Niech \(Z_t\) rozwiązuje równanie
+\(\dot Z_t=AZ_t+Z_tA^T+Q\), \(Z_0=P_0\).
+Z różnicy równań wynika
+\[
+ Z_t-P_t=\int_0^t e^{(t-s)A}
+ P_sC^TR^{-1}CP_s e^{(t-s)A^T}\,\mathrm ds\ge0.
+\]
+Zatem \(0\le P_t\le Z_t\), gdzie \(Z_t\) jest
+ciągła i ograniczona na każdym skończonym przedziale.
+Gdyby maksymalny przedział istnienia miał skończony
+prawy koniec, \(P_t\) byłaby ograniczona, a ponieważ
+prawa strona równania jest wielomianowa, również
+\(\dot P_t\) byłaby ograniczona. Istniałaby zatem
+skończona granica \(P_t\) przy tym końcu.
+Z otrzymanej wartości granicznej lokalne twierdzenie
+o istnieniu pozwalałoby przedłużyć rozwiązanie,
+sprzecznie z maksymalnością. Rozwiązanie jest globalne.
+\end{proof}
+
+\begin{twierdzenie}[Ciągły filtr Kalmana--Bucy'ego]
+\label{thm:ts16-kalman-bucy}
+W powyższym ciągłym modelu liniowo-gaussowskim z
+deterministycznym sterowaniem niech \(P_t\) będzie
+rozwiązaniem z Twierdzenia~\ref{thm:ts16-cont-cov},
+a \(K_t=P_tC^TR^{-1}\).
+Jedyny proces rozwiązujący równanie
+\[
+ \mathrm d\widehat x_t=
+ (A\widehat x_t+Bu(t))\,\mathrm dt+
+ K_t(\mathrm dY_t-C\widehat x_t\,\mathrm dt),
+ \qquad \widehat x_0=\overline x_0
+\]
+jest równy \(\mathbb E[x_t\mid\mathcal Y_t]\) dla
+każdego \(t\ge0\).
+Błąd \(x_t-\widehat x_t\) ma rozkład
+\(\mathcal N(0,P_t)\) i jest niezależny od \(\mathcal Y_t\).
+\end{twierdzenie}
+\begin{proof}
+Równanie estymatora można zapisać jako liniowe
+równanie z deterministycznymi współczynnikami
+\(A-K_tC\), deterministycznym wymuszeniem \(Bu(t)\)
+i różniczką wymuszoną \(K_t\,\mathrm dY_t\).
+Wzór zmienności stałych daje jedyny ciągły proces
+\[
+ \widehat x_t=\Phi(t,0)\overline x_0+
+ \int_0^t\Phi(t,s)Bu(s)\,\mathrm ds+
+ \int_0^t\Phi(t,s)K_s\,\mathrm dY_s .
+\]
+Ostatnia całka jest całką względem semimartyngału
+\(Y\). Dla ustalonego \(t\) funkcja macierzowa
+\(s\mapsto\Phi(t,s)K_s\) jest klasy \(C^1\):
+\(P_s\) jest klasy \(C^1\) i
+\(\partial_s\Phi(t,s)=-\Phi(t,s)H_s\).
+Całkowanie przez części zdeterminowanej funkcji
+i procesu \(Y\) (wspólna wariacja kwadratowa wynosi 0)
+wyraża tę całkę przez wartości \(Y\) do chwili \(t\)
+i zwykłą całkę po czasie. Wobec tego
+\(\widehat x_t\) jest \(\mathcal Y_t\)-mierzalna.
+Wszystkie rozważane procesy mają skończone drugie
+momenty na każdym skończonym przedziale, co wynika
+z liniowych wzorów i izometrii Wienera.
+
+Po odjęciu równań stanu i estymaty otrzymujemy
+równanie na błąd \(e_t=x_t-\widehat x_t\)
+z dowodu Twierdzenia~\ref{thm:ts16-cont-cov}.
+Zatem \(e_t\) ma średnią 0, kowariancję \(P_t\)
+i rozkład gaussowski. Rozważmy proces innowacji
+\[
+ I_t=Y_t-\int_0^t C\widehat x_s\,\mathrm ds
+     =\int_0^t Ce_s\,\mathrm ds+R^{1/2}V_t .
+\]
+Dla każdej chwili \(t\), \(I_t\) jest
+\(\mathcal Y_t\)-mierzalny. Równanie estymatora
+ma również postać
+\(
+ \mathrm d\widehat x_t=(A\widehat x_t+Bu(t))\,\mathrm dt+
+ K_t\,\mathrm dI_t
+\).
+Analogiczny liniowy wzór zmienności stałych
+z deterministycznym jądrem i całkowaniem przez
+części pokazuje, że \(\widehat x_t\) jest mierzalna
+względem \(\sigma(I_s:0\le s\le t)\).
+Z \(Y_t=I_t+\int_0^t C\widehat x_s\,\mathrm ds\)
+wynika równość obu filtracji.
+
+Dla \(0\le r\le t\) wzór na e oraz niezależność
+przyrostów procesów Wienera po chwili \(r\) dają
+\[
+ \mathbb E[e_te_r^T]=\Phi(t,r)P_r .
+\]
+Ponadto dla \(s\le t\), z izometrii i kowariancji
+całek Wienera oraz niezależności \(W,V,e_0\), mamy
+\[
+ \mathbb E[e_tV_s^T]
+ =-\int_0^s\Phi(t,r)K_rR^{1/2}\,\mathrm dr .
+\]
+Macierz \(R^{1/2}\) jest symetryczna.
+Podstawiając do wyrażenia na \(I_s\),
+otrzymujemy
+\[
+ \mathbb E[e_tI_s^T]=
+ \int_0^s\Phi(t,r)(P_rC^T-K_rR)\,\mathrm dr=0 .
+\]
+Przeniesienie oczekiwania pod całkę jest uzasadnione
+nierównością Cauchy'ego--Schwarza i ograniczonością
+drugich momentów na skończonych przedziałach.
+Gaussowskość wspólna \(e_t\) i skończenie wielu
+\(I_s\) wynika z ich liniowych postaci względem
+gaussowskich źródeł: całki po czasie są granicami
+w \(L^2\) sum liniowych średniokwadratowo ciągłych
+procesów, a granica w \(L^2\) wektorów gaussowskich
+jest gaussowska (funkcje charakterystyczne i momenty
+przechodzą do granicy).
+Zerowanie wszystkich podanych kowariancji i
+twierdzenie o predykcji gaussowskiej
+(\atlasref{P2-06::thm:gauss-prediction}{predykcja dla
+rodziny gaussowskiej}, P2-06) daje niezależność
+każdej współrzędnej reszty od informacji, a wspólna
+gaussowskość z dowolnymi skończonymi rodzinami
+obserwacji innowacji daje niezależność całego wektora
+od \(\sigma(I_s:0\le s\le t)\) przez rozkład funkcji
+charakterystycznych i klasę monotoniczną.
+Jest to \(\mathcal Y_t\).
+Zatem \(\mathbb E[e_t\mid\mathcal Y_t]=0\) i
+\(\widehat x_t=\mathbb E[x_t\mid\mathcal Y_t]\).
+\end{proof}
+
+W szczególności innowacja jest wycentrowanym ciągłym
+procesem gaussowskim. Dla \(r\le s<t\) mamy
+\(\mathbb E[(I_t-I_s)I_r^T]=0\): rozbijamy przyrost
+na całkę \(Ce\) i niezależny od informacji w chwili
+\(r\) przyrost \(V_t-V_s\), następnie stosujemy
+wykazany w dowodzie brak korelacji \(e_\tau\) z \(I_r\)
+dla \(\tau\ge r\). Przyrosty \(I\) na rozłącznych
+przedziałach są zatem niezależne przez gaussowskość.
+Ze wzoru na iloczyn procesów Itô
+(\atlasref{P3-03::th:ito-product}{wzór Itô na iloczyn},
+P3-03), zastosowanego współrzędnie, otrzymujemy
+\[
+ \mathbb E[I_tI_t^T]=
+ \int_0^t\bigl(C\mathbb E[e_sI_s^T]+
+ \mathbb E[I_se_s^T]C^T+R\bigr)\,\mathrm ds=tR.
+\]
+Całki stochastyczne w tym rachunku mają średnią zero:
+ich podcałkowe funkcje są adaptowane i mają ograniczone
+drugie momenty na skończonych przedziałach.
+Stąd \(R^{-1/2}I_t\) jest standardowym
+\(p\)-wymiarowym procesem Wienera w filtracji innowacji.
+Ta własność jest ciągłym odpowiednikiem niezależnych
+innowacji w filtrze dyskretnym.
+
+Jeżeli \((C,A)\) jest wykrywalna w czasie ciągłym
+i \((A,Q^{1/2})\) stabilizowalna w czasie ciągłym,
+dualne Twierdzenie~\ref{thm:lin26-care} zastosowane
+do \(A^T,C^T,Q,R\) daje jedyne nieujemnie określone
+stacjonarne rozwiązanie
+\[
+ AP_*+P_*A^T+Q-P_*C^TR^{-1}CP_*=0
+\]
+oraz macierz Hurwitza \(A-P_*C^TR^{-1}C\).
+Jeżeli początkowa kowariancja jest równa \(P_*\),
+to z jednoznaczności rozwiązania równania kowariancji
+wynika \(P_t=P_*\) dla wszystkich \(t\ge0\).
+Wtedy wzmocnienie \(K_t\) jest stałe.
+
+\begin{przyklad}[Ciągły filtr dla procesu błądzącego]
+\label{prz:ts16-cont-scalar}
+Niech \(\mathrm dx_t=\mathrm dW_t\),
+\(\mathrm dY_t=x_t\,\mathrm dt+\mathrm dV_t\),
+\(P_0=0\). Wtedy \(A=0\), \(C=Q=R=1\), a
+różniczkowe równanie kowariancji sprowadza się do
+\(\dot P_t=1-P_t^2\), \(P_0=0\).
+Bezpośrednie różniczkowanie pokazuje, że
+\(P_t=\tanh t\) spełnia to równanie i dane początkowe.
+Z jednoznaczności rozwiązania jest to kowariancja filtru.
+Wzmocnienie \(K_t=\tanh t\) dąży do 1. Estymator
+spełnia
+\[
+ \mathrm d\widehat x_t=\tanh t\,
+ (\mathrm dY_t-\widehat x_t\,\mathrm dt).
+\]
+Mimo że proces stanu nie jest stabilny autonomicznie,
+stacjonarna macierz dynamiki błędu wynosi \(-1\),
+a kowariancja błędu dąży do \(P_*=1\).
+\end{przyklad}
+
+\section{Podsumowanie}
+\label{sec:ts16-summary}
+
+Dyskretny filtr Kalmana składa się z korekcji przez
+innowację oraz predykcji dynamiką stanu. Macierze
+kowariancji wyznacza deterministyczna rekurencja
+Riccatiego. Przy rozkładach gaussowskich filtr jest
+optymalny w klasie wszystkich estymat średniokwadratowych,
+także dla znanego estymatorowi sterowania zależnego od
+poprzednich pomiarów. Bez gaussowskości i przy
+deterministycznym sterowaniu pozostaje optymalny
+w klasie estymat afinicznych. W czasie ciągłym
+odpowiednie twierdzenie ma postać filtru
+Kalmana--Bucy'ego oraz różniczkowego równania Riccatiego.
+Następny rozdział połączy estymację stanu z regulacją
+liniowo-kwadratowo-gaussowską.

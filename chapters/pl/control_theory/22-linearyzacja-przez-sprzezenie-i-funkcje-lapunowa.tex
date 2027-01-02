@@ -1,0 +1,788 @@
+\chapter{Linearyzacja przez sprzężenie zwrotne i funkcje Lapunowa dla sterowania}
+\label{ch:ts22-feedback-linearization}
+\index{linearyzacja przez sprzężenie zwrotne}
+\index{stopień względny}
+\index{dynamika zerowa}
+\index{funkcja Lapunowa!dla sterowania}
+
+\noindent\textbf{Cel rozdziału.}
+W poprzednim rozdziale badaliśmy osiągalność układów
+nieliniowych. Teraz rozważymy dwa narzędzia projektowania
+stabilizującego sprzężenia zwrotnego: dokładną
+lokalną linearyzację poprzez zmianę współrzędnych
+i wejścia oraz funkcje Lapunowa dla sterowania.
+Rozróżnimy linearyzację całego stanu od linearyzacji
+zależności wejście--wyjście, która może pozostawić
+niestabilną dynamikę wewnętrzną.
+
+\section{Pochodne Liego i stopień względny}
+\label{sec:ts22-relative-degree}
+
+Niech \(\Omega\subset\mathbb R^n\) będzie zbiorem
+otwartym, \(n\ge1\), a \(f,g:\Omega\to\mathbb R^n\)
+gładkimi polami wektorowymi.
+Rozważamy układ skalarnie sterowany
+\begin{equation}
+ \dot x=f(x)+g(x)u,\qquad y=h(x),
+ \label{eq:ts22-model}
+\end{equation}
+z gładkim wyjściem \(h:\Omega\to\mathbb R\).
+W tej części dopuszczamy \(u\in\mathbb R\), bez
+ograniczeń amplitudowych. Wszystkie konstrukcje są
+lokalne, w otoczeniu wskazanego punktu.
+
+Dla gładkiej funkcji \(a:\Omega\to\mathbb R\)
+pochodną Liego wzdłuż pola \(f\) definiujemy przez
+\[
+ L_fa(x)=Da(x)f(x)=\nabla a(x)^Tf(x).
+\]
+Przyjmujemy \(L_f^0a=a\) i
+\(L_f^{j+1}a=L_f(L_f^ja)\).
+Z definicji nawiasu Liego jako komutatora derywacji
+(Rozdział~\ref{ch:ts21-nonlinear-control}) mamy
+\[
+ L_{[f,g]}a=L_f L_g a-L_g L_f a .
+\]
+
+\begin{definicja}[Stopień względny]
+\label{def:ts22-relative-degree}
+Mówimy, że układ \eqref{eq:ts22-model} i wyjście
+\(h\) mają stały stopień względny \(r\ge1\)
+w otoczeniu punktu \(x_0\), jeżeli w tym otoczeniu
+\[
+ L_g L_f^j h=0\quad (j=0,\ldots,r-2),\qquad
+ L_g L_f^{r-1}h\ne0.
+\]
+Dla \(r=1\) lista równości zerowych jest pusta.
+Równości mają zachodzić jako identyczności funkcji
+w otoczeniu, a nie tylko w punkcie \(x_0\).
+\end{definicja}
+
+\begin{stwierdzenie}[Pojawienie się sterowania w pochodnej wyjścia]
+\label{prop:ts22-output}
+Jeżeli układ ma stopień względny \(r\),
+na trajektoriach o dostatecznej regularności
+(w szczególności przy ciągłym sterowaniu i
+trajektorii pozostającej w podanym otoczeniu)
+zachodzi
+\[
+ y^{(j)}=L_f^j h(x)\quad(0\le j\le r-1),
+ \qquad
+ y^{(r)}=L_f^r h(x)+L_gL_f^{r-1}h(x)u .
+\]
+\end{stwierdzenie}
+\begin{proof}
+Dla dowolnej gładkiej funkcji \(a\) reguła łańcuchowa
+daje
+\(
+ \frac{\mathrm d}{\mathrm dt}a(x(t))
+ =L_fa(x(t))+L_ga(x(t))u(t)
+\).
+Stosujemy ją kolejno do funkcji \(h,L_fh,\ldots\).
+Warunek zerowania współczynników wejścia
+przez pierwsze \(r-1\) różniczkowań daje
+\(y^{(j)}=L_f^jh(x)\).
+Następne różniczkowanie daje żądany wyraz z \(u\).
+Nie trzeba różniczkować samego sterowania; wystarcza
+regularność umożliwiająca zastosowanie reguły
+łańcuchowej do funkcji \(L_f^j h\).
+\end{proof}
+
+W szczególności uwarunkowane lokalnie przez
+niezerowy współczynnik wejścia podstawienie
+\begin{equation}
+ u=\frac{v-L_f^rh(x)}{L_gL_f^{r-1}h(x)}
+ \label{eq:ts22-feedback}
+\end{equation}
+daje \(y^{(r)}=v\).
+Nie wynika jeszcze z tego liniowość całego
+równania stanu.
+
+\section{Współrzędne normalne i pełna linearyzacja}
+\label{sec:ts22-normal}
+
+Oznaczmy \(\operatorname{ad}_f^0g=g\),
+\(\operatorname{ad}_f^{i+1}g=[f,\operatorname{ad}_f^i g]\).
+
+\begin{lemat}[Niezależność różniczek wyjścia i jego pochodnych]
+\label{lem:ts22-independent}
+Jeżeli w otoczeniu \(x_0\) zachodzi warunek
+stopnia względnego \(r\), to dla wszystkich
+\(i,j\ge0\), \(i+j\le r-1\)
+\[
+ L_{\operatorname{ad}_f^i g} L_f^j h
+       =(-1)^i L_g L_f^{i+j}h .
+\]
+W szczególności \(r\le n\), a różniczki
+\[
+ \mathrm dh,\ \mathrm dL_fh,\ldots,\
+          \mathrm dL_f^{r-1}h
+\]
+są liniowo niezależne w tym otoczeniu.
+\end{lemat}
+\begin{proof}
+Dla \(i=0\) pierwsza identyczność jest oczywista.
+Jeśli zachodzi dla \(i\) oraz \(i+1+j\le r-1\),
+to z komutatora derywacji
+\[
+ \begin{aligned}
+ L_{\operatorname{ad}_f^{i+1}g}L_f^jh
+ &=L_f L_{\operatorname{ad}_f^i g}L_f^jh
+   -L_{\operatorname{ad}_f^i g}L_f^{j+1}h\\
+ &=(-1)^i L_f L_g L_f^{i+j}h
+   -(-1)^i L_g L_f^{i+j+1}h .
+ \end{aligned}
+\]
+Pierwszy składnik znika, bo \(i+j\le r-2\)
+i \(L_gL_f^{i+j}h\) jest funkcją identycznie
+zerową na otoczeniu. Pozostały składnik jest
+żądanym wyrażeniem z \(i+1\).
+Indukcja dowodzi identyczności.
+
+Rozważmy macierz \(r\times r\) o elementach
+\[
+ M_{ji}=\mathrm d(L_f^j h)(\operatorname{ad}_f^i g)
+ \quad (j,i=0,\ldots,r-1).
+\]
+Dla \(i+j<r-1\) wyrazy wynoszą zero, a na
+antyprzekątnej \(i+j=r-1\) są równe
+\((-1)^i L_gL_f^{r-1}h\ne0\).
+Po odwróceniu kolejności kolumn macierz staje się
+trójkątna z niezerową przekątną, więc jest
+odwracalna. Każda liniowa zależność różniczek
+z tezy pociągałaby zależność jej wierszy.
+Zatem mamy \(r\) liniowo niezależnych funkcjonałów
+liniowych na przestrzeni \(n\)-wymiarowej,
+co daje również \(r\le n\).
+\end{proof}
+
+\begin{twierdzenie}[Postać normalna stopnia względnego]
+\label{thm:ts22-normal}
+Załóżmy, że układ \eqref{eq:ts22-model} ma
+stały stopień względny \(r\) w otoczeniu
+\(x_0\).
+Istnieją lokalne współrzędne \((z,\eta)\), gdzie
+\(z\in\mathbb R^r\), \(\eta\in\mathbb R^{n-r}\),
+o pierwszych współrzędnych
+\[
+ z_1=h(x),\quad z_2=L_fh(x),\quad\ldots,\quad
+ z_r=L_f^{r-1}h(x),
+\]
+w których po sprzężeniu \eqref{eq:ts22-feedback}
+równanie ma postać
+\[
+ \begin{aligned}
+ \dot z_j&=z_{j+1},\quad j=1,\ldots,r-1,\\
+ \dot z_r&=v,\qquad \dot\eta=q(z,\eta).
+ \end{aligned}
+\]
+Dla \(r=1\) pomijamy pierwszy wiersz równań.
+Dynamika wewnętrzna nie zależy bezpośrednio od
+nowego sterowania \(v\), a \(q\) jest gładka.
+Dla \(r=n\) zmienna \(\eta\) jest nieobecna;
+otrzymujemy pełną lokalną linearyzację układu
+przez statyczne sprzężenie zwrotne.
+\end{twierdzenie}
+\begin{proof}
+Z Lematu~\ref{lem:ts22-independent} różniczki
+\(z_1,\ldots,z_r\) są liniowo niezależne.
+Dla \(r=n\) odwzorowanie \(x\mapsto z\) ma
+odwracalną różniczkę w \(x_0\), więc twierdzenie
+o funkcji odwrotnej daje lokalny dyfeomorfizm.
+Równania dla \(z\) wynikają z
+Stwierdzenia~\ref{prop:ts22-output} i sprzężenia.
+
+Dla \(r<n\) zauważmy, że \(g(x_0)\ne0\),
+ponieważ \(L_g L_f^{r-1}h(x_0)\ne0\).
+Z twierdzenia o prostowaniu pola
+(\atlasref{DG-02::thm:flowbox}{twierdzenie o
+prostowaniu pola}, DG-02) istnieją lokalne
+współrzędne \((s,w_1,\ldots,w_{n-1})\)
+wokół \(x_0\), w których \(g=\partial_s\).
+Zatem \(L_g w_i=0\) i różniczki \(\mathrm dw_i\)
+tworzą bazę anihilatora wektora \(g(x_0)\).
+Dla \(j=1,\ldots,r-1\) mamy \(L_gz_j=0\),
+więc różniczki \(\mathrm dz_1,\ldots,\mathrm dz_{r-1}\)
+należą do tego anihilatora i są niezależne.
+Uzupełniamy je do bazy anihilatora przez
+wybór \(n-r\) różniczek spośród
+\(\mathrm dw_i\); odpowiadające funkcje oznaczamy
+\(\eta_1,\ldots,\eta_{n-r}\).
+Ponieważ \(\mathrm dz_r(g(x_0))\ne0\),
+dołączenie \(\mathrm dz_r\) daje bazę całej
+przestrzeni kostycznej w \(x_0\).
+Wobec twierdzenia o funkcji odwrotnej
+\(x\mapsto(z,\eta)\) jest lokalnym dyfeomorfizmem.
+Ponadto \(L_g\eta_i=0\) jako identyczności w
+otoczeniu, więc
+\(\dot\eta_i=L_f\eta_i(x)\) nie zależy od \(u\).
+Wyrażając \(x\) przez odwrotny dyfeomorfizm,
+otrzymujemy gładką funkcję \(q(z,\eta)\).
+Równania dla \(z\) są jak uprzednio.
+\end{proof}
+
+W pełnym przypadku \(r=n\) równania to
+łańcuch całkowania. Możemy przyjąć na przykład
+\(v=-k_1z_1-\cdots-k_nz_n\) i wybrać współczynniki
+tak, aby wielomian \(s^n+k_ns^{n-1}+\cdots+k_1\)
+był Hurwitza. Jeśli \(z=0\) odpowiada
+rozpatrywanej równowadze, lokalna stabilność
+wykładnicza w tych współrzędnych przechodzi
+na lokalną stabilność wykładniczą oryginalnego
+stanu: lokalny gładki dyfeomorfizm i jego odwrotność
+są lipschitzowskie na dostatecznie małych
+zwartych otoczeniach punktów, a dla małych danych
+początkowych stabilna trajektoria liniowa pozostaje
+w zakresie mapy. Przy ograniczonych sterowaniach
+trzeba dodatkowo sprawdzić, czy wartość \(u\)
+z zadanej formuły jest dopuszczalna.
+
+\begin{przyklad}[Dokładna linearyzacja układu drugiego rzędu]
+\label{prz:ts22-full}
+Niech
+\[
+ \dot x_1=x_2,\qquad
+ \dot x_2=\sin x_1+(1+x_1^2)u,\qquad
+ y=x_1 .
+\]
+Mamy \(L_gh=0\), \(L_fh=x_2\),
+\(L_gL_fh=1+x_1^2>0\), więc stopień względny
+wynosi 2, równy wymiarowi stanu.
+Nowe współrzędne \((z_1,z_2)=(x_1,x_2)\)
+są w tym przykładzie identyczne z pierwotnymi.
+Przyjmujemy
+\(
+ u=(v-\sin x_1)/(1+x_1^2)
+\).
+Dostajemy \(\dot x_1=x_2\), \(\dot x_2=v\)
+na całej \(\mathbb R^2\).
+Dla \(v=-2x_1-3x_2\) wielomian
+charakterystyczny \(s^2+3s+2=(s+1)(s+2)\)
+jest Hurwitza, więc początek jest stabilny
+wykładniczo w tym modelu bez ograniczeń wejścia.
+\end{przyklad}
+
+\section{Dynamika wewnętrzna i dynamika zerowa}
+\label{sec:ts22-zero-dynamics}
+
+Dla \(r<n\) w
+Twierdzeniu~\ref{thm:ts22-normal} pozostaje część
+stanu \(\eta\), której równanie nie zawiera
+bezpośrednio nowego wejścia.
+Zakładamy, że rozpatrywany punkt \(x_0\) odpowiada
+w nowych współrzędnych \(z=0\), a po przesunięciu
+\(\eta\) także \(\eta=0\). Innymi słowy interesuje
+nas regulacja zerowego wyjścia i jego pochodnych.
+
+\begin{definicja}[Dynamika zerowa]
+\label{def:ts22-zero-dynamics}
+Dla postaci normalnej z
+Twierdzenia~\ref{thm:ts22-normal} rozmaitość
+zerowych współrzędnych wyjścia to
+\[
+ \mathcal Z=\{x:h(x)=L_fh(x)=\cdots=L_f^{r-1}h(x)=0\}.
+\]
+Jest ona lokalnie podrozmaitością wymiaru \(n-r\),
+bo odwzorowanie \(x\mapsto z\) ma pełny rząd \(r\).
+Jeżeli początkowo \(z=0\) i przyjmujemy \(v=0\)
+w sprzężeniu \eqref{eq:ts22-feedback}, równania
+dla \(z\) utrzymują je w zerze, a równanie
+\[
+ \dot\eta=q(0,\eta)
+\]
+nazywamy dynamiką zerową. 
+\end{definicja}
+
+Stabilność wyjścia przez stabilizujący wybór \(v\)
+z szeregu równań całkowania nie zapewnia automatycznie
+stabilności wewnętrznej całego układu.
+
+\begin{przyklad}[Stabilne wyjście i niestabilna dynamika zerowa]
+\label{prz:ts22-zero-unstable}
+Niech
+\[
+ \dot x_1=u,\qquad \dot x_2=x_2+x_1,\qquad y=x_1.
+\]
+Wyjście ma stopień względny 1, a postać normalna
+to \(z=x_1\), \(\eta=x_2\), \(v=u\):
+\[
+ \dot z=v,\qquad \dot\eta=\eta+z.
+\]
+Dla \(v=-z\) wyjście zanika wykładniczo.
+Jednak dla stanu początkowego \((0,\eta_0)\)
+mamy \(z(t)=0\) oraz \(\eta(t)=e^t\eta_0\).
+Bez względu na małość niezerowego \(\eta_0\)
+stan wewnętrzny opuszcza ustalone otoczenie
+równowagi. Początek całego układu zamkniętego
+jest niestabilny, chociaż wyjście jest stabilne.
+Dynamika zerowa \(\dot\eta=\eta\) ujawnia
+ten problem.
+\end{przyklad}
+
+Jeżeli w punkcie \((z,\eta)=(0,0)\) zachodzi
+\(q(0,0)=0\), a linearyzacja dynamiki zerowej
+\(D_\eta q(0,0)\) jest macierzą Hurwitza,
+wówczas sprzężenie \(v=-Kz\) stabilizujące liniowy
+łańcuch daje lokalną stabilność wykładniczą
+pełnej postaci normalnej. Istotnie macierz
+linearyzacji układu zamkniętego jest wówczas
+blokowo dolnotrójkątna:
+\[
+ \begin{pmatrix}
+ A_z-B_zK&0\\
+ D_zq(0,0)&D_\eta q(0,0)
+ \end{pmatrix}.
+\]
+Jej oba diagonalne bloki są macierzami Hurwitza.
+Dlatego cała macierz jest Hurwitza, a twierdzenie
+o linearyzacji w punkcie równowagi daje lokalną
+stabilność wykładniczą. Można to także sprawdzić
+bezpośrednio przez kwadratową funkcję Lapunowa:
+jeśli macierz całego zlinearyzowanego układu
+to \(A_c\), wybieramy \(P>0\) z
+\(A_c^TP+PA_c=-I\) na mocy
+Twierdzenia~\ref{thm:lin22-lyapunov}.
+Gładka prawa strona ma postać \(A_c\xi+r(\xi)\)
+z \(\|r(\xi)\|=o(\|\xi\|)\), więc
+dla \(V(\xi)=\xi^TP\xi\)
+\[
+ \dot V=-\|\xi\|^2+2\xi^TP r(\xi)
+         \le-\tfrac12\|\xi\|^2
+\]
+w dostatecznie małym otoczeniu. Porównanie
+\(V\) z kwadratem normy i nierówność różniczkowa
+dają wykładnicze zanikanie wewnątrz małych
+niezmienniczych podpoziomów V.
+
+\section{Geometryczne kryterium pełnej linearyzacji}
+\label{sec:ts22-full-criterion}
+
+Rozważmy układ bez z góry wybranego wyjścia,
+\(\dot x=f(x)+g(x)u\). Chcemy znaleźć funkcję
+\(h\) o stopniu względnym \(n\), co dzięki
+Twierdzeniu~\ref{thm:ts22-normal} daje pełną
+linearyzację.
+Za standardową docelową postać przyjmujemy
+łańcuch \(\dot z_1=z_2,\ldots,\dot z_{n-1}=z_n\),
+\(\dot z_n=v\).
+
+\begin{twierdzenie}[Kryterium pełnej statycznej linearyzowalności jednowejściowej]
+\label{thm:ts22-full-criterion}
+Układ \(\dot x=f(x)+g(x)u\) jest lokalnie równoważny
+w otoczeniu \(x_0\) pełnemu łańcuchowi całkowania
+przez gładki lokalny dyfeomorfizm oraz statyczne
+sprzężenie zwrotne
+\(u=\alpha(x)+\beta(x)v\), \(\beta(x)\ne0\),
+dokładnie wtedy, gdy po ewentualnym zmniejszeniu
+otoczenia zachodzą:
+\begin{enumerate}
+ \item pola \(g,\operatorname{ad}_f g,\ldots,
+ \operatorname{ad}_f^{n-1}g\) są liniowo niezależne
+ w każdym punkcie;
+ \item rozkład
+ \[
+ \mathcal D=\operatorname{span}\{g,\operatorname{ad}_f g,
+          \ldots,\operatorname{ad}_f^{n-2}g\}
+ \]
+ jest inwolutywny (dla \(n=1\) przyjmujemy
+ rozkład zerowy).
+\end{enumerate}
+\end{twierdzenie}
+\begin{proof}
+Załóżmy najpierw oba warunki.
+Gładki rozkład \(\mathcal D\) ma stały rząd \(n-1\)
+i jest inwolutywny. Z lokalnego twierdzenia
+Frobeniusa
+(\atlasref{DG-02::prop:frobenius-lokalny}{twierdzenie
+Frobeniusa}, DG-02) istnieje gładka funkcja
+\(h\) o \(\mathrm dh\ne0\) w otoczeniu \(x_0\),
+której jądro różniczki jest dokładnie \(\mathcal D\).
+Istotnie wybieramy ostatnią współrzędną w mapie
+prostującej rozkład. Przy \(n=1\) wybieramy
+dowolną lokalną współrzędną.
+Zatem
+\[
+ L_{\operatorname{ad}_f^i g}h=0\ (0\le i\le n-2),
+ \qquad
+ L_{\operatorname{ad}_f^{n-1}g}h\ne0.
+\]
+Wykażemy, że \(h\) ma stopień względny \(n\).
+Dla dowolnego \(k\ge0\) zachodzi identyczność
+operatorowa na funkcjach gładkich
+\[
+ L_{\operatorname{ad}_f^k g}
+ =\sum_{j=0}^k(-1)^j\binom{k}{j}
+                 L_f^{k-j} L_g L_f^j .
+\]
+Dla \(k=0\) jest oczywista; przejście indukcyjne
+otrzymuje się przez komutację z \(L_f\),
+rozwinięcie dwóch sum i identyczność Pascala.
+Jeśli więc \(L_gL_f^jh=0\) dla \(j<k\)
+jako funkcje w otoczeniu, to po zastosowaniu
+wzoru do \(h\) wszystkie wyrazy poza \(j=k\)
+znikają i
+\(L_{\operatorname{ad}_f^kg}h=(-1)^k L_gL_f^kh\).
+Rozpoczynając od \(k=0\), a następnie używając
+warunków anihilacji dla \(k=1,\ldots,n-2\),
+otrzymujemy kolejne zerowania \(L_gL_f^kh=0\).
+Dla \(k=n-1\) otrzymujemy niezerowy
+\(L_gL_f^{n-1}h\). W przypadku \(n=1\)
+ten ostatni warunek wynika wprost z
+\(\mathrm dh(g)\ne0\). Zatem \(r=n\),
+więc Twierdzenie~\ref{thm:ts22-normal} daje
+pełną linearyzację.
+
+Odwrotnie załóżmy istnienie żądanej linearyzacji.
+Niech \(h(x)=z_1(x)\) będzie pierwszą
+współrzędną lokalnego dyfeomorfizmu.
+Po sprzężeniu nowa prawa strona ma pola
+\(\widetilde f=f+\alpha g\), \(\widetilde g=\beta g\).
+Z równań łańcucha całkowania wynika, że
+\(h\) ma stopień względny \(n\) dla
+\((\widetilde f,\widetilde g)\).
+Pokażemy, że ma go również dla \((f,g)\).
+Indukcja zaczyna się od \(L_{\widetilde f}^0h=h\).
+Jeżeli \(L_{\widetilde f}^j h=L_f^j h\)
+i \(j<n-1\), to
+\[
+ 0=L_{\widetilde g}L_{\widetilde f}^jh
+   =\beta L_gL_f^jh ,
+\]
+więc \(L_gL_f^jh=0\). Stąd
+\[
+ L_{\widetilde f}^{j+1}h
+ =L_fL_f^jh+\alpha L_gL_f^jh=L_f^{j+1}h.
+\]
+Dla \(j=n-1\) mamy
+\(L_{\widetilde g}L_{\widetilde f}^{n-1}h
+=\beta L_gL_f^{n-1}h\ne0\).
+Zatem stopień względny oryginalnego układu
+wynosi \(n\).
+Macierz z dowodu Lematu~\ref{lem:ts22-independent}
+ma pełny rząd \(n\), co oznacza niezależność
+zarówno jej różniczek wierszowych, jak i pól
+\(g,\ldots,\operatorname{ad}_f^{n-1}g\)
+w kolumnach. Ponadto ten sam lemat daje
+\(L_{\operatorname{ad}_f^ig}h=0\) dla \(i<n-1\).
+Wynika stąd \(\mathcal D=\ker\mathrm dh\):
+oba rozkłady mają rząd \(n-1\).
+Każde dwa gładkie pola \(X,Y\) styczne do
+\(\ker\mathrm dh\) spełniają
+\([X,Y]h=X(Yh)-Y(Xh)=0\).
+Zatem rozkład jest inwolutywny, co kończy dowód.
+\end{proof}
+
+Kryterium dotyczy pełnej linearyzacji jednowejściowej
+przez odwracalne statyczne sprzężenie.
+Nie oznacza, że każdy układ sterowalny lub nawet
+o pełnym rzędzie nawiasów Liego jest w tym sensie
+linearyzowalny.
+
+\begin{przyklad}[Pełny rząd bez inwolutywności]
+\label{prz:ts22-no-involution}
+Na \(\mathbb R^3\) rozważmy pola
+\[
+ f=(y+z^2/2)\partial_x+z\partial_y,\qquad
+ g=\partial_z .
+\]
+Bezpośredni rachunek nawiasów daje
+\[
+ [f,g]=-z\partial_x-\partial_y,\qquad
+ [f,[f,g]]=\partial_x .
+\]
+Te trzy pola rozpinają w każdym punkcie pełną
+przestrzeń styczną. Jednak
+\([g,[f,g]]=-\partial_x\) nie należy do
+\(\operatorname{span}(g,[f,g])\):
+kombinacja tych dwóch pól o zerowych składowych
+przy \(\partial_y\) i \(\partial_z\) jest zerowa.
+Rozkład pierwszych dwóch pól nie jest inwolutywny,
+więc Twierdzenie~\ref{thm:ts22-full-criterion}
+wyklucza pełną lokalną linearyzację tego układu
+przez rozważane statyczne sprzężenie.
+\end{przyklad}
+
+\section{Funkcje Lapunowa dla sterowania}
+\label{sec:ts22-clf}
+
+W tej części dopuszczamy także wiele wejść. Niech
+\(f:\Omega\to\mathbb R^n\) oraz
+\(G:\Omega\to\mathbb R^{n\times m}\) będą gładkie,
+\(0\in\Omega\), \(f(0)=0\). Rozważmy układ
+\[
+ \dot x=f(x)+G(x)u,\qquad u\in\mathbb R^m .
+\]
+Niech \(V:\Omega\to\mathbb R\) będzie funkcją klasy
+\(C^1\), dodatnio określoną względem 0, to znaczy
+\(V(0)=0\), \(V(x)>0\) dla \(x\ne0\).
+Zdefiniujmy skalarną funkcję i wiersz
+\[
+ a(x)=DV(x)f(x),\qquad b(x)=DV(x)G(x)
+                                \in\mathbb R^{1\times m}.
+\]
+Wzdłuż układu pochodna funkcji \(V\) wynosi
+\(\dot V=a(x)+b(x)u\).
+
+\begin{definicja}[Funkcja Lapunowa dla sterowania]
+\label{def:ts22-clf}
+Funkcję \(V\) o powyższych własnościach nazywamy
+funkcją Lapunowa dla sterowania (ang. \emph{control
+Lyapunov function}, CLF), jeżeli dla każdego
+\(x\in\Omega\setminus\{0\}\) istnieje
+\(u\in\mathbb R^m\) takie, że \(a(x)+b(x)u<0\).
+Mówimy, że ma ona własność małych sterowań w zerze,
+jeżeli dla każdego \(\varepsilon>0\) istnieje
+\(\delta>0\) takie, że dla wszystkich
+\(0<\|x\|<\delta\), \(x\in\Omega\), można znaleźć
+\(u\) o normie mniejszej niż \(\varepsilon\)
+i nadal \(a(x)+b(x)u<0\).
+\end{definicja}
+
+Przy nieograniczonej przestrzeni wejść warunek CLF
+jest równoważny warunkowi
+\[
+ x\ne0,\ b(x)=0\ Longrightarrow\ a(x)<0.
+\]
+Jeżeli \(b(x)=0\), sterowanie nie zmienia pochodnej
+\(V\), więc warunek jest konieczny; dla \(b(x)\ne0\)
+można dobrać \(u=-c b(x)^T\) z dostatecznie dużym
+\(c>0\), aby \(a(x)-c\|b(x)\|^2<0\).
+Norma wiersza \(b\) jest euklidesową normą jego
+współczynników.
+
+\begin{twierdzenie}[Powszechny wzór Sontaga]
+\label{thm:ts22-sontag}
+Niech \(V\) będzie CLF jak wyżej.
+Definiujemy sprzężenie
+\[
+ k(x)=
+ \begin{cases}
+ -\dfrac{a(x)+\sqrt{a(x)^2+\|b(x)\|^4}}{\|b(x)\|^2}
+                   b(x)^T,&b(x)\ne0,\\[1.2ex]
+ 0,&b(x)=0 .
+ \end{cases}
+\]
+W każdym punkcie \(x\ne0\) zachodzi
+\[
+ a(x)+b(x)k(x)=-\sqrt{a(x)^2+\|b(x)\|^4}<0 .
+\]
+Sprzężenie jest ciągłe w \(\Omega\setminus\{0\}\).
+Jeżeli \(V\) ma dodatkowo własność małych sterowań,
+to \(k\) jest ciągła także w 0 i \(k(0)=0\).
+Wówczas początek układu zamkniętego jest lokalnie
+asymptotycznie stabilny (dla wszystkich rozwiązań
+przy ciągłej, niekoniecznie lipschitzowskiej prawej
+stronie). Jeżeli \(\Omega=\mathbb R^n\) i wszystkie
+zbiory podpoziomowe \(V\) są zwarte, stabilność
+asymptotyczna jest globalna.
+\end{twierdzenie}
+\begin{proof}
+Dla \(b\ne0\) mamy \(b k=-a-\sqrt{a^2+\|b\|^4}\),
+co daje pierwszą identyczność.
+Gdy \(b=0\) i \(x\ne0\), warunek CLF
+daje \(a<0\). Sprzężenie wynosi 0, więc lewa
+strona to \(a=-\sqrt{a^2}\).
+W każdym niezerowym punkcie co najmniej jeden
+z \(a,b\) jest niezerowy, dlatego pochodna jest
+ściśle ujemna.
+
+Dla \(b\ne0\) wzór jest ciągły dzięki
+ciągłości \(a,b\).
+W otoczeniu niezerowego punktu z \(b=0\)
+mamy \(a<0\), a po usunięciu niewygodnej
+różnicy pierwiastków możemy zapisać wzór jako
+\[
+ k=-\frac{\|b\|^2 b^T}{\sqrt{a^2+\|b\|^4}-a}.
+\]
+Mianownik jest tam dodatni i odgraniczony od
+zera, więc \(k\to0\) gdy \(b\to0\); otrzymujemy
+ciągłość w tych punktach.
+Jeśli dane \(f,G,V\) są gładkie, ten zapis
+pokazuje również gładkość sprzężenia poza zerem.
+
+Ponieważ \(V\) jest różniczkowalna i ma minimum
+w 0, \(DV(0)=0\), więc \(a(0)=0,b(0)=0\).
+Dla \(b\ne0\) zachodzi nierówność
+\(
+ \sqrt{a^2+\|b\|^4}\le |a|+\|b\|^2
+\).
+Jeśli \(a\le0\), daje to \(\|k\|\le\|b\|\).
+Jeśli \(a>0\), z własności małych sterowań
+dla dostatecznie małych niezerowych \(x\)
+istnieje \(u\) o normie \(<\varepsilon\) i
+\(a+bu<0\). Z nierówności Cauchy'ego--Schwarza
+wynika \(a/\|b\|<\varepsilon\) (w tym przypadku
+\(b\ne0\)). Wtedy \(\|k\|\le2\varepsilon+\|b\|\).
+Ponieważ \(b(x)\to0\) i \(\varepsilon\) jest
+dowolne, mamy \(k(x)\to0\) w zerze; przy \(b=0\)
+wartość wynosi 0 z definicji.
+
+Pozostaje dowód stabilności. Oznaczmy
+\(W(x)=\sqrt{a(x)^2+\|b(x)\|^4}\).
+Funkcja jest ciągła, dodatnia poza 0 i zerowa w 0.
+Prawa strona zamkniętego układu
+\(f(x)+G(x)k(x)\) jest ciągła.
+Twierdzenie Peana
+(\atlasref{RRZ-07::rrz:thm:peano}{twierdzenie
+Peana o istnieniu}, RRZ-07) zapewnia lokalne
+rozwiązania; nie zakładamy ich jednoznaczności.
+Dla każdego z nich zachodzi \(\dot V=-W\le0\).
+Niech kula domknięta \(\overline B(0,r)\)
+zawiera się w \(\Omega\).
+Funkcja \(V\) ma dodatnie minimum na sferze
+\(\|x\|=r\). Wybieramy \(c>0\) mniejsze od
+tego minimum. Dla danych początkowych dostatecznie
+bliskich zera (tak by \(\|x(0)\|<r\), \(V(x(0))<c\))
+trajektorie nie mogą osiągnąć sfery, gdyż
+\(V(x(t))\le V(x(0))<c\). Pozostają więc
+w zwartym zbiorze
+\(\{x\in\overline B(0,r):V(x)\le c\}\).
+Dowolne maksymalne rozwiązanie istnieje
+dla wszystkich \(t\ge0\): na tym zwartym zbiorze
+prawa strona jest ograniczona, więc gdyby czas
+maksymalny był skończony, trajektoria miałaby
+skończoną granicę w zbiorze i można byłoby ją
+przedłużyć przez lokalne twierdzenie Peana.
+Dowolny mały \(r\) daje stabilność w sensie
+Lapunowa, także bez jednoznaczności.
+
+Ponadto dla tych rozwiązań
+\[
+ \int_0^T W(x(t))\,\mathrm dt
+ =V(x(0))-V(x(T))\le V(x(0))
+ \quad(T>0).
+\]
+Na zwartym zbiorze trajektoria ma ograniczoną
+prędkość, a \(W\) jest jednostajnie ciągła,
+więc \(t\mapsto W(x(t))\) jest jednostajnie
+ciągła. Nieujemna jednostajnie ciągła funkcja
+o skończonej całce na \([0,\infty)\)
+dąży do zera: gdyby w pewnym ciągu czasów
+dążących do nieskończoności była ograniczona
+od dołu przez dodatnie \(\varepsilon\), jednostajna
+ciągłość dałaby przedziały wspólnej dodatniej
+długości z dolnym oszacowaniem
+\(\varepsilon/2\). Można wybrać ich rozłączne
+podciągi, sprzecznie ze skończonością całki.
+Zatem \(W(x(t))\to0\).
+Ponieważ \(W\) jest dodatnia poza 0 i trajektoria
+pozostaje w zbiorze zwartym, daje to \(x(t)\to0\).
+Przy globalnych założeniach każdy podpoziom
+\(\{V\le V(x(0))\}\) jest zwarty i niezmienniczy;
+stosujemy ten sam dowód do dowolnego stanu
+początkowego. Stabilność lokalna oraz globalne
+przyciąganie dają stabilność asymptotyczną globalnie.
+\end{proof}
+
+\begin{przyklad}[CLF dla nieliniowego równania skalarnego]
+\label{prz:ts22-sontag}
+Niech \(\dot x=x+x^3+u\), \(x\in\mathbb R\),
+\(u\in\mathbb R\) i \(V(x)=x^2/2\).
+Wtedy \(a=x^2+x^4\), \(b=x\).
+Dla \(x\ne0\) można np. wybrać \(u=-2x-x^3\),
+bo \(\dot V=-x^2<0\). Sterowanie to dąży do zera
+przy \(x\to0\), więc zachodzi własność małych sterowań.
+Wzór Sontaga daje, również przez ciągłe przedłużenie
+w zerze,
+\[
+ k(x)=-x\left(1+x^2+\sqrt{(1+x^2)^2+1}\right).
+\]
+Wobec tego
+\(\dot V=-x^2\sqrt{(1+x^2)^2+1}\) dla
+zamkniętego układu.
+Funkcja \(V\) jest dodatnio określona i jej
+podpoziomy są zwarte, więc początek jest globalnie
+asymptotycznie stabilny. Ponieważ
+\(\dot V\le-x^2=-2V\), zachodzi nawet
+\(V(x(t))\le e^{-2t}V(x(0))\) i
+\(|x(t)|\le e^{-t}|x(0)|\) dla wszystkich \(t\ge0\).
+\end{przyklad}
+
+\begin{przyklad}[Kwadratowa CLF i funkcja przełączenia]
+\label{prz:ts22-clf-quadratic}
+Niech \(\dot x_1=x_2\), \(\dot x_2=u\) i
+\[
+ V(x)=x_1^2+x_1x_2+x_2^2.
+\]
+Macierz formy kwadratowej ma wartości własne
+\(1/2,3/2\), więc jest dodatnio określona.
+Mamy
+\[
+ a=(2x_1+x_2)x_2,\qquad b=x_1+2x_2 .
+\]
+Na prostej \(b=0\), czyli \(x_1=-2x_2\),
+zachodzi \(a=-3x_2^2<0\) dla \(x\ne0\).
+Funkcja jest zatem CLF.
+Własność małych sterowań można sprawdzić,
+wybierając \(u=-x_1-2x_2=-b\).
+Wtedy
+\[
+ a-b^2= -x_1^2-2x_1x_2-3x_2^2
+       =-(x_1+x_2)^2-2x_2^2<0\quad(x\ne0).
+\]
+Sterowanie liniowe dąży do 0 przy \(x\to0\).
+Obie reguły, liniowa oraz wzór Sontaga,
+zapewniają stabilność globalną dla nieograniczonych
+sterowań. Rysunek~\ref{fig:ts22-clf} pokazuje
+poziomice tej funkcji oraz kierunek zamkniętego
+pola dla sterowania liniowego.
+\end{przyklad}
+
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}[x=1.35cm,y=1.35cm,>=Latex,font=\small]
+ \draw[->,gray!70] (-2.32,0)--(2.42,0) node[right] {$x_1$};
+ \draw[->,gray!70] (0,-2.16)--(0,2.25) node[above] {$x_2$};
+ \foreach \c in {.4,1,2.2,3.8}{
+  \draw[blue!70!black,domain=0:360,samples=121,smooth,variable=\t]
+   plot ({sqrt(\c)*cos(\t)/sqrt(1.5)/sqrt(2)+sqrt(\c)*sin(\t)},
+         {sqrt(\c)*cos(\t)/sqrt(1.5)/sqrt(2)-sqrt(\c)*sin(\t)});
+ }
+ \foreach \x in {-1.5,-.75,0,.75,1.5}{
+  \foreach \y in {-1.5,-.75,0,.75,1.5}{
+   \pgfmathsetmacro{\dx}{\y}
+   \pgfmathsetmacro{\dy}{-\x-2*\y}
+   \pgfmathsetmacro{\nn}{sqrt(\dx*\dx+\dy*\dy)}
+   \ifdim\nn pt>0.01pt
+    \draw[->,orange!85!black,thick] (\x,\y)--
+     ++({.26*\dx/\nn},{.26*\dy/\nn});
+   \fi
+  }
+ }
+ \draw[dashed,gray] (-2,1)--(2,-1);
+ \node[above right,fill=white,inner sep=1pt] at (1.35,-.67)
+   {$b=0$};
+ \fill[black] (0,0) circle[radius=1.5pt];
+\end{tikzpicture}
+\caption{Poziomice \(V(x)=x_1^2+x_1x_2+x_2^2\) oraz
+kierunki pola przy \(u=-x_1-2x_2\). Strzałki mają
+znormalizowane długości i wskazują ruch w stronę
+niższych wartości \(V\).}
+\label{fig:ts22-clf}
+\end{figure}
+
+W przypadku ograniczonego zbioru wejść \(U\)
+odpowiedni warunek CLF ma postać
+\(\inf_{u\in U}(a(x)+b(x)u)<0\) poza zerem.
+Wzór Sontaga dla \(\mathbb R^m\) może wykraczać poza
+\(U\), więc nie wolno wnioskować o zachowaniu
+stabilności przez samo obcięcie sterowania.
+Należy rozliczyć znak pochodnej po wprowadzeniu
+ograniczenia.
+
+\section{Podsumowanie}
+\label{sec:ts22-summary}
+
+Stopień względny określa, w której pochodnej wyjścia
+pojawia się jawnie sterowanie. Przy pełnym stopniu
+względnym zachodzi lokalna dokładna linearyzacja
+całego układu; przy mniejszym należy osobno badać
+dynamikę wewnętrzną i zerową. Inwolutywność rozkładu
+pól z nawiasami stanowi dodatkowy warunek pełnej
+linearyzowalności jednowejściowej. Funkcje Lapunowa
+dla sterowania i wzór Sontaga pozwalają natomiast
+stabilizować układy bez uprzedniej linearyzacji,
+przy starannym rozliczeniu ciągłości sprzężenia,
+istnienia rozwiązań i ograniczeń wejścia.
+Następny rozdział zbada stabilność w obecności
+wejść zewnętrznych oraz pasywność.

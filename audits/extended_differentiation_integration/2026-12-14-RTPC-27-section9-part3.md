@@ -1,0 +1,14 @@
+# RTPC-27 — DK-01 sekcja 9 partia 3 (14.12.2026)
+
+Przydział RTPC-DK01-27-2026-12-14; poprzedni raport cc5b9740884aba564f3e641f86a3dc80f87f2ee3. Podstawa ITER6 cc5b9740884aba564f3e641f86a3dc80f87f2ee3, wejściowy blob efadfd29b73c0f8debbc635085440f33cdf5e19f, commit źródła 6fa2239dcbe5082652b6a4ef30a839ed5848f3da, wynik 000696f904c9e050999752680207242b1c684121. AGENTS 763afaeca98643e8f8aed77158cfb218cd010b2c, aktualne standardy, plan globalny, rejestry i lokalny punkt wznowienia odczytane. Zakres: wyłącznie dwie ostatnie jednostki teoretyczne sekcji 9.
+
+| Jednostka | R3 | S3 | Rozliczenie |
+|---|---|---|---|
+| rtpc:thm:gelfand-section-countable-test | PASS naprawczy | PASS naprawczy | Jawne przestrzenie, uzupełnienie produktu, ośrodkowość i normowo gęsty ciąg w domkniętej kuli. Mierzalne zbiory wyjątkowe dla skalaryzacji z ME-12, ich przeliczalna suma, mierzalność rozszerzonego supremum na całej dziedzinie. Przybliżanie dowolnego elementu kuli (bez wymogu różnych indeksów), punktowa zbieżność i Fatou dają mierzalność wszystkich ewaluacji oraz oszacowanie całek; skalowanie poza kulą i przypadek zerowy. Równoważność skończoności supremum z całkowalnością Gelfanda oraz równość z normą dobrze określonego operatora na klasach L1. Drugi kierunek przez mierzalną zamianę współrzędnych zachowującą również uzupełnienie miary. Wersja jednostronna i dwustronna wymagają skończoności supremów prawie wszędzie, bez warunku ich całkowalności. |
+| rtpc:cor:dunford-section-countable-test | PASS naprawczy | PASS naprawczy | Jawne założenia, funkcje M_S,M_T, zbiory zerowe, równoważności punktowe i normy operatorów w obu kierunkach. Zanurzenie kanoniczne i tożsamość skalaryzacji na produkcie i w przekrojach. Refleksywność daje reprezentację całek po każdym mierzalnym podzbiorze, więc równoważność z Pettisem i przesłanki Fubiniego w obu kierunkach. |
+
+Zależności: RTPC-24 46d373f8d6d110f224173456cf8a666173ca177d, RTPC-25 88cbd3ebd86ad248036ba46e53c5c93a6ec53868, RTPC-26 e1ffa1d80de8b2ad35a55ed10821a7b672377bc7, ME-12 f19810777ce1c0780a1ccb53636b76199a9ffa0f oraz lokalne wyniki RTPC-27. 11/11 różnych jawnych celów odsyłaczy rozpoznano źródłowo; zachowano 60/60 etykiet w kolejności, stos środowisk zbilansowany; źródło poza partią bajtowo identyczne. 2 dowody w partii. Bez nowych jednostek lub przykładów. Bez wykonawczego resolvera, ponownej kompilacji/PDF i formalizacji E3/DG-01.
+
+Audyt naprawczy 58/60 jednostek (49/49 teorii), 39/39 dowodów, 9/11 przykładów. Sekcja 9: 8/10 jednostek, 7/7 dowodów. Stabilizacja 2+1 teorii i 1+1 przykładów pozostaje otwarta.
+
+**RTPC-27 — Następnie:** sekcja 9 partia 4 — dwa ostatnie przykłady, kontrprzykłady całkowalności przekrojów dla słabych całek oraz całki Birkhoffa w przestrzeni ośrodkowej (ex:weak-fubini-failure15b, ex:birkhoff-fubini-separable-failure15b). Bez ponawiania teorii ani wcześniejszych przykładów.

@@ -1,0 +1,14 @@
+# AL-01 — dalszy odczyt naprawczy E3/DG-01, 2026-12-06
+
+Źródło przed: eebf7d6e5fe3b788eb59b7948cc9fd69b4cf1979. Po: 4b7321ad2b793b54e511bf42e7a52bebe1c10f03. Commit ff40826a6c847f9c9ab301606bfab156c30c3779. Kontynuacja raportu 2026-12-06-AL-01-04-reconciliation-and-repair.md.
+
+## Odczyt i naprawy
+- Sekcje początkowe: zdefiniowano charakterystykę ciała i działania F2; w przykładzie wielomianów jawny całkowity parametr d. W przykładzie K^S rozpisano działania, dobre określenie i weryfikację aksjomatów przez ewaluację, w tym przypadek S pustego. Przed uwagą o module dodano jawny odsyłacz do definicji AA-16.
+- Podprzestrzenie: w istniejącym przykładzie równań jednorodnych i niejednorodnych wykazano niepustość, jawnie zastosowano kryterium, podano punkt p i równoważność A=p+W. W uwadze o sumie algebraicznej wskazano dziedziny, zero, przynależność składników i kryterium. Sprawdzono argument dla pokryć skończonych nad ciałem nieskończonym i kontrprzykład nad F2.
+- Rozpinanie i niezależność: jawny zakres m; w równości span(A∪B) rozdzielono składniki z przecięcia bez podwójnego liczenia. Przed użyciem ogólnej sumy indeksowanej zdefiniowano nośnik i jego oznaczenie, a w cor:lin-podrodziny sprecyzowano parami różne elementy S (nie wolno wnioskować o zerowaniu współczynników przed zebraniem powtórzeń). Sprawdzono kryteria niezależności, skończony charakter, kontrprzykłady i obie implikacje.
+- Bazy skończone: odczytano usuwanie generatorów, wymianę Steinitza (w tym m=0/r=0), równość mocy, uzupełnianie, kryteria bazy, równoważności skończonej wymiarowości, wymiar podprzestrzeni. W dwóch przykładach zdefiniowano B przed użyciem symbolu [.]_B.
+- Bazy dowolne: sprawdzono łańcuchy, puste łańcuchy, rozszerzenie i wybór bazy z generatorów, współrzędne Hamela (skończony nośnik, bijekcja, liniowość, I puste), charakteryzacje bazy. Dodano jawny odsyłacz do lematu Zorna. W istniejącym przykładzie rekurencji Fibonacciego rozpisano konstrukcję i indukcję jednoznaczności.
+- Cele nowych atlasref istnieją: AA-16 aa:def:modules-full (c0ccd6903a604d28fa98c2e536dae5643c2561ef) i LST-26 thm:choice-zorn (a67f45006dcf0a40cdb5d8b7b6f7b7d2947fa4d2).
+
+## Stan
+69 etykiet, 24 środowiska proof i 21 bloków przykładów zachowano; zagnieżdżenie środowisk PASS. Nie dodano nowych przykładów. To odczyt naprawczy, nie czysty odczyt stabilizacyjny; licznik 0/2 po zmianie. Odczyt po poprawkach musi objąć także wcześniejszą część oraz wszystkie pozostałe nieformalne rachunki, podpisy, hipotezy i odsyłacze; w razie kolejnej koniecznej poprawki ponownie wyzerować licznik dotkniętego zakresu. CI, kompilacja, kontrola PDF, test listingów nie zostały wykonane. AL-02–04 bez zmian, pozostają otwarte.

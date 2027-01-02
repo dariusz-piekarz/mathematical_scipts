@@ -1,0 +1,23 @@
+<!doctype html><html lang="pl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>HA-03 — trzy metody aproksymacji</title><style>body{font:16px system-ui;color:#172033;max-width:1250px;margin:24px auto;padding:0 16px}h1{font-size:24px}label{margin-right:24px}select{font:inherit;padding:5px 12px}#plot{width:100%}</style></head><body><h1>HA-03 — trzy metody aproksymacji</h1><p>Porównanie sum częściowych, średnich Fejéra i sum Abela dla tej samej funkcji skokowej. N oraz r wybieramy niezależnie.</p><label>N <select id="n"><option>2</option><option>4</option><option>8</option><option>16</option><option>32</option><option>64</option></select></label><label>r <select id="r"><option>0.5</option><option>0.8</option><option>0.9</option><option>0.95</option><option>0.98</option></select></label><div id="plot"></div><script src="plotly-3.3.1.min.js"></script><script>const kind='comparison';
+const pi=Math.PI, x=Array.from({length:2401},(_,i)=>pi*(i-1200)/1200);
+const blue='#2563eb',red='#c2410c',green='#047857',gray='#64748b';
+function trace(x,y,name,color,c,dash='solid',fill=false,legend=true){return {x,y,name,type:'scatter',mode:'lines',line:{color,width:2.5,dash},xaxis:c===1?'x':'x2',yaxis:c===1?'y':'y2',fill:fill?'tozeroy':'none',showlegend:legend};}
+function draw(){
+ const n=Number(document.getElementById('n').value),r=Number(document.getElementById('r').value);
+ const a=[],b=[],s=[]; let titles,yr;
+ if(kind==='kernels'){
+  for(const t of x){const d=Math.sin(t/2);a.push(Math.abs(d)<1e-12?n+1:Math.pow(Math.sin((n+1)*t/2)/d,2)/(n+1));b.push((1-r*r)/((1-r)**2+2*r*(1-Math.cos(t))));}
+  const m=Math.max(n+1,(1+r)/(1-r));yr=[-.03*m,1.08*m];titles=['Jądro Fejéra','Jądro Poissona'];
+ }else{
+  for(const t of x){let p=0,q=0;for(let k=1;k<=n;k+=2){const z=Math.sin(k*t)/k;p+=z;q+=(1-k/(n+1))*z;}s.push(4/pi*p);a.push(4/pi*q);b.push(2/pi*Math.atan2(2*r*Math.sin(t),1-r*r));}
+  yr=[-1.35,1.35];titles=['Pełny okres','Otoczenie skoku w zerze'];
+ }
+ let data=[];
+ if(kind==='kernels'){data=[trace(x,a,'Fₙ',blue,1,'solid',true),trace(x,b,'Pᵣ',green,2,'solid',true)];}
+ else{for(const c of [1,2]){data.push(trace([-pi,0],[-1,-1],'Funkcja wyjściowa',gray,c,'dash',false,c===1),trace([0,pi],[1,1],'Funkcja wyjściowa',gray,c,'dash',false,false),trace(x,s,'Dirichlet',blue,c,'solid',false,c===1),trace(x,a,'Fejér',red,c,'dash',false,c===1),trace(x,b,'Poisson',green,c,'dot',false,c===1));}}
+ const axisTitle=kind==='kernels'?'t':'x';
+ const layout={height:570,margin:{l:65,r:35,t:65,b:150},font:{size:14},paper_bgcolor:'white',plot_bgcolor:'white',legend:{orientation:'h',x:.5,xanchor:'center',y:-.28,yanchor:'top'},xaxis:{domain:[0,.43],range:[-pi,pi],title:axisTitle},xaxis2:{domain:[.57,1],range:kind==='kernels'?[-pi,pi]:[-.6,.6],title:axisTitle,anchor:'y2'},yaxis:{range:yr},yaxis2:{range:yr,anchor:'x2'},annotations:titles.map((text,i)=>({text,x:i===0?.215:.785,y:1.07,xref:'paper',yref:'paper',showarrow:false,font:{size:16}}))};
+ Plotly.react('plot',data,layout,{responsive:true,displaylogo:false});
+}
+document.querySelectorAll('select').forEach(e=>e.addEventListener('change',draw));draw();
+</script></body></html>

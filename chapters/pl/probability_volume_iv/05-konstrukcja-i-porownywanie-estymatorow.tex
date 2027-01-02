@@ -1,5 +1,6 @@
 \chapter{Konstrukcja i porównywanie estymatorów}
 \label{ch:estimators}
+\providecommand{\atlasref}[2]{#2}
 \paragraph{Powiązania i odsyłacze.} Wcześniejsze definicje funkcji wiarygodności i ryzyka pochodzą z rozdziałów~\ref{ch:likelihood} i~\ref{ch:decision}; o UMVU mówimy w rozdziale~\ref{ch:sufficiency}.
 
 
@@ -15,7 +16,7 @@ prawdopodobieństwo $e^{-\lambda t}$ bezawaryjnej pracy przez czas $t$.
 Odróżnimy zatem \emph{parametr modelu} od \emph{estymowanej wielkości}.
 
 \begin{definicja}[Estymand i estymator]\label{def:estimand}
-Niech $\mathcal E=(\mathsf X,\calA,\{P_\theta:\theta\in\Theta\})$
+Niech $\mathcal E=(\mathsf X,\calA,(P_\theta)_{\theta\in\Theta})$
 będzie eksperymentem statystycznym, $g:\Theta\to\R^k$ ustaloną
 funkcją, a $T:(\mathsf X,\calA)\to(\R^k,\calB(\R^k))$
 mierzalnym odwzorowaniem. Wielkość $g(\theta)$ nazywamy
@@ -35,24 +36,71 @@ wybrać algorytm. Dla przykładu liczba awarii przypadająca na godzinę
 i prawdopodobieństwo przynajmniej jednej awarii w ciągu godziny
 nie są tym samym parametrem, nawet w modelu Poissona.
 
+\begin{wniosek}[Błąd średniokwadratowy estymatora wektorowego]
+\label{cor:rp4-05-vector-mse}
+Dla $T\in L^2(P_\theta;\R^k)$ oraz rzeczywistej
+wektorowej funkcji docelowej $g(\theta)$
+\[
+ \E_\theta\norm{T-g(\theta)}^2
+ =\operatorname{tr}\operatorname{Cov}_\theta(T)
+                          +\norm{b_T(\theta)}^2.
+\]
+\end{wniosek}
+\begin{proof}
+Rozkładamy $T-g(\theta)=(T-\E_\theta T)+b_T(\theta)$.
+Po rozwinięciu kwadratu normy wyraz mieszany
+ma zerową średnią, bo $b_T(\theta)$ jest
+wektorem deterministycznym i
+$\E_\theta(T-\E_\theta T)=0$.
+Oczekiwany kwadrat normy wektora centrowanego
+to suma wariancji współrzędnych,
+czyli ślad macierzy kowariancji.
+\end{proof}
+
 \begin{definicja}[Zgodność i szybkość zbieżności]\label{def:est-consistency}
-Dla eksperymentów $\mathcal E_n$ z parametrem $\theta\in\Theta$
+Dla eksperymentów $\mathcal E_n$ z rodziną praw
+$(P_{\theta,n})_{\theta\in\Theta}$
 i estymatorów $T_n$ wielkości $g(\theta)$ mówimy, że
 $T_n$ jest \emph{zgodny}, jeżeli dla każdego $\theta$ i $\varepsilon>0$
-zachodzi $P_\theta(\|T_n-g(\theta)\|>\varepsilon)\to0$.
-Zgodność \emph{mocna} oznacza zbieżność prawie na pewno, gdy
-estymatory są określone na wspólnej przestrzeni probabilistycznej.
+zachodzi $P_{\theta,n}(\|T_n-g(\theta)\|>\varepsilon)\to0$.
+Zgodność \emph{mocna} oznacza zbieżność prawie na pewno
+dla każdego parametru, gdy estymatory są
+określone na wspólnej przestrzeni probabilistycznej
+z prawem zgodnym z odpowiednimi prawami $P_{\theta,n}$.
+Nie definiujemy tej własności przez same, niezwiązane
+ze sobą prawa pojedynczych $T_n$.
 Jeżeli $\sqrt n(T_n-g(\theta))$ zbiega według rozkładu do pewnej
 zmiennej $Z_\theta$, mówimy, że ciąg $\sqrt n(T_n-g(\theta))$ ma granicę rozkładową; nie wyklucza to szybszej zbieżności w przypadku granicy zdegenerowanej.
 \end{definicja}
 
 Nieobciążoność jest własnością wartości oczekiwanej dla danego $n$;
 zgodność opisuje zachowanie przy rosnącej liczbie danych; MSE
-mierzy błąd w określonej funkcji straty. Żadna z tych własności
-nie implikuje automatycznie pozostałych. Na przykład dla
+mierzy błąd w określonej funkcji straty. Nie każda z tych własności implikuje pozostałe.
+W szczególności zbieżność MSE do zera daje zgodność
+według prawdopodobieństwa: z nierówności Markowa
+$P_{\theta,n}(|T_n-g(\theta)|>\varepsilon)
+\le\operatorname{MSE}_\theta(T_n)/\varepsilon^2$.
+Jeżeli dodatkowo suma tych MSE po $n$ jest skończona
+na wspólnej przestrzeni, pierwszy lemat
+Borela--Cantellego dla $\varepsilon=1/m$,
+$m\ge1$, daje zgodność mocną.
+Odwrotna implikacja bez kontroli momentów nie zachodzi. Na przykład dla
 $X_1,\ldots,X_n\iid\Normal(\mu,1)$ estymator $T_n=X_1$
 jest nieobciążony dla każdego $n$, ale nie jest zgodny, ponieważ
 jego rozkład błędu nie zależy od $n$.
+
+\begin{przyklad}[Zgodność bez zaniku MSE]
+Niech $U\sim U(0,1)$, a estymowana wielkość
+jest równa zeru w modelu z tym prawem.
+Reguła $T_n=n\ind{\{U\le1/n\}}$ jest
+mierzalna i zbiega prawie na pewno do zera,
+gdyż na każdej trajektorii z $U>0$ jest
+ostatecznie zerowa. Tymczasem
+$\E T_n=1$ oraz $\E T_n^2=n$.
+Rzadkie, ale coraz większe błędy
+uniemożliwiają zbieżność w $L^2$,
+mimo mocnej zgodności.
+\end{przyklad}
 
 \section{Metoda momentów: dopasowujemy proste funkcjonały rozkładu}
 \label{sec:moments-method}
@@ -64,11 +112,11 @@ otrzymane równania. Istotą metody są jednak warunki istnienia momentów,
 identyfikowalność oraz istnienie rozwiązania w przestrzeni parametrów.
 
 \begin{definicja}[Estymator metodą momentów]\label{def:mom}
-Niech $X_1,\ldots,X_n$ będą próbą prostą z rozkładu $P_\theta$,
+Niech $X_1,\ldots,X_n$ będą próbą prostą z prawa $P_\theta$ na przestrzeni mierzalnej $(\mathsf S,\mathcal S)$,
 $\theta\in\Theta\subset\R^d$. Niech
 $h:\mathsf S\to\R^d$ będzie mierzalna i całkowalna przy każdym
 $P_\theta$, a $m(\theta)=\E_\theta h(X_1)$.
-Mierzalne rozwiązanie $\widehat\theta_{\rm MM}$ równania
+Mierzalne rozwiązanie $\widehat\theta_{\rm MM}:(\mathsf S^n,\mathcal S^{\otimes n})\to(\Theta,\mathcal B(\Theta))$ równania
 \[
 m(\widehat\theta_{\rm MM})=\frac1n\sum_{i=1}^n h(X_i)
 \]
@@ -85,21 +133,36 @@ $\theta_0\in\Theta\subset\R^d$, i niech $\E_{\theta_0}\|h(X_1)\|<\infty$.
 Załóżmy, że istnieje zbiór otwarty $U\subset\R^d$ zawierający
 $m(\theta_0)$ oraz funkcja ciągła $q:U\to\Theta$ spełniająca
 $q(m(\theta_0))=\theta_0$ i $m(q(y))=y$ dla wszystkich $y\in U$.
-Definiujemy $\widehat\theta_n=q(n^{-1}\sum_i h(X_i))$ na zdarzeniu,
+Definiujemy $\widehat\theta_n=q(n^{-1}\sum_{i=1}^n h(X_i))$ na zdarzeniu,
 na którym średnia należy do $U$, a poza nim przypisujemy ustaloną
 wartość z $\Theta$. Wtedy $\widehat\theta_n\to\theta_0$ prawie na pewno.
 \end{twierdzenie}
 \begin{proof}
-Stosujemy mocne prawo wielkich liczb do każdej z $d$ współrzędnych
+Stosujemy silne prawo wielkich liczb (\atlasref{P1-08::ch:lln}{tom I}) do każdej z $d$ współrzędnych
 $h(X_i)$. Na wspólnym zdarzeniu prawdopodobieństwa jeden
-$\bar h_n:=n^{-1}\sum_i h(X_i)\to m(\theta_0)$.
+$\bar h_n:=n^{-1}\sum_{i=1}^n h(X_i)\to m(\theta_0)$.
 Ponieważ $U$ jest otwarte, od pewnego losowego indeksu $N(\omega)$
-mamy $\bar h_n\in U$. Dla tych $n$ estymator jest równy
+mamy $\bar h_n\in U$. Reguła zdefiniowana przez ciągłą funkcję $q$ na otwartym $U$ i stałą poza nim jest mierzalna. Dla tych $n$ estymator jest równy
 $q(\bar h_n)$. Z ciągłości $q$ w $m(\theta_0)$ dostajemy
 $q(\bar h_n)\to q(m(\theta_0))=\theta_0$. Dowód uwzględnia
 także możliwość, że dla małych prób układ momentowy nie ma rozwiązania.
 \end{proof}
 
+
+\begin{uwaga}
+Jeżeli $\theta_0$ jest punktem wewnętrznym
+$\Theta$, $m$ jest klasy $C^1$ w otoczeniu $\theta_0$
+i $Dm(\theta_0)$ jest odwracalne, to z twierdzenia
+o funkcji odwrotnej
+(\atlasref{RTPC-18::thm:inverse15}{rachunek różniczkowy})
+istnieją lokalne otoczenia i odwrotność $q$
+jak w Twierdzeniu~\ref{thm:mom-consistency}.
+Jest to warunek lokalny. Jeżeli funkcja $m$
+ma kilka globalnych gałęzi odwrotnych,
+sama lokalna odwracalność nie wskazuje,
+którą gałąź wybrać na podstawie danych
+bez znajomości $\theta_0$.
+\end{uwaga}
 
 \begin{twierdzenie}[Asymptotyczny rozkład estymatora momentowego]
 \label{thm:mom-clt}
@@ -108,19 +171,19 @@ $P_{\theta_0}$, niech $h(X_1)$ będzie rzeczywista,
 $\E_{\theta_0}h(X_1)=m_0$, $0<\Var_{\theta_0}(h(X_1))=v<\infty$.
 Załóżmy, że funkcja $q$ jest określona i różniczkowalna w otoczeniu
 $m_0$, przy czym $q(m_0)=\theta_0$. Niech
-$\widehat\theta_n=q(n^{-1}\sum_i h(X_i))$ wszędzie, gdzie argument
+$\widehat\theta_n=q(n^{-1}\sum_{i=1}^n h(X_i))$ wszędzie, gdzie argument
 należy do tego otoczenia, a poza nim przypiszmy stałą wartość.
 Wtedy
 \[
 \sqrt n(\widehat\theta_n-\theta_0)
-\xrightarrow{d}\Normal(0,v[q'(m_0)]^2).
+\xrightarrow{\mathcal D}\Normal(0,v[q'(m_0)]^2).
 \]
 Dopuszczamy rozkład graniczny skupiony w zerze, gdy $q'(m_0)=0$.
 \end{twierdzenie}
 \begin{proof}
 Z centralnego twierdzenia granicznego zastosowanego do zmiennej
 $h(X_i)$ wynika
-$\sqrt n(\bar h_n-m_0)\xrightarrow{d}\Normal(0,v)$,
+$\sqrt n(\bar h_n-m_0)\xrightarrow{\mathcal D}\Normal(0,v)$,
 a więc w szczególności $\bar h_n\to m_0$ według
 prawdopodobieństwa. Z różniczkowalności $q$ w $m_0$ mamy
 $q(y)=q(m_0)+q'(m_0)(y-m_0)+r(y)(y-m_0)$,
@@ -137,12 +200,115 @@ a ciąg $\sqrt n(\bar h_n-m_0)$ jest ciasny, bo ma granicę
 według rozkładu. Ich iloczyn dąży więc do zera według
 prawdopodobieństwa. Z twierdzenia Slutsky'ego otrzymujemy tezę.
 \end{proof}
+\begin{twierdzenie}[Wielowymiarowy estymator momentowy]
+\label{thm:rp4-05-vector-mom}
+Niech $H_i=h(X_i)\in\R^d$ będą niezależnymi
+wektorami o tym samym rozkładzie,
+$m_0=\E H_i$, $\Sigma=\operatorname{Cov}(H_i)$,
+$\E\norm{H_i}^2<\infty$.
+Niech $q:U\to\R^k$ będzie mierzalna,
+a $U$ otwartym otoczeniem $m_0$,
+i załóżmy, że $q$ jest różniczkowalna
+w sensie Frécheta w $m_0$.
+Dla $T_n=q(\overline H_n)$ gdy
+$\overline H_n=n^{-1}\sum_{i=1}^n H_i$ należy do $U$,
+z dowolnym mierzalnym stałym przedłużeniem
+poza tym zdarzeniem, mamy
+\[
+ \sqrt n(T_n-q(m_0))
+ \xrightarrow{\mathcal D}\mathcal N_k
+             (0,Dq(m_0)\Sigma Dq(m_0)^{\mathsf T}).
+\]
+Nie wymagamy odwracalności macierzy
+$\Sigma$ ani macierzy granicznej.
+\end{twierdzenie}
+\begin{proof}
+Najpierw uzasadnimy używaną wielowymiarową
+wersję CTG. Połóżmy $V_n=\sqrt n(\overline H_n-m_0)$.
+Dla dowolnego $u\in\R^d$ skalarny CTG
+z \atlasref{P1-09::ch:clt}{tomu I}
+daje $u^{\mathsf T}V_n\xrightarrow{\mathcal D}
+\mathcal N(0,u^{\mathsf T}\Sigma u)$
+(przy zerowej wariancji wszystkie
+centrowane składniki tej projekcji
+są zerowe prawie na pewno).
+W szczególności funkcje charakterystyczne
+$V_n$ zbiegają punktowo do
+$\exp(-u^{\mathsf T}\Sigma u/2)$,
+czyli funkcji charakterystycznej
+$\Sigma^{1/2}Z$, gdzie $Z$ jest
+$d$-wymiarowym standardowym wektorem normalnym.
+Z niezależności
+$\E\norm{V_n}^2=\operatorname{tr}\Sigma$,
+więc nierówność Markowa daje
+jednostajną ciasność praw $V_n$.
+Z twierdzenia Prochorowa
+(\atlasref{ME-22::thm:prokhorov-22}{teoria miary})
+dowolny podciąg ma wąsko zbieżny podpodciąg,
+którego funkcja charakterystyczna
+jest podaną granicą, ponieważ
+$x\mapsto e^{i u^{\mathsf T}x}$ jest
+ograniczona i ciągła.
+Jednoznaczność miary z funkcji
+charakterystycznej wynika z jednoznaczności
+transformaty dla skończonych dodatnich
+miar Radona na $\R^d$
+(\atlasref{HA-25::thm:dt-haar-bochner}{twierdzenie Bochnera}):
+dla grupy $G=\R^d$ charaktery to
+$x\mapsto e^{i u^{\mathsf T}x}$, z
+naturalną identyfikacją grupy sprzężonej
+z $\R^d$.
+Wynika stąd, że każda granica podciągu
+jest prawem $\Sigma^{1/2}Z$.
+Gdyby zbieżność wąska całego ciągu
+nie zachodziła, istniałaby ograniczona
+ciągła funkcja testowa i podciąg,
+na którym różnica całek od
+granicznej całki nie dąży do zera.
+Tego podciągu podpodciąg wąsko zbieżny
+prowadziłby do sprzeczności.
+Otrzymujemy zatem CTG dla $V_n$.
+
+Z silnego prawa wielkich liczb dla współrzędnych
+$\overline H_n\to m_0$ prawie na pewno,
+więc prawdopodobieństwo $\overline H_n\in U$
+dąży do jedności. Różniczkowalność daje
+\[
+ q(m_0+u)-q(m_0)=Dq(m_0)u+R(u),
+ \qquad \frac{\norm{R(u)}}{\norm u}\longrightarrow0
+ \quad(u\to0,\ u\ne0).
+\]
+Kładziemy $R(0)=0$.
+Wstawiając $u=\overline H_n-m_0$,
+na zdarzeniu należenia do $U$
+norma $\sqrt n R(u)$ jest ograniczona
+iloczynem dwóch zmiennych:
+$\sqrt n\norm{\overline H_n-m_0}$,
+które tworzą rodzinę ciasną, i
+$\norm{R(u)}/\norm u$, dążących
+do zera według prawdopodobieństwa
+(z konwencją zero przy $u=0$).
+Iloczyn zbiega do zera według
+prawdopodobieństwa: dla dowolnego
+progu najpierw ograniczamy pierwszą
+zmienną z prawdopodobieństwem
+co najmniej $1-\eta$, a potem
+korzystamy ze zbieżności drugiej.
+Poza $U$ dowolne stałe przedłużenie
+nie zmienia granicy rozkładowej,
+gdyż prawdopodobieństwo tego
+zdarzenia dąży do zera.
+Z twierdzenia Slutsky'ego i liniowego
+obrazu normalnego wektora otrzymujemy
+żądaną granicę.
+\end{proof}
+
 \begin{przyklad}[Błąd standardowy estymatora intensywności]
 Dla czasów wykładniczych $X_i\sim\operatorname{Exp}(\lambda)$
 wybieramy $h(x)=x$ i $q(m)=1/m$. Wówczas
 $m_0=1/\lambda$, $v=1/\lambda^2$ oraz
 $q'(m_0)=-\lambda^2$. Poprzednie twierdzenie daje
-$\sqrt n(\widehat\lambda-\lambda)\xrightarrow{d}
+$\sqrt n(\widehat\lambda-\lambda)\xrightarrow{\mathcal D}
 \Normal(0,\lambda^2)$. Zatem orientacyjny błąd standardowy MLE
 wynosi $\widehat\lambda/\sqrt n$ przy dużym $n$;
 nie jest to wzór na jego dokładny rozkład dla małej próby.
@@ -153,20 +319,20 @@ Dla $X_i\iid\operatorname{Bernoulli}(p)$ mamy $\E X_i=p$, stąd
 $\widehat p_{\rm MM}=\bar X$; jest to także MLE.
 Dla $Y_i\iid\Pois(\lambda)$ średnia wynosi $\lambda$, więc
 $\widehat\lambda_{\rm MM}=\bar Y$, ponownie tak samo jak MLE.
-Zbieżność obu wynika z MPWL. Równość tych dwóch procedur jest
+Zgodność mocna obu wynika z silnego prawa wielkich liczb. Równość tych dwóch procedur jest
 własnością modeli, a nie ogólnym twierdzeniem o metodach estymacji.
 \end{przyklad}
 
-\begin{zadanie}[Beta z dwóch momentów]
+\begin{przyklad}[Beta z dwóch momentów]
 \label{zad:beta-mom}
-Niech $X_1,\ldots,X_n\iid\operatorname{Beta}(\alpha,\beta)$,
+Niech $n\ge2$ i $X_1,\ldots,X_n\iid\operatorname{Beta}(\alpha,\beta)$,
 $\alpha,\beta>0$, o średniej $\mu$ i wariancji $v$.
-Wyznacz estymatory momentowe $\alpha,\beta$ i sprawdź,
+Wyznaczymy estymatory momentowe i sprawdzimy,
 kiedy istnieją w dodatniej przestrzeni parametrów.
-\par\emph{Rozwiązanie.} Dla $k=\alpha+\beta$ zachodzi
+\par\emph{Obliczenia.} Dla $k=\alpha+\beta$ zachodzi
 $\mu=\alpha/k$ oraz $v=\mu(1-\mu)/(k+1)$. Zatem
 $k=\mu(1-\mu)/v-1$ i $\alpha=\mu k$, $\beta=(1-\mu)k$.
-Wstawiamy $\bar X$ i $v_n=n^{-1}\sum_i(X_i-\bar X)^2$:
+Wstawiamy $\bar X$ i $v_n=n^{-1}\sum_{i=1}^n(X_i-\bar X)^2$:
 \[
 \widehat k=\frac{\bar X(1-\bar X)}{v_n}-1,\qquad
 \widehat\alpha=\bar X\widehat k,\quad
@@ -175,11 +341,15 @@ Wstawiamy $\bar X$ i $v_n=n^{-1}\sum_i(X_i-\bar X)^2$:
 Wymagamy $0<\bar X<1$ i $0<v_n<\bar X(1-\bar X)$.
 Dla rzeczywistych danych z wnętrza $(0,1)$ i niezerowej wariancji
 nierówność $v_n<\bar X(1-\bar X)$ wynika z $x_i^2<x_i$:
-$v_n=n^{-1}\sum_i x_i^2-\bar X^2<\bar X-\bar X^2$.
+$v_n=n^{-1}\sum_{i=1}^n x_i^2-\bar X^2<\bar X-\bar X^2$.
 Jeżeli wszystkie obserwacje są jednakowe, $v_n=0$ i metoda nie
-daje skończonego rozwiązania. W praktyce dla danych przy brzegu
+daje skończonego rozwiązania. W modelu beta dla $n\ge2$
+to zdarzenie ma prawdopodobieństwo zero z istnienia
+gęstości i niezależności obserwacji.
+Dla $n=1$ metoda dwóch momentów nie daje rozwiązania,
+bo $v_1=0$ niezależnie od wyniku. W praktyce dla danych przy brzegu
 albo nadmiernie skoncentrowanych warto porównać wynik z numerycznym MLE.
-\end{zadanie}
+\end{przyklad}
 
 \section{Różne metody, ten sam model: rozkład jednostajny}
 \begin{twierdzenie}[Trzy estymatory końca przedziału i ich ryzyka]
@@ -203,9 +373,15 @@ otrzymujemy $\E2\bar X=\theta$ i
 $\Var(2\bar X)=4(\theta^2/12)/n=\theta^2/(3n)$.
 Maksimum ma dystrybuantę $P_\theta(M\le t)=(t/\theta)^n$
 dla $0\le t\le\theta$, a więc gęstość
-$n t^{n-1}/\theta^n$. Stąd przez całkowanie
-$\E M=n\theta/(n+1)$ oraz
-$\E M^2=n\theta^2/(n+2)$. Zatem
+$n t^{n-1}/\theta^n$. Stąd dla $r=1,2$ mamy
+\[
+ \E_\theta M^r=
+ \int_0^\theta t^r\frac{nt^{n-1}}{\theta^n}
+                       \,\mathrm d\lambda_1(t)
+ =\frac{n\theta^r}{n+r}.
+\]
+W szczególności $\E M=n\theta/(n+1)$
+oraz $\E M^2=n\theta^2/(n+2)$. Zatem
 \[
 \E(M-\theta)^2=\frac{n\theta^2}{n+2}
 -\frac{2n\theta^2}{n+1}+\theta^2
@@ -220,6 +396,40 @@ $1/(n(n+2))<2/((n+1)(n+2))$ i
 $1/(n(n+2))<1/(3n)$, co kończy porównanie.
 \end{proof}
 
+
+\begin{wniosek}[Najlepsza wielokrotność maksimum w ryzyku kwadratowym]
+\label{cor:rp4-05-uniform-optimal}
+W modelu z Twierdzenia~\ref{thm:uniform-comparison}
+spośród reguł $cM$, $c\in\R$, najmniejsze
+ryzyko dla każdego $\theta>0$ ma
+$T_*=\frac{n+2}{n+1}M$ i wynosi
+$\theta^2/(n+1)^2$.
+Jest to estymator obciążony, ale
+ściśle poprawia MSE nieobciążonego $T_U$
+w tej klasie.
+\end{wniosek}
+\begin{proof}
+Z momentów obliczonych w poprzednim
+twierdzeniu
+\[
+ \E_\theta(cM-\theta)^2=\theta^2
+       \left(\frac{nc^2}{n+2}
+                -\frac{2nc}{n+1}+1\right).
+\]
+Jest to ściśle wypukły wielomian
+kwadratowy w $c$; jego pochodna
+znika dla $c=(n+2)/(n+1)$.
+Wstawienie daje
+$\theta^2[1-n(n+2)/(n+1)^2]=\theta^2/(n+1)^2$.
+Ponieważ $(n+1)^2=n(n+2)+1$, ryzyko
+jest ściśle mniejsze niż
+$\theta^2/[n(n+2)]$ dla $T_U$.
+Obciążenie wynosi
+$\E T_*-\theta=-\theta/(n+1)^2$.
+Porównanie dotyczy straty kwadratowej
+w tej klasie, nie kryterium najlepszej
+nieobciążonej estymacji.
+\end{proof}
 
 \begin{center}
 \begin{tikzpicture}[x=.47cm,y=15cm,>=Latex]
@@ -261,10 +471,10 @@ model jednostajny przestaje być odpowiedni.
 \section{Estymacja parametru z rozkładu wykładniczego}
 \begin{twierdzenie}[Estymator intensywności i jego obciążenie]
 \label{thm:exp-rate}
-Niech $X_1,\ldots,X_n\iid\operatorname{Exp}(\lambda)$,
+Niech $n\ge1$ i $X_1,\ldots,X_n\iid\operatorname{Exp}(\lambda)$,
 $\lambda>0$, w parametryzacji z gęstością
 $f_\lambda(x)=\lambda e^{-\lambda x}\ind{\{x>0\}}$.
-Dla $S=\sum_iX_i$ estymator metodą momentów i MLE wynosi
+Dla $S=\sum_{i=1}^nX_i$ estymator metodą momentów i MLE wynosi
 $\widehat\lambda_{\rm ML}=n/S$ prawie na pewno.
 Jeśli $n>1$, to $\E_\lambda\widehat\lambda_{\rm ML}
 =n\lambda/(n-1)$, a $\widetilde\lambda=(n-1)/S$ jest
@@ -278,26 +488,89 @@ Log-wiarygodność $\ell(\lambda)=n\log\lambda-\lambda S$
 ma pochodną $n/\lambda-S$, stąd to samo maksimum; wartości
 na brzegach $0$ i $+\infty$ są mniejsze dla $S>0$.
 Suma niezależnych czasów wykładniczych ma rozkład gamma o
-parametrach kształtu $n$ i intensywności $\lambda$:
+parametrach kształtu $n$ i intensywności $\lambda$.
+Możemy to sprawdzić indukcyjnie: dla $n=1$ jest
+to gęstość wykładnicza; jeśli dla $S_n$ gęstość
+wynosi $\lambda^n s^{n-1}e^{-\lambda s}/(n-1)!$,
+to splot z gęstością $X_{n+1}$ dla $s>0$ daje
+\[
+ \int_0^s\frac{\lambda^n t^{n-1}e^{-\lambda t}}{(n-1)!}
+           \lambda e^{-\lambda(s-t)}\,\mathrm d\lambda_1(t)
+ =\frac{\lambda^{n+1}e^{-\lambda s}s^n}{n!}.
+\]
+Wobec tego
 $f_S(s)=\lambda^n s^{n-1}e^{-\lambda s}/\Gamma(n)$ dla $s>0$.
 Dla $n>k$ obliczenie całki gamma daje
 \[
 \E_\lambda S^{-k}
 =\frac{\lambda^n}{\Gamma(n)}
- \int_0^\infty s^{n-k-1}e^{-\lambda s}\,\dd s
+ \int_0^\infty s^{n-k-1}e^{-\lambda s}\,\mathrm d\lambda_1(s)
 =\lambda^k\frac{\Gamma(n-k)}{\Gamma(n)}.
 \]
-Podstawiając $k=1,2$, dostajemy
+Podstawiając $k=1$ dla $n>1$ oraz $k=2$ dla $n>2$, dostajemy
 $\E S^{-1}=\lambda/(n-1)$ oraz
 $\E S^{-2}=\lambda^2/((n-1)(n-2))$.
-Pomnożenie przez odpowiednie czynniki kończy dowód.
+Pomnożenie pierwszej równości przez $n$ lub
+$n-1$ daje średnie obu estymatorów.
+Dla $n>2$,
+\[
+ \Var_\lambda((n-1)/S)=
+ (n-1)^2\E S^{-2}-((n-1)\E S^{-1})^2
+ =\lambda^2/(n-2).
+\]
+Dla $n\le k$ odpowiedni moment ujemny
+jest nieskończony: całka w otoczeniu zera
+zawiera czynnik porównywalny z $s^{n-k-1}$
+i rozbiega się dla wykładnika $\le-1$.
+To wyjaśnia obydwa warunki na $n$.
 \end{proof}
 
-\begin{zadanie}[Pięć czasów do awarii: czy poprawiać obciążenie?]
+\begin{wniosek}[Porównanie ryzyk estymatorów intensywności]
+\label{cor:rp4-05-exp-risk}
+Dla $n>2$ i modelu z Twierdzenia~\ref{thm:exp-rate},
+\[
+ \MSE_\lambda(n/S)=
+ \frac{\lambda^2(n+2)}{(n-1)(n-2)},\qquad
+ \MSE_\lambda((n-1)/S)=\frac{\lambda^2}{n-2}.
+\]
+W klasie wielokrotności $c/S$ jednoczesne
+minimum ryzyka dla każdego $\lambda>0$
+osiąga $c=n-2$, z ryzykiem
+$\lambda^2/(n-1)$.
+Dla $n\le2$ ryzyko kwadratowe
+każdej niezerowej wielokrotności $1/S$
+jest nieskończone.
+\end{wniosek}
+\begin{proof}
+Dla $n>2$ z momentów ujemnych
+\[
+ R(c)=\E_\lambda(c/S-\lambda)^2
+ =\lambda^2\left(
+    \frac{c^2}{(n-1)(n-2)}-
+    \frac{2c}{n-1}+1\right).
+\]
+Podstawienie $c=n,n-1$ daje dwie
+pierwsze równości. Pochodna wielomianu
+znika dokładnie przy $c=n-2$,
+a dodatni współczynnik kwadratowy
+daje minimum, o wartości
+$\lambda^2/(n-1)$.
+Dla $n\le2$ oraz $c\ne0$ na zbiorze
+$0<S<|c|/(2\lambda)$ mamy
+$|c/S-\lambda|\ge |c|/(2S)$
+z odwróconej nierówności trójkąta.
+Całka $\E[S^{-2}\ind{\{S<|c|/(2\lambda)\}}]$
+jest nieskończona, jak w dowodzie
+Twierdzenia~\ref{thm:exp-rate}.
+To daje ostatnią tezę bez nieoznaczonego
+odejmowania nieskończonych momentów.
+\end{proof}
+
+\begin{przyklad}[Pięć czasów do awarii: czy poprawiać obciążenie?]
 Zaobserwowano czasy $0{,}4$, $0{,}6$, $1{,}2$, $1{,}8$, $2{,}0$
-godziny. W modelu wykładniczym oszacuj intensywność awarii
+godziny. W modelu wykładniczym oszacujemy intensywność awarii
 oraz średni czas do awarii.
-\par\emph{Rozwiązanie.} $S=6$ godzin, więc
+\par\emph{Obliczenia.} $S=6$ godzin, więc
 $\widehat\lambda_{\rm ML}=5/6\approx0{,}833$ na godzinę,
 a estymator nieobciążony intensywności to
 $\widetilde\lambda=4/6\approx0{,}667$ na godzinę.
@@ -308,7 +581,7 @@ samym estymatorem; nieliniowe przekształcenie estymatora
 nie zachowuje na ogół nieobciążoności. Przy tylko pięciu
 obserwacjach ocena sensowności modelu wykładniczego jest
 ważniejsza od trzeciej cyfry oszacowania.
-\end{zadanie}
+\end{przyklad}
 
 \section{Estymacja odporna: kiedy momenty i MLE zawodzą?}
 Załóżmy, że obserwujemy temperatury w stabilnym procesie, ale
@@ -322,9 +595,9 @@ efektywniej w sensie wariancji asymptotycznej.
 
 \begin{definicja}[Mediana, średnia obcięta, estymator Hubera]
 Niech $x_{(1)}\le\cdots\le x_{(n)}$ będą uporządkowanymi obserwacjami.
-Mediana empiryczna jest dowolnym mediano-minimalizatorem
-$\sum_i|x_i-a|$ (w przykładach przy $n$ parzystym wybieramy
-środek dwóch środkowych obserwacji). Przy całkowitym $k<n/2$
+Mediana empiryczna jest dowolnym minimizatorem
+$\sum_{i=1}^n|x_i-a|$ (w przykładach przy $n$ parzystym wybieramy
+środek dwóch środkowych obserwacji). Przy całkowitym $0\le k<n/2$
 \emph{dwustronną średnią obciętą} nazywamy
 $\overline x_{\rm trim}=(n-2k)^{-1}\sum_{i=k+1}^{n-k}x_{(i)}$.
 Dla $c>0$ wprowadzamy funkcję
@@ -334,25 +607,113 @@ $\sum_{i=1}^n\psi_c((x_i-a)/s)=0$ przy ustalonej skali $s>0$.
 W przypadku wielu rozwiązań potrzebna jest reguła wyboru.
 \end{definicja}
 
+\begin{twierdzenie}[Estymator Hubera przy ustalonej skali]
+\label{thm:rp4-05-huber}
+Dla dowolnych $n\ge1$ i danych
+$x_1,\ldots,x_n\in\R$ oraz $c,s>0$
+równanie
+$\sum_{i=1}^n\psi_c((x_i-a)/s)=0$
+ma niepusty zwarty przedział rozwiązań
+zawarty w $[\min_i x_i,\max_i x_i]$.
+Rozwiązania są dokładnie minimizatorami
+sumy strat Hubera
+$\sum_{i=1}^n\rho_c((x_i-a)/s)$, gdzie
+\[
+ \rho_c(u)=
+ \begin{cases}
+  u^2/2,& |u|\le c,\\
+  c|u|-c^2/2,& |u|>c.
+ \end{cases}
+\]
+Można mierzalnie wybrać najmniejsze
+rozwiązanie. Jeżeli w ustalonej
+próbie zastąpimy mniej niż połowę
+obserwacji dowolnymi rzeczywistymi
+wartościami, a $s,c$ pozostają stałe,
+wszystkie rozwiązania po zastąpieniu
+pozostają ograniczone przez
+$[m-cs,M+cs]$, gdzie $m,M$ są
+minimum i maksimum obserwacji
+niezastąpionych.
+\end{twierdzenie}
+\begin{proof}
+Funkcja $\rho_c$ jest wypukła i klasy $C^1$,
+z pochodną $\psi_c$.
+Niech $F_x(a)=\sum_{i=1}^n\psi_c((x_i-a)/s)$.
+Jest ciągła i nierosnąca w $a$.
+Jeśli $a<\min_i x_i$, wszystkie
+składniki są dodatnie, a jeśli
+$a>\max_i x_i$, wszystkie są ujemne.
+Z twierdzenia o wartości pośredniej
+zbiór zer jest niepusty, a przez
+monotoniczność i ciągłość jest
+zwartym przedziałem w
+$[\min_i x_i,\max_i x_i]$.
+Pochodna sumy strat względem $a$
+jest równa $-F_x(a)/s$, zatem
+przez wypukłość zera są dokładnie
+minimizatorami.
+Najmniejsze zero możemy zapisać jako
+\[
+ a_-(x)=\inf\{r\in\mathbb Q:F_x(r)\le0\}.
+\]
+Mierzalność wynika z opisu
+$\{x:a_-(x)<b\}$ jako
+przeliczalnej sumy zdarzeń
+$\{x:F_x(r)\le0\}$ po wymiernych $r<b$:
+$F_x(r)$ jest ciągła w danych, a dzięki
+nierosnącości funkcji jej zbiór
+podpoziomowy jest półprostą domkniętą
+o lewym końcu równym najmniejszemu zeru.
+
+Jeśli zastąpiono $k<n/2$ obserwacji,
+to $n-k$ pozostało w $[m,M]$.
+Dla $a>M+cs$ wszystkie ich składniki
+$\psi_c((x_i-a)/s)$ wynoszą $-c$,
+a każdy z $k$ pozostałych składników
+jest nie większy od $c$.
+Suma jest najwyżej
+$-(n-k)c+kc=-(n-2k)c<0$.
+Dla $a<m-cs$ analogicznie suma
+jest co najmniej $(n-2k)c>0$.
+Żadne zero nie może więc leżeć
+poza podanym przedziałem.
+Oszacowanie dotyczy stałej skali $s$;
+przy dodatkowym szacowaniu skali
+potrzebna jest odrębna analiza odporności.
+\end{proof}
+
 \begin{przyklad}[Cauchy: dlaczego metoda momentów nie ma sensu?]
 Dla $X\sim\operatorname{Cauchy}(x_0,\gamma)$, $\gamma>0$,
-nie istnieje wartość oczekiwana ani wariancja. Równanie
+nie istnieje skończona wartość oczekiwana ani wariancja.
+Istotnie gęstość
+$f(x)=\gamma/(\pi(\gamma^2+(x-x_0)^2))$
+ma ogony porównywalne z $|x|^{-2}$;
+całki części dodatniej i ujemnej pierwszego
+momentu rozbiegają się logarytmicznie,
+a drugi moment również jest nieskończony. Równanie
 $\bar X=\E X$ nie jest więc zdefiniowane. Zamiast tego można
 użyć kwantyli: $q_{1/2}=x_0$,
 $q_{1/4}=x_0-\gamma$ i $q_{3/4}=x_0+\gamma$. Stąd
 $\widehat x_0=\widehat q_{1/2}$ oraz
 $\widehat\gamma=(\widehat q_{3/4}-\widehat q_{1/4})/2$.
 Wybór empirycznej konwencji kwantyla należy ustalić przed
-obliczeniem. Istnieje również MLE oparty na pełnej gęstości,
+obliczeniem. Dystrybuanta Cauchy'ego
+$1/2+\pi^{-1}\arctan((x-x_0)/\gamma)$
+jest ciągła i ściśle rosnąca, zatem
+Twierdzenie~\ref{thm:quant-consistency}
+daje mocną zgodność obu podanych estymatorów
+kwantylowych (dla skali przez różnicę
+dwóch kwantyli). Istnieje również MLE oparty na pełnej gęstości,
 ale zwykle wymaga optymalizacji numerycznej. Porównanie metod
 w praktyce powinno uwzględniać ciężkość ogonów i odporność
 na odległe obserwacje.
 \end{przyklad}
 
-\begin{zadanie}[Dane z wartością odstającą: trzy odpowiedzi]
-Dla próby $4,5,5,6,6,7,7,8,100$ wyznacz średnią, medianę
+\begin{przyklad}[Dane z wartością odstającą: trzy odpowiedzi]
+Dla próby $4,5,5,6,6,7,7,8,100$ obliczymy średnią, medianę
 i średnią obciętą po jednej obserwacji z każdej strony.
-\par\emph{Rozwiązanie.} Suma wynosi $148$, więc
+\par\emph{Obliczenia.} Suma wynosi $148$, więc
 $\bar x=148/9\approx16{,}44$. Mediana to piąty wynik, równy $6$.
 Po usunięciu minimum $4$ i maksimum $100$ zostaje suma $44$,
 a zatem średnia obcięta to $44/7\approx6{,}29$.
@@ -361,7 +722,7 @@ awarii czujnika, mediana lub estymator odporny są rozsądne.
 Jeżeli $100$ oznacza rzeczywisty koszt, którego nie wolno ignorować,
 średnia może być odpowiednia. Dobór statystyki wynika z definicji
 problemu, a nie wyłącznie z testu normalności.
-\end{zadanie}
+\end{przyklad}
 
 \section{Jak porównywać estymatory? Teoria i praktyka}
 \begin{stwierdzenie}[Przekształcenie zgodnych estymatorów]

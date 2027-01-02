@@ -1,0 +1,27 @@
+# AZ1-25 — druga stabilizacja, partia 3/3 (sekcja 4) i domknięcie rundy 2/2
+
+10.12.2026. Wejście 635d3b659068ba3d516184e1b49ffadd2dfa88c5; AGENTS 618c1b2f9e100ef6d42383c81d6e18c3a866d656. Przydział AZ I, szkic AZ1-25, plan i raporty. Ponownie pobrano dokumenty §1, DK-01, pilotaż, rejestry i oba raporty drugiej stabilizacji. Odrębny drugi odczyt w. 919–1304, blob 8e0d4ffef53e6a087cfc66c2c046a9a17f108344 bez zmian, 14 grup, 2 formalne dowody i argument niezależności map.
+
+| Wiersze | Jednostka | R3 | S3 | Kontrola w drugim odczycie |
+|---|---|---|---|---|
+| 919–940 | Sfera i mapy | PASS | PASS | V0 i V∞ pokrywają sferę; odwzorowania współrzędnych mają obrazy C, odwrotność φ∞ wysyła 0 na ∞. Zgodne z AZ1-01/15; na przecięciu wykluczone 0 i ∞. |
+| 941–958 | Holomorficzność i automorfizm | PASS | PASS | Ciągłość i lokalne reprezentacje na otwartych otoczeniach; dowolna dopuszczalna para po ograniczeniu; odwrotność globalna ma poprawny typ. |
+| 959–983 | Konforemność na sferze | PASS | PASS | Dziedziny U,W otwarte, F ciągła; warunek punktowy nie wymaga holomorficzności na otoczeniu. N i jego obraz mieszczą się w mapach; globalny warunek dla pustej dziedziny prawdziwy. |
+| 984–1033 | Niezależność od map | PASS | PASS | p należy do N' dzięki dopuszczalności obu par; N' otwarty jako przecięcie z przeciwobrazem otwartego zbioru. Ograniczenia zapewniają sensowność obu zmian współrzędnych, pochodne identyczności i 1/z nie znikają. Reguła łańcuchowa wymaga tylko pochodnych w punktach; odwrotna zmiana daje równoważność. |
+| 1034–1046 | Holomorficzna bijekcja | PASS | PASS | Wyraźne rozróżnienie automorfizmu, holomorficznej bijekcji i bijekcji konforemnej; typ odwrotności. |
+| 1047–1069 | 1→2→3 | PASS | PASS | Lokalna reprezentacja holomorficzna na A i różnowartościowa dzięki różnowartościowości F i map; AZ1-09 daje f'(x)≠0. Ciągłość F zawarta w holomorficzności sferycznej. |
+| 1070–1096 | 3→1: holomorficzność F | PASS | PASS | Dla każdego q∈N używa tej samej pary map po ewentualnym zmniejszeniu otoczenia; lokalność przenosi własność na f na całym A. Unika błędnego wnioskowania z różniczkowalności w samym p. |
+| 1097–1136 | 3→1: odwrotność | PASS | PASS | Wybór x i y, f'(x)≠0 i otwarta dziedzina zapewniają lokalną odwrotność g0. Przez F(N0)=W0 i injekcję F, wyrażenie φa⁻¹∘g0∘φb jest ograniczeniem G. W0 pokrywają sferę przez surjekcję; ciągłość i holomorficzność G lokalnie, następnie 2→3 dla G bez cyklu. |
+| 1137–1165 | Möbius → automorfizm | PASS | PASS | Odwracalność A, homeomorfizm sfery i holomorficzne reprezentacje w AZ1-04, w tym przy biegunie i ∞. Mapy AZ1-04/15 zgodne; użycie poprzedniego twierdzenia zamiast zakładania holomorficzności odwrotności. |
+| 1166–1188 | Normalizacja | PASS | PASS | Dla p=∞ identyczność; dla każdego skończonego p, także 0, T(z)=p+1/z z prawidłowymi wartościami w 0 i ∞, det −1. T holomorficzna bijekcja z pierwszej implikacji. |
+| 1189–1214 | H i funkcja całkowita | PASS | PASS | Wybór wspólnej mapy przestrzeni pośredniej i ograniczenie otoczeń umożliwiają złożenie reprezentacji; H bijekcja i jedyny przeciwobraz ∞ to ∞. Ograniczenie h:C→C jest holomorficzne w zwykłym sensie na każdym punkcie C. |
+| 1215–1260 | Lokalna reprezentacja przy ∞ | PASS | PASS | N może być dobrane przez ciągłość H i H(∞)=∞. K holomorficzna w otwartej współrzędnej dziedzinie, K(0)=0; dla w≠0 w tej dziedzinie h(1/w) jest skończone i niezerowe. Injekcja K daje K'(0)≠0; odwrotność granicy K(w)/w jest dopuszczalna. Dla |z|>1/ρ podstawienie w=1/z, h(z)/z=w/K(w). |
+| 1261–1289 | Biegun i stopień 1 | PASS | PASS | Granica h(z)/z skończona i niezerowa implikuje biegun dokładnie rzędu 1 w AZ1-15; h całkowita daje wielomian stopnia 1, nie tylko funkcję wymierną. γ≠0, macierz H odwracalna, F=H∘T⁻¹ przez bijekcję T; zamknięcie grupy Möbiusa w AZ1-04. |
+| 1290–1304 | Konsekwencja i zakres | PASS | PASS | Składanie i odwrotności, identyfikacja macierzy przez skalary z AZ1-04. Ograniczenia homografii są biholomorfizmami na obrazy, lecz bez twierdzenia o wszystkich automorfizmach właściwych obszarów. |
+
+Bez nowych defektów R3/S3 lub DG-01; bez zmian TeX. Sprawdzono 8/8 lokalnych i 17/17 kwalifikowanych wystąpień sekcji 4 (13 różnych kwalifikowanych celów).
+
+## Domknięcie drugiej rundy
+Trzy raporty drugiej rundy obejmują identyczny blob 8e0d4ffef53e6a087cfc66c2c046a9a17f108344, rozłączne zakresy 1–504, 505–918, 919–1304, 17+10+14=41 grup, 8+5+2=15 dowodów, 4/4 sekcji, 1304/1304 wierszy. Także pierwsza runda dotyczyła tego samego blobu. Siedem bezpośrednich zależności zgodnych z pierwszą i drugą rundą: AZ1-01 99a844b81bb8d224104e155350ca3988dcb67e85; AZ1-02 8d1392addfd1cf0d1d09bc99e1d18166f2df25e0; AZ1-03 6a7235de1819226b60878f91af8cbda40b2aefe2; AZ1-04 059e3ade09bfe6f1c89a98e166491d271a61fd65; AZ1-09 a4d65eb2a4b36b2d7c34be313b291b8da818c559; AZ1-10 fc45bb597160c6dbfff3f1b79ed2557c43bc3c7c; AZ1-15 3069de24d94968db4b7f016c192c1badbea7f516. Ponownie rozpoznano 36/36 lokalnych i 46/46 kwalifikowanych wystąpień (26 różnych celów). Zagnieżdżenie środowisk poprawne, 23 etykiet unikatowych i niezmienionych; bez nowych etykiet. Pełne archiwa, produkcyjny resolver, wykonanie testów i CI/PDF otwarte. Bez nowych przykładów, aktywacji, formalnych awansów i zmian ITER6.
+
+Pełne rundy stabilizacyjne 2/2 zakończone. Następnie odrębny sceptyczny odbiór 1/3 — sekcje 1–2 (17 grup, 8 dowodów); dalsze partie sekcja 3 i sekcja 4, następnie odbiór techniczny i formalne statusy zgodnie z AGENTS.

@@ -1,5 +1,6 @@
 \chapter{Metody nieparametryczne i odporne: rozkład, rangi i obserwacje odstające}
 \label{ch:nonparametric}
+\providecommand{\atlasref}[2]{#2}
 \paragraph{Powiązania i odsyłacze.} Dystrybuantę empiryczną omówiliśmy w rozdziale~\ref{ch:statystyki}, a bootstrap i testy permutacyjne w rozdziale~\ref{ch:resampling}.
 
 
@@ -36,25 +37,33 @@ Dla dowolnego $n\ge1$, $t\in\R$ i $\varepsilon>0$,
 Zmienne $\ind{\{X_i\le t\}}$ są niezależne, przyjmują
 wartości w $[0,1]$ i mają wspólną średnią $F(t)$.
 Nierówność Hoeffdinga dla średniej z ograniczonych
-zmiennych daje tezę.
+zmiennych (\atlasref{P1-11::ch:advancedlimits}{RP I, rozdział 11}) daje tezę.
 \end{proof}
 
-\begin{uwaga}[Co znaczy jednoczesny pas ufności?]
-Nierówność powyższa dotyczy \emph{ustalonego} $t$.
-Nie wolno jej bez uzasadnienia stosować równocześnie
-do wszystkich $t\in\R$. Silniejsza nierówność
-Dvoretzky'ego--Kiefera--Wolfowitza--Massarta głosi,
-że dla próby niezależnej o jednakowym rozkładzie
+\begin{wniosek}[Jednoczesny pas ufności]
+\label{cor:rp4-26-ecdf-band}
+Dla $0<\alpha<1$ niech $d=\sqrt{\log(2/\alpha)/(2n)}$.
+Z prawdopodobieństwem co najmniej $1-\alpha$ dla wszystkich
+$t\in\R$ jednocześnie zachodzi
 \[
- \Prob\left(\sup_{t\in\R}|F_n(t)-F(t)|>\varepsilon\right)
- \le2\exp(-2n\varepsilon^2).
+ \max(0,F_n(t)-d)\le F(t)\le\min(1,F_n(t)+d).
 \]
-Jest to głębsze twierdzenie, którego pełnego dowodu
-tu nie przeprowadzamy. Daje jednoczesny pas
-$F_n(t)\pm\sqrt{\log(2/\alpha)/(2n)}$, obcięty do
-$[0,1]$, o pokryciu co najmniej $1-\alpha$.
-Nie należy mylić go z punktowym przedziałem dla $F(t)$.
-\end{uwaga}
+\end{wniosek}
+\begin{proof}
+Supremum różnicy bezwzględnej po $\R$ jest równe supremum
+po $\mathbb Q$: obie dystrybuanty są prawostronnie ciągłe,
+więc dla każdego $t$ wybieramy wymierne $t_j\downarrow t$.
+W szczególności supremum jest zmienną losową.
+Z nierówności Dvoretzky'ego--Kiefera--Wolfowitza z ostrą
+stałą Massarta (pełny dowód:
+\atlasref{P1-20::thm:rp1-20-dkw}{RP I, rozdział 20})
+wynika
+$\Prob(\sup_t|F_n(t)-F(t)|>d)\le2e^{-2nd^2}=\alpha$.
+Na zdarzeniu dopełniającym wszystkie nierówności zachodzą
+jednocześnie; obcięcie do $[0,1]$ nie usuwa żadnej wartości $F(t)$.
+\end{proof}
+Nie jest to punktowy przedział ufności zastosowany osobno
+dla każdego $t$; nierówność jednopunktowa nie wystarcza do tego wniosku.
 
 \section{Mediana, kwantyle i odporność na skażenia}
 \begin{definicja}[Funkcjonał kwantyla i punkt skażenia]
@@ -79,12 +88,12 @@ arbitralnie dużego skażenia.
 \begin{twierdzenie}[Funkcje wpływu średniej i kwantyla]
 \label{thm:influence-mean-quantile}
 Niech $F$ ma skończoną średnią $\mu$.
-Dla funkcjonału $T(F)=\int_\R x\,\dd F(x)$
+Dla miary prawdopodobieństwa $P_F$ o dystrybuancie $F$ i funkcjonału $T(F)=\int_\R x\,\dd P_F(x)$
 zachodzi $\mathrm{IF}(z;T,F)=z-\mu$.
 Niech ponadto $q=Q_p(F)$ będzie jedynym kwantylem
 rzędu $p$, a $F$ ma w otoczeniu $q$ ciągłą,
 dodatnią gęstość $f$, tak że $F(q)=p$.
-Wówczas dla każdego $z\ne q$
+Wówczas $\mathrm{IF}(q;Q_p,F)=0$, natomiast dla każdego $z\ne q$
 \[
  \mathrm{IF}(z;Q_p,F)=
  \frac{p-\ind{\{z\le q\}}}{f(q)}.
@@ -96,16 +105,97 @@ dla ustalonego $F$ i $p$, podczas gdy funkcja wpływu
 \begin{proof}
 Średnia przy skażeniu wynosi
 $(1-\varepsilon)\mu+\varepsilon z$, co daje pierwszy wzór.
-Dla $z\ne q$ przy małym $\varepsilon$ kwantyl
-$q_\varepsilon=Q_p(F_{\varepsilon,z})$ pozostaje
-w otoczeniu $q$ nie zawierającym $z$.
-Rozwiązujemy zatem równanie
-$(1-\varepsilon)F(q_\varepsilon)+
-\varepsilon\ind{\{z\le q\}}=p$.
-Różniczkując jednostronnie w $\varepsilon=0$,
-przy $f(q)>0$, otrzymujemy
-$-p+f(q)q'_0+\ind{\{z\le q\}}=0$.
-To daje drugi wzór i wskazane ograniczenia.
+Niech $q_\varepsilon=Q_p(F_{\varepsilon,z})$.
+Dla każdego dostatecznie małego $\delta>0$ mamy
+$F(q-\delta)<p<F(q+\delta)$ przez dodatniość $f$.
+Ponieważ $\sup_x|F_{\varepsilon,z}(x)-F(x)|\le\varepsilon$,
+te same ścisłe nierówności pozostają prawdziwe dla
+$F_{\varepsilon,z}$, gdy $\varepsilon$ jest wystarczająco małe.
+Z monotoniczności i ciągłości prawostronnej dystrybuanty
+wynika $q-\delta<q_\varepsilon\le q+\delta$.
+Zatem $q_\varepsilon\to q$. Gdy $z\ne q$, wybieramy
+$\delta<|z-q|$; na tym otoczeniu dystrybuanta skażona
+jest ciągła i ściśle rosnąca. W szczególności
+\[
+ F(q_\varepsilon)-p
+ =\frac{\varepsilon(p-\ind{\{z\le q\}})}{1-\varepsilon}.
+\]
+Twierdzenie o wartości średniej daje
+$F(q_\varepsilon)-F(q)=f(\xi_\varepsilon)(q_\varepsilon-q)$
+z $\xi_\varepsilon\to q$. Dzieląc przez $\varepsilon$ i
+korzystając z ciągłości $f$, otrzymujemy tezę.
+Gdy $z=q$, lewostronna granica $F_{\varepsilon,q}(q-)$
+wynosi $(1-\varepsilon)p<p$ dla $\varepsilon>0$, zaś
+$F_{\varepsilon,q}(q)=(1-\varepsilon)p+\varepsilon\ge p$.
+Stąd $q_\varepsilon=q$, a funkcja wpływu wynosi zero.
+Ograniczenie bezwzględne to $\max(p,1-p)/f(q)$;
+dla średniej $|z-\mu|$ nie jest ograniczone.
+\end{proof}
+
+\begin{twierdzenie}[Dokładna i asymptotyczna kalibracja kwantyla]
+\label{thm:rp4-26-quantile}
+Przy założeniach o $q$ i $f$ z poprzedniego twierdzenia,
+niech $X_{(1)}\le\cdots\le X_{(n)}$ będą statystykami
+porządkowymi próby niezależnej z $F$ i
+$\widehat q_n=X_{(\lceil np\rceil)}$. Dla
+$1\le l\le r\le n$, jeśli $B\sim\Bin(n,p)$, to
+\[
+ \Prob(X_{(l)}\le q\le X_{(r)})=\Prob(l\le B<r).
+\]
+Ponadto
+$\sqrt n(\widehat q_n-q)\Rightarrow
+\Normal(0,p(1-p)/f(q)^2)$.
+\end{twierdzenie}
+\begin{proof}
+Nie ma atomu w $q$, zatem prawie na pewno
+żadna obserwacja nie jest równa $q$.
+Liczba obserwacji mniejszych od $q$ ma rozkład $B$;
+oba warunki przedziału są równoważne $l\le B<r$.
+Dla dowolnego $a\in\R$ przyjmijmy $t_n=q+a/\sqrt n$,
+$p_n=F(t_n)=p+af(q)/\sqrt n+o(n^{-1/2})$.
+Zdarzenie $\widehat q_n\le t_n$ jest równoważne
+$B_n\ge\lceil np\rceil$, gdzie $B_n\sim\Bin(n,p_n)$.
+Niezależne zmienne Bernoulliego odpowiednio scentrowane,
+podzielone przez $\sqrt{np_n(1-p_n)}$, mają sumę wariancji
+równą jeden i maksymalną wartość bezwzględną zmierzającą
+do zera. Warunek Lindeberga jest więc spełniony
+(\atlasref{P1-11::ch:advancedlimits}{RP I, rozdział 11}).
+Ponieważ
+\[
+ \frac{\lceil np\rceil-np_n}{\sqrt{np_n(1-p_n)}}
+ \longrightarrow -\frac{af(q)}{\sqrt{p(1-p)}},
+\]
+ciągłość granicznej dystrybuanty normalnej daje
+$\Prob(\sqrt n(\widehat q_n-q)\le a)
+\to\Phi(af(q)/\sqrt{p(1-p)})$.
+\end{proof}
+
+\begin{stwierdzenie}[Odporność na zastąpienie obserwacji]
+Dla ustalonej rzeczywistej próby $x_1,\ldots,x_n$
+i statystyki porządkowej $x_{(r)}$, $1\le r\le n$,
+najmniejsza liczba zastąpień obserwacji dowolnymi
+wartościami, które pozwalają uczynić statystykę
+nieograniczoną w wartości bezwzględnej, wynosi
+$\min(r,n-r+1)$. Stosunek tej liczby do $n$ nazywamy
+skończonopróbkowym punktem załamania.
+Dla średniej liczba ta wynosi jeden, a dla lewego
+kwantyla empirycznego rzędu $1/2$ stosunek
+$\lceil n/2\rceil/n$ dąży do $1/2$.
+\end{stwierdzenie}
+\begin{proof}
+Niech $a=\min_i x_i$, $b=\max_i x_i$.
+Po mniej niż $r$ zastąpieniach co najwyżej $r-1$
+obserwacji jest poniżej $a$, więc nowa statystyka
+nie jest mniejsza od $a$. Po mniej niż $n-r+1$
+zastąpieniach co najwyżej $n-r$ obserwacji może
+przekroczyć $b$, a więc co najmniej $r$ jest nie większych
+od $b$. Przy mniej niż minimum wskazanych liczb
+statystyka pozostaje w $[a,b]$. Zastępując dowolne $r$
+obserwacji przez wspólne $-M<a$, otrzymujemy nową
+$r$-tą statystykę równą $-M$. Analogicznie
+$n-r+1$ zastąpień przez $M>b$ daje wartość $M$.
+Dla średniej zastąpienie jednej obserwacji przez $M$
+przesuwa ją o $(M-x_i)/n$, co dowodzi tezy.
 \end{proof}
 
 \begin{przyklad}[Jedna obserwacja odstająca i dwie różne odpowiedzi]
@@ -180,17 +270,86 @@ jest jednakowo prawdopodobna. Jeśli $R_1,\ldots,R_m$
 oznaczają jej rangi (od najmniejszej), to
 $U=mk+m(m+1)/2-\sum_{i=1}^mR_i$ przy naszej
 konwencji zliczania $X_i<Y_j$.
-Z losowania bez zwracania $m$ rang z $1,\ldots,m+k$
-wynika $\E\sum_iR_i=m(m+k+1)/2$.
-Wariancja sumy rang jest równa
+Połóżmy $N=m+k$ i niech $I_r$ oznacza wskaźnik
+przypisania rangi $r$ do pierwszej grupy. Wtedy
+$\E I_r=m/N$, $\Var(I_r)=mk/N^2$ oraz dla $r\ne t$
 \[
- \frac{mk}{m+k-1}\cdot
- \frac{(m+k)^2-1}{12}
- =\frac{mk(m+k+1)}{12}.
+ \Cov(I_r,I_t)=\frac{m(m-1)}{N(N-1)}-\frac{m^2}{N^2}
+ =-\frac{mk}{N^2(N-1)}.
 \]
-Odjęcie sumy rang od stałej nie zmienia wariancji.
-Rozkład rang jest jednostajny, więc nie zależy od
-wspólnej dystrybuanty.
+Dla dowolnych ustalonych rang $a_1,\ldots,a_N$,
+po oznaczeniu $\bar a=N^{-1}\sum_r a_r$, mamy
+\[
+ \Var\left(\sum_{r=1}^NI_ra_r\right)
+ =\frac{mk}{N(N-1)}\sum_{r=1}^N(a_r-\bar a)^2.
+\]
+Istotnie, można zastąpić $a_r$ przez $a_r-\bar a$,
+gdyż $\sum_r I_r=m$; suma iloczynów dla $r\ne t$
+jest wtedy przeciwna do sumy kwadratów. Dla $a_r=r$
+suma kwadratów wynosi $N(N^2-1)/12$.
+Średnia sumy rang wynosi $m(N+1)/2$, co po wstawieniu
+do identyczności dla $U$ daje oba momenty. Jednostajny
+rozkład przypisania rang dowodzi bezrozkładowości.
+\end{proof}
+
+\begin{wniosek}[Warunkowa kalibracja przy remisach]
+Przy wymienności $N=m+k$ obserwacji użyjmy rang średnich
+w blokach remisów o licznościach $t_1,\ldots,t_b$.
+Warunkowo względem uporządkowanego zbioru obserwacji
+\[
+ \E U=mk/2,\qquad
+ \Var(U)=\frac{mk}{12}\left(N+1-
+ \frac{\sum_{v=1}^b(t_v^3-t_v)}{N(N-1)}\right).
+\]
+\end{wniosek}
+\begin{proof}
+Każde przypisanie indeksów do grup pozostaje równoprawdopodobne
+przy ustalonej uporządkowanej próbie. Suma rang średnich
+pierwszej grupy równa się $m(m+1)/2+mk-U$:
+wewnątrz grupy każda para wnosi łącznie jeden,
+a pomiędzy grupami ranga $X_i$ liczy $Y_j<X_i$ i połowę
+równości, czyli dopełnienie składnika $U$.
+Zastąpienie $t$ kolejnych rang ich średnią nie zmienia sumy,
+ale zmniejsza sumę kwadratów odchyleń od średniej globalnej
+o sumę kwadratów odchyleń wewnątrz bloku, $t(t^2-1)/12$.
+Wstawienie tak skorygowanej sumy do poprzedniego wzoru
+wariancyjnego daje wynik.
+\end{proof}
+
+\begin{twierdzenie}[Asymptotyka efektu rangowego]
+Niech obie próby będą niezależne, każda z jednakowo
+rozłożonych obserwacji; dopuszczamy remisy.
+Niech $H(x,y)=\ind{\{x<y\}}+\frac12\ind{\{x=y\}}$,
+$\eta=\E H(X,Y)$,
+$a(x)=\E H(x,Y)-\eta$ i $b(y)=\E H(X,y)-\eta$.
+Gdy $N=m+k\to\infty$, $m/N\to\lambda\in(0,1)$, to
+\[
+ \sqrt N\left(\frac U{mk}-\eta\right)\Rightarrow
+ \Normal\left(0,\frac{\Var(a(X))}{\lambda}
+     +\frac{\Var(b(Y))}{1-\lambda}\right).
+\]
+Wariancja zero oznacza granicę zdegenerowaną w zerze.
+\end{twierdzenie}
+\begin{proof}
+Niech $d(x,y)=H(x,y)-\eta-a(x)-b(y)$.
+Mamy $\E(d(X,Y)\mid X)=\E(d(X,Y)\mid Y)=0$. Dokładnie
+\[
+ \frac{U}{mk}-\eta
+ =\frac1m\sum_i a(X_i)+\frac1k\sum_j b(Y_j)
+  +\frac1{mk}\sum_{i,j}d(X_i,Y_j).
+\]
+Kowariancje różnych składników ostatniej sumy są zerowe:
+dla rozłącznych par przez niezależność, a przy wspólnym
+indeksie przez warunkową niezależność i zerowe warunkowe
+średnie względem wspólnej obserwacji.
+Wariancja średniej resztowej wynosi więc
+$\E d(X,Y)^2/(mk)$; po pomnożeniu przez $N$ dąży do zera.
+Dwie pierwsze sumy są niezależne, mają składniki ograniczone
+i scentrowane. Klasyczne centralne twierdzenie graniczne
+zastosowane osobno, niezależność (iloczyn funkcji
+charakterystycznych) oraz $N/m\to1/\lambda$,
+$N/k\to1/(1-\lambda)$ dają granicę ich sumy.
+Twierdzenie Slutsky'ego usuwa resztę.
 \end{proof}
 
 \begin{uwaga}[Mann--Whitney nie jest automatycznie testem median]
@@ -200,11 +359,39 @@ Przy rodzinie przesunięć o tym samym kształcie można
 go interpretować jako test położenia.
 Bez tego założenia różnica median nie jest równoważna
 zmianie $\Prob(X<Y)$; grupy mogą mieć tę samą medianę,
-ale inne wariancje i istotnie różne wartości statystyki $U$.
+ale różne kształty rozkładów i efekt rangowy różny od $1/2$.
 Gdy celem jest test \emph{równości średnich}, zamiast
 Manna--Whitneya warto rozważyć test Welcha,
 studentyzowaną permutację lub właściwy model odpornościowy.
 \end{uwaga}
+
+\begin{przyklad}[Jednakowe mediany a różny efekt rangowy]
+Niech $X\sim\operatorname{Unif}(-1,1)$, a niezależna
+zmienna $Y$ ma mieszaninę równomiernych rozkładów
+na $(-2,0)$ i $(0,1/2)$ z wagami $1/2,1/2$.
+Obie mediany są jednoznaczne i równe zeru.
+Warunkując względem $Y$ otrzymujemy
+\[
+ \Prob(X<Y)=\frac12\cdot\frac12
+ \int_{-1}^0\frac{y+1}{2}\,\dd\lambda_1(y)
+ +\frac12\cdot 2\int_0^{1/2}\frac{y+1}{2}\,\dd\lambda_1(y)
+ =\frac38.
+\]
+Sama różnica wariancji nie wystarcza: jeśli oba rozkłady
+są symetryczne względem tego samego punktu, to $Y-X$
+jest symetryczna względem zera i efekt z połową remisów
+wynosi dokładnie $1/2$.
+\end{przyklad}
+
+\begin{przyklad}[Test Manna--Whitneya a równość średnich]
+Niech $X=0$, a $Y$ przyjmuje $-1$ z prawdopodobieństwem
+$0{,}9$ i $9$ z prawdopodobieństwem $0{,}1$.
+Mamy $\E X=0$, $\E Y=-0{,}9+0{,}9=0$,
+ale $\Prob(X<Y)=\Prob(Y=9)=0{,}1$.
+Równość średnich nie wymusza zatem
+$\Prob(X<Y)=1/2$: hipotezy o średniej i o porządku
+obserwacji są różne.
+\end{przyklad}
 
 \section{Dane sparowane: test znaków i Wilcoxona}
 \begin{twierdzenie}[Test Wilcoxona rangowanych znaków]
@@ -225,10 +412,12 @@ $\sum_{r=1}^nrB_r$, gdzie $B_r$ są niezależnymi
 zmiennymi Bernoulliego o parametrze $1/2$.
 \end{twierdzenie}
 \begin{proof}
-Z ciągłości i symetrii znak każdej różnicy jest
-niezależny od jej wartości bezwzględnej, przyjmuje
-$+1$ i $-1$ z prawdopodobieństwem $1/2$,
-a znaki wszystkich różnic są niezależne.
+Dla borelowskiego $A\subset(0,\infty)$ symetria daje
+$\Prob(D_i>0,|D_i|\in A)=\Prob(D_i<0,|D_i|\in A)
+=\Prob(|D_i|\in A)/2$. Brak masy w zerze oznacza
+niezależność znaku i modułu; niezależność obserwacji
+oznacza, że wektor znaków jest niezależny od wektora
+modułów, a znaki są niezależne.
 Po warunkowaniu wartości bezwzględnych rangi tworzą pewną permutację
 $1,\ldots,n$, zatem $W_+$ ma wskazany rozkład sumy
 niezależnych ważonych zmiennych Bernoulliego.
@@ -249,6 +438,26 @@ konwencję i kalibrację. Test Wilcoxona nie jest
 automatycznie dokładnym testem hipotezy
 $\E D_i=0$ dla dowolnego niesymetrycznego rozkładu.
 \end{uwaga}
+
+\begin{wniosek}[Dokładne testy znaków z remisami]
+Dla niezależnych różnic o symetrycznym rozkładzie,
+po odrzuceniu zer i nadaniu pozostałym modułom rang
+średnich $r_1,\ldots,r_M$, warunkowo względem wszystkich
+modułów liczba dodatnich różnic ma rozkład $\Bin(M,1/2)$,
+zaś suma dodatnich rang ma rozkład
+$\sum_{i=1}^M r_i B_i$ dla niezależnych
+$B_i\sim\operatorname{Bern}(1/2)$. Jej średnia i wariancja
+warunkowa wynoszą odpowiednio
+$\frac12\sum_i r_i$, $\frac14\sum_i r_i^2$.
+\end{wniosek}
+\begin{proof}
+Dla niezerowych modułów argument symetrii z poprzedniego
+dowodu nie wymaga ciągłości. Warunkowo ustalona liczba
+niezerowych różnic $M$ wyznacza zestaw niezależnych
+uczciwych znaków. Rangi średnie także są wtedy ustalone.
+Wzory otrzymujemy z addytywności średniej i wariancji;
+gdy $M=0$, obie sumy są zerowe.
+\end{proof}
 
 \section{Porównywanie więcej niż dwóch grup i danych sparowanych}
 \begin{stwierdzenie}[Statystyka Kruskala--Wallisa i jej kalibracja]
@@ -271,16 +480,94 @@ Dla małych prób można zastosować dokładny lub
 Monte Carlo test permutacyjny na rangach.
 \end{stwierdzenie}
 \begin{proof}
-Wzór jest definicją statystyki jako ważonej sumy
-kwadratów odchyleń średnich rang od rangi globalnej.
-Ponieważ pod $H_0$ wszystkie przypisania rang do grup
-są jednakowo prawdopodobne, permutacyjna kalibracja
+Wymienność wszystkich obserwacji daje dokładną
+kalibrację permutacyjną z twierdzenia~\ref{thm:permutation-exact}.
+Dla granicy zastosujmy transformację całkową
+prawdopodobieństwa; zmienne $U_a=F(X_a)$ są niezależne
+i jednostajne na $(0,1)$. Przy ciągłym $F$ są różne
+prawie na pewno, a monotoniczność $F$ zachowuje ich rangi.
+Dla zbioru indeksów $J_j$ grupy $j$ mamy dokładnie
+\[
+ S_j=n_j\left(\overline R_j-\frac{N+1}{2}\right)
+ =\sum_{a\in J_j}\sum_{b\notin J_j}
+       (\ind{\{U_b<U_a\}}-1/2).
+\]
+W obrębie grupy suma rang wewnętrznych to $n_j(n_j+1)/2$;
+pozostałe porównania dają powyższą identyczność.
+Niech $V_a=U_a-1/2$ i
+$d(u,v)=\ind{\{v<u\}}-1/2-(u-1/2)+(v-1/2)$.
+Całkując po jednostajnej zmiennej $v$ albo $u$ otrzymujemy
+zerowe warunkowe średnie $d(U_a,U_b)$ względem każdej
+z dwóch zmiennych. Zatem
+\[
+ S_j=N\sum_{a\in J_j}V_a-n_j\sum_{a=1}^N V_a+E_j,
+ \qquad E_j=\sum_{a\in J_j,b\notin J_j}d(U_a,U_b).
+\]
+W ostatniej sumie różne pary są rozłączne lub mają
+tylko jeden wspólny indeks; analogicznie do poprzedniego
+twierdzenia ich kowariancje są zerowe.
+Stąd $\E E_j^2=n_j(N-n_j)\E d(U_1,U_2)^2$.
+Po normalizacji $E_j$ przez $\sqrt{N(N+1)n_j}$
+wariancja jest $O(1/N)$. Oznaczmy
+\[
+ A_j=\sqrt{12/n_j}\sum_{a\in J_j}V_a,
+ \qquad v_{N,j}=\sqrt{n_j/N}.
+\]
+Wektor $A=(A_1,\ldots,A_k)$ ma niezależne składowe,
+które przez CLT zbiegają do standardowych rozkładów
+normalnych. Z pierwszych wzorów, dla
+$Z_j=\sqrt{12/[N(N+1)n_j]}S_j$, otrzymujemy
+\[
+ Z=\sqrt{\frac N{N+1}}(I_k-v_Nv_N^\top)A+o_\Prob(1).
+\]
+Każdy podciąg ma dalszy podciąg, na którym wektor
+jednostkowy $v_N$ zbiega do jednostkowego $v$.
+Macierz $I_k-vv^\top$ jest symetrycznym rzutem
+ortogonalnym rzędu $k-1$: znika na $v$ i jest identycznością
+na jego dopełnieniu ortogonalnym. W bazie ortonormalnej
+z ostatnim wektorem $v$ standardowy wektor normalny
+ma nadal niezależne standardowe składowe,
+co wynika z jego funkcji charakterystycznej.
+Wtedy $H=\sum_j Z_j^2$ zbiega do sumy kwadratów
+$k-1$ niezależnych standardowych zmiennych normalnych.
+Granica jest taka sama dla każdego dalszego podciągu,
+stąd zbieżność całego ciągu.
+\end{proof}
+
+\begin{twierdzenie}[Test Friedmana w niezależnych blokach]
+Niech $n$ niezależnych bloków zawiera po $k\ge2$ pomiarów.
+Pod hipotezą zerową rozkład każdego wektora w bloku
+jest niezmienniczy względem permutacji $k$ warunków
+i nie ma remisów prawie na pewno. Niech $R_{ij}$ będzie
+rangą warunku $j$ w bloku $i$. Statystyka
+\[
+ H_F=\frac{12}{nk(k+1)}
+   \sum_{j=1}^k\left(\sum_{i=1}^n R_{ij}-\frac{n(k+1)}2\right)^2
+\]
+ma dokładną kalibrację przez niezależne jednostajne
+permutacje wewnątrz bloków oraz dla ustalonego $k$
+zbiega rozkładem do $\chi^2_{k-1}$, gdy $n\to\infty$.
+\end{twierdzenie}
+\begin{proof}
+Wymienność bez remisów daje każdej z $k!$ permutacji
+rang w bloku prawdopodobieństwo $1/k!$. Niezależność
+bloków daje rozkład iloczynowy; dokładna kalibracja
 wynika z twierdzenia~\ref{thm:permutation-exact}
-(po zastąpieniu dwóch grup dowolnym ustalonym
-podziałem na $k$ grup). Asymptotyczny rozkład
-$\chi^2_{k-1}$ wynika z wielowymiarowego CLT dla
-rang przy losowym podziale i jest tu \emph{przywoływany},
-a nie dowodzony w pełnej ogólności.
+dla iloczynu grup permutacji.
+Każdy $R_{ij}$ ma średnią $(k+1)/2$ i wariancję
+$(k^2-1)/12$. Kowariancja dwóch różnych składowych
+jest wspólna przez wymienność. Ponieważ
+$\sum_j R_{ij}=k(k+1)/2$ jest stałe, wariancja tej sumy
+jest zerowa, skąd kowariancja wynosi $-(k+1)/12$.
+Dla wektora rang scentrowanego w bloku macierz kowariancji
+to $\frac{k(k+1)}{12}(I_k-k^{-1}\mathbf 1\mathbf 1^\top)$,
+gdzie $\mathbf 1\in\R^k$ ma wszystkie współrzędne równe jeden.
+Wielowymiarowe CLT (lub Craméra--Wolda i jednowymiarowe CLT)
+daje po znormalizowaniu sumy bloków przez
+$\sqrt{nk(k+1)/12}$ rozkład normalny o macierzy
+$I_k-k^{-1}\mathbf 1\mathbf 1^\top$. To rzut ortogonalny
+rzędu $k-1$, więc kwadrat normy granicy ma rozkład
+$\chi^2_{k-1}$ jak w poprzednim dowodzie.
 \end{proof}
 
 \begin{uwaga}[Przykład: trzy grupy i pomiary wielokrotne]
@@ -300,8 +587,7 @@ jest niezależna i jaka hipoteza ma zostać sprawdzona.
 \begin{stwierdzenie}[Bezrozkładowość testu KS dla znanego $F_0$]
 \label{prop:ks-distributionfree}
 Niech $X_1,\ldots,X_n$ będą niezależne o wspólnej,
-\emph{znanej pod hipotezą zerową}, ciągłej i ściśle
-rosnącej dystrybuancie $F_0$ na jej nośniku.
+\emph{znanej pod hipotezą zerową}, ciągłej dystrybuancie $F_0$.
 Wtedy rozkład statystyki
 $D_n=\sup_{t\in\R}|F_n(t)-F_0(t)|$
 nie zależy od $F_0$, tylko od $n$.
@@ -309,11 +595,35 @@ nie zależy od $F_0$, tylko od $n$.
 \begin{proof}
 Z transformacji całkowej prawdopodobieństwa
 $U_i=F_0(X_i)$ mają niezależny rozkład
-$\operatorname{Unif}(0,1)$. Po przepisaniu
-$F_n(t)=n^{-1}\sum_{i=1}^n\ind{\{U_i\le F_0(t)\}}$
-i przejściu do supremum po $u\in(0,1)$
-dostajemy statystykę zbudowaną wyłącznie z
-niezależnych zmiennych jednostajnych.
+$\operatorname{Unif}(0,1)$. Dla uporządkowanej próby
+$X_{(1)}<\cdots<X_{(n)}$ (prawie na pewno) dystrybuanta
+empiryczna ma skoki $1/n$. Na każdym przedziale pomiędzy
+skokami $F_n$ jest stała, a $F_0$ ciągła i niemalejąca.
+Dodatnia różnica $F_n-F_0$ osiąga supremum na lewych
+końcach, a odwrotna różnica przy prawych granicach
+lewostronnych; odległe ogony mają granicę zero.
+Monotoniczność $F_0$ daje $F_0(X_{(i)})=U_{(i)}$, więc
+\[
+ D_n=\max_{1\le i\le n}
+ \left\{\frac in-U_{(i)},\ U_{(i)}-\frac{i-1}{n}\right\}.
+\]
+Rozkład prawej strony zależy wyłącznie od $n$.
+Nie potrzeba ściśle rosnącej dystrybuanty.
+\end{proof}
+
+\begin{wniosek}[Dwie próby i test dwóch dystrybuant]
+Dla dwóch niezależnych prób o równych rozkładach
+$F=G$ statystyka $\sup_{t\in\R}|F_m(t)-G_k(t)|$
+daje dokładny (w sensie poziomu nieprzekraczającego
+nominalnego) test permutacyjny także przy remisach.
+\end{wniosek}
+\begin{proof}
+Supremum jest mierzalne, gdyż wystarcza maksimum
+w skończonym zbiorze połączonych obserwacji:
+poza ich zakresem obie dystrybuanty są równe.
+Pod hipotezą $F=G$ połączona próba jest wymienna.
+Stosujemy twierdzenie~\ref{thm:permutation-exact}
+do grupy wszystkich permutacji $m+k$ indeksów.
 \end{proof}
 
 \begin{uwaga}[Błąd często spotykany przy testach normalności]
@@ -326,8 +636,7 @@ Rozkład statystyki zmienia się przez estymację parametrów.
 W takim problemie rozważamy odpowiednią kalibrację
 Lillieforsa, bootstrap parametryczny odtwarzający
 \emph{całą} procedurę estymacji albo test Shapiro--Wilka,
-którego pełne omówienie umieścimy w osobnym
-rozdziale diagnostycznym.
+omówiony w rozdziale~\ref{ch:diagnostics}.
 \end{uwaga}
 
 \section{Estymacja gęstości metodą jądrową}
@@ -364,7 +673,11 @@ Przy $h=h_n\downarrow0$, $nh_n\to\infty$ mamy
 \]
 Jeżeli $f(x)>0$, $f''(x)\ne0$ i $\mu_2(K)>0$,
 to minimalizacja głównych członów punktowego MSE daje
-$h\asymp n^{-1/5}$, a MSE rzędu $n^{-4/5}$.
+\[
+ h_*=\left(\frac{f(x)R(K)}
+       {n\mu_2(K)^2f''(x)^2}\right)^{1/5},
+\]
+a dla tego pasma MSE jest rzędu $n^{-4/5}$.
 \end{twierdzenie}
 \begin{proof}
 Zmiana zmiennej w całce daje
@@ -376,7 +689,7 @@ $f(x-hu)=f(x)-hu f'(x)+
 gdzie $r_h(u)\to0$ dla każdego $u$, a dzięki
 globalnej ograniczoności $f''$ mamy jednostajne
 ograniczenie $|r_h(u)|\le C$.
-Symetria pierwszego momentu jądra i zbieżność
+Zerowanie pierwszego momentu jądra i zbieżność
 zdominowana dla $u^2K(u)$ dają wzór na obciążenie.
 Dla wariancji niezależność implikuje
 \[
@@ -388,9 +701,70 @@ Dla wariancji niezależność implikuje
 Dominacja przez $\norm f_\infty K(u)^2$ i ciągłość $f$
 dają zbieżność pierwszej całki do $f(x)R(K)$.
 Drugi składnik jest $O(n^{-1})=o((nh)^{-1})$.
-Kwadrat dominującego obciążenia ma rząd $h^4$,
-a wariancja rząd $(nh)^{-1}$; zrównanie tych rzędów
-daje $h\asymp n^{-1/5}$.
+Przy $f(x)>0$ i $f''(x)\ne0$ minimalizujemy
+$L(h)=Ah^4+B/(nh)$, gdzie
+$A=\mu_2(K)^2 f''(x)^2/4>0$, $B=f(x)R(K)>0$.
+Pochodna $L'(h)=4Ah^3-B/(nh^2)$ zmienia znak
+z ujemnego na dodatni dokładnie przy $h^5=B/(4An)$.
+Stąd podane $h_*$ oraz oba człony rzędu $n^{-4/5}$.
+Reszty w rozwinięciach dla tego ciągu pasm są mniejszego rzędu.
+\end{proof}
+
+\begin{twierdzenie}[Punktowy rozkład graniczny KDE]
+Przy założeniach poprzedniego twierdzenia, jeśli $K$
+jest ograniczone i $f(x)>0$, to
+\[
+ \sqrt{nh}\bigl(\widehat f_{n,h}(x)-\E\widehat f_{n,h}(x)\bigr)
+ \Rightarrow\Normal(0,f(x)R(K)).
+\]
+Jeśli dodatkowo $nh^5\to0$, w centrowaniu można
+zastąpić $\E\widehat f_{n,h}(x)$ przez $f(x)$.
+\end{twierdzenie}
+\begin{proof}
+Niech $W_{ni}=K((x-X_i)/h)$.
+Scentrowana statystyka po normalizacji to suma
+$\sum_{i=1}^n(W_{ni}-\E W_{ni})/\sqrt{nh}$.
+W każdym wierszu zmienne są niezależne. Suma wariancji
+zbiega do $f(x)R(K)>0$ z poprzedniego twierdzenia.
+Każdy unormowany składnik w wartości bezwzględnej
+nie przekracza $2\|K\|_\infty/\sqrt{nh}\to0$.
+Warunek Lindeberga jest więc spełniony, a jego
+twierdzenie graniczne daje pierwszą tezę.
+Z rozwinięcia obciążenia
+$\sqrt{nh}(\E\widehat f_{n,h}(x)-f(x))=O(\sqrt{nh^5})$
+dąży do zera przy dodatkowym założeniu; stosujemy
+twierdzenie Slutsky'ego.
+\end{proof}
+
+\begin{stwierdzenie}[Obciążenie na końcu półosi i odbicie jądra]
+Niech $f$ będzie ograniczoną gęstością na $[0,\infty)$
+ciągłą prawostronnie w zerze, a $K$ symetrycznym
+jądrem kwadratowalnym. Dla $h\downarrow0$, $nh\to\infty$
+zwykły KDE w zerze zbiega w $L^2$ do $f(0+)/2$.
+Dla $x\ge0$ estymator z odbiciem
+\[
+ \widetilde f_{n,h}(x)=\frac1{nh}\sum_{i=1}^n
+ \left(K\left(\frac{x-X_i}{h}\right)
+       +K\left(\frac{x+X_i}{h}\right)\right)
+\]
+jest gęstością na półosi i w zerze zbiega w $L^2$
+do $f(0+)$.
+\end{stwierdzenie}
+\begin{proof}
+Zmiana zmiennej i symetria dają
+$\E\widehat f_{n,h}(0)=\int_0^\infty K(u)f(hu)\,
+\dd\lambda_1(u)\to f(0+)/2$ przez zbieżność zdominowaną.
+Wariancja nie przekracza
+$\|f\|_\infty R(K)/(nh)$ z rachunku drugiego momentu,
+więc otrzymujemy zbieżność w $L^2$. W zerze odbity
+estymator jest dwukrotnością zwykłego.
+Dla każdego $X_i\ge0$, całkując oba składniki względem
+$x\in[0,\infty)$ i zmieniając zmienną na $u=(x\mp X_i)/h$
+dostajemy sumę
+$\int_{-X_i/h}^\infty K(u)\,\dd\lambda_1(u)
++\int_{X_i/h}^\infty K(u)\,\dd\lambda_1(u)=1$,
+przez symetrię i normalizację jądra. Nieujemność
+wynika z nieujemności $K$, więc jest to gęstość.
 \end{proof}
 
 \begin{uwaga}[KDE przy granicy nośnika]
@@ -425,45 +799,154 @@ $\rho_c(u)=u^2/2$ dla $|u|\le c$ oraz
 $\rho_c(u)=c|u|-c^2/2$ dla $|u|>c$.
 \end{definicja}
 
-\begin{stwierdzenie}[Asymptotyczna wariancja estymatora Hubera]
+\begin{stwierdzenie}[Zgodność i asymptotyczna wariancja estymatora Hubera]
 \label{prop:huber-asympt}
 Niech $X_i=\theta+\varepsilon_i$, gdzie $\varepsilon_i$
 są niezależne o jednakowym rozkładzie symetrycznym
-względem zera, $s>0$ jest znane,
-$\E\psi_c(\varepsilon_1/s)^2<\infty$ oraz
-$A=\E\psi_c'(\varepsilon_1/s)>0$.
-Załóżmy, że rozkład $\varepsilon_1$ nie ma atomów
-w punktach $\pm cs$, a rozwiązania $\widehat\theta_n$
-są zgodne i spełniają lokalne rozwinięcie
-$\sum_i\psi_c((X_i-\widehat\theta_n)/s)
-=\sum_i\psi_c(\varepsilon_i/s)
--(\widehat\theta_n-\theta) n A/s
-+o_\Prob(\sqrt n+ n|\widehat\theta_n-\theta|)$.
-Wówczas
+względem zera. Niech $c,s>0$ będą ustalone,
+$A=\Prob(|\varepsilon_1|<cs)>0$, zaś rozkład
+$\varepsilon_1$ nie ma atomów w punktach $\pm cs$.
+Każde mierzalne rozwiązanie $\widehat\theta_n$ równania
+Hubera jest silnie zgodne i spełnia
 \[
  \sqrt n(\widehat\theta_n-\theta)
- \Rightarrow\Normal\left(0,
- \frac{s^2\E[\psi_c(\varepsilon_1/s)^2]}{A^2}\right).
+ =\frac{s}{A\sqrt n}\sum_{i=1}^n\psi_c(\varepsilon_i/s)
+   +o_\Prob(1)
+ \Rightarrow\Normal(0,s^2 B/A^2),
+ \qquad B=\E\psi_c(\varepsilon_1/s)^2.
 \]
+Mierzalne rozwiązanie zawsze istnieje; wariancja zero
+oznacza granicę zdegenerowaną.
 \end{stwierdzenie}
 \begin{proof}
-Symetria i nieparzystość $\psi_c$ zapewniają
-$\E\psi_c(\varepsilon_1/s)=0$.
-CLT daje normalną granicę dla
-$n^{-1/2}\sum_i\psi_c(\varepsilon_i/s)$.
-Wykorzystujemy rozwinięcie z tezy w równaniu estymatora.
-Dodatniość $A$ i zgodność umożliwiają przeniesienie
-składnika liniowego na drugą stronę oraz otrzymanie
-reprezentacji
+Niech $\Psi_n(t)=n^{-1}\sum_i\psi_c((X_i-t)/s)$
+i $\Psi(t)=\E\psi_c((X_1-t)/s)$.
+Funkcja $\Psi_n$ jest ciągła, nierosnąca, z granicami
+$c$ i $-c$ odpowiednio w $-\infty$ i $+\infty$.
+Zatem zbiór zer to niepusty zwarty przedział.
+Mierzalnym wyborem jest
+$\inf\{r\in\mathbb Q:\Psi_n(r)\le0\}$: jest skończony
+i mierzalny jako infimum po przeliczalnym zbiorze,
+a ciągłość i monotoniczność zapewniają wartość zero.
+Przez symetrię i nieparzystość $\Psi(\theta)=0$.
+Funkcja $\psi_c$ jest Lipschitzowska ze stałą jeden.
+Ilorazy różnicowe $\Psi$ w $\theta$ są więc zdominowane
+przez $1/s$; poza zdarzeniem $|\varepsilon_1|=cs$
+pochodna pod znakiem wartości oczekiwanej to
+$-s^{-1}\ind{\{|\varepsilon_1|<cs\}}$.
+Z twierdzenia o zbieżności zdominowanej
+$\Psi'(\theta)=-A/s<0$. Dla pewnego $\delta_0>0$
+i $0<\delta<\delta_0$ mamy
+$\Psi(\theta-\delta)>0>\Psi(\theta+\delta)$.
+Silne prawo wielkich liczb dla obu końców daje z
+prawdopodobieństwem jeden te same ścisłe znaki w
+$\Psi_n$ od pewnego $n$. Każdy pierwiastek leży między
+nimi przez monotoniczność. Stosując ten argument
+dla przeliczalnego ciągu $\delta\downarrow0$, otrzymujemy
+silną zgodność wszystkich wyborów.
+
+Dla dowolnego $d\in\R$ bezwzględna ciągłość
+funkcji $\psi_c$ daje
 \[
- \sqrt n(\widehat\theta_n-\theta)
- =\frac{s}{A\sqrt n}\sum_{i=1}^n
- \psi_c(\varepsilon_i/s)+o_\Prob(1).
+ \psi_c((\varepsilon_i-d)/s)-\psi_c(\varepsilon_i/s)
+ =-\frac d s\int_0^1
+     \ind{\{|\varepsilon_i-rd|<cs\}}\,\dd\lambda_1(r).
 \]
-Twierdzenie Slutsky'ego prowadzi do wskazanej granicy.
-Warunek lokalnego rozwinięcia jest standardowym krokiem
-teorii M-estymatorów, a jego weryfikacja dla konkretnego
-modelu wymaga odrębnej kontroli regularności.
+Dla $d\ne0$ punkty braku pochodnej mają w zmiennej
+$r$ miarę zero; dla $d=0$ obie strony są zerowe.
+Niech
+\[
+ A_n(d)=\frac1n\sum_i\int_0^1
+ \ind{\{|\varepsilon_i-rd|<cs\}}\,\dd\lambda_1(r).
+\]
+Jeżeli $|d|\le\delta$, różnica wskaźnika pod całką
+i wskaźnika $\ind{\{|\varepsilon_i|<cs\}}$
+może być niezerowa tylko gdy
+$\big||\varepsilon_i|-cs\big|\le\delta$.
+Wobec tego
+\[
+ \sup_{|d|\le\delta}|A_n(d)-A_n(0)|
+ \le\frac1n\sum_i\ind{\{\big||\varepsilon_i|-cs\big|\le\delta\}}.
+\]
+Prawo wielkich liczb daje prawie na pewno granicę
+prawej strony równą prawdopodobieństwu tego pasa,
+które dąży do zera gdy $\delta\downarrow0$ przez brak
+atomów w $\pm cs$. Jednocześnie $A_n(0)\to A$.
+Biorąc przeliczalny ciąg $\delta$ i używając zgodności,
+dostajemy $A_n(\widehat\theta_n-\theta)\to A$ prawie na pewno.
+Równanie estymatora jest dokładnie
+$0=\Psi_n(\theta)-(\widehat\theta_n-\theta)A_n(\widehat\theta_n-\theta)/s$.
+Mianownik jest z prawdopodobieństwem dążącym do jeden
+dodatni. CLT dla ograniczonych scentrowanych zmiennych
+$\psi_c(\varepsilon_i/s)$ daje granicę $\Normal(0,B)$
+ich sumy podzielonej przez $\sqrt n$.
+Dzieląc przez zbieżny do $A$ współczynnik i stosując
+twierdzenie Slutsky'ego dostajemy reprezentację i granicę.
+\end{proof}
+
+\begin{wniosek}[Zgodny estymator wariancji Hubera]
+Przy tych samych założeniach
+\[
+ \widehat A_n=\frac1n\sum_i\ind{\{|X_i-\widehat\theta_n|<cs\}},
+ \qquad
+ \widehat B_n=\frac1n\sum_i\psi_c((X_i-\widehat\theta_n)/s)^2
+\]
+zbiegają prawie na pewno do $A$ i $B$.
+Stąd $s^2\widehat B_n/\widehat A_n^2\to s^2B/A^2$
+prawie na pewno (można ustalić dowolną wartość przy
+$\widehat A_n=0$).
+\end{wniosek}
+\begin{proof}
+Dla $\widehat A_n$ stosujemy dokładnie oszacowanie
+pasem wokół $cs$ z poprzedniego dowodu; zgodność
+i silne prawo wielkich liczb dają tezę.
+Funkcja $\psi_c^2$ jest Lipschitzowska ze stałą $2c$,
+bo $|\psi_c(u)^2-\psi_c(v)^2|\le2c|u-v|$.
+Zatem różnica średnich empirycznych przy
+$\widehat\theta_n$ i $\theta$ nie przekracza
+$2c|\widehat\theta_n-\theta|/s\to0$ prawie na pewno.
+Średnia przy $\theta$ zbiega do $B$ z silnego prawa
+wielkich liczb. Dzielimy przez dodatnią granicę kwadratu.
+\end{proof}
+
+\begin{wniosek}[Ograniczona funkcja wpływu funkcjonału Hubera]
+Przy tych samych założeniach, dla rozkładu $F$ zmiennej
+$X_1$ niech $T(F)$ będzie rozwiązaniem populacyjnego
+równania $\E\psi_c((X_1-t)/s)=0$.
+Dla skażenia $F_{\varepsilon,z}$ wybieramy najmniejsze
+zero odpowiedniego równania. Wtedy
+\[
+ \mathrm{IF}(z;T,F)=\frac{s\psi_c((z-\theta)/s)}{A},
+ \qquad |\mathrm{IF}(z;T,F)|\le\frac{sc}{A}.
+\]
+\end{wniosek}
+\begin{proof}
+Średnia funkcja $\Psi$ jest ciągła, nierosnąca,
+z granicami $c$ i $-c$ (zbieżność zdominowana).
+Z poprzedniego dowodu $\Psi(\theta)=0$ i
+$\Psi'(\theta)=-A/s<0$; ścisłe znaki w dowolnie
+małym otoczeniu $\theta$ i monotoniczność
+zapewniają jednoznaczność zera. Dla skażenia
+\[
+ \Psi_\varepsilon(t)=(1-\varepsilon)\Psi(t)
+       +\varepsilon\psi_c((z-t)/s).
+\]
+Ma ona te same właściwości ciągłości, monotoniczności
+i granic, zatem istnieje najmniejsze zero $q_\varepsilon$.
+Z nierówności $\sup_t|\Psi_\varepsilon(t)-\Psi(t)|\le2c\varepsilon$
+i ścisłych znaków wynika $q_\varepsilon\to\theta$.
+Jeżeli $d_\varepsilon=q_\varepsilon-\theta$, to
+$\Psi(q_\varepsilon)=d_\varepsilon(-A/s+o(1))$
+z różniczkowalności w $\theta$ (także dla $d_\varepsilon=0$
+przez zdefiniowanie reszty jako zero).
+Równanie zera daje więc
+\[
+ \frac{d_\varepsilon}{\varepsilon}=
+ \frac{\psi_c((z-q_\varepsilon)/s)}
+ {(1-\varepsilon)(A/s+o(1))}.
+\]
+Mianownik ma dodatnią granicę, a ciągłość funkcji
+$\psi_c$ daje wynik. Ograniczenie wynika z $|\psi_c|\le c$.
 \end{proof}
 
 \begin{uwaga}[Interpretacja parametru $c$]
@@ -478,24 +961,33 @@ nie należy optymalizować jedynie na podstawie
 pojedynczej realizacji z obserwacją odstającą.
 \end{uwaga}
 
-\section{Praktyczna mapa decyzji}
+\section{Dobór metody statystycznej}
 \begin{center}\small
 \begin{tabular}{>{\raggedright\arraybackslash}p{.26\textwidth}>{\raggedright\arraybackslash}p{.29\textwidth}>{\raggedright\arraybackslash}p{.29\textwidth}}
 \toprule
 \textbf{Cel} & \textbf{Metoda} & \textbf{Sprawdź najpierw}\\
 \midrule
-Porównać dwa niezależne rozkłady & Mann--Whitney, KS, permutacje & Czy interesuje Cię położenie, średnia czy cała dystrybuanta?\\
+Porównać dwa niezależne rozkłady & Mann--Whitney, KS, permutacje & Czy celem jest położenie, średnia czy cała dystrybuanta?\\
 Porównać pomiary przed i po & Wilcoxon, test znaków, model par & Czy parowanie jest rzeczywiste i czy rozkład różnic jest symetryczny?\\
 Porównać co najmniej trzy grupy & Kruskal--Wallis & Czy grupy są niezależne, czy to powtarzane pomiary?\\
 Porównać powtarzane warunki & Friedman, model mieszany & Pacjent/blok jest jednostką niezależną\\
 Zbadać zgodność z zadanym rozkładem & KS, Anderson--Darling, Shapiro--Wilk & Czy parametry hipotezy są znane czy estymowane?\\
 Oszacować gęstość i mody & KDE & Pasmo, granice nośnika i liczba obserwacji\\
-Oszacować typowy poziom przy outlierach & Mediana, estymator Hubera & Czy celem jest mediana/położenie, czy prawdziwa średnia?\\
+Oszacować typowy poziom przy obserwacjach odstających & Mediana, estymator Hubera & Czy celem jest mediana/położenie, czy prawdziwa średnia?\\
 \bottomrule
 \end{tabular}
 \end{center}
 
 \section{Laboratorium: rangi, gęstość i odporność}
+W funkcji \texttt{mannwhitneyu(x,y)} biblioteki SciPy
+statystyka pierwszej próby stosuje odwrotną konwencję
+do naszej: zlicza $Y_j<X_i$ i połowę remisów, więc jej
+wartość to $mk-U$. Przy danych z remisami używany domyślnie
+rozkład asymptotyczny nie jest dokładnym rozkładem
+permutacyjnym. W obliczeniu Hubera skala MAD jest
+oszacowana z próby, a nie znana; twierdzenie o wariancji
+przy ustalonej skali nie jest wprost twierdzeniem
+o takim wspólnym estymowaniu położenia i skali.
 \begin{lstlisting}[language=Python,caption={Kompletny program: testy rangowe, KS, KDE oraz estymator Hubera (Python, NumPy i SciPy).}]
 import numpy as np
 from scipy import stats
@@ -523,6 +1015,8 @@ contaminated = np.r_[rng.normal(size=80), [15.0, 20.0]]
 print("mean, median:", np.mean(contaminated), np.median(contaminated))
 
 scale = stats.median_abs_deviation(contaminated, scale="normal")
+if scale <= 0:
+    raise ValueError("MAD scale must be positive")
 c = 1.345
 center = np.median(contaminated)
 for _ in range(100):
@@ -532,6 +1026,7 @@ for _ in range(100):
     weights[mask] = c / np.abs(residual[mask])
     next_center = np.sum(weights * contaminated) / np.sum(weights)
     if abs(next_center - center) < 1e-12:
+        center = next_center
         break
     center = next_center
 print("Huber location:", center)
@@ -546,9 +1041,9 @@ using Random, Statistics
 Random.seed!(2026)
 x = vcat(randn(80), [15.0, 20.0])
 println("mean: ", mean(x), " median: ", median(x))
-
 # Huber location with robust initial MAD scale.
 scale = 1.4826 * median(abs.(x .- median(x)))
+scale > 0 || error("MAD scale must be positive")
 c = 1.345
 center = median(x)
 for _ in 1:100
@@ -562,7 +1057,6 @@ for _ in 1:100
     center = nextcenter
 end
 println("Huber location: ", center)
-
 # Gaussian KDE implemented with elementary functions.
 n = length(x)
 sigma = std(x)
@@ -573,18 +1067,6 @@ for point in (-1.0, 0.0, 1.0)
 end
 \end{lstlisting}
 
-\begin{zadanie}[Dlaczego test Manna--Whitneya nie zawsze bada średnią?]
-Niech $X$ będzie stała równa zero, a $Y$ przyjmuje
-wartość $-1$ z prawdopodobieństwem $0{,}9$ i wartość
-$9$ z prawdopodobieństwem $0{,}1$. Wyznaczyć
-$\E X$, $\E Y$ oraz $\Prob(X<Y)$.
-\par\emph{Rozwiązanie.} Mamy $\E X=0$,
-$\E Y=-0{,}9+0{,}9=0$, ale
-$\Prob(X<Y)=\Prob(Y=9)=0{,}1$.
-Wobec tego równość średnich nie wymusza
-$\Prob(X<Y)=1/2$. Test oparty na porządku obserwacji
-może wykrywać różnicę mimo równości średnich;
-nie jest to sprzeczność, lecz różnica między hipotezami.
-\end{zadanie}
+
 
 

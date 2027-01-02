@@ -1,0 +1,17 @@
+# AZ I — pokrycie rozdziałów 1–2 wykładu Błockiego (2007)
+Przypięty odczyt 500166264bd2fd4b32fa874ed39e196e724c3395, ITER6 8738afc54fb06715493e9d2bd4277a908958f3a6. Źródło: https://gamma.im.uj.edu.pl/~blocki/publ/ln/fan_teor.pdf, spis treści i drukowane s. 1–8 (tekst, s. 4–8 oględziny). Nie kopiowano tekstu. 
+
+| Pozycja wykładu | Właściciel | Ocena |
+|---|---|---|
+| Ciało, sprzężenie, moduł, interpretacja mnożenia, równanie kwadratowe | AM1-05 8c2905ea778667102e05d6b495d4121963db1c7a | pokryte |
+| Postać biegunowa, de Moivre, pierwiastki n-tego stopnia | AM1-19 86d78d009448c7fd734a7bd1c85c22112aa5c95a | pokryte |
+| Wykładnicza, okresowość, logarytm, potęgi, trygonometryczne i odwrotne | AZ1-03 fd13d048fb4b02671de502a11d63c3d855d746af | pokrycie główne; brakuje jawnego opisu obrazów prostych poziomych/pionowych, jednoznaczności rozwiązania f'=f, f(0)=1, globalnego argumentu głównego z konwencją na ujemnej półosi, jawnej notacji zbioru argumentów i sprzężenia wykładniczej; uzupełnić następną partią po sprawdzeniu właścicieli |
+| Zasadnicze twierdzenie algebry i lemat d'Alemberta | AZ1-10 w planie, AA do rozliczenia | AA-11 2f2acd42686a863c26294c0dcdf44ccad76a0954 nie zawiera jawnego trafienia; nie dowodzi to braku właściciela. Ustalić właściciela i rozważyć wcześniejszy dowód elementarny; bez powielania |
+| Liniowość C/R, różniczkowalność, reguły rachunku, CR, Wirtinger | AZ1-02 | pokryte, wcześniej dodano jawny wniosek i klasy O, O_*, O(U,V) |
+| Notacja różniczki, odwrotne wzory Wirtingera, sprzężenie | AZ1-02 | uzupełniono |
+| Lokalna odwrotność C¹ (prop. 2.4) | AZ1-02 i AM2-21 c0284098671f4146ceb672543c0ae6155bf75ff0 | uzupełniono, dowód rzeczywisty przez odsyłacz; wersja bez C¹ po regularności, nie powielać w AZ1-25 |
+| Różniczkowanie wzdłuż krzywej (2.7) | AZ1-02 | uzupełniono, przygotowanie do całkowania |
+
+Nowy blob 37ebc924caed3c015fecd07dc389f352a1c85267, poprzedni 07e14e7b63ab87daa50bd778e3ed5aeaa928c76a. Dodano cztery jednostki teoretyczne z dowodami, zachowano resztę źródła dokładnie. R3/S3 naprawczo sprawdzono: funkcjonały z jawną dziedziną i przeciwdziedziną; sprzężenie funkcji z pochodnymi częściowymi; lokalna odwrotność z otwartymi otoczeniami, C¹ i niezerową pochodną, reguła krzywej w rzeczywistym parametrze i warunkami punktowymi. 22 etykiet, 14 lokalnych i 10 kwalifikowanych wystąpień, nowy cel AM2-21 istnieje na gałęzi kandydata i ITER6. Test dostosowany, wykonawczo jeszcze nieodebrany. Bez zmian wcześniejszych dowodów, przykładów i AZ1-03. Nowe jednostki oraz poprzednie uzupełnienie klas funkcji czekają na 2+1; automatyczny CI strukturalny możliwy, bez osobnego żądania.
+
+Kolejność rdzenia: po AZ1-03 całkowanie (dotychczas AZ1-05), lokalne twierdzenie Cauchy'ego (06), wzór całkowy (08), podstawowe własności i Taylor (09–11), dopiero globalne twierdzenie Cauchy'ego (07); dokładna kolejność wymaga uwzględnienia późniejszych zależności. Indeks i globalna teoria przed Laurentem. Przeniesienie pełnego AZ1-04 obok AZ1-25 jest propozycją, bez zmian identyfikatorów. Nie podjęto decyzji o rozszerzeniu do dalszych rozdziałów wykładu (m.in. powierzchnie Riemanna i dynamika), poza zatwierdzonymi 52. Najpierw uzupełnić AZ1-03, rozliczyć właściciela ZTA, ustalić kolejność, następnie punktowe audyty nowych fragmentów. Pełny resolver i archiwa nadal otwarte.

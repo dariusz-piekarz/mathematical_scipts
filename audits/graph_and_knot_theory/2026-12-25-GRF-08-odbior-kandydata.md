@@ -1,0 +1,15 @@
+# GRF-08 — hamiltonowskość i domknięcie Bondy'ego–Chvátala
+
+Źródło: wydzielony z GW-05 fragment `6a98e0df7559e3b1db647123fde8f1c3ed6dd099`. GRF-08 `b39ec27be9e5e1d4b4126f31a1c947aa14fdf985`. Zachowano wszystkie 3 dowody, 2 przykłady, 2 rysunki, definicję, dwa twierdzenia, stwierdzenie i 4 stare etykiety, wraz z kotwicami gw_05_hamilton.html (`sec:tg-hamilton`) i gw_05_dirac.html (`thm:tg-dirac`). Stare GW aktywne. Stare części: hamiltonowskość, warunek rozspójnienia po usunięciu zbioru, twierdzenia Diraca i Ore'a, kontrprzykłady. Nie znaleziono nazwanego domknięcia Bondy'ego–Chvátala w aktywnym GW; dowód twierdzenia Ore'a zawiera już zasadę dodawania pojedynczej krawędzi. Nowa sekcja wykorzystuje dokładnie tę zasadę bez ponawiania dowodu.
+
+## Dwa odczyty matematyczne, DG-01, R3/S3/E3
+
+Nowe: definicja procedury domykania, twierdzenie o skończoności, jednoznaczności i zachowaniu hamiltonowskości, wniosek o domknięciu pełnym i dwa przypadki w jednym przykładzie. Sześć nowych etykiet. Pierwszy odczyt: każdy dopuszczalny krok zwiększa liczbę krawędzi o jeden; górne ograniczenie to liczba par różnych wierzchołków. Aby dowieść niezależności od kolejności, względem i przeprowadzono indukcję inkluzji krawędzi kolejnego grafu w dowolnym zamkniętym wyniku H. Inkluzja i monotoniczność stopni wymuszają obecność każdej dodawanej krawędzi w H, inaczej H nie byłby zamknięty. Druga inkluzja przez zamianę ról. Zachowanie hamiltonowskości wynika z zasady udowodnionej w twierdzeniu Ore'a, z dokładnie takimi samymi hipotezami (prosty graf, n≥3, różna niesąsiadująca para, suma stopni ≥n).
+
+Drugi odczyt DG-01/M: w każdym kroku zbiór wierzchołków pozostaje ustalony, co uzasadnia porównanie stopni; zero kroków oznacza G=cl(G) i nadal poprawną równoważność. Wniosek o pełnym domknięciu korzysta z istniejącego cyklu pełnego grafu n≥3. R3: zdefiniowano G+uv, warunek kroku i zatrzymania, wykazano jednoznaczność zanim użyto cl(G). S3: indeksy, zbiory krawędzi, dziedziny hipotez i porównanie na identycznych wierzchołkach jawne. E3: K5 bez 12,23,34 ma stopnie 3,2,2,3,4; dodanie 12 i 34 umożliwia dodanie 23, a 1,3,5,2,4,1 jest cyklem Hamiltona już w G. C5 ma domknięcie równe sobie, nie pełne. Brak nowych całek.
+
+## Odbiór techniczny kandydata
+
+Test `grf/test_grf08_closure.py`: wszystkie stare środowiska zachowane i 166 jednoznacznych etykiet GRF-01–08, lokalne odsyłacze rozwiązane; 1096 grafów prostych na 3–5 oznaczonych wierzchołkach, enumeracja wszystkich dopuszczalnych kolejności domykania (z pamiętaniem wspólnych stanów) i cykli Hamiltona, PASS. Cztery grupy brzegowe: graf bez krawędzi, pełny graf, brak kroku mimo cyklu i kroki uzależnione od wcześniejszej modyfikacji. Bramki językowe 0 naruszeń.
+
+Podgląd 79 stron, SHA-256 `a5ceb2d2769b3f101e207432b5ab164da8e1b8ee0d6dc06916d920aee4087b8b`. Po korekcie sformułowania w krótkim dowodzie wniosku (bez zmiany matematyki) log czysty, brak przepełnień i błędów odsyłaczy/anchorów. Spis treści i wszystkie nowe strony 76–79 przejrzane, dodatkowa kontrola na stronie 78. Werdykt: merytoryczny i izolowany techniczny odbiór GRF-08 PASS; produkcja po integracji.

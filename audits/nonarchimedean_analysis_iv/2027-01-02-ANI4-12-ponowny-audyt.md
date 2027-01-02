@@ -1,0 +1,3 @@
+# ANI4-12 — ponowny audyt dowodowy i językowy
+
+Blob b996726169b64788b59421104dc7ad4eb723b9dd; 14 dowodów, 2 przykładów. Zweryfikowano aksjomaty obu G-topologii, lokalność, testy, udoskonalenia, porównanie z topologiami, presnop, rozszerzenie przez granicę odwrotną, kiełki i funktorialność. Dodano pełny dowód kontrprzykładu skończonego niedopuszczalnego pokrycia przez otwarty dysk i pierścień brzegowy, doprecyzowano ścisłość w funktorialności punktów klasycznych. Stopień zerowy acykliczności Tate’a wyprowadzono z pełnego dowodu kanonicznego ANI4-13; brak cyklu zależności dowodowej. Zmienione strony ponownie sprawdzone. 79940 dokładnych kontroli PASS; kanon i kopia identyczne; wszystkie 8 stron diagnostycznych sprawdzonych wizualnie bez przepełnień i brakujących znaków.

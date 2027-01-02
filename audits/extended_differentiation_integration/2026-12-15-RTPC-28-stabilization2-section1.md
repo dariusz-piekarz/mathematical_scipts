@@ -1,0 +1,16 @@
+# RTPC-28 — druga runda stabilizacji, sekcja 1 (15.12.2026)
+
+Kontynuacja 2026-12-15-RTPC-28-stabilization1-section5-part4.md. Blob wejściowy i końcowy b3118b954d674197140c7889836bdbc89700bc57. Zakres: cała sekcja 1, siedem jednostek, sześć dowodów, jeden przykład. Niezależny odczyt aktualnego tekstu po pierwszej rundzie z korektami.
+
+- def:rnp15b i prop:rnp-completion15b — PASS: rozszerzenie miary wektorowej przez klasy modulo zbiory zerowe, rozłączne reprezentanty dla addytywności przeliczalnej, równość wariacji całkowitej, konstrukcja przedstawiciela na pierwotnej sigma-algebrze poprzez mierzalny zbiór Cauchy'ego. Przycięcie funkcji prostych daje dominację przez 3||w|| i zbieżność L1; przypadek w=0 objęty.
+- rtpc:lem:rnp-density-unique — PASS: wzór na wariację całki Bochnera dla dowolnej miary, mierzalni reprezentanci i jeden mierzalny zbiór zerowy.
+- rtpc:lem:rnp-partition — PASS: kierowanie przez rozdrobnienie, kontrakcja uśredniania, komórki zerowe, aproksymacja funkcjami prostymi, konstrukcja ciągu z warunku Cauchy'ego i przejście do całej sieci bez założenia istnienia przeliczalnej podrodziny współfinalnej. Reprezentacja po każdym A przez ogon sieci.
+- thm:rnp-hilbert15b (oba dowody) — PASS: przypadek ośrodkowy z przeliczalną rodziną testów współrzędnych i poprawnymi współczynnikami zespolonymi, redukcja nieośrodkowego przypadku przez oszacowanie sumy kwadratów wariacji współrzędnych na wspólnych rozdrobnieniach. Wariant słabej zwartości korzysta z podsieci, nie dowolnego podciągu; przestrzeń L2 nad uzupełnieniem miary, przedstawiciel g na pierwotnej sigma-algebrze, zmiana miary przez skalarną gęstość rho. Przypadek miary zerowej objęty. W skończonym wymiarze jawna redukcja do miary zupełnej przed funktorialnością całki Bochnera pozostaje poprawna.
+- rtpc:thm:rnp-ell1 — PASS: wspólne rozdrobnienia dają sumowalność wariacji współrzędnych, przeliczalność nośnika, monotoniczna zbieżność i silna mierzalność gęstości, identyfikacja całki przez współrzędne także dla dowolnego zbioru indeksów.
+- ex:rnp-counterexample15b — PASS: miara wektorowa w C([0,1]), dokładna wariacja, przeliczalna addytywność w normie; sprzeczność z ciągłością hipotetycznej gęstości po usunięciu jednego zbioru zerowego dla wymiernych ewaluacji. Argument działa nad R i C.
+
+Jedenaście różnych jawnych odsyłaczy potwierdzono: cztery lokalne (rtpc:lem:rnp-density-unique, def:rnp15b, prop:rnp-completion15b, rtpc:lem:rnp-partition), pięć RTPC-22 (rtpc:thm:bochner-arbitrary-measure, rtpc:cor:bochner-arbitrary-variation, rtpc:lem:strong-measurable-limit, thm:bochner-criterion15b, thm:bochner-lp-complete15b; blob 0fd7a8e40ecd2149f495e405b1580a33b9b29aff) i dwa RTPC-27 (rtpc:ch:vector-measures-comparison, thm:pettis-semivariation15b; blob 9e3e3c4ddb940d4f6d9f3fd16984dd8030a05e77). Brak zmian źródła. Nie uruchamiano pełnego resolvera ani CI/PDF.
+
+Stan: druga runda 7/36 jednostek, 6/27 dowodów, 1/5 przykładów. Pierwsza runda zakończona z korektami. Czyste globalne stabilizacje nadal 0/2 do odbioru całego przebiegu; DG-01 in_progress, E0.
+
+**RTPC-28 — Następnie:** druga runda stabilizacji sekcji 2, partia 1 — krzywe bezwzględnie ciągłe, różniczkowanie całki Bochnera, reprezentacja przy RNP, dokładna wariacja i wzór Newtona–Leibniza dla krzywych Lipschitza. Pięć jednostek i cztery dowody. Bez ponawiania sekcji 1.

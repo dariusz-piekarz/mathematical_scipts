@@ -1,0 +1,188 @@
+\chapter{Równoważność modeli obliczeń i redukcje}\label{ch:mmt-computation-reductions}
+
+\section{Trzy modele obliczeń na liczbach naturalnych}
+W Definicji~\ref{def:computability-tm} wprowadziliśmy maszynę Turinga, a w Definicjach~\ref{res:5:5} i~\ref{res:6:2} funkcje częściowo rekurencyjne i programy rejestrowe. Porównujemy je dla funkcji częściowych $\N^k\rightharpoonup\N$: równość oznacza tę samą dziedzinę i te same wartości na tej dziedzinie. Dla ustalonej arności $k\geq1$ przyjmujemy jednoznaczne kodowanie wejścia jako $1^{x_1}\#\cdots\#1^{x_k}$ nad alfabetem $\{1,\#\}$, gdzie $1^0$ jest pustym słowem. Liczba separatorów wynosi $k-1$, więc także puste bloki są jednoznacznie odczytywalne. Dla arności $k=0$ jedyna krotka wejściowa jest kodowana pustym słowem. Arność jest ustalona z góry i nie jest odczytywana z napisu. Maszynę z Definicji~\ref{def:computability-tm} wykorzystujemy teraz do obliczania funkcji: stan $q_{\mathrm{tak}}$ oznacza zakończenie z wynikiem, którego kodem jest jeden blok $1^y$ na poza tym pustej taśmie (dla $y=0$ cała taśma jest pusta). Położenie bloku nie ma znaczenia. Poza dziedziną maszyna działa w nieskończoność; przejście do $q_{\mathrm{nie}}$ można zastąpić pętlą. Rozważamy maszyny spełniające tę konwencję, a nie problem rozstrzygania, czy dowolny kod maszyny ją spełnia. Nie chodzi o porównanie czasów ani pamięci.
+
+\begin{twierdzenie}[Równoważność trzech modeli]\label{thm:mmt-model-equivalence}
+Dla każdego $k\geqslant0$ funkcja częściowa $f:\N^k\rightharpoonup\N$ jest obliczalna przez maszynę Turinga wtedy i tylko wtedy, gdy jest częściowo rekurencyjna, wtedy i tylko wtedy, gdy jest obliczalna przez program rejestrowy.
+\end{twierdzenie}
+\begin{proof}
+Równoważność dwóch ostatnich warunków to Lemat~\ref{res:6:3}. Wystarczy zatem przeprowadzić dwie symulacje.
+
+\emph{Od maszyny Turinga do funkcji częściowo rekurencyjnej.}
+Kodujemy konfigurację przez krotkę $(q,L,\ell,a,R,r)$, gdzie $q$ jest stanem, $a$ bieżącym symbolem, a pary $(L,\ell)$ i $(R,r)$ kodują fragmenty taśmy, jak w rozdziale o problemie stopu (\ref{sec:computability-halting}). Krotki kodujemy według Definicji~\ref{res:6:1}. Funkcje kodowania i odczytu są pierwotnie rekurencyjne na poprawnych kodach i można je przedłużyć zerem na pozostałe kody (por. dowód Lematu~\ref{res:6:3}). Niech $B=|\Omega|\geqslant2$ oznacza liczbę symboli taśmy, symbol pusty kodujemy cyfrą $0$; symbole $1$ i $\#$ otrzymują ustalone różne niezerowe cyfry. Krotka jest poprawna, gdy $q,a$ mają dopuszczalne wartości, $L<B^\ell$ i $R<B^r$. Te testy są p.r. przez Lemat~\ref{res:5:8}. Dla ustalonej maszyny definiujemy $F:\N\to\N$ jako kod nowej konfiguracji; na niepoprawnych kodach przyjmujemy $0$. Dla każdego stanu niekońcowego i każdej cyfry $a$ tabela przejść ma wyznaczoną trójkę $(q',c,d)$. W trzech przypadkach kierunku, korzystając z zapisu dwóch fragmentów taśmy z rozdziału~\ref{ch:computability-intro}, współrzędne aktualizujemy według wzorów:
+\begin{itemize}
+\item dla $d=P$: $L'=c+BL$, $\ell'=\ell+1$, $a'=R\bmod B$, $R'=\lfloor R/B\rfloor$, $r'=r\dotminus1$;
+\item dla $d=L$: $R'=c+BR$, $r'=r+1$, $a'=L\bmod B$, $L'=\lfloor L/B\rfloor$, $\ell'=\ell\dotminus1$;
+\item dla $d=S$: obie pary $(L,\ell),(R,r)$ pozostają bez zmian, a $a'=c$.
+\end{itemize}
+Zawsze nowym stanem jest $q'$. Gdy $r=0$ w pierwszym przypadku, poprawność kodu daje $R=0$, a zatem $a'=0$, $R'=0$ i $r'=0$; gdy $\ell=0$ w drugim, otrzymujemy symetryczny przypadek pustego lewego fragmentu. W każdym ruchu zapisywana jest cyfra $c$, a nie dawna cyfra $a$. Iloraz i reszta są p.r. przez Lemat~\ref{res:5:8}, podobnie działania i testy. Skończenie wiele przypadków tabeli przejść łączymy przez definicję przez przypadki z warunkami p.r.; dla stanów końcowych zwracamy niezmienioną konfigurację. Otrzymujemy więc p.r. funkcję $F$.
+
+Konfigurację początkową $I(\vec x)$ obliczamy następująco. Długość napisu wejściowego wynosi $m=x_1+\cdots+x_k+k-1$ dla $k\geqslant1$, a dla $k=0$ wynosi $0$. Dla każdego indeksu $i<m$ ustalamy jego symbol przez porównanie $i$ ze skończenie wieloma sumami częściowymi długości bloków i separatorów. Są to funkcje p.r. dla ustalonego $k$. Niech $b_i$ oznacza cyfrę tego symbolu, a dla $i\geqslant m$ przyjmijmy $b_i=0$. Wówczas $q=q_0$, $L=\ell=0$, $a=b_0$, $r=m\dotminus1$ oraz
+\[
+ R=\sum_{i=0}^{r-1}b_{i+1}B^i.
+\]
+Dla $r=0$ suma oznacza zero; jeśli $m=0$, również $a=0$. Ograniczona suma i kodowanie sześciu współrzędnych są p.r., zatem $I$ jest p.r. i opisuje dokładnie początkową taśmę. Jeżeli $C(\vec x,t)$ jest kodem konfiguracji po $t$ krokach, to
+\[
+ C(\vec x,0)=I(\vec x),\qquad C(\vec x,t+1)=F(C(\vec x,t)).
+\]
+Jest to rekursja prosta, więc $C$ jest p.r. Indukcyjnie względem $t$ konfiguracja kodowana przez $C(\vec x,t)$ jest prawdziwą konfiguracją maszyny po $t$ krokach (przy umownym unieruchomieniu po stopie): baza wynika z konstrukcji $I$, a krok z dokładnych wzorów dla $F$. Test $H$ stanu końcowego (wartość $0$ przy zatrzymaniu, $1$ w przeciwnym razie) jest p.r. Definiujemy
+\[
+ \tau(\vec x)=\mu t\,H(C(\vec x,t)).
+\]
+Dla poprawnej konfiguracji $c$, oznaczając cyfrę jedynki przez $b_1^*$, definiujemy totalny odczyt (z wartością zastępczą $0$ dla niepoprawnych kodów)
+\begin{align*}
+ W(c)&=\chi_{\{b_1^*\}}(a)
+ +\sum_{i=0}^{\ell-1}\chi_{\{b_1^*\}}(\lfloor L/B^i\rfloor\bmod B)\\
+ &\phantom{={}}+\sum_{i=0}^{r-1}\chi_{\{b_1^*\}}(\lfloor R/B^i\rfloor\bmod B).
+\end{align*}
+Obie sumy są puste, jeśli odpowiednia długość wynosi zero. Każda komórka niepusta jest reprezentowana przez jedną z tych cyfr lub przez $a$, a wszystkie poza reprezentowanym fragmentem są puste. Na końcowej taśmie zawierającej tylko blok $1^y$ wynik wynosi więc dokładnie $y$, niezależnie od położenia bloku względem głowicy. Ograniczone sumy i odczyty cyfr są p.r., stąd $W$ jest p.r. Jeśli maszyna zatrzymuje się po $t_0$ krokach, to wszystkie testy dla $t<t_0$ są niezerowe, a test dla $t=t_0$ wynosi zero, czyli $\tau(\vec x)=t_0$. Jeżeli nie zatrzymuje się, żaden test nie jest zerowy i $\tau$ pozostaje nieokreślona. Zatem funkcja $W(C(\vec x,\tau(\vec x)))$ jest częściowo rekurencyjna, ma tę samą dziedzinę (dzięki konwencji o stanach końcowych) i te same wartości co funkcja obliczana przez maszynę.
+
+\emph{Od programu rejestrowego do maszyny Turinga.}
+Dla ustalonego programu z $d$ rejestrami zapisujemy ich zawartość na taśmie jako
+\[
+ \#1^{r_0}\#1^{r_1}\#\cdots\#1^{r_{d-1}}\#.
+\]
+Numer instrukcji przechowujemy w stanie sterowania; $d$ i liczba instrukcji są skończone. Wymagamy $d\geqslant k$. Na początku, dla $k\geqslant1$, zapisujemy lewy separator $\#$ w komórce $-1$ oraz dodatkowy znacznik lewego brzegu w komórce $-2$ (taśma jest dwustronna). Przechodzimy przez skończony napis wejściowy do pierwszej pustej komórki po nim i wpisujemy prawy separator ostatniego dostarczonego bloku. Wewnętrzne separatory były już obecne w wejściu. Otrzymaliśmy $k+1$ separatorów, także gdy pewne bloki, w tym ostatni, są puste. Uzupełniamy pozostałe rejestry pustymi blokami przez dopisanie $d-k$ separatorów. Przy $k=0$ zapisujemy od razu znacznik lewy i $d+1$ kolejnych separatorów, dających $d$ pustych bloków. Używamy dodatkowego znacznika prawego końca całego zapisu. Po inicjalizacji głowica znajduje się przy lewym znaczniku, a stan wskazuje instrukcję początkową. Każdej instrukcji przydzielamy skończony podprogram, który zaczyna i kończy (jeśli nie zatrzymuje maszyny) przy lewym znaczniku.
+\begin{itemize}
+\item Przy $\operatorname{Inc}(i,j)$ liczymy w sterowaniu dokładnie $i+1$ separatorów, aby dotrzeć do lewego końca bloku $i$ (liczymy od zera). Przechodzimy w prawo przez jego jedynki do następnego separatora. Wpisujemy w jego miejsce $1$, a dotychczasowy separator przechowujemy w stanie. Przy następnym kroku zapisujemy przechowywany symbol, zapamiętujemy zastąpiony symbol i przechodzimy dalej. W chwili przesunięcia znacznika prawego końca o jedną komórkę kończymy przesunięcie; po nim każdy symbol sufiksu występuje dokładnie o jedną pozycję dalej, a blok $i$ ma o jedną jedynkę więcej. Innych bloków nie zmieniliśmy. Wracamy do lewego znacznika i przechodzimy do stanu instrukcji $j$.
+\item Przy $\operatorname{Dec}(i,j,k')$ znajdujemy początek bloku $i$. Jeśli zaraz za jego lewym separatorem jest prawy separator, blok jest pusty i bez zmiany zapisu wracamy do lewego znacznika w stanie $j$. Jeśli jest tam jedynka, przesuwamy sufiks od następnej komórki o jedno miejsce w lewo. Odczytujemy kolejny symbol, przenosimy go o jedną pozycję w lewo i wracamy do następnej pozycji odczytu; kończymy po przeniesieniu prawego znacznika, a jego dawną komórkę czyścimy. Dokładnie jedna jedynka została usunięta, pozostałe bloki zachowują zawartość. Wracamy do początku w stanie $k'$.
+\item Przy $\operatorname{Halt}$ zachowujemy jedynki bloku zerowego. Czyścimy jego lewy separator i znacznik lewy, potem omijamy jedynki pierwszego bloku i od jego prawego separatora czyścimy wszystkie komórki aż do prawego znacznika włącznie. Gdy $r_0=0$, omijany blok jest pusty. Taśma zawiera więc dokładnie blok $1^{r_0}$ (lub jest pusta), a maszyna przechodzi do $q_{\mathrm{tak}}$.
+\end{itemize}
+Wszystkie podprogramy kończą się po skończonej liczbie kroków: skanują skończony odcinek między istniejącymi znacznikami, a każde przesunięcie przetwarza dokładnie jeden skończony sufiks. Licznik separatorów ograniczony przez stałe $d$ można przechowywać w skończenie wielu stanach; zapamiętujemy co najwyżej jeden symbol alfabetu w procedurze przesuwania. Indukcja względem liczby wykonanych instrukcji wykazuje niezmiennik: przy lewym znaczniku stan i długości bloków są dokładnie numerem instrukcji i zawartościami rejestrów programu. Baza wynika z inicjalizacji, a każdy z przypadków Inc/Dec jest właśnie krokiem programu. Jeśli program zatrzyma się po $t$ instrukcjach, symulacja wykona skończenie wiele kroków i odda ten sam wynik w konwencji taśmy. Jeśli program się nie zatrzymuje, żaden podprogram nie przechodzi do stanu końcowego, a po każdym skończonym podprogramie rozpoczyna się następny. Maszyna także się nie zatrzymuje. To dowodzi drugiego kierunku, a wraz z Lematem~\ref{res:6:3} daje wszystkie równoważności.
+\end{proof}
+
+\begin{uwaga}[Teza Churcha--Turinga]\label{rem:mmt-church-turing-thesis}
+Powyższe twierdzenie jest matematycznym porównaniem precyzyjnie zdefiniowanych modeli. Teza Churcha--Turinga głosi natomiast, że każda funkcja obliczalna w intuicyjnym sensie efektywnej procedury jest obliczalna w tych modelach. Nie jest ona twierdzeniem o dwóch już formalnie określonych klasach funkcji. Rachunek lambda będzie kolejnym formalnym modelem porównywanym z tymi trzema.
+\end{uwaga}
+
+\section{Redukcje wiele do jednego}
+\begin{definicja}[Redukcja obliczalna]\label{def:mmt-many-one}
+Dla $A,B\subseteq\N$ piszemy $A\leq_m B$, jeśli istnieje całkowita funkcja obliczalna $f:\N\to\N$ taka, że
+\[
+ x\in A\quad\Longleftrightarrow\quad f(x)\in B.
+\]
+Funkcję $f$ nazywamy redukcją wiele do jednego. Dla problemów na słowach używamy efektywnych kodów; dla par liczb ustalamy obliczalną bijekcję $\N^2\to\N$ z obliczalnymi funkcjami odwrotnymi, np. $\langle x,y\rangle=(x+y)(x+y+1)/2+y$. Dekodujemy, szukając największego $s$ z $s(s+1)/2\leq n$, a następnie odzyskujemy $y=n-s(s+1)/2$ i $x=s-y$. Istnienie i jednoznaczność $s$ wynika z tego, że liczby trójkątne $s(s+1)/2$ rosną ściśle do nieskończoności, a różnica kolejnych wynosi $s+1$, zatem $0\leq y\leq s$. Ponieważ $s(s+1)/2\geq s$ dla $s\geq1$, wystarczy przeszukać $0\leq s\leq n$; dla $n=0$ otrzymujemy $s=x=y=0$. Nierówność $y\leq s$ daje $x\geq0$. Dla każdej liczby $n$ tak otrzymana para ma kod dokładnie $n$ (jej suma wynosi $s$). W przeciwnym kierunku, jeśli zaczniemy od pary $(x,y)$, to jej kod leży w przedziale od $s(s+1)/2$ do $(s+1)(s+2)/2-1$, gdzie $s=x+y$, więc dekodowanie odzyskuje te same $s,y,x$. Kodowanie i obie funkcje dekodujące są nawet p.r., dzięki działaniom i ograniczonemu przeszukiwaniu z Lematu~\ref{res:5:8}.
+\end{definicja}
+
+\begin{twierdzenie}[Przenoszenie rozstrzygalności]\label{thm:mmt-reduction-transfer}
+Relacja $\leq_m$ jest zwrotna i przechodnia. Jeżeli $A\leq_m B$, to rozstrzygalność $B$ implikuje rozstrzygalność $A$, a rekurencyjna przeliczalność $B$ implikuje rekurencyjną przeliczalność $A$.
+\end{twierdzenie}
+\begin{proof}
+Dla każdego $A\subseteq\N$ odwzorowanie identycznościowe $x\mapsto x$ jest totalne obliczalne i spełnia $x\in A\Leftrightarrow x\in A$, co daje zwrotność. Jeśli $A\leq_m B$ przez $f$ i $B\leq_m C$ przez $g$, to $g\circ f$ jest totalne obliczalne na mocy domknięcia na złożenie (Definicja~\ref{res:5:5}), i
+\[
+x\in A\Leftrightarrow f(x)\in B\Leftrightarrow g(f(x))\in C.
+\]
+Jeżeli $B$ jest rozstrzygalny, charakterystyczna funkcja $\chi_B$ jest totalna obliczalna, a $\chi_A=\chi_B\circ f$, więc $A$ jest rozstrzygalny. Jeżeli $B$ jest rekurencyjnie przeliczalny, istnieje funkcja częściowo rekurencyjna $h$ o dziedzinie $B$. Ścisłe złożenie $h\circ f$ ma dziedzinę $\{x:f(x)\in\dom h\}=A$, gdyż $f$ jest określona na każdym $x$. Zatem $A$ jest rekurencyjnie przeliczalny.
+\end{proof}
+
+\begin{przyklad}[Kierunek redukcji]\label{ex:mmt-reduction-direction}
+Aby wykazać nierozstrzygalność nowego problemu $B$, wystarczy sprowadzić znany nierozstrzygalny problem $A$ do $B$, a nie odwrotnie. Gdyby $B$ był rozstrzygalny, Twierdzenie~\ref{thm:mmt-reduction-transfer} dałoby algorytm dla $A$.
+\end{przyklad}
+
+\section{Problemy uniwersalne i twierdzenie Rice'a}
+Numerujemy programy rejestrowe przez ich kody naturalne, interpretując każdy poprawny program jako jednoargumentowy: początkowo $r_0=x$, a pozostałe rejestry zawierają zera. Arność jest tu ustalona przez konwencję wejścia, nie przez osobne pole w kodzie. Kodom niepoprawnym przypisujemy program rozbieżny. Poprawność kodu rozpoznajemy efektywnie, sprawdzając skończoną listę instrukcji, liczbę rejestrów i adresy skoków (Definicja~\ref{res:6:2}). Niech $\varphi_e:\N\rightharpoonup\N$ oznacza obliczaną przez program $e$ funkcję jednoargumentową, a $\varphi_e(x)\downarrow$ oznacza istnienie wyniku. Uniwersalna symulacja jest obliczalna częściowo: odczytujemy instrukcje i kolejne konfiguracje aż do zatrzymania (Lemat~\ref{res:6:3}). W szczególności istnieje efektywny kompilator, który z kodu programu i skończonej listy stałych buduje kod programu zawierającego te stałe. Stałą $n$ można wprowadzić przez $n$ instrukcji zwiększania wyzerowanego rejestru; adresy skoków przeliczamy według położenia kopiowanych bloków. W symulacjach wykorzystujących kilka programów stosujemy rozłączne bloki rejestrów roboczych, zachowujemy wejście w osobnym rejestrze i zamieniamy instrukcję zatrzymania pierwszego programu na przejście do kolejnego bloku. Jeśli kod wejściowy jest niepoprawny, kompilator podstawia kod ustalonej nieskończonej pętli. Konstrukcja kodu nie wymaga uruchamiania programu.
+
+\begin{definicja}[Dwa problemy stopu]\label{def:mmt-halting-sets}
+Przyjmijmy następujące dwa podzbiory $\N$ (zmienne $e,x$ przebiegają $\N$):
+\[
+ H=\{\langle e,x\rangle:\varphi_e(x)\downarrow\},\qquad
+ K=\{e:\varphi_e(e)\downarrow\}.
+\]
+\end{definicja}
+
+\begin{twierdzenie}[Zupełność problemu stopu]\label{thm:mmt-halting-complete}
+Zbiory $H$ i $K$ są rekurencyjnie przeliczalne i nierozstrzygalne. Każdy rekurencyjnie przeliczalny zbiór $A\subseteq\N$ redukuje się wiele do jednego do $K$, a zatem również do $H$.
+\end{twierdzenie}
+\begin{proof}
+Zdefiniujmy częściową funkcję $u:\N^2\rightharpoonup\N$: dla poprawnego kodu $e$ symulujemy program $e$ z wejściem $x$ i po zatrzymaniu zwracamy $0$; dla niepoprawnego kodu przechodzimy do ustalonej pętli. Konstrukcja z Lematu~\ref{res:6:3} daje funkcję częściowo rekurencyjną. Zatem dziedzina funkcji $n\mapsto u(\pi_1(n),\pi_2(n))$, gdzie $\pi_1,\pi_2:\N\to\N$ są funkcjami odkodowującymi parę z liczby, jest $H$, a dziedzina funkcji $e\mapsto u(e,e)$ jest $K$. Obie funkcje są częściowo rekurencyjne, więc oba zbiory są rekurencyjnie przeliczalne.
+
+Załóżmy, że $K$ jest rozstrzygalny. Konstruujemy program: najpierw oblicza $\chi_K(n)$, co zawsze się kończy; jeśli wynik wynosi $0$, kończy się z wynikiem $0$, a jeśli wynosi $1$, przechodzi do pętli bez instrukcji Halt. Jest to skończony program obliczający funkcję częściową $\psi$, dla której $\psi(n)\downarrow\Leftrightarrow n\notin K$. Niech $d\in\N$ będzie jego poprawnym kodem. Definicja $K$ daje
+\[
+ d\in K\Leftrightarrow\varphi_d(d)\downarrow
+ \Leftrightarrow\psi(d)\downarrow\Leftrightarrow d\notin K.
+\]
+Sprzeczność wyklucza decydent $K$. Funkcja totalna obliczalna $e\mapsto\langle e,e\rangle$ daje redukcję $K\leq_m H$, gdyż przynależność do $H$ tej pary oznacza właśnie zatrzymanie $\varphi_e(e)$. Nierozstrzygalność $H$ wynika z Twierdzenia~\ref{thm:mmt-reduction-transfer}.
+
+Niech teraz $A\subseteq\N$ będzie rekurencyjnie przeliczalny. Z definicji wybieramy ustalony program $P$ dla funkcji częściowej o dziedzinie $A$. Dla $x$ budujemy kod $g(x)$ programu, który zeruje wejściowy rejestr, zapisuje $x$ za pomocą listy $x$ instrukcji Inc, uruchamia kopię $P$ z przeliczonymi adresami, a każdą instrukcję Halt zastępuje fragmentem zerowania rejestru wyjściowego i właściwym Halt. Funkcja $g$ jest totalna obliczalna: pisanie listy instrukcji i aktualizacja adresów kończy się dla każdego $x$, bez uruchamiania $P$. Dla dowolnego wejścia $y$ program $g(x)$ zatrzymuje się wtedy i tylko wtedy, gdy $P$ zatrzymuje się na $x$, czyli $x\in A$. W szczególności bierzemy $y=g(x)$ i otrzymujemy
+\[
+ x\in A\Leftrightarrow\varphi_{g(x)}(g(x))\downarrow
+ \Leftrightarrow g(x)\in K.
+\]
+Stąd $A\leq_m K\leq_m H$. Konstrukcja działa również dla pustego i całego $A$.
+\end{proof}
+
+\begin{twierdzenie}[Twierdzenie Rice'a]\label{thm:mmt-rice}
+Niech $\mathcal P$ będzie klasą funkcji częściowo rekurencyjnych $\N\rightharpoonup\N$, która jest niepusta i nie zawiera wszystkich takich funkcji. Wówczas zbiór indeksów
+\[
+ I_{\mathcal P}=\{e:\varphi_e\in\mathcal P\}
+\]
+jest nierozstrzygalny.
+\end{twierdzenie}
+\begin{proof}
+Niech $\mathcal F$ oznacza zbiór wszystkich funkcji częściowo rekurencyjnych $\N\rightharpoonup\N$, a $\bot\in\mathcal F$ funkcję o pustej dziedzinie, obliczaną przez nieskończoną pętlę.
+
+\emph{Przypadek pierwszy: $\bot\notin\mathcal P$.}
+Ponieważ $\mathcal P$ jest niepusta, wybieramy ustalony kod $b$ taki, że $\varphi_b\in\mathcal P$. Dla $e,x\in\N$ konstruujemy program o kodzie $p(e,x)$. Na wejściu $y$ najpierw kopiuje $y$ do chronionego rejestru. W rozłącznym bloku roboczym zapisuje stałą $x$, symuluje program o kodzie $e$ (dla niepoprawnego kodu używa pętli), a wszystkie jego instrukcje Halt przekierowuje do drugiej części programu. Druga część uruchamia program $b$ na zachowanym $y$ i zwraca jego wynik. Kompilacja jest totalna obliczalna: sprawdzenie struktury kodu, wprowadzenie skończonej listy instrukcji i przeliczenie adresów nie wymagają wykonania programu $e$. Dla każdego $y$ zachodzi zatem
+\[
+ \varphi_{p(e,x)}(y)\downarrow=z
+ \quad\Longleftrightarrow\quad
+ \varphi_e(x)\downarrow\ \text{oraz}\ \varphi_b(y)\downarrow=z.
+\]
+Jeżeli $\varphi_e(x)$ jest nieokreślona, prawa strona jest fałszywa dla każdego $y,z$, więc $\varphi_{p(e,x)}=\bot\notin\mathcal P$. Jeżeli $\varphi_e(x)$ jest określona, dziedzina i wszystkie wartości $\varphi_{p(e,x)}$ są dziedziną i wartościami $\varphi_b$, więc $\varphi_{p(e,x)}=\varphi_b\in\mathcal P$. Nie ma tu znaczenia wartość zwrócona przez pierwszą symulację ani poprawność kodu $e$ w przypadku rozbieżności. Otrzymujemy
+\[
+ \langle e,x\rangle\in H
+ \Leftrightarrow p(e,x)\in I_{\mathcal P}.
+\]
+Ponieważ odkodowanie pary jest totalne obliczalne, zbudowaliśmy jedną totalną redukcję $H\leq_m I_{\mathcal P}$. Rozstrzygalność zbioru indeksów przeczyłaby nierozstrzygalności $H$.
+
+\emph{Przypadek drugi: $\bot\in\mathcal P$.}
+Klasa $\mathcal Q=\mathcal F\setminus\mathcal P$ jest niepusta (bo $\mathcal P\ne\mathcal F$), nie zawiera $\bot$, a więc z pierwszego przypadku $I_{\mathcal Q}$ jest nierozstrzygalny. Dla każdego $e\in\N$ mamy $\varphi_e\in\mathcal F$, również dla niepoprawnego kodu, zatem $I_{\mathcal Q}=\N\setminus I_{\mathcal P}$. Gdyby $I_{\mathcal P}$ był rozstrzygalny, zanegowanie odpowiedzi decydenta rozstrzygałoby $I_{\mathcal Q}$. Sprzeczność. Oba przypadki obejmują wszystkie nietrywialne klasy $\mathcal P$.
+\end{proof}
+
+\begin{przyklad}[Własności funkcji, a nie tekstu programu]
+Nierozstrzygalne są problemy: czy program oblicza funkcję całkowitą, czy oblicza funkcję identycznościową i czy jego funkcja ma niepustą dziedzinę. Każda z tych klas jest nietrywialna i zależy wyłącznie od obliczanej funkcji. Natomiast pytanie, czy poprawnie zakodowany program zawiera instrukcję $\operatorname{Inc}$, jest rozstrzygalnym pytaniem o składnię, do którego twierdzenie Rice'a nie ma zastosowania.
+\end{przyklad}
+
+\section{Redukcje Turinga}
+\begin{definicja}[Maszyna z wyrocznią i redukcja Turinga]\label{def:mmt-turing-reduction}
+Maszyna z wyrocznią dla $B\subseteq\N$ ma dodatkową instrukcję: z wyróżnionego skończonego pola taśmy odczytuje się poprawnie zakodowaną liczbę $n\in\N$ i w jednym kroku wyroczni otrzymuje wartość $\chi_B(n)\in\{0,1\}$. Umownie błędny kod zapytania zwraca $0$; poprawne programy redukcyjne konstruowane poniżej zawsze zadają poprawne zapytania. Piszemy $A\leq_T B$, gdy pewna taka maszyna zatrzymuje się na każdym wejściu i zwraca $\chi_A(x)$. Zapytania mogą zależeć od poprzednich odpowiedzi; nie wymagamy obliczalności samej wyroczni.
+\end{definicja}
+
+\begin{twierdzenie}[Własności redukcji Turinga]\label{thm:mmt-turing-reduction}
+Relacja $\leq_T$ jest zwrotna i przechodnia, a $A\leq_m B$ implikuje $A\leq_T B$. Jeżeli $A\leq_T B$ i $B$ jest rozstrzygalny, to $A$ jest rozstrzygalny.
+\end{twierdzenie}
+\begin{proof}
+Dla zwrotności na wejściu $x$ zadajemy wyroczni $A$ jedno zapytanie o $x$ i zwracamy odpowiedź $\chi_A(x)$. Przy przechodniości niech $M$ z wyrocznią $B$ oblicza $\chi_A$, a $N$ z wyrocznią $C$ oblicza $\chi_B$. Konstruujemy maszynę z wyrocznią $C$, która symuluje $M$ na wejściu $x$. Gdy $M$ wykonuje zwykłe przejście, symulujemy je bez zmian. Gdy $M$ zada zapytanie o $n\in\N$, zachowujemy całą bieżącą konfigurację $M$ w osobnym bloku i uruchamiamy $N$ z wejściem $n$ oraz wyrocznią $C$. Ponieważ $N$ jest totalna w tej wyroczni, obliczenie kończy się z odpowiedzią $\chi_B(n)$. Przywracamy konfigurację $M$ i wstawiamy tę odpowiedź w miejsce wyniku zapytania. Indukcyjnie względem liczby symulowanych kroków $M$ otrzymujemy dokładnie tę samą konfigurację co obliczenie $M$ z właściwą wyrocznią $B$: dotyczy to również kolejnych zapytań zależnych od wcześniejszych odpowiedzi. Oryginalne obliczenie kończy się po skończenie wielu krokach, a zastąpienie każdego zapytania wymaga skończenie wielu kroków, więc symulacja kończy się z tym samym wynikiem $\chi_A(x)$.
+
+Dla redukcji wiele do jednego obliczamy totalną funkcję $f(x)$, zadajemy jedno zapytanie o przynależność $f(x)$ do $B$ i zwracamy odpowiedź. Jest ona równa $\chi_A(x)$ przez definicję $\leq_m$. Wreszcie, gdy $B$ jest rozstrzygalny, stosujemy dokładnie tę samą konstrukcję przechodniości, z tym że zapytania zastępujemy zwykłym totalnym decydentem $B$, bez wyroczni. Otrzymujemy zwykłą maszynę obliczającą totalną funkcję $\chi_A$.
+\end{proof}
+
+\begin{przyklad}[Redukcje nie są równoważne]\label{ex:mmt-turing-not-many-one}
+Mamy $\N\setminus K\leq_T K$, ponieważ wystarczy zanegować jedną odpowiedź wyroczni. Jednak $\N\setminus K\not\leq_m K$: w przeciwnym razie dopełnienie $K$ byłoby rekurencyjnie przeliczalne na mocy Twierdzenia~\ref{thm:mmt-reduction-transfer}. Równoległe rozpoznawanie $K$ i jego dopełnienia rozstrzygałoby wówczas $K$ (Twierdzenie~\ref{thm:computability-two-recognizers}, zastosowane do jednoznacznego, efektywnie kodowalnego i dekodowalnego binarnego zapisu liczb; niekanoniczne kody odrzucamy w rozpoznawaniu zbioru kodów $K$, a akceptujemy w rozpoznawaniu jego dopełnienia), sprzecznie z Twierdzeniem~\ref{thm:mmt-halting-complete}.
+\end{przyklad}
+
+\section{Dalsze przykłady zastosowania redukcji}
+
+\begin{przyklad}[Równoważność dwóch problemów stopu]\label{ex:mmt-halting-equivalence}
+Z dowodu Twierdzenia~\ref{thm:mmt-halting-complete} mamy $K\leq_m H$. Ponieważ $H$ jest rekurencyjnie przeliczalny, zupełność $K$ z tego samego twierdzenia daje $H\leq_m K$. Można też jawnie zbudować redukcję: dla kodu pary $\langle e,x\rangle$ kompilujemy program $g(e,x)$, który ignoruje własne wejście, symuluje $\varphi_e(x)$ i zwraca $0$ po zakończeniu symulacji. Wtedy
+\[
+ \langle e,x\rangle\in H
+ \iff \varphi_e(x)\downarrow
+ \iff \varphi_{g(e,x)}(g(e,x))\downarrow
+ \iff g(e,x)\in K.
+\]
+Funkcja redukująca jest całkowita i obliczalna, ponieważ dekodowanie pary i kompilacja programu nie wymagają zakończenia symulowanego obliczenia.
+\end{przyklad}
+
+\begin{przyklad}[Redukcja dopełnień]\label{ex:mmt-complement-reduction}
+Jeśli $A\leq_m B$ za pośrednictwem $f$, to ta sama funkcja daje $\N\setminus A\leq_m\N\setminus B$. Istotnie, negując równoważność z Definicji~\ref{def:mmt-many-one}, otrzymujemy
+\[
+ x\notin A\iff f(x)\notin B.
+\]
+Nie oznacza to, że rekurencyjna przeliczalność jest zachowywana przez dopełnienie: zbiór $K$ jest kontrprzykładem (Przykład~\ref{ex:mmt-turing-not-many-one}).
+\end{przyklad}
+
+\begin{przyklad}[Skończoność dziedziny programu]\label{ex:mmt-rice-finite-domain}
+Rozważmy klasę funkcji częściowo rekurencyjnych o skończonej dziedzinie. Należy do niej funkcja o pustej dziedzinie, natomiast nie należy całkowita funkcja stale równa zeru, której dziedziną jest $\N$. Klasa jest zatem nietrywialna i zależy wyłącznie od funkcji, a nie od zapisu programu. Z Twierdzenia~\ref{thm:mmt-rice} wynika, że zbiór indeksów programów o skończonej dziedzinie jest nierozstrzygalny.
+\end{przyklad}

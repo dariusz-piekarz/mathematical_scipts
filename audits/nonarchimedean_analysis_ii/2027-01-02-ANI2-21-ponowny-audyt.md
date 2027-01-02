@@ -1,0 +1,3 @@
+# ANI2-21 — ponowny audyt dowodowy i językowy
+
+Blob f638de945cc0243452c244294f0d3cb8b2cb5877; 9 dowodów, 2 przykłady. Sprawdzono skończone rozwinięcia, gęstość, całkę normową, sumy Riemanna, izometryczną reprezentację dualności także przy module trywialnym, lokalne całkowanie i rekonstrukcję punktowej wagi. Dodano pełny dowód ostrości ważonego oszacowania poprzez konstrukcję lokalnego mnożnika i dokładną normę funkcjonału ważonego na przestrzeniach funkcji ciągłych. 30186 dokładnych kontroli PASS; kanon i kopia identyczne; siedem stron diagnostycznych sprawdzonych wizualnie bez przepełnień i brakujących znaków.

@@ -1,0 +1,21 @@
+# AZ1-35 — rozpoznanie materiałowe i szkic, partia 1
+
+15.12.2026. Baza ITER6 37f1e9535b2f415146aef99f661ae42edf4ef7d1, drzewo ccd65cd053d406db6f3be8e6bb52d32103bc4aeb (9399 wpisów, truncated=false). PR #66 wcześniej scalony w a34b073ff20825c93e309ea2de53838489eec427. Nie ponawiano odbiorów AZ1-01–34.
+
+## Kwerenda właścicieli
+Izolowana gałąź az1-35-owner-scan-2026-12-15, workflow bca2c26a53011baf01423afc91cc9e8c2d10d42c, run 49494843581, job 152370145547 success. Checkout przypiętej bazy, skan UTF-8 1056 plików: chapters 795, drafts 79, sources 104, archive 11, books 64, docs/pl/complex_analysis_materials 3. 60 trafień w 14 plikach. Brak trafień nazw Mergelyana i Walsha. Rozliczenie według logu:
+- AM1-18 (2) i jego szkic migracyjny (2): aproksymacja Bernsteina/Weierstrassa; AM2-12 (24) i szkic po migracji (22): aproksymacja klasyczna, interpolacja, zjawisko Rungego. Bez migracji tych dowodów.
+- AT-21 (1): metoda Rungego–Kutty; GMT-06 (1): ośrodkowość przestrzeni funkcji ciągłych na zwartym podzbiorze euklidesowym.
+- NL-10 (1): aproksymacja pierwiastka w rachunku funkcyjnym; OP-14 (1) i kopia kandydacka (1): niezmienniczość przestrzeni względem ciągłego rachunku funkcyjnego przez wielomiany w T,T*.
+- Archiwalne OP-31 (1): Stone–Weierstrass ze sprzężeniem; OP-32 (1): ten sam argument o niezmienniczości. OP-24 w źródle kandydackim (1): wyraźne ostrzeżenie, że jednostajna aproksymacja wielomianami nie jest dostępna na dowolnym otoczeniu widma Taylora, bez dowodu Rungego.
+- Prawdopodobieństwo IV, rozdział 22 (1) i jego źródło (1): komentarz kodu o aproksymacji Walda; nie Walsh.
+Skan leksykalny nie dowodzi braku wszystkich duplikatów semantycznych; brak konkurencyjnego właściciela w trafieniach.
+
+## Właściciele i zależności
+AM2-12 4c045857c6b12f5ae86d896cf9a75e273532003b (ma2:ch:approximation, ma2:thm:approx-stone-complex). AZ1-07 0d5943891f4f73a96bde6b81d0f84c0c32684ed4 (az1:lem:separating-cycle, az1:thm:global-cauchy, az1:thm:cauchy-pompeiu). AZ1-08 364977f823fb630b0b4527625b960e003c1d8ba8 (az1:thm:cauchy-estimates). AZ1-11 d65646d3192f9a5a5396e7f7d8767c84af357ffe (az1:thm:weierstrass-holomorphic-limit). AZ1-12 d4158fe476e07f3252fc37b62875fd9324c8b03c (transformata Cauchy'ego; az1:thm:cauchy-transform-solution). AZ1-28 cc4de72fad9ec9defb980e93293668c87c721271 (az1:thm:riemann-mapping). AZ1-31 7e18f1072411a0dc6f388256608df14bf45da2a6 (az1:thm:koebe-quarter). Ostatnie trzy bloby przyszłych zależności zweryfikować ponownie przy integracji szkicu.
+AZ1-35 właściciel aproksymacji holomorficznej jednej zmiennej. Nie rozszerzać na pojemność analityczną, Arakeliana ani kilka zmiennych.
+
+## Szkic i dalszy plan
+Nieaktywny plik drafts/pl/complex_analysis_i/35-aproksymacja-holomorficzna.tex, blob 12755a20ef54515653fed681b07726a02bcf93ee, commit 05de495b32a5da2c5da83abaefb419eb8c4edd13. Sekcja 1: definicje P_0,R_0,H_0,P,R,A, inkluzje. Sekcja 2: aproksymacja jądrem Cauchy'ego (użyty istniejący cykl separujący), przesuwanie biegunów przez otwartość/domkniętość zbioru jąder w domkniętej algebrze, Runge z dopuszczonym biegunem w nieskończoności oraz wniosek wielomianowy. 5 jednostek formalnych, 4 dowody. Brak samodzielnych nowych przykładów.
+Dalej: konieczność warunku spójności dopełnienia, kryterium par Rungego i wyczerpania. Mergelyan: rozszerzenie i regularyzacja funkcji ciągłej, kontrola pochodnej d-bar przy pomocy modułu ciągłości, lokalne zastępowanie jądra Cauchy'ego przez funkcje holomorficzne poza łukiem w dopełnieniu (Riemann i Koebe), zgodność dwóch pierwszych współczynników rozwinięcia w nieskończoności, całkowe oszacowanie błędu bliskiego/dalekiego, domknięcie przez Rungego. Wyprowadzić wszystkie lematy; nie deklarować gotowego dowodu. Orientacyjne źródło metody: https://slipperking.github.io/complex-analysis/rational-approximation-theory/mergelyans-theorem/ (notatki pomocnicze, wymagają niezależnej kontroli, w szczególności skalowania oszacowań); sformułowanie https://encyclopediaofmath.org/wiki/Mergelyan_theorem. Walsh: rozróżnić przypadki klasyczne od lematu aproksymacji z interpolacją; Deutsch, DOI 10.1137/0114095 jako źródło orientacyjne. Zgodnie z AGENTS nie dodawano przykładów bez zgody.
+R3/S3, 2+1, E3/DG-01, CI/PDF dla nowego rozdziału otwarte. Brak kompilacji, zmian produkcyjnego mastera i rejestrów.

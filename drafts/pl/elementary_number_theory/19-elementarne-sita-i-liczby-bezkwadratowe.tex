@@ -1,0 +1,515 @@
+% TL-19 — Elementarna teoria liczb
+\chapter{Elementarne metody sitowe i gęstość liczb bezkwadratowych}
+\label{tl:ch:elementary-sieves}
+\providecommand{\atlasref}[2]{#2}
+
+Metody sitowe polegają na usuwaniu ze zbioru liczb
+tych elementów, które są podzielne przez wybrane
+liczby pierwsze lub spełniają inne warunki modularne.
+W tym rozdziale wyprowadzimy dokładną formułę
+sita z zasady włączeń i wyłączeń, jej skończone oszacowania,
+przeanalizujemy sito Eratostenesa i obliczymy
+gęstość liczb bezkwadratowych oraz liczb
+niepodzielnych przez ustalone wyższe potęgi pierwsze.
+
+\section{Skończone sito i zasada włączeń i wyłączeń}
+
+\begin{definicja}[Zbiór przesiany]
+Niech $\mathcal A\subset\mathbb N$ będzie skończony,
+a $\mathcal P$ skończonym zbiorem liczb pierwszych.
+Oznaczmy
+\[
+ P=\prod_{p\in\mathcal P}p,\qquad
+ A_d=\#\{n\in\mathcal A:d\mid n\},
+ \qquad
+ S(\mathcal A,\mathcal P)=\#\{n\in\mathcal A:\operatorname{NWD}(n,P)=1\}.
+\]
+Dla $\mathcal P=\varnothing$ przyjmujemy $P=1$.
+\end{definicja}
+
+\begin{twierdzenie}[Dokładna formuła sita Legendre'a]
+\label{tl:thm:legendre-sieve}
+W powyższych oznaczeniach
+\[
+ S(\mathcal A,\mathcal P)=\sum_{d\mid P}\mu(d)A_d.
+\]
+\end{twierdzenie}
+\begin{proof}
+Dla ustalonego $n\in\mathcal A$ z twierdzenia
+\ref{tl:thm:mobius-sum}:
+\[
+ \sum_{d\mid\operatorname{NWD}(n,P)}\mu(d)
+ =\begin{cases}
+ 1,&\operatorname{NWD}(n,P)=1,\\0,&\operatorname{NWD}(n,P)>1.
+ \end{cases}
+\]
+Sumując względem $n\in\mathcal A$, otrzymujemy
+\[
+ \begin{aligned}
+ S(\mathcal A,\mathcal P)
+ &=\sum_{n\in\mathcal A}
+       \sum_{\substack{d\mid P\\d\mid n}}\mu(d)\\
+ &=\sum_{d\mid P}\mu(d)
+       \#\{n\in\mathcal A:d\mid n\}
+ =\sum_{d\mid P}\mu(d)A_d.
+ \end{aligned}
+\]
+Zmiana kolejności jest dozwolona, ponieważ obie
+sumy są skończone.
+Dla pustego zbioru $\mathcal P$ jedyny dzielnik $P=1$
+daje $A_1=|\mathcal A|$, jak powinno być.
+\end{proof}
+
+Dla $\mathcal A=\{1,\ldots,\lfloor x\rfloor\}$,
+$x\ge1$, mamy $A_d=\lfloor x/d\rfloor$.
+Jeżeli $\mathcal P$ zawiera wszystkie liczby pierwsze
+$p\le z$, oznaczmy $P(z)=\prod_{p\le z}p$
+i $S(x,z)=S(\mathcal A,\mathcal P)$. Wtedy
+\[
+ S(x,z)=\sum_{d\mid P(z)}\mu(d)\left\lfloor\frac xd\right\rfloor.
+\]
+
+\begin{przyklad}[Sito dla liczb 1--30]
+Dla $\mathcal P=\{2,3,5\}$ mamy $P=30$.
+Formuła sita daje
+\[
+ \begin{aligned}
+ S(30,5)&=30-15-10-6+5+3+2-1\\
+ &=8.
+ \end{aligned}
+\]
+Przetrwały dokładnie liczby $1,7,11,13,17,19,23,29$.
+Składniki odpowiadają dzielnikom
+$1,2,3,5,6,10,15,30$ i ich znakom Möbiusa.
+\end{przyklad}
+
+\section{Skończone oszacowania Bonferroniego}
+
+Dokładna formuła sita zawiera $2^{|\mathcal P|}$ składników.
+W praktyce może być pożyteczne przerwanie sumy
+na dzielnikach z ograniczoną liczbą czynników pierwszych.
+Skończone nierówności Bonferroniego kontrolują znak
+błędu takiego przerwania.
+
+\begin{lemat}[Częściowa suma naprzemienna symboli Newtona]
+\label{tl:lem:alternating-binomial}
+Jeżeli $t\ge1$ i $k\in\mathbb N_0$, to
+\[
+ \sum_{j=0}^k(-1)^j\binom tj
+ =(-1)^k\binom{t-1}k,
+\]
+gdzie symbol jest równy zero dla dolnego indeksu
+większego od górnego.
+Dla $t=0$ suma po lewej wynosi 1.
+\end{lemat}
+\begin{proof}
+Przyjmijmy dodatkowo $\binom{t-1}{-1}=0$.
+Ze wzoru Pascala
+$\binom tj=\binom{t-1}j+\binom{t-1}{j-1}$
+wynika
+\[
+ \begin{aligned}
+ \sum_{j=0}^k(-1)^j\binom tj
+ &=\sum_{j=0}^k(-1)^j\binom{t-1}j
+   -\sum_{i=0}^{k-1}(-1)^i\binom{t-1}i\\
+ &=(-1)^k\binom{t-1}k.
+ \end{aligned}
+\]
+Dla $k=0$ druga suma jest pusta.
+Dla $t=0$ jedyny niezerowy składnik ma indeks 0,
+więc suma jest równa 1.
+\end{proof}
+
+\begin{twierdzenie}[Nierówności Bonferroniego dla sita]
+\label{tl:thm:bonferroni-sieve}
+Dla każdego $k\in\mathbb N_0$ zdefiniujmy
+\[
+ T_k=\sum_{\substack{d\mid P\\\omega(d)\le k}}\mu(d)A_d .
+\]
+Jeżeli $k$ jest parzyste, to $S(\mathcal A,\mathcal P)\le T_k$,
+a jeżeli $k$ jest nieparzyste, to
+$T_k\le S(\mathcal A,\mathcal P)$.
+W szczególności dla $r\in\mathbb N_0$:
+\[
+ T_{2r+1}\le S(\mathcal A,\mathcal P)\le T_{2r}.
+\]
+\end{twierdzenie}
+\begin{proof}
+Dla każdego $n\in\mathcal A$ niech $t(n)$ będzie
+liczbą elementów $p\in\mathcal P$, które dzielą $n$.
+Ponieważ $P$ jest bezkwadratowe, dzielnik $d\mid P$
+o $\omega(d)=j$ i $d\mid n$ wyznacza dokładnie
+$j$-elementowy podzbiór spośród $t(n)$ liczb pierwszych.
+Takich dzielników jest $\binom{t(n)}j$,
+a każdy ma wartość $\mu(d)=(-1)^j$.
+Po zmianie kolejności skończonych sum:
+\[
+ T_k=\sum_{n\in\mathcal A}
+            \sum_{j=0}^k(-1)^j\binom{t(n)}j.
+\]
+Jeżeli $t(n)=0$, suma wewnętrzna wynosi 1,
+czyli tyle, ile ten element wnosi do zbioru przesianego.
+Dla $t(n)>0$ element $n$ nie należy do zbioru
+przesianego, a suma wewnętrzna wynosi
+$(-1)^k\binom{t(n)-1}k$ na mocy
+lematu~\ref{tl:lem:alternating-binomial}.
+Jest nieujemna przy parzystym $k$, a niedodatnia
+przy nieparzystym $k$.
+Otrzymujemy zatem ograniczenia składnik po składniku,
+a po zsumowaniu podane nierówności.
+\end{proof}
+
+\begin{przyklad}[Dwa ograniczenia bez pełnego przesiania]
+Dla sita z poprzedniego przykładu
+$T_1=30-15-10-6=-1$ oraz
+$T_2=T_1+5+3+2=9$.
+Nierówności dają $-1\le S(30,5)\le9$.
+Wartość dolna jest w tym przypadku słaba;
+można ją zastąpić przez 0, gdyż $S$ jest licznością.
+Następny składnik daje $T_3=8$, co jest już dokładnym
+wynikiem, ponieważ $\mathcal P$ ma trzy elementy.
+\end{przyklad}
+
+\section{Sito Eratostenesa}
+
+\begin{twierdzenie}[Poprawność sita Eratostenesa]
+\label{tl:thm:eratosthenes}
+Niech $N\ge2$ będzie liczbą całkowitą.
+Początkowo pozostawiamy wszystkie liczby od 2
+do $N$. Przeglądamy kolejno $p=2,3,\ldots,
+\lfloor\sqrt N\rfloor$. Jeżeli dana liczba $p$
+nie jest wykreślona, wykreślamy wszystkie
+wielokrotności $p$ postaci
+$p^2,p^2+p,p^2+2p,\ldots$ nieprzekraczające $N$.
+Po zakończeniu niewykreślone liczby są dokładnie
+wszystkimi liczbami pierwszymi nieprzekraczającymi $N$.
+\end{twierdzenie}
+\begin{proof}
+Każda wykreślana liczba ma postać $pk$ z $k\ge p\ge2$.
+Jest zatem złożona. Żadna liczba pierwsza nigdy
+nie zostanie wykreślona.
+Rozpatrzmy liczbę złożoną $n\le N$.
+Jej najmniejszy dzielnik pierwszy $p$ spełnia
+$p\le\sqrt n\le\sqrt N$. Istotnie, zapisując
+$n=pk$, mamy $k\ge p$, gdyż w przeciwnym przypadku
+najmniejszy dzielnik pierwszy liczby $k$, a więc
+również $n$, byłby mniejszy od $p$.
+Zatem $n\ge p^2$.
+Kiedy procedura dojdzie do $p$, liczba ta nie będzie
+wykreślona, ponieważ jest pierwsza. Wykreśli więc
+wszystkie wielokrotności $p$ od $p^2$ do $N$,
+w tym $n$. Każda liczba złożona zostanie zatem
+wykreślona, a każda pierwsza pozostanie.
+\end{proof}
+
+\begin{wniosek}[Koszt sita Eratostenesa]
+\label{tl:cor:eratosthenes-complexity}
+Przy tablicy znaczników dla $2,\ldots,N$
+algorytm sita Eratostenesa wykonuje
+$O(N\log\log N)$ operacji zaznaczania i przeglądania
+dla $N\to\infty$, a pamięć zajmuje $O(N)$ znaczników.
+\end{wniosek}
+\begin{proof}
+Inicjalizacja i końcowy przegląd tablicy wymagają
+$O(N)$ operacji.
+Wewnątrz głównej pętli wykreślanie jest wykonywane
+wyłącznie dla liczb pierwszych: liczba złożona
+$p\le\sqrt N$ została wcześniej wykreślona przy
+swoim mniejszym dzielniku pierwszym, jak w dowodzie
+twierdzenia~\ref{tl:thm:eratosthenes}.
+Dla każdej liczby pierwszej $p\le\sqrt N$ liczba
+wykreślanych wielokrotności jest nie większa od
+$N/p$. Nawet jeśli niektóre liczby zostaną wykreślone
+wielokrotnie, wszystkich operacji wykreślania jest
+więc nie więcej niż
+$N\sum_{p\le\sqrt N}1/p$.
+Twierdzenie~\ref{tl:thm:mertens-prime-reciprocals}
+daje $\sum_{p\le\sqrt N}1/p=O(\log\log N)$,
+stąd zadeklarowany koszt łączny.
+Tablica zawiera jeden znacznik dla każdej
+liczby od 2 do $N$, więc zajmuje $O(N)$ znaczników.
+To jest oszacowanie w modelu, w którym pojedyncze
+operacje indeksowania i zaznaczania tablicy
+liczymy jako operacje elementarne.
+\end{proof}
+
+\begin{stwierdzenie}[Związek sita z liczbą liczb pierwszych]
+\label{tl:prop:pi-sieve}
+Dla $x\ge1$ zachodzi dokładna równość
+\[
+ \pi(x)=\pi(\sqrt x)+S(x,\sqrt x)-1.
+\]
+\end{stwierdzenie}
+\begin{proof}
+Każda złożona liczba $n\le x$ ma dzielnik pierwszy
+nie większy od $\sqrt n\le\sqrt x$,
+więc nie przejdzie sita z liczbami pierwszymi
+$p\le\sqrt x$.
+Liczby pierwsze $p\le\sqrt x$ również zostaną usunięte,
+natomiast każda liczba pierwsza $p>\sqrt x$
+i $p\le x$ pozostanie, gdyż nie jest podzielna przez
+żadną z mniejszych liczb pierwszych.
+Liczba 1 pozostaje zawsze.
+Stąd $S(x,\sqrt x)=1+\pi(x)-\pi(\sqrt x)$,
+co dowodzi wzoru.
+\end{proof}
+
+\section{Gęstość dla skończonego zbioru dzielników}
+
+\begin{twierdzenie}[Asymptotyka sita dla ustalonego zbioru liczb pierwszych]
+\label{tl:thm:fixed-prime-sieve-density}
+Dla $x\ge1$ i skończonego zbioru liczb pierwszych
+$\mathcal P$:
+\[
+ \#\{n\le x:\operatorname{NWD}(n,P)=1\}
+ =x\prod_{p\in\mathcal P}\left(1-\frac1p\right)
+  +O(2^{|\mathcal P|}),
+\]
+przy czym błąd bezwzględny jest nie większy od
+$2^{|\mathcal P|}$.
+Dla ustalonego $\mathcal P$ gęstość naturalna tego
+zbioru wynosi zatem odpowiedni iloczyn.
+\end{twierdzenie}
+\begin{proof}
+Z twierdzenia~\ref{tl:thm:legendre-sieve}:
+\[
+ \begin{aligned}
+ \#\{n\le x:\operatorname{NWD}(n,P)=1\}
+ &=\sum_{d\mid P}\mu(d)\left\lfloor\frac xd\right\rfloor\\
+ &=x\sum_{d\mid P}\frac{\mu(d)}d+E(x),
+ \end{aligned}
+\]
+gdzie $|E(x)|\le\sum_{d\mid P}|\mu(d)|=2^{|\mathcal P|}$,
+bo $P$ jest bezkwadratowe, a błąd pojedynczej
+części całkowitej jest mniejszy od 1.
+Każdy dzielnik $P$ jest iloczynem pewnego podzbioru
+$\mathcal P$, a $\mu(d)$ jest znakiem $(-1)$
+do potęgi liczności tego podzbioru. Rozwijając
+skończony iloczyn:
+\[
+ \sum_{d\mid P}\frac{\mu(d)}d
+ =\prod_{p\in\mathcal P}\left(1-\frac1p\right).
+\]
+Po podzieleniu przez $x$ i przejściu do granicy
+$x\to\infty$ przy ustalonym $\mathcal P$ błąd znika.
+\end{proof}
+
+Wniosek o gęstości wymaga kontroli liczności
+zbioru liczb pierwszych użytego w sicie.
+Dla $\mathcal P=\{p:p\le z\}$ błąd powyższego
+wzoru jest ograniczony przez $2^{\pi(z)}$,
+co dla rosnącego $z$ może być bardzo duże.
+Nie można automatycznie traktować tego błędu
+jako małego w porównaniu z $x$ przy $z=\sqrt x$.
+Z tego powodu sama zasada włączeń i wyłączeń
+nie daje jeszcze asymptotyki dokładnego rzędu
+dla $\pi(x)$.
+
+\section{Gęstość liczb bezkwadratowych}
+
+\begin{twierdzenie}[Gęstość liczb niepodzielnych przez ustalone potęgi pierwsze]
+\label{tl:thm:r-free-density}
+Dla ustalonego $r\ge2$ niech $S_r$ będzie zbiorem
+dodatnich liczb niepodzielnych przez $p^r$
+dla żadnej liczby pierwszej $p$.
+Wtedy
+\[
+ Q_r(x):=\sum_{n\le x}\chi_{S_r}(n)
+ =\frac{x}{Z_r}+O_r(x^{1/r}),
+ \qquad Z_r=\sum_{n=1}^\infty\frac1{n^r}.
+\]
+W szczególności liczby bezkwadratowe mają gęstość
+naturalną $6/\pi^2$ i
+\[
+ Q_2(x)=\frac{6}{\pi^2}x+O(\sqrt x).
+\]
+\end{twierdzenie}
+\begin{proof}
+Z wniosku~\ref{tl:cor:squarefree-indicator}
+mamy $\chi_{S_r}(n)=\sum_{d^r\mid n}\mu(d)$.
+Sumując względem $n\le x$ i grupując dzielniki:
+\[
+ \begin{aligned}
+ Q_r(x)
+ &=\sum_{n\le x}\sum_{d^r\mid n}\mu(d)\\
+ &=\sum_{d\le x^{1/r}}\mu(d)
+     \left\lfloor\frac{x}{d^r}\right\rfloor\\
+ &=x\sum_{d\le x^{1/r}}\frac{\mu(d)}{d^r}
+    +O(x^{1/r}).
+ \end{aligned}
+\]
+Błąd pochodzi z co najwyżej $\lfloor x^{1/r}\rfloor$
+składników, z których każdy ma błąd nie większy od 1
+dzięki $|\mu(d)|\le1$.
+Z twierdzenia~\ref{tl:thm:mobius-series-real}
+pełna suma $\sum_{d=1}^\infty\mu(d)/d^r$ wynosi
+$1/Z_r$. Dla $x\ge2^r$ mamy
+$\lfloor x^{1/r}\rfloor\ge x^{1/r}/2$, więc ogon
+jest bezwzględnie ograniczony przez
+\[
+ \sum_{d>x^{1/r}}\frac1{d^r}
+ =O_r\bigl(x^{(1-r)/r}\bigr)
+\]
+z lematu~\ref{tl:lem:p-series-tail}.
+Po pomnożeniu przez $x$ otrzymujemy błąd
+$O_r(x^{1/r})$, co daje pierwszy wzór.
+Dla $r=2$ używamy $Z_2=\pi^2/6$
+z rozdziału~\ref{tl:ch:summatory-functions}.
+\end{proof}
+
+\begin{przyklad}[Dokładna liczba bezkwadratowych do 100]
+Dla $r=2,x=100$ musimy rozpatrzyć $d\le10$.
+Wartości niezerowe $\mu(d)$ występują dla
+$d=1,2,3,5,6,7,10$.
+Zatem
+\[
+ Q_2(100)=100-25-11-4+2-2+1=61.
+\]
+Korzystamy tu z dokładnych części całkowitych
+$\lfloor100/d^2\rfloor$ ze znakiem $\mu(d)$.
+Wartość $100\cdot6/\pi^2$ wynosi około $60{,}8$,
+co jest zgodne z oszacowaniem asymptotycznym.
+\end{przyklad}
+
+\section{Gęstość liczb bezpotęgowych w klasach reszt}
+
+Rozpatrzymy dodatkowo ograniczenie do jednej
+ustalonej klasy reszt. W przeciwieństwie do
+przypadku względnie pierwszych argumentów,
+ogólna klasa może zawierać wyłącznie liczby
+podzielne przez pewną potęgę pierwszą,
+więc odpowiednie czynniki lokalne mogą być zerowe.
+
+\begin{twierdzenie}[Liczby niepodzielne przez potęgi pierwsze w postępie arytmetycznym]
+\label{tl:thm:r-free-in-progression}
+Niech $r\ge2$, $q\in\mathbb N$, $a\in\mathbb Z$
+i oznaczmy
+\[
+ Q_r(x;a,q)=\#\{n\le x:n\in S_r,\ n\equiv a\pmod q\}.
+\]
+Dla każdej liczby pierwszej $p$ niech
+$h_p=\operatorname{NWD}(p^r,q)$ i
+\[
+ \beta_p=\begin{cases}
+ h_p/p^r,& h_p\mid a,\\
+ 0,&h_p\nmid a.
+ \end{cases}
+\]
+Wówczas dla ustalonych $r,q,a$
+\[
+ Q_r(x;a,q)=\frac{x}{q}\prod_p(1-\beta_p)
+             +O_r(x^{1/r}),
+\]
+gdzie iloczyn przebiega po wszystkich liczbach pierwszych.
+Iloczyn ten jest nieujemny i zbieżny,
+a jego wartość jest dodatnia dokładnie wtedy,
+gdy nie istnieje liczba pierwsza $p$
+taka, że $p^r\mid q$ i $p^r\mid a$.
+Gdy $\operatorname{NWD}(a,q)=1$, formuła przyjmuje postać
+\[
+ Q_r(x;a,q)=
+ \frac{x}{q Z_r}\prod_{p\mid q}(1-p^{-r})^{-1}
+ +O_r(x^{1/r}).
+\]
+\end{twierdzenie}
+\begin{proof}
+Z funkcji charakterystycznej $S_r$:
+\[
+ Q_r(x;a,q)=
+ \sum_{d\le x^{1/r}}\mu(d) C_d(x),
+\]
+gdzie $C_d(x)$ to liczba dodatnich liczb nieprzekraczających
+$x$, spełniających jednocześnie
+\[
+ n\equiv a\pmod q,\qquad n\equiv0\pmod{d^r}.
+\]
+Chińskie twierdzenie o resztach dla niewzględnie
+pierwszych modułów (rozdział~\ref{tl:ch:crt})
+mówi, że układ jest rozwiązywalny dokładnie wtedy,
+gdy $\operatorname{NWD}(q,d^r)\mid a$.
+W razie rozwiązywalności ma dokładnie jedną klasę
+modulo $\operatorname{NWW}(q,d^r)$.
+Dla dowolnej klasy modulo dodatniej liczby $m$
+liczba jej reprezentantów w przedziale $(0,x]$
+jest równa $x/m+O(1)$ z błędem bezwzględnym
+nie większym od 1: wybierając reprezentanta
+$b\in\{1,\ldots,m\}$, liczby w klasie to $b+jm$,
+$j\in\mathbb N_0$, więc ich liczba jest równa
+$\lfloor(x-b)/m\rfloor+1$ dla $x\ge0$
+(z wartością 0, jeśli $x<b$).
+Zatem
+\[
+ C_d(x)=
+ \begin{cases}
+ \dfrac{x\operatorname{NWD}(q,d^r)}{q d^r}+O(1),
+     &\operatorname{NWD}(q,d^r)\mid a,\\
+ 0,&\text{w przeciwnym przypadku}.
+ \end{cases}
+\]
+Po podstawieniu do sumy i użyciu $|\mu(d)|\le1$
+otrzymujemy
+\[
+ Q_r(x;a,q)=\frac{x}{q}
+ \sum_{\substack{d\le x^{1/r}\\\operatorname{NWD}(q,d^r)\mid a}}
+        \frac{\mu(d)\operatorname{NWD}(q,d^r)}{d^r}
+ +O(x^{1/r}).
+\]
+Ogon po $d>x^{1/r}$ jest bezwzględnie ograniczony przez
+$q\sum_{d>x^{1/r}}d^{-r}$,
+który po pomnożeniu przez $x/q$ daje
+$O_r(x^{1/r})$, tak samo jak w dowodzie
+twierdzenia~\ref{tl:thm:r-free-density}.
+Zatem sumę możemy przedłużyć do nieskończoności.
+
+W niezerowych składnikach $d$ jest bezkwadratowe.
+Wtedy $d=\prod_{p\mid d}p$ i
+$\operatorname{NWD}(q,d^r)=\prod_{p\mid d}h_p$,
+a warunek podzielności przez ten iloczyn jest
+równoważny warunkom $h_p\mid a$ dla wszystkich
+$p\mid d$, gdyż $h_p$ są potęgami różnych liczb
+pierwszych (lub jedynkami).
+Stąd
+\[
+ \frac{\mu(d)\operatorname{NWD}(q,d^r)}{d^r}
+      \chi_{\{u\in\mathbb N:\operatorname{NWD}(q,u^r)\mid a\}}(d)
+ =\prod_{p\mid d}(-\beta_p)
+ \qquad(d\text{ bezkwadratowa}).
+\]
+Skończony iloczyn $\prod_{p\le T}(1-\beta_p)$
+rozpisuje się jako suma takich wyrazów po
+bezkwadratowych $d$, których czynniki pierwsze
+nie przekraczają $T$.
+Występująca tu suma nieskończona jest bezwzględnie
+zbieżna, gdyż moduł wyrazu nie przekracza $q/d^r$.
+Każdy pominięty wyraz odpowiada liczbie $d>T$,
+a ogon zbieżnego szeregu modułów dąży do zera.
+Przechodząc do granicy $T\to\infty$, otrzymujemy
+identyczność z iloczynem i żądaną asymptotykę.
+
+Dla $p\nmid q$ mamy $h_p=1$, więc $\beta_p=1/p^r$.
+Iloczyn $\prod_p(1-1/p^r)$ jest dodatni i równy
+$1/Z_r$: wystarczy analogicznie rozwinąć skończony
+iloczyn na liczby bezkwadratowe i użyć bezwzględnej
+zbieżności oraz twierdzenia
+\ref{tl:thm:mobius-series-real}.
+Iloczyn z $\beta_p$ różni się od tego iloczynu
+tylko na skończonym zbiorze dzielników pierwszych $q$.
+Każdy czynnik $1-\beta_p$ jest nieujemny,
+bo $h_p\le p^r$. Jest równy zero dokładnie wtedy,
+gdy $h_p=p^r$ i $h_p\mid a$, czyli $p^r\mid q,a$.
+Pozostałe czynniki są dodatnie.
+Z tego wynika warunek dodatniości.
+Jeżeli $\operatorname{NWD}(a,q)=1$, to dla każdego $p\mid q$
+mamy $h_p>1$ i $h_p\nmid a$, a więc $\beta_p=0$.
+Usuwamy wtedy z podstawowego iloczynu czynniki
+$(1-p^{-r})$ dla $p\mid q$, co daje ostatni wzór.
+\end{proof}
+
+\begin{przyklad}[Dwie różne klasy modulo 12]
+Dla $q=12$, $a=1$ mamy $\operatorname{NWD}(1,12)=1$.
+Gęstość liczb bezkwadratowych wśród dodatnich wynosi
+$(1/12)(6/\pi^2)(1-1/4)^{-1}(1-1/9)^{-1}=3/(4\pi^2)$.
+Dla $a=4$ każda liczba z klasy jest podzielna przez $4$,
+więc gęstość wynosi zero (czynnik dla $p=2$).
+Udział w klasie to podana gęstość pomnożona przez $q$.
+\end{przyklad}

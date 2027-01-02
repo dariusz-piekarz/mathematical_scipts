@@ -1,0 +1,1123 @@
+% PRMO-07
+\chapter[Simpleks w praktyce i degeneracja]{Simpleks w praktyce i przypadki zdegenerowane}
+\label{prmo:ch:simplex-variants}
+\providecommand{\atlasref}[2]{#2}
+
+Przeanalizujemy trzy
+zagadnienia, których
+nie rozstrzygała jeszcze
+podstawowa metoda
+prymalnego simpleksu:
+znajdowanie pierwszej
+dopuszczalnej bazy,
+zapewnienie skończoności
+algorytmu przy
+degeneracji oraz
+aktualizację rozwiązania
+po zmianach danych.
+Omawiamy obliczenia
+w arytmetyce dokładnej;
+uwarunkowanie i tolerancje
+pozostają odrębnymi
+zagadnieniami z PRMO-03.
+
+\section{Faza I i faza II}
+
+Rozważmy problem
+\[
+ \min\{c^{\mathsf T}x:Ax=b,\ x\geq0\},
+\]
+gdzie
+\(A\in\mathbb R^{m\times n}\),
+\(b\in\mathbb R^m\),
+\(c\in\mathbb R^n\)
+i \(1\leq m\leq n\).
+Jeżeli macierz
+nie ma pełnego
+rzędu wierszowego,
+sprawdzamy zgodność
+równań i usuwamy
+zależne wiersze
+zgodnie ze
+Stwierdzeniem~\ref{prmo:prop:remove-redundant-equalities}.
+Układ sprzeczny
+jest od razu
+niedopuszczalny.
+Przypadek bez równań
+omówiono w PRMO-06.
+Od tej chwili
+zakładamy
+\(\operatorname{rk}A=m\).
+Przez mnożenie
+odpowiedniego wiersza
+i prawej strony
+przez \(-1\)
+możemy zapewnić
+\(b\geq0\)
+bez zmiany zbioru
+dopuszczalnego.
+
+Wprowadzamy zmienne
+sztuczne
+\(a\in\mathbb R_+^m\)
+i rozważamy
+pomocniczy problem
+\begin{equation}
+\label{prmo:eq:phase-one}
+ \min\{\mathbf1^{\mathsf T}a:
+           Ax+a=b,\ x\geq0,\ a\geq0\},
+\end{equation}
+gdzie \(\mathbf1\in\mathbb R^m\)
+jest wektorem jedynek.
+Macierz ograniczeń
+to \((A,I_m)\).
+
+\begin{twierdzenie}[Kryterium dopuszczalności fazy I]
+\label{prmo:thm:phase-one}
+Problem pomocniczy
+\eqref{prmo:eq:phase-one}
+ma dopuszczalną
+bazę początkową,
+skończoną wartość
+optymalną i
+osiąga minimum.
+Problem pierwotny
+jest dopuszczalny
+dokładnie wtedy, gdy
+wartość fazy I
+wynosi zero.
+\end{twierdzenie}
+\begin{proof}
+Kolumny macierzy
+\(I_m\) tworzą bazę.
+Odpowiadające rozwiązanie
+to \(x=0\), \(a=b\geq0\).
+Cel jest nieujemny
+na wszystkich
+punktach dopuszczalnych,
+a więc jego infimum
+należy do
+\([0,\mathbf1^{\mathsf T}b]\).
+Z
+Twierdzenia~\ref{prmo:thm:bfs-existence}
+minimum jest osiągane
+w punkcie bazowym.
+Jeżeli istnieje
+dopuszczalny punkt
+pierwotny \(x\),
+to \((x,0)\)
+ma wartość fazy I
+równą zero.
+Odwrotnie, jeżeli
+minimum fazy I
+wynosi zero,
+każdy minimizator
+spełnia
+\(\mathbf1^{\mathsf T}a=0\)
+i \(a\geq0\).
+Zatem \(a=0\)
+oraz
+\(Ax=b\), \(x\geq0\).
+\end{proof}
+
+Co się dzieje,
+jeżeli faza I
+daje wartość zero,
+ale w optymalnej
+bazie pomocniczej
+pozostały
+zmienne sztuczne?
+Ich wartości
+są zerowe,
+lecz nie można
+po prostu usunąć
+odpowiadających im
+kolumn bez sprawdzenia
+rangi pozostałej
+rodziny.
+
+\begin{stwierdzenie}[Usunięcie sztucznych kolumn z bazy]
+\label{prmo:prop:remove-artificial-basis}
+Niech \(\operatorname{rk}A=m\)
+i niech \(B\)
+będzie dopuszczalną
+bazą fazy I
+o wartości celu zero.
+Można za pomocą
+skończonej liczby
+wymian kolumn
+bazy (bez zmiany
+punktu dopuszczalnego)
+otrzymać bazę
+zawierającą jedynie
+kolumny \(A\).
+\end{stwierdzenie}
+\begin{proof}
+Niech \(C\)
+oznacza odwracalną
+macierz bazową
+problemu pomocniczego.
+Jeżeli na pozycji
+\(r\in\{1,\ldots,m\}\)
+w bazie znajduje się
+kolumna sztuczna,
+odpowiadająca zmienna
+ma wartość zero.
+Macierz \(C^{-1}A\)
+ma pełny rząd
+wierszowy \(m\),
+więc jej wiersz
+\(r\) jest niezerowy.
+Dla każdej
+pierwotnej kolumny
+należącej do bazy
+jej obraz przez
+\(C^{-1}\) jest
+wektorem jednostkowym
+o pozycji różnej
+od \(r\).
+Musi zatem istnieć
+pierwotna kolumna
+niebazowa \(A_j\)
+z
+\((C^{-1}A_j)_r\ne0\).
+Zastąpienie sztucznej
+kolumny przez \(A_j\)
+daje odwracalną
+macierz bazową:
+rozumujemy jak
+w dowodzie wymiany
+kolumn w
+Twierdzeniu~\ref{prmo:thm:simplex-ratio-test},
+przy czym tu
+wystarcza niezerowość
+współczynnika.
+
+Stare rozwiązanie
+bazowe pozostaje
+zerowe poza nową bazą,
+ponieważ wychodząca
+zmienna ma wartość zero.
+Spełnia również
+równania pomocnicze.
+Z jednoznaczności
+rozwiązania bazowego
+wynika, że nowa
+baza reprezentuje
+ten sam wektor,
+a więc jest dopuszczalna.
+Liczba sztucznych
+kolumn w bazie
+zmniejsza się o jeden.
+Po najwyżej \(m\)
+takich wymianach
+wszystkie kolumny
+bazowe należą do \(A\).
+\end{proof}
+
+Nie wymuszamy
+tutaj dodatniego
+elementu przestawnego,
+ponieważ nie
+wykonujemy kroku
+simpleksu w celu
+poprawy funkcji celu.
+Przeprowadzamy
+wyłącznie zmianę
+reprezentacji
+tego samego
+punktu dopuszczalnego.
+
+Po zakończeniu
+fazy I
+i usunięciu
+sztucznych kolumn,
+w fazie II
+usuwamy wszystkie
+zmienne sztuczne,
+przywracamy
+pierwotny koszt \(c\),
+obliczamy ponownie
+koszty zredukowane
+i uruchamiamy
+metodę prymalnego
+simpleksu z otrzymanej
+bazy.
+Jeżeli faza I
+ma dodatnią wartość,
+problem pierwotny jest
+niedopuszczalny.
+Optymalny mnożnik
+dualny fazy I
+daje również
+certyfikat Farkasa:
+problem dualny fazy I
+maksymalizuje
+\(b^{\mathsf T}y\)
+przy
+\(A^{\mathsf T}y\leq0\)
+oraz \(y\leq\mathbf1\).
+Jeżeli
+\(b^{\mathsf T}y>0\),
+to \(-y\)
+spełnia warunki
+Twierdzenia~\ref{prmo:thm:farkas-equality}
+dla pierwotnego
+układu po ewentualnych
+zmianach znaków wierszy.
+Certyfikat dla
+oryginalnego układu
+otrzymujemy po
+odwróceniu tych samych
+znaków w odpowiadających
+współrzędnych mnożnika
+oraz uzupełnieniu
+zerami na pozycjach
+pominiętych równań,
+jeżeli takie usunięto.
+
+\begin{przyklad}[Faza I dla układu bez bazowego punktu startowego z luzów]
+\label{prmo:ex:phase-one}
+Rozważmy problem
+\[
+ \min\{x_1+x_2:
+                  x_1-x_2=1,\quad x_1,x_2\geq0\}.
+\]
+Faza I przyjmuje
+postać
+\[
+ \min\{a:x_1-x_2+a=1,\quad
+                      x_1,x_2,a\geq0\}.
+\]
+Startujemy od
+\(a=1\),
+\(x_1=x_2=0\).
+Słownik
+\(a=1-x_1+x_2\)
+ma ujemny koszt
+zredukowany
+zmiennej \(x_1\).
+Po jednym kroku
+otrzymujemy
+\[
+ x_1=1+x_2-a,
+ \qquad z_I=a.
+\]
+Punkt \((1,0,0)\)
+ma wartość fazy I
+równą zero.
+Usuwamy zmienną
+sztuczną i
+otrzymujemy w fazie II
+\[
+ x_1=1+x_2,\qquad z=1+2x_2.
+\]
+Wynik
+\((x_1,x_2)=(1,0)\)
+jest optymalny
+dla problemu pierwotnego.
+\end{przyklad}
+
+\section{Reguła Blanda i wykluczenie cykli}
+
+Ustalmy raz na zawsze
+naturalną kolejność
+indeksów
+\(1,\ldots,n\).
+Wybory w metodzie
+prymalnego simpleksu
+z PRMO-06 mogą
+być dowolne,
+gdy chodzi
+wyłącznie o
+dopuszczalność
+i niepowiększanie
+wartości celu.
+Aby uzyskać
+skończoność
+w obecności degeneracji,
+potrzebujemy
+dodatkowej reguły.
+
+\begin{definicja}[Reguła Blanda]
+\label{prmo:def:bland-rule}
+Jako wchodzącą
+zmienną wybieramy
+\(x_j\) o najmniejszym
+indeksie \(j\)
+spośród zmiennych
+niebazowych
+o ujemnym koszcie
+zredukowanym.
+Jeżeli test
+ilorazowy nie
+daje jednoznacznego
+indeksu wychodzącego,
+spośród wszystkich
+indeksów bazowych
+realizujących minimum
+wybieramy najmniejszy.
+\end{definicja}
+
+\begin{twierdzenie}[Reguła Blanda zapobiega cyklom]
+\label{prmo:thm:bland-termination}
+Jeżeli prymalny
+simpleks rozpoczynamy
+od dopuszczalnej bazy
+i przy każdej
+zmianie bazy
+stosujemy regułę Blanda,
+algorytm kończy się
+po skończonej liczbie
+zmian baz,
+także w obecności
+rozwiązań zdegenerowanych.
+\end{twierdzenie}
+\begin{proof}
+Przypuśćmy, że
+algorytm powraca
+do pewnej bazy.
+Rozważmy skończony
+cykl zmian baz
+od tej bazy
+do pierwszego
+powrotu.
+Z
+Twierdzenia~\ref{prmo:thm:simplex-ratio-test}
+wartość celu
+nie rośnie,
+a maleje ściśle
+przy dodatnim
+kroku.
+Na początku
+i końcu cyklu
+baza, a więc
+również wartość
+celu, są takie same.
+Wszystkie kroki
+w cyklu muszą
+zatem mieć długość
+zero.
+Punkt dopuszczalny
+jest stały w całym
+cyklu; oznaczmy
+go przez \(x^*\).
+
+Nazwijmy indeks
+zmiennym w cyklu,
+jeżeli jego zmienna
+wchodzi do bazy
+i wychodzi z niej
+w tym cyklu
+(co najmniej raz).
+Istnieje przynajmniej
+jeden taki indeks,
+ponieważ bazy
+zmieniają się,
+a na końcu
+wracamy do bazy
+początkowej.
+Niech \(t\)
+będzie największym
+zmiennym indeksem.
+Wybierzmy bazę \(B\)
+w chwili, gdy
+\(x_t\) wychodzi,
+a pewna
+\(x_s\) wchodzi.
+Indeks \(s\)
+jest zmienny,
+\(s\ne t\),
+a więc \(s<t\).
+
+Niech \(d\in\mathbb R^n\)
+będzie odpowiadającym
+kierunkiem z PRMO-06.
+Mamy
+\[
+ Ad=0,\qquad
+ d_s=1,\qquad d_t<0,
+ \qquad c^{\mathsf T}d<0.
+\]
+Ostatnie dwie
+nierówności wynikają
+odpowiednio z
+kwalifikacji wiersza
+wychodzącego
+do testu ilorazowego
+i ujemności
+kosztu zredukowanego
+zmiennej wchodzącej.
+
+W tym samym cyklu
+wybierzmy teraz
+bazę \(\widehat B\)
+w chwili, gdy
+\(x_t\) wchodzi.
+Niech
+\(\widehat N\) będzie
+jej dopełnieniem,
+a \(\widehat c\)
+wektorem kosztów
+zredukowanych
+względem tej bazy.
+Mamy
+\[
+ \widehat c_t<0,
+ \qquad \widehat c_j\geq0
+           \quad(j\in\widehat N,\ j<t),
+\]
+ponieważ reguła Blanda
+wybrała \(t\),
+a nie mniejszy
+indeks.
+Jeżeli
+\(\widehat y\)
+jest mnożnikiem
+bazowym, to
+\(\widehat c=c-A^{\mathsf T}\widehat y\).
+Z \(Ad=0\)
+wynika
+\begin{equation}
+\label{prmo:eq:bland-proof}
+ c^{\mathsf T}d=\widehat c^{\mathsf T}d
+             =\sum_{j\in\widehat N}\widehat c_jd_j.
+\end{equation}
+
+Wykażemy,
+że wszystkie
+składniki sumy
+są nieujemne
+i składnik
+o indeksie \(t\)
+jest dodatni.
+Dla \(j=t\)
+wynika to z
+\(\widehat c_t<0\)
+i \(d_t<0\).
+Jeżeli
+\(j\in\widehat N\),
+\(j>t\),
+to \(j\)
+nie jest zmienny.
+Skoro nie należy
+do \(\widehat B\),
+nie należy też
+do \(B\).
+Ponieważ \(j\ne s\),
+definicja kierunku
+w bazie \(B\)
+daje \(d_j=0\).
+
+Niech więc
+\(j\in\widehat N\),
+\(j<t\).
+Mamy
+\(\widehat c_j\geq0\).
+Jeżeli \(j\notin B\),
+to \(d_j\) wynosi
+zero lub (dla \(j=s\))
+jeden, zatem
+jest nieujemne.
+Jeżeli \(j\in B\),
+to z
+\(j\notin\widehat B\)
+wynika
+\(x_j^*=0\),
+ponieważ ten sam
+punkt bazowy
+jest stały
+w całym cyklu.
+Gdyby \(d_j<0\),
+indeks \(j\)
+byłby dopuszczony
+do testu ilorazowego
+w bazie \(B\)
+i dawałby
+zerowy iloraz.
+W cyklu wybrany
+iloraz dla \(t\)
+także wynosi zero.
+Reguła Blanda
+musiałaby wybrać
+indeks nie większy
+od \(j<t\),
+wbrew temu,
+że wyszedł \(t\).
+Zatem \(d_j\geq0\).
+We wszystkich
+przypadkach
+\(\widehat c_jd_j\geq0\).
+
+Suma w
+\eqref{prmo:eq:bland-proof}
+jest więc dodatnia.
+Otrzymujemy
+\(c^{\mathsf T}d>0\),
+co przeczy
+\(c^{\mathsf T}d<0\).
+Żadna baza nie
+może się powtórzyć.
+Ponieważ istnieje
+co najwyżej
+\(\binom{n}{m}\)
+baz, algorytm
+musi zakończyć się
+skończenie.
+\end{proof}
+
+Wniosek dotyczy
+arytmetyki dokładnej.
+Jeżeli obliczenia
+wykonujemy
+z zaokrągleniami,
+przybliżony test
+znaków i
+ilorazów może
+wybrać inną
+zmienną niż
+reguła z dowodu.
+Reguła Blanda
+nie dowodzi
+stabilności
+numerycznej,
+a jej gwarancja
+skończoności nie
+daje ogólnej
+granicy wielomianowej
+na liczbę kroków.
+Połączenie fazy I,
+czyszczenia bazy
+i fazy II
+z regułą Blanda
+daje jednak
+kompletny algorytm
+w arytmetyce dokładnej.
+
+\begin{przyklad}[Cykl przy wyborze najbardziej ujemnego kosztu]
+\label{prmo:ex:simplex-cycling}
+Rozważmy problem
+w postaci standardowej
+z macierzą
+i danymi
+\[
+ A=\begin{pmatrix}
+ 1/2&-11/2&-5/2&9&1&0&0\\
+ 1/2&-3/2&-1/2&1&0&1&0\\
+ 1&0&0&0&0&0&1
+ \end{pmatrix},
+ \quad b=\begin{pmatrix}0\\0\\1\end{pmatrix},
+ \quad c=\begin{pmatrix}-10\\57\\9\\24\\0\\0\\0\end{pmatrix}.
+\]
+Rozpocznijmy od bazy
+\(\{5,6,7\}\).
+Jeżeli przy wyborze
+wchodzącej zmiennej
+bierzemy najbardziej
+ujemny koszt
+zredukowany, a przy
+remisie ilorazów
+najmniejszy indeks
+wychodzący, to
+zgodnie z równaniami
+słownika z PRMO-06
+otrzymujemy tabelę.
+Podajemy wszystkie
+ujemne koszty
+zredukowane jako
+pary indeks--wartość.
+\[
+\begin{array}{c|l|l|c}
+ B&\text{ujemne koszty zredukowane}& (j,i)&t_*\\\hline
+ \{5,6,7\}&(1,-10)&(1,5)&0\\
+ \{1,6,7\}&(2,-53),(3,-41)&(2,6)&0\\
+ \{1,2,7\}&(3,-29/2)&(3,1)&0\\
+ \{2,3,7\}&(4,-18),(5,-15)&(4,2)&0\\
+ \{3,4,7\}&(5,-21/2)&(5,3)&0\\
+ \{4,5,7\}&(1,-22),(6,-24)&(6,4)&0
+\end{array}
+\]
+Po szóstym kroku
+wracamy do bazy
+\(\{5,6,7\}\).
+W każdym kroku
+punkt bazowy
+pozostaje równy
+\((0,0,0,0,0,0,1)\)
+i wartość celu
+wynosi zero.
+Jest to rzeczywisty
+cykl metody,
+a nie tylko
+możliwość teoretyczna.
+
+Przy regule Blanda
+pierwszych pięć
+wymian jest takich
+samych, lecz
+w szóstym kroku
+wchodzi zmienna
+o indeksie jeden,
+a nie sześć.
+Następnie wchodzi
+zmienna o indeksie
+trzy, a wychodzi
+zmienna o indeksie
+siedem.
+Algorytm kończy się
+w bazie
+\(\{1,3,5\}\)
+o wartości celu
+równej \(-1\).
+Dla końcowej bazy
+mamy
+\(x=(1,0,1,0,2,0,0)^{\mathsf T}\),
+a mnożnik
+\(y=(0,-18,-1)^{\mathsf T}\).
+Koszty zredukowane
+o indeksach
+\(2,4,6,7\)
+wynoszą
+odpowiednio
+\(30,42,18,1\),
+więc są dodatnie.
+Wartości obu
+celów wynoszą
+\(-1\).
+\end{przyklad}
+
+\section{Dualna metoda simpleks}
+
+W metodzie
+prymalnej
+założeniem
+początkowym
+jest
+\(\bar b\geq0\),
+natomiast wektor
+kosztów zredukowanych
+może naruszać
+nieujemność.
+Dualna metoda
+simpleks zachowuje
+odwrotną własność:
+baza daje
+dopuszczalny punkt
+dualny
+(\(\bar c_N\geq0\)),
+lecz \(\bar b\)
+może mieć ujemne
+współrzędne.
+Dane i notacja
+są takie jak
+w PRMO-06, ale
+baza nie musi
+być dopuszczalna
+prymalnie.
+
+\begin{twierdzenie}[Dualny krok simpleks]
+\label{prmo:thm:dual-simplex-step}
+Niech \(B\) będzie
+bazą taką, że
+\(\bar c_N\geq0\).
+Jeżeli \(\bar b\geq0\),
+to mamy optimum
+prymalne i dualne.
+W przeciwnym
+przypadku wybierzmy
+indeks \(i\in B\)
+z \(\bar b_i<0\).
+\begin{enumerate}
+\item Jeżeli
+      \(\bar a_{ij}\geq0\)
+      dla wszystkich
+      \(j\in N\),
+      problem prymalny
+      jest niedopuszczalny.
+\item W przeciwnym
+      przypadku wybierzmy
+      \(j_*\in N\)
+      z \(\bar a_{ij_*}<0\)
+      minimalizujące
+      \[
+          \frac{\bar c_j}{-\bar a_{ij}}
+                         \quad(j\in N,\ \bar a_{ij}<0).
+      \]
+      Zamiana indeksów
+      \(i\) na \(j_*\)
+      daje nową bazę,
+      której koszty
+      zredukowane
+      są nieujemne.
+      Wartość dualna
+      nie zmniejsza się.
+\end{enumerate}
+\end{twierdzenie}
+\begin{proof}
+Gdy \(\bar b\geq0\),
+para bazowa
+jest dopuszczalna
+prymalnie i dualnie,
+a luka jest zerowa
+z
+Stwierdzenia~\ref{prmo:prop:reduced-cost-identity}.
+Jeżeli \(\bar b_i<0\)
+i wszystkie
+\(\bar a_{ij}\geq0\),
+to dla nieujemnych
+\(x_N\)
+równanie
+\[
+ x_i=\bar b_i-\sum_{j\in N}\bar a_{ij}x_j
+\]
+wymusza \(x_i<0\).
+Układ nie ma
+punktu dopuszczalnego.
+Można też uzyskać
+certyfikat Farkasa:
+niech \(e_i\)
+oznacza wektor
+jednostkowy
+w pozycji
+odpowiadającej indeksowi
+\(i\) w bloku \(B\)
+i
+\(w=(A_B^{-1})^{\mathsf T}e_i\).
+Wtedy
+\(w^{\mathsf T}b=\bar b_i<0\),
+a \(A^{\mathsf T}w\geq0\),
+ponieważ na bloku
+\(B\) otrzymujemy
+współrzędne \(e_i\),
+a na bloku \(N\)
+dany nieujemny
+wiersz \(\bar A_N\).
+
+W drugim przypadku
+oznaczmy
+\(\beta=\bar a_{ij_*}<0\),
+\(\rho=\bar c_{j_*}/(-\beta)\geq0\).
+Wymiana kolumn
+jest poprawna,
+bo \(\beta\ne0\).
+Wzory aktualizacji
+słownika ze
+Stwierdzenia~\ref{prmo:prop:simplex-dictionary-update}
+wynikają z dzielenia
+przez niezerowe
+\(\beta\), więc
+pozostają prawdziwe
+również przy
+\(\beta<0\).
+Nowy koszt
+zredukowany
+zmiennej \(i\)
+to \(-\bar c_{j_*}/\beta=\rho\geq0\).
+Dla pozostałych
+zmiennych niebazowych
+\(k\in N\setminus\{j_*\}\)
+mamy
+\[
+ \bar c'_k=\bar c_k+\rho\bar a_{ik}.
+\]
+Jeżeli \(\bar a_{ik}\geq0\),
+nieujemność jest
+natychmiastowa.
+Jeżeli \(\bar a_{ik}<0\),
+to z wyboru
+minimalnego ilorazu
+mamy
+\(\rho\leq\bar c_k/(-\bar a_{ik})\),
+a więc
+\(\bar c'_k\geq0\).
+Nowy mnożnik
+bazowy jest zatem
+dopuszczalny dualnie.
+Wartość dualna
+bazowego mnożnika
+jest równa
+stałej \(z_0\)
+w słowniku kosztu.
+Po wymianie
+różnica tej stałej
+wynosi
+\[
+ z'_0-z_0=\bar c_{j_*}\frac{\bar b_i}{\beta}\geq0,
+\]
+ponieważ
+\(\bar b_i<0\)
+i \(\beta<0\).
+\end{proof}
+
+Wybór zmiennej
+wychodzącej
+opiera się tu
+na ujemnej wartości
+bazowej,
+zaś wybór
+wchodzącej na
+kosztach zredukowanych.
+Nie twierdzimy,
+że dowolne wybory
+w dualnej metodzie
+zapobiegają cyklom.
+Jeżeli wszystkie
+koszty zredukowane
+poza bazą
+w kolejnych bazach
+są ściśle dodatnie,
+wartość dualna
+rośnie ściśle
+w każdym kroku,
+co daje skończoność
+przez brak powtórzeń
+baz.
+W ogólnym przypadku
+potrzebna jest
+reguła przeciwcykliczna,
+analogiczna do
+reguły dla metody
+prymalnej.
+
+\begin{przyklad}[Jeden krok dualnego simpleksu]
+\label{prmo:ex:dual-simplex}
+Rozważmy problem
+\[
+ \min\{x:x-s=1,\ x,s\geq0\}.
+\]
+Baza \(\{s\}\)
+daje słownik
+\[
+ s=-1+x,\qquad z=x.
+\]
+Bieżący punkt
+bazowy
+\((x,s)=(0,-1)\)
+jest niedopuszczalny
+prymalnie.
+Koszt zredukowany
+zmiennej \(x\)
+wynosi jednak jeden,
+a mnożnik
+bazowy \(y=0\)
+jest dopuszczalny
+dualnie.
+Wiersz \(s\)
+ma \(\bar b_s=-1\)
+i \(\bar a_{sx}=-1\).
+Dualny krok
+wprowadza \(x\)
+i usuwa \(s\).
+Otrzymujemy
+\[
+ x=1+s,\qquad z=1+s.
+\]
+Nowa baza
+jest dopuszczalna
+prymalnie i dualnie.
+Jej punkt
+\((1,0)\)
+ma wartość jeden,
+a mnożnik dualny
+wynosi jeden.
+\end{przyklad}
+
+Dualna metoda
+jest szczególnie
+przydatna
+w ponownym
+rozwiązywaniu
+zagadnienia po zmianie
+prawej strony \(b\).
+Mnożnik \(y_B\)
+i koszty zredukowane
+dla danej bazy
+odpowiadają jedynie
+macierzy \(A\)
+i kosztowi \(c\),
+więc zmiana
+\(b\) pozostawia
+je bez zmian.
+Może naruszyć
+dopuszczalność
+prymalną,
+przy zachowaniu
+dopuszczalności
+dualnej.
+
+\section{Simpleks zrewidowany}
+
+W wersji tablicowej
+w każdym kroku
+przechowujemy
+\(A_B^{-1}A_N\)
+i wykonujemy
+aktualizację
+wszystkich jego
+współczynników.
+Zrewidowana metoda
+simpleks wykorzystuje
+natomiast układy
+z macierzą bazową
+oraz oryginalną
+macierz ograniczeń.
+
+Do wykonania
+prymalnego kroku
+potrzebujemy
+rozwiązać układy
+\[
+ A_B\bar b=b,\qquad
+ A_B^{\mathsf T}y_B=c_B,\qquad
+ A_Bp=a_j.
+\]
+Wektor kosztów
+zredukowanych
+otrzymujemy
+bez jawnego
+obliczania macierzy
+odwrotnej, przez
+iloczyn
+\(c_N-A_N^{\mathsf T}y_B\).
+Do obliczeń
+układów
+można wykorzystać
+\atlasref{LA-15::thm:lin15-plu}{LA-15: twierdzenie o rozkładzie PLU}.
+Wymiana jednej
+kolumny bazy
+pozwala aktualizować
+czynniki rozkładu,
+lecz po wielu
+aktualizacjach
+na ogół potrzebna
+jest ich ponowna
+faktoryzacja w celu
+kontroli błędów
+numerycznych.
+
+\begin{stwierdzenie}[Macierz elementarnej zmiany bazy]
+\label{prmo:prop:simplex-eta-update}
+Niech \(B\)
+oznacza teraz
+uporządkowaną
+bazę jako listę
+kolumn,
+\(A_B\) jej macierz.
+Niech \(r\in\{1,\ldots,m\}\)
+oznacza pozycję
+kolumny wychodzącej.
+Wstawmy w tym samym
+miejscu
+kolumnę \(a_j\),
+pozostałe pozostawiając
+w tej samej kolejności.
+Dla \(p=A_B^{-1}a_j\)
+z \(p_r\ne0\)
+mamy
+\[
+ A_{B'}=A_BE,
+ \qquad
+ E=I_m+(p-e_r)e_r^{\mathsf T}.
+\]
+Ponadto
+\[
+ E^{-1}=I_m-\frac{(p-e_r)e_r^{\mathsf T}}{p_r}.
+\]
+\end{stwierdzenie}
+\begin{proof}
+Dla \(k\ne r\)
+mamy
+\(Ee_k=e_k\),
+a
+\(Ee_r=p\).
+Wymnożenie
+przez \(A_B\)
+daje odpowiednio
+dotychczasowe
+kolumny i nową
+kolumnę \(a_j\).
+Niech \(v=p-e_r\).
+Wówczas
+\(e_r^{\mathsf T}v=p_r-1\)
+i
+\[
+ \begin{aligned}
+ &(I_m+ve_r^{\mathsf T})
+  (I_m-ve_r^{\mathsf T}/p_r)\\
+ &\qquad=I_m+
+       ve_r^{\mathsf T}\left(
+          1-\frac1{p_r}-\frac{p_r-1}{p_r}\right)
+      =I_m.
+ \end{aligned}
+\]
+Ponieważ macierze
+są kwadratowe,
+wyznaczony czynnik
+jest odwrotnością
+\(E\).
+\end{proof}
+
+Wzór umożliwia
+aktualizację
+rozwiązania układu
+lub faktoryzacji.
+W szczególności
+\[
+ A_{B'}^{-1}=E^{-1}A_B^{-1},
+\]
+a działanie
+\(E^{-1}\)
+na \(v\in\mathbb R^m\)
+ma postać
+\[
+ E^{-1}v=v-\frac{v_r}{p_r}(p-e_r).
+\]
+Koszt tego działania
+wynosi \(O(m)\)
+operacji arytmetycznych,
+jeśli wektor \(p\)
+jest już dostępny.
+Nie oznacza to,
+że cały krok simpleksu
+ma koszt \(O(m)\):
+koszt wyznaczenia
+\(p\), mnożnika
+i kosztów zredukowanych
+należy rozliczyć
+osobno.
+W szczególności
+mały \(|p_r|\)
+może powiększać
+błędy zaokrągleń.
+
+Metoda simpleks
+nie ma ogólnego
+oszacowania
+wielomianowego
+wynikającego
+z liczby baz.
+Reguła Blanda
+zapewnia skończoność,
+lecz nie gwarantuje
+małej liczby kroków.
+Praktyczne implementacje
+wykorzystują m.in.
+rzadkie macierze,
+faktoryzację z wyborem
+elementów głównych,
+kontrolę residuum
+i ponowne
+rozwiązywanie układów
+po utracie dokładności.
+Przybliżone sprawdzenie
+optymalności
+nie powinno być
+mylone z dokładnym
+certyfikatem
+z PRMO-05.
+W następnym rozdziale
+przejdziemy do
+wrażliwości wartości
+i stabilności bazy
+przy zmianie
+danych problemu.

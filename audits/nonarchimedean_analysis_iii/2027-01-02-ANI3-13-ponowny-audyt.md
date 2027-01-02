@@ -1,0 +1,3 @@
+# ANI3-13 — ponowny audyt dowodowy i językowy
+
+Blob 74b0a1a846b54da01902afbc1dbbd347d993921a; 11 dowodów, 3 przykłady. Sprawdzono słabą i słabą z gwiazdką topologię, słabą ograniczoność, twierdzenie Banacha–Alaoglu, konieczność lokalnej zwartości i metryzowalność. Udowodniono zupełność kul w słabej topologii z gwiazdką bez lokalnej zwartości i zupełności sferycznej ciała (przy zwykłej zupełności) oraz odwrotność kryterium metryzowalności dla sferycznie zupełnego ciała. 46642 dokładne kontrole PASS; kanon i kopia identyczne; sześć stron diagnostycznych sprawdzonych wizualnie bez przepełnień i brakujących znaków.

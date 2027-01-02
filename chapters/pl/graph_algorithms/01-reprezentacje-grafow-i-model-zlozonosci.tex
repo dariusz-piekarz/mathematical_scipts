@@ -1,0 +1,307 @@
+\chapter{Reprezentacje grafów i model złożoności}
+\label{ch:agrf-representation}
+
+W pierwszym tomie teorii grafów wprowadzono grafy proste i skierowane,
+spójność, ścieżki oraz drzewa. Tutaj pytamy, w jaki sposób obiekt
+matematyczny zapisać w pamięci, wykonywać na nim działania i mierzyć
+koszt algorytmu. Ta sama własność grafu może prowadzić do różnych
+czasów obliczeń w zależności od reprezentacji.
+
+\section{Model obliczeń i reprezentacja grafu}
+\label{sec:tg-algo-model}
+
+W całej tej części $G=(V,E)$ jest \emph{skończonym grafem prostym
+nieskierowanym}, $n=|V|$, $m=|E|$, chyba że jawnie mówimy
+o grafie skierowanym $D=(V,A)$ (wtedy $m=|A|$).
+Dla $v\in V$ piszemy $N(v)=\{w\in V:\{v,w\}\in E\}$.
+\subsection{Model RAM i notacja asymptotyczna}
+\label{sec:agrf-asymptotic-model}
+W modelu RAM traktujemy koszt odczytu, zapisu i prostych
+operacji arytmetycznych oraz porównań na słowach
+maszynowych jako jednostkowy. Rozmiar słowa musi pozwalać
+na przechowanie identyfikatorów wierzchołków, indeksów
+tablic i liczników do rozmiaru reprezentacji.
+W analizie asymptotycznej dla skończonych prostych grafów
+wystarcza słowo o długości rzędu $\log(n+2)$ bitów,
+gdyż $m\leq n(n-1)$ (w przypadku nieskierowanym
+$m\leq n(n-1)/2$). Dla ogólnych multigrafów
+rozmiar słowa dobieramy do $n+m$.
+Nie twierdzimy, że operacja na dowolnie wielkiej liczbie
+całkowitej ma koszt jednostkowy.
+
+\begin{definicja}[Oszacowanie asymptotyczne kosztu]
+\label{def:agrf-complexity}
+Niech $f(n,m)$ i $g(n,m)$ będą nieujemnymi funkcjami
+na dopuszczalnych parametrach rozmiaru grafu.
+Piszemy $f=O(g)$, jeżeli istnieje stała $C>0$ i
+$N_0\geq0$ takie, że dla każdych dopuszczalnych
+$n,m$ z $n+m\geq N_0$ zachodzi $f(n,m)\leq Cg(n,m)$.
+Jeżeli dodatkowo istnieje stała $c>0$ taka, że po
+ewentualnym zwiększeniu $N_0$ zachodzi
+$cg(n,m)\leq f(n,m)$, piszemy $f=\Theta(g)$. Stałe nie zależą
+od grafu o danym rozmiarze.
+Kosztem czasowym algorytmu w najgorszym przypadku
+jest największa liczba operacji w rozpatrywanym
+modelu dla dopuszczalnych danych o zadanym rozmiarze,
+a kosztem pamięciowym jest maksymalna liczba użytych
+słów pamięci. Przy pamięci pomocniczej nie liczymy
+przechowywanej reprezentacji danych wejściowych;
+jeśli liczymy ją razem z algorytmem, mówimy o
+całkowitym zużyciu pamięci.
+\end{definicja}
+
+Zakładamy, że wierzchołki mają identyfikatory, dzięki którym
+odczyt i zapis wartości tablicy indeksowanej przez $V$
+kosztuje $O(1)$.
+Jedną z reprezentacji są \emph{listy sąsiedztwa}:
+dla każdego $v$ dostępna jest lista wszystkich elementów $N(v)$.
+Utworzenie takiej reprezentacji z listy krawędzi trwa $O(n+m)$
+i zajmuje $O(n+m)$ pamięci.
+Każda krawędź grafu nieskierowanego pojawia się na dwóch listach.
+Kolejność sąsiadów może wpływać na otrzymane drzewo przeszukiwania,
+ale nie na prawdziwość udowodnionych własności.
+
+Przykładowo gdy $m=O(n)$, granica $O(n+m)$ jest
+liniowa względem liczby wierzchołków. W grafach pełnych
+$m=n(n-1)/2$, więc $O(n+m)$ może być kwadratowe
+względem $n$. Właśnie dlatego podajemy oba parametry,
+zamiast ograniczać się do samej liczby wierzchołków.
+
+\section{Lista krawędzi, macierz i listy sąsiedztwa}
+\label{sec:agrf-representations}
+
+Ustalmy numerację wierzchołków $V=\{0,\ldots,n-1\}$,
+gdzie dla $n=0$ zbiór jest pusty. W grafie prostym
+lista krawędzi, macierz i listy sąsiedztwa kodują tę
+samą informację, ale organizują ją inaczej.
+
+\begin{definicja}[Trzy reprezentacje grafu prostego]
+\label{def:agrf-representations}
+\begin{enumerate}
+\item \emph{Lista krawędzi}: tablica długości $m$
+zawierająca każdą krawędź jako parę identyfikatorów
+$(u,v)$, dokładnie raz, z umowną kolejnością $u<v$ w
+grafie nieskierowanym. Dla grafu skierowanego wpis
+$(u,v)$ oznacza łuk od $u$ do $v$.
+\item \emph{Macierz sąsiedztwa}: macierz $A$ o wymiarach
+$n\times n$, w której $A_{uv}=1$, gdy istnieje
+odpowiednia krawędź lub łuk, a $A_{uv}=0$ w przeciwnym
+przypadku (por. \atlasref{GRF-01::ch:tg-podstawy}{podstawy teorii grafów}).
+W prostym grafie nieskierowanym jest symetryczna
+i ma zerową przekątną.
+\item \emph{Listy sąsiedztwa}: tablica długości $n$, w której
+wpis dla $u$ jest listą jego sąsiadów. W grafie
+nieskierowanym krawędź $uv$ występuje jako $v$ na
+liście $u$ oraz $u$ na liście $v$. W grafie skierowanym
+używamy list łuków wychodzących: $v$ występuje
+na liście $u$ dla łuku $u\to v$.
+\end{enumerate}
+\end{definicja}
+
+\begin{stwierdzenie}[Koszty reprezentacji i podstawowych operacji]
+\label{prop:agrf-representation-costs}
+Niech $G$ będzie skończonym grafem prostym
+nieskierowanym zapisanym z jawną numeracją $n$
+wierzchołków. Dla $u\in V$ oznaczmy $d_G(u)=|N(u)|$.
+Oszacowania zależne od stopnia obowiązują jednostajnie
+dla każdego grafu i wyróżnionego wierzchołka.
+Przy niesortowanych listach sąsiedztwa
+i przy założeniu, że każdą parę identyfikatorów
+przechowujemy w stałej liczbie słów, zachodzą
+następujące górne granice kosztu:
+
+\begin{center}
+\begin{tabular}{lccc}
+\hline
+Operacja & lista krawędzi & macierz & listy sąsiedztwa\\
+\hline
+Pamięć & $O(n+m)$ & $O(n^2)$ & $O(n+m)$\\
+Test $uv\in E$ & $O(1+m)$ & $O(1)$ & $O(1+d_G(u))$\\
+Sąsiedzi $u$ & $O(1+m)$ & $O(n)$ & $O(1+d_G(u))$\\
+Wszystkie krawędzie & $O(1+m)$ & $O(n^2)$ & $O(n+m)$\\
+\hline
+\end{tabular}
+\end{center}
+W tabeli przy macierzy dla $n=0$ można przyjąć koszt
+stały nagłówka; testy z wierzchołkiem $u$ mają sens
+tylko dla $u\in V$.
+\end{stwierdzenie}
+\begin{proof}
+Lista krawędzi przechowuje $m$ par oraz informację
+o zbiorze wierzchołków, łącznie $O(n+m)$ słów.
+Bez dodatkowego indeksu sprawdzenie obecności
+krawędzi lub znalezienie wszystkich sąsiadów
+może wymagać przejrzenia całej tablicy. Wypisanie
+wszystkich krawędzi to jeden przebieg tej tablicy.
+
+Macierz przechowuje $n^2$ wpisów, a test polega
+na jednym odczycie wpisu $A_{uv}$. Aby znaleźć
+sąsiadów $u$, skanujemy wiersz $u$; aby wypisać
+wszystkie krawędzie bez powtórzeń, przechodzimy
+po wpisach nad główną przekątną.
+
+Listy sąsiedztwa składają się z $n$ nagłówków i
+$2m$ elementów list. Test i wypisanie sąsiadów
+wykonujemy w jednym przebiegu listy wierzchołka
+$u$, która ma długość $d_G(u)$; do liczby
+operacji dodajemy stały koszt dostępu do listy.
+Wypisanie wszystkich krawędzi wymaga przejrzenia
+$n$ nagłówków i $2m$ wpisów, przy czym wypisujemy
+tylko te pary $(u,v)$, dla których $u<v$.
+Wszystkie podane granice są jednostajnymi granicami
+w najgorszym przypadku dla tych sposobów reprezentacji,
+bez dodatkowych indeksów.
+\end{proof}
+
+\begin{przyklad}[Ten sam graf w dwóch skalach gęstości]
+\label{ex:agrf-storage-scales}
+Drzewo rozpinające na $n\geq1$ wierzchołkach ma
+$n-1$ krawędzi, więc jego listy sąsiedztwa mają
+$2(n-1)$ elementów, a macierz sąsiedztwa $n^2$ wpisów.
+Dla grafu pełnego na $n$ wierzchołkach listy
+mają natomiast $n(n-1)$ elementów. W pierwszym
+przypadku reprezentacja listowa potrzebuje liniowo
+wielu słów zamiast kwadratowo wielu, a w drugim
+obie reprezentacje są rzędu $n^2$. Nie wynika z tego,
+że jedna z nich jest zawsze szybsza: dla licznych
+testów pojedynczej krawędzi macierz daje stały czas.
+\end{przyklad}
+
+\subsection{Przejścia między reprezentacjami}
+
+\begin{twierdzenie}[Konwersje reprezentacji]
+\label{thm:agrf-conversion}
+Dla skończonego grafu prostego nieskierowanego
+z numerowanymi wierzchołkami można przejść:
+\begin{enumerate}
+\item z listy krawędzi do list sąsiedztwa w czasie
+$O(n+m)$ i z $O(n+m)$ pamięci wyniku;
+\item z list sąsiedztwa do listy krawędzi w czasie
+$O(n+m)$;
+\item z macierzy sąsiedztwa do listy krawędzi w czasie
+$O(n^2)$ oraz z listy krawędzi do macierzy w czasie
+$O(n^2+m)$ i z $O(n^2)$ pamięci wyniku.
+\end{enumerate}
+\end{twierdzenie}
+\begin{proof}
+W pierwszym przypadku tworzymy $n$ pustych list.
+Przeglądamy listę krawędzi i dla każdej pary $u<v$
+dopisujemy $v$ do listy $u$ oraz $u$ do listy $v$.
+Dla reprezentacji, w której dopisanie na koniec
+listy ma koszt stały (na przykład listy wiązanej
+z wskaźnikiem ostatniego elementu), koszt to
+$n$ inicjalizacji i dokładnie $2m$ dopisań.
+Z definicji list sąsiedztwa żaden sąsiad nie
+został pominięty ani zdublowany, bo lista krawędzi
+przechowuje każdą krawędź raz.
+
+W drugim kierunku przeglądamy wszystkie listy,
+a przy wpisie $v$ na liście $u$ wypisujemy
+krawędź tylko, gdy $u<v$. Każda krawędź ma
+dokładnie dwa wpisy o przeciwnych kierunkach,
+zatem dokładnie jeden przechodzi test, co
+dowodzi poprawności i oszacowania.
+
+W trzecim przypadku skanujemy wpisy macierzy
+dla $u<v$ i wypisujemy pary z jedynkami. W
+odwrotnym kierunku inicjalizujemy $n\times n$
+macierz zerami, następnie dla każdej krawędzi
+ustawiamy $A_{uv}=A_{vu}=1$. Zera pozostałych
+pozycji odpowiadają parom bez krawędzi. Koszt
+inicjalizacji wynosi $O(n^2)$, koszt dwóch
+zapisów dla każdej krawędzi $O(m)$.
+\end{proof}
+
+\section{Skompresowane listy i grafy z wielokrotnościami}
+\label{sec:agrf-csr}
+
+Dla statycznych grafów listy można przechowywać w
+ciągłej tablicy, bez osobnego obiektu listy dla
+każdego wierzchołka. To ułatwia przejście po wszystkich
+sąsiadach bez zmiany matematycznego modelu.
+
+\begin{definicja}[Skompresowana reprezentacja wierszowa]
+\label{def:agrf-csr}
+Dla grafu nieskierowanego i numeracji $0,\ldots,n-1$
+reprezentacja CSR (ang. \emph{compressed sparse row})
+składa się z tablicy przesunięć $o_0,\ldots,o_n$
+i tablicy sąsiadów $a_0,\ldots,a_{2m-1}$.
+Wymagamy $o_0=0$, $o_n=2m$ i
+$o_u\leq o_{u+1}$ dla $0\leq u<n$.
+Lista sąsiadów $u$ jest dokładnie fragmentem
+$(a_{o_u},\ldots,a_{o_{u+1}-1})$, pustym dla
+$o_u=o_{u+1}$. W grafie skierowanym stosujemy
+tę samą definicję dla list łuków wychodzących
+z tablicą sąsiadów długości $m$.
+\end{definicja}
+
+\begin{stwierdzenie}[Budowa CSR w czasie liniowym]
+\label{prop:agrf-csr-construction}
+Dla skończonego grafu prostego nieskierowanego
+z listą krawędzi można skonstruować tablice CSR
+w czasie $O(n+m)$ i z $O(n+m)$ pamięci całkowitej
+łącznie z danymi wejściowymi.
+\end{stwierdzenie}
+\begin{proof}
+Najpierw inicjalizujemy $n$ liczników stopni na zero.
+Przy każdej krawędzi $uv$ zwiększamy liczniki $d(u)$
+oraz $d(v)$ o jeden. Po jednym przebiegu listy krawędzi
+liczniki są rzeczywistymi stopniami. Ustalamy
+$o_0=0$ i $o_{u+1}=o_u+d(u)$ dla $0\leq u<n$;
+wówczas $o_n=\sum_u d(u)=2m$ na mocy lematu
+o uściskach dłoni (każda krawędź wnosi dwa do sumy stopni). Tworzymy ciągłą tablicę $a$
+tej długości i tablicę pozycji bieżących
+$q_u=o_u$.
+
+W drugim przebiegu listy krawędzi dla każdej
+krawędzi $uv$ zapisujemy $a_{q_u}=v$ oraz
+$a_{q_v}=u$, zwiększając oba wskaźniki o jeden.
+Każdy wskaźnik $q_u$ początkowo wynosi $o_u$,
+a w całym przebiegu rośnie dokładnie $d(u)$ razy.
+Przed każdym zapisem jego wartość mieści się
+w przedziale $[o_u,o_{u+1})$, ponieważ pozostał
+jeszcze niewykonany zapis. Po ostatnim przebiegu
+$q_u=o_{u+1}$. Przedziały przeznaczone dla różnych
+wierzchołków są rozłączne, więc żaden zapis
+nie nadpisuje sąsiada innego wierzchołka.
+Każda krawędź wnosi poprawny wpis po obu stronach,
+a cały fragment dla $u$ zostaje zapełniony dokładnie.
+Poprawność CSR wynika z jego definicji.
+
+Oba przebiegi mają po $m$ iteracji ze stałym
+kosztem każdej, a inicjalizacja i sumy częściowe
+mają koszt $O(n)$. Tablice wejścia, sąsiadów,
+przesunięć i pomocniczych liczników zajmują
+łącznie $O(n+m)$ słów.
+\end{proof}
+
+\begin{przyklad}[Jawne tablice CSR]
+\label{ex:agrf-csr}
+Dla drogi $0-1-2$ lista krawędzi to
+$((0,1),(1,2))$. Stopnie to $(1,2,1)$, a tablica
+przesunięć $o=(0,1,3,4)$. W drugim przebiegu
+otrzymujemy tablicę $a=(1,0,2,1)$.
+Lista wierzchołka $0$ jest fragmentem od indeksu
+0 do 0, lista $1$ od 1 do 2, a lista $2$ od 3 do 3,
+czyli odpowiednio $(1)$, $(0,2)$ i $(1)$.
+\end{przyklad}
+
+Gdy dopuszczamy multigrafy lub łuki równoległe,
+sama para końców nie rozróżnia krawędzi. Przypisujemy
+każdej krawędzi lub łukowi odrębny identyfikator
+$e$ i w reprezentacji listowej przechowujemy
+pary (sąsiad, identyfikator krawędzi). W wersji
+nieskierowanej pętla przy $u$ ma dwa wpisy
+incydencji na liście $u$, tak aby stopień nadal
+liczył pętlę podwójnie. Dwa końce tej samej
+krawędzi posiadają ten sam identyfikator; różne
+krawędzie równoległe mają różne identyfikatory.
+Takie rozróżnienie jest potrzebne na przykład
+przy wyszukiwaniu mostów: powrót drugą krawędzią
+równoległą nie jest powrotem tą samą krawędzią.
+W macierzy sąsiedztwa można zapisać krotności
+zamiast samych zer i jedynek, ale nie identyfikuje
+to poszczególnych krawędzi bez dodatkowych danych.
+
+W następnym rozdziale wykorzystamy listy sąsiedztwa
+do przeszukiwania grafów wszerz i w głąb.

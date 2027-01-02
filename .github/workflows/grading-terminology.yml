@@ -1,0 +1,37 @@
+name: Grading and highest-weight terminology
+
+on:
+  push:
+    paths:
+      - 'chapters/pl/**'
+      - 'books/pl/**'
+      - 'sources/pl/**'
+      - 'drafts/pl/**'
+      - 'shared/pl/**'
+      - 'latex/pl/**'
+      - 'tools/check_grading_terminology.py'
+      - '.github/workflows/grading-terminology.yml'
+  pull_request:
+  workflow_dispatch:
+
+jobs:
+  grading-terminology:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.13'
+      - run: python tools/check_grading_terminology.py --self-test
+      - name: Check changed Polish TeX sources (manual run scans all)
+        env:
+          EVENT: ${{ github.event_name }}
+          BASE: ${{ github.event.pull_request.base.sha || github.event.before }}
+        run: |
+          if [ "$EVENT" = workflow_dispatch ] || [ -z "$BASE" ] || [[ "$BASE" =~ ^0+$ ]]; then
+            python tools/check_grading_terminology.py
+          else
+            python tools/check_grading_terminology.py --changed "$BASE"
+          fi

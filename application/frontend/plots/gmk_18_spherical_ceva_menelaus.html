@@ -1,0 +1,77 @@
+<!doctype html><html lang="pl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Cevy i Menelaosa na sferze</title><style>
+*{box-sizing:border-box}body{margin:0 auto;padding:10px;max-width:1000px;background:#fff;color:#172437;font:15px system-ui}h1{font-size:1.28rem;margin:0 0 .4rem}p{line-height:1.4;margin:.35rem 0}fieldset{border:1px solid #c7d4e2;border-radius:8px;margin:.45rem 0;padding:8px}legend{font-weight:600}button,select{font:inherit;color:#172437;padding:6px;border:1px solid #9aacc0;border-radius:6px;background:#f8fafc}button:focus-visible,input:focus-visible,select:focus-visible{outline:2px solid #2563eb}.row{display:flex;flex-wrap:wrap;gap:6px 12px;align-items:center}.controls{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:7px}.vertex{background:#f1f5f9;border-radius:6px;padding:6px}.vertex strong{display:block}.vertex label{display:block;margin:4px 0}.vertex input{width:100%;margin:0;accent-color:#2563eb}.row label{display:inline-flex;align-items:center;gap:4px;font-weight:600;color:var(--ink,#172437)}.key{width:10px;height:10px;border-radius:100%;background:var(--ink)}#plot{width:100%;height:520px}#summary{font-weight:600}#status{background:#f3f6fa;padding:7px;border-radius:5px;line-height:1.45}#status.warning{background:#fff0d6;color:#78350f}#table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums}th,td{text-align:left;padding:4px 6px;border-bottom:1px solid #e0e9f1}th{font-size:.86rem}details{margin-top:5px}summary{cursor:pointer}@media(max-width:620px){body{padding:6px}#plot{height:400px}.row{gap:5px 8px}.vertex{padding:5px}th,td{font-size:.82rem}}
+</style></head><body>
+<h1>Twierdzenia Cevy i Menelaosa na sferze</h1><p>Zmieniaj punkty D, E, F na wielkich okręgach przeciwległych boków. Współczynniki q są skierowanymi stosunkami sinusów, nie stosunkami zwykłych długości łuków.</p>
+<fieldset><legend>Tryb i warunek</legend><div class="row"><label for="mode">Twierdzenie:</label><select id="mode"><option value="ceva">Ceva (iloczyn +1)</option><option value="menelaus">Menelaos (iloczyn −1)</option></select>
+<label><input id="lock" type="checkbox" checked>Wymuś warunek twierdzenia</label><label><input id="anti" type="checkbox" checked>Pokaż antypody</label><label><input id="full" type="checkbox">Pełne wielkie okręgi</label><button id="reset">Reset</button></div>
+<div class="controls" id="sliders"></div><p id="condition"></p></fieldset>
+<details><summary>Przesuń wierzchołki A, B, C</summary><div class="controls" id="vertices"></div></details>
+<p id="summary" aria-live="polite"></p><div id="plot" aria-label="Interaktywne twierdzenia Cevy i Menelaosa na sferze"></div><div id="status" aria-live="polite"></div><details open><summary>Skierowane łuki i stosunki sinusów</summary><table id="table"></table><p>Parametr t oznacza skierowaną miarę kątową od początku boku do punktu podziału, w orientacji krótszego boku. Stosunek q = sin(t)/sin(a−t), gdzie a jest miarą całego boku. Parametry t i t+π opisują antypody i dają ten sam q. Nie dopuszczamy końców boku ani ich antypodów (q=0 lub nieskończoność).</p><p>W Cevie wszystkie dodatnie q dają przecięcie krótszych łuków we wnętrzu; dwa ujemne q dają jedynie parę wspólnych punktów pełnych wielkich okręgów, poza trójkątem. W Menelaosie jeden lub trzy ujemne q mogą dać wspólny wielki okrąg punktów D,E,F. Gdy warunek nie zachodzi, pokazujemy kandydat: przecięcie pierwszych dwóch prostych albo wielki okrąg DE.</p></details>
+<script src="plotly-3.3.1.min.js"></script><script id="math-core">"use strict";
+const pi=Math.PI,EPS=1e-9,DEG=180/pi;
+const clamp=x=>Math.max(-1,Math.min(1,x)),dot=(a,b)=>a.reduce((s,x,i)=>s+x*b[i],0),mul=(a,k)=>a.map(x=>x*k),add=(a,b)=>a.map((x,i)=>x+b[i]),sub=(a,b)=>a.map((x,i)=>x-b[i]),cross=(a,b)=>[a[1]*b[2]-a[2]*b[1],a[2]*b[0]-a[0]*b[2],a[0]*b[1]-a[1]*b[0]],norm=a=>Math.hypot(...a),unit=a=>mul(a,1/norm(a)),dist=(a,b)=>Math.atan2(norm(cross(a,b)),clamp(dot(a,b))),sum=V=>V.reduce(add,[0,0,0]),seq=(a,b,n)=>Array.from({length:n},(_,i)=>a+(b-a)*i/(n-1)),spherePt=(lat,lon)=>{let l=lat/DEG,t=lon/DEG;return unit([Math.cos(l)*Math.cos(t),Math.cos(l)*Math.sin(t),Math.sin(l)])},tangent=(a,b)=>unit(sub(b,mul(a,dot(a,b))));
+function onArc(p,a,b){return Math.abs(dist(a,p)+dist(p,b)-dist(a,b))<1e-7}
+function arc(a,b,n=65){let l=dist(a,b);if(l<EPS)return [a,b];if(pi-l<EPS)throw Error("Antypodalne końce łuku");let t=tangent(a,b);return seq(0,l,n).map(s=>unit(add(mul(a,Math.cos(s)),mul(t,Math.sin(s)))))}
+function circle(normal,n=145){let q=unit(normal),e=unit(cross(q,Math.abs(q[2])<.9?[0,0,1]:[1,0,0])),f=cross(q,e);return seq(0,2*pi,n).map(t=>add(mul(e,Math.cos(t)),mul(f,Math.sin(t))))}
+
+const initial=[[60,0],[54,120],[49,-120]];
+function calculate(V,q,mode){
+ const det=dot(V[0],cross(V[1],V[2])),lengths=V.map((_,i)=>dist(V[(i+1)%3],V[(i+2)%3]));
+ if(Math.abs(det)<.001||lengths.some(a=>a<pi/180||a>pi-pi/180)||q.some(x=>!Number.isFinite(x)||x===0))return null;
+ const P=V.map((_,i)=>unit(add(V[(i+1)%3],mul(V[(i+2)%3],q[i]))));
+ const Q=q.reduce((a,b)=>a*b,1),target=mode==="ceva"?1:-1,holds=Math.abs(Q-target)<1e-8;
+ const normals=V.map((a,i)=>unit(cross(a,P[i]))),candidate=unit(add(add(mul(V[0],q[0]*q[1]),V[1]),mul(V[2],q[0])));
+ const plane=unit(cross(P[0],P[1]));
+ const t=P.map((p,i)=>{const b=V[(i+1)%3],c=V[(i+2)%3];return Math.atan2(dot(p,tangent(b,c)),dot(p,b))});
+ return {V,q,P,Q,target,holds,lengths,normals,candidate,plane,t};
+}
+if(typeof module!=="undefined")module.exports={calculate,initial,spherePt,arc,circle,dot,cross,sub,add,mul,norm,unit,dist,tangent,onArc};
+</script><script>"use strict";
+const $=i=>document.getElementById(i),names=["A","B","C"],divNames=["D","E","F"],parts=["BC","CA","AB"],palette=["#2563eb","#087c80","#b05309"],purple="#ac2375",fmt=x=>(x*DEG).toFixed(2)+"°",f=x=>Number(x.toPrecision(5)).toString();
+for(let i=0;i<3;i++){
+ $("sliders").insertAdjacentHTML("beforeend",`<div class="vertex"><strong>${divNames[i]} na ${parts[i]}</strong><label>|q| = <output id="q${i}o"></output><input id="q${i}" type="range" min="${i===2?-2:-1}" max="${i===2?2:1}" value="0" step="0.05" aria-label="Moduł stosunku q_${divNames[i]}"></label><label><input id="s${i}" type="checkbox">q ujemne</label></div>`);
+ $("vertices").insertAdjacentHTML("beforeend",`<div class="vertex"><strong>${names[i]}</strong><label>Szer. <output id="lat${i}o"></output><input id="lat${i}" type="range" min="-90" max="90" value="${initial[i][0]}" aria-label="Szerokość ${names[i]}"></label><label>Dł. <output id="lon${i}o"></output><input id="lon${i}" type="range" min="-180" max="180" value="${initial[i][1]}" aria-label="Długość ${names[i]}"></label></div>`);
+ for(const prefix of ["q","s","lat","lon"])$(prefix+i).addEventListener("input",queue);
+}
+function getQ(){return [0,1,2].map(i=>($("s"+i).checked?-1:1)*10**Number($("q"+i).value))}
+function syncQ(){
+ const q=getQ(),locked=$("lock").checked;
+ $("q2").disabled=$("s2").disabled=locked;
+ if(locked){q[2]=($("mode").value==="ceva"?1:-1)/(q[0]*q[1]);$("q2").value=Math.log10(Math.abs(q[2]));$("s2").checked=q[2]<0}
+ q.forEach((v,i)=>$("q"+i+"o").textContent=f(Math.abs(v)));
+ return q;
+}
+function reset(){["q","s"].forEach(p=>{for(let i=0;i<3;i++){if(p==="q")$(p+i).value=0;else $(p+i).checked=false}});initial.forEach(([a,b],i)=>{$("lat"+i).value=a;$("lon"+i).value=b});$("lock").checked=true;queue()}
+function line(P,color,width,name,dash="solid"){return {type:"scatter3d",mode:"lines",x:P.map(p=>p[0]),y:P.map(p=>p[1]),z:P.map(p=>p[2]),line:{color,width,dash},name,showlegend:false,hoverinfo:"name"}}
+function point(P,names,color,size=6){return {type:"scatter3d",mode:"markers+text",x:P.map(p=>p[0]),y:P.map(p=>p[1]),z:P.map(p=>p[2]),text:names,textposition:"top center",textfont:{size:13,color},marker:{size,color,line:{color:"#fff",width:1}},name:"Punkty",showlegend:false,hoverinfo:"text"}}
+const SP=seq(0,pi,39).map(u=>seq(0,2*pi,75).map(v=>[Math.sin(u)*Math.cos(v),Math.sin(u)*Math.sin(v),Math.cos(u)]));
+const sphere={type:"surface",x:SP.map(r=>r.map(p=>p[0])),y:SP.map(r=>r.map(p=>p[1])),z:SP.map(r=>r.map(p=>p[2])),colorscale:[[0,"#a4c6df"],[1,"#a4c6df"]],opacity:.18,showscale:false,hoverinfo:"skip",name:"Sfera jednostkowa"};
+const AX={visible:false,showspikes:false,range:[-1.08,1.08]},LAY={paper_bgcolor:"#fff",margin:{l:0,r:0,b:0,t:0},scene:{aspectmode:"cube",xaxis:AX,yaxis:AX,zaxis:AX,camera:{eye:{x:1.55,y:1.35,z:1.3}},uirevision:"spherical-ceva-camera"},uirevision:"spherical-ceva"};
+let rq=0;function queue(){if(rq)return;rq=requestAnimationFrame(()=>{rq=0;render()})}
+function render(){
+ const mode=$("mode").value,q=syncQ(),V=names.map((_,i)=>{let lat=Number($("lat"+i).value),lon=Number($("lon"+i).value);$("lat"+i+"o").textContent=lat+"°";$("lon"+i+"o").textContent=lon+"°";return spherePt(lat,lon)}),g=calculate(V,q,mode),data=[sphere];
+ $("status").classList.toggle("warning",!g||!g.holds);
+ $("condition").textContent="q_D · q_E · q_F = "+q.map(f).join(" × ")+" = "+f(q.reduce((a,b)=>a*b,1))+" (cel: "+(mode==="ceva"?"+1":"−1")+").";
+ if(!g){$("summary").textContent="Konfiguracja trójkąta niedopuszczalna";$("status").textContent="Wybierz wierzchołki różne, nieantypodalne i nieleżące na jednym wielkim okręgu (odstęp ≥1°, |wyznacznik| ≥0,001).";$("table").innerHTML="";data.push(point(V,names,"#182c42"));Plotly.react("plot",data,LAY,{responsive:true,displaylogo:false,scrollZoom:true});return}
+ const {P,Q,target,holds,lengths,normals,candidate,plane,t}=g,anti=$("anti").checked,full=$("full").checked,signed=q.some(x=>x<0);
+ // Extend each side with a full circle whenever its division point is outside.
+ for(let i=0;i<3;i++){const b=V[(i+1)%3],c=V[(i+2)%3];data.push(line(arc(b,c),"#182c42",6,parts[i]));if(full||q[i]<0||anti)data.push(line(circle(cross(b,c)),"#9ca9b9",2,"Wielki okrąg "+parts[i],"dot"));data.push(point(anti?[P[i],mul(P[i],-1)]:[P[i]],anti?[divNames[i],divNames[i]+"*"]:[divNames[i]],palette[i],5))}
+ if(mode==="ceva"){
+  for(let i=0;i<3;i++){if(full||signed)data.push(line(circle(normals[i]),palette[i],4,names[i]+divNames[i]+" (pełny okrąg)"));else data.push(line(arc(V[i],P[i]),palette[i],5,names[i]+divNames[i]));}
+  const interior=q[0]>0 && q[1]>0 && q[2]>0,other=mul(candidate,-1);
+  data.push(point((anti||signed)?[candidate,other]:[candidate],(anti||signed)?["X","X*"]:["X"],purple,7));
+  const gap=Math.asin(Math.min(1,Math.abs(dot(normals[2],candidate))));
+  $("summary").textContent=holds?"Ceva: warunek spełniony.":"Ceva: warunek niespełniony.";
+  $("status").textContent=holds?(interior?"X to wspólny punkt krótszych łuków we wnętrzu trójkąta; ich pełne okręgi przechodzą także przez X*.":"W pełnych okręgach istnieje para wspólnych punktów X,X* poza trójkątem. Nie ma wspólnego punktu krótszych wewnętrznych łuków."):"X jest przecięciem pierwszych dwóch prostych; odległość od trzeciego wielkiego okręgu wynosi "+fmt(gap)+". Warunek współpękowości nie zachodzi.";
+ }else{
+  data.push(line(circle(plane),purple,6,"Wielki okrąg DE"));
+  const gap=Math.asin(Math.min(1,Math.abs(dot(plane,P[2]))));
+  $("summary").textContent=holds?"Menelaos: warunek spełniony.":"Menelaos: warunek niespełniony.";
+  $("status").textContent=holds?"D, E, F leżą na jednym wielkim okręgu (podobnie dowolne wybory ich antypodów). Ujemne q: "+q.filter(x=>x<0).length+".":"Wielki okrąg DE nie zawiera F. Odległość F od tego okręgu: "+fmt(gap)+".";
+ }
+ data.push(point(V,names,"#182c42",6));
+ $("table").innerHTML="<thead><tr><th>Punkt</th><th>Bok</th><th>t</th><th>a−t</th><th>q</th></tr></thead><tbody>"+P.map((p,i)=>"<tr><td>"+divNames[i]+"</td><td>"+parts[i]+"</td><td>"+fmt(t[i])+"</td><td>"+fmt(lengths[i]-t[i])+"</td><td>"+f(Math.sin(t[i])/Math.sin(lengths[i]-t[i]))+"</td></tr>").join("")+"</tbody>";
+ Plotly.react("plot",data,LAY,{responsive:true,displaylogo:false,scrollZoom:true});
+}
+$("mode").addEventListener("change",reset);for(const id of ["lock","anti","full"])$(id).addEventListener("change",queue);$("reset").onclick=reset;reset();
+</script></body></html>

@@ -1,0 +1,3 @@
+# ANI2-09 — ponowny audyt dowodowy i językowy
+
+Blob 0365869a06a31ae7b72cdf86e4ad82b54b74cb3a; 12 dowodów, 2 przykładów. Sprawdzono niezdegenerowanie, skończone ilorazy, surjektywność parametryzacji, topologię zwarto-otwartą, dualność iloczynu, anihilatory, całkę charakteru i samodualną normalizację. Przedłużenie charakterów kuli udowodniono bezpośrednio przez skończony iloraz; dodano pełny dowód podwójnego anihilatora i iloczynu mas dowolnej zwartej otwartej podgrupy addytywnej (także niebędącej modułem nad pierścieniem wartościowania). 213421 dokładnych kontroli PASS; kanon i kopia identyczne; siedem stron diagnostycznych sprawdzonych wizualnie bez przepełnień i brakujących znaków.

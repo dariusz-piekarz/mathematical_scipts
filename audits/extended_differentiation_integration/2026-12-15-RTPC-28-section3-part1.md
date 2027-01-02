@@ -1,0 +1,12 @@
+# RTPC-28 — audyt naprawczy sekcji 3, partia 1 (15.12.2026)
+
+Przydział RTPC-DK01-28-2026-12-15. Kontynuacja raportu 2026-12-15-RTPC-28-section2-part6.md. Bez ponawiania sekcji 1–2. Blob wejściowy 9e784d76672c4574e47cf034a5fe63ee619bf13b, końcowy 11ad92c23632e0915f8e8e3e41a5d6031ecf91f0; commit 2fd7aedeec51e70f5cec443e181e2d2c8d23df86.
+
+- thm:weak-primitive-derivative15b: R3 — sprawdzono całkowalność skalaryzacji z definicji, skalarne twierdzenie Newtona–Leibniza osobno dla części rzeczywistej i urojonej, zgodność całek Pettisa i Dunforda przez kanoniczne zanurzenie oraz oszacowanie przyrostu całki Pettisa przez półwariację na różnicy symetrycznej. Ciągłość normowa wynika z bezwzględnej ciągłości półwariacji na skończonej zupełnej przestrzeni z miarą Lebesgue'a. S3 — jawne dziedziny i przeciwdziedziny krzywych, miara, ciało skalarów, typy testów, definicja q_f i J_X, kolejność kwantyfikatorów i zbiory wyjątkowe.
+- ex:weak-primitive-no-common-null15b: R3 — wykorzystano istniejący przykład Pettisa w nieośrodkowej przestrzeni Hilberta, doprecyzowano zerowanie całek oraz jawny funkcjonał współrzędnej t, dla którego pochodna skalaryzacji jest 0, a skalaryzacja f(t) wynosi 1. Uzasadniono również przeniesienie do całki Dunforda i Gelfanda (Y=X', h=J_X f) bez utożsamiania pochodnych słabych i słabych z gwiazdką. S3 — typy wektorów, funkcji, funkcjonałów, miar i pochodnych; brak wspólnego zbioru pełnej miary, nie brak indywidualnych pochodnych skalarnych.
+
+Dwie jednostki, jeden proof, jeden przykład. Kontrola statyczna: lista etykiet niezmieniona, środowiska zbilansowane, tekst poza zakresem partii identyczny. Osiem celów ref potwierdzonych w RTPC-03 (8e17a40b15e2d5a461a8f089388c51553dfbc8e2), RTPC-17 (cf2ca95e6d4e7575c1790cf2e3ad6514a60ad5b1), RTPC-24 (46d373f8d6d110f224173456cf8a666173ca177d), RTPC-25 (88cbd3ebd86ad248036ba46e53c5c93a6ec53868), RTPC-26 (e1ffa1d80de8b2ad35a55ed10821a7b672377bc7), RTPC-27 (9e3e3c4ddb940d4f6d9f3fd16984dd8030a05e77). Nie wykonano pełnego resolvera ani CI/PDF.
+
+Stan: 22/36 jednostek, 16/27 dowodów, 5/5 przykładów objętych audytem naprawczym. R3/S3 naprawy, nie czysty odczyt stabilizacyjny, 0/2. DG-01 in_progress, E0, formalizacja otwarta.
+
+**RTPC-28 — Następnie:** audyt naprawczy sekcji 3, partia 2 — wspólny zbiór wyjątkowy przy ośrodkowości, pochodne słabe i słabe z gwiazdką przy całkowalnej majorancie normy. Jedno stwierdzenie i jeden dowód. Bez ponawiania wcześniejszych partii.

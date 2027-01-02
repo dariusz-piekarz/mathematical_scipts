@@ -1,0 +1,38 @@
+name: DT/HA integration and index audit
+on:
+  push:
+    branches:
+      - biblioteka-matematyczna-iteracja-6
+    paths:
+      - 'chapters/pl/distribution_theory/**'
+      - 'chapters/pl/harmonic_analysis/**'
+      - 'books/pl/distribution_theory.tex'
+      - 'books/pl/harmonic_analysis.tex'
+      - 'catalog/distribution_harmonic_split*.json'
+      - 'catalog/books.json'
+      - 'application/config/ALIASY_PO_SCALENIACH.json'
+      - 'application/backend/latex_parser.py'
+      - 'application/tests/test_distribution_harmonic_split.py'
+      - 'tools/audit_distribution_harmonic_split.py'
+      - '.github/workflows/distribution-harmonic-integration.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  integration:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.13'
+      - name: Validate active master, catalog, labels and migration invariants
+        run: python tools/audit_distribution_harmonic_split.py
+      - name: Install application dependencies
+        run: python -m pip install -r application/requirements.txt
+      - name: Validate DT/HA SQLite index and reference resolution
+        working-directory: application
+        run: python -m unittest discover -s tests -p test_distribution_harmonic_split.py -v

@@ -1,0 +1,4 @@
+# ANI4-19 — ponowny audyt dowodowy i językowy
+
+Blob 3a73a30d862ebaeefcf5ab81d5ae52de525ed32e; 10 dowodów, 4 przykładów. Zweryfikowano gęstość przejść, rozwiązania równań granicy odwrotnej, dokładność przy gęstych jądrach, przeliczalne pokrycia, pełne dowody twierdzeń A i B Kiehla, wyczerpania i kontrprzykłady. Dodano pełny dowód ścisłej dokładności topologicznej globalnych sekcji w przestrzeniach Frécheta oraz zachowania quasi-Stein przez przeciwobraz morfizmu skończonego z identyfikacją topologii sekcji. Ujednolicono pełne nazwy przestrzeni afinoidalnych. 148438 dokładnych kontroli PASS; kanon i kopia identyczne; wszystkie 6 stron diagnostycznych sprawdzonych wizualnie bez przepełnień i brakujących znaków.
+Końcowa korekta terminologii lub dokładnego właściciela odsyłacza: blob 6f64631c013cfe8eae8832f2a3bc00c3f2e970c1; dowody i etykiety zachowane. Powtórzono lokalny skład i skan zmienionego źródła.

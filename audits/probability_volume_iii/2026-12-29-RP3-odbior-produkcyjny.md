@@ -1,0 +1,9 @@
+# RP3 — Odbiór produkcyjny kompletnego tomu III
+29 XII 2026. Zweryfikowany commit źródłowy `7c4ae65e7c3df5398b6c40b722bdc9882dfbddb6`.
+
+- 22 rozdziały + wprowadzenie, 430 jednostek formalnych, 227 własnych dowodów, 108 przykładów i kontrprzykładów. Wszystkie audyty jednostkowe M/M2, DG-01/E3/S3/R3 i audyt globalny z konkretnymi blobami zakończone. Korekty zmienionych fragmentów RP3-00/03/04/07 zweryfikowane bez ponawiania dowodów niezmienionych.
+- Globalnie 757/757 odsyłaczy Reader, 680/680 fizycznych odsyłaczy LaTeX (5 opcjonalnych XR), 32 właścicieli zewnętrznych; canonical content index 52529474051 SUCCESS, Math notation gate 52529474070 SUCCESS; globalne standardy 0 unresolved/326.
+- Manifest P3 i dedykowany workflow Probability volume III book 52529474059 SUCCESS, wszystkie 9/9 workflow dla zweryfikowanego commitu SUCCESS.
+- Produkcyjny ZIP P3-PDF 18147312869, SHA256 ZIP `276422ef5a33249bd6620589f11084bacc3ad5adccb61704d5209231a2bbfddb`, head_sha zgodny. PDF 237 stron A4, SHA256 `5803017e4dec3933d7cf854b55b4e76442e63c9393308206e889fef4cb450af9`. Log pdfLaTeX bez niezdefiniowanych odsyłaczy, powielonych etykiet/kotwic, brakujących znaków, overfull i ostrzeżeń tokenów. 23 wpisy rozdziałów w spisie i zakładkach.
+- Wszystkie 237 stron wyrenderowane i obejrzane w 12 arkuszach kontrolnych, brak pustych i osieroconych stron, brak treści poza marginesami, 875 linków wewnętrznych z poprawnymi celami i 3 URI źródeł. Pierwszy produkcyjny PDF 239 stron nie został przekazany; usunięto dwie strony zawierające tylko po trzy wiersze z końców RP3-04/07. Ponowny skład usunął obie bez zmian dowodów i numeracji rozdziałów.
+- Odbiór wpisywany dla dokładnych blobów wszystkich rozdziałów i ich zweryfikowanych zależności. Nie rozszerzamy wyników CI na matematyczne twierdzenia nieuwzględnione w zakresie.

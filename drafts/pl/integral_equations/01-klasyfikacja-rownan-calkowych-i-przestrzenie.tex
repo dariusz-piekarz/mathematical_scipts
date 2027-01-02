@@ -1,0 +1,453 @@
+% RC-01
+\chapter{Klasyfikacja równań całkowych i przestrzenie funkcji}
+\chaptermark{Klasyfikacja równań całkowych}
+\label{rc:ch:integral-equations-classification}
+\providecommand{\atlasref}[2]{#2}
+
+Równania całkowe opisują zależność niewiadomej funkcji
+od jej wartości na całym zbiorze lub na jego części.
+Podstawowe rozróżnienia dotyczą granic całkowania,
+obecności członu lokalnego, rodzaju osobliwości jądra
+i liniowości. Sens równania zależy też od wyboru
+przestrzeni funkcji: istnienie całki dla prawie każdego
+argumentu, ograniczoność operatora i ciągłość rozwiązania
+to osobne wymagania.
+
+\section{Jądro, miara i operator całkowy}
+
+\begin{definicja}[Operator określony przez jądro całkowe]
+\label{rc:def:kernel-operator}
+Niech $(X,\mathcal A,\mu)$ i $(Y,\mathcal B,\nu)$
+będą przestrzeniami z miarami skończonymi,
+a $\mathbb K=\mathbb R$ lub $\mathbb C$.
+Jądrem całkowym na $X\times Y$ nazywamy funkcję
+$K:X\times Y\to\mathbb K$ mierzalną względem
+produktu $\mathcal A\otimes\mathcal B$.
+Dla funkcji mierzalnej $u:Y\to\mathbb K$ piszemy
+\[
+  (T_Ku)(x)=\int_Y K(x,y)u(y)\,\mathrm d\nu(y)
+\]
+w punktach $x\in X$, dla których funkcja podcałkowa
+jest całkowalna bezwzględnie. Jeżeli całka istnieje
+dla $\mu$-prawie wszystkich $x$, a klasa otrzymanej
+funkcji należy do zadanej przestrzeni, operator określamy
+na odpowiednich klasach równoważności. Jeśli całkowalność
+bezwzględna nie zachodzi prawie wszędzie, potrzebna
+jest dodatkowa definicja (np. wartości głównej).
+\end{definicja}
+
+\begin{stwierdzenie}[Prosty warunek dobrego określenia operatora całkowego]
+\label{rc:prop:bounded-kernel-finite-measures}
+Niech $1\le p\le\infty$ i niech
+$|K(x,y)|\le C$ dla $(\mu\otimes\nu)$-prawie wszystkich
+$(x,y)\in X\times Y$.
+Wtedy $T_K:L^p(Y,\nu)\to L^p(X,\mu)$
+jest dobrze określonym ograniczonym operatorem liniowym,
+z oszacowaniem
+\[
+ \|T_Ku\|_{p,X}\le C\mu(X)^{1/p}\nu(Y)^{1-1/p}
+                                  \|u\|_{p,Y}
+\]
+(z konwencją $1/\infty=0$ i osobnym przypadkiem miar
+zerowych, w którym operator jest zerowy).
+\end{stwierdzenie}
+\begin{proof}
+Dla dodatnich mas miar nierówność Höldera daje
+$\|u\|_{L^1(Y,\nu)}\le\nu(Y)^{1-1/p}\|u\|_{p,Y}$
+dla $1<p<\infty$ i również w skrajnych przypadkach
+$p=1,\infty$.
+Z twierdzenia Fubiniego nierówność dla jądra zachodzi
+dla $\nu$-prawie wszystkich $y$ przy ustalonym $x$
+poza zbiorem miary $\mu$ zero.
+Wówczas
+\[
+ |(T_Ku)(x)|\le \int_Y |K(x,y)u(y)|\,\mathrm d\nu(y)
+                   \le C\|u\|_{1,Y}.
+\]
+Iloczyn jest mierzalny i całka z jego modułu
+po produkcie jest skończona z twierdzenia Tonellego,
+więc twierdzenie Fubiniego zapewnia mierzalność
+funkcji całkowej prawie wszędzie.
+Zmiana przedstawiciela $u$ na zbiorze miary $\nu$ zero
+nie zmienia tej całki; liniowość wynika z liniowości
+całki. Dla $p<\infty$ całkujemy $p$-tą potęgę
+nierówności po $X$, a dla $p=\infty$ bierzemy
+istotne supremum, otrzymując podaną normę.
+Jeżeli jedna z miar ma masę zero, odpowiednio
+przestrzeń wyjściowa lub docelowa jest zerowa
+i operator jest zerowy.
+\end{proof}
+
+Powyższy warunek wystarczy do pierwszych przykładów.
+Jądra nieograniczone i miary nieskończone wymagają
+dokładniejszych kryteriów; nie przyjmujemy ograniczoności
+jedynie z mierzalności jądra. Kryterium Hilberta--Schmidta dla operatora całkowego
+udowodniono w \atlasref{OP-06::thm:op06-integral-compact}{OP-06}.
+Zwartość ciągłych jąder w innych normach całkowych
+rozwijamy w RC-03.
+
+\section{Równania Fredholma i Volterry}
+
+\begin{definicja}[Typ Fredholma i typ Volterry]
+\label{rc:def:fredholm-volterra}
+Dla przedziału $I=[a,b]$, $a<b$, w całym rozdziale
+przyjmujemy miarę Lebesgue'a $\lambda_1$, jeśli nie
+wskazano wyraźnie innej miary.
+Operator typu Fredholma ma stały obszar całkowania:
+\[
+ (T_Fu)(t)=\int_a^b K(t,s)u(s)\,\mathrm d\lambda_1(s).
+\]
+Operator typu Volterry ma całkowanie zależne od
+aktualnego argumentu, w wariancie przyczynowym:
+\[
+ (T_Vu)(t)=\int_a^t K(t,s)u(s)\,\mathrm d\lambda_1(s).
+\]
+Dla operatora Volterry wystarczy zadanie jądra na domkniętym
+trójkącie $\{(t,s):a\le s\le t\le b\}$.
+W przypadku danych zależnych od parametru czasowego
+$t$, operator Volterry wykorzystuje tylko wartości
+$u(s)$ dla $s\le t$; mówimy wówczas o przyczynowości.
+\end{definicja}
+
+\begin{stwierdzenie}[Rozszerzenie jądra Volterry przez zero]
+\label{rc:prop:volterra-extended-kernel}
+Jeżeli $K$ jest mierzalne na trójkącie Volterry
+względem borelowskiej struktury mierzalnej, to
+\[
+ \widetilde K(t,s)=
+ \begin{cases}
+ K(t,s), & a\le s\le t\le b,\\
+ 0, & a\le t<s\le b
+ \end{cases}
+\]
+jest mierzalne na $I^2$ i operator z jądrem
+$\widetilde K$ typu Fredholma jest równy operatorowi
+Volterry w każdym punkcie, w którym całka istnieje.
+Jeśli $K$ jest ograniczona na trójkącie, to operator
+Volterry jest ograniczony na $L^p(I)$ dla $1\le p\le\infty$.
+\end{stwierdzenie}
+\begin{proof}
+Trójkąt jest domkniętym, więc borelowskim podzbiorem
+$I^2$. Przedłużenie funkcji mierzalnej z mierzalnego
+podzbioru przez stałą zero jest mierzalne.
+Mamy
+$\int_a^b\widetilde K(t,s)u(s)\,\mathrm d\lambda_1(s)
+=\int_a^t K(t,s)u(s)\,\mathrm d\lambda_1(s)$,
+bo część całki dla $s>t$ znika; potencjalna pojedyncza
+wartość w $s=t$ nie wpływa na całkę względem
+$\lambda_1$.
+Jeśli jądro jest ograniczone, rozszerzenie ma to samo
+ograniczenie, więc stosujemy
+\ref{rc:prop:bounded-kernel-finite-measures}
+z $X=Y=I$, $\mu=\nu=\lambda_1$.
+\end{proof}
+
+Równość powyższa nie niweluje rozróżnienia typów:
+trójkątne zerowanie jądra jest dodatkową własnością
+strukturalną, która będzie istotna dla rezolwenty
+Volterry i jej iteracji.
+Gdy całkujemy względem miary z atomami, koniecznie
+wskazujemy, czy w punkcie $s=t$ należy uwzględnić
+jego atom. Dla miary Lebesgue'a różnica między
+$[a,t]$ i $[a,t)$ jest pomijalna.
+
+
+\begin{figure}[!htbp]
+\centering
+\begin{tikzpicture}[x=3cm,y=3cm,font=\small]
+\begin{scope}
+\fill[blue!15] (0,0) rectangle (1,1);
+\draw[gray] (0,0) rectangle (1,1);
+\draw[->] (-.10,0)--(1.13,0) node[right] {$t$};
+\draw[->] (0,-.10)--(0,1.14) node[above] {$s$};
+\draw[thick,blue!80!black] (.65,0)--(.65,1);
+\draw[densely dashed] (.65,-.04)--(.65,0);
+\node[below] at (0,0) {$a$};
+\node[below] at (1,0) {$b$};
+\node[below] at (.65,-.04) {$t_0$};
+\node[left] at (0,1) {$b$};
+\node[align=center] at (.5,-.23) {operator typu Fredholma};
+\end{scope}
+\begin{scope}[xshift=4.8cm]
+\fill[teal!18] (0,0)--(1,0)--(1,1)--cycle;
+\draw[gray] (0,0) rectangle (1,1);
+\draw[teal!80!black] (0,0)--(1,1) node[pos=.83,above left] {$s=t$};
+\draw[->] (-.10,0)--(1.13,0) node[right] {$t$};
+\draw[->] (0,-.10)--(0,1.14) node[above] {$s$};
+\draw[thick,teal!80!black] (.65,0)--(.65,.65);
+\draw[densely dashed] (.65,.65)--(.65,1);
+\node[below] at (0,0) {$a$};
+\node[below] at (1,0) {$b$};
+\node[below] at (.65,-.04) {$t_0$};
+\node[left] at (0,1) {$b$};
+\node[font=\scriptsize] at (.27,.75) {$\widetilde K=0$};
+\node[align=center] at (.5,-.23) {operator typu Volterry};
+\end{scope}
+\end{tikzpicture}
+\caption{Obszary całkowania dla typu Fredholma i Volterry.
+Przekrój pionowy przez $t=t_0$ daje odpowiednio
+przedział $[a,b]$ oraz $[a,t_0]$; poza trójkątem
+przedłużone jądro Volterry jest zerowe.}
+\label{rc:fig:integration-domains}
+\end{figure}
+
+\section{Równania pierwszego, drugiego i trzeciego rodzaju}
+
+\begin{definicja}[Rodzaj równania całkowego]
+\label{rc:def:three-kinds}
+Niech $E$ będzie przestrzenią funkcji na $I$,
+$T_K:E\to E$ operatorem całkowym, $f\in E$,
+a $\lambda\in\mathbb K$. Równanie pierwszego rodzaju ma postać
+$T_Ku=f$, równanie drugiego rodzaju ma postać
+$u-\lambda T_Ku=f$, a równanie trzeciego rodzaju ma postać
+\[
+ a(t)u(t)-\lambda (T_Ku)(t)=f(t),
+\]
+gdzie mnożenie przez $a$ działa na $E$ i dopuszcza się
+zanikanie $a$ (w szczególności nie zakłada się istnienia
+ograniczonego mnożnika $1/a$).
+Jeżeli $a$ nie znika i $1/a$ jest ograniczonym mnożnikiem,
+trzecią postać można sprowadzić do drugiej za pomocą
+podzielenia obu stron przez $a$.
+\end{definicja}
+
+\begin{stwierdzenie}[Zgodność i zbiór rozwiązań równania liniowego]
+\label{rc:prop:affine-solutions}
+Niech $A:E\to F$ będzie operatorem liniowym,
+$f\in F$. Równanie $Au=f$ jest rozwiązywalne
+wtedy i tylko wtedy, gdy $f\in\operatorname{ran}A$.
+Jeżeli $u_0$ jest jednym rozwiązaniem, zbiór rozwiązań
+ma postać $u_0+\ker A$. Równanie jest jednoznacznie
+rozwiązywalne dla każdego $f\in F$ wtedy i tylko wtedy,
+gdy $A$ jest bijekcją.
+\end{stwierdzenie}
+\begin{proof}
+Pierwsza równoważność wynika z definicji obrazu.
+Dla $Au=f$ mamy $A(u-u_0)=f-f=0$ i
+$u-u_0\in\ker A$. Odwrotnie, dla $v\in\ker A$
+zachodzi $A(u_0+v)=f$. Zatem przy istnieniu
+rozwiązania jednoznaczność jest równoważna
+$\ker A=\{0\}$, czyli iniektywności operatora.
+Rozwiązywalność dla wszystkich danych jest równoważna
+surjektywności.
+\end{proof}
+Równanie liniowe jest jednorodne, gdy $f=0$;
+jego zbiór rozwiązań jest wówczas podprzestrzenią.
+Te obserwacje nie rozstrzygają zagadnienia ciągłości
+odwrotności ani domkniętości obrazu.
+
+\begin{przyklad}[Trzeci rodzaj i warunek zgodności w zerze współczynnika]
+\label{rc:ex:third-kind-compatibility}
+Rozważmy na $[0,1]$ równanie
+\[
+ tu(t)-\int_0^1 u(s)\,\mathrm d\lambda_1(s)=f(t),
+ \qquad u\in C([0,1]),\quad f\in C^1([0,1]).
+\]
+Podstawienie $t=0$ daje
+$\int_0^1 u(s)\,\mathrm d\lambda_1(s)=-f(0)$,
+więc dla $t>0$ rozwiązanie musi mieć postać
+$u(t)=(f(t)-f(0))/t$. W punkcie $0$ ciągłość wymusza
+$u(0)=f'(0)$. Funkcja tak zdefiniowana jest ciągła
+z definicji pochodnej; po podstawieniu do równania
+widzimy, że jest rozwiązaniem dokładnie wtedy, gdy
+\[
+ \int_0^1 \frac{f(s)-f(0)}{s}\,\mathrm d\lambda_1(s)
+             =-f(0),
+\]
+przy ciągłym przedłużeniu ilorazu w zerze.
+Dla $f(t)=t-1$ warunek ma postać $1=1$ i otrzymujemy
+$u(t)=1$; dla $f(t)=1$ lewa strona wynosi $0$, a prawa
+$-1$, więc rozwiązanie nie istnieje.
+\end{przyklad}
+
+\section{Równania nieliniowe}
+
+\begin{definicja}[Równania Hammersteina i Urysohna]
+\label{rc:def:nonlinear-integral}
+Niech $N:I\times\mathbb K\to\mathbb K$,
+$H:I^2\times\mathbb K\to\mathbb K$.
+Równanie Hammersteina drugiego rodzaju ma postać
+\[
+ u(t)=f(t)+\lambda\int_a^b K(t,s)N(s,u(s))\,
+                                     \mathrm d\lambda_1(s),
+\]
+a równanie Urysohna drugiego rodzaju ma postać
+\[
+ u(t)=f(t)+\lambda\int_a^b H(t,s,u(s))\,
+                                     \mathrm d\lambda_1(s).
+\]
+Macierzowy lub nieliniowy człon lokalny można także
+rozpatrywać osobno. Odpowiednie równania Volterry
+otrzymuje się przez ograniczenie całkowania do $[a,t]$.
+Postać Hammersteina jest szczególnym przypadkiem
+postaci Urysohna dla $H(t,s,z)=K(t,s)N(s,z)$.
+\end{definicja}
+
+\begin{przyklad}[Brak superpozycji w równaniu nieliniowym]
+\label{rc:ex:nonlinear-no-superposition}
+W rzeczywistej przestrzeni $C([0,1])$ równanie
+\[
+ u(t)=\int_0^1 u(s)^2\,\mathrm d\lambda_1(s)
+\]
+ma jedynie rozwiązania $u\equiv0$ i $u\equiv1$.
+Istotnie, prawa strona nie zależy od $t$, stąd
+$u\equiv c$ i $c=c^2$, czyli $c\in\{0,1\}$.
+Obie stałe spełniają równanie. Suma rozwiązania
+$u\equiv1$ z nim samym nie jest rozwiązaniem, ponieważ
+$2\ne4$. W zespolonej przestrzeni funkcji wniosek
+jest taki sam, bo $c(c-1)=0$ także w $\mathbb C$.
+\end{przyklad}
+
+\section{Klasy osobliwości jąder}
+
+\begin{definicja}[Jądra regularne, słabo osobliwe i osobliwe]
+\label{rc:def:kernel-singularities}
+Na kwadracie $I^2$ jądro ciągłe nazywamy tutaj
+jądrem regularnym. Jądro ciągłe poza przekątną,
+spełniające dla pewnych $C\ge0$, $0<\alpha<1$
+nierówność
+$|K(t,s)|\le C|t-s|^{-\alpha}$ dla $t\ne s$,
+nazywamy tutaj jądrem słabo osobliwym o kontrolowanej
+osobliwości potęgowej. Jądra, dla których zwykła
+całka bezwzględna nie istnieje dla części danych,
+mogą wymagać wartości głównej lub innej jawnie zadanej
+interpretacji, a nie zwykłej całki Lebesgue'a.
+\end{definicja}
+
+\begin{stwierdzenie}[Ciągłość operatora o słabo osobliwym jądrze]
+\label{rc:prop:weakly-singular-C}
+Dla jądra słabo osobliwego w sensie
+\ref{rc:def:kernel-singularities}, z mierzalnymi
+skończonymi wartościami na przekątnej, operator
+$T_K:C(I)\to C(I)$ jest ograniczony oraz
+\[
+ \|T_K\|\le \frac{2C(b-a)^{1-\alpha}}{1-\alpha}.
+\]
+\end{stwierdzenie}
+\begin{proof}
+Wartości na przekątnej nie mają wpływu na całkę
+w każdym ustalonym $t$. Rozcinając całkę w $t$,
+otrzymujemy
+\[
+ \int_a^b |t-s|^{-\alpha}\,\mathrm d\lambda_1(s)
+ =\frac{(t-a)^{1-\alpha}+(b-t)^{1-\alpha}}{1-\alpha}.
+\]
+Stąd wynika całkowalność bezwzględna i podane
+oszacowanie. Dla dowodu ciągłości niech $t_n\to t$
+oraz $\delta>0$. Przy $|t_n-t|<\delta$ na zbiorze
+$J_\delta=I\cap(t-2\delta,t+2\delta)$ mamy
+$|t_n-s|<3\delta$. Części całek po $J_\delta$
+są w module ograniczone odpowiednio przez
+$2C\|u\|_\infty(3\delta)^{1-\alpha}/(1-\alpha)$
+oraz $2C\|u\|_\infty(2\delta)^{1-\alpha}/(1-\alpha)$.
+Na domkniętym zbiorze
+$I\setminus J_\delta$ odległość od $t$ jest co
+najmniej $2\delta$, a od $t_n$ co najmniej $\delta$.
+Ciągłość poza przekątną daje zbieżność punktową,
+zaś wspólne oszacowanie $C\delta^{-\alpha}\|u\|_\infty$
+pozwala zastosować twierdzenie o zbieżności
+zdominowanej na tym zbiorze, którego miara jest skończona.
+Biorąc granicę górną względem $n$, następnie
+$\delta\downarrow0$, otrzymujemy
+$(T_Ku)(t_n)\to(T_Ku)(t)$.
+Liniowość wynika z liniowości całki.
+\end{proof}
+
+\begin{przyklad}[Wartość główna nie jest całką bezwzględną]
+\label{rc:ex:cauchy-principal-value}
+Dla $a<t<b$ jądro $K(t,s)=1/(t-s)$
+i funkcja $u(s)=1$ nie tworzą całki bezwzględnie
+zbieżnej, ponieważ całka z $1/|t-s|$
+po każdej stronie punktu $t$ jest rozbieżna.
+Jednak dla $0<\varepsilon<\min(t-a,b-t)$
+obliczamy
+\[
+ \int_a^{t-\varepsilon}\frac{\mathrm d\lambda_1(s)}{t-s}
+ +\int_{t+\varepsilon}^b\frac{\mathrm d\lambda_1(s)}{t-s}
+ =\log\frac{t-a}{b-t}.
+\]
+Otrzymujemy zatem skończoną wartość główną
+dla każdego $t\in(a,b)$ przez przejście
+z $\varepsilon\downarrow0$. Wartość główna jest
+inną operacją niż całka w definicji
+\ref{rc:def:kernel-operator}; dodatkowo wynik nie
+jest ograniczony na $(a,b)$.
+\end{przyklad}
+
+\section{Przestrzenie ważone i wybór miary}
+
+\begin{definicja}[Przestrzeń całkowalna z wagą]
+\label{rc:def:weighted-space}
+Dla $1\le p<\infty$ i mierzalnej funkcji
+$w:I\to(0,\infty)$ określonej prawie wszędzie
+przestrzeń $L^p(I,w\,\mathrm d\lambda_1)$
+ma normę
+\[
+ \|u\|_{p,w}=\left(\int_I |u(t)|^p w(t)\,
+                           \mathrm d\lambda_1(t)\right)^{1/p}.
+\]
+Waga w normie nie zmienia automatycznie miary
+w definicji operatora całkowego.
+\end{definicja}
+
+\begin{stwierdzenie}[Przeniesienie operatora ważonego]
+\label{rc:prop:weighted-conjugation}
+Niech $w>0$ prawie wszędzie i $1\le p<\infty$.
+Odwzorowanie $Uu=w^{1/p}u$ jest izometrycznym
+izomorfizmem z $L^p(I,w\,\mathrm d\lambda_1)$
+na $L^p(I,\lambda_1)$. Jeśli operator $T_K$ całkujący
+względem $\lambda_1$ jest dobrze określony
+na przestrzeni ważonej, to operator podobny $UT_KU^{-1}$
+jest określony jądrem
+\[
+ \widehat K(t,s)=w(t)^{1/p}K(t,s)w(s)^{-1/p}.
+\]
+Ograniczoność tych operatorów jest równoważna,
+a ich normy (gdy są ograniczone) są równe.
+\end{stwierdzenie}
+\begin{proof}
+Równość norm wynika z definicji normy ważonej,
+a odwzorowanie $g\mapsto w^{-1/p}g$ jest odwrotnością
+określoną prawie wszędzie i zachowuje normy.
+Dla $u=U^{-1}g$, przy każdym $t$ poza odpowiednimi
+zbiorami miary zero, mnożenie całki przez $w(t)^{1/p}$
+daje
+\[
+ (UT_KU^{-1}g)(t)=
+ \int_I \widehat K(t,s)g(s)\,\mathrm d\lambda_1(s).
+\]
+Mnożenie przez skończoną dodatnią liczbę nie zmienia
+bezwzględnej całkowalności, a z bijektywnej izometrii
+wynika równość norm operatorów.
+\end{proof}
+
+\begin{przyklad}[Waga w normie a waga w jądrze]
+\label{rc:ex:weighted-integrability}
+Na $I=(0,1)$ niech $w(t)=t^\beta$, gdzie
+$\beta>p-1$ i $1\le p<\infty$. Funkcja $u(t)=1/t$
+należy do $L^p(I,w\,\mathrm d\lambda_1)$, ponieważ
+\[
+ \int_0^1 |u(t)|^pw(t)\,\mathrm d\lambda_1(t)
+ =\frac{1}{\beta-p+1}.
+\]
+Ale nawet dla jądra stałego $K(t,s)=1$ całka
+$\int_0^1 u(s)\,\mathrm d\lambda_1(s)$ jest nieskończona.
+Całka z tym samym jądrem względem miary ważonej
+$w\,\mathrm d\lambda_1$ wynosi natomiast
+$\int_0^1 s^{\beta-1}\,\mathrm d\lambda_1(s)=1/\beta$,
+gdyż $\beta>0$.
+\end{przyklad}
+
+\paragraph{Powiązania.}
+Równania liniowe z jądrem typu Volterry mają dalsze
+własności wynikające z iteracji po trójkącie,
+a nie tylko z ogólnej teorii operatorów zwartych
+(opis podstawowego przykładu w
+\atlasref{OP-04::ex:op04-volterra}{OP-04}).
+Słabo osobliwe równania pierwszego rodzaju obejmują
+równanie Abela, którego warunek rozwiązywalności
+udowodniono w
+\atlasref{RU-06::rtpc:thm:abel-solvability}{RU-06}.
+Kolejne rozdziały rozwijają warunki ograniczoności,
+zwartości i rozwiązywalności. Algorytmy numeryczne
+oraz analizy ich błędu i kosztu pozostają poza tym tomem.

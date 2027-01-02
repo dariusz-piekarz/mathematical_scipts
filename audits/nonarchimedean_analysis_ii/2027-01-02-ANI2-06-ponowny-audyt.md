@@ -1,0 +1,3 @@
+# ANI2-06 — ponowny audyt dowodowy i językowy
+
+Blob bcd956dc55b70734df60137e939fa264a6736ff7; 14 dowodów, 2 przykładów. Sprawdzono generowanie sigma-algebr przez podziały kulowe, własności średnich, rzuty oraz warunkową wartość oczekiwaną, zbieżność normową i prawie wszędzie (z pełnym kanonicznym kryterium w P1-15), twierdzenia o różniczkowaniu i gęstości oraz odzyskiwanie pochodnej Radona–Nikodyma. Wzmocniono twierdzenie o dużych kulach: dokładna granica norm L^1 to moduł całki funkcji, z pełnym dowodem przez gęstość i kontrakcję. Ujednolicono terminologię podziałów i kul domkniętych. 71237 dokładnych kontroli PASS; kanon i kopia identyczne; dziewięć stron diagnostycznych sprawdzonych wizualnie bez przepełnień i brakujących znaków.

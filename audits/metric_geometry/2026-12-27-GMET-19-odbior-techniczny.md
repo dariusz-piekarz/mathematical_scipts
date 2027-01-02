@@ -1,0 +1,3 @@
+# GMET19 — odbiór techniczny
+
+Dokładne źródło produkcyjne c0509c4305aacf4e5c654a59da9bbaf3fe5df819, blob 3dca71b8c14ec33d1261ac4f537b122716f8c42c. Metric geometry 52030691623, canonical 52030691650, notation 52030691719, router1/3 52030691954, full app 52030691624 SUCCESS. Artefakt GMET-PDF 17944645973, ZIP SHA256 3717983cf67da2b6468d7bec77fd8cedf83b5d6f15edb388cb92998b5f1d7a53 zgodny z metadanymi. PDF SHA256 527a7220f6885f005c8930a201c8909a911ddfcb9e41831834b8c975444ce5ab, 117 stron, 365 linków wszystkie poprawne, 95 zakładek; strony fizyczne 112–117 wyrenderowane i obejrzane, log czysty. Bez częściowego PDF na polecenie użytkownika.

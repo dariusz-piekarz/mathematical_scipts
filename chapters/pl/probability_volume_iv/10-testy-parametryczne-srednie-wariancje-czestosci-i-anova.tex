@@ -26,23 +26,23 @@ ma rozkład t-Studenta z $n-1$ stopniami swobody, z wyjątkiem
 zdarzenia $S=0$, które ma prawdopodobieństwo zero.
 Tutaj $t_{\nu,q}$ oznacza kwantyl rzędu $q\in(0,1)$
 rozkładu t-Studenta z $\nu>0$ stopniami swobody.
-Dla $0<\alpha<1/2$ test dwustronny odrzucający dla
+Dla $0<\alpha<1$ test dwustronny odrzucający dla
 $|T|>t_{n-1,1-\alpha/2}$ ma poziom dokładnie $\alpha$,
 a jednostronny dla $T>t_{n-1,1-\alpha}$ również ma
 poziom dokładnie $\alpha$ przy $H_0:\mu\le\mu_0$.
 \end{twierdzenie}
 \begin{proof}
-Z rozkładu próby normalnej wyprowadzonego w
-rozdziale~\ref{ch:statystyki} mamy
+Z twierdzenia~\ref{thm:normal-sampling} o rozkładzie próby normalnej mamy
 $Z=\sqrt n(\bar X-\mu)/\sigma\sim\Normal(0,1)$ oraz
 $V=(n-1)S^2/\sigma^2\sim\chi^2_{n-1}$, przy czym
 $Z$ i $V$ są niezależne. Pod $H_0$ statystyka $T$ jest
 równa $Z/\sqrt{V/(n-1)}$, co definiuje rozkład t-Studenta.
-Dla alternatywy jednostronnej przy $\mu\le\mu_0$
-rozkład $T$ jest przesunięty przez niedodatni składnik
-$\sqrt n(\mu-\mu_0)/\sigma$ w liczniku, przy zachowanej
-niezależności mianownika. Stąd prawdopodobieństwo przekroczenia
-ustalonego dodatniego progu jest największe przy $\mu=\mu_0$.
+Dla hipotezy jednostronnej przy $\mu\le\mu_0$
+$T=(Z+d)/\sqrt{V/(n-1)}$, gdzie $d=\sqrt n(\mu-\mu_0)/\sigma\le0$.
+Na wspólnej przestrzeni z tym samym $Z,V$ mianownik jest dodatni
+prawie na pewno, więc punktowo $T\le Z/\sqrt{V/(n-1)}$;
+prawdopodobieństwo przekroczenia dowolnego ustalonego progu
+nie jest większe od wartości dla $d=0$.
 Symetria i ciągłość rozkładu t zapewniają dokładny poziom
 dla obu reguł.
 \end{proof}
@@ -60,8 +60,8 @@ próby.
 \end{uwaga}
 
 \begin{stwierdzenie}[Przedział dokładny dla średniej normalnej]
-Pod założeniami twierdzenia~\ref{thm:one-sample-t}
-przedział losowy
+Pod założeniami modelu z twierdzenia~\ref{thm:one-sample-t},
+dla $0<\alpha<1$ przedział losowy
 \[
  \left[\bar X-t_{n-1,1-\alpha/2}\frac S{\sqrt n},\;
  \bar X+t_{n-1,1-\alpha/2}\frac S{\sqrt n}\right]
@@ -80,6 +80,8 @@ zapewnia prawdopodobieństwo $1-\alpha$.
 Niech pary $(X_i,Y_i)$, $i=1,\ldots,n$, będą niezależne
 między jednostkami, a różnice $D_i=X_i-Y_i$ mają wspólny
 rozkład $\Normal(\delta,\tau^2)$ z $\tau>0$ i $n\ge2$.
+Oznaczmy $\bar D=n^{-1}\sum_iD_i$ i
+$S_D^2=(n-1)^{-1}\sum_i(D_i-\bar D)^2$.
 Wtedy przy $H_0:\delta=0$ statystyka
 $T_D=\sqrt n\bar D/S_D$ ma dokładnie rozkład $t_{n-1}$.
 Nie wymagamy niezależności $X_i$ i $Y_i$ wewnątrz pary.
@@ -90,7 +92,7 @@ bezpośrednie zastosowanie twierdzenia~\ref{thm:one-sample-t}
 do obserwacji $D_1,\ldots,D_n$.
 \end{proof}
 
-\begin{zadanie}[Przed i po zmianie procedury]
+\begin{przyklad}[Przed i po zmianie procedury]
 Dla ośmiu osób wyniki przed zmianą wynoszą
 $54,58,57,60,56,55,61,59$, a po zmianie
 $51,56,53,57,55,53,56,57$. Czy średnia różnica jest dodatnia?
@@ -103,7 +105,7 @@ wartość p jest około $0{,}00051$; w zaplanowanym teście
 jednostronnym na spadek wyniku po interwencji jest około
 $0{,}00025$. To jednak nie dowodzi przyczynowości, jeżeli
 dane nie pochodzą z odpowiednio zaprojektowanego eksperymentu.
-\end{zadanie}
+\end{przyklad}
 
 \section{Dwie niezależne grupy: Student czy Welch?}
 \begin{twierdzenie}[Dwie średnie przy wspólnej wariancji]
@@ -123,7 +125,7 @@ Pod $H_0:\mu_X-\mu_Y=\delta_0$ zachodzi
 Ponieważ próby są niezależne,
 $Z=[(\bar X-\bar Y)-(\mu_X-\mu_Y)]/
 [\sigma\sqrt{1/n+1/m}]$ ma rozkład $\Normal(0,1)$.
-Dla każdej próby z osobna resztowa suma kwadratów podzielona
+Z twierdzenia~\ref{thm:normal-sampling} dla każdej próby z osobna resztowa suma kwadratów podzielona
 przez $\sigma^2$ jest zmienną $\chi^2$ o odpowiednio
 $n-1$ i $m-1$ stopniach swobody; obie są niezależne
 między sobą i od obu średnich. Ich suma
@@ -148,10 +150,84 @@ przybliżenie liczby stopni swobody Satterthwaite'a.
 Nie jest to twierdzenie o dokładnym rozkładzie t przy
 nierównych wariancjach, nawet jeśli obie próby są normalne.
 
-\begin{zadanie}[Dwie technologie produkcji]\label{zad:welch-case}
+
+\begin{stwierdzenie}[Momentowe przybliżenie Satterthwaite'a]
+Niech obie próby będą niezależne, normalne, o liczebnościach
+$n,m\ge2$ i wariancjach $\sigma_X^2,\sigma_Y^2>0$.
+Przy hipotezie $\mu_X-\mu_Y=\delta_0$ zapiszmy
+$a=\sigma_X^2/n$, $b=\sigma_Y^2/m$ oraz
+$W=S_X^2/n+S_Y^2/m$. Wówczas $T_W=Z/\sqrt{W/(a+b)}$,
+gdzie $Z\sim\Normal(0,1)$ jest niezależna od $W$.
+Zastępując rozkład $W$ rozkładem $(a+b)V/\nu$,
+$V\sim\chi^2_\nu$, i dopasowując pierwsze dwa momenty,
+otrzymujemy
+\[
+ \nu=\frac{(a+b)^2}{a^2/(n-1)+b^2/(m-1)}.
+\]
+Po podstawieniu estymatorów wariancji jest to podana
+poprzednio liczba stopni swobody Welcha--Satterthwaite'a.
+\end{stwierdzenie}
+\begin{proof}
+Licznik statystyki przy $H_0$ jest normalny o średniej zero
+i wariancji $a+b$, a z niezależności średnich od wariancji
+próbnej jest niezależny od $W$.
+Niech $U_X=(n-1)S_X^2/\sigma_X^2$ i
+$U_Y=(m-1)S_Y^2/\sigma_Y^2$. Są niezależne o rozkładach
+$\chi^2_{n-1}$ i $\chi^2_{m-1}$, a więc
+\[
+ W=\frac{a}{n-1}U_X+\frac{b}{m-1}U_Y,qquad
+ \E W=a+b,\quad
+ \Var W=2\left(\frac{a^2}{n-1}+\frac{b^2}{m-1}\right).
+\]
+Dla $V\sim\chi^2_\nu$ mamy $\E V=\nu$ i
+$\Var V=2\nu$, również dla niecałkowitego $\nu>0$
+z rozkładu gamma. Dopasowanie wariancji po dopasowaniu
+średniej daje wzór na $\nu$.
+Gdy $a/(n-1)=b/(m-1)$, dokładnie
+$W/(a+b)=(U_X+U_Y)/(n+m-2)$, więc $T_W$ ma rzeczywiście
+rozkład $t_{n+m-2}$. W ogólności oba momenty nie wyznaczają
+rozkładu $W$; ponadto po podstawieniu wariancji z próby
+$\nu$ staje się losowa. Z tych powodów przybliżenia nie
+należy utożsamiać z dokładnym rozkładem statystyki.
+\end{proof}
+
+\begin{twierdzenie}[Asymptotyczny test Welcha bez normalności]
+Niech $X_i$ i $Y_j$ będą dwiema niezależnymi próbami iid
+(o rozkładach niekoniecznie jednakowych), ze skończonymi
+średnimi i wariancjami $0<\sigma_X^2,\sigma_Y^2<\infty$.
+Jeżeli $n,m\to\infty$ oraz $n/(n+m)\to\rho\in(0,1)$,
+to pod hipotezą $\mu_X-\mu_Y=\delta_0$
+$T_W\xrightarrow{d}\Normal(0,1)$.
+\end{twierdzenie}
+\begin{proof}
+Z centralnego twierdzenia granicznego
+$\sqrt n(\bar X-\mu_X)$ i $\sqrt m(\bar Y-\mu_Y)$
+zbiegają do rozkładów normalnych o wariancjach
+$\sigma_X^2$ i $\sigma_Y^2$. Niezależność prób zapewnia
+łączną zbieżność do niezależnych zmiennych normalnych
+(iloczyn funkcji charakterystycznych).
+Dla $N=n+m$ mamy
+\[
+ \sqrt N\bigl((\bar X-\bar Y)-(\mu_X-\mu_Y)\bigr)
+ =\sqrt{N/n}\sqrt n(\bar X-\mu_X)
+ -\sqrt{N/m}\sqrt m(\bar Y-\mu_Y),
+\]
+więc z twierdzenia Slutsky'ego granica ma wariancję
+$v=\sigma_X^2/\rho+\sigma_Y^2/(1-\rho)>0$.
+Mocne prawo wielkich liczb stosowane do $X_i$ i $X_i^2$
+daje $S_X^2=\frac n{n-1}(n^{-1}\sum_iX_i^2-\bar X^2)
+\to\sigma_X^2$ prawie na pewno; analogicznie dla $Y_j$.
+Stąd $N(S_X^2/n+S_Y^2/m)\xrightarrow{P}v$.
+Po podzieleniu licznika przez pierwiastek mianownika
+stosujemy ponownie twierdzenie Slutsky'ego.
+Na zdarzeniu, gdy mianownik jest zerowy, określamy statystykę
+dowolnie, gdyż prawdopodobieństwo tego zdarzenia dąży do zera.
+\end{proof}
+
+\begin{przyklad}[Dwie technologie produkcji]\label{zad:welch-case}
 Czasy obróbki w technologii A to
-$18,19,20,19,21,20,18,22$; w technologii B:
-$22,23,21,24,22,25,23,24$. Porównaj średnie.
+$18$, $19$, $20$, $19$, $21$, $20$, $18$, $22$; w technologii B:
+$22$, $23$, $21$, $24$, $22$, $25$, $23$, $24$. Porównaj średnie.
 \par\emph{Rozwiązanie.} Mamy $n=m=8$,
 $\bar x=19{,}625$, $\bar y=23$, $s_X^2\approx1{,}9821$,
 $s_Y^2\approx1{,}7143$. Statystyka Welcha wynosi
@@ -162,7 +238,7 @@ zbliżony wynik, ale to \emph{nie dowodzi}, że w dowolnym
 niezrównoważonym badaniu obie procedury są równoważne.
 Do raportu należy dołączyć różnicę średnich
 $\bar x-\bar y=-3{,}375$ i jej przedział ufności.
-\end{zadanie}
+\end{przyklad}
 
 \begin{uwaga}[Nie wybieramy testu wyłącznie przez pretest wariancji]
 Procedura „najpierw test równości wariancji, potem Student lub
@@ -178,7 +254,7 @@ sam Welch nie usuwa wszystkich tych problemów.
 \section{Testy wariancji i kiedy nie należy ich używać}
 \begin{twierdzenie}[Test chi-kwadrat jednej wariancji]
 Niech $X_i\iid\Normal(\mu,\sigma^2)$, $n\ge2$,
-$\mu\in\R$ nieznana i $\sigma>0$. Niech $v_0>0$. Pod $H_0:\sigma^2=v_0$
+$\mu\in\R$ nieznana i $\sigma>0$. Niech $v_0>0$ i $0<\alpha<1$. Pod $H_0:\sigma^2=v_0$
 statystyka $Q=(n-1)S^2/v_0$ ma rozkład
 $\chi^2_{n-1}$. Dwustronny test odrzuca dla
 $Q<\chi^2_{n-1,\alpha/2}$ lub
@@ -186,9 +262,12 @@ $Q>\chi^2_{n-1,1-\alpha/2}$, gdzie dolne i górne
 kwantyle odpowiadają rozkładowi $\chi^2$.
 \end{twierdzenie}
 \begin{proof}
-Wynik o rozkładzie sumy kwadratów scentrowanej próby
+Wynik o rozkładzie sumy kwadratów wycentrowanej próby
 normalnej został udowodniony w rozdziale~\ref{ch:statystyki}.
 Pod hipotezą zerową podstawiamy $\sigma^2=v_0$.
+Rozkład $\chi^2_{n-1}$ jest ciągły i dolny oraz górny
+ogon poza podanymi kwantylami mają prawdopodobieństwa
+$\alpha/2$; są rozłączne, więc poziom testu jest dokładnie $\alpha$.
 \end{proof}
 
 \begin{twierdzenie}[Test F równości dwóch wariancji]
@@ -205,10 +284,13 @@ $V=(m-1)S_Y^2/\sigma_Y^2\sim\chi^2_{m-1}$ są
 niezależne. Pod $H_0$ zachodzi
 $F=[U/(n-1)]/[V/(m-1)]$, co z definicji daje
 rozkład Fishera--Snedecora.
+Dla dowolnego $0<\alpha<1$ reguła odrzucenia dla
+$F<F_{n-1,m-1,\alpha/2}$ lub $F>F_{n-1,m-1,1-\alpha/2}$
+ma dokładny poziom $\alpha$ z ciągłości rozkładu.
 \end{proof}
 
 Rozkład dokładny jest tutaj konsekwencją normalności.
-W praktyce test F jest bardzo wrażliwy na jej naruszenie.
+W praktyce test Fishera--Snedecora jest bardzo wrażliwy na jej naruszenie.
 Jeśli zadaniem jest sprawdzenie założenia jednorodności
 rozproszenia w wielu grupach, często używa się procedur
 Levene'a, Browna--Forsythe'a lub Flignera--Killeena.
@@ -256,7 +338,7 @@ Pozostałe dwa składniki są dokładnie $SS_W$ i $SS_B$.
 
 \begin{twierdzenie}[Dokładny rozkład statystyki ANOVA]
 \label{thm:anova-f}
-W modelu jednoczynnikowej ANOVA pod $H_0$ zmienne
+W modelu jednoczynnikowej ANOVA dla $0<\alpha<1$, pod $H_0$ zmienne
 $SS_B/\sigma^2$ i $SS_W/\sigma^2$ są niezależne,
 a ich rozkłady wynoszą odpowiednio $\chi^2_{k-1}$
 oraz $\chi^2_{N-k}$. W konsekwencji
@@ -297,7 +379,74 @@ Iloraz niezależnych średnich takich sum ma z definicji
 rozkład $F_{k-1,N-k}$.
 \end{proof}
 
-\begin{zadanie}[Trzy metody produkcji]\label{zad:anova-three}
+
+\begin{twierdzenie}[Dokładna moc ANOVA i niecentralny rozkład F]
+Niech $\bar\mu=N^{-1}\sum_jn_j\mu_j$. W modelu
+jednoczynnikowym z dowolnymi średnimi $\mu_j$ zachodzi
+\[
+ \frac{SS_B}{\sigma^2}\sim\chi^2_{k-1}(\lambda),
+ \qquad \lambda=\frac{1}{\sigma^2}\sum_jn_j(\mu_j-\bar\mu)^2,
+ \qquad \frac{SS_W}{\sigma^2}\sim\chi^2_{N-k},
+\]
+i obie zmienne są niezależne. Symbol $\chi^2_r(\lambda)$
+oznacza rozkład $\sum_{i=1}^r(Z_i+a_i)^2$, gdzie
+$Z_i\iid\Normal(0,1)$ i $\sum_i a_i^2=\lambda$.
+Rozkład statystyki $F$ to niecentralny rozkład
+$F_{k-1,N-k}(\lambda)$, iloraz niezależnych zmiennych
+$\chi^2_{k-1}(\lambda)/(k-1)$ i $\chi^2_{N-k}/(N-k)$.
+Moc testu wynosi więc
+$P(F_{k-1,N-k}(\lambda)>F_{k-1,N-k,1-\alpha})$,
+gdzie po prawej próg pochodzi z rozkładu centralnego.
+\end{twierdzenie}
+\begin{proof}
+Niech $m\in G$ będzie wektorem o wartości $\mu_j$ w grupie $j$,
+zatem $Y=m+\varepsilon$. Ponieważ $m\in G$,
+$(I_N-P_G)m=0$, a $(P_G-P_0)m=m-\bar\mu\mathbf1$.
+Rozkładamy $\R^N$ na trzy wzajemnie ortogonalne podprzestrzenie:
+$\operatorname{span}\{\mathbf1\}$, $G\cap\mathbf1^\perp$
+i $G^\perp$. W odpowiadającej im bazie ortonormalnej
+wektor $\varepsilon/\sigma$ ma niezależne współrzędne standardowo
+normalne, więc niezależność rzutów i obu sum kwadratów
+pozostaje prawdziwa dla dowolnych średnich.
+W drugiej podprzestrzeni współrzędne deterministycznego
+przesunięcia mają sumę kwadratów
+$\|m-\bar\mu\mathbf1\|^2/\sigma^2=\lambda$;
+w trzeciej przesunięcie jest zerowe. Z definicji otrzymujemy
+rozkłady podane w tezie.
+Rozkład niecentralny zależy tylko od normy przesunięcia,
+bo ortogonalne odwzorowanie przenoszące jedno przesunięcie
+w drugie o tej samej normie nie zmienia rozkładu standardowego
+wektora normalnego ani jego normy.
+\end{proof}
+
+\begin{twierdzenie}[Dokładny test kontrastu średnich]
+Niech $c_1,\ldots,c_k\in\R$, $\sum_j c_j=0$ i
+$\sum_jc_j^2>0$. Estymandem jest kontrast
+$L=\sum_jc_j\mu_j$, a estymatorem $\widehat L=\sum_jc_j\bar Y_j$.
+W modelu ANOVA dla dowolnego $L_0\in\R$, pod hipotezą $L=L_0$,
+\[
+ T_L=\frac{\widehat L-L_0}
+ {\sqrt{MS_W\sum_j c_j^2/n_j}}\sim t_{N-k}.
+\]
+Ponadto dla $0<\alpha<1$ przedział
+$\widehat L\pm t_{N-k,1-\alpha/2}\sqrt{MS_W\sum_j c_j^2/n_j}$
+ma dokładne prawdopodobieństwo pokrycia $1-\alpha$.
+\end{twierdzenie}
+\begin{proof}
+Średnie grupowe są niezależnymi zmiennymi normalnymi
+o średnich $\mu_j$ i wariancjach $\sigma^2/n_j$,
+więc $\widehat L$ jest normalna o średniej $L$ i wariancji
+$\sigma^2\sum_jc_j^2/n_j>0$. Wektor średnich jest
+funkcją rzutu $P_GY$ niezależnego od $(I_N-P_G)Y$; argument
+ortogonalny z poprzedniego twierdzenia pokazuje to także
+dla nierównych średnich. Zatem standaryzowany licznik
+jest niezależny od $SS_W/\sigma^2\sim\chi^2_{N-k}$.
+Pod hipotezą $L=L_0$ iloraz ma rozkład t-Studenta.
+Podstawiając $L_0=L$ i odwracając dwustronną nierówność
+w statystyce, dostajemy podany przedział.
+\end{proof}
+
+\begin{przyklad}[Trzy metody produkcji]\label{zad:anova-three}
 Dla trzech niezależnych grup po osiem obserwacji mamy:
 $A=(18,19,20,19,21,20,18,22)$,
 $B=(22,23,21,24,22,25,23,24)$ i
@@ -316,13 +465,19 @@ konwencjonalnych poziomach istotności. Samo ANOVA nie
 wskazuje jednak, \emph{które} pary średnich się różnią.
 Na podstawie testu zbiorczego nie wolno też bez dodatkowej
 procedury deklarować istotności wszystkich trzech porównań.
-\end{zadanie}
+\end{przyklad}
 
 \begin{uwaga}[Wielkość efektu a estymator poprawiony]
 W jednoczynnikowej ANOVA miara $\eta^2=SS_B/(SS_B+SS_W)$
-jest prostym opisem danych, lecz ma dodatnią skłonność do
-zawyżania udziału wariancji w małych próbach, także gdy
-wszystkie średnie populacyjne są równe. Często raportuje się
+jest prostym opisem danych, lecz przy równych średnich
+ma dodatnią wartość oczekiwaną. Istotnie, pod $H_0$
+$\eta^2$ ma rozkład $\sum_{i=1}^{k-1}Z_i^2/\sum_{i=1}^{N-1}Z_i^2$,
+gdzie $Z_i$ są iid standardowo normalne, na mocy
+twierdzenia~\ref{thm:anova-f}. Z wymienności wszystkie
+zmienne $Z_i^2/\sum_{l=1}^{N-1}Z_l^2$ mają tę samą
+wartość oczekiwaną; ich suma jest równa $1$ prawie na pewno,
+więc każda ma wartość oczekiwaną $1/(N-1)$. Stąd
+$\E_{H_0}\eta^2=(k-1)/(N-1)>0$ mimo braku różnic średnich. Często raportuje się
 również miarę $\omega^2$, zdefiniowaną (przed ewentualnym
 obcięciem ujemnego wyniku do zera) przez
 \[
@@ -382,7 +537,7 @@ jednostkowym $Z_i\in\R^m$ o rozkładzie
 $P(Z_i=e_j)=p_j$. Mamy
 $\E Z_i=p=(p_1,\ldots,p_m)^{\mathsf T}$ oraz
 $\Cov(Z_i)=\diag(p)-pp^{\mathsf T}$.
-Z wielowymiarowego CLT
+Z wielowymiarowego centralnego twierdzenia granicznego
 $\sqrt n(N/n-p)\xrightarrow{d}\Normal_m(0,
 \diag(p)-pp^{\mathsf T})$.
 Niech $D=\diag(p)$ i $u=(\sqrt{p_1},\ldots,\sqrt{p_m})$.
@@ -398,11 +553,90 @@ niezależnych zmiennych $\Normal(0,1)$, czyli
 $\chi^2_{m-1}$.
 \end{proof}
 
+
+\begin{twierdzenie}[Statystyka Pearsona z oszacowanym parametrem]
+\label{thm:rp4-10-pearson-fitted}
+Niech $p(\theta)=(p_1(\theta),\ldots,p_m(\theta))^{\mathsf T}$
+będzie wektorem dodatnich prawdopodobieństw kategorii,
+$\sum_jp_j(\theta)=1$, dla $\theta$ z otwartego podzbioru
+$\R^d$, $1\le d<m-1$. Załóżmy, że $p$ jest klasy $C^2$
+w otoczeniu prawdziwego $\theta_0$, macierz
+$J=Dp(\theta_0)\in\R^{m\times d}$ ma rząd $d$,
+a mierzalny estymator największej wiarygodności
+$\widehat\theta_n$ o wartościach w przestrzeni parametrów jest zgodny i z prawdopodobieństwem
+dążącym do jedności spełnia równanie score w tym otoczeniu.
+Pod $H_0$, gdy obserwowane zliczenia mają rozkład wielomianowy
+z wektorem $p(\theta_0)$,
+\[
+ \sum_{j=1}^m\frac{(N_j-np_j(\widehat\theta_n))^2}
+ {np_j(\widehat\theta_n)}\xrightarrow{d}\chi^2_{m-1-d}.
+\]
+\end{twierdzenie}
+\begin{proof}
+Niech $q_n=(N_1/n,\ldots,N_m/n)^{\mathsf T}$,
+$p_0=p(\theta_0)$, $D=\diag(p_0)$ oraz
+$u=(\sqrt{p_{0,1}},\ldots,\sqrt{p_{0,m}})^{\mathsf T}$.
+Z wielowymiarowego centralnego twierdzenia granicznego
+(z rachunku w dowodzie twierdzenia~\ref{thm:pearson-chi-square}) wynika
+$Z_n=\sqrt nD^{-1/2}(q_n-p_0)\xrightarrow{d}
+\Normal_m(0,P)$, gdzie $P=I_m-uu^{\mathsf T}$.
+Niech $B=D^{-1/2}J$. Różniczkując $\sum_jp_j(\theta)=1$,
+dostajemy $\mathbf1^{\mathsf T}J=0$, a więc
+$u^{\mathsf T}B=0$. Macierz $B^{\mathsf T}B$ jest dodatnio
+określona dzięki pełnemu rzędowi $J$.
+
+Zapiszmy score podzielone przez $n$ jako
+$\Psi_n(\theta)=\sum_j q_{n,j}\nabla\log p_j(\theta)$.
+W punkcie $\theta_0$ mamy
+$\sqrt n\Psi_n(\theta_0)=J^{\mathsf T}D^{-1/2}Z_n=B^{\mathsf T}Z_n$,
+ponieważ $J^{\mathsf T}\mathbf1=0$.
+Na dostatecznie małej zwartej kuli wokół $\theta_0$
+wszystkie $p_j$ są ograniczone od dołu przez dodatnią liczbę,
+a hesjany $D^2\log p_j$ są ciągłe i ograniczone.
+Z mocnego prawa wielkich liczb $q_n\to p_0$ prawie na pewno,
+więc $D\Psi_n(\theta)$ zbiega jednostajnie na tej kuli
+do $H(\theta)=\sum_j p_{0,j}D^2\log p_j(\theta)$.
+W punkcie $\theta_0$ obliczamy
+\[
+ H(\theta_0)=\sum_jD^2p_j(\theta_0)
+ -\sum_j\frac{\nabla p_j(\theta_0)\nabla p_j(\theta_0)^{\mathsf T}}{p_{0,j}}
+ =-B^{\mathsf T}B,
+\]
+gdyż pierwsza suma jest hesjanem stałej funkcji $1$.
+Rozwinięcie równania estymacyjnego z
+twierdzenia~\ref{thm:m-est-normality}, z jego postacią liniową
+w dowodzie, daje
+\[
+ \sqrt n(\widehat\theta_n-\theta_0)
+ =(B^{\mathsf T}B)^{-1}B^{\mathsf T}Z_n+o_P(1).
+\]
+Różniczkowalność $p$ i ciasność lewej strony dają
+\[
+ \sqrt nD^{-1/2}(q_n-p(\widehat\theta_n))
+ =\bigl[I_m-B(B^{\mathsf T}B)^{-1}B^{\mathsf T}\bigr] Z_n+o_P(1).
+\]
+Macierz $Q=B(B^{\mathsf T}B)^{-1}B^{\mathsf T}$ jest rzutem
+ortogonalnym na $d$-wymiarową przestrzeń kolumn $B$ zawartą
+w $u^\perp$. Mamy $PQ=QP=Q$, więc
+$(I_m-Q)P(I_m-Q)=P-Q$ jest rzutem ortogonalnym o rzędzie
+$m-1-d$. Zatem wektor po lewej zbiega do rozkładu normalnego
+o tej macierzy kowariancji. Zgodność i dodatniość $p_{0,j}$
+dają $\diag(p(\widehat\theta_n))^{-1/2}\xrightarrow{P}D^{-1/2}$.
+Przejście od stałego $D$ do macierzy z estymatorem zmienia
+ten wektor o $o_P(1)$: każdy czynnik ilorazu pierwiastków
+$\sqrt{p_{0,j}/p_j(\widehat\theta_n)}$ dąży do $1$, a wektor
+jest ciasny. Kwadrat normy wektora granicznego jest sumą
+kwadratów $m-1-d$ niezależnych standardowych normalnych,
+co dowodzi tezy.
+\end{proof}
+
 \begin{uwaga}[Estymowane prawdopodobieństwa i małe liczebności]
-Powyższe twierdzenie dotyczy \emph{ustalonych}, znanych
-wartości $p_j$ pod $H_0$. Jeśli estymujemy parametry z tej
-samej próby, liczba stopni swobody może się zmienić; wymaga
-to osobnej analizy regularności i rzędu modelu.
+Twierdzenie~\ref{thm:pearson-chi-square} dotyczy znanych
+$p_j$. Twierdzenie~\ref{thm:rp4-10-pearson-fitted} dotyczy
+regularnego modelu z estymowanymi parametrami. Przy utracie
+rzędu, niezgodności estymatora, zerowych prawdopodobieństwach
+lub parametrze brzegowym nie wolno mechanicznie odejmować
+liczby parametrów od liczby stopni swobody.
 Gdy oczekiwane liczebności $np_j$ są małe, asymptotyczne
 przybliżenie może być niedokładne. Reguła typu
 „wszystkie oczekiwane liczebności co najmniej 5” jest
@@ -494,7 +728,7 @@ Wynik tego programu jest aproksymacją Satterthwaite'a,
 a nie dokładnym rozkładem t przy nierównych wariancjach.
 
 \section{Studium decyzyjne: od wyniku testu do zalecenia}
-Rozważmy ponownie trzy technologie z zadania~\ref{zad:anova-three}.
+Rozważmy ponownie trzy technologie z przykładu~\ref{zad:anova-three}.
 Wynik ANOVA daje bardzo mocne świadectwo przeciw hipotezie
 jednakowych średnich, ale sam nie określa najlepszej decyzji.
 Przed wyborem technologii należy odpowiedzieć na następujące

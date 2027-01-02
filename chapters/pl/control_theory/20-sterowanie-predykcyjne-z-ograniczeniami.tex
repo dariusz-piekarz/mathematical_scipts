@@ -1,0 +1,796 @@
+\chapter{Sterowanie predykcyjne z ograniczeniami}
+\label{ch:ts20-mpc}
+\index{sterowanie!predykcyjne}
+\index{MPC}
+\index{dopuszczalność rekurencyjna}
+\index{zbiór końcowy}
+
+\noindent\textbf{Cel rozdziału.}
+W sterowaniu predykcyjnym (ang. \emph{model predictive control},
+MPC) rozwiązujemy problem optymalny na skończonym
+horyzoncie dla aktualnego stanu, stosujemy tylko
+pierwsze wyznaczone sterowanie, a potem powtarzamy
+obliczenie. Wykorzystamy zbiory osiągalne z
+Rozdziału~\ref{ch:ts15-constrained} i funkcje wartości
+z Rozdziału~\ref{ch:ts19-hjb}, by rozliczyć
+dopuszczalność kolejnych problemów oraz stabilność
+układu. Rozważamy model nominalny, bez zakłóceń
+i błędów modelowania.
+
+\section{Skończony problem optymalny}
+\label{sec:ts20-problem}
+
+Niech \(A\in\mathbb R^{n\times n}\),
+\(B\in\mathbb R^{n\times m}\), \(n,m\ge1\),
+oraz
+\[
+ x_{i+1}=Ax_i+Bu_i .
+\]
+Zakładamy, że \(X\subset\mathbb R^n\) jest domkniętym
+wypukłym zbiorem dopuszczalnych stanów,
+\(U\subset\mathbb R^m\) zwartym wypukłym zbiorem
+dopuszczalnych sterowań, a
+\(X_f\subset X\) domkniętym wypukłym zbiorem
+końcowym. Wszystkie są niepuste.
+Macierze kosztu \(Q,F\in\mathbb R^{n\times n}\)
+i \(R\in\mathbb R^{m\times m}\) są symetryczne,
+\(Q,F\ge0\), \(R>0\).
+Koszt etapowy i końcowy zapisujemy jako
+\[
+ \ell(x,u)=x^TQx+u^TRu,\qquad V_f(x)=x^TFx.
+\]
+
+\begin{definicja}[Problem predykcyjny na horyzoncie \(N\)]
+\label{def:ts20-problem}
+Dla ustalonej liczby kroków \(N\ge1\) i aktualnego
+stanu \(x\in\mathbb R^n\) definiujemy zbiór
+\(\mathcal U_N(x)\subset U^N\) dopuszczalnych
+ciągów \(\mathbf u=(u_0,\ldots,u_{N-1})\)
+takich, że przewidywana trajektoria
+\(x_0=x\), \(x_{i+1}=Ax_i+Bu_i\) spełnia
+\[
+ x_i\in X\quad(0\le i<N),\qquad x_N\in X_f .
+\]
+Dziedzina dopuszczalności to
+\[
+ \mathcal X_N=\{x\in\mathbb R^n:\mathcal U_N(x)\ne\varnothing\}.
+\]
+Dla \(x\in\mathcal X_N\) definiujemy funkcję wartości
+\[
+ V_N(x)=\inf_{\mathbf u\in\mathcal U_N(x)}
+       \left(\sum_{i=0}^{N-1}\ell(x_i,u_i)+V_f(x_N)\right).
+\]
+Poza \(\mathcal X_N\) przyjmujemy \(V_N(x)=+\infty\).
+\end{definicja}
+
+Warunek \(x_N\in X_f\subset X\) zawiera też
+ograniczenie końcowego stanu. Indeksy \(i=0,\ldots,N\)
+oznaczają kroki przewidywane od aktualnej chwili,
+nie rzeczywisty czas całej realizacji regulatora.
+Zbiory \(\mathcal X_N\) mogą być puste, jeśli
+ograniczenia nie dopuszczają żadnego przebiegu.
+
+\begin{twierdzenie}[Istnienie i jednoznaczność rozwiązania MPC]
+\label{thm:ts20-existence}
+Dla każdego \(x\in\mathcal X_N\) problem z
+Definicji~\ref{def:ts20-problem} ma dokładnie jeden
+optymalny ciąg \(\mathbf u^*(x)\),
+a \(V_N(x)\) jest skończona i nieujemna.
+Dziedzina \(\mathcal X_N\) jest domknięta i wypukła;
+jeżeli \(X\) jest zwarty, także \(\mathcal X_N\)
+jest zwarta.
+\end{twierdzenie}
+\begin{proof}
+Dla ustalonego \(x\) wszystkie przewidywane stany
+są funkcjami afinicznymi zmiennych \((x,\mathbf u)\):
+\[
+ x_i=A^ix+\sum_{j=0}^{i-1}A^{i-1-j}Bu_j .
+\]
+Zatem ograniczenia stanu i końca, jako przeciwobrazy
+zbiorów domkniętych przez te odwzorowania, dają
+domknięty podzbiór zwartego \(U^N\).
+Dla \(x\in\mathcal X_N\) zbiór ten jest niepusty,
+więc ciągły koszt osiąga minimum.
+Ograniczenia są wypukłe, a funkcje
+\(\mathbf u\mapsto x_i^TQx_i\) i
+\(\mathbf u\mapsto x_N^TFx_N\) są wypukłe
+(jako formy nieujemnie określone złożone z
+odwzorowaniami afinicznymi).
+Suma \(\sum u_i^TRu_i\) jest ściśle wypukła na
+\(\mathbb R^{Nm}\), ponieważ \(R>0\).
+Łączny koszt jest zatem ściśle wypukły, więc na
+wypukłym zbiorze dopuszczalnym ma co najwyżej
+jeden minimizator.
+
+Zbiór dopuszczalnych par \((x,\mathbf u)\)
+jest wypukły, a jego rzut na pierwszą współrzędną
+to \(\mathcal X_N\), które jest więc wypukłe.
+Dla domkniętości weźmy zbieżny ciąg
+\(x^{(j)}\to x\), \(x^{(j)}\in\mathcal X_N\).
+Wybieramy dopuszczalny ciąg \(\mathbf u^{(j)}\)
+dla każdej z tych wartości.
+Ze zwartości \(U^N\) podciąg tych ciągów
+zbiega do \(\mathbf u\in U^N\).
+Przewidywane stany zbiegają dzięki ciągłości
+odwzorowań afinicznych, a ograniczenia stanu
+i końca pozostają prawdziwe przez domkniętość.
+Zatem \(x\in\mathcal X_N\).
+Jeżeli \(X\) jest zwarty, mamy
+\(\mathcal X_N\subset X\) i domkniętość, więc zwartość.
+\end{proof}
+
+\begin{stwierdzenie}[Wypukłość i dolna półciągłość wartości MPC]
+\label{prop:ts20-value}
+Funkcja \(V_N:\mathbb R^n\to[0,+\infty]\)
+jest wypukła i dolnie półciągła. Na wnętrzu
+\(\mathcal X_N\) (jeżeli jest niepuste) jest
+lokalnie lipschitzowska.
+\end{stwierdzenie}
+\begin{proof}
+Dla dwóch dopuszczalnych stanów \(x,y\)
+weźmy ich optymalne ciągi sterowań.
+Każda kombinacja wypukła par
+\((x,\mathbf u^*(x))\) i \((y,\mathbf u^*(y))\)
+jest dopuszczalna z uwagi na wypukłość ograniczeń.
+Koszt jest wypukły względem całej pary (formy
+nieujemnie określone argumentów afinicznych).
+Stąd wartość dla stanu pośredniego nie przekracza
+kombinacji wypukłej obu wartości optymalnych.
+Daje to wypukłość również po rozszerzeniu
+wartością \(+\infty\) poza dziedziną.
+
+Dla \(x^{(j)}\to x\), jeżeli dolna granica
+\(V_N(x^{(j)})\) jest nieskończona, nierówność
+dolnej półciągłości jest oczywista.
+W przeciwnym razie wybieramy podciąg skończonych
+wartości zbiegający do dolnej granicy i odpowiadające
+optima. Zwartość \(U^N\) i domkniętość ograniczeń
+pozwalają, jak w poprzednim dowodzie, znaleźć
+graniczny dopuszczalny ciąg w stanie \(x\).
+Ciągłość kosztu daje jego wartość równą dolnej
+granicy, a wartość optymalna w \(x\) jest od niej
+nie większa.
+
+Niech \(x_*\in\operatorname{int}\mathcal X_N\)
+i wybierzmy \(r>0\) tak, by kula domknięta o
+środku \(x_*\) i promieniu \(2r\) zawierała się
+w \(\mathcal X_N\). Koszt jest ograniczony na
+iloczynie tej kuli i \(U^N\) przez ciągłość
+i zwartość, więc dla pewnego \(M\) mamy
+\(0\le V_N\le M\) na tej kuli.
+Dla dwóch różnych punktów \(x,y\) w kuli o
+promieniu \(r\) oznaczmy \(e=(y-x)/\|y-x\|\).
+Punkt \(z=y+re\) należy do kuli o promieniu \(2r\),
+a \(y\) jest kombinacją wypukłą \(x,z\) ze
+współczynnikiem \(\theta=\|y-x\|/(\|y-x\|+r)\).
+Wypukłość daje
+\[
+ V_N(y)-V_N(x)\le
+ \theta(V_N(z)-V_N(x))\le (M/r)\|y-x\|.
+\]
+Zamieniając \(x,y\), dostajemy właściwe oszacowanie
+wartości bezwzględnej.
+\end{proof}
+
+Dolna półciągłość nie jest utożsamiana z ciągłością
+na całym brzegu dziedziny; przy dowolnych wypukłych
+ograniczeniach nie należy takiej własności przyjmować
+bez dodatkowych warunków.
+
+\section{Postać zadania kwadratowego}
+\label{sec:ts20-qp}
+
+Dla skończonego horyzontu eliminujemy przewidywane
+stany za pomocą równań dynamiki.
+Niech \(\mathbf u\in\mathbb R^{Nm}\) oznacza kolumnę z
+kolejnymi sterowaniami, a \(\mathbf x\in\mathbb R^{Nn}\)
+kolumnę z \(x_1,\ldots,x_N\).
+Wówczas
+\[
+ \mathbf x=\mathcal A_N x+\mathcal B_N\mathbf u,
+\]
+gdzie
+\[
+ \mathcal A_N=\begin{pmatrix}A\\A^2\\\vdots\\A^N\end{pmatrix},
+ \qquad
+ \mathcal B_N=\begin{pmatrix}
+ B&0&\cdots&0\\
+ AB&B&\ddots&\vdots\\
+ \vdots&\vdots&\ddots&0\\
+ A^{N-1}B&A^{N-2}B&\cdots&B
+ \end{pmatrix}.
+\]
+Pierwsza macierz ma rozmiar \(Nn\times n\),
+druga \(Nn\times Nm\). Dla \(N=1\) redukują się
+do \(A\) oraz \(B\).
+
+\begin{twierdzenie}[Kondensacja liniowo-kwadratowego MPC]
+\label{thm:ts20-condense}
+Niech
+\[
+ \mathcal Q_N=\operatorname{diag}(Q,\ldots,Q,F),
+ \qquad \mathcal R_N=\operatorname{diag}(R,\ldots,R),
+\]
+gdzie pierwsza macierz zawiera \(N-1\) bloków \(Q\) i
+ostatni \(F\), a druga \(N\) bloków \(R\). Koszt z
+Definicji~\ref{def:ts20-problem} ma postać
+\[
+ J_N(x,\mathbf u)=
+  \mathbf u^TH_N\mathbf u+2x^TL_N\mathbf u+x^TW_Nx,
+\]
+gdzie
+\[
+ \begin{aligned}
+ H_N&=\mathcal R_N+\mathcal B_N^T\mathcal Q_N\mathcal B_N
+                  &&\in\mathbb R^{Nm\times Nm},\\
+ L_N&=\mathcal A_N^T\mathcal Q_N\mathcal B_N
+                  &&\in\mathbb R^{n\times Nm},\\
+ W_N&=Q+\mathcal A_N^T\mathcal Q_N\mathcal A_N
+                  &&\in\mathbb R^{n\times n}.
+ \end{aligned}
+\]
+Macierz \(H_N\) jest symetryczna i dodatnio określona.
+Jeżeli ograniczenia są wielościenne (liniowe nierówności
+afiniczne), problem MPC sprowadza się do minimalizacji
+ściśle wypukłej funkcji kwadratowej na wielościennym
+zbiorze sterowań.
+\end{twierdzenie}
+\begin{proof}
+Postać macierzy \(\mathcal A_N,\mathcal B_N\)
+wynika z rekurencji stanu.
+Koszt jest równy
+\(x^TQx+\mathbf x^T\mathcal Q_N\mathbf x+
+\mathbf u^T\mathcal R_N\mathbf u\).
+Po podstawieniu \(\mathbf x=\mathcal A_Nx+
+\mathcal B_N\mathbf u\) i rozwinięciu dostajemy
+wyrazy z tezy. Dla każdej niezerowej \(\mathbf u\)
+\[
+ \mathbf u^TH_N\mathbf u
+ \ge\mathbf u^T\mathcal R_N\mathbf u>0 ,
+\]
+co wynika z \(\mathcal Q_N\ge0\) i \(R>0\).
+Jeśli \(X,U,X_f\) określone są przez skończenie wiele
+liniowych nierówności, podstawienie odpowiednich
+wierszy macierzy \(\mathcal A_Nx+\mathcal B_N\mathbf u\)
+do nierówności stanu i końca daje dla ustalonego
+\(x\) skończony układ nierówności liniowych
+w \(\mathbf u\). Ograniczenia wejścia również
+są liniowe. Otrzymujemy zatem wypukłe zadanie kwadratowe.
+\end{proof}
+
+Standardowy zapis zadania kwadratowego to
+\(\tfrac12\mathbf u^TH\mathbf u+g^T\mathbf u\)
+z \(H=2H_N\), \(g=2L_N^Tx\), po pominięciu
+stałej \(x^TW_Nx\).
+Dla nieliniowej dynamiki lub niewypukłych ograniczeń
+powyższa kondensacja i argument jednoznaczności
+nie obowiązują w tej postaci.
+
+\section{Dziedzina dopuszczalności i realizacja regulatora}
+\label{sec:ts20-feasible}
+
+Pojęcie dziedziny dopuszczalności jest związane
+z osiągalnością wstecz z Rozdziału~\ref{ch:ts15-constrained}.
+
+\begin{stwierdzenie}[Rekurencja dziedzin dopuszczalności]
+\label{prop:ts20-feasible}
+Niech \(\mathcal X_0=X_f\). Wtedy dla \(j\ge0\)
+zachodzi
+\[
+ \mathcal X_{j+1}=X\cap A^{-1}
+                  (\mathcal X_j+(-BU)),
+\]
+gdzie \(A^{-1}\) oznacza przeciwobraz, także gdy
+\(A\) jest osobliwa.
+\end{stwierdzenie}
+\begin{proof}
+Jest to dokładnie rekurencja osiągalności wstecz
+z Twierdzenia~\ref{thm:ts15-backward}, zbiorem
+docelowym jest \(X_f\) i wszystkie przewidywane
+stany muszą należeć do \(X\).
+Warunek \(x\in\mathcal X_{j+1}\) oznacza więc,
+że \(x\in X\) i istnieje \(u\in U\) prowadzące
+do \(Ax+Bu\in\mathcal X_j\).
+\end{proof}
+
+\begin{definicja}[Regulator z przesuwanym horyzontem]
+\label{def:ts20-mpc}
+Dla ustalonego \(N\ge1\) i \(x\in\mathcal X_N\)
+niech \((u_0^*(x),\ldots,u_{N-1}^*(x))\) będzie
+optymalnym ciągiem z Twierdzenia~\ref{thm:ts20-existence}.
+Regulator MPC definiujemy przez
+\[
+ \kappa_N(x)=u_0^*(x).
+\]
+Układ zamknięty dla rzeczywistych chwil \(k\)
+ma postać \(x_{k+1}=Ax_k+B\kappa_N(x_k)\),
+dopóki \(x_k\in\mathcal X_N\).
+W każdym kroku rozwiązujemy od nowa zadanie o pełnym
+horyzoncie \(N\), a nie o horyzoncie
+\(N-k\).
+\end{definicja}
+
+Dopuszczalność jednego skończonego problemu nie
+wystarcza, aby regulator można było stosować
+przez dowolnie wiele kroków.
+
+\begin{przyklad}[Utrata dopuszczalności po pierwszym kroku]
+\label{prz:ts20-infeasible}
+Niech \(x_{k+1}=2x_k+u_k\), \(X=[-1,1]\),
+\(U=[-1/2,1/2]\), \(X_f=X\), \(N=1\), \(x_0=3/4\).
+Warunek końcowy pierwszego problemu to
+\(3/2+u_0\in[-1,1]\), stąd jedyne dopuszczalne
+sterowanie wynosi \(u_0=-1/2\). Prowadzi do
+\(x_1=1\). W następnym problemie potrzebujemy
+\(2+u_1\in[-1,1]\), co jest niemożliwe dla
+\(u_1\in U\): \(2+u_1\ge3/2\).
+Zatem niezależnie od wyboru kosztów pierwszy
+problem był dopuszczalny, ale kolejny nie jest.
+\end{przyklad}
+
+\section{Dopuszczalność rekurencyjna}
+\label{sec:ts20-recursive}
+
+\begin{definicja}[Dodatnio niezmienniczy zbiór końcowy]
+\label{def:ts20-terminal}
+Dla układu z ograniczeniami \(X,U\) mówimy, że
+\(X_f\subset X\) jest niezmienniczym zbiorem
+końcowym względem sterowania \(\kappa_f:X_f\to U\),
+gdy dla każdego \(z\in X_f\) zachodzi
+\[
+ Az+B\kappa_f(z)\in X_f .
+\]
+Oznacza to dodatnią niezmienniczość pętli
+z tą regułą, a nie niezmienniczość względem
+wszystkich sterowań z \(U\).
+\end{definicja}
+
+\begin{twierdzenie}[Dopuszczalność rekurencyjna]
+\label{thm:ts20-recursive}
+Załóżmy, że istnieje \(\kappa_f\) spełniająca
+warunek z Definicji~\ref{def:ts20-terminal}.
+Wtedy dla każdego \(x\in\mathcal X_N\)
+stan \(Ax+B\kappa_N(x)\) należy do \(\mathcal X_N\).
+W szczególności regulator MPC jest dobrze określony
+dla wszystkich kolejnych kroków i zachowuje
+ograniczenia \(X,U\), jeśli stan początkowy
+należy do \(\mathcal X_N\).
+Ponadto \(\mathcal X_j\subset\mathcal X_{j+1}\)
+dla każdego \(j\ge0\).
+\end{twierdzenie}
+\begin{proof}
+Ustalmy \(x\in\mathcal X_N\) i jego optymalną
+trajektorię \(x_0^*=x,x_1^*,\ldots,x_N^*\)
+z ciągiem \(u_0^*,\ldots,u_{N-1}^*\).
+Po wykonaniu \(u_0^*\) rzeczywisty stan wynosi
+dokładnie \(x^+=x_1^*\), gdyż rozważamy
+model nominalny.
+Kandydatem na dopuszczalny ciąg w następnym
+zadaniu o horyzoncie \(N\) jest
+\[
+ \widetilde{\mathbf u}=
+ (u_1^*,\ldots,u_{N-1}^*,\kappa_f(x_N^*)).
+\]
+Jeżeli \(N=1\), pierwsza część tej listy jest pusta.
+Przez pierwsze \(N-1\) kroków jego trajektoria
+powtarza \(x_1^*,\ldots,x_N^*\); wszystkie te stany
+należą do \(X\), sterowania do \(U\).
+Ostatni krok z \(x_N^*\in X_f\) pozostaje
+w \(X_f\) z definicji niezmienniczości.
+Kandydat jest więc dopuszczalny z \(x^+\).
+Indukcja w rzeczywistych krokach daje całą tezę
+o dopuszczalności.
+
+Aby otrzymać zawieranie \(\mathcal X_j\subset
+\mathcal X_{j+1}\), wystarczy każdy dopuszczalny
+przebieg długości \(j\) zakończony w \(X_f\)
+przedłużyć o sterowanie \(\kappa_f\).
+Dla \(j=0\) wynika to bezpośrednio z
+niezmienniczości \(X_f\).
+\end{proof}
+
+\section{Stabilność przez funkcję wartości}
+\label{sec:ts20-stability}
+
+Dodatnia niezmienniczość zbioru końcowego wystarcza
+do dopuszczalności, ale nie wystarcza sama w sobie
+do stabilności. Dołączamy warunek o koszcie końcowym:
+\begin{equation}
+ V_f(Az+B\kappa_f(z))-V_f(z)
+ \le-\ell(z,\kappa_f(z))\quad(z\in X_f).
+ \label{eq:ts20-terminal-decrease}
+\end{equation}
+Oznacza on, że zastosowanie lokalnego regulatora
+końcowego zmniejsza koszt końcowy przynajmniej
+o koszt jednego kroku.
+
+\begin{twierdzenie}[Monotoniczność wartości MPC]
+\label{thm:ts20-decrease}
+Przy założeniach Twierdzenia~\ref{thm:ts20-recursive}
+i warunku \eqref{eq:ts20-terminal-decrease}, dla
+każdego \(x\in\mathcal X_N\)
+\[
+ V_N(Ax+B\kappa_N(x))-V_N(x)
+           \le-\ell(x,\kappa_N(x)).
+\]
+\end{twierdzenie}
+\begin{proof}
+Jak w dowodzie dopuszczalności rekurencyjnej,
+dla kolejnego rzeczywistego stanu \(x^+=x_1^*\)
+przesunięty ciąg \(\widetilde{\mathbf u}\) jest dopuszczalny.
+Jego koszt wynosi
+\[
+ \sum_{i=1}^{N-1}\ell(x_i^*,u_i^*)+
+ \ell(x_N^*,\kappa_f(x_N^*))
+ +V_f(Ax_N^*+B\kappa_f(x_N^*)).
+\]
+Na mocy nierówności końcowej jest on nie większy
+od \(\sum_{i=1}^{N-1}\ell(x_i^*,u_i^*)+V_f(x_N^*)\),
+co równa się \(V_N(x)-\ell(x,u_0^*)\).
+Ponieważ \(V_N(x^+)\) jest minimum kosztu
+dopuszczalnych ciągów, otrzymujemy tezę.
+\end{proof}
+
+\begin{twierdzenie}[Stabilność asymptotyczna MPC]
+\label{thm:ts20-asymptotic}
+Załóżmy ponadto, że \(0\in X_f\)
+i \(0\in U\), a \(Q>0\).
+Wówczas dla każdego \(x_0\in\mathcal X_N\)
+trajektoria układu zamkniętego dąży do zera.
+Jeśli dodatkowo \(V_N\) jest ciągła w 0 względem
+\(\mathcal X_N\) (w szczególności gdy
+\(0\in\operatorname{int}\mathcal X_N\)),
+początek jest stabilny w sensie Lapunowa
+względem stanów początkowych z \(\mathcal X_N\).
+\end{twierdzenie}
+\begin{proof}
+Przy \(x=0\) zerowy ciąg sterowań jest dopuszczalny
+i ma koszt 0, więc \(V_N(0)=0\).
+Jednoznaczność optimum daje \(\kappa_N(0)=0\).
+Niech \(q>0\) będzie najmniejszą wartością własną
+macierzy \(Q\). Dla dowolnego dopuszczalnego
+przebiegu koszt pierwszego stanu jest nie
+mniejszy niż \(q\|x\|^2\), a wszystkie pozostałe
+składniki są nieujemne. Zatem
+\[
+ V_N(x)\ge q\|x\|^2.
+\]
+Z Twierdzenia~\ref{thm:ts20-recursive}
+wszystkie kolejne stany są dopuszczalne.
+Sumując nierówność z
+Twierdzenia~\ref{thm:ts20-decrease} do kroku
+\(k-1\), otrzymujemy
+\[
+ q\sum_{j=0}^{k-1}\|x_j\|^2
+ \le\sum_{j=0}^{k-1}\ell(x_j,\kappa_N(x_j))
+ \le V_N(x_0)-V_N(x_k)\le V_N(x_0).
+\]
+Szereg kwadratów norm jest zbieżny,
+więc \(x_k\to0\).
+Ponadto z monotoniczności wartości mamy
+\(q\|x_k\|^2\le V_N(x_k)\le V_N(x_0)\).
+Jeśli \(V_N\) jest ciągła w 0 względem
+\(\mathcal X_N\), to dla każdego \(\varepsilon>0\)
+istnieje \(\delta>0\) takie, że
+\(V_N(x_0)<q\varepsilon^2\) dla wszystkich
+\(x_0\in\mathcal X_N\), \(\|x_0\|<\delta\).
+Wtedy \(\|x_k\|<\varepsilon\) dla wszystkich \(k\).
+Jest to stabilność w sensie Lapunowa względem
+dziedziny dopuszczalności.
+Ciągłość w przypadku wnętrza wynika ze
+Stwierdzenia~\ref{prop:ts20-value}.
+\end{proof}
+
+\begin{stwierdzenie}[Koszt nieujemnie określony i wykrywalność]
+\label{prop:ts20-detectability}
+Jeżeli zamiast \(Q>0\) zakładamy \(Q\ge0\), \(R>0\)
+oraz wykrywalność pary \((Q^{1/2},A)\)
+w czasie dyskretnym, pozostałe założenia części
+o zbieżności w Twierdzeniu~\ref{thm:ts20-asymptotic}
+nadal zapewniają \(x_k\to0\) dla każdego
+\(x_0\in\mathcal X_N\).
+Jeżeli ponadto \(V_N\) jest ciągła w 0, zachodzi
+stabilność w sensie Lapunowa względem tej dziedziny.
+\end{stwierdzenie}
+\begin{proof}
+Z Twierdzenia~\ref{thm:ts20-decrease} mamy
+\[
+ \sum_{k=0}^\infty
+ \bigl(\|Q^{1/2}x_k\|^2+u_k^TRu_k\bigr)
+ \le V_N(x_0).
+\]
+W szczególności \(y_k:=Q^{1/2}x_k\to0\) i
+\(u_k\to0\), ponieważ \(R>0\).
+Z definicji i kryterium wykrywalności z
+Rozdziału~\ref{ch:lin25-control}
+(Twierdzenie~\ref{thm:lin25-detectability})
+istnieje macierz \(L\in\mathbb R^{n\times n}\)
+taka, że \(D=A-LQ^{1/2}\) jest Schura.
+Równanie stanu zapisujemy
+\[
+ x_{k+1}=Dx_k+B u_k+L y_k .
+\]
+Zatem
+\(
+ x_k=D^k x_0+\sum_{j=0}^{k-1}D^{k-1-j}(Bu_j+Ly_j)
+\).
+Istnieją \(M\ge1\) i \(0<\rho<1\) takie,
+że \(\|D^k\|\le M\rho^k\).
+Ponieważ \(Bu_j+Ly_j\to0\), zbiega do zera również
+suma splotowa: rozdzielamy skończenie wiele
+początkowych składników (każdy zanika) od ogona,
+którego norma jest ograniczona przez
+\(M/(1-\rho)\) razy dowolnie małe supremum norm
+wymuszeń na tym ogonie. To dowodzi \(x_k\to0\).
+
+Dla stabilności stosujemy nierówność
+Cauchy'ego--Schwarza do tej samej sumy:
+\[
+ \|x_k\|\le M\|x_0\|+
+ M\left(\sum_{i=0}^\infty\rho^{2i}\right)^{1/2}
+ \left(\sum_{j=0}^\infty\|Bu_j+Ly_j\|^2\right)^{1/2}.
+\]
+Ponieważ \(R>0\), ostatnia suma jest ograniczona
+przez stałą razy \(V_N(x_0)\) (używamy
+\(\|Bu+Ly\|^2\le2\|B\|^2\|u\|^2+2\|L\|^2\|y\|^2\)).
+Z ciągłości \(V_N\) w zerze i \(V_N(0)=0\)
+wynika stabilność, jak w poprzednim twierdzeniu.
+\end{proof}
+
+\begin{przyklad}[Dopuszczalność bez stabilności]
+\label{prz:ts20-nostability}
+Niech \(A=B=1\), \(X=[-2,2]\), \(U=[-1,1]\),
+\(X_f=X\), \(N=1\), \(Q=R=1\), \(F=0\).
+Sterowanie \(u=0\) jest dopuszczalne z każdego
+\(x\in X\), a koszt \(x^2+u^2\) minimalizujemy
+dokładnie dla \(u=0\). Regulator MPC daje więc
+\(x_{k+1}=x_k\). Dopuszczalność jest zachowana,
+lecz dla \(x_0\ne0\) stan nie dąży do zera.
+Koszt końcowy \(V_f=0\) nie spełnia nierówności
+zmniejszenia kosztu końcowego dla niezerowych stanów zbioru końcowego,
+gdyż \(0\le-(x^2+u^2)\) jest wtedy niemożliwe.
+\end{przyklad}
+
+\section{Koszt i zbiór końcowy wyznaczane z LQR}
+\label{sec:ts20-lqr-terminal}
+
+Warunek końcowy można skonstruować z rozwiązania
+nieograniczonego problemu liniowo-kwadratowego.
+
+\begin{twierdzenie}[Elipsoida końcowa dla stabilizującego regulatora LQR]
+\label{thm:ts20-terminal-lqr}
+Niech para \((A,B)\) będzie stabilizowalna w czasie
+dyskretnym, \(Q>0\), \(R>0\) i niech
+\(0\in\operatorname{int}X\),
+\(0\in\operatorname{int}U\).
+Niech \(P\) będzie stabilizującym rozwiązaniem
+dyskretnego równania Riccatiego z
+Twierdzenia~\ref{thm:lin26-dare}, a
+\[
+ K=(R+B^TPB)^{-1}B^TPA .
+\]
+Istnieje \(\alpha>0\) takie, że
+\[
+ X_f=\{z\in\mathbb R^n:z^TPz\le\alpha\},
+ \qquad \kappa_f(z)=-Kz,\qquad F=P
+\]
+spełniają wszystkie warunki
+Twierdzenia~\ref{thm:ts20-recursive} i nierówność
+\eqref{eq:ts20-terminal-decrease}.
+Ponadto \(0\in\operatorname{int}\mathcal X_N\)
+dla każdego \(N\ge1\).
+\end{twierdzenie}
+\begin{proof}
+Dzięki \(Q>0\) para \((Q^{1/2},A)\)
+jest wykrywalna. Wraz ze stabilizowalnością
+i \(R>0\) zapewnia to spełnienie hipotez
+Twierdzenia~\ref{thm:lin26-dare}.
+Ze stacjonarnej identyczności Riccatiego dostajemy
+\[
+ (A-BK)^TP(A-BK)-P=-(Q+K^TRK).
+\]
+Istotnie wynika ona z podstawienia \(u=-Kz\)
+do identyczności uzupełnienia kwadratu
+w problemie liniowo-kwadratowym.
+W szczególności \(P\ge Q+K^TRK\ge Q>0\),
+bo \(P\ge0\), więc pierwszy składnik po lewej
+jest nieujemnie określony.
+Niech \(p>0\) oznacza najmniejszą wartość własną
+macierzy \(P\).
+Ponieważ zera są punktami wewnętrznymi \(X,U\),
+istnieją \(r_x,r_u>0\) takie, że domknięte kule
+o tych promieniach wokół zera zawierają się
+odpowiednio w \(X,U\).
+Wybieramy \(\alpha>0\) dostatecznie małą, aby
+\[
+ \sqrt{\alpha/p}\le r_x,\qquad
+ \|K\|\sqrt{\alpha/p}\le r_u .
+\]
+Drugi warunek jest automatyczny, gdy \(K=0\).
+Dla \(z^TPz\le\alpha\) otrzymujemy
+\(\|z\|\le\sqrt{\alpha/p}\), a więc \(z\in X\)
+i \(-Kz\in U\).
+Ponadto z identyczności Riccatiego
+\[
+ ((A-BK)z)^TP((A-BK)z)
+ =z^TPz-z^TQz-z^TK^TRKz\le z^TPz\le\alpha ,
+\]
+czyli \(X_f\) jest niezmienniczy.
+Ta sama identyczność dowodzi nierówności
+zmniejszenia kosztu końcowego (z równością).
+Elipsoida jest zwarta, wypukła i zawiera
+otoczenie 0 dzięki \(P>0\) i \(\alpha>0\).
+Wreszcie \(X_f\subset\mathcal X_N\) przez
+rekurencyjne stosowanie samego \(\kappa_f\).
+\end{proof}
+
+\begin{wniosek}[Lokalna wykładnicza stabilność w przypadku LQR]
+\label{cor:ts20-local-lqr}
+Przy założeniach Twierdzenia~\ref{thm:ts20-terminal-lqr}
+dla każdego \(x\in X_f\) regulator MPC
+spełnia \(\kappa_N(x)=-Kx\) i \(V_N(x)=x^TPx\).
+W szczególności trajektorie zaczynające w \(X_f\)
+pozostają w nim i zanikają wykładniczo.
+\end{wniosek}
+\begin{proof}
+Dla dowolnego ciągu bez ograniczeń zachodzi
+\[
+ J_{N,P}(x,\mathbf u)=x^TPx+
+ \sum_{i=0}^{N-1}(u_i+Kx_i)^T(R+B^TPB)(u_i+Kx_i).
+\]
+Jest to uzyskana przez sumowanie identyczność
+uzupełniania do kwadratu z
+Rozdziału~\ref{ch:lin24-riccati}, przy stacjonarnym
+rozwiązaniu Riccatiego i koszcie końcowym \(P\).
+Każdy składnik sumy jest nieujemny i znika
+dokładnie dla \(u_i=-Kx_i\).
+Jeżeli \(x\in X_f\), trajektoria ze sprzężeniem
+\(-K\) pozostaje w \(X_f\), a jej sterowania
+należą do \(U\). Zeruje zatem wszystkie dodatkowe
+kwadraty przy zachowaniu ograniczeń.
+Daje to minimalny koszt \(x^TPx\) i jednoznaczny
+wybór pierwszego sterowania.
+Macierz \(A-BK\) jest Schura z twierdzenia o DARE,
+więc trajektoria jednorodna zanika wykładniczo.
+\end{proof}
+
+Jeśli ograniczenia całkowicie usuwamy, powyższa
+identyczność daje \(\kappa_N(x)=-Kx\) dla każdego
+\(x\in\mathbb R^n\), niezależnie od horyzontu,
+gdy koszt końcowy jest równy \(P\).
+Ograniczenia zmieniają regułę tylko tam, gdzie
+nieograniczony ciąg optymalny nie jest dopuszczalny
+w danym problemie predykcyjnym.
+
+\section{Jawny przykład skalarny}
+\label{sec:ts20-example}
+
+\begin{przyklad}[Dwukrokowy MPC dla całkowania dyskretnego]
+\label{prz:ts20-scalar}
+Rozważmy \(x_{k+1}=x_k+u_k\), \(X=[-3,3]\),
+\(U=[-1,1]\), koszt etapowy \(\ell(x,u)=x^2+u^2\).
+Niech \(\varphi=(1+\sqrt5)/2\). Stabilizujące rozwiązanie
+nieograniczonego równania Riccatiego jest równe
+\(P=\varphi\), a wzmocnienie
+\(K=\varphi/(1+\varphi)=1/\varphi=\varphi-1\).
+Wybieramy \(F=P\), \(X_f=[-1,1]\) i \(N=2\).
+Reguła końcowa \(-Kz\) spełnia ograniczenie
+wejścia i prowadzi stan \(z\in X_f\) do
+\((1-K)z\in X_f\). Warunek zmniejszenia kosztu
+końcowego jest identycznością Riccatiego.
+
+Rekurencja zbiorów dopuszczalności daje
+\[
+ \mathcal X_0=[-1,1],\qquad
+ \mathcal X_1=[-2,2],\qquad
+ \mathcal X_2=[-3,3].
+\]
+Dla \(|z|\le2\) problem jednokrokowy ma koszt
+\[
+ V_1(z)=\min_{|u|\le1,\ |z+u|\le1}
+             (z^2+u^2+\varphi(z+u)^2).
+\]
+Nieograniczony minimizator wynosi \(-Kz\).
+Dla \(|z|\le\varphi\) spełnia ograniczenie
+wejścia; końcowy stan ma wtedy moduł
+\((1-K)|z|\le(1-K)\varphi<1\).
+Dla \(\varphi<|z|\le2\) minimizator na samym
+przedziale wejść wynosi \(-\operatorname{sgn}z\)
+i spełnia warunek końcowy z uwagi na \(|z|\le2\).
+Zatem
+\[
+ V_1(z)=\begin{cases}
+ \varphi z^2,&|z|\le\varphi,\\
+ z^2+1+\varphi(|z|-1)^2,&\varphi<|z|\le2 .
+ \end{cases}
+\]
+
+Problem dwukrokowy można zapisać jako
+\[
+ V_2(x)=\min_{|u|\le1,\ |x+u|\le2}
+        (x^2+u^2+V_1(x+u)).
+\]
+Dla \(0\le x\le\varphi\) minimalizator
+nieograniczonego dwukrokowego problemu LQR to
+\(u=-Kx\); oba przewidywane sterowania i stany
+są dopuszczalne, więc pozostaje optymalny.
+Dla \(\varphi<x\le3\) sterowanie \(u=-1\)
+jest dopuszczalne, bo \(x-1\in[0,2]\).
+Funkcja minimalizowana jest ściśle wypukła
+względem \(u\) na przedziale dopuszczalnym.
+Jej pochodna prawostronna w \(u=-1\), o ile
+przedział ma więcej niż jeden punkt, to
+\(-2+V_1'(x-1)\).
+Dla \(0\le z\le\varphi\) mamy
+\(V_1'(z)=2\varphi z\). Ponieważ
+\(x-1>\varphi-1=1/\varphi\),
+w tym zakresie pochodna jest dodatnia.
+Dla \(\varphi<z<2\) mamy
+\(V_1'(z)=2z+2\varphi(z-1)>2\),
+a pochodne obu wzorów zgadzają się w
+\(z=\varphi\). Stąd dla \(\varphi<x<3\)
+minimum jest w lewym końcu \(u=-1\).
+Dla \(x=3\) jest to jedyne dopuszczalne
+pierwsze sterowanie.
+Symetria kosztu i ograniczeń daje dla \(x<0\)
+przeciwny znak decyzji.
+Zatem dokładny regulator MPC ma postać
+\[
+ \kappa_2(x)=-\operatorname{sat}_1(Kx),
+                  \qquad -3\le x\le3 .
+\]
+Przy \(|x|\le\varphi\) następny stan jest
+równy \((1-K)x\); dla \(x>\varphi\) zmniejsza
+się o 1, a dla \(x<-\varphi\) zwiększa o 1.
+W obu przypadkach pozostaje dopuszczalny
+i po skończenie wielu krokach wchodzi do
+obszaru liniowego sprzężenia.
+\end{przyklad}
+
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}[x=1.65cm,y=1.35cm,>=Latex,font=\small]
+ \pgfmathsetmacro{\phiG}{(1+sqrt(5))/2}
+ \draw[->,gray!80] (-3.35,0)--(3.43,0) node[right] {$x$};
+ \draw[->,gray!80] (0,-1.34)--(0,1.35) node[above] {$\kappa_2(x)$};
+ \draw[gray!45,dashed] (-\phiG,0)--(-\phiG,1)
+  (\phiG,0)--(\phiG,-1);
+ \draw[blue!75!black,very thick]
+ (-3,1)--(-\phiG,1)--(\phiG,-1)--(3,-1);
+ \foreach \x in {-3,3}{\node[below] at (\x,0) {$\x$};}
+ \node[below] at (-\phiG,0) {$-\varphi$};
+ \node[above] at (\phiG,0) {$\varphi$};
+ \node[left] at (0,1) {$1$};\node[left] at (0,-1) {$-1$};
+ \draw[<->,orange!85!black,thick] (-1,-1.25)--(1,-1.25)
+   node[midway,below,font=\scriptsize] {$X_f$};
+\end{tikzpicture}
+\caption{Regulator dwukrokowy z Przykładu~\ref{prz:ts20-scalar}.
+W obszarze liniowym działa sprzężenie LQR,
+poza nim aktywne jest ograniczenie sterowania.}
+\label{fig:ts20-scalar}
+\end{figure}
+
+Dla bardziej złożonych układów regulator z
+ograniczeniami stanu i wejścia nie musi być
+prostym nasyceniem regulatora nieograniczonego:
+różne aktywne ograniczenia mogą wpływać
+jednocześnie na różne sterowania w horyzoncie.
+Rozwiązanie zadania optymalnego musi uwzględniać
+ich wspólne działanie.
+
+\section{Podsumowanie}
+\label{sec:ts20-summary}
+
+Sterowanie predykcyjne rozwiązuje w każdym kroku
+skończony problem ograniczony. W układzie liniowym
+z kosztami kwadratowymi i ograniczeniami wypukłymi
+istnienie i jednoznaczność zależą od dopuszczalności
+i dodatniej określoności kosztu wejścia; przy
+ograniczeniach wielościennych otrzymujemy zadanie
+kwadratowe. Niezmienniczy zbiór końcowy zapewnia
+dopuszczalność rekurencyjną, zaś odpowiedni koszt
+końcowy prowadzi do nierówności spadku funkcji
+wartości i stabilności. Wszystkie te wyniki dotyczą
+układu nominalnego; przy zakłóceniach sam argument
+przesunięcia trajektorii nie gwarantuje zachowania
+ograniczeń.

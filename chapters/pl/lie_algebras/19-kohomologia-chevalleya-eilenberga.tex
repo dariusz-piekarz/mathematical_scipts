@@ -1,0 +1,439 @@
+% LIE-19 — szkic roboczy po audycie naprawczym; nie włączono do skryptu.
+\chapter{Kohomologia Chevalleya--Eilenberga}
+\label{lie:ch:ce-cohomology}
+
+\section{Kołańcuchy algebry Liego}
+
+W rozdziale~\ref{aa:ch:lie-algebras} wprowadziliśmy moduły nad algebrami Liego, a w Definicji~\ref{aa:def:lie-one-cocycle} pojęcia $1$-kocyklu i $1$-kobrzegu. Teraz skonstruujemy przestrzenie kołańcuchów we wszystkich stopniach oraz odwzorowania liniowe między kolejnymi przestrzeniami. Po wykazaniu, że złożenie dwóch kolejnych odwzorowań jest zerowe, będziemy mogli zastosować ogólną konstrukcję kohomologii kompleksu kołańcuchowego (\atlasref{TOP-03::def:kohomologia-algebraiczna}{TOP-03: kompleks kołańcuchowy i kohomologia}).
+
+W całym rozdziale, o ile jawnie nie przyjmiemy dodatkowych założeń, $K$ oznacza dowolne ciało, $\mathfrak g$ algebrę Liego nad $K$ w sensie Definicji~\ref{aa:def:lie-algebra}, a $M$ przestrzeń wektorową nad $K$ wyposażoną w strukturę lewego $\mathfrak g$-modułu, czyli w reprezentację $\mathfrak g\to\mathfrak{gl}(M)$ w sensie Definicji~\ref{aa:def:lie-representation}. Nie zakładamy skończoności wymiarów tych przestrzeni. Działanie $\mathfrak g\times M\to M$ zapisujemy $(x,m)\mapsto x\cdot m$. Jest ono dwuliniowe nad $K$ i dla wszystkich $x,y\in\mathfrak g$ oraz $m\in M$ spełnia
+\[
+ [x,y]\cdot m=x\cdot(y\cdot m)-y\cdot(x\cdot m).
+\]
+Nawias Liego jest naprzemienny, czyli $[x,x]=0$ dla każdego $x\in\mathfrak g$, również w charakterystyce dwa. Dla $x,y\in\mathfrak g$ z rozwinięcia $[x+y,x+y]=0$ wynika $[x,y]=-[y,x]$.
+
+Dla przestrzeni wektorowych $V,W$ nad $K$ przez $\operatorname{Hom}_K(V,W)$ oznaczamy przestrzeń wszystkich odwzorowań $K$-liniowych z $V$ do $W$. Dla każdej nieujemnej liczby całkowitej $n$ piszemy $\Lambda^n_K\mathfrak g$ na oznaczenie potęgi zewnętrznej przestrzeni $\mathfrak g$ nad $K$ (Definicja~\ref{def:lin11-zewnetrzna}). W szczególności $\Lambda^0_K\mathfrak g=K$, $\Lambda^1_K\mathfrak g=\mathfrak g$, a $\Lambda^n_K\mathfrak g$ dla $n\geq1$ jest rozpięta przez iloczyny $x_1\wedge\cdots\wedge x_n$ dla $x_1,\ldots,x_n\in\mathfrak g$.
+
+\begin{definicja}[Kołańcuchy]
+\label{lie:def:ce-cochains}
+Dla każdej liczby całkowitej $n$ definiujemy przestrzeń $n$-kołańcuchów algebry Liego $\mathfrak g$ o współczynnikach w module $M$ przez
+\[
+ C^n(\mathfrak g,M)=
+ \begin{cases}
+  \operatorname{Hom}_K(\Lambda^n_K\mathfrak g,M),&n\geq0,\\
+  \{0\},&n<0.
+ \end{cases}
+\]
+Jej elementy nazywamy $n$-kołańcuchami.
+\end{definicja}
+
+Dla $n\geq1$ będziemy utożsamiali $f\in C^n(\mathfrak g,M)$ z odwzorowaniem
+\[
+ \mathfrak g^n\longrightarrow M,\qquad
+ (x_1,\ldots,x_n)\longmapsto f(x_1\wedge\cdots\wedge x_n).
+\]
+Jest ono $n$-liniowe i naprzemienne: jego wartość jest zerowa, jeżeli dwa argumenty są równe. Odwrotnie, każde $n$-liniowe naprzemienne odwzorowanie $\mathfrak g^n\to M$ wyznacza dokładnie jeden element $C^n(\mathfrak g,M)$ na mocy Twierdzenia~\ref{thm:lin11-potega-wedge-uniwersalna}. Utożsamienie jest liniowe, gdyż ewaluacja na iloczynach zewnętrznych zachowuje dodawanie odwzorowań i mnożenie przez skalary. Będziemy zatem pisali $f(x_1,\ldots,x_n)$ zamiast $f(x_1\wedge\cdots\wedge x_n)$.
+
+W stopniu zero utożsamiamy $C^0(\mathfrak g,M)=\operatorname{Hom}_K(K,M)$ z $M$ za pomocą ewaluacji $C^0(\mathfrak g,M)\to M$, $f\mapsto f(1)$. Jest to izomorfizm przestrzeni wektorowych: odwzorowaniem odwrotnym jest przyporządkowanie wektorowi $m\in M$ odwzorowania $K\to M$, $a\mapsto am$, ponieważ dla dowolnego $a\in K$ zachodzi $f(a)=af(1)$. W zapisie wieloliniowym kołańcuchu stopnia zero wartość na pustej liście argumentów oznacza właśnie $f(1)$.
+
+Dla każdej liczby całkowitej $n\geq2$ naprzemienne $n$-liniowe odwzorowanie $\mathfrak g^n\to M$ zmienia znak wartości przy zamianie dwóch argumentów. Istotnie, w tych dwóch miejscach podstawiamy $u+v$ dla $u,v\in\mathfrak g$ i rozwijamy zerową wartość przez wieloliniowość. Wyrazy z parami $(u,u)$ i $(v,v)$ znikają, więc wartości z parami $(u,v)$ i $(v,u)$ sumują się do zera. Odwrotnie, sam warunek zmiany znaku nie zapewnia naprzemienności w charakterystyce dwa. Dlatego w dalszych dowodach będziemy sprawdzali wprost zerowanie przy powtarzających się argumentach.
+
+\section{Różniczka Chevalleya--Eilenberga}
+
+Dla każdej liczby całkowitej $n$ skracamy zapis $C^n(\mathfrak g,M)$ do $C^n$, o ile nie zmieniamy algebry ani modułu. Przyjmujemy następującą konwencję indeksowania: dla $n\geq0$, $x_0,\ldots,x_n\in\mathfrak g$ oraz $i\in\{0,\ldots,n\}$ zapis $(x_0,\ldots,\widehat{x_i},\ldots,x_n)$ oznacza listę z pominięciem argumentu o indeksie $i$. Przy dwóch znakach pominięcia usuwamy oba wskazane argumenty. Pozostałe argumenty zachowują swój pierwotny porządek.
+
+\begin{twierdzenie}[Konstrukcja różniczki]
+\label{lie:thm:ce-differential}
+Dla każdej nieujemnej liczby całkowitej $n$ istnieje dokładnie jedno odwzorowanie liniowe $d^n:C^n\to C^{n+1}$ takie, że dla każdego $f\in C^n$ i wszystkich $x_0,\ldots,x_n\in\mathfrak g$ zachodzi
+\begin{equation}
+\label{lie:eq:ce-differential}
+\begin{aligned}
+ (d^nf)(x_0,\ldots,x_n)
+ &=\sum_{i=0}^n(-1)^i x_i\cdot
+ f(x_0,\ldots,\widehat{x_i},\ldots,x_n)\\
+ &\quad+\sum_{0\leq i<j\leq n}(-1)^{i+j}
+ f([x_i,x_j],x_0,\ldots,\widehat{x_i},\ldots,
+                  \widehat{x_j},\ldots,x_n).
+\end{aligned}
+\end{equation}
+W drugim składniku nawias jest zawsze pierwszym argumentem kołańcuchu $f$. Sumę po pustym zbiorze indeksów rozumiemy jako wektor zerowy w $M$, a znaki $(-1)^i$ i $(-1)^{i+j}$ jako skalary w $K$. Dla $n=0$, przy utożsamieniu $C^0=M$, wzór ma postać $(d^0m)(x)=x\cdot m$ dla $m\in M$ i $x\in\mathfrak g$.
+\end{twierdzenie}
+\begin{proof}
+Dla $n=0$ i $m\in M$ odwzorowanie $\mathfrak g\to M$, $x\mapsto x\cdot m$, jest liniowe dzięki dwuliniowości działania. Wobec $\Lambda^1_K\mathfrak g=\mathfrak g$ wzór ten wyznacza dokładnie jeden element $C^1$ dla każdego $m\in M$; przyporządkowanie $m\mapsto d^0m$ jest liniowe dzięki liniowości działania względem $m$.
+
+Niech teraz $n\geq1$ i $f\in C^n$. Oznaczmy przez $A_f$ i $B_f$ odwzorowania $\mathfrak g^{n+1}\to M$ dane odpowiednio pierwszą i drugą sumą w prawej stronie \eqref{lie:eq:ce-differential}. W każdym wyrazie pierwszej sumy argument o indeksie $i$ występuje tylko jako czynnik działający, a pozostałe argumenty występują po jednym razie w $f$. W każdym wyrazie drugiej sumy argumenty o indeksach $i,j$ występują w dwuliniowym nawiasie, a pozostałe w odrębnych miejscach $f$. Dwuliniowość działania i nawiasu oraz wieloliniowość $f$ zapewniają liniowość każdego wyrazu względem każdego z $n+1$ argumentów. Zatem $A_f$ i $B_f$ są $(n+1)$-liniowe.
+
+Wykażemy, że obie sumy znikają, gdy argumenty na dwóch kolejnych pozycjach są równe. Ustalmy $x_0,\ldots,x_n\in\mathfrak g$ oraz $r\in\{0,\ldots,n-1\}$ i załóżmy $x_r=x_{r+1}$. W pierwszej sumie każdy wyraz o indeksie $i\notin\{r,r+1\}$ zawiera w $f$ oba równe argumenty, więc jest zerowy. Dwa pozostałe wyrazy mają ten sam czynnik działający oraz identyczną listę argumentów $f$, a ich współczynniki $(-1)^r$ i $(-1)^{r+1}$ są przeciwne. Stąd $A_f(x_0,\ldots,x_n)=0$.
+
+W drugiej sumie rozróżniamy trzy przypadki.
+\begin{enumerate}
+ \item Gdy para $(i,j)$ nie zawiera żadnego z indeksów $r,r+1$, oba równe argumenty pozostają w liście argumentów $f$. Wartość wyrazu jest zerowa przez naprzemienność $f$.
+ \item Gdy $(i,j)=(r,r+1)$, nawias $[x_r,x_{r+1}]=[x_r,x_r]$ jest zerowy, więc wyraz znika przez liniowość $f$ względem pierwszego argumentu.
+ \item Pozostają pary zawierające dokładnie jeden z indeksów $r,r+1$. Dla każdego $k\in\{0,\ldots,n\}\setminus\{r,r+1\}$ grupujemy dwa wyrazy odpowiadające parom złożonym z $k$ oraz odpowiednio $r$ i $r+1$ (w każdej parze mniejszy indeks zapisujemy jako pierwszy). Jeśli $k<r$, nawiasy mają postać $[x_k,x_r]$ i $[x_k,x_{r+1}]$. Jeśli $k>r+1$, mają postać $[x_r,x_k]$ i $[x_{r+1},x_k]$. W obu przypadkach nawiasy są równe. Po usunięciu odpowiednich par pozostaje identyczna lista argumentów, gdyż $x_r=x_{r+1}$ i te dwa argumenty stoją obok siebie. Współczynniki $(-1)^{k+r}$ oraz $(-1)^{k+r+1}$ są przeciwne. Zatem suma tych dwóch wyrazów jest zerowa.
+\end{enumerate}
+Wyczerpuje to wszystkie pary indeksów, więc $B_f(x_0,\ldots,x_n)=0$. Argument działa również dla $n=1$, gdy druga suma ma tylko jeden wyraz.
+
+Pozostaje przejść od zerowania przy równych argumentach na sąsiednich pozycjach do naprzemienności. Niech $F:\mathfrak g^{n+1}\to M$ będzie dowolnym $(n+1)$-liniowym odwzorowaniem o wykazanej własności zerowania. Podstawienie $u+v$ na dwie sąsiednie pozycje i rozwinięcie przez wieloliniowość daje
+\[
+ F(\ldots,u,v,\ldots)+F(\ldots,v,u,\ldots)=0
+ \qquad(u,v\in\mathfrak g),
+\]
+przy dowolnie ustalonych pozostałych argumentach z $\mathfrak g$. Stąd zamiana sąsiednich argumentów zmienia znak wartości. Jeżeli dwa argumenty na pozycjach $0\leq p<q\leq n$ są równe, przesuwamy argument z pozycji $q$ na pozycję $p+1$ za pomocą $q-p-1$ zamian sąsiednich argumentów. Nowa wartość jest zerowa, bo dwa równe argumenty stoją obok siebie. Pierwotna wartość różni się od niej jedynie znakiem, więc również jest zerowa. W tym rozumowaniu nie dzieliliśmy przez $2$.
+
+Stosując ten argument do $A_f$ oraz $B_f$, otrzymujemy naprzemienność obu odwzorowań, a tym samym ich sumy. Własność uniwersalna potęgi zewnętrznej (Twierdzenie~\ref{thm:lin11-potega-wedge-uniwersalna}, dla przestrzeni $\mathfrak g$ i przestrzeni docelowej $M$) daje dokładnie jedno odwzorowanie liniowe $\Lambda^{n+1}_K\mathfrak g\to M$, którego wartości na iloczynach zewnętrznych są zadane wzorem \eqref{lie:eq:ce-differential}. Jest to element $d^nf\in C^{n+1}$.
+
+Dla $f,g\in C^n$ oraz $a,b\in K$ prawa strona \eqref{lie:eq:ce-differential} zastosowana do $af+bg$ jest sumą $a$ razy prawej strony dla $f$ i $b$ razy prawej strony dla $g$. Na mocy jednoznaczności odwzorowania z potęgi zewnętrznej otrzymujemy $d^n(af+bg)=a\,d^nf+b\,d^ng$. Dowodzi to liniowości $d^n$ i kończy dowód.
+\end{proof}
+
+\begin{definicja}[Różniczka Chevalleya--Eilenberga]
+\label{lie:def:ce-differential}
+Odwzorowania $d^n:C^n(\mathfrak g,M)\to C^{n+1}(\mathfrak g,M)$ z Twierdzenia~\ref{lie:thm:ce-differential} nazywamy różniczkami Chevalleya--Eilenberga. Dla $n<0$ przyjmujemy za $d^n$ jedyne odwzorowanie liniowe z przestrzeni zerowej $C^n$ do $C^{n+1}$. Jeżeli stopień kołańcuchu $f$ jest jednoznaczny, piszemy $df$ zamiast $d^nf$.
+\end{definicja}
+
+Dla każdego $f\in C^1$ i wszystkich $x,y\in\mathfrak g$ wzór \eqref{lie:eq:ce-differential} daje
+\[
+ (d^1f)(x,y)=x\cdot f(y)-y\cdot f(x)-f([x,y]).
+\]
+W szczególności dla $m\in M$ i $x,y\in\mathfrak g$ mamy
+\[
+\begin{aligned}
+ (d^1d^0m)(x,y)
+ &=x\cdot(y\cdot m)-y\cdot(x\cdot m)-[x,y]\cdot m\\
+ &=0,
+\end{aligned}
+\]
+na mocy tożsamości definiującej strukturę $\mathfrak g$-modułu. Ponieważ wektory $x\wedge y$ dla $x,y\in\mathfrak g$ rozpinają $\Lambda_K^2\mathfrak g$, otrzymujemy $d^1d^0m=0$ dla każdego $m\in M$. Zatem $d^1\circ d^0=0$. W następnej sekcji wykażemy analogiczną równość w każdym stopniu.
+
+\section{Złożenie dwóch kolejnych różniczek}
+
+\begin{twierdzenie}
+\label{lie:thm:ce-square-zero}
+Przy założeniach przyjętych na początku rozdziału dla każdej liczby całkowitej $n$ zachodzi
+\[
+ d^{n+1}\circ d^n=0:C^n(\mathfrak g,M)\longrightarrow C^{n+2}(\mathfrak g,M).
+\]
+\end{twierdzenie}
+\begin{proof}
+Dla $n<0$ przestrzeń wyjściowa $C^n$ jest zerowa. Równość dla $n=0$ wykazaliśmy bezpośrednio po Definicji~\ref{lie:def:ce-differential}. Ustalmy więc $n\geq1$ oraz $f\in C^n$.
+
+Dla każdego całkowitego stopnia $p\geq0$ oznaczmy przez $A^p,B^p:C^p\to C^{p+1}$ odwzorowania zadane odpowiednio pierwszą i drugą sumą we wzorze \eqref{lie:eq:ce-differential}. Są one dobrze określone, ponieważ w dowodzie Twierdzenia~\ref{lie:thm:ce-differential} wykazaliśmy naprzemienność każdej sumy osobno (dla $p=0$ druga suma jest zerowa). Liniowość względem kołańcucha wynika z liniowości ewaluacji i działania modułu. Mamy
+\[
+ d^{n+1}d^nf
+ =A^{n+1}A^nf+A^{n+1}B^nf
+  +B^{n+1}A^nf+B^{n+1}B^nf.
+\]
+
+Ustalmy dowolne $x_0,\ldots,x_{n+1}\in\mathfrak g$ oraz zbiór indeksów $I=\{0,\ldots,n+1\}$. Dla każdego podzbioru $S\subseteq I$ niech $X_S$ oznacza uporządkowaną listę argumentów $x_t$ dla $t\in I\setminus S$ w kolejności rosnących indeksów. W zapisie $f(v_1,\ldots,v_r,X_S)$, gdzie $r$ jest nieujemną liczbą całkowitą, $v_1,\ldots,v_r\in\mathfrak g$ oraz $r+|I\setminus S|=n$, wstawiamy najpierw podane wektory, a następnie wszystkie elementy listy $X_S$. Jeśli $X_S$ jest pusta, niczego nie dopisujemy. Dla dowolnego warunku $P$ niech $\mathbf 1_{P}$ będzie liczbą całkowitą równą $1$, gdy $P$ zachodzi, i $0$ w przeciwnym przypadku.
+
+W obliczeniach przyjmujemy pozycję pierwszego elementu każdej listy równą $0$. Po usunięciu z początkowej listy indeksów należących do $S$ pozycja pozostałego elementu $x_t$ wynosi
+\[
+ t-\big|\{s\in S:s<t\}\big|
+ \qquad(t\in I\setminus S).
+\]
+Jeżeli ponadto na początku listy wstawimy jeden nowy element, pozycja $x_t$ zwiększa się o $1$. Tych reguł użyjemy do wyznaczenia znaków w wewnętrznych sumach. W dalszym grupowaniu rozróżniamy wyrazy według wyboru indeksów, nawet gdy ich wartości w $M$ są równe.
+
+\medskip
+\noindent\textit{1. Dwa działania oraz działanie nawiasu.}
+W składniku $A^{n+1}A^nf$ grupujemy wyrazy według nieuporządkowanych par różnych indeksów. Dla ustalonej pary $i<j$ z $I$ wybór zewnętrznego indeksu $i$ daje wewnętrzną pozycję $j-1$ elementu $x_j$. Wybór zewnętrznego indeksu $j$ pozostawia element $x_i$ na pozycji $i$. Zatem suma tych dwóch wyrazów wynosi
+\[
+\begin{aligned}
+ &(-1)^{i+j-1}x_i\cdot(x_j\cdot f(X_{\{i,j\}}))\\
+ &\quad+(-1)^{i+j}x_j\cdot(x_i\cdot f(X_{\{i,j\}}))\\
+ &=(-1)^{i+j-1}[x_i,x_j]\cdot f(X_{\{i,j\}}),
+\end{aligned}
+\]
+gdzie użyliśmy tożsamości działania modułu.
+
+W składniku $B^{n+1}A^nf$ wybieramy zewnętrzny nawias $[x_i,x_j]$. Zgodnie z \eqref{lie:eq:ce-differential} kołańcuch $A^nf$ otrzymuje listę rozpoczynającą się od $[x_i,x_j]$, po którym następuje $X_{\{i,j\}}$. Wybór tego pierwszego argumentu jako czynnika działającego w $A^n$ daje znak $(-1)^0=1$, a całkowity wyraz wynosi
+\[
+ (-1)^{i+j}[x_i,x_j]\cdot f(X_{\{i,j\}}).
+\]
+Kasuje on poprzednią sumę dla tej samej pary. W ten sposób znikają wszystkie wyrazy $A^{n+1}A^nf$ oraz te wyrazy $B^{n+1}A^nf$, w których działa wstawiony nawias.
+
+\medskip
+\noindent\textit{2. Działanie i nawias o rozłącznych indeksach.}
+Ustalmy trzy różne indeksy $i,j,k\in I$ z $i<j$. W $A^{n+1}B^nf$ wybieramy zewnętrzne działanie elementu $x_k$, a następnie nawias $[x_i,x_j]$. Po usunięciu $x_k$ pozycje $x_i,x_j$ wynoszą odpowiednio $i-\mathbf 1_{k<i}$ i $j-\mathbf 1_{k<j}$. Otrzymujemy wyraz
+\[
+ (-1)^a x_k\cdot f([x_i,x_j],X_{\{i,j,k\}}),
+ \qquad
+ a=k+i+j-\mathbf 1_{k<i}-\mathbf 1_{k<j}.
+\]
+W $B^{n+1}A^nf$ możemy najpierw wybrać nawias $[x_i,x_j]$, a potem działanie elementu $x_k$. Jego pozycja na nowej liście to $1+k-\mathbf 1_{i<k}-\mathbf 1_{j<k}$. Powstaje wyraz
+\[
+ (-1)^b x_k\cdot f([x_i,x_j],X_{\{i,j,k\}}),
+ \qquad
+ b=i+j+1+k-\mathbf 1_{i<k}-\mathbf 1_{j<k}.
+\]
+Ponieważ indeksy są różne, mamy
+$\mathbf 1_{i<k}=1-\mathbf 1_{k<i}$ oraz
+$\mathbf 1_{j<k}=1-\mathbf 1_{k<j}$. Wobec tego
+\[
+ b-a=-1+2(\mathbf 1_{k<i}+\mathbf 1_{k<j}),
+\]
+czyli różnica wykładników jest nieparzysta. Oba wyrazy się kasują. Każdy wyraz $A^{n+1}B^nf$ odpowiada dokładnie jednej takiej trójce z wyróżnionym indeksem $k$; po stronie $B^{n+1}A^nf$ są to dokładnie pozostałe wyrazy, nieobjęte punktem 1.
+
+\medskip
+\noindent\textit{3. Dwa nawiasy o rozłącznych indeksach.}
+Pozostaje rozwinąć $B^{n+1}B^nf$. Wybierzmy dwie pary $i<j$ i $k<l$ z $I$, o czterech różnych indeksach (jeżeli takich indeksów nie ma, ta grupa jest pusta). Niech $S=\{i,j,k,l\}$. Dla zewnętrznego nawiasu $[x_i,x_j]$ i wewnętrznego nawiasu $[x_k,x_l]$ pozycje wewnętrznej pary są równe
+\[
+ 1+k-\mathbf 1_{i<k}-\mathbf 1_{j<k},
+ \qquad
+ 1+l-\mathbf 1_{i<l}-\mathbf 1_{j<l}.
+\]
+Stąd wyraz ma postać
+\[
+ (-1)^c f([x_k,x_l],[x_i,x_j],X_S),
+\]
+gdzie
+\[
+ c=i+j+k+l+2-
+    (\mathbf 1_{i<k}+\mathbf 1_{j<k}
+     +\mathbf 1_{i<l}+\mathbf 1_{j<l}).
+\]
+Po odwróceniu kolejności wyboru par otrzymujemy
+\[
+ (-1)^e f([x_i,x_j],[x_k,x_l],X_S),
+\]
+gdzie
+\[
+ e=i+j+k+l+2-
+    (\mathbf 1_{k<i}+\mathbf 1_{l<i}
+     +\mathbf 1_{k<j}+\mathbf 1_{l<j}).
+\]
+Sumy czterech wskaźników w wyrażeniach na $c$ i $e$ mają łącznie wartość $4$: dla każdego porównania dwóch różnych indeksów dokładnie jeden z przeciwnych warunków zachodzi. Zatem $c$ i $e$ mają tę samą parzystość. Naprzemienność $f$ daje
+\[
+ f([x_k,x_l],[x_i,x_j],X_S)
+ =-f([x_i,x_j],[x_k,x_l],X_S).
+\]
+Oba wyrazy się więc kasują. Zamiana kolejności wyboru par nie ma punktów stałych, gdyż pary są rozłączne. W ten sposób zgrupowaliśmy wszystkie wyrazy tego typu w rozłączne pary.
+
+\medskip
+\noindent\textit{4. Zagnieżdżone nawiasy.}
+W pozostałych wyrazach $B^{n+1}B^nf$ jeden z argumentów wewnętrznego nawiasu jest nawiasem wstawionym przez zewnętrzną sumę. Ustalmy trzy indeksy $i<j<k$ z $I$ i połóżmy $S=\{i,j,k\}$. Możemy wybrać jako zewnętrzny nawias dokładnie jedną z trzech par $(i,j)$, $(i,k)$, $(j,k)$. Wstawiony nawias znajduje się na pozycji $0$, a trzeci element na pozycji odpowiednio $k-1$, $j$ lub $i+1$. Znaki i argumenty trzech wyrazów są zatem następujące:
+\[
+\begin{aligned}
+ &(-1)^{i+j+k-1} f([[x_i,x_j],x_k],X_S),\\
+ &(-1)^{i+j+k} f([[x_i,x_k],x_j],X_S),\\
+ &(-1)^{i+j+k+1} f([[x_j,x_k],x_i],X_S).
+\end{aligned}
+\]
+Po wyłączeniu wspólnego znaku $(-1)^{i+j+k-1}$ i użyciu liniowości $f$ względem pierwszego argumentu ich suma jest równa
+\[
+ (-1)^{i+j+k-1}f(w,X_S),
+\]
+gdzie
+\[
+ w=[[x_i,x_j],x_k]-[[x_i,x_k],x_j]
+      +[[x_j,x_k],x_i]\in\mathfrak g.
+\]
+Na mocy antysymetrii nawiasu oraz tożsamości Jacobiego z Definicji~\ref{aa:def:lie-algebra} mamy
+\[
+\begin{aligned}
+ w&=-[x_k,[x_i,x_j]]-[x_j,[x_k,x_i]]
+     -[x_i,[x_j,x_k]]\\
+  &=0.
+\end{aligned}
+\]
+Suma trzech wyrazów jest więc zerowa. Każdy zagnieżdżony nawias odpowiada dokładnie jednej takiej trójce indeksów i jednemu z trzech wyborów zewnętrznej pary.
+
+\medskip
+W $B^{n+1}B^nf$ wewnętrzna para albo nie zawiera wstawionego nawiasu (punkt 3), albo go zawiera (punkt 4). Wraz z punktami 1 i 2 wyczerpuje to wszystkie wyrazy rozwinięcia. Otrzymujemy
+\[
+ (d^{n+1}d^nf)(x_0,\ldots,x_{n+1})=0.
+\]
+Ponieważ argumenty były dowolne, a iloczyny zewnętrzne $x_0\wedge\cdots\wedge x_{n+1}$ rozpinają $\Lambda^{n+2}_K\mathfrak g$, odwzorowanie $d^{n+1}d^nf$ jest zerowe. Dotyczy to każdego $f\in C^n$. Dowód nie wymaga dzielenia przez żaden skalar ani skończoności wymiarów.
+\end{proof}
+
+\begin{definicja}[Kompleks Chevalleya--Eilenberga]
+\label{lie:def:ce-complex}
+Rodzinę przestrzeni $C^\bullet(\mathfrak g,M)=(C^n(\mathfrak g,M))_{n\in\mathbb Z}$ wraz z rodziną odwzorowań $d^\bullet=(d^n)_{n\in\mathbb Z}$ nazywamy kompleksem Chevalleya--Eilenberga algebry Liego $\mathfrak g$ o współczynnikach w $M$. Przestrzenie $C^n$ i różniczki $d^n$ są określone odpowiednio w Definicjach~\ref{lie:def:ce-cochains} i~\ref{lie:def:ce-differential}. Jest to kompleks kołańcuchowy nad $K$: różniczki są liniowe, a warunek zerowania ich kolejnych złożeń zapewnia Twierdzenie~\ref{lie:thm:ce-square-zero}.
+\end{definicja}
+
+\section{Kohomologia i jej trzy pierwsze stopnie}
+
+\begin{definicja}[Kohomologia algebry Liego]
+\label{lie:def:ce-cohomology}
+Dla każdej liczby całkowitej $n$ przestrzeniami $n$-kocykli i $n$-kobrzegów algebry $\mathfrak g$ o współczynnikach w $M$ nazywamy odpowiednio podprzestrzenie $C^n=C^n(\mathfrak g,M)$
+\[
+ Z^n(\mathfrak g,M)=\ker(d^n:C^n\to C^{n+1}),
+ \qquad
+ B^n(\mathfrak g,M)=\operatorname{im}(d^{n-1}:C^{n-1}\to C^n).
+\]
+Z Twierdzenia~\ref{lie:thm:ce-square-zero} wynika $B^n(\mathfrak g,M)\subseteq Z^n(\mathfrak g,M)$, ponieważ dla $u\in C^{n-1}$ mamy $d^n(d^{n-1}u)=0$. Zatem kohomologia stopnia $n$ kompleksu z Definicji~\ref{lie:def:ce-complex} jest dobrze określoną przestrzenią ilorazową
+\[
+ H^n(\mathfrak g,M)=Z^n(\mathfrak g,M)/B^n(\mathfrak g,M).
+\]
+Nazywamy ją kohomologią Chevalleya--Eilenberga algebry Liego $\mathfrak g$ o współczynnikach w $M$. Dla kocyklu $f\in Z^n(\mathfrak g,M)$ jego klasę w $H^n(\mathfrak g,M)$ oznaczamy przez $[f]$.
+\end{definicja}
+
+Dla dowolnego całkowitego stopnia $n$ dwa kocykle $f,g\in Z^n(\mathfrak g,M)$ wyznaczają tę samą klasę wtedy i tylko wtedy, gdy $f-g\in B^n(\mathfrak g,M)$, czyli gdy istnieje $u\in C^{n-1}(\mathfrak g,M)$ taki, że $f-g=d^{n-1}u$. W szczególności $[f]=0$ wtedy i tylko wtedy, gdy $f$ jest kobrzegiem. Dla $n<0$ obie przestrzenie $Z^n$ i $B^n$ są zerowe, więc również $H^n(\mathfrak g,M)=\{0\}$.
+
+\begin{stwierdzenie}[Stopień zerowy]
+\label{lie:prop:ce-h0}
+Niech
+\[
+ M^{\mathfrak g}=\{m\in M:\ x\cdot m=0
+                       \text{ dla każdego }x\in\mathfrak g\}
+\]
+będzie podprzestrzenią wektorów niezmienniczych modułu $M$. Istnieje kanoniczny izomorfizm przestrzeni wektorowych $H^0(\mathfrak g,M)\cong M^{\mathfrak g}$.
+\end{stwierdzenie}
+\begin{proof}
+Przy utożsamieniu $C^0(\mathfrak g,M)=M$ z sekcji 1 mamy $(d^0m)(x)=x\cdot m$ dla każdego $m\in M$ i $x\in\mathfrak g$. Stąd $\ker d^0$ odpowiada dokładnie $M^{\mathfrak g}$. Jest to podprzestrzeń, ponieważ $d^0$ jest liniowe. Ponieważ $C^{-1}(\mathfrak g,M)=\{0\}$, mamy $B^0=\{0\}$. Utożsamienie $C^0$ z $M$ indukuje żądany izomorfizm, zadany przez $[f]\mapsto f(1)$ w opisie $C^0=\operatorname{Hom}_K(K,M)$.
+\end{proof}
+
+\begin{stwierdzenie}[Stopień pierwszy]
+\label{lie:prop:ce-h1}
+Przy utożsamieniu $C^1(\mathfrak g,M)=\operatorname{Hom}_K(\mathfrak g,M)$ zachodzą równości
+\[
+\begin{aligned}
+ Z^1(\mathfrak g,M)
+ &=\{f\in\operatorname{Hom}_K(\mathfrak g,M):
+       \ \forall x,y\in\mathfrak g,\ 
+       f([x,y])=x\cdot f(y)-y\cdot f(x)\},\\
+ B^1(\mathfrak g,M)
+ &=\{f_m:m\in M\},\qquad
+ f_m:\mathfrak g\to M,\quad f_m(x)=x\cdot m\quad(x\in\mathfrak g).
+\end{aligned}
+\]
+Przestrzeń $H^1(\mathfrak g,M)$ z Definicji~\ref{lie:def:ce-cohomology} jest więc dokładnie przestrzenią pierwszej kohomologii wprowadzoną po Definicji~\ref{aa:def:lie-one-cocycle}.
+\end{stwierdzenie}
+\begin{proof}
+Dla $f\in C^1(\mathfrak g,M)$ i $x,y\in\mathfrak g$ wzór \eqref{lie:eq:ce-differential} dla $n=1$ daje
+\[
+ (d^1f)(x,y)=x\cdot f(y)-y\cdot f(x)-f([x,y]).
+\]
+Zerowanie się $d^1f$ jest równoważne zerowaniu wszystkich tych wartości, ponieważ wektory $x\wedge y$ rozpinają $\Lambda_K^2\mathfrak g$. Dla $n=0$ różniczka przyporządkowuje $m\in M$ odwzorowanie $f_m$. Otrzymane opisy jądra i obrazu są identyczne z warunkami z Definicji~\ref{aa:def:lie-one-cocycle}. Zarówno podprzestrzeń kocykli, jak i podprzestrzeń kobrzegów są zatem w obu konstrukcjach te same.
+\end{proof}
+
+Na mocy pierwszego lematu Whiteheada (Twierdzenie~\ref{aa:tw:lie-whitehead-one}), jeżeli $K$ jest algebraicznie domkniętym ciałem charakterystyki zero, $\mathfrak g$ jest skończenie wymiarową półprostą algebrą Liego nad $K$, a $M$ jest skończenie wymiarowym $\mathfrak g$-modułem, to $H^1(\mathfrak g,M)=\{0\}$. Możemy zastosować ten wynik bez zmiany jego hipotez, ponieważ poprzednie stwierdzenie identyfikuje obie definicje pierwszej kohomologii.
+
+\begin{wniosek}[Pierwsza kohomologia przy działaniu trywialnym]
+\label{lie:cor:ce-h1-trivial}
+Niech $[\mathfrak g,\mathfrak g]$ oznacza rozpiętość liniową wszystkich nawiasów $[x,y]$ dla $x,y\in\mathfrak g$, zgodnie z Definicją~\ref{aa:def:lie-algebra}; iloraz $\mathfrak g/[\mathfrak g,\mathfrak g]$ rozpatrujemy jako przestrzeń wektorową nad $K$. Jeżeli działanie $\mathfrak g$ na $M$ jest trywialne, to znaczy $x\cdot m=0$ dla wszystkich $x\in\mathfrak g$ i $m\in M$, to istnieje kanoniczny izomorfizm
+\[
+ H^1(\mathfrak g,M)\cong
+ \operatorname{Hom}_K(\mathfrak g/[\mathfrak g,\mathfrak g],M).
+\]
+\end{wniosek}
+\begin{proof}
+Z trywialności działania i Stwierdzenia~\ref{lie:prop:ce-h1} otrzymujemy $B^1=\{0\}$. Odwzorowanie liniowe $f:\mathfrak g\to M$ jest kocyklem dokładnie wtedy, gdy $f([x,y])=0$ dla wszystkich $x,y\in\mathfrak g$. Przez liniowość jest to równoważne warunkowi $f|_{[\mathfrak g,\mathfrak g]}=0$. Niech $\pi:\mathfrak g\to\mathfrak g/[\mathfrak g,\mathfrak g]$ oznacza projekcję ilorazową. Każdy taki kocykl $f$ wyznacza odwzorowanie liniowe $\overline f:\mathfrak g/[\mathfrak g,\mathfrak g]\to M$, dane wzorem $\overline f(\pi(x))=f(x)$ dla $x\in\mathfrak g$. Wzór nie zależy od reprezentanta: jeśli $\pi(x)=\pi(y)$, to $x-y\in[\mathfrak g,\mathfrak g]$, więc $f(x)-f(y)=0$. Liniowość $\overline f$ wynika z liniowości $f$ i reguł działań na klasach ilorazowych. Odwrotnie, dla każdego $\overline f\in\operatorname{Hom}_K(\mathfrak g/[\mathfrak g,\mathfrak g],M)$ złożenie $\overline f\circ\pi$ jest kocyklem. Oba przyporządkowania są liniowe i wzajemnie odwrotne. Ponieważ $B^1=\{0\}$, otrzymujemy tezę.
+\end{proof}
+
+\begin{wniosek}[Pierwsza kohomologia reprezentacji dołączonej]
+\label{lie:cor:ce-h1-adjoint}
+Niech $Z(\mathfrak g)$ oznacza centrum, $\operatorname{Der}(\mathfrak g)$ przestrzeń derywacji $\mathfrak g\to\mathfrak g$, a $\operatorname{ad}(\mathfrak g)$ obraz reprezentacji dołączonej, zgodnie z Definicjami~\ref{aa:def:adjoint-lie} i~\ref{aa:def:lie-derivation}. Na mocy Stwierdzenia~\ref{aa:prop:lie-derivations} mamy $\operatorname{ad}(\mathfrak g)\subseteq\operatorname{Der}(\mathfrak g)$. Dla $M=\mathfrak g$ z działaniem dołączonym $x\cdot m=[x,m]$ dla $x,m\in\mathfrak g$ (Stwierdzenie~\ref{aa:prop:adjoint-lie}) zachodzą kanoniczne izomorfizmy przestrzeni wektorowych
+\[
+ H^0(\mathfrak g,\mathfrak g)\cong Z(\mathfrak g),
+ \qquad
+ H^1(\mathfrak g,\mathfrak g)\cong
+ \operatorname{Der}(\mathfrak g)/\operatorname{ad}(\mathfrak g).
+\]
+\end{wniosek}
+\begin{proof}
+Warunek $[x,m]=0$ dla każdego $x\in\mathfrak g$ jest równoważny warunkowi $[m,x]=0$ dla każdego $x$, przez antysymetrię nawiasu. Pierwszą tezę daje zatem Stwierdzenie~\ref{lie:prop:ce-h0}.
+
+Niech $D:\mathfrak g\to\mathfrak g$ będzie odwzorowaniem liniowym. Dla działania dołączonego warunek kocyklu ze Stwierdzenia~\ref{lie:prop:ce-h1} przyjmuje postać
+\[
+ D([x,y])=[x,D(y)]-[y,D(x)]
+         =[D(x),y]+[x,D(y)]\qquad(x,y\in\mathfrak g).
+\]
+Jest to dokładnie warunek derywacji, więc $Z^1(\mathfrak g,\mathfrak g)=\operatorname{Der}(\mathfrak g)$. Kobrzeg wyznaczony przez $m\in\mathfrak g$ jest odwzorowaniem $x\mapsto[x,m]=-\operatorname{ad}_m(x)=\operatorname{ad}_{-m}(x)$. Każdy taki kobrzeg jest zatem derywacją wewnętrzną, czyli derywacją postaci $\operatorname{ad}_u$ dla pewnego $u\in\mathfrak g$. Odwrotnie, każda derywacja $\operatorname{ad}_u$ jest kobrzegiem wyznaczonym przez $-u$. Stąd $B^1(\mathfrak g,\mathfrak g)=\operatorname{ad}(\mathfrak g)$; jest to podprzestrzeń $\operatorname{Der}(\mathfrak g)$ również na mocy Stwierdzenia~\ref{aa:prop:lie-derivations}. Przejście do przestrzeni ilorazowych daje drugi izomorfizm.
+\end{proof}
+
+\begin{stwierdzenie}[Stopień drugi]
+\label{lie:prop:ce-h2}
+Niech $\omega:\mathfrak g\times\mathfrak g\to M$ będzie naprzemiennym odwzorowaniem dwuliniowym, traktowanym jako element $C^2(\mathfrak g,M)$. Wtedy $\omega$ jest $2$-kocyklem wtedy i tylko wtedy, gdy dla wszystkich $x,y,z\in\mathfrak g$ zachodzi
+\begin{equation}
+\label{lie:eq:ce-two-cocycle}
+\begin{aligned}
+ 0={}&x\cdot\omega(y,z)-y\cdot\omega(x,z)+z\cdot\omega(x,y)\\
+    &-\omega([x,y],z)+\omega([x,z],y)-\omega([y,z],x).
+\end{aligned}
+\end{equation}
+Jest $2$-kobrzegiem wtedy i tylko wtedy, gdy istnieje odwzorowanie liniowe $a:\mathfrak g\to M$ takie, że
+\begin{equation}
+\label{lie:eq:ce-two-coboundary}
+ \omega(x,y)=x\cdot a(y)-y\cdot a(x)-a([x,y])
+ \qquad(x,y\in\mathfrak g).
+\end{equation}
+\end{stwierdzenie}
+\begin{proof}
+Podstawiamy $n=2$ i $(x_0,x_1,x_2)=(x,y,z)$ we wzorze \eqref{lie:eq:ce-differential}. Trzy składniki działania mają znaki $+,-,+$, a trzy składniki nawiasowe, dla par $(0,1)$, $(0,2)$, $(1,2)$, odpowiednio $-,+,-$. Otrzymujemy prawą stronę \eqref{lie:eq:ce-two-cocycle} jako wartość $(d^2\omega)(x,y,z)$. Element $d^2\omega$ jest zerowy dokładnie wtedy, gdy wszystkie te wartości dla $x,y,z\in\mathfrak g$ są zerowe, ponieważ wektory $x\wedge y\wedge z$ rozpinają $\Lambda_K^3\mathfrak g$. Dla kobrzegu stosujemy wzór dla $d^1a$ ze Stwierdzenia~\ref{lie:prop:ce-h1}, otrzymując \eqref{lie:eq:ce-two-coboundary}. Każdy kobrzeg jest kocyklem, ponieważ $d^2d^1=0$ na mocy Twierdzenia~\ref{lie:thm:ce-square-zero}.
+\end{proof}
+
+Dla naprzemiennego odwzorowania dwuliniowego $\omega:\mathfrak g\times\mathfrak g\to M$ przy działaniu trywialnym warunek \eqref{lie:eq:ce-two-cocycle}, po zmianie znaków i wykorzystaniu $[z,x]=-[x,z]$, można zapisać jako
+\[
+ \omega([x,y],z)+\omega([y,z],x)+\omega([z,x],y)=0
+ \qquad(x,y,z\in\mathfrak g),
+\]
+a warunek \eqref{lie:eq:ce-two-coboundary} jako istnienie liniowego $a:\mathfrak g\to M$ spełniającego $\omega(x,y)=-a([x,y])$ dla wszystkich $x,y\in\mathfrak g$. Interpretację klas $H^2(\mathfrak g,M)$ za pomocą rozszerzeń algebr Liego przez moduły abelowe omówimy osobno w następnym rozdziale.
+
+\section{Naturalność i przypadki brzegowe}
+
+\begin{stwierdzenie}[Odwzorowanie indukowane przez homomorfizm modułów]
+\label{lie:prop:ce-naturality}
+Ustalmy algebrę Liego $\mathfrak g$ nad $K$. Niech $M,N$ będą $\mathfrak g$-modułami, a $u:M\to N$ homomorfizmem tych modułów, to znaczy odwzorowaniem $K$-liniowym spełniającym $u(x\cdot m)=x\cdot u(m)$ dla $x\in\mathfrak g$, $m\in M$. Dla każdej liczby całkowitej $n$ odwzorowanie
+\[
+ C^n(u):C^n(\mathfrak g,M)\to C^n(\mathfrak g,N),
+ \qquad f\mapsto u\circ f
+\]
+w stopniu $n\geq0$, a w stopniu $n<0$ przyjmujemy za $C^n(u)$ jedyne odwzorowanie między przestrzeniami zerowymi. Rodzina $(C^n(u))_{n\in\mathbb Z}$ wyznacza odwzorowanie kompleksów kołańcuchowych. W każdym stopniu $n$ indukuje ono odwzorowanie liniowe
+\[
+ H^n(u):H^n(\mathfrak g,M)\to H^n(\mathfrak g,N),
+ \qquad [f]\mapsto[C^n(u)f]\quad(f\in Z^n(\mathfrak g,M)).
+\]
+Jeżeli $P$ jest kolejnym $\mathfrak g$-modułem i $v:N\to P$ homomorfizmem modułów, to
+\[
+ H^n(v\circ u)=H^n(v)\circ H^n(u),
+ \qquad H^n(\operatorname{id}_M)=\operatorname{id}_{H^n(\mathfrak g,M)}.
+\]
+\end{stwierdzenie}
+\begin{proof}
+Dla $n\geq0$ oraz $f\in C^n(\mathfrak g,M)$ złożenie $u\circ f:\Lambda_K^n\mathfrak g\to N$ jest liniowe, więc należy do $C^n(\mathfrak g,N)$. Przyporządkowanie $f\mapsto u\circ f$ jest liniowe dzięki liniowości $u$. Dla odróżnienia różniczek w kompleksach o współczynnikach w $M$ i $N$ oznaczamy je odpowiednio przez $d_M^n$ i $d_N^n$. Dla $n\geq0$, $f\in C^n(\mathfrak g,M)$ i $x_0,\ldots,x_n\in\mathfrak g$ wzór \eqref{lie:eq:ce-differential} daje
+\[
+\begin{aligned}
+ &(d_N^n(C^n(u)f))(x_0,\ldots,x_n)\\
+ &\quad=\sum_{i=0}^n(-1)^i x_i\cdot
+     u(f(x_0,\ldots,\widehat{x_i},\ldots,x_n))\\
+ &\qquad+\sum_{0\leq i<j\leq n}(-1)^{i+j}
+     u(f([x_i,x_j],x_0,\ldots,\widehat{x_i},\ldots,
+              \widehat{x_j},\ldots,x_n))\\
+ &\quad=u((d_M^nf)(x_0,\ldots,x_n))\\
+ &\quad=(C^{n+1}(u)(d_M^nf))(x_0,\ldots,x_n).
+\end{aligned}
+\]
+W przedostatniej równości użyliśmy własności homomorfizmu modułów, aby przenieść działanie $x_i$ przez $u$, a następnie liniowości $u$, aby wyłączyć je przed obie sumy. W stopniu zerowym interpretujemy wartość $f$ na pustej liście jak w sekcji 1. Dla $n\geq0$ równość wartości na wszystkich iloczynach $x_0\wedge\cdots\wedge x_n$, które rozpinają $\Lambda_K^{n+1}\mathfrak g$, daje równość kołańcuchów. Dla $n<0$ obie strony równości odwzorowań mają zerową dziedzinę. Otrzymujemy więc
+\[
+ d_N^n\circ C^n(u)=C^{n+1}(u)\circ d_M^n
+ \qquad(n\in\mathbb Z).
+\]
+Jest to warunek odwzorowania kompleksów kołańcuchowych z definicji przywołanej w sekcji 1.
+
+Ustalmy całkowity stopień $n$. Jeśli $f\in Z^n(\mathfrak g,M)$, to $d_N^n(C^n(u)f)=C^{n+1}(u)(0)=0$. Jeśli $f=d_M^{n-1}a$ dla $a\in C^{n-1}(\mathfrak g,M)$, to $C^n(u)f=d_N^{n-1}(C^{n-1}(u)a)$ jest kobrzegiem. Gdy $f,g\in Z^n(\mathfrak g,M)$ reprezentują tę samą klasę, różnica $f-g$ jest kobrzegiem, a z liniowości $C^n(u)$ wynika, że $C^n(u)f-C^n(u)g=C^n(u)(f-g)$ jest kobrzegiem w kompleksie o współczynnikach w $N$. To dowodzi dobrego określenia na ilorazie. Liniowość indukowanego odwzorowania wynika z liniowości $C^n(u)$ i działań na klasach ilorazowych. Wreszcie dla $n\geq0$ i $f\in C^n(\mathfrak g,M)$ mamy
+\[
+ C^n(v\circ u)f=(v\circ u)\circ f
+              =v\circ(u\circ f)=C^n(v)(C^n(u)f),
+\]
+a $C^n(\operatorname{id}_M)f=f$. W stopniach ujemnych te równości zachodzą, ponieważ wszystkie odpowiednie przestrzenie są zerowe. Przechodząc do klas kocykli, otrzymujemy obie żądane równości.
+\end{proof}
+
+\begin{wniosek}[Zanikanie i przypadki zerowe]
+\label{lie:cor:ce-vanishing}
+Zachodzą następujące własności:
+\begin{enumerate}
+ \item Jeżeli $\dim_K\mathfrak g=r<\infty$, to $H^n(\mathfrak g,M)=\{0\}$ dla każdej liczby całkowitej $n>r$.
+ \item Jeżeli $\mathfrak g=\{0\}$, to $H^0(\mathfrak g,M)\cong M$ oraz $H^n(\mathfrak g,M)=\{0\}$ dla każdego całkowitego $n\ne0$.
+ \item Jeżeli $M=\{0\}$, to $H^n(\mathfrak g,M)=\{0\}$ dla wszystkich całkowitych $n$.
+ \item Jeżeli $[x,y]=0$ dla wszystkich $x,y\in\mathfrak g$ i $x\cdot m=0$ dla wszystkich $x\in\mathfrak g$, $m\in M$, to dla każdego całkowitego $n\geq0$ mamy kanoniczny izomorfizm
+ \[
+ H^n(\mathfrak g,M)\cong\operatorname{Hom}_K(\Lambda_K^n\mathfrak g,M).
+ \]
+\end{enumerate}
+\end{wniosek}
+\begin{proof}
+W punkcie 1 Twierdzenie~\ref{thm:lin11-zew-baza} daje $\Lambda_K^n\mathfrak g=\{0\}$ dla $n>r$, ponieważ nie istnieje ściśle rosnąca $n$-elementowa lista indeksów wybranych spośród $r$ indeksów bazy. Zatem $C^n=\operatorname{Hom}_K(\{0\},M)=\{0\}$, co wymusza zerowanie $Z^n$, $B^n$ i $H^n$. W punkcie 2 dla $n>0$ stosujemy punkt 1 z $r=0$, a dla $n<0$ korzystamy z Definicji~\ref{lie:def:ce-cochains}. Ponieważ jedyny element algebry zerowej działa jako operator zerowy, mamy $M^{\mathfrak g}=M$, więc Stwierdzenie~\ref{lie:prop:ce-h0} daje tezę w stopniu zero.
+
+W punkcie 3 dla każdego $n\geq0$ jedyne odwzorowanie liniowe z $\Lambda_K^n\mathfrak g$ do $\{0\}$ jest zerowe. W stopniach ujemnych kołańcuchy są również zerowe z definicji. W punkcie 4 wszystkie składniki obu sum w \eqref{lie:eq:ce-differential} znikają: pierwszej z powodu zerowego działania, drugiej z powodu zerowego nawiasu i liniowości kołańcucha względem pierwszego argumentu (w stopniu zero ta suma jest pusta). Stąd $d^n=0$ dla każdego całkowitego $n$, $Z^n=C^n$ i $B^n=\{0\}$. Przejście do ilorazu i zastosowanie Definicji~\ref{lie:def:ce-cochains} daje tezę.
+\end{proof}
+
+% Koniec uzgodnionego rdzenia LIE-19; przed integracją stabilizacja i odbiór.

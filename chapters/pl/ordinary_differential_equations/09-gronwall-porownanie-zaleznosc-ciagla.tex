@@ -1,0 +1,1603 @@
+\chapter{Nierówności różniczkowe i całkowe, zasada porównania i ciągła zależność}
+\label{rrz:ch:gronwall}
+
+W poprzednim rozdziale oszacowania wzrostu
+pozwoliły nam wykazać globalne istnienie.
+Teraz rozbudujemy odpowiadającą im metodę
+całkową. Najważniejszym wynikiem będzie
+ilościowe oszacowanie różnicy dwóch
+rozwiązań, a następnie dowód ich ciągłej
+zależności od danych początkowych i od
+prawej strony równania na całym zwartym
+podprzedziale istnienia. W dalszej części rozdziału
+omówimy liniowe nierówności różniczkowe, pochodne
+Diniego, nieliniową nierówność Bihariego oraz
+porównanie czasów eksplozji.
+
+\section{Nierówność Gronwalla w postaci całkowej}
+
+\begin{twierdzenie}[Nierówność Gronwalla z wymuszeniem]
+\label{rrz:thm:gronwall-continuous}
+Niech $a,b\in\R$, $a<b$, $c\ge0$, oraz
+$u,A,B:[a,b]\to[0,\infty)$ będą
+funkcjami ciągłymi. Załóżmy, że
+\begin{equation}
+ u(t)\le c+\int_a^t
+       (A(s)+B(s)u(s))\,\mathrm ds
+ \qquad(t\in[a,b]).
+ \label{rrz:eq:gronwall-hyp}
+\end{equation}
+Wtedy dla $t\in[a,b]$ zachodzi
+\begin{equation}
+ u(t)\le c\exp\left(\int_a^t B(r)\,\mathrm dr\right)
+ +\int_a^t A(s)
+       \exp\left(\int_s^t B(r)\,\mathrm dr\right)\,\mathrm ds .
+ \label{rrz:eq:gronwall-forcing}
+\end{equation}
+W szczególności gdy $A\equiv0$, mamy
+$u(t)\le c\exp(\int_a^t B(r)\,\mathrm dr)$.
+\end{twierdzenie}
+\begin{proof}
+Niech
+\[
+ H(t)=c+\int_a^t (A(s)+B(s)u(s))\,\mathrm ds,
+  \qquad P(t)=\int_a^t B(s)\,\mathrm ds .
+\]
+Funkcje $H,P$ są klasy $C^1$ we wnętrzu
+odcinka i ciągłe na końcach,
+ich pochodne to $H'=A+Bu$ oraz $P'=B$.
+Z założenia $H\ge u$, więc dzięki
+nieujemności $B$ otrzymujemy
+$H'\le A+BH$. Z reguły iloczynu
+\[
+ (e^{-P}H)'=e^{-P}(H'-BH)\le e^{-P}A.
+\]
+Całkując (w sensie Riemanna) od $a$
+do $t$ i wykorzystując
+$H(a)=c$, $P(a)=0$, dostajemy
+\[
+ e^{-P(t)}H(t)\le c+
+          \int_a^t e^{-P(s)}A(s)\,\mathrm ds.
+\]
+Mnożymy przez $e^{P(t)}>0$ i
+stosujemy $u(t)\le H(t)$.
+Ponieważ $P(t)-P(s)=\int_s^t B(r)\,\mathrm dr$,
+otrzymujemy dokładnie
+\eqref{rrz:eq:gronwall-forcing}.
+\end{proof}
+
+W dowodzie wykorzystaliśmy ten sam
+mechanizm czynnika całkującego, który
+w rozdziale \ref{rrz:ch:continuation}
+dał oszacowanie wzrostu rozwiązania.
+Tutaj funkcja $u$ nie musi być
+różniczkowalna: różniczkujemy funkcję
+$H$ zdefiniowaną przez całkę,
+a nie samą funkcję $u$.
+
+\begin{wniosek}[Wariant z niemalejącym składnikiem]
+\label{rrz:cor:gronwall-monotone}
+Niech $u,B:[a,b]\to[0,\infty)$
+będą ciągłe, a $h:[a,b]\to[0,\infty)$
+będzie funkcją niemalejącą.
+Jeżeli
+\[
+ u(t)\le h(t)+\int_a^t B(s)u(s)\,\mathrm ds
+ \quad(t\in[a,b]),
+\]
+to
+\[
+ u(t)\le h(t)\exp\left(\int_a^t B(r)\,\mathrm dr\right).
+\]
+\end{wniosek}
+\begin{proof}
+Ustalmy $t\in(a,b]$. Dla każdego
+$r\in[a,t]$ mamy
+$h(r)\le h(t)$, a więc
+\[
+ u(r)\le h(t)+\int_a^r B(s)u(s)\,\mathrm ds .
+\]
+Stosujemy twierdzenie
+\ref{rrz:thm:gronwall-continuous}
+na $[a,t]$ ze stałą $c=h(t)$
+i $A=0$, a nierówność odczytujemy
+w prawym końcu $t$.
+Dla $t=a$ wniosek jest dany
+bezpośrednio przez założenie.
+\end{proof}
+
+\begin{przyklad}[Stałe współczynniki i ostrość oszacowania]
+\label{rrz:ex:gronwall-sharp}
+Niech $a<b$, $A_0,B_0,c\ge0$ i
+$u:[a,b]\to[0,\infty)$ będzie ciągła, taka że
+dla każdego $t\in[a,b]$
+\[
+ u(t)\le c+\int_a^t
+ (A_0+B_0u(s))\,\mathrm ds .
+\]
+Jeżeli $B_0>0$, twierdzenie daje
+\[
+ u(t)\le ce^{B_0(t-a)}
+ +A_0\int_a^t e^{B_0(t-s)}\,\mathrm ds
+ =ce^{B_0(t-a)}+\frac{A_0}{B_0}(e^{B_0(t-a)}-1).
+\]
+Gdy $B_0=0$ otrzymujemy
+$u(t)\le c+A_0(t-a)$.
+Oszacowania są ostre: dla funkcji
+$u$ równej prawej stronie odpowiedniej
+nierówności zachodzi $u(a)=c$ oraz
+$u'=A_0+B_0u$; całkując to równanie
+od $a$ do $t$, dostajemy równość
+w założeniu. Przejście od oszacowania
+całkowego do wykładniczej nie
+powoduje zatem koniecznej utraty
+dokładności w każdej sytuacji.
+\end{przyklad}
+
+\section{Wariant z całkowalnymi współczynnikami}
+
+\begin{twierdzenie}[Nierówność Gronwalla z całkowalnymi współczynnikami]
+\label{rrz:thm:gronwall-measurable}
+Niech $a<b$, $c\ge0$,
+$u:[a,b]\to[0,\infty)$ będzie ciągła,
+a $A,B\in\mathcal L^1([a,b],\lambda_1)$
+nieujemne. Jeżeli dla wszystkich
+$t\in[a,b]$ zachodzi
+\[
+ u(t)\le c+\int_a^t
+ (A(s)+B(s)u(s))\,\mathrm d\lambda_1(s),
+\]
+to
+\[
+ \begin{aligned}
+ u(t)&\le c\exp\left(\int_a^t B(r)\,\mathrm d\lambda_1(r)\right)\\
+ &\qquad+\int_a^t A(s)
+ \exp\left(\int_s^t B(r)\,\mathrm d\lambda_1(r)\right)
+ \,\mathrm d\lambda_1(s).
+ \end{aligned}
+\]
+\end{twierdzenie}
+\begin{proof}
+Definiujemy $H(t)=c+\int_a^t
+(A(s)+B(s)u(s))\,\mathrm d\lambda_1(s)$
+oraz $P(t)=\int_a^t B(s)\,\mathrm d\lambda_1(s)$.
+Funkcje podcałkowe są całkowalne
+(z ograniczoności $u$ na odcinku),
+więc $H,P$ są bezwzględnie ciągłe,
+a ich pochodne prawie wszędzie to
+odpowiednio $A+Bu$ oraz $B$.
+Z założenia $u\le H$ i $B\ge0$
+prawie wszędzie, więc
+$H'\le A+BH$ prawie wszędzie.
+Funkcja $e^{-P}$ jest bezwzględnie
+ciągła, ponieważ funkcja wykładnicza
+jest lipschitzowska na zwartym
+przedziale wartości $-P$.
+Iloczyn $e^{-P}H$ jest bezwzględnie
+ciągły; uzasadnienie przez ograniczenie
+sum przyrostów iloczynu podaliśmy
+w dowodzie
+\ref{rrz:thm:caratheodory-growth}.
+Prawie wszędzie reguła łańcuchowa
+i reguła iloczynu dają
+\[
+ (e^{-P}H)'=e^{-P}(H'-BH)\le e^{-P}A.
+\]
+Twierdzenie o charakterystyce funkcji
+bezwzględnie ciągłych
+(\atlasref{RTPC-03::rtpc:thm:ac-lebesgue}{całka pochodnej funkcji bezwzględnie ciągłej})
+pozwala scałkować tę nierówność
+w sensie Lebesgue'a:
+\[
+ e^{-P(t)}H(t)\le c+
+      \int_a^t e^{-P(s)}A(s)\,\mathrm d\lambda_1(s).
+\]
+Dalsze przekształcenie jest identyczne
+jak w przypadku ciągłym.
+\end{proof}
+
+Jeżeli oszacowanie całkowe dotyczy
+odcinka na lewo od czasu początkowego
+$t_0$, o postaci
+\[
+ u(t)\le c+\int_t^{t_0}
+ (A(s)+B(s)u(s))\,\mathrm ds,\qquad t\le t_0,
+\]
+dla funkcji ciągłych, to podstawienie
+$r=t_0-t$ daje nierówność zorientowaną
+w prawą stronę dla funkcji
+$\widetilde u(r)=u(t_0-r)$,
+$\widetilde A(r)=A(t_0-r)$,
+$\widetilde B(r)=B(t_0-r)$,
+$r\in[0,t_0-a]$.
+Podstawiając $v=t_0-s$ w całce,
+mamy
+\[
+ \widetilde u(r)\le c+\int_0^r
+ (\widetilde A(v)+\widetilde B(v)\widetilde u(v))\,\mathrm dv.
+\]
+Po zastosowaniu twierdzenia Gronwalla
+i przywróceniu czasu $t$ otrzymujemy
+\[
+ u(t)\le c\exp\left(\int_t^{t_0} B(r)\,\mathrm dr\right)
+ +\int_t^{t_0} A(s)
+       \exp\left(\int_t^s B(r)\,\mathrm dr\right)\,\mathrm ds.
+\]
+Taki sam argument dla funkcji
+całkowalnych daje odpowiednio całki
+Lebesgue'a z jawną miarą $\lambda_1$.
+Zwróćmy uwagę, że granice są uporządkowane:
+w oszacowaniach norm nie występuje
+ujemna całka po odwróconych granicach.
+
+\section{Porównanie rozwiązań skalarnych}
+
+Dla układów wektorowych używamy
+normy, ponieważ nie ma naturalnego
+całkowitego porządku przestrzeni $\R^n$.
+Dla RRZ skalarnych można wykorzystać
+porządek liczb rzeczywistych i otrzymać
+porównanie także funkcji, które
+spełniają nierówność różniczkową.
+
+\begin{definicja}[Rozwiązanie dolne i górne]
+Niech $I\subset\R$ i $V\subset\R$
+będą niepustymi otwartymi przedziałami
+oraz $f:I\times V\to\R$ funkcją
+ciągłą. Funkcję $u:J\to V$ klasy $C^1$,
+gdzie $J\subset I$ jest niepustym
+otwartym przedziałem, nazywamy
+rozwiązaniem dolnym, jeżeli
+$u'(t)\le f(t,u(t))$ dla wszystkich
+$t\in J$. Analogicznie rozwiązanie
+górne $v$ spełnia $v'(t)\ge f(t,v(t))$.
+Rozwiązanie klasyczne spełnia oba
+warunki jako równości.
+\end{definicja}
+
+\begin{twierdzenie}[Zasada porównania wprzód]
+\label{rrz:thm:scalar-comparison}
+Niech $[a,b]\subset I$, $a<b$,
+a $u,v:[a,b]\to V$ będą ciągłe
+i klasy $C^1$ we wnętrzu odcinka,
+spełniające
+$u'\le f(t,u)$ oraz $v'\ge f(t,v)$
+we wnętrzu. Załóżmy, że
+$u(a)\le v(a)$. Niech istnieje
+ciągła funkcja $L:[a,b]\to[0,\infty)$
+taka, że dla każdego $t\in[a,b]$
+oraz $z,w\in V$ z $z\ge w$
+\[
+ f(t,z)-f(t,w)\le L(t)(z-w).
+\]
+Wtedy $u(t)\le v(t)$ dla wszystkich
+$t\in[a,b]$.
+Wystarczy, aby powyższy warunek
+zachodził dla $z,w$ w przedziale
+zawierającym wartości $u$ i $v$.
+\end{twierdzenie}
+\begin{proof}
+Niech $w:[a,b]\to\R$, $w(t)=u(t)-v(t)$.
+Gdyby dla pewnego $t\in(a,b)$
+zachodziło $w(t)>0$, weźmy składową
+względnie otwartego zbioru
+$\{s\in[a,b]:w(s)>0\}$ zawierającą $t$.
+Jej lewy koniec $l$ należy do $[a,t)$;
+z ciągłości $w$ i maksymalności
+składowej mamy $w(l)=0$,
+jeśli $l>a$, a dla $l=a$
+mamy $w(l)\le0$ z danej początkowej.
+Na $(l,t]$ we wnętrzu $[a,b]$
+mamy $u>v$, więc
+\[
+ w'(s)=u'(s)-v'(s)\le f(s,u(s))-f(s,v(s))\le L(s)w(s).
+\]
+Dla $s\in(l,t]$ funkcja
+$G(s)=w(s)\exp(-\int_l^s L(r)\,\mathrm dr)$
+ma pochodną
+$G'=e^{-\int_l^s L(r)\,\mathrm dr}(w'-Lw)\le0$.
+Z twierdzenia o wartości średniej
+i ciągłości w $l$ wnioskujemy
+$G(t)\le G(l)=w(l)\le0$.
+Ponieważ wykładnicza jest dodatnia,
+dostajemy $w(t)\le0$, sprzeczność.
+W $b$ nierówność wynika z ciągłości
+od lewej; w $a$ jest założeniem.
+\end{proof}
+Warunek jednostronny jest słabszy
+od obustronnego warunku Lipschitza;
+wystarczająca jest górna kontrola
+różnicy $f(t,z)-f(t,w)$ dla $z\ge w$.
+Twierdzenie działa w kierunku czasu
+rosnącego. Dla porównania wstecz
+odbijamy czas $r=t_0-t$, co zastępuje
+pole przez $\widetilde f(r,z)=-f(t_0-r,z)$
+i zamienia role rozwiązania dolnego
+oraz górnego. Aby zastosować twierdzenie
+do odbitego pola, potrzeba więc
+\[
+ f(t,z)-f(t,w)\ge -L(t)(z-w),\qquad z\ge w.
+\]
+Pierwotne oszacowanie jednostronne
+z góry nie musi dawać tego
+oszacowania z dołu.
+
+\begin{przyklad}[Jednoznaczność wprzód nie oznacza jednoznaczności wstecz]
+Na $\R^2$ niech $f(t,y)=-\sqrt{\max\{y,0\}}$.
+Funkcja jest nierosnąca względem $y$,
+więc dla $z\ge w$ mamy $f(t,z)-f(t,w)\le0$
+i warunek porównania ze stałą $L=0$.
+Dla $y(0)=0$ istnieją jednak różne
+rozwiązania wstecz: funkcja zerowa
+oraz funkcja
+\[
+ y(t)=\begin{cases}t^2/4,&t<0,\\0,&t\ge0.\end{cases}
+\]
+Obie są klasy $C^1$ (w $0$ wartości
+i pochodne jednostronne są zerowe).
+Dla $t<0$ mamy $y'(t)=t/2=-\sqrt{t^2/4}$,
+a dla $t\ge0$ równanie ma obie strony
+równe zero. Gdyby porównanie wstecz
+wynikało z samego górnego warunku,
+dwa rozwiązania z tą samą wartością
+w zerze musiałyby być identyczne
+po lewej stronie, czego ten przykład
+nie spełnia.
+\end{przyklad}
+
+Jeżeli $f$ spełnia warunki Carathéodory'ego
+i $u,v$ są bezwzględnie ciągłe,
+a nierówności różniczkowe i jednostronny
+warunek Lipschitza z nieujemną
+$L\in\mathcal L^1([a,b],\lambda_1)$
+zachodzą prawie wszędzie (wspólny
+zbiór wyjątkowy dla $z,w$), dowód
+przechodzi w tej samej postaci.
+Na dodatniej składowej używamy
+$G(s)=w(s)\exp(-\int_l^s L(r)\,\mathrm d\lambda_1(r))$,
+która jest bezwzględnie ciągła
+(zachodzi to przez iloczyn i złożenie
+z funkcją wykładniczą na zwartym zakresie,
+jak w twierdzeniu \ref{rrz:thm:caratheodory-growth}).
+Jej pochodna jest niedodatnia
+prawie wszędzie, więc z twierdzenia
+o funkcjach bezwzględnie ciągłych
+dla $l<s<t$ mamy
+$G(t)-G(s)=\int_s^t G'(r)\,\mathrm d\lambda_1(r)\le0$.
+Przejście z $s\downarrow l$ daje
+tę samą sprzeczność.
+
+\begin{przyklad}[Przedział niezmienniczy dla równania logistycznego z czasem]
+\label{rrz:ex:comparison-strip}
+Niech $a:\R\to\R$ będzie ciągła
+i niech $a(t)\le M$ dla każdego
+$t$, gdzie $M\ge0$. Rozważmy $f:\R^2\to\R$,
+$f(t,y)=a(t)y-y^2$, i dane
+$(t_0,y_0)\in\R\times[0,M]$:
+\[
+ y'=a(t)y-y^2,\qquad y(t_0)=y_0 .
+\]
+Funkcja zerowa jest rozwiązaniem
+dolnym (w rzeczywistości rozwiązaniem);
+funkcja stała $M$ jest rozwiązaniem
+górnym, bo
+$0\ge a(t)M-M^2$.
+Prawa strona jest ciągła i lokalnie
+lipschitzowska względem $y$, gdyż
+$D_y f(t,y)=a(t)-2y$ jest ciągła.
+Na każdym zwartym podprzedziale
+istnienia rozwiązania i przedziale
+obejmującym jego wartości oraz $0,M$
+pochodna $D_yf$ ma skończone ograniczenie,
+więc warunek porównania jest spełniony
+z lokalną stałą $L$. Stosujemy
+twierdzenie najpierw do $0,y$,
+a następnie do $y,M$. Dostajemy
+$0\le y(t)\le M$ dla wszystkich
+$t\ge t_0$ z przedziału istnienia.
+Z wniosku \ref{rrz:cor:finite-blowup}
+rozwiązanie nie może mieć skończonego
+prawego końca, więc istnieje
+dla wszystkich $t\ge t_0$.
+Nie twierdzimy, że przedział $[0,M]$
+jest niezmienniczy w kierunku czasu
+malejącego.
+\end{przyklad}
+
+\section{Oszacowanie różnicy dwóch rozwiązań}
+
+Wróćmy do układu
+$y'=f(t,y)$ na $U\subset\R\times\R^n$.
+Dla rozwiązania przybliżonego lub
+rozwiązania równania z zaburzoną
+prawą stroną chcemy kontrolować
+różnicę wartości za pomocą
+różnicy danych i różnicy pól.
+
+\begin{twierdzenie}[Zależność ilościowa na wspólnym odcinku]
+\label{rrz:thm:continuous-estimate}
+Niech $n\in\mathbb N$, $n\ge1$,
+$K=[a,b]$, $a<b$, $t_0\in K$.
+W $\R^n$ używamy normy euklidesowej.
+Niech $f,g:U\to\R^n$ będą ciągłe,
+gdzie $U\subset\R\times\R^n$ jest
+otwarty, a $y,z:K\to\R^n$
+są ciągłymi rozwiązaniami odpowiednio
+$y'=f(t,y)$ i $z'=g(t,z)$ we wnętrzu
+$K$, z wykresami w $U$.
+Załóżmy, że istnieją ciągłe funkcje
+$L,\rho:K\to[0,\infty)$ takie, że
+dla każdego $t\in K$
+\[
+ \begin{aligned}
+ \|f(t,y(t))-f(t,z(t))\|&\le L(t)\|y(t)-z(t)\|,\\
+ \|f(t,z(t))-g(t,z(t))\|&\le\rho(t).
+ \end{aligned}
+\]
+Oznaczmy $d_0=\|y(t_0)-z(t_0)\|$.
+Dla $t\in[t_0,b]$ zachodzi
+\begin{equation}
+ \|y(t)-z(t)\|\le
+ d_0\exp\left(\int_{t_0}^t L(r)\,\mathrm dr\right)
+ +\int_{t_0}^t\rho(s)\exp\left(\int_s^t L(r)\,\mathrm dr\right)\,\mathrm ds .
+ \label{rrz:eq:continuous-estimate}
+\end{equation}
+Dla $t\in[a,t_0]$ zachodzi
+\[
+ \|y(t)-z(t)\|\le
+ d_0\exp\left(\int_t^{t_0} L(r)\,\mathrm dr\right)
+ +\int_t^{t_0}\rho(s)\exp\left(\int_t^s L(r)\,\mathrm dr\right)\,\mathrm ds.
+\]
+\end{twierdzenie}
+\begin{proof}
+Równania całkowe są spełnione
+na $K$ przez ciągłość, także wtedy,
+gdy $t_0$ jest jego końcem.
+Dla $d:K\to[0,\infty)$,
+$d(t)=\|y(t)-z(t)\|$ i $t\ge t_0$
+po odjęciu równań dostajemy
+\[
+ \begin{aligned}
+ d(t)&\le d_0+\int_{t_0}^t
+            \|f(s,y(s))-g(s,z(s))\|\,\mathrm ds\\
+ &\le d_0+\int_{t_0}^t (L(s)d(s)+\rho(s))\,\mathrm ds.
+ \end{aligned}
+\]
+W drugiej nierówności dodaliśmy
+i odjęliśmy $f(s,z(s))$
+oraz zastosowaliśmy oba założenia.
+Stosujemy twierdzenie
+\ref{rrz:thm:gronwall-continuous}
+z $c=d_0$, $A=\rho$, $B=L$
+na $[t_0,b]$, jeśli $b>t_0$;
+gdy $b=t_0$, nierówność jest równością.
+Dla $t<t_0$ norma całki o odwróconych
+granicach jest ograniczona całką
+normy po $[t,t_0]$. Stosujemy
+odwróconą wersję nierówności Gronwalla.
+\end{proof}
+
+Jeżeli $L,\rho$ są stałe, to
+\eqref{rrz:eq:continuous-estimate}
+i analogiczne oszacowanie po lewej
+stronie można zapisać jako
+\[
+ \|y(t)-z(t)\|\le
+ \begin{cases}
+ d_0e^{L|t-t_0|}+\dfrac{\rho}{L}(e^{L|t-t_0|}-1),
+ &L>0,\\[3pt]
+ d_0+\rho|t-t_0|,&L=0.
+ \end{cases}
+\]
+Jeżeli $f=g$, drugi składnik znika,
+a $d_0=0$ daje jednoznaczność
+na wspólnym odcinku.
+Dla prawych stron $f,g$ spełniających
+lokalnie warunki Carathéodory'ego na $U$,
+rozwiązań $y,z$ bezwzględnie ciągłych
+na $K$ i nieujemnych
+$L,\rho\in\mathcal L^1(K,\lambda_1)$
+z warunkami prawie wszędzie dowód jest ten sam,
+ale zapisujemy całki jawnie względem
+$\lambda_1$ i stosujemy twierdzenie
+\ref{rrz:thm:gronwall-measurable}.
+Na przykład dla $t\ge t_0$ mamy
+\[
+ d(t)\le d_0+\int_{t_0}^t
+      (L(s)d(s)+\rho(s))\,\mathrm d\lambda_1(s),
+\]
+a stąd
+\[
+ d(t)\le d_0\exp\left(\int_{t_0}^t L(r)\,\mathrm d\lambda_1(r)\right)
+  +\int_{t_0}^t\rho(s)
+   \exp\left(\int_s^t L(r)\,\mathrm d\lambda_1(r)\right)
+      \,\mathrm d\lambda_1(s).
+\]
+
+\begin{przyklad}[Zaburzenie danych oraz stałe wymuszenie]
+\label{rrz:ex:perturbation-sharp}
+Rozważmy na $\R^2$ równania
+$y'=Ly$, $z'=Lz+\rho$, $L>0$, $\rho\ge0$,
+z danymi $y(0)=0$, $z(0)=d_0\ge0$.
+Mamy $y=0$ oraz z wariacji stałej
+\[
+ z(t)=d_0e^{Lt}+\frac{\rho}{L}(e^{Lt}-1).
+\]
+Dla $t\ge0$ funkcja $z$ jest nieujemna,
+więc $|y(t)-z(t)|=z(t)$.
+Oszacowanie różnicy jest tu równością:
+$|f(t,y)-f(t,z)|=L|y-z|$,
+$|f(t,z)-g(t,z)|=\rho$.
+Oznacza to, że niewielki błąd danych
+i niewielka stała różnica pól
+mogą być wzmacniane wykładniczo
+w miarę upływu czasu.
+\end{przyklad}
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[x=2.1cm,y=1.4cm,>=Stealth]
+\draw[->,gray] (-.15,0)--(2.4,0) node[below]{$t$};
+\draw[->,gray] (0,-.12)--(0,2.1) node[left]{$y,z$};
+\fill[orange!12] (0,0)--plot[domain=0:2.1,samples=60]
+ (\x,{.1*exp(\x)+.1*(exp(\x)-1)})--(2.1,0)--cycle;
+\draw[blue!80!black,thick] (0,0)--(2.1,0)
+ node[below left]{$y=0$};
+\draw[orange!85!black,very thick,domain=0:2.1,samples=70]
+ plot(\x,{.1*exp(\x)+.1*(exp(\x)-1)});
+\fill (0,.1) circle (1.3pt) node[left]{$d_0$};
+\node[orange!85!black,anchor=west] at (1.27,1.56)
+ {$z=0{,}2e^t-0{,}1$};
+\end{tikzpicture}
+\caption{Przykład ostrego oszacowania Gronwalla
+dla $L=1$, $d_0=\rho=0{,}1$: obszar
+pomiędzy wykresami obrazuje wzrastający błąd.}
+\label{rrz:fig:gronwall-sharp}
+\end{figure}
+
+\section{Ciągła zależność na całym przedziale istnienia odniesienia}
+
+Poprzednie oszacowanie samo w sobie
+dotyczy wspólnego odcinka dwóch
+rozwiązań. Aby wyprowadzić ciągłą
+zależność na ustalonym zwartym
+podprzedziale, musimy także wykazać,
+że zaburzone rozwiązanie w ogóle
+istnieje na tym całym odcinku.
+Wykorzystamy oszacowanie w otoczeniu
+wykresu odniesienia oraz kryterium
+przedłużalności.
+
+\begin{lemat}[Jednostajna kontrola w rurze wokół wykresu]
+\label{rrz:lem:solution-tube}
+Niech $U\subset\R\times\R^n$ będzie
+otwarty, a $f:U\to\R^n$ ciągła
+i spełnia lokalny warunek Lipschitza
+względem $y$ z definicji
+\ref{rrz:def:local-lip-y}.
+Niech $K=[a,b]\subset\R$, $a<b$, i $y:K\to\R^n$
+będzie ciągła z wykresem w $U$.
+Wtedy istnieją $r>0$ i $L\ge0$
+takie, że zwarty zbiór
+\[
+ Q_r=\{(t,z):t\in K,\ \|z-y(t)\|\le r\}
+\]
+jest zawarty w $U$ i dla każdego
+$t\in K$ oraz $z,w\in\overline B_r(y(t))$
+mamy
+$\|f(t,z)-f(t,w)\|\le L\|z-w\|$.
+\end{lemat}
+\begin{proof}
+Dla każdego $s\in K$ wybieramy
+cylinder
+$[s-a_s,s+a_s]\times\overline B_{b_s}(y(s))
+\subset U$, $a_s,b_s>0$, i stałą
+$L_s$ z definicji lokalnego warunku Lipschitza.
+Z ciągłości $y$ istnieje względnie
+otwarte otoczenie $V_s$ punktu $s$
+w $K$, zawarte w $(s-a_s,s+a_s)$,
+na którym $\|y(t)-y(s)\|<b_s/2$.
+Wybieramy ze względnie otwartego
+pokrycia $\{V_s:s\in K\}$ skończone
+podpokrycie $V_{s_1},\ldots,V_{s_m}$.
+Kładziemy $r=\min_i b_{s_i}/2>0$
+oraz $L=\max_i L_{s_i}$.
+Dla każdego $t\in K$ istnieje $i$
+z $t\in V_{s_i}$. Jeżeli
+$\|z-y(t)\|\le r$, to
+\[
+ \|z-y(s_i)\|\le\|z-y(t)\|+\|y(t)-y(s_i)\|
+ <r+b_{s_i}/2\le b_{s_i}.
+\]
+Zatem $(t,z)$ należy do wybranego
+cylindra; to samo zachodzi dla $w$.
+Warunek Lipschitza na cylindrze
+daje oszacowanie ze stałą $L$.
+W szczególności $Q_r\subset U$.
+Zbiór $Q_r$ jest ograniczony,
+bo $K$ jest zwarty i $y$ ciągła;
+jest domknięty w $\R^{1+n}$,
+bo w granicy ciągów punktów
+$t$ pozostaje w $K$,
+a nierówność normy zachowuje się
+przez ciągłość. Zatem jest zwarty
+z twierdzenia Heinego--Borela.
+\end{proof}
+
+\begin{twierdzenie}[Ciągła zależność od danych i prawej strony]
+\label{rrz:thm:continuous-dependence}
+Niech $f:U\to\R^n$ spełnia
+założenia poprzedniego lematu
+i niech $y$ będzie rozwiązaniem
+zagadnienia z danymi $(t_0,y_0)$
+na otwartym przedziale $I$.
+Ustalmy zwarty odcinek
+$K=[a,b]\subset I$ z $a<t_0<b$.
+Niech $r,L$ będą jak w lemacie
+\ref{rrz:lem:solution-tube},
+$h=\max\{t_0-a,b-t_0\}$.
+Jeżeli $g:U\to\R^n$ jest ciągła,
+$z_0\in\R^n$ i istnieją $\delta,\eta\ge0$
+takie, że
+\[
+ \|z_0-y_0\|\le\delta,\qquad
+ \sup_{(t,z)\in Q_r}\|g(t,z)-f(t,z)\|\le\eta,
+  \qquad (\delta+\eta h)e^{Lh}<r,
+\]
+to każde maksymalne rozwiązanie
+$z'=g(t,z)$, $z(t_0)=z_0$,
+istnieje na całym $K$ (który
+zawiera się w jego otwartym
+przedziale istnienia).
+Ponadto
+\[
+ \sup_{t\in K}\|z(t)-y(t)\|
+ \le(\delta+\eta h)e^{Lh}.
+\]
+\end{twierdzenie}
+\begin{proof}
+Z $\delta<r$ mamy
+$(t_0,z_0)\in Q_r\subset U$,
+więc lokalne istnienie dla $g$
+wynika z twierdzenia Peana, a
+twierdzenie \ref{rrz:thm:maximal-without-uniqueness}
+zapewnia maksymalne przedłużenie.
+Nie wymagamy lokalnej
+jednoznaczności dla $g$.
+
+Niech $(\alpha_z,\beta_z)$
+będzie maksymalnym przedziałem
+wybranej gałęzi.
+Rozważamy czasy rosnące,
+$t\in[t_0,\min\{b,\beta_z\})$.
+Wykażemy, że odchylenie
+$\|z(t)-y(t)\|$ nigdy nie osiąga
+$r$ na tym odcinku.
+Gdyby osiągało w pewnym $t'$, to na
+$[t_0,t']$ istniałby pierwszy taki czas
+$s>t_0$ jako minimum niepustego
+domkniętego zbioru czasów, dla których odchylenie wynosi $r$, z
+$\|z(s)-y(s)\|=r$, a wcześniejsze
+odchylenia byłyby mniejsze.
+Wówczas oba wykresy na $[t_0,s]$
+leżą w $Q_r$, więc obowiązują
+hipotezy twierdzenia
+\ref{rrz:thm:continuous-estimate}
+ze stałymi $L$ i $\rho=\eta$.
+Z jego wzoru dostajemy
+\[
+ \begin{aligned}
+ \|z(s)-y(s)\|
+ &\le\delta e^{L(s-t_0)}
+ +\int_{t_0}^s\eta e^{L(s-u)}\,\mathrm du\\
+ &\le(\delta+\eta(s-t_0))e^{L(s-t_0)}
+ \le(\delta+\eta h)e^{Lh}<r,
+ \end{aligned}
+\]
+co przeczy wyborowi $s$.
+Zatem dla każdego czasu
+$t\in[t_0,\min\{b,\beta_z\})$
+wykres $z$ pozostaje w $Q_r$,
+a to samo oszacowanie
+obowiązuje z $t$ zamiast $s$.
+Jeżeli $\beta_z\le b$, to ogon
+wykresu pozostaje w zwartym
+$Q_r\subset U$. Ponieważ $\beta_z$
+jest skończony, przeczy to
+stwierdzeniu \ref{rrz:prop:compact-tail}.
+Wnioskujemy $\beta_z>b$.
+Analogicznie dla czasów malejących
+od $t_0$, korzystając z odwróconej
+nierówności i kryterium przedłużenia
+na lewym końcu, otrzymujemy
+$\alpha_z<a$.
+Oszacowanie obowiązuje więc na
+całym $K$, w jego końcach przez
+ciągłość. Nie zależy od wyboru
+maksymalnej gałęzi rozwiązania równania z prawą stroną $g$.
+\end{proof}
+
+\begin{wniosek}[Ciągłość względem samej danej początkowej]
+Dla $g=f$ w twierdzeniu
+\ref{rrz:thm:continuous-dependence}
+możemy przyjąć $\eta=0$.
+Jeżeli $\|z_0-y_0\|<r e^{-Lh}$,
+to jedyne maksymalne rozwiązanie
+z danymi $(t_0,z_0)$ istnieje na $K$
+i spełnia
+\[
+ \sup_{t\in K}\|z(t)-y(t)\|
+ \le e^{Lh}\|z_0-y_0\|.
+\]
+Zatem odwzorowanie danej początkowej
+na ograniczenie rozwiązania do $K$
+jest lokalnie ciągłe w normie
+supremum (a oszacowanie względem
+ustalonego $y_0$ ma postać Lipschitza).
+\end{wniosek}
+Dla dwóch zaburzonych danych
+w dostatecznie małym otoczeniu
+$y_0$ oba wykresy leżą w rurze,
+na której $L$ jest wspólne.
+Twierdzenie \ref{rrz:thm:continuous-estimate}
+ze stałą $L$ daje wówczas
+$\|z-\widetilde z\|_\infty
+\le e^{Lh}\|z_0-\widetilde z_0\|$,
+czyli rzeczywistą lokalną
+lipschitzowskość odwzorowania.
+
+Ponieważ na rurze mamy wspólną
+stałą Lipschitza, z równań wynika
+także $\|z'(t)-\widetilde z'(t)\|\le
+L\|z(t)-\widetilde z(t)\|$.
+Zatem dla niezmienionego pola
+odwzorowanie rozwiązania jest lokalnie
+ciągłe również w normie
+$\|z\|_{C^1(K)}=\|z\|_\infty+\|z'\|_\infty$.
+Przy zaburzonym polu $g$ odpowiedni
+rachunek daje
+$\|z'-y'\|_\infty\le L\|z-y\|_\infty+\eta$.
+
+\begin{przyklad}[Ciągła zależność nie gwarantuje wspólnego maksymalnego przedziału]
+\label{rrz:ex:dependence-blowup}
+Dla $y'=y^2$, $y(0)=c>0$,
+maksymalne rozwiązanie to
+$y_c(t)=c/(1-ct)$ na
+$(-\infty,1/c)$. Dla ustalonego
+$T\in(0,1)$, jeżeli $c$ jest
+dostatecznie bliskie $1$, mamy
+$1-cT>0$ i rozwiązanie istnieje
+na $[0,T]$. Obliczamy
+\[
+ y_c(t)-y_1(t)
+ =\frac{c-1}{(1-ct)(1-t)}.
+\]
+Zatem
+\[
+ \sup_{0\le t\le T}|y_c(t)-y_1(t)|
+ \le\frac{|c-1|}{(1-cT)(1-T)}\longrightarrow0
+ \qquad(c\to1).
+\]
+Jednak dla $c>1$ maksymalny przedział
+kończy się wcześniej niż dla $c=1$.
+Nie ma wspólnego prawego odcinka
+aż do $t=1$ dla wszystkich takich
+zaburzeń. Nawet przy $c<1$
+różnica $y_c(t)-y_1(t)$ jest
+nieograniczona na $[0,1)$,
+gdyż $y_c$ ma skończoną granicę
+w $1$, a $y_1$ dąży do nieskończoności.
+Zależność ciągła ma zatem charakter
+lokalny w danych i jednostajny
+na każdym ustalonym zwartym
+podprzedziale istnienia.
+\end{przyklad}
+
+\section{Zmiana czasu początkowego i parametrów}
+
+W zastosowaniach zmieniają się nie tylko
+wartości początkowe, ale również chwile,
+w których są zadane, oraz parametry
+prawej strony równania. Rozważmy
+rozwiązanie odniesienia $y$ na
+otwartym przedziale $I$ i odcinek
+$K=[a,b]\subset I$, $a<t_0<b$.
+Niech $r,L$ będą stałymi z lematu
+\ref{rrz:lem:solution-tube}.
+Dodatkowo $f$ jest ograniczona na
+zwartym wykresie odniesienia,
+więc $M=\max_{t\in K}\|f(t,y(t))\|<\infty$.
+Dla nowego czasu $s_0\in(a,b)$
+mamy
+\[
+ \|y(s_0)-y(t_0)\|
+ \le\int_{\min(s_0,t_0)}^{\max(s_0,t_0)}
+          \|f(r,y(r))\|\,\mathrm dr
+ \le M|s_0-t_0|.
+\]
+Jeśli nowa dana wynosi $z_0\in\R^n$ w
+czasie $s_0$, to jej odchylenie
+od rozwiązania odniesienia w tym
+czasie jest ograniczone przez
+$\|z_0-y(t_0)\|+M|s_0-t_0|$.
+Stosujemy twierdzenie
+\ref{rrz:thm:continuous-dependence}
+z czasem początkowym $s_0$
+i odcinkiem $K$; stałe $r,L$ się nie
+zmieniają, a nowa długość odcinka
+w jedną stronę nie przekracza $b-a$.
+Zatem przy tym samym $f$ i danych
+$(s_0,z_0)$ spełniających
+\[
+ (\|z_0-y(t_0)\|+M|s_0-t_0|)e^{L(b-a)}<r
+\]
+otrzymujemy
+\[
+ \sup_{t\in K}\|z(t)-y(t)\|
+ \le e^{L(b-a)}(\|z_0-y(t_0)\|+M|s_0-t_0|).
+\]
+To pokazuje ciągłą zależność od
+pełnej pary danych początkowych.
+
+\begin{wniosek}[Parametry w prawej stronie]
+\label{rrz:cor:parameter-continuity}
+Niech $\Lambda\subset\R^m$ będzie
+otwartym zbiorem, $m\in\mathbb N$, $m\ge1$, i
+$F:U\times\Lambda\to\R^n$
+funkcją ciągłą. Ustalmy
+$\mu_0\in\Lambda$ i załóżmy, że
+$f(t,z)=F(t,z,\mu_0)$ jest lokalnie
+lipschitzowska względem niewiadomej.
+Niech $y$ będzie rozwiązaniem
+dla parametru $\mu_0$ i
+$K=[a,b]$ zwartym podprzedziałem
+jego przedziału istnienia z
+$t_0\in(a,b)$. Wtedy dla
+$\mu\to\mu_0$ i $z_0\to y(t_0)$
+wszystkie maksymalne rozwiązania
+$z'=F(t,z,\mu)$ z danymi
+$z(t_0)=z_0$ istnieją na $K$
+dla dostatecznie bliskich parametrów
+i danych oraz zbliżają się do $y$
+jednostajnie na $K$.
+\end{wniosek}
+\begin{proof}
+Z lematu
+\ref{rrz:lem:solution-tube}
+wybieramy $Q_r$ dla rozwiązania
+odniesienia, z $h=\max\{t_0-a,b-t_0\}$. Bierzemy $R>0$ takie,
+że $\overline B_R(\mu_0)\subset\Lambda$.
+Iloczyn $Q_r\times\overline B_R(\mu_0)$
+jest zwarty, więc $F$ jest na nim
+jednostajnie ciągła. W szczególności
+\[
+ \eta(\mu)=\sup_{(t,z)\in Q_r}
+ \|F(t,z,\mu)-F(t,z,\mu_0)\|
+ \longrightarrow0\qquad(\mu\to\mu_0).
+\]
+Dla $\delta=\|z_0-y(t_0)\|\to0$
+warunek $(\delta+\eta(\mu)h)e^{Lh}<r$
+jest więc spełniony dla wszystkich
+dostatecznie bliskich parametrów
+oraz danych.
+Twierdzenie \ref{rrz:thm:continuous-dependence}
+zapewnia wspólne istnienie i oszacowanie
+$\|z-y\|_\infty\le
+(\delta+\eta(\mu)h)e^{Lh}\to0$.
+Nie jest wymagany lokalny warunek
+Lipschitza dla $F(\cdot,\cdot,\mu)$
+przy $\mu\ne\mu_0$; w takim przypadku
+wniosek dotyczy wszystkich możliwych
+gałęzi, nie zaś jednoznacznie
+zdefiniowanego odwzorowania rozwiązań.
+\end{proof}
+
+\begin{przyklad}[Ciągła zależność mimo niejednoznaczności rodziny]
+Niech $F(t,y,\mu)=\mu\sqrt{|y|}$
+na $\R^2\times\R$ i $y(0)=0$.
+Dla $\mu_0=0$ jedyne rozwiązanie
+to $y=0$; prawa strona jest
+lipschitzowska względem niewiadomej
+ze stałą zero.
+Dla $\mu>0$ rozwiązania nie są
+jednoznaczne: dla dowolnego $c\ge0$
+funkcja $z_c(t)=0$ dla $t\le c$ oraz
+$z_c(t)=\mu^2(t-c)^2/4$ dla $t>c$
+jest klasy $C^1$, spełnia dane
+i równanie $z'=\mu\sqrt{|z|}$.
+Z liniowego oszacowania wzrostu
+($|\mu|\sqrt{|y|}\le|\mu|(1+|y|)$) każde maksymalne rozwiązanie
+jest globalne.
+
+Pokażemy nawet bezpośrednio, że każda
+gałąź z danymi $z(0)=0$ spełnia
+$|z(t)|\le\mu^2t^2/4$.
+Dla $\mu\ge0$ pochodna $z'\ge0$,
+więc $z(t)\ge0$ dla $t\ge0$.
+Jeżeli $z(t)>0$, na składowej
+dodatniego zbioru obejmującej $t$
+i zawartej w czasach dodatnich pochodna
+$\sqrt{z}$ wynosi $\mu/2$. Przy lewym
+końcu składowej $c\ge0$ granica $z$
+jest równa zero z ciągłości i danej
+początkowej. Stąd
+$\sqrt{z(t)}=\mu(t-c)/2\le\mu t/2$.
+Dla czasów ujemnych stosujemy
+ten sam argument do
+$v(s)=-z(-s)$, $s\ge0$,
+która spełnia $v'=\mu\sqrt{|v|}$
+i $v(0)=0$.
+Jeżeli $\mu<0$, przekształcenie
+$z\mapsto-z$ zamienia parametr
+$\mu$ na $-\mu>0$, więc to samo
+oszacowanie zachodzi dla każdego
+$\mu\in\R$.
+Zatem na każdym ustalonym $[-T,T]$,
+$T>0$, wszystkie gałęzie mają
+normę supremum nie większą niż
+$\mu^2T^2/4\to0$.
+Ilustruje to wniosek
+\ref{rrz:cor:parameter-continuity}:
+zależność od parametru w punkcie
+jednoznacznym nie wymaga
+jednoznaczności dla zaburzonych
+parametrów.
+\end{przyklad}
+
+\paragraph{Kontrola defektu przybliżenia.}
+Jeżeli $u:K\to\R^n$ jest funkcją
+klasy $C^1$ (z ciągłymi jednostronnymi
+pochodnymi na końcach) z wykresem w $Q_r$
+i defektem
+$R(t)=u'(t)-f(t,u(t))$, przedłużmy $R$
+ciągle na całą $\R$ stałymi wartościami
+$R(a)$ i $R(b)$ poza $K$.
+Funkcja $u$ jest na $K$
+rozwiązaniem równania
+$u'=g(t,u)$ z
+$g(t,z)=f(t,z)+R(t)$ na $U$.
+Względem rozwiązania odniesienia $y$
+mamy $d_0=\|u(t_0)-y(t_0)\|$.
+W twierdzeniu \ref{rrz:thm:continuous-estimate}
+możemy przyjąć $\rho(t)=\|R(t)\|$.
+Otrzymujemy oszacowanie błędu
+na całym odcinku bez warunku
+kontrakcji $Lh<1$.
+W odróżnieniu od szacowania
+punktu stałego z rozdziału
+\ref{rrz:ch:picard}, nierówność
+Gronwalla nadal działa, gdy $Lh$
+jest większe od jedności.
+
+\section{Liniowe nierówności różniczkowe}
+
+Dotychczasowe oszacowania całkowe kontrolują
+normę błędu i pozwalają porównywać rozwiązania.
+Gdy dysponujemy bezpośrednio nierównością dla pochodnej,
+możemy otrzymać mocniejszy wynik: współczynnik przy
+niewiadomej nie musi być nieujemny.
+
+\begin{twierdzenie}[Czynnik całkujący dla nierówności liniowej]
+\label{rrz:thm:linear-differential-inequality}
+Niech $a,b\in\R$, $a<b$, $p,q:[a,b]\to\R$ będą ciągłe,
+a $u:[a,b]\to\R$ ciągła i klasy $C^1$ na $(a,b)$.
+Jeśli dla każdego $t\in(a,b)$
+\[
+ u'(t)\le p(t)u(t)+q(t),
+\]
+to dla $a\le t\le b$ zachodzi
+\begin{equation}
+ u(t)\le u(a)\exp\left(\int_a^t p(r)\,\mathrm dr\right)
+ +\int_a^t q(s)
+   \exp\left(\int_s^t p(r)\,\mathrm dr\right)\,\mathrm ds .
+ \label{rrz:eq:linear-differential-inequality}
+\end{equation}
+Dla nierówności z odwróconym zwrotem ($\ge$ zamiast $\le$)
+otrzymujemy odwrócony zwrot nierówności w
+\eqref{rrz:eq:linear-differential-inequality}.
+Oba wyniki zachodzą także dla $p,q\in\mathcal L^1([a,b],\lambda_1)$
+i funkcji $u$ bezwzględnie ciągłej, jeżeli nierówność różniczkowa
+zachodzi prawie wszędzie; w przypadku górnej
+nierówności zachodzi dla $t\in[a,b]$
+\[
+ u(t)\le u(a)\exp\left(\int_a^t p(r)\,\mathrm d\lambda_1(r)\right)
+ +\int_a^t q(s)
+   \exp\left(\int_s^t p(r)\,\mathrm d\lambda_1(r)\right)
+               \,\mathrm d\lambda_1(s).
+\]
+Dla dolnej nierówności otrzymujemy zwrot $\ge$.
+\end{twierdzenie}
+\begin{proof}
+Dla współczynników ciągłych definiujemy $P,v:[a,b]\to\R$:
+$P(t)=\int_a^t p(s)\,\mathrm ds$
+i $v(t)=e^{-P(t)}u(t)$, $t\in[a,b]$.
+We wnętrzu odcinka reguła iloczynu daje
+$v'=e^{-P}(u'-pu)\le e^{-P}q$.
+Wobec tego funkcja $H:[a,b]\to\R$ dana przez
+\[
+ H(t)=v(t)-\int_a^t e^{-P(s)}q(s)\,\mathrm ds
+\]
+jest ciągła na $[a,b]$ i ma pochodną niedodatnią
+na $(a,b)$. Z twierdzenia o wartości średniej
+wynika $H(t)\le H(a)=u(a)$.
+Po pomnożeniu przez $e^{P(t)}>0$ oraz użyciu równości
+$P(t)-P(s)=\int_s^t p(r)\,\mathrm dr$
+otrzymujemy żądane oszacowanie.
+Dla dolnej nierówności stosujemy wynik do $-u$ i $-q$.
+
+W przypadku współczynników całkowalnych
+wybieramy $P(t)=\int_a^t p(s)\,\mathrm d\lambda_1(s)$.
+Funkcja $P$ jest bezwzględnie ciągła z pochodną $p$
+prawie wszędzie. Funkcja $e^{-P}$ jest bezwzględnie
+ciągła, gdyż wykładnicza jest lipschitzowska
+na zwartym przedziale wartości $-P$.
+Wobec tego iloczyn $e^{-P}u$ jest bezwzględnie
+ciągły, a prawie wszędzie ma pochodną
+$e^{-P}(u'-pu)$.
+Funkcja $e^{-P}q$ jest całkowalna, ponieważ
+pierwszy czynnik jest ograniczony.
+Z charakterystyki funkcji bezwzględnie ciągłych
+(\atlasref{RTPC-03::rtpc:thm:ac-lebesgue}{całka pochodnej})
+dostajemy
+\[
+ e^{-P(t)}u(t)-u(a)\le
+ \int_a^t e^{-P(s)}q(s)\,\mathrm d\lambda_1(s).
+\]
+Mnożenie przez $e^{P(t)}$ i użycie równości
+$P(t)-P(s)=\int_s^t p(r)\,\mathrm d\lambda_1(r)$
+dają podane oszacowanie z całkami Lebesgue'a. Przypadek dolny otrzymujemy
+przez zmianę znaku $u$ i $q$.
+\end{proof}
+
+\begin{przyklad}[Tłumienie zaburzeń]
+\label{rrz:ex:differential-decay}
+Niech $\gamma,\varepsilon,T\in\R$,
+$\gamma>0$, $\varepsilon\ge0$, $T>0$.
+Załóżmy, że $u:[0,T]\to[0,\infty)$ jest ciągła,
+klasy $C^1$ we wnętrzu i spełnia
+$u'(t)\le-\gamma u(t)+\varepsilon$ dla $t\in(0,T)$.
+Z poprzedniego twierdzenia dla $t\in[0,T]$
+\[
+ u(t)\le u(0)e^{-\gamma t}
+ +\varepsilon\int_0^t e^{-\gamma(t-s)}\,\mathrm ds
+ =u(0)e^{-\gamma t}+\frac{\varepsilon}{\gamma}
+ (1-e^{-\gamma t}).
+\]
+W drugim kroku podstawiliśmy $r=t-s$,
+a następnie użyliśmy funkcji pierwotnej
+$-e^{-\gamma r}/\gamma$, co daje
+$\int_0^t e^{-\gamma r}\,\mathrm dr=(1-e^{-\gamma t})/\gamma$.
+Zatem dla $\varepsilon=0$ otrzymujemy wykładnicze
+zanikanie, a dla $\varepsilon>0$ otrzymujemy ograniczenie granicy
+górnej (jeżeli nierówność zachodzi na każdym
+$[0,T]$ dla jednej funkcji $u:[0,\infty)\to[0,\infty)$):
+$\limsup_{t\to\infty}u(t)\le \varepsilon/\gamma$.
+Zastąpienie współczynnika $-\gamma$ przez jego moduł
+w nierówności Gronwalla dałoby jedynie oszacowanie
+rosnące, nie odzwierciedlające tłumienia.
+\end{przyklad}
+
+\section{Pochodne Diniego i oszacowania normy}
+
+Norma różnicy rozwiązań może nie mieć zwykłej pochodnej
+w punktach, w których różnica znika. W takich punktach
+potrzebujemy jednostronnego pojęcia pochodnej, które
+nadal prowadzi do poprawnych nierówności.
+
+\begin{definicja}[Górna prawa pochodna Diniego]
+\label{rrz:def:dini-upper-right}
+Dla $a,b\in\R$, $a<b$, ciągłej funkcji $u:[a,b]\to\R$
+i $t\in[a,b)$ definiujemy
+\[
+ D^+u(t)=\limsup_{h\downarrow0}
+ \frac{u(t+h)-u(t)}{h}\in[-\infty,\infty],
+\]
+gdzie ograniczamy się do $h>0$ z $t+h\le b$.
+Jeżeli istnieje skończona prawa pochodna, to $D^+u(t)$
+jest jej równa. Jest to górna prawa pochodna z
+\atlasref{RTPC-01::rtpc:def:dini}{definicji pochodnych Diniego},
+oznaczona tam przez $\overline D_+$; tutaj stosujemy $D^+$.
+\end{definicja}
+
+\begin{lemat}[Monotoniczność przy nierówności dla pochodnej Diniego]
+\label{rrz:lem:dini-monotone}
+Niech $u:[a,b]\to\R$ będzie ciągła i niech
+$D^+u(t)\le0$ dla każdego $t\in[a,b)$.
+Wtedy $u$ jest nierosnąca.
+\end{lemat}
+\begin{proof}
+Ustalmy $a\le s<t\le b$. Dla $\delta>0$
+funkcja $g:[a,b]\to\R$, $g(r)=u(r)-\delta r$ na $[a,b]$
+spełnia $D^+g(r)=D^+u(r)-\delta\le-\delta$
+dla $r<b$.
+Gdyby $g(t)>g(s)$, funkcja $g$ osiągałaby
+minimum na zwartym odcinku $[s,t]$ w pewnym punkcie
+$r_*<t$, gdyż $g(s)<g(t)$.
+Dla dostatecznie małych $h>0$ z $r_*+h\le t$
+mielibyśmy $g(r_*+h)\ge g(r_*)$,
+a więc $D^+g(r_*)\ge0$, sprzecznie z poprzednią
+nierównością. Zatem $g(t)\le g(s)$, czyli
+$u(t)-u(s)\le\delta(t-s)$.
+Przechodząc do granicy $\delta\downarrow0$,
+dostajemy $u(t)\le u(s)$.
+\end{proof}
+
+\begin{twierdzenie}[Liniowa nierówność dla pochodnej Diniego]
+\label{rrz:thm:dini-linear}
+Niech $u,p,q:[a,b]\to\R$ będą ciągłe, $a<b$,
+oraz $D^+u(t)\le p(t)u(t)+q(t)$
+dla każdego $t\in[a,b)$.
+Wtedy zachodzi oszacowanie
+\eqref{rrz:eq:linear-differential-inequality}
+dla $t\in[a,b]$.
+\end{twierdzenie}
+\begin{proof}
+Jak w dowodzie twierdzenia
+\ref{rrz:thm:linear-differential-inequality}
+definiujemy funkcje $P,g:[a,b]\to\R$ przez
+$P(t)=\int_a^t p(r)\,\mathrm dr$,
+$g(t)=e^{-P(t)}>0$.
+Dla $t<b$ i $h>0$ z $t+h\le b$ mamy dokładnie
+\[
+ \frac{g(t+h)u(t+h)-g(t)u(t)}{h}
+ =g(t)\frac{u(t+h)-u(t)}h
+  +u(t+h)\frac{g(t+h)-g(t)}h.
+\]
+Drugi składnik dąży do $-p(t)g(t)u(t)$,
+ponieważ $g$ ma pochodną prawą równą $-pg$,
+a $u$ jest ciągła. Ponieważ $g(t)>0$,
+po przejściu do granicy górnej otrzymujemy
+$D^+(gu)(t)=g(t)(D^+u(t)-p(t)u(t))\le g(t)q(t)$.
+Dla funkcji $H(t)=g(t)u(t)-\int_a^t g(s)q(s)\,\mathrm ds$
+iloraz różnicowy całki dąży do $g(t)q(t)$,
+więc $D^+H(t)=D^+(gu)(t)-g(t)q(t)\le0$.
+Także przy $D^+(gu)(t)=-\infty$ odejmowany składnik
+ma skończoną granicę, zatem równość pozostaje prawdziwa.
+Lemat \ref{rrz:lem:dini-monotone} pokazuje jej
+monotoniczność; dalsze mnożenie przez $e^{P(t)}$
+daje podane oszacowanie.
+\end{proof}
+
+\begin{stwierdzenie}[Nierówność dla odległości rozwiązań]
+\label{rrz:prop:dini-distance}
+Niech $n\in\N$, $n\ge1$, $a,b\in\R$, $a<b$,
+$U\subset\R\times\R^n$ będzie niepustym otwartym zbiorem,
+$f:U\to\R^n$ funkcją ciągłą, a
+$x,y:[a,b]\to\R^n$ funkcjami klasy $C^1$
+(z jednostronnymi pochodnymi na końcach)
+o wykresach w $U$.
+Niech $h:[a,b]\to\R^n$ będzie ciągła i załóżmy
+$x'=f(t,x)$, $y'=f(t,y)+h(t)$ we wnętrzu odcinka.
+Jeśli istnieje ciągła funkcja $p:[a,b]\to\R$ taka, że
+dla każdego $t\in[a,b]$
+\[
+ \langle y(t)-x(t), f(t,y(t))-f(t,x(t))\rangle
+ \le p(t)\|y(t)-x(t)\|^2
+\]
+w rzeczywistym euklidesowym iloczynie skalarnym,
+to dla $d:[a,b]\to[0,\infty)$, $d(t)=\|y(t)-x(t)\|$, mamy
+$D^+d(t)\le p(t)d(t)+\|h(t)\|$ dla $t\in[a,b)$.
+W szczególności
+\[
+ d(t)\le d(a)\exp\left(\int_a^t p(r)\,\mathrm dr\right)
+ +\int_a^t\|h(s)\|
+     \exp\left(\int_s^t p(r)\,\mathrm dr\right)\,\mathrm ds .
+\]
+\end{stwierdzenie}
+\begin{proof}
+Równania spełnione są również poprzez ciągłość
+w prawym sensie w $a$.
+Niech $w:[a,b]\to\R^n$, $w=y-x$.
+Jeżeli $w(t)\ne0$, pochodna normy (prawa na końcu $a$)
+wynosi
+\[
+ D^+d(t)=\frac{\langle w(t),w'(t)\rangle}{\|w(t)\|}
+ \le p(t)d(t)+\|h(t)\|,
+\]
+gdzie użyliśmy założenia i nierówności
+Cauchy'ego--Schwarza.
+Jeżeli $w(t)=0$, to $w'(t)=h(t)$, bo $x(t)=y(t)$.
+Z różniczkowalności w prawo $w(t+\eta)=\eta h(t)+o(\eta)$
+dla $\eta\downarrow0$, z resztą w normie euklidesowej.
+Wówczas $d(t)=0$ i
+$d(t+\eta)/\eta\to\|h(t)\|$,
+więc $D^+d(t)=\|h(t)\|$.
+Zastosowanie twierdzenia \ref{rrz:thm:dini-linear}
+dla $u=d$ i $q=\|h\|$ daje wniosek.
+\end{proof}
+
+\begin{przyklad}[Dwa rozwiązania z tłumieniem i obrotem]
+\label{rrz:ex:dini-damped-rotation}
+Dla $\gamma>0$, $\omega\in\R$ rozpatrzmy rzeczywistą macierz rozmiaru dwa
+\[
+ A=\begin{pmatrix}-\gamma&-\omega\\
+ \omega&-\gamma\end{pmatrix},
+\]
+i pole $f(t,z)=Az$ na $\R\times\R^2$.
+Dla $w=(w_1,w_2)^T\in\R^2$ mamy
+\[
+ \langle w,Aw\rangle
+ =-\gamma w_1^2-\omega w_1w_2+
+   \omega w_1w_2-\gamma w_2^2=-\gamma\|w\|^2.
+\]
+Jeśli $x,y:[0,T]\to\R^2$ są rozwiązaniami klasy $C^1$
+(w dotychczasowym sensie) odpowiednio
+$x'=Ax$ i $y'=Ay+h(t)$, gdzie $T>0$, $\varepsilon\ge0$,
+i ciągła funkcja $h:[0,T]\to\R^2$ spełnia
+$\|h(t)\|\le\varepsilon$ dla $t\in[0,T]$,
+to stwierdzenie \ref{rrz:prop:dini-distance}
+z $p=-\gamma$ daje
+\[
+ \|y(t)-x(t)\|
+ \le e^{-\gamma t}\|y(0)-x(0)\|
+ +\frac{\varepsilon}{\gamma}(1-e^{-\gamma t}).
+\]
+Widzimy, że parametr obrotu $\omega$ nie pogarsza
+oszacowania odległości. W zwykłym obustronnym
+warunku Lipschitza norma $A$ wynosi
+$\sqrt{\gamma^2+\omega^2}$, ponieważ
+$A^TA=(\gamma^2+\omega^2)I_2$. Oszacowanie wykorzystujące
+tylko tę normę byłoby znacznie słabsze.
+\end{przyklad}
+
+\section{Nieliniowa nierówność Bihariego}
+
+Nierówność Gronwalla odpowiada liniowemu wzrostowi
+funkcji po prawej stronie nierówności całkowej.
+Gdy wzrost jest nieliniowy, rozdzielenie zmiennych
+prowadzi do nieliniowej nierówności Bihariego
+(zwanej też nierównością Bihariego--LaSalle'a).
+Ważną rolę odgrywa zakres wartości funkcji pierwotnej
+odwrotności zadanej funkcji wzrostu; od niego zależy
+dziedzina funkcji odwrotnej.
+
+\begin{twierdzenie}[Nierówność Bihariego--LaSalle'a]
+\label{rrz:thm:bihari}
+Niech $a,b,c\in\R$, $a<b$, $c>0$, $u,\beta:[a,b]\to[0,\infty)$
+będą ciągłe, a $\omega:[0,\infty)\to[0,\infty)$
+ciągła, niemalejąca i dodatnia na $(0,\infty)$.
+Załóżmy, że dla każdego $t\in[a,b]$
+\[
+ u(t)\le c+\int_a^t\beta(s)\omega(u(s))\,\mathrm ds .
+\]
+Zdefiniujmy
+\[
+ G(r)=\int_c^r\frac{\mathrm d\xi}{\omega(\xi)}
+ \quad(r\ge c),\qquad
+ L=\lim_{R\to\infty}\int_c^R\frac{\mathrm d\xi}{\omega(\xi)}
+ \in(0,\infty].
+\]
+Funkcja $G:[c,\infty)\to[0,L)$ jest ściśle rosnąca
+i bijektywna, z odwrotnością $G^{-1}:[0,L)\to[c,\infty)$.
+Dla każdej chwili $t\in[a,b]$ takiej, że
+$\int_a^t\beta(s)\,\mathrm ds<L$, zachodzi
+\begin{equation}
+ u(t)\le G^{-1}\left(\int_a^t\beta(s)\,\mathrm ds\right).
+ \label{rrz:eq:bihari}
+\end{equation}
+\end{twierdzenie}
+\begin{proof}
+Niech $H:[a,b]\to[c,\infty)$,
+$H(t)=c+\int_a^t\beta(s)\omega(u(s))\,\mathrm ds$.
+Wówczas $H(t)\ge c>0$ oraz $u(t)\le H(t)$.
+Przez niemalejący charakter $\omega$ i $\beta\ge0$
+mamy
+$H'(t)=\beta(t)\omega(u(t))\le\beta(t)\omega(H(t))$
+we wnętrzu odcinka.
+Dla $r\ge c$ funkcja $G$ jest ciągła,
+a dla $r>c$ ma pochodną $1/\omega(r)>0$.
+Jest ściśle rosnąca, z $G(c)=0$, a jej
+obraz to $[0,L)$ na mocy ciągłości i definicji granicy
+(wartość $L<\infty$ nie jest osiągana).
+Zależność
+\[
+ \frac{\mathrm d}{\mathrm dt}G(H(t))
+ =\frac{H'(t)}{\omega(H(t))}\le\beta(t)
+\]
+wynika z reguły łańcuchowej; jeśli $H(t)=c$,
+stosujemy tożsamy wzór dla przedłużenia
+$\widetilde G(r)=\int_c^r (1/\omega(\xi))\,\mathrm d\xi$
+dla $r>0$ z całką Riemanna o zorientowanych granicach.
+Całkując i uwzględniając $H(a)=c$, otrzymujemy
+$G(H(t))\le\int_a^t\beta(s)\,\mathrm ds$.
+Jeżeli prawa strona należy do $[0,L)$,
+z monotoniczności funkcji odwrotnej dostajemy
+$H(t)\le G^{-1}(\int_a^t\beta(s)\,\mathrm ds)$,
+a $u(t)\le H(t)$ kończy dowód.
+\end{proof}
+
+Ten sam dowód daje wersję dla
+$\beta\in\mathcal L^1([a,b],\lambda_1)$
+nieujemnej prawie wszędzie i ciągłej nieujemnej funkcji $u$.
+W założeniu nierówności całkowej i w argumencie
+$G^{-1}$ używamy wtedy całek Lebesgue'a:
+jeśli dla każdego $t\in[a,b]$ zachodzi
+$u(t)\le c+\int_a^t\beta(s)\omega(u(s))\,\mathrm d\lambda_1(s)$,
+to dla $t\in[a,b]$ z $\int_a^t\beta(s)\,\mathrm d\lambda_1(s)<L$
+dostajemy
+\[
+ u(t)\le G^{-1}\left(\int_a^t\beta(s)\,\mathrm d\lambda_1(s)\right).
+\]
+Istotnie $H(t)=c+\int_a^t\beta(s)\omega(u(s))\,\mathrm d\lambda_1(s)$
+jest bezwzględnie ciągła i ma pochodną
+$\beta\omega(u)$ prawie wszędzie; $\omega(u)$
+jest ograniczona. Ponieważ $H\ge c$, jego zwarty zakres
+zawiera się w $(0,\infty)$, gdzie
+$\widetilde G$ ma ciągłą pochodną, ograniczoną
+na tym zakresie i na przedziale łączącym jego punkty.
+Zatem $\widetilde G\circ H$ jest bezwzględnie
+ciągła i reguła łańcuchowa zachodzi prawie wszędzie.
+Po scałkowaniu nierówności
+$(\widetilde G\circ H)'\le\beta$ względem $\lambda_1$
+otrzymujemy wynik analogicznie.
+
+W szczególności oba warianty stosujemy do
+nierówności różniczkowej $u'\le\beta\omega(u)$
+z $u(a)\le c$: przy $u$ klasy $C^1$ i ciągłej $\beta$
+wystarczy całkowanie Riemanna, a przy $u$
+bezwzględnie ciągłej i $\beta$ całkowalnej, gdy
+nierówność różniczkowa zachodzi prawie wszędzie, korzystamy z charakterystyki funkcji bezwzględnie ciągłych.
+
+Dla $\omega(r)=r$ mamy $G(r)=\log(r/c)$ oraz $L=\infty$.
+Wtedy oszacowanie daje $u(t)\le c\exp(\int_a^t
+\beta(s)\,\mathrm ds)$, czyli jednorodną wersję
+nierówności Gronwalla.
+W przypadku $c=0$ można najpierw zastąpić zero
+przez $\delta>0$, zastosować twierdzenie i badać granicę
+przy $\delta\downarrow0$.
+To jest mechanizm warunku Osgooda: jeżeli
+$\omega$ spełnia dodatkowo $\omega(0)=0$ i dla
+każdego $r>0$ całka niewłaściwa
+$\int_0^r(1/\omega(\xi))\,\mathrm d\xi
+=\lim_{\delta\downarrow0}\int_\delta^r(1/\omega(\xi))\,\mathrm d\xi
+=\infty$ (w sensie niewłaściwej całki Riemanna),
+to nierówność z $c=0$ zmusza $u$ do zerowania.
+Istotnie, gdyby $u(t)=r>0$, to dla
+$0<\delta<r$ funkcja
+$H_\delta:[a,b]\to[\delta,\infty)$,
+$H_\delta(t)=\delta+\int_a^t\beta(s)\omega(u(s))\,\mathrm ds$
+spełniałaby $H_\delta(t)\ge r$. Z dowodu
+\[
+ \int_\delta^r\frac{\mathrm d\xi}{\omega(\xi)}
+ \le \int_\delta^{H_\delta(t)}
+              \frac{\mathrm d\xi}{\omega(\xi)}
+ \le \int_a^t\beta(s)\,\mathrm ds.
+\]
+Lewa strona rośnie do nieskończoności
+przy $\delta\downarrow0$, sprzecznie ze skończoną
+prawą stroną. Związek z jednoznacznością
+omówiliśmy wcześniej w twierdzeniu
+\ref{rrz:thm:osgood}.
+
+\begin{przyklad}[Potęgowa funkcja wzrostu]
+\label{rrz:ex:bihari-power}
+Dla $c>0$, $p>0$, $p\ne1$, przyjmijmy
+$\omega(r)=r^p$ dla $r\ge0$.
+Wówczas
+\[
+ G(r)=\frac{r^{1-p}-c^{1-p}}{1-p}\quad(r\ge c),
+ \qquad
+ G^{-1}(z)=\big(c^{1-p}+(1-p)z\big)^{1/(1-p)}\quad(0\le z<L).
+\]
+Dla $0<p<1$ mamy $L=\infty$ i wzór obowiązuje
+dla wszystkich $z\ge0$.
+Dla $p>1$ mamy $L=c^{1-p}/(p-1)$ i
+dziedziną odwrotności jest $0\le z<L$;
+w tym zakresie wyrażenie pod potęgą jest dodatnie.
+Jeśli $u$ spełnia nierówność z twierdzenia
+\ref{rrz:thm:bihari}, oznaczmy
+$B(t)=\int_a^t\beta(s)\,\mathrm ds$.
+Otrzymujemy
+\[
+ u(t)\le\big(c^{1-p}+(1-p)B(t)\big)^{1/(1-p)},
+ \qquad B(t)<L .
+\]
+Dla $p=2$, $a=0$, $\beta\equiv1$ i $c=1$ oszacowanie
+jest równe $u(t)\le(1-t)^{-1}$ dla $0\le t<1$,
+o ile $t$ należy do przedziału rozważania.
+Nie wolno używać tego oszacowania dla $t\ge1$:
+odwrotność $G$ nie jest tam zdefiniowana.
+Dla rozwiązania równania $u'=u^2$, $u(0)=1$,
+na $[0,1)$ jest to równość.
+\end{przyklad}
+
+\begin{przyklad}[Logarytmiczny moduł ciągłości]
+\label{rrz:ex:bihari-log}
+Niech $0<c<1$ i zdefiniujmy ciągłą funkcję
+$\omega:[0,\infty)\to[0,\infty)$ przez
+$\omega(0)=0$,
+$\omega(r)=r\log(e/r)$ dla $0<r\le1$ i
+$\omega(r)=1$ dla $r>1$.
+Jest dodatnia dla $r>0$ i niemalejąca:
+dla $0<r<1$ mamy $\omega'(r)=\log(1/r)>0$,
+a w $r=1$ wartość wynosi $1$.
+Ponieważ $r\log(e/r)\to0$ przy $r\downarrow0$,
+funkcja jest ciągła również w zerze.
+Dla $c\le r\le1$ całkowanie daje
+\[
+ G(r)=\int_c^r\frac{\mathrm d\xi}{\xi\log(e/\xi)}
+ =\log\log(e/c)-\log\log(e/r),
+\]
+gdzie podstawiliśmy $s=\log(e/\xi)$,
+$\mathrm ds=-\mathrm d\xi/\xi$.
+Jeżeli $0\le z\le G(1)=\log\log(e/c)$,
+to $G^{-1}(z)$ leży w $[c,1]$. Rozwiązując
+równanie $z=G(r)$,
+otrzymujemy kolejno
+$\log\log(e/r)=\log\log(e/c)-z$,
+$\log(e/r)=\log(e/c)e^{-z}$ i
+\[
+ G^{-1}(z)=\exp\big(1-\log(e/c)e^{-z}\big).
+\]
+Jeśli $u$ i $\beta$ spełniają założenia twierdzenia
+\ref{rrz:thm:bihari} z tą funkcją wzrostu,
+to dla $B(t)=\int_a^t\beta(s)\,\mathrm ds\le G(1)$
+mamy $u(t)\le\exp(1-\log(e/c)e^{-B(t)})$.
+Dla ustalonego skończonego $B(t)$ warunek
+$B(t)\le G(1)$ zachodzi dla dostatecznie małego $c>0$,
+gdyż $\log\log(e/c)\to\infty$. Prawa strona
+oszacowania dąży wówczas do zera przy $c\downarrow0$.
+Jest to ilościowe wzmocnienie argumentu opartego
+na warunku Osgooda: dla tej funkcji wzrostu
+małe odchylenie początkowe daje małe odchylenie
+na ustalonym przedziale czasu, mimo braku
+liniowego oszacowania wzrostu przy zerze.
+\end{przyklad}
+
+\section{Nierówności różniczkowe i czasy eksplozji}
+
+Nierówność różniczkowa pozwala niekiedy ograniczyć
+czas istnienia bez rozwiązania równania.
+Należy rozróżniać oszacowanie z góry czasu istnienia
+od oszacowania gwarantującego istnienie do określonej
+chwili. W obu przypadkach istotne jest kryterium
+przedłużania z rozdziału \ref{rrz:ch:continuation}.
+
+\begin{twierdzenie}[Porównanie czasu eksplozji]
+\label{rrz:thm:blowup-inequality}
+Niech $a\in\R$, $m>0$,
+$g:(0,\infty)\to(0,\infty)$ będzie ciągła i
+\[
+ T_g=\int_m^\infty\frac{\mathrm dr}{g(r)}
+ =\lim_{R\to\infty}\int_m^R\frac{\mathrm dr}{g(r)}
+ \in(0,\infty]
+\]
+oznacza niewłaściwą całkę Riemanna.
+Niech $f:\R\times(0,\infty)\to\R$ będzie ciągła
+i lokalnie lipschitzowska względem drugiej zmiennej,
+jednostajnie lokalnie względem czasu.
+Rozpatrzmy maksymalne rozwiązanie
+$x:(\alpha,b)\to(0,\infty)$ klasy $C^1$ zagadnienia
+$x'=f(t,x)$, $x(a)=m$, gdzie $-\infty\le\alpha<a<b\le\infty$.
+Załóżmy, że $x(t)\ge m$ dla wszystkich $t\in[a,b)$.
+Wówczas:
+\begin{enumerate}
+ \item jeśli $x'(t)\ge g(x(t))$ dla $t\in[a,b)$
+ i $T_g<\infty$, to $b-a\le T_g$;
+ ponadto $x(t)\to\infty$ dla $t\uparrow b$;
+ \item jeśli $x'(t)\le g(x(t))$ dla $t\in[a,b)$,
+ to $b-a\ge T_g$; w szczególności $b=\infty$,
+ gdy $T_g=\infty$.
+\end{enumerate}
+\end{twierdzenie}
+\begin{proof}
+Definiujemy $G:(0,\infty)\to\R$ przez
+$G(r)=\int_m^r (1/g(s))\,\mathrm ds$
+(z orientacją granic dla $r<m$).
+Z ciągłości i dodatniości $g$ wynika, że $G$
+jest klasy $C^1$ i ściśle rosnąca.
+Dla $r\ge m$ zachodzi $0\le G(r)< T_g$,
+a $G(r)\to T_g$ przy $r\to\infty$.
+
+W pierwszym przypadku
+$(G(x(t)))'=x'(t)/g(x(t))\ge1$; po scałkowaniu
+od $a$ do $t<b$ otrzymujemy $G(x(t))\ge t-a$
+(z $G(x(a))=0$).
+Ponieważ $G(x(t))<T_g$, musi zachodzić
+$t<a+T_g$. Zatem $b\le a+T_g$.
+Ponadto $x'$ jest dodatnia, więc $x$ rośnie.
+Gdyby $x$ miała skończoną granicę w $b$,
+byłaby ona co najmniej $m>0$. Twierdzenie
+o przedłużaniu przy istniejącej granicy
+(\ref{rrz:thm:continuation-limit}) pozwoliłoby
+przedłużyć rozwiązanie poza $b$, sprzecznie
+z maksymalnością. Monotoniczność implikuje zatem
+$x(t)\to\infty$ przy $t\uparrow b$.
+
+W drugim przypadku $(G(x(t)))'\le1$, więc
+$G(x(t))\le t-a$ dla $a\le t<b$.
+Przypuśćmy, że $b-a<T_g$. Wtedy $b<\infty$
+i istnieje $R>m$ takie, że $G(R)>b-a$,
+z definicji granicy $T_g$. Dla każdego $t\in[a,b)$
+mamy $G(x(t))<G(R)$, czyli $m\le x(t)<R$.
+Wykres rozwiązania dla $a\le t<b$ leży więc
+w zwartym zbiorze $[a,b]\times[m,R]$
+zawartym w dziedzinie $f$. Kryterium opuszczania
+zbiorów zwartych (twierdzenie
+\ref{rrz:thm:escape-compact}) wyklucza skończony
+prawy koniec maksymalnego przedziału w tej sytuacji.
+Sprzeczność dowodzi $b-a\ge T_g$.
+\end{proof}
+
+Założenie $x(t)\ge m$ wyklucza dotarcie
+do brzegu dziedziny w zerze, co w drugim
+przypadku byłoby innym mechanizmem utraty
+przedłużalności. W pierwszym przypadku można
+je pominąć, jeśli nierówność $x'\ge g(x)>0$
+zachodzi na całym rozważanym przedziale.
+
+\begin{przyklad}[Dwustronne oszacowanie czasu eksplozji]
+\label{rrz:ex:blowup-time-brackets}
+Niech $x_0>0$ i rozpatrzmy
+$x'=(2+\sin t)x^2$, $x(0)=x_0$,
+na $\R\times(0,\infty)$.
+Prawa strona jest ciągła, z ciągłą pochodną po $x$,
+więc spełnia lokalny warunek Lipschitza.
+Rozwiązanie jest rosnące w dodatnim czasie,
+gdyż $2+\sin t\ge1$, i spełnia
+$x^2\le x'\le 3x^2$. Dla funkcji $g_1,g_2:(0,\infty)\to(0,\infty)$,
+$g_1(r)=r^2$ oraz $g_2(r)=3r^2$, mamy
+\[
+ \begin{aligned}
+ \int_{x_0}^{\infty}\frac{\mathrm dr}{g_1(r)}
+ &=\lim_{R\to\infty}(1/x_0-1/R)=\frac1{x_0},\\
+ \int_{x_0}^{\infty}\frac{\mathrm dr}{g_2(r)}
+ &=\lim_{R\to\infty}(1/(3x_0)-1/(3R))=\frac1{3x_0}.
+ \end{aligned}
+\]
+Z twierdzenia \ref{rrz:thm:blowup-inequality}
+prawy koniec $b$ spełnia
+$1/(3x_0)\le b\le 1/x_0$.
+W tym przykładzie można jeszcze sprawdzić wprost
+wynik: $(1/x)'=-(2+\sin t)$, więc
+$1/x(t)=1/x_0-2t-1+\cos t$ dla $0\le t<b$.
+Maksymalny prawy koniec jest jedynym dodatnim
+zerem funkcji $H:[0,\infty)\to\R$,
+$H(t)=1/x_0-2t-1+\cos t$, która zaczyna się
+od $1/x_0>0$, jest ściśle malejąca (pochodna
+$-2-\sin t\le-1$) i dąży do $-\infty$.
+Przed tym zerem funkcja $1/H$
+jest dodatnia, różniczkowalna i spełnia równanie
+z daną początkową, a przy zerze dąży do nieskończoności.
+Z nierówności $1\le2+\sin t\le3$
+wynika $b\le\int_0^b(2+\sin t)\,\mathrm dt
+=1/x_0\le 3b$, co potwierdza uzyskane ograniczenia.
+\end{przyklad}
+
+\begin{przyklad}[Nierozdzielone równanie z wymuszeniem]
+\label{rrz:ex:blowup-nonseparable}
+Niech $m>0$ i rozpatrzmy równanie
+$x'=x^2+\sin^2 t$ z $x(0)=m$
+na $\R\times(0,\infty)$.
+Pochodna prawej strony po $x$ wynosi $2x$,
+więc istnieje jedyne maksymalne rozwiązanie.
+W dodatnim czasie jest rosnące i spełnia
+$x^2\le x'\le x^2+1$.
+Jeżeli $b$ jest prawym końcem maksymalnego przedziału,
+twierdzenie \ref{rrz:thm:blowup-inequality}
+z funkcjami wzrostu $g_1(r)=r^2$, $g_2(r)=r^2+1$
+dla $r>0$ daje
+\[
+ \int_m^\infty\frac{\mathrm dr}{1+r^2}
+ \le b\le\int_m^\infty\frac{\mathrm dr}{r^2}.
+\]
+Ponieważ funkcje pierwotne to odpowiednio
+$\arctan r$ i $-1/r$, z granic przy $r\to\infty$
+otrzymujemy
+\[
+ \frac\pi2-\arctan m\le b\le\frac1m.
+\]
+W przeciwieństwie do poprzedniego przykładu
+nie korzystaliśmy z rozdzielenia zmiennych
+w samym równaniu. Z dolnego ograniczenia
+$x'\ge x^2$ wynika ponadto, że rozwiązanie
+dąży do nieskończoności przy $t\uparrow b$.
+\end{przyklad}
+
+W następnym rozdziale pokażemy,
+że przy różniczkowalności prawej
+strony odwzorowanie rozwiązania
+względem danych może być nie tylko
+ciągłe, lecz także różniczkowalne;
+jego pochodna spełnia liniowe
+równanie wariacyjne.

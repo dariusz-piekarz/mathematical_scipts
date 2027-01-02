@@ -1,0 +1,382 @@
+\chapter{Liniowe metody wielokrokowe}
+\label{rrz:ch:multistep}
+
+Metoda jednokrokowa wykorzystuje jeden poprzedni stan.
+Metoda wielokrokowa może wykorzystywać kilka kolejnych stanów
+i obliczonych już wartości pola; wymaga zatem danych startowych
+(np. uzyskanych metodą Rungego--Kutty). Oprócz zgodności
+z równaniem różniczkowym trzeba kontrolować dodatkowe
+mody rekurencji.
+
+\section{Postać schematu i warunki rzędu}
+
+Niech $a,b\in\R$, $a<b$, $n,k\in\mathbb N$, $n,k\ge1$,
+$f:[a,b]\times\R^n\to\R^n$ będzie ciągła i jednostajnie
+lipschitzowska względem stanu ze stałą $L\ge0$.
+Dla $N\in\mathbb N$, $N\ge k$, $h=(b-a)/N$, $t_j=a+jh$ i danych
+$Y_0,\ldots,Y_{k-1}\in\R^n$ rozważamy schemat
+\begin{equation}
+ \sum_{j=0}^k\alpha_jY_{m+j}
+ =h\sum_{j=0}^k\beta_j f(t_{m+j},Y_{m+j}),
+ \quad 0\le m\le N-k,
+ \label{rrz:eq:lmm}
+\end{equation}
+gdzie indeksy są całkowite, $\alpha_j,\beta_j\in\R$ są niezależne od $h$, $\alpha_k=1$. Normą na $\R^n$ jest norma euklidesowa.
+Metoda jest jawna, gdy $\beta_k=0$, a niejawna w przeciwnym razie.
+W przypadku niejawnym, dla $h|\beta_k|L<1$, równanie
+na $Y_{m+k}$ ma jedyne rozwiązanie w $\R^n$ na mocy
+twierdzenia Banacha o punkcie stałym: odwzorowanie
+$Z\mapsto C+h\beta_k f(t_{m+k},Z)$ jest kontrakcją: różnica obrazów ma normę najwyżej
+$h|\beta_k|L\|Z-W\|$ dla $Z,W\in\R^n$. Przestrzeń $\R^n$ jest zupełna, a punkt stały spełnia dokładnie żądany krok.
+Tutaj $C=-\sum_{j=0}^{k-1}\alpha_jY_{m+j}+h\sum_{j=0}^{k-1}\beta_j f(t_{m+j},Y_{m+j})$, więc odwzorowanie działa z $\R^n$ do $\R^n$.
+
+\begin{definicja}[Wielomiany schematu]
+\[
+ \rho(\zeta)=\sum_{j=0}^k\alpha_j\zeta^j,
+ \qquad \sigma(\zeta)=\sum_{j=0}^k\beta_j\zeta^j
+ \qquad(\zeta\in\C).
+\]
+Dla krzywej testowej $y\in C^1([a,b];\R^n)$ (niekoniecznie rozwiązania danego równania; dla testów można wziąć $f(t,u)=y'(t)$)
+defekt (bez dzielenia przez $h$) wynosi
+\[
+ D_m=\sum_{j=0}^k\alpha_j y(t_m+jh)
+       -h\sum_{j=0}^k\beta_j y'(t_m+jh).
+\]
+Schemat ma rząd co najmniej $p\in\mathbb N$, $p\ge1$, gdy dla każdego
+$y\in C^{p+1}([a,b];\R^n)$ defekt ma oszacowanie
+$\max_m\|D_m\|=O(h^{p+1})$ dla $h\to0$.
+Schemat zgodny to schemat rzędu co najmniej pierwszego.
+\end{definicja}
+
+\begin{twierdzenie}[Warunki rzędu]
+\label{rrz:thm:lmm-order}
+Rząd co najmniej $p$ jest równoważny warunkom
+\[
+ \sum_{j=0}^k\alpha_j=0,\qquad
+ \sum_{j=0}^k j^r\alpha_j
+ =r\sum_{j=0}^k j^{r-1}\beta_j,
+ \quad 1\le r\le p,
+\]
+z konwencją $j^0=1$, również dla $j=0$.
+Zgodność jest równoważna
+$\rho(1)=0$, $\rho'(1)=\sigma(1)$.
+\end{twierdzenie}
+\begin{proof}
+Dla ustalonego $m$ rozwijamy $y(t_m+jh)$ do rzędu $p$
+i $y'(t_m+jh)$ do rzędu $p-1$ w otoczeniu $t_m$,
+z resztami ograniczonymi odpowiednio przez $C_1(jh)^{p+1}$
+i $C_2(jh)^p$, na podstawie twierdzenia Taylora.
+Ponieważ $k$ jest ustalone i pochodna $y^{(p+1)}$ jest ograniczona
+na $[a,b]$, reszty po pomnożeniu drugiej sumy przez $h$
+są jednostajnie $O(h^{p+1})$. Otrzymujemy
+\[
+ D_m=\left(\sum_j\alpha_j\right)y(t_m)
+ +\sum_{r=1}^p \frac{h^r y^{(r)}(t_m)}{r!}
+   \left(\sum_jj^r\alpha_j-r\sum_jj^{r-1}\beta_j\right)
+ +O(h^{p+1}),
+\]
+gdzie każda suma po $j$ biegnie od $0$ do $k$.
+Jeżeli warunki zachodzą, wszystkie jawne składniki znikają.
+Odwrotnie, dla $m=0$ i wielomianów skalarnych
+$y(t)=(t-a)^r$ ($r=0,\ldots,p$), ewentualnie pomnożonych
+przez ustalony wektor jednostkowy w $\R^n$, defekt jest
+dokładnie $(\sum_j\alpha_j)v$ dla $r=0$ i
+$h^r(\sum_jj^r\alpha_j-r\sum_jj^{r-1}\beta_j)v$ dla $r\ge1$,
+gdzie $v$ jest wybranym wektorem jednostkowym.
+Oszacowanie $O(h^{p+1})$ wymusza zerowanie każdego
+współczynnika. Dla $r=0,1$ otrzymujemy dwie podane
+identyczności wielomianowe.
+\end{proof}
+
+\section{Zerostabilność i warunek pierwiastkowy}
+
+\begin{definicja}
+Schemat jest zerostabilny, gdy dla jednorodnej rekurencji
+$\sum_{j=0}^k\alpha_jU_{m+j}=0$ istnieje stała $C$ niezależna
+od liczby kroków $N\ge k$ taka, że dla każdych danych startowych $U_j\in\R^n$
+\[
+ \max_{0\le j\le N}\|U_j\|
+ \le C\max_{0\le j<k}\|U_j\|\qquad(N\ge k).
+\]
+\end{definicja}
+
+\begin{twierdzenie}[Warunek pierwiastkowy]
+\label{rrz:thm:lmm-root}
+Schemat jest zerostabilny wtedy i tylko wtedy, gdy wszystkie
+pierwiastki wielomianu $\rho$ należą do domkniętego dysku
+jednostkowego, a każdy pierwiastek o module $1$ jest prosty.
+\end{twierdzenie}
+\begin{proof}
+W przypadku skalarnym rekurencja jest równoważna
+$X_{m+1}=A X_m$ dla $X_m=(U_m,\ldots,U_{m+k-1})^T$,
+gdzie macierz stowarzyszona wielomianu $\rho$ ma jedynki
+na pierwszej naddiagonali, ostatni wiersz
+$(-\alpha_0,\ldots,-\alpha_{k-1})$ i zera w pozostałych
+pozycjach. Wielomian charakterystyczny macierzy $A$ to $\rho$
+(co wynika z rozwinięcia wyznacznika $\det(\zeta I_k-A)$
+wzdłuż ostatniego wiersza: dla kolumny $r<k$ dopełnienie algebraiczne wynosi $\zeta^{r-1}$, a dla ostatniej $\zeta^{k-1}$. Dla $k=1$ wynika to wprost z macierzy $[-\alpha_0]$). Dla wartości własnej $\zeta$
+pierwsze $k-1$ równań własnych wymuszają
+$X=(x,\zeta x,\ldots,\zeta^{k-1}x)^T$, a $X\ne0$ wymaga $x\ne0$, więc przestrzeń
+własna ma wymiar jeden, a ostatni wiersz równania własnego odpowiada warunkowi $\rho(\zeta)=0$. Nad $\C$ każdemu pierwiastkowi
+odpowiada jeden blok Jordana o rozmiarze równym
+krotności algebraicznej.
+
+Potęgi bloku $J=\zeta I+K$ o rozmiarze $d$
+($K^d=0$, $\ell\in\mathbb N\cup\{0\}$) mają postać
+$J^\ell=\sum_{r=0}^{\min(\ell,d-1)}\binom\ell r
+\zeta^{\ell-r}K^r$. Jeśli $|\zeta|<1$, każda
+składowa jest ograniczona po $\ell\ge0$, gdyż dla $0<|\zeta|<1$ mamy $\ell^r|\zeta|^{\ell-r}\to0$ (dla $\zeta=0$
+blok jest nilpotentny); jeśli $|\zeta|=1$ i $d=1$,
+moduł potęgi jest jeden. Jeśli $|\zeta|>1$, potęgi
+rosną już na wektorze własnym; dla $|\zeta|=1$ i $d>1$
+pierwsza naddiagonala ma moduł $\ell$. Stąd
+$\sup_{\ell\ge0}\|A^\ell\|<\infty$ dokładnie przy
+warunku pierwiastkowym, gdyż przejście od bloków Jordana do $A=SJS^{-1}$ mnoży normę potęg najwyżej przez $\|S\|\|S^{-1}\|$, i odwrotnie. Ograniczoność zespolonych
+potęg jest równoważna ograniczoności rzeczywistych,
+ponieważ $A$ jest rzeczywista i rozkład na część rzeczywistą
+i urojoną daje oszacowanie normy zespolonej przez
+sumę norm obu części. Dla stanów w $\R^n$ macierz
+rekurencji to $A\otimes I_n$, której potęgi są
+ograniczone dokładnie wtedy, gdy ograniczone są potęgi $A$
+(wystarczy też rozpatrzyć każdą współrzędną).
+Warunek definicji jest równoważny temu ograniczeniu:
+każdy $X_m$ składa się z $k$ kolejnych stanów,
+a każdy stan można odczytać z takiego wektora.
+\end{proof}
+
+\section{Twierdzenie o zbieżności}
+
+\begin{definicja}
+Schemat jest zbieżny, gdy dla każdego pola $f$ spełniającego
+założenia z pierwszej sekcji, każdego rozwiązania $y$ na
+$[a,b]$ i każdych danych startowych zależnych od $h$,
+dla których $\max_{j<k}\|Y_j-y(t_j)\|\to0$, zachodzi
+$\max_{j\le N}\|Y_j-y(t_j)\|\to0$ przy $N\to\infty$.
+\end{definicja}
+
+\begin{twierdzenie}[Twierdzenie Dahlquista]
+\label{rrz:thm:lmm-convergence}
+W powyższej klasie schemat jest zbieżny wtedy i tylko
+wtedy, gdy jest zgodny i zerostabilny. Jeżeli jest zerostabilny, ma rząd
+co najmniej $p$ i $y\in C^{p+1}([a,b];\R^n)$, to dla dostatecznie małego $h$
+\[
+ \max_{0\le j\le N}\|Y_j-y(t_j)\|
+ \le C\left(\max_{0\le j<k}\|Y_j-y(t_j)\|+h^p\right).
+\]
+Stała $C$ jest niezależna od $h$ i danych startowych (zależy od metody, pola, rozwiązania i przedziału). Dla dostatecznie małego $h$ schemat niejawny ma jedyne rozwiązanie w każdym kroku, jak pokazano w pierwszej sekcji.
+Równoważność zgodności i zerostabilności ze zbieżnością
+stanowi fundamentalny wynik Dahlquista z 1956 r. (G. Dahlquist, \emph{Convergence and stability in the numerical integration of ordinary differential equations}, Math. Scand. 4, 33--53, DOI: 10.7146/math.scand.a-10454).
+\end{twierdzenie}
+\begin{proof}
+\emph{Wystarczalność.}
+Oznaczmy $e_j=Y_j-y(t_j)$,
+$F_j=f(t_j,Y_j)-f(t_j,y(t_j))$, więc $\|F_j\|\le L\|e_j\|$.
+Odejmując rekurencję dokładnych wartości, dostajemy
+\[
+ e_{m+k}=-\sum_{j<k}\alpha_j e_{m+j}
+ +h\sum_{j=0}^k\beta_jF_{m+j}-D_m.
+\]
+Niech $E_m=(e_m,\ldots,e_{m+k-1})$,
+z normą maksymalną składowych, i $\mathcal A=A\otimes I_n$,
+gdzie $A$ jest macierzą z poprzedniego dowodu.
+Wtedy $E_{m+1}=\mathcal A E_m+G_m$, przy
+$G_m=(0,\ldots,0,h\sum_{j=0}^k\beta_jF_{m+j}-D_m)$.
+Niech $M\ge1$ ogranicza normy potęg $\mathcal A$,
+$B=L\sum_{j=0}^k|\beta_j|$, $d=\max_m\|D_m\|$.
+Iterując, dla $s=1,\ldots,N-k+1$ dostajemy
+$E_s=\mathcal A^s E_0+\sum_{m=0}^{s-1}\mathcal A^{s-1-m}G_m$.
+Stąd otrzymujemy
+\[
+ \|E_s\|\le M\|E_0\|
+ +M h B\sum_{m=0}^{s-1}\max(\|E_m\|,\|E_{m+1}\|)
+ +Msd.
+\]
+Dla $Q_s=\max_{0\le m\le s}\|E_m\|$ i $s\le N-k+1$
+prawa strona jest nie większa niż
+$M\|E_0\|+MNd+MhB\sum_{m=1}^s Q_m$.
+Oszacowanie zachodzi także dla $Q_s$, gdyż prawa strona
+rośnie z $s$. Dla $MhB\le1/2$ przenosimy składnik
+$MhB Q_s$ na lewo:
+\[
+ Q_s\le 2M(\|E_0\|+Nd)+2MhB\sum_{m=1}^{s-1}Q_m.
+\]
+Dla $c=2MhB>0$, $A_*=2M(\|E_0\|+Nd)$, indukcja daje
+$Q_s\le A_*(1+c)^{s-1}$: przypadek $s=1$ wynika z oszacowania, a po wstawieniu wcześniejszych ograniczeń
+$A_*+c A_*\sum_{m=1}^{s-1}(1+c)^{m-1}=A_*(1+c)^{s-1}$.
+Jeżeli $c=0$, wprost $Q_s\le A_*$. Ponieważ $(1+2MhB)^N\le e^{2MB(b-a)}$,
+otrzymujemy żądane oszacowanie, gdy $d=O(h^{p+1})$.
+Dla ogólnego rozwiązania klasy $C^1$ zgodność daje
+$d/h\to0$: piszemy
+$y(t_m+jh)=y(t_m)+jh y'(t_m)+o(h)$ i
+$y'(t_m+jh)=y'(t_m)+o(1)$, jednostajnie w $m,j$ dzięki
+jednostajnej ciągłości $y'$ na przedziale zwartym. Dokładniej, jeśli $\omega(\delta)$ jest modułem ciągłości $y'$, to reszta pierwszej równości ma normę najwyżej $jh\omega(kh)$ z twierdzenia Newtona--Leibniza, a drugiej najwyżej $\omega(kh)$.
+Oba współczynniki wiodące znikają. Wówczas $Nd\to0$,
+a z założenia $\|E_0\|\to0$.
+
+\emph{Konieczność zerostabilności.}
+Jeżeli potęgi $A$ nie są ograniczone, istnieje ciąg
+$\ell_r\to\infty$ taki, że $\|A^{\ell_r}\|\to\infty$.
+Dla $N_r=\ell_r+k-1$ wybieramy rzeczywisty wektor
+jednostkowy $v_r$ (w normie maksimum) realizujący normę operatorową, czyli $\|A^{\ell_r}v_r\|=\|A^{\ell_r}\|$,
+w skończonym wymiarze, i dane startowe
+$X_0=v_r/\|A^{\ell_r}\|$. Dla $f=0$, $y=0$
+dane dążą do zera, natomiast
+$\|X_{\ell_r}\|=1$ i ostatni wektor składa się ze
+stanów o indeksach najwyżej $N_r$. Dla pozostałych
+liczb kroków można wziąć dane zerowe.
+Jest to sprzeczne ze zbieżnością. Dla $n>1$ wszystkie skalarne przykłady konieczności realizujemy w pierwszej współrzędnej, z pozostałymi współrzędnymi równymi zero.
+
+\emph{Konieczność zgodności.}
+Dla skalarnego $f=0$, $y=1$ i dokładnych danych startowych
+zbieżność oznacza $Y_j\to1$ jednostajnie po indeksach.
+Przechodząc do granicy w pierwszej rekurencji, uzyskujemy
+$\sum_j\alpha_j=0$. Następnie dla $f=1$, $y(t)=t-a$ i dokładnych danych startowych,
+zsumujmy rekurencję po $m=0,\ldots,N-k$.
+Dla $j\ge1$ zachodzi dokładne teleskopowanie
+\[
+ \sum_{m=0}^{N-k}(Y_{m+j}-Y_m)
+ =\sum_{r=N-k+1}^{N-k+j}Y_r-\sum_{r=0}^{j-1}Y_r.
+\]
+Lewą stronę zsumowanej rekurencji można zapisać jako
+sumę tych identyczności ważonych przez $\alpha_j$,
+ponieważ $\sum_j\alpha_j=0$. Z jednostajnej zbieżności
+pierwsza grupa brzegowa dąży do $j(b-a)$,
+druga do zera. Prawa strona wynosi
+$h(N-k+1)\sum_j\beta_j\to(b-a)\sum_j\beta_j$.
+Dzieląc przez $b-a>0$, otrzymujemy $\rho'(1)=\sigma(1)$.
+Z twierdzenia \ref{rrz:thm:lmm-order} wynika zgodność.
+\end{proof}
+
+\section{Metody Adamsa--Bashfortha i Adamsa--Moultona}
+
+Dla dokładnego rozwiązania
+$y(t_{m+1})-y(t_m)=\int_{t_m}^{t_{m+1}} f(s,y(s))\,\mathrm ds$
+(całka Riemanna względem $s$).
+Zastępujemy funkcję podcałkową interpolantem wielomianowym
+wartości pola. Oznaczamy $F_j=f(t_j,Y_j)$.
+
+W jawnej metodzie Adamsa--Bashfortha z dwoma wcześniejszymi
+wartościami (AB2), dla $s=t_m+h\theta$, $0\le\theta\le1$,
+dla $1\le m\le N-1$ interpolant przez węzły $-1,0$ ma postać
+$(1+\theta)F_m-\theta F_{m-1}$.
+Podstawienie $s=t_m+h\theta$ daje $\mathrm ds=h\,\mathrm d\theta$, a całki Riemanna $\int_0^1(1+\theta)\,\mathrm d\theta=3/2$, $\int_0^1(-\theta)\,\mathrm d\theta=-1/2$ prowadzą do
+\begin{equation}
+ Y_{m+1}=Y_m+h\left(\frac32F_m-\frac12 F_{m-1}\right).
+ \label{rrz:eq:ab2}
+\end{equation}
+Dla $2\le m\le N-1$ użycie węzłów $-2,-1,0$ daje bazę interpolacyjną
+$\theta(\theta+1)/2$, $-\theta(\theta+2)$,
+$(\theta+1)(\theta+2)/2$. Ich całki Riemanna
+$\int_0^1 \theta(\theta+1)/2\,\mathrm d\theta$,
+$-\int_0^1 \theta(\theta+2)\,\mathrm d\theta$,
+$\int_0^1 (\theta+1)(\theta+2)/2\,\mathrm d\theta$ wynoszą kolejno $5/12,-16/12,23/12$:
+otrzymujemy metodę z trzema wartościami (AB3):
+$Y_{m+1}=Y_m+h(23 F_m-16 F_{m-1}+5 F_{m-2})/12$.
+Dla niejawnej metody Adamsa--Moultona z węzłami $0,1$
+interpolant dla $0\le m\le N-1$ to $(1-\theta)F_m+\theta F_{m+1}$,
+a całki Riemanna $\int_0^1(1-\theta)\,\mathrm d\theta=\int_0^1\theta\,\mathrm d\theta=1/2$ dają metodę trapezów
+$Y_{m+1}=Y_m+h(F_m+F_{m+1})/2$.
+Dla $1\le m\le N-1$ węzły $-1,0,1$ dają bazę
+$\theta(\theta-1)/2$, $1-\theta^2$, $\theta(\theta+1)/2$,
+o całkach Riemanna $\int_0^1 \theta(\theta-1)/2\,\mathrm d\theta=-1/12$,
+$\int_0^1 (1-\theta^2)\,\mathrm d\theta=8/12$,
+$\int_0^1 \theta(\theta+1)/2\,\mathrm d\theta=5/12$, więc wzór metody trzypunktowej (AM3) ma postać
+$Y_{m+1}=Y_m+h(5F_{m+1}+8F_m-F_{m-1})/12$.
+
+\begin{stwierdzenie}
+Metody Adamsa--Bashfortha korzystające z dwóch i trzech
+wartości mają odpowiednio rząd drugi i trzeci.
+Metoda trapezów ma rząd drugi, a powyższa trzypunktowa
+metoda Adamsa--Moultona rząd trzeci.
+Wszystkie cztery są zerostabilne.
+\end{stwierdzenie}
+\begin{proof}
+Dla interpolantu w $q$ różnych węzłach wielomian dowolnego
+stopnia $<q$ odtwarza się dokładnie (różnica dwóch
+wielomianów stopnia $<q$ ma $q$ zer). Wobec tego dla
+wielomianowego $y$ stopnia $\le q$ interpolacja $y'$
+i następnie całkowanie dają zerowy defekt.
+Twierdzenie \ref{rrz:thm:lmm-order} daje rząd $\ge q$.
+Dla ścisłego rzędu bierzemy ustaloną funkcję testową
+$y(t)=(t-a)^{q+1}/(q+1)$, niezależną od $h$.
+W zmiennej $\theta$ wielomian $y'(t_m+h\theta)$
+ma stopień $q$ i współczynnik wiodący $h^q$.
+Różnica względem interpolantu zeruje się w $q$ węzłach,
+a więc jest dokładnie $h^q\prod_{i=1}^{q}(\theta-\theta_i)$.
+Defekt wynosi
+$h^{q+1}\int_0^1\prod_{i=1}^{q}(\theta-\theta_i)\,\mathrm d\theta$.
+Dla AB2, AB3, metody trapezów i AM3 odpowiednie całki
+Riemanna wynoszą $5/6,9/4,-1/6,-1/4$.
+W szczególności są niezerowe, więc rząd $q+1$ nie zachodzi.
+W każdym schemacie $\rho(\zeta)=\zeta^{k-1}(\zeta-1)$,
+zatem warunek pierwiastkowy jest spełniony.
+\end{proof}
+
+\begin{przyklad}[Metoda predyktor--korektor]
+Dla $y'=y$, $y(0)=1$, z krokiem $h=0{,}1$ przyjmijmy
+$Y_0=1$, $Y_1=e^{0{,}1}$. Predyktor
+\eqref{rrz:eq:ab2} daje
+$P_2=Y_1+0{,}1(1{,}5Y_1-0{,}5Y_0)
+=1{,}15e^{0{,}1}-0{,}05\approx1{,}220947$.
+Jednorazowa korekta metodą trapezów z wartością $P_2$
+daje $C_2=Y_1+0{,}05(Y_1+P_2)\approx1{,}221477$.
+Pełna metoda niejawna natomiast wymaga równania
+$Y_2=Y_1+0{,}05(Y_1+Y_2)$, więc
+$Y_2=(21/19)e^{0{,}1}\approx1{,}221505$.
+Dokładne $y(0{,}2)=e^{0{,}2}\approx1{,}221403$.
+Ponieważ $C_2-Y_2=0{,}05(P_2-Y_2)$, każda dalsza korekta iteracyjna zmniejsza różnicę względem rozwiązania równania niejawnego w stosunku $1:20$ (kontrakcja z sekcji pierwszej, $L=1$). W szczególności pojedyncza korekta nie jest tym samym
+co dokładne rozwiązanie równania metody niejawnej.
+\end{przyklad}
+
+\section{Metody różnic wstecznych (BDF)}
+
+W $k$-krokowej metodzie różnic wstecznych (ang. \emph{backward differentiation formula}, BDF) interpolujemy wartości
+$Y_{m+k},Y_{m+k-1},\ldots,Y_m$ wielomianem $P:\R\to\R^n$ stopnia co najwyżej $k$
+w węzłach $0,-1,\ldots,-k$, w zmiennej
+$\theta=(t-t_{m+k})/h$, i wymagamy
+$P'(0)=h f(t_{m+k},Y_{m+k})$; istotnie pochodna interpolantu względem $t$ wynosi $P'(\theta)/h$.
+Dla $k=1$ jest to niejawna metoda Eulera.
+Dla $k=2$ baza odpowiadająca węzłom $0,-1,-2$ to
+$(\theta+1)(\theta+2)/2$, $-\theta(\theta+2)$,
+$\theta(\theta+1)/2$.
+Pochodne w $0$ wynoszą $3/2,-2,1/2$, więc
+\begin{equation}
+ \frac32Y_{m+2}-2Y_{m+1}+\frac12Y_m
+   =h f(t_{m+2},Y_{m+2}).
+ \label{rrz:eq:bdf2}
+\end{equation}
+Po podzieleniu przez $3/2$ mamy $\alpha_0=1/3$, $\alpha_1=-4/3$, $\alpha_2=1$, $\beta_0=\beta_1=0$, $\beta_2=2/3$. Wystarczający warunek jednoznaczności kroku to $(2/3)hL<1$.
+
+\begin{stwierdzenie}
+Metoda BDF z $k=2$ ma rząd drugi i jest zerostabilna.
+\end{stwierdzenie}
+\begin{proof}
+Interpolacja dokładnie odtwarza wielomiany stopnia
+co najwyżej dwa; różniczkowanie w węźle końcowym
+daje zerowy defekt dla tych wielomianów, więc rząd
+jest co najmniej drugi. Dla ustalonego $y(t)=(t-a)^3$ różnica między wielomianem $y(t_{m+2}+h\theta)$ i jego interpolantem wynosi
+$h^3\theta(\theta+1)(\theta+2)$: ma trzy zadane zera i współczynnik wiodący $h^3$. Pochodna tej różnicy w $0$ wynosi $2h^3$, więc defekt wzoru \eqref{rrz:eq:bdf2} wynosi $-2h^3$ i warunek trzeciego rzędu nie zachodzi. Wielomian charakterystyczny
+znormalizowanej rekurencji jest
+$\rho(\zeta)=\zeta^2-\frac43\zeta+\frac13
+=(\zeta-1)(\zeta-1/3)$.
+Z twierdzenia \ref{rrz:thm:lmm-root} wynika zerostabilność.
+\end{proof}
+
+\begin{przyklad}[Tłumienie dodatkowego modu]
+Dla $f=0$, $y\equiv1$, $a=0$, $b>0$, $h=b/N$ wzór
+\eqref{rrz:eq:bdf2} daje $Y_{m+2}=(4Y_{m+1}-Y_m)/3$.
+Dla $Y_0=1$, $Y_1=1+\varepsilon$ podstawiamy dwa mody
+$Y_j=A+B3^{-j}$ (jednoznaczność rekurencji), otrzymując
+$A+B=1$, $A+B/3=1+\varepsilon$. Stąd
+$B=-3\varepsilon/2$, $A=1+3\varepsilon/2$.
+Mod dodatkowy maleje jak $3^{-j}$; błąd składnika stałego
+pozostaje. Schemat z $\rho(\zeta)=(\zeta-1)^2$, $\sigma=0$
+jest zgodny ($\rho(1)=\rho'(1)=\sigma(1)=0$), lecz dla
+tych danych daje $Y_j=1+j\varepsilon$ (podstawienie
+do rekurencji drugiej różnicy). Przy $\varepsilon=h$
+błąd końcowy $Nh=b>0$ nie zanika.
+Odwrotnie, $Y_{m+1}=Y_m+2hf(t_m,Y_m)$ jest zerostabilny
+($\rho=\zeta-1$), ale $\rho'(1)=1\ne2=\sigma(1)$.
+Dla $f=1$, $Y_0=0$ daje $Y_j=2(t_j-a)$ zamiast $y(t_j)=t_j-a$.
+Warunki są niezależne.
+\end{przyklad}

@@ -1,0 +1,15 @@
+# AT-21 — DK-01 sekcja 5 partia 3 i sekcja 6 (13.12.2026)
+
+Właściciel AT, przydział 7ef1dbf, gałąź repair/at-21-dk01-2026-12-12. Bez zmian wejść ITER6. Blob a53e21b0f6b3eb0848de3224df840fff955a7f8b -> c5530093e21ae405a55bc6970750477c38e93de0; commity fb013f1fcda4d764fc1431322acdfa8eef6b48cb i 9db877d9634efd860a88e559f08769b08e292c76. Historyczne E3/DG-01 zachowane. Jednorazowy lokalny odczyt zmienionych jednostek po naprawie kompletności; punktowe doprecyzowanie przypadku pustego i grup kompleksu, następnie odczyt tych fragmentów.
+
+| Jednostka | R3 | S3 | Uzasadnienie |
+|---|---|---|---|
+| prop:morse-d2-analytic-v11, sformułowanie | PASS | PASS | Jawny wybór orientacji (również wymiar zero), znaki klas niezależne od reprezentantów, indeksy i typ par, wszystkie punkty brzegu, wnętrze, dziedziny i przeciwdziedziny różniczek. |
+| Konstrukcja kompaktyfikacji | PASS | PASS | Brak trajektorii dla f(p)<=f(r), ograniczenie liczby łamań, skończoność, rozłączne kołnierze, topologia indukowana, gładkie przejścia we wnętrzu i drugi aksjomat przeliczalności, jednoznaczne przedłużenie orientacji. |
+| Porównanie orientacji | PASS | PASS | Konwencja jądro–normalna oraz przepływ–iloraz z AT-19; typ x_h i pochodnej, znak minus z kierunku do końca, bez wymagania gładkości zmiany parametrów na brzegu. Zmiana orientacji w wymiarze zero i punktu pośredniego. Wykorzystano poprzednią weryfikację Webera z raportu 2026-12-08-AT-global-consolidation-13.md (s. 22–24, (10)–(12)); nie powtarzano zewnętrznego dowodu. |
+| Rachunek różniczki | PASS | PASS | Skończone sumy z jawnym zakresem q, liczby całkowite, przypadki puste, klasyfikacja zwartych jednowymiarowych rozmaitości, skończoność składowych, znoszenie znaków końców, liniowość i stopnie bez generatorów. |
+| Sekcja 6 — bilans | PASS | PASS | Jawny zakres twierdzeń, hipotezy Morse'a–Smale'a i zwartości, rozróżnienie dowodów lokalnych, wyniku zewnętrznego i warunkowego schematu; brak roszczenia do ogólnej gładkości ewaluacji na brzegu i wyższych różnic indeksów. |
+
+Zależności: AT-19 16c7daa329e9b9d2b30f7e5c58a882565fbf319a, DG-18 72853541e9f78dbc61faf23bf63bfabe5ce50a1c, DG-12 f48e3bf423b972633da5ea1c541e955cacf11a0c zgodne. Dziewięć różnych celów odsyłaczy końcowej partii sprawdzonych źródłowo (w tym nowo wskazane def:morse-complex-v10 i prop:morse-dimension-v10, już istniejące w AT-19). Zachowano wszystkie 12 etykiet, sekwencje środowisk, znakową identyczność wcześniejszego tekstu. Pokrycie 1956/1956 wierszy w konwencji split, 6/6 sekcji, 8/8 dowodów, 2/2 historycznych przykładów; rysunki sprawdzone źródłowo w poprzedniej partii, bez ponawiania rachunków. Pełny lokalny DK-01 AT-21 na gałęzi naprawczej. Globalny lokalny DK-01 AT 22/37. Nie nadano aktualnego technicznego PASS ani nowego E3/DG-01. Archiwa, CI/PDF, wykonawcze walidatory, resolver (w tym nowe cele DG-12) i przeglądarka otwarte. Brak lokalnego checkoutu i wykonania CLI.
+
+Następnie: AT-21 — odbiór techniczny przypiętego kandydata, CI/PDF i resolver właściwego zakresu; przekazanie do centralnego odbioru bez powtarzania audytów matematycznych.

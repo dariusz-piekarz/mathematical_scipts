@@ -1,0 +1,6 @@
+# AMM-29 — odbiór zakresowy produkcyjny uzupełnienia
+
+Dokładny commit `85f79824f7e960b56870c8b9c269cfc0ccdf7b62`; blob `b2674bb389053e2eac7a00482f6130358f4651c2` identyczny z aktualnym wejściem. AMM book 52190197131, canonical 52190196970, chart52190196772, Polish52190196985, grading52190196785, sequential52190196961, manifest52190196972 SUCCESS. AMM-PDF 18006824699, 203 strony, 518 linków, 157 zakładek; SHA-256 da7ca21a6f1adeea1f7c5aeab4380aef25784031e80626890809208f8c2c157d. Log czysty, strony 167–184 obejrzane.
+Artefakt ZIP SHA-256 65df31c83405da7a323b4c9657fad47219b6b14ab39cfacbfd97a349b7d3e915. Audyt źródłowy: 2026-12-27-AMM-29-uzupelnienie-Mosco.md. Przebiegi ogólne 52190196866 i 52190197028 nie stanowią podstawy tego odbioru zakresowego; nie zaliczamy niepotwierdzonych kontroli. AMM-30 pozostaje otwarty.
+
+Aktualizacja: notation 52190196866 SUCCESS. Niezależny pełny test aplikacji 52190197028 FAILURE, wyłącznie w kroku przeglądarkowym index-and-test 161393681192: PDE-13 — oczekiwane dwa rysunki, wykryto jeden. Przyczyną był tekst „interfejs” w kluczu dopasowania TikZ w app.js po zmianie źródła na „granica ośrodków”; SVG był poprawny. Skorygowano dokładny klucz, dodano regresję źródła. Nie obniżono oczekiwania testu przeglądarkowego. Odbiór naprawy produkcyjnej oczekuje.

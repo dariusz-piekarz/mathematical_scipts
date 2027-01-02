@@ -20,8 +20,10 @@ różnych modeli w zależności od ich mechanizmu powstawania.
 \begin{definicja}[Rodzina wykładnicza z parametrem dyspersji]
 \label{def:glm-family}
 Niech $\Theta_0\subset\R$ będzie otwartym przedziałem,
-$\Phi\subset(0,\infty)$ oraz $\nu$ miarą na przestrzeni
-obserwacji $\mathsf Y\subset\R$. Rozważmy rodzinę
+$\Phi\subset(0,\infty)$ oraz $\nu$ miarą $\sigma$-skończoną na borelowskiej
+przestrzeni obserwacji $\mathsf Y\subset\R$. Niech $b$ będzie
+klasy $C^2$ na $\Theta_0$, a $c(\cdot,\phi)$ mierzalna
+(o wartości $-\infty$ poza wspólnym nośnikiem). Rozważmy rodzinę
 rozkładów z gęstością lub funkcją masy względem $\nu$:
 \[
  f(y;\theta,\phi)=\exp\!\left\{
@@ -30,8 +32,11 @@ rozkładów z gęstością lub funkcją masy względem $\nu$:
 \]
 gdzie $a(\phi)>0$, a nośnik względem $\nu$ nie zależy
 od $\theta$. Zakładamy, że gęstości całkują się do $1$
-oraz że wolno dwukrotnie różniczkować pod całką względem
-$\theta$. Parametr $\theta$ nazywamy \emph{kanonicznym},
+oraz że można dwukrotnie różniczkować całkę normalizującą
+względem $\theta$, przy całkowalnych pochodnych. W szczególności
+na każdym zwartym podprzedziale naturalnej dziedziny
+można uzasadnić to zbieżnością zdominowaną, jak w dowodzie
+twierdzenia~\ref{thm:exp-family-moments}. Parametr $\theta$ nazywamy \emph{kanonicznym},
 zaś $a(\phi)$ jest skalą dyspersji.
 \end{definicja}
 
@@ -45,20 +50,27 @@ $Y$ ma rozkład $f(\cdot;\theta,\phi)$, to
 \]
 \end{twierdzenie}
 \begin{proof}
-Niech $\ell(\theta;y)=\log f(y;\theta,\phi)$.
-Różniczkując równość
-$\int_{\mathsf Y}f(y;\theta,\phi)\,\dd\nu(y)=1$
+Na wspólnym nośniku log-gęstość
+$\ell(\theta;y)=\log f(y;\theta,\phi)$ ma pochodne
+$(y-b'(\theta))/a(\phi)$ i $-b''(\theta)/a(\phi)$.
+Z reguły łańcuchowej pochodna gęstości to
+$f(y;\theta,\phi)(y-b'(\theta))/a(\phi)$, a druga pochodna
+to $f(y;\theta,\phi)[(y-b'(\theta))^2/a(\phi)^2-b''(\theta)/a(\phi)]$.
+Poza nośnikiem obie są zerowe. Z całkowalności tych pochodnych
+oraz całkowalności $f$ wynika skończoność pierwszego
+i drugiego momentu $Y$.
+Różniczkując dozwoloną całkę normalizującą
+$\int_{\mathsf Y}f(y;\theta,\phi)\,\dd\nu(y)=1$,
 otrzymujemy
-$0=\E\{\partial_\theta\ell(\theta;Y)\}$,
-a więc $0=(\E Y-b'(\theta))/a(\phi)$.
-Po ponownym różniczkowaniu normalizacji i
-wykorzystaniu
-$\partial_\theta^2\ell=-b''(\theta)/a(\phi)$
-mamy
-$0=\E[(\partial_\theta\ell)^2]+
-\E[\partial_\theta^2\ell]$.
-Po podstawieniu $\E Y=b'(\theta)$ i pomnożeniu przez
-$a(\phi)^2$ otrzymujemy żądany wzór na wariancję.
+\[
+ 0=\frac{\E_{\theta,\phi}Y-b'(\theta)}{a(\phi)},
+ \qquad
+ 0=\frac{\E_{\theta,\phi}(Y-b'(\theta))^2}{a(\phi)^2}
+ -\frac{b''(\theta)}{a(\phi)}.
+\]
+Pierwsza równość daje średnią $b'(\theta)$. Podstawienie
+do drugiej i pomnożenie przez $a(\phi)^2$ daje wariancję
+$a(\phi)b''(\theta)$.
 \end{proof}
 
 \begin{definicja}[Uogólniony model liniowy]
@@ -77,7 +89,7 @@ na dopuszczalnym zbiorze średnich. Model
 nazywamy GLM, jeśli wszystkie $\mu_i=g^{-1}(x_i^\top\beta)$
 należą do zbioru średnich rodziny. Funkcja $g$
 to \emph{funkcja łącząca}; łącze
-$g=b'^{-1}$ na odpowiedniej dziedzinie
+$g=(b')^{-1}$ na odpowiedniej dziedzinie (gdzie $b'$ jest różnowartościowa)
 nazywamy \emph{kanonicznym}.
 \end{definicja}
 
@@ -92,6 +104,37 @@ Poissona & $\mu>0$ & $g(\mu)=\log\mu$ & $\mu$\\
 \bottomrule
 \end{tabular}
 \end{center}
+
+
+\begin{przyklad}[Rodzina gamma i liczniki dwumianowe]
+Dla $Y\sim\operatorname{Gamma}(1/\phi,\phi\mu)$
+(z parametrem kształtu $1/\phi$ oraz skalą $\phi\mu$), gdzie
+$\mu>0$, $\phi>0$, gęstość na $(0,\infty)$ względem miary
+Lebesgue'a wynosi
+\[
+ f(y)=\frac{y^{1/\phi-1}e^{-y/(\phi\mu)}}
+ {\Gamma(1/\phi)(\phi\mu)^{1/\phi}}.
+\]
+Logarytm gęstości to $[y\theta-b(\theta)]/\phi+c(y,\phi)$
+z $\theta=-1/\mu<0$, $b(\theta)=-\log(-\theta)$,
+$c(y,\phi)=(1/\phi-1)\log y-(1/\phi)\log\phi-\log\Gamma(1/\phi)$.
+Zatem $b'(\theta)=-1/\theta=\mu$ i
+$b''(\theta)=1/\theta^2=\mu^2$: wariancja wynosi $\phi\mu^2$,
+a łącze kanoniczne jest równe $-1/\mu$.
+Często używa się zamiast niego łącza logarytmicznego.
+
+Dla niezależnych $S_i\sim\Bin(m_i,p_i)$ z ustalonymi
+liczbami prób $m_i\ge1$ i $\operatorname{logit}(p_i)=x_i^{\mathsf T}\beta$,
+log-wiarygodność po pominięciu stałych to
+$\sum_i[S_i\eta_i-m_i\log(1+e^{\eta_i})]$.
+Jej gradient jest $\sum_i x_i(S_i-m_ip_i)$, a ujemny
+hesjan $\sum_i m_ip_i(1-p_i)x_ix_i^{\mathsf T}$.
+Jest to dokładnie log-wiarygodność rozpisana dla $m_i$
+niezależnych prób Bernoulliego o wspólnej wartości cech
+w obrębie grupy (z pominięciem stałej kombinatorycznej).
+Nie traktujemy jednak odsetka $S_i/m_i$ jako pojedynczej
+Bernoulli, ponieważ jego wariancja wynosi $p_i(1-p_i)/m_i$.
+\end{przyklad}
 
 \section{Regresja logistyczna: prawdopodobieństwa, ilorazy szans i decyzje}
 Niech $Y_i\in\{0,1\}$ będzie wskaźnikiem wady i
@@ -174,6 +217,59 @@ regularizację lub metody redukcji obciążenia, ale
 wtedy jawnie zmienia się zadanie estymacji.
 \end{uwaga}
 
+
+\begin{twierdzenie}[Istnienie skończonego MLE w regresji logistycznej]
+\label{thm:rp4-14-logit-existence}
+Niech $X$ ma pełny rząd kolumnowy, a obserwowane
+$y_i\in\{0,1\}$. Skończone i jednoznaczne maksimum
+log-wiarygodności logistycznej istnieje wtedy i tylko wtedy,
+gdy nie istnieje niezerowe $v\in\R^p$ spełniające
+$(2y_i-1)x_i^{\mathsf T}v\ge0$ dla wszystkich $i$.
+\end{twierdzenie}
+\begin{proof}
+Niech $a_i=(2y_i-1)x_i$, tak że ujemna log-wiarygodność to
+$F(b)=\sum_i\log(1+\exp(-a_i^{\mathsf T}b))$.
+Jeżeli istnieje podany niezerowy $v$, to co najmniej dla
+jednego $i$ zachodzi ścisła nierówność, ponieważ z
+$a_i^{\mathsf T}v=0$ dla wszystkich $i$ wynikałoby $Xv=0$.
+Funkcja $t\mapsto F(b+tv)$ maleje ściśle dla każdego
+$b$ i $t\ge0$: każdy składnik jest niemalejący względem
+$-a_i^{\mathsf T}(b+tv)$, a ten argument maleje dla co
+najmniej jednego składnika i nie rośnie dla reszty.
+Żaden punkt $b$ nie jest zatem minimum.
+
+Jeżeli takiego kierunku nie ma, dla każdego wektora jednostkowego
+$v$ istnieje $i$ z $a_i^{\mathsf T}v<0$.
+Funkcja $v\mapsto\max_i(-a_i^{\mathsf T}v)$ jest ciągła
+i ściśle dodatnia na zwartej sferze jednostkowej, ma więc
+minimum $\delta>0$. Dla każdego $b\ne0$ wybieramy
+$v=b/\|b\|$ i indeks $i$ osiągający to maksimum;
+$-a_i^{\mathsf T}b\ge\delta\|b\|$. Ponieważ
+$\log(1+e^u)\ge u$ i wszystkie pozostałe wyrazy są nieujemne,
+$F(b)\ge\delta\|b\|\to\infty$.
+Ciągła funkcja $F$ osiąga zatem minimum na pewnej zwartej
+kuli (poza nią jest większa niż $F(0)$).
+Z pełnego rzędu i twierdzenia~\ref{thm:logit-score}
+jest ściśle wypukła, więc minimum jest jednoznaczne.
+\end{proof}
+
+\begin{wniosek}[Regularizacja kwadratowa i separacja]
+Dla $\lambda>0$ funkcja $-\ell(b)+\lambda\|b\|^2/2$
+w pełnym modelu logistycznym na $\R^p$ ma zawsze
+jednoznaczny minimalizator, nawet przy separacji albo
+niepełnym rzędzie planu, o ile karane są wszystkie
+współczynniki.
+\end{wniosek}
+\begin{proof}
+Ujemna log-wiarygodność jest wypukła i nieujemna, a
+kara jest ściśle wypukła i rozbieżna do nieskończoności
+wraz z $\|b\|$. Suma jest więc ciągła i ściśle wypukła,
+osiąga minimum na pewnej zwartej kuli i ma je tylko jedno.
+Jeżeli wyraz wolny nie jest karany, np. przy wszystkich
+$y_i=1$ może on nadal rosnąć do nieskończoności; dlatego
+założenie o wszystkich współczynnikach nie jest zbędne.
+\end{proof}
+
 \section{Regresja Poissona: intensywność, liczba zdarzeń i ekspozycja}
 \begin{twierdzenie}[Model Poissona i jego log-wiarygodność]
 \label{thm:poisson-glm-score}
@@ -231,11 +327,50 @@ Walda nie musi tam obowiązywać. Problem dotyczy
 zwłaszcza rzadkich zdarzeń.
 \end{uwaga}
 
+
+\begin{twierdzenie}[Istnienie skończonego MLE w regresji Poissona]
+Niech $X$ ma pełny rząd kolumnowy, $t_i>0$, $y_i\ge0$
+będą całkowite. Skończone maksimum istnieje i jest
+jednoznaczne wtedy i tylko wtedy, gdy nie istnieje
+niezerowe $v\in\R^p$ takie, że
+\[
+ x_i^{\mathsf T}v=0\quad(y_i>0),\qquad
+ x_i^{\mathsf T}v\le0\quad(y_i=0).
+\]
+\end{twierdzenie}
+\begin{proof}
+Pomińmy stałe w log-wiarygodności. Niech
+$F(b)=\sum_i[t_i e^{x_i^{\mathsf T}b}-y_i x_i^{\mathsf T}b]$.
+Jeśli istnieje podany kierunek, składniki dla dodatnich
+zliczeń są stałe wzdłuż $b+sv$, $s\ge0$, a dla zerowych
+zliczeń są nierosnące. Co najmniej jeden z tych ostatnich
+maleje ściśle, ponieważ $Xv=0$ przeczyłoby pełnemu rzędowi.
+Nie ma minimum.
+
+Odwrotnie przyjmijmy, że nie ma takiego kierunku.
+Każdy składnik funkcji $F$ jest ograniczony od dołu:
+dla $y_i=0$ jest nieujemny, a dla $y_i>0$ funkcja
+$t_i e^u-y_i u$ dąży do nieskończoności przy $u\to\pm\infty$.
+Gdyby dla pewnego ciągu $\|b_k\|\to\infty$ wartości $F(b_k)$
+nie dążyły do nieskończoności, istniałby podciąg o wartościach
+ograniczonych od góry. Wybieramy dalszy podciąg, dla którego
+$b_k/\|b_k\|\to v$ na sferze jednostkowej.
+Dla $y_i>0$ argumenty $x_i^{\mathsf T}b_k$ muszą być
+ograniczone, bo każdy składnik ma dolne ograniczenie
+i cała suma jest ograniczona od góry. Więc
+$x_i^{\mathsf T}v=0$. Dla $y_i=0$ argumenty muszą być
+ograniczone od góry, więc $x_i^{\mathsf T}v\le0$.
+Otrzymaliśmy zabroniony kierunek jednostkowy.
+Wobec tego $F(b)\to\infty$ przy $\|b\|\to\infty$,
+a ciągłość daje minimum na zwartej kuli. Ścisła wypukłość
+z twierdzenia~\ref{thm:poisson-glm-score} daje jednoznaczność.
+\end{proof}
+
 \section{Score i informacja Fishera w ogólnym GLM}
 \begin{twierdzenie}[Równania score i informacja dla ustalonej dyspersji]
 \label{thm:glm-general-score}
-Niech model spełnia definicję~\ref{def:glm}.
-Załóżmy, że $b''(\theta_i)>0$, że
+Niech model spełnia definicję~\ref{def:glm}, a parametry
+leżą we wnętrzu dopuszczalnej dziedziny. Załóżmy, że $b''(\theta_i)>0$, że
 $\mu_i(\eta)=g^{-1}(\eta)$ jest różniczkowalna,
 $\dd\mu_i/\dd\eta_i\ne0$ i że $a(\phi)>0$
 jest znane. Oznaczmy $V_i=b''(\theta_i)$,
@@ -265,6 +400,33 @@ kowariancji score jest sumą
 $\dot\mu_i^2x_ix_i^\top/[a(\phi)V_i]$.
 Przy łączu kanonicznym $\eta_i=\theta_i$, skąd
 $\dot\mu_i=b''(\theta_i)=V_i$.
+\end{proof}
+
+
+\begin{stwierdzenie}[Hesjan obserwowany i Fisher scoring]
+Pod założeniami twierdzenia~\ref{thm:glm-general-score},
+przy dodatkowej ciągłej różniczkowalności
+$k_i(\eta)=\dot\mu_i/[a(\phi)V_i]$, hesjan log-wiarygodności
+wynosi
+\[
+ \nabla^2\ell(\beta)
+ =\sum_i\bigl[-\dot\mu_i k_i+(Y_i-\mu_i)k_i'(\eta_i)\bigr]x_ix_i^{\mathsf T}.
+\]
+Ujemna jego średnia jest macierzą informacji
+$\mathcal I(\beta)$; dla łącza kanonicznego
+$k_i=1/a(\phi)$ jest stała, więc ujemny hesjan jest
+dokładnie informacją, a krok Newtona pokrywa się z Fisher scoring.
+\end{stwierdzenie}
+\begin{proof}
+Gradient z poprzedniego twierdzenia ma $i$-ty składnik
+$(Y_i-\mu_i)k_i x_i$. Różniczkując względem $\eta_i$
+i stosując $\nabla\eta_i=x_i$, otrzymujemy wzór.
+Wartość oczekiwana drugiego składnika jest równa zero, pierwszy
+wynosi $-\dot\mu_i^2/[a(\phi)V_i]$, zatem identyczność
+informacyjna wynika wprost, bez zamiany pochodnej z całką.
+Dla łącza kanonicznego $\dot\mu_i=V_i$, więc
+$k_i'=0$ i teza o Hessianie oraz iteracji Newtona wynika
+z ich definicji.
 \end{proof}
 
 \section{Skąd bierze się IRLS? Iteracyjnie ważone najmniejsze kwadraty}
@@ -299,32 +461,66 @@ zbieżności. Żaden wynik programu nie jest wiarygodny,
 jeśli algorytm jedynie zakończył iteracje z ostrzeżeniem.
 \end{uwaga}
 
+
+\begin{stwierdzenie}[Kierunek wzrostu i kontrola długości kroku]
+Jeżeli macierz informacji $\mathcal I(\beta)$ jest dodatnio
+określona, $\nabla\ell(\beta)\ne0$, a $\beta$ leży we wnętrzu
+dziedziny różniczkowalności, kierunek
+$d=\mathcal I(\beta)^{-1}\nabla\ell(\beta)$ jest kierunkiem
+ścisłego wzrostu. Dla dowolnego $c\in(0,1)$ istnieją
+dowolnie małe $s>0$ takie, że
+$\ell(\beta+sd)\ge\ell(\beta)+cs\nabla\ell(\beta)^{\mathsf T}d$.
+\end{stwierdzenie}
+\begin{proof}
+Mamy $\nabla\ell(\beta)^{\mathsf T}d=
+\nabla\ell(\beta)^{\mathsf T}\mathcal I(\beta)^{-1}\nabla\ell(\beta)>0$.
+Z różniczkowalności
+$\ell(\beta+sd)-\ell(\beta)=s\nabla\ell(\beta)^{\mathsf T}d+o(s)$.
+Dla małych dodatnich $s$ moduł reszty jest co najwyżej
+$(1-c)s\nabla\ell(\beta)^{\mathsf T}d$, co daje nierówność.
+Zatem zmniejszanie kroku przez stały czynnik z $(0,1)$
+kończy się znalezieniem kroku wzrostu. Sam fakt wzrostu
+wiarygodności nie gwarantuje istnienia skończonego MLE ani
+globalnej zbieżności iteracji.
+\end{proof}
+
 \section{Testowanie współczynników i diagnostyka modelu GLM}
 \begin{stwierdzenie}[Informacja i przybliżone błędy standardowe]
 \label{prop:glm-asymptotic-se}
-Jeśli w ciągu modeli GLM spełnione są warunki
-regularności z rozdziału~\ref{ch:asymptotic-estimation} zapewniające
-istnienie zgodnego MLE $\widehat\beta$, asymptotyczną
-normalność oraz zgodność oszacowania informacji,
-to przybliżona macierz kowariancji estymatora wynosi
-$\mathcal I(\widehat\beta)^{-1}$. Dla współczynnika
+Niech $\mathcal I_n$ oznacza informację w całej próbie.
+Jeśli w ciągu modeli GLM istnieje zgodny MLE $\widehat\beta_n$
+i zachodzi $\sqrt n(\widehat\beta_n-\beta)\xrightarrow{d}\Normal_p(0,J^{-1})$
+oraz $n^{-1}\mathcal I_n(\widehat\beta_n)\xrightarrow{P}J\succ0$,
+to asymptotyczne oszacowanie kowariancji samego estymatora
+to $\mathcal I_n(\widehat\beta_n)^{-1}$. Dla współczynnika
 $\beta_j$ daje to orientacyjny błąd standardowy
-$\mathrm{SE}_j=\sqrt{[\mathcal I(\widehat\beta)^{-1}]_{jj}}$
-oraz przedział Walda $\widehat\beta_j\pm
-z_{1-\alpha/2}\mathrm{SE}_j$.
-Dla ilorazu szans $\exp(\beta_j)$ przekształcamy
+$\mathrm{SE}_{n,j}=\sqrt{[\mathcal I_n(\widehat\beta_n)^{-1}]_{jj}}$
+a dla $0<\alpha<1$ przedział Walda $\widehat\beta_{n,j}\pm
+z_{1-\alpha/2}\mathrm{SE}_{n,j}$.
+W modelu logistycznym dla ilorazu szans $\exp(\beta_j)$ przekształcamy
 \emph{oba końce} przedziału przez funkcję wykładniczą.
 Nie są to dokładne przedziały dla małych prób.
 \end{stwierdzenie}
+\begin{proof}
+Z ciągłości odwrotności $n\mathcal I_n(\widehat\beta_n)^{-1}\xrightarrow{P}J^{-1}$
+po dowolnym określeniu na zdarzeniach osobliwości,
+których prawdopodobieństwo dąży do zera. Każdy element diagonalny
+$J^{-1}$ jest dodatni. Zatem twierdzenie Slutsky'ego daje
+$[\widehat\beta_{n,j}-\beta_j]/\sqrt{[\mathcal I_n(\widehat\beta_n)^{-1}]_{jj}}
+\xrightarrow{d}\Normal(0,1)$, a kwantyle dają pokrycie
+asymptotyczne $1-\alpha$ dla $0<\alpha<1$. Funkcja wykładnicza
+jest ściśle rosnąca, zatem przekształcenie obu końców
+zachowuje zdarzenie pokrycia. Nie zakładamy automatycznie
+zbieżności rzeczywistych drugich momentów estymatora.
+\end{proof}
 
 \begin{definicja}[Dewiancja i reszty Pearsona]
 Dla modelu o funkcji wiarygodności $L(\beta)$ oraz
-modelu nasyconego, który dopasowuje osobną dopuszczalną
-średnią każdej obserwacji, definiujemy \emph{dewiancję}
+modelu nasyconego, który dopuszcza osobną średnią
+każdej obserwacji (uwzględniamy supremum na brzegu), definiujemy \emph{dewiancję}
 $D=2(\sup\ell_{\rm sat}-\ell(\widehat\beta))$
-przy tej samej ustalonej dyspersji; w modelach
-Poissona i Bernoulliego bez dodatkowej dyspersji
-jest ona nieujemna. Dla danych $Y_i$ i wartości
+przy tej samej ustalonej dyspersji; jest ona nieujemna, gdyż model nasycony zawiera model
+ograniczony lub jego domknięcie. Dla danych $Y_i$ i wartości
 $\widehat\mu_i$ resztę Pearsona określamy wzorem
 $r_{P,i}=(Y_i-\widehat\mu_i)/\sqrt{\widehat{\Var}(Y_i)}$,
 gdy oszacowana wariancja jest dodatnia.
@@ -345,13 +541,43 @@ Każdy składnik sumy jest nieujemny.
 \begin{proof}
 Dla ustalonego $y_i\ge0$ maksimum
 $y_i\log\mu_i-\mu_i-\log(y_i!)$
-po $\mu_i\ge0$ osiąga się w punkcie $\mu_i=y_i$;
+po $\mu_i\ge0$ osiąga się w punkcie $\mu_i=y_i$: dla $y_i>0$
+pochodna $y_i/\mu_i-1$ zmienia znak z dodatniego na ujemny
+w tym punkcie, a dla $y_i=0$ funkcja jest malejąca;
 przy $y_i=0$ rozumiemy maksimum na domknięciu
 $[0,\infty)$, zaś rozkład Poissona z parametrem
 $\mu=0$ jest zdegenerowany. Odejmując log-wiarygodność
 modelu ograniczonego od supremum nasyconego, otrzymujemy wzór.
-Nierówność $z\log z-z+1\ge0$ dla $z>0$,
-z granicą w $z=0$, dowodzi nieujemności składników.
+Dla $z=y_i/\widehat\mu_i$ składnik jest równy
+$\widehat\mu_i(z\log z-z+1)$. Funkcja w nawiasie
+ma pochodną $\log z$ i minimum zero w $z=1$,
+zaś przy $z\downarrow0$ ma granicę $1$. To dowodzi
+nieujemności składników.
+\end{proof}
+
+
+\begin{stwierdzenie}[Dewiancja dla odpowiedzi dwumianowych]
+Dla niezależnych $S_i\sim\Bin(m_i,p_i)$ z obserwacjami
+$s_i\in\{0,\ldots,m_i\}$ i dopasowanymi
+$\widehat p_i\in(0,1)$ dewiancja względem modelu nasyconego
+wynosi
+\[
+ D=2\sum_i\left[s_i\log\frac{s_i}{m_i\widehat p_i}
+ +(m_i-s_i)\log\frac{m_i-s_i}{m_i(1-\widehat p_i)}\right],
+\]
+przy konwencji $0\log(0/a)=0$ dla $a>0$.
+\end{stwierdzenie}
+\begin{proof}
+Dla ustalonego $s$ log-wiarygodność z pominięciem stałej
+to $s\log p+(m-s)\log(1-p)$. Gdy $0<s<m$,
+pochodna $(s-mp)/(p(1-p))$ zmienia znak w $p=s/m$,
+więc maksimum przypada właśnie w tym punkcie.
+Dla $s=0$ lub $m$ supremum otrzymujemy odpowiednio
+przy $p\downarrow0$ lub $p\uparrow1$.
+Odejmując wartość w dopasowanym $\widehat p_i$ od supremum
+i sumując po grupach, otrzymujemy wzór.
+Każdy składnik jest nieujemny jako dwukrotna różnica
+maksimum i wartości w dowolnym dopuszczalnym punkcie.
 \end{proof}
 
 \paragraph{Jak używać diagnostyki?}
@@ -394,7 +620,7 @@ $\Var(Y)=\mu+\kappa\mu^2$.
 Jeżeli dodatkowo $\Lambda$ ma rozkład gamma z
 parametrem kształtu $1/\kappa$ i parametrem skali
 $\kappa\mu$, to marginalny rozkład $Y$ jest
-ujemnym dwumianowym.
+rozkładem ujemnym dwumianowym.
 \end{stwierdzenie}
 \begin{proof}
 Z prawa całkowitej wartości oczekiwanej mamy
@@ -403,11 +629,24 @@ Z prawa całkowitej wariancji
 $\Var(Y)=\E(\Var(Y\mid\Lambda))+
 \Var(\E[Y\mid\Lambda])=
 \E\Lambda+\Var(\Lambda)=\mu+\kappa\mu^2$.
-W wypadku gamma funkcja tworząca dla $Y$ jest równa
-$\E[z^Y]=\E[e^{\Lambda(z-1)}]
-=(1+\kappa\mu(1-z))^{-1/\kappa}$
-dla $0\le z\le1$. Rozwinięcie dwumianowe tej
-funkcji daje rozkład ujemny dwumianowy.
+W wypadku gamma oznaczmy $r=1/\kappa$ i $\tau=\kappa\mu$.
+Gęstość $\Lambda$ na $(0,\infty)$ to
+$u^{r-1}e^{-u/\tau}/(\Gamma(r)\tau^r)$ względem
+miary Lebesgue'a. Dla $k\in\N\cup\{0\}$ z warunkowania
+\[
+ \begin{aligned}
+ P(Y=k)
+ &=\int_0^\infty\frac{e^{-u}u^k}{k!}
+ \frac{u^{r-1}e^{-u/\tau}}{\Gamma(r)\tau^r}\,\dd u\\
+ &=\frac{\Gamma(k+r)}{k!\Gamma(r)}
+ \left(\frac1{1+\tau}\right)^r
+ \left(\frac{\tau}{1+\tau}\right)^k.
+ \end{aligned}
+\]
+W drugiej równości podstawiliśmy $v=(1+1/\tau)u$ w
+całce gamma. Jest to masa rozkładu ujemnego dwumianowego
+z parametrem kształtu $r>0$ i parametrem sukcesu
+$1/(1+\tau)$, także dla niecałkowitego $r$.
 \end{proof}
 
 \begin{uwaga}[Poisson, quasi-Poisson czy ujemny dwumianowy?]
@@ -422,6 +661,44 @@ pełnego rozkładu i estymacji $\kappa$.
 Jeśli źródłem problemu są skorelowane obserwacje,
 sama zmiana rodziny rozkładów może nie wystarczyć.
 \end{uwaga}
+
+
+\begin{stwierdzenie}[Błąd standardowy logarytmu ilorazu szans]
+Niech dwie niezależne grupy Bernoulliego o parametrach
+$p_A,p_B\in(0,1)$, liczebnościach $n_A,n_B$ oraz liczbach
+sukcesów $s_A,s_B$ spełniają $n_A,n_B\to\infty$ i
+$n_A/(n_A+n_B)\to\rho\in(0,1)$.
+Dla $\beta_1=\operatorname{logit}(p_B)-\operatorname{logit}(p_A)$
+estymator podstawieniowy $\widehat\beta_1$ ma asymptotyczny
+błąd standardowy oszacowany przez
+\[
+ \sqrt{\frac1{s_A}+\frac1{n_A-s_A}
+       +\frac1{s_B}+\frac1{n_B-s_B}}.
+\]
+Wzór stosujemy tylko wtedy, gdy wszystkie cztery liczebności są
+dodatnie; dla ustalonych wewnętrznych parametrów zdarzenie to
+ma prawdopodobieństwo dążące do jedności.
+\end{stwierdzenie}
+\begin{proof}
+Dla funkcji $h(p)=\log(p/(1-p))$ mamy
+$h'(p)=1/[p(1-p)]$. Centralne twierdzenie graniczne i metoda
+delty dają dla grupy $g=A,B$ zbieżność
+$\sqrt{n_g}(h(\widehat p_g)-h(p_g))$ do normalnej o wariancji
+$1/[p_g(1-p_g)]$. Estymatory w obu grupach są niezależne,
+więc dla $N=n_A+n_B$ wariancja graniczna
+$\sqrt N(\widehat\beta_1-\beta_1)$ jest równa
+$1/[\rho p_A(1-p_A)]+1/[(1-\rho)p_B(1-p_B)]$,
+z reguły Slutsky'ego. Zgodność proporcji daje po podstawieniu
+oszacowanie wariancji samego estymatora jako sumę
+$1/[n_A\widehat p_A(1-\widehat p_A)]$ i analogicznego
+składnika dla B. Ponieważ
+$1/[n_g\widehat p_g(1-\widehat p_g)]
+=1/s_g+1/(n_g-s_g)$, dostajemy podany wzór.
+Prawdopodobieństwa brzegowe wynoszą
+$p_g^{n_g}+(1-p_g)^{n_g}\to0$, więc dowolne przedłużenie
+estymatora na tych wyjątkowych zdarzeniach nie wpływa na
+granice. Nie jest to dokładny błąd standardowy dla małych prób.
+\end{proof}
 
 \section{Studium przypadku: od modelu do użytecznej decyzji}
 Rozważmy dwie technologie, A i B. W każdej przebadano
@@ -442,7 +719,7 @@ Stąd
 \]
 Interpretujemy: szanse wady w grupie B są oszacowane
 na około $2{,}35$ razy większe niż w A. Nie jest to
-tożsame z \emph{ryzykiem względnym}, równym
+równoznaczne z \emph{ryzykiem względnym}, równym
 $0{,}15/0{,}07\approx2{,}14$, ani z różnicą
 prawdopodobieństw, wynoszącą $0{,}08$.
 Dla decyzji o wdrożeniu technologii zwykle potrzebujemy
@@ -527,7 +804,7 @@ zbadać, czy wariancja danych odpowiada modelowi.
 \toprule
 \textbf{Cel i rodzaj odpowiedzi} & \textbf{Model do rozważenia} & \textbf{Kontrola i ograniczenia}\\
 \midrule
-Wynik ciągły o liniowej średniej & Regresja liniowa normalna / MNK & Rozkład reszt dla dokładnej inferencji, wariancja, zależność.\\
+Wynik ciągły o liniowej średniej & Regresja liniowa normalna / MNK & Rozkład reszt dla dokładnej wnioskowania, wariancja, zależność.\\
 Wynik binarny, np. wada / brak wady & Logistyczny GLM & Separacja, kalibracja, liczba zdarzeń, iloraz szans $\ne$ iloraz ryzyka.\\
 Zliczenia przy znanej ekspozycji & Poisson z offsetem & Średnia $=$ wariancja warunkowa, niezależność, poprawna ekspozycja.\\
 Zliczenia z nadmierną dyspersją & Ujemny dwumianowy lub quasi-Poisson & Źródło dyspersji, zależność i nadmiar zer; AIC nie dla quasi-likelihood.\\
@@ -537,7 +814,7 @@ Dane o czasie do awarii z cenzorowaniem & Modele przeżycia, np. Cox & Nie zast�
 \end{tabular}
 \end{center}
 
-\begin{zadanie}[Czy zawsze logistyczna?]
+\begin{przyklad}[Czy zawsze logistyczna?]
 W zakładzie zbadano $n=200$ produktów, ale nie tylko
 liczbę wad, lecz również \emph{czas do uszkodzenia},
 przy czym obserwacja wielu produktów zakończyła się
@@ -545,14 +822,15 @@ przed awarią. Analityk proponuje regresję logistyczną
 wskaźnika „awaria wystąpiła do dnia zakończenia badania”.
 Czy jest ona wystarczająca?
 \par\emph{Rozwiązanie.} Taka regresja może być właściwa,
-jeśli wszystkie produkty miały ten sam ustalony horyzont
-obserwacji i interesuje nas wyłącznie zdarzenie do
+jeśli wszystkie produkty obserwowano do awarii lub do tego
+samego z góry ustalonego horyzontu, bez wcześniejszego
+cenzorowania, i interesuje nas wyłącznie zdarzenie do
 tego horyzontu. Jeśli horyzonty są różne, a część
 czasów cenzorowana, zwykła regresja wskaźnika zignoruje
 czas ekspozycji oraz mechanizm cenzorowania. Wtedy
 rozważamy model przeżycia albo model intensywności
 zdarzeń z prawidłowym opisem czasu zagrożenia.
-\end{zadanie}
+\end{przyklad}
 
 
 % ================================================================

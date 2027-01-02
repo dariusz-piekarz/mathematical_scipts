@@ -1,0 +1,2 @@
+# TA-00 — drugi przegląd wprowadzenia
+Porównano mapę rozdziałów z aktualnym pełnym tomem: 26/26, zachowane rozgraniczenie teorii interpolacji od algorytmów AN i osobnej numeryki równań. Przywołania AM1/AM2/AZ1/AF dotyczą istniejącej teorii kanonicznej, żadnej nowej tezy bez dowodu nie wprowadzono. Dopisano rolę rysunków, nie jako dowodów. Konwencje norm, miar i indeksów zgodne z rozdziałami. DG-01/S3/R3/E3 w zakresie wprowadzenia; kanon=kopia, bez nowych formalnych jednostek.

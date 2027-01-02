@@ -1,0 +1,10 @@
+# TOP-06/07 — pierwsza partia uzupełnień
+
+Baza `11d468982c85a36825fafa6126f33458f3e7ed49`; TOP-06 `71d7b30abb97286b7c64ddd5e369ec9f69ea1ff5` → `2225f5b7c2cc82ba3322e19f44a24c253e43b20c`; TOP-07 `68938a73015cb1857de29369f0d6939d0420fb18` → `d77cc77d674549eb363e967f079c551810a6a585`.
+Plan: audits/general_topology/2026-12-28-TOP-plan-uzupelnien.md. Dotychczasowe dowody/etykiety zachowane; uzupełnienia w nowych sekcjach, bez usuwania historycznej treści.
+
+TOP-06: definicje Frécheta–Urysohna i przestrzeni ciągowych, równoważność ciągowości z uniwersalnym kryterium ciągłości, topologia wyznaczona przez ciągi, dowód przeliczalnej ciasności. Rozróżnienie implikacji przez wachlarz ciągów (diagonalny wybór progów), przestrzeń Arensa (domknięcie drugiego stopnia), przeliczalny kontrprzykład dla odwrócenia implikacji ciasności. Nowe argumenty przejrzane, w szczególności baza otoczeń, rozdzielanie, granice i skończoność wierszy. Pełny odczyt pozostałej części rozdziału wraz z DK-01 pozostaje do rozliczenia.
+
+TOP-07: trzy słabsze zwartości, charakterystyka przez punkt skupienia ciągu i równoważność T1, pierwszy aksjomat przeliczalności; rozdzielenie przez kostkę indeksowaną zbiorami liczb naturalnych i porządek [0,ω₁). Pseudozwartość z rozłącznością lokalną, kontrprzykład maksymalnej rodziny prawie rozłącznej (Zorn, clopen baza, ciągłość), związek z Lindelöfem. Definicja k-przestrzeni, przypadki przestrzeni ciągowej i lokalnie zwartej, kryterium ciągłości. Pełny odczyt starszego materiału i wspólne E3/DG-01/S3/R3 oczekują.
+
+Kontrole lokalne: oba dotychczasowe skrypty regresji TOP-06/07 przechodzą; dodano skończone świadki diagonalne, współrzędnych iloczynu i etykiet. Pełny lokalny skład ze względu na brak polish.ldf używa w kopii roboczej babel provide=* i wyłączenia ekspansji microtype (bez zmian preambuły repo). 199 stron, 447 linków; lokalne ostrzeżenia dotyczą niezmienionych stron dalszych rozdziałów, w nowym zakresie brak błędów. Odbiór produkcyjny nieprzyznany; nie wydajemy PDF przed zakończeniem całego tomu.

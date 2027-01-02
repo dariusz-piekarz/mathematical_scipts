@@ -1,0 +1,3 @@
+# OP07 — kontrola matematyczna po dwóch czystych stabilizacjach, 29.11.2026
+
+Migawka 142313cbed1b9a16afa3c2d12f599999d1d518ad; blob 1fd9702b170f67ca11e1d58bc0cb92f1c4b4882a. Ponownie odczytano główną część rozdziału i zestawiono z odczytem końcowej części w poprzedniej turze: wykres i norma wykresowa, rezolwenta i jej tożsamość, liniowość sprzężenia, domykalność przez ortogonalny wykres, symetria domknięcia, minimalne rozszerzenie, inkluzje i jądra sprzężenia, zaburzenia ograniczone, rdzeń i oba przykłady diagonalny/niedomykalny. Nie znaleziono nowej usterki wymagającej zmiany. Nie jest to recenzja zewnętrzna. Zachowano dwie czyste stabilizacje oraz wcześniejsze CI/PDF tego samego źródła, nie uruchomiono ponownie CI dla OP07. Migracja AF33 i odbiór globalny otwarte.

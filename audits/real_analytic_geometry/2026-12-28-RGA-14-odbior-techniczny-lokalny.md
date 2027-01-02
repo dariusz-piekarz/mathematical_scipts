@@ -1,0 +1,4 @@
+# RGA-14 — lokalna diagnoza techniczna
+Źródło c1fb470e2025c6ee21a2c56416850707ddf9b182, master 15171768bd8f7a20f8d8b9dcdc2172e1d73622d3. RGA-01–13 bez zmian.
+Rzeczywisty parser: 19 etykiet, 15 odsyłaczy, zero ostrzeżeń; rzeczywiste ścieżki 7/15 (4 miejscowe, 3 zewnętrzne), 8 braków wyłącznie do nieaktywnej kategorii RGA; płaskie identyfikatory diagnostyczne 15/15 jednoznacznych.
+Trzy przebiegi pdflatex na kopii mastera z lokalną zmianą babel polish,provide=* (polish.ldf niedostępny). Bez błędów, ostrzeżeń i Overfull. PDF diagnostyczny 131 stron, SHA256 15828c4685f3c215a1aaecb10ac2d3961672bb76642a70c1326ac835101dfcb5, 159 środowisk proof w RGA-01–14, 219 linków, 0 błędnych celów wewnętrznych, 0 wyrazów poza stroną, 0 ??. Strony 5–121 poprzedniego i nowego PDF identyczne rastrowo (117/117); obejrzano spis i wszystkie nowe strony 122–131, bez usterek układu. Nie przekazano PDF częściowego. Pełny resolver i polski TeX/CI po aktywacji książki.

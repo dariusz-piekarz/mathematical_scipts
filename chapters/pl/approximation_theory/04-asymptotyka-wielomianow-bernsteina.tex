@@ -1,0 +1,492 @@
+% TA-04
+\chapter{Asymptotyka wielomianów Bernsteina i twierdzenie Voronovskiej}
+\chaptermark{Asymptotyka wielomianów Bernsteina}
+\label{ta:ch:bernstein-asymptotics}
+\providecommand{\atlasref}[2]{#2}
+
+Definicja wielomianów Bernsteina, ich podstawowe momenty i dowód
+jednostajnej zbieżności dla funkcji ciągłych należą do AM1-18
+\atlasref{AM1-18::ma2:def:approx-bernstein}{(definicja)},
+\atlasref{AM1-18::ma2:lem:approx-bernstein-moments}{(momenty)} oraz
+\atlasref{AM1-18::ma2:thm:approx-bernstein}{(aproksymacja)}.
+Tutaj badamy pierwszy niezerowy wyraz błędu, ilościową resztę,
+przykłady ostrego rzędu zbieżności i nasycenie tej metody.
+Przez $C([0,1])$ rozumiemy rzeczywiste funkcje ciągłe na $[0,1]$.
+Normą jest $\|f\|_\infty=\max_{x\in[0,1]}|f(x)|$.
+
+\section{Momenty centralne czwartego rzędu}
+
+\begin{definicja}[Momenty centralne wag Bernsteina]
+\label{ta:def:bernstein-central-moments}
+Dla całkowitego $n\ge1$, $0\le k\le n$ i $x\in[0,1]$ niech
+$b_{n,k}(x)=\binom nk x^k(1-x)^{n-k}$ (konwencja $0^0=1$).
+Przypominamy operator $B_n:C([0,1])\to\mathcal P_n$,
+gdzie $\mathcal P_n$ jest przestrzenią ograniczeń wielomianów
+rzeczywistych stopnia co najwyżej $n$ do $[0,1]$,
+\[
+ B_nf(x)=\sum_{k=0}^n b_{n,k}(x) f(k/n).
+\]
+Dla całkowitego $j\ge1$ określamy
+\[
+ m_{n,j}(x)=\sum_{k=0}^n b_{n,k}(x)(k/n-x)^j,
+ \qquad w(x)=x(1-x).
+\]
+Wagi są nieujemne i sumują się do $1$, a z przywołanego
+lematu AM1-18 mamy $m_{n,1}(x)=0$ i $m_{n,2}(x)=w(x)/n$.
+W szczególności $B_n$ jest dodatni i zachowuje wszystkie
+funkcje afiniczne. W końcach przedziału
+$B_nf(0)=f(0)$ i $B_nf(1)=f(1)$.
+\end{definicja}
+
+\begin{lemat}[Trzeci i czwarty moment centralny]
+\label{ta:lem:bernstein-third-fourth}
+Przy powyższych oznaczeniach dla każdego $n\ge1$ i $x\in[0,1]$
+zachodzą identyczności
+\[
+ m_{n,3}(x)=\frac{w(x)(1-2x)}{n^2},\qquad
+ m_{n,4}(x)=\frac{3w(x)^2}{n^2}+\frac{w(x)(1-6w(x))}{n^3}.
+\]
+W szczególności $0\le m_{n,4}(x)\le 7/(16n^2)$ jednostajnie względem $x$.
+\end{lemat}
+\begin{proof}
+Ustalmy $x$ i $n$. Na skończonym zbiorze $\{0,1\}^n$
+bierzemy miarę probabilistyczną, która przypisuje
+punktowi $\omega=(\omega_1,\ldots,\omega_n)$ wagę
+$\prod_{i=1}^n x^{\omega_i}(1-x)^{1-\omega_i}$.
+Suma tych wag jest $1$ przez rozkład na iloczyn $n$ sum,
+każdej równej $x+(1-x)=1$. Oznaczamy tę miarę przez $\mathbb P_x$, a wartość oczekiwaną
+względem niej przez $\mathbb E_x$. Zmienne
+$X_i(\omega)=\omega_i$ są niezależne, ponieważ miara jest
+iloczynowa, a $\mathbb P_x(X_i=1)=x$.
+Suma $S_n=\sum_{i=1}^n X_i$ ma rozkład
+$\mathbb P_x(S_n=k)=b_{n,k}(x)$: dokładnie $\binom nk$
+punktów ma $k$ współrzędnych równych $1$.
+Zatem przy $U_i=X_i-x$ mamy
+$m_{n,j}(x)=n^{-j}\mathbb E_x(\sum_iU_i)^j$.
+Zmienne $U_i$ są niezależne i mają średnią zero.
+Pisząc $w=w(x)$, bezpośrednio obliczamy
+\[
+ \begin{split}
+ \mathbb E_x U_i^2&=x(1-x)^2+(1-x)x^2=w,\\
+ \mathbb E_x U_i^3&=x(1-x)^3-(1-x)x^3=w(1-2x),\\
+ \mathbb E_x U_i^4&=x(1-x)^4+(1-x)x^4=w(1-3w).
+ \end{split}
+\]
+Ostatnia równość wynika z $(1-x)^3+x^3=1-3x(1-x)$.
+Przy rozwinięciu trzeciej potęgi sumy jedynie wyrazy $U_i^3$
+mają niezerową potencjalnie średnią: wszystkie inne zawierają
+czynnik $U_j$ o wykładniku jeden i ich wartość oczekiwana
+zanika przez niezależność. Dostajemy
+$\mathbb E_x(\sum_iU_i)^3=n w(1-2x)$.
+
+Dla czwartej potęgi pozostają jedynie wyrazy $U_i^4$ oraz
+$U_i^2U_j^2$ dla $i\ne j$. Dla każdej nieuporządkowanej
+pary indeksów $i<j$ ten drugi typ ma współczynnik
+$\binom42=6$. Niezależność daje $\mathbb E_x(U_i^2U_j^2)=w^2$,
+a więc
+\[
+ \mathbb E_x\left(\sum_{i=1}^n U_i\right)^4
+ = nw(1-3w)+6\binom n2 w^2=3n^2 w^2+nw(1-6w).
+\]
+Podzielenie odpowiednio przez $n^3$ i $n^4$ daje obie identyczności,
+również dla $n=1$ oraz $x=0,1$ (w ostatnich przypadkach
+zmienne są stałe i $w=0$). Nieujemność czwartego momentu
+wynika z definicji, a górna granica z $0\le w\le 1/4$:
+\[
+ m_{n,4}(x)\le\frac{3}{16 n^2}+\frac1{4n^3}
+                 \le\frac7{16n^2}.
+\]
+\end{proof}
+
+\section{Twierdzenie Voronovskiej z kontrolą reszty}
+
+\begin{twierdzenie}[Jednostajne twierdzenie Voronovskiej]
+\label{ta:thm:voronovskaya-uniform}
+Niech $f\in C^2([0,1])$ (pochodne na końcach rozumiane jako
+ciągłe przedłużenia z wnętrza). Dla każdego $n\ge1$ zachodzi
+\[
+ \left\|n(B_nf-f)-\tfrac12 w f''\right\|_\infty
+ \le \left(\frac18+\frac{\sqrt7}{16}\right)
+           \omega_{[0,1]}(f'',n^{-1/2}).
+\]
+W szczególności $n(B_nf-f)$ zbiega jednostajnie do
+funkcji $w f''/2$.
+\end{twierdzenie}
+\begin{proof}
+Dla ustalonego $x\in[0,1]$ i $y\in[0,1]$ reszta po drugim
+wyrazie rozwinięcia Taylora jest
+\[
+ r_x(y)=f(y)-f(x)-f'(x)(y-x)-\tfrac12 f''(x)(y-x)^2.
+\]
+Z całkowej postaci reszty (rachunek w dowodzie
+\ref{ta:thm:korovkin-lipschitz-taylor}) mamy
+\[
+ r_x(y)=(y-x)^2\int_0^1(1-t)
+       (f''(x+t(y-x))-f''(x))\,\mathrm dt.
+\]
+Stąd $|r_x(y)|\le\tfrac12(y-x)^2\omega_{[0,1]}(f'',|y-x|)$.
+Dla $y=x$ jest to równość zero. Jeżeli $y\ne x$, to z
+\ref{ta:lem:modulus-subdivision}, zastosowanego do funkcji $f''$
+i pary punktów $x$, $x+t(y-x)$, dla $\delta>0$ mamy
+\[
+ |r_x(y)|\le\tfrac12\omega_{[0,1]}(f'',\delta)
+        \left((y-x)^2+\frac{|y-x|^3}{\delta}\right).
+\]
+Używamy tu oszacowania z $|t(y-x)|\le|y-x|$
+oraz całki $\int_0^1(1-t)\,\mathrm dt=1/2$.
+Stosując dodatni operator $B_n$ do rozwinięcia po $y$
+i obliczając w punkcie $x$, z identyczności momentów
+mamy
+\[
+ n(B_nf(x)-f(x))-\tfrac12 w(x)f''(x)=n B_n(r_x)(x).
+\]
+Dodatniość i poprzednie oszacowanie dają
+\[
+ \begin{split}
+ |nB_n(r_x)(x)|\le{}&\tfrac12\omega_{[0,1]}(f'',\delta)
+ \left(n m_{n,2}(x)+\frac n\delta
+       \sum_{k=0}^n b_{n,k}(x)|k/n-x|^3\right).
+ \end{split}
+\]
+Nierówność Cauchy'ego--Schwarza dla dodatniego operatora
+(\ref{ta:lem:positive-cs}), zastosowana do funkcji
+$y\mapsto|y-x|$ oraz $y\mapsto(y-x)^2$, daje
+ograniczenie trzeciego momentu bezwzględnego przez
+$\sqrt{m_{n,2}(x)m_{n,4}(x)}$. Z $m_{n,2}(x)\le1/(4n)$
+oraz \ref{ta:lem:bernstein-third-fourth} wynika
+$\sqrt{m_{n,2}(x)m_{n,4}(x)}\le\sqrt7/(8n^{3/2})$.
+Wybierając $\delta=n^{-1/2}$ i biorąc supremum względem $x$,
+dostajemy
+\[
+ |nB_n(r_x)(x)|\le\tfrac12\omega_{[0,1]}(f'',n^{-1/2})
+             \left(\tfrac14+\tfrac{\sqrt7}8\right).
+\]
+Jest to żądana stała. Ponieważ $f''$ jest ciągła na zwartym
+przedziale, jej moduł dąży do zera.
+\end{proof}
+
+\begin{twierdzenie}[Punktowa wersja twierdzenia Voronovskiej]
+\label{ta:thm:voronovskaya-pointwise}
+Niech $f\in C([0,1])$ i $x\in(0,1)$. Załóżmy, że istnieją
+liczby $A,B\in\mathbb R$ takie, że
+\[
+ f(y)=f(x)+A(y-x)+\tfrac12 B(y-x)^2+o((y-x)^2)
+ \quad(y\to x).
+\]
+Wówczas
+$\lim_{n\to\infty} n(B_nf(x)-f(x))=\tfrac12 w(x)B$.
+W punktach końcowych ten błąd jest identycznie zerowy dla
+każdej funkcji ciągłej, bez założeń różniczkowych.
+\end{twierdzenie}
+\begin{proof}
+Niech $R(y)=f(y)-f(x)-A(y-x)-\tfrac12 B(y-x)^2$,
+$y\in[0,1]$. Funkcja jest ciągła, a $R(x)=0$.
+Jeżeli $\varepsilon>0$, z założonego rozwinięcia wybieramy
+$\delta>0$ takie, że $|R(y)|\le\varepsilon(y-x)^2$
+gdy $|y-x|<\delta$ (również dla $y=x$).
+Dla $|y-x|\ge\delta$ mamy
+$|R(y)|\le\|R\|_\infty\delta^{-4}(y-x)^4$.
+W obu przypadkach na całym przedziale zachodzi
+$|R(y)|\le\varepsilon(y-x)^2+\|R\|_\infty\delta^{-4}(y-x)^4$.
+Dodatniość operatora daje
+\[
+ n|B_nR(x)|\le\varepsilon w(x)+
+  n\|R\|_\infty\delta^{-4}m_{n,4}(x)
+ \le\varepsilon w(x)+\frac{7\|R\|_\infty}{16n\delta^4}.
+\]
+Dla ustalonego $\varepsilon$ i $\delta$ drugi składnik
+dąży do zera przy $n\to\infty$. Przechodząc następnie
+$\varepsilon\downarrow0$, otrzymujemy $nB_nR(x)\to0$.
+Z $m_{n,1}(x)=0$ i $n m_{n,2}(x)=w(x)$ wynika
+$n(B_nf(x)-f(x))=\tfrac12 B w(x)+n B_nR(x)$.
+Dla $x=0$ lub $x=1$ teza o zerowym błędzie wynika z wartości
+wag Bernsteina w końcach przedziału.
+\end{proof}
+
+\begin{przyklad}[Dokładna asymptotyka wielomianu sześciennego]
+\label{ta:ex:bernstein-cubic}
+Niech $f(y)=y^3$ dla $y\in[0,1]$.
+Rozwijamy $(x+(y-x))^3$:
+\[
+ y^3=x^3+3x^2(y-x)+3x(y-x)^2+(y-x)^3.
+\]
+Stosując $B_n$ do każdej strony w zmiennej $y$ i obliczając
+w $x$, otrzymujemy z momentów
+\[
+ B_nf(x)-f(x)=\frac{3x w(x)}n+\frac{w(x)(1-2x)}{n^2}.
+\]
+Ponieważ $f''(x)=6x$, pierwszy wyraz jest dokładnie
+$w(x)f''(x)/(2n)$. Reszta jest jednostajnie ograniczona
+przez $1/(4n^2)$ z $0\le w(x)\le1/4$ i $|1-2x|\le1$.
+Przykład pokazuje również, że dla ustalonego $x\in(0,1)$
+różnego od $1/2$ drugi wyraz nie jest zerowy.
+\end{przyklad}
+
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[x=8.5cm,y=5cm,font=\small]
+ \draw[->] (-.035,0)--(1.075,0) node[right] {$x$};
+ \draw[->] (0,-.018)--(0,.52) node[above] {$n(B_nf-f)(x)$};
+ \foreach \x/\lab in {.25/{1/4},.5/{1/2},.75/{3/4},1/1}
+  {\draw (\x,.006)--(\x,-.006) node[below] {$\lab$};}
+ \foreach \y in {.1,.2,.3,.4}
+  {\draw[gray!45] (0,\y)--(1,\y);\draw (.008,\y)--(-.008,\y) node[left] {$\y$};}
+ \draw[blue!65!black,very thick,domain=0:1,samples=100]
+  plot (\x,{3*\x*\x*(1-\x)});
+ \draw[orange!90!black,thick,dashed,domain=0:1,samples=100]
+  plot (\x,{3*\x*\x*(1-\x)+\x*(1-\x)*(1-2*\x)});
+ \draw[teal!70!black,thick,densely dotted,domain=0:1,samples=100]
+  plot (\x,{3*\x*\x*(1-\x)+\x*(1-\x)*(1-2*\x)/4});
+ \begin{scope}[shift={(.07,.43)},x=1cm,y=1cm]
+  \draw[blue!65!black,very thick] (0,0)--(.44,0);
+  \node[right] at (.48,0) {granica};
+  \draw[orange!90!black,thick,dashed] (0,-.27)--(.44,-.27);
+  \node[right] at (.48,-.27) {$n=1$};
+  \draw[teal!70!black,thick,densely dotted] (0,-.54)--(.44,-.54);
+  \node[right] at (.48,-.54) {$n=4$};
+ \end{scope}
+\end{tikzpicture}
+\caption{Twierdzenie Voronovskiej dla $f(x)=x^3$: wykresy
+dokładnego przeskalowanego błędu i granicy $3x^2(1-x)$.
+Wszystkie krzywe przecinają się przy $x=1/2$ i mają wartość
+zero w końcach przedziału.}
+\label{ta:fig:bernstein-cubic-scaled-error}
+\end{figure}
+
+\section{Rząd zbieżności dla funkcji hölderowskich}
+
+\begin{twierdzenie}[Ostry rząd w klasie funkcji hölderowskich]
+\label{ta:thm:bernstein-holder-sharp}
+Dla $0<\alpha\le1$ i $f\in C([0,1])$ załóżmy, że
+$|f(y)-f(z)|\le C|y-z|^\alpha$ dla wszystkich $y,z\in[0,1]$,
+gdzie $C\ge0$. Wówczas dla każdego $n\ge1$
+\[
+ \|B_nf-f\|_\infty\le C 2^{-\alpha} n^{-\alpha/2}.
+\]
+Dla funkcji $f_\alpha(y)=|y-1/2|^\alpha$ można przyjąć $C=1$
+i dla wszystkich $n\ge1$ zachodzi dolne oszacowanie
+\[
+ \|B_nf_\alpha-f_\alpha\|_\infty
+ \ge \frac1{12}\left(\frac1{8n}\right)^{\alpha/2}.
+\]
+W szczególności wykładnika $\alpha/2$ nie można zwiększyć
+w ogólnym oszacowaniu tej klasy funkcji.
+\end{twierdzenie}
+\begin{proof}
+Górne oszacowanie jest szczególnym przypadkiem
+\ref{ta:thm:korovkin-lipschitz-taylor} dla dodatniego
+operatora $B_n$ zachowującego $1$, z drugim momentem
+$m_{n,2}(x)=w(x)/n\le1/(4n)$, po wzięciu supremum względem $x$.
+
+Dla $0<\alpha\le1$ i $s,t\ge0$ zachodzi
+$(s+t)^\alpha\le s^\alpha+t^\alpha$.
+Jeżeli $s+t>0$, piszemy $u=s/(s+t)$; ponieważ
+$u^\alpha\ge u$ i $(1-u)^\alpha\ge1-u$,
+otrzymujemy nierówność po pomnożeniu przez $(s+t)^\alpha$.
+Dla $s=t=0$ zachodzi równość. Jeżeli $a\ge b\ge0$,
+z $a=b+(a-b)$ wynika $a^\alpha-b^\alpha\le(a-b)^\alpha$.
+Zamiana $a,b$ daje $|a^\alpha-b^\alpha|\le|a-b|^\alpha$.
+Stosując to do $a=|y-1/2|$, $b=|z-1/2|$ i odwrotnej
+nierówności trójkąta, uzyskujemy warunek Höldera dla $f_\alpha$.
+
+Ustalmy $x=1/2$. Na skończonej przestrzeni probabilistycznej
+z dowodu \ref{ta:lem:bernstein-third-fourth} połóżmy
+$Y=(S_n/n-1/2)^2$. Mamy $\mathbb E_{1/2}Y=1/(4n)$,
+a z dokładnego wzoru na czwarty moment
+$\mathbb E_{1/2}Y^2=3/(16n^2)-1/(8n^3)\le3/(16n^2)$.
+Niech $A=\{Y\ge1/(8n)\}$. Ponieważ $Y\ge0$, poza $A$
+mamy $Y<1/(8n)$, co daje
+\[
+ \mathbb E_{1/2}(Y\chi_A)\ge
+ \mathbb E_{1/2}Y-\frac1{8n}=\frac1{8n}.
+\]
+Stosujemy nierówność Cauchy'ego--Schwarza do skończonej
+sumy z wagami $\mathbb P_{1/2}(\{\omega\})$ i funkcji
+$Y,\chi_A$ na zbiorze $\{0,1\}^n$ (zob. dowód
+\ref{ta:lem:positive-cs}, dla dodatniego funkcjonału
+wartości oczekiwanej). Ponieważ $\chi_A^2=\chi_A$, mamy
+\[
+ (\mathbb E_{1/2}(Y\chi_A))^2\le
+ (\mathbb E_{1/2}Y^2)\mathbb P_{1/2}(A).
+\]
+Porównując oszacowania, otrzymujemy
+$\mathbb P_{1/2}(A)\ge(1/(64n^2))/(3/(16n^2))=1/12$.
+Wobec $Y^{\alpha/2}\ge(1/(8n))^{\alpha/2}$ na $A$
+nieujemność daje
+\[
+ B_nf_\alpha(1/2)=\mathbb E_{1/2}Y^{\alpha/2}
+ \ge\frac1{12}(1/(8n))^{\alpha/2}.
+\]
+Ponieważ $f_\alpha(1/2)=0$, wynika dolne oszacowanie błędu.
+Dla każdego $\beta>\alpha/2$ iloczyn $n^\beta$ i tego
+błędu dąży do nieskończoności, więc oszacowanie
+$O(n^{-\beta})$ nie zachodzi nawet dla jednej ustalonej
+funkcji $f_\alpha$.
+\end{proof}
+
+\section{Nasycenie rzędu i funkcje z osobliwościami na końcach}
+
+\begin{twierdzenie}[Nasycenie rzędu $1/n$]
+\label{ta:thm:bernstein-saturation}
+Niech $f\in C([0,1])$. Następujące warunki są równoważne:
+\begin{enumerate}
+\item $\|B_nf-f\|_\infty=o(1/n)$ przy $n\to\infty$;
+\item $f$ jest funkcją afiniczną, czyli istnieją $a,b\in\mathbb R$
+z $f(x)=a+bx$ dla wszystkich $x\in[0,1]$.
+\end{enumerate}
+W istocie dla każdej funkcji ciągłej nieafinicznej istnieje
+stała $c(f)>0$ taka, że $\|B_nf-f\|_\infty\ge c(f)/n$
+dla wszystkich $n\ge1$.
+\end{twierdzenie}
+\begin{proof}
+Jeżeli $f$ jest afiniczna, to $B_nf=f$ dla każdego $n$
+przez zachowanie funkcji $1$ i $e_1(y)=y$. To daje 1.
+
+Załóżmy, że $f$ nie jest afiniczna. Niech
+$l(x)=f(0)+(f(1)-f(0))x$ będzie funkcją afiniczną
+przyjmującą wartości $f$ w końcach przedziału.
+Funkcja $F=f-l$ znika w $0$ i $1$ i nie jest identycznie
+zerowa. Po ewentualnym zastąpieniu $f$ przez $-f$
+(co nie zmienia normy błędu z liniowości $B_n$), możemy
+założyć, że istnieje $x_*\in(0,1)$ z $F(x_*)>0$.
+Wybieramy $\varepsilon>0$ tak małe, by
+$F(x_*)-\varepsilon w(x_*)>0$; jest to możliwe, ponieważ
+$w(x_*)>0$. Funkcja ciągła $g=F-\varepsilon w$ ma więc
+dodatnie maksimum w pewnym punkcie $x_0\in(0,1)$,
+gdyż w $0$ i $1$ ma wartość zero.
+
+Dla każdego $n\ge1$ wagi Bernsteina są nieujemne i sumują
+się do $1$, więc $B_ng(x_0)\le g(x_0)$ z maksymalności $g(x_0)$.
+Z $f=g+l+\varepsilon w$ oraz $B_nl=l$ otrzymujemy
+\[
+ B_nf(x_0)-f(x_0)
+ \le\varepsilon(B_nw(x_0)-w(x_0)).
+\]
+Funkcja $w(y)=y-y^2$. Z $B_ne_1=e_1$ oraz momentu drugiego
+wynika $B_ne_2(x_0)=x_0^2+w(x_0)/n$, więc
+$B_nw(x_0)-w(x_0)=-w(x_0)/n$.
+Stąd dla każdego $n$ mamy
+$B_nf(x_0)-f(x_0)\le-\varepsilon w(x_0)/n$,
+a więc $\|B_nf-f\|_\infty\ge\varepsilon w(x_0)/n$.
+Stała $c(f)=\varepsilon w(x_0)$ jest dodatnia i niezależna
+od $n$. To wyklucza 1 dla każdej nieafinicznej funkcji $f$,
+również po powrocie do pierwotnego znaku $f$.
+\end{proof}
+
+\begin{definicja}[Funkcja entropijna]
+\label{ta:def:bernstein-entropy}
+Definiujemy $H:[0,1]\to\mathbb R$ przez
+$H(x)=x\log x+(1-x)\log(1-x)$ dla $x\in(0,1)$ i
+$H(0)=H(1)=0$ (logarytm naturalny).
+Granica $t\log t\to0$ przy $t\downarrow0$ zapewnia
+ciągłość $H$ na $[0,1]$. Dla $x\in(0,1)$
+\[
+ H'(x)=\log x-\log(1-x),\qquad
+ H''(x)=\frac1x+\frac1{1-x}=\frac1{w(x)}.
+\]
+\end{definicja}
+
+\begin{lemat}[Jednostajna kontrola aproksymacji funkcji entropijnej]
+\label{ta:lem:bernstein-entropy-rate}
+Dla funkcji $H$ z \ref{ta:def:bernstein-entropy}
+i każdego $n\ge1$ zachodzi
+$0\le B_nH(x)-H(x)\le1/n$ dla wszystkich $x\in[0,1]$.
+\end{lemat}
+\begin{proof}
+Ustalmy $x\in(0,1)$ i $y\in[0,1]$.
+Rozwijając różnicę, otrzymujemy
+\[
+ H(y)-H(x)-H'(x)(y-x)
+ = y\log\frac yx+(1-y)\log\frac{1-y}{1-x},
+\]
+przyjmując zerowe wartości graniczne wyrazów z $y=0$
+lub $y=1$. Różnica jest nieujemna, ponieważ $H''>0$
+na $(0,1)$ i funkcja $H$ leży nad styczną w $x$:
+dla $y$ we wnętrzu wynika to z monotoniczności $H'$
+i twierdzenia o wartości średniej, a na końcach z ciągłości.
+
+Dla $u>0$ zachodzi $\log u\le u-1$ przez badanie pochodnej
+funkcji $u-1-\log u$, która ma minimum zero przy $u=1$.
+Stosując to do $y/x$ i $(1-y)/(1-x)$ dla $y\in(0,1)$,
+otrzymujemy ograniczenie z góry
+\[
+ \begin{split}
+ y\log\frac yx+(1-y)\log\frac{1-y}{1-x}
+ &\le y\left(\frac yx-1\right)
+      +(1-y)\left(\frac{1-y}{1-x}-1\right)\\
+ &=\frac{(y-x)^2}{x(1-x)}.
+ \end{split}
+\]
+Ostatnia równość wynika ze sprowadzenia do wspólnego
+mianownika $x(1-x)$ i rozwinięcia licznika. Dla $y=0,1$
+przenosimy nierówność przez granicę z wnętrza.
+Stosując operator $B_n$ w zmiennej $y$ i obliczając w $x$,
+zachowywanie funkcji afinicznych usuwa składnik
+$H'(x)(y-x)$, a drugi moment daje
+$0\le B_nH(x)-H(x)\le (w(x)/n)/w(x)=1/n$.
+Końcowe punkty przedziału są interpolowane przez $B_n$,
+więc w nich różnica wynosi zero.
+\end{proof}
+
+\begin{twierdzenie}[Wystarczający warunek rzędu $1/n$ z ważoną drugą pochodną]
+\label{ta:thm:bernstein-weighted-second}
+Niech $f\in C([0,1])\cap C^2((0,1))$ i niech
+$M=\sup_{0<x<1}w(x)|f''(x)|<\infty$.
+Wówczas dla każdego $n\ge1$ zachodzi
+$\|B_nf-f\|_\infty\le M/n$.
+\end{twierdzenie}
+\begin{proof}
+Funkcje $g_+=MH+f$ oraz $g_-=MH-f$ są ciągłe na $[0,1]$
+i klasy $C^2$ we wnętrzu. Dla $0<x<1$ zachodzą
+$g_\pm''(x)=M/w(x)\pm f''(x)\ge0$ z definicji $M$.
+Są zatem wypukłe na $(0,1)$ (pochodna jest niemalejąca,
+co daje nierówność cięciwy przez twierdzenie o wartości średniej).
+Z ciągłości na końcach nierówność wypukłości rozszerza się
+na pary punktów obejmujące końce przedziału.
+Z nierówności Jensena dla skończonej kombinacji wypukłej
+punktów $k/n$ (wynikającej z definicji wypukłości przez
+indukcję względem liczby dodatnich wag) mamy
+$B_n g_\pm(x)\ge g_\pm(B_ne_1(x))=g_\pm(x)$,
+gdyż wagi sumują się do $1$, a ich barycentrum wynosi $x$.
+Po rozwinięciu obu nierówności i zastosowaniu liniowości
+otrzymujemy
+\[
+ -M(B_nH(x)-H(x))\le B_nf(x)-f(x)
+                         \le M(B_nH(x)-H(x)).
+\]
+Przez \ref{ta:lem:bernstein-entropy-rate} prawa strona
+jest co najwyżej $M/n$, a lewa co najmniej $-M/n$.
+Bierzemy supremum względem $x\in[0,1]$ i otrzymujemy tezę.
+\end{proof}
+
+\begin{przyklad}[Dokładny rząd dla $x\log x$]
+\label{ta:ex:bernstein-log-rate}
+Niech $f:[0,1]\to\mathbb R$ będzie dana wzorem
+$f(x)=x\log x$ dla $x>0$ i $f(0)=0$.
+Funkcja jest ciągła na $[0,1]$ i dla $0<x<1$
+$f''(x)=1/x$, więc $w(x)|f''(x)|=1-x\le1$.
+Mimo że druga pochodna nie jest ograniczona na $(0,1)$,
+twierdzenie \ref{ta:thm:bernstein-weighted-second} daje
+$\|B_nf-f\|_\infty\le1/n$.
+Ponieważ $f(1)=0$ i $f(1/2)=-\frac12\log 2\ne0$,
+funkcja nie jest afiniczna, więc twierdzenie
+\ref{ta:thm:bernstein-saturation} daje też dolne oszacowanie
+$c(f)/n$ dla wszystkich $n$ z pewnym $c(f)>0$.
+Możemy również uzyskać jawną stałą asymptotyczną w punkcie
+$x=1/2$: funkcja jest klasy $C^2$ w otoczeniu tego punktu,
+więc ma rozwinięcie z \ref{ta:thm:voronovskaya-pointwise}
+z $B=f''(1/2)=2$. Zatem
+$\lim_{n\to\infty} n(B_nf(1/2)-f(1/2))=1/4>0$.
+Rząd $1/n$ zachodzi więc, chociaż $f\notin C^2([0,1])$.
+\end{przyklad}
+
+\paragraph{Granice zakresu.}
+Twierdzenie o nasyceniu rozstrzyga dokładnie, które funkcje
+ciągłe mogą mieć błąd $o(1/n)$; ostatnie oszacowanie jest
+warunkiem wystarczającym rzędu $O(1/n)$ i nie stanowi
+pełnej charakterystyki tej klasy. Nie należy przenosić
+rządów zbieżności operatorów Bernsteina na błąd najlepszej
+aproksymacji wielomianowej bez osobnych argumentów.
+W rozdziale następnym rozważymy inne rodziny dodatnich
+operatorów, w tym operatory na nieograniczonych przedziałach.

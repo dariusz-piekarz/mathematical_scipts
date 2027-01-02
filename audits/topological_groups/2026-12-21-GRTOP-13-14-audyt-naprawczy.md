@@ -1,0 +1,25 @@
+# GRTOP-13 i GRTOP-14 — audyty naprawcze
+
+Sprawdzony commit `e9948358b12910a00bc5d01d8ab4a85be1be32b1`, szkice `dd58c2f82e42fa2c7a1c21d54df3d5a5de89361b`, `55662beeaebf9002bc5823f6bea4a20110ea13e6`; osobny plan `29483d3aa4bfcc312a82117370a3b30246ee155f`, AGENTS `b647f146624ff4ee1249735e27ee5bee174649d7`. Bez ingerencji w tom 01–12. Całe dwa szkice przejrzane.
+
+## GRTOP-13
+
+- W. 4–37: prawidłowe rozróżnienie przestrzeni warstw i grupy ilorazowej. Zwarte podgrupy otwarte są domknięte; z pokrycia warstwami wynika skończony indeks przecięcia. Obliczenie liczby warstw w UgU używa poprawnej orientacji `U∩gUg⁻¹`: z `u₁gU=u₂gU` wynika `g⁻¹u₂⁻¹u₁g∈U`. Bez założenia normalności.
+- W. 38–94: otwarte warstwy przykrywają zwarty zbiór generatorów, a po symetryzacji skończone F działa dla dowolnej zwartej U. Reguła krawędzi jest niezależna od reprezentantów, stabilizator wierzchołka to sprzężenie U. Dodatkowe pętle usuwamy. W odwróceniu wybór sąsiadów i indukcja dają algebraiczne, a nie tylko gęste generowanie. Przypadek jednopunktowy jawny.
+- W. 95–145: ultrametryczność, rozszerzenie operacji i norma jako odległość od zera są zgodne z uzupełnieniem. Kongruencja `av≡u mod pⁿ` jest rozwiązywalna, bo `p∤v`. Wymierne są gęste także w otwartej kuli, skończone pokrycia dają zupełną ograniczoność, a kula jest zupełna. Wyczerpanie przez właściwe otwarte podgrupy rzeczywiście wyklucza zwarty zbiór generatorów, niezależnie od przemienności argumentu o skończonym podpokryciu.
+- W. 146–164: w przykładzie afinicznym działanie ciągłe (drugi czynnik dyskretny), prawa grupa jest lokalnie zwarta i całkowicie niespójna dzięki strukturze produktu. Sprzężenie przez t⁻ⁿ mnoży pierwszą współrzędną przez p⁻ⁿ, więc podana rodzina generatorów jest zgodna z regułą mnożenia.
+
+**Do doprecyzowania:** wyjaśnić, że przeciwobraz wierzchołka przy odwzorowaniu orbitalnym jest pusty albo warstwą jego stabilizatora; z dyskretności zbioru wejściowych wierzchołków wynika ciągłość działania na produkcie. W części p-adycznej jawnie wskazać `a+pⁿ Z_p` jako kulę o środku a i promieniu p⁻ⁿ (wynika z podobieństwa); z ciągłości odległości jest domknięta, a z nierówności ultrametrycznej otwarta. Dopisać, że zupełna ograniczoność wynika z dowolnie małych promieni tych pokryć. Nie zmieniać zakresu o arytmetykę Q_p ani teorię skali.
+
+Właściciele: GRTOP-06 (van Dantzig i proskończoność), GRTOP-12 (generowanie przez zbiór zwarty), GRTOP-13 (porównanie zwartych otwartych podgrup, konstrukcja grafu i podstawowe przykłady). Porównanie branżowe: [Cayley–Abels graphs and invariants](https://arxiv.org/abs/2105.12630).
+
+## GRTOP-14
+
+- W. 4–53: warunek NSS dotyczy całej podgrupy. W dowodzie dla grup Liego wykładnicza jest użyta wyłącznie w dziedzinie odwracalności, bo `r≤n||X||<2r`. Dla wymiaru zero otwarta jedynka. W zastosowaniu van Dantziga dla grup całkowicie niespójnych brak małych podgrup pociąga dyskretność, nie zaś samą zwartą generację.
+- W. 54–94: sformułowanie używa właściwej kolejności kwantyfikatorów: dla każdego U istnieją H i K, bez potrzeby stałego H. Postać za [T. Tao, Hilbert's Fifth Problem and Related Topics](https://terrytao.wordpress.com/wp-content/uploads/2012/03/hilbert-book.pdf), tw. 1.1.17. Ograniczenie do otwartej podgrupy generowanej przez zbiór zwarty przed użyciem twierdzenia zapewnia σ-zwartość właściwego H/K. W przypadku spójnym H=G i nie narzuca się przeliczalności w założeniach. Nie podano pełnego dowodu tego twierdzenia i nie należy go sugerować.
+- W. 95–142: wspólne uszczegółowienie jąder K₁,K₂ otrzymujemy z przeciwobrazów dwóch otoczeń NSS. Jest to poprawne bez tezy o skończonym przecięciu jąder będącym automatycznie jądrem ilorazu Liego. Warstwy są zwarte i ich domknięte przecięcia wewnątrz jednego ustalonego C₀ mają własność skończonych przecięć. To daje surjektywność bez metryki lub przeliczalnego układu. Dowód odtworzenia topologii używa otwartości q_K i równości q_K⁻¹(q_K(V))=VK.
+- W. 143–187: ilorazy R×T^m są projekcjami otwartymi z odpowiednim zwartym jądrem. Dowolnie małe nietrywialne jądra wykluczają NSS. Dla grupy afinicznej obraz zwartego normalnego N w Z jest skończony, więc zerowy; niezerowe x w jądrze po sprzężeniu dałoby nieograniczony ciąg modułów. To pokazuje, że nie wolno w twierdzeniu ogólnym zakładać H=G. W istniejącej otwartej podgrupie H ilorazy podanymi jądrami są skończone dzięki obliczonemu w 13 pokryciu przez klasy modulo pⁿ.
+
+**Do doprecyzowania:** w pierwszym użyciu przejść q_{L,K} uzasadnić dobre określenie i ciągłość przez własność odwzorowania ilorazowego, wskazać porządek odwrotnej inkluzji oraz napisać warunek zgodności `q_{L,K}(x_L)=x_K`. W dowodzie surjektywności uściślić domkniętość C_K w G i wskazać jedną warstwę zawartą w każdym skończonym przecięciu. Dwie własności wykładniczej są przywołanym wynikiem z teorii grup Liego, nie ukrytym dowodem; dopisać stabilny odsyłacz źródłowy.
+
+**Wniosek:** nie wykryto błędnej tezy ani brakującej istotnej hipotezy. Pozostają lokalne doprecyzowania opisane osobno dla każdego rozdziału. TeX niezmieniony. Bez formalnego odbioru E3/DG-01, PDF lub CI oraz bez zmian w ITER6.

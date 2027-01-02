@@ -1,6 +1,7 @@
 \chapter{Metody MCMC: łańcuchy Markowa, estymacja i diagnostyka}
 \label{ch:mcmc}
-\paragraph{Powiązania i odsyłacze.} Podstawy łańcuchów Markowa omawiają tom I, rozdział~\ref{I-ch:markov}, i tom II, rozdział~\ref{II-ch:ctmc}; metodę Monte Carlo — rozdział~\ref{ch:monte-carlo}.
+\providecommand{\atlasref}[2]{#2}
+\paragraph{Powiązania i odsyłacze.} Podstawy łańcuchów Markowa omawiają tom I, rozdział~\atlasref{P1-12::ch:markov}{o łańcuchach dyskretnych}, i tom II, rozdział~\atlasref{P2-18::ch:general-markov-harris}{o ogólnych łańcuchach i teorii Harrisa}; metodę Monte Carlo — rozdział~\ref{ch:monte-carlo}.
 
 
 \section{Gdy nie umiemy losować z rozkładu a posteriori}
@@ -60,19 +61,21 @@ a w typowych twierdzeniach również nieokresowości.
 \section{Metropolis--Hastings: dowód poprawności algorytmu}
 \begin{twierdzenie}[Jądro Metropolisa--Hastingsa]
 \label{thm:mh-detailed}
-Niech $\Theta\subseteq\R^d$ będzie mierzalna,
-$\pi$ gęstością prawdopodobieństwa względem $\lambda_d$,
-a $q(y\mid x)$ mierzalną gęstością propozycji względem
+Niech $\Theta\subseteq\R^d$ będzie borelowska,
+$\pi$ skończoną mierzalną gęstością prawdopodobieństwa względem $\lambda_d$,
+a $q(y\mid x)$ wspólnie mierzalną skończoną gęstością propozycji względem
 $\lambda_d$ dla każdego $x\in\Theta$.
 Dla $\pi(x)q(y\mid x)>0$ zdefiniujmy
 \[
  \alpha(x,y)=\min\left\{1,
  \frac{\pi(y)q(x\mid y)}{\pi(x)q(y\mid x)}\right\};
 \]
-na pozostałych parach z $q(y\mid x)>0$ można ustalić
-$\alpha(x,y)$ w dowolny mierzalny sposób zgodny z
-zachowaniem na nośniku $\pi$; w szczególności dla
-$\pi(x)>0$ i $\pi(y)=0$ przyjmujemy $\alpha(x,y)=0$.
+na pozostałych parach można ustalić $\alpha(x,y)=0$
+(lub inną mierzalną wartość w $[0,1]$).
+W szczególności dla $\pi(x)q(y\mid x)>0$ i $\pi(y)=0$
+iloraz daje $\alpha(x,y)=0$. Stan początkowy dobieramy
+na nośniku $\{\pi>0\}$, jeżeli chcemy uniknąć pułapki
+absorbującej poza nim.
 Algorytm: z punktu $x$ losujemy $Y\sim q(\cdot\mid x)$,
 a następnie przechodzimy do $Y$ z prawdopodobieństwem
 $\alpha(x,Y)$, w przeciwnym razie pozostajemy w $x$.
@@ -81,13 +84,22 @@ Do obliczania $\alpha$ wystarczy nieunormowana
 gęstość $\widetilde\pi=Z\pi$, gdy $0<Z<\infty$.
 \end{twierdzenie}
 \begin{proof}
-Dla $x\ne y$ gęstość przepływu zaakceptowanych przejść
+Jądro ma postać
+\[
+ P(x,A)=\int_A q(y\mid x)\alpha(x,y)\,\dd\lambda_d(y)
+ +\ind A(x)\left(1-\int_\Theta q(y\mid x)\alpha(x,y)\,\dd\lambda_d(y)\right).
+\]
+Z mierzalności czynników i własności całki względem jądra
+wynika jego mierzalność; jest miarą probabilistyczną, ponieważ
+$0\le\alpha\le1$. Gęstość przepływu zaakceptowanych przejść
 względem $\lambda_{2d}$ jest równa
 \[
  \pi(x)q(y\mid x)\alpha(x,y)
  =\min\{\pi(x)q(y\mid x),\pi(y)q(x\mid y)\},
 \]
-co jest symetryczne w $x,y$. Pozostała masa przejść
+co jest symetryczne w $x,y$. Gdy $\pi(x)q(y\mid x)=0$,
+lewa strona i minimum są zerowe niezależnie od przyjętej
+konwencji $\alpha$. Pozostała masa przejść
 znajduje się na przekątnej $\{(x,x):x\in\Theta\}$,
 a ta miara także pozostaje niezmieniona po zamianie
 współrzędnych. Dla stanów spoza nośnika $\pi$
@@ -100,7 +112,7 @@ Stała $Z$ skraca się w ilorazie $\pi(y)/\pi(x)$.
 \begin{przyklad}[Dwie propozycje i ich konsekwencje]
 Jeżeli $q(y\mid x)=q(x\mid y)$, to
 $\alpha(x,y)=\min\{1,\widetilde\pi(y)/\widetilde\pi(x)\}$.
-Tak jest np. dla propozycji $Y=X+\varepsilon$,
+Na całej przestrzeni $\R^d$ tak jest dla propozycji $Y=X+\varepsilon$,
 $\varepsilon\sim\Normal_d(0,s^2I_d)$; metoda nazywa się
 \emph{random-walk Metropolis}. Dla małego $s$ akceptacja
 może być wysoka, lecz łańcuch porusza się powoli. Dla
@@ -111,6 +123,26 @@ to $\alpha(x,y)=\min\{1,\pi(y)g(x)/(\pi(x)g(y))\}$.
 Nie wolno pominąć ilorazu propozycji, chyba że
 propozycja jest rzeczywiście symetryczna.
 \end{przyklad}
+
+
+\begin{stwierdzenie}[Globalna minoracja dla niezależnej propozycji]
+W Metropolisie--Hastingsie z propozycją $q(y\mid x)=g(y)$
+na nośniku $S=\{\pi>0\}$ załóżmy, że
+$g(x)\ge\varepsilon\pi(x)$ dla wszystkich $x\in S$
+i pewnego $\varepsilon\in(0,1]$. Wówczas
+$P(x,A)\ge\varepsilon\pi(A)$ dla $x\in S$.
+\end{stwierdzenie}
+\begin{proof}
+Dla ustalonego $x\in S$ gęstość zaakceptowanego przejścia
+jest
+$\min\{g(y),\pi(y)g(x)/\pi(x)\}$. Obie liczby są
+nie mniejsze od $\varepsilon\pi(y)$, także poza nośnikiem
+gdzie prawa strona jest zerowa. Całkując po $A$ dostajemy
+nierówność; dodatkowa masa odrzuceń jest nieujemna.
+Algorytm pozostaje w $S$ po starcie w $S$, bo propozycje
+poza nim są odrzucane. Stosujemy niżej warunek minoracji
+do przestrzeni ograniczonej do $S$.
+\end{proof}
 
 \section{Dlaczego średnie MCMC zbieżne są w szczególnych warunkach?}
 \begin{twierdzenie}[Jednoznaczność i zbieżność z warunku minoracji]
@@ -137,10 +169,20 @@ $P^m(x,\cdot)=\varepsilon\nu(\cdot)
 Markowa. Dla dwóch miar probabilistycznych $\mu_1,\mu_2$
 mamy
 $\mu_1P^m-\mu_2P^m=(1-\varepsilon)(\mu_1R-\mu_2R)$.
-Ponieważ jądro Markowa nie zwiększa odległości
-w całkowitej wariacji, otrzymujemy kontrakcję o czynnik
-$1-\varepsilon$. Przestrzeń miar probabilistycznych
-z odległością całkowitej wariacji jest zupełna,
+Jądro Markowa nie zwiększa odległości w całkowitej wariacji:
+dla $A$, $R(\cdot,A)\in[0,1]$ i z reprezentacji ogonowej
+$\left|\int_\Theta R(x,A)\,\dd(\mu_1-\mu_2)(x)\right|\le\|\mu_1-\mu_2\|_{\rm TV}$;
+bierzemy supremum po $A$. Otrzymujemy kontrakcję o czynnik
+$1-\varepsilon$. Zupełność przestrzeni miar probabilistycznych w TV można
+uzasadnić bezpośrednio: dla ciągu Cauchy'ego $(\mu_j)$
+granice $\mu(A)=\lim_j\mu_j(A)$ istnieją jednostajnie po $A$.
+Są nieujemne, skończenie addytywne i $\mu(\Theta)=1$.
+Jeżeli $A_l\downarrow\varnothing$, dla dowolnego $\delta>0$
+wybieramy $j$ z $\sup_A|\mu(A)-\mu_j(A)|<\delta$.
+Wówczas $\limsup_l\mu(A_l)\le\lim_l\mu_j(A_l)+\delta=\delta$.
+Dowolność $\delta$ daje ciągłość przy malejących zbiorach,
+a razem ze skończoną addytywnością przeliczalną addytywność.
+Zatem $\mu$ jest miarą probabilistyczną i $\mu_j\to\mu$ w TV. Zatem
 więc twierdzenie Banacha o punkcie stałym daje
 jedyny stały punkt $\pi$ operatora $\mu\mapsto\mu P^m$.
 Ponieważ $\pi P$ także jest jego punktem stałym,
@@ -150,7 +192,36 @@ Iterowanie kontrakcji daje oszacowanie.
 Dla $N=km+r$, $0\le r<m$, korzystamy z
 $\pi P^r=\pi$ i nieekspansywności jądra $P^r$.
 Przy $\varepsilon=1$ mamy $P^m(x,\cdot)=\nu$
-dla wszystkich $x$ i tezy są natychmiastowe.
+dla wszystkich $x$. Zatem $\nu P^m=\nu$ i jedyny punkt
+stały $P^m$ to $\nu$; $\nu P$ też jest punktem stałym,
+więc $\nu P=\nu$. Po $m$ krokach prawo jest dokładnie $\nu$.
+\end{proof}
+
+
+\begin{wniosek}[Prawo wielkich liczb przy globalnej minoracji]
+Przy założeniach twierdzenia~\ref{thm:mcmc-minorization}
+i ograniczonej mierzalnej $f$ średnia wzdłuż łańcucha
+zbiega p.n. do $\pi(f)$ dla każdego rozkładu początkowego.
+\end{wniosek}
+\begin{proof}
+Niech $g=f-\pi(f)$. Z oszacowania TV mamy
+$|P^ng(x)|\le2\|f\|_\infty(1-\varepsilon)^{\lfloor n/m\rfloor}$
+dla każdego $x$ (dla $\varepsilon=1$ wartości po $m$ są zerowe).
+Zatem szereg $h(x)=\sum_{n\ge0}P^ng(x)$ zbiega jednostajnie
+do ograniczonej funkcji mierzalnej, a zamiana całki względem
+jądra z szeregiem jest dozwolona. Otrzymujemy
+$(I-P)h=g$. Dla każdego $N$ teleskopowanie daje
+\[
+ \sum_{k=0}^{N-1}g(X_k)
+ =h(X_0)-h(X_N)+\sum_{k=1}^N[h(X_k)-Ph(X_{k-1})].
+\]
+Ostatnia suma to martyngał o ograniczonych przyrostach
+$2\|h\|_\infty$ z własności Markowa. Nierówność
+Azumy--Hoeffdinga i pierwszy lemat Borela--Cantellego
+dają jego zbieżność po podzieleniu przez $N$ do zera p.n.
+(na wspólnym zdarzeniu dla przeliczalnych dodatnich progów).
+Wyraz brzegowy jest ograniczony, więc również znika
+po podzieleniu przez $N$.
 \end{proof}
 
 \begin{uwaga}[Warunek jest mocny, ale przejrzysty]
@@ -162,6 +233,109 @@ Metropolisa--Hastingsa daje zbieżność geometryczną.
 Co więcej, samo trafienie w pobliże jednego maksimum
 posterioru nie gwarantuje odwiedzenia innych modów.
 \end{uwaga}
+
+
+\begin{twierdzenie}[Zbieżność Harrisa i prawo wielkich liczb]
+\label{thm:rp4-24-harris}
+Niech łańcuch na standardowej przestrzeni borelowskiej
+będzie nieredukowalny względem miary $\psi$, powracający
+w sensie Harrisa i nieokresowy, zgodnie z definicjami
+w \atlasref{P2-18::ch:general-markov-harris}{tomie II}.
+Załóżmy, że ma probabilistyczną miarę niezmienniczą $\pi$.
+Wtedy prawa $P^n(x,\cdot)$ zbiegają do $\pi$ w całkowitej
+wariacji dla każdego $x$, a dla każdej wszędzie skończonej
+mierzalnej funkcji $f\in L^1(\pi)$ i dowolnego startu
+$N^{-1}\sum_{k=0}^{N-1}f(X_k)\to\pi(f)$ prawie na pewno.
+\end{twierdzenie}
+\begin{proof}
+Pierwsza teza (oraz jednoznaczność miary) to ogólne
+twierdzenie ergodyczne Harrisa, przywołane jako wynik
+zewnętrzny w \atlasref{P2-18::thm:rp2-18-general-harris}{tomie II}.
+Dokładne źródło: S.~P.~Meyn i R.~L.~Tweedie,
+\emph{Markov Chains and Stochastic Stability}, wyd. 1,
+Springer 1993, wersja elektroniczna z września 2005,
+twierdzenie 13.0.1, s.~313--314, implikacja (i) do (13.4).
+Ogólnej zbieżności Harrisa nie wyprowadzamy z samej
+jednokrokowej minoracji małego zbioru.
+Dla startu stacjonarnego z $\pi$ zbieżność praw
+w TV daje silne mieszanie i ergodyczność procesu oraz
+prawo wielkich liczb dla $f\in L^1(\pi)$ na mocy
+\atlasref{P2-18::cor:rp2-18-stationary-mixing}{wniosku w tomie II}.
+
+Aby przejść do dowolnego startu, niech
+$A$ będzie zdarzeniem, że średnie $f(X_k)$ nie zbiegają
+do $\pi(f)$. Jest ono mierzalne na przestrzeni trajektorii
+oraz nie zależy od usunięcia dowolnej skończonej liczby
+początkowych współrzędnych: ich wartości są skończone
+i znormalizowane przez długość próby dążą do zera.
+Funkcja $h(x)=P_x(A)\in[0,1]$ jest mierzalna z konstrukcji
+praw trajektorii przez jądra. Z własności Markowa i
+niezmienniczości zdarzenia względem przesunięcia czasu
+$h(x)=P^nh(x)$ dla każdego $n$. Ale $\pi(h)=0$ z prawa
+wielkich liczb przy starcie stacjonarnym, więc
+$|P^nh(x)-\pi(h)|\le\|P^n(x,\cdot)-\pi\|_{\rm TV}\to0$.
+Zatem $h(x)=0$ dla każdego $x$, a całkując po dowolnym
+rozkładzie początkowym otrzymujemy tezę.
+\end{proof}
+
+\begin{stwierdzenie}[Kryterium regeneracyjne i CLT dla nagród cykli]
+Załóżmy warunki konstrukcji rozszczepienia z
+\atlasref{P2-18::thm:rp2-18-split}{tomu II}
+dla jednokrokowego małego zbioru, skończoność pierwszego
+czasu regeneracji p.n. z każdego startu oraz
+$\ell=\E_\nu L<\infty$ dla długości pełnego cyklu $L$
+ze startem regeneracyjnym $\nu$. Miara niezmiennicza
+$\pi$ i prawo wielkich liczb wynikają z twierdzenia
+\atlasref{P2-18::thm:rp2-18-regenerative-pi}{o cyklach regeneracyjnych}.
+Dla wszędzie skończonej $f\in L^1(\pi)$ załóżmy ponadto
+$\E_\nu[(\sum_{k=0}^{L-1}|f(X_k)-\pi(f)|)^2]<\infty$
+(tj. skończony drugi moment całej sumy). Niech
+$Z=\sum_{k=0}^{L-1}(f(X_k)-\pi(f))$ będzie nagrodą
+wycentrowanego pełnego cyklu.
+Wtedy dla dowolnego startu
+\[
+ \frac1{\sqrt N}\sum_{k=0}^{N-1}(f(X_k)-\pi(f))
+ \xrightarrow{d}\Normal\left(0,\frac{\E_\nu Z^2}{\ell}\right).
+\]
+\end{stwierdzenie}
+\begin{proof}
+Po pierwszej regeneracji pełne cykle są iid z tym samym
+prawem co cykl ze startem $\nu$. Oznaczmy przez
+$(L_j,Z_j,A_j)$ długość, wycentrowaną nagrodę i sumę
+jej modułów w $j$-tym cyklu. Z formuły na miarę
+niezmienniczą przez nagrodę cyklu mamy $\E Z_j=0$.
+Z prawa wielkich liczb dla dodatnich $L_j$ liczba
+pełnych cykli $K(N)$ zakończonych do $N$ spełnia
+$K(N)/N\to1/\ell$ p.n., także przy skończonym
+pierwszym opóźnieniu.
+Dla deterministycznej $m_N=\lfloor N/\ell\rfloor$
+centralne twierdzenie graniczne iid daje
+$N^{-1/2}\sum_{j=1}^{m_N}Z_j
+\xrightarrow{d}\Normal(0,\E Z_1^2/\ell)$.
+Pokażemy, że zastąpienie $m_N$ przez $K(N)$ nie zmienia granicy.
+Dla $0<\delta<1/(2\ell)$ prawdopodobieństwo
+$|K(N)-m_N|>\delta N$ dąży do zera.
+Na przeciwnym zdarzeniu różnica sum jest ograniczona
+modułem maksymalnej sumy co najwyżej $\lceil\delta N\rceil$
+kolejnych wycentrowanych nagród przed lub po $m_N$.
+Nierówność maksymalna Kołmogorowa dla niezależnych
+sum (w wersji odwróconej kolejności dla bloku przed $m_N$)
+ogranicza prawdopodobieństwo, że jedna z tych sum
+przekroczy $\eta\sqrt N$, przez
+$2\lceil\delta N\rceil\E Z_1^2/(\eta^2N)$.
+Przechodząc najpierw z $N$ do nieskończoności,
+potem z $\delta$ do zera, otrzymujemy różnicę $o_P(\sqrt N)$.
+Pierwsza regeneracja następuje w skończonym czasie p.n.;
+nagroda tego fragmentu podzielona przez $\sqrt N$ znika.
+Niedokończony ostatni cykl ma moduł nagrody co najwyżej
+$A_{K(N)+1}$. Z $L_j\ge1$ liczba rozpoczętych cykli nie
+przekracza $N+1$, a
+$P(\max_{j\le N+1}A_j>\eta\sqrt N)\le(N+1)P(A_1>\eta\sqrt N)\to0$,
+ponieważ $\E A_1^2<\infty$ daje
+$t^2P(A_1>t)\le\E[A_1^2\ind{A_1>t}]\to0$.
+Zatem niepełny cykl jest także $o_P(\sqrt N)$.
+Twierdzenie Slutsky'ego kończy dowód.
+\end{proof}
 
 \begin{twierdzenie}[Prawo wielkich liczb dla skończonego łańcucha]
 \label{thm:mcmc-finite-slln}
@@ -181,8 +355,14 @@ nieprzywiedlnego łańcucha równanie Poissona
 $(I-P)h=g$ ma rozwiązanie $h$, ponieważ przestrzeń
 wektorów o średniej $\pi$ równej zero jest obrazem
 $I-P$. Istotnie, wektor w jądrze $I-P$ jest stały:
-zasada maksimum i nieprzywiedlność wymuszają
-równość współrzędnych, a stąd rząd $I-P$ wynosi $K-1$.
+dla rzeczywistego wektora największa współrzędna jest
+średnią ważoną swoich następców. Każdy następca o dodatnim
+prawdopodobieństwie przejścia musi mieć tę samą wartość
+maksymalną. Iterując po ścieżkach nieprzywiedlności,
+otrzymujemy stały wektor. Zatem jądro ma wymiar jeden
+i rząd $I-P$ wynosi $K-1$. Ponieważ $\pi P=\pi$, obraz
+$I-P$ jest zawarty w hiperpłaszczyźnie wycentrowanych
+wektorów o wymiarze $K-1$, czyli jest jej równy.
 Zatem $g(X_k)=h(X_k)-Ph(X_k)$ i
 \[
  \sum_{k=0}^{N-1}g(X_k)
@@ -316,11 +496,19 @@ Przy \emph{dowolnym} rozkładzie początkowym zachodzi
 \]
 \end{twierdzenie}
 \begin{proof}
-Szczegółowa równowaga oznacza, że $P$ jest samosprzężony
-w $L^2(\pi)$. Jest operatorem kontrakcji, więc jego
-wartości własne leżą w $[-1,1]$. Nieprzywiedlność i
-nieokresowość w skończonym stanie dają prostą wartość
-własną $1$ i wykluczają $-1$.
+Szczegółowa równowaga daje $\langle f,Pg\rangle_\pi=\langle Pf,g\rangle_\pi$
+po zamianie indeksów w skończonych sumach. Ponieważ
+$(Pf)^2\le P(f^2)$ z Jensena, niezmienniczość daje
+$\|Pf\|_{L^2(\pi)}\le\|f\|_{L^2(\pi)}$. Wartości własne
+są zatem rzeczywiste i leżą w $[-1,1]$. Jednowymiarowość
+przestrzeni dla $1$ wynika z argumentu maksimum powyżej.
+Gdyby $Ph=-h$ dla niezerowego $h$, niech $i$ realizuje
+$|h(i)|=M>0$. Z równania średniej ważonej wszystkie stany
+dostępne w jednym kroku z $i$ mają wartość $-h(i)$;
+iterując, wartości wzdłuż dowolnej ścieżki z dodatnim
+prawdopodobieństwem są naprzemiennie $M$ i $-M$.
+Każdy powrót do $i$ musiałby mieć parzystą długość,
+co przeczy nieokresowości. Stąd $-1<\lambda_j<1$.
 Dla startu stacjonarnego
 $\gamma_h=\langle g,P^hg\rangle_\pi=
 \sum_{j=2}^Kc_j^2\lambda_j^h$.
@@ -338,16 +526,23 @@ $N^{-1}\sum_{k=1}^NV(X_{k-1})\to\pi(V)$
 prawie na pewno. Przyrosty $D_k$ są ograniczone,
 więc spełniają warunek Lindeberga. Stosujemy lemat~\ref{lem:bounded-martingale-clt},
 którego założenia zostały tu sprawdzone.
-Otrzymujemy normalną granicę z wariancją $\pi(V)$. Ta wariancja
-równa się obliczonej wcześniej $\sigma_\infty^2$,
-gdyż oba wzory są granicą $N^{-1}\Var_\pi(
-\sum_{k=0}^{N-1}g(X_k))$; dla ograniczonych przyrostów
-różnice od wyrazu brzegowego są $o(N)$ w $L^2$.
-Wyjściowy rozkład nie wpływa na CLT: po skończonej
-liczbie kroków jego wpływ na znormalizowaną sumę
-zanika, co można formalnie uzasadnić sprzężeniem
-ze stacjonarną kopią łańcucha (zbieżność geometryczna
-w skończonej nieprzywiedlnej nieokresowej przestrzeni).
+Otrzymujemy normalną granicę z wariancją $\pi(V)$. Obliczamy ją bez odwołania do dodatkowego sprzężenia.
+Z niezmienniczości $\pi(V)=\pi(h^2)-\pi((Ph)^2)$.
+Możemy wybrać rozwiązanie wycentrowane
+$h=\sum_{j\ge2}c_j e_j/(1-\lambda_j)$. Ortogonalność
+daje
+\[
+ \pi(V)=\sum_{j\ge2}
+ \frac{c_j^2(1-\lambda_j^2)}{(1-\lambda_j)^2}
+ =\sum_{j\ge2}c_j^2\frac{1+\lambda_j}{1-\lambda_j}.
+\]
+Jest to dokładnie $\sigma_\infty^2$. Wszystkie wyrazy są
+nieujemne, a przy pewnym niezerowym $c_j$ suma dodatnia.
+Lemat o martyngałowym CTG i prawo wielkich liczb użyte
+w jego założeniach dotyczą dowolnego startu. Po dodaniu
+wyrazu brzegowego podzielonego przez $\sqrt N$ (dążącego
+do zera deterministycznie) dostajemy CLT dla dowolnego
+rozkładu początkowego, bez dodatkowego sprzężenia.
 \end{proof}
 
 \begin{uwaga}[Czego ESS nie gwarantuje]
@@ -365,13 +560,14 @@ stacjonarnego rozkładu. Oszacowanie ESS z krótkiego,
 \label{thm:gibbs-invariant}
 Niech $\pi(x,y)$ będzie wspólną, właściwą gęstością
 na $\R^r\times\R^s$ względem $\lambda_{r+s}$.
-Załóżmy, że warunkowe gęstości $\pi(x\mid y)$ oraz
-$\pi(y\mid x)$ są określone dla prawie wszystkich
-wartości odpowiednich zmiennych. Jądro aktualizujące
+Wybieramy wspólnie mierzalne wersje warunkowych gęstości
+$\pi(x\mid y)$ i $\pi(y\mid x)$ na zbiorach dodatnich
+skończonych gęstości marginalnych (wzór Bayesa); na wyjątkowych
+zbiorach przyjmujemy ustalone dowolne gęstości probabilistyczne. Jądro aktualizujące
 $x$ przez losowanie z $\pi(\cdot\mid y)$ przy
 ustalonym $y$ oraz jądro aktualizujące $y$ przez
 losowanie z $\pi(\cdot\mid x)$ przy ustalonym $x$
-mają $\pi$ jako miarę niezmienniczą. Ich złożenie,
+są odwracalne i mają $\pi$ jako miarę niezmienniczą. Ich złożenie,
 \emph{systematyczny skan Gibbsa}, również zachowuje $\pi$.
 Nie musi jednak samo być odwracalne względem $\pi$.
 \end{twierdzenie}
@@ -385,8 +581,15 @@ po aktualizacji pierwszej współrzędnej otrzymujemy
  =\int_{A\times B}\pi(x,y)\,\dd\lambda_{r+s}(x,y).
 \]
 Jest to dokładnie $\pi(A\times B)$. Zbiory prostokątne
-generują borelowskie $\sigma$-ciało, więc pierwsze
+generują borelowską $\sigma$-algebrę, więc pierwsze
 jądro zachowuje $\pi$; identycznie rozumujemy dla drugiego.
+Dla odwracalności pierwszego jądra wspólny rozkład
+$(X,Y,X',Y')$ w stanie stacjonarnym można zapisać
+$\pi_Y(y)\,\dd\lambda_s(y)\,\pi(x\mid y)\,\dd\lambda_r(x)
+\,\pi(x'\mid y)\,\dd\lambda_r(x')\,\delta_y(\dd y')$.
+Jest on symetryczny przy zamianie $(x,y)$ i $(x',y')$,
+bo $y'=y$ i oba warunkowe czynniki są jednakowe.
+Drugie jądro analogicznie jest odwracalne.
 Z równości $\pi P_x=\pi$ i $\pi P_y=\pi$
 wynika $\pi(P_xP_y)=\pi$.
 \end{proof}
@@ -398,6 +601,21 @@ Wtedy
 $X\mid Y=y\sim\Normal(\rho y,1-\rho^2)$ oraz
 $Y\mid X=x\sim\Normal(\rho x,1-\rho^2)$.
 Algorytm naprzemiennie losuje z tych dwóch rozkładów.
+Po jednym pełnym skanie mamy
+$X_{k+1}=\rho Y_k+\eta_{k+1}$ oraz
+$Y_{k+1}=\rho X_{k+1}+\xi_{k+1}$, gdzie szumy są iid normalne
+o wariancji $1-\rho^2$, niezależne między sobą i od startu.
+Stąd $Y_{k+1}=\rho^2Y_k+\rho\eta_{k+1}+\xi_{k+1}$
+to AR(1) ze współczynnikiem $\rho^2$ i wariancją innowacji
+$(1+\rho^2)(1-\rho^2)=1-\rho^4$. W stanie stacjonarnym
+autokorelacja $Y$ na opóźnieniu $h$ wynosi $\rho^{2h}$.
+Zatem dla średniej $Y$ współczynnik wzrostu wariancji
+asymptotycznej to $(1+\rho^2)/(1-\rho^2)$.
+Systematyczny skan nie jest odwracalny dla $0<|\rho|<1$:
+w stanie stacjonarnym $\E(Y_kX_{k+1})=\rho$,
+a $\E(X_kY_{k+1})=\rho^3$ przez podane rekurencje.
+Odwracalność wymuszałaby równość tych mieszanych momentów
+po zamianie dwóch stanów, sprzecznie z $\rho\ne\rho^3$.
 Gdy $|\rho|$ jest bliskie jedności, kolejne iteracje
 są mocno powiązane, mimo że \emph{każdy krok warunkowy}
 ma dokładny rozkład. Może być wtedy lepiej wykonać
@@ -452,11 +670,17 @@ Każde ma odwrotność przez zmianę $\epsilon$ na $-\epsilon$.
 Symetria kompozycji daje $R\Phi R=\Phi^{-1}$,
 stąd $(R\Phi)^2=I$. Również $R$ zachowuje objętość.
 Dla odwracalnej, zachowującej objętość inwolucji $T$
-przepływ masy między $z$ i $T(z)$ po odrzuceniach
-jest symetryczny:
-$e^{-H(z)}\min(1,e^{H(z)-H(Tz)})
-=\min(e^{-H(z)},e^{-H(Tz)})$.
-Jest to szczegółowa równowaga na przestrzeni fazowej.
+niech $w(z)=\min(e^{-H(z)},e^{-H(Tz)})$.
+To nieunormowana masa akceptacji z punktu $z$ i
+$w(Tz)=w(z)$. Dla borelowskich $A,B$ przepływ
+zaakceptowany z $A$ do $B$ jest proporcjonalny do
+$\int_A\ind B(Tz)w(z)\,\dd\lambda_{2d}(z)$.
+Podstawienie $z=T(u)$ zachowuje miarę i zamienia tę całkę na
+$\int_B\ind A(Tu)w(u)\,\dd\lambda_{2d}(u)$.
+Masa odrzuceń znajduje się na przekątnej i jest symetryczna.
+Zatem rzeczywiście zachodzi szczegółowa równowaga, także
+dla deterministycznej propozycji (nie mającej gęstości
+względem miary iloczynowej).
 Odświeżenie pędu zachowuje produkt rozkładu $q$ i
 normalnego rozkładu $p$, zatem złożenie zachowuje
 wspólny rozkład. Po marginalizacji otrzymujemy $\pi$.
@@ -682,7 +906,7 @@ println("MCMC posterior mean: ", mean(samples[(burn+1):end]))
 println("exact posterior mean: ", a / (a+b))
 \end{lstlisting}
 
-\begin{zadanie}[Zależność zmienia wariancję średniej]
+\begin{przyklad}[Zależność zmienia wariancję średniej]
 Załóżmy, że w stacjonarnym łańcuchu $\Var(Y_0)=4$ oraz
 $\rho_h=\rho^h$ dla pewnego $|\rho|<1$.
 Wyznaczyć $\sigma_\infty^2$ i asymptotyczny ESS.
@@ -693,5 +917,5 @@ $N_{\rm eff}=N(1-\rho)/(1+\rho)$.
 Przy $\rho=0{,}9$ efektywna liczebność jest w przybliżeniu
 $N/19$, chociaż samych iteracji jest $N$.
 Dla ujemnej korelacji ESS może przewyższać $N$.
-\end{zadanie}
+\end{przyklad}
 

@@ -1,0 +1,10 @@
+# AZ1-32 — końcowy odbiór zakresowy (14.12.2026)
+
+Kandydat b3ad7e002cc40b521275369c5fe3ed90fcab39df, baza 38f1c3d44fa81fc095e040220e9d1b0ea8d6ba73, drzewo ef855ab92cd30d56e27fd11dabeaf00fcdc594c2, aktywny blob abfa9578f951373863ff1da15a8992cc4c457990. Odbiór 2+1 (14/14 jednostek, 10/10 dowodów, 5/5 sekcji), R3/S3 14/14 i siedem zgodnych blobów zależności według raportu aktywacji i komentarzy PR #61. Nie ponawiano matematyki. Porównanie 65d7417...b3ad7e0 nie wykazuje zmian źródeł AZ I, mastera, manifestu, testów AZ I ani bezpośrednich zależności matematycznych; zmiany poza AZ I obejmują AT i naprawę RTPC-27. Dalsza baza ff71e586 różni się od 38f1c3d wyłącznie trzema raportami RTPC. Nie awansowano formalnych statusów całych ALG-04/TOP-04.
+
+- 49366343547 PASS (AZ1-01–32, stabilne AUX/TOC, shared-listings); manifest 49366342753 PASS.
+- 461 stron, artefakt 16768305736; udokumentowana kontrola 9/9 stron AZ1-32 (PDF 453–461) bez usterek. Wejścia AZ I zgodne z 65d7417; ponowna kompilacja 49366343547 PASS, artefakt 16797857643; nie powtarzano kontroli wizualnej.
+- 49315703117: references.passed=true, blocking=[], 28106 odsyłaczy, 0 brakujących/niejednoznacznych; 49366342763 PASS po naprawie RTPC; CI lokalny AZ I 49366343547 PASS. Pierwotny łączny FAIL dotyczył dwóch integral-domain w RTPC-27, które usunięto w aktualnym kandydacie; nie przedstawiamy historycznego przebiegu jako pełnego PASS.
+- Pozostałe przebiegi 49366342757, 49366342823, 49366342947 zakończone success. Check scope success, validation skipped zgodnie z routingiem (nie PASS tego zadania).
+
+Formalizacja E3 (pusty zakres samodzielnych przykładów, rachunki stanowią części dowodów) i DG-01, R/CI/PDF w rejestrach na wskazanym blobie. Inwentaryzacja zachowuje status migawki, dodaje raport jako dowód. Zmiany tylko metadanych i raportu; integracja podlega aktualnym wymaganym bramkom GitHub. Źródło: https://github.com/dariusz-piekarz/mathematical_scipts/pull/61#issuecomment-7703450468 oraz https://github.com/dariusz-piekarz/mathematical_scipts/pull/61#issuecomment-7710392901.

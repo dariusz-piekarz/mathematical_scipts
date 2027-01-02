@@ -1,0 +1,11 @@
+# Próbny odbiór techniczny tomu GRTOP 01–12
+
+Wejście bazowe `0b8b7e540a587b2eb0f66a343cb17aa03de27933`, master `fc49015ea0fe3252725c39bff571d6e839818549`. W lokalnej kopii próby dodano włączenia szkiców 09–12 przed indeksem Haara. Master kanoniczny, manifesty i ITER6 bez zmian. Szkic 09 `a91524c9ae0ad58283977bebdce418254036d380`, szkic 10 `c563307546a80c8da4c70f8b2af9d8892fda526b`.
+
+Zmiana wyłącznie składowa: GRTOP-11 `6b96b8695748b9572428a84ba337a5b0e104900c` → `5673769e82bf972337f8a2dd3943e60000d9e102`, GRTOP-12 `7053ca1277b338cee426548c15cf5648b65a364a` → `365e61df3d50e4b8f1b81218ff1cadf289b6dafa`. Jedyna delta to cztery polecenia Needspace przed wskazanymi jednostkami. Dowody, wzory, etykiety, odsyłacze i przykłady identyczne; odczyty merytoryczne pozostają w mocy. Rozdział 11 zachowuje na jednej stronie twierdzenie Petera–Weyla z dowodem (drukowana 86), a na kolejnej pełny wniosek z dowodem (87). Rozdział 12 zachowuje razem twierdzenie o redukcji z dowodem (90) i na jednej stronie końcowy przykład z podsumowaniem (91).
+
+- Próbny PDF: 93 strony fizyczne, SHA-256 `abd4ead9bca2f7f2468d89172f18b87a836a9517cc2108f1ccaa1cc1dfcbbe02`. Dwa końcowe przebiegi lokalne po ostatnim dostrojeniu układu. Brak nierozwiązanych lub zduplikowanych odsyłaczy i przepełnień. Dwa wcześniejsze ostrzeżenia underfull hbox dotyczą tabeli indeksu Haara.
+- Ogląd przy 120 dpi: po korekcie 11 obejrzano strony fizyczne 86–88 (83–85 nie zmieniły łamania i obejrzano je przy odbiorze 11); po ostatniej zmianie obejrzano wszystkie cztery strony 12, fizyczne 89–92 (druk 88–91), i indeks na stronie 93. Brak ucięć, nałożeń i osieroconych zakończeń rozdziałów.
+- Kontrola zakresowa produkcyjnym parserem Reader: 11 ma 18/18 rozpoznanych odsyłaczy, w tym 5 zewnętrznych. 12 ma 15/15 rozpoznanych odsyłaczy. Zbiór plików wejściowych próby zawiera 191 różnych etykiet, bez powtórzeń. Nie uruchomiono globalnego resolvera ani produkcyjnego CI.
+
+**Wynik:** lokalny odbiór PDF i Readera zakończony. Zamknięto uwagę o łamaniu rozdziału 11 z wcześniejszego raportu. Rozdziały 01–12 są przygotowane merytorycznie. Następny etap: przygotowanie jednego kandydata aktywacyjnego, sprawdzenie go względem aktualnej bazy i odrębne rozliczenie bramek produkcyjnych przed scaleniem. Nie scalano do ITER6.

@@ -1,0 +1,10 @@
+# HA-17 — drugi przebieg stabilizacji i audyt kontrolny
+Data: 2026-11-29.
+
+## Dowody i zakres
+Kontrola źródła o blobie 470bd424433b17c8f04dd8f4f000569393a395e9, po audycie 01 i stabilizacji 01. Sprawdzono ponownie: warunek 0<alfa<d w całkach gamma i przy lokalnej całkowalności, znak wykładnika w rozkładzie pierścieni, przypadek p=1 bez użycia p', zbieżność dalekiej całki dla p<d/alfa, dobór r, mierzalność i niezależność reprezentanta, wykładniki silnego i słabego typu, dolne oszacowania na zbiorach dodatniej miary w obu kontrprzykładach, zastosowanie do Sobolewa wyłącznie dla 1<p<d. Konwencja transformacji zgodna z DT09–10, niezgodność czynników 2pi nie występuje. W postaci dwuliniowej r=q' i Tonelli pozwala całkować nieujemny integrand. Nie stwierdzono istotnych nowych usterek; nie dokonywano zmian matematycznych. To odrębny przebieg kontroli źródła, nie recenzja zewnętrzna.
+## Dowody CI
+- Pierwsza stabilizacja: run 46281957642, success, wszystkie kroki; wcześniejszy raport ha17_stabilizacja_01_2026-11-29.md dokumentuje kontrolę wizualną wszystkich pięciu stron HA17.
+- Druga stabilizacja: run 46282475502, job 141407552939, success, wszystkie kroki (checkout, preflight z globalną kontrolą kolizji etykiet i trzech kwalifikowanych odsyłaczy, kompilacje AF/DT/HA, TOC, diagnostyka, artefakt). Nie powtórzono wizualnej kontroli drugiego artefaktu; źródło matematyczne identyczne.
+## Aktywacja
+Jedna zmiana atomowa: przenieść źródło do chapters/pl/harmonic_analysis/17-potencjaly-riesza-i-hls.tex (jedynie komentarz statusu zmieniony); wstawić do mastera między HA16 i HA18, katalogu i manifestu; usunąć jednorazowy workflow wersji roboczej. Historia DT49 ma puste labels/source_modules, zatem nie dodaje się historycznych aliasów do nigdy nieistniejących etykiet. Pozostawić dotychczasowe aliasy bez zmian. Inwentarz globalny jest historycznym snapshotem, nie aktualizować jego daty bez ponownego wygenerowania całości; zaktualizować globalny i lokalny plan. Końcowy CI aktywnego mastera i regresje aplikacji wymagają potwierdzenia po tej zmianie.

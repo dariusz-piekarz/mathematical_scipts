@@ -1,6 +1,6 @@
 \chapter{MANOVA i MANCOVA: wnioskowanie o wielu wynikach jednocześnie}
 \label{ch:manova-mancova}
-\paragraph{Powiązania i odsyłacze.} Teorię modeli liniowych i ANOVA znajdziesz w rozdziałach~\ref{ch:linear-regression} i~\ref{ch:anova-ancova}; dobór testu omawia rozdział~\ref{ch:stat-laboratory}.
+\paragraph{Powiązania i odsyłacze.} Teorię modeli liniowych i ANOVA przedstawiono w rozdziałach~\ref{ch:linear-regression} i~\ref{ch:anova-ancova}; dobór testu omawia rozdział~\ref{ch:stat-laboratory}.
 
 
 \section{Motywacja: kilka wyników nie oznacza kilku niezależnych eksperymentów}
@@ -44,20 +44,234 @@ Ponadto $\E\widehat B=B$ i $\Cov(\widehat B_{j\cdot},\widehat B_{l\cdot})=((X^\t
 \end{stwierdzenie}
 \begin{proof}
 Minimalizujemy $\operatorname{tr}((Y-XC)^\top(Y-XC))$ po $C\in\R^{r\times p}$. Równania normalne to $X^\top XC=X^\top Y$; macierz $X^\top X$ jest odwracalna. Wstawienie $Y=XB+U$ daje $\widehat B-B=(X^\top X)^{-1}X^\top U$. Kowariancje wierszy $U$ są zerowe dla różnych jednostek i równe $\Sigma$ w obrębie wiersza, więc po rozwinięciu sum otrzymujemy tezę o kowariancji. Reszty wynoszą $(I-P_X)Y$.
+ Ponadto, jeśli $C$ jest dowolną macierzą
+współczynników, rozkład na rzuty daje macierzową identyczność
+\[
+ (Y-XC)^\top(Y-XC)=E+(\widehat B-C)^\top
+                              X^\top X(\widehat B-C).
+\]
+Wyrazy mieszane znikają, ponieważ
+$(Y-X\widehat B)^\top X=0$ z równań normalnych.
+Drugi składnik jest dodatnio półokreślony i ma ślad
+zero dokładnie wtedy, gdy $C=\widehat B$; to dowodzi
+globalnego i jednoznacznego minimum.
 \end{proof}
 
 \section{Macierze hipotezy i błędu: ścisła konstrukcja}
 \begin{definicja}[Hipoteza wielowymiarowa i macierze $H,E$]\label{def:manova-he}
-Niech $M_R\subsetneq M_F\subset\R^n$ będą \emph{ustalonymi} podprzestrzeniami wymiarów odpowiednio $r_R<r_F<n$. Niech $P_R,P_F$ będą rzutami ortogonalnymi na te podprzestrzenie i oznaczmy $q=r_F-r_R$, $\nu=n-r_F$. Rozważamy model $Y=\mu+U$, w którym $\mu\in\R^{n\times p}$ jest nieznaną macierzą wartości oczekiwanych, każdy słupek $\mu$ należy do $M_F$, a wiersze $U$ są niezależne $\Normal_p(0,\Sigma)$. Testujemy hipotezę $H_0:\ \text{każdy słupek }\mu\text{ należy do }M_R$. Definiujemy
+Niech $M_R\subsetneq M_F\subset\R^n$ będą \emph{ustalonymi} podprzestrzeniami wymiarów odpowiednio $r_R<r_F<n$. Niech $P_R,P_F$ będą rzutami ortogonalnymi na te podprzestrzenie i oznaczmy $q=r_F-r_R$, $\nu=n-r_F$. Rozważamy model $Y=\mu+U$, w którym $\mu\in\R^{n\times p}$ jest nieznaną macierzą wartości oczekiwanych, każda kolumna $\mu$ należy do $M_F$, a wiersze $U$ są niezależne $\Normal_p(0,\Sigma)$. Testujemy hipotezę $H_0:\ \text{każda kolumna }\mu\text{ należy do }M_R$. Definiujemy
 \[
  H=Y^\top(P_F-P_R)Y,\qquad E=Y^\top(I-P_F)Y.
 \]
-Są to odpowiednio \emph{macierz sum iloczynów hipotezy} i \emph{macierz sum iloczynów błędu}. Obie są symetryczne i nieujemnie określone. Dalej zakładamy $\nu\ge p$, aby $E$ była dodatnio określona niemal na pewno w modelu normalnym.
+Są to odpowiednio \emph{macierz sum iloczynów hipotezy} i \emph{macierz sum iloczynów błędu}. Obie są symetryczne i dodatnio półokreślone. Dalej zakładamy $\nu\ge p$, aby $E$ była dodatnio określona niemal na pewno w modelu normalnym.
 \end{definicja}
 
 \begin{definicja}[Rozkład Wisharta]\label{def:wishart-manova}
 Dla $p,m\ge1$ i dodatnio określonej $\Sigma\in\R^{p\times p}$ rozkładem $W_p(\Sigma,m)$ nazywamy rozkład macierzy $\sum_{i=1}^m Z_iZ_i^\top$, gdzie $Z_i$ są niezależne o rozkładzie $\Normal_p(0,\Sigma)$. Macierz taka ma wartość oczekiwaną $m\Sigma$ i jest dodatnio określona niemal na pewno, jeżeli $m\ge p$.
 \end{definicja}
+
+\begin{twierdzenie}[Rozkład Wisharta: rząd, momenty i kongruencja]
+Jeśli $W\sim W_p(\Sigma,m)$, to prawie na pewno
+$\operatorname{rank}W=\min(m,p)$,
+$\E W=m\Sigma$ i dla $1\le a,b,c,d\le p$
+\[
+ \Cov(W_{ab},W_{cd})
+ =m(\Sigma_{ac}\Sigma_{bd}+\Sigma_{ad}\Sigma_{bc}).
+\]
+Dla macierzy $D\in\R^{p\times d}$ pełnej rangi
+kolumnowej $d\le p$, $D^\top WD\sim W_d(D^\top\Sigma D,m)$.
+Jeśli $W_1,W_2$ są niezależne, o rozkładach Wisharta
+z tą samą macierzą $\Sigma$ i odpowiednio $m_1,m_2$
+stopniami swobody, to $W_1+W_2\sim W_p(\Sigma,m_1+m_2)$.
+\end{twierdzenie}
+\begin{proof}
+Niech $Z_i=\Sigma^{1/2}G_i$ z niezależnymi standardowymi
+normalnymi wektorami $G_i$. Macierz ich wierszy $A$
+o wymiarach $m\times p$ ma niezależne standardowe
+normalne elementy, a $W=\Sigma^{1/2}A^\top A\Sigma^{1/2}$.
+Rząd $A^\top A$ jest równy rzędowi $A$, ponieważ
+$\|Av\|_2^2=v^\top A^\top Av$.
+Pierwsze $\min(m,p)$ kolumny $A$ są liniowo niezależne
+prawie na pewno: warunkowo względem wcześniejszych
+kolumn kolejna ma gęstość na $\R^m$, a ich rozpiętość
+jest właściwą podprzestrzenią o mierze Lebesgue'a zero.
+Kongruencja przez odwracalną $\Sigma^{1/2}$ zachowuje
+rząd; w szczególności $W$ jest dodatnio określona
+prawie na pewno dokładnie dla $m\ge p$.
+Średnia wynika z $\E Z_aZ_b=\Sigma_{ab}$.
+Dla jednego wiersza różniczkowanie funkcji tworzącej
+momenty $\E e^{t^\top Z}=e^{t^\top\Sigma t/2}$
+cztery razy w zerze daje
+\[
+ \E Z_aZ_bZ_cZ_d=
+ \Sigma_{ab}\Sigma_{cd}+\Sigma_{ac}\Sigma_{bd}
+ +\Sigma_{ad}\Sigma_{bc}.
+\]
+Różniczkowanie pod znakiem średniej jest dozwolone,
+ponieważ wszystkie wielomianowe momenty z czynnikiem
+$e^{t^\top Z}$ są skończone jednostajnie w zwartym
+otoczeniu zera (dominuje stała razy
+$(1+\|Z\|_2^4)e^{C\|Z\|_2}$ dla ustalonego $C$).
+Po odjęciu iloczynu średnich i zsumowaniu niezależnych
+wierszy dostajemy kowariancję. Dla $D$ pełnej rangi
+wektory $D^\top Z_i$ są niezależne normalne o kowariancji
+$D^\top\Sigma D$ dodatnio określonej, co daje kongruencję.
+Addytywność wynika z połączenia dwóch niezależnych
+rodzin wektorów z definicji rozkładu.
+\end{proof}
+
+\begin{twierdzenie}[Rozkład Bartletta i wyznacznik Wisharta]
+\label{thm:rp4-29-bartlett}
+Niech $W\sim W_p(I_p,m)$, $m\ge p$.
+Istnieje jednoznaczna górnotrójkątna macierz $R$
+o dodatniej przekątnej taka, że $W=R^\top R$.
+Jej elementy na przekątnej i powyżej są wspólnie niezależne,
+\[
+ R_{jj}^2\sim\chi^2_{m-j+1},\qquad
+ R_{ij}\sim\Normal(0,1)\quad(i<j).
+\]
+Stąd dla $W_\Sigma\sim W_p(\Sigma,m)$
+$\det W_\Sigma\stackrel{d}=\det\Sigma
+\prod_{j=1}^p V_j$, gdzie $V_j\sim\chi^2_{m-j+1}$
+są niezależne.
+\end{twierdzenie}
+\begin{proof}
+Niech $W=A^\top A$ jak wyżej. Zastosujmy proces
+Grama--Schmidta do kolumn $a_1,\ldots,a_p$.
+Na zdarzeniu pełnej rangi (prawie pewnym) w kroku $j$
+tworzymy wektor
+$b_j=a_j-\sum_{i<j}q_i(q_i^\top a_j)$,
+$R_{ij}=q_i^\top a_j$ dla $i<j$,
+$R_{jj}=\|b_j\|_2>0$ oraz $q_j=b_j/R_{jj}$.
+Macierz $Q=(q_1,\ldots,q_p)$ ma ortonormalne kolumny,
+$A=QR$, więc $W=R^\top R$. Jednoznaczność
+wynika z tego, że jeśli $R_1^\top R_1=R_2^\top R_2$,
+to $R_2R_1^{-1}$ jest górnotrójkątna, ortogonalna
+i ma dodatnią przekątną. Jej odwrotność jest jednocześnie
+górnotrójkątna i równa transpozycji dolnotrójkątnej,
+więc macierz jest diagonalna o przekątnej równej jeden.
+Warunkowo względem wcześniejszych kolumn $a_j$ jest
+standardowym wektorem normalnym w $\R^m$.
+W ortonormalnej bazie, której pierwsze $j-1$
+wektorów to $q_i$, jego współrzędne są niezależne
+standardowe normalne przez niezmienniczość ortogonalną.
+Zatem warunkowo wektor $((R_{ij})_{i<j},R_{jj}^2)$
+ma rozkład iloczynowy $j-1$ standardowych normalnych
+i chi-kwadrat o $m-j+1$ stopniach swobody.
+Ten rozkład warunkowy nie zależy od wcześniejszych
+kolumn, co oznacza niezależność od nich.
+Indukcja względem $j$ daje wspólną niezależność
+wszystkich wskazanych elementów.
+Wyznacznik $W$ to $(\det R)^2=\prod_j R_{jj}^2$.
+Kongruencja z $\Sigma^{1/2}$ mnoży go przez $\det\Sigma$.
+\end{proof}
+
+\begin{twierdzenie}[Gęstość rozkładu Wisharta]
+Dla $m\ge p$ i dodatnio określonej $\Sigma$
+rozkład $W_p(\Sigma,m)$ ma względem miary Lebesgue'a
+na $p(p+1)/2$ niezależnych współrzędnych macierzy
+symetrycznych gęstość na stożku dodatnio określonym
+\[
+ f(W)=\frac{(\det W)^{(m-p-1)/2}
+          e^{-\operatorname{tr}(\Sigma^{-1}W)/2}}
+ {2^{mp/2}(\det\Sigma)^{m/2}\Gamma_p(m/2)},\qquad
+ \Gamma_p(a)=\pi^{p(p-1)/4}\prod_{j=1}^p
+                        \Gamma(a-(j-1)/2),
+\]
+gdzie $a>(p-1)/2$; poza stożkiem gęstość jest zerowa.
+\end{twierdzenie}
+\begin{proof}
+Najpierw $\Sigma=I_p$. Niech $L=R^\top$ z rozkładu
+Bartletta, a $\ell_{jj}>0$.
+Gęstość $\ell_{jj}$ (pierwiastek z chi-kwadrat o
+$m-j+1$ stopniach swobody) wynosi
+$2^{1-(m-j+1)/2}\ell_{jj}^{m-j}
+e^{-\ell_{jj}^2/2}/\Gamma((m-j+1)/2)$
+na dodatniej półosi. Każdy element poniżej przekątnej
+ma gęstość standardowego normalnego. Wspólna
+gęstość jest iloczynem tych funkcji.
+Odwzorowanie Cholesky'ego $L\mapsto LL^\top=W$ jest
+gładką bijekcją na dodatnio określone macierze:
+odwrotność wyznaczamy sukcesywnie dodatnim
+pierwiastkiem z dopełnienia Schura i dzieleniem przez
+dodatnie elementy przekątnej.
+Wyznacznik Jacobiego tego odwzorowania ma moduł
+$2^p\prod_{j=1}^p\ell_{jj}^{p+1-j}$.
+Dowodzimy tego indukcją względem $p$. Dla $p=1$
+pochodna $\ell_{11}^2$ wynosi $2\ell_{11}$.
+Dla większego $p$ zapiszmy
+$L=\begin{pmatrix}a&0\\ b&C\end{pmatrix}$,
+gdzie $a>0$, $b\in\R^{p-1}$ i $C$ ma rozmiar $p-1$.
+Pierwsza współrzędna $W_{11}=a^2$, pierwsza kolumna
+poza przekątną to $ab$, dolny blok to
+$bb^\top+CC^\top$. Macierz pochodnej w kolejności
+$(a,b,C)$ jest blokowo dolnotrójkątna.
+Jej wyznacznik to $2a\cdot a^{p-1}$ razy Jacobian
+$C\mapsto CC^\top$, co daje formułę indukcyjną.
+Dzieląc gęstość $L$ przez Jacobian, pozostają
+potęgi $\ell_{jj}^{m-p-1}$, czyli
+$(\det W)^{(m-p-1)/2}$; suma kwadratów elementów $L$
+jest $\operatorname{tr}W$.
+Stałe z niezależnych gęstości normalnych to
+$(2\pi)^{-p(p-1)/4}$, z przekątnych
+$\prod_{j=1}^p2^{1-(m-j+1)/2}/\Gamma((m-j+1)/2)$,
+a z Jacobianu $2^{-p}$. Po pomnożeniu
+dają $2^{-mp/2}/\Gamma_p(m/2)$.
+Dla ogólnego $\Sigma$, odwzorowanie
+$W_0\mapsto\Sigma^{1/2}W_0\Sigma^{1/2}$ ma
+moduł wyznacznika Jacobiego $(\det\Sigma)^{(p+1)/2}$.
+Istotnie, po ortogonalnej diagonalizacji $\Sigma$
+kongruencje ortogonalne są izometriami przestrzeni
+symetrycznych z iloczynem Frobeniusa, a więc ich
+Jacobiany mają moduł jeden (miara niezależnych
+współrzędnych różni się od miary w bazie ortonormalnej
+tylko stałym czynnikiem).
+Dla diagonalnych wartości własnych $s_i>0$ kongruencja
+mnoży współrzędną diagonalną przez $s_i$,
+a pozadiagonalną $ij$ przez $\sqrt{s_i s_j}$;
+iloczyn to $\prod_i s_i^{(p+1)/2}$.
+Ponieważ $\det W_0=\det W/\det\Sigma$ oraz
+$\operatorname{tr}W_0=\operatorname{tr}(\Sigma^{-1}W)$,
+zmiana zmiennej daje podany wzór.
+\end{proof}
+
+\begin{wniosek}[Odwrotna macierz Wisharta i warunek skończonej średniej]
+\label{cor:rp4-29-inverse}
+Gdy $m>p+1$ i $W\sim W_p(\Sigma,m)$, zachodzi
+$\E W^{-1}=\Sigma^{-1}/(m-p-1)$.
+W przypadku standardowym $W_p(I_p,m)$ i $p\le m\le p+1$
+oczekiwane elementy diagonalne odwrotności są nieskończone.
+\end{wniosek}
+\begin{proof}
+Niech $A=(a_1,A_2)$ i $W_0=A^\top A$.
+Dopełnienie Schura w odwrotności macierzy blokowej
+daje
+$((W_0^{-1})_{11})^{-1}=a_1^\top(I_m-P_{A_2})a_1$.
+Dla $p=1$ przyjmujemy $P_{A_2}=0$; dla $p>1$
+$A_2$ ma rząd $p-1$ prawie na pewno.
+Warunkowo względem $A_2$, $a_1$ jest niezależnym
+standardowym wektorem normalnym, więc kwadrat normy
+rzutu ma rozkład $\chi^2_{m-p+1}$.
+Dla $V\sim\chi^2_d$ po pomnożeniu gęstości przez $v^{-1}$
+i całkowaniu po $(0,\infty)$ względem $\lambda_1$
+otrzymujemy dla $d>2$
+\[
+ \E V^{-1}=\frac{\int_0^\infty v^{d/2-2}e^{-v/2}
+ \,\dd\lambda_1(v)}{2^{d/2}\Gamma(d/2)}
+ =\frac1{d-2}.
+\]
+Przy $d\le2$ całka rozbiega się w zerze.
+Przez niezmienniczość względem permutacji wszystkie
+współrzędne diagonalne mają ten sam rozkład.
+Gdy są całkowalne, elementy pozadiagonalne też są
+całkowalne, bo z dodatniej określoności
+$|(W_0^{-1})_{ij}|\le
+\sqrt{(W_0^{-1})_{ii}(W_0^{-1})_{jj}}$.
+Niezmienniczość względem zmiany znaku jednej osi
+daje zerowe wartości oczekiwane elementów pozadiagonalnych.
+Stąd $\E W_0^{-1}=I_p/(m-p-1)$.
+Przejście $W=\Sigma^{1/2}W_0\Sigma^{1/2}$ daje wynik.
+\end{proof}
 
 \begin{twierdzenie}[Dokładny rozkład macierzy $H,E$ pod hipotezą zerową]\label{thm:wishart-he}
 W warunkach definicji~\ref{def:manova-he}, pod $H_0$ macierze $H$ i $E$ są niezależne oraz
@@ -66,7 +280,36 @@ W warunkach definicji~\ref{def:manova-he}, pod $H_0$ macierze $H$ i $E$ są niez
 \]
 \end{twierdzenie}
 \begin{proof}
-Macierze $Q=P_F-P_R$ i $R=I-P_F$ są rzutami ortogonalnymi o rzędach $q$ i $\nu$ oraz $QR=0$. Wybierzmy ortonormalne bazy ich obrazów i dopełnijmy je do bazy $\R^n$. Lewostronne pomnożenie $U$ przez otrzymaną macierz ortogonalną nie zmienia jego rozkładu: po transformacji wiersze wciąż są niezależne o rozkładzie $\Normal_p(0,\Sigma)$. Pod $H_0$ mamy $Q\mu=R\mu=0$. Zatem $Y^\top QY$ i $Y^\top RY$ są sumami iloczynów odpowiednio $q$ i $\nu$ \emph{rozłącznych} podrodzin niezależnych normalnych wierszy. Definicja~\ref{def:wishart-manova} daje oba rozkłady i niezależność.
+Macierze $Q=P_F-P_R$ i $R=I-P_F$ są rzutami ortogonalnymi o rzędach $q$ i $\nu$ oraz $QR=0$. Wybierzmy ortonormalne bazy ich obrazów i dopełnijmy je do bazy $\R^n$. Lewostronne pomnożenie $U$ przez otrzymaną macierz
+ortogonalną $O$ nie zmienia jego rozkładu:
+wiersze $OU$ są wspólnie normalne jako liniowe
+odwzorowanie wspólnie normalnego wektora wszystkich
+wierszy; ich kowariancje wynoszą
+$\Cov((OU)_{i\cdot},(OU)_{j\cdot})
+=\sum_l O_{il}O_{jl}\Sigma=\delta_{ij}\Sigma$,
+a średnie są zerowe. Funkcja charakterystyczna
+tego wektora normalnego faktoryzuje się zatem względem
+wierszy, co daje niezależność. Pod $H_0$ mamy $Q\mu=R\mu=0$. Zatem $Y^\top QY$ i $Y^\top RY$ są sumami iloczynów odpowiednio $q$ i $\nu$ \emph{rozłącznych} podrodzin niezależnych normalnych wierszy. Definicja~\ref{def:wishart-manova} daje oba rozkłady i niezależność.
+\end{proof}
+
+\begin{wniosek}[Niezależność estymatora MNK i reszt]
+W modelu~\ref{def:multivariate-linear} estymator
+$\widehat B$ jest niezależny od $E$, a
+$E\sim W_p(\Sigma,n-r)$. W szczególności
+$E/(n-r)$ jest nieobciążonym estymatorem $\Sigma$.
+\end{wniosek}
+\begin{proof}
+Niech $O$ będzie ortogonalną macierzą, której pierwsze
+$r$ wierszy to ortonormalna baza przestrzeni kolumn $X$,
+a pozostałe tworzą bazę dopełnienia ortogonalnego.
+Rozkład $OU$ jest rozkładem niezależnych wierszy
+normalnych, jak w poprzednim dowodzie.
+Ponieważ $(X^\top X)^{-1}X^\top U$ zależy tylko
+od rzutu $P_XU$, estymator $\widehat B$ jest funkcją
+pierwszych $r$ wierszy $OU$. Macierz $E$ zależy tylko
+od pozostałych $n-r$ i jest sumą ich iloczynów zewnętrznych.
+Niezależność i rozkład wynikają z tej reprezentacji,
+a wzór na średnią Wisharta daje nieobciążoność.
 \end{proof}
 
 \begin{uwaga}[Co znaczy dokładność?]
@@ -75,7 +318,7 @@ Twierdzenie dotyczy stałego, z góry określonego projektu i wspólnej macierzy
 
 \section{Cztery klasyczne statystyki wielowymiarowe}
 \begin{definicja}[Pierwiastki charakterystyczne MANOVA]\label{def:manova-roots}
-Niech $H,E\in\R^{p\times p}$ będą symetryczne nieujemnie określone, a $E$ dodatnio określona. Niech $\lambda_1\ge\cdots\ge\lambda_p\ge0$ będą wartościami własnymi macierzy symetrycznej $E^{-1/2}HE^{-1/2}$. Definiujemy
+Niech $H,E\in\R^{p\times p}$ będą symetryczne dodatnio półokreślone, a $E$ dodatnio określona. Niech $\lambda_1\ge\cdots\ge\lambda_p\ge0$ będą wartościami własnymi macierzy symetrycznej $E^{-1/2}HE^{-1/2}$. Definiujemy
 \[
  \Lambda_{\mathrm W}=\frac{\det E}{\det(E+H)},\quad
  V_{\mathrm P}=\operatorname{tr}((E+H)^{-1}H),\quad
@@ -98,11 +341,153 @@ Jeżeli jednocześnie przekształcimy wszystkie wyniki za pomocą odwracalnej ma
 Zapiszmy $S=E^{-1/2}HE^{-1/2}$. Wówczas $\det(E+H)=\det E\det(I+S)$, a cykliczność śladu daje $\operatorname{tr}(E^{-1}H)=\operatorname{tr}S$ oraz $\operatorname{tr}((E+H)^{-1}H)=\operatorname{tr}((I+S)^{-1}S)$. Diagonalizacja symetrycznej macierzy $S$ prowadzi do wzorów. Przy zmianie $E\mapsto A^\top EA$, $H\mapsto A^\top HA$ wielomian $\det(H-tE)$ mnoży się przez $(\det A)^2$, więc jego pierwiastki, równe $\lambda_j$, nie zmieniają się.
 \end{proof}
 
-\begin{twierdzenie}[Wilks jako iloraz największych wiarygodności]\label{thm:wilks-lrt-manova}
+\begin{twierdzenie}[Lambda Wilksa jako iloraz największych wiarygodności]\label{thm:wilks-lrt-manova}
 Niech model wielowymiarowy będzie normalny jak w definicji~\ref{def:manova-he}, niech $\nu\ge p$ i niech porównywane podprzestrzenie są ustalone. Maksymalizując wiarygodność względem macierzy średnich w obu modelach i dodatnio określonej $\Sigma$, otrzymujemy iloraz największych wiarygodności modelu ograniczonego i pełnego równy $\Lambda_{\mathrm W}^{n/2}$.
 \end{twierdzenie}
 \begin{proof}
-Dla zadanej macierzy średnich $M$ logarytm wiarygodności, z pominięciem stałej, to $-\frac n2\log\det\Sigma-\frac12\operatorname{tr}(\Sigma^{-1}(Y-M)^\top(Y-M))$. Dla ustalonej $\Sigma$ najlepsza macierz $M$ jest rzutem $P_RY$ albo $P_FY$. Odpowiednie macierze reszt to $E+H$ i $E$. Dla dowolnej dodatnio określonej macierzy reszt $S$ maksimum po $\Sigma$ osiąga się przy $\widehat\Sigma=S/n$, ponieważ dla $A=\Sigma^{-1/2}(S/n)\Sigma^{-1/2}$ nierówność $\operatorname{tr}A-\log\det A\ge p$ zachodzi po diagonalizacji. Zostaje czynnik proporcjonalny do $(\det S)^{-n/2}$. Zatem stosunek wynosi $(\det E/\det(E+H))^{n/2}$.
+Dla zadanej macierzy średnich $M$ logarytm wiarygodności, z pominięciem stałej, to $-\frac n2\log\det\Sigma-\frac12\operatorname{tr}(\Sigma^{-1}(Y-M)^\top(Y-M))$. Dla ustalonej $\Sigma$ i podprzestrzeni $M_*$ z rzutem
+$P_*$ piszemy $Y-M=(I-P_*)Y+(P_*Y-M)$.
+Kolumny obu składników są wzajemnie ortogonalne, więc
+macierz reszt jest sumą macierzy reszt przy $P_*Y$
+i dodatnio półokreślonej macierzy
+$(P_*Y-M)^\top(P_*Y-M)$.
+Ślad tego drugiego składnika pomnożonego przez
+$\Sigma^{-1}$ jest nieujemny i zeruje się tylko gdy
+$M=P_*Y$ (jest to kwadrat normy Frobeniusa
+$(P_*Y-M)\Sigma^{-1/2}$).
+Zatem $P_RY$ i $P_FY$ są jedynymi maksimami po macierzy
+średnich w odpowiednich modelach. Odpowiednie macierze reszt to $E+H$ i $E$. Dla dowolnej dodatnio określonej macierzy reszt $S$ maksimum po $\Sigma$ osiąga się przy $\widehat\Sigma=S/n$, ponieważ dla $A=\Sigma^{-1/2}(S/n)\Sigma^{-1/2}$ logarytm wiarygodności (bez stałej) to $-\frac n2\log\det(S/n)-\frac n2(\operatorname{tr}A-\log\det A)$; nierówność $\operatorname{tr}A-\log\det A\ge p$
+zachodzi po diagonalizacji: dla każdej dodatniej
+wartości własnej $t$ funkcja $t-\log t$ ma
+minimum równe jeden przy $t=1$ (pochodna $1-1/t$
+zmienia znak z ujemnego na dodatni). Równość
+w nierówności macierzowej zachodzi dokładnie dla
+$A=I_p$, czyli $\Sigma=S/n$. Zostaje czynnik proporcjonalny do $(\det S)^{-n/2}$. Zatem stosunek wynosi $(\det E/\det(E+H))^{n/2}$.
+\end{proof}
+
+\begin{twierdzenie}[Dokładna reprezentacja rozkładu lambdy Wilksa]
+\label{thm:rp4-29-wilks-beta}
+Pod hipotezą zerową w modelu~\ref{def:manova-he},
+dla $\nu\ge p$, $q\ge1$, zachodzi
+\[
+ \Lambda_{\mathrm W}\stackrel d=
+ \prod_{j=1}^p B_j,\qquad
+ B_j\sim\operatorname{Beta}((\nu-j+1)/2,q/2)
+\]
+dla niezależnych zmiennych $B_j$.
+\end{twierdzenie}
+\begin{proof}
+Kongruencja przez $\Sigma^{-1/2}$ zachowuje
+statystykę i sprowadza problem do $\Sigma=I_p$.
+Niech $A\in\R^{\nu\times p}$ i $B\in\R^{q\times p}$
+mają niezależne standardowe elementy normalne
+i będą niezależne. Wtedy $E=A^\top A$, $H=B^\top B$
+mają wymagane rozkłady. Niech
+$C=\begin{pmatrix}A\\B\end{pmatrix}$ oraz
+$c_j=(a_j,b_j)$ będzie jego $j$-tą kolumną.
+Warunkowo względem pierwszych $j-1$ kolumn $C$
+zdefiniujmy podprzestrzenie $U_j,V_j\subset\R^{\nu+q}$:
+\[
+ U_j=\{(u,0):u\perp a_i,\ i<j\},\qquad
+ V_j=\{v:v\perp c_i,\ i<j\}.
+\]
+Ponieważ $(u,0)^\top c_i=u^\top a_i$, mamy
+$U_j\subset V_j$. Prawie na pewno
+$\dim U_j=\nu-j+1$, $\dim V_j=\nu+q-j+1$
+z pełnej rangi poprzednich kolumn.
+Niech $P_{U_j},P_{V_j}$ będą rzutami ortogonalnymi.
+Rzut $P_{V_j}-P_{U_j}$ jest rzutem rzędu $q$
+ortogonalnym do $P_{U_j}$.
+Warunkowo względem poprzednich kolumn $c_j$ jest
+standardowym wektorem normalnym niezależnym od nich.
+Zatem zmienne
+\[
+ X_j=\|P_{U_j}c_j\|_2^2,\qquad
+ Y_j=\|(P_{V_j}-P_{U_j})c_j\|_2^2
+\]
+są warunkowo niezależne i mają rozkłady odpowiednio
+$\chi^2_{\nu-j+1}$ oraz $\chi^2_q$.
+Rozkład tej pary nie zależy od poprzednich kolumn,
+a więc pary są wspólnie niezależne (kolejne warunkowanie).
+Z rozkładu Grama--Schmidta w dowodzie
+twierdzenia~\ref{thm:rp4-29-bartlett} wynika
+$\det(A^\top A)=\prod_j X_j$ oraz
+$\det(C^\top C)=\prod_j(X_j+Y_j)$, ponieważ są
+to kwadraty norm kolejnych reszt ortogonalnych.
+Dla niezależnych chi-kwadrat o liczbach stopni swobody
+$d_1,d_2$ iloraz $X/(X+Y)$ ma rozkład
+$\operatorname{Beta}(d_1/2,d_2/2)$.
+Istotnie, przy podstawieniu $b=X/(X+Y)$, $t=X+Y$
+moduł wyznacznika Jacobiego zmiany $(b,t)\mapsto(X,Y)$ wynosi $t$;
+iloczyn gęstości gamma przekształca się w funkcję
+proporcjonalną do
+$b^{d_1/2-1}(1-b)^{d_2/2-1}t^{(d_1+d_2)/2-1}e^{-t/2}$
+na $(0,1)\times(0,\infty)$. Po normalizacji jest to
+iloczyn gęstości beta i gamma. Zastosowanie do
+niezależnych par $(X_j,Y_j)$ daje tezę.
+\end{proof}
+
+\begin{wniosek}[Granica ilorazu wiarygodności przy ustalonych wymiarach]
+Jeśli $p,q$ są ustalone, $\nu=n-r_F\to\infty$
+i $\nu/n\to1$, to pod hipotezą zerową
+$-n\log\Lambda_{\mathrm W}\Rightarrow\chi^2_{pq}$.
+\end{wniosek}
+\begin{proof}
+Po wybieleniu $\Sigma$ mamy niezależne $H\sim W_p(I_p,q)$
+o rozkładzie niezależnym od $n$ oraz
+$E\sim W_p(I_p,\nu)$, więc $E/\nu\to I_p$
+w prawdopodobieństwie z prawa wielkich liczb dla
+każdej współrzędnej. Przy ustalonym $p$ oznacza to
+zbieżność w normie macierzy.
+Odwzorowanie dodatnio określonej macierzy na
+jej odwrotność jest ciągłe w $I_p$.
+Stąd $\|(E/\nu)^{-1}\|=O_\Prob(1)$,
+$\|H\|=O_\Prob(1)$ i
+$\lambda_{\max}(E^{-1/2}HE^{-1/2})=O_\Prob(1/\nu)$.
+Z rozwinięcia $\log(1+t)=t+O(t^2)$
+jednostajnego dla $0\le t\le1/2$ i skończonego $p$
+wynika
+\[
+ -\nu\log\Lambda_{\mathrm W}
+ =\nu\sum_j\lambda_j+o_\Prob(1)
+ =\operatorname{tr}((E/\nu)^{-1}H)+o_\Prob(1)
+ =\operatorname{tr}H+o_\Prob(1).
+\]
+Ostatni ślad ma dokładny rozkład $\chi^2_{pq}$,
+gdyż jest sumą kwadratów $pq$ niezależnych
+standardowych zmiennych normalnych. Z warunku
+$n/\nu\to1$ oraz twierdzenia Slutsky'ego wynika teza.
+\end{proof}
+
+\begin{stwierdzenie}[Dokładna kalibracja Monte Carlo czterech statystyk]
+Pod hipotezą zerową dla ustalonych $p,q,\nu$ rozkłady
+lambdy Wilksa, śladów Pillaia i Hotellinga--Lawleya
+oraz największego pierwiastka Roya zależą tylko
+od tych trzech liczb, a nie od $\Sigma$.
+Generując $B$ niezależnych par macierzy
+$H^*\sim W_p(I_p,q)$ i $E^*\sim W_p(I_p,\nu)$,
+niezależnych od danych, otrzymujemy poprawną
+wartość p
+\[
+ p_{MC}=\frac{1+\sum_{b=1}^B
+ \ind{\{T_b^*\ge T_{obs}\}}}{B+1},
+\]
+gdzie $T$ to dowolny z trzech rosnących statystyk
+lub $-\log\Lambda_{\mathrm W}$.
+\end{stwierdzenie}
+\begin{proof}
+Twierdzenie o rozkładach $H,E$ i kongruencja
+$\Sigma^{-1/2}$ pokazują, że rozkład żadnej ze
+statystyk nie zależy od $\Sigma$.
+Obserwowana statystyka i $B$ niezależnych
+symulowanych mają zatem wspólny rozkład
+i są niezależne pod hipotezą zerową, więc są wymienne.
+Po pomocniczym losowym rozstrzygnięciu remisów
+ranga obserwowanej wartości w porządku malejącym
+jest jednostajna na $\{1,\ldots,B+1\}$,
+zaś licznik $p_{MC}$ jest nie mniejszy od tej rangi.
+Daje to $\Prob_{H_0}(p_{MC}\le\alpha)
+\le\lfloor\alpha(B+1)\rfloor/(B+1)\le\alpha$.
 \end{proof}
 
 \begin{uwaga}[Kalibracja wartości p]
@@ -110,7 +495,7 @@ Dla wielu wymiarów i wielu niezależnych kontrastów $\Lambda_{\mathrm W}$, $V_
 \end{uwaga}
 
 \section{Dwie grupy i dokładny test Hotellinga}
-\begin{twierdzenie}[Dwuprobkowy test $T^2$ Hotellinga]\label{thm:hotelling-two-sample}
+\begin{twierdzenie}[Test dwóch prób $T^2$ Hotellinga]\label{thm:hotelling-two-sample}
 Niech $p\ge1$, $n_0,n_1\ge2$, $N=n_0+n_1>p+1$. Niech $Y_{gi}$, $g\in\{0,1\}$, $1\le i\le n_g$, będą niezależne, $Y_{gi}\sim\Normal_p(\mu_g,\Sigma)$, z tą samą dodatnio określoną $\Sigma$. Niech $S_p$ będzie wspólną, nieobciążoną macierzą kowariancji
 \[
  S_p=\frac{\sum_{g=0}^1\sum_{i=1}^{n_g}(Y_{gi}-\bar Y_g)(Y_{gi}-\bar Y_g)^\top}{N-2}.
@@ -121,37 +506,170 @@ Przy $H_0:\mu_0=\mu_1$ statystyka $T^2=\frac{n_0n_1}{N}(\bar Y_1-\bar Y_0)^\top 
 \]
 \end{twierdzenie}
 \begin{proof}
-Niech $\nu=N-2$ i $z=\sqrt{n_0n_1/N}\,\Sigma^{-1/2}(\bar Y_1-\bar Y_0)$. Pod hipotezą zerową $z\sim\Normal_p(0,I)$, natomiast $W=\Sigma^{-1/2}(\nu S_p)\Sigma^{-1/2}\sim W_p(I,\nu)$. Z twierdzenia~\ref{thm:wishart-he} oraz niezależności normalnej średniej od reszt mamy $z\perp W$. Aby ustalić rozkład $z^\top W^{-1}z$, dla $z\ne0$ obróćmy układ współrzędnych tak, by pierwszy wektor osiowy był równy $z/\|z\|$. Dzięki ortogonalnej niezmienniczości $W$ rozkład elementu $(W^{-1})_{11}$ nie zależy od obrotu. Zapisując $W=A^\top A$ dla macierzy $A\in\R^{\nu\times p}$ o niezależnych standardowych elementach normalnych i stosując wzór na odwrotność macierzy blokowej, otrzymujemy
-\[
- (W^{-1})_{11}^{-1}=a_1^\top(I-P_{A_2})a_1\sim\chi^2_{\nu-p+1},
-\]
-gdzie $a_1$ jest pierwszą kolumną $A$, $A_2$ zawiera pozostałe kolumny, a $P_{A_2}$ rzutuje na ich rozpiętość (ma ona niemal na pewno wymiar $p-1$). Ponieważ $\|z\|^2\sim\chi^2_p$ jest niezależne od $W$, mamy $z^\top W^{-1}z\stackrel d=\chi_p^2/\chi_{\nu-p+1}^2$ z niezależnymi licznikami. Ponieważ $T^2=\nu z^\top W^{-1}z$, otrzymujemy zadany rozkład $F$.
+Niech $\nu=N-2$ i $z=\sqrt{n_0n_1/N}\,\Sigma^{-1/2}(\bar Y_1-\bar Y_0)$. Pod hipotezą zerową $z\sim\Normal_p(0,I)$, natomiast $W=\Sigma^{-1/2}(\nu S_p)\Sigma^{-1/2}\sim W_p(I,\nu)$. Z twierdzenia~\ref{thm:wishart-he} oraz niezależności normalnej średniej od reszt wynika niezależność $z$ i $W$. Dla każdego ustalonego $z\ne0$ wybieramy macierz
+ortogonalną kierującą pierwszy wektor bazy na
+$z/\|z\|_2$. Rozkład $W$ jest niezmienniczy
+względem kongruencji ortogonalnej, więc warunkowo
+względem $z$ iloraz $z^\top W^{-1}z/\|z\|_2^2$
+ma rozkład $(W^{-1})_{11}$, niezależny od wartości $z$.
+Poprzedni dowód dopełnienia Schura w
+wniosku~\ref{cor:rp4-29-inverse} daje
+$((W^{-1})_{11})^{-1}\sim\chi^2_{\nu-p+1}$,
+także dla $p=1$. Zatem odwrotność tego ilorazu
+jest niezależna od $z$ (warunkowy rozkład jest stały).
+Ponieważ $\|z\|_2^2\sim\chi^2_p$, otrzymujemy
+$z^\top W^{-1}z\stackrel d=\chi^2_p/\chi^2_{\nu-p+1}$
+z niezależnym licznikiem i mianownikiem. Wreszcie
+$T^2=\nu z^\top W^{-1}z$, z czego wynika podany
+rozkład $F$.
 \end{proof}
 
 \begin{wniosek}[Jeden kontrast grupowy]\label{cor:manova-rankone}
-W warunkach definicji~\ref{def:manova-he}, jeśli $q=1$ i $\nu\ge p$, wszystkie niezerowe pierwiastki charakterystyczne sprowadzają się do jednego $\lambda$. Wówczas $\Lambda_{\mathrm W}=(1+\lambda)^{-1}$, $V_{\mathrm P}=\lambda/(1+\lambda)$, $T_{\mathrm{HL}}=\Theta_{\mathrm R}=\lambda$ i statystyka $\frac{\nu-p+1}{p}\lambda$ ma pod $H_0$ rozkład $F_{p,\nu-p+1}$.
+W warunkach definicji~\ref{def:manova-he}, jeśli $q=1$ i $\nu\ge p$, co najwyżej jeden pierwiastek charakterystyczny $\lambda$ jest niezerowy. Wówczas $\Lambda_{\mathrm W}=(1+\lambda)^{-1}$, $V_{\mathrm P}=\lambda/(1+\lambda)$, $T_{\mathrm{HL}}=\Theta_{\mathrm R}=\lambda$ i statystyka $\frac{\nu-p+1}{p}\lambda$ ma pod $H_0$ rozkład $F_{p,\nu-p+1}$.
 \end{wniosek}
 \begin{proof}
-Dla $q=1$ macierz $H$ ma rząd co najwyżej jeden, stąd tożsamości spektralne. Rozkład wynika z dowodu twierdzenia~\ref{thm:hotelling-two-sample}, którego argument wykorzystuje jedynie niezależny standardowy wektor normalny i macierz Wisharta o $\nu$ stopniach swobody, a nie szczególną postać macierzy wskaźników grup.
+Dla $q=1$ macierz $H$ ma rząd co najwyżej jeden, stąd identyczności spektralne. Rozkład wynika z dowodu twierdzenia~\ref{thm:hotelling-two-sample}, którego argument wykorzystuje jedynie niezależny standardowy wektor normalny i macierz Wisharta o $\nu$ stopniach swobody, a nie szczególną postać macierzy wskaźników grup.
 \end{proof}
 
-\begin{zadanie}[Hotelling a oddzielne testy dwóch wyników]
+\begin{twierdzenie}[Test pojedynczej próby Hotellinga i elipsoida ufności]
+Niech $Y_1,\ldots,Y_n$ będą niezależnymi wektorami
+o rozkładzie $\Normal_p(\mu,\Sigma)$,
+$\Sigma$ dodatnio określona i $n>p$. Niech
+$S=(n-1)^{-1}\sum_i(Y_i-\bar Y)(Y_i-\bar Y)^\top$.
+Pod $H_0:\mu=\mu_0$ zachodzi
+\[
+ \frac{n-p}{p(n-1)}
+ n(\bar Y-\mu_0)^\top S^{-1}(\bar Y-\mu_0)
+ \sim F_{p,n-p}.
+\]
+Dla kwantyla $f_{1-\alpha}$ tego rozkładu $F$
+zbiór
+\[
+ C=\{u\in\R^p:
+ n(\bar Y-u)^\top S^{-1}(\bar Y-u)
+ \le K\},\qquad K=\frac{p(n-1)}{n-p}f_{1-\alpha},
+\]
+jest elipsoidą ufności o dokładnym pokryciu $1-\alpha$.
+Równocześnie dla każdego $a\in\R^p$
+\[
+ |a^\top(\bar Y-\mu)|\le
+ \sqrt{K a^\top Sa/n}
+\]
+z tym samym prawdopodobieństwem.
+\end{twierdzenie}
+\begin{proof}
+Wielowymiarowy model tylko z wyrazem wolnym ma
+macierz projektu $\mathbf1\in\R^{n\times1}$.
+Z wniosku o niezależności MNK i reszt mamy
+$(n-1)S\sim W_p(\Sigma,n-1)$ niezależnie od $\bar Y$.
+Pod $H_0$ wektor $\sqrt n\Sigma^{-1/2}(\bar Y-\mu_0)$
+jest standardowym normalnym. Powtarzamy dokładnie
+argument z dowodu testu Hotellinga dla dwóch prób
+z $\nu=n-1$ zamiast $N-2$. To daje rozkład.
+Odwrócenie testu dla $\mu_0=u$ daje $C$, a z
+dodatniej określoności $S$ jest to elipsoida.
+Cauchy'ego--Schwarza dla $S^{1/2}a$ i
+$S^{-1/2}(\bar Y-\mu)$ daje wszystkie podane
+nierówności na zdarzeniu $\mu\in C$.
+Odwrotnie, jeśli zachodzą dla każdego $a$,
+można wybrać $a=S^{-1}(\bar Y-\mu)$; podstawienie
+daje nierówność kwadratowej formy definiującej $C$
+(jeśli $\bar Y=\mu$, jest ona automatyczna).
+Zdarzenia są więc równoważne.
+\end{proof}
+
+\begin{wniosek}[Kierunek o maksymalnym stosunku sygnału do szumu]
+Dla każdego wektora różnic średnich $d\in\R^p$
+i dodatnio określonej macierzy $S$ zachodzi
+\[
+ \sup_{a\ne0}\frac{(a^\top d)^2}{a^\top Sa}
+ =d^\top S^{-1}d.
+\]
+Jeśli $d\ne0$, maksymalizujący kierunek to
+$a$ proporcjonalny do $S^{-1}d$.
+\end{wniosek}
+\begin{proof}
+Licznik to kwadrat iloczynu skalarnego
+$\langle S^{1/2}a,S^{-1/2}d\rangle$.
+Nierówność Cauchy'ego--Schwarza daje ograniczenie
+przez $a^\top Sa\cdot d^\top S^{-1}d$,
+a równość zachodzi dokładnie przy proporcjonalności
+obu wektorów (dla $d=0$ wszystkie wartości są zerowe).
+To uzasadnia maksymalizujący kierunek, lecz nie wolno
+kalibrować po jego adaptacyjnym wyborze zwykłego
+jednowymiarowego testu $t$; właściwy rozkład uwzględnia
+maksymalizację, jak w statystyce Hotellinga.
+\end{proof}
+
+\begin{przyklad}[Test Hotellinga a oddzielne testy dwóch wyników]
 Dla dwóch niezależnych grup po $10$ osób zmierzono dwa wyniki. Załóżmy poprawny model normalny o wspólnej kowariancji i przyjmijmy zaobserwowaną różnicę średnich $\bar Y_1-\bar Y_0=(1,1)^\top$ oraz połączoną macierz kowariancji
 $S_p=\begin{pmatrix}1&0{,}4\\0{,}4&1\end{pmatrix}$.
-Wyznacz statystykę testu globalnego i porównaj decyzję z oddzielnymi testami t przy poziomie $0{,}05$.\par
+Wyznaczymy statystykę testu globalnego i porównamy decyzję z oddzielnymi testami t przy poziomie $0{,}05$.\par
 \emph{Rozwiązanie.} Mamy $N=20$, $p=2$, $S_p^{-1}(1,1)^\top=(1/1{,}4)(1,1)^\top$, zatem $T^2=5\cdot 2/1{,}4=50/7\approx7{,}143$. Dokładna statystyka $F=\frac{17}{36}T^2\approx3{,}373$ ma pod $H_0$ rozkład $F_{2,17}$, co daje wartość p około $0{,}0584$. Test globalny nie odrzuca na poziomie $0{,}05$. Każdy osobny test t ma natomiast statystykę $1/\sqrt{1/10+1/10}\approx2{,}236$ i dwustronną wartość p około $0{,}0382$. To nie jest sprzeczność: hipotezy i statystyki są różne, a dwie nieskorygowane wartości p nie zapewniają kontroli błędu rodzinnego na poziomie $0{,}05$. Wniosek o konkretnych wynikach wymaga zaplanowanych kontrastów i uwzględnienia wielokrotności.
-\end{zadanie}
+\end{przyklad}
 
 \section{MANCOVA: korekta o kowarianty, kontrasty i interpretacja}
 W MANCOVA dodajemy do macierzy $X$ kolumny zmiennych objaśniających mierzonych przed interwencją. Na przykład dla trzech grup i wieku $x_i$ porównujemy modele $M_R$ i $M_F$, gdzie do obu należy wyraz wolny oraz wiek, a tylko do pełnego należą dwa wskaźniki grup. Wówczas $q=2$ i test dotyczy \emph{łącznie wszystkich $p$ wyników}. Gdy nachylenie względem wieku różni się między grupami, należy modelować interakcję grupa$\times$wiek; wspólny współczynnik nie wynika z samej nazwy ANCOVA.
 
 \begin{stwierdzenie}[Korekta o kowarianty jako test częściowy]\label{prop:mancova-adjusted}
-Niech $Z\in\R^{n\times s}$ ma pełną rangę i zawiera wyraz wolny oraz kowarianty, a $G\in\R^{n\times q}$ koduje porównywane grupy. Jeśli $X_F=[Z\ G]$ ma pełną rangę, to w wielowymiarowym modelu liniowym $Y=X_FB+U$ test hipotezy, że wszystkie współczynniki odpowiadające kolumnom $G$ są zerowe, można przeprowadzić przez parę
+Niech $Z\in\R^{n\times s}$ ma pełną rangę i zawiera wyraz wolny oraz kowarianty, a $G\in\R^{n\times q}$ koduje porównywane grupy. Jeśli $X_F=[Z\ G]$ ma pełną rangę i $n-s-q\ge p$, to w wielowymiarowym modelu liniowym $Y=X_FB+U$ test hipotezy, że wszystkie współczynniki odpowiadające kolumnom $G$ są zerowe, można przeprowadzić przez parę
 $E=Y^\top(I-P_{X_F})Y$, $H=Y^\top(P_{X_F}-P_Z)Y$.
 \end{stwierdzenie}
 \begin{proof}
 Hipoteza ustala, że kolumny średniej $\E Y$ leżą w $\operatorname{im}Z$. Model pełny dopuszcza całą przestrzeń $\operatorname{im}X_F$. Podprzestrzenie są zagnieżdżone, więc bezpośrednio stosujemy definicję~\ref{def:manova-he}.
 \end{proof}
+
+\begin{twierdzenie}[Wielowymiarowe hipotezy o kontrastach współczynników i odpowiedzi]
+W modelu~\ref{def:multivariate-linear} niech
+$C\in\R^{q\times r}$ ma pełną rangę wierszową $q\le r$,
+$D\in\R^{p\times d}$ pełną rangę kolumnową $d\le p$,
+a $L\in\R^{q\times d}$ będzie ustaloną macierzą.
+Przy hipotezie $H_0:CBD=L$ i $\nu=n-r\ge d$,
+po oznaczeniu $K=C(X^\top X)^{-1}C^\top$ i
+$R=C\widehat B D-L$, macierze
+\[
+ H_C=R^\top K^{-1}R,\qquad E_D=D^\top E D
+\]
+są niezależne, o rozkładach odpowiednio
+$W_d(D^\top\Sigma D,q)$ i
+$W_d(D^\top\Sigma D,\nu)$.
+W szczególności statystyki MANOVA stosują się
+z parametrami $d,q,\nu$ do tej hipotezy.
+\end{twierdzenie}
+\begin{proof}
+Macierz $X^\top X$ jest dodatnio określona.
+Dla $t\ne0$ wektor $C^\top t$ jest niezerowy
+przez pełną rangę wierszową, więc $t^\top Kt>0$
+i $K^{-1/2}$ istnieje. Niech
+$A=K^{-1/2}C(X^\top X)^{-1}X^\top$.
+Wtedy
+\[
+ AA^\top=K^{-1/2}C(X^\top X)^{-1}C^\top K^{-1/2}=I_q.
+\]
+Ponadto wiersze $A$ należą do przestrzeni kolumn $X$
+po utożsamieniu wiersza z wektorem w $\R^n$;
+$A(I-P_X)=0$. Zatem pod $H_0$
+$K^{-1/2}R=AUD$.
+Jego wiersze są wspólnie normalne,
+o średnich zero i wzajemnych kowariancjach
+$\delta_{ij}D^\top\Sigma D$ z $AA^\top=I_q$.
+Są więc niezależne o wspólnym rozkładzie normalnym
+w wymiarze $d$, a suma ich iloczynów zewnętrznych
+jest $H_C$. Macierz $E_D$ jest Wishartem na podstawie
+wniosku o MNK i resztach, a $D^\top\Sigma D$
+jest dodatnio określona przez pełną rangę $D$.
+Wierszowa przestrzeń $A$ leży w $\operatorname{im}P_X$,
+natomiast reszty w dopełnieniu ortogonalnym.
+Normalność i ortogonalność dają niezależność
+wektorów $AUD$ i $(I-P_X)U D$; a więc również
+niezależność $H_C$ i $E_D$.
+\end{proof}
+Gdy $q=1$, twierdzenie o jednego kontrastu daje dokładny test $F$
+także dla pojedynczego kontrastu współczynników po
+uwzględnieniu kowariant.
+Dla $d=1$ statystyka sprowadza się do zwykłego
+wielokrotnego testu liniowych ograniczeń modelu
+jednowymiarowego z rozdziału~\ref{ch:linear-regression}.
 
 \begin{uwaga}[Kiedy MANOVA/MANCOVA nie są dobrym wyborem?]
 Model wymaga sensownej wspólnej analizy kilku wyników i odpowiedniego stosunku liczby niezależnych jednostek do $p$. Silna kolinearność wyników, duże $p$, bardzo nierówne macierze kowariancji między grupami i obserwacje odstające mogą zniszczyć stabilność wyników. Przy pojedynczym głównym wyniku lepiej zwykle z góry zdefiniować ten wynik niż sztucznie mnożyć wskaźniki. Przy wielu interpretowanych później testach jednowymiarowych należy kontrolować wielokrotność i wyraźnie odróżniać \emph{test globalny} od konkretnych kontrastów. Jeśli wyniki mają odmienne skale lub typy (np. ciągły wynik i liczba zdarzeń), wspólny model normalny może być nieadekwatny.
@@ -172,10 +690,9 @@ Wiele wyników o różnych typach & Odpowiednie GLM / modele wspólne & Rozkład
 \end{center}
 
 \section{Laboratorium: globalny test i interpretacja wyników}
-\begin{lstlisting}[language=Python,caption={Kompletny program: MANOVA, MANCOVA i pierwiastki charakterystyczne (Python, NumPy, pandas, statsmodels).}]
+\begin{lstlisting}[language=Python,caption={Kompletny program: MANOVA, MANCOVA, pierwiastki charakterystyczne i kalibracja Monte Carlo (Python, NumPy, SciPy).}]
 import numpy as np
-import pandas as pd
-from statsmodels.multivariate.manova import MANOVA
+from scipy.linalg import eigvalsh
 
 rng = np.random.default_rng(2026)
 n_per_group = 40
@@ -183,7 +700,7 @@ covariance = np.array([[1.0, 0.65, 0.35],
                        [0.65, 1.0, 0.40],
                        [0.35, 0.40, 1.0]])
 rows = []
-for group, effect in zip(("A", "B", "C"), (0.0, 0.45, 0.8)):
+for group, effect in enumerate((0.0, 0.45, 0.8)):
     for _ in range(n_per_group):
         age = rng.normal(50, 9)
         noise = rng.multivariate_normal(np.zeros(3), covariance)
@@ -192,33 +709,58 @@ for group, effect in zip(("A", "B", "C"), (0.0, 0.45, 0.8)):
         outcomes += (age - 50) * np.array([0.06, -0.04, 0.03])
         outcomes += noise
         rows.append((group, age, *outcomes))
-df = pd.DataFrame(rows, columns=["group", "age", "y1", "y2", "y3"])
+data = np.array(rows)
+group, age, Y = data[:, 0], data[:, 1], data[:, 2:]
+G = np.column_stack((group == 1, group == 2)).astype(float)
+one = np.ones(Y.shape[0])
 
+def sscp(X):
+    Q, _ = np.linalg.qr(X, mode="reduced")
+    residual = Y - Q @ (Q.T @ Y)
+    return residual.T @ residual
+
+def four_statistics(H, E):
+    # Symmetric generalized eigenproblem H v = lambda E v.
+    roots = eigvalsh(H, E)
+    if np.min(roots) < -1e-8 * max(1., np.max(abs(roots))):
+        raise ValueError("H is not positive semidefinite")
+    roots = np.maximum(roots, 0)
+    return np.array([np.sum(np.log1p(roots)),
+                     np.sum(roots/(1+roots)),
+                     np.sum(roots), np.max(roots)])
+
+def manova(Xr, Xf, B=1999):
+    E = sscp(Xf)
+    H = sscp(Xr)-E
+    observed = four_statistics(H, E)
+    q = Xf.shape[1]-Xr.shape[1]
+    nu = Y.shape[0]-Xf.shape[1]
+    p = Y.shape[1]
+    exceed = np.zeros(4, dtype=int)
+    for _ in range(B):
+        A = rng.normal(size=(nu, p))
+        C = rng.normal(size=(q, p))
+        sim = four_statistics(C.T @ C, A.T @ A)
+        exceed += sim >= observed
+    print("Wilks lambda:", np.exp(-observed[0]))
+    print("Pillai, Hotelling-Lawley, Roy:", observed[1:])
+    print("Monte Carlo p-values:", (1+exceed)/(B+1))
+
+Z = one[:, None]
 print("MANOVA without age:")
-print(MANOVA.from_formula("y1 + y2 + y3 ~ C(group)", data=df).mv_test())
+manova(Z, np.column_stack((Z, G)))
+Z = np.column_stack((one, age))
 print("MANCOVA adjusted for age:")
-print(MANOVA.from_formula("y1 + y2 + y3 ~ C(group) + age", data=df).mv_test())
-
-# E and H for testing the two added group columns after adjustment.
-Y = df[["y1", "y2", "y3"]].to_numpy()
-G = pd.get_dummies(df["group"], drop_first=True).to_numpy(dtype=float)
-Z = np.column_stack([np.ones(len(df)), df["age"].to_numpy()])
-Xfull = np.column_stack([Z, G])
-def residual_sscp(X):
-    coef = np.linalg.lstsq(X, Y, rcond=None)[0]
-    residuals = Y - X @ coef
-    return residuals.T @ residuals
-E = residual_sscp(Xfull)
-H = residual_sscp(Z) - E
-L = np.linalg.cholesky(E)
-W = np.linalg.solve(L, H)
-S = np.linalg.solve(L, W.T).T
-roots = np.clip(np.linalg.eigvalsh((S + S.T) / 2), 0, None)
-print("Wilks lambda:", np.prod(1 / (1 + roots)))
-print("Pillai trace:", np.sum(roots / (1 + roots)))
-print("Hotelling-Lawley:", roots.sum(), "Roy:", roots.max())
+manova(Z, np.column_stack((Z, G)))
 \end{lstlisting}
 
+W tej realizacji lambda Wilksa bez korekty wynosi
+około $0{,}71930$, po korekcie $0{,}71607$.
+Najmniejsza możliwa wartość p przy $B=1999$ wynosi
+$1/2000=0{,}0005$; jeśli żadna symulowana wartość
+nie jest bardziej skrajna, nie raportujemy wartości
+p równej zeru ani nie wnioskujemy o jej dokładnej
+wartości poniżej tej rozdzielczości.
 \begin{lstlisting}[language=Julia,caption={Kompletny program: macierze $H,E$ i cztery statystyki MANOVA z rozkładu próby (Julia, Random, Statistics, LinearAlgebra).}]
 using Random, Statistics, LinearAlgebra
 Random.seed!(2026)
@@ -248,10 +790,10 @@ println("Roy: ", maximum(roots))
 # For calibrated p-values use a MANOVA implementation and its stated method.
 \end{lstlisting}
 
-\begin{zadanie}[Dlaczego osobne testy nie rozstrzygają hipotezy MANOVA?]
+\begin{przyklad}[Dlaczego osobne testy nie rozstrzygają hipotezy MANOVA?]
 W badaniu dwóch metod rehabilitacji zmierzono siłę, prędkość chodu i zakres ruchu. Każdy pojedynczy test t daje wartość p większą niż $0{,}05$. Czy oznacza to, że MANOVA nie może odrzucić hipotezy zerowej?\par
 \emph{Rozwiązanie.} Nie. MANOVA bierze pod uwagę wektor średnich i jego macierz kowariancji: odpowiednia \emph{kombinacja liniowa} wyników może mieć wysoki stosunek sygnału do szumu, mimo że każda zmienna osobno daje słabą informację. Odwrotna sytuacja także jest możliwa. Test globalny nie mówi automatycznie, które współrzędne odpowiadają za różnicę; potrzebne są wcześniej zaplanowane kontrasty i analiza wielokrotności.
-\end{zadanie}
+\end{przyklad}
 
 \paragraph{Źródła do dalszej weryfikacji implementacji.}
 Opisy rozkładów i sposobów aproksymacji statystyk wielowymiarowych można zestawić z dokumentacją: \href{https://online.stat.psu.edu/stat505/Lesson08}{Penn State STAT 505, MANOVA} oraz \href{https://support.sas.com/documentation/cdl/en/statug/68162/HTML/default/statug_introreg_sect038.htm}{SAS, Multivariate Tests}. Różne programy mogą prezentować inny wariant pierwiastka Roya lub inne przybliżenia wartości p.

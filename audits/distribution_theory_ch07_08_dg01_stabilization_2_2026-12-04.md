@@ -1,0 +1,28 @@
+# DT-07–08 — drugi czysty audyt stabilizacyjny DG-01 (2026-12-04)
+
+Odczyt pełnych źródeł z 53187cf2430b310143c4e6c62985259341d343b8: DT-07 3a7c49fb086bc2ff9da2e3e8923991fc1e294087 (1481 linii), DT-08 c92fb0411d44089510be665052d4ceeb2f0da56e (934 linie). Odczyt aktualnych AGENTS, zasad DG-01/E3, notacji, planu globalnego i lokalnego. Pierwszy przebieg: 6c3a3a0 i 9c7df56. Ponowny pełny odczyt, nie wnioskowanie z samego raportu.
+
+## DT-07: 14 dowodów, 7 przykładów
+- lem:iterated-distributions21: iloraz różnicowy wszystkich pochodnych w jednym etapie, oszacowanie iteracji p_(m_T+m_S), gęstość sum iloczynów przez dwa jądra i sumy Riemanna (wspólne nośniki, diagonalizacja według p_n). Nie używa twierdzenia o jądrze Schwartza przed jego dowodem.
+- lem:convolution-transpose21, def:convolution21, thm:convolution-properties21: przedłużone działanie na funkcje gładkie, pochodne przesunięć, L-K, ciągłość etapów i LF, zwartość K i domkniętość F, ciągłość słaba-* i silna tylko przy ustalonym zwartonośnym czynniku. Przypadek pustego nośnika poprawny.
+- prop:dt-convolution-regular, ex:dt-convolution-interval: Tonelli na L×K, skończona norma na L-K, wyczerpanie całej przestrzeni i Fubini, z=x+y; długości przedziałów oraz nośnik [0,2].
+- thm:convolution-algebra21, def:translation21, ex:delta-convolution21: wspólne odcięcia, A_(T*S)=A_S A_T, trzy przypadki dwóch zwartych nośników, wspólne odcięcie dla liniowości; translacja f(.-a), znaki pochodnych delty i suma wielowskaźników.
+- thm:convolution-derivative21, ex:support-strict21: pochodna odcięcia znika w otoczeniu K, pochodne w obu argumentach i indukcja; (delta_0-delta_1)*1=0 mimo sumy nośników R.
+- thm:smoothing21, def:mollifier21: lokalnie wspólny nośnik M-K, zamiana działań na zwartym G(x,y), odbite jądro w transpozycji, zmiana zmiennych i właściwa normalizacja.
+- thm:strong-mollification21, cor:dt-mollifier-even-rate, cor:dense-test-compact21, ex:delta-smooth21: zbiory ograniczone D, wspólne L, rzędy m+1 i m+2, zerowe pierwsze momenty i czynnik 1/2, zbieżność w E' przy wspólnym zwartym nośniku; granica delty nie może być regularna.
+- rem:convolution-limits21: T_1*H nie daje spójnego rozszerzenia z dwiema tożsamościami pochodnych; w d>1 miara dodatniej półosi ma pochodną delta, oszacowanie długością rzutu; warunek nośnikowy wystarczający, nie konieczny.
+- def:dt-convolution-proper, thm:dt-convolution-proper: P_L zwarty, W ciągła, nośnik w iloczynie, różnica odcięć znika na otoczeniu nośnika, wspólne odcięcie dla całego etapu, oszacowanie Leibniza 2^m; zgodność z definicją zwartonośną, domkniętość sumy, różniczkowanie z zanikającą pochodną odcięcia.
+- thm:dt-convolution-proper-associativity: niepuste nośniki, przekroje Q_(L+z0), obrazy Q_L, właściwość na domkniętych podzbiorach, odcięcia theta_1 i theta_2 o zwartym nośniku, równość przez lokalność. ex:dt-convolution-halfline i ex:dt-convolution-nonassociative: trójkąt, jakobian, x_+; poprawność obu iteracji 0 i T_1 oraz brak właściwości trójki. rem:convolution-tvs21 rozróżnia konstrukcję i zastosowania.
+- thm:dt-test-density, thm:dt-approx-lp, ex:dt-mollification-Lp-jump: obcięcie, proste, regularność miary i odcięcia także dla F pustego; gęstość, translacje, Hölder, Tonelli i Jensen dla miary probabilistycznej; warstwy o mierze 4eps i dolna granica normy istotnego supremum 1/2.
+
+## DT-08: 9 dowodów, 6 przykładów
+- thm:dt-hypersurface-jump: lokalna skończoność miary wykresu, przypadek d=1, względna domkniętość S, lokalna całkowalność, ważona miara; Gauss na dwóch stronach, znaki normalnych, zespolone osobno, rozkład testu przez odcięcia. Nie utożsamia ważonej miary z mnożeniem dowolnej dystrybucji przez ciągłą funkcję.
+- cor:dt-interface-flux i ex:dt-interface-flux: oddzielne zerowanie regularnej dywergencji i ciągłej wagi powierzchniowej, test dodatni, bezpośredni rachunek Fubiniego, d-b i przykłady skoku stycznego.
+- cor:dt-characteristic-boundary i ex:dt-ball-boundary: minus przy normalnej zewnętrznej, Gauss dla pola testowego także bez ograniczoności G, nie jest dowodem niezależnym od Gaussa; punkt a+Re_j i osobliwość względem miary Lebesgue'a.
+- thm:dt-second-interface i cor:dt-interface-tangent-gradient: dwukrotne różniczkowanie, znak dywergencji ważonej miary, ślady C², krzywa w wykresie, skok gradientu normalny, d=1 i C.
+- prop:dt-normal-surface-order: p_1 z czynnikiem sqrt(d), skalowany test o zanikającym p_0 i stałej pochodnej normalnej, orientacja, sprzężenie b(s0), czynnik 1+|grad h|² po całkowaniu; d=1. ex:dt-flat-interface: 2delta_S, pochodna normalna delty, dokładny rząd z rzutu K. ex:dt-ball-laplacian: -2d chi_G + 2R delta_S, niezależny rachunek z Gaussa, d=1 i nieregularność.
+- prop:dt-schwartz-obstruction i prop:dt-smooth-product-obstruction: idempotent H, Leibniz i łączność; xPV=1 i xdelta=0 bez Leibniza. Różne założenia, brak wniosku o zakazie wszystkich częściowych iloczynów.
+- ex:dt-shifted-product-regularization, ex:dt-delta-square, cor:dt-no-separately-continuous-product: ustalone a, zbieżność silna, c(-2)=0, c(2)=1, Lipschitz, c(0)=1/2; dodatnia całka rho², rozbieżność co najmniej c/(2eps); jednostronne aproksymacje przy ustalonym H przeczą nawet osobnej ciągłości w obu topologiach.
+
+## Kontrola statyczna i zależności
+DT-01–06 oraz PDE-07, ME-10 i ME-14 mają bloby zgodne z pierwszym raportem. Odsyłacze zwykłe 66 i 30, etykiety 28 i 17; wszystkie cele istnieją w DT-01–08, bez duplikatów, środowiska zbilansowane. Brak zmian matematycznych i koniecznych redakcyjnych, brak nowych przykładów. Druga stabilizacja 2/2; oddzielne sceptyczne potwierdzenie wymagane. Nie uruchamiano ponownie CI/PDF.

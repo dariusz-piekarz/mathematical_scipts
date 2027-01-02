@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="pl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>DG-10: podział jedności na okręgu</title>
+<style>
+  :root { color-scheme: light; color: #172437; background: white; font: 16px system-ui, sans-serif; }
+  * { box-sizing: border-box; }
+  body { max-width: 62rem; margin: auto; padding: .65rem .8rem; }
+  h1 { margin: 0 0 .4rem; font-size: 1.18rem; }
+  p { line-height: 1.35; margin: .35rem 0; }
+  .controls { display: flex; flex-wrap: wrap; align-items: center; gap: .35rem .7rem; }
+  .controls label { display: flex; flex: 1 1 14rem; gap: .4rem; align-items: center; font-weight: 600; }
+  input { flex: 1; min-width: 4rem; accent-color: #1459b8; }
+  output { min-width: 3.2rem; }
+  button { font: inherit; font-size: .88rem; padding: .25rem .5rem; border: 1px solid #879bb7; color: #172437; border-radius: .3rem; background: #f0f6ff; cursor: pointer; }
+  #values { font-variant-numeric: tabular-nums; min-height: 2.7em; }
+  svg { display: block; width: 100%; max-height: 56vh; margin: auto; }
+  @media (max-width: 520px) { svg text { font-size: 19px; } }
+  .blue { color: #1459b8; }
+  .red { color: #a43828; }
+  .small { font-size: .9rem; }
+</style>
+</head>
+<body>
+<h1>Podział jedności na okręgu</h1>
+<p>Na osi poziomej jest kąt θ: 0° i 360° to ten sam punkt. Dwie dziedziny map, <strong class="blue">U₁</strong> i <strong class="red">U₂</strong>, pokrywają okrąg. Przesuń punkt, by porównać funkcje odcinające χ₁, χ₂ i wagi ρ₁, ρ₂.</p>
+<div class="controls">
+  <label for="angle">Kąt θ <input id="angle" type="range" min="0" max="360" step="1" value="90"><output id="angle-value" for="angle">90°</output></label>
+  <button type="button" data-angle="0">Jedna funkcja</button>
+  <button type="button" data-angle="80">Nakładanie</button>
+</div>
+<p id="values" aria-live="polite"></p>
+<svg viewBox="0 0 540 330" role="img" aria-labelledby="title description">
+  <title id="title">Dziedziny map, funkcje odcinające i znormalizowane wagi</title>
+  <desc id="description">Dwa pasy wskazują dziedziny map. Poniżej są wykresy dwóch funkcji odcinających i obu wag. Linia pozioma na wysokości jeden pokazuje sumę wag.</desc>
+  <g id="scaffold"></g><g id="curves"></g><g id="cursor"></g>
+</svg>
+<p class="small"><strong>Normalizacja:</strong> ρᵢ = χᵢ/(χ₁ + χ₂). Co najmniej jedna funkcja odcinająca jest dodatnia w każdym punkcie, więc mianownik nie znika. Nośnik każdej funkcji mieści się ściśle wewnątrz jej dziedziny mapy.</p>
+<details class="small">
+  <summary>Jak wybrano funkcje i dziedziny?</summary>
+  <p>U₁ to łuk cos θ &gt; −3/4, a U₂ to łuk cos θ &lt; 3/4.
+  Niech h(t) = exp(−1/t) dla t &gt; 0 oraz h(t) = 0 dla t ≤ 0.
+  Bierzemy χ₁(θ) = h(1/2 + cos θ) i χ₂(θ) = h(1/2 − cos θ).
+  Ich nośniki to odpowiednio cos θ ≥ −1/2 i cos θ ≤ 1/2.</p>
+</details>
+<script>
+  const blue = '#1459b8', red = '#a43828', ink = '#172437';
+  const bump = t => t > 0 ? Math.exp(-1 / t) : 0;
+  function weights(degrees) {
+    const c = Math.cos((degrees % 360) * Math.PI / 180);
+    const a = bump(.5 + c), b = bump(.5 - c);
+    return [a, b, a / (a + b), b / (a + b)];
+  }
+  const X = d => 66 + 450 * d / 360;
+  const Y = (y, row) => (row === 0 ? 175 - 160 * y : 291 - 75 * y);
+  const el = id => document.getElementById(id);
+  const fmt = new Intl.NumberFormat('pl-PL', { maximumFractionDigits: 3 });
+  const slider = el('angle');
+  const label = (x, y, text, color = ink, anchor = 'start') =>
+    '<text x="' + x + '" y="' + y + '" fill="' + color + '" font-size="16" text-anchor="' + anchor + '">' + text + '</text>';
+  const line = (x, y, u, v, color, width = 1, dash = '') =>
+    '<line x1="' + x + '" y1="' + y + '" x2="' + u + '" y2="' + v + '" stroke="' + color +
+    '" stroke-width="' + width + '" stroke-dasharray="' + dash + '"/>';
+  const marker = (x, y, color, fill = color) =>
+    '<circle cx="' + x + '" cy="' + y + '" r="4" fill="' + fill + '" stroke="' + color + '" stroke-width="2"/>';
+  const boundary = Math.acos(.75) * 180 / Math.PI;
+  const band = (a, b, y, color, openA, openB) =>
+    line(X(a), y, X(b), y, color, 6) +
+    (openA ? marker(X(a), y, color, 'white') : '') + (openB ? marker(X(b), y, color, 'white') : '');
+  el('scaffold').innerHTML =
+    label(19, 25, 'U₁', blue) + band(0, 180 - boundary, 20, blue, false, true) +
+    band(180 + boundary, 360, 20, blue, true, false) +
+    label(19, 49, 'U₂', red) + band(boundary, 360 - boundary, 44, red, true, true) +
+    label(66, 79, 'Funkcje odcinające χ₁, χ₂') +
+    label(66, 205, 'Wagi ρ₁, ρ₂') + label(56, 221, '1', ink, 'end') +
+    label(56, 180, '0', ink, 'end') + label(56, 296, '0', ink, 'end') +
+    line(X(0), 175, X(360), 175, '#aebccc') + line(X(0), 291, X(360), 291, '#aebccc') +
+    line(X(0), Y(1, 1), X(360), Y(1, 1), ink, 2, '3 5') +
+    label(516, 211, 'ρ₁ + ρ₂ = 1', ink, 'end') +
+    [0, 90, 180, 270, 360].map(d => label(X(d), 317, d + '°', ink, 'middle')).join('');
+  const samples = Array.from({ length: 361 }, (_, i) => weights(i));
+  el('curves').innerHTML = [0, 1, 2, 3].map(i =>
+    '<polyline points="' + samples.map((w, j) => X(j) + ',' + Y(w[i], i < 2 ? 0 : 1)).join(' ') +
+    '" stroke="' + (i % 2 ? red : blue) + '" stroke-width="3" stroke-dasharray="' +
+    (i % 2 ? '6 3' : '') + '" fill="none"/>').join('');
+  function draw() {
+    const d = slider.valueAsNumber, w = weights(d);
+    el('angle-value').textContent = d + '°';
+    el('values').textContent = 'χ₁ = ' + fmt.format(w[0]) + '; χ₂ = ' + fmt.format(w[1]) +
+      ' · ρ₁ = ' + fmt.format(w[2]) + '; ρ₂ = ' + fmt.format(w[3]) + ' · suma wag = 1';
+    const x = X(d);
+    el('cursor').innerHTML = line(x, 8, x, 291, '#637389', 1, '4 3') +
+      w.map((v, i) => marker(x, Y(v, i < 2 ? 0 : 1), i % 2 ? red : blue, i % 2 ? 'white' : blue)).join('');
+  }
+  slider.addEventListener('input', draw);
+  for (const button of document.querySelectorAll('[data-angle]')) {
+    button.addEventListener('click', () => { slider.value = button.dataset.angle; draw(); });
+  }
+  draw();
+</script>
+</body>
+</html>

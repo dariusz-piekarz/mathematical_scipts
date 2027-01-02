@@ -1,0 +1,3 @@
+# GMET10 — odbiór techniczny
+
+Dokładne źródło produkcyjne a5e821dd9ff46dd4a437ecfe041eea69b8c3cdc4, blob d7fcfc623e5d1cbf2895825d82505d57d5a3ea65. Metric geometry 52024192448, canonical 52024192390, notation 52024192455, router1/3 52024192625, full app 52024192457 SUCCESS. Artefakt GMET-PDF 17941157938, ZIP SHA256 131ab88c12283de29ff05e3bb72d7e396d2cdb05d6f1428babf815d40bc5ef21 zgodny z metadanymi. PDF SHA256 b964a4d4f69ff2f15c77fae4834c5a988cb82363fbeb3aacfedcee0af90da0f0, 69 stron, 176 linków wszystkie poprawne, 52 zakładek; strony fizyczne 64–69 wyrenderowane i obejrzane, log czysty. Bez częściowego PDF na polecenie użytkownika.

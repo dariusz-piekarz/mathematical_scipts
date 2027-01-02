@@ -1,12 +1,17 @@
 \chapter{Wzór Itô: rachunek różniczkowy z wariacją kwadratową}
 \label{ch:ito-formula}
+\providecommand{\atlasref}[2]{#2}
+Pracujemy na przestrzeni probabilistycznej z filtracją
+spełniającą warunki zwykłe, a wszystkie procesy Wienera
+są procesami Wienera względem tej samej filtracji.
+$T>0$ oznacza ustalony skończony horyzont.
 
 \section{Motywacja: dlaczego zwykła reguła łańcuchowa zawodzi?}
 Niech $W$ będzie procesem Wienera względem filtracji ustalonej
 we wprowadzeniu. Gdybyśmy mogli bez zmian stosować klasyczną
 regułę łańcuchową, uzyskalibyśmy
 $W_t^2=2\int_0^tW_s\,\dd W_s$. Tymczasem w rozdziale
-\ref{ch:ito-construction} wyprowadziliśmy ścisłą tożsamość
+\ref{ch:ito-construction} wyprowadziliśmy ścisłą identyczność
 $W_t^2=2\int_0^tW_s\,\dd W_s+t$.
 Dodatkowy składnik nie jest błędem przybliżenia: wynika z tego,
 że suma kwadratów przyrostów $W$ nie znika w granicy, lecz
@@ -14,7 +19,7 @@ zbiega do długości przedziału.
 
 W rachunku deterministycznym, przy różniczkowaniu $F(x)$,
 wyraz drugiego rzędu jest rzędu $(\Delta x)^2$ i po
-zsumowaniu zanika dla trajektorii o skończonej wariacji.
+zsumowaniu zanika dla ciągłej trajektorii o skończonej wariacji.
 Dla ruchu Browna typowy przyrost na odcinku długości
 $\Delta t$ jest rzędu $\sqrt{\Delta t}$, a więc jego
 kwadrat jest rzędu $\Delta t$. Suma takich wyrazów nie
@@ -36,11 +41,11 @@ Niech $T>0$, $W$ będzie rzeczywistym procesem Wienera,
 $X_0$ będzie rzeczywistą zmienną $\calF_0$-mierzalną,
 $b$ będzie procesem progresywnie mierzalnym, a $\sigma$
 procesem przewidywalnym. Zakładamy, że prawie na pewno
-$\int_0^T|b_s|\,\dd s<\infty$ oraz
-$\int_0^T\sigma_s^2\,\dd s<\infty$.
+$\int_0^T|b_s|\,\mathrm d\lambda_1(s)<\infty$ oraz
+$\int_0^T\sigma_s^2\,\mathrm d\lambda_1(s)<\infty$.
 Proces
 \[
-X_t=X_0+\int_0^tb_s\,\dd s+\int_0^t\sigma_s\,\dd W_s,
+X_t=X_0+\int_0^tb_s\,\mathrm d\lambda_1(s)+\int_0^t\sigma_s\,\dd W_s,
 \qquad 0\le t\le T,
 \tag{3.1}\label{eq:ito-process}
 \]
@@ -52,12 +57,14 @@ skonstruowaną w rozdziale \ref{ch:ito-construction}
 \begin{uwaga}[Dlaczego nie zakładamy skończonych wartości oczekiwanych?]
 Do dowodu lokalnego wzoru Itô wystarcza skończoność całek
 z poprzedniej definicji dla niemal każdej trajektorii.
-Zatrzymując proces, możemy na każdym ograniczonym przedziale
-kontrolować zarówno $|X|$, jak i energię $\int\sigma^2$,
-zmienność $\int|b|$ oraz pochodne funkcji, do której
-stosujemy wzór. Dopiero po wykonaniu rachunku zdejmujemy
-zatrzymanie. Nie wolno zatem bez uzasadnienia zakładać, że
-całki występujące we wzorze mają skończone wartości oczekiwane.
+Na skończonym horyzoncie ciągła trajektoria $X$ jest ograniczona
+(z ograniczeniem zależnym od realizacji), a energia dyfuzji
+i całkowita wariacja dryfu są skończone. Z wcześniejszego
+twierdzenia o zbieżności lokalnych całek według
+prawdopodobieństwa możemy zatem korzystać bez dodatkowych
+założeń momentowych. Nie wolno bez uzasadnienia zakładać,
+że całki występujące we wzorze mają skończone wartości
+oczekiwane, ani że wartość początkowa $X_0$ jest ograniczona.
 \end{uwaga}
 
 \begin{lemat}[Wariacja kwadratowa procesu Itô]
@@ -66,13 +73,13 @@ Niech $X$ będzie procesem \eqref{eq:ito-process}. Dla
 każdego ciągu deterministycznych podziałów $\pi_n$ przedziału
 $[0,T]$ o średnicy dążącej do zera sumy
 $\sum_{[u,v]\in\pi_n,\,v\le t}(X_v-X_u)^2$
-zbiegają do $\int_0^t\sigma_s^2\,\dd s$ jednostajnie
+zbiegają do $\int_0^t\sigma_s^2\,\mathrm d\lambda_1(s)$ jednostajnie
 w prawdopodobieństwie na $[0,T]$ (w skrócie: ucp).
-W szczególności $[X]_t=\int_0^t\sigma_s^2\,\dd s$.
+W szczególności $[X]_t=\int_0^t\sigma_s^2\,\mathrm d\lambda_1(s)$.
 \end{lemat}
 \begin{proof}
 Piszemy $X=X_0+A+M$, gdzie
-$A_t=\int_0^tb_s\,\dd s$ jest ciągłym procesem
+$A_t=\int_0^tb_s\,\mathrm d\lambda_1(s)$ jest ciągłym procesem
 skończonej wariacji, a $M_t=\int_0^t\sigma_s\,\dd W_s$
 ciągłym lokalnym martyngałem. Na dowolnym podziale mamy
 \[
@@ -94,12 +101,18 @@ Z nierówności Cauchy'ego--Schwarza otrzymujemy
 \]
 Drugi czynnik jest ograniczony w prawdopodobieństwie,
 ponieważ sumy kwadratów przyrostów ciągłego lokalnego
-martyngału zbiegają ucp do $[M]_T$; wynik ten udowodniono
-w tomie II. Oszacowania stosują się również do sum
+martyngału zbiegają w prawdopodobieństwie do $[M]_T$.
+W istocie twierdzenie
+\atlasref{P2-13::thm:general-bracket}{o wariacji kwadratowej ciągłych lokalnych martyngałów}
+daje zbieżność ucp sum z ostatnim niepełnym przyrostem.
+Usunięcie tego przyrostu zmienia sumę jednostajnie
+o co najwyżej kwadrat modułu ciągłości trajektorii
+$M$ dla średnicy podziału, dążący do zera prawie na pewno. Oszacowania stosują się również do sum
 uciętych w dowolnej chwili $t$, z supremum po $t$.
 Otrzymujemy więc zbieżność ucp sum dla $X$ i $M$ do
 tej samej granicy. Z rozdziału \ref{ch:ito-construction}
-wiemy, że $[M]_t=\int_0^t\sigma_s^2\,\dd s$.
+wiemy, że $[M]_t=\int_0^t\sigma_s^2\,\mathrm d\lambda_1(s)$
+(twierdzenie~\ref{thm:rp3-02-local-bracket-ucp}).
 \end{proof}
 
 \begin{lemat}[Ważone sumy kwadratów przyrostów]
@@ -120,27 +133,103 @@ Po prawej stronie jest zwykła całka Lebesgue'a--Stieltjesa
 względem niemalejącej, ciągłej trajektorii $[X]$.
 \end{lemat}
 \begin{proof}
+Niech $Q_n(t)=\sum_{[u,v]\in\pi_n,\,v\le t}(X_v-X_u)^2$.
 Ustalmy najpierw deterministyczny podział pomocniczy
-$0=r_0<\cdots<r_m=T$ i zastąpmy $G$ procesem
-$G^{(m)}_s=G_{r_j}$ dla $s\in(r_j,r_{j+1}]$.
-Dla takiej funkcji wynik wynika z ucp-zbieżności
-sum kwadratów na kolejnych podprzedziałach i z
-ciągłości $[X]$. Jeżeli siatka $\pi_n$ nie zawiera
-wszystkich $r_j$, dołączamy je: wpływ skończenie wielu
-rozdzielonych przyrostów jest zaniedbywalny, gdyż
-$\sup|\Delta X|\to0$, a całkowite sumy kwadratów są
-ograniczone w prawdopodobieństwie.
+$0=r_0<\cdots<r_m=T$ i dokonajmy rozdrobnienia
+$\pi_n$ przez dołączenie wszystkich $r_j$.
+Modyfikujemy najwyżej $m-1$ komórek, każdą zastępując
+skończoną liczbą nowych komórek, łącznie najwyżej
+$2(m-1)$ dodatkowych składników. Oryginalny składnik
+i wszystkie zmienione składniki mają moduł
+ograniczony przez
+$\norm{G}_\infty\omega_X(|\pi_n|)^2$,
+gdzie $\omega_X$ oznacza moduł ciągłości ustalonej
+trajektorii $X$. Dlatego różnica sum ważonych
+jednostajnie po $t$ dąży do zera prawie na pewno
+dla ustalonego $m$. Ten sam argument dotyczy
+sum nieważonych (dla $G=1$).
 
-Pozostaje oszacować błąd zastąpienia $G$ przez $G^{(m)}$.
-Jego moduł w supremum po $t$ nie przekracza
-$\norm{G-G^{(m)}}_\infty\sum_{[u,v]\in\pi_n}(X_v-X_u)^2$,
-a dla całki granicznej jest ograniczony przez
-$\norm{G-G^{(m)}}_\infty[X]_T$. Z ciągłości trajektorii
-$G$ otrzymujemy $\norm{G-G^{(m)}}_\infty\to0$ prawie
-na pewno przy zagęszczaniu pomocniczej siatki. Ponadto
-$[X]_T$ i sumy kwadratów są ograniczone w prawdopodobieństwie.
-Najpierw wybieramy $m$ dostatecznie duże, a następnie $n$;
-daje to \eqref{eq:weighted-qv}.
+Na rozdrobnionych podziałach zastępujemy wagę
+$G_u$ przez $G_{r_j}$, jeżeli lewy koniec $u$
+należy do $[r_j,r_{j+1})$. Oznaczając odpowiednią
+schodkową wagę przez $G^{(m)}$ (wartość w $T$
+wybieramy równą $G_T$), dostajemy dokładnie sumę
+\[
+ \sum_{j=0}^{m-1}G_{r_j}
+  \big(Q_n'(t\wedge r_{j+1})-Q_n'(t\wedge r_j)\big),
+\]
+gdzie $Q_n'$ oznacza nieważoną sumę dla rozdrobnionego
+podziału. Skoro $Q_n'\to[X]$ ucp, różnica od granicy
+ma supremum ograniczone przez
+$2\sum_j|G_{r_j}|\sup_{s\le T}|Q_n'(s)-[X]_s|$
+i dąży do zera według prawdopodobieństwa: pierwszy
+czynnik jest skończoną zmienną losową.
+Granicą jest całka $\int_0^tG_s^{(m)}\,\dd[X]_s$,
+ponieważ ciągła funkcja $[X]$ nie nadaje masy
+pojedynczym punktom rozdrobnienia.
+
+Pozostaje oszacować błąd zastąpienia $G$ przez
+$G^{(m)}$. Jego moduł w supremum po $t$ nie przekracza
+$\norm{G-G^{(m)}}_\infty Q_n'(T)$, a dla całki
+granicznej jest nie większy od
+$\norm{G-G^{(m)}}_\infty[X]_T$.
+Przy pomocniczej siatce o średnicy dążącej do zera
+norma różnicy dąży do zera prawie na pewno.
+Ponadto $[X]_T$ jest skończona, a $Q_n(T)$
+jest ograniczone według prawdopodobieństwa. Możemy
+równoważnie stosować oszacowanie błędu
+dla nierozdrobnionego podziału: różnica między
+nim i rozdrobnionym zanika dla ustalonego $m$.
+Dla każdego $\eta>0$ wybieramy granicę $R$ tak,
+by prawdopodobieństwo $Q_n(T)>R$ i $[X]_T>R$
+było mniejsze od $\eta$ dla dostatecznie dużych $n$.
+Następnie wybieramy $m$ tak, by
+$R\norm{G-G^{(m)}}_\infty$ był mały poza zbiorem
+o prawdopodobieństwie mniejszym od $\eta$,
+a w końcu $n$ dla ustalonego $m$.
+To dowodzi zbieżności ucp.
+\end{proof}
+
+\begin{lemat}[Mnożenie przyrostu całki przez znany współczynnik]
+\label{lem:rp3-03-pullout}
+Niech $\sigma\in\calH_{\mathrm{loc},T}^2$, $0\le u<v\le T$,
+a $\xi$ będzie skończoną rzeczywistą zmienną
+$\calF_u$-mierzalną. Wtedy
+\[
+ \int_0^t\xi\ind{(u,v]}(s)\sigma_s\,\dd W_s
+ =\xi\big(I_{t\wedge v}(\sigma)-I_{t\wedge u}(\sigma)\big),
+ \qquad 0\le t\le T,
+\]
+z dokładnością do nierozróżnialności.
+\end{lemat}
+\begin{proof}
+Proces po lewej jest przewidywalny i ma skończoną
+energię prawie na pewno. Jeżeli $\sigma\in\calH_T^2$,
+a $\xi$ jest ograniczona i prosta
+o skończonej liczbie wartości, wzór wynika z
+twierdzenia~\ref{th:ito-properties} dla wskaźników
+zdarzeń z $\calF_u$ i liniowości, dla każdego $t$.
+Ciągłość całek i przeliczalny zbiór gęsty dają wersję
+jednoczesną dla wszystkich $t$. Dla ogólnej $\sigma$
+lokalizujemy ją w chwilach przekroczenia jej energii
+i używamy zatrzymywania z twierdzenia~\ref{th:ito-local}.
+Po zatrzymaniu obu stron wzór dla L² obowiązuje również,
+ponieważ $t\wedge\tau_n\wedge v$ i
+$t\wedge\tau_n\wedge u$ są wartościami zatrzymanych
+całek. Ostatecznie $\tau_n=T$, co daje tezę.
+
+Dla ogólnej $\xi$ bierzemy ograniczone zmienne proste
+$\xi_n$ mierzalne względem $\calF_u$, zbieżne do $\xi$
+prawie na pewno (obcięcie i kwantyzacja).
+Energia błędu to
+$|\xi_n-\xi|^2\int_u^v\sigma_s^2\,\mathrm d\lambda_1(s)$,
+dążąca do zera prawie na pewno. Twierdzenie
+\ref{thm:rp3-02-local-bracket-ucp} daje zbieżność
+całek ucp. Prawa strona wzoru z $\xi_n$ zbiega
+jednostajnie prawie na pewno do prawej strony
+z $\xi$ przez ciągłość trajektorii całki.
+Jednoznaczność granicy w prawdopodobieństwie
+w normie supremum kończy dowód.
 \end{proof}
 
 \section{Jednowymiarowy wzór Itô}
@@ -156,28 +245,37 @@ $t\in[0,T]$, zachodzi
 \[
 \begin{split}
 F(t,X_t)=F(0,X_0)
-&+\int_0^t\partial_tF(s,X_s)\,\dd s
-+\int_0^t\partial_xF(s,X_s)b_s\,\dd s\\
+&+\int_0^t\partial_tF(s,X_s)\,\mathrm d\lambda_1(s)
++\int_0^t\partial_xF(s,X_s)b_s\,\mathrm d\lambda_1(s)\\
 &+\int_0^t\partial_xF(s,X_s)\sigma_s\,\dd W_s
-+\frac12\int_0^t\partial_{xx}F(s,X_s)\sigma_s^2\,\dd s.
++\frac12\int_0^t\partial_{xx}F(s,X_s)\sigma_s^2\,\mathrm d\lambda_1(s).
 \end{split}
 \tag{3.3}\label{eq:ito1}
 \]
 Stochastyczna całka po prawej stronie jest rozumiana lokalnie.
 \end{twierdzenie}
 \begin{proof}
-\emph{Krok 1: lokalizacja.} Dla liczb całkowitych $m\ge1$
-zatrzymajmy proces przy wyjściu $X$ z $[-m,m]$ lub
-przekroczeniu przez $\int_0^t(|b_s|+\sigma_s^2)\,\dd s$
-poziomu $m$. Ciągłość trajektorii i skończoność całek
-zapewniają, że czasy zatrzymania rosną do $T$ prawie na pewno.
-Na zbiorze zatrzymanych trajektorii $X$ pozostaje w
-przedziale zwartym, a $\partial_tF$, $\partial_xF$,
-$\partial_{xx}F$ są tam ograniczone i jednostajnie ciągłe.
-Wystarczy wykazać tożsamość do każdego z czasów zatrzymania
-i następnie usunąć lokalizację. Możemy więc w dalszej
-części dowodu pracować z ograniczonym zakresem $X$
-i ze skończonymi, kontrolowanymi energiami.
+\emph{Krok 1: istnienie całek i kontrola trajektorii.}
+Z definicji procesu Itô $X$ ma ciągłą adaptowaną wersję.
+Istotnie, progresywna mierzalność $b$ zapewnia
+mierzalność jego ograniczenia do $[0,t]\times\Omega$
+względem $\calB([0,t])\otimes\calF_t$, a więc adaptację
+całki czasu, która jest też absolutnie ciągła.
+Całka stochastyczna ma ciągłą adaptowaną wersję
+z rozdziału~\ref{ch:ito-construction}.
+Na każdej jej trajektorii w skończonym horyzoncie
+wartości $X$ leżą w pewnym (zależnym od realizacji)
+przedziale zwartym. Wszystkie występujące pochodne
+$F$ są na odpowiednim zwartym prostokącie ograniczone
+i jednostajnie ciągłe. W szczególności funkcje
+$s\mapsto F_t(s,X_s)$ i $s\mapsto F_x(s,X_s)$
+są ciągłe i przewidywalne. Energia
+$\int_0^T |F_x(s,X_s)\sigma_s|^2\,\mathrm d\lambda_1(s)$
+jest skończona prawie na pewno jako iloczyn
+skończonego kwadratu supremum i skończonej energii $\sigma$.
+Całka stochastyczna istnieje więc lokalnie, a całki
+względem czasu są bezwzględnie całkowalne trajektoryjnie.
+W dowodzie nie zakładamy żadnego momentu $X_0$.
 
 \emph{Krok 2: rozwinięcie na podziale.} Weźmy podział
 $\pi_n=\{0=t_0<\dots<t_{N_n}=t\}$ o średnicy
@@ -205,8 +303,7 @@ w prawdopodobieństwie. Uzasadnijmy to bez ukrytego
 założenia o istnieniu pochodnej mieszanej $F_{tx}$.
 Niech $\omega_t(\delta)$ i $\omega_{xx}(\delta)$
 będą modułami ciągłości, odpowiednio, $F_t$ i $F_{xx}$
-na ustalonym zwartym prostokącie zawierającym
-zatrzymaną trajektorię. Z twierdzenia o wartości
+na zwartym prostokącie zawierającym daną trajektorię. Z twierdzenia o wartości
 średniej w zmiennej $t$ i wzoru Taylora w zmiennej $x$
 wynika
 \[
@@ -217,7 +314,7 @@ T\,\omega_t\!\left(|\pi_n|+\max_k|\Delta_kX|\right)
 \]
 Rzeczywiście, w składniku czasowym odejmujemy
 $F_t(t_k,X_{t_k})\Delta t_k$ od
-$\int_{t_k}^{t_{k+1}}F_t(s,X_{t_{k+1}})\,\dd s$;
+$\int_{t_k}^{t_{k+1}}F_t(s,X_{t_{k+1}})\,\mathrm d\lambda_1(s)$;
 różnica jest kontrolowana przez pierwszy moduł ciągłości.
 W składniku przestrzennym stosujemy jednowymiarowy
 wzór Taylora z resztą kontrolowaną przez drugi moduł.
@@ -230,37 +327,50 @@ klasy $C^{1,2}$, a nie silniejszej regularności.
 
 \emph{Krok 3: identyfikacja granic.} Sumy
 $\sum_k\partial_tF(t_k,X_{t_k})\Delta t_k$
-zbiegają do $\int_0^t\partial_tF(s,X_s)\,\dd s$
-ścieżkowo, ponieważ integrand jest ciągły.
+zbiegają do $\int_0^t\partial_tF(s,X_s)\,\mathrm d\lambda_1(s)$
+ścieżkowo, ponieważ funkcja podcałkowa jest ciągły.
 Dla części liniowej piszemy
-$\Delta_kX=\int_{t_k}^{t_{k+1}}b_s\,\dd s
+$\Delta_kX=\int_{t_k}^{t_{k+1}}b_s\,\mathrm d\lambda_1(s)
 +\int_{t_k}^{t_{k+1}}\sigma_s\,\dd W_s$.
 Funkcje schodkowe
 $H_s^{(n)}=\partial_xF(t_k,X_{t_k})$ dla
 $s\in(t_k,t_{k+1}]$ są przewidywalne. Ich różnica
 od ciągłego, adaptowanego procesu
 $H_s=\partial_xF(s,X_s)$ dąży jednostajnie do zera
-na każdej zatrzymanej trajektorii. Zatem
-$\int H^{(n)}b\,\dd s\to\int Hb\,\dd s$
-ścieżkowo, a po odpowiedniej lokalizacji
-$\E\int|H^{(n)}-H|^2\sigma^2\,\dd s\to0$ przez
-zbieżność zdominowaną. Izometria Itô wraz z
-nierównością maksymalną Dooba daje zbieżność
-odpowiednich całek stochastycznych.
+na każdej ciągłej trajektorii. W zerze przyjmujemy
+$H_0^{(n)}=H_0$, aby zbieżność jednostajna obejmowała
+także ten punkt. Lemat~\ref{lem:rp3-03-pullout} identyfikuje
+liniowe sumy stochastyczne z całkami $I_t(H^{(n)}\sigma)$.
+Błędy spełniają
+\[
+ \begin{aligned}
+ \left|\int_0^t(H_s^{(n)}-H_s)b_s\,\mathrm d\lambda_1(s)\right|
+ &\le\norm{H^{(n)}-H}_\infty\int_0^t|b_s|\,\mathrm d\lambda_1(s),\\
+ \int_0^t|H_s^{(n)}-H_s|^2\sigma_s^2\,\mathrm d\lambda_1(s)
+ &\le\norm{H^{(n)}-H}_\infty^2
+       \int_0^t\sigma_s^2\,\mathrm d\lambda_1(s).
+ \end{aligned}
+\]
+Oba prawe wyrazy dążą do zera prawie na pewno.
+Twierdzenie~\ref{thm:rp3-02-local-bracket-ucp}
+daje zbieżność lokalnych całek stochastycznych w ucp,
+w szczególności w prawdopodobieństwie w chwili $t$.
 
 Dla wyrazów kwadratowych stosujemy lemat
 \ref{lem:weighted-qv} z
 $G_s=\partial_{xx}F(s,X_s)$, otrzymując
 \[
 \sum_kG_{t_k}(\Delta_kX)^2
-\longrightarrow\int_0^tG_s\sigma_s^2\,\dd s
+\longrightarrow\int_0^tG_s\sigma_s^2\,\mathrm d\lambda_1(s)
 \]
 w prawdopodobieństwie. Sumując wszystkie granice,
 otrzymujemy \eqref{eq:ito1} dla ustalonego $t$.
 Obie strony mają ciągłe trajektorie. Równość w chwilach
 wymiernych (oraz w $T$) daje ją jednocześnie dla wszystkich
-$t$, poza jednym zbiorem zerowym. Na końcu usuwamy
-lokalizację, pozwalając poziomom zatrzymania rosnąć do nieskończoności.
+$t$, poza jednym zbiorem zerowym. Wszystkie oszacowania
+energii wykonaliśmy trajektoryjnie, a zbieżność lokalnych
+całek uzyskaliśmy z poprzedniego rozdziału; osobna
+lokalizacja wartości początkowej nie jest potrzebna.
 \end{proof}
 
 \begin{uwaga}[Znaczenie wzoru różniczkowego]
@@ -268,29 +378,29 @@ Często zapisujemy \eqref{eq:ito1} symbolicznie jako
 $\dd F(t,X_t)=F_t\,\dd t+F_x\,\dd X_t
 +\frac12F_{xx}\,\dd[X]_t$. Nie jest to równość
 między zwykłymi różniczkami: jej ścisłym znaczeniem
-jest tożsamość całkowa \eqref{eq:ito1}.
+jest identyczność całkowa \eqref{eq:ito1}.
 \end{uwaga}
 
 \section{Przykłady: kwadrat, potęgi, wykładnik i martyngały}
-\begin{zadanie}[Potęgi procesu Wienera]
-Dla $n\in\N$, $n\ge2$, obliczyć rozkład na składnik
+\begin{przyklad}[Potęgi procesu Wienera]
+Dla $n\in\N$, $n\ge2$, obliczymy rozkład na składnik
 martyngałowy i składnik skończonej wariacji procesu $W_t^n$.
 
-\emph{Rozwiązanie.} Dla $F(x)=x^n$ mamy
+\emph{Obliczenia.} Dla $F(x)=x^n$ mamy
 $F_x(x)=nx^{n-1}$ oraz $F_{xx}(x)=n(n-1)x^{n-2}$.
 Wzór Itô daje
 \[
 W_t^n=n\int_0^tW_s^{n-1}\,\dd W_s
-+\frac{n(n-1)}2\int_0^tW_s^{n-2}\,\dd s.
++\frac{n(n-1)}2\int_0^tW_s^{n-2}\,\mathrm d\lambda_1(s).
 \]
 Przy $n=2$ dostajemy $W_t^2-t=2\int_0^tW_s\,\dd W_s$;
-przy $n=3$ otrzymujemy $W_t^3-3\int_0^tW_s\,\dd s
+przy $n=3$ otrzymujemy $W_t^3-3\int_0^tW_s\,\mathrm d\lambda_1(s)
 =3\int_0^tW_s^2\,\dd W_s$. Nie wolno utożsamiać
 składnika całkowego z martyngałem jednostajnie
 całkowalnym na całym $[0,\infty)$ bez sprawdzenia
 jego momentów. Na dowolnym skończonym horyzoncie
 potrzebna całkowalność wynika z momentów Gaussa.
-\end{zadanie}
+\end{przyklad}
 
 \begin{twierdzenie}[Wykładnik stochastyczny dla stałego parametru]
 Niech $\theta\in\R$ i $W$ będzie procesem Wienera na
@@ -312,25 +422,28 @@ Stąd
 $\E[Z_t\mid\calF_s]=Z_s\E\exp(\theta(W_t-W_s)
 -\frac12\theta^2(t-s))=Z_s$.
 Wszystkie wartości oczekiwane są skończone, a
-$\E Z_t=1$.
+$\E Z_t=1$. Ponadto wzór na moment wykładniczy
+rozkładu normalnego daje $\E Z_s^2=e^{\theta^2s}$,
+więc $\E\int_0^T\theta^2 Z_s^2\,\mathrm d\lambda_1(s)<\infty$.
+Całka z \eqref{eq:exp-mg} jest kwadratowo całkowalna
+na każdym skończonym horyzoncie.
 \end{proof}
 
-\begin{zadanie}[Wykładnik czasu i równanie ciepła]
+\begin{przyklad}[Wykładnik czasu i równanie ciepła]
 Dla $u(t,x)=x^2+(T-t)$, $0\le t\le T$,
-wykazać, że $u(t,W_t)$ jest martyngałem i
-wyjaśnić związek z równaniem ciepła.
+wykażemy, że $u(t,W_t)$ jest martyngałem, co wyjaśni związek z równaniem ciepła.
 
-\emph{Rozwiązanie.} Mamy $u_t=-1$, $u_{xx}=2$,
+\emph{Obliczenia.} Mamy $u_t=-1$, $u_{xx}=2$,
 więc $u_t+\frac12u_{xx}=0$. Wzór Itô daje
 $\dd u(t,W_t)=2W_t\,\dd W_t$ i tym samym
 $u(t,W_t)=T+2\int_0^tW_s\,\dd W_s$.
 Jest to martyngał kwadratowo całkowalny na $[0,T]$.
 W ogólności, jeśli $u\in C^{1,2}$ spełnia
-$u_t+\frac12u_{xx}=0$ oraz wystarczające warunki
-całkowalności, to $u(t,W_t)$ jest martyngałem.
+$u_t+\frac12u_{xx}=0$ oraz warunek
+$\E\int_0^T|u_x(s,W_s)|^2\,\mathrm d\lambda_1(s)<\infty$, to $u(t,W_t)$ jest martyngałem.
 Pokazuje to probabilistyczną rolę równania ciepła;
 pełny wzór Feynmana--Kaca pojawi się później.
-\end{zadanie}
+\end{przyklad}
 
 \section{Iloczyny, całkowanie przez części i kowariacja}
 \begin{twierdzenie}[Wzór na iloczyn procesów Itô]
@@ -340,30 +453,30 @@ $W$, o współczynnikach odpowiednio $(b,\sigma)$ oraz
 $(c,\rho)$, spełniających warunki z definicji procesu Itô.
 Wówczas z prawdopodobieństwem jeden, dla wszystkich $t$,
 \[
-X_tY_t=X_0Y_0+\int_0^tX_sc_s\,\dd s
-+\int_0^tY_sb_s\,\dd s
+X_tY_t=X_0Y_0+\int_0^tX_sc_s\,\mathrm d\lambda_1(s)
++\int_0^tY_sb_s\,\mathrm d\lambda_1(s)
 +\int_0^t(X_s\rho_s+Y_s\sigma_s)\,\dd W_s
-+\int_0^t\sigma_s\rho_s\,\dd s.
++\int_0^t\sigma_s\rho_s\,\mathrm d\lambda_1(s).
 \tag{3.5}\label{eq:ito-product}
 \]
-W szczególności $[X,Y]_t=\int_0^t\sigma_s\rho_s\,\dd s$.
+W szczególności $[X,Y]_t=\int_0^t\sigma_s\rho_s\,\mathrm d\lambda_1(s)$.
 \end{twierdzenie}
 \begin{proof}
-Tożsamość $4xy=(x+y)^2-(x-y)^2$ pozwala wyprowadzić
+Identyczność $4xy=(x+y)^2-(x-y)^2$ pozwala wyprowadzić
 wzór na iloczyn z jednowymiarowego wzoru Itô dla
 $X+Y$ i $X-Y$: stosujemy \eqref{eq:ito1} do kwadratu,
 odejmujemy odpowiednie równości i dzielimy przez cztery.
 Daje to składniki liniowe oraz kowariację
-$\int\sigma\rho\,\dd s$. Alternatywnie, z definicji
+$\int_0^t\sigma_s\rho_s\,\mathrm d\lambda_1(s)$. Alternatywnie, z definicji
 kowariacji i polaryzacji $[X,Y]=\frac14([X+Y]-[X-Y])$,
-a następnie $[X+Y]-[X-Y]=4\int\sigma\rho\,\dd s$.
+a następnie $[X+Y]-[X-Y]=4\int_0^t\sigma_s\rho_s\,\mathrm d\lambda_1(s)$.
 \end{proof}
 
-\begin{zadanie}[Całkowanie przez części a momenty]
-Niech $W$ będzie procesem Wienera. Obliczyć
+\begin{przyklad}[Całkowanie przez części a momenty]
+Niech $W$ będzie procesem Wienera. Obliczymy
 $\int_0^t sW_s\,\dd W_s$.
 
-\emph{Rozwiązanie.} Stosujemy wzór na iloczyn do
+\emph{Obliczenia.} Stosujemy wzór na iloczyn do
 $X_s=s$ i $Y_s=W_s^2$, dla którego
 $\dd Y_s=2W_s\,\dd W_s+\dd s$.
 Ponieważ $[s,W^2]_t=0$, otrzymujemy
@@ -371,12 +484,12 @@ $\dd(sW_s^2)=W_s^2\,\dd s+s(2W_s\,\dd W_s+\dd s)$.
 Zatem
 \[
 \int_0^t sW_s\,\dd W_s
-=\frac12\left(tW_t^2-\int_0^t(W_s^2+s)\,\dd s\right).
+=\frac12\left(tW_t^2-\int_0^t(W_s^2+s)\,\mathrm d\lambda_1(s)\right).
 \]
 Sprawdzenie: wartość oczekiwana prawej strony wynosi
-$\frac12(t^2-\int_0^t2s\,\dd s)=0$, zgodnie z
+$\frac12(t^2-\int_0^t2s\,\mathrm d\lambda_1(s))=0$, zgodnie z
 martyngałowością całki.
-\end{zadanie}
+\end{przyklad}
 
 \section{Wzór wielowymiarowy i kierunek dyfuzji}
 \begin{lemat}[Całki względem różnych współrzędnych Wienera]
@@ -385,47 +498,81 @@ Niech $W=(W^1,\ldots,W^m)$ będzie standardowym
 $m$-wymiarowym procesem Wienera względem filtracji
 $(\calF_t)$, to znaczy wektor jego przyrostów na
 $(s,t]$ jest niezależny od $\calF_s$ i ma macierz
-kowariancji $(t-s)I_m$. Jeśli $H,K$ są rzeczywistymi
+kowariancji $(t-s)I_m$, ze średnią zero, i ma rozkład
+gaussowski; trajektorie są ciągłe, $W_0=0$.
+Jeśli $H,K$ są rzeczywistymi
 procesami przewidywalnymi, dla których
-$\E\int_0^T(H_s^2+K_s^2)\,\dd s<\infty$, to
+$\E\int_0^T(H_s^2+K_s^2)\,\mathrm d\lambda_1(s)<\infty$, to
 \[
 \E\left[
 \left(\int_0^tH_s\,\dd W_s^i\right)
 \left(\int_0^tK_s\,\dd W_s^j\right)\right]
-=\delta_{ij}\E\int_0^tH_sK_s\,\dd s.
+=\delta_{ij}\E\int_0^tH_sK_s\,\mathrm d\lambda_1(s).
 \]
 Ponadto kowariacja ciągłych martyngałów
-$M^i=\int H\,\dd W^i$ i
-$N^j=\int K\,\dd W^j$ wynosi
-$[M^i,N^j]_t=\delta_{ij}\int_0^tH_sK_s\,\dd s$.
+$M_t^i=\int_0^t H_s\,\dd W_s^i$ i
+$N_t^j=\int_0^t K_s\,\dd W_s^j$ wynosi
+$[M^i,N^j]_t=\delta_{ij}\int_0^tH_sK_s\,\mathrm d\lambda_1(s)$.
 W wersji lokalnie całkowalnej ostatni wzór nadal
 obowiązuje dzięki lokalizacji.
 \end{lemat}
 \begin{proof}
-Dla prostych procesów przewidywalnych przechodzimy do
-wspólnego deterministycznego podziału. Iloczyn dwóch
-sum zawiera wyrazy z różnych przedziałów i z tego
-samego przedziału. Pierwsze mają wartość oczekiwaną
-zero dzięki iterowanemu warunkowaniu; dla drugich
+Dla procesów prostych dołączamy $s,t$ do wspólnego
+deterministycznego podziału. Dla komórki $(u,v]$
+współczynniki $\xi,\eta$ są $\calF_u$-mierzalne.
+Mamy
 \[
-\E[\Delta_kW^i\Delta_kW^j\mid\calF_{t_k}]
-=\delta_{ij}(t_{k+1}-t_k).
+ \E[\Delta W^i\Delta W^j\mid\calF_u]
+ =\delta_{ij}(v-u),\qquad
+ \E[\Delta W^i\mid\calF_u]=0.
 \]
-Jest to dokładnie podany wzór kowariancji wartości
-końcowych. Przy $i\ne j$ ten sam rachunek po
-warunkowaniu pokazuje, że iloczyn $M^iN^j$ jest
-martyngałem. Przy $i=j$ proces
-$M^iN^i-\int HK\,\dd s$ jest martyngałem,
-co wynika z analogicznego rozwinięcia przyrostów.
-Jednoznaczność takiej korekty wynika z faktu, że
-ciągły lokalny martyngał o skończonej wariacji jest
-stały: różnica dwóch korekt byłaby jednocześnie
-lokalnym martyngałem i procesem skończonej wariacji.
-To identyfikuje kowariację.
-Dla ogólnych integrandów stosujemy gęstość procesów
-prostych, izometrię Itô i nierówność Cauchy'ego--Schwarza.
-W wersji lokalnej najpierw obcinamy energię obu
-integrandów, a potem usuwamy zatrzymanie.
+Każdy iloczyn przyrostu z jego współczynnikiem
+jest w $L^2$, a iloczyn dwóch takich zmiennych w $L^1$.
+Rozwijając iloczyn sum i warunkując względem
+późniejszego lewego końca, eliminujemy wszystkie
+mieszane indeksy komórek. W komórkach diagonalnych
+warunkowanie daje $\delta_{ij}\xi\eta(v-u)$.
+Po dalszym warunkowaniu względem $\calF_s$ i zsumowaniu
+otrzymujemy
+\[
+ \E[(M_t^i-M_s^i)(N_t^j-N_s^j)\mid\calF_s]
+ =\delta_{ij}\E\left[\left.
+   \int_s^tH_rK_r\,\mathrm d\lambda_1(r)\right|\calF_s\right].
+\]
+Dla $s=0$ i wzięcia wartości oczekiwanej jest to
+pierwszy żądany wzór.
+
+Dla ogólnych $H,K$ w $\calH_T^2$ wybieramy
+proste $H_n,K_n$ zbieżne w tej przestrzeni.
+Izometria każdej współrzędnej zapewnia zbieżność
+przyrostów w $L^2$, więc iloczyny zbiegają w $L^1$
+przez nierówność Cauchy'ego--Schwarza.
+Podobnie całki $\int_s^t H_n(r)K_n(r)\,\mathrm d\lambda_1(r)$
+zbiegają w $L^1$ przez Cauchy'ego--Schwarza w przestrzeni
+produktowej. Kontrakcja warunkowania w $L^1$
+przenosi ostatnią identyczność na ogólne funkcje.
+Rozwijając $M_t^iN_t^j$ i warunkując, części liniowe
+znikają (własność martyngałowa), a ostatnia identyczność
+daje martyngał
+$M_t^iN_t^j-\delta_{ij}\int_0^tH_rK_r\,\mathrm d\lambda_1(r)$.
+Całka czasu ma ciągłą adaptowaną trajektorię
+skończonej wariacji; adaptacja wynika z przewidywalności
+obu czynników, a skończoność wariacji z Cauchy'ego--Schwarza.
+Jednoznaczność takiej korekty wynika z
+\atlasref{P2-13::thm:cross-bracket}{twierdzenia o kowariacji}
+i faktu, że ciągły lokalny martyngał skończonej wariacji
+jest stały.
+
+W przypadku lokalnym zatrzymujemy oba procesy
+przy przekroczeniu poziomu $n$ przez sumę energii
+$\int_0^t(H_r^2+K_r^2)\,\mathrm d\lambda_1(r)$,
+uciętym w $T$. Obie zatrzymane funkcje są w $\calH_T^2$,
+a całki zatrzymane zgodne z twierdzeniem
+\ref{th:ito-local}. Kowariacja po zatrzymaniu jest
+zatrzymaną kowariacją, przez polaryzację wzoru
+na zatrzymany nawias. Zatem otrzymana identyczność
+obowiązuje do wszystkich wspólnych czasów, które
+prawie na pewno od pewnego indeksu są równe $T$.
 \end{proof}
 
 \begin{twierdzenie}[Wielowymiarowy wzór Itô]
@@ -435,22 +582,26 @@ $m$-wymiarowym procesem Wienera względem wspólnej
 filtracji. Niech $X=(X^1,\ldots,X^d)$ będzie procesem
 postaci
 \[
-X_t^i=X_0^i+\int_0^t b_s^i\,\dd s
+X_t^i=X_0^i+\int_0^t b_s^i\,\mathrm d\lambda_1(s)
 +\sum_{k=1}^{m}\int_0^t\sigma_s^{ik}\,\dd W_s^k,
 \quad i=1,\ldots,d,
 \]
-gdzie $X_0$ jest $\calF_0$-mierzalny, $b$ jest
-progresywnie mierzalny, $\sigma$ przewidywalna i
-$\int_0^T(\norm{b_s}+\norm{\sigma_s}_{\mathrm F}^2)\,\dd s
+gdzie $X_0:\Omega\to\R^d$ jest $\calF_0$-mierzalny,
+$b$ jest progresywnie mierzalnym procesem o wartościach
+w $\R^d$, $\sigma$ jest przewidywalnym procesem
+o wartościach w $\R^{d\times m}$,
+$\norm{\cdot}_{\mathrm F}$ oznacza normę Frobeniusa i
+$\int_0^T(\norm{b_s}+\norm{\sigma_s}_{\mathrm F}^2)\,\mathrm d\lambda_1(s)
 <\infty$ prawie na pewno. Jeśli
 $F\in C^{1,2}([0,T]\times\R^d)$, to z prawdopodobieństwem
 jeden, dla wszystkich $t\in[0,T]$,
 \[
 \begin{split}
-F(t,X_t)=F(0,X_0)&+\int_0^t\left(
-F_t+\sum_{i=1}^d b_s^iF_{x_i}
-+\frac12\sum_{i,j=1}^d(\sigma_s\sigma_s^{\mathsf T})_{ij}
-F_{x_ix_j}\right)(s,X_s)\,\dd s\\
+F(t,X_t)=F(0,X_0)&+\int_0^t F_t(s,X_s)\,\mathrm d\lambda_1(s)\\
+&+\int_0^t\sum_{i=1}^d b_s^i F_{x_i}(s,X_s)\,\mathrm d\lambda_1(s)\\
+&+\frac12\int_0^t\sum_{i,j=1}^d
+(\sigma_s\sigma_s^{\mathsf T})_{ij}F_{x_ix_j}(s,X_s)\,
+\mathrm d\lambda_1(s)\\
 &+\sum_{k=1}^m\int_0^t
 \left(\sum_{i=1}^dF_{x_i}(s,X_s)\sigma_s^{ik}\right)
 \,\dd W_s^k.
@@ -459,28 +610,88 @@ F_{x_ix_j}\right)(s,X_s)\,\dd s\\
 \]
 \end{twierdzenie}
 \begin{proof}
-Stosujemy wielowymiarowy wzór Taylora drugiego rzędu
-na deterministycznym podziale do funkcji $F(t,X_t)$.
-Kontrola reszt odbywa się tak jak w dowodzie twierdzenia
-\ref{th:ito1}, po lokalizacji na zwartych obszarach.
-Dla wszystkich $i,j$ mamy z polaryzacji wariacji
-kwadratowej
+Piszemy $X^i=X_0^i+A^i+M^i$, gdzie $A^i$
+ma ciągłą trajektorię skończonej wariacji,
+a $M^i$ jest sumą $m$ ciągłych lokalnych martyngałów
+rozpoczynających się od zera. Poprzedni lemat
+i dwuliniowość kowariacji dają
 \[
-[X^i,X^j]_t
-=\sum_{k=1}^m\int_0^t\sigma_s^{ik}\sigma_s^{jk}\,\dd s.
+ [M^i,M^j]_t
+ =\sum_{k=1}^m\int_0^t\sigma_s^{ik}\sigma_s^{jk}
+     \,\mathrm d\lambda_1(s).
 \]
-Istotnie, niezależność współrzędnych $W$ daje
-$[W^k,W^\ell]_t=\delta_{k\ell}t$, a izometria Itô,
-lokalizacja i aproksymacja współczynników procesami
-prostymi pozwalają wyprowadzić tę samą relację dla
-całek stochastycznych. Zastosowanie ważonej wersji
-lematu \ref{lem:weighted-qv} do sum
-$\sum F_{x_ix_j}(t_k,X_{t_k})\Delta_kX^i\Delta_kX^j$
-(dla $i\ne j$ przez polaryzację) daje dokładnie
-składnik drugiego rzędu z macierzą $\sigma\sigma^{\mathsf T}$.
-Część pierwszego rzędu zbiega do całek względem czasu
-i procesów Wienera z izometrii i lokalizacji, jak w
-dowodzie jednowymiarowym. Otrzymujemy tezę.
+Przy dowolnym ciągu podziałów deterministycznych
+o średnicy dążącej do zera sumy kwadratów przyrostów
+$A^i,A^j$ dążą do zera jednostajnie trajektoryjnie
+jak w lemacie~\ref{lem:ito-qv}; sumy kwadratów
+$M^i,M^j$ są ograniczone według prawdopodobieństwa.
+Cauchy--Schwarz eliminuje zatem każdą sumę mieszaną
+zawierającą przyrost $A^i$ lub $A^j$.
+Dostajemy istnienie kowariacji $[X^i,X^j]$
+jako granicy sum mieszanych ucp oraz
+$[X^i,X^j]=[M^i,M^j]$. Dla kwadratów $X^i\pm X^j$
+otrzymujemy tak samo ciągłe niemalejące nawiasy.
+Stosując lemat~\ref{lem:weighted-qv} do tych kwadratów
+i polaryzując, dla ciągłej trajektoryjnie wagi $G$
+uzyskujemy
+\[
+ \sum_{[u,v]\in\pi_n,\,v\le t}
+    G_u\Delta X^i\Delta X^j
+ \xrightarrow{\mathrm{ucp}}\int_0^tG_s\,\dd[X^i,X^j]_s.
+\]
+Całka jest całką względem miary znakowanej skończonej
+wariacji, a jej całkownik ma wyżej podaną gęstość.
+
+Dla ustalonego końca $t$ stosujemy na podziale
+$[0,t]$ wzór Taylora w przestrzeni przy czasie lewego
+końca, a oddzielnie wzór różniczkowania w czasie
+przy nowej wartości przestrzennej. Jeżeli
+$D_k=X_{t_{k+1}}-X_{t_k}$, to przyrost $F$ jest sumą
+$F_t(t_k,X_{t_k})\Delta t_k$,
+$\nabla_xF(t_k,X_{t_k})\cdot D_k$,
+$\frac12D_k^{\mathsf T}D_x^2F(t_k,X_{t_k})D_k$
+i reszty. Na losowym zwartym prostokącie zawierającym
+trajektorię moduły ciągłości $F_t$ i hesjanu
+(w normie operatorowej) kontrolują sumę modułów reszt przez
+\[
+ T\omega_t(|\pi_n|+\max_k\norm{D_k})
+ +\tfrac12\omega_{xx}(\max_k\norm{D_k})
+       \sum_k\norm{D_k}^2 .
+\]
+Pierwsze dwa moduły dążą do zera prawie na pewno,
+a $\sum_k\norm{D_k}^2=\sum_i\sum_k(\Delta X^i)^2$
+jest ograniczona według prawdopodobieństwa.
+Reszta zanika zatem w prawdopodobieństwie; nie
+potrzebujemy mieszanych pochodnych czasowo-przestrzennych.
+
+Sumy czasowe zbiegają trajektoryjnie jako sumy
+Riemanna dla ciągłej funkcji. W sumach liniowych
+zastępujemy $F_{x_i}(t_k,X_{t_k})$ na każdej komórce
+przez proces schodkowy jak w dowodzie jednowymiarowym.
+Jest przewidywalny; jego błąd w normie supremum
+dąży do zera prawie na pewno. Dla całek względem
+czasu mnożymy ten błąd przez
+$\int_0^t|b_s^i|\,\mathrm d\lambda_1(s)$.
+Dla całek stochastycznych lemat~\ref{lem:rp3-03-pullout}
+identyfikuje sumy z całkami prostych wag razy
+$\sigma_s^{ik}$, a energia błędu jest oszacowana przez
+kwadrat normy supremum razy
+$\int_0^t|\sigma_s^{ik}|^2\,\mathrm d\lambda_1(s)$.
+Twierdzenie~\ref{thm:rp3-02-local-bracket-ucp}
+dla każdej współrzędnej daje zbieżność w ucp.
+Skończona liczba indeksów pozwala zsumować granice.
+
+Do składnika kwadratowego stosujemy wcześniej udowodnioną
+ważoną wersję sum mieszanych z
+$G_s=F_{x_ix_j}(s,X_s)$, otrzymując gęstość
+$\sum_k\sigma_s^{ik}\sigma_s^{jk}
+=(\sigma_s\sigma_s^{\mathsf T})_{ij}$.
+Wszystkie całki istnieją trajektoryjnie lub lokalnie:
+pochodne są ograniczone na losowym zwartym obszarze,
+a założenia kontrolują energię i całkę modułu dryfu.
+Sumując granice dowodzimy równości dla ustalonego $t$.
+Obie strony są ciągłe, więc równość na przeliczalnym
+zbiorze gęstym i w $T$ daje równość jednoczesną.
 \end{proof}
 
 \begin{przyklad}[Ruch Browna i funkcje harmoniczne]
@@ -496,21 +707,25 @@ zwartym obszarze. Ten przykład tłumaczy związek
 ruchu Browna z funkcjami harmonicznymi.
 \end{przyklad}
 
-\begin{zadanie}[Kwadrat odległości w $\R^d$]
-Dla $d$-wymiarowego ruchu Browna $B$ wyprowadzić
-równanie dla $R_t^2=\norm{B_t}^2$ i obliczyć jego
+\begin{przyklad}[Kwadrat odległości w $\R^d$]
+Dla $d$-wymiarowego ruchu Browna $B=x+W$ rozpoczętego
+w deterministycznym $x$ wyprowadzimy
+równanie dla $R_t^2=\norm{B_t}^2$ i obliczymy jego
 wartość oczekiwaną, jeśli $B_0=x$ jest deterministyczny.
 
-\emph{Rozwiązanie.} Z \eqref{eq:ito-multi} dla
+\emph{Obliczenia.} Z \eqref{eq:ito-multi} dla
 $F(x)=\sum_i x_i^2$ dostajemy
 \[
 \norm{B_t}^2=\norm{x}^2+2\int_0^t B_s\cdot\dd B_s+d\,t.
 \]
 Po wzięciu wartości oczekiwanych mamy
-$\E\norm{B_t}^2=\norm{x}^2+dt$. Ostatnia równość
+$\E\norm{B_t}^2=\norm{x}^2+dt$, gdyż
+$\E\int_0^T\norm{B_s}^2\,\mathrm d\lambda_1(s)$ jest skończona
+z drugich momentów poszczególnych współrzędnych.
+Ostatnia równość
 może też zostać otrzymana przez zsumowanie
 $\E(B_t^i)^2=x_i^2+t$ dla poszczególnych współrzędnych.
-\end{zadanie}
+\end{przyklad}
 
 \section{Czas lokalny procesu Wienera: pierwszy kontakt}
 Wzór Itô wymaga klasy $C^{1,2}$, tymczasem
@@ -533,17 +748,19 @@ jednocześnie dla wszystkich $t\in[0,T]$,
 \,\dd W_s+L_t^a.
 \tag{3.7}\label{eq:tanaka}
 \]
-Ponadto dla każdego $t$ zachodzi zbieżność w
-prawdopodobieństwie
+Ponadto zachodzi zbieżność w normie maksymalnej
+$L^2$, a więc w szczególności ucp, w formule
 \[
 \frac1{2\varepsilon}\int_0^t
-\ind{\{|W_s-a|<\varepsilon\}}\,\dd s
+\ind{\{|W_s-a|<\varepsilon\}}\,\mathrm d\lambda_1(s)
 \ \longrightarrow\ L_t^a
 \qquad(\varepsilon\downarrow0).
 \tag{3.8}\label{eq:local-time-occ}
 \]
 Proces $L^a$ nazywamy \emph{czasem lokalnym} ruchu Browna
 na poziomie $a$, w przyjętej normalizacji.
+Miara Stieltjesa $\mathrm dL_t^a$ jest skupiona
+na zbiorze chwil $\{t:W_t=a\}$ prawie na pewno.
 \end{twierdzenie}
 \begin{proof}
 Zaczynamy od funkcji wypukłej
@@ -560,68 +777,106 @@ a druga pochodna istnieje poza dwoma punktami
 $a\pm\varepsilon$ i wynosi
 $f_\varepsilon''(x)=\varepsilon^{-1}
 \ind{\{|x-a|<\varepsilon\}}$.
-Aby legalnie stosować wzór Itô, przybliżamy
-$f_\varepsilon$ splotami z gładkim jądrem
-mollifikującym. Pochodne pierwszego rzędu zbiegają
-jednostajnie, a drugie — prawie wszędzie i są
-jednostajnie ograniczone (przy ustalonym
-$\varepsilon$). Ponieważ rozkład $W_s$ ma gęstość
+Jest to też słaba pochodna $f_\varepsilon'$:
+całkując przez części na trzech przedziałach
+rozdzielonych przez $a\pm\varepsilon$, wyrazy brzegowe
+znoszą się dzięki ciągłości $f_\varepsilon'$ w tych punktach.
+Aby stosować wzór Itô, ustalamy nieujemne
+$\eta\in C_c^\infty((-1,1))$ o całce
+$\int_{-1}^{1}\eta(x)\,\mathrm d\lambda_1(x)=1$
+i bierzemy $f_{\varepsilon,h}=f_\varepsilon*\eta_h$,
+gdzie $\eta_h(x)=h^{-1}\eta(x/h)$, $h>0$.
+Funkcja $f_\varepsilon$ jest 1-Lipschitzowska,
+a $f_\varepsilon'$ jest $\varepsilon^{-1}$-Lipschitzowska,
+więc odpowiednie sploty zbiegają do nich jednostajnie
+na całej prostej, z błędami nie większymi od $h$
+i $h/\varepsilon$. Pochodna druga splotu jest
+splotem ograniczonej słabej pochodnej
+$f_\varepsilon''$ z $\eta_h$: jest nieujemna,
+ograniczona przez $1/\varepsilon$ i zbiega punktowo
+poza $a\pm\varepsilon$ (tam $f_\varepsilon''$ jest
+lokalnie stała). Ponieważ rozkład $W_s$ ma gęstość
 przy każdym $s>0$, a $\int_0^T\Prob(W_s=a\pm\varepsilon)
-\,\dd s=0$, zbieżność zdominowana daje
-zbieżność składników drugiego rzędu w $L^1(\Omega)$.
-Izometria Itô daje zbieżność całek z pochodnych
-pierwszego rzędu w $L^2(\Omega)$.
+\,\mathrm d\lambda_1(s)=0$, zbieżność zdominowana daje
+zbieżność składników drugiego rzędu w $L^1$
+normy supremum: supremum całki różnicy jest ograniczone
+przez całkę modułu na całym $[0,T]$. Izometria
+i nierówność Dooba dają zbieżność całek z pochodnych
+pierwszego rzędu w normie maksymalnej $L^2$.
+Wszystkie funkcje podcałkowe są przewidywalne jako
+borelowskie funkcje ciągłego adaptowanego procesu $W$.
+Jednostajna zbieżność samych funkcji i równość
+w gęstych chwilach zapewniają wersję jednoczesną w $t$.
 Przechodząc do granicy w gładkim wzorze Itô, uzyskujemy
 \[
 f_\varepsilon(W_t)=f_\varepsilon(W_0)
 +\int_0^t f_\varepsilon'(W_s)\,\dd W_s
 +\frac1{2\varepsilon}\int_0^t
-\ind{\{|W_s-a|<\varepsilon\}}\,\dd s.
+\ind{\{|W_s-a|<\varepsilon\}}\,\mathrm d\lambda_1(s).
 \tag{3.9}\label{eq:tanaka-eps}
 \]
 Teraz $|f_\varepsilon(x)-|x-a||\le\varepsilon/2$ dla
 każdego $x$, zaś $f_\varepsilon'(x)\to
 \operatorname{sgn}(x-a)$ poza punktem $a$, przy czym
 $|f_\varepsilon'|\le1$. Ponieważ
-$\E\int_0^T\ind{\{W_s=a\}}\,\dd s=0$,
+$\E\int_0^T\ind{\{W_s=a\}}\,\mathrm d\lambda_1(s)=0$,
 z twierdzenia Fubiniego i zbieżności zdominowanej
 mamy
 $\E\int_0^T|f_\varepsilon'(W_s)-
-\operatorname{sgn}(W_s-a)|^2\,\dd s\to0$.
+\operatorname{sgn}(W_s-a)|^2\,\mathrm d\lambda_1(s)\to0$.
 Izometria i nierówność Dooba zapewniają zbieżność
 całek stochastycznych jednostajnie w $L^2$.
-Z \eqref{eq:tanaka-eps} wynika więc zbieżność ucp
-nieujemnych i niemalejących procesów z lewej strony
-\eqref{eq:local-time-occ} do ciągłego procesu
+Z \eqref{eq:tanaka-eps}, oszacowania jednostajnego błędu
+$f_\varepsilon$ oraz nierówności Dooba wynika więc
+zbieżność w normie maksymalnej $L^2$ nieujemnych
+i niemalejących procesów z lewej strony
+\eqref{eq:local-time-occ} do ciągłego adaptowanego procesu
 \[
 L_t^a:=|W_t-a|-|W_0-a|
 -\int_0^t\operatorname{sgn}(W_s-a)\,\dd W_s.
 \]
 Wybieramy podciąg zbieżny jednostajnie prawie na pewno;
-jego granica jest niemalejąca i nieujemna. Dostajemy
-\eqref{eq:tanaka} oraz \eqref{eq:local-time-occ}.
+jego granica jest niemalejąca i nieujemna.
+Na wspólnym zbiorze zerowym z $\calF_0$ bierzemy
+zerową trajektorię $L^a$, otrzymując żądaną wersję.
+Dostajemy \eqref{eq:tanaka} oraz \eqref{eq:local-time-occ}.
+
+Na zbiorze pełnej miary, na którym zachodzi jednostajna
+zbieżność wybranego ciągu dodatnich $\varepsilon_n\downarrow0$,
+niech $[u,v]\subset[0,T]$ będzie przedziałem,
+na którym $W_s\ne a$ dla wszystkich $s$.
+Z ciągłości $W$ minimalna odległość od $a$ na nim
+jest dodatnia. Dla dostatecznie dużych $n$ proces
+z \eqref{eq:local-time-occ} jest stały na $[u,v]$,
+a więc jego jednostajna granica $L^a$ też jest stała.
+Otwarty względnie zbiór $\{s:W_s\ne a\}$ jest
+pokryty przeliczalną rodziną takich podprzedziałów
+(w otoczeniu końców używamy ciągłości).
+Miara Stieltjesa ciągłego $L^a$ nadaje im masę zero,
+a także nie ma atomów. To dowodzi, że jest skupiona
+na zbiorze $\{W=a\}$.
 \end{proof}
 
-\begin{zadanie}[Oczekiwany czas lokalny w zerze]
-Dla procesu Wienera $W_0=0$ obliczyć $\E L_t^0$.
+\begin{przyklad}[Oczekiwany czas lokalny w zerze]
+Dla procesu Wienera $W_0=0$ obliczymy $\E L_t^0$.
 
-\emph{Rozwiązanie.} Biorąc wartości oczekiwane w
+\emph{Obliczenia.} Biorąc wartości oczekiwane w
 \eqref{eq:tanaka}, zauważamy, że całka
 $\int_0^t\operatorname{sgn}(W_s)\,\dd W_s$ jest
 kwadratowo całkowalnym martyngałem o średniej zero,
-gdyż integrand jest ograniczony. Zatem
+gdyż funkcja podcałkowa jest ograniczona. Zatem
 $\E L_t^0=\E|W_t|=\sqrt{2t/\pi}$.
 Wartość jest dodatnia, mimo że $\Prob(W_s=0)=0$
 dla każdej ustalonej chwili $s>0$: czas lokalny
 mierzy nagromadzenie wizyt \emph{w dowolnie małych
 otoczeniach} zera, a nie miarę Lebesgue'a zbioru
 chwil, w których $W_s=0$.
-\end{zadanie}
+\end{przyklad}
 
 \begin{uwaga}[Czego jeszcze nie dowiedliśmy?]
 W tym rozdziale skonstruowaliśmy $L_t^a$ dla każdego
 \emph{ustalonego} $a$. Wspólnie ciągłą wersję w
-parametrach $(t,a)$, pełny wzór okupacyjny i
+parametrach $(t,a)$, pełny wzór gęstości czasu zajęcia i
 analogiczne wyniki dla ogólnych półmartyngałów
 przedstawimy po wprowadzeniu odpowiednich narzędzi.
 Nie wolno uważać \eqref{eq:local-time-occ} za

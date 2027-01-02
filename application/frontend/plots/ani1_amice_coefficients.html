@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="pl">
+<meta charset="utf-8">
+<title>Współczynniki Mahlera i kryterium analityczności Yvette Amice</title>
+<style>body{font:15px system-ui;color:#172033;background:white;margin:14px}label{display:inline-block;margin:0 12px 8px 0}#plot{height:350px}p{line-height:1.45}output{font-weight:600}</style>
+<script src="/api/plotly/bundle.js"></script>
+<body>
+<h3>Zanik współczynników Mahlera a analityczność</h3>
+<label>Rząd analityczności h <input id="h" type="range" min="0" max="2" value="0"> <output id="hvalue">0</output></label>
+<label>Ostatni indeks N <select id="n"><option value="16">16</option><option value="32" selected>32</option><option value="64">64</option><option value="128">128</option></select></label>
+<p style="font-size:13px;margin:2px 0"><span style="color:#64748b">●</span> współczynniki Mahlera &nbsp; <span style="color:#0d9488">●</span> współczynniki znormalizowane &nbsp; <span style="color:#ea580c">◆</span> indeksy 2ᵏ</p>
+<div id="plot" role="img" aria-label="Dokładne wartościowania 2-adyczne współczynników wskaźnika parzystości"></div>
+<p id="info" aria-live="polite"></p>
+<p>Dla f = χ<sub>2ℤ₂</sub> mamy a₀ = 1 oraz aₙ = (−2)ⁿ/2 dla n ≥ 1. Kryterium Yvette Amice wymaga, aby v₂(aₙ/⌊n/2ʰ⌋!) dążyło do +∞. Przy h = 0 wartościowanie pozostaje równe 0 na n = 2ᵏ, mimo że v₂(aₙ) = n−1 rośnie. Przy h ≥ 1 wartościowanie znormalizowane dąży do +∞, a najmniejszy rząd analityczności wynosi 1. To dokładne wartościowania całkowite, nie symulacja p-adycznych liczb rzeczywistych.</p>
+<script>
+function vFactorial(q){let v=0;while(q>0){q=Math.floor(q/2);v+=q;}return v;}
+function draw(){
+ const h=+document.getElementById('h').value,N=+document.getElementById('n').value;
+ const x=Array.from({length:N+1},(_,i)=>i),v=x.map(i=>i===0?0:i-1);
+ const w=x.map((i,j)=>v[j]-vFactorial(Math.floor(i/2**h)));
+ const k=x.filter(i=>i>0&&(i&(i-1))===0);
+ const trace=(y,color)=>({x,y,type:'scatter',mode:'lines+markers',line:{color,width:2},marker:{size:4},hovertemplate:'n = %{x}<br>v₂ = %{y}<extra></extra>'});
+ Plotly.react('plot',[trace(v,'#64748b'),trace(w,'#0d9488'),{x:k,y:k.map(i=>w[i]),type:'scatter',mode:'markers',marker:{color:'#ea580c',size:8,symbol:'diamond'},hovertemplate:'n = %{x} (potęga 2)<br>v₂ = %{y}<extra></extra>'}],{margin:{l:48,r:12,t:12,b:48},font:{family:'system-ui'},xaxis:{title:'indeks n',rangemode:'tozero'},yaxis:{title:'wartościowanie v₂',rangemode:'tozero'},showlegend:false},{displayModeBar:false,responsive:true});
+ document.getElementById('hvalue').textContent=String(h);
+ document.getElementById('info').textContent='h = '+h+'. Dla n = '+N+' znormalizowane wartościowanie wynosi '+w[N]+'. '+(h===0?'Brak zaniku: na wszystkich n = 2ᵏ wynosi 0.':'Zanik wykładniczy modułów znormalizowanych współczynników: v₂ → +∞.')+' Dokładny błąd obcięcia szeregu Mahlera po indeksie N w normie supremum: 2^{−'+N+'}.';
+}
+document.getElementById('h').oninput=draw;document.getElementById('n').onchange=draw;draw();
+</script>
+</body></html>

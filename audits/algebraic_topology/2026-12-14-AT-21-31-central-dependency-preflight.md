@@ -1,0 +1,16 @@
+# AT-21–31 — centralny preflight zależności i wspólnego CI (14.12.2026)
+
+Kandydat wejść 51c993a901ac1749744cd96bf2a3b465f136c1c2; merge-base 275eaaecb74029eb29ab2de89a6d327de76ec774; ITER6 przy porównaniu 38f1c3d44fa81fc095e040220e9d1b0ea8d6ba73. Dwa nowe commity ITER6 zmieniają wyłącznie raporty RTPC-27 sekcja 5, bez zmiany wejść AT. AGENTS.md 763afaeca98643e8f8aed77158cfb218cd010b2c; odczyt planu, standardów, raportów przekazania. Nie ponawiano matematyki, E3/DG-01 ani rachunków.
+
+## Wynik statyczny
+11/11 plików AT-21–31 odczytano na przypiętym drzewie; bloby zgodne z centralnym preflightem źródeł. Porównanie etykiet na bazie i kandydacie dla AT-23–29: 119/119 zachowanych (14+22+26+18+15+14+10), bez nowych lub usuniętych. 44 różne pary (rozdział odsyłający, etykieta w innym rozdziale z tego zakresu) zachowane w skanie ref/eqref/autoref oraz atlasref AT/TOP. Rozkład według celu: AT-23 5, AT-24 13, AT-25 9, AT-26 13, AT-28 4. To kontrola istnienia etykiet, nie wykonawczy resolver ani potwierdzenie wszystkich hipotez. Zmiany treści celów AT-23/24/25/26/28 wobec raportowanych starych blobów wymagają lokalnego rozliczenia rzeczywistych zastosowań, nie otwierania całych rozdziałów. Zależności poza AT-21–31 i archiwa pozostają do rozliczenia wykonawczego; aliasy TOP i GA/ALG mają być sprawdzone produkcyjnym resolverem, nie mechanicznie zmieniane.
+
+AT-29: trzy rzeczywiście importowane moduły nadal mają bloby zgłoszone jako defekty: slabe_twierdzenie_lefschetza.tex e4b089ad64b8cfebaa10ddfe171899da958373fb (#50), rozdmuchanie_punktu_normalna.tex 325196761a3ad18a89f0c023f50d3af1b382a335 oraz rozdmuchanie_punktu_kohomologia.tex 1c9a253d7031c8f84afbd08f44a1e5763ef9bac9 (#52). Oba zgłoszenia nadal otwarte. 0/3 nowych DK-01 PASS, właściciel ALG; nie zmieniano modułów.
+
+## Plan wspólnego CI
+- Uzgodnić wspólne regresje, szczególnie test_topology_chapters_21_22.py (AT-23: 9 historycznie wykrytych niedopasowań) i test_topology_chapters_23_24.py (AT-24/25); nie osłabiać asercji. Celowana poprawka czterech asercji AT-31 już na kandydacie, blob bd8f8ba92cb9db38d2337d72c88342b1f3434492. Pozostałe testy par sprawdzić na połączonych źródłach.
+- Jeden algebraic-topology-global-audit: audyt struktury i zależności, unittest audytora, cała rodzina test_topology*.py, pełny master AT (3 przebiegi PDF), bez undefined references i overfull hbox, stabilne etykiety, artefakt do kontroli wizualnej. Krótkie workflow nie zapewniają kontekstu AT-10 -> AT-30.
+- Produkcyjny resolver AT, indeks/referencje, terminologia/notacja i wymagane bramki ochrony; zachować wcześniejsze ważne dowody. Po naprawie modułów AT-29 rozliczyć także rzeczywisty zakres ALG, nie nadawać PASS na starych wejściach.
+- Workflow pełnego AT obsługuje workflow_dispatch, workflow_call i push tylko na ITER6 oraz at-34-integration-staging. Obecny konektor nie udostępnia dispatch; istniejący marker wskazuje AT-18–20, więc nie zmieniano go na tej nieobsługiwanej gałęzi i nie uruchamiano pozornego CI. Nie nadpisywać cudzej gałęzi staging ani ITER6. Przygotować autoryzowany routing po domknięciu regresji i zależności.
+
+Status: częściowy preflight statyczny; aktualne CI/PDF/resolver i formalizacja otwarte. Brak zmian matematyki, rejestrów i ITER6. Następnie rozliczenie rzeczywistych celów zmienionych zależności oraz aktualizacja wspólnych asercji regresji.
