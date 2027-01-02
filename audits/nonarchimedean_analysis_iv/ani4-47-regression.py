@@ -100,4 +100,38 @@ for p in [2,3,5,7,11,13,17,19,23,29,31]:
     check(sum(c!=0 for c in coefficients)==2)
     for a,b in product(range(p),repeat=2):
         check((a-b)**p%p==(a**p-b**p)%p)
+# Pivot-normalized bases over a valuation ring: the maximum norm
+# of a linear combination is exactly the maximum coefficient norm.
+for p in (2,3,5,7,11,13):
+    for _ in range(1200):
+        d=rng.randrange(1,7); n=d+rng.randrange(1,6)
+        M=[[int(i==j) if j<d else rng.randrange(-p*p,p*p)
+            for j in range(n)] for i in range(d)]
+        c=[rng.randrange(-p*p,p*p)*p**rng.randrange(4) for _ in range(d)]
+        if not any(c):continue
+        z=[sum(c[i]*M[i][j] for i in range(d)) for j in range(n)]
+        check(min(v(x,p) for x in z)==min(v(x,p) for x in c))
+        check(z[:d]==c)
+# Weighted lattice normals of random convex polygons sum to zero.
+from math import gcd
+def cross(o,a,b):return (a[0]-o[0])*(b[1]-o[1])-(a[1]-o[1])*(b[0]-o[0])
+def hull(points):
+    ps=sorted(set(points)); lo=[];hi=[]
+    for p in ps:
+        while len(lo)>=2 and cross(lo[-2],lo[-1],p)<=0:lo.pop()
+        lo.append(p)
+    for p in reversed(ps):
+        while len(hi)>=2 and cross(hi[-2],hi[-1],p)<=0:hi.pop()
+        hi.append(p)
+    return lo[:-1]+hi[:-1]
+for _ in range(5000):
+    H=hull([(rng.randrange(-20,21),rng.randrange(-20,21)) for _ in range(15)])
+    if len(H)<3:continue
+    weighted=[]
+    for a,b in zip(H,H[1:]+H[:1]):
+        x=b[0]-a[0];y=b[1]-a[1];m=gcd(abs(x),abs(y))
+        u=(-y//m,x//m)
+        check(gcd(abs(u[0]),abs(u[1]))==1)
+        weighted.append((m*u[0],m*u[1]))
+    check(tuple(map(sum,zip(*weighted)))==(0,0))
 print(f"{checks} exact assertions PASS")

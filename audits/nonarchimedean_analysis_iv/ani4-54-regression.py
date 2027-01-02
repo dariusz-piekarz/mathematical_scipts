@@ -70,4 +70,22 @@ for den in range(1,12):
         for n in range(-10,11):
             a=Q(-n*num,den)
             check(a+n*alpha==0)
+# Entire preimage disk: any perturbation of valuation >= 1 leaves
+# the distance to every finite centre outside a nested ball unchanged.
+for mask in range(64):
+    b={q[i]:1 for i in range(6) if mask>>i & 1}
+    n=next(n for n in range(1,9)
+           if v(add(b,neg(centres[n]))) is not None
+           and v(add(b,neg(centres[n])))<q[n])
+    val=v(add(b,neg(centres[n])))
+    for j in range(10,21):
+        for e in (Q(1),Q(3,2),Q(2)):
+            z=add(centres[j],{e:1})
+            check(v(add(z,neg(b)))==val)
+# Symbolic weights in Q + Z alpha_1 + Z alpha_2, independent modulo Q.
+for a,b,c,d in product(range(-4,5),repeat=4):
+    v1=(Q(a,5),b,c);v2=(Q(d,5),b,c)
+    check((v1==v2)==(a==d))
+    for j in range(-2,3):
+        check(((Q(a,5),b+j,c)==v1)==(j==0))
 print(count,"exact assertions PASS")

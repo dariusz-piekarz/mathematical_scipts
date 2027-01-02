@@ -1,0 +1,3 @@
+# ANI4-17 — ponowny audyt dowodowy i językowy
+
+Blob 71c06d03d813090fe3991dcfa79cc45ab1f34fe6; 12 dowodów, 1 przykładów. Zweryfikowano pełny dowód twierdzenia Kiehla o równoważności skończonych modułów i snopów koherentnych, iterację na pokryciach Laurenta, globalne generatory, dokładność, obraz prosty i wiązki wektorowe. Dodano pełne dowody formuły projekcji i zmiany podstawy skończonego obrazu prostego bez hipotezy płaskości. Rozliczono niezależność zanurzeń domkniętych od wyboru pokrycia i składanie w kanonicznym wniosku ANI4-17, powiązano z ANI4-14. Ujednolicono pełne nazwy przestrzeni afinoidalnych. 171610 dokładnych kontroli PASS; kanon i kopia identyczne; wszystkie 8 stron diagnostycznych sprawdzonych wizualnie bez przepełnień i brakujących znaków.

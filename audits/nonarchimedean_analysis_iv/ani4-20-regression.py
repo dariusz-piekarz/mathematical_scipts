@@ -54,4 +54,13 @@ for p in (2,3,5,7):
                 check(z[j]*w[i]%p==1)
                 check(all(z[k]==z[j]*w[k]%p for k in range(d) if k not in (i,j)))
                 check([a*pow(w[i],-1,p)%p for a in w]==z)
+# Orthogonal Gauss basis remains independent under p-small perturbations.
+for p in (2,3,5,7):
+    m=p**3
+    for _ in range(500):
+        v=[r.randrange(m) for i in range(6)]
+        if all(x%p==0 for x in v):v[0]=1
+        z=[(v[i]+p*sum(r.randrange(m)*x for x in v))%m for i in range(6)]
+        check(any(x%p for x in z))
+        check(all((x-y)%p==0 for x,y in zip(v,z)))
 print(f"{n} exact finite assertions PASS")

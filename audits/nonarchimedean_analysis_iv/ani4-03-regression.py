@@ -108,4 +108,26 @@ for p in (2,3,5):
                 nc,dc=max_norm_index(mul_z(a,b),p,r)
                 ck(nc==na*nb)
                 ck(dc==da+db)
+# Exact perturbation of division on finite p-power coefficient quotients.
+for p in (2,3,5):
+    m=p**4
+    for d in (1,2,3):
+        P={(0,d):1,(1,0):1}
+        for _ in range(25):
+            H=clean({(0,d+1):p*random.randrange(m//p),(1,d+2):p*random.randrange(m//p)},m)
+            J=clean({(0,0):p*p*random.randrange(m//(p*p)),(1,d+1):p*p*random.randrange(m//(p*p))},m)
+            a=clean({(0,j):random.randrange(m) for j in range(6)},m)
+            def divide(h,z):
+                q={}
+                for k in range(5):q,_=monic_div(add(z,neg(mul(h,q,m),m),m),P,d,m)
+                q2,r=monic_div(add(z,neg(mul(h,q,m),m),m),P,d,m)
+                ck(q==q2)
+                return q,r
+            qf,rf=divide(H,a)
+            qg,rg=divide(add(H,J,m),a)
+            dq,dr=divide(add(H,J,m),neg(mul(J,qf,m),m))
+            ck(add(qg,neg(qf,m),m)==dq)
+            ck(add(rg,neg(rf,m),m)==dr)
+            ck(all(x%(p*p)==0 for x in dq.values()))
+            ck(all(x%(p*p)==0 for x in dr.values()))
 print(f"ANI4-03: {checks} exact assertions PASS")

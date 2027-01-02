@@ -73,4 +73,14 @@ for p in (2,3,5,7,11):
                         for z in (target+Fraction(1,2*p**k),
                                   y, y+Fraction(1,p**n)):
                             check(x+z-y>0)
+# Exact additive-value model of the norm topology under tilting.
+for p in (2,3,5,7,11,13):
+    for n in range(1,8):
+        for a in range(0,200):
+            v0=Fraction(a,p**(n+1))
+            for i in range(5):
+                vi=v0/p**i
+                check((vi>=1)==(v0>=p**i))
+            check((v0>=1)==(v0-1>=0))
+            check((v0*p**n)/p**n==v0)
 print(checks,"exact assertions PASS")

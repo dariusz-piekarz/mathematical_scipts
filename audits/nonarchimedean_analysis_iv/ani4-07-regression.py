@@ -84,4 +84,11 @@ for p in (3,5,7,11):
             ck(times(q,inverse(q))==(1,0))
             b.append([times(x,q) for x in row])
         ck(rank(b)==r)
+# Finite separable model: F_p[X]/(X²-d) is a product of fields or a field.
+for p in (3,5,7,11,13,17):
+    for d in range(1,p):
+        def square(x): a,b=x;return ((a*a+d*b*b)%p,2*a*b%p)
+        for a,b in product(range(p),repeat=2):
+            if (a,b)!=(0,0):
+                ck(square((a,b))!=(0,0))
 print(f"{checks} exact assertions PASS")

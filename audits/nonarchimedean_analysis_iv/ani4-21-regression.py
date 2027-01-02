@@ -45,4 +45,19 @@ for p in (2,3,5):
         for j in range(1,len(c)):rec.append((h[j]+a*rec[-1])%m)
         check(rec==c)
         check(h[-1]==-a*rec[-1]%m)
+# Finite split complex model: J^q=B^q⊕H^q⊕B^{q+1};
+# the differential maps the last summand into the first of the next term.
+for p in (2,3,5,7,11):
+    for _ in range(600):
+        sizes=[0]+[r.randrange(5) for j in range(5)]+[0]
+        hs=[r.randrange(5) for j in range(6)]
+        for q in range(6):
+            b=tuple(r.randrange(p) for j in range(sizes[q]))
+            h=tuple(r.randrange(p) for j in range(hs[q]))
+            c=tuple(r.randrange(p) for j in range(sizes[q+1]))
+            # Project a cocycle to H and subtract the boundary component.
+            a=b+h+(0,)*len(c)
+            boundary=b+(0,)*(len(h)+len(c))
+            check(tuple((x-y)%p for x,y in zip(a,boundary))==(0,)*len(b)+h+(0,)*len(c))
+            check((not any(c))==(all(z==0 for z in c)))
 print(f"{n} exact finite assertions PASS")

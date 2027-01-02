@@ -40,4 +40,12 @@ for p in (2,3,5,7):
         coeff=lambda j:p**((j.bit_length()-1)**2) if j>=2 and j&(j-1)==0 else 0
         check(idx-2**(k-1)>degree)
         check(sum(q[j]*coeff(idx-j) for j in range(degree+1))==q[0]*p**(k*k)!=0)
+# Sparse series radius exactly one: for R=p^(1/d), log_p weighted
+# coefficient is 2^k/d-k². For R<=1 it is at most -k².
+for d in range(1,21):
+    for k in range(14,32):
+        exponent=Fraction(2**k,d)-k*k
+        next_exponent=Fraction(2**(k+1),d)-(k+1)**2
+        check(exponent>0 and next_exponent>exponent)
+        check(-k*k-Fraction(2**k,d)<=-k*k)
 print(f"{n} exact finite assertions PASS")

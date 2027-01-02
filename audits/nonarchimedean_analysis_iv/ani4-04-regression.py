@@ -87,4 +87,19 @@ for p in (2,3,5):
         k=((diff[0]-c*diff[1])%m,0)
         ck(k[0]%p==0)
         ck(((k[0]+c*diff[1]+lift[0])%m,(diff[1]+lift[1])%m)==x)
+# Generator perturbation: inverse of I+C in finite p-power quotients.
+for p in (2,3,5):
+    m=p**4
+    I=((1,0),(0,1))
+    def mm(A,B):return tuple(tuple(sum(A[i][k]*B[k][j] for k in range(2))%m for j in range(2)) for i in range(2))
+    def ma(A,B):return tuple(tuple((A[i][j]+B[i][j])%m for j in range(2)) for i in range(2))
+    for _ in range(300):
+        C=tuple(tuple(p*random.randrange(m//p) for j in range(2)) for i in range(2))
+        D=tuple(tuple(-a%m for a in row) for row in C)
+        P=I;V=I
+        for k in range(1,4):
+            P=mm(P,D);V=ma(V,P)
+        U=ma(I,C)
+        ck(mm(U,V)==I and mm(V,U)==I)
+        ck(all((U[i][j]-I[i][j])%p==0 for i,j in product(range(2),repeat=2)))
 print(f"{checks} exact assertions PASS")

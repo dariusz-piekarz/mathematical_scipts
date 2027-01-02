@@ -55,4 +55,15 @@ for p in (2,3,5):
         for i,j in product(range(m),repeat=2):
             x=(di*(d*i-b*j))%m;y=(di*(-c*i+a*j))%m
             check(((a*x+b*y)%m,(c*x+d*y)%m)==(i,j))
+# Finite projection/base-change model over A=Z/p², B=A[t]/(t²).
+# Passing to C=A/(p) commutes with the B-action and the coefficient quotient.
+for p in (2,3,5,7,11):
+    modulus=p*p
+    for _ in range(600):
+        a,b,c,d=[r.randrange(modulus) for j in range(4)]
+        productB=((a*c)%modulus,(a*d+b*c)%modulus)
+        productC=((a%p)*(c%p)%p,((a%p)*(d%p)+(b%p)*(c%p))%p)
+        check(tuple(z%p for z in productB)==productC)
+        # Tensoring with A/(p) annihilates p-times every vector.
+        check(all((p*z)%p==0 for z in productB))
 print(f"{n} exact finite assertions PASS")

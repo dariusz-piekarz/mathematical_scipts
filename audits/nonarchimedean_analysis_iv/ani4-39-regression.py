@@ -55,4 +55,29 @@ for m,n in product(range(121),repeat=2):
     x=(-m,-n,0,1)
     eq(allowed(x),m==0 or n==0)
     if allowed(x):eq(D(x),0)
+# Algebraic Laurent splitting is strict with respect to the coefficient
+# lattices (finite polynomial models at several p-adic depths).
+from random import Random
+r=Random(3901)
+for p in (2,3,5,7,11):
+    for _ in range(1200):
+        n=r.randrange(1,7)
+        coeff={i:p**n*r.randrange(-200,201) for i in range(-12,13)}
+        u={i:c for i,c in coeff.items() if i>=0}
+        v={i:-c for i,c in coeff.items() if i<0}
+        eq(all(c%(p**n)==0 for c in list(u.values())+list(v.values())),True)
+        eq({i:u.get(i,0)-v.get(i,0) for i in coeff},coeff)
+# Discrete split finite algebra model: denominators determine points and
+# agreeing functions on the resulting finite cover glue uniquely.
+for _ in range(4000):
+    X=set(range(r.randrange(1,25)))
+    cover=[{x for x in X if r.randrange(2)} for i in range(3)]
+    cover.append(X-set.union(*cover))
+    values={x:r.randrange(17) for x in X}
+    glued={}
+    for C in cover:
+        for x in C:
+            eq(glued.get(x,values[x]),values[x])
+            glued[x]=values[x]
+    eq(glued,values)
 print(f'{checks} exact assertions PASS')

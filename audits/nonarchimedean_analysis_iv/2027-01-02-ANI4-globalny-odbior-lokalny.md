@@ -1,0 +1,8 @@
+# ANI4 – ponowny odbiór lokalny tomu (02.01.2027)
+
+- Wprowadzenie i 56 rozdziałów, wszystkie pary kanon/kopia zgodne; etykiety wcześniejszych wyników zachowane, nowe etykiety unikatowe (odsyłacz do przykładu o kierunkach punktu Gaussa poprawiono zgodnie z kanonicznym właścicielem).
+- 701 dowodów (+96 względem 605), 158 przykładów (+3), 1058 jednostek formalnych, 1115 etykiet. 1496/1496 odsyłaczy rozliczonych (1290 lokalnych i 206 kwalifikowanych, 61 zewnętrznych właścicieli, 110 ścieżek zależności).
+- Ponowna recenzja dowodów i terminologii rozdział po rozdziale. Macierze i raporty z 02.01.2027 przypinają faktyczne bloby źródłowe. Głębokie twierdzenia zewnętrzne oddzielono od dowodów własnych, w tym ogólne twierdzenie Raynauda, twierdzenia o semistabilnej redukcji krzywych, pełną uniformizację Mumforda i ogólną równoważność kategorii teorii przestrzeni perfektoidalnych. Dowody wariantów szczególnych i konsekwencji są kompletne w przyjętym zakresie. Regresje nie są dowodami ogólnych twierdzeń.
+- 56/56 regresji Python, 10 337 957 dokładnych kontroli PASS; wyniki w pliku 2027-01-02-ANI4-regresje-globalne.json. 18/18 testów globalnych/integracyjnych unittest (włącznie z TCN i ANI1–3). Kontrole terminologii map, zwartości ciągowej i gradacji: 114 źródeł, 0 naruszeń; polska terminologia: 57 źródeł, 0 naruszeń.
+- Lokalny diagnostyczny pełny skład 484 stron (Tectonic) bez ostrzeżeń o przepełnieniach, brakujących znakach, niezdefiniowanych odsyłaczach i niedozwolonych znacznikach PDF. Ścisłe kontrole rozdziałowe i ich oględziny odnotowano w audytach.
+- Produkcyjne CI, PDF i rejestry: następny etap, po publikacji źródeł; lokalny skład nie zastępuje produkcyjnego odbioru.

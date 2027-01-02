@@ -1,0 +1,4 @@
+# ANI4-53 — ponowny audyt dowodowy i językowy
+
+Blob a946d6c49c16d7477b9cacdffc1b861793520f14; 11 dowodów, 4 przykłady. Uzupełniono pełny wielowymiarowy rachunek względnego Frobeniusa: skończona wolność, włókna geometryczne, homeomorfizm oraz równoważność kategorii skończonych pokryć étale przez jawne quasi-odwrotne ściąganie i względny Frobenius skończonej algebry étale. Sprawdzono dotychczasowe dowody o punktach wymiernych, normach i nierozdzielczości. 41091 kontroli dokładnych PASS; kanon i kopia identyczne; wszystkie 8 stron diagnostycznych sprawdzone wizualnie bez przepełnień i brakujących znaków.
+Końcowa korekta terminologii lub dokładnego właściciela odsyłacza: blob f27c6960e3dec80d45650a974e0e179bc5437cc0; dowody i etykiety zachowane. Powtórzono lokalny skład i skan zmienionego źródła.

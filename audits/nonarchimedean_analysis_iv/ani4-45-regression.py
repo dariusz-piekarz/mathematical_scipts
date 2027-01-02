@@ -129,4 +129,26 @@ for p,m in product([2,3,5,7],range(1,61)):
     while n%p==0:
         n//=p
     check(n*m==sum(1 for a,b in product(range(n),range(m))))
+# Exact finite models of the quotient atlas: intervals shorter than ell
+# have unique lift modulo ell; the atlas transition integers add.
+for _ in range(12000):
+    ell=Q(rng.randrange(1,37),rng.randrange(1,9))
+    u=ell*Q(rng.randrange(-100,101),20)
+    width=ell*Q(rng.randrange(1,20),20)
+    v=u+width
+    check((u%ell)!=(v%ell))
+    check(all(not(0<abs(n*ell)<width) for n in range(-4,5)))
+    i,j,k=[rng.randrange(-5,6) for _ in range(3)]
+    x=u+i*ell;y=u+j*ell;z=u+k*ell
+    check((y-x)/ell+(z-y)/ell==(z-x)/ell)
+# At u=1, with s=1-u, the projective parameter X/Y has
+# a simple zero: leading coefficients of s^2 X and s^3 Y both 1.
+for p in (2,3,5,7,11,13,17):
+    for _ in range(1000):
+        s0=p*rng.randrange(1,p**4)
+        M=p**6
+        x=(1-s0+s0*s0*rng.randrange(M))%M
+        y=((1-s0)**2+s0**3*rng.randrange(M))%M
+        check(x%p==1 and y%p==1)
+        check((s0*x*pow(y,-1,M)-s0)%p**2==0)
 print(f"{checks} exact assertions PASS")

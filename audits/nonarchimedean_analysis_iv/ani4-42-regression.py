@@ -55,4 +55,23 @@ for _ in range(22000):
 for g in range(0,10):
     for m in range(0,20):
         eq(2*g-2+m>0,(m>=3 if g==0 else m>=1 if g==1 else True))
+# Mark infinity plus m finite p-adic residues. Pairwise joins are all
+# branching balls of the trie, hence all medians of marked triples.
+for p in (2,3,5,7,11,13):
+    for _ in range(1000):
+        m=r.randrange(2,13); n=6
+        vals=r.sample(range(p**n),m)
+        joins={(vp(x-y,p),x%p**vp(x-y,p)) for x,y in combinations(vals,2)}
+        todo=[vals]; nodes=set()
+        while todo:
+            group=todo.pop()
+            if len(group)<=1:continue
+            k=min(vp(x-y,p) for x,y in combinations(group,2))
+            nodes.add((k,group[0]%p**k))
+            sub={}
+            for x in group:sub.setdefault(x//p**k%p,[]).append(x)
+            eq(len(sub)>=2,True)
+            todo.extend(sub.values())
+        eq(nodes,joins)
+        eq(1<=len(nodes)<=m-1,True)
 print(f'{checks} exact assertions PASS')

@@ -73,4 +73,28 @@ for p in (2,3,5):
                       and all(x*g<=ps[0]*g for x in ps)
                       and b<=ps[0]*g)
             ck(direct==combined)
+# Weighted maxima, including radii not powers of p (rational positive thresholds).
+for p in (2,3,5):
+    m=p**6
+    def norm(x):
+        x%=m
+        if not x:return Q(0)
+        e=0
+        while x%p==0:x//=p;e+=1
+        return Q(1,p**e)
+    for _ in range(1500):
+        h=[random.randrange(m) for _ in range(5)]
+        r=[Q(1)]+[Q(random.randint(1,9),random.randint(1,9)) for _ in h[1:]]
+        H=max(norm(x)/s for x,s in zip(h,r))
+        if not H:continue
+        hp=[]
+        for x,s in zip(h,r):
+            v=0
+            while Q(1,p**v)>=s*H:v+=1
+            hp.append((x+p**v*random.randrange(m))%m)
+        ck(max(norm(x)/s for x,s in zip(hp,r))==H)
+        ck([i for i,(x,s) in enumerate(zip(h,r)) if norm(x)/s==H]
+           ==[i for i,(x,s) in enumerate(zip(hp,r)) if norm(x)/s==H])
+        ck(all(norm(x)<=s*norm(h[0]) for x,s in zip(h,r))==
+           all(norm(x)<=s*norm(hp[0]) for x,s in zip(hp,r)))
 print(f"{checks} exact assertions PASS")

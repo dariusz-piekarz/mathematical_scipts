@@ -45,4 +45,25 @@ for a,b in product(range(3),repeat=2):
         ev=lambda u,v:((u+v)%3,(u-v)%3)
         check(ev(a*c+b*d,a*d+b*c)==tuple(x*y%3 for x,y in zip(ev(a,b),ev(c,d))))
 check(len({ev(a,b) for a,b in product(range(3),repeat=2)})==9)
+# In characteristic p, a purely inseparable polynomial after adjoining
+# its root produces a single local factor F_p[e]/(e^p).
+for p in (2,3,5,7):
+    def mul(a,b):
+        c=[0]*p
+        for i,x in enumerate(a):
+            for j,y in enumerate(b):
+                if i+j<p:c[i+j]=(c[i+j]+x*y)%p
+        return c
+    one=[1]+[0]*(p-1)
+    for _ in range(500):
+        a=[r.randrange(p) for j in range(p)]
+        power=one
+        for j in range(p):power=mul(power,a)
+        check(power==[a[0]]+[0]*(p-1))
+        if a[0]:
+            inv=one
+            for j in range(p-1):inv=mul(inv,a)
+            inv=[z*pow(a[0],-1,p)%p for z in inv]
+            check(mul(a,inv)==one)
+        else:check(power==[0]*p)
 print(f"{n} exact finite assertions PASS")

@@ -74,4 +74,14 @@ for _ in range(4000):
             vals.append((i*a[0][0]+j*a[1][0]+k*a[2][0],
                          i*a[0][1]+j*a[1][1]+k*a[2][1]))
     eq(min(vals),(target[0]*n,target[1]*n))
+# Rank-two valuation stabilization under coefficient perturbation of increasing
+# p-adic order, plus continuity of the product.
+for p in (2,3,5,7,11):
+    for _ in range(1600):
+        f=trim([r.randrange(-12,13)*p**r.randrange(0,5) for i in range(6)])
+        if not f:continue
+        N=w(f,p,'zero')[0]+1
+        g=trim([p**N*r.randrange(-100,101) for i in range(8)])
+        eq(w(add(f,g),p,'zero'),w(f,p,'zero'))
+        eq(w(add(f,g),p,'infinity'),w(f,p,'infinity'))
 print(f'{checks} exact assertions PASS')

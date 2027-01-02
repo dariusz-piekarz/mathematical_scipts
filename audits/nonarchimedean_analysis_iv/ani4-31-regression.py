@@ -57,4 +57,18 @@ for _ in range(12000):
     u=Fraction(r.randrange(0,30),r.randrange(1,8)) # v(u)>=0
     s= min(0,b) if b else Fraction(r.randrange(0,40),r.randrange(1,8)) # v(S-b)
     eq(min(u+b,s),min(u,s))
+# Finite split algebra model: restrictions of a finite module and pushforwards
+# commute with restriction to any subset of the base.
+for _ in range(5000):
+    base=list(range(r.randrange(1,9)))
+    sources=list(range(r.randrange(1,20)))
+    f={j:r.choice(base) for j in sources}
+    dims={j:r.randrange(0,8) for j in sources}
+    U={i for i in base if r.randrange(2)}
+    pushed={i:sum(dims[j] for j in sources if f[j]==i) for i in base}
+    eq(sum(pushed[i] for i in U),sum(dims[j] for j in sources if f[j] in U))
+    a={j:r.randrange(dims[j]+1) for j in sources}
+    c={j:dims[j]-a[j] for j in sources}
+    for i in U:
+        eq(sum(a[j] for j in sources if f[j]==i)+sum(c[j] for j in sources if f[j]==i),pushed[i])
 print(f'{checks} exact assertions PASS')

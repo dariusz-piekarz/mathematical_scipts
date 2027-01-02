@@ -73,4 +73,27 @@ for p in (2,3,5,7,11,13,17):
         order=max(i for i,c in enumerate(f) if c and val(c,p)+i==m)
         if m==0:eq(order,0)
         eq((m,-order)>=(0,0),True)
+# Constructible complement: in each excluded rational region choose a
+# maximal numerator; the strict quotient condition survives a common chart.
+for _ in range(12000):
+    rows=[[(r.randrange(0,8),r.randrange(-10,11)) for _ in range(5)] for _ in range(3)]
+    for row in rows:
+        g=row[0]
+        h=min(row[1:])
+        excluded=h<g
+        z=(g[0]-h[0],g[1]-h[1])
+        eq(excluded,z>(0,0))
+        eq(all((v[0]-h[0],v[1]-h[1])>=(0,0) for v in row[1:]),True)
+        if excluded:
+            eq(all((v[0]-h[0],v[1]-h[1])>=(0,0) for v in row),True)
+# Finite valuations model the compatibility of rational restrictions on
+# pairwise and triple intersections and coverage by maximal denominators.
+for _ in range(10000):
+    vals=[(r.randrange(0,5),r.randrange(-4,5)) for _ in range(5)]
+    charts=[all(x>=v for x in vals) for v in vals]
+    eq(any(charts),True)
+    for i in range(5):
+        for j in range(i+1,5):
+            if charts[i]:
+                eq(charts[j],vals[j]==vals[i])
 print(f'{checks} exact assertions PASS')

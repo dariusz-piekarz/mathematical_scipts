@@ -79,4 +79,20 @@ for n in (1,2,3,4):
             a=[1 if u==s else -1 for u,s in zip(c,ss)]
             sc=sum(x*y for x,y in zip(a,c))
             ck(all(sc>sum(x*y for x,y in zip(a,e)) for e in corners if e!=c))
+# Extremal supports of nonzero Laurent polynomials in lexicographic order.
+for p in (2,3,5,7):
+    for n in (1,2,3):
+        for _ in range(250):
+            def poly():
+                a={tuple(random.randint(-3,3) for _ in range(n)):random.randrange(1,p) for j in range(10)}
+                return a
+            a,b=poly(),poly()
+            c={}
+            for i,x in a.items():
+                for j,y in b.items():
+                    k=tuple(v+w for v,w in zip(i,j))
+                    c[k]=(c.get(k,0)+x*y)%p
+            c={k:v for k,v in c.items() if v}
+            ck(min(c)==tuple(v+w for v,w in zip(min(a),min(b))))
+            ck(max(c)==tuple(v+w for v,w in zip(max(a),max(b))))
 print(f"{checks} exact assertions PASS")

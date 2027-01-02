@@ -48,4 +48,39 @@ for _ in range(25000):
     eq(a>0 and b>0,0<a<n)
     eq(a==0,b==n)
     eq(a==n,b==0)
+# Exact norm multiplicativity in the plane cubic chart y^2=x(x-1)(x-2).
+def mul(a,b):
+    h=[0]*(len(a)+len(b)-1)
+    for i,x in enumerate(a):
+        for j,y in enumerate(b):h[i+j]+=x*y
+    return h
+def add(a,b):
+    h=[0]*max(len(a),len(b))
+    for i,x in enumerate(a):h[i]+=x
+    for i,x in enumerate(b):h[i]+=x
+    return h
+for p in (5,7,11,13,17):
+    for _ in range(1500):
+        a,b,c,d=[[r.randrange(-p*p,p*p)*p**r.randrange(3) for _ in range(5)] for _ in range(4)]
+        if not any(a+b) or not any(c+d):continue
+        h=add(mul(a,c),mul(mul(b,d),[0,2,-3,1]))
+        j=add(mul(a,d),mul(b,c))
+        eq(order(h+j,p),order(a+b,p)+order(c+d,p))
+    # Every special point of the cubic has one unit partial derivative.
+    for x in range(p):
+        for y in range(p):
+            if (y*y-x*(x-1)*(x-2))%p==0:
+                u=2*y%p;v=(-3*x*x+6*x-2)%p
+                eq(u!=0 or v!=0,True)
+                # Hensel lift for the selected variable; vary the other by p.
+                for t in range(5):
+                    X=x+p*t if u else x
+                    Y=y if u else y+p*t
+                    for n in range(1,5):
+                        F=Y*Y-X*(X-1)*(X-2)
+                        eq(F%p**n,0)
+                        delta=(-F//p**n*pow(u or v,-1,p))%p
+                        if u:Y+=p**n*delta
+                        else:X+=p**n*delta
+                        eq((Y*Y-X*(X-1)*(X-2))%p**(n+1),0)
 print(f'{checks} exact assertions PASS')

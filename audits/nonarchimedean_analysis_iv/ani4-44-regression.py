@@ -92,4 +92,27 @@ for _ in range(15000):
         check(left.denominator==right.denominator==1)
 # Parallel edge example.
 check(lap(2,[(0,1,Q(1)),(0,1,Q(1))],[Q(0),Q(1,2)])==[Q(-1),Q(1)])
+# Residue slopes at the unit Gauss point; use additive p-adic values.
+def vp(a,p):
+    if not a:return 99
+    v=0
+    while a%p==0:a//=p;v+=1
+    return v
+for p in (2,3,5,7,11,13):
+    for _ in range(1500):
+        roots=[(Q(rng.randrange(-p*p,p*p),p**rng.randrange(3)),rng.randrange(-5,6))
+               for _ in range(7)]
+        vals=lambda a:vp(a.numerator,p)-vp(a.denominator,p)
+        orders=[]
+        h=Q(1,3)
+        for b in range(p):
+            F=lambda t:sum(m*min(t,vals(a-b)) for a,m in roots)
+            slope=(F(h)-F(0))/h
+            order=sum(m for a,m in roots if vals(a-b)>0)
+            check(slope==order)
+            orders.append(order)
+        F=lambda t:sum(m*min(t,vals(a)) for a,m in roots)
+        infinity=(F(-h)-F(0))/h
+        check(infinity==-sum(m for a,m in roots if vals(a)>=0))
+        check(sum(orders)+infinity==0)
 print(f"{checks} exact assertions PASS")

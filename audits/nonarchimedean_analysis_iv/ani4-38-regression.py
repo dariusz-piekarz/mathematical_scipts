@@ -67,4 +67,15 @@ for p in (2,3,5,7,11):
         b1=(b+p**(n+1)*r.randrange(p))%mod
         eq(a%p**n==0,a1%p**n==0)
         eq(b1%p**n==0 and b1%p**(n+1)!=0,True)
+# Cut of elements infinitesimal relative to delta=(0,1).
+# The first coordinate is nonnegative by the uniform upper bound
+# on multiplicative values; positive first coordinate is sent to infinity.
+def cut(v):
+    return INF if v==INF or v[0]>0 else (0,v[1])
+for _ in range(20000):
+    a,b=(r.randrange(3),r.randrange(-20,21)),(r.randrange(3),r.randrange(-20,21))
+    eq(cut(mul(a,b)),mul(cut(a),cut(b)))
+    f=[(0,r.randrange(-20,21))]+[(r.randrange(3),r.randrange(-20,21)) for j in range(3)]
+    g=(r.randrange(3),r.randrange(-20,21))
+    eq(rational(f,g),rational([cut(x) for x in f],cut(g)))
 print(f'{checks} exact assertions PASS')

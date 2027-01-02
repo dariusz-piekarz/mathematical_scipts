@@ -83,4 +83,17 @@ for p in (2,3,5):
         # have exactly norm one (and if it is in the unit ball it reduces to zero).
         if b and compare((-v(b),1),(0,0))<=0:
             ck(compare((-v(b),1),(0,0))<0)
+# Finite box monoids: irrational exponents cancel and rational residues agree.
+from itertools import product
+for weights in ((1,-1),(2,-3),(1,1,-2),(0,1,-1),(0,0,0)):
+    box=list(product(range(9),repeat=len(weights)))
+    M={a for a in box if sum(w*x for w,x in zip(weights,a))==0}
+    zero=(0,)*len(weights)
+    F={a for a in M-{zero} if not any(b!=a and all(x<=y for x,y in zip(b,a)) for b in M-{zero})}
+    generated={zero}
+    for a in sorted(M,key=sum):
+        if a==zero: continue
+        ck(any(tuple(x-y for x,y in zip(a,b)) in generated for b in F if all(y<=x for x,y in zip(a,b))))
+        generated.add(a)
+    ck(generated==M)
 print(f"{checks} exact assertions PASS")

@@ -72,4 +72,18 @@ for p in (2,3,5,7,11,13,17,19):
     for i,j,k in product(range(p),repeat=3):
         check(monomial_mul(monomial_mul(i,j),k)==monomial_mul(i,monomial_mul(j,k)))
     check(monomial_mul(p-2,1)==p-1 and monomial_mul(p-1,1) is None)
+# Multivariate monomial grouping and the nilpotent geometric fiber.
+for p in (2,3,5,7):
+    for d in range(1,4):
+        J=list(product(range(p),repeat=d))
+        check(len(J)==p**d)
+        for e in product(range(2*p),repeat=d):
+            k=tuple(x//p for x in e);j=tuple(x%p for x in e)
+            check(tuple(p*x+y for x,y in zip(k,j))==e)
+            check(j in J)
+        # p-th powers of idempotents in a split etale algebra have
+        # exactly the same idempotent support.
+        for n in range(1,6):
+            for e in product(range(2),repeat=n):
+                check(tuple(x**p%p for x in e)==e)
 print(checks,"exact assertions PASS")

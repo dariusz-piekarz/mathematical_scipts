@@ -1,0 +1,3 @@
+# ANI4-44 — ponowny audyt dowodowy i językowy
+
+Blob 514554ef3c372d3b0bd8e6743241d05b196a418c; 15 dowodów, 3 przykłady. Jawnie wykazano lokalną identyczność resztową nachyleń na prostej projektowej we wszystkich kierunkach, łącznie z nieskończonością; dla ogólnej krzywej nadal jawnie zewnętrzna. Uzupełniono uzasadnienie globalnego ilorazu meromorficznego i odwracalności po usunięciu dzielnika, pełne kryterium istnienia funkcji harmonicznej z zadanymi nachyleniami półprostych; sprawdzono znak Laplasjanu, wzór Poincarégo–Lelonga i całki. 426301 dokładnych kontroli PASS; kanon i kopia identyczne; wszystkie 8 stron diagnostycznych sprawdzone wizualnie bez przepełnień i brakujących znaków.

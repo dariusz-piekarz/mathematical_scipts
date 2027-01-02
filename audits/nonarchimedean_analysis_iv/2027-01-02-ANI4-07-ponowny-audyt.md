@@ -1,0 +1,4 @@
+# ANI4-07 — ponowny audyt dowodowy i językowy
+
+Blob d90f545b47ebffefbb824882340f94aa9906f922; 9 dowodów, 4 przykładów. Zweryfikowano własność uniwersalną, normy ilorazowe, domkniętość relacji, względny tensor, zmianę ciała, moduły skończone i wierną płaskość. Dodano pełny dowód zachowania promienia spektralnego, iniektywności redukcji stopniowanych i zwykłych, kontrakcji nilradykału oraz zachowania zredukowania dla skończonej rozdzielczej zmiany ciała z odsyłaczami do kanonicznych dowodów pomocniczych, w odróżnieniu od przykładu nierozdzielczego. 41322 dokładne kontrole PASS; kanon i kopia identyczne; wszystkie 7 stron diagnostycznych sprawdzonych wizualnie bez przepełnień i brakujących znaków.
+Końcowa korekta terminologii lub dokładnego właściciela odsyłacza: blob f7028c2f359020a22938abe803c7c211f5f745b1; dowody i etykiety zachowane. Powtórzono lokalny skład i skan zmienionego źródła.

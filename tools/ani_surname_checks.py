@@ -16,6 +16,7 @@ RULES = (
         r"\b(?:na Banacha|nad Puiseux|nad Levi-Civity|w Puiseux|"
         r"do Hausdorffa|w Hausdorffa|z Younga|z Höldera|"
         r"przez Tonellego|z Tonellego|przez Taylora)\b")),
+    ("instrumental-surname", re.compile(r"\b(?:Banachem|Hilbertem|Fréchetem|Banachami|Frechetami|Hausdorffem|Fredholmem|Banachów|Hilbertów)\b")),
     ("bare-frobenius", re.compile(r"\bFrobenius\b(?!\s+non-splitting)")),
     ("bare-integration-rule", re.compile(
         r"(?<![\w-])(?:Fubini|Tonelli|Plancherel|Young|Hölder|Dirac)(?![\w-])")),

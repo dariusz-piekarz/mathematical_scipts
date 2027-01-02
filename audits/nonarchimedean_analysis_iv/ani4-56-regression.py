@@ -63,4 +63,32 @@ for i in range(4000):
 for n in range(1,1000):
     check((0,n)<(1,0))
     check((n,-n*n)>(n-1,n*n))
+# Exact order on finite truncations of lexicographic value groups:
+# convex subgroups are tails; rational conditions are tests of membership.
+for d in range(1,8):
+    for k,j in product(range(1,d+1),repeat=2):
+        inc=(k>=j)
+        for i in range(d):
+            if inc and i>=k:check(i>=j)
+    for i in range(d):
+        opens=[k for k in range(1,d+1) if i>=k]
+        check(all(j in opens for k in opens for j in range(1,k+1)))
+# Hardy differential of finite Laurent polynomials in x and u,
+# D(x^a u^b)=a x^(a-1)u^b - b x^a u^b.
+def deriv(f):
+    r={}
+    for (b,a),c in f.items():
+        if a:r[(b,a-1)]=r.get((b,a-1),0)+a*c
+        if b:r[(b,a)]=r.get((b,a),0)-b*c
+    return {k:v for k,v in r.items() if v}
+def plus(f,g):
+    r=f.copy()
+    for k,v in g.items():r[k]=r.get(k,0)+v
+    return {k:v for k,v in r.items() if v}
+for _ in range(4000):
+    f={x:Fraction(rnd.choice((-2,-1,1,2))) for x in rnd.sample(terms,5)}
+    g={x:Fraction(rnd.choice((-3,-1,1,3))) for x in rnd.sample(terms,3)}
+    df=deriv(f)
+    if df:check(min(b for b,a in df)>=min(b for b,a in f))
+    check(deriv(mul(f,g))==plus(mul(df,g),mul(f,deriv(g))))
 print(checks,"exact assertions PASS")

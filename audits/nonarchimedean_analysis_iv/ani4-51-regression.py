@@ -92,4 +92,30 @@ for p in (2,3,5,7,11,13):
 for n in range(-200,201):
     f={((n,),()):Fraction(3,7)}
     check(deriv(f).get(((-1,),(0,)),0)==0)
+# Exact Koszul block checks in positive characteristic.
+for p in (2,3,5,7):
+    for d in range(1,5):
+        for w in product(range(p+1),repeat=d):
+            S=tuple(i for i in range(d) if w[i])
+            j=next((i for i in S if w[i]%p),None)
+            for q in range(len(S)+1):
+                for I in combinations(S,q):
+                    nu=tuple(w[i]-(i in I) for i in range(d))
+                    f={(nu,I):Fraction(1)}
+                    df=deriv(f)
+                    check(all(tuple(e[i]+(i in J) for i in range(d))==w for e,J in df))
+                    if j is None:
+                        check(all(x.numerator%p==0 for x in df.values()))
+                    else:
+                        # contraction in the weight block: remove j and multiply by T_j
+                        def h(F):
+                            out={}
+                            for (e,J),v in F.items():
+                                if j not in J:continue
+                                k=J.index(j);E=list(e);E[j]+=1
+                                key=tuple(E),J[:k]+J[k+1:]
+                                out[key]=out.get(key,0)+v*((-1)**k)*pow(w[j],-1,p)
+                            return out
+                        z=add(deriv(h(f)),h(deriv(f)))
+                        check(all((z.get(key,0)-f.get(key,0)).numerator%p==0 for key in set(z)|set(f)))
 print(checks,"exact assertions PASS")

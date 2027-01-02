@@ -1,0 +1,3 @@
+# ANI4-22 — ponowny audyt dowodowy i językowy
+
+Blob f964f9e8a8f7245330fc223616ddd851c9d4d8bf; 14 dowodów, 3 przykładów. Zweryfikowano uniwersalność analityfikacji, punkty i ciała reszt, sklejanie, iloczyny włókniste, zanurzenia, skończoność, surjektywność, dżety i wierną płaskość, dokładność snopów i wierność morfizmów. Dodano pełny dowód własności quasi-Stein analityfikacji schematu afinicznego, iniektywności i gęstości algebraicznych sekcji skończonego modułu oraz zaniku dodatniej kohomologii. Doprecyzowano promień zbieżności szeregu lukowego i zamkniętość punktu nad K. 32720 dokładnych kontroli PASS; kanon i kopia identyczne; wszystkie 9 stron diagnostycznych sprawdzonych wizualnie bez przepełnień i brakujących znaków.

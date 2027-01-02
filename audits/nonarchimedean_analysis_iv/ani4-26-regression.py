@@ -55,4 +55,21 @@ for p in (2,3,5,7,11):
             eq(normexp([-c,1],b,t,p),vc)
         # 0 radii: evaluate exactly in two ways.
         eq(shift(f,a)[0],sum(Fraction(x)*a**i for i,x in enumerate(f)))
+# Inversion formulas for all linear factors in rational valuation models.
+for p in (2,3,5,7,11):
+    for _ in range(1600):
+        c=Fraction(r.randrange(-12,13),p**r.randrange(3))
+        d=Fraction(r.randrange(-12,13),p**r.randrange(3))
+        s=Fraction(r.randrange(-4,8),r.randrange(1,5))
+        vT=valmin(s,v(c,p))
+        num=normexp([1,-d],c,s,p)
+        actual=num-vT
+        if c and s>v(c,p):
+            expected=normexp([-d,1],1/c,s-2*v(c,p),p)
+        else:
+            expected=normexp([-d,1],0,-s,p)
+        eq(actual,expected)
+        if c and s>v(c,p):
+            # Two inversions recover the center and radius.
+            eq((s-2*v(c,p))-2*v(1/c,p),s)
 print(f'{checks} exact assertions PASS')

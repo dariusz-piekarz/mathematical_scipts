@@ -93,4 +93,14 @@ for p in (2,3,5):
             return trim(b,p)
         remainder=add(a,{k:-v for k,v in section(h).items()},p)
         ck(mul(difference_to_ideal(a),{(1,1):1,(0,0):-1},p)==remainder)
+# Quotient norm on K[T]/(T^2-p) and valuation of powers.
+from fractions import Fraction as Q
+for p in (2,3,5,7,11):
+    for k in range(1,151):
+        a,b=(p**(k//2),0) if k%2==0 else (0,p**(k//2))
+        ck((a!=0)==(k%2==0))
+        ck((b!=0)==(k%2==1))
+        qnorm=Q(1,p)**(k//2)
+        ck(qnorm*qnorm>=Q(1,p)**k)
+        ck(qnorm*qnorm<=p*Q(1,p)**k)
 print(f"{checks} exact assertions PASS")

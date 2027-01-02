@@ -94,4 +94,21 @@ for L in range(1,41):
     for i in range(1,10):
         t=Q(i*L,10)
         check(min(t,L-t)==min(L-t,t))
+# Exact index test in rank two: quotient of Z^2 by a nonsingular
+# integer matrix; use all residues modulo determinant.
+for _ in range(2500):
+    a,b,c,d=[rng.randrange(-5,6) for _ in range(4)]
+    det=abs(a*d-b*c)
+    if not det:continue
+    classes={((d*x-b*y)%det,(-c*x+a*y)%det)
+             for x,y in product(range(det),repeat=2)}
+    check(len(classes)==det)
+# Multiplicative monoid maps including zero coordinates; faces are
+# exactly the surviving monomials, and localizing needs a nonzero value.
+for _ in range(5000):
+    x,y=[Q(rng.randrange(0,8),rng.randrange(1,8)) for _ in range(2)]
+    a,b,c,d=[rng.randrange(0,8) for _ in range(4)]
+    f=lambda i,j:x**i*y**j
+    check(f(a+c,b+d)==f(a,b)*f(c,d))
+    check((f(a,b)>0)==((not a or x>0) and (not b or y>0)))
 print(f"{checks} exact assertions PASS")

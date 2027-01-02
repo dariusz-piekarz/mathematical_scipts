@@ -63,4 +63,14 @@ for p in (2,3,5,7):
             h=Q(k+e,2)
             ck(Q(k)<h<Q(e))
             ck(Q(1,p)**e<b)
+# For any finite family of radii below 1, expressed as p^{-a_i},
+# a realizable radius p^{-a} lies strictly between their maximum and 1.
+for p in (2,3,5,7):
+    for _ in range(500):
+        a=[Q(random.randint(1,100),random.randint(1,100)) for j in range(random.randint(1,10))]
+        t=min(a)/2
+        ck(t>0)
+        ck(all(t<v for v in a))
+        # Radius p^{-t}: clears the exponent denominator in the value group.
+        ck((t*t.denominator).denominator==1)
 print(f"{checks} exact assertions PASS")

@@ -36,4 +36,26 @@ for p in (2,3,5,7):
         extra=[r.randrange(p**(N-k)) for k in range(n,N)]
         lifted=[a[k]%p**(n-k)+p**(n-k)*r.randrange(p**(N-n)) for k in range(n)]+extra
         eq([a[k]%p**(n-k) for k in range(n)],[lifted[k]%p**(n-k) for k in range(n)])
+# Monomial models: cofinal sum-ideal filtrations and separate truncations.
+for _ in range(5000):
+    d=r.randrange(1,7); n=r.randrange(1,12)
+    alpha=[r.randrange(0,20) for i in range(d)]
+    beta=[r.randrange(0,20) for i in range(d)]
+    if sum(alpha)+sum(beta)>=2*n:
+        eq(sum(alpha)>=n or sum(beta)>=n,True)
+    if sum(alpha)>=n or sum(beta)>=n:
+        eq(sum(alpha)+sum(beta)>=n,True)
+# Exact compatibility of degree-one Cech lifts in a finite three-chart model.
+for p in (2,3,5,7,11):
+    for _ in range(1000):
+        N=r.randrange(1,8)
+        m=p**(N+1)
+        u=[r.randrange(m) for i in range(3)]
+        v=[x%(p**N)+p**N*r.randrange(p) for x in u]
+        z={(i,j):(u[j]-u[i])%m for i in range(3) for j in range(i+1,3)}
+        defect={(i,j):(z[i,j]-(v[j]-v[i]))%m for i,j in z}
+        eq(all(x%(p**N)==0 for x in defect.values()),True)
+        w=[0,defect[0,1],defect[0,2]]
+        eq(all((v[j]+w[j]-v[i]-w[i])%m==z[i,j] for i,j in z),True)
+        eq(all(wi%(p**N)==0 for wi in w),True)
 print(f'{checks} exact assertions PASS')

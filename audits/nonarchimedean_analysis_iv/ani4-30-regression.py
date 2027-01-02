@@ -46,4 +46,32 @@ for n in range(1,25):
         rebuilt={n*q+j:a for j,g in enumerate(grouped) for q,a in g.items()}
         eq(rebuilt,coeff)
         eq(max(map(abs,coeff.values())),max(abs(a) for g in grouped for a in g.values()))
+# Exact monic division with coefficients in a bounded valuation ring.
+def poly_mul(a,b,m):
+    z=[0]*(len(a)+len(b)-1)
+    for i,x in enumerate(a):
+        for j,y in enumerate(b):
+            z[i+j]=(z[i+j]+x*y)%m
+    return z
+for p in (2,3,5,7,11):
+    mod=p**4
+    for _ in range(500):
+        P=[r.randrange(mod) for _ in range(r.randrange(1,5))]+[1]
+        PN=[1]
+        for j in range(r.randrange(1,4)):
+            PN=poly_mul(PN,P,mod)
+        d=len(PN)-1
+        F=[p*r.randrange(p**3) for _ in range(25)]
+        R=F[:]; Q=[0]*(len(F)-d)
+        for k in range(len(F)-1,d-1,-1):
+            c=R[k]; Q[k-d]=c
+            for j,a in enumerate(PN):
+                R[k-d+j]=(R[k-d+j]-c*a)%mod
+        eq(R[d:],[0]*(len(R)-d))
+        eq(all(z%p==0 for z in R+Q),True)
+        reconstructed=poly_mul(Q,PN,mod)
+        eq([(x+y)%mod for x,y in zip(reconstructed,R)],F)
+        # Replacing a monic power by a p-divisible lift is strictly contractive.
+        h=[p*r.randrange(p**3) for _ in range(3)]
+        eq(all(z%(p*p)==0 for z in poly_mul(Q,h,mod)),True)
 print(f'{checks} exact assertions PASS')

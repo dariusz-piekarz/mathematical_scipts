@@ -1,0 +1,4 @@
+# ANI4-08 — ponowny audyt dowodowy i językowy
+
+Blob 3d211f149e42b5f290d55a89fd173ef7e083fe34; 13 dowodów, 2 przykładów. Zweryfikowano ważone normy Laurenta, prezentację pierścienia, zasadę maksimum, klasyczne punkty i ograniczenia osiągania normy, jednostki, redukcję, polipierścienie i torus. Dodano pełny dowód kryterium jednostek na polipierścieniu przez skrajne indeksy leksykograficzne i stałość dominującego jednomianu, doprecyzowano przypadek funkcji zerowej. 127224 dokładne kontrole PASS; kanon i kopia identyczne; wszystkie 8 stron diagnostycznych sprawdzonych wizualnie bez przepełnień i brakujących znaków.
+Końcowa korekta terminologii lub dokładnego właściciela odsyłacza: blob a2c1f7abfa686761fd7fc70750c70a919757ac64; dowody i etykiety zachowane. Powtórzono lokalny skład i skan zmienionego źródła.

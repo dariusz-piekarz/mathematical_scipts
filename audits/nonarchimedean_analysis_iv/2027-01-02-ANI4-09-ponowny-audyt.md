@@ -1,0 +1,5 @@
+# ANI4-09 — ponowny audyt dowodowy i językowy
+
+Blob 3570cea0e62dd0f2daf8879b4d10ab2e558758e8; 7 dowodów, 3 przykładów. Zweryfikowano klasyczne punkty i orbity, w tym nierozdzielczość, funktorialność, włókna, topologię ilorazową i Zariskiego, gęstość oraz niezwartość spektrum maksymalnego. Dodano pełny dowód dokładnej formuły sumy krotności i stopni resztowych we włóknie skończonym przez rozkład na pierścienie lokalne, wraz z kryterium zredukowania i równością dla modułu wolnego. Uzupełniono argument o obrazie ewaluacji. 62979 dokładnych kontroli PASS; kanon i kopia identyczne; wszystkie 7 stron diagnostycznych sprawdzonych wizualnie bez przepełnień i brakujących znaków.
+Końcowa korekta terminologii lub dokładnego właściciela odsyłacza: blob 3bfca26364a1986eadb15bed5d8b44cffe3406da; dowody i etykiety zachowane. Powtórzono lokalny skład i skan zmienionego źródła.
+Końcowa korekta terminologii lub dokładnego właściciela odsyłacza: blob e8745a2dbb8fbbd1367388669f0aa9e4096a5bea; dowody i etykiety zachowane. Powtórzono lokalny skład i skan zmienionego źródła.

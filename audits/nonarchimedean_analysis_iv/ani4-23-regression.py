@@ -97,4 +97,33 @@ for p in (2,3,5,7,11):
         eq(ev(fg,t),ev(f,t)*ev(g,t)%p)
         for x in fg:
             eq(sum(x),degrees[0]+degrees[1])
+# Factor a p-small Laurent unit into positive and negative units modulo p^N.
+for p in (2,3,5,7):
+    N=5;mod=p**N
+    def add(a,b):
+        return {k:v for k in a.keys()|b.keys() if (v:=(a.get(k,0)+b.get(k,0))%mod)}
+    def neg(a):return {k:-v%mod for k,v in a.items()}
+    def mul(a,b):
+        c={}
+        for i,x in a.items():
+            for j,y in b.items():c[i+j]=(c.get(i+j,0)+x*y)%mod
+        return {k:v for k,v in c.items() if v}
+    one={0:1}
+    def inv1(h):
+        s,t=one,one
+        for j in range(1,N):
+            t=mul(t,neg(h));s=add(s,t)
+        return s
+    for _ in range(200):
+        h={k:p*rng.randrange(1,p**(N-1)) for k in range(-3,4)}
+        original=add(one,h);pos=negpart=one
+        for j in range(3):
+            a={k:v for k,v in h.items() if k>=0};b={k:v for k,v in h.items() if k<0}
+            pos=mul(pos,add(one,a));negpart=mul(negpart,add(one,b))
+            h=mul(neg(mul(a,b)),mul(inv1(a),inv1(b)))
+            eq(mul(mul(pos,negpart),add(one,h)),original)
+        eq(h,{})
+        eq(mul(pos,negpart),original)
+        eq(all(k>=0 for k in pos),True)
+        eq(all(k<=0 for k in negpart),True)
 print(f'{checks} exact assertions PASS')

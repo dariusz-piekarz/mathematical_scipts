@@ -74,4 +74,20 @@ for _ in range(3000):
         if v==mx:
             check(all(rows[i][j]==max(rows[i]) for i,j in enumerate(I)))
             check(any(j==0 and rows[i][0]==max(rows[i]) for i,j in enumerate(I)))
+# Finite p-adic model of geometric correction using residuals.
+for p in (2,3,5,7):
+    for k in range(2,10):
+        modulus=p**k
+        for _ in range(100):
+            x=r.randrange(modulus); residual=x; total=0
+            unit=r.randrange(1,p)
+            for j in range(k):
+                # Correct the leading residue digit of x - unit*total.
+                assert residual%p**j==0
+                digit=(residual//p**j)*pow(unit,-1,p)%p
+                correction=digit*p**j
+                total=(total+correction)%modulus
+                residual=(x-unit*total)%modulus
+                check(residual%p**(j+1)==0)
+            check(unit*total%modulus==x)
 print(f"{n} exact finite assertions PASS")

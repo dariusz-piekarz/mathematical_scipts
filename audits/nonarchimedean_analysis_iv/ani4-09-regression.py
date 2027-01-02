@@ -62,4 +62,24 @@ for p in (2,3,5):
                 # |f|=p^k, |a|=p^e; |a/f^m|<=1 iff |f|^m>=|a|.
                 ck((e-m*k<=0)==(m*k>=e))
                 ck((m*k-e<=0)==(m*k<=e))
+# Multiplicity model: independent primary factors and exact CRT projections.
+import sympy as sp
+x=sp.Symbol('x')
+for p in (3,5,7,11):
+    for _ in range(25):
+        a=random.sample(range(p),random.randint(1,min(p,4)))
+        exponents=[random.randint(1,4) for _ in a]
+        factors=[sp.Poly((x-i)**e,x,modulus=p) for i,e in zip(a,exponents)]
+        M=sp.Poly(1,x,modulus=p)
+        for f in factors:M*=f
+        ids=[]
+        for i,f in enumerate(factors):
+            g=M.exquo(f)
+            u=sp.invert(g,f)
+            e=(g*u).rem(M);ids.append(e)
+            ck((e*e-e).rem(M).is_zero)
+            for j,h in enumerate(factors):
+                ck((e-sp.Poly(int(i==j),x,modulus=p)).rem(h).is_zero)
+        ck((sum(ids,sp.Poly(0,x,modulus=p))-sp.Poly(1,x,modulus=p)).rem(M).is_zero)
+        ck(M.degree()==sum(exponents))
 print(f"{checks} exact assertions PASS")

@@ -45,4 +45,26 @@ for p in (2,3,5,7,11,13,17):
         res=[(c//p**k)%p for c in coeff]
         eq(any(res),True)
         eq(sum(a!=0 for a in res),sum(v(c)==k for c in coeff))
+# A nonsaturated relation lattice: radii formal p^(1/q), p^(1/s).
+for q in range(2,10):
+    for s in range(2,10):
+        for i,j in product(range(-7,8),repeat=2):
+            weight=Fraction(i,q)+Fraction(j,s)
+            eq(weight.denominator==1,(i*s+j*q)%(q*s)==0)
+            for a,b in ((1,0),(0,1),(-1,1)):
+                other=Fraction(i+a,q)+Fraction(j+b,s)
+                eq((other-weight).denominator==1,(a*s+b*q)%(q*s)==0)
+# Vertex norm formula and exposing monomials, in additive log exponents.
+for dim in range(1,5):
+    for _ in range(250):
+        lower=[r.randrange(-10,1) for i in range(dim)]
+        upper=[x+r.randrange(0,8) for x in lower]
+        vertices=list(set(product(*zip(lower,upper))))
+        terms=[(r.randrange(-10,11),tuple(r.randrange(-6,7) for _ in range(dim))) for _ in range(9)]
+        maximum=max(c+sum(max(a*l,a*u) for a,l,u in zip(z,lower,upper)) for c,z in terms)
+        eq(max(max(c+sum(a*b for a,b in zip(z,v)) for c,z in terms) for v in vertices),maximum)
+        for v in vertices:
+            eps=[0 if l==u else (1 if b==u else -1) for b,l,u in zip(v,lower,upper)]
+            target=sum(a*b for a,b in zip(eps,v))
+            eq(sum(sum(a*b for a,b in zip(eps,w))==target for w in vertices),1)
 print(f'{checks} exact assertions PASS')

@@ -48,4 +48,19 @@ for _ in range(8000):
         return min(v+k*(lo if k>=0 else hi) for k,v in vals.items())
     # valuation exponents: weight p^-lo at outer end, p^-hi inner
     eq(norm(a,c),min(norm(a,b),norm(b,c)))
+# Compatibility of finite-cover local fiber products and scalar extensions.
+for _ in range(5000):
+    base=set(range(r.randrange(1,7)))
+    Y=list(range(r.randrange(1,11))); Z=list(range(r.randrange(1,11)))
+    f={y:r.choice(tuple(base)) for y in Y}; g={z:r.choice(tuple(base)) for z in Z}
+    cuts=[{x for x in base if r.randrange(2)} for i in range(3)]
+    cuts.append(base-set.union(*cuts))
+    YC=[{y for y in Y if r.randrange(2)} for i in range(3)]
+    ZC=[{z for z in Z if r.randrange(2)} for i in range(3)]
+    YC.append(set(Y)-set.union(*YC)); ZC.append(set(Z)-set.union(*ZC))
+    P=lambda C,D,E:{(y,z) for y in D for z in E if f[y]==g[z] and f[y] in C}
+    local=[(C,D,E) for C in cuts for D in YC for E in ZC]
+    eq(set.union(*(P(*q) for q in local)),P(base,Y,Z))
+    C,D,E=r.choice(local); C1,D1,E1=r.choice(local)
+    eq(P(C,D,E)&P(C1,D1,E1),P(C&C1,D&D1,E&E1))
 print(f'{checks} exact assertions PASS')

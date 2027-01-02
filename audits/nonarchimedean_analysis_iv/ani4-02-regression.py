@@ -82,4 +82,15 @@ for x,y,c in product(range(1,8),range(1,8),range(1,15)):
         while Q(x,y)**m<=c:m+=1
         ck(Q(x,y)**m>c)
         ck(m==1 or Q(x,y)**(m-1)<=c)
+# Exact lattice-counting bounds in dimensions 1--3.
+from math import factorial,comb
+for n in (1,2,3):
+    for weights in product((1,2,3),repeat=n):
+        d=factorial(n)*prod(weights);A=sum(weights)
+        for t in range(0,16):
+            N=sum(sum(a*b for a,b in zip(weights,alpha))<=t for alpha in product(range(t+1),repeat=n))
+            ck(t**n<=N*d<=(t+A)**n)
+        N=lambda t:sum(sum(a*b for a,b in zip(weights,alpha))<=t for alpha in product(range(t+1),repeat=n))
+        if all(a==1 for a in weights):
+            for t in range(12):ck(N(t)==comb(t+n,n))
 print(f"ANI4-02: {checks} exact assertions PASS")

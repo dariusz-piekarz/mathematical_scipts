@@ -79,4 +79,15 @@ for p in (2,3,5):
             check(ka==kb)
             ker+=ka
         check(ker==p**(cols-rank))
+# Split conormal map j=(I,B)^t and its retraction l=[I,0].
+for p in (2,3,5,7,11):
+    for _ in range(500):
+        k=r.randrange(1,5);m=k+r.randrange(1,4)
+        j=[[int(i==a) if i<k else r.randrange(p) for a in range(k)] for i in range(m)]
+        l=[[int(i==a) for i in range(m)] for a in range(k)]
+        for a,b in product(range(k),repeat=2):
+            check(sum(l[a][i]*j[i][b] for i in range(m))%p==int(a==b))
+        eta=[r.randrange(p) for _ in range(k)]
+        v=[-sum(eta[a]*l[a][i] for a in range(k))%p for i in range(m)]
+        check(all((eta[b]+sum(v[i]*j[i][b] for i in range(m)))%p==0 for b in range(k)))
 print(f"{n} exact finite assertions PASS")

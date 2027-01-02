@@ -63,4 +63,24 @@ for ell in (2,3,5,7):
         for a in range(modulus):
             for d in (0,1,2,3):
                 check(pow(a,d,modulus)%ell**(m-1)==pow(a,d,ell**(m-1)))
+# Exactness of finite products of surjective maps and the kernel
+# of their coordinatewise reduction in cyclic modules.
+for p,m,n in product((2,3,5,7),range(1,5),range(1,4)):
+    a=p**m;b=p**(m-1)
+    check({x%b for x in range(a)}==set(range(b)))
+    check(sum(1 for x in range(a) if x%b==0)==p)
+    check(p**n*a**0*b**n==a**n)
+# Finite set cover: compatible local maps descend uniquely via the
+# equalizer condition on the overlaps (toy model for point pushforward).
+for n in range(1,6):
+    allowed=tuple(range(n))
+    cells=[tuple(range(0,n,2)),tuple(range(1,n,2)),allowed]
+    for f in product(range(2),repeat=n):
+        restrictions=[{i:f[i] for i in c} for c in cells]
+        glued={}
+        for d in restrictions:
+            for i,v in d.items():
+                check(i not in glued or glued[i]==v)
+                glued[i]=v
+        check(tuple(glued[i] for i in allowed)==f)
 print(checks, "exact assertions PASS")

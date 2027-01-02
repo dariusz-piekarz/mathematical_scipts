@@ -1,0 +1,4 @@
+# ANI4-43 — ponowny audyt dowodowy i językowy
+
+Blob 3c548aeb007b76fd10975ae4e15bb29a3e225c00; 15 dowodów, 2 przykłady. Zastąpiono zewnętrzny wynik o końcach dysków i pierścieni pełnym dowodem przez przecięcia zagnieżdżonych zwartych spójnych zbiorów, obejmującym przypadek niemetryzowalny i samopętli. W konsekwencji przedłużenie współrzędnej dysku do końca użyte w zgodności retrakcji nie wymaga dodatkowego wyniku. Sprawdzono graf dualny, metrykę, formułę rodzaju i obliczenia homologiczne; ogólne przeniesienie rodzaju dla niedyskretnego modelu formalnego pozostaje jawnie zewnętrzne. 331697 dokładnych kontroli PASS; kanon i kopia identyczne; wszystkie 9 stron diagnostycznych sprawdzone wizualnie bez przepełnień i brakujących znaków.
+Końcowa korekta terminologii lub dokładnego właściciela odsyłacza: blob c5beb250c8688113cb4f3d30c2fef1dad58b5b2b; dowody i etykiety zachowane. Powtórzono lokalny skład i skan zmienionego źródła.

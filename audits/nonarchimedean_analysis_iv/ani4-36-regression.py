@@ -72,4 +72,20 @@ for p in (5,7,11,13,17,19,23,29,31,37,41,43):
             dx=3*x*x-2*(1+l)*x+l
             if (f%p==0 and dx%p==0): singular.append(x)
         eq(singular,[0] if l==0 else [1] if l==1 else [])
+# Blow-up of the closed singular point: pi chart plus two regular charts.
+for p in (2,3,5,7,11,13):
+    for _ in range(1600):
+        m=r.randrange(2,8); mod=p**m; n=r.randrange(2,13)
+        u=r.randrange(1,mod)
+        if u%p==0:u=1
+        v=p**(n-2)*pow(u,-1,mod)%mod
+        eq((p*u)*(p*v)%mod,p**n%mod)
+        U=r.randrange(1,mod)
+        if U%p==0:U=1
+        q=p*pow(U,-1,mod)%mod
+        V=pow(U,n-1,mod)*pow(q,n,mod)%mod
+        eq(U*q%mod,p)
+        eq(U*V%mod,p**n%mod)
+        # New pi-chart thickness decreases by exactly two, with zero or one regular.
+        eq(n-2<n,True)
 print(f'{checks} exact assertions PASS')

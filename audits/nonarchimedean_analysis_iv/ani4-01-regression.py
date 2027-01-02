@@ -72,4 +72,15 @@ for p in (2,3,5):
             return Fraction(1,p**n)
         ck(abs_p(a-a)==0)
         ck(abs_p(a)<=1 and max(abs_p(1),abs_p(-a))==1)
+# Distinct weighted monomial degrees and finite residue norm gap under powers.
+for b in range(2,9):
+    for n in range(1,4):
+        S=list(product(range(b),repeat=n))
+        deg=[sum(a*b**i for i,a in enumerate(alpha)) for alpha in S]
+        ck(len(set(deg))==len(S))
+for p in (2,3,5,7,11):
+    for N in range(1,50):
+        ck(Fraction(1,p)**N<1)
+        ck((pow(p,p)-p)**N % p**N==0)
+        ck((pow(p,p)-p)**N % p**(N+1)!=0)
 print(f"ANI4-01: {count} exact assertions PASS")

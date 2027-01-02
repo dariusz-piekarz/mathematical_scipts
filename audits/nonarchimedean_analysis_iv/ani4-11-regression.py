@@ -75,4 +75,30 @@ for p in (2,3,5):
         # On product of local p-adic reductions, perturbations by p shrink to zero.
         b=[[x+p*random.randrange(m) for x in v] for v in a]
         ck(all(x%p==y%p for v,w in zip(a,b) for x,y in zip(v,w)))
+# Direct contracted division: relations S_i^N = p*u_i modulo p^k.
+from itertools import product
+for p in (2,3,5,7):
+    N,k=3,5
+    modulus=p**k
+    for _ in range(300):
+        u=[p*random.randrange(1,p) for j in range(2)]
+        F={a:random.randrange(modulus) for a in product(range(8),repeat=2)}
+        def accumulate(d,a,c):d[a]=(d.get(a,0)+c)%modulus
+        direct={}
+        for a,c in F.items():
+            accumulate(direct,tuple(i%N for i in a),c*u[0]**(a[0]//N)*u[1]**(a[1]//N))
+        result={}
+        for step in range(k):
+            H={}
+            for a,c in F.items():
+                if all(i<N for i in a):
+                    accumulate(result,a,c)
+                else:
+                    j=next(j for j in range(2) if a[j]>=N)
+                    b=list(a);b[j]-=N
+                    accumulate(H,tuple(b),c*u[j])
+            ck(all(c%(p**(step+1))==0 for c in H.values()))
+            F=H
+        ck(all(c==0 for c in F.values()))
+        ck(all(result.get(a,0)==direct.get(a,0) for a in direct.keys()|result.keys()))
 print(f"{checks} exact assertions PASS")

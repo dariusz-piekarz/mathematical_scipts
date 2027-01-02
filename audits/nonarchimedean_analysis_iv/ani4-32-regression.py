@@ -41,4 +41,19 @@ for _ in range(10000):
     for u in B:
         for i in u:glued[i]=g[i]
     eq(glued,g)
+# Finite consistent atlas gluing: local point copies recover exactly one
+# point per equivalence class, and common refinement preserves overlaps.
+for _ in range(5000):
+    X=set(range(r.randrange(1,20)))
+    A=[{i for i in X if r.randrange(2)} for j in range(4)]
+    B=[{i for i in X if r.randrange(2)} for j in range(5)]
+    A.append(X-set.union(*A)); B.append(X-set.union(*B))
+    copies={(j,i) for j,U in enumerate(A) for i in U}
+    classes=[{(j,i) for j,U in enumerate(A) if i in U} for i in X]
+    eq(set.union(*classes),copies)
+    eq(sum(map(len,classes)),len(copies))
+    eq(all(len({j for j,i in C})==len(C) for C in classes),True)
+    eq(set.union(*(U&V for U in A for V in B)),X)
+    i,j=r.randrange(len(A)),r.randrange(len(A))
+    eq(set.union(*(A[i]&A[j]&V for V in B)),A[i]&A[j])
 print(f'{checks} exact assertions PASS')

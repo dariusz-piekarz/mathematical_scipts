@@ -44,4 +44,16 @@ for p in (2,3,5):
         z=[r.randrange(p) for _ in range(k)]
         cb={(i,j):(restriction(i,j)*z[j]-z[i])%p for i,j in combinations(range(k),2)}
         check(all(cb[i,j]==sum(restriction(i,l)*cb[l,l+1] for l in range(i,j))%p for i,j in combinations(range(k),2)))
+# Finite preimage model over an increasing disjoint union of points:
+# restrictions of the finite algebra and coherent modules remove factors.
+for p in (2,3,5,7):
+    for _ in range(500):
+        ranks=[r.randrange(1,5) for j in range(r.randrange(2,9))]
+        a=[tuple(r.randrange(p) for j in range(k)) for k in ranks]
+        b=[tuple(r.randrange(p) for j in range(k)) for k in ranks]
+        for i in range(1,len(a)):
+            ab=[tuple(x*y%p for x,y in zip(u,v)) for u,v in zip(a,b)]
+            check(ab[:i]==[tuple(x*y%p for x,y in zip(u,v)) for u,v in zip(a[:i],b[:i])])
+            lift=a[:i]+[tuple(0 for j in range(k)) for k in ranks[i:]]
+            check(lift[:i]==a[:i])
 print(f"{n} exact finite assertions PASS")

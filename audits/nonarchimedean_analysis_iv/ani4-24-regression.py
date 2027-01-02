@@ -60,4 +60,43 @@ for p in (2,3,5,7,11,13,17,19):
         eq(sum(d*m for d,m in zip(degrees,orders))+inf,0)
         k=r.randrange(-9,10)
         eq(sum(d*m*k for d,m in zip(degrees,orders))+inf*k,0)
+# Annular parameter perturbations over exact p-power quotients.
+def lmul(a,b,m):
+    c={}
+    for i,x in a.items():
+        for j,y in b.items():
+            c[i+j]=(c.get(i+j,0)+x*y)%m
+    return {i:x for i,x in c.items() if x}
+def ladd(a,b,m):
+    c=dict(a)
+    for i,x in b.items():
+        c[i]=(c.get(i,0)+x)%m
+    return {i:x for i,x in c.items() if x}
+for p in (2,3,5,7):
+    mod=p**5
+    for _ in range(32):
+        h={i:p*r.randrange(p**4) for i in range(-4,5)}
+        d={i-1:i*x%mod for i,x in h.items()}
+        hp={0:1}
+        for n in range(5):
+            eq(lmul(hp,d,mod).get(-1,0),0)
+            hp=lmul(hp,h,mod)
+        # Exact (1+h)^j via finite binomial series mod p^5.
+        deriv=ladd({0:1}, {i:(i+1)*x%mod for i,x in h.items()},mod)
+        for j in range(-13,14):
+            z={}; hp={0:1}; coefficient=1
+            for n in range(5):
+                z=ladd(z,{i:coefficient*x%mod for i,x in hp.items()},mod)
+                hp=lmul(hp,h,mod)
+                coefficient=coefficient*(j-n)//(n+1)
+            eq(lmul(z,deriv,mod).get(-j-1,0),int(j==-1))
+    # Positive-characteristic obstruction for primitives.
+    for _ in range(200):
+        b={i:r.randrange(p) for i in range(-20,21)}
+        a={i-1:i*x%p for i,x in b.items()}
+        for i in b:
+            if i%p==0:
+                eq(a[i-1],0)
+            else:
+                eq(a[i-1]*pow(i,-1,p)%p,b[i])
 print(f'{checks} exact assertions PASS')

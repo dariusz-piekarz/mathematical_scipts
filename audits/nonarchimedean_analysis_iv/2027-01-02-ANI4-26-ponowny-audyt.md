@@ -1,0 +1,3 @@
+# ANI4-26 — ponowny audyt dowodowy i językowy
+
+Blob d2603d9c8727f05ffab79cc0e1e87e8d55b94094; 11 dowodów, 1 przykład. Zweryfikowano pełną klasyfikację punktów prostej przez zagnieżdżone kule, niezmienniki wszystkich czterech typów i równoważność braku typu 4 z zupełnością sferyczną, zwartość prostej rzutowej i gęstość punktów wymiernych. Jednoznacznie ustalono nietrywialność wartościowania. Dodano pełny dowód działania przekształceń Möbiusa, dokładne wzory inwersji punktów kulistych, zachowanie typu 4 przez przekształcanie ogonów zagnieżdżonych kul i izometryczne zachowanie ciał reszt. 49335 dokładnych kontroli PASS; kanon i kopia identyczne; wszystkie 7 stron diagnostycznych sprawdzone wizualnie bez przepełnień i brakujących znaków.

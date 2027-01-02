@@ -72,4 +72,21 @@ for d in range(2,8):
     check(len(p)==d*len(H))
     core=[s for s in p if all(s[i]==i for i in range(d))]
     check(len(core)==1)
+# Exact finite models for the deck group and commuting regular action:
+# any equivariant map of regular left G-sets is right multiplication.
+for n in range(2,15):
+    els=list(range(n))
+    for g,h,x in product(els,repeat=3):
+        check(((g+x)+h)%n==(g+(x+h))%n)
+    for h in els:
+        f=tuple((x+h)%n for x in els)
+        check(len(set(f))==n)
+        check(f[0]==h)
+# A transitive action on a regular finite quotient is surjective;
+# compatible fibers in a tower of cyclic quotients project onto all.
+for m,n in product(range(1,20),range(1,15)):
+    check({x%m for x in range(m*n)}==set(range(m)))
+    fibers=[[x for x in range(m*n) if x%m==y] for y in range(m)]
+    check(all(len(f)==n for f in fibers))
+    check(sum(map(len,fibers))==m*n)
 print(f"{checks} exact assertions PASS")

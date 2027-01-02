@@ -68,4 +68,16 @@ for n in range(1,120):
     a=2-Q(1,2**n)
     b=2-Q(1,2**(n+1))
     check(a<b and b-a==Q(1,2**(n+1)))
+# Real-centering a conjugation-invariant ball: the imaginary part and
+# the difference from the conjugate have the same least exponent.
+for g in forms:
+    if g:
+        twice={e:2*c for e,c in g.items()}
+        for r in powers:
+            check((v(twice)>=r)==(v(g)>=r))
+# Conjugation of the two geometric points of a split quadratic fiber.
+for sign in (-1,1):
+    y=(Q(0),Q(sign))
+    check(cmul(y,y)==(-1,0))
+    check((y[0],-y[1])!=y)
 print(checks,"exact assertions PASS")

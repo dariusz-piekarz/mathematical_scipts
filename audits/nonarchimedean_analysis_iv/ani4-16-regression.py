@@ -51,4 +51,31 @@ for p in (2,3,5,7):
             out=((c[0]*d[0]-a*b*c[1]*d[1])%p,
                  (c[0]*d[1]+c[1]*d[0]+(a+b)*c[1]*d[1])%p)
             check(ev(out)==tuple(x*y%p for x,y in zip(ev(c),ev(d))))
+# Successive monic division in independent variables gives commuting remainders.
+import sympy as sp
+x,y=sp.symbols('x y')
+def rem_axis(a,f,axis,p):
+    a=dict(a);d=len(f)-1
+    while any(k[axis]>=d and v%p for k,v in a.items()):
+        k=max((k for k,v in a.items() if k[axis]>=d and v%p),key=lambda k:k[axis])
+        v=a.pop(k)%p
+        for j,c in enumerate(f[:-1]):
+            z=list(k);z[axis]=z[axis]-d+j;z=tuple(z)
+            a[z]=(a.get(z,0)-v*c)%p
+    return {k:v%p for k,v in a.items() if v%p}
+for p in (2,3,5,7):
+    for _ in range(60):
+        k=r.randrange(1,4)
+        f=sp.Poly((x**2+r.randrange(p)*x+r.randrange(p))**k,x,modulus=p)
+        g=sp.Poly((y**2+r.randrange(p)*y+r.randrange(p))**k,y,modulus=p)
+        fc=list(map(int,reversed(f.all_coeffs())));gc=list(map(int,reversed(g.all_coeffs())))
+        a={(i,j):r.randrange(p) for i,j in product(range(8),repeat=2)}
+        h=rem_axis(rem_axis(a,fc,0,p),gc,1,p)
+        j=rem_axis(rem_axis(a,gc,1,p),fc,0,p)
+        check(h==j)
+        check(all(i<2*k and j<2*k for i,j in h))
+        G=sp.groebner([f.as_expr(),g.as_expr()],x,y,modulus=p)
+        ap=sp.Poly.from_dict(a,(x,y),modulus=p).as_expr()
+        hp=sp.Poly.from_dict(h,(x,y),modulus=p).as_expr()
+        check(G.reduce(ap-hp)[1]==0)
 print(f"{n} exact finite assertions PASS")

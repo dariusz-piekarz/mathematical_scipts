@@ -51,4 +51,14 @@ for p in (2,3,5,7):
         eq(projection,ball(0,min(x[1],vp(x[0],p,N)),p))
         eq(enlarge(projection,projection[1],p),projection)
         eq(min(x[1],vp(x[0],p,N)),min(projection[1],vp(projection[0],p,N)))
+# Exact oscillation over all residue classes for a finite depth tree.
+for p in (2,3,5,7):
+    N=4
+    for _ in range(500):
+        x,y=[ball(r.randrange(p**N),r.randrange(N+1),p) for i in range(2)]
+        values=[min(y[1],vp(y[0]-a,p,N))-min(x[1],vp(x[0]-a,p,N)) for a in range(p**N)]+[0]
+        eq(max(values)-min(values),dist(x,y,p,N))
+        # Permuting indices and subtracting a constant preserves oscillation.
+        v=values[r.randrange(len(values))]
+        eq(max(t-v for t in values)-min(t-v for t in values),dist(x,y,p,N))
 print(f'{checks} exact assertions PASS')

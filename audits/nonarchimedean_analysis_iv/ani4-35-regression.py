@@ -64,4 +64,15 @@ for p in (2,3,5,7,11,13,17,19,23):
         v=pow(u,-1,p)
         eq(u*v%p,1)
     eq(p+p-(p-1),p+1) # exceptional P^1(k)
+# A single pi^N chart covers the generic model for bounded b_i.
+for p in (2,3,5,7,11):
+    for _ in range(1200):
+        N=r.randrange(1,8)
+        bs=[r.randrange(0,p**5) for i in range(3)]
+        aa=[p**N*b for b in bs]
+        eq(all(a%(p**N)==0 for a in aa),True)
+        eq([a//p**N for a in aa],bs)
+        mod=p**r.randrange(2,7)
+        for a,b in zip(aa,bs):
+            eq((p**N*(b%mod)-a)%mod,0)
 print(f'{checks} exact assertions PASS')

@@ -44,4 +44,15 @@ for d in range(1,6):
         check(len(neg)==(comb(-m-1,d) if m<=-d-1 else 0))
         check(all(sum(a)==m and min(a)>=0 for a in pos))
         check(all(sum(a)==m and max(a)<0 for a in neg))
+# Perfect monomial pairing and Euler polynomial in low degrees.
+from math import factorial,prod
+for d in range(1,5):
+    for m in range(0,7):
+        pos=list(weak(d+1,m))
+        for a,b in product(pos,repeat=2):
+            z=tuple(x-y-1 for x,y in zip(a,b))
+            check((max(z)<0)==(a==b))
+    for m in range(-20,21):
+        e=comb(m+d,d) if m>=0 else ((-1)**d*comb(-m-1,d) if m<=-d-1 else 0)
+        check(e*factorial(d)==prod(m+j for j in range(1,d+1)))
 print(f"{n} exact finite assertions PASS")

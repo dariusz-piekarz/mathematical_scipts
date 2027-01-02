@@ -1,0 +1,5 @@
+# ANI4-10 — ponowny audyt dowodowy i językowy
+
+Blob bd65288757ac83eaf8bd90a528e7b297f63dc382; 9 dowodów, 3 przykładów. Zweryfikowano uniwersalność lokalizacji, identyfikację widm i ciał reszt, przecięcia, zmianę ciała i topologię klasyczną. Uogólniono pełne dowody przejściowości obszarów Weierstrassa i wymiernych oraz reprezentacji obszarów Laurenta i wymiernych na dowolne dodatnie promienie, z normalizacją progów i dokładnym zachowaniem maksymalizatorów. Poprawiono zgodę gramatyczną dla obszarów. 89282 dokładne kontrole PASS; kanon i kopia identyczne; wszystkie 7 stron diagnostycznych sprawdzonych wizualnie bez przepełnień i brakujących znaków.
+Końcowa korekta terminologii lub dokładnego właściciela odsyłacza: blob 769c0dd768347eeeaccac83c54ae9219f703603b; dowody i etykiety zachowane. Powtórzono lokalny skład i skan zmienionego źródła.
+Końcowa korekta terminologii lub dokładnego właściciela odsyłacza: blob 36ad73549c8f044183025deb2ac1b49b8b745189; dowody i etykiety zachowane. Powtórzono lokalny skład i skan zmienionego źródła.

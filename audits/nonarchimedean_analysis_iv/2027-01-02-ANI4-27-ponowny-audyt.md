@@ -1,0 +1,3 @@
+# ANI4-27 — ponowny audyt dowodowy i językowy
+
+Blob 2514b7256c95372fe3d6342df0e3034193c1de04; 14 dowodów, 1 przykład. Zweryfikowano powiększenia punktów, najmniejsze wspólne ograniczenia górne, jednoznaczność łuków, gałęzie i końce drzewa, metrykę hiperboliczną, silne retrakcje i lokalną ściągalność. Dodano pełny dowód zupełności drzewa metrycznego także bez zupełności sferycznej ciała, wzór oscylacyjny metryki z dokładnym supremum i infimum oraz izometryczność działania Möbiusa. 294078 dokładnych kontroli PASS; kanon i kopia identyczne; wszystkie 7 stron diagnostycznych sprawdzone wizualnie bez przepełnień i brakujących znaków; skrócono podsumowanie, aby uniknąć osobnej strony bibliograficznej.

@@ -100,4 +100,18 @@ for d in range(1,6):
         b = [0] + [rng.randrange(11) for _ in range(d)] + [0]
         check(sum((-1)**i*(a[i]+b[i]+b[i+1]) for i in range(d+1))
               == sum((-1)**i*a[i] for i in range(d+1)))
+# Finite graph models of nested connected outer portions, with
+# arbitrary branching in the interior, and ends glued into a loop.
+for _ in range(5000):
+    n=rng.randrange(3,25)
+    end_left=0;end_right=n if rng.randrange(2) else 0
+    axis=[end_left]+list(range(1,n))+[end_right]
+    for j in range(1,n):
+        left=set(axis[:j+1])
+        right=set(axis[j:])
+        check(end_left in left and end_right in right)
+        if j>1:check(set(axis[:j])<=left)
+        if j<n-1:check(set(axis[j+1:])<=right)
+    check(set(axis[:1])=={end_left})
+    check(set(axis[-1:])=={end_right})
 print(f"{checks} exact assertions PASS")

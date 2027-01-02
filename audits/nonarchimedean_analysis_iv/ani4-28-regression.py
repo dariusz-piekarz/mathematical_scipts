@@ -40,4 +40,16 @@ for _ in range(12000):
     stalk=f[w]
     if stalk: eq((stalk*pow(stalk,-1,17))%17,1)
     else: eq(stalk,0)
+# A monomial in all Laurent subalgebras V_i has no negative exponent.
+from itertools import product
+for n in range(2,7):
+    for e in product(range(-1,2),repeat=n):
+        allowed=lambda i:all(e[j]>=0 for j in range(n) if j!=i)
+        eq(all(allowed(i) for i in range(n)),all(k>=0 for k in e))
+# Finite coefficient models of the equalizer for the shell.
+for n in range(2,6):
+    for _ in range(450):
+        coeff={tuple(r.randrange(-2,3) for _ in range(n)):r.randrange(1,17) for j in range(40)}
+        supports=[{e for e in coeff if all(e[j]>=0 for j in range(n) if j!=i)} for i in range(n)]
+        eq(set.intersection(*supports),{e for e in coeff if min(e)>=0})
 print(f'{checks} exact assertions PASS')

@@ -1,0 +1,3 @@
+# ANI4-40 — ponowny audyt dowodowy i językowy
+
+Blob 6931165060ce84014683dd0d270b6e95988c6491; 15 dowodów, 3 przykłady. Uzupełniono pełne dowody zgodności kanonicznych podpierścieni lokalizacji wymiernych, konstruktywnej gęstości punktów sztywnych nad ciałem dyskretnie wartościowanym oraz globalnej równoważności sztywno-adycznej przez sklejanie atlasów i zgodności miejsc. Wykorzystano pełne dowody ANI4-13, 32, 34, 35, 38 i 39. Jawnie zewnętrzne pozostają ogólne twierdzenie Raynauda oraz gęstość konstruktywna w przypadku niedyskretnym (dokładne źródło Hubera). Zweryfikowano etykiety, zachowano dawne identyfikatory. 550845 dokładnych kontroli PASS; kanon i kopia identyczne; wszystkie 10 stron diagnostycznych sprawdzone wizualnie bez przepełnień i brakujących znaków.

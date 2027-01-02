@@ -55,4 +55,16 @@ for p in (2,3,5,7,11,13,17):
         inv=pow(f,-1,p**N)
         eq((f*inv)%(p**N),1)
         eq(inv%(p**n),pow(f,-1,p**n))
+# Formal graph of a tube: substitution U=F and its ideal reduce identically.
+for p in (2,3,5,7):
+    for _ in range(1200):
+        N=r.randrange(1,8); mod=p**N
+        T=r.randrange(mod); S=r.randrange(mod)
+        F=(T*T+3*S+T*S)%mod
+        tube=F%p==0
+        U=F
+        eq(U%p==0,tube)
+        for k in range(1,N+1):
+            eq((U-F)%(p**k),0)
+            eq(U%(p**k),((T%(p**k))**2+3*(S%(p**k))+(T%(p**k))*(S%(p**k)))%(p**k))
 print(f'{checks} exact assertions PASS')

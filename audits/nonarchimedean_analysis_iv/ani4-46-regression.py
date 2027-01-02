@@ -94,6 +94,15 @@ for p,t in product([5,7,11,13],range(1,4)):
         used.add(key)
         if w:
             check(incl(act(M,None),w[0],False))
+        if w:
+            # Distinct points of the fundamental region go into a cylinder
+            # whose log radius decreases by at least 2t at every next letter.
+            a0=act(M,None);b0=act(M,Q(1,p))
+            check(a0 is not None and b0 is not None)
+            check(v(a0-b0,p)>=t+2*t*(len(w)-1))
+            z=Q(1,p*p)
+            ratio=(z-a0)/(z-b0)
+            check(v(ratio-1,p)>=t+2*t*(len(w)-1)+2)
         if w and w[0]!=-w[-1]:
             det=M[0][0]*M[1][1]-M[0][1]*M[1][0]
             tr=M[0][0]+M[1][1]
