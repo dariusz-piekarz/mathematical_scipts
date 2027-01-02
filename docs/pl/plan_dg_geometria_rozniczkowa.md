@@ -15,7 +15,7 @@
 | --- | --- | --- |
 | DG-01–03 | Rozmaitości, wiązki, pola i przepływy | Audyty lokalne i izolowany skład zakończone; centralny routing, CI/PDF i aktywacja otwarte |
 | DG-04–05 | Formy, rachunek Cartana, orientacja, Stokes, pomost de Rhama | DG-04–05 przekazane centralnie i zamrożone; izolowane odbiory techniczne zakończone; aktywacja otwarta |
-| DG-06–09 | Metryki, koneksje, geodezyjne, krzywizna | DG-06: lokalne audyty i izolowany odbiór techniczny zakończone, przekazany centralnie i zamrożony; następnie DG07 |
+| DG-06–09 | Metryki, koneksje, geodezyjne, krzywizna | DG-06 przekazany centralnie i zamrożony; DG-07 złożony, następnie audyt naprawczy; DG08–09 oczekują |
 | DG-10–12 | Wariacja, porównania, holonomia, geometria podrozmaitości | Oczekuje; rozdzielić stare DG14/DG16 i rozliczyć granicę TD |
 | DG-13–16 | Wiązki główne, Chern–Weil, Hodge, Spin/Dirac | Oczekuje; ogólnowymiarowy materiał R27–28, nie przejmować części 4D |
 | DG-17–20 | Geometria zespolona/Kählera, potok Ricciego, pseudo-riemannowska, pomosty | Oczekuje; osobne granice z AZ/GAZ, TG3, GSK i ORB |
@@ -189,3 +189,7 @@ Przy podziale DG zastępować słabsze istniejące opracowanie pełniejszą zgod
 ## DG-06 — izolowany odbiór techniczny i przekazanie (02.01.2027)
 
 [Raport](../../sources/pl/dg_td_split_2026_12_16/dg06_09/DG-06-odbior-techniczny-lokalny.md). Blob `26c8372baf032102f943bc718c4265622156304f` bez zmian. 17/17 przypiętych zależności zgodnych, 268 unikatowych etykiet DG01–06, 70/70 DG06 w aux, 69/74 zwykłych wystąpień rozwiązanych lokalnie, 5/5 pozostałych i 18/18 kwalifikowanych rozliczone źródłowo. Dwa przebiegi składu, kod 0, 178 stron (DG06 151–178), 0 overfull, 4 niekrytyczne underfull DG06. Wzrokowo 28/28 stron i 7/7 rysunków. Otwarte centralnie: 20 historycznych etykiet do DG16/19, przyszłe odsyłacze DG07/09, rzeczywisty resolver, formalne E3/DG01/DK01, bramka regresji, produkcyjny CI/PDF, rejestry i aktywacja. DG01–06 zamrożone; następnie DG-07 (koneksje i transport równoległy), złożenie istniejącego DG12 po porównaniu pełniejszych zgodnych źródeł. Bez ponawiania audytów.
+
+## DG-07 — złożenie (02.01.2027)
+
+[Raport](../../sources/pl/dg_td_split_2026_12_16/dg06_09/DG-07-zlozenie.md), [kandydat](../../sources/pl/dg_td_split_2026_12_16/dg06_09/DG-07-koneksje-i-transport-rownolegly.tex), [routing](../../sources/pl/dg_td_split_2026_12_16/dg06_09/DG-07-routing.json). Blob `b53d3f84107e9c6ebf8fb08238d4c906677c0328`. DG12 aktywny i archiwalny identyczne; porównano wcześniejszy wariant, AT13/27/31, DG01–06, GMK61, RRZ13, RTPC17 i R27/28. 51/66 dawnych etykiet fizycznie, 15/66 rozliczonych archiwalnie do DG08/16/19; 6 nowych (ogólna koneksja na wiązce, prawo przejścia, istnienie, transport), 57 etykiet, 325 w kontekście DG01–07 bez kolizji. 5/5 TikZ identycznych; 10 dowodów, 7 przykładów. Pełniejsze DG06 i RRZ13 zastępują powtórzenia naturalności i teorii układów liniowych. 50/55 zwykłych wystąpień lokalnie w DG01–07, 5/5 przyszłych źródłowo; 3/3 kwalifikowanych, 6/6 celów przychodzących GMK61, skanery 0 naruszeń. Dalej audyt naprawczy DG07, E3/DG-01, S3/R3 i technika. Formalne bramki, resolver, docelowy CI/PDF i aktywacja otwarte. DG01–06, DG4/TD4/TG3 i aktywne źródła bez zmian.
