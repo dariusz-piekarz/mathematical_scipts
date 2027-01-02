@@ -18,6 +18,13 @@ for p in (2,3,5):
         bound=max((abs_p(xs[i],p) for i in F^G),default=Q(0))
         assert abs_p(s(F)-s(G),p)<=bound
         count+=1
+    for mask in range(1<<8):
+        F={i+1 for i in range(8) if mask>>i&1}
+        P=prod(p for _ in F)
+        for N in range(9):
+            if set(range(1,N+1))<=F:
+                assert abs_p(P,p)==Q(p)**(-len(F))<=Q(p)**(-N)
+                count+=1
     for order in permutations(xs):
         assert sum(order)==sum(xs)
         assert abs_p(sum(order),p)==1

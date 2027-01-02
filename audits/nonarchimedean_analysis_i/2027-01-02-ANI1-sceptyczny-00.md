@@ -1,0 +1,2 @@
+# ANI1-00 — drugi sceptyczny odbiór wprowadzenia
+Blob 3964f0ce0908fb2432585e87de8615def7b4997d. 46 rozdziałów, wprowadzenie bez twierdzeń dowodowych lub przykładów. Zweryfikowano granice zakresu i kolejność rozdziałów. Pełne nazwy twierdzeń o wartości pośredniej oraz funkcjach odwrotnych i uwikłanych; wskazano powiązanie rozdziałów dotyczących ciał Hardiego z ASY. Rozróżnienie formalnej sumowalności i zbieżności, jawne oznaczenia głębokich wyników zewnętrznych. Kanon=kopia, DG-01/S3/R3/E3.

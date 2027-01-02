@@ -101,4 +101,17 @@ for _ in range(100):
         y=ev(coeffs,h)
         check(val(y)==d*s)
         check(sign(y)==sign(h)**d)
+# The order interval [-t^delta,t^delta] is strictly smaller than the
+# valuation ball on its boundary: leading real coefficients matter.
+for delta in (Q(1,3),Q(1),Q(7,4)):
+    for c in (-3,-2,2,3):
+        h={delta:Q(c)}
+        abs_order=scale(h,sign(h))
+        check(val(h)==delta)
+        check(sign(add(abs_order,{delta:Q(-1)}))>0)
+        for d in range(1,6):
+            coeffs=[{(d-j+1)*delta:Q(1)} for j in range(d)]+[one]
+            value=ev(coeffs,h)
+            check(val(value)==d*delta)
+            check(sign(value)==sign(h)**d)
 print(f"{checks} exact checks PASS")

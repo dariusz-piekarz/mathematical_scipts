@@ -46,6 +46,12 @@ for p in (2,3,5,7):
             x=Q(p)**(-n); a2=Q(1)
             assert absp(a0+a1*x+a2*x*x,p)==absp(x,p)**2
             count+=1
+# The exact supremum error is attained at x=2 at every refinement.
+z=2
+for j in range(7):
+    assert absp(z,2)==Q(2)**(-2**j)
+    count+=1
+    if j<6:z=s(z)
 # Localization: use integer-valued approximants on a finite sample in Z_2.
 S=range(16)
 for j in range(3):
