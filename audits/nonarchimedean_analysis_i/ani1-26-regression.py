@@ -132,4 +132,14 @@ for p in (2,3,5,7):
             check(grid(g,n*p))
             gp={q:z%p for q,z in power(g,p).items() if z%p}
             check(gp==f)
+from math import gcd,lcm
+for M in range(1,21):
+    for N in range(1,21):
+        g,J=gcd(M,N),lcm(M,N)
+        check(gcd(J//M,J//N)==1)
+        for m in range(-J,J+1):
+            q=Q(m,J)
+            check((q.denominator and M%q.denominator==0 and N%q.denominator==0)==(g%q.denominator==0))
+            j,i=divmod(m,J//N)
+            check(q==Q(j,N)+Q(i,J))
 print(f"{checks} exact checks PASS")

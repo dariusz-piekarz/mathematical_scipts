@@ -1,6 +1,6 @@
 """Finite exact regressions; analytic statements are proved in the chapter."""
 from fractions import Fraction as Q
-from math import factorial
+from math import factorial, comb
 from random import Random
 
 checks=0
@@ -133,4 +133,13 @@ for p in (2,3,5,7,11):
             check(b%4==1)
             for n in range(20):check(eps**(n%2)*pow(b,n,64)%64==pow(a,n,64))
 check(gamma_table(2,16,5)[1]==15 and gamma_table(2,16,5)[5]==13)
+for p in (2,3,5,7):
+    H=1 if p>2 else 3
+    P=p**60
+    gamma=gamma_table(p,P,50)
+    for n in range(51):
+        coeff=sum((-1)**(n-j)*comb(n,j)*gamma[j] for j in range(n+1))
+        check(coeff%p**v(factorial(n//p**H),p)==0)
+    if p>2:
+        check(v(gamma[1]-gamma[0],p)==0)
 print(f"{checks} exact checks PASS")

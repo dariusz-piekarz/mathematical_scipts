@@ -68,6 +68,7 @@ for p in (2,3,5,7):
             check(not R or max(R)<N)
             check(gauss(Qg,r,p)<=gauss(g,r,p)/r**N)
             check(gauss(R,r,p)<=gauss(g,r,p))
+            check(gauss(plus(mul(plus(P,H),Qg),R),r,p)==max(r**N*gauss(Qg,r,p),gauss(R,r,p)))
             # Polynomial iteration of Q <- Q_P(G-HQ); check contraction
             # and residual of the finite approximation to analytic division.
             G={N:Q(1)}

@@ -145,4 +145,19 @@ for p in (2,3,5):
                 c=1
                 for x,y in zip(k,alpha):c*=B(x,y)
                 check(md(md(A,gamma,p),alpha,p)==scale(md(A,k,p),c,p))
+for p in (2,3,5,7):
+    N=12
+    for _ in range(20):
+        parameter={1:1, **{i:rng.randrange(p) for i in range(2,N)}}
+        target=trim({i:rng.randrange(p) for i in range(N)},p)
+        rem=dict(target)
+        curpower={0:1}
+        coeffs={}
+        for j in range(N):
+            coeffs[j]=rem.get(j,0)
+            rem=add(rem,scale(curpower,-coeffs[j],p),p)
+            check(all(i>j for i in rem))
+            curpower={i:v for i,v in mul(curpower,parameter,p).items() if i<N}
+        check(not rem)
+        check({i:v for i,v in compose(trim(coeffs,p),parameter,p).items() if i<N}==target)
 print(f"{checks} exact checks PASS")

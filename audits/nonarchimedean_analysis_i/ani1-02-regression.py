@@ -53,4 +53,15 @@ for a,b,c in product(Y,repeat=3):
     assert d(a,c)<=max(d(a,b),d(b,c))
     if a!=b:assert d(a+1,b+1)<d(a,b)
     count+=1
+# Exact a posteriori fixed-point error for affine contractions on Q_p.
+for p in (2,3,5,7):
+    for k in range(1,7):
+        a=p**k
+        for b in range(-4,5):
+            fixed=Q(b,1-a)
+            for x in range(-10,11):
+                fx=a*x+b
+                assert abs_p(x-fixed,p)==abs_p(x-fx,p)
+                assert abs_p(fx-fixed,p)==Q(1,p)**k*abs_p(x-fixed,p)
+                count+=2
 print(count,'exact cases PASS')

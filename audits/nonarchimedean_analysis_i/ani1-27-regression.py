@@ -81,6 +81,10 @@ for _ in range(150):
     h={-q:(1 if z>0 else -1)/c for q,z in a.items()}
     check(mul(a,h)[Q(0)]==1)
     check(p(h,max(h))==1/c)
+    for s in (Q(-3),Q(1,2),Q(3)):
+        shifted={s-q:Q(1 if z>0 else -1) for q,z in a.items()}
+        check(p(shifted,s-v(a))==1)
+        check(mul(a,shifted)[s]==c)
 
 # Finite Cauchy product: all coefficients within convolution index cutoff.
 for _ in range(50):

@@ -102,4 +102,17 @@ for n in range(1,100):
     M=n+4
     a={Q(-j):Q(1,factorial(j)) for j in range(n+1,M+1)}
     check(max(a.values())==Q(1,factorial(n+1)))
+# On the infinitesimal monad, exp and log preserve the first
+# nonzero degree and coefficient of differences.
+N=10
+for _ in range(75):
+    a=series(N); b=series(N)
+    for j in range(1,N+1):
+        a[j]=Q(rng.randrange(-3,4),rng.randrange(1,5))
+        b[j]=a[j]
+    j=rng.randrange(1,N+1);b[j]+=Q(1,3)
+    for F in (exp(N),log1(N)):
+        diff=add(compose(F,a,N),scale(compose(F,b,N),-1))
+        check(all(x==0 for x in diff[:j]))
+        check(diff[j]==-Q(1,3))
 print(f"{checks} exact checks PASS")

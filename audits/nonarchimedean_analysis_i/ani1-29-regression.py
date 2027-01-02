@@ -82,6 +82,14 @@ for _ in range(180):
     stage=shift(shift(b,scale(one,c),s,m),u,s,m)
     check(direct==stage)
     check(polysum(b,add(z,w),s,m)==polysum(direct,w,s,m))
+    # Recenter by infinitesimal and back at the same cutoff.
+    check(shift(shift(b,u,s,m),scale(u,-1),s,m)==[ {q:x for q,x in B.items() if q<=s} for B in b ])
+    # The polynomial divided-difference remainder has valuation
+    # at least m+min(v(u),v(h)), after clearing the denominator.
+    if u!=h:
+        hu=add(u,scale(h,-1))
+        err=add(add(polysum(direct,u,s,m),scale(polysum(direct,h,s,m),-1)),scale(mul(direct[1],hu,s),-1))
+        check(v(err)>=m+v(hu)+min(v(u),v(h)))
     # Derivative coefficient exact equal to factorial times recentered coeff.
     for j in range(1,len(b)):
         derivative=[scale(b[n],factorial(n)//factorial(n-j)) for n in range(j,len(b))]

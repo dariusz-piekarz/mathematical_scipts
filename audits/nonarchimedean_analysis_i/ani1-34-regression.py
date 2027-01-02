@@ -83,6 +83,12 @@ for seq in product(pos,repeat=4):
             if E<=F:
                 check(above(add(finite[frozenset(range(4))],finite[F],-1),q))
     for F in sub:
+        remaining=[seq[i] for i in range(4) if i not in F and seq[i]]
+        if remaining:
+            a=min(val(h) for h in remaining)
+            tail=add(finite[frozenset(range(4))],finite[F],-1)
+            check(not tail or val(tail)>=a)
+            check(tail.get(a,0)==sum(h.get(a,0) for h in remaining)%P)
         for i in range(4):
             if i not in F:
                 check(add(finite[F|{i}],finite[F],-1)==mul(finite[F],seq[i]))

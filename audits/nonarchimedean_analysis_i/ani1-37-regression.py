@@ -92,6 +92,15 @@ for p in (0,2,3,5):
             check(vh(residual)==sc(n,ae))
             xn=add(b,mul(a,xn,p),p)
 
+# Exact posterior residual for a strict contraction, with a known
+# fixed point and arbitrary finite Hahn inputs.
+for p in (0,2,3,5):
+    for ae in ((0,1),(1,0),(2,-5)):
+        a={ae:1}
+        for z,x in product(({},one,{(0,1):1},{(1,0):2}),repeat=2):
+            z=clean(z,p);x=clean(x,p)
+            Tx=add(z,mul(a,sub(x,z,p),p),p)
+            check(vh(sub(x,Tx,p))==vh(sub(x,z,p)))
 # Multivariate estimate: exact Hahn polynomials over F_p (or rational).
 def randh(base,p):
     return clean({base:rng.randrange(1,7),add_exp(base,(0,2)):rng.randrange(-3,4)},p)

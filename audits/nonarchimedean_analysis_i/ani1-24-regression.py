@@ -173,4 +173,12 @@ for q in (2,3,4,5,7,8,9,11,16,25):
             for degb in range(d):
                 eq(Fraction(q,q-1)+degb-d<Fraction(q,q-1),True)
 
+for q in (2,3,4,5,7,8,9,11,16,25):
+    for n in range(2,12):
+        # Exponents relative to rho<1. The q-th power dominates rho*x.
+        x=Fraction(1,q**(n-1)*(q-1))
+        prev=Fraction(1,q**(n-2)*(q-1))
+        eq(q*x,prev)
+        eq(q*x<1+x,True)
+        eq(sum(q**j-q**(j-1) for j in range(1,n+1))+1,q**n)
 print(f"ANI1-24: {checks} exact checks PASS")

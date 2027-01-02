@@ -32,6 +32,7 @@ for p in (2,3,5):
         P=lambda k: prod(1+p**n*x for n in range(1,k+1))
         assert abs_p(P(M),p)==abs_p(P(N),p)==1
         assert abs_p(P(M)-P(N),p)<=Q(p)**(-N-1)
+        assert abs_p(P(M)-P(N),p)==abs_p(x,p)*Q(p)**(-N-1)
         count+=1
     if p==2:
         assert prod(1+2**n for n in range(1,3))%8==7

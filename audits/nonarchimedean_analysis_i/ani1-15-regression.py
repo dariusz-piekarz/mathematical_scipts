@@ -92,6 +92,10 @@ for p in (2,3,5,7):
         g={i:a for i,a in f.items() if i[1]%p==0}
         check(not deriv(g,1,p))
         check(all(i[1]%p==0 for i in g))
+        reduced={(i[0],i[1]//p):a for i,a in g.items()}
+        restored={(i[0],p*i[1]):a for i,a in reduced.items()}
+        check(restored==g)
+        check(val(g,(2,3),p)==val(reduced,(2,pow(3,p,p)),p))
     # Frobenius injective in finite field F_p, and derivative zero
     check(not deriv({(p,0):1},0,p))
     check(len({pow(x,p,p) for x in range(p)})==p)

@@ -90,4 +90,15 @@ for _ in range(120):
         H=[Q(0)]*(N+1)+[coeff[N+1]-C]+coeff[N+2:]
         check(sum(z*(b-a)**j for j,z in enumerate(H))==0)
         check(all(H[j]==0 for j in range(N+1)))
+# For a monic polynomial satisfying the Weierstrass coefficient
+# bounds, the top-degree term dominates outside the preparation ball.
+for _ in range(100):
+    d=rng.randrange(1,8)
+    delta=Q(rng.randrange(1,7),3)
+    coeffs=[{(d-j)*delta+Q(rng.randrange(0,5),4): Q(rng.choice([-2,-1,1,2]))} for j in range(d)]+[one]
+    for s in (delta/2,delta-Q(1,3),-delta):
+        h={s:Q(rng.choice([-2,-1,1,2]))}
+        y=ev(coeffs,h)
+        check(val(y)==d*s)
+        check(sign(y)==sign(h)**d)
 print(f"{checks} exact checks PASS")

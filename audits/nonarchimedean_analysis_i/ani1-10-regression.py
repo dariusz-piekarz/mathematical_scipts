@@ -86,7 +86,10 @@ for p in (3,5,7):
         D=((2*y[0],0),(1,2*y[1]))
         Di=((Q(1,2*y[0]),0),(-Q(1,4*y[0]*y[1]),Q(1,2*y[1])))
         assert mm(D,Di)==mm(Di,D)==I
-        count+=3
+        xv=(v[0]**2,v[1]**2+v[0])
+        assert F(xv,v)==(0,0)
+        assert vn(mv(Bi,F(xv,y)),p)==vn(vs(y,v),p)
+        count+=5
 # Rank block identity with all small integer blocks, including
 # nontrivial off-diagonal entries and arbitrary residual rank.
 for a,b,c,d,e,f,g,h in product((-1,0,1),repeat=8):

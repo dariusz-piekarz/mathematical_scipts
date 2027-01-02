@@ -4,7 +4,7 @@ Zatwierdzona kolejność: najpierw zakończyć ANI3 (48 rozdziałów),
 następnie ANI4 (56 rozdziałów) i dostarczyć pełne tomy.
 Dariusz 1 I 2027, 00:40:20 CET polecił zaplanować rozszerzenia
 po ANI4 i bezwyjątkowo stosować DG-01, S3, R3 i E3.
-Dotyczą ciał Puiseux, Levi-Civity, Hahna i Hardiego.
+Dotyczą ciał Puiseux, Leviego-Civity, Hahna i Hardiego.
 Obecny podział tomów pozostaje. Proponujemy **12 rozdziałów**
 bez renumeracji i bez powielania istniejących kanonicznych dowodów:
 ANI1-39–46, ANI2-43, ANI3-49–50, ANI4-57.
@@ -47,7 +47,7 @@ Nie powtarzamy tych konstrukcji.
     Uwaga o źródle: Mészáros–Shamseddine (2015), §3.2, tw.6–7
     nie stosować exp(∫A) dla niekomutujących macierzy bez hipotez.
     Ustalić poprawne znaki redukcji Bessela y''=(ν²/t²−1)y−y'/t.
-42. **Wielowymiarowa analiza w ciele Levi-Civity i nieliniowe zagadnienia początkowe.**
+42. **Wielowymiarowa analiza w ciele Leviego-Civity i nieliniowe zagadnienia początkowe.**
     Regularne wielowymiarowe cylindry, pochodne mieszane, Taylor
     i dokładne warunki nośników; lokalny nieliniowy IVP chr.0
     z kontrakcją operatora całkowania w algebrze szeregów, jawny
@@ -104,7 +104,7 @@ Nie powtarzamy tych konstrukcji.
 
 ## ANI3 (+2, docelowo 50)
 
-49. **Operatory hermitowskie i dodatnie w zespolonym ciele Levi-Civity.**
+49. **Operatory hermitowskie i dodatnie w zespolonym ciele Leviego-Civity.**
     Modele c0(LC(C)), konkretna forma sumy x_n ȳ_n, brak skracania
     w dodatnim kwadracie normy przy uporządkowanym ciele reszt,
     wagi, ortogonalizacja i rzuty w odpowiednich klasach;

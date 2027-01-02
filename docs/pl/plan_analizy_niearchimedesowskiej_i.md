@@ -18,7 +18,7 @@ Zatwierdzony przez Dariusza 30 XII 2026 o 07:46 CET plan 38 rozdziałów. TCN od
 09. Twierdzenia o funkcji odwrotnej i uwikłanej.
 10. Rachunek wielu zmiennych, pochodna Frécheta, macierz Jacobiego i stała ranga.
 11. Rozwinięcia Mahlera, pełny dowód.
-12. Rozwinięcia Amice'a i funkcje lokalnie analityczne.
+12. Rozwinięcia Yvette Amice i funkcje lokalnie analityczne.
 13. Szeregi potęgowe.
 14. Wielokąty Newtona dla szeregów, zera i twierdzenie Strassmanna.
 15. Twierdzenia o identyczności: hipotezy, ograniczenia i kontrprzykłady.
@@ -37,7 +37,7 @@ Zatwierdzony przez Dariusza 30 XII 2026 o 07:46 CET plan 38 rozdziałów. TCN od
 25. Równania różniczkowe, Frobenius i ograniczenia rachunku.
 26. Analiza szeregów Puiseux: niezupełność, rozwinięcia i przejście do uzupełnienia.
 
-## IV. Analiza nad ciałem Levi-Civity
+## IV. Analiza nad ciałem Leviego-Civity
 
 27. Zbieżność mocna i słaba, kryteria Cauchy'ego.
 28. Szeregi potęgowe i promienie zbieżności.

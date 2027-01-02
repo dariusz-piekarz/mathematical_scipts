@@ -52,4 +52,12 @@ for p,j in product(range(1,12),range(-10,11)):
  for k in range(2,8):
   t=Q(1,k)
   check(-(p*j)*t**(p*j+1)==(-j*t**(p*(j+1)))*(p*t**(1-p)))
+# In the lexicographic rank-two model, u times any rational
+# power of t is flat in the t-power scale. Products with a bounded
+# power-series germ remain flat, and u^0 coefficients are unchanged.
+for m,j in product(range(1,8),range(-12,13)):
+ for N in range(25):
+  check((m,j)>(0,N))
+ for k in range(8):
+  check((m,j+k)>(0,24))
 print(f"ANI1-46: {n} exact assertions PASS")

@@ -247,4 +247,18 @@ for p in (2,3,5,7):
             m*=q
         eq(sub(power(y,q,p),y,p),Xpower(1,N))
 
+for p in (2,3,5,7,11):
+    N=4*p
+    T=lambda v:sub(D(v,p),v,p)
+    for _ in range(50):
+        b=[rng.randrange(p) for _ in range(N)]
+        y=b[:]
+        for j in range(p-1):
+            y=T(y)
+        y=scale(y,-1,p)
+        eq(T(y),b)
+        z=y[:]
+        for j in range(p):
+            z=T(z)
+        eq(z,scale(y,-1,p))
 print(f"ANI1-25: {checks} exact checks PASS")

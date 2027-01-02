@@ -41,7 +41,7 @@ class NonarchimedeanAnalysisIIntegration(unittest.TestCase):
         self.assertEqual(len(labels), len(set(labels)))
 
     def test_reference_owners(self):
-        self.assertEqual(sum(len(d.references) for d in self.docs),1379)
+        self.assertEqual(sum(len(d.references) for d in self.docs),1449)
         qualified = {r.target.split('::', 1)[0] for d in self.docs for r in d.references if '::' in r.target}
         paths = {module_id(Path(p)):p for b in self.books for p in b['chapters']+b.get('supplements',[])}
         docs = list(self.docs)

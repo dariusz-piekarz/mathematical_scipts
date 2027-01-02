@@ -130,4 +130,13 @@ for n in range(1,201):
     check(p(total,0)==Q(1,2**n))
     check(Q(n,(n+1)**2)>=Q(1,4*n))
     check(isqrt(n)**2<=n<(isqrt(n)+1)**2)
+# Nonattained supremum at weak radius 1: every finite cutoff
+# has a strictly smaller coefficient growth bound.
+for J in range(1,21):
+    theta=Q(J,J+1)
+    check(theta<1)
+    for n in range(1,21):
+        coeffs={Q(j):Q(j,j+1)**n for j in range(1,n+1)}
+        check(p(coeffs,J)<=theta**n)
+        check(v(coeffs)==1)
 print(f"{checks} exact checks PASS")

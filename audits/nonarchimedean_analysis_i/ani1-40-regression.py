@@ -69,4 +69,18 @@ for _ in range(450):
  quo=conv(f,inv,N)
  check(conv(u,quo,N)==f)
  check(quo[0]==f[0]/u[0])
+# Attaining the Laurent Gauss norm over an infinite residue field:
+# normalize at the minimum exponent and avoid the finite zero set.
+for _ in range(120):
+ coeffs={k:(Q(rng.randrange(-4,5),3),Q(rng.choice([-3,-2,-1,1,2,3]))) for k in range(-4,5)}
+ gamma=Q(rng.randrange(-5,6),2)
+ m=min(a+k*gamma for k,(a,c) in coeffs.items())
+ red={k:c for k,(a,c) in coeffs.items() if a+k*gamma==m}
+ candidates=[Q(j) for j in range(1,11)]
+ good=[z for z in candidates if sum(c*z**k for k,c in red.items())]
+ check(bool(good))
+ z=good[0];total={}
+ for k,(a,c) in coeffs.items():
+  q=a+k*gamma;total[q]=total.get(q,Q(0))+c*z**k
+ check(min(q for q,c in total.items() if c)==m)
 print(f'{n} exact assertions PASS')

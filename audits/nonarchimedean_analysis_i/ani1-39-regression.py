@@ -9,6 +9,13 @@ def check(x):
  assert x
  n+=1
 # Exact common-stage arithmetic.
+from math import gcd
+for N,M in product(range(1,21),repeat=2):
+ J=lcm(N,M);D=gcd(N,M)
+ for a in range(-J,J+1):
+  d=Q(a,J).denominator
+  check((N%d==0 and M%d==0)==(D%d==0))
+
 for N,M in product(range(1,13),repeat=2):
  J=lcm(N,M)
  for a,b in product(range(-7,8),repeat=2):

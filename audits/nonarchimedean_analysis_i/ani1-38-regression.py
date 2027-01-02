@@ -119,4 +119,8 @@ for n in range(1,100):
     u=1-Fraction(1,n+1)
     check(0<u<1 and u<1-Fraction(1,n+2))
 
+# Bounded increasing sequences in noncyclic value groups.
+for n in range(1,100):
+    check((0,n)<(0,n+1)<(1,0))
+    check(Fraction(n,n+1)<Fraction(n+1,n+2)<1)
 print(f"{count} exact checks PASS")

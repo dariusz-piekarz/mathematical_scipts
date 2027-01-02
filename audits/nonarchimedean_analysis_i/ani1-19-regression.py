@@ -103,4 +103,9 @@ for n in range(1,151):
     check(F(1,2)<a*r**n<=1)
     for s in (F(1),F(5,4),F(7,5)):
         check(a*s**n <= (s/r)**n)
+# Mixed radii (1, 3/2): realized maximal support versus unrealized support.
+r=F(3,2)
+for s in (F(1),F(5,4),F(7,5)):
+    check(max(F(2),s)==max(F(2),r))    # 2-adic coefficient with norm 2
+    check(max(F(1),s)<max(F(1),r))    # unique maximizing term uses second variable
 print(f"{checks} exact checks PASS")

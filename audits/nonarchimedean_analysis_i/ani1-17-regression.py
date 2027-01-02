@@ -109,4 +109,14 @@ for b1,b2 in product(range(-10,11),repeat=2):
 for b in range(-10,11):
     f=[Q(b)**(n+1) for n in range(M+2)]
     check(derivative(f,M)==mul(f,f,M))
+for p in (2,3,5,7):
+    for n in range(1,21):
+        # A triangular matrix similar to diag(p, p²), with a large
+        # off-diagonal entry; compare the exact norms of its powers.
+        a,b=p,p*p
+        off=Q(1,p**2)*(a**n-b**n)/(a-b)
+        mx=max(norm(a**n,p),norm(b**n,p),norm(off,p))
+        check(mx==Q(p)**(3-n))
+        check(max(norm(Q(a**n,factorial(n)),p),norm(Q(b**n,factorial(n)),p),
+                  norm(off/factorial(n),p))==mx*norm(Q(1,factorial(n)),p))
 print(f"{checks} exact checks PASS")

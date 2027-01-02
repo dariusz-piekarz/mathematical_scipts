@@ -48,6 +48,14 @@ for _ in range(300):
 for _ in range(200):
  A=[tuple(Q(rng.randint(-3,3)) for j in range(4)) for i in range(3)]
  U=rec(A,N)
+ # Abel--Liouville: determinant compared coefficientwise with
+ # scalar equation v'=tr(A)v, v(0)=1.
+ det=[sum(U[j][0]*U[k-j][3]-U[j][1]*U[k-j][2] for j in range(k+1)) for k in range(N)]
+ tr=[u[0]+u[3] for u in A]
+ D=[Q(1)]
+ for k in range(N-1):
+  D.append(sum(tr[j]*D[k-j] for j in range(min(len(tr),k+1)))/Q(k+1))
+ check(det==D)
  T=[I]+[Z]*(N-1);sumT=T.copy()
  for k in range(1,N):
   T=[Z]+[sc(Q(1,j+1),x) for j,x in enumerate(sprod(A,T,N-1))]

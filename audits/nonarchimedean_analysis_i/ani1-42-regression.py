@@ -63,7 +63,12 @@ for b in range(-10,11):
 for _ in range(130):
  a,b,c,d,e=(Q(rng.randint(-3,3)) for j in range(5))
  f=lambda y:add(add(const(a),scale(X,b)),add(scale(mul(y,y),c),scale(mul(X,y),d)))
- fixed(f,e)
+ y=fixed(f,e)
+ W=[Q(rng.randint(-3,3)) for j in range(N)]
+ order=lambda a:next((j for j,x in enumerate(a) if x),N)
+ sub=lambda a,b:add(a,scale(b,-1))
+ residual=sub(W,add(const(e),J(f(W))))
+ check(order(residual)==order(sub(W,y)))
 # Coupled system x'=xy, y'=y² with exact initial values.
 for a,b in product(range(-5,6),repeat=2):
  x=const(a);y=const(b)

@@ -94,4 +94,20 @@ for n in range(1,12):
         w=[0]*(n+1); w[n]=1
         check(tuple(reversed(v))<tuple(reversed(w)))
 
+# The rank-one coarsening of lexicographic Z^2 has the same
+# topology: exact containments of threshold subgroups.
+for a,b,c in product(range(-4,5),repeat=3):
+    gamma=(a,b)
+    delta=(c,0)
+    if a>c:
+        check(gamma>delta)
+    if gamma>delta:
+        check(a>=c)
+    # infinitesimals relative to u=(1,0) have first coordinate zero;
+    # if nonzero, a positive integer multiple of |gamma| exceeds u.
+    if a==0:
+        for n in (1,2,10,100):
+            check((0,n*abs(b))<(1,0))
+    else:
+        check((2*abs(a),2*b*(1 if a>0 else -1))>(1,0))
 print(f"{checks} exact checks PASS")

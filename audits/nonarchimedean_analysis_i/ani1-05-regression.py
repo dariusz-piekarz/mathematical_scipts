@@ -24,7 +24,9 @@ for p in (2,3,5):
             assert osc==err
             for k in (-1,0,1,2):
                 g=lambda x:proj(f,n,x)+k*p**n
-                assert max(abs_p(f(x)-g(x),p) for x in xs)>=osc
+                gerr=max(abs_p(f(x)-g(x),p) for x in xs)
+                assert gerr>=osc
+                assert (gerr==osc)==all(abs_p(g(a)-f(a),p)<=osc for a in range(p**n))
                 count+=1
     for n in range(3):
         assert max(abs_p(x-x%p**n,p) for x in xs)==Q(p)**(-n)

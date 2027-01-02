@@ -51,6 +51,19 @@ vals=[(a,b) for a,b in product(range(-4,5),range(-8,9)) if (a,b)!=(0,0)]
 for i,e in enumerate(vals):
  check(phi(e)!=(0,1))
  for f in vals[i+1:]:check((e<f)==(phi(e)<phi(f)))
+# Exact truncated inverse on nonzero first-coordinate fibers;
+# the zero fiber is solved by coefficientwise shift and division.
+for _ in range(150):
+ a=Q(rng.choice([-3,-2,-1,1,2,3]))
+ g=clean({j:Q(rng.randint(-3,3),rng.randint(1,5)) for j in range(-4,6)})
+ cut=15
+ f={}
+ for b in range(-4,cut+1):
+  f[b]=(-g.get(b,0)-(b-1)*f.get(b-1,0))/a
+ check(all(-a*f[b]-(b-1)*f.get(b-1,0)==g.get(b,0) for b in range(-4,cut+1)))
+ h={j:c for j,c in g.items() if j!=1}
+ y={j-1:-c/Q(j-1) for j,c in h.items()}
+ check({j+1:-j*c for j,c in y.items()}==h)
 # Translated finite monoid via minimal elements (finite truncations of supports).
 def add(a,b):return tuple(x+y for x,y in zip(a,b))
 def sc(k,a):return tuple(k*x for x in a)

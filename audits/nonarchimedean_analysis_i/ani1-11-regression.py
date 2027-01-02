@@ -92,4 +92,11 @@ for p in (2,3,5):
             assert sum(comb(k,a)*comb(l,beta)*coeffs[a,beta]
                        for a in range(k+1) for beta in range(l+1))==f[k,l]
             count+=1
+        for N in range(2*d-2):
+            tail=min(vp(c,p) for alpha,c in coeffs.items() if sum(alpha)>N)
+            err=min(vp(f[k,l]-sum(comb(k,a)*comb(l,beta)*coeffs[a,beta]
+                     for a in range(k+1) for beta in range(l+1) if a+beta<=N),p)
+                     for k,l in product(range(d),repeat=2))
+            assert err==tail
+            count+=1
 print(count,'exact regression cases PASS')

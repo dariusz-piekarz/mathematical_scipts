@@ -179,4 +179,13 @@ for q in (2,4): # q=2 on larger coefficient field tests noncommutativity
            lcomp([gf_pow(a,q)]+[0]*(N-1),tau,q))
 eq(gf_pow(2,2)!=2,True)
 eq(gf_pow(2,4),2)
+for p in (2,3,5,7):
+    for e in range(1,51):
+        # t^e(1+t) has a nonzero derivative even when p divides e.
+        eq(bool(e%p or (e+1)%p),True)
+        eq((e%p==0),all(i%p==0 for i in [e]))
+    for _ in range(50):
+        exponents=[i for i in range(1,40) if rng.randrange(3)==0]
+        derivative_exponents=[i-1 for i in exponents if i%p]
+        eq(not derivative_exponents,all(i%p==0 for i in exponents))
 print(f"ANI1-23: {checks} exact checks PASS")

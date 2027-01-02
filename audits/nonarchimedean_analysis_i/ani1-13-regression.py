@@ -80,6 +80,9 @@ for p in (2,3,5,7):
             g=clean({i:Q(rng.randrange(-6,7),rng.choice([1,p,p*p])) for i in rng.sample(inds,min(6,len(inds)))})
             h=mul(f,g)
             check(gauss(h,r,p)==gauss(f,r,p)*gauss(g,r,p))
+            if f and g:
+                lead=lambda u:max(i for i,a in u.items() if norm(a,p)*weight(i,r)==gauss(u,r,p))
+                check(lead(h)==tuple(a+b for a,b in zip(lead(f),lead(g))))
             for k in range(d):
                 check(deriv(h,k)==add(mul(deriv(f,k),g),mul(f,deriv(g,k))))
                 check(gauss(deriv(f,k),r,p)<=gauss(f,r,p)/r[k])

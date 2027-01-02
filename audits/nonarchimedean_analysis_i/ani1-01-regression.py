@@ -30,4 +30,21 @@ assert norm((9,Q(1,3)))==norm((3,Q(-1,3)))==3
 assert norm((12,0))==Q(1,3)
 assert norm((1-1,-3))==Q(1,3)
 assert norm((1,0))==1
+# Exact scaling used in the converse of equivalence of norm topologies.
+for rho in (Q(1,2),Q(1,3),Q(1,5)):
+    for d in (Q(1,7),Q(2,3),Q(1),Q(7,3),Q(10)):
+        for t in (Q(1,243),Q(1,7),Q(1),Q(3,2),Q(10),Q(243)):
+            k=0
+            while rho**k*t>=d:k+=1
+            while rho**(k-1)*t<d:k-=1
+            assert rho*d<=rho**k*t<d
+            assert rho**(-k)<=t/(rho*d)
+            n+=2
+# Trivial scalar norm: finitely supported vectors with all weights >= 1
+# have a discrete topology, whereas increasing weights give unbounded ratios.
+for j in range(1,101):
+    e=[0]*j;e[-1]=1
+    assert max(map(bool,e))==1
+    assert max((i+1)*bool(x) for i,x in enumerate(e))==j
+    n+=2
 print(f'{n+4} exact cases PASS')

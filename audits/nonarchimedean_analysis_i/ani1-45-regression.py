@@ -59,6 +59,13 @@ for _ in range(500):
  for N in range(-5,6):
   err={z:v for z,v in a.items() if z[0]>N}
   check(not Dr(err) or min(Dr(err))[0]>N)
+# No nonzero nonconstant monomial lies in the constant field.
+for m,k in product(range(-20,21),repeat=2):
+ a={(m,k):Q(1)}
+ d=Dr(a)
+ check((not d)==(m==0 and k==0))
+ if m:check(min(d)==(m,k))
+ elif k:check(min(d)==(m,k+1))
 # Lex cofinal and strictly positive lower coordinate noncofinal.
 for a,b in product(range(-15,16),repeat=2):
  check((max(1,a+1),0)>(a,b))

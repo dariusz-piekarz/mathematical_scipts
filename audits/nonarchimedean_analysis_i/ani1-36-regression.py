@@ -55,6 +55,20 @@ for p in (2,3,5):
     check(H({(0,p):1},1,p)=={})
     check(H({(0,p):1},p,p)=={(0,0):1})
 
+# First nonzero Hasse derivative and finite-level kernel, including
+# negative exponents (the exact generalized binomial is integral).
+for p in (2,3,5):
+    for e in range(1,4):
+        for m in range(-60,61):
+            check(all(ibinom(m,r)%p==0 for r in range(1,p**e))==(m%p**e==0))
+            if m:
+                a=abs(m);s=0
+                while a%p==0:
+                    s+=1;a//=p
+                r=p**s
+                check(ibinom(m,r)%p!=0)
+                check(all(ibinom(m,i)%p==0 for i in range(1,r)))
+
 # Rational-coefficient formal power series truncated at degree M.
 M=18
 zero=Q(0)

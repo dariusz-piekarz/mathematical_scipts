@@ -45,4 +45,11 @@ for p in (2,3,5):
     for k in range(0,6):
         assert sum(Q(1,p**k) for _ in range(p**k,p**(k+1)))==p-1
         count+=1
+# Exact unique-largest-term norm rule for finite tails, supporting the limit proof.
+for p in (2,3,5):
+    for k,j,l in product(range(1,8),repeat=3):
+        if k<min(j,l):
+            terms=(p**k,-p**j,p**l)
+            assert abs_p(sum(terms),p)==Q(p)**(-k)
+            count+=1
 print(count,'exact cases PASS')

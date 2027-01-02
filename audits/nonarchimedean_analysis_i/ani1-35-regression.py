@@ -84,6 +84,20 @@ for f in product(coeff,repeat=3):
             if ge(val(c),beta):
                 check(w(shifted,beta)==w(f,beta))
                 check(ge(val(evalp(f,c)),w(f,beta)))
+# Exact Gauss reduction and a small monomial detecting each
+# nonzero polynomial over the finite coefficient field.
+for f in product(coeff,repeat=3):
+    if not any(f):continue
+    for beta in [(-1,0),z,(0,1),(1,0)]:
+        c=w(f,beta)
+        red=[a.get(plus(c,times(-n,beta)),0) for n,a in enumerate(f)]
+        check(any(red))
+        for y in [{},one,{z:2},{(0,1):1},{z:2,(0,1):1}]:
+            x=mul({beta:1},y)
+            check((val(evalp(f,x))==c)==(sum(a*y.get(z,0)**n for n,a in enumerate(red))%p!=0))
+        m=next(n for n,a in enumerate(f) if a)
+        gamma=(beta[0]+10,beta[1])
+        check(val(evalp(f,{gamma:1}))==plus(val(f[m]),times(m,gamma)))
 for f,g in product(ps,repeat=2):
     fg=compose(f,g)
     for x in pts:

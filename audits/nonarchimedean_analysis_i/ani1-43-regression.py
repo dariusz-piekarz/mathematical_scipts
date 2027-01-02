@@ -92,4 +92,14 @@ for p in (2,3,5,7,11,13):
   for j in range(1,p):y=y*a*pow(j,-1,p)%p
   check(a*y%p!=0)
  check(comb(p,p)%p==1 and p%p==0)
+# Exact weighted order changes under the partial primitive
+# and under substitution X^p, in lexicographic Z^2.
+for p in (2,3,5,7):
+ for gamma in ((0,-2),(0,1),(1,-3)):
+  for _ in range(60):
+   weights={j:(rng.randrange(-3,4),rng.randrange(-3,4)) for j in range(15) if (j+1)%p and rng.randrange(2)}
+   if weights:
+    c=min(plus(v,sc(j,gamma)) for j,v in weights.items())
+    check(min(plus(v,sc(j+1,gamma)) for j,v in weights.items())==plus(c,gamma))
+    check(min(plus(v,sc(p*j,gamma)) for j,v in weights.items())==min(plus(v,sc(j,sc(p,gamma))) for j,v in weights.items()))
 print(f'{n} exact assertions PASS')

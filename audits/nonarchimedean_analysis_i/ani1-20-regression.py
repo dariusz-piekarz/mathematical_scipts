@@ -126,4 +126,10 @@ for k in range(1,101):
     check(max(v for i,v in enumerate(exponents) if i!=k)==k*k-1)
     for N in range(11):
         if k>2*N:check(k*k-2*k*N>0)
+for p in (2,3,5,7):
+    for k in range(2,20):
+        w=F(1+p**k)
+        check(norm((w-1)**2*(w-p),p)==norm(w-1,p)**2)
+        w=F(p+p**k)
+        check(norm((w-1)**2*(w-p),p)==norm(w-p,p))
 print(f"{checks} exact checks PASS")

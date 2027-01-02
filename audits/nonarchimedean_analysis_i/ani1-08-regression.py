@@ -77,4 +77,11 @@ for p in (2,3,5,7):
         assert d_rec(f,xs)==1
         assert factorial(p)%p==0
         count+=2
+for m in range(1,8):
+    for r in range(1,m+1):
+        for a,w in product(range(-3,4),repeat=2):
+            c=(0,)*m+(1,)
+            rem=(a+w)**m-sum(comb(m,j)*a**(m-j)*w**j for j in range(r+1))
+            assert rem==w**(r+1)*dd_poly(c,(a,)*(r+1)+(a+w,))
+            count+=1
 print(count,'exact cases PASS')

@@ -105,6 +105,17 @@ for p,hs in [(2,range(4)),(3,range(3)),(5,range(2)),(7,range(2))]:
                 accum+=P
             assert min(vp(c,p) for c in accum)==min(vp(c,p) for c in coeffs)
             count+=1
+            if N>1:
+                cut=N//2
+                tail=[]
+                for a in range(M):
+                    P=[Q(0)]*N
+                    for n in range(cut+1,N):
+                        for j,v in enumerate(pol[n,a]): P[j]+=coeffs[n]*v
+                    tail+=P
+                if cut+1<N:
+                    assert min(vp(c,p) for c in tail)==min(vp(c,p) for c in coeffs[cut+1:])
+                    count+=1
 # Exact borderline for p=2, indicators and powers.
 for k in range(1,11):
     n=2**k

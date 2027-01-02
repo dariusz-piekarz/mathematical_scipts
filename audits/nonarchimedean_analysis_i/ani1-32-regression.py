@@ -92,4 +92,19 @@ d1=shift(scale(add(ev(a,t),scale(ev(a,scale(t,-1)),-1)),Q(1,2)),-1)
 d2=shift(add(add(ev(a,t),ev(a,scale(t,-1))),scale(one,-2)),-2)
 check(d1[Q(0)]==1 and d1[Q(2)]==Q(1,6) and Q(1) not in d1)
 check(d2[Q(0)]==1 and d2[Q(2)]==Q(1,12) and Q(1) not in d2)
+# First nonzero scalar coefficient above order r determines the
+# exact valuation of the forward difference error.
+for r in range(1,7):
+    for m in range(r+1,10):
+        for s in (Q(1,3),Q(1),Q(7,3)):
+            a=[{Q(0):Q(rng.choice([-3,-1,1,2]))} for _ in range(r+1)]
+            a += [{} for _ in range(m-r-1)]
+            a += [{Q(0):Q(rng.choice([-3,-1,1,2]))} for _ in range(10-m)]
+            h={s:Q(2)}
+            f={}
+            for j in range(r+1):
+                f=add(f,scale(ev(a,scale(h,j)),(-1)**(r-j)*comb(r,j)))
+            q=shift(scale(f,Q(1,2)**r),-r*s)
+            error=add(q,scale(a[r],-factorial(r)))
+            check(val(error)==(m-r)*s)
 print(f"{checks} exact checks PASS")
