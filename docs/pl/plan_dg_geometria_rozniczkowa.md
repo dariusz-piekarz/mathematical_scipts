@@ -5,7 +5,7 @@
 ## Przydział
 
 - Właściciel: kontynuacja podstawowego DG.
-- Aktualny wyłączny zakres zapisu: `sources/pl/dg_td_split_2026_12_16/dg06_09/` i ten plan. Pakiet `dg04_05/` przekazany centralnie i zamrożony. Pakiet `dg01_03/` przekazany centralnie i zamrożony do odbioru. Aktywne źródła DG/AT/LA/AM2 i rejestry współdzielone tylko do odczytu; brak przejęcia DG4/TD4/TD/TG3. Fragment TD-04 pozostaje depozytem właściciela TD.
+- Aktualny wyłączny zakres zapisu: `sources/pl/dg_td_split_2026_12_16/dg06_09/` i ten plan. DG-06 w `dg06_09/` przekazany centralnie i zamrożony; dalszy zakres DG07–09. Pakiet `dg04_05/` przekazany centralnie i zamrożony. Pakiet `dg01_03/` przekazany centralnie i zamrożony do odbioru. Aktywne źródła DG/AT/LA/AM2 i rejestry współdzielone tylko do odczytu; brak przejęcia DG4/TD4/TD/TG3. Fragment TD-04 pozostaje depozytem właściciela TD.
 - Ścieżki kolejnych kandydatów otwieramy po odczycie aktualnych źródeł, map i przydziałów. Produkcyjny katalog, aliasy, manifesty, wspólne rejestry, aktywacja i globalny resolver wyłącznie w uzgodnionym centralnym odbiorze.
 - Pinned snapshot: `21fc0b0f0eefada1360eb46ef2f5ef2decc21504`. Szczegóły blobów: [mapa DG-01–03](../../sources/pl/dg_td_split_2026_12_16/dg01_03/routing.json).
 
@@ -15,7 +15,7 @@
 | --- | --- | --- |
 | DG-01–03 | Rozmaitości, wiązki, pola i przepływy | Audyty lokalne i izolowany skład zakończone; centralny routing, CI/PDF i aktywacja otwarte |
 | DG-04–05 | Formy, rachunek Cartana, orientacja, Stokes, pomost de Rhama | DG-04–05 przekazane centralnie i zamrożone; izolowane odbiory techniczne zakończone; aktywacja otwarta |
-| DG-06–09 | Metryki, koneksje, geodezyjne, krzywizna | DG-06: wspólny E3/DG-01 2/2 merytorycznie zakończony; następnie S3/R3 z DK-01; DG07–09 oczekują |
+| DG-06–09 | Metryki, koneksje, geodezyjne, krzywizna | DG-06: lokalne audyty i izolowany odbiór techniczny zakończone, przekazany centralnie i zamrożony; następnie DG07 |
 | DG-10–12 | Wariacja, porównania, holonomia, geometria podrozmaitości | Oczekuje; rozdzielić stare DG14/DG16 i rozliczyć granicę TD |
 | DG-13–16 | Wiązki główne, Chern–Weil, Hodge, Spin/Dirac | Oczekuje; ogólnowymiarowy materiał R27–28, nie przejmować części 4D |
 | DG-17–20 | Geometria zespolona/Kählera, potok Ricciego, pseudo-riemannowska, pomosty | Oczekuje; osobne granice z AZ/GAZ, TG3, GSK i ORB |
@@ -185,3 +185,7 @@ Przy podziale DG zastępować słabsze istniejące opracowanie pełniejszą zgod
 ## DG-06 — wspólny S3/R3 z DK-01 2/2 (02.01.2027)
 
 [Raport](../../sources/pl/dg_td_split_2026_12_16/dg06_09/DG-06-DK01-02.md). Sekcje 4–7: 20/20 S3 i 20/20 R3, 9 proof, 6 przykładów, 2 TikZ, tekst ciągły i bibliografia. Łącznie 37/37 obu osi, 14/14 dowodów, 13/13 przykładów, 7/7 ilustracji; 73 operacje lokalne w części 2, 113 łącznie. Blob `26c8372baf032102f943bc718c4265622156304f`. Wszystkie 70 etykiet, proof, przykłady, 7/7 TikZ i w. 1–1442 zachowane; 91/91 wcześniejszych odsyłaczy i jeden nowy lokalny. 17/17 zależności zgodnych. Ujednolicono miary, hipotezę ścisłości dla wykresu, typy strumienia, normalnych, metryk w twierdzeniu Hausdorffa i dywergencji. E3/DG-01 i wcześniejsze 500 kontroli rachunkowych zachowane bez powtórzeń. DK-01 merytorycznie lokalnie domknięta. Następnie izolowany odbiór techniczny i przekazanie centralne. Formalne E3/DG-01, CI/PDF, resolver, rejestry i aktywacja otwarte. Bez zmian DG01–05, DG4/TD4/TG3.
+
+## DG-06 — izolowany odbiór techniczny i przekazanie (02.01.2027)
+
+[Raport](../../sources/pl/dg_td_split_2026_12_16/dg06_09/DG-06-odbior-techniczny-lokalny.md). Blob `26c8372baf032102f943bc718c4265622156304f` bez zmian. 17/17 przypiętych zależności zgodnych, 268 unikatowych etykiet DG01–06, 70/70 DG06 w aux, 69/74 zwykłych wystąpień rozwiązanych lokalnie, 5/5 pozostałych i 18/18 kwalifikowanych rozliczone źródłowo. Dwa przebiegi składu, kod 0, 178 stron (DG06 151–178), 0 overfull, 4 niekrytyczne underfull DG06. Wzrokowo 28/28 stron i 7/7 rysunków. Otwarte centralnie: 20 historycznych etykiet do DG16/19, przyszłe odsyłacze DG07/09, rzeczywisty resolver, formalne E3/DG01/DK01, bramka regresji, produkcyjny CI/PDF, rejestry i aktywacja. DG01–06 zamrożone; następnie DG-07 (koneksje i transport równoległy), złożenie istniejącego DG12 po porównaniu pełniejszych zgodnych źródeł. Bez ponawiania audytów.
