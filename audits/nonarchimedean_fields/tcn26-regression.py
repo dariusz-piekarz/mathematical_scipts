@@ -1,5 +1,7 @@
-"""Finite exact conic congruences and cyclic multiplication carry checks."""
+"""Finite exact conic, cyclic carry and invariant compatibility checks."""
 from itertools import product
+from fractions import Fraction
+from math import gcd
 checks=0
 def vp(x,p):
     k=0
@@ -41,4 +43,22 @@ for p in (2,3,5,7,11,13):
 for n in range(1,20):
     for i,j,k in product(range(n),repeat=3):
         assert (i+j)//n+((i+j)%n+k)//n==(j+k)//n+(i+(j+k)%n)//n==(i+j+k)//n;checks+=1
-print(f'{checks} exact symbol and cyclic carry checks PASS')
+# Compatibility of cyclic representatives under unramified enlargement.
+for n in range(1,33):
+    for r in range(1,17):
+        m=n*r
+        images={((r*a)%m) for a in range(n)}
+        assert len(images)==n;checks+=1
+        for a in range(-n,n+1):
+            assert Fraction(r*a,m)==Fraction(a,n);checks+=1
+# Tensor corner: g cosets, stabilizing shift g, arithmetic Frobenius shift f.
+for n,f in product(range(1,41),repeat=2):
+    g=gcd(n,f)
+    m,j=n//g,f//g
+    orbit={(k*f)%n for k in range(m)}
+    assert orbit==set(range(0,n,g));checks+=1
+    assert gcd(j,m)==1;checks+=1
+    for e in range(1,13):
+        for a in (-7,-1,0,1,7):
+            assert Fraction(e*j*a,m)==Fraction(e*f*a,n);checks+=1
+print(f'{checks} exact symbol, cyclic carry and invariant compatibility checks PASS')

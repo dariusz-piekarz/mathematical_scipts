@@ -4,6 +4,7 @@ import json,re,subprocess,sys,unittest
 ROOT=Path(__file__).resolve().parents[2]
 sys.path.insert(0,str(ROOT/'tools'))
 from check_math_standards import context_scan
+from ani_surname_checks import masking_surnames
 
 class TCNCompleteness(unittest.TestCase):
     def test_chapter_sources(self):
@@ -24,6 +25,7 @@ class TCNCompleteness(unittest.TestCase):
                 self.assertFalse(re.search(r'(?<![\\A-Za-z])(?:qquad|quad)\b',source))
                 self.assertFalse(re.search(r'\\begin\{(?:zadanie|exercise|problem|cwiczenie)\}',source))
                 self.assertFalse(context_scan(source,p))
+                self.assertFalse(masking_surnames(source))
                 reports=list((ROOT/'audits/nonarchimedean_fields').glob(f'*-TCN-{i:02}-*'))
                 blob=subprocess.check_output(['git','hash-object',str(file)],cwd=ROOT,text=True).strip()
                 self.assertTrue(any(blob in r.read_text(encoding='utf-8') for r in reports),(i,blob))
@@ -44,6 +46,21 @@ class TCNCompleteness(unittest.TestCase):
             for pattern in forbidden:
                 with self.subTest(path=path.name, pattern=pattern):
                     self.assertIsNone(re.search(pattern, content))
+
+    def test_revised_dependency_matrix(self):
+        matrix=json.loads((ROOT/'audits/nonarchimedean_fields/2027-01-02-TCN-globalna-macierz.json').read_text(encoding='utf-8'))
+        self.assertEqual(len(matrix['chapters']),43)
+        for chapter,row in matrix['chapters'].items():
+            with self.subTest(chapter=chapter):
+                source=ROOT/row['path']
+                actual=subprocess.check_output(['git','hash-object',str(source)],cwd=ROOT,text=True).strip()
+                self.assertEqual(actual,row['blob'])
+                self.assertEqual(source.read_text(encoding='utf-8').count(r'\begin{proof}'),row['proofs'])
+                local=json.loads((ROOT/row['local_matrix']).read_text(encoding='utf-8'))
+                self.assertEqual(local['blob'],row['blob'])
+                self.assertEqual(len(local['references']),row['references'])
+        for key in ('units','proofs','examples','labels','references','internal_references','external_references'):
+            self.assertEqual(sum(r[key] for r in matrix['chapters'].values()),matrix['totals'][key])
 
     def test_regression_coverage(self):
         files=sorted(int(re.search(r'(?:tcn|TCN-)([0-9]{2})-regression.py', p.name)[1]) for p in (ROOT/'audits/nonarchimedean_fields').glob('*-regression.py'))

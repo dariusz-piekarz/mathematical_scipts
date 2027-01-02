@@ -41,4 +41,45 @@ for d in range(1,20):
 for e in product(range(5),repeat=3):
  for f in product(range(5),repeat=3):
   if e!=f:check(tuple(a-b for a,b in zip(e,f))!=(0,0,0))
+# Finite-extension basis in Q((t)) subset Q(sqrt(2))((s)), t=s**e.
+# Coefficients in Q(sqrt(2)) are pairs, so all arithmetic is exact.
+for e in range(1,9):
+ for _ in range(120):
+  coeff={}
+  expected=[]
+  for i in range(e):
+   for j in (0,1):
+    series={m:rng.randrange(-3,4) for m in range(-4,5)}
+    series={m:a for m,a in series.items() if a}
+    for m,a in series.items():
+     h=e*m+i
+     pair=list(coeff.get(h,(0,0)))
+     pair[j]+=a
+     coeff[h]=tuple(pair)
+    if series:
+     expected.append(e*min(series)+i)
+  coeff={h:z for h,z in coeff.items() if z!=(0,0)}
+  if expected:
+   check(bool(coeff))
+   check(min(coeff)==min(expected))
+  else:
+   check(not coeff)
+  for h,(a,b) in coeff.items():
+   check(a*a-2*b*b!=0)
+# Exact products in the same model: valuations add and leading residues multiply.
+for _ in range(480):
+ a={i:(rng.randrange(-2,3),rng.randrange(-2,3)) for i in range(-5,6)}
+ b={i:(rng.randrange(-2,3),rng.randrange(-2,3)) for i in range(-5,6)}
+ a={i:z for i,z in a.items() if z!=(0,0)}
+ b={i:z for i,z in b.items() if z!=(0,0)}
+ if not a or not b: continue
+ c={}
+ for i,(u,v) in a.items():
+  for j,(r,s) in b.items():
+   x,y=c.get(i+j,(0,0))
+   c[i+j]=(x+u*r+2*v*s,y+u*s+v*r)
+ c={i:z for i,z in c.items() if z!=(0,0)}
+ check(min(c)==min(a)+min(b))
+ u,v=a[min(a)];r,s=b[min(b)]
+ check(c[min(c)]==(u*r+2*v*s,u*s+v*r))
 print(checks,'exact checks PASS')
