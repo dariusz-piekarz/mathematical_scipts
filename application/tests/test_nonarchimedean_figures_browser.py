@@ -23,6 +23,7 @@ CASES = {
     "ani1_c0_truncation.html": ("ANI1","05","ani1:ex:c0-noncompact-support",[("#n","5"),("#p","5")]),
     "ani1_anisotropic_ball.html": ("ANI1","10","ani1:ex:anisotropic-inverse",[("#p","5"),("#s","2")]),
     "ani1_amice_coefficients.html": ("ANI1","12","ani1:ex:amice-even-indicator",[("#h","1"),("#n","64"),("#h","0")]),
+    "ani1_entire_newton.html": ("ANI1","14","ani1:ex:power-newton-entire",[("#u","8"),("#p","5"),("#u","14")]),
     "ani1_power_radius.html": ("ANI1","13","ani1:thm:power-radius",[("#a","-2"),("#b","-1")]),
     "tcn_hahn_levi_civita.html": ("TCN","31","tcn:def:levi-civita",[]),
     "ani1_lc_convergence.html": ("ANI1","27","ani1:ex:lc-two-convergences",[]),

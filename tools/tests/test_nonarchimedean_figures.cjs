@@ -91,10 +91,21 @@ before=checks;for(let h of [0,1,2])for(let N of [16,32,64,128]){
  if(h===0)assert(fig[2].y.every(v=>v===0));
 }
 results['ani1_amice_coefficients.html']=checks-before
+o=load('ani1_entire_newton.html',{p:3,u:10,uvalue:'',info:''})
+before=checks;for(let p of [2,3,5])for(let u2=-4;u2<=17;u2++){
+ o.set('p',p);o.set('u',u2);const [_,fig,layout]=o.draw();
+ const inf=Array.from({length:100},(_,n)=>2*n*n-u2*n),min=Math.min(...inf),indices=inf.flatMap((v,n)=>v===min?[n]:[]);
+ assert.deepEqual(Array.from(fig[1].x),indices);assert.equal(layout.shapes[0].y0,min/2);
+ assert.equal(indices.length,(u2>=2&&u2%4===2)?2:1);
+ assert(o.elems.info.textContent.includes('na sferze: '+(indices.at(-1)-indices[0])+' zer'));
+ for(let n=0;n<9;n++){assert.equal(fig[0].y[n],inf[n]/2);checks++}
+}
+results['ani1_entire_newton.html']=checks-before
 console.log(JSON.stringify({total:checks,perFile:results,method:'Node VM with mocked DOM/Plotly, exact figure data and input events, not browser render'}))
 const registry=fs.readFileSync(path.resolve(base,'../preview.js'),'utf8');
 for(const [chapter,filename,anchor] of [
  ['ANI1-10','ani1_anisotropic_ball.html','ani1:ex:anisotropic-inverse'],
+ ['ANI1-14','ani1_entire_newton.html','ani1:ex:power-newton-entire'],
  ['ANI1-12','ani1_amice_coefficients.html','ani1:ex:amice-even-indicator'],
  ['ANI1-07','ani1_derivative_counterexamples.html','ani1:ex:strict-zero-derivative-injective'],
  ['ANI1-05','ani1_c0_truncation.html','ani1:ex:c0-noncompact-support'],
