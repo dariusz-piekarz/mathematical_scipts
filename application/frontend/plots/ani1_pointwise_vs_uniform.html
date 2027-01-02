@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="pl">
+<meta charset="utf-8">
+<title>Zbieżność punktowa bez zbieżności jednostajnej</title>
+<style>
+body{font:15px system-ui;color:#172033;background:white;margin:14px}label{display:inline-block;margin:0 12px 8px 0}#plot{height:320px}p{line-height:1.45}output{font-weight:600}
+</style>
+<script src="/api/plotly/bundle.js"></script>
+<body>
+<h3>Dwa przykłady zbieżności punktowej bez zbieżności jednostajnej</h3>
+<label>Liczba pierwsza p <select id="p"><option value="2">2</option><option value="3">3</option></select></label>
+<label>Indeks n <input id="n" type="range" min="1" max="3" value="1"> <output id="index">1</output></label>
+<div id="plot" role="img" aria-label="Wartości funkcji charakterystycznych dwóch rodzin kul i ich granic punktowych"></div>
+<p id="info" aria-live="polite"></p>
+<p>Pokazano reprezentantów całkowitych klas modulo p⁴, uporządkowanych według cyfr od najmniej znaczącej. Kule są nieskończone; rysunek przedstawia wyłącznie ich skończony model. Wiersz χ<sub>{0}</sub> oznacza wartość granicy w wybranych reprezentantach, nie funkcję stałą na klasie zera modulo p⁴.</p>
+<script>
+function draw(){
+ const p=+document.getElementById('p').value,n=+document.getElementById('n').value;
+ const q=p**4,m=p**n,mp=p*m;
+ const x=Array.from({length:q},(_,j)=>{
+   let a=0;
+   for(let k=0;k<4;k++)a+=Math.floor(j/p**(3-k))%p*p**k;
+   return a;
+ });
+ const j=x.map((_,i)=>i);
+ const z=[x.map(a=>+(a%m===0)),x.map(a=>+(a===0)),
+          x.map(a=>+(a%mp===m)),x.map(()=>0)];
+ const labels=['fₙ = χ(pⁿℤₚ)','granica f = χ({0})','gₙ = χ(pⁿ+pⁿ⁺¹ℤₚ)','granica g = 0'];
+ const cd=z.map(()=>x);
+ Plotly.react('plot',[{type:'heatmap',x:j,y:labels,z,customdata:cd,zmin:0,zmax:1,
+   colorscale:[[0,'#e5e7eb'],[.499,'#e5e7eb'],[.5,'#0d9488'],[1,'#0d9488']],
+   showscale:false,hovertemplate:'x = %{customdata}<br>%{y}: %{z}<extra></extra>',xgap:1,ygap:8}],
+ {margin:{l:175,r:12,t:12,b:60},xaxis:{title:'Reprezentanci klas modulo '+q,
+   tickvals:j.filter(i=>i%Math.max(1,p**2)===0),ticktext:x.filter((_,i)=>i%Math.max(1,p**2)===0)},
+  yaxis:{autorange:'reversed',automargin:true},annotations:[]},{responsive:true,displaylogo:false});
+ document.getElementById('index').textContent=String(n);
+ document.getElementById('info').textContent='Zielony = 1, szary = 0. Dla x = '+m+' (= pⁿ) obie funkcje mają wartość 1, a obie granice mają wartość 0. Dokładne normy supremum błędów na ℤₚ: ||fₙ−f||∞ = ||gₙ−g||∞ = 1 dla każdego n ≥ 1.';
+}
+document.getElementById('p').onchange=draw;
+document.getElementById('n').oninput=draw;
+draw();
+</script>
+</body></html>

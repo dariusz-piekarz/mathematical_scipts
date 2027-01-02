@@ -1,0 +1,41 @@
+name: Nonarchimedean figures browser validation
+on:
+  push:
+    branches: [biblioteka-matematyczna-iteracja-6]
+    paths:
+      - 'application/frontend/plots/ani1_*.html'
+      - 'application/frontend/plots/tcn_*.html'
+      - 'application/frontend/preview.js'
+      - 'application/tests/test_nonarchimedean_figures_browser.py'
+      - 'tools/tests/test_nonarchimedean_figures.cjs'
+      - '.github/workflows/nonarchimedean-figures-validation.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  browser:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Validate exact data and events
+        run: node tools/tests/test_nonarchimedean_figures.cjs
+      - name: Install local Plotly and browser
+        run: |
+          python -m pip install 'plotly>=5.24,<7' playwright
+          python -m playwright install --with-deps chromium
+      - name: Render at wide and mobile viewports
+        env:
+          FIGURE_SCREENSHOTS: ${{ runner.temp }}/nonarchimedean-figures
+        run: python application/tests/test_nonarchimedean_figures_browser.py
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: nonarchimedean-figure-screenshots
+          path: ${{ runner.temp }}/nonarchimedean-figures
+          if-no-files-found: warn
