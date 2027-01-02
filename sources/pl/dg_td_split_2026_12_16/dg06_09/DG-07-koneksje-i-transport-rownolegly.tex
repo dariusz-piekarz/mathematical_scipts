@@ -1016,7 +1016,9 @@ w Przykładzie~\ref{prz:thur-dop-krzywizna-nil}.
 \section{Pochodna kowariantna i transport wzdłuż krzywej}
 \label{sec:transport-rownolegly}
 
-Pochodna $\nabla_XY$ odpowiada na pytanie:
+Ustalmy koneksję afiniczną $\nabla$ na $TM$.
+Dla gładkich pól $X,Y\in\X(M)$ pochodna $\nabla_XY$
+odpowiada na pytanie:
 jak szybko zmienia się $Y$, gdy ruszamy z punktu
 w kierunku $X$, \emph{z uwzględnieniem zmiany lokalnej bazy}?
 Wzór~\eqref{eq:koneksja-wspolrzedne} dodaje do
@@ -1026,14 +1028,23 @@ $\Gamma^k_{ij}X^iY^j$.
 \begin{definicja}[Pochodna wzdłuż krzywej]
 \index{pochodna wzdluz krzywej@Pochodna wzdłuż krzywej}
 \label{def:pochodna-wzdluz-krzywej}
-Niech $\gamma:I\to M$ będzie gładką krzywą.
+Niech $I\subset\R$ będzie przedziałem o niepustym wnętrzu,
+a $\gamma:I\to M$ gładką krzywą (w dołączonych końcach
+gładkość rozumiemy w sensie rozmaitości z brzegiem).
 Gładkie pole wzdłuż niej to gładkie odwzorowanie
 $V:I\to TM$ z $V(t)\in T_{\gamma(t)}M$,
-czyli gładki przekrój wiązki $\gamma^*TM$.
-Jego pochodną kowariantną oznaczamy
-$D V/\dd t$ lub $\nabla_{\dot\gamma}V$.
-W mapie, przy $\gamma(t)=(x^i(t))$ oraz
-$V(t)=V^k(t)\partial_k|_{\gamma(t)}$, jest to
+czyli, po utożsamieniu $V$ z przekrojem $t\mapsto(t,V(t))$,
+gładki przekrój wiązki cofniętej $\gamma^*TM$
+(Definicja~\ref{def:dg-cofniecie-wiazki}).
+Pochodna kowariantna $DV/\dd t$ jest gładkim polem wzdłuż
+tej samej krzywej; zapis $\nabla_{\dot\gamma}V$ oznacza
+tu tę operację, nie zakłada istnienia pola $V$ na $M$.
+W mapie $x=(x^1,\ldots,x^n)$, na podprzedziale, na którym
+$\gamma$ ma obraz w jej dziedzinie, niech
+$x^i(t)=x^i(\gamma(t))$ oraz
+$V(t)=V^k(t)\partial_k|_{\gamma(t)}$. Ustalamy sumowanie
+po powtórzonych indeksach, a kropka oznacza pochodną po $t$.
+Definiujemy
 \begin{equation}\label{eq:pochodna-kowariantna-krzywa}
  \frac{D V}{\dd t}
  =\left(\frac{\dd V^k}{\dd t}
@@ -1041,22 +1052,32 @@ $V(t)=V^k(t)\partial_k|_{\gamma(t)}$, jest to
     \partial_k\big|_{\gamma(t)}.
 \end{equation}
 Pole jest \emph{równoległe} wzdłuż $\gamma$,
-gdy $DV/\dd t=0$. Rozwiązanie z wartością
-$V(a)=v$ oznaczymy przez $V(t)=P_{\gamma,a\to t}v$.
+gdy $(DV/\dd t)(t)=0$ dla każdego $t\in I$.
+Dla $a,t\in I$ i $v\in T_{\gamma(a)}M$ oznaczenie
+$P_{\gamma,a\to t}v$ będzie oznaczało wartość w chwili $t$
+jedynego pola równoległego z wartością $V(a)=v$;
+istnienie i jednoznaczność na odcinku między $a$ i $t$
+wykażemy poniżej.
 \end{definicja}
 
 Uzasadnijmy niezależność od mapy bez zakładania, że $V$
-ma przedłużenie do pola na $M$. Niech $J(t)$ będzie macierzą
-$\partial y/\partial x$ w $\gamma(t)$ i niech
-$A^k{}_j=\Gamma^k_{ij}(\gamma(t))\dot x^i$.
-Współczynniki pola w nowych współrzędnych to
-$\widetilde V=JV$. Oznaczmy $B=J^{-1}=\partial x/\partial y$.
+ma przedłużenie do pola na $M$. Na podprzedziale, na którym
+obraz krzywej zawarty jest w przecięciu dziedzin map $x,y$,
+niech $J(t)$ będzie macierzą pochodnej zmiany współrzędnych
+$\partial y/\partial x$ w $\gamma(t)$, a
+$A(t)=(A^k{}_j(t))$, gdzie
+$A^k{}_j(t)=\Gamma^k_{ij}(\gamma(t))\dot x^i(t)$.
+W tym rachunku $V$ i $\widetilde V$ oznaczają kolumny
+współczynników tego samego pola, odpowiednio w mapach $x,y$.
+Mamy $\widetilde V=JV$; oznaczmy $B(t)=J(t)^{-1}
+=\partial x/\partial y$ w $\gamma(t)$.
 Po pomnożeniu \eqref{eq:transformacja-christoffel} przez
 $\dot y^a$ pierwszy składnik daje $JAB$, bo
 $B^i_a\dot y^a=\dot x^i$. Druga pochodna zmiany mapy
 daje $J\dot B$, ponieważ
 $\dot B^k_b=(\partial B^k_b/\partial y^a)\dot y^a$.
-Zatem $\widetilde A=JAB+J\dot B$.
+Zatem $\widetilde A=JAB+J\dot B$, gdzie
+$\widetilde A^c{}_b=\widetilde\Gamma^c_{ab}(\gamma(t))\dot y^a(t)$.
 Różniczkując $JB=I$, otrzymujemy
 $J\dot B=-\dot J B$. W konsekwencji
 \begin{align*}
@@ -1068,34 +1089,53 @@ $J\dot B=-\dot J B$. W konsekwencji
 Jest to dokładnie prawo transformacji wektora, więc definicja
 jest poprawna również przy samoprzecięciach i punktach
 z $\dot\gamma=0$. Potrzeba tego argumentu: dla krzywej
-stałej $\gamma(t)=p$ pole $V(t)=t v$, $v\ne0$, nie jest
-nawet lokalnie ograniczeniem jednego pola na $M$.
+stałej $\gamma(t)=p$ w dodatnim wymiarze, przy
+$0\ne v\in T_pM$, pole $V(t)=t v$ nie jest nawet lokalnie
+ograniczeniem jednego pola na $M$, ponieważ zmienia się
+z parametrem mimo stałego punktu bazowego.
 
-Jeżeli $V=Y\circ\gamma$ pochodzi od pola z otoczenia,
-reguła łańcuchowa (por. \atlasref{RTPC-17::thm:chain14}{RTPC-17: reguła łańcuchowa Frécheta}) daje $DV/\dd t=\nabla_{\dot\gamma}Y$.
-Dla dowolnego pola wzdłuż krzywej mamy też
-$D(fV)/\dd t=f'V+f\,DV/\dd t$. Przy zmianie parametru
-$t=h(s)$ bezpośrednie podstawienie do wzoru daje
+Jeżeli $V=Y\circ\gamma$, gdzie $Y$ jest gładkim polem
+określonym na otoczeniu obrazu rozważanej części krzywej,
+reguła łańcuchowa (por. \atlasref{RTPC-17::thm:chain14}{RTPC-17: reguła łańcuchowa Frécheta})
+daje $\dot V^k(t)=\partial_iY^k(\gamma(t))\dot x^i(t)$.
+Wstawiając do \eqref{eq:pochodna-kowariantna-krzywa},
+otrzymujemy $(DV/\dd t)(t)=\nabla_{\dot\gamma(t)}Y$;
+prawą stronę obliczamy punktowo zgodnie z Lematem~\ref{lem:koneksja-lokalnosc}.
+Dla dowolnego gładkiego pola $V$ wzdłuż krzywej i
+$f\in C^\infty(I)$ reguła iloczynu w tym samym wzorze daje
+$D(fV)/\dd t=f'V+f\,DV/\dd t$.
+Jeżeli $J\subset\R$ jest przedziałem o niepustym wnętrzu,
+$h:J\to I$ gładkim odwzorowaniem oraz $\widetilde\gamma=\gamma\circ h$,
+to $V\circ h$ jest polem wzdłuż $\widetilde\gamma$. Reguła
+łańcuchowa zastosowana do $V^k$ i $x^i$ daje
 \begin{equation}\label{eq:transport-reparametryzacja}
  \frac{D(V\circ h)}{\dd s}
    =h'(s)\frac{DV}{\dd t}\bigg|_{t=h(s)}.
 \end{equation}
-W szczególności zachowująca orientację gładka zmiana
-parametru nie zmienia transportu między końcami.
+W szczególności dla rosnącego gładkiego dyfeomorfizmu
+$h:[c,d]\to[a,b]$ pole równoległe wzdłuż $\gamma$
+przechodzi w pole równoległe wzdłuż $\gamma\circ h$,
+z tymi samymi wartościami początkową i końcową.
+Po wykazaniu jednoznaczności transportu będzie to jego
+niezmienniczość względem takiej zmiany parametru.
 
 \begin{twierdzenie}[Istnienie i własności transportu]
 \label{thm:transport-rownolegly}
-Dla gładkiej krzywej $\gamma:[a,b]\to M$
-i $v\in T_{\gamma(a)}M$ istnieje dokładnie
-jedno równoległe pole $V$ wzdłuż $\gamma$
-spełniające $V(a)=v$. Transport
-$P_{\gamma,a\to b}:T_{\gamma(a)}M\to T_{\gamma(b)}M$
-jest liniowym izomorfizmem. Na kolejnych
-odcinkach drogi transporty składają się;
+Niech $\gamma:[a,b]\to M$, $a<b$, będzie gładką krzywą
+i $v\in T_{\gamma(a)}M$. Istnieje dokładnie jedno gładkie
+równoległe pole $V$ wzdłuż $\gamma$ spełniające $V(a)=v$.
+Transport $P_{\gamma,a\to b}:T_{\gamma(a)}M\to T_{\gamma(b)}M$,
+$v\mapsto V(b)$, jest liniowym izomorfizmem. Dla $a\leq s\leq t\leq b$
+stosujemy to samo oznaczenie $P_{\gamma,s\to t}$ do ograniczenia
+krzywej do $[s,t]$, przy czym $P_{\gamma,t\to t}=\mathrm{Id}_{T_{\gamma(t)}M}$
+(zgodnie z transportem na zdegenerowanym odcinku).
+Na kolejnych odcinkach drogi transporty składają się;
 po odwróceniu drogi otrzymujemy odwrotność.
-Jeżeli koneksja jest zgodna z metryką $g$, to
+Jeżeli koneksja jest zgodna z metryką riemannowską lub
+pseudoriemannowską $g$ na $M$, to dla
+$t\in[a,b]$ i $v,w\in T_{\gamma(a)}M$
 \begin{equation}\label{eq:transport-izometria}
- g_{\gamma(t)}(P_{a\to t}v,P_{a\to t}w)
+ g_{\gamma(t)}(P_{\gamma,a\to t}v,P_{\gamma,a\to t}w)
    =g_{\gamma(a)}(v,w).
 \end{equation}
 Dotyczy to również metryk lorentzowskich,
@@ -1109,7 +1149,8 @@ różniczkowych
  \dot V^k(t)=-A^k{}_j(t)V^j(t),\qquad
  A^k{}_j(t)=\Gamma^k_{ij}(\gamma(t))\dot x^i(t).
 \end{equation}
-Macierz $-A(t)$ jest ciągła. Na każdym zwartym odcinku
+Macierz $-A(t)$ jest gładka, w szczególności ciągła.
+Dla $n\geq1$ na każdym niezdegenerowanym zwartym odcinku
 zawartym w przeciwobrazie dziedziny mapy stosujemy pełne
 twierdzenie o globalnym istnieniu i jednoznaczności
 układu liniowego o ciągłych współczynnikach
@@ -1117,20 +1158,52 @@ układu liniowego o ciągłych współczynnikach
 W razie potrzeby przedłużamy ciągłą macierz z końców
 odcinka przez jej wartości brzegowe na nieco większy
 otwarty przedział; ograniczenie rozwiązania do odcinka
-spełnia ten sam układ i jest jednoznaczne. Wymiar zerowy
-daje jedyne pole zerowe.
+spełnia ten sam układ i jest jednoznaczne. Początkowo
+twierdzenie z RRZ daje rozwiązanie klasy $C^1$; ponieważ
+$\dot V=-AV$ i $A$ jest gładka na rozważanym odcinku,
+różniczkując prawą stronę indukcyjnie otrzymujemy gładkość,
+także przy końcach (lokalnie można przedłużyć gładkie
+współczynniki do otwartego przedziału i rozwiązać tam układ).
+Wymiar zerowy daje jedyne pole zerowe.
+
 Zwartość $[a,b]$ pozwala podzielić go na
 skończenie wiele odcinków, z których każdy
 mieści się w jednej mapie: przeciwobrazy dziedzin map
-tworzą otwarte pokrycie $[a,b]$, a jego liczba Lebesgue'a
-pozwala wybrać dostatecznie drobny skończony podział.
-Rozwiązania sklejamy
-zgodnie z ich jednoznacznością na przecięciach.
+tworzą względnie otwarte pokrycie $[a,b]$.
+Istnieje $\delta>0$ (liczba Lebesgue'a tego pokrycia)
+taka, że każdy podzbiór $[a,b]$ o średnicy mniejszej niż
+$\delta$ jest zawarty w jednym elemencie pokrycia.
+Istotnie, gdyby nie istniała, dla każdego $m\geq1$ można
+by wybrać niepusty zbiór o średnicy mniejszej niż $1/m$,
+niezawarty w żadnym elemencie pokrycia. Wybrany z każdego
+zbioru punkt miałby podciąg zbieżny do $t_0\in[a,b]$.
+Względnie otwarty element pokrycia zawierający $t_0$
+zawierałby wówczas całe zbiory z dostatecznie dalekich
+wyrazów podciągu, sprzeczność. Wystarczy podział o długości
+każdego odcinka mniejszej od $\delta$.
 
-Liniowość układu w $V$ daje liniowość transportu.
-Rozwiązując równanie od $b$ ku $a$, dostajemy
-odwrotność; jednoznaczność daje też prawo
-składania po przecięciu drogi. Wreszcie
+Rozwiązujemy układ kolejno na odcinkach podziału, za wartość
+początkową nowego rozwiązania przyjmując wartość końcową
+poprzedniego w tym samym włóknie (przeliczoną do nowej mapy).
+Otrzymujemy ciągłe pole. Aby uzasadnić gładkość przy węźle
+podziału, wybieramy jedną mapę w otoczeniu obrazu węzła
+i rozwiązujemy w niej lokalnie układ z ustaloną wartością
+w węźle, w obie strony. Z prawa transformacji pochodnej
+i jednoznaczności to rozwiązanie zgadza się po obu stronach
+z już skonstruowanym polem. Zatem sklejenie jest gładkie,
+a lokalna jednoznaczność na kolejnych odcinkach dowodzi
+globalnej jednoznaczności.
+
+Jeśli $V,W$ są rozwiązaniami o wartościach początkowych
+$v,w$, to dla $c,d\in\R$ pole $cV+dW$ jest rozwiązaniem
+o wartości początkowej $cv+dw$. Jednoznaczność daje
+liniowość transportu. Dla dowolnej wartości końcowej
+rozwiązujemy równanie od $b$ ku $a$ (RRZ-13 dopuszcza
+dowolną chwilę początkową); jednoznaczność w obu kierunkach
+daje odwrotność. Równość~\eqref{eq:transport-reparametryzacja}
+dla $h(t)=a+b-t$ identyfikuje ją z transportem po drodze
+odwróconej. Jednoznaczność po ograniczeniu rozwiązania
+do dwóch części drogi daje prawo składania. Wreszcie
 zgodność metryczna w lokalnej bazie ma postać
 $\partial_i g_{jk}=\Gamma^\ell_{ij}g_{\ell k}
 +\Gamma^\ell_{ik}g_{j\ell}$. Różniczkując
@@ -1148,42 +1221,68 @@ $V,W$ poza krzywą,
  \frac{\dd}{\dd t}g(V,W)
  =g(DV/\dd t,W)+g(V,DW/\dd t).
 \]
-Gdy $V,W$ są równoległe, prawa strona jest
-zerem, więc iloczyn pozostaje stały.
+Gdy $V,W$ są równoległe o wartościach początkowych
+$v,w$, prawa strona jest zerem. Funkcja
+$t\mapsto g_{\gamma(t)}(V(t),W(t))$ jest więc stała
+na spójnym przedziale $[a,b]$, co daje
+\eqref{eq:transport-izometria} również dla metryki
+nieokreślonej.
 \end{proof}
 
-Dla ciągłej krzywej kawałkami gładkiej, z podziałem na
-skończenie wiele gładkich odcinków, definiujemy transport
-jako złożenie transportów na tych odcinkach. Jednoznaczność
-zapewnia niezależność od zagęszczenia podziału. W ten sposób
-prawo składania obejmuje również sklejenia z narożnikiem.
+Dla ciągłej krzywej $\gamma:[a,b]\to M$ odcinkami
+gładkiej, tzn. z podziałem $a=t_0<\cdots<t_m=b$,
+na którego domkniętych podprzedziałach ograniczenia
+$\gamma$ są gładkie aż do końców, definiujemy transport
+jako złożenie transportów na tych odcinkach w kolejności
+od $a$ do $b$. Prawo składania na każdym gładkim odcinku
+zapewnia niezależność od zagęszczenia podziału;
+dwa dowolne dopuszczalne podziały mają wspólne zagęszczenie
+otrzymane przez połączenie ich węzłów.
+W ten sposób prawo składania obejmuje również sklejenia
+z narożnikiem, bez wymagania istnienia pochodnej
+kowariantnej w samym narożniku.
 Jawnie, dla $a<c<b$,
 $P_{\gamma,a\to b}
 =P_{\gamma,c\to b}\circ P_{\gamma,a\to c}$.
 Dla drogi odwróconej $\bar\gamma(t)=\gamma(a+b-t)$
-mamy $P_{\bar\gamma,a\to b}=P_{\gamma,a\to b}^{-1}$.
+mamy $P_{\bar\gamma,a\to b}=P_{\gamma,a\to b}^{-1}$
+(także odcinkami gładko, ponieważ zmiana kolejności
+odcinków odwraca kolejność czynników w złożeniu).
+Gdy $a<b$, piszemy także $P_\gamma=P_{\gamma,a\to b}$.
 
 Transport zależy zwykle od \emph{drogi}, a nie
 tylko od jej końców. Jeśli koneksja jest zgodna z metryką
-i krzywa jest zamknięta, jej transport jest izometrią
-$T_pM\to T_pM$;
+i krzywa jest zamknięta, tj. $\gamma(a)=\gamma(b)=p$,
+jej transport jest liniowym izomorfizmem $T_pM\to T_pM$
+zachowującym formę $g_p$; dla metryki riemannowskiej
+jest to izometria euklidesowej przestrzeni stycznej;
 poniższy przykład pokaże niezerowy obrót
 wektora po pełnym okrążeniu.
 
 \begin{przyklad}[Obrót po równoleżniku sfery]
 \label{prz:transport-sfera}
-Na sferze $S_R^2$, $R>0$, użyjmy lokalnie współrzędnych
-$(\theta,\phi)$ i ramki ortonormalnej
+Na sferze $S_R^2\subset\R^3$, $R>0$, z indukowaną
+metryką riemannowską i jej koneksją Leviego-Civity,
+użyjmy współrzędnych $(\theta,\phi)$ z
+Przykładu~\ref{prz:christoffel-sfera} i ramki ortonormalnej
 \[
  e_\theta=R^{-1}\partial_\theta,
  \qquad e_\phi=(R\sin\theta)^{-1}\partial_\phi.
 \]
-Idźmy po równoleżniku $\theta=\theta_0$,
-$\phi$ od $0$ do $2\pi$, z $0<\theta_0<\pi$.
+Ustalmy $0<\theta_0<\pi$ i parametryzujmy równoleżnik
+krzywą $\gamma:[0,2\pi]\to S_R^2$,
+$\gamma(\phi)=R(\sin\theta_0\cos\phi,
+\sin\theta_0\sin\phi,\cos\theta_0)$.
 Cały równoleżnik nie mieści się w jednej mapie kątowej,
 ale pola $e_\theta,e_\phi$ sklejają się do gładkiej ramki
-na sferze bez biegunów i są $2\pi$-okresowe w $\phi$.
-Możemy zatem rozwiązać równanie na całym przedziale.
+na sferze bez biegunów: w $\R^3$ ich wartości w tych
+współrzędnych to odpowiednio
+$(\cos\theta\cos\phi,\cos\theta\sin\phi,-\sin\theta)$
+oraz $(-\sin\phi,\cos\phi,0)$, które są $2\pi$-okresowe
+w $\phi$. Zatem ich ograniczenia dają gładką ramkę
+wzdłuż całej krzywej, również w punktach odpowiadających
+końcom przedziału. Możemy rozwiązać równanie na całym
+przedziale przy pomocy tej ramki.
 Wstawiając \eqref{eq:gamma-sfera} do reguły
 iloczynu, otrzymujemy
 \[
@@ -1202,8 +1301,17 @@ ma zerową pochodną po $\phi$, więc
 $\nabla_{\partial_\phi}e_\phi
 =(R\sin\theta_0)^{-1}(-\sin\theta_0\cos\theta_0)
 \partial_\theta=-\cos\theta_0e_\theta$.
-Jeśli $V=A(\phi)e_\theta+B(\phi)e_\phi$,
-to równanie $DV/\dd\phi=0$ ma postać
+Jeśli $V=A(\phi)e_\theta+B(\phi)e_\phi$ dla
+$A,B\in C^\infty([0,2\pi])$, przy czym ramka
+jest obliczana w $\gamma(\phi)$, to z reguły iloczynu
+wzdłuż krzywej i obliczonej pochodnej ramek, ponieważ
+$\dot\gamma(\phi)=\partial_\phi|_{\gamma(\phi)}$,
+otrzymujemy
+\[
+ \frac{DV}{\dd\phi}
+ =(A'-B\cos\theta_0)e_\theta+(B'+A\cos\theta_0)e_\phi .
+\]
+Równanie $DV/\dd\phi=0$ ma zatem postać
 \[
  A'=B\cos\theta_0,
  \qquad B'=-A\cos\theta_0,
@@ -1225,15 +1333,23 @@ W zapisie rzeczywistym, dla $c=\cos\theta_0$, jest to
  \end{pmatrix}
  \begin{pmatrix}A(0)\\B(0)\end{pmatrix}.
 \]
-Macierz jest obrotem o $-c\phi$, a jej ortogonalność
-od razu daje stałość długości $A^2+B^2$.
+Macierz jest obrotem o $-c\phi$ w zorientowanej
+ramce $(e_\theta,e_\phi)$: jej kolumny są ortonormalne
+i wyznacznik wynosi $1$. Jej ortogonalność daje stałość
+kwadratu długości $|V|_g^2=A^2+B^2$, a więc także długości.
 Po powrocie do punktu początkowego ramka
 jest znowu ta sama, a wektor obrócił się
 o kąt $-2\pi\cos\theta_0$ modulo $2\pi$, mierzony od
 $e_\theta$ ku $e_\phi$.
-Na równiku kąt jest zerowy. Dla
-$\theta_0=\pi/3$ wynosi $-\pi$: wektor
-wraca przeciwnie skierowany. Obliczenie
+Dla wektora zerowego transport daje wektor zerowy;
+interpretacja jako kierunku dotyczy wektorów niezerowych.
+Na równiku kąt jest zerowy i macierz transportu
+po pełnej pętli jest identycznością. Dla
+$\theta_0=\pi/3$ wynosi $-\pi$: każdy niezerowy wektor
+wraca przeciwnie skierowany. Porównanie z krzywą stałą
+w punkcie początkowym, której transport jest identycznością
+na mocy~\eqref{eq:pochodna-kowariantna-krzywa},
+potwierdza zależność transportu od drogi. Obliczenie
 pokazuje różnicę między przenoszeniem
 \emph{równoległym na sferze} a utrzymywaniem
 strzałki nieruchomej na kartce.
@@ -1308,8 +1424,12 @@ i tej samej bazy, lecz z przeciwnie skierowanym wektorem.}
 \end{figure}
 
 \subsection*{Pochodna kowariantna innych pól tensorowych}
+Niech $X,Y$ będą gładkimi polami wektorowymi, $f$
+gładką funkcją rzeczywistą, a $\alpha$ gładką rzeczywistą
+$1$-formą na $M$. Rozszerzamy koneksję afiniczną $\nabla$
+na gładkie pola tensorowe (Definicja~\ref{def:pole-tensorowe}).
 Pochodna funkcji to $\nabla_X f=X(f)$. Dla
-$1$-formy $\alpha$ definiujemy $\nabla_X\alpha$
+$1$-formy $\alpha$ definiujemy $1$-formę $\nabla_X\alpha$
 przez wymóg różniczkowania parowania:
 \begin{equation}\label{eq:pochodna-kowariantna-forma}
  (\nabla_X\alpha)(Y)
@@ -1317,9 +1437,19 @@ przez wymóg różniczkowania parowania:
 \end{equation}
 Prawa strona jest $C^\infty(M)$-liniowa w $Y$: po
 zastąpieniu $Y$ przez $fY$ dwa składniki $X(f)\alpha(Y)$
-znoszą się. Określa więc $1$-formę. W argumencie $X$
-jest liniowa nad funkcjami, a w $\alpha$ spełnia regułę
-Leibniza. We współrzędnych
+znoszą się. W lokalnej ramce współczynniki tej
+$C^\infty(M)$-liniowej operacji otrzymujemy przez podstawienie
+pól bazowych w miejsce $Y$; są gładkie, zatem otrzymujemy
+gładką $1$-formę określoną punktowo.
+W argumencie $X$ jest liniowa nad funkcjami, a w $\alpha$
+spełnia regułę Leibniza: dla $f\in C^\infty(M)$
+\[
+ (\nabla_X(f\alpha))(Y)
+ =X(f)\alpha(Y)+f X(\alpha(Y))-f\alpha(\nabla_XY)
+ =\bigl(X(f)\alpha+f\nabla_X\alpha\bigr)(Y).
+\]
+We współrzędnych piszemy $\nabla_i=\nabla_{\partial_i}$,
+$\alpha=\alpha_j\dd x^j$ i
 $(\nabla_i\alpha)_j=\partial_i\alpha_j
 -\Gamma^k_{ij}\alpha_k$: wystarczy w definicji wziąć
 $X=\partial_i$, $Y=\partial_j$ i użyć
@@ -1333,9 +1463,11 @@ To wyjaśnia znak minus przy każdym dolnym indeksie.
 Na tensorach
 definiujemy $\nabla_X$ przez regułę Leibniza
 względem iloczynu tensorowego i zgodność
-z kontrakcją (ściąganiem indeksów). Ściślej, dla tensora
-$S$ typu $(r,s)$, $1$-form $\alpha_1,\ldots,\alpha_r$
-i pól $Y_1,\ldots,Y_s$ wymagamy
+z kontrakcją (ściąganiem indeksów). Ściślej, dla gładkiego pola tensorowego
+$S$ typu $(r,s)$, $r,s\geq0$, zgodnie z konwencją
+\eqref{eq:typ-tensora}, dla gładkich $1$-form
+$\alpha_1,\ldots,\alpha_r$ i gładkich pól $Y_1,\ldots,Y_s$
+na $M$ kładziemy
 \begin{align*}
  (\nabla_XS)(\alpha_1,\ldots,\alpha_r,Y_1,\ldots,Y_s)
  ={}&X\bigl(S(\alpha_1,\ldots,\alpha_r,Y_1,\ldots,Y_s)\bigr)\\
@@ -1344,13 +1476,27 @@ i pól $Y_1,\ldots,Y_s$ wymagamy
  &-\sum_{b=1}^s S(\alpha_1,\ldots,\alpha_r,
                          Y_1,\ldots,\nabla_XY_b,\ldots,Y_s).
 \end{align*}
-Reguły Leibniza sprawiają, że pochodne mnożników
-w każdym argumencie się znoszą. Wynik jest więc tensorem
-typu $(r,s)$, określonym bez wyboru bazy. Rozwinięcie
-w lokalnych iloczynach tensorowych wektorów bazowych
-i form dualnych dowodzi istnienia i jednoznaczności
-rozszerzenia: każdy górny indeks wnosi składnik z $+\Gamma$,
-a każdy dolny z $-\Gamma$. Na przykład
+Gdy $r=s=0$, obie sumy są puste i dostajemy pochodną
+funkcji. Dla pozostałych typów reguły Leibniza sprawiają,
+że po zastąpieniu dowolnego argumentu przez jego iloczyn
+z funkcją $f$ odpowiednie wyrazy z $X(f)$ się znoszą.
+Otrzymujemy operację wieloliniową nad $C^\infty(M)$
+w argumentach testowych, której współczynniki w ramce
+i ramce dualnej są gładkimi funkcjami. Wynik jest więc
+gładkim polem tensorowym typu $(r,s)$, określonym
+bez wyboru bazy. Jednoznaczność wynika z ewaluacji na
+wszystkich tensorowych argumentach, w szczególności na
+lokalnych wektorach bazowych i kowektorach dualnych.
+Stosując wzór do tensorów prostych i różniczkując iloczyn
+ich parowań, otrzymujemy pochodną każdego czynnika po kolei;
+po liniowym rozszerzeniu daje to regułę Leibniza dla iloczynu
+tensorowego dowolnych pól oraz dla mnożenia przez funkcje.
+Liniowość względem $X$ nad $C^\infty(M)$ jest odziedziczona
+z pochodnych funkcji, pól i $1$-form. Rozwinięcie w lokalnych
+iloczynach tensorowych wektorów bazowych i form dualnych
+pokazuje, że każdy górny indeks wnosi składnik z $+\Gamma$,
+a każdy dolny z $-\Gamma$. Na przykład dla pola typu $(0,2)$
+zapisujemy
 \[
  (\nabla_i S)_{jk}
  =\partial_iS_{jk}
@@ -1365,9 +1511,21 @@ $(\nabla_iS)^j{}_k
 Ściągając indeksy $j=k$, widzimy po zamianie nazw
 $j,\ell$, że oba wyrazy z $\Gamma$ się znoszą:
 $\nabla_i(S^j{}_j)=\partial_i(S^j{}_j)$.
-To bezpośrednie sprawdzenie zgodności pochodnej z kontrakcją.
-Dla koneksji zgodnej z metryką dodatkowo $\nabla_i g_{jk}=0$;
-jest to właśnie warunek~\eqref{eq:zgodnosc-metryczna}.
+To bezpośrednie sprawdzenie zgodności pochodnej ze śladem.
+Ogólnie kontrakcję jednego czynnika wektorowego z jednym
+kowektorowym w tensorze prostym zastępujemy ich parowaniem.
+Reguła iloczynu dla całego tensora oraz
+$X(\alpha(Y))=(\nabla_X\alpha)(Y)+\alpha(\nabla_XY)$
+pokazują, że dwa składniki pochodzące z różniczkowania
+kontrahowanych czynników dają pochodną tego parowania,
+a wszystkie pozostałe odpowiadają różniczkowaniu nieusuniętych
+czynników. Przez liniowość i lokalne rozwinięcie w tensorach
+prostych otrzymujemy zgodność $\nabla_X$ z dowolną kontrakcją.
+Dla koneksji zgodnej z metryką $g$ dodatkowo
+$(\nabla_i g)_{jk}=0$ dla wszystkich indeksów, czyli
+$\nabla_Xg=0$ dla każdego gładkiego pola $X$.
+Wzór dla typu $(0,2)$ zastosowany do $g$ (lub wzór
+ewaluacyjny) daje właśnie warunek~\eqref{eq:zgodnosc-metryczna}.
 Dowolna koneksja afiniczna nie musi go spełniać.
 W przypadku koneksji bez torsji pochodna Liego
 z Rozdziału~\ref{ch:pola} i pochodna
@@ -1381,41 +1539,73 @@ wybraną koneksję. Równość jest konsekwencją
 zerowej torsji, nie definicją którejś z pochodnych.
 
 \subsection*{Transport w dowolnej wiązce wektorowej}
-Dla koneksji $\nabla^E$ z Definicji~\ref{def:dg-koneksja-wiazki}
-i gładkiej krzywej $\gamma:[a,b]\to M$, lokalnie pole
-$s(t)\in E_{\gamma(t)}$ zapisujemy jako $e(\gamma(t))v(t)$.
-Pochodna kowariantna wzdłuż krzywej ma kolumnę
+Niech $\pi:E\to M$ będzie gładką wiązką wektorową
+rzędu $r$ nad $\mathbb K=\R$ lub $\C$ z koneksją
+$\nabla^E$ z Definicji~\ref{def:dg-koneksja-wiazki},
+a $\gamma:[a,b]\to M$, $a<b$, gładką krzywą.
+Gładki przekrój wiązki $\gamma^*E$
+(Definicja~\ref{def:dg-cofniecie-wiazki}, dla $\C$
+ta sama konstrukcja z liniowymi przejściami nad $\C$)
+utożsamiamy z gładkim odwzorowaniem $s:[a,b]\to E$,
+$\pi\circ s=\gamma$. Lokalnie, na podprzedziale
+o obrazie w dziedzinie gładkiej ramki $e$, zapisujemy
+$s(t)=e(\gamma(t))v(t)$ dla gładkiej kolumny
+$v$ o wartościach w $\mathbb K^r$.
+Pochodną kowariantną $D^Es/\dd t$ definiujemy jako
+pole wzdłuż $\gamma$ o następującej kolumnie w ramce $e$
+($A$ jest macierzą jednoform z~\eqref{eq:dg-koneksja-wiazki-macierz}):
 \begin{equation}\label{eq:dg-transport-wiazki}
  \dot v(t)+A_{\gamma(t)}(\dot\gamma(t))v(t).
 \end{equation}
-Jej niezależność od ramki wynika wprost z
+Gładkość wynika z gładkości kolumny i macierzy.
+Niezależność od ramki wynika wprost z
 \eqref{eq:dg-koneksja-wiazki-transformacja}: przy
-$v=Q(\gamma(t))\widetilde v$ oraz
-$\dot Q(t)=(\dd Q)_{\gamma(t)}(\dot\gamma(t))$,
+$\widetilde e=eQ$, $v=Q(\gamma(t))\widetilde v$
+oraz $\dot Q(t)=(\dd Q)_{\gamma(t)}(\dot\gamma(t))$
+(we wzorach skracamy $Q(\gamma(t))$ do $Q$,
+$A_{\gamma(t)}(\dot\gamma(t))$ do $A(\dot\gamma)$),
 \[
  \dot v+A(\dot\gamma)v
  =Q\dot{\widetilde v}+
        (\dot Q+A(\dot\gamma)Q)\widetilde v
  =Q(\dot{\widetilde v}+\widetilde A(\dot\gamma)\widetilde v).
 \]
-Pole jest równoległe, jeżeli \eqref{eq:dg-transport-wiazki}
-jest zerem. Dla każdej wartości początkowej rozwiązujemy
-układ liniowy w ramce z macierzą $-A_{\gamma(t)}(\dot\gamma(t))$;
-jest ciągła, więc stosuje się to samo twierdzenie
+Pole $s$ jest równoległe, jeżeli $D^Es/\dd t=0$,
+czyli \eqref{eq:dg-transport-wiazki} jest zerem dla każdego $t$.
+Dla $r\geq1$ i dowolnej wartości początkowej
+$\xi\in E_{\gamma(a)}$ rozwiązujemy układ liniowy w ramce
+z gładką, a więc ciągłą, macierzą
+$-A_{\gamma(t)}(\dot\gamma(t))$ o wyrazach z $\mathbb K$.
+Stosujemy to samo twierdzenie
 \atlasref{RRZ-13::rrz:thm:variable-linear-global}{RRZ-13: istnienie i jednoznaczność na całym przedziale}
-co w dowodzie Twierdzenia~\ref{thm:transport-rownolegly}.
-Skończony podział przedziału na odcinki położone w
-przeciwobrazach dziedzin ramek uzyskujemy tak jak tam.
-Obliczone prawo transformacji i jednoznaczność pozwalają
-skleić rozwiązania. Liniowość i odwracalność transportu
-$E_{\gamma(a)}\to E_{\gamma(b)}$ nad $\mathbb K$ oraz prawo
-składania wynikają z liniowości układu i jednoznaczności
-przy dowolnej chwili początkowej. Dla $r=0$ transport jest
-jedynym izomorfizmem między zerowymi włóknami. Dla $E=TM$
-i ramki współrzędnościowej \eqref{eq:dg-transport-wiazki}
-jest dokładnie wzorem~\eqref{eq:pochodna-kowariantna-krzywa}.
+co w dowodzie Twierdzenia~\ref{thm:transport-rownolegly},
+które obejmuje także układy zespolone. Skończony podział
+przedziału na odcinki położone w przeciwobrazach
+dziedzin ramek oraz gładkie sklejenie w węzłach uzyskujemy
+tak jak w tamtym dowodzie, używając teraz obliczonego
+prawa transformacji kolumny i jednoznaczności układu.
+Otrzymujemy jedyne gładkie pole równoległe $s$ z
+$s(a)=\xi$, i definiujemy transport
+$P^E_{\gamma,a\to b}:E_{\gamma(a)}\to E_{\gamma(b)}$
+wzorem $P^E_{\gamma,a\to b}\xi=s(b)$.
+Liniowość nad $\mathbb K$ i odwracalność transportu oraz
+prawo składania wynikają dokładnie z tych własności
+układu i jednoznaczności przy dowolnej chwili początkowej,
+jak w przypadku wiązki stycznej. Analogicznie definiujemy
+transport na odcinku zdegenerowanym jako identyczność
+oraz na ciągłej drodze odcinkami gładkiej przez składanie.
+Reguła łańcuchowa w \eqref{eq:dg-transport-wiazki}
+daje także wzór zmiany parametru
+\eqref{eq:transport-reparametryzacja} z $D^E$ zamiast $D$;
+w szczególności odwrócenie drogi daje transport odwrotny.
+Dla $r=0$ transport jest jedynym izomorfizmem między
+zerowymi włóknami. Dla $E=TM$ i ramki współrzędnościowej
+macierz jednoform ma wyrazy $A^k{}_j=\Gamma^k_{ij}\dd x^i$,
+zatem \eqref{eq:dg-transport-wiazki} jest kolumną
+ze wzoru~\eqref{eq:pochodna-kowariantna-krzywa}.
 
-Równanie $D\dot\gamma/\dd t=0$ prowadzi do geodezyjnych.
+Dla koneksji Leviego-Civity metryki riemannowskiej równanie
+$D\dot\gamma/\dd t=0$ prowadzi do geodezyjnych.
 Jego związek ze stacjonarnością energii, pierwszą wariacją
 i odwzorowaniem wykładniczym omawiamy w następnym rozdziale
 (Rozdział~\ref{ch:geodezyjne-exp}). Specjalistyczne symbole
