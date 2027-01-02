@@ -1,0 +1,457 @@
+% TA-19
+\chapter{Wielowymiarowe funkcje sklejane i aproksymacja na triangulacjach}
+\chaptermark{Funkcje sklejane na siatkach wielowymiarowych}
+\label{ta:ch:multivariate-splines}
+\providecommand{\atlasref}[2]{#2}
+
+Wielowymiarowe funkcje sklejane można budować
+na siatkach prostokątnych za pomocą iloczynów
+baz jednowymiarowych oraz na triangulacjach za pomocą
+lokalnych wielomianów i warunków zgodności na ścianach.
+Zajmiemy się teorią aproksymacji, nie dyskretyzacją równań
+różniczkowych cząstkowych ani algorytmami metody elementów
+skończonych.
+
+\section{Iloczyny przestrzeni funkcji sklejanych}
+
+\begin{definicja}[Przestrzeń sklejanych iloczynów tensorowych]
+\label{ta:def:tensor-spline-space}
+Niech $K=\prod_{j=1}^d I_j$ z $I_j=[a_j,b_j]$,
+$a_j<b_j$, i niech $S_j$ będzie przestrzenią funkcji
+sklejanych stopnia $p_j\ge0$ na $I_j$, jak w
+\ref{ta:def:spline-space}. Oznaczamy jej wymiar przez
+$n_j$ i jej bazowe funkcje sklejane przez
+$B_{j,i}$, $0\le i<n_j$.
+Przez $S$ rozumiemy przestrzeń liniową rozpiętą przez
+iloczyny
+\[
+ B_{\boldsymbol i}(x)=\prod_{j=1}^dB_{j,i_j}(x_j),
+ \qquad 0\le i_j<n_j .
+\]
+W przypadku skoków używamy w każdej zmiennej
+konwencji jednostronnych wartości z jednego wymiaru.
+\end{definicja}
+
+\begin{twierdzenie}[Baza tensorowa i jednostajna stabilność]
+\label{ta:thm:tensor-spline-basis}
+Wszystkie iloczyny $B_{\boldsymbol i}$ tworzą bazę $S$,
+więc $\dim S=\prod_{j=1}^d n_j$. Są nieujemne,
+sumują się do $1$, mają nośniki będące podzbiorami
+odpowiednich iloczynów nośników jednowymiarowych.
+Dla współczynników rzeczywistych $c_{\boldsymbol i}$
+zachodzi
+\[
+ \left(\prod_{j=1}^d C_{p_j}\right)^{-1}
+                  \max_{\boldsymbol i}|c_{\boldsymbol i}|
+ \le \left\|\sum_{\boldsymbol i}c_{\boldsymbol i}
+                      B_{\boldsymbol i}\right\|_{\infty,K}
+ \le \max_{\boldsymbol i}|c_{\boldsymbol i}|,
+\]
+gdzie $C_{p_j}$ pochodzą z
+\ref{ta:thm:bspline-uniform-stability}.
+Tutaj $\|\cdot\|_{\infty,K}$ oznacza normę supremum
+także dla funkcji nieciągłych z ustaloną konwencją wartości.
+\end{twierdzenie}
+\begin{proof}
+Nieujemność i nośniki wynikają z własności każdego
+czynnika. Suma wszystkich iloczynów jest iloczynem
+sum jednowymiarowych, więc wynosi $1$.
+To również dowodzi górnej nierówności normowej.
+
+Dla ustalonej grupy współrzędnych $x_2,\ldots,x_d$
+piszemy funkcję $s=\sum_{\boldsymbol i}c_{\boldsymbol i}
+B_{\boldsymbol i}$ jako kombinację baz w pierwszej
+zmiennej ze współczynnikami
+\[
+ g_{i_1}(x_2,\ldots,x_d)=
+       \sum_{i_2,\ldots,i_d} c_{\boldsymbol i}
+                           \prod_{j=2}^dB_{j,i_j}(x_j).
+\]
+Jednowymiarowa stabilność z TA16 daje
+$\max_{i_1}|g_{i_1}(x_2,\ldots,x_d)|
+ \le C_{p_1}\sup_{x_1\in I_1}|s(x)|$.
+Bierzemy supremum po pozostałych współrzędnych i
+dla każdej ustalonej $i_1$ stosujemy analogiczny
+argument w zmiennej $x_2$ do funkcji $g_{i_1}$.
+Powtarzając $d$ razy, dostajemy
+$\max_{\boldsymbol i}|c_{\boldsymbol i}|
+ \le(\prod_j C_{p_j})\|s\|_{\infty,K}$.
+W szczególności kombinacja zerowa wymaga
+zerowych wszystkich współczynników. Iloczyny
+są więc niezależne, a z definicji rozpinają $S$.
+\end{proof}
+
+\begin{twierdzenie}[Błąd tensorowego rzutu lokalnego]
+\label{ta:thm:tensor-spline-approx}
+Niech $1\le q\le\infty$ i niech $Q_j$ oznacza
+rzut z \ref{ta:def:local-spline-projector}
+w zmiennej $x_j$ (w pozostałych zmiennych punkt
+jest ustalony). Niech $h_j$ będzie największą długością
+komórki w tej zmiennej. Operator
+$Q=Q_1\cdots Q_d$ działa na $L^q(K,\lambda_d)$,
+ma obraz $S$ i reprodukuje $S$.
+Jeżeli $f$ ma na prawie wszystkich włóknach
+absolutnie ciągłe pochodne w zmiennej $x_j$
+do rzędu $r_j-1$, a $\partial_j^{r_j} f\in L^q(K)$
+dla całkowitych $1\le r_j\le p_j+1$,
+to
+\[
+ \|f-Qf\|_{q,K}\le C
+       \sum_{j=1}^d h_j^{r_j}\|\partial_j^{r_j}f\|_{q,K},
+\]
+gdzie $C$ zależy od $d$, stopni i wykładnika $q$,
+nie od siatki.
+\end{twierdzenie}
+\begin{proof}
+Wzór na rzut z TA18 jest skończoną sumą całek
+momentowych w danej zmiennej i wielomianów lokalnych.
+Dla $f\in L^q(K)$ współczynniki są więc mierzalne
+w pozostałych zmiennych z twierdzenia Fubiniego
+($f$ jest całkowalna na zwartym pudełku skończonej
+miary także dla $q=1,\infty$).
+Jednowymiarowe oszacowanie normy operatora
+\ref{ta:thm:local-spline-projector}, po całkowaniu
+$q$-tych potęg po pozostałych współrzędnych,
+daje $\|Q_j f\|_{q,K}\le C_{p_j,q}\|f\|_{q,K}$.
+Dla $q=\infty$ bierzemy supremum istotne.
+Z twierdzenia Fubiniego dla iloczynów skończonych całek wynika komutowanie
+operatorów: całki dotyczą różnych zmiennych, a
+funkcje wagowe są wielomianowe na zwartych komórkach.
+Ich iloczyn ma obraz w $S$, bo kolejne operacje
+wydobywają skończony układ współczynników tensorowych.
+Każdy $Q_j$ reprodukuje czynniki $B_{j,i_j}$,
+więc $Q$ reprodukuje wszystkie iloczyny i zatem $S$.
+Własność rzutu oznacza $Q^2=Q$.
+
+Przez teleskopowanie jak w
+\ref{ta:cor:tensor-interpolation-error} mamy
+$I-Q=\sum_jQ_1\cdots Q_{j-1}(I-Q_j)$.
+Dla każdej zmiennej stosujemy
+\ref{ta:thm:local-spline-sobolev} na włóknie,
+a potem integrujemy normy (lub bierzemy supremum
+istotne dla $q=\infty$). Otrzymujemy
+$\|(I-Q_j)f\|_{q,K}\le C_{p_j,q}
+h_j^{r_j}\|\partial_j^{r_j}f\|_{q,K}$.
+Norma każdego poprzedzającego iloczynu operatorów
+jest ograniczona przez iloczyn odpowiednich stałych.
+Sumowanie daje tezę.
+\end{proof}
+
+\section{Aproksymacja na triangulacji}
+
+\begin{definicja}[Triangulacja i przestrzeń odcinkowych wielomianów]
+\label{ta:def:triangulation-polynomial-space}
+Niech $K\subset\mathbb R^d$ będzie skończoną sumą
+niezdegenerowanych domkniętych $d$-wymiarowych
+sympleksów $T$ o parami rozłącznych wnętrzach,
+takich że przecięcie dowolnych dwóch jest puste
+lub stanowi wspólną ścianę obu (dowolnego wymiaru).
+Taki zbiór sympleksów $\mathcal T$ nazywamy
+triangulacją $K$. Niech $m\ge1$ będzie całkowite.
+Definiujemy
+\[
+ V_m(\mathcal T)=
+ \{s\in C(K): s|_T\in\mathcal P_m(\mathbb R^d)
+                         \text{ dla każdego } T\in\mathcal T\}.
+\]
+Jeżeli $v_0,\ldots,v_d$ są wierzchołkami $T$, to
+dla $|\alpha|=\alpha_0+\cdots+\alpha_d=m$,
+$\alpha_i\in\mathbb N_0$, węzły stopnia $m$ mają
+postać $\sum_{i=0}^d(\alpha_i/m)v_i$.
+\end{definicja}
+
+\begin{twierdzenie}[Globalna jednoznaczność i stabilność interpolacji nodalnej]
+\label{ta:thm:triangulation-nodal-interpolation}
+Niech $Z$ będzie zbiorem wszystkich różnych węzłów
+stopnia $m$ z \ref{ta:def:triangulation-polynomial-space}
+we wszystkich sympleksach $\mathcal T$.
+Wówczas $Z$ jest układem jednoznacznym dla
+$V_m(\mathcal T)$; wymiar tej przestrzeni wynosi $|Z|$.
+Operator interpolacji $I_{\mathcal T,m}:C(K)\to V_m(\mathcal T)$
+ma normę w supremum nie większą od stałej $\Lambda_{d,m}$
+zależnej tylko od $d,m$, nie od kształtu sympleksów.
+\end{twierdzenie}
+\begin{proof}
+Każdy sympleks jest obrazem standardowego sympleksu
+\[
+ \widehat T=\{\widehat x\in\mathbb R^d:
+       \widehat x_j\ge0,\ \sum_{j=1}^d\widehat x_j\le1\}
+\]
+przez odwracalne odwzorowanie afiniczne
+$\widehat x\mapsto v_0+\sum_{j=1}^d
+ \widehat x_j(v_j-v_0)$.
+Odwzorowanie zachowuje stopień całkowity wielomianu
+oraz przenosi węzły $\beta/m$, $|\beta|\le m$,
+na węzły z definicji (z $\alpha_0=m-|\beta|$).
+Z \ref{ta:thm:simplex-interpolation} dla $h=1/m$
+na $\widehat T$ i transportu afinicznego wynika
+jednoznaczność lokalnej interpolacji w dowolnym $T$.
+
+Ustalmy dowolne dane na $Z$ i wybierzmy interpolant
+lokalny na każdej komórce. Na wspólnej ścianie
+dwóch sympleksów, wymiaru $k\le d-1$, ograniczenia są
+wielomianami stopnia $\le m$ (po afinicznym
+parametryzowaniu płaszczyzny ściany).
+Wspólne węzły na tej ścianie to dokładnie węzły
+jej własnej siatki barycentrycznej: odpowiednie
+współczynniki przy wierzchołkach spoza ściany są zerowe.
+Z lokalnej jednoznaczności w wymiarze $k$ wynikają
+równe ograniczenia (dla $k=0$ jest to pojedyncza wartość).
+Ponieważ skończenie wiele sympleksów jest domkniętych,
+lokalne wielomiany sklejają się w ciągłą funkcję na $K$.
+Każda inna funkcja z tymi danymi musiałaby się
+z nią zgadzać na każdej komórce, więc jest równa
+globalnie. To daje izomorfizm ewaluacji na $Z$
+i wymiar.
+
+Na sympleksie wzorcowym istnieje skończona baza
+kardynalna $\widehat\ell_z$ (z jednoznaczności);
+jej stała Lebesgue'a
+$\Lambda_{d,m}=\max_{\widehat x\in\widehat T}
+\sum_z|\widehat\ell_z(\widehat x)|$ jest skończona.
+Baza kardynalna na każdym sympleksie powstaje
+przez to samo odwracalne przekształcenie afiniczne,
+zatem jej suma modułów ma dokładnie to samo maksimum.
+Z nierówności trójkąta lokalnej interpolacji
+$\|I_{\mathcal T,m} f\|_{\infty,T}
+\le\Lambda_{d,m}\|f\|_{\infty,T}$.
+Maksimum po wszystkich $T$ daje globalne ograniczenie.
+\end{proof}
+
+\begin{wniosek}[Jednostajna aproksymacja na triangulacjach]
+\label{ta:cor:triangulation-uniform}
+Niech $h=\max_{T\in\mathcal T}\operatorname{diam}T$.
+Dla ciągłej $f$ na $K$ definiujemy moduł
+$\omega(f,h)_K=\sup\{|f(x)-f(y)|:x,y\in K,\
+\|x-y\|\le h\}$. Wtedy
+\[
+ \|f-I_{\mathcal T,m}f\|_{\infty,K}
+           \le (1+\Lambda_{d,m})\omega(f,h)_K.
+\]
+Dla $m=1$ zachodzi dokładniejsze oszacowanie
+$\|f-I_{\mathcal T,1}f\|_{\infty,K}\le\omega(f,h)_K$.
+\end{wniosek}
+\begin{proof}
+Dla ustalonego $T$ wybieramy punkt $x_T\in T$
+i stałą $c_T=f(x_T)$. Operator lokalny reprodukuje
+stałe, więc błąd na $T$ jest równy błędowi
+funkcji $f-c_T$. Z ograniczenia normy lokalnej
+w poprzednim twierdzeniu otrzymujemy normę błędu
+na $T$ nie większą od $(1+\Lambda_{d,m})\omega(f,h)_K$.
+Dla $m=1$ funkcje kardynalne są współrzędnymi
+barycentrycznymi $\lambda_0,\ldots,\lambda_d$,
+które są nieujemne i sumują się do jedności
+(por. \atlasref{GWY-01::gwy:thm:simplex-barycentric}{GWY-01}); dają
+wzór $I_{\mathcal T,1} f(x)=\sum_i\lambda_i(x)f(v_i)$.
+Ponieważ $\|x-v_i\|\le h$, mamy
+$|f(x)-I_{\mathcal T,1}f(x)|\le
+\sum_i\lambda_i(x)|f(x)-f(v_i)|\le\omega(f,h)_K$.
+Maksimum po komórkach dowodzi tezy.
+\end{proof}
+
+\section{Oszacowania pochodnych i geometria komórek}
+
+\begin{definicja}[Regularność kształtu sympleksów]
+\label{ta:def:triangulation-shape-regular}
+Niech $F_T(\widehat x)=v_0+A_T\widehat x$ będzie
+odwzorowaniem afinicznym z sympleksu wzorcowego
+na $T$, gdzie kolumnami $A_T$ są $v_j-v_0$.
+Niech $h_T=\operatorname{diam}T$.
+Warunek regularności kształtu z parametrem $\kappa$
+ma postać $h_T\|A_T^{-1}\|\le\kappa$ dla każdej
+komórki i wybranego uporządkowania jej wierzchołków,
+gdzie norma macierzy jest operacyjną normą euklidesową.
+Nie zakładamy równości długości komórek.
+\end{definicja}
+
+\begin{lemat}[Nierówność odwrotna na sympleksie]
+\label{ta:lem:triangular-inverse}
+Przy powyższych oznaczeniach dla każdego wielomianu
+$P$ stopnia całkowitego $\le m$, $0\le r\le m$
+i $1\le q\le\infty$ zachodzi
+\[
+ \|\mathrm D^r P\|_{q,T}\le
+       C_{d,m,q,r}\|A_T^{-1}\|^r\|P\|_{q,T}.
+\]
+W przypadku regularnego kształtu prawa strona jest
+nie większa od $C_{d,m,q,r}\kappa^r h_T^{-r}\|P\|_{q,T}$.
+Dla $r\ge1$ norma pochodnej w punkcie jest normą
+wieloliniowego odwzorowania $\mathrm D^rP(x)$;
+norma $L^q$ jest względem miary Lebesgue'a $\lambda_d$,
+a dla $r=0$ bierzemy normę samej funkcji.
+\end{lemat}
+\begin{proof}
+Niech $\widehat P=P\circ F_T$. Na sympleksie
+wzorcowym liniowy operator różniczkowania rzędu $r$
+na skończenie wymiarowej przestrzeni wielomianów
+jest ograniczony w normie $L^q$ (dla tensorów
+używamy ustalonej normy od operatorów wieloliniowych;
+jest ona równoważna dowolnej normie współrzędnych
+w tym skończonym wymiarze).
+Z reguły łańcuchowej zastosowanej do
+$P=\widehat P\circ F_T^{-1}$ mamy
+\[
+ \|\mathrm D^rP(F_T(\widehat x))\|
+ \le\|A_T^{-1}\|^r\|\mathrm D^r\widehat P(\widehat x)\|.
+\]
+W normie $L^q$ zmiana zmiennej ma stały czynnik
+$|\det A_T|^{1/q}$ zarówno dla $P$, jak i dla
+jego pochodnej; po oszacowaniu tym samym
+wyrażeniem czynniki się skracają.
+Dla $q=\infty$ zamiast całkowania bierzemy supremum
+istotne, które zachowuje się przy odwracalnej
+zmianie afinicznej. Wstawiamy warunek regularności,
+otrzymując tezę.
+\end{proof}
+
+\begin{twierdzenie}[Wielomianowy rząd aproksymacji na triangulacji]
+\label{ta:thm:triangulation-approx-rate}
+Niech $m\ge1$, $f$ będzie klasy $C^{m+1}$ w otoczeniu
+$K$ i $M_T=\sup_{x\in T}\|\mathrm D^{m+1}f(x)\|$.
+Na każdej komórce
+\[
+ \|f-I_{\mathcal T,m} f\|_{\infty,T}
+           \le C_{d,m}h_T^{m+1} M_T .
+\]
+Jeżeli ponadto kształt siatki jest regularny
+z parametrem $\kappa$, to dla $1\le r\le m$
+\[
+ \|\mathrm D^r(f-I_{\mathcal T,m}f)\|_{\infty,T}
+        \le C_{d,m,r,\kappa} h_T^{m+1-r}M_T,
+\]
+gdzie pochodne interpretuje się osobno w każdej
+komórce (z jej jednostronnymi przedłużeniami na brzeg).
+Dla $r=0$ i $r=1$ wynika więc odpowiednio globalne
+oszacowanie funkcji i odcinkowych gradientów ze
+wspólnym parametrem $h=\max_T h_T$.
+\end{twierdzenie}
+\begin{proof}
+Wybierzmy $x_T\in T$. Niech $P$ będzie wielomianem
+Taylora $f$ stopnia $m$ w $x_T$.
+Dla $0\le r\le m$ pochodna $\mathrm D^rP$
+jest odpowiednim wielomianem Taylora
+funkcji $\mathrm D^r f$ do stopnia $m-r$,
+co wynika z różniczkowania rozwinięcia wieloliniowego
+i symetrii pochodnych.
+Ponieważ sympleks jest wypukły, odcinek
+między $x_T$ i $x\in T$ jest zawarty w $T$.
+Stosujemy jednowymiarowy wzór Taylora z resztą całkową
+do funkcji tensorowej
+$u\mapsto \mathrm D^r f(x_T+u(x-x_T))$, $0\le u\le1$.
+Jej pochodna rzędu $m+1-r$ ma normę co najwyżej
+$M_T\|x-x_T\|^{m+1-r}$ z reguły łańcuchowej.
+Wynika
+\[
+ \|\mathrm D^r(f-P)(x)\|
+         \le \frac{M_T h_T^{m+1-r}}{(m+1-r)!}.
+\]
+W przypadku $r=0$ jest to oszacowanie lokalnego
+błędu wielomianowego. Interpolant reprodukuje $P$,
+więc
+$f-I_{\mathcal T,m}f=(f-P)-I_{\mathcal T,m}(f-P)$
+na $T$. Użycie lokalnej stałej $\Lambda_{d,m}$
+z \ref{ta:thm:triangulation-nodal-interpolation}
+daje pierwszy wynik.
+
+Dla $r\ge1$ na $T$ druga funkcja w różnicy
+$I_{\mathcal T,m}(f-P)$ jest wielomianem stopnia $\le m$.
+Z \ref{ta:lem:triangular-inverse} i normy interpolacji
+\[
+ \|\mathrm D^r I_{\mathcal T,m}(f-P)\|_{\infty,T}
+ \le C_{d,m,r}\kappa^r h_T^{-r}
+                  \Lambda_{d,m}\|f-P\|_{\infty,T}
+ \le C_{d,m,r,\kappa}'h_T^{m+1-r}M_T .
+\]
+Łącząc z oszacowaniem pochodnej $f-P$,
+otrzymujemy drugą nierówność.
+\end{proof}
+
+\begin{stwierdzenie}[Globalne słabe gradienty funkcji sklejanych ciągle]
+\label{ta:prop:triangulation-weak-gradient}
+Dla $\Omega=\operatorname{int}K$ oraz
+$s\in V_m(\mathcal T)$ słaby gradient na $\Omega$
+jest równy gradientowi odcinkowemu prawie wszędzie.
+Nie wynika stąd analogiczna własność drugich pochodnych
+bez zgodności pochodnych pierwszych na ścianach.
+\end{stwierdzenie}
+\begin{proof}
+Niech $\psi\in C_c^\infty(\Omega)$ i $1\le j\le d$.
+Stosujemy na każdej komórce twierdzenie Stokesa dla
+rozmaitości z narożami
+\atlasref{AM2-40::ma2:thm:stokes-corners}{AM2-40}
+do formy
+$s\psi(-1)^{j-1}\mathrm dx_1\wedge\cdots
+\wedge\widehat{\mathrm dx_j}\wedge\cdots\wedge\mathrm dx_d$,
+gdzie daszek oznacza opuszczenie czynnika.
+Każdy niezdegenerowany sympleks jest rozmaitością
+z narożami przez afiniczną parametryzację z sympleksu
+wzorcowego, forma jest gładka na nim i ma zwarty nośnik.
+Na każdej ścianie ograniczenie formy jest elementem
+strumienia $s\psi\nu_{T,j}\,\mathrm d\mathcal H^{d-1}$.
+Z reguły iloczynu w różniczce formy otrzymujemy:
+\[
+ \int_T s(x)\partial_j\psi(x)\,\mathrm d\lambda_d(x)
+ =-\int_T\partial_j(s|_T)(x)\psi(x)\,\mathrm d\lambda_d(x)
+ +\int_{\partial T}s(x)\psi(x)\nu_{T,j}(x)
+                                    \,\mathrm d\mathcal H^{d-1}(x).
+\]
+Tutaj $\nu_T$ jest jednostkową normalną zewnętrzną do
+ściany sympleksu. Części o niższym wymiarze
+nie wpływają na całkę powierzchniową.
+W sumie po $T$ na ścianach wspólnych całki skracają się:
+funkcje $s,\psi$ mają te same ślady, a normalne zewnętrzne
+obu sympleksów są przeciwne, gdyż ich wnętrza są rozłączne.
+Ściany bez sąsiedniej komórki należą w swych wnętrzach
+względnych do brzegu $K$: w wystarczająco małym
+otoczeniu takiego punktu żadna inna komórka nie dotyka
+ściany (z warunku triangulacji i skończoności komórek).
+Tam funkcja $\psi$ znika, bo jej nośnik jest zwartym
+podzbiorem $\Omega$. Pozostałe fragmenty ścian niższego
+wymiaru mają miarę $\mathcal H^{d-1}$ zero.
+Stąd
+\[
+ \int_\Omega s(x)\partial_j\psi(x)\,\mathrm d\lambda_d(x)
+ =-\int_\Omega (\partial_j s)_{\mathrm{cz}}(x)
+                         \psi(x)\,\mathrm d\lambda_d(x),
+\]
+gdzie prawa strona jest odcinkowo określona na
+wnętrzach komórek (których dopełnienie ma miarę zero).
+To jest definicja słabej pochodnej.
+Gdyby powtórzyć argument dla pochodnych pierwszych,
+ich ślady nie muszą się zgadzać na wspólnych ścianach,
+więc wyrazy brzegowe mogłyby pozostać. Na przykład
+w wymiarze jeden funkcja $|x|$ na dwóch przedziałach
+$[-1,0]$, $[0,1]$ jest sklejona ciągle, ale jej
+druga pochodna jako dystrybucja jest $2\delta_0$:
+pochodna pierwsza wynosi $-1$ na lewo od $0$ i $1$
+na prawo, a całkowanie jej przeciwko pochodnej funkcji
+testowej daje $-2\psi(0)$. Nie jest to odcinkowa
+druga pochodna, która wynosi zero.
+\end{proof}
+
+\begin{przyklad}[Zdegenerowany kształt a błąd gradientu]
+\label{ta:ex:triangulation-flat-gradient}
+Dla $0<\delta<1$ i $\varepsilon>0$ rozważmy trójkąt
+$T=\operatorname{conv}\{(0,0),(\delta,0),(\delta/2,\varepsilon)\}$,
+$f(x,y)=x^2$. Afiniczny interpolant w wierzchołkach
+musi mieć postać $P(x,y)=\delta x+By$, ponieważ
+$P(0,0)=0$, $P(\delta,0)=\delta^2$.
+Z trzeciej wartości \[P(\delta/2,\varepsilon)=\delta^2/4\]
+otrzymujemy $B=-\delta^2/(4\varepsilon)$.
+Dla $\varepsilon=\delta^3$ współrzędna pochodnej
+$P$ względem $y$ ma więc moduł $1/(4\delta)$,
+mimo że ta pochodna $f$ jest identycznie zerowa.
+Średnica trójkąta jest rzędu $\delta$,
+a $\|\mathrm D^2 f\|$ jest niezależna od $\delta$.
+Zatem oszacowanie gradientu rzędu $O(h_T)$
+z uniwersalną stałą bez warunku regularności kształtu
+byłoby fałszywe. Natomiast oszacowanie samej wartości
+funkcji nadal zachodzi, zgodnie z pierwszą częścią
+\ref{ta:thm:triangulation-approx-rate}.
+\end{przyklad}
+
+Wielowymiarowe warunki zgodności wyższych pochodnych
+dla ogólnych triangulacji wymagają osobnych przestrzeni
+i ograniczeń na geometrię. Nie utożsamiamy przestrzeni
+$C^0$ odcinkowych wielomianów z przestrzeniami
+odcinkowych wielomianów globalnie gładkich.

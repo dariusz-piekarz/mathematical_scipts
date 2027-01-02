@@ -1,0 +1,550 @@
+% TA-12
+\chapter{Klasy aproksymacyjne i przestrzenie gładkości}
+\chaptermark{Klasy aproksymacyjne i przestrzenie gładkości}
+\label{ta:ch:approximation-classes}
+\providecommand{\atlasref}[2]{#2}
+
+Za pomocą ciągu błędów najlepszej aproksymacji opisujemy
+całą skalę regularności, a nie tylko pojedyncze tempo
+$O(n^{-s})$. Pracujemy na okręgu
+$\mathbb T=\mathbb R/(2\pi\mathbb Z)$ z unormowaną miarą
+Haara $\mu$ z \ref{ta:def:trigonometric-degree}.
+Dla $1\le p<\infty$ niech $X_p=L^p(\mathbb T,\mu)$,
+zaś $X_\infty=C(\mathbb T)$ z normą supremum.
+Wielomiany trygonometryczne i błędy $E_n(f)_p$ rozumiemy
+jak w \ref{ta:def:trig-best-error}. Dla $p=\infty$
+wybieramy ciągły model, aby nie zakładać gęstości
+wielomianów w całym $L^\infty$.
+
+\section{Błędy dyadyczne, moduły i bloki częstotliwości}
+
+\begin{definicja}[Niejednorodna klasa aproksymacyjna]
+\label{ta:def:approximation-space}
+Dla $s>0$, $1\le p,q\le\infty$ oraz $f\in X_p$ definiujemy
+\[
+ \|f\|_{A^s_{p,q}}=\|f\|_p+
+     \|(2^{js}E_{2^j}(f)_p)_{j\ge0}\|_{\ell^q}.
+\]
+Klasa $A^s_{p,q}(\mathbb T)$ to zbiór tych $f$, dla których
+wielkość ta jest skończona.
+Dla $q=\infty$ normę ciągu rozumiemy jako supremum.
+Parametr $q$ mierzy sumowalność na kolejnych skalach
+i nie musi być równy $p$.
+\end{definicja}
+
+\begin{lemat}[Sumy geometryczne w normach ciągów]
+\label{ta:lem:approx-geometric-sums}
+Niech $\gamma>0$, $1\le q\le\infty$ i $a_j\ge0$ dla $j\ge0$.
+Dla ciągów
+\[
+ b_j=\sum_{k=0}^j2^{-\gamma(j-k)}a_k,\qquad
+ c_j=\sum_{k=j}^\infty2^{-\gamma(k-j)}a_k
+\]
+zachodzi
+\[
+ \|b\|_{\ell^q},\ \|c\|_{\ell^q}
+ \le(1-2^{-\gamma})^{-1}\|a\|_{\ell^q}.
+\]
+\end{lemat}
+\begin{proof}
+Przedłużamy $a$ przez zero dla indeksów ujemnych.
+Przesunięcia $(a_{j-m})_{j\ge0}$ oraz
+$(a_{j+m})_{j\ge0}$ nie zwiększają normy $\ell^q$.
+Dla skończonych sum nierówność Minkowskiego daje
+oszacowanie przez
+$\sum_{m=0}^M2^{-\gamma m}\|a\|_{\ell^q}$.
+Gdy $M\to\infty$, nieujemność wyrazów zapewnia
+zbieżność norm w sensie rozszerzonym (dla $q<\infty$
+twierdzenie o zbieżności monotonicznej dla miary
+liczącej, dla $q=\infty$ zamiana dwóch supremów).
+Suma geometryczna jest równa $(1-2^{-\gamma})^{-1}$.
+\end{proof}
+
+\begin{twierdzenie}[Charakterystyka przez całkowy moduł gładkości]
+\label{ta:thm:approx-modulus-besov}
+Niech $0<s<r$, gdzie $r$ jest całkowite.
+Dla $1\le p,q\le\infty$ oraz $f\in X_p$
+norma $\|f\|_{A^s_{p,q}}$ jest równoważna normie
+\[
+ \|f\|_{B^s_{p,q};r}:=\|f\|_p+
+ \left(\int_0^1
+       [t^{-s}\omega_r(f,t)_p]^q
+                  \,\frac{\mathrm d\lambda_1(t)}t\right)^{1/q}
+\]
+dla $q<\infty$; dla $q=\infty$ ostatni składnik to
+$\sup_{0<t\le1}t^{-s}\omega_r(f,t)_p$.
+W szczególności przestrzeń określona przez tę normę,
+zwana tu okresową przestrzenią Besowa, nie zależy od
+wyboru całkowitego $r>s$.
+\end{twierdzenie}
+\begin{proof}
+Na odcinku $[2^{-j-1},2^{-j}]$ monotoniczność modułu
+daje
+\[
+ 2^{js}\omega_r(f,2^{-j-1})_p
+ \le t^{-s}\omega_r(f,t)_p
+ \le 2^{(j+1)s}\omega_r(f,2^{-j})_p.
+\]
+Masa każdego takiego odcinka dla miary
+$\mathrm d\lambda_1(t)/t$ wynosi $\log 2$.
+Sumowanie (lub branie supremum) oraz ograniczenie
+$\omega_r(f,1)_p\le2^r\|f\|_p$ dają równoważność
+normy całkowej z
+$\|f\|_p+\|(2^{js}\omega_r(f,2^{-j})_p)_j\|_{\ell^q}$.
+
+Z \ref{ta:thm:jackson-direct} pierwszy ciąg błędów
+jest ograniczony współrzędnie przez $B_r$ razy ciąg modułów.
+Dla kierunku odwrotnego stosujemy
+\ref{ta:thm:trig-inverse-sum} przy $n=2^j$.
+Wyraz $k=0$ jest nie większy od $\|f\|_p$.
+Grupując $k$ w bloki od $2^l$ do $2^{l+1}-1$,
+z monotoniczności $E_k$ otrzymujemy dla $0\le l\le j$
+ograniczenie bloku $C_r2^{lr} E_{2^l}(f)_p$.
+Stąd
+\[
+ \begin{split}
+ 2^{js}\omega_r(f,2^{-j})_p
+ &\le C_r2^{-j(r-s)}\|f\|_p\\
+ &\quad + C_r\sum_{l=0}^j
+          2^{-(r-s)(j-l)}2^{ls}E_{2^l}(f)_p .
+ \end{split}
+\]
+Pierwszy ciąg ma normę skończoną ograniczoną przez
+stałą razy $\|f\|_p$. Do drugiego stosujemy
+\ref{ta:lem:approx-geometric-sums} z $\gamma=r-s>0$.
+Otrzymujemy obie nierówności i niezależność od $r$.
+\end{proof}
+
+\begin{definicja}[Bloki operatorów de la Vallée-Poussina]
+\label{ta:def:approx-dyadic-blocks}
+Niech $V_n$ oznacza operator z \ref{ta:def:vallee-poussin}.
+Definiujemy
+\[
+ U_0f=V_1f,\qquad U_j f=V_{2^j}f-V_{2^{j-1}}f
+ \quad(j\ge1).
+\]
+Wielomian $U_jf$ ma stopień nie większy od $2^{j+1}-1$,
+a dla $j\ge1$ jego współczynniki Fouriera znikają
+dla $|k|\le2^{j-1}$, z reprodukcji obu operatorów.
+\end{definicja}
+
+\begin{twierdzenie}[Charakterystyka blokowa klas aproksymacyjnych]
+\label{ta:thm:approx-block-equivalence}
+Dla $s>0$, $1\le p,q\le\infty$, $f\in X_p$,
+\[
+ \|f\|_{A^s_{p,q}}\asymp
+    \|(2^{js}\|U_jf\|_p)_{j\ge0}\|_{\ell^q}.
+\]
+Stałe zależą od $s,q$ (mogą być wybrane niezależnie od $f$).
+\end{twierdzenie}
+\begin{proof}
+Z \ref{ta:thm:vallee-poussin-near-best}
+$\|U_0f\|_p\le3\|f\|_p$ oraz dla $j\ge1$
+\[
+ \|U_jf\|_p
+ \le 4E_{2^j}(f)_p+4E_{2^{j-1}}(f)_p
+ \le8E_{2^{j-1}}(f)_p .
+\]
+Daje to jeden kierunek po przesunięciu indeksów.
+Z drugiej strony, jeśli prawa strona jest skończona,
+to przy $b_j=2^{js}\|U_jf\|_p$ mamy
+$\sum_j\|U_jf\|_p=\sum_j2^{-js}b_j
+ \le (1-2^{-s})^{-1}\|b\|_{\ell^q}$.
+Szereg zbiega więc w $X_p$.
+Jego sumy częściowe są dokładnie $V_{2^m}f$.
+Dzięki gęstości wielomianów trygonometrycznych w $X_p$
+i ograniczeniu $\|f-V_{2^m}f\|_p\le4E_{2^m}(f)_p$
+granicą jest $f$. Gęstość wynika także z twierdzenia
+o aproksymujących identycznościach
+\atlasref{HA-03::thm:dt-periodic-approximate-identity}{HA-03},
+zastosowanego do jąder Fejéra
+\atlasref{HA-03::lem:dt-series-fejer}{HA-03}:
+dla $p<\infty$ w normie $L^p$ i dla funkcji ciągłych
+jednostajnie. Zatem $\|f\|_p\le C_s\|b\|_{\ell^q}$.
+Dla $m\ge1$ suma bloków do $m-1$ ma stopień
+co najwyżej $2^m-1$, więc
+\[
+ 2^{ms}E_{2^m}(f)_p\le
+ \sum_{j=m}^\infty 2^{-s(j-m)} b_j.
+\]
+Dla $m=0$ mamy $E_1(f)_p\le\|f\|_p$.
+Stosujemy \ref{ta:lem:approx-geometric-sums} i otrzymujemy
+drugie oszacowanie.
+\end{proof}
+
+Okresowy model blokowy jest odpowiednikiem skali
+niejednorodnych przestrzeni Besowa na $\mathbb R^d$,
+zdefiniowanej przez rozkład częstotliwości w
+\atlasref{HA-24::def:ha-besov}{HA-24}.
+Powyższy dowód jest dla okresowych błędów aproksymacji;
+nie utożsamia norm na różnych obszarach i nie wymaga
+twierdzenia o niezależności rozkładu na $\mathbb R^d$.
+
+\begin{stwierdzenie}[Zupełność klas aproksymacyjnych]
+\label{ta:prop:approx-complete}
+Dla $s>0$, $1\le p,q\le\infty$ przestrzeń
+$A^s_{p,q}(\mathbb T)$ z podaną normą jest przestrzenią Banacha.
+Jeśli $q_1\le q_2$, to
+$A^s_{p,q_1}\subset A^s_{p,q_2}$ w sposób ciągły.
+Jeśli $s_1>s_2>0$, to
+$A^{s_1}_{p,q_1}\subset A^{s_2}_{p,q_2}$
+dla wszystkich $q_1,q_2$ z rozważanego zakresu.
+\end{stwierdzenie}
+\begin{proof}
+Błędy $E_n$ są seminormami, gdyż przestrzenie
+aproksymujące są liniowe. Jako odległości od zbioru
+są Lipschitzowskie ze stałą $1$ względem $\|\cdot\|_p$.
+Nierówność trójkąta normy $\ell^q$ oraz pierwszy składnik
+normy dają normę na $A^s_{p,q}$.
+Jeśli $f_m$ jest ciągiem Cauchy'ego w tej normie,
+to $f_m\to f$ w zupełnej przestrzeni $X_p$.
+Dla ustalonego $m$ i każdego $j$ mamy
+$E_{2^j}(f_m-f_l)_p\to E_{2^j}(f_m-f)_p$ przy $l\to\infty$.
+Lemat Fatou dla miary liczącej (lub supremum skończonych
+podzbiorów indeksów dla $q=\infty$) daje
+$\|f_m-f\|_{A^s_{p,q}}\le\liminf_{l\to\infty}
+\|f_m-f_l\|_{A^s_{p,q}}$.
+Stąd $f\in A^s_{p,q}$ i zbieżność w klasie.
+Dla $q_1\le q_2$ używamy $\|a\|_{\ell^{q_2}}\le
+\|a\|_{\ell^{q_1}}$ (po normalizacji każdy wyraz ma
+moduł co najwyżej jeden).
+Dla $s_1>s_2$ ciąg $2^{-(s_1-s_2)j}$ należy
+do każdego $\ell^{q_2}$, a każdy wyraz ważonych błędów
+z wykładnikiem $s_1$ nie przekracza ich normy $\ell^{q_1}$.
+To daje drugie zawieranie.
+\end{proof}
+
+\section{Przestrzenie Sobolewa i metoda interpolacji rzeczywistej}
+
+\begin{definicja}[Okresowa przestrzeń Sobolewa i funkcjonał K]
+\label{ta:def:approx-periodic-sobolev}
+Dla całkowitego $r\ge1$ niech $Y_{r,p}$ oznacza
+zbiór $g\in X_p$, których słabe pochodne $g^{(a)}$
+dla $1\le a\le r$ należą do $L^p(\mathbb T,\mu)$.
+Słaba pochodna oznacza funkcję $g^{(a)}$ spełniającą
+dla każdej gładkiej okresowej funkcji testowej $\psi$
+\[
+ \int_{\mathbb T}g(x)\psi^{(a)}(x)\,\mathrm d\mu(x)=
+ (-1)^a\int_{\mathbb T}g^{(a)}(x)\psi(x)\,\mathrm d\mu(x).
+\]
+Przyjmujemy $g^{(0)}=g$ oraz
+$\|g\|_{Y_{r,p}}=\sum_{a=0}^r\|g^{(a)}\|_p$,
+w której dla słabych pochodnych przy $p=\infty$
+stosujemy normę istotnego supremum.
+Dla $p<\infty$ jest to standardowa przestrzeń
+$W^{r,p}(\mathbb T)$; dla $p=\infty$ używamy jej
+ciągłych przedstawicieli. Funkcjonał
+\[
+ K(t,f)=\inf_{g\in Y_{r,p}}
+          (\|f-g\|_p+t\|g\|_{Y_{r,p}})
+\]
+jest zwykłym funkcjonałem $K$ dla pary $(X_p,Y_{r,p})$
+w sensie \atlasref{HA-19::def:dt-interpolation-K}{HA-19}.
+\end{definicja}
+
+\begin{lemat}[Moduł i słaba pochodna]
+\label{ta:lem:approx-weak-derivative-modulus}
+Przestrzeń $Y_{r,p}$ jest przestrzenią Banacha.
+Dla $g\in Y_{r,p}$ i $t>0$
+\[
+ \omega_r(g,t)_p\le t^r\|g^{(r)}\|_p.
+\]
+\end{lemat}
+\begin{proof}
+Dla ciągu Cauchy'ego w $Y_{r,p}$ wszystkie pochodne
+mają granice w odpowiednich przestrzeniach $L^p$,
+a ciąg samych funkcji ma granicę w $X_p$.
+Przechodząc do granicy w całkowej definicji słabej
+pochodnej (nierówność Höldera i ograniczoność funkcji
+testowych oraz ich pochodnych), otrzymujemy każdą
+słabą pochodną funkcji granicznej. Daje to zupełność.
+
+Niech $\sigma_N$ oznacza średnią Fejéra i $g_N=\sigma_N g$.
+Mamy $g_N\to g$ w $X_p$ na mocy
+\atlasref{HA-03::thm:dt-periodic-approximate-identity}{HA-03}
+i własności jąder Fejéra. Ponadto
+$g_N^{(r)}=\sigma_N(g^{(r)})$: różniczkujemy skończoną
+sumę wyrazów trygonometrycznych jądra i stosujemy definicję
+słabej pochodnej do funkcji testowej $y\mapsto F_N(x-y)$.
+Z dodatniości i masy jeden jądra
+$\|g_N^{(r)}\|_p\le\|g^{(r)}\|_p$, również dla $p=\infty$.
+Z iterowanej całkowej reprezentacji różnic
+(por. \ref{ta:lem:difference-derivative}) dla gładkiego
+$g_N$ na okręgu, po użyciu nierówności Minkowskiego
+i niezmienniczości norm względem translacji
+$\|\Delta_h^r g_N\|_p\le |h|^r\|g_N^{(r)}\|_p$.
+Dla ustalonego $h$, różnice $g_N$ zbiegają w $X_p$
+do różnic $g$, ponieważ operator różnicy ma normę
+co najwyżej $2^r$. Bierzemy granicę i supremum po krokach.
+\end{proof}
+
+\begin{twierdzenie}[Identyfikacja metodą K]
+\label{ta:thm:approx-k-method}
+Dla $0<s<r$, $1\le p,q\le\infty$ i $\theta=s/r$,
+\[
+ A^s_{p,q}(\mathbb T)=(X_p,Y_{r,p})_{\theta,q;K},
+\]
+z równoważnymi normami.
+\end{twierdzenie}
+\begin{proof}
+Para jest zgodna, ponieważ $Y_{r,p}$ zanurza się ciągle
+w $X_p$. Funkcjonał jest rosnący względem pierwszego
+argumentu. Dla $t\ge1$ mamy $K(t,f)=\|f\|_p$:
+koszt dowolnego rozkładu jest co najmniej
+$\|f-g\|_p+\|g\|_p\ge\|f\|_p$, zaś $g=0$ daje równość.
+Zatem część normy interpolacyjnej dla $t\ge1$ jest
+dokładnie $(q\theta)^{-1/q}\|f\|_p$ dla $q<\infty$,
+a dla $q=\infty$ równa $\|f\|_p$.
+
+Podział $(0,1]$ na przedziały $[2^{-(j+1)r},2^{-jr}]$
+i monotoniczność $K$ (jak w
+\ref{ta:thm:approx-modulus-besov}) dają równoważność
+normy interpolacyjnej z
+\[
+ \|f\|_p+\|(2^{js}K(2^{-jr},f))_{j\ge0}\|_{\ell^q}.
+\]
+W istocie masa przedziału w mierze
+$\mathrm d\lambda_1(t)/t$ wynosi $r\log 2$;
+czynnik $t^{-\theta}$ zmienia się najwyżej $2^s$ razy,
+a pominiętą wartość przy $j=0$ kontroluje $\|f\|_p$.
+
+Dla dowolnego $g\in Y_{r,p}$ z poprzedniego lematu
+$\omega_r(f,h)_p\le2^r\|f-g\|_p+h^r\|g^{(r)}\|_p$.
+Po wzięciu kresu dolnego po $g$ dostajemy
+$\omega_r(f,2^{-j})_p\le2^r K(2^{-jr},f)$.
+Z \ref{ta:thm:approx-modulus-besov} wynika ciągłe
+zawieranie przestrzeni interpolacyjnej w $A^s_{p,q}$.
+
+Niech teraz $f\in A^s_{p,q}$, $b_l=2^{ls}\|U_lf\|_p$
+jak w \ref{ta:thm:approx-block-equivalence}. Jako $g$
+wybieramy wielomian $V_{2^j}f=\sum_{l=0}^jU_lf$.
+Mamy
+$\|f-g\|_p\le\sum_{l>j}\|U_lf\|_p$.
+Z nierówności Bernsteina
+\ref{ta:thm:bernstein-trig-sharp} i ograniczenia stopnia
+bloku, $\|U_l f\|_{Y_{r,p}}\le C_r 2^{lr}\|U_l f\|_p$.
+Zatem
+\[
+ 2^{js}K(2^{-jr},f)
+ \le \sum_{l>j}2^{-s(l-j)}b_l+
+ C_r\sum_{l=0}^j2^{-(r-s)(j-l)}b_l.
+\]
+Obie sumy są oszacowane w $\ell^q$ przez
+\ref{ta:lem:approx-geometric-sums}, gdyż $s>0$ i $r-s>0$.
+Charakterystyka blokowa daje przeciwne ciągłe zawieranie
+i pełną równoważność.
+\end{proof}
+
+\begin{twierdzenie}[Zanurzenia na całkowitej skali Sobolewa]
+\label{ta:thm:approx-sobolev-endpoints}
+Dla całkowitego $r\ge1$, $1\le p\le\infty$,
+\[
+ A^r_{p,1}(\mathbb T)\subset Y_{r,p}
+                   \subset A^r_{p,\infty}(\mathbb T)
+\]
+w sposób ciągły.
+\end{twierdzenie}
+\begin{proof}
+Dla $f\in A^r_{p,1}$ charakterystyka blokowa
+daje $\sum_j2^{jr}\|U_jf\|_p<\infty$.
+Nierówności Bernsteina dla wszystkich $0\le a\le r$
+dają $\sum_j\|(U_jf)^{(a)}\|_p<\infty$.
+Z zupełności $Y_{r,p}$ szereg bloków zbiega tam,
+a ponieważ w $X_p$ ma granicę $f$, otrzymujemy
+pierwsze zawieranie wraz z oszacowaniem normy.
+Dla $g\in Y_{r,p}$ z
+\ref{ta:lem:approx-weak-derivative-modulus}
+i \ref{ta:thm:jackson-direct}
+$E_n(g)_p\le C_r n^{-r}\|g^{(r)}\|_p$ dla $n\ge1$.
+To daje drugie zawieranie.
+\end{proof}
+
+\section{Klasy Höldera i zmiana wykładnika całkowalności}
+
+\begin{twierdzenie}[Charakterystyka niecałkowitej gładkości Höldera]
+\label{ta:thm:approx-holder}
+Niech $s=m+\alpha$, gdzie $m\ge0$ jest całkowite
+i $0<\alpha<1$. Wówczas $A^s_{\infty,\infty}(\mathbb T)$
+jest przestrzenią $C^{m,\alpha}(\mathbb T)$ z równoważną normą
+$\sum_{a=0}^m\|f^{(a)}\|_\infty+[f^{(m)}]_\alpha$.
+Półnorma
+\[
+ [g]_\alpha=\sup_{0<|h|\le\pi}
+          \frac{\sup_{x\in\mathbb T}|g(x+h)-g(x)|}{|h|^\alpha}
+\]
+używa najkrótszej odległości kątowej na okręgu.
+\end{twierdzenie}
+\begin{proof}
+Niech $f\in C^{m,\alpha}$. Jeżeli $m=0$, to
+$\omega_1(f,t)_\infty\le [f]_\alpha t^\alpha$
+dla $0<t\le1$. Dla $m\ge1$ iterujemy twierdzenie
+Newtona--Leibniza w różnicy $\Delta_h^mf$:
+dla $h>0$
+\[
+ \Delta_h^{m+1}f(x)=
+ \int_{[0,h]^m}
+ [f^{(m)}(x+u_1+\cdots+u_m+h)-
+  f^{(m)}(x+u_1+\cdots+u_m)]\,\mathrm d\lambda_m(u).
+\]
+Stąd norma różnicy nie przekracza
+$h^{m+\alpha}[f^{(m)}]_\alpha$; dla $h<0$ korzystamy
+z translacji i znaku różnicy ze zmienionym krokiem.
+Twierdzenie Jacksona z $r=m+1$ daje
+$\|f\|_{A^s_{\infty,\infty}}\le C_s\|f\|_{C^{m,\alpha}}$.
+
+Z drugiej strony, niech
+$B=\sup_{j\ge0}2^{js}\|U_jf\|_\infty$.
+Nierówność Bernsteina daje
+$\|(U_jf)^{(a)}\|_\infty\le C_m B2^{-j(s-a)}$
+dla $0\le a\le m+1$.
+Dla $a\le m$ wykładnik $s-a>0$, więc szeregi
+pochodnych zbiegają jednostajnie. Z twierdzenia
+Newtona--Leibniza dla skończonych sum i przejścia
+do granicy (jednostajna zbieżność pozwala przejść
+pod całkę na każdym odcinku) wynika, że $f\in C^m$
+i $\|f^{(a)}\|_\infty\le C_s B$.
+Dla $0<|h|\le1$ wybieramy $J\ge0$ z
+$2^{-J-1}<|h|\le2^{-J}$. Dla $j\le J$ z nierówności
+Bernsteina i Newtona--Leibniza,
+$\|\Delta_h (U_jf)^{(m)}\|_\infty\le
+ C_sB |h|2^{j(1-\alpha)}$.
+Dla $j>J$ używamy
+$\|\Delta_h(U_jf)^{(m)}\|_\infty\le C_sB2^{-j\alpha}$.
+Sumujemy obie serie geometryczne, uzyskując
+\[
+ \|\Delta_h f^{(m)}\|_\infty
+ \le C_s B (|h|2^{J(1-\alpha)}+2^{-J\alpha})
+ \le C'_s B |h|^\alpha.
+\]
+Dla $1<|h|\le\pi$ wynika to z ograniczoności
+$f^{(m)}$. Charakterystyka blokowa daje żądaną normę.
+\end{proof}
+
+Przy całkowitym $s$ nie wolno w tej identyfikacji
+ustawić $\alpha=1$ bez dodatkowych hipotez. Moduły
+wyższego rzędu opisują wówczas klasę Höldera--Zygmunda;
+zjawisko graniczne ma odpowiednik na $\mathbb R^d$ w
+\atlasref{HA-24::thm:ha-bf-zygmund}{HA-24}.
+Przykład poniżej przyniesie jawne rozróżnienie.
+
+\begin{twierdzenie}[Zmiana normy błędu i gładkości]
+\label{ta:thm:approx-p-embedding}
+Niech $1\le p\le u\le\infty$, $1\le q\le\infty$,
+$\delta=1/p-1/u$ (przyjmujemy $1/\infty=0$) i $s>\delta$.
+Wtedy
+\[
+ A^s_{p,q}(\mathbb T)\subset A^{s-\delta}_{u,q}(\mathbb T)
+\]
+w sposób ciągły.
+\end{twierdzenie}
+\begin{proof}
+Niech $f\in A^s_{p,q}$. Z nierówności Nikolskiego
+\ref{ta:thm:nikolskii-trig} i stopnia wielomianu $U_jf$
+dostajemy
+$\|U_jf\|_u\le C_{p,u}2^{j\delta}\|U_jf\|_p$.
+Zatem $(2^{j(s-\delta)}\|U_jf\|_u)_j$
+jest ograniczony w $\ell^q$.
+Ponieważ $s-\delta>0$, szereg bloków jest zbieżny
+bezwzględnie w $X_u$ (tak jak w
+\ref{ta:thm:approx-block-equivalence}). Granica jest
+$f$ w $X_p$: dla $u\ge p$ na przestrzeni o masie jeden
+mamy $\|v\|_p\le\|v\|_u$ z nierówności Höldera,
+więc granice sum w obu normach są zgodne.
+Dla $u=\infty$ otrzymujemy rzeczywiście ciągłego
+przedstawiciela.
+Charakterystyka blokowa w $X_u$ kończy dowód.
+\end{proof}
+
+\section{Ostrość parametrów i skala graniczna}
+
+\begin{przyklad}[Dokładna charakterystyka ciągu lukowego w przestrzeni z normą L2]
+\label{ta:ex:approx-lacunary-classes}
+Dla $s>0$ i $\beta\in\mathbb R$ niech
+\[
+ f_{s,\beta}(x)=\sum_{j=1}^\infty
+        2^{-js}(j+1)^{-\beta}\cos(2^j x).
+\]
+Szereg jest jednostajnie zbieżny, bo iloraz modułów
+kolejnych współczynników dąży do $2^{-s}<1$.
+Z ortogonalności układu trygonometrycznego w $L^2(\mathbb T,\mu)$
+i normy $\|\cos(kx)\|_2=1/\sqrt2$ dla $k\ne0$
+rzut na przestrzeń $\mathcal T_{2^m}$ jest dokładnie sumą
+wyrazów o $j\le m$. Istotnie, reszta jest ortogonalna
+do tej przestrzeni, więc z identyczności Pitagorasa
+dodanie jakiegokolwiek innego wielomianu nie poprawia błędu.
+Stąd
+\[
+ E_{2^m}(f_{s,\beta})_2^2=
+ \frac12\sum_{j=m+1}^\infty 2^{-2js}(j+1)^{-2\beta}.
+\]
+Po wyłączeniu wyrażenia $2^{-2ms}(m+1)^{-2\beta}$
+pozostaje suma
+$\tfrac12\sum_{l\ge1}2^{-2ls}(1+l/(m+1))^{-2\beta}$.
+Jej pierwszy wyraz jest ograniczony z dołu dodatnią
+stałą niezależną od $m$, zaś cała suma z góry przez
+$\tfrac12\sum_{l\ge1}2^{-2ls}(1+l)^{2|\beta|}<\infty$.
+Zatem $2^{ms}E_{2^m}(f_{s,\beta})_2\asymp(m+1)^{-\beta}$.
+Porównując szereg potęgowy z całką funkcji potęgowej,
+otrzymujemy dla $1\le q<\infty$
+\[
+ f_{s,\beta}\in A^s_{2,q}\quad\Longleftrightarrow\quad
+ \beta q>1.
+\]
+Dla $q=\infty$ warunek to $\beta\ge0$.
+
+Jeżeli $s=r$ jest dodatnią liczbą całkowitą, to
+$f_{r,\beta}\in Y_{r,2}$ wtedy i tylko wtedy, gdy
+$\beta>1/2$. Dla $\beta>1/2$ szeregi wszystkich
+pochodnych do rzędu $r$ sum częściowych są ciągami
+Cauchy'ego w $L^2$ z ortogonalności i skończoności
+$\sum_j(j+1)^{-2\beta}$. Zupełność z
+\ref{ta:lem:approx-weak-derivative-modulus} daje
+przynależność do $Y_{r,2}$. Odwrotnie, definicja słabej
+pochodnej rzędu $r$ zastosowana do funkcji testowych
+$e^{-ikx}$ pokazuje
+$\widehat{f^{(r)}}(k)=(ik)^r\widehat f(k)$.
+Nierówność Bessela dla znormalizowanego układu
+ortogonalnego (por. identyczność Parsevala
+\atlasref{HA-03::thm:dt-series-parseval}{HA-03})
+wymaga sumowalności kwadratów tych współczynników.
+Dla $k=2^j$ ich moduł wynosi $\tfrac12(j+1)^{-\beta}$,
+więc $\beta>1/2$. W szczególności $\beta=3/4$ daje
+element $Y_{r,2}\setminus A^r_{2,1}$, a $\beta=0$
+element $A^r_{2,\infty}\setminus Y_{r,2}$.
+Oba zanurzenia w \ref{ta:thm:approx-sobolev-endpoints}
+są zatem ścisłe już dla $p=2$.
+\end{przyklad}
+
+\begin{przyklad}[Klasa graniczna nie jest klasą Lipschitza]
+\label{ta:ex:approx-zygmund-not-lipschitz}
+Niech $F(x)=\sum_{j=1}^\infty2^{-j}\sin(2^jx)$.
+Szereg zbiega jednostajnie. Suma do $m$ ma stopień $2^m$,
+a norma reszty nie przekracza $2^{-m}$, więc
+$F\in A^1_{\infty,\infty}$.
+Dla $h_m=2^{-m}$ i $1\le j\le m$ mamy
+$0<2^jh_m\le1$ i $\sin(2^jh_m)\ge(2/\pi)2^jh_m$.
+Ponieważ $F(0)=0$ oraz moduł reszty o $j>m$ jest
+nie większy od $2^{-m}=h_m$, zachodzi
+\[
+ \frac{F(h_m)-F(0)}{h_m}\ge \frac2\pi m-1
+          \longrightarrow+\infty .
+\]
+Funkcja nie jest Lipschitzowska, mimo że z
+\ref{ta:thm:approx-modulus-besov} dla $r=2$
+$\omega_2(F,t)_\infty=O(t)$.
+\end{przyklad}
+
+\section{Zakres i powiązania}
+
+Dla przedziału rozróżniamy zwykły moduł i zmienny krok
+Ditziana--Totika. Ich różnicę w pobliżu brzegu pokazują
+\ref{ta:ex:endpoint-square-root} oraz \ref{ta:ex:dt-root}.
+W szczególności nie przenosimy przedstawionej tu
+charakterystyki klas aproksymacyjnych na normę algebraiczną
+$L^p([-1,1],\lambda_1)$ poprzez prostą zamianę okręgu na
+przedział. Przeniesienie przez $x=\cos\theta$ jest dokładne
+dla miary Czebyszewa z \ref{ta:thm:chebyshev-pullback}.
+Twierdzenia o zmiennym kroku mają osobną geometrię
+\ref{ta:thm:dt-equivalence}. Ogólna konstrukcja interpolacji
+pozostaje w \atlasref{HA-19::thm:dt-interpolation-K-banach}{HA-19};
+tutaj otrzymaliśmy ilościową identyfikację konkretnych par.

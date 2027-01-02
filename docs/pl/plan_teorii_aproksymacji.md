@@ -145,3 +145,19 @@ regresje, odsyłacze, autorskie krytyczne odczyty, skład i kontrola
 wizualna. Po jednym rozdziale, bez oczekiwania na zgodę,
 jeden meldunek zakończenie + start. Po ostatnim rozdziale pełny
 odbiór, rejestry, CI, Reader i pełny PDF. Bez ćwiczeń.
+
+## Realizacja — 2 I 2027
+
+Wszystkie rozdziały 01–26 i wprowadzenie powstały oraz
+przeszły lokalny odbiór. Potwierdzone 189 dowodów, 47
+przykładów, 280 jednostek formalnych, 403/403 odsyłacze,
+923 539 dokładnych asercji w 26 regresjach. Macierz
+aktualnych blobów: audits/approximation_theory/2027-01-02-TA-globalna-macierz.json.
+Granica z AN została potwierdzona ponownie przez użytkownika
+o 09:08 CET: w TA pozostaje teoria interpolacji i funkcji
+sklejanych, a w AN algorytmy, implementacje, koszt,
+stabilność numeryczna i migracja metod obliczeniowych.
+Tryb kolejki po TA: RC, następnie AN z migracją, następnie
+odrębny skrypt metod numerycznych dla równań zwyczajnych,
+cząstkowych i całkowych. Aktualny etap: centralny odbiór
+produkcyjny, aktywacja katalogu, PDF i rejestry.

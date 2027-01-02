@@ -1,0 +1,478 @@
+% TA-03
+\chapter{Twierdzenie Bohmana--Korovkina i dodatnie operatory aproksymacyjne}
+\chaptermark{Dodatnie operatory aproksymacyjne}
+\label{ta:ch:korovkin}
+\providecommand{\atlasref}[2]{#2}
+
+W poprzednich rozdziałach ocenialiśmy najlepsze przybliżenie
+przez element ustalonej przestrzeni. Dodatnie operatory liniowe
+stanowią inny sposób aproksymowania funkcji. Ich zbieżność
+można niekiedy sprowadzić do zbieżności na skończonej rodzinie
+funkcji testowych. Jakościowe twierdzenie o wielomianach
+Bernsteina i twierdzenie Weierstrassa mają już właściciela
+w \atlasref{AM1-18::ma2:thm:approx-bernstein}{AM1-18};
+oto narzędzie, które obejmuje wiele różnych konstrukcji.
+Przyjmujemy funkcje rzeczywiste, chyba że wyraźnie zaznaczymy
+rozszerzenie na funkcje zespolone.
+
+\section{Dodatniość, momenty i koncentracja}
+
+\begin{definicja}[Dodatni operator liniowy]
+\label{ta:def:positive-operator}
+Niech $K$ będzie niepustą zwartą przestrzenią metryczną,
+$C(K)=C(K;\mathbb R)$ z normą supremum, a $1$ oznacza
+funkcję stałą o wartości jednostkowej na $K$.
+Operator liniowy $L:C(K)\to C(K)$ nazywamy dodatnim,
+jeżeli z $f(x)\ge0$ dla wszystkich $x\in K$ wynika
+$(Lf)(x)\ge0$ dla wszystkich $x\in K$.
+Dla funkcji $f,g\in C(K)$ zapis $f\le g$ oznacza
+nierówność punktową. Dla $x\in K$ przez $L(f)(x)$
+rozumiemy wartość funkcji $Lf$ w tym punkcie.
+\end{definicja}
+
+\begin{lemat}[Norma i nierówność Cauchy'ego--Schwarza]
+\label{ta:lem:positive-cs}
+Niech $L:C(K)\to C(K)$ będzie dodatnim operatorem liniowym.
+Wówczas $L$ zachowuje porządek, jest ograniczony i
+$\|L\|=\|L1\|_\infty$. Dla każdego $f\in C(K)$ zachodzi
+$|Lf|\le L|f|$ punktowo, a dla $u,v\in C(K)$ i $x\in K$
+\[
+ |L(uv)(x)|^2\le L(u^2)(x)L(v^2)(x).
+\]
+\end{lemat}
+\begin{proof}
+Jeżeli $f\le g$, to $g-f\ge0$, zatem $L(g-f)\ge0$,
+czyli $Lf\le Lg$. Stosując ten wniosek do nierówności
+$-|f|\le f\le|f|\le\|f\|_\infty 1$, otrzymujemy
+$|Lf|\le L|f|\le\|f\|_\infty L1$. Biorąc supremum,
+mamy $\|Lf\|_\infty\le\|f\|_\infty\|L1\|_\infty$,
+co potwierdza ograniczoność i $\|L\|\le\|L1\|_\infty$.
+Dla funkcji $1$ o normie $1$ otrzymujemy odwrotną nierówność.
+
+Ustalmy $x\in K$. Dla każdego $t\in\mathbb R$ funkcja
+$(tu+v)^2$ jest nieujemna, więc
+\[
+ 0\le L((tu+v)^2)(x)=a t^2+2b t+c,
+\]
+gdzie $a=L(u^2)(x)\ge0$, $b=L(uv)(x)$ i $c=L(v^2)(x)\ge0$.
+Jeżeli $a>0$, podstawienie $t=-b/a$ daje $c-b^2/a\ge0$.
+Jeżeli $a=0$, nierówność $2bt+c\ge0$ dla wszystkich
+rzeczywistych $t$ wymusza $b=0$ (dla $b\ne0$ wybieramy
+$t$ o przeciwnym znaku i dostatecznie dużym module).
+W obu przypadkach $b^2\le ac$.
+\end{proof}
+
+\begin{definicja}[Moduł ciągłości i drugi moment odległości]
+\label{ta:def:modulus-moment}
+Niech $(K,d)$ będzie niepustą zwartą przestrzenią metryczną.
+Dla $f\in C(K)$ i $\delta\ge0$ określamy
+\[
+ \omega_K(f,\delta)=
+ \max\{|f(y)-f(x)|:x,y\in K,\ d(x,y)\le\delta\}.
+\]
+Maksimum istnieje, ponieważ zbiór par spełniających
+$d(x,y)\le\delta$ jest niepustym domkniętym podzbiorem
+zwartej przestrzeni $K\times K$, a funkcja maksymalizowana
+jest ciągła. Mamy $\omega_K(f,0)=0$ oraz
+$\omega_K(f,\delta)\to0$ przy $\delta\downarrow0$
+z jednostajnej ciągłości $f$ na zwartym $K$.
+Dla dodatniego operatora $L:C(K)\to C(K)$ i ustalonego $x\in K$
+niech $q_x:K\to[0,\infty)$ będzie funkcją $q_x(y)=d(x,y)^2$.
+Określamy $v_L(x)=L(q_x)(x)$ oraz $V(L)=\sup_{x\in K}v_L(x)$.
+Ponieważ $q_x$ jest ciągła, definicja ma sens. Przez
+$\operatorname{diam}(K)=\max_{x,y\in K}d(x,y)$ oznaczamy
+średnicę $K$; wówczas $0\le v_L(x)\le\operatorname{diam}(K)^2\|L1\|_\infty$.
+\end{definicja}
+
+\begin{twierdzenie}[Ilościowe kryterium koncentracji]
+\label{ta:thm:positive-concentration}
+Niech $(K,d)$ i $L$ będą jak powyżej. Wówczas dla każdego
+$f\in C(K)$, $x\in K$ i $\delta>0$ mamy
+\[
+ \begin{split}
+ |Lf(x)-f(x)|\le{}& |f(x)|\,|L1(x)-1|\\
+ &+\omega_K(f,\delta)L1(x)+\frac{2\|f\|_\infty}{\delta^2}v_L(x).
+ \end{split}
+\]
+W szczególności jeżeli $(L_n)_{n\ge1}$ jest ciągiem dodatnich
+operatorów liniowych na $C(K)$, dla którego
+$\|L_n1-1\|_\infty\to0$ i $V(L_n)\to0$, to
+$\|L_nf-f\|_\infty\to0$ dla każdej $f\in C(K)$.
+\end{twierdzenie}
+\begin{proof}
+Dla $x,y\in K$ z $d(x,y)\le\delta$ zachodzi
+$|f(y)-f(x)|\le\omega_K(f,\delta)$. Dla $d(x,y)>\delta$
+mamy $|f(y)-f(x)|\le2\|f\|_\infty\le
+2\|f\|_\infty d(x,y)^2/\delta^2$. Łącząc oba przypadki,
+otrzymujemy nierówność punktową na całym $K$:
+\[
+ |f-f(x)1|\le\omega_K(f,\delta)1+
+       \frac{2\|f\|_\infty}{\delta^2}q_x.
+\]
+Stosując dodatniość, liniowość i \ref{ta:lem:positive-cs},
+otrzymujemy oszacowanie modułu
+$L(f-f(x)1)(x)$. Do tego wyrażenia dodajemy
+$f(x)(L1(x)-1)$, które z nim sumuje się do $Lf(x)-f(x)$.
+Nierówność trójkąta daje pierwszą tezę.
+
+Dla ciągu operatorów z warunku $\|L_n1-1\|_\infty\to0$
+wynika $\|L_n1\|_\infty\to1$. Biorąc supremum
+w pierwszym oszacowaniu i przechodząc do górnej granicy
+po $n$ przy ustalonym $\delta>0$, dostajemy
+$\limsup_n\|L_nf-f\|_\infty\le\omega_K(f,\delta)$.
+Po przejściu $\delta\downarrow0$ prawa strona dąży do zera,
+a normy po lewej są nieujemne. Zatem normy dążą do zera.
+\end{proof}
+
+\section{Skończone rodziny funkcji testowych}
+
+\begin{twierdzenie}[Twierdzenie Bohmana--Korovkina na zwartym podzbiorze przestrzeni euklidesowej]
+\label{ta:thm:korovkin-multivariable}
+Niech $K\subseteq\mathbb R^d$, $d\ge1$, będzie niepustym
+zbiorem zwartym, z metryką euklidesową. Dla $1\le i\le d$
+definiujemy funkcję $e_i(y)=y_i$, $y\in K$, i
+$s(y)=\sum_{i=1}^d y_i^2$. Niech $(L_n)_{n\ge1}$ będzie
+ciągiem dodatnich operatorów liniowych na $C(K)$.
+Następujące warunki są równoważne:
+\begin{enumerate}
+\item dla każdego $f\in C(K)$ zachodzi
+$\|L_nf-f\|_\infty\to0$;
+\item zachodzi zbieżność w normie supremum dla $d+2$
+funkcji testowych: $1,e_1,\ldots,e_d,s$.
+\end{enumerate}
+Dla każdego dodatniego operatora $L$ niech
+$\varepsilon_0=\|L1-1\|_\infty$,
+$\varepsilon_i=\|Le_i-e_i\|_\infty$ dla $1\le i\le d$,
+$\varepsilon_s=\|Ls-s\|_\infty$ oraz
+$R_i=\max_{x\in K}|x_i|$. Wtedy
+\[
+ V(L)\le\varepsilon_s+2\sum_{i=1}^d R_i\varepsilon_i
+                   +\left(\sum_{i=1}^dR_i^2\right)\varepsilon_0.
+\]
+\end{twierdzenie}
+\begin{proof}
+Implikacja 1$\Rightarrow$2 jest szczególnym przypadkiem 1,
+gdyż wszystkie funkcje testowe są ciągłe na $K$.
+Dla ustalonego $x\in K$ funkcja $q_x$ z poprzedniej sekcji
+ma postać
+$q_x=s-2\sum_{i=1}^d x_i e_i+\|x\|_2^2 1$.
+Stosując $L$ oraz ewaluację w $x$, dostajemy
+\[
+ \begin{split}
+ v_L(x)&=Ls(x)-2\sum_{i=1}^d x_i Le_i(x)+\|x\|_2^2 L1(x)\\
+ &= (Ls(x)-s(x))-2\sum_{i=1}^d x_i(Le_i(x)-x_i)
+                  +\|x\|_2^2(L1(x)-1).
+ \end{split}
+\]
+W drugim wierszu skorzystaliśmy z identyczności
+$s(x)-2\sum_i x_i^2+\|x\|_2^2=0$.
+Ponieważ $v_L(x)\ge0$, nierówność trójkąta daje
+$0\le v_L(x)\le\varepsilon_s+2\sum_i|x_i|\varepsilon_i+
+\|x\|_2^2\varepsilon_0$. Wybierając kres górny po $x$,
+otrzymujemy żądane oszacowanie.
+
+Przy warunku 2 wszystkie błędy testowe dążą do zera,
+stąd $V(L_n)\to0$ oraz $\|L_n1-1\|_\infty\to0$.
+Twierdzenie \ref{ta:thm:positive-concentration} daje 1.
+\end{proof}
+
+\begin{wniosek}[Twierdzenie Bohmana--Korovkina na przedziale]
+\label{ta:cor:korovkin-interval}
+Niech $a<b$ będą liczbami rzeczywistymi, $K=[a,b]$,
+$e_1(y)=y$ i $e_2(y)=y^2$. Jeżeli ciąg dodatnich
+operatorów liniowych $L_n:C(K)\to C(K)$ spełnia
+\[
+ \|L_n1-1\|_\infty\to0,\quad
+ \|L_ne_1-e_1\|_\infty\to0,\quad
+ \|L_ne_2-e_2\|_\infty\to0,
+\]
+to $\|L_nf-f\|_\infty\to0$ dla każdej funkcji $f\in C(K)$.
+\end{wniosek}
+\begin{proof}
+Stosujemy \ref{ta:thm:korovkin-multivariable} z $d=1$.
+Wówczas funkcja $s$ jest dokładnie $e_2$, a $K$ jest
+niepustym zwartym podzbiorem $\mathbb R$.
+\end{proof}
+
+\begin{wniosek}[Rodzina testowa wyznaczona przez zanurzenie topologiczne]
+\label{ta:cor:korovkin-embedding}
+Niech $K$ będzie niepustą zwartą przestrzenią metryczną
+z ciągłym iniektywnym odwzorowaniem $\phi:K\to\mathbb R^d$
+($d\ge1$). Zapiszmy $\phi=(\phi_1,\ldots,\phi_d)$ i
+$s_\phi=\sum_{i=1}^d\phi_i^2$. Dla ciągu dodatnich operatorów
+liniowych na $C(K)$ zbieżność w normie supremum do identyczności
+na funkcjach $1,\phi_1,\ldots,\phi_d,s_\phi$ jest równoważna
+zbieżności do identyczności na całym $C(K)$.
+\end{wniosek}
+\begin{proof}
+Zbiór $H=\phi(K)$ jest zwarty, bo $\phi$ jest ciągłe i $K$
+zwarte. Jest podzbiorem przestrzeni Hausdorffa $\mathbb R^d$;
+ciągła bijekcja $\phi:K\to H$ jest homeomorfizmem:
+obraz zbioru domkniętego $F\subset K$ jest zwarty, więc
+jest domknięty w $H$, co daje ciągłość odwzorowania odwrotnego.
+Odwzorowanie $J:C(H)\to C(K)$, $Jg=g\circ\phi$,
+jest liniową izometrią zachowującą porządek, z odwrotnością
+$J^{-1}f=f\circ\phi^{-1}$. Normy są równe, gdyż $\phi$
+odwzorowuje $K$ na całe $H$.
+Jeżeli $L_n$ są dodatnie, to $T_n=J^{-1}L_nJ$ są dodatnimi
+operatorami liniowymi na $C(H)$.
+Zachodzą $J1=1$, $Je_i=\phi_i$, $Js=s_\phi$, więc
+założona zbieżność na funkcjach testowych dla $L_n$,
+z izometrii $J$, jest dokładnie zbieżnością na funkcjach
+z \ref{ta:thm:korovkin-multivariable} dla $T_n$.
+Otrzymujemy zbieżność $T_n g\to g$ jednostajnie dla każdego $g\in C(H)$,
+a stosując $J$, zbieżność $L_n f\to f$ dla każdego $f\in C(K)$.
+Drugi kierunek jest bezpośrednim zastosowaniem zbieżności
+na całej przestrzeni do wskazanych funkcji.
+\end{proof}
+
+\begin{wniosek}[Wariant trygonometryczny]
+\label{ta:cor:korovkin-trigonometric}
+Niech $C_{2\pi}$ będzie przestrzenią rzeczywistych
+ciągłych funkcji $2\pi$-okresowych na $\mathbb R$,
+z normą supremum na $[0,2\pi]$.
+Niech $(L_n)$ będzie ciągiem dodatnich operatorów liniowych
+$C_{2\pi}\to C_{2\pi}$. Jeżeli $L_n$ zbiega jednostajnie
+do identyczności na $1$, $x\mapsto\cos x$ i $x\mapsto\sin x$,
+to zbiega do identyczności na całej przestrzeni $C_{2\pi}$.
+\end{wniosek}
+\begin{proof}
+Niech $K=\{(u,v)\in\mathbb R^2:u^2+v^2=1\}$.
+Każda funkcja $f\in C_{2\pi}$ pochodzi od dokładnie jednej
+ciągłej funkcji $g$ na $K$ przez wzór $f(x)=g(\cos x,\sin x)$.
+Istotnie, nałożenie identyfikacji parametrów na $[0,2\pi]$
+utożsamia jedynie końce, na których wartości $f$ są równe.
+Ciągłe surjektywne odwzorowanie $[0,2\pi]\to K$ jest
+odwzorowaniem ilorazowym: jest domknięte jako odwzorowanie
+z przestrzeni zwartej do przestrzeni Hausdorffa. Funkcja $g$
+jest zatem ciągła z definicji topologii ilorazowej.
+Otrzymane przyporządkowanie jest liniową izometrią
+zachowującą porządek w obu kierunkach.
+Przenosimy operator $L_n$ przez tę izometrię, otrzymując dodatni
+operator na $C(K)$. Dla $d=2$ funkcje współrzędnych odpowiadają
+cosinusowi i sinusowi, a suma ich kwadratów na $K$ wynosi $1$.
+Zatem trzy funkcje wymienione w założeniu obejmują wszystkie
+funkcje testowe z \ref{ta:thm:korovkin-multivariable}.
+Wniosek wynika przez powrót wzdłuż izometrii.
+\end{proof}
+
+\section{Dokładniejsze oszacowania na przedziale}
+
+\begin{lemat}[Moduł ciągłości na przedziale]
+\label{ta:lem:modulus-subdivision}
+Niech $K=[a,b]$ z $a<b$, $f\in C(K)$ i $\delta>0$.
+Dla dowolnych $x,y\in K$ zachodzi
+\[
+ |f(y)-f(x)|\le
+    \left(1+\frac{|x-y|}{\delta}\right)\omega_K(f,\delta).
+\]
+\end{lemat}
+\begin{proof}
+Dla $y=x$ nierówność zachodzi bezpośrednio.
+Dla $x\ne y$ wybieramy najmniejszą dodatnią liczbę całkowitą
+$m$ taką, że $m\ge |x-y|/\delta$.
+Punkty $x_j=x+\frac jm(y-x)$ dla $0\le j\le m$
+należą do $[a,b]$ i sąsiednie punkty mają odległość
+$|x-y|/m\le\delta$. Z nierówności trójkąta
+mamy $|f(y)-f(x)|\le\sum_{j=1}^m|f(x_j)-f(x_{j-1})|$
+$\le m\omega_K(f,\delta)$. Z minimalności $m$ wynika
+$m<1+|x-y|/\delta$, co daje tezę.
+\end{proof}
+
+\begin{twierdzenie}[Oszacowanie przez moduł ciągłości i drugi moment]
+\label{ta:thm:korovkin-modulus-rate}
+Niech $K=[a,b]$ z $a<b$, $L:C(K)\to C(K)$ dodatni operator
+liniowy z $L1=1$, a $v_L(x)=L(q_x)(x)$ i $V(L)$
+będą jak w \ref{ta:def:modulus-moment}. Wówczas dla każdego
+$f\in C(K)$ i każdego $x\in K$ oraz $\delta>0$ mamy
+\[
+ |Lf(x)-f(x)|\le
+ \omega_K(f,\delta)\left(1+\frac{\sqrt{v_L(x)}}{\delta}\right).
+\]
+Gdy $V(L)>0$, zachodzi globalnie
+$\|Lf-f\|_\infty\le2\omega_K(f,\sqrt{V(L)})$.
+Jeżeli $V(L)=0$, operator $L$ jest identycznością.
+\end{twierdzenie}
+\begin{proof}
+Z \ref{ta:lem:modulus-subdivision} dla ustalonego $x\in K$
+wynika punktowa nierówność
+$|f-f(x)1|\le\omega_K(f,\delta)(1+u_x/\delta)$,
+gdzie $u_x(y)=|y-x|$. Z $L1=1$, dodatniości i
+\ref{ta:lem:positive-cs} mamy
+\[
+ |Lf(x)-f(x)|\le\omega_K(f,\delta)(1+Lu_x(x)/\delta).
+\]
+Stosując nierówność Cauchy'ego--Schwarza z
+\ref{ta:lem:positive-cs} do funkcji $u_x$ i $1$,
+dostajemy $(Lu_x(x))^2\le L(q_x)(x)L1(x)=v_L(x)$.
+Ponieważ $Lu_x(x)\ge0$, otrzymujemy pierwsze oszacowanie.
+Dla dodatniego $V(L)$ podstawiamy $\delta=\sqrt{V(L)}$
+i bierzemy supremum po $x$. Gdy $V(L)=0$, pierwszy wzór daje
+$|Lf(x)-f(x)|\le\omega_K(f,\delta)$ dla każdego $x$ i dowolnego
+$\delta>0$. Przejście $\delta\downarrow0$ dowodzi $Lf=f$.
+\end{proof}
+
+\begin{twierdzenie}[Oszacowania dla funkcji hölderowskich i dwukrotnie różniczkowalnych]
+\label{ta:thm:korovkin-lipschitz-taylor}
+Niech $K=[a,b]$, $a<b$, $L:C(K)\to C(K)$ dodatni liniowy,
+$L1=1$. Dla każdego $x\in K$ niech $v=v_L(x)$.
+\begin{enumerate}
+\item Jeżeli dla $0<\alpha\le1$ i $C\ge0$ zachodzi
+$|f(y)-f(z)|\le C|y-z|^\alpha$ dla wszystkich $y,z\in K$,
+to $|Lf(x)-f(x)|\le C v^{\alpha/2}$.
+\item Jeżeli także $Le_1=e_1$ dla $e_1(y)=y$ oraz $f$ jest
+klasy $C^2$ na $[a,b]$ (pochodne na końcach rozumiane jako
+ciągłe przedłużenia z wnętrza), to dla $m,M\in\mathbb R$,
+$m\le f''(y)\le M$ dla $y\in K$, zachodzi
+\[
+ \frac m2 v\le Lf(x)-f(x)\le\frac M2 v.
+\]
+W szczególności $|Lf(x)-f(x)|\le\frac12\|f''\|_\infty v$.
+\end{enumerate}
+\end{twierdzenie}
+\begin{proof}
+Dla 1 z dodatniości i $L1=1$ wynika
+$|Lf(x)-f(x)|\le C L(q_x^{\alpha/2})(x)$,
+gdzie $q_x(y)=(y-x)^2$. Niech $\beta=\alpha/2\in(0,1)$.
+Dla $v>0$ i $t\ge0$ nierówność z wklęsłości funkcji
+$t\mapsto t^\beta$ ma postać
+$t^\beta\le v^\beta+\beta v^{\beta-1}(t-v)$:
+dla $t>0$ wynika z monotoniczności jej pochodnej
+$\beta t^{\beta-1}$, dla $t=0$ przez ciągłość.
+Stosujemy tę nierówność punktowo do $t=q_x(y)$,
+a następnie dodatni operator $L$ i ewaluację $x$.
+Ponieważ $L(q_x)(x)=v$ oraz $L1(x)=1$, otrzymujemy
+$L(q_x^\beta)(x)\le v^\beta$. Gdy $v=0$, dla dowolnego
+$\eta>0$ stosujemy tę samą nierówność z punktem styczności
+$\eta$ zamiast $v$. Dostajemy
+$0\le L(q_x^\beta)(x)\le(1-\beta)\eta^\beta$,
+a przy $\eta\downarrow0$ wyrażenie znika. To daje 1.
+
+Dla 2 twierdzenie Taylora z resztą całkową albo bezpośrednie
+dwukrotne całkowanie po parametrze $t\in[0,1]$ daje
+\[
+ f(y)-f(x)-f'(x)(y-x)=(y-x)^2
+      \int_0^1(1-t)f''(x+t(y-x))\,\mathrm dt.
+\]
+Istotnie funkcja $t\mapsto f(x+t(y-x))$ jest klasy $C^2$,
+a całkowanie przez części na $[0,1]$ daje prawą stronę
+jako różnicę jej wartości w końcach i pochodnej w zerze.
+Punkt $x+t(y-x)$ należy do przedziału $K$ dla wszystkich $t$.
+Mnożenie nierówności $m\le f''\le M$ przez $1-t\ge0$
+i całkowanie po $[0,1]$ daje ograniczenia $m/2$ i $M/2$.
+Zatem punktowo na $K$ mamy
+\[
+ \tfrac m2 q_x\le f-f(x)1-f'(x)(e_1-x1)\le \tfrac M2 q_x.
+\]
+Dodatniość $L$, równości $L1=1$, $Le_1=e_1$ i ewaluacja w $x$
+dają pożądane nierówności. Wybór $m=-\|f''\|_\infty$,
+$M=\|f''\|_\infty$ daje ostatnie oszacowanie.
+\end{proof}
+
+\begin{przyklad}[Interpolacja odcinkowa jako dodatnia aproksymacja]
+\label{ta:ex:piecewise-linear-positive}
+Niech $K=[0,1]$ oraz dla całkowitego $N\ge1$
+niech $x_j=j/N$ dla $0\le j\le N$. Operator
+$L_N:C(K)\to C(K)$ określamy na każdym przedziale
+$[x_j,x_{j+1}]$, $0\le j<N$, przez
+\[
+ L_Nf(x)=\frac{x_{j+1}-x}{x_{j+1}-x_j}f(x_j)
+           +\frac{x-x_j}{x_{j+1}-x_j}f(x_{j+1}).
+\]
+Współczynniki są nieujemne i sumują się do $1$, dlatego
+operator jest dodatni i $L_N1=1$. W skrzyżowaniu dwóch
+przyległych przedziałów wzory dają tę samą wartość $f(x_j)$,
+więc $L_Nf$ jest ciągła. Bezpośrednie podstawienie
+$e_1(y)=y$ daje $L_Ne_1(x)=x$, czyli $L_Ne_1=e_1$.
+Dla $x\in[x_j,x_{j+1}]$ drugi moment wynosi
+\[
+ \begin{split}
+ v_{L_N}(x)&=\frac{x_{j+1}-x}{x_{j+1}-x_j}(x_j-x)^2
+        +\frac{x-x_j}{x_{j+1}-x_j}(x_{j+1}-x)^2\\
+ &= (x-x_j)(x_{j+1}-x)\le\frac{1}{4N^2},
+ \end{split}
+\]
+gdzie równość w oszacowaniu zachodzi w środku przedziału
+z identyczności $uv=((u+v)^2-(u-v)^2)/4$ dla
+$u=x-x_j\ge0$, $v=x_{j+1}-x\ge0$ oraz $u+v=1/N$.
+Z \ref{ta:thm:korovkin-modulus-rate} wynika
+$\|L_Nf-f\|_\infty\le2\omega_K(f,1/(2N))$, a z
+\ref{ta:thm:korovkin-lipschitz-taylor} dla funkcji $C^2$
+otrzymujemy $\|L_N f-f\|_\infty\le\|f''\|_\infty/(8N^2)$.
+Dla $f(y)=y^2$ mamy $f''=2$, więc drugie oszacowanie
+jest równością w maksimum, gdyż $L_N e_2(x)-x^2=v_{L_N}(x)$
+z rozwinięcia $(y-x)^2$ i zachowywania funkcji afinicznych.
+\end{przyklad}
+
+\section{Konieczność hipotez}
+
+\begin{przyklad}[Pomijanie funkcji testowych na przedziale]
+\label{ta:ex:korovkin-missing-tests}
+Na $C([0,1])$ rozważmy trzy stałe ciągi operatorów
+(każdy wyraz ciągu jest tym samym operatorem):
+\[
+ \begin{split}
+ A f(x)&=(1-x)f(0)+x f(1),\\
+ B f(x)&=(1-x^2)f(0)+x^2 f(1),\\
+ C f(x)&=f(x)+f(0).
+ \end{split}
+\]
+Każdy z nich jest liniowy i dodatni, ponieważ współczynniki
+wartości funkcji w punktach i funkcji stałych są nieujemne
+na $[0,1]$. Dla $e_1(y)=y$, $e_2(y)=y^2$ mamy:
+\begin{itemize}
+\item $A1=1$ i $Ae_1=e_1$, lecz $Ae_2(x)=x$.
+  Błąd na $e_2$ wynosi $\max_{x\in[0,1]}(x-x^2)=1/4>0$.
+\item $B1=1$ i $Be_2=e_2$, lecz $Be_1(x)=x^2$,
+  z błędem $1/4$ na $e_1$.
+\item $Ce_1=e_1$ i $Ce_2=e_2$, lecz $C1=2$,
+  z błędem $1$ na $1$.
+\end{itemize}
+W pierwszych dwóch przypadkach maksimum $1/4$ wynika
+z rozłożenia $x-x^2=1/4-(x-1/2)^2$. Zatem żadnej z trzech
+funkcji testowych w \ref{ta:cor:korovkin-interval} nie można
+po prostu usunąć, zachowując twierdzenie dla wszystkich dodatnich
+operatorów liniowych.
+\end{przyklad}
+
+\begin{przyklad}[Zachowanie funkcji testowych bez dodatniości]
+\label{ta:ex:korovkin-not-positive}
+Niech $K=[0,1]$, dla $f\in C(K)$ określmy
+\[
+ \ell(f)=f(0)-3f(1/3)+3f(2/3)-f(1),\qquad
+ Tf=f+\ell(f)1.
+\]
+Funkcjonał $\ell$ jest liniowy i ograniczony, bo
+$|\ell(f)|\le8\|f\|_\infty$. Zatem $T$ jest operatorem
+liniowym ograniczonym na $C(K)$. Bezpośrednie obliczenia
+są następujące:
+\[
+ \ell(1)=1-3+3-1=0,\quad
+ \ell(e_1)=-1+2-1=0,\quad
+ \ell(e_2)=-1/3+4/3-1=0.
+\]
+Ciąg $L_n=T$ dla wszystkich $n$ zbiega więc do identyczności
+na funkcjach testowych. Ale dla $e_3(y)=y^3$ mamy
+$\ell(e_3)=-1/9+8/9-1=-2/9$, zatem
+$\|Te_3-e_3\|_\infty=2/9$ dla wszystkich wyrazów ciągu.
+Operator nie jest dodatni: funkcja
+$v(y)=\max(0,1-3|y-1/3|)$ jest nieujemna, ciągła,
+z wartościami $v(0)=v(2/3)=v(1)=0$, $v(1/3)=1$.
+Wobec tego $Tv(0)=\ell(v)=-3<0$.
+\end{przyklad}
+
+\paragraph{Powiązania i dalszy kierunek.}
+Dla funkcji zespolonych na $K$ dodatni operator rzeczywisty
+przedłuża się przez $L_{\mathbb C}(f+ig)=Lf+i Lg$ dla
+$f,g\in C(K;\mathbb R)$. Rozkład na część rzeczywistą i urojoną
+jest jednoznaczny, a norma supremum zespolonej różnicy jest
+co najwyżej sumą norm obu różnic rzeczywistych. Wobec tego
+każdy udowodniony wynik o zbieżności dla wszystkich funkcji
+rzeczywistych daje zbieżność dla funkcji zespolonych przez
+to przedłużenie. Nie zakładamy ogólnej dodatniości innych
+operatorów zespolonych. W następnym rozdziale wyprowadzimy
+ilościowe własności dodatnich operatorów Bernsteina oraz
+ostre twierdzenia o asymptotyce ich błędu; jakościowy dowód
+aproksymacji pozostaje w AM1-18. Dla średnich Fouriera
+na okręgu odpowiedni klasyczny dowód jest w
+\atlasref{HA-03::thm:dt-series-fejer}{HA-03}.

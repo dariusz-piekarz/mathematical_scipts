@@ -1,0 +1,429 @@
+% TA-17
+\chapter{Interpolacja funkcjami sklejanymi i zasada minimum energii}
+\chaptermark{Interpolacja kubiczna i minimum energii}
+\label{ta:ch:cubic-spline-interpolation}
+\providecommand{\atlasref}[2]{#2}
+
+Naturalna kubiczna funkcja sklejana jest interpolantem
+minimalizującym kwadrat normy drugiej pochodnej.
+Zadanie to różni się od statystycznego wygładzania
+z karą, w którym danych nie trzeba dokładnie interpolować
+(por. \atlasref{P4-35::thm:rp4-35-spline}{P4-35}).
+Zbadamy istnienie, jednoznaczność i oszacowania błędu
+dla trzech układów warunków brzegowych. Układ równań
+pojawi się wyłącznie jako narzędzie dowodu oszacowań,
+a metody jego numerycznego rozwiązywania pozostają w AN.
+
+\section{Trzy typy warunków brzegowych}
+
+\begin{definicja}[Kubiczna funkcja sklejana z warunkami brzegowymi]
+\label{ta:def:cubic-spline-boundary}
+Niech $a=x_0<x_1<\cdots<x_N=b$ dla $N\ge1$ i
+$h_i=x_{i+1}-x_i>0$ dla $0\le i<N$.
+Niech $y_i\in\mathbb R$ będą zadanymi wartościami.
+Przez kubiczną funkcję sklejaną rozumiemy funkcję
+$s\in C^2([a,b])$, która na każdej komórce
+$[x_i,x_{i+1}]$ jest wielomianem stopnia co najwyżej trzy.
+Wymagamy $s(x_i)=y_i$ dla wszystkich $i$.
+Rozpatrujemy trzy typy dodatkowych warunków:
+\begin{enumerate}
+\item naturalne: $s''(a)=s''(b)=0$;
+\item zadane pierwsze pochodne: $s'(a)=\alpha$,
+$s'(b)=\beta$, dla ustalonych $\alpha,\beta\in\mathbb R$;
+\item okresowe: $y_0=y_N$ i $s'(a)=s'(b)$,
+$s''(a)=s''(b)$.
+\end{enumerate}
+Do drugiego typu stosuje się także nazwę kompletnej
+interpolacji kubiczną funkcją sklejaną (ang. clamped).
+\end{definicja}
+
+\begin{lemat}[Ortogonalność drugich pochodnych]
+\label{ta:lem:cubic-spline-orthogonality}
+Niech $s$ będzie funkcją z jednym z wymienionych
+typów warunków brzegowych, a $v\in C^1([a,b])$
+niech ma absolutnie ciągłą pochodną $v'$,
+$v''\in L^2([a,b],\lambda_1)$ i
+$v(x_i)=0$ dla wszystkich węzłów.
+W drugim przypadku wymagamy $v'(a)=v'(b)=0$,
+w trzecim $v'(a)=v'(b)$; w pierwszym nie ma dodatkowego
+warunku na $v'$. Wtedy
+\[
+ \int_a^b s''(t)v''(t)\,\mathrm d\lambda_1(t)=0.
+\]
+\end{lemat}
+\begin{proof}
+Na komórce $[x_i,x_{i+1}]$ druga pochodna $s''$
+jest funkcją afiniczną, a trzecia ma stałą wartość $c_i$
+we wnętrzu. Z całkowania przez części dla funkcji
+absolutnie ciągłych,
+\[
+ \int_{x_i}^{x_{i+1}}s''(t)v''(t)\,\mathrm d\lambda_1(t)
+ =[s''v']_{x_i}^{x_{i+1}}-
+   c_i(v(x_{i+1})-v(x_i)).
+\]
+Drugi składnik znika z warunków jednorodnych
+w węzłach. Po zsumowaniu pierwszy teleskopuje
+dzięki ciągłości $s''$ i $v'$ w węzłach.
+Pozostaje $s''(b)v'(b)-s''(a)v'(a)$.
+Dla warunków naturalnych znika z $s''(a)=s''(b)=0$;
+dla zadanych pierwszych pochodnych z
+$v'(a)=v'(b)=0$; dla okresowych z równości obu drugich
+pochodnych $s$ i obu pierwszych pochodnych $v$.
+\end{proof}
+
+\begin{twierdzenie}[Istnienie i jednoznaczność trzech interpolantów kubicznych]
+\label{ta:thm:cubic-spline-existence}
+Dla wszystkich danych $y_i$ i każdego z trzech
+typów warunków \ref{ta:def:cubic-spline-boundary}
+(z $y_0=y_N$ przy warunkach okresowych) istnieje
+dokładnie jedna kubiczna funkcja sklejana spełniająca
+warunki interpolacji i warunki brzegowe.
+Zależy ona liniowo od danych, w tym od $\alpha,\beta$
+w drugim przypadku.
+\end{twierdzenie}
+\begin{proof}
+Przestrzeń wszystkich kubicznych funkcji sklejanych
+$C^2$ ma wymiar $4+(N-1)=N+3$ z
+\ref{ta:thm:spline-dimension}, ponieważ wszystkie
+węzły wewnętrzne mają krotność jeden i stopień wynosi trzy.
+Operator przypisujący $s$ jego $N+1$ wartości
+oraz dwie wielkości brzegowe jest liniowy
+z tej przestrzeni do $\mathbb R^{N+3}$.
+W trzecim przypadku te wielkości to
+$s'(b)-s'(a),s''(b)-s''(a)$;
+sam warunek $y_0=y_N$ jest warunkiem na dane.
+
+W każdym z trzech przypadków, jeżeli wszystkie
+współrzędne obrazu znikają, to $s(x_i)=0$
+dla wszystkich węzłów. Wtedy $v=s$ spełnia warunki
+\ref{ta:lem:cubic-spline-orthogonality}; otrzymujemy
+$\int_a^b|s''(t)|^2\,\mathrm d\lambda_1(t)=0$.
+Ciągłość drugiej pochodnej daje $s''=0$ na całym
+przedziale. Funkcja afiniczna $s$ ma dwa różne
+zera $a,b$, więc jest identycznie zerowa.
+Operator jest zatem iniektywny i z równości wymiarów
+surjektywny. Istnienie i jednoznaczność oraz
+liniowość operatora odwrotnego wynikają z algebry
+liniowej.
+\end{proof}
+
+\section{Zasada minimum energii i oszacowanie w normie energetycznej}
+
+\begin{twierdzenie}[Minimalizacja energii drugiej pochodnej]
+\label{ta:thm:cubic-spline-min-energy}
+Niech $s$ będzie interpolantem z
+\ref{ta:thm:cubic-spline-existence}.
+Rozważmy wszystkie rzeczywiste funkcje $g$ klasy
+$C^1([a,b])$ o absolutnie ciągłej pierwszej pochodnej,
+$g''\in L^2([a,b],\lambda_1)$, które mają wartości
+$g(x_i)=y_i$ we wszystkich węzłach. Dodatkowo:
+dla zadanych pierwszych pochodnych wymagamy
+$g'(a)=\alpha,g'(b)=\beta$, a dla okresowych
+$g'(a)=g'(b)$. W naturalnym przypadku brak dodatkowych
+warunków (nie wymagamy istnienia śladu $g''$ na brzegu).
+Wówczas $s$ jest dokładnie jednym minimalizatorem
+energii
+\[
+ \mathcal J(g)=\int_a^b |g''(t)|^2\,\mathrm d\lambda_1(t).
+\]
+Co więcej, zachodzi dokładna identyczność
+\[
+ \mathcal J(g)=\mathcal J(s)+\mathcal J(g-s).
+\]
+\end{twierdzenie}
+\begin{proof}
+Funkcja $s$ należy do zbioru dopuszczalnego,
+a $v=g-s$ spełnia hipotezy lematu
+\ref{ta:lem:cubic-spline-orthogonality}.
+Rozwijając kwadrat normy w $L^2$, mamy
+$\mathcal J(s+v)=\mathcal J(s)+
+2\int_a^b s''(t)v''(t)\,\mathrm d\lambda_1(t)+\mathcal J(v)$.
+Środkowy wyraz znika, co daje identyczność i minimalność.
+Jeżeli zachodzi równość energii, $v''=0$ prawie wszędzie.
+Z absolutnej ciągłości $v'$ jest stała, więc $v$ jest
+afiniczna, a ponieważ $v(a)=v(b)=0$, wynika $v=0$.
+\end{proof}
+
+\begin{lemat}[Funkcja zerująca się w końcach komórki]
+\label{ta:lem:spline-cell-error}
+Niech $u\in C^1([c,d])$, $u'$ absolutnie ciągła,
+$u(c)=u(d)=0$, $h=d-c>0$. Jeżeli $u''\in L^2([c,d])$,
+to
+\[
+ \|u'\|_{\infty,[c,d]}\le\sqrt h\,\|u''\|_{2,[c,d]},
+ \quad
+ \|u\|_{\infty,[c,d]}\le h^{3/2}\|u''\|_{2,[c,d]},
+ \quad
+ \|u\|_{2,[c,d]}\le h^2\|u''\|_{2,[c,d]}.
+\]
+Jeżeli ponadto $u''$ jest istotnie ograniczona, to
+\[
+ \|u'\|_{\infty,[c,d]}\le \frac h2\|u''\|_{\infty,[c,d]},
+ \qquad
+ |u(x)|\le \frac{(x-c)(d-x)}2\|u''\|_{\infty,[c,d]}.
+\]
+\end{lemat}
+\begin{proof}
+Z twierdzenia Rolle'a istnieje $\zeta\in(c,d)$
+z $u'(\zeta)=0$. Z Newtona--Leibniza i nierówności
+Cauchy'ego--Schwarza dla całki po odcinku między
+$\zeta$ i $x$ mamy
+$|u'(x)|\le\sqrt h\,\|u''\|_{2,[c,d]}$.
+Całkowanie od $c$ do $x$ daje drugie oszacowanie,
+a $\|u\|_2\le\sqrt h\,\|u\|_\infty$ trzecie.
+
+Dla ograniczonego $u''$ oznaczmy $M=\|u''\|_\infty$.
+Ponieważ $\int_c^d u'(t)\,\mathrm d\lambda_1(t)=0$,
+dla $x\in[c,d]$
+\[
+ |u'(x)|\le h^{-1}\int_c^d|u'(x)-u'(t)|
+        \,\mathrm d\lambda_1(t)
+ \le M\,\frac{(x-c)^2+(d-x)^2}{2h}\le Mh/2.
+\]
+Niech $w(x)=M(x-c)(d-x)/2$.
+Mamy $(w\pm u)''=-M\pm u''\le0$ prawie wszędzie.
+Absolutna ciągłość pochodnych oznacza, że
+pochodne $w\pm u$ są nierosnące, więc funkcje są
+wklęsłe (z monotoniczności średnich pochodnych
+na sąsiednich odcinkach).
+Obie mają zerowe wartości w końcach, więc
+$w\pm u\ge0$. Otrzymujemy $|u|\le w$.
+\end{proof}
+
+\begin{wniosek}[Błąd energetyczny i jednostajny dla funkcji z H2]
+\label{ta:cor:cubic-spline-energy-error}
+Niech $f$ ma regularność z
+\ref{ta:thm:cubic-spline-min-energy} i $s$ interpoluje $f$
+z odpowiadającymi warunkami naturalnymi, zadanymi
+pierwszymi pochodnymi $f'(a),f'(b)$ albo okresowymi
+(przy $f(a)=f(b),f'(a)=f'(b)$).
+Niech $h=\max_i h_i$. Wówczas
+\[
+ \|(f-s)''\|_2\le\|f''\|_2,\qquad
+ \|f-s\|_\infty\le h^{3/2}\|f''\|_2,\qquad
+ \|f'-s'\|_\infty\le\sqrt h\,\|f''\|_2.
+\]
+\end{wniosek}
+\begin{proof}
+Funkcja $f$ należy do zbioru dopuszczalnego
+w twierdzeniu o minimalnej energii. Identyczność
+energii daje $\|(f-s)''\|_2^2\le\|f''\|_2^2$.
+Dla $v=f-s$ stosujemy
+\ref{ta:lem:spline-cell-error} na każdej komórce,
+gdzie wartości w końcach znikają.
+Biorąc maksimum oszacowań lokalnych, używamy
+$h_i\le h$ i normy lokalnej $v''$ nie większej
+od normy globalnej. To daje dwie pozostałe nierówności.
+\end{proof}
+
+\section{Wielomianowe części i oszacowanie rzędu czwartego}
+
+\begin{lemat}[Ciągłość pochodnych a wartości drugiej pochodnej w węzłach]
+\label{ta:lem:cubic-spline-moments}
+Niech $M_i=s''(x_i)$ dla interpolantu kubicznego,
+a $d_i=(y_{i+1}-y_i)/h_i$.
+Jego część na $[x_i,x_{i+1}]$ jest równa
+\[
+ \begin{split}
+ s_i(x)&=\frac{M_i(x_{i+1}-x)^3+M_{i+1}(x-x_i)^3}{6h_i}\\
+ &\quad+\left(y_i-\frac{M_i h_i^2}{6}\right)
+                        \frac{x_{i+1}-x}{h_i}
+       +\left(y_{i+1}-\frac{M_{i+1}h_i^2}{6}\right)
+                        \frac{x-x_i}{h_i}.
+ \end{split}
+\]
+Dla $1\le i<N$ zachodzą równania
+\[
+ h_{i-1}M_{i-1}+2(h_{i-1}+h_i)M_i+h_iM_{i+1}
+                   =6(d_i-d_{i-1}).
+\]
+Przy naturalnych warunkach brzegowych $M_0=M_N=0$.
+Przy zadanych pierwszych pochodnych $\alpha,\beta$
+równania brzegowe mają postać
+\[
+ \begin{split}
+ 2h_0 M_0+h_0M_1&=6(d_0-\alpha),\\
+ h_{N-1}M_{N-1}+2h_{N-1}M_N&=6(\beta-d_{N-1}).
+ \end{split}
+\]
+W przypadku okresowym $M_N=M_0$ oraz
+\[
+ h_{N-1}M_{N-1}+2(h_{N-1}+h_0)M_0+h_0M_1
+                 =6(d_0-d_{N-1}).
+\]
+W ostatnim wzorze dla $N=1$ interpretujemy równanie
+z $M_1=M_0$.
+\end{lemat}
+\begin{proof}
+Druga pochodna części kubicznej jest afiniczna
+i interpoluje $M_i,M_{i+1}$, czyli
+$s_i''(x)=M_i(x_{i+1}-x)/h_i+M_{i+1}(x-x_i)/h_i$.
+Podany wzór realizuje tę drugą pochodną oraz
+obie wartości $y_i,y_{i+1}$, co sprawdza się
+różniczkując i podstawiając końce przedziału.
+Jeśli dwa wielomiany mają te same drugie pochodne,
+ich różnica jest afiniczna; wartości w końcach
+określają tę różnicę jednoznacznie, więc wzór jest
+konieczny. Różniczkowanie daje
+\[
+ \begin{split}
+ s_i'(x_i)&=d_i-h_i(2M_i+M_{i+1})/6,\\
+ s_i'(x_{i+1})&=d_i+h_i(M_i+2M_{i+1})/6 .
+ \end{split}
+\]
+Ciągłość pierwszej pochodnej oznacza
+$s_{i-1}'(x_i)=s_i'(x_i)$, skąd po pomnożeniu
+przez $6$ i przestawieniu wyrazów dostajemy
+równania wewnętrzne.
+W naturalnym przypadku warunki są definicyjne.
+W drugim przypadku podstawienie zadanych
+pochodnych w powyższych wzorach daje oba równania.
+W okresowym przypadku ciągłość drugiej pochodnej
+na okręgu daje $M_N=M_0$, a równość
+$s_{N-1}'(b)=s_0'(a)$ daje ostatnie równanie.
+\end{proof}
+
+\begin{twierdzenie}[Globalny błąd rzędu czwartego przy zgodnych warunkach brzegowych]
+\label{ta:thm:cubic-spline-fourth-order}
+Niech $f\in C^4([a,b];\mathbb R)$, $y_i=f(x_i)$
+oraz niech $s$ będzie interpolantem kubicznym.
+Przyjmijmy jeden z następujących zestawów założeń:
+\begin{enumerate}
+\item naturalne warunki brzegowe wraz z
+$f''(a)=f''(b)=0$;
+\item zadane pierwsze pochodne zgodne z
+$\alpha=f'(a)$, $\beta=f'(b)$;
+\item okresowe warunki brzegowe wraz z
+$f^{(k)}(a)=f^{(k)}(b)$ dla $k=0,1,2$.
+\end{enumerate}
+Niech $h=\max_i h_i$ i $K=\|f^{(4)}\|_{\infty,[a,b]}$.
+Wtedy
+\[
+ \|(s-f)''\|_\infty\le \tfrac12 h^2K,\qquad
+ \|(s-f)'\|_\infty\le \tfrac14 h^3K,\qquad
+ \|s-f\|_\infty\le \tfrac1{16} h^4K.
+\]
+Stałe nie wymagają dolnego ograniczenia stosunku długości
+najkrótszej i najdłuższej komórki.
+\end{twierdzenie}
+\begin{proof}
+Oznaczmy $F_i=f''(x_i)$.
+Na każdej komórce konstruujemy pomocniczy wielomian
+$Q_i$ według wzoru z \ref{ta:lem:cubic-spline-moments},
+zastępując $M_i,M_{i+1}$ przez $F_i,F_{i+1}$.
+Nie zakładamy, że części $Q_i$ sklejają się w sposób
+gładki. Ich drugie pochodne są dokładnie liniowymi
+interpolantami $f''$ na komórkach.
+Dla $w=Q_i''-f''$ mamy $w(x_i)=w(x_{i+1})=0$
+oraz $w''=-f^{(4)}$.
+Z drugiej części \ref{ta:lem:spline-cell-error}
+\[
+ \|Q_i''-f''\|_{\infty,[x_i,x_{i+1}]}\le h_i^2K/8.
+\]
+Mamy również $Q_i-f=0$ na obu końcach komórki,
+więc ten sam lemat użyty do $Q_i-f$ daje
+\[
+ \|Q_i'-f'\|_{\infty,[x_i,x_{i+1}]}\le h_i^3K/16 .
+\]
+
+Teraz porównujemy układ dla $M_i$ z tymi samymi
+wyrażeniami po podstawieniu $F_i$.
+Niech $\varepsilon_i=M_i-F_i$ i $E=\max_i|\varepsilon_i|$.
+W równaniu wewnętrznym reszta $\eta_i$ po podstawieniu
+$F_i$ jest (z formuł dla pochodnych) równa, z dokładnością
+do znaku, $6(Q_{i-1}'(x_i)-Q_i'(x_i))$.
+Ponieważ $f'$ jest ciągła w $x_i$, mamy
+$|\eta_i|\le(3/8)K(h_{i-1}^3+h_i^3)$.
+Po odjęciu równań dostajemy więc
+\[
+ |h_{i-1}\varepsilon_{i-1}
+         +2(h_{i-1}+h_i)\varepsilon_i+h_i\varepsilon_{i+1}|
+       \le \tfrac38 K(h_{i-1}^3+h_i^3).
+\]
+Dla warunków naturalnych $\varepsilon_0=\varepsilon_N=0$.
+Dla warunków zadanych pierwszych pochodnych
+reszta na lewym końcu jest co do modułu równa
+$6|Q_0'(a)-f'(a)|$ i analogicznie na prawym,
+czyli co najwyżej $(3/8)K h_0^3$
+oraz $(3/8)K h_{N-1}^3$.
+Dla warunków okresowych $\varepsilon_N=\varepsilon_0$,
+a w równaniu skrajnym reszta pochodzi z
+$6(Q_{N-1}'(b)-Q_0'(a))$, co daje co najwyżej
+$(3/8)K(h_{N-1}^3+h_0^3)$ z okresowości $f'$.
+
+Jeżeli $E=0$, nie ma nic do oszacowania.
+W przeciwnym razie wybieramy indeks $i$ realizujący
+maksimum. Jeśli jest wewnętrzny, z nierówności
+trójkąta po wyodrębnieniu składnika diagonalnego
+\[
+ 2(h_{i-1}+h_i)E
+   \le \tfrac38 K(h_{i-1}^3+h_i^3)+(h_{i-1}+h_i)E .
+\]
+Po odjęciu ostatniego składnika i podzieleniu
+przez $h_{i-1}+h_i>0$ mamy $E\le(3/8)Kh^2$.
+Jeśli indeks jest brzegowy, w naturalnym przypadku
+niemożliwe jest $E>0$; dla zadanych pierwszych pochodnych
+stosujemy ten sam rachunek z jednym $h_i$, a dla
+okresowych z $h_{N-1}+h_0$ i $\varepsilon_N=\varepsilon_0$.
+Nawet dla $N=1$ oszacowanie pozostaje ważne,
+bo pozostałe wyrazy są ograniczone przez $h_iE$,
+niezależnie od powtórzenia indeksu.
+Otrzymujemy zatem zawsze $E\le(3/8)Kh^2$.
+
+Na komórce $s_i''-Q_i''$ jest liniową interpolacją
+$\varepsilon_i,\varepsilon_{i+1}$, więc jej norma
+supremum nie przekracza $E$. Łącząc z pierwszym
+oszacowaniem w dowodzie, mamy
+$\|(s-f)''\|_\infty\le (3/8+1/8)Kh^2=Kh^2/2$.
+Funkcja $s-f$ ma zerowe wartości we wszystkich węzłach.
+Stosując drugą część \ref{ta:lem:spline-cell-error}
+dla każdej komórki, otrzymujemy normę pierwszej
+pochodnej co najwyżej $(h/2)(Kh^2/2)=Kh^3/4$
+i normę samej funkcji co najwyżej
+$(h^2/8)(Kh^2/2)=Kh^4/16$.
+To dowodzi wszystkich tez.
+\end{proof}
+
+\begin{przyklad}[Naturalny warunek brzegowy i strata rzędu]
+\label{ta:ex:cubic-spline-natural-boundary}
+Niech $f(x)=x^2$ na $[0,1]$ i weźmy podział jednostajny
+z pierwszą komórką $[0,h]$.
+Naturalny interpolant $s$ ma $s''(0)=0$,
+a $s''(h)=M_1$ dla pewnej liczby $M_1$.
+Z $s''$ afinicznej na komórce wynika
+$(f-s)''(x)=2-M_1x/h$. Ponieważ $f-s$ zeruje się
+w $0$ i $h$, całkując dwukrotnie i dobierając
+współczynnik liniowy otrzymujemy dla $0\le u\le1$
+\[
+ \frac{(f-s)(hu)}{h^2}=u^2-u+\frac{M_1}{6}(u-u^3).
+\]
+Wstawiając $u=1/3,2/3$ i biorąc pięć razy pierwszą
+wartość minus cztery razy drugą, otrzymujemy
+$-2/9$: współczynniki $M_1$ skracają się.
+Stąd
+\[
+ \|f-s\|_{\infty,[0,h]}\ge 2h^2/81.
+\]
+Mimo że $f$ jest całkowicie gładka i $f^{(4)}=0$,
+dla naturalnego interpolantu bez zgodności
+$f''(0)=f''(1)=0$ nie zachodzi globalne $O(h^4)$.
+
+Interpolant z zadanymi pochodnymi $f'(0),f'(1)$
+reprodukuje natomiast każdą funkcję wielomianową
+stopnia co najwyżej trzy, bo ta sama funkcja spełnia
+warunki interpolacji i jest kubiczną funkcją sklejaną.
+Jednoznaczność \ref{ta:thm:cubic-spline-existence}
+daje wtedy $s=f$.
+\end{przyklad}
+
+\section{Związek z wygładzaniem i dalsza aproksymacja}
+
+Warunki brzegowe występują w dowodzie zasady minimum
+energii w postaci zaniku wyrazów brzegowych.
+Statystyczna procedura wygładzania z parametrem
+regularyzacji ma inny zbiór dopuszczalny i inną
+funkcję celu; jej kanoniczny dowód znajduje się w
+\atlasref{P4-35::thm:rp4-35-spline}{P4-35}.
+Następnie przejdziemy do aproksymacji lokalnych,
+które nie wymagają rozwiązania globalnego problemu
+interpolacyjnego.
