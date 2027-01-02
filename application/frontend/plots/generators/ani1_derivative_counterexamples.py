@@ -52,4 +52,4 @@ txt(24,508,'n oznacza indeks kul Bₙ; położenia na osi nie są współrzędny
 add('</svg>')
 svg=''.join(parts)
 p=Path(__file__).resolve().parents[1]/'ani1_derivative_counterexamples.html'
-p.write_text('<!doctype html><html lang="pl"><meta charset="utf-8"><title>Kontrprzykłady do własności pochodnych rzeczywistych</title><style>body{margin:12px;background:white;font:15px system-ui}svg{width:100%;height:auto}</style><body>'+svg+'</body></html>\n')
+p.write_text('<!doctype html><html lang="pl"><meta charset="utf-8"><title>Kontrprzykłady do własności pochodnych rzeczywistych</title><style>body{margin:12px;background:white;font:15px system-ui}svg{width:100%;height:auto}</style><body>'+svg+'<p><b>A.</b> Wstawienie zera po każdej cyfrze zachowuje iniektywność, ale podwaja wartościowanie różnicy: |F(x)−F(y)|ₚ=|x−y|ₚ², więc pochodna ścisła jest zerowa.</p><p><b>B.</b> Na kuli Bₙ funkcji G norma ilorazu względem zera wynosi p¹⁻ⁿ, lecz dla pary xₙ=pⁿ i yₙ=pⁿ+p³ⁿ⁻¹ norma ilorazu wynosi pⁿ. Pierwsza dąży do zera, druga do nieskończoności.</p></body></html>\n')
