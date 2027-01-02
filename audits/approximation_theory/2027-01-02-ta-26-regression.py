@@ -47,4 +47,27 @@ for j in range(1,50):
     check(tau in (F(1,3),F(2,3)))
     check(h*tau*(1-tau)==2*h/9)
     check(sum(F(1,9*2**l) for l in range(j,60))+F(1,9*2**59)==F(1,9*2**(j-1)))
+# Sharp upper bound on the l1 ball and quasi-triangle for finite lists.
+for k in range(1,41):
+    for i in range(101):
+        a=F(i,100*k)
+        check(a*(1-k*a)<=F(1,4*k))
+for N in range(1,30):
+    a=[F((-1)**i*(i%3+1),i+1) for i in range(N)]
+    b=[F((-1)**(i//2)*(i%5+1),i+1) for i in range(N)]
+    sa=sorted(map(abs,a),reverse=True);sb=sorted(map(abs,b),reverse=True)
+    sc=sorted((abs(x+y) for x,y in zip(a,b)),reverse=True)
+    for k in range(1,(N+1)//2+1):
+        check(sc[2*k-2]<=sa[k-1]+sb[k-1])
+# Adaptive partition and regular dyadic partition: identical projection.
+t=F(1,3)
+def average(a,b):return max(F(0),min(t,b)-a)/(b-a)
+adaptive=[F(0),F(1,4),F(3,8),F(1,2),F(1)]
+regular=[F(j,8) for j in range(9)]
+for a,b in zip(regular,regular[1:]):
+    i=next(i for i in range(4) if adaptive[i]<=a<adaptive[i+1])
+    check(b<=adaptive[i+1])
+    check(average(a,b)==average(adaptive[i],adaptive[i+1]))
+check(average(F(1,4),F(3,8))==F(2,3))
+check(F(1,8)*F(2,3)*F(1,3)==F(1,36))
 print(f"TA-26: {n} exact assertions PASS")

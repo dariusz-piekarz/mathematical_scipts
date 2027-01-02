@@ -62,4 +62,13 @@ for k in range(3,30):
     eps=F(1,k); P=[F(0),F(0),3/eps**2,-2/eps**3]
     check(ev(P,eps)==1 and ev(P,eps,1)==0)
     check(abs(ev(P,F(1)))>=k*k)
+# Integrated monotone input used for the illustration.
+f=[F(0),F(4),-F(77,5),F(158,5),F(-32),F(64,5)]
+check(ev(f,F(0))==0 and ev(f,F(1))==1)
+check(ev(f,F(0),1)==ev(f,F(1),1)==4)
+check(ev(H,F(1,3))==F(5,9) and ev(H,F(2,3))==F(4,9))
+for i in range(121):
+    x=F(i,120)
+    check(ev(f,x,1)==4*(1-2*x)**4+F(6,5)*x*(1-x))
+    check(ev(H,x,1)==18*(x-F(1,3))*(x-F(2,3)))
 print(f"TA-14: {n} exact assertions PASS")

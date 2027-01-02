@@ -38,7 +38,7 @@ for r in range(2,7):
 for j in range(1,61):
     h=Q(j,60);check(diff(abs,-h,h,2)==2*h)
     for k in range(121-2*j):
-        x=-1+Q(k,60);check(abs(diff(abs,x,h,2))<=2*h)
+        x=-1+Q(k,60);check(diff(abs,x,h,2)==2*max(Q(0),h-abs(x+h)))
 for a,b in product(range(-30,31),repeat=2):
     aa,bb=Q(a,10),Q(b,10);check(max(abs(aa),abs(1-aa-bb),abs(1-aa+bb))>=Q(1,2))
 # Exact discrete analogue of cell averaging (Jensen for p=2).

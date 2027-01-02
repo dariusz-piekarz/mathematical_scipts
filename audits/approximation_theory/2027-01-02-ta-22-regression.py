@@ -37,4 +37,23 @@ for k in range(2,13):
 # Finite partial sums underlying the log-factor integral.
 for k in range(1,200):
     check(4*sum(F(1,(2*j+1)**2) for j in range(k))<8)
+# High-precision check of every coordinate using the quotient product,
+# independently of the direct two products used to draw the curves.
+import re, mpmath as mp
+from pathlib import Path
+ch=next((Path(__file__).resolve().parents[2]/'chapters/pl/approximation_theory').glob('22-*.tex'))
+fig=ch.read_text().split(r'\begin{figure}')[-1]
+curves=re.findall(r'plot coordinates \{([^}]+)\}',fig)
+check(len(curves)==2)
+mp.mp.dps=60
+numeric=0
+for curve,d in zip(curves,(4,16)):
+    pts=re.findall(r'\((-?\d+\.\d+),(-?\d+\.\d+)\)',curve)
+    check(len(pts)==121)
+    for xs,ys in pts:
+        x=abs(mp.mpf(xs)); ratio=mp.fprod((mp.exp(-mp.mpf(k)/mp.sqrt(d))-x)/(mp.exp(-mp.mpf(k)/mp.sqrt(d))+x) for k in range(1,d))
+        value=x*(1-ratio)/(1+ratio)
+        assert abs(mp.mpf(ys)-value)<=mp.mpf('0.0000005')
+        numeric+=1
 print(f"TA-22: {n} exact assertions PASS")
+print(f"TA-22: {numeric} high-precision figure coordinate checks PASS")

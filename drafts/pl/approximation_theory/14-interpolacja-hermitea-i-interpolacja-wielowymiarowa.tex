@@ -12,7 +12,9 @@ i \atlasref{AM2-12::ma2:thm:approx-newton}{postać Newtona}.
 Tutaj dopuszczamy warunki na pochodne, a następnie
 węzły w więcej niż jednym wymiarze.
 Nie należy mylić wielomianu interpolacyjnego Hermite'a
-z rodziną wielomianów ortogonalnych Hermite'a.
+z rodziną wielomianów ortogonalnych Hermite'a. W rozdziale
+rozważamy funkcje i dane rzeczywiste; na końcu oszacowania
+iloczynowego wskażemy także wersję zespoloną.
 
 \section{Węzły z krotnościami i reszta interpolacyjna}
 
@@ -105,7 +107,8 @@ z AM2-12.
 
 \begin{lemat}[Twierdzenie Rolle'a z krotnościami]
 \label{ta:lem:hermite-rolle}
-Niech $g\in C^{M}(I)$ ma zera w różnych punktach
+Niech $M\ge1$ będzie całkowite i $g\in C^{M}(I;\mathbb R)$
+ma zera w różnych punktach
 $y_1<\cdots<y_l$ przedziału o zadanych krotnościach
 co najmniej $r_i\ge1$, w znaczeniu
 $g^{(k)}(y_i)=0$ dla $0\le k<r_i$,
@@ -293,8 +296,42 @@ $\int_0^1f'(x)\,\mathrm d\lambda_1(x)=4/5+1/5=1$.
 Definiując $f(x)=\int_0^x f'(y)\,\mathrm d\lambda_1(y)$
 otrzymujemy zadane wartości. Zatem dodatnie dane
 pochodnych w węzłach nie wystarczają do zachowania
-monotoniczności w całym przedziale.
+monotoniczności w całym przedziale. Dokładniej,
+$H'(x)=18(x-1/3)(x-2/3)$, więc $H$ jest ściśle
+malejący na $(1/3,2/3)$, z $H(1/3)=5/9$ i $H(2/3)=4/9$.
 \end{przyklad}
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[x=8.5cm,y=4cm,font=\small]
+ \fill[gray!18] (.333333,0) rectangle (.666667,1);
+ \draw[->] (-.035,0)--(1.075,0) node[right] {$x$};
+ \draw[->] (0,-.045)--(0,1.14) node[above] {wartość};
+ \foreach \x/\lab in {.333333/{1/3},.666667/{2/3},1/1}
+  {\draw (\x,.012)--(\x,-.012) node[below] {$\lab$};}
+ \draw (.008,1)--(-.008,1) node[left] {$1$};
+ \node[below left] at (0,0) {$0$};
+ \draw[blue!65!black,very thick,domain=0:1,samples=100]
+  plot (\x,{4*\x-77*\x*\x/5+158*\x*\x*\x/5-32*\x*\x*\x*\x+64*\x*\x*\x*\x*\x/5});
+ \draw[orange!90!black,thick,dashed,domain=0:1,samples=100]
+  plot (\x,{6*\x*\x*\x-9*\x*\x+4*\x});
+ \fill[orange!90!black] (.333333,.555556) circle (1.4pt);
+ \fill[orange!90!black] (.666667,.444444) circle (1.4pt);
+ \begin{scope}[shift={(.08,.94)},x=1cm,y=1cm]
+  \draw[blue!65!black,very thick] (0,0)--(.44,0);
+  \node[right] at (.48,0) {$f$};
+  \draw[orange!90!black,thick,dashed] (0,-.30)--(.44,-.30);
+  \node[right] at (.48,-.30) {$H$};
+ \end{scope}
+\end{tikzpicture}
+\caption{Funkcja niemalejąca $f$ i jej interpolant
+Hermite'a $H$ z tymi samymi wartościami i pochodnymi na
+końcach. Na zaznaczonym przedziale $[1/3,2/3]$ interpolant
+maleje. Zgodność pochodnych w węzłach nie daje
+monotoniczności między węzłami.}
+\label{ta:fig:hermite-monotonicity}
+\end{figure}
+
 
 \section{Interpolacja na siatkach iloczynowych}
 
@@ -316,7 +353,8 @@ bazie $V$ ma niezerowy wyznacznik.
 \label{ta:thm:tensor-interpolation}
 Niech $K=I_1\times\cdots\times I_d$, gdzie $I_j$
 są niepustymi przedziałami domkniętymi dodatniej długości.
-Dla każdego $j$ wybieramy $n_j+1$ różnych węzłów
+Dla każdego $j$ niech $n_j\ge0$ będzie całkowite; wybieramy
+$n_j+1$ różnych węzłów
 $x_{j,k}\in I_j$, $0\le k\le n_j$.
 Niech $V$ będzie przestrzenią wielomianów stopnia
 co najwyżej $n_j$ w zmiennej $x_j$ (warunki niezależne
@@ -399,8 +437,15 @@ Bierzemy normy i używamy ograniczeń operatorowych.
 Dla drugiej tezy stosujemy jednowymiarową resztę
 z \atlasref{AM2-12::ma2:thm:approx-interpolation-remainder}{AM2-12}
 do każdego włókna w zmiennej $j$, gdzie pozostałe
-współrzędne są ustalone. Supremum po włóknach daje
-oszacowanie.
+współrzędne są ustalone. Supremum względem pozostałych współrzędnych daje
+oszacowanie. To samo oszacowanie normy błędu obowiązuje
+dla funkcji zespolonej: w ustalonym punkcie $x\in K$
+wybieramy $\zeta\in\mathbb C$, $|\zeta|=1$, takie, że
+$\zeta(f(x)-L_jf(x))=|f(x)-L_jf(x)|$. Interpolacja ma
+rzeczywiste funkcje kardynalne, więc stosujemy rzeczywiste
+oszacowanie do $\operatorname{Re}(\zeta f)$ i używamy
+$|\partial_j^{n_j+1}\operatorname{Re}(\zeta f)|
+\le|\partial_j^{n_j+1}f|$. Bierzemy supremum względem $x$.
 \end{proof}
 
 \section{Siatki sympleksowe i przeszkoda wielowymiarowa}

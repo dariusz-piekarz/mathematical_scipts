@@ -45,4 +45,26 @@ for m in range(1,13):
     for j in range(-40,41):
         v=poly.eval(sp.Rational(j,40));check(0<=v<=1)
     if m==2:check(sp.expand(poly.as_expr()-(1+x)**2/4)==0)
+# Figure: algebraic ordinates checked by Chebyshev recurrence over Q,
+# trigonometric ordinates independently checked with 50-digit arithmetic.
+from pathlib import Path
+import re, mpmath as mp
+chapter=next((Path(__file__).resolve().parents[2]/'chapters/pl/approximation_theory').glob('07-*.tex'))
+curves=re.findall(r'plot coordinates \{([^}]+)\}',chapter.read_text().split(r'\begin{figure}')[-1])
+check(len(curves)==2)
+pattern=r'\((\d+\.\d+),(\d+\.\d+)\)'
+for us,ys in re.findall(pattern,curves[1]):
+    u,y=Q(us),Q(ys);xx=1-u
+    t=[Q(1),xx]
+    for j in range(1,7):t.append(2*xx*t[j]-t[j-1])
+    val=(Q(8,64)+sum(Q(2*(8-j),64)*t[j] for j in range(1,8)))**2
+    check(abs(y-val)<=Q(1,2000000))
+mp.mp.dps=50
+numeric=0
+for us,ys in re.findall(pattern,curves[0]):
+    u,y=mp.mpf(us),mp.mpf(ys)
+    val=mp.mpf(1) if u==0 else (mp.sin(4*u)/(8*mp.sin(u/2)))**4
+    assert abs(y-val)<=mp.mpf('0.0000005')
+    numeric+=1
 print(f'TA-07: {checks} exact assertions PASS')
+print(f'TA-07: {numeric} high-precision figure coordinate checks PASS')

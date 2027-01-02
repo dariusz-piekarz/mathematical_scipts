@@ -43,4 +43,32 @@ for n in range(1,11):
     for i in range(1001):
         x=Q(i,10);rho=1+x*x
         check((rho+x/n)/rho<=1+Q(2,n));check((rho+x*(1+x)/n)/rho<=1+Q(2,n))
+# Step-function illustration: exact coefficients from the defining
+# integrals, reflection identity, midpoint and all plotted ordinates.
+from pathlib import Path
+import re
+def step_coeffs(n, kind):
+    if kind=='K':
+        return [(n+1)*max(Q(0),min(Q(1,2),Q(k+1,n+1))-Q(k,n+1)) for k in range(n+1)]
+    return [(n+1)*comb(n,k)*sum(Q((-1)**j*comb(n-k,j),(k+j+1)*2**(k+j+1)) for j in range(n-k+1)) for k in range(n+1)]
+def step_value(a,x):
+    n=len(a)-1
+    return sum(c*comb(n,k)*x**k*(1-x)**(n-k) for k,c in enumerate(a))
+for n in range(1,21):
+    for kind in ('K','D'):
+        a=step_coeffs(n,kind)
+        for k in range(n+1):check(0<=a[k]<=1 and a[k]+a[n-k]==1)
+        check(step_value(a,Q(1,2))==Q(1,2))
+chapter=next((Path(__file__).resolve().parents[2]/'chapters/pl/approximation_theory').glob('05-*.tex'))
+fig=chapter.read_text().split(r'\begin{figure}')[-1]
+curves=re.findall(r'plot coordinates \{([^}]+)\}',fig)
+check(len(curves)==3)
+for curve,(n,kind) in zip(curves,((16,'K'),(16,'D'),(4,'D'))):
+    a=step_coeffs(n,kind)
+    pts=re.findall(r'\((\d+\.\d+),(\d+\.\d+)\)',curve)
+    check(len(pts)==81)
+    for i,(xs,ys) in enumerate(pts):
+        x=Q(xs)
+        check(x==Q(i,80))
+        check(abs(Q(ys)-step_value(a,x))<=Q(1,2000000))
 print(f'TA-05: {checks} exact assertions PASS')

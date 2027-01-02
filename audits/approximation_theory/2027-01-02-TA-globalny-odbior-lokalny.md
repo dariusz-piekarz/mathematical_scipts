@@ -11,3 +11,5 @@
 - Pełny lokalny skład diagnostyczny ze zgodnym fontem Unicode: 152 strony, 27 rozdziałów w spisie (wprowadzenie + 26), log bez przepełnień, niezdefiniowanych odsyłaczy, powtórzonych miejsc docelowych, ostrzeżeń zakładek i brakujących znaków. Lokalny skład Tectonic nie jest zamiennikiem produkcyjnego pdfLaTeX z CI; środowisko lokalne nie posiada formatu pdflatex, próba uruchomienia wykazała brak instalacji. W produkcji zastosowana dedykowana bramka GitHub PDF. Poprawiono jedynie krótką nazwę w spisie treści TA-23 po lokalnym overfull, zachowując dowody, etykiety, pełny tytuł i aktualizując jego blob.
 
 Status: **materiał merytorycznie zakończony — oczekuje na centralny odbiór produkcyjny CI/PDF i rejestrów**.
+
+Uwaga archiwalna: liczby i bloby pierwszego odbioru zachowano w 2027-01-02-TA-pierwsza-globalna-macierz.json. Po drugim audycie bieżąca macierz jest osobnym, zaktualizowanym dokumentem.

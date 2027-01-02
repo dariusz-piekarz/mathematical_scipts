@@ -14,7 +14,14 @@ class TACompleteness(unittest.TestCase):
         rows={row['chapter']:row for row in g['chapters']}
         self.assertEqual(len(book['chapters']),27)
         self.assertEqual(set(rows),{f'TA-{i:02}' for i in range(1,27)})
-        self.assertEqual((g['proofs'],g['examples'],g['units'],g['references'],g['regressions']),(189,47,280,403,923539))
+        self.assertEqual((g['proofs'],g['examples'],g['units'],g['references'],g['regressions']),(189, 48, 281, 417, 935177))
+        self.assertEqual(g['review'],'second_skeptical_review')
+        self.assertEqual((g['figures'],g['numeric_regressions']),(20,413))
+        for key in ('proofs','examples','units','references'):
+            self.assertEqual(g[key],sum(r[key] for r in rows.values()))
+        self.assertEqual(g['regressions'],sum(r['regression'] for r in rows.values()))
+        self.assertEqual(g['numeric_regressions'],sum(r['numeric_regression'] for r in rows.values()))
+        self.assertEqual(g['figures'],sum((ROOT/p).read_text(encoding='utf-8').count(r'\begin{figure}') for p in book['chapters']))
         for i,p in enumerate(book['chapters']):
             with self.subTest(chapter=i):
                 f=ROOT/p; s=f.read_text(encoding='utf-8')
@@ -28,6 +35,7 @@ class TACompleteness(unittest.TestCase):
                     self.assertEqual(len(re.findall(r'\\chapter(?:\[[^]]*\])?\{',s)),1)
                     self.assertGreater(s.count(r'\begin{proof}'),0)
                     row=rows[f'TA-{i:02}']
+                    self.assertTrue((ROOT/row['second_review']).is_file())
                     self.assertEqual(row['blob'],blob)
                     self.assertEqual(row['proofs'],s.count(r'\begin{proof}'))
                     self.assertEqual(row['examples'],s.count(r'\begin{przyklad}'))

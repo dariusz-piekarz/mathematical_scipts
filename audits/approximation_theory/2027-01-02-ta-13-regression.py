@@ -70,4 +70,14 @@ for x in [F(0),F(1,4),F(3,4),F(1)]:
     P=F(3,2)*x*x-F(9,16)*x+F(1,32)
     check(x**3-P==T(3,2*x-1)/32)
     check(abs(x**3-P)==F(1,32))
+# Exact certificate and constrained optimum for monotone quadratic approximation.
+def L(f):return F(5,9)*f(F(0))+F(4,9)*f(F(1))-f(F(2,3))
+check(L(lambda x:1)==0);check(L(lambda x:x*x)==0)
+check(L(lambda x:x)==-F(2,9));check(L(lambda x:x**3)==F(4,27))
+for a,b,c in [(F(i,6),F(j,8),F(k,6)) for i in range(-4,5) for j in range(5) for k in range(-4,5)]:
+    check(L(lambda x:x**3-a-b*x-c*x*x)==F(4,27)+2*b/9)
+for i in range(301):
+    x=F(i,300); err=x**3-x*x+F(2,27)
+    check(abs(err)<=F(2,27))
+for x in [F(0),F(2,3),F(1)]:check(abs(x**3-x*x+F(2,27))==F(2,27))
 print(f"TA-13: {n} exact assertions PASS")

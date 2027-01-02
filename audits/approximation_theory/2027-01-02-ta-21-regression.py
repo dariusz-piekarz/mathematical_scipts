@@ -46,4 +46,23 @@ for zeta in [F(1),F(2),F(-3,2)]:
             if z==zeta:continue
             Taylor=-sum(z**k/zeta**(k+1) for k in range(m+1))
             check(1/(z-zeta)-Taylor==(z/zeta)**(m+1)/(z-zeta))
+# Exact zero of one-pole denominator and illustrative log coordinates.
+for m in range(1,51):
+    root=(1+F(1,factorial(m)))/(1+F(1,factorial(m+1)))
+    check(root-1==F(m,factorial(m+1)+1))
+from pathlib import Path
+import re, mpmath as mp
+ch=next((Path(__file__).resolve().parents[2]/'chapters/pl/approximation_theory').glob('21-*.tex'))
+fig=ch.read_text().split(r'\begin{figure}')[-1]
+coords=re.search(r'plot coordinates \{([^}]+)\}',fig).group(1)
+pts=re.findall(r'\((\d+),(-?\d+\.\d+)\)',coords)
+check(len(pts)==10)
+mp.mp.dps=50
+numeric=0
+for ms,ys in pts:
+    m=int(ms)
+    val=mp.log10(mp.mpf(m)/(factorial(m+1)+1))
+    assert abs(mp.mpf(ys)-val)<=mp.mpf('0.0000005')
+    numeric+=1
 print(f"TA-21: {n} exact assertions PASS")
+print(f"TA-21: {numeric} high-precision figure coordinate checks PASS")

@@ -54,4 +54,14 @@ for n in range(-800,801):
 # Algebraic equivalent of the Hilbert quotient tending to zero.
 for n in range(1,1001):
     t=Q(1,n);check((1+t*t)<(1+t)**2);check(t*t<=t)
+# Complexification of a real weighted L1 functional. Pythagorean
+# points give exact norms without relying on floating square roots.
+for a,b in product(range(-5,6),repeat=2):
+    for c,d in product([(-3,4,5),(0,0,0),(5,12,13),(8,-15,17)],repeat=2):
+        ca,cb=Q(a,5),Q(b,5)
+        bound=max(abs(ca),abs(cb))*(c[2]+2*d[2])
+        re=ca*c[0]+2*cb*d[0]
+        im=ca*c[1]+2*cb*d[1]
+        check(re*re+im*im<=bound*bound)
+        check(ca*(-c[1])+2*cb*(-d[1])==-im)
 print(f'TA-01: {checks} exact assertions PASS')

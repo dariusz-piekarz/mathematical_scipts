@@ -307,8 +307,8 @@ $1\le r\le n$ wielomian Bernsteina $B_nf$ z
  \frac{n!}{(n-r)!}
  \sum_{k=0}^{n-r}b_{n-r,k}(x)\Delta_{1/n}^r f(k/n).
 \]
-Tutaj $b_{m,k}$ to nieujemne wagi z tego rozdziału
-o indeksie $m$ z TA-04, a $\Delta_{1/n}^r$ jest zwykłą różnicą
+Tutaj $b_{m,k}$ to nieujemne wagi Bernsteina o indeksie $m$
+z TA-04 (w szczególności $b_{0,0}=1$), a $\Delta_{1/n}^r$ jest zwykłą różnicą
 przednią z \ref{ta:def:finite-difference-modulus}.
 \end{lemat}
 \begin{proof}
@@ -336,10 +336,11 @@ rzędu $r$. Indukcja daje wzór aż do $r=n$
 
 \begin{twierdzenie}[Aproksymacja zachowująca kształt przez operatory Bernsteina]
 \label{ta:thm:shape-bernstein}
-Dla $f\in C([0,1];\mathbb R)$ wielomiany Bernsteina
+Dla $n\ge1$ całkowitego i $f\in C([0,1];\mathbb R)$
+wielomiany Bernsteina
 zachowują niemalejący i nierosnący charakter funkcji;
 zachowują także wypukłość i wklęsłość.
-Jeżeli $r\le n$ i $\Delta_{1/n}^r f(k/n)\ge0$
+Jeżeli $1\le r\le n$ jest liczbą całkowitą i $\Delta_{1/n}^r f(k/n)\ge0$
 dla wszystkich dopuszczalnych $k$, to
 $(B_nf)^{(r)}\ge0$. Zachodzi ponadto
 \[
@@ -382,8 +383,8 @@ $\delta=n^{-1/2}$ czynnik co najwyżej $3/2$.
 
 \begin{twierdzenie}[Aproksymacja z nieujemną pochodną zadanego rzędu]
 \label{ta:thm:shape-integrated-approx}
-Niech $r\ge1$ będzie całkowite, $f\in C^r([0,1])$,
-$f^{(r)}\ge0$, a $n\ge r$.
+Niech $r\ge1$ będzie całkowite, $f\in C^r([0,1];\mathbb R)$,
+$f^{(r)}\ge0$, a $n\ge r$ będzie całkowite.
 Oznaczmy przez $e$ błąd najlepszej jednostajnej aproksymacji
 $f^{(r)}$ wielomianami stopnia co najwyżej $n-r$.
 Istnieje rzeczywisty wielomian $P$ stopnia co najwyżej $n$
@@ -470,7 +471,54 @@ niemalejące przybliżenie stopnia co najwyżej $2$.
 Gdyby miało błąd $1/32$, byłoby równe $P_*$ z jednoznaczności,
 co jest niemożliwe. Jego błąd jest więc ściśle większy,
 chociaż $f$ jest niemalejąca i wypukła.
+
+Można nawet obliczyć dokładny błąd z ograniczeniem.
+Dla $P(x)=a+bx+cx^2$ niemalejącego na $[0,1]$ mamy
+$b=P'(0)\ge0$. Definiujemy funkcjonał
+$L(g)=\tfrac59g(0)+\tfrac49g(1)-g(2/3)$.
+Z nierówności trójkąta $\|L\|\le2$, a bezpośrednio
+$L(1)=L(x^2)=0$, $L(x)=-2/9$, $L(x^3)=4/27$.
+W konsekwencji
+\[
+ 2\|f-P\|_\infty\ge |L(f-P)|
+ =4/27+2b/9\ge4/27.
+\]
+Wielomian $P_+(x)=x^2-2/27$ jest niemalejący i ma błąd
+$2/27$, ponieważ $x^3-x^2$ przyjmuje wartości z przedziału
+$[-4/27,0]$ (minimum w $x=2/3$, a zera w $0$ i $1$).
+Zatem najlepszy błąd kwadratowy z ograniczeniem
+monotoniczności wynosi dokładnie $2/27>1/32$.
 \end{przyklad}
+
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[x=8.5cm,y=22cm,font=\small]
+ \draw[->] (-.035,0)--(1.075,0) node[right] {$x$};
+ \draw[->] (0,-.093)--(0,.1) node[above] {błąd ze znakiem};
+ \draw[gray!65,dotted] (0,.074074)--(1,.074074);
+ \draw[gray!65,dotted] (0,-.074074)--(1,-.074074);
+ \node[left] at (0,.074074) {$2/27$};
+ \node[left] at (0,-.074074) {$-2/27$};
+ \draw[gray!65,dotted] (0,.03125)--(1,.03125);
+ \draw[gray!65,dotted] (0,-.03125)--(1,-.03125);
+ \node[left] at (0,.03125) {$1/32$};
+ \node[left] at (0,-.03125) {$-1/32$};
+ \draw[blue!65!black,very thick,domain=0:1,samples=100]
+  plot (\x,{\x*\x*\x-1.5*\x*\x+9*\x/16-1/32});
+ \draw[orange!90!black,very thick,dashed,domain=0:1,samples=100]
+  plot (\x,{\x*\x*\x-\x*\x+2/27});
+ \foreach \x/\lab in {.25/{1/4},.666667/{2/3},1/1}
+  {\draw (\x,.002)--(\x,-.002) node[below] {$\lab$};}
+ \node[below left] at (0,0) {$0$};
+\end{tikzpicture}
+\caption{Reszty najlepszej aproksymacji $x^3$ wielomianami
+stopnia co najwyżej dwa: linia ciągła to $f-P_*$ bez
+ograniczeń, a przerywana $f-P_+$ przy wymaganiu
+monotoniczności. Dokładne normy supremum wynoszą
+odpowiednio $1/32$ oraz $2/27$.}
+\label{ta:fig:shape-strict-error}
+\end{figure}
 
 \section{Zakres i literatura}
 

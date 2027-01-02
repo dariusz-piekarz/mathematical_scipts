@@ -201,7 +201,12 @@ Niech $h=\max_i h_i$. Wówczas
 \[
  \|(f-s)''\|_2\le\|f''\|_2,\qquad
  \|f-s\|_\infty\le h^{3/2}\|f''\|_2,\qquad
- \|f'-s'\|_\infty\le\sqrt h\,\|f''\|_2.
+ \|f'-s'\|_\infty\le\sqrt h\,\|f''\|_2,
+\]
+a także
+\[
+ \|f-s\|_2\le h^2\|f''\|_2,\qquad
+ \|f'-s'\|_2\le h\|f''\|_2.
 \]
 \end{wniosek}
 \begin{proof}
@@ -213,7 +218,15 @@ Dla $v=f-s$ stosujemy
 gdzie wartości w końcach znikają.
 Biorąc maksimum oszacowań lokalnych, używamy
 $h_i\le h$ i normy lokalnej $v''$ nie większej
-od normy globalnej. To daje dwie pozostałe nierówności.
+od normy globalnej. Daje to oba oszacowania jednostajne.
+Trzecie oszacowanie z lematu na komórce daje
+$\|v\|_{2,[x_i,x_{i+1}]}\le h_i^2\|v''\|_{2,[x_i,x_{i+1}]}$,
+a mnożąc lokalne oszacowanie supremum $v'$ przez $\sqrt{h_i}$,
+otrzymujemy $\|v'\|_{2,[x_i,x_{i+1}]}\le
+h_i\|v''\|_{2,[x_i,x_{i+1}]}$.
+Podnosimy do kwadratu, sumujemy po komórkach (węzły
+mają miarę zero) i stosujemy $h_i\le h$ oraz
+$\|v''\|_2\le\|f''\|_2$.
 \end{proof}
 
 \section{Wielomianowe części i oszacowanie rzędu czwartego}
@@ -384,6 +397,29 @@ $(h^2/8)(Kh^2/2)=Kh^4/16$.
 To dowodzi wszystkich tez.
 \end{proof}
 
+\begin{figure}[!htbp]
+\centering
+\begin{tikzpicture}[x=8.5cm,y=1cm,font=\small]
+ \draw[->] (-.035,0)--(1.075,0) node[right] {$x$};
+ \draw[->] (0,-.045)--(0,3.55) node[above] {druga pochodna};
+ \foreach \x/\lab in {.5/{1/2},1/1}
+  {\draw (\x,.07)--(\x,-.07) node[below] {$\lab$};}
+ \node[below left] at (0,0) {$0$};
+ \draw[gray,dotted] (0,3)--(.5,3)--(.5,0);
+ \node[left] at (0,3) {$3$};
+ \node[left] at (0,2) {$2$};
+ \draw[blue!65!black,very thick] (0,2)--(1,2);
+ \draw[orange!90!black,very thick,dashed] (0,0)--(.5,3)--(1,0);
+ \fill[orange!90!black] (.5,3) circle (1.5pt);
+\end{tikzpicture}
+\caption{Dwie komórki dla funkcji $f(x)=x^2$. Linia ciągła to
+$f''$ i druga pochodna interpolantu ze zgodnymi zadanymi
+pierwszymi pochodnymi, linia przerywana to druga pochodna
+naturalnej funkcji sklejanej. Warunki naturalne narzucają
+zera w końcach mimo stałej niezerowej drugiej pochodnej $f$.}
+\label{ta:fig:spline-boundary-mismatch}
+\end{figure}
+
 \begin{przyklad}[Naturalny warunek brzegowy i strata rzędu]
 \label{ta:ex:cubic-spline-natural-boundary}
 Niech $f(x)=x^2$ na $[0,1]$ i weźmy podział jednostajny
@@ -413,8 +449,18 @@ reprodukuje natomiast każdą funkcję wielomianową
 stopnia co najwyżej trzy, bo ta sama funkcja spełnia
 warunki interpolacji i jest kubiczną funkcją sklejaną.
 Jednoznaczność \ref{ta:thm:cubic-spline-existence}
-daje wtedy $s=f$.
+daje wtedy $s=f$. Dla przykładu $f(x)=x^2$ i dwóch komórek
+o długości $1/2$ naturalne warunki narzucają $M_0=M_2=0$.
+Wewnętrzne równanie z \ref{ta:lem:cubic-spline-moments}
+ma prawą stronę $6(3/2-1/2)=6$, a lewą stronę $2M_1$,
+zatem $M_1=3$. Naturalna druga pochodna jest ciągłą
+funkcją odcinkowo afiniczną z wartościami $0,3,0$,
+podczas gdy przy zgodnych zadanych pierwszych
+pochodnych wynosi wszędzie $2$.
 \end{przyklad}
+
+
+
 
 \section{Związek z wygładzaniem i dalsza aproksymacja}
 
