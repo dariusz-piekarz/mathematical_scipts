@@ -1,0 +1,3 @@
+# ANI3-19 — ponowny audyt dowodowy i językowy
+
+Blob d064d4466e835aed2f2f014bf67bf59d35eac319; 13 dowodów, 3 przykłady. Sprawdzono półnormy, produkty, granice odwrotne, gęstość projekcji, operator różnic, dokładność, ilorazy i przykłady. Uzupełniono pełny dowód surjektywności i ścisłości operatora różnic przy algebraicznym warunku stabilizacji obrazów Mittaga-Lefflera, bez założenia ich domkniętości. Rozszerzono twierdzenie o dokładności granicy odwrotnej na tę hipotezę. 134432 dokładnych kontroli PASS; kanon i kopia identyczne; wszystkie osiem stron diagnostycznych sprawdzonych wizualnie bez przepełnień i brakujących znaków.

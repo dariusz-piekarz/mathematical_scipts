@@ -1,0 +1,3 @@
+# ANI3-31 — ponowny audyt dowodowy i językowy
+
+Blob ca0bc4f277cdf45baa645ef18c12b73389c22b26; 15 dowodów, 3 przykłady. Sprawdzono domkniętość obrazu, dokładny ciąg indeksów, małe i aproksymowalne perturbacje, podnoszenia, parametryksy i twierdzenie Atkinsona. Dodano pełny dowód ogólnego wzoru na indeks operatora sprzężonego z dokładną poprawką równą wymiarowi przecięcia jądra operatora ze wspólnym jądrem ciągłych funkcjonałów; dowiedziono także rozszczepienia operatora sprzężonego i dokładnego kryterium rozszczepienia operatora pierwotnego. Poprawiono maskujące nazwiska. 11664 dokładnych kontroli PASS; kanon i kopia identyczne; wszystkie dziewięć stron diagnostycznych sprawdzonych wizualnie bez przepełnień i brakujących znaków.

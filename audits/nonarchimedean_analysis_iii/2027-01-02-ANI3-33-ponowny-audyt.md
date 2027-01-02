@@ -1,0 +1,3 @@
+# ANI3-33 — ponowny audyt dowodowy i językowy
+
+Blob 176bfe0aef40435b7278b3ddfeac6bbb4d6a96b0; 16 dowodów, 2 przykłady. Sprawdzono normowanie jednostki, algebrę operatorów, unitizację, szereg Neumanna, ilorazy, maksymalne ideały, radykał Jacobsona i moduły. Wzmocniono oszacowanie odwrotności do dokładnej równości norm przy małej perturbacji; dodano pełny dowód odbijania odwracalności i zachowania spektrum po przejściu do ilorazu przez domknięty ideał zawarty w radykale Jacobsona. 172441 dokładnych kontroli PASS; kanon i kopia identyczne; wszystkie siedem stron diagnostycznych sprawdzonych wizualnie bez przepełnień i brakujących znaków.

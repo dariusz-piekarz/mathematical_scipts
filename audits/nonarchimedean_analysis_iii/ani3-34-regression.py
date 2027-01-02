@@ -50,4 +50,10 @@ for d in range(2,12):
     A=tuple(tuple(Q(3)**(j+1) if i==j+1 else 0 for j in range(d)) for i in range(d))
     for n in range(1,d):check(norm(power(A,n))==Q(3)**(-n*(n+1)//2))
     check(norm(power(A,d))==0)
+# Commuting nilpotent perturbation preserves every scalar resolvent point.
+for x,y,t in product(vals,repeat=3):
+    A=((x,y),(0,x));B=((0,t),(0,0))
+    check(mul(A,B)==mul(B,A) and mul(B,B)==((0,0),(0,0)))
+    for l in vals:
+        check(det(sub(scale(I,l),A))==det(sub(scale(I,l),add(A,B))))
 print(f'{count} exact assertions PASS')

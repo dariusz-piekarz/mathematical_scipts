@@ -1,0 +1,3 @@
+# ANI3-37 — ponowny audyt dowodowy i językowy
+
+Blob 0763bc6061bf2abde31e1863c1479d990fea93e5; 16 dowodów, 6 przykładów. Zweryfikowano dziedziny, domkniętość, normy wykresowe, sprzężenia oraz rezolwenty. Dodano pełny dowód odwracalności operatora sprzężonego w punkcie rezolwenty bez warunku sferycznej zupełności ani gęstości dziedziny sprzężenia. Udowodniono zachowanie aproksymowalności rezolwenty i dokładny wzór spektralny z odpowiedniością przestrzeni własnych oraz skończonością widma w ograniczonych kulach. Poprawiono terminologię przestrzeni Hilberta i skrócono podsumowanie bez usuwania treści dowodowej. 128853 dokładnych kontroli PASS; kanon i kopia identyczne; osiem stron diagnostycznych sprawdzonych wizualnie bez przepełnień i brakujących znaków.

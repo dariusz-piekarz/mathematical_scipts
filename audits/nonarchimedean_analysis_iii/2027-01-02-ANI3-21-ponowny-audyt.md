@@ -1,0 +1,3 @@
+# ANI3-21 — ponowny audyt dowodowy i językowy
+
+Blob 6cfdddb89beea431ad6212a300c2eb9e870ac4c5; 16 dowodów, 2 przykłady. Sprawdzono beczkowość, półnormy półciągłe z dołu, zasadę jednostajnej ograniczoności, bornologiczność, modele dysków, rodziny operatorów i wspólną ciągłość odwzorowań biliniowych. Osłabiono hipotezę zupełności otaczającej przestrzeni dla modeli Banacha do zupełności ciągowej. Dodano pełny dowód ogólnej identyfikacji bornologizacji słabej topologii przestrzeni z normującą przestrzenią sprzężoną, wraz z brakiem beczkowości i bornologiczności. Usunięto angielski termin gauge. 250006 dokładnych kontroli PASS; kanon i kopia identyczne; wszystkie osiem stron diagnostycznych sprawdzonych wizualnie bez przepełnień i brakujących znaków.

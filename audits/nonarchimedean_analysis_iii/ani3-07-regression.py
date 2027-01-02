@@ -49,4 +49,14 @@ for n in range(1,55):
     check(max(a3(Q(3)**n),a3(1))==1)
     check(a3(Q(3)**n*Q(1,3)**n)==1)
 
+# Quotient by the diagonal in each of finitely many coordinates,
+# lifting successively finer seminorm neighbourhoods.
+for n in range(1,7):
+    for change in product((0,1,2),repeat=n):
+        u=tuple(Q(3)**n*c for c in change)
+        v=tuple(Q(0) for _ in change)
+        check(tuple(a-b for a,b in zip(u,v))==u)
+        check(max(map(a3,u),default=Q(0))<=Q(1,3)**n)
+        for k in range(1,n+1):
+            check(max(map(a3,u[:k]),default=Q(0))<=Q(1,3)**k)
 print(f"ANI3-07: {count} exact assertions PASS")

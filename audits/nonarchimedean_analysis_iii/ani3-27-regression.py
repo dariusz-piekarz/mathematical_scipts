@@ -40,4 +40,10 @@ for n in range(2,31):
     for k in range(1,n):
         P=diag(tuple(int(i<k) for i in range(n)))
         check(norm(sub(S,mul(P,S)))==Q(3)**(-k))
+# Direct compactoid tensor error bound for individually approximated factors.
+for A,B in product(mats[::5],repeat=2):
+    P=diag((1,0))
+    A0=mul(P,A); B0=mul(P,B)
+    error=norm(sub(tensor(A,B),tensor(A0,B0)))
+    check(error<=max(norm(sub(A,A0))*norm(B),norm(A0)*norm(sub(B,B0))))
 print(f'{count} exact assertions PASS')

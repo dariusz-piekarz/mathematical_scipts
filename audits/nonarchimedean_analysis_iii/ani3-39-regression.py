@@ -67,4 +67,18 @@ for p in (2,3,5,7):
         e=min(i*i-n*i for i in range(1,3*m+1))
         check(e==-m*m)
         check(Q(p)**(-e)==Q(p)**(m*m))
+# Lucas' digit rule and additive representation coefficient law.
+from math import comb
+for p in (2,3,5,7,11):
+    for n in range(120):
+        for m in range(n+1):
+            a,b=n,m; c=1
+            while a or b:
+                ni,mi=a%p,b%p
+                c=c*(comb(ni,mi) if mi<=ni else 0)%p
+                a//=p;b//=p
+            check(comb(n,m)%p==c)
+    for k in range(1,8):
+        n=p**k
+        check(n-digitsum(n,p)==n-1)
 print(f'{count} exact assertions PASS')

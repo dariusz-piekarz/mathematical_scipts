@@ -58,4 +58,13 @@ for n in range(1,4):
         u=x+(0,)*(4-n)
         check(max(map(a3,u))==max(map(a3,x)))
         check(u[n:]==(0,)*(4-n))
+# Gauge of the enlarged finite coordinate lattice:
+# q_j(x)>=1 whereas q_j(y)<1 guarantees exact separation.
+for j in range(1,6):
+    for x,y in product(v,repeat=2):
+        q=lambda z: Q(3)**(-j)*a3(z)
+        x=Q(3)**(-j)*x
+        if q(x)>=1 and q(y)<1:check(q(x-y)==q(x))
+    for y in v:
+        if a3(y)<=1:check(Q(3)**(-j)*a3(y)<=Q(3)**(-j))
 print(f"ANI3-20: {count} exact assertions PASS")

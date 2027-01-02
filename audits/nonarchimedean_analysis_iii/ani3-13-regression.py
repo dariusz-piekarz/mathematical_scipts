@@ -56,4 +56,9 @@ for a,b,u,v in product(range(10),repeat=4):
     distance=tnorm(tuple(x-y for x,y in zip(p,q)))
     if a!=b:check(distance==1)
     else:check(distance<=Q(1,3))
+# Finite norm-bounded evaluation reconstruction: finite spanning tests suffice.
+for f,g,x in product(fs,fs,xs):
+    df=tuple(a-b for a,b in zip(f,g))
+    check(a3(ev(df,x))<=max(a3(x[j])*a3(df[j]) for j in range(2)))
+    if all(ev(df,e)==0 for e in ((1,0),(0,1))):check(f==g)
 print(f"ANI3-13: {count} exact assertions PASS")

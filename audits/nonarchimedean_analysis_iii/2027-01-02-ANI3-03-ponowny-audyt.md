@@ -1,0 +1,3 @@
+# ANI3-03 — ponowny audyt dowodowy i językowy
+
+Blob 9eb3c98ce817b5b2810b37fb9028f5bd8aa2d3e4; 11 dowodów, 3 przykłady. Sprawdzono konstrukcje podprzestrzeni, produktów, sum prostych, ilorazów, uzupełnień i ścisłości. Dodano pełny dowód równoważności zupełności sumy prostej i wszystkich jej czynników, dla dowolnych sieci i dowolnego zbioru indeksów, bez zakładania ograniczoności całej sieci Cauchy'ego; w szczególności wykazano skończoność nośnika granicy. 76852 dokładne kontrole PASS; kanon i kopia identyczne; osiem stron diagnostycznych sprawdzonych wizualnie bez przepełnień i brakujących znaków.

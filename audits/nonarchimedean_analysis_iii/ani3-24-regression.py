@@ -59,4 +59,15 @@ for n in range(1,31):
     for m in range(n):
         R=diag(tuple(t if j<m else 0 for j,t in enumerate(d)))
         check(matnorm(sub(D,R))==Q(3)**(-m-1))
+# Exact order statistic for arbitrary weighted, unsorted diagonal entries.
+from itertools import combinations
+for d in product(v,repeat=3):
+    for w in product((Q(1,2),Q(1),Q(3)),repeat=3):
+        vout=(Q(3),Q(1),Q(1,2))
+        costs=tuple(a3(z)*vi/wi for z,vi,wi in zip(d,vout,w))
+        for n in range(3):
+            b=max(min(costs[i] for i in J) for J in combinations(range(3),n+1))
+            F={i for i in range(3) if costs[i]>b}
+            check(len(F)<=n and max(costs[i] for i in range(3) if i not in F)==b)
+            check(min(max(costs[i] for i in range(3) if i not in J) for J in combinations(range(3),n))==b)
 print(f"ANI3-24: {count} exact assertions PASS")

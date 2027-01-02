@@ -61,4 +61,12 @@ for f,g in product(product(v,repeat=3),repeat=2):
     if any(f[i]==0 and g[i]!=0 for i in X):continue
     h=tuple(g[i]/f[i] if f[i] else 0 for i in X)
     check(tuple(a*b for a,b in zip(h,f))==g)
+# Best approximate restriction for a quotient of a finite model.
+for q in product(range(2),repeat=3):
+    for Y in [(0,1),(0,2),(1,2),tuple(X)]:
+        for h in product(v,repeat=len(Y)):
+            D=max(a3(h[i]-h[j]) for i,j in product(range(len(Y)),repeat=2) if q[Y[i]]==q[Y[j]])
+            g=tuple(next((h[i] for i,y in enumerate(Y) if q[y]==k),0) for k in range(2))
+            f=tuple(g[q[x]] for x in X)
+            check(norm(sub(h,tuple(f[y] for y in Y)))==D and norm(f)<=norm(h))
 print(f"ANI3-18: {count} exact assertions PASS")

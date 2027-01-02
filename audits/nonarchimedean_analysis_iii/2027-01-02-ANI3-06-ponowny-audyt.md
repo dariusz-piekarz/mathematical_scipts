@@ -1,0 +1,3 @@
+# ANI3-06 — ponowny audyt dowodowy i językowy
+
+Blob 0d28450b6f1210ab67916e0007347820eefbe805; 10 dowodów, 3 przykłady. Sprawdzono kryterium równociągłości, twierdzenie Baire'a, metrykę przeliczalnej rodziny półnorm, zasadę Banacha–Steinhausa, granice punktowe i ograniczenia dla sieci. Dodano pełny dowód rozszerzenia zbieżności punktowej z gęstego podzbioru przy równociągłości i zupełności przestrzeni docelowej oraz jednostajnej zbieżności na zbiorach całkowicie ograniczonych. 65495 dokładnych kontroli PASS; kanon i kopia identyczne; sześć stron diagnostycznych sprawdzonych wizualnie bez przepełnień i brakujących znaków.

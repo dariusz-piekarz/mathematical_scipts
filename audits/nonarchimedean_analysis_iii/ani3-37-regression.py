@@ -41,4 +41,13 @@ for n in range(1,80):
     x=Q(3)**n;lam=1/x
     check(a(x)==Q(3)**(-n) and lam*x==1)
     check(max(a(x),a(lam*x))==1)
+# Spectral map of a compact-resolvent diagonal model and adjoint inversion.
+for lam in product(v,repeat=3):
+    for mu0 in v:
+        if mu0 in lam:continue
+        r=tuple(1/(mu0-li) for li in lam)
+        check({mu0-1/nu for nu in r}==set(lam))
+        for f in (v[:3],v[2:]):
+            g=tuple(ri*fi for ri,fi in zip(r,f))
+            check(tuple((mu0-li)*gi for li,gi in zip(lam,g))==tuple(f))
 print(f'{count} exact assertions PASS')

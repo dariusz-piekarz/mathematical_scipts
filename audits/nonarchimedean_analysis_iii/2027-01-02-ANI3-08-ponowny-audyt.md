@@ -1,0 +1,3 @@
+# ANI3-08 — ponowny audyt dowodowy i językowy
+
+Blob 46728e09aa3e4c0b930f6a1b13228fe9e0e17251; 11 dowodów, 1 przykłady. Sprawdzono porządek kul i redukcję do przeliczalnego łańcucha, dyskretne i gęste grupy wartości, zupełność sferyczną produktu, najlepszą aproksymację, bazy ortogonalne i kontrprzykłady. Uogólniono konstrukcję nieproksyminalnej prostej w wymiarze dwa z C_p na każde zupełne niesferycznie zupełne ciało rangi jeden. Dodano pełny dowód równoważności sferycznej zupełności ciała, proksyminalności prostych w dwuwymiarowych przestrzeniach Banacha i istnienia w nich bazy ortogonalnej. 70672 dokładne kontrole PASS; kanon i kopia identyczne; sześć stron diagnostycznych sprawdzonych wizualnie bez przepełnień i brakujących znaków.

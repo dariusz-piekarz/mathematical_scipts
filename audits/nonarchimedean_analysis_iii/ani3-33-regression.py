@@ -55,4 +55,16 @@ def nrm(x):return max(map(a,x))
 for x,y in product(vals,repeat=2):
     check(nrm(star(x,y))<=nrm(x)*nrm(y))
     for z in vals[::5]:check(star(star(x,y),z)==star(x,star(y,z)))
+# Inverse norm locally constant under strictly small perturbations.
+for v in product((Q(0),Q(1),Q(3),Q(1,3)),repeat=4):
+    A=(v[:2],v[2:])
+    if det(A)==0:continue
+    ai=inverse(A)
+    h=Q(3)
+    while norm(ai)*a(h)>=1:h*=3
+    H=scale(I,h)
+    check(norm(inverse(add(A,H)))==norm(ai))
+# Invertibility of upper triangular matrices is reflected by diagonal quotient.
+for A in upper:
+    check((det(A)%3!=0)==all(A[i][i]%3!=0 for i in range(2)))
 print(f'{count} exact assertions PASS')

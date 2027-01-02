@@ -62,4 +62,14 @@ for n in range(1,100):
     check(tail>1 and tail<1+Q(1,n))
     for j in range(n+1,n+12):
         check(1<1+Q(1,j)<=tail)
+# Best approximation onto arbitrary one-dimensional subspace of
+# a weighted orthogonal two-dimensional model.
+def norm(x):return max(wi*a3(t) for wi,t in zip(w,x))
+for x,y in product(xs,repeat=2):
+    if not norm(x):continue
+    j=max(range(2),key=lambda j:w[j]*a3(x[j]))
+    c=y[j]/x[j]
+    err=tuple(t-c*u for t,u in zip(y,x))
+    for t in vals:
+        check(norm(err)<=norm(tuple(v-t*u for v,u in zip(err,x))))
 print(f"ANI3-08: {count} exact assertions PASS")

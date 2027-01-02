@@ -55,4 +55,26 @@ for a,b,c,e in product(range(-2,3),repeat=4):
     A=gsub(gsub(quad(gadd(x,y)),quad(x)),quad(y))
     B=gsub(gsub(quad(gadd(x,gm(i,y))),quad(x)),quad(y))
     check(gsub(B,gm(i,A))==gm(gsub(conj(i),i),gm(x,conj(y))))
+# Riccati block lifting: exact finite scalar models of the contraction
+# (the estimates here do not require a formally real residue field).
+for a,h0,c,x,y in product((Q(0),Q(3),Q(-3)),repeat=5):
+    A=1+a; H=h0; B=C=c
+    def phi(t):return (t*(A-1)-C+t*B*t)/(H-1)
+    check(abs3(phi(x))<=Q(1,3))
+    check(abs3(phi(x)-phi(y))<=Q(1,3)*abs3(x-y))
+    # Residual of the graph invariance equation.
+    check(C+H*x-x*(A+B*x)==(H-1)*(x-phi(x)))
+    x1=phi(x)
+    check(abs3(x1-phi(x1))<=Q(1,3)*abs3(x-phi(x)))
+# Orthogonal conjugation over Q, exact spectral rank truncations.
+for r in range(-4,5):
+    t=Q(r,5); u=(1-t*t)/(1+t*t); v=2*t/(1+t*t)
+    U=((u,-v),(v,u))
+    check(u*u+v*v==1)
+    for l,m in product((-9,-3,-1,0,1,3,9),repeat=2):
+        A=tuple(tuple(l*U[i][0]*U[j][0]+m*U[i][1]*U[j][1] for j in range(2)) for i in range(2))
+        for k,eig in enumerate((l,m)):
+            vec=tuple(U[i][k] for i in range(2))
+            check(mv(A,vec)==mul(eig,vec))
+        check(A[0][1]==A[1][0])
 print(f'{count} exact assertions PASS')

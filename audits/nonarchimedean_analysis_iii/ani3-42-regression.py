@@ -39,4 +39,14 @@ for d in (Q(1,2),Q(1,3),Q(1,7)):
         check(x-d**n*x==1)
         if prev is not None:check(x<prev)
         prev=x
+# Exact finite truncation error and monotone row sums.
+for a in product(v,repeat=4):
+    for d in range(4):
+        b=sum(abs(x) for x in a[d:])
+        for k in range(d,4):
+            check(b>=abs(a[k]))
+        x=tuple(0 if k<d else sgn(a[k]) for k in range(4))
+        check(dot(a,x)==b)
+    for k in range(4):
+        check(sum(abs(x) for x in a[:k+1])==sum(abs(x) for x in a[:k])+abs(a[k]))
 print(f'{count} exact assertions PASS')

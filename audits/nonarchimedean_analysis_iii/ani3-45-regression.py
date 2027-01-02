@@ -42,4 +42,13 @@ for a,b in product(g[::7],repeat=2):
     A={x for x in grid if x<a};B={x for x in grid if x<b}
     check(A&B=={x for x in grid if x<min(a,b)})
     for x in grid:check((x+1<a+1)==(x<a))
+# Equivalence bounds for triangular linear changes on the lexicographic value group.
+for a,x,y in product(m,repeat=3):
+    ax=mul(a,y);z=add(x,ax)
+    check(add(z,neg(ax))==x)
+    if a and (x or y):
+        c=min((0,0),val(a))
+        vx=min(val(x),val(y));vz=min(val(z),val(y))
+        check(vz>=va(vx,c))
+        check(vx>=va(vz,c))
 print(f'{count} exact assertions PASS')

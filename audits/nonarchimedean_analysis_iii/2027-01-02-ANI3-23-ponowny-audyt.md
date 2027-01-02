@@ -1,0 +1,4 @@
+# ANI3-23 — ponowny audyt dowodowy i językowy
+
+Blob d7aac2c0cce1f2553263a1fadc8f298ec315c51e; 15 dowodów, 2 przykłady. Sprawdzono wszystkie implikacje dla c-zwartości, operacje modułowe, równoważność c-zwartości ograniczonej i zupełności compactoid, iniektywność modułu podzielnego oraz lemat o skończonych generatorach, oddzielanie i kryterium półrefleksywności. Dopisano pełny dowód półrefleksywności granic o przejściach kompaktowych w sensie wypukłym oraz refleksywności przy beczkowości stopni, wykorzystując nowe twierdzenie ANI3-20. Poprawiono iniektywny i zgodność gramatyczną. 272812 dokładnych kontroli PASS; kanon i kopia identyczne; wszystkie dziesięć stron diagnostycznych sprawdzonych wizualnie bez przepełnień i brakujących znaków.
+Końcowa korekta terminologii lub dokładnego właściciela odsyłacza: blob 25b321b69a6fb69f7c6d83602875bd5335471ab1; dowody i etykiety zachowane. Powtórzono lokalny skład i skan zmienionego źródła.

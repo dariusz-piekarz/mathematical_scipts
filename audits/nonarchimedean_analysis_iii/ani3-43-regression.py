@@ -33,4 +33,12 @@ for t in (Q(1,5),Q(1,7),Q(1,11)):
                 check(t**j!=t**(j+1) if (j:=m) else False)
     for n in range(1,40):
         check(sum(Q(1,j*(j+1)) for j in range(1,n+1))==1-Q(1,n+1))
+# Exact integral embedding bounds after taking p*r powers.
+for p,r in ((2,1),(3,1),(3,2),(4,1),(4,2),(4,3)):
+    for w in ((Q(1),Q(1),Q(1)),(Q(1,3),Q(1,2),Q(1,7))):
+        for f in product(v,repeat=3):
+            mass=sum(w);ap=sum(wi*x**p for wi,x in zip(w,f));ar=sum(wi*x**r for wi,x in zip(w,f))
+            check(ar**p<=ap**r*mass**(p-r))
+        for c0 in v:
+            check((mass*c0**r)**p==(mass*c0**p)**r*mass**(p-r))
 print(f'{count} exact assertions PASS')

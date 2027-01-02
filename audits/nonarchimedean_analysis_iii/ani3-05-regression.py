@@ -63,4 +63,21 @@ for w in (Q(4,3),Q(3,2),Q(5,2),Q(299,100)):
     M=max(unitvals)
     check(M==Q(1,3))
     check(M<ratio<=3*M)
+# Exact remainder norm in noncommutative two-dimensional endomorphism algebra.
+unit=((Q(1),Q(0)),(Q(0),Q(1)))
+def mm(A,B):return tuple(tuple(sum(A[i][k]*B[k][j] for k in range(2)) for j in range(2)) for i in range(2))
+def ma(A,B):return tuple(tuple(A[i][j]+B[i][j] for j in range(2)) for i in range(2))
+def sub(A,B):return tuple(tuple(A[i][j]-B[i][j] for j in range(2)) for i in range(2))
+def mn(A):return max(a3(a) for row in A for a in row)
+for co in product((Q(0),Q(3),Q(6),Q(9)),repeat=4):
+    A=(co[:2],co[2:]); B=sub(unit,A)
+    d=B[0][0]*B[1][1]-B[0][1]*B[1][0]
+    inv=((B[1][1]/d,-B[0][1]/d),(-B[1][0]/d,B[0][0]/d))
+    check(mn(inv)==mn(B)==1)
+    p=unit; S=unit
+    for _ in range(7):
+        p=mm(p,A)
+        check(mn(sub(inv,S))==mn(p))
+        check(sub(inv,S)==mm(p,inv))
+        S=ma(S,p)
 print(f"ANI3-05: {count} exact assertions PASS")

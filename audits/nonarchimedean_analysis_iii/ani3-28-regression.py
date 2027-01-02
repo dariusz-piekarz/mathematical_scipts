@@ -49,4 +49,10 @@ for k in range(1,7):
     blocks=[Q(3)**i for i in range(1,k+1) for _ in range(3**i)]
     check(sum(blocks)==sum(Q(3)**(2*i) for i in range(1,k+1)))
     check(sum(a(x) for x in blocks)==k)
+# Trace bound by every positive power, with exact comparisons.
+for A in mats:
+    P=A
+    for m in range(1,7):
+        check(a(trace(A))**m<=norm(P))
+        P=mul(P,A)
 print(f'{count} exact assertions PASS')

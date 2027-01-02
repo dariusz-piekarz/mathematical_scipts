@@ -61,4 +61,9 @@ for a,b in product(product(v[1:4],repeat=3),repeat=2):
     if not norm(c):continue
     check(dot(a,c)==dot(b,c)==0)
     check(norm(tuple(Q(1,3)**5*t for t in c))==Q(3)**5*norm(c))
+# Norming weighted coordinate forms, not necessarily norming with constant one.
+for w in product((Q(1,3),Q(1)),repeat=3):
+    for x in product(v,repeat=3):
+        q=max(wi*a3(xi) for wi,xi in zip(w,x))
+        check(min(w)*norm(x)<=q<=norm(x))
 print(f"ANI3-21: {count} exact assertions PASS")

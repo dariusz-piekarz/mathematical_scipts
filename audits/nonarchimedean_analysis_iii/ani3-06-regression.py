@@ -58,4 +58,12 @@ for n,m in product(range(1,15),repeat=2):
     v=Q(1,3)**m if n==1 else 0
     if n>=2:check(v==0)
     else:check(a3(v)==3**m)
+# Finite dense-point/equicontinuity estimates for two functionals.
+for a,b in product(ops,repeat=2):
+    C=max(max(a3(t) for t in a),max(a3(t) for t in b))
+    for x,z in zip(xs,reversed(xs)):
+        u=tuple(t-v for t,v in zip(x,z))
+        lhs=a3(ev(a,x)-ev(b,x))
+        rhs=max(C*max(a3(t) for t in u),a3(ev(a,z)-ev(b,z)))
+        check(lhs<=rhs)
 print(f"ANI3-06: {count} exact assertions PASS")

@@ -50,4 +50,13 @@ for u,z,a in product(vals,xs,vals):
 for w in (Q(i,7) for i in range(1,100)):
     n=min(j for j in range(-30,31) if Q(1,3)**j*w<=1)
     check(Q(1,3)<Q(1,3)**n*w<=1)
+# Perturb the almost-dependent pair below its optimal constant.
+for eps in (Q(3),Q(9),Q(27)):
+    t=a3(eps)
+    for h,k in product(xs,repeat=2):
+        v1=(1+3*eps*h[0],3*eps*h[1])
+        v2=(1+3*eps*k[0],eps+3*eps*k[1])
+        if max(nrm((v1[0]-1,v1[1]),(1,1)),nrm((v2[0]-1,v2[1]-eps),(1,1)))>=t:continue
+        for a,b in product(vals[:5],repeat=2):
+            check(nrm((a*v1[0]+b*v2[0],a*v1[1]+b*v2[1]),(1,1))==nrm((a+b,b*eps),(1,1)))
 print(f"ANI3-14: {count} exact assertions PASS")

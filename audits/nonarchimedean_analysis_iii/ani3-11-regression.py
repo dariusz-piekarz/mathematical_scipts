@@ -50,4 +50,12 @@ for x in xs:
     Nx=norm(x,w)
     if Nx:
         check(max(a3(ev(e,x))/dn(e,w) for e in ((1,0),(0,1)))==Nx)
+# Rank-one T(x,y)=(x-y,0), image of transpose is diagonal annihilator.
+A=((Q(1),Q(-1)),(Q(0),Q(0)))
+for t,x,y in product(vals,repeat=3):
+    f=(t,-t);g=(t,Q(0))
+    check(mv(transpose(A),g)==f)
+    check(ev(f,(x,x))==0)
+    check(ev(f,(x,y))==ev(g,mv(A,(x,y))))
+    check(a3(ev(f,(x,y)))<=dn(g,v)*norm(mv(A,(x,y)),v))
 print(f"ANI3-11: {count} exact assertions PASS")

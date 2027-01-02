@@ -76,4 +76,13 @@ for n in range(1,30):
         # no fixed constant m can bound inverse on all those unit vectors
         if Q(m)*eps<1:
             check(Q(1)>Q(m)*eps)
+# Finite-coordinate witnesses of the direct-sum completeness proof:
+# arbitrarily weighted seminorms detect an additional nonzero coordinate.
+for x in xs:
+    weights=tuple(Q(2)/a3(z) if z else Q(0) for z in x)
+    for k in range(4):
+        trunc=tuple(z if j<k else Q(0) for j,z in enumerate(x))
+        err=max(w*a3(z-t) for w,z,t in zip(weights,x,trunc))
+        check((err>1)==any(x[k:]))
+        check(err== (Q(2) if any(x[k:]) else Q(0)))
 print(f"ANI3-03: {count} exact assertions PASS")

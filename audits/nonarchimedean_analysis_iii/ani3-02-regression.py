@@ -101,4 +101,15 @@ for k in range(1,9):
             vector[j] = Q(1,3)**n
             check(max(abs3(vector[i]) for i in F) == 0)
             check(abs3(vector[j]) == 3**n)
+# Coordinate lattices L=prod 3^n O, M=prod 3^m O.
+for n,m,x in product(product(range(-1,2),repeat=2),product(range(-1,2),repeat=2),xs):
+    def gauge(a,y):return max(Q(3)**j*abs3(t) for j,t in zip(a,y))
+    meet=tuple(max(a,b) for a,b in zip(n,m))
+    join=tuple(min(a,b) for a,b in zip(n,m))
+    check(gauge(meet,x)==max(gauge(n,x),gauge(m,x)))
+    # An explicit decomposition attaining the infimum in the coordinate case.
+    u=tuple(t if a<=b else Q(0) for a,b,t in zip(n,m,x))
+    v=tuple(t if a>b else Q(0) for a,b,t in zip(n,m,x))
+    check(add(u,v)==x)
+    check(gauge(join,x)==max(gauge(n,u),gauge(m,v)))
 print(f"ANI3-02: {count} exact assertions PASS")

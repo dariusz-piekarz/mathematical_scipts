@@ -55,4 +55,14 @@ for w,x in product((Q(1,2),Q(2),Q(3)), xs):
     z=x[1];q=w*a3(z)
     lift=(0,z)
     check(nrm(lift,(1,w))==q)
+# Exact equality of norms of complementary projections and section.
+for w0,w1,b in product((Q(1,2),Q(1),Q(3)),(Q(1,3),Q(2),Q(5)),vals):
+    C=max(Q(1),w0*a3(b)/w1)
+    P=lambda x:(x[0]-b*x[1],Q(0))
+    N=lambda x:sub(x,P(x))
+    basis=((Q(1),Q(0)),(Q(0),Q(1)))
+    check(max(nrm(P(x),(w0,w1))/nrm(x,(w0,w1)) for x in basis)==C)
+    check(max(nrm(N(x),(w0,w1))/nrm(x,(w0,w1)) for x in basis)==C)
+    for y in vals:
+        check(nrm((b*y,y),(w0,w1))==C*w1*a3(y))
 print(f"ANI3-16: {count} exact assertions PASS")

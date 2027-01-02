@@ -69,4 +69,19 @@ for k,n in product(range(1,10),repeat=2):
         if tn<rk:
             for a,b in product(vals,repeat=2):
                 if a3(a)<=rk and a3(b)<=tn:check(a3(a+b)<=rk)
+# Weighted vector-valued diagonal gluing: use periodic weights and two scalar coordinates.
+for L in range(2,18):
+    r=[2*Q(1,3)**j for j in range(1,L+1)]
+    a=[sum(Q(3)**k for k in range(1,n)) for n in range(1,L+1)]
+    N=[2*n+2 for n in range(1,L+1)]
+    def X(n,i):
+        v=a[n-1]+Q(1,3)**(n+i+1) if i<N[n-1] else a[n-1]
+        return (v,3*v)
+    def w(i):return Q(2) if i%2==0 else Q(1,2)
+    for n in range(1,L+1):
+        for i in range(N[n-1],N[n] if n<L else N[-1]+4):
+            y=X(n,i)
+            for j in range(1,n+1):
+                diff=tuple(a-b for a,b in zip(y,X(j,i)))
+                check(w(i)*max(map(a3,diff))<=r[j-1])
 print(f"ANI3-10: {count} exact assertions PASS")

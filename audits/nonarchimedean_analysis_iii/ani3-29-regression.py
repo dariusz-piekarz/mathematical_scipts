@@ -79,4 +79,11 @@ for n in range(1,31):
     for m in range(1,min(n,14)+1):
         check(a(c[m])==Q(3)**(-m*(m-1)//2))
         check(a(c[m]-q[m])<=Q(3)**(-n))
+# Coefficient estimate via norm of powers, without dividing by m.
+for A in mats:
+    P=A
+    c=coeff(A)
+    for k in range(1,6):
+        for m in (1,2):check(a(c[m])**k<=norm(P)**m)
+        P=mul(P,A)
 print(f'{count} exact assertions PASS')

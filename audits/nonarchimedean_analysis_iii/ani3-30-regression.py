@@ -61,4 +61,15 @@ for v in product((-1,0,1),repeat=4):
     check(L==mul(A,LW))
     check(rank(L)==rank(LW))
     check(det2(L)==det2(A)*det2(LW))
+# Quantitative bound for diagonal finite-rank approximations.
+for exponents in product(range(-1,4),repeat=4):
+    moduli=tuple(Q(3)**(-i) for i in exponents)
+    for r in range(4):
+        M=max(moduli); delta=max(moduli[r:])
+        for h in range(-2,3):
+            H=Q(3)**h
+            if H*delta>=1:continue
+            for N in range(r,5):
+                if (H*M)**r*(H*delta)**(N+1-r)<1:
+                    check(sum(H*v>=1 for v in moduli)<=N)
 print(f'{count} exact assertions PASS')

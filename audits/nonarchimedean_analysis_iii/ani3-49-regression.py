@@ -86,4 +86,17 @@ for n in range(1,200):
 # metric separation in residue field
 for m,n in product(range(20),repeat=2):
  if m!=n:check(val(const(m-n))==0)
+# Exact positive square roots in a rational orthonormal diagonalization.
+for a,b in product(range(-4,5),repeat=2):
+ if not (a or b):continue
+ d=a*a+b*b
+ P=[[const(Q(a*a,d)),const(Q(a*b,d))],[const(Q(a*b,d)),const(Q(b*b,d))]]
+ I=[[const(int(i==j)) for j in range(2)] for i in range(2)]
+ QP=[[add(I[i][j],neg(P[i][j])) for j in range(2)] for i in range(2)]
+ for r,s in product(range(4),repeat=2):
+  B=[[add(mul(const(r),P[i][j]),mul(const(s),QP[i][j])) for j in range(2)] for i in range(2)]
+  A=[[add(mul(const(r*r),P[i][j]),mul(const(s*s),QP[i][j])) for j in range(2)] for i in range(2)]
+  check(mm(B,B)==A)
+  check(mstar(B)==B)
+  check(mm(P,QP)==[[{},{}],[{},{}]])
 print(f"ANI3-49: {checks} exact assertions PASS")

@@ -1,0 +1,3 @@
+# ANI3-22 — ponowny audyt dowodowy i językowy
+
+Blob cdcf484620f29e661fff0063ccb36464d4b98a52; 10 dowodów, 3 przykłady. Sprawdzono porównanie topologii, zupełność, granice odwrotne przestrzeni sprzężonych, zgodne topologie i kryteria refleksywności. Uogólniono pełny dowód uzupełnienia słabej przestrzeni sprzężonej na przypadek nierozdzielającej punktów przestrzeni sprzężonej: uzupełnieniem jest anihilator wspólnego jądra, z topologią punktową. Przywrócono samodzielny argument o sferycznej zupełności ciała lokalnie zwartego po zmianie ANI3-20. Korekta gramatyczna i terminologiczna. 119334 dokładnych kontroli PASS; kanon i kopia identyczne; wszystkie siedem stron diagnostycznych sprawdzonych wizualnie bez przepełnień i brakujących znaków.

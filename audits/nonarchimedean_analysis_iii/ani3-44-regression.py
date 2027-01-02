@@ -52,4 +52,16 @@ for x in product(v,repeat=4):
         check(md(u,u)==1)
         check(md(x,u)==b[j])
         check(md(x,u)**2<=md(x,x))
+# Finite prefix of the formal orthogonal vector from maximality proof.
+sqrt2=(Q(0),Q(1));z=one;w=[one]
+for k in range(1,N):
+    w.append(neg(z)); z=mul(z,sqrt2)
+for k,u in enumerate(us,1):
+    check(gd(w,u)==zero)
+    check(mul(w[k],w[k])==(Q(2)**(k-1),Q(0)))
+# Sharp squared norm estimates for finite sums of coefficients.
+for n in range(1,8):
+    for x in product((Q(-1),Q(0),Q(1)),repeat=n):
+        check(sum(x)**2<=n*dot(x,x))
+    check(Q(n)**2==n*dot((Q(1),)*n,(Q(1),)*n))
 print(f'{count} exact assertions PASS')

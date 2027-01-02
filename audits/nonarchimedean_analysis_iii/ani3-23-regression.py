@@ -54,4 +54,11 @@ for x in product(v,repeat=4):
         z=x[N:]
         check(max(map(a3,y))<=p)
         check(max(max(map(a3,y)),max([a3(t) for t in z]+[0]))==p)
+# Scaling an approximating disk preserves uniform tail control.
+for x in product(v,repeat=3):
+    for k in range(1,5):
+        c=Q(3)**(-k)
+        b=tuple(c*Q(3)**i*t for i,t in enumerate(x))
+        for N in range(3):
+            check(max(map(a3,b[N:]))<=a3(c)*max(map(a3,x))*Q(3)**(-N))
 print(f"ANI3-23: {count} exact assertions PASS")

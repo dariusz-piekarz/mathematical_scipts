@@ -1,0 +1,3 @@
+# ANI3-45 — ponowny audyt dowodowy i językowy
+
+Blob f5fd66d87396ba272ec08ddc90bea9ed76b6072a; 10 dowodów, 3 przykładów. Zweryfikowano topologię wartościowań Krulla, warunki współkońcowości, sieci, ciągłość, uzupełnienia, przekroje ilorazowe oraz zupełność ilorazu przy przeliczalnej współkońcowości. Dodano pełny dowód równoważności dowolnego grupowego wartościowania wektorowego z wartościowaniem współrzędnych w skończonym wymiarze nad zupełnym K, w dowolnej randze, wraz z domkniętością podprzestrzeni. Uzupełniono odwrotność kryterium metryzowalności dla ogólnych zbiorów wartości z działaniem grupy i współkońcową orbitą. 38889 dokładnych kontroli PASS; kanon i kopia identyczne; wszystkie 7 stron diagnostycznych sprawdzonych wizualnie bez przepełnień i brakujących znaków.

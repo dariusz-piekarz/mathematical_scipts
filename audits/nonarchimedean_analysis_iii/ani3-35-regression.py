@@ -56,4 +56,11 @@ for u,v in product(product((-1,0,1),repeat=3),repeat=2):
         check(mul(A,B)==I and mul(B,A)==I)
     else:
         check(mul(A,X)==((0,),(0,),(0,)) and X!=((0,),(0,),(0,)))
+# Exact weighted tensor norm in finite orthogonal rational-function models.
+for t in (Q(0),Q(1),Q(3),Q(1,3)):
+    if t==-1:continue
+    for b,c in product(vs,repeat=2):
+        f=t/(1+t);g=(1-t)/(1+t)
+        z=tuple(f*x+g*y for x,y in zip(b,c))
+        check(en(z)<=max(a(f)*en(b),a(g)*en(c)))
 print(f'{count} exact assertions PASS')

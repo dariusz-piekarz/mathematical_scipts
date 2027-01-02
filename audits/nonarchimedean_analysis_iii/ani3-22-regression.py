@@ -61,4 +61,10 @@ for f,x in product(xs,repeat=2):
     p_lam=max(a3(dot(f,tuple(lam*t for t in z))) for z in B)
     check(p_lam==a3(lam)*p)
     check(C*p <= p_lam)
+# Degenerate evaluation pairing: only first two coordinates detected.
+for f in product(v,repeat=2):
+    lift=f+(Q(0),)
+    for x in product(v,repeat=3):
+        check(dot(lift,x)==dot(f,x[:2]))
+        check(dot(lift,(0,0,x[2]))==0)
 print(f"ANI3-22: {count} exact assertions PASS")

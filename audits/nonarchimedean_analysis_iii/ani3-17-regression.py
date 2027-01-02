@@ -52,4 +52,13 @@ for b in xs:
             if not A&B:
                 def c(T):return max([a3(b[i]) for i in T]+[0])
                 check(c(A|B)==max(c(A),c(B)))
+# Finite vector-valued weighted coordinates and exact functional norm.
+for w in ((Q(1,2),Q(3)),(Q(2),Q(1))):
+    for f in product(v,repeat=4):
+        C=max(max(a3(t) for t in f[:2])/w[0],max(a3(t) for t in f[2:])/w[1])
+        for a in xs[:24]:
+            x=(*a,Q(1))
+            X=max(w[0]*max(a3(t) for t in x[:2]),w[1]*max(a3(t) for t in x[2:]))
+            check(a3(dot(f,x))<=C*X)
+        check(max(a3(f[i])/w[i//2] for i in range(4))==C)
 print(f"ANI3-17: {count} exact assertions PASS")

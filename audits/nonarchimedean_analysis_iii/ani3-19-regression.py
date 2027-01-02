@@ -57,4 +57,13 @@ for n in range(1,31):
     for i in range(n):
         check(xs[i][:i]==[0]*i)
         check([a-b for a,b in zip(xs[i],xs[i+1])]==[int(j==i) for j in range(n)])
+# Stable image and pro-zero quotient: identity on first coordinate,
+# with a zero transition every three levels on the second coordinate.
+for yy in product(V,repeat=4):
+    u=(Q(1),Q(1),Q(0),Q(1))
+    b=[sum((Q(1) if k==i else __import__('math').prod(u[i:k]))*yy[k] for k in range(i,4)) for i in range(4)]+[Q(0)]
+    check(all(b[i]-u[i]*b[i+1]==yy[i] for i in range(4)))
+    a=[Q(0)]
+    for y in yy:a.append(a[-1]-y)
+    check(all(a[i]-a[i+1]==yy[i] for i in range(4)))
 print(f"ANI3-19: {count} exact assertions PASS")

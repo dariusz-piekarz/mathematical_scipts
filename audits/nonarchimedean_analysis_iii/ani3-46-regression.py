@@ -37,4 +37,19 @@ def w2(x,y):return min(val(x),val(y))
 for x,y,z in product(M,repeat=3):
     th1=w2(sub(z,x),{0:1});th2=w2(sub(z,y),{0:1})
     check(val(sub(x,y))>=min(th1,th2))
+# Ordered-group thresholds just below a convex subgroup; all finite shifts
+# in H_n are absorbed by a later threshold.
+def e(n,v,rank=7):
+    return tuple(v if i==n else 0 for i in range(rank))
+def va(x,y):return tuple(a+b for a,b in zip(x,y))
+def lt(x,y):return tuple(reversed(x))<tuple(reversed(y))
+for n in range(1,6):
+    for j in range(1,21):
+        gamma=va(e(n+1,-1),e(n,j))
+        check(lt(gamma, e(0,0)))
+        check(lt(gamma,va(e(n+1,-1),e(n,j+1))))
+        for a,b in product(range(-4,5),repeat=2):
+            c=va(e(n,a),e(0,b))
+            l=j+abs(a)+2
+            check(lt(gamma,va(va(e(n+1,-1),e(n,l)),c)))
 print(f'{count} exact assertions PASS')

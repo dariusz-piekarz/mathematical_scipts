@@ -63,4 +63,15 @@ for p,q,r,s in product((-1,0,1),repeat=4):
         d1=norm(sub(mul(N,N),N))
         check(norm(sub(N,b))<=d and d1<=d*d)
         b=N;d=d1
+# Identity b^n=P_n(q)+b Q_n(q), with q=b^2-b.
+for v in product(vals,repeat=4):
+    b=(v[:2],v[2:]);q=sub(mul(b,b),b)
+    P=(1,);Q_=(0,)
+    actual=I
+    for n in range(1,6):
+        XQ=(0,)+Q_
+        size=max(len(P),len(Q_))
+        P,Q_=XQ,tuple((P[i] if i<len(P) else 0)+(Q_[i] if i<len(Q_) else 0) for i in range(size))
+        actual=mul(actual,b)
+        check(actual==add(evaluate(P,q),mul(b,evaluate(Q_,q))))
 print(f'{count} exact assertions PASS')

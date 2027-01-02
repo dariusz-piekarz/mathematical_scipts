@@ -1,0 +1,4 @@
+# ANI3-34 — ponowny audyt dowodowy i językowy
+
+Blob d7c72c9520063f3445989928819c490449dbc6f2; 14 dowodów, 3 przykłady. Sprawdzono rezolwentę, granicę norm potęg, promień spektralny, komutujące elementy, wielomianowe odwzorowanie spektralne, puste i niezwarte widma, operator diagonalny i skończenie wymiarowe algebry. Dodano pełny dowód zachowania widma skalarnego i promienia spektralnego przy komutującej perturbacji quasi-nilpotentnej. Uporządkowano dowód przypadku operatorów aproksymowalnych przez kanoniczny pełniejszy wynik ANI3-32, bez powielania argumentu. 42796 dokładnych kontroli PASS; kanon i kopia identyczne; wszystkie siedem stron diagnostycznych sprawdzonych wizualnie bez przepełnień i brakujących znaków.
+Końcowa korekta terminologii lub dokładnego właściciela odsyłacza: blob 70728bf00c95028e2106e2f6032f95b0734616b3; dowody i etykiety zachowane. Powtórzono lokalny skład i skan zmienionego źródła.

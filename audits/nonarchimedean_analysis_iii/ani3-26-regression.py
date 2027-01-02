@@ -55,4 +55,10 @@ for n in range(2,31):
     for m in range(n):
         PA=tuple(row if j<m else (0,)*n for j,row in enumerate(A))
         check(opnorm(sub(A,PA),w,w)==Q(3)**(-m))
+# Tensor representation in a weighted coordinate range via rows.
+w=(Q(2),Q(1,3));z=(Q(3),Q(1,2))
+for coeff in product(v,repeat=4):
+    A=(coeff[:2],coeff[2:])
+    f_norms=tuple(max(a3(row[i])/w[i] for i in range(2)) for row in A)
+    check(max(z[j]*f_norms[j] for j in range(2))==opnorm(A,w,z))
 print(f"ANI3-26: {count} exact assertions PASS")

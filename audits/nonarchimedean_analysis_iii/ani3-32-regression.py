@@ -75,4 +75,14 @@ for es in product((-1,0,1,2),repeat=5):
     for i,e in enumerate(es):
         c=poly_mul(c,[1,-((-1)**i)*Q(3)**e])
     check(slopes(c)==sorted(es))
+# Spectral radius of finite diagonal models, and nilpotent powers.
+for es in product((-2,-1,0,1,2),repeat=3):
+    R=diag(tuple(Q(3)**e for e in es))
+    r=Q(3)**(-min(es))
+    for k in range(1,7):
+        P=power(R,k)
+        check(max(Q(3)**(-v(x)) for row in P for x in row if x)==r**k)
+for n in range(1,7):
+    J=tuple(tuple(int(j==i+1) for j in range(n)) for i in range(n))
+    check(power(J,n)==scale(eye(n),0))
 print(f'{count} exact assertions PASS')

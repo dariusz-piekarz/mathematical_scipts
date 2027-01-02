@@ -56,4 +56,10 @@ for coeff in product((Q(0),Q(1),Q(1,3)),repeat=4):
         Ay=tuple(sum(M[i][j]*x[i] for i in range(2)) for j in range(2))
         b=sum(M[i][j]*x[i]*y[j] for i,j in product(range(2),repeat=2))
         check(b==dot(Ay,y) and a3(b)<=C*max(map(a3,x))*max(map(a3,y)))
+# Degenerate tensor pairing of two coordinate quotient models.
+for a,b,c,d in product(v,repeat=4):
+    U=((a,b),(c,d))
+    for f,g in product(v,repeat=2):
+        check(val(U,(0,f),(0,g))==f*d*g)
+    check((a3(val(U,(0,1),(0,1)))==0)==(d==0))
 print(f"ANI3-25: {count} exact assertions PASS")

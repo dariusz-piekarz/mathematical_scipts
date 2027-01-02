@@ -1,0 +1,3 @@
+# ANI3-01 — ponowny audyt dowodowy i językowy
+
+Blob e26fd51f17e2733611d3bab8e37870905be1e8bc; 14 dowodów, 2 przykłady. Sprawdzono konstrukcję topologii z krat, niezmienniczość translacji, zrównoważone otoczenia bez lokalnej zwartości, kryterium Hausdorffa i przykład przestrzeni funkcji mierzalnych bez lokalnej wypukłości. Udowodniono warunek metryzowalności produktu K^I oraz zupełność metryki zbieżności względem miary dla funkcji do Q_p, przez podciąg i jawny zbiór wyjątkowy miary zero. Nietrywialność skalarnej wartości bezwzględnej jest przyjęta we wstępie rozdziału. 57460 dokładnych kontroli PASS; kanon i kopia identyczne; osiem stron diagnostycznych sprawdzonych wizualnie bez przepełnień i brakujących znaków.

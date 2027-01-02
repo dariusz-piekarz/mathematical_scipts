@@ -1,0 +1,3 @@
+# ANI3-30 — ponowny audyt dowodowy i językowy
+
+Blob 53167828e4620f7c37ce859adb9852e31cbf4520; 13 dowodów, 2 przykłady. Sprawdzono alternatywę Fredholma, sekcje, dopełnienia, kryteria sprzężone bez Hahna–Banacha, spektrum względne, całkowitość rezolwenty i przykłady. Uzupełniono pełny dowód ilościowego ograniczenia liczby punktów spektrum poza kulą przez rząd i normę przybliżenia oraz normę błędu, z twierdzenia Strassmanna i oszacowania ogona wyznacznika. 23110 dokładnych kontroli PASS; kanon i kopia identyczne; wszystkie osiem stron diagnostycznych sprawdzonych wizualnie bez przepełnień i brakujących znaków.

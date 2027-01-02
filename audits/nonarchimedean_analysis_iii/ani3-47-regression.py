@@ -38,4 +38,19 @@ for u,v in product(product(range(-1,2),repeat=3),repeat=2):
     A=tuple(tuple(int(i==j)-u[i]*v[j] for j in range(3)) for i in range(3))
     expected=int(any(u) and any(v) and sum(x*y for x,y in zip(u,v))==1)
     check(3-rank(A)==expected)
+# Resolvent identity for pairs of invertible finite-rank perturbations.
+def mm(A,B):return tuple(tuple(sum(A[i][k]*B[k][j] for k in range(2)) for j in range(2)) for i in range(2))
+def sub(A,B):return tuple(tuple(A[i][j]-B[i][j] for j in range(2)) for i in range(2))
+I=((Q(1),Q(0)),(Q(0),Q(1)))
+def inv(A):
+    a,b=A[0];c,d=A[1];det=a*d-b*c
+    return ((d/det,-b/det),(-c/det,a/det)) if det else None
+M=[]
+for a,b,c,d in product((Q(-1,3),Q(0),Q(1,3)),repeat=4):
+    R=((a,b),(c,d));V=inv(sub(I,R))
+    if V is not None:
+        check(mm(V,sub(I,R))==I)
+        M.append((R,V))
+for (R,V),(S,W) in product(M,repeat=2):
+    check(sub(V,W)==mm(mm(V,sub(R,S)),W))
 print(f'{count} exact assertions PASS')

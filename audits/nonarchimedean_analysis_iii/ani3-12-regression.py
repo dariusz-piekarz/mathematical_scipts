@@ -51,4 +51,14 @@ for w,f,x in product(((Q(1),Q(1)),(Q(1,2),Q(3)),(Q(5),Q(1,3))),product(vals,repe
     if a3(v)>p(x,w):
         y=tuple(t/v for t in x)
         check(p(y,w)<1 and a3(sum(a*b for a,b in zip(f,y)))==1)
+# Two compact clopen cosets modulo powers of 3: rescaled functional
+# maps disjoint balls into distinct strict unit balls.
+for n in range(1,6):
+    for k in range(n):
+        c=Q(0);d=Q(3)**k
+        for u,v in product(range(-6,7),repeat=2):
+            x=c+Q(3)**n*u;y=d+Q(3)**n*v
+            check(a3((d-c)/d)==1)
+            check(a3((x-c)/d)<1 and a3((y-d)/d)<1)
+            check(a3((y-x)/d)==1)
 print(f"ANI3-12: {count} exact assertions PASS")

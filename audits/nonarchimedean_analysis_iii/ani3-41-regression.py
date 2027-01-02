@@ -57,4 +57,14 @@ for n in range(1,151):
     check(le(t(1), c(Q(1,n))))
     check(le(c(n),t(-1)))
     check(val(t(n+1))>val(t(n)))
+# Finite-basis equivalence for triangular changes of coordinates
+# with arbitrary infinitesimal/infinite coefficients.
+for a in v:
+    for x,y in X:
+        # M=(1 a; 0 1), inverse=(1 -a; 0 1)
+        z=(add(x,mul(a,y)),y)
+        check((sub(z[0],mul(a,z[1])),z[1])==(x,y))
+        C=add(c(1),absf(a))
+        check(le(normmax(z),mul(C,normmax((x,y)))))
+        check(le(normmax((x,y)),mul(C,normmax(z))))
 print(f'{count} exact assertions PASS')

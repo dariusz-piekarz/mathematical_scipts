@@ -86,4 +86,10 @@ for d1,d2,y1,y2 in product(vals[::10],repeat=4):
     ck(add(x1,d1)==y1 and add(x2,d2)==y2)
     ck(min(x1,x2)>=sub(min(y1,y2),max(d1,d2)))
 
+# Higher-rank lex interval contains arbitrarily many distinct values.
+for n in range(1,151):
+    v=[(0,j) for j in range(n)]
+    ck(len(set(v))==n and all((0,0)<=a<=(1,0) for a in v))
+    for a,b in zip(v,v[1:]):
+        ck(min(a,b)<=(1,0) and a!=b)
 print(f"ANI3-48: {checks} exact assertions PASS")

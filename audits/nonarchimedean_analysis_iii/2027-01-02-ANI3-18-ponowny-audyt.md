@@ -1,0 +1,3 @@
+# ANI3-18 — ponowny audyt dowodowy i językowy
+
+Blob c66f11807400677378c630dea6d6b54e61fb3933; 16 dowodów, 2 przykłady. Sprawdzono iloraz zerowymiarowy, reprezentację funkcjonałów, rozszerzenie z zachowaniem normy, anihilatory, retrakcje, rozszczepienie, najlepszą aproksymację oraz domknięte ideały. Dopisano pełny dowód wzoru na dokładną odległość od obrazu ograniczenia w ogólnej zwartej przestrzeni Hausdorffa, osiąganie minimum z kontrolą normy przedłużenia oraz domkniętość obrazu. Doprecyzowano założenia. 238527 dokładnych kontroli PASS; kanon i kopia identyczne; wszystkie siedem stron diagnostycznych sprawdzonych wizualnie bez przepełnień i brakujących znaków.

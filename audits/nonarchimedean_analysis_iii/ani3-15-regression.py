@@ -54,4 +54,16 @@ for i,j in product(range(-5,6),repeat=2):
     wi,wj=Q(3)**i,Q(3)**j
     check(wi*a3(Q(3)**i)==1)
     check(wj*a3(Q(3)**j)==1)
+# Graded reduction is represented by coordinates whose weight lies
+# in the appropriate multiplicative coset of the value group.
+w=(Q(1),Q(2),Q(3),Q(2,3))
+for r in (Q(1),Q(2),Q(3),Q(2,3),Q(4)):
+    eligible={i for i,wi in enumerate(w) if r/wi in levels}
+    for x in product(coords,repeat=4):
+        if nrm(x,w)<=r:
+            H={i for i,t in enumerate(x) if w[i]*a3(t)==r}
+            check(H<=eligible)
+            check(nrm(tuple(t if j not in H else Q(0) for j,t in enumerate(x)),w)<r)
+    for i in eligible:
+        check(w[i]*a3(w[i]/r)==r)
 print(f"ANI3-15: {count} exact assertions PASS")

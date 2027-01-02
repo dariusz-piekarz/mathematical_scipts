@@ -65,4 +65,15 @@ for p in (2,3,5,7):
     for n in range(1,20):
         check(all(v(p**n,p)>=k for k in range(1,n+1)))
         check(v(p**n,p)<n+1)
+# Finite weighted product metrics and ultrametric tails.
+for p in (2,3,5,7):
+    for _ in range(500):
+        n=6
+        x,y,z=[tuple(Q(rng.randrange(-7,8),p**rng.randrange(0,4)) for i in range(n)) for j in range(3)]
+        def dp(x,y):return sum(Q(1,2**(j+1))*min(1,absval(a-b,p)) for j,(a,b) in enumerate(zip(x,y)))
+        check(dp(x,y)<=dp(x,z)+dp(z,y))
+        for j in range(n):check(Q(1,2**(j+1))*min(1,absval(x[j]-y[j],p))<=dp(x,y))
+        k=rng.randrange(1,8)
+        increments=[Q(p)**j*rng.randrange(-9,10) for j in range(k,k+10)]
+        check(absval(sum(increments),p)<=max(absval(a,p) for a in increments)<=Q(p)**(-k))
 print(f'ANI3-01: {count} exact assertions PASS')

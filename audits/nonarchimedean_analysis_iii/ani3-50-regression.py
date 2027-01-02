@@ -76,4 +76,19 @@ for a,b,n,m in product(range(-2,3),range(-2,3),range(-2,3),range(-2,3)):
  lhs=sp.diff(f*g,z)-(n+m)*f*g
  rhs=(sp.diff(f,z)-n*f)*g+f*(sp.diff(g,z)-m*g)
  check(sp.expand(lhs-rhs)==0)
+# Exact annihilator of rational differential principal parts.
+from math import factorial
+for a in [Q(j,3) for j in range(-9,10)]:
+    weights=[Q(0)]+[(-a)**(j-1)/factorial(j-1) for j in range(1,12)]
+    for j in range(1,10):
+        check(-j*weights[j+1]-a*weights[j]==0)
+    for k in range(2,10):
+        g=[Q(rng.randrange(-4,5)) for _ in range(k+1)]
+        g[0]=0
+        residual=sum(weights[j]*g[j] for j in range(1,k+1))
+        for j in range(k,1,-1):
+            b=-g[j]/(j-1)
+            g[j]-=-(j-1)*b
+            g[j-1]-=-a*b
+        check(all(x==0 for x in g[2:]) and residual==g[1])
 print(f"ANI3-50: {checks} exact assertions PASS")

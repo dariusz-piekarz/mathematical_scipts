@@ -58,4 +58,12 @@ for v in product((-1,0,1),repeat=6):
     J=tuple(A)+((0,0,0),)
     check(mul(L,J)==A and norm(J)==norm(A))
     check(add(L,A)==mul(L,add(eye(3),J)))
+# Degenerate dual pairing model: invisible source N, invisible target A(N).
+for v in product((-1,0,1),repeat=6):
+    A=(v[:3],v[3:])
+    for d in (1,2,3):
+        invisible_rank=rank(tuple(row[-d:] for row in A))
+        dual_index=(2-invisible_rank)-(3-d)
+        invisible_kernel=d-invisible_rank
+        check(dual_index==-index(A)+invisible_kernel)
 print(f'{count} exact assertions PASS')

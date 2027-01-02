@@ -1,0 +1,3 @@
+# ANI3-11 — ponowny audyt dowodowy i językowy
+
+Blob bcd6b4659f2a14f12d4772c0ada20616757f90b8; 10 dowodów, 2 przykłady. Sprawdzono anihilatory, dualność ilorazu, dokładność ciągu ograniczeń, rozszerzenie z gęstej podprzestrzeni, odwzorowanie kanoniczne i sprzężone. Dodano pełny dowód równoważności domkniętego obrazu operatora Banacha i surjekcji odwzorowania sprzężonego na anihilator jądra nad sferycznie zupełnym ciałem; odwrotna implikacja wykorzystuje udowodnione ilościowe podnoszenie oraz formułę dualną odległości. Poprawiono iniektywność. 20549 dokładnych kontroli PASS; kanon i kopia identyczne; sześć stron diagnostycznych sprawdzonych wizualnie bez przepełnień i brakujących znaków.

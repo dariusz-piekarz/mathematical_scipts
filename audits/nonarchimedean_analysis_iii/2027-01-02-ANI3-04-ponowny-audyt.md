@@ -1,0 +1,3 @@
+# ANI3-04 — ponowny audyt dowodowy i językowy
+
+Blob 81a167950aef99f2d18c2c75256193455286cf74; 10 dowodów, 2 przykłady. Sprawdzono ważone przestrzenie Banacha, zupełność, ucięcia, osiąganie normy i odległości, równoważność oraz izometrie norm ważonych, aproksymację na rozbiciach otwarto-domkniętych. Dodano pełny opis wszystkich najlepszych aproksymantów z c_0 jako kuli oraz dowód dokładnej równości błędu rzutu z minimalnym błędem aproksymacji i maksymalną oscylacją. Poprawiono odmianę terminologii iniektywności. 98575 dokładnych kontroli PASS; kanon i kopia identyczne; sześć stron diagnostycznych sprawdzonych wizualnie bez przepełnień i brakujących znaków.

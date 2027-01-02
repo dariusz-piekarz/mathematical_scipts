@@ -41,4 +41,28 @@ for a,b,c in product(range(-3,4),repeat=3):
     for n in range(8):
         check(sum(comb(n,j)*(a+b)**j*c**(n-j) for j in range(n+1))==
               sum(comb(n,j)*a**j*(b+c)**(n-j) for j in range(n+1)))
+# Factorial weights and regrouping the strict affinoid presentation.
+from math import factorial
+for p in (2,3,5,7):
+    for m in range(5):
+        for n in range(200):
+            q=n//p**m
+            v=0;t=q
+            while t:
+                t//=p;v+=t
+            check(abs_p(factorial(q),p)==Q(p)**(-v))
+            check(v*(p-1)*p**m<=n)
+    for j in range(1,12):
+        for n in range(100):
+            b,g=divmod(n,j)
+            check(n==j*b+g and 0<=g<j)
+            # Weight to the j-th power: exact rational comparison
+            check((Q(p)**(-b))**j*Q(p)**(-g)==Q(p)**(-n))
+# Vandermonde's identity, including negative integer arguments.
+def binom(x,n):
+    r=Q(1)
+    for i in range(n):r*=Q(x-i,i+1)
+    return r
+for x,y,n in product(range(-4,5),range(-4,5),range(15)):
+    check(binom(x+y,n)==sum(binom(x,j)*binom(y,n-j) for j in range(n+1)))
 print(f'{count} exact assertions PASS')

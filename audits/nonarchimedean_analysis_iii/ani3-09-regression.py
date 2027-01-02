@@ -49,4 +49,14 @@ for q in (Q(n,7) for n in range(1,100)):
     check(s<=q<3*s)
     for v in g:
         if v<=q:check(v<=s)
+# Distance to diagonal in weighted two-dimensional space:
+# the separating functional x-y realizes the ratio exactly.
+for w in ((Q(1),Q(1)),(Q(1,2),Q(3)),(Q(9),Q(1,3))):
+    C=max(1/w[0],1/w[1])
+    for x,y in product(vals,repeat=2):
+        dist=min(w)*a3(x-y)
+        check(a3(x-y)/C==dist)
+        for t in vals:check(p((x-t,y-t),w)>=dist)
+        t=y if w[0]<=w[1] else x
+        check(p((x-t,y-t),w)==dist)
 print(f"ANI3-09: {count} exact assertions PASS")

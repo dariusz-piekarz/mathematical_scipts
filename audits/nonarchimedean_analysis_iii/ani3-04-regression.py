@@ -58,6 +58,13 @@ for f in product((Q(0),Q(1),Q(3),Q(1,3)),repeat=6):
     p=projection(f,part)
     check(norm(p,[1]*6)<=norm(f,[1]*6))
     check(projection(p,part)==p)
-    check(norm(tuple(x-y for x,y in zip(p,f)),[1]*6)<=osc(f,part))
+    check(norm(tuple(x-y for x,y in zip(p,f)),[1]*6)==osc(f,part))
     check(osc(f,ref)<=osc(f,part))
+# Equal-radius balls share the same center whenever centers are within radius.
+for x in xs:
+    for H in ((0,),(1,3),(0,1,2)):
+        cut=tuple(t if i in H else Q(0) for i,t in enumerate(x))
+        D=norm(tuple(t-u for t,u in zip(x,cut)),ws)
+        for y in xs[:16]:
+            check((norm(tuple(t-u for t,u in zip(x,y)),ws)<=D)==(norm(tuple(t-u for t,u in zip(cut,y)),ws)<=D))
 print(f"ANI3-04: {count} exact assertions PASS")
