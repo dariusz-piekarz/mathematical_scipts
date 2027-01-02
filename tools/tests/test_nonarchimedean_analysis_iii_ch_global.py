@@ -14,7 +14,7 @@ class ANI3Completeness(unittest.TestCase):
         rows=global_matrix['chapters']
         self.assertEqual(len(book['chapters']),51)
         self.assertEqual(set(rows),{f'ANI3-{i:02}' for i in range(0,51)})
-        self.assertEqual(global_matrix['totals']['references'],1601)
+        self.assertEqual(global_matrix['totals']['references'],1618)
         self.assertEqual(global_matrix['totals']['proofs'],643)
         self.assertEqual(global_matrix['totals']['examples'],127)
         for key in ('units','proofs','examples','labels','references','internal_references','external_references'):
@@ -29,10 +29,11 @@ class ANI3Completeness(unittest.TestCase):
                 self.assertEqual(rows[f'ANI3-{i:02}']['blob'],blob)
                 local=json.loads((ROOT/rows[f'ANI3-{i:02}']['local_matrix']).read_text(encoding='utf-8'))
                 self.assertEqual(local['blob'],blob)
+                self.assertIn(blob,(audit/f'2027-01-02-ANI3-sceptyczny-{i:02}.md').read_text(encoding='utf-8'))
                 self.assertEqual(len(local['references']),rows[f'ANI3-{i:02}']['references'])
                 if i==0:
                     self.assertEqual(source.count(r'\chapter*{'),1)
-                    self.assertIn(blob,(audit/'2027-01-02-ANI3-00-ponowny-audyt.md').read_text(encoding='utf-8'))
+                    self.assertIn(blob,(audit/'2027-01-02-ANI3-sceptyczny-00.md').read_text(encoding='utf-8'))
                 else:
                     self.assertEqual(len(re.findall(r'\\chapter(?:\[[^]]*\])?\{',source)),1)
                     self.assertGreater(source.count(r'\begin{proof}'),0)

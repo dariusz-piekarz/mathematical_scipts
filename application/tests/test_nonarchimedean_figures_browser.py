@@ -1,4 +1,4 @@
-"""Real, offline-local-Plotly browser smoke test on registered TCN/ANI1/ANI2 illustrations.
+"""Real, offline-local-Plotly browser smoke test on registered TCN/ANI1/ANI2/ANI3 illustrations.
 
 Run with Python Playwright, Chromium and Plotly installed. The fixture server
 serves only known illustrations and the exact installed JS file used by
@@ -14,7 +14,9 @@ ROOT = Path(__file__).resolve().parents[2]
 PLOTS = ROOT / "application/frontend/plots"
 # book, chapter, anchor, controls (selector, changed value)
 CASES = {
-    "ani2_haar_partition.html": ("ANI2","02","ani2:thm:normalized-additive-haar",[("#m","4"),("#m","0")]),
+    "ani3_spherical_completeness.html": ("ANI3","08","ani3:def:spherical-complete",[]),
+    "ani3_orthogonality.html": ("ANI3","14","ani3:prop:orthogonal-coordinates",[("#a","-2"),("#b","4")]),
+    "ani2_haar_partition.html": ("ANI2","02","ani2:thm:normalized-additive-haar",[("#m","0"),("#m","4")]),
     "ani2_fourier_ball.html": ("ANI2","13","ani2:prop:fourier-arbitrary-balls",[("#m","-2"),("#m","3")]),
     "ani2_haar_wavelets.html": ("ANI2","17","ani2:ex:kozyrev-binary-ternary",[("#j","0"),("#j","3")]),
     "tcn_padic_tree.html": ("TCN","05","tcn:thm:zp-inverse-limit",[("#p","2"),("#n","13"),("#d","2")]),
@@ -32,7 +34,7 @@ CASES = {
     "ani1_lc_convergence.html": ("ANI1","27","ani1:ex:lc-two-convergences",[]),
     "ani1_derivative_counterexamples.html": ("ANI1","07","ani1:ex:strict-zero-derivative-injective",[]),
 }
-DIRS = {"TCN":"nonarchimedean_fields","ANI1":"nonarchimedean_analysis_i","ANI2":"nonarchimedean_analysis_ii"}
+DIRS = {"TCN":"nonarchimedean_fields","ANI1":"nonarchimedean_analysis_i","ANI2":"nonarchimedean_analysis_ii","ANI3":"nonarchimedean_analysis_iii"}
 
 
 def validate_registry():
@@ -101,6 +103,12 @@ def main():
                         assert page.locator("#info,#roots").first.inner_text().strip(),name
                     else:
                         assert page.locator("svg").first.is_visible(),name
+                    if name=="ani3_spherical_completeness.html":
+                        panels=page.locator(".panels svg")
+                        assert panels.count()==2 and panels.nth(1).is_visible(),name
+                        one=panels.nth(0).bounding_box();two=panels.nth(1).bounding_box()
+                        if width==390:assert two["y"]>one["y"]+one["height"]-1,(name,width,one,two)
+                        else:assert two["x"]>one["x"]+one["width"]-1,(name,width,one,two)
                     assert not errors,(name,width,errors)
                     assert not foreign,(name,width,foreign)
                     assert page.evaluate("document.documentElement.scrollWidth <= innerWidth+2"),(name,width)

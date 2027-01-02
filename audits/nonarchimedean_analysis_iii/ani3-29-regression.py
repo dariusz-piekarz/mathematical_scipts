@@ -86,4 +86,13 @@ for A in mats:
     for k in range(1,6):
         for m in (1,2):check(a(c[m])**k<=norm(P)**m)
         P=mul(P,A)
+# Positive-characteristic obstruction: I on F_p^p has zero traces of
+# all powers but determinant (1-z)^p = 1-z^p, independently of zero.
+from math import comb
+for p in (2,3,5,7,11,13,17,19):
+    coeff_id=[((-1)**m * comb(p,m)) % p for m in range(p+1)]
+    check(coeff_id == [1]+[0]*(p-1)+[(-1)%p])
+    check(coeff_id != [1]+[0]*p)
+    for k in range(1,2*p+1):
+        check(sum(1 for _ in range(p)) % p == 0)
 print(f'{count} exact assertions PASS')
