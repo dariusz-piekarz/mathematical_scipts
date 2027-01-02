@@ -40,6 +40,7 @@ GROUPS = {
     "ani4": ("nonarchimedean_analysis_iv",),
     "asy": ("asymptotic_analysis",),
     "ta": ("approximation_theory",),
+    "rc": ("integral_equations",),
     "amm": ("metric_measure_analysis",),
     "grtop": ("topological_groups",),
     "da": ("differential_algebra",),

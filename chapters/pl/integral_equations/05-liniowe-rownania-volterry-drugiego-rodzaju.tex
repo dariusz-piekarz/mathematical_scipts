@@ -1,0 +1,349 @@
+% RC-05
+\chapter{Liniowe równania Volterry drugiego rodzaju i jądro rezolwenty}
+\chaptermark{Liniowe równania Volterry}
+\label{rc:ch:volterra-second-kind}
+\providecommand{\atlasref}[2]{#2}
+
+Trójkątny obszar całkowania daje oszacowania iteracji
+operatora Volterry przez odwrotności silni. Dzięki
+temu szereg rezolwenty jest zbieżny dla każdego
+parametru skalarnego, bez warunku małości normy
+operatora. Przy miarach z atomami istotne jest jednak,
+czy obejmujemy punkt końcowy całkowania.
+
+\section{Iterowane jądra i oszacowania silniowe}
+
+\begin{definicja}[Iterowane jądra Volterry]
+\label{rc:def:volterra-iterated-kernels}
+Niech $I=[a,b]$, $a<b$, i
+$\Delta=\{(t,s):a\le s\le t\le b\}$.
+Dla $K\in C(\Delta)$ określamy
+\[
+ K_1(t,s)=K(t,s),\qquad
+ K_{n+1}(t,s)=\int_s^t K(t,r)K_n(r,s)\,\mathrm d\lambda_1(r),
+ \quad n\ge1,
+\]
+oraz operator
+$(Vu)(t)=\int_a^t K(t,s)u(s)\,\mathrm d\lambda_1(s)$.
+W całej sekcji całkujemy względem miary Lebesgue'a.
+\end{definicja}
+
+\begin{twierdzenie}[Reprezentacja iteracji i oszacowania silniowe]
+\label{rc:thm:volterra-iterated-bounds}
+Niech $M=\sup_{\Delta}|K|$. Dla każdego $n\ge1$:
+$K_n$ jest ciągłe na $\Delta$ i
+\[
+ |K_n(t,s)|\le M^n\frac{(t-s)^{n-1}}{(n-1)!},
+ \qquad
+ (V^nu)(t)=\int_a^t K_n(t,s)u(s)\,\mathrm d\lambda_1(s).
+\]
+Druga równość zachodzi punktowo dla $u\in C(I)$
+i prawie wszędzie dla $u\in L^p(I,\lambda_1)$,
+$1\le p\le\infty$. Na każdej z tych przestrzeni
+mamy
+\[
+ \|V^n\|\le \frac{M^n(b-a)^n}{n!}.
+\]
+\end{twierdzenie}
+\begin{proof}
+Dla $n=1$ oszacowanie jest definicją $M$.
+Załóżmy tezę dla $K_n$. Wzór
+\[
+ K_{n+1}(t,s)=(t-s)\int_0^1
+ K(t,s+v(t-s))K_n(s+v(t-s),s)\,\mathrm d\lambda_1(v)
+\]
+pokazuje ciągłość przez jednostajną ciągłość
+całkowanej funkcji na zwartym zbiorze
+$\Delta\times[0,1]$. Dla $t=s$ obie strony
+są zerowe. Z oszacowania indukcyjnego wynika
+\[
+ |K_{n+1}(t,s)|\le\frac{M^{n+1}}{(n-1)!}
+       \int_s^t (r-s)^{n-1}\,\mathrm d\lambda_1(r)
+ =M^{n+1}\frac{(t-s)^n}{n!}.
+\]
+Dla reprezentacji iteracji, przy ustalonym $t$,
+iloczyn $K(t,r)K_n(r,s)u(s)$ jest całkowalny
+bezwzględnie na $a\le s\le r\le t$, ponieważ
+jądra są ograniczone i na skończonym przedziale
+$u\in L^1$. Stąd twierdzenie Fubiniego daje
+\[
+ \begin{aligned}
+ (V^{n+1}u)(t)&=\int_a^t K(t,r)\int_a^r K_n(r,s)u(s)
+                \,\mathrm d\lambda_1(s)\,\mathrm d\lambda_1(r)\\
+ &=\int_a^t\int_s^t K(t,r)K_n(r,s)\,\mathrm d\lambda_1(r)
+                         u(s)\,\mathrm d\lambda_1(s).
+ \end{aligned}
+\]
+Równość dotyczy ciągłych reprezentantów w przypadku
+$C(I)$ i klas funkcji w przypadku $L^p$.
+Operator na $C(I)$ zachowuje ciągłość przez podstawienie
+$s=a+v(t-a)$ oraz ciągłość podcałkowej funkcji
+na zwartym zbiorze.
+Jądro $K_n$ przedłużone zerem poza $\Delta$ ma
+oszacowania
+\[
+ \begin{split}
+ \int_a^t |K_n(t,s)|\,\mathrm d\lambda_1(s)
+ &\le M^n(t-a)^n/n!,\\
+ \int_s^b |K_n(t,s)|\,\mathrm d\lambda_1(t)
+ &\le M^n(b-s)^n/n!.
+ \end{split}
+\]
+Pierwsze oszacowanie daje granicę normy supremum,
+a obie granice w połączeniu z
+\ref{rc:thm:schur-lp} dają podany wynik na $L^p$.
+\end{proof}
+
+\section{Istnienie, jednoznaczność i jądro rezolwenty}
+
+\begin{twierdzenie}[Szereg rezolwenty Volterry]
+\label{rc:thm:volterra-resolvent-series}
+Przy założeniach \ref{rc:thm:volterra-iterated-bounds}
+dla każdego $\lambda\in\mathbb K$ operator
+$I-\lambda V$ jest odwracalny na $C(I)$ i na
+$L^p(I,\lambda_1)$ dla $1\le p\le\infty$, a
+\[
+ (I-\lambda V)^{-1}=\sum_{n=0}^\infty\lambda^n V^n,
+ \qquad
+ \|(I-\lambda V)^{-1}\|\le\exp(|\lambda|M(b-a)).
+\]
+Na $\Delta$ szereg
+$R_\lambda(t,s)=\sum_{n=1}^\infty\lambda^{n-1}K_n(t,s)$
+jest jednostajnie zbieżny i określa ciągłe jądro
+rezolwenty. Dla $f$ w danej przestrzeni jedyne
+rozwiązanie $u-\lambda Vu=f$ ma postać
+\[
+ u(t)=f(t)+\lambda\int_a^t R_\lambda(t,s)f(s)\,
+                           \mathrm d\lambda_1(s).
+\]
+Ponadto $|R_\lambda(t,s)|\le M\exp(|\lambda|M(t-s))$.
+\end{twierdzenie}
+\begin{proof}
+Na mocy \ref{rc:thm:volterra-iterated-bounds} mamy
+$\sum_{n\ge0}\|\lambda^nV^n\|
+\le\sum_{n\ge0}(|\lambda|M(b-a))^n/n!$.
+Szereg zbiega więc w normie operatorowej.
+Jego suma $S$ spełnia
+$(I-\lambda V)S=S(I-\lambda V)=I$,
+ponieważ dla sumy do $N$ oba iloczyny są
+$I-\lambda^{N+1}V^{N+1}$, a ostatni składnik
+dąży do zera w normie operatorowej. Otrzymujemy
+odwracalność, jednoznaczność i granicę normy.
+Oszacowanie iterowanego jądra daje
+\[
+ \sum_{n=1}^\infty|\lambda|^{n-1}|K_n(t,s)|
+ \le M\sum_{n=1}^\infty
+ \frac{(|\lambda|M(t-s))^{n-1}}{(n-1)!}.
+\]
+Majoranta jest ograniczona na $\Delta$, a jej
+ogony dążą jednostajnie do zera. Zatem jądro
+rezolwenty jest ciągłe i ma żądane oszacowanie.
+Zbieżność jednostajna i $f\in L^1(I,\lambda_1)$
+pozwalają całkować szereg wyraz po wyrazie:
+moduł błędu jest co najwyżej supremum modułu ogona
+jądra razy $\|f\|_1$. Korzystając z reprezentacji
+$V^n$ i szeregu odwrotności, uzyskujemy wzór na $u$.
+\end{proof}
+
+\begin{stwierdzenie}[Równania spełniane przez jądro rezolwenty]
+\label{rc:prop:volterra-resolvent-identities}
+Dla $a\le s\le t\le b$ zachodzą obie identyczności
+\[
+ \begin{aligned}
+ R_\lambda(t,s)&=K(t,s)+\lambda\int_s^t
+      K(t,r)R_\lambda(r,s)\,\mathrm d\lambda_1(r),\\
+ R_\lambda(t,s)&=K(t,s)+\lambda\int_s^t
+      R_\lambda(t,r)K(r,s)\,\mathrm d\lambda_1(r).
+ \end{aligned}
+\]
+\end{stwierdzenie}
+\begin{proof}
+Dla ciągłych jąder na $\Delta$ definiujemy iloczyn
+$(A\star B)(t,s)=\int_s^t A(t,r)B(r,s)\,
+\mathrm d\lambda_1(r)$.
+Jest łączny, ponieważ dla trzech jąder całka
+z $A(t,r)B(r,v)C(v,s)$ po trójkącie
+$s\le v\le r\le t$ istnieje bezwzględnie;
+zamiana kolejności całkowania daje
+$(A\star B)\star C=A\star(B\star C)$.
+Wobec rekursji $K_n=K^{\star n}$, więc
+$K\star K_n=K_n\star K=K_{n+1}$.
+Jednostajna zbieżność szeregu $R_\lambda$
+pozwala mnożyć go przez $K$ w sensie $\star$
+wyraz po wyrazie, gdyż
+$\|A\star B\|_\infty\le(b-a)\|A\|_\infty\|B\|_\infty$.
+Podstawiając szereg, otrzymujemy obie identyczności.
+\end{proof}
+
+\begin{wniosek}[Widmo operatora Volterry]
+\label{rc:cor:volterra-spectrum-zero}
+Na zespolonej przestrzeni $C(I)$ oraz
+$L^p(I,\lambda_1)$, $1\le p\le\infty$,
+operator $V$ o ciągłym jądrze ma widmo $\{0\}$.
+\end{wniosek}
+\begin{proof}
+Dla $z\ne0$ odwracalność $zI-V=z(I-z^{-1}V)$
+wynika z \ref{rc:thm:volterra-resolvent-series}.
+Gdyby operator $V$ miał ograniczoną odwrotność, to
+$1=\|I\|\le\|V^{-1}\|^n\|V^n\|\le
+(\|V^{-1}\|M(b-a))^n/n!$, co jest niemożliwe
+dla dużych $n$, ponieważ iloraz kolejnych wyrazów
+po prawej dąży do zera. Zatem $0$ należy do widma.
+\end{proof}
+
+\begin{przyklad}[Dokładna rezolwenta stałego jądra]
+\label{rc:ex:constant-volterra-resolvent}
+Niech $K(t,s)=c$ dla stałej $c\in\mathbb K$.
+Indukcja za pomocą definicji iteracji daje
+$K_n(t,s)=c^n(t-s)^{n-1}/(n-1)!$.
+Zatem $R_\lambda(t,s)=c\exp(\lambda c(t-s))$,
+także dla $c=0$ i $\lambda=0$.
+Dla $f(t)=1$ rozwiązanie ma postać
+$u(t)=\exp(\lambda c(t-a))$: gdy $\lambda c\ne0$,
+całka $\int_a^t\exp(\lambda c(t-s))\,\mathrm d\lambda_1(s)$
+wynosi $(\exp(\lambda c(t-a))-1)/(\lambda c)$,
+a gdy $\lambda c=0$, równanie ma rozwiązanie
+$u=1$. Podstawienie do równania potwierdza wynik.
+\end{przyklad}
+
+\section{Stabilność względem danych i jądra}
+
+\begin{stwierdzenie}[Zależność rozwiązania od danych i jądra]
+\label{rc:prop:volterra-stability}
+Niech $V,W$ będą operatorami Volterry o ciągłych
+jądrach odpowiednio $K,L$ na $\Delta$.
+Niech $M=\|K\|_\infty$, $N=\|L\|_\infty$,
+$D=b-a$ oraz $\eta=\|K-L\|_\infty$.
+Jeżeli $u-\lambda Vu=f$ i $v-\lambda Wv=g$,
+to na każdej z przestrzeni z
+\ref{rc:thm:volterra-iterated-bounds}
+\[
+ \|u-v\|\le
+ e^{|\lambda|MD}\|f-g\|
+ +|\lambda|D\eta e^{|\lambda|(M+N)D}\|g\|.
+\]
+\end{stwierdzenie}
+\begin{proof}
+Odejmowanie równań daje
+$(I-\lambda V)(u-v)=f-g+\lambda(V-W)v$.
+Dla $V-W$ oszacowanie z
+\ref{rc:thm:volterra-iterated-bounds} z $n=1$
+daje $\|V-W\|\le D\eta$. Z
+\ref{rc:thm:volterra-resolvent-series} mamy
+$\|(I-\lambda V)^{-1}\|\le e^{|\lambda|MD}$ i
+$\|v\|\le e^{|\lambda|ND}\|g\|$.
+Zastosowanie odwrotności do różnicy równań
+i nierówność trójkąta dają podaną granicę.
+\end{proof}
+
+\section{Miary z atomami i równania Volterry--Stieltjesa}
+
+Jeżeli $\nu$ jest miarą Lebesgue'a--Stieltjesa
+wyznaczoną przez niemalejącą funkcję prawostronnie
+ciągłą, otrzymujemy równania Volterry--Stieltjesa.
+Przy skokach funkcji rozkładu trzeba jawnie rozróżnić
+całkowanie po $[a,t)$ i po $[a,t]$. Poniżej podajemy
+argument dla dowolnej dodatniej skończonej miary
+borelowskiej; nie zakładamy ciągłości jądra.
+
+\begin{twierdzenie}[Ściśle wcześniejsze argumenty przy miarze skończonej]
+\label{rc:thm:strict-volterra-measure}
+Niech $\nu$ będzie skończoną miarą borelowską na $I$,
+$K$ ograniczonym borelowskim jądrem na $\Delta$.
+W przestrzeni Banacha $B_b(I)$ ograniczonych funkcji
+borelowskich z normą supremum definiujemy
+\[
+ (V_<u)(t)=\int_{[a,t)}K(t,s)u(s)\,\mathrm d\nu(s).
+\]
+Jeżeli $|K|\le M$ i $m=\nu(I)$, to
+$\|V_<^n\|\le M^n m^n/n!$ dla $n\ge1$.
+Dla każdego $\lambda$ równanie
+$u-\lambda V_<u=f$ ma dokładnie jedno rozwiązanie
+w $B_b(I)$ i norma odwrotności jest ograniczona
+przez $\exp(|\lambda|Mm)$.
+\end{twierdzenie}
+\begin{proof}
+Przestrzeń $B_b(I)$ jest zupełna, gdyż jednostajna
+granica ograniczonych funkcji borelowskich jest
+ograniczoną funkcją borelowską. Mierzalność $V_<u$
+wynika z mierzalności jądra przedłużonego zerem
+poza zbiorem $s<t$ i twierdzenia Fubiniego.
+Przez iterowanie całki i twierdzenie Fubiniego
+otrzymujemy dla $n\ge1$
+\[
+ (V_<^nu)(t)=
+ \int_{a\le s_n<\cdots<s_1<t}
+ K(t,s_1)K(s_1,s_2)\cdots K(s_{n-1},s_n)u(s_n)
+                  \,\mathrm d\nu^{\otimes n}(s_1,\ldots,s_n).
+\]
+Wszystkie zamiany kolejności są dozwolone, gdyż
+funkcje są ograniczone, a miary skończone.
+Zbiór ścisłego uporządkowania $s_n<\cdots<s_1$
+ma w $I^n$ miarę nie większą niż $m^n/n!$:
+jego $n!$ obrazów przez permutacje współrzędnych
+są rozłączne i mają tę samą miarę produktową.
+Punktowe oszacowanie iloczynu jąder przez $M^n$
+daje granicę normy. Suma szeregu operatorowego
+$\sum_{n\ge0}\lambda^n V_<^n$ jest odwrotnością,
+tak jak w dowodzie
+\ref{rc:thm:volterra-resolvent-series}.
+Jeżeli $\nu$ nie ma atomów, uwzględnienie punktu $s=t$
+nie zmienia całki; w przypadku atomów potrzebny
+jest następny warunek.
+\end{proof}
+
+\begin{stwierdzenie}[Uwzględnienie atomu na przekątnej]
+\label{rc:prop:volterra-diagonal-atomic}
+Niech $V_{\le}$ będzie operatorem z całką po $[a,t]$
+w sytuacji \ref{rc:thm:strict-volterra-measure}.
+Połóżmy $d(t)=1-\lambda K(t,t)\nu(\{t\})$.
+Jeśli $\inf_{t\in I}|d(t)|=\delta>0$, to równanie
+$u-\lambda V_{\le}u=f$ ma dokładnie jedno rozwiązanie
+w $B_b(I)$ i
+\[
+ \|u\|_\infty\le
+ \delta^{-1}\exp(|\lambda|Mm/\delta)\|f\|_\infty.
+\]
+\end{stwierdzenie}
+\begin{proof}
+Funkcja $t\mapsto\nu(\{t\})$ jest borelowska,
+ponieważ
+$\nu(\{t\})=\int_I\chi_{\{(t,s):s=t\}}(t,s)\,
+\mathrm d\nu(s)$, a przekątna jest domknięta.
+Rozdzielając całkę na $[a,t)$ i singleton $\{t\}$,
+otrzymujemy $d(t)u(t)-\lambda(V_<u)(t)=f(t)$.
+Dzieląc przez $d$ (borelowskie, odwrotność
+ograniczona przez $1/\delta$), dostajemy równanie
+ściśle wcześniejszego argumentu z jądrem
+$\widetilde K(t,s)=K(t,s)/d(t)$ i prawą stroną $f/d$.
+Stosujemy \ref{rc:thm:strict-volterra-measure}
+z granicą jądra $M/\delta$ i normą danych
+nie większą niż $\delta^{-1}\|f\|_\infty$.
+Przekształcenie jest odwracalne, co dowodzi także
+jednoznaczności.
+\end{proof}
+
+\begin{przyklad}[Rezonans wywołany atomem miary]
+\label{rc:ex:volterra-atomic-resonance}
+Niech $I=[0,1]$, $\nu=\delta_0$ będzie miarą
+punktową w zerze, $K(t,s)=1$, $\lambda=1$.
+Dla całkowania po $[0,t]$ równanie ma postać
+$u(t)-u(0)=f(t)$. Przy $t=0$ konieczny jest
+warunek $f(0)=0$; gdy zachodzi, rozwiązania mają
+postać $u=f+c$ dla dowolnego $c\in\mathbb K$.
+Dla $f(0)\ne0$ nie ma rozwiązania. Ponadto
+$V_{\le}^n=V_{\le}$ dla każdego $n\ge1$, więc
+granic normowych z silnią nie można przenieść
+bezpośrednio na całkowanie z uwzględnionym atomem.
+W wersji ściśle wcześniejszej $V_<u(0)=0$,
+a dla $t>0$ mamy $V_<u(t)=u(0)$; stąd $V_<^2=0$,
+a jedynym rozwiązaniem jest $u=f+V_<f$.
+\end{przyklad}
+
+\paragraph{Powiązania.}
+Równania całkowe wynikające z równań różniczkowych
+zwyczajnych mają własne dowody istnienia w skrypcie
+równań różniczkowych. Tutaj argument silniowy dotyczy
+ogólnego ciągłego jądra i osobno miary z atomami;
+w następnej części rozpatrzymy jądra zależne od
+różnicy argumentów i całkowanie na półosi.

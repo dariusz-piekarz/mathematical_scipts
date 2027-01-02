@@ -1,0 +1,417 @@
+% RC-09
+\chapter{Równania całkowo-różniczkowe i równania ewolucyjne z pamięcią}
+\chaptermark{Równania ewolucyjne z pamięcią}
+\label{rc:ch:integrodifferential-memory}
+\providecommand{\atlasref}[2]{#2}
+
+Człon pamięci w równaniu ewolucyjnym zależy od
+całego wcześniejszego przebiegu rozwiązania.
+Dla ograniczonego operatora stanu rozwiązanie
+klasyczne uzyskamy przez całkowanie równania
+różniczkowego. Dla generatora nieograniczonego
+odpowiednia jest postać łagodna, zawierająca
+półgrupę bez pamięci. Rodzina operatorów
+rozwiązujących równanie z pamięcią na ogół nie
+jest półgrupą.
+
+\section{Równanie z ograniczonym operatorem stanu}
+
+\begin{twierdzenie}[Istnienie i jednoznaczność rozwiązania klasycznego]
+\label{rc:thm:bounded-integrodifferential}
+Niech $E$ będzie przestrzenią Banacha,
+$A\in\mathcal L(E)$ ograniczonym operatorem liniowym,
+$B(\cdot,\cdot):\{0\le s\le t\le T\}\to\mathcal L(E)$
+ciągłym w normie operatorowej jądrem operatorowym,
+$f\in C([0,T];E)$ i $x\in E$.
+Wtedy zagadnienie
+\[
+ u'(t)=Au(t)+\int_0^t B(t,s)u(s)\,\mathrm d\lambda_1(s)+f(t),
+ \qquad u(0)=x,
+\]
+gdzie całka jest całką Bochnera, ma dokładnie jedno
+rozwiązanie $u\in C^1([0,T];E)$.
+Jeśli $M=\sup_{s\le t}\|B(t,s)\|$, to
+\[
+ \|u\|_{C([0,T];E)}\le
+ e^{T(\|A\|+TM)}(\|x\|+T\|f\|_{C([0,T];E)}).
+\]
+\end{twierdzenie}
+\begin{proof}
+Całkując równanie różniczkowe i stosując
+twierdzenie Fubiniego dla całki Bochnera (funkcja
+podcałkowa jest ciągła na zwartym trójkącie,
+a jej norma ograniczona), otrzymujemy równoważne
+równanie
+\[
+ \begin{aligned}
+ u(t)&=g(t)+\int_0^t H(t,s)u(s)\,\mathrm d\lambda_1(s),\\
+ g(t)&=x+\int_0^t f(r)\,\mathrm d\lambda_1(r),\qquad
+ H(t,s)=A+\int_s^t B(r,s)\,\mathrm d\lambda_1(r).
+ \end{aligned}
+\]
+Całka definiująca $H$ jest całką Bochnera
+w przestrzeni operatorów. Jądro jest ciągłe w normie
+operatorowej i $\|H(t,s)\|\le L:=\|A\|+TM$.
+Niech $W$ oznacza operator całkowy o jądrze $H$
+na $C([0,T];E)$. Szereg iteracji ma oszacowania
+$\|(W^ng)(t)\|\le L^nt^n\|g\|_\infty/n!$:
+dla $n=0$ jest to definicja normy, a w kroku
+indukcyjnym korzystamy z
+\[
+ \|W^{n+1}g(t)\|
+ \le L\int_0^t \frac{L^ns^n}{n!}\|g\|_\infty\,
+                         \mathrm d\lambda_1(s)
+ =\frac{L^{n+1}t^{n+1}}{(n+1)!}\|g\|_\infty.
+\]
+Stąd $\sum_{n\ge0}W^n$ zbiega w normie operatorowej
+do obustronnej odwrotności $I-W$ (teleskopowanie).
+Norma rozwiązania ciągłego $u$ nie przekracza
+$e^{LT}\|g\|_\infty$.
+Odwrotnie, dla tego rozwiązania przez Fubiniego
+uzyskujemy
+\[
+ u(t)=x+\int_0^t\left(Au(r)+f(r)
+           +\int_0^r B(r,s)u(s)\,\mathrm d\lambda_1(s)\right)
+                                      \,\mathrm d\lambda_1(r).
+\]
+Wyrażenie w nawiasie jest ciągłą funkcją wektorową
+dzięki ciągłości jądra i $u$ (zmienny przedział
+można przekształcić do $[0,1]$). Twierdzenie
+Newtona--Leibniza dla ciągłej funkcji o wartościach
+w przestrzeni Banacha daje $u\in C^1$ i wyjściowe
+równanie. Jednoznaczność ciągłego rozwiązania
+równania całkowego zapewnia jednoznaczność
+rozwiązania klasycznego.
+\end{proof}
+
+\section{Rozwiązanie łagodne przy generatorze półgrupy}
+
+\begin{definicja}[Rozwiązanie łagodne równania z pamięcią]
+\label{rc:def:mild-memory}
+Niech $(S(t))_{t\ge0}$ będzie silnie ciągłą półgrupą
+ograniczonych operatorów na $E$:
+$S(0)=I$, $S(t+s)=S(t)S(s)$ i
+$t\mapsto S(t)x$ jest ciągła dla każdego $x\in E$.
+Generator $A$ ma dziedzinę złożoną z $x\in E$,
+dla których istnieje granica
+$Ax=\lim_{h\downarrow0}(S(h)x-x)/h$.
+Dla ciągłego jądra operatorowego $B(r,s)$
+i $f\in C([0,T];E)$ rozwiązaniem łagodnym równania
+z pamięcią nazywamy funkcję $u\in C([0,T];E)$
+spełniającą
+\[
+ \begin{aligned}
+ u(t)&=S(t)x+\int_0^t S(t-r)f(r)\,\mathrm d\lambda_1(r)\\
+ &\quad+\int_0^t S(t-r)
+         \int_0^r B(r,s)u(s)\,\mathrm d\lambda_1(s)
+                             \,\mathrm d\lambda_1(r).
+ \end{aligned}
+\]
+Całki funkcji o wartościach w $E$ są rozumiane
+w sensie Bochnera. Nie zakładamy tu, że $u(t)\in D(A)$.
+\end{definicja}
+
+\begin{twierdzenie}[Rozwiązywalność łagodna i stabilność na przedziale skończonym]
+\label{rc:thm:mild-memory-existence}
+Niech $S$ będzie jak powyżej, a $B$ ciągłe w normie
+operatorowej na trójkącie $0\le s\le r\le T$.
+Niech $M_S=\sup_{0\le t\le T}\|S(t)\|$,
+$M_B=\sup_{s\le r}\|B(r,s)\|$.
+Zagadnienie \ref{rc:def:mild-memory} ma dokładnie
+jedno rozwiązanie łagodne dla wszystkich $x,f$.
+Dla danych $x,f$ i $y,g$ odpowiednie rozwiązania
+$u,v$ spełniają
+\[
+ \|u-v\|_\infty\le
+ M_S e^{M_SM_BT^2}(\|x-y\|+T\|f-g\|_\infty).
+\]
+Rozwiązanie zależy liniowo od danych.
+\end{twierdzenie}
+\begin{proof}
+Silna ciągłość półgrupy daje
+$\sup_{t\in[0,T]}\|S(t)x\|<\infty$ dla
+każdego $x$, więc twierdzenie o jednostajnej
+ograniczoności zapewnia skończoność $M_S$.
+Iloczyn $S(t-r)B(r,s)u(s)$ jest ciągły wektorowo
+na zwartym zbiorze trójek $0\le s\le r\le t\le T$:
+dla zbieżnych argumentów różnicę rozdzielamy na
+zmianę wektora (kontrolowaną przez $M_S$)
+i zmianę $S$ na ustalonym wektorze (silna ciągłość).
+Twierdzenie Fubiniego dla całki Bochnera daje równanie
+$u=g_0+Wu$, gdzie
+\[
+ \begin{aligned}
+ g_0(t)&=S(t)x+\int_0^t S(t-r)f(r)\,\mathrm d\lambda_1(r),\\
+ (Wu)(t)&=\int_0^t H(t,s)u(s)\,\mathrm d\lambda_1(s),\qquad
+ H(t,s)z=\int_s^t S(t-r)B(r,s)z\,\mathrm d\lambda_1(r)
+ \quad (z\in E).
+ \end{aligned}
+\]
+Całka definiująca $H(t,s)z$ jest całką Bochnera
+w $E$, nie wymagamy całkowalności półgrupy
+w normie przestrzeni operatorów.
+Operator liniowy $H(t,s)$ ma normę co najwyżej
+$M_SM_B(t-s)\le M_SM_BT=:L$. Dla każdego $z$
+jest silnie ciągły względem $(t,s)$:
+po podstawieniu $r=s+v(t-s)$ stosujemy
+zbieżność zdominowaną dzięki ciągłości wektorowej
+i jednostajnym granicom norm.
+Wobec wspólnej granicy norm jądro jest również
+ciągłe razem z argumentem wektorowym $u(s)$,
+więc $W$ działa na $C([0,T];E)$.
+Indukcja jak w \ref{rc:thm:bounded-integrodifferential}
+daje $\|W^n\|\le L^nT^n/n!$.
+Szereg $\sum_{n\ge0}W^n$ jest zatem ograniczoną
+odwrotnością $I-W$. Funkcja $g_0$ jest ciągła
+z tej samej przyczyny co całka jądrowa.
+Dla różnicy dwóch prawych stron
+$\|g_{0,x,f}-g_{0,y,g}\|_\infty
+\le M_S(\|x-y\|+T\|f-g\|_\infty)$.
+Mnożąc przez oszacowanie normy odwrotności
+$e^{LT}$, uzyskujemy tezę, włącznie z liniowością.
+\end{proof}
+
+\begin{stwierdzenie}[Zgodność rozwiązania klasycznego z łagodnym]
+\label{rc:prop:classical-implies-mild}
+Niech $u\in C^1([0,T];E)$ i $u(t)\in D(A)$,
+a $t\mapsto Au(t)$ będzie ciągła. Jeśli $u$ spełnia
+równanie różniczkowe z pamięcią z generatorem $A$
+i danymi z \ref{rc:thm:mild-memory-existence}, to
+spełnia równanie łagodne.
+\end{stwierdzenie}
+\begin{proof}
+Dla $z\in D(A)$ z identyczności półgrupowej
+wynika $S(v)z\in D(A)$ i
+$\frac{\mathrm d}{\mathrm dv}S(v)z=S(v)Az$
+dla $v>0$ (różnicę z prawej otrzymujemy bezpośrednio
+z definicji generatora, z lewej używamy
+$S(v-h)(S(h)z-z)/h$ i silnej ciągłości).
+Ustalmy $t$ i różniczkujmy $S(t-r)u(r)$
+względem $r\in(0,t)$. Rozbijając iloraz
+różnicowy na zmianę wektora i zmianę półgrupy
+na ustalonym $u(r)\in D(A)$, otrzymujemy
+$S(t-r)(u'(r)-Au(r))$; pochodna jest ciągła,
+również jednostronnie na końcach, z przyjętych
+założeń. Twierdzenie Newtona--Leibniza daje
+\[
+ u(t)-S(t)x=\int_0^t S(t-r)(u'(r)-Au(r))\,
+                                    \mathrm d\lambda_1(r).
+\]
+Po podstawieniu równania różniczkowego prawa
+strona jest dokładnie sumą obu całek z definicji
+rozwiązania łagodnego.
+\end{proof}
+
+\section{Rodzina rezolwenty dla pamięci splotowej}
+
+\begin{twierdzenie}[Operatorowa rodzina rezolwenty]
+\label{rc:thm:memory-resolvent-family}
+Niech $B(r,s)=B_0(r-s)$, gdzie
+$B_0:[0,\infty)\to\mathcal L(E)$ jest ciągła
+w normie operatorowej i $S$ jest silnie ciągłą
+półgrupą. Istnieje jedyna silnie ciągła rodzina
+ograniczonych operatorów $R(t)$, $t\ge0$, która
+dla każdego $x\in E$ spełnia
+\[
+ R(t)x=S(t)x+\int_0^t H(t-s)R(s)x\,\mathrm d\lambda_1(s),
+ \qquad H(t)x=\int_0^t S(t-r)B_0(r)x\,\mathrm d\lambda_1(r).
+\]
+Rozwiązanie łagodne równania z pamięcią i
+wymuszeniem $f$ ma postać
+\[
+ u(t)=R(t)x+\int_0^t R(t-s)f(s)\,\mathrm d\lambda_1(s).
+\]
+\end{twierdzenie}
+\begin{proof}
+Dla pamięci splotowej podstawienie $r=s+v$
+w formule z dowodu
+\ref{rc:thm:mild-memory-existence} daje jądro $H(t-s)$.
+Dla $f=0$ i danych początkowych $x$ określamy
+$R(t)x$ jako wartość jedynego rozwiązania łagodnego.
+Liniowość i oszacowanie z tamtego twierdzenia
+dają ograniczoność $R(t)$ i jednostajną granicę
+norm na każdym skończonym przedziale.
+Rozwiązania na różnych skończonych przedziałach
+są zgodne na częściach wspólnych przez
+jednoznaczność, co definiuje $R$ na półosi.
+Silna ciągłość wynika z ciągłości rozwiązania
+dla każdego $x$. Równanie operatorowe zachodzi
+po zastosowaniu do każdego wektora.
+Dla skończonego $T$ sploty rodzin operatorów
+z funkcjami wektorowymi rozumiemy jako całki
+Bochnera w $E$. Dzięki silnej ciągłości rodzin,
+ciągłości $f$ i lokalnej ograniczoności norm
+całki z iloczynów operatorów są bezwzględnie
+całkowalne po trójkącie, a twierdzenie Fubiniego
+daje łączność w ustalonej kolejności czynników:
+$H*(R*f)=(H*R)*f$.
+Podstawiając $u=Rx+R*f$ po prawej stronie
+równania $u=Sx+S*f+H*u$, uzyskujemy
+$(S+H*R)x+(S+H*R)*f=Rx+R*f$.
+Stąd wzór jest rozwiązaniem łagodnym;
+jednoznaczność wynika z
+\ref{rc:thm:mild-memory-existence}.
+\end{proof}
+
+\begin{przyklad}[Rodzina rezolwenty nie musi być półgrupą]
+\label{rc:ex:memory-not-semigroup}
+Niech $E=\mathbb R$, $A=0$, $B_0=1$, $f=0$.
+Równanie klasyczne ma postać
+$u'(t)=\int_0^t u(s)\,\mathrm d\lambda_1(s)$,
+$u(0)=x$. Pochodna jest ciągła i różniczkowanie
+daje $u''(t)=u(t)$, $u'(0)=0$.
+Jedynym rozwiązaniem jest $u(t)=x\cosh t$:
+sprawdzenie przez podstawienie i jednoznaczność
+wynika z \ref{rc:thm:bounded-integrodifferential}.
+Zatem $R(t)$ jest mnożeniem przez $\cosh t$.
+Dla $t,s>0$ zachodzi
+$\cosh(t+s)=\cosh t\cosh s+\sinh t\sinh s
+\ne\cosh t\cosh s$, więc $R(t+s)\ne R(t)R(s)$.
+\end{przyklad}
+
+\section{Oszacowania wykładnicze i transformacja Laplace'a}
+
+\begin{stwierdzenie}[Globalne oszacowanie rodziny rezolwenty]
+\label{rc:prop:memory-exponential-bound}
+Przyjmijmy założenia
+\ref{rc:thm:memory-resolvent-family} oraz
+$\|S(t)\|\le M_Se^{\omega t}$,
+$\|B_0(t)\|\le M_Be^{\beta t}$ dla $t\ge0$.
+Dla $a>\max(\omega,\beta)$ i
+$q=M_SM_B/((a-\omega)(a-\beta))<1$ mamy
+$\|R(t)\|\le M_Se^{at}/(1-q)$.
+Jeśli $F=\sup_{t\ge0}e^{-at}\|f(t)\|<\infty$,
+to dla rozwiązania z danych $x,f$ zachodzi
+\[
+ \sup_{t\ge0}e^{-at}\|u(t)\|
+ \le \frac{M_S}{1-q}\left(\|x\|+\frac{F}{a-\omega}\right).
+\]
+\end{stwierdzenie}
+\begin{proof}
+Z definicji $H$ mamy dla $t\ge0$
+$\|H(t)\|\le M_SM_B\int_0^t e^{\omega(t-r)+\beta r}\,
+\mathrm d\lambda_1(r)$.
+Całka względem $t$ z prawej strony mnożonej
+przez $e^{-at}$ jest przez twierdzenie Tonellego
+równa $q$. Na każdym $[0,T]$ wyposażamy przestrzeń
+ciągłych funkcji wektorowych w normę
+$\|u\|_{\infty,a}=\sup_{0\le t\le T}e^{-at}\|u(t)\|$.
+Z oszacowania iloczynu i całki przez normę
+wynika $\|H*u\|_{\infty,a}\le q\|u\|_{\infty,a}$.
+Podobnie
+$\|Sx+S*f\|_{\infty,a}\le M_S\|x\|
++M_SF/(a-\omega)$, gdyż
+$\int_0^\infty e^{-(a-\omega)r}\,\mathrm d\lambda_1(r)
+=1/(a-\omega)$.
+Równanie $u=Sx+S*f+H*u$ i nierówność trójkąta
+dają po przeniesieniu składnika z $q$ żądane
+oszacowanie, niezależne od $T$. Biorąc supremum
+po $T$, otrzymujemy granicę na półosi.
+Dla $f=0$ i wszystkich $x$ o normie $1$ daje
+ona podane oszacowanie $R$.
+\end{proof}
+
+\begin{twierdzenie}[Transformacja rodziny rezolwenty z pamięcią]
+\label{rc:thm:memory-laplace-resolvent}
+Niech $E$ będzie zespoloną przestrzenią Banacha,
+a założenia \ref{rc:prop:memory-exponential-bound}
+spełnione z wybranym $a$. Dla $z\in\mathbb C$,
+$\operatorname{Re}z>a$, definiujemy silne transformaty
+$\widehat S(z)x$, $\widehat R(z)x$ i
+$\widehat B_0(z)x$ przez całkowanie odpowiednio
+$e^{-zt}S(t)x$, $e^{-zt}R(t)x$, $e^{-zt}B_0(t)x$
+po $t\in[0,\infty)$ względem $\lambda_1$.
+Zachodzi
+\[
+ \widehat R(z)=(zI-A-\widehat B_0(z))^{-1},
+\]
+gdzie odwrotność po prawej jest operatorem
+z $E$ do $D(A)\subset E$.
+\end{twierdzenie}
+\begin{proof}
+Wszystkie całki są bezwzględnie zbieżne w sensie
+Bochnera w $E$ dzięki granicom wykładniczym.
+Najpierw pokażemy $\widehat S(z)=(zI-A)^{-1}$.
+Dla $y=\widehat S(z)x$ identyczność półgrupowa
+i przesunięcie zmiennej dają
+\[
+ S(h)y=e^{zh}\left(y-\int_0^h e^{-zt}S(t)x\,
+                                      \mathrm d\lambda_1(t)\right).
+\]
+Stąd $(S(h)y-y)/h\to zy-x$ z silnej ciągłości
+w zerze. Z definicji generatora $y\in D(A)$ i
+$(zI-A)y=x$. Dla $y\in D(A)$ pochodna
+$S(t)y$ wynosi $S(t)Ay$ (dowód w
+\ref{rc:prop:classical-implies-mild}); całkowanie
+przez części dla ciągłej funkcji wektorowej
+$t\mapsto e^{-zt}S(t)y$ daje
+$\widehat S(z)(zI-A)y=y$, gdyż wyraz brzegowy
+w nieskończoności znika dla $\operatorname{Re}z>\omega$.
+Wynika stąd obustronna odwrotność.
+
+Transformując równanie $R=S+H*R$ wektorowo,
+otrzymujemy
+$\widehat R=\widehat S+\widehat S\widehat B_0\widehat R$;
+Twierdzenie Fubiniego stosujemy do całek Bochnera po półosi
+w obu zmiennych, co jest dozwolone przez oszacowanie
+modułów wykładniczych i $\operatorname{Re}z>a$.
+Kolejność operatorów jest istotna: dla splotu $H=S*B_0$
+transformacja daje iloczyn $\widehat S\widehat B_0$.
+Ponieważ
+$\|\widehat S\widehat B_0\|\le
+M_SM_B/((\operatorname{Re}z-\omega)(\operatorname{Re}z-\beta))
+\le q<1$, operator $I-\widehat S\widehat B_0$
+jest odwracalny. Równanie transformowane pokazuje
+$\widehat R=\widehat S(I+\widehat B_0\widehat R)$,
+więc obraz $\widehat R$ zawiera się w $D(A)$.
+Stosując $zI-A$ do tej identyczności otrzymujemy
+$(zI-A-\widehat B_0)\widehat R=I$.
+Jeżeli $y\in D(A)$ oraz $(zI-A-\widehat B_0)y=0$,
+to $y=\widehat S\widehat B_0 y$, co daje $y=0$
+z odwracalności $I-\widehat S\widehat B_0$.
+Operator z dziedziną $D(A)$ jest zatem bijekcją
+na $E$ i ma wskazaną odwrotność.
+\end{proof}
+
+\begin{przyklad}[Pamięć wykładnicza i utrata stabilności]
+\label{rc:ex:exponential-memory-stability}
+Dla rzeczywistego równania z $A=-d$, $d>0$,
+$B_0(t)=ce^{-\beta t}$, $c,\beta>0$, $f=0$,
+wprowadzamy zmienną pamięci
+\[
+ v(t)=c\int_0^t e^{-\beta(t-s)}u(s)\,\mathrm d\lambda_1(s).
+\]
+Różniczkowanie według \ref{rc:lem:volterra-derivative}
+daje $v'=cu-\beta v$, $v(0)=0$. Z wyjściowego
+równania $u'=-du+v$, więc
+$u''+(d+\beta)u'+(d\beta-c)u=0$.
+Warunki początkowe to $u(0)=x$, $u'(0)=-dx$.
+Pierwiastki wielomianu charakterystycznego są
+\[
+ r_\pm=-\frac{d+\beta}{2}
+        \pm\frac12\sqrt{(d-\beta)^2+4c}.
+\]
+Są różne i rzeczywiste. Rozwiązanie ma postać
+$u(t)=C_+e^{r_+t}+C_-e^{r_-t}$; podstawiając
+warunki początkowe, otrzymujemy
+$C_+=(-d-r_-)x/(r_+-r_-)$ i $C_-=x-C_+$.
+Ponieważ $c>0$, zachodzi $r_-<-d$, zatem dla
+$x\ne0$ współczynnik $C_+$ jest niezerowy.
+Dla $c<d\beta$ oba pierwiastki są ujemne;
+dla $c=d\beta$ mamy $r_+=0$ i rozwiązanie dąży
+do niezerowej stałej dla $x\ne0$.
+Dla $c>d\beta$ zachodzi $r_+>0$, a więc
+rozwiązanie z niezerowym $x$ rośnie wykładniczo.
+Pamięć może zniszczyć asymptotyczną stabilność,
+mimo że samo równanie bez pamięci
+$u'=-du$ jest wykładniczo stabilne.
+\end{przyklad}
+
+\paragraph{Powiązania.}
+Równania bez pamięci i ich szczegółowa regularność
+dla konkretnych generatorów są rozpatrywane m.in.
+w \atlasref{PDE-12::thm:pde12-duhamel}{RRC-12}.
+Wzory łagodne dla pamięci nie zakładają, że rozwiązanie
+należy do dziedziny generatora. Nie wyprowadzamy
+stąd gładkości klasycznej dla dowolnego nieograniczonego
+generatora ani własności półgrupowej rodziny $R$.

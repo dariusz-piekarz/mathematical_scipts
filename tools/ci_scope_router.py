@@ -160,7 +160,7 @@ PREAMBLES = {'AA':'abstract_algebra','AP':'commutative_algebra','TR':'representa
              'GMT':'geometric_measure_theory','MOD':'model_theory','PDE':'partial_differential_equations',
              'P1':'probability_volume_i','P2':'probability_volume_ii','P3':'probability_volume_iii','P4':'probability_volume_iv',
              'AM1':'mathematical_analysis_i','AM2':'mathematical_analysis_ii','RTPC':'extended_differentiation_integration',
-             'GWY':'convex_geometry','AWY':'convex_analysis','PRMO':'mathematical_programming','GMET':'metric_geometry','RGA':'real_analytic_geometry','GOM':'o_minimal_geometry','TL':'elementary_number_theory','TCN':'nonarchimedean_fields','ANI1':'nonarchimedean_analysis_i','ANI2':'nonarchimedean_analysis_ii','ANI3':'nonarchimedean_analysis_iii','ANI4':'nonarchimedean_analysis_iv','ASY':'asymptotic_analysis','TA':'approximation_theory','AMM':'metric_measure_analysis','RU':'fractional_calculus','RRZ':'ordinary_differential_equations','FSG':'function_space_geometry','AZ1':'complex_analysis_i'}
+             'GWY':'convex_geometry','AWY':'convex_analysis','PRMO':'mathematical_programming','GMET':'metric_geometry','RGA':'real_analytic_geometry','GOM':'o_minimal_geometry','TL':'elementary_number_theory','TCN':'nonarchimedean_fields','ANI1':'nonarchimedean_analysis_i','ANI2':'nonarchimedean_analysis_ii','ANI3':'nonarchimedean_analysis_iii','ANI4':'nonarchimedean_analysis_iv','ASY':'asymptotic_analysis','TA':'approximation_theory','RC':'integral_equations','AMM':'metric_measure_analysis','RU':'fractional_calculus','RRZ':'ordinary_differential_equations','FSG':'function_space_geometry','AZ1':'complex_analysis_i'}
 
 def catalog(root):
     data=json.loads((root/'catalog/books.json').read_text(encoding='utf-8'))
@@ -353,6 +353,8 @@ def route(before,after,changed,*,rtpc_validation_unchanged=False,alias_delta=Non
         paths['.github/workflows/asymptotic-analysis-validation.yml']={'asymptotic_analysis'}
     if 'approximation_theory' in all_books:
         paths['.github/workflows/approximation-theory-validation.yml']={'approximation_theory'}
+    if 'integral_equations' in all_books:
+        paths['.github/workflows/integral-equations-validation.yml']={'integral_equations'}
     if 'real_analytic_geometry' in all_books:
         paths['.github/workflows/real-analytic-geometry-validation.yml']={'real_analytic_geometry'}
     if 'metric_geometry' in all_books:
@@ -504,8 +506,8 @@ def route(before,after,changed,*,rtpc_validation_unchanged=False,alias_delta=Non
               re.fullmatch(r'application/config/KANDYDACI_SCALEN_AT_DG_ETAP_0[2-8]\.json',p) or
               re.fullmatch(r'application/tests/test_topology[^/]*\.py',p) or
               re.fullmatch(r'tools/tests/test_abstract_algebra[^/]*\.(?:py|js)',p) or
-              re.fullmatch(r'tools/tests/test_(?:convex_(?:geometry|analysis)|mathematical_programming|metric_geometry|real_analytic_geometry|o_minimal_geometry|elementary_number_theory|nonarchimedean_fields|nonarchimedean_analysis_i|nonarchimedean_analysis_ii|nonarchimedean_analysis_iii|nonarchimedean_analysis_iv|asymptotic_analysis|approximation_theory|metric_measure_analysis)_ch(?:[0-9]{2}|_global)\.py',p) or
-              p in {'application/tests/test_convex_geometry_integration.py','application/tests/test_convex_analysis_integration.py','application/tests/test_mathematical_programming_integration.py','application/tests/test_metric_geometry_integration.py','application/tests/test_real_analytic_geometry_integration.py','application/tests/test_o_minimal_geometry_integration.py','application/tests/test_elementary_number_theory_integration.py','application/tests/test_nonarchimedean_fields_integration.py','application/tests/test_nonarchimedean_analysis_i_integration.py','application/tests/test_nonarchimedean_analysis_ii_integration.py','application/tests/test_nonarchimedean_analysis_iii_integration.py','application/tests/test_nonarchimedean_analysis_iv_integration.py','application/tests/test_asymptotic_analysis_integration.py','application/tests/test_approximation_theory_integration.py','application/tests/test_metric_measure_analysis_integration.py'} or
+              re.fullmatch(r'tools/tests/test_(?:convex_(?:geometry|analysis)|mathematical_programming|metric_geometry|real_analytic_geometry|o_minimal_geometry|elementary_number_theory|nonarchimedean_fields|nonarchimedean_analysis_i|nonarchimedean_analysis_ii|nonarchimedean_analysis_iii|nonarchimedean_analysis_iv|asymptotic_analysis|approximation_theory|integral_equations|metric_measure_analysis)_ch(?:[0-9]{2}|_global)\.py',p) or
+              p in {'application/tests/test_convex_geometry_integration.py','application/tests/test_convex_analysis_integration.py','application/tests/test_mathematical_programming_integration.py','application/tests/test_metric_geometry_integration.py','application/tests/test_real_analytic_geometry_integration.py','application/tests/test_o_minimal_geometry_integration.py','application/tests/test_elementary_number_theory_integration.py','application/tests/test_nonarchimedean_fields_integration.py','application/tests/test_nonarchimedean_analysis_i_integration.py','application/tests/test_nonarchimedean_analysis_ii_integration.py','application/tests/test_nonarchimedean_analysis_iii_integration.py','application/tests/test_nonarchimedean_analysis_iv_integration.py','application/tests/test_asymptotic_analysis_integration.py','application/tests/test_approximation_theory_integration.py','application/tests/test_integral_equations_integration.py','application/tests/test_metric_measure_analysis_integration.py'} or
               re.fullmatch(r'tools/tests/test_category_theory_ch[^/]*\.py',p)):
             # These inputs are executed by their original regression/structural
             # jobs before TeX; changing them is not itself a PDF dependency.
@@ -704,7 +706,7 @@ def route(before,after,changed,*,rtpc_validation_unchanged=False,alias_delta=Non
             full=True
             reasons[p]='shared_reference_index_implementation'
         elif p=='application/backend/generator.py' and 'topological_groups' in all_books:
-            reference_test_books |= all_books & (HAAR_VALIDATION_BOOKS | {'convex_geometry','convex_analysis','mathematical_programming','metric_geometry','real_analytic_geometry','o_minimal_geometry','elementary_number_theory','nonarchimedean_fields','nonarchimedean_analysis_i','nonarchimedean_analysis_ii','nonarchimedean_analysis_iii','nonarchimedean_analysis_iv','asymptotic_analysis','approximation_theory','metric_measure_analysis'})
+            reference_test_books |= all_books & (HAAR_VALIDATION_BOOKS | {'convex_geometry','convex_analysis','mathematical_programming','metric_geometry','real_analytic_geometry','o_minimal_geometry','elementary_number_theory','nonarchimedean_fields','nonarchimedean_analysis_i','nonarchimedean_analysis_ii','nonarchimedean_analysis_iii','nonarchimedean_analysis_iv','asymptotic_analysis','approximation_theory','integral_equations','metric_measure_analysis'})
             reasons[p]='haar_project_export_and_shared_app_validation'
         elif p == 'sources/pl/algebraic_topology_candidate/35-ekwiwariantna-topologia-algebraiczna.tex' and 'algebraic_topology' in all_books:
             # The equivariant-topology candidate is not an input of the active PDF.

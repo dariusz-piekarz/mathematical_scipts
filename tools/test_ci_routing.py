@@ -472,9 +472,9 @@ class RoutingTests(unittest.TestCase):
                 self.assertIn('git","diff","--name-only",base,"HEAD"', source)
                 self.assertNotIn(f"./.github/workflows/{workflow}", router)
                 continue
-            if group in {"gwy", "awy", "prmo", "gmet", "rga", "gom", "tl", "tcn", "ani1", "ani2", "ani3", "ani4", "asy", "ta", "amm"}:
+            if group in {"gwy", "awy", "prmo", "gmet", "rga", "gom", "tl", "tcn", "ani1", "ani2", "ani3", "ani4", "asy", "ta", "rc", "amm"}:
                 # The three books have dedicated source/manifest workflows.
-                book = {"gwy": "convex_geometry", "awy": "convex_analysis", "prmo": "mathematical_programming", "gmet": "metric_geometry", "rga": "real_analytic_geometry", "gom": "o_minimal_geometry", "tl": "elementary_number_theory", "tcn": "nonarchimedean_fields", "ani1": "nonarchimedean_analysis_i", "ani2": "nonarchimedean_analysis_ii", "ani3": "nonarchimedean_analysis_iii", "ani4": "nonarchimedean_analysis_iv", "asy": "asymptotic_analysis", "ta": "approximation_theory", "amm": "metric_measure_analysis"}[group]
+                book = {"gwy": "convex_geometry", "awy": "convex_analysis", "prmo": "mathematical_programming", "gmet": "metric_geometry", "rga": "real_analytic_geometry", "gom": "o_minimal_geometry", "tl": "elementary_number_theory", "tcn": "nonarchimedean_fields", "ani1": "nonarchimedean_analysis_i", "ani2": "nonarchimedean_analysis_ii", "ani3": "nonarchimedean_analysis_iii", "ani4": "nonarchimedean_analysis_iv", "asy": "asymptotic_analysis", "ta": "approximation_theory", "rc": "integral_equations", "amm": "metric_measure_analysis"}[group]
                 workflow = book.replace("_", "-") + "-validation.yml"
                 code = group.upper()
                 self.assertEqual(ids, (book,))

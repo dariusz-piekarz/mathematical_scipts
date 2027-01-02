@@ -1,0 +1,382 @@
+% RC-06
+\chapter{Równania splotowe na półosi i transformacja Laplace'a}
+\chaptermark{Równania splotowe na półosi}
+\label{rc:ch:convolution-halfline}
+\providecommand{\atlasref}[2]{#2}
+
+Dla jądra zależnego od różnicy argumentów operator
+Volterry jest operatorem splotowym na półosi.
+W przeciwieństwie do skończonego przedziału
+nie oczekujemy automatycznej ograniczoności jego
+rezolwenty w nieważonej normie na całej półosi.
+Wagi wykładnicze pozwolą jednocześnie skonstruować
+rezolwentę i określić warunki stabilności.
+
+\section{Splot i przestrzenie z wagą wykładniczą}
+
+\begin{definicja}[Przyczynowy splot i normy ważone]
+\label{rc:def:causal-weighted-convolution}
+Na $\mathbb R_+=[0,\infty)$ przyjmujemy miarę
+Lebesgue'a. Dla $a\in\mathbb R$ i $1\le p\le\infty$
+definiujemy
+\[
+ L_a^p=\{u:e^{-a(\cdot)}u\in L^p(\mathbb R_+,\lambda_1)\},
+ \qquad \|u\|_{p,a}=\|e^{-a(\cdot)}u\|_{L^p(\mathbb R_+,\lambda_1)}.
+\]
+Dla jąder i funkcji lokalnie całkowalnych splot na
+półosi ma postać
+\[
+ (k*u)(t)=\int_0^t k(t-s)u(s)\,\mathrm d\lambda_1(s)
+\]
+dla prawie każdego $t$, gdzie całka jest
+bezwzględnie zbieżna. Funkcje przedłużone zerem do
+argumentów ujemnych dają zwykły splot na prostej.
+\end{definicja}
+
+\begin{twierdzenie}[Ważona nierówność Younga dla splotu na półosi]
+\label{rc:thm:young-weighted-halfline}
+Dla $a\in\mathbb R$, $k\in L_a^1$ i $u\in L_a^p$,
+$1\le p\le\infty$, splot jest dobrze określony
+prawie wszędzie i
+$\|k*u\|_{p,a}\le\|k\|_{1,a}\|u\|_{p,a}$.
+Przestrzeń $L_a^1$ z tym splotem jest przemienną
+algebrą Banacha (bez dołączonej jedynki).
+\end{twierdzenie}
+\begin{proof}
+Mnożenie przez $e^{-at}$ jest izometrycznym
+izomorfizmem $L_a^p$ z $L^p$ i
+$e^{-at}(k*u)(t)=(\widetilde k*\widetilde u)(t)$,
+gdzie $\widetilde k(r)=e^{-ar}k(r)$,
+$\widetilde u(s)=e^{-as}u(s)$; wynika to
+z $e^{-at}=e^{-a(t-s)}e^{-as}$.
+Wystarczy więc $a=0$. Dla $p=1$ twierdzenie
+Tonellego po podstawieniu $r=t-s$ daje
+\[
+ \int_0^\infty\int_0^t |k(t-s)u(s)|
+                        \,\mathrm d\lambda_1(s)\,\mathrm d\lambda_1(t)
+   =\|k\|_1\|u\|_1,
+\]
+co zapewnia bezwzględną całkowalność prawie wszędzie
+i oszacowanie normy splotu. Dla $p=\infty$
+moduł całki nie przekracza $\|k\|_1\|u\|_\infty$
+dla prawie każdego $t$.
+Dla $1<p<\infty$ używamy nierówności Höldera
+z rozkładem $|k(t-s)|=|k(t-s)|^{1/p'}|k(t-s)|^{1/p}$:
+\[
+ \left(\int_0^t |k(t-s)u(s)|\,\mathrm d\lambda_1(s)\right)^p
+ \le\|k\|_1^{p-1}
+       \int_0^t |k(t-s)||u(s)|^p\,\mathrm d\lambda_1(s).
+\]
+Po całkowaniu względem $t$ stosujemy Tonellego
+i uzyskujemy $\|k*u\|_p^p\le\|k\|_1^p\|u\|_p^p$
+oraz skończoność wewnętrznej całki prawie wszędzie.
+Mierzalność i niezależność od przedstawicieli
+wynikają z twierdzeń Fubiniego i Tonellego.
+Dla $p=1$ przemienność wynika z podstawienia
+$s\mapsto t-s$, a łączność przez Fubiniego:
+potrójny iloczyn w całce po $r,s,v\ge0$
+jest bezwzględnie całkowalny, z całką modułu
+równą iloczynowi trzech norm $L^1$.
+Zamiana kolejności całkowania w odpowiednich
+przekrojach $r+s+v=t$ daje łączność prawie
+wszędzie; można to też zapisać jako
+$(k*l)*u(t)=\int_0^t\int_0^{t-v}
+ k(t-v-s)l(s)u(v)\,\mathrm d\lambda_1(s)\,\mathrm d\lambda_1(v)$.
+Zupełność wynika z izometrii do $L^1$. Brak jedynki:
+gdyby $e\in L^1$ było jedynką dla splotu,
+to dla $u=\chi_{[0,1]}$ i prawie każdego $0<t<1$
+musiałoby zachodzić
+$1=(e*u)(t)=\int_0^t e(s)\,\mathrm d\lambda_1(s)$.
+Całka po $[0,t]$ dąży jednak do zera przy $t\downarrow0$.
+Izometria zachowująca splot przenosi wniosek na $L_a^1$.
+\end{proof}
+
+\section{Konstrukcja rezolwenty i lokalna rozwiązywalność}
+
+\begin{twierdzenie}[Rezolwenta w ważonej algebrze splotowej]
+\label{rc:thm:weighted-convolution-resolvent}
+Niech $k\in L_a^1$ i $|\lambda|\|k\|_{1,a}<1$.
+Wtedy szereg
+\[
+ r_\lambda=\sum_{n=1}^\infty\lambda^{n-1}k^{*n}
+\]
+zbiega w $L_a^1$, gdzie $k^{*1}=k$ i
+$k^{*(n+1)}=k*k^{*n}$. Dla każdego $f\in L_a^p$
+równanie
+$u=f+\lambda k*u$ ma jedyne rozwiązanie w $L_a^p$,
+dane przez $u=f+\lambda r_\lambda*f$.
+Zachodzą oszacowania
+\[
+ \|r_\lambda\|_{1,a}
+ \le\frac{\|k\|_{1,a}}{1-|\lambda|\|k\|_{1,a}},\qquad
+ \|u\|_{p,a}\le\frac{\|f\|_{p,a}}
+                      {1-|\lambda|\|k\|_{1,a}}.
+\]
+Jądro spełnia $r_\lambda=k+\lambda k*r_\lambda$.
+\end{twierdzenie}
+\begin{proof}
+Z \ref{rc:thm:young-weighted-halfline} dostajemy
+$\|k^{*n}\|_{1,a}\le\|k\|_{1,a}^n$ przez indukcję.
+Szereg bezwzględnie zbiega w zupełnej przestrzeni
+$L_a^1$, a suma szeregu geometrycznego daje pierwsze
+oszacowanie. Ciągłość mnożenia splotowego pozwala
+przemnożyć szereg przez $k$ i otrzymać identyczność
+$r_\lambda=k+\lambda k*r_\lambda$.
+Na $L_a^p$ operator $T_k:u\mapsto k*u$ ma normę
+$\|T_k\|\le\|k\|_{1,a}$; w szczególności
+$I-\lambda T_k$ ma obustronną ograniczoną
+odwrotność $\sum_{n\ge0}\lambda^n T_k^n$
+z normą nie większą niż suma szeregu geometrycznego,
+co wynika z teleskopowania sum częściowych.
+Łączność splotu dla $k,l\in L_a^1$ i $u\in L_a^p$
+wynika z tego samego argumentu Fubiniego co dla
+$L^1$, lokalnie na każdym skończonym przedziale:
+wszystkie trzy funkcje tam należą do $L^1$.
+Stąd $T_k^n=T_{k^{*n}}$. Zbieżność
+$r_\lambda$ w $L_a^1$ i nierówność Younga
+uzasadniają wzór na $u$.
+\end{proof}
+
+\begin{twierdzenie}[Rozwiązywalność lokalna bez globalnej małości jądra]
+\label{rc:thm:convolution-local}
+Jeżeli $k\in L^1_{\mathrm{loc}}(\mathbb R_+)$,
+$f\in L^p_{\mathrm{loc}}(\mathbb R_+)$, gdzie
+lokalność obejmuje również przedziały $[0,T]$,
+to dla każdego $\lambda\in\mathbb K$
+równanie $u=f+\lambda k*u$ ma dokładnie jedno
+rozwiązanie w $L^p_{\mathrm{loc}}(\mathbb R_+)$.
+Istnieje lokalne jądro rezolwenty
+$r_\lambda\in L^1_{\mathrm{loc}}(\mathbb R_+)$
+i $u=f+\lambda r_\lambda*f$.
+\end{twierdzenie}
+\begin{proof}
+Ustalmy $T>0$ i przedłużmy $k|_{[0,T]}$ oraz
+$f|_{[0,T]}$ zerem poza ten przedział,
+oznaczając przedłużenia odpowiednio $k_T,f_T$.
+Dla $a\ge0$ z twierdzenia o zbieżności zdominowanej
+mamy
+\[
+ \|k_T\|_{1,a}=\int_0^T e^{-at}|k(t)|\,
+      \mathrm d\lambda_1(t)\longrightarrow 0
+ \quad(a\to\infty),
+\]
+ponieważ punkt $t=0$ ma miarę zero.
+Wybieramy $a$ tak, by $|\lambda|\|k_T\|_{1,a}<1$.
+Równanie z $k_T,f_T$ ma jedyne ważone rozwiązanie
+na półosi na mocy
+\ref{rc:thm:weighted-convolution-resolvent}.
+Jego ograniczenie do $[0,T]$ jest rozwiązaniem
+pierwotnego równania na tym przedziale.
+Aby wykazać jednoznaczność na $[0,T]$, nie
+trzeba przedłużać rozwiązania do globalnego
+rozwiązania: jeśli $w$ jest różnicą rozwiązań,
+to po przedłużeniu $w$ zerem mamy na $[0,T]$
+$w=\lambda k_T*w$ i wobec nierówności Younga
+$\|w\|_{p,a}\le|\lambda|\|k_T\|_{1,a}\|w\|_{p,a}$.
+Zatem $w=0$ prawie wszędzie. Dla $T_2\ge T_1$
+rozwiązania na obu przedziałach pokrywają się
+prawie wszędzie na $[0,T_1]$ przez jednoznaczność
+i przyczynowość splotu. Używając przedziałów
+$[0,n]$, $n\in\mathbb N$, sklejamy zgodne klasy
+prawie wszędzie w jedną klasę lokalną.
+Rezolwentę lokalną konstruujemy identycznie
+z prawą stroną $f=k$, $p=1$; równanie rezolwenty
+jest $r_\lambda=k+\lambda k*r_\lambda$.
+Na każdym skończonym przedziale wzór na rozwiązanie
+wynika z lokalnego ograniczenia wzoru ważonego,
+a zgodność tych ograniczeń daje tezę na półosi.
+\end{proof}
+
+\section{Transformacja Laplace'a i stabilność}
+
+\begin{stwierdzenie}[Transformacja rezolwenty splotowej]
+\label{rc:prop:laplace-resolvent}
+Jeżeli $k\in L_a^1$ i $|\lambda|\|k\|_{1,a}<1$,
+to dla $\operatorname{Re}z\ge a$ mamy
+\[
+ \mathcal L r_\lambda(z)=
+          \frac{\mathcal L k(z)}{1-\lambda\mathcal L k(z)}.
+\]
+Dla $f\in L_a^1$ transformacja rozwiązania wynosi
+$\mathcal Lu(z)=\mathcal Lf(z)/(1-\lambda\mathcal Lk(z))$.
+Jeżeli istnieje dowolna rezolwenta $r\in L_a^1$
+spełniająca $r=k+\lambda k*r$ przy $k\in L_a^1$,
+to $1-\lambda\mathcal Lk(z)\ne0$ dla każdego
+$\operatorname{Re}z\ge a$.
+\end{stwierdzenie}
+\begin{proof}
+Transformacja
+$\mathcal Lv(z)=\int_0^\infty e^{-zt}v(t)\,
+\mathrm d\lambda_1(t)$ istnieje bezwzględnie dla
+$v\in L_a^1$ i $\operatorname{Re}z\ge a$.
+Z twierdzenia o transformacji splotu przyczynowego
+(\atlasref{DT-24::cor:dt-laplace-causal-convolution}{DT-24})
+wynika po przetransformowaniu równania rezolwenty
+$(1-\lambda\mathcal Lk(z))\mathcal Lr_\lambda(z)
+=\mathcal Lk(z)$. Warunek normowy daje
+$|\lambda\mathcal Lk(z)|\le|\lambda|\|k\|_{1,a}<1$,
+więc można podzielić przez mianownik. Dla rozwiązania
+$u\in L_a^1$ stosujemy tę samą regułę do równania
+$u=f+\lambda k*u$.
+Przy dowolnej ważonej rezolwencie równość
+$(1-\lambda\mathcal Lk(z))\mathcal Lr(z)=\mathcal Lk(z)$
+nadal zachodzi. Gdyby mianownik znikał, mielibyśmy
+$\lambda\ne0$ i $\mathcal Lk(z)=1/\lambda\ne0$,
+sprzecznie z zerem po lewej stronie.
+\end{proof}
+Brak zer mianownika jest warunkiem koniecznym; dla
+ogólnej algebry splotowej nie dowodzimy tu odwrotności.
+
+
+\begin{przyklad}[Dokładna rezolwenta wykładnicza i utrata stabilności]
+\label{rc:ex:exponential-convolution-stability}
+Niech $k(t)=ce^{-\beta t}$, $c,\beta>0$.
+Dla $n\ge1$ indukcja daje
+$k^{*n}(t)=c^ne^{-\beta t}t^{n-1}/(n-1)!$:
+w kroku indukcyjnym
+\[
+ (k*k^{*n})(t)=\frac{c^{n+1}e^{-\beta t}}{(n-1)!}
+                       \int_0^t s^{n-1}\,\mathrm d\lambda_1(s)
+ =\frac{c^{n+1}e^{-\beta t}t^n}{n!}.
+\]
+Szereg iterowanych jąder zbiega jednostajnie na
+każdym skończonym przedziale przez majorantę
+wykładniczą, stąd $r_\lambda(t)=ce^{(\lambda c-\beta)t}$
+(punktowo także dla zespolonego $\lambda$).
+Dla $\operatorname{Re}\lambda\,c<\beta$ rezolwenta
+należy do nieważonego $L^1$ i
+$\|r_\lambda\|_1=c/(\beta-c\operatorname{Re}\lambda)$.
+Rozwiązanie $u=f+\lambda r_\lambda*f$ jest zatem
+ograniczonym odwzorowaniem $L^p\to L^p$ dla
+każdego $1\le p\le\infty$ przez
+\ref{rc:thm:young-weighted-halfline}, nawet jeśli
+$|\lambda|c/\beta\ge1$.
+Dla rzeczywistego $\lambda c\ge\beta$ i
+$f=\chi_{[0,1]}$ rozwiązanie dla $t>1$ ma postać
+\[
+ u(t)=\lambda c e^{(\lambda c-\beta)t}
+       \int_0^1 e^{-(\lambda c-\beta)s}\,\mathrm d\lambda_1(s).
+\]
+Stały współczynnik jest dodatni. Jeśli $\lambda c>\beta$,
+to rozwiązanie nie należy nawet do $L^\infty$, a gdy
+$\lambda c=\beta$, jest dla $t>1$ stałą dodatnią,
+więc nie należy do żadnego $L^p$, $p<\infty$.
+Otrzymujemy jawne rozróżnienie między lokalną
+rozwiązywalnością a stabilnością na całej półosi.
+\end{przyklad}
+
+\begin{twierdzenie}[Dokładne kryterium stabilności dla nieujemnego jądra]
+\label{rc:thm:positive-convolution-stability}
+Niech $k\in L^1(\mathbb R_+,\lambda_1)$, $k\ge0$,
+i niech $\lambda\ge0$. Przyczynowe równanie
+$u=f+\lambda k*u$ wyznacza ograniczone liniowe
+odwzorowanie rozwiązania na całej półosi w $L^1$
+wtedy i tylko wtedy, gdy $\lambda\|k\|_1<1$.
+Jeżeli $\lambda\|k\|_1\ge1$, to dla każdej
+nieujemnej $f\in L^1$ o dodatniej całce
+lokalne rozwiązanie nie należy do $L^1$.
+\end{twierdzenie}
+\begin{proof}
+Dostateczność wynika z
+\ref{rc:thm:weighted-convolution-resolvent} dla $a=0$.
+Dla przeciwnych parametrów lokalna konstrukcja
+w \ref{rc:thm:convolution-local} daje na każdym
+$[0,T]$ rozwiązanie równe granicy szeregu z
+nieujemnymi składnikami
+$f+\sum_{n\ge1}\lambda^n k^{*n}*f$.
+Zatem rozwiązanie jest nieujemne. Jeśli należałoby
+do $L^1$, to twierdzenie Tonellego dawałoby przez
+całkowanie równania
+\[
+ (1-\lambda\|k\|_1)\int_0^\infty u(t)\,\mathrm d\lambda_1(t)
+       =\int_0^\infty f(t)\,\mathrm d\lambda_1(t)>0.
+\]
+Lewa strona jest niedodatnia, sprzeczność.
+Przypadek $k=0$ lub $\lambda=0$ należy do pierwszego
+warunku.
+\end{proof}
+
+\section{Równanie odnowy z gęstością czasu oczekiwania}
+
+\begin{stwierdzenie}[Lokalna suma odnowy dla gęstości]
+\label{rc:prop:renewal-density}
+Niech $k\ge0$, $k\in L^1(\mathbb R_+,\lambda_1)$
+oraz $\int_0^\infty k(t)\,\mathrm d\lambda_1(t)=1$.
+Wtedy dla $\lambda=1$ jądro rezolwenty lokalnej
+jest nieujemną funkcją
+$r=\sum_{n\ge1}k^{*n}$ prawie wszędzie, należącą
+do każdego $L_a^1$ dla $a>0$, lecz nie do $L_0^1$.
+Dla lokalnie całkowalnej $f\ge0$ rozwiązanie
+$u=f+k*u$ jest prawie wszędzie nieujemne
+i równe $f+\sum_{n\ge1}k^{*n}*f$.
+\end{stwierdzenie}
+\begin{proof}
+Dla $a>0$ mamy $e^{-at}<1$ na $t>0$ i dodatnią
+masę $k$ poza zerem (cała masa wynosi 1).
+Wobec tego $\|k\|_{1,a}<1$, a
+\ref{rc:thm:weighted-convolution-resolvent}
+daje zbieżny w $L_a^1$ szereg rezolwenty.
+Ponieważ składniki są nieujemne, twierdzenie
+o zbieżności monotonicznej identyfikuje sumę
+prawie wszędzie z granicą normową.
+Przez twierdzenie Tonellego całka z każdej
+potęgi splotowej jest równa $1$: krok indukcyjny
+jest równością
+$\int_0^\infty (k*k^{*n})(t)\,\mathrm d\lambda_1(t)
+=\|k\|_1\|k^{*n}\|_1$ dla nieujemnych funkcji,
+wyprowadzoną w
+\ref{rc:thm:young-weighted-halfline}.
+Całka z sumy jest zatem nieskończona.
+Dla $f\ge0$ lokalne rozwiązanie z
+\ref{rc:thm:convolution-local} jest $f+r*f$.
+Przy całkowaniu niemalejących sum częściowych
+z $f$ twierdzenie o zbieżności monotonicznej
+daje podany szereg, który jest skończony
+prawie wszędzie na każdym skończonym przedziale
+dzięki lokalnej nierówności splotowej w $L^1$.
+\end{proof}
+
+\begin{przyklad}[Odnowa z mieszaniną gęstości wykładniczych]
+\label{rc:ex:mixture-renewal}
+Rozważmy gęstość $k(t)=\tfrac12e^{-t}+e^{-2t}$,
+$t\ge0$, która jest mieszaniną o równych wagach
+rozkładów wykładniczych z parametrami $1$ i $2$.
+Jej transformacja dla $\operatorname{Re}z>0$ wynosi
+\[
+ \mathcal Lk(z)=\frac1{2(z+1)}+\frac1{z+2}
+              =\frac{3z+4}{2(z+1)(z+2)}.
+\]
+Z \ref{rc:prop:renewal-density} i
+\ref{rc:prop:laplace-resolvent} dla $\lambda=1$
+otrzymujemy
+\[
+ \mathcal Lr(z)=\frac{3z+4}{z(2z+3)}
+              =\frac{4}{3z}+\frac{1}{6(z+3/2)}.
+\]
+Funkcja $r_0(t)=4/3+(1/6)e^{-3t/2}$ ma taką samą
+transformację i należy do $L_a^1$ dla każdego
+$a>0$. Z jednoznaczności transformacji jednostronnej
+(\atlasref{DT-24::cor:dt-laplace-injective}{DT-24})
+wynika $r=r_0$ prawie wszędzie.
+Jeśli $F(t)=\int_0^t k(s)\,\mathrm d\lambda_1(s)$,
+średnia liczba odnowień $m(t)$ spełnia równanie
+$m=F+k*m$, jak w
+\atlasref{P2-09::thm:renewal-equation}{RP2-09}.
+Ponieważ $F=k*1$, łączność daje
+$F+r*F=(k+r*k)*1=r*1$.
+Zatem
+\[
+ m(t)=\int_0^t r_0(s)\,\mathrm d\lambda_1(s)
+     =\frac43t+\frac19(1-e^{-3t/2}).
+\]
+Prawa strona jest ciągła, spełnia równanie odnowy
+punktowo (całki są z ciągłych funkcji na przedziałach
+skończonych). Dla dwóch lokalnie ograniczonych
+rozwiązań borelowskich równania zachodzącego
+punktowo twierdzenie o rozwiązywalności lokalnej
+daje ich równość prawie wszędzie. Wstawiając ją
+z powrotem do splotu dla każdego ustalonego $t$,
+otrzymujemy równość obu prawych stron, a zatem
+równość rozwiązań dla każdego $t\ge0$.
+\end{przyklad}
+
