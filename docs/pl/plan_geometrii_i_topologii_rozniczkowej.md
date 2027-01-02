@@ -25,7 +25,7 @@
 | DG-10 | Wariacja energii, pola Jacobiego, punkty sprzężone i porównania | DG14 | Uzupełnić wyłącznie wyniki niepokryte (Cartan–Hadamard, Rauch, Bonnet–Myers, Bishop–Gromov i zakres Toponogova). |
 | DG-11 | Holonomia, rozkład de Rhama, izometrie i symetrie metryk | DG14; R29/R29a; TO24; GLR plan; GK | Zachować holonomię; GLR właściciel grup i działań, GK program Kleina; tylko obliczenia gładkie w DG. |
 | DG-12 | Geometria podrozmaitości: druga forma podstawowa, Gauss–Codazzi–Ricci, krzywizna średnia | DG01/14/16; AM2-25/27 | Rozwinąć osadzone podrozmaitości metryczne, TD właściciel twierdzeń o zanurzeniach i otoczeniach. |
-| DG-13 | Wiązki główne, połączenia główne, krzywizna, równania strukturalne | DG01/12; R27/R29; AT13 | Uzupełnić pomost GLR–DG, nie powtarzać klasyfikacji wiązek. |
+| DG-13 | Wiązki główne, koneksje główne i krzywizna | DG-07; R27/R29; AT-13; GLR; DG4-07 | Ogólna teoria po DG-10–12, przed DG-14; zakres i zależności poniżej. |
 | DG-14 | Chern–Weil, klasy charakterystyczne w postaci form i Chern–Gauss–Bonnet | R27; DG14/17; AT11/13; ALG07 | Importować; AT zachowuje definicje topologiczne i własności klas, ALG klasy algebraiczne. |
 | DG-15 | Hodge, Laplace–de Rham, Bochner i wzory Weitzenböcka | R28; RRC09–18; AF/OP; AT09 | Importować część ogólnowymiarową; RRC właściciel eliptyczności ogólnej. |
 | DG-16 | Spin, spinory geometryczne, wiązki Clifforda, operator Diraca i indeks | DG04; R28; LA25–28; OP/RRC | Przenieść liniowy formalizm do LA poprzez odsyłacze; zachować i rozwinąć geometryczne konstrukcje, rozkład 4D do DG4. |
@@ -33,6 +33,17 @@
 | DG-18 | Potok Ricciego w dowolnym wymiarze, DeTurck, ewolucje, kryterium przedłużenia | R30; DG14; RRC14/20 | Importować; chirurgia i zastosowania w 3D do TG3; uogólnienia analityczne w RRC. |
 | DG-19 | Geometria pseudo-riemannowska i modele czasoprzestrzeni | DG11–14 | Zachować istniejące obliczenia Lorentza, Schwarzschilda, Kerra, FLRW; nie budować pełnego kursu fizyki. |
 | DG-20 | Pomosty: formy symplektyczne i kontaktowe, rozkłady całkowalne i foliowanie | DG02/10; LA09/11; GSK/ORB plan | Tylko fundamenty potrzebne do czytania DG; Frobenius po sprawdzeniu pokrycia; pełna teoria GSK/ORB. |
+
+### DG-13 — zakres uzupełnienia zatwierdzony 02.01.2027
+
+W kolejce podstawowego DG, po ukończeniu DG-10–12 i **przed DG-14**, rozwinąć ogólną teorię dla gładkiej wiązki głównej z grupą Liego (bez nowego skryptu). Najpierw porównać istniejące materiały DG-07 (koneksje na wiązkach wektorowych), AT-13 (topologia i klasyfikacja wiązek głównych), GLR oraz R27/R29 z przypadkiem SU(2) w zamrożonym kandydacie DG4-07. Nie powtarzać pełniejszego materiału ani pisać od podstaw tego, co już istnieje.
+
+- Forma koneksji ω ∈ Ω¹(P;𝔤), pola fundamentalne dla prawego działania, odtwarzanie elementów algebry Liego i ekwiwariancja; równoważność formy koneksji oraz niezmienniczego rozkładu poziomego komplementarnego do pionowego; istnienie przez sklejanie lokalne.
+- Lokalne formy koneksji, funkcje przejścia i transformacje cechowania; krzywizna Ω = dω + ½[ω∧ω], równanie strukturalne, poziomość i ekwiwariancja, lokalny wzór krzywizny oraz równanie Bianchiego (z jawną konwencją nawiasu form i znakami).
+- Koneksje indukowane na wiązkach stowarzyszonych przez reprezentacje, różniczka kowariantna i krzywizna indukowana; związek z DG-07. Topologiczna klasyfikacja pozostaje w AT-13.
+- DG-14 (Chern–Weil) i DG4 (w tym DG4-07/08) mają korzystać z ogólnej teorii DG-13; przypadki czterowymiarowe, normalizację SU(2), ASD, energię i instantony zachować w DG4. **Dopiero po odbiorze DG-13** uzgodnić centralnie routing/odsyłacze i ewentualne skrócenie dublujących fragmentów, z rewalidacją tylko dotkniętych wejść. Do tego czasu nie zmieniać zamrożonego DG4-07 ani nie tworzyć odsyłaczy do nieistniejących etykiet.
+
+Odbiór DG-13 zgodnie z bieżącą procedurą: złożenie istniejących źródeł i uzupełnienia, audyt naprawczy, jeden E3/DG-01, jeden S3/R3 z DK-01, izolowany odbiór techniczny i przekazanie centralne. Realizacja po stronie właściciela podstawowego DG; bieżąca kolejka DG4 pozostaje niezależna.
 
 ## 2. TD — Topologia różniczkowa (22 proponowane rozdziały, w tym 15 pierwotnych)
 
