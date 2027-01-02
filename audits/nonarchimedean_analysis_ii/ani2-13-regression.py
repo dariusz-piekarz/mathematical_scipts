@@ -87,4 +87,11 @@ check(shell(3,1,0,0)==-F(1,3))
 check(shell(3,1,0,-1)==0)
 # Q2 alpha=1, c=0, m=0, y=1/2.
 check((1-F(1,2))*F(1,4)/(1-F(1,4))-F(1,2)==-F(1,3))
+# Critical L^2 example: Q_2^2, c=m=0, alpha=-1; all squared shell
+# contributions equal 3/4 on the respective infinite tails.
+check((1-F(1,4))/(1-F(1,2))==F(3,2))
+for T in range(1,21):
+    check(F(2)**(2*T)*weight(4,T)==F(3,4))
+    check(F(2)**(-2*T)*weight(4,-T)==F(3,4))
+    check((1-F(1,2))*F(2)**(-T)/(1-F(1,2))==F(2)**(-T))
 print(f"{checks} exact finite-model checks PASS")

@@ -75,4 +75,19 @@ for n in range(1,100):
     outer=sum(Q(j+1,n*n) for j in range(n))
     check(inner==Q(n-1,2*n)<Q(1,2)<outer==Q(n+1,2*n))
     check(outer-inner==Q(1,n))
+# Triple tensor sums: all six orders with positive rational weights.
+for _ in range(100):
+    weights=[[Q(rng.randrange(1,8),rng.randrange(1,8)) for _ in range(3)] for d in range(3)]
+    coeff={ijk:Q(rng.randrange(-9,10),3) for ijk in itertools.product(range(3),repeat=3)}
+    term=lambda ijk: coeff[ijk]*weights[0][ijk[0]]*weights[1][ijk[1]]*weights[2][ijk[2]]
+    total=sum(term(ijk) for ijk in coeff)
+    for perm in itertools.permutations(range(3)):
+        def inner(indices,level):
+            if level==3:
+                return coeff[tuple(indices)]
+            axis=perm[level]
+            return sum(weights[axis][j]*inner(indices[:axis]+[j]+indices[axis+1:],level+1)
+                       for j in range(3))
+        check(inner([0]*3,0)==total)
+        check(abs(total)<=sum(abs(term(ijk)) for ijk in coeff))
 print(f"{count} exact assertions PASS")

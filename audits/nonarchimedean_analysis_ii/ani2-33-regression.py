@@ -106,4 +106,17 @@ for n in range(2,20):
             check(min(vals)<=f((nodes[j]+nodes[j+1])/2)<=max(vals))
         if min(vals)<0<max(vals):
             check(any(x==0 for x in vals) or any(vals[j]*vals[j+1]<0 for j in range(n)))
+# Closed interval covers may contain redundant degenerate intervals
+# strictly inside a positive-length component. Keep nondegenerate
+# components first, and assign only their shared endpoints.
+for n in range(2,12):
+    closed=[(Q(j),Q(j+1)) for j in range(n)]
+    points=[Q(j,2) for j in range(2*n+1)]+[Q(n+1),Q(n+1)]
+    singles=[x for x in set(points) if not any(a<=x<=b for a,b in closed)]
+    check(singles==[Q(n+1)])
+    owners=lambda x: [i for i,(a,b) in enumerate(closed)
+          if a<=x<b or (i==n-1 and x==b)]
+    for x in points:
+        check(len(owners(x))+int(x in singles)==1)
+    check(sum(b-a for a,b in closed)==n)
 print(f"{count} exact assertions PASS")

@@ -79,4 +79,35 @@ for _ in range(500):
         numerator=sum((F(a)*z**(m+j) for j,a in enumerate(coeff)),F(0))
         quotient=sum((F(a)*z**(m+j) for j,a in enumerate(running)),F(0))
         check(numerator==(1-z)*quotient+remainder*z**(m+N-1))
+# Squared modulus, Re(s)=r/2, including both conductor signs.
+for q in (2,3,4,5,7,9,16,25):
+    for c in range(-4,5):
+        for n in range(0,6):
+            for r in range(-6,9):
+                check(F(q)**(c-2*n)*F(q)**n*F(q)**((c-n)*(r-2))
+                      ==F(q)**((c-n)*(r-1)))
+# Q_3, n=2: actual cyclotomic sums modulo Phi_9=X^6+X^3+1.
+# Replacing pi by pi*e changes additive argument by e^(c-n),
+# while (z')^(c-n) picks up the inverse multiplicative phase.
+units=[pow(2,j,9) for j in range(6)]
+def phase_sum(exps):
+    coeff=[0]*9
+    for exponent in exps:
+        coeff[exponent%9]+=1
+    for j in (8,7,6):
+        coeff[j-3]-=coeff[j]; coeff[j-6]-=coeff[j]
+    return tuple(coeff[:6])
+for character_index in (1,2,4,5): # exact conductor two
+    # Character values with denominator 18 to represent all characters.
+    # Restrict to order-three characters for this Phi_9 implementation.
+    if character_index%2:continue
+    phase=lambda j: 3*(character_index//2)*j
+    G=phase_sum(-phase(j)-u for j,u in enumerate(units))
+    for c in range(-4,5):
+        h=c-2
+        for j_e,e in enumerate(units):
+            factor=pow(e,h,9)
+            G_shift=phase_sum(-phase(j)-factor*u-h*phase(j_e)
+                              for j,u in enumerate(units))
+            check(G_shift==G)
 print(f"{checks} exact finite-model checks PASS")

@@ -117,3 +117,23 @@ for(const [chapter,filename,anchor] of [
  const line=registry.split('\n').find(l=>l.includes('"'+chapter+'": {'));
  assert(line&&line.includes('"'+filename+'":"'+anchor+'"'),chapter+': '+filename);
 }
+
+// ANI2: check all Haar partition levels and Fourier ball parameters.
+let a2=load('ani2_haar_partition.html',{m:2,info:''});
+for(let m=0;m<=4;m++){
+ a2.set('m',m);const [_,fig]=a2.draw(),markers=fig[1];
+ assert.equal(markers.x.length,2**(m+1)-1);
+ const labels=markers.text.filter((_,i)=>markers.y[i]===-m);
+ assert.equal(new Set(labels).size,2**m);
+ for(const label of labels)assert(label.endsWith('μ='+2**(-m)));
+ assert.equal(a2.elems.info.textContent,2**m+' kul; miara każdej: '+2**(-m)+'; suma miar: 1');
+}
+a2=load('ani2_fourier_ball.html',{m:2,info:''});
+for(let m=-2;m<=3;m++){
+ a2.set('m',m);const [_,fig,layout]=a2.draw();
+ assert.equal(fig[0].text[1],'B⊥');
+ const r=(layout.shapes[0].x1-layout.shapes[0].x0)/2,s=(layout.shapes[1].x1-layout.shapes[1].x0)/2;
+ assert(Math.abs(r*s-.55**2)<1e-12);
+ assert(a2.elems.info.textContent.includes('transformata = '+2**(-m)+' · χ(B⊥)'));
+}
+console.log('ANI2 Haar partition and Fourier ball: all 11 parameter settings PASS');

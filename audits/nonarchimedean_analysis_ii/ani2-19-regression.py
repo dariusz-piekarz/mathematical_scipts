@@ -101,6 +101,14 @@ for q,d,beta,c,t,m in product((2,3),(1,3),(0.5,1.0,2.0),(-2,0,2),
     else:
         low=s0*q**(-d)*t**(-d/beta)*(q**beta-1)*exp(-q**beta)*q**(-beta)
         ncheck(low<=value*(1+1e-12))
+    # Explicit two-sided comparison constants independently of t and x.
+    z1=s0*(1-q**(-d))*sum(q**(-d*j)*exp(-q**(-beta*j))
+                            for j in range(-180,181))
+    A=s0*(q**beta-1)*exp(-q**beta)*min(1/(1-q**(-d-beta)),q**(-d-beta))
+    B=2**(d+beta)*max(s0*(q**beta-1)/(1-q**(-d-beta)),q**d*z1)
+    model=t/(t**(1/beta)+q**J)**(d+beta)
+    ncheck(A*model<=value*(1+1e-12))
+    ncheck(value<=B*model*(1+1e-12))
     # exact dilation change shifts the series index alongside t.
     for l in (-1,1):
         scaled_t=t*q**(beta*l)

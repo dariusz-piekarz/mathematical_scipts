@@ -1,4 +1,4 @@
-"""Real, offline-local-Plotly browser smoke test on registered TCN/ANI1 illustrations.
+"""Real, offline-local-Plotly browser smoke test on registered TCN/ANI1/ANI2 illustrations.
 
 Run with Python Playwright, Chromium and Plotly installed. The fixture server
 serves only known illustrations and the exact installed JS file used by
@@ -14,6 +14,9 @@ ROOT = Path(__file__).resolve().parents[2]
 PLOTS = ROOT / "application/frontend/plots"
 # book, chapter, anchor, controls (selector, changed value)
 CASES = {
+    "ani2_haar_partition.html": ("ANI2","02","ani2:thm:normalized-additive-haar",[("#m","4"),("#m","0")]),
+    "ani2_fourier_ball.html": ("ANI2","13","ani2:prop:fourier-arbitrary-balls",[("#m","-2"),("#m","3")]),
+    "ani2_haar_wavelets.html": ("ANI2","17","ani2:ex:kozyrev-binary-ternary",[("#j","0"),("#j","3")]),
     "tcn_padic_tree.html": ("TCN","05","tcn:thm:zp-inverse-limit",[("#p","2"),("#n","13"),("#d","2")]),
     "tcn_ultrametric_balls.html": ("TCN","05","tcn:cor:zp-topological",[("#a","1"),("#b","3"),("#k","1")]),
     "tcn_newton_polygon.html": ("TCN","15","tcn:thm:newton-root-values",[("#controls input:nth-of-type(1)","1")]),
@@ -29,7 +32,7 @@ CASES = {
     "ani1_lc_convergence.html": ("ANI1","27","ani1:ex:lc-two-convergences",[]),
     "ani1_derivative_counterexamples.html": ("ANI1","07","ani1:ex:strict-zero-derivative-injective",[]),
 }
-DIRS = {"TCN":"nonarchimedean_fields","ANI1":"nonarchimedean_analysis_i"}
+DIRS = {"TCN":"nonarchimedean_fields","ANI1":"nonarchimedean_analysis_i","ANI2":"nonarchimedean_analysis_ii"}
 
 
 def validate_registry():
