@@ -1,0 +1,7 @@
+# ANI3 — ponowny odbiór produkcyjny (2027-01-02)
+
+Źródło: ITER6 3fc085a04b3c91a8465078bd6809903988751c67, drzewo 114ae4dfecb351c6b341176f970b5f9a99b24018. Ponowny audyt 50 rozdziałów i wprowadzenia, DG-01/S3/R3/E3: 643 dowody (+60), 127 przykładów (+1), 880 formalnych jednostek, 931 etykiet, Reader 1601/1601 odsyłaczy (1440 lokalnych, 161 kwalifikowanych, 63 właścicieli); Canonical 53245705398 SUCCESS. 108 ścieżek zależności. Raporty lokalne i macierze 2027-01-02-ANI3-NN, globalna macierz i odbiór lokalny. 50/50 skryptów regresyjnych, 4 043 303 dokładnych kontroli PASS; 5/5 testów lokalnych. Regresje skończonych modeli uzupełniają dowody; nie zastępują ich.
+
+8/8 właściwych bramek SUCCESS na 3fc085a: ANI3 53245705410, Canonical 53245705398, manifest 53245705394, sequential 53245705469, chart 53245705385, notation 53245705466, grading 53245705397, Polish 53245705383. Pierwszy skład wykazał jedno przepełnienie w odsyłaczu bibliograficznym ANI3-20; po korekcie i ponownym odbiorze wszystkie właściwe bramki zaliczone. 
+
+ANI3-PDF 18445220624, 379 stron, SHA256 2fcce8e1a45b905503f60c817fdd2bc51cc096e795d3c9ad4244c1c6feecf8dc; 379/379 stron sprawdzonych wizualnie, 1753 linki lokalne, 80 URI, 311 zakładek (51 głównych); log czysty, Library porównana rastrowo i tekstowo. ZIP SHA256 bb6184bc551c8d3d62d294f94c5e9b316dde8e067411f7a19781e80bf4af214d, brak nieprawidłowych celów lub obiektów poza stronami. Znormalizowana kopia Library zgodna 379/379 stron tekstowo, rastrowo, w liczbie linków i zakładkach. PDF dostarczony.
