@@ -16,3 +16,5 @@ AP-26 o bijekcji. Ujednolicono iniektywność i nazwę twierdzenia.
 sprawdzonych; brak przepełnień i błędów znaków; odsyłacze
 między rozdziałami rozliczymy w odbiorze całego tomu.
 Końcowa korekta terminologii lub dokładnego właściciela odsyłacza: blob 6d01401f4142fb56397fcb66a88aa64470186225; dowody i etykiety zachowane. Powtórzono lokalny skład i skan zmienionego źródła.
+
+Korekta typograficzna TCN (02.01.2027): poprawiono wyłącznie odmianę przymiotnika „niearchimedesowski”, bez zmiany matematyki, etykiet lub numeracji wierszy. Zweryfikowano zgodność treści i uaktualniono bloby: 01-wartosci-bezwzgledne-i-wartosciowania.tex: 628080b9588fe3978afa3b5e5b78c7bfdb376c38.

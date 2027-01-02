@@ -13,3 +13,5 @@ Ujednolicono terminologię niearchimedesowską zgodnie z nazwami tomu.
 Rozszerzona regresja: 1716 dokładnych przypadków PASS, skany czyste,
 kopie zgodne, wszystkie stare etykiety zachowane, dodatkowa etykieta
 przykładu, 5 stron diagnostycznych sprawdzonych wizualnie.
+
+Korekta typograficzna TCN (02.01.2027): poprawiono wyłącznie odmianę przymiotnika „niearchimedesowski”, bez zmiany matematyki, etykiet lub numeracji wierszy. Zweryfikowano zgodność treści i uaktualniono bloby: 01-wartosci-bezwzgledne-i-wartosciowania.tex: 628080b9588fe3978afa3b5e5b78c7bfdb376c38.

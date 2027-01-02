@@ -11,3 +11,5 @@ Regresja: 4361 dokładnych przypadków PASS, w tym równość dla
 iloczynów skończonych; terminologia ujednolicona, etykiety zachowane,
 kopia identyczna z kanonem, siedem stron diagnostycznych sprawdzonych
 wizualnie, bez przepełnień i brakujących znaków.
+
+Korekta typograficzna TCN (02.01.2027): poprawiono wyłącznie odmianę przymiotnika „niearchimedesowski”, bez zmiany matematyki, etykiet lub numeracji wierszy. Zweryfikowano zgodność treści i uaktualniono bloby: 08-szeregi-i-iloczyny-p-adyczne.tex: 530f5fc65cd8b6313d70dbdd0b7aaec69a557635.

@@ -14,3 +14,5 @@ pełne dowody pozostałych twierdzeń zachowano. Poprawiono język.
 69664 dokładne asercje PASS; skany czyste, 5 stron diagnostycznych
 sprawdzonych bez przepełnień.
 Końcowa korekta terminologii lub dokładnego właściciela odsyłacza: blob 7f2cacf868f5e4a9d2290e6e4827964c584a544c; dowody i etykiety zachowane. Powtórzono lokalny skład i skan zmienionego źródła.
+
+Korekta typograficzna TCN (02.01.2027): poprawiono wyłącznie odmianę przymiotnika „niearchimedesowski”, bez zmiany matematyki, etykiet lub numeracji wierszy. Zweryfikowano zgodność treści i uaktualniono bloby: 01-wartosci-bezwzgledne-i-wartosciowania.tex: 628080b9588fe3978afa3b5e5b78c7bfdb376c38.

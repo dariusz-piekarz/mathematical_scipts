@@ -12,3 +12,5 @@ Poprawiono pełne nazwy funkcji, iniektywność i nazwę reguły wartościowania
 8189 dokładnych asercji PASS, skany czyste, etykiety zachowane,
 kopia robocza identyczna z kanonem, 7 stron diagnostycznych sprawdzonych
 bez przepełnień i wad znaków.
+
+Korekta typograficzna TCN (02.01.2027): poprawiono wyłącznie odmianę przymiotnika „niearchimedesowski”, bez zmiany matematyki, etykiet lub numeracji wierszy. Zweryfikowano zgodność treści i uaktualniono bloby: 08-szeregi-i-iloczyny-p-adyczne.tex: 530f5fc65cd8b6313d70dbdd0b7aaec69a557635.

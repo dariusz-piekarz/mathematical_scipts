@@ -12,3 +12,5 @@ warunek Cauchy'ego, nazwę endomorfizmu Frobeniusa oraz terminologię
 grup i norm. 78708 dokładnych asercji PASS, skany czyste, etykiety
 zachowane, kopia identyczna z kanonem, 6 stron diagnostycznych
 sprawdzonych bez przepełnień i wad znaków.
+
+Korekta typograficzna TCN (02.01.2027): poprawiono wyłącznie odmianę przymiotnika „niearchimedesowski”, bez zmiany matematyki, etykiet lub numeracji wierszy. Zweryfikowano zgodność treści i uaktualniono bloby: 01-wartosci-bezwzgledne-i-wartosciowania.tex: 628080b9588fe3978afa3b5e5b78c7bfdb376c38.

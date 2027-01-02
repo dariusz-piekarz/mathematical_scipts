@@ -13,3 +13,5 @@ Poprawiono terminologię i składnię.
 9430 dokładnych przypadków PASS; etykiety zachowane, kanon i kopia
 identyczne, siedem stron diagnostycznych sprawdzonych wizualnie,
 bez przepełnień i brakujących znaków.
+
+Korekta typograficzna TCN (02.01.2027): poprawiono wyłącznie odmianę przymiotnika „niearchimedesowski”, bez zmiany matematyki, etykiet lub numeracji wierszy. Zweryfikowano zgodność treści i uaktualniono bloby: 01-wartosci-bezwzgledne-i-wartosciowania.tex: 628080b9588fe3978afa3b5e5b78c7bfdb376c38.

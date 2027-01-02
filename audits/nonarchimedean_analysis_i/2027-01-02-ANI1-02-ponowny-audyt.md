@@ -11,3 +11,5 @@ Pełna nazwa twierdzenia Banacha o punkcie stałym i lematu Riesza,
 ujednolicona terminologia. Rozszerzona regresja: 14044 dokładne
 przypadki PASS; skany czyste, etykiety zachowane, kopia identyczna
 z kanonem, 7 stron diagnostycznych sprawdzonych wizualnie.
+
+Korekta typograficzna TCN (02.01.2027): poprawiono wyłącznie odmianę przymiotnika „niearchimedesowski”, bez zmiany matematyki, etykiet lub numeracji wierszy. Zweryfikowano zgodność treści i uaktualniono bloby: 01-wartosci-bezwzgledne-i-wartosciowania.tex: 628080b9588fe3978afa3b5e5b78c7bfdb376c38.
